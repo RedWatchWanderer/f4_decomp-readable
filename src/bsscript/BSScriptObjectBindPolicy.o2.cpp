@@ -15,6 +15,7 @@
 #include <string.h>
 #include <cstdint>
 #include <ctype.h>
+#include <windows.h>
 #include <cstring>
 #include <stdlib.h>
 #include <memory>
@@ -27,119 +28,12 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 
-// @f4 0x1426ab4c0
-namespace ns_std_vector_operator_assign_11 {
-struct Value
-{
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint64_t unknown010;
-};
-
-void std_vector_Tidy_9(Value* object);
-
-Value* std_vector_operator_assign_10(Value* object, Value* source)
-{
-    if (object != source)
-    {
-        std_vector_Tidy_9(object);
-        object->unknown000 = source->unknown000;
-        object->unknown008 = source->unknown008;
-        object->unknown010 = source->unknown010;
-        source->unknown000 = 0;
-        source->unknown008 = 0;
-        source->unknown010 = 0;
-    }
-    return object;
-}
-}   // namespace ns_std_vector_operator_assign_11
-
-// @f4 0x1426ab510
-namespace ns_std_vector_operator_assign_12 {
-// src: PDB 1.10.155
-namespace bnet {
-class MediaImageFile {
-    // Only the element size and alignment are needed for vector arithmetic.
-    std::aligned_storage<376, 8>::type storage;
-};
-
-namespace _impl {
-template <class T> class StdAllocator {};
-}
-}
-
-namespace std {
-template <class T, class Allocator> class vector;
-}
-
-typedef bnet::MediaImageFile Image;
-typedef bnet::_impl::StdAllocator<Image> ImageAllocator;
-typedef std::vector<Image, ImageAllocator> ImageVector;
-
-extern "C" {
-extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
-void std_vector_Tidy_9(ImageVector* self);
-void std_vector_clear_4(ImageVector* self);
-void std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(ImageVector* self, Image* first, Image* last);
-Image* std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(Image* first, Image* last, Image* dst, ImageAllocator tag) throw(...);
-Image* std_Uninit_copy_12(Image* first, Image* last, Image* dst, ImageAllocator* alloc, ImageAllocator tag) throw(...);
-bool std_vector_Buy_4(ImageVector* self, size_t count) throw(...);
-}
-
-namespace std {
-template <> class vector<Image, ImageAllocator> {
-    Image* first;
-    Image* last;
-    Image* end;
-
-public:
-    ImageVector& operator=(const ImageVector& rhs);
-};
-}
-
-// Copy-assigns a vector of 0x178-byte elements, reusing capacity or reallocating when needed.
-// src: PDB 1.10.155
-ImageVector& ImageVector::operator=(const ImageVector& rhs) {
-    if (this != &rhs) {
-        if (rhs.first == rhs.last) {
-            std_vector_clear_4(this);
-        } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(last - first)) {
-            ImageAllocator tag;
-            Image* ptr = std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(rhs.first, rhs.last, first, tag);
-            std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(this, ptr, last);
-            last = first + (rhs.last - rhs.first);
-        } else if (static_cast<size_t>(rhs.last - rhs.first) <= static_cast<size_t>(end - first)) {
-            ImageAllocator tag;
-            Image* mid = rhs.first + (last - first);
-            std_Copy_impl_bnet_MediaImageFile_bnet_MediaImageFile(rhs.first, mid, first, tag);
-            last = std_Uninit_copy_12(mid, rhs.last, last, &tag, tag);
-        } else {
-            if (first) {
-                std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(this, first, last);
-                bnet_impl_detail_ToValue_ctor_helper(first);
-            }
-            if (std_vector_Buy_4(this, static_cast<size_t>(rhs.last - rhs.first))) {
-                try {
-                    ImageAllocator tag;
-                    ImageAllocator alloc;
-                    last = std_Uninit_copy_12(rhs.first, rhs.last, first, &alloc, tag);
-                } catch (...) {
-                    std_vector_Tidy_9(this);
-                    throw;
-                }
-            }
-        }
-    }
-    return *this;
-}
-}   // namespace ns_std_vector_operator_assign_12
-
 // @f4 0x1426ab6d0
-namespace ns_std_vector_operator_assign_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink {
+namespace ns_std_vector_operator_assign_MediaLink {
 uint64_t std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(uint64_t, uint64_t, uint64_t);
 extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
-uint64_t std_vector_operator_assign_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink(uint64_t arg1, uint64_t arg2)
+uint64_t std_vector_operator_assign_MediaLink(uint64_t arg1, uint64_t arg2)
 {
     if (!(arg1 == arg2)) {
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -164,10 +58,10 @@ uint64_t std_vector_operator_assign_vector_bnet_MediaLink_bnet_impl_StdAllocator
     }
     return arg1;
 }
-}   // namespace ns_std_vector_operator_assign_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink
+}   // namespace ns_std_vector_operator_assign_MediaLink
 
 // @f4 0x1426ab750
-namespace ns_std_vector_operator_assign_13 {
+namespace ns_std_vector_operator_assign_VCCS_Price_2 {
 // src: reasoned name - move assignment of a three-pointer refcounted handle
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_VCCS_Price(void*, void*, void*, uint8_t);
@@ -197,23 +91,23 @@ Handle* MoveAssignHandle(Handle* self, Handle* other)
     }
     return self;
 }
-}   // namespace ns_std_vector_operator_assign_13
+}   // namespace ns_std_vector_operator_assign_VCCS_Price_2
 
 // @f4 0x1426ab7d0
-namespace ns_std_vector_operator_assign_14 {
+namespace ns_std_vector_operator_assign_UgcReleaseNote {
 typedef struct {
     __int64 m_first;
     __int64 m_last;
     __int64 m_end;
 } VectorLike;
 
-__int64 std_vector_Tidy_10(__int64 a1);
+__int64 std_vector_Tidy_UgcReleaseNote(__int64 a1);
 
-__int64 std_vector_operator_assign_12(__int64 a1, __int64 a2)
+__int64 std_vector_operator_assign_UgcReleaseNote(__int64 a1, __int64 a2)
 {
     if (a1 != a2)
     {
-        std_vector_Tidy_10(a1);
+        std_vector_Tidy_UgcReleaseNote(a1);
         *(unsigned __int64 *)a1 = *(unsigned __int64 *)a2;
         *(unsigned __int64 *)(a1 + 8) = *(unsigned __int64 *)(a2 + 8);
         *(unsigned __int64 *)(a1 + 0x10) = *(unsigned __int64 *)(a2 + 0x10);
@@ -223,10 +117,10 @@ __int64 std_vector_operator_assign_12(__int64 a1, __int64 a2)
     }
     return a1;
 }
-}   // namespace ns_std_vector_operator_assign_14
+}   // namespace ns_std_vector_operator_assign_UgcReleaseNote
 
 // @f4 0x1426ab820
-namespace ns_std_vector_operator_assign_15 {
+namespace ns_std_vector_operator_assign_Platform_2 {
 struct Buffer
 {
     void* data;
@@ -238,7 +132,7 @@ typedef void (*DataReleaser)(void* data);
 
 extern DataReleaser bnet_impl_detail_ToValue_ctor_helper;
 
-Buffer* std_vector_operator_assign_13(Buffer* object, Buffer* source)
+Buffer* std_vector_operator_assign_Platform_2(Buffer* object, Buffer* source)
 {
     if (object != source)
     {
@@ -259,7 +153,7 @@ Buffer* std_vector_operator_assign_13(Buffer* object, Buffer* source)
     }
     return object;
 }
-}   // namespace ns_std_vector_operator_assign_15
+}   // namespace ns_std_vector_operator_assign_Platform_2
 
 // @f4 0x1426ac400
 namespace ns_bnet_ElementNode_GetInteger_caller {
@@ -277,19 +171,19 @@ struct Parser {
 
 int bnet_ElementNode_GetInteger(void* node, const char* key, int* out);
 void* bnet_impl_StringUtil_CodePointLength_char(void* p);
-void bnet_impl_detail_FixedString_Append_14(void* err, void* msg, void* extra);
-extern const char string_2168[];
-extern char string_3045;
-extern char string_3046;
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void* err, void* msg, void* extra);
+extern const char str_state[];
+extern char str_Content_converter_state_not_found_on_a_p;
+extern char str_Content_converter_state_contained_an_inv;
 
 int Parser::bnet_ElementNode_GetInteger_caller()
 {
     int state;
-    if (bnet_ElementNode_GetInteger(node, string_2168, &state) != 0) {
+    if (bnet_ElementNode_GetInteger(node, str_state, &state) != 0) {
         Err* e = err;
         e->code = 0;
         e->flag = 0;
-        bnet_impl_detail_FixedString_Append_14(e, &string_3045, bnet_impl_StringUtil_CodePointLength_char(&string_3045));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(e, &str_Content_converter_state_not_found_on_a_p, bnet_impl_StringUtil_CodePointLength_char(&str_Content_converter_state_not_found_on_a_p));
         return 2;
     }
     switch (state) {
@@ -299,14 +193,14 @@ int Parser::bnet_ElementNode_GetInteger_caller()
         Err* e = err;
         e->code = 0;
         e->flag = 0;
-        bnet_impl_detail_FixedString_Append_14(e, &string_3046, bnet_impl_StringUtil_CodePointLength_char(&string_3046));
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(e, &str_Content_converter_state_contained_an_inv, bnet_impl_StringUtil_CodePointLength_char(&str_Content_converter_state_contained_an_inv));
         return 2;
     }
 }
 }   // namespace ns_bnet_ElementNode_GetInteger_caller
 
 // @f4 0x1426b0dc0
-namespace ns_std_vector_Assign_rv {
+namespace ns_std_vector_Assign_rv_FixedString_10 {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -314,7 +208,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_FixedString_10(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -324,10 +218,10 @@ extern "C" void std_vector_Assign_rv(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv
+}   // namespace ns_std_vector_Assign_rv_FixedString_10
 
 // @f4 0x1426b0df0
-namespace ns_std_vector_Assign_rv_2 {
+namespace ns_std_vector_Assign_rv_FixedString_64 {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -335,7 +229,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_2(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_FixedString_64(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -345,10 +239,10 @@ extern "C" void std_vector_Assign_rv_2(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_2
+}   // namespace ns_std_vector_Assign_rv_FixedString_64
 
 // @f4 0x1426b0e20
-namespace ns_std_vector_Assign_rv_3 {
+namespace ns_std_vector_Assign_rv_FixedString_128 {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -356,7 +250,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_3(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_FixedString_128(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -366,10 +260,10 @@ extern "C" void std_vector_Assign_rv_3(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_3
+}   // namespace ns_std_vector_Assign_rv_FixedString_128
 
 // @f4 0x1426b0e50
-namespace ns_std_vector_Assign_rv_4 {
+namespace ns_std_vector_Assign_rv_MediaImage {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -377,7 +271,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_4(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_MediaImage(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -387,10 +281,10 @@ extern "C" void std_vector_Assign_rv_4(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_4
+}   // namespace ns_std_vector_Assign_rv_MediaImage
 
 // @f4 0x1426b0e80
-namespace ns_std_vector_Assign_rv_5 {
+namespace ns_std_vector_Assign_rv_MediaImageFile {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -398,7 +292,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_5(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_MediaImageFile(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -408,10 +302,10 @@ extern "C" void std_vector_Assign_rv_5(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_5
+}   // namespace ns_std_vector_Assign_rv_MediaImageFile
 
 // @f4 0x1426b0eb0
-namespace ns_std_vector_Assign_rv_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink {
+namespace ns_std_vector_Assign_rv_MediaLink {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -419,7 +313,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_MediaLink(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -429,10 +323,10 @@ extern "C" void std_vector_Assign_rv_vector_bnet_MediaLink_bnet_impl_StdAllocato
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink
+}   // namespace ns_std_vector_Assign_rv_MediaLink
 
 // @f4 0x1426b0ee0
-namespace ns_std_vector_Assign_rv_6 {
+namespace ns_std_vector_Assign_rv_VCCS {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -440,7 +334,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_6(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_VCCS(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -450,10 +344,10 @@ extern "C" void std_vector_Assign_rv_6(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_6
+}   // namespace ns_std_vector_Assign_rv_VCCS
 
 // @f4 0x1426b0f10
-namespace ns_std_vector_Assign_rv_7 {
+namespace ns_std_vector_Assign_rv_UgcReleaseNote {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -461,7 +355,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" void std_vector_Assign_rv_7(TargetStruct* dest, TargetStruct* src)
+extern "C" void std_vector_Assign_rv_UgcReleaseNote(TargetStruct* dest, TargetStruct* src)
 {
     dest->unk00 = src->unk00;
     dest->unk08 = src->unk08;
@@ -471,7 +365,7 @@ extern "C" void std_vector_Assign_rv_7(TargetStruct* dest, TargetStruct* src)
     src->unk08 = 0;
     src->unk10 = 0;
 }
-}   // namespace ns_std_vector_Assign_rv_7
+}   // namespace ns_std_vector_Assign_rv_UgcReleaseNote
 
 // @f4 0x1426b0f40
 namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Assign_rv {
@@ -495,7 +389,7 @@ extern "C" void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_As
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Assign_rv
 
 // @f4 0x1426b0f70
-namespace ns_std_vector_Buy_4 {
+namespace ns_std_vector_Buy_MediaImageFile {
 // The allocator function the vector storage is obtained from.  src: reasoned name
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
@@ -513,7 +407,7 @@ struct BigVector {
 
 // std::vector<T>::_Buy — allocates zero-initialised storage for `capacity`
 // elements.  src: VC11 <vector> source; string "vector<T> too long"
-bool std_vector_Buy_4(BigVector* self, size_t capacity)
+bool std_vector_Buy_MediaImageFile(BigVector* self, size_t capacity)
 {
     self->begin = NULL;
     self->end = NULL;
@@ -532,10 +426,10 @@ bool std_vector_Buy_4(BigVector* self, size_t capacity)
     }
     return true;
 }
-}   // namespace ns_std_vector_Buy_4
+}   // namespace ns_std_vector_Buy_MediaImageFile
 
 // @f4 0x1426b10b0
-namespace ns_std_vector_Destroy_bnet_UgcComment_bnet_UgcComment {
+namespace ns_std_vector_Destroy_UgcComment {
 struct Element {
     char data[0x4a0];
 };
@@ -550,17 +444,17 @@ inline void Destroy(Element* element)
 }
 
 // Destroys the elements of [first, last).
-void std_vector_Destroy_bnet_UgcComment_bnet_UgcComment(void* allocator, Element* first, Element* last)
+void std_vector_Destroy_UgcComment(void* allocator, Element* first, Element* last)
 {
     for (; first != last; ++first) {
         Destroy(first);
     }
 }
-}   // namespace ns_std_vector_Destroy_bnet_UgcComment_bnet_UgcComment
+}   // namespace ns_std_vector_Destroy_UgcComment
 
 // @f4 0x1426b1100
-namespace ns_std_vector_Grow_to_17 {
-size_t std_vector_Grow_to_17(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_MediaImage {
+size_t std_vector_Grow_to_MediaImage(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 1264);
     const size_t maxSize = 0x33d91d2a2067b2ULL;
@@ -574,11 +468,11 @@ size_t std_vector_Grow_to_17(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_17
+}   // namespace ns_std_vector_Grow_to_MediaImage
 
 // @f4 0x1426b1160
-namespace ns_std_vector_Grow_to_18 {
-size_t std_vector_Grow_to_18(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_MediaImageFile {
+size_t std_vector_Grow_to_MediaImageFile(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 376);
     const size_t maxSize = 0xae4c415c9882b9ULL;
@@ -592,7 +486,7 @@ size_t std_vector_Grow_to_18(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_18
+}   // namespace ns_std_vector_Grow_to_MediaImageFile
 
 // @f4 0x1426b11c0
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to {
@@ -613,8 +507,8 @@ size_t std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to(c
 }   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to
 
 // @f4 0x1426b1220
-namespace ns_std_vector_Grow_to_19 {
-size_t std_vector_Grow_to_19(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_Price {
+size_t std_vector_Grow_to_Price(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 1808);
     const size_t maxSize = 0x243f6f0243f6f0ULL;
@@ -628,7 +522,7 @@ size_t std_vector_Grow_to_19(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_19
+}   // namespace ns_std_vector_Grow_to_Price
 
 // @f4 0x1426b1280
 namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to {
@@ -649,8 +543,8 @@ size_t std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to(c
 }   // namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to
 
 // @f4 0x1426b12e0
-namespace ns_std_vector_Grow_to_20 {
-size_t std_vector_Grow_to_20(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_UgcComment {
+size_t std_vector_Grow_to_UgcComment(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 1184);
     const size_t maxSize = 0x3759f22983759fULL;
@@ -664,10 +558,10 @@ size_t std_vector_Grow_to_20(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_20
+}   // namespace ns_std_vector_Grow_to_UgcComment
 
 // @f4 0x1426b1340
-namespace ns_std_vector_Grow_to_21 {
+namespace ns_std_vector_Grow_to_UgcContent {
 struct LargeRecord
 {
     unsigned char storage[49120];
@@ -679,10 +573,10 @@ struct LargeRecordVector
     LargeRecord* last;
     LargeRecord* limit;
 
-    size_t std_vector_Grow_to_21(size_t required) const;
+    size_t std_vector_Grow_to_UgcContent(size_t required) const;
 };
 
-size_t LargeRecordVector::std_vector_Grow_to_21(size_t required) const
+size_t LargeRecordVector::std_vector_Grow_to_UgcContent(size_t required) const
 {
     size_t capacity = limit - first;
     const size_t maxCapacity = size_t(-1) / sizeof(LargeRecord);
@@ -691,10 +585,10 @@ size_t LargeRecordVector::std_vector_Grow_to_21(size_t required) const
         capacity = required;
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_21
+}   // namespace ns_std_vector_Grow_to_UgcContent
 
 // @f4 0x1426b13a0
-namespace ns_std_vector_Grow_to_22 {
+namespace ns_std_vector_Grow_to_UgcNotification {
 struct Element {
     char data[0x200];
 };
@@ -705,7 +599,7 @@ struct Vector {
 };
 
 // The capacity to grow to for count 512-byte elements (half again, at least count).
-size_t std_vector_Grow_to_22(const Vector* vector, size_t count)
+size_t std_vector_Grow_to_UgcNotification(const Vector* vector, size_t count)
 {
     size_t capacity = vector->end - vector->first;
     capacity = 0x7FFFFFFFFFFFFF - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
@@ -714,10 +608,10 @@ size_t std_vector_Grow_to_22(const Vector* vector, size_t count)
     }
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_22
+}   // namespace ns_std_vector_Grow_to_UgcNotification
 
 // @f4 0x1426b13e0
-namespace ns_std_vector_Grow_to_23 {
+namespace ns_std_vector_Grow_to_UgcReleaseNote {
 struct Element {
     char data[0x330];
 };
@@ -728,7 +622,7 @@ struct Vector {
 };
 
 // The capacity to grow to for count 0x330-byte elements (half again, at least count).
-size_t std_vector_Grow_to_23(Vector* vector, size_t count)
+size_t std_vector_Grow_to_UgcReleaseNote(Vector* vector, size_t count)
 {
     size_t capacity = vector->end - vector->first;
     capacity = 0x50505050505050 - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
@@ -737,7 +631,7 @@ size_t std_vector_Grow_to_23(Vector* vector, size_t count)
     }
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_23
+}   // namespace ns_std_vector_Grow_to_UgcReleaseNote
 
 // @f4 0x1426b1440
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Inside {
@@ -776,26 +670,26 @@ bool std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Inside(Ob
 }   // namespace ns_std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Inside
 
 // @f4 0x1426b14c0
-namespace ns_std_vector_Inside_bnet_UgcNotification {
+namespace ns_std_vector_Inside_UgcNotification {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_UgcNotification(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_UgcNotification
+bool std_vector_Inside_UgcNotification(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_UgcNotification
 
 // @f4 0x1426b14e0
-namespace ns_std_vector_Inside_bnet_UgcReleaseNote {
+namespace ns_std_vector_Inside_UgcReleaseNote {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_UgcReleaseNote(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_UgcReleaseNote
+bool std_vector_Inside_UgcReleaseNote(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_UgcReleaseNote
 
 // @f4 0x1426b1500
-namespace ns_std_vector_Make_iter_7 {
-// std_vector_Make_iter_7: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_FixedString_10 {
+// std_vector_Make_iter_FixedString_10: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -806,18 +700,18 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_7(void* a_value);
+    Result std_vector_Make_iter_FixedString_10(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_7(void* a_value)
+Result Object::std_vector_Make_iter_FixedString_10(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_7
+}   // namespace ns_std_vector_Make_iter_FixedString_10
 
 // @f4 0x1426b1510
-namespace ns_std_vector_Make_iter_8 {
-// std_vector_Make_iter_8: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_MediaImage {
+// std_vector_Make_iter_MediaImage: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -828,18 +722,18 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_8(void* a_value);
+    Result std_vector_Make_iter_MediaImage(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_8(void* a_value)
+Result Object::std_vector_Make_iter_MediaImage(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_8
+}   // namespace ns_std_vector_Make_iter_MediaImage
 
 // @f4 0x1426b1520
-namespace ns_std_vector_Make_iter_9 {
-// std_vector_Make_iter_9: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_MediaImageFile {
+// std_vector_Make_iter_MediaImageFile: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -850,18 +744,18 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_9(void* a_value);
+    Result std_vector_Make_iter_MediaImageFile(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_9(void* a_value)
+Result Object::std_vector_Make_iter_MediaImageFile(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_9
+}   // namespace ns_std_vector_Make_iter_MediaImageFile
 
 // @f4 0x1426b1530
-namespace ns_std_vector_Make_iter_10 {
-// std_vector_Make_iter_10: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_MediaLink {
+// std_vector_Make_iter_MediaLink: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -872,18 +766,18 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_10(void* a_value);
+    Result std_vector_Make_iter_MediaLink(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_10(void* a_value)
+Result Object::std_vector_Make_iter_MediaLink(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_10
+}   // namespace ns_std_vector_Make_iter_MediaLink
 
 // @f4 0x1426b1540
-namespace ns_std_vector_Make_iter_11 {
-// std_vector_Make_iter_11: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_VCCS {
+// std_vector_Make_iter_VCCS: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -894,18 +788,18 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_11(void* a_value);
+    Result std_vector_Make_iter_VCCS(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_11(void* a_value)
+Result Object::std_vector_Make_iter_VCCS(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_11
+}   // namespace ns_std_vector_Make_iter_VCCS
 
 // @f4 0x1426b1550
-namespace ns_std_vector_Make_iter_12 {
-// std_vector_Make_iter_12: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
+namespace ns_std_vector_Make_iter_UgcReleaseNote {
+// std_vector_Make_iter_UgcReleaseNote: wraps the given pointer in a handle-sized result (returned through the caller's buffer).
 // src: reasoned (name unknown)
 struct Result {
     Result(void* a_value) : value(a_value) {}
@@ -916,89 +810,89 @@ struct Result {
 struct Object {
     uint64_t unk00;  // 00
 
-    Result std_vector_Make_iter_12(void* a_value);
+    Result std_vector_Make_iter_UgcReleaseNote(void* a_value);
 };
 
-Result Object::std_vector_Make_iter_12(void* a_value)
+Result Object::std_vector_Make_iter_UgcReleaseNote(void* a_value)
 {
     return Result(a_value);
 }
-}   // namespace ns_std_vector_Make_iter_12
+}   // namespace ns_std_vector_Make_iter_UgcReleaseNote
 
 // @f4 0x1426b1560
-namespace ns_std_vector_Orphan_range_bnet_MediaImage_bnet_MediaImage {
+namespace ns_std_vector_Orphan_range_MediaImage {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_MediaImage_bnet_MediaImage()
+void std_vector_Orphan_range_MediaImage()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_MediaImage_bnet_MediaImage
+}   // namespace ns_std_vector_Orphan_range_MediaImage
 
 // @f4 0x1426b1570
-namespace ns_std_vector_Orphan_range_bnet_MediaImageFile_bnet_MediaImageFile {
+namespace ns_std_vector_Orphan_range_MediaImageFile {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_MediaImageFile_bnet_MediaImageFile()
+void std_vector_Orphan_range_MediaImageFile()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_MediaImageFile_bnet_MediaImageFile
+}   // namespace ns_std_vector_Orphan_range_MediaImageFile
 
 // @f4 0x1426b1580
-namespace ns_std_vector_Orphan_range_bnet_MediaLink_bnet_MediaLink {
+namespace ns_std_vector_Orphan_range_MediaLink {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_MediaLink_bnet_MediaLink()
+void std_vector_Orphan_range_MediaLink()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_MediaLink_bnet_MediaLink
+}   // namespace ns_std_vector_Orphan_range_MediaLink
 
 // @f4 0x1426b1590
-namespace ns_std_vector_Orphan_range_bnet_VCCS_Price_bnet_VCCS_Price {
+namespace ns_std_vector_Orphan_range_Price {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_VCCS_Price_bnet_VCCS_Price()
+void std_vector_Orphan_range_Price()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_VCCS_Price_bnet_VCCS_Price
+}   // namespace ns_std_vector_Orphan_range_Price
 
 // @f4 0x1426b15a0
-namespace ns_std_vector_Orphan_range_bnet_UgcAuthor_bnet_UgcAuthor {
+namespace ns_std_vector_Orphan_range_UgcAuthor {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_UgcAuthor_bnet_UgcAuthor()
+void std_vector_Orphan_range_UgcAuthor()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_UgcAuthor_bnet_UgcAuthor
+}   // namespace ns_std_vector_Orphan_range_UgcAuthor
 
 // @f4 0x1426b15b0
-namespace ns_std_vector_Orphan_range_bnet_UgcComment_bnet_UgcComment {
+namespace ns_std_vector_Orphan_range_UgcComment {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_UgcComment_bnet_UgcComment()
+void std_vector_Orphan_range_UgcComment()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_UgcComment_bnet_UgcComment
+}   // namespace ns_std_vector_Orphan_range_UgcComment
 
 // @f4 0x1426b15c0
-namespace ns_std_vector_Orphan_range_bnet_UgcContent_bnet_UgcContent {
+namespace ns_std_vector_Orphan_range_UgcContent {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_UgcContent_bnet_UgcContent()
+void std_vector_Orphan_range_UgcContent()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_UgcContent_bnet_UgcContent
+}   // namespace ns_std_vector_Orphan_range_UgcContent
 
 // @f4 0x1426b15d0
-namespace ns_std_vector_Orphan_range_bnet_UgcNotification_bnet_UgcNotification {
+namespace ns_std_vector_Orphan_range_UgcNotification {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_UgcNotification_bnet_UgcNotification()
+void std_vector_Orphan_range_UgcNotification()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_UgcNotification_bnet_UgcNotification
+}   // namespace ns_std_vector_Orphan_range_UgcNotification
 
 // @f4 0x1426b15e0
-namespace ns_std_vector_Orphan_range_bnet_UgcReleaseNote_bnet_UgcReleaseNote {
+namespace ns_std_vector_Orphan_range_UgcReleaseNote {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_UgcReleaseNote_bnet_UgcReleaseNote()
+void std_vector_Orphan_range_UgcReleaseNote()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_UgcReleaseNote_bnet_UgcReleaseNote
+}   // namespace ns_std_vector_Orphan_range_UgcReleaseNote
 
 // @f4 0x1426b15f0
-namespace ns_std_vector_Reallocate_23 {
+namespace ns_std_vector_Reallocate_Price {
 // std::vector<bnet element (0x710 bytes), bnet allocator>::_Reallocate
 struct Elem
 {
@@ -1015,22 +909,22 @@ struct Alloc
     void deallocate(StatusEntry* _Ptr, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper(_Ptr); }
 };
 struct NonscalarTag {};
-inline NonscalarTag _Ptr_cat_1426b15f0(StatusEntry*, StatusEntry*)
+inline NonscalarTag Ptr_cat(StatusEntry*, StatusEntry*)
 {
     NonscalarTag _Cat;
     return _Cat;
 }
 
 class StatusEntryVector;
-StatusEntry* std_Uninit_move_30(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
-inline StatusEntry* _Uninitialized_move_1426b15f0(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
+StatusEntry* std_Uninit_move_Price(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
+inline StatusEntry* Uninitialized_move(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
 {
-    return std_Uninit_move_30(_First, _Last, _Dest, _Al, (StatusEntry*)0, _Ptr_cat_1426b15f0(_First, _Dest));
+    return std_Uninit_move_Price(_First, _Last, _Dest, _Al, (StatusEntry*)0, Ptr_cat(_First, _Dest));
 }
 void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_VCCS_Price(StatusEntry* _First, StatusEntry* _Last, Alloc& _Al, NonscalarTag _Tag) throw(); // _Destroy_range
-inline void _Destroy_range_1426b15f0(StatusEntry* _First, StatusEntry* _Last, Alloc& _Al)
+inline void Destroy_range(StatusEntry* _First, StatusEntry* _Last, Alloc& _Al)
 {
-    std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_VCCS_Price(_First, _Last, _Al, _Ptr_cat_1426b15f0(_First, _Last));
+    std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_VCCS_Price(_First, _Last, _Al, Ptr_cat(_First, _Last));
 }
 
 class StatusEntryVector
@@ -1040,21 +934,21 @@ public:
     unsigned __int64 size() const { return _Mylast - _Myfirst; }
     StatusEntry* _Umove(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Ptr)
     {
-        return _Uninitialized_move_1426b15f0(_First, _Last, _Ptr, _Getal());
+        return Uninitialized_move(_First, _Last, _Ptr, _Getal());
     }
     void _Destroy(StatusEntry* _First, StatusEntry* _Last)
     {
         Alloc _Alval(_Getal());
-        _Destroy_range_1426b15f0(_First, _Last, _Alval);
+        Destroy_range(_First, _Last, _Alval);
     }
-    void std_vector_Reallocate_23(unsigned __int64 _Count); // _Reallocate
+    void std_vector_Reallocate_Price(unsigned __int64 _Count); // _Reallocate
 
     StatusEntry* _Myfirst;
     StatusEntry* _Mylast;
     StatusEntry* _Myend;
 };
 
-void StatusEntryVector::std_vector_Reallocate_23(unsigned __int64 _Count)
+void StatusEntryVector::std_vector_Reallocate_Price(unsigned __int64 _Count)
 {
     Alloc _Al = _Getal();
     StatusEntry* _Ptr = _Al.allocate(_Count);
@@ -1077,10 +971,10 @@ void StatusEntryVector::std_vector_Reallocate_23(unsigned __int64 _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_23
+}   // namespace ns_std_vector_Reallocate_Price
 
 // @f4 0x1426b16d0
-namespace ns_std_vector_Reallocate_24 {
+namespace ns_std_vector_Reallocate_UgcAuthor {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -1101,13 +995,13 @@ struct FixedString {
 };
 struct StringAllocator {};
 struct MoveTag {};
-FixedString* std_Uninit_move_31(FixedString* first, FixedString* last,
+FixedString* std_Uninit_move_UgcAuthor(FixedString* first, FixedString* last,
     FixedString* destination, StringAllocator& alloc, FixedString*, MoveTag);
 
 inline FixedString* MoveRange(FixedString* begin, FixedString* end, FixedString* out) {
     StringAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_31(begin,end,out,alloc,nullptr,tag);
+    return std_Uninit_move_UgcAuthor(begin,end,out,alloc,nullptr,tag);
 }
 struct FixedStringVector {
     FixedString* first;
@@ -1136,10 +1030,10 @@ void FixedStringVector::Reallocate(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_24
+}   // namespace ns_std_vector_Reallocate_UgcAuthor
 
 // @f4 0x1426b17e0
-namespace ns_std_vector_Reallocate_25 {
+namespace ns_std_vector_Reallocate_UgcComment {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -1153,22 +1047,22 @@ typedef Elem Element;
 static_assert(sizeof(Element) == 0x4a0, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_32(Element* first, Element* last,
+Element* std_Uninit_move_UgcComment(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_32(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_UgcComment(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_25(size_t count);
+    void std_vector_Reallocate_UgcComment(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_25(size_t count) {
+void Vector::std_vector_Reallocate_UgcComment(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -1187,10 +1081,10 @@ void Vector::std_vector_Reallocate_25(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_25
+}   // namespace ns_std_vector_Reallocate_UgcComment
 
 // @f4 0x1426b18d0
-namespace ns_std_vector_Reallocate_26 {
+namespace ns_std_vector_Reallocate_UgcContent {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -1204,22 +1098,22 @@ typedef Elem Element;
 static_assert(sizeof(Element) == 0xbfe0, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_33(Element* first, Element* last,
+Element* std_Uninit_move_UgcContent(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_33(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_UgcContent(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_26(size_t count);
+    void std_vector_Reallocate_UgcContent(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_26(size_t count) {
+void Vector::std_vector_Reallocate_UgcContent(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -1238,10 +1132,10 @@ void Vector::std_vector_Reallocate_26(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_26
+}   // namespace ns_std_vector_Reallocate_UgcContent
 
 // @f4 0x1426b19c0
-namespace ns_std_vector_Reallocate_27 {
+namespace ns_std_vector_Reallocate_UgcNotification {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -1255,22 +1149,22 @@ typedef Elem Element;
 static_assert(sizeof(Element) == 0x200, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_34(Element* first, Element* last,
+Element* std_Uninit_move_UgcNotification(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_34(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_UgcNotification(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_27(size_t count);
+    void std_vector_Reallocate_UgcNotification(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_27(size_t count) {
+void Vector::std_vector_Reallocate_UgcNotification(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -1289,10 +1183,10 @@ void Vector::std_vector_Reallocate_27(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_27
+}   // namespace ns_std_vector_Reallocate_UgcNotification
 
 // @f4 0x1426b1a90
-namespace ns_std_vector_Reallocate_28 {
+namespace ns_std_vector_Reallocate_UgcReleaseNote {
 // src: reasoned (VS2012 std::vector<T>::_Reallocate, in this unit)
 // Grows the storage of a vector of 0x330-byte elements: moves the elements into a new block from the
 // unit's allocation hook, destroys the old ones and frees the old block.
@@ -1331,7 +1225,7 @@ inline _Nonscalar_ptr_iterator_tag _Ptr_cat(Element*&, Element*&)
 }
 
 // std::_Uninit_move<Element*, Element*, ElementAllocator, Element>
-Element* std_Uninit_move_35(Element* _First, Element* _Last, Element* _Dest,
+Element* std_Uninit_move_UgcReleaseNote(Element* _First, Element* _Last, Element* _Dest,
                             ElementAllocator& _Al, Element* _Valty, _Nonscalar_ptr_iterator_tag _Tag);
 
 class ElementVector
@@ -1357,7 +1251,7 @@ void ElementVector::_Reallocate(size_t _Count)
     Element* _Ptr = _Al.allocate(_Count);
 
     try {
-        std_Uninit_move_35(_Myfirst, _Mylast, _Ptr, _Al, (Element*)0, _Ptr_cat(_Myfirst, _Ptr));
+        std_Uninit_move_UgcReleaseNote(_Myfirst, _Mylast, _Ptr, _Al, (Element*)0, _Ptr_cat(_Myfirst, _Ptr));
     } catch (...) {
         _Al.deallocate(_Ptr, _Count);
         throw;
@@ -1373,10 +1267,10 @@ void ElementVector::_Reallocate(size_t _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_28
+}   // namespace ns_std_vector_Reallocate_UgcReleaseNote
 
 // @f4 0x1426b1b80
-namespace ns_std_vector_Reserve_41 {
+namespace ns_std_vector_Reserve_Price {
 // std::vector<bnet::VCCS::Price,bnet::_impl::StdAllocator<bnet::VCCS::Price>>::_Reserve(unsigned___int64)  // src: modding community (Buffout 4 PDB)
 struct bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector {
     // bnet::VCCS::Price,bnet::_impl::StdAllocator<bnet::VCCS::Price>: 1808 bytes (from max_size()).  src: modding community (Buffout 4 PDB)
@@ -1391,9 +1285,9 @@ struct bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector {
 
     void _Reserve(size_t count);
     // std::vector::_Grow_to  // src: modding community (Buffout 4 PDB)
-    size_t std_vector_Grow_to_19(size_t count) const;
+    size_t std_vector_Grow_to_Price(size_t count) const;
     // std::vector::_Reallocate  // src: modding community (Buffout 4 PDB)
-    void std_vector_Reallocate_23(size_t count);
+    void std_vector_Reallocate_Price(size_t count);
 
     Item* _Myfirst;
     Item* _Mylast;
@@ -1406,13 +1300,13 @@ void bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector::_Reserve(siz
     if (_Unused_capacity() < count) {
         if (max_size() - size() < count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate_23(std_vector_Grow_to_19(size() + count));
+        std_vector_Reallocate_Price(std_vector_Grow_to_Price(size() + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_41
+}   // namespace ns_std_vector_Reserve_Price
 
 // @f4 0x1426b1c20
-namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve_u_int64 {
+namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1425,23 +1319,23 @@ struct Vector {
     Element* end;
 };
 size_t std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to(Vector* vector, size_t count);
-void std_vector_Reallocate_24(Vector* vector, size_t capacity);
+void std_vector_Reallocate_UgcAuthor(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x48-byte elements (growth from std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to, reallocation by std_vector_Reallocate_24).
-void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve_u_int64(Vector* vector, size_t count)
+// Makes room for count more 0x48-byte elements (growth from std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to, reallocation by std_vector_Reallocate_UgcAuthor).
+void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x38E38E38E38E38E - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_24(vector, std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to(vector, size + count));
+        std_vector_Reallocate_UgcAuthor(vector, std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Grow_to(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve_u_int64
+}   // namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve
 
 // @f4 0x1426b1cc0
-namespace ns_std_vector_Reserve_42 {
+namespace ns_std_vector_Reserve_UgcComment {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1453,24 +1347,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_20(Vector* vector, size_t count);
-void std_vector_Reallocate_25(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_UgcComment(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcComment(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x4a0-byte elements (growth from std_vector_Grow_to_20, reallocation by std_vector_Reallocate_25).
-void std_vector_Reserve_30(Vector* vector, size_t count)
+// Makes room for count more 0x4a0-byte elements (growth from std_vector_Grow_to_UgcComment, reallocation by std_vector_Reallocate_UgcComment).
+void std_vector_Reserve_UgcComment(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x3759F22983759F - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_25(vector, std_vector_Grow_to_20(vector, size + count));
+        std_vector_Reallocate_UgcComment(vector, std_vector_Grow_to_UgcComment(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_42
+}   // namespace ns_std_vector_Reserve_UgcComment
 
 // @f4 0x1426b1d60
-namespace ns_std_vector_Reserve_43 {
+namespace ns_std_vector_Reserve_UgcContent {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1482,24 +1376,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_21(Vector* vector, size_t count);
-void std_vector_Reallocate_26(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_UgcContent(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcContent(Vector* vector, size_t capacity);
 
-// Makes room for count more 0xbfe0-byte elements (growth from std_vector_Grow_to_21, reallocation by std_vector_Reallocate_26).
-void std_vector_Reserve_31(Vector* vector, size_t count)
+// Makes room for count more 0xbfe0-byte elements (growth from std_vector_Grow_to_UgcContent, reallocation by std_vector_Reallocate_UgcContent).
+void std_vector_Reserve_UgcContent(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x1558E42606566 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_26(vector, std_vector_Grow_to_21(vector, size + count));
+        std_vector_Reallocate_UgcContent(vector, std_vector_Grow_to_UgcContent(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_43
+}   // namespace ns_std_vector_Reserve_UgcContent
 
 // @f4 0x1426b1e00
-namespace ns_std_vector_Reserve_44 {
+namespace ns_std_vector_Reserve_UgcNotification {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1511,7 +1405,7 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_27(Vector* vector, size_t capacity);
+void std_vector_Reallocate_UgcNotification(Vector* vector, size_t capacity);
 
 // The capacity to grow to for count elements (half again, at least count).
 inline size_t GrowTo(const Vector* vector, size_t count)
@@ -1524,21 +1418,21 @@ inline size_t GrowTo(const Vector* vector, size_t count)
     return capacity;
 }
 
-// Makes room for count more 0x200-byte elements (reallocation by std_vector_Reallocate_27).
-void std_vector_Reserve_32(Vector* vector, size_t count)
+// Makes room for count more 0x200-byte elements (reallocation by std_vector_Reallocate_UgcNotification).
+void std_vector_Reserve_UgcNotification(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x7FFFFFFFFFFFFF - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_27(vector, GrowTo(vector, size + count));
+        std_vector_Reallocate_UgcNotification(vector, GrowTo(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_44
+}   // namespace ns_std_vector_Reserve_UgcNotification
 
 // @f4 0x1426b1e90
-namespace ns_std_vector_Reserve_45 {
+namespace ns_std_vector_Reserve_UgcReleaseNote {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -1550,21 +1444,21 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_23(Vector* vector, size_t count);
-void std_vector_Reallocate_28(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_UgcReleaseNote(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcReleaseNote(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x330-byte elements (growth from std_vector_Grow_to_23, reallocation by std_vector_Reallocate_28).
-void std_vector_Reserve_33(Vector* vector, size_t count)
+// Makes room for count more 0x330-byte elements (growth from std_vector_Grow_to_UgcReleaseNote, reallocation by std_vector_Reallocate_UgcReleaseNote).
+void std_vector_Reserve_UgcReleaseNote(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x50505050505050 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_28(vector, std_vector_Grow_to_23(vector, size + count));
+        std_vector_Reallocate_UgcReleaseNote(vector, std_vector_Grow_to_UgcReleaseNote(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_45
+}   // namespace ns_std_vector_Reserve_UgcReleaseNote
 
 // @f4 0x1426b20c0
 namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_Xlen {
@@ -1577,15 +1471,15 @@ void std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_Xlen()
 }   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_Xlen
 
 // @f4 0x1426b20e0
-namespace ns_std_vector_Xlen_24 {
-// std_vector_Xlen_24: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_MediaImageFile {
+// std_vector_Xlen_MediaImageFile: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_24()
+void std_vector_Xlen_MediaImageFile()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_24
+}   // namespace ns_std_vector_Xlen_MediaImageFile
 
 // @f4 0x1426b2100
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Xlen {
@@ -1632,121 +1526,121 @@ void std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Xlen()
 }   // namespace ns_std_vector_bnet_UgcContent_bnet_impl_StdAllocator_bnet_UgcContent_Xlen
 
 // @f4 0x1426b2180
-namespace ns_std_vector_Xlen_25 {
-// std_vector_Xlen_25: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_UgcNotification {
+// std_vector_Xlen_UgcNotification: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_25()
+void std_vector_Xlen_UgcNotification()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_25
+}   // namespace ns_std_vector_Xlen_UgcNotification
 
 // @f4 0x1426b21a0
-namespace ns_std_vector_Xlen_26 {
-// std_vector_Xlen_26: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_UgcReleaseNote {
+// std_vector_Xlen_UgcReleaseNote: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_26()
+void std_vector_Xlen_UgcReleaseNote()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_26
+}   // namespace ns_std_vector_Xlen_UgcReleaseNote
 
 // @f4 0x1426b2540
-namespace ns_std_move_iterator_base {
-void* std_move_iterator_base(void* src, void* dst)
+namespace ns_std_move_iterator_base_FixedString_10 {
+void* std_move_iterator_base_FixedString_10(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base
+}   // namespace ns_std_move_iterator_base_FixedString_10
 
 // @f4 0x1426b2550
-namespace ns_std_move_iterator_base_2 {
-struct std_move_iterator_base_2_Value {
+namespace ns_std_move_iterator_base_FixedString_64 {
+struct std_move_iterator_base_FixedString_64_Value {
     uint64_t data;
 };
 
 // Copies the value into the output and returns the output.
-std_move_iterator_base_2_Value* std_move_iterator_base_2(const std_move_iterator_base_2_Value* source, std_move_iterator_base_2_Value* output)
+std_move_iterator_base_FixedString_64_Value* std_move_iterator_base_FixedString_64(const std_move_iterator_base_FixedString_64_Value* source, std_move_iterator_base_FixedString_64_Value* output)
 {
     output->data = source->data;
     return output;
 }
-}   // namespace ns_std_move_iterator_base_2
+}   // namespace ns_std_move_iterator_base_FixedString_64
 
 // @f4 0x1426b2560
-namespace ns_std_move_iterator_base_3 {
-void* std_move_iterator_base_3(void* src, void* dst)
+namespace ns_std_move_iterator_base_FixedString_128 {
+void* std_move_iterator_base_FixedString_128(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_3
+}   // namespace ns_std_move_iterator_base_FixedString_128
 
 // @f4 0x1426b2570
-namespace ns_std_move_iterator_base_4 {
-void* std_move_iterator_base_4(void* src, void* dst)
+namespace ns_std_move_iterator_base_MediaImage {
+void* std_move_iterator_base_MediaImage(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_4
+}   // namespace ns_std_move_iterator_base_MediaImage
 
 // @f4 0x1426b2580
-namespace ns_std_move_iterator_base_5 {
-void* std_move_iterator_base_5(void* src, void* dst)
+namespace ns_std_move_iterator_base_MediaImageFile {
+void* std_move_iterator_base_MediaImageFile(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_5
+}   // namespace ns_std_move_iterator_base_MediaImageFile
 
 // @f4 0x1426b2590
-namespace ns_std_move_iterator_base_6 {
-void* std_move_iterator_base_6(void* src, void* dst)
+namespace ns_std_move_iterator_base_MediaLink {
+void* std_move_iterator_base_MediaLink(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_6
+}   // namespace ns_std_move_iterator_base_MediaLink
 
 // @f4 0x1426b25a0
-namespace ns_std_move_iterator_base_7 {
-void* std_move_iterator_base_7(void* src, void* dst)
+namespace ns_std_move_iterator_base_VCCS {
+void* std_move_iterator_base_VCCS(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_7
+}   // namespace ns_std_move_iterator_base_VCCS
 
 // @f4 0x1426b25b0
-namespace ns_std_move_iterator_base_8 {
-void* std_move_iterator_base_8(void* src, void* dst)
+namespace ns_std_move_iterator_base_UgcReleaseNote {
+void* std_move_iterator_base_UgcReleaseNote(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_8
+}   // namespace ns_std_move_iterator_base_UgcReleaseNote
 
 // @f4 0x1426b25c0
-namespace ns_std_move_iterator_base_9 {
-void* std_move_iterator_base_9(void* src, void* dst)
+namespace ns_std_move_iterator_base_Platform {
+void* std_move_iterator_base_Platform(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_move_iterator_base_9
+}   // namespace ns_std_move_iterator_base_Platform
 
 // @f4 0x1426b25f0
-namespace ns_std_vector_begin {
-void* std_vector_begin(void* src, void* dst)
+namespace ns_std_vector_begin_FixedString {
+void* std_vector_begin_FixedString(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_begin
+}   // namespace ns_std_vector_begin_FixedString
 
 // @f4 0x1426b2600
 namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_begin {
@@ -1758,13 +1652,13 @@ void* std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_begin(vo
 }   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_begin
 
 // @f4 0x1426b2610
-namespace ns_std_vector_begin_2 {
-void* std_vector_begin_2(void* src, void* dst)
+namespace ns_std_vector_begin_MediaImageFile {
+void* std_vector_begin_MediaImageFile(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_begin_2
+}   // namespace ns_std_vector_begin_MediaImageFile
 
 // @f4 0x1426b2620
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_begin {
@@ -1785,16 +1679,16 @@ void* std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_begin(vo
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_begin
 
 // @f4 0x1426b2640
-namespace ns_std_vector_begin_3 {
-void* std_vector_begin_3(void* src, void* dst)
+namespace ns_std_vector_begin_UgcReleaseNote {
+void* std_vector_begin_UgcReleaseNote(void* src, void* dst)
 {
     *(void**)dst = *(void**)src;
     return dst;
 }
-}   // namespace ns_std_vector_begin_3
+}   // namespace ns_std_vector_begin_UgcReleaseNote
 
 // @f4 0x1426b28f0
-namespace ns_std_vector_capacity_2 {
+namespace ns_std_vector_capacity_MediaImage {
 // A vector of 1264-byte entries: first, last, end of storage.
 struct EntryVector
 {
@@ -1802,18 +1696,18 @@ struct EntryVector
 	char* m_last;   // 08
 	char* m_end;    // 10
 
-	__int64 std_vector_capacity_2() const;
+	__int64 std_vector_capacity_MediaImage() const;
 };
 
 // Capacity: the entries the storage holds, 1264 bytes each.
-__int64 EntryVector::std_vector_capacity_2() const
+__int64 EntryVector::std_vector_capacity_MediaImage() const
 {
 	return (m_end - m_first) / 1264;
 }
-}   // namespace ns_std_vector_capacity_2
+}   // namespace ns_std_vector_capacity_MediaImage
 
 // @f4 0x1426b2920
-namespace ns_std_vector_capacity_3 {
+namespace ns_std_vector_capacity_MediaImageFile {
 // A vector of 376-byte entries: first, last, end of storage.
 struct EntryVector
 {
@@ -1821,15 +1715,15 @@ struct EntryVector
 	char* m_last;   // 08
 	char* m_end;    // 10
 
-	__int64 std_vector_capacity_3() const;
+	__int64 std_vector_capacity_MediaImageFile() const;
 };
 
 // Capacity: the entries the storage holds, 376 bytes each.
-__int64 EntryVector::std_vector_capacity_3() const
+__int64 EntryVector::std_vector_capacity_MediaImageFile() const
 {
 	return (m_end - m_first) / 376;
 }
-}   // namespace ns_std_vector_capacity_3
+}   // namespace ns_std_vector_capacity_MediaImageFile
 
 // @f4 0x1426b2950
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_capacity {
@@ -1869,7 +1763,7 @@ ptrdiff_t std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_capaci
 }   // namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_capacity
 
 // @f4 0x1426b29b0
-namespace ns_std_vector_capacity_4 {
+namespace ns_std_vector_capacity_UgcComment {
 // A vector of 1184-byte entries: first, last, end of storage.
 struct EntryVector
 {
@@ -1877,18 +1771,18 @@ struct EntryVector
 	char* m_last;   // 08
 	char* m_end;    // 10
 
-	__int64 std_vector_capacity_4() const;
+	__int64 std_vector_capacity_UgcComment() const;
 };
 
 // Capacity: the entries the storage holds, 1184 bytes each.
-__int64 EntryVector::std_vector_capacity_4() const
+__int64 EntryVector::std_vector_capacity_UgcComment() const
 {
 	return (m_end - m_first) / 1184;
 }
-}   // namespace ns_std_vector_capacity_4
+}   // namespace ns_std_vector_capacity_UgcComment
 
 // @f4 0x1426b29e0
-namespace ns_std_vector_capacity_5 {
+namespace ns_std_vector_capacity_UgcContent {
 struct Buffer
 {
     const uint8_t* begin;
@@ -1896,14 +1790,14 @@ struct Buffer
     const uint8_t* end;
 };
 
-int64_t std_vector_capacity_5(const Buffer* buffer)
+int64_t std_vector_capacity_UgcContent(const Buffer* buffer)
 {
     return (buffer->end - buffer->begin) / 49120;
 }
-}   // namespace ns_std_vector_capacity_5
+}   // namespace ns_std_vector_capacity_UgcContent
 
 // @f4 0x1426b2a10
-namespace ns_std_vector_capacity_6 {
+namespace ns_std_vector_capacity_UgcNotification {
 struct Block {
     char data[0x200];
 };
@@ -1914,14 +1808,14 @@ struct Object {
 };
 
 // Number of 0x200-byte blocks between begin and end.
-ptrdiff_t std_vector_capacity_6(Object* object)
+ptrdiff_t std_vector_capacity_UgcNotification(Object* object)
 {
     return object->end - object->begin;
 }
-}   // namespace ns_std_vector_capacity_6
+}   // namespace ns_std_vector_capacity_UgcNotification
 
 // @f4 0x1426b2a20
-namespace ns_std_vector_capacity_7 {
+namespace ns_std_vector_capacity_UgcReleaseNote {
 // A 816-byte element.
 struct Element816 {
     uint64_t unk000;
@@ -2028,26 +1922,26 @@ struct Element816 {
     uint64_t unk328;
 };
 
-// std_vector_capacity_7: std::vector::capacity for 816-byte elements.  src: reasoned name (placeholder kept)
-size_t std_vector_capacity_7(const std::vector<Element816>* items)
+// std_vector_capacity_UgcReleaseNote: std::vector::capacity for 816-byte elements.  src: reasoned name (placeholder kept)
+size_t std_vector_capacity_UgcReleaseNote(const std::vector<Element816>* items)
 {
     return items->capacity();
 }
-}   // namespace ns_std_vector_capacity_7
+}   // namespace ns_std_vector_capacity_UgcReleaseNote
 
 // @f4 0x1426b2f60
-namespace ns_std_vector_end {
+namespace ns_std_vector_end_FixedString {
 struct PointerStruct {
     void* padding;
     void* data;
 };
 
-void* std_vector_end(PointerStruct* src, void* dst)
+void* std_vector_end_FixedString(PointerStruct* src, void* dst)
 {
     *(void**)dst = src->data;
     return dst;
 }
-}   // namespace ns_std_vector_end
+}   // namespace ns_std_vector_end_FixedString
 
 // @f4 0x1426b2f70
 namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_end {
@@ -2064,18 +1958,18 @@ void* std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_end(Poin
 }   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_end
 
 // @f4 0x1426b2f80
-namespace ns_std_vector_end_2 {
+namespace ns_std_vector_end_MediaImageFile {
 struct PointerStruct {
     void* padding;
     void* data;
 };
 
-void* std_vector_end_2(PointerStruct* src, void* dst)
+void* std_vector_end_MediaImageFile(PointerStruct* src, void* dst)
 {
     *(void**)dst = src->data;
     return dst;
 }
-}   // namespace ns_std_vector_end_2
+}   // namespace ns_std_vector_end_MediaImageFile
 
 // @f4 0x1426b2f90
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_end {
@@ -2106,21 +2000,21 @@ void* std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_end(Poin
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_end
 
 // @f4 0x1426b2fb0
-namespace ns_std_vector_end_3 {
+namespace ns_std_vector_end_UgcReleaseNote {
 struct PointerStruct {
     void* padding;
     void* data;
 };
 
-void* std_vector_end_3(PointerStruct* src, void* dst)
+void* std_vector_end_UgcReleaseNote(PointerStruct* src, void* dst)
 {
     *(void**)dst = src->data;
     return dst;
 }
-}   // namespace ns_std_vector_end_3
+}   // namespace ns_std_vector_end_UgcReleaseNote
 
 // @f4 0x1426b2fc0
-namespace ns_std_vector_erase_10 {
+namespace ns_std_vector_erase_FixedString_10 {
 struct Entry {
     void* object;
     void (*release)(void*);
@@ -2137,29 +2031,29 @@ struct Iterator : IteratorTag {
 struct EntryArray {
     Entry* first;
     Entry* last;
-    Iterator std_vector_erase_10(Iterator from, Iterator to);
+    Iterator std_vector_erase_FixedString_10(Iterator from, Iterator to);
 };
 
-Entry* std_Move_7(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_Destroy_BSModsManager(EntryArray* array, Entry* from, Entry* to);
-void std_vector_clear_BSModsManager(EntryArray* array);
+Entry* std_Move_FixedString_10(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
+void std_vector_Destroy_FixedString_10(EntryArray* array, Entry* from, Entry* to);
+void std_vector_clear_FixedString_10(EntryArray* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_erase_10(Iterator from, Iterator to)
+Iterator EntryArray::std_vector_erase_FixedString_10(Iterator from, Iterator to)
 {
     if (from.position == first && to.position == last) {
-        std_vector_clear_BSModsManager(this);
+        std_vector_clear_FixedString_10(this);
         return from;
     }
     if (from.position != to.position) {
-        Entry* newLast = std_Move_7(to.position, last, from.position, from);
-        std_vector_Destroy_BSModsManager(this, newLast, last);
+        Entry* newLast = std_Move_FixedString_10(to.position, last, from.position, from);
+        std_vector_Destroy_FixedString_10(this, newLast, last);
         last = newLast;
         return from;
     }
     return from;
 }
-}   // namespace ns_std_vector_erase_10
+}   // namespace ns_std_vector_erase_FixedString_10
 
 // @f4 0x1426b3060
 namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_erase {
@@ -2208,7 +2102,7 @@ Iter Vec::std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_eras
 }   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_erase
 
 // @f4 0x1426b3120
-namespace ns_std_vector_erase_11 {
+namespace ns_std_vector_erase_MediaImageFile {
 struct Entry {
     void* object;
     void (*release)(void*);
@@ -2225,49 +2119,49 @@ struct Iterator : IteratorTag {
 struct EntryArray {
     Entry* first;
     Entry* last;
-    Iterator std_vector_erase_11(Iterator from, Iterator to);
+    Iterator std_vector_erase_MediaImageFile(Iterator from, Iterator to);
 };
 
 Entry* std_Move_bnet_MediaImageFile_bnet_MediaImageFile(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(EntryArray* array, Entry* from, Entry* to);
-void std_vector_clear_4(EntryArray* array);
+void std_vector_Destroy_MediaImageFile(EntryArray* array, Entry* from, Entry* to);
+void std_vector_clear_MediaImageFile(EntryArray* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_erase_11(Iterator from, Iterator to)
+Iterator EntryArray::std_vector_erase_MediaImageFile(Iterator from, Iterator to)
 {
     if (from.position == first && to.position == last) {
-        std_vector_clear_4(this);
+        std_vector_clear_MediaImageFile(this);
         return from;
     }
     if (from.position != to.position) {
         Entry* newLast = std_Move_bnet_MediaImageFile_bnet_MediaImageFile(to.position, last, from.position, from);
-        std_vector_Destroy_bnet_MediaImageFile_bnet_MediaImageFile(this, newLast, last);
+        std_vector_Destroy_MediaImageFile(this, newLast, last);
         last = newLast;
         return from;
     }
     return from;
 }
-}   // namespace ns_std_vector_erase_11
+}   // namespace ns_std_vector_erase_MediaImageFile
 
 // @f4 0x1426b31c0
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_erase {
-struct _Elem_1426667f0 {
+struct Elem {
     uint8_t dummy;
 };
 
 struct EmptyTag {};
 
-void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(void* self, _Elem_1426667f0* first, _Elem_1426667f0* last);
-_Elem_1426667f0* std_Move_bnet_MediaLink_bnet_MediaLink(_Elem_1426667f0* first, _Elem_1426667f0* last, _Elem_1426667f0* dest, EmptyTag tag);
+void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(void* self, Elem* first, Elem* last);
+Elem* std_Move_bnet_MediaLink_bnet_MediaLink(Elem* first, Elem* last, Elem* dest, EmptyTag tag);
 
 struct VecIter {
-    _Elem_1426667f0* ptr;
-    VecIter(_Elem_1426667f0* p) : ptr(p) {}
+    Elem* ptr;
+    VecIter(Elem* p) : ptr(p) {}
 };
 
 struct Vec {
-    _Elem_1426667f0* first;
-    _Elem_1426667f0* last;
+    Elem* first;
+    Elem* last;
 
     VecIter std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_erase(VecIter f, VecIter l);
 };
@@ -2279,7 +2173,7 @@ VecIter Vec::std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_era
         last = first;
     } else if (f.ptr != l.ptr) {
         EmptyTag tag;
-        _Elem_1426667f0* newLast = std_Move_bnet_MediaLink_bnet_MediaLink(l.ptr, last, f.ptr, tag);
+        Elem* newLast = std_Move_bnet_MediaLink_bnet_MediaLink(l.ptr, last, f.ptr, tag);
         std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(this, newLast, last);
         last = newLast;
     }
@@ -2334,8 +2228,8 @@ Iter Vec::std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_eras
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_erase
 
 // @f4 0x1426b3330
-namespace ns_std_vector_erase_12 {
-extern "C" void std_vector_clear_5(void* vec);
+namespace ns_std_vector_erase_UgcReleaseNote {
+extern "C" void std_vector_clear_UgcReleaseNote(void* vec);
 
 struct NonscalarPtrIteratorTag
 {
@@ -2360,13 +2254,13 @@ struct NoteVector
     UgcReleaseNote* last;
     UgcReleaseNote* capacity;
 
-    NoteIterator std_vector_erase_12(NoteIterator first, NoteIterator last); // src: PDB 1.10.155
+    NoteIterator std_vector_erase_UgcReleaseNote(NoteIterator first, NoteIterator last); // src: PDB 1.10.155
 };
 
-NoteIterator NoteVector::std_vector_erase_12(NoteIterator first, NoteIterator last)
+NoteIterator NoteVector::std_vector_erase_UgcReleaseNote(NoteIterator first, NoteIterator last)
 {
     if (first.ptr == this->first && last.ptr == this->last)
-        std_vector_clear_5(this);
+        std_vector_clear_UgcReleaseNote(this);
     else if (first.ptr != last.ptr)
     {
         NonscalarPtrIteratorTag tag;
@@ -2386,18 +2280,18 @@ NoteIterator NoteVector::std_vector_erase_12(NoteIterator first, NoteIterator la
     result.ptr = first.ptr;
     return result;
 }
-}   // namespace ns_std_vector_erase_12
+}   // namespace ns_std_vector_erase_UgcReleaseNote
 
 // @f4 0x1426b3df0
-namespace ns_std_vector_push_back_bnet_VCCS_Price {
+namespace ns_std_vector_push_back_Price {
 // src: PDB 1.10.155
 
 struct Item;
-void bnet_VCCS_Price_ctor_bnet_VCCS_Price(Item* dst, const Item* src);
+void bnet_VCCS_Price_ctor(Item* dst, const Item* src);
 
 struct Item {
     uint8_t unk00[0x710];
-    Item(const Item& o) { bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, &o); }
+    Item(const Item& o) { bnet_VCCS_Price_ctor(this, &o); }
 };
 
 struct bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector {
@@ -2429,18 +2323,18 @@ void bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector::push_back(co
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_VCCS_Price
+}   // namespace ns_std_vector_push_back_Price
 
 // @f4 0x1426b3ec0
-namespace ns_std_vector_push_back_bnet_UgcAuthor {
+namespace ns_std_vector_push_back_UgcAuthor {
 // src: reasoned. std::vector<bnet::_impl::FixedString<40, true, true, StdAllocator<char> > >::push_back(T&&) as
 // VS2012 writes it: when the moved element lives inside the vector itself, its index is kept across the grow.
 // The vector's std:: member cannot be instantiated in the unit, so it is written over the vector's three pointers.
 
 // Bethesda.net fixed-capacity string with heap overflow (0x48 bytes); its move constructor is bound by this name.
-struct FixedString_1426a90a0
+struct LocalFixedString
 {
-    FixedString_1426a90a0(FixedString_1426a90a0&& other);
+    LocalFixedString(LocalFixedString&& other);
 
     char* m_heapFirst;      // 00
     char* m_heapLast;       // 08
@@ -2451,51 +2345,51 @@ struct FixedString_1426a90a0
 
 struct FixedStringVector
 {
-    FixedString_1426a90a0* m_first;     // 00
-    FixedString_1426a90a0* m_last;      // 08
-    FixedString_1426a90a0* m_end;       // 10
+    LocalFixedString* m_first;     // 00
+    LocalFixedString* m_last;      // 08
+    LocalFixedString* m_end;       // 10
 };
 
 // std::vector<...>::_Reserve(count)
-void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve_u_int64(FixedStringVector* self, size_t count);
+void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve(FixedStringVector* self, size_t count);
 
-inline void ConstructFixedString(FixedString_1426a90a0* p, FixedString_1426a90a0&& value)
+inline void ConstructFixedString(LocalFixedString* p, LocalFixedString&& value)
 {
     void* where = p;
-    ::new (where) FixedString_1426a90a0(static_cast<FixedString_1426a90a0&&>(value));
+    ::new (where) LocalFixedString(static_cast<LocalFixedString&&>(value));
 }
 
-void std_vector_push_back_bnet_UgcAuthor(FixedStringVector* self, FixedString_1426a90a0&& value)
+void std_vector_push_back_UgcAuthor(FixedStringVector* self, LocalFixedString&& value)
 {
     if (&value < self->m_last && self->m_first <= &value)
     {
         size_t index = &value - self->m_first;
         if (self->m_last == self->m_end)
-            std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve_u_int64(self, 1);
-        ConstructFixedString(self->m_last, static_cast<FixedString_1426a90a0&&>(self->m_first[index]));
+            std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve(self, 1);
+        ConstructFixedString(self->m_last, static_cast<LocalFixedString&&>(self->m_first[index]));
         ++self->m_last;
     }
     else
     {
         if (self->m_last == self->m_end)
-            std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve_u_int64(self, 1);
-        ConstructFixedString(self->m_last, static_cast<FixedString_1426a90a0&&>(value));
+            std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_Reserve(self, 1);
+        ConstructFixedString(self->m_last, static_cast<LocalFixedString&&>(value));
         ++self->m_last;
     }
 }
-}   // namespace ns_std_vector_push_back_bnet_UgcAuthor
+}   // namespace ns_std_vector_push_back_UgcAuthor
 
 // @f4 0x1426b3f90
-namespace ns_std_vector_push_back_bnet_UgcComment {
+namespace ns_std_vector_push_back_UgcComment {
 // src: PDB 1.10.155
 
 struct Item;
-void bnet_UgcComment_ctor_bnet_UgcComment(Item* dst, const Item* src);
-void std_vector_Reserve_30(void* self, size_t count);
+void bnet_UgcComment_ctor(Item* dst, const Item* src);
+void std_vector_Reserve_UgcComment(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x4a0];
-    Item(const Item& o) { bnet_UgcComment_ctor_bnet_UgcComment(this, &o); }
+    Item(const Item& o) { bnet_UgcComment_ctor(this, &o); }
 };
 
 struct Vec {
@@ -2515,31 +2409,31 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_30(this, 1);
+            std_vector_Reserve_UgcComment(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_30(this, 1);
+            std_vector_Reserve_UgcComment(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_UgcComment
+}   // namespace ns_std_vector_push_back_UgcComment
 
 // @f4 0x1426b4060
-namespace ns_std_vector_push_back_bnet_UgcContent {
+namespace ns_std_vector_push_back_UgcContent {
 // src: PDB 1.10.155
 
 struct Item;
-void bnet_UgcContent_ctor_bnet_UgcContent(Item* dst, const Item* src);
-void std_vector_Reserve_31(void* self, size_t count);
+void bnet_UgcContent_ctor_2(Item* dst, const Item* src);
+void std_vector_Reserve_UgcContent(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0xbfe0];
-    Item(const Item& o) { bnet_UgcContent_ctor_bnet_UgcContent(this, &o); }
+    Item(const Item& o) { bnet_UgcContent_ctor_2(this, &o); }
 };
 
 struct Vec {
@@ -2559,22 +2453,22 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_31(this, 1);
+            std_vector_Reserve_UgcContent(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_31(this, 1);
+            std_vector_Reserve_UgcContent(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_UgcContent
+}   // namespace ns_std_vector_push_back_UgcContent
 
 // @f4 0x1426b4140
-namespace ns_std_vector_push_back_bnet_UgcNotification {
+namespace ns_std_vector_push_back_UgcNotification {
 // A 512-byte record with an out-of-line copy constructor.
 struct Record_bnet_UgcNotification_ctor {
     Record_bnet_UgcNotification_ctor(const Record_bnet_UgcNotification_ctor& other);
@@ -2585,8 +2479,8 @@ struct Record_bnet_UgcNotification_ctor {
 // A growable array of records laid out like the standard library's vector.
 class RecordVector {
 public:
-    void std_vector_Reserve_32(size_t count);   // grows the buffer by at least count elements
-    void std_vector_push_back_bnet_UgcNotification(const Record_bnet_UgcNotification_ctor& val);
+    void std_vector_Reserve_UgcNotification(size_t count);   // grows the buffer by at least count elements
+    void std_vector_push_back_UgcNotification(const Record_bnet_UgcNotification_ctor& val);
 
     static void Construct(Record_bnet_UgcNotification_ctor* ptr, const Record_bnet_UgcNotification_ctor& val)
     {
@@ -2601,30 +2495,30 @@ public:
 };
 
 // Appends a copy of val, which may itself be an element of this array.
-void RecordVector::std_vector_push_back_bnet_UgcNotification(const Record_bnet_UgcNotification_ctor& val)
+void RecordVector::std_vector_push_back_UgcNotification(const Record_bnet_UgcNotification_ctor& val)
 {
     if (Inside(&val)) {
         size_t idx = &val - first;
         if (last == end)
-            std_vector_Reserve_32(1);
+            std_vector_Reserve_UgcNotification(1);
         Construct(last, first[idx]);
         ++last;
     } else {
         if (last == end)
-            std_vector_Reserve_32(1);
+            std_vector_Reserve_UgcNotification(1);
         Construct(last, val);
         ++last;
     }
 }
-}   // namespace ns_std_vector_push_back_bnet_UgcNotification
+}   // namespace ns_std_vector_push_back_UgcNotification
 
 // @f4 0x1426b41f0
-namespace ns_std_vector_push_back_bnet_UgcReleaseNote {
+namespace ns_std_vector_push_back_UgcReleaseNote {
 // src: PDB 1.10.155
 
 struct Item;
 void bnet_UgcReleaseNote_ctor(Item* dst, const Item* src);
-void std_vector_Reserve_33(void* self, size_t count);
+void std_vector_Reserve_UgcReleaseNote(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x330];
@@ -2648,22 +2542,22 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_33(this, 1);
+            std_vector_Reserve_UgcReleaseNote(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_33(this, 1);
+            std_vector_Reserve_UgcReleaseNote(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_UgcReleaseNote
+}   // namespace ns_std_vector_push_back_UgcReleaseNote
 
 // @f4 0x1426b4730
-namespace ns_std_vector_reserve_46 {
+namespace ns_std_vector_reserve_Price {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -2675,19 +2569,19 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_23(Vector* vector, size_t count);
+void std_vector_Reallocate_Price(Vector* vector, size_t count);
 
 // Reserves room for count 0x710-byte elements.
-void std_vector_reserve_34(Vector* vector, size_t count)
+void std_vector_reserve_Price(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x243F6F0243F6F0) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_23(vector, count);
+        std_vector_Reallocate_Price(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_46
+}   // namespace ns_std_vector_reserve_Price
 
 // @f4 0x1426b4790
 namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve {
@@ -2702,7 +2596,7 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_24(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcAuthor(Vector* vector, size_t count);
 
 // Reserves room for count 0x48-byte elements.
 void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve(Vector* vector, size_t count)
@@ -2711,13 +2605,13 @@ void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve(Vec
         if (count > 0x38E38E38E38E38E) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_24(vector, count);
+        std_vector_Reallocate_UgcAuthor(vector, count);
     }
 }
 }   // namespace ns_std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_reserve
 
 // @f4 0x1426b47f0
-namespace ns_std_vector_reserve_47 {
+namespace ns_std_vector_reserve_UgcComment {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -2729,22 +2623,22 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_25(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcComment(Vector* vector, size_t count);
 
 // Reserves room for count 0x4a0-byte elements.
-void std_vector_reserve_35(Vector* vector, size_t count)
+void std_vector_reserve_UgcComment(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x3759F22983759F) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_25(vector, count);
+        std_vector_Reallocate_UgcComment(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_47
+}   // namespace ns_std_vector_reserve_UgcComment
 
 // @f4 0x1426b4850
-namespace ns_std_vector_reserve_48 {
+namespace ns_std_vector_reserve_UgcContent {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -2756,22 +2650,22 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_26(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcContent(Vector* vector, size_t count);
 
 // Reserves room for count 0xbfe0-byte elements.
-void std_vector_reserve_36(Vector* vector, size_t count)
+void std_vector_reserve_UgcContent(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x1558E42606566) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_26(vector, count);
+        std_vector_Reallocate_UgcContent(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_48
+}   // namespace ns_std_vector_reserve_UgcContent
 
 // @f4 0x1426b48b0
-namespace ns_std_vector_reserve_49 {
+namespace ns_std_vector_reserve_UgcNotification {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -2783,22 +2677,22 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_27(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcNotification(Vector* vector, size_t count);
 
 // Reserves room for count 512-byte elements.
-void std_vector_reserve_37(Vector* vector, size_t count)
+void std_vector_reserve_UgcNotification(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x7FFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_27(vector, count);
+        std_vector_Reallocate_UgcNotification(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_49
+}   // namespace ns_std_vector_reserve_UgcNotification
 
 // @f4 0x1426b48f0
-namespace ns_std_vector_reserve_50 {
+namespace ns_std_vector_reserve_UgcReleaseNote {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -2810,28 +2704,28 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_28(Vector* vector, size_t count);
+void std_vector_Reallocate_UgcReleaseNote(Vector* vector, size_t count);
 
 // Reserves room for count 0x330-byte elements.
-void std_vector_reserve_38(Vector* vector, size_t count)
+void std_vector_reserve_UgcReleaseNote(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x50505050505050) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_28(vector, count);
+        std_vector_Reallocate_UgcReleaseNote(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_50
+}   // namespace ns_std_vector_reserve_UgcReleaseNote
 
 // @f4 0x1426b57b0
 namespace ns_crypt_argchk {
-extern char string_3076[];
+extern char str_LTC_ARGCHK_s_failure_on_line_d_of_file_s[];
 
 // Prints the message (format at 0x14306e800) to stderr.
-void crypt_argchk_2(const char* file, const char* text, int line)
+void crypt_argchk(const char* file, const char* text, int line)
 {
-    fprintf(stderr, string_3076, file, line, text);
+    fprintf(stderr, str_LTC_ARGCHK_s_failure_on_line_d_of_file_s, file, line, text);
 }
 }   // namespace ns_crypt_argchk
 
@@ -2907,18 +2801,18 @@ wchar_t* std_search_wchar_t_wchar_t(wchar_t* first, wchar_t* last, const wchar_t
 }   // namespace ns_std_search_wchar_t_wchar_t
 
 // @f4 0x1426b6560
-namespace ns_std_atomic_fetch_add_atomic_uint_u_int {
+namespace ns_std_atomic_fetch_add_atomic_uint {
 // src: REASONED adds to the shared 32-bit value atomically and returns its previous value.
 long AtomicAddReturningOldValue(volatile long* value, long delta) {
     return _InterlockedExchangeAdd(value, delta);
 }
-}   // namespace ns_std_atomic_fetch_add_atomic_uint_u_int
+}   // namespace ns_std_atomic_fetch_add_atomic_uint
 
 // @f4 0x1426b6570
-namespace ns_std_atomic_fetch_add_explicit_atomic_uint_u_int_memory_order {
+namespace ns_std_atomic_fetch_add_explicit_atomic_uint {
 extern uint8_t lambda_1472f570_operator_call_helper[];
 
-uint32_t std_atomic_fetch_add_explicit_atomic_uint_u_int_memory_order(long* value, uint32_t delta, uint32_t mode)
+uint32_t std_atomic_fetch_add_explicit_atomic_uint(long* value, uint32_t delta, uint32_t mode)
 {
     uint32_t result;
     switch (static_cast<int32_t>(mode)) {
@@ -2946,7 +2840,7 @@ uint32_t std_atomic_fetch_add_explicit_atomic_uint_u_int_memory_order(long* valu
     }
     return result;
 }
-}   // namespace ns_std_atomic_fetch_add_explicit_atomic_uint_u_int_memory_order
+}   // namespace ns_std_atomic_fetch_add_explicit_atomic_uint
 
 // @f4 0x1426b65c0
 namespace ns_std_atomic_load {
@@ -3053,6 +2947,214 @@ bool IsSpaceOrEscapedQuote(char c)
 }
 }   // namespace ns_IsSpaceOrEscapedQuote
 
+// @f4 0x1426caa30
+namespace ns_std_Find_if_char_lambda_6e86f4d7 {
+extern "C" __declspec(dllimport) int __cdecl isspace(int c);
+
+const char* std_Find_if_char_lambda_6e86f4d7(const char* first, const char* last)
+{
+    const char* p = first;
+    if (p != last)
+    {
+        do
+        {
+            char c = *p;
+            if (isspace(c) || c == ',')
+                break;
+            ++p;
+        } while (p != last);
+    }
+    return p;
+}
+}   // namespace ns_std_Find_if_char_lambda_6e86f4d7
+
+// @f4 0x1426caab0
+namespace ns_std_find_if_char_lambda_6e86f4d7 {
+extern "C" __declspec(dllimport) int __cdecl isspace(int c);
+
+const char* std_find_if_char_lambda_6e86f4d7(const char* first, const char* last)
+{
+    const char* p = first;
+    if (p != last)
+    {
+        do
+        {
+            char c = *p;
+            if (isspace(c) || c == ',')
+                break;
+            ++p;
+        } while (p != last);
+    }
+    return p;
+}
+}   // namespace ns_std_find_if_char_lambda_6e86f4d7
+
+// @f4 0x1426cadc0
+namespace ns_IsSpaceOrBracketPredicate {
+// True for white space or a square bracket.
+bool IsSpaceOrBracketPredicate(void* unused, char c)
+{
+    return isspace(c) || c == '[' || c == ']';
+}
+}   // namespace ns_IsSpaceOrBracketPredicate
+
+// @f4 0x1426cadf0
+namespace ns_FindTokenEnd {
+// Returns the first whitespace or ',' character of the referenced text (or its end).
+struct TextRange
+{
+    const char* data;
+    unsigned __int64 length;
+    const char* begin() const { return data; }
+    const char* end() const { return length + data; }
+};
+
+struct Tokenizer
+{
+    const char* FindTokenEnd() const;
+    TextRange* text;
+};
+
+const char* Tokenizer::FindTokenEnd() const
+{
+    const char* end = text->end();
+    const char* p = text->begin();
+    for (; p != end; ++p)
+    {
+        char c = *p;
+        if (isspace(c) || c == ',')
+            break;
+    }
+    return p;
+}
+}   // namespace ns_FindTokenEnd
+
+// @f4 0x1426cae50
+namespace ns_IsSpaceOrQuotePredicate {
+// True for white space, a backslash or a double quote.
+bool IsSpaceOrQuotePredicate(void* unused, char c)
+{
+    return isspace(c) || c == '\\' || c == '"';
+}
+}   // namespace ns_IsSpaceOrQuotePredicate
+
+// @f4 0x1426cae80
+namespace ns_IsSpaceOrCommaPredicate {
+// True for white space or a comma.
+bool IsSpaceOrCommaPredicate(void* unused, char c)
+{
+    return isspace(c) || c == ',';
+}
+}   // namespace ns_IsSpaceOrCommaPredicate
+
+// @f4 0x1426caeb0
+namespace ns_IsSpaceOrEscapedQuotePredicate {
+// True for white space, a backslash or a double quote.
+bool IsSpaceOrEscapedQuotePredicate(void* unused, char c)
+{
+    return isspace(c) || c == '\\' || c == '"';
+}
+}   // namespace ns_IsSpaceOrEscapedQuotePredicate
+
+// @f4 0x1426caee0
+namespace ns_bnet_Entitlements_Converter_ConvertItem_helper {
+namespace bnet {
+namespace _impl {
+
+// A string with a fixed buffer.
+template <size_t Capacity>
+class TextBuffer {
+public:
+    uint64_t m_uiUnused;
+    size_t m_uiSize;
+    char m_acBuffer[Capacity];
+};
+
+}  // namespace _impl
+
+class ElementNode;
+
+typedef _impl::TextBuffer<0x200> ErrorText;
+
+// A value that may be unset.  src: f4decomp_symbols.json (mangled names)
+template <class T, int N>
+class __declspec(align(16)) Optional {
+public:
+    Optional() : m_bSet(false) {}
+    Optional(const T& arValue)
+    {
+        m_bSet = true;
+        new (m_acStorage) T(arValue);
+    }
+
+private:
+    char m_acStorage[sizeof(T)];
+    bool m_bSet;
+};
+}  // namespace bnet
+
+// Reads a bool child, reporting a missing required one in the caller's name.
+struct Unknown_ConvertBool {
+    bool bnet_ConversionUtil_ConvertBoolT_operator_call(const char* apName, bool& arValue, bool abOptional) const;
+
+    const char* pFunction;
+    const bnet::ElementNode* pNode;
+    uint64_t* pError;
+    bnet::ErrorText* pErrorText;
+};
+
+// A flag read from the reply, with a count that starts at zero.
+struct Unknown_Flag {
+    Unknown_Flag() : iCount(0) {}
+
+    bool bValue;
+    int iCount;
+};
+
+// "both flags set" message.
+extern const char str_ConvertItem_s_and_s_both_true_conflictin[];
+
+// Formats into the error text.
+void bnet_impl_detail_FixedString_format_512_0(bnet::ErrorText* apText, const char* apFormat, ...);
+
+// Reads the not-yet-valid and expired flags into a validity state.
+struct Unknown_ConvertValidity {
+    bnet::Optional<int, 1> bnet_Entitlements_Converter_ConvertItem_helper(const char* apNotYetValid, const char* apExpired) const;
+
+    Unknown_ConvertBool kConvert;
+    uint64_t* pError;
+    bnet::ErrorText* pErrorText;
+};
+
+// Reads the two optional flags: neither = valid (1); not yet valid = 2, or 3 when also expired;
+// expired alone is reported as an error.  src: reasoned from the code (bnet SDK entitlement parser)
+bnet::Optional<int, 1> Unknown_ConvertValidity::bnet_Entitlements_Converter_ConvertItem_helper(const char* apNotYetValid,
+    const char* apExpired) const
+{
+    Unknown_Flag kExpired;
+    bool bNotYetValid;
+    if (!kConvert.bnet_ConversionUtil_ConvertBoolT_operator_call(apNotYetValid, bNotYetValid, true)) {
+        bNotYetValid = false;
+    }
+    if (!kConvert.bnet_ConversionUtil_ConvertBoolT_operator_call(apExpired, kExpired.bValue, true)) {
+        kExpired.bValue = false;
+    }
+    bool bExpired = kExpired.bValue;
+    if (bNotYetValid) {
+        if (bExpired) {
+            *pError = 0x0002000000000006ull;
+            bnet_impl_detail_FixedString_format_512_0(pErrorText, str_ConvertItem_s_and_s_both_true_conflictin, bNotYetValid, apExpired);
+            return bnet::Optional<int, 1>();
+        }
+        return 1;
+    }
+    if (bExpired) {
+        return 3;
+    }
+    return 2;
+}
+}   // namespace ns_bnet_Entitlements_Converter_ConvertItem_helper
+
 // @f4 0x1426cc320
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_back {
 struct WordRange
@@ -3096,13 +3198,13 @@ struct Vector {
     uint32_t* last;
     uint32_t* end;
 };
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(Vector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reserve(Vector* vector, size_t count);
 
 // Appends a zero, growing the vector by one when it is full.
 void std_vector_int_bnet_impl_StdAllocator_int_emplace_back(Vector* vector)
 {
     if (vector->last == vector->end) {
-        std_vector_int_bnet_impl_StdAllocator_int_Reserve_u_int64(vector, 1);
+        std_vector_int_bnet_impl_StdAllocator_int_Reserve(vector, 1);
     }
     uint32_t* slot = vector->last;
     if (slot) {
@@ -3261,7 +3363,7 @@ struct Slot {
 extern Slot hash_descriptor_2[32];
 
 // 0 when slot index (0-31) of the table at 0x1466a3c30 has a handler, otherwise 11.
-uint32_t hash_is_valid_2(int32_t index)
+uint32_t hash_is_valid(int32_t index)
 {
     if (static_cast<uint32_t>(index) <= 31 && hash_descriptor_2[index].handler) {
         return 0;
@@ -3272,9 +3374,9 @@ uint32_t hash_is_valid_2(int32_t index)
 
 // @f4 0x1426cdd20
 namespace ns_hmac_init {
-void crypt_argchk_2(const char* expression, const char* file, uint32_t line);
-int hash_is_valid_2(int hash);
-int hash_memory_2(int hash, const uint8_t* in, uint32_t inlen, uint8_t* out, uint32_t* outlen);
+void crypt_argchk(const char* expression, const char* file, uint32_t line);
+int hash_is_valid(int hash);
+int hash_memory(int hash, const uint8_t* in, uint32_t inlen, uint8_t* out, uint32_t* outlen);
 extern "C" void zeromem(void* out, size_t outlen);
 
 extern "C" __declspec(dllimport) void* malloc(size_t size);
@@ -3312,11 +3414,11 @@ extern "C" ltc_hash_descriptor hash_descriptor_2[];
 extern "C" int hmac_init(hmac_state* hmac, int hash, const uint8_t* key, uint32_t keylen)
 {
     if (!hmac)
-        crypt_argchk_2("hmac != NULL", "src\\mac\\hmac\\hmac_init.c", 37);
+        crypt_argchk("hmac != NULL", "src\\mac\\hmac\\hmac_init.c", 37);
     if (!key)
-        crypt_argchk_2("key != NULL", "src\\mac\\hmac\\hmac_init.c", 38);
+        crypt_argchk("key != NULL", "src\\mac\\hmac\\hmac_init.c", 38);
 
-    int err = hash_is_valid_2(hash);
+    int err = hash_is_valid(hash);
     if (err != 0)
         return err;
 
@@ -3340,7 +3442,7 @@ extern "C" int hmac_init(hmac_state* hmac, int hash, const uint8_t* key, uint32_
     if (keylen > hash_descriptor_2[hash].blocksize)
     {
         uint32_t z = hash_descriptor_2[hash].blocksize;
-        err = hash_memory_2(hash, key, keylen, hmac->key, &z);
+        err = hash_memory(hash, key, keylen, hmac->key, &z);
         if (err != 0)
             goto LBL_ERR;
         if (hashsize < hash_descriptor_2[hash].blocksize)
@@ -3401,22 +3503,22 @@ struct hash_descriptor_tail
 
 extern hash_descriptor_tail hmac_process_data[];
 
-void crypt_argchk_2(const char* expression, const char* file, int line); // crypt_argchk
-int  hash_is_valid_2(int index);                                          // hash_is_valid
+void crypt_argchk(const char* expression, const char* file, int line); // crypt_argchk
+int  hash_is_valid(int index);                                          // hash_is_valid
 
 // hmac_process: feeds data to the HMAC's hash.
-int hmac_process_2(hmac_state* hmac, const unsigned char* in, unsigned long inlen)
+int hmac_process(hmac_state* hmac, const unsigned char* in, unsigned long inlen)
 {
     int err;
     if (!(hmac != NULL))
     {
-        crypt_argchk_2("hmac != NULL", "src\\mac\\hmac\\hmac_process.c", 30);
+        crypt_argchk("hmac != NULL", "src\\mac\\hmac\\hmac_process.c", 30);
     }
     if (!(in != NULL))
     {
-        crypt_argchk_2("in != NULL", "src\\mac\\hmac\\hmac_process.c", 31);
+        crypt_argchk("in != NULL", "src\\mac\\hmac\\hmac_process.c", 31);
     }
-    if ((err = hash_is_valid_2(hmac->hash)) != 0)
+    if ((err = hash_is_valid(hmac->hash)) != 0)
     {
         return err;
     }
@@ -3461,12 +3563,12 @@ struct hmac_state {
 
 extern "C" {
 extern hash_descriptor hash_descriptor_2[];
-extern const char string_2870[];   // "out != NULL"
-extern const char string_3120[];   // "hmac != NULL"
-extern const char string_3121[];   // name of the file the assertions live in
+extern const char str_out_NULL[];   // "out != NULL"
+extern const char str_hmac_NULL[];   // "hmac != NULL"
+extern const char str_src_mac_hmac_hmac_done_c[];   // name of the file the assertions live in
 
-void crypt_argchk_2(const char *msg, const char *file, int line);   // crypt_argchk
-int hash_is_valid_2(int hash);                                       // hash_is_valid
+void crypt_argchk(const char *msg, const char *file, int line);   // crypt_argchk
+int hash_is_valid(int hash);                                       // hash_is_valid
 }
 
 // src: PDB 1.10.155
@@ -3480,12 +3582,12 @@ int hmac_done(hmac_state *hmac, unsigned char *out, unsigned long *outlen)
     int err;
 
     if (hmac == NULL)
-        crypt_argchk_2(string_3120, string_3121, 35);
+        crypt_argchk(str_hmac_NULL, str_src_mac_hmac_hmac_done_c, 35);
     if (out == NULL)
-        crypt_argchk_2(string_2870, string_3121, 36);
+        crypt_argchk(str_out_NULL, str_src_mac_hmac_hmac_done_c, 36);
 
     hash = hmac->hash;
-    if ((err = hash_is_valid_2(hash)) != CRYPT_OK)
+    if ((err = hash_is_valid(hash)) != CRYPT_OK)
         return err;
 
     macsize = hash_descriptor_2[hash].macsize;
@@ -3534,7 +3636,7 @@ cleanup:
 }   // namespace ns_hmac_done
 
 // @f4 0x1426ce7f0
-namespace ns_std_Destroy_range_29 {
+namespace ns_std_Destroy_range_bnet_Entitlements_Mapping {
 typedef uint8_t SlotStorage730[0x730];
 extern void bnet_EntitlementsType_BaseMapping_dtor(SlotStorage730*);
 
@@ -3546,10 +3648,10 @@ void DestroySlotRangeOfStride730(SlotStorage730* begin, SlotStorage730* end) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_29
+}   // namespace ns_std_Destroy_range_bnet_Entitlements_Mapping
 
 // @f4 0x1426ce830
-namespace ns_std_Destroy_range_30 {
+namespace ns_std_Destroy_range_Entitlements_Mapping_Nonscalar_ptr_iterator_tag {
 typedef uint8_t SlotStorage730[0x730];
 extern void bnet_EntitlementsType_BaseMapping_dtor(SlotStorage730*);
 
@@ -3561,27 +3663,27 @@ void DestroySlotRangeOfStride730(SlotStorage730* begin, SlotStorage730* end) {
         }
     }
 }
-}   // namespace ns_std_Destroy_range_30
+}   // namespace ns_std_Destroy_range_Entitlements_Mapping_Nonscalar_ptr_iterator_tag
 
 // @f4 0x1426ce880
-namespace ns_std_Alloc_construct_Fn_33 {
+namespace ns_std_Alloc_construct_Fn_Entitlements_Mapping_Wrap_int {
 struct Tag {};
 
-void bnet_EntitlementsType_BaseMapping_ctor_void(void*);
+void bnet_EntitlementsType_BaseMapping_ctor(void*);
 
-void std_Alloc_construct_Fn_33(void* apArg1, void* apArg2, void* apArg3, Tag)
+void std_Alloc_construct_Fn_Entitlements_Mapping_Wrap_int(void* apArg1, void* apArg2, void* apArg3, Tag)
 {
     if (apArg3 != 0)
     {
-        bnet_EntitlementsType_BaseMapping_ctor_void(apArg3);
+        bnet_EntitlementsType_BaseMapping_ctor(apArg3);
     }
 }
-}   // namespace ns_std_Alloc_construct_Fn_33
+}   // namespace ns_std_Alloc_construct_Fn_Entitlements_Mapping_Wrap_int
 
 // @f4 0x1426ce8b0
-namespace ns_std_Alloc_construct_Fn_34 {
+namespace ns_std_Alloc_construct_Fn_Entitlements_Mapping_int {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(void* self, const void* other); // copy-constructs the first 0x728 bytes (base part)
+void bnet_EntitlementsType_BaseMapping_ctor_2(void* self, const void* other); // copy-constructs the first 0x728 bytes (base part)
 
 struct Value
 {
@@ -3589,38 +3691,38 @@ struct Value
     void* tail;
     Value(const Value& other)
     {
-        bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(this, &other);
+        bnet_EntitlementsType_BaseMapping_ctor_2(this, &other);
         tail = other.tail;
     }
 };
 
 struct Allocator
 {
-    void std_Alloc_construct_Fn_34(void* where, Value* p, const Value& value);
+    void std_Alloc_construct_Fn_Entitlements_Mapping_int(void* where, Value* p, const Value& value);
 };
 
-void Allocator::std_Alloc_construct_Fn_34(void* where, Value* p, const Value& value)
+void Allocator::std_Alloc_construct_Fn_Entitlements_Mapping_int(void* where, Value* p, const Value& value)
 {
     ::new ((void*)p) Value(value);
 }
-}   // namespace ns_std_Alloc_construct_Fn_34
+}   // namespace ns_std_Alloc_construct_Fn_Entitlements_Mapping_int
 
 // @f4 0x1426ce910
-namespace ns_std_vector_Umove_21 {
+namespace ns_std_vector_Umove_Mapping {
 struct Tag
 {
 };
-void std_Uninit_move_36(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_Mapping(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_19(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_Mapping(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_36(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_Mapping(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_21
+}   // namespace ns_std_vector_Umove_Mapping
 
 // @f4 0x1426ce950
-namespace ns_std_Uninit_move_40 {
+namespace ns_std_Uninit_move_Mapping {
 // src: reasoned from the record constructor and the following pointer
 struct Record;
 void bnet_EntitlementsType_BaseMapping_dtor(Record* record);
@@ -3677,30 +3779,30 @@ Mapping* _Uninit_move(Mapping* first, Mapping* last, Mapping* dest,
     return dest;
 }
 }
-}   // namespace ns_std_Uninit_move_40
+}   // namespace ns_std_Uninit_move_Mapping
 
 // @f4 0x1426ce9c0
-namespace ns_std_Uninitialized_move_37 {
-// std_Uninitialized_move_31: passes its four arguments on to std_Uninit_move_36 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Mapping {
+// std_Uninitialized_move_Mapping: passes its four arguments on to std_Uninit_move_Mapping with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_36(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Mapping(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_31(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Mapping(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_36(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Mapping(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_37
+}   // namespace ns_std_Uninitialized_move_Mapping
 
 // @f4 0x1426cea10
-namespace ns_std_Wrap_alloc_construct_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping {
+namespace ns_std_Wrap_alloc_construct_Mapping {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(void* self, const void* other); // copy-constructs the first 0x728 bytes (base part)
+void bnet_EntitlementsType_BaseMapping_ctor_2(void* self, const void* other); // copy-constructs the first 0x728 bytes (base part)
 
 struct Value
 {
@@ -3708,26 +3810,26 @@ struct Value
     void* tail;
     Value(const Value& other)
     {
-        bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(this, &other);
+        bnet_EntitlementsType_BaseMapping_ctor_2(this, &other);
         tail = other.tail;
     }
 };
 
 struct Allocator
 {
-    void std_Wrap_alloc_construct_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping(Value* p, const Value& value);
+    void std_Wrap_alloc_construct_Mapping(Value* p, const Value& value);
 };
 
-void Allocator::std_Wrap_alloc_construct_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping(Value* p, const Value& value)
+void Allocator::std_Wrap_alloc_construct_Mapping(Value* p, const Value& value)
 {
     ::new ((void*)p) Value(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping
+}   // namespace ns_std_Wrap_alloc_construct_Mapping
 
 // @f4 0x1426cea60
-namespace ns_std_allocator_traits_construct_32 {
+namespace ns_std_allocator_traits_construct_Mapping {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(void* self, const void* other); // copy-constructs the first 0x728 bytes (base part)
+void bnet_EntitlementsType_BaseMapping_ctor_2(void* self, const void* other); // copy-constructs the first 0x728 bytes (base part)
 
 struct Value
 {
@@ -3735,24 +3837,24 @@ struct Value
     void* tail;
     Value(const Value& other)
     {
-        bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(this, &other);
+        bnet_EntitlementsType_BaseMapping_ctor_2(this, &other);
         tail = other.tail;
     }
 };
 
 struct Allocator
 {
-    void std_allocator_traits_construct_32(Value* p, const Value& value);
+    void std_allocator_traits_construct_Mapping(Value* p, const Value& value);
 };
 
-void Allocator::std_allocator_traits_construct_32(Value* p, const Value& value)
+void Allocator::std_allocator_traits_construct_Mapping(Value* p, const Value& value)
 {
     ::new ((void*)p) Value(value);
 }
-}   // namespace ns_std_allocator_traits_construct_32
+}   // namespace ns_std_allocator_traits_construct_Mapping
 
 // @f4 0x1426cf470
-namespace ns_std_vector_dtor_24 {
+namespace ns_std_vector_dtor_Mapping {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Elem {
@@ -3764,13 +3866,13 @@ struct Vec {
     Elem* last;
     Elem* end;
 
-    void std_vector_dtor_24();
+    void std_vector_dtor_Mapping();
 };
 
 void bnet_EntitlementsType_BaseMapping_dtor(Elem* p);
 
 // src: reasoned name (destroy and free element range)
-void Vec::std_vector_dtor_24() {
+void Vec::std_vector_dtor_Mapping() {
     Elem* p = first;
     if (p) {
         for (Elem* q = last; p != q; ++p) {
@@ -3784,10 +3886,10 @@ void Vec::std_vector_dtor_24() {
         end = 0;
     }
 }
-}   // namespace ns_std_vector_dtor_24
+}   // namespace ns_std_vector_dtor_Mapping
 
 // @f4 0x1426cfc60
-namespace ns_std_vector_Destroy_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping {
+namespace ns_std_vector_Destroy_Mapping {
 struct Element {
     char data[0x730];
 };
@@ -3802,17 +3904,17 @@ inline void Destroy(Element* element)
 }
 
 // Destroys the elements of [first, last).
-void std_vector_Destroy_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping(void* allocator, Element* first, Element* last)
+void std_vector_Destroy_Entitlements(void* allocator, Element* first, Element* last)
 {
     for (; first != last; ++first) {
         Destroy(first);
     }
 }
-}   // namespace ns_std_vector_Destroy_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping
+}   // namespace ns_std_vector_Destroy_Mapping
 
 // @f4 0x1426cfcb0
-namespace ns_std_vector_Grow_to_24 {
-size_t std_vector_Grow_to_24(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_Mapping {
+size_t std_vector_Grow_to_Mapping(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 1840);
     const size_t maxSize = 0x239e0d5b450239ULL;
@@ -3826,27 +3928,27 @@ size_t std_vector_Grow_to_24(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_24
+}   // namespace ns_std_vector_Grow_to_Mapping
 
 // @f4 0x1426cfd10
-namespace ns_std_vector_Inside_bnet_Entitlements_Mapping {
+namespace ns_std_vector_Inside_Mapping {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_Entitlements_Mapping(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_Entitlements_Mapping
+bool std_vector_Inside_Mapping(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_Mapping
 
 // @f4 0x1426cfd30
-namespace ns_std_vector_Orphan_range_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping {
+namespace ns_std_vector_Orphan_range_Mapping {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping()
+void std_vector_Orphan_range_Mapping()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_Entitlements_Mapping_bnet_Entitlements_Mapping
+}   // namespace ns_std_vector_Orphan_range_Mapping
 
 // @f4 0x1426cfd40
-namespace ns_std_vector_Reallocate_29 {
+namespace ns_std_vector_Reallocate_Mapping {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -3859,22 +3961,22 @@ typedef Object Element;
 static_assert(sizeof(Element) == 0x730, "object stride");
 struct ElementAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_36(Element* first, Element* last,
+Element* std_Uninit_move_Mapping(Element* first, Element* last,
     Element* destination, ElementAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     ElementAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_36(begin, end, out, alloc, nullptr, tag);
+    return std_Uninit_move_Mapping(begin, end, out, alloc, nullptr, tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_29(size_t count);
+    void std_vector_Reallocate_Mapping(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_29(size_t count) {
+void Vector::std_vector_Reallocate_Mapping(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first, last, replacement);
@@ -3893,10 +3995,10 @@ void Vector::std_vector_Reallocate_29(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_29
+}   // namespace ns_std_vector_Reallocate_Mapping
 
 // @f4 0x1426cfe30
-namespace ns_std_vector_Reserve_51 {
+namespace ns_std_vector_Reserve_Mapping {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -3908,24 +4010,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_24(Vector* vector, size_t count);
-void std_vector_Reallocate_29(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_Mapping(Vector* vector, size_t count);
+void std_vector_Reallocate_Mapping(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x730-byte elements (growth from std_vector_Grow_to_24, reallocation by std_vector_Reallocate_29).
-void std_vector_Reserve_39(Vector* vector, size_t count)
+// Makes room for count more 0x730-byte elements (growth from std_vector_Grow_to_Mapping, reallocation by std_vector_Reallocate_Mapping).
+void std_vector_Reserve_Entitlements(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x239E0D5B450239 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_29(vector, std_vector_Grow_to_24(vector, size + count));
+        std_vector_Reallocate_Mapping(vector, std_vector_Grow_to_Mapping(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_51
+}   // namespace ns_std_vector_Reserve_Mapping
 
 // @f4 0x1426cfed0
-namespace ns_std_vector_Tidy_25 {
+namespace ns_std_vector_Tidy_Mapping {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Elem {
@@ -3937,13 +4039,13 @@ struct Vec {
     Elem* last;
     Elem* end;
 
-    void std_vector_Tidy_25();
+    void std_vector_Tidy_Mapping();
 };
 
 void bnet_EntitlementsType_BaseMapping_dtor(Elem* p);
 
 // src: reasoned name (destroy and free element range)
-void Vec::std_vector_Tidy_25() {
+void Vec::std_vector_Tidy_Mapping() {
     Elem* p = first;
     if (p) {
         for (Elem* q = last; p != q; ++p) {
@@ -3957,58 +4059,58 @@ void Vec::std_vector_Tidy_25() {
         end = 0;
     }
 }
-}   // namespace ns_std_vector_Tidy_25
+}   // namespace ns_std_vector_Tidy_Mapping
 
 // @f4 0x1426cff70
-namespace ns_std_vector_Xlen_27 {
-// std_vector_Xlen_27: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_Mapping {
+// std_vector_Xlen_Mapping: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_27()
+void std_vector_Xlen_Mapping()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_27
+}   // namespace ns_std_vector_Xlen_Mapping
 
 // @f4 0x1426d0020
-namespace ns_std_vector_back {
+namespace ns_std_vector_back_Entitlements {
 struct Object {
     char pad00[8];
     char* member;  // 08
 };
 
 // Returns the object that holds the member at +8 (the member sits 0x730 bytes into it).
-void* std_vector_back(Object* object)
+void* std_vector_back_Entitlements(Object* object)
 {
     return object->member - 0x730;
 }
-}   // namespace ns_std_vector_back
+}   // namespace ns_std_vector_back_Entitlements
 
 // @f4 0x1426d0090
-namespace ns_std_vector_capacity_8 {
-struct std_vector_capacity_8_Element
+namespace ns_std_vector_capacity_Entitlements {
+struct std_vector_capacity_Entitlements_Element
 {
     uint8_t data[1840];
 };
 
 // Reasoned: vector size for 1840-byte elements.
-struct std_vector_capacity_8_Vector
+struct std_vector_capacity_Entitlements_Vector
 {
-    ptrdiff_t std_vector_capacity_8() const;
+    ptrdiff_t std_vector_capacity_Entitlements() const;
 
-    std_vector_capacity_8_Element* begin; // 0x00
-    std_vector_capacity_8_Element* end;   // 0x08
-    std_vector_capacity_8_Element* last;  // 0x10
+    std_vector_capacity_Entitlements_Element* begin; // 0x00
+    std_vector_capacity_Entitlements_Element* end;   // 0x08
+    std_vector_capacity_Entitlements_Element* last;  // 0x10
 };
 
-ptrdiff_t std_vector_capacity_8_Vector::std_vector_capacity_8() const
+ptrdiff_t std_vector_capacity_Entitlements_Vector::std_vector_capacity_Entitlements() const
 {
     return last - begin;
 }
-}   // namespace ns_std_vector_capacity_8
+}   // namespace ns_std_vector_capacity_Entitlements
 
 // @f4 0x1426d0170
-namespace ns_std_vector_clear_16 {
+namespace ns_std_vector_clear_Entitlements {
 struct Element730 {
     uint8_t unk00[0x730];
 };
@@ -4020,7 +4122,7 @@ struct ElementRange {
 
 void bnet_EntitlementsType_BaseMapping_dtor(Element730* element);
 
-void std_vector_clear_16(ElementRange* range)
+void std_vector_clear_Entitlements(ElementRange* range)
 {
     Element730* end = range->end;
     Element730* element = range->begin;
@@ -4040,10 +4142,10 @@ void std_vector_clear_16(ElementRange* range)
 
     range->end = element;
 }
-}   // namespace ns_std_vector_clear_16
+}   // namespace ns_std_vector_clear_Entitlements
 
 // @f4 0x1426d0360
-namespace ns_std_vector_emplace_back_2 {
+namespace ns_std_vector_emplace_back_Entitlements {
 struct Element {
     char data[0x730];
 };
@@ -4052,29 +4154,29 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reserve_39(Vector* vector, size_t count);
-void bnet_EntitlementsType_BaseMapping_ctor_void(Element* element);
+void std_vector_Reserve_Entitlements(Vector* vector, size_t count);
+void bnet_EntitlementsType_BaseMapping_ctor(Element* element);
 
-// Appends a default-constructed element (bnet_EntitlementsType_BaseMapping_ctor_void), growing the vector by one when it is full.
-void std_vector_emplace_back_2(Vector* vector)
+// Appends a default-constructed element (bnet_EntitlementsType_BaseMapping_ctor), growing the vector by one when it is full.
+void std_vector_emplace_back_Entitlements(Vector* vector)
 {
     if (vector->last == vector->end) {
-        std_vector_Reserve_39(vector, 1);
+        std_vector_Reserve_Entitlements(vector, 1);
     }
     Element* slot = vector->last;
     if (slot) {
-        bnet_EntitlementsType_BaseMapping_ctor_void(slot);
+        bnet_EntitlementsType_BaseMapping_ctor(slot);
     }
     ++vector->last;
 }
-}   // namespace ns_std_vector_emplace_back_2
+}   // namespace ns_std_vector_emplace_back_Entitlements
 
 // @f4 0x1426d0410
-namespace ns_std_vector_push_back_bnet_Entitlements_Mapping {
+namespace ns_std_vector_push_back_Mapping {
 struct RecordPayload {
     unsigned __int64 storage[0x728 / 8];
-    void bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(const RecordPayload& source);
-    RecordPayload(const RecordPayload& source) { bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(source); }
+    void bnet_EntitlementsType_BaseMapping_ctor_2(const RecordPayload& source);
+    RecordPayload(const RecordPayload& source) { bnet_EntitlementsType_BaseMapping_ctor_2(source); }
 };
 struct Record {
     RecordPayload payload;
@@ -4087,7 +4189,7 @@ public:
     Record* last;
     Record* limit;
 
-    void std_vector_Reserve_39(size_t extra);
+    void std_vector_Reserve_Entitlements(size_t extra);
     void push_back(const Record& entry);
 };
 
@@ -4098,20 +4200,20 @@ void RecordVector::push_back(const Record& entry)
     if (&entry < last && first <= &entry) {
         size_t index = &entry - first;
         if (last == limit)
-            std_vector_Reserve_39(1);
+            std_vector_Reserve_Entitlements(1);
         std::allocator_traits<std::allocator<Record> >::construct(allocator, last, first[index]);
     } else {
         if (last == limit)
-            std_vector_Reserve_39(1);
+            std_vector_Reserve_Entitlements(1);
         std::allocator_traits<std::allocator<Record> >::construct(allocator, last, entry);
     }
     ++last;
 }
-}   // namespace ns_std_vector_push_back_bnet_Entitlements_Mapping
+}   // namespace ns_std_vector_push_back_Mapping
 
 // @f4 0x1426d0560
-namespace ns_std_vector_reserve_52 {
-// std_vector_reserve_40 std::vector-like reserve: ensure capacity for at least `count` elements.
+namespace ns_std_vector_reserve_Entitlements {
+// std_vector_reserve_Entitlements std::vector-like reserve: ensure capacity for at least `count` elements.
 // Each element occupies 0x730 bytes; the stored end pointers are byte addresses.
 // src: MSVC std::vector<T>::reserve pattern (max_size magic and "vector<T> too long" string).
 
@@ -4125,9 +4227,9 @@ struct VectorBytes {
     char* endcap;   // +0x10
 };
 
-void std_vector_Reallocate_29(VectorBytes* self, size_t count);
+void std_vector_Reallocate_Mapping(VectorBytes* self, size_t count);
 
-void std_vector_reserve_40(VectorBytes* self, size_t count)
+void std_vector_reserve_Entitlements(VectorBytes* self, size_t count)
 {
     ptrdiff_t capacityBytes = self->endcap - self->begin;
     size_t capacity = (size_t)(capacityBytes / (ptrdiff_t)0x730);
@@ -4136,13 +4238,13 @@ void std_vector_reserve_40(VectorBytes* self, size_t count)
     if (count > 0x239e0d5b450239ULL) {
         std::_Xlength_error("vector<T> too long");
     }
-    std_vector_Reallocate_29(self, count);
+    std_vector_Reallocate_Mapping(self, count);
 }
-}   // namespace ns_std_vector_reserve_52
+}   // namespace ns_std_vector_reserve_Entitlements
 
 // @f4 0x1426d12a0
-namespace ns_std_Alloc_construct_Fn_35 {
-// src: placeholder name std_Alloc_construct_Fn_35 (no PDB entry for this address)
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia_2 {
+// src: placeholder name std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia_2 (no PDB entry for this address)
 // Construct one element in place (placement new, so the slot is null-tested).
 void bnet_VCCS_AssociatedMedia_ctor(void *dst, void *src);
 
@@ -4150,14 +4252,14 @@ struct Element {
 	Element(Element &other) { bnet_VCCS_AssociatedMedia_ctor(this, &other); }
 };
 
-void std_Alloc_construct_Fn_35(void *allocator, void *unused, Element *ptr, Element *value)
+void std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia_2(void *allocator, void *unused, Element *ptr, Element *value)
 {
 	::new (static_cast<void *>(ptr)) Element(*value);
 }
-}   // namespace ns_std_Alloc_construct_Fn_35
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia_2
 
 // @f4 0x1426d12d0
-namespace ns_std_Alloc_construct_Fn_36 {
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog_2 {
 // The element type; its constructor from another element is bnet_VCCS_Catalog_LocalizationData_FieldData_ctor.
 struct Element;
 
@@ -4177,15 +4279,15 @@ struct ElementAllocator
 
 // std::_Alloc_construct's default path for an allocator without construct: a placement new of the element at
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
-void std_Alloc_construct_Fn_36(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
+void std_Alloc_construct_Fn_bnet_VCCS_Catalog_2(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
     ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
 }
-}   // namespace ns_std_Alloc_construct_Fn_36
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog_2
 
 // @f4 0x1426d1340
-namespace ns_std_Alloc_construct_Fn_37 {
-// std_Alloc_construct_Fn_37: placement copy-constructs an object into storage the caller
+namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2 {
+// std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x14268f020.
 struct _bnet_VCCS_Fulfillment_Item_ctor
 {
@@ -4194,56 +4296,56 @@ struct _bnet_VCCS_Fulfillment_Item_ctor
     _bnet_VCCS_Fulfillment_Item_ctor(const _bnet_VCCS_Fulfillment_Item_ctor& src);
 };
 
-void std_Alloc_construct_Fn_37(void* unused, void* unused2, _bnet_VCCS_Fulfillment_Item_ctor* dest, const _bnet_VCCS_Fulfillment_Item_ctor* src)
+void std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2(void* unused, void* unused2, _bnet_VCCS_Fulfillment_Item_ctor* dest, const _bnet_VCCS_Fulfillment_Item_ctor* src)
 {
     new (dest) _bnet_VCCS_Fulfillment_Item_ctor(*src);
 }
-}   // namespace ns_std_Alloc_construct_Fn_37
+}   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment_2
 
 // @f4 0x1426d13e0
-namespace ns_std_vector_Umove_22 {
+namespace ns_std_vector_Umove_AssociatedMedia {
 struct Tag
 {
 };
-void std_Uninit_move_37(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_AssociatedMedia(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_20(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_AssociatedMedia(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_37(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_AssociatedMedia(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_22
+}   // namespace ns_std_vector_Umove_AssociatedMedia
 
 // @f4 0x1426d1420
-namespace ns_std_vector_Umove_23 {
+namespace ns_std_vector_Umove_LocalizationData {
 struct Tag
 {
 };
-void std_Uninit_move_38(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_LocalizationData(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_21(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_LocalizationData(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_38(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_LocalizationData(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_23
+}   // namespace ns_std_vector_Umove_LocalizationData
 
 // @f4 0x1426d1460
-namespace ns_std_vector_Umove_24 {
+namespace ns_std_vector_Umove_Fulfillment {
 struct Tag
 {
 };
-void std_Uninit_move_39(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_Fulfillment(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_22(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_Fulfillment(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_39(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_Fulfillment(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_24
+}   // namespace ns_std_vector_Umove_Fulfillment
 
 // @f4 0x1426d14a0
-namespace ns_std_Uninit_move_41 {
+namespace ns_std_Uninit_move_AssociatedMedia {
 // src: PDB 1.10.155
 
 namespace bnet {
@@ -4267,7 +4369,7 @@ using bnet::VCCS;
 typedef VCCS::AssociatedMedia Media;
 typedef bnet::_impl::StdAllocator<Media> MediaAllocator;
 
-void std_Wrap_alloc_destroy_bnet_VCCS_AssociatedMedia(MediaAllocator* allocator, Media* item);
+void std_Wrap_alloc_destroy_AssociatedMedia(MediaAllocator* allocator, Media* item);
 
 // src: PDB 1.10.155
 Media* UninitMove(Media* _First, Media* _Last, Media* _Dest,
@@ -4279,19 +4381,19 @@ Media* UninitMove(Media* _First, Media* _Last, Media* _Dest,
         }
     } catch (...) {
         for (; _Next != _Dest; ++_Next) {
-            std_Wrap_alloc_destroy_bnet_VCCS_AssociatedMedia(&_Al, _Next);
+            std_Wrap_alloc_destroy_AssociatedMedia(&_Al, _Next);
         }
         throw;
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_41
+}   // namespace ns_std_Uninit_move_AssociatedMedia
 
 // @f4 0x1426d1510
-namespace ns_std_Uninit_move_42 {
+namespace ns_std_Uninit_move_LocalizationData {
 // Copy-constructs a range of 0x198-byte string pairs into uninitialized storage,
 // destroying the already built elements if a constructor throws. Returns the end of the destination.
-// src: StringPair copy ctor in shared symbol map; reasoned: std_Uninit_move_38
+// src: StringPair copy ctor in shared symbol map; reasoned: std_Uninit_move_LocalizationData
 
 struct StringPair {
     __int64 data[51];
@@ -4301,11 +4403,11 @@ struct StringPair {
 
 typedef StringPair Pair;
 
-void std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData(void* al, Pair* p);
+void std_Wrap_alloc_destroy_Catalog(void* al, Pair* p);
 
 inline void construct(Pair* where, const Pair& v) { ::new ((void*)where) Pair(v); }
 
-Pair* std_Uninit_move_38(Pair* first, Pair* last, Pair* dest, void* al)
+Pair* std_Uninit_move_LocalizationData(Pair* first, Pair* last, Pair* dest, void* al)
 {
     Pair* next = dest;
     try {
@@ -4313,15 +4415,15 @@ Pair* std_Uninit_move_38(Pair* first, Pair* last, Pair* dest, void* al)
             construct(dest, *first);
     } catch (...) {
         for (; next != dest; ++next)
-            std_Wrap_alloc_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData(al, next);
+            std_Wrap_alloc_destroy_Catalog(al, next);
         throw;
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_42
+}   // namespace ns_std_Uninit_move_LocalizationData
 
 // @f4 0x1426d1580
-namespace ns_std_Uninit_move_43 {
+namespace ns_std_Uninit_move_Fulfillment {
 // src: PDB 1.10.155
 
 struct Elem {
@@ -4330,11 +4432,11 @@ struct Elem {
     ~Elem();
 };
 void bnet_VCCS_Fulfillment_Item_ctor(Elem* dst, Elem* src);
-extern "C" void std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item(void* alloc, void* elem);
+extern "C" void std_Wrap_alloc_destroy_Fulfillment(void* alloc, void* elem);
 inline Elem::Elem(Elem& o) { bnet_VCCS_Fulfillment_Item_ctor(this, &o); }
 
 struct Alloc {
-    void destroy(Elem* p) { std_Wrap_alloc_destroy_bnet_VCCS_Fulfillment_Item(this, p); }
+    void destroy(Elem* p) { std_Wrap_alloc_destroy_Fulfillment(this, p); }
 };
 
 Elem* UninitMove(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
@@ -4351,64 +4453,64 @@ Elem* UninitMove(Elem* _First, Elem* _Last, Elem* _Dest, Alloc& _Al) {
     }
     return _Dest;
 }
-}   // namespace ns_std_Uninit_move_43
+}   // namespace ns_std_Uninit_move_Fulfillment
 
 // @f4 0x1426d15f0
-namespace ns_std_Uninitialized_move_38 {
-// std_Uninitialized_move_32: passes its four arguments on to std_Uninit_move_37 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_AssociatedMedia {
+// std_Uninitialized_move_AssociatedMedia: passes its four arguments on to std_Uninit_move_AssociatedMedia with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_37(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_AssociatedMedia(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_32(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_AssociatedMedia(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_37(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_AssociatedMedia(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_38
+}   // namespace ns_std_Uninitialized_move_AssociatedMedia
 
 // @f4 0x1426d1610
-namespace ns_std_Uninitialized_move_39 {
-// std_Uninitialized_move_33: passes its four arguments on to std_Uninit_move_38 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_LocalizationData {
+// std_Uninitialized_move_LocalizationData: passes its four arguments on to std_Uninit_move_LocalizationData with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_38(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_LocalizationData(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_33(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_LocalizationData(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_38(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_LocalizationData(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_39
+}   // namespace ns_std_Uninitialized_move_LocalizationData
 
 // @f4 0x1426d1630
-namespace ns_std_Uninitialized_move_40 {
-// std_Uninitialized_move_34: passes its four arguments on to std_Uninit_move_39 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_Fulfillment {
+// std_Uninitialized_move_Fulfillment: passes its four arguments on to std_Uninit_move_Fulfillment with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_39(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_Fulfillment(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_34(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_Fulfillment(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_39(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_Fulfillment(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_40
+}   // namespace ns_std_Uninitialized_move_Fulfillment
 
 // @f4 0x1426d1710
-namespace ns_std_Wrap_alloc_construct_19 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia_2 {
 // addr: 0x1426d1710
 // src: reasoned
 
@@ -4417,14 +4519,14 @@ struct S_bnet_VCCS_AssociatedMedia_ctor
     S_bnet_VCCS_AssociatedMedia_ctor(const S_bnet_VCCS_AssociatedMedia_ctor& other);
 };
 
-void std_Wrap_alloc_construct_19(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
+void std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia_2(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
 {
     ::new (ptr) S_bnet_VCCS_AssociatedMedia_ctor(val);
 }
-}   // namespace ns_std_Wrap_alloc_construct_19
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_AssociatedMedia_2
 
 // @f4 0x1426d1740
-namespace ns_std_allocator_traits_construct_33 {
+namespace ns_std_allocator_traits_construct_bnet_VCCS_AssociatedMedia_2 {
 // addr: 0x1426d1710
 // src: reasoned
 
@@ -4433,14 +4535,14 @@ struct S_bnet_VCCS_AssociatedMedia_ctor
     S_bnet_VCCS_AssociatedMedia_ctor(const S_bnet_VCCS_AssociatedMedia_ctor& other);
 };
 
-void std_allocator_traits_construct_33(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
+void std_allocator_traits_construct_bnet_VCCS_AssociatedMedia_2(void* unused, S_bnet_VCCS_AssociatedMedia_ctor* ptr, const S_bnet_VCCS_AssociatedMedia_ctor& val)
 {
     ::new (ptr) S_bnet_VCCS_AssociatedMedia_ctor(val);
 }
-}   // namespace ns_std_allocator_traits_construct_33
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_AssociatedMedia_2
 
 // @f4 0x1426d1770
-namespace ns_std_Wrap_alloc_construct_20 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog_2 {
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(void* self, void* arg);
 
 class T
@@ -4454,15 +4556,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x1426d1770
-void std_Wrap_alloc_construct_20(void* self, T* dst, void* arg)
+void std_Wrap_alloc_construct_bnet_VCCS_Catalog_2(void* self, T* dst, void* arg)
 {
     new (dst) T(arg, dst);
 }
-}   // namespace ns_std_Wrap_alloc_construct_20
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog_2
 
 // @f4 0x1426d17a0
-namespace ns_std_allocator_traits_construct_34 {
-// src: placeholder name std_allocator_traits_construct_34 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_bnet_VCCS_Catalog_2 {
+// src: placeholder name std_allocator_traits_construct_bnet_VCCS_Catalog_2 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(void *dst, void *src);
 
@@ -4470,14 +4572,14 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_34(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_bnet_VCCS_Catalog_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_34
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Catalog_2
 
 // @f4 0x1426d1810
-namespace ns_std_Wrap_alloc_construct_21 {
+namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Fulfillment_2 {
 void bnet_VCCS_Fulfillment_Item_ctor(void* self, void* arg);
 
 class T
@@ -4491,15 +4593,15 @@ public:
 };
 
 // src: PC_PDB_2019 0x1426d1810
-void std_Wrap_alloc_construct_21(void* self, T* dst, void* arg)
+void std_Wrap_alloc_construct_bnet_VCCS_Fulfillment_2(void* self, T* dst, void* arg)
 {
     new (dst) T(arg, dst);
 }
-}   // namespace ns_std_Wrap_alloc_construct_21
+}   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Fulfillment_2
 
 // @f4 0x1426d1840
-namespace ns_std_allocator_traits_construct_35 {
-// src: placeholder name std_allocator_traits_construct_35 (no PDB entry for this address)
+namespace ns_std_allocator_traits_construct_bnet_VCCS_Fulfillment_2 {
+// src: placeholder name std_allocator_traits_construct_bnet_VCCS_Fulfillment_2 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_VCCS_Fulfillment_Item_ctor(void *dst, void *src);
 
@@ -4507,15 +4609,15 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_VCCS_Fulfillment_Item_ctor(this, &other); }
 };
 
-void std_allocator_traits_construct_35(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void std_allocator_traits_construct_bnet_VCCS_Fulfillment_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_std_allocator_traits_construct_35
+}   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Fulfillment_2
 
 // @f4 0x1426d2570
-namespace ns_std_vector_Grow_to_25 {
-size_t std_vector_Grow_to_25(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_AssociatedMedia {
+size_t std_vector_Grow_to_AssociatedMedia(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 1272);
     const size_t maxSize = 0x3385a29dc94203ULL;
@@ -4529,10 +4631,10 @@ size_t std_vector_Grow_to_25(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_25
+}   // namespace ns_std_vector_Grow_to_AssociatedMedia
 
 // @f4 0x1426d25d0
-namespace ns_std_vector_Grow_to_26 {
+namespace ns_std_vector_Grow_to_LocalizationData {
 struct Element {
     char data[0x198];
 };
@@ -4543,7 +4645,7 @@ struct Vector {
 };
 
 // The capacity to grow to for count 0x198-byte elements (half again, at least count).
-size_t std_vector_Grow_to_26(const Vector* vector, size_t count)
+size_t std_vector_Grow_to_LocalizationData(const Vector* vector, size_t count)
 {
     size_t capacity = vector->end - vector->first;
     capacity = 0xA0A0A0A0A0A0A0 - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
@@ -4552,10 +4654,10 @@ size_t std_vector_Grow_to_26(const Vector* vector, size_t count)
     }
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_26
+}   // namespace ns_std_vector_Grow_to_LocalizationData
 
 // @f4 0x1426d2630
-namespace ns_std_vector_Grow_to_27 {
+namespace ns_std_vector_Grow_to_Fulfillment {
 struct Element
 {
     char data[0x298];
@@ -4570,7 +4672,7 @@ struct Vector
 
 // Growth policy of a 0x298-byte element vector: capacity grows by half, capped by the maximum size,
 // and is at least the requested count.
-size_t std_vector_Grow_to_27(const Vector* vector, size_t count)
+size_t std_vector_Grow_to_Fulfillment(const Vector* vector, size_t count)
 {
     size_t capacity = vector->end - vector->first;
     capacity = ((size_t)-1 / sizeof(Element)) - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
@@ -4578,66 +4680,66 @@ size_t std_vector_Grow_to_27(const Vector* vector, size_t count)
         capacity = count;
     return capacity;
 }
-}   // namespace ns_std_vector_Grow_to_27
+}   // namespace ns_std_vector_Grow_to_Fulfillment
 
 // @f4 0x1426d2690
-namespace ns_std_vector_Inside_bnet_VCCS_AssociatedMedia {
+namespace ns_std_vector_Inside_AssociatedMedia {
 struct Range {
     uintptr_t begin;
     uintptr_t end;
 };
 
-bool std_vector_Inside_bnet_VCCS_AssociatedMedia(Range* range, uintptr_t address) {
+bool std_vector_Inside_AssociatedMedia(Range* range, uintptr_t address) {
     if (address < range->end && range->begin <= address)
         return true;
     return false;
 }
-}   // namespace ns_std_vector_Inside_bnet_VCCS_AssociatedMedia
+}   // namespace ns_std_vector_Inside_AssociatedMedia
 
 // @f4 0x1426d26b0
-namespace ns_std_vector_Inside_bnet_VCCS_Catalog_LocalizationData_FieldData {
+namespace ns_std_vector_Inside_LocalizationData {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_VCCS_Catalog_LocalizationData_FieldData(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_VCCS_Catalog_LocalizationData_FieldData
+bool std_vector_Inside_LocalizationData(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_LocalizationData
 
 // @f4 0x1426d26d0
-namespace ns_std_vector_Inside_bnet_VCCS_Fulfillment_Item {
+namespace ns_std_vector_Inside_Fulfillment {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_VCCS_Fulfillment_Item(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_VCCS_Fulfillment_Item
+bool std_vector_Inside_Fulfillment(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_Fulfillment
 
 // @f4 0x1426d26f0
-namespace ns_std_vector_Orphan_range_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia {
+namespace ns_std_vector_Orphan_range_AssociatedMedia {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia()
+void std_vector_Orphan_range_AssociatedMedia()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia
+}   // namespace ns_std_vector_Orphan_range_AssociatedMedia
 
 // @f4 0x1426d2700
-namespace ns_std_vector_Orphan_range_10 {
+namespace ns_std_vector_Orphan_range_LocalizationData {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_10()
+void std_vector_Orphan_range_LocalizationData()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_10
+}   // namespace ns_std_vector_Orphan_range_LocalizationData
 
 // @f4 0x1426d2710
-namespace ns_std_vector_Orphan_range_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item {
+namespace ns_std_vector_Orphan_range_Fulfillment {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item()
+void std_vector_Orphan_range_Fulfillment()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item
+}   // namespace ns_std_vector_Orphan_range_Fulfillment
 
 // @f4 0x1426d2720
-namespace ns_std_vector_Reallocate_30 {
+namespace ns_std_vector_Reallocate_AssociatedMedia {
 // std::vector<bnet element (0x4f8 bytes), bnet allocator>::_Reallocate
 struct Elem
 {
@@ -4654,19 +4756,19 @@ struct Alloc
     void deallocate(StatusEntry* _Ptr, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper(_Ptr); }
 };
 struct NonscalarTag {};
-inline NonscalarTag _Ptr_cat_1426d2720(StatusEntry*, StatusEntry*)
+inline NonscalarTag Ptr_cat(StatusEntry*, StatusEntry*)
 {
     NonscalarTag _Cat;
     return _Cat;
 }
 
 class StatusEntryVector;
-StatusEntry* std_Uninit_move_37(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
-inline StatusEntry* _Uninitialized_move_1426d2720(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
+StatusEntry* std_Uninit_move_AssociatedMedia(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
+inline StatusEntry* Uninitialized_move(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
 {
-    return std_Uninit_move_37(_First, _Last, _Dest, _Al, (StatusEntry*)0, _Ptr_cat_1426d2720(_First, _Dest));
+    return std_Uninit_move_AssociatedMedia(_First, _Last, _Dest, _Al, (StatusEntry*)0, Ptr_cat(_First, _Dest));
 }
-void std_vector_Destroy_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(StatusEntryVector* apThis, StatusEntry* _First, StatusEntry* _Last) throw(); // _Destroy
+void std_vector_Destroy_AssociatedMedia(StatusEntryVector* apThis, StatusEntry* _First, StatusEntry* _Last) throw(); // _Destroy
 
 class StatusEntryVector
 {
@@ -4675,16 +4777,16 @@ public:
     unsigned __int64 size() const { return _Mylast - _Myfirst; }
     StatusEntry* _Umove(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Ptr)
     {
-        return _Uninitialized_move_1426d2720(_First, _Last, _Ptr, _Getal());
+        return Uninitialized_move(_First, _Last, _Ptr, _Getal());
     }
-    void std_vector_Reallocate_30(unsigned __int64 _Count); // _Reallocate
+    void std_vector_Reallocate_AssociatedMedia(unsigned __int64 _Count); // _Reallocate
 
     StatusEntry* _Myfirst;
     StatusEntry* _Mylast;
     StatusEntry* _Myend;
 };
 
-void StatusEntryVector::std_vector_Reallocate_30(unsigned __int64 _Count)
+void StatusEntryVector::std_vector_Reallocate_AssociatedMedia(unsigned __int64 _Count)
 {
     Alloc _Al = _Getal();
     StatusEntry* _Ptr = _Al.allocate(_Count);
@@ -4700,17 +4802,17 @@ void StatusEntryVector::std_vector_Reallocate_30(unsigned __int64 _Count)
     unsigned __int64 _Size = size();
     if (_Myfirst != 0)
     {
-        std_vector_Destroy_bnet_VCCS_AssociatedMedia_bnet_VCCS_AssociatedMedia(this, _Myfirst, _Mylast);
+        std_vector_Destroy_AssociatedMedia(this, _Myfirst, _Mylast);
         _Al.deallocate(_Myfirst, _Myend - _Myfirst);
     }
     _Myend = _Ptr + _Count;
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_30
+}   // namespace ns_std_vector_Reallocate_AssociatedMedia
 
 // @f4 0x1426d27f0
-namespace ns_std_vector_Reallocate_31 {
+namespace ns_std_vector_Reallocate_LocalizationData {
 // std::vector<bnet element (0x198 bytes), bnet allocator>::_Reallocate
 struct Elem
 {
@@ -4727,19 +4829,19 @@ struct Alloc
     void deallocate(StatusEntry* _Ptr, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper(_Ptr); }
 };
 struct NonscalarTag {};
-inline NonscalarTag _Ptr_cat_1426d27f0(StatusEntry*, StatusEntry*)
+inline NonscalarTag Ptr_cat(StatusEntry*, StatusEntry*)
 {
     NonscalarTag _Cat;
     return _Cat;
 }
 
 class StatusEntryVector;
-StatusEntry* std_Uninit_move_38(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
-inline StatusEntry* _Uninitialized_move_1426d27f0(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
+StatusEntry* std_Uninit_move_LocalizationData(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al, StatusEntry* _Pval, NonscalarTag _Tag); // _Uninitialized_move
+inline StatusEntry* Uninitialized_move(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Dest, Alloc& _Al)
 {
-    return std_Uninit_move_38(_First, _Last, _Dest, _Al, (StatusEntry*)0, _Ptr_cat_1426d27f0(_First, _Dest));
+    return std_Uninit_move_LocalizationData(_First, _Last, _Dest, _Al, (StatusEntry*)0, Ptr_cat(_First, _Dest));
 }
-void std_vector_Destroy_6(StatusEntryVector* apThis, StatusEntry* _First, StatusEntry* _Last) throw(); // _Destroy
+void std_vector_Destroy_LocalizationData(StatusEntryVector* apThis, StatusEntry* _First, StatusEntry* _Last) throw(); // _Destroy
 
 class StatusEntryVector
 {
@@ -4748,16 +4850,16 @@ public:
     unsigned __int64 size() const { return _Mylast - _Myfirst; }
     StatusEntry* _Umove(StatusEntry* _First, StatusEntry* _Last, StatusEntry* _Ptr)
     {
-        return _Uninitialized_move_1426d27f0(_First, _Last, _Ptr, _Getal());
+        return Uninitialized_move(_First, _Last, _Ptr, _Getal());
     }
-    void std_vector_Reallocate_31(unsigned __int64 _Count); // _Reallocate
+    void std_vector_Reallocate_LocalizationData(unsigned __int64 _Count); // _Reallocate
 
     StatusEntry* _Myfirst;
     StatusEntry* _Mylast;
     StatusEntry* _Myend;
 };
 
-void StatusEntryVector::std_vector_Reallocate_31(unsigned __int64 _Count)
+void StatusEntryVector::std_vector_Reallocate_LocalizationData(unsigned __int64 _Count)
 {
     Alloc _Al = _Getal();
     StatusEntry* _Ptr = _Al.allocate(_Count);
@@ -4773,17 +4875,17 @@ void StatusEntryVector::std_vector_Reallocate_31(unsigned __int64 _Count)
     unsigned __int64 _Size = size();
     if (_Myfirst != 0)
     {
-        std_vector_Destroy_6(this, _Myfirst, _Mylast);
+        std_vector_Destroy_LocalizationData(this, _Myfirst, _Mylast);
         _Al.deallocate(_Myfirst, _Myend - _Myfirst);
     }
     _Myend = _Ptr + _Count;
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_31
+}   // namespace ns_std_vector_Reallocate_LocalizationData
 
 // @f4 0x1426d28c0
-namespace ns_std_vector_Reallocate_32 {
+namespace ns_std_vector_Reallocate_Fulfillment {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p);
 
@@ -4805,8 +4907,8 @@ struct Vec
     Elem* end;        // 0x10
 };
 
-Elem* std_Uninit_move_39(Elem* first, Elem* last, Elem* dest, Alloc& al, void* zero, Alloc alCopy);
-void std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(Vec* self, Elem* first, Elem* last);
+Elem* std_Uninit_move_Fulfillment(Elem* first, Elem* last, Elem* dest, Alloc& al, void* zero, Alloc alCopy);
+void std_vector_Destroy_Fulfillment(Vec* self, Elem* first, Elem* last);
 
 void Vec::Reallocate(size_t count)
 {
@@ -4814,7 +4916,7 @@ void Vec::Reallocate(size_t count)
     Elem* mem = (Elem*)bnet_impl_Memory_s_allocator(count * sizeof(Elem));
     try
     {
-        std_Uninit_move_39(first, last, mem, al, 0, al);
+        std_Uninit_move_Fulfillment(first, last, mem, al, 0, al);
     }
     catch (...)
     {
@@ -4824,17 +4926,17 @@ void Vec::Reallocate(size_t count)
     size_t size = last - first;
     if (first)
     {
-        std_vector_Destroy_bnet_VCCS_Fulfillment_Item_bnet_VCCS_Fulfillment_Item(this, first, last);
+        std_vector_Destroy_Fulfillment(this, first, last);
         bnet_impl_detail_ToValue_ctor_helper(first);
     }
     end = mem + count;
     last = mem + size;
     first = mem;
 }
-}   // namespace ns_std_vector_Reallocate_32
+}   // namespace ns_std_vector_Reallocate_Fulfillment
 
 // @f4 0x1426d2990
-namespace ns_std_vector_Reserve_53 {
+namespace ns_std_vector_Reserve_AssociatedMedia {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -4846,24 +4948,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_25(Vector* vector, size_t count);
-void std_vector_Reallocate_30(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_AssociatedMedia(Vector* vector, size_t count);
+void std_vector_Reallocate_AssociatedMedia(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x4f8-byte elements (growth from std_vector_Grow_to_25, reallocation by std_vector_Reallocate_30).
-void std_vector_Reserve_41(Vector* vector, size_t count)
+// Makes room for count more 0x4f8-byte elements (growth from std_vector_Grow_to_AssociatedMedia, reallocation by std_vector_Reallocate_AssociatedMedia).
+void std_vector_Reserve_AssociatedMedia(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x3385A29DC94203 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_30(vector, std_vector_Grow_to_25(vector, size + count));
+        std_vector_Reallocate_AssociatedMedia(vector, std_vector_Grow_to_AssociatedMedia(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_53
+}   // namespace ns_std_vector_Reserve_AssociatedMedia
 
 // @f4 0x1426d2a30
-namespace ns_std_vector_Reserve_54 {
+namespace ns_std_vector_Reserve_LocalizationData {
 struct EntryVectorStorage
 {
     char* begin;
@@ -4871,10 +4973,10 @@ struct EntryVectorStorage
     char* storageEnd;
 };
 
-size_t std_vector_Grow_to_26(const EntryVectorStorage* storage, size_t requestedCapacity);
-void std_vector_Reallocate_31(EntryVectorStorage* storage, size_t newCapacity);
+size_t std_vector_Grow_to_LocalizationData(const EntryVectorStorage* storage, size_t requestedCapacity);
+void std_vector_Reallocate_LocalizationData(EntryVectorStorage* storage, size_t newCapacity);
 
-void std_vector_Reserve_42(EntryVectorStorage* storage, size_t additionalEntries)
+void std_vector_Reserve_LocalizationData(EntryVectorStorage* storage, size_t additionalEntries)
 {
     const ptrdiff_t entrySize = 408;
     const size_t maxCapacity = static_cast<size_t>(-1) / entrySize;
@@ -4884,14 +4986,14 @@ void std_vector_Reserve_42(EntryVectorStorage* storage, size_t additionalEntries
         const size_t size = (storage->end - storage->begin) / entrySize;
         if (maxCapacity - size < additionalEntries)
             std::_Xlength_error("vector<T> too long");
-        const size_t capacity = std_vector_Grow_to_26(storage, size + additionalEntries);
-        std_vector_Reallocate_31(storage, capacity);
+        const size_t capacity = std_vector_Grow_to_LocalizationData(storage, size + additionalEntries);
+        std_vector_Reallocate_LocalizationData(storage, capacity);
     }
 }
-}   // namespace ns_std_vector_Reserve_54
+}   // namespace ns_std_vector_Reserve_LocalizationData
 
 // @f4 0x1426d2ad0
-namespace ns_std_vector_Reserve_55 {
+namespace ns_std_vector_Reserve_Fulfillment {
 namespace std {
     __declspec(dllimport, noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -4903,12 +5005,12 @@ struct ElementVector {
     char* storageEnd;  // +0x10
 };
 
-void* std_vector_Grow_to_27(ElementVector* self, size_t capacity);
-void std_vector_Reallocate_32(ElementVector* self, void* fresh);
+void* std_vector_Grow_to_Fulfillment(ElementVector* self, size_t capacity);
+void std_vector_Reallocate_Fulfillment(ElementVector* self, void* fresh);
 
 // src: reasoned name - MSVC std::vector<T>::_Reallocate shape (0x298-byte elements,
 // the "vector<T> too long" length check and a two-step grow helper pair).
-void std_vector_Reserve_43(ElementVector* self, size_t count)
+void std_vector_Reserve_Fulfillment(ElementVector* self, size_t count)
 {
     ptrdiff_t availableBytes = self->storageEnd - self->last;
     size_t available = (size_t)(availableBytes / (ptrdiff_t)664);
@@ -4920,38 +5022,38 @@ void std_vector_Reserve_43(ElementVector* self, size_t count)
     if (0x62b2e43dafcea6ULL - used < count)
         std::_Xlength_error("vector<T> too long");
 
-    void* fresh = std_vector_Grow_to_27(self, used + count);
-    std_vector_Reallocate_32(self, fresh);
+    void* fresh = std_vector_Grow_to_Fulfillment(self, used + count);
+    std_vector_Reallocate_Fulfillment(self, fresh);
 }
-}   // namespace ns_std_vector_Reserve_55
+}   // namespace ns_std_vector_Reserve_Fulfillment
 
 // @f4 0x1426d2c80
-namespace ns_std_vector_back_2 {
+namespace ns_std_vector_back_AssociatedMedia {
 struct Object {
     char pad00[8];
     char* member;  // 08
 };
 
 // Returns the object that holds the member at +8 (the member sits 0x4f8 bytes into it).
-void* std_vector_back_2(Object* object)
+void* std_vector_back_AssociatedMedia(Object* object)
 {
     return object->member - 0x4F8;
 }
-}   // namespace ns_std_vector_back_2
+}   // namespace ns_std_vector_back_AssociatedMedia
 
 // @f4 0x1426d2c90
-namespace ns_std_vector_back_3 {
+namespace ns_std_vector_back_Fulfillment {
 struct Object {
     char pad00[8];
     char* member;  // 08
 };
 
 // Returns the object that holds the member at +8 (the member sits 0x298 bytes into it).
-void* std_vector_back_3(Object* object)
+void* std_vector_back_Fulfillment(Object* object)
 {
     return object->member - 0x298;
 }
-}   // namespace ns_std_vector_back_3
+}   // namespace ns_std_vector_back_Fulfillment
 
 // @f4 0x1426d2ca0
 namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_back {
@@ -4968,13 +5070,13 @@ void* std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_back(Obj
 }   // namespace ns_std_vector_bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_back
 
 // @f4 0x1426d3170
-namespace ns_std_vector_emplace_back_3 {
+namespace ns_std_vector_emplace_back_AssociatedMedia {
 // bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
 // std::vector<char> storage + length + N-char inline buffer.
 template <size_t N>
-struct FixedString_1426d3170
+struct LocalFixedString
 {
-    FixedString_1426d3170() : m_length(0)
+    LocalFixedString() : m_length(0)
     {
         m_buffer[0] = 0;
         m_data.clear();
@@ -4986,13 +5088,13 @@ struct FixedString_1426d3170
 };
 
 // 0x4f8-byte element: kind + two fixed strings
-struct Element_1426d3170
+struct LocalElement
 {
-    Element_1426d3170() : m_kind(0) {}
+    LocalElement() : m_kind(0) {}
 
     int m_kind;                                 // 0x000
-    FixedString_1426d3170<200> m_first;         // 0x008
-    FixedString_1426d3170<1000> m_second;       // 0x0f0
+    LocalFixedString<200> m_first;         // 0x008
+    LocalFixedString<1000> m_second;       // 0x0f0
 };
 
 template <class T>
@@ -5001,30 +5103,30 @@ struct Alloc
     void construct(T* ptr) { ::new ((void*)ptr) T(); }
 };
 
-// Stand-in for the std::vector<Element> instantiation: its _Reserve (std_vector_Reserve_41) is not in the
+// Stand-in for the std::vector<Element> instantiation: its _Reserve (std_vector_Reserve_AssociatedMedia) is not in the
 // symbol map, so the real <vector> emplace_back cannot bind it.
-class Vec : public Alloc<Element_1426d3170>
+class Vec : public Alloc<LocalElement>
 {
 public:
-    void std_vector_emplace_back_3();                       // emplace_back()
-    void std_vector_Reserve_41(size_t count);           // _Reserve
+    void std_vector_emplace_back_AssociatedMedia();                       // emplace_back()
+    void std_vector_Reserve_AssociatedMedia(size_t count);           // _Reserve
 
-    Element_1426d3170* _Myfirst;                // 0x00
-    Element_1426d3170* _Mylast;                 // 0x08
-    Element_1426d3170* _Myend;                  // 0x10
+    LocalElement* _Myfirst;                // 0x00
+    LocalElement* _Mylast;                 // 0x08
+    LocalElement* _Myend;                  // 0x10
 };
 
-void Vec::std_vector_emplace_back_3()
+void Vec::std_vector_emplace_back_AssociatedMedia()
 {
     if (_Mylast == _Myend)
-        std_vector_Reserve_41(1);
+        std_vector_Reserve_AssociatedMedia(1);
     construct(_Mylast);
     ++_Mylast;
 }
-}   // namespace ns_std_vector_emplace_back_3
+}   // namespace ns_std_vector_emplace_back_AssociatedMedia
 
 // @f4 0x1426d3200
-namespace ns_std_vector_emplace_back_4 {
+namespace ns_std_vector_emplace_back_Fulfillment {
 struct Object_6d3200;
 
 struct Object2_6d3200
@@ -5048,13 +5150,13 @@ struct Object_6d3200
     void* m10;
 };
 
-extern "C" void* std_vector_Reserve_43(Object_6d3200*, int);
+extern "C" void* std_vector_Reserve_Fulfillment(Object_6d3200*, int);
 
-void std_vector_emplace_back_4(Object_6d3200* apArg1)
+void std_vector_emplace_back_Fulfillment(Object_6d3200* apArg1)
 {
     if ((void*)apArg1->m8 == (void*)apArg1->m10)
     {
-        std_vector_Reserve_43(apArg1, 1);
+        std_vector_Reserve_Fulfillment(apArg1, 1);
     }
     if (apArg1->m8 != 0)
     {
@@ -5070,10 +5172,10 @@ void std_vector_emplace_back_4(Object_6d3200* apArg1)
     }
     (*(__int64*)&apArg1->m8) += 0x298;
 }
-}   // namespace ns_std_vector_emplace_back_4
+}   // namespace ns_std_vector_emplace_back_Fulfillment
 
 // @f4 0x1426d3270
-namespace ns_std_vector_emplace_back_5 {
+namespace ns_std_vector_emplace_back_Price {
 // src: reasoned name (VS2012 vector emplace_back shape, element bnet::VCCS::Price as the bound _Reserve says): appends a
 // default-constructed 0x710-byte price record, growing the storage by one first when it is full.
 
@@ -5139,15 +5241,15 @@ void bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector::emplace_back
     ::new ((void*)_Mylast) VCCS_Price();
     ++_Mylast;
 }
-}   // namespace ns_std_vector_emplace_back_5
+}   // namespace ns_std_vector_emplace_back_Price
 
 // @f4 0x1426d33e0
-namespace ns_std_vector_push_back_bnet_VCCS_AssociatedMedia {
+namespace ns_std_vector_push_back_AssociatedMedia {
 // src: PDB 1.10.155
 
 struct Item;
 void bnet_VCCS_AssociatedMedia_ctor(Item* dst, const Item* src);
-void std_vector_Reserve_41(void* self, size_t count);
+void std_vector_Reserve_AssociatedMedia(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x4f8];
@@ -5171,27 +5273,27 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_41(this, 1);
+            std_vector_Reserve_AssociatedMedia(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_41(this, 1);
+            std_vector_Reserve_AssociatedMedia(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_VCCS_AssociatedMedia
+}   // namespace ns_std_vector_push_back_AssociatedMedia
 
 // @f4 0x1426d34b0
-namespace ns_std_vector_push_back_bnet_VCCS_Catalog_LocalizationData_FieldData {
+namespace ns_std_vector_push_back_LocalizationData {
 // src: PDB 1.10.155
 
 struct Item;
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(Item* dst, const Item* src);
-void std_vector_Reserve_42(void* self, size_t count);
+void std_vector_Reserve_LocalizationData(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x198];
@@ -5215,22 +5317,22 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_42(this, 1);
+            std_vector_Reserve_LocalizationData(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_42(this, 1);
+            std_vector_Reserve_LocalizationData(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_VCCS_Catalog_LocalizationData_FieldData
+}   // namespace ns_std_vector_push_back_LocalizationData
 
 // @f4 0x1426d3590
-namespace ns_std_vector_push_back_bnet_VCCS_Fulfillment_Item {
+namespace ns_std_vector_push_back_Fulfillment {
 class Element_bnet_VCCS_Fulfillment_Item_ctor
 {
 public:
@@ -5245,39 +5347,39 @@ struct Alloc
 };
 
 class Vec;
-void std_vector_Reserve_43(Vec* v, size_t count);
+void std_vector_Reserve_Fulfillment(Vec* v, size_t count);
 
 class Vec : public Alloc<Element_bnet_VCCS_Fulfillment_Item_ctor>
 {
 public:
-    void std_vector_push_back_bnet_VCCS_Fulfillment_Item(const Element_bnet_VCCS_Fulfillment_Item_ctor& value);
+    void std_vector_push_back_Fulfillment(const Element_bnet_VCCS_Fulfillment_Item_ctor& value);
 
     Element_bnet_VCCS_Fulfillment_Item_ctor* first;
     Element_bnet_VCCS_Fulfillment_Item_ctor* last;
     Element_bnet_VCCS_Fulfillment_Item_ctor* end;
 };
 
-void Vec::std_vector_push_back_bnet_VCCS_Fulfillment_Item(const Element_bnet_VCCS_Fulfillment_Item_ctor& value)
+void Vec::std_vector_push_back_Fulfillment(const Element_bnet_VCCS_Fulfillment_Item_ctor& value)
 {
     if (&value < last && first <= &value)
     {
         size_t index = &value - first;
         if (last == end)
-            std_vector_Reserve_43(this, 1);
+            std_vector_Reserve_Fulfillment(this, 1);
         construct(last, first[index]);
     }
     else
     {
         if (last == end)
-            std_vector_Reserve_43(this, 1);
+            std_vector_Reserve_Fulfillment(this, 1);
         construct(last, value);
     }
     ++last;
 }
-}   // namespace ns_std_vector_push_back_bnet_VCCS_Fulfillment_Item
+}   // namespace ns_std_vector_push_back_Fulfillment
 
 // @f4 0x1426d3750
-namespace ns_std_vector_reserve_56 {
+namespace ns_std_vector_reserve_AssociatedMedia {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5289,22 +5391,22 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_30(Vector* vector, size_t count);
+void std_vector_Reallocate_AssociatedMedia(Vector* vector, size_t count);
 
 // Reserves room for count 0x4f8-byte elements.
-void std_vector_reserve_44(Vector* vector, size_t count)
+void std_vector_reserve_AssociatedMedia(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x3385A29DC94203) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_30(vector, count);
+        std_vector_Reallocate_AssociatedMedia(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_56
+}   // namespace ns_std_vector_reserve_AssociatedMedia
 
 // @f4 0x1426d37b0
-namespace ns_std_vector_reserve_57 {
+namespace ns_std_vector_reserve_LocalizationData {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5316,22 +5418,22 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_31(Vector* vector, size_t count);
+void std_vector_Reallocate_LocalizationData(Vector* vector, size_t count);
 
 // Reserves room for count 0x198-byte elements.
-void std_vector_reserve_45(Vector* vector, size_t count)
+void std_vector_reserve_LocalizationData(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0xA0A0A0A0A0A0A0) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_31(vector, count);
+        std_vector_Reallocate_LocalizationData(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_57
+}   // namespace ns_std_vector_reserve_LocalizationData
 
 // @f4 0x1426d3810
-namespace ns_std_vector_reserve_58 {
+namespace ns_std_vector_reserve_Fulfillment {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -5343,19 +5445,19 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_32(Vector* vector, size_t count);
+void std_vector_Reallocate_Fulfillment(Vector* vector, size_t count);
 
 // Reserves room for count 0x298-byte elements.
-void std_vector_reserve_46(Vector* vector, size_t count)
+void std_vector_reserve_Fulfillment(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0x62B2E43DAFCEA6) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_32(vector, count);
+        std_vector_Reallocate_Fulfillment(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_58
+}   // namespace ns_std_vector_reserve_Fulfillment
 
 // @f4 0x1426d3eb0
 #pragma push_macro("CRYPT_INVALID_ARG")
@@ -5368,8 +5470,8 @@ namespace ns_ctr_start {
 // CTR-mode context: checks the cipher, sets the counter width and endianness, keys the cipher, copies the IV,
 // optionally pre-increments it (RFC 3686) and encrypts the first pad.
 
-extern "C" void crypt_argchk_2(const char* v, const char* s, int d);   // crypt_argchk
-extern "C" int cipher_is_valid_2(int idx);                                 // cipher_is_valid
+extern "C" void crypt_argchk(const char* v, const char* s, int d);   // crypt_argchk
+extern "C" int cipher_is_valid(int idx);                                 // cipher_is_valid
 
 #define MAXBLOCKSIZE 128
 #define CRYPT_INVALID_ARG 16
@@ -5399,7 +5501,7 @@ struct ltc_cipher_descriptor
 };
 
 // cipher_descriptor[]
-extern "C" ltc_cipher_descriptor cipher_descriptor_2[];
+extern "C" ltc_cipher_descriptor cipher_descriptor[];
 
 // src: LibTomCrypt (symmetric_CTR)
 struct symmetric_CTR
@@ -5420,30 +5522,30 @@ extern "C" int ctr_start(int cipher, const unsigned char* IV, const unsigned cha
     int x, err;
 
     if (!(IV != 0))
-        crypt_argchk_2("IV != NULL", "src\\modes\\ctr\\ctr_start.c", 40);
+        crypt_argchk("IV != NULL", "src\\modes\\ctr\\ctr_start.c", 40);
     if (!(key != 0))
-        crypt_argchk_2("key != NULL", "src\\modes\\ctr\\ctr_start.c", 41);
+        crypt_argchk("key != NULL", "src\\modes\\ctr\\ctr_start.c", 41);
     if (!(ctr != 0))
-        crypt_argchk_2("ctr != NULL", "src\\modes\\ctr\\ctr_start.c", 42);
+        crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_start.c", 42);
 
     /* bad param? */
-    if ((err = cipher_is_valid_2(cipher)) != 0)
+    if ((err = cipher_is_valid(cipher)) != 0)
         return err;
 
     /* ctrlen == counter width */
-    ctr->ctrlen = (ctr_mode & 255) ? (ctr_mode & 255) : cipher_descriptor_2[cipher].block_length;
-    if (ctr->ctrlen > cipher_descriptor_2[cipher].block_length)
+    ctr->ctrlen = (ctr_mode & 255) ? (ctr_mode & 255) : cipher_descriptor[cipher].block_length;
+    if (ctr->ctrlen > cipher_descriptor[cipher].block_length)
         return CRYPT_INVALID_ARG;
 
     if ((ctr_mode & 0x1000) == CTR_COUNTER_BIG_ENDIAN)
-        ctr->ctrlen = cipher_descriptor_2[cipher].block_length - ctr->ctrlen;
+        ctr->ctrlen = cipher_descriptor[cipher].block_length - ctr->ctrlen;
 
     /* setup cipher */
-    if ((err = cipher_descriptor_2[cipher].setup(key, keylen, num_rounds, (symmetric_key*)ctr->key)) != 0)
+    if ((err = cipher_descriptor[cipher].setup(key, keylen, num_rounds, (symmetric_key*)ctr->key)) != 0)
         return err;
 
     /* copy ctr */
-    ctr->blocklen = cipher_descriptor_2[cipher].block_length;
+    ctr->blocklen = cipher_descriptor[cipher].block_length;
     ctr->cipher = cipher;
     ctr->padlen = 0;
     ctr->mode = ctr_mode & 0x1000;
@@ -5473,7 +5575,7 @@ extern "C" int ctr_start(int cipher, const unsigned char* IV, const unsigned cha
         }
     }
 
-    return cipher_descriptor_2[ctr->cipher].ecb_encrypt(ctr->ctr, ctr->pad, (symmetric_key*)ctr->key);
+    return cipher_descriptor[ctr->cipher].ecb_encrypt(ctr->ctr, ctr->pad, (symmetric_key*)ctr->key);
 }
 }   // namespace ns_ctr_start
 #pragma pop_macro("CRYPT_INVALID_ARG")
@@ -5534,20 +5636,20 @@ struct ltc_cipher_descriptor {
     void* reserved_b8;
 };
 
-extern ltc_cipher_descriptor cipher_descriptor_2[];                 // src: reasoned (cipher_descriptor)
-void crypt_argchk_2(const char* v, const char* s, int d);       // src: reasoned (crypt_argchk)
-int cipher_is_valid_2(int idx);                                    // src: reasoned (cipher_is_valid)
+extern ltc_cipher_descriptor cipher_descriptor[];                 // src: reasoned (cipher_descriptor)
+void crypt_argchk(const char* v, const char* s, int d);       // src: reasoned (crypt_argchk)
+int cipher_is_valid(int idx);                                    // src: reasoned (cipher_is_valid)
 
 // src: reasoned (ctr_encrypt)
-int ctr_encrypt_2(const unsigned char* pt, unsigned char* ct, unsigned long len, symmetric_CTR* ctr)
+int ctr_encrypt(const unsigned char* pt, unsigned char* ct, unsigned long len, symmetric_CTR* ctr)
 {
     int x, err;
 
-    if (!(pt != 0)) { crypt_argchk_2("pt != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 33); }
-    if (!(ct != 0)) { crypt_argchk_2("ct != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 34); }
-    if (!(ctr != 0)) { crypt_argchk_2("ctr != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 35); }
+    if (!(pt != 0)) { crypt_argchk("pt != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 33); }
+    if (!(ct != 0)) { crypt_argchk("ct != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 34); }
+    if (!(ctr != 0)) { crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 35); }
 
-    if ((err = cipher_is_valid_2(ctr->cipher)) != 0) {
+    if ((err = cipher_is_valid(ctr->cipher)) != 0) {
         return err;
     }
 
@@ -5558,8 +5660,8 @@ int ctr_encrypt_2(const unsigned char* pt, unsigned char* ct, unsigned long len,
     }
 
     /* handle acceleration only if pad is empty, accelerator is present and length is >= a block size */
-    if ((ctr->padlen == ctr->blocklen) && cipher_descriptor_2[ctr->cipher].accel_ctr_encrypt != 0 && (len >= (unsigned long)ctr->blocklen)) {
-        if ((err = cipher_descriptor_2[ctr->cipher].accel_ctr_encrypt(pt, ct, len / ctr->blocklen, ctr->ctr, ctr->mode, &ctr->key)) != 0) {
+    if ((ctr->padlen == ctr->blocklen) && cipher_descriptor[ctr->cipher].accel_ctr_encrypt != 0 && (len >= (unsigned long)ctr->blocklen)) {
+        if ((err = cipher_descriptor[ctr->cipher].accel_ctr_encrypt(pt, ct, len / ctr->blocklen, ctr->ctr, ctr->mode, &ctr->key)) != 0) {
             return err;
         }
         len %= ctr->blocklen;
@@ -5588,7 +5690,7 @@ int ctr_encrypt_2(const unsigned char* pt, unsigned char* ct, unsigned long len,
             }
 
             /* encrypt it */
-            if ((err = cipher_descriptor_2[ctr->cipher].ecb_encrypt(ctr->ctr, ctr->pad, &ctr->key)) != 0) {
+            if ((err = cipher_descriptor[ctr->cipher].ecb_encrypt(ctr->ctr, ctr->pad, &ctr->key)) != 0) {
                 return err;
             }
             ctr->padlen = 0;
@@ -5602,21 +5704,21 @@ int ctr_encrypt_2(const unsigned char* pt, unsigned char* ct, unsigned long len,
 
 // @f4 0x1426d4270
 namespace ns_ctr_decrypt {
-extern "C" void crypt_argchk_2(const char* cond, const char* file, int line);
-extern "C" void ctr_encrypt_2(void* ct, const void* pt, uint32_t len, void* ctr);
+extern "C" void crypt_argchk(const char* cond, const char* file, int line);
+extern "C" void ctr_encrypt(void* ct, const void* pt, uint32_t len, void* ctr);
 
-extern "C" void ctr_decrypt_2(void* ct, const void* pt, uint32_t len, void* ctr)
+extern "C" void ctr_decrypt(void* ct, const void* pt, uint32_t len, void* ctr)
 {
     if (pt == nullptr) {
-        crypt_argchk_2("pt != NULL", "src\\modes\\ctr\\ctr_decrypt.c", 0x1e);
+        crypt_argchk("pt != NULL", "src\\modes\\ctr\\ctr_decrypt.c", 0x1e);
     }
     if (ct == nullptr) {
-        crypt_argchk_2("ct != NULL", "src\\modes\\ctr\\ctr_decrypt.c", 0x1f);
+        crypt_argchk("ct != NULL", "src\\modes\\ctr\\ctr_decrypt.c", 0x1f);
     }
     if (ctr == nullptr) {
-        crypt_argchk_2("ctr != NULL", "src\\modes\\ctr\\ctr_decrypt.c", 0x20);
+        crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_decrypt.c", 0x20);
     }
-    ctr_encrypt_2(ct, pt, len, ctr);
+    ctr_encrypt(ct, pt, len, ctr);
 }
 }   // namespace ns_ctr_decrypt
 
@@ -5632,16 +5734,16 @@ struct Counter {
     char pad004[0x114];
     char key[8];      // 118
 };
-void crypt_argchk_2(const char* file, const char* text, int line);
-int cipher_is_valid_2(int cipher);
+void crypt_argchk(const char* file, const char* text, int line);
+int cipher_is_valid(int cipher);
 
 // Finishes the CTR state (libtomcrypt ctr_done): checks the cipher, then runs its done hook on the key.
-int ctr_done_2(Counter* ctr)
+int ctr_done(Counter* ctr)
 {
     if (!ctr) {
-        crypt_argchk_2("ctr != NULL", "src\x5cmodes\x5c" "ctr\x5c" "ctr_done.c", 27);
+        crypt_argchk("ctr != NULL", "src\x5cmodes\x5c" "ctr\x5c" "ctr_done.c", 27);
     }
-    int error = cipher_is_valid_2(ctr->cipher);
+    int error = cipher_is_valid(ctr->cipher);
     if (error) {
         return error;
     }
@@ -5680,19 +5782,19 @@ struct CipherEntry
     uint64_t unkb8;
 };
 
-extern CipherEntry cipher_descriptor_2[];
-extern char string_3126[];
-extern char string_3127[];
+extern CipherEntry cipher_descriptor[];
+extern char str_src_misc_crypt_crypt_find_cipher_c[];
+extern char str_name_NULL[];
 
-void crypt_argchk_2(const char*, const char*, int);
+void crypt_argchk(const char*, const char*, int);
 
 int find_cipher(const char* name)
 {
     if (name == 0)
-        crypt_argchk_2(string_3127, string_3126, 26);
+        crypt_argchk(str_name_NULL, str_src_misc_crypt_crypt_find_cipher_c, 26);
 
     int i = 0;
-    CipherEntry* entry = cipher_descriptor_2;
+    CipherEntry* entry = cipher_descriptor;
     for (; i < 32; ++i)
     {
         const char* candidate = entry->name;
@@ -5714,23 +5816,23 @@ struct CipherDescriptor {
     void* functions[22];
 };
 
-extern CipherDescriptor cipher_descriptor_2[32];
+extern CipherDescriptor cipher_descriptor[32];
 
-void crypt_argchk_2(const char* expression, const char* file, int line);
+void crypt_argchk(const char* expression, const char* file, int line);
 
 // Adds a cipher to the descriptor table unless one with the same id is already registered; returns its slot or -1
 // when the table is full.
 int register_cipher(const CipherDescriptor* cipher)
 {
     if (cipher == NULL)
-        crypt_argchk_2("cipher != NULL", "src\\misc\\crypt\\crypt_register_cipher.c", 27);
+        crypt_argchk("cipher != NULL", "src\\misc\\crypt\\crypt_register_cipher.c", 27);
     for (int x = 0; x < 32; x++) {
-        if (cipher_descriptor_2[x].name != NULL && cipher_descriptor_2[x].id == cipher->id)
+        if (cipher_descriptor[x].name != NULL && cipher_descriptor[x].id == cipher->id)
             return x;
     }
     for (int x = 0; x < 32; x++) {
-        if (cipher_descriptor_2[x].name == NULL) {
-            memcpy(&cipher_descriptor_2[x], cipher, sizeof(CipherDescriptor));
+        if (cipher_descriptor[x].name == NULL) {
+            memcpy(&cipher_descriptor[x], cipher, sizeof(CipherDescriptor));
             return x;
         }
     }
@@ -5747,11 +5849,11 @@ namespace ns_rijndael_setup {
 
 typedef unsigned long ulong32;
 
-extern "C" void crypt_argchk_2(const char* v, const char* s, int d);
+extern "C" void crypt_argchk(const char* v, const char* s, int d);
 
-extern const char string_2958[];
-extern const char string_3128[];
-extern const char string_3129[];
+extern const char str_key_NULL[];
+extern const char str_src_ciphers_aes_aes_c[];
+extern const char str_skey_NULL[];
 
 extern const ulong32 rijndael_setup_data[256];
 extern const ulong32 rijndael_setup_data_2[256];
@@ -5795,7 +5897,7 @@ static ulong32 setup_mix(ulong32 temp)
 }
 
 // src: PC_PDB_2019 0x1426d4550
-int rijndael_setup_2(const unsigned char* key, int keylen, int num_rounds, symmetric_key* skey)
+int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetric_key* skey)
 {
     static const ulong32 rcon[] = {
         0x01000000UL, 0x02000000UL, 0x04000000UL, 0x08000000UL, 0x10000000UL,
@@ -5806,8 +5908,8 @@ int rijndael_setup_2(const unsigned char* key, int keylen, int num_rounds, symme
     ulong32 temp, *rk;
     ulong32 *rrk;
 
-    if (!(key != 0)) crypt_argchk_2(string_2958, string_3128, 129);
-    if (!(skey != 0)) crypt_argchk_2(string_3129, string_3128, 130);
+    if (!(key != 0)) crypt_argchk(str_key_NULL, str_src_ciphers_aes_aes_c, 129);
+    if (!(skey != 0)) crypt_argchk(str_skey_NULL, str_src_ciphers_aes_aes_c, 130);
 
     if (keylen != 16 && keylen != 24 && keylen != 32) {
         return CRYPT_INVALID_KEYSIZE;
@@ -5964,10 +6066,10 @@ enum
     CRYPT_OK = 0
 };
 
-void crypt_argchk_2(const char* expression, const char* file, int line);  // crypt_argchk
+void crypt_argchk(const char* expression, const char* file, int line);  // crypt_argchk
 
 // The original passes __LINE__ of aes.c; the line numbers are written out here.
-#define LTC_ARGCHK(x, line) if (!(x)) { crypt_argchk_2(#x, "src\\ciphers\\aes\\aes.c", line); }
+#define LTC_ARGCHK(x, line) if (!(x)) { crypt_argchk(#x, "src\\ciphers\\aes\\aes.c", line); }
 
 extern const ulong32 rijndael_ecb_encrypt_data[256];  // TE0
 extern const ulong32 rijndael_ecb_encrypt_data_2[256];  // TE1
@@ -5988,7 +6090,7 @@ extern const ulong32 rijndael_setup_data_4[256];  // Te4_3
 #define LOAD32H(x, y) do { x = ((ulong32)((y)[0] & 255) << 24) | ((ulong32)((y)[1] & 255) << 16) | ((ulong32)((y)[2] & 255) << 8) | ((ulong32)((y)[3] & 255)); } while (0)
 #define STORE32H(x, y) do { (y)[0] = (unsigned char)(((x) >> 24) & 255); (y)[1] = (unsigned char)(((x) >> 16) & 255); (y)[2] = (unsigned char)(((x) >> 8) & 255); (y)[3] = (unsigned char)((x) & 255); } while (0)
 
-int rijndael_ecb_encrypt_2(const unsigned char* pt, unsigned char* ct, symmetric_key* skey)
+int rijndael_ecb_encrypt(const unsigned char* pt, unsigned char* ct, symmetric_key* skey)
 {
     ulong32 s0, s1, s2, s3, t0, t1, t2, t3, *rk;
     int Nr, r;
@@ -6054,7 +6156,7 @@ int rijndael_ecb_encrypt_2(const unsigned char* pt, unsigned char* ct, symmetric
 namespace ns_rijndael_ecb_decrypt {
 extern "C" {
 
-void crypt_argchk_2(const char* v, const char* s, int d);
+void crypt_argchk(const char* v, const char* s, int d);
 
 extern const uint32_t rijndael_ecb_decrypt_data[256];
 extern const uint32_t str_RRRR_jjjj[256];
@@ -6083,13 +6185,13 @@ int rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, symmetric_k
     int r;
 
     if (!(pt != 0)) {
-        crypt_argchk_2("pt != NULL", "src\\ciphers\\aes\\aes.c", 473);
+        crypt_argchk("pt != NULL", "src\\ciphers\\aes\\aes.c", 473);
     }
     if (!(ct != 0)) {
-        crypt_argchk_2("ct != NULL", "src\\ciphers\\aes\\aes.c", 474);
+        crypt_argchk("ct != NULL", "src\\ciphers\\aes\\aes.c", 474);
     }
     if (!(skey != 0)) {
-        crypt_argchk_2("skey != NULL", "src\\ciphers\\aes\\aes.c", 475);
+        crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 475);
     }
 
     rk = skey->rijndael.dK;
@@ -6184,12 +6286,12 @@ void rijndael_done()
 
 // @f4 0x1426d5b40
 namespace ns_rijndael_keysize {
-extern "C" void crypt_argchk_2(const char* msg, const char* file, int line);
+extern "C" void crypt_argchk(const char* msg, const char* file, int line);
 
 extern "C" int rijndael_keysize(int* keysize)
 {
     if (keysize == nullptr) {
-        crypt_argchk_2("keysize != NULL", "src\\ciphers\\aes\\aes.c", 0x2e3);
+        crypt_argchk("keysize != NULL", "src\\ciphers\\aes\\aes.c", 0x2e3);
     }
     int eax = *keysize;
     if (eax < 0x10) {
@@ -6209,26 +6311,26 @@ extern "C" int rijndael_keysize(int* keysize)
 }   // namespace ns_rijndael_keysize
 
 // @f4 0x1426d6dc0
-namespace ns_std_vector_Reallocate_33 {
+namespace ns_std_vector_Reallocate_MediaImage {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t bytes);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* memory);
 struct Record { char storage[0x4f0]; };
 struct RecordAllocator {};
 struct MoveTag {};
-void std_Uninit_move_27(Record* first, Record* last, Record* destination, RecordAllocator&, Record*, MoveTag);
+void std_Uninit_move_MediaImage(Record* first, Record* last, Record* destination, RecordAllocator&, Record*, MoveTag);
 void std_Destroy_range_std_Wrap_alloc_bnet_impl_StdAllocator_bnet_MediaImage(Record* first, Record* last, RecordAllocator&, MoveTag);
 struct RecordVector {
     Record* first;
     Record* last;
     Record* end;
-    void std_vector_Reallocate_33(size_t capacity);
+    void std_vector_Reallocate_MediaImage(size_t capacity);
 };
-void RecordVector::std_vector_Reallocate_33(size_t capacity) {
+void RecordVector::std_vector_Reallocate_MediaImage(size_t capacity) {
     Record* replacement = static_cast<Record*>(bnet_impl_Memory_s_allocator(capacity * sizeof(Record)));
     try {
         RecordAllocator allocator;
         MoveTag tag;
-        std_Uninit_move_27(first, last, replacement, allocator, 0, tag);
+        std_Uninit_move_MediaImage(first, last, replacement, allocator, 0, tag);
     } catch (...) {
         bnet_impl_detail_ToValue_ctor_helper(replacement);
         throw;
@@ -6244,10 +6346,10 @@ void RecordVector::std_vector_Reallocate_33(size_t capacity) {
     last = replacement + count;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_33
+}   // namespace ns_std_vector_Reallocate_MediaImage
 
 // @f4 0x1426d6ea0
-namespace ns_std_vector_Reallocate_34 {
+namespace ns_std_vector_Reallocate_MediaImageFile {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
@@ -6280,22 +6382,22 @@ struct Element {
 static_assert(sizeof(Element) == 376, "record stride");
 struct StringAllocator {};
 struct MoveTag {};
-Element* std_Uninit_move_28(Element* first, Element* last,
+Element* std_Uninit_move_MediaImageFile(Element* first, Element* last,
     Element* destination, StringAllocator& alloc, Element*, MoveTag);
 
 inline Element* MoveRange(Element* begin, Element* end, Element* out) {
     StringAllocator alloc;
     MoveTag tag;
-    return std_Uninit_move_28(begin,end,out,alloc,nullptr,tag);
+    return std_Uninit_move_MediaImageFile(begin,end,out,alloc,nullptr,tag);
 }
 struct Vector {
     Element* first;
     Element* last;
     Element* limit;
-    void std_vector_Reallocate_34(size_t count);
+    void std_vector_Reallocate_MediaImageFile(size_t count);
 };
 // src: the range move and element destruction in this target establish the element stride and cleanup.
-void Vector::std_vector_Reallocate_34(size_t count) {
+void Vector::std_vector_Reallocate_MediaImageFile(size_t count) {
     Element* replacement = static_cast<Element*>(bnet_impl_Memory_s_allocator(count * sizeof(Element)));
     try {
         MoveRange(first,last,replacement);
@@ -6314,10 +6416,10 @@ void Vector::std_vector_Reallocate_34(size_t count) {
     last = replacement + previousSize;
     first = replacement;
 }
-}   // namespace ns_std_vector_Reallocate_34
+}   // namespace ns_std_vector_Reallocate_MediaImageFile
 
 // @f4 0x1426d6fb0
-namespace ns_std_vector_Reallocate_35 {
+namespace ns_std_vector_Reallocate_MediaLink {
 // src: reasoned (VS2012 std::vector<T>::_Reallocate for a 0x1C0-byte element, inlined into a bnet translation unit)
 // Grows the storage: moves the elements into a new block from the unit's allocation hook, destroys the old ones and
 // frees the old block.
@@ -6326,13 +6428,13 @@ extern void* (*bnet_impl_Memory_s_allocator)(size_t aSize);   // the unit's allo
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apBlock);    // the unit's free hook
 
 // The 0x1C0-byte element of the vector (layout not needed here).
-struct _Elem_142623e80
+struct Elem
 {
     char bytes[0x1c0];
 };
 
 // Destroys [first, last) of the vector (the vector's _Destroy member).
-void DestroyRange(void* apVector, _Elem_142623e80* apFirst, _Elem_142623e80* apLast);
+void DestroyRange(void* apVector, Elem* apFirst, Elem* apLast);
 
 struct _Nonscalar_ptr_iterator_tag
 {
@@ -6341,37 +6443,37 @@ struct _Nonscalar_ptr_iterator_tag
 // The allocator of the vector, forwarding to the hooks.
 struct Elem1C0Allocator
 {
-    _Elem_142623e80* allocate(size_t aCount) { return (_Elem_142623e80*)bnet_impl_Memory_s_allocator(aCount * sizeof(_Elem_142623e80)); }
-    void deallocate(_Elem_142623e80* apBlock, size_t) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
+    Elem* allocate(size_t aCount) { return (Elem*)bnet_impl_Memory_s_allocator(aCount * sizeof(Elem)); }
+    void deallocate(Elem* apBlock, size_t) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
 };
 
-inline _Nonscalar_ptr_iterator_tag _Ptr_cat(_Elem_142623e80*&, _Elem_142623e80*&)
+inline _Nonscalar_ptr_iterator_tag _Ptr_cat(Elem*&, Elem*&)
 {
     _Nonscalar_ptr_iterator_tag _Cat;
     return _Cat;
 }
 
 // std::_Uninit_move<_Elem*, _Elem*, Elem1C0Allocator, _Elem>
-_Elem_142623e80* std_Uninit_move_29(_Elem_142623e80* _First, _Elem_142623e80* _Last, _Elem_142623e80* _Dest,
-                               Elem1C0Allocator& _Al, _Elem_142623e80* _Valty, _Nonscalar_ptr_iterator_tag _Tag);
+Elem* std_Uninit_move_MediaLink(Elem* _First, Elem* _Last, Elem* _Dest,
+                               Elem1C0Allocator& _Al, Elem* _Valty, _Nonscalar_ptr_iterator_tag _Tag);
 
 class Elem1C0Vector
 {
 public:
     void _Reallocate(size_t _Count);
 
-    _Elem_142623e80* _Myfirst;   // 00
-    _Elem_142623e80* _Mylast;    // 08
-    _Elem_142623e80* _Myend;     // 10
+    Elem* _Myfirst;   // 00
+    Elem* _Mylast;    // 08
+    Elem* _Myend;     // 10
 };
 
 void Elem1C0Vector::_Reallocate(size_t _Count)
 {
     Elem1C0Allocator _Al;
-    _Elem_142623e80* _Ptr = _Al.allocate(_Count);
+    Elem* _Ptr = _Al.allocate(_Count);
 
     try {
-        std_Uninit_move_29(_Myfirst, _Mylast, _Ptr, _Al, (_Elem_142623e80*)0, _Ptr_cat(_Myfirst, _Ptr));
+        std_Uninit_move_MediaLink(_Myfirst, _Mylast, _Ptr, _Al, (Elem*)0, _Ptr_cat(_Myfirst, _Ptr));
     } catch (...) {
         _Al.deallocate(_Ptr, _Count);
         throw;
@@ -6387,10 +6489,10 @@ void Elem1C0Vector::_Reallocate(size_t _Count)
     _Mylast = _Ptr + _Size;
     _Myfirst = _Ptr;
 }
-}   // namespace ns_std_vector_Reallocate_35
+}   // namespace ns_std_vector_Reallocate_MediaLink
 
 // @f4 0x1426d7080
-namespace ns_std_vector_Reserve_59 {
+namespace ns_std_vector_Reserve_MediaImage {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -6402,24 +6504,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_17(Vector* vector, size_t count);
-void std_vector_Reallocate_33(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_MediaImage(Vector* vector, size_t count);
+void std_vector_Reallocate_MediaImage(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x4f0-byte elements (growth from std_vector_Grow_to_17, reallocation by std_vector_Reallocate_33).
-void std_vector_Reserve_47(Vector* vector, size_t count)
+// Makes room for count more 0x4f0-byte elements (growth from std_vector_Grow_to_MediaImage, reallocation by std_vector_Reallocate_MediaImage).
+void std_vector_Reserve_MediaImage(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0x33D91D2A2067B2 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_33(vector, std_vector_Grow_to_17(vector, size + count));
+        std_vector_Reallocate_MediaImage(vector, std_vector_Grow_to_MediaImage(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_59
+}   // namespace ns_std_vector_Reserve_MediaImage
 
 // @f4 0x1426d7120
-namespace ns_std_vector_Reserve_60 {
+namespace ns_std_vector_Reserve_MediaImageFile {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -6431,24 +6533,24 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_18(Vector* vector, size_t count);
-void std_vector_Reallocate_34(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_MediaImageFile(Vector* vector, size_t count);
+void std_vector_Reallocate_MediaImageFile(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x178-byte elements (growth from std_vector_Grow_to_18, reallocation by std_vector_Reallocate_34).
-void std_vector_Reserve_48(Vector* vector, size_t count)
+// Makes room for count more 0x178-byte elements (growth from std_vector_Grow_to_MediaImageFile, reallocation by std_vector_Reallocate_MediaImageFile).
+void std_vector_Reserve_MediaImageFile(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0xAE4C415C9882B9 - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_34(vector, std_vector_Grow_to_18(vector, size + count));
+        std_vector_Reallocate_MediaImageFile(vector, std_vector_Grow_to_MediaImageFile(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_60
+}   // namespace ns_std_vector_Reserve_MediaImageFile
 
 // @f4 0x1426d71c0
-namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64 {
+namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve {
 // 448-byte vector element; its fields are not used here.
 struct Record
 {
@@ -6467,38 +6569,38 @@ struct RecordVector
     size_t unused_capacity() const { return end - last; }
 
     size_t std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to(size_t count);  // grow-to
-    void std_vector_Reallocate_35(size_t count);    // reallocate
-    void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64(size_t count);
+    void std_vector_Reallocate_MediaLink(size_t count);    // reallocate
+    void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve(size_t count);
 };
 
 // Reserve: make room for count more elements, growing geometrically.
-void RecordVector::std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64(size_t count)
+void RecordVector::std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve(size_t count)
 {
     if (unused_capacity() < count)
     {
         if (max_size() - size() < count)
             std::_Xlength_error("vector<T> too long");
-        std_vector_Reallocate_35(std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to(size() + count));
+        std_vector_Reallocate_MediaLink(std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Grow_to(size() + count));
     }
 }
-}   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64
+}   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve
 
 // @f4 0x1426d7400
-namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_void {
+namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data {
 // Returns the record's leading word.
-void* std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_void(void** record)
+void* std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data(void** record)
 {
     return *record;
 }
-}   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data_void
+}   // namespace ns_std_vector_bnet_MediaImage_bnet_impl_StdAllocator_bnet_MediaImage_data
 
 // @f4 0x1426d7410
-namespace ns_std_vector_data_2 {
-void* std_vector_data_2(void** slot)
+namespace ns_std_vector_data_MediaImageFile {
+void* std_vector_data_MediaImageFile(void** slot)
 {
     return *slot;
 }
-}   // namespace ns_std_vector_data_2
+}   // namespace ns_std_vector_data_MediaImageFile
 
 // @f4 0x1426d7420
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_data {
@@ -6509,16 +6611,16 @@ void* std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_data(void*
 }   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_data
 
 // @f4 0x1426d7680
-namespace ns_std_vector_push_back_bnet_MediaImage {
-struct FixedString_1426a9130 {
+namespace ns_std_vector_push_back_MediaImage {
+struct LocalFixedString {
     char* first;
     char* last;
     char* limit;
     size_t length;
     char local[72];
-    FixedString_1426a9130(FixedString_1426a9130&& source);
+    LocalFixedString(LocalFixedString&& source);
     void bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_dtor();
-    ~FixedString_1426a9130() { bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_dtor(); }
+    ~LocalFixedString() { bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_dtor(); }
 };
 struct ContainerStorage {
     void* first;
@@ -6527,15 +6629,15 @@ struct ContainerStorage {
     size_t count;
     unsigned char local[0x488 - 32];
     ContainerStorage() : first(nullptr), last(nullptr), limit(nullptr) {}
-    void std_vector_dtor_8();
-    ~ContainerStorage() { std_vector_dtor_8(); }
+    void std_vector_dtor_MediaImageFile();
+    ~ContainerStorage() { std_vector_dtor_MediaImageFile(); }
 };
 struct ElementContainer : ContainerStorage {
-    void bnet_impl_FixedVector_operator_assign_16(ElementContainer& source);
-    ElementContainer(ElementContainer&& source) { count = 0; bnet_impl_FixedVector_operator_assign_16(source); }
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(ElementContainer& source);
+    ElementContainer(ElementContainer&& source) { count = 0; bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(source); }
 };
 struct Record {
-    FixedString_1426a9130 name;
+    LocalFixedString name;
     ElementContainer elements;
     Record(Record&& source) : name(std::move(source.name)), elements(std::move(source.elements)) {}
 };
@@ -6546,7 +6648,7 @@ public:
     Record* last;
     Record* limit;
 
-    void std_vector_Reserve_47(size_t extra);
+    void std_vector_Reserve_MediaImage(size_t extra);
     void push_back(Record&& entry);
 };
 
@@ -6557,24 +6659,24 @@ void ElementRecordVector::push_back(Record&& entry)
     if (&entry < last && first <= &entry) {
         size_t index = &entry - first;
         if (last == limit)
-            std_vector_Reserve_47(1);
+            std_vector_Reserve_MediaImage(1);
         std::allocator_traits<std::allocator<Record> >::construct(allocator, last, std::move(first[index]));
     } else {
         if (last == limit)
-            std_vector_Reserve_47(1);
+            std_vector_Reserve_MediaImage(1);
         std::allocator_traits<std::allocator<Record> >::construct(allocator, last, std::move(entry));
     }
     ++last;
 }
-}   // namespace ns_std_vector_push_back_bnet_MediaImage
+}   // namespace ns_std_vector_push_back_MediaImage
 
 // @f4 0x1426d77a0
-namespace ns_std_vector_push_back_bnet_MediaImageFile {
+namespace ns_std_vector_push_back_MediaImageFile {
 // src: PDB 1.10.155
 
 struct Item;
 void bnet_MediaImageFile_ctor(Item* dst, const Item* src);
-void std_vector_Reserve_48(void* self, size_t count);
+void std_vector_Reserve_MediaImageFile(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x178];
@@ -6598,47 +6700,47 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_48(this, 1);
+            std_vector_Reserve_MediaImageFile(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_48(this, 1);
+            std_vector_Reserve_MediaImageFile(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_MediaImageFile
+}   // namespace ns_std_vector_push_back_MediaImageFile
 
 // @f4 0x1426d7870
-namespace ns_std_vector_push_back_bnet_MediaLink {
+namespace ns_std_vector_push_back_MediaLink {
 // The two string sizes follow from the field offsets and the vector stride.
 // Their move constructor names are bound in the shared symbol map.
-struct FixedString_1426a9130 {
+struct LocalFixedString {
     char* first;
     char* last;
     char* limit;
     size_t length;
     char local[72];
-    FixedString_1426a9130(FixedString_1426a9130&& other);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& other);
+    ~LocalFixedString();
 };
-struct FixedString_1426a8e00 {
+struct FixedString {
     char* first;
     char* last;
     char* limit;
     size_t length;
     char local[304];
-    FixedString_1426a8e00(FixedString_1426a8e00&& other);
+    FixedString(FixedString&& other);
 };
 struct TextValue {
-    FixedString_1426a8e00 data;
+    FixedString data;
     TextValue(TextValue&& other) : data(std::move(other.data)) {}
 };
 struct TextEntry {
-    FixedString_1426a9130 key;
+    LocalFixedString key;
     unsigned int value;
     TextValue text;
 
@@ -6653,7 +6755,7 @@ public:
     TextEntry* last;
     TextEntry* limit;
 
-    void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64(size_t extra);
+    void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve(size_t extra);
     void push_back(TextEntry&& entry);
 };
 
@@ -6664,30 +6766,30 @@ void TextEntryVector::push_back(TextEntry&& entry)
     if (&entry < last && first <= &entry) {
         size_t index = &entry - first;
         if (last == limit)
-            std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64(1);
+            std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve(1);
         std::allocator_traits<std::allocator<TextEntry> >::construct(allocator, last, std::move(first[index]));
     } else {
         if (last == limit)
-            std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve_u_int64(1);
+            std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Reserve(1);
         std::allocator_traits<std::allocator<TextEntry> >::construct(allocator, last, std::move(entry));
     }
     ++last;
 }
-}   // namespace ns_std_vector_push_back_bnet_MediaLink
+}   // namespace ns_std_vector_push_back_MediaLink
 
 // @f4 0x1426d7980
-namespace ns_std_vector_reserve_61 {
-struct _1426d7980_Item {
+namespace ns_std_vector_reserve_MediaImage {
+struct Item {
     uint8_t data[0x4f0];
 };
 
-extern "C" void __fastcall std_vector_Reallocate_33(void* v, size_t n);
+extern "C" void __fastcall std_vector_Reallocate_MediaImage(void* v, size_t n);
 
 
-struct _1426d7980_Vec {
-    _1426d7980_Item* first;
-    _1426d7980_Item* last;
-    _1426d7980_Item* end;
+struct Vec {
+    Item* first;
+    Item* last;
+    Item* end;
 
     // src: reasoned name
     void Reserve(size_t n);
@@ -6695,18 +6797,18 @@ struct _1426d7980_Vec {
 
 
 // Reserves capacity for at least n elements if below current capacity.
-void _1426d7980_Vec::Reserve(size_t n) {
+void Vec::Reserve(size_t n) {
     if (static_cast<size_t>(end - first) < n) {
         if (n > 0x33d91d2a2067b2ull) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_33(this, n);
+        std_vector_Reallocate_MediaImage(this, n);
     }
 }
-}   // namespace ns_std_vector_reserve_61
+}   // namespace ns_std_vector_reserve_MediaImage
 
 // @f4 0x1426d79e0
-namespace ns_std_vector_reserve_62 {
+namespace ns_std_vector_reserve_MediaImageFile {
 struct VectorElement
 {
     uint8_t serializedState[376];
@@ -6719,18 +6821,18 @@ struct ElementVector
     VectorElement* capacityEnd;
 };
 
-void std_vector_Reallocate_34(ElementVector* vector, size_t capacity);
+void std_vector_Reallocate_MediaImageFile(ElementVector* vector, size_t capacity);
 
-void std_vector_reserve_49(ElementVector* vector, size_t capacity)
+void std_vector_reserve_MediaImageFile(ElementVector* vector, size_t capacity)
 {
     if (static_cast<size_t>(vector->capacityEnd - vector->begin) < capacity)
     {
         if (capacity > static_cast<size_t>(-1) / sizeof(VectorElement))
             std::_Xlength_error("vector<T> too long");
-        return std_vector_Reallocate_34(vector, capacity);
+        return std_vector_Reallocate_MediaImageFile(vector, capacity);
     }
 }
-}   // namespace ns_std_vector_reserve_62
+}   // namespace ns_std_vector_reserve_MediaImageFile
 
 // @f4 0x1426d7a40
 namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_reserve {
@@ -6746,7 +6848,7 @@ namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xlength_error(const char*);
 }
 
-extern void std_vector_Reallocate_35(void*, uint64_t);
+extern void std_vector_Reallocate_MediaLink(void*, uint64_t);
 
 void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_reserve(Cls* self, uint64_t p2)
 {
@@ -6758,55 +6860,55 @@ void std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_reserve(Cls
     if (p2 > 0x92492492492492ULL) {
         std::_Xlength_error("vector<T> too long");
     }
-    std_vector_Reallocate_35(self, p2);
+    std_vector_Reallocate_MediaLink(self, p2);
 }
 }   // namespace ns_std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_reserve
 
 // @f4 0x1426daf00
-namespace ns_std_Alloc_construct_Fn_38 {
-// src: placeholder name std_Alloc_construct_Fn_38 (no PDB entry for this address)
+namespace ns_std_Alloc_construct_Fn_LegalDocument {
+// src: placeholder name std_Alloc_construct_Fn_LegalDocument (no PDB entry for this address)
 // Construct one element in place (placement new, so the slot is null-tested).
-void bnet_LegalDocument_ctor_bnet_LegalDocument(void *dst, void *src);
+void bnet_LegalDocument_ctor(void *dst, void *src);
 
 struct Element {
-	Element(Element &other) { bnet_LegalDocument_ctor_bnet_LegalDocument(this, &other); }
+	Element(Element &other) { bnet_LegalDocument_ctor(this, &other); }
 };
 
-void std_Alloc_construct_Fn_38(void *allocator, void *unused, Element *ptr, Element *value)
+void std_Alloc_construct_Fn_LegalDocument(void *allocator, void *unused, Element *ptr, Element *value)
 {
 	::new (static_cast<void *>(ptr)) Element(*value);
 }
-}   // namespace ns_std_Alloc_construct_Fn_38
+}   // namespace ns_std_Alloc_construct_Fn_LegalDocument
 
 // @f4 0x1426daf30
-namespace ns_std_vector_Umove_bnet_LegalDocument_bnet_LegalDocument_bnet_LegalDocument {
+namespace ns_std_vector_Umove_LegalDocument {
 struct Tag
 {
 };
-void std_Uninit_move_40(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
+void std_Uninit_move_LegalDocument(void* apA, void* apB, void* apC, Tag* apD, void* apE, Tag aTag);
 
-void std_vector_Umove_bnet_LegalDocument_bnet_LegalDocument_bnet_LegalDocument(void* apThis, void* apA, void* apB, void* apC)
+void std_vector_Umove_LegalDocument(void* apThis, void* apA, void* apB, void* apC)
 {
 	Tag kTag;
-	std_Uninit_move_40(apA, apB, apC, &kTag, 0, kTag);
+	std_Uninit_move_LegalDocument(apA, apB, apC, &kTag, 0, kTag);
 }
-}   // namespace ns_std_vector_Umove_bnet_LegalDocument_bnet_LegalDocument_bnet_LegalDocument
+}   // namespace ns_std_vector_Umove_LegalDocument
 
 // @f4 0x1426daf70
-namespace ns_std_Uninit_move_44 {
+namespace ns_std_Uninit_move_LegalDocument {
 // Uninitialized copy of 0x128-byte elements with exception rollback via bnet_LegalDocument_dtor.
 
 struct Elem;
-extern void bnet_LegalDocument_ctor_bnet_LegalDocument(Elem* self, const Elem* other);
+extern void bnet_LegalDocument_ctor(Elem* self, const Elem* other);
 extern void bnet_LegalDocument_dtor(Elem* self);
 
 struct Elem
 {
-    Elem(const Elem& other) { bnet_LegalDocument_ctor_bnet_LegalDocument(this, &other); }
+    Elem(const Elem& other) { bnet_LegalDocument_ctor(this, &other); }
     char pad00[0x128];
 };
 
-Elem* std_Uninit_move_40(Elem* first, Elem* last, Elem* dest)
+Elem* std_Uninit_move_LegalDocument(Elem* first, Elem* last, Elem* dest)
 {
     Elem* next = dest;
     try
@@ -6823,63 +6925,63 @@ Elem* std_Uninit_move_40(Elem* first, Elem* last, Elem* dest)
     }
     return dest;
 }
-}   // namespace ns_std_Uninit_move_44
+}   // namespace ns_std_Uninit_move_LegalDocument
 
 // @f4 0x1426dafd0
-namespace ns_std_Uninitialized_move_41 {
-// std_Uninitialized_move_35: passes its four arguments on to std_Uninit_move_40 with a null fifth argument and an empty tag object
+namespace ns_std_Uninitialized_move_LegalDocument {
+// std_Uninitialized_move_LegalDocument: passes its four arguments on to std_Uninit_move_LegalDocument with a null fifth argument and an empty tag object
 // (passed by value, which is why the call is not a tail jump).
 // src: reasoned (name unknown)
 
 struct Tag {
 };
 
-void std_Uninit_move_40(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
+void std_Uninit_move_LegalDocument(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4, void* a_extra, Tag a_tag);
 
-void std_Uninitialized_move_35(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
+void std_Uninitialized_move_LegalDocument(void* a_arg1, void* a_arg2, void* a_arg3, void* a_arg4)
 {
     Tag tag;
-    std_Uninit_move_40(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
+    std_Uninit_move_LegalDocument(a_arg1, a_arg2, a_arg3, a_arg4, 0, tag);
 }
-}   // namespace ns_std_Uninitialized_move_41
+}   // namespace ns_std_Uninitialized_move_LegalDocument
 
 // @f4 0x1426db010
-namespace ns_std_Wrap_alloc_construct_bnet_LegalDocument_bnet_LegalDocument {
+namespace ns_std_Wrap_alloc_construct_LegalDocument {
 // src: PC_PDB_2019 0x1426db010 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_LegalDocument_ctor_bnet_LegalDocument(void *destination, const void *source);
+void bnet_LegalDocument_ctor(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_LegalDocument_ctor_bnet_LegalDocument(this, &other); }
+    Element(const Element &other) { bnet_LegalDocument_ctor(this, &other); }
 };
 
-void std_Wrap_alloc_construct_bnet_LegalDocument_bnet_LegalDocument(void *allocator, Element *where, const Element &value)
+void std_Wrap_alloc_construct_LegalDocument(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_std_Wrap_alloc_construct_bnet_LegalDocument_bnet_LegalDocument
+}   // namespace ns_std_Wrap_alloc_construct_LegalDocument
 
 // @f4 0x1426db040
-namespace ns_std_allocator_traits_construct_36 {
-// std_allocator_traits_construct_36: placement copy-constructs an object into storage the caller
+namespace ns_std_allocator_traits_construct_LegalDocument {
+// std_allocator_traits_construct_LegalDocument: placement copy-constructs an object into storage the caller
 // provides. The copy constructor is out of line at 0x1426db1b0.
-struct _bnet_LegalDocument_ctor_bnet_LegalDocument
+struct _bnet_LegalDocument_ctor
 {
     int unk00;
 
-    _bnet_LegalDocument_ctor_bnet_LegalDocument(const _bnet_LegalDocument_ctor_bnet_LegalDocument& src);
+    _bnet_LegalDocument_ctor(const _bnet_LegalDocument_ctor& src);
 };
 
-void std_allocator_traits_construct_36(void* unused, _bnet_LegalDocument_ctor_bnet_LegalDocument* dest, const _bnet_LegalDocument_ctor_bnet_LegalDocument* src)
+void std_allocator_traits_construct_LegalDocument(void* unused, _bnet_LegalDocument_ctor* dest, const _bnet_LegalDocument_ctor* src)
 {
-    new (dest) _bnet_LegalDocument_ctor_bnet_LegalDocument(*src);
+    new (dest) _bnet_LegalDocument_ctor(*src);
 }
-}   // namespace ns_std_allocator_traits_construct_36
+}   // namespace ns_std_allocator_traits_construct_LegalDocument
 
 // @f4 0x1426db730
-namespace ns_std_vector_Grow_to_28 {
-size_t std_vector_Grow_to_28(const uint8_t* const* vec, size_t count)
+namespace ns_std_vector_Grow_to_LegalDocument {
+size_t std_vector_Grow_to_LegalDocument(const uint8_t* const* vec, size_t count)
 {
     size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 296);
     const size_t maxSize = 0xdd67c8a60dd67cULL;
@@ -6893,28 +6995,28 @@ size_t std_vector_Grow_to_28(const uint8_t* const* vec, size_t count)
     }
     return cap;
 }
-}   // namespace ns_std_vector_Grow_to_28
+}   // namespace ns_std_vector_Grow_to_LegalDocument
 
 // @f4 0x1426db790
-namespace ns_std_vector_Inside_bnet_LegalDocument {
+namespace ns_std_vector_Inside_LegalDocument {
 struct Obj {
     unsigned __int64 m_start;
     unsigned __int64 m_end;
 };
-bool std_vector_Inside_bnet_LegalDocument(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
-}   // namespace ns_std_vector_Inside_bnet_LegalDocument
+bool std_vector_Inside_LegalDocument(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+}   // namespace ns_std_vector_Inside_LegalDocument
 
 // @f4 0x1426db7b0
-namespace ns_std_vector_Orphan_range_bnet_LegalDocument_bnet_LegalDocument {
+namespace ns_std_vector_Orphan_range_LegalDocument {
 // Does nothing (an empty override or callback).
-void std_vector_Orphan_range_bnet_LegalDocument_bnet_LegalDocument()
+void std_vector_Orphan_range_LegalDocument()
 {
 }
-}   // namespace ns_std_vector_Orphan_range_bnet_LegalDocument_bnet_LegalDocument
+}   // namespace ns_std_vector_Orphan_range_LegalDocument
 
 // @f4 0x1426db7c0
-namespace ns_std_vector_Reallocate_36 {
-// std_vector_Reallocate_36: reserve-like operation on a three-pointer vector.
+namespace ns_std_vector_Reallocate_LegalDocument {
+// std_vector_Reallocate_LegalDocument: reserve-like operation on a three-pointer vector.
 // src: reasoned from staging obj f4blk_o2.cpp (bnet::HttpRequestSlot vector reserve).
 extern "C" {
     extern void* (*bnet_impl_Memory_s_allocator)(unsigned long long);
@@ -6930,7 +7032,7 @@ public:
 };
 }}
 
-namespace std_Uninit_move_40 {
+namespace std_Uninit_move_LegalDocument {
 template <class T> class StdAllocator : public std::allocator<T> {
 public:
     StdAllocator() throw() {}
@@ -6939,7 +7041,7 @@ public:
 
 struct Vec { char* m0; char* m1; char* m2; };
 typedef bnet::_impl::HttpRequestSlot Elem;
-typedef std_Uninit_move_40::StdAllocator<Elem> ElemAlloc;
+typedef std_Uninit_move_LegalDocument::StdAllocator<Elem> ElemAlloc;
 typedef std::_Wrap_alloc<ElemAlloc> ElemWrap;
 
 extern template Elem* std::_Uninit_move<Elem*, Elem*, ElemAlloc, Elem>(
@@ -6951,7 +7053,7 @@ OutIt MoveRange(Elem* first, Elem* last, OutIt dst, Alloc& al, Elem* end, std::_
     return std::_Uninit_move(first, last, dst, al, end, tag);
 }
 
-void std_vector_Reallocate_36(Vec* v, long long count)
+void std_vector_Reallocate_LegalDocument(Vec* v, long long count)
 {
     long long bytes = count * 0x128;
     char* p = (char*)bnet_impl_Memory_s_allocator(bytes);
@@ -6983,10 +7085,10 @@ void std_vector_Reallocate_36(Vec* v, long long count)
 }
 
 template Elem* MoveRange<Elem*, ElemWrap>(Elem*, Elem*, Elem*, ElemWrap&, Elem*, std::_Nonscalar_ptr_iterator_tag);
-}   // namespace ns_std_vector_Reallocate_36
+}   // namespace ns_std_vector_Reallocate_LegalDocument
 
 // @f4 0x1426db8b0
-namespace ns_std_vector_Reserve_63 {
+namespace ns_std_vector_Reserve_LegalDocument {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -6998,44 +7100,44 @@ struct Vector {
     Element* last;
     Element* end;
 };
-size_t std_vector_Grow_to_28(Vector* vector, size_t count);
-void std_vector_Reallocate_36(Vector* vector, size_t capacity);
+size_t std_vector_Grow_to_LegalDocument(Vector* vector, size_t count);
+void std_vector_Reallocate_LegalDocument(Vector* vector, size_t capacity);
 
-// Makes room for count more 0x128-byte elements (growth from std_vector_Grow_to_28, reallocation by std_vector_Reallocate_36).
-void std_vector_Reserve_50(Vector* vector, size_t count)
+// Makes room for count more 0x128-byte elements (growth from std_vector_Grow_to_LegalDocument, reallocation by std_vector_Reallocate_LegalDocument).
+void std_vector_Reserve_LegalDocument(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->last) < count) {
         size_t size = vector->last - vector->first;
         if (0xDD67C8A60DD67C - size < count) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_36(vector, std_vector_Grow_to_28(vector, size + count));
+        std_vector_Reallocate_LegalDocument(vector, std_vector_Grow_to_LegalDocument(vector, size + count));
     }
 }
-}   // namespace ns_std_vector_Reserve_63
+}   // namespace ns_std_vector_Reserve_LegalDocument
 
 // @f4 0x1426db980
-namespace ns_std_vector_Xlen_28 {
-// std_vector_Xlen_28: a std::vector growth check that failed: throws length_error("vector<T> too long").
+namespace ns_std_vector_Xlen_LegalDocument {
+// std_vector_Xlen_LegalDocument: a std::vector growth check that failed: throws length_error("vector<T> too long").
 // src: the string in the executable; std::vector<T>::_Xlen in the Visual C++ 2012 library
 
-void std_vector_Xlen_28()
+void std_vector_Xlen_LegalDocument()
 {
     std::_Xlength_error("vector<T> too long");
 }
-}   // namespace ns_std_vector_Xlen_28
+}   // namespace ns_std_vector_Xlen_LegalDocument
 
 // @f4 0x1426dbb80
-namespace ns_std_vector_push_back_bnet_LegalDocument {
+namespace ns_std_vector_push_back_LegalDocument {
 // src: PDB 1.10.155
 
 struct Item;
-void bnet_LegalDocument_ctor_bnet_LegalDocument(Item* dst, const Item* src);
-void std_vector_Reserve_50(void* self, size_t count);
+void bnet_LegalDocument_ctor(Item* dst, const Item* src);
+void std_vector_Reserve_LegalDocument(void* self, size_t count);
 
 struct Item {
     uint8_t unk00[0x128];
-    Item(const Item& o) { bnet_LegalDocument_ctor_bnet_LegalDocument(this, &o); }
+    Item(const Item& o) { bnet_LegalDocument_ctor(this, &o); }
 };
 
 struct Vec {
@@ -7055,22 +7157,22 @@ void Vec::push_back(const Item& _Val)
     if (&_Val < _Mylast && _Myfirst <= &_Val) {
         size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend) {
-            std_vector_Reserve_50(this, 1);
+            std_vector_Reserve_LegalDocument(this, 1);
         }
         const Item& _Ref = _Myfirst[_Idx];
         construct(_Mylast, _Ref);
     } else {
         if (_Mylast == _Myend) {
-            std_vector_Reserve_50(this, 1);
+            std_vector_Reserve_LegalDocument(this, 1);
         }
         construct(_Mylast, _Val);
     }
     ++_Mylast;
 }
-}   // namespace ns_std_vector_push_back_bnet_LegalDocument
+}   // namespace ns_std_vector_push_back_LegalDocument
 
 // @f4 0x1426dbca0
-namespace ns_std_vector_reserve_64 {
+namespace ns_std_vector_reserve_LegalDocument {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
@@ -7082,19 +7184,19 @@ struct Vector {
     Element* last;
     Element* end;
 };
-void std_vector_Reallocate_36(Vector* vector, size_t count);
+void std_vector_Reallocate_LegalDocument(Vector* vector, size_t count);
 
 // Reserves room for count 0x128-byte elements.
-void std_vector_reserve_51(Vector* vector, size_t count)
+void std_vector_reserve_LegalDocument(Vector* vector, size_t count)
 {
     if (static_cast<size_t>(vector->end - vector->first) < count) {
         if (count > 0xDD67C8A60DD67C) {
             std::_Xlength_error("vector<T> too long");
         }
-        std_vector_Reallocate_36(vector, count);
+        std_vector_Reallocate_LegalDocument(vector, count);
     }
 }
-}   // namespace ns_std_vector_reserve_64
+}   // namespace ns_std_vector_reserve_LegalDocument
 
 // @f4 0x1426dcd80
 namespace ns_std_Do_enable_bnet_InternalUser_bnet_InternalUser {
@@ -7338,13 +7440,13 @@ FooPtr& std_shared_ptr_bnet_InternalUser_operator_assign(FooPtr& left, FooPtr&& 
 namespace ns_std_Ref_count_obj_alloc_scalar_deleting_dtor {
 struct DispatchReleaser { const void* dispatch; };
 extern const char std_Ref_count_base_vftable[];
-void operator_delete_void(DispatchReleaser* self);
+void operator_delete_BGSAIWorldLocation(DispatchReleaser* self);
 
 DispatchReleaser* std_Ref_count_obj_alloc_scalar_deleting_dtor(DispatchReleaser* self, uint32_t flags)
 {
     self->dispatch = std_Ref_count_base_vftable;
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -7448,96 +7550,6 @@ void std_shared_ptr_bnet_InternalUser_swap(Pair* a, Pair* b)
     Swap(a->first, b->first);
 }
 }   // namespace ns_std_shared_ptr_bnet_InternalUser_swap
-
-// @f4 0x1426deb10
-namespace ns_std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey {
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* apFirst, const char* apSecond, unsigned __int64 auiCount);   // std::char_traits<char>::compare
-
-// A view of a string: where it is and how long.
-struct StringRef {
-    const char* data() const { return pText; }
-    unsigned __int64 size() const { return uiLength; }
-    int compare(const StringRef& arOther) const
-    {
-        int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(data(), arOther.data(), std::min(size(), arOther.size()));
-        if (iResult == 0 && size() != arOther.size())
-            return size() > arOther.size() ? 1 : -1;
-        return iResult;
-    }
-
-    const char* pText;
-    unsigned __int64 uiLength;
-};
-
-struct ElementNode;
-
-// A node's children: their count and where they are; moving hands them over.
-struct ChildArray {
-    ChildArray& operator=(ChildArray&& arOther)
-    {
-        uiCount = arOther.uiCount;
-        pNodes = arOther.pNodes;
-        arOther.uiCount = 0;
-        arOther.pNodes = 0;
-        return *this;
-    }
-
-    unsigned __int64 uiCount;
-    ElementNode* pNodes;
-};
-
-// One node of a parsed reply (0x48 bytes); moving it hands its children over.
-struct ElementNode {
-    ElementNode& operator=(ElementNode&& arOther)
-    {
-        iType = arOther.iType;
-        kName = arOther.kName;
-        kValue = arOther.kValue;
-        uiValue = arOther.uiValue;
-        kChildren = std::move(arOther.kChildren);
-        pParent = arOther.pParent;
-        return *this;
-    }
-
-    int iType;                                  // 0x00
-    StringRef kName;                  // 0x08
-    StringRef kValue;                 // 0x18
-    unsigned __int64 uiValue;                   // 0x28
-    ChildArray kChildren;             // 0x30
-
-    ElementNode* pParent;             // 0x40
-};
-
-// Orders nodes by their names.
-struct NameLess {
-    bool operator()(const ElementNode& arLeft, const ElementNode& arRight) const
-    {
-        return arLeft.kName.compare(arRight.kName) < 0;
-    }
-};
-
-void std_Push_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(ElementNode* apFirst, __int64 aiHole, __int64 aiTop, ElementNode&& arValue, NameLess akPred);   // std::_Push_heap
-
-// src: reasoned name 0x1426deb10: std::_Adjust_heap over the nodes ordered by name (Visual C++ 2012 <algorithm>).
-void std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(ElementNode* _First, __int64 _Hole, __int64 _Bottom, ElementNode&& _Val, NameLess _Pred)
-{
-    __int64 _Top = _Hole;
-    __int64 _Idx = 2 * _Hole + 2;
-
-    for (; _Idx < _Bottom; _Idx = 2 * _Idx + 2) {
-        if (_Pred(*(_First + _Idx), *(_First + (_Idx - 1))))
-            --_Idx;
-        *(_First + _Hole) = std::move(*(_First + _Idx));
-        _Hole = _Idx;
-    }
-
-    if (_Idx == _Bottom) {
-        *(_First + _Hole) = std::move(*(_First + (_Bottom - 1)));
-        _Hole = _Bottom - 1;
-    }
-    std_Push_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(_First, _Hole, _Top, std::move(_Val), _Pred);
-}
-}   // namespace ns_std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey
 
 // @f4 0x1426defc0
 namespace ns_std_Insertion_sort_bnet_ElementNode_lessThanKey {
@@ -7786,7 +7798,7 @@ void* std_Pop_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(Entry* sr
 namespace ns_std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey {
 // src: reasoned from the array-element move and cleanup calls in the target.
 extern "C" void std_Adjust_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(void*, long long, long long, void*, bool) throw(...);
-extern "C" void bnet_impl_Array_dtor_2(void*);
+extern "C" void bnet_impl_Array_dtor_ElementNode(void*);
 
 struct Inner {
     unsigned long long m_first;
@@ -7837,212 +7849,17 @@ void std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey(Outer* base, O
 
 Inner::~Inner()
 {
-    bnet_impl_Array_dtor_2(this);
+    bnet_impl_Array_dtor_ElementNode(this);
 }
 }   // namespace ns_std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey
 
-// @f4 0x1426df570
-namespace ns_std_Push_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey {
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* a, const void* b, unsigned __int64 n);
-
-namespace bnet {
-
-class NodeChildren
-{
-public:
-    NodeChildren& operator=(NodeChildren&& rhs)
-    {
-        m_pBegin = rhs.m_pBegin;
-        m_pEnd = rhs.m_pEnd;
-        rhs.m_pBegin = 0;
-        rhs.m_pEnd = 0;
-        return *this;
-    }
-
-    void* m_pBegin;
-    void* m_pEnd;
-};
-
-class ElementNode
-{
-public:
-    ElementNode& operator=(ElementNode&& rhs)
-    {
-        m_uiType = rhs.m_uiType;
-        m_pKey = rhs.m_pKey;
-        m_uiKeyLength = rhs.m_uiKeyLength;
-        m_uiValue0 = rhs.m_uiValue0;
-        m_uiValue1 = rhs.m_uiValue1;
-        m_uiValue2 = rhs.m_uiValue2;
-        m_kChildren = static_cast<NodeChildren&&>(rhs.m_kChildren);
-        m_uiFlags = rhs.m_uiFlags;
-        return *this;
-    }
-
-    unsigned __int64 KeyLength() const { return m_uiKeyLength; }
-
-    unsigned int m_uiType;
-    const char* m_pKey;
-    unsigned __int64 m_uiKeyLength;
-    unsigned __int64 m_uiValue0;
-    unsigned __int64 m_uiValue1;
-    unsigned __int64 m_uiValue2;
-    NodeChildren m_kChildren;
-    unsigned __int64 m_uiFlags;
-};
-
-}
-
-struct lessThanKey
-{
-    static int Compare(const bnet::ElementNode& kLeft, const bnet::ElementNode& kRight)
-    {
-        int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(kLeft.m_pKey, kRight.m_pKey, std::min(kLeft.KeyLength(), kRight.KeyLength()));
-        if (iResult == 0)
-        {
-            if (kLeft.m_uiKeyLength != kRight.m_uiKeyLength)
-                return kLeft.m_uiKeyLength > kRight.m_uiKeyLength ? 1 : -1;
-        }
-        return iResult;
-    }
-
-    bool operator()(const bnet::ElementNode& kLeft, const bnet::ElementNode& kRight) const
-    {
-        return Compare(kLeft, kRight) < 0;
-    }
-};
-
-void std_Push_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(bnet::ElementNode* pFirst, __int64 lHole, __int64 lTop, bnet::ElementNode&& kVal)
-{
-    lessThanKey kPred;
-    __int64 lIdx = (lHole - 1) / 2;
-    while (lTop < lHole && kPred(*(pFirst + lIdx), kVal))
-    {
-        *(pFirst + lHole) = static_cast<bnet::ElementNode&&>(*(pFirst + lIdx));
-        lHole = lIdx;
-        lIdx = (lHole - 1) / 2;
-    }
-    *(pFirst + lHole) = static_cast<bnet::ElementNode&&>(kVal);
-}
-}   // namespace ns_std_Push_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey
-
-// @f4 0x1426df700
-namespace ns_std_Sort_bnet_ElementNode_int64_lessThanKey {
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const void* a, const void* b, unsigned __int64 n);
-
-namespace bnet {
-
-class NodeChildren
-{
-public:
-    NodeChildren& operator=(NodeChildren&& rhs)
-    {
-        m_pBegin = rhs.m_pBegin;
-        m_pEnd = rhs.m_pEnd;
-        rhs.m_pBegin = 0;
-        rhs.m_pEnd = 0;
-        return *this;
-    }
-
-    void* m_pBegin;
-    void* m_pEnd;
-};
-
-class ElementNode
-{
-public:
-    ElementNode& operator=(ElementNode&& rhs)
-    {
-        m_uiType = rhs.m_uiType;
-        m_pKey = rhs.m_pKey;
-        m_uiKeyLength = rhs.m_uiKeyLength;
-        m_uiValue0 = rhs.m_uiValue0;
-        m_uiValue1 = rhs.m_uiValue1;
-        m_uiValue2 = rhs.m_uiValue2;
-        m_kChildren = static_cast<NodeChildren&&>(rhs.m_kChildren);
-        m_uiFlags = rhs.m_uiFlags;
-        return *this;
-    }
-
-    unsigned __int64 KeyLength() const { return m_uiKeyLength; }
-
-    unsigned int m_uiType;
-    const char* m_pKey;
-    unsigned __int64 m_uiKeyLength;
-    unsigned __int64 m_uiValue0;
-    unsigned __int64 m_uiValue1;
-    unsigned __int64 m_uiValue2;
-    NodeChildren m_kChildren;
-    unsigned __int64 m_uiFlags;
-};
-
-}
-
-struct lessThanKey
-{
-    static int Compare(const bnet::ElementNode& kLeft, const bnet::ElementNode& kRight)
-    {
-        int iResult = bnet_impl_StringUtil_Compare_char_char_u_int64(kLeft.m_pKey, kRight.m_pKey, std::min(kLeft.KeyLength(), kRight.KeyLength()));
-        if (iResult == 0)
-        {
-            if (kLeft.m_uiKeyLength != kRight.m_uiKeyLength)
-                return kLeft.m_uiKeyLength > kRight.m_uiKeyLength ? 1 : -1;
-        }
-        return iResult;
-    }
-
-    bool operator()(const bnet::ElementNode& kLeft, const bnet::ElementNode& kRight) const
-    {
-        return Compare(kLeft, kRight) < 0;
-    }
-};
-
-typedef bnet::ElementNode ElementNodeT;
-
-std::pair<ElementNodeT*, ElementNodeT*> std_Unguarded_partition_bnet_ElementNode_lessThanKey(ElementNodeT* pFirst, ElementNodeT* pLast, lessThanKey kPred);
-void std_Make_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(ElementNodeT* pFirst, ElementNodeT* pLast, lessThanKey kPred, __int64* pDiff, ElementNodeT* pVal);
-void std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey(ElementNodeT* pFirst, ElementNodeT* pLast, lessThanKey kPred);
-void std_Insertion_sort1_bnet_ElementNode_lessThanKey_bnet_ElementNode(ElementNodeT* pFirst, ElementNodeT* pLast, lessThanKey kPred, ElementNodeT* pVal);
-
-void std_Sort_bnet_ElementNode_int64_lessThanKey(ElementNodeT* pFirst, ElementNodeT* pLast, __int64 lIdeal, lessThanKey kPred)
-{
-    __int64 lCount;
-    for (; 32 < (lCount = pLast - pFirst) && 0 < lIdeal;)
-    {
-        std::pair<ElementNodeT*, ElementNodeT*> kMid = std_Unguarded_partition_bnet_ElementNode_lessThanKey(pFirst, pLast, kPred);
-        lIdeal /= 2;
-        lIdeal += lIdeal / 2;
-        if (kMid.first - pFirst < pLast - kMid.second)
-        {
-            std_Sort_bnet_ElementNode_int64_lessThanKey(pFirst, kMid.first, lIdeal, kPred);
-            pFirst = kMid.second;
-        }
-        else
-        {
-            std_Sort_bnet_ElementNode_int64_lessThanKey(kMid.second, pLast, lIdeal, kPred);
-            pLast = kMid.first;
-        }
-    }
-    if (32 < lCount)
-    {
-        if (1 < pLast - pFirst)
-            std_Make_heap_bnet_ElementNode_int64_bnet_ElementNode_lessThanKey(pFirst, pLast, kPred, 0, 0);
-        std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey(pFirst, pLast, kPred);
-    }
-    else if (1 < lCount)
-    {
-        std_Insertion_sort1_bnet_ElementNode_lessThanKey_bnet_ElementNode(pFirst, pLast, kPred, 0);
-    }
-}
-}   // namespace ns_std_Sort_bnet_ElementNode_int64_lessThanKey
-
 // @f4 0x1426df8c0
-namespace ns_std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey {
+namespace ns_std_Sort_heap_bnet_ElementNode_lessThanKey {
 struct HeapElem { char unk00[0x48]; };
 struct HeapPred { };
 void std_Pop_heap_0_bnet_ElementNode_bnet_ElementNode_lessThanKey(HeapElem* first, HeapElem* last, HeapPred pred, int iZero);
 // src: PC_PDB_2019 0x1426df8c0
-void std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey(HeapElem* first, HeapElem* last, HeapPred pred)
+void std_Sort_heap_bnet_ElementNode_lessThanKey(HeapElem* first, HeapElem* last, HeapPred pred)
 {
     while (last - first > 1)
     {
@@ -8050,110 +7867,7 @@ void std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNod
         --last;
     }
 }
-}   // namespace ns_std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey
-
-// @f4 0x1426df970
-namespace ns_std_Unguarded_partition_bnet_ElementNode_lessThanKey {
-extern int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* lhs, const char* rhs, unsigned __int64 count); // ?Compare@StringUtil@_impl@bnet@@SAHPEBD0_K@Z (src: PDB 1.10.155)
-
-namespace bnet
-{
-// src: PDB 1.10.155 (the class name and its template argument, from the callees' public names; there is no type record, so the
-// members are offset names: a non-owning view of a character range, the data pointer at 0 and the length at 8)
-template <class T>
-class BasicSubString
-{
-public:
-    const T*         unknown000;
-    unsigned __int64 unknown008;
-
-    unsigned __int64 Length() const { return unknown008; }
-
-    int Compare(const BasicSubString& rhs) const
-    {
-        int result = bnet_impl_StringUtil_Compare_char_char_u_int64(unknown000, rhs.unknown000, std::min(Length(), rhs.Length()));
-        if (result == 0 && Length() != rhs.Length())
-            return Length() > rhs.Length() ? 1 : -1;
-        return result;
-    }
-};
-
-// src: PDB 1.10.155 (the class name, from the instance's public name; no type record: the key substring at 8 is measured from the
-// code, the rest of the element is gaps named by their offset)
-class ElementNode
-{
-public:
-    uint8_t unknown000[8];
-    BasicSubString<char> unknown008;
-    uint8_t unknown018[0x30];
-};
-}
-
-// src: PDB 1.10.155 (the predicate's name, from the instance's public name; its call operator compares the elements' key substrings)
-struct lessThanKey
-{
-    bool operator()(const bnet::ElementNode& lhs, const bnet::ElementNode& rhs) const
-    {
-        return lhs.unknown008.Compare(rhs.unknown008) < 0;
-    }
-};
-
-extern void std_Median_bnet_ElementNode_lessThanKey(bnet::ElementNode* first, bnet::ElementNode* mid, bnet::ElementNode* last, lessThanKey pred); // ??$_Median@PEAVElementNode@bnet@@UlessThanKey@@@std@@YAXPEAVElementNode@bnet@@00UlessThanKey@@@Z (src: PDB 1.10.155)
-extern void std_swap_bnet_ElementNode(bnet::ElementNode& lhs, bnet::ElementNode& rhs); // ??$swap@VElementNode@bnet@@@std@@YAXAEAVElementNode@bnet@@0@Z (src: PDB 1.10.155)
-
-// Unguarded partition of [first, last) around the median element, by the key predicate.
-std::pair<bnet::ElementNode*, bnet::ElementNode*> std_Unguarded_partition_bnet_ElementNode_lessThanKey(bnet::ElementNode* first, bnet::ElementNode* last, lessThanKey pred)
-{
-    bnet::ElementNode* mid = first + (last - first) / 2;
-    std_Median_bnet_ElementNode_lessThanKey(first, mid, last - 1, pred);
-    bnet::ElementNode* pfirst = mid;
-    bnet::ElementNode* plast = pfirst + 1;
-
-    while (first < pfirst && !pred(*(pfirst - 1), *pfirst) && !pred(*pfirst, *(pfirst - 1)))
-        --pfirst;
-    while (plast < last && !pred(*plast, *pfirst) && !pred(*pfirst, *plast))
-        ++plast;
-
-    bnet::ElementNode* gfirst = plast;
-    bnet::ElementNode* glast = pfirst;
-
-    for (;;)
-    {
-        for (; gfirst < last; ++gfirst)
-            if (pred(*pfirst, *gfirst))
-                ;
-            else if (pred(*gfirst, *pfirst))
-                break;
-            else
-                std_swap_bnet_ElementNode(*plast++, *gfirst);
-        for (; first < glast; --glast)
-            if (pred(*(glast - 1), *pfirst))
-                ;
-            else if (pred(*pfirst, *(glast - 1)))
-                break;
-            else
-                std_swap_bnet_ElementNode(*--pfirst, *(glast - 1));
-        if (glast == first && gfirst == last)
-            return std::pair<bnet::ElementNode*, bnet::ElementNode*>(pfirst, plast);
-
-        if (glast == first)
-        {
-            if (plast != gfirst)
-                std_swap_bnet_ElementNode(*pfirst, *plast);
-            ++plast;
-            std_swap_bnet_ElementNode(*pfirst++, *gfirst++);
-        }
-        else if (gfirst == last)
-        {
-            if (--glast != --pfirst)
-                std_swap_bnet_ElementNode(*glast, *pfirst);
-            std_swap_bnet_ElementNode(*pfirst, *--plast);
-        }
-        else
-            std_swap_bnet_ElementNode(*gfirst++, *--glast);
-    }
-}
-}   // namespace ns_std_Unguarded_partition_bnet_ElementNode_lessThanKey
+}   // namespace ns_std_Sort_heap_bnet_ElementNode_lessThanKey
 
 // @f4 0x1426dfe20
 namespace ns_std_make_heap_bnet_ElementNode_lessThanKey {
@@ -8195,25 +7909,25 @@ void std_sort_bnet_ElementNode_lessThanKey(Element* first, Element* last, Less p
 
 // @f4 0x1426dfee0
 namespace ns_std_sort_heap_bnet_ElementNode_lessThanKey {
-// std_sort_heap_bnet_ElementNode_lessThanKey: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey. The
+// std_sort_heap_bnet_ElementNode_lessThanKey: a sort entry point: passes the range and the (empty) comparison object on to std_Sort_heap_bnet_ElementNode_lessThanKey. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey(void* a_first, void* a_last, Less a_pred);
+void std_Sort_heap_bnet_ElementNode_lessThanKey(void* a_first, void* a_last, Less a_pred);
 
 void std_sort_heap_bnet_ElementNode_lessThanKey(void* a_first, void* a_last, Less a_pred)
 {
-    std_Sort_heap_bnet_ElementNode_lessThanKey_bnet_ElementNode_bnet_ElementNode_lessThanKey(a_first, a_last, a_pred);
+    std_Sort_heap_bnet_ElementNode_lessThanKey(a_first, a_last, a_pred);
 }
 }   // namespace ns_std_sort_heap_bnet_ElementNode_lessThanKey
 
 // @f4 0x1426dfef0
 namespace ns_std_swap_bnet_ElementNode {
 extern "C" {
-void __fastcall bnet_impl_Array_dtor_2(void* array);
+void __fastcall bnet_impl_Array_dtor_ElementNode(void* array);
 }
 
 // 0x20-byte subobject at offset +0x08..+0x27 of Node.
@@ -8239,7 +7953,7 @@ struct NodeHeaderData {
 };
 
 // Allocator-backed recursive child array at offset +0x28..+0x3F.
-// Destroyed via bnet_impl_Array_dtor_2, which frees data via allocator->vtable[1]
+// Destroyed via bnet_impl_Array_dtor_ElementNode, which frees data via allocator->vtable[1]
 // after recursively destroying each 0x48-byte child element.
 struct ChildArray {
     void*    allocator;
@@ -8264,7 +7978,7 @@ struct ChildArray {
     }
 
     ~ChildArray() {
-        bnet_impl_Array_dtor_2(this);
+        bnet_impl_Array_dtor_ElementNode(this);
     }
 };
 
@@ -8345,14 +8059,14 @@ struct ElementNode {
 struct __declspec(align(8)) lessThanKey {};
 
 extern "C" {
-__int64 jReadParam_char_char_jReadElement_int_bnet_ElementNode(char* a1, char* a2, jReadElement* a3, int* a4, bnet::ElementNode* a5);
+__int64 jReadParam_char_jReadElement(char* a1, char* a2, jReadElement* a3, int* a4, bnet::ElementNode* a5);
 void std_Sort_bnet_ElementNode_int64_lessThanKey(bnet::ElementNode* first, bnet::ElementNode* last, __int64 count, lessThanKey pred);
 }
 
 // jRead  // src: PDB 1.10.155
 __int64 jRead(char* a1, char* a2, jReadElement* a3, bnet::ElementNode* a4)
 {
-    __int64 result = jReadParam_char_char_jReadElement_int_bnet_ElementNode(a1, a2, a3, nullptr, a4);
+    __int64 result = jReadParam_char_jReadElement(a1, a2, a3, nullptr, a4);
     if (a4 != nullptr) {
         bnet::ElementNode* first = a4->elements;
         bnet::ElementNode* last = first + a4->count;
@@ -8364,10 +8078,10 @@ __int64 jRead(char* a1, char* a2, jReadElement* a3, bnet::ElementNode* a4)
 
 // @f4 0x1426e0200
 namespace ns_jReadArrayStep {
-extern uint8_t string_2;
+extern uint8_t str_empty;
 uint8_t std_Sort_bnet_ElementNode_int64_lessThanKey(int64_t, int64_t, int64_t, uint64_t);
-int64_t jReadFindTok_char_int(uint64_t, int *);
-int64_t jReadParam_char_char_jReadElement_int_bnet_ElementNode(int64_t, uint8_t *, uint32_t *, uint64_t, int64_t);
+int64_t jReadFindTok(uint64_t, int *);
+int64_t jReadParam_char_jReadElement(int64_t, uint8_t *, uint32_t *, uint64_t, int64_t);
 
 int64_t jReadArrayStep(uint64_t a1,uint32_t *a2,int64_t a3)
 {
@@ -8377,7 +8091,7 @@ int64_t jReadArrayStep(uint64_t a1,uint32_t *a2,int64_t a3)
     uint32_t v4;
     int home_20;
 
-    v3 = jReadFindTok_char_int(a1,&home_20);
+    v3 = jReadFindTok(a1,&home_20);
     if ((home_20 - 2U & 0xfffffff7) != 0) {
         v4 = 0xd;
         if (home_20 != 0xc) {
@@ -8387,7 +8101,7 @@ int64_t jReadArrayStep(uint64_t a1,uint32_t *a2,int64_t a3)
         a2[6] = v4;
         return v3;
     }
-    v3 = jReadParam_char_char_jReadElement_int_bnet_ElementNode(v3 + 1,&string_2,a2,0,a3);
+    v3 = jReadParam_char_jReadElement(v3 + 1,&str_empty,a2,0,a3);
     if (a3 != 0) {
         v2 = *(int64_t *)(a3 + 0x38);
         v1 = v2 + *(int64_t *)(a3 + 0x30) * 0x48;
@@ -8431,9 +8145,9 @@ public:
 }
 
 
-extern char string_2[];
-char* jReadParam_char_char_jReadElement_int_bnet_ElementNode(char* text, char* query, jReadElement* result, int* queryParams, bnet::ElementNode* node);
-char* jReadFindTok_char_int(char* text, int* token);
+extern char str_empty[];
+char* jReadParam_char_jReadElement(char* text, char* query, jReadElement* result, int* queryParams, bnet::ElementNode* node);
+char* jReadFindTok(char* text, int* token);
 void std_Sort_bnet_ElementNode_int64_lessThanKey(bnet::ElementNode* first, bnet::ElementNode* last, ptrdiff_t count, int less);
 
 // src: PDB 1.10.155
@@ -8453,18 +8167,18 @@ char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNode* nod
     while (1) {
         if (node) {
             bnet::ElementNode* child = &node->children[index];
-            pJson = jReadParam_char_char_jReadElement_int_bnet_ElementNode(pJson + 1, string_2, &jElement, NULL, child);
+            pJson = jReadParam_char_jReadElement(pJson + 1, str_empty, &jElement, NULL, child);
             if (child) {
                 bnet::ElementNode* first = child->children.begin();
                 bnet::ElementNode* last = child->children.end();
                 std_Sort_bnet_ElementNode_int64_lessThanKey(first, last, last - first, 0);
             }
         } else {
-            pJson = jReadParam_char_char_jReadElement_int_bnet_ElementNode(pJson + 1, string_2, &jElement, NULL, NULL);
+            pJson = jReadParam_char_jReadElement(pJson + 1, str_empty, &jElement, NULL, NULL);
         }
         if (pResult->error != 0)
             break;
-        pJson = jReadFindTok_char_int(pJson, &jTok);
+        pJson = jReadFindTok(pJson, &jTok);
         pResult->elements++;
         if (jTok == 12) {
             pJson++;
@@ -8536,10 +8250,10 @@ inline void JsonNode::sortChildren() {
   JsonNode *last = children + count;
   std_Sort_bnet_ElementNode_int64_lessThanKey(children, last, last - children, 0);
 }
-extern const char *jReadFindTok_char_int(const char *, JsonType &);
-extern const char *jReadParam_char_char_jReadElement_int_bnet_ElementNode(const char *, const char *path, JsonToken &,
+extern const char *jReadFindTok(const char *, JsonType &);
+extern const char *jReadParam_char_jReadElement(const char *, const char *path, JsonToken &,
                                  unsigned pathLength, JsonNode *);
-extern const char string_2[];
+extern const char str_empty[];
 
 static inline const char *skipSpace(const char *cursor) {
   while (*cursor && *cursor <= ' ')
@@ -8573,7 +8287,7 @@ inline const char *jReadGetString(const char *cursor, JsonToken &token,
   return cursor;
 }
 
-const char *jReadCountObject_char_jReadElement_int_bnet_ElementNode(const char *cursor, JsonToken &token,
+const char *jReadCountObject(const char *cursor, JsonToken &token,
                           int requestedMember, JsonNode *node) {
   token.start = cursor;
   token.type = Object;
@@ -8599,14 +8313,14 @@ const char *jReadCountObject_char_jReadElement_int_bnet_ElementNode(const char *
         return cursor;
       }
       JsonType next;
-      cursor = jReadFindTok_char_int(cursor, next);
+      cursor = jReadFindTok(cursor, next);
       if (next != Colon) {
         token.error = ExpectedColon;
         break;
       }
       if (node) {
         JsonNode *member = &node->children[index];
-        cursor = jReadParam_char_char_jReadElement_int_bnet_ElementNode(cursor + 1, string_2, value, 0, member);
+        cursor = jReadParam_char_jReadElement(cursor + 1, str_empty, value, 0, member);
         if (member)
           member->sortChildren();
         if (value.type != Object && value.type != Array) {
@@ -8614,11 +8328,11 @@ const char *jReadCountObject_char_jReadElement_int_bnet_ElementNode(const char *
           node->children[index].text.set(value.start, value.length);
         }
       } else {
-        cursor = jReadParam_char_char_jReadElement_int_bnet_ElementNode(cursor + 1, string_2, value, 0, 0);
+        cursor = jReadParam_char_jReadElement(cursor + 1, str_empty, value, 0, 0);
       }
       if (token.error != NoError)
         break;
-      cursor = jReadFindTok_char_int(cursor, next);
+      cursor = jReadFindTok(cursor, next);
       ++token.members;
       if (next == CloseObject) {
         ++cursor;
@@ -8665,7 +8379,7 @@ enum TokenKind
 };
 
 // src: reasoned from skipping whitespace and classifying the first token character
-const char* jReadFindTok_char_int(const char* text, TokenKind* kind)
+const char* jReadFindTok(const char* text, TokenKind* kind)
 {
     char leading = *text;
     const char* cursor = text;
@@ -8815,24 +8529,24 @@ namespace bnet {
 struct lessThanKey {
 };
 
-extern char string_2[];   // ""
+extern char str_empty[];   // ""
 
-char* jReadCountObject_char_jReadElement_int_bnet_ElementNode(char* pJson, jReadElement* pResult, int keyIndex, bnet::ElementNode* apNode);                // jReadCountObject
+char* jReadCountObject(char* pJson, jReadElement* pResult, int keyIndex, bnet::ElementNode* apNode);                // jReadCountObject
 inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNode* apNode);
-int jReadTextLen_char(char* pJson);                                                                                  // jReadTextLen
+int jReadTextLen(char* pJson);                                                                                  // jReadTextLen
 void bnet_ElementNode_AllocateChildren(bnet::ElementNode* apNode, __int64 aiCount);                                                  // ElementNode::AllocateChildren
 void std_Sort_bnet_ElementNode_int64_lessThanKey(bnet::ElementNode* apFirst, bnet::ElementNode* apLast, __int64 aiCount, lessThanKey);   // std::_Sort
 
 char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryParams, bnet::ElementNode* apNode);
 inline char* jRead(char* pJson, char* pQuery, jReadElement* pResult, bnet::ElementNode* apNode);
 
-static inline char* jReadSkipWhitespace_char(char* sp);   // jReadSkipWhitespace
+static inline char* jReadSkipWhitespace(char* sp);   // jReadSkipWhitespace
 
 // jReadFindTok: skips whitespace and returns the type of the next token.
-inline char* jReadFindTok_char_int(char* sp, int* tokType)
+inline char* jReadFindTok(char* sp, int* tokType)
 {
     char c;
-    sp = jReadSkipWhitespace_char(sp);
+    sp = jReadSkipWhitespace(sp);
     c = *sp;
     if (c == '\0') *tokType = JREAD_EOL;
     else if ((c == '"') || (c == '\'')) *tokType = JREAD_STRING;
@@ -8858,7 +8572,7 @@ inline char* jReadGetString(char* pJson, jReadElement* pElem, char quote)
     pElem->dataType = JREAD_ERROR;
     pElem->elements = 1;
     pElem->bytelen = 0;
-    pJson = jReadSkipWhitespace_char(pJson);
+    pJson = jReadSkipWhitespace(pJson);
     if (*pJson == quote) {
         pJson++;
         pElem->pValue = pJson;   // -> start of actual string
@@ -8881,9 +8595,9 @@ inline char* jReadGetString(char* pJson, jReadElement* pElem, char quote)
     return pJson;
 }
 
-static inline int jReadStrcmp_jReadElement_jReadElement(jReadElement* j1, jReadElement* j2);   // jReadStrcmp
+static inline int jReadStrcmp(jReadElement* j1, jReadElement* j2);   // jReadStrcmp
 
-static inline char* jRead_atoi_char_u_int(char* p, unsigned int* result);   // jRead_atoi
+static inline char* jRead_atoi(char* p, unsigned int* result);   // jRead_atoi
 
 // std::sort over the child nodes (the library's sort, with its _Sort instance).
 template <class RanIt, class Pr>
@@ -8900,8 +8614,8 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
     unsigned int index, count;
     jReadElement jElement;
 
-    pJson = jReadFindTok_char_int(pJson, &jTok);
-    pQuery = jReadFindTok_char_int(pQuery, &qTok);
+    pJson = jReadFindTok(pJson, &jTok);
+    pQuery = jReadFindTok(pQuery, &qTok);
 
     pResult->dataType = jTok;
     pResult->bytelen = pResult->elements = pResult->error = 0;
@@ -8920,18 +8634,18 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
     case JREAD_OBJECT:   // "{"
         if (qTok == JREAD_EOL) {
             if (apNode) {
-                jReadCountObject_char_jReadElement_int_bnet_ElementNode(pJson, pResult, -1, NULL);
+                jReadCountObject(pJson, pResult, -1, NULL);
                 bnet_ElementNode_AllocateChildren(apNode, pResult->elements);
             }
-            return jReadCountObject_char_jReadElement_int_bnet_ElementNode(pJson, pResult, -1, apNode);   // return length of object
+            return jReadCountObject(pJson, pResult, -1, apNode);   // return length of object
         }
 
-        pQuery = jReadFindTok_char_int(++pQuery, &qTok);   // "('key'...", "{NUMBER", "{*" or EOL
+        pQuery = jReadFindTok(++pQuery, &qTok);   // "('key'...", "{NUMBER", "{*" or EOL
         if (qTok != JREAD_STRING) {
             index = 0;
             switch (qTok) {
             case JREAD_NUMBER:
-                pQuery = jRead_atoi_char_u_int(pQuery, &index);   // get value of index
+                pQuery = jRead_atoi(pQuery, &index);   // get value of index
                 break;
             case JREAD_QPARAM:
                 pQuery++;
@@ -8942,10 +8656,10 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
                 return pJson;
             }
             if (apNode) {
-                jReadCountObject_char_jReadElement_int_bnet_ElementNode(pJson, pResult, -1, NULL);
+                jReadCountObject(pJson, pResult, -1, NULL);
                 bnet_ElementNode_AllocateChildren(apNode, pResult->elements);
             }
-            return jReadCountObject_char_jReadElement_int_bnet_ElementNode(pJson, pResult, index, apNode);
+            return jReadCountObject(pJson, pResult, index, apNode);
         }
 
         jReadElement jElement2;
@@ -8956,19 +8670,19 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
                 pResult->error = 3;   // Expected "key"
                 break;
             }
-            pJson = jReadFindTok_char_int(pJson, &jTok);
+            pJson = jReadFindTok(pJson, &jTok);
             if (jTok != JREAD_COLON) {
                 pResult->error = 4;   // Expected ":"
                 break;
             }
             // compare object keyname with query string
-            if (jReadStrcmp_jReadElement_jReadElement(&jElement2, &jElement) == 0) {
+            if (jReadStrcmp(&jElement2, &jElement) == 0) {
                 // found object key
                 return jReadParam(++pJson, pQuery, pResult, queryParams, apNode);
             }
             // no key match... skip this value
-            pJson = jRead(++pJson, string_2, pResult, apNode);
-            pJson = jReadFindTok_char_int(pJson, &jTok);
+            pJson = jRead(++pJson, str_empty, pResult, apNode);
+            pJson = jReadFindTok(pJson, &jTok);
             if (jTok == JREAD_EOBJECT) {
                 pResult->error = 5;   // Object key not found
                 break;
@@ -8992,9 +8706,9 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
         }
 
         index = 0;
-        pQuery = jReadFindTok_char_int(++pQuery, &qTok);   // "[NUMBER" or "[*"
+        pQuery = jReadFindTok(++pQuery, &qTok);   // "[NUMBER" or "[*"
         if (qTok == JREAD_NUMBER) {
-            pQuery = jRead_atoi_char_u_int(pQuery, &index);   // get array index
+            pQuery = jRead_atoi(pQuery, &index);   // get array index
         } else if (qTok == JREAD_QPARAM) {
             pQuery++;
             index = (queryParams != NULL) ? *queryParams++ : 0;   // substitute parameter
@@ -9005,11 +8719,11 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
             if (count == index)
                 return jReadParam(++pJson, pQuery, pResult, queryParams, apNode);   // return value at index
             // not this index... skip this value
-            pJson = jRead(++pJson, string_2, &jElement, apNode);
+            pJson = jRead(++pJson, str_empty, &jElement, apNode);
             if (pResult->error)
                 break;
             count++;
-            pJson = jReadFindTok_char_int(pJson, &jTok);   // , or ]
+            pJson = jReadFindTok(pJson, &jTok);   // , or ]
             if (jTok == JREAD_EARRAY) {
                 pResult->error = 10;   // Array element not found (bad index)
                 break;
@@ -9032,7 +8746,7 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
     case JREAD_NUMBER:   // number (may be -ve) int or float
     case JREAD_BOOL:     // true or false
     case JREAD_NULL:     // null
-        bytelen = jReadTextLen_char(pJson);
+        bytelen = jReadTextLen(pJson);
         pResult->dataType = jTok;
         pResult->bytelen = bytelen;
         pResult->pValue = pJson;
@@ -9048,7 +8762,7 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
         pResult->error = 8;   // unexpected character (in pResult->dataType)
     }
     // A terminal value must also be the end of the query.
-    pQuery = jReadFindTok_char_int(pQuery, &qTok);
+    pQuery = jReadFindTok(pQuery, &qTok);
     if (!pResult->error && (qTok != JREAD_EOL))
         pResult->error = 7;   // terminal value found before end of query
     if (pResult->error) {
@@ -9060,7 +8774,7 @@ char* jReadParam(char* pJson, char* pQuery, jReadElement* pResult, int* queryPar
 }
 
 // jReadSkipWhitespace: skips whitespace characters.
-static inline char* jReadSkipWhitespace_char(char* sp)
+static inline char* jReadSkipWhitespace(char* sp)
 {
     while ((*sp != '\0') && (*sp <= ' '))
         sp++;
@@ -9068,7 +8782,7 @@ static inline char* jReadSkipWhitespace_char(char* sp)
 }
 
 // jReadStrcmp: compares two string elements, 0 if they are the same.
-static inline int jReadStrcmp_jReadElement_jReadElement(jReadElement* j1, jReadElement* j2)
+static inline int jReadStrcmp(jReadElement* j1, jReadElement* j2)
 {
     int i;
     if ((j1->dataType != JREAD_STRING) ||
@@ -9085,7 +8799,7 @@ static inline int jReadStrcmp_jReadElement_jReadElement(jReadElement* j1, jReadE
 }
 
 // jRead_atoi: reads an unsigned number.
-static inline char* jRead_atoi_char_u_int(char* p, unsigned int* result)
+static inline char* jRead_atoi(char* p, unsigned int* result)
 {
     unsigned int x = 0;
     while (*p >= '0' && *p <= '9') {
@@ -9121,12 +8835,12 @@ inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNo
 
     while (1) {
         if (apNode)
-            pJson = jRead(++pJson, string_2, &jElement, &apNode->kChildren.pData[i]);   // array value
+            pJson = jRead(++pJson, str_empty, &jElement, &apNode->kChildren.pData[i]);   // array value
         else
-            pJson = jRead(++pJson, string_2, &jElement, NULL);
+            pJson = jRead(++pJson, str_empty, &jElement, NULL);
         if (pResult->error)
             break;
-        pJson = jReadFindTok_char_int(pJson, &jTok);   // , or ]
+        pJson = jReadFindTok(pJson, &jTok);   // , or ]
         pResult->elements++;
         if (jTok == JREAD_EARRAY) {
             ++pJson;
@@ -9146,7 +8860,7 @@ inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNo
 // @f4 0x1426e0ef0
 namespace ns_jReadTextLen {
 // The length of the token at text: up to a space/control character, ',', '}' or ']'.
-int jReadTextLen_char(const char* text)
+int jReadTextLen(const char* text)
 {
     int length = 0;
     for (char c = *text; c > ' ' && c != ',' && c != '}' && c != ']'; c = *++text) {
@@ -9212,7 +8926,7 @@ const char* jRead_atof(const char* text, double* result)
 
 // @f4 0x1426e0fe0
 namespace ns_jRead_atoi {
-extern "C" const char* jRead_atoi_char_u_int(const char* p, int* out)
+extern "C" const char* jRead_atoi(const char* p, int* out)
 {
     uint32_t value = 0;
     char c = *p;
@@ -9267,14 +8981,14 @@ struct Result
     uint8_t unk18[0x10];
 };
 
-void jReadParam_char_char_jReadElement_int_bnet_ElementNode(void* a, void* b, Result* result, void* c, void* d);
+void jReadParam_char_jReadElement(void* a, void* b, Result* result, void* c, void* d);
 void jRead_atof(void* value, double* out);
 
 // Looks the key up and returns its value as a double, or 0.
 double jRead_double(void* a, void* b, void* c, void* d)
 {
     Result result;
-    jReadParam_char_char_jReadElement_int_bnet_ElementNode(a, b, &result, c, d);
+    jReadParam_char_jReadElement(a, b, &result, c, d);
     if (!result.found)
     {
         return 0.0;
@@ -9305,7 +9019,7 @@ struct StagedValue
 
 // Reads the next value of the stream into `value`, continuing the scan that starts at the
 // position held by `reader`.
-extern void jReadParam_char_char_jReadElement_int_bnet_ElementNode(void* reader, void* stream, StagedValue* value, void* arg4,
+extern void jReadParam_char_jReadElement(void* reader, void* stream, StagedValue* value, void* arg4,
                           void* arg5);
 
 // Value of the next token as a number: a plain integer is read from its text, a
@@ -9314,7 +9028,7 @@ int jRead_long(void* reader, void* stream, void* arg4, void* arg5)
 {
     StagedValue value;
 
-    jReadParam_char_char_jReadElement_int_bnet_ElementNode(reader, stream, &value, arg4, arg5);
+    jReadParam_char_jReadElement(reader, stream, &value, arg4, arg5);
 
     if (value.kind == 0 || value.kind == 6) {
         return 0;
@@ -9348,7 +9062,7 @@ int jRead_long(void* reader, void* stream, void* arg4, void* arg5)
 // @f4 0x1426e1190
 namespace ns_jRead_string {
 // Result block filled by the lookup helper: success flag, length, data.
-struct jRead_string_char_char_char_int_int_bnet_ElementNode_Result
+struct jRead_string_Result
 {
     int iFound;
     int iUnknown04;
@@ -9357,14 +9071,14 @@ struct jRead_string_char_char_char_int_int_bnet_ElementNode_Result
     const char* pData;
 };
 
-void jReadParam_char_char_jReadElement_int_bnet_ElementNode(void* a_context, void* a_key, jRead_string_char_char_char_int_int_bnet_ElementNode_Result* a_result, void* a_arg4, void* a_arg5);
+void jReadParam_char_jReadElement(void* a_context, void* a_key, jRead_string_Result* a_result, void* a_arg4, void* a_arg5);
 
 // Copies the looked-up string into a caller buffer of a_size bytes, always terminated; returns the source length.
-int jRead_string_char_char_char_int_int_bnet_ElementNode(void* a_context, void* a_key, char* a_buffer, int a_size, void* a_arg4, void* a_arg5)
+int jRead_string(void* a_context, void* a_key, char* a_buffer, int a_size, void* a_arg4, void* a_arg5)
 {
     *a_buffer = 0;
-    jRead_string_char_char_char_int_int_bnet_ElementNode_Result result;
-    jReadParam_char_char_jReadElement_int_bnet_ElementNode(a_context, a_key, &result, a_arg4, a_arg5);
+    jRead_string_Result result;
+    jReadParam_char_jReadElement(a_context, a_key, &result, a_arg4, a_arg5);
     if (!result.iFound)
         return 0;
     for (int i = 0; i < result.iLength; ++i) {
@@ -9395,16 +9109,16 @@ typedef struct HashDescriptor {
 } HashDescriptor;
 
 extern "C" HashDescriptor hash_descriptor_2[];
-extern "C" void crypt_argchk_2(const char*, const char*, int);
-extern "C" int hash_is_valid_2(int);
-extern "C" char string_2869[];
-extern "C" char string_2870[];
-extern "C" char string_2959[];
-extern "C" char string_3164[];
+extern "C" void crypt_argchk(const char*, const char*, int);
+extern "C" int hash_is_valid(int);
+extern "C" char str_in_NULL[];
+extern "C" char str_out_NULL[];
+extern "C" char str_outlen_NULL[];
+extern "C" char str_src_hashes_helper_hash_memory_c[];
 extern "C" void* const imp_malloc;
 extern "C" void* const imp_free;
 
-extern "C" int hash_memory_2(int hash, const unsigned char* in,
+extern "C" int hash_memory(int hash, const unsigned char* in,
                                unsigned long inlen, unsigned char* out,
                                unsigned long* outlen)
 {
@@ -9412,16 +9126,16 @@ extern "C" int hash_memory_2(int hash, const unsigned char* in,
     int err;
 
     if (in == NULL) {
-        crypt_argchk_2(string_2869, string_3164, 0x21);
+        crypt_argchk(str_in_NULL, str_src_hashes_helper_hash_memory_c, 0x21);
     }
     if (out == NULL) {
-        crypt_argchk_2(string_2870, string_3164, 0x22);
+        crypt_argchk(str_out_NULL, str_src_hashes_helper_hash_memory_c, 0x22);
     }
     if (outlen == NULL) {
-        crypt_argchk_2(string_2959, string_3164, 0x23);
+        crypt_argchk(str_outlen_NULL, str_src_hashes_helper_hash_memory_c, 0x23);
     }
 
-    if ((err = hash_is_valid_2(hash)) != 0) {
+    if ((err = hash_is_valid(hash)) != 0) {
         return err;
     }
 
@@ -9454,12 +9168,12 @@ namespace ns_zeromem {
 // src: LibTomCrypt (src/misc/zeromem.c, named by the assertion strings in the executable): zeroes a buffer one
 // byte at a time through a volatile pointer so the clearing is not optimised away; LTC_ARGCHKVD on the buffer.
 
-extern "C" void crypt_argchk_2(const char* v, const char* s, int d);   // crypt_argchk
+extern "C" void crypt_argchk(const char* v, const char* s, int d);   // crypt_argchk
 
 extern "C" void zeromem(volatile char* out, size_t outlen)
 {
     if (!(out != ((void*)0)))
-        crypt_argchk_2("out != ((void *)0)", "src\\misc\\zeromem.c", 26);
+        crypt_argchk("out != ((void *)0)", "src\\misc\\zeromem.c", 26);
     while (outlen-- > 0)
         *out++ = 0;
 }
@@ -9498,12 +9212,12 @@ struct Slot {
     void* handler;
     char pad08[0xb8];
 };
-extern Slot cipher_descriptor_2[32];
+extern Slot cipher_descriptor[32];
 
 // 0 when slot index (0-31) of the table at 0x14671cd50 has a handler, otherwise 10.
-uint32_t cipher_is_valid_2(int32_t index)
+uint32_t cipher_is_valid(int32_t index)
 {
-    if (static_cast<uint32_t>(index) <= 31 && cipher_descriptor_2[index].handler) {
+    if (static_cast<uint32_t>(index) <= 31 && cipher_descriptor[index].handler) {
         return 0;
     }
     return 10;
@@ -9555,18 +9269,18 @@ struct Obj_26e2180 {
 };
 
 extern uint8_t BSScript_ObjectBindPolicy_vftable;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameVM_8;
-extern "C" void __fastcall BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy_2(void* sub, uint64_t* tmp, uint8_t flag);
-extern "C" void __fastcall BSTScatterTableBase_KillTable_BGSGameVM_8(void* sub, void* fn, uint8_t flag);
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript;
+extern "C" void __fastcall BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor(void* sub, uint64_t* tmp, uint8_t flag);
+extern "C" void __fastcall BSTScatterTableBase_KillTable_BSTSmallSharedArray_BoundScript(void* sub, void* fn, uint8_t flag);
 
-void __fastcall target_1426e2180(Obj_26e2180* self) {
+void __fastcall LocalTarget(Obj_26e2180* self) {
     self->vtbl = &BSScript_ObjectBindPolicy_vftable;
     {
         LockGuard guard(&self->lock);
         uint64_t tmp;
-        BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy_2(self->sub, &tmp, 1);
+        BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor(self->sub, &tmp, 1);
     }
-    BSTScatterTableBase_KillTable_BGSGameVM_8(self->sub, &BSTScatterTableKernel_NoOpFunctor_BGSGameVM_8, 1);
+    BSTScatterTableBase_KillTable_BSTSmallSharedArray_BoundScript(self->sub, &BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript, 1);
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_dtor
 
@@ -9680,7 +9394,7 @@ public:
 typedef BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> BoundScriptPtr;
 
 // BSTSmartPointer<BoundScript>::`scalar deleting destructor'
-void* BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(BoundScriptPtr* apPtr, unsigned int auiFlags) throw();
+void* BSTSmartPointer_scalar_deleting_dtor_BoundScript(BoundScriptPtr* apPtr, unsigned int auiFlags) throw();
 
 // src: PC_PDB_2019 (BSTSmallSharedArray<T>): one inline element or a shared buffer.
 template <class T>
@@ -9691,7 +9405,7 @@ public:
     ~BSTSmallSharedArray()
     {
         if (uiSize == 1)
-            BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(&Local(), 0);
+            BSTSmartPointer_scalar_deleting_dtor_BoundScript(&Local(), 0);
     }
     BSTSmallSharedArray& operator=(const BSTSmallSharedArray& arArray)
     {
@@ -9705,7 +9419,7 @@ public:
         else
         {
             if (uiSize == 1)
-                BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(&Local(), 0);
+                BSTSmartPointer_scalar_deleting_dtor_BoundScript(&Local(), 0);
             pBuffer = arArray.pBuffer;
         }
         uiSize = arArray.uiSize;
@@ -9812,12 +9526,12 @@ namespace ns_BSScript_ObjectBindPolicy_BindObject {
 // Binds a script object through the VM bind interface while the thread's
 // binding context marker is set, then lets the policy post the new handle.
 
-extern __declspec(thread) int etMemContextS_2;  // per-thread context marker at .tls + 0x9c0
+extern __declspec(thread) int etMemContextS;  // per-thread context marker at .tls + 0x9c0
 
 // Saves the thread's context marker and sets a new one for the scope.
 struct MarkerScope {  // src: reasoned
     int saved;
-    MarkerScope(int aiTag) : saved(etMemContextS_2) { etMemContextS_2 = aiTag; }
+    MarkerScope(int aiTag) : saved(etMemContextS) { etMemContextS = aiTag; }
 };
 
 struct IVMObjectBindInterface {  // BSScript::IVMObjectBindInterface  // src: PDB 1.10.155
@@ -9849,14 +9563,14 @@ void BSScript_ObjectBindPolicy_BindObject(ObjectBindPolicy* pPolicy, const void*
         pPolicy->PostBindObject(auiCObjHandle);
     }
 
-    etMemContextS_2 = scope.saved;
+    etMemContextS = scope.saved;
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_BindObject
 
 // @f4 0x1426e3ca0
 namespace ns_BSScript_ObjectBindPolicy_UnbindObject {
 // Thread-local state value; saved, set to 0x16 for the duration of the call, then restored.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct Handler
 {
@@ -9883,10 +9597,10 @@ void BSScript_ObjectBindPolicy_UnbindObject(Owner* owner, void** item)
 {
     if (*item && owner->handler)
     {
-        int saved = etMemContextS_2;
-        etMemContextS_2 = 0x16;
+        int saved = etMemContextS;
+        etMemContextS = 0x16;
         owner->handler->Unk08(item);
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_UnbindObject
@@ -9998,7 +9712,7 @@ struct Record
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern FixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 const char* BSFixedString_QString(const FixedString* string);
@@ -10030,7 +9744,7 @@ uint32_t BSScript_ObjectBindPolicy_GetBoundInfoSaveSize(const Record* record)
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return static_cast<uint32_t>(strlen(BSFixedString_QString(&BSFixedString_QEmptyString_empty))) + 2;
@@ -10061,7 +9775,7 @@ public:
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern "C" int __cdecl atexit(void(__cdecl*)(void));
 void __cdecl atexit_BSFixedString_QEmptyString_empty();
 
@@ -10129,7 +9843,7 @@ bool ObjectBindPolicy::WriteBoundInfo(BSStorage& arkStorage, const IHandleReader
     }
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return WriteString(arkStorage, BSFixedString_QEmptyString_empty);
@@ -10151,7 +9865,7 @@ uint32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_operator_ca
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_operator_call
 
 // @f4 0x1426e65f0
-namespace ns_lambda_478989ba_operator_call {
+namespace ns_BSScriptObjectBindPolicy_lambda_478989ba_operator_call {
 struct Context {
     int32_t* total;  // 00
     int32_t* item;   // 08
@@ -10159,13 +9873,13 @@ struct Context {
 int32_t BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(int32_t* item);
 
 // Adds what BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize returns for the item to the total and answers 1.
-uint32_t lambda_478989ba_operator_call(Context* context)
+uint32_t BSScriptObjectBindPolicy_lambda_478989ba_operator_call(Context* context)
 {
     int32_t* total = context->total;
     *total += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(context->item);
     return 1;
 }
-}   // namespace ns_lambda_478989ba_operator_call
+}   // namespace ns_BSScriptObjectBindPolicy_lambda_478989ba_operator_call
 
 // @f4 0x1426e6620
 namespace ns_BSScript_ObjBindPolicyInternal_CalculateAttachmentSizeFunctor_operator_call {
@@ -10224,7 +9938,7 @@ uint32_t BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call(Pai
 }   // namespace ns_BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor_operator_call
 
 // @f4 0x1426e66f0
-namespace ns_lambda_e352e1db_operator_call {
+namespace ns_BSScriptObjectBindPolicy_lambda_e352e1db_operator_call {
 namespace BSContainer
 {
 	enum ForEachResult
@@ -10259,14 +9973,14 @@ namespace BSScript
 	// The functor ObjectBindPolicy hands to the property visitor when it saves an object's properties.
 	struct WritePropertyClosure
 	{
-		BSContainer::ForEachResult lambda_e352e1db_operator_call(const BSFixedString& arName, const BoundScript::SimpleValue& arValue);
+		BSContainer::ForEachResult BSScriptObjectBindPolicy_lambda_e352e1db_operator_call(const BSFixedString& arName, const BoundScript::SimpleValue& arValue);
 
 		unsigned char* pSuccess;
 		BSStorage* pStorage;
 		const IHandleReaderWriter* pHandleReaderWriter;
 	};
 
-	BSContainer::ForEachResult WritePropertyClosure::lambda_e352e1db_operator_call(const BSFixedString& arName, const BoundScript::SimpleValue& arValue)
+	BSContainer::ForEachResult WritePropertyClosure::BSScriptObjectBindPolicy_lambda_e352e1db_operator_call(const BSFixedString& arName, const BoundScript::SimpleValue& arValue)
 	{
 		const int written = (*pSuccess && ObjectBindPolicy::WritePropertyValue(*pStorage, *pHandleReaderWriter, arName, arValue)) ? 1 : 0;
 		*pSuccess = static_cast<unsigned char>(written);
@@ -10274,10 +9988,10 @@ namespace BSScript
 		return *pSuccess != 0 ? BSContainer::kContinue : BSContainer::kStop;
 	}
 }
-}   // namespace ns_lambda_e352e1db_operator_call
+}   // namespace ns_BSScriptObjectBindPolicy_lambda_e352e1db_operator_call
 
 // @f4 0x1426e6760
-namespace ns_BSTSmallSharedArray_Add_BSScriptObjectBindPolicy {
+namespace ns_BSTSmallSharedArray_Add_BoundScript {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -10310,7 +10024,7 @@ struct SmallRefArray
     };
 };
 
-void BSTSmallSharedArray_Add_BSScriptObjectBindPolicy(SmallRefArray* array, const RefPtr& value)
+void BSTSmallSharedArray_Add_BoundScript(SmallRefArray* array, const RefPtr& value)
 {
     if (array->count == 0)
     {
@@ -10340,12 +10054,12 @@ void BSTSmallSharedArray_Add_BSScriptObjectBindPolicy(SmallRefArray* array, cons
     new (&newData[count]) RefPtr(value);
     array->data = newData;
 }
-}   // namespace ns_BSTSmallSharedArray_Add_BSScriptObjectBindPolicy
+}   // namespace ns_BSTSmallSharedArray_Add_BoundScript
 
 // @f4 0x1426e68d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScriptObjectBindPolicy {
-extern void* BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(void* dst, const void* src);
-extern void BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(void* elem, unsigned int flags);
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy {
+extern void* BSTSmallSharedArray_operator_assign_BSTSmartPointer(void* dst, const void* src);
+extern void BSTSmartPointer_scalar_deleting_dtor_BoundScript(void* elem, unsigned int flags);
 
 struct SmallSharedArray {
     uint32_t size;
@@ -10353,12 +10067,12 @@ struct SmallSharedArray {
     uint64_t data;
 
     __forceinline SmallSharedArray& operator=(const SmallSharedArray& o) {
-        BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(this, &o);
+        BSTSmallSharedArray_operator_assign_BSTSmartPointer(this, &o);
         return *this;
     }
     __forceinline ~SmallSharedArray() {
         if (size == 1) {
-            BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(&data, 0);
+            BSTSmartPointer_scalar_deleting_dtor_BoundScript(&data, 0);
         }
     }
 };
@@ -10419,11 +10133,11 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy
 
 // @f4 0x1426e69f0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScriptObjectBindPolicy_2 {
-extern void BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(void* elem, unsigned int flags);
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy_2 {
+extern void BSTSmartPointer_scalar_deleting_dtor_BoundScript(void* elem, unsigned int flags);
 
 struct SmallSharedArray {
     uint32_t size;
@@ -10432,7 +10146,7 @@ struct SmallSharedArray {
 
     __forceinline ~SmallSharedArray() {
         if (size == 1) {
-            BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(&data, 0);
+            BSTSmartPointer_scalar_deleting_dtor_BoundScript(&data, 0);
         }
     }
 };
@@ -10490,7 +10204,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSTSmartPointer_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e6b80
 namespace ns_BSTSmallSharedArray_CopyFrom {
@@ -10594,7 +10308,7 @@ void BSTSmallSharedArray<BoundScriptPtr>::CopyFrom<BSScrapArrayAllocator>(const 
 
 // @f4 0x1426e6cf0
 namespace ns_BSTSmallSharedArray_CopyTo {
-extern "C" void BSTArray_SetSize_BSScriptObjectBindPolicy(void* self, uint32_t count);
+extern "C" void BSTArray_SetSize_BoundScript(void* self, uint32_t count);
 extern "C" void BSScript_BoundScript_ClearProperties(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
@@ -10619,7 +10333,7 @@ struct Dst {
 
 extern "C" void BSTSmallSharedArray_CopyTo(Cls* self, Dst* dst)
 {
-    BSTArray_SetSize_BSScriptObjectBindPolicy(dst, self->size);
+    BSTArray_SetSize_BoundScript(dst, self->size);
     uint32_t count = self->size;
     void** src;
     if (count > 1) {
@@ -10656,7 +10370,7 @@ extern "C" void BSTSmallSharedArray_CopyTo(Cls* self, Dst* dst)
 }   // namespace ns_BSTSmallSharedArray_CopyTo
 
 // @f4 0x1426e6df0
-namespace ns_BSTArray_ForEach_BSScriptObjectBindPolicy {
+namespace ns_BSTArray_ForEach_CalculateAttachmentSizeFunctor {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -10730,10 +10444,10 @@ BSContainer::ForEachResult BSTArray<BSTSmartPointer<BSScript::BoundScript, BSTSm
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_BSScriptObjectBindPolicy
+}   // namespace ns_BSTArray_ForEach_CalculateAttachmentSizeFunctor
 
 // @f4 0x1426e6e50
-namespace ns_BSTObjectArena_ForEach_BSScript_ClearDiskLoadedBoundInfoFunctor {
+namespace ns_BSTObjectArena_ForEach_uint64 {
 // The callee looks up and visits one item. Declared by its address in the shared symbol map.
 void BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo(void* owner, void* item);
 
@@ -10756,7 +10470,7 @@ struct Iter {
 };
 
 // Visits every remaining item, walking chunk by chunk when a chunk is exhausted.
-extern "C" int BSTObjectArena_ForEach_BSScript_ClearDiskLoadedBoundInfoFunctor(Iter* self, void** visitor)
+extern "C" int BSTObjectArena_ForEach_uint64(Iter* self, void** visitor)
 {
     Chunk* chunk = self->chunk;
     uint32_t count = self->remaining;
@@ -10779,10 +10493,10 @@ extern "C" int BSTObjectArena_ForEach_BSScript_ClearDiskLoadedBoundInfoFunctor(I
     }
     return true;
 }
-}   // namespace ns_BSTObjectArena_ForEach_BSScript_ClearDiskLoadedBoundInfoFunctor
+}   // namespace ns_BSTObjectArena_ForEach_uint64
 
 // @f4 0x1426e6f00
-namespace ns_BSTSmallSharedArray_ForEach_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor {
+namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnChildFunctor {
 namespace BSContainer
 {
 enum ForEachResult
@@ -10870,10 +10584,10 @@ template BSContainer::ForEachResult
 BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> >::ForEach<
     BSScript::ObjBindPolicyInternal::FindBoundObjectOnChildFunctor>(
     BSScript::ObjBindPolicyInternal::FindBoundObjectOnChildFunctor& arFunctor) const;
-}   // namespace ns_BSTSmallSharedArray_ForEach_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor
+}   // namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnChildFunctor
 
 // @f4 0x1426e6fa0
-namespace ns_BSTSmallSharedArray_ForEach_BSScriptObjectBindPolicy {
+namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnParentFunctor {
 struct Stream;
 struct Record;
 struct Entry
@@ -10893,7 +10607,7 @@ struct EntryArray
 
 uint32_t BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(Stream* stream, const Entry* entry);
 
-void BSTSmallSharedArray_ForEach_BSScriptObjectBindPolicy(const EntryArray* entries, Stream* stream)
+void BSTSmallSharedArray_ForEach_BSTSmartPointer(const EntryArray* entries, Stream* stream)
 {
     const Entry* data;
     if (entries->count > 1)
@@ -10905,10 +10619,10 @@ void BSTSmallSharedArray_ForEach_BSScriptObjectBindPolicy(const EntryArray* entr
     for (uint32_t index = 0; index < entries->count && status == 1; ++index)
         status = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(stream, data + index);
 }
-}   // namespace ns_BSTSmallSharedArray_ForEach_BSScriptObjectBindPolicy
+}   // namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnParentFunctor
 
 // @f4 0x1426e7070
-namespace ns_BSTArray_ForEach_BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor {
+namespace ns_BSTArray_ForEach_WriteAttachmentFunctor {
 class BSStorage;
 class BSScrapArrayAllocator;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -11005,7 +10719,7 @@ BSContainer::ForEachResult BSTArray<BoundScriptPtr, BSScrapArrayAllocator>::ForE
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_BSTArray_ForEach_BSScript_ObjBindPolicyInternal_WriteAttachmentFunctor
+}   // namespace ns_BSTArray_ForEach_WriteAttachmentFunctor
 
 // @f4 0x1426e70d0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_478989ba {
@@ -11285,7 +10999,7 @@ void PropertyTable::BSTScatterTableBase_ForEachImpl_lambda_e352e1db<WritePropert
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e352e1db
 
 // @f4 0x1426e7510
-namespace ns_BSScript_BoundScript_ForEachProperty_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor {
+namespace ns_BSScript_BoundScript_ForEachProperty_CalculatePropertySizeFunctor {
 struct Entry
 {
     char data[0x20];
@@ -11309,10 +11023,10 @@ int BSScript_BoundScript_ForEachProperty(Table* table, uint32_t* total)
         *total += BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_CalculatePropertySize(total, &table->entries[i].data[0], &table->entries[i].data[8]);
     return 1;
 }
-}   // namespace ns_BSScript_BoundScript_ForEachProperty_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor
+}   // namespace ns_BSScript_BoundScript_ForEachProperty_CalculatePropertySizeFunctor
 
 // @f4 0x1426e7570
-namespace ns_BSScript_BoundScript_ForEachProperty_BSScript_ObjBindPolicyInternal_WritePropertyFunctor {
+namespace ns_BSScript_BoundScript_ForEachProperty_WritePropertyFunctor {
 // src: PC_PDB_2019 0x1426e7570
 
 namespace BSContainer
@@ -11404,16 +11118,16 @@ BSContainer::ForEachResult BSScript::BoundScript::ForEachProperty(Functor& arFun
 
 template BSContainer::ForEachResult BSScript::BoundScript::ForEachProperty<BSScript::ObjBindPolicyInternal::WritePropertyFunctor>(
     BSScript::ObjBindPolicyInternal::WritePropertyFunctor& arFunc) const;
-}   // namespace ns_BSScript_BoundScript_ForEachProperty_BSScript_ObjBindPolicyInternal_WritePropertyFunctor
+}   // namespace ns_BSScript_BoundScript_ForEachProperty_WritePropertyFunctor
 
 // @f4 0x1426e7600
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableKernel_GetAt_BSTSmallSharedArray_BoundScript {
 struct ScatterValue {
     void* first;
     void* second;
 };
 
-void BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(ScatterValue& out, const ScatterValue* value);
+void BSTSmallSharedArray_operator_assign_BSTSmartPointer(ScatterValue& out, const ScatterValue* value);
 
 struct ScatterEntry {
     uint64_t key;
@@ -11450,13 +11164,13 @@ bool ScatterTable::GetImpl(ScatterEntry* entries, uint32_t hash, const uint64_t&
     }
     bool found = result != 0;
     if (found)
-        BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(out, &result->value);
+        BSTSmallSharedArray_operator_assign_BSTSmartPointer(out, &result->value);
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTSmallSharedArray_BoundScript
 
 // @f4 0x1426e7670
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy {
 struct ChainNode {
     uint64_t key;
     void* value;
@@ -11470,7 +11184,7 @@ struct ChainTable {
     ChainNode* end_marker;
 };
 
-void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(void* context, void* value);
+void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* context, void* value);
 
 // Looks up a key in a chained hash table; when the key is found, passes its stored value on.
 bool BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy(ChainTable* table, ChainNode* buckets, uint32_t hash, const uint64_t* key, void* context) {
@@ -11489,14 +11203,14 @@ bool BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy(ChainTable* table, Cha
     }
     bool ok = found != 0;
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(context, &found->value);
+        BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(context, &found->value);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy
 
 // @f4 0x1426e76e0
-namespace ns_BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTableScrapAllocator {
 struct MemoryManager;
 struct TableAllocator;
 struct EntryValue;
@@ -11540,10 +11254,10 @@ struct EntryTable
     TableAllocator* allocator;
     TableEntry* entries;
 
-    void BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy(EntryCallback callback, bool releaseStorage);
+    void BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTableScrapAllocator(EntryCallback callback, bool releaseStorage);
 };
 
-void EntryTable::BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy(EntryCallback callback, bool releaseStorage)
+void EntryTable::BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTableScrapAllocator(EntryCallback callback, bool releaseStorage)
 {
     TableEntry* entry = entries;
     if (entry)
@@ -11586,10 +11300,10 @@ void EntryTable::BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy(EntryCal
     freeCount = capacity;
     freeSearch = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTableScrapAllocator
 
 // @f4 0x1426e77e0
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_BSScript_MergedBoundScript_bool {
+namespace ns_BSTScatterTableBase_KillTable_MergedBoundScript {
 // src: symbol map (destructor symbol)
 struct BSFixedString
 {
@@ -11630,7 +11344,7 @@ typedef void (*EntryCallback)(MapEntry* entry, ValueHandle* value);
 
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
-void BSTScatterTableBase_KillTable_void_BSFixedString_BSScript_MergedBoundScript_bool(HashMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_MergedBoundScript(HashMap* map, EntryCallback callback, bool freeBuckets)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -11658,10 +11372,10 @@ void BSTScatterTableBase_KillTable_void_BSFixedString_BSScript_MergedBoundScript
     map->unk08 = map->count;
     map->unk0c = map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_BSScript_MergedBoundScript_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_MergedBoundScript
 
 // @f4 0x1426e78a0
-namespace ns_BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -11770,10 +11484,10 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
     m8 = m4;
     mc = m4;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor
 
 // @f4 0x1426e7bb0
-namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_56_char_56_BSScript_ErrorLogger_Severity {
+namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy {
 struct StringReference
 {
     const void* entry;
@@ -11802,21 +11516,21 @@ extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
 void BSScript_ICachedErrorMessage_ctor(CachedMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedMessage* message);
-void BSFixedString_ctor_void(StringReference* string);
+void BSFixedString_ctor(StringReference* string);
 void BSFixedString_dtor(StringReference* string);
 
-void BSScript_IVirtualMachine_PostErrorToLogger_char_56_char_56_BSScript_ErrorLogger_Severity(ErrorReporter* reporter, const char* text, uint32_t severity)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(ErrorReporter* reporter, const char* text, uint32_t severity)
 {
     CachedMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.text = text;
     message.dispatch = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    BSFixedString_ctor_void(&message.cachedText);
+    BSFixedString_ctor(&message.cachedText);
     reporter->dispatch->Log(reporter, &message, severity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
-}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_56_char_56_BSScript_ErrorLogger_Severity
+}   // namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy
 
 // @f4 0x1426e7c30
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy {
@@ -11838,12 +11552,12 @@ struct SmartPtr {
 };
 
 extern "C" {
-void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
-void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(SmartPtr* dst, const SmartPtr* src);
+void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(SmartPtr* dst, const SmartPtr* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
 
 struct ScatterEntry {
     FixedStr key;
@@ -11852,7 +11566,7 @@ struct ScatterEntry {
 
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
         : value(newValue) {
-        BSFixedString_ctor_BSFixedString(&key, &newKey);
+        BSFixedString_ctor_2(&key, &newKey);
         next = nextEntry;
     }
 };
@@ -11860,7 +11574,7 @@ struct ScatterEntry {
 struct FixedStrWrap {
     void* pData;
     __forceinline FixedStrWrap(const FixedStrWrap& o) {
-        BSFixedString_ctor_BSFixedString((FixedStr*)this, (const FixedStr*)&o);
+        BSFixedString_ctor_2((FixedStr*)this, (const FixedStr*)&o);
     }
 };
 
@@ -11874,8 +11588,8 @@ struct ScatterEntryB {
 };
 
 struct ScatterTable;
-extern ScatterEntryB* BSTScatterTableKernel_GetNewEntry_BSScriptObjectBindPolicy(ScatterTable* table, ScatterEntryB* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntryB* BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTScatterTableScrapAllocator(ScatterTable* table, ScatterEntryB* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -11899,20 +11613,20 @@ bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWr
             ScatterEntryB* cur = entry;
             do {
                 if (cur->key.pData == key->pData) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(&cur->value, value);
+                    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->value, value);
                     result = true;
                     break;
                 }
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntryB* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptObjectBindPolicy(this, entries);
+                ScatterEntryB* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTScatterTableScrapAllocator(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntryB* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy((ScatterEntry*)freeEntry, (ScatterEntry*)entry->next, (const FixedStr*)key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript((ScatterEntry*)freeEntry, (ScatterEntry*)entry->next, (const FixedStr*)key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -11920,7 +11634,7 @@ bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWr
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntryB), entry, sizeof(ScatterEntryB));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy((ScatterEntry*)entry, (ScatterEntry*)sentinel, (const FixedStr*)key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript((ScatterEntry*)entry, (ScatterEntry*)sentinel, (const FixedStr*)key, value);
                     }
                     result = true;
                 }
@@ -11932,35 +11646,35 @@ bool ScatterTable::SetAt(ScatterEntryB* entries, uint32_t hash, const FixedStrWr
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy
 
 // @f4 0x1426e7f30
-namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_3 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2 {
 struct FixedStr { void* pData; };
 struct ValObj {
     uint64_t unk00[3];
 };
 
 extern "C" {
-void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
-void BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(ValObj* dst, const ValObj* src);
+void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
+void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(ValObj* dst, const ValObj* src);
 void BSScript_BoundScript_SimpleValue_operator_assign(ValObj* dst, const ValObj* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_3(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const ValObj* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_SimpleValue(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const ValObj* value);
 
 struct ScatterEntry {
     FixedStr key;
     ValObj value;
     ScatterEntry* next;
     __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const ValObj& newValue) {
-        BSFixedString_ctor_BSFixedString(&key, &newKey);
-        BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(&value, &newValue);
+        BSFixedString_ctor_2(&key, &newKey);
+        BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(&value, &newValue);
         next = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScriptObjectBindPolicy_3(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SimpleValue(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -11991,13 +11705,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptObjectBindPolicy_3(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SimpleValue(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_3(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_SimpleValue(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -12005,7 +11719,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_3(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_SimpleValue(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -12014,10 +11728,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e80a0
-namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy {
 struct RefObj {
     volatile long refCount;
 };
@@ -12047,11 +11761,11 @@ struct ScatterEntry;
 struct ScatterTable;
 
 extern "C" {
-void BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_4(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const SmallSharedArr* value);
-void BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(SmallSharedArr* dst, const SmallSharedArr* src);
+void BSTScatterTableKernel_ConstructEntry_BSTSmallSharedArray_BoundScript(ScatterEntry* dst, ScatterEntry* next, const uint64_t* key, const SmallSharedArr* value);
+void BSTSmallSharedArray_operator_assign_BSTSmartPointer(SmallSharedArr* dst, const SmallSharedArr* src);
 }
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScriptObjectBindPolicy_4(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTSmallSharedArray_BoundScript(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry {
     uint64_t key;
@@ -12085,20 +11799,20 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
             ScatterEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(&cur->value, value);
+                    BSTSmallSharedArray_operator_assign_BSTSmartPointer(&cur->value, value);
                     result = true;
                     break;
                 }
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScriptObjectBindPolicy_4(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTSmallSharedArray_BoundScript(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_4(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSTSmallSharedArray_BoundScript(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -12106,7 +11820,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_4(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSTSmallSharedArray_BoundScript(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -12115,7 +11829,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy
 
 // @f4 0x1426e8260
 namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy {
@@ -12127,24 +11841,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
 void BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy(table);
+        BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy
 
 // @f4 0x1426e82f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -12153,25 +11867,25 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_MergedBoundScript(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy_2(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_MergedBoundScript(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy
 
 // @f4 0x1426e8380
-namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_3 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2 {
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct Key
 {
@@ -12180,9 +11894,9 @@ struct Key
 
 struct Table
 {
-    bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_3(void* entries, uint32_t hash, const Key* key, void* value, void* slot);
-    void BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy_3(); // grows the table
-    void BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_3(const Key* key, void* value, void* slot);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2(void* entries, uint32_t hash, const Key* key, void* value, void* slot);
+    void BSTScatterTableBase_Rehash_SimpleValue(); // grows the table
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2(const Key* key, void* value, void* slot);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -12192,21 +11906,21 @@ struct Table
 };
 
 // Inserts the pair, growing the table until there is room for it.
-void Table::BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_3(const Key* key, void* value, void* slot)
+void Table::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2(const Key* key, void* value, void* slot)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&crc, key->value, 0);
+    BSCRC32_GenerateCRC_uint64(&crc, key->value, 0);
     uint32_t hash = crc;
-    while (!BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_3(entries, hash, key, value, slot))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2(entries, hash, key, value, slot))
     {
-        BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy_3();
+        BSTScatterTableBase_Rehash_SimpleValue();
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e8410
-namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_4 {
-// BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_4: inserts a_value under the pointer key *a_key, growing the table until the
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy {
+// BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy: inserts a_value under the pointer key *a_key, growing the table until the
 // insert succeeds; a_inserted reports whether a new entry was made.
 
 struct HashCode
@@ -12214,31 +11928,31 @@ struct HashCode
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(HashCode* a_out, void* a_key, int a_unk);
+void BSCRC32_GenerateCRC_uint64(HashCode* a_out, void* a_key, int a_unk);
 
 struct PointerKeyMap
 {
-    void BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_4(void** a_key, void* a_value, bool* a_inserted);
-    bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_4(void* a_entries, uint32_t a_hash, void** a_key, void* a_value, bool* a_inserted);
-    void BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy_4();
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy(void** a_key, void* a_value, bool* a_inserted);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy(void* a_entries, uint32_t a_hash, void** a_key, void* a_value, bool* a_inserted);
+    void BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript();
 
     unsigned char pad00[0x20];
     void* entries;
 };
 
-void PointerKeyMap::BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_4(void** a_key, void* a_value, bool* a_inserted)
+void PointerKeyMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy(void** a_key, void* a_value, bool* a_inserted)
 {
     HashCode hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
     uint32_t hashValue = hash.value;
-    while (!BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_4(entries, hashValue, a_key, a_value, a_inserted)) {
-        BSTScatterTableBase_Rehash_BSScriptObjectBindPolicy_4();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy(entries, hashValue, a_key, a_value, a_inserted)) {
+        BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript();
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_4
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy
 
 // @f4 0x1426e84a0
-namespace ns_BSScrapArray_ctor_u_int_BSScriptObjectBindPolicy {
+namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy {
 class BSScrapArrayAllocator {
 public:
     const void* vtable;
@@ -12256,7 +11970,7 @@ void BSTArrayBase_ctor(void* arrayBase);
 
 void BSTArrayBase_InitialReserve(void* arrayBase, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
 
-void* BSScrapArray_ctor_u_int_BSScriptObjectBindPolicy(BSScrapArray* array, uint32_t capacity)
+void* BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy(BSScrapArray* array, uint32_t capacity)
 {
     array->allocator.vtable = 0;
     array->allocator.owner = 0;
@@ -12269,10 +11983,10 @@ void* BSScrapArray_ctor_u_int_BSScriptObjectBindPolicy(BSScrapArray* array, uint
     BSTArrayBase_InitialReserve(&array->size, baseFunctor, capacity, 8);
     return array;
 }
-}   // namespace ns_BSScrapArray_ctor_u_int_BSScriptObjectBindPolicy
+}   // namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy
 
 // @f4 0x1426e8510
-namespace ns_BSScrapArray_ctor_u_int_u_int_BSScriptObjectBindPolicy {
+namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy_2 {
 struct Object
 {
     uint64_t unknown000;
@@ -12283,22 +11997,22 @@ struct Object
 };
 
 void BSTArrayBase_ctor(void* field);
-void BSTArray_InitialSetup_BSScriptObjectBindPolicy(Object* object, uint32_t count, uint32_t flags);
+void BSTArray_InitialSetup_BSScript(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSScrapArray_ctor_u_int_u_int_BSScriptObjectBindPolicy(Object* object, uint32_t count, uint32_t flags)
+Object* BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy_2(Object* object, uint32_t count, uint32_t flags)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_InitialSetup_BSScriptObjectBindPolicy(object, count, flags);
+    BSTArray_InitialSetup_BSScript(object, count, flags);
     return object;
 }
-}   // namespace ns_BSScrapArray_ctor_u_int_u_int_BSScriptObjectBindPolicy
+}   // namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e8560
-namespace ns_BSTArray_ctor_u_int_BSScriptObjectBindPolicy {
+namespace ns_BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -12324,10 +12038,10 @@ BSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountScrapBSTArray
     BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount>) */);
     return this;
 }
-}   // namespace ns_BSTArray_ctor_u_int_BSScriptObjectBindPolicy
+}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy
 
 // @f4 0x1426e85d0
-namespace ns_BSTArray_ctor_u_int_u_int_BSScriptObjectBindPolicy {
+namespace ns_BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy_2 {
 struct Object
 {
     uint64_t unknown000;
@@ -12338,34 +12052,34 @@ struct Object
 };
 
 void BSTArrayBase_ctor(void* field);
-void BSTArray_InitialSetup_BSScriptObjectBindPolicy(Object* object, uint32_t count, uint32_t flags);
+void BSTArray_InitialSetup_BSScript(Object* object, uint32_t count, uint32_t flags);
 
-Object* BSTArray_ctor_BSScriptObjectBindPolicy(Object* object, uint32_t count, uint32_t flags)
+Object* BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator_uint(Object* object, uint32_t count, uint32_t flags)
 {
     void* field = &object->unknown018;
     object->unknown000 = 0;
     object->unknown008 = 0;
     object->unknown010 = 0;
     BSTArrayBase_ctor(field);
-    BSTArray_InitialSetup_BSScriptObjectBindPolicy(object, count, flags);
+    BSTArray_InitialSetup_BSScript(object, count, flags);
     return object;
 }
-}   // namespace ns_BSTArray_ctor_u_int_u_int_BSScriptObjectBindPolicy
+}   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e8640
-namespace ns_BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy(void* apThis);
+namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint {
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apThis);
 
-void* BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x1426e8660
-namespace ns_BSTDefaultScrapScatterTable_ctor_void_BSScriptObjectBindPolicy {
-extern const char BSTScatterTableKernel_deadbeef_399[];
+namespace ns_BSTDefaultScrapScatterTable_ctor_BSFixedString {
+extern const char BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -12385,9 +12099,9 @@ struct Entry {
     Handle handle;
 };
 
-Entry* BSTDefaultScrapScatterTable_ctor_void_BSScriptObjectBindPolicy(Entry* entry)
+Entry* BSTDefaultScrapScatterTable_ctor_BSFixedString(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_399;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -12398,44 +12112,44 @@ Entry* BSTDefaultScrapScatterTable_ctor_void_BSScriptObjectBindPolicy(Entry* ent
     entry->handle = handle;
     return entry;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_ctor_void_BSScriptObjectBindPolicy
+}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSFixedString
 
 // @f4 0x1426e86c0
-namespace ns_BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy_2 {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2(void* apThis);
+namespace ns_BSTDefaultScrapScatterTable_ctor_MergedBoundScript {
+void BSTScatterTableBase_ctor_MergedBoundScript(void* apThis);
 
-void* BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy_2(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_MergedBoundScript(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2(apThis);
+	BSTScatterTableBase_ctor_MergedBoundScript(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTDefaultScrapScatterTable_ctor_MergedBoundScript
 
 // @f4 0x1426e86e0
-namespace ns_BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy_3 {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(void* apThis);
+namespace ns_BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint {
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void* apThis);
 
-void* BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy_3(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint(void* apThis)
 {
-	BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint
 
 // @f4 0x1426e8700
-namespace ns_BSTHashMapBase_ctor_BSScriptObjectBindPolicy {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy(void*);
+namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy {
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*);
 
-void* BSTHashMapBase_ctor_BSScriptObjectBindPolicy(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy
 
 // @f4 0x1426e8720
-namespace ns_BSTHashMapBase_ctor_void_BSScriptObjectBindPolicy {
+namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2 {
 // The two handles the object takes from the database.
 struct DatabaseHandles
 {
@@ -12458,15 +12172,15 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_399;
+extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
 
 // Initializes the object and takes its database handle.
-InitObject* BSTHashMapBase_ctor_void_BSScriptObjectBindPolicy(InitObject* self)
+InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_399;
+    self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -12479,31 +12193,31 @@ InitObject* BSTHashMapBase_ctor_void_BSScriptObjectBindPolicy(InitObject* self)
     self->handles = handles;
     return self;
 }
-}   // namespace ns_BSTHashMapBase_ctor_void_BSScriptObjectBindPolicy
+}   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e8780
-namespace ns_BSTHashMapBase_ctor_BSScriptObjectBindPolicy_2 {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2(void*);
+namespace ns_BSTHashMapBase_ctor_MergedBoundScript {
+void BSTScatterTableBase_ctor_MergedBoundScript(void*);
 
-void* BSTHashMapBase_ctor_BSScriptObjectBindPolicy_2(void* apArg1)
+void* BSTHashMapBase_ctor_MergedBoundScript(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2(ptr);
+    BSTScatterTableBase_ctor_MergedBoundScript(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTHashMapBase_ctor_MergedBoundScript
 
 // @f4 0x1426e87a0
-namespace ns_BSTHashMapBase_ctor_BSScriptObjectBindPolicy_3 {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(void*);
+namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint {
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*);
 
-void* BSTHashMapBase_ctor_BSScriptObjectBindPolicy_3(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint
 
 // @f4 0x1426e87c0
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ctor {
@@ -12537,16 +12251,16 @@ void* BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ctor(void* apArg
 }   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x1426e8800
-namespace ns_BSTScatterTableBase_ctor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy {
 class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_399;
+extern uint32_t BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t align);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct ScrapEntry {
     uint64_t payload[2];
@@ -12603,21 +12317,21 @@ static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
 ScrapTable::ScrapTable(uint32_t initialSize)
     : capacity(CalcPow2Cap(initialSize)),
       freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_399),
+      sentinel(&BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator),
       lastFreeIndex(capacity)
 {
     storage.entries = initialSize != 0
-        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate_u_int64_u_int64(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
+        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
         : 0;
     if (initialSize != 0) {
         ClearEntries();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy
 
 // @f4 0x1426e88f0
-namespace ns_BSTScatterTableBase_ctor_void_BSScriptObjectBindPolicy {
-extern const char BSTScatterTableKernel_deadbeef_399[];
+namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2 {
+extern const char BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -12637,9 +12351,9 @@ struct Entry {
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_void_BSScriptObjectBindPolicy(Entry* entry)
+Entry* BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_399;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -12650,19 +12364,19 @@ Entry* BSTScatterTableBase_ctor_void_BSScriptObjectBindPolicy(Entry* entry)
     entry->handle = handle;
     return entry;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_void_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426e8950
-namespace ns_BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableBase_ctor_MergedBoundScript {
 class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_400;
+extern uint32_t BSTScatterTableKernel_deadbeef_MergedBoundScript;
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t align);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct ScrapEntry {
     uint64_t payload[3];
@@ -12719,29 +12433,29 @@ static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
 ScrapTable::ScrapTable(uint32_t initialSize)
     : capacity(CalcPow2Cap(initialSize)),
       freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_400),
+      sentinel(&BSTScatterTableKernel_deadbeef_MergedBoundScript),
       lastFreeIndex(capacity)
 {
     storage.entries = initialSize != 0
-        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate_u_int64_u_int64(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
+        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
         : 0;
     if (initialSize != 0) {
         ClearEntries();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableBase_ctor_MergedBoundScript
 
 // @f4 0x1426e8a40
-namespace ns_BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3 {
+namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy {
 class ScrapHeap;
 struct MemoryManager {
     ScrapHeap* GetThreadScrapHeap();
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_288;
+extern uint32_t BSTScatterTableKernel_deadbeef_SimpleValue;
 extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, uint32_t align);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 
 struct ScrapEntry {
     uint64_t payload[4];
@@ -12798,42 +12512,42 @@ static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
 ScrapTable::ScrapTable(uint32_t initialSize)
     : capacity(CalcPow2Cap(initialSize)),
       freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_288),
+      sentinel(&BSTScatterTableKernel_deadbeef_SimpleValue),
       lastFreeIndex(capacity)
 {
     storage.entries = initialSize != 0
-        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate_u_int64_u_int64(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
+        ? static_cast<ScrapEntry*>(ScrapHeap_Allocate(storage.heap, static_cast<size_t>(capacity) * sizeof(ScrapEntry), 0x10))
         : 0;
     if (initialSize != 0) {
         ClearEntries();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy
 
 // @f4 0x1426e8b30
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScript_BoundScript {
 struct TargetObject
 {
     uint8_t unknown000[0x8];
     void* unknown008;
 };
 
-void BSFixedString_ctor_BSFixedString(TargetObject* object, void* context);
+void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-TargetObject* BSTScatterTableDefaultKVStorage_ctor_BSScriptObjectBindPolicy(TargetObject* object, void* context, void** source)
+TargetObject* BSTScatterTableDefaultKVStorage_ctor_BSScript_BoundScript(TargetObject* object, void* context, void** source)
 {
-    BSFixedString_ctor_BSFixedString(object, context);
+    BSFixedString_ctor_2(object, context);
     object->unknown008 = *source;
     if (*source != NULL)
         _InterlockedIncrement((long*)*source);
     return object;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSScript_BoundScript
 
 // @f4 0x1426e8b70
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_MergedBoundScript {
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_MergedBoundScript {
 // A pooled string: the entry starts with its reference count.
 struct StringEntry
 {
@@ -12841,10 +12555,10 @@ struct StringEntry
 };
 
 // src: modding community (BSFixedString)
-struct BSFixedString_1426e8b70
+struct LocalBSFixedString
 {
     // Copy construction in place: shares the entry and takes a reference.
-    void Construct(const BSFixedString_1426e8b70& other)
+    void Construct(const LocalBSFixedString& other)
     {
         entry = other.entry;
         if (other.entry)
@@ -12853,52 +12567,52 @@ struct BSFixedString_1426e8b70
         }
     }
 
-    void BSFixedString_ctor_BSFixedString(const char* text); // constructor from text
+    void BSFixedString_ctor_2(const char* text); // constructor from text
 
     StringEntry* entry;
 };
 
 struct Pair
 {
-    BSFixedString_1426e8b70 first;  // 0x00
-    BSFixedString_1426e8b70 second; // 0x08
+    LocalBSFixedString first;  // 0x00
+    LocalBSFixedString second; // 0x08
 };
 
 struct Entry
 {
-    Entry* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_MergedBoundScript(const char* name, const Pair& pair);
+    Entry* BSTScatterTableDefaultKVStorage_ctor_MergedBoundScript(const char* name, const Pair& pair);
 
-    BSFixedString_1426e8b70 name;   // 0x00
-    BSFixedString_1426e8b70 first;  // 0x08
-    BSFixedString_1426e8b70 second; // 0x10
+    LocalBSFixedString name;   // 0x00
+    LocalBSFixedString first;  // 0x08
+    LocalBSFixedString second; // 0x10
 };
 
 // Constructor: the name from text, and copies of the two strings.
-Entry* Entry::BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_MergedBoundScript(const char* name, const Pair& pair)
+Entry* Entry::BSTScatterTableDefaultKVStorage_ctor_MergedBoundScript(const char* name, const Pair& pair)
 {
-    this->name.BSFixedString_ctor_BSFixedString(name);
+    this->name.BSFixedString_ctor_2(name);
     first.Construct(pair.first);
     second.Construct(pair.second);
     return this;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_MergedBoundScript
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_MergedBoundScript
 
 // @f4 0x1426e8bc0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_BoundScript_SimpleValue {
-uint64_t BSFixedString_ctor_BSFixedString();
-uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(uint64_t, uint64_t);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_SimpleValue {
+uint64_t BSFixedString_ctor_2();
+uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uint64_t);
 
-uint64_t BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_BoundScript_SimpleValue(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableDefaultKVStorage_ctor_SimpleValue(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    BSFixedString_ctor_BSFixedString();
-    BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(arg1 + 0x8, arg3);
+    BSFixedString_ctor_2();
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(arg1 + 0x8, arg3);
     return arg1;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_BSScript_BoundScript_SimpleValue
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_SimpleValue
 
 // @f4 0x1426e8c30
-namespace ns_BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+namespace ns_BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct BSFixedString {
     void* data;
@@ -12914,9 +12628,9 @@ struct Result {
     void* unk10;
 };
 
-extern "C" Result* BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy(Result* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
+extern "C" Result* BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount(Result* self, void* param_rdx, const void* param_r8, RefCounted** param_r9)
 {
-    BSFixedString_ctor_BSFixedString(&self->str, param_r8);
+    BSFixedString_ctor_2(&self->str, param_r8);
     self->ref = *param_r9;
     RefCounted* ref = *param_r9;
     if (ref != nullptr) {
@@ -12925,18 +12639,18 @@ extern "C" Result* BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy(Result* se
     self->unk10 = param_rdx;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableEntry_ctor_BoundScript_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x1426e8c80
-namespace ns_BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_2 {
-uint64_t BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
+namespace ns_BSTScatterTableEntry_ctor_MergedBoundScript {
+uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 struct InterlockedWord4At0 {
     volatile long value;
 };
 
-uint64_t BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    BSFixedString_ctor_BSFixedString(arg1, arg3);
+    BSFixedString_ctor_2(arg1, arg3);
     const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg4);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value321;
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg4);
@@ -12952,12 +12666,12 @@ uint64_t BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_2(uint64_t arg1, uin
     *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
     return arg1;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableEntry_ctor_MergedBoundScript
 
 // @f4 0x1426e8ce0
-namespace ns_BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_3 {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
-extern "C" void BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(void* self, void* value);
+namespace ns_BSTScatterTableEntry_ctor_SimpleValue {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
+extern "C" void BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void* self, void* value);
 
 struct Cls {
     void* unk00;
@@ -12967,23 +12681,23 @@ struct Cls {
     void* unk20;
 };
 
-extern "C" Cls* BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_3(Cls* self, void* a2, const void* a3, void* a4)
+extern "C" Cls* BSTScatterTableEntry_ctor_SimpleValue(Cls* self, void* a2, const void* a3, void* a4)
 {
-    BSFixedString_ctor_BSFixedString(self, a3);
-    BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(reinterpret_cast<uint8_t*>(self) + 8, a4);
+    BSFixedString_ctor_2(self, a3);
+    BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(reinterpret_cast<uint8_t*>(self) + 8, a4);
     self->unk20 = a2;
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTScatterTableEntry_ctor_SimpleValue
 
 // @f4 0x1426e8e90
-namespace ns_BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -12993,16 +12707,16 @@ void* BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSTSmartPointer_BoundScript
 
 // @f4 0x1426e8ed0
-namespace ns_BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableScrapAllocator_ctor_MergedBoundScript {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy_2(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_MergedBoundScript(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -13012,22 +12726,22 @@ void* BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy_2(void* apArg1
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_MergedBoundScript
 
 // @f4 0x1426e8f10
-namespace ns_BSTScrapHashMap_ctor_u_int_BSScriptObjectBindPolicy {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy(void*);
+namespace ns_BSTScrapHashMap_ctor_BoundScript_uint {
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*);
 
-void* BSTScrapHashMap_ctor_u_int_BSScriptObjectBindPolicy(void* apArg1)
+void* BSTScrapHashMap_ctor_BoundScript_uint(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTScrapHashMap_ctor_u_int_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScrapHashMap_ctor_BoundScript_uint
 
 // @f4 0x1426e8f30
-namespace ns_BSTScrapHashMap_ctor_void_BSScriptObjectBindPolicy {
+namespace ns_BSTScrapHashMap_ctor_BSFixedString_BoundScript {
 // The two handles the object takes from the database.
 struct DatabaseHandles
 {
@@ -13050,15 +12764,15 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_399;
+extern uint8_t BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
 
 // Initializes the object and takes its database handle.
-InitObject* BSTScrapHashMap_ctor_void_BSScriptObjectBindPolicy(InitObject* self)
+InitObject* BSTScrapHashMap_ctor_BSFixedString_BoundScript(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_399;
+    self->vtable = &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -13071,31 +12785,31 @@ InitObject* BSTScrapHashMap_ctor_void_BSScriptObjectBindPolicy(InitObject* self)
     self->handles = handles;
     return self;
 }
-}   // namespace ns_BSTScrapHashMap_ctor_void_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScrapHashMap_ctor_BSFixedString_BoundScript
 
 // @f4 0x1426e8f90
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2(void*);
+void BSTScatterTableBase_ctor_MergedBoundScript(void*);
 
 void* BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_2(ptr);
+    BSTScatterTableBase_ctor_MergedBoundScript(ptr);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor
 
 // @f4 0x1426e8fb0
-namespace ns_BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_u_int {
-void BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(void*);
+namespace ns_BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint {
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_u_int(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSScriptObjectBindPolicy_3(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_u_int
+}   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint
 
 // @f4 0x1426e90f0
 namespace ns_BSScript_ScriptIsDeletedFunctor_ctor {
@@ -13103,12 +12817,12 @@ struct Object {
     char pad00[8];
     bool flag;  // 08
 };
-void BSFixedString_ctor_BSFixedString(Object* object);
+void BSFixedString_ctor_2(Object* object);
 
-// Initializes through BSFixedString_ctor_BSFixedString and clears the flag at +8.
+// Initializes through BSFixedString_ctor_2 and clears the flag at +8.
 Object* BSScript_ScriptIsDeletedFunctor_ctor(Object* object)
 {
-    BSFixedString_ctor_BSFixedString(object);
+    BSFixedString_ctor_2(object);
     object->flag = false;
     return object;
 }
@@ -13182,7 +12896,7 @@ void BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena*
 }   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x1426e92f0
-namespace ns_BSTScatterTableBase_dtor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableBase_dtor_MergedBoundScript {
 struct ValueHandle;
 
 // One chained hash-map slot.  src: reasoned name
@@ -13210,9 +12924,9 @@ struct HashMap
 void BSScript_MergedBoundScript_dtor(ValueHandle* value);
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 void BSFixedString_dtor(MapEntry* entry);
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSScript_MergedBoundScript(MapEntry* entry, uint64_t* value);
+void BSTScatterTableKernel_NoOpFunctor_MergedBoundScript(MapEntry* entry, uint64_t* value);
 
-void BSTScatterTableBase_dtor_BSScriptObjectBindPolicy(HashMap* map)
+void BSTScatterTableBase_dtor_MergedBoundScript(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -13221,7 +12935,7 @@ void BSTScatterTableBase_dtor_BSScriptObjectBindPolicy(HashMap* map)
             do {
                 --remaining;
                 if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSScript_MergedBoundScript(entry, &entry->value);
+                    BSTScatterTableKernel_NoOpFunctor_MergedBoundScript(entry, &entry->value);
                     entry->next = 0;
                     BSScript_MergedBoundScript_dtor((ValueHandle*)&entry->value);
                     BSFixedString_dtor(entry);
@@ -13240,10 +12954,10 @@ void BSTScatterTableBase_dtor_BSScriptObjectBindPolicy(HashMap* map)
         map->unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableBase_dtor_MergedBoundScript
 
 // @f4 0x1426e93b0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript {
 extern "C" void BSScript_BoundScript_ClearProperties(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -13260,7 +12974,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy(Cls* self)
+extern "C" void BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript(Cls* self)
 {
     void* rbx = self->unk08;
     if (rbx != nullptr) {
@@ -13276,10 +12990,10 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy(Cl
     }
     BSFixedString_dtor(self);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript
 
 // @f4 0x1426e9420
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_MergedBoundScript {
 struct FixedString {
     const char* data;
 };
@@ -13293,19 +13007,19 @@ struct NamedEntry {
     FixedString name;  // 00
     char data[8];               // 08
 
-    void BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy_2();
+    void BSTScatterTableDefaultKVStorage_dtor_MergedBoundScript();
 };
 
 // Destructor: destroy the data, then the name.
-void NamedEntry::BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy_2()
+void NamedEntry::BSTScatterTableDefaultKVStorage_dtor_MergedBoundScript()
 {
     BSScript_MergedBoundScript_dtor(data);
     BSFixedString_dtor(&name);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_MergedBoundScript
 
 // @f4 0x1426e9450
-namespace ns_BSTScatterTableEntry_dtor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableEntry_dtor_MergedBoundScript {
 extern "C" {
     void BSScript_MergedBoundScript_dtor(void* param);
     void BSFixedString_dtor(void* self);
@@ -13318,7 +13032,7 @@ struct BSFixedStringTarget {
     uint64_t unk_field_18;
 };
 
-void BSTScatterTableEntry_dtor_BSScriptObjectBindPolicy(BSFixedStringTarget* self) {
+void BSTScatterTableEntry_dtor_MergedBoundScript(BSFixedStringTarget* self) {
     self->unk_field_18 = 0;
 
     void* arg_rcx = static_cast<void*>(reinterpret_cast<uint8_t*>(self) + 0x8);
@@ -13326,20 +13040,20 @@ void BSTScatterTableEntry_dtor_BSScriptObjectBindPolicy(BSFixedStringTarget* sel
 
     BSFixedString_dtor(self);
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableEntry_dtor_MergedBoundScript
 
 // @f4 0x1426e9520
-namespace ns_BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy {
-void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(uint64_t, uint64_t);
-void BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(uint64_t, uint64_t);
+namespace ns_BSTSmallSharedArray_operator_assign_BSTSmartPointer {
+void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(uint64_t, uint64_t);
+void BSTSmartPointer_scalar_deleting_dtor_BoundScript(uint64_t, uint64_t);
 
-int * BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(int *arg1,int *arg2)
+int * BSTSmallSharedArray_operator_assign_BSTSmartPointer(int *arg1,int *arg2)
 {
   int *value1;
 
   if (*arg2 == 1) {
     if (*arg1 == 1) {
-      BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2((uint64_t)(arg1 + 2), (uint64_t)(arg2 + 2));
+      BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem((uint64_t)(arg1 + 2), (uint64_t)(arg2 + 2));
       *arg1 = *arg2;
       return arg1;
     }
@@ -13353,17 +13067,17 @@ int * BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(int *arg1,int
   }
   else {
     if (*arg1 == 1) {
-      BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy((uint64_t)(arg1 + 2), (uint64_t)(0));
+      BSTSmartPointer_scalar_deleting_dtor_BoundScript((uint64_t)(arg1 + 2), (uint64_t)(0));
     }
     *(uint64_t *)(arg1 + 2) = *(uint64_t *)(arg2 + 2);
   }
   *arg1 = *arg2;
   return arg1;
 }
-}   // namespace ns_BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy
+}   // namespace ns_BSTSmallSharedArray_operator_assign_BSTSmartPointer
 
 // @f4 0x1426e95b0
-namespace ns_BSTSmartPointer_operator_assign_BSScript_BoundScript {
+namespace ns_BSTSmartPointer_operator_assign_BSScriptObjectBindPolicy {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -13411,11 +13125,11 @@ struct SharedDataPointer
 {
     SharedData* data;
 
-    SharedDataPointer& BSTSmartPointer_operator_assign_BSScript_BoundScript(SharedData* newData);
+    SharedDataPointer& BSTSmartPointer_operator_assign_BSScriptObjectBindPolicy(SharedData* newData);
 };
 
 // Assignment: takes a reference on the new data, then releases the old data.
-SharedDataPointer& SharedDataPointer::BSTSmartPointer_operator_assign_BSScript_BoundScript(SharedData* newData)
+SharedDataPointer& SharedDataPointer::BSTSmartPointer_operator_assign_BSScriptObjectBindPolicy(SharedData* newData)
 {
     SharedData* oldData = data;
     if (newData != oldData)
@@ -13428,25 +13142,25 @@ SharedDataPointer& SharedDataPointer::BSTSmartPointer_operator_assign_BSScript_B
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_BoundScript
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScriptObjectBindPolicy
 
 // @f4 0x1426e9760
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSScriptObjectBindPolicy {
-void BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(void*, void*);
+namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BoundScript {
+void BSTSmallSharedArray_operator_assign_BSTSmartPointer(void*, void*);
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSScriptObjectBindPolicy(void* apArg1, void* apArg2, void* apArg3)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BoundScript(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSTSmallSharedArray_operator_assign_BSScriptObjectBindPolicy(*(void**)apArg1, apArg3);
+    BSTSmallSharedArray_operator_assign_BSTSmartPointer(*(void**)apArg1, apArg3);
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_BoundScript
 
 // @f4 0x1426e9790
 namespace ns_BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call {
 struct V { int type; long* ptr; };
 void BSTSmallSharedArray_Clear(V* v);
-void BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(long** p, void* x);
-int BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call(void* a, void* b, V* src) { V v; v.type = src->type; if (v.type == 1) { v.ptr = src->ptr; if (v.ptr) _InterlockedIncrement(v.ptr); } else v.ptr = src->ptr; BSTSmallSharedArray_Clear(&v); if (v.type == 1) BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(&v.ptr, 0); return 1; }
+void BSTSmartPointer_scalar_deleting_dtor_BoundScript(long** p, void* x);
+int BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call(void* a, void* b, V* src) { V v; v.type = src->type; if (v.type == 1) { v.ptr = src->ptr; if (v.ptr) _InterlockedIncrement(v.ptr); } else v.ptr = src->ptr; BSTSmallSharedArray_Clear(&v); if (v.type == 1) BSTSmartPointer_scalar_deleting_dtor_BoundScript(&v.ptr, 0); return 1; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_ClearAttachedScriptsFunctor_operator_call
 
 // @f4 0x1426e97e0
@@ -13470,16 +13184,16 @@ struct Object2
     virtual void vf5(void*);
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 int BSScript_ObjBindPolicyInternal_ClearBoundInfoFunctor_operator_call(Object* apArg1, void* apArg2)
 {
     if (apArg2 != apArg1->m8)
     {
-        int value = etMemContextS_2;
-        etMemContextS_2 = 0x16;
+        int value = etMemContextS;
+        etMemContextS = 0x16;
         apArg1->m0->vf5(apArg2);
-        etMemContextS_2 = value;
+        etMemContextS = value;
     }
     return 1;
 }
@@ -13514,13 +13228,13 @@ namespace ns_BSScript_ObjBindPolicyInternal_CopyHandlesFunctor_operator_call {
 // one, stores the value in it; returns 1. The previous context is restored afterwards. Real names unknown.
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -13728,17 +13442,17 @@ BSContainer::ForEachResult FindBoundObjectOnParentFunctor::operator()(const BSTS
 }   // namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call
 
 // @f4 0x1426e9ad0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSmartPointer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy(void*, int);
+void BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSmartPointer(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
-    BSTScatterTableDefaultKVStorage_dtor_BSScriptObjectBindPolicy(apArg1, apArg2);
+    BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -13749,10 +13463,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy(void* a
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSmartPointer
 
 // @f4 0x1426e9b30
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MergedBoundScript {
 struct Object;
 
 struct Object
@@ -13770,7 +13484,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy_2(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_MergedBoundScript(Object* apArg1, int apArg2)
 {
     apArg1->m18 = 0;
     BSScript_MergedBoundScript_dtor(&apArg1->m8, apArg2);
@@ -13785,7 +13499,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy_2(Objec
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSScriptObjectBindPolicy_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MergedBoundScript
 
 // @f4 0x1426e9ba0
 namespace ns_BSScript_IFindBoundObjectFunctor_scalar_deleting_dtor {
@@ -13849,7 +13563,7 @@ void* BSScript_IVMObjectBindInterface_scalar_deleting_dtor(void** self, uint32_t
 }   // namespace ns_BSScript_IVMObjectBindInterface_scalar_deleting_dtor
 
 // @f4 0x1426e9c40
-namespace ns_BSTArray_Add_BSScriptObjectBindPolicy {
+namespace ns_BSTArray_Add_BoundScript {
 // The same machine code as BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo,BSTSmartPointerIntrusiveRefCount>,BSScrapArrayAllocator>::Add(BSTSmartPointer<BSScript::PropertyGroupInfo,BSTSmartPointerIntrusiveRefCount>&) (0x1427a82e0); the declarations below are named after that copy's types.
 
 // The reference count that BSTSmartPointerIntrusiveRefCount uses.  src: modding community (Buffout 4 PDB)
@@ -13890,11 +13604,11 @@ class ScrapHeap;
 
 // BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>
 struct BSScript_PropertyGroupInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSScriptObjectBindPolicy(const BSScript_PropertyGroupInfoPtr& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BoundScript(const BSScript_PropertyGroupInfoPtr& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSScript_PropertyGroupInfoPtrArrayScrap::BSTArray_Add_BSScriptObjectBindPolicy(const BSScript_PropertyGroupInfoPtr& item)
+uint32_t BSScript_PropertyGroupInfoPtrArrayScrap::BSTArray_Add_BoundScript(const BSScript_PropertyGroupInfoPtr& item)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
@@ -13904,7 +13618,7 @@ uint32_t BSScript_PropertyGroupInfoPtrArrayScrap::BSTArray_Add_BSScriptObjectBin
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSScriptObjectBindPolicy
+}   // namespace ns_BSTArray_Add_BoundScript
 
 // @f4 0x1426e9cb0
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScriptObjectBindPolicy {
@@ -13992,7 +13706,7 @@ uint32_t BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add(PointerBl
 }   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x1426e9d70
-namespace ns_BSTArray_AddUninitialized_BSScriptObjectBindPolicy {
+namespace ns_BSTArray_AddUninitialized_BSScript_BoundScript {
 // The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
 // src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator
@@ -14013,16 +13727,16 @@ public:
 };
 
 // Adds one uninitialised element and returns its index.
-uint32_t BSTArray_AddUninitialized_BSScriptObjectBindPolicy(ItemArray* array)
+uint32_t BSTArray_AddUninitialized_BoundScript(ItemArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     return array->base.AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSScriptObjectBindPolicy
+}   // namespace ns_BSTArray_AddUninitialized_BSScript_BoundScript
 
 // @f4 0x1426e9db0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -14032,7 +13746,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BSScriptObjectBindPolicy(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -14040,7 +13754,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSScriptObjectBindPolicy(ArrayAlloca
     const size_t elementSize = 32;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScriptObjectBindPolicy
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript
 
 // @f4 0x1426e9ee0
 namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Clear {
@@ -14119,7 +13833,7 @@ namespace ns_BSTSmallSharedArray_Clear {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-void BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(void* p, void* x) throw();
+void BSTSmartPointer_scalar_deleting_dtor_BoundScript(void* p, void* x) throw();
 void BSScript_BoundScript_ClearProperties(void* p) throw();
 
 class BSFixedString {
@@ -14141,7 +13855,7 @@ struct Variant {
 void BSTSmallSharedArray_Clear(Variant* v)
 {
     if (v->state == 1) {
-        BSTSmartPointer_scalar_deleting_dtor_BGSGameScriptObjectBindPolicy(&v->items, 0);
+        BSTSmartPointer_scalar_deleting_dtor_BoundScript(&v->items, 0);
         v->state = 0;
     } else if ((uint32_t)v->state > 1) {
         for (uint32_t i = 0; i < (uint32_t)v->state; ++i) {
@@ -14226,7 +13940,7 @@ void SlotPool::BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ClearFr
 }   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x1426ea1e0
-namespace ns_BSTArray_ConstructDefaultItems_BSScriptObjectBindPolicy {
+namespace ns_BSTArray_ConstructDefaultItems_BoundScript {
 struct Entry {
     uint32_t kind;  // 00
     char pad04[4];
@@ -14239,7 +13953,7 @@ struct Vector {
 };
 
 // Constructs count entries (kind 0x10000, both pointers null) from position index.
-void BSTArray_ConstructDefaultItems_BSScriptObjectBindPolicy(Vector* vector, uint32_t index, uint32_t count)
+void BSTArray_ConstructDefaultItems_BoundScript(Vector* vector, uint32_t index, uint32_t count)
 {
     Entry* entry = vector->data + index;
     if (count) {
@@ -14254,10 +13968,10 @@ void BSTArray_ConstructDefaultItems_BSScriptObjectBindPolicy(Vector* vector, uin
         } while (--n);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSScriptObjectBindPolicy
+}   // namespace ns_BSTArray_ConstructDefaultItems_BoundScript
 
 // @f4 0x1426ea220
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy {
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript {
 struct TargetObject
 {
     uint8_t unknown000[0x8];
@@ -14265,61 +13979,18 @@ struct TargetObject
     void* unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString(TargetObject* object, void* context);
+void BSFixedString_ctor_2(TargetObject* object, void* context);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy(TargetObject* object, void* value, void* context, void** source)
+void BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript(TargetObject* object, void* value, void* context, void** source)
 {
     if (object == NULL)
         return;
-    BSFixedString_ctor_BSFixedString(object, context);
+    BSFixedString_ctor_2(object, context);
     object->unknown008 = *source;
     if (*source != NULL)
         _InterlockedIncrement((long*)*source);
     object->unknown010 = value;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy
-
-// @f4 0x1426ea270
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_2 {
-uint64_t BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
-struct InterlockedWord4At0 {
-    volatile long value;
-};
-
-void BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    if (!(arg1 == 0)) {
-        BSFixedString_ctor_BSFixedString(arg1, arg3);
-        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arg4);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value371;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg4);
-        if (!(value441 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value441)->value);
-        }
-        const uint64_t value551 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value551;
-        const uint64_t value631 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
-        if (!(value631 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value631)->value);
-        }
-        *reinterpret_cast<uint64_t*>(arg1 + 0x18) = arg2;
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_2
-
-// @f4 0x1426ea2d0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_3 {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
-extern "C" void BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(void* self, void* arg);
-
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_3(void* self, void* a2, void* a3, void* a4)
-{
-    if (self == nullptr)
-        return;
-    BSFixedString_ctor_BSFixedString(self, a3);
-    BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue(reinterpret_cast<uint8_t*>(self) + 8, a4);
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20) = a2;
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSScriptObjectBindPolicy_3
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTSmartPointer_BoundScript

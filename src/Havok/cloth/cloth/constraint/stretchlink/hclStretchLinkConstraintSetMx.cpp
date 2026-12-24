@@ -7,7 +7,7 @@
 namespace ns_hclStretchLinkConstraintSetMx_solveSingles {
 // hkMonitorStream thread-local slot and the shared timer-end marker string.
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 class hkMonitorStream
 {
@@ -100,6 +100,6 @@ void hclStretchLinkConstraintSetMx::_solveSingles(hkVector4f* positions, const h
         particleB.addMul(correction, direction);
     }
 
-    monitor->timerCommand(string_92);
+    monitor->timerCommand(str_Et);
 }
 }   // namespace ns_hclStretchLinkConstraintSetMx_solveSingles

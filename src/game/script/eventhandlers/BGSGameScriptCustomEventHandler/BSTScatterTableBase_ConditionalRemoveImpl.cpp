@@ -252,7 +252,7 @@ typedef BSTScatterTableTraits<BSFixedString, BSTSmartPointer<CustomEventTargets,
     BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage> >, 8> EventMapTraits;
 
 // The scatter tables' shared empty terminator entry, kept at this address (no map name; the PDB's QTerminatorAddr returns it).
-extern unsigned int BSTScatterTableKernel_deadbeef_279;
+extern unsigned int BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
 // src: PDB 1.10.155 (class template BSTScatterTableKernel: the bases, the nested functors, the constructor, HashToIndex,
 // HashToEntry and GetAt; SetAt and ConditionalRemoveAt are declared only, where the game's copies are)
@@ -273,11 +273,11 @@ public:
     };
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor; no map name)
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_279))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy))
     {
     }
 
@@ -394,7 +394,7 @@ protected:
     EntryType* pTable;
 
     // The game's caller of this protected member reaches it through its friendship; the placeholder target does the same.
-    friend void BSTScatterTableBase_ConditionalRemoveImpl_lambda_0fad5b1f(BSTScatterTableBase<TTraits>* apBase,
+    friend void BSTScatterTableBase_ConditionalRemoveImpl_CustomEventRelay(BSTScatterTableBase<TTraits>* apBase,
         const lambda_0fad5b1f487a3f6080fa9f9324ffcab6& aFunctor);
 };
 
@@ -498,7 +498,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1413164b0 (the ConditionalRemoveImpl instance over the lambda; the PDB name is in the src tag above)
-void BSTScatterTableBase_ConditionalRemoveImpl_lambda_0fad5b1f(BSTScatterTableBase<RelayMapTraits>* apBase,
+void BSTScatterTableBase_ConditionalRemoveImpl_CustomEventRelay(BSTScatterTableBase<RelayMapTraits>* apBase,
     const lambda_0fad5b1f487a3f6080fa9f9324ffcab6& aFunctor)
 {
     typedef BSTScatterTableBase<RelayMapTraits> TableBase;

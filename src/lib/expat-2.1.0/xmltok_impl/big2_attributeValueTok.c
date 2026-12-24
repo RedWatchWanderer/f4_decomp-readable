@@ -67,9 +67,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -86,7 +86,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* BIG2_BYTE_TYPE / BIG2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -245,9 +244,9 @@ unicode_byte_type_2(char hi, char lo)
 #define CHECK_NMSTRT_CASES(enc, ptr, end, nextTokPtr)  case BT_NONASCII:  if (!IS_NMSTRT_CHAR_MINBPC(enc, ptr)) {  *nextTokPtr = ptr;  return XML_TOK_INVALID;  }  case BT_NMSTRT:  case BT_HEX:  ptr += MINBPC(enc);  break;  CHECK_NMSTRT_CASE(2, enc, ptr, end, nextTokPtr)  CHECK_NMSTRT_CASE(3, enc, ptr, end, nextTokPtr)  CHECK_NMSTRT_CASE(4, enc, ptr, end, nextTokPtr)
 
 
-/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanHexCharRef_2; game address 0x142448660 */
+/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanHexCharRef; game address 0x142448660 */
 int PTRCALL
-big2_scanHexCharRef_2(const ENCODING *enc, const char *ptr,
+big2_scanHexCharRef(const ENCODING *enc, const char *ptr,
                        const char *end, const char **nextTokPtr)
 {
   if (ptr != end) {
@@ -279,14 +278,14 @@ big2_scanHexCharRef_2(const ENCODING *enc, const char *ptr,
 /* ptr points to character following "&#" */
 
 
-/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanCharRef_2; game address 0x142448700 */
+/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanCharRef; game address 0x142448700 */
 int PTRCALL
-big2_scanCharRef_2(const ENCODING *enc, const char *ptr,
+big2_scanCharRef(const ENCODING *enc, const char *ptr,
                     const char *end, const char **nextTokPtr)
 {
   if (ptr != end) {
     if (CHAR_MATCHES(enc, ptr, ASCII_x))
-      return big2_scanHexCharRef_2(enc, ptr + MINBPC(enc), end, nextTokPtr);
+      return big2_scanHexCharRef(enc, ptr + MINBPC(enc), end, nextTokPtr);
     switch (BYTE_TYPE(enc, ptr)) {
     case BT_DIGIT:
       break;
@@ -313,9 +312,9 @@ big2_scanCharRef_2(const ENCODING *enc, const char *ptr,
 /* ptr points to character following "&" */
 
 
-/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanRef_2; game address 0x1424487b0 */
+/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_scanRef; game address 0x1424487b0 */
 int PTRCALL
-big2_scanRef_2(const ENCODING *enc, const char *ptr, const char *end,
+big2_scanRef(const ENCODING *enc, const char *ptr, const char *end,
                 const char **nextTokPtr)
 {
   if (ptr == end)
@@ -323,7 +322,7 @@ big2_scanRef_2(const ENCODING *enc, const char *ptr, const char *end,
   switch (BYTE_TYPE(enc, ptr)) {
   CHECK_NMSTRT_CASES(enc, ptr, end, nextTokPtr)
   case BT_NUM:
-    return big2_scanCharRef_2(enc, ptr + MINBPC(enc), end, nextTokPtr);
+    return big2_scanCharRef(enc, ptr + MINBPC(enc), end, nextTokPtr);
   default:
     *nextTokPtr = ptr;
     return XML_TOK_INVALID;
@@ -345,9 +344,9 @@ big2_scanRef_2(const ENCODING *enc, const char *ptr, const char *end,
 /* ptr points to character following first character of attribute name */
 
 
-/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_attributeValueTok_2; game address 0x14244a530 */
+/* big-endian instance of expat 2.1.0 xmltok_impl.c big2_attributeValueTok; game address 0x14244a530 */
 int PTRCALL
-big2_attributeValueTok_2(const ENCODING *enc, const char *ptr,
+big2_attributeValueTok(const ENCODING *enc, const char *ptr,
                           const char *end, const char **nextTokPtr)
 {
   const char *start;
@@ -361,7 +360,7 @@ big2_attributeValueTok_2(const ENCODING *enc, const char *ptr,
     case BT_LEAD4: ptr += 4; break;
     case BT_AMP:
       if (ptr == start)
-        return big2_scanRef_2(enc, ptr + MINBPC(enc), end, nextTokPtr);
+        return big2_scanRef(enc, ptr + MINBPC(enc), end, nextTokPtr);
       *nextTokPtr = ptr;
       return XML_TOK_DATA_CHARS;
     case BT_LT:

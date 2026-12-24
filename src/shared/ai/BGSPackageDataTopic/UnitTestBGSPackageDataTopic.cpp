@@ -91,7 +91,7 @@ public:
     static BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, ::BSTSingletonImplicit>& QInstance();
 };
 
-typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory_1406b26e0;
+typedef BSTFactoryManager<BSFixedString, IBSTCreator<IPackageData>, 256, BSTSingletonImplicit> PackageDataFactory;
 
 unsigned char* InitializeFields0And8And10And12(unsigned char* apList);
 
@@ -108,10 +108,10 @@ public:
 
 extern BSFixedString BGSPackageDataTopic_Type;
 
-static __forceinline IPackageData* CreatePackageData_1406b26e0(const BSFixedString& arName)
+static __forceinline IPackageData* CreatePackageData(const BSFixedString& arName)
 {
     IPackageData* pData = 0;
-    const PackageDataFactory_1406b26e0& rManager = BSTSingletonImplicit<PackageDataFactory_1406b26e0>::QInstance();
+    const PackageDataFactory& rManager = BSTSingletonImplicit<PackageDataFactory>::QInstance();
     BSTHashMapEntry<BSFixedString, const IBSTCreator<IPackageData>*>* pEntry = rManager.kFactories.Find(arName);
     if (pEntry)
     {
@@ -126,6 +126,6 @@ static __forceinline IPackageData* CreatePackageData_1406b26e0(const BSFixedStri
 void UnitTestBGSPackageDataTopic()
 {
     BGSPackageDataList kList;
-    kList.Add(CreatePackageData_1406b26e0(BGSPackageDataTopic_Type), 0xff);
+    kList.Add(CreatePackageData(BGSPackageDataTopic_Type), 0xff);
     kList.DeleteData();
 }

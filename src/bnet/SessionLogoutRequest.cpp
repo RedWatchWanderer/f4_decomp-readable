@@ -23,12 +23,12 @@ enum HttpMethod
 };
 
 // src: RTTI BaseHttpRequest. The request state preceding the body is opaque here.
-class BaseHttpRequest_bnet_HttpRequest_ctor
+class BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std
 {
 public:
-    BaseHttpRequest_bnet_HttpRequest_ctor(HttpMethod method, const RequestContext* context, const char* path,
+    BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std(HttpMethod method, const RequestContext* context, const char* path,
         unsigned int version, const LogoutCallback& callback, bool useDefaultCredentials);
-    virtual ~BaseHttpRequest_bnet_HttpRequest_ctor();
+    virtual ~BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std();
 
 protected:
     std::aligned_storage<0x215d0, 8>::type requestState;
@@ -39,15 +39,15 @@ class SessionLogoutRequest;
 // src: "/logout" and "session_token".
 const char* bnet_User_GetSessionId(const Session& session);
 void bnet_BaseHttpRequest_AddBNETKey(SessionLogoutRequest* request);
-void bnet_BaseHttpRequest_AddPlatform_void(SessionLogoutRequest* request);
+void bnet_BaseHttpRequest_AddPlatform(SessionLogoutRequest* request);
 void bnet_BaseHttpRequest_AddFingerprint(SessionLogoutRequest* request);
 void bnet_BaseHttpRequest_AddContentType(SessionLogoutRequest* request, const char* contentType);
-void bnet_impl_JsonBuilder_ObjectBegin_void(RequestBody* body);
+void bnet_impl_JsonBuilder_ObjectBegin(RequestBody* body);
 void bnet_impl_JsonBuilder_AddKeyValue_char(RequestBody* body, const char* key, const char* value);
 void bnet_impl_JsonBuilder_ObjectEnd(RequestBody* body);
 
 // src: RTTI SessionLogoutRequest.
-class SessionLogoutRequest : public BaseHttpRequest_bnet_HttpRequest_ctor
+class SessionLogoutRequest : public BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std
 {
 public:
     SessionLogoutRequest(const Session& session, const RequestContext* context,
@@ -61,14 +61,14 @@ private:
 // src: RTTI SessionLogoutRequest and the "/logout" endpoint.
 SessionLogoutRequest::SessionLogoutRequest(const Session& session, const RequestContext* context,
     const char*, const char* clientId, const LogoutCallback& callback)
-    : BaseHttpRequest_bnet_HttpRequest_ctor(kPost, context, "/logout", 1, callback, false)
+    : BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std(kPost, context, "/logout", 1, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
-    bnet_BaseHttpRequest_AddPlatform_void(this);
+    bnet_BaseHttpRequest_AddPlatform(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
 
-    bnet_impl_JsonBuilder_ObjectBegin_void(&body);
+    bnet_impl_JsonBuilder_ObjectBegin(&body);
     const char* token = bnet_User_GetSessionId(session);
     bnet_impl_JsonBuilder_AddKeyValue_char(&body, "session_token", token);
     if (clientId && *clientId) {
@@ -161,15 +161,15 @@ public:
 }  // namespace bnet
 
 // The request's base-class helpers and the pointer factory, bound by their addresses.
-void bnet_HttpRequest_SetResponseInfo(void* self, const bnet::HttpResponse& response,
+void bnet_HttpRequest_SetResponseInfo_bnet_std(void* self, const bnet::HttpResponse& response,
                    const bnet::HttpResponse& a3, int a4, int flag);
 int bnet_HttpResponse_GetCode(const bnet::HttpResponse& response);             // HttpResponse::GetCode
 int64_t bnet_StatusCodeToUslError(int result, int statusCode);                  // StatusCodeToUslError
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_6(bnet::UniquePtr<bnet::Callback<int> >&& callback);  // UniquePtrFactory::StaticCast
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(bnet::UniquePtr<bnet::Callback<int> >&& callback);  // UniquePtrFactory::StaticCast
 
 bnet::UniquePtr<bnet::BaseCallback> bnet::SessionLogoutRequest::ApplyResponse(HttpResponse&& response, int extra)
 {
-    bnet_HttpRequest_SetResponseInfo(this, response, response, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(this, response, response, extra, 0);
 
     const int result = response.m_result;
     const int statusCode = bnet_HttpResponse_GetCode(response);
@@ -179,6 +179,6 @@ bnet::UniquePtr<bnet::BaseCallback> bnet::SessionLogoutRequest::ApplyResponse(Ht
         *reinterpret_cast<bnet::UniquePtr<bnet::Callback<int> >*>(reinterpret_cast<uint8_t*>(this) + 0x22648);
     callback.m_ptr->m_error = error;
 
-    return bnet_impl_UniquePtrFactory_StaticCast_6(static_cast<bnet::UniquePtr<bnet::Callback<int> >&&>(callback));
+    return bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(static_cast<bnet::UniquePtr<bnet::Callback<int> >&&>(callback));
 }
 }   // namespace ns_bnet_SessionLogoutRequest_ApplyResponse

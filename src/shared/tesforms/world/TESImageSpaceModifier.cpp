@@ -996,7 +996,7 @@ TESImageSpaceModifier* ConcreteFormFactory<TESImageSpaceModifier, static_cast<EN
 // @f4 0x14039c230
 namespace ns_TESImageSpaceModifier_GetFormEditorID {
 extern "C" {
-    extern uint64_t string_2;
+    extern uint64_t str_empty;
 }
 
 struct TargetStruct {
@@ -1006,7 +1006,7 @@ struct TargetStruct {
 
 uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
     uint64_t rdx = self->unk2e8;
-    uint64_t rax = (uint64_t)&string_2;
+    uint64_t rax = (uint64_t)&str_empty;
 
     if (rdx >= 1) {
         rax = rdx;
@@ -1256,28 +1256,28 @@ void init_ConcussionEffect()
 
 // @f4 0x1429cb3e0
 namespace ns_init_InspectImageSpacePowerArmor_DO {
-extern unsigned char InspectImageSpacePowerArmor_DO_2[];
+extern unsigned char InspectImageSpacePowerArmor_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_InspectImageSpacePowerArmor_DO();
 
 void init_InspectImageSpacePowerArmor_DO()
 {
-    BGSDefaultObject_ctor(InspectImageSpacePowerArmor_DO_2, "InspectImageSpacePowerArmor_DO", 0x5d, "Imagespace to use for the inspect menu in power armor mode.");
+    BGSDefaultObject_ctor(InspectImageSpacePowerArmor_DO, "InspectImageSpacePowerArmor_DO", 0x5d, "Imagespace to use for the inspect menu in power armor mode.");
     atexit_atonexit(atexit_InspectImageSpacePowerArmor_DO);
 }
 }   // namespace ns_init_InspectImageSpacePowerArmor_DO
 
 // @f4 0x1429cb420
 namespace ns_init_InspectImageSpace_DO {
-extern unsigned char InspectImageSpace_DO_2[];
+extern unsigned char InspectImageSpace_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_InspectImageSpace_DO();
 
 void init_InspectImageSpace_DO()
 {
-    BGSDefaultObject_ctor(InspectImageSpace_DO_2, "InspectImageSpace_DO", 0x5d, "Imagespace to use for the inspect menu.");
+    BGSDefaultObject_ctor(InspectImageSpace_DO, "InspectImageSpace_DO", 0x5d, "Imagespace to use for the inspect menu.");
     atexit_atonexit(atexit_InspectImageSpace_DO);
 }
 }   // namespace ns_init_InspectImageSpace_DO
@@ -1336,20 +1336,20 @@ void atexit_ConcussionEffect() { BGSDefaultObject_dtor(&ConcussionEffect); }
 namespace ns_atexit_InspectImageSpacePowerArmor_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char InspectImageSpacePowerArmor_DO_2;
+extern char InspectImageSpacePowerArmor_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_InspectImageSpacePowerArmor_DO() { BGSDefaultObject_dtor(&InspectImageSpacePowerArmor_DO_2); }
+void atexit_InspectImageSpacePowerArmor_DO() { BGSDefaultObject_dtor(&InspectImageSpacePowerArmor_DO); }
 }   // namespace ns_atexit_InspectImageSpacePowerArmor_DO
 
 // @f4 0x142b688d0
 namespace ns_atexit_InspectImageSpace_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char InspectImageSpace_DO_2;
+extern char InspectImageSpace_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_InspectImageSpace_DO() { BGSDefaultObject_dtor(&InspectImageSpace_DO_2); }
+void atexit_InspectImageSpace_DO() { BGSDefaultObject_dtor(&InspectImageSpace_DO); }
 }   // namespace ns_atexit_InspectImageSpace_DO
 
 // @f4 0x142b688e0

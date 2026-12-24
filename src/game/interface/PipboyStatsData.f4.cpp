@@ -119,18 +119,18 @@ struct GlobalEventManager
     void* pEventSourceList;   // 10
 };
 
-extern ConditionBoyEventSource* BSTSingletonSDMBase_pinstanceS_190;
-extern ConditionBoyEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_89;
-extern GlobalEventManager* BSTSingletonSDMBase_pinstanceS_8;
+extern ConditionBoyEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
+extern ConditionBoyEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent;
+extern GlobalEventManager* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 ConditionBoyEventSource* BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(ConditionBoyEventSource* apStorage, void* apEventSourceList);
 
 inline ConditionBoyEventSource* GetConditionBoyEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_190)
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_190 = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_89, &BSTSingletonSDMBase_pinstanceS_8->pEventSourceList);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent = BSTGlobalEvent_EventSource_ConditionBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ConditionBoyEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->pEventSourceList);
     }
-    return BSTSingletonSDMBase_pinstanceS_190;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
 }
 
 class PipboyValue

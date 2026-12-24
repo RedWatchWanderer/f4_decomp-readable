@@ -27,7 +27,7 @@ enum
 };
 
 // The thread's current memory context and texture load level.
-extern "C" __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
 extern "C" __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;
 
 class TES;
@@ -306,8 +306,8 @@ public:
 // Switches the thread's memory context for its scope.  // src: PDB 1.10.155
 struct AutoMemContext
 {
-    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = aeContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS) { etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -319,17 +319,17 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWo
 // BGSObjectInstanceExtra::TryQueue
 unsigned int BGSObjectInstanceExtra_TryQueue(const QueueData* aData);
 // BaseExtraList::RemoveExtra
-bool BaseExtraList_RemoveExtra_u_char(BaseExtraList* apList, unsigned char aeType);
+bool BaseExtraList_RemoveExtra_uchar(BaseExtraList* apList, unsigned char aeType);
 // ExtraDataList::GetInstanceData
 TBO_InstanceData* ExtraDataList_GetInstanceData(const ExtraDataList* apList);
 // ExtraDataList::CreateFurnitureEntryData
-void ExtraDataList_CreateFurnitureEntryData_IKeywordFormBase_IO_TASK_PRIORITY(ExtraDataList* apList, const IKeywordFormBase* apKeywords, IO_TASK_PRIORITY aePriority);
+void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(ExtraDataList* apList, const IKeywordFormBase* apKeywords, IO_TASK_PRIORITY aePriority);
 // ModelLoader::BoundObjectInfo::BoundObjectInfo
 ModelLoader::BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(ModelLoader::BoundObjectInfo* apInfo, TESBoundObject* apObject, TESObjectREFR* apRef, bool abFirstPerson);
 // TES::IsCellLoaded
 bool TES_IsCellLoaded(TES* apTES, TESObjectCELL* apCell, bool abAllowAttached);
 // TESModelDB::TESQueuedHandles::AddRequest
-void TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(QueuedReference* apHandles, TESModel* apModel, const BSModelDB::DBTraits::ArgsType* apArgs);
+void TESModelDB_TESQueuedHandles_AddRequest(QueuedReference* apHandles, TESModel* apModel, const BSModelDB::DBTraits::ArgsType* apArgs);
 // BGSDestructibleObjectForm::GetDestructionForm
 BGSDestructibleObjectForm* BGSDestructibleObjectForm_GetDestructionForm(TESForm* apForm);
 // BGSDestructibleObjectForm::QueueFiles
@@ -467,7 +467,7 @@ void QueuedReference::QueueModels()
 
                     args.bCreateFadeNode = true;
                     unsigned int handleCount = HandlesA_iSize;
-                    TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(this, info.pTESModel, &args);
+                    TESModelDB_TESQueuedHandles_AddRequest(this, info.pTESModel, &args);
                     if (handleCount < HandlesA_iSize)
                         uiBaseModelIndex = handleCount;
 
@@ -482,7 +482,7 @@ void QueuedReference::QueueModels()
                             if (skeletonModel && skeletonModel != info.pTESModel)
                             {
                                 unsigned int skeletonCount = HandlesA_iSize;
-                                TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(this, skeletonModel, &args);
+                                TESModelDB_TESQueuedHandles_AddRequest(this, skeletonModel, &args);
                                 if (skeletonCount < HandlesA_iSize)
                                     uiBaseModelIndex = skeletonCount;
                             }
@@ -502,7 +502,7 @@ void QueuedReference::QueueModels()
                     ExtraDataList* extraList = spref->spExtraList.pPtr;
                     {
                         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extraList->ExtraRWLock);
-                        BaseExtraList_RemoveExtra_u_char(&extraList->BaseExtras, 0xd4);
+                        BaseExtraList_RemoveExtra_uchar(&extraList->BaseExtras, 0xd4);
                     }
                     const IKeywordFormBase* keywords;
                     if (inPowerArmor)
@@ -510,6 +510,6 @@ void QueuedReference::QueueModels()
                     else
                         keywords = &static_cast<const IKeywordFormBase&>(*spref.m_pObject);
                     if (keywords)
-                        ExtraDataList_CreateFurnitureEntryData_IKeywordFormBase_IO_TASK_PRIORITY(spref->spExtraList.pPtr, keywords, (IO_TASK_PRIORITY)0);
+                        ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(spref->spExtraList.pPtr, keywords, (IO_TASK_PRIORITY)0);
                 }
 }

@@ -6,7 +6,7 @@
 // @f4 0x142010590
 namespace ns_hclCompressibleLinkConstraintSetMx_solveSingles {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 
 class hkMonitorStream
 {
@@ -86,6 +86,6 @@ void hclCompressibleLinkConstraintSetMx::_solveSingles(hkVector4f* positions, co
         a.addMul(correction * weightA, direction);
         b.addMul(correction * weightB, direction);
     }
-    timer->recordTimer(string_92);
+    timer->recordTimer(str_Et);
 }
 }   // namespace ns_hclCompressibleLinkConstraintSetMx_solveSingles

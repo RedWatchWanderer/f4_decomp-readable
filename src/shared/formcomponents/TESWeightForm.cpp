@@ -6,23 +6,23 @@
 #include "BSTArray.h"
 
 // @f4 0x14016a140
-namespace ns_lambda_3917b636_operator_call_TESWeightForm {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESWeightForm_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESWeightForm(const uint32_t& key, void* const& item)
+bool TESWeightForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESWeightForm
+}   // namespace ns_TESWeightForm_lambda_3917b636_operator_call
 
 // @f4 0x14016a190
-namespace ns_lambda_4b841932_operator_call_TESWeightForm {
+namespace ns_TESWeightForm_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -30,23 +30,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESWeightForm(void* context, ManagedObject* const& object)
+bool TESWeightForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESWeightForm
+}   // namespace ns_TESWeightForm_lambda_4b841932_operator_call
 
 // @f4 0x14016a1e0
 namespace ns_TESWeightForm_ctor {
@@ -126,80 +126,80 @@ void AlchemyItem::CopyWeightFromComponent(BaseFormComponent* component) {
 }   // namespace ns_TESWeightForm_CopyComponent
 
 // @f4 0x14016a440
-namespace ns_lambda_ce05d4b2_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWeightForm_lambda_ce05d4b2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ce05d4b2_operator_call(const uint32_t& key, void* const& item)
+bool TESWeightForm_lambda_ce05d4b2_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ce05d4b2_operator_call
+}   // namespace ns_TESWeightForm_lambda_ce05d4b2_operator_call
 
 // @f4 0x14016a4c0
-namespace ns_lambda_72edbe0f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESWeightForm_lambda_72edbe0f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_72edbe0f_operator_call(const uint32_t& key, void* const& item)
+bool TESWeightForm_lambda_72edbe0f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_72edbe0f_operator_call
+}   // namespace ns_TESWeightForm_lambda_72edbe0f_operator_call
 
 // @f4 0x14016a540
-namespace ns_lambda_64e2d200_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESWeightForm_lambda_64e2d200_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_64e2d200_operator_call(const uint32_t& key, void* const& item)
+bool TESWeightForm_lambda_64e2d200_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_64e2d200_operator_call
+}   // namespace ns_TESWeightForm_lambda_64e2d200_operator_call
 
 // @f4 0x14016a5d0
-namespace ns_lambda_6f6b1856_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWeightForm_lambda_6f6b1856_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_6f6b1856_operator_call(void*, void* entry)
+bool TESWeightForm_lambda_6f6b1856_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_6f6b1856_operator_call
+}   // namespace ns_TESWeightForm_lambda_6f6b1856_operator_call
 
 // @f4 0x14016a5f0
-namespace ns_lambda_6f6b1856_helper_func_cdecl {
+namespace ns_TESWeightForm_lambda_6f6b1856_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6f6b1856_helper_func_cdecl(void** handle)
+bool TESWeightForm_lambda_6f6b1856_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6f6b1856_helper_func_cdecl
+}   // namespace ns_TESWeightForm_lambda_6f6b1856_helper_func_cdecl
 
 // @f4 0x14016a620
-namespace ns_lambda_51419b00_operator_call {
+namespace ns_TESWeightForm_lambda_51419b00_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -207,26 +207,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_51419b00_operator_call(void* context, ManagedObject* const& object)
+bool TESWeightForm_lambda_51419b00_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_51419b00_operator_call
+}   // namespace ns_TESWeightForm_lambda_51419b00_operator_call
 
 // @f4 0x14016a670
-namespace ns_lambda_51419b00_helper_func_cdecl {
+namespace ns_TESWeightForm_lambda_51419b00_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -234,26 +234,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_51419b00_helper_func_cdecl(ManagedObject* const& object)
+bool TESWeightForm_lambda_51419b00_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_51419b00_helper_func_cdecl
+}   // namespace ns_TESWeightForm_lambda_51419b00_helper_func_cdecl
 
 // @f4 0x14016a6f0
-namespace ns_lambda_c2496134_operator_call {
+namespace ns_TESWeightForm_lambda_c2496134_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -261,26 +261,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c2496134_operator_call(void* context, ManagedObject* const& object)
+bool TESWeightForm_lambda_c2496134_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c2496134_operator_call
+}   // namespace ns_TESWeightForm_lambda_c2496134_operator_call
 
 // @f4 0x14016a740
-namespace ns_lambda_c2496134_helper_func_cdecl {
+namespace ns_TESWeightForm_lambda_c2496134_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -288,23 +288,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c2496134_helper_func_cdecl(ManagedObject* const& object)
+bool TESWeightForm_lambda_c2496134_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c2496134_helper_func_cdecl
+}   // namespace ns_TESWeightForm_lambda_c2496134_helper_func_cdecl
 
 // @f4 0x14016a7a0
 namespace ns_TESWeightForm_scalar_deleting_dtor {
@@ -370,34 +370,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESWeightForm
 
 // @f4 0x1429acf30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm
 
 // @f4 0x1429acf40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm
 
 // @f4 0x1429acf50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm
 
 // @f4 0x1429acf60
 namespace ns_init_DEG_15_TESWeightForm {
@@ -425,11 +425,11 @@ void init_DEG_1_TESWeightForm()
 // @f4 0x1429acfa0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm {
 extern unsigned char EmptyIdentifierSC_TESWeightForm[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESWeightForm, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESWeightForm, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESWeightForm
 
@@ -546,28 +546,28 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESWeightForm
 
 // @f4 0x142b58550
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm
 
 // @f4 0x142b58560
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm
 
 // @f4 0x142b58570
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESWeightForm_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm

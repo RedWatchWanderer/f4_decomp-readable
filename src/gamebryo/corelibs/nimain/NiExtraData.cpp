@@ -9,6 +9,8 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include <atomic>
+#include <windows.h>
+#include "BSSpinLock.h"
 
 // @f4 0x141b963c0
 namespace ns_NiExtraData_CopyMembers {
@@ -17,7 +19,7 @@ extern "C" void NiObject_CopyMembers(void* key, void* value, void* container);
 
 // Assigns one reference-counted pointer from another.  src: reasoned name
 // (0x141b41ed0: compares, takes a reference, releases the old object)
-extern "C" void* BSFixedString_operator_assign_BSFixedString(void* dest, const void* source);
+extern "C" void* BSFixedString_operator_assign(void* dest, const void* source);
 
 // A reference-counted pointer slot.  src: reasoned name
 struct RefPointer
@@ -36,7 +38,7 @@ struct Entry
 void* NiExtraData_CopyMembers(Entry* self, Entry* dest, void* container)
 {
     NiObject_CopyMembers(self, dest, container);
-    return BSFixedString_operator_assign_BSFixedString(&dest->pointer, &self->pointer);
+    return BSFixedString_operator_assign(&dest->pointer, &self->pointer);
 }
 }   // namespace ns_NiExtraData_CopyMembers
 
@@ -324,7 +326,7 @@ bool NiExtraData::NiExtraData_IsEqual(NiObject* object)
 }   // namespace ns_NiExtraData_IsEqual
 
 // @f4 0x141b965e0
-namespace ns_NiExtraData_ctor_void {
+namespace ns_NiExtraData_ctor {
 struct Member10
 {
 	char data[0x8];
@@ -338,16 +340,16 @@ struct Object
 };
 void NiObject_ctor(Object* apThis);
 extern void* NiExtraData_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
-Object* NiExtraData_ctor_void(Object* apThis)
+Object* NiExtraData_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiExtraData_vftable;
-	BSFixedString_ctor_void(&apThis->k10);
+	BSFixedString_ctor(&apThis->k10);
 	return apThis;
 }
-}   // namespace ns_NiExtraData_ctor_void
+}   // namespace ns_NiExtraData_ctor
 
 // @f4 0x141b96610
 namespace ns_NiExtraData_ctor_BSFixedString {
@@ -367,15 +369,15 @@ struct Object
 
 extern void* NiExtraData_vftable[];
 void NiObject_ctor();
-void BSFixedString_ctor_void(void*);
-void BSFixedString_operator_assign_BSFixedString(void*, unsigned __int64);
+void BSFixedString_ctor(void*);
+void BSFixedString_operator_assign(void*, unsigned __int64);
 
 Object* NiExtraData_ctor_BSFixedString(Object* apThis, unsigned __int64 auiArg1)
 {
 	NiObject_ctor();
 	apThis->pVtable = NiExtraData_vftable;
-	BSFixedString_ctor_void(&apThis->k10);
-	BSFixedString_operator_assign_BSFixedString(&apThis->k10, auiArg1);
+	BSFixedString_ctor(&apThis->k10);
+	BSFixedString_operator_assign(&apThis->k10, auiArg1);
 	return apThis;
 }
 }   // namespace ns_NiExtraData_ctor_BSFixedString
@@ -438,11 +440,11 @@ struct Object
     unsigned char m10; // +0x10
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void NiExtraData_SetName(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m10);
+    BSFixedString_operator_assign(&apArg1->m10);
 }
 }   // namespace ns_NiExtraData_SetName
 
@@ -947,3 +949,18 @@ void Array::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(ui
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
 }
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize
+
+// @f4 0x142aee9d0
+namespace ns_init_NiExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiExtraData_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiExtraData type by name.  src: STRING "NiExtraData"
+void init_NiExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiExtraData_ms_RTTI, "NiExtraData", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiExtraData_ms_RTTI

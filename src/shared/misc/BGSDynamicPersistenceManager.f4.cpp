@@ -12,17 +12,17 @@ namespace ns_BGSDynamicPersistenceManager_DemoteReferences {
 class HandleManager;
 
 // src: reasoned name (the memory context of the current thread; 100 is the context of reference persistence)
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // src: reasoned name (switches the thread's memory context for its scope and restores the previous one)
 struct ScopedMemoryContext
 {
     explicit ScopedMemoryContext(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = iPrevious; }
+    ~ScopedMemoryContext() { etMemContextS = iPrevious; }
 
     int32_t iPrevious;
 };
@@ -158,8 +158,8 @@ namespace ns_BGSDynamicPersistenceManager_PromoteReference {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -350,9 +350,9 @@ public:
     }
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;  // the save/load manager
-extern BSSpinLock PromoteLock_2;         // guards the promoted references
-extern BSTArray<BSTTuple<ActorHandle, TESForm*>, BSTArrayHeapAllocator> QueuedActorDemoteA_2;  // promoted actors and owners
+extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
+extern BSSpinLock PromoteLock;         // guards the promoted references
+extern BSTArray<BSTTuple<ActorHandle, TESForm*>, BSTArrayHeapAllocator> QueuedActorDemoteA;  // promoted actors and owners
 
 // Whether a reference already persists (unnamed in the shared symbol map)
 bool TESObjectREFR_GetPersistFlagValue(TESObjectREFR* apRef);
@@ -370,12 +370,12 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESObjectREFR* apRef, TESFor
     ScopedMemoryContext context(100);
     bool bPromoted = false;
     if (apRef->CanBePromoted()) {
-        BSAutoLock<BSSpinLock> kLocker(PromoteLock_2);
+        BSAutoLock<BSSpinLock> kLocker(PromoteLock);
         if (!TESObjectREFR_GetPersistFlagValue(apRef)) {
             apRef->SetRefPersists(true);
         }
         apRef->pExtraList->AddPromotedRefOwner(apOwner);
-        if (!apRef->GetPermanentlyPersistent() && !pSaveLoadGame_2->LoadForm(apRef)) {
+        if (!apRef->GetPermanentlyPersistent() && !pSaveLoadGame->LoadForm(apRef)) {
             apRef->uiFormFlags &= ~0x200000u;
         }
         if (!BGSLargeRefData::IsLargeRef(apRef) || (apOwner && apOwner->ucFormType != kFormType_QUST)) {
@@ -385,10 +385,10 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESObjectREFR* apRef, TESFor
         Actor* pActor = apRef->ucFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;
         if (pActor) {
             const ActorHandle haref = pActor->GetActorHandle();
-            int iCount = static_cast<int>(QueuedActorDemoteA_2.size);
+            int iCount = static_cast<int>(QueuedActorDemoteA.size);
             for (int i = 0; i < iCount; ++i) {
-                if (QueuedActorDemoteA_2[i].second == apOwner && QueuedActorDemoteA_2[i].first == haref) {
-                    QueuedActorDemoteA_2.RemoveAt(i);
+                if (QueuedActorDemoteA[i].second == apOwner && QueuedActorDemoteA[i].first == haref) {
+                    QueuedActorDemoteA.RemoveAt(i);
                     --i;
                     --iCount;
                 }
@@ -405,8 +405,8 @@ namespace ns_BGSDynamicPersistenceManager_DemoteReference {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -679,12 +679,12 @@ public:
     }
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;  // the save/load manager
-extern BSSpinLock PromoteLock_2;         // guards the promoted references
-extern BSTArray<BSTTuple<ActorHandle, TESForm*>, BSTArrayHeapAllocator> QueuedActorDemoteA_2;  // promoted actors and owners
+extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load manager
+extern BSSpinLock PromoteLock;         // guards the promoted references
+extern BSTArray<BSTTuple<ActorHandle, TESForm*>, BSTArrayHeapAllocator> QueuedActorDemoteA;  // promoted actors and owners
 
 // Records an actor's owner in the promoted-actor list (unnamed in the shared symbol map)
-void BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESForm(BSTArray<BSTTuple<ActorHandle, TESForm*>, BSTArrayHeapAllocator>* apList, const ActorHandle& ahActor,
+void BSTArray_Add_QueuedDemote(BSTArray<BSTTuple<ActorHandle, TESForm*>, BSTArrayHeapAllocator>* apList, const ActorHandle& ahActor,
                    TESForm* apOwner);
 
 // src: PC_PDB_2019 (class and member names)
@@ -699,10 +699,10 @@ bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm
     bool bStillPromoted = true;
     if (apRef && apRef->CanBePromoted()) {
         ScopedMemoryContext context(100);
-        BSAutoLock<BSSpinLock> kLocker(PromoteLock_2);
+        BSAutoLock<BSSpinLock> kLocker(PromoteLock);
         Actor* pActor = apRef->ucFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;
-        if (pActor && !abAllowActors && (!pSaveLoadGame_2->GetBit1() || pSaveLoadGame_2->GetBit3())) {
-            BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESForm(&QueuedActorDemoteA_2, pActor->GetActorHandle(), apOwner);
+        if (pActor && !abAllowActors && (!pSaveLoadGame->GetBit1() || pSaveLoadGame->GetBit3())) {
+            BSTArray_Add_QueuedDemote(&QueuedActorDemoteA, pActor->GetActorHandle(), apOwner);
         } else if (apRef->pExtraList->RemovePromotedRefOwner(apOwner)) {
             apRef->RemoveChange(0x2000000);
             bool bDelete = false;
@@ -714,7 +714,7 @@ bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm
                 }
                 TESObjectCELL* pCell = apRef->pParentCell;
                 if (!pCell || pCell->cCellState == 0) {
-                    pSaveLoadGame_2->UnloadForm(apRef, false);
+                    pSaveLoadGame->UnloadForm(apRef, false);
                     bDelete = true;
                 }
                 apRef->SetRefPersists(false);
@@ -848,9 +848,9 @@ struct QueuedActorDemote
 };
 
 // src: PC_PDB_2019 (PromoteLock)
-extern BSSpinLock PromoteLock_2;
+extern BSSpinLock PromoteLock;
 // src: PC_PDB_2019 (QueuedActorDemoteA)
-extern BSTArray<QueuedActorDemote> QueuedActorDemoteA_2;
+extern BSTArray<QueuedActorDemote> QueuedActorDemoteA;
 
 // src: reasoned name (the lock policy of the queue's guard: locks through BSSpinLock::Lock and releases with the
 // engine's unlock written out in place, which drops the count and clears the owner when it reaches zero)
@@ -889,22 +889,22 @@ public:
 // Demotes every queued actor that still exists, then empties the queue.
 void BGSDynamicPersistenceManager::DemoteQueuedActors()
 {
-    if (QueuedActorDemoteA_2.size)
+    if (QueuedActorDemoteA.size)
     {
         // Hold the promotion lock while the queue is processed.
-        BSAutoLock<BSSpinLock, InlineUnlockPolicy> lock(PromoteLock_2);
-        for (uint32_t i = 0; i < QueuedActorDemoteA_2.size; ++i)
+        BSAutoLock<BSSpinLock, InlineUnlockPolicy> lock(PromoteLock);
+        for (uint32_t i = 0; i < QueuedActorDemoteA.size; ++i)
         {
             // Look the actor up by its handle.
             // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
             // handed straight to GetSmartPointer compiles to different code (16 bytes shorter).
-            BSScopedHandleRef<Actor> spactor(LookupActorByHandle(QueuedActorDemoteA_2[i].hActor));
+            BSScopedHandleRef<Actor> spactor(LookupActorByHandle(QueuedActorDemoteA[i].hActor));
             // Demote it with the form that owns it; the holder drops the reference afterwards.
             if (spactor)
-                DemoteReference(spactor, QueuedActorDemoteA_2[i].pOwner, true);
+                DemoteReference(spactor, QueuedActorDemoteA[i].pOwner, true);
         }
         // Empty the queue.
-        QueuedActorDemoteA_2.clear();
+        QueuedActorDemoteA.clear();
     }
 }
 }   // namespace ns_BGSDynamicPersistenceManager_DemoteQueuedActors
@@ -974,7 +974,7 @@ template <class T> struct ArrayIterator : ArrayIteratorBase {
   }
 };
 struct ScrapTasks;
-extern void BSTArray_ctor_BGSDynamicPersistenceManager(ScrapTasks *, const HeapTasks &);
+extern void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(ScrapTasks *, const HeapTasks &);
 struct ScrapTasks : BSScrapArrayAllocator, BSTArrayBase {
   struct Functor {
     const void *table;
@@ -988,7 +988,7 @@ struct ScrapTasks : BSScrapArrayAllocator, BSTArrayBase {
     Functor f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
     BSTArrayBase_InitialReserve(this, &f, n, 8);
   }
-  ScrapTasks(const HeapTasks &array) { BSTArray_ctor_BGSDynamicPersistenceManager(this, array); }
+  ScrapTasks(const HeapTasks &array) { BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(this, array); }
   ~ScrapTasks() {
     if (data) {
       TaskPtr *p = data;

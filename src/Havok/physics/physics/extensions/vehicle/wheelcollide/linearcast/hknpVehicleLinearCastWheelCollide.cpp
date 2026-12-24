@@ -1,11 +1,152 @@
 // Functions of Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <windows.h>
+#include <cstdint>
+#include <intrin.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
-#include "hkPlanarPrelude.h"
 #include "hkcdRay.h"
 #include <string.h>
-#include <intrin.h>
+
+// @f4 0x141f9be40
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpVehicleLinearCastWheelCollide_init {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+class hknpConvexShape;
+class hknpVehicleInstance;
+
+struct hknpBodyId
+{
+    hkUint32 m_serialAndIndex;
+};
+
+struct hknpVehicleData
+{
+    struct WheelComponentParams
+    {
+        float m_radius;         // 0x00
+        float m_mass;           // 0x04
+        float m_width;          // 0x08
+        float m_friction;       // 0x0c
+        float m_viscosityFriction;
+        float m_maxFriction;
+        float m_slipAngle;
+        float m_forceFeedbackMultiplier;
+        float m_maxContactBodyAcceleration;
+        hkInt8 m_axle;
+    };
+
+    char m_pad00[0x20];
+    hkUint8 m_numWheels;                                                    // 0x20
+    char m_pad21[0x90 - 0x21];
+    hkArray<WheelComponentParams, hkContainerHeapAllocator> m_wheelParams;   // 0x90
+};
+
+class hknpUnaryAction
+{
+public:
+    char m_pad00[0x18];
+    hknpBodyId m_body;          // 0x18
+};
+
+class hknpVehicleInstance : public hknpUnaryAction
+{
+public:
+    char m_pad1c[0x28 - 0x1c];
+    hknpVehicleData* m_data;    // 0x28
+};
+
+class hknpVehicleLinearCastWheelCollide
+{
+public:
+    struct WheelState
+    {
+        hkVector4f m_aabb[2];           // 0x00
+        const hknpConvexShape* m_shape; // 0x20
+        hkVector4f m_transform[4];      // 0x30
+        hkVector4f m_to;                // 0x70
+    };
+
+    virtual ~hknpVehicleLinearCastWheelCollide();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void init(const hknpVehicleInstance* vehicle);
+
+    hknpConvexShape* createWheelShape(float width, float radius);
+    void updateWheelState(const hknpVehicleInstance* vehicle, hkUint8 wheelIndex);
+
+    char m_pad08[0x18 - 8];
+    hkArray<WheelState, hkContainerHeapAllocator> m_wheelStates;    // 0x18
+    float m_maxExtraPenetration;                                    // 0x28
+    float m_startPointTolerance;                                    // 0x2c
+    hknpBodyId m_chassisBody;                                       // 0x30
+};
+
+// src: PC_PDB_2019 0x141f9be40
+void hknpVehicleLinearCastWheelCollide::init(const hknpVehicleInstance* vehicle)
+{
+    const int numWheels = vehicle->m_data->m_numWheels;
+
+    if (m_wheelStates.getSize() == 0)
+    {
+        m_wheelStates.setSize(numWheels);
+        for (hkUint8 i = 0; i < numWheels; ++i)
+        {
+            const hknpVehicleData::WheelComponentParams& params = vehicle->m_data->m_wheelParams[i];
+            m_wheelStates[i].m_shape = createWheelShape(params.m_width, params.m_radius);
+        }
+    }
+
+    for (hkUint8 i = 0; i < numWheels; ++i)
+    {
+        updateWheelState(vehicle, i);
+    }
+
+    m_chassisBody = vehicle->m_body;
+}
+}   // namespace ns_hknpVehicleLinearCastWheelCollide_init
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141f9bf40
+namespace ns_hknpVehicleLinearCastWheelCollide_createWheelShape {
+class hkVector4f {
+public:
+    void set(float x, float y, float z, float w) { m_quad = _mm_setr_ps(x, y, z, w); }
+
+    __m128 m_quad;
+};
+
+class hknpConvexShape;
+
+hknpConvexShape* createCylinderShape(float halfWidth, float radius, int numVertices, const hkVector4f& axis);
+
+class hknpVehicleLinearCastWheelCollide {
+public:
+    hknpConvexShape* createWheelShape(float width, float radius);
+};
+
+// src: PC_PDB_2019 0x141f9bf40 (the cylinder helper lives in an anonymous namespace and keeps its placeholder)
+hknpConvexShape* hknpVehicleLinearCastWheelCollide::createWheelShape(float width, float radius) {
+    hkVector4f up;
+    up.set(0.0f, 0.0f, 1.0f, 0.0f);
+    return createCylinderShape(width * 0.5f, radius, 32, up);
+}
+}   // namespace ns_hknpVehicleLinearCastWheelCollide_createWheelShape
+
+// @f4 0x141f9bf80
+namespace ns_hknpVehicleLinearCastWheelCollide_setWheelShapes {
+class hknpShape:public hkReferencedObject {};
+class hknpVehicleData {public:unsigned __int64 field00,field08,field10,field18;hkUint8 m_numWheels;};
+class hknpVehicleInstance {public:unsigned __int64 field00,field08,field10,field18,field20;hknpVehicleData* m_data;};
+class hknpVehicleLinearCastWheelCollide {public:struct WheelState {unsigned __int64 field00,field08,field10,field18;hknpShape* m_shape;unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78;};unsigned __int64 field00,field08,field10;hkArray<WheelState,hkContainerHeapAllocator> m_wheelStates;void setWheelShapes(hknpVehicleInstance const*,hkArray<hknpShape*,hkContainerHeapAllocator> const&);};
+// src: PC_PDB_2019 0x141f9bf80
+void hknpVehicleLinearCastWheelCollide::setWheelShapes(hknpVehicleInstance const* vehicle,hkArray<hknpShape*,hkContainerHeapAllocator> const& shapes){int numWheels=vehicle->m_data->m_numWheels;m_wheelStates.setSize(numWheels);for(hkUint8 i=0;i<numWheels;++i){m_wheelStates[i].m_shape=shapes[i];shapes[i]->addReference();}}
+}   // namespace ns_hknpVehicleLinearCastWheelCollide_setWheelShapes
 
 // @f4 0x141f9c050
 namespace ns_hknpVehicleLinearCastWheelCollide_updateBeforeCollisionDetection {
@@ -291,6 +432,351 @@ void hknpVehicleLinearCastWheelCollide::collideWheels(
     }
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_collideWheels
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141f9c2f0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpVehicleLinearCastWheelCollide_updateWheelState {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: PC_PDB_2019 0x141f9c2f0
+
+struct hknpBodyId {
+    hkInt32 m_serialAndIndex;
+
+    hkInt32 getIndex() const { return m_serialAndIndex; }
+};
+
+struct hknpMotionId {
+    hkInt32 m_value;
+
+    hkInt32 getIndex() const { return m_value; }
+};
+
+class hknpShape;
+class hknpVehicleDriverInput;
+class hknpVehicleSteering;
+class hknpVehicleEngine;
+class hknpVehicleTransmission;
+class hknpVehicleBrake;
+class hknpVehicleAerodynamics;
+class hknpTyremarksInfo;
+class hknpVehicleVelocityDamper;
+class hknpVehicleDriverInputStatus;
+class hknpVehicleWheelCollide;
+
+struct hknpThreadSafetyCheck {
+    hkUint64 m_state;
+    hkUint32 m_enabled;
+    hkUint32 m_flags;
+
+    void acquireReadAccess();
+    void releaseReadAccess();
+
+    struct ReadAccess {
+        hknpThreadSafetyCheck* m_check;
+        ReadAccess(hknpThreadSafetyCheck* check) : m_check(check) { m_check->acquireReadAccess(); }
+        ~ReadAccess() { m_check->releaseReadAccess(); }
+    };
+};
+
+struct __declspec(align(16)) hknpBody {
+    hkTransformf m_transform;
+    hkUint16 m_aabbMinX;
+    hkUint16 m_aabbMinY;
+    hkUint16 m_aabbMinZ;
+    hkUint16 m_aabbKey;
+    hkUint16 m_aabbMaxX;
+    hkUint16 m_aabbMaxY;
+    hkUint16 m_aabbMaxZ;
+    hkUint16 m_aabbPad;
+    const hknpShape* m_shape;
+    hkUint32 m_flags;
+    hkUint32 m_collisionFilterInfo;
+    hknpBodyId m_id;
+    hknpBodyId m_nextAttachedBodyId;
+    hknpMotionId m_motionId;
+    hkUint16 m_materialId;
+    hkUint16 m_qualityId;
+    hkUint64 m_userData;
+    hkUint16 m_spuFlags;
+    hkUint8 m_maxTimDistance;
+    hkUint8 m_timAngle;
+    hkUint32 m_activationPriority;
+    hkVector4f m_reserved;
+
+    hknpMotionId getMotionId() const { return m_motionId; }
+};
+
+struct __declspec(align(16)) hknpMotion {
+    hkVector4f m_centerOfMass;
+    hkQuaternionf m_orientation;
+    hkVector4f m_linearVelocity;
+    hkVector4f m_angularVelocity;
+    hkVector4f m_previousLinearVelocity;
+    hkVector4f m_previousAngularVelocity;
+    hkVector4f m_inertiaAndMassInv;
+    hkVector4f m_motionProperties;
+};
+
+struct hknpBodyManager {
+    hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
+    hkTransformf m_storage0;
+    hkTransformf m_storage1;
+    hkVector4f m_storage2;
+    hkVector4f m_storage3;
+    hkVector4f m_storage4;
+};
+
+struct hknpMotionManager {
+    hkArray<hknpMotion, hkContainerHeapAllocator> m_motions;
+};
+
+struct hknpWorldSubsystemBlock {
+    hkTransformf m_block0;
+    hkTransformf m_block1;
+    hkTransformf m_block2;
+    hkTransformf m_block3;
+};
+
+class hknpWorld : public hkReferencedObject {
+public:
+    hkUint64 m_userData;
+    hkUint64 m_worldFlags;
+    hknpBodyManager m_bodyManager;
+    hknpMotionManager m_motionManager;
+    hknpWorldSubsystemBlock m_broadPhaseStorage;
+    hknpWorldSubsystemBlock m_narrowPhaseStorage;
+    hknpWorldSubsystemBlock m_solverStorage;
+    hknpWorldSubsystemBlock m_simulationStorage;
+    hknpWorldSubsystemBlock m_eventStorage;
+    hkTransformf m_collisionDispatcherStorage;
+    hkTransformf m_materialLibraryStorage;
+    hkVector4f m_qualityLibraryStorage0;
+    hkVector4f m_qualityLibraryStorage1;
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;
+
+    const hknpBody& getBody(hknpBodyId bodyId) const {
+        hknpThreadSafetyCheck::ReadAccess guard(&m_threadSafetyCheck);
+        return m_bodyManager.m_bodies[bodyId.getIndex()];
+    }
+
+    const hknpMotion& getMotion(hknpMotionId motionId) const {
+        hknpThreadSafetyCheck::ReadAccess guard(&m_threadSafetyCheck);
+        return m_motionManager.m_motions[motionId.getIndex()];
+    }
+};
+
+class hknpUnaryAction : public hkReferencedObject {
+public:
+    hkUlong m_userData;
+    hknpBodyId m_bodyId;
+
+    hknpBodyId getBodyId() const { return m_bodyId; }
+};
+
+class hknpVehicleData : public hkReferencedObject {
+public:
+    hkVector4f m_gravity;
+    hkInt8 m_numWheels;
+    hkBool m_alreadyInitialised;
+    hkRotationf m_chassisOrientation;
+};
+
+class hknpVehicleSuspension : public hkReferencedObject {
+public:
+    struct SuspensionWheelParameters {
+        hkVector4f m_hardpointChassisSpace;
+        hkVector4f m_directionChassisSpace;
+        hkReal m_length;
+    };
+
+    hkArray<SuspensionWheelParameters, hkContainerHeapAllocator> m_wheelParams;
+};
+
+class hknpVehicleInstance : public hknpUnaryAction {
+public:
+    struct __declspec(align(16)) WheelInfo {
+        hkVector4f m_contactPosition;
+        hkVector4f m_contactNormal;
+        hkReal m_contactFriction;
+        hknpBodyId m_contactBodyId;
+        hkUint32 m_contactShapeKey;
+        hkReal m_contactWeight;
+        hkVector4f m_hardPointWs;
+        hkVector4f m_rayEndPointWs;
+        hkReal m_currentSuspensionLength;
+        hkBool m_isInContact;
+        hkReal m_spinVelocity;
+        hkReal m_spinAngle;
+        hkVector4f m_suspensionDirectionWs;
+        hkVector4f m_spinAxisChassisSpace;
+        hkVector4f m_spinAxisWs;
+        hkQuaternionf m_steeringOrientationChassisSpace;
+        hkReal m_skidEnergyDensity;
+        hkReal m_sideForce;
+        hkReal m_forwardSlipVelocity;
+        hkReal m_sideSlipVelocity;
+        hkVector4f m_extraInfo;
+    };
+
+    hknpWorld* m_world;
+    hknpVehicleData* m_data;
+    hknpVehicleDriverInput* m_driverInput;
+    hknpVehicleSteering* m_steering;
+    hknpVehicleEngine* m_engine;
+    hknpVehicleTransmission* m_transmission;
+    hknpVehicleBrake* m_brake;
+    hknpVehicleSuspension* m_suspension;
+    hknpVehicleAerodynamics* m_aerodynamics;
+    hknpVehicleWheelCollide* m_wheelCollide;
+    hknpTyremarksInfo* m_tyreMarks;
+    hknpVehicleVelocityDamper* m_velocityDamper;
+    hkArray<WheelInfo, hkContainerHeapAllocator> m_wheelsInfo;
+
+    const hknpWorld* getWorld() const { return m_world; }
+};
+
+class hknpVehicleWheelCollide : public hkReferencedObject {
+public:
+    hkBool m_alreadyUsed;
+    hkUint8 m_type;
+};
+
+class hknpVehicleLinearCastWheelCollide : public hknpVehicleWheelCollide {
+public:
+    struct __declspec(align(16)) WheelState {
+        hkVector4f m_aabbMin;
+        hkVector4f m_aabbMax;
+        const hknpShape* m_shape;
+        hkTransformf m_transform;
+        hkVector4f m_to;
+    };
+
+    hkArray<WheelState, hkContainerHeapAllocator> m_wheelStates;
+    hkReal m_maxExtraPenetration;
+    hkReal m_startPointTolerance;
+    hknpBodyId m_chassisBody;
+
+    void updateWheelState(const hknpVehicleInstance* vehicle, hkUint8 wheelNum);
+};
+
+void hknpVehicleLinearCastWheelCollide::updateWheelState(const hknpVehicleInstance* vehicle, hkUint8 wheelNum) {
+    const hknpVehicleInstance::WheelInfo& wheelInfo = vehicle->m_wheelsInfo[wheelNum];
+    WheelState& wheelState = m_wheelStates[wheelNum];
+
+    const hknpBody& chassisBody = vehicle->getWorld()->getBody(vehicle->getBodyId());
+    const hknpMotion& chassisMotion = vehicle->getWorld()->getMotion(chassisBody.getMotionId());
+
+    hkQuaternionf rot;
+    rot.setMul(chassisMotion.m_orientation, wheelInfo.m_steeringOrientationChassisSpace);
+
+    hkRotationf rotation;
+    rotation.setColumn<0>(vehicle->m_data->m_chassisOrientation.getColumn<1>());
+    rotation.setColumn<1>(vehicle->m_data->m_chassisOrientation.getColumn<0>());
+    rotation.setColumn<2>(vehicle->m_data->m_chassisOrientation.getColumn<2>());
+
+    hkQuaternionf orient;
+    orient.set(rotation);
+    rot.setMul(rot, orient);
+
+    wheelState.m_transform.set(rot, wheelInfo.m_hardPointWs);
+
+    hkSimdFloat32 suspensionLength =
+        hkSimdFloat32::fromFloat(vehicle->m_suspension->m_wheelParams[wheelNum].m_length);
+    wheelState.m_to.setAddMul(wheelInfo.m_hardPointWs, wheelInfo.m_suspensionDirectionWs, suspensionLength);
+}
+}   // namespace ns_hknpVehicleLinearCastWheelCollide_updateWheelState
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141f9c520
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpVehicleLinearCastWheelCollide_calcAabbOfWheel {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpVehicleData
+{
+	struct WheelComponentParams
+	{
+		float m_radius;
+		float m_mass;
+		float m_width;
+		float m_friction;
+		float m_viscosityFriction;
+		float m_maxFriction;
+		float m_slipAngle;
+		float m_forceFeedbackMultiplier;
+		float m_maxContactBodyAcceleration;
+		hkInt8 m_axle;
+	};
+
+	hkUint8 m_pad0[0x90];
+	WheelComponentParams* m_wheelParams;
+};
+
+class hknpVehicleInstance
+{
+public:
+	hkUint8 m_pad0[0x28];
+	hknpVehicleData* m_data;
+};
+
+struct hkTransformLayout
+{
+	hkVector4f m_col0;
+	hkVector4f m_col1;
+	hkVector4f m_col2;
+	hkVector4f m_translation;
+};
+
+class hknpVehicleLinearCastWheelCollide
+{
+public:
+	struct WheelState
+	{
+		hkUint8 m_pad0[0x30];
+		hkTransformLayout m_transform;
+		hkVector4f m_to;
+	};
+
+	hkUint8 m_pad0[0x18];
+	hkArray<WheelState> m_wheelStates;
+
+	void calcAabbOfWheel(const hknpVehicleInstance* vehicle, hkUint8 wheelNum, hkAabb& aabbOut) const;
+};
+
+// src: PC_PDB_2019 0x141f9c520
+void hknpVehicleLinearCastWheelCollide::calcAabbOfWheel(const hknpVehicleInstance* vehicle, hkUint8 wheelNum, hkAabb& aabbOut) const
+{
+	const hknpVehicleData::WheelComponentParams& wheelParams = vehicle->m_data->m_wheelParams[wheelNum];
+	const hkReal radius = wheelParams.m_radius;
+	const hkReal halfWidth = wheelParams.m_width * 0.5f;
+	hkVector4f halfExtents;
+	halfExtents.set(radius, radius, halfWidth, 0.0f);
+
+	hkTransformLayout transform = m_wheelStates[wheelNum].m_transform;
+	transform.m_translation = m_wheelStates[wheelNum].m_to;
+	const hkVector4f center = transform.m_translation;
+
+	hkVector4f he0; he0.setBroadcast<0>(halfExtents);
+	hkVector4f he1; he1.setBroadcast<1>(halfExtents);
+	hkVector4f he2; he2.setBroadcast<2>(halfExtents);
+	he0.mul(transform.m_col0);
+	he1.mul(transform.m_col1);
+	he2.mul(transform.m_col2);
+	he0.setAbs(he0);
+	he1.setAbs(he1);
+	he2.setAbs(he2);
+	he2.add(hkVector4f::getConstant<HK_QUADREAL_0>());
+
+	hkVector4f he; he.setAdd(he1, he0);
+	he.add(he2);
+
+	aabbOut.m_max.setAdd(center, he);
+	hkVector4f negHe; negHe.setNeg<4>(he);
+	aabbOut.m_min.setAdd(negHe, center);
+}
+}   // namespace ns_hknpVehicleLinearCastWheelCollide_calcAabbOfWheel
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141f9c600
@@ -944,3 +1430,118 @@ void hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit(void* unused
     out->block10.values.value1c = scale;
 }
 }   // namespace ns_hknpVehicleLinearCastWheelCollide_getCollisionOutputWithoutHit
+
+// @f4 0x141f9d0f0
+namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve {
+struct HashSlot;
+struct HashTable;
+
+struct LocalHashSlot
+{
+    uint32_t value;
+};
+
+struct LocalHashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
+
+LocalHashSlot* hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x80);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_reserve
+
+// @f4 0x141f9d140
+namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+struct Elem {
+    uint8_t unk00[128];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void _setSize(hkMemoryAllocator& alloc, int n);
+};
+
+// src: PC_PDB_2019 0x141f9d140
+template <>
+void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    m_size = n;
+}
+}   // namespace ns_hkArrayBase_hknpVehicleLinearCastWheelCollide_WheelState_setSize
+
+// @f4 0x141f9d230
+namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct LocalAlloc {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+struct Elem {
+    uint8_t unk00[128];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Alloc>
+class hkArray : public hkArrayBase<T> {
+public:
+    void setSize(int n);
+};
+
+// src: PC_PDB_2019 0x141f9d230
+template <>
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    m_size = n;
+}
+}   // namespace ns_hkArray_setSize_hknpVehicleLinearCastWheelCollide

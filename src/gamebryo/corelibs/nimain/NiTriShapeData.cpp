@@ -37,7 +37,7 @@ public:
     virtual void LoadBinary(NiStream& stream);
 };
 
-extern "C" void* NiMalloc_u_int64(uint64_t size);
+extern "C" void* NiMalloc_uint64(uint64_t size);
 
 class NiTriShapeData : public NiTriBasedGeomData
 {
@@ -63,7 +63,7 @@ void NiTriShapeData::LoadBinary(NiStream& stream)
 
     if (hasVertices && vertexCount)
     {
-        void* buffer = NiMalloc_u_int64((uint64_t)vertexCount * 2);
+        void* buffer = NiMalloc_uint64((uint64_t)vertexCount * 2);
         vertices = buffer;
         reader = stream.reader;
         reader->position += reader->Read(buffer, (uint64_t)vertexCount * 2);
@@ -225,7 +225,7 @@ bool NiTriShapeData::IsEqual(NiTriShapeData* other)
 }   // namespace ns_NiTriShapeData_IsEqual
 
 // @f4 0x141bd5f40
-namespace ns_NiTriShapeData_ctor_NiTriShapeData {
+namespace ns_NiTriShapeData_ctor_NiColorA_NiPoint2_DataFlags {
 class NiPoint2;
 class NiPoint3;
 class NiColorA;
@@ -310,10 +310,10 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices,
     m_uiTriListLength = 3 * auiTriangles;
     m_pusTriList = pusTriList;
 }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData
+}   // namespace ns_NiTriShapeData_ctor_NiColorA_NiPoint2_DataFlags
 
 // @f4 0x141bd5fd0
-namespace ns_NiTriShapeData_ctor_NiTriShapeData_2 {
+namespace ns_NiTriShapeData_ctor_ushort_NiColorA_NiPoint2 {
 class NiPoint2;
 class NiPoint3;
 class NiColorA;
@@ -394,10 +394,10 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices,
     m_uiTriListLength = 3 * auiTriangles;
     m_pusTriList = pusTriList;
 }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData_2
+}   // namespace ns_NiTriShapeData_ctor_ushort_NiColorA_NiPoint2
 
 // @f4 0x141bd6060
-namespace ns_NiTriShapeData_ctor_NiTriShapeData_3 {
+namespace ns_NiTriShapeData_ctor_NiPoint2_DataFlags {
 class NiPoint3;
 class NiPoint2;
 class NiColorA;
@@ -459,10 +459,10 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAl
     m_uiTriListLength = 3 * auiTriangles;
     m_pusTriList = pusTriList;
 }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData_3
+}   // namespace ns_NiTriShapeData_ctor_NiPoint2_DataFlags
 
 // @f4 0x141bd60f0
-namespace ns_NiTriShapeData_ctor_NiTriShapeData_4 {
+namespace ns_NiTriShapeData_ctor_ushort_NiPoint2 {
 class NiPoint2;
 class NiPoint3;
 class NiColorA;
@@ -541,10 +541,10 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices,
     m_uiTriListLength = 3 * auiTriangles;
     m_pusTriList = pusTriList;
 }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData_4
+}   // namespace ns_NiTriShapeData_ctor_ushort_NiPoint2
 
 // @f4 0x141bd6170
-namespace ns_NiTriShapeData_ctor_NiTriShapeData_5 {
+namespace ns_NiTriShapeData_ctor_NiColorA_DataFlags {
 class NiPoint3;
 class NiPoint2;
 class NiColorA;
@@ -601,10 +601,10 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, TPtrAllocation<NiPoint
     m_uiTriListLength = 3 * auiTriangles;
     m_pusTriList = pusTriList;
 }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData_5
+}   // namespace ns_NiTriShapeData_ctor_NiColorA_DataFlags
 
 // @f4 0x141bd61f0
-namespace ns_NiTriShapeData_ctor_NiTriShapeData_6 {
+namespace ns_NiTriShapeData_ctor_ushort_NiColorA {
 // src: PC_PDB_2019 0x141bd61f0
 class NiPoint2; class NiPoint3; class NiColorA;
 class NiGeometryData {
@@ -637,10 +637,10 @@ public:
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, unsigned int auiTriangles, unsigned short* pusTriList)
     : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), pkColor, NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NONE, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData_6
+}   // namespace ns_NiTriShapeData_ctor_ushort_NiColorA
 
 // @f4 0x141bd6260
-namespace ns_NiTriShapeData_ctor_NiTriShapeData_7 {
+namespace ns_NiTriShapeData_ctor_ushort_DataFlags {
 // src: PC_PDB_2019 0x141bd6260
 class NiPoint2; class NiPoint3; class NiColorA;
 class NiGeometryData {
@@ -673,10 +673,10 @@ public:
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::DataFlags eNBTMethod, unsigned int auiTriangles, unsigned short* pusTriList)
     : NiTriBasedGeomData(usVertices, pkVertex, pkNormal, NiGeometryData::TPtrAllocation<NiColorA>(), NiGeometryData::TPtrAllocation<NiPoint2>(), 0, eNBTMethod, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
-}   // namespace ns_NiTriShapeData_ctor_NiTriShapeData_7
+}   // namespace ns_NiTriShapeData_ctor_ushort_DataFlags
 
 // @f4 0x141bd62e0
-namespace ns_NiTriShapeData_ctor_u_short_NiGeometryData_TPtrAllocation_NiPoint3_u_int_u_short {
+namespace ns_NiTriShapeData_ctor_ushort_NiGeometryData {
 // src: PC_PDB_2019 0x141bd62e0
 class NiPoint2; class NiPoint3; class NiColorA;
 class NiGeometryData {
@@ -709,10 +709,10 @@ public:
 NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned int auiTriangles, unsigned short* pusTriList)
     : NiTriBasedGeomData(usVertices, pkVertex, NiGeometryData::TPtrAllocation<NiPoint3>(), NiGeometryData::TPtrAllocation<NiColorA>(), NiGeometryData::TPtrAllocation<NiPoint2>(), 0, NiGeometryData::NONE, auiTriangles)
 { m_uiTriListLength = auiTriangles * 3; m_pusTriList = pusTriList; }
-}   // namespace ns_NiTriShapeData_ctor_u_short_NiGeometryData_TPtrAllocation_NiPoint3_u_int_u_short
+}   // namespace ns_NiTriShapeData_ctor_ushort_NiGeometryData
 
 // @f4 0x141bd6350
-namespace ns_NiTriShapeData_ctor_void {
+namespace ns_NiTriShapeData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -722,22 +722,22 @@ struct Object
 	unsigned __int64 u88;
 };
 extern void* NiTriShapeData_vftable[];
-void NiTriBasedGeomData_ctor_void(Object* apThis);
+void NiTriBasedGeomData_ctor(Object* apThis);
 
-Object* NiTriShapeData_ctor_void(Object* apThis)
+Object* NiTriShapeData_ctor(Object* apThis)
 {
-	NiTriBasedGeomData_ctor_void(apThis);
+	NiTriBasedGeomData_ctor(apThis);
 	apThis->pVtable = NiTriShapeData_vftable;
 	apThis->u80 = 0;
 	apThis->u88 = 0;
 	return apThis;
 }
-}   // namespace ns_NiTriShapeData_ctor_void
+}   // namespace ns_NiTriShapeData_ctor
 
 // @f4 0x141bd6390
 namespace ns_NiTriShapeData_dtor {
 extern "C" void* NiTriShapeData_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiTriBasedGeomData_dtor(void* self);
 
 extern "C" void NiTriShapeData_dtor(void* self)
@@ -746,7 +746,7 @@ extern "C" void NiTriShapeData_dtor(void* self)
     *reinterpret_cast<void**>(p) = &NiTriShapeData_vftable;
     void* ptr = *reinterpret_cast<void**>(p + 0x88);
     if (ptr != nullptr) {
-        NiFree_void(ptr);
+        NiFree_NiMemoryDefines(ptr);
     }
     NiTriBasedGeomData_dtor(self);
 }
@@ -863,7 +863,7 @@ extern unsigned char NiTriShapeData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*, int);
+void* NiFree_NiMemoryDefines(void*, int);
 void* NiTriBasedGeomData_dtor(void*);
 
 void* NiTriShapeData_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -871,7 +871,7 @@ void* NiTriShapeData_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->m0 = NiTriShapeData_vftable;
     if (apArg1->m88 != 0)
     {
-        NiFree_void(apArg1->m88, apArg2);
+        NiFree_NiMemoryDefines(apArg1->m88, apArg2);
     }
     NiTriBasedGeomData_dtor(apArg1);
     if ((apArg2 & 1) != 0)

@@ -37,12 +37,12 @@ struct Arg1
 };
 
 void NiSingleInterpController_CopyMembers();
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 
 void NiPSysModifierCtlr_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiSingleInterpController_CopyMembers();
-	BSFixedString_operator_assign_BSFixedString(&apArg1->k50, &apThis->k50);
+	BSFixedString_operator_assign(&apArg1->k50, &apThis->k50);
 }
 }   // namespace ns_NiPSysModifierCtlr_CopyMembers
 
@@ -77,7 +77,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiFixedString
 {
 	const char* data;
@@ -431,7 +431,7 @@ struct TableObject {
 };
 
 extern "C" void NiSingleInterpController_ProcessClone(TableObject* object, HashTable* table);
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // Finds the entry with the key inside the bucket the hash selects.  src: reasoned name
 static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t hash)
@@ -460,7 +460,7 @@ void NiPSysModifierCtlr_ResolveOwner(TableObject* object, HashTable* table)
 
     uint32_t hash;
     uint64_t value = 0;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)object, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)object, 0);
 
     HashEntry* entry = HashTable_Find(table, (uint64_t)object, hash);
     if (entry != 0)
@@ -469,7 +469,7 @@ void NiPSysModifierCtlr_ResolveOwner(TableObject* object, HashTable* table)
     TableObject* owner = (TableObject*)value;
     if (object->linked != 0 && owner->linked != 0) {
         uint64_t ownerKey = (uint64_t)object->owner;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, ownerKey, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, ownerKey, 0);
         HashEntry* ownerEntry = HashTable_Find(table, ownerKey, hash);
         if (ownerEntry != 0)
             value = ownerEntry->value;
@@ -562,22 +562,22 @@ struct Object
 
 extern void* NiPSysModifierCtlr_vftable[];
 void NiSingleInterpController_ctor();
-void BSFixedString_ctor_void(void*);
-void BSFixedString_operator_assign_BSFixedString(void*, unsigned __int64);
+void BSFixedString_ctor(void*);
+void BSFixedString_operator_assign(void*, unsigned __int64);
 
 Object* NiPSysModifierCtlr_ctor_BSFixedString(Object* apThis, unsigned __int64 auiArg1)
 {
 	NiSingleInterpController_ctor();
 	apThis->pVtable = NiPSysModifierCtlr_vftable;
-	BSFixedString_ctor_void(&apThis->k50);
+	BSFixedString_ctor(&apThis->k50);
 	apThis->u58 = 0;
-	BSFixedString_operator_assign_BSFixedString(&apThis->k50, auiArg1);
+	BSFixedString_operator_assign(&apThis->k50, auiArg1);
 	return apThis;
 }
 }   // namespace ns_NiPSysModifierCtlr_ctor_BSFixedString
 
 // @f4 0x141c64c10
-namespace ns_NiPSysModifierCtlr_ctor_void {
+namespace ns_NiPSysModifierCtlr_ctor {
 struct Member50
 {
 	char data[0x8];
@@ -592,17 +592,17 @@ struct Object
 };
 void NiSingleInterpController_ctor(Object* apThis);
 extern void* NiPSysModifierCtlr_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
-Object* NiPSysModifierCtlr_ctor_void(Object* apThis)
+Object* NiPSysModifierCtlr_ctor(Object* apThis)
 {
 	NiSingleInterpController_ctor(apThis);
 	apThis->pVtable = NiPSysModifierCtlr_vftable;
-	BSFixedString_ctor_void(&apThis->k50);
+	BSFixedString_ctor(&apThis->k50);
 	apThis->u58 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysModifierCtlr_ctor_void
+}   // namespace ns_NiPSysModifierCtlr_ctor
 
 // @f4 0x141c64c50
 namespace ns_NiPSysModifierCtlr_InterpTargetIsCorrectType {
@@ -825,11 +825,11 @@ struct Object
     unsigned char m50; // +0x50
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void NiPSysModifierCtlr_SetModifierName(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m50);
+    BSFixedString_operator_assign(&apArg1->m50);
 }
 }   // namespace ns_NiPSysModifierCtlr_SetModifierName
 

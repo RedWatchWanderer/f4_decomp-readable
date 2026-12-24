@@ -135,17 +135,17 @@ RefHandle* ExtraDataList_GetContainerReferenceHandle(const ExtraDataList* apExtr
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const RefHandle& ahHandle, RefPointer<TESObjectREFR>& arSmartPointer) throw();
 RefHandle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(RefHandle* ahHandle, TESObjectREFR* apRef) throw();
 RefHandle* ExtraDataList_GetOriginalReferenceHandle(const ExtraDataList* apExtraList, RefHandle* ahHandle) throw();
-TESContainer* TESForm_GetFormComponent_TESForm_2(TESForm* apForm, unsigned int aiType) throw();
+TESContainer* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int aiType) throw();
 BGSInventoryItem& BGSInventoryItem_GetScratchItem() throw();
-void BGSInventoryList_FindAndWriteStackDataForItem_BGSInventoryList(BGSInventoryList* apInventoryList, TESBoundObject* apObject, BGSInventoryItem::StackDataCompareFunctor& arCompare,
+void BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject(BGSInventoryList* apInventoryList, TESBoundObject* apObject, BGSInventoryItem::StackDataCompareFunctor& arCompare,
                    BGSInventoryItem::StackDataWriteFunctor& arWrite, bool (*apCompareCallback)(TESBoundObject*, TESBoundObject*), bool abAlwaysContinue) throw();
 bool BGSInventoryList_StandardObjectCompareCallbackFn(TESBoundObject* apLhs, TESBoundObject* apRhs) throw();
 
 // TESContainer::ForEachContainerObject<lambda>: the lambda by address
 void TESContainer_ForEachContainerObject_lambda_d70e6a83(TESContainer* apContainer, void* apFunc) throw();
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
 
 inline bool TestBoolFlag(unsigned int auiFlags, unsigned int auiBit)
@@ -194,7 +194,7 @@ __forceinline void ForEachInventoryItem(TESObjectREFR* apContainerRef, F& arFunc
 	}
 	else if (apContainerRef->data.pObjectReference)
 	{
-		TESContainer* pContainer = TESForm_GetFormComponent_TESForm_2((TESForm*)apContainerRef->data.pObjectReference, 0x544E4343);
+		TESContainer* pContainer = TESForm_GetFormComponent_2((TESForm*)apContainerRef->data.pObjectReference, 0x544E4343);
 		if (pContainer)
 		{
 			BGSInventoryItem& rScratch = BGSInventoryItem_GetScratchItem();
@@ -209,11 +209,11 @@ void TESObjectREFR_SetDelete(TESObjectREFR* apThis, bool abDeleted)
 {
 	if (abDeleted)
 	{
-		TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_17;
+		TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 		if (pDataHandler && !TestBoolFlag(apThis->iFormFlags, 10) && !pDataHandler->bClearingData && TESDataHandler_IsFormIDCreated(pDataHandler, apThis->iFormID) &&
-		    !TestBoolFlag(apThis->iFormFlags, 14) && !TestBoolFlag(pSaveLoadGame_2->iGlobalFlags, 1))
+		    !TestBoolFlag(apThis->iFormFlags, 14) && !TestBoolFlag(pSaveLoadGame->iGlobalFlags, 1))
 		{
-			BGSSaveLoadGame_RemoveChanges(pSaveLoadGame_2, apThis);
+			BGSSaveLoadGame_RemoveChanges(pSaveLoadGame, apThis);
 
 			RefHandle hContainer;
 			const RefHandle& rhContainer = *ExtraDataList_GetContainerReferenceHandle(apThis->spExtraList.pPtr, &hContainer);
@@ -244,7 +244,7 @@ void TESObjectREFR_SetDelete(TESObjectREFR* apThis, bool abDeleted)
 				{
 					BGSInventoryItem::CheckStackIDFunctor comparefunc(foundstack);
 					ClearOriginalReferenceFunctor writefunc;
-					BGSInventoryList_FindAndWriteStackDataForItem_BGSInventoryList(spcontref->pInventoryList, apThis->data.pObjectReference, comparefunc, writefunc, &BGSInventoryList_StandardObjectCompareCallbackFn, false);
+					BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject(spcontref->pInventoryList, apThis->data.pObjectReference, comparefunc, writefunc, &BGSInventoryList_StandardObjectCompareCallbackFn, false);
 				}
 			}
 		}

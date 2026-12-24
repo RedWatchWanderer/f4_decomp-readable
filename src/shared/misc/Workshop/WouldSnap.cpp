@@ -266,8 +266,8 @@ extern const BSFixedString BSConnectPoint_Parents_TagS;   // the connect point p
 // The function-local static "WorkshopConnectPoints" string (used by the ForEach functor), its guard and its atexit
 // destructor at the game's addresses (no map names).
 extern BSFixedString anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr;
-extern unsigned int anonymous_namespace_ForEachConnectPoint_local_static_guard_3;
-void __cdecl atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_3();
+extern unsigned int anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_9dace970;
+void __cdecl atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace970();
 
 namespace
 {
@@ -340,11 +340,11 @@ bool WouldSnap(const TESObjectREFR& arTarget, const TESObjectREFR& arItem, const
             const BSConnectPoint::Parents* pParents = static_cast<const BSConnectPoint::Parents*>(p3D->GetExtraData(BSConnectPoint_Parents_TagS));
             if (pParents)
             {
-                if (!(anonymous_namespace_ForEachConnectPoint_local_static_guard_3 & 1))
+                if (!(anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_9dace970 & 1))
                 {
-                    anonymous_namespace_ForEachConnectPoint_local_static_guard_3 |= 1;
+                    anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_9dace970 |= 1;
                     new (&anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr) BSFixedString("WorkshopConnectPoints");
-                    atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_3);
+                    atexit(atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace970);
                 }
                 pParents->kParents.ForEach(lambda_09da1860b34a8a5904b7d8cb5fcaec16(pPoint, kCheck));
             }

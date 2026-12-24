@@ -12,22 +12,22 @@
 namespace ns_Actor_ConstructorInitialize {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext {
     uint32_t oldCtx;
-    AutoMemContext(uint32_t ctx) : oldCtx(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    AutoMemContext(uint32_t ctx) : oldCtx(etMemContextS) {
+        etMemContextS = ctx;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = oldCtx;
+        etMemContextS = oldCtx;
     }
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern float fUpdateDelaySecondsMin_uValue_str;
 extern float fUpdateDelaySecondsMax_uValue_str;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 namespace BSRandom {
     float Float(float afMin, float afMax);
@@ -96,16 +96,16 @@ struct GlobalFlagObj1 {
     uint8_t pad[0x1010];
     bool bFlag1010;
 };
-extern GlobalFlagObj1* BSTSingletonSDMBase_pinstanceS_17;
+extern GlobalFlagObj1* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct GlobalFlagObj2 {
     uint8_t pad[0x360];
     uint32_t uiFlags360;
     bool IsFlagBit1Set() const { return (uiFlags360 & 2) != 0; }
 };
-extern GlobalFlagObj2* pSaveLoadGame_2;
+extern GlobalFlagObj2* pSaveLoadGame;
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 struct AITimeStamp {
     float fTimeStamp;
@@ -303,8 +303,8 @@ void Actor::ConstructorInitialize(bool abAddToProcessLists) {
     nVisFlags = 0;
     pEditorLocation = 0;
     pEditorLocForm = 0;
-    EditorLocCoord = NiPoint3_ZERO_2;
-    EditorLocRot = NiPoint3_ZERO_2;
+    EditorLocCoord = NiPoint3_ZERO;
+    EditorLocRot = NiPoint3_ZERO;
     fCheckMyDeadBodyTimer = 0.0f;
     CreateActorMover();
     fArmorRating = -1.0f;
@@ -323,10 +323,10 @@ void Actor::ConstructorInitialize(bool abAddToProcessLists) {
     AIProcess* pProc = static_cast<AIProcess*>(MemoryManager::Instance().Allocate(sizeof(AIProcess), 0, false));
     pCurrentProcess = pProc ? new (pProc) AIProcess() : 0;
     if (abAddToProcessLists) {
-        if (!BSTSingletonSDMBase_pinstanceS_17->bFlag1010 && !pSaveLoadGame_2->IsFlagBit1Set()) {
-            BSTSingletonSDMBase_pinstanceS_15->AddActorToTempChangeList(this);
+        if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bFlag1010 && !pSaveLoadGame->IsFlagBit1Set()) {
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(this);
         } else {
-            BSTSingletonSDMBase_pinstanceS_15->AddReference(CreateRefHandle(), PROCESS_TYPE_LOW);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(CreateRefHandle(), PROCESS_TYPE_LOW);
         }
     }
     for (int i = 0; i < 4; ++i) {
@@ -350,7 +350,7 @@ void Actor::ConstructorInitialize(bool abAddToProcessLists) {
 
 // @f4 0x140dc74e0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-namespace ns_lambda_31ff2ca6_operator_call {
+namespace ns_Actor_lambda_31ff2ca6_operator_call {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 class HandleManager;
@@ -843,7 +843,7 @@ public:
     AIProcess* pCurrentProcess;         // 300
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;    // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;    // NiPoint3::ZERO
 
 // src: the closure of the lambda in Actor.cpp that drops each equipped weapon (captures the actor and a dropped flag)
 struct lambda_31ff2ca609117dfbcd029adba8696161
@@ -865,7 +865,7 @@ BSContainer::ForEachResult lambda_31ff2ca609117dfbcd029adba8696161::operator()(c
             const BGSEquipIndex equipIndex = arEquippedItem.equipIndex;
             NiNode* pBone = pThis->pCurrentProcess->GetWeaponBone(*pThis, pThis->GetBiped(false), equipIndex);
             NiPoint3 point(pBone ? pBone->kWorldTranslate : pThis->kLocation);
-            NiPoint3 rotate(NiPoint3_ZERO_2);
+            NiPoint3 rotate(NiPoint3_ZERO);
             NiPointer<NiAVObject> spAddOn3D;
             if (pBone) {
                 pBone->kWorldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
@@ -882,5 +882,5 @@ BSContainer::ForEachResult lambda_31ff2ca609117dfbcd029adba8696161::operator()(c
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_31ff2ca6_operator_call
+}   // namespace ns_Actor_lambda_31ff2ca6_operator_call
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

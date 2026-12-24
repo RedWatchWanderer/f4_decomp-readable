@@ -8,22 +8,22 @@
 #include <intrin.h>
 
 // @f4 0x140e91230
-namespace ns_lambda_3763db3e_ctor_BSPlayerDistanceCheckController {
+namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* lambda_3763db3e_ctor_BSPlayerDistanceCheckController(TwoPointers* ptr, void* first, void* second)
+TwoPointers* BSPlayerDistanceCheckController_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BSPlayerDistanceCheckController
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_ctor
 
 // @f4 0x140e91250
-namespace ns_lambda_3763db3e_operator_call_BSPlayerDistanceCheckController {
+namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -33,10 +33,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BSPlayerDistanceCheckController(void **item);
+    bool BSPlayerDistanceCheckController_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BSPlayerDistanceCheckController(void **item)
+bool HolderStub::BSPlayerDistanceCheckController_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -46,34 +46,34 @@ bool HolderStub::lambda_3763db3e_operator_call_BSPlayerDistanceCheckController(v
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BSPlayerDistanceCheckController
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_3763db3e_operator_call
 
 // @f4 0x140e91290
-namespace ns_lambda_3917b636_ctor_BSPlayerDistanceCheckController {
+namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_ctor {
 struct Pair { int value; };
 
-Pair* lambda_3917b636_ctor_BSPlayerDistanceCheckController(Pair* self, Pair* other)
+Pair* BSPlayerDistanceCheckController_lambda_3917b636_ctor(Pair* self, Pair* other)
 {
     self->value = other->value;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BSPlayerDistanceCheckController
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_ctor
 
 // @f4 0x140e912a0
-namespace ns_lambda_3917b636_operator_call_BSPlayerDistanceCheckController {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BSPlayerDistanceCheckController(unsigned int* apValue, void** appObject)
+bool BSPlayerDistanceCheckController_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BSPlayerDistanceCheckController
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_3917b636_operator_call
 
 // @f4 0x140e912f0
-namespace ns_lambda_4b841932_operator_call_BSPlayerDistanceCheckController {
+namespace ns_BSPlayerDistanceCheckController_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -81,23 +81,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BSPlayerDistanceCheckController(void* context, ManagedObject* const& object)
+bool BSPlayerDistanceCheckController_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BSPlayerDistanceCheckController
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_4b841932_operator_call
 
 // @f4 0x140e91340
 namespace ns_BSPlayerDistanceCheckController_CreateClone {
@@ -302,57 +302,57 @@ bool BSPlayerDistanceCheckController_TargetIsRequiredType(Object* object)
 }   // namespace ns_BSPlayerDistanceCheckController_TargetIsRequiredType
 
 // @f4 0x140e916e0
-namespace ns_lambda_9c82fc24_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSPlayerDistanceCheckController_lambda_9c82fc24_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9c82fc24_operator_call(unsigned int* apValue, void** appObject)
+bool BSPlayerDistanceCheckController_lambda_9c82fc24_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9c82fc24_operator_call
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_9c82fc24_operator_call
 
 // @f4 0x140e91760
-namespace ns_lambda_300c817e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSPlayerDistanceCheckController_lambda_300c817e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_300c817e_operator_call(unsigned int* apValue, void** appObject)
+bool BSPlayerDistanceCheckController_lambda_300c817e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_300c817e_operator_call
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_300c817e_operator_call
 
 // @f4 0x140e917f0
-namespace ns_lambda_9e6a1fb1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_9e6a1fb1_operator_call(void*, void* entry)
+bool BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_9e6a1fb1_operator_call
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_operator_call
 
 // @f4 0x140e91810
-namespace ns_lambda_9e6a1fb1_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_9e6a1fb1_helper_func_cdecl(void* apArg)
+bool BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_9e6a1fb1_helper_func_cdecl
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_9e6a1fb1_helper_func_cdecl
 
 // @f4 0x140e91860
-namespace ns_lambda_9ed24e1d_operator_call {
+namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -360,26 +360,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ed24e1d_operator_call(void* context, ManagedObject* const& object)
+bool BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9ed24e1d_operator_call
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_operator_call
 
 // @f4 0x140e918b0
-namespace ns_lambda_9ed24e1d_helper_func_cdecl {
+namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -387,23 +387,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9ed24e1d_helper_func_cdecl(ManagedObject* const& object)
+bool BSPlayerDistanceCheckController_lambda_9ed24e1d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9ed24e1d_helper_func_cdecl
+}   // namespace ns_BSPlayerDistanceCheckController_lambda_9ed24e1d_helper_func_cdecl
 
 // @f4 0x140e91910
 namespace ns_BSPlayerDistanceCheckController_scalar_deleting_dtor {
@@ -509,40 +509,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSPlayerDistanceCheckController
 
 // @f4 0x142aa94d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController
 
 // @f4 0x142aa94e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController
 
 // @f4 0x142aa94f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController
 
 // @f4 0x142aa9500
 namespace ns_init_BSPlayerDistanceCheckController_ms_RTTI {
@@ -585,11 +585,11 @@ void init_DEG_1_BSPlayerDistanceCheckController()
 // @f4 0x142aa9560
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController {
 extern unsigned char EmptyIdentifierSC_BSPlayerDistanceCheckController[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSPlayerDistanceCheckController, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSPlayerDistanceCheckController, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSPlayerDistanceCheckController
 
@@ -704,28 +704,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSP
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSPlayerDistanceCheckController
 
 // @f4 0x142be0030
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSPlayerDistanceCheckController
 
 // @f4 0x142be0040
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSPlayerDistanceCheckController
 
 // @f4 0x142be0050
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSPlayerDistanceCheckController_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSPlayerDistanceCheckController

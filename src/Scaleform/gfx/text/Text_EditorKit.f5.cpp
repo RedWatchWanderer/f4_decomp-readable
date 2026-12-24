@@ -296,7 +296,7 @@ void RangeDataArray<void*, ArrayLH<RangeData<void*>, 2, ArrayDefaultPolicy> >::C
 }   // namespace ns_Scaleform_RangeDataArray_ClearRange_Text_EditorKit
 
 // @f4 0x1423f0e00
-namespace ns_Scaleform_RangeDataArray_SetRange_Scaleform_RangeData_void {
+namespace ns_Scaleform_RangeDataArray_SetRange_ArrayLH {
 // src: PC_PDB_2019 0x1423f0e00 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -751,4 +751,4 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_RangeDataArray_SetRange_Scaleform_RangeData_void
+}   // namespace ns_Scaleform_RangeDataArray_SetRange_ArrayLH

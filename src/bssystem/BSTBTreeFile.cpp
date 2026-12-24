@@ -251,7 +251,7 @@ void BSBTreeFile_PageInfoTable_dtor()
 }   // namespace ns_BSBTreeFile_PageInfoTable_dtor
 
 // @f4 0x141b59640
-namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64 {
+namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile {
 namespace BSBTreeFile {
 struct PageInfo {
   enum { kActive = 0x20000000u, kOnLRU = 0x40000000u, kDirty = 0x80000000u };
@@ -365,10 +365,10 @@ bool PageInfoTable::AcquireInfo(PageInfo *&arpPage, unsigned __int64 auiPageInde
   return bSuccess;
 }
 }
-}   // namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64
+}   // namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile
 
 // @f4 0x141b59810
-namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64 {
+namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile_2 {
 namespace BSBTreeFile {
 struct PageInfo;
 }
@@ -442,7 +442,7 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
     return bResult;
 }
 }
-}   // namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64
+}   // namespace ns_BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile_2
 
 // @f4 0x141b59900
 namespace ns_BSBTreeFile_PageInfoTable_ReleaseInfo {
@@ -859,7 +859,7 @@ void* BSBTreeFile_MemoryPager_AcquireRoot(void* a, void* b, void* c, int* done)
 namespace ns_BSBTreeFile_MemoryPager_AllocatePage {
 struct MemoryManager;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -877,12 +877,12 @@ struct AllocationContextScope {
     int32_t iPrevious;
 
     void Enter(int32_t aiContext) {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
 
     void Leave() {
-        etMemContextS_2 = iPrevious;
+        etMemContextS = iPrevious;
     }
 };
 
@@ -908,7 +908,7 @@ struct MemoryManager;
 struct HeapAllocator;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void MemoryManager_Deallocate(MemoryManager*, void*, bool);
@@ -918,11 +918,11 @@ struct AllocationContextScope {
 
     void Enter(int32_t active)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = active;
+        previous = etMemContextS;
+        etMemContextS = active;
     }
 
-    void Leave() const { etMemContextS_2 = previous; }
+    void Leave() const { etMemContextS = previous; }
 };
 
 inline void FreeAligned(void* allocation)

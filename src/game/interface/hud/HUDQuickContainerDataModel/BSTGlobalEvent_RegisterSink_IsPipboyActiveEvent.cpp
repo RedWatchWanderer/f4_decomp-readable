@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<IsPipboyActiveEvent >* BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<IsPipboyActiveEvent >* BSTSingletonSDMBase_pinstanceS_226;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_124[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<IsPipboyActiveEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<IsPipboyActiveEvent >(BSTEventSink<IsPipboyActiveEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_226) {
-        BSTSingletonSDMBase_pinstanceS_226 = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_124, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_226->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->RegisterSink(sink);
 }

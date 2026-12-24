@@ -2,7 +2,7 @@
 #include "hkPlanarPrelude.h"
 
 extern "C" char hkContainerHeapAllocator_s_alloc[64];
-struct HkHeapAlloc_14382a4d0 { hkMemoryAllocator& get(const void*) { return *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc; } };
+struct HkHeapAlloc { hkMemoryAllocator& get(const void*) { return *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc; } };
 
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -139,7 +139,7 @@ namespace hkcdPlanarGeometryPrimitives
 
 		protected:
 
-			hkArray<int, HkHeapAlloc_14382a4d0> m_storage;
+			hkArray<int, HkHeapAlloc> m_storage;
 
 			hkUint32 m_primaryBitmap;
 

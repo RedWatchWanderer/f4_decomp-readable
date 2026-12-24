@@ -175,7 +175,7 @@ extern void AIProcess_BuildMultiTargetObjectList(AIProcess *self, Actor *apActor
 extern PackageLocation *TESPackage_GetPackageSearchLocation(TESPackage *self);
 extern unsigned int TESPackage_GetSearchLocationRadius(TESPackage *self, Actor *apActor);
 extern TESObjectCELL *TESPackage_GetSearchLocationCell(TESPackage *self, Actor *apActor);
-extern void TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(TESDataHandler *self, TESObjectCELL *apPoint1Cell, NiPoint3 const &aPoint1,
+extern void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(TESDataHandler *self, TESObjectCELL *apPoint1Cell, NiPoint3 const &aPoint1,
                           float afRadius1, NiPoint3 const &aPoint2, float afRadius2,
                           bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
 extern bool TESPackage_GetAcquireRadius(TESPackage *self, Actor *apActor, float &afResult);
@@ -192,8 +192,8 @@ bool EvaluateReferenceforAcquire(TESObjectREFR *apRef, __int64 aiData);
 }
 
 extern Actor *pPlayer_2;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fAIAcquireObjectDistance_uValue_str;
 
 static inline Actor *AsActor(TESObjectREFR *ref) {
@@ -328,14 +328,14 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
                 facquireDist = FLT_MAX;
               else
                 facquireDist = fAIAcquireObjectDistance_uValue_str;
-              TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(BSTSingletonSDMBase_pinstanceS_17, pcell, pointB, facquireDist, pointB, facquireDist,
+              TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell, pointB, facquireDist, pointB, facquireDist,
                             AIProcessPriv::EvaluateReferenceforAcquire,
                             reinterpret_cast<__int64>(&results));
             } else {
               if (!self->CurrentPackage.pPackage ||
                   !TESPackage_GetAcquireRadius(self->CurrentPackage.pPackage, apActor, facquireDist))
                 facquireDist = fAIAcquireObjectDistance_uValue_str;
-              TESDataHandler_EnumReferencesCloseToPoint_TESDataHandler(BSTSingletonSDMBase_pinstanceS_17, pcell, pointB, facquireDist, pointA, facquireDist,
+              TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell, pointB, facquireDist, pointA, facquireDist,
                             AIProcessPriv::EvaluateReferenceforAcquire,
                             reinterpret_cast<__int64>(&results));
             }
@@ -359,7 +359,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
               if (!powner || powner->cFormType != 0x2d)
                 continue;
               NiPointer<Actor> spowner =
-                  GetOwnerActor(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(static_cast<TESNPC *>(powner), false));
+                  GetOwnerActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESNPC *>(powner), false));
               spacquireReference = spowner;
             }
           }

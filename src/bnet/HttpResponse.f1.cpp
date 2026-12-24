@@ -64,8 +64,8 @@ public:
         vec.clear();
     }
 
-    void bnet_impl_detail_FixedString_reserve(uint64_t len);
-    void bnet_impl_detail_FixedString_reserve_7(uint64_t len);
+    void bnet_impl_detail_FixedString_reserve_char_32(uint64_t len);
+    void bnet_impl_detail_FixedString_reserve_char_64(uint64_t len);
     FixedString& bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign(const FixedString& value);
     FixedString& bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2(const FixedString& value);
 
@@ -109,7 +109,7 @@ struct FixedString_142682310 {
         return *this;
     }
 
-    void bnet_impl_detail_FixedString_reserve_6(uint64_t len);
+    void bnet_impl_detail_FixedString_reserve_4_0(uint64_t len);
     void Append(const char* ptr, uint64_t len);
 };
 
@@ -139,31 +139,31 @@ GeoLocation HttpResponse::GetGeoLocation() const
     GeoLocation out;
 
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-Country")) != 0) {
-        out.country.bnet_impl_detail_FixedString_reserve_6(header->GetLength());
+        out.country.bnet_impl_detail_FixedString_reserve_4_0(header->GetLength());
         out.country = FixedString_142682310(*header);
     }
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-Country-Currency")) != 0) {
-        out.currency.bnet_impl_detail_FixedString_reserve(header->GetLength());
+        out.currency.bnet_impl_detail_FixedString_reserve_char_32(header->GetLength());
         out.currency.bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign(FixedStr32(*header));
     }
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-Country-Numeric")) != 0) {
-        out.numeric.bnet_impl_detail_FixedString_reserve_6(header->GetLength());
+        out.numeric.bnet_impl_detail_FixedString_reserve_4_0(header->GetLength());
         out.numeric = FixedString_142682310(*header);
     }
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-Country-Alpha-2")) != 0) {
-        out.alpha2.bnet_impl_detail_FixedString_reserve_6(header->GetLength());
+        out.alpha2.bnet_impl_detail_FixedString_reserve_4_0(header->GetLength());
         out.alpha2 = FixedString_142682310(*header);
     }
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-Country-Alpha-3")) != 0) {
-        out.alpha3.bnet_impl_detail_FixedString_reserve_6(header->GetLength());
+        out.alpha3.bnet_impl_detail_FixedString_reserve_4_0(header->GetLength());
         out.alpha3 = FixedString_142682310(*header);
     }
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-City")) != 0) {
-        out.city.bnet_impl_detail_FixedString_reserve_7(header->GetLength());
+        out.city.bnet_impl_detail_FixedString_reserve_char_64(header->GetLength());
         out.city.bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2(FixedStr64(*header));
     }
     if ((header = bnet_HttpResponse_GetHeaderValue("X-Geo-State")) != 0) {
-        out.state.bnet_impl_detail_FixedString_reserve_6(header->GetLength());
+        out.state.bnet_impl_detail_FixedString_reserve_4_0(header->GetLength());
         out.state = FixedString_142682310(*header);
     }
 

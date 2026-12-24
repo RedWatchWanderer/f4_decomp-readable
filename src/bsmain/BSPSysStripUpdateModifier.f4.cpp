@@ -4,7 +4,7 @@
 #include "NiRefObject.h"
 
 // @f4 0x141cfd830
-namespace ns_BSPSysStripUpdateModifier_ctor_char_float {
+namespace ns_BSPSysStripUpdateModifier_ctor_char {
 class BSFixedString
 {
 public:
@@ -22,16 +22,16 @@ struct BSPSysStripUpdateModifier
     uint8_t unk08[0x28];
     float updateRate;
 
-    BSPSysStripUpdateModifier* BSPSysStripUpdateModifier_ctor_char_float(const char* name, float rate);
+    BSPSysStripUpdateModifier* BSPSysStripUpdateModifier_ctor_char(const char* name, float rate);
 };
 
-void NiPSysModifier_ctor_BSFixedString_u_int(BSPSysStripUpdateModifier* modifier, const BSFixedString& name, uint32_t order);
+void NiPSysModifier_ctor_BSFixedString(BSPSysStripUpdateModifier* modifier, const BSFixedString& name, uint32_t order);
 
-BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_ctor_char_float(const char* name, float rate)
+BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_ctor_char(const char* name, float rate)
 {
-    NiPSysModifier_ctor_BSFixedString_u_int(this, BSFixedString(name), 0x1f40);
+    NiPSysModifier_ctor_BSFixedString(this, BSFixedString(name), 0x1f40);
     updateRate = rate;
     vtable = BSPSysStripUpdateModifier_vftable;
     return this;
 }
-}   // namespace ns_BSPSysStripUpdateModifier_ctor_char_float
+}   // namespace ns_BSPSysStripUpdateModifier_ctor_char

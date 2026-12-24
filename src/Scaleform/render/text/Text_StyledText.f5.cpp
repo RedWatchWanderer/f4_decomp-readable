@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x14227df50
-namespace ns_Scaleform_Render_Text_StyledText_InsertString_Text_StyledText_2 {
+namespace ns_Scaleform_Render_Text_StyledText_InsertString_TextFormat {
 // src: PC_PDB_2019 0x14227df50 (function name)
 // src: PDB 1.10.155 (class, member, method, enum, parameter and local names, layouts)
 namespace Scaleform
@@ -613,4 +613,4 @@ namespace Text
 }
 }
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_InsertString_Text_StyledText_2
+}   // namespace ns_Scaleform_Render_Text_StyledText_InsertString_TextFormat

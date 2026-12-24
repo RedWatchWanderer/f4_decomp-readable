@@ -104,7 +104,7 @@ private:
 	unsigned int iGlobalFlags;   // 0x360
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 // src: PC_PDB_2019 0x1403ef360 (bases, members, the virtual slots this function reaches; the size, 0x110)
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
@@ -232,7 +232,7 @@ bool TESObjectREFR::CheckSaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 			{
 				// Q14: the flag goes into a bool that two separate checks test, one per case; an if/else on it, a
 				// ternary or one combined condition gives other bytes (a test instead of the and, another prologue).
-				const bool bSavingIn = pSaveLoadGame_2->GetSaveGameInProgress();
+				const bool bSavingIn = pSaveLoadGame->GetSaveGameInProgress();
 				if (!bSavingIn && !ShouldSaveAnimationOnUnloading())
 					header.iChangeFlags.RemoveFlags(CHANGE_REFR_CREATE_EXTRADATA);
 				if (bSavingIn && !ShouldSaveAnimationOnSaving())

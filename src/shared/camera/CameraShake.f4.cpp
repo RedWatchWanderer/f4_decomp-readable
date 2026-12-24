@@ -123,15 +123,15 @@ namespace BSModelDB
 }
 
 extern const char* sCameraShakeFilename_G_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_106;
+extern void* BSTSingletonSDMBase_pinstanceS_ShakeData;
 
 namespace
 {
-    // Q14: a base at +0x0 that publishes the instance, so the store to BSTSingletonSDMBase_pinstanceS_106 precedes the member
+    // Q14: a base at +0x0 that publishes the instance, so the store to BSTSingletonSDMBase_pinstanceS_ShakeData precedes the member
     // initialisers as in the game; the original is likely a BSTSingleton base (pinstance), not yet in the headers.
     struct ShakeDataSingleton
     {
-        ShakeDataSingleton() { BSTSingletonSDMBase_pinstanceS_106 = this; }
+        ShakeDataSingleton() { BSTSingletonSDMBase_pinstanceS_ShakeData = this; }
         char pad00[8];   // 0x0
     };
 
@@ -257,7 +257,7 @@ typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelEntryDB;
 typedef ModelEntryDB::ModelEntry ModelEntry;
 typedef BSResource::RHandleType<ModelEntry, ModelEntryDB> ModelHandle;
 
-extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 template <>
 inline BSResource::RHandleType<ModelEntry, ModelEntryDB>::~RHandleType()
@@ -265,7 +265,7 @@ inline BSResource::RHandleType<ModelEntry, ModelEntryDB>::~RHandleType()
     ModelEntry* p = pEntry;
     if (p)
     {
-        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(reinterpret_cast<BSResource::EntryBase*>(p)))
             pDB->QueueRelease(p);
     }
@@ -276,7 +276,7 @@ namespace
     class ShakeData;
 }
 
-extern ShakeData* BSTSingletonSDMBase_pinstanceS_106;
+extern ShakeData* BSTSingletonSDMBase_pinstanceS_ShakeData;
 
 template <class T>
 class BSTSingletonSDM
@@ -284,7 +284,7 @@ class BSTSingletonSDM
 public:
     ~BSTSingletonSDM()
     {
-        BSTSingletonSDMBase_pinstanceS_106 = 0;
+        BSTSingletonSDMBase_pinstanceS_ShakeData = 0;
     }
 
     unsigned char unk00;

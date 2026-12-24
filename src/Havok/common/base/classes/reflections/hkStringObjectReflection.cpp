@@ -204,13 +204,13 @@ extern void* hkStringObjectTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkStringObjectTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkStringObjectTypeInfo_m_vtable;
 extern unsigned __int64 hkStringObjectTypeInfo_m_size;
-void* getVtablehkStringObject_hkStringObjectReflection();
+void* getVtablehkStringObject();
 void finishLoadedObjecthkStringObject(void* apObject);
 void cleanupLoadedObjecthkStringObject(void* apObject);
 
 void init_hkStringObjectTypeInfo()
 {
-	void* pType = getVtablehkStringObject_hkStringObjectReflection();
+	void* pType = getVtablehkStringObject();
 	hkStringObjectTypeInfo = "hkStringObject";
 	hkStringObjectTypeInfo_m_scopedName = "!hkStringObject";
 	hkStringObjectTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkStringObject;

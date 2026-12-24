@@ -38,12 +38,12 @@ public:
 };
 
 // vftable of the _Func_impl holding GatherAndCachePowered's lambda
-extern const void* const std_Func_impl_vftable_5[];
+extern const void* const std_Func_impl_vftable_lambda_e0e04721[];
 
 class __declspec(novtable) Lambdae0e04721FuncImpl : public AdjacencyFunctionImplBase
 {
 public:
-    Lambdae0e04721FuncImpl() { *(const void**)this = std_Func_impl_vftable_5; }
+    Lambdae0e04721FuncImpl() { *(const void**)this = std_Func_impl_vftable_lambda_e0e04721; }
 };
 
 // std::function<BSContainer::ForEachResult(PowerUtils::GridAdjacencyMapNode&)> holding the lambda
@@ -77,7 +77,7 @@ struct AdjacencyVisitor
 // the scatter table of the adjacency map
 struct AdjacencyTable
 {
-    void BSTScatterTableBase_ForEachImpl_lambda_582241a6(const AdjacencyVisitor& arVisitor);
+    void BSTScatterTableBase_ForEachImpl_BSTSet(const AdjacencyVisitor& arVisitor);
 };
 
 struct AdjacencyMap
@@ -92,7 +92,7 @@ struct AdjacencyMap
     void ForEach(const AdjacencyFunction& arFunction)
     {
         AdjacencyVisitor kVisitor = { &arFunction };
-        kTable.BSTScatterTableBase_ForEachImpl_lambda_582241a6(kVisitor);
+        kTable.BSTScatterTableBase_ForEachImpl_BSTSet(kVisitor);
     }
 };
 
@@ -114,7 +114,7 @@ struct PoweredVisitor
 
 struct ScrapSetNode
 {
-    void BSTBTreePolicy_IterateNode_Workshop_8(const PoweredVisitor& arVisitor);
+    void BSTBTreePolicy_IterateNode_lambda_e509066e(const PoweredVisitor& arVisitor);
 };
 
 template <class T>
@@ -125,7 +125,7 @@ public:
     {
         PoweredVisitor kVisitor = { &arCollector };
         if (pRoot)
-            pRoot->BSTBTreePolicy_IterateNode_Workshop_8(kVisitor);
+            pRoot->BSTBTreePolicy_IterateNode_lambda_e509066e(kVisitor);
     }
 
     uint64_t unk00;
@@ -221,12 +221,12 @@ public:
 };
 
 // vftable of the _Func_impl holding the node reset lambda
-extern const void* const std_Func_impl_vftable_5[];
+extern const void* const std_Func_impl_vftable_lambda_e0e04721[];
 
 class __declspec(novtable) Lambdae0e04721FuncImpl : public AdjacencyFunctionImplBase
 {
 public:
-    Lambdae0e04721FuncImpl() { *(const void**)this = std_Func_impl_vftable_5; }
+    Lambdae0e04721FuncImpl() { *(const void**)this = std_Func_impl_vftable_lambda_e0e04721; }
 };
 
 // std::function<BSContainer::ForEachResult(PowerUtils::GridAdjacencyMapNode&)> holding the lambda
@@ -393,7 +393,7 @@ struct PoweredVisitor
 
 struct ScrapSetNode
 {
-    void BSTBTreePolicy_IterateNode_Workshop_8(const PoweredVisitor& arVisitor);
+    void BSTBTreePolicy_IterateNode_lambda_e509066e(const PoweredVisitor& arVisitor);
 };
 
 template <class K, class V, class E, class A, int BLOCK, int FLAGS>
@@ -449,7 +449,7 @@ public:
     {
         PoweredVisitor kVisitor = { &arCollector };
         if (kTree.pRoot)
-            ((ScrapSetNode*)kTree.pRoot)->BSTBTreePolicy_IterateNode_Workshop_8(kVisitor);
+            ((ScrapSetNode*)kTree.pRoot)->BSTBTreePolicy_IterateNode_lambda_e509066e(kVisitor);
     }
 
     BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0> kTree;
@@ -557,14 +557,14 @@ public:
 };
 
 // vftable of the _Func_impl holding InitLoadGameData's lambda
-extern const void* const std_Func_impl_vftable_6[];
+extern const void* const std_Func_impl_vftable_lambda_8ecb0e8b[];
 
 class __declspec(novtable) Lambda8ecb0e8bFuncImpl : public AdjacencyFunctionImplBase
 {
 public:
     Lambda8ecb0e8bFuncImpl(PowerUtils::PowerGrid* apGrid)
     {
-        *(const void**)this = std_Func_impl_vftable_6;
+        *(const void**)this = std_Func_impl_vftable_lambda_8ecb0e8b;
         pGrid = apGrid;
     }
 

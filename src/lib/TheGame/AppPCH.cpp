@@ -5,22 +5,22 @@
 #include "BSTArray.h"
 
 // @f4 0x140d0c500
-namespace ns_lambda_3763db3e_ctor_AppPCH {
+namespace ns_AppPCH_lambda_3763db3e_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* lambda_3763db3e_ctor_AppPCH(TwoPointers* ptr, void* first, void* second)
+TwoPointers* AppPCH_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_lambda_3763db3e_ctor_AppPCH
+}   // namespace ns_AppPCH_lambda_3763db3e_ctor
 
 // @f4 0x140d0c520
-namespace ns_lambda_3763db3e_operator_call_AppPCH {
+namespace ns_AppPCH_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -30,10 +30,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_AppPCH(void **item);
+    bool AppPCH_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_AppPCH(void **item)
+bool HolderStub::AppPCH_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -43,84 +43,84 @@ bool HolderStub::lambda_3763db3e_operator_call_AppPCH(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_AppPCH
+}   // namespace ns_AppPCH_lambda_3763db3e_operator_call
 
 // @f4 0x140d0c560
-namespace ns_lambda_74cec5b6_ctor {
+namespace ns_AppPCH_lambda_74cec5b6_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_74cec5b6_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* AppPCH_lambda_74cec5b6_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_74cec5b6_ctor
+}   // namespace ns_AppPCH_lambda_74cec5b6_ctor
 
 // @f4 0x140d0c570
-namespace ns_lambda_74cec5b6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AppPCH_lambda_74cec5b6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_74cec5b6_operator_call(unsigned int* apValue, void** appObject)
+bool AppPCH_lambda_74cec5b6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_74cec5b6_operator_call
+}   // namespace ns_AppPCH_lambda_74cec5b6_operator_call
 
 // @f4 0x140d0c5f0
-namespace ns_lambda_3917b636_operator_call_AppPCH {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AppPCH_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_AppPCH(unsigned int* apValue, void** appObject)
+bool AppPCH_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AppPCH
+}   // namespace ns_AppPCH_lambda_3917b636_operator_call
 
 // @f4 0x140d0c670
-namespace ns_lambda_ac7c2f03_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AppPCH_lambda_ac7c2f03_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ac7c2f03_operator_call(unsigned int* apValue, void** appObject)
+bool AppPCH_lambda_ac7c2f03_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ac7c2f03_operator_call
+}   // namespace ns_AppPCH_lambda_ac7c2f03_operator_call
 
 // @f4 0x140d0c700
-namespace ns_lambda_1b9035d8_operator_call_AppPCH {
+namespace ns_AppPCH_lambda_1b9035d8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1b9035d8_operator_call_AppPCH(void*, void** handle)
+bool AppPCH_lambda_1b9035d8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1b9035d8_operator_call_AppPCH
+}   // namespace ns_AppPCH_lambda_1b9035d8_operator_call
 
 // @f4 0x140d0c720
-namespace ns_lambda_1b9035d8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_AppPCH_lambda_1b9035d8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_1b9035d8_helper_func_cdecl(void* apArg)
+bool AppPCH_lambda_1b9035d8_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_1b9035d8_helper_func_cdecl
+}   // namespace ns_AppPCH_lambda_1b9035d8_helper_func_cdecl
 
 // @f4 0x140d0c770
-namespace ns_lambda_4b841932_operator_call_AppPCH {
+namespace ns_AppPCH_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -128,26 +128,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_AppPCH(void* context, ManagedObject* const& object)
+bool AppPCH_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AppPCH
+}   // namespace ns_AppPCH_lambda_4b841932_operator_call
 
 // @f4 0x140d0c7c0
-namespace ns_lambda_4b841932_helper_func_cdecl {
+namespace ns_AppPCH_lambda_4b841932_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -155,51 +155,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_helper_func_cdecl(ManagedObject* const& object)
+bool AppPCH_lambda_4b841932_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_helper_func_cdecl
+}   // namespace ns_AppPCH_lambda_4b841932_helper_func_cdecl
 
 // @f4 0x140d0c840
-namespace ns_lambda_32d87dde_operator_call {
+namespace ns_AppPCH_lambda_32d87dde_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_32d87dde_operator_call(void*, void** handle)
+bool AppPCH_lambda_32d87dde_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_32d87dde_operator_call
+}   // namespace ns_AppPCH_lambda_32d87dde_operator_call
 
 // @f4 0x140d0c860
-namespace ns_lambda_32d87dde_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_AppPCH_lambda_32d87dde_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_32d87dde_helper_func_cdecl(void* apArg)
+bool AppPCH_lambda_32d87dde_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, apArg);
+	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_32d87dde_helper_func_cdecl
+}   // namespace ns_AppPCH_lambda_32d87dde_helper_func_cdecl
 
 // @f4 0x140d0c8b0
-namespace ns_lambda_b4f61d57_operator_call_AppPCH {
+namespace ns_AppPCH_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -212,7 +212,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_AppPCH(FlagHolder14b5* self, void* unused, void* arg)
+int AppPCH_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -223,10 +223,10 @@ int lambda_b4f61d57_operator_call_AppPCH(FlagHolder14b5* self, void* unused, voi
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_AppPCH
+}   // namespace ns_AppPCH_lambda_b4f61d57_operator_call
 
 // @f4 0x140d0c910
-namespace ns_lambda_8070c6ed_operator_call_AppPCH {
+namespace ns_AppPCH_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -245,13 +245,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_AppPCH(CheckAll* state, Unused* unused, Item* item)
+int AppPCH_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_AppPCH
+}   // namespace ns_AppPCH_lambda_8070c6ed_operator_call
 
 // @f4 0x140d0c9a0
 namespace ns_NiPointer_NiNode_vector_deleting_dtor {
@@ -392,11 +392,11 @@ void* std_System_error_category_default_error_condition(void* apArg1, void* apAr
 namespace ns_std_System_error_category_name {
 // src: reasoned name
 
-extern unsigned char string_807[];
+extern unsigned char str_system[];
 
 void* std_System_error_category_name()
 {
-    return string_807;
+    return str_system;
 }
 }   // namespace ns_std_System_error_category_name
 
@@ -417,40 +417,40 @@ const void* BGSProcedureRangeExecState::std_system_category() const
 }   // namespace ns_std_system_category
 
 // @f4 0x142a9de00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AppPCH()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH
 
 // @f4 0x142a9de10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH
 
 // @f4 0x142a9de20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH
 
 // @f4 0x142a9de30
 namespace ns_init_std_Error_objects_int_Generic_object_AppPCH {
@@ -492,19 +492,19 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_AppPCH
 
 // @f4 0x142a9de60
-namespace ns_init_std_num_put_id_AppPCH {
-// Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id and a zero
+namespace ns_init_std_num_put_id_char_AppPCH {
+// Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id_char and a zero
 // second argument, then returns its result.
 // src: reasoned name
 
-extern "C" char std_num_put_id;
+extern "C" char std_num_put_id_char;
 extern "C" void (*imp_0id_locale_std_QEAA_K_Z)(void*, int);
 
-void init_std_num_put_id_AppPCH()
+void init_std_num_put_id_char_AppPCH()
 {
-    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id, 0);
+    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_char, 0);
 }
-}   // namespace ns_init_std_num_put_id_AppPCH
+}   // namespace ns_init_std_num_put_id_char_AppPCH
 
 // @f4 0x142a9de80
 namespace ns_init_DEG_10_AppPCH {
@@ -686,31 +686,31 @@ void init_DEG_90_AppPCH()
 }   // namespace ns_init_DEG_90_AppPCH
 
 // @f4 0x142bd8be0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH
 
 // @f4 0x142bd8bf0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH
 
 // @f4 0x142bd8c00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH
 
 // @f4 0x142bd8c10
 namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH {

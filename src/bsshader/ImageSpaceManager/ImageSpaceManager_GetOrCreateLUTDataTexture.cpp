@@ -80,14 +80,14 @@ struct TextureEntry {
     }
 };
 // The cache and its queues pass their entry directly to these routines.
-extern void BSResource_REntryCache_NoOpFunctor_ChargenUtils(const TextureEntry &);
-extern TextureEntry *BSResource_REntryCache_Acquire_ChargenUtils(void *, const BSResource::ID &, void (&)(const TextureEntry &));
-extern BSResource::ErrorCode BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResource_EntryBase(TextureEntry *);
+extern void BSResource_REntryCache_NoOpFunctor_NiTexture(const TextureEntry &);
+extern TextureEntry *BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(void *, const BSResource::ID &, void (&)(const TextureEntry &));
+extern BSResource::ErrorCode BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(TextureEntry *);
 // The demand decision is compared as a 32-bit action code.
 extern int BSResource_EntryDBBaseUtil_DemandUserCreateAction(TextureEntry *);
 extern void BSResource_EntryDBBaseUtil_PostDemandEntryAction(TextureEntry *);
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TextureEntry *);
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *, TextureEntry *);
+extern void BSResource_EntryQueue_Push_NiTexture(void *, TextureEntry *);
 struct CreateTexture {
     BSResource::ErrorCode &ec;
     const BSFixedString &filename;
@@ -143,7 +143,7 @@ extern Renderer gRenderer;
 extern BSGraphics::Texture *BSGraphics_gState_pDefaultImagespaceLUT;
 // The closure passes the three captured references through its first argument.
 // @f4-second-body 0x1427e16d0
-void lambda_f7114b51_operator_call(CreateTexture *create, TexturePtr &arspTexture) {
+void ImageSpaceManager_lambda_f7114b51_operator_call(CreateTexture *create, TexturePtr &arspTexture) {
     Assign(arspTexture, NiTexture::CreateEmpty(create->filename, false, false));
     BSResource::StreamHandle spstream;
     create->ec = BSResource_GetOrCreateStream(create->filename.QString(), spstream, false, 0);
@@ -171,11 +171,11 @@ struct TextureDB {
         void Push(TextureEntry *entry, unsigned delay) {
             delay += uiStep;
             delay &= 63;
-            BSResource_EntryQueue_Push_ModelLoader_5(&Buckets[delay], entry);
+            BSResource_EntryQueue_Push_NiTexture(&Buckets[delay], entry);
         }
     } ReleaseQueueData;
 };
-extern TextureDB *BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDB *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 struct TextureHandle {
     TextureEntry *entry;
     TextureHandle() : entry(0) {}
@@ -184,7 +184,7 @@ struct TextureHandle {
     ~TextureHandle() {
         if (!entry)
             return;
-        TextureDB *db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
             db->ReleaseQueueData.Push(entry, 63);
     }
@@ -201,9 +201,9 @@ BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(TexturePtr &a
     BSResource::ID id(ctx.name);
     TextureHandle handle;
     int result = 8;
-    TextureEntry *entry = BSResource_REntryCache_Acquire_ChargenUtils(BSTSingletonSDMBase_pinstanceS_23->cache, id, BSResource_REntryCache_NoOpFunctor_ChargenUtils);
+    TextureEntry *entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(BSTSingletonSDMBase_pinstanceS_BSTextureDB->cache, id, BSResource_REntryCache_NoOpFunctor_NiTexture);
     if (entry) {
-        result = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResource_EntryBase(entry);
+        result = BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(entry);
         handle.entry = entry;
     }
     ec = BSResource::ErrorCode(result);
@@ -211,7 +211,7 @@ BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(TexturePtr &a
         CreateTexture create = {ec, arFilename, id};
         if (handle.entry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(handle.entry) == 1) {
             OwnedTexture texture;
-            lambda_f7114b51_operator_call(&create, texture);
+            ImageSpaceManager_lambda_f7114b51_operator_call(&create, texture);
             Assign(handle.entry->texture, texture);
             BSResource_EntryDBBaseUtil_PostDemandEntryAction(handle.entry);
         }

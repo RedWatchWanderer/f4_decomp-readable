@@ -84,7 +84,7 @@ public:
 };
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PDB 1.10.155 (base, member, constructor, destructor, GetPos, GenInterpDefault and its parameters)
 class NiPosKey : public NiAnimationKey
@@ -156,8 +156,8 @@ bool NiBezPosKey::Insert(float fTime, NiAnimationKey*& pkKeys, unsigned int& uiN
         NiBezPosKey* newKey = &newKeys[uiInsertAt];
         newKey->m_fTime = fTime;
         newKey->m_Pos = kPt;
-        newKey->m_InTan = NiPoint3_ZERO_2;
-        newKey->m_OutTan = NiPoint3_ZERO_2;
+        newKey->m_InTan = NiPoint3_ZERO;
+        newKey->m_OutTan = NiPoint3_ZERO;
 
         if (uiInsertAt != 0 && uiInsertAt != uiNumKeys)
         {

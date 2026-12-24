@@ -75,8 +75,8 @@ typedef BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCoun
 typedef BSTArray<ChannelPtr, BSTArrayHeapAllocator> ChannelArray;
 typedef BSTArray<ChannelPtr, BSScrapArrayAllocator> ScrapChannelArray;
 
-extern "C" bool BSTArray_AppendTo_BSAnimationGraphManager(ChannelArray const* source, ScrapChannelArray* dest);
-extern "C" bool BSAnimationGraphManager_RemoveDependentManagerHelper_BSAnimationGraphManager(void* self, BSTSmartPointer<class BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> const* manager, ScrapChannelArray* channels);
+extern "C" bool BSTArray_AppendTo_BSAnimationGraphChannel(ChannelArray const* source, ScrapChannelArray* dest);
+extern "C" bool BSAnimationGraphManager_RemoveDependentManagerHelper_BSScrapArrayAllocator(void* self, BSTSmartPointer<class BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> const* manager, ScrapChannelArray* channels);
 
 // src: PC_PDB_2019 0x141608cf0
 class BSAnimationGraphManager {
@@ -99,8 +99,8 @@ bool BSAnimationGraphManager::RemoveDependentManager(
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&channelsToBind);
     BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(&channelsToBind), &functor,
                   boundCount + extraCount, sizeof(ChannelPtr));
-    BSTArray_AppendTo_BSAnimationGraphManager(&spBoundChannelA, &channelsToBind);
-    BSTArray_AppendTo_BSAnimationGraphManager(&arAdditionalChannelsToUnlink, &channelsToBind);
-    bool result = BSAnimationGraphManager_RemoveDependentManagerHelper_BSAnimationGraphManager(this, &aspGraphManager, &channelsToBind);
+    BSTArray_AppendTo_BSAnimationGraphChannel(&spBoundChannelA, &channelsToBind);
+    BSTArray_AppendTo_BSAnimationGraphChannel(&arAdditionalChannelsToUnlink, &channelsToBind);
+    bool result = BSAnimationGraphManager_RemoveDependentManagerHelper_BSScrapArrayAllocator(this, &aspGraphManager, &channelsToBind);
     return result;
 }

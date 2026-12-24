@@ -9,8 +9,8 @@
 #include "NiPoint3.h"
 
 // @f4 0x1401e4420
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor {
+extern __declspec(thread) uint32_t etMemContextS;
 
 namespace BSContainer {
     enum ForEachResult {
@@ -65,8 +65,8 @@ public:
 
 struct TagScope {
     uint32_t saved;
-    TagScope(uint32_t val) : saved(etMemContextS_2) { etMemContextS_2 = val; }
-    ~TagScope() { etMemContextS_2 = saved; }
+    TagScope(uint32_t val) : saved(etMemContextS) { etMemContextS = val; }
+    ~TagScope() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x1401e4420
@@ -80,10 +80,10 @@ void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::HasRagdo
         result = arFunctor(spGraphA.GetData()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor
 
 // @f4 0x1401e4550
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -101,7 +101,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_InitRagdollFunctor_operator_call(void* context, Element* element);
@@ -120,12 +120,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -135,10 +135,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdol
             result = RagdollSystemUtils_InitRagdollFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor
 
 // @f4 0x1401e4680
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -156,7 +156,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(void* context, Element* element);
@@ -175,12 +175,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -190,4 +190,4 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFrom
             result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor

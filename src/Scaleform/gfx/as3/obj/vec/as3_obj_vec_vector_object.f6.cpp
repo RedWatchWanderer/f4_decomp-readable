@@ -3,11 +3,11 @@
 #include <new>
 
 // @f4 0x1422ae280
-namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_AS3_Obj_Vec_All_3 {
+namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_long {
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
-extern void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(void *, void *);
+extern void Scaleform_GFx_AS3_Value_ctor_Object(void *, void *);
 extern void Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(void *, const void *, const void *, void *, unsigned,
                           void *, bool);
 extern void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_PushBack(void *, long);
@@ -94,7 +94,7 @@ public:
   Value() : flags(0), bonus(0) {}
   Value(long n) : flags(2), bonus(0) { data.index = static_cast<unsigned>(n); }
   Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
-  Value(Instances::fl_vec::Vector_int &obj) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this, &obj); }
+  Value(Instances::fl_vec::Vector_int &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src)
       : flags(src.flags), bonus(src.bonus), data(src.data), second(src.second) {
     if (src.kind() > 9) {
@@ -218,10 +218,10 @@ void VectorBase<long>::Filter<CurrentVector>(SPtr<CurrentVector> &result,
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_AS3_Obj_Vec_All_3
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_long
 
 // @f4 0x1422ae660
-namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_AS3_Obj_Vec_All_4 {
+namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_Vector_object {
 // src: PC_PDB_2019 0x1422ae660
 
 namespace Scaleform {
@@ -512,7 +512,7 @@ public:
     Value(double v) : Flags(kNumber) { Bonus.pWeakProxy = nullptr; value.VNumber = v; }
     Value(unsigned int v) : Flags(kUInt) { Bonus.pWeakProxy = nullptr; value.VS._1.VUInt = v; }
     Value(unsigned long v) : Flags(kUInt) { Bonus.pWeakProxy = nullptr; value.VS._1.VUInt = v; }
-    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(v); }
+    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Object(v); }
     Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         other.AddRef();
     }
@@ -526,7 +526,7 @@ public:
         }
     }
 
-    void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+    void Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 private:
     void AddRefInternal() const;
     void AddRefWeakRef() const;
@@ -874,14 +874,14 @@ template void VectorBase<Value>::Filter<Instances::fl_vec::Vector_object>(SPtr<I
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_AS3_Obj_Vec_All_4
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_Vector_object
 
 // @f4 0x1422aea80
-namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_AS3_Obj_Vec_All_5 {
+namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_ulong {
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
-extern void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(void *, void *);
+extern void Scaleform_GFx_AS3_Value_ctor_Object(void *, void *);
 extern void Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(void *, const void *, const void *, void *, unsigned,
                           void *, bool);
 extern void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_PushBack(void *, unsigned long);
@@ -970,7 +970,7 @@ public:
     data.index = static_cast<unsigned>(n);
   }
   Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
-  Value(Instances::fl_vec::Vector_uint &obj) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this, &obj); }
+  Value(Instances::fl_vec::Vector_uint &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src)
       : flags(src.flags), bonus(src.bonus), data(src.data), second(src.second) {
     if (src.kind() > 9) {
@@ -1093,10 +1093,10 @@ void VectorBase<unsigned long>::Filter<CurrentVector>(
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_AS3_Obj_Vec_All_5
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Filter_ulong
 
 // @f4 0x1422b06e0
-namespace ns_Scaleform_GFx_AS3_VectorBase_Map_AS3_Obj_Vec_All {
+namespace ns_Scaleform_GFx_AS3_VectorBase_Map_Ptr {
 // src: PC_PDB_2019 0x1422b06e0
 
 namespace Scaleform {
@@ -1402,7 +1402,7 @@ public:
     Value(unsigned long v) : Flags(kUInt) { Bonus.pWeakProxy = nullptr; value.VS._1.VUInt = v; }
     Value(double v) : Flags(kNumber) { Bonus.pWeakProxy = nullptr; value.VNumber = v; }
     Value(ASStringNode* v);
-    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(v); }
+    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Object(v); }
     Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         other.AddRef();
     }
@@ -1416,7 +1416,7 @@ public:
         }
     }
 
-    void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+    void Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 private:
     void AddRefInternal() const;
     void AddRefWeakRef() const;
@@ -1847,10 +1847,10 @@ template void VectorBase<Ptr<ASStringNode>>::Map<Instances::fl_vec::Vector_Strin
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Map_AS3_Obj_Vec_All
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Map_Ptr
 
 // @f4 0x1422b0b70
-namespace ns_Scaleform_GFx_AS3_VectorBase_Map_AS3_Obj_Vec_All_2 {
+namespace ns_Scaleform_GFx_AS3_VectorBase_Map_double {
 // src: PC_PDB_2019 0x1422b0b70
 
 namespace Scaleform {
@@ -2156,7 +2156,7 @@ public:
     Value(unsigned long v) : Flags(kUInt) { Bonus.pWeakProxy = nullptr; value.VS._1.VUInt = v; }
     Value(double v) : Flags(kNumber) { Bonus.pWeakProxy = nullptr; value.VNumber = v; }
     Value(ASStringNode* v);
-    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(v); }
+    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Object(v); }
     Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         other.AddRef();
     }
@@ -2170,7 +2170,7 @@ public:
         }
     }
 
-    void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+    void Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 private:
     void AddRefInternal() const;
     void AddRefWeakRef() const;
@@ -2601,4 +2601,4 @@ template void VectorBase<double>::Map<Instances::fl_vec::Vector_double>(SPtr<Ins
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Map_AS3_Obj_Vec_All_2
+}   // namespace ns_Scaleform_GFx_AS3_VectorBase_Map_double

@@ -1,7 +1,9 @@
 // Functions of Havok/geometry/internal/algorithms/distance/hkcdDistancePointConvex in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "hkPlanarPrelude.h"
 #include <stdint.h>
 #include <intrin.h>
 
@@ -86,15 +88,69 @@ void projectPointOntoThreePlanes(
 }
 }   // namespace ns_projectPointOntoThreePlanes
 
+// @f4 0x1418905d0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_projectPointOntoTwoPlanes {
+// src: PC_PDB_2019 0x1418905d0
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: PC_PDB_2019 0x1418905d0
+void projectPointOntoTwoPlanes(
+    const hkVector4f& x,
+    const hkVector4f& plane1,
+    const hkVector4f& plane2,
+    hkVector4f& lambdas,
+    hkVector4f* __restrict intersectingPointOut)
+{
+    hkVector4f plane3;
+    plane3.setCross(plane1, plane2);
+
+    hkVector4f r0;
+    r0.setCross(plane2, plane3);
+
+    hkVector4f r1;
+    r1.setCross(plane3, plane1);
+
+    hkSimdFloat32 determinant = plane3.lengthSquared<3>();
+    hkSimdFloat32 dinv;
+    dinv.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(determinant);
+
+    hkMatrix3f mInv;
+    mInv.getColumn<0>().setMul(dinv, r0);
+    mInv.getColumn<1>().setMul(dinv, r1);
+    mInv.getColumn<2>().setMul(dinv, plane3);
+
+    hkMatrix3f mInvT;
+    mInvT._setTranspose(mInv);
+
+    hkVector4f rhs;
+    rhs.set(
+        -plane1.getComponent<3>(),
+        -plane2.getComponent<3>(),
+        x.dot<3>(plane3),
+        hkSimdFloat32::getConstant<HK_QUADREAL_0>());
+
+    hkVector4f result;
+    result._setRotatedDir(mInv, rhs);
+
+    hkVector4f diff;
+    diff.setSub(x, result);
+
+    lambdas._setRotatedDir(mInvT, diff);
+    *intersectingPointOut = result;
+}
+}   // namespace ns_projectPointOntoTwoPlanes
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x142ae1fd0
 namespace ns_init_g_eps_addPlane {
-extern __m128 g_eps_addPlane_hkcdDistancePointConvex;
+extern __m128 g_eps_addPlane;
 
 // Static initializer: all four lanes of the vector constant hold 0.0001f.
 void init_g_eps_addPlane()
 {
     float value = 0.0001f;
     __m128 v = _mm_load_ss(&value);
-    g_eps_addPlane_hkcdDistancePointConvex = _mm_shuffle_ps(v, v, 0);
+    g_eps_addPlane = _mm_shuffle_ps(v, v, 0);
 }
 }   // namespace ns_init_g_eps_addPlane

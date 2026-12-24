@@ -155,7 +155,7 @@ protected:
 };
 
 extern const char *pSaveGameHeaderString;
-extern BGSSaveLoadManager *pSaveLoadManager_2;
+extern BGSSaveLoadManager *pSaveLoadManager;
 extern PlayerCharacter *pPlayer_2;
 extern unsigned BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO, BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO_y;
 extern unsigned __int64 BGSSaveLoadFile_Write(BGSSaveLoadFile *self, void const *apBuffer, unsigned __int64 aiBytes);
@@ -182,18 +182,18 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   unsigned int uiLength = static_cast<unsigned int>(strlen(pSaveGameHeaderString));
   BGSSaveLoadFile_Write(apFile, pSaveGameHeaderString, uiLength);
   BGSSaveGameBuffer saveBuffer;
-  int iversion = BGSSaveLoadManager_GetMajorVersion(pSaveLoadManager_2);
+  int iversion = BGSSaveLoadManager_GetMajorVersion(pSaveLoadManager);
   saveBuffer.SaveData(&iversion, sizeof(iversion));
-  int isaveGameNumber = pSaveLoadManager_2->iSaveGameNumber;
+  int isaveGameNumber = pSaveLoadManager->iSaveGameNumber;
   saveBuffer.SaveData(&isaveGameNumber, sizeof(isaveGameNumber));
   saveBuffer.SaveString(TESObjectREFR_GetBaseFullName(pPlayer_2), 0);
   unsigned iplayerLevel = Actor_GetLevel(pPlayer_2);
   saveBuffer.SaveData(&iplayerLevel, sizeof(iplayerLevel));
   char pplayTime[260];
   char plocation[260];
-  BGSSaveLoadManager_GetPlayerLocationName(pSaveLoadManager_2, plocation);
+  BGSSaveLoadManager_GetPlayerLocationName(pSaveLoadManager, plocation);
   saveBuffer.SaveString(plocation, 0);
-  BGSSaveLoadManager_GetPlayTimeString(pSaveLoadManager_2, pplayTime, true);
+  BGSSaveLoadManager_GetPlayTimeString(pSaveLoadManager, pplayTime, true);
   saveBuffer.SaveString(pplayTime, 0);
   TESNPC *pNPC = reinterpret_cast<TESNPC *>(pPlayer_2->data.pObjectReference);
   saveBuffer.SaveString(pNPC->pRace->GetName(), 0);

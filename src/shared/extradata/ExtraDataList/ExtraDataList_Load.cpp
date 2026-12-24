@@ -38,7 +38,7 @@ struct RADIO_DATA
     RADIO_DATA() : frequency(0.0f), range(0.0f), other(0.0f), flag(false) {}
 };
 struct ExtraLightDataStruct; class ExtraMapMarker; class ExtraTeleport;
-class CollisionData; class RefTarget_1400c3e40; class NiColorA { float r, g, b, a; };
+class CollisionData; class RefTarget; class NiColorA { float r, g, b, a; };
 class TESFile
 {
     unsigned m_lastError;
@@ -455,7 +455,7 @@ private:
     virtual bool CompareForUI(const BSExtraData *) const;
 };
 
-extern "C" __declspec(thread) unsigned etMemContextS_2;
+extern "C" __declspec(thread) unsigned etMemContextS;
 void* AllocateDefaultAlignedBytes(unsigned __int64 aSize);
 void AttachLinkedReference(void*, void*, void*, bool);
 extern "C" const bool bAllowPluginPreCalcDataWipe_uValue_str;
@@ -464,10 +464,10 @@ extern "C" void TESForm_AddCompileIndex(unsigned&, TESFile*);
 namespace BSCRC32 { void GenerateCRC(unsigned& rCRC, unsigned aSize, unsigned aSeed); }
 extern "C" TESFile* TESForm_GetFile(TESForm*, int);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned);
-class RefTarget_1400c3e40;
+class RefTarget;
 
 extern "C" BSExtraData* ExtraDataList_AddExtra(ExtraDataList*, BSExtraData*);
-extern "C" void ExtraDataList_RemoveExtra_BSExtraData_bool(void* apList, void* apExtra, bool abAll);
+extern "C" void ExtraDataList_RemoveExtra_BSExtraData(void* apList, void* apExtra, bool abAll);
 // A reference that holds a form ID until the forms are linked.
 union FormPointer
 {
@@ -567,7 +567,7 @@ public:
     enum PRIMITIVE_TYPE : unsigned int;
     static BGSPrimitive* CreateAbstract(PRIMITIVE_TYPE aType, const NiPoint3& rSize, const NiColorA& rColor);
 };
-extern "C" float NiPoint3_ZERO_2;
+extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 class TESKey;
@@ -620,11 +620,11 @@ public:
     unsigned int uiLength;
     ExtraGIDBuffer() throw() : BSExtraData(0xb2), pBuffer(0), uiLength(0) {}
 };
-class RefTarget_1400c3e40
+class RefTarget
 {
 public:
     void* GetLinkedRef();
-    virtual ~RefTarget_1400c3e40();
+    virtual ~RefTarget();
 };
 class ExtraActivateRef : public BSExtraData
 {
@@ -715,7 +715,7 @@ struct PreVisRefSet
 {
     CombinedRefMap m_table;
 };
-extern "C" bool BSTScatterTableBase_SetAtImpl_u_int_u_int_ExtraDataList(PreVisRefSet*, const unsigned&, const unsigned&);
+extern "C" bool BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(PreVisRefSet*, const unsigned&, const unsigned&);
 
 class ExtraPreVisRefs : public BSExtraData
 {
@@ -808,7 +808,7 @@ public:
     float f20;
     float f24;
     float f28;
-    ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pInterior(0) { f20 = NiPoint3_ZERO_2; f24 = NiPoint3_ZERO_y; f28 = NiPoint3_ZERO_z; }
+    ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pInterior(0) { f20 = NiPoint3_ZERO; f24 = NiPoint3_ZERO_y; f28 = NiPoint3_ZERO_z; }
 };
 class TESRegion
 {
@@ -832,7 +832,7 @@ public:
     TESRegionList* pRegionList;
 };
 
-extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class PortalLinkedRefData
 {
 public:
@@ -958,8 +958,8 @@ struct WaterCurrentUpdate
 // Tags the allocations of one scope for the memory tracker.
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
     unsigned previous;
 };
 
@@ -997,7 +997,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             ragdoll = extra->data;
         }
         if (!ragdoll->Load(apFile))
-            ExtraDataList_RemoveExtra_BSExtraData_bool(this, extra, true);
+            ExtraDataList_RemoveExtra_BSExtraData(this, extra, true);
         break;
     }
     case FTOK('X','L','I','B'):
@@ -1245,7 +1245,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             refs->Clear();
         }
         for (unsigned index = 0; index < count; ++index)
-            BSTScatterTableBase_SetAtImpl_u_int_u_int_ExtraDataList(&refs->m_preVisRefs, references[index], references[index]);
+            BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&refs->m_preVisRefs, references[index], references[index]);
         break;
     }
     case FTOK('X','T','R','I'):
@@ -1564,7 +1564,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         apFile->GetChunkData(regionIds, byteCount);
         for (unsigned index = 0; index < regionCount; ++index) {
             TESForm_AddCompileIndex(regionIds[index], apFile);
-            TESRegionList* allRegions = BSTSingletonSDMBase_pinstanceS_17->pRegionList;
+            TESRegionList* allRegions = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
             if (TESRegion* region = allRegions->Find(regionIds[index]))
                 regions->Add(region);
         }

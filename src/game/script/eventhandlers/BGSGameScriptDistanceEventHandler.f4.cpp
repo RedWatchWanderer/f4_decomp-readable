@@ -1,9 +1,11 @@
 // Functions of game/script/eventhandlers/BGSGameScriptDistanceEventHandler in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 #include <new>
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -11,11 +13,11 @@
 
 // @f4 0x14147a4c0
 namespace ns_GameScript_DistanceEventHandler_Update {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -135,16 +137,16 @@ namespace ns_GameScript_DistanceEventHandler_SaveGame {
 // eResult and copies the stream buffer pointer to a local before writing.
 
 enum MEM_CONTEXT { kScriptContext = 0x12 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PC_PDB_2019 (AutoMemContext)
 class AutoMemContext {
     MEM_CONTEXT previous;
 public:
     AutoMemContext(MEM_CONTEXT value) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = value;
+        previous = etMemContextS;
+        etMemContextS = value;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -261,14 +263,167 @@ bool GameScript::DistanceEventHandler::SaveGame(const BSScript::IVMSaveLoadInter
 }
 }   // namespace ns_GameScript_DistanceEventHandler_SaveGame
 
+// @f4 0x14147a800
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_DistanceEventHandler_LoadGame {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+enum MEM_CONTEXT { kScriptContext = 0x12 };
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+// src: PC_PDB_2019 (AutoMemContext)
+class AutoMemContext {
+    MEM_CONTEXT previous;
+public:
+    AutoMemContext(MEM_CONTEXT value) {
+        previous = etMemContextS;
+        etMemContextS = value;
+    }
+    ~AutoMemContext() { etMemContextS = previous; }
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+// src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
+template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pObject(arOther.pObject) {
+        if (pObject)
+            _InterlockedIncrement((long*)&pObject->uiRefCount);
+    }
+    ~BSTSmartPointer() {
+        if (pObject && _InterlockedDecrement((long*)&pObject->uiRefCount) == 0)
+            delete pObject;
+    }
+    T* operator->() const { return pObject; }
+    T& operator*() const { return *pObject; }
+    operator T*() const { return pObject; }
+    T* pObject;
+};
+
+template<class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* QData() { return static_cast<T*>(this->data); }
+    unsigned int AddUninitializedItem() {
+        unsigned int uiCapacity = this->capacity;
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        return AddUninitialized(functor, uiCapacity, sizeof(T));
+    }
+    unsigned int Add(const T& arItem) {
+        unsigned int uiIndex = AddUninitializedItem();
+        if (uiIndex != (unsigned int)-1)
+            new (QData() + uiIndex) T(arItem);
+        return uiIndex;
+    }
+};
+
+namespace BSStorageDefs {
+enum ErrorCode { kSuccess = 0 };
+struct StreamBuffer;
+}
+
+// src: PC_PDB_2019 (class BSStorage, 0x20: BSIntrusiveRefCounted base at +8, upStreamBuffer +0x10, UseStreamBuffer +0x18)
+class BSStorage {
+public:
+    virtual ~BSStorage();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual BSStorageDefs::ErrorCode Read(unsigned __int64 auiNumBytes, char* apBytes) const = 0;
+
+    template <class T>
+    BSStorageDefs::ErrorCode LoadData(T& arData) const {
+        T kData;
+        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), reinterpret_cast<char*>(&kData));
+        if (eResult == BSStorageDefs::kSuccess)
+            arData = kData;
+        return eResult;
+    }
+
+    unsigned int uiRefCount;
+    BSStorageDefs::StreamBuffer* pStreamBuffer;
+    bool UseStreamBuffer;
+};
+
+namespace BSScript {
+class IVMSaveLoadInterface;
+struct IHandleReaderWriter;
+class IVirtualMachine;
+// src: map names (BSScript::Object: DecRef 0x1426ed210 and ~Object 0x1426ebfa0 are out of line; freed through the memory manager, as the kept 0x14147e820 shows)
+class Object {
+public:
+    ~Object();
+    unsigned int DecRef();
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+};
+}
+
+// The script object's smart pointer: the count is dropped out of line, the object is deleted when it reaches zero.
+template <>
+class BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> {
+public:
+    BSTSmartPointer() : pObject(0) {}
+    ~BSTSmartPointer() {
+        BSScript::Object* pObj = pObject;
+        if (pObj && pObj->DecRef() == 0)
+            delete pObj;
+    }
+    BSScript::Object* pObject;
+};
+
+namespace GameScript {
+namespace Internal {
+// src: map names (GameScript::Internal::DistanceEventData: the count at +0, the script object at +8; its destructor
+// is inline and its scalar deleting destructor 0x14147e820 is not virtual)
+class DistanceEventData {
+public:
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+    // Q14: noalias on LoadAndCreate keeps spdata in a register through the array add (no reload, no null test), as in the verified sibling LOSEventHandler::LoadGame 0x141330490.
+    __declspec(noalias) static bool LoadAndCreate(const BSStorage& aStorage, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, BSScript::IVirtualMachine& arVM, BSTSmartPointer<DistanceEventData>& arspData);
+    unsigned int uiRefCount;     // 0x00
+    BSTSmartPointer<BSScript::Object> spObject;   // 0x08
+};
+}
+
+// src: PC_PDB_2019 (GameScript::DistanceEventHandler, 56 bytes)
+class DistanceEventHandler {
+public:
+    virtual ~DistanceEventHandler();
+    bool LoadGame(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& arDataValid);
+private:
+    uint64_t singleton;
+    BSTSmartPointer<BSScript::IVirtualMachine> pVM;
+    mutable BSSpinLock DistanceLock;
+    BSTArray<BSTSmartPointer<Internal::DistanceEventData> > DistanceEventA;
+};
+}
+
+// src: PC_PDB_2019 0x14147a800
+bool GameScript::DistanceEventHandler::LoadGame(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& arDataValid) {
+    AutoMemContext kContext(kScriptContext);
+    BSAutoLock<BSSpinLock> kLocker(DistanceLock);
+    uint32_t uiNumEvents = 0;
+    bool bResult = aStorage.LoadData(uiNumEvents) == BSStorageDefs::kSuccess;
+    for (uint32_t i = 0; i < uiNumEvents && bResult; ++i) {
+        BSTSmartPointer<Internal::DistanceEventData> spdata;
+        bResult = Internal::DistanceEventData::LoadAndCreate(aStorage, aSaveLoadInterface, aHandleReaderWriter, *pVM, spdata);
+        if (spdata)
+            DistanceEventA.Add(spdata);
+        else
+            arDataValid = false;
+    }
+    return bResult;
+}
+}   // namespace ns_GameScript_DistanceEventHandler_LoadGame
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x14147aac0
 namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -308,6 +463,175 @@ void GameScript::DistanceEventHandler::RegisterForDistanceGreaterThanEvent(const
     RegisterForDistanceEventImpl(apObject, ahObj1, ahObj2, 1, afDistance);
 }
 }   // namespace ns_GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent
+
+// @f4 0x14147ad70
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_DistanceEventHandler_ForceReleaseObject {
+// DistanceEventHandler::ForceReleaseObject: drops every distance event that involves the object (an inlined ConditionalRemove with a lambda).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
+
+    T* pPtr;
+};
+
+namespace BSContainer
+{
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
+class BSTIteratorBase
+{
+public:
+    ~BSTIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTIteratorBase
+{
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    // The iterator to an index (null in an empty array).
+    template <class Array>
+    BSTArrayIterator(Array& arArray, uint32_t auiIndex)
+    {
+        if (!arArray.size)
+            pEntry = 0;
+        else
+            pEntry = static_cast<T*>(arArray.data) + auiIndex;
+    }
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++()
+    {
+        ++pEntry;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+
+    T* pEntry;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+
+    void Remove(uint32_t auiIndex, uint32_t auiCount);   // out of line for this element type
+
+    // Removes every item the functor marks, until it says stop.
+    template <class F>
+    void ConditionalRemove(F& aFunctor, bool abRemoveFast)
+    {
+        iterator it = begin();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != end() && eResult == BSContainer::kContinue)
+        {
+            bool bshouldDelete = false;
+            eResult = aFunctor(*it, bshouldDelete);
+            if (bshouldDelete)
+            {
+                if (abRemoveFast)
+                    it = RemoveFast(it);
+                else
+                    it = RemoveAt(it);
+            }
+            else
+            {
+                ++it;
+            }
+        }
+    }
+
+    void RemoveFast(uint32_t auiIndex, uint32_t auiCount);   // out of line for this element type
+    iterator RemoveFast(iterator aIter)
+    {
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        RemoveFast(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+
+    // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
+    iterator RemoveAt(iterator aIter)
+    {
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        Remove(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+};
+
+namespace BSScript
+{
+    class IVirtualMachine;
+}
+
+namespace GameScript
+{
+    namespace Internal
+    {
+        class DistanceEventData
+        {
+        public:
+            uint64_t uiUnk00;
+            uint64_t uiUnk08;
+            uint64_t uiObjectA;     // 10
+            uint64_t uiObjectB;     // 18
+        };
+    }
+
+    // The closure of the release lambda (captures the object by value).
+    struct ReleaseObjectFunctor
+    {
+        uint64_t uiObject;
+
+        BSContainer::ForEachResult operator()(BSTSmartPointer<Internal::DistanceEventData>& aspData, bool& abShouldDelete) const
+        {
+            if (aspData && (aspData->uiObjectA == uiObject || aspData->uiObjectB == uiObject))
+                abShouldDelete = true;
+            return BSContainer::kContinue;
+        }
+    };
+
+    // src: PC_PDB_2019 (class GameScript::DistanceEventHandler, 0x38 bytes)
+    class DistanceEventHandler
+    {
+    public:
+        virtual ~DistanceEventHandler();
+
+        void ForceReleaseObject(uint64_t aObject);
+
+        char cSingletonBase;                                                        // 08 BSTSingletonSDM
+        BSTSmartPointer<BSScript::IVirtualMachine> pVM;                             // 10
+        BSSpinLock DistanceLock;                                                    // 18
+        BSTArray<BSTSmartPointer<Internal::DistanceEventData>, BSTArrayHeapAllocator> DistanceEventA;   // 20
+    };
+
+    // src: PC_PDB_2019 0x14147ad70
+    void DistanceEventHandler::ForceReleaseObject(uint64_t aObject)
+    {
+        BSAutoLock<BSSpinLock> kLock(DistanceLock);
+        ReleaseObjectFunctor kFunctor = { aObject };
+        DistanceEventA.ConditionalRemove(kFunctor, false);
+    }
+}
+}   // namespace ns_GameScript_DistanceEventHandler_ForceReleaseObject
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14147ae90
 namespace ns_GameScript_DistanceEventHandler_HandleChanged {
@@ -405,7 +729,7 @@ struct CachedErrorMessage {
 
 extern void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage *apThis); // ICachedErrorMessage ctor
 extern void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage *apThis); // ICachedErrorMessage dtor
-extern void BSFixedString_ctor_void(BSFixedString *apThis);      // BSFixedString ctor
+extern void BSFixedString_ctor(BSFixedString *apThis);      // BSFixedString ctor
 extern void BSFixedString_dtor(BSFixedString *apThis);      // BSFixedString dtor
 
 // CachedErrorMessageImpl<const char*> vtable
@@ -467,7 +791,7 @@ void DistanceEventHandler::DumpDistanceInfoToLog() const {
     BSScript_ICachedErrorMessage_ctor(&msg);
     msg.vftable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     msg.Functor = "Distance registrations:";
-    BSFixedString_ctor_void(&msg.sCachedValue);
+    BSFixedString_ctor(&msg.sCachedValue);
     ((TraceFn)vm->__vftable[61])(vm, &msg, 0);
     BSFixedString_dtor(&msg.sCachedValue);
     BSScript_ICachedErrorMessage_dtor(&msg);
@@ -482,7 +806,7 @@ void DistanceEventHandler::DumpDistanceInfoToLog() const {
       BSScript_ICachedErrorMessage_ctor(&msg);
       msg.vftable = &BSScript_Internal_CachedErrorMessageImpl_lambda_403c2f17_vftable;
       msg.Functor = &closure;
-      BSFixedString_ctor_void(&msg.sCachedValue);
+      BSFixedString_ctor(&msg.sCachedValue);
       ((TraceFn)vm->__vftable[61])(vm, &msg, 0);
       BSFixedString_dtor(&msg.sCachedValue);
       BSScript_ICachedErrorMessage_dtor(&msg);
@@ -916,7 +1240,7 @@ public:
   } *methods;
 };
 } // namespace BSScript
-extern const char string_1336[];
+extern const char str_Distance_event_has_negative_squared_dist[];
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable[], BSScript_Internal_CachedErrorMessageImpl_lambda_7bc3597f_vftable[];
 extern void BSScript_ICachedErrorMessage_ctor(void *);
 extern void BSScript_ICachedErrorMessage_dtor(void *);
@@ -987,7 +1311,7 @@ bool DistanceEventData::LoadAndCreate(
   }
   if (data->fDistanceSq < 0) {
     {
-      CachedError message(BSScript_Internal_CachedErrorMessageImpl_char_vftable, string_1336);
+      CachedError message(BSScript_Internal_CachedErrorMessageImpl_char_vftable, str_Distance_event_has_negative_squared_dist);
       arVM.methods->post(&arVM, &message, 1);
     }
     data->fDistanceSq = -data->fDistanceSq;
@@ -1210,8 +1534,8 @@ bool DistanceEventData::GetObjectA(unsigned __int64 ahObj, const BSScript::IObje
 }   // namespace ns_GameScript_Internal_DistanceEventData_GetObjectA
 
 // @f4 0x14147bf20
-namespace ns_lambda_80a2a17f_operator_call {
-// lambda_80a2a17f_operator_call (Game/Script/EventHandlers/BGSGameScriptDistanceEventHandler.cpp): the DistanceEventHandler lambda
+namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call {
+// BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call (Game/Script/EventHandlers/BGSGameScriptDistanceEventHandler.cpp): the DistanceEventHandler lambda
 // that sends a script its OnDistanceLessThan / OnDistanceGreaterThan event, with a functor that fills in the two
 // references and the distance as the event's arguments.
 
@@ -1302,7 +1626,7 @@ struct DistanceArgumentsFunctor
     float* pfDistance;
 };
 
-extern const void* std_Func_impl_vftable_155;   // the _Func_impl vtable of that lambda
+extern const void* std_Func_impl_vftable_lambda_a3690e09;   // the _Func_impl vtable of that lambda
 
 // std::_Callable_base / _Callable_obj: hold the stored functor.
 struct CallableBase
@@ -1328,7 +1652,7 @@ struct DistanceArgumentsFuncImpl : FuncImplBase
 {
     DistanceArgumentsFuncImpl(const DistanceArgumentsFunctor& func,
         const BSTThreadScrapSTLAllocator<DistanceArgumentsFuncImpl>& al = BSTThreadScrapSTLAllocator<DistanceArgumentsFuncImpl>())
-        : FuncImplBase(&std_Func_impl_vftable_155), callee(func), allocator(al)
+        : FuncImplBase(&std_Func_impl_vftable_lambda_a3690e09), callee(func), allocator(al)
     {
     }
 
@@ -1456,13 +1780,13 @@ extern BSFixedString sOnDistanceGreaterThanEvent;   // "OnDistanceGreaterThan"
 // The handler's lambda: captures the handler.
 struct DistanceEventSender
 {
-    void lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& arspObject, TESObjectREFR* apObj1, TESObjectREFR* apObj2,
+    void BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& arspObject, TESObjectREFR* apObj1, TESObjectREFR* apObj2,
         float afDistance, GameScript::Internal::DistanceEventData::EventType aeType) const;
 
     GameScript::DistanceEventHandler* pHandler;
 };
 
-void DistanceEventSender::lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& arspObject, TESObjectREFR* apObj1,
+void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& arspObject, TESObjectREFR* apObj1,
     TESObjectREFR* apObj2, float afDistance, GameScript::Internal::DistanceEventData::EventType aeType) const
 {
     DistanceArgumentsFunctor functor = { &apObj1, this, &apObj2, &afDistance };
@@ -1471,10 +1795,10 @@ void DistanceEventSender::lambda_80a2a17f_operator_call(const BSTSmartPointer<BS
         aeType == GameScript::Internal::DistanceEventData::kLessThan ? sOnDistanceLessThanEvent : sOnDistanceGreaterThanEvent, argFunctor,
         BSTSmartPointer<BSScript::IStackCallbackFunctor>());
 }
-}   // namespace ns_lambda_80a2a17f_operator_call
+}   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call
 
 // @f4 0x14147cd00
-namespace ns_BSTArray_ConditionalRemove_lambda_0364a2bf_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_0364a2bf {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1551,7 +1875,7 @@ struct SendMethods {
   void *operations[4];
   void (*dispose)(Dispatch *, bool);
 };
-extern const SendMethods std_Func_impl_vftable_154;
+extern const SendMethods std_Func_impl_vftable_DistanceEventData;
 struct Callback {
   void *captured;
   explicit Callback(void *value) : captured(value) {}
@@ -1563,7 +1887,7 @@ struct Dispatch {
   LocalAllocator allocator;
   explicit Dispatch(const Callback &fn,
                     const LocalAllocator &alloc = LocalAllocator())
-      : methods(&std_Func_impl_vftable_154), captured(fn.captured), allocator(alloc) {}
+      : methods(&std_Func_impl_vftable_DistanceEventData), captured(fn.captured), allocator(alloc) {}
 };
 struct SendEvent {
   void *storage[3];
@@ -1635,4 +1959,4 @@ void EventList::ConditionalRemove<UpdateDistanceEvent>(
     }
   }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_0364a2bf_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_0364a2bf

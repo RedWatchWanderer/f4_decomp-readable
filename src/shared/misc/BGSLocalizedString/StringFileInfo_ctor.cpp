@@ -6,15 +6,15 @@
 #include <intrin.h>
 
 // Names from the 2019 symbol set for what this constructor calls and reads.
-void BSsprintf_char_u_int64_char(char* apBuffer, uint64_t auiBufferSize, const char* apFormat, ...); // BSsprintf
+void BSsprintf_char_uint64(char* apBuffer, uint64_t auiBufferSize, const char* apFormat, ...); // BSsprintf
 void BSFixedString_ctor_char(BSFixedString* apThis, const char* apString);                     // BSFixedString(const char*)
-void BSFixedString_ctor_BSFixedString(BSFixedString* apThis, const BSFixedString* apOther);             // BSFixedString(const BSFixedString&)
+void BSFixedString_ctor_2(BSFixedString* apThis, const BSFixedString* apOther);             // BSFixedString(const BSFixedString&)
 void BSFixedString_operator_shl(BSFixedString* apThis, const char* apString);                     // BSFixedString::operator=(const char*)
 void atexit_atonexit(void (*apFunction)(void));                                        // atexit
 void atexit_BSFixedString_QEmptyString_empty();                                                                // atexit destructor of the empty string
 
 extern const char* sLanguage_uValue_str;      // the language the game runs in
-extern const unsigned char string_2[];  // the empty string
+extern const unsigned char str_empty[];  // the empty string
 extern const char* pStringsFileDirPathC;      // directory the strings files live in
 extern BSFixedString BSFixedString_QEmptyString_empty;    // the shared empty string
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;         // guard of the shared empty string
@@ -29,11 +29,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -121,10 +121,10 @@ namespace
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
-        BSFixedString_ctor_BSFixedString(&this->FilePath, &BSFixedString_QEmptyString_empty);
+        BSFixedString_ctor_2(&this->FilePath, &BSFixedString_QEmptyString_empty);
 
         AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(97), false, 0, 0);
 
@@ -141,7 +141,7 @@ namespace
         }
 
         char acStringsFilePath[272];
-        BSsprintf_char_u_int64_char(acStringsFilePath, 0x104, "%s/%s_%s%s", pStringsFileDirPathC, pFileName, pLanguage, apStringsFileExt);
+        BSsprintf_char_uint64(acStringsFilePath, 0x104, "%s/%s_%s%s", pStringsFileDirPathC, pFileName, pLanguage, apStringsFileExt);
         BSFixedString_operator_shl(&this->FilePath, acStringsFilePath);
 
         uint32_t uinumEntries = 0;

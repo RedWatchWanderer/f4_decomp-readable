@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x141f9fcf0
-namespace ns_hkaFootstepAnalysisInfo_ctor_int_float_float_float_char_char_char_char_char {
+namespace ns_hkaFootstepAnalysisInfo_ctor_int {
 class hkMemoryAllocator
 {
 public:
@@ -391,7 +391,7 @@ hkaFootstepAnalysisInfo::hkaFootstepAnalysisInfo(int n, float duration, float po
     m_nameUnlock.setSize(hkString::strLen(nameUnlock) + 1);
     hkString::strCpy(m_nameUnlock.begin(), nameUnlock);
 }
-}   // namespace ns_hkaFootstepAnalysisInfo_ctor_int_float_float_float_char_char_char_char_char
+}   // namespace ns_hkaFootstepAnalysisInfo_ctor_int
 
 // @f4 0x141fa0240
 namespace ns_hkaFootstepAnalysisInfo_dtor {

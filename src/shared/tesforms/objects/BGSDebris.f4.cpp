@@ -6,7 +6,7 @@
 #include "Setting.h"
 
 // @f4 0x1402eb140
-namespace ns_BGSDebris_TestHavokLayer_void {
+namespace ns_BGSDebris_TestHavokLayer {
 // src: PC_PDB_2019 0x1402eb140
 
 // One record in the debris form's data list.
@@ -161,7 +161,7 @@ void BGSDebris::TestHavokLayer()
         }
     }
 }
-}   // namespace ns_BGSDebris_TestHavokLayer_void
+}   // namespace ns_BGSDebris_TestHavokLayer
 
 // @f4 0x1402ebe60
 namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_ctor {
@@ -171,21 +171,21 @@ namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_ctor {
 class BGSDebris;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402ebe60 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402ebe60(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402ebe60();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402ebe60* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402ebe60 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402ebe60(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

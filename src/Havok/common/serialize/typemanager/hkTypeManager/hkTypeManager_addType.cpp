@@ -3,7 +3,7 @@
 #include "hkMultiMap.h"
 
 // hkMultiMap<hkUint64, hkUint64>::insert (SDK Source/Common/Base/Container/PointerMultiMap/hkMultiMap.h:101, not carried in the shared hkMultiMap.h), called by address.
-extern "C" void hkMultiMap_insert_hkMultiMap(hkMultiMap<hkUint64, hkUint64>* map, hkUint64 key, hkUint64 val);
+extern "C" void hkMultiMap_insert_uint64_hkMultiMapOperations(hkMultiMap<hkUint64, hkUint64>* map, hkUint64 key, hkUint64 val);
 
 class hkFreeList
 {
@@ -106,7 +106,7 @@ public:
         __forceinline hkBool isValid(Iterator it) const { return m_map.isValid(it); }
         __forceinline Iterator getNext(Iterator it, hkUint64 key) const { return m_map.getNext(it, key); }
         __forceinline hkUint64 getValue(Iterator it) const { return m_map.getValue(it); }
-        __forceinline void insert(hkUint64 key, hkUint64 val) { hkMultiMap_insert_hkMultiMap(&m_map, key, val); }
+        __forceinline void insert(hkUint64 key, hkUint64 val) { hkMultiMap_insert_uint64_hkMultiMapOperations(&m_map, key, val); }
     };
 
     char pad[0x80];

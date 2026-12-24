@@ -21,14 +21,14 @@ int atexit_atonexit(void (*destructor)());
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2)
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~MemoryContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 
 private:

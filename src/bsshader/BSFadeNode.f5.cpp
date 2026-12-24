@@ -4,7 +4,7 @@
 
 // @f4 0x142b4a510
 namespace ns_init_BSFadeNode_fLODMultTrees {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSFadeNode_fLODMultTrees();
@@ -14,11 +14,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSFadeNode_fLODMultTrees);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_BSFadeNode_fLODMultTrees);
 }
 }   // namespace ns_init_BSFadeNode_fLODMultTrees
@@ -60,13 +60,13 @@ SettingT<INIPrefSettingCollection> fMeshLODFadeScalar("fMeshLODFadeScalar:Displa
 
 // @f4 0x142b4a8e0
 namespace ns_init_fMeshLODFadeTimeDefault {
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory-context id
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory-context id
 
 // Sets the thread's memory context for its lifetime and restores the previous one.
 struct MemoryContextScope
 {
-	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-	~MemoryContextScope() { etMemContextS_2 = saved; }
+	explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+	~MemoryContextScope() { etMemContextS = saved; }
 	uint32_t saved;
 };
 
@@ -79,18 +79,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the singleton
-extern unsigned char fMeshLODFadeTimeDefault_2[];         // the setting object
+extern unsigned char fMeshLODFadeTimeDefault[];         // the setting object
 void SettingT_INISettingCollection_InitCollection();                          // creates the singleton on first use
 void atexit_fMeshLODFadeTimeDefault();
 int atexit_atonexit(void (*function)());         // atexit
 
-// src: STRING "fMeshLODFadeTime:Display" (the key of the setting at fMeshLODFadeTimeDefault_2)
+// src: STRING "fMeshLODFadeTime:Display" (the key of the setting at fMeshLODFadeTimeDefault)
 void InitINISetting_fMeshLODFadeTime_Display()
 {
 	{
 		MemoryContextScope scope(0x63);
 		SettingT_INISettingCollection_InitCollection();
-		SettingT_INISettingCollection_pCollection->Add(fMeshLODFadeTimeDefault_2);
+		SettingT_INISettingCollection_pCollection->Add(fMeshLODFadeTimeDefault);
 	}
 	atexit_atonexit(atexit_fMeshLODFadeTimeDefault);
 }

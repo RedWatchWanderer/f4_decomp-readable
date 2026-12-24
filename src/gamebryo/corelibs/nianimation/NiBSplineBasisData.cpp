@@ -155,19 +155,19 @@ enum MEM_CONTEXT : int
     kBSplineBasisData = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -238,12 +238,12 @@ void NiObject_ctor(void* mem);
 void NiObject_CopyMembers(void* self, void* dst, void* arg);
 }
 
-extern "C" extern __declspec(thread) uint32_t etMemContextS_2;
+extern "C" extern __declspec(thread) uint32_t etMemContextS;
 
 struct TlsGuard {
     uint32_t prev;
-    TlsGuard(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~TlsGuard() { etMemContextS_2 = prev; }
+    TlsGuard(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~TlsGuard() { etMemContextS = prev; }
 };
 
 struct Basis {

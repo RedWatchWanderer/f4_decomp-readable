@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x14147bd80
-namespace ns_lambda_47fb9cba_operator_call {
+namespace ns_BGSGameScriptDistanceEventHandler_lambda_47fb9cba_operator_call {
 // src: modding community (the engine's pooled string handle)
 class BSFixedString {
 public:
@@ -130,7 +130,7 @@ public:
     T* pPtr;
 };
 
-extern const char string_1341[];   // the description format: prefix, object, A, B, "less than"/"greater than", distance
+extern const char str_s_s_registered_for_distance_event_betwee[];   // the description format: prefix, object, A, B, "less than"/"greater than", distance
 
 namespace GameScript {
 namespace Internal {
@@ -178,8 +178,8 @@ void lambda_47fb9cba502debe7eadb015ef20a4823::operator()(BSFixedString& arMessag
     const float fDistance = sqrtf(arData.fDistanceSquared);
     const char* pObjectB = objString2.QString();
     const char* pObjectA = objString1.QString();
-    objectName.SPrintF(string_1341, pPrefix, buffer, pObjectA, pObjectB,
+    objectName.SPrintF(str_s_s_registered_for_distance_event_betwee, pPrefix, buffer, pObjectA, pObjectB,
                         arData.iType == 0 ? "less than" : "greater than", fDistance);
     arMessage = objectName.QString();
 }
-}   // namespace ns_lambda_47fb9cba_operator_call
+}   // namespace ns_BGSGameScriptDistanceEventHandler_lambda_47fb9cba_operator_call

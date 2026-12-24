@@ -38,7 +38,7 @@ inline const BSFixedString& BSFixedString::QEmptyString()
 
 extern BSFixedString sBaseObjectNameC_BSScriptCompiledScriptLoader;
 extern BSFixedString sEmptyStateNameC_BSScriptCompiledScriptLoader;
-extern char BSTScatterTableKernel_deadbeef_409;
+extern char BSTScatterTableKernel_deadbeef_UnlinkedTypes_Function;
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_6d057e03_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_4d2c9b90_vftable[];
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_67b458e3_vftable[];
@@ -407,7 +407,7 @@ public:
     };
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_409))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_UnlinkedTypes_Function))
     {
     }
 
@@ -934,7 +934,7 @@ BSTScatterTableBase<TTraits>::BSTScatterTableBase(unsigned int auiSize) : pTable
     uiSize = uiBucketCount;
     uiFree = uiBucketCount;
     uiLastFree = uiBucketCount;
-    pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_409);
+    pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_UnlinkedTypes_Function);
     if (auiSize)
     {
         pTable = reinterpret_cast<EntryType*>(pThreadScrapHeap->Allocate(static_cast<unsigned __int64>(uiBucketCount) * sizeof(EntryType), 16));

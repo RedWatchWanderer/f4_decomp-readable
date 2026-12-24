@@ -11,6 +11,8 @@
 #include <atomic>
 #include <ctype.h>
 #include <string.h>
+#include <stdint.h>
+#include <intrin.h>
 
 // @f4 0x14014fa00
 namespace ns_TESDescription_ctor {
@@ -64,7 +66,7 @@ struct DataLoadState {
     char unk0000[0x1010];
     bool loading;
 };
-extern DataLoadState* BSTSingletonSDMBase_pinstanceS_17;
+extern DataLoadState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // A form component holding the form's description text.  src: F4SE 0.6.23 (GameFormComponents.h)
 class TESDescription {
@@ -78,7 +80,7 @@ void TESDescription_LoadDescriptionFromFile(TESDescription* self, BSString* out,
 // Reads the description into `out`; the owning form is found from the component when not given.
 void TESDescription::Get(BSString* out, TESForm* parent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_17->loading)
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->loading)
         return;
     if (!parent)
         parent = dynamic_cast<TESForm*>(this);
@@ -92,7 +94,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESDescription_RTTI_Type_Descriptor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
-extern unsigned char BSTSingletonSDMBase_pinstanceS_17[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_TESDataHandler[];
 void TESDescription_LoadDescriptionFromFile(__int64, __int64, __int64);
 void ReplaceTagsWithText_DescriptionReplaceTagsFunc(__int64, __int64);
 void MemoryManager_Deallocate(__int64, __int64, int);
@@ -122,7 +124,7 @@ void TESDescription_GetDescriptionFormatted(__int64 a0, __int64 a1, __int64 a2, 
     __int64 v1071;
     unsigned int v1072;
     __int64 v1073;
-    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_17));
+    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_TESDataHandler));
     v1004 = (__int64)((__int64)(a0));
     v1005 = (unsigned int)((unsigned int)0);
     v1006 = (__int64)((__int64)(a1));
@@ -165,48 +167,48 @@ void TESDescription_GetDescriptionFormatted(__int64 a0, __int64 a1, __int64 a2, 
 }   // namespace ns_TESDescription_GetDescriptionFormatted
 
 // @f4 0x14014fe60
-namespace ns_lambda_8b1b16eb_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESDescription_lambda_8b1b16eb_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8b1b16eb_operator_call(const uint32_t& key, void* const& item)
+bool TESDescription_lambda_8b1b16eb_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_8b1b16eb_operator_call
+}   // namespace ns_TESDescription_lambda_8b1b16eb_operator_call
 
 // @f4 0x14014fef0
-namespace ns_lambda_3e6a09c2_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESDescription_lambda_3e6a09c2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_3e6a09c2_operator_call(void* context, void* const& item)
+bool TESDescription_lambda_3e6a09c2_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3e6a09c2_operator_call
+}   // namespace ns_TESDescription_lambda_3e6a09c2_operator_call
 
 // @f4 0x14014ff10
-namespace ns_lambda_3e6a09c2_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESDescription_lambda_3e6a09c2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_3e6a09c2_helper_func_cdecl(void* const& item)
+bool TESDescription_lambda_3e6a09c2_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_3e6a09c2_helper_func_cdecl
+}   // namespace ns_TESDescription_lambda_3e6a09c2_helper_func_cdecl
 
 // @f4 0x14014ff40
 namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc {
@@ -229,8 +231,8 @@ inline MemoryManager &GetMemoryManager() {
   return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
 }
 
-extern const char string_21[];
-extern const char string_14[];
+extern const char str_Cap[];
+extern const char str_empty_9[];
 
 class BSString {
 public:
@@ -298,7 +300,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
         *eq = 0;
       bool capitalize = false;
       if (dot) {
-        char *flag = strstr(dot, string_21);
+        char *flag = strstr(dot, str_Cap);
         if (flag) {
           capitalize = true;
           *flag = 0;
@@ -317,7 +319,7 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
     } else {
       *open = 0;
       aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
-      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(string_14);
+      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(str_empty_9);
       cursor = open + 1;
     }
     open = strchr(cursor, '<');
@@ -328,3 +330,101 @@ template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFu
 
 template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, DescriptionReplaceTagsFunc &);
 }   // namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc
+
+// @f4 0x140150290
+namespace ns_DescriptionReplaceTagsFunc_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void DescriptionReplaceTagsFunc_dtor(void* apArg1)
+{
+    void* obj = *(void**)apArg1;
+    if (obj != nullptr)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        *(void**)apArg1 = nullptr;
+    }
+}
+}   // namespace ns_DescriptionReplaceTagsFunc_dtor
+
+// @f4 0x140150300
+namespace ns_DescriptionReplaceTagsFunc_operator_call {
+// A string built from three pieces; its storage lives in the object itself.
+class BSString {
+public:
+    const char* value;      // 0x00
+    uint32_t unk08;         // 0x08
+    uint32_t unk0c;         // 0x0c
+    const char* prefix;     // 0x10
+    const char* suffix;     // 0x18
+};
+
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* dst, const char* text, uint32_t arg);
+int FormatBSString(BSString* target, const char* format, ...);
+extern "C" const char str_empty[];
+
+// Rebuild the name from its stored prefix/suffix around the supplied text,
+// then hand back the resulting string or the empty fallback.
+const char* DescriptionReplaceTagsFunc_operator_call(BSString* self, const char* text)
+{
+    const char* fallback = str_empty;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self, fallback, 0);
+    FormatBSString(self, "%s%s%s", self->prefix, text, self->suffix);
+    return self->value ? self->value : fallback;
+}
+}   // namespace ns_DescriptionReplaceTagsFunc_operator_call
+
+// @f4 0x140150370
+#pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
+namespace ns_TESDescription_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+
+#ifndef BaseFormComponent_DESTRUCTOR_DECLARED
+#define BaseFormComponent_DESTRUCTOR_DECLARED
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent() {}
+};
+#endif
+
+BaseFormComponent* TESDescription_scalar_deleting_dtor(BaseFormComponent* object, unsigned int flags)
+{
+    object->BaseFormComponent::~BaseFormComponent();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_TESDescription_scalar_deleting_dtor
+#pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
+
+// @f4 0x1429abda0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESDescription(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESDescription
+
+// @f4 0x142b57b80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESDescription

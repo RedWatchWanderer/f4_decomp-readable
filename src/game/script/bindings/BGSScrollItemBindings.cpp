@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x1413e58b0
-namespace ns_lambda_3917b636_operator_call_BGSScrollItemBindings {
+namespace ns_BGSScrollItemBindings_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -18,24 +18,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_BGSScrollItemBindings(HandleOwner* owner, void** handle)
+bool BGSScrollItemBindings_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSScrollItemBindings
+}   // namespace ns_BGSScrollItemBindings_lambda_3917b636_operator_call
 
 // @f4 0x1413e5900
-namespace ns_lambda_4b841932_operator_call_BGSScrollItemBindings {
+namespace ns_BGSScrollItemBindings_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -43,23 +43,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSScrollItemBindings(void* context, ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSScrollItemBindings
+}   // namespace ns_BGSScrollItemBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413e5c10
 namespace ns_GameScript_ScrollCastFunctor_SaveImpl {
@@ -156,7 +156,7 @@ struct ScriptSystem
     }
 };
 
-extern ScriptSystem* BSTSingletonSDMBase_pinstanceS_45;
+extern ScriptSystem* BSTSingletonSDMBase_pinstanceS_GameVM;
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 bool GameScript_ReadFormIDFromSave(SaveReader* reader, uint32_t* formId);
 bool GameScript_LoadObjectReferenceHandle(SaveReader* reader, uint32_t* reference, bool* resolved);
@@ -201,7 +201,7 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
 bool ScrollCastFunctor::LoadImpl(SaveReader* reader, LoadContext*, bool* resolved)
 {
     const bool loaded = ReadPayload(reader, resolved);
-    ScriptState* replacement = BSTSingletonSDMBase_pinstanceS_45->State();
+    ScriptState* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
     ScriptState* previous = state;
     if (replacement != previous)
     {
@@ -223,7 +223,7 @@ extern "C" {
     extern char GameScript_ScrollCastFunctor_vftable;                 // ScrollCastFunctor vftable
     extern char MemoryManager_Instance_cbuffer;                 // memory manager buffer
     extern unsigned int MemoryManager_Instance_uiinitFence;         // memory manager init fence
-    extern void* BSTSingletonSDMBase_pinstanceS_45;                // GameVM singleton
+    extern void* BSTSingletonSDMBase_pinstanceS_GameVM;                // GameVM singleton
     void MemoryManager_UpdateInitState(char*, unsigned int*);
     void* MemoryManager_Allocate(void*, size_t, unsigned int, bool);
     unsigned int* TESObjectREFR_GetHandle(void*, unsigned int*);
@@ -301,7 +301,7 @@ bool latentMem_Scroll_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     }
 
     FunctorPointer smartPtr(reinterpret_cast<DelayFunctor*>(functor));
-    return GameVM_QueueRenderSafeCall(BSTSingletonSDMBase_pinstanceS_45, &smartPtr);
+    return GameVM_QueueRenderSafeCall(BSTSingletonSDMBase_pinstanceS_GameVM, &smartPtr);
 }
 
 } // namespace
@@ -334,71 +334,71 @@ void GameScript_BindScrollItemTypeToScript(Holder* holder)
 }   // namespace ns_GameScript_BindScrollItemTypeToScript
 
 // @f4 0x1413e5fc0
-namespace ns_lambda_ccca18c6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSScrollItemBindings_lambda_ccca18c6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ccca18c6_operator_call(unsigned int* apValue, void** appObject)
+bool BGSScrollItemBindings_lambda_ccca18c6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ccca18c6_operator_call
+}   // namespace ns_BGSScrollItemBindings_lambda_ccca18c6_operator_call
 
 // @f4 0x1413e6040
-namespace ns_lambda_e92952df_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSScrollItemBindings_lambda_e92952df_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e92952df_operator_call(unsigned int* apValue, void** appObject)
+bool BGSScrollItemBindings_lambda_e92952df_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e92952df_operator_call
+}   // namespace ns_BGSScrollItemBindings_lambda_e92952df_operator_call
 
 // @f4 0x1413e60c0
-namespace ns_lambda_4ed0ab24_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSScrollItemBindings_lambda_4ed0ab24_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4ed0ab24_operator_call(unsigned int* apValue, void** appObject)
+bool BGSScrollItemBindings_lambda_4ed0ab24_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4ed0ab24_operator_call
+}   // namespace ns_BGSScrollItemBindings_lambda_4ed0ab24_operator_call
 
 // @f4 0x1413e6150
-namespace ns_lambda_81fbc47e_operator_call {
+namespace ns_BGSScrollItemBindings_lambda_81fbc47e_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_81fbc47e_operator_call(void*, void** handle)
+bool BGSScrollItemBindings_lambda_81fbc47e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_81fbc47e_operator_call
+}   // namespace ns_BGSScrollItemBindings_lambda_81fbc47e_operator_call
 
 // @f4 0x1413e6170
-namespace ns_lambda_81fbc47e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_81fbc47e_helper_func_cdecl(void* entry)
+bool BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_81fbc47e_helper_func_cdecl
+}   // namespace ns_BGSScrollItemBindings_lambda_81fbc47e_helper_func_cdecl
 
 // @f4 0x1413e61a0
-namespace ns_lambda_5548f41d_operator_call {
+namespace ns_BGSScrollItemBindings_lambda_5548f41d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -406,26 +406,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5548f41d_operator_call(void* context, ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_5548f41d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5548f41d_operator_call
+}   // namespace ns_BGSScrollItemBindings_lambda_5548f41d_operator_call
 
 // @f4 0x1413e61f0
-namespace ns_lambda_5548f41d_helper_func_cdecl {
+namespace ns_BGSScrollItemBindings_lambda_5548f41d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -433,26 +433,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5548f41d_helper_func_cdecl(ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_5548f41d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5548f41d_helper_func_cdecl
+}   // namespace ns_BGSScrollItemBindings_lambda_5548f41d_helper_func_cdecl
 
 // @f4 0x1413e6270
-namespace ns_lambda_fd5e0d97_operator_call {
+namespace ns_BGSScrollItemBindings_lambda_fd5e0d97_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -460,26 +460,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fd5e0d97_operator_call(void* context, ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_fd5e0d97_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fd5e0d97_operator_call
+}   // namespace ns_BGSScrollItemBindings_lambda_fd5e0d97_operator_call
 
 // @f4 0x1413e62c0
-namespace ns_lambda_fd5e0d97_helper_func_cdecl {
+namespace ns_BGSScrollItemBindings_lambda_fd5e0d97_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -487,48 +487,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fd5e0d97_helper_func_cdecl(ManagedObject* const& object)
+bool BGSScrollItemBindings_lambda_fd5e0d97_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fd5e0d97_helper_func_cdecl
+}   // namespace ns_BGSScrollItemBindings_lambda_fd5e0d97_helper_func_cdecl
 
 // @f4 0x1413e6340
-namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_BGSScrollItemBindings {
+namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ScrollCastFunctor {
 // GameScript::ConcreteDelayFunctorFactory<ScrollCastFunctor, 22>
 struct ScrollCastFunctorFactory
 {
     const void* vtable;
 };
 
-extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_5[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
+extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
 
 void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, ScrollCastFunctorFactory* factory);  // DelayFunctorFactory registry: register type
 
 // src: RTTI ConcreteDelayFunctorFactory<ScrollCastFunctor,22> (constructor: vtable store, then registers the factory)
 ScrollCastFunctorFactory* ScrollCastFunctorFactory_Construct(ScrollCastFunctorFactory* factory)
 {
-    factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_5;
+    factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
     GameScript_DelayFunctorFactory_RegisterFactory(0x16, factory);
     return factory;
 }
-}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_BGSScrollItemBindings
+}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ScrollCastFunctor
 
 // @f4 0x1413e6500
-namespace ns_BSScript_NativeLatentFunction2_ctor_BGSScrollItemBindings {
-extern const void* const BSScript_NativeLatentFunction2_vftable_3; // ??_7?$NativeLatentFunction2@VScrollItem@@XPEAVTESObjectREFR@@PEAV2@@BSScript@@6B@
+namespace ns_BSScript_NativeLatentFunction2_ctor_ScrollItem {
+extern const void* const BSScript_NativeLatentFunction2_vftable_ScrollItem; // ??_7?$NativeLatentFunction2@VScrollItem@@XPEAVTESObjectREFR@@PEAV2@@BSScript@@6B@
 
 namespace BSScript {
 
@@ -567,7 +567,7 @@ public:
 };
 }
 
-void BSScript_NativeFunction2_ctor_BGSScrollItemBindings(BSScript::ScrollItemLatentNativeFunction2* function, const char* name, const char* className,
+void BSScript_NativeFunction2_ctor_ScrollItem(BSScript::ScrollItemLatentNativeFunction2* function, const char* name, const char* className,
                    BSScript::ScrollItemLatentNativeFunction2::Callback callback, BSScript::TypeInfo extra);
 
 namespace BSScript {
@@ -575,24 +575,24 @@ namespace BSScript {
 // src: RTTI (BSScript::NativeLatentFunction2<ScrollItem, void, ...> vtable); void is script type 0
 ScrollItemLatentNativeFunction2::ScrollItemLatentNativeFunction2(const char* name, const char* className, Callback callback, TypeInfo extra)
 {
-    BSScript_NativeFunction2_ctor_BGSScrollItemBindings(this, name, className, callback, extra);
-    vtable = &BSScript_NativeLatentFunction2_vftable_3;
+    BSScript_NativeFunction2_ctor_ScrollItem(this, name, className, callback, extra);
+    vtable = &BSScript_NativeLatentFunction2_vftable_ScrollItem;
     extra = TypeInfo(0); // the forwarded argument is dead here and holds the latent return type
     latentReturnType = extra;
     isLatent = true;
 }
 }
-}   // namespace ns_BSScript_NativeLatentFunction2_ctor_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeLatentFunction2_ctor_ScrollItem
 
 // @f4 0x1413e65b0
-namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_BGSScrollItemBindings {
+namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ScrollCastFunctor {
 // GameScript::ConcreteDelayFunctorFactory<ScrollCastFunctor, 22>
 struct ScrollCastFunctorFactory
 {
     const void* vtable;
 };
 
-extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_5[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
+extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
 
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  // DelayFunctorFactory base destructor
@@ -600,11 +600,11 @@ void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  //
 // src: RTTI ConcreteDelayFunctorFactory<ScrollCastFunctor,22> (destructor: unregisters the type, then the base destructor)
 void ScrollCastFunctorFactory_Destruct(ScrollCastFunctorFactory* factory)
 {
-    factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_5;
+    factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
     GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
-}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_BGSScrollItemBindings
+}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ScrollCastFunctor
 
 // @f4 0x1413e6600
 namespace ns_GameScript_ScrollCastFunctor_dtor {
@@ -636,14 +636,14 @@ void Holder::GameScript_ScrollCastFunctor_dtor()
 }   // namespace ns_GameScript_ScrollCastFunctor_dtor
 
 // @f4 0x1413e6630
-namespace ns_GameScript_ConcreteDelayFunctorFactory_scalar_deleting_dtor_BGSScrollItemBindings {
+namespace ns_GameScript_ConcreteDelayFunctorFactory_scalar_deleting_dtor_ScrollCastFunctor {
 // GameScript::ConcreteDelayFunctorFactory<ScrollCastFunctor, 22>
 struct ScrollCastFunctorFactory
 {
     const void* vtable;
 };
 
-extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_5[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
+extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
 
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -656,7 +656,7 @@ void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  //
 // src: RTTI ConcreteDelayFunctorFactory<ScrollCastFunctor,22>, virtual slot 0 (scalar deleting destructor)
 ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(ScrollCastFunctorFactory* factory, uint32_t flags)
 {
-    factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_5;
+    factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
     GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
@@ -667,10 +667,10 @@ ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(Scro
     }
     return factory;
 }
-}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_scalar_deleting_dtor_BGSScrollItemBindings
+}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_scalar_deleting_dtor_ScrollCastFunctor
 
 // @f4 0x1413e66a0
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSScrollItemBindings {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_ScrollItem {
 struct MemoryManager;
 struct ManagedObject;
 
@@ -683,10 +683,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned
 
 struct ManagedObject
 {
-    ManagedObject* BSScript_NativeFunction2_scalar_deleting_dtor_BGSScrollItemBindings(uint32_t flags);
+    ManagedObject* BSScript_NativeFunction2_scalar_deleting_dtor_ScrollItem(uint32_t flags);
 };
 
-ManagedObject* ManagedObject::BSScript_NativeFunction2_scalar_deleting_dtor_BGSScrollItemBindings(uint32_t flags)
+ManagedObject* ManagedObject::BSScript_NativeFunction2_scalar_deleting_dtor_ScrollItem(uint32_t flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (flags & 1)
@@ -697,17 +697,17 @@ ManagedObject* ManagedObject::BSScript_NativeFunction2_scalar_deleting_dtor_BGSS
     }
     return this;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_ScrollItem
 
 // @f4 0x1413e6700
-namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_BGSScrollItemBindings {
+namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_BGSScrollItemBindings(void* apArg1, int apArg2)
+void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -720,7 +720,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_BGSScrollItemBindings(
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_ScrollItem
 
 // @f4 0x1413e6760
 namespace ns_GameScript_ScrollCastFunctor_scalar_deleting_dtor {
@@ -754,7 +754,7 @@ void* GameScript_ScrollCastFunctor_scalar_deleting_dtor(void** self, uint32_t fl
 }   // namespace ns_GameScript_ScrollCastFunctor_scalar_deleting_dtor
 
 // @f4 0x1413e67f0
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScrollItemBindings {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem {
 // src: RTTI
 class Actor;
 
@@ -768,7 +768,7 @@ void BSScript_Variable_Cleanup(Variable* variable);
 struct IVirtualMachine;
 
 // The script variable as the unit's object lookup takes it; only passed on by reference here.
-struct Variable_14139e0e0;
+struct LocalVariable;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
 struct VirtualMachine;
@@ -794,19 +794,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413e67f0
+struct VariableCopy
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit Variable_1413e67f0(int abValue)
+	explicit VariableCopy(int abValue)
 	{
 		uiValue = 0;
 		kType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~Variable_1413e67f0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -816,7 +816,7 @@ struct Variable_1413e67f0
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413e67f0& operator=(Variable_1413e67f0&& arOther)
+	VariableCopy& operator=(VariableCopy&& arOther)
 	{
 		std::swap(arOther.kType, kType);
 		std::swap(arOther.uiValue, uiValue);
@@ -828,29 +828,29 @@ struct Variable_1413e67f0
 };
 
 // Resolves the script variable holding the bound object to the native object, or null.
-Actor* BSScript_TypeTraits_ScrollItem_ExtractFromVariable(const Variable_14139e0e0& arVariable, IVirtualMachine& arVM);
+Actor* BSScript_TypeTraits_ScrollItem_ExtractFromVariable(const LocalVariable& arVariable, IVirtualMachine& arVM);
 
 // The native call stub for a two-argument script function on an actor that returns a boolean.
 // Resolves the bound object, calls the native stub on it with the two arguments and stores the boolean
 // result in arRetValue. Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSScrollItemBindings(Variable_14139e0e0& arSelf,
+bool BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(LocalVariable& arSelf,
 	bool (*apStub)(IVirtualMachine*, unsigned int, Actor*, Param1*, Param2*),
 	Param1* p1, Param2* p2,
-	VirtualMachine* apVM, unsigned int auiStackID, Variable_1413e67f0& arRetValue)
+	VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_ScrollItem_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		Variable_1413e67f0 kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1, p2));
+		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1, p2));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem
 
 // @f4 0x1413e68c0
-namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_BGSScrollItemBindings {
+namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ScrollCastFunctor {
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern const void* const GameScript_ScrollCastFunctor_vftable[];
@@ -1001,7 +1001,7 @@ void ConcreteDelayFunctorFactory<ScrollCastFunctor, 22>::Create(
 }
 
 }
-}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_BGSScrollItemBindings
+}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_Create_ScrollCastFunctor
 
 // @f4 0x1413e6960
 namespace ns_BSScript_TypeTraits_ScrollItem_ExtractFromVariable {
@@ -1060,7 +1060,7 @@ void* UnpackScriptForm(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_ScrollItem_ExtractFromVariable
 
 // @f4 0x1413e6a20
-namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_BGSScrollItemBindings {
+namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_ScrollCastFunctor {
 namespace GameScript {
 namespace {
 class ScrollCastFunctor;
@@ -1077,7 +1077,7 @@ uint32_t GetFunctorTypeID(const ConcreteDelayFunctorFactory<ScrollCastFunctor, k
     return kScrollCastFunctorTypeID;
 }
 }
-}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_BGSScrollItemBindings
+}   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GetFunctorType_ScrollCastFunctor
 
 // @f4 0x1413e6a30
 namespace ns_GameScript_ScrollCastFunctor_GetType {
@@ -1095,10 +1095,10 @@ uint32_t GetFunctorTypeID(const ScrollCastFunctor*)
 }   // namespace ns_GameScript_ScrollCastFunctor_GetType
 
 // @f4 0x1413e6a40
-namespace ns_BSScript_NativeFunction2_HasStub_BGSScrollItemBindings {
+namespace ns_BSScript_NativeFunction2_HasStub_ScrollItem {
 class TESFile {
 public:
-    bool BSScript_NativeFunction2_HasStub_BGSScrollItemBindings();
+    bool BSScript_NativeFunction2_HasStub_ScrollItem();
 
     void* vtable;
 
@@ -1106,11 +1106,11 @@ public:
     void* handle;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_BGSScrollItemBindings()
+bool TESFile::BSScript_NativeFunction2_HasStub_ScrollItem()
 {
     return handle != 0;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeFunction2_HasStub_ScrollItem
 
 // @f4 0x1413e6a50
 namespace ns_GameScript_ScrollCastFunctor_IsLatent {
@@ -1137,7 +1137,7 @@ bool NiObject::BSScript_SelfTraits_ScrollItem_IsValid()
 }   // namespace ns_BSScript_SelfTraits_ScrollItem_IsValid
 
 // @f4 0x1413e6a70
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSScrollItemBindings {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_ScrollItem {
 class ScrollItem;
 class TESObjectREFR;
 
@@ -1178,7 +1178,7 @@ extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 TESObjectREFR* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSScrollItemBindings(BSScript::Variable& baseValue, void* callback, TESObjectREFR* arg1, TESObjectREFR* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(BSScript::Variable& baseValue, void* callback, TESObjectREFR* arg1, TESObjectREFR* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 namespace BSScript {
@@ -1206,9 +1206,9 @@ bool BSScript::NativeFunction2<ScrollItem, bool, TESObjectREFR*, TESObjectREFR*>
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     TESObjectREFR* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     TESObjectREFR* arg2 = 1 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSScrollItemBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_ScrollItem(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSScrollItemBindings
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_ScrollItem
 
 // @f4 0x1413e6b50
 namespace ns_BSScript_TypeTraits_ScrollItem_TypeMatches {
@@ -1218,12 +1218,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413e6b50_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413e6b50_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -1278,39 +1278,39 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSScrollItemBindings
 
 // @f4 0x142ad9910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings {
-// Static initializer: registers the exit-time teardown atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings.
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings {
+// Static initializer: registers the exit-time teardown atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings();
 int atexit_atonexit(void (*a_func)());
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings()
 {
-	atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings);
+	atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings
 
 // @f4 0x142ad9920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings
 
 // @f4 0x142ad9930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings
 
 // @f4 0x142ad9940
 namespace ns_init_DEG_15_BGSScrollItemBindings {
@@ -1338,11 +1338,11 @@ void init_DEG_1_BGSScrollItemBindings()
 // @f4 0x142ad9980
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScrollItemBindings {
 extern unsigned char EmptyIdentifierSC_BGSScrollItemBindings[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSScrollItemBindings()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSScrollItemBindings, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSScrollItemBindings, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSScrollItemBindings
 
@@ -1409,7 +1409,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings()
 
 // @f4 0x142ad9a40
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSScrollItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1417,7 +1417,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSScrollItemBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSScrollItemBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSScrollItemBindings
@@ -1470,7 +1470,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSScrollItemBindings()
 
 // @f4 0x142ad9b00
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSScrollItemBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1478,7 +1478,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBinding
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSScrollItemBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSScrollItemBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScrollItemBindings
@@ -1542,12 +1542,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1559,31 +1559,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings
 
 // @f4 0x142bf9aa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSScrollItemBindings
 
 // @f4 0x142bf9ab0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSScrollItemBindings
 
 // @f4 0x142bf9ac0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSScrollItemBindings_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSScrollItemBindings
 
 // @f4 0x142bf9ad0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSScrollItemBindings {
@@ -1613,7 +1613,7 @@ struct ScrollCastFunctorFactory
     const void* vtable;
 };
 
-extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_5[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
+extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor[];  // ConcreteDelayFunctorFactory<ScrollCastFunctor, 22> vftable
 extern ScrollCastFunctorFactory sScrollCastFunctorFactory;
 
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
@@ -1622,7 +1622,7 @@ void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  //
 // src: RTTI ConcreteDelayFunctorFactory<ScrollCastFunctor,22> (exit-time destructor of the global factory instance)
 void ScrollCastFunctorFactory_DestroyGlobal()
 {
-    sScrollCastFunctorFactory.vtable = GameScript_ConcreteDelayFunctorFactory_vftable_5;
+    sScrollCastFunctorFactory.vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
     GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
     GameScript_DelayFunctorFactory_dtor(&sScrollCastFunctorFactory);
 }

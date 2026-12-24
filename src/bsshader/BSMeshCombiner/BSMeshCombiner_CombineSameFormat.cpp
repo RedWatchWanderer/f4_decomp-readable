@@ -530,7 +530,7 @@ namespace BSGraphics
 extern BSGraphics::Renderer BSGraphics_gRenderer;  // BSGraphics::gRenderer (src: PDB 1.10.155)
 
 // BSGraphics::Renderer::GetTriShapeDataAccess for a tri shape (src: PDB 1.10.155)
-extern "C" BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(BSGraphics::Renderer* apRenderer, void* apRendererData, bool abLock);
+extern "C" BSGraphics::TriShapeDataAccess* BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(BSGraphics::Renderer* apRenderer, void* apRendererData, bool abLock);
 
 class IRendererResourceManager
 {
@@ -1014,7 +1014,7 @@ BSTriShape* BSMeshCombiner::CombineSameFormat(const DescEntry& Entry)
             for (unsigned int j = 0; j < rshapes.QSize(); j++)
             {
                 BSTriShape* pshape = rshapes[j].spShape;
-                BSGraphics::TriShapeDataAccess* paccess = BSGraphics_Renderer_GetTriShapeDataAccess_BSGraphics_TriShape_bool(&BSGraphics_gRenderer, pshape->QRendererData(), true);
+                BSGraphics::TriShapeDataAccess* paccess = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, pshape->QRendererData(), true);
                 const unsigned char* psourceVerts = static_cast<const unsigned char*>(paccess->pData);
                 const unsigned short* psourceIndices =
                     paccess->pQuery ? reinterpret_cast<const unsigned short*>(psourceVerts + paccess->uiVBSize)

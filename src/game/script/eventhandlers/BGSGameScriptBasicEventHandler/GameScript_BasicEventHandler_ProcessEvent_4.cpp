@@ -77,7 +77,7 @@ public:
 	T* pPtr;
 };
 
-class ObjectPtr_141459130
+class ObjectPtr
 {
 public:
 	void* pPtr;
@@ -102,42 +102,42 @@ public:
 };
 
 // VS2012 std::_Func_base<bool, BSScrapArray<BSScript::Variable>&>: the slots std::function calls
-class FuncBase_141459130
+class FuncBase
 {
 public:
-	virtual FuncBase_141459130* _Copy(void* apWhere) = 0;
-	virtual FuncBase_141459130* _Move(void* apWhere) = 0;
+	virtual FuncBase* _Copy(void* apWhere) = 0;
+	virtual FuncBase* _Move(void* apWhere) = 0;
 	virtual bool _Do_call(BSScrapArray<BSScript::Variable>& arArgs) = 0;
 	virtual const void* _Target_type() const = 0;
 	virtual void _Delete_this(bool abDeallocate) = 0;
 };
 
 // The argument lambda's captures (copied from the event lambda: +0x08, +0x00, +0x10)
-struct ArgsClosure_141459130
+struct ArgsClosure
 {
 	const void* pCapture0;
 	void* pCapture1;
 };
 
 // std::_Func_impl<_Callable_obj<(args lambda)>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<Variable>&>::`vftable'
-extern const void* const std_Func_impl_vftable_137[];
+extern const void* const std_Func_impl_vftable_lambda_ba86ef1f[];
 
 // std::_Callable_obj<lambda> (VS2012): the wrapped closure, built by a forwarding constructor
-struct CallableObj_141459130
+struct CallableObj
 {
-	template <class T> CallableObj_141459130(T&& aVal) : kObject(static_cast<T&&>(aVal)) {}
-	ArgsClosure_141459130 kObject;
+	template <class T> CallableObj(T&& aVal) : kObject(static_cast<T&&>(aVal)) {}
+	ArgsClosure kObject;
 };
 
 // std::_Func_impl<_Callable_obj<lambda>, BSTThreadScrapSTLAllocator<void>, ...> (vptr, callee, allocator)
-struct FuncImpl_141459130
+struct FuncImpl
 {
-	typedef BSTThreadScrapSTLAllocator<FuncImpl_141459130> Myalty;
+	typedef BSTThreadScrapSTLAllocator<FuncImpl> Myalty;
 
-	FuncImpl_141459130(ArgsClosure_141459130& arVal, const Myalty& arAx = Myalty()) : pVtbl(std_Func_impl_vftable_137), kCallee(arVal), kMyal(arAx) {}
+	FuncImpl(ArgsClosure& arVal, const Myalty& arAx = Myalty()) : pVtbl(std_Func_impl_vftable_lambda_ba86ef1f), kCallee(arVal), kMyal(arAx) {}
 
 	const void* const* pVtbl;
-	CallableObj_141459130 kCallee;
+	CallableObj kCallee;
 	Myalty kMyal;
 };
 
@@ -147,7 +147,7 @@ class BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)>
 {
 public:
 	template <class Alloc>
-	BSTThreadScrapFunction(ArgsClosure_141459130 aFunc, const Alloc& aAx)
+	BSTThreadScrapFunction(ArgsClosure aFunc, const Alloc& aAx)
 	{
 		Reset_alloc(aFunc, aAx);
 	}
@@ -158,27 +158,27 @@ public:
 
 private:
 	template <class Alloc>
-	void Reset_alloc(ArgsClosure_141459130& aVal, Alloc aAx)
+	void Reset_alloc(ArgsClosure& aVal, Alloc aAx)
 	{
 		Do_alloc(aVal, aAx);
 	}
 	template <class Alloc>
-	void Do_alloc(ArgsClosure_141459130& aVal, Alloc aAx)
+	void Do_alloc(ArgsClosure& aVal, Alloc aAx)
 	{
 		void* pVptr = 0;
-		FuncImpl_141459130* pPtr = 0;
-		if (sizeof (FuncImpl_141459130) <= sizeof (kSpace))
+		FuncImpl* pPtr = 0;
+		if (sizeof (FuncImpl) <= sizeof (kSpace))
 		{
 			pVptr = &kSpace;
-			pPtr = ::new (pVptr) FuncImpl_141459130(aVal);
+			pPtr = ::new (pVptr) FuncImpl(aVal);
 		}
 		else
 		{
-			typename Alloc::template rebind<FuncImpl_141459130>::other kAl = aAx;
+			typename Alloc::template rebind<FuncImpl>::other kAl = aAx;
 			pVptr = kAl.allocate(1);
-			pPtr = ::new (pVptr) FuncImpl_141459130(aVal, kAl);
+			pPtr = ::new (pVptr) FuncImpl(aVal, kAl);
 		}
-		pImpl = reinterpret_cast<FuncBase_141459130*>(pPtr);
+		pImpl = reinterpret_cast<FuncBase*>(pPtr);
 	}
 	void Tidy()
 	{
@@ -198,7 +198,7 @@ private:
 		double dAlign;
 		char cPad[0x18];
 	} kSpace;
-	FuncBase_141459130* pImpl;
+	FuncBase* pImpl;
 };
 
 // The filter argument, left empty here
@@ -219,7 +219,7 @@ private:
 		double dAlign;
 		char cPad[0x18];
 	} kSpace;
-	FuncBase_141459130* pImpl;
+	FuncBase* pImpl;
 };
 
 class GameVM
@@ -231,7 +231,7 @@ public:
 		const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& aspCallback) const;
 };
 
-class HandlePolicy_141459130
+class HandlePolicy
 {
 public:
 	virtual void v00();
@@ -244,52 +244,52 @@ public:
 	virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject);
 };
 
-struct Form_141459130
+struct Form
 {
 	char pad00[0x1a];
 	unsigned char ucFormType;
 	unsigned int GetFormType() const { return ucFormType; }
 };
 
-extern Form_141459130* pPlayer_2;
+extern Form* pPlayer_2;
 extern BSFixedString sOnPlayerFireWeaponEventC;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
-struct MemoryContextScope_141459130
+struct MemoryContextScope
 {
-	MemoryContextScope_141459130(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-	~MemoryContextScope_141459130() { etMemContextS_2 = uiPrevious; }
+	MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+	~MemoryContextScope() { etMemContextS = uiPrevious; }
 	unsigned int uiPrevious;
 };
 
-struct HandlerBase_141459130
+struct HandlerBase
 {
 	virtual void v00();
 	char pad08[0x18];
 };
 
-struct EventSink_141459130
+struct EventSink
 {
-	virtual int GameScript_BasicEventHandler_ProcessEvent_BGSGameScriptBasicEventHandler_3(const void* apEvent, void* apSource) = 0;
+	virtual int GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerFireWeaponEvent(const void* apEvent, void* apSource) = 0;
 };
 
-struct Handler_141459130 : HandlerBase_141459130, EventSink_141459130
+struct Handler : HandlerBase, EventSink
 {
-	virtual int GameScript_BasicEventHandler_ProcessEvent_BGSGameScriptBasicEventHandler_3(const void* apEvent, void* apSource);
+	virtual int GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerFireWeaponEvent(const void* apEvent, void* apSource);
 
 	char pad40[0x1d0];
 	GameVM* pGameVM;
 	char pad200[0x8];
-	HandlePolicy_141459130* pPolicy;
+	HandlePolicy* pPolicy;
 };
 
 // src: PC_PDB_2019 0x141459130
-int Handler_141459130::GameScript_BasicEventHandler_ProcessEvent_BGSGameScriptBasicEventHandler_3(const void* apEvent, void*)
+int Handler::GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerFireWeaponEvent(const void* apEvent, void*)
 {
-	MemoryContextScope_141459130 kContext(0x12);
+	MemoryContextScope kContext(0x12);
 	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(pPlayer_2->GetFormType(), pPlayer_2);
 	BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
-	ArgsClosure_141459130 kArgs = { apEvent, static_cast<HandlerBase_141459130*>(this) };
+	ArgsClosure kArgs = { apEvent, static_cast<HandlerBase*>(this) };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 	pGameVM->SendEventToObjectAndRelated(uiHandle, sOnPlayerFireWeaponEventC, kFunc, kFilter, spCallback);

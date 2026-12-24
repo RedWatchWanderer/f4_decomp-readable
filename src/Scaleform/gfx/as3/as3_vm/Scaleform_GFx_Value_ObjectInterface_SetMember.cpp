@@ -716,7 +716,7 @@ namespace Scaleform
     }
 }
 
-extern "C" const char string_2421[];
+extern "C" const char str_Property_0_already_exists_as_a_DisplayOb[];
 
 class Scaleform::GFx::Value::ObjectInterface
 {
@@ -756,7 +756,7 @@ bool Scaleform::GFx::Value::ObjectInterface::SetMember(void* pdata, const char* 
             if (AS3::SPtr<AS3::Object>(avmChild->GetAS3Obj()))
             {
                 String errMsg;
-                Format(MsgFormat::Sink(errMsg), string_2421, memberName);
+                Format(MsgFormat::Sink(errMsg), str_Property_0_already_exists_as_a_DisplayOb, memberName);
                 root->Output(AS3::FlashUI::Output_Warning, errMsg.ToCStr());
                 return false;
             }

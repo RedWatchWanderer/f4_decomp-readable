@@ -201,17 +201,17 @@ BSTriShape *CreateTriShape(unsigned int auiNumTriangles, unsigned short *apIndic
 
 // The cloning process's two scatter tables (clone map and processed map): their table destructors, their empty-table
 // terminators, and the NiObjectNET copy defaults and unit scale the constructor reads.
-extern void BSTScatterTableBase_dtor_BGSGrassManager(void *pTable);
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(void *pTable);
-extern char BSTScatterTableKernel_deadbeef_38;
-extern char BSTScatterTableKernel_deadbeef_39;
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void *pTable);
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *pTable);
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern unsigned int NiObjectNET_ms_eCopyType;
 extern char NiObjectNET_ms_cAppendCharacter;
 extern const NiPoint3 NiPoint3_UNIT_ALL;
 
 struct CloneMap {
-  CloneMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_38), pTable(0) {}
-  ~CloneMap() { BSTScatterTableBase_dtor_BGSGrassManager(&uiPad08); }
+  CloneMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), pTable(0) {}
+  ~CloneMap() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&uiPad08); }
   unsigned char pad_0000[8];
   unsigned int uiPad08;
   unsigned int uiSize;
@@ -222,8 +222,8 @@ struct CloneMap {
   void *pTable;
 };
 struct ProcessMap {
-  ProcessMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_39), pTable(0) {}
-  ~ProcessMap() { BSTScatterTableBase_dtor_BGSGrassManager_2(&uiPad08); }
+  ProcessMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_NiObject_bool_256), pTable(0) {}
+  ~ProcessMap() { BSTScatterTableBase_dtor_NiObject_bool_256(&uiPad08); }
   unsigned char pad_0000[8];
   unsigned int uiPad08;
   unsigned int uiSize;

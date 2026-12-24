@@ -262,7 +262,7 @@ public:
     Projectile* pCameraProjectile;
     Projectile* pCameraProjectileAlt;
 };
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 class Explosion;
 namespace MovementUtils {
 float ComputeHeadingFromVector(const NiPoint3& aVector);
@@ -525,7 +525,7 @@ void MissileProjectile::UpdateImpl(float afDelta)
         } else {
             if (hdesiredTarget.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && aimAtLocation != NiPoint3_INFINITY_POINT3) {
                 NiPoint3 toTarget = aimAtLocation - data.Location;
-                VATS* pVATS = BSTSingletonSDMBase_pinstanceS_57;
+                VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
                 if (pVATS->eMode == 1 && (this == pVATS->pCameraProjectile || this == pVATS->pCameraProjectileAlt)) {
                     BGSCameraShot* pCamera = pVATS->GetCurrentCamera();
                     if (!GetFlag(31)) {

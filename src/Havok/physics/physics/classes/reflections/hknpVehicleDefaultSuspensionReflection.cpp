@@ -57,37 +57,37 @@ void hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters() {
 }   // namespace ns_hkArrayUtil_destruct_hknpVehicleSuspension_SuspensionWheelParameters
 
 // @f4 0x141e08e50
-namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspensionReflection {
+namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspension {
 // Empty stub: returns immediately without touching any state.
-void hkArrayUtil_destruct_hknpVehicleDefaultSuspensionReflection() {
+void hkArrayUtil_destruct_hknpVehicleDefaultSuspension() {
 }
-}   // namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspensionReflection
+}   // namespace ns_hkArrayUtil_destruct_hknpVehicleDefaultSuspension
 
 // @f4 0x141e08e60
-namespace ns_hkArray_ctor_hknpVehicleDefaultSuspensionReflection {
+namespace ns_hkArray_ctor_hknpVehicleSuspension {
 struct Obj
 {
-    void* hkArray_ctor_hknpVehicleDefaultSuspensionReflection();
+    void* hkArray_ctor_hknpVehicleSuspension();
 };
 
-void* Obj::hkArray_ctor_hknpVehicleDefaultSuspensionReflection()
+void* Obj::hkArray_ctor_hknpVehicleSuspension()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hknpVehicleDefaultSuspensionReflection
+}   // namespace ns_hkArray_ctor_hknpVehicleSuspension
 
 // @f4 0x141e08e70
-namespace ns_hkArray_ctor_hknpVehicleDefaultSuspensionReflection_2 {
+namespace ns_hkArray_ctor_hknpVehicleDefaultSuspension {
 struct Obj
 {
-    void* hkArray_ctor_hknpVehicleDefaultSuspensionReflection_2();
+    void* hkArray_ctor_hknpVehicleDefaultSuspension();
 };
 
-void* Obj::hkArray_ctor_hknpVehicleDefaultSuspensionReflection_2()
+void* Obj::hkArray_ctor_hknpVehicleDefaultSuspension()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hknpVehicleDefaultSuspensionReflection_2
+}   // namespace ns_hkArray_ctor_hknpVehicleDefaultSuspension
 
 // @f4 0x141e08e80
 namespace ns_hkArrayBase_hknpVehicleSuspension_SuspensionWheelParameters_ctor {
@@ -152,7 +152,7 @@ Object* hknpVehicleSuspension_ctor(Object* apArg1)
 }   // namespace ns_hknpVehicleSuspension_ctor
 
 // @f4 0x141e08ec0
-namespace ns_hkArray_dtor_hknpVehicleDefaultSuspensionReflection {
+namespace ns_hkArray_dtor_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08ec0)
 
 struct hkMemoryAllocator {
@@ -187,10 +187,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpVehicleDefaultSuspensionReflection
+}   // namespace ns_hkArray_dtor_hknpVehicleSuspension
 
 // @f4 0x141e08f20
-namespace ns_hkArray_dtor_hknpVehicleDefaultSuspensionReflection_2 {
+namespace ns_hkArray_dtor_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e08f20)
 
 struct hkMemoryAllocator {
@@ -225,13 +225,13 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpVehicleDefaultSuspensionReflection_2
+}   // namespace ns_hkArray_dtor_hknpVehicleDefaultSuspension
 
 // @f4 0x141e08fa0
 namespace ns_hknpVehicleDefaultSuspension_dtor {
 class Allocator;
 
-class Allocator_141e08fa0 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -263,7 +263,7 @@ static void FreeBlock(BufferBlock* block, uint32_t itemSize)
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * itemSize;
-        Allocator_141e08fa0* allocator = reinterpret_cast<Allocator_141e08fa0*>(&hkContainerHeapAllocator_s_alloc);
+        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(block->data, bytes);
     }
     block->data = 0;
@@ -282,7 +282,7 @@ void hknpVehicleDefaultSuspension_dtor(DoubleBuffer* object)
 namespace ns_hknpVehicleSuspension_dtor {
 class Allocator;
 
-class Allocator_141e09040 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -313,7 +313,7 @@ void hknpVehicleSuspension_dtor(BufferEntry* object)
     {
         uint32_t entryCount = static_cast<uint32_t>(object->count) & 0x3fffffffu;
         uint32_t bytes = entryCount * 48;
-        Allocator_141e09040* allocator = reinterpret_cast<Allocator_141e09040*>(&hkContainerHeapAllocator_s_alloc);
+        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(object->entries, bytes);
     }
     object->entries = 0;
@@ -462,7 +462,7 @@ hknpVehicleDefaultSuspension* hknpVehicleDefaultSuspension_scalar_deleting_dtor(
 }   // namespace ns_hknpVehicleDefaultSuspension_scalar_deleting_dtor
 
 // @f4 0x141e09250
-namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection {
+namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x141e09250
 
 struct hkMemoryAllocator {
@@ -487,10 +487,10 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleSuspension
 
 // @f4 0x141e092a0
-namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection_2 {
+namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x141e092a0
 
 struct hkMemoryAllocator {
@@ -515,10 +515,10 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection_2
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleDefaultSuspension
 
 // @f4 0x141e09310
-namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection {
+namespace ns_hkArray_clearAndDeallocate_hknpVehicleSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09310)
 
 struct hkMemoryAllocator {
@@ -553,10 +553,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleSuspension
 
 // @f4 0x141e09370
-namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspension {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09370)
 
 struct hkMemoryAllocator {
@@ -591,7 +591,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspensionReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleDefaultSuspension
 
 // @f4 0x142b128c0
 namespace ns_init_hknpVehicleDefaultSuspensionClass {

@@ -28,7 +28,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void* options, bool enabled);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void* options, bool enabled);
 };
 typedef HttpRequest<Callback<UgcAuthorResultType,HttpResponseInfo> > UgcListFollowedAuthorRequestBase;
 class UgcListFollowedAuthorRequest : public UgcListFollowedAuthorRequestBase {
@@ -42,7 +42,7 @@ UgcListFollowedAuthorRequest::UgcListFollowedAuthorRequest(const void* options, 
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(options, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
 }
 }
 }   // namespace ns_bnet_UgcListFollowedAuthorRequest_ctor

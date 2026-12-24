@@ -19,7 +19,7 @@
 // Our names include Cursors, QueryBuffer, the QueryShape constructor layers, ReadAccess,
 // the flag labels for request kinds, the small accessors and the scalar loop variables.
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread-local memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread-local memory context
 extern const uint32_t hknpBSCustomCollisionFilter_QueryFilterValueSC;
 
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
@@ -35,12 +35,12 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT memContext, bool /*overridable*/, const char* /*apFile*/, int /*aiLine*/)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (uint32_t)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (uint32_t)memContext;
     }
     ~AutoMemContext()
     {
-        etMemContextS_2 = (uint32_t)iOldMemContext;
+        etMemContextS = (uint32_t)iOldMemContext;
     }
 
 private:
@@ -426,9 +426,9 @@ struct QueryBuffer {
     T& operator[](uint64_t index) { return entries[index]; }
 };
 
-extern QueryBuffer<bhkCollisionQueryRequest, 256> RayCastRequestA_2;
+extern QueryBuffer<bhkCollisionQueryRequest, 256> RayCastRequestA;
 extern QueryBuffer<bhkCollisionQueryRequest, 256> ShapeCastRequestA;
-extern QueryBuffer<bhkCollisionQueryRequest, 256> ClosestRequestA_2;
+extern QueryBuffer<bhkCollisionQueryRequest, 256> ClosestRequestA;
 extern QueryBuffer<hknpCollisionResult, 256> RayCastResultA;
 extern QueryBuffer<hknpCollisionResult, 256> ShapeCastResultA;
 extern QueryBuffer<hknpCollisionResult, 256> ClosestResultA;
@@ -746,9 +746,9 @@ void Process(bhkWorld& arWorld)
         for (uint32_t i = 0; i < numRay && !full; ++i) {
             hknpRayCastQuery castQuery;
             uint8_t slot = (uint8_t)rayIndex;
-            if (RayCastRequestA_2[slot].InitializeCommand(castQuery)) {
-                InitializeCollisionFilter(castQuery, RayCastRequestA_2[slot], arWorld, customFilterA);
-                uint32_t count = RayCastRequestA_2[slot].GetResultCount();
+            if (RayCastRequestA[slot].InitializeCommand(castQuery)) {
+                InitializeCollisionFilter(castQuery, RayCastRequestA[slot], arWorld, customFilterA);
+                uint32_t count = RayCastRequestA[slot].GetResultCount();
                 uint64_t previousCount = rayCount;
                 if (count + rayOffset > 0x100) {
                     rayCount += 0x100 - (uint64_t)rayOffset;
@@ -761,7 +761,7 @@ void Process(bhkWorld& arWorld)
                     castQuery.m_flags.setAll(hkcdRayQueryFlags::ENABLE_INSIDE_HITS);
                     rayCastQueryA.pushBack(castQuery);
                     rayCastResultSizeA.pushBack(count);
-                    RayCastRequestA_2[slot].SetResultIndex(rayOffset);
+                    RayCastRequestA[slot].SetResultIndex(rayOffset);
                 } else {
                     rayCount = previousCount;
                     full = true;
@@ -846,9 +846,9 @@ void Process(bhkWorld& arWorld)
             uint8_t slot = (uint8_t)closestIndex;
             hknpClosestPointsQuery closestQuery;
             hkTransformf queryTransf;
-            if (bhkCollisionQueryRequest_InitializeCommand(&ClosestRequestA_2[slot], closestQuery, queryTransf, localQueryObjectA)) {
-                InitializeCollisionFilter(closestQuery, ClosestRequestA_2[slot], arWorld, customFilterA);
-                uint32_t count = ClosestRequestA_2[slot].GetResultCount();
+            if (bhkCollisionQueryRequest_InitializeCommand(&ClosestRequestA[slot], closestQuery, queryTransf, localQueryObjectA)) {
+                InitializeCollisionFilter(closestQuery, ClosestRequestA[slot], arWorld, customFilterA);
+                uint32_t count = ClosestRequestA[slot].GetResultCount();
                 uint64_t previousCount = closestCount;
                 if (count + closestOffset > 0x100) {
                     closestCount += 0x100 - (uint64_t)closestOffset;
@@ -861,7 +861,7 @@ void Process(bhkWorld& arWorld)
                     closestPointsQueryA.pushBack(closestQuery);
                     closestPointResultSizeA.pushBack(count);
                     closestPointsTransfA.pushBack(queryTransf);
-                    ClosestRequestA_2[slot].SetResultIndex(closestOffset);
+                    ClosestRequestA[slot].SetResultIndex(closestOffset);
                 } else {
                     closestCount = previousCount;
                     full = true;
@@ -923,8 +923,8 @@ void Process(bhkWorld& arWorld)
     ullRayCastRequestedBegin[2].processedEnd = first + closestProcessed;
     if (closestPointsQueryA.getSize() != 0) {
         for (uint64_t k = first; k < ullRayCastRequestedBegin[2].processedEnd; ++k) {
-            if (ClosestRequestA_2[static_cast<uint8_t>(k)].GetQueryType() != bhkCollisionQueryRequest::CANCELLED) {
-                ClosestRequestA_2[static_cast<uint8_t>(k)].spShape = (const hknpShape*)0;
+            if (ClosestRequestA[static_cast<uint8_t>(k)].GetQueryType() != bhkCollisionQueryRequest::CANCELLED) {
+                ClosestRequestA[static_cast<uint8_t>(k)].spShape = (const hknpShape*)0;
             }
         }
         ullRayCastRequestedBegin[2].first = ullRayCastRequestedBegin[2].processedEnd;

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "hkPlanarPrelude.h"
+#include <stdint.h>
 
 // @f4 0x1414b0010
 namespace ns_BSSubBehaviorUtils_IDValidForSubGraphData {
@@ -76,12 +77,23 @@ Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, 
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor
 
 // @f4 0x1414b00b0
-namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode {
-void* BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int(void* a, void* b, void* c, void* d, unsigned int e);
+namespace ns_BSCRC32_GenerateCRC_BSSubBehaviorUtils {
+void* BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(void* a, void* b, void* c, void* d, unsigned int e);
 
-// src: reasoned; BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int with a zero fifth argument. Name unknown.
-void* BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode(void* a, void* b, void* c, void* d)
+// src: reasoned; BSCRC32_GenerateCRC_char_uint64_ForceCaseMode with a zero fifth argument. Name unknown.
+void* BSCRC32_GenerateCRC_BSSubBehaviorUtils(void* a, void* b, void* c, void* d)
 {
-    return BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int(a, b, c, d, 0);
+    return BSCRC32_GenerateCRC_char_uint64_ForceCaseMode(a, b, c, d, 0);
 }
-}   // namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode
+}   // namespace ns_BSCRC32_GenerateCRC_BSSubBehaviorUtils
+
+// @f4 0x142adfc10
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorUtils {
+extern unsigned char EmptyIdentifierSC_BSSubBehaviorUtils[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorUtils()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSSubBehaviorUtils, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSSubBehaviorUtils

@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <intrin.h>
+#include <stdint.h>
 
 // @f4 0x1419cbda0
 namespace ns_finishLoadedObjecthkbGeneratorPartitionInfo {
@@ -79,3 +80,16 @@ int64_t hkbGeneratorPartitionInfo_scalar_deleting_dtor(int64_t argument1,uint64_
   return argument1;
 }
 }   // namespace ns_hkbGeneratorPartitionInfo_scalar_deleting_dtor
+
+// @f4 0x142ae5f40
+namespace ns_init_hkbGeneratorPartitionInfoClass {
+extern unsigned char hkbGeneratorPartitionInfo_Members[];
+extern unsigned char hkbGeneratorPartitionInfoClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbGeneratorPartitionInfoClass()
+{
+    hkClass_ctor(hkbGeneratorPartitionInfoClass, "hkbGeneratorPartitionInfo", 0, 40, 0, 0, 0, 0, hkbGeneratorPartitionInfo_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbGeneratorPartitionInfoClass

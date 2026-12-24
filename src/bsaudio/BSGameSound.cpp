@@ -1,4 +1,5 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -320,7 +321,7 @@ struct Object2
     int m8; // +0x8
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern uint32_t BSGameSound_vftable[];
@@ -330,7 +331,7 @@ void* BSGameSound_ctor(Object* apArg1, Object2* apArg2)
     apArg1->m0 = BSGameSound_vftable;
     (&apArg1->m8)[0] = 0x80000000;
     BSTArrayBase_ctor(&apArg1->m28, apArg2);
-    apArg1->m30 = NiPoint3_ZERO_2;
+    apArg1->m30 = NiPoint3_ZERO;
     (&apArg1->m34)[0] = NiPoint3_ZERO_y;
     (&apArg1->m38)[0] = NiPoint3_ZERO_z;
     (&apArg1->m48)[0] = (&apArg2->m0)[0];
@@ -356,6 +357,116 @@ void* BSGameSound_ctor(Object* apArg1, Object2* apArg2)
     return apArg1;
 }
 }   // namespace ns_BSGameSound_ctor
+
+// @f4 0x141aef1a0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSGameSound_dtor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141aef1a0 (declaration types; members are read and written at byte offsets)
+// BSGameSound::~BSGameSound(void) (symbols file); callees SoundMessageList's destructor (0x141aee560, a jump to
+// SoundMessageList::Clear), BSTSmallArrayHeapAllocatorCore::Deallocate, BSTArrayBase::~BSTArrayBase
+
+// reference counted at +8, deleted through its virtual destructor
+class RefCounted
+{
+public:
+    virtual ~RefCounted() throw();
+
+    volatile long refCount;  // 08
+};
+
+template <class T>
+class SmartPointer
+{
+public:
+    ~SmartPointer() throw()
+    {
+        T* ptr = m_ptr;
+        if (ptr) {
+            if (_InterlockedDecrement(&ptr->refCount) == 0) {
+                delete ptr;
+            }
+        }
+    }
+
+    SmartPointer& operator=(T* a_ptr) throw()
+    {
+        T* old = m_ptr;
+        if (old != a_ptr) {
+            m_ptr = a_ptr;
+            if (old) {
+                if (_InterlockedDecrement(&old->refCount) == 0) {
+                    delete old;
+                }
+            }
+        }
+        return *this;
+    }
+
+    T* m_ptr;
+};
+
+// src: RTTI (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate() throw();
+
+    uint32_t capacity : 31;   // 00
+    uint32_t local : 1;
+    union
+    {
+        void* heap;           // 08
+        char buffer[0x18];
+    };
+};
+
+// BSTSmallArray<T, N>: the small-buffer allocator, then the element count
+template <class T>
+class LocalBSTSmallArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase
+{
+public:
+    ~LocalBSTSmallArray() throw()
+    {
+        if (QBuffer()) {
+            Deallocate();
+            size = 0;
+        }
+    }
+
+    void* QBuffer() { return local ? (void*)buffer : heap; }
+};
+
+// SoundMessageList: its destructor clears the list
+class LocalSoundMessageList
+{
+public:
+    ~LocalSoundMessageList() throw() { SoundMessageList_dtor(); }
+
+    void SoundMessageList_dtor() throw();
+
+    uint64_t unk00[2];
+};
+
+// src: RTTI
+class BSGameSound
+{
+public:
+    virtual ~BSGameSound();
+
+    LocalBSTSmallArray<void*> unk08;               // 08
+    uint8_t unk30[0x28];                               // 30
+    LocalSoundMessageList unk58;                   // 58
+    SmartPointer<RefCounted> unk68;  // 68
+};
+
+BSGameSound::~BSGameSound()
+{
+    unk68 = 0;
+}
+}   // namespace ns_BSGameSound_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141aef240
 namespace ns_BSGameSound_QueueMessage {
@@ -517,7 +628,7 @@ struct BSGameSound
     void Copy(BSGameSound& source);
 };
 
-void BSTArray_CopyTo_BGSCompoundSoundDef(SoundDescriptor* source, SoundDescriptor* destination);
+void BSTArray_CopyTo_BSAudioMonitor(SoundDescriptor* source, SoundDescriptor* destination);
 
 void BSGameSound::Copy(BSGameSound& source)
 {
@@ -544,7 +655,7 @@ void BSGameSound::Copy(BSGameSound& source)
     position = source.position;
     velocity = source.velocity;
     orientation = source.orientation;
-    BSTArray_CopyTo_BGSCompoundSoundDef(source.Descriptor(), Descriptor());
+    BSTArray_CopyTo_BSAudioMonitor(source.Descriptor(), Descriptor());
 }
 }   // namespace ns_BSGameSound_Copy
 
@@ -1374,7 +1485,7 @@ unsigned short BSGameSound::Calc2DAttenuation() const
 }   // namespace ns_BSGameSound_Calc2DAttenuation
 
 // @f4 0x141aefa70
-namespace ns_FindFirstGreaterThanSorted_BSGameSound {
+namespace ns_FindFirstGreaterThanSorted_uint {
 // src: PC_PDB_2019 0x141aefa70
 // FindFirstGreaterThanSorted<unsigned int,ArrayQuickSortFunctor<unsigned int>,BSTArrayHeapAllocator,unsigned int>
 // (BSAudio/BSGameSound.cpp)
@@ -1417,7 +1528,7 @@ unsigned int FindFirstGreaterThanSorted(const BSTArray<T, Allocator>& arArray, c
 }
 
 template unsigned int FindFirstGreaterThanSorted<unsigned int, ArrayQuickSortFunctor<unsigned int>, BSTArrayHeapAllocator, unsigned int>(const BSTArray<unsigned int, BSTArrayHeapAllocator>&, const unsigned int&, const ArrayQuickSortFunctor<unsigned int>&);
-}   // namespace ns_FindFirstGreaterThanSorted_BSGameSound
+}   // namespace ns_FindFirstGreaterThanSorted_uint
 
 // @f4 0x141aefb10
 namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator {
@@ -1473,7 +1584,7 @@ int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocato
 }   // namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator
 
 // @f4 0x141aefc20
-namespace ns_BSTSmartPointer_operator_assign_BSAudioDataSrcBase {
+namespace ns_BSTSmartPointer_operator_assign_BSGameSound {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -1484,11 +1595,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_BSAudioDataSrcBase(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_BSGameSound(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSAudioDataSrcBase(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -1500,7 +1611,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSAudioDataSrcBase(RefObject* ot
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSAudioDataSrcBase
+}   // namespace ns_BSTSmartPointer_operator_assign_BSGameSound
 
 // @f4 0x141aefc60
 namespace ns_BSGameSound_scalar_deleting_dtor {

@@ -21,7 +21,7 @@ void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
 // shared end-of-chain marker of the scatter tables
-extern char BSTScatterTableKernel_deadbeef_46[];
+extern char BSTScatterTableKernel_deadbeef_PowerUtils_GridConnection[];
 
 struct BSTScatterTableDefaultKVStorage {
 };
@@ -215,7 +215,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_46)) { this->entries = 0; }
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_PowerUtils_GridConnection)) { this->entries = 0; }
 
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
     {
@@ -269,13 +269,13 @@ public:
     void ForEach(const F& functor) const
     {
         SetForEachConstShimFunctor<F> shim(functor);
-        table.BSTScatterTableBase_ForEachImpl_Workshop_5(shim);
+        table.BSTScatterTableBase_ForEachImpl_lambda_a291ff69(shim);
     }
 
     uint64_t unk00;
     struct Table : BSTScatterTableBase<BSTScatterTableTraits<K, K, BSTSetKeyValuePolicy, HashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, K, BSTSetKeyValuePolicy> >, 8> > {
-        void BSTScatterTableBase_ForEachImpl_Workshop_5(SetForEachConstShimFunctor<PowerUtils::CollectNodesLambda>& shim) const;
+        void BSTScatterTableBase_ForEachImpl_lambda_a291ff69(SetForEachConstShimFunctor<PowerUtils::CollectNodesLambda>& shim) const;
     } table;
 };
 

@@ -1,382 +1,170 @@
 // Functions of bsscript/BSScriptStack in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "BSTArray.h"
 #include <intrin.h>
+#include <stdint.h>
 
-// @f4 0x1427053e0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSScript_Stack_DumpDebugInfo_BSScriptStack {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-int BSsprintf(char* apBuffer, unsigned __int64 auiSize, const char* apFormat, ...);
-
-namespace BSStringPool
-{
-    class Entry;
-}
-
-// src: PDB 1.10.155 (class BSFixedString, member pData, the constructors, the destructor and QString; the
-// size, 0x8; the shared header does not declare its members yet)
+// @f4 0x1427074b0
+namespace ns_BSScript_BuildUnlinkedFunction {
+// The engine's interned string handle.  src: modding community
 class BSFixedString
 {
 public:
-    BSFixedString();
+    BSFixedString(const BSFixedString& other);
     ~BSFixedString();
-    const char* QString() const;
+    BSFixedString& operator=(const char* string);
 
-    BSStringPool::Entry* pData;   // 0x00
+    const char* data;
 };
 
-// src: PDB 1.10.155 (struct BSIntrusiveRefCounted, member uiRefCount, IncRef and DecRef; the size, 0x4)
-struct BSIntrusiveRefCounted
-{
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+void BSTArrayBase_ctor(BSTArrayBase* base);   // BSTArrayBase constructor
+void BSTArrayBase_dtor(BSTArrayBase* base);   // BSTArrayBase destructor
 
-    unsigned int uiRefCount;   // 0x00
-};
-
-// src: PDB 1.10.155 (struct template BSTSmartPointerIntrusiveRefCount, Acquire and Release with their parameter)
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
+// BSScrapArray<BSFixedString>.
+struct NameArray
 {
-    static T* Acquire(T* apPtr)
+    BSScrapArrayAllocator allocator;   // 0x00
+    BSTArrayBase base;                 // 0x18
+
+    NameArray()
     {
-        if (apPtr) apPtr->IncRef();
-        return apPtr;
+        allocator.heap = 0;
+        allocator.data = 0;
+        allocator.capacity = 0;
+        BSTArrayBase_ctor(&base);
     }
-
-    static void Release(T* apPtr)
+    ~NameArray()
     {
-        if (apPtr && apPtr->DecRef() == 0)
-            delete apPtr;
-    }
-};
-
-// src: PDB 1.10.155 (class template BSTSmartPointer, member pPtr, the default and copy constructors, the
-// destructor, GetPtr and operator->; the size, 0x8)
-template <class T, template <class> class RefCountPolicy>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& arOther) { pPtr = RefCountPolicy<T>::Acquire(arOther.pPtr); }
-    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
-
-    T* GetPtr() const { return pPtr; }
-    T* operator->() const { return pPtr; }
-
-    T* pPtr;   // 0x00
-};
-
-// src: PDB 1.10.155 (class template BSTArray over its allocator and base: the default constructor, the
-// destructor, Clear with its parameter and operator[]; the bases at 0x0 and 0x18)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray() { Clear(true); }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    void Clear(bool abFreeMemory)
-    {
-        T* pElement = static_cast<T*>(this->QBuffer());
-        if (pElement)
+        BSFixedString* items = (BSFixedString*)allocator.data;
+        if (items)
         {
-            const unsigned int uiCount = size;
-            for (unsigned int uiElement = 0; uiElement < uiCount; ++uiElement)
+            uint32_t count = base.size;
+            if (count)
             {
-                pElement->~T();
-                ++pElement;
+                uint64_t n = count;
+                do
+                {
+                    items->~BSFixedString();
+                    ++items;
+                } while (--n);
             }
-            if (abFreeMemory) this->Deallocate();
-            size = 0;
+            allocator.Deallocate();
+            base.size = 0;
         }
+        BSTArrayBase_dtor(&base);
     }
 };
 
-// src: PDB 1.10.155 (class template BSScrapArray, base BSTArray<T, BSScrapArrayAllocator> at 0x0; the size, 0x20)
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+// A reference-counted list node with a name.
+class Node
 {
 public:
-    BSScrapArray() {}
+    virtual ~Node();
+    volatile long refCount;            // 0x08
+    BSFixedString name;                // 0x10
+    Node* next;              // 0x18
 };
 
-namespace BSScript
+// Strong pointer to a node.
+struct NodePtr
 {
-    class IComplexType;
-    class ObjectTypeInfo;
+    Node* object;
 
-    // src: PDB 1.10.155 (class TypeInfo, the union member uData and its members, the enumeration RawType with
-    // its enumerators, the default constructor and GetRawType; the size, 0x8)
-    class TypeInfo
+    explicit NodePtr(Node* p) : object(p)
     {
-    public:
-        enum RawType
+        if (object)
+            _InterlockedIncrement(&object->refCount);
+    }
+    ~NodePtr()
+    {
+        if (object && _InterlockedDecrement(&object->refCount) == 0)
+            delete object;
+    }
+    NodePtr& operator=(Node* p)
+    {
+        if (p != object)
         {
-            NONE = 0,
-            OBJECT = 1,
-            STRING = 2,
-            INT = 3,
-            FLOAT = 4,
-            BOOL = 5,
-            VAR = 6,
-            STRUCT = 7,
-            TYPE_MAX = 8,
-            ARRAY_TYPE_START = 10,
-            ARRAY_OBJECT = 11,
-            ARRAY_STRING = 12,
-            ARRAY_INT = 13,
-            ARRAY_FLOAT = 14,
-            ARRAY_BOOL = 15,
-            ARRAY_VAR = 0x10,
-            ARRAY_STRUCT = 0x11,
-            ARRAY_TYPE_MAX = 0x12,
-            RAWTYPE_FORCE_UINT32_SIZE = -1
-        };
-
-        TypeInfo()
-        {
-            uData.pComplexTypeInfo = 0;
-            uData.eRawType = NONE;
+            Node* old = object;
+            object = p;
+            if (p)
+                _InterlockedIncrement(&p->refCount);
+            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                delete old;
         }
+        return *this;
+    }
+};
 
-        RawType GetRawType() const;
+void BSScript_ObjectTypeInfo_GetVariableNameArray(Node* node, NameArray* names);
 
-        union
+class Source
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual const BSFixedString& GetName();     // 0x10
+    virtual void Unk03(); virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
+    virtual void Unk08();
+    virtual bool IsDefault();                   // 0x48
+};
+
+class Target
+{
+public:
+    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04();
+    virtual void Unk05(); virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
+    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
+    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
+    virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23(); virtual void Unk24();
+    virtual void Unk25(); virtual void Unk26(); virtual void Unk27(); virtual void Unk28(); virtual void Unk29();
+    virtual void Unk30(); virtual void Unk31(); virtual void Unk32(); virtual void Unk33(); virtual void Unk34();
+    virtual void Unk35(); virtual void Unk36(); virtual void Unk37(); virtual void Unk38(); virtual void Unk39();
+    virtual void Unk40(); virtual void Unk41(); virtual void Unk42(); virtual void Unk43(); virtual void Unk44();
+    virtual void Unk45(); virtual void Unk46(); virtual void Unk47(); virtual void Unk48(); virtual void Unk49();
+    virtual void* GetHandle();                  // 0x190
+};
+
+struct Binder;
+struct Result;
+void BSScript_UnlinkedTypes_Function_SetFromFunction(Result* result, Binder* binder, NameArray* names, void* handle);
+
+struct Binder
+{
+    Source* source;          // 0x00
+
+    bool BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result* result_);
+};
+
+// Binds target: directly when the source is the default one, otherwise through the list node named like the source.
+bool Binder::BSScript_BuildUnlinkedFunction(Node** list, Target* target, Result* result_)
+{
+    bool result = true;
+    if (source->IsDefault())
+    {
+        BSScript_UnlinkedTypes_Function_SetFromFunction(result_, this, 0, target->GetHandle());
+    }
+    else
+    {
+        NodePtr node(*list);
+        BSFixedString name(source->GetName());
+        for (;;)
         {
-            RawType eRawType;
-            IComplexType* pComplexTypeInfo;
-        } uData;   // 0x00
-    };
-
-    // src: PDB 1.10.155 (struct IObjectHandlePolicy, the virtual destructor and the virtual slots in declaration order with their
-    // parameters; the size, 0x8)
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual bool GetHandleType(unsigned __int64 auiHandle, unsigned int& aruiType) const = 0;
-        virtual bool IsHandleLoaded(unsigned __int64 auiHandle) const = 0;
-        virtual bool IsHandleObjectAvailable(unsigned __int64 auiHandle) const = 0;
-        virtual bool ShouldAttemptToCleanHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 EmptyHandle() const = 0;
-        virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const = 0;
-        virtual bool HasParent(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetParentHandle(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64 auiHandle) const = 0;
-        virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 auiHandle) const = 0;
-        virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 auiHandle) const = 0;
-        virtual void PersistHandle(unsigned __int64 auiHandle) = 0;
-        virtual void ReleaseHandle(unsigned __int64 auiHandle) = 0;
-        virtual void ConvertHandleToString(unsigned __int64 auiHandle, BSFixedString& arsString) const = 0;
-    };
-
-    // src: PDB 1.10.155 (class Object, the bit fields and members at their offsets, the destructor, GetHandle, IncRef, DecRef, the static
-    // operator delete and pHandlePolicy; the size, 0x30)
-    class Object
-    {
-    public:
-        ~Object();
-        unsigned __int64 GetHandle() const;
-        void IncRef();
-        unsigned int DecRef();
-
-        static void operator delete(void* apMem) { if (apMem) MemoryManager::Instance().Deallocate(apMem, false); }
-        static IObjectHandlePolicy* pHandlePolicy;
-
-        unsigned int bConstructed : 1;          // 0x00 bit 0
-        unsigned int bInitialized : 1;          // 0x00 bit 1
-        unsigned int bValid : 1;                // 0x00 bit 2
-        unsigned int uiRemainingPropsToInit : 29;   // 0x00 bit 3
-        BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;   // 0x08
-        BSFixedString sCurrentState;            // 0x10
-        void* pLockStructure;                   // 0x18
-        unsigned __int64 hHandle;               // 0x20
-        unsigned int uiRefCountAndHandleLock;   // 0x28
-    };
-
-    // src: PDB 1.10.155 (class Variable, VarType and uiValue at their offsets, the default constructor, the destructor, QType,
-    // AsObjectReference, CastToString and Cleanup with their parameters; the size, 0x10)
-    class Variable
-    {
-    public:
-        Variable() : VarType(), uiValue(0) {}
-        ~Variable() { Cleanup(); }
-
-        const TypeInfo& QType() const { return VarType; }
-        const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
-        void CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const;
-
-    private:
-        void Cleanup();
-
-        TypeInfo VarType;           // 0x00
-        unsigned __int64 uiValue;   // 0x08
-    };
-
-    // src: PDB 1.10.155 (class IComplexType, base BSIntrusiveRefCounted at 0x8, the destructor and virtual
-    // slot 1; the size, 0x10)
-    class IComplexType : public BSIntrusiveRefCounted
-    {
-    public:
-        virtual ~IComplexType();
-        virtual TypeInfo::RawType GetRawType() const = 0;
-    };
-
-    // src: PDB 1.10.155 (class ObjectTypeInfo, base IComplexType, the destructor, virtual slot 1, QName and
-    // sName at 0x10; the size, 0x58)
-    class ObjectTypeInfo : public IComplexType
-    {
-    public:
-        virtual ~ObjectTypeInfo();
-        virtual TypeInfo::RawType GetRawType() const;
-
-        const BSFixedString& QName() const { return sName; }
-
-        BSFixedString sName;    // 0x10
-        uint8_t unknown018[0x40];
-    };
-
-    // src: PDB 1.10.155 (class ICachedErrorMessage, the constructor, the virtual destructor and GetErrorMsg with its parameter; the size, 0x8)
-    class ICachedErrorMessage
-    {
-    public:
-        ICachedErrorMessage();
-        virtual ~ICachedErrorMessage();
-        virtual void GetErrorMsg(BSFixedString& arsMessage) const = 0;
-    };
-
-    namespace Internal
-    {
-        // src: PDB 1.10.155 (class template CachedErrorMessageImpl, base ICachedErrorMessage, members Message
-        // at 0x8 and sCachedValue at 0x10, the constructor taking the message and GetErrorMsg; the size, 0x18)
-        template <class T>
-        class CachedErrorMessageImpl : public ICachedErrorMessage
-        {
-        public:
-            CachedErrorMessageImpl(T aMessage) : Message(aMessage) {}
-            virtual void GetErrorMsg(BSFixedString& arsMessage) const;
-
-            T Message;                  // 0x08
-            BSFixedString sCachedValue;   // 0x10
-        };
-
-        // src: PDB 1.10.155 (class IFuncCallQuery, base BSIntrusiveRefCounted at 0x8, the enumeration CallType
-        // with its enumerators, the destructor and virtual slot 1; the size, 0x10)
-        class IFuncCallQuery : public BSIntrusiveRefCounted
-        {
-        public:
-            enum CallType
+            if (!node.object)
             {
-                METHOD = 0,
-                STATIC = 1,
-                PROP_GET = 2,
-                PROP_SET = 3,
-                TYPE_MAX = 4
-            };
-
-            virtual ~IFuncCallQuery();
-            virtual bool GetFunctionCallInfo(CallType& aeCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arkObjType, BSFixedString& arsFuncName, Variable& arkSelf, BSScrapArray<Variable>& arkArgs) const = 0;
-        };
-    }
-
-    // src: PDB 1.10.155 (class ErrorLogger, the enumeration Severity with its enumerators and the PostCachedError overload used here with its
-    // parameters; the members and virtual slots a call here does not use are left out)
-    class ErrorLogger
-    {
-    public:
-        enum Severity
-        {
-            ERR_INFO = 0,
-            ERR_WARNING = 1,
-            ERR_ERROR = 2,
-            ERR_FATAL = 3,
-            ERR_COUNT = 4
-        };
-
-    private:
-        // private in the game: the decorated name of the call target is the private form (src: PDB 1.10.155, the public symbol); Stack calls it
-        friend class Stack;
-        void PostCachedError(const ICachedErrorMessage& aErrorFunctor, Severity aeSeverity);
-    };
-
-    // src: PDB 1.10.155 (class Stack, the DumpDebugInfo overload used here and DumpBaseDebugInfo with their parameters; the members a call
-    // here does not use are left out)
-    class Stack
-    {
-    public:
-        void DumpDebugInfo(const BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& akCallQuery, ErrorLogger& arkErrorLogger) const;
-
-    private:
-        void DumpBaseDebugInfo(ErrorLogger& arkErrorLogger) const;
-    };
-}
-
-// BSScript::Object::pHandlePolicy (src: PDB 1.10.155), read through its placeholder.
-extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
-
-
-// src: PC_PDB_2019 0x1427053e0
-void BSScript::Stack::DumpDebugInfo(const BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount>& akCallQuery, BSScript::ErrorLogger& arkErrorLogger) const
-{
-    DumpBaseDebugInfo(arkErrorLogger);
-
-    BSScript::Internal::IFuncCallQuery::CallType ecallType = BSScript::Internal::IFuncCallQuery::METHOD;
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
-    BSFixedString sfuncName;
-    BSScript::Variable kself;
-    BSScrapArray<BSScript::Variable> kargs;
-
-    if (akCallQuery.GetPtr() != 0 && akCallQuery->GetFunctionCallInfo(ecallType, pobjType, sfuncName, kself, kargs))
-    {
-        char sbuffer[1024];
-
-        if (kself.QType().GetRawType() == BSScript::TypeInfo::OBJECT)
-        {
-            BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spSelfObj(kself.AsObjectReference());
-            BSFixedString sselfObj;
-            BSScript_Object_pHandlePolicy->ConvertHandleToString(spSelfObj->GetHandle(), sselfObj);
-            BSsprintf(sbuffer, 1024, "\t\t[%s].", sselfObj.QString());
-        }
-        else
-        {
-            strcpy_s(sbuffer, 1024, "\t\t<unknown self>.");
-        }
-
-        if (pobjType.GetPtr() != 0)
-        {
-            strcat_s(sbuffer, 1024, pobjType->QName().QString());
-            strcat_s(sbuffer, 1024, ".");
-        }
-        else
-        {
-            strcat_s(sbuffer, 1024, "<unknown object>.");
-        }
-
-        strcat_s(sbuffer, 1024, sfuncName.QString());
-        strcat_s(sbuffer, 1024, "() - (requested call)");
-        arkErrorLogger.PostCachedError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), BSScript::ErrorLogger::ERR_INFO);
-
-        for (unsigned int i = 0; i < kargs.size; ++i)
-        {
-            char svarString[994];
-            kargs[i].CastToString(svarString, 994, true, false);
-            BSsprintf(sbuffer, 1024, "\t\t\t[param %u]: %s", i, svarString);
-            arkErrorLogger.PostCachedError(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), BSScript::ErrorLogger::ERR_INFO);
+                result = false;
+                break;
+            }
+            if (node.object->name.data == name.data)
+            {
+                NameArray names;
+                BSScript_ObjectTypeInfo_GetVariableNameArray(node.object, &names);
+                BSScript_UnlinkedTypes_Function_SetFromFunction(result_, this, &names, target->GetHandle());
+                break;
+            }
+            node = node.object->next;
         }
     }
+    return result;
 }
-}   // namespace ns_BSScript_Stack_DumpDebugInfo_BSScriptStack
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSScript_BuildUnlinkedFunction

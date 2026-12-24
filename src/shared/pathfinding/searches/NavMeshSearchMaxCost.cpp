@@ -69,18 +69,18 @@ bool NavMeshSearchMaxCost_IsGoalNode_Object::NavMeshSearchMaxCost_IsGoalNode()
 }   // namespace ns_NavMeshSearchMaxCost_IsGoalNode
 
 // @f4 0x14078ca30
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMaxCost {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMaxCost(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_NavMeshSearchMaxCost
 
 // @f4 0x14078ca50
 namespace ns_BSNavmeshSearchMaxCostFilters_ctor {
@@ -183,7 +183,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost_scalar_deleting_dtor(NavMeshSearchMax
 }   // namespace ns_NavMeshSearchMaxCost_scalar_deleting_dtor
 
 // @f4 0x14078cc40
-namespace ns_BSTHashMapBase_Clear_NavMeshSearchMaxCost {
+namespace ns_BSTHashMapBase_Clear_BSFastNavmeshTriLocation {
 struct PoolBlock
 {
     uint8_t unknown000[0x540];
@@ -209,14 +209,14 @@ struct Outer
     BlockPool pool;
 };
 
-void BSTBTreePolicy_ClearNode_NavMeshSearchClosePoint(BlockPool* pool, PoolRoot* root, uint32_t* scratch, bool release);
+void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(BlockPool* pool, PoolRoot* root, uint32_t* scratch, bool release);
 void BSTObjectArenaHeapAlloc_Deallocate(BlockPool* pool, PoolBlock* block);
 
-void BSTHashMapBase_Clear_NavMeshSearchMaxCost(Outer* object, bool release)
+void BSTHashMapBase_Clear_BSFastNavmeshTriLocation(Outer* object, bool release)
 {
     BlockPool* pool = &object->pool;
     uint32_t scratch;
-    BSTBTreePolicy_ClearNode_NavMeshSearchClosePoint(pool, &pool->root, &scratch, release);
+    BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(pool, &pool->root, &scratch, release);
     if (release)
     {
         PoolBlock* block = pool->blocks;
@@ -232,10 +232,10 @@ void BSTHashMapBase_Clear_NavMeshSearchMaxCost(Outer* object, bool release)
     }
     pool->count = 0;
 }
-}   // namespace ns_BSTHashMapBase_Clear_NavMeshSearchMaxCost
+}   // namespace ns_BSTHashMapBase_Clear_BSFastNavmeshTriLocation
 
 // @f4 0x14078cca0
-namespace ns_AStarSearch_ClearSearchData_NavMeshSearchMaxCost {
+namespace ns_AStarSearch_ClearSearchData_BSFastNavmeshTriLocation {
 struct BSFastNavmeshTriLocation;
 struct BSFastNavmeshEdgeHandle;
 
@@ -354,4 +354,4 @@ void AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::ClearSea
     pLastSearchedNode = 0;
     pStartAStarNode = 0;
 }
-}   // namespace ns_AStarSearch_ClearSearchData_NavMeshSearchMaxCost
+}   // namespace ns_AStarSearch_ClearSearchData_BSFastNavmeshTriLocation

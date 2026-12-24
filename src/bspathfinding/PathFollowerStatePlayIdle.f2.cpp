@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x142567c00
-namespace ns_PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle_2 {
+namespace ns_PathFollowerStatePlayIdle_Init_NiPoint3 {
 class NiMatrix3 {
 public:
   __declspec(align(16)) float entry[3][4];
@@ -159,4 +159,4 @@ void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData &arData,
     eState = STATE_DONE;
   }
 }
-}   // namespace ns_PathFollowerStatePlayIdle_Init_PathFollowerStatePlayIdle_2
+}   // namespace ns_PathFollowerStatePlayIdle_Init_NiPoint3

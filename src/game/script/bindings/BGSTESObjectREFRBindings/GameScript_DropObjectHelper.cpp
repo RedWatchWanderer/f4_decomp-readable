@@ -311,7 +311,7 @@ public:
     bool QueuePostRenderCall(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& apFunctor);
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // The function-local static noneVar of BSScript::Variable::QNoneValue (src: PDB 1.10.155), its guard and its
 // atexit destructor stub, read and written through their addresses: the shared map names none of the three.
@@ -361,7 +361,7 @@ namespace GameScript
                 {
                     BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> spFunctor(
                         new DropObjectFunctor(apSelf->GetHandle(), apItemForm->iFormID, auiQty, abInitiallyDisabled, apVM, auiStackID));
-                    bResult = BSTSingletonSDMBase_pinstanceS_45->QueuePostRenderCall(spFunctor);
+                    bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
                     bReturnNone = false;
                 }
                 else if (apItemForm->IsReference())

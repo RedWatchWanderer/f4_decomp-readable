@@ -112,7 +112,7 @@ typedef struct {
   int scaffLevel;
   int *scaffIndex;
 } DTD;
-void dtdReset_2(DTD *p, const XML_Memory_Handling_Suite *ms);
+void dtdReset(DTD *p, const XML_Memory_Handling_Suite *ms);
 static void  hashTableClear(HASH_TABLE *);
 static void 
 hashTableIterInit(HASH_TABLE_ITER *, const HASH_TABLE *);
@@ -166,7 +166,7 @@ poolClear(STRING_POOL *pool)
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 void
-dtdReset_2(DTD *p, const XML_Memory_Handling_Suite *ms)
+dtdReset(DTD *p, const XML_Memory_Handling_Suite *ms)
 {
   HASH_TABLE_ITER iter;
   hashTableIterInit(&iter, &(p->elementTypes));

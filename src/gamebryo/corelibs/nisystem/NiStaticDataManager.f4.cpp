@@ -23,17 +23,17 @@ public:
 };
 
 enum MEM_CONTEXT { kNetImmerseContext = 0x3b };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
     MEM_CONTEXT previous;
 
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 };
 
 class NiAllocator;

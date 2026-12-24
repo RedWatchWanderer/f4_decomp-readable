@@ -91,11 +91,11 @@ public:
   T *m_pObject;
 };
 
-extern void NiObjectNET_SetName_NiObjectNET(NiAVObject *self, struct BSFixedString &&amName);
+extern void NiObjectNET_SetName(NiAVObject *self, struct BSFixedString &&amName);
 
 // Strings
 
-extern const char string_2[];
+extern const char str_empty[];
 
 struct BSFixedString {
   BSFixedString(const char *s);
@@ -146,7 +146,7 @@ struct BSStringT260 {
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(this, s);
     return *this;
   }
-  const char *c_str() const { return m_data ? m_data : string_2; }
+  const char *c_str() const { return m_data ? m_data : str_empty; }
 };
 
 // Model database
@@ -160,12 +160,12 @@ struct ModelQueue {
   ModelEntry *head;
   ModelEntry **tail;
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *, void *);
+extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
   void PushAbsolute(ModelEntry *entry, unsigned n) {
-    BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+    BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
   void Push(ModelEntry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
@@ -175,7 +175,7 @@ struct ModelDatabase {
   char cacheAndStreamer[0x88700];
   ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
 struct ModelHandle {
@@ -185,7 +185,7 @@ struct ModelHandle {
   ~ModelHandle() {
     ModelEntry *current = entry;
     if (current) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
         db->queue.Push(current, 511);
     }
@@ -206,16 +206,16 @@ struct ModelArgs {
     bLoadTextures = 1;
   }
 };
-extern int BSModelDB_Demand_BSModelDB(const char *, ModelHandle &, const ModelArgs &);
+extern int BSModelDB_Demand_BSResource(const char *, ModelHandle &, const ModelArgs &);
 
 // Cloning
 
-extern const unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern const unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern const unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(void *table);
-extern void BSTScatterTableBase_dtor_BGSGrassManager(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *table);
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void *table);
 
 template <class Value> class CloneTable {
 public:
@@ -232,10 +232,10 @@ public:
   explicit CloneTable(const void *end) : base(end) {}
 };
 template <> inline CloneTable<NiObject *>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager(this);
+  BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this);
 }
 template <> inline CloneTable<bool>::TableBase::~TableBase() {
-  BSTScatterTableBase_dtor_BGSGrassManager_2(this);
+  BSTScatterTableBase_dtor_NiObject_bool_256(this);
 }
 
 class NiCloningProcess {
@@ -246,7 +246,7 @@ public:
   char m_cAppendChar;
   NiPoint3 Scale;
   NiCloningProcess(float scaleFactor)
-      : m_kCloneMap(BSTScatterTableKernel_deadbeef_38), m_kProcessMap(BSTScatterTableKernel_deadbeef_39),
+      : m_kCloneMap(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(BSTScatterTableKernel_deadbeef_NiObject_bool_256),
         m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) {
     Scale.z = scaleFactor;
     Scale.y = scaleFactor;
@@ -278,7 +278,7 @@ public:
 };
 extern bool TESBoundObject_GetLODObjectExists(TESBoundObject *self, bool abWarn);
 extern const char *TESModel_GetModel_TESForm(TESBoundObject *apObj);
-extern void BGSModelMaterialSwap_SwapMaterials_NiAVObject(BGSModelMaterialSwap *self, NiAVObject *ap3D);
+extern void BGSModelMaterialSwap_SwapMaterials(BGSModelMaterialSwap *self, NiAVObject *ap3D);
 
 struct VisitCaptures {
   bool *combine;
@@ -357,11 +357,11 @@ int lambda_f59c794cfdc9024edeac6cb1065b3371::operator()(TESBoundObject *apObj,
         return 1;
       BSStringT260 fileName("data\\meshes\\");
       fileName += (*(GetModelFn **)swap)[7](swap);
-      BSModelDB_Demand_BSModelDB(fileName.c_str(), hmodel, ModelArgs());
+      BSModelDB_Demand_BSResource(fileName.c_str(), hmodel, ModelArgs());
       pModel = hmodel.entry->model;
       if (pModel) {
         pModel = static_cast<NiAVObject *>(pModel->Clone());
-        BGSModelMaterialSwap_SwapMaterials_NiAVObject(swap, pModel);
+        BGSModelMaterialSwap_SwapMaterials(swap, pModel);
       }
     } else {
       if (!TESBoundObject_GetLODObjectExists(apObj, false))
@@ -370,13 +370,13 @@ int lambda_f59c794cfdc9024edeac6cb1065b3371::operator()(TESBoundObject *apObj,
       if (lodFileName.length() > 4) {
         lodFileName.Truncate((size_t)lodFileName.length() - 4);
         lodFileName += "_lod.NIF";
-        BSModelDB_Demand_BSModelDB(lodFileName.c_str(), hmodel, ModelArgs());
+        BSModelDB_Demand_BSResource(lodFileName.c_str(), hmodel, ModelArgs());
         pModel = hmodel.entry->model;
       }
     }
     if (pModel) {
       BSFixedString namestr((*(GetNameFn **)apObj)[58](apObj));
-      NiObjectNET_SetName_NiObjectNET(pModel, static_cast<BSFixedString &&>(namestr));
+      NiObjectNET_SetName(pModel, static_cast<BSFixedString &&>(namestr));
       do {
         NiUpdateData ud;
         NiCloningProcess process(apList->m_item.fScale);

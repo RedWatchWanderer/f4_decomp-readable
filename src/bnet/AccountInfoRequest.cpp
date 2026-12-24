@@ -12,7 +12,7 @@ struct CbBase {};
 
 void bnet_BaseHttpRequest_AddBNETorBEAMKey(void* request);
 void bnet_BaseHttpRequest_AddFingerprint(void* request);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(void* request, void* value);
+void bnet_BaseHttpRequest_AddUserToken_User(void* request, void* value);
 
 namespace bnet {
 
@@ -63,7 +63,7 @@ AccountInfoRequest::AccountInfoRequest(
           false) {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, accountData);
+    bnet_BaseHttpRequest_AddUserToken_User(this, accountData);
 }
 
 } // namespace bnet
@@ -100,7 +100,7 @@ HttpRequest::~HttpRequest() {
 
 // @f4 0x142660c50
 namespace ns_bnet_AccountInfoRequest_GetAdditionalInfo {
-extern uint8_t string_2927;
+extern uint8_t str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
 struct GameData {
     uint8_t unk22648[0x258];
@@ -111,7 +111,7 @@ void* bnet_BaseHttpRequest_GetAdditionalInfo(void* gameData, int index);
 void* bnet_AccountInfoRequest_GetAdditionalInfo(GameData* gameData, int index)
 {
     if (index == 0x191)
-        return &string_2927;
+        return &str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
     void* result = *(void**)(gameData->unk22648 + 0x22648);
     if (result != 0)

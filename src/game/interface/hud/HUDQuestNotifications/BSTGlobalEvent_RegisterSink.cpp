@@ -88,19 +88,19 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >::EventSource  // src: modding community (Buffout 4 PDB)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel(void* storage,
+BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* BSTSingletonSDMBase_pinstanceS_199;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_98[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDObjective[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<BSTValueRequestEvent<CanDisplayNextHUDObjective > >(BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective > >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_199) {
-        BSTSingletonSDMBase_pinstanceS_199 = BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel(BSTSingletonSDMOpStaticBuffer_cBuffer_98, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective = BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDObjective, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_199->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective->RegisterSink(sink);
 }

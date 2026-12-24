@@ -1,21 +1,21 @@
 #include "f4_common.h"
 
-typedef void* (*FactoryFn_142941560)(int id);
-typedef void (*InitFn_142941560)(int id, void** context);
-typedef void (*CleanupFn_142941560)(int id, void* context, int status);
-typedef int (*DispatchFn_142941560)(int arg1, void* arg2);
+typedef void* (*FactoryFn)(int id);
+typedef void (*InitFn)(int id, void** context);
+typedef void (*CleanupFn)(int id, void* context, int status);
+typedef int (*DispatchFn)(int arg1, void* arg2);
 
 extern int32_t g_module_numApiInUse[];
-extern FactoryFn_142941560 g_nvapi_lpNvAPI_gpuQueryInterface;
-extern InitFn_142941560 g_nvapi_callStart;
-extern CleanupFn_142941560 g_nvapi_callReturn;
-extern DispatchFn_142941560 nvapi_vtbl_256;
+extern FactoryFn g_nvapi_lpNvAPI_gpuQueryInterface;
+extern InitFn g_nvapi_callStart;
+extern CleanupFn g_nvapi_callReturn;
+extern DispatchFn nvapi_vtbl_256;
 
-int ValidateModuleHandle_NVAPI_MODULE_ID(int moduleId);
+int ValidateModuleHandle(int moduleId);
 
 struct __declspec(align(16)) CallFrame
 {
-    DispatchFn_142941560 cast;
+    DispatchFn cast;
     void* callStart;
     int retCode;
     int nvapiModuleId;
@@ -29,7 +29,7 @@ int NvAPI_DISP_SetDisplayBlankingState(int arg1, void* arg2)
     g_module_numApiInUse[frame.nvapiModuleId] =
         g_module_numApiInUse[frame.nvapiModuleId] + 1;
 
-    frame.retCode = ValidateModuleHandle_NVAPI_MODULE_ID(frame.nvapiModuleId);
+    frame.retCode = ValidateModuleHandle(frame.nvapiModuleId);
     if (frame.retCode != 0) {
         g_module_numApiInUse[frame.nvapiModuleId] =
             g_module_numApiInUse[frame.nvapiModuleId] - 1;
@@ -38,7 +38,7 @@ int NvAPI_DISP_SetDisplayBlankingState(int arg1, void* arg2)
 
     if (nvapi_vtbl_256 == 0) {
         if (g_nvapi_lpNvAPI_gpuQueryInterface != 0)
-            nvapi_vtbl_256 = (DispatchFn_142941560)g_nvapi_lpNvAPI_gpuQueryInterface(0x1e17e29b);
+            nvapi_vtbl_256 = (DispatchFn)g_nvapi_lpNvAPI_gpuQueryInterface(0x1e17e29b);
     }
 
     if (nvapi_vtbl_256 == 0) {

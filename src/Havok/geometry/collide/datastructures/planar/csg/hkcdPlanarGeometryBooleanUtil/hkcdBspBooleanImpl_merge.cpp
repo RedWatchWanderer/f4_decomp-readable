@@ -415,7 +415,7 @@ struct hkTimerEntry { const char* m_label; unsigned int m_ticks; };
 struct hkMonitorStreamHolder { unsigned __int64 m_start; hkTimerEntry* m_cursor; unsigned __int64 m_pad; hkTimerEntry* m_end; };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 inline void hkTimerRecord(hkMonitorStreamHolder* stream, const char* label)
 {
     if (stream->m_cursor < stream->m_end)
@@ -433,7 +433,7 @@ void hkcdBspBooleanImpl::merge(hkcdPlanarGeometryBooleanUtil::Operation op, bool
 {
     hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), "TtMerge");
     hkcdBspBooleanImpl_doMerge(this, m_operandToMerge, op, m_result[0], m_result[1]);
-    hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), string_92);
+    hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), str_Et);
 
     hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), "TtSimplifyOperands");
     for (int k = 0; k < 2; k++)
@@ -500,5 +500,5 @@ void hkcdBspBooleanImpl::merge(hkcdPlanarGeometryBooleanUtil::Operation op, bool
             }
         }
     }
-    hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), string_92);
+    hkTimerRecord((hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance), str_Et);
 }

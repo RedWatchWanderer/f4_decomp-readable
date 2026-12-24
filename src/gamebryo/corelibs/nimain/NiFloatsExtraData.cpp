@@ -5,6 +5,7 @@
 #include <new>
 #include <cstddef>
 #include <cstdint>
+#include <xmmintrin.h>
 
 // @f4 0x141bd16b0
 namespace ns_NiFloatsExtraData_CopyMembers {
@@ -94,7 +95,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
-void* NiMalloc_u_int64(size_t size);  // NiMalloc (engine heap)
+void* NiMalloc_uint64(size_t size);  // NiMalloc (engine heap)
 
 // src: RTTI (.?AVNiFloatsExtraData@@); the array this function loads (count and data)
 struct NiFloatsExtraDataLoadView {
@@ -115,7 +116,7 @@ void LoadBinary(NiFloatsExtraDataLoadView* data, PairStream& stream)
     NiExtraData_LoadBinary(data, stream);
     PairLoadBinary(stream, data->count);
     if (data->count) {
-        data->data = static_cast<float*>(NiMalloc_u_int64(data->count * sizeof(float)));
+        data->data = static_cast<float*>(NiMalloc_uint64(data->count * sizeof(float)));
         PairBinaryStream* input = stream.input;
         input->bytesDone += input->Read(data->data, data->count * sizeof(float));
     } else {
@@ -217,7 +218,7 @@ void SaveBinary(NiFloatsExtraDataArrayView* data, PairStream& stream)
 // @f4 0x141bd18f0
 namespace ns_NiFloatsExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
 struct MemoryManager {
@@ -235,7 +236,7 @@ struct ExtraDataBase {
     char unknown008[0x10];
 };
 
-void NiExtraData_ctor_void(ExtraDataBase* base) throw();
+void NiExtraData_ctor(ExtraDataBase* base) throw();
 
 // src: RTTI NiFloatsExtraData
 extern void* NiFloatsExtraData_vftable[];
@@ -244,7 +245,7 @@ extern void* NiFloatsExtraData_vftable[];
 struct NiFloatsExtraData : ExtraDataBase {
     NiFloatsExtraData()
     {
-        NiExtraData_ctor_void(this);
+        NiExtraData_ctor(this);
         vtable = NiFloatsExtraData_vftable;
         values = 0;
         count = 0;
@@ -257,8 +258,8 @@ struct NiFloatsExtraData : ExtraDataBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a NiFloatsExtraData with the thread context set to 0x3c.
@@ -275,7 +276,7 @@ NiFloatsExtraData* NiFloatsExtraData_CreateObject()
 }   // namespace ns_NiFloatsExtraData_CreateObject
 
 // @f4 0x141bd19b0
-namespace ns_NiFloatsExtraData_ctor_u_int_float {
+namespace ns_NiFloatsExtraData_ctor_uint {
 struct Object;
 
 struct Object
@@ -286,18 +287,18 @@ struct Object
 };
 
 extern void* NiFloatsExtraData_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiFloatsExtraData_SetArray(Object*, unsigned int, unsigned __int64);
 
-Object* NiFloatsExtraData_ctor_u_int_float(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+Object* NiFloatsExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->u20 = 0;
 	apThis->pVtable = NiFloatsExtraData_vftable;
 	NiFloatsExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
 	return apThis;
 }
-}   // namespace ns_NiFloatsExtraData_ctor_u_int_float
+}   // namespace ns_NiFloatsExtraData_ctor_uint
 
 // @f4 0x141bd1a10
 namespace ns_NiFloatsExtraData_SetArray {
@@ -382,13 +383,13 @@ void CreateNS_NiFloatsExtraData_Create(void)
 }   // namespace ns_CreateNS_NiFloatsExtraData_Create
 
 // @f4 0x141bd1ba0
-namespace ns_NiFloatsExtraData_ctor_void {
-extern void* NiFloatsExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor_void();Object* NiFloatsExtraData_ctor_void();};Object* Object::NiFloatsExtraData_ctor_void(){NiExtraData_ctor_void();vtable=NiFloatsExtraData_vftable;data=0;count=0;return this;}
-}   // namespace ns_NiFloatsExtraData_ctor_void
+namespace ns_NiFloatsExtraData_ctor {
+extern void* NiFloatsExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiFloatsExtraData_ctor();};Object* Object::NiFloatsExtraData_ctor(){NiExtraData_ctor();vtable=NiFloatsExtraData_vftable;data=0;count=0;return this;}
+}   // namespace ns_NiFloatsExtraData_ctor
 
 // @f4 0x141bd1bd0
 namespace ns_NiFloatsExtraData_dtor {
-uint64_t NiFree_void(uint64_t);
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiExtraData_dtor(uint64_t);
 
 extern unsigned char NiFloatsExtraData_vftable[];
@@ -397,7 +398,7 @@ uint64_t NiFloatsExtraData_dtor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
-    NiFree_void(value2);
+    NiFree_NiMemoryDefines(value2);
     *reinterpret_cast<uint64_t*>(arg1 + 0x20) = 0;
     return NiExtraData_dtor(arg1);
 }
@@ -419,13 +420,13 @@ extern unsigned char NiFloatsExtraData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*, int);
+void* NiFree_NiMemoryDefines(void*, int);
 void* NiExtraData_dtor(void*);
 
 void* NiFloatsExtraData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = NiFloatsExtraData_vftable;
-    NiFree_void(apArg1->m20, apArg2);
+    NiFree_NiMemoryDefines(apArg1->m20, apArg2);
     apArg1->m20 = 0;
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -456,3 +457,18 @@ const NiRTTI* NiFloatsExtraData::GetRTTI() const
     return &NiFloatsExtraData_ms_RTTI;
 }
 }   // namespace ns_NiFloatsExtraData_GetRTTI
+
+// @f4 0x142aeff20
+namespace ns_init_NiFloatsExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiFloatsExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiFloatsExtraData type by name.  src: STRING "NiFloatsExtraData"
+void init_NiFloatsExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiFloatsExtraData_ms_RTTI, "NiFloatsExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_NiFloatsExtraData_ms_RTTI

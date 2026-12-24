@@ -1,7 +1,1183 @@
 // Functions of Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyUtility in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+
+// @f4 0x141a75410
+namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld {
+struct hknpBodyId
+{
+    uint32_t value;
+};
+
+struct hknpWorld
+{
+    char pad00[0x20];
+    void* bodyManager;
+    char pad28[0xb8];
+    void* bodyData;
+};
+
+struct hknpRagdollKeyFrameHierarchyUtility
+{
+    struct WorkElem
+    {
+        hkVector4f m_prevPosition;
+        hkQuaternionf m_prevRotation;
+        hkVector4f m_prevLinearVelocity;
+        hkVector4f m_prevAngularVelocity;
+    };
+
+    static void initialize(const hknpWorld* npWorld, hknpBodyId bodyId, WorkElem& workElem);
+};
+
+extern const hkVector4f& hknpWorld_getBodyLinearVelocity(const hknpWorld* npWorld, hknpBodyId bodyId);
+extern void hknpWorld_getBodyAngularVelocity(const hknpWorld* npWorld, hknpBodyId bodyId, hkVector4f& velocity);
+extern void hkQuaternionf_set(hkQuaternionf& rotation, const hkRotationf& source);
+
+// src: PC_PDB_2019 0x141a75410
+void hknpRagdollKeyFrameHierarchyUtility::initialize(const hknpWorld* npWorld, hknpBodyId bodyId, WorkElem& workElem)
+{
+    const hkVector4f& linearVelocity = hknpWorld_getBodyLinearVelocity(npWorld, bodyId);
+    workElem.m_prevLinearVelocity = linearVelocity;
+    hknpWorld_getBodyAngularVelocity(npWorld, bodyId, workElem.m_prevAngularVelocity);
+
+    int64_t index = (int64_t)(int32_t)bodyId.value;
+    int64_t byteOffset = index * 144;
+    int32_t rotationIndex = *(int32_t*)((uint8_t*)*(void**)((uint8_t*)npWorld + 0x20) + byteOffset + 0x68);
+    __m128 rotation = *( __m128*)((uint8_t*)*(void**)((uint8_t*)npWorld + 0xe0) + (int64_t)rotationIndex * 128);
+    *( __m128*)&workElem.m_prevPosition = rotation;
+    hkQuaternionf_set(workElem.m_prevRotation, *(const hkRotationf*)((uint8_t*)*(void**)((uint8_t*)npWorld + 0x20) + byteOffset));
+}
+}   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld
+
+// @f4 0x141a75490
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl {
+// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?initialize@hknpRagdollKeyFrameHierarchyUtility@@YAXAEBURagdollControl@1@PEAUWorkElem@1@@Z
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuAnimation/PhysicsBridge/hkaPhysicsBridge.h -Gd -TP
+// source: Havok/Animation/PhysicsBridge/Ragdoll/Controller/KeyFrameHierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+template<class T0> class hkBlockStream;
+template<class T0> struct hkSignal1;
+template<class T0, class T1, int V2> class hkPtrAndInt;
+template<class T0, class T1> struct hkSignal2;
+template<class T0, class T1, class T2> struct hkSignal3;
+template<class T0> struct hkBitFieldStorage;
+template<class T0> class hkBitFieldBase;
+struct _RTL_CRITICAL_SECTION;
+struct _RTL_CRITICAL_SECTION_DEBUG;
+struct hkAabb16;
+class hkBitField;
+class hkBlockStreamAllocator;
+namespace hkBlockStreamBase {
+	struct Block;
+}
+namespace hkBlockStreamBase {
+	class Stream;
+}
+class hkCriticalSection;
+class hkIntSpaceUtil;
+class hkPrimaryCommandDispatcher;
+class hkSecondaryCommandDispatcher;
+struct hkSignal;
+struct hkSlot;
+class hkaSkeleton;
+class hknpActionManager;
+class hknpBody;
+struct hknpBodyCinfo;
+struct hknpBodyId;
+struct hknpBodyIdBaseDiscriminant;
+class hknpBodyManager;
+class hknpBodyQualityLibrary;
+class hknpBroadPhase;
+class hknpBroadPhaseConfig;
+class hknpCollisionCacheManager;
+class hknpCollisionDispatcher;
+class hknpCollisionFilter;
+class hknpCollisionQueryDispatcherBase;
+class hknpConstraint;
+class hknpConstraintAtomSolver;
+class hknpConstraintCinfo;
+struct hknpConstraintIdDiscriminant;
+class hknpConstraintManager;
+class hknpContactConstraintSolver;
+struct hknpContactSolverType;
+class hknpDeactivationManager;
+class hknpEventDispatcher;
+class hknpInternalCommandProcessor;
+class hknpMaterialLibrary;
+class hknpModifierManager;
+class hknpMotion;
+struct hknpMotionCinfo;
+struct hknpMotionId;
+struct hknpMotionIdBaseDiscriminant;
+class hknpMotionManager;
+class hknpMotionPropertiesLibrary;
+class hknpNullShapeTagCodec;
+class hknpPhysicsSystem;
+class hknpPhysicsSystemData;
+class hknpPostCollideTask;
+class hknpPostSolveTask;
+class hknpRagdoll;
+namespace hknpRagdollKeyFrameHierarchyUtility {
+	struct RagdollControl;
+}
+namespace hknpRagdollKeyFrameHierarchyUtility {
+	struct WorkElem;
+}
+class hknpShape;
+class hknpShapeManager;
+class hknpShapeTagCodec;
+class hknpSimulation;
+class hknpSimulationContext;
+class hknpSolverData;
+struct hknpSolverInfo;
+class hknpSolverSumVelocity;
+class hknpSolverVelocity;
+class hknpSpaceSplitter;
+struct hknpStepInput;
+class hknpThreadSafetyCheck;
+class hknpWorld;
+struct hknpWorldCinfo;
+struct hknpWorldSignals;
+namespace hknpRagdollKeyFrameHierarchyUtility {
+	struct RagdollControl
+	{
+		hknpRagdoll* m_ragdoll;
+		hknpWorld* m_rwWorld;
+		float m_deltaTime;
+		const int* m_boneIndexToDataIndexMap;
+		const float* m_boneWeights;
+	};
+}
+class hknpPhysicsSystem : public hkReferencedObject
+{
+public:
+	hkRefPtr<hknpPhysicsSystemData const > m_data;
+	hkRefPtr<hknpWorld> m_world;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodyIds;
+	hkArray<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>,hkContainerHeapAllocator> m_constraintIds;
+};
+class hknpRagdoll : public hknpPhysicsSystem
+{
+public:
+	hkRefPtr<hkaSkeleton const > m_skeleton;
+	hkArray<uint32_t,hkContainerHeapAllocator> m_boneToBodyMap;
+};
+template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
+{
+	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
+	int m_numBits;
+};
+template<> class hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
+{
+public:
+	hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > m_storage;
+};
+class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
+{
+public:
+};
+namespace hkBlockStreamBase {
+	class Stream
+	{
+	public:
+		hkBlockStreamAllocator* m_allocator;
+		int m_numTotalElements;
+		hkBlockStreamBase::Stream* m_blockStreamPpu;
+		hkBool m_partiallyFreed;
+		hkBool m_zeroNewBlocks;
+		hkBool m_isLocked;
+		hkBool m_spuWronglySentConsumedBlockStreamBack;
+		hkInplaceArrayAligned16<hkBlockStreamBase::Block *,24,hkContainerHeapAllocator> m_blocks;
+	};
+}
+template<> class hkBlockStream<char> : public hkBlockStreamBase::Stream
+{
+public:
+};
+class hkIntSpaceUtil
+{
+public:
+	hkVector4f m_bitOffsetLow;
+	hkVector4f m_bitOffsetHigh;
+	hkVector4f m_bitScale;
+	hkVector4f m_bitScaleInv;
+	hkAabb m_aabb;
+};
+struct hknpBodyId : public hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>
+{
+	hknpBodyId() {}
+	explicit hknpBodyId(int value) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(value) {}
+	hknpBodyId(const hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpBodyIdBaseDiscriminant>(handle) {}
+};
+class hknpBodyManager
+{
+public:
+	struct PropertyBuffer;
+	struct ScheduledBodyChange;
+	hknpWorld* m_world;
+	hknpMotionManager* m_motionManager;
+	hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;
+	hkBool m_bodyBufferIsUserOwned;
+	hknpBodyId m_firstFreeBodyId;
+	hkArray<hkAabb16,hkContainerHeapAllocator> m_previousAabbs;
+	hkArray<hkStringPtr,hkContainerHeapAllocator> m_bodyNames;
+	hkMap<unsigned short,hknpBodyManager::PropertyBuffer *,hkMapOperations<unsigned short>,hkContainerHeapAllocator> m_propertyMap;
+	unsigned int m_numAllocatedBodies;
+	unsigned int m_numMarkedBodies;
+	unsigned int m_peakBodyIndex;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_activeBodyIds;
+	hkArray<unsigned char,hkContainerHeapAllocator> m_bodyIdToCellIndexMap;
+	hkArray<hknpBodyManager::ScheduledBodyChange,hkContainerHeapAllocator> m_scheduledBodyChanges;
+	hkArray<unsigned int,hkContainerHeapAllocator> m_scheduledBodyChangeIndices;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsActive;
+	hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsInactive;
+};
+class hknpConstraintManager
+{
+public:
+	hknpWorld* m_world;
+	hknpConstraint* m_constraintBuffer;
+	unsigned int m_capacity;
+	hkBool m_constraintBufferIsUserOwned;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_firstDestroyedConstraintId;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_firstFreeConstraintId;
+	unsigned int m_numAllocatedConstraints;
+	unsigned int m_numDestroyedConstraints;
+	hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> m_peakConstraintId;
+};
+struct hknpContactSolverType
+{
+	enum Enum {};
+};
+struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>
+{
+	hknpMotionId() {}
+	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
+	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,0x7fffffff,hknpMotionIdBaseDiscriminant>(handle) {}
+};
+class hknpMotionManager
+{
+public:
+	struct CellData;
+	hknpBodyManager* m_bodyManager;
+	hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
+	hkBool m_motionBufferIsUserOwned;
+	hknpMotionId m_firstFreeMotionId;
+	hknpMotionId m_firstMarkedMotionId;
+	unsigned int m_numAllocatedMotions;
+	uint32_t m_numMarkedMotions;
+	unsigned int m_peakMotionIndex;
+	hkArray<hknpMotionManager::CellData,hkContainerHeapAllocator> m_activeMotionGrid;
+	hkBool m_isLocked;
+};
+class hknpShapeManager
+{
+public:
+	struct MutableShapeInfo;
+	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;
+	hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;
+	hkBool m_isAnyShapeMutated;
+};
+struct hknpSolverInfo
+{
+	float m_tau;
+	float m_frictionTau;
+	hkSimdFloat32 m_damping;
+	hkSimdFloat32 m_deltaTime;
+	hkSimdFloat32 m_invDeltaTime;
+	hkSimdFloat32 m_subStepDeltaTime;
+	hkSimdFloat32 m_subStepInvDeltaTime;
+	hkSimdFloat32 m_distanceToLinearTim;
+	hkSimdFloat32 m_linearTimToDistance;
+	hkSimdFloat32 m_collisionTolerance;
+	hkSimdFloat32 m_unitScale;
+	hkSimdFloat32 m_collisionAccuracy;
+	float m_maxApproachSpeedForHighQualitySolver;
+	int m_numSteps;
+	float m_invNumSteps;
+	int m_numMicroSteps;
+	float m_invNumMicroSteps;
+	float m_nominalGravityLength;
+	float m_expectedDeltaTime;
+	unsigned int m_stepSolveCount;
+	hkVector4f m_globalAccelerationPerSubStep;
+	hkVector4f m_globalAccelerationPerStep;
+	hkVector4f m_integrateVelocityFactor;
+	hkVector4f m_invIntegrateVelocityFactor;
+	hkSimdFloat32 m_rhsFactor;
+	hkSimdFloat32 m_frictionRhsFactor;
+	float m_dampDivTau;
+	float m_tauDivDamp;
+	float m_dampDivFrictionTau;
+	float m_frictionTauDivDamp;
+};
+struct _RTL_CRITICAL_SECTION
+{
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
+	long LockCount;
+	long RecursionCount;
+	void* OwningThread;
+	void* LockSemaphore;
+	unsigned __int64 SpinCount;
+};
+class hkCriticalSection
+{
+public:
+	_RTL_CRITICAL_SECTION m_section;
+};
+class hknpThreadSafetyCheck
+{
+public:
+	struct State;
+	struct State
+	{
+		unsigned int m_numReaders : 5;
+		unsigned int m_numWriters : 3;
+		unsigned int m_writerThreadId : 24;
+	};
+	hknpThreadSafetyCheck::State m_state;
+	hkCriticalSection m_criticalSection;
+	hkBool m_enabled;
+};
+struct hknpWorldCinfo
+{
+	enum LeavingBroadPhaseBehavior {};
+	enum SimulationType {};
+	int m_bodyBufferCapacity;
+	hknpBody* m_userBodyBuffer;
+	int m_motionBufferCapacity;
+	hknpMotion* m_userMotionBuffer;
+	uint32_t m_constraintBufferCapacity;
+	hknpConstraint* m_userConstraintBuffer;
+	hkBlockStreamAllocator* m_persistentStreamAllocator;
+	hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
+	hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
+	hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
+	hkEnum<hknpWorldCinfo::SimulationType,unsigned char> m_simulationType;
+	int m_numSplitterCells;
+	hkVector4f m_gravity;
+	hkBool m_enableContactCaching;
+	hkBool m_mergeEventsBeforeDispatch;
+	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
+	hkAabb m_broadPhaseAabb;
+	hkRefPtr<hknpBroadPhaseConfig> m_broadPhaseConfig;
+	hkRefPtr<hknpCollisionFilter> m_collisionFilter;
+	hkRefPtr<hknpShapeTagCodec> m_shapeTagCodec;
+	float m_collisionTolerance;
+	float m_relativeCollisionAccuracy;
+	hkBool m_enableWeldingForDefaultObjects;
+	hkBool m_enableWeldingForCriticalObjects;
+	float m_solverTau;
+	float m_solverDamp;
+	int m_solverMicrosteps;
+	int m_solverIterations;
+	float m_defaultSolverTimestep;
+	float m_maxApproachSpeedForHighQualitySolver;
+	hkBool m_enableDeactivation;
+	hkBool m_deleteCachesOnDeactivation;
+	int m_largeIslandSize;
+	hkBool m_enableSolverDynamicScheduling;
+	hknpContactSolverType::Enum m_contactSolverType;
+	float m_unitScale;
+	hkBool m_applyUnitScaleToStaticConstants;
+};
+template<> class hkPtrAndInt<hkSlot,unsigned int,3>
+{
+public:
+	unsigned __int64 m_ptrAndInt;
+};
+struct hkSlot
+{
+	virtual ~hkSlot();
+	hkPtrAndInt<hkSlot,unsigned int,3> m_next;
+	void* m_object;
+};
+struct hkSignal
+{
+	hkPtrAndInt<hkSlot,unsigned int,3> m_slots;
+};
+template<> struct hkSignal1<hknpWorld *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> > : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hkVector4f const &> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpBodyId> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpBodyManager *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpConstraint *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpConstraintManager *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpMotionId> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpMotionManager *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpSolverData *> : public hkSignal
+{
+};
+template<> struct hkSignal2<hknpWorld *,hknpStepInput const &> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyCinfo const *,hknpBodyId> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,bool> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,hkRefPtr<hknpShape const > &> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,hknpBodyId> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpBodyId,hknpMotionId> : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> > : public hkSignal
+{
+};
+template<> struct hkSignal3<hknpWorld *,hknpMotionCinfo const *,hknpMotionId> : public hkSignal
+{
+};
+struct hknpWorldSignals
+{
+	struct BodyAddedSignal;
+	struct BodyAttachToCompoundSignal;
+	struct BodyBufferChangedSignal;
+	struct BodyBufferFullSignal;
+	struct BodyChangedSignal;
+	struct BodyCreatedSignal;
+	struct BodyDestroyedSignal;
+	struct BodyDetachToCompoundSignal;
+	struct BodyRemovedSignal;
+	struct BodyShapeSetSignal;
+	struct BodySwitchStaticDynamicSignal;
+	struct ConstraintBufferChangedSignal;
+	struct ConstraintBufferFullSignal;
+	struct ConstraintCreatedSignal;
+	struct ConstraintDestroyedSignal;
+	struct ConstraintDisabledSignal;
+	struct ConstraintEnabledSignal;
+	struct ImmediateConstraintAddedSignal;
+	struct MotionBufferChangedSignal;
+	struct MotionBufferFullSignal;
+	struct MotionCreatedSignal;
+	struct MotionDestroyedSignal;
+	struct PostCollideSignal;
+	struct PostSolveSignal;
+	struct PreCollideSignal;
+	struct PreSolveSignal;
+	struct StaticBodyMovedSignal;
+	struct WorldDestroyedSignal;
+	struct WorldShiftedSignal;
+	struct WorldDestroyedSignal : public hkSignal1<hknpWorld *>
+	{
+	};
+	struct WorldShiftedSignal : public hkSignal2<hknpWorld *,hkVector4f const &>
+	{
+	};
+	struct BodyBufferFullSignal : public hkSignal2<hknpWorld *,hknpBodyManager *>
+	{
+	};
+	struct BodyBufferChangedSignal : public hkSignal2<hknpWorld *,hknpBodyManager *>
+	{
+	};
+	struct BodyCreatedSignal : public hkSignal3<hknpWorld *,hknpBodyCinfo const *,hknpBodyId>
+	{
+	};
+	struct BodyAddedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct BodyRemovedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct BodyDestroyedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct MotionBufferFullSignal : public hkSignal2<hknpWorld *,hknpMotionManager *>
+	{
+	};
+	struct MotionBufferChangedSignal : public hkSignal2<hknpWorld *,hknpMotionManager *>
+	{
+	};
+	struct MotionCreatedSignal : public hkSignal3<hknpWorld *,hknpMotionCinfo const *,hknpMotionId>
+	{
+	};
+	struct MotionDestroyedSignal : public hkSignal2<hknpWorld *,hknpMotionId>
+	{
+	};
+	struct StaticBodyMovedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct BodySwitchStaticDynamicSignal : public hkSignal3<hknpWorld *,hknpBodyId,bool>
+	{
+	};
+	struct BodyAttachToCompoundSignal : public hkSignal3<hknpWorld *,hknpBodyId,hknpBodyId>
+	{
+	};
+	struct BodyDetachToCompoundSignal : public hkSignal3<hknpWorld *,hknpBodyId,hknpMotionId>
+	{
+	};
+	struct BodyShapeSetSignal : public hkSignal3<hknpWorld *,hknpBodyId,hkRefPtr<hknpShape const > &>
+	{
+	};
+	struct BodyChangedSignal : public hkSignal2<hknpWorld *,hknpBodyId>
+	{
+	};
+	struct ConstraintBufferFullSignal : public hkSignal2<hknpWorld *,hknpConstraintManager *>
+	{
+	};
+	struct ConstraintBufferChangedSignal : public hkSignal2<hknpWorld *,hknpConstraintManager *>
+	{
+	};
+	struct ConstraintCreatedSignal : public hkSignal3<hknpWorld *,hknpConstraintCinfo const *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ConstraintDestroyedSignal : public hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ConstraintEnabledSignal : public hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ConstraintDisabledSignal : public hkSignal2<hknpWorld *,hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >
+	{
+	};
+	struct ImmediateConstraintAddedSignal : public hkSignal2<hknpWorld *,hknpConstraint *>
+	{
+	};
+	struct PreCollideSignal : public hkSignal2<hknpWorld *,hknpStepInput const &>
+	{
+	};
+	struct PostCollideSignal : public hkSignal2<hknpWorld *,hknpSolverData *>
+	{
+	};
+	struct PreSolveSignal : public hkSignal2<hknpWorld *,hknpSolverData *>
+	{
+	};
+	struct PostSolveSignal : public hkSignal1<hknpWorld *>
+	{
+	};
+	hknpWorldSignals::WorldDestroyedSignal m_worldDestroyed;
+	hknpWorldSignals::WorldShiftedSignal m_worldShifted;
+	hknpWorldSignals::BodyBufferFullSignal m_bodyBufferFull;
+	hknpWorldSignals::BodyBufferChangedSignal m_bodyBufferChanged;
+	hknpWorldSignals::BodyCreatedSignal m_bodyCreated;
+	hknpWorldSignals::BodyAddedSignal m_bodyAdded;
+	hknpWorldSignals::BodyRemovedSignal m_bodyRemoved;
+	hknpWorldSignals::BodyDestroyedSignal m_bodyDestroyed;
+	hknpWorldSignals::MotionBufferFullSignal m_motionBufferFull;
+	hknpWorldSignals::MotionBufferChangedSignal m_motionBufferChanged;
+	hknpWorldSignals::MotionCreatedSignal m_motionCreated;
+	hknpWorldSignals::MotionDestroyedSignal m_motionDestroyed;
+	hknpWorldSignals::StaticBodyMovedSignal m_staticBodyMoved;
+	hknpWorldSignals::BodySwitchStaticDynamicSignal m_bodySwitchStaticDynamic;
+	hknpWorldSignals::BodyAttachToCompoundSignal m_bodyAttached;
+	hknpWorldSignals::BodyDetachToCompoundSignal m_bodyDetached;
+	hknpWorldSignals::BodyShapeSetSignal m_bodyShapeChanged;
+	hknpWorldSignals::BodyChangedSignal m_bodyChanged;
+	hknpWorldSignals::ConstraintBufferFullSignal m_constraintBufferFull;
+	hknpWorldSignals::ConstraintBufferChangedSignal m_constraintBufferChanged;
+	hknpWorldSignals::ConstraintCreatedSignal m_constraintCreated;
+	hknpWorldSignals::ConstraintDestroyedSignal m_constraintDestroyed;
+	hknpWorldSignals::ConstraintEnabledSignal m_constraintEnabled;
+	hknpWorldSignals::ConstraintDisabledSignal m_constraintDisabled;
+	hknpWorldSignals::ImmediateConstraintAddedSignal m_immediateConstraintAdded;
+	hknpWorldSignals::PreCollideSignal m_preCollide;
+	hknpWorldSignals::PostCollideSignal m_postCollide;
+	hknpWorldSignals::PreSolveSignal m_preSolve;
+	hknpWorldSignals::PostSolveSignal m_postSolve;
+};
+class hknpWorld : public hkReferencedObject
+{
+public:
+	enum SimulationStage {};
+	hknpBodyManager m_bodyManager;
+	hknpMotionManager m_motionManager;
+	hknpConstraintManager m_constraintManager;
+	hknpModifierManager* m_modifierManager;
+	hkRefPtr<hkBlockStreamAllocator> m_persistentStreamAllocator;
+	hkBlockStreamAllocator* m_stepLocalStreamAllocator;
+	hknpSimulation* m_simulation;
+	hknpSpaceSplitter* m_spaceSplitter;
+	hknpBroadPhase* m_broadPhase;
+	hkIntSpaceUtil m_intSpaceUtil;
+	hkSimdFloat32 m_collisionTolerance;
+	hknpCollisionCacheManager* m_collisionCacheManager;
+	hknpCollisionDispatcher* m_collisionDispatcher;
+	hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
+	hkBool m_contactCachingEnabled;
+	hkBlockStream<char> m_lastFrameContactData;
+	hknpContactSolverType::Enum m_contactSolverType;
+	hknpContactConstraintSolver* m_contactSolver;
+	hknpConstraintAtomSolver* m_constraintAtomSolver;
+	hknpSolverInfo m_solverInfo;
+	hkBool m_enableSolverDynamicScheduling;
+	hkArray<hknpSolverVelocity,hkContainerHeapAllocator> m_solverVelocities;
+	hkArray<hknpSolverSumVelocity,hkContainerHeapAllocator> m_solverSumVelocities;
+	hkBool m_deactivationEnabled;
+	hknpDeactivationManager* __restrict m_deactivationManager;
+	hkBool m_deleteCachesOnDeactivation;
+	hknpWorldSignals m_signals;
+	hkPrimaryCommandDispatcher* m_commandDispatcher;
+	hkRefPtr<hkSecondaryCommandDispatcher> m_traceDispatcher;
+	unsigned __int64 m_userData;
+	hkVector4f m_gravity;
+	hkRefPtr<hkReferencedObject> m_defaultModifierSet;
+	hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
+	hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
+	hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
+	hkBitField m_dirtyMaterials;
+	hkBitField m_dirtyQualities;
+	hknpShapeManager m_shapeManager;
+	hkRefPtr<hknpShapeTagCodec> m_shapeTagCodec;
+	hknpNullShapeTagCodec* m_nullShapeTagCodec;
+	hkRefPtr<hknpEventDispatcher> m_eventDispatcher;
+	hkRefPtr<hknpInternalCommandProcessor> m_internalPhysicsCommandDispatcher;
+	hkBool m_consistencyChecksEnabled;
+	hknpPostCollideTask* m_postCollideTask;
+	hknpPostSolveTask* m_postSolveTask;
+	hkEnum<hknpWorld::SimulationStage,unsigned int> m_simulationStage;
+	hknpSimulationContext* m_simulationContext;
+	hknpActionManager* m_actionManager;
+	hkEnum<hknpWorldCinfo::SimulationType,unsigned char> m_simulationType;
+	hkBool m_mergeEventsBeforeDispatch;
+	hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;
+	hknpThreadSafetyCheck m_threadSafetyCheck;
+};
+namespace hknpRagdollKeyFrameHierarchyUtility {
+	struct WorkElem
+	{
+		hkVector4f m_prevPosition;
+		hkQuaternionf m_prevRotation;
+		hkVector4f m_prevLinearVelocity;
+		hkVector4f m_prevAngularVelocity;
+	};
+}
+namespace hknpRagdollKeyFrameHierarchyUtility {
+	void initialize(hknpRagdollKeyFrameHierarchyUtility::RagdollControl const & control, hknpRagdollKeyFrameHierarchyUtility::WorkElem * workElements);
+}
+namespace hknpRagdollKeyFrameHierarchyUtility {
+	void initialize(hknpWorld const * npWorld, hknpBodyId bodyId, hknpRagdollKeyFrameHierarchyUtility::WorkElem & workElem);
+}
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    char m_pad[0x18];
+    hkArray<int,hkContainerHeapAllocator> m_bones;   // 0x28
+};
+namespace hknpRagdollKeyFrameHierarchyUtility {
+void initialize(const RagdollControl& control, WorkElem* workElements)
+{
+    for (int i = 0; i < control.m_ragdoll->m_skeleton->m_bones.getSize(); ++i)
+    {
+        hknpBodyId bodyId;
+        bodyId = control.m_ragdoll->m_boneToBodyMap[i] != -1 ? control.m_ragdoll->m_bodyIds[control.m_ragdoll->m_boneToBodyMap[i]] : hknpBodyId::invalid();
+        if (bodyId.value() != 0x7fffffff)
+            initialize(control.m_ragdoll->m_world, bodyId, workElements[i]);
+    }
+}
+}
+}   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_RagdollControl
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141a75530
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+namespace ns_hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_OLD_VECTOR4_INTERFACE
+
+// src: PC_PDB_2019 0x141a75530 and the shared Havok 2014.1 headers.
+// Secondary record names are inferred from the fields used by the controller.
+struct hknpBodyId
+{
+    explicit hknpBodyId(int v) : m_value((uint32_t)v) {}
+    uint32_t m_value;
+};
+
+struct hknpBody;
+struct hknpMotion;
+
+class hknpWorld
+{
+public:
+    const hkVector4f& getBodyLinearVelocity(hknpBodyId bodyId) const;
+    void getBodyAngularVelocity(hknpBodyId bodyId, hkVector4f& angularVelocity) const;
+    void setBodyLinearVelocity(hknpBodyId bodyId, const hkVector4f& linearVelocity);
+    void setBodyAngularVelocity(hknpBodyId bodyId, const hkVector4f& angularVelocity);
+
+    uint8_t unknown000[0x20];
+    hknpBody* m_bodies;
+    uint8_t unknown028[0xb8];
+    hknpMotion* m_motions;
+};
+
+struct hknpBody
+{
+    hkTransformf m_transform;
+    uint8_t unknown040[0x28];
+    uint32_t m_motionId;
+    uint8_t unknown06c[0x24];
+};
+
+struct hknpMotion
+{
+    hkVector4f m_centerOfMassAndMassFactor;
+    hkQuaternionf m_orientation;
+    uint8_t unknown020[0x60];
+};
+
+struct hkaSkeleton
+{
+    uint8_t unknown000[0x30];
+    int m_boneCount;
+};
+
+struct hknpRagdoll
+{
+    uint8_t unknown000[0x18];
+    hknpWorld* m_world;
+    const hknpBodyId* m_bodyIds;
+    uint8_t unknown028[0x18];
+    const hkaSkeleton* m_skeleton;
+    const int* m_boneToBody;
+};
+
+namespace hknpRagdollKeyFrameHierarchyUtility
+{
+    struct WorkElem
+    {
+        hkVector4f m_previousPosition;
+        hkQuaternionf m_previousRotation;
+        hkVector4f m_previousLinearVelocity;
+        hkVector4f m_previousAngularVelocity;
+    };
+
+    struct PoseData
+    {
+        hkQsTransformf m_worldFromRoot;
+        const hkQsTransformf* m_desiredPoseLocalSpace;
+        WorkElem* m_workElements;
+    };
+
+    struct RagdollControl
+    {
+        hknpRagdoll* m_ragdoll;
+        hknpWorld* m_rwWorld;
+        float m_deltaTime;
+        uint8_t unknown014[4];
+        const int* m_boneIndexToDataIndexMap;
+        const float* m_boneWeights;
+    };
+
+    struct ControlData
+    {
+        float m_hierarchyGain;
+        float m_velocityDamping;
+        float m_accelerationGain;
+        float m_velocityGain;
+        float m_positionGain;
+        float m_positionMaxLinearVelocity;
+        float m_positionMaxAngularVelocity;
+        float m_snapGain;
+        float m_snapMaxLinearVelocity;
+        float m_snapMaxAngularVelocity;
+        float m_snapMaxLinearDistance;
+        float m_snapMaxAngularDistance;
+    };
+
+    struct Output
+    {
+        float m_stressSquared;
+    };
+
+    namespace
+    {
+        struct MatrixCache
+        {
+            hkQsTransformf m_desiredPose;
+            hkQsTransformf m_optimalPose;
+        };
+
+        // calcComPoseUsingHierarchy (src: PC_PDB_2019 0x141a75e70)
+        void calcComPoseUsingHierarchy(const hkQsTransformf* desiredPoseLocalSpace, const RagdollControl& ragdollControl, const ControlData* controlPalette, const hkQsTransformf& worldFromRoot, MatrixCache* matrixCache);
+    }
+
+    // src: PC_PDB_2019 0x141a75530
+    void applyKeyFrame(const PoseData& pose, const RagdollControl& ragdollControl, const ControlData* controlPalette, Output* output)
+    {
+        hknpWorld* world = ragdollControl.m_ragdoll->m_world;
+        const int numBodies = ragdollControl.m_ragdoll->m_skeleton->m_boneCount;
+        MatrixCache* matrixCache = hkAllocateStack<MatrixCache>(numBodies);
+        calcComPoseUsingHierarchy(pose.m_desiredPoseLocalSpace, ragdollControl, controlPalette, pose.m_worldFromRoot, matrixCache);
+
+        {
+            // Q14: Scope the velocity temporaries to the controller loop.
+            hkVector4f currentLinearVelocity;
+            hkVector4f currentAngularVelocity;
+            hkQuaternionf bodyRotation;
+            hkVector4f comLocal;
+            hkVector4f localAngularVelocity;
+            hkSimdFloat32 invDeltaTime = hkSimdFloat32::fromFloat(ragdollControl.m_deltaTime).reciprocal();
+
+            for (int i = 0; i < ragdollControl.m_ragdoll->m_skeleton->m_boneCount; ++i)
+            {
+                int dataIndex = ragdollControl.m_boneIndexToDataIndexMap ? ragdollControl.m_boneIndexToDataIndexMap[i] : 0;
+                int boneBodyIndex = ragdollControl.m_ragdoll->m_boneToBody[i];
+                hknpBodyId bodyId = boneBodyIndex != -1 ? ragdollControl.m_ragdoll->m_bodyIds[boneBodyIndex] : hknpBodyId(0x7fffffff);
+                int bodyIndex = (int)bodyId.m_value;
+
+                if (dataIndex == -1 || bodyIndex == 0x7fffffff)
+                {
+                    if (output)
+                        output[i].m_stressSquared = 0.0f;
+                    continue;
+                }
+
+                const ControlData* control = &controlPalette[dataIndex];
+                hkSimdFloat32 accelerationGain = hkSimdFloat32::fromFloat(control->m_accelerationGain);
+                hkSimdFloat32 velocityGain = hkSimdFloat32::fromFloat(control->m_velocityGain);
+                hkSimdFloat32 positionGain = hkSimdFloat32::fromFloat(control->m_positionGain);
+                hkSimdFloat32 snapGain = hkSimdFloat32::fromFloat(control->m_snapGain);
+                if (ragdollControl.m_boneWeights)
+                {
+                    hkSimdFloat32 boneWeight = hkSimdFloat32::fromFloat(ragdollControl.m_boneWeights[i]);
+                    accelerationGain.mul(boneWeight);
+                    velocityGain.mul(boneWeight);
+                    positionGain.mul(boneWeight);
+                    snapGain.mul(boneWeight);
+                }
+                hkSimdFloat32 velocityDampingFactor;
+                velocityDampingFactor.setSub(hkSimdFloat32::getConstant<HK_QUADREAL_1>(), hkSimdFloat32::fromFloat(control->m_velocityDamping));
+
+                const MatrixCache& cache = matrixCache[i];
+                WorkElem& work = pose.m_workElements[i];
+                const hknpBody* bodies = world->m_bodies;
+                // Q14: Widen the body index once for the motion and transform lookups.
+                const hkLong bodySlot = bodyIndex;
+                const int motionIndex = (int)bodies[bodySlot].m_motionId;
+                const hknpMotion& motion = world->m_motions[motionIndex];
+                const hkQsTransformf& desiredPose = cache.m_desiredPose;
+                // Q14: Keep the target position by value while updating the previous frame.
+                const hkVector4f desiredPosition = desiredPose.getTranslation();
+
+                hkVector4f desiredLinearVelocity;
+                desiredLinearVelocity.setSub(desiredPosition, work.m_previousPosition);
+                desiredLinearVelocity.mul(invDeltaTime);
+                hkVector4f accelerationDelta;
+                hkVector4f positionDeltaVelocity;
+                positionDeltaVelocity.setSub(desiredPosition, motion.m_centerOfMassAndMassFactor);
+                positionDeltaVelocity.mul(invDeltaTime);
+
+                accelerationDelta.setSub(desiredLinearVelocity, work.m_previousLinearVelocity);
+                work.m_previousLinearVelocity = desiredLinearVelocity;
+                work.m_previousPosition = desiredPosition;
+
+                currentLinearVelocity.setMul(world->getBodyLinearVelocity(bodyId), velocityDampingFactor);
+                accelerationDelta.m_quad = _mm_mul_ps(
+                    _mm_load_ps(reinterpret_cast<const float*>(&accelerationDelta)),
+                    _mm_load_ps(reinterpret_cast<const float*>(&accelerationGain)));
+                currentLinearVelocity.setAdd(currentLinearVelocity, accelerationDelta);
+                desiredLinearVelocity.sub(currentLinearVelocity);
+                desiredLinearVelocity.mul(velocityGain);
+                currentLinearVelocity.setAdd(currentLinearVelocity, desiredLinearVelocity);
+
+                positionDeltaVelocity.sub(currentLinearVelocity);
+                positionDeltaVelocity.mul(positionGain);
+                hkSimdFloat32 positionMaxLinearVelocity = hkSimdFloat32::fromFloat(control->m_positionMaxLinearVelocity);
+                hkSimdFloat32 positionDeltaVelocityLenSq = positionDeltaVelocity.lengthSquared3();
+                if (positionDeltaVelocityLenSq.isGreater(positionMaxLinearVelocity * positionMaxLinearVelocity))
+                    positionDeltaVelocity.mul(positionMaxLinearVelocity * positionDeltaVelocityLenSq.sqrtInverse());
+                currentLinearVelocity.add(positionDeltaVelocity);
+
+                if (snapGain.isGreaterZero())
+                {
+                    // Q14: The optimal position is local to the linear snap correction.
+                    hkVector4f optimalCenterOfMassPosition;
+                    const hkRotationf& rotation = world->m_bodies[bodySlot].m_transform.getRotation();
+                    const hkSimdFloat32 z = rotation.getColumn<2>().getW();
+                    // The W components of the rotation columns hold the local center of mass.
+                    comLocal.m_quad = _mm_movelh_ps(
+                        _mm_unpacklo_ps(rotation.getColumn<0>().getW().m_real, rotation.getColumn<1>().getW().m_real),
+                        _mm_unpacklo_ps(z.m_real, z.m_real));
+                    // Q14: Compute the snap limits before applying the center-of-mass translation.
+                    optimalCenterOfMassPosition.setRotatedDir(cache.m_optimalPose.getRotation(), comLocal);
+                    hkSimdFloat32 snapLimitVelocity;
+                    snapLimitVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxLinearDistance) * invDeltaTime * snapGain;
+                    hkSimdFloat32 snapMaxLinearVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxLinearVelocity);
+                    hkSimdFloat32 snapMaxLinearVelocitySq;
+                    snapMaxLinearVelocitySq = snapMaxLinearVelocity * snapMaxLinearVelocity;
+                    optimalCenterOfMassPosition.add(cache.m_optimalPose.getTranslation());
+                    hkVector4f snapDeltaVelocity;
+                    snapDeltaVelocity.m_quad = _mm_sub_ps(
+                        optimalCenterOfMassPosition.m_quad,
+                        _mm_load_ps(reinterpret_cast<const float*>(&motion.m_centerOfMassAndMassFactor)));
+                    snapDeltaVelocity.mul(invDeltaTime);
+                    snapDeltaVelocity.m_quad = _mm_sub_ps(
+                        _mm_load_ps(reinterpret_cast<const float*>(&snapDeltaVelocity)),
+                        currentLinearVelocity.m_quad);
+                    snapDeltaVelocity.mul(snapGain);
+                    hkSimdFloat32 snapLinearVelocityLenSq = snapDeltaVelocity.lengthSquared3();
+                    const hkSimdFloat32 stressSquared = snapLinearVelocityLenSq / snapMaxLinearVelocitySq;
+                    if (snapLinearVelocityLenSq.isGreater(snapMaxLinearVelocitySq))
+                    {
+                        hkSimdFloat32 scale;
+                        // Q14: Apply each linear scale within the branch that computes it.
+                        if (snapLinearVelocityLenSq.isGreater(snapLimitVelocity * snapLimitVelocity))
+                        {
+                            scale = (snapMaxLinearVelocitySq / snapLinearVelocityLenSq).sqrt();
+                            snapDeltaVelocity.mul(scale);
+                        }
+                        else
+                        {
+                            scale = snapMaxLinearVelocity * snapLimitVelocity * snapLinearVelocityLenSq.reciprocal();
+                            snapDeltaVelocity.mul(scale);
+                        }
+                    }
+                    if (output)
+                        output[i].m_stressSquared = stressSquared.getReal();
+                    currentLinearVelocity.add(snapDeltaVelocity);
+                }
+
+                ragdollControl.m_rwWorld->setBodyLinearVelocity(bodyId, currentLinearVelocity);
+
+                bodyRotation.set(world->m_bodies[bodySlot].m_transform.getRotation());
+
+                hkVector4f angleToDesired;
+                bodyRotation.estimateAngleTo(desiredPose.getRotation(), angleToDesired);
+                hkVector4f desiredAngularVelocity;
+                work.m_previousRotation.estimateAngleTo(desiredPose.getRotation(), desiredAngularVelocity);
+                work.m_previousRotation = desiredPose.getRotation();
+                desiredAngularVelocity.mul(invDeltaTime);
+
+                hkVector4f angularAccelerationDelta;
+                angularAccelerationDelta.setSub(desiredAngularVelocity, work.m_previousAngularVelocity);
+                work.m_previousAngularVelocity = desiredAngularVelocity;
+
+                // Q14: Keep the damping and acceleration terms separate and align both error reads.
+                world->getBodyAngularVelocity(bodyId, localAngularVelocity);
+                hkVector4f damped;
+                damped.m_quad = _mm_mul_ps(
+                    localAngularVelocity.m_quad,
+                    velocityDampingFactor.m_real);
+                angularAccelerationDelta.m_quad = _mm_mul_ps(
+                    angularAccelerationDelta.m_quad,
+                    accelerationGain.m_real);
+                angularAccelerationDelta.m_quad = _mm_add_ps(
+                    angularAccelerationDelta.m_quad,
+                    damped.m_quad);
+                desiredAngularVelocity.m_quad = _mm_sub_ps(
+                    _mm_load_ps(reinterpret_cast<const float*>(&desiredAngularVelocity)),
+                    angularAccelerationDelta.m_quad);
+                desiredAngularVelocity.m_quad = _mm_mul_ps(
+                    desiredAngularVelocity.m_quad,
+                    velocityGain.m_real);
+                currentAngularVelocity.m_quad = _mm_add_ps(
+                    _mm_load_ps(reinterpret_cast<const float*>(&angularAccelerationDelta)),
+                    desiredAngularVelocity.m_quad);
+
+                hkVector4f positionDeltaAngularVelocity;
+                positionDeltaAngularVelocity.setMul(angleToDesired, invDeltaTime);
+                positionDeltaAngularVelocity.sub(currentAngularVelocity);
+                positionDeltaAngularVelocity.mul(positionGain);
+                hkSimdFloat32 positionMaxAngularVelocity = hkSimdFloat32::fromFloat(control->m_positionMaxAngularVelocity);
+                hkSimdFloat32 positionDeltaAngularVelocityLenSq = positionDeltaAngularVelocity.lengthSquared3();
+                if (positionDeltaAngularVelocityLenSq.isGreater(positionMaxAngularVelocity * positionMaxAngularVelocity))
+                    positionDeltaAngularVelocity.mul(positionMaxAngularVelocity * positionDeltaAngularVelocityLenSq.sqrtInverse());
+                currentAngularVelocity.add(positionDeltaAngularVelocity);
+
+                if (snapGain.isGreaterZero())
+                {
+                    // Q14: Square the speed limit after computing the angular correction.
+                    hkVector4f snapAngle;
+                    hkSimdFloat32 snapMaxAngularVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxAngularVelocity);
+                    bodyRotation.estimateAngleTo(cache.m_optimalPose.getRotation(), snapAngle);
+                    hkSimdFloat32 snapLimitAngularVelocity;
+                    snapLimitAngularVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxAngularDistance) * invDeltaTime * snapGain;
+                    hkVector4f snapDeltaAngularVelocity;
+                    snapDeltaAngularVelocity.setMul(snapAngle, invDeltaTime);
+                    snapDeltaAngularVelocity.sub(currentAngularVelocity);
+                    snapDeltaAngularVelocity.mul(snapGain);
+                    hkSimdFloat32 snapMaxAngularVelocitySq;
+                    snapMaxAngularVelocitySq = snapMaxAngularVelocity * snapMaxAngularVelocity;
+                    hkSimdFloat32 snapAngularVelocityLenSq = snapDeltaAngularVelocity.lengthSquared3();
+                    const hkSimdFloat32 stressSquared = snapAngularVelocityLenSq / snapMaxAngularVelocitySq;
+                    if (snapAngularVelocityLenSq.isGreater(snapMaxAngularVelocitySq))
+                    {
+                        hkSimdFloat32 scale;
+                        if (snapAngularVelocityLenSq.isGreater(snapLimitAngularVelocity * snapLimitAngularVelocity))
+                            scale = (snapMaxAngularVelocitySq / snapAngularVelocityLenSq).sqrt();
+                        else
+                            scale = snapMaxAngularVelocity * snapLimitAngularVelocity * snapAngularVelocityLenSq.reciprocal();
+                        snapDeltaAngularVelocity.mul(scale);
+                    }
+                    if (output)
+                        output[i].m_stressSquared += stressSquared.getReal();
+                    currentAngularVelocity.add(snapDeltaAngularVelocity);
+                }
+
+                ragdollControl.m_rwWorld->setBodyAngularVelocity(bodyId, currentAngularVelocity);
+            }
+        }
+        hkDeallocateStack(matrixCache, numBodies);
+    }
+}
+}   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_applyKeyFrame
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+
+// @f4 0x141a75e70
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("g_vectorfConstants")
+namespace ns_hknpRagdollKeyFrameHierarchyUtility_calcComPoseUsingHierarchy {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define g_vectorfConstants g_vectorfConstants_2
+
+struct hknpBodyIdDiscriminant;
+typedef hkHandle<unsigned, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
+struct hknpBody {
+    hkTransformf m_transform;
+    char m_collisionAndMotionState[80];
+
+    // Each rotation column carries one center-of-mass coordinate in its fourth lane.
+    void getCenterOfMassLocal(hkVector4f &out) const {
+        const hkRotationf &r = m_transform.getRotation();
+        const hkVector4f colZ = r.getColumn<2>();
+        out.set(r.getColumn<0>().getComponent<3>(), r.getColumn<1>().getComponent<3>(), colZ.getComponent<3>(),
+                colZ.getComponent<3>());
+    }
+};
+
+class hknpWorld;
+class hknpMotionManager;
+class hknpBodyManager {
+  public:
+    hknpWorld *m_world;
+    hknpMotionManager *m_motionManager;
+    hkArray<hknpBody> m_bodies;
+};
+
+class hknpWorld : public hkReferencedObject {
+  public:
+    hknpBodyManager m_bodyManager;
+};
+
+class hkaBone;
+class hkaSkeleton : public hkReferencedObject {
+  public:
+    hkStringPtr m_name;
+    hkArray<short> m_parentIndices;
+    hkArray<hkaBone> m_bones;
+};
+
+class hknpPhysicsSystem : public hkReferencedObject {
+  public:
+    void *m_data;
+    hknpWorld *m_world;
+    hkArray<hknpBodyId> m_bodyIds;
+    hkArray<unsigned> m_constraintIds;
+};
+
+class hknpRagdoll : public hknpPhysicsSystem {
+  public:
+    const hkaSkeleton *m_skeleton;
+    hkArray<int> m_boneToBodyMap;
+
+    hknpBodyId getBodyId(int bone) const {
+        int index = m_boneToBodyMap[bone];
+        return index != -1 ? m_bodyIds[index] : hknpBodyId::invalid();
+    }
+};
+
+namespace hknpRagdollKeyFrameHierarchyUtility {
+struct RagdollControl {
+    hknpRagdoll *m_ragdoll;
+    hknpWorld *m_rwWorld;
+    float m_deltaTime;
+    const int *m_boneIndexToDataIndexMap;
+    const float *m_boneWeights;
+};
+
+struct ControlData {
+    float m_hierarchyGain, m_velocityDamping, m_accelerationGain, m_velocityGain;
+    float m_positionGain, m_positionMaxLinearVelocity, m_positionMaxAngularVelocity;
+    float m_snapGain, m_snapMaxLinearVelocity, m_snapMaxAngularVelocity, m_snapMaxLinearDistance,
+        m_snapMaxAngularDistance;
+};
+
+struct MatrixCache {
+    hkQsTransformf m_desiredPose, m_zeroHierarchyGainPose;
+};
+
+// External linkage retains the separately compiled hierarchy calculation.
+// src: PC_PDB_2019 0x141a75e70
+void calcComPoseUsingHierarchy(const hkQsTransformf *desiredPoseLocalSpace, const RagdollControl &bodydata,
+                               const ControlData *controlPalette, const hkQsTransformf &worldFromPose,
+                               MatrixCache *mc) {
+    const hknpWorld *world = bodydata.m_ragdoll->m_world;
+    for (int i = 0; i < bodydata.m_ragdoll->m_skeleton->m_bones.getSize(); ++i) {
+        const hknpBodyId id = bodydata.m_ragdoll->getBodyId(i);
+        if (!id.isValid())
+            continue;
+        const int parent = bodydata.m_ragdoll->m_skeleton->m_parentIndices[i];
+        const hkQsTransformf &parentWorldPose = parent >= 0 ? mc[parent].m_zeroHierarchyGainPose : worldFromPose;
+        mc[i].m_zeroHierarchyGainPose.setMul(parentWorldPose, desiredPoseLocalSpace[i]);
+        const hkQsTransformf &zeroPose = mc[i].m_zeroHierarchyGainPose;
+        hkQuaternionf poseOrientation = zeroPose.getRotation();
+        hkVector4f position = zeroPose.getTranslation();
+        const int control = bodydata.m_boneIndexToDataIndexMap ? bodydata.m_boneIndexToDataIndexMap[i] : 0;
+        if (control == -1)
+            continue;
+        hkSimdFloat32 hierarchyGain = hkSimdFloat32::fromFloat(controlPalette[control].m_hierarchyGain);
+        if (bodydata.m_boneWeights)
+            hierarchyGain.mul(hkSimdFloat32::fromFloat(bodydata.m_boneWeights[i]));
+        if (hierarchyGain.isGreaterZero() && parent >= 0) {
+            const hknpBodyId parentId = bodydata.m_ragdoll->getBodyId(parent);
+            hkQsTransformf parentT;
+            if (parentId.isValid())
+                parentT.setFromTransformNoScale(world->m_bodyManager.m_bodies[int(parentId.value())].m_transform);
+            else
+                parentT = desiredPoseLocalSpace[parent];
+            hkQsTransformf desiredBasedOnParent;
+            desiredBasedOnParent.setMul(parentT, desiredPoseLocalSpace[i]);
+            poseOrientation.setSlerp(poseOrientation, desiredBasedOnParent.getRotation(), hierarchyGain);
+            position.setInterpolate(position, desiredBasedOnParent.getTranslation(), hierarchyGain);
+        }
+        hkVector4f comLocal, newCenterOfMassPosition;
+        world->m_bodyManager.m_bodies[int(id.value())].getCenterOfMassLocal(comLocal);
+        newCenterOfMassPosition.setRotatedDir(poseOrientation, comLocal);
+        mc[i].m_desiredPose.m_translation.setAdd(newCenterOfMassPosition, position);
+        mc[i].m_desiredPose.m_rotation = poseOrientation;
+        mc[i].m_desiredPose.m_scale = hkVector4f::getConstant<HK_QUADREAL_0>();
+    }
+}
+} // namespace hknpRagdollKeyFrameHierarchyUtility
+}   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_calcComPoseUsingHierarchy
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x141a76380
 namespace ns_hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache {
@@ -42,7 +1218,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct LifoAllocator_141a763d0
+struct LifoAllocator
 {
     void* vtable;
     uint64_t unk08;
@@ -53,12 +1229,12 @@ struct LifoAllocator_141a763d0
     char* firstNonLifoEnd;
 };
 
-void hkLifoAllocator_slowBlockFree(LifoAllocator_141a763d0* allocator, void* p, int numBytes);
+void hkLifoAllocator_slowBlockFree(LifoAllocator* allocator, void* p, int numBytes);
 
 void hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(void* p, int count)
 {
     int numBytes = (count * 96 + 127) & ~127;
-    LifoAllocator_141a763d0* allocator = static_cast<LifoAllocator_141a763d0*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    LifoAllocator* allocator = static_cast<LifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedSize = (numBytes + 15) & ~15;
     if (numBytes <= allocator->slabSize && static_cast<char*>(p) + alignedSize == allocator->cur &&
         allocator->firstNonLifoEnd != p)
@@ -153,3 +1329,37 @@ void ScrapBlocka764d0::hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixC
 	hkLifoAllocator_slowBlockFree(heap, block, aligned);
 }
 }   // namespace ns_hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_dtor
+
+// @f4 0x141a76650
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hknpRagdollKeyFrameHierarchyUtility_clipVector {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?clipVector@?A0xaba01f8b@hknpRagdollKeyFrameHierarchyUtility@@YAXAEBVhkSimdFloat32@@AEAVhkVector4f@@@Z
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuAnimation/PhysicsBridge/hkaPhysicsBridge.h -Gd -TP
+// source: Havok/Animation/PhysicsBridge/Ragdoll/Controller/KeyFrameHierarchy/hknpRagdollKeyFrameHierarchyUtility.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+namespace hknpRagdollKeyFrameHierarchyUtility
+{
+namespace
+{
+void clipVector(const hkSimdFloat32& maxLen, hkVector4f& vec)
+{
+	hkSimdFloat32 lenSq = vec.lengthSquared<3>();
+	if (lenSq.isGreater(maxLen * maxLen))
+	{
+		hkSimdFloat32 inv = lenSq.sqrtInverse();
+		vec.mul(inv * maxLen);
+	}
+}
+}
+}
+}   // namespace ns_hknpRagdollKeyFrameHierarchyUtility_clipVector
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")

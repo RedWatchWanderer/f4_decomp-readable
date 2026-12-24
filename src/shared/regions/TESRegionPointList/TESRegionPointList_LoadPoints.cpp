@@ -19,7 +19,7 @@ public:
   bool GetChunkData(void *apData, unsigned int auiMaxSize);
 };
 extern int TESFile_GetTESChunk(TESFile *self);
-extern bool TESFile_GetChunkData_void_u_int(TESFile *self, void *apData, unsigned int auiMaxSize);
+extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize);
 extern TESRegionPoint *TESRegionPoint_ctor_NiPoint2(void *self, const NiPoint2 *aPoint);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
@@ -28,7 +28,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 inline int TESFile::GetTESChunk() { return TESFile_GetTESChunk(this); }
-inline bool TESFile::GetChunkData(void *apData, unsigned int auiMaxSize) { return TESFile_GetChunkData_void_u_int(this, apData, auiMaxSize); }
+inline bool TESFile::GetChunkData(void *apData, unsigned int auiMaxSize) { return TESFile_GetChunkData_uint(this, apData, auiMaxSize); }
 
 typedef BSSimpleList<TESRegionPoint *> PointNode;
 

@@ -612,7 +612,7 @@ public:
 
 // ProcessLists::pinstanceS, the process list singleton (a static of its own unit, so it keeps its
 // placeholder name).  src: PC_PDB_2019 0x1458cee98
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 CombatDisableActionController  (game/ai/combat/combatbehaviormisc.h)
 class CombatDisableActionController : public CombatObject
@@ -918,7 +918,7 @@ void CombatBehaviorGroundAttack::Enter()
                                                 BSPathingAvoidNode::AVOID_NODE_TYPE_POINT));
 
         FindLandingAvoidActorsFunctor functor;
-        BSTSingletonSDMBase_pinstanceS_15->ForHighProcessArray(functor);
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(functor);
 
         // The player is kept out of the way too: its reference is counted here, and the attacker is
         // read from its holder again after the count.

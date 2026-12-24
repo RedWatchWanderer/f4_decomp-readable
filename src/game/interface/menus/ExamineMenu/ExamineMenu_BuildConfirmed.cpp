@@ -140,7 +140,7 @@ public:
   const BGSInventoryItem *RequestInventoryItem(const unsigned int &arHandleID) const;
   TESBoundObject *GetObjectA(const unsigned int &arHandleID) const;
 };
-extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 // The inventory list as this function reads it (PDB layout: DataA 0x58, RWLock 0x78).
 class BGSInventoryList {
@@ -215,10 +215,10 @@ public:
                    unsigned int auiNumber, const BGSEquipSlot *apSlot, bool abQueueEquip, bool abForceEquip,
                    bool abPlaySounds, bool abApplyNow, bool abLocked);
 };
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 extern bool TESObjectREFR_IsObjectStackEquipped(const TESObjectREFR *self, TESBoundObject *apObject, unsigned int auiStackID);
-extern void TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(TESObjectREFR *self, TESBoundObject *apObject,
+extern void TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(TESObjectREFR *self, TESBoundObject *apObject,
                           BGSInventoryItem::StackDataCompareFunctor &arCompareFunc,
                           BGSInventoryItem::StackDataWriteFunctor &arWriteFunc,
                           bool (*apfObjCompFn)(TESBoundObject *, TESBoundObject *), bool abAlwaysContinue);
@@ -254,9 +254,9 @@ struct TutorialEventSources {
   char otherSources[0x120];
   char tutorialSource;
 };
-extern TutorialEventSources *BSTSingletonSDMBase_pinstanceS_26;
+extern TutorialEventSources *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *);
-extern BSFixedString *BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString &);
+extern BSFixedString *BSFixedString_ctor_2(BSFixedString *, const BSFixedString &);
 extern void BSFixedString_dtor(BSFixedString *);
 extern void BSTEventSource_TutorialEvent_Notify(void *, const TutorialEvent &);
 
@@ -487,13 +487,13 @@ static __forceinline void ForEachInventoryItem(TESObjectREFR *ref, LooseModVisit
 void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
   InventoryUserUIInterfaceEntry &entry = InvInterface.GetEntry(GetSelectedIndex());
-  const BGSInventoryItem *inventoryItem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(entry.hInvHandle);
+  const BGSInventoryItem *inventoryItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
   char quickkey = inventoryItem->GetQuickkeyIndex(entry.usStackIndexA.data()[0]);
-  TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_49->GetObjectA(entry.hInvHandle);
+  TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(entry.hInvHandle);
   bool equipped = TESObjectREFR_IsObjectStackEquipped(pPlayer_2, object, entry.usStackIndexA.data()[0]);
   if (equipped) {
     BGSObjectInstance instance(object, 0);
-    BSTSingletonSDMBase_pinstanceS_71->UnequipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, 1, 0, 0xffffffff, false, false,
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, 1, 0, 0xffffffff, false, false,
                                  true, false, 0);
   }
   BGSInventoryItem::CheckStackIDFunctor comparefunc(entry.usStackIndexA.data()[0]);
@@ -537,7 +537,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
                                   static_cast<int8_t>(looseMod ? looseModRank.GetInt() : rank.GetInt()), quickkey);
     if (entry.GetIsFavorite())
       entry.SetQuickkeyIndex(-2);
-    TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(pPlayer_2, object, comparefunc,
+    TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(pPlayer_2, object, comparefunc,
                   reinterpret_cast<BGSInventoryItem::StackDataWriteFunctor &>(writefunc),
                   &BGSInventoryList::StandardObjectCompareCallbackFn, false);
     if (aOwnerIsWorkbench) {
@@ -546,7 +546,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
                                          nullModSelected ? pNullMod : ModChoiceArray[uiModChoiceIndex].pMod,
                                          static_cast<int8_t>(looseMod ? looseModRank.GetInt() : rank.GetInt()), -2);
       BGSInventoryItem::CheckStackIDFunctor benchComparefunc(0);
-      TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(spWorkbenchRef, object, benchComparefunc,
+      TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(spWorkbenchRef, object, benchComparefunc,
                     reinterpret_cast<BGSInventoryItem::StackDataWriteFunctor &>(benchWritefunc),
                     &BGSInventoryList::StandardObjectCompareCallbackFn, false);
     }
@@ -564,7 +564,7 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
 
   if (equipped) {
     BGSObjectInstance instance(object, 0);
-    BSTSingletonSDMBase_pinstanceS_71->EquipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, entry.usStackIndexA.data()[0], 1, 0,
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(reinterpret_cast<Actor *>(pPlayer_2), instance, entry.usStackIndexA.data()[0], 1, 0,
                                false, false, true, false, false);
   }
   bQueueItemHighlight = true;
@@ -572,16 +572,16 @@ void ExamineMenu::BuildConfirmed(bool aOwnerIsWorkbench) {
     SetModChoiceToNull(true);
 
   unsigned int stackID = 0;
-  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(entry.hInvHandle);
+  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
   FindStackLambda findStackFunctor = {&newExtra, this, &entry, &stackID};
   BGSInventoryItem_ForEachStack_lambda_10867f62(item, findStackFunctor);
   UpdateItemCard(false);
   {
     BSFixedString name;
     TutorialEvent tutorialEvent;
-    BSFixedString_ctor_BSFixedString(&tutorialEvent.eventName, *BSFixedString_ctor_char(&name, "ModdingSuccess"));
+    BSFixedString_ctor_2(&tutorialEvent.eventName, *BSFixedString_ctor_char(&name, "ModdingSuccess"));
     tutorialEvent.associatedForm = 0;
-    BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_26->tutorialSource, tutorialEvent);
+    BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource, tutorialEvent);
     BSFixedString_dtor(&tutorialEvent.eventName);
     BSFixedString_dtor(&name);
   }

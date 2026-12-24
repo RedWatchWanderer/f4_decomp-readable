@@ -88,7 +88,7 @@ public:
 };
 
 // src: PDB 1.10.155
-void NI2HKNS_hkQsTransformf_NiTransform(hkQsTransformf* arDst, const NiTransform* arSrc);   // NI2HKNS
+void NI2HKNS(hkQsTransformf* arDst, const NiTransform* arSrc);   // NI2HKNS
 hkbRagdollInterface* BSRagdollUtils_GetNPRagdollInterface(hkbRagdollInterface* arRagdoll);    // BSRagdollUtils::GetNPRagdollInterface
 const NiTransform* BSFlattenedBoneRef_GetWorldTransform(const BSFlattenedBoneRef* arThis);    // BSFlattenedBoneRef::GetWorldTransform
 float hkbFootIkDriver_getTimestep(hkbFootIkDriver* arDriver);                        // hkbFootIkDriver::getTimestep
@@ -96,10 +96,10 @@ void hkbFootIkDriver_doFootIk(hkbFootIkDriver* arDriver, const hkbContext* arCon
                    float baseTimestep, hkbGeneratorOutput* arOutput);    // hkbFootIkDriver::doFootIk
 
 // src: PDB 1.10.155
-extern float fBaseTimeStep_BShkbAnimationGraph;   // const float fBaseTimeStep
+extern float fBaseTimeStep;   // const float fBaseTimeStep
 
 // src: PC_PDB_2019 0x1416286a0
-void DoFootIK_BShkbAnimationGraph(hkbFootIkDriver* arDriver, const hkbContext* arContext, hkbGeneratorOutput* arOutput,
+void DoFootIK(hkbFootIkDriver* arDriver, const hkbContext* arContext, hkbGeneratorOutput* arOutput,
                    const BSTArray<BSFlattenedBoneRef, BSTArrayHeapAllocator>* arBoneMappingA,
                    const NiAVObject* arSkeletonRoot)
 {
@@ -118,7 +118,7 @@ void DoFootIK_BShkbAnimationGraph(hkbFootIkDriver* arDriver, const hkbContext* a
             // The generated transform of track 0 lives behind the track headers.
             generatorOutTransf = *reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(arOutput->m_tracks)
                 + reinterpret_cast<GeneratorTracks*>(arOutput->m_tracks)->m_trackHeaders[0].m_dataOffset);
-            NI2HKNS_hkQsTransformf_NiTransform(&worldFromRoot,
+            NI2HKNS(&worldFromRoot,
                           BSFlattenedBoneRef_GetWorldTransform(reinterpret_cast<BSFlattenedBoneRef*>(arBoneMappingA->data)));
             modelFromRoot = *arContext->m_character->m_setup->m_animationSkeleton->m_referencePose.begin();
             hkQsTransformf worldFromModel;
@@ -138,7 +138,7 @@ void DoFootIK_BShkbAnimationGraph(hkbFootIkDriver* arDriver, const hkbContext* a
             generatorOutTransf.m_translation = worldFromRoot.m_translation;
         }
 
-        hkbFootIkDriver_doFootIk(arDriver, arContext, hkbFootIkDriver_getTimestep(arDriver), fBaseTimeStep_BShkbAnimationGraph, arOutput);
+        hkbFootIkDriver_doFootIk(arDriver, arContext, hkbFootIkDriver_getTimestep(arDriver), fBaseTimeStep, arOutput);
 
         if (updated)
             *reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(arOutput->m_tracks)

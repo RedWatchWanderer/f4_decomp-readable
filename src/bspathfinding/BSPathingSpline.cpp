@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x1424d6210
-namespace ns_BSPathingSpline_FindPointOnSpline_float_float_bool_float_NiPoint3_float {
+namespace ns_BSPathingSpline_FindPointOnSpline {
 // src: PC_PDB_2019 0x1424d6210
 // BSPathingSpline::FindPointOnSpline(float, float, bool, float&, NiPoint3&, float)
 
@@ -46,7 +46,7 @@ bool BSPathingSpline::FindPointOnSpline(float afStartParameter, float afDistance
     return FindPointOnSpline<SqrLengthFromPointFunctor>(functor, afStartParameter,
         afDistance, abForward, arfReturnParameter, arReturnPoint, afEpsilon);
 }
-}   // namespace ns_BSPathingSpline_FindPointOnSpline_float_float_bool_float_NiPoint3_float
+}   // namespace ns_BSPathingSpline_FindPointOnSpline
 
 // @f4 0x142b39370
 namespace ns_init_DEG_15_BSPathingSpline {

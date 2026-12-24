@@ -49,17 +49,17 @@ void* getVtablehkbBlenderGeneratorInternalState()
 }   // namespace ns_getVtablehkbBlenderGeneratorInternalState
 
 // @f4 0x141de0510
-namespace ns_hkArray_ctor_hkbBlenderGeneratorInternalStateReflecti {
+namespace ns_hkArray_ctor_hkbBlenderGenerator {
 // src: PC_PDB_2019 0x141de0510
-struct hkArray_ctor_hkbBlenderGeneratorInternalStateReflecti
+struct hkArray_ctor_hkbBlenderGenerator
 {
-    hkArray_ctor_hkbBlenderGeneratorInternalStateReflecti();
+    hkArray_ctor_hkbBlenderGenerator();
 };
 
-hkArray_ctor_hkbBlenderGeneratorInternalStateReflecti::hkArray_ctor_hkbBlenderGeneratorInternalStateReflecti()
+hkArray_ctor_hkbBlenderGenerator::hkArray_ctor_hkbBlenderGenerator()
 {
 }
-}   // namespace ns_hkArray_ctor_hkbBlenderGeneratorInternalStateReflecti
+}   // namespace ns_hkArray_ctor_hkbBlenderGenerator
 
 // @f4 0x141de0520
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_ctor {
@@ -93,13 +93,13 @@ Object* hkbBlenderGeneratorInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbBlenderGeneratorInternalState_ctor
 
 // @f4 0x141de0540
-namespace ns_hkbBlenderGeneratorInternalState_operator_new_u_int64_void {
+namespace ns_hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalStateReflecti {
 // src: PC_PDB_2019 0x141de0540  static void* hkbBlenderGeneratorInternalState::operator new(unsigned __int64, void* p)
-void* hkbBlenderGeneratorInternalState_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalStateReflecti(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbBlenderGeneratorInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbBlenderGeneratorInternalState_operator_new_hkbBlenderGeneratorInternalStateReflecti
 
 // @f4 0x142af9d90
 namespace ns_init_hkbBlenderGeneratorInternalStateClass {

@@ -167,7 +167,7 @@ done:
 }   // namespace ns_BGSDeferredPathHelper_BuildDeferredPath
 
 // @f4 0x14000dd90
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_NiNode {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -221,8 +221,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSDeferredPathHelper(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BGSDeferredPathHelper(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_NiNode(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -244,13 +244,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDeferredPathHelper(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDeferredPathHelper(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_NiNode(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BGSDeferredPathHelper(this, pReq);
+                BSResource_Streamer_ScheduleRequest_NiNode(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x1fff);
                 uint32_t slot = 0x2000;
                 uint32_t probes = 0x2000;
@@ -281,10 +281,10 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_NiNode
 
 // @f4 0x14000df10
-namespace ns_BSTArray_DestructItems_BGSDeferredPathHelper {
+namespace ns_BSTArray_DestructItems_BSActorPathingMessage {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
@@ -357,10 +357,10 @@ void BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> >::DestructI
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~BSActorPathingMessage();
 }
-}   // namespace ns_BSTArray_DestructItems_BGSDeferredPathHelper
+}   // namespace ns_BSTArray_DestructItems_BSActorPathingMessage
 
 // @f4 0x14000e040
-namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper {
+namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB {
 // src: PC_PDB_2019 0x14000e040 (BSResource::EntryDBBase<BSModelDB traits>::ForceLoadEntry)
 
 class BSFixedString
@@ -409,19 +409,19 @@ struct CArgs
 
 struct Entry;
 
-void* BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(void* streamer, Entry* entry, CArgs& args);
-bool BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(void* db, Entry* entry, const CArgs& args, bool deferred);
+void* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, Entry* entry, CArgs& args);
+bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(void* db, Entry* entry, const CArgs& args, bool deferred);
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(uint8_t* self, Entry* entry)
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(uint8_t* self, Entry* entry)
 {
     CArgs args;
-    if (BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(self + 0x100, entry, args))
-        BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(self, entry, args, false);
+    if (BSResource_Streamer_PopMatchingEntry_NiNode(self + 0x100, entry, args))
+        BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, entry, args, false);
 }
-}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper
+}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSModelDB
 
 // @f4 0x14000e330
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -634,10 +634,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB
 
 // @f4 0x14000ebd0
-namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDeferredPathHelper {
+namespace ns_BSResource_Streamer_ReleaseRequestList_NiNode {
 class NiNode;
 template <class T> class NiPointer { public: T* m_pObject; };
 class BSFixedString {
@@ -698,14 +698,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_4;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -753,4 +753,4 @@ void BSResource::Streamer<BSResource::TargetHandle, 4096>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSDeferredPathHelper
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_NiNode

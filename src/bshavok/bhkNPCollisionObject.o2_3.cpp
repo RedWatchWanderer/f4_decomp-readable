@@ -382,7 +382,7 @@ bhkNPCollisionObjectUnlinked::LinkExtraData::~LinkExtraData()
 }   // namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_dtor
 
 // @f4 0x141d81930
-namespace ns_bhkNPCollisionObjectUnlinked_ctor_u_int_bhkPhysicsSystem {
+namespace ns_bhkNPCollisionObjectUnlinked_ctor_uint {
 // src: RTTI (NiRefObject: intrusively reference-counted Gamebryo base)
 class NiRefObject
 {
@@ -496,13 +496,13 @@ bhkNPCollisionObjectUnlinked::bhkNPCollisionObjectUnlinked(unsigned int auiSyste
     bhkNPCollisionObject(&arSystem, auiSystemBodyIdx, false)
 {
 }
-}   // namespace ns_bhkNPCollisionObjectUnlinked_ctor_u_int_bhkPhysicsSystem
+}   // namespace ns_bhkNPCollisionObjectUnlinked_ctor_uint
 
 // @f4 0x141d819b0
 namespace ns_bhkNPCollisionObjectUnlinked_SetSceneGraphObject {
 extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
-extern const char string_1978[];
+extern const char str_ColObjLink[];
 class NiExtraData : public NiRefObject {
 public:
     BSFixedString name;
@@ -558,8 +558,8 @@ inline Entry::Entry(bhkNPCollisionObjectUnlinked* value, Entry* successor) : obj
     object = value;
     next = successor;
 }
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject(CollisionSet*, Entry*, unsigned, bhkNPCollisionObjectUnlinked* const&, void*);
-extern void BSTScatterTableBase_Rehash_bhkNPCollisionObject(CollisionSet*);
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(CollisionSet*, Entry*, unsigned, bhkNPCollisionObjectUnlinked* const&, void*);
+extern void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(CollisionSet*);
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned __int64, unsigned); }
 
 // src: PC_PDB_2019 0x141d819b0
@@ -567,7 +567,7 @@ void bhkNPCollisionObjectUnlinked::SetSceneGraphObject(NiAVObject* pkSceneObject
     if (m_pkSceneObject == pkSceneObject)
         return;
     BSFixedString key;
-    BSFixedString_ctor_char(&key, string_1978);
+    BSFixedString_ctor_char(&key, str_ColObjLink);
     if (m_pkSceneObject) {
         LinkExtraData* old = static_cast<LinkExtraData*>(m_pkSceneObject->GetExtraData(key));
         if (old) {
@@ -577,7 +577,7 @@ void bhkNPCollisionObjectUnlinked::SetSceneGraphObject(NiAVObject* pkSceneObject
             unsigned hash;
             BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(this), 0);
             struct AlwaysMatchFunctor {} match;
-            BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject(&previous, previous.entries, hash, object, &match);
+            BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(&previous, previous.entries, hash, object, &match);
             DecRefCount();
             if (previous.capacity - previous.freeCount == 0)
                 m_pkSceneObject->RemoveExtraData(key);
@@ -632,7 +632,7 @@ void bhkNPCollisionObjectUnlinked::SetSceneGraphObject(NiAVObject* pkSceneObject
                     break;
                 }
             }
-            BSTScatterTableBase_Rehash_bhkNPCollisionObject(&set);
+            BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(&set);
         }
 inserted:
         DecRefCount();
@@ -643,7 +643,7 @@ inserted:
 
 // @f4 0x141d81c90
 namespace ns_bhkNPCollisionProxyObject_ctor {
-extern "C" void NiCollisionObject_ctor_void(void* object);  // NiCollisionObject::NiCollisionObject
+extern "C" void NiCollisionObject_ctor(void* object);  // NiCollisionObject::NiCollisionObject
 extern "C" {
 extern const unsigned char bhkNPCollisionProxyObject_vftable[];   // bhkNPCollisionProxyObject vftable
 }
@@ -674,7 +674,7 @@ struct ProxyObject {
 // bhkNPCollisionProxyObject::bhkNPCollisionProxyObject  // src: PC_PDB_2019 0x141d81c90
 ProxyObject* bhkNPCollisionProxyObject_ctor(ProxyObject* self, RefTarget* colObject, NiTransform* offset)
 {
-    NiCollisionObject_ctor_void(self);
+    NiCollisionObject_ctor(self);
     self->flags = 0;
     self->vftable = bhkNPCollisionProxyObject_vftable;
     // Keep the reference assignment after the vftable store.
@@ -766,17 +766,17 @@ void bhkNPCollisionProxyObject::LockMotionImpl() {
 // @f4 0x141d81f90
 namespace ns_CreateNS_bhkNPCollisionObject_Create {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void bhkNPCollisionObject_CreateObject_void();
+void bhkNPCollisionObject_CreateObject();
 
 void CreateNS_bhkNPCollisionObject_Create(void)
 {
-    bhkNPCollisionObject_CreateObject_void();
+    bhkNPCollisionObject_CreateObject();
     return;
 }
 }   // namespace ns_CreateNS_bhkNPCollisionObject_Create
 
 // @f4 0x141d81ff0
-namespace ns_lambda_d0384080_operator_call {
+namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call {
 struct PhysicsWorld;
 struct WorldLink
 {
@@ -801,10 +801,10 @@ struct BodyVisitor;
 const PhysicsBody* bhkNPCollisionObject_GetBody(const BodyHandle* handle);
 PhysicsBody* bhkNPCollisionObject_AccessBody(BodyHandle* handle);
 
-uint32_t lambda_d0384080_operator_call(BodyVisitor* visitor, BodyHandle* handle)
+uint32_t bhkNPCollisionObject_lambda_d0384080_operator_call(BodyVisitor* visitor, BodyHandle* handle)
 {
     if (handle->worldLink && handle->worldLink->world && bhkNPCollisionObject_GetBody(handle))
         bhkNPCollisionObject_AccessBody(handle)->userData = 0;
     return 1;
 }
-}   // namespace ns_lambda_d0384080_operator_call
+}   // namespace ns_bhkNPCollisionObject_lambda_d0384080_operator_call

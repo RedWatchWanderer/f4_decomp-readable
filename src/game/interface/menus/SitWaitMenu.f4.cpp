@@ -110,7 +110,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -126,7 +126,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -234,7 +234,7 @@ SitWaitMenu::SitWaitMenu(const UIMessage&)
     menuFlags |= 0x84c800;
     inputContext = 18;
     const char* name = InterfaceStrings::QSitWaitMenu().QString();
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, name, "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, name, "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
     SetMenuHUDMode(HUDMode::QSitWaitMode());
     BSGFxObject::make_unique_ptr(filterHolder, menuObj);
     BSGFxShaderFXTarget& menu = *filterHolder;
@@ -330,7 +330,7 @@ extern void UIMessageQueue_AddMessage(UIMessageQueue *self, const BSFixedString 
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern unsigned SitWaitMenu_hFurnitureRef;
 extern PlayerCharacter *pPlayer_2;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern BGSKeyword *CantWaitKeyword_DO_pForm;
 
 class SitWaitMenu {
@@ -364,10 +364,10 @@ void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
     }
     if (bShow) {
         SitWaitMenu_hFurnitureRef = ahFurniture.value;
-        UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(pQueue, InterfaceStrings_QSitWaitMenu(), 1);
     } else if (SitWaitMenu_hFurnitureRef != BSUntypedPointerHandle_21_5_hNull) {
-        UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(pQueue, InterfaceStrings_QSitWaitMenu(), 3);
     }
 }

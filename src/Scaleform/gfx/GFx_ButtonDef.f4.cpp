@@ -160,7 +160,7 @@ template class ConstructorMov<GFx::ButtonRecord>;
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray
 
 // @f4 0x14231ea00
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_GFx_ButtonRecord {
+namespace ns_Scaleform_ArrayBase_InsertAt_ButtonRecord {
 extern "C" void* memmove(void* dst, const void* src, unsigned __int64 size);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
@@ -217,4 +217,4 @@ void ButtonArray::InsertAt(unsigned __int64 index, const GFx::ButtonRecord& val)
 }
 
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_GFx_ButtonRecord
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_ButtonRecord

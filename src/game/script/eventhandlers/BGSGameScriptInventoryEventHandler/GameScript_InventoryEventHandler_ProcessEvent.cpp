@@ -56,7 +56,7 @@ typedef ScriptPointer<BSScript::IStackCallbackFunctor> Callback;
 
 // Q14: the lambda's std::_Func_impl vtable is named by a hashed lambda type, so the function object is built by hand
 // in the shape of VS2012's std::function allocator constructor (library L0247).
-extern char std_Func_impl_vftable_87;
+extern char std_Func_impl_vftable_lambda_ce7b2ef8;
 
 namespace GameScript {
 class InventoryEventHandler;
@@ -102,7 +102,7 @@ struct FuncImpl {
   void DeleteThis(bool deallocate) { vtable[4](this, deallocate); }
   FuncImpl(const Closure &c, const BSTThreadScrapSTLAllocator<FuncImpl> &ax = BSTThreadScrapSTLAllocator<FuncImpl>())
       : myalloc(ax) {
-    vtable = reinterpret_cast<void (**)(FuncImpl *, bool)>(&std_Func_impl_vftable_87);
+    vtable = reinterpret_cast<void (**)(FuncImpl *, bool)>(&std_Func_impl_vftable_lambda_ce7b2ef8);
     closure = c;
   }
 };
@@ -169,12 +169,12 @@ extern void GameVM_SendEventToObjectAndRelated(const GameVM *, VMHandle, const B
                           const ScrapFunction &, const ScrapFunction &,
                           const Callback &);
 extern BSFixedString sOnHolotapeChatterEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct ScriptContext {
   unsigned previous;
-  ScriptContext() : previous(etMemContextS_2) { etMemContextS_2 = 18; }
-  ~ScriptContext() { etMemContextS_2 = previous; }
+  ScriptContext() : previous(etMemContextS) { etMemContextS = 18; }
+  ~ScriptContext() { etMemContextS = previous; }
 };
 
 namespace GameScript {

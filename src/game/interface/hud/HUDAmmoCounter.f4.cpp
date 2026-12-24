@@ -604,18 +604,18 @@ public:
 };
 
 // The global event singleton.  src: reasoned
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 // The source of HUDExplosiveAmmoCounterData events, and the static buffer it is made in.  src: reasoned
-extern BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>* BSTSingletonSDMBase_pinstanceS_134;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_35[13];
+extern BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData[13];
 
 template <>
 inline void BSTGlobalEvent::RegisterSink<HUDExplosiveAmmoCounterData>(BSTEventSink<HUDExplosiveAmmoCounterData>* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_134) {
-        BSTSingletonSDMBase_pinstanceS_134 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_35) EventSource<HUDExplosiveAmmoCounterData>(BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = new (BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData) EventSource<HUDExplosiveAmmoCounterData>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_134->source.RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData->source.RegisterSink(sink);
 }
 
 // The kind of explosive the counter shows.  src: PC_PDB_2019 (enum name)
@@ -673,7 +673,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>* BSTSingletonSDMBase_pinstanceS_134;
+extern BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -715,7 +715,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_134 = static_cast<BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>*>(this);
+    BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = static_cast<BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -725,7 +725,7 @@ BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>::EventSource(void* mana
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor
 
 // @f4 0x140a127c0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -750,7 +750,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >* BSTSingletonSDMBase_pinstanceS_136;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -792,17 +792,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_136 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent
 
 // @f4 0x140a12870
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -827,7 +827,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* BSTSingletonSDMBase_pinstanceS_140;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -869,17 +869,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_140 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent
 
 // @f4 0x140a12920
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -904,7 +904,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >* BSTSingletonSDMBase_pinstanceS_142;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -946,17 +946,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_142 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent
 
 // @f4 0x140a129d0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -981,7 +981,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >* BSTSingletonSDMBase_pinstanceS_138;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1023,14 +1023,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_138 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent
 
 // @f4 0x140a12a80
 namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor {
@@ -1057,7 +1057,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>* BSTSingletonSDMBase_pinstanceS_135;
+extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1099,7 +1099,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_135 = static_cast<BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = static_cast<BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1133,7 +1133,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>* BSTSingletonSDMBase_pinstanceS_139;
+extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1175,7 +1175,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_139 = static_cast<BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = static_cast<BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1209,7 +1209,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>* BSTSingletonSDMBase_pinstanceS_141;
+extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1251,7 +1251,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_141 = static_cast<BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = static_cast<BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1285,7 +1285,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>* BSTSingletonSDMBase_pinstanceS_137;
+extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1327,7 +1327,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_137 = static_cast<BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = static_cast<BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>*>(this);
 }
 
 // src: RTTI (vtable)

@@ -13,7 +13,7 @@
 #include <intrin.h>
 
 // @f4 0x140a211c0
-namespace ns_lambda_3917b636_operator_call_HUDCompassMarker {
+namespace ns_HUDCompassMarker_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -27,24 +27,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_HUDCompassMarker(const RegistryKey* key, RegistryItem* const& item)
+bool HUDCompassMarker_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDCompassMarker
+}   // namespace ns_HUDCompassMarker_lambda_3917b636_operator_call
 
 // @f4 0x140a21210
-namespace ns_lambda_4b841932_operator_call_HUDCompassMarker {
+namespace ns_HUDCompassMarker_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -52,23 +52,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_HUDCompassMarker(void* context, ManagedObject* const& object)
+bool HUDCompassMarker_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDCompassMarker
+}   // namespace ns_HUDCompassMarker_lambda_4b841932_operator_call
 
 // @f4 0x140a21450
 namespace ns_HUDCompassMarkerBase_SetCompassMarkerColor {
@@ -100,17 +100,17 @@ struct Object
 	unsigned char ub0;
 };
 
-extern void* HUDCompassMarkerBase_vftable[];
-extern void* HUDCompassMarkerBase_vftable_2[];
-void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit();
+extern void* HUDCompassMarkerBase_vftable_BSGFxDisplayObject[];
+extern void* HUDCompassMarkerBase_vftable_BSTEventSink[];
+void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
 void BSGFxShaderFXTarget_SetToHUDColor(Object*, unsigned int);
 
 Object* HUDCompassMarkerBase_ctor(Object* apThis)
 {
-	BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit();
-	apThis->pVtable = HUDCompassMarkerBase_vftable;
+	BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
+	apThis->pVtable = HUDCompassMarkerBase_vftable_BSGFxDisplayObject;
 	apThis->ub0 = 0;
-	apThis->pVtable50 = HUDCompassMarkerBase_vftable_2;
+	apThis->pVtable50 = HUDCompassMarkerBase_vftable_BSTEventSink;
 	BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
 	return apThis;
 }
@@ -169,19 +169,19 @@ struct DisplayObjectInit
 };
 
 extern ObjectInterface* Scaleform_Memory_pGlobalHeap;
-extern unsigned char HUDCompassMarkerBase_vftable[];
-extern unsigned char HUDCompassMarkerBase_vftable_2[];
-extern unsigned char HUDCompassDirectionMarker_vftable[];
-extern unsigned char HUDCompassDirectionMarker_vftable_2[];
+extern unsigned char HUDCompassMarkerBase_vftable_BSGFxDisplayObject[];
+extern unsigned char HUDCompassMarkerBase_vftable_BSTEventSink[];
+extern unsigned char HUDCompassDirectionMarker_vftable_BSGFxDisplayObject[];
+extern unsigned char HUDCompassDirectionMarker_vftable_BSTEventSink[];
 void Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(void*, void*);
 void BSFixedStringCS_dtor(void*);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
-void* BSGFxObject_GetMember_char(void*, void*, const char*);
+void* BSGFxObject_GetMember(void*, void*, const char*);
 void BSGFxObject_SetMemberString(void*, const char*, const char*);
-void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit(void*, void*, void*);
+void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(void*, void*, void*);
 void BSGFxShaderFXTarget_SetToHUDColor(void*, int);
 void* BSGFxDisplayObject_DisplayObjectInit_ctor_char(void*, const char*);
-void BSGFxDisplayObject_ctor_Scaleform_GFx_Value(void*, void*);
+void BSGFxDisplayObject_ctor_Scaleform_Value(void*, void*);
 bool BSGFxDisplayObject_SetText(void*, void*);
 
 HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMarker* apThis, void* arParentObject, float afDirection, void* apLocalizationString)
@@ -189,9 +189,9 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
     DisplayObjectInit init;
     GFxValue direction;
     void* pInit = BSGFxDisplayObject_DisplayObjectInit_ctor_char(&init, "DirectionMarkerWidget");
-    BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit(apThis, arParentObject, pInit);
-    apThis->m0 = HUDCompassMarkerBase_vftable;
-    apThis->m50 = HUDCompassMarkerBase_vftable_2;
+    BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(apThis, arParentObject, pInit);
+    apThis->m0 = HUDCompassMarkerBase_vftable_BSGFxDisplayObject;
+    apThis->m50 = HUDCompassMarkerBase_vftable_BSTEventSink;
     apThis->mb0 = 0;
     BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
     Scaleform_ConstructorCPP_Scaleform_GFx_MemberValue_DestructArray(init.mf8, (void*)(init.m100));
@@ -201,10 +201,10 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
     }
     BSFixedStringCS_dtor(&init.me8);
     BSFixedStringCS_dtor(&init.me0);
-    apThis->m0 = HUDCompassDirectionMarker_vftable;
-    apThis->m50 = HUDCompassDirectionMarker_vftable_2;
-    void* result = BSGFxObject_GetMember_char((uint8_t*)apThis + 8, &direction, "Direction_tf");
-    BSGFxDisplayObject_ctor_Scaleform_GFx_Value(&apThis->mb8, result);
+    apThis->m0 = HUDCompassDirectionMarker_vftable_BSGFxDisplayObject;
+    apThis->m50 = HUDCompassDirectionMarker_vftable_BSTEventSink;
+    void* result = BSGFxObject_GetMember((uint8_t*)apThis + 8, &direction, "Direction_tf");
+    BSGFxDisplayObject_ctor_Scaleform_Value(&apThis->mb8, result);
     uint32_t flags = direction.m8;
     if (((uint8_t)(flags >> 6) & 1) != 0)
     {
@@ -262,24 +262,24 @@ void Object::HUDCompassMarker_SetCompassMarkerDataInvalid()
 }   // namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid
 
 // @f4 0x140a21da0
-namespace ns_lambda_684490c1_ctor {
+namespace ns_HUDCompassMarker_lambda_684490c1_ctor {
 // src: reasoned name. A 32-bit handle or value wrapper.
 struct Handle32 {
-    Handle32& lambda_684490c1_ctor(const Handle32& other);
+    Handle32& HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other);
 
     uint32_t value;  // 00
 };
 
 // Copies the other's value (one instance of the wrapper's assignment).
-Handle32& Handle32::lambda_684490c1_ctor(const Handle32& other)
+Handle32& Handle32::HUDCompassMarker_lambda_684490c1_ctor(const Handle32& other)
 {
     value = other.value;
     return *this;
 }
-}   // namespace ns_lambda_684490c1_ctor
+}   // namespace ns_HUDCompassMarker_lambda_684490c1_ctor
 
 // @f4 0x140a21db0
-namespace ns_lambda_684490c1_operator_call {
+namespace ns_HUDCompassMarker_lambda_684490c1_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -293,24 +293,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_684490c1_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDCompassMarker_lambda_684490c1_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_684490c1_operator_call
+}   // namespace ns_HUDCompassMarker_lambda_684490c1_operator_call
 
 // @f4 0x140a21e30
-namespace ns_lambda_84e30d7b_operator_call {
+namespace ns_HUDCompassMarker_lambda_84e30d7b_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -324,24 +324,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_84e30d7b_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDCompassMarker_lambda_84e30d7b_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_84e30d7b_operator_call
+}   // namespace ns_HUDCompassMarker_lambda_84e30d7b_operator_call
 
 // @f4 0x140a21ec0
-namespace ns_lambda_305c46d4_operator_call {
+namespace ns_HUDCompassMarker_lambda_305c46d4_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -349,26 +349,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_305c46d4_operator_call(void* context, ManagedObject* const& object)
+bool HUDCompassMarker_lambda_305c46d4_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_305c46d4_operator_call
+}   // namespace ns_HUDCompassMarker_lambda_305c46d4_operator_call
 
 // @f4 0x140a21f10
-namespace ns_lambda_305c46d4_helper_func_cdecl {
+namespace ns_HUDCompassMarker_lambda_305c46d4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -376,55 +376,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_305c46d4_helper_func_cdecl(ManagedObject* const& object)
+bool HUDCompassMarker_lambda_305c46d4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_305c46d4_helper_func_cdecl
+}   // namespace ns_HUDCompassMarker_lambda_305c46d4_helper_func_cdecl
 
 // @f4 0x140a21f90
-namespace ns_lambda_3b02fd82_operator_call {
+namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3b02fd82_operator_call(void*, void** handle)
+bool HUDCompassMarker_lambda_3b02fd82_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3b02fd82_operator_call
+}   // namespace ns_HUDCompassMarker_lambda_3b02fd82_operator_call
 
 // @f4 0x140a21fb0
-namespace ns_lambda_3b02fd82_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_3b02fd82_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_3b02fd82_helper_func_cdecl
+}   // namespace ns_HUDCompassMarker_lambda_3b02fd82_helper_func_cdecl
 
 // @f4 0x140a22000
 namespace ns_UIUtils_IfDifferentThenUpdate_BSFixedStringCS {
 // src: modding community (BSFixedString: equal strings share one pool entry)
 class BSFixedString {
 public:
-    BSFixedString& BSFixedStringCS_operator_assign_BSFixedString(const BSFixedString& other);  // takes the other's entry
+    BSFixedString& BSFixedStringCS_operator_assign(const BSFixedString& other);  // takes the other's entry
 
     void* data;
 };
@@ -433,7 +433,7 @@ public:
 bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* string, const BSFixedString* other)
 {
     if (string->data != other->data) {
-        string->BSFixedStringCS_operator_assign_BSFixedString(*other);
+        string->BSFixedStringCS_operator_assign(*other);
         return true;
     }
     return false;
@@ -441,29 +441,29 @@ bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* string, const 
 }   // namespace ns_UIUtils_IfDifferentThenUpdate_BSFixedStringCS
 
 // @f4 0x140a220e0
-namespace ns_Scaleform_GFx_Value_ctor_Scaleform_GFx_Value {
+namespace ns_Scaleform_GFx_Value_ctor_HUDCompassMarker {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
-struct _140a220e0_Tail {
+struct Tail {
     uint64_t f10;
     uint64_t f18;
 };
 
-struct _140a220e0_Obj {
+struct Obj {
     void* ptr;
     uint32_t flags;
     uint32_t pad0c;
-    _140a220e0_Tail tail;
+    Tail tail;
 
     bool IsOwned() const {
         return (flags >> 6) & 1;
     }
 
     // src: reasoned name
-    _140a220e0_Obj(const _140a220e0_Obj& o);
+    Obj(const Obj& o);
 };
 
-_140a220e0_Obj::_140a220e0_Obj(const _140a220e0_Obj& o) {
+Obj::Obj(const Obj& o) {
     ptr = 0;
     flags = o.flags;
     tail = o.tail;
@@ -474,7 +474,7 @@ _140a220e0_Obj::_140a220e0_Obj(const _140a220e0_Obj& o) {
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
 }
-}   // namespace ns_Scaleform_GFx_Value_ctor_Scaleform_GFx_Value
+}   // namespace ns_Scaleform_GFx_Value_ctor_HUDCompassMarker
 
 // @f4 0x140a221a0
 namespace ns_HUDCompassDirectionMarker_dtor {
@@ -560,23 +560,23 @@ void NamedResources::HUDCompassMarker_dtor()
 }   // namespace ns_HUDCompassMarker_dtor
 
 // @f4 0x140a22240
-namespace ns_std_unique_ptr_operator_assign_HUDCompassMarker {
-struct _140a22240_Base {
+namespace ns_std_unique_ptr_operator_assign_BSGFxDisplayObject {
+struct Base {
     virtual void* ScalarDtor(uint32_t flags) = 0;
 };
 
-struct _140a22240_Ptr {
-    _140a22240_Base* p;
+struct Ptr {
+    Base* p;
 
     // src: reasoned name
-    _140a22240_Ptr* __fastcall MoveAssign(_140a22240_Ptr* rhs);
+    Ptr* __fastcall MoveAssign(Ptr* rhs);
 };
 
-_140a22240_Ptr* __fastcall _140a22240_Ptr::MoveAssign(_140a22240_Ptr* rhs) {
+Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        _140a22240_Base* np = rhs->p;
+        Base* np = rhs->p;
         rhs->p = 0;
-        _140a22240_Base* cur = p;
+        Base* cur = p;
         if (np != cur) {
             if (cur) {
                 cur->ScalarDtor(1);
@@ -586,7 +586,7 @@ _140a22240_Ptr* __fastcall _140a22240_Ptr::MoveAssign(_140a22240_Ptr* rhs) {
     }
     return this;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_HUDCompassMarker
+}   // namespace ns_std_unique_ptr_operator_assign_BSGFxDisplayObject
 
 // @f4 0x140a22338
 namespace ns_HUDCompassDirectionMarker_vector_deleting_dtor {
@@ -1050,7 +1050,7 @@ float HUDMarkerData_QQuestMarkerDisplayDistance(const FieldHolder_f32_20* holder
 
 // @f4 0x140a22610
 namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_QString {
-extern const char string_2[];  // the empty text
+extern const char str_empty[];  // the empty text
 
 // src: reasoned name. An object with an optional name at +0x20.
 struct NamedAt20 {
@@ -1062,7 +1062,7 @@ struct NamedAt20 {
 const char* BSStringT_char_32_FixedLengthMemoryManagementPol_QString(const NamedAt20* object)
 {
     const char* name = object->name;
-    const char* result = string_2;
+    const char* result = str_empty;
     if (name) {
         result = name;
     }
@@ -1161,7 +1161,7 @@ bool BSString::Set(char const* apString, unsigned __int64 auiMaxLen)
 
 // @f4 0x140a227b0
 namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF {
-struct _140a227b0_BSString {
+struct BSString {
     uint8_t inlineBuf[0x20];
     char* data;
     uint16_t len;
@@ -1172,7 +1172,7 @@ struct _140a227b0_BSString {
     int Format(char* fmt, va_list args);
 };
 
-int _140a227b0_BSString::Format(char* fmt, va_list args) {
+int BSString::Format(char* fmt, va_list args) {
     char buf[0x1000];
     if (strlen(fmt) > 0x1000) {
         fmt[0xfff] = '\0';
@@ -1275,37 +1275,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDCompassMarker
 
 // @f4 0x142a78bc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker
 
 // @f4 0x142a78bd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker
 
 // @f4 0x142a78be0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker
 
 // @f4 0x142a78bf0
 namespace ns_init_DEG_15_HUDCompassMarker {
@@ -1345,11 +1345,11 @@ void init_DEG_1_HUDCompassMarker()
 // @f4 0x142a78c50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker {
 extern unsigned char EmptyIdentifierSC_HUDCompassMarker[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDCompassMarker, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDCompassMarker, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDCompassMarker
 
@@ -1442,12 +1442,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1459,28 +1459,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDCompassMarker
 
 // @f4 0x142bc8320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDCompassMarker
 
 // @f4 0x142bc8330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDCompassMarker
 
 // @f4 0x142bc8340
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDCompassMarker_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDCompassMarker

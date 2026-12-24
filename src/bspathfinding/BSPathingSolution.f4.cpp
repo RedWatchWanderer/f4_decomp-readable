@@ -7,7 +7,7 @@
 // @f4 0x14249c580
 namespace ns_BSPathingSolution_Read {
 // The current allocation context of this thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class ScrapHeap;
 
@@ -140,8 +140,8 @@ public:
 // Sets this thread's allocation context for its lifetime.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiSaved; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiSaved; }
 
 private:
     uint32_t uiSaved;
@@ -167,8 +167,8 @@ void BSPathingSolution::Read(BSPathingStreamRead& arStream)
 // @f4 0x14249c8e0
 namespace ns_BSPathingSolution_Clear {
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 

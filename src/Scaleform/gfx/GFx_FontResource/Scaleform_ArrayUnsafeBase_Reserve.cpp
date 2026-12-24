@@ -2,12 +2,12 @@
 
 namespace Scaleform {
 
-struct AllocInfo_1423107d0
+struct AllocInfo
 {
     uint32_t heapId;
 };
 
-class MemoryHeap_1423107d0
+class MemoryHeap
 {
 public:
     virtual void vf00();
@@ -24,10 +24,10 @@ public:
     virtual void vf11();
     virtual void Free(void* data);
     virtual void vf13();
-    virtual void* Alloc(void* owner, uint64_t size, AllocInfo_1423107d0* info);
+    virtual void* Alloc(void* owner, uint64_t size, AllocInfo* info);
 };
 
-extern MemoryHeap_1423107d0* Scaleform_Memory_pGlobalHeap;
+extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 template <class T, unsigned N>
 struct AllocatorLH_POD
@@ -57,7 +57,7 @@ void ArrayUnsafeBase<unsigned char, AllocatorLH_POD<unsigned char, 261> >::Reser
         Capacity = cap + extraTail;
         if (cap + extraTail != 0)
         {
-            AllocInfo_1423107d0 info;
+            AllocInfo info;
             info.heapId = 261;
             unsigned char* newData = (unsigned char*)Scaleform_Memory_pGlobalHeap->Alloc(this, cap + extraTail, &info);
             Data = (Size = 0, newData);

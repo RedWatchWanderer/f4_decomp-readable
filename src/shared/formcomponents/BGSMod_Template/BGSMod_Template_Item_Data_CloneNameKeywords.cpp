@@ -6,7 +6,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-inline void* Allocate_1400504d0(size_t size)
+inline void* LocalAllocate(size_t size)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -15,10 +15,10 @@ inline void* Allocate_1400504d0(size_t size)
 
 void* operator new[](size_t size)
 {
-    return Allocate_1400504d0(size);
+    return LocalAllocate(size);
 }
 
-struct PointerArray_1400504d0
+struct PointerArray
 {
     char pad00[0x18];
     void** data;        // 0x18
@@ -29,7 +29,7 @@ struct PointerArray_1400504d0
 };
 
 // Reallocates the pointer array and copies the old contents into it.
-void PointerArray_1400504d0::BGSMod_Template_Item_Data_CloneNameKeywords()
+void PointerArray::BGSMod_Template_Item_Data_CloneNameKeywords()
 {
     if (count)
     {

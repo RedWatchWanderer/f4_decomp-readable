@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x142902b70
-namespace ns_Umbra_KDTraverseStack_StackElem_ctor {
+namespace ns_Umbra_KDTraverseStack_StackElem_ctor_uint {
 struct Object
 {
 	volatile unsigned __int64 u0;
@@ -14,7 +14,7 @@ struct Object
 };
 
 
-Object* Umbra_KDTraverseStack_StackElem_ctor(Object* apThis)
+Object* Umbra_KDTraverseStack_StackElem_ctor_uint(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -23,10 +23,10 @@ Object* Umbra_KDTraverseStack_StackElem_ctor(Object* apThis)
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_Umbra_KDTraverseStack_StackElem_ctor
+}   // namespace ns_Umbra_KDTraverseStack_StackElem_ctor_uint
 
 // @f4 0x142902b90
-namespace ns_Umbra_KDTraverseStack_StackElem_ctor_2 {
+namespace ns_Umbra_KDTraverseStack_StackElem_ctor_NoUserData {
 struct Object
 {
 	volatile unsigned __int64 u0;
@@ -37,7 +37,7 @@ struct Object
 };
 
 
-Object* Umbra_KDTraverseStack_StackElem_ctor_2(Object* apThis)
+Object* Umbra_KDTraverseStack_StackElem_ctor_NoUserData(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -46,4 +46,4 @@ Object* Umbra_KDTraverseStack_StackElem_ctor_2(Object* apThis)
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_Umbra_KDTraverseStack_StackElem_ctor_2
+}   // namespace ns_Umbra_KDTraverseStack_StackElem_ctor_NoUserData

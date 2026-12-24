@@ -8,7 +8,7 @@
 #include <new>
 
 // @f4 0x1417c5600
-namespace ns_hkOArchive_ctor_hkStreamWriter_hkBool {
+namespace ns_hkOArchive_ctor_hkStreamWriter {
 class hkOArchive : public hkReferencedObject
 {
 public:
@@ -23,10 +23,10 @@ private:
 hkOArchive::hkOArchive(hkStreamWriter* sw, hkBool bs) : m_writer(sw), m_byteSwap(bs)
 {
 }
-}   // namespace ns_hkOArchive_ctor_hkStreamWriter_hkBool
+}   // namespace ns_hkOArchive_ctor_hkStreamWriter
 
 // @f4 0x1417c57e0
-namespace ns_hkOArchive_ctor_hkArray_char_hkContainerHeapAllocator_hkBool {
+namespace ns_hkOArchive_ctor_hkArray {
 struct Object;
 struct Object2;
 struct Object3;
@@ -86,7 +86,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkOArchive_ctor_hkArray_char_hkContainerHeapAllocator_hkBool(Object* apArg1, void* apArg2, unsigned char apArg3)
+Object* hkOArchive_ctor_hkArray(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkOArchive_vftable;
@@ -107,7 +107,7 @@ Object* hkOArchive_ctor_hkArray_char_hkContainerHeapAllocator_hkBool(Object* apA
     apArg1->m10 = value4;
     return apArg1;
 }
-}   // namespace ns_hkOArchive_ctor_hkArray_char_hkContainerHeapAllocator_hkBool
+}   // namespace ns_hkOArchive_ctor_hkArray
 
 // @f4 0x1417c5920
 namespace ns_hkOArchive_write8 {
@@ -318,17 +318,17 @@ void hkOArchive_writeArray64u(void* apArg1, void* apArg2, int apArg3)
 }   // namespace ns_hkOArchive_writeArray64u
 
 // @f4 0x1417c5c00
-namespace ns_hkOArchive_writeArrayFloat32_float_int {
+namespace ns_hkOArchive_writeArrayFloat32_float {
 void hkOArchive_writeArrayGeneric(void*, void*, int, int);
 
 void hkOArchive_writeArrayFloat32(void* apArg1, void* apArg2, int apArg3)
 {
     hkOArchive_writeArrayGeneric(apArg1, apArg2, 4, apArg3);
 }
-}   // namespace ns_hkOArchive_writeArrayFloat32_float_int
+}   // namespace ns_hkOArchive_writeArrayFloat32_float
 
 // @f4 0x1417c5c20
-namespace ns_hkOArchive_writeArrayFloat32_double_int {
+namespace ns_hkOArchive_writeArrayFloat32_double {
 class hkReferencedObject
 {
 public:
@@ -353,7 +353,7 @@ void hkOArchive::writeArrayFloat32(const double* array, int nelem)
     for (int i = 0; i < nelem; i++)
         hkOArchive_writeFloat32((float)array[i]);
 }
-}   // namespace ns_hkOArchive_writeArrayFloat32_double_int
+}   // namespace ns_hkOArchive_writeArrayFloat32_double
 
 // @f4 0x1417c5ca0
 namespace ns_hkOArchive_writeArrayGeneric {
@@ -539,7 +539,7 @@ void* hkOArchive_isOk(Object* apArg1, void* apArg2)
 // @f4 0x1417c5f10
 namespace ns_hkOArchive_getStreamWriter {
 // hkOArchive_getStreamWriter: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
+struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
 {
     int unk00;
     int unk04;
@@ -548,7 +548,7 @@ struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
     uint64_t unk10;
 };
 
-uint64_t hkOArchive_getStreamWriter(Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object *object)
+uint64_t hkOArchive_getStreamWriter(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }

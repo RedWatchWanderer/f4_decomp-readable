@@ -9,27 +9,27 @@
 #include "BSTArray.h"
 
 // @f4 0x140717500
-namespace ns_lambda_3917b636_operator_call_Package {
+namespace ns_Package_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_Package(uint32_t* key, uint64_t* value) {
+bool Package_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Package
+}   // namespace ns_Package_lambda_3917b636_operator_call
 
 // @f4 0x140717550
-namespace ns_lambda_4b841932_operator_call_Package {
+namespace ns_Package_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -37,26 +37,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_Package(void* context, ManagedObject* const& object)
+bool Package_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Package
+}   // namespace ns_Package_lambda_4b841932_operator_call
 
 // @f4 0x1407175c0
-namespace ns_lambda_b4f61d57_operator_call_Package {
+namespace ns_Package_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -69,7 +69,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_Package(FlagHolder14b5* self, void* unused, void* arg)
+int Package_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -80,11 +80,11 @@ int lambda_b4f61d57_operator_call_Package(FlagHolder14b5* self, void* unused, vo
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_Package
+}   // namespace ns_Package_lambda_b4f61d57_operator_call
 
 // @f4 0x140717620
-namespace ns_lambda_8070c6ed_operator_call_Package {
-// lambda_8070c6ed_operator_call_Package: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_Package_lambda_8070c6ed_operator_call {
+// Package_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -103,17 +103,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_Package(void* a_key, Item* a_item);
+    uint32_t Package_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_Package(void* a_key, Item* a_item)
+uint32_t Callback::Package_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_Package
+}   // namespace ns_Package_lambda_8070c6ed_operator_call
 
 // @f4 0x140717660
 namespace ns_TESPackage_CreatePackage {
@@ -136,13 +136,13 @@ __forceinline MemoryManager& GetMemoryManager()
 void* AllocateDefaultAlignedBytes(size_t size);
 
 // src: reasoned name (memory context of this thread)
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: reasoned name (saves the thread's memory context and sets a new one until Restore)
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -189,7 +189,7 @@ class AlarmPackage : public TESPackage
 {
 public:
     // src: symbol map (AlarmPackage constructor); out of line
-    AlarmPackage* AlarmPackage_ctor_void();
+    AlarmPackage* AlarmPackage_ctor();
 
     uint8_t padc8[0xe0 - 0xc8];
 };
@@ -209,7 +209,7 @@ class TrespassPackage : public TESPackage
 {
 public:
     // src: symbol map (TrespassPackage::TrespassPackage); out of line
-    TrespassPackage* TrespassPackage_ctor_void();
+    TrespassPackage* TrespassPackage_ctor();
 
     uint8_t padc8[0xe8 - 0xc8];
 };
@@ -238,7 +238,7 @@ TESPackage* TESPackage::CreatePackage(PTYPE aPackageType)
     }
     case 21: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(AlarmPackage));
-        package = memory ? static_cast<AlarmPackage*>(memory)->AlarmPackage_ctor_void() : 0;
+        package = memory ? static_cast<AlarmPackage*>(memory)->AlarmPackage_ctor() : 0;
         break;
     }
     case 22: {
@@ -248,7 +248,7 @@ TESPackage* TESPackage::CreatePackage(PTYPE aPackageType)
     }
     case 23: {
         void* memory = AllocateDefaultAlignedBytes(sizeof(TrespassPackage));
-        package = memory ? static_cast<TrespassPackage*>(memory)->TrespassPackage_ctor_void() : 0;
+        package = memory ? static_cast<TrespassPackage*>(memory)->TrespassPackage_ctor() : 0;
         break;
     }
     case 24: {
@@ -316,7 +316,7 @@ struct Object
 };
 void TESForm_ctor(Object* apThis);
 extern void* TESPackage_vftable[];
-void PackageSchedule_ctor_void(void* apThis);
+void PackageSchedule_ctor(void* apThis);
 void TESCondition_ctor(void* apThis);
 void PackageEventAction_ctor(void* apThis);
 void TESPackage_InitializeData(Object* apThis);
@@ -325,7 +325,7 @@ Object* TESPackage_ctor(Object* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = TESPackage_vftable;
-	PackageSchedule_ctor_void(&apThis->k50);
+	PackageSchedule_ctor(&apThis->k50);
 	TESCondition_ctor(&apThis->k60);
 	PackageEventAction_ctor(&apThis->k78);
 	PackageEventAction_ctor(&apThis->k90);
@@ -340,8 +340,8 @@ Object* TESPackage_ctor(Object* apThis)
 // @f4 0x140717890
 namespace ns_TESPackage_dtor {
 struct Object;
-struct Type_1458cf080;
-struct Type_145a73360;
+struct Type;
+struct LocalType;
 
 struct Member50_Object
 {
@@ -385,24 +385,24 @@ struct Object
 	unsigned int uc4;
 };
 
-struct Type_1458cf080
+struct Type
 {
 	char pad00[0x100d];
 	unsigned char u100d;
 };
 
-struct Type_145a73360
+struct LocalType
 {
 	char pad00[0x360];
 	unsigned int u360;
 };
 
-extern Type_1458cf080* BSTSingletonSDMBase_pinstanceS_17;
-extern Type_145a73360* pSaveLoadGame_2;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_15;
+extern Type* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern LocalType* pSaveLoadGame;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* TESPackage_vftable[];
 void ProcessLists_NullOutActorsPackage(unsigned __int64, Object*);
-unsigned char TESDataHandler_IsFormIDCreated(Type_1458cf080*, unsigned int);
+unsigned char TESDataHandler_IsFormIDCreated(Type*, unsigned int);
 void TESPackage_ClearData(Object*);
 void PackageEventAction_dtor(void*);
 void TESCondition_dtor(void*);
@@ -412,17 +412,17 @@ void TESForm_dtor(Object*);
 void TESPackage_dtor(Object* apThis)
 {
 	apThis->pVtable = TESPackage_vftable;
-	Type_1458cf080* v0;
-	v0 = BSTSingletonSDMBase_pinstanceS_17;
-	if (!BSTSingletonSDMBase_pinstanceS_17->u100d)
+	Type* v0;
+	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+	if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->u100d)
 	{
 	++apThis->uc4;
-	if (((unsigned char)(pSaveLoadGame_2->u360 >> 1) & 1) || apThis->u24 != 0x1a)
+	if (((unsigned char)(pSaveLoadGame->u360 >> 1) & 1) || apThis->u24 != 0x1a)
 	{
-	ProcessLists_NullOutActorsPackage(BSTSingletonSDMBase_pinstanceS_15, apThis);
+	ProcessLists_NullOutActorsPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis);
 	}
 	--apThis->uc4;
-	v0 = BSTSingletonSDMBase_pinstanceS_17;
+	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	}
 	unsigned char r1 = TESDataHandler_IsFormIDCreated(v0, apThis->u14);
 	if ((unsigned char)r1)
@@ -442,7 +442,7 @@ void TESPackage_dtor(Object* apThis)
 // @f4 0x140717950
 namespace ns_TESPackage_SetWaiting {
 struct FormRegistry;
-extern FormRegistry* BSTSingletonSDMBase_pinstanceS_17;
+extern FormRegistry* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TESDataHandler_IsFormIDCreated(FormRegistry* registry, uint32_t formId);
 
 struct RuntimeForm
@@ -477,13 +477,13 @@ void RuntimeForm::TESPackage_SetWaiting(bool enabled)
     if (enabled)
     {
         runtimeFlags |= 0x10000;
-        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, formId))
+        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, formId))
             MarkChanged(0x40000000);
     }
     else
     {
         runtimeFlags &= ~0x10000u;
-        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, formId))
+        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, formId))
             ClearChanged(0x40000000);
     }
 }
@@ -702,7 +702,7 @@ bool TESPackage::GetIsCreated()
 // @f4 0x140717d00
 namespace ns_TESPackage_SetIsCreated {
 // The manager the range query runs through.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 extern "C" bool TESDataHandler_IsFormIDCreated(void* pManager, uint32_t uiValue);
 
@@ -719,7 +719,7 @@ struct FlagOwner
 // src: reasoned name
 void TESPackage_SetIsCreated(FlagOwner* self, uint8_t bEnable)
 {
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, self->m_uiValue14))
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->m_uiValue14))
     {
         if (bEnable)
             self->m_uiFlags20 |= 0x800;
@@ -1239,20 +1239,20 @@ extern void MemoryManager_UpdateInitState(void*, int*);
 extern void MemoryManager_Deallocate(void*, void*, bool);
 extern PackageLocation* TESPackage_GetPackageSecondLocation(Package*);
 extern void TESPackage_SetPackageSecondLocation(Package*, PackageLocation*);
-extern PackageLocation* PackageLocation_ctor_void(void*);
-extern PackageTarget* PackageTarget_ctor_void(void*);
+extern PackageLocation* PackageLocation_ctor(void*);
+extern PackageTarget* PackageTarget_ctor(void*);
 extern void PackageTarget_dtor(PackageTarget*);
 extern int PackageTarget_GetTargType(PackageTarget*);
 extern void PackageTarget_SetTargType(PackageTarget*, int);
 extern PackageData* TESAmbushPackageData_ctor(void*);
 extern PackageData* TESCustomPackageData_ctor(void*);
-extern PackageData* TESDialoguePackageData_ctor_void(void*);
+extern PackageData* TESDialoguePackageData_ctor_PackageDataDialogue(void*);
 extern PackageData* TESEatPackageData_ctor(void*);
-extern PackageData* TESEscortPackageData_ctor_void(void*);
-extern PackageData* TESFollowPackageData_ctor_void(void*);
-extern PackageData* TESPatrolPackageData_ctor_void(void*);
+extern PackageData* TESEscortPackageData_ctor_PackageDataEscort(void*);
+extern PackageData* TESFollowPackageData_ctor_PackageDataFollow(void*);
+extern PackageData* TESPatrolPackageData_ctor_PackageDataPatrol(void*);
 extern PackageData* TESUseItemPackageData_ctor(void*);
-extern PackageData* TESUseWeaponPackageData_ctor_void(void*);
+extern PackageData* TESUseWeaponPackageData_ctor_PackageDataUseWeapon(void*);
 
 // Package data constructor names come from RTTI.
 enum PackageKind {
@@ -1309,47 +1309,47 @@ void TESPackage_SetPackType(Package* package, int kind) {
     }
     switch (kind) {
     case Ambush:
-        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
+        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor>();
         package->data = Create<PackageData, 16, TESAmbushPackageData_ctor>();
         break;
     case Escort:
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
-        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
-        package->data = Create<PackageData, 24, TESEscortPackageData_ctor_void>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
+        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor>();
+        package->data = Create<PackageData, 24, TESEscortPackageData_ctor_PackageDataEscort>();
         break;
     case Dialogue: case DialogueAlternate:
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
-        package->data = Create<PackageData, 48, TESDialoguePackageData_ctor_void>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
+        package->data = Create<PackageData, 48, TESDialoguePackageData_ctor_PackageDataDialogue>();
         break;
     case Follow:
-        package->data = Create<PackageData, 24, TESFollowPackageData_ctor_void>();
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
+        package->data = Create<PackageData, 24, TESFollowPackageData_ctor_PackageDataFollow>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
         break;
     case Find: case Accompany: case Guard: case FindAlternate:
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
         break;
     case UseItem:
         package->data = Create<PackageData, 16, TESUseItemPackageData_ctor>();
-        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
+        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
         break;
     case UseWeapon:
         package->flags |= 0x800000;
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
-        package->data = Create<PackageData, 56, TESUseWeaponPackageData_ctor_void>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
+        package->data = Create<PackageData, 56, TESUseWeaponPackageData_ctor_PackageDataUseWeapon>();
         break;
     case Patrol:
-        package->data = Create<PackageData, 16, TESPatrolPackageData_ctor_void>();
-        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
+        package->data = Create<PackageData, 16, TESPatrolPackageData_ctor_PackageDataPatrol>();
+        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor>();
         break;
     case Sleep: case Wander: case Travel: case Sandbox:
-        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
+        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor>();
         break;
     case Eat:
-        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor_void>();
+        if (!package->target) package->target = Create<PackageTarget, 24, PackageTarget_ctor>();
         if (!PackageTarget_GetTargType(package->target)) PackageTarget_SetTargType(package->target, 2);
         package->data = Create<PackageData, 16, TESEatPackageData_ctor>();
-        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
+        if (!package->location) package->location = Create<PackageLocation, 32, PackageLocation_ctor>();
         break;
     case Custom: case CustomAlternate:
         package->data = Create<PackageData, 64, TESCustomPackageData_ctor>();
@@ -1359,7 +1359,7 @@ void TESPackage_SetPackType(Package* package, int kind) {
     if (kind == Sandbox) package->procedureFlags = 0;
     package->type = static_cast<signed char>(kind);
     if (kind == Ambush && !TESPackage_GetPackageSecondLocation(package)) {
-        PackageLocation* location = Create<PackageLocation, 32, PackageLocation_ctor_void>();
+        PackageLocation* location = Create<PackageLocation, 32, PackageLocation_ctor>();
         TESPackage_SetPackageSecondLocation(package, location);
         delete location;
     }
@@ -1391,7 +1391,7 @@ struct Owner
     DeletingMember* unk38;
 };
 
-DeletingMember* PackageLocation_ctor_void(void* memory);
+DeletingMember* PackageLocation_ctor(void* memory);
 void PackageLocation_Copy(DeletingMember* member, void* arg, int mode);
 
 void TESPackage_SetPackageLocation(Owner* owner, void* arg)
@@ -1403,7 +1403,7 @@ void TESPackage_SetPackageLocation(Owner* owner, void* arg)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-            owner->unk38 = memory ? PackageLocation_ctor_void(memory) : 0;
+            owner->unk38 = memory ? PackageLocation_ctor(memory) : 0;
         }
         PackageLocation_Copy(owner->unk38, arg, 0);
     }
@@ -1470,7 +1470,7 @@ class PackageLocation : public IAIWorldLocationHandle
 {
 public:
     // src: symbol map (PackageLocation::PackageLocation); out of line
-    PackageLocation* PackageLocation_ctor_void();
+    PackageLocation* PackageLocation_ctor();
     // src: symbol map (PackageLocation::Copy)
     void Copy(const PackageLocation* apLoc, bool abCopyAll);
 
@@ -1500,7 +1500,7 @@ class TESEscortPackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESEscortPackageData::TESEscortPackageData); out of line
-    TESEscortPackageData* TESEscortPackageData_ctor_void();
+    TESEscortPackageData* TESEscortPackageData_ctor_PackageDataEscort();
 
     // src: reasoned name (the second location of the package)
     PackageLocation* pSecondLocation;   // 08
@@ -1523,7 +1523,7 @@ class TESFollowPackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESFollowPackageData::TESFollowPackageData); out of line
-    TESFollowPackageData* TESFollowPackageData_ctor_void();
+    TESFollowPackageData* TESFollowPackageData_ctor_PackageDataFollow();
 
     // src: reasoned name (the second location of the package)
     PackageLocation* pSecondLocation;   // 08
@@ -1546,7 +1546,7 @@ class TESDialoguePackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESDialoguePackageData::TESDialoguePackageData); out of line
-    TESDialoguePackageData* TESDialoguePackageData_ctor_void();
+    TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue();
 
     uint8_t pad08[0x18 - 0x08];
     // src: reasoned name (the second location of the package)
@@ -1585,7 +1585,7 @@ __forceinline void SetSecondLocation(T* data, const PackageLocation* apPackLoc)
     } else {
         if (!data->pSecondLocation) {
             void* memory = AllocateDefaultAlignedBytes(sizeof(PackageLocation));
-            data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor_void() : 0;
+            data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
         }
         data->pSecondLocation->Copy(apPackLoc, false);
     }
@@ -1599,7 +1599,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
-            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_void() : 0;
+            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
         if (!apPackLoc) {
@@ -1608,7 +1608,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
         } else {
             if (!data->pSecondLocation) {
                 void* memory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
-                data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor_void() : 0;
+                data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
             }
             data->pSecondLocation->Copy(apPackLoc, false);
         }
@@ -1624,7 +1624,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
         TESEscortPackageData* data = static_cast<TESEscortPackageData*>(pPackData);
         if (!data) {
             void* memory = AllocateDefaultAlignedBytes(sizeof(TESEscortPackageData));
-            data = memory ? static_cast<TESEscortPackageData*>(memory)->TESEscortPackageData_ctor_void() : 0;
+            data = memory ? static_cast<TESEscortPackageData*>(memory)->TESEscortPackageData_ctor_PackageDataEscort() : 0;
             pPackData = data;
         }
         SetSecondLocation(data, apPackLoc);
@@ -1640,7 +1640,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
         TESFollowPackageData* data = static_cast<TESFollowPackageData*>(pPackData);
         if (!data) {
             void* memory = AllocateDefaultAlignedBytes(sizeof(TESFollowPackageData));
-            data = memory ? static_cast<TESFollowPackageData*>(memory)->TESFollowPackageData_ctor_void() : 0;
+            data = memory ? static_cast<TESFollowPackageData*>(memory)->TESFollowPackageData_ctor_PackageDataFollow() : 0;
             pPackData = data;
         }
         SetSecondLocation(data, apPackLoc);
@@ -1657,7 +1657,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
         if (apPackLoc) {
             if (!data->pSecondLocation) {
                 void* memory = AllocateDefaultAlignedBytes(sizeof(PackageLocation));
-                data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor_void() : 0;
+                data->pSecondLocation = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
             }
             data->pSecondLocation->Copy(apPackLoc, false);
         } else {
@@ -1671,7 +1671,7 @@ void TESPackage::SetPackageSecondLocation(PackageLocation* apPackLoc)
 // @f4 0x140718b30
 namespace ns_TESPackage_SetPackageSchedule {
 // Initializes the value.  src: reasoned name
-extern "C" void PackageSchedule_ctor_void(void* aOut);
+extern "C" void PackageSchedule_ctor(void* aOut);
 
 // Copies the value.  src: reasoned name
 extern "C" void PackageSchedule_Copy(void* aOut, const void* aIn);
@@ -1705,7 +1705,7 @@ void TESPackage_SetPackageSchedule(Self* self, const Local* a2)
     else
     {
         Local local;
-        PackageSchedule_ctor_void(&local);
+        PackageSchedule_ctor(&local);
         PackageSchedule_Copy((char*)self + 0x50, &local);
         PackageSchedule_dtor(&local);
     }
@@ -1865,7 +1865,7 @@ class TESDialoguePackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESDialoguePackageData::TESDialoguePackageData); out of line
-    TESDialoguePackageData* TESDialoguePackageData_ctor_void();
+    TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue();
 
     uint8_t pad08[0x10 - 0x08];
     // src: reasoned name (the topic the package says)
@@ -1889,7 +1889,7 @@ void TESPackage::SetDialogueTopic(TESTopic* apTopic)
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
-            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_void() : 0;
+            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
         data->pTopic = apTopic;
@@ -1952,7 +1952,7 @@ class TESDialoguePackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESDialoguePackageData::TESDialoguePackageData); out of line
-    TESDialoguePackageData* TESDialoguePackageData_ctor_void();
+    TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue();
 
     uint8_t pad08[0x10 - 0x08];
     // src: reasoned name (the topic the package says)
@@ -1979,7 +1979,7 @@ void TESPackage::SetDialogueNoHeadTrack(bool abHead)
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
-            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_void() : 0;
+            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
         data->bNoHeadTrack = abHead;
@@ -2042,7 +2042,7 @@ class TESDialoguePackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESDialoguePackageData::TESDialoguePackageData); out of line
-    TESDialoguePackageData* TESDialoguePackageData_ctor_void();
+    TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue();
 
     // src: reasoned name (the field of view the speaker uses)
     float fFOV;                         // 08
@@ -2071,7 +2071,7 @@ void TESPackage::SetDialogueFOV(float afFov)
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
-            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_void() : 0;
+            data = memory ? static_cast<TESDialoguePackageData*>(memory)->TESDialoguePackageData_ctor_PackageDataDialogue() : 0;
             pPackData = data;
         }
         data->fFOV = afFov;
@@ -2100,7 +2100,7 @@ struct Node
     Extra* extra;       // 0x30
 };
 
-Extra* TESDialoguePackageData_ctor_void(void* memory) throw();
+Extra* TESDialoguePackageData_ctor_PackageDataDialogue(void* memory) throw();
 
 void TESPackage_SetDialogueDoNotControlTarget(Node* node, uint8_t value)
 {
@@ -2112,7 +2112,7 @@ void TESPackage_SetDialogueDoNotControlTarget(Node* node, uint8_t value)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x30, 0, false);
-            e = memory ? TESDialoguePackageData_ctor_void(memory) : 0;
+            e = memory ? TESDialoguePackageData_ctor_PackageDataDialogue(memory) : 0;
             node->extra = e;
         }
         e->value = value;
@@ -2155,7 +2155,7 @@ struct Node {
     Extra* extra;
 };
 
-Extra* TESDialoguePackageData_ctor_void(void* memory);
+Extra* TESDialoguePackageData_ctor_PackageDataDialogue(void* memory);
 
 void TESPackage_SetDialogueSayToFlag(Node* self, uint8_t enabled)
 {
@@ -2164,7 +2164,7 @@ void TESPackage_SetDialogueSayToFlag(Node* self, uint8_t enabled)
         if (!extra) {
             void* memory = HeapAllocate(0x30);
             if (memory)
-                extra = TESDialoguePackageData_ctor_void(memory);
+                extra = TESDialoguePackageData_ctor_PackageDataDialogue(memory);
             else
                 extra = 0;
             self->extra = extra;
@@ -2356,7 +2356,7 @@ public:
     bool IsFormIDCreated(uint32_t aiFormID);
 };
 // src: reasoned name (the data handler singleton)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 (PACKAGE_DATA)
 struct PACKAGE_DATA
@@ -2376,7 +2376,7 @@ class PackageSchedule
 {
 public:
     // src: symbol map (PackageSchedule::PackageSchedule); out of line
-    PackageSchedule* PackageSchedule_ctor_void();
+    PackageSchedule* PackageSchedule_ctor();
     // src: symbol map (PackageSchedule::~PackageSchedule); out of line
     void PackageSchedule_dtor();
     // src: symbol map (PackageSchedule::Copy)
@@ -2442,7 +2442,7 @@ void TESPackage::InitializeData()
     PackData.cInterruptOverrideType = 0;
     PackData.cMaxSpeed = 2;
     PackageSchedule schedule;
-    schedule.PackageSchedule_ctor_void();
+    schedule.PackageSchedule_ctor();
     packSched.Copy(&schedule);
     schedule.PackageSchedule_dtor();
     ePROCEDURE_TYPE = (uint32_t)-1;
@@ -2455,7 +2455,7 @@ void TESPackage::InitializeData()
         PackData.wPackageSpecificFlags = 0;
         PackData.cPackType = 0x12;
     }
-    if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID))
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
         PackData.iPackFlags &= ~0x800;
 }
 }   // namespace ns_TESPackage_InitializeData
@@ -2590,7 +2590,7 @@ public:
     virtual ~PackageLocation();
 
     // src: symbol map (PackageLocation::PackageLocation); out of line
-    PackageLocation* PackageLocation_ctor_void();
+    PackageLocation* PackageLocation_ctor();
     // src: symbol map (PackageLocation::SetLocType)
     void SetLocType(uint32_t type);
     // src: symbol map (PackageLocation::InitItem)
@@ -2604,7 +2604,7 @@ class PackageTarget
 {
 public:
     // src: symbol map (PackageTarget::PackageTarget); out of line
-    PackageTarget* PackageTarget_ctor_void();
+    PackageTarget* PackageTarget_ctor();
     // src: symbol map (PackageTarget::SetTargType)
     void SetTargType(uint32_t type);
     // src: symbol map (PackageTarget::InitItem)
@@ -2755,7 +2755,7 @@ void TESPackage::InitItemImpl()
     case 13:
         if (!pPackLoc) {
             void* memory = operator_new(sizeof(PackageLocation));
-            PackageLocation* location = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor_void() : 0;
+            PackageLocation* location = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
             location->SetLocType(6);
             SetPackageLocation(location);
             delete location;
@@ -2765,7 +2765,7 @@ void TESPackage::InitItemImpl()
         if (PackData.GetPackageSpecificFlag(1)) {
             if (!pPackTarg) {
                 void* memory = operator_new(sizeof(PackageTarget));
-                SetPackageTarget(memory ? static_cast<PackageTarget*>(memory)->PackageTarget_ctor_void() : 0);
+                SetPackageTarget(memory ? static_cast<PackageTarget*>(memory)->PackageTarget_ctor() : 0);
             }
             pPackTarg->SetTargType(3);
         }
@@ -2877,7 +2877,7 @@ class TESUseWeaponPackageData : public TESPackageData
 {
 public:
     // src: symbol map (TESUseWeaponPackageData::TESUseWeaponPackageData); out of line
-    TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_void();
+    TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PackageDataUseWeapon();
 
     uint8_t pad08[0x38 - 0x08];
 };
@@ -2897,7 +2897,7 @@ TESUseWeaponPackageData* TESPackage::GetOrCreateUseWeaponPackageData()
     TESUseWeaponPackageData* data = static_cast<TESUseWeaponPackageData*>(pPackData);
     if (!data) {
         void* memory = GetMemoryManager().Allocate(sizeof(TESUseWeaponPackageData), 0, false);
-        data = memory ? static_cast<TESUseWeaponPackageData*>(memory)->TESUseWeaponPackageData_ctor_void() : 0;
+        data = memory ? static_cast<TESUseWeaponPackageData*>(memory)->TESUseWeaponPackageData_ctor_PackageDataUseWeapon() : 0;
         pPackData = data;
     }
     return data;
@@ -2957,7 +2957,7 @@ void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 struct Created;
-Created* TESEscortPackageData_ctor_void(void* memory) throw();
+Created* TESEscortPackageData_ctor_PackageDataEscort(void* memory) throw();
 
 struct Owner
 {
@@ -2975,7 +2975,7 @@ Created* Owner::TESPackage_GetOrCreateEscortPackageData() throw()
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
-        result = memory ? TESEscortPackageData_ctor_void(memory) : 0;
+        result = memory ? TESEscortPackageData_ctor_PackageDataEscort(memory) : 0;
         created = result;
     }
     return result;
@@ -3532,7 +3532,7 @@ public:
 
     DoorTeleportData* GetTeleport() const;                       // src: PC_PDB_2019 0x14047fc20
     // src: PC_PDB_2019 0x14047fc40 (TESObjectREFR::GetLinkedDoorTeleportRotation)
-    // It returns the teleport position of the door this one is linked to, or NiPoint3_ZERO_2 without one.
+    // It returns the teleport position of the door this one is linked to, or NiPoint3_ZERO without one.
     const NiPoint3& GetLinkedDoorTeleportPosition();
     TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword);          // src: PC_PDB_2019 0x140481000
     const NiPoint3& GetPackageStartLocationCoord();              // src: PC_PDB_2019 0x140482e70
@@ -3761,14 +3761,14 @@ extern Actor* pPlayer_2;
 
 // src: reasoned name (the point the result starts as: an object in the part of the engine's data that is zero
 // when the program starts, taken to be the engine's zero point)
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x14071a5e0
 const NiPoint3 TESPackage::GetLocationCoord(Actor* apActor)
 {
     // The package's location, and the result with its start value.
     PackageLocation* pLocation = pPackLoc;
-    NiPoint3 result(NiPoint3_ZERO_2);
+    NiPoint3 result(NiPoint3_ZERO);
     if (!pLocation || pLocation->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
         // Without a location, or near the package start: the point the actor started its package at.
         if (apActor)
@@ -4287,14 +4287,14 @@ extern Actor* pPlayer_2;
 
 // src: reasoned name (the point the answer starts as: an object in the part of the engine's data that is zero
 // when the program starts, taken to be the engine's zero point)
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x14071b0e0
 const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
 {
     PackageLocation* pLocation = GetPackageSecondLocation();
     // The answer starts as the point declared above and stays that when nothing below applies.
-    NiPoint3 result(NiPoint3_ZERO_2);
+    NiPoint3 result(NiPoint3_ZERO);
     if (!pLocation || pLocation->GetLocType() == PACK_LOC_NEAR_PACKAGE_START) {
         // Without a second location, or near the package start: the point kept as the actor's package start
         // location.
@@ -4794,7 +4794,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* AllocateDefaultAlignedBytes(size_t size);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-extern "C" const char string_474[];
+extern "C" const char str_Package_s_is_not_a_valid_package_because[];
 
 class BSHandleRefObject
 {
@@ -4863,7 +4863,7 @@ public:
     uint32_t unk08;
     int32_t unk0C;
 };
-PackageTarget* PackageLocation_ctor_void(void* mem);
+PackageTarget* PackageLocation_ctor(void* mem);
 
 class PackageData
 {
@@ -5126,7 +5126,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
     if (procedureType == -1)
     {
         char buffer[260];
-        FormatTextBuffer(buffer, sizeof(buffer), string_474, GetFormEditorID());
+        FormatTextBuffer(buffer, sizeof(buffer), str_Package_s_is_not_a_valid_package_because, GetFormEditorID());
         procedureType = 0;
         if (type != 6)
         {
@@ -5142,7 +5142,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* actor)
             if (!target)
             {
                 void* mem = AllocateDefaultAlignedBytes(0x20);
-                target = mem ? PackageLocation_ctor_void(mem) : 0;
+                target = mem ? PackageLocation_ctor(mem) : 0;
             }
             typeSpecificFlags = 0;
             type = 6;
@@ -5756,7 +5756,7 @@ public:
 };
 
 // src: symbol map (Calendar::pinstanceS)
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // src: reasoned name (the package schedule's day field values)
 enum PACKAGE_SCHEDULE_DAY
@@ -5814,7 +5814,7 @@ public:
 // src: PC_PDB_2019 0x14071d7f0
 bool TESPackage::IsitDayofTheWeek(bool bTestPreviousDay)
 {
-    char cDay = (char)BSTSingletonSDMBase_pinstanceS_34->GetDayOfTheWeek();
+    char cDay = (char)BSTSingletonSDMBase_pinstanceS_Calendar->GetDayOfTheWeek();
     if (bTestPreviousDay) {
         --cDay;
         if (cDay < 0)
@@ -5892,7 +5892,7 @@ public:
 };
 
 // src: symbol map (TESDataHandler::pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 
 // src: symbol map (BGSSaveGameBuffer)
@@ -5993,7 +5993,7 @@ public:
 // src: PC_PDB_2019 0x14071d990
 void TESPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID))
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
         return;
     apSaveGameBuffer->SaveDataEndian(&PackData, 12, 1, 0);
     char csavedDataFlags = 0;
@@ -6050,7 +6050,7 @@ public:
 };
 
 // src: symbol map (TESDataHandler::pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -6077,7 +6077,7 @@ class PackageLocation
 {
 public:
     // src: symbol map (PackageLocation::PackageLocation); out of line
-    PackageLocation* PackageLocation_ctor_void();
+    PackageLocation* PackageLocation_ctor();
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
     uint8_t pad00[0x20];
@@ -6088,7 +6088,7 @@ class PackageTarget
 {
 public:
     // src: symbol map (PackageTarget::PackageTarget); out of line
-    PackageTarget* PackageTarget_ctor_void();
+    PackageTarget* PackageTarget_ctor();
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
     uint8_t pad00[0x18];
@@ -6137,7 +6137,7 @@ public:
 // src: PC_PDB_2019 0x14071dab0
 void TESPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID)) {
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID)) {
         if (apLoadGameBuffer->uiChangeFlags & 0x80000000)
             PackData.iPackFlags |= 0x8000;
         if (apLoadGameBuffer->GetChangeFlag30())
@@ -6148,12 +6148,12 @@ void TESPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&csavedDataFlags, 1, 1);
         if (csavedDataFlags & 1) {
             void* memory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
-            pPackLoc = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor_void() : 0;
+            pPackLoc = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
             pPackLoc->LoadGame(apLoadGameBuffer);
         }
         if (csavedDataFlags & 2) {
             void* memory = GetMemoryManager().Allocate(sizeof(PackageTarget), 0, false);
-            pPackTarg = memory ? static_cast<PackageTarget*>(memory)->PackageTarget_ctor_void() : 0;
+            pPackTarg = memory ? static_cast<PackageTarget*>(memory)->PackageTarget_ctor() : 0;
             pPackTarg->LoadGame(apLoadGameBuffer);
         }
         if (csavedDataFlags & 4)
@@ -6182,12 +6182,12 @@ struct Arg1
 	unsigned int u44;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_17;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 
 void TESPackage_Revert(Object* apThis, Arg1* apArg1)
 {
-	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, apThis->u14);
+	unsigned char r0 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
 	if (!(unsigned char)r0)
 	{
 	if ((apArg1->u44 & 0x80000000))
@@ -6568,7 +6568,7 @@ public:
 };
 
 // src: reasoned name (a base object the packages give the default radius, compared by pointer)
-extern TESForm* pXMarker_2;
+extern TESForm* pXMarker;
 
 // src: symbol map (TESObjectREFR)
 class TESObjectREFR : public TESForm
@@ -6691,7 +6691,7 @@ float TESPackage::GetPackageRadiusActorToLocation(Actor* apMobileObject, bool ab
                         iRadius = 90;
                     else
                         iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
-                } else if (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker_2)
+                } else if (pRef->pObjectReference->vf1e() || pRef->pObjectReference == pXMarker)
                     iRadius = 20;
                 else
                     iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
@@ -6764,7 +6764,7 @@ public:
 };
 
 // src: reasoned name (a base object the packages give the default radius, compared by pointer)
-extern TESForm* pXMarker_2;
+extern TESForm* pXMarker;
 
 class TESPackage;
 class PackageTarget;
@@ -6980,7 +6980,7 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
     if (spref.m_pObject) {
         if (spref.m_pObject->IsFurniture()) {
             iRadius = 10;
-        } else if (spref.m_pObject->pObjectReference->vf1e() || spref.m_pObject->pObjectReference == pXMarker_2) {
+        } else if (spref.m_pObject->pObjectReference->vf1e() || spref.m_pObject->pObjectReference == pXMarker) {
             iRadius = 20;
         } else {
             TESPackage* pPackage = pActor->pExtraList->GetPackageExtra();
@@ -7126,29 +7126,29 @@ uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arg
 }   // namespace ns_GetObjectbyPackObjTypeFunctor_operator_call
 
 // @f4 0x14071eb80
-namespace ns_lambda_e75f9ae4_operator_call {
+namespace ns_Package_lambda_e75f9ae4_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_e75f9ae4_operator_call(void** owner)
+int32_t Package_lambda_e75f9ae4_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_e75f9ae4_operator_call
+}   // namespace ns_Package_lambda_e75f9ae4_operator_call
 
 // @f4 0x14071ebb0
-namespace ns_lambda_5246dfff_operator_call {
+namespace ns_Package_lambda_5246dfff_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_5246dfff_operator_call(void** owner)
+int32_t Package_lambda_5246dfff_operator_call(void** owner)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_5246dfff_operator_call
+}   // namespace ns_Package_lambda_5246dfff_operator_call
 
 // @f4 0x14071ebd0
-namespace ns_lambda_7c768cf6_operator_call {
+namespace ns_Package_lambda_7c768cf6_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -7161,17 +7161,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_7c768cf6_operator_call(void* self, Closable21e* target)
+int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_7c768cf6_operator_call
+}   // namespace ns_Package_lambda_7c768cf6_operator_call
 
 // @f4 0x14071ec00
-namespace ns_lambda_7c768cf6_helper_func_cdecl {
+namespace ns_Package_lambda_7c768cf6_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -7184,114 +7184,114 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_7c768cf6_helper_func_cdecl(Closable221* self)
+int Package_lambda_7c768cf6_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_7c768cf6_helper_func_cdecl
+}   // namespace ns_Package_lambda_7c768cf6_helper_func_cdecl
 
 // @f4 0x14071ec80
-namespace ns_lambda_9ca21981_ctor {
+namespace ns_Package_lambda_9ca21981_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_9ca21981_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Package_lambda_9ca21981_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_9ca21981_ctor
+}   // namespace ns_Package_lambda_9ca21981_ctor
 
 // @f4 0x14071ec90
-namespace ns_lambda_9ca21981_operator_call {
+namespace ns_Package_lambda_9ca21981_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_9ca21981_operator_call(uint32_t* key, uint64_t* value) {
+bool Package_lambda_9ca21981_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_9ca21981_operator_call
+}   // namespace ns_Package_lambda_9ca21981_operator_call
 
 // @f4 0x14071ed10
-namespace ns_lambda_1659cfbd_operator_call {
+namespace ns_Package_lambda_1659cfbd_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* value) {
+bool Package_lambda_1659cfbd_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_1659cfbd_operator_call
+}   // namespace ns_Package_lambda_1659cfbd_operator_call
 
 // @f4 0x14071ed90
-namespace ns_lambda_978cb94d_operator_call {
+namespace ns_Package_lambda_978cb94d_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_978cb94d_operator_call(uint32_t* key, uint64_t* value) {
+bool Package_lambda_978cb94d_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_978cb94d_operator_call
+}   // namespace ns_Package_lambda_978cb94d_operator_call
 
 // @f4 0x14071ee40
-namespace ns_lambda_71833390_operator_call {
+namespace ns_Package_lambda_71833390_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_71833390_operator_call(void*, void** handle)
+bool Package_lambda_71833390_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_71833390_operator_call
+}   // namespace ns_Package_lambda_71833390_operator_call
 
 // @f4 0x14071ee60
-namespace ns_lambda_71833390_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Package_lambda_71833390_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_71833390_helper_func_cdecl(void* const& item)
+bool Package_lambda_71833390_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_71833390_helper_func_cdecl
+}   // namespace ns_Package_lambda_71833390_helper_func_cdecl
 
 // @f4 0x14071ee90
-namespace ns_lambda_ad61be8c_operator_call {
+namespace ns_Package_lambda_ad61be8c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -7299,26 +7299,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ad61be8c_operator_call(void* context, ManagedObject* const& object)
+bool Package_lambda_ad61be8c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ad61be8c_operator_call
+}   // namespace ns_Package_lambda_ad61be8c_operator_call
 
 // @f4 0x14071eee0
-namespace ns_lambda_ad61be8c_helper_func_cdecl {
+namespace ns_Package_lambda_ad61be8c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -7326,26 +7326,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ad61be8c_helper_func_cdecl(ManagedObject* const& object)
+bool Package_lambda_ad61be8c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ad61be8c_helper_func_cdecl
+}   // namespace ns_Package_lambda_ad61be8c_helper_func_cdecl
 
 // @f4 0x14071efa0
-namespace ns_lambda_a6d31c02_operator_call {
+namespace ns_Package_lambda_a6d31c02_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -7357,27 +7357,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_a6d31c02_operator_call(void* context, Entry** item)
+bool Package_lambda_a6d31c02_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_a6d31c02_operator_call
+}   // namespace ns_Package_lambda_a6d31c02_operator_call
 
 // @f4 0x14071eff0
-namespace ns_lambda_a6d31c02_helper_func_cdecl {
+namespace ns_Package_lambda_a6d31c02_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -7385,26 +7385,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a6d31c02_helper_func_cdecl(ManagedObject* const& object)
+bool Package_lambda_a6d31c02_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a6d31c02_helper_func_cdecl
+}   // namespace ns_Package_lambda_a6d31c02_helper_func_cdecl
 
 // @f4 0x14071f070
-namespace ns_lambda_7aca7f65_operator_call {
+namespace ns_Package_lambda_7aca7f65_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
 {
@@ -7424,7 +7424,7 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t lambda_7aca7f65_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t Package_lambda_7aca7f65_operator_call(const FormTypeFilter* filter, TESForm* const& form)
 {
     if (form->formType == *filter->formType)
     {
@@ -7432,22 +7432,22 @@ uint32_t lambda_7aca7f65_operator_call(const FormTypeFilter* filter, TESForm* co
     }
     return 1;
 }
-}   // namespace ns_lambda_7aca7f65_operator_call
+}   // namespace ns_Package_lambda_7aca7f65_operator_call
 
 // @f4 0x14071f0b0
-namespace ns_lambda_a86ae0e6_operator_call {
+namespace ns_Package_lambda_a86ae0e6_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_a86ae0e6_operator_call(void* apArg1)
+int Package_lambda_a86ae0e6_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_a86ae0e6_operator_call
+}   // namespace ns_Package_lambda_a86ae0e6_operator_call
 
 // @f4 0x14071f0f0
-namespace ns_lambda_f61600cd_operator_call {
+namespace ns_Package_lambda_f61600cd_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -7477,14 +7477,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_f61600cd_operator_call(Functor* self, Form** form)
+uint32_t Package_lambda_f61600cd_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_f61600cd_operator_call
+}   // namespace ns_Package_lambda_f61600cd_operator_call
 
 // @f4 0x14071f130
-namespace ns_DialoguePackage_ctor_void {
+namespace ns_DialoguePackage_ctor {
 // src: PC_PDB_2019 0x14071f130 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -7544,7 +7544,7 @@ DialoguePackage::DialoguePackage()
     : TESPackage(), hTalkingActor(), hGenericSecondLoc(), hActor(), hTargetActor(), bActorHeadTrack(true), bCreatedPack(false), fEventWaitTimer(0.0f), fListenTimer(0.0f)
 {
 }
-}   // namespace ns_DialoguePackage_ctor_void
+}   // namespace ns_DialoguePackage_ctor
 
 // @f4 0x14071f190
 namespace ns_PackageCreator_ctor {
@@ -8846,284 +8846,284 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Package
 
 // @f4 0x142a62710
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Package()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Package);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package
 
 // @f4 0x142a62720
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Package_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Package_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package
 
 // @f4 0x142a62730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Package_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Package_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package
 
 // @f4 0x142a62740
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Package_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Package_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package
 
 // @f4 0x142a62750
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Package_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Package_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package
 
 // @f4 0x142a62760
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_Package_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_Package_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Package_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package
 
 // @f4 0x142a62770
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_Package {
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
 struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_Package();
+extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_Package()
+int init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package()
 {
-    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_Package);
+    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes);
+    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_Package
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
 
 // @f4 0x142a62790
-namespace ns_init_BGSProcedureTyped_ProcedureTypeName_Package_2 {
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
 struct GlobalObject;
-extern GlobalObject BGSProcedureTyped_ProcedureTypeName_22;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSProcedureTyped_ProcedureTypeName_Package_2();
+extern GlobalObject BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSProcedureTyped_ProcedureTypeName_Package_2()
+int init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package()
 {
-    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName_22);
-    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_Package_2);
+    BSFixedString_ctor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes);
+    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package);
 }
-}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_Package_2
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package
 
 // @f4 0x142a627b0
 namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
-void BSFixedString_ctor_void(GlobalObject* object);
+void BSFixedString_ctor(GlobalObject* object);
 void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
 int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package
 
 // @f4 0x142a627d0
-namespace ns_init_BGSTypedItem_TypeName_Package {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_19;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package()
+int init_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_19);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package
 
 // @f4 0x142a627f0
-namespace ns_init_BGSTypedItem_TypeName_Package_2 {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package_2();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package_2()
+int init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package_2);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package_2
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package
 
 // @f4 0x142a62810
 namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
-void BSFixedString_ctor_void(GlobalObject* object);
+void BSFixedString_ctor(GlobalObject* object);
 void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
 int init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package
 
 // @f4 0x142a62830
-namespace ns_init_BGSTypedItem_TypeName_Package_3 {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_6;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package_3();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package_3()
+int init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_6);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package_3);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package_3
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package
 
 // @f4 0x142a62850
 namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
-void BSFixedString_ctor_void(GlobalObject* object);
+void BSFixedString_ctor(GlobalObject* object);
 void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
 int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package
 
 // @f4 0x142a62870
-namespace ns_init_BGSTypedItem_TypeName_Package_4 {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_2;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package_4();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package_4()
+int init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_2);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package_4);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package_4
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package
 
 // @f4 0x142a62890
-namespace ns_init_BGSTypedItem_TypeName_Package_5 {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_4;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package_5();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package_5()
+int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_4);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package_5);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package_5
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package
 
 // @f4 0x142a628b0
-namespace ns_init_BGSTypedItem_TypeName_Package_6 {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_5;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package_6();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package_6()
+int init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_5);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package_6);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package_6
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package
 
 // @f4 0x142a628d0
 namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package {
 struct GlobalObject;
 extern GlobalObject BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
-void BSFixedString_ctor_void(GlobalObject* object);
+void BSFixedString_ctor(GlobalObject* object);
 void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
 int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
+    BSFixedString_ctor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
     return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package);
 }
 }   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package
 
 // @f4 0x142a628f0
-namespace ns_init_BGSTypedItem_TypeName_Package_7 {
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package {
 struct GlobalObject;
-extern GlobalObject BGSTypedItem_TypeName_3;
-void BSFixedString_ctor_void(GlobalObject* object);
-void atexit_BGSTypedItem_TypeName_Package_7();
+extern GlobalObject BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
+void BSFixedString_ctor(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_BGSTypedItem_TypeName_Package_7()
+int init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package()
 {
-    BSFixedString_ctor_void(&BGSTypedItem_TypeName_3);
-    return atexit_atonexit(atexit_BGSTypedItem_TypeName_Package_7);
+    BSFixedString_ctor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package);
 }
-}   // namespace ns_init_BGSTypedItem_TypeName_Package_7
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package
 
 // @f4 0x142a62910
 namespace ns_init_DEG_15_Package {
@@ -9151,11 +9151,11 @@ void init_DEG_1_Package()
 // @f4 0x142a62950
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Package {
 extern unsigned char EmptyIdentifierSC_Package[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Package()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Package, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Package, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Package
 
@@ -9274,12 +9274,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -9291,78 +9291,78 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Package
 
 // @f4 0x142bbc810
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package
 
 // @f4 0x142bbc820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package
 
 // @f4 0x142bbc830
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package
 
 // @f4 0x142bbc840
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package
 
 // @f4 0x142bbc850
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package
 
 // @f4 0x142bbc860
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Package_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Package_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package
 
 // @f4 0x142bbc870
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_Package {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_Package
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
 
 // @f4 0x142bbc880
-namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_Package_2 {
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSProcedureTyped_ProcedureTypeName_22;
+extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSProcedureTyped_ProcedureTypeName_Package_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_22); }
-}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_Package_2
+void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package
 
 // @f4 0x142bbc890
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {
@@ -9375,24 +9375,24 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package
 
 // @f4 0x142bbc8a0
-namespace ns_atexit_BGSTypedItem_TypeName_Package {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_19;
+extern char BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_19); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package
+void atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package
 
 // @f4 0x142bbc8b0
-namespace ns_atexit_BGSTypedItem_TypeName_Package_2 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package_2() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package_2
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeProcedure); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package
 
 // @f4 0x142bbc8c0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package {
@@ -9405,14 +9405,14 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package
 
 // @f4 0x142bbc8d0
-namespace ns_atexit_BGSTypedItem_TypeName_Package_3 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_6;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package_3() { BSFixedString_dtor(&BGSTypedItem_TypeName_6); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package_3
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package
 
 // @f4 0x142bbc8e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package {
@@ -9425,34 +9425,34 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package
 
 // @f4 0x142bbc8f0
-namespace ns_atexit_BGSTypedItem_TypeName_Package_4 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_2;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package_4() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package_4
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package
 
 // @f4 0x142bbc900
-namespace ns_atexit_BGSTypedItem_TypeName_Package_5 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_4;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package_5() { BSFixedString_dtor(&BGSTypedItem_TypeName_4); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package_5
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package
 
 // @f4 0x142bbc910
-namespace ns_atexit_BGSTypedItem_TypeName_Package_6 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_5;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package_6() { BSFixedString_dtor(&BGSTypedItem_TypeName_5); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package_6
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package
 
 // @f4 0x142bbc920
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package {
@@ -9465,14 +9465,14 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package
 
 // @f4 0x142bbc930
-namespace ns_atexit_BGSTypedItem_TypeName_Package_7 {
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BGSTypedItem_TypeName_3;
+extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
 
-void atexit_BGSTypedItem_TypeName_Package_7() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
-}   // namespace ns_atexit_BGSTypedItem_TypeName_Package_7
+void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package() { BSFixedString_dtor(&BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package
 
 // @f4 0x142bbcb00
 namespace ns_atexit_sPackageFactory {

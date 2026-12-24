@@ -127,7 +127,7 @@ public:
         return bFound;
     }
 
-    bool BSTScatterTableBase_SetAtImpl_BSScriptLinkerProcessor_7(const BSFixedString& aKey, const TValue& aValue);   // SetAtImpl
+    bool BSTScatterTableBase_SetAtImpl_BSScriptLinkerProcessor_5(const BSFixedString& aKey, const TValue& aValue);   // SetAtImpl
 
     unsigned int uiPad;
     unsigned int uiSize;
@@ -143,7 +143,7 @@ class BSTScrapHashMap
 {
 public:
     __forceinline bool GetAt(const BSFixedString& aKey, TValue& aValue) const { return kTable.GetAtImpl(aKey, aValue); }
-    bool SetAt(const BSFixedString& aKey, const TValue& aValue) { return kTable.BSTScatterTableBase_SetAtImpl_BSScriptLinkerProcessor_7(aKey, aValue); }
+    bool SetAt(const BSFixedString& aKey, const TValue& aValue) { return kTable.BSTScatterTableBase_SetAtImpl_BSScriptLinkerProcessor_5(aKey, aValue); }
 
     void* pPad;
     ScrapTable<TValue> kTable;
@@ -298,7 +298,7 @@ bool BSScript::LinkerProcessor::AddFunction(const FunctionPtr& apFunc, Internal:
         }
 
         if (bResult)
-            (pfuncMap ? &pfuncMap->kTable : &arObjectTypeInfo.EmptyState.kTable)->BSTScatterTableBase_SetAtImpl_BSScriptLinkerProcessor_7(sfuncName, apFunc);
+            (pfuncMap ? &pfuncMap->kTable : &arObjectTypeInfo.EmptyState.kTable)->BSTScatterTableBase_SetAtImpl_BSScriptLinkerProcessor_5(sfuncName, apFunc);
     }
     return bResult;
 }

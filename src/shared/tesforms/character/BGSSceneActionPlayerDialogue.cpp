@@ -9,23 +9,23 @@
 #include <stdint.h>
 
 // @f4 0x1402c40d0
-namespace ns_lambda_3917b636_operator_call_BGSSceneActionPlayerDialogue {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSSceneActionPlayerDialogue(const uint32_t& key, void* const& item)
+bool BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSSceneActionPlayerDialogue
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call
 
 // @f4 0x1402c4120
-namespace ns_lambda_4b841932_operator_call_BGSSceneActionPlayerDialogue {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -33,23 +33,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSSceneActionPlayerDialogue(void* context, ManagedObject* const& object)
+bool BGSSceneActionPlayerDialogue_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSSceneActionPlayerDialogue
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_4b841932_operator_call
 
 // @f4 0x1402c4170
 namespace ns_BGSSceneActionPlayerDialogue_ctor {
@@ -106,7 +106,7 @@ class TESFile
 public:
     bool NextChunk();
     ChunkID TESFile_GetTESChunk();                                      // type of the current chunk
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);              // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);              // reads the current chunk
 
     uint8_t pad000[0x2b0];
     uint16_t m_formVersion; // 2b0
@@ -160,12 +160,12 @@ bool BGSSceneActionPlayerDialogue::Load(TESFile* file)
         for (uint32_t i = 0; !handled && i < 4; ++i) {
             if (chunk == pNPCResponseTopicChunksA[i]) {
                 uint32_t formID = 0;
-                file->TESFile_GetChunkData_void_u_int(&formID, 4);
+                file->TESFile_GetChunkData_uint(&formID, 4);
                 m_playerTopics[i] = (TESTopic*)(uintptr_t)formID;
                 handled = true;
             } else if (chunk == pNPCResponseSubtypeChunksA[i]) {
                 uint32_t formID = 0;
-                file->TESFile_GetChunkData_void_u_int(&formID, 4);
+                file->TESFile_GetChunkData_uint(&formID, 4);
                 m_sharedTopics[i] = (TESTopic*)(uintptr_t)formID;
                 handled = true;
             }
@@ -175,13 +175,13 @@ bool BGSSceneActionPlayerDialogue::Load(TESFile* file)
             case CHUNK_DTID:
                 if (file->m_formVersion < 0x42) {
                     uint32_t target;
-                    result = file->TESFile_GetChunkData_void_u_int(&target, 4);
+                    result = file->TESFile_GetChunkData_uint(&target, 4);
                     m_dialogueTarget = target;
                 }
                 break;
             case CHUNK_DTGT: {
                 uint32_t target;
-                result = file->TESFile_GetChunkData_void_u_int(&target, 4);
+                result = file->TESFile_GetChunkData_uint(&target, 4);
                 m_dialogueTarget = target;
                 break;
             }
@@ -483,12 +483,12 @@ struct Object
 	unsigned __int64 ud8;
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(unsigned __int64, unsigned __int64, unsigned int);
+void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 void BGSSceneAction_SaveGame(Object*, unsigned __int64);
 
 void BGSSceneActionPlayerDialogue_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 {
-	BGSSaveGameBuffer_SaveFormID_TESForm_u_int(auiArg1, apThis->ud8, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(auiArg1, apThis->ud8, 0);
 	BGSSceneAction_SaveGame(apThis, auiArg1);
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SaveGame
@@ -621,7 +621,7 @@ public:
 enum SCENE_ACTION_PLAYER_RESPONSE_TYPE {};
 extern TESObjectREFR *pPlayer_2;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionType,
                                  TESTopicInfo *apResponse, TESQuest *apParentQuest) throw();
 class BGSSceneAction {
@@ -657,7 +657,7 @@ void BGSSceneActionPlayerDialogue::DisplaySpeechChallenge(BGSScene *apParentScen
     TESTopicInfo *pinfo;
     TESTopicInfo *presponse;
     if (spref == TESObjectREFR_pPlayerRefr) {
-      BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_7->hSpeaker);
+      BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
       pinfo = GetCurrentTopicInfo(apParentScene, spspeaker, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
       presponse = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(i));
     } else {
@@ -670,61 +670,61 @@ void BGSSceneActionPlayerDialogue::DisplaySpeechChallenge(BGSScene *apParentScen
 }   // namespace ns_BGSSceneActionPlayerDialogue_DisplaySpeechChallenge
 
 // @f4 0x1402c6050
-#pragma push_macro("BGSDialogueBranch_1402c6050")
-#pragma push_macro("BGSKeyword_1402c6050")
-#pragma push_macro("BGSSceneActionPlayerDialogue_1402c6050")
-#pragma push_macro("BGSScene_1402c6050")
-#pragma push_macro("BGSStoryTeller_1402c6050")
-#pragma push_macro("BSHandleRefObject_1402c6050")
+#pragma push_macro("LocalBGSDialogueBranch")
+#pragma push_macro("LocalBGSKeyword")
+#pragma push_macro("LocalBGSSceneActionPlayerDialogue")
+#pragma push_macro("LocalBGSScene")
+#pragma push_macro("LocalBGSStoryTeller")
+#pragma push_macro("LocalBSHandleRefObject")
 #pragma push_macro("BGSSceneActionPlayerDialogue_GetCurrentTopic")
-#pragma push_macro("SmartPtr_1402c6050")
-#pragma push_macro("TESObjectREFR_1402c6050")
-#pragma push_macro("TESQuest_1402c6050")
-#pragma push_macro("TESTopicInfo_1402c6050")
-#pragma push_macro("TESTopic_1402c6050")
+#pragma push_macro("LocalSmartPtr")
+#pragma push_macro("LocalTESObjectREFR")
+#pragma push_macro("LocalTESQuest")
+#pragma push_macro("LocalTESTopicInfo")
+#pragma push_macro("LocalTESTopic")
 namespace ns_BGSSceneActionPlayerDialogue_GetCurrentTopic {
 // addr: 0x1402c6050
 // src: Fallout 4 PC_PDB_2019 0x1402c6050
 
-#define SmartPtr_1402c6050 SmartPtr
-#define BSHandleRefObject_1402c6050 BSHandleRefObject
-#define TESObjectREFR_1402c6050 TESObjectREFR
-#define TESQuest_1402c6050 TESQuest
-#define BGSScene_1402c6050 BGSScene
-#define TESTopic_1402c6050 TESTopic
-#define TESTopicInfo_1402c6050 TESTopicInfo
-#define BGSKeyword_1402c6050 BGSKeyword
-#define BGSDialogueBranch_1402c6050 BGSDialogueBranch
-#define BGSStoryTeller_1402c6050 BGSStoryTeller
-#define BGSSceneActionPlayerDialogue_1402c6050 BGSSceneActionPlayerDialogue
+#define LocalSmartPtr SmartPtr
+#define LocalBSHandleRefObject BSHandleRefObject
+#define LocalTESObjectREFR TESObjectREFR
+#define LocalTESQuest TESQuest
+#define LocalBGSScene BGSScene
+#define LocalTESTopic TESTopic
+#define LocalTESTopicInfo TESTopicInfo
+#define LocalBGSKeyword BGSKeyword
+#define LocalBGSDialogueBranch BGSDialogueBranch
+#define LocalBGSStoryTeller BGSStoryTeller
+#define LocalBGSSceneActionPlayerDialogue BGSSceneActionPlayerDialogue
 
-struct TESTopic_1402c6050;
-struct BGSKeyword_1402c6050;
-struct BGSDialogueBranch_1402c6050;
-struct BGSStoryTeller_1402c6050;
+struct LocalTESTopic;
+struct LocalBGSKeyword;
+struct LocalBGSDialogueBranch;
+struct LocalBGSStoryTeller;
 
 #define BGSSceneActionPlayerDialogue_GetCurrentTopic ReleaseHandleRef
-struct BSHandleRefObject_1402c6050
+struct LocalBSHandleRefObject
 {
     void** vtable;
     volatile long refCount;
     void BGSSceneActionPlayerDialogue_GetCurrentTopic()
     {
         if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
-            ((void(__stdcall*)(BSHandleRefObject_1402c6050*))vtable[1])(this);
+            ((void(__stdcall*)(LocalBSHandleRefObject*))vtable[1])(this);
     }
 };
 #undef BGSSceneActionPlayerDialogue_GetCurrentTopic
 
-struct TESObjectREFR_1402c6050
+struct LocalTESObjectREFR
 {
     char pad00[0x20];
-    BSHandleRefObject_1402c6050 handleRef;
+    LocalBSHandleRefObject handleRef;
 };
 
-struct SmartPtr_1402c6050
+struct LocalSmartPtr
 {
-    TESObjectREFR_1402c6050* ptr;
+    LocalTESObjectREFR* ptr;
 };
 
 struct ObjectRefHandle
@@ -733,70 +733,70 @@ struct ObjectRefHandle
 };
 
 unsigned __int64 TESQuest_GetAliasedRef(void* quest, unsigned int* out, unsigned int alias);
-bool ResolveHandle(const unsigned int* handle, SmartPtr_1402c6050& out);
+bool ResolveHandle(const unsigned int* handle, LocalSmartPtr& out);
 
-struct TESQuest_1402c6050
+struct LocalTESQuest
 {
     char pad00[0xa8];
 };
 
-struct BGSScene_1402c6050
+struct LocalBGSScene
 {
     char pad00[0xa8];
-    TESQuest_1402c6050* quest;
+    LocalTESQuest* quest;
 };
 
-struct TESTopicInfo_1402c6050
+struct LocalTESTopicInfo
 {
     char pad00[0x20];
-    TESTopic_1402c6050* topic;
+    LocalTESTopic* topic;
 };
 
-TESTopicInfo_1402c6050* BGSStoryTeller_GetRunningQuestTopicInfo(void* storyTeller, int type, int subtype,
-    TESObjectREFR_1402c6050* speaker, TESObjectREFR_1402c6050* target,
-    TESTopic_1402c6050* topic, BGSDialogueBranch_1402c6050* branch, BGSKeyword_1402c6050* keyword);
+LocalTESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(void* storyTeller, int type, int subtype,
+    LocalTESObjectREFR* speaker, LocalTESObjectREFR* target,
+    LocalTESTopic* topic, LocalBGSDialogueBranch* branch, LocalBGSKeyword* keyword);
 
 extern void* pPlayer_2;
 extern unsigned int BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[];
-extern void* BSTSingletonSDMBase_pinstanceS_19;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
-struct BGSSceneActionPlayerDialogue_1402c6050
+struct LocalBGSSceneActionPlayerDialogue
 {
     char pad00[8];
     unsigned int alias;
     unsigned int pad0c;
     unsigned int flags;
     char pad14[0x20 - 0x14];
-    TESTopic_1402c6050* topics20[4];
-    BGSKeyword_1402c6050* keywords40[4];
+    LocalTESTopic* topics20[4];
+    LocalBGSKeyword* keywords40[4];
     char pad60[0x98 - 0x60];
-    TESTopic_1402c6050* topics98[4];
-    BGSKeyword_1402c6050* keywordsB8[4];
+    LocalTESTopic* topics98[4];
+    LocalBGSKeyword* keywordsB8[4];
     char padD8[8];
     int responseType;
 };
 
-TESTopic_1402c6050* BGSSceneActionPlayerDialogue_GetCurrentTopic(const BGSSceneActionPlayerDialogue_1402c6050* self,
-    const BGSScene_1402c6050* scene, TESObjectREFR_1402c6050* target)
+LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneActionPlayerDialogue* self,
+    const LocalBGSScene* scene, LocalTESObjectREFR* target)
 {
-    TESTopic_1402c6050* result = 0;
+    LocalTESTopic* result = 0;
     unsigned int handle;
     unsigned __int64 handleValue = TESQuest_GetAliasedRef(scene->quest, &handle, self->alias);
-    SmartPtr_1402c6050 smart;
+    LocalSmartPtr smart;
     smart.ptr = 0;
     ResolveHandle((const unsigned int*)handleValue, smart);
 
     int response = self->responseType;
     if (response != 4)
     {
-        if (target != (TESObjectREFR_1402c6050*)pPlayer_2)
+        if (target != (LocalTESObjectREFR*)pPlayer_2)
         {
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response]) != 0)
             {
-                BGSKeyword_1402c6050* keyword = self->keywords40[response];
+                LocalBGSKeyword* keyword = self->keywords40[response];
                 int subtype = keyword ? 0 : 2;
-                TESTopicInfo_1402c6050* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 0, subtype,
-                    (TESObjectREFR_1402c6050*)pPlayer_2, target, 0, 0, keyword);
+                LocalTESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
+                    (LocalTESObjectREFR*)pPlayer_2, target, 0, 0, keyword);
                 if (info)
                     result = info->topic;
             }
@@ -808,8 +808,8 @@ TESTopic_1402c6050* BGSSceneActionPlayerDialogue_GetCurrentTopic(const BGSSceneA
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response + 4]) != 0)
             {
                 int subtype = self->keywordsB8[response] ? 0 : 2;
-                TESTopicInfo_1402c6050* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 0, subtype,
-                    (TESObjectREFR_1402c6050*)pPlayer_2, target, 0, 0, 0);
+                LocalTESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 0, subtype,
+                    (LocalTESObjectREFR*)pPlayer_2, target, 0, 0, 0);
                 if (info)
                     result = info->topic;
             }
@@ -822,18 +822,18 @@ TESTopic_1402c6050* BGSSceneActionPlayerDialogue_GetCurrentTopic(const BGSSceneA
     return result;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_GetCurrentTopic
-#pragma pop_macro("BGSDialogueBranch_1402c6050")
-#pragma pop_macro("BGSKeyword_1402c6050")
-#pragma pop_macro("BGSSceneActionPlayerDialogue_1402c6050")
-#pragma pop_macro("BGSScene_1402c6050")
-#pragma pop_macro("BGSStoryTeller_1402c6050")
-#pragma pop_macro("BSHandleRefObject_1402c6050")
+#pragma pop_macro("LocalBGSDialogueBranch")
+#pragma pop_macro("LocalBGSKeyword")
+#pragma pop_macro("LocalBGSSceneActionPlayerDialogue")
+#pragma pop_macro("LocalBGSScene")
+#pragma pop_macro("LocalBGSStoryTeller")
+#pragma pop_macro("LocalBSHandleRefObject")
 #pragma pop_macro("BGSSceneActionPlayerDialogue_GetCurrentTopic")
-#pragma pop_macro("SmartPtr_1402c6050")
-#pragma pop_macro("TESObjectREFR_1402c6050")
-#pragma pop_macro("TESQuest_1402c6050")
-#pragma pop_macro("TESTopicInfo_1402c6050")
-#pragma pop_macro("TESTopic_1402c6050")
+#pragma pop_macro("LocalSmartPtr")
+#pragma pop_macro("LocalTESObjectREFR")
+#pragma pop_macro("LocalTESQuest")
+#pragma pop_macro("LocalTESTopicInfo")
+#pragma pop_macro("LocalTESTopic")
 
 // @f4 0x1402c63c0
 namespace ns_BGSSceneActionPlayerDialogue_GetActionPercentDone {
@@ -892,7 +892,7 @@ int BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_operator_
 }   // namespace ns_BGSSceneActionPlayerDialogue_ResetSpeechChallengeTopicInfosFunctor_operator_call
 
 // @f4 0x1402c6460
-namespace ns_lambda_c0e7b689_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -905,17 +905,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_c0e7b689_operator_call(void* self, Closable21e* target)
+int BGSSceneActionPlayerDialogue_lambda_c0e7b689_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_c0e7b689_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_operator_call
 
 // @f4 0x1402c6490
-namespace ns_lambda_c0e7b689_helper_func_cdecl {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -928,40 +928,40 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_c0e7b689_helper_func_cdecl(Closable221* self)
+int BGSSceneActionPlayerDialogue_lambda_c0e7b689_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_c0e7b689_helper_func_cdecl
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_c0e7b689_helper_func_cdecl
 
 // @f4 0x1402c64d0
-namespace ns_lambda_28c40d9a_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_28c40d9a_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_28c40d9a_operator_call(Target** slot)
+int BGSSceneActionPlayerDialogue_lambda_28c40d9a_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_28c40d9a_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_28c40d9a_operator_call
 
 // @f4 0x1402c6500
-namespace ns_lambda_c43562b3_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_c43562b3_operator_call(Target** slot)
+int BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_c43562b3_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call
 
 // @f4 0x1402c6520
 namespace ns_EvaluateSpeechChallengeText {
@@ -1104,7 +1104,7 @@ public:
   char data[0x14];
   BSPointerHandle<TESObjectREFR> hSpeaker;
 };
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 class TESTopicInfo : public TESForm {
 public:
@@ -1127,7 +1127,7 @@ extern DialogueItem *ExtraDataList_GetExtraSayToTopicDialogueItem(ExtraDataList 
 extern void BGSQuestInstanceText_ParseString(BSString &aInOutText, TESQuest const *apQuest, unsigned int auiInstanceID) throw();
 extern void DialogueMenuUtils_SetButtonText(unsigned char byButtonID, BSString &astrButtonText, unsigned char abyChallengeValue, bool abAlreadySaid) throw();
 
-extern Setting sDialogResponsePositive_2, sDialogResponseNegative_2, sDialogResponseNeutral_2, sDialogResponseQuestion_2;
+extern Setting sDialogResponsePositive, sDialogResponseNegative, sDialogResponseNeutral, sDialogResponseQuestion;
 
 // src: PC_PDB_2019 0x1402c6520
 void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionType, TESTopicInfo *apResponse, TESQuest *apParentQuest) {
@@ -1139,16 +1139,16 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
     } else {
       switch (byActionType) {
       case 0:
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponsePositive_2.uValue.str, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponsePositive.uValue.str, 0);
         break;
       case 1:
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponseNegative_2.uValue.str, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponseNegative.uValue.str, 0);
         break;
       case 2:
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponseNeutral_2.uValue.str, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponseNeutral.uValue.str, 0);
         break;
       case 3:
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponseQuestion_2.uValue.str, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&strInfoText, sDialogResponseQuestion.uValue.str, 0);
         break;
       }
     }
@@ -1161,7 +1161,7 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
   if (apResponse && said)
     said = apResponse->GetSaid();
   if (!said) {
-    BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_7->hSpeaker);
+    BSPointerHandleSmartPointer<TESObjectREFR> spspeaker(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker);
     if (spspeaker) {
       Actor *actor = spspeaker->AsActor();
       DialogueItem *item = actor ? AIProcess_GetGreetingInfo(actor->pCurrentProcess) : ExtraDataList_GetExtraSayToTopicDialogueItem(spspeaker->spExtraList);
@@ -1176,39 +1176,39 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
 }   // namespace ns_EvaluateSpeechChallengeText
 
 // @f4 0x1402c6720
-namespace ns_lambda_72a3dd98_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSSceneActionPlayerDialogue_lambda_72a3dd98_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_72a3dd98_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionPlayerDialogue_lambda_72a3dd98_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_72a3dd98_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_72a3dd98_operator_call
 
 // @f4 0x1402c67a0
-namespace ns_lambda_28e90981_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneActionPlayerDialogue_lambda_28e90981_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_28e90981_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionPlayerDialogue_lambda_28e90981_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_28e90981_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_28e90981_operator_call
 
 // @f4 0x1402c6830
-namespace ns_lambda_f17d5035_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_f17d5035_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1216,26 +1216,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f17d5035_operator_call(void* context, ManagedObject* const& object)
+bool BGSSceneActionPlayerDialogue_lambda_f17d5035_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f17d5035_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_f17d5035_operator_call
 
 // @f4 0x1402c6880
-namespace ns_lambda_f17d5035_helper_func_cdecl {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_f17d5035_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1243,52 +1243,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f17d5035_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSceneActionPlayerDialogue_lambda_f17d5035_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f17d5035_helper_func_cdecl
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_f17d5035_helper_func_cdecl
 
 // @f4 0x1402c6900
-namespace ns_lambda_eb1c0c0a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_eb1c0c0a_operator_call(void*, void* entry)
+bool BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_eb1c0c0a_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_operator_call
 
 // @f4 0x1402c6920
-namespace ns_lambda_eb1c0c0a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_eb1c0c0a_helper_func_cdecl(void* const& item)
+bool BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_eb1c0c0a_helper_func_cdecl
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_eb1c0c0a_helper_func_cdecl
 
 // @f4 0x1402c6990
-namespace ns_lambda_4978c533_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_4978c533_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -1313,22 +1313,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_4978c533_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_4978c533_operator_call
 
 // @f4 0x1402c69d0
-namespace ns_lambda_80353a6a_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_80353a6a_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_80353a6a_operator_call(void* apArg1)
+int BGSSceneActionPlayerDialogue_lambda_80353a6a_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_80353a6a_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_80353a6a_operator_call
 
 // @f4 0x1402c6a10
-namespace ns_lambda_77e06a6f_operator_call {
+namespace ns_BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -1346,13 +1346,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_77e06a6f_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_77e06a6f_operator_call
+}   // namespace ns_BGSSceneActionPlayerDialogue_lambda_77e06a6f_operator_call
 
 // @f4 0x1402c6a40
 namespace ns_BGSSceneActionConversationBase_ForEachResponseTopic {
@@ -1391,7 +1391,7 @@ extern "C" void* BGSSceneAction_vftable[];
 extern "C" void BSTArrayBase_dtor(void* p);
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);
 
-struct _1402c6a90_Arr {
+struct Arr {
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
     uint32_t pad14;
@@ -1404,17 +1404,17 @@ struct _1402c6a90_Arr {
     }
 };
 
-struct _1402c6a90_ExtraObj {
+struct ExtraObj {
     void* vtbl;
     uint64_t pad08[12];
-    _1402c6a90_Arr arr;
+    Arr arr;
 
     // Releases array storage and restores the base vtable.
     // src: reasoned name
-    ~_1402c6a90_ExtraObj();
+    ~ExtraObj();
 };
 
-_1402c6a90_ExtraObj::~_1402c6a90_ExtraObj() {
+ExtraObj::~ExtraObj() {
     arr.Clear();
     BSTArrayBase_dtor(&arr.base);
     BSTArrayHeapAllocator_dtor(&arr.alloc);
@@ -1587,44 +1587,44 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c02d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c02e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c02f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c0300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue
 
 // @f4 0x1429c0310
 namespace ns_init_DEG_15_BGSSceneActionPlayerDialogue {
@@ -1652,11 +1652,11 @@ void init_DEG_1_BGSSceneActionPlayerDialogue()
 // @f4 0x1429c0350
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPlayerDialogue {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionPlayerDialogue[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPlayerDialogue()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSSceneActionPlayerDialogue, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionPlayerDialogue, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionPlayerDialogue
 
@@ -1763,12 +1763,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1780,37 +1780,37 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionPlayerDialogue
 
 // @f4 0x142b62280
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionPlayerDialogue
 
 // @f4 0x142b62290
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionPlayerDialogue
 
 // @f4 0x142b622a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSceneActionPlayerDialogue
 
 // @f4 0x142b622b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionPlayerDialogue_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionPlayerDialogue

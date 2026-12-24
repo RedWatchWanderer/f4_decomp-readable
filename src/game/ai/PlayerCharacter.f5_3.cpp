@@ -1,1325 +1,562 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
-#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
-#define NIPOINT3A_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <new>
-#include "NiAVObject.h"
 #include "NiPoint3.h"
-#include "BSFixedString.h"
-#include "TESForm.h"
-#include "BSHandleRefObject.h"
-#include "BSIntrusiveRefCounted.h"
-#include "BSTEventSink.h"
-#include "IKeywordFormBase.h"
-#include "ActorValueOwner.h"
-#include "BSSpinLock.h"
-#include "BSUntypedPointerHandle_21_5.h"
-#include "BSTSingletonImplicit.h"
-#include "BSTSingletonSDM.h"
-#include "AITimeStamp.h"
-#include "OBJ_REFR.h"
-#include <float.h>
 #include <intrin.h>
-#include <windows.h>
-#include "NiPointer.h"
+#include <math.h>
+#include <xmmintrin.h>
 
-// @f4 0x140e9ac60
-#pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma push_macro("VSLOT")
-namespace ns_PlayerCharacter_HandlePositionPlayerRequest {
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3A_SPECIAL_MEMBERS
-#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+// @f4 0x140ebc6c0
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+#pragma push_macro("V16")
+#pragma push_macro("V4")
+namespace ns_PlayerCharacter_PositionPlayer {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 
-#define VSLOT(n) virtual void VirtualSlot##n();
-
-class Actor;
-class ActorPackage;
 class AIProcess;
-class BGSGrassManager;
-class BGSKeyword;
-class BGSLocation;
-class BGSSaveLoadManager;
-class BGSStoryTeller;
-class BSAnimationGraphManager;
-class BSNavmeshInfo;
-class BSPathingCell;
-class DoorTeleportData;
-class ExtraDataList;
-class HandleManager;
+class Actor;
+class BGSEncounterZone;
+class BGSTerrainManager;
+class BSAudioManager;
+class BSCullingProcess;
+class DynamicNavmesh;
 class IOManager;
-class Pathing;
-class PathingLockData;
+class ImageSpaceManager;
+class MagicTarget;
+class MoviePlayer;
+class NiCamera;
+class NiDirectionalLight;
+class PlayerCamera;
 class PlayerCharacter;
+class PlayerControls;
 class ProcessLists;
+class ShadowSceneNode;
+class Sky;
 class TES;
 class TESObjectCELL;
-class TESPackage;
-class TESWaterSystem;
+class TESObjectREFR;
 class TESWorldSpace;
-struct BGSInventoryList;
-struct BSActiveGraphIfInactiveEvent;
-struct BSAnimationGraphEvent;
-namespace ActorValueEvents { struct ActorValueChangedEvent; }
-namespace BGSInventoryListEvent { struct Event; }
-namespace BSJobs { class JobList; }
-template <class T> class BSTEventSource;
-template <class T, class Manager> class BSPointerHandleManagerInterface;
-
-enum DifficultyLevel
-{
-    DifficultyLevelUnknown6 = 6
-};
-
-enum PACK_MAX_SPEED
-{
-    PACK_MAX_SPEED_UNKNOWN = 0
-};
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_UNKNOWN5 = 5
-};
-
-enum MEM_CONTEXT
-{
-    MC_HAVOK = 50
-};
-
-extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
-extern uint32_t iFlyMountedFastTravelPreferredSpeed_uValue_str;
-extern float real_7f7fffff;
-extern __declspec(thread) uint32_t etMemContextS_2;
-extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-
-template <class T, class Handle>
-class BSPointerHandle : public Handle
-{
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& rhs) : Handle(rhs) {}
-    BSPointerHandle& operator=(const BSPointerHandle& rhs)
-    {
-        this->iBits = rhs.iBits;
-        return *this;
-    }
-    BSPointerHandle& operator=(const Handle& rhs)
-    {
-        this->iBits = rhs.iBits;
-        return *this;
-    }
-    bool operator!=(const Handle& rhs) const
-    {
-        return this->iBits != rhs.iBits;
-    }
-};
-
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-    static void Release(T* apObject)
-    {
-        if (apObject && apObject->DecRef() == 0)
-            delete apObject;
-    }
-};
-
-template <class T, template <class> class Policy>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    ~BSTSmartPointer()
-    {
-        Policy<T>::Release(pPtr);
-    }
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
-
-    T* pPtr;
-};
-
-class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted
-{
-public:
-    template <class T>
-    void VisitActiveGraph(const T& arFunctorC) const;
-};
-
-namespace BShkbUtils
-{
-    struct GraphInspectionConfiguration
-    {
-        GraphInspectionConfiguration() :
-            fOffsetTime(0.0f),
-            bCheckClips(false),
-            bCheckStateMachines(false),
-            bUpdateBehavior(false),
-            bRecurseAllBlenderChildren(false),
-            bCheckModifiers(false),
-            bInitiallyInactive(false),
-            bCheckAllMSGChildren(false),
-            bActivateWhileRecursing(false),
-            bRestoring(false)
-        {}
-
-        float fOffsetTime;
-        bool bCheckClips;
-        bool bCheckStateMachines;
-        bool bUpdateBehavior;
-        bool bRecurseAllBlenderChildren;
-        bool bCheckModifiers;
-        bool bInitiallyInactive;
-        bool bCheckAllMSGChildren;
-        bool bActivateWhileRecursing;
-        bool bRestoring;
-    };
-}
-
-namespace
-{
-    inline float FloatTrim(float afVal)
-    {
-        return static_cast<float>(static_cast<int>(afVal));
-    }
-
-    inline float FloatFloor(float afVal)
-    {
-        float fTrim = FloatTrim(afVal);
-        if (afVal - fTrim < 0.0f)
-            return fTrim - 1.0f;
-        return fTrim;
-    }
-
-    inline int FloatToIntFloor(float afVal)
-    {
-        return static_cast<int>(FloatFloor(afVal));
-    }
-
-    inline int WorldToCellCoord(float afVal)
-    {
-        return FloatToIntFloor(afVal) >> 12;
-    }
-
-    inline float CellToWorldCoord(short asCoord)
-    {
-        return static_cast<float>(static_cast<int>(asCoord) << 12);
-    }
-
-    inline void BSSleep(unsigned long auiMilliseconds)
-    {
-        Sleep(auiMilliseconds);
-    }
-
-    template <class T>
-    inline T* GetFormAsTypeChecked(TESForm* apForm)
-    {
-        return (apForm && apForm->cFormType == T::eFormType) ? static_cast<T*>(apForm) : 0;
-    }
-
-    struct ResetGraphJigglerModifiersFunctor
-    {
-        ResetGraphJigglerModifiersFunctor() : JigglerInspectionConfig()
-        {
-            JigglerInspectionConfig.bCheckModifiers = true;
-        }
-
-        BShkbUtils::GraphInspectionConfiguration JigglerInspectionConfig;
-    };
-
-    void ClearAllWaterEffects();
-}
-
-namespace AnimationSystemUtils
-{
-    template <class T>
-    struct VisithkbGraphFunctor
-    {
-        VisithkbGraphFunctor(T& arFunctor) : rFunctor(arFunctor) {}
-
-        T& rFunctor;
-    };
-}
-
-extern uint32_t S64_PlayerCharacter;
-extern ResetGraphJigglerModifiersFunctor resetJigglerFunc_PlayerCharacter;
-extern AnimationSystemUtils::VisithkbGraphFunctor<ResetGraphJigglerModifiersFunctor> visithkbJigglerFunctor_PlayerCharacter;
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-protected:
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arGraphManager) const;
-public:
-    bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arGraphManager) const
-    {
-        return GetAnimationGraphManagerImpl(arGraphManager);
-    }
-
-    template <class T>
-    void VisitActiveGraph(T& arFunctor)
-    {
-        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
-        if (GetAnimationGraphManager(spmanager))
-            spmanager->VisitActiveGraph(arFunctor);
-    }
-};
-
-template <class T>
-class BSTEventSource
-{
-public:
-    void Notify(const T& arEvent);
-
-    BSSpinLock mLock;
-    uint8_t unknown008[0x50];
-};
-
-struct PositionPlayerEvent
-{
-    enum EVENT_TYPE
-    {
-        PRE_POSITION_PLAYER = 0,
-        POSITION_PLAYER_PRE_UPDATE_PACKAGES = 1,
-        POSITION_PLAYER_POST_UPDATE_PACKAGES = 2,
-        POST_POSITION_PLAYER = 3,
-        FINISH_POSITION_PLAYER = 4
-    };
-
-    PositionPlayerEvent(EVENT_TYPE aeType, bool abNoLoadScreen)
-        : eType(aeType)
-        , bNoLoadScreen(abNoLoadScreen)
-    {
-    }
-
-    EVENT_TYPE eType;
-    bool bNoLoadScreen;
-};
-
-class BGSKeyword : public TESForm
-{
-public:
-    static const unsigned char eFormType = 4;
-};
-
 class bhkWorld;
 class hknpBSWorld;
+class hknpWorld;
+struct ImageSpaceBaseData;
 
-class TESObjectCELL : public TESForm
-{
-public:
-    BGSLocation* GetLocation();
-    int GetDataX() const;
-    int GetDataY() const;
-    bhkWorld* GetbhkWorld() const;
-    static void PerformQueuedChildAttaches();
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 
-    bool GetInterior() const { return (cCellFlags & 1) != 0; }
-    TESWorldSpace* GetWorldSpace() const { return GetInterior() ? 0 : pWorldSpace; }
+// The per-thread memory context of the allocator, and the flag that says the thread already holds the world lock.
+extern __declspec(thread) unsigned int etMemContextS;
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
-    uint8_t unknown020[0x20];
-    unsigned short cCellFlags;
-    uint8_t unknown042[0x86];
-    TESWorldSpace* pWorldSpace;
+// Tags allocations made in its scope.
+struct MemoryContextScope {
+    unsigned int uiPrevious;
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
-class BGSTerrainManager
-{
-public:
-    enum UPDATE_TYPE
+extern void hknpBSWorld_markForWrite(hknpBSWorld const* self); // hknpBSWorld::markForWrite
+extern void hknpBSWorld_unmarkForRead(hknpBSWorld const* self); // hknpBSWorld::unmarkForRead
+extern void hknpBSWorld_unmarkForWrite(hknpBSWorld const* self); // hknpBSWorld::unmarkForWrite
+
+// Holds the physics world for writing unless the thread already has it.
+struct WorldLock {
+    enum Mode { Read, Write, None };
+    hknpBSWorld* pWorld;
+    Mode eMode;
+    WorldLock(hknpBSWorld* apWorld) : pWorld(apWorld), eMode(Write)
     {
-        NONE = 0,
-        PARTIAL = 1,
-        FULL = 2,
-        CELL_GRID_SHIFT = 3
-    };
-
-    void Update(const NiPoint3& arPos, const UPDATE_TYPE& aeUpdateType, bool abForce);
-};
-
-class TESWorldSpace : public TESForm
-{
-public:
-    bool IsCoordValidForFixedWorld(const NiPoint3& arCoord) const;
-    BGSLocation* GetLocationForWorldCoord(const NiPoint3& arCoord) const;
-    TESObjectCELL* GetCellFromWorldCoord(const NiPoint3& arCoord) const;
-    BGSTerrainManager* GetTerrainManager(bool abCreateIfNull);
-    short QFixedCenterX() const { return sFixedCenterX; }
-    short QFixedCenterY() const { return sFixedCenterY; }
-
-    uint8_t unknown020[0x6e];
-    short sFixedCenterX;
-    short sFixedCenterY;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    VSLOT(74) VSLOT(75) VSLOT(76) VSLOT(77) VSLOT(78) VSLOT(79)
-    VSLOT(80) VSLOT(81) VSLOT(82) VSLOT(83) VSLOT(84) VSLOT(85) VSLOT(86) VSLOT(87) VSLOT(88) VSLOT(89)
-    VSLOT(90) VSLOT(91) VSLOT(92) VSLOT(93) VSLOT(94) VSLOT(95) VSLOT(96) VSLOT(97) VSLOT(98) VSLOT(99)
-    VSLOT(100) VSLOT(101) VSLOT(102) VSLOT(103) VSLOT(104) VSLOT(105) VSLOT(106) VSLOT(107) VSLOT(108) VSLOT(109)
-    VSLOT(110) VSLOT(111) VSLOT(112) VSLOT(113) VSLOT(114) VSLOT(115) VSLOT(116) VSLOT(117) VSLOT(118) VSLOT(119)
-    VSLOT(120) VSLOT(121) VSLOT(122) VSLOT(123) VSLOT(124) VSLOT(125) VSLOT(126) VSLOT(127) VSLOT(128) VSLOT(129)
-    VSLOT(130) VSLOT(131) VSLOT(132) VSLOT(133) VSLOT(134) VSLOT(135) VSLOT(136) VSLOT(137) VSLOT(138) VSLOT(139)
-    virtual NiAVObject* Get3D() const;
-
-    TESObjectREFR* GetLinkedRef(BGSKeyword* apKeyword) const;
-    bool IsFurniture() const;
-    BGSLocation* GetCurrentLocation() const;
-    TESWorldSpace* GetWorldSpace() const;
-    void ReenableInputForPlayer();
-
-    TESObjectCELL* GetParentCell() const { return pParentCell; }
-    void SetLocationOnReferenceSimple(const NiPoint3A& arLocation) { data.Location = arLocation; }
-
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-    uint8_t unknown0f0[0x10];
-    ExtraDataList* spExtraList;
-    uint8_t unknown108[0x8];
-};
-
-class DoorTeleportData
-{
-public:
-    TESWorldSpace* GetTeleportWorldSpace();
-    const NiPoint3& GetTeleportPosition();
-    TESObjectCELL* GetTeleportCell();
-};
-
-class ActorPackage
-{
-public:
-    void ResetFlagsFromBasePackage();
-    void SetUseMaxSpeed() { iModifiedPackageFlag |= 0x2000; }
-
-    uint8_t unknown000[0x24];
-    unsigned int iModifiedPackageFlag;
-};
-
-class TESPackage
-{
-public:
-    void SetMaxSpeed(PACK_MAX_SPEED aeSpeed); // TESPackage::SetMaxSpeed (src: PC_PDB_2019 0x140718fd0)
-    void SetUseMaxSpeed() { uiPackFlags |= 0x2000; }
-    void SetFlyProceduralFastTravelLand() { usPackFlags2 |= 0x4000; }
-
-    uint8_t unknown000[0x20];
-    unsigned int uiPackFlags;
-    uint8_t unknown024[0x6];
-    unsigned short usPackFlags2;
-};
-
-class AIProcess
-{
-public:
-    ActorPackage* GetActorPackageThatIsRunning();
-    TESPackage* GetPackageThatIsRunning(); // AIProcess::GetPackageThatIsRunning (src: PC_PDB_2019 0x140e2a710)
-    void SetFurniture(Actor& arActor, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahFurniture);
-    bool CalculateFurnitureEntryPointandAnimation(Actor& arActor, bool abInstant);
-    unsigned int GetFurnitureIndex() const;
-    void ClearQueueofGreetings();
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-    VSLOT(141) VSLOT(142) VSLOT(143) VSLOT(144) VSLOT(145) VSLOT(146) VSLOT(147) VSLOT(148) VSLOT(149) VSLOT(150)
-    VSLOT(151) VSLOT(152) VSLOT(153) VSLOT(154) VSLOT(155) VSLOT(156) VSLOT(157) VSLOT(158) VSLOT(159) VSLOT(160)
-    VSLOT(161) VSLOT(162) VSLOT(163) VSLOT(164) VSLOT(165) VSLOT(166) VSLOT(167) VSLOT(168) VSLOT(169) VSLOT(170)
-    VSLOT(171) VSLOT(172) VSLOT(173) VSLOT(174) VSLOT(175) VSLOT(176) VSLOT(177) VSLOT(178) VSLOT(179) VSLOT(180)
-    VSLOT(181) VSLOT(182) VSLOT(183) VSLOT(184) VSLOT(185) VSLOT(186) VSLOT(187) VSLOT(188) VSLOT(189) VSLOT(190)
-    VSLOT(191) VSLOT(192) VSLOT(193) VSLOT(194) VSLOT(195) VSLOT(196) VSLOT(197) VSLOT(198) VSLOT(199) VSLOT(200)
-    VSLOT(201) VSLOT(202) VSLOT(203) VSLOT(204)
-    virtual bool PutActorInChairBedQuick(TESObjectREFR* apFurniture, unsigned int auiIndex);
-    VSLOT(206) VSLOT(207) VSLOT(208) VSLOT(209) VSLOT(210) VSLOT(211) VSLOT(212) VSLOT(213) VSLOT(214) VSLOT(215)
-    VSLOT(216) VSLOT(217) VSLOT(218) VSLOT(219) VSLOT(220) VSLOT(221) VSLOT(222) VSLOT(223) VSLOT(224) VSLOT(225)
-    VSLOT(226) VSLOT(227) VSLOT(228) VSLOT(229) VSLOT(230) VSLOT(231) VSLOT(232) VSLOT(233) VSLOT(234) VSLOT(235)
-    VSLOT(236) VSLOT(237) VSLOT(238) VSLOT(239) VSLOT(240) VSLOT(241) VSLOT(242) VSLOT(243) VSLOT(244) VSLOT(245)
-    VSLOT(246) VSLOT(247) VSLOT(248)
-    virtual void InitiateGetUpPackage();
-
-    bool IsOnMount() const;
-    bool GetMount(NiPointer<Actor>& arspMount) const;
-    bool ReserveFurniture(TESObjectREFR* apFurniture);
-    void InitiateLandingPackage(TESObjectREFR* apDest, bool abFirst, bool abSecond, bool abThird, const bool abFourth);
-    void StopInteractingQuick(bool abFirst, bool abSecond, bool abThird);
-    void ClearAttackStates();
-
-    bool IsInFlyMoveState() const { return (uiActorState & 0x1c000) == 0x8000; }
-    AIProcess* GetCurrentAIProcess() const { return pCurrentProcess; }
-
-    uint8_t unknown110[0x20];
-    unsigned int uiActorState;
-    uint8_t unknown134[0x300 - 0x134];
-    AIProcess* pCurrentProcess;
-    uint8_t unknown308[0x490 - 0x308];
-};
-
-struct PLAYER_TARGET_LOC
-{
-    friend class PlayerCharacter;
-private:
-    void Reset()
-    {
-        pWorld = 0;
-        pInterior = 0;
-        pTransitionTel = 0;
-        Location = NiPoint3::ZERO;
-        Angle = NiPoint3::ZERO;
-        pWalkThroughDoor = 0;
-        pfnArrivalFunc = 0;
-        iArrivalFuncData = 0;
-        hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
-        hFastTravelMarker = BSUntypedPointerHandle_21_5_hNull;
-        fFastTravelDist = 0.0f;
-        bResetWeather = false;
-        bAllowAutoSave = true;
-        bSkyTransition = false;
-        bIsValid = false;
-        bPreventLoadMenu = false;
-    }
-public:
-    PLAYER_TARGET_LOC() :
-        pWorld(0),
-        pInterior(0),
-        pTransitionTel(0),
-        Location(NiPoint3::ZERO),
-        Angle(NiPoint3::ZERO),
-        pWalkThroughDoor(0),
-        pfnArrivalFunc(0),
-        iArrivalFuncData(0),
-        hFurnitureRef(),
-        hFastTravelMarker(),
-        fFastTravelDist(0.0f),
-        bResetWeather(false),
-        bAllowAutoSave(true),
-        bPreventLoadMenu(false),
-        bSkyTransition(false),
-        bIsValid(false)
-    {
-        hFurnitureRef = BSUntypedPointerHandle_21_5_hNull;
-        hFastTravelMarker = BSUntypedPointerHandle_21_5_hNull;
-    }
-
-    bool QIsValid() const { return bIsValid; }
-
-    TESWorldSpace* pWorld;
-    TESObjectCELL* pInterior;
-    DoorTeleportData* pTransitionTel;
-    NiPoint3 Location;
-    NiPoint3 Angle;
-    TESObjectREFR* pWalkThroughDoor;
-    void (*pfnArrivalFunc)(int64_t);
-    int64_t iArrivalFuncData;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurnitureRef;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFastTravelMarker;
-    float fFastTravelDist;
-    bool bResetWeather;
-    bool bAllowAutoSave;
-    bool bPreventLoadMenu;
-    bool bSkyTransition;
-    bool bIsValid;
-};
-
-class BSPathingLocation
-{
-public:
-    ~BSPathingLocation();
-
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags;
-    unsigned char uiClientData;
-};
-
-class BSPathingLockData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSPathingLockData();
-};
-
-class PathingLockData : public BSPathingLockData
-{
-public:
-    PathingLockData(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, bool abRespectMinUse);
-    virtual ~PathingLockData();
-
-    uint8_t unknown010[0x38];
-};
-
-class BSPathing
-{
-public:
-    enum DOOR_LOCK_DISPOSITION
-    {
-        DOOR_LOCK_DISPOSITION_UNKNOWN0 = 0
-    };
-};
-
-class Pathing : public BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    BSPathingLocation MakePathingLocation(const TESObjectREFR* apRef);
-    BSPathingLocation MakePathingLocation(const Actor* apActor);
-    float ComputeTeleportDoorPathLength(const BSPathingLocation& arFromLocation, const BSPathingLocation& arToLocation, float afMaxLength, BSPathingLockData* apLockData, BSPathing::DOOR_LOCK_DISPOSITION aeDisposition);
-};
-
-class Sky
-{
-public:
-    void Update(float afDelta);
-    void StartSkyBlend();
-    void ForceNextRoom() { uiFlags |= 0x100; }
-
-    uint8_t unknown000[0x394];
-    unsigned int uiFlags;
-};
-
-class TES
-{
-public:
-    bool IsCellLoaded(TESObjectCELL* apCell, bool abFlag);
-    bool AllCellsInGridLoaded(TESWorldSpace* apWorldSpace, int aiX, int aiY);
-    void ShowLoadingMenu(BGSLocation* apLocation, bool abFirst, bool abSecond);
-    void HideLoadingMenu(BGSLocation* apLocation, bool abFirst, float afFade, bool abSecond);
-    void ClearAllCells(bool abFirst, bool abSecond);
-    void PreloadWorld(TESWorldSpace* apWorldSpace, int aiX, int aiY, bool abFlag);
-    void PreloadInterior(TESObjectCELL* apCell);
-    void UpdateFadeNodesForAttachedCells();
-    void UpdateCellAnimations(BSJobs::JobList* apJobs);
-    Sky* GetSky() const { return pSky; }
-
-    uint8_t unknown000[0x98];
-    Sky* pSky;
-};
-
-class ProcessLists : public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    void StopCombatandAlarmonActor(Actor* apActor, bool abFlag);
-    void ChangeProcessLevelTempList();
-    bool InitPackageLocationsStillWaitingP() const;
-    void ProcessInitPackageLocationsQueue();
-    void RebuildActorsCloseToPlayer();
-    void SkipHighListFadeIn();
-};
-
-class BGSStoryTeller : public BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    void RunStartUpQuests();
-    void FindQuestsForAllEventsInQueue();
-    void UpdateRunningQuests(BSJobs::JobList* apJobs);
-};
-
-class BGSSaveLoadManager
-{
-public:
-    enum QUEUED_TASK
-    {
-        QUEUED_TASK_UNKNOWN1 = 1
-    };
-
-    void Autosave();
-    void QueueSaveLoadTask(QUEUED_TASK aeTask);
-};
-
-class TaskQueueInterface
-{
-public:
-    void FlushQueues();
-};
-
-class Main
-{
-public:
-    static void DoBeforeNewOrLoad();
-    static void ForceDegradeAllTextures();
-    static void ForceUpdateTextures();
-};
-
-class VertibirdMenu
-{
-public:
-    static void OnBeginFastTravel();
-};
-
-class IOManager
-{
-public:
-    void LoadQueuedPriority(IO_TASK_PRIORITY aePriority);
-    void LoadAllQueuedPriorities() { LoadQueuedPriority(IO_TASK_PRIORITY_UNKNOWN5); }
-};
-
-class TESWaterSystem : public BSTSingletonSDM<TESWaterSystem, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    void SetUnderwaterVariables(bool abFirst, float afValue);
-};
-
-class BGSGrassManager : public BSTSingletonSDM<BGSGrassManager, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    void ProcessAttachQueue();
-};
-
-class MemoryLevelManager
-{
-public:
-    void FreeReleasedObjects() const;
-};
-
-class TESTrapListener
-{
-public:
-    static TESTrapListener* GetListener(TESObjectREFR* apRef);
-    void ForceUpdateAll() { bForceUpdateAll = true; }
-
-    uint8_t unknown000[0x20];
-    bool bForceUpdateAll;
-};
-
-class ExtraDataList
-{
-public:
-    void RemoveTrespassPackage();
-};
-
-struct GlobalFlagsObject
-{
-    uint8_t unknown000[0x360];
-    unsigned int uiFlags;
-};
-
-class UI : public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>
-{
-public:
-    bool GetMenuOpen(const BSFixedString& arMenuName);
-};
-
-namespace InterfaceStrings
-{
-    const BSFixedString& QMessageBoxMenu();
-    const BSFixedString& QFaderMenu();
-}
-
-struct RefHandleEntry
-{
-    unsigned bits;
-    BSHandleRefObject* object;
-};
-extern RefHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
-};
-
-// src: PC_PDB_2019 0x14000ab60
-// proven body, kept copy 0x14000ab60
-template<> bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<TESObjectREFR>& result)
-{
-    if (handle.iBits)
-    {
-        unsigned index = handle.iBits & 0x1fffff;
-        unsigned generation = handle.iBits & 0x3e00000;
-        RefHandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        result = static_cast<TESObjectREFR*>(entry.object);
-        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != generation ||
-            (result->m_uiRefCount >> 11) != index)
-        {
-            handle.iBits = 0;
-            result = 0;
+        if (!bhkAutoWorldMark_UseEmptyMarks) {
+            if (pWorld)
+                hknpBSWorld_markForWrite(pWorld);
+        } else {
+            pWorld = 0;
+            eMode = None;
         }
     }
-    else
+    ~WorldLock()
     {
-        result = 0;
+        if (pWorld) {
+            if (eMode == Read)
+                hknpBSWorld_unmarkForRead(pWorld);
+            else
+                hknpBSWorld_unmarkForWrite(pWorld);
+        }
     }
-    return result != 0;
+};
+
+extern void DirectX_XMScalarSinCos(float* pSin, float* pCos, float Value); // DirectX::XMScalarSinCos
+extern const __m128 DirectX_g_XMNegateX; // (-1, 1, 1, 1)
+extern const __m128 DirectX_g_XMIdentityR2; // row 2 of the identity
+extern const __m128 DirectX_g_XMIdentityR0; // row 0 of the identity
+extern const __m128 DirectX_g_XMNegateY; // (1, -1, 1, 1)
+
+struct XMMATRIX {
+    __m128 r[4];
+};
+
+inline XMMATRIX XMMatrixRotationZ(float Angle)
+{
+    float SinAngle;
+    float CosAngle;
+    DirectX_XMScalarSinCos(&SinAngle, &CosAngle, Angle);
+    __m128 vSin = _mm_set_ss(SinAngle);
+    __m128 vCos = _mm_set_ss(CosAngle);
+    vCos = _mm_unpacklo_ps(vCos, vSin);
+    XMMATRIX M;
+    M.r[0] = vCos;
+    vCos = _mm_shuffle_ps(vCos, vCos, _MM_SHUFFLE(3, 2, 0, 1));
+    vCos = _mm_mul_ps(vCos, DirectX_g_XMNegateX);
+    M.r[1] = vCos;
+    M.r[2] = DirectX_g_XMIdentityR2;
+    M.r[3] = _mm_set_ps(1, 0, 0, 0);
+    return M;
 }
 
-template <class Manager>
-class BSPointerHandleSmartPointer;
-
-template <>
-class BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > : public NiPointer<TESObjectREFR>
+inline XMMATRIX XMMatrixRotationX(float Angle)
 {
-public:
-    BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle)
+    float SinAngle;
+    float CosAngle;
+    DirectX_XMScalarSinCos(&SinAngle, &CosAngle, Angle);
+    __m128 vSin = _mm_set_ss(SinAngle);
+    __m128 vCos = _mm_set_ss(CosAngle);
+    vCos = _mm_shuffle_ps(vCos, vSin, _MM_SHUFFLE(3, 0, 0, 3));
+    XMMATRIX M;
+    M.r[0] = DirectX_g_XMIdentityR0;
+    M.r[1] = vCos;
+    vCos = _mm_shuffle_ps(vCos, vCos, _MM_SHUFFLE(3, 1, 2, 0));
+    vCos = _mm_mul_ps(vCos, DirectX_g_XMNegateY);
+    M.r[2] = vCos;
+    M.r[3] = _mm_set_ps(1, 0, 0, 0);
+    return M;
+}
+
+struct NiPoint4 {
+    float x;
+    float y;
+    float z;
+    float w;
+    NiPoint4& operator=(const NiPoint4& arOther)
     {
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, *this);
+        x = arOther.x;
+        y = arOther.y;
+        z = arOther.z;
+        w = arOther.w;
+        return *this;
     }
-    using NiPointer<TESObjectREFR>::operator=;
 };
 
-class PlayerCharacter : public Actor
+inline void XMStoreFloat3x4A(NiPoint4* pDestination, const XMMATRIX& M)
 {
+    _mm_store_ps(&pDestination[0].x, M.r[0]);
+    _mm_store_ps(&pDestination[1].x, M.r[1]);
+    _mm_store_ps(&pDestination[2].x, M.r[2]);
+}
+
+class __declspec(align(16)) NiMatrix3 {
 public:
-    bool HandlePositionPlayerRequest();
-    void GoToInteriorPrison();
-    void GoToOutsidePrisonMarker();
-    bool GetCanTravelToDestByFlyingMount(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDest) const;
-    DifficultyLevel GetDifficultyLevel() const;
-    void FastTravel(TESObjectREFR* apDest, PLAYER_TARGET_LOC& arTargetLoc);
-    void InitiateWalkThroughDoor(TESObjectREFR* apDoor);
-    void CheckForQuestTargetUpdate(TESObjectREFR* apRef);
-    void SetSleeping(bool abSleeping) { bIsSleeping = abSleeping; }
-    void SetIdleChatter(bool abIdleChatter) { bIdleChatter = abIdleChatter; }
-protected:
-    void PositionPlayer(const NiPoint3& arPosition, const NiPoint3& arRotation, TESObjectCELL* apCell, bool abInstant);
-    void PositionPlayerExterior(const NiPoint3& arPosition, const NiPoint3& arRotation, TESWorldSpace* apWorldSpace, bool abInstant);
-public:
-    uint8_t unknown490[0x578 - 0x490];
-    BSTEventSource<PositionPlayerEvent> PositionPlayerEventSource;
-    uint8_t unknown5d0[0x8e8 - 0x5d0];
-    PLAYER_TARGET_LOC kQueuedTargetLoc;
-    PLAYER_TARGET_LOC QueuedFlightLoc;
-    uint8_t unknown9a8[0xa1c - 0x9a8];
-    AITimeStamp UsingTeleportDoorTimeStamp;
-    uint8_t unknowna20[0xa30 - 0xa20];
-    unsigned int iJailSentence;
-    uint8_t unknowna34[0xb6c - 0xa34];
-    unsigned int uiSleepSeconds;
-    uint8_t unknownb70[0xc70 - 0xb70];
-    NiPointer<NiAVObject> spTargeted3D;
-    uint8_t unknownc78[0xdfc - 0xc78];
-    bool bInsideMemoryHUDMode : 1;
-    bool bXPSyncedWithHUDNotification : 1;
-    bool bTravelUseDoor : 1;
-    bool bTransporting : 1;
-    bool bOverAutoAimTarget : 1;
-    bool bShowQuestItemsInInventory : 1;
-    bool bHostileDetection : 1;
-    bool bEscaping : 1;
-    bool bForceQuestTargetRepath : 1;
-    bool bSpeaking : 1;
-    bool bIsSleeping : 1;
-    bool bActorinSneakRange : 1;
-    bool bGreetingPlayer : 1;
-    bool bBeenAttacked : 1;
-    bool bAllowEGMCacheClear : 1;
-    bool bAiControlledToPos : 1;
-    bool bAiControlledFromPos : 1;
-    bool bAiControlledPackage : 1;
-    bool bReturnToLastKnownGoodPosition : 1;
-    bool bBeingChased : 1;
-    bool bIs3rdPersonModelShown : 1;
-    bool bHideFirstPersonGeometry : 1;
-    bool bInsufficientChargeMessageShownL : 1;
-    bool bInsufficientChargeMessageShownR : 1;
-    bool bTarget3DDistant : 1;
-    bool bPlayerInCombat : 1;
-    bool bAttemptedYieldInCurrentCombat : 1;
-    bool bCurrentAlchemyIsPoison : 1;
-    bool bPositioning : 1;
-    bool bCrimeReporting : 1;
-    bool bHealthTutorialShown : 1;
-    bool bMagickaTutorialShown : 1;
-    bool bStaminaTutorialShown : 1;
-    bool bGoToJailQueued : 1;
-    bool bDoorAutosaveQueued : 1;
-    bool bSprintToggled : 1;
-    bool bUseHighSpeedLoading : 1;
-    bool bSceneActionActive : 1;
-    bool bSayingHello : 1;
-    bool bDisabledRadio : 1;
-    bool bUpdateAutoAimActor : 1;
-    bool bAutoReload : 1;
-    bool bUsingScopeWithOverlay : 1;
-    bool bSteadyingWeapon : 1;
-    bool bSpeechChallengeReward : 1;
-    bool bBlendOutFirstPersonOffset : 1;
-    bool bDialogueCameraConsiderResume : 1;
-    bool bShouldFollowerSupressIdleChatter : 1;
-    bool bIdleChatter : 1;
+    NiPoint4 entry[3];
+
+    void MakeZRotation(float afAngle) { XMStoreFloat3x4A(entry, XMMatrixRotationZ(-afAngle)); }
+    void MakeXRotation(float afAngle) { XMStoreFloat3x4A(entry, XMMatrixRotationX(-afAngle)); }
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern bool bAllowFlyMountedLiveFastTravel_uValue_str;
-extern TESForm* FastTravelFlightLandingLinkedRefKeyword_DO_pForm;
-extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern TES* tes_2;
-extern NiPointer<PlayerCharacter> pPlayer_2;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-extern bool Main_bGameSystemsShouldUpdate;
-extern bool TES_bLoadingMenuDisabled;
-extern bool bSaveOnTravel_uValue_str;
-extern IOManager* pIOManager_2;
-extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_29;
-extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_32;
-extern GlobalFlagsObject* pSaveLoadGame_2;
-extern bool BSFadeNode_bFadeEnabled;
-extern uint32_t BSFadeNode_iFadeEnableCounter;
-extern bool BSFadeNode_bDrawFadingEnabled;
-
-inline UI& GetUIInstance() { return *BSTSingletonSDMBase_pinstanceS_26; }
-inline ProcessLists& GetProcessListsInstance() { return *BSTSingletonSDMBase_pinstanceS_15; }
-inline Pathing& GetPathingInstance() { return *BSTSingletonSDMBase_pinstanceS_3; }
-inline BGSStoryTeller& GetStoryTellerInstance() { return *BSTSingletonSDMBase_pinstanceS_19; }
-inline BGSGrassManager& GetGrassManagerInstance() { return *BSTSingletonSDMBase_pinstanceS_29; }
-inline TESWaterSystem& GetWaterSystemInstance() { return *BSTSingletonSDMBase_pinstanceS_32; }
-
-class hknpWorld
-{
+class NiAVObject {
 public:
-    void commitAddBodies();
+    virtual ~NiAVObject();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+    char pad0C[0x24];
+    NiMatrix3 kLocalRotate;       // 0x30
 };
 
-class hknpBSWorld : public hknpWorld
-{
-public:
-    void markForWrite() const; // hknpBSWorld::markForWrite (src: PC_PDB_2019 0x141d6d890)
-    void unmarkForWrite() const; // hknpBSWorld::unmarkForWrite (src: PC_PDB_2019 0x141d6d8b0)
-    void hknpBSWorld_markForRead() const; // hknpBSWorld::markForRead (src: PC_PDB_2019 0x141d6d8d0)
-    void unmarkForRead() const; // hknpBSWorld::unmarkForRead (src: PC_PDB_2019 0x141d6d8f0)
+struct NiUpdateData {
+    explicit NiUpdateData(float afTime) : fTime(afTime), pCamera(0), uiFlags(1), uiRenderObjects(0) {}
+    float fTime;                  // 0x00
+    NiCamera* pCamera;            // 0x08
+    unsigned __int64 uiFlags;     // 0x10
+    unsigned int uiRenderObjects; // 0x18
 };
 
-class bhkWorld
-{
-public:
-    hknpBSWorld* AccessNPWorld() { return pWorld; }
+struct BGSEquipIndex {
+    unsigned int uiIndex;
+};
 
-    uint8_t unknown000[0x60];
+struct CameraOwner {
+    char pad00[0x140];
+    NiCamera* pCamera;
+};
+
+struct GameState {
+    char pad00[0x360];
+    unsigned int uiFlags;
+    bool QLoading() const { return ((uiFlags >> 1) & 1) != 0; }
+};
+
+struct LoadedRefData {
+    char pad00[0x18];
+    float fWaterHeight;
+};
+
+class TESObjectCELL {
+public:
+    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool QAllowsFollowers() const { return ((formFlags >> 4) & 1) != 0; }
+    char pad00[0x10];
+    unsigned int formFlags;       // 0x10
+    char pad14[0x2c];
+    unsigned char cellFlags;      // 0x40
+    char pad41[0x87];
+    TESWorldSpace* pWorldSpace;   // 0xc8
+};
+
+struct bhkWorldData {
+    char pad00[0x60];
     hknpBSWorld* pWorld;
 };
 
-class bhkAutoWorldMark
-{
-public:
-    enum MarkType
-    {
-        Read = 0,
-        Write = 1,
-        Empty = 2
-    };
-
-    bhkAutoWorldMark(const hknpBSWorld* apWorld, MarkType aeMark)
-        : pWorld(apWorld)
-        , eMark(aeMark)
-    {
-        if (!bhkAutoWorldMark_UseEmptyMarks)
-        {
-            MarkWorld();
-        }
-        else
-        {
-            pWorld = 0;
-            eMark = Empty;
-        }
-    }
-
-    ~bhkAutoWorldMark()
-    {
-        UnmarkWorld();
-    }
-
-    void MarkWorld() const
-    {
-        if (pWorld)
-        {
-            if (eMark == Read)
-                pWorld->hknpBSWorld_markForRead();
-            else
-                pWorld->markForWrite();
-        }
-    }
-
-    void UnmarkWorld() const
-    {
-        if (pWorld)
-        {
-            if (eMark == Read)
-                pWorld->unmarkForRead();
-            else
-                pWorld->unmarkForWrite();
-            pWorld = 0;
-            eMark = Empty;
-        }
-    }
-
-    mutable const hknpBSWorld* pWorld;
-    mutable MarkType eMark;
+struct SkyData {
+    char pad00[0x394];
+    unsigned int uiFlags;
 };
 
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT aMemContext, bool abOverridable, const char* apFile, int aiLine)
-    {
-        Enter(aMemContext, abOverridable, apFile, aiLine);
-    }
+// Callee declarations. Where a first parameter or a return type departs from the PDB it is a layout-equal stand-in and
+// the listing passes the same pointer either way: the player (r14, or the player global) goes to the Actor and
+// TESObjectREFR members as PlayerCharacter*; the magic target is this+0x110 passed as a plain pointer; Sky::GetInstance
+// returns the stand-in whose flags word the listing ors at +0x394; GetbhkWorld returns the stand-in whose +0x60 is the
+// physics world; commitAddBodies takes that same world pointer; BGSTerrainManager::Update takes its update type by
+// const reference (the listing passes the address of a stack slot holding 2). TES_SetWorldSpace is not in the PDB mapping
+// and is declared from its call site (rcx TES, rdx the cell's world space, r8b 1).
+extern void PlayerControls_SetupHeldStatesForForceRelease(PlayerControls* self); // PlayerControls::SetupHeldStatesForForceRelease
+extern void PlayerControls_ForceReleaseHeldStateHandlers(PlayerControls* self); // PlayerControls::ForceReleaseHeldStateHandlers
+extern void Actor_StopAttack(PlayerCharacter* self, BGSEquipIndex aEquipIndex); // Actor::StopAttack
+extern bool BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds(void* self, NiPoint3 const& arPosition, float aBuffer); // MultiCellVisibilityData::IsPointInBounds
+extern void BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(void* self); // MultiCellVisibilityData::ClearCurrentVisibilityData
+extern void MagicTarget_Dispel_EffectArchetypes(void* self, int aeID, Actor* apCaster); // MagicTarget::Dispel
+extern void ProcessLists_RemoveDetectionEventsOnActors(ProcessLists* self); // ProcessLists::RemoveDetectionEventsOnActors
+extern void DynamicNavmesh_ForceUpdate(DynamicNavmesh* self); // DynamicNavmesh::ForceUpdate
+extern SkyData* Sky_GetInstance(); // Sky::GetInstance
+extern TESWorldSpace* TESObjectREFR_GetWorldSpace(PlayerCharacter const* self); // TESObjectREFR::GetWorldSpace
+extern void TESWorldSpace_AdjustMapMarkerCoord(TESWorldSpace* self, NiPoint3& aMapCoord, bool abInverse); // TESWorldSpace::AdjustMapMarkerCoord
+extern BGSEncounterZone* TESObjectCELL_GetEncounterZone(TESObjectCELL const* self); // TESObjectCELL::GetEncounterZone
+extern void SetZoneAttachDetachTimes(BGSEncounterZone* apNewZone); // SetZoneAttachDetachTimes
+extern bool MoviePlayer_GetPlayingSequence(MoviePlayer* self); // MoviePlayer::GetPlayingSequence
+extern void TESObjectCELL_RemoveReference(TESObjectCELL* self, PlayerCharacter* apRef); // TESObjectCELL::RemoveReference
+extern void Actor_SetRotation(PlayerCharacter* self, NiPoint3 const& arRot); // Actor::SetRotation
+extern BSAudioManager& BSAudioManager_QInstance(); // BSAudioManager::QPlatformInstance
+extern void BSAudioManager_PositionListener(BSAudioManager* self, NiPoint3 const& arNewPosition); // BSAudioManager::PositionListener
+extern void BSAudioManager_OrientListener(BSAudioManager* self, NiPoint3 const& arFront, NiPoint3 const& arTop); // BSAudioManager::OrientListener
+extern void Main_ResetTextureUpdate(); // Main::ResetTextureUpdate
+extern void Main_DoBeforeNewOrLoad(); // Main::DoBeforeNewOrLoad
+extern void AIProcess_ClearCachedPathingLocation(AIProcess* self); // AIProcess::ClearCachedPathingLocation
+extern void TESObjectREFR_SetParentCell(PlayerCharacter* self, TESObjectCELL* apCell); // TESObjectREFR::SetParentCell
+extern void TES_LoadInterior(TES* self, TESObjectCELL* apNewInterior, NiPoint3 const* apPos); // TES::LoadInterior
+extern void TES_SetWorldSpace(TES* self, TESWorldSpace* apWorldSpace, bool abFlag); // sets the TES world space
+extern void TES_LeaveInterior(TES* self, NiPoint3 const* apPos); // TES::LeaveInterior
+extern void Sky_SetFastTravel(SkyData* self, bool abOn); // Sky::SetFastTravel
+extern void TESObjectCELL_AddReference_TESObjectCELL_Reference(TESObjectCELL* self, PlayerCharacter* apRef, bool abOnTop); // TESObjectCELL::AddReference
+extern void TES_RemoveAllGrass(TES* self); // TES::RemoveAllGrass
+extern void TES_LoadAllGrass(TES* self); // TES::LoadAllGrass
+extern void IOManager_LoadQueuedPriority(IOManager* self, int aePriority); // IOManager::LoadQueuedPriority
+extern float TESObjectREFR_GetRelevantWaterHeight(PlayerCharacter const* self); // TESObjectREFR::GetRelevantWaterHeight
+extern bool TESObjectCELL_GetWaterHeight(TESObjectCELL* self, NiPoint3 const& arPos, float& arHeight, void* aphOutWaterRef); // TESObjectCELL::GetWaterHeight
+extern void ShadowSceneNode_ProcessQueuedLights(ShadowSceneNode* self, BSCullingProcess* apCullingProcess); // ShadowSceneNode::ProcessQueuedLights
+extern bool TESObjectCELL_GetLandHeight(TESObjectCELL* self, NiPoint3 const& arPos, float& arHeight); // TESObjectCELL::GetLandHeight
+extern bhkWorldData* TESObjectCELL_GetbhkWorld(TESObjectCELL const* self); // TESObjectCELL::GetbhkWorld
+extern void hknpWorld_commitAddBodies(hknpBSWorld* self); // hknpWorld::commitAddBodies
+extern bool Actor_SettleActorAtLocation(PlayerCharacter* self); // Actor::SettleActorAtLocation
+extern void NiAVObject_Update(NiAVObject* self, NiUpdateData& arData); // NiAVObject::Update
+extern void Actor_Update(PlayerCharacter* self, float afDelta); // Actor::Update
+extern void PlayerCharacter_UpdateCamera(PlayerCharacter* self); // PlayerCharacter::UpdateCamera
+extern TESWorldSpace* BGSTerrainManager_GetLODWorld(TESObjectCELL const* apCurrentCell); // BGSTerrainManager::GetLODWorld
+extern BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* self, bool abAllowCreate); // TESWorldSpace::GetTerrainManager
+extern void BGSTerrainManager_Update(BGSTerrainManager* self, NiPoint3 const& aViewPos, int const& aeUpdateType, bool abExteriorPreload); // BGSTerrainManager::Update
+extern void ShadowSceneNode_SetLocalSunLight(ShadowSceneNode* self, NiDirectionalLight* apLight); // ShadowSceneNode::SetLocalSunLight
+extern void PlayerCharacter_ReAddLights(PlayerCharacter* self); // PlayerCharacter::ReAddLights
+extern ImageSpaceBaseData const& TESObjectCELL_GetImageSpaceBaseData(TESObjectCELL* self); // TESObjectCELL::GetImageSpaceBaseData
+extern void ImageSpaceManager_SetBaseData(ImageSpaceManager* self, ImageSpaceBaseData const* apBaseData); // ImageSpaceManager::SetUnderwaterBaseData
+extern void PlayerCamera_UpdateCameraRigidBodyPos(PlayerCamera* self); // PlayerCamera::UpdateCameraRigidBodyPos
+extern void MoviePlayer_WaitForSequenceToEnd(MoviePlayer* self); // MoviePlayer::WaitForSequenceToEnd
+extern void TES_SetupTemporaryParticleCache(TES* self); // TES::SetupTemporaryParticleCache
+extern bool TESObjectCELL_PlayerFollowersCantWarpHere(TESObjectCELL const* self); // TESObjectCELL::PlayerFollowersCantWarpHere
+extern void Actor_WarpFollowers(PlayerCharacter* self, NiPoint3 const& aLocation, float afAngle, float afPitch, TESObjectCELL* apCell, TESWorldSpace* apWorldspace, bool abUseFollowerSpacing, bool abMoveFollowersEvenIfVisible); // Actor::WarpFollowers
 
-    ~AutoMemContext()
+extern const NiPoint3 NiPoint3_UNIT_Z; // NiPoint3::UNIT_Z
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern BGSEquipIndex BGSEquipIndex_INVALID;
+extern PlayerCharacter* pPlayer_2;
+extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
+extern float HALF_CELL_WIDTH_FLOAT;
+extern float real_3f000000;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
+extern MoviePlayer* pMoviePlayer;
+extern float real_41200000;
+extern TES* tes_2;
+extern GameState* pSaveLoadGame;
+extern IOManager* pIOManager_2;
+extern float DEG_180_PlayerCharacter;
+extern float DEG_360_PlayerCharacter;
+extern float real_ff7fffff;
+extern ShadowSceneNode* BSShaderManager_St;
+extern float real_42000000;
+extern CameraOwner* Main_spWorldRoot;
+extern float fCellAppTime;
+struct NiColor {
+    float r;
+    float g;
+    float b;
+    NiColor& operator=(const NiColor& arOther)
     {
-        Leave();
+        r = arOther.r;
+        g = arOther.g;
+        b = arOther.b;
+        return *this;
     }
-
-    void Enter(MEM_CONTEXT aMemContext, bool, const char*, int)
-    {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = static_cast<uint32_t>(aMemContext);
-    }
-
-    void Leave()
-    {
-        etMemContextS_2 = static_cast<uint32_t>(iOldMemContext);
-    }
-
-    MEM_CONTEXT iOldMemContext;
 };
+extern NiColor NiPoint3_ZERO;
+extern NiColor BSShaderManager_St_ClipVolume_0_x;
+extern NiColor BSShaderManager_St_ClipVolume_1_x;
+extern NiAVObject* BSShaderManager_St_spClipVolumeGeom_m_pObject;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
-// The function-local statics resetJigglerFunc / visithkbJigglerFunctor (guard bits 1 and 2) are not in the shared
-// symbol map, so their inlined initialisation is spelled out on the game's addresses (guard S64_PlayerCharacter,
-// objects resetJigglerFunc_PlayerCharacter / visithkbJigglerFunctor_PlayerCharacter).
-// src: PC_PDB_2019 0x140e9ac60
-bool PlayerCharacter::HandlePositionPlayerRequest()
+// Updates a scene node for the given time and camera, with the allocations it makes tagged. The game inlines it at
+// both call sites; the compiler declines to on its own here, so it is forced.
+__forceinline void UpdateSceneNode(NiAVObject* apObject, float afTime, NiCamera* apCamera)
 {
-    bool bResult = false;
-
-    if (GetUIInstance().GetMenuOpen(InterfaceStrings::QMessageBoxMenu()))
-        return false;
-
-    if (GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0 && kQueuedTargetLoc.QIsValid() && kQueuedTargetLoc.hFastTravelMarker != BSUntypedPointerHandle_21_5_hNull)
-    {
-        kQueuedTargetLoc.Reset();
-        return false;
-    }
-
-    if (bGoToJailQueued)
-    {
-        if (!IsOnMount())
-        {
-            if (iJailSentence > 0)
-                GoToInteriorPrison();
-            else
-                GoToOutsidePrisonMarker();
-            bGoToJailQueued = false;
-            GetProcessListsInstance().StopCombatandAlarmonActor(this, false);
-        }
-    }
-
-    if (kQueuedTargetLoc.QIsValid() && QueuedFlightLoc.QIsValid())
-        QueuedFlightLoc.Reset();
-
-    if (kQueuedTargetLoc.QIsValid() || QueuedFlightLoc.QIsValid())
-    {
-        ClearAllWaterEffects();
-        PLAYER_TARGET_LOC* pTargetLoc = kQueuedTargetLoc.QIsValid() ? &kQueuedTargetLoc : &QueuedFlightLoc;
-        if (bAllowFlyMountedLiveFastTravel_uValue_str && GetCanTravelToDestByFlyingMount(pTargetLoc->hFastTravelMarker))
-        {
-            NiPointer<Actor> spmount;
-            if (GetMount(spmount))
-            {
-                if (spmount->IsInFlyMoveState())
-                {
-                    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptravelDestination(pTargetLoc->hFastTravelMarker);
-                    if (sptravelDestination != 0)
-                    {
-                        BGSKeyword* pKeyword = GetFormAsTypeChecked<BGSKeyword>(FastTravelFlightLandingLinkedRefKeyword_DO_pForm);
-                        TESObjectREFR* pLinkedRef = sptravelDestination->GetLinkedRef(pKeyword);
-                        if (!pLinkedRef)
-                            pLinkedRef = sptravelDestination->GetLinkedRef(0);
-                        if (pLinkedRef)
-                            sptravelDestination = pLinkedRef;
-                        bool bIsFurniture = sptravelDestination->IsFurniture();
-                        if (!bIsFurniture || spmount->ReserveFurniture(sptravelDestination))
-                        {
-                            spmount->InitiateLandingPackage(sptravelDestination, false, !bIsFurniture, false, false);
-                            AIProcess* pProcess = spmount->GetCurrentAIProcess();
-                            if (pProcess)
-                            {
-                                ActorPackage* pActorPackage = pProcess->GetActorPackageThatIsRunning();
-                                pActorPackage->SetUseMaxSpeed();
-                                TESPackage* pPackage = pProcess->GetPackageThatIsRunning();
-                                pPackage->SetUseMaxSpeed();
-                                pPackage->SetFlyProceduralFastTravelLand();
-                                pPackage->SetMaxSpeed((PACK_MAX_SPEED)iFlyMountedFastTravelPreferredSpeed_uValue_str);
-                                pActorPackage->ResetFlagsFromBasePackage();
-                                VertibirdMenu::OnBeginFastTravel();
-                            }
-                        }
-                    }
-                    QueuedFlightLoc.Reset();
-                }
-                else if (!QueuedFlightLoc.QIsValid())
-                {
-                    spmount->InitiateGetUpPackage();
-                    QueuedFlightLoc = kQueuedTargetLoc;
-                }
-                kQueuedTargetLoc.Reset();
-            }
-        }
-    }
-
-    bool bShouldFreeReleasedObjects = false;
-    if (kQueuedTargetLoc.QIsValid())
-    {
-        TaskQueueInterface_pInstance->FlushQueues();
-        PLAYER_TARGET_LOC localTargetLoc = kQueuedTargetLoc;
-        kQueuedTargetLoc.Reset();
-        UsingTeleportDoorTimeStamp.fTimeStamp = -FLT_MAX;
-        ReenableInputForPlayer();
-        Main::DoBeforeNewOrLoad();
-        Main_bGameSystemsShouldUpdate = true;
-        if (!pPlayer_2->IsOnMount())
-            pPlayer_2->StopInteractingQuick(true, true, true);
-
-        bool bFaderMenuClosed = true;
-        bool bInteriorPathTaken = false;
-        bool bIsInterior = (GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0) || (localTargetLoc.pInterior && (((unsigned char)(localTargetLoc.pInterior->iFormFlags >> 4)) & 1) != 0);
-
-        BGSLocation* pLocation = 0;
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfastTravel(localTargetLoc.hFastTravelMarker);
-        if (bIsInterior || (localTargetLoc.bPreventLoadMenu && localTargetLoc.pInterior))
-        {
-            TES_bLoadingMenuDisabled = true;
-            bInteriorPathTaken = true;
-        }
-        else
-        {
-            bShouldFreeReleasedObjects = true;
-            if (localTargetLoc.bPreventLoadMenu)
-            {
-                localTargetLoc.bPreventLoadMenu = false;
-                bFaderMenuClosed = !GetUIInstance().GetMenuOpen(InterfaceStrings::QFaderMenu());
-            }
-        }
-
-        bool bDestLoaded = false;
-        if (spfastTravel)
-        {
-            if (localTargetLoc.bAllowAutoSave && bSaveOnTravel_uValue_str && GetDifficultyLevel() != DifficultyLevelUnknown6)
-                pSaveLoadManager_2->Autosave();
-            pLocation = spfastTravel->GetCurrentLocation();
-            float fBestPathLength = real_7f7fffff;
-            TESObjectREFR* pCandidate = spfastTravel->GetLinkedRef(0);
-            TESObjectREFR* pDest = spfastTravel->GetLinkedRef(0);
-            while (pDest)
-            {
-                float fPathLength = 0.0f;
-                {
-                    PathingLockData playerLockData(hPlayer_2, true);
-                    fPathLength = GetPathingInstance().ComputeTeleportDoorPathLength(GetPathingInstance().MakePathingLocation(this), GetPathingInstance().MakePathingLocation(pDest), 0.0f, &playerLockData, BSPathing::DOOR_LOCK_DISPOSITION_UNKNOWN0);
-                    if (fPathLength < fBestPathLength)
-                    {
-                        pCandidate = pDest;
-                        fBestPathLength = fPathLength;
-                    }
-                }
-                pDest = pDest->GetLinkedRef(0);
-            }
-            if (pCandidate)
-            {
-                SetLocationOnReferenceSimple(spfastTravel->data.Location);
-                spfastTravel = pCandidate;
-                if (!pLocation)
-                    pLocation = pCandidate->GetCurrentLocation();
-            }
-            else
-            {
-                PathingLockData playerLockData(hPlayer_2, true);
-                fBestPathLength = GetPathingInstance().ComputeTeleportDoorPathLength(GetPathingInstance().MakePathingLocation(this), GetPathingInstance().MakePathingLocation(spfastTravel), 0.0f, &playerLockData, BSPathing::DOOR_LOCK_DISPOSITION_UNKNOWN0);
-            }
-            localTargetLoc.fFastTravelDist = fBestPathLength;
-            TESObjectCELL* pDestCell = spfastTravel->GetParentCell();
-            if (pDestCell)
-            {
-                if (pDestCell->GetInterior())
-                    bDestLoaded = tes_2->IsCellLoaded(pDestCell, false);
-                else
-                    bDestLoaded = tes_2->AllCellsInGridLoaded(pDestCell->GetWorldSpace(), pDestCell->GetDataX(), pDestCell->GetDataY());
-            }
-        }
-        else if (localTargetLoc.pWorld)
-        {
-            if (!localTargetLoc.pWorld->IsCoordValidForFixedWorld(localTargetLoc.Location))
-            {
-                localTargetLoc.Location.x = CellToWorldCoord(localTargetLoc.pWorld->QFixedCenterX());
-                localTargetLoc.Location.y = CellToWorldCoord(localTargetLoc.pWorld->QFixedCenterY());
-            }
-            pLocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
-            TESObjectCELL* pCell = localTargetLoc.pWorld->GetCellFromWorldCoord(localTargetLoc.Location);
-            if (pCell)
-                bDestLoaded = tes_2->AllCellsInGridLoaded(pCell->GetWorldSpace(), pCell->GetDataX(), pCell->GetDataY());
-        }
-        else if (localTargetLoc.pInterior)
-        {
-            pLocation = localTargetLoc.pInterior->GetLocation();
-            bDestLoaded = true;
-        }
-
-        tes_2->ShowLoadingMenu(pLocation, bDestLoaded, false);
-        if (bShouldFreeReleasedObjects && !bDestLoaded && !(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
-            tes_2->ClearAllCells(true, false);
-        GetStoryTellerInstance().RunStartUpQuests();
-        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::PRE_POSITION_PLAYER, bIsInterior));
-        bPositioning = true;
-        if (localTargetLoc.bSkyTransition)
-        {
-            tes_2->GetSky()->Update(0.0f);
-            tes_2->GetSky()->StartSkyBlend();
-        }
-        BSFadeNode_bFadeEnabled = false;
-        BSFadeNode_iFadeEnableCounter = 0;
-        BSFadeNode_bDrawFadingEnabled = true;
-        spTargeted3D = 0;
-        if (spfastTravel && pPlayer_2->Get3D())
-        {
-            Main::ForceDegradeAllTextures();
-            pPlayer_2->FastTravel(spfastTravel, localTargetLoc);
-            bResult = true;
-        }
-        else
-        {
-            if (spfastTravel)
-            {
-                localTargetLoc.pWorld = spfastTravel->GetWorldSpace();
-                localTargetLoc.Location = spfastTravel->data.Location;
-                localTargetLoc.Angle = spfastTravel->data.Angle;
-                localTargetLoc.bResetWeather = true;
-            }
-            if (localTargetLoc.pWorld || localTargetLoc.pInterior)
-            {
-                if (localTargetLoc.pWorld)
-                {
-                    if (GetParentCell() && !GetParentCell()->GetInterior())
-                        Main::ForceDegradeAllTextures();
-                    PositionPlayerExterior(localTargetLoc.Location, localTargetLoc.Angle, localTargetLoc.pWorld, localTargetLoc.bResetWeather);
-                    pLocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
-                }
-                else
-                {
-                    PositionPlayer(localTargetLoc.Location, localTargetLoc.Angle, localTargetLoc.pInterior, localTargetLoc.bResetWeather);
-                    pLocation = localTargetLoc.pInterior->GetLocation();
-                }
-                if (localTargetLoc.pfnArrivalFunc)
-                    localTargetLoc.pfnArrivalFunc(localTargetLoc.iArrivalFuncData);
-                bResult = true;
-            }
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spfurniture(localTargetLoc.hFurnitureRef);
-            if (spfurniture)
-            {
-                if (spfurniture->IsFurniture())
-                {
-                    pCurrentProcess->SetFurniture(*this, localTargetLoc.hFurnitureRef);
-                    if (pCurrentProcess->CalculateFurnitureEntryPointandAnimation(*this, false))
-                        PutActorInChairBedQuick(spfurniture, pCurrentProcess->GetFurnitureIndex());
-                }
-            }
-        }
-
-        pCurrentProcess->ClearQueueofGreetings();
-        GetProcessListsInstance().ChangeProcessLevelTempList();
-        GetStoryTellerInstance().FindQuestsForAllEventsInQueue();
-        while (GetProcessListsInstance().InitPackageLocationsStillWaitingP())
-        {
-            GetProcessListsInstance().ProcessInitPackageLocationsQueue();
-            BSSleep(10);
-        }
-        bPositioning = false;
-        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::POST_POSITION_PLAYER, bIsInterior));
-        if (!localTargetLoc.bPreventLoadMenu)
-            pIOManager_2->LoadAllQueuedPriorities();
-        if (GetParentCell())
-        {
-            bhkWorld* pHavokWorld = GetParentCell()->GetbhkWorld();
-            if (pHavokWorld)
-            {
-                hknpBSWorld* pWorld = pHavokWorld->AccessNPWorld();
-                if (pWorld)
-                {
-                    AutoMemContext tempMemContext50(MC_HAVOK, true, __FILE__, __LINE__);
-                    bhkAutoWorldMark writeMark(pWorld, bhkAutoWorldMark::Write);
-                    pWorld->commitAddBodies();
-                }
-            }
-        }
-        if ((S64_PlayerCharacter & 1) == 0) { S64_PlayerCharacter |= 1; ::new (&resetJigglerFunc_PlayerCharacter) ResetGraphJigglerModifiersFunctor; }
-        if ((S64_PlayerCharacter & 2) == 0) { S64_PlayerCharacter |= 2; ::new (&visithkbJigglerFunctor_PlayerCharacter) AnimationSystemUtils::VisithkbGraphFunctor<ResetGraphJigglerModifiersFunctor>(resetJigglerFunc_PlayerCharacter); }
-        VisitActiveGraph(visithkbJigglerFunctor_PlayerCharacter);
-        if (localTargetLoc.pTransitionTel)
-        {
-            TESWorldSpace* pTeleportWorldSpace = localTargetLoc.pTransitionTel->GetTeleportWorldSpace();
-            if (pTeleportWorldSpace)
-            {
-                tes_2->PreloadWorld(pTeleportWorldSpace, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
-                if (pTeleportWorldSpace->GetTerrainManager(false))
-                    pTeleportWorldSpace->GetTerrainManager(false)->Update(localTargetLoc.pTransitionTel->GetTeleportPosition(), BGSTerrainManager::FULL, true);
-            }
-            else
-            {
-                tes_2->PreloadInterior(localTargetLoc.pTransitionTel->GetTeleportCell());
-            }
-        }
-        GetStoryTellerInstance().UpdateRunningQuests(0);
-        GetGrassManagerInstance().ProcessAttachQueue();
-        TESObjectCELL::PerformQueuedChildAttaches();
-        tes_2->UpdateFadeNodesForAttachedCells();
-        if (!bIsInterior)
-            Main::ForceUpdateTextures();
-        PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::FINISH_POSITION_PLAYER, bIsInterior));
-        if (!(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
-            GetProcessListsInstance().SkipHighListFadeIn();
-        if (bDoorAutosaveQueued && !localTargetLoc.bSkyTransition)
-        {
-            TESTrapListener* pListener = TESTrapListener::GetListener(this);
-            if (pListener)
-                pListener->ForceUpdateAll();
-            tes_2->UpdateCellAnimations(0);
-            pSaveLoadManager_2->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_TASK_UNKNOWN1);
-            bDoorAutosaveQueued = false;
-        }
-        if (bInteriorPathTaken)
-            TES_bLoadingMenuDisabled = false;
-        if (!localTargetLoc.bPreventLoadMenu)
-            tes_2->HideLoadingMenu(pLocation, !bFaderMenuClosed, -1.0f, false);
-        if (localTargetLoc.pWalkThroughDoor)
-            InitiateWalkThroughDoor(localTargetLoc.pWalkThroughDoor);
-        if (!localTargetLoc.bSkyTransition)
-            tes_2->GetSky()->ForceNextRoom();
-        tes_2->GetSky()->Update(0.0f);
-        spExtraList->RemoveTrespassPackage();
-    }
-
-    if (bResult)
-    {
-        if (((unsigned char)(pSaveLoadGame_2->uiFlags >> 1) & 1) == 0)
-        {
-            SetSleeping(false);
-            uiSleepSeconds = 0;
-            GetProcessListsInstance().RebuildActorsCloseToPlayer();
-        }
-        SetIdleChatter(false);
-        GetWaterSystemInstance().SetUnderwaterVariables(false, real_7f7fffff);
-        if (bShouldFreeReleasedObjects)
-            BSTSingletonImplicit<MemoryLevelManager>::QInstance().FreeReleasedObjects();
-        ClearAttackStates();
-        pPlayer_2->CheckForQuestTargetUpdate(pPlayer_2);
-    }
-    return bResult;
+    MemoryContextScope kMemoryContext(0x66);
+    NiUpdateData kData(afTime);
+    kData.pCamera = apCamera;
+    NiAVObject_Update(apObject, kData);
 }
-}   // namespace ns_PlayerCharacter_HandlePositionPlayerRequest
-#pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma pop_macro("VSLOT")
+
+class PlayerCharacter {
+public:
+    V16(p0)
+    V16(p1)
+    V16(p2)
+    V16(p3)
+    V16(p4)
+    V16(p5)
+    V16(p6)
+    V16(p7)
+    V4(p8)
+    V4(p9)
+    virtual void pAa();
+    virtual void pAb();
+    virtual void pAc();
+    virtual NiAVObject* Get3D1(bool abFirstPerson) const; // slot 139: Get3D(bool)
+    virtual NiAVObject* Get3D2() const;                   // slot 140: Get3D()
+    V16(pB)
+    V16(pC)
+    V16(pD)
+    V4(pE)
+    V4(pF)
+    virtual void pGa();
+    virtual void pGb();
+    virtual float GetHeading() const;                     // slot 199
+    virtual void pHa();
+    virtual void pHb();
+    virtual void SetPosition(const NiPoint3& arPos, bool abUpdate); // slot 202
+    V16(pI)
+    V16(pJ)
+    V16(pK)
+    V16(pL)
+    V16(pM)
+    V4(pN)
+    V4(pO)
+    V4(pP)
+    virtual void pQa();
+    virtual void pQb();
+    virtual void pQc();
+    virtual void Update3DPosition();                      // slot 298
+
+protected:
+    void PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngle, TESObjectCELL* apCell, bool abResetWeather);
+
+public:
+    char pad08[0xb0];
+    TESObjectCELL* pParentCell;   // 0xb8
+    char padC0[0x10];
+    NiPoint3 kLocation;           // 0xd0
+    char padDC[0x14];
+    LoadedRefData* pLoadedData;   // 0xf0
+    char padF8[0x18];
+    char kMagicTarget[0x1f0];     // 0x110
+    AIProcess* pCurrentProcess;   // 0x300
+    char pad308[0x5b0];
+    NiPoint3 kExteriorPosition;   // 0x8b8
+    char pad8C4[0x2b4];
+    void* pBiped;                 // 0xb78
+    char padB80[0x10];
+    float fEyeHeight;             // 0xb90
+};
+
+// The land height plus the standing clearance.
+inline bool LandHeightAbove(TESObjectCELL* apCell, const NiPoint3& arPos, float& arHeight)
+{
+    float fLand = 0.0f;
+    if (!TESObjectCELL_GetLandHeight(apCell, arPos, fLand))
+        return false;
+    arHeight = fLand + real_42000000;
+    return true;
+}
+// src: PC_PDB_2019 0x140ebc6c0
+void PlayerCharacter::PositionPlayer(const NiPoint3& aPos, const NiPoint3& aAngle, TESObjectCELL* apCell, bool abResetWeather)
+{
+    NiPoint3 realPos = aPos;
+    realPos.z += real_41200000;
+    PlayerControls_SetupHeldStatesForForceRelease(BSTSingletonSDMBase_pinstanceS_PlayerControls);
+    PlayerControls_ForceReleaseHeldStateHandlers(BSTSingletonSDMBase_pinstanceS_PlayerControls);
+    Actor_StopAttack(pPlayer_2, BGSEquipIndex_INVALID);
+    if (!BSPrecomputedVisibility_MultiCellVisibilityData_IsPointInBounds(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, aPos, real_3f000000 * HALF_CELL_WIDTH_FLOAT))
+        BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
+    MagicTarget_Dispel_EffectArchetypes(kMagicTarget, 0x19, 0);
+    ProcessLists_RemoveDetectionEventsOnActors(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+
+    bool bWasInterior = !pParentCell || pParentCell->IsInterior();
+    bool bIsInterior = apCell->IsInterior();
+    if (apCell != pParentCell)
+        DynamicNavmesh_ForceUpdate(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
+    if (bIsInterior ^ bWasInterior) {
+        Sky_GetInstance()->uiFlags |= 0x1000000;
+        if (!bWasInterior && bIsInterior) {
+            kExteriorPosition = kLocation;
+            TESWorldSpace* pWorldSpace = TESObjectREFR_GetWorldSpace(this);
+            if (pWorldSpace)
+                TESWorldSpace_AdjustMapMarkerCoord(pWorldSpace, kExteriorPosition, false);
+        }
+    }
+    SetZoneAttachDetachTimes(TESObjectCELL_GetEncounterZone(apCell));
+    bool bMoviePlaying = MoviePlayer_GetPlayingSequence(pMoviePlayer);
+    if (pParentCell)
+        TESObjectCELL_RemoveReference(pParentCell, this);
+    SetPosition(realPos, true);
+    Actor_SetRotation(this, aAngle);
+    float fHeading = GetHeading();
+    BSAudioManager_PositionListener(&BSAudioManager_QInstance(), NiPoint3(fEyeHeight * NiPoint3_UNIT_Z.x + realPos.x, fEyeHeight * NiPoint3_UNIT_Z.y + realPos.y, fEyeHeight * NiPoint3_UNIT_Z.z + realPos.z));
+    BSAudioManager_OrientListener(&BSAudioManager_QInstance(), NiPoint3(sinf(fHeading), cosf(fHeading), 0.0f), NiPoint3_UNIT_Z);
+    Main_ResetTextureUpdate();
+    Main_DoBeforeNewOrLoad();
+    AIProcess_ClearCachedPathingLocation(pCurrentProcess);
+    TESObjectREFR_SetParentCell(this, apCell);
+    if (apCell->IsInterior()) {
+        TES_LoadInterior(tes_2, apCell, &realPos);
+    } else {
+        TES_SetWorldSpace(tes_2, apCell->pWorldSpace, true);
+        TES_LeaveInterior(tes_2, &realPos);
+    }
+    if (abResetWeather)
+        Sky_SetFastTravel(Sky_GetInstance(), true);
+    TESObjectREFR_SetParentCell(this, 0);
+    TESObjectCELL_AddReference_TESObjectCELL_Reference(apCell, this, false);
+    if (TESObjectREFR_GetWorldSpace(this)) {
+        TES_RemoveAllGrass(tes_2);
+        TES_LoadAllGrass(tes_2);
+    }
+    if (!pSaveLoadGame->QLoading())
+        IOManager_LoadQueuedPriority(pIOManager_2, 5);
+
+    float fAngleZ = aAngle.z;
+    float fAngleX = aAngle.x;
+    float fAngleY = aAngle.y;
+    while (fAngleZ > DEG_180_PlayerCharacter)
+        fAngleZ -= DEG_360_PlayerCharacter;
+    while (fAngleZ < -DEG_180_PlayerCharacter)
+        fAngleZ += DEG_360_PlayerCharacter;
+    NiMatrix3 rot;
+    rot.MakeZRotation(fAngleZ);
+    if (fAngleZ >= 0.0f)
+        rot.MakeXRotation(fAngleX - fAngleY);
+    else
+        rot.MakeXRotation(fAngleY + fAngleX);
+    if (Get3D2())
+        Get3D2()->kLocalRotate = rot;
+
+    float fwaterHeight = real_ff7fffff;
+    float fOldWaterHeight = TESObjectREFR_GetRelevantWaterHeight(pPlayer_2);
+    if (pPlayer_2->pLoadedData && TESObjectCELL_GetWaterHeight(apCell, kLocation, fwaterHeight, 0))
+        pPlayer_2->pLoadedData->fWaterHeight = fwaterHeight;
+
+    if (pBiped) {
+        ShadowSceneNode_ProcessQueuedLights(BSShaderManager_St, 0);
+        if (!pSaveLoadGame->QLoading()) {
+            NiPoint3 kSettlePos;
+            kSettlePos.x = kLocation.x;
+            kSettlePos.y = kLocation.y;
+            kSettlePos.z = kLocation.z;
+            if (!apCell->IsInterior()) {
+                float fheight;
+                if (LandHeightAbove(apCell, kSettlePos, fheight)) {
+                    if (fheight > kSettlePos.z) {
+                        kSettlePos.z = fheight;
+                        SetPosition(kSettlePos, true);
+                    }
+                }
+            }
+            if (pParentCell) {
+                bhkWorldData* pbhkWorld = TESObjectCELL_GetbhkWorld(pParentCell);
+                if (pbhkWorld) {
+                    hknpBSWorld* pWorld = pbhkWorld->pWorld;
+                    if (pWorld) {
+                        MemoryContextScope kMemoryContext(0x32);
+                        WorldLock kLock(pWorld);
+                        hknpWorld_commitAddBodies(pWorld);
+                    }
+                }
+            }
+            if (!Actor_SettleActorAtLocation(this))
+                SetPosition(kSettlePos, true);
+        }
+        Update3DPosition();
+        NiAVObject* pThirdPerson = Get3D1(false);
+        NiAVObject* pFirstPerson = Get3D1(true);
+        if (pThirdPerson)
+            UpdateSceneNode(pThirdPerson, fCellAppTime, Main_spWorldRoot->pCamera);
+        if (pFirstPerson)
+            UpdateSceneNode(pFirstPerson, fCellAppTime, Main_spWorldRoot->pCamera);
+        Actor_Update(this, 0.0f);
+        PlayerCharacter_UpdateCamera(this);
+        TESWorldSpace* pLODWorld = BGSTerrainManager_GetLODWorld(pParentCell);
+        if (pLODWorld && TESWorldSpace_GetTerrainManager(pLODWorld, false)) {
+            int eUpdateType = 2;
+            BGSTerrainManager_Update(TESWorldSpace_GetTerrainManager(pLODWorld, false), realPos, eUpdateType, false);
+        } else {
+            BSShaderManager_St_ClipVolume_0_x = NiPoint3_ZERO;
+            BSShaderManager_St_ClipVolume_1_x = NiPoint3_ZERO;
+            if (BSShaderManager_St_spClipVolumeGeom_m_pObject) {
+                NiAVObject* pOld = BSShaderManager_St_spClipVolumeGeom_m_pObject;
+                BSShaderManager_St_spClipVolumeGeom_m_pObject = 0;
+                if (_InterlockedDecrement(&pOld->m_uiRefCount) == 0)
+                    pOld->DeleteThis();
+            }
+            ShadowSceneNode_SetLocalSunLight(BSShaderManager_St, 0);
+        }
+    }
+    LoadedRefData* pLoadedData = pPlayer_2->pLoadedData;
+    if (pLoadedData)
+        pLoadedData->fWaterHeight = fOldWaterHeight;
+    if (!pSaveLoadGame->QLoading())
+        PlayerCharacter_ReAddLights(pPlayer_2);
+    ImageSpaceManager_SetBaseData(ImageSpaceManager_pInstance, &TESObjectCELL_GetImageSpaceBaseData(apCell));
+    PlayerCamera_UpdateCameraRigidBodyPos(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
+    if (bMoviePlaying)
+        MoviePlayer_WaitForSequenceToEnd(pMoviePlayer);
+    TES_SetupTemporaryParticleCache(tes_2);
+    if (apCell->QAllowsFollowers() && !TESObjectCELL_PlayerFollowersCantWarpHere(apCell)) {
+        TESWorldSpace* pWorldSpace = 0;
+        PlayerCharacter* pPlayer = pPlayer_2;
+        if (!apCell->IsInterior())
+            pWorldSpace = apCell->pWorldSpace;
+        Actor_WarpFollowers(pPlayer, pPlayer->kLocation, pPlayer->GetHeading(), 0.0f, apCell, pWorldSpace, true, true);
+    }
+}
+}   // namespace ns_PlayerCharacter_PositionPlayer
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+#pragma pop_macro("V16")
+#pragma pop_macro("V4")

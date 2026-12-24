@@ -1,13 +1,25 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <math.h>
 #include "NiPoint3.h"
+#include "NiPoint4.h"
+#include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
+#include <xmmintrin.h>
+#include "NiTransform.h"
+#include "TESObjectREFR.h"
+#include "BSTArray.h"
+#include "BSScrapArray.h"
 #include <intrin.h>
 #include "Setting.h"
 #include <float.h>
 #include <cmath>
-#include "BSTArray.h"
 
 // @f4 0x1401ee770
 namespace ns_Workshop_GetBudgetFraction {
@@ -795,8 +807,367 @@ void RewardWorkshopExperience(BGSConstructibleObject& arObject)
 }
 }   // namespace ns_RewardWorkshopExperience
 
+// @f4 0x1401ff200
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_Workshop_lambda_5a6045c1_operator_call {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 0x1401ff200 (function name and parameter)
+// src: PDB 1.10.155 (class, struct, enum, member, method and parameter names, the layouts of the stand-in types; untouched ranges are gaps named by their offset)
+
+// src: PDB 1.10.155 (base, the conversion to __m128, the constructor from __m128, the operators and SqrLength; the size, 0x10)
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    NiPoint3A() {}
+    NiPoint3A(const NiPoint3& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; }
+    NiPoint3A(const __m128& aRhs) { _mm_store_ps(reinterpret_cast<float*>(this), aRhs); }
+
+    operator __m128() const { return _mm_load_ps(reinterpret_cast<const float*>(this)); }
+
+    NiPoint3A operator*(float fScalar) const { return NiPoint3A(_mm_mul_ps(*this, _mm_set1_ps(fScalar))); }
+    NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(*this, pt)); }
+    NiPoint3A operator-(const NiPoint3A& pt) const;
+    NiPoint3A& operator+=(const NiPoint3A& pt);
+
+    float SqrLength() const;
+};
+
+// src: PDB 1.10.155 (member)
+class NiMatrix3
+{
+public:
+    NiPoint3A operator*(const NiPoint3& pt) const
+    {
+        NiPoint3A result;
+        result.x = pt.x * m_pEntry[0].m_pt[0] + pt.y * m_pEntry[1].m_pt[0] + pt.z * m_pEntry[2].m_pt[0];
+        result.y = pt.x * m_pEntry[0].m_pt[1] + pt.y * m_pEntry[1].m_pt[1] + pt.z * m_pEntry[2].m_pt[1];
+        result.z = pt.x * m_pEntry[0].m_pt[2] + pt.y * m_pEntry[1].m_pt[2] + pt.z * m_pEntry[2].m_pt[2];
+        return result;
+    }
+
+    NiPoint4 m_pEntry[3];
+};
+
+// src: PDB 1.10.155 (members and the point product)
+class NiTransform
+{
+public:
+    NiPoint3A operator*(const NiPoint3& arPoint) const
+    {
+        return (m_Rotate * arPoint) * m_fScale + NiPoint3A(m_Translate);
+    }
+
+    NiMatrix3 m_Rotate;    // 00
+    NiPoint3 m_Translate;  // 30
+    float m_fScale;        // 3c
+};
+
+// src: PDB 1.10.155 (members)
+class NiQuaternion
+{
+public:
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
+};
+
+namespace BSConnectPoint
+{
+// src: PDB 1.10.155 (base and members; the size, 0x38)
+class Parent : public BSIntrusiveRefCounted
+{
+public:
+    BSFixedString ParentName;  // 08
+    BSFixedString Name;        // 10
+    NiQuaternion Rot;          // 18
+    NiPoint3 Pos;              // 28
+    float fScale;              // 34
+};
+}
+
+// src: PDB 1.10.155 (struct BSTSmartPointerIntrusiveRefCount)
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+// src: PDB 1.10.155 (member and the assignment's parameter)
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    const BSTSmartPointer& operator=(const BSTSmartPointer& arOther);
+
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
+namespace BSContainer
+{
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+namespace
+{
+// src: PDB 1.10.155 (enumeration, the enumerators)
+enum SnappedReferencePointStatusEnum
+{
+    SRPS_NO_REFERENCE = 0,
+    SRPS_NO_SNAP_POINT = 1,
+    SRPS_SNAP_POINT_FOUND = 2,
+    SRPS_NON_REFERENCE_HIT = 3,
+    SRPS_COUNT = 4
+};
+
+// src: PDB 1.10.155 (members; the size, 0x10)
+struct SnappedReferencePointStatus
+{
+    SnappedReferencePointStatusEnum Status;                                                                 // 00
+    uint8_t unknown004[0x4];
+    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spFoundSnapPoint;  // 08
+};
+
+// src: PC_PDB_2019 0x1401fc4e0
+bool IsValidSnapPoint(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>& arspItemConnectPoint);
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// src: PDB 1.10.155 (the lambda inside `anonymous namespace'::GetSnappedReference: its captures in their order and its call operator)
+class lambda_5a6045c16f6fe1a592ed05ef81bcbebb
+{
+public:
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>& arspItemSnapPoint) const;
+
+    const NiTransform& detectRefTransf;
+    const NiPoint3& arConnectPointWS;
+    SnappedReferencePointStatus& arStatus;
+};
+}
+
+// src: PDB 1.10.155 0x1401ff200 (the lambda's call operator)
+BSContainer::ForEachResult lambda_5a6045c16f6fe1a592ed05ef81bcbebb::operator()(
+    const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount>& arspItemSnapPoint) const
+{
+    if (IsValidSnapPoint(arspItemSnapPoint))
+    {
+        NiPoint3 kConnectPointWS = detectRefTransf * arspItemSnapPoint.pPtr->Pos;  // Q14: the transformed snap point, kept for the bytes (the PDB lists no such local); 345 B with it, 379 B without
+        NiPoint3 kDiffWS = kConnectPointWS - arConnectPointWS;  // Q14: the difference to the connect point, kept for the bytes (the PDB lists no such local); 345 B with it, 372 B without
+        if (kDiffWS.Dot(kDiffWS) < 4.0f)
+        {
+            arStatus.Status = SRPS_SNAP_POINT_FOUND;
+            arStatus.spFoundSnapPoint = arspItemSnapPoint;
+        }
+    }
+
+    return arStatus.Status == SRPS_SNAP_POINT_FOUND ? BSContainer::Stop : BSContainer::Continue;
+}
+}   // namespace ns_Workshop_lambda_5a6045c1_operator_call
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
+// @f4 0x1401ff910
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
+namespace ns_Workshop_lambda_251b328c_operator_call {
+#define NIPOINT4_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+struct AxisValue
+{
+    __m128 data;
+    AxisValue(__m128 v) : data(v) {}
+    operator __m128() const { return data; }
+    AxisValue operator+(AxisValue v) const { return _mm_add_ps(data, v.data); }
+    AxisValue operator*(AxisValue v) const { return _mm_mul_ps(data, v.data); }
+    template <int lane> AxisValue splat() const
+    {
+        return _mm_shuffle_ps(data, data, _MM_SHUFFLE(lane, lane, lane, lane));
+    }
+};
+
+static inline NiMatrix3 product(const NiMatrix3& left, const NiMatrix3& right)
+{
+    NiMatrix3 result;
+    const AxisValue xAxis = _mm_load_ps(left.m_pEntry[0].m_pt);
+    const __m128 yAxis = _mm_load_ps(left.m_pEntry[1].m_pt);
+    const AxisValue zAxis = _mm_load_ps(left.m_pEntry[2].m_pt);
+    const AxisValue first = _mm_load_ps(right.m_pEntry[0].m_pt);
+    const AxisValue second = _mm_load_ps(right.m_pEntry[1].m_pt);
+    const AxisValue& firstX = first.splat<0>();
+    const AxisValue& firstY = first.splat<1>();
+    const AxisValue col0 = (firstY * yAxis + firstX * xAxis) + first.splat<2>() * zAxis;
+    _mm_store_ps(result.m_pEntry[0].m_pt, col0);
+
+    const AxisValue& secondX = second.splat<0>();
+    const AxisValue& secondY = second.splat<1>();
+    const AxisValue& secondYProduct = secondY * yAxis;
+    const AxisValue& secondZ = second.splat<2>();
+    const AxisValue col1 = (secondYProduct + secondX * xAxis) + secondZ * zAxis;
+    _mm_store_ps(result.m_pEntry[1].m_pt, col1);
+
+    const AxisValue third = _mm_load_ps(right.m_pEntry[2].m_pt);
+    const AxisValue col2 = (third.splat<1>() * yAxis + third.splat<0>() * xAxis) + third.splat<2>() * zAxis;
+    _mm_store_ps(result.m_pEntry[2].m_pt, col2);
+
+    return result;
+}
+
+class NiQuaternion
+{
+  public:
+    float w, x, y, z;
+    void ToRotation(NiMatrix3& rot) const;
+};
+
+class NiAVObject
+{
+  public:
+    char objectAndLocalTransform[0x70];
+    NiTransform world;
+};
+
+// Get3D occupies slot 140 on the reference's primary virtual table.
+struct ReferenceTable
+{
+    void (*other[140])();
+    NiAVObject* (*Get3D)(const TESObjectREFR*);
+};
+
+class bhkWorld;
+struct SnapPoint
+{
+    char objectHeader[0x10];
+    BSFixedString name;
+    NiQuaternion rotation;
+    NiPoint3 position;
+};
+
+namespace BSContainer
+{
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+extern bool ConnectPointNamesMatch(class BSFixedString const* apParentName, class BSFixedString const* apChildName);
+extern class TESObjectREFR* GetSnappedReference_Workshop(class TESObjectREFR const& arRefr,
+                                          class NiPoint3 const& arConnectPointWS,
+                                          class bhkWorld const& arPhysicsWorld, float aRadius);
+
+extern const float DEG_180_Workshop;
+extern const float real_3c23d70a;
+extern const float real_40800000;
+
+struct lambda_251b328ca0810e9aa5057e781d3511e9
+{
+    TESObjectREFR* refr;
+    TESObjectREFR* const* pSourceRefr;
+    SnapPoint* const* pSourceSnap;
+    bool* pConnected;
+    SnapPoint* const* pItemSnap;
+    int* pNameMatches;
+    const NiMatrix3* pItemRot;
+    const NiPoint3* pItemEuler;
+    bool* pResult;
+    const float* pMaxDistSq;
+    bhkWorld* const* ppWorld;
+    int* pRejectedMatches;
+    // The argument holds one pointer, read through the incoming reference.
+    BSContainer::ForEachResult operator()(SnapPoint* const& arspTargetSnapPoint) const;
+};
+
+// src: PC_PDB_2019 0x1401ff910
+BSContainer::ForEachResult lambda_251b328ca0810e9aa5057e781d3511e9::operator()(
+    SnapPoint* const& arspTargetSnapPoint) const
+{
+    if (refr == *pSourceRefr && arspTargetSnapPoint == *pSourceSnap)
+    {
+        *pConnected = true;
+    }
+    else if (ConnectPointNamesMatch(&(*pItemSnap)->name, &arspTargetSnapPoint->name))
+    {
+        ++*pNameMatches;
+        const SnapPoint* item = *pItemSnap;
+        const NiPoint3& targetPoint = arspTargetSnapPoint->position;
+        NiPoint3 diff = item->position - targetPoint;
+        const ReferenceTable* table = *reinterpret_cast<const ReferenceTable* const*>(refr);
+        const NiTransform& world = table->Get3D(refr)->world;
+        __declspec(align(16)) NiPoint3A translate;
+        translate.x = world.m_Translate.x;
+        translate.y = world.m_Translate.y;
+        translate.z = world.m_Translate.z;
+        const float py = targetPoint.y, px = targetPoint.x, pz = targetPoint.z;
+        __declspec(align(16)) NiPoint3A rotated;
+        rotated.x = px * world.m_Rotate.m_pEntry[0].m_pt[0] + py * world.m_Rotate.m_pEntry[1].m_pt[0] +
+                    pz * world.m_Rotate.m_pEntry[2].m_pt[0];
+        rotated.y = px * world.m_Rotate.m_pEntry[0].m_pt[1] + py * world.m_Rotate.m_pEntry[1].m_pt[1] +
+                    pz * world.m_Rotate.m_pEntry[2].m_pt[1];
+        rotated.z = px * world.m_Rotate.m_pEntry[0].m_pt[2] + py * world.m_Rotate.m_pEntry[1].m_pt[2] +
+                    pz * world.m_Rotate.m_pEntry[2].m_pt[2];
+        translate += NiPoint3A(_mm_mul_ps(_mm_set1_ps(world.m_fScale), _mm_load_ps(&rotated.x)));
+        __m128 ws = _mm_load_ps(&translate.x);
+        NiPoint3 targetPointWS;
+        targetPointWS.x = _mm_cvtss_f32(ws);
+        targetPointWS.y = _mm_cvtss_f32(_mm_shuffle_ps(ws, ws, 0x55));
+        targetPointWS.z = _mm_cvtss_f32(_mm_shuffle_ps(ws, ws, 0xaa));
+        NiMatrix3 targetPointRotLS;
+        arspTargetSnapPoint->rotation.ToRotation(targetPointRotLS);
+        {
+            NiMatrix3 targetPointRotateWS;
+            const AxisValue first = _mm_load_ps(targetPointRotLS.m_pEntry[0].m_pt);
+            const AxisValue xAxis = _mm_load_ps(pItemRot->m_pEntry[0].m_pt);
+            const AxisValue yAxis = _mm_load_ps(pItemRot->m_pEntry[1].m_pt);
+            const AxisValue zAxis = _mm_load_ps(pItemRot->m_pEntry[2].m_pt);
+            const AxisValue second = _mm_load_ps(targetPointRotLS.m_pEntry[1].m_pt);
+            const AxisValue& firstY = first.splat<1>();
+            const AxisValue& firstX = first.splat<0>();
+            const AxisValue& firstZ = first.splat<2>();
+            const AxisValue col0 = (firstX * xAxis + firstY * yAxis) + firstZ * zAxis;
+            _mm_store_ps(targetPointRotateWS.m_pEntry[0].m_pt, col0);
+
+            const AxisValue third = _mm_load_ps(targetPointRotLS.m_pEntry[2].m_pt);
+            const AxisValue col1 = (second.splat<0>() * xAxis + second.splat<1>() * yAxis) + second.splat<2>() * zAxis;
+            _mm_store_ps(targetPointRotateWS.m_pEntry[1].m_pt, col1);
+
+            const AxisValue& thirdY = third.splat<1>();
+            const AxisValue& thirdX = third.splat<0>();
+            const AxisValue& thirdZ = third.splat<2>();
+            const AxisValue col2 = (thirdX * xAxis + thirdY * yAxis) + thirdZ * zAxis;
+            _mm_store_ps(targetPointRotateWS.m_pEntry[2].m_pt, col2);
+
+            _mm_store_ps(targetPointRotLS.m_pEntry[0].m_pt, _mm_load_ps(targetPointRotateWS.m_pEntry[0].m_pt));
+            _mm_store_ps(targetPointRotLS.m_pEntry[1].m_pt, _mm_load_ps(targetPointRotateWS.m_pEntry[1].m_pt));
+            _mm_store_ps(targetPointRotLS.m_pEntry[2].m_pt, _mm_load_ps(targetPointRotateWS.m_pEntry[2].m_pt));
+        }
+        NiMatrix3 itemRotInv;
+        targetPointRotLS.Inverse(itemRotInv);
+        NiMatrix3 diffRot;
+        diffRot = product(itemRotInv, *pItemRot);
+        NiPoint3 eulerDiff;
+        diffRot.ToEulerAnglesZXY(eulerDiff.z, eulerDiff.x, eulerDiff.y);
+        *pResult = diff.Dot(diff) <= *pMaxDistSq &&
+                   fabsf(eulerDiff.z - DEG_180_Workshop - pItemEuler->z) < real_3c23d70a &&
+                   !GetSnappedReference_Workshop(*refr, targetPointWS, **ppWorld, real_40800000);
+        if (!*pResult)
+            ++*pRejectedMatches;
+    }
+    return *pResult ? BSContainer::kStop : BSContainer::kContinue;
+}
+}   // namespace ns_Workshop_lambda_251b328c_operator_call
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
+
 // @f4 0x1401ffdb0
-namespace ns_lambda_0c7c8bb8_operator_call {
+namespace ns_Workshop_lambda_0c7c8bb8_operator_call {
 extern "C" float real_3f800000;
 extern "C" float Workshop_fWorkshopRepairComponentMult_uValue_str;
 
@@ -857,7 +1228,7 @@ unsigned int lambda_0c7c8bb89cd00506b9e868a4b338ae87::operator()(TESForm* apForm
     }
     return hasMaterials != unavailable;
 }
-}   // namespace ns_lambda_0c7c8bb8_operator_call
+}   // namespace ns_Workshop_lambda_0c7c8bb8_operator_call
 
 // @f4 0x1401fff50
 namespace ns_SplineUtils_GetSplineSlack {
@@ -880,6 +1251,211 @@ float SplineUtils_GetSplineSlack(float value)
     return (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * f + fWorkshopSplineMinSlack_uValue_str;
 }
 }   // namespace ns_SplineUtils_GetSplineSlack
+
+// @f4 0x140200590
+namespace ns_Workshop_lambda_7cb17451_operator_call {
+struct MarkerPoint {
+  float x, y, z;
+  MarkerPoint() {}
+  MarkerPoint(float a, float b, float c) : x(a), y(b), z(c) {}
+  MarkerPoint &operator=(const MarkerPoint &rhs) {
+    x = rhs.x;
+    y = rhs.y;
+    z = rhs.z;
+    return *this;
+  }
+};
+struct __declspec(align(16)) MarkerVector : MarkerPoint {
+  MarkerVector(float a, float b, float c) : MarkerPoint(a, b, c) {}
+  MarkerVector(const MarkerPoint &p) : MarkerPoint(p.x, p.y, p.z) {}
+  MarkerVector(__m128 v) { _mm_store_ps(&x, v); }
+  MarkerVector operator+(const MarkerVector &p) const {
+    return _mm_add_ps(packed(), p.packed());
+  }
+  MarkerVector operator*(float a) const {
+    return _mm_mul_ps(packed(), _mm_set1_ps(a));
+  }
+  __m128 packed() const { return _mm_load_ps(&x); }
+};
+struct __declspec(align(16)) MarkerMatrix {
+  float rotation[3][4];
+  MarkerVector operator*(const MarkerPoint &v) const {
+    return MarkerVector(
+        v.x * rotation[0][0] + v.y * rotation[1][0] + v.z * rotation[2][0],
+        v.x * rotation[0][1] + v.y * rotation[1][1] + v.z * rotation[2][1],
+        v.x * rotation[0][2] + v.y * rotation[1][2] + v.z * rotation[2][2]);
+  }
+};
+struct MarkerTransform {
+  MarkerMatrix rotation;
+  MarkerPoint translation;
+  float scale;
+  MarkerPoint apply(const MarkerPoint &v) const {
+    return (rotation * v) * scale + MarkerVector(translation);
+  }
+  MarkerVector NiTransform_operator_mul_NiPoint3(const MarkerPoint &) const;
+};
+struct MarkerNode {
+  char sceneState[0x70];
+  MarkerTransform world;
+};
+struct SceneOwner;
+struct SceneOwnerMethods {
+  void *baseMethods[4];
+  MarkerNode *(*getNode)(SceneOwner *);
+};
+struct SceneOwner {
+  SceneOwnerMethods *methods;
+};
+struct MarkerForm {
+  char formState[0x1a];
+  unsigned char type;
+};
+struct MarkerActor : MarkerForm {
+  enum { FormType = 65 };
+};
+struct Marker {
+  void *methods;
+  void *parentName;
+  void *type;
+  float orientation[4];
+  MarkerPoint position;
+};
+struct MarkerSearch {
+  bool *present;
+  SceneOwner **owner;
+  MarkerForm **reference;
+  MarkerTransform *transform;
+  MarkerPoint *point;
+  float *closestSquared;
+  unsigned *exclude;
+  bool *found;
+  unsigned *closestType;
+};
+extern void *FixedStrings_strWorkshopPowerInputString;
+extern void *FixedStrings_strWorkshopPowerOutputString;
+extern void *FixedStrings_strWorkshopSnapPointString;
+void *BSFixedString_QString(void **);
+MarkerNode *BSConnectPoint_Parent_FindParent(Marker *, MarkerNode *, void *, MarkerNode *);
+unsigned Workshop_lambda_7cb17451_operator_call(MarkerSearch *search, Marker *const &marker) {
+  unsigned kind = marker->type == FixedStrings_strWorkshopPowerInputString   ? 1
+                  : marker->type == FixedStrings_strWorkshopPowerOutputString ? 2
+                                                  : 0;
+  if (kind || marker->type == FixedStrings_strWorkshopSnapPointString) {
+    *search->present = true;
+    MarkerNode *root = (*search->owner)->methods->getNode(*search->owner);
+    MarkerForm *form = *search->reference;
+    MarkerActor *actor = form->type == MarkerActor::FormType
+                             ? static_cast<MarkerActor *>(form)
+                             : 0;
+    MarkerPoint world;
+    if (actor && root) {
+      MarkerNode *parent =
+          BSConnectPoint_Parent_FindParent(marker, root, BSFixedString_QString(&marker->parentName), 0);
+      if (parent)
+        world = parent->world.NiTransform_operator_mul_NiPoint3(marker->position);
+    } else
+      world = search->transform->apply(marker->position);
+    const MarkerPoint &point = *search->point;
+    float dx = point.x - world.x;
+    float dy = point.y - world.y;
+    float dz = point.z - world.z;
+    float distance = dx * dx + dy * dy + dz * dz;
+    if (distance < *search->closestSquared &&
+        (!kind || kind != *search->exclude)) {
+      *search->found = true;
+      *search->closestType = kind;
+      *search->closestSquared = distance;
+    }
+  }
+  return 1;
+}
+}   // namespace ns_Workshop_lambda_7cb17451_operator_call
+
+// @f4 0x140200b50
+namespace ns_SplineUtils_UpdateSpline_uint {
+// Three-component vector.
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+
+    Point3() {}
+    Point3(float px, float py, float pz) : x(px), y(py), z(pz) {}
+
+    Point3 operator+(const Point3& other) const { return Point3(x + other.x, y + other.y, z + other.z); }
+    Point3 operator-(const Point3& other) const { return Point3(x - other.x, y - other.y, z - other.z); }
+    Point3 operator*(float scale) const { return Point3(x * scale, y * scale, z * scale); }
+    float SquaredLength() const { return x * x + y * y + z * z; }
+};
+
+struct Path;
+struct SceneNode;
+struct ProcessManager;
+struct Linker;
+
+// Reference placed between two path points.
+class SpanReference
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void SetFlags(uint32_t flags);
+
+    char unk08[0xf8];
+    SceneNode* node;
+};
+
+extern float fWorkshopWireMaxLength_uValue_str; // longest span
+extern float fWorkshopSplineMinSlack_uValue_str; // scale of a zero-length span
+extern float fWorkshopSplineMaxSlack_uValue_str; // scale of the longest span
+extern ProcessManager* TaskQueueInterface_pInstance;
+
+void SplineUtils_GetSplineSnapPointLocation(Path* path, uint32_t index, Point3* point);
+void TESObjectREFR_SetLocationOnReference(SpanReference* reference, const Point3* position);
+void ExtraDataList_SetBendableSplineInfo(SceneNode* node, void* unused, float* scale, Point3* extent, void* data);
+void TaskQueueInterface_QueueRebuildBendableSpline(ProcessManager* manager, SpanReference* reference, bool update, void* data);
+bool Workshop_CheckSplineIntersections(Linker* linker, SpanReference* reference, Path* first, Path* second);
+bool Workshop_IsSplineValid(SpanReference* reference);
+
+// Centres the reference between the two path points, scales it by the span length and links it.
+bool SplineUtils_UpdateSpline(Linker* linker, SpanReference* reference, Path* first, uint32_t firstIndex, Path* second,
+                   uint32_t secondIndex)
+{
+    Point3 start;
+    SplineUtils_GetSplineSnapPointLocation(first, firstIndex, &start);
+    Point3 end;
+    SplineUtils_GetSplineSnapPointLocation(second, secondIndex, &end);
+    Point3 center = (start + end) * 0.5f;
+    TESObjectREFR_SetLocationOnReference(reference, &center);
+    Point3 delta = end - start;
+    Point3 extent = delta * 0.5f;
+    float squaredLength = delta.SquaredLength();
+    float squaredLimit = fWorkshopWireMaxLength_uValue_str * fWorkshopWireMaxLength_uValue_str;
+    if (squaredLength >= squaredLimit)
+        squaredLength = squaredLimit;
+    float ratio = 1.0f;
+    if (squaredLimit != 0.0f)
+        ratio = 1.0f - (squaredLimit - squaredLength) / squaredLimit;
+    float scale = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
+    ExtraDataList_SetBendableSplineInfo(reference->node, 0, &scale, &extent, 0);
+    TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, reference, true, 0);
+    reference->SetFlags(0x80000000);
+    return !(linker && Workshop_CheckSplineIntersections(linker, reference, first, second)) && Workshop_IsSplineValid(reference);
+}
+}   // namespace ns_SplineUtils_UpdateSpline_uint
 
 // @f4 0x140201150
 namespace ns_PowerUtils_ItemCanBePowered {
@@ -958,8 +1534,229 @@ bool Stage0Host::PowerUtils_ItemIsPowerConnection()
 }
 }   // namespace ns_PowerUtils_ItemIsPowerConnection
 
+// @f4 0x140202b50
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_Workshop_lambda_752d9629_operator_call {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+namespace BSContainer
+{
+enum ForEachResult
+{
+    Stop = 0,
+    Continue = 1,
+    SkipChildren = 2
+};
+}
+
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue>
+{
+public:
+    uint8_t pad000[0x408];
+    ActorValueInfo* pLOGIC_OPERATION;
+    ActorValueInfo* pLOGIC_OUTPUT;
+};
+
+class TESObjectACTI
+{
+public:
+    static bool IsSwitch(const TESForm* apForm);
+};
+
+struct BSTObjectArenaScrapAllocBase
+{
+    void* pScrapHeap;
+};
+
+struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase
+{
+    void* Allocate(unsigned int auiSize) const;
+};
+
+template <class KeyType, class StoredType, class EntryType, class NodeAllocator, unsigned int PageBytes, unsigned int Option>
+class BSTBTreePolicy : protected NodeAllocator
+{
+public:
+    struct Node
+    {
+        EntryType Entries[6];
+        Node* pNodes[7];
+        unsigned int uiUsedEntries;
+    };
+
+    bool QContainsKeyImpl(const KeyType& arKey) const
+    {
+        const Node* pNode = pRoot;
+        while (pNode)
+        {
+            unsigned int uiLow = 0;
+            unsigned int uiHigh = pNode->uiUsedEntries;
+            if (uiHigh > 0)
+            {
+                while (uiLow < uiHigh)
+                {
+                    unsigned int uiMid = (uiLow + uiHigh) / 2;
+                    if (arKey <= pNode->Entries[uiMid].Elem)
+                        uiHigh = uiMid;
+                    else
+                        uiLow = uiMid + 1;
+                }
+                if (uiHigh < pNode->uiUsedEntries && pNode->Entries[uiHigh].Elem == arKey)
+                    return true;
+            }
+            pNode = pNode->pNodes[uiHigh];
+        }
+        return false;
+    }
+
+    unsigned int uiActiveEntry;
+    unsigned int uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
+};
+
+template <class T>
+class BSTScrapSet
+{
+public:
+    struct Entry
+    {
+        T Elem;
+    };
+
+    bool GetIsElement(const T& arElem) const { return Map.QContainsKeyImpl(arElem); }
+
+    BSTBTreePolicy<T, T, Entry, BSTObjectArenaScrapAlloc, 128, 0> Map;
+};
+
+struct GateInputEntry
+{
+    TESObjectREFR* pSourceRef;
+    float fPowerValue;
+    uint32_t uiPadding;
+    uint64_t uiConnectionData;
+};
+
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator() : pCurrent(0) {}
+    explicit BSTArrayIterator(T* apItem) : pCurrent(apItem) {}
+
+    bool operator==(const BSTArrayIterator& arOther) const { return pCurrent == arOther.pCurrent; }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+private:
+    T* pCurrent;
+};
+
+template <class T, class TAllocator>
+BSTArrayIterator<T> begin(BSTArray<T, TAllocator>& arArray)
+{
+    return BSTArrayIterator<T>(arArray.size == 0 ? 0 : static_cast<T*>(arArray.data));
+}
+
+template <class T, class TAllocator>
+BSTArrayIterator<T> end(BSTArray<T, TAllocator>& arArray)
+{
+    return BSTArrayIterator<T>(arArray.size == 0 ? 0 : static_cast<T*>(arArray.data) + arArray.size);
+}
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+template <class T, class TAllocator>
+unsigned int AddUnique(BSTArray<T, TAllocator>& arArray, const T& arValue);
+
+extern bool Workshop_lambda_26acf42a_operator_call(void* apContext, TESObjectREFR* apRef);
+
+struct InterruptsPowerFunctor
+{
+    bool operator()(TESObjectREFR* apRef)
+    {
+        return Workshop_lambda_26acf42a_operator_call(this, apRef);
+    }
+};
+
+// Evaluates a logic gate's inputs during Workshop power propagation and queues it if unfinished.
+// src: PC_PDB_2019 0x140202b50
+class lambda_752d96296264bc5b6a9f808d6546998f
+{
+public:
+    BSContainer::ForEachResult operator()(TESObjectREFR* apGate, BSTArray<GateInputEntry, BSTArrayHeapAllocator>* apInputsA) const;
+
+    BSTScrapSet<TESObjectREFR*>& processedNodeSet;
+    InterruptsPowerFunctor& interruptsPowerFn;
+    BSScrapArray<TESObjectREFR*>& nodeQueue;
+    bool& repeatPass;
+};
+
+static inline bool IsLogicGate(TESObjectREFR* apRef)
+{
+    if (!apRef)
+        return false;
+    const ActorValueInfo* pLogicOp = ActorValue::QInstance().pLOGIC_OPERATION;
+    return static_cast<int>(apRef->GetActorValue(*pLogicOp)) != 0;
+}
+
+static inline float GetLogicOutput(TESObjectREFR* apRef)
+{
+    const ActorValueInfo* pLogicOutput = ActorValue::QInstance().pLOGIC_OUTPUT;
+    return apRef->GetActorValue(*pLogicOutput);
+}
+
+BSContainer::ForEachResult lambda_752d96296264bc5b6a9f808d6546998f::operator()(TESObjectREFR* apGate, BSTArray<GateInputEntry, BSTArrayHeapAllocator>* apInputsA) const
+{
+    unsigned int uiZeroInputCount = 0;
+    unsigned int uiInputCount = 0;
+    bool bHasNegativeInput = false;
+
+    if (apGate && apInputsA && !processedNodeSet.GetIsElement(apGate))
+    {
+        if (GetLogicOutput(apGate) < 0.0f)
+        {
+            for (GateInputEntry& rInput : *apInputsA)
+            {
+                ++uiInputCount;
+                if (rInput.fPowerValue < 0.0f)
+                {
+                    if (IsLogicGate(rInput.pSourceRef) || (TESObjectACTI::IsSwitch(rInput.pSourceRef) && interruptsPowerFn(rInput.pSourceRef)))
+                        rInput.fPowerValue = 0.0f;
+                    bHasNegativeInput = true;
+                }
+                if (rInput.fPowerValue == 0.0f)
+                    ++uiZeroInputCount;
+            }
+            if (bHasNegativeInput && uiInputCount != uiZeroInputCount)
+            {
+                AddUnique(nodeQueue, apGate);
+                repeatPass = true;
+            }
+        }
+    }
+    return BSContainer::Continue;
+}
+}   // namespace ns_Workshop_lambda_752d9629_operator_call
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x140203400
-namespace ns_lambda_188a7328_operator_call {
+namespace ns_Workshop_lambda_188a7328_operator_call {
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -972,7 +1769,7 @@ struct Arg {
     uint32_t unk04;
 };
 
-extern "C" bool lambda_188a7328_operator_call(Cls* self, Arg* arg)
+extern "C" bool Workshop_lambda_188a7328_operator_call(Cls* self, Arg* arg)
 {
     uint8_t* p = self->flag;
     *p = (arg->unk04 != 0);
@@ -990,7 +1787,7 @@ extern "C" bool lambda_188a7328_operator_call(Cls* self, Arg* arg)
     }
     return *self->flag == 0;
 }
-}   // namespace ns_lambda_188a7328_operator_call
+}   // namespace ns_Workshop_lambda_188a7328_operator_call
 
 // @f4 0x1402038f0
 namespace ns_PowerUtils_UpdateReferencePower {
@@ -999,7 +1796,7 @@ extern unsigned char FixedStrings_strPowered[];
 extern unsigned char FixedStrings_strUnpowered[];
 extern unsigned __int64 CanBePowered_pForm;
 extern unsigned __int64 CanBePoweredAV_pForm;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_55;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
 
 namespace
 {
@@ -1079,7 +1876,7 @@ struct PowerOffEvent
 extern "C"
 {
 void* BSTSingletonImplicit_ActorValue_QInstance();
-void* Workshop_IsTurret_Workshop(void*);
+void* Workshop_IsTurret(void*);
 bool Workshop_IsMannequin(void*);
 unsigned char Workshop_GetNavmeshLayer(void*);
 void* Workshop_QSource_Workshop_PowerOffEvent();
@@ -1155,7 +1952,7 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
             NiTransform parentXF;
             parentXF.m_fScale = real_3f800000;
             TESObjectREFR_GetTransform(ref, &parentXF);
-            void* navmesh = (void*)BSTSingletonSDMBase_pinstanceS_55;
+            void* navmesh = (void*)BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
             unsigned char layer = Workshop_GetNavmeshLayer(ref);
             DynamicNavmesh_UpdateNavmeshTransformsForObject(navmesh, ref, &parentXF, layer);
         }
@@ -1166,7 +1963,7 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
     actor = ref->cFormType == 0x41 ? ref : nullptr;
     if (actor != nullptr && Actor_IsImmobile(actor) && !Workshop_IsMannequin(ref))
     {
-        void* turret = Workshop_IsTurret_Workshop(ref);
+        void* turret = Workshop_IsTurret(ref);
         if (turret == nullptr)
         {
             if (canPower)
@@ -1213,13 +2010,13 @@ public:
     }
 };
 // src: STRING "WorkshopAcousticSpaceAV_DO"
-extern "C" BGSDefaultObject WorkshopAcousticSpaceAV_DO_2;
+extern "C" BGSDefaultObject WorkshopAcousticSpaceAV_DO;
 namespace SoundUtils {
     // src: PC_PDB_2019 0x140203f40
     bool RefWantsAcousticSpace(const TESObjectREFR& reference)
     {
         bool wantsAcousticSpace = false;
-        if (const ActorValueInfo* value = WorkshopAcousticSpaceAV_DO_2.Get<ActorValueInfo>())
+        if (const ActorValueInfo* value = WorkshopAcousticSpaceAV_DO.Get<ActorValueInfo>())
             wantsAcousticSpace = reference.ActorValues().GetActorValue(*value) != 0.0f;
         return wantsAcousticSpace;
     }
@@ -1255,6 +2052,175 @@ bool Workshop_ItemStacksWhenSnapped(Object* object)
     return false;
 }
 }   // namespace ns_Workshop_ItemStacksWhenSnapped
+
+// @f4 0x140209c20
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_Workshop_SnapToTransform {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
+extern const __m128 DirectX_g_XMOne;
+extern const __m128 DirectX_g_XMMask3;
+extern const __m128 DirectX_g_XMMaskW;
+
+struct PackedRotation {
+  __m128 row[3];
+
+  __m128 rotate(__m128 v) const {
+    // Q14: Broadcast the lanes and weight the basis in XYZ order.
+    PackedRotation lanes;
+    lanes.row[0] = _mm_shuffle_ps(v, v, 0x0);
+    lanes.row[1] = _mm_shuffle_ps(v, v, 0x55);
+    lanes.row[2] = _mm_shuffle_ps(v, v, 0xaa);
+    PackedRotation weighted;
+    weighted.row[0] = _mm_mul_ps(lanes.row[0], row[0]);
+    weighted.row[1] = _mm_mul_ps(lanes.row[1], row[1]);
+    weighted.row[2] = _mm_mul_ps(lanes.row[2], row[2]);
+    return _mm_add_ps(_mm_add_ps(weighted.row[1], weighted.row[0]), weighted.row[2]);
+  }
+};
+
+struct AffineMatrix {
+  PackedRotation rotation;
+  __m128 origin;
+  __m128 vector() const { return origin; }
+  void setVector(__m128 v) { origin = v; }
+};
+
+static inline __m128 Rotate(const NiMatrix3 &rotation, __m128 v) {
+  __m128 y = _mm_mul_ps(_mm_load_ps(rotation.m_pEntry[1].m_pt), _mm_shuffle_ps(v, v, 0x55));
+  __m128 x = _mm_mul_ps(_mm_load_ps(rotation.m_pEntry[0].m_pt), _mm_shuffle_ps(v, v, 0));
+  __m128 z = _mm_mul_ps(_mm_load_ps(rotation.m_pEntry[2].m_pt), _mm_shuffle_ps(v, v, 0xaa));
+  return _mm_add_ps(_mm_add_ps(x, y), z);
+}
+
+// The last lane of the translation vector holds the uniform scale.
+struct TransposePairs {
+  __m128 abLow;
+  __m128 abHigh;
+  __m128 cdLow;
+  __m128 cdHigh;
+  __m128 translation;
+  static TransposePairs Load(const NiTransform &world) {
+    TransposePairs pairs;
+    const __m128 fourth = _mm_load_ps(DirectX_g_XMIdentityR3);
+    __m128 a = _mm_load_ps(world.m_Rotate.m_pEntry[0].m_pt);
+    __m128 b = _mm_load_ps(world.m_Rotate.m_pEntry[1].m_pt);
+    __m128 c = _mm_load_ps(world.m_Rotate.m_pEntry[2].m_pt);
+    pairs.abLow = _mm_shuffle_ps(a, b, 0x44);
+    pairs.abHigh = _mm_shuffle_ps(a, b, 0xee);
+    pairs.cdLow = _mm_shuffle_ps(c, fourth, 0x44);
+    pairs.translation = _mm_load_ps(&world.m_Translate.x);
+    pairs.cdHigh = _mm_shuffle_ps(c, fourth, 0xee);
+    return pairs;
+  }
+};
+
+static inline void InvertTransform(NiTransform &dest, const TransposePairs &pairs) {
+  NiMatrix3 &rotation = dest.m_Rotate;
+  __m128 negative = _mm_sub_ps(_mm_setzero_ps(), pairs.translation);
+  _mm_store_ps(rotation.m_pEntry[0].m_pt, _mm_shuffle_ps(pairs.abLow, pairs.cdLow, 0x88));
+  _mm_store_ps(rotation.m_pEntry[1].m_pt, _mm_shuffle_ps(pairs.abLow, pairs.cdLow, 0xdd));
+  _mm_store_ps(rotation.m_pEntry[2].m_pt, _mm_shuffle_ps(pairs.abHigh, pairs.cdHigh, 0x88));
+  __m128 reciprocal = _mm_div_ps(DirectX_g_XMOne, _mm_shuffle_ps(pairs.translation, pairs.translation, 0xff));
+  __m128 offset = Rotate(rotation, negative);
+  offset = _mm_mul_ps(offset, reciprocal);
+  // Exchange x and w to insert the inverse scale in the low lane.
+  offset = _mm_shuffle_ps(offset, offset, 0x27);
+  offset = _mm_move_ss(offset, reciprocal);
+  _mm_store_ps(&dest.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
+}
+
+static inline AffineMatrix loadTransform(const NiTransform &src) {
+  AffineMatrix value;
+  value.rotation.row[0] = _mm_load_ps(src.m_Rotate.m_pEntry[0].m_pt);
+  value.rotation.row[1] = _mm_load_ps(src.m_Rotate.m_pEntry[1].m_pt);
+  value.rotation.row[2] = _mm_load_ps(src.m_Rotate.m_pEntry[2].m_pt);
+  value.setVector(_mm_load_ps(&src.m_Translate.x));
+  return value;
+}
+
+static inline void storeTransform(NiTransform &dest, const AffineMatrix &src) {
+  _mm_store_ps(dest.m_Rotate.m_pEntry[0].m_pt, src.rotation.row[0]);
+  _mm_store_ps(dest.m_Rotate.m_pEntry[1].m_pt, src.rotation.row[1]);
+  _mm_store_ps(dest.m_Rotate.m_pEntry[2].m_pt, src.rotation.row[2]);
+  _mm_store_ps(&dest.m_Translate.x, src.vector());
+}
+
+static inline NiTransform compose(const NiTransform &left, const NiTransform &right) {
+  AffineMatrix product;
+  PackedRotation basis = loadTransform(left).rotation;
+  PackedRotation input;
+  input.row[0] = _mm_load_ps(right.m_Rotate.m_pEntry[0].m_pt);
+  input.row[1] = _mm_load_ps(right.m_Rotate.m_pEntry[1].m_pt);
+  product.rotation.row[0] = basis.rotate(input.row[0]);
+  input.row[2] = _mm_load_ps(right.m_Rotate.m_pEntry[2].m_pt);
+  product.rotation.row[1] = basis.rotate(input.row[1]);
+  product.rotation.row[2] = basis.rotate(input.row[2]);
+  __m128 origin = _mm_load_ps(&left.m_Translate.x);
+  __m128 position = _mm_load_ps(&right.m_Translate.x);
+  __m128 rotated = Rotate(left.m_Rotate, position);
+  __m128 factor = _mm_shuffle_ps(origin, origin, 0xff);
+  __m128 translation = _mm_and_ps(origin, DirectX_g_XMMask3);
+  __m128 w = _mm_and_ps(position, DirectX_g_XMMaskW);
+  __m128 xyz = _mm_and_ps(rotated, DirectX_g_XMMask3);
+  __m128 composed = _mm_or_ps(w, xyz);
+  product.setVector(_mm_add_ps(_mm_mul_ps(composed, factor), translation));
+  NiTransform result;
+  result.m_fScale = 1.0f;
+  storeTransform(result, product);
+  return result;
+}
+
+extern float Workshop_fSnapHorizontalUnits_uValue_str, Workshop_fSnapVerticalUnits_uValue_str, Workshop_fSnapRotationDegrees_uValue_str, TWOPI_Workshop,
+    RAD_TO_DEG_Workshop, DEG_TO_RAD_Workshop;
+inline int roundStep(float value) {
+  int whole = static_cast<int>(value);
+  return whole + int(value - whole >= 0.5f);
+}
+inline float positiveStep(float step) { return step > 0.f ? step : 1.f; }
+namespace Workshop {
+// src: PC_PDB_2019 0x140209c20
+void SnapToTransform(const NiTransform &arSnapTransf, NiPoint3 &arCurTransl,
+                     NiPoint3 &arCurEulerRot, bool abZeroOutTranslZ) {
+  float xy = positiveStep(Workshop_fSnapHorizontalUnits_uValue_str), z = positiveStep(Workshop_fSnapVerticalUnits_uValue_str),
+        angle = positiveStep(Workshop_fSnapRotationDegrees_uValue_str);
+  NiTransform snapTransfInv;
+  snapTransfInv.m_fScale = 1.f;
+  NiTransform itemTransf;
+  itemTransf.m_fScale = 1.f;
+  InvertTransform(snapTransfInv, TransposePairs::Load(arSnapTransf));
+  itemTransf.m_Translate = arCurTransl;
+  itemTransf.m_Rotate.FromEulerAnglesZXY(arCurEulerRot.z, arCurEulerRot.x,
+                                         arCurEulerRot.y);
+  itemTransf.m_fScale = 1.f;
+  NiTransform itemTransfLS = compose(snapTransfInv, itemTransf);
+  itemTransfLS.m_Translate.x = roundStep(itemTransfLS.m_Translate.x / xy) * xy;
+  itemTransfLS.m_Translate.y = roundStep(itemTransfLS.m_Translate.y / xy) * xy;
+  itemTransfLS.m_Translate.z =
+      abZeroOutTranslZ ? 0.f : roundStep(itemTransfLS.m_Translate.z / z) * z;
+  NiPoint3 itemEulerAngLS;
+  itemTransfLS.m_Rotate.ToEulerAnglesZXY(itemEulerAngLS.z, itemEulerAngLS.x,
+                                         itemEulerAngLS.y);
+  float period = TWOPI_Workshop, rotation = itemEulerAngLS.z;
+  if (period >= 0.f) {
+    if (rotation > period)
+      rotation = fmodf(rotation, period);
+    else if (rotation < 0.f)
+      rotation = fmodf(rotation, period) + period;
+  }
+  itemEulerAngLS.z =
+      roundStep(RAD_TO_DEG_Workshop * rotation / angle) * angle * DEG_TO_RAD_Workshop;
+  itemTransfLS.m_Rotate.FromEulerAnglesZXY(itemEulerAngLS.z, itemEulerAngLS.x,
+                                           itemEulerAngLS.y);
+  NiTransform itemSnapWS = arSnapTransf * itemTransfLS;
+  arCurTransl = itemSnapWS.m_Translate;
+  itemSnapWS.m_Rotate.ToEulerAnglesZXY(arCurEulerRot.z, arCurEulerRot.x,
+                                       arCurEulerRot.y);
+}
+} // namespace Workshop
+}   // namespace ns_Workshop_SnapToTransform
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x14020a0a0
 namespace ns_Workshop_IsPlacementLocationInsideFrustum {
@@ -1305,7 +2271,7 @@ struct PlacementAxis {
 
 struct PlacementTarget;
 extern PlacementTarget *Main_WorldRootCamera();
-extern bool PointInFrustum_NiPoint3_NiCamera_float(const NiPoint3 &, PlacementTarget *, float);
+extern bool PointInFrustum(const NiPoint3 &, PlacementTarget *, float);
 extern const float Workshop_fPointInFrustumRadius_uValue_str;
 
 bool Workshop_IsPlacementLocationInsideFrustum(const PlacementAxis &axis) {
@@ -1317,7 +2283,7 @@ bool Workshop_IsPlacementLocationInsideFrustum(const PlacementAxis &axis) {
   NiPoint3 up =
       !Workshop_bAdjustMode ? right.UnitCross(axis.direction) : NiPoint3_UNIT_Z;
   NiPoint3 forward = !Workshop_bAdjustMode ? axis.direction : right.UnitCross(up);
-  return PointInFrustum_NiPoint3_NiCamera_float(axis.origin + forward * Workshop_PlacementItemTranslLS.y +
+  return PointInFrustum(axis.origin + forward * Workshop_PlacementItemTranslLS.y +
                            right * Workshop_PlacementItemTranslLS.x + up * Workshop_PlacementItemTranslLS.z,
                        Main_WorldRootCamera(), Workshop_fPointInFrustumRadius_uValue_str);
 }
@@ -1416,7 +2382,7 @@ void Handler::Step(bool increase, float delta)
 }   // namespace ns_Workshop_UpdateItemHoldDistance
 
 // @f4 0x1402103f0
-namespace ns_lambda_fda6ddcd_operator_call {
+namespace ns_Workshop_lambda_fda6ddcd_operator_call {
 class Target
 {
 public:
@@ -1440,7 +2406,7 @@ struct Context
     bool* negate;                   // 0x08
 };
 
-int lambda_fda6ddcd_operator_call(Context* ctx, void* arg)
+int Workshop_lambda_fda6ddcd_operator_call(Context* ctx, void* arg)
 {
     float value = ctx->owner->target.GetValue();
     if (value != 0.0f)
@@ -1452,10 +2418,10 @@ int lambda_fda6ddcd_operator_call(Context* ctx, void* arg)
     }
     return 1;
 }
-}   // namespace ns_lambda_fda6ddcd_operator_call
+}   // namespace ns_Workshop_lambda_fda6ddcd_operator_call
 
 // @f4 0x140210680
-namespace ns_lambda_73807de3_operator_call {
+namespace ns_Workshop_lambda_73807de3_operator_call {
 class ActorValueInfo;
 
 enum ACTOR_VALUE_MODIFIER {
@@ -1485,14 +2451,14 @@ public:
 
 // Per-value visitor: clears damage from values the reference has a base for.
 struct ResetDamageVisitor {
-    int lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const;
+    int Workshop_lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const;
 
     ObjectReference& ref;
     const bool& clearDamage;
     const bool& restoreDamage;
 };
 
-int ResetDamageVisitor::lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const
+int ResetDamageVisitor::Workshop_lambda_73807de3_operator_call(const ActorValueInfo& arInfo) const
 {
     float base = ref.GetActorValueOwner().GetBaseActorValue(arInfo);
     if (base != 0.0f) {
@@ -1505,10 +2471,10 @@ int ResetDamageVisitor::lambda_73807de3_operator_call(const ActorValueInfo& arIn
     }
     return 1;
 }
-}   // namespace ns_lambda_73807de3_operator_call
+}   // namespace ns_Workshop_lambda_73807de3_operator_call
 
 // @f4 0x140210840
-namespace ns_lambda_b030d93a_operator_call {
+namespace ns_Workshop_lambda_b030d93a_operator_call {
 namespace BSContainer {
 enum ForEachResult {
     kStop = 0,
@@ -1591,11 +2557,11 @@ struct WorkshopValueVisitor {
     NiPointer<TESObjectREFR>& rpSource;
     NiPointer<TESObjectREFR>& rpTarget;
 
-    BSContainer::ForEachResult lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const;
+    BSContainer::ForEachResult Workshop_lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const;
 };
 
 // src: PC_PDB_2019 0x140210840
-BSContainer::ForEachResult WorkshopValueVisitor::lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const {
+BSContainer::ForEachResult WorkshopValueVisitor::Workshop_lambda_b030d93a_operator_call(const ActorValueInfo& arInfo) const {
     float fValue = rpSource->GetBaseActorValue(arInfo);
     if (rpSource->AsActor() && CanClampActor(rpSource)) {
         if (&arInfo == WorkshopPopulation_DO_pForm && fValue > 1.0f) {
@@ -1610,10 +2576,10 @@ BSContainer::ForEachResult WorkshopValueVisitor::lambda_b030d93a_operator_call(c
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_b030d93a_operator_call
+}   // namespace ns_Workshop_lambda_b030d93a_operator_call
 
 // @f4 0x140210c50
-namespace ns_lambda_62556a53_operator_call {
+namespace ns_Workshop_lambda_62556a53_operator_call {
 // addr: 0x140210c50
 // src: PC_PDB_2019 0x140210c50
 // src: public symbol name, PC_PDB_2019 0x140210c50
@@ -1655,7 +2621,7 @@ struct BSHandleRefObject
     volatile long m_uiRefCount;
 };
 
-struct TESForm_140210c50
+struct LocalTESForm
 {
     virtual void V00() throw();
     char pad08[0x18];
@@ -1667,7 +2633,7 @@ struct EventSinks
     char pad38[0x18];
 };
 
-struct TESObjectREFR : TESForm_140210c50, BSHandleRefObject, EventSinks, IKeywordFormBase, ActorValueOwner
+struct TESObjectREFR : LocalTESForm, BSHandleRefObject, EventSinks, IKeywordFormBase, ActorValueOwner
 {
 };
 
@@ -1695,10 +2661,10 @@ struct WorkshopLambda
 {
     bool* pResult;
     WorkshopExtraData** ppExtraData;
-    int lambda_62556a53_operator_call(const uint32_t& arhItem) const throw();
+    int Workshop_lambda_62556a53_operator_call(const uint32_t& arhItem) const throw();
 };
 
-int WorkshopLambda::lambda_62556a53_operator_call(const uint32_t& arhItem) const throw()
+int WorkshopLambda::Workshop_lambda_62556a53_operator_call(const uint32_t& arhItem) const throw()
 {
     TESObjectREFR* pRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&arhItem, pRef);
@@ -1719,10 +2685,10 @@ int WorkshopLambda::lambda_62556a53_operator_call(const uint32_t& arhItem) const
     }
     return *pResult ? 1 : 0;
 }
-}   // namespace ns_lambda_62556a53_operator_call
+}   // namespace ns_Workshop_lambda_62556a53_operator_call
 
 // @f4 0x140214ea0
-namespace ns_lambda_d1f6400f_operator_call {
+namespace ns_Workshop_lambda_d1f6400f_operator_call {
 // addr: 0x140214ea0
 // src: reasoned
 
@@ -1771,9 +2737,9 @@ typedef bool (*CheckFn)(SubObj*, void*, int);
 
 extern void* PowerUtils_PowerConnectionKeyword_pForm;
 namespace Workshop { bool CheckSplineConnectionDistance(const TESObjectREFR& a, const TESObjectREFR& b); }
-void SetHightlightedItem_NiAVObject(void* data);
+void SetHightlightedItem(void* data);
 
-int lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* target)
+int Workshop_lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* target)
 {
     if (!target)
         return 1;
@@ -1790,10 +2756,10 @@ int lambda_d1f6400f_operator_call(Owner* owner, TESObjectREFR* target)
         return 1;
     if (cur && !Workshop::CheckSplineConnectionDistance(*cur, *target))
         return 1;
-    SetHightlightedItem_NiAVObject(((GetFn)target->vtable[0x460 / 8])(target));
+    SetHightlightedItem(((GetFn)target->vtable[0x460 / 8])(target));
     return 1;
 }
-}   // namespace ns_lambda_d1f6400f_operator_call
+}   // namespace ns_Workshop_lambda_d1f6400f_operator_call
 
 // @f4 0x140217150
 namespace ns_Workshop_GetPlacementRestrictions {
@@ -1952,7 +2918,7 @@ void CheckPlayerPosition(TESObjectREFR* workshop)
 }   // namespace ns_Workshop_CheckPlayerPosition
 
 // @f4 0x1402250a0
-namespace ns_BSTScatterTableBase_ForEachImpl_Workshop_2 {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_188a7328 {
 // src: PC_PDB_2019 0x1402250a0
 
 namespace BSContainer
@@ -2141,7 +3107,7 @@ void BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, Power
 		result = (*aFunctor.rFunctor)(*it);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_Workshop_2
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_188a7328
 
 // @f4 0x14023fc00
 namespace ns_PowerUtils_PowerGrid_AreDirectlyConnected {
@@ -2427,7 +3393,7 @@ void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float*
 }   // namespace ns_Workshop_GroundInfo_CorrectZLocation
 
 // @f4 0x140244840
-namespace ns_NiMatrix3_Inverse_NiMatrix3 {
+namespace ns_NiMatrix3_Inverse_Workshop {
 struct __declspec(align(16)) NiPoint4 {
     float x, y, z, w;
     void Scale3(float scale) {
@@ -2463,7 +3429,7 @@ bool NiMatrix3::Inverse(NiMatrix3& inv) const {
         inv.m_pEntry[row].Scale3(scale);
     return true;
 }
-}   // namespace ns_NiMatrix3_Inverse_NiMatrix3
+}   // namespace ns_NiMatrix3_Inverse_Workshop
 
 // @f4 0x140244aa0
 namespace ns_Workshop_FindCurrentPowerGenerator_IsValid {
@@ -2818,7 +3784,7 @@ struct MatchingConnectPoint
     char pad64[0xc];
 };
 
-struct hknpClosestConnectPointCollector_140254390
+struct LocalHknpClosestConnectPointCollector
 {
     char pad000[0x420];
     MatchingConnectPoint** pCandidates;         // 0x420
@@ -2828,7 +3794,7 @@ struct hknpClosestConnectPointCollector_140254390
     MatchingConnectPoint ClosestConnectPoint;   // 0x440
 };
 
-bool Workshop_hknpClosestConnectPointCollector_getSnappedToPoint(const hknpClosestConnectPointCollector_140254390* apThis, ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex)
+bool Workshop_hknpClosestConnectPointCollector_getSnappedToPoint(const LocalHknpClosestConnectPointCollector* apThis, ParentPtr& arSnappedToPoint, unsigned int aCandidateIndex)
 {
     bool result = false;
     if (3.402823466e+38F != apThis->ClosestConnectPoint.fDistance) {

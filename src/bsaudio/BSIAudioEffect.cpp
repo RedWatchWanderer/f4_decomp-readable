@@ -8,6 +8,7 @@
 #include <new>
 #include "MemoryManager.h"
 #include <math.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141aeb9b0
 namespace ns_BSIAudioEffectChain_dtor {
@@ -65,7 +66,7 @@ void BSAudioEffects_ForEachEffectTypeImpl(Visitor* object)
 namespace ns_BSAudioEffects_BSOverdriveParams_GetKeyS {
 extern unsigned int S2_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // src: string (CRC32 of "BSOverdrive", cached in a function-local static)
 unsigned int GetTypeCRC_BSOverdrive()
@@ -74,7 +75,7 @@ unsigned int GetTypeCRC_BSOverdrive()
     {
         S2_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSOverdrive", 0, 0);
         uiid_BSIAudioEffect = crc;
     }
     return uiid_BSIAudioEffect;
@@ -85,21 +86,21 @@ unsigned int GetTypeCRC_BSOverdrive()
 namespace ns_BSAudioEffects_BSOverdriveParams_GetKey {
 extern unsigned int S2_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // A BSOverdrive type object's CRC getter (it does not use the object).
-struct BSOverdrive_141aebac0 {
+struct LocalBSOverdrive {
     unsigned int GetTypeCRC() const;
 };
 
 // src: string (CRC32 of "BSOverdrive", cached in a function-local static; another copy hashes the same string, so the address is appended)
-unsigned int BSOverdrive_141aebac0::GetTypeCRC() const
+unsigned int LocalBSOverdrive::GetTypeCRC() const
 {
     if (!(S2_BSIAudioEffect & 1))
     {
         S2_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSOverdrive", 0, 0);
         uiid_BSIAudioEffect = crc;
     }
     return uiid_BSIAudioEffect;
@@ -490,7 +491,7 @@ float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float ar
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKeyS {
 extern unsigned int S3_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect_2;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // src: string (CRC32 of "BSStateVariableFilter", cached in a function-local static)
 unsigned int GetTypeCRC_BSStateVariableFilter()
@@ -499,7 +500,7 @@ unsigned int GetTypeCRC_BSStateVariableFilter()
     {
         S3_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSStateVariableFilter", 0, 0);
         uiid_BSIAudioEffect_2 = crc;
     }
     return uiid_BSIAudioEffect_2;
@@ -510,21 +511,21 @@ unsigned int GetTypeCRC_BSStateVariableFilter()
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetKey {
 extern unsigned int S3_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect_2;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // A BSStateVariableFilter type object's CRC getter (it does not use the object).
-struct BSStateVariableFilter_141aec140 {
+struct LocalBSStateVariableFilter {
     unsigned int GetTypeCRC() const;
 };
 
 // src: string (CRC32 of "BSStateVariableFilter", cached in a function-local static; another copy hashes the same string, so the address is appended)
-unsigned int BSStateVariableFilter_141aec140::GetTypeCRC() const
+unsigned int LocalBSStateVariableFilter::GetTypeCRC() const
 {
     if (!(S3_BSIAudioEffect & 1))
     {
         S3_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSStateVariableFilter", 0, 0);
         uiid_BSIAudioEffect_2 = crc;
     }
     return uiid_BSIAudioEffect_2;
@@ -607,7 +608,7 @@ struct FactoryManager
     FactoryEntry* pEntries;
 };
 
-FactoryManager& BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+FactoryManager& BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 
 extern uint32_t uiid_BSIAudioEffect_2;
 extern uint32_t S3_BSIAudioEffect;
@@ -669,7 +670,7 @@ BSIAudioEffectParameters* BSAudioEffects::BSStateVariableFilterParams::Clone() c
 {
     uint32_t uiKey = GetFilterTypeCRC();
     BSIAudioEffectParameters* pCreated = 0;
-    FactoryManager& rFactory = BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+    FactoryManager& rFactory = BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
     uint32_t uiHash = CalcHash(uiKey);
     if (rFactory.pEntries)
     {
@@ -950,7 +951,7 @@ namespace ns_BSAudioEffects_BSDelayEffectParams_GetKeyS {
 extern uint32_t S4_BSIAudioEffect;
 extern uint32_t uiid_BSIAudioEffect_3;
 
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const char* text, uint32_t length, uint32_t seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* text, uint32_t length, uint32_t seed);
 
 // Type identifier of the delay effect: the hash of its name, computed on first use.
 uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS()
@@ -959,7 +960,7 @@ uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS()
     {
         S4_BSIAudioEffect |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&hash, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "BSDelayEffect", 0, 0);
         uiid_BSIAudioEffect_3 = hash;
     }
     return uiid_BSIAudioEffect_3;
@@ -970,21 +971,21 @@ uint32_t BSAudioEffects_BSDelayEffectParams_GetKeyS()
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetKey {
 extern unsigned int S4_BSIAudioEffect;
 extern unsigned int uiid_BSIAudioEffect_3;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int mode, unsigned int seed);
 
 // A BSDelayEffect type object's CRC getter (it does not use the object).
-struct BSDelayEffect_141aec6d0 {
+struct LocalBSDelayEffect {
     unsigned int GetTypeCRC() const;
 };
 
 // src: string (CRC32 of "BSDelayEffect", cached in a function-local static)
-unsigned int BSDelayEffect_141aec6d0::GetTypeCRC() const
+unsigned int LocalBSDelayEffect::GetTypeCRC() const
 {
     if (!(S4_BSIAudioEffect & 1))
     {
         S4_BSIAudioEffect |= 1;
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, "BSDelayEffect", 0, 0);
         uiid_BSIAudioEffect_3 = crc;
     }
     return uiid_BSIAudioEffect_3;
@@ -1454,8 +1455,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffect(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -1492,10 +1493,10 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect(HashTable* table, HashEntry* ent
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffect(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1518,32 +1519,32 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect(HashTable* table, HashEntry* ent
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect
 
 // @f4 0x141aece00
-namespace ns_BSTScatterTableBase_SetAtImpl_BSIAudioEffect {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(void* out, uint32_t value, uint32_t zero);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect {
+extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
 extern "C" bool BSTScatterTableKernel_SetAt_BSIAudioEffect(void* self, void* a, uint32_t b, void* c, void* d, void* e);
-extern "C" void BSTScatterTableBase_Rehash_BSIAudioEffect(void* self);
+extern "C" void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_BSIAudioEffect(void* self, uint32_t* a, void* b, void* c)
+extern "C" void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect(void* self, uint32_t* a, void* b, void* c)
 {
     uint32_t local;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&local, *a, 0);
+    BSCRC32_GenerateCRC_2(&local, *a, 0);
     uint32_t r14d = local;
     void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
     if (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, rdx, r14d, a, b, c)) {
         do {
-            BSTScatterTableBase_Rehash_BSIAudioEffect(self);
+            BSTScatterTableBase_Rehash_BSIAudioEffectParameters(self);
             rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xd8);
         } while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, rdx, r14d, a, b, c));
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSIAudioEffect
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect
 
 // @f4 0x141aecea0
-namespace ns_AutoRegisterCreator_ctor_BSIAudioEffect {
+namespace ns_AutoRegisterCreator_ctor_BSDelayEffectParams {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_560[];
-extern const void* const AutoRegisterCreator_vftable_250[];
+extern const void* const AutoRegisterFactory_vftable_BSDelayEffectParams[];
+extern const void* const AutoRegisterCreator_vftable_BSDelayEffectParams[];
 
 struct FixedString {
     const char* data;
@@ -1554,34 +1555,34 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141aecea0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141aecea0* AutoRegisterCreator_ctor_BSIAudioEffect(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141aecea0* AutoRegisterCreator141aecea0::AutoRegisterCreator_ctor_BSIAudioEffect(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSDelayEffectParams(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_560;
+    vftable = AutoRegisterFactory_vftable_BSDelayEffectParams;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_250;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_BSDelayEffectParams;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BSIAudioEffect
+}   // namespace ns_AutoRegisterCreator_ctor_BSDelayEffectParams
 
 // @f4 0x141aecef0
-namespace ns_AutoRegisterCreator_ctor_BSIAudioEffect_2 {
+namespace ns_AutoRegisterCreator_ctor_BSOverdriveParams {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_558[];
-extern const void* const AutoRegisterCreator_vftable_248[];
+extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
+extern const void* const AutoRegisterCreator_vftable_BSOverdriveParams[];
 
 struct FixedString {
     const char* data;
@@ -1592,34 +1593,34 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141aecef0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141aecef0* AutoRegisterCreator_ctor_BSIAudioEffect_2(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141aecef0* AutoRegisterCreator141aecef0::AutoRegisterCreator_ctor_BSIAudioEffect_2(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSOverdriveParams(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_558;
+    vftable = AutoRegisterFactory_vftable_BSOverdriveParams;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_248;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_BSOverdriveParams;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BSIAudioEffect_2
+}   // namespace ns_AutoRegisterCreator_ctor_BSOverdriveParams
 
 // @f4 0x141aecf40
-namespace ns_AutoRegisterCreator_ctor_BSIAudioEffect_3 {
+namespace ns_AutoRegisterCreator_ctor_BSStateVariableFilterParams {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_559[];
-extern const void* const AutoRegisterCreator_vftable_249[];
+extern const void* const AutoRegisterFactory_vftable_BSStateVariableFilterParams[];
+extern const void* const AutoRegisterCreator_vftable_BSStateVariableFilterParams[];
 
 struct FixedString {
     const char* data;
@@ -1630,30 +1631,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141aecf40 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141aecf40* AutoRegisterCreator_ctor_BSIAudioEffect_3(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141aecf40* AutoRegisterCreator141aecf40::AutoRegisterCreator_ctor_BSIAudioEffect_3(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_BSStateVariableFilterParams(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_559;
+    vftable = AutoRegisterFactory_vftable_BSStateVariableFilterParams;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_249;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_BSStateVariableFilterParams;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_BSIAudioEffect_3
+}   // namespace ns_AutoRegisterCreator_ctor_BSStateVariableFilterParams
 
 // @f4 0x141aecf90
-namespace ns_AutoRegisterFactory_ctor_BSIAudioEffect {
+namespace ns_AutoRegisterFactory_ctor_BSDelayEffectParams {
 namespace BSAudioEffects
 {
     class BSDelayEffectParams;
@@ -1678,7 +1679,7 @@ typedef AutoRegisterFactory<DelayEffectCreator, AudioEffectFactoryManager> Delay
 
 struct AudioEffectFactoryMap
 {
-    void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(const uint32_t& key, DelayEffectFactory* const& factory);
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(const uint32_t& key, DelayEffectFactory* const& factory);
 };
 
 template <class Key, class Product, int BucketCount>
@@ -1688,7 +1689,7 @@ public:
     const void* dispatch;
     AudioEffectFactoryMap factories;
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 };
 
 template <class Creator, class Manager>
@@ -1699,24 +1700,24 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(key, this);
+        Manager::BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(key, this);
     }
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_BSIAudioEffect(const uint32_t& key);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_BSDelayEffectParams(const uint32_t& key);
 };
 
 template <>
-DelayEffectFactory* DelayEffectFactory::AutoRegisterFactory_ctor_BSIAudioEffect(const uint32_t& key)
+DelayEffectFactory* DelayEffectFactory::AutoRegisterFactory_ctor_BSDelayEffectParams(const uint32_t& key)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(key);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BSIAudioEffect
+}   // namespace ns_AutoRegisterFactory_ctor_BSDelayEffectParams
 
 // @f4 0x141aecfe0
-namespace ns_AutoRegisterFactory_ctor_BSIAudioEffect_2 {
+namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_558[];
+extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
 
 struct Key {
     const void* data;
@@ -1727,29 +1728,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+FactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory141aecfe0 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory141aecfe0* AutoRegisterFactory_ctor_BSIAudioEffect_2(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_BSOverdriveParams(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory141aecfe0* AutoRegisterFactory141aecfe0::AutoRegisterFactory_ctor_BSIAudioEffect_2(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_BSOverdriveParams(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_558;
+    vftable = AutoRegisterFactory_vftable_BSOverdriveParams;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BSIAudioEffect_2
+}   // namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams
 
 // @f4 0x141aed030
-namespace ns_AutoRegisterFactory_ctor_BSIAudioEffect_3 {
+namespace ns_AutoRegisterFactory_ctor_BSStateVariableFilterParams {
 namespace BSAudioEffects
 {
     class BSStateVariableFilterParams;
@@ -1774,7 +1775,7 @@ typedef AutoRegisterFactory<StateVariableFilterCreator, AudioEffectFactoryManage
 
 struct AudioEffectFactoryMap
 {
-    void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(const uint32_t& key, StateVariableFilterFactory* const& factory);
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(const uint32_t& key, StateVariableFilterFactory* const& factory);
 };
 
 template <class Key, class Product, int BucketCount>
@@ -1784,7 +1785,7 @@ public:
     const void* dispatch;
     AudioEffectFactoryMap factories;
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 };
 
 template <class Creator, class Manager>
@@ -1795,19 +1796,19 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(key, this);
+        Manager::BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(key, this);
     }
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_BSIAudioEffect_3(const uint32_t& key);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_BSStateVariableFilterParams(const uint32_t& key);
 };
 
 template <>
-StateVariableFilterFactory* StateVariableFilterFactory::AutoRegisterFactory_ctor_BSIAudioEffect_3(const uint32_t& key)
+StateVariableFilterFactory* StateVariableFilterFactory::AutoRegisterFactory_ctor_BSStateVariableFilterParams(const uint32_t& key)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(key);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_BSIAudioEffect_3
+}   // namespace ns_AutoRegisterFactory_ctor_BSStateVariableFilterParams
 
 // @f4 0x141aed080
 namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_ctor {
@@ -1883,7 +1884,7 @@ void Anonymous_namespace_EffectIDDataPtrArray::BSTArray_EffectIDData_BSTArrayHea
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141aed3c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSIAudioEffect {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSDelayEffectParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -1946,10 +1947,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSDelayEffect
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSIAudioEffect
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSDelayEffectParams
 
 // @f4 0x141aed410
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSIAudioEffect_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSOverdriveParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2012,10 +2013,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSOverdrivePa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSIAudioEffect_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSOverdriveParams
 
 // @f4 0x141aed460
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSIAudioEffect_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSStateVariableFilterParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2078,10 +2079,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSStateVariab
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSIAudioEffect_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSStateVariableFilterParams
 
 // @f4 0x141aed4b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSIAudioEffect {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSDelayEffectParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2135,10 +2136,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSIAudioEffect
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSDelayEffectParams
 
 // @f4 0x141aed500
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSIAudioEffect_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSOverdriveParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2192,10 +2193,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSIAudioEffect_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSOverdriveParams
 
 // @f4 0x141aed550
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSIAudioEffect_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSStateVariableFilterParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2249,10 +2250,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSIAudioEffect_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSStateVariableFilterParams
 
 // @f4 0x141aed5a0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSIAudioEffect {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSDelayEffectParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2295,10 +2296,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSDelayEffectPa
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSIAudioEffect
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSDelayEffectParams
 
 // @f4 0x141aed5f0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSIAudioEffect_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSOverdriveParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2341,10 +2342,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSOverdrivePara
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSIAudioEffect_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSOverdriveParams
 
 // @f4 0x141aed640
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSIAudioEffect_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSStateVariableFilterParams {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2387,7 +2388,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSStateVariable
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSIAudioEffect_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSStateVariableFilterParams
 
 // @f4 0x141aed690
 namespace ns_IBSTCreator_BSIAudioEffectParameters_scalar_deleting_dtor {
@@ -2621,7 +2622,7 @@ void Anonymous_namespace_EffectIDDataPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141aed920
-namespace ns_BSTDerivedCreator_Create_BSIAudioEffect {
+namespace ns_BSTDerivedCreator_Create_BSDelayEffectParams {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2671,10 +2672,10 @@ template <>
 BSIAudioEffectParameters* BSTDerivedCreator<DelayParams, BSIAudioEffectParameters>::Create() const {
     return new DelayParams;
 }
-}   // namespace ns_BSTDerivedCreator_Create_BSIAudioEffect
+}   // namespace ns_BSTDerivedCreator_Create_BSDelayEffectParams
 
 // @f4 0x141aed980
-namespace ns_BSTDerivedCreator_Create_BSIAudioEffect_2 {
+namespace ns_BSTDerivedCreator_Create_BSOverdriveParams {
 // 107 B: once-init + Allocate(0x18) + BSOverdriveParams vftable factory with
 // four float constants.
 namespace BSAudioEffects {
@@ -2698,7 +2699,7 @@ extern void MemoryManager_UpdateInitState(void* a, void* b);
 extern void* MemoryManager_Allocate(void* heap, unsigned long long size, unsigned int align, bool zero);
 
 // src: reasoned name (audio effect params factory)
-void* BSTDerivedCreator_Create_BSIAudioEffect()
+void* BSTDerivedCreator_Create_BSOverdriveParams()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2716,10 +2717,10 @@ void* BSTDerivedCreator_Create_BSIAudioEffect()
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_BSIAudioEffect_2
+}   // namespace ns_BSTDerivedCreator_Create_BSOverdriveParams
 
 // @f4 0x141aed9f0
-namespace ns_BSTDerivedCreator_Create_BSIAudioEffect_3 {
+namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -2761,11 +2762,11 @@ BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilte
     void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x18, 0, false);
     return memory ? new (memory) BSAudioEffects::BSStateVariableFilterParams() : 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_BSIAudioEffect_3
+}   // namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams
 
 // @f4 0x141aeda50
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BSIAudioEffect {
+namespace ns_BSTDerivedCreator_Destroy_BSDelayEffectParams {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
@@ -2776,16 +2777,16 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_Destroy_BSIAudioEffect(void*, BSIAudioEffectParameters* product)
+void BSTDerivedCreator_Destroy_BSDelayEffectParams(void*, BSIAudioEffectParameters* product)
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BSIAudioEffect
+}   // namespace ns_BSTDerivedCreator_Destroy_BSDelayEffectParams
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aeda70
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BSIAudioEffect_2 {
+namespace ns_BSTDerivedCreator_Destroy_BSOverdriveParams {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
@@ -2796,16 +2797,16 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_Destroy_BSIAudioEffect_2(void*, BSIAudioEffectParameters* product)
+void BSTDerivedCreator_Destroy_BSOverdriveParams(void*, BSIAudioEffectParameters* product)
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BSIAudioEffect_2
+}   // namespace ns_BSTDerivedCreator_Destroy_BSOverdriveParams
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aeda90
 #pragma push_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_BSIAudioEffect_3 {
+namespace ns_BSTDerivedCreator_Destroy_BSStateVariableFilterParams {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef BSIAudioEffectParameters_DESTRUCTOR_DECLARED
@@ -2816,11 +2817,11 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_Destroy_BSIAudioEffect_3(void*, BSIAudioEffectParameters* product)
+void BSTDerivedCreator_Destroy_BSStateVariableFilterParams(void*, BSIAudioEffectParameters* product)
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_BSIAudioEffect_3
+}   // namespace ns_BSTDerivedCreator_Destroy_BSStateVariableFilterParams
 #pragma pop_macro("BSIAudioEffectParameters_DESTRUCTOR_DECLARED")
 
 // @f4 0x141aedab0
@@ -2832,7 +2833,7 @@ void BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x141aedac0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffect {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters {
 // BSTScatterTableEntry<uint, IBSTCreator<BSIAudioEffectParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorBSIAudioEffectParametersEntry {
     uint32_t key;
@@ -2867,10 +2868,10 @@ UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParam
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffect
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters
 
 // @f4 0x141aedb60
-namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSIAudioEffectParameters {
+namespace ns_BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters {
 struct Arg;
 
 // An object with a member at +0x08.  src: reasoned name
@@ -2882,25 +2883,25 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSIAudioEffectParameters(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters(Arg* first, Arg* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSIAudioEffectParameters(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters(Arg* first, Arg* second)
 {
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(&member, first, &second);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSIAudioEffectParameters
+}   // namespace ns_BSTFactoryManager_RegisterFactory_BSIAudioEffectParameters
 
 // @f4 0x141aedb80
-namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffect {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffectParameters {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSIAudioEffect_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_BSIAudioEffect(void* self)
+void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -2926,14 +2927,14 @@ void BSTScatterTableBase_Rehash_BSIAudioEffect(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
+                BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSIAudioEffect_2(self, *reinterpret_cast<void**>(base + 0xd8), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffect
+}   // namespace ns_BSTScatterTableBase_Rehash_BSIAudioEffectParameters
 
 // @f4 0x141aedc40
 namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect_2 {
@@ -2953,8 +2954,8 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffect(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -2968,9 +2969,9 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(ScatterTable* table, ScatterEn
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffect(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -2993,7 +2994,7 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(ScatterTable* table, ScatterEn
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect_2
 
 // @f4 0x141aedd90
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2 {
 // Retry helper: builds a key from a value, then asks the owner object to
 // accept the key, advancing it once per attempt until it is accepted.
 
@@ -3002,25 +3003,25 @@ struct Unk {
     void* field_d8;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t value, uint32_t arg);
+extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t arg);
 extern bool BSTScatterTableKernel_SetAt_BSIAudioEffect(Unk* self, void* field, uint32_t key, uint32_t* value, void* extra,
                           void* result);
-extern void BSTScatterTableBase_Rehash_BSIAudioEffect(Unk* self);
+extern void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(Unk* self);
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters(Unk* self, uint32_t* value, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(Unk* self, uint32_t* value, void* extra)
 {
     uint32_t key;
     uint8_t result;
 
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *value, 0);
+    BSCRC32_GenerateCRC_2(&key, *value, 0);
     uint32_t id = key;
     if (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, self->field_d8, id, value, extra, &result)) {
         do {
-            BSTScatterTableBase_Rehash_BSIAudioEffect(self);
+            BSTScatterTableBase_Rehash_BSIAudioEffectParameters(self);
         } while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, self->field_d8, id, value, extra, &result));
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIAudioEffectParameters
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2
 
 // @f4 0x142aeb4e0
 namespace ns_init_BSAudioEffects_BSDelayEffectParamsEffectIDData {
@@ -3036,7 +3037,7 @@ public:
     BSTArrayBase base;    // 0x10
 };
 
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
 
 extern EntryArray EffectIDA;
 extern uint8_t BSAudioEffects_sBSDelayEffectParamsNameC[];
@@ -3049,7 +3050,7 @@ void init_BSAudioEffects_BSDelayEffectParamsEffectIDData()
     if (!(S4_BSIAudioEffect & 1)) {
         S4_BSIAudioEffect |= 1;
         uint32_t identifier;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&identifier, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSDelayEffect", 0, 0);
         uiid_BSIAudioEffect_3 = identifier;
     }
     BSAudioEffects_BSDelayEffectParamsEffectIDData.unk00 = BSAudioEffects_sBSDelayEffectParamsNameC;
@@ -3080,7 +3081,7 @@ struct EntryArrayView : BSTArrayHeapAllocator {
     BSTArrayBase base;    // 0x10
 };
 
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
 
 extern EntryArray EffectIDA;
 extern uint8_t BSAudioEffects_sBSOverdriveParamsNameC[];
@@ -3093,7 +3094,7 @@ void init_BSAudioEffects_BSOverdriveParamsEffectIDData()
     if (!(S2_BSIAudioEffect & 1)) {
         S2_BSIAudioEffect |= 1;
         uint32_t identifier;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&identifier, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSOverdrive", 0, 0);
         uiid_BSIAudioEffect = identifier;
     }
     EntryArrayView& entries = (EntryArrayView&)EffectIDA;
@@ -3125,7 +3126,7 @@ struct EntryArrayView : BSTArrayHeapAllocator {
     BSTArrayBase base;    // 0x10
 };
 
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
 
 extern EntryArray EffectIDA;
 extern uint8_t BSAudioEffects_sBSStateVariableFilterParamsNameC[];
@@ -3138,7 +3139,7 @@ void init_BSAudioEffects_BSStateVariableFilterParamsEffectIDData()
     if (!(S3_BSIAudioEffect & 1)) {
         S3_BSIAudioEffect |= 1;
         uint32_t identifier;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&identifier, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&identifier, "BSStateVariableFilter", 0, 0);
         uiid_BSIAudioEffect_2 = identifier;
     }
     EntryArrayView& entries = (EntryArrayView&)EffectIDA;
@@ -3215,12 +3216,12 @@ public:
     AudioEffectFactoryTable factories;
 };
 
-AudioEffectFactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+AudioEffectFactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 bool BSTScatterTableKernel_SetAt_BSIAudioEffect(AudioEffectFactoryTable* table, AudioEffectFactoryEntry* entries, uint32_t hash,
                    const uint32_t& key, const void* factory, uint32_t& result);
-void BSTScatterTableBase_Rehash_BSIAudioEffect(AudioEffectFactoryTable* table);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const char* name, uint32_t length, uint32_t seed);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(AudioEffectFactoryTable* table);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* name, uint32_t length, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 template <class Creator, class Manager>
 class AutoRegisterFactory {
@@ -3228,13 +3229,13 @@ public:
     AutoRegisterFactory(const uint32_t& key, uint32_t& result) throw()
     {
         AutoRegisterFactory* factory = this;
-        AudioEffectFactoryTable& factories = BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories;
+        AudioEffectFactoryTable& factories = BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories;
         uint32_t keyHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&keyHash, key, 0);
+        BSCRC32_GenerateCRC_2(&keyHash, key, 0);
         const uint32_t hash = keyHash;
 
         while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(&factories, factories.entries, hash, key, &factory, result)) {
-            BSTScatterTableBase_Rehash_BSIAudioEffect(&factories);
+            BSTScatterTableBase_Rehash_BSIAudioEffectParameters(&factories);
         }
     }
 
@@ -3267,7 +3268,7 @@ inline uint32_t GetDelayEffectKey(uint32_t& result)
 {
     if ((S4_BSIAudioEffect & 1) == 0) {
         S4_BSIAudioEffect |= 1;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&result, "BSDelayEffect", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSDelayEffect", 0, 0);
         return uiid_BSIAudioEffect_3 = result;
     }
     return uiid_BSIAudioEffect_3;
@@ -3345,12 +3346,12 @@ public:
     AudioEffectFactoryTable factories;
 };
 
-AudioEffectFactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+AudioEffectFactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 bool BSTScatterTableKernel_SetAt_BSIAudioEffect(AudioEffectFactoryTable* table, AudioEffectFactoryEntry* entries, uint32_t hash,
                    const uint32_t& key, const void* factory, uint32_t& result);
-void BSTScatterTableBase_Rehash_BSIAudioEffect(AudioEffectFactoryTable* table);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const char* name, uint32_t length, uint32_t seed);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(AudioEffectFactoryTable* table);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* name, uint32_t length, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 template <class Creator, class Manager>
 class AutoRegisterFactory {
@@ -3358,13 +3359,13 @@ public:
     AutoRegisterFactory(const uint32_t& key, uint32_t& result) throw()
     {
         AutoRegisterFactory* factory = this;
-        AudioEffectFactoryTable& factories = BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories;
+        AudioEffectFactoryTable& factories = BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories;
         uint32_t keyHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&keyHash, key, 0);
+        BSCRC32_GenerateCRC_2(&keyHash, key, 0);
         const uint32_t hash = keyHash;
 
         while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(&factories, factories.entries, hash, key, &factory, result)) {
-            BSTScatterTableBase_Rehash_BSIAudioEffect(&factories);
+            BSTScatterTableBase_Rehash_BSIAudioEffectParameters(&factories);
         }
     }
 
@@ -3397,7 +3398,7 @@ inline uint32_t GetDelayEffectKey(uint32_t& result)
 {
     if ((S2_BSIAudioEffect & 1) == 0) {
         S2_BSIAudioEffect |= 1;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&result, "BSOverdrive", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSOverdrive", 0, 0);
         return uiid_BSIAudioEffect = result;
     }
     return uiid_BSIAudioEffect;
@@ -3475,12 +3476,12 @@ public:
     AudioEffectFactoryTable factories;
 };
 
-AudioEffectFactoryManager* BSTSingletonImplicit_QInstance_BGSAudioEffectChain();
+AudioEffectFactoryManager* BSTSingletonImplicit_QInstance_BSIAudioEffectParameters();
 bool BSTScatterTableKernel_SetAt_BSIAudioEffect(AudioEffectFactoryTable* table, AudioEffectFactoryEntry* entries, uint32_t hash,
                    const uint32_t& key, const void* factory, uint32_t& result);
-void BSTScatterTableBase_Rehash_BSIAudioEffect(AudioEffectFactoryTable* table);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const char* name, uint32_t length, uint32_t seed);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(AudioEffectFactoryTable* table);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* name, uint32_t length, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 template <class Creator, class Manager>
 class AutoRegisterFactory {
@@ -3488,13 +3489,13 @@ public:
     AutoRegisterFactory(const uint32_t& key, uint32_t& result) throw()
     {
         AutoRegisterFactory* factory = this;
-        AudioEffectFactoryTable& factories = BSTSingletonImplicit_QInstance_BGSAudioEffectChain()->factories;
+        AudioEffectFactoryTable& factories = BSTSingletonImplicit_QInstance_BSIAudioEffectParameters()->factories;
         uint32_t keyHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&keyHash, key, 0);
+        BSCRC32_GenerateCRC_2(&keyHash, key, 0);
         const uint32_t hash = keyHash;
 
         while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(&factories, factories.entries, hash, key, &factory, result)) {
-            BSTScatterTableBase_Rehash_BSIAudioEffect(&factories);
+            BSTScatterTableBase_Rehash_BSIAudioEffectParameters(&factories);
         }
     }
 
@@ -3527,7 +3528,7 @@ inline uint32_t GetDelayEffectKey(uint32_t& result)
 {
     if ((S3_BSIAudioEffect & 1) == 0) {
         S3_BSIAudioEffect |= 1;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&result, "BSStateVariableFilter", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&result, "BSStateVariableFilter", 0, 0);
         return uiid_BSIAudioEffect_2 = result;
     }
     return uiid_BSIAudioEffect_2;
@@ -3561,3 +3562,99 @@ void InitializeBSStateVariableFilterFixedString()
     atexit_atonexit(atexit_BSAudioEffects_sBSStateVariableFilterParamsNameC);
 }
 }   // namespace ns_init_BSAudioEffects_sBSStateVariableFilterParamsNameC
+
+// @f4 0x142bfcd00
+namespace ns_atexit_EffectIDA {
+// A global array: the heap block, then the count.  src: modding community (BSTArray layout)
+struct GlobalArray {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+};
+
+extern GlobalArray EffectIDA;
+void BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
+// The array halves' destructors.  src: BSTArray.h note
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Exit: destroys the elements, frees the block and tears the array down.
+void atexit_EffectIDA()
+{
+    if (EffectIDA.heap.data) {
+        BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems(&EffectIDA, 0, EffectIDA.base.size);
+        EffectIDA.heap.Deallocate();
+        EffectIDA.base.size = 0;
+    }
+    BSTArrayBase_dtor(&EffectIDA.base);
+    BSTArrayHeapAllocator_dtor(&EffectIDA.heap);
+}
+}   // namespace ns_atexit_EffectIDA
+
+// @f4 0x142bfcd60
+namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsCreator {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_BSIAudioEffectParameters_vftable;
+extern void* BSAudioEffects_sBSDelayEffectParamsCreator;
+
+void atexit_BSAudioEffects_sBSDelayEffectParamsCreator()
+{
+    BSAudioEffects_sBSDelayEffectParamsCreator = &IBSTCreator_BSIAudioEffectParameters_vftable;
+}
+}   // namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsCreator
+
+// @f4 0x142bfcd70
+namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSAudioEffects_sBSDelayEffectParamsNameC;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSAudioEffects_sBSDelayEffectParamsNameC() { BSFixedString_dtor(&BSAudioEffects_sBSDelayEffectParamsNameC); }
+}   // namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC
+
+// @f4 0x142bfcd80
+namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsCreator {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_BSIAudioEffectParameters_vftable;
+extern void* BSAudioEffects_sBSOverdriveParamsCreator;
+
+void atexit_BSAudioEffects_sBSOverdriveParamsCreator()
+{
+    BSAudioEffects_sBSOverdriveParamsCreator = &IBSTCreator_BSIAudioEffectParameters_vftable;
+}
+}   // namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsCreator
+
+// @f4 0x142bfcd90
+namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsNameC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSAudioEffects_sBSOverdriveParamsNameC;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSAudioEffects_sBSOverdriveParamsNameC() { BSFixedString_dtor(&BSAudioEffects_sBSOverdriveParamsNameC); }
+}   // namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsNameC
+
+// @f4 0x142bfcda0
+namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_BSIAudioEffectParameters_vftable;
+extern void* BSAudioEffects_sBSStateVariableFilterParamsCreator;
+
+void atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator()
+{
+    BSAudioEffects_sBSStateVariableFilterParamsCreator = &IBSTCreator_BSIAudioEffectParameters_vftable;
+}
+}   // namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator
+
+// @f4 0x142bfcdb0
+namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsNameC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSAudioEffects_sBSStateVariableFilterParamsNameC() { BSFixedString_dtor(&BSAudioEffects_sBSStateVariableFilterParamsNameC); }
+}   // namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsNameC

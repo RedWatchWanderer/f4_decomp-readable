@@ -29,12 +29,12 @@ public:
     BSStringPool::Entry* pData;   // 0x0
 };
 
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 
 // The empty string the default input event starts with.
 inline const BSFixedString& BSShaderDataEmptyPath()
 {
-    static BSFixedString empty(string_2);
+    static BSFixedString empty(str_empty);
     return empty;
 }
 
@@ -52,9 +52,9 @@ extern BSFixedString UserEvents_QPrimaryAttack_PrimaryAttackStr;   // UserEvents
 extern unsigned int UserEvents_QPrimaryAttack_local_static_guard;    // init guard of that string
 extern BSFixedString UserEvents_QSecondaryAttack_SecondaryAttackStr;   // UserEvents::QSecondaryAttack's "SecondaryAttack"
 extern unsigned int UserEvents_QSecondaryAttack_local_static_guard;    // init guard of that string
-extern const char string_851[];    // "DualAttack"
-extern const char string_853[];    // "PrimaryAttack"
-extern const char string_854[];    // "SecondaryAttack"
+extern const char str_DualAttack[];    // "DualAttack"
+extern const char str_PrimaryAttack[];    // "PrimaryAttack"
+extern const char str_SecondaryAttack[];    // "SecondaryAttack"
 void atexit_UserEvents_QDualAttack_DualAttackStr();   // dynamic atexit destructor for "DualAttack"
 void atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr();   // dynamic atexit destructor for "PrimaryAttack"
 void atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr();   // dynamic atexit destructor for "SecondaryAttack"
@@ -236,7 +236,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((UserEvents_QDualAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QDualAttack_local_static_guard |= 1;
-            new (&UserEvents_QDualAttack_DualAttackStr) BSFixedString(string_851);
+            new (&UserEvents_QDualAttack_DualAttackStr) BSFixedString(str_DualAttack);
             atexit(atexit_UserEvents_QDualAttack_DualAttackStr);
         }
         if (attackEvent.QUserEvent().pData == UserEvents_QDualAttack_DualAttackStr.pData)
@@ -256,7 +256,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((UserEvents_QSecondaryAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QSecondaryAttack_local_static_guard |= 1;
-            new (&UserEvents_QSecondaryAttack_SecondaryAttackStr) BSFixedString(string_854);
+            new (&UserEvents_QSecondaryAttack_SecondaryAttackStr) BSFixedString(str_SecondaryAttack);
             atexit(atexit_UserEvents_QSecondaryAttack_SecondaryAttackStr);
         }
         if (attackEvent.QUserEvent().pData == UserEvents_QSecondaryAttack_SecondaryAttackStr.pData)
@@ -268,7 +268,7 @@ void AttackBlockHandler::HandleEvent(const ButtonEvent* apEvent)
         if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0)
         {
             UserEvents_QPrimaryAttack_local_static_guard |= 1;
-            new (&UserEvents_QPrimaryAttack_PrimaryAttackStr) BSFixedString(string_853);
+            new (&UserEvents_QPrimaryAttack_PrimaryAttackStr) BSFixedString(str_PrimaryAttack);
             atexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
         }
         if (attackEvent.QUserEvent().pData == UserEvents_QPrimaryAttack_PrimaryAttackStr.pData)
@@ -452,17 +452,17 @@ public:
 
 extern PlayerCharacterState* pPlayer_2;
 
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85; // PlayerControls::pinstanceS (unbound in the map)
-extern UI* BSTSingletonSDMBase_pinstanceS_26; // UI::pinstanceS (unbound in the map)
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls; // PlayerControls::pinstanceS (unbound in the map)
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; // UI::pinstanceS (unbound in the map)
 
 // src: PC_PDB_2019 0x140f4a130
 void SneakHandler::HandleEvent(const ButtonEvent* apEvent)
 {
     if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
     {
-        if (BSTSingletonSDMBase_pinstanceS_85->DoAction(DEFAULT_OBJECT_SNEAK, ActionInput::kPriority2))
+        if (BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_SNEAK, ActionInput::kPriority2))
         {
-            BSTSingletonSDMBase_pinstanceS_26->kTutorialEventSource.Notify(TutorialEvent(BSFixedString(pPlayer_2->IsSneaking() ? "SneakModeExited" : "SneakModeEntered")));
+            BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kTutorialEventSource.Notify(TutorialEvent(BSFixedString(pPlayer_2->IsSneaking() ? "SneakModeExited" : "SneakModeEntered")));
         }
     }
     const_cast<ButtonEvent*>(apEvent)->uiUnknown24 = 2;
@@ -766,16 +766,16 @@ namespace SendHUDMessage
 
 extern unsigned UserEvents_QForceRelease_local_static_guard;
 extern BSFixedString UserEvents_QForceRelease_ForceReleaseStr;
-extern const char string_852[];  // "ForceRelease"
+extern const char str_ForceRelease[];  // "ForceRelease"
 extern float fZKeyDelay_uValue_str;
 extern float fPowerArmorExitDelay_uValue_str;
 extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 extern const char* sCantExitPowerArmor_uValue_str;
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_58;
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
+extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern bool CompanionListener_CompanionModeActiveS;
 extern unsigned CompanionListener_CurrCompanion;
 extern NiPointer<PlayerCharacter> pPlayer_2;
@@ -798,7 +798,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
     if (!(UserEvents_QForceRelease_local_static_guard & 1))
     {
         UserEvents_QForceRelease_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QForceRelease_ForceReleaseStr, string_852);
+        BSFixedString_ctor_char(&UserEvents_QForceRelease_ForceReleaseStr, str_ForceRelease);
         atexit_atonexit(atexit_UserEvents_QForceRelease_ForceReleaseStr);
     }
 
@@ -817,7 +817,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
         bPressRegistered = true;
     }
     else if (!bButtonHoldDebounceGrab && apEvent->IsHeld(fZKeyDelay_uValue_str) &&
-        !pPlayer_2->GetActorDoingPlayerCommand() && BSTSingletonSDMBase_pinstanceS_20->OtherEventEnabled(0x80))
+        !pPlayer_2->GetActorDoingPlayerCommand() && BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x80))
     {
         if (pPlayer_2->eGrabType == GRAB_NONE)
         {
@@ -830,21 +830,21 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
 
     NiPointer<TESObjectREFR> sppickRef;
     auto pickedObject = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Resolve(
-        BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef(), sppickRef);
+        BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef(), sppickRef);
 
     if (!bButtonHoldDebounceExitPowerArmor && apEvent->IsHeld(fPowerArmorExitDelay_uValue_str) &&
         !pPlayer_2->GetActorDoingPlayerCommand())
     {
         const bool canExitWithTarget =
-            BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef().iBits == BSUntypedPointerHandle_21_5_hNull.iBits ||
+            BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef().iBits == BSUntypedPointerHandle_21_5_hNull.iBits ||
             pickedObject.m_pObject->As<Actor>() != nullptr;
 
         if (pPlayer_2->eGrabType == GRAB_NONE && canExitWithTarget && !bHeldButtonActionSuccess &&
             PowerArmor::QActorInPowerArmor(*pPlayer_2) && !pPlayer_2->IsJumping() &&
             !pPlayer_2->IsFalling() && !pPlayer_2->IsOnMount() &&
-            BSTSingletonSDMBase_pinstanceS_57->eMode == 0)
+            BSTSingletonSDMBase_pinstanceS_VATS->eMode == 0)
         {
-            if (!pPlayer_2->IsSighting() && !BSTSingletonSDMBase_pinstanceS_85->bTogglePOV)
+            if (!pPlayer_2->IsSighting() && !BSTSingletonSDMBase_pinstanceS_PlayerControls->bTogglePOV)
             {
                 if (PowerArmor::IsExitLocationClear(*pPlayer_2, nullptr))
                 {
@@ -888,7 +888,7 @@ void ActivateHandler::HandleNormalActivate(const ButtonEvent* apEvent)
         else if (commandCompanion)
         {
             if (spCompanionActor.m_pObject->nLifeState != 7 &&
-                !BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+                !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
             {
                 spCompanionActor.m_pObject->SetCommandState(true, false);
                 const ReferenceHandle companionHandle = spCompanionActor.m_pObject->GetHandle();

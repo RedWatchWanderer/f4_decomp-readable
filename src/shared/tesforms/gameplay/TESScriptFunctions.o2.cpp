@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESObjectREFR.h"
@@ -18,6 +20,23 @@
 #include <type_traits>
 #include <new>
 #include "BSTArray_inst.h"
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "NiPoint4.h"
+
+// @f4 0x140502f30
+namespace ns_Script_IsActorsAIOff {
+extern char Actor_RTTI_Type_Descriptor,TESObjectREFR_RTTI_Type_Descriptor;extern const char str_On[],str_Off[],str_s_processing_is_s[];extern __declspec(thread) bool Script_m_bSystemOutput;
+void* RTDynamicCast(void*,int,const void*,const void*,int);
+struct Actor{unsigned long long unk000; unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130; unsigned long long unk138; unsigned long long unk140; unsigned long long unk148; unsigned long long unk150; unsigned long long unk158; unsigned long long unk160; unsigned long long unk168; unsigned long long unk170; unsigned long long unk178; unsigned long long unk180; unsigned long long unk188; unsigned long long unk190; unsigned long long unk198; unsigned long long unk1a0; unsigned long long unk1a8; unsigned long long unk1b0; unsigned long long unk1b8; unsigned long long unk1c0; unsigned long long unk1c8; unsigned long long unk1d0; unsigned long long unk1d8; unsigned long long unk1e0; unsigned long long unk1e8; unsigned long long unk1f0; unsigned long long unk1f8; unsigned long long unk200; unsigned long long unk208; unsigned long long unk210; unsigned long long unk218; unsigned long long unk220; unsigned long long unk228; unsigned long long unk230; unsigned long long unk238; unsigned long long unk240; unsigned long long unk248; unsigned long long unk250; unsigned long long unk258; unsigned long long unk260; unsigned long long unk268; unsigned long long unk270; unsigned long long unk278; unsigned long long unk280; unsigned long long unk288; unsigned long long unk290; unsigned long long unk298; unsigned long long unk2a0; unsigned long long unk2a8; unsigned long long unk2b0; unsigned long long unk2b8; unsigned long long unk2c0; unsigned long long unk2c8;unsigned flags;bool Disabled()const{return (flags>>1)&1;}const char* TESObjectREFR_GetBaseFullName();};
+struct Console{void ConsoleLog_PrintLine(const char*,...);};extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+bool Script_IsActorsAIOff(void*,const char*,void* target,void*,void*,void*,float& result,unsigned&){
+ Actor* actor=(Actor*)RTDynamicCast(target,0,&TESObjectREFR_RTTI_Type_Descriptor,&Actor_RTTI_Type_Descriptor,0);
+ if(actor){if(!actor->Disabled())result=1.0f;else result=0.0f;
+ if(Script_m_bSystemOutput){Console* console=BSTSingletonSDMBase_pinstanceS_ConsoleLog;console->ConsoleLog_PrintLine(str_s_processing_is_s,actor->TESObjectREFR_GetBaseFullName(),actor->Disabled()?str_On:str_Off);}}
+ return true;
+}
+}   // namespace ns_Script_IsActorsAIOff
 
 // @f4 0x140503000
 namespace ns_Script_SetAllReachable {
@@ -272,7 +291,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: ResetFallDamageTimer)
@@ -284,7 +303,7 @@ bool Cmd_ResetFallDamageTimer_Execute(const SCRIPT_PARAMETER* paramInfo, const c
     if (actor && actor->GetCharController()) {
         AIProcess* process = actor->GetCharController();
         if (Script_m_bSystemOutput)
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine(" Actor's fall timer is %.02f ", process->m_fallTimer);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" Actor's fall timer is %.02f ", process->m_fallTimer);
     }
     return true;
 }
@@ -393,7 +412,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The GetNoRumors condition, evaluated into result.
@@ -410,7 +429,7 @@ bool Cmd_GetNoRumors_Execute(const SCRIPT_PARAMETER* parameters, const char* com
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_GetNoRumorsConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetNoRumors >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetNoRumors >> %0.2f", result);
     }
     return evaluated;
 }
@@ -591,7 +610,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsRidingMount condition, evaluated into result.
@@ -609,7 +628,7 @@ bool Cmd_IsRidingMount_Execute(const SCRIPT_PARAMETER* parameters, const char* c
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsActorRidingMountConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Is actor riding mount >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Is actor riding mount >> %0.2f", result);
     }
     return evaluated;
 }
@@ -648,7 +667,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsBeingRidden condition, evaluated into result.
@@ -666,7 +685,7 @@ bool Cmd_IsBeingRidden_Execute(const SCRIPT_PARAMETER* parameters, const char* c
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsActorBeingRiddenConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Is actor being ridden >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Is actor being ridden >> %0.2f", result);
     }
     return evaluated;
 }
@@ -734,7 +753,7 @@ class ScriptLocals;
 struct SCRIPT_PARAMETER;
 
 // Copies every item of the source reference into the container reference.
-void TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(TESObjectREFR* source, TESObjectREFR* destination, bool unk1, bool unk2);
+void TESObjectREFR_CopyInventoryList(TESObjectREFR* source, TESObjectREFR* destination, bool unk1, bool unk2);
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
 bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* compiledParams, uint32_t& offset,
@@ -755,7 +774,7 @@ bool Cmd_DuplicateAllItems_Execute(const SCRIPT_PARAMETER* parameters, const cha
         return false;
     }
     if (refObject) {
-        TESObjectREFR_CopyInventoryList_TESObjectREFR_bool_bool(refObject, destination, true, true);
+        TESObjectREFR_CopyInventoryList(refObject, destination, true, true);
     }
     return true;
 }
@@ -794,7 +813,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsInDangerousWater condition, evaluated into result.
@@ -812,7 +831,7 @@ bool Cmd_IsInDangerousWater_Execute(const SCRIPT_PARAMETER* parameters, const ch
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsInDangerousWaterConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Actor is in lava >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor is in lava >> %0.2f", result);
     }
     return evaluated;
 }
@@ -909,7 +928,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -1045,7 +1064,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsPlayersLastRiddenMount condition, evaluated into result.
@@ -1064,7 +1083,7 @@ bool Cmd_IsPlayersLastRiddenMount_Execute(const SCRIPT_PARAMETER* parameters, co
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsPlayersLastRiddenMountConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Actor players last ridden horse >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor players last ridden horse >> %0.2f", result);
     }
     return evaluated;
 }
@@ -1108,7 +1127,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: SetItemValue)
@@ -1123,7 +1142,7 @@ bool Cmd_SetItemValue_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scr
         if (valueForm) {
             valueForm->SetFormValue(value);
             if (Script_m_bSystemOutput) {
-                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->ConsoleLog_PrintLine("%s has been set to a VALUE of %i", thisObj->TESObjectREFR_GetBaseFullName(), value);
             }
         }
@@ -1145,7 +1164,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -1277,7 +1296,7 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* parameters, const c
             BGSInstancedQuestObjective_GetDisplayText(it, &text);
             if (it->objective->quest != lastQuest || (lastQuest && it->instance != QuestInstanceOf(lastQuest))) {
                 if (lastQuest) {
-                    BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine(" ");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine(" ");
                 }
                 lastQuest = it->objective->quest;
                 if (lastQuest) {
@@ -1287,8 +1306,8 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* parameters, const c
                     name.sizes = 0;
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(&name, fullName, 0);
                     BGSQuestInstanceText_ParseString(&name, lastQuest, it->instance);
-                    BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("== %s ==", name.data ? name.data : "");
-                    BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("( Instance: %u )", it->instance);
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("== %s ==", name.data ? name.data : "");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("( Instance: %u )", it->instance);
                     ShowQuestObjectivesFree(name);
                 }
             }
@@ -1302,7 +1321,7 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* parameters, const c
                 state = it->state == 1 || it->state == 5 ? "DISPLAYED" : "DORMANT";
                 break;
             }
-            BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("%u %s %s", it->objective->index, text.data ? text.data : "", state);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", it->objective->index, text.data ? text.data : "", state);
             ShowQuestObjectivesFree(text);
         }
     }
@@ -1353,8 +1372,8 @@ bool Cmd_SendTrespassAlarm_Execute(const SCRIPT_PARAMETER* paramInfo, const char
 namespace ns_Script_SetSceneIsComplex {
 // src: F03 script extraction reference; original diagnostic string SceneComplex count.
 extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);
-extern __declspec(thread) unsigned char Script_m_bSystemOutput;extern long Main_iSceneIsComplex;extern void* BSTSingletonSDMBase_pinstanceS_54;void ConsoleLog_PrintLine(void*,const char*,...);
-bool Script_SetSceneIsComplex(void* params,void* data,void* object,void* containing,void* script,void* events,double* result,unsigned* offset){unsigned value;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(Script_m_bSystemOutput){if(value)_InterlockedIncrement(&Main_iSceneIsComplex);else _InterlockedDecrement(&Main_iSceneIsComplex);ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,"SceneComplex count >> %i",Main_iSceneIsComplex);}return true;}
+extern __declspec(thread) unsigned char Script_m_bSystemOutput;extern long Main_iSceneIsComplex;extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;void ConsoleLog_PrintLine(void*,const char*,...);
+bool Script_SetSceneIsComplex(void* params,void* data,void* object,void* containing,void* script,void* events,double* result,unsigned* offset){unsigned value;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;if(Script_m_bSystemOutput){if(value)_InterlockedIncrement(&Main_iSceneIsComplex);else _InterlockedDecrement(&Main_iSceneIsComplex);ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"SceneComplex count >> %i",Main_iSceneIsComplex);}return true;}
 }   // namespace ns_Script_SetSceneIsComplex
 
 // @f4 0x140504640
@@ -1408,7 +1427,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsEssential condition, evaluated into result.
@@ -1426,7 +1445,7 @@ bool Cmd_IsEssential_Execute(const SCRIPT_PARAMETER* parameters, const char* com
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsEssentialConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("IsEssential >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsEssential >> %0.2f", result);
     }
     return true;
 }
@@ -1465,7 +1484,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsActor condition, evaluated into result.
@@ -1483,7 +1502,7 @@ bool Cmd_IsActor_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsActorConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("IsActor >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsActor >> %0.2f", result);
     }
     return true;
 }
@@ -1522,7 +1541,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsPlayerMovingIntoNewSpace condition, evaluated into result.
@@ -1540,7 +1559,7 @@ bool Cmd_IsPlayerMovingIntoNewSpace_Execute(const SCRIPT_PARAMETER* parameters, 
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsPlayerMovingIntoNewSpaceConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("Player is moving to new area >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player is moving to new area >> %0.2f", result);
     }
     return true;
 }
@@ -1579,7 +1598,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The GetTimeDead condition, evaluated into result.
@@ -1596,7 +1615,7 @@ bool Cmd_GetTimeDead_Execute(const SCRIPT_PARAMETER* parameters, const char* com
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_GetTimeDeadConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("time dead >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("time dead >> %0.2f", result);
     }
     return true;
 }
@@ -1795,7 +1814,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes command results to the console
 
 // src: public modding-community layout of the full-name form component; slot 8 returns the name.
@@ -1844,7 +1863,7 @@ bool Cmd_AddPerk_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
         Actor_AddPerk(actor, perk, 0);
         uint8_t rank = Actor_GetPerkRank(actor, perk);
         if (Script_m_bSystemOutput && rank) {
-            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Added Perk %s to %s with rank %u", perk->fullName.GetFullName(),
                                    TESObjectREFR_GetBaseFullName(actor), rank);
         }
@@ -1960,7 +1979,7 @@ struct ScriptContext;
 struct Actor;
 struct RelationshipManager;
 
-extern RelationshipManager* BSTSingletonSDMBase_pinstanceS_15;
+extern RelationshipManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 bool Script_ParseParameters(const Command* command, const uint8_t* data, uint32_t* cursor,
                    Actor* subject, Actor* target, const Script* script, ScriptContext* context,
@@ -1990,7 +2009,7 @@ bool Script_SetAllyFunction(const Command* command, const uint8_t* data, Actor* 
             TESFaction_SetFactionFightReaction(second, first, 2);
         else
             TESFaction_SetFactionFightReaction(second, first, 3);
-        ProcessLists_ClearCachedFactionFightReactions(BSTSingletonSDMBase_pinstanceS_15);
+        ProcessLists_ClearCachedFactionFightReactions(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     }
     return true;
 }
@@ -2005,7 +2024,7 @@ struct ScriptLocals;
 struct ObjectReference;
 struct ProcessList;
 
-extern ProcessList* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessList* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode,
                    uint32_t* cursor, ObjectReference* caller, ObjectReference* target,
@@ -2042,7 +2061,7 @@ bool Script_SetEnemyFunction(const ScriptParameters* parameters, const uint8_t* 
             TESFaction_SetFactionFightReaction(second, first, 1u);
         else
             TESFaction_SetFactionFightReaction(second, first, 0u);
-        ProcessLists_ClearCachedFactionFightReactions(BSTSingletonSDMBase_pinstanceS_15);
+        ProcessLists_ClearCachedFactionFightReactions(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     }
     return true;
 }
@@ -2189,7 +2208,7 @@ public:
     void SetGlobalTimeMultiplier(float multiplier, bool immediate);  // sets the global time multiplier
 };
 
-extern BSTimer appTimer_2;           // the game timer
+extern BSTimer appTimer;           // the game timer
 extern float appTimer_fDelta;             // the seconds the last frame took
 void bhkWorld_SetDeltaTime(float frameTime, int32_t arg2, bool arg3);  // passes the frame time on to Havok
 
@@ -2202,7 +2221,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: SetGlobalTimeMultiplier)
@@ -2214,10 +2233,10 @@ bool Cmd_SetGlobalTimeMultiplier_Execute(const SCRIPT_PARAMETER* paramInfo, cons
     if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &multiplier,
             &blendTime))
         return false;
-    appTimer_2.SetGlobalTimeMultiplier(multiplier, true);
+    appTimer.SetGlobalTimeMultiplier(multiplier, true);
     bhkWorld_SetDeltaTime(appTimer_fDelta, 0, false);
     if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Global Time Multiplier >> '%0.2f'", multiplier);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Global Time Multiplier >> '%0.2f'", multiplier);
     return true;
 }
 }   // namespace ns_Script_SetGlobalTimeMultiplierFunction
@@ -2255,7 +2274,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The GetHitLocation condition, evaluated into result.
@@ -2273,7 +2292,7 @@ bool Cmd_GetHitLocation_Execute(const SCRIPT_PARAMETER* parameters, const char* 
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_GetHitLocationConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetHitLocation >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetHitLocation >> %0.2f", result);
     }
     return true;
 }
@@ -2312,7 +2331,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsPC1stPerson condition, evaluated into result.
@@ -2330,7 +2349,7 @@ bool Cmd_IsPC1stPerson_Execute(const SCRIPT_PARAMETER* parameters, const char* c
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsPC1stPersonConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsPC1stPerson >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsPC1stPerson >> %0.2f", result);
     }
     return true;
 }
@@ -2369,7 +2388,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsCameraUnderWater condition, evaluated into result.
@@ -2387,7 +2406,7 @@ bool Cmd_IsCameraUnderWater_Execute(const SCRIPT_PARAMETER* parameters, const ch
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsCameraUnderWaterConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsCameraUnderWater >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsCameraUnderWater >> %0.2f", result);
     }
     return true;
 }
@@ -2428,7 +2447,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -2449,7 +2468,7 @@ bool Cmd_SetActorsAI_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
             else
                 actor->SetProcessMe(true, false);
             if (Script_m_bSystemOutput) {
-                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->PrintLine("%s processing is  %s", actor->TESObjectREFR_GetBaseFullName(), actor->GetAIProcessing() ? "On" : "Off");
             }
         }
@@ -2775,7 +2794,7 @@ class TESImageSpace;
 
 class TESObjectCELL {
 public:
-    void TESObjectCELL_SetDetachTime_u_int_bool(int32_t unk1, bool unk2);    // resets the interior cell
+    void TESObjectCELL_SetDetachTime_uint(int32_t unk1, bool unk2);    // resets the interior cell
     void SetImageSpace(TESImageSpace* imageSpace);  // sets the cell's image space
 };
 
@@ -3094,7 +3113,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsMoving condition, evaluated into result.
@@ -3112,7 +3131,7 @@ bool Cmd_IsMoving_Execute(const SCRIPT_PARAMETER* parameters, const char* compil
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_GetIsMovingConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsMoving >> %0.0f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsMoving >> %0.0f", result);
     }
     return true;
 }
@@ -3151,7 +3170,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsTurning condition, evaluated into result.
@@ -3169,7 +3188,7 @@ bool Cmd_IsTurning_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_GetIsTurningConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsTurning >> %0.0f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsTurning >> %0.0f", result);
     }
     return true;
 }
@@ -3188,7 +3207,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -3535,7 +3554,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsOverEncumbered condition, evaluated into result.
@@ -3553,7 +3572,7 @@ bool Cmd_IsOverEncumbered_Execute(const SCRIPT_PARAMETER* parameters, const char
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsOverEncumberedConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsOverEncumbered >> %0.0f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsOverEncumbered >> %0.0f", result);
     }
     return true;
 }
@@ -3763,7 +3782,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -4225,7 +4244,7 @@ public:
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetObjectiveFailed)
@@ -4241,7 +4260,7 @@ bool Cmd_GetObjectiveFailed_Execute(const SCRIPT_PARAMETER* paramInfo, const cha
         if (objective) {
             result = objective->IsFailed() ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("GetObjectiveFailed >> %0.2f", result);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetObjectiveFailed >> %0.2f", result);
         }
     }
     return true;
@@ -4269,7 +4288,7 @@ struct Objective
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
-extern ScriptLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ScriptLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Script_ParseParameters(const ScriptParameters*, const char*, uint32_t*, ScriptReference*, ScriptReference*, Script*, ScriptEventList*, Quest**, uint32_t*);
 Objective* TESQuest_GetObjective(Quest*, uint32_t);
@@ -4292,7 +4311,7 @@ bool Script_GetObjectiveCompletedFunction(const ScriptParameters* parameters, co
             const float completed = objective->state >= 2 && objective->state <= 3 ? 1.0f : 0.0f;
             *result = completed;
             if (Script_m_bSystemOutput)
-                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "GetObjectiveCompleted >> %0.2f", completed);
+                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetObjectiveCompleted >> %0.2f", completed);
         }
     }
     return true;
@@ -4330,7 +4349,7 @@ public:
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetObjectiveDisplayed)
@@ -4346,7 +4365,7 @@ bool Cmd_GetObjectiveDisplayed_Execute(const SCRIPT_PARAMETER* paramInfo, const 
         if (objective) {
             result = objective->IsDisplayed() ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
-                BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("GetObjectiveDisplayed >> %0.2f", result);
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetObjectiveDisplayed >> %0.2f", result);
         }
     }
     return true;
@@ -4705,7 +4724,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -5248,7 +5267,7 @@ struct PlayerCharacter
 };
 
 extern PlayerCharacter* pPlayer_2;
-extern ConsoleLogger* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ObjectReference** reference);
@@ -5270,7 +5289,7 @@ bool Script_GetPlayerGrabbedRefFunction(const ScriptParameters* parameters, cons
         Script_PutNumericIDInFloat(&formId, result);
     }
     if (Script_m_bSystemOutput)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "GetPlayerGrabbedRef >> (%08x)", formId);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetPlayerGrabbedRef >> (%08x)", formId);
     if (reference)
         reference->lifetime.Release();
     return true;
@@ -5470,7 +5489,7 @@ struct StateManager
 	void BGSStoryTeller_BeginShutDownQuest(CheckedObject* a_object);
 };
 
-extern StateManager* BSTSingletonSDMBase_pinstanceS_19;
+extern StateManager* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 bool Script_ParseParameters(void* a_paramInfo, void* a_scriptData, void* a_opcodeOffset, void* a_thisObj,
                    void* a_containingObj, void* a_scriptObj, void* a_locals, CheckedObject** a_object);
@@ -5490,9 +5509,9 @@ bool ExecuteSyncObjectStateCommand(void* a_paramInfo, void* a_scriptData, void* 
 		bool current = (object->flags & 1) != 0;
 		if (current != wanted) {
 			if (wanted)
-				BSTSingletonSDMBase_pinstanceS_19->BGSStoryTeller_BeginStartUpQuest(object);
+				BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_BeginStartUpQuest(object);
 			else
-				BSTSingletonSDMBase_pinstanceS_19->BGSStoryTeller_BeginShutDownQuest(object);
+				BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_BeginShutDownQuest(object);
 		}
 	}
 	return true;
@@ -6116,7 +6135,7 @@ extern "C" {
 bool TES_IsCellLoaded(void* a, void* b, int c);
 void ModelLoader_QueueReference(void* a, void* b, int c, void* d);
 extern void* tes_2;
-extern void* BSTSingletonSDMBase_pinstanceS_14;
+extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 }
 
 struct TargetVTable {
@@ -6487,7 +6506,7 @@ bool Script_ResetInventoryFunction(void* a, void* b, Target* obj, void* d) {
     void* matched = (obj->formType == 0x41) ? obj : nullptr;
     if (!matched) return true;
     if (!TES_IsCellLoaded(tes_2, obj->link, 0)) return true;
-    ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_14, obj, 2, nullptr);
+    ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, obj, 2, nullptr);
     return true;
 }
 }   // namespace ns_Script_ResetInventoryFunction
@@ -7052,7 +7071,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The GetLastHitCritical condition, evaluated into result.
@@ -7070,7 +7089,7 @@ bool Cmd_GetLastHitCritical_Execute(const SCRIPT_PARAMETER* parameters, const ch
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_GetLastHitCriticalConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("GetLastHitCritical >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetLastHitCritical >> %0.2f", result);
     }
     return true;
 }
@@ -8191,7 +8210,7 @@ extern void MemoryManager_Deallocate(void* apCbuffer, void* apBlock, bool abAlig
 extern void MemoryManager_UpdateInitState(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState
 
 // ConsoleLog singleton.
-extern void* BSTSingletonSDMBase_pinstanceS_54;
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Per-thread switch that mirrors script output to the console.
 extern __declspec(thread) char Script_m_bSystemOutput;
@@ -8273,9 +8292,9 @@ struct QuestStagePrinter
     TESQuest* pQuest;
 };
 
-extern const char string_2[];
-extern const char string_248[];   // "Quest: %s - Running - Current Stage: %u"
-extern const char string_249[];   // "Quest: %s - Stopped"
+extern const char str_empty[];
+extern const char str_Quest_s_Running_Current_Stage_u[];   // "Quest: %s - Running - Current Stage: %u"
+extern const char str_Quest_s_Stopped[];   // "Quest: %s - Stopped"
 
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
     unsigned int& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
@@ -8283,7 +8302,7 @@ extern bool Script_ParseParameters(const SCRIPT_PARAMETER* apParameters, const c
 extern void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT* apString, const char* apFormat, ...);  // BSStringT::SPrintF
 extern unsigned int TESQuest_GetCurrentStage(TESQuest* apQuest);                   // TESQuest::GetCurrentStage
 // Q14: noalias models the same-TU lambda body's non-aliasing of pquest->m_listStages.
-extern __declspec(noalias) int lambda_be15c2ae_operator_call(QuestStagePrinter* apPrinter, TESQuestStage* apStage);
+extern __declspec(noalias) int TESScriptFunctions_lambda_be15c2ae_operator_call(QuestStagePrinter* apPrinter, TESQuestStage* apStage);
 extern void ConsoleLog_PrintLine(void* apLog, const char* apText);             // ConsoleLog::PrintLine
 
 class Script
@@ -8312,16 +8331,16 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
         if (((unsigned char)pquest->data.usFlags & 1) == 0 || ((unsigned char)(pquest->data.usFlags >> 7) & 1) != 0
             || pquest->spPromoteTask.m_pObject != nullptr)
         {
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, string_249, pquest->GetFormEditorID());
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, str_Quest_s_Stopped, pquest->GetFormEditorID());
         }
         else
         {
             unsigned int uiCurrentStage = TESQuest_GetCurrentStage(pquest);
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, string_248, pquest->GetFormEditorID(), uiCurrentStage);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&line, str_Quest_s_Running_Current_Stage_u, pquest->GetFormEditorID(), uiCurrentStage);
         }
 
-        const char* pText = line.pString != nullptr ? line.pString : string_2;
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, pText);
+        const char* pText = line.pString != nullptr ? line.pString : str_empty;
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, pText);
 
         char buf[260];
         QuestStagePrinter printer;
@@ -8334,7 +8353,7 @@ bool Script::ShowQuestStagesFunction(const SCRIPT_PARAMETER* apParameters, const
         TESQuestStage** pStageEnd = stages.end();
         for (; pStage != pStageEnd; ++pStage)
         {
-            if (lambda_be15c2ae_operator_call(&printer, *pStage) != 1)
+            if (TESScriptFunctions_lambda_be15c2ae_operator_call(&printer, *pStage) != 1)
                 break;
         }
 
@@ -8376,7 +8395,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -8428,10 +8447,10 @@ bool Cmd_RecvAnimEvent_Execute(const SCRIPT_PARAMETER* parameters, const char* c
         }
         if (refObject && reinterpret_cast<AnimationGraphHolderVirtuals4*>(reinterpret_cast<char*>(refObject) + 0x48)->GetAnimationGraphManager(&manager)) {
             if (!BGSAnimationSystemUtils_NotifySinksAnimEvent(&manager, eventName, argument, refObject)) {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Unable to Call Notify properly for unspecified reason.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unable to Call Notify properly for unspecified reason.");
             }
         } else {
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("No reference selected or it has no animation graph manager.");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No reference selected or it has no animation graph manager.");
         }
         AnimationGraphManagerRef* held = manager;
         if (held && _InterlockedExchangeAdd(&held->refCount, -1) - 1 == 0) {
@@ -10178,7 +10197,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -10461,7 +10480,7 @@ bool Cmd_SetCrimeGold_Execute(const SCRIPT_PARAMETER* parameters, const char* co
                 reinterpret_cast<PlayerCharacterVirtuals217*>(pPlayer_2)->SetCrimeGold(faction, false, gold);
                 if (Script_m_bSystemOutput) {
                     TESFullNameVirtuals8* name = reinterpret_cast<TESFullNameVirtuals8*>(reinterpret_cast<char*>(faction) + 0x20);
-                    ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+                    ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                     const uint32_t current = reinterpret_cast<PlayerCharacterVirtuals217*>(pPlayer_2)->GetCrimeGold(faction);
                     console->PrintLine("Actor Crime Gold for faction %s has been set to %u ", name->GetFullName(), current);
                     return true;
@@ -10487,7 +10506,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -10775,7 +10794,7 @@ bool Cmd_ModCrimeGold_Execute(const SCRIPT_PARAMETER* parameters, const char* co
                 reinterpret_cast<PlayerCharacterVirtuals217*>(pPlayer_2)->ModCrimeGold(faction, isViolent, amount);
                 if (Script_m_bSystemOutput) {
                     TESFullNameVirtuals8* name = reinterpret_cast<TESFullNameVirtuals8*>(reinterpret_cast<char*>(faction) + 0x20);
-                    ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+                    ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                     const uint32_t current = reinterpret_cast<PlayerCharacterVirtuals217*>(pPlayer_2)->GetCrimeGold(faction);
                     console->PrintLine("Actor Crime Gold for faction %s has been modified to %u ", name->GetFullName(), current);
                     return true;
@@ -11615,7 +11634,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsDualCasting condition, evaluated into result.
@@ -11634,7 +11653,7 @@ bool Cmd_IsDualCasting_Execute(const SCRIPT_PARAMETER* parameters, const char* c
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool dualCasting = Script_IsDualCastingConditionFunction(params, scriptLocals, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Actor %s dual casting.", dualCasting ? "is" : "is not");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor %s dual casting.", dualCasting ? "is" : "is not");
     }
     return dualCasting;
 }
@@ -12080,7 +12099,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -12138,7 +12157,7 @@ bool Cmd_SetAllowFlying_Execute(const SCRIPT_PARAMETER* parameters, const char* 
             if (allow > 0) {
                 U32At(actor, 0x134) |= 0x100;
                 if (Script_m_bSystemOutput) {
-                    BSTSingletonSDMBase_pinstanceS_54->PrintLine("Actor is allowed to fly ");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor is allowed to fly ");
                 }
             } else {
                 const uint32_t lifeState = (U32At(actor, 0x130) >> 14) & 7;
@@ -12150,13 +12169,13 @@ bool Cmd_SetAllowFlying_Execute(const SCRIPT_PARAMETER* parameters, const char* 
                         if (marker || proceduralSearch) {
                             Actor_InitiateLandingPackage(actor, marker, proceduralSearch, 0, false, false);
                         } else {
-                            BSTSingletonSDMBase_pinstanceS_54->PrintLine("SetAllowFlying failed to initiate a landing request because no landing markers were found and a procedural search was not specified.");
+                            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("SetAllowFlying failed to initiate a landing request because no landing markers were found and a procedural search was not specified.");
                         }
                     }
                 }
                 U32At(actor, 0x134) &= ~0x100u;
                 if (Script_m_bSystemOutput) {
-                    BSTSingletonSDMBase_pinstanceS_54->PrintLine("Actor is not allowed to fly ");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Actor is not allowed to fly ");
                 }
             }
         }
@@ -12245,7 +12264,7 @@ public:
     void PrintLine(const char* format, ...);    // prints a line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;                   // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a console command runs on this thread
 
 // src: string in the executable (console command table: GetBribeAmount)
@@ -12257,7 +12276,7 @@ bool Cmd_GetBribeAmount_Execute(const SCRIPT_PARAMETER* paramInfo, const char* s
         if (actor) {
             result = (float)actor->CalculateBribeAmount();
             if (Script_m_bSystemOutput) {
-                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->PrintLine("%s costs %0.2f to bribe", TESFullName_GetFullName_TESForm(thisObj), result);
             }
         }
@@ -12379,7 +12398,7 @@ public:
     void ProcessLists_StopCombatandAlarmonActor(Actor* a_actor, bool a_flag);
 };
 
-extern ActorManager* BSTSingletonSDMBase_pinstanceS_15;
+extern ActorManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 bool Script_ClearArrestStateFunction(void* a_param1, void* a_param2, TESObjectREFR* a_ref)
 {
@@ -12390,7 +12409,7 @@ bool Script_ClearArrestStateFunction(void* a_param1, void* a_param2, TESObjectRE
             if (process && process->GetArrested()) {
                 process->SetArrested(0);
                 actor->EvaluatePackage(0, 0);
-                BSTSingletonSDMBase_pinstanceS_15->ProcessLists_StopCombatandAlarmonActor(actor, true);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessLists_StopCombatandAlarmonActor(actor, true);
             }
         }
     }
@@ -12477,7 +12496,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -12490,7 +12509,7 @@ class BGSReferenceEffect;
 class ProcessLists;
 
 extern PlayerCharacter* pPlayer_2;  // the player
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;     // the process lists, which play effect shaders and art on references
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;     // the process lists, which play effect shaders and art on references
 
 void ProcessLists_FinishModelEffect(ProcessLists* manager, TESObjectREFR* target, void* effectShader);  // stops an effect shader on a reference
 void ProcessLists_FinishShaderEffect(ProcessLists* manager, TESObjectREFR* target, void* artObject);     // stops an art object on a reference
@@ -12580,18 +12599,18 @@ bool Cmd_StopReferenceEffect_Execute(const SCRIPT_PARAMETER* parameters, const c
         void* effectShader = *reinterpret_cast<void**>(reinterpret_cast<char*>(effect) + 0x20);
         void* artObject = *reinterpret_cast<void**>(reinterpret_cast<char*>(effect) + 0x28);
         if (effectShader) {
-            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_15, refObject, effectShader);
+            ProcessLists_FinishModelEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, refObject, effectShader);
         }
         if (artObject) {
-            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_15, refObject, artObject);
+            ProcessLists_FinishShaderEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, refObject, artObject);
         }
         if (Script_m_bSystemOutput) {
             if (TESObjectREFR_GetBaseFullName(refObject)) {
-                ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 console->PrintLine("Visual effect %s has been removed from %s",
                                        reinterpret_cast<TESFormVirtuals58*>(effect)->GetFormEditorID(), TESObjectREFR_GetBaseFullName(refObject));
             } else {
-                ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 console->PrintLine("Visual effect %s has been removed from reference",
                                        reinterpret_cast<TESFormVirtuals58*>(effect)->GetFormEditorID());
             }
@@ -12700,7 +12719,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The GetCombatState condition, evaluated into result.
@@ -12718,7 +12737,7 @@ bool Cmd_GetCombatState_Execute(const SCRIPT_PARAMETER* parameters, const char* 
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_GetCombatStateConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("The actor's combat state: %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The actor's combat state: %0.2f", result);
     }
     return evaluated;
 }
@@ -12757,7 +12776,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsAttacking condition, evaluated into result.
@@ -12774,7 +12793,7 @@ bool Cmd_IsAttacking_Execute(const SCRIPT_PARAMETER* parameters, const char* com
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsAttackingConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsAttacking >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsAttacking >> %0.2f", result);
     }
     return evaluated;
 }
@@ -12813,7 +12832,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsPowerAttacking condition, evaluated into result.
@@ -12831,7 +12850,7 @@ bool Cmd_IsPowerAttacking_Execute(const SCRIPT_PARAMETER* parameters, const char
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsPowerAttackingConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsPowerAttacking >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsPowerAttacking >> %0.2f", result);
     }
     return evaluated;
 }
@@ -12870,7 +12889,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsMeleeAttacking condition, evaluated into result.
@@ -12888,7 +12907,7 @@ bool Cmd_IsMeleeAttacking_Execute(const SCRIPT_PARAMETER* parameters, const char
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsMeleeAttackingConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsMeleeAttacking >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsMeleeAttacking >> %0.2f", result);
     }
     return evaluated;
 }
@@ -12927,7 +12946,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsLastHostileActor condition, evaluated into result.
@@ -12945,7 +12964,7 @@ bool Cmd_IsLastHostileActor_Execute(const SCRIPT_PARAMETER* parameters, const ch
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_IsLastHostileActorConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("IsLastHostileActor >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsLastHostileActor >> %0.2f", result);
     }
     return evaluated;
 }
@@ -12994,7 +13013,7 @@ public:
 };
 
 // ConsoleLog singleton.
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Per-thread switch that mirrors condition results to the console.
 extern __declspec(thread) char Script_m_bSystemOutput;
@@ -13014,107 +13033,12 @@ bool Script::ShouldAttackKillFunction(const SCRIPT_PARAMETER* apParamInfo, const
     result = ShouldAttackKillConditionFunction(kdata, ptarget, nullptr, arResult);
     if (Script_m_bSystemOutput != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("ShouldAttackKill >> %0.2f", (double)arResult);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("ShouldAttackKill >> %0.2f", (double)arResult);
         return result;
     }
     return result;
 }
 }   // namespace ns_Script_ShouldAttackKillFunction
-
-// @f4 0x14050e120
-namespace ns_Script_PlayImpactEffectFunction {
-class BGSImpactManager;
-class ConsoleLog;
-class NiPoint3A;
-class Script;
-class ScriptLocals;
-class TESObjectCELL;
-class TESObjectREFR;
-class bhkWorld;
-struct SCRIPT_PARAMETER;
-
-class TESObjectCELL {
-public:
-  bhkWorld *GetHavokWorld();
-};
-class BGSImpactManager {
-public:
-  bool PlayImpactEffect(class TESObjectREFR *apRefObject, char const *apString,
-                        char const *apNodeString,
-                        class NiPoint3A const &aPickDir, float afPickLength,
-                        bool abApplyNodeRotation, bool abUseNodeLocalRotation);
-};
-class ConsoleLog {
-public:
-  void PrintLine(const char *, ...);
-};
-class TESObjectREFR {
-public:
-  char formAndReferenceData[0xb8];
-  TESObjectCELL *parentCell;
-};
-class __declspec(align(16)) NiPoint3A {
-public:
-  float x, y, z;
-};
-extern NiPoint3 WorldUpS;
-extern float real_44000000;
-extern const char string_254[];
-extern BGSImpactManager *BSTSingletonSDMBase_pinstanceS_79;
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
-extern __declspec(thread) bool Script_m_bSystemOutput;
-class Script {
-public:
-  static bool ParseParameters(const SCRIPT_PARAMETER *params,
-                              const char *compiled, unsigned &offset,
-                              TESObjectREFR *reference,
-                              TESObjectREFR *container, Script *script,
-                              ScriptLocals *locals, ...);
-  static bool PlayImpactEffectFunction(
-      const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
-      TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
-      ScriptLocals *apScriptLocals, float &arReturnValue, unsigned &arOffset);
-};
-
-// src: PC_PDB_2019 0x14050e120
-bool Script::PlayImpactEffectFunction(
-    const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams,
-    TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript,
-    ScriptLocals *apScriptLocals, float &arReturnValue, unsigned &arOffset) {
-  char pstring[260];
-  char pnodeString[128] = "";
-  NiPoint3 pickDir = {-WorldUpS.x, -WorldUpS.y, -WorldUpS.z};
-  float fpickLength = real_44000000;
-  unsigned uiapplyNodeRotation = 0, uiuseNodeLocalRotation = 0;
-  bool result;
-  if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject,
-                      apContainer, apScript, apScriptLocals, pstring,
-                      pnodeString, &pickDir.x, &pickDir.y, &pickDir.z,
-                      &fpickLength, &uiapplyNodeRotation,
-                      &uiuseNodeLocalRotation)) {
-    if (apRefObject && apRefObject->parentCell &&
-        apRefObject->parentCell->GetHavokWorld()) {
-      NiPoint3A dir = {pickDir.x, pickDir.y, pickDir.z};
-      const bool applyRotation = uiapplyNodeRotation != 0;
-      const bool localRotation = uiuseNodeLocalRotation != 0;
-      result = BSTSingletonSDMBase_pinstanceS_79->PlayImpactEffect(apRefObject, pstring,
-                                               pnodeString, dir, fpickLength,
-                                               applyRotation, localRotation);
-      if (!result && Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("Unable to play the impact effect.");
-    } else {
-      result = false;
-      if (Script_m_bSystemOutput)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_254);
-    }
-  } else {
-    result = false;
-    if (Script_m_bSystemOutput)
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("Failed to extract the parameters.");
-  }
-  return result;
-}
-}   // namespace ns_Script_PlayImpactEffectFunction
 
 // @f4 0x14050e380
 namespace ns_Script_SendStealAlarmFunction {
@@ -13129,7 +13053,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -13151,7 +13075,7 @@ public:
 // An object together with its instance data, holding a reference on the data.
 class BGSObjectInstance {
 public:
-    BGSObjectInstance* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(TESForm* object, TBO_InstanceData* instanceData);  // constructor
+    BGSObjectInstance* BGSObjectInstance_ctor_TESForm(TESForm* object, TBO_InstanceData* instanceData);  // constructor
 
     TESForm* object;                  // 00
     TBO_InstanceData* instanceData;   // 08
@@ -13188,12 +13112,12 @@ bool Cmd_SendStealAlarm_Execute(const SCRIPT_PARAMETER* parameters, const char* 
         ExtraDataList* extraList = *reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(refObject) + 0x100);
         TESForm* baseObject = *reinterpret_cast<TESForm**>(reinterpret_cast<char*>(refObject) + 0xE0);
         BGSObjectInstance instance;
-        instance.BGSObjectInstance_ctor_TESForm_TBO_InstanceData(baseObject, ExtraDataList_GetInstanceData(extraList));
+        instance.BGSObjectInstance_ctor_TESForm(baseObject, ExtraDataList_GetInstanceData(extraList));
         Actor_StealAlarm(thief, refObject, &instance,
                       ExtraDataList_GetCount(*reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(refObject) + 0x100)), 0,
                       NULL, true);
         if (Script_m_bSystemOutput) {
-            BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("steal alarm sent ");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("steal alarm sent ");
         }
         ReleaseInstanceData(instance.instanceData);
     }
@@ -13216,7 +13140,7 @@ void ConditionCheckParams_ctor_TESObjectREFR(Script_GetActivationHeightFunction_
 bool Script_GetActivationHeightConditionFunction(Script_GetActivationHeightFunction_Query* query, int first, int second, float* result);
 void ConsoleLog_PrintLine(void* console, const char* format, ...);
 
-extern void* BSTSingletonSDMBase_pinstanceS_54;
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 // GetActivationHeight: measures the reference's activation height into the result and echoes it when console echo is on.
@@ -13230,7 +13154,7 @@ bool Script_GetActivationHeightFunction(void* machine, uint32_t stackId, Script_
             ConditionCheckParams_ctor_TESObjectREFR(&query, form);
             found = Script_GetActivationHeightConditionFunction(&query, 0, 0, result);
             if (Script_m_bSystemOutput) {
-                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "GetActivationHeight >> %0.2f", (double)*result);
+                ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetActivationHeight >> %0.2f", (double)*result);
             }
         }
     }
@@ -13272,8 +13196,8 @@ public:
     void PrintLine(const char* format, ...);
 };
 
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79;  // src: PC_PDB_2019 singleton pointer
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;        // src: PC_PDB_2019 singleton pointer
+extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;  // src: PC_PDB_2019 singleton pointer
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;        // src: PC_PDB_2019 singleton pointer
 
 // src: reasoned name from the per-thread console logging condition
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -13290,17 +13214,17 @@ bool Script::KnockAreaEffectFunction(const SCRIPT_PARAMETER* apParameters, const
     if (ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript,
                         apScriptLocals, &fmagnitude, &fradius)) {
         if (apRefObject) {
-            BSTSingletonSDMBase_pinstanceS_79->KnockAreaEffect(apRefObject, fmagnitude, fradius);
+            BSTSingletonSDMBase_pinstanceS_BGSImpactManager->KnockAreaEffect(apRefObject, fmagnitude, fradius);
         } else {
             succeeded = false;
             if (Script_m_bSystemOutput) {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Unable to find the reference.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Unable to find the reference.");
             }
         }
     } else {
         succeeded = false;
         if (Script_m_bSystemOutput) {
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("Failed to extract the parameters.");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Failed to extract the parameters.");
         }
     }
     return succeeded;
@@ -13523,7 +13447,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The LevelMinusPCLevel condition, evaluated into result.
@@ -13541,7 +13465,7 @@ bool Cmd_LevelMinusPCLevel_Execute(const SCRIPT_PARAMETER* parameters, const cha
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     bool evaluated = Script_LevelMinusPCLevelConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("LevelMinusPCLevel >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("LevelMinusPCLevel >> %0.2f", result);
     }
     return evaluated;
 }
@@ -13580,7 +13504,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // The IsProtected condition, evaluated into result.
@@ -13597,7 +13521,7 @@ bool Cmd_IsProtected_Execute(const SCRIPT_PARAMETER* parameters, const char* com
     params.ConditionCheckParams_ctor_TESObjectREFR(refObject);
     Script_IsProtectedConditionFunction(params, NULL, NULL, result);
     if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("IsProtected >> %0.2f", result);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsProtected >> %0.2f", result);
     }
     return true;
 }
@@ -13757,7 +13681,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -13799,16 +13723,16 @@ bool Cmd_MountActor_Execute(const SCRIPT_PARAMETER* parameters, const char* comp
             if (CanBeMounted(mount)) {
                 mounted = Actor_InitiateMountPackage(rider, mount);
             } else if (Script_m_bSystemOutput) {
-                BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("The target does not support mounting.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The target does not support mounting.");
             }
         } else if (Script_m_bSystemOutput) {
-            BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("Two actors are required.");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Two actors are required.");
         }
     } else if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("Two actors are required.");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Two actors are required.");
     }
     if (Script_m_bSystemOutput && !mounted) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("The actor mount failed.");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The actor mount failed.");
     }
     return mounted;
 }
@@ -13839,7 +13763,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes command results to the console
 
 bool Actor_IsOnMount(Actor* actor);  // whether the actor is mounted
@@ -13860,16 +13784,16 @@ bool Cmd_DismountActor_Execute(const SCRIPT_PARAMETER* parameters, const char* c
             if (Actor_IsOnMount(actor)) {
                 succeeded = Actor_InitiateDismountPackage(actor);
             } else if (Script_m_bSystemOutput) {
-                BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("The actor is not mounted.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The actor is not mounted.");
             }
         } else if (Script_m_bSystemOutput) {
-            BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("The reference must be an actor.");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The reference must be an actor.");
         }
     } else if (Script_m_bSystemOutput) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("A reference is required.");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("A reference is required.");
     }
     if (Script_m_bSystemOutput && !succeeded) {
-        BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("The actor dismount failed.");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("The actor dismount failed.");
     }
     return succeeded;
 }
@@ -16119,7 +16043,7 @@ class ScriptLocals;
 // stand-in: what a condition function is evaluated on
 struct ConditionCheckParams {
     void ConditionCheckParams_ctor_TESObjectREFR(TESObjectREFR* subject);     // the constructor: subject reference, no target
-    void ConditionCheckParams_ctor_void();                           // the constructor: no subject or target
+    void ConditionCheckParams_ctor_TESCondition();                           // the constructor: no subject or target
 
     uint8_t data[0x70];
 };
@@ -16501,7 +16425,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -16594,11 +16518,11 @@ bool Cmd_AddFormToFormList_Execute(const SCRIPT_PARAMETER* parameters, const cha
         if (reinterpret_cast<const uint8_t*>(formList)[0x1A] == 0x5E) {
             BGSListForm_AddScriptAddedForm(formList, form);
             if (Script_m_bSystemOutput) {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Form added.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Form added.");
                 return true;
             }
         } else if (Script_m_bSystemOutput) {
-            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->PrintLine("Form %s is not a form list.", reinterpret_cast<TESFormVirtuals58*>(formList)->GetFormEditorID());
         }
     }
@@ -16620,7 +16544,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -16713,11 +16637,11 @@ bool Cmd_RevertFormList_Execute(const SCRIPT_PARAMETER* parameters, const char* 
         if (formType == 0x5E) {
             BGSListForm_RemoveAllScriptAddedForms(form);
             if (Script_m_bSystemOutput) {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Formlist script changes removed.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Formlist script changes removed.");
                 return true;
             }
         } else if (Script_m_bSystemOutput) {
-            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->PrintLine("Form %s is not a form list.", reinterpret_cast<TESFormVirtuals58*>(form)->GetFormEditorID());
         }
     }
@@ -16739,7 +16663,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -16868,17 +16792,17 @@ bool Cmd_AddFormToLeveledList_Execute(const SCRIPT_PARAMETER* parameters, const 
             if (reinterpret_cast<TESLeveledListVirtuals11*>(list)->CanHoldFormType(reinterpret_cast<const uint8_t*>(form)[0x1A])) {
                 TESLeveledList_AddScriptAddedLeveledObject(list, listForm, static_cast<uint16_t>(level), static_cast<uint16_t>(count), form);
                 if (Script_m_bSystemOutput) {
-                    BSTSingletonSDMBase_pinstanceS_54->PrintLine("Form added.");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Form added.");
                     return true;
                 }
             } else if (Script_m_bSystemOutput) {
                 const char* typeName = formEnumString_0_pFormString[reinterpret_cast<const uint8_t*>(form)[0x1A]].name;
-                ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+                ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 console->PrintLine("Leveled list %s cannot hold forms of type %s.",
                                        reinterpret_cast<TESFormVirtuals58*>(listForm)->GetFormEditorID(), typeName);
             }
         } else if (Script_m_bSystemOutput) {
-            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->PrintLine("Form %s is not a leveled list.", reinterpret_cast<TESFormVirtuals58*>(listForm)->GetFormEditorID());
         }
         return true;
@@ -16901,7 +16825,7 @@ public:
     void PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -16997,11 +16921,11 @@ bool Cmd_RevertLeveledList_Execute(const SCRIPT_PARAMETER* parameters, const cha
         if (list) {
             TESLeveledList_RemoveAllScriptAddedLeveledObjects(list);
             if (Script_m_bSystemOutput) {
-                BSTSingletonSDMBase_pinstanceS_54->PrintLine("Leveld list script changes removed.");
+                BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Leveld list script changes removed.");
                 return true;
             }
         } else if (Script_m_bSystemOutput) {
-            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_54;
+            ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->PrintLine("Form %s is not a leveled list.", reinterpret_cast<TESFormVirtuals58*>(form)->GetFormEditorID());
         }
     }
@@ -17417,41 +17341,41 @@ void Script_GetReanimatingFunction(void* owner, void* parent, void* source, void
 }   // namespace ns_Script_GetReanimatingFunction
 
 // @f4 0x140512150
-namespace ns_lambda_6dff213f_operator_call {
+namespace ns_TESScriptFunctions_lambda_6dff213f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_6dff213f_operator_call(Target** slot)
+int TESScriptFunctions_lambda_6dff213f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_6dff213f_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_6dff213f_operator_call
 
 // @f4 0x140512180
-namespace ns_lambda_3dd84184_operator_call {
+namespace ns_TESScriptFunctions_lambda_3dd84184_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_3dd84184_operator_call(Target** slot)
+int TESScriptFunctions_lambda_3dd84184_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_3dd84184_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_3dd84184_operator_call
 
 // @f4 0x140512f10
-namespace ns_lambda_0d7cd8ed_operator_call {
+namespace ns_TESScriptFunctions_lambda_0d7cd8ed_operator_call {
 bool ActorUtils_ShouldRedressForObject(void*, void*);
 
-int lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg2)
+int TESScriptFunctions_lambda_0d7cd8ed_operator_call(void** apArg1, void** apArg2)
 {
     bool equal = ActorUtils_ShouldRedressForObject(*(void**)*apArg1, *apArg2);
     return !equal;
 }
-}   // namespace ns_lambda_0d7cd8ed_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_0d7cd8ed_operator_call
 
 // @f4 0x140512fc0
 namespace ns_SetRBMass {
@@ -17476,7 +17400,7 @@ extern "C" void SetRBMass(void* self, void* arg)
 }   // namespace ns_SetRBMass
 
 // @f4 0x140513040
-namespace ns_lambda_1262c53e_operator_call {
+namespace ns_TESScriptFunctions_lambda_1262c53e_operator_call {
 extern "C" void BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(void* a, void* b);
 
 struct Arg {
@@ -17487,7 +17411,7 @@ struct Arg {
     uint16_t unk24;
 };
 
-extern "C" int lambda_1262c53e_operator_call(void* self, Arg* arg)
+extern "C" int TESScriptFunctions_lambda_1262c53e_operator_call(void* self, Arg* arg)
 {
     struct {
         uint64_t unk00;
@@ -17504,10 +17428,10 @@ extern "C" int lambda_1262c53e_operator_call(void* self, Arg* arg)
     BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(&flags, &local);
     return 1;
 }
-}   // namespace ns_lambda_1262c53e_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_1262c53e_operator_call
 
 // @f4 0x1405130b0
-namespace ns_lambda_37e87303_operator_call {
+namespace ns_TESScriptFunctions_lambda_37e87303_operator_call {
 struct RefObj {
     virtual void Release(uint32_t flag);
     uint32_t refCount;
@@ -17519,7 +17443,7 @@ struct Param {
 
 struct Form;
 struct Handle;
-Form* BGSEquipType_GetEquipSlot_BGSObjectInstance_u_int(const Handle* h, uint32_t idx) throw();
+Form* BGSEquipType_GetEquipSlot_uint(const Handle* h, uint32_t idx) throw();
 
 struct Handle {
     void* data;
@@ -17614,13 +17538,13 @@ struct Form {
 };
 
 void* ExtraDataList_GetInstanceData(void*) throw();
-Handle BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* a, void* b) throw();
+Handle BGSObjectInstance_ctor_TESForm(void* a, void* b) throw();
 
-int lambda_37e87303_operator_call(Context* ctx, Param idx)
+int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, Param idx)
 {
     void* item = ctx->b->item;
     void* ptr = ctx->a->ptr;
-    Form* form = BGSEquipType_GetEquipSlot_BGSObjectInstance_u_int(&BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ptr, ExtraDataList_GetInstanceData(item)), idx.value);
+    Form* form = BGSEquipType_GetEquipSlot_uint(&BGSObjectInstance_ctor_TESForm(ptr, ExtraDataList_GetInstanceData(item)), idx.value);
     if (form) {
         strcat_s(ctx->buf, 0x104, " - Worn: ");
         strcat_s(ctx->buf, 0x104, form->GetName());
@@ -17629,10 +17553,10 @@ int lambda_37e87303_operator_call(Context* ctx, Param idx)
     }
     return 1;
 }
-}   // namespace ns_lambda_37e87303_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_37e87303_operator_call
 
 // @f4 0x140513190
-namespace ns_lambda_be15c2ae_operator_call {
+namespace ns_TESScriptFunctions_lambda_be15c2ae_operator_call {
 struct TESQuest;
 
 // src: PDB 1.10.155
@@ -17663,16 +17587,16 @@ struct BSStringT
 };
 
 extern "C" {
-    extern const char string_6[];  // "%u"
-    extern const char string_250[];  // "(done)\t"
-    extern const char string_251[];  // "(current)\t"
-    extern const char string_252[];  // "(not set)\t"
-    extern void* BSTSingletonSDMBase_pinstanceS_54;         // ConsoleLog*
+    extern const char str_u[];  // "%u"
+    extern const char str_done[];  // "(done)\t"
+    extern const char str_current[];  // "(current)\t"
+    extern const char str_not_set[];  // "(not set)\t"
+    extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;         // ConsoleLog*
 
     void* TESQuestStage_GetStageItemAt(TESQuestStage* stage, uint32_t index);
     bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* str, const char* src, uint32_t maxLen);
     uint32_t TESQuest_GetCurrentStage(TESQuest* quest);
-    int BSsprintf_char_u_int64_char(char* buffer, size_t maxLen, const char* format, ...);
+    int BSsprintf_char_uint64(char* buffer, size_t maxLen, const char* format, ...);
     BSStringT* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(BSStringT* str, const char* append);
     void ConsoleLog_PrintLine(void* consoleLog, const char* text);
 }
@@ -17684,11 +17608,11 @@ struct Lambda
     char (*buf)[260];
     TESQuest* pquest;
 
-    int lambda_be15c2ae_operator_call(TESQuestStage* apStage);
+    int TESScriptFunctions_lambda_be15c2ae_operator_call(TESQuestStage* apStage);
 };
 
 // src: PC_PDB_2019 0x140513190
-int Lambda::lambda_be15c2ae_operator_call(TESQuestStage* apStage)
+int Lambda::TESScriptFunctions_lambda_be15c2ae_operator_call(TESQuestStage* apStage)
 {
     TESQuestStage_GetStageItemAt(apStage, 0);
     uint32_t index = 0;
@@ -17698,43 +17622,206 @@ int Lambda::lambda_be15c2ae_operator_call(TESQuestStage* apStage)
 
         if ((apStage->m_Data.ucFlags & 1) != 0)
         {
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(line, string_250, 0);
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(line, str_done, 0);
         }
         else
         {
             uint32_t stage = apStage->m_Data.usIndex;
             if (TESQuest_GetCurrentStage(pquest) == stage)
             {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, string_251, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, str_current, 0);
             }
             else
             {
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, string_252, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(line, str_not_set, 0);
             }
         }
 
-        BSsprintf_char_u_int64_char(*buf, sizeof(*buf), string_6, apStage->m_Data.usIndex);
+        BSsprintf_char_uint64(*buf, sizeof(*buf), str_u, apStage->m_Data.usIndex);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(line, *buf);
 
         const char* text = line->Get();
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, text);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, text);
 
         ++index;
     } while (TESQuestStage_GetStageItemAt(apStage, index) != nullptr);
 
     return 1;
 }
-}   // namespace ns_lambda_be15c2ae_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_be15c2ae_operator_call
+
+// @f4 0x1405132c0
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_TESScriptFunctions_lambda_059e7a10_operator_call {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        FOR_EACH_CONTINUE = 0,
+    };
+}
+
+// Collision filter info of a body (4 bytes).
+class CFilter
+{
+public:
+    unsigned int uiFilter;
+};
+
+// Havok hknpBodyId.
+struct hknpBodyId
+{
+    int m_serialAndIndex;
+};
+
+// Havok hknpMotionId.
+struct hknpMotionId
+{
+    int m_value;
+};
+
+// Havok hknpThreadSafetyCheck.
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+};
+
+// Holds a read check of the world for its scope.
+class hknpReadLock
+{
+public:
+    explicit hknpReadLock(hknpThreadSafetyCheck& arCheck) : rCheck(arCheck) { rCheck.acquireReadAccess(); }
+    ~hknpReadLock() { rCheck.releaseReadAccess(); }
+
+    hknpThreadSafetyCheck& rCheck;
+};
+
+// Havok hknpBody (0x90 bytes).
+class hknpBody
+{
+public:
+    char cData00[0x44];
+    CFilter m_collisionFilterInfo;   // 0x44
+    char cData48[0x60 - 0x48];
+    hknpBodyId m_id;                 // 0x60
+    int m_padding64;                 // 0x64
+    hknpMotionId m_motionId;         // 0x68
+    char cData6C[0x90 - 0x6c];
+};
+
+// Havok hknpMotion (0x80 bytes).
+class hknpMotion
+{
+public:
+    char cData00[0x20];
+    hkHalf m_inverseInertia[4];      // 0x20 (the fourth is the inverse mass)
+    char cData28[0x80 - 0x28];
+};
+
+// Havok hknpWorld.
+class hknpWorld
+{
+public:
+    char cData00[0x20];
+    hknpBody* m_bodies;                          // 0x20
+    char cData28[0xe0 - 0x28];
+    hknpMotion* m_motions;                       // 0xe0
+    char cDataE8[0x690 - 0xe8];
+    hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
+};
+
+// The game collision object of a body.
+class bhkNPCollisionObject
+{
+public:
+    hknpBodyId GetBodyId() const;
+};
+
+namespace TESHavokUtilities
+{
+    float ScaleGameplayImpulseForce(float afForce, CFilter aFilter, float afMass, bool abFlag);
+}
+
+extern float fBS2HkScaleSC_TESScriptFunctions;   // fBS2HkScaleSC: game units to Havok units
+
+// hknpBSWorld::applyBodyAngularImpulse
+void hknpBSWorld_applyBodyLinearImpulse(hknpWorld* apWorld, hknpBodyId aBodyId, const NiPoint4& arImpulse);
+
+// The body of an id, read under the world's read check.
+inline const hknpBody& GetBody(hknpWorld* apWorld, hknpBodyId aBodyId)
+{
+    const hknpBody* pBody;
+    {
+        hknpReadLock kLock(apWorld->m_threadSafetyCheck);
+        pBody = &apWorld->m_bodies[aBodyId.m_serialAndIndex];
+    }
+    return *pBody;
+}
+
+// The motion of a body, read under the world's read check.
+inline const hknpMotion& GetMotion(hknpWorld* apWorld, hknpMotionId aMotionId)
+{
+    const hknpMotion* pMotion;
+    {
+        hknpReadLock kLock(apWorld->m_threadSafetyCheck);
+        pMotion = &apWorld->m_motions[aMotionId.m_value];
+    }
+    return *pMotion;
+}
+
+// Converts a game-space vector to a Havok-space one (scaled, w = 0).
+inline void ToHavokVector(const NiPoint3& arPoint, NiPoint4& arOut)
+{
+    arOut.v.x = arPoint.x * fBS2HkScaleSC_TESScriptFunctions;
+    arOut.v.y = arPoint.y * fBS2HkScaleSC_TESScriptFunctions;
+    arOut.v.z = arPoint.z * fBS2HkScaleSC_TESScriptFunctions;
+    arOut.v.w = 0.0f;
+}
+
+// The closure of an impulse applied to each collision object: direction, force and world.
+struct ApplyImpulseClosure
+{
+    NiPoint3 kDirection;   // 0x00
+    float fForce;          // 0x0c
+    hknpWorld* pWorld;     // 0x10
+};
+
+// A lambda in TESScriptFunctions.cpp, applied to each collision object of a reference: pushes the body with a
+// turning impulse along the captured direction, scaled by the body's mass and the captured force.
+// src: PC_PDB_2019 0x1405132c0
+BSContainer::ForEachResult TESScriptFunctions_lambda_059e7a10_operator_call(ApplyImpulseClosure* apThis, bhkNPCollisionObject* apColObj)
+{
+    const hknpBody& rBody = GetBody(apThis->pWorld, apColObj->GetBodyId());
+    const hknpMotion& rMotion = GetMotion(apThis->pWorld, rBody.m_motionId);
+    hkVector4f kInverseInertia;
+    kInverseInertia.load<4>(rMotion.m_inverseInertia);
+    hkSimdFloat32 kMass;
+    kMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(kInverseInertia.getComponent<3>());
+    float fImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->fForce, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
+    NiPoint4 hkimpulse;
+    ToHavokVector(fImpulse * apThis->kDirection, hkimpulse);
+    hknpBSWorld_applyBodyLinearImpulse(apThis->pWorld, rBody.m_id, hkimpulse);
+    return BSContainer::FOR_EACH_CONTINUE;
+}
+}   // namespace ns_TESScriptFunctions_lambda_059e7a10_operator_call
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140513400
-namespace ns_lambda_93f22c74_operator_call {
+namespace ns_TESScriptFunctions_lambda_93f22c74_operator_call {
 // The in-game console's message log.
 class ConsoleLog {
 public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
 // src: modding community (BGSQuestObjective: index at +0x1c, state at +0x1f)
 class BGSQuestObjective {
@@ -17753,11 +17840,11 @@ public:
 // src: reasoned name. A visitor that lists a quest's objectives on the console.
 class PrintObjectiveVisitor {
 public:
-    uint32_t lambda_93f22c74_operator_call(BGSQuestObjective* objective);
+    uint32_t TESScriptFunctions_lambda_93f22c74_operator_call(BGSQuestObjective* objective);
 };
 
 // Prints "<index> <text> <state>" for the objective and asks for the next one.
-uint32_t PrintObjectiveVisitor::lambda_93f22c74_operator_call(BGSQuestObjective* objective)
+uint32_t PrintObjectiveVisitor::TESScriptFunctions_lambda_93f22c74_operator_call(BGSQuestObjective* objective)
 {
     const char* stateName;
     if (objective->IsCompleted()) {
@@ -17765,20 +17852,20 @@ uint32_t PrintObjectiveVisitor::lambda_93f22c74_operator_call(BGSQuestObjective*
     } else {
         stateName = objective->IsDisplayed() ? "DISPLAYED" : "DORMANT";
     }
-    BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("%u %s %s", objective->index, objective->BGSLocalizedString_QString(), stateName);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", objective->index, objective->BGSLocalizedString_QString(), stateName);
     return 1;
 }
-}   // namespace ns_lambda_93f22c74_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_93f22c74_operator_call
 
 // @f4 0x140513480
-namespace ns_lambda_93f22c74_helper_func_cdecl {
+namespace ns_TESScriptFunctions_lambda_93f22c74_helper_func_cdecl {
 // The in-game console's message log.
 class ConsoleLog {
 public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
 // src: modding community (BGSQuestObjective: index at +0x1c, state at +0x1f)
 class BGSQuestObjective {
@@ -17795,7 +17882,7 @@ public:
 };
 
 // src: reasoned name. Lists one quest objective on the console, as the visitor at 0x140513400 does.
-uint32_t lambda_93f22c74_helper_func_cdecl(BGSQuestObjective* objective)
+uint32_t TESScriptFunctions_lambda_93f22c74_helper_func_cdecl(BGSQuestObjective* objective)
 {
     const char* stateName;
     if (objective->IsCompleted()) {
@@ -17804,109 +17891,109 @@ uint32_t lambda_93f22c74_helper_func_cdecl(BGSQuestObjective* objective)
         stateName = objective->IsDisplayed() ? "DISPLAYED" : "DORMANT";
     }
     const char* text = objective->BGSLocalizedString_QString();
-    BSTSingletonSDMBase_pinstanceS_54->ConsoleLog_PrintLine("%u %s %s", objective->index, text, stateName);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", objective->index, text, stateName);
     return 1;
 }
-}   // namespace ns_lambda_93f22c74_helper_func_cdecl
+}   // namespace ns_TESScriptFunctions_lambda_93f22c74_helper_func_cdecl
 
 // @f4 0x140513520
-namespace ns_lambda_1293eaea_operator_call {
+namespace ns_TESScriptFunctions_lambda_1293eaea_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1293eaea_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptFunctions_lambda_1293eaea_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_1293eaea_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_1293eaea_operator_call
 
 // @f4 0x1405135a0
-namespace ns_lambda_091a4ce6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptFunctions_lambda_091a4ce6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_091a4ce6_operator_call(const uint32_t& key, void* const& item)
+bool TESScriptFunctions_lambda_091a4ce6_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_091a4ce6_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_091a4ce6_operator_call
 
 // @f4 0x140513620
-namespace ns_lambda_821b63e3_operator_call {
+namespace ns_TESScriptFunctions_lambda_821b63e3_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_821b63e3_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptFunctions_lambda_821b63e3_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_821b63e3_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_821b63e3_operator_call
 
 // @f4 0x1405136a0
-namespace ns_lambda_9345a79f_operator_call {
+namespace ns_TESScriptFunctions_lambda_9345a79f_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_9345a79f_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptFunctions_lambda_9345a79f_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES_2(&BSTSingletonSDMBase_pinstanceS_23->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_9345a79f_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_9345a79f_operator_call
 
 // @f4 0x140513720
-namespace ns_lambda_ff7d348b_operator_call {
+namespace ns_TESScriptFunctions_lambda_ff7d348b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ff7d348b_operator_call(uint32_t* key, uint64_t* value) {
+bool TESScriptFunctions_lambda_ff7d348b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES(&BSTSingletonSDMBase_pinstanceS_16->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_ff7d348b_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_ff7d348b_operator_call
 
 // @f4 0x1405137b0
-namespace ns_lambda_cf48acf0_operator_call {
+namespace ns_TESScriptFunctions_lambda_cf48acf0_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -17926,24 +18013,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_cf48acf0_operator_call(void* unused, Record** recordSlot) {
+bool TESScriptFunctions_lambda_cf48acf0_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_cf48acf0_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_cf48acf0_operator_call
 
 // @f4 0x140513800
-namespace ns_lambda_cf48acf0_helper_func_cdecl {
+namespace ns_TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -17951,52 +18038,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cf48acf0_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cf48acf0_helper_func_cdecl
+}   // namespace ns_TESScriptFunctions_lambda_cf48acf0_helper_func_cdecl
 
 // @f4 0x1405138a0
-namespace ns_lambda_64db8fd7_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptFunctions_lambda_64db8fd7_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_64db8fd7_operator_call(void*, void* entry)
+bool TESScriptFunctions_lambda_64db8fd7_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_64db8fd7_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_64db8fd7_operator_call
 
 // @f4 0x1405138c0
-namespace ns_lambda_64db8fd7_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESScriptFunctions_lambda_64db8fd7_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_64db8fd7_helper_func_cdecl(void* const& item)
+bool TESScriptFunctions_lambda_64db8fd7_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_64db8fd7_helper_func_cdecl
+}   // namespace ns_TESScriptFunctions_lambda_64db8fd7_helper_func_cdecl
 
 // @f4 0x1405138f0
-namespace ns_lambda_8926eb78_operator_call {
+namespace ns_TESScriptFunctions_lambda_8926eb78_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -18016,24 +18103,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_8926eb78_operator_call(void* unused, Record** recordSlot) {
+bool TESScriptFunctions_lambda_8926eb78_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8926eb78_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_8926eb78_operator_call
 
 // @f4 0x140513940
-namespace ns_lambda_8926eb78_helper_func_cdecl {
+namespace ns_TESScriptFunctions_lambda_8926eb78_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -18041,76 +18128,76 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8926eb78_helper_func_cdecl(ManagedObject* const& object)
+bool TESScriptFunctions_lambda_8926eb78_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8926eb78_helper_func_cdecl
+}   // namespace ns_TESScriptFunctions_lambda_8926eb78_helper_func_cdecl
 
 // @f4 0x1405139e0
-namespace ns_lambda_bcdfbcdc_operator_call {
+namespace ns_TESScriptFunctions_lambda_bcdfbcdc_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_bcdfbcdc_operator_call(void*, void** handle)
+bool TESScriptFunctions_lambda_bcdfbcdc_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_bcdfbcdc_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_bcdfbcdc_operator_call
 
 // @f4 0x140513a00
-namespace ns_lambda_bcdfbcdc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_TESScriptFunctions_lambda_bcdfbcdc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_bcdfbcdc_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, object);
+bool TESScriptFunctions_lambda_bcdfbcdc_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
     return true;
 }
-}   // namespace ns_lambda_bcdfbcdc_helper_func_cdecl
+}   // namespace ns_TESScriptFunctions_lambda_bcdfbcdc_helper_func_cdecl
 
 // @f4 0x140513a30
-namespace ns_lambda_045bb913_operator_call {
+namespace ns_TESScriptFunctions_lambda_045bb913_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_045bb913_operator_call(void*, void** handle)
+bool TESScriptFunctions_lambda_045bb913_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_045bb913_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_045bb913_operator_call
 
 // @f4 0x140513a50
-namespace ns_lambda_045bb913_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_TESScriptFunctions_lambda_045bb913_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_045bb913_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, object);
+bool TESScriptFunctions_lambda_045bb913_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
     return true;
 }
-}   // namespace ns_lambda_045bb913_helper_func_cdecl
+}   // namespace ns_TESScriptFunctions_lambda_045bb913_helper_func_cdecl
 
 // @f4 0x140513af0
-namespace ns_lambda_3a5e9bba_operator_call {
+namespace ns_TESScriptFunctions_lambda_3a5e9bba_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -18135,96 +18222,16 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_3a5e9bba_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_3a5e9bba_operator_call
 
 // @f4 0x140513b30
-namespace ns_lambda_3682948c_operator_call {
+namespace ns_TESScriptFunctions_lambda_3682948c_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_3682948c_operator_call(void* apArg1)
+int TESScriptFunctions_lambda_3682948c_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_3682948c_operator_call
-
-// @f4 0x140513be0
-namespace ns_lambda_79ff84d7_operator_call {
-class TESBoundObject;
-
-// One stack of an inventory item.  src: modding community (BGSInventoryItem::Stack layout)
-struct InventoryStack {
-    uint64_t unk00;
-    uint64_t unk08;
-    InventoryStack* nextStack;
-    uint64_t unk18;
-    uint32_t count;
-    uint32_t flags;
-};
-
-// An object in an inventory with its stacks.  src: modding community
-struct BGSInventoryItem {
-    bool IsEquipped(uint32_t unk) const;
-    uint16_t SumStackCounts() const;
-
-    TESBoundObject* object;
-    InventoryStack* stackData;
-};
-
-// An object and how many of it there are.
-struct ObjectCount {
-    uint32_t count;
-    TESBoundObject* object;
-};
-
-// What is looked for and what was learnt about it.
-struct ObjectQuery {
-    TESBoundObject* object;
-    bool found;
-    bool unk09;
-    uint16_t unk0A;
-};
-
-// Fills an inventory item from an object count and notes whether it is the object that is looked for.
-struct FillItemAndCheck {
-    uint32_t lambda_79ff84d7_operator_call(const ObjectCount* source) const;
-
-    // Makes the item hold the counted object; an item always holds at least one.
-    static void Fill(BGSInventoryItem& item, const ObjectCount& source)
-    {
-        uint32_t count = source.count;
-        item.object = source.object;
-        if (item.stackData) {
-            item.stackData->count = count < 1 ? 1 : count;
-        }
-    }
-
-    // Notes what the query wants to know when the item holds the object that is looked for; answers 0 then, else 1.
-    static uint32_t Check(const BGSInventoryItem& item, ObjectQuery& query)
-    {
-        uint32_t result = 1;
-        if (item.object == query.object) {
-            query.found = true;
-            query.unk09 = item.IsEquipped(0);
-            query.unk0A = item.SumStackCounts();
-            result = 0;
-        }
-        return result;
-    }
-
-    BGSInventoryItem* item;
-    ObjectQuery* query;
-};
-
-// Returns 1 to go on and 0 once the object that is looked for has been filled in.
-uint32_t FillItemAndCheck::lambda_79ff84d7_operator_call(const ObjectCount* source) const
-{
-    uint32_t result = 1;
-    if (source) {
-        Fill(*item, *source);
-        result = Check(*item, *query);
-    }
-    return result;
-}
-}   // namespace ns_lambda_79ff84d7_operator_call
+}   // namespace ns_TESScriptFunctions_lambda_3682948c_operator_call

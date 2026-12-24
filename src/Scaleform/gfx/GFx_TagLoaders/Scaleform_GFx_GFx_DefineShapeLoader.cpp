@@ -5,7 +5,7 @@ extern const void* const Scaleform_GFx_Resource_vftable[];
 // Scaleform::GFx::ConstShapeWithStyles vftable
 extern const void* const Scaleform_GFx_ConstShapeWithStyles_vftable[];
 // ShapeLoader id log format string
-extern const char string_2458[];
+extern const char str_ShapeLoader_id_d[];
 
 namespace Scaleform
 {

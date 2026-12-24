@@ -17,7 +17,7 @@
 #define MAX_NAME_COUNT 10000
 #define POSIX_MALLOC_THRESHOLD 10
 #define _pcre_default_tables pcre_default_tables
-#define _pcre_try_flipped pcre_try_flipped_2
+#define _pcre_try_flipped pcre_try_flipped
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"

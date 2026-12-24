@@ -1,6 +1,9 @@
 // Functions of shared/tesforms/objects/TESLight in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "NiTransform.h"
+#include <stdint.h>
 #include <math.h>
 #include "Setting.h"
 
@@ -18,12 +21,12 @@ struct TESFile
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -93,14 +96,14 @@ void    TESForm_LoadForm(TESObjectLIGH* form, TESFile* file);
 void    TESForm_SetInitialized(TESObjectLIGH* form, uint32_t value);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadData(TESObjectLIGH* form, TESFile* file, void* buffer, uint32_t size);
 void    TESTexture_LoadTextureChunk(void* texture, TESFile* file);
 void    TESForm_LoadVMData(TESObjectLIGH* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-void    BGSLocalizedString_ctor_void(FullNameText* text);
+void    BGSLocalizedString_ctor(FullNameText* text);
 void    BGSLocalizedString_LoadChunk(FullNameText* text, TESFile* file);
 void    TESFullName_SetSparseFullName(TESObjectLIGH* form, FullNameText* text);
 void    BSFixedStringCS_dtor(FullNameText* text);
@@ -125,7 +128,7 @@ bool TESObjectLIGH::Load(TESFile* file)
         case 0x43444f4d:
             {
                 float value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 unk0a0 = value;
             }
             break;
@@ -139,9 +142,9 @@ bool TESObjectLIGH::Load(TESFile* file)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                 char* text = buffer.data;
-                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                TESFile_GetChunkData_uint(file, text, file->chunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -165,14 +168,14 @@ bool TESObjectLIGH::Load(TESFile* file)
         case 0x4c4c5546:
             {
                 FullNameText name;
-                BGSLocalizedString_ctor_void(&name);
+                BGSLocalizedString_ctor(&name);
                 BGSLocalizedString_LoadChunk(&name, file);
                 TESFullName_SetSparseFullName(this, &name);
                 BSFixedStringCS_dtor(&name);
             }
             break;
         case 0x4d414e46:
-            TESFile_GetChunkData_void_u_int(file, &fnam, 4);
+            TESFile_GetChunkData_uint(file, &fnam, 4);
             break;
         case 0x4e4f4349:
             TESTexture_LoadTextureChunk(texture0a8, file);
@@ -180,14 +183,14 @@ bool TESObjectLIGH::Load(TESFile* file)
         case 0x4d414e53:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 snam = value;
             }
             break;
         case 0x4d414e4c:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 lnam = value;
             }
             break;
@@ -203,7 +206,7 @@ bool TESObjectLIGH::Load(TESFile* file)
         case 0x52444757:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 wgdr = value;
             }
             break;
@@ -219,7 +222,7 @@ bool TESObjectLIGH::Load(TESFile* file)
         case 0x53444f4d:
             {
                 uint32_t value = 0;
-                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                TESFile_GetChunkData_uint(file, &value, 4);
                 unk098 = value;
             }
             break;
@@ -254,6 +257,299 @@ bool TESObjectLIGH::Load(TESFile* file)
     return true;
 }
 }   // namespace ns_TESObjectLIGH_Load
+
+// @f4 0x1403216b0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_TESObjectLIGH_Update_NiPointer {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x1403216b0 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, struct, member, method and parameter names and layouts of the stand-in types; gaps named by their offset)
+
+class NiCamera;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiObjectNET;
+class NiRTTI;
+class NiStream;
+class NiTimeController;
+class bhkNiCollisionObject;
+
+// src: PDB 1.10.155 (namespace, member with its parameters)
+namespace BSRandom
+{
+    float Float(float aMin, float aMax);
+}
+
+// src: PDB 1.10.155 (class, members, the sizes, 0xc and 0x10)
+class NiColor
+{
+public:
+    float r;
+    float g;
+    float b;
+};
+
+class NiBound
+{
+public:
+    NiPoint3 m_kCenter;
+    union
+    {
+        float m_fRadius;
+        int m_iRadiusAsInt;
+    };
+};
+
+template <class T> class NiTFlags;
+
+class NiUpdateData
+{
+public:
+    NiUpdateData(float aTime, unsigned int aFlags)
+    {
+        fTime = aTime;
+        pCamera = 0;
+        Flags = aFlags;
+        RenderObjects = 0;
+        FadeNodeDepth = 0;
+    }
+
+    float fTime;
+    uint8_t unknown004[0x4];
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+    uint8_t unknown01c[0x4];
+};
+
+// src: PDB 1.10.155 (bases; the size, 0x120; gaps named by their offset)
+class NiAVObject
+{
+public:
+    void Update(NiUpdateData& arData);
+
+    uint8_t unknown000[0x30];
+    NiTransform m_kLocal;
+    uint8_t unknown070[0xb0];
+};
+
+// src: PDB 1.10.155 (base, members at their offsets, the size, 0x170)
+class NiLight : public NiAVObject
+{
+public:
+    NiColor m_kAmb;
+    NiColor m_kDiff;
+    NiColor m_kSpec;
+    float m_fDimmer;
+    uint8_t unknown148[0x8];
+    NiBound ModelBound;
+    void* m_pvRendererData;
+    uint8_t unknown168[0x8];
+};
+
+// src: PDB 1.10.155 0x140323120 (GetAnimOffsets, with its parameters)
+// src: PDB 1.10.155 0x1403233f0 (SetAnimOffsets, with its parameters)
+// src: PDB 1.10.155 (base, members at their offsets, the size, 0x190)
+class NiPointLight : public NiLight
+{
+public:
+    void GetAnimOffsets(float& afOffset0, float& afOffset1, float& afOffset2)
+    {
+        afOffset0 = fAnimOffset[0];
+        afOffset1 = fAnimOffset[1];
+        afOffset2 = fAnimOffset[2];
+    }
+
+    void SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2)
+    {
+        fAnimOffset[0] = afOffset0;
+        fAnimOffset[1] = afOffset1;
+        fAnimOffset[2] = afOffset2;
+    }
+
+    float m_fAtten0;
+    float m_fAtten1;
+    float m_fAtten2;
+    float fAnimOffset[3];
+    uint8_t unknown188[0x8];
+};
+
+// src: PDB 1.10.155 (class template, member, the size, 0x8)
+template <class T>
+class NiPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (struct, members, the size, 0x38)
+struct OBJ_LIGH
+{
+    int time;
+    unsigned int radius;
+    unsigned int color;
+    unsigned int flags;
+    float fFallOffExponent;
+    float fFOV;
+    float fNearDistance;
+    float fFlickerPeriodRecip;
+    float fFlickerIntensityAmplitude;
+    float fFlickerMovementAmplitude;
+    float fAttenConstant;
+    float fAttenScalar;
+    float fAttenExponent;
+    float GodrayNearClipDistance;
+};
+
+class TESObjectREFR;
+
+// src: PDB 1.10.155 (class, the members at their offsets, the size, 0x1c0; untouched ranges are gaps named by their offset)
+class TESObjectLIGH
+{
+public:
+    void Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* apRequester, float afDeltaTime);
+
+    uint8_t unknown000[0x148];
+    OBJ_LIGH data;
+    float fFade;
+    uint8_t unknown184[0x3c];
+};
+
+class TESObjectREFR
+{
+public:
+    float GetFade(float afFade) const;
+
+    uint8_t unknown000[0x110];
+};
+
+extern const float TWOPI_TESLight;  // NI_TWO_PI (src: PDB 1.10.155)
+extern const float NI_TWO_PI_TESLight;  // NI_TWO_PI (src: PDB 1.10.155)
+
+// src: PDB 1.10.155 (the two tables at their offsets from the image base)
+struct ImageLayout
+{
+    uint8_t unknown000[0x5c09030];
+    float s_fSinTableA[512];
+    float s_fCosTableA[512];
+};
+
+extern ImageLayout lambda_1472f570_operator_call_helper;
+
+// src: PC_PDB_2019 0x140323350 (NiSinQ, with its parameter)
+inline float NiSinQ(float afRadians)
+{
+    int32_t iIndex = (int32_t)(512.0f / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
+    return lambda_1472f570_operator_call_helper.s_fSinTableA[iIndex];
+}
+
+// src: PDB 1.10.155 0x140323310 (NiSinCosQ, with its parameters)
+inline void NiSinCosQ(float afRadians, float& arSin, float& arCos)
+{
+    int32_t iIndex = (int32_t)(512.0f / NI_TWO_PI_TESLight * afRadians) & 0x1ff;
+    arSin = lambda_1472f570_operator_call_helper.s_fSinTableA[iIndex];
+    arCos = lambda_1472f570_operator_call_helper.s_fCosTableA[iIndex];
+}
+
+void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* apRequester, float afDeltaTime)
+{
+    NiPointLight* pPointLight = static_cast<NiPointLight*>(aspLight.m_pObject);
+    if (data.flags & 8)
+    {
+        float fAnimOffset0 = 1.0f;
+        float fAnimOffset1 = 0.0f;
+        float fAnimOffset2 = 0.0f;
+        float fDeltaTime = afDeltaTime * data.fFlickerPeriodRecip;
+        if (pPointLight)
+            pPointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+
+        fAnimOffset0 += BSRandom::Float(1.1f, 13.1f) * fDeltaTime;
+        fAnimOffset1 += BSRandom::Float(1.2f, 13.2f) * fDeltaTime;
+        fAnimOffset2 += BSRandom::Float(1.3f, 19.3f) * fDeltaTime;
+
+        if (fAnimOffset0 > TWOPI_TESLight)
+            fAnimOffset0 -= TWOPI_TESLight;
+        if (fAnimOffset1 > TWOPI_TESLight)
+            fAnimOffset1 -= TWOPI_TESLight;
+        if (fAnimOffset2 > TWOPI_TESLight)
+            fAnimOffset2 -= TWOPI_TESLight;
+
+        if (pPointLight)
+            pPointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+
+        float fSin0 = NiSinQ(fAnimOffset0 + 1.7f);
+        float fSin1 = NiSinQ(fAnimOffset1 + 0.5f);
+        float fSin2 = NiSinQ(fAnimOffset2 + 0.3f);
+
+        float fMovementAmplitude = data.fFlickerMovementAmplitude;
+        float fMovement = fMovementAmplitude * fSin0 * fSin1 * 0.5f;
+        if (!(fMovement + fMovementAmplitude > 0.0f))
+            fMovement = 0.0f;
+
+        NiLight* pLight = aspLight.m_pObject;
+        NiPoint3 kTranslate(fMovement * fSin0, fMovement * fSin1, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
+        pLight->m_kLocal.m_Translate.x = kTranslate.x;
+        pLight->m_kLocal.m_Translate.y = kTranslate.y;
+        pLight->m_kLocal.m_Translate.z = kTranslate.z;
+
+        NiUpdateData UpdateData(0.0f, 0x200);
+        pLight->Update(UpdateData);
+
+        float fIntensity = (NiSinQ((fAnimOffset1 + 0.5f) * 1.3f) + 1.0f) * 0.5f * (NiSinQ((fAnimOffset0 + 1.7f) * 1.1f) + 1.0f) * 0.5f * 0.3333333f +
+            NiSinQ((fAnimOffset2 + 0.3f) * 3.0f) * 0.2f;
+        if (fIntensity > 1.0f)
+            fIntensity = 1.0f;
+        float fClampedIntensity = fIntensity < -1.0f ? -1.0f : fIntensity;
+
+        float fAmplitude = data.fFlickerIntensityAmplitude * 0.5f;
+        float fFadeValue = fFade;
+        if (apRequester)
+            fFadeValue = apRequester->GetFade(fFadeValue);
+
+        aspLight->m_fDimmer = (fAmplitude * fClampedIntensity + (1.0f - fAmplitude)) * fFadeValue;
+    }
+    else if (data.flags & 0x180)
+    {
+        float fAmplitude = data.fFlickerIntensityAmplitude * 0.5f;
+        afDeltaTime *= data.fFlickerPeriodRecip;
+        float fAnimOffset0 = 1.0f;
+        float fAnimOffset1 = 0.0f;
+        float fAnimOffset2 = 0.0f;
+        if (pPointLight)
+            pPointLight->GetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+
+        fAnimOffset0 += afDeltaTime;
+        if (fAnimOffset0 > TWOPI_TESLight)
+            fAnimOffset0 -= TWOPI_TESLight;
+
+        if (pPointLight)
+            pPointLight->SetAnimOffsets(fAnimOffset0, fAnimOffset1, fAnimOffset2);
+
+        float fFadeValue = fFade;
+        if (apRequester)
+            fFadeValue = apRequester->GetFade(fFadeValue);
+
+        float fSin;
+        float fCos;
+        NiSinCosQ(fAnimOffset0, fSin, fCos);
+
+        NiLight* pLight = aspLight.m_pObject;
+        pLight->m_fDimmer = (fCos * fAmplitude + (1.0f - fAmplitude)) * fFadeValue;
+
+        float fMovementAmplitude = data.fFlickerMovementAmplitude;
+        pLight->m_kLocal.m_Translate = NiPoint3(fMovementAmplitude * fCos, fMovementAmplitude * fSin, fSin * fCos * fMovementAmplitude);
+
+        NiUpdateData UpdateData(0.0f, 0);
+        pLight->Update(UpdateData);
+    }
+}
+}   // namespace ns_TESObjectLIGH_Update_NiPointer
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140321e10
 namespace ns_TESObjectLIGH_GetLightDistance {
@@ -352,20 +648,20 @@ extern Setting ATTENUATION_SETTINGS_eLinearMethod;
 extern Setting ATTENUATION_SETTINGS_eQuadraticMethod;
 extern Setting ATTENUATION_SETTINGS_fLinearRadiusMult;
 extern Setting ATTENUATION_SETTINGS_fQuadraticRadiusMult;
-extern Setting bUseConstant_TESLight;
-extern Setting bUseLinear_TESLight;
-extern Setting bUseQuadratic_TESLight;
+extern Setting bUseConstant;
+extern Setting bUseLinear;
+extern Setting bUseQuadratic;
 
 extern uint8_t ATTENUATION_SETTINGS_cUsageFlags;  // mode mask
 
 bool GetAttenuationSettings()
 {
 	uint8_t mask = 0;
-	if (bUseConstant_TESLight.value.b == true)
+	if (bUseConstant.value.b == true)
 		mask = 1;
-	if (bUseLinear_TESLight.value.b == true)
+	if (bUseLinear.value.b == true)
 		mask |= 2;
-	if (bUseQuadratic_TESLight.value.b == true)
+	if (bUseQuadratic.value.b == true)
 		mask |= 4;
 	if (!mask)
 		mask = 4;

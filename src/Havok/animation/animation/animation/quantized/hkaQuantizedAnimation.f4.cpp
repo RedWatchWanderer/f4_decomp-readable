@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x141fac420
-namespace ns_hkaQuantizedAnimation_sampleFullPose_hkaQuantizedAnimation_2 {
+namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 struct AnimationTempAllocator {
     hkMemoryAllocator &get(const void *) const { return hkContainerTempAllocator_s_alloc; }
@@ -37,4 +37,4 @@ void hkaQuantizedAnimation::sampleFullPose(const unsigned char *headerData, int 
         bones0.begin(), bones1.begin(), floats0.begin(), floats1.begin(),
         time, useSlerp, frameSteppingTolerance);
 }
-}   // namespace ns_hkaQuantizedAnimation_sampleFullPose_hkaQuantizedAnimation_2
+}   // namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int

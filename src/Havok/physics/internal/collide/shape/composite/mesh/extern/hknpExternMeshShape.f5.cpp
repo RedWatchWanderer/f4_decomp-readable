@@ -5,7 +5,7 @@
 
 // @f4 0x141660c80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hkcdSimdTree_aabbCast_hknpExternMeshShape {
+namespace ns_hkcdSimdTree_aabbCast_hknpExternMeshShapeInternals {
 // src: PC_PDB_2019 0x141660c80
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -618,5 +618,5 @@ void hkcdSimdTree::aabbCast<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled
 		} while (0);
 	}
 }
-}   // namespace ns_hkcdSimdTree_aabbCast_hknpExternMeshShape
+}   // namespace ns_hkcdSimdTree_aabbCast_hknpExternMeshShapeInternals
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

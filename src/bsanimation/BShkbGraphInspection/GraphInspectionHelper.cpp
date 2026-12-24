@@ -416,7 +416,7 @@ using BShkbUtils::GraphInspectionFunctor;
 using BShkbUtils::RecursionParameters;
 using BShkbUtils::StateMachineChildInfo;
 
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_hkbNode_hkbNode(BSTScrapSet<hkbNode*>& arSet, hkbNode* const& arKey, hkbNode* const& arValue); // BSTBTreePolicy<...>::SetAtIfNotPresentImpl
+bool BSTBTreePolicy_SetAtIfNotPresentImpl_hkbNode_BSTScrapSet(BSTScrapSet<hkbNode*>& arSet, hkbNode* const& arKey, hkbNode* const& arValue); // BSTBTreePolicy<...>::SetAtIfNotPresentImpl
 int hkbStateMachine_getStartStateId(hkbStateMachine& arStateMachine, const hkbContext& arContext);                   // hkbStateMachine::getStartStateId
 void hkbBlenderGenerator_computeEndInterval(hkbBlenderGenerator& arBlender);                                                // hkbBlenderGenerator::computeEndInterval
 const hkClass& hkbPoseMatchingGenerator_staticClass();
@@ -466,7 +466,7 @@ public:
 };
 
 // Q14: stand-in body of `anonymous namespace'::GetRecursionInfoFromTransitionEffect (0x14172b300), defined ahead as in the unit
-void GetRecursionInfoFromTransitionEffect_hkbNode_float_float_float(const hkbNode& arNode, float afOffsetTime, float& arfBlendFraction, float& arfToWeightFraction)
+void GetRecursionInfoFromTransitionEffect(const hkbNode& arNode, float afOffsetTime, float& arfBlendFraction, float& arfToWeightFraction)
 {
     if (arNode.m_type == HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT)
     {
@@ -531,7 +531,7 @@ hkbNode* FindClipInStateMachine(hkbStateMachine& arStateMachine, const hkbContex
 
 // Q14: stand-in body of `anonymous namespace'::GraphInspectionInactiveHelper (0x14172b3e0), defined ahead as in the unit;
 // the caller sees that the node type is only read
-hkbNode* GraphInspectionInactiveHelper_hkbContext_hkbNode_hkbNodeType_bool(const hkbContext& arContext, hkbNode& arNode, const hkbNodeType& aeNodeType, bool abInitiallyInactive)
+hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arNode, const hkbNodeType& aeNodeType, bool abInitiallyInactive)
 {
     hkbNode* pchild = 0;
     if (aeNodeType == HKB_NODE_TYPE_BEHAVIOR_GRAPH)
@@ -660,7 +660,7 @@ namespace
 
         hkbNode* pnodeTemplate = (&arNode != GetRootBehavior(arContext)) ? GetNodeTemplate(arContext, &arNode, arRecursionParams) : &arNode;
 
-        if (!pnodeTemplate || (arRecursionParams.bUseNodeMap && !BSTBTreePolicy_SetAtIfNotPresentImpl_hkbNode_hkbNode(arNodeMap, pnodeTemplate, pnodeTemplate)))
+        if (!pnodeTemplate || (arRecursionParams.bUseNodeMap && !BSTBTreePolicy_SetAtIfNotPresentImpl_hkbNode_BSTScrapSet(arNodeMap, pnodeTemplate, pnodeTemplate)))
         {
             enodeType = HKB_NODE_TYPE_INVALID;
             brecurseChildren = false;
@@ -901,7 +901,7 @@ namespace
         {
             if (arRecursionParams.InactiveAndDepth > 0)
             {
-                hkbNode* pinactiveChild = GraphInspectionInactiveHelper_hkbContext_hkbNode_hkbNodeType_bool(arContext, arNode, enodeType, arConfig.bInitiallyInactive);
+                hkbNode* pinactiveChild = GraphInspectionInactiveHelper(arContext, arNode, enodeType, arConfig.bInitiallyInactive);
                 if (pinactiveChild)
                 {
                     bresult = GraphInspectionHelper(arContext, arConfig, arInspect, *pinactiveChild, arRecursionParams, arNodeMap) || bresult;
@@ -917,7 +917,7 @@ namespace
                 {
                     float fblendFraction = 0.0f;
                     float ftoWeightFraction = 0.0f;
-                    GetRecursionInfoFromTransitionEffect_hkbNode_float_float_float(arNode, arConfig.fOffsetTime, fblendFraction, ftoWeightFraction);
+                    GetRecursionInfoFromTransitionEffect(arNode, arConfig.fOffsetTime, fblendFraction, ftoWeightFraction);
                     hkbNode* pfromNode = GetNodeClone(arContext, childInfo.m_childInfos[0].m_node, arRecursionParams);
                     hkbNode* ptoNode = GetNodeClone(arContext, childInfo.m_childInfos[1].m_node, arRecursionParams);
                     if (pfromNode && pfromNode->m_cloneState != hkbNode::CLONE_STATE_TEMPLATE)

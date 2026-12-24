@@ -29,18 +29,18 @@ Object* hclPointContactPlanesShape_ctor(Object* apThis)
 }   // namespace ns_hclPointContactPlanesShape_ctor
 
 // @f4 0x141ec3870
-namespace ns_hkEnum_hclShapeType_int_ctor_hclShapeType {
+namespace ns_hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape {
 struct Self {
     int value;
 };
 
 // src: reasoned - stores a dword and returns the object
-Self* hkEnum_hclShapeType_int_ctor_hclShapeType(Self* self, int value)
+Self* hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape(Self* self, int value)
 {
     self->value = value;
     return self;
 }
-}   // namespace ns_hkEnum_hclShapeType_int_ctor_hclShapeType
+}   // namespace ns_hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape
 
 // @f4 0x141ec3880
 namespace ns_hclShape_ctor_hclShapeType {

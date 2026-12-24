@@ -17,7 +17,7 @@ extern "C" void TESForm_ctor(void *p);
 extern "C" void BSTArrayHeapAllocator_ctor(void *p);
 extern "C" void BSTArrayBase_ctor(void *p);
 extern "C" void TESTexture_ctor(void *p);
-extern "C" void BSFixedString_ctor_void(void *p);
+extern "C" void BSFixedString_ctor(void *p);
 extern "C" void BGSShaderParticleGeometryData_InitializeData(void *p);
 extern "C" void *BGSShaderParticleGeometryData_vftable[];
 
@@ -46,7 +46,7 @@ struct M38 {
   uint8_t d[0x10];
 };
 struct M48 {
-  M48() { BSFixedString_ctor_void(this); }
+  M48() { BSFixedString_ctor(this); }
   uint8_t d[8];
 };
 
@@ -183,18 +183,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -378,7 +378,7 @@ bool BGSShaderParticleGeometryData::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -406,7 +406,7 @@ bool BGSShaderParticleGeometryData::Load(TESFile* file)
         case CHUNK_MNAM:
             if (file->m_chunkSize) {
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
                 char* name = buffer.m_data;
                 file->GetChunkData(name);
                 const size_t length = strlen(name);
@@ -478,7 +478,7 @@ struct TempString {
     unsigned short sMaxLen;  // +0x0A
 };
 
-extern "C" const char string_171[];
+extern "C" const char str_BGSShaderParticleGeometryData_Undefined[];
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -521,7 +521,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             strtmp.pString = nullptr;
             strtmp.sLen = 0;
             strtmp.sMaxLen = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, string_171, (int)index);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, str_BGSShaderParticleGeometryData_Undefined, (int)index);
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
@@ -582,13 +582,13 @@ namespace ns_BGSShaderParticleGeometryData_GetWindVector {
 float cosf_2(float, float, float, float);
 float sinf_2(float);
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 float BGSShaderParticleGeometryData_GetWindVector(float arg1, float arg2, uint64_t arg3)
 {
-    const float value61 = NiPoint3_ZERO_2;
+    const float value61 = NiPoint3_ZERO;
     *reinterpret_cast<float*>(arg3) = value61;
     const float value291 = NiPoint3_ZERO_y;
     *reinterpret_cast<float*>(arg3 + 0x4) = value291;
@@ -635,7 +635,7 @@ uint64_t ConcreteFormFactory_BGSShaderParticleGeometryData_59_ctor(uint64_t arg1
 
 // @f4 0x14038fd80
 namespace ns_BSParticleShaderCubeEmitter_ctor {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern const void* const BSParticleShaderCubeEmitter_vftable[];
@@ -666,7 +666,7 @@ CubeEmitter* BSParticleShaderCubeEmitter_ctor(CubeEmitter* self)
 
     for (int i = 0; i < 6; ++i)
     {
-        self->points[i].x = NiPoint3_ZERO_2;
+        self->points[i].x = NiPoint3_ZERO;
         self->points[i].y = NiPoint3_ZERO_y;
         self->points[i].z = NiPoint3_ZERO_z;
     }
@@ -778,7 +778,7 @@ Object* BSParticleShaderSnowEmitter_ctor(Object* apThis)
 }   // namespace ns_BSParticleShaderSnowEmitter_ctor
 
 // @f4 0x14038ffe0
-namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData {
+namespace ns_BSTArray_dtor_BSEffectShaderPropertyColorController {
 struct BSEffectShaderPropertyColorController;  // BSEffectShaderPropertyColorController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -787,11 +787,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSEffectShaderPropertyColorController*, BSTArrayHeapAllocator>
 struct BSEffectShaderPropertyColorControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSShaderParticleGeometryData();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSEffectShaderPropertyColorController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSEffectShaderPropertyColorControllerPtrArray::BSTArray_dtor_BGSShaderParticleGeometryData()
+void BSEffectShaderPropertyColorControllerPtrArray::BSTArray_dtor_BSEffectShaderPropertyColorController()
 {
     if (data) {
         Deallocate();
@@ -800,10 +800,10 @@ void BSEffectShaderPropertyColorControllerPtrArray::BSTArray_dtor_BGSShaderParti
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData
+}   // namespace ns_BSTArray_dtor_BSEffectShaderPropertyColorController
 
 // @f4 0x140390020
-namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_2 {
+namespace ns_BSTArray_dtor_BSEffectShaderPropertyFloatController {
 struct BSEffectShaderPropertyFloatController;  // BSEffectShaderPropertyFloatController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -812,11 +812,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSEffectShaderPropertyFloatController*, BSTArrayHeapAllocator>
 struct BSEffectShaderPropertyFloatControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSShaderParticleGeometryData_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSEffectShaderPropertyFloatController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSEffectShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BGSShaderParticleGeometryData_2()
+void BSEffectShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BSEffectShaderPropertyFloatController()
 {
     if (data) {
         Deallocate();
@@ -825,10 +825,10 @@ void BSEffectShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BGSShaderParti
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_2
+}   // namespace ns_BSTArray_dtor_BSEffectShaderPropertyFloatController
 
 // @f4 0x140390060
-namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_3 {
+namespace ns_BSTArray_dtor_BSLightingShaderPropertyColorController {
 struct BSLightingShaderPropertyColorController;  // BSLightingShaderPropertyColorController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -837,11 +837,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSLightingShaderPropertyColorController*, BSTArrayHeapAllocator>
 struct BSLightingShaderPropertyColorControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSShaderParticleGeometryData_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSLightingShaderPropertyColorController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSLightingShaderPropertyColorControllerPtrArray::BSTArray_dtor_BGSShaderParticleGeometryData_3()
+void BSLightingShaderPropertyColorControllerPtrArray::BSTArray_dtor_BSLightingShaderPropertyColorController()
 {
     if (data) {
         Deallocate();
@@ -850,10 +850,10 @@ void BSLightingShaderPropertyColorControllerPtrArray::BSTArray_dtor_BGSShaderPar
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_3
+}   // namespace ns_BSTArray_dtor_BSLightingShaderPropertyColorController
 
 // @f4 0x1403900a0
-namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_4 {
+namespace ns_BSTArray_dtor_BSLightingShaderPropertyFloatController {
 struct BSLightingShaderPropertyFloatController;  // BSLightingShaderPropertyFloatController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -862,11 +862,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSLightingShaderPropertyFloatController*, BSTArrayHeapAllocator>
 struct BSLightingShaderPropertyFloatControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSShaderParticleGeometryData_4();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSLightingShaderPropertyFloatController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSLightingShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BGSShaderParticleGeometryData_4()
+void BSLightingShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BSLightingShaderPropertyFloatController()
 {
     if (data) {
         Deallocate();
@@ -875,10 +875,10 @@ void BSLightingShaderPropertyFloatControllerPtrArray::BSTArray_dtor_BGSShaderPar
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_4
+}   // namespace ns_BSTArray_dtor_BSLightingShaderPropertyFloatController
 
 // @f4 0x1403900e0
-namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_5 {
+namespace ns_BSTArray_dtor_BSLightingShaderPropertyUShortController {
 struct BSLightingShaderPropertyUShortController;  // BSLightingShaderPropertyUShortController
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -887,11 +887,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSLightingShaderPropertyUShortController*, BSTArrayHeapAllocator>
 struct BSLightingShaderPropertyUShortControllerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSShaderParticleGeometryData_5();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSLightingShaderPropertyUShortController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSLightingShaderPropertyUShortControllerPtrArray::BSTArray_dtor_BGSShaderParticleGeometryData_5()
+void BSLightingShaderPropertyUShortControllerPtrArray::BSTArray_dtor_BSLightingShaderPropertyUShortController()
 {
     if (data) {
         Deallocate();
@@ -900,7 +900,7 @@ void BSLightingShaderPropertyUShortControllerPtrArray::BSTArray_dtor_BGSShaderPa
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BGSShaderParticleGeometryData_5
+}   // namespace ns_BSTArray_dtor_BSLightingShaderPropertyUShortController
 
 // @f4 0x140390120
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_dtor {
@@ -1071,7 +1071,7 @@ void BSShaderData_dtor(BSShaderData* apThis)
 }   // namespace ns_BSShaderData_dtor
 
 // @f4 0x140390340
-namespace ns_NiPointer_BSGeometry_operator_assign_BSGeometry {
+namespace ns_NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1087,7 +1087,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometry_operator_assign_BSGeometry(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1105,7 +1105,7 @@ RefCell42a* NiPointer_BSGeometry_operator_assign_BSGeometry(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_BSGeometry_operator_assign_BSGeometry
+}   // namespace ns_NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData
 
 // @f4 0x1403903d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
@@ -1312,7 +1312,7 @@ void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t fl
 }   // namespace ns_BSParticleShaderSnowEmitter_scalar_deleting_dtor
 
 // @f4 0x1403906a0
-namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData {
+namespace ns_BSTArray_Clear_BSEffectShaderPropertyColorController {
 struct BSEffectShaderPropertyColorController;  // BSEffectShaderPropertyColorController
 
 // BSTArray<BSEffectShaderPropertyColorController*, BSTArrayHeapAllocator>
@@ -1330,10 +1330,10 @@ void BSEffectShaderPropertyColorControllerPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData
+}   // namespace ns_BSTArray_Clear_BSEffectShaderPropertyColorController
 
 // @f4 0x1403906d0
-namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_2 {
+namespace ns_BSTArray_Clear_BSEffectShaderPropertyFloatController {
 struct BSEffectShaderPropertyFloatController;  // BSEffectShaderPropertyFloatController
 
 // BSTArray<BSEffectShaderPropertyFloatController*, BSTArrayHeapAllocator>
@@ -1351,10 +1351,10 @@ void BSEffectShaderPropertyFloatControllerPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_2
+}   // namespace ns_BSTArray_Clear_BSEffectShaderPropertyFloatController
 
 // @f4 0x140390700
-namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_3 {
+namespace ns_BSTArray_Clear_BSLightingShaderPropertyColorController {
 struct BSLightingShaderPropertyColorController;  // BSLightingShaderPropertyColorController
 
 // BSTArray<BSLightingShaderPropertyColorController*, BSTArrayHeapAllocator>
@@ -1372,10 +1372,10 @@ void BSLightingShaderPropertyColorControllerPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_3
+}   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyColorController
 
 // @f4 0x140390730
-namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_4 {
+namespace ns_BSTArray_Clear_BSLightingShaderPropertyFloatController {
 struct BSLightingShaderPropertyFloatController;  // BSLightingShaderPropertyFloatController
 
 // BSTArray<BSLightingShaderPropertyFloatController*, BSTArrayHeapAllocator>
@@ -1393,10 +1393,10 @@ void BSLightingShaderPropertyFloatControllerPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_4
+}   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyFloatController
 
 // @f4 0x140390760
-namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_5 {
+namespace ns_BSTArray_Clear_BSLightingShaderPropertyUShortController {
 struct BSLightingShaderPropertyUShortController;  // BSLightingShaderPropertyUShortController
 
 // BSTArray<BSLightingShaderPropertyUShortController*, BSTArrayHeapAllocator>
@@ -1414,7 +1414,7 @@ void BSLightingShaderPropertyUShortControllerPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSShaderParticleGeometryData_5
+}   // namespace ns_BSTArray_Clear_BSLightingShaderPropertyUShortController
 
 // @f4 0x140390790
 namespace ns_BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_Clear {
@@ -1457,10 +1457,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1403907d0 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1403907d0() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class BSFixedString_dtor_
@@ -1470,11 +1470,11 @@ public:
     const char* data;
 };
 
-void BSFixedString_ctor_void(BSFixedString_dtor_* self) throw();
+void BSFixedString_ctor(BSFixedString_dtor_* self) throw();
 
 struct FixedStringDefault : BSFixedString_dtor_
 {
-    FixedStringDefault() throw() { BSFixedString_ctor_void(this); }
+    FixedStringDefault() throw() { BSFixedString_ctor(this); }
 };
 
 class Member_TESTexture_ctor
@@ -1517,7 +1517,7 @@ public:
     }
     virtual ~BGSShaderParticleGeometryData();
 
-    BSTArray_1403907d0<float> array;        // 0x20
+    LocalBSTArray<float> array;        // 0x20
     Member_TESTexture_ctor member;            // 0x38
     FixedStringDefault name;      // 0x48
 };
@@ -1754,41 +1754,41 @@ void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
 }   // namespace ns_BSParticleShaderCubeEmitter_SetCompositeOffsetVector
 
 // @f4 0x140390a40
-namespace ns_BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_u_int {
+namespace ns_BGSShaderParticleGeometryData_SetData_uint {
 struct Entry {
   uint32_t value;
   uint32_t unk04;
 };
 
-void BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_u_int(void *object, uint32_t index, uint32_t value) {
+void BGSShaderParticleGeometryData_SetData_uint(void *object, uint32_t index, uint32_t value) {
   char *bytes = static_cast<char *>(object);
   Entry *entries = *reinterpret_cast<Entry **>(bytes + 0x20);
   entries[index].value = value;
 }
-}   // namespace ns_BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_u_int
+}   // namespace ns_BGSShaderParticleGeometryData_SetData_uint
 
 // @f4 0x140390a50
-namespace ns_BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float {
-struct BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float_Entry
+namespace ns_BGSShaderParticleGeometryData_SetData_float {
+struct BGSShaderParticleGeometryData_SetData_float_Entry
 {
     float    value;
     uint32_t unk04;
 };
 
 // Reasoned: sets the value of entry i.
-struct BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float_Table
+struct BGSShaderParticleGeometryData_SetData_float_Table
 {
-    void BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float(uint32_t index, float value);
+    void BGSShaderParticleGeometryData_SetData_float(uint32_t index, float value);
 
     uint8_t              unk00[0x20];
-    BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float_Entry* entries; // 0x20
+    BGSShaderParticleGeometryData_SetData_float_Entry* entries; // 0x20
 };
 
-void BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float_Table::BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float(uint32_t index, float value)
+void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometryData_SetData_float(uint32_t index, float value)
 {
     entries[index].value = value;
 }
-}   // namespace ns_BGSShaderParticleGeometryData_SetData_BGSShaderParticleGeometryData_DataID_float
+}   // namespace ns_BGSShaderParticleGeometryData_SetData_float
 
 // @f4 0x140390a80
 namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter {

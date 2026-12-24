@@ -1,4 +1,8 @@
 // Functions of bsshader/shaders/BSParticleShaderEmitter in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -6,6 +10,7 @@
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <type_traits>
+#include "NiTransform.h"
 #include <new>
 #include <stdint.h>
 
@@ -265,7 +270,7 @@ public:
 
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
 extern const NiRTTI BSEffectShaderProperty_ms_RTTI;
-extern const char string_3503[];
+extern const char str_Bip[];
 const char* BSFixedString_QString(const BSFixedString* name);
 
 // src: PC_PDB_2019, emitter classes and geometry source array
@@ -385,7 +390,7 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
             return;
 
         const char* name = BSFixedString_QString(&node->m_kName);
-        if (name && strncmp(name, string_3503, 3) == 0)
+        if (name && strncmp(name, str_Bip, 3) == 0)
             return;
         if (apFilterFn && apFilterFn(node->m_kName))
             return;
@@ -613,6 +618,172 @@ void Walker::BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uin
 }
 }   // namespace ns_BSParticleShaderCollisionEmitter_CollectObjects
 
+// @f4 0x14284af60
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSParticleShaderCollisionEmitter_Generate {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+namespace BSRandom {
+unsigned int UnsignedInt(unsigned int aMax);
+float Float0To1();
+float Float(float aMin, float aMax);
+} // namespace BSRandom
+
+static inline float randomSigned() { return BSRandom::Float(-1.0f, 1.0f); }
+
+class NiNode;
+class NiAVObject;
+template <class T> class NiPointer;
+
+template <> class NiPointer<NiNode> {
+  public:
+    NiNode *m_pObject;
+};
+
+template <class T> class NiTObjectArray {
+  public:
+    const void *operations;
+    T *m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+class NiAVObject {
+  public:
+    unsigned char objectState[0x28];
+    NiNode *m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    unsigned char worldState[0x70];
+};
+
+class NiNode : public NiAVObject {
+  public:
+    NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
+};
+
+class BSParticleShaderCollisionEmitter {
+  public:
+    virtual bool Generate(bool, NiPoint3 &, NiPoint3 &);
+    unsigned char emitterState[0xed8];
+    NiTObjectArray<NiPointer<NiNode>> Objects;
+};
+
+// src: PC_PDB_2019 0x14284af60
+bool BSParticleShaderCollisionEmitter::Generate(bool abWorldSpace, NiPoint3 &arOutPosition,
+                                                NiPoint3 &arOutNormal) {
+    if (Objects.m_usSize > 0u) {
+        NiNode *node;
+        do {
+            const unsigned draw = BSRandom::UnsignedInt(~0u);
+            const auto &list = Objects;
+            node = list.m_pBase[draw % list.m_usSize].m_pObject;
+        } while (!node);
+
+        if (node->m_kChildren.m_usESize > 0u && node->m_pkParent) {
+            const NiNode *parent = node->m_pkParent;
+            const float nodeWeight = BSRandom::Float0To1();
+            const float parentWeight = 1.0f - nodeWeight;
+            const NiPoint3 weightedParent = parent->m_kWorld.m_Translate * parentWeight;
+            const NiPoint3 weightedNode = node->m_kWorld.m_Translate * nodeWeight;
+            arOutPosition = NiPoint3(weightedNode.x + weightedParent.x, weightedParent.y + weightedNode.y,
+                                     weightedNode.z + weightedParent.z);
+
+            arOutNormal = NiPoint3(randomSigned(), 0.0f, randomSigned());
+            arOutNormal.Unitize();
+            arOutNormal = node->m_kWorld.m_Rotate * arOutNormal;
+        } else {
+            arOutPosition = node->m_kWorld.m_Translate;
+            arOutNormal = NiPoint3(randomSigned(), randomSigned(), randomSigned());
+            arOutNormal.Unitize();
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSParticleShaderCollisionEmitter_Generate
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x14284b220
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_BSParticleShaderRayEmitter_Generate {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+class NiAVObject {
+public:
+    unsigned char objectState[0x70];
+    NiTransform m_kWorld;
+};
+
+template <class T> class NiPointer {
+public:
+    T* m_pObject;
+};
+
+namespace BSRandom {
+    float Float0To1();
+    float Float(float aMin, float aMax);
+}
+
+class BSParticleShaderRayEmitter {
+public:
+    unsigned char emitterState[0xed8];
+    NiPointer<NiAVObject> spObject;
+    float fRayLength;
+
+    virtual bool Generate(bool abWorldSpace, NiPoint3& arOutPosition, NiPoint3& arOutNormal);
+};
+
+// src: PC_PDB_2019 0x14284b220
+bool BSParticleShaderRayEmitter::Generate(bool abWorldSpace, NiPoint3& arOutPosition, NiPoint3& arOutNormal) {
+    NiAVObject* pObject = spObject.m_pObject;
+    if (pObject) {
+        float fy = BSRandom::Float0To1() * fRayLength;
+        arOutPosition.x = 0.0f;
+        arOutPosition.y = fy;
+        arOutPosition.z = 0.0f;
+        float fz = BSRandom::Float(-1.0f, 1.0f);
+        float fx = BSRandom::Float(-1.0f, 1.0f);
+        arOutNormal.x = fx;
+        arOutNormal.y = 0.0f;
+        arOutNormal.z = fz;
+        arOutNormal.Unitize();
+        if (abWorldSpace) {
+            const NiTransform& world = pObject->m_kWorld;
+            __declspec(align(16)) NiPoint3A translate(world.m_Translate);
+            const float y = arOutPosition.y;
+            __declspec(align(16)) NiPoint3A rotated;
+            rotated.x = world.m_Rotate.m_pEntry[0].v.x * arOutPosition.x
+                      + world.m_Rotate.m_pEntry[1].v.x * y
+                      + world.m_Rotate.m_pEntry[2].v.x * arOutPosition.z;
+            rotated.y = world.m_Rotate.m_pEntry[0].v.y * arOutPosition.x
+                      + world.m_Rotate.m_pEntry[1].v.y * y
+                      + world.m_Rotate.m_pEntry[2].v.y * arOutPosition.z;
+            rotated.z = world.m_Rotate.m_pEntry[0].v.z * arOutPosition.x
+                      + world.m_Rotate.m_pEntry[1].v.z * y
+                      + world.m_Rotate.m_pEntry[2].v.z * arOutPosition.z;
+            translate += NiPoint3A(_mm_mul_ps(_mm_set1_ps(world.m_fScale), rotated));
+            arOutPosition = translate;
+            arOutNormal = world.m_Rotate * arOutNormal;
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSParticleShaderRayEmitter_Generate
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
 // @f4 0x14284b470
 namespace ns_BSParticleShaderCubeEmitter_Generate {
 class BSParticleShaderCubeEmitter;
@@ -624,69 +795,69 @@ bool BSParticleShaderCubeEmitter_Generate(const BSParticleShaderCubeEmitter*)
 }   // namespace ns_BSParticleShaderCubeEmitter_Generate
 
 // @f4 0x14284b480
-namespace ns_lambda_632482ae_ctor {
+namespace ns_BSParticleShaderEmitter_lambda_632482ae_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_632482ae_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSParticleShaderEmitter_lambda_632482ae_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_632482ae_ctor
+}   // namespace ns_BSParticleShaderEmitter_lambda_632482ae_ctor
 
 // @f4 0x14284b490
-namespace ns_lambda_632482ae_operator_call {
+namespace ns_BSParticleShaderEmitter_lambda_632482ae_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_23;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_TES_2(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor14284b490 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_632482ae_operator_call(void* const* object);
+    bool BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* object);
 };
 
-bool Visitor14284b490::lambda_632482ae_operator_call(void* const* object)
+bool LocalVisitor::BSParticleShaderEmitter_lambda_632482ae_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_632482ae_operator_call
+}   // namespace ns_BSParticleShaderEmitter_lambda_632482ae_operator_call
 
 // @f4 0x14284b520
-namespace ns_lambda_d0450b14_operator_call {
+namespace ns_BSParticleShaderEmitter_lambda_d0450b14_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_d0450b14_operator_call(void*, void** handle)
+bool BSParticleShaderEmitter_lambda_d0450b14_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_d0450b14_operator_call
+}   // namespace ns_BSParticleShaderEmitter_lambda_d0450b14_operator_call
 
 // @f4 0x14284b540
-namespace ns_lambda_d0450b14_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_d0450b14_helper_func_cdecl(void* apArg)
+bool BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_d0450b14_helper_func_cdecl
+}   // namespace ns_BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl
 
 // @f4 0x14284b570
-namespace ns_BSTArray_Add_BSFlattenedBoneRef_BSFlattenedBoneRef {
+namespace ns_BSTArray_Add_BonePair {
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -698,9 +869,9 @@ struct VObject2 {
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
-void BSTArray_ConstructItems_u_int_u_int_BSFlattenedBoneRef_BSFlattenedBoneRef(__int64, int, int, __int64, __int64);
+void BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(__int64, int, int, __int64, __int64);
 
-int BSTArray_Add_BSFlattenedBoneRef_BSFlattenedBoneRef(__int64 obj, __int64 obj2, __int64 obj3)
+int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
 {
     struct Locals {
         __int64 first;
@@ -738,7 +909,7 @@ int BSTArray_Add_BSFlattenedBoneRef_BSFlattenedBoneRef(__int64 obj, __int64 obj2
         value4 = *(int*)((char*)obj2 + 8);
         value5 = (__int64)&locals.sixth;
         locals.seventh = value4;
-        BSTArray_ConstructItems_u_int_u_int_BSFlattenedBoneRef_BSFlattenedBoneRef(obj, result, 1, value5, (__int64)&locals.third);
+        BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, result, 1, value5, (__int64)&locals.third);
     }
     __int64 ptr3 = *(__int64*)obj2;
     if (ptr3 != 0) {
@@ -755,23 +926,23 @@ int BSTArray_Add_BSFlattenedBoneRef_BSFlattenedBoneRef(__int64 obj, __int64 obj2
     }
     return result;
 }
-}   // namespace ns_BSTArray_Add_BSFlattenedBoneRef_BSFlattenedBoneRef
+}   // namespace ns_BSTArray_Add_BonePair
 
 // @f4 0x14284b710
-namespace ns_BSTArray_ctor_BSParticleShaderEmitter {
+namespace ns_BSTArray_ctor_BSParticleShaderGeometryEmitter {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_BSParticleShaderEmitter: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BSParticleShaderEmitter(void* array)
+// BSTArray_ctor_BSParticleShaderGeometryEmitter: construct the array allocator and base, then return it.
+void* BSTArray_ctor_BSParticleShaderGeometryEmitter(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_ctor_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284b7c0
 namespace ns_BSParticleShaderGeometryEmitter_EmissionSource_ctor {
@@ -806,7 +977,7 @@ EmissionSource::EmissionSource() : geometry(0)
 }   // namespace ns_BSParticleShaderGeometryEmitter_EmissionSource_ctor
 
 // @f4 0x14284b800
-namespace ns_BSTArray_dtor_BSParticleShaderEmitter {
+namespace ns_BSTArray_dtor_BSParticleShaderGeometryEmitter {
 struct Resource;
 struct ResourceEntry {
     uint64_t key;
@@ -830,7 +1001,7 @@ void BSTArrayHeapAllocator_Deallocate(ResourceStorage*);
 void BSTArrayBase_dtor(uint32_t*);
 void BSTArrayHeapAllocator_dtor(ResourceStorage*);
 
-void BSTArray_dtor_BSParticleShaderEmitter(ResourceArray* array)
+void BSTArray_dtor_BSParticleShaderGeometryEmitter(ResourceArray* array)
 {
     ResourceEntry* entry = array->storage.entries;
     if (entry) {
@@ -848,7 +1019,7 @@ void BSTArray_dtor_BSParticleShaderEmitter(ResourceArray* array)
     BSTArrayBase_dtor(&array->count);
     return BSTArrayHeapAllocator_dtor(&array->storage);
 }
-}   // namespace ns_BSTArray_dtor_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_dtor_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284b870
 namespace ns_BSFlattenedBoneSmartRef_dtor {
@@ -1017,7 +1188,7 @@ void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1
 }   // namespace ns_BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor
 
 // @f4 0x14284ba00
-namespace ns_BSTArray_Add_BSParticleShaderEmitter {
+namespace ns_BSTArray_Add_EmissionSource {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1059,10 +1230,10 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Adds a default-constructed source and returns its index.
     // src: PC_PDB_2019 0x14284ba00 (BSTArray<BSParticleShaderGeometryEmitter::EmissionSource,BSTArrayHeapAllocator>::Add)
-    uint32_t BSTArray_Add_BSParticleShaderEmitter();
+    uint32_t BSTArray_Add_EmissionSource();
 };
 
-uint32_t Unknown_Array::BSTArray_Add_BSParticleShaderEmitter()
+uint32_t Unknown_Array::BSTArray_Add_EmissionSource()
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1074,7 +1245,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSParticleShaderEmitter()
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_Add_EmissionSource
 
 // @f4 0x14284baa0
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty {
@@ -1209,7 +1380,7 @@ unsigned int NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::
 }   // namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty
 
 // @f4 0x14284bb80
-namespace ns_BSTArray_AddUninitialized_BSParticleShaderEmitter {
+namespace ns_BSTArray_AddUninitialized_BonePair {
 struct BSParticleShaderGeometryEmitter_BonePair;  // BSParticleShaderGeometryEmitter::BonePair
 
 // BSTArray<BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAllocator>
@@ -1224,10 +1395,10 @@ uint32_t BSParticleShaderGeometryEmitter_BonePairArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSParticleShaderGeometryEmitter::BonePair) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_AddUninitialized_BonePair
 
 // @f4 0x14284bbc0
-namespace ns_BSTArray_AddUninitialized_BSParticleShaderEmitter_2 {
+namespace ns_BSTArray_AddUninitialized_EmissionSource {
 struct BSParticleShaderGeometryEmitter_EmissionSource;  // BSParticleShaderGeometryEmitter::EmissionSource
 
 // BSTArray<BSParticleShaderGeometryEmitter::EmissionSource, BSTArrayHeapAllocator>
@@ -1242,10 +1413,10 @@ uint32_t BSParticleShaderGeometryEmitter_EmissionSourceArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSParticleShaderGeometryEmitter::EmissionSource) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSParticleShaderEmitter_2
+}   // namespace ns_BSTArray_AddUninitialized_EmissionSource
 
 // @f4 0x14284bca0
-namespace ns_BSTArray_Clear_BSParticleShaderEmitter {
+namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter {
 extern "C" void BSParticleShaderGeometryEmitter_BonePair_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
 struct Elem {
@@ -1260,7 +1431,7 @@ struct Arr {
     uint32_t unk14;
     uint32_t size;
 };
-void BSTArray_Clear_BSParticleShaderEmitter(Arr* arr, bool freeMem) {
+void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool freeMem) {
     Elem* p = arr->data;
     if (p) {
         uint32_t n = arr->size;
@@ -1278,7 +1449,7 @@ void BSTArray_Clear_BSParticleShaderEmitter(Arr* arr, bool freeMem) {
         arr->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284bd10
 namespace ns_BSFlattenedBoneSmartRef_ClearRef {
@@ -1360,7 +1531,7 @@ void NiTNewInterface_NiPointer_NiNode_Deallocate(RefCounted** items)
 }   // namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate
 
 // @f4 0x14284be60
-namespace ns_BSTArray_DestructItems_BSParticleShaderEmitter {
+namespace ns_BSTArray_DestructItems_BSParticleShaderGeometryEmitter {
 void BSParticleShaderGeometryEmitter_BonePair_dtor(void* entry);
 
 struct EntryArrayOwner
@@ -1368,7 +1539,7 @@ struct EntryArrayOwner
     uint8_t* entries;
 };
 
-void BSTArray_DestructItems_BSParticleShaderEmitter(EntryArrayOwner* owner, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BSParticleShaderGeometryEmitter(EntryArrayOwner* owner, uint32_t index, uint32_t count)
 {
     uint8_t* entry = owner->entries + ((uint64_t)index << 5);
     for (uint32_t i = 0; i < count; ++i)
@@ -1377,7 +1548,7 @@ void BSTArray_DestructItems_BSParticleShaderEmitter(EntryArrayOwner* owner, uint
         entry += 0x20;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_DestructItems_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284bfc0
 namespace ns_BSFlattenedBoneRef_GetParent {
@@ -1600,7 +1771,7 @@ struct BSFlattenedBoneSmartRef {
     NiPoint3 const& GetWorldTranslate() const;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x14284c1e0
 NiPoint3 const& BSFlattenedBoneSmartRef::GetWorldTranslate() const
@@ -1614,7 +1785,7 @@ NiPoint3 const& BSFlattenedBoneSmartRef::GetWorldTranslate() const
         }
         return tree->rootTranslate;
     }
-    return NiPoint3_ZERO_2;
+    return NiPoint3_ZERO;
 }
 }   // namespace ns_BSFlattenedBoneSmartRef_GetWorldTranslate
 
@@ -1636,23 +1807,23 @@ void BSFlattenedBoneSmartRef_IncRef(Counted** holder)
 }   // namespace ns_BSFlattenedBoneSmartRef_IncRef
 
 // @f4 0x14284c3d0
-namespace ns_BSTArray_SetAllocSize_BSParticleShaderEmitter {
+namespace ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_BSParticleShaderEmitter(uint32_t count);
+    void BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSParticleShaderEmitter(uint32_t count)
+void Array::BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 32);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BSParticleShaderEmitter
+}   // namespace ns_BSTArray_SetAllocSize_BSParticleShaderGeometryEmitter
 
 // @f4 0x14284c410
 namespace ns_NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt {
@@ -1692,9 +1863,9 @@ public:
 };
 
 extern "C" {
-	extern unsigned int NiTArray_local_static_guard_7;
+	extern unsigned int NiTArray_local_static_guard_NiNode;
 	extern NiPointer<NiNode> NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
-	void atexit_NiTArray_tcmp_BSParticleShaderEmitter();
+	void atexit_NiTArray_tcmp_NiNode();
 	int atexit_atonexit(void (*)());
 }
 
@@ -1714,10 +1885,10 @@ public:
 // src: PC_PDB_2019 0x14284c410
 void NiTArrayNiNode::SetAt(unsigned int uiIndex, const NiPointer<NiNode>& element)
 {
-	if (!(NiTArray_local_static_guard_7 & 1)) {
-		NiTArray_local_static_guard_7 |= 1;
+	if (!(NiTArray_local_static_guard_NiNode & 1)) {
+		NiTArray_local_static_guard_NiNode |= 1;
 		NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp.m_pObject = 0;
-		atexit_atonexit(atexit_NiTArray_tcmp_BSParticleShaderEmitter);
+		atexit_atonexit(atexit_NiTArray_tcmp_NiNode);
 	}
 	if (uiIndex >= m_usSize) {
 		m_usSize = (unsigned short)(uiIndex + 1);
@@ -1776,7 +1947,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter
 
 // @f4 0x142c09580
-namespace ns_atexit_NiTArray_tcmp_BSParticleShaderEmitter {
+namespace ns_atexit_NiTArray_tcmp_NiNode {
 struct RefObject
 {
     virtual ~RefObject();
@@ -1785,10 +1956,10 @@ struct RefObject
 };
 extern RefObject* NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
 
-void atexit_NiTArray_tcmp_BSParticleShaderEmitter()
+void atexit_NiTArray_tcmp_NiNode()
 {
     RefObject* object = NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt_tcmp;
     if (object && _InterlockedDecrement(&object->refs) == 0)
         object->DeleteThis();
 }
-}   // namespace ns_atexit_NiTArray_tcmp_BSParticleShaderEmitter
+}   // namespace ns_atexit_NiTArray_tcmp_NiNode

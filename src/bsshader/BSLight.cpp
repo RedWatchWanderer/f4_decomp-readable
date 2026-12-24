@@ -54,7 +54,7 @@ struct NiPoint3A {
   float x, y, z, w;
   NiPoint3A(const NiPoint3 &p) throw() : x(p.x), y(p.y), z(p.z) {}
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 template <class T> struct BSTArray {
   BSTArrayHeapAllocator allocator;
@@ -174,7 +174,7 @@ public:
 
 // src: PC_PDB_2019 0x14285a930
 BSLight::BSLight()
-    : fLODDimmer(0), fLuminance(0), usFrustumCull(0), bPointPosition(NiPoint3_ZERO_2), kGeomListFence(0),
+    : fLODDimmer(0), fLuminance(0), usFrustumCull(0), bPointPosition(NiPoint3_ZERO), kGeomListFence(0),
       pPortalGraph(0), pCullingProcess(0), uiAddFadeNodeLock(0), bPointLight(false), bAmbientLight(false),
       bDynamicLight(false), bPortalStrict(false), bShowDebugTexture(false), bAffectLand(true), bAffectWater(false),
       bLODFade(true), bSpecular(true), bAttenuationOnly(false), bIgnoreRoughness(false), bIgnoreRim(false),
@@ -352,14 +352,14 @@ struct NiPoint3 {
     return *this;
   }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound {
   NiPoint3 center;
   union {
     float radius;
     int radiusBits;
   };
-  NiBound() : center(NiPoint3_ZERO_2), radiusBits(0) {}
+  NiBound() : center(NiPoint3_ZERO), radiusBits(0) {}
 };
 struct MultiBoundVolume;
 struct VolumeMethods {
@@ -443,42 +443,42 @@ void BSLight_ParseObjectAddRadius(Traversal *traversal, SceneObject *object, voi
 }   // namespace ns_BSLight_ParseObjectAddRadius
 
 // @f4 0x14285e8f0
-namespace ns_lambda_3aef1a35_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSLight_lambda_3aef1a35_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3aef1a35_operator_call(unsigned int* apValue, void** appObject)
+bool BSLight_lambda_3aef1a35_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3aef1a35_operator_call
+}   // namespace ns_BSLight_lambda_3aef1a35_operator_call
 
 // @f4 0x14285e980
-namespace ns_lambda_df1b9a7f_operator_call {
+namespace ns_BSLight_lambda_df1b9a7f_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_df1b9a7f_operator_call(void*, void** handle)
+bool BSLight_lambda_df1b9a7f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_df1b9a7f_operator_call
+}   // namespace ns_BSLight_lambda_df1b9a7f_operator_call
 
 // @f4 0x14285e9a0
-namespace ns_lambda_df1b9a7f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSLight_lambda_df1b9a7f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_df1b9a7f_helper_func_cdecl(void* apArg)
+bool BSLight_lambda_df1b9a7f_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_df1b9a7f_helper_func_cdecl
+}   // namespace ns_BSLight_lambda_df1b9a7f_helper_func_cdecl
 
 // @f4 0x14285e9d0
 namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Add_BSMultiBoundRoom {
@@ -502,15 +502,15 @@ uint32_t BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Add_BSMultiBoundRoom(Po
 }   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Add_BSMultiBoundRoom
 
 // @f4 0x14285ea60
-namespace ns_Find_BSLight {
+namespace ns_Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BSLight(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom(void* const& item, uint32_t startIndex) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSLight(void* const& item, uint32_t startIndex) const
+int32_t BSTPointerArray::Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom(void* const& item, uint32_t startIndex) const
 {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < size && index == -1; ++i) {
@@ -520,7 +520,7 @@ int32_t BSTPointerArray::Find_BSLight(void* const& item, uint32_t startIndex) co
     }
     return index;
 }
-}   // namespace ns_Find_BSLight
+}   // namespace ns_Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom
 
 // @f4 0x14285eab0
 namespace ns_Find_BSMultiBoundNode_BSTArrayHeapAllocator_BSMultiBoundRoom {
@@ -774,11 +774,11 @@ struct CurrentEntryOwner
 	ListEntry* m_current;  // 18
 
 	void* FadeNodeListT_NiPointer_BSFadeNode_dtor();
-	void* NiTPointerListBase_RemoveAll_BSLight();
+	void* NiTPointerListBase_RemoveAll_BSFadeNode();
 };
 
 // Drops the current entry's pointer at +0x10 (set to null, the old object released), hands the entry to the list at
-// +0x10, then NiTPointerListBase_RemoveAll_BSLight on this.
+// +0x10, then NiTPointerListBase_RemoveAll_BSFadeNode on this.
 void* CurrentEntryOwner::FadeNodeListT_NiPointer_BSFadeNode_dtor()
 {
 	ListEntry* entry = m_current;
@@ -788,7 +788,7 @@ void* CurrentEntryOwner::FadeNodeListT_NiPointer_BSFadeNode_dtor()
 		old->DecRefCount();
 	}
 	m_list.BSPointerAllocator_Deallocate(entry);
-	return NiTPointerListBase_RemoveAll_BSLight();
+	return NiTPointerListBase_RemoveAll_BSFadeNode();
 }
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_dtor
 
@@ -835,7 +835,7 @@ void* BSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSLight_scalar_deleting_dtor
 
 // @f4 0x14285ee70
-namespace ns_NiTPointerListBase_AddHead_NiPointer_BSFadeNode {
+namespace ns_NiTPointerListBase_AddHead_BSFadeNode {
 // Allocates one list node from the owner's pool at +0x10.  src: reasoned name
 extern "C" void* BSPointerAllocator_Allocate(void* pool);
 
@@ -867,7 +867,7 @@ struct Owner {
 };
 
 // Pushes a new node holding the value onto the front of the list.  src: reasoned name
-void NiTPointerListBase_AddHead_NiPointer_BSFadeNode(Owner* self, Ref** value)
+void NiTPointerListBase_AddHead_BSFadeNode(Owner* self, Ref** value)
 {
     Node* node = (Node*)BSPointerAllocator_Allocate((char*)self + 0x10);
 
@@ -893,10 +893,10 @@ void NiTPointerListBase_AddHead_NiPointer_BSFadeNode(Owner* self, Ref** value)
     self->count++;
     self->head = node;
 }
-}   // namespace ns_NiTPointerListBase_AddHead_NiPointer_BSFadeNode
+}   // namespace ns_NiTPointerListBase_AddHead_BSFadeNode
 
 // @f4 0x14285ef60
-namespace ns_NiTPointerListBase_AddTail_NiPointer_BSFadeNode {
+namespace ns_NiTPointerListBase_AddTail_BSFadeNode {
 struct RefObject {
     virtual void slot0();
     virtual void DeleteThis();
@@ -918,7 +918,7 @@ struct List {
 extern ListNode* BSPointerAllocator_Allocate(unsigned int* pool);
 
 // Appends a node holding a counted reference to the list.
-void NiTPointerListBase_AddTail_NiPointer_BSFadeNode(List* list, RefObject** value)
+void NiTPointerListBase_AddTail_BSFadeNode(List* list, RefObject** value)
 {
     ListNode* node = BSPointerAllocator_Allocate(&list->count);
     RefObject* old = node->item;
@@ -945,7 +945,7 @@ void NiTPointerListBase_AddTail_NiPointer_BSFadeNode(List* list, RefObject** val
     ++list->count;
     list->tail = node;
 }
-}   // namespace ns_NiTPointerListBase_AddTail_NiPointer_BSFadeNode
+}   // namespace ns_NiTPointerListBase_AddTail_BSFadeNode
 
 // @f4 0x14285eff0
 namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence {
@@ -1033,7 +1033,7 @@ void FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence(Manager_FadeNodeListT_N
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DeleteAfterFence
 
 // @f4 0x14285f090
-namespace ns_NiTPointerListBase_DeleteItem_NiTListItem_NiPointer_BSFadeNode {
+namespace ns_NiTPointerListBase_DeleteItem_BSFadeNode {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1089,12 +1089,12 @@ struct EntryListOwner
 	void* m_unk08;  // 08
 	EntryList m_list;  // 10
 
-	void NiTPointerListBase_DeleteItem_NiTListItem_NiPointer_BSFadeNode(ListEntry* a_entry);
+	void NiTPointerListBase_DeleteItem_BSFadeNode(ListEntry* a_entry);
 };
 
 // Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
 // +0x10.
-void EntryListOwner::NiTPointerListBase_DeleteItem_NiTListItem_NiPointer_BSFadeNode(ListEntry* a_entry)
+void EntryListOwner::NiTPointerListBase_DeleteItem_BSFadeNode(ListEntry* a_entry)
 {
 	NiRefObject* old = a_entry->m_object10.m_object;
 	if (old) {
@@ -1103,7 +1103,7 @@ void EntryListOwner::NiTPointerListBase_DeleteItem_NiTListItem_NiPointer_BSFadeN
 	}
 	m_list.BSPointerAllocator_Deallocate(a_entry);
 }
-}   // namespace ns_NiTPointerListBase_DeleteItem_NiTListItem_NiPointer_BSFadeNode
+}   // namespace ns_NiTPointerListBase_DeleteItem_BSFadeNode
 
 // @f4 0x14285f0e0
 namespace ns_FadeNodeListT_NiPointer_BSFadeNode_DetachFence {
@@ -1344,7 +1344,7 @@ extern "C" void NiTListBase_MoveToBefore(List* self, Node* node, Node* pos)
 }   // namespace ns_NiTListBase_MoveToBefore
 
 // @f4 0x14285f2a0
-namespace ns_NiTPointerListBase_NewItem_BSLight {
+namespace ns_NiTPointerListBase_NewItem_BSFadeNode {
 struct Object;
 
 struct Object
@@ -1355,11 +1355,11 @@ struct Object
 
 void* BSPointerAllocator_Allocate(void*) throw();
 
-void NiTPointerListBase_NewItem_BSLight(Object* apArg1)
+void NiTPointerListBase_NewItem_BSFadeNode(Object* apArg1)
 {
     BSPointerAllocator_Allocate(&apArg1->m10);
 }
-}   // namespace ns_NiTPointerListBase_NewItem_BSLight
+}   // namespace ns_NiTPointerListBase_NewItem_BSFadeNode
 
 // @f4 0x14285f2b0
 namespace ns_BSDFLightShader_QBoxShape {
@@ -1465,7 +1465,7 @@ void BSTArray_BSLight_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first
 }   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Remove
 
 // @f4 0x14285f5a0
-namespace ns_NiTPointerListBase_RemoveAll_BSLight {
+namespace ns_NiTPointerListBase_RemoveAll_BSFadeNode {
 // Ref-counted object; the release path is the engine's
 // DecRefCount(): atomic decrement, DeleteThis() at zero.
 struct NiRefObject
@@ -1506,7 +1506,7 @@ struct NiTList
 extern void BSPointerAllocator_Deallocate(NiTListPool* pool, NiTListItem* item);
 
 // src: reasoned name (list node storage)
-void NiTPointerListBase_RemoveAll_BSLight(NiTList* list)
+void NiTPointerListBase_RemoveAll_BSFadeNode(NiTList* list)
 {
     NiTListItem* next = list->m_pkFirst;
     while (next)
@@ -1528,7 +1528,7 @@ void NiTPointerListBase_RemoveAll_BSLight(NiTList* list)
     list->m_pkFirst = 0;
     list->m_pkLast = 0;
 }
-}   // namespace ns_NiTPointerListBase_RemoveAll_BSLight
+}   // namespace ns_NiTPointerListBase_RemoveAll_BSFadeNode
 
 // @f4 0x14285f610
 namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_RemoveFast {
@@ -1593,14 +1593,14 @@ void BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast(PointerArray* array, uin
 }   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14285f860
-namespace ns_NiTPointerListBase_RemovePos_BSLight {
+namespace ns_NiTPointerListBase_RemovePos_NiPointer {
 // src: PC_PDB_2019 0x14285f860 (declaration types; members are read and written at byte offsets)
 
 void BSPointerAllocator_Deallocate(uint8_t*, uint8_t*);
-void NiTPointerListBase_RemoveHead_BSLight();
-void NiTPointerListBase_RemoveTail_BSLight();
+void NiTPointerListBase_RemoveHead_NiPointer();
+void NiTPointerListBase_RemoveTail_NiPointer();
 
-uint8_t* NiTPointerListBase_RemovePos_BSLight(uint8_t* self, uint8_t* a1, uint8_t* a2)
+uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint8_t* a2)
 {
     uint64_t v0;
     uint64_t v1;
@@ -1617,12 +1617,12 @@ uint8_t* NiTPointerListBase_RemovePos_BSLight(uint8_t* self, uint8_t* a1, uint8_
     t0 = *(uint64_t*)(a2);
     if ((t0 == *(uint64_t*)(self))) {
         *(uint64_t*)(a2) = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-        NiTPointerListBase_RemoveHead_BSLight();
+        NiTPointerListBase_RemoveHead_NiPointer();
         return a1;
     } else {
         if ((t0 == *(uint64_t*)(self + 0x8))) {
             *(uint64_t*)(a2) = (uint64_t)0;
-            NiTPointerListBase_RemoveTail_BSLight();
+            NiTPointerListBase_RemoveTail_NiPointer();
             return a1;
         } else {
             t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
@@ -1678,7 +1678,7 @@ uint8_t* NiTPointerListBase_RemovePos_BSLight(uint8_t* self, uint8_t* a1, uint8_
         }
     }
 }
-}   // namespace ns_NiTPointerListBase_RemovePos_BSLight
+}   // namespace ns_NiTPointerListBase_RemovePos_NiPointer
 
 // @f4 0x142c09da0
 namespace ns_atexit_BSLight_spFadeNodeListFenceObject {

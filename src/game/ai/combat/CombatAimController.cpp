@@ -1,4 +1,8 @@
 // Functions of game/ai/combat/CombatAimController in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -8,28 +12,33 @@
 #include <new>
 #include "NiRefObject.h"
 #include <string.h>
+#include "NiPoint2.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "Actor.h"
+#include "AITimer.h"
 #include "BSTArray.h"
 #include <atomic>
+#include "BSSpinLock.h"
+#include <DirectXMath.h>
 
 // @f4 0x140fef050
-namespace ns_lambda_3917b636_operator_call_CombatAimController {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAimController_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatAimController(unsigned int* apValue, void** appObject)
+bool CombatAimController_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatAimController
+}   // namespace ns_CombatAimController_lambda_3917b636_operator_call
 
 // @f4 0x140fef0a0
-namespace ns_lambda_4b841932_operator_call_CombatAimController {
+namespace ns_CombatAimController_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -37,23 +46,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatAimController(void* context, ManagedObject* const& object)
+bool CombatAimController_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatAimController
+}   // namespace ns_CombatAimController_lambda_4b841932_operator_call
 
 // @f4 0x140fef280
 namespace ns_CombatAimController_dtor {
@@ -79,21 +88,21 @@ extern "C" void CombatAimController_dtor(void* self)
 namespace ns_CombatAimController_CheckAim_NiPoint3 {
 class CombatAimController;
 
-bool CombatAimController_CheckAim_NiPoint3(const CombatAimController*)
+bool CombatAimController_CheckAim(const CombatAimController*)
 {
     return true;
 }
 }   // namespace ns_CombatAimController_CheckAim_NiPoint3
 
 // @f4 0x140fef460
-namespace ns_CombatAimController_CheckAim_NiPoint3_NiPoint3 {
+namespace ns_CombatAimController_CheckAim_NiPoint3_2 {
 class CombatAimController;
 
-bool CombatAimController_CheckAim_NiPoint3_NiPoint3(const CombatAimController*)
+bool CombatAimController_CheckAim_2(const CombatAimController*)
 {
     return true;
 }
-}   // namespace ns_CombatAimController_CheckAim_NiPoint3_NiPoint3
+}   // namespace ns_CombatAimController_CheckAim_NiPoint3_2
 
 // @f4 0x140fef470
 namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3 {
@@ -115,14 +124,14 @@ public:
 	virtual void V9(unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance_NiPoint3(Object* apThis, void*, unsigned __int64 auiArg2)
+void CombatAimController_CheckAim_ActorStance(Object* apThis, void*, unsigned __int64 auiArg2)
 {
 	apThis->V9(auiArg2);
 }
 }   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3
 
 // @f4 0x140fef480
-namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_NiPoint3 {
+namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2 {
 class Object;
 
 class Object
@@ -140,14 +149,14 @@ public:
 	virtual void V8(unsigned __int64, unsigned __int64);
 };
 
-void CombatAimController_CheckAim_ActorStance_NiPoint3_NiPoint3(Object* apThis, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+void CombatAimController_CheckAim_ActorStance_2(Object* apThis, void*, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	apThis->V8(auiArg2, auiArg3);
 }
-}   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_NiPoint3
+}   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_2
 
 // @f4 0x140fef4a0
-namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_TESObjectREFR {
+namespace ns_CombatAimController_CheckAim_TESObjectREFR {
 class Object;
 struct Arg3;
 
@@ -177,11 +186,11 @@ struct Arg3
 	Memberd0_Arg3 kd0;
 };
 
-void CombatAimController_CheckAim_ActorStance_NiPoint3_TESObjectREFR(Object* apThis, void*, unsigned __int64 auiArg2, Arg3* apArg3)
+void CombatAimController_CheckAim_TESObjectREFR(Object* apThis, void*, unsigned __int64 auiArg2, Arg3* apArg3)
 {
 	apThis->V8(auiArg2, &apArg3->kd0);
 }
-}   // namespace ns_CombatAimController_CheckAim_ActorStance_NiPoint3_TESObjectREFR
+}   // namespace ns_CombatAimController_CheckAim_TESObjectREFR
 
 // @f4 0x140fef4c0
 namespace ns_CombatAimController_CheckExactAim {
@@ -336,7 +345,7 @@ void CombatAimController_Update(Object* apThis)
 }   // namespace ns_CombatAimController_Update
 
 // @f4 0x140fef5b0
-namespace ns_CombatAimController_HasTargetLOS_void {
+namespace ns_CombatAimController_HasTargetLOS {
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -502,7 +511,7 @@ bool CombatAimController::HasTargetLOS() const {
   }
   return los;
 }
-}   // namespace ns_CombatAimController_HasTargetLOS_void
+}   // namespace ns_CombatAimController_HasTargetLOS
 
 // @f4 0x140fefc90
 namespace ns_CombatAimController_IsTargetObstructed {
@@ -1289,7 +1298,7 @@ void CombatAimController_FinishLoadGame(CombatAimController* object)
 // @f4 0x140ff0e00
 namespace ns_CombatAimController_GetObjectType {
 extern uint32_t CombatAimController_GetClassType_local_static_guard;
-extern const char string_868[];
+extern const char str_CombatAimController[];
 extern uint32_t CombatAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1297,7 +1306,7 @@ uint32_t CombatAimController_GetObjectType()
 {
     if ((CombatAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatAimController_GetClassType_local_static_guard |= 1;
-        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_868);
+        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAimController);
     }
     return CombatAimController_GetClassType_uiclassType;
 }
@@ -1309,7 +1318,7 @@ namespace ns_CombatTrackTargetAimController_ctor {
 extern "C" uint8_t CombatTrackTargetAimController_vftable[];
 
 // Initialises the aim controller base.  src: reasoned name
-extern "C" void CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(void* self, void* owner, int32_t mode);
+extern "C" void CombatAimController_ctor(void* self, void* owner, int32_t mode);
 
 // A combat aim controller that tracks a target: the value at 0x40 and the flag at 0x44.
 // src: RTTI
@@ -1324,7 +1333,7 @@ struct CombatTrackTargetAimController {
 CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackTargetAimController* self, void* owner,
                                               int32_t mode, float value, uint8_t enabled)
 {
-    CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(self, owner, mode);
+    CombatAimController_ctor(self, owner, mode);
     self->vtable = CombatTrackTargetAimController_vftable;
     self->value = value;
     self->enabled = enabled;
@@ -1490,7 +1499,7 @@ void CombatTrackTargetAimController_LoadGame(Object* apThis, unsigned __int64 au
 // @f4 0x140ff1390
 namespace ns_CombatTrackTargetAimController_GetObjectType {
 extern uint32_t CombatTrackTargetAimController_GetClassType_local_static_guard;
-extern const char string_869[];
+extern const char str_CombatTrackTargetAimController[];
 extern uint32_t CombatTrackTargetAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -1498,7 +1507,7 @@ uint32_t CombatTrackTargetAimController_GetObjectType()
 {
     if ((CombatTrackTargetAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatTrackTargetAimController_GetClassType_local_static_guard |= 1;
-        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_869);
+        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTrackTargetAimController);
     }
     return CombatTrackTargetAimController_GetClassType_uiclassType;
 }
@@ -1509,7 +1518,7 @@ namespace ns_CombatMeleeAimController_ctor {
 class CombatController;
 
 extern uint8_t CombatMeleeAimController_vftable[];
-void CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(void* apThis, CombatController* apCombatController, uint32_t aePriority);
+void CombatAimController_ctor(void* apThis, CombatController* apCombatController, uint32_t aePriority);
 
 class CombatMeleeAimController {
 public:
@@ -1533,7 +1542,7 @@ public:
 
 CombatMeleeAimController* CombatMeleeAimController::CombatMeleeAimController_ctor(CombatController* apCombatController, uint32_t aePriority, float afMinDistance, float afMaxDistance)
 {
-    CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(this, apCombatController, aePriority);
+    CombatAimController_ctor(this, apCombatController, aePriority);
     bFlag = 0;
     fMinDistance = afMinDistance;
     fMaxDistance = afMaxDistance;
@@ -1544,7 +1553,7 @@ CombatMeleeAimController* CombatMeleeAimController::CombatMeleeAimController_cto
 }   // namespace ns_CombatMeleeAimController_ctor
 
 // @f4 0x140ff1640
-namespace ns_CombatMeleeAimController_CheckAim_NiPoint3 {
+namespace ns_CombatMeleeAimController_CheckAim_CombatAimController {
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class MeleeHandleRefObject {
 public:
@@ -1610,11 +1619,11 @@ bool CombatMeleeAimController_CheckAim(CombatMeleeAimControllerView* controller,
     target.Release();
     return result;
 }
-}   // namespace ns_CombatMeleeAimController_CheckAim_NiPoint3
+}   // namespace ns_CombatMeleeAimController_CheckAim_CombatAimController
 
 // @f4 0x140ff16d0
 #pragma push_macro("hNull")
-namespace ns_CombatMeleeAimController_CheckAim_NiPoint3_NiPoint3 {
+namespace ns_CombatMeleeAimController_CheckAim_CombatAimController_2 {
 // src: PDB 1.10.155
 class NiPoint3
 {
@@ -1824,7 +1833,7 @@ bool CombatMeleeAimController::CheckAim(const NiPoint3 &arLocation, const NiPoin
 		pSmartObject->DecRefHandle();
 	return bResult;
 }
-}   // namespace ns_CombatMeleeAimController_CheckAim_NiPoint3_NiPoint3
+}   // namespace ns_CombatMeleeAimController_CheckAim_CombatAimController_2
 #pragma pop_macro("hNull")
 
 // @f4 0x140ff17f0
@@ -2000,7 +2009,7 @@ void CombatMeleeAimController_LoadGame(Object* apThis, unsigned __int64 auiArg1)
 // @f4 0x140ff19c0
 namespace ns_CombatMeleeAimController_GetObjectType {
 extern uint32_t CombatMeleeAimController_GetClassType_local_static_guard;
-extern const char string_870[];
+extern const char str_CombatMeleeAimController[];
 extern uint32_t CombatMeleeAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2008,7 +2017,7 @@ uint32_t CombatMeleeAimController_GetObjectType()
 {
     if ((CombatMeleeAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatMeleeAimController_GetClassType_local_static_guard |= 1;
-        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_870);
+        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMeleeAimController);
     }
     return CombatMeleeAimController_GetClassType_uiclassType;
 }
@@ -2248,7 +2257,7 @@ void TimedInterpolator::CombatProjectileAimController_CheckFiringArc(float a_del
 }   // namespace ns_CombatProjectileAimController_CheckFiringArc
 
 // @f4 0x140ff2630
-namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3 {
+namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController {
 extern const float real_7f7fffff;
 
 // A 3D point.
@@ -2288,10 +2297,10 @@ void Object::CombatProjectileAimController_CheckAim(void* a, void* b)
     point.z = real_7f7fffff;
     Handle(a, b, &point, data);
 }
-}   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3
+}   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController
 
 // @f4 0x140ff2670
-namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_NiPoint3 {
+namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2 {
 // src: modding community (NiPoint3)
 struct NiPoint3 {
     NiPoint3() {}
@@ -2345,7 +2354,7 @@ void AimAtOffset(CombatProjectileAimController* controller, void* a, void* b, co
 {
     controller->AimAt(a, b, NiPoint3(0.0f, 0.0f, FLT_MAX), point + controller->aimOffset);
 }
-}   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_NiPoint3
+}   // namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2
 
 // @f4 0x140ff2e50
 namespace ns_CombatProjectileAimController_StartFiring {
@@ -2391,11 +2400,11 @@ void FlagWordOwner::Apply()
 }   // namespace ns_CombatProjectileAimController_StopFiring
 
 // @f4 0x140ff2ff0
-namespace ns_CombatProjectileAimController_CalculateFireLocation_CombatAimController_2 {
+namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex_ActorStance_NiPoint2 {
 extern void ActorUtils_ApplyActorRotation(uint64_t, uint64_t);
 extern uint8_t CombatProjectileAimController_CalculateFireLocationOffset(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint8_t CombatProjectileAimController_CalculateFireLocation_CombatAimController(uint64_t argument1, uint64_t argument2, uint64_t argument3, float *argument4, uint64_t argument5, uint64_t argument6, float *argument7)
+uint8_t CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex(uint64_t argument1, uint64_t argument2, uint64_t argument3, float *argument4, uint64_t argument5, uint64_t argument6, float *argument7)
 {
   uint32_t value1;
 
@@ -2406,7 +2415,75 @@ uint8_t CombatProjectileAimController_CalculateFireLocation_CombatAimController(
   argument7[2] = argument4[2] + argument7[2];
   return value1;
 }
-}   // namespace ns_CombatProjectileAimController_CalculateFireLocation_CombatAimController_2
+}   // namespace ns_CombatProjectileAimController_CalculateFireLocation_BGSEquipIndex_ActorStance_NiPoint2
+
+// @f4 0x140ff3070
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CombatProjectileAimController_CalculateFireLocationOffset {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+class Actor;
+class ActorStance;
+
+struct BGSEquipIndex
+{
+    unsigned int uiIndex;
+};
+
+bool Actor_GetFireLocationOffset(const Actor *apActor, BGSEquipIndex aEquipIndex, const ActorStance &arStance,
+                   const NiPoint2 &arAimAngles, NiPoint3 &arFireLocationOffset); // Actor::GetFireLocationOffset
+float Actor_GetForwardLength(const Actor *apActor);                                       // Actor::GetForwardLength
+
+class CombatUtilities
+{
+  public:
+    static NiPoint3 &CalculateHeadingVector(float afHeading, float afPitch, NiPoint3 &arHeadingVector);
+};
+
+class CombatProjectileAimController
+{
+  public:
+    static bool CalculateFireLocationOffset(const Actor *apActor, BGSEquipIndex aEquipIndex,
+                                            const ActorStance &arStance, const NiPoint2 &arAimAngles,
+                                            NiPoint3 &arFireLocationOffset);
+};
+
+// src: PC_PDB_2019 0x140ff3070
+bool CombatProjectileAimController::CalculateFireLocationOffset(const Actor *apActor, BGSEquipIndex aEquipIndex,
+                                                                const ActorStance &arStance,
+                                                                const NiPoint2 &arAimAngles,
+                                                                NiPoint3 &arFireLocationOffset)
+{
+    // Q14: Both paths share the final return.
+    bool bResult = false;
+    if (Actor_GetFireLocationOffset(apActor, aEquipIndex, arStance, arAimAngles, arFireLocationOffset))
+    {
+        float fForwardLength = Actor_GetForwardLength(apActor);
+        if (!(fForwardLength >= arFireLocationOffset.y))
+        {
+            NiPoint3 fireLocationVector;
+            CombatUtilities::CalculateHeadingVector(arAimAngles.x, arAimAngles.y, fireLocationVector);
+
+            // Q14: Keep the conditional scale in the vector expression.
+            arFireLocationOffset -=
+                (fireLocationVector.y > 0.0f ? (arFireLocationOffset.y - fForwardLength) / fireLocationVector.y
+                                             : 0.0f) *
+                fireLocationVector;
+        }
+        bResult = true;
+    }
+    else
+        arFireLocationOffset = NiPoint3::ZERO;
+    return bResult;
+}
+}   // namespace ns_CombatProjectileAimController_CalculateFireLocationOffset
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140ff3180
 namespace ns_CombatProjectileAimController_Clone {
@@ -2422,7 +2499,7 @@ struct CombatProjectileAimControllerView {
     void* owner;   // 10 (told about the new copy)
 };
 
-CombatProjectileAimControllerView* CombatProjectileAimController_ctor_CombatProjectileAimController(void* memory, CombatProjectileAimControllerView* other);  // the copy constructor; returns the object
+CombatProjectileAimControllerView* CombatProjectileAimController_ctor_CombatAimController(void* memory, CombatProjectileAimControllerView* other);  // the copy constructor; returns the object
 void CombatController_AddAimController(void* owner, CombatProjectileAimControllerView* controller);                           // registers the copy with its owner
 
 // src: RTTI (slot 15 of CombatProjectileAimController's vtable); the function's name is not known. Makes a copy of
@@ -2433,7 +2510,7 @@ CombatProjectileAimControllerView* CombatProjectileAimController_Clone(CombatPro
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
-    CombatProjectileAimControllerView* copy = memory ? CombatProjectileAimController_ctor_CombatProjectileAimController(memory, controller) : 0;
+    CombatProjectileAimControllerView* copy = memory ? CombatProjectileAimController_ctor_CombatAimController(memory, controller) : 0;
     if (copy->owner) {
         CombatController_AddAimController(copy->owner, copy);
     }
@@ -2569,14 +2646,14 @@ struct HandleManager {
 };
 
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSUntypedPointerHandle_21_5_hNull[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSFixedString_QEmptyString_local_static_guard[];
 extern unsigned char FixedStrings_strProjectileNode[];
 extern "C" int atexit(void (*)());
 __int64 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(__int64, __int64);
-__int64 NiPointer_NiAVObject_operator_assign_NiAVObject(__int64, __int64);
+__int64 NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(__int64, __int64);
 __int64 AIProcess_GetWeaponBone(__int64, __int64, __int64, int);
 void BSFixedString_ctor_char(__int64, __int64);
 void* BSUtilities_GetObjectByName(void*, void*, bool, bool);
@@ -2636,7 +2713,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
         v1009 = (unsigned int)(v1007 | (unsigned int)1);
-        v1010 = (__int64)((__int64)string_2);
+        v1010 = (__int64)((__int64)str_empty);
         v1011 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1009);
         BSFixedString_ctor_char((__int64)(v1011), (__int64)(v1010));
@@ -2695,12 +2772,12 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
                         v1098 = (__int64)(v1087);
                         v1099 = (__int64)(v1082);
                         v1104 = (__int64)AIProcess_GetWeaponBone((__int64)(v1099), (__int64)(v1097), (__int64)(v1098), (int)((int)(v1096)));
-                        if (v1104 != (__int64)0) goto L140ff387e;
+                        if (v1104 != (__int64)0) goto LocalL;
                     }
                     v1115 = (__int64)(*(__int64*)((char*)(v1049)));
                     v1116 = (__int64)(v1049);
                     v1104 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1115) + 1120)))((__int64)(v1116));
-                    L140ff387e:;
+                    LocalL:;
                     v1128 = (unsigned char)((unsigned char)1);
                     v1129 = (__int64)(v1008 + (__int64)200);
                     v1130 = (__int64)(v1104);
@@ -2708,7 +2785,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
                     v1136 = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
                     v1145 = (__int64)(v1008 + (__int64)184);
                     v1146 = (__int64)(v1136);
-                    v1039 = (__int64)NiPointer_NiAVObject_operator_assign_NiAVObject((__int64)(v1145), (__int64)(v1146));
+                    v1039 = (__int64)NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra((__int64)(v1145), (__int64)(v1146));
                 }
             }
         }
@@ -2731,7 +2808,7 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 a0)
 // @f4 0x140ff38f0
 namespace ns_CombatProjectileAimController_GetObjectType {
 extern uint32_t CombatProjectileAimController_GetClassType_local_static_guard;
-extern const char string_871[];
+extern const char str_CombatProjectileAimController[];
 extern uint32_t CombatProjectileAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2739,7 +2816,7 @@ uint32_t CombatProjectileAimController_GetObjectType()
 {
     if ((CombatProjectileAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatProjectileAimController_GetClassType_local_static_guard |= 1;
-        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_871);
+        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileAimController);
     }
     return CombatProjectileAimController_GetClassType_uiclassType;
 }
@@ -2770,14 +2847,14 @@ struct AimPoint {
   float lengthSquared() const { return x * x + y * y + z * z; }
 };
 struct Actor;
-extern AimPoint NiPoint3_ZERO_2;
+extern AimPoint NiPoint3_ZERO;
 extern float fCombatAimProjectileAdjacentLocationDistance_uValue_str, fCombatAimProjectileVarianceLocationMult_uValue_str;
 struct AimSetting {
   const void *type;
   float value;
 };
 extern AimSetting *pCombatAimProjectileVarianceMultArray[];
-extern unsigned BSRandom_UnsignedInt_void();
+extern unsigned BSRandom_UnsignedInt();
 extern float BSRandom_Float(float, float);
 extern AimPoint CombatUtilities_GetTargetAttackOffset(Actor *, int);
 extern float Actor_GetWidth(Actor *);
@@ -2796,7 +2873,7 @@ void CombatProjectileAimController_CalculateAimOffset(ProjectileAim *aim, Actor 
                    int slot) {
   if (aim->hasFlag(6))
     return;
-  aim->offset = NiPoint3_ZERO_2;
+  aim->offset = NiPoint3_ZERO;
   if (!actor || aim->variance <= 0.0f)
     return;
   float scale = pCombatAimProjectileVarianceMultArray[slot]->value;
@@ -2805,7 +2882,7 @@ void CombatProjectileAimController_CalculateAimOffset(ProjectileAim *aim, Actor 
           fCombatAimProjectileAdjacentLocationDistance_uValue_str * fCombatAimProjectileAdjacentLocationDistance_uValue_str) {
     int adjacent = 3;
     if (slot == 3)
-      adjacent = BSRandom_UnsignedInt_void() < 0x7fffffffu ? 2 : 4;
+      adjacent = BSRandom_UnsignedInt() < 0x7fffffffu ? 2 : 4;
     AimPoint adjacentPoint = CombatUtilities_GetTargetAttackOffset(actor, adjacent);
     AimPoint delta = adjacentPoint - location;
     float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * aim->variance);
@@ -2827,7 +2904,7 @@ extern "C" void* CombatDisableAimController_vftable;
 
 // CombatAimController constructor (the aim-controller base class).
 // src: reasoned name (0x140fef110, installs ??_7CombatAimController@@6B@)
-extern "C" void CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(void* self, void* owner, uint32_t mode);
+extern "C" void CombatAimController_ctor(void* self, void* owner, uint32_t mode);
 
 // Turns the controller on or off.  src: reasoned name
 extern "C" void CombatDisableAimController_SetAttackingDisabled(void* self, bool active);
@@ -2853,7 +2930,7 @@ struct CombatDisableAimController
 CombatDisableAimController::CombatDisableAimController(void* owner, uint32_t mode,
                                                        CommandOptions options)
 {
-    CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(this, owner, mode);
+    CombatAimController_ctor(this, owner, mode);
     this->vtable = &CombatDisableAimController_vftable;
     this->flags |= options.bits | 0x11;
     if ((this->flags & 0x80000000u) != 0)
@@ -3183,21 +3260,146 @@ struct Arg2
 };
 
 extern void* CombatMatchTargetAimController_vftable[];
-void CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(Object*, unsigned __int64, unsigned int);
+void CombatAimController_ctor(Object*, unsigned __int64, unsigned int);
 
 Object* CombatMatchTargetAimController_ctor(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2, unsigned int auiArg3)
 {
-	CombatAimController_ctor_CombatController_CombatAimController_PRIORITY(apThis, auiArg1, (unsigned int)auiArg3);
+	CombatAimController_ctor(apThis, auiArg1, (unsigned int)auiArg3);
 	apThis->pVtable = CombatMatchTargetAimController_vftable;
 	apThis->u24 = apArg2->u0;
 	return apThis;
 }
 }   // namespace ns_CombatMatchTargetAimController_ctor
 
+// @f4 0x140ff4f10
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CombatMatchTargetAimController_Update {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+extern bool Actor_GetLookAtTarget(const Actor *self, NiPoint3 &arPoint);
+extern float Actor_GetAimLooking(const Actor *self);
+extern float Actor_GetAimHeading(const Actor *self);
+
+// Movement state slot 16 returns the vertical component of the eye position.
+struct MovementStateVTable {
+  void (*preceding[16])();
+  float (*DoGetLookingHeight)(const IMovementState *);
+};
+static inline float GetLookingHeight(const IMovementState *state) {
+  return (*reinterpret_cast<const MovementStateVTable *const *>(state))->DoGetLookingHeight(state);
+}
+
+template<class T> class CombatHandlePtrProxy {
+public:
+  T *pObject;
+  BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > hObject;
+  explicit CombatHandlePtrProxy(T *object) : pObject(object), hObject() {}
+};
+
+class CombatTargetPtrProxy : public CombatHandlePtrProxy<Actor>, public CombatHandlePtrProxy<TESObjectREFR> {};
+
+template<class T> class NiPointer {
+public:
+  T *m_pObject;
+  ~NiPointer() {
+    if (m_pObject)
+      m_pObject->BSHandleRefObject::DecRefCount();
+  }
+};
+
+template<class T> class CombatHandlePtr {
+public:
+  NiPointer<T> spObject;
+  T *pObject;
+};
+
+class CombatTargetPtr : public CombatHandlePtr<TESObjectREFR> {
+public:
+  Actor *pActor;
+  CombatTargetPtr(const CombatTargetPtrProxy &arProxy);
+};
+
+template<class T> class CombatFlagsT {
+public:
+  T Flags;
+  void Set(unsigned bit, bool value) {
+    if (value)
+      Flags |= 1u << bit;
+    else
+      Flags &= ~(1u << bit);
+  }
+};
+
+extern float AITimer_fTimer;
+extern float fCombatAimMatchTargetAimDistance_uValue_str, fCombatAimMatchTargetUpdateTime_uValue_str;
+class CombatUtilities {
+public:
+  static NiPoint3 &CalculateHeadingVector(float afHeadingAngle, float afLookingAngle, NiPoint3 &arHeadingVector);
+};
+
+static inline void StartTimer(AITimer &timer, float time) {
+  timer.fStartTime = AITimer_fTimer;
+  timer.fTargetTime = time;
+}
+
+class CombatAimControllerBase : public NiRefObject {};
+
+class CombatAimController : public CombatAimControllerBase {
+public:
+  CombatController *pCombatController;
+  NiPoint3 AimLocation;
+  BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+  unsigned ePriority, eCurrentPriority, uiOwnerID;
+  CombatFlagsT<int> Flags;
+  AITimer UpdateTimer;
+
+  CombatTargetPtrProxy GetTarget() const;
+};
+
+class CombatMatchTargetAimController : public CombatAimController {
+public:
+  virtual void Update();
+};
+
+// src: PC_PDB_2019 0x140ff4f10
+void CombatMatchTargetAimController::Update() {
+  StartTimer(UpdateTimer, 0.0f);
+  Flags.Set(0, false);
+  const CombatHandlePtrProxy<Actor> &target = CombatHandlePtrProxy<Actor>(CombatTargetPtr(GetTarget()).pActor);
+  if (Actor *pTargetActor = target.pObject) {
+    NiPoint3 targetAimLocation = NiPoint3::ZERO;
+    if (!Actor_GetLookAtTarget(pTargetActor, targetAimLocation)) {
+      float fDistance = fCombatAimMatchTargetAimDistance_uValue_str;
+      __declspec(align(16)) NiPoint3A aimOffset =
+          CombatUtilities::CalculateHeadingVector(Actor_GetAimHeading(pTargetActor), Actor_GetAimLooking(pTargetActor),
+                                                   targetAimLocation) * fDistance;
+      __declspec(align(16)) NiPoint3A eyeHeight(NiPoint3(0.0f, 0.0f, GetLookingHeight(pTargetActor)));
+      NiPoint3A eyePosition(_mm_add_ps(_mm_load_ps(&pTargetActor->data.Location.x), _mm_load_ps(&eyeHeight.x)));
+      aimOffset += eyePosition;
+      targetAimLocation = NiPoint3A(_mm_load_ps(&aimOffset.x));
+    }
+    AimLocation = targetAimLocation;
+    StartTimer(UpdateTimer, 0.0f);
+    Flags.Set(0, true);
+  }
+  StartTimer(UpdateTimer, fCombatAimMatchTargetUpdateTime_uValue_str);
+}
+}   // namespace ns_CombatMatchTargetAimController_Update
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140ff50f0
 namespace ns_CombatMatchTargetAimController_GetObjectType {
 extern uint32_t CombatMatchTargetAimController_GetClassType_local_static_guard;
-extern const char string_873[];
+extern const char str_CombatMatchTargetAimController[];
 extern uint32_t CombatMatchTargetAimController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -3205,7 +3407,7 @@ uint32_t CombatMatchTargetAimController_GetObjectType()
 {
     if ((CombatMatchTargetAimController_GetClassType_local_static_guard & 1) == 0) {
         CombatMatchTargetAimController_GetClassType_local_static_guard |= 1;
-        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_873);
+        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMatchTargetAimController);
     }
     return CombatMatchTargetAimController_GetClassType_uiclassType;
 }
@@ -3262,10 +3464,10 @@ struct NiPoint3Pair
     NiPoint3 second;
 };
 
-class LocationArray_140ff5170 : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
+class LocalLocationArray : public BSTArrayHeapAllocator_dtor_, public BSTArrayBase_dtor_
 {
 public:
-    ~LocationArray_140ff5170() throw()
+    ~LocalLocationArray() throw()
     {
         if (data)
         {
@@ -3306,7 +3508,7 @@ struct ProjectileData
 {
     ~ProjectileData() throw();
 
-    LocationArray_140ff5170 LocationArray;      // 0x00
+    LocalLocationArray LocationArray;      // 0x00
     ProjectilePointer spProjectile;   // 0x18
     uint32_t eStatus;                           // 0x20
     uint32_t UpdateTimer;                       // 0x24
@@ -3346,7 +3548,7 @@ extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator*, unsigned, unsigned);
 extern bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator*, unsigned, unsigned, unsigned, unsigned, unsigned);
-extern void BSTArray_SetSize_CombatAimController(Samples*, unsigned);
+extern void BSTArray_SetSize_CombatProjectileDebugData(Samples*, unsigned);
 extern void BGSLoadGameBuffer_LoadDataEndian(Reader*, void*, unsigned, unsigned);
 extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(Reader*, unsigned*);
 extern void AITimeStamp_LoadGame(float*, Reader*);
@@ -3435,7 +3637,7 @@ void CombatProjectileDebugData_LoadGame(CombatProjectileDebugData* data, Reader*
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(reader, &data->reference);
     AITimeStamp_LoadGame(&data->time, reader);
     unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
-    BSTArray_SetSize_CombatAimController(&data->traces, count);
+    BSTArray_SetSize_CombatProjectileDebugData(&data->traces, count);
     for (unsigned i = 0; i < count; ++i) {
         Trace*& trace = static_cast<Trace**>(data->traces.storage.data)[i];
         trace = NewTrace();
@@ -3458,30 +3660,30 @@ void CombatProjectileDebugData_LoadGame(CombatProjectileDebugData* data, Reader*
 }   // namespace ns_CombatProjectileDebugData_LoadGame
 
 // @f4 0x140ff5f00
-namespace ns_lambda_9d0f66d2_operator_call {
+namespace ns_CombatAimController_lambda_9d0f66d2_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_9d0f66d2_operator_call(Target** slot)
+int CombatAimController_lambda_9d0f66d2_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_9d0f66d2_operator_call
+}   // namespace ns_CombatAimController_lambda_9d0f66d2_operator_call
 
 // @f4 0x140ff5f30
-namespace ns_lambda_c801f881_operator_call {
+namespace ns_CombatAimController_lambda_c801f881_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_c801f881_operator_call(Target** slot)
+int CombatAimController_lambda_c801f881_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_c801f881_operator_call
+}   // namespace ns_CombatAimController_lambda_c801f881_operator_call
 
 // @f4 0x140ff5f50
 namespace ns_GetWorldLocation {
@@ -3495,7 +3697,7 @@ struct Out {
     uint64_t unk10;
 };
 
-extern "C" bool GetWorldLocation_CombatAimController(void* self, Out* out)
+extern "C" bool GetWorldLocation(void* self, Out* out)
 {
     uint8_t buf[0x20];
     void* result = TESObjectREFR_GetWorldLocation(self, buf);
@@ -3511,7 +3713,7 @@ extern "C" bool GetWorldLocation_CombatAimController(void* self, Out* out)
 }   // namespace ns_GetWorldLocation
 
 // @f4 0x140ff5fa0
-namespace ns_lambda_ae9ef768_operator_call {
+namespace ns_CombatAimController_lambda_ae9ef768_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -3522,61 +3724,61 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_ae9ef768_operator_call(HandleOwner* owner, void** handle)
+bool CombatAimController_lambda_ae9ef768_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_ae9ef768_operator_call
+}   // namespace ns_CombatAimController_lambda_ae9ef768_operator_call
 
 // @f4 0x140ff6020
-namespace ns_lambda_412b460f_operator_call {
+namespace ns_CombatAimController_lambda_412b460f_operator_call {
 // <lambda_412b460f3b48b5e867f587bc9584ae3e>::operator()
 // src: PDB 1.10.155 (CombatAimController.obj)
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-extern void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void *streamer, void *entry, unsigned int flags);
+extern void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void *streamer, void *entry, unsigned int flags);
 
 struct ResHandle {
 	unsigned int pEntry;
 };
 
-bool lambda_412b460f_operator_call(ResHandle *aHandle, void **a2)
+bool CombatAimController_lambda_412b460f_operator_call(ResHandle *aHandle, void **a2)
 {
 	void *entry = *a2;
 	if (entry) {
-		char *streamer = (char *)BSTSingletonSDMBase_pinstanceS_2 + 0x200;
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(streamer, entry, aHandle->pEntry);
+		char *streamer = (char *)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200;
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(streamer, entry, aHandle->pEntry);
 	}
 	return false;
 }
-}   // namespace ns_lambda_412b460f_operator_call
+}   // namespace ns_CombatAimController_lambda_412b460f_operator_call
 
 // @f4 0x140ff60a0
-namespace ns_lambda_ac41a58d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAimController_lambda_ac41a58d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ac41a58d_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAimController_lambda_ac41a58d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ac41a58d_operator_call
+}   // namespace ns_CombatAimController_lambda_ac41a58d_operator_call
 
 // @f4 0x140ff6130
-namespace ns_lambda_a11ccb61_operator_call {
+namespace ns_CombatAimController_lambda_a11ccb61_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -3588,27 +3790,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_a11ccb61_operator_call(void* context, Entry** item)
+bool CombatAimController_lambda_a11ccb61_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_a11ccb61_operator_call
+}   // namespace ns_CombatAimController_lambda_a11ccb61_operator_call
 
 // @f4 0x140ff6180
-namespace ns_lambda_a11ccb61_helper_func_cdecl {
+namespace ns_CombatAimController_lambda_a11ccb61_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3616,51 +3818,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a11ccb61_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAimController_lambda_a11ccb61_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a11ccb61_helper_func_cdecl
+}   // namespace ns_CombatAimController_lambda_a11ccb61_helper_func_cdecl
 
 // @f4 0x140ff6200
-namespace ns_lambda_05291c0f_operator_call {
+namespace ns_CombatAimController_lambda_05291c0f_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_05291c0f_operator_call(void*, void** handle)
+bool CombatAimController_lambda_05291c0f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_05291c0f_operator_call
+}   // namespace ns_CombatAimController_lambda_05291c0f_operator_call
 
 // @f4 0x140ff6220
-namespace ns_lambda_05291c0f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatAimController_lambda_05291c0f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_05291c0f_helper_func_cdecl(void* entry)
+bool CombatAimController_lambda_05291c0f_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_05291c0f_helper_func_cdecl
+}   // namespace ns_CombatAimController_lambda_05291c0f_helper_func_cdecl
 
 // @f4 0x140ff6270
-namespace ns_lambda_f2ad5247_operator_call {
+namespace ns_CombatAimController_lambda_f2ad5247_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -3672,27 +3874,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_f2ad5247_operator_call(void* context, Entry** item)
+bool CombatAimController_lambda_f2ad5247_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f2ad5247_operator_call
+}   // namespace ns_CombatAimController_lambda_f2ad5247_operator_call
 
 // @f4 0x140ff62c0
-namespace ns_lambda_f2ad5247_helper_func_cdecl {
+namespace ns_CombatAimController_lambda_f2ad5247_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3700,26 +3902,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f2ad5247_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAimController_lambda_f2ad5247_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f2ad5247_helper_func_cdecl
+}   // namespace ns_CombatAimController_lambda_f2ad5247_helper_func_cdecl
 
 // @f4 0x140ff6340
-namespace ns_lambda_9467d1e5_operator_call {
+namespace ns_CombatAimController_lambda_9467d1e5_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -3737,28 +3939,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_9467d1e5_operator_call(TypeMatcher* matcher, Form** slot)
+int CombatAimController_lambda_9467d1e5_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_9467d1e5_operator_call
+}   // namespace ns_CombatAimController_lambda_9467d1e5_operator_call
 
 // @f4 0x140ff6380
-namespace ns_lambda_b6c60809_operator_call {
+namespace ns_CombatAimController_lambda_b6c60809_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_b6c60809_operator_call(void* apArg1)
+int CombatAimController_lambda_b6c60809_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_b6c60809_operator_call
+}   // namespace ns_CombatAimController_lambda_b6c60809_operator_call
 
 // @f4 0x140ff63c0
-namespace ns_lambda_82c0bc82_operator_call {
+namespace ns_CombatAimController_lambda_82c0bc82_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -3788,16 +3990,16 @@ struct Functor
     }
 };
 
-uint32_t lambda_82c0bc82_operator_call(Functor* self, Form** form)
+uint32_t CombatAimController_lambda_82c0bc82_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_82c0bc82_operator_call
+}   // namespace ns_CombatAimController_lambda_82c0bc82_operator_call
 
 // @f4 0x140ff6450
 namespace ns_CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3 {
 extern "C" {
-    float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(void* param1, void* param2);
+    float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* param1, void* param2);
 }
 
 struct TargetObject {
@@ -3807,7 +4009,7 @@ struct TargetObject {
 
 void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3(TargetObject* self, void* param_rdx, void* param_r8) {
     void* param_rax = *(void**)param_rdx;
-    float result_xmm0 = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(param_rax, param_r8);
+    float result_xmm0 = CombatUtilities_CalculateDistanceSquared_NiPoint3(param_rax, param_r8);
     self->unk_field_4 = 0;
     self->unk_field_0 = result_xmm0;
     return self;
@@ -3828,11 +4030,11 @@ struct Node
     void* data;     // 0x08
 };
 
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(void* a, void* b);
+float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* a, void* b);
 
 Pair* CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr(Pair* out, Node* a, Node* b)
 {
-    float v = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(a->data, b->data);
+    float v = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(a->data, b->data);
     out->extra = 0;
     out->value = v;
     return out;
@@ -3840,7 +4042,7 @@ Pair* CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr(Pair* 
 }   // namespace ns_CombatUtilities_CheckDistance_CombatHandlePtr_Actor_CombatTargetPtr
 
 // @f4 0x140ff6550
-namespace ns_ClearArray_CombatAimController {
+namespace ns_ClearArray_CombatProjectileDebugData {
 // Clears an array of owned records: destroys every element, then frees the block when asked.
 
 // The empty functor handed to the element-destroy pass.
@@ -3853,12 +4055,12 @@ struct RecordArray {
     BSTArrayBase base;
 };
 
-void BSTArray_ForEach_CombatAimController(RecordArray* array, DestroyFunctor* functor);
+void BSTArray_ForEach_CombatProjectileDebugData(RecordArray* array, DestroyFunctor* functor);
 
-void ClearArray_CombatAimController(RecordArray* array, bool freeMemory)
+void ClearArray_CombatProjectileDebugData(RecordArray* array, bool freeMemory)
 {
     DestroyFunctor functor;
-    BSTArray_ForEach_CombatAimController(array, &functor);
+    BSTArray_ForEach_CombatProjectileDebugData(array, &functor);
     if (array->heap.data) {
         if (freeMemory) {
             array->heap.Deallocate();
@@ -3866,7 +4068,7 @@ void ClearArray_CombatAimController(RecordArray* array, bool freeMemory)
         array->base.size = 0;
     }
 }
-}   // namespace ns_ClearArray_CombatAimController
+}   // namespace ns_ClearArray_CombatProjectileDebugData
 
 // @f4 0x140ff6680
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiPoint2 {
@@ -3911,16 +4113,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_273;
+extern char AutoRegisterFactory_vftable_CombatAimController;
 extern char AutoRegisterCombatObject_CombatAimController_vftable;
 extern unsigned int CombatAimController_GetClassType_uiclassType;
 extern unsigned int CombatAimController_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatAimController_ctor(Registrant* object)
@@ -3934,12 +4136,12 @@ Registrant* AutoRegisterCombatObject_CombatAimController_ctor(Registrant* object
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_273;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatAimController;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatAimController_vftable;
     return object;
@@ -3962,16 +4164,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_277;
+extern char AutoRegisterFactory_vftable_CombatDisableAimController;
 extern char AutoRegisterCombatObject_CombatDisableAimController_vftable;
 extern unsigned int CombatDisableAimController_GetClassType_uiclassType;
 extern unsigned int CombatDisableAimController_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatDisableAimController_ctor(Registrant* object)
@@ -3985,12 +4187,12 @@ Registrant* AutoRegisterCombatObject_CombatDisableAimController_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_277;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatDisableAimController;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatDisableAimController_vftable;
     return object;
@@ -4013,16 +4215,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_278;
+extern char AutoRegisterFactory_vftable_CombatMatchTargetAimController;
 extern char AutoRegisterCombatObject_CombatMatchTargetAimController_vftable;
 extern unsigned int CombatMatchTargetAimController_GetClassType_uiclassType;
 extern unsigned int CombatMatchTargetAimController_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMatchTargetAimController_ctor(Registrant* object)
@@ -4036,12 +4238,12 @@ Registrant* AutoRegisterCombatObject_CombatMatchTargetAimController_ctor(Registr
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_278;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMatchTargetAimController;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMatchTargetAimController_vftable;
     return object;
@@ -4064,16 +4266,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_275;
+extern char AutoRegisterFactory_vftable_CombatMeleeAimController;
 extern char AutoRegisterCombatObject_CombatMeleeAimController_vftable;
 extern unsigned int CombatMeleeAimController_GetClassType_uiclassType;
 extern unsigned int CombatMeleeAimController_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMeleeAimController_ctor(Registrant* object)
@@ -4087,12 +4289,12 @@ Registrant* AutoRegisterCombatObject_CombatMeleeAimController_ctor(Registrant* o
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_275;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMeleeAimController;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMeleeAimController_vftable;
     return object;
@@ -4115,16 +4317,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_276;
+extern char AutoRegisterFactory_vftable_CombatProjectileAimController;
 extern char AutoRegisterCombatObject_CombatProjectileAimController_vftable;
 extern unsigned int CombatProjectileAimController_GetClassType_uiclassType;
 extern unsigned int CombatProjectileAimController_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatProjectileAimController_ctor(Registrant* object)
@@ -4138,12 +4340,12 @@ Registrant* AutoRegisterCombatObject_CombatProjectileAimController_ctor(Registra
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_276;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatProjectileAimController;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatProjectileAimController_vftable;
     return object;
@@ -4166,16 +4368,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_279;
+extern char AutoRegisterFactory_vftable_CombatProjectileDebugData;
 extern char AutoRegisterCombatObject_CombatProjectileDebugData_vftable;
 extern unsigned int CombatProjectileDebugData_GetClassType_uiclassType;
 extern unsigned int CombatProjectileDebugData_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatProjectileDebugData_ctor(Registrant* object)
@@ -4189,12 +4391,12 @@ Registrant* AutoRegisterCombatObject_CombatProjectileDebugData_ctor(Registrant* 
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_279;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatProjectileDebugData;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatProjectileDebugData_vftable;
     return object;
@@ -4233,17 +4435,17 @@ struct FactoryManager
 
 struct FactoryKeyPolicy {};
 
-extern const void* AutoRegisterFactory_vftable_274;
+extern const void* AutoRegisterFactory_vftable_CombatTrackTargetAimController;
 extern const void* AutoRegisterCombatObject_CombatTrackTargetAimController_vftable;
 extern uint32_t CombatTrackTargetAimController_GetClassType_uiclassType;
 extern uint32_t CombatTrackTargetAimController_GetClassType_local_static_guard;
 
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
                    const uint32_t* key, CombatFactoryRegistration* const* creator, const FactoryKeyPolicy* policy);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryTable* table);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryTable* table);
 
 CombatFactoryRegistration* AutoRegisterCombatObject_CombatTrackTargetAimController_ctor(CombatFactoryRegistration* registration)
 {
@@ -4263,17 +4465,17 @@ CombatFactoryRegistration* AutoRegisterCombatObject_CombatTrackTargetAimControll
         uint32_t keyEntry = key;
         uint32_t hash;
         CombatFactoryRegistration* creator = registration;
-        registration->vtable = &AutoRegisterFactory_vftable_274;
-        FactoryTable* table = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->table;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        registration->vtable = &AutoRegisterFactory_vftable_CombatTrackTargetAimController;
+        FactoryTable* table = &BSTSingletonImplicit_QInstance_CombatObjectBase()->table;
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         const uint32_t creatorHash = hash;
         FactoryKeyPolicy policy;
-        if (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(table, table->entries, creatorHash, &keyEntry, &creator, &policy))
+        if (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(table, table->entries, creatorHash, &keyEntry, &creator, &policy))
         {
             do
             {
-                BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(table);
-            } while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(table, table->entries, creatorHash, &keyEntry, &creator, &policy));
+                BSTScatterTableBase_Rehash_CombatObjectBase_512(table);
+            } while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(table, table->entries, creatorHash, &keyEntry, &creator, &policy));
         }
     }
     registration->vtable = &AutoRegisterCombatObject_CombatTrackTargetAimController_vftable;
@@ -4305,7 +4507,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4315,7 +4517,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4330,7 +4532,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -4352,7 +4554,7 @@ AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<uint32_t, Comba
 }   // namespace ns_AutoRegisterCreator_ctor_CombatAimController
 
 // @f4 0x140ff6dc0
-namespace ns_AutoRegisterCreator_ctor_CombatAimController_2 {
+namespace ns_AutoRegisterCreator_ctor_CombatDisableAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatDisableAimController;
@@ -4375,7 +4577,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4385,7 +4587,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4400,7 +4602,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -4419,10 +4621,10 @@ AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatDisableAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAimController_2
+}   // namespace ns_AutoRegisterCreator_ctor_CombatDisableAimController
 
 // @f4 0x140ff6e10
-namespace ns_AutoRegisterCreator_ctor_CombatAimController_3 {
+namespace ns_AutoRegisterCreator_ctor_CombatMatchTargetAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMatchTargetAimController;
@@ -4445,7 +4647,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4455,7 +4657,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4470,7 +4672,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -4489,10 +4691,10 @@ AutoRegisterCreator<CombatMatchTargetAimController, BSTCreateFactoryManager<uint
     : AutoRegisterFactory<BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAimController_3
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMatchTargetAimController
 
 // @f4 0x140ff6e60
-namespace ns_AutoRegisterCreator_ctor_CombatAimController_4 {
+namespace ns_AutoRegisterCreator_ctor_CombatMeleeAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMeleeAimController;
@@ -4515,7 +4717,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4525,7 +4727,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4540,7 +4742,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -4559,10 +4761,10 @@ AutoRegisterCreator<CombatMeleeAimController, BSTCreateFactoryManager<uint32_t, 
     : AutoRegisterFactory<BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAimController_4
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMeleeAimController
 
 // @f4 0x140ff6eb0
-namespace ns_AutoRegisterCreator_ctor_CombatAimController_5 {
+namespace ns_AutoRegisterCreator_ctor_CombatProjectileAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -4585,7 +4787,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4595,7 +4797,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4610,7 +4812,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -4629,10 +4831,10 @@ AutoRegisterCreator<CombatProjectileAimController, BSTCreateFactoryManager<uint3
     : AutoRegisterFactory<BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAimController_5
+}   // namespace ns_AutoRegisterCreator_ctor_CombatProjectileAimController
 
 // @f4 0x140ff6f00
-namespace ns_AutoRegisterCreator_ctor_CombatAimController_6 {
+namespace ns_AutoRegisterCreator_ctor_CombatProjectileDebugData {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -4655,7 +4857,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4665,7 +4867,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4680,7 +4882,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -4699,19 +4901,19 @@ AutoRegisterCreator<CombatProjectileDebugData, BSTCreateFactoryManager<uint32_t,
     : AutoRegisterFactory<BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAimController_6
+}   // namespace ns_AutoRegisterCreator_ctor_CombatProjectileDebugData
 
 // @f4 0x140ff6f50
-namespace ns_AutoRegisterCreator_ctor_CombatAimController_7 {
-extern char AutoRegisterFactory_vftable_274;
-extern char AutoRegisterCreator_vftable_202;
+namespace ns_AutoRegisterCreator_ctor_CombatTrackTargetAimController {
+extern char AutoRegisterFactory_vftable_CombatTrackTargetAimController;
+extern char AutoRegisterCreator_vftable_CombatTrackTargetAimController;
 
 // Registers a creator object with the factory manager that owns the created class.
 // src: RTTI (AutoRegisterCreator / BSTCreateFactoryManager)
 class AutoRegisterCreator
 {
 public:
-    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatAimController(unsigned long long typeId);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatTrackTargetAimController(unsigned long long typeId);
 
 private:
     void* vtable;
@@ -4724,22 +4926,22 @@ struct FactoryManager
 };
 
 // Looks up the factory manager that adopted the creator's object.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(AutoRegisterCreator* pending, unsigned long long typeId);
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase(AutoRegisterCreator* pending, unsigned long long typeId);
 
 // Stores the pending creator in the manager's registration list.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void** entry, unsigned long long typeId, AutoRegisterCreator** pending);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void** entry, unsigned long long typeId, AutoRegisterCreator** pending);
 
 // Installs the class's interface tables and files the creator's object with the manager.
-AutoRegisterCreator* AutoRegisterCreator::AutoRegisterCreator_ctor_CombatAimController(unsigned long long typeId)
+AutoRegisterCreator* AutoRegisterCreator::AutoRegisterCreator_ctor_CombatTrackTargetAimController(unsigned long long typeId)
 {
-    this->vtable = &AutoRegisterFactory_vftable_274;
+    this->vtable = &AutoRegisterFactory_vftable_CombatTrackTargetAimController;
     AutoRegisterCreator* pending = this;
-    FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(this, typeId);
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&manager->listEntry, typeId, &pending);
-    this->vtable = &AutoRegisterCreator_vftable_202;
+    FactoryManager* manager = BSTSingletonImplicit_QInstance_CombatObjectBase(this, typeId);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&manager->listEntry, typeId, &pending);
+    this->vtable = &AutoRegisterCreator_vftable_CombatTrackTargetAimController;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatAimController_7
+}   // namespace ns_AutoRegisterCreator_ctor_CombatTrackTargetAimController
 
 // @f4 0x140ff6fa0
 namespace ns_AutoRegisterFactory_ctor_CombatAimController {
@@ -4765,7 +4967,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4775,7 +4977,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4789,32 +4991,32 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_CombatAimController
 
 // @f4 0x140ff6ff0
-namespace ns_AutoRegisterFactory_ctor_CombatAimController_2 {
+namespace ns_AutoRegisterFactory_ctor_CombatDisableAimController {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>,
 // BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
-extern const void* const AutoRegisterFactory_vftable_277;
+extern const void* const AutoRegisterFactory_vftable_CombatDisableAimController;
 
-void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* creators, const unsigned int& key, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* creators, const unsigned int& key, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>, ...> (constructor):
 // registers the factory under its key with the combat object factory manager.
 const void** AutoRegisterFactory_CombatDisableAimController(const void** factory, const unsigned int& key)
 {
-    *factory = &AutoRegisterFactory_vftable_277;
+    *factory = &AutoRegisterFactory_vftable_CombatDisableAimController;
     const void* self = factory;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()) + 8, key, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8, key, &self);
     return factory;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAimController_2
+}   // namespace ns_AutoRegisterFactory_ctor_CombatDisableAimController
 
 // @f4 0x140ff7040
-namespace ns_AutoRegisterFactory_ctor_CombatAimController_3 {
+namespace ns_AutoRegisterFactory_ctor_CombatMatchTargetAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMatchTargetAimController;
@@ -4837,7 +5039,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4847,7 +5049,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4861,12 +5063,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAimController_3
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMatchTargetAimController
 
 // @f4 0x140ff7090
-namespace ns_AutoRegisterFactory_ctor_CombatAimController_4 {
+namespace ns_AutoRegisterFactory_ctor_CombatMeleeAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMeleeAimController;
@@ -4889,7 +5091,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4899,7 +5101,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4913,12 +5115,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAimController_4
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMeleeAimController
 
 // @f4 0x140ff70e0
-namespace ns_AutoRegisterFactory_ctor_CombatAimController_5 {
+namespace ns_AutoRegisterFactory_ctor_CombatProjectileAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -4941,7 +5143,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -4951,7 +5153,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -4965,12 +5167,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAimController_5
+}   // namespace ns_AutoRegisterFactory_ctor_CombatProjectileAimController
 
 // @f4 0x140ff7130
-namespace ns_AutoRegisterFactory_ctor_CombatAimController_6 {
+namespace ns_AutoRegisterFactory_ctor_CombatProjectileDebugData {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -4993,7 +5195,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5003,7 +5205,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5017,12 +5219,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAimController_6
+}   // namespace ns_AutoRegisterFactory_ctor_CombatProjectileDebugData
 
 // @f4 0x140ff7180
-namespace ns_AutoRegisterFactory_ctor_CombatAimController_7 {
+namespace ns_AutoRegisterFactory_ctor_CombatTrackTargetAimController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5045,7 +5247,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5055,7 +5257,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5069,23 +5271,23 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatAimController_7
+}   // namespace ns_AutoRegisterFactory_ctor_CombatTrackTargetAimController
 
 // @f4 0x140ff71d0
-namespace ns_BSTArray_ctor_CombatAimController {
+namespace ns_BSTArray_ctor_CombatProjectileDebugData {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_CombatAimController(Obj* self)
+Obj* BSTArray_ctor_CombatProjectileDebugData(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_CombatAimController
+}   // namespace ns_BSTArray_ctor_CombatProjectileDebugData
 
 // @f4 0x140ff71f0
 namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_ctor {
@@ -5102,14 +5304,14 @@ Obj* BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140ff7510
-namespace ns_CombatProjectileAimController_ctor_CombatProjectileAimController {
+namespace ns_CombatProjectileAimController_ctor_CombatAimController {
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatAimController_vftable[];
 extern uint8_t CombatProjectileAimController_vftable[];
 extern uint32_t NiRefObject_ms_uiObjects;
-void BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
+void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t * CombatProjectileAimController_ctor_CombatProjectileAimController(uint64_t *argument1,int64_t argument2)
+uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *argument1,int64_t argument2)
 
 {
   int64_t value1;
@@ -5163,25 +5365,25 @@ uint64_t * CombatProjectileAimController_ctor_CombatProjectileAimController(uint
   }
   argument1[0x17] = value1;
   *(uint32_t *)(argument1 + 0x18) = *(uint32_t *)(argument2 + 0xc0);
-  BSFixedString_ctor_BSFixedString((uint64_t)(argument1 + 0x19),(uint64_t)(argument2 + 200));
+  BSFixedString_ctor_2((uint64_t)(argument1 + 0x19),(uint64_t)(argument2 + 200));
   return argument1;
 }
-}   // namespace ns_CombatProjectileAimController_ctor_CombatProjectileAimController
+}   // namespace ns_CombatProjectileAimController_ctor_CombatAimController
 
 // @f4 0x140ff76d0
-namespace ns_CombatProjectileAimController_ctor_void {
+namespace ns_CombatProjectileAimController_ctor_CombatAimController_2 {
 // src: RTTI (CombatProjectileAimController : CombatAimController : CombatObject : NiRefObject). Constructor: the
 // NiRefObject part counts the new object, the aim-controller parts clear their state (unset angles = -FLT_MAX), and
 // the projectile controller adds its own fields and an empty name.
 
 extern volatile long NiRefObject_ms_uiObjects;   // NiRefObject live object count
 
-void BSFixedString_ctor_void(void* string) throw();   // BSFixedString default constructor
+void BSFixedString_ctor(void* string) throw();   // BSFixedString default constructor
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
 
     const char* data;
 };
@@ -5232,10 +5434,10 @@ public:
 CombatProjectileAimController::CombatProjectileAimController()
 {
 }
-}   // namespace ns_CombatProjectileAimController_ctor_void
+}   // namespace ns_CombatProjectileAimController_ctor_CombatAimController_2
 
 // @f4 0x140ff79c0
-namespace ns_BSTArray_dtor_CombatAimController {
+namespace ns_BSTArray_dtor_CombatProjectileDebugData {
 struct CombatProjectileDebugData_ProjectileData;  // CombatProjectileDebugData::ProjectileData
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -5244,11 +5446,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>
 struct CombatProjectileDebugData_ProjectileDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_CombatAimController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_CombatProjectileDebugData();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void CombatProjectileDebugData_ProjectileDataPtrArray::BSTArray_dtor_CombatAimController()
+void CombatProjectileDebugData_ProjectileDataPtrArray::BSTArray_dtor_CombatProjectileDebugData()
 {
     if (data) {
         Deallocate();
@@ -5257,7 +5459,7 @@ void CombatProjectileDebugData_ProjectileDataPtrArray::BSTArray_dtor_CombatAimCo
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_CombatAimController
+}   // namespace ns_BSTArray_dtor_CombatProjectileDebugData
 
 // @f4 0x140ff7a00
 namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_dtor {
@@ -5382,7 +5584,7 @@ uint64_t CombatProjectileAimController_dtor(uint64_t arg1)
 // @f4 0x140ff7bb0
 namespace ns_CombatProjectileDebugData_dtor {
 // src: RTTI (CombatProjectileDebugData). Destructor: deletes every entry of its array (+0x10) through a visitor
-// (BSTArray_ForEach_CombatAimController), frees the array, then the array member and the base part (CombatObjectBase_dtor).
+// (BSTArray_ForEach_CombatProjectileDebugData), frees the array, then the array member and the base part (CombatObjectBase_dtor).
 
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();                     // ~BSTArrayBase
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();       // ~BSTArrayHeapAllocator
@@ -5408,7 +5610,7 @@ struct EntryArray
         }
     }
 
-    void BSTArray_ForEach_CombatAimController(DeleteEntries& visitor) throw();   // visits every entry
+    void BSTArray_ForEach_CombatProjectileDebugData(DeleteEntries& visitor) throw();   // visits every entry
 
     BSTArrayHeapAllocator allocator;   // 00
     BSTArrayBase base;                 // 10
@@ -5437,7 +5639,7 @@ public:
 CombatProjectileDebugData::~CombatProjectileDebugData()
 {
     DeleteEntries visitor;
-    entries.BSTArray_ForEach_CombatAimController(visitor);
+    entries.BSTArray_ForEach_CombatProjectileDebugData(visitor);
     entries.clear();
 }
 }   // namespace ns_CombatProjectileDebugData_dtor
@@ -5463,7 +5665,7 @@ extern "C" void CombatTrackTargetAimController_dtor(void* self)
 }   // namespace ns_CombatTrackTargetAimController_dtor
 
 // @f4 0x140ff7d10
-namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData_ProjectileData {
+namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData {
 struct Object;
 struct Object2;
 struct Object3;
@@ -5499,7 +5701,7 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData_ProjectileData(void* apArg1, Object* apArg2)
+int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void* apArg1, Object* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -5527,7 +5729,7 @@ int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData_Proj
     }
     return 1;
 }
-}   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData_ProjectileData
+}   // namespace ns_BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData
 
 // @f4 0x140ff7db0
 namespace ns_AutoRegisterCombatObject_CombatAimController_scalar_deleting_dtor {
@@ -5676,7 +5878,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatDisableAimControll
 }   // namespace ns_AutoRegisterCombatObject_CombatDisableAimController_scalar_deleting_dtor
 
 // @f4 0x140ff7e50
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatAimController {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMatchTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5746,7 +5948,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMatchTargetAimCont
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatAimController
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMatchTargetAimController
 
 // @f4 0x140ff7ea0
 namespace ns_AutoRegisterCombatObject_CombatMeleeAimController_scalar_deleting_dtor {
@@ -5822,7 +6024,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMeleeAimController
 }   // namespace ns_AutoRegisterCombatObject_CombatMeleeAimController_scalar_deleting_dtor
 
 // @f4 0x140ff7ef0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatAimController_2 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatProjectileAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -5892,7 +6094,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileAimContr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatAimController_2
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatProjectileAimController
 
 // @f4 0x140ff7f40
 namespace ns_AutoRegisterCombatObject_CombatProjectileDebugData_scalar_deleting_dtor {
@@ -5968,7 +6170,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileDebugDat
 }   // namespace ns_AutoRegisterCombatObject_CombatProjectileDebugData_scalar_deleting_dtor
 
 // @f4 0x140ff7f90
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatAimController_3 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTrackTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6038,7 +6240,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTrackTargetAimCont
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatAimController_3
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTrackTargetAimController
 
 // @f4 0x140ff7fe0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController {
@@ -6105,7 +6307,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAimController, BSTCreat
 }   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController
 
 // @f4 0x140ff8030
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatDisableAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6166,10 +6368,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatDisableAimController, B
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatDisableAimController
 
 // @f4 0x140ff8080
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMatchTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6230,10 +6432,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMatchTargetAimControlle
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMatchTargetAimController
 
 // @f4 0x140ff80d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMeleeAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6294,10 +6496,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMeleeAimController, BST
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMeleeAimController
 
 // @f4 0x140ff8120
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_5 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatProjectileAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6358,10 +6560,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileAimController
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_5
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatProjectileAimController
 
 // @f4 0x140ff8170
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_6 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatProjectileDebugData {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6422,10 +6624,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileDebugData, BS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_6
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatProjectileDebugData
 
 // @f4 0x140ff81c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_7 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTrackTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6486,7 +6688,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTrackTargetAimControlle
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController_7
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTrackTargetAimController
 
 // @f4 0x140ff8210
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController {
@@ -6544,8 +6746,8 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAimCo
 }   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController
 
 // @f4 0x140ff8260
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_2 {
-// AutoRegisterFactory_scalar_deleting_dtor_CombatAimController: deleting destructor of the auto-registered creator for CombatDisableAimController
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController {
+// AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController: deleting destructor of the auto-registered creator for CombatDisableAimController
 // objects. Unwinds to IBSTCreator<CombatObjectBase>, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
 
@@ -6577,10 +6779,10 @@ public:
 class CombatDisableAimControllerCreator : public IBSTCreator<CombatObjectBase>
 {
 public:
-    CombatDisableAimControllerCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatAimController(unsigned int a_flags);
+    CombatDisableAimControllerCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController(unsigned int a_flags);
 };
 
-CombatDisableAimControllerCreator* CombatDisableAimControllerCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatAimController(unsigned int a_flags)
+CombatDisableAimControllerCreator* CombatDisableAimControllerCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController(unsigned int a_flags)
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
@@ -6591,10 +6793,10 @@ CombatDisableAimControllerCreator* CombatDisableAimControllerCreator::AutoRegist
     }
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController
 
 // @f4 0x140ff82b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMatchTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6646,10 +6848,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMatch
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMatchTargetAimController
 
 // @f4 0x140ff8300
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMeleeAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6701,10 +6903,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMelee
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMeleeAimController
 
 // @f4 0x140ff8350
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_5 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatProjectileAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6756,10 +6958,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_5
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatProjectileAimController
 
 // @f4 0x140ff83a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_6 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatProjectileDebugData {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6811,10 +7013,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_6
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatProjectileDebugData
 
 // @f4 0x140ff83f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_7 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTrackTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6866,7 +7068,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTrack
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController_7
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTrackTargetAimController
 
 // @f4 0x140ff8440
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController {
@@ -6913,7 +7115,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAimController, CombatObje
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController
 
 // @f4 0x140ff8490
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatDisableAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6954,10 +7156,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatDisableAimController, Com
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatDisableAimController
 
 // @f4 0x140ff84e0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMatchTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6998,10 +7200,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMatchTargetAimController,
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMatchTargetAimController
 
 // @f4 0x140ff8530
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_4 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMeleeAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7042,10 +7244,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMeleeAimController, Comba
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_4
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMeleeAimController
 
 // @f4 0x140ff8580
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_5 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatProjectileAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7086,10 +7288,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileAimController, 
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_5
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatProjectileAimController
 
 // @f4 0x140ff85d0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_6 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatProjectileDebugData {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7130,10 +7332,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileDebugData, Comb
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_6
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatProjectileDebugData
 
 // @f4 0x140ff8620
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_7 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTrackTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7174,7 +7376,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTrackTargetAimController,
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController_7
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTrackTargetAimController
 
 // @f4 0x140ff8670
 namespace ns_CombatAimController_scalar_deleting_dtor {
@@ -7597,7 +7799,7 @@ void* CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor(Object* apAr
 }   // namespace ns_CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor
 
 // @f4 0x140ff8b20
-namespace ns_BSTArray_Clear_CombatAimController {
+namespace ns_BSTArray_Clear_CombatProjectileDebugData {
 struct CombatProjectileDebugData_ProjectileData;  // CombatProjectileDebugData::ProjectileData
 
 // BSTArray<CombatProjectileDebugData::ProjectileData*, BSTArrayHeapAllocator>
@@ -7615,7 +7817,7 @@ void CombatProjectileDebugData_ProjectileDataPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_CombatAimController
+}   // namespace ns_BSTArray_Clear_CombatProjectileDebugData
 
 // @f4 0x140ff8b50
 namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_Clear {
@@ -7653,20 +7855,20 @@ void CombatAimController_ClearCombatController(Self* self)
 }   // namespace ns_CombatAimController_ClearCombatController
 
 // @f4 0x140ff8b90
-namespace ns_BSTArray_ConstructDefaultItems_CombatAimController {
+namespace ns_BSTArray_ConstructDefaultItems_CombatProjectileDebugData {
 // Does nothing (an empty override or callback).
-void BSTArray_ConstructDefaultItems_CombatAimController()
+void BSTArray_ConstructDefaultItems_CombatProjectileDebugData()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatAimController
+}   // namespace ns_BSTArray_ConstructDefaultItems_CombatProjectileDebugData
 
 // @f4 0x140ff8ba0
-namespace ns_BSTArray_ConstructDefaultItems_CombatAimController_2 {
+namespace ns_BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3 {
 // Does nothing (an empty override or callback).
-void BSTArray_ConstructDefaultItems_CombatAimController_2()
+void BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3()
 {
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatAimController_2
+}   // namespace ns_BSTArray_ConstructDefaultItems_BSTTuple_NiPoint3
 
 // @f4 0x140ff8bb0
 namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Create {
@@ -8059,7 +8261,7 @@ class CombatProjectileAimController;
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-CombatObjectBase* CombatProjectileAimController_ctor_void(void* memory);  // CombatProjectileAimController's constructor; returns the new object
+CombatObjectBase* CombatProjectileAimController_ctor_CombatAimController_2(void* memory);  // CombatProjectileAimController's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatProjectileAimController on the
 // engine heap for this creator.
@@ -8070,7 +8272,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatProjectileAimController, Combat
     }
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
     if (memory) {
-        return CombatProjectileAimController_ctor_void(memory);
+        return CombatProjectileAimController_ctor_CombatAimController_2(memory);
     }
     return 0;
 }
@@ -8294,7 +8496,7 @@ void Destroy(BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>* cr
 }   // namespace ns_BSTDerivedCreator_CombatDisableAimController_CombatObjectBase_Destroy
 
 // @f4 0x140ff8f10
-namespace ns_BSTDerivedCreator_Destroy_CombatAimController {
+namespace ns_BSTDerivedCreator_Destroy_CombatMatchTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8316,7 +8518,7 @@ void Destroy(BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatAimController
+}   // namespace ns_BSTDerivedCreator_Destroy_CombatMatchTargetAimController
 
 // @f4 0x140ff8f30
 namespace ns_BSTDerivedCreator_CombatMeleeAimController_CombatObjectBase_Destroy {
@@ -8394,7 +8596,7 @@ void Destroy(BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>* cre
 }   // namespace ns_BSTDerivedCreator_CombatProjectileDebugData_CombatObjectBase_Destroy
 
 // @f4 0x140ff8f90
-namespace ns_BSTDerivedCreator_Destroy_CombatAimController_2 {
+namespace ns_BSTDerivedCreator_Destroy_CombatTrackTargetAimController {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8416,15 +8618,15 @@ void Destroy(BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_CombatAimController_2
+}   // namespace ns_BSTDerivedCreator_Destroy_CombatTrackTargetAimController
 
 // @f4 0x140ff8fb0
-namespace ns_BSTArray_DestructItems_CombatAimController {
+namespace ns_BSTArray_DestructItems_CombatProjectileDebugData {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatAimController()
+void BSTArray_DestructItems_CombatProjectileDebugData()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_CombatAimController
+}   // namespace ns_BSTArray_DestructItems_CombatProjectileDebugData
 
 // @f4 0x140ff8fc0
 namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_DestructItems {
@@ -8439,30 +8641,30 @@ namespace ns_CombatAimController_GetAttacker {
 // Returns the owner's (+0x10) linked object (+0x178) paired with an ID: the shared ID BSUntypedPointerHandle_21_5_hNull when there is
 // a linked object, otherwise the owner's own value (+0x68); an empty pair without an owner. Real names unknown.
 
-struct ID140ff8fd0
+struct LocalID
 {
-    ID140ff8fd0(uint32_t value_) : value(value_) {}
-    ID140ff8fd0(const ID140ff8fd0& other) : value(other.value) {}
+    LocalID(uint32_t value_) : value(value_) {}
+    LocalID(const LocalID& other) : value(other.value) {}
 
     uint32_t value;
 };
 
-extern const ID140ff8fd0 BSUntypedPointerHandle_21_5_hNull;
+extern const LocalID BSUntypedPointerHandle_21_5_hNull;
 
 struct Pair
 {
     Pair() : object(0), id(0) {}
-    Pair(void* object_, ID140ff8fd0 fallbackID) : object(object_), id(object_ ? BSUntypedPointerHandle_21_5_hNull : fallbackID) {}
+    Pair(void* object_, LocalID fallbackID) : object(object_), id(object_ ? BSUntypedPointerHandle_21_5_hNull : fallbackID) {}
     Pair(const Pair& other) : object(other.object), id(other.id) {}
 
     void* object;   // 00
-    ID140ff8fd0 id;   // 08
+    LocalID id;   // 08
 };
 
 struct Owner
 {
     char unk000[0x68];
-    ID140ff8fd0 id;          // 068
+    LocalID id;          // 068
     char unk06c[0x178 - 0x6c];
     void* linked;            // 178
 };
@@ -8481,6 +8683,465 @@ Pair Holder::GetPair() const
     return result;
 }
 }   // namespace ns_CombatAimController_GetAttacker
+
+// @f4 0x140ff9030
+namespace ns_CombatAimController_GetClassType {
+extern const char str_CombatAimController[];  // "CombatAimController"
+extern unsigned CombatAimController_GetClassType_uiclassType;      // cached class type
+extern unsigned CombatAimController_GetClassType_local_static_guard;      // one-time initialization guard
+
+unsigned CombatObjectBase_GenerateClassType(const char* className);  // CombatObjectBase::GenerateClassType
+
+// CombatAimController::GetClassType // src: PDB 1.10.155
+// Computes and caches the class type on first use.
+unsigned CombatAimController_GetClassType()
+{
+    unsigned guard = CombatAimController_GetClassType_local_static_guard;
+    if ((guard & 1) == 0)
+    {
+        CombatAimController_GetClassType_local_static_guard = guard | 1;
+        CombatAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatAimController);
+        return CombatAimController_GetClassType_uiclassType;
+    }
+    return CombatAimController_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatAimController_GetClassType
+
+// @f4 0x140ff9070
+namespace ns_CombatDisableAimController_GetClassType {
+extern uint32_t CombatDisableAimController_GetClassType_local_static_guard;
+extern const char str_CombatDisableAimController[];
+extern uint32_t CombatDisableAimController_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatDisableAimController_GetClassType()
+{
+    if ((CombatDisableAimController_GetClassType_local_static_guard & 1) == 0) {
+        CombatDisableAimController_GetClassType_local_static_guard |= 1;
+        CombatDisableAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatDisableAimController);
+    }
+    return CombatDisableAimController_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatDisableAimController_GetClassType
+
+// @f4 0x140ff90b0
+namespace ns_CombatMatchTargetAimController_GetClassType {
+extern uint32_t CombatMatchTargetAimController_GetClassType_local_static_guard;
+extern const char str_CombatMatchTargetAimController[];
+extern uint32_t CombatMatchTargetAimController_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatMatchTargetAimController_GetClassType()
+{
+    if ((CombatMatchTargetAimController_GetClassType_local_static_guard & 1) == 0) {
+        CombatMatchTargetAimController_GetClassType_local_static_guard |= 1;
+        CombatMatchTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMatchTargetAimController);
+    }
+    return CombatMatchTargetAimController_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatMatchTargetAimController_GetClassType
+
+// @f4 0x140ff90f0
+namespace ns_CombatMeleeAimController_GetClassType {
+extern uint32_t CombatMeleeAimController_GetClassType_local_static_guard;
+extern const char str_CombatMeleeAimController[];
+extern uint32_t CombatMeleeAimController_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatMeleeAimController_GetClassType()
+{
+    if ((CombatMeleeAimController_GetClassType_local_static_guard & 1) == 0) {
+        CombatMeleeAimController_GetClassType_local_static_guard |= 1;
+        CombatMeleeAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMeleeAimController);
+    }
+    return CombatMeleeAimController_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatMeleeAimController_GetClassType
+
+// @f4 0x140ff9130
+namespace ns_CombatProjectileAimController_GetClassType {
+extern uint32_t CombatProjectileAimController_GetClassType_local_static_guard;
+extern const char str_CombatProjectileAimController[];
+extern uint32_t CombatProjectileAimController_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatProjectileAimController_GetClassType()
+{
+    if ((CombatProjectileAimController_GetClassType_local_static_guard & 1) == 0) {
+        CombatProjectileAimController_GetClassType_local_static_guard |= 1;
+        CombatProjectileAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileAimController);
+    }
+    return CombatProjectileAimController_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatProjectileAimController_GetClassType
+
+// @f4 0x140ff9170
+namespace ns_CombatProjectileDebugData_GetClassType {
+extern uint32_t CombatProjectileDebugData_GetClassType_local_static_guard;
+extern const char str_CombatProjectileDebugData[];
+extern uint32_t CombatProjectileDebugData_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatProjectileDebugData_GetClassType()
+{
+    if ((CombatProjectileDebugData_GetClassType_local_static_guard & 1) == 0) {
+        CombatProjectileDebugData_GetClassType_local_static_guard |= 1;
+        CombatProjectileDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileDebugData);
+    }
+    return CombatProjectileDebugData_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatProjectileDebugData_GetClassType
+
+// @f4 0x140ff91b0
+namespace ns_CombatTrackTargetAimController_GetClassType {
+extern uint32_t CombatTrackTargetAimController_GetClassType_local_static_guard;
+extern const char str_CombatTrackTargetAimController[];
+extern uint32_t CombatTrackTargetAimController_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatTrackTargetAimController_GetClassType()
+{
+    if ((CombatTrackTargetAimController_GetClassType_local_static_guard & 1) == 0) {
+        CombatTrackTargetAimController_GetClassType_local_static_guard |= 1;
+        CombatTrackTargetAimController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTrackTargetAimController);
+    }
+    return CombatTrackTargetAimController_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatTrackTargetAimController_GetClassType
+
+// @f4 0x140ff91f0
+namespace ns_CombatProjectileDebugData_GetObjectType {
+extern uint32_t CombatProjectileDebugData_GetClassType_local_static_guard;
+extern const char str_CombatProjectileDebugData[];
+extern uint32_t CombatProjectileDebugData_GetClassType_uiclassType;
+uint32_t CombatObjectBase_GenerateClassType(const void* argument);
+
+uint32_t CombatProjectileDebugData_GetObjectType()
+{
+    if ((CombatProjectileDebugData_GetClassType_local_static_guard & 1) == 0) {
+        CombatProjectileDebugData_GetClassType_local_static_guard |= 1;
+        CombatProjectileDebugData_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatProjectileDebugData);
+    }
+    return CombatProjectileDebugData_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatProjectileDebugData_GetObjectType
+
+// @f4 0x140ff9230
+namespace ns_CombatAimController_GetTargetLocation {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint8_t unk18;
+};
+
+void* CombatAimController_GetTargetLocation(UnkObject* self) {
+    return &self->unk18;
+}
+}   // namespace ns_CombatAimController_GetTargetLocation
+
+// @f4 0x140ff9240
+namespace ns_CombatProjectileAimController_GetTargetLocation {
+// CombatProjectileAimController_GetTargetLocation: returns address of the sub-object at offset 0x80.
+// src: reasoned â€” field-address return via a named trailing member.
+struct Self {
+    void* f00; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;
+    void* f40; void* f48; void* f50; void* f58; void* f60; void* f68; void* f70; void* f78;
+    char value80;
+};
+void* CombatProjectileAimController_GetTargetLocation(Self* self) { return &self->value80; }
+}   // namespace ns_CombatProjectileAimController_GetTargetLocation
+
+// @f4 0x140ff9250
+namespace ns_BGSLoadGameBuffer_LoadData_NiPoint2 {
+void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
+
+void BGSLoadGameBuffer_LoadData_NiPoint2(void* apArg1, void* apArg2, void* apArg3)
+{
+    BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
+}
+}   // namespace ns_BGSLoadGameBuffer_LoadData_NiPoint2
+
+// @f4 0x140ff9260
+namespace ns_CombatTargetPtr_QActor {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    void* unk10;
+};
+
+void* CombatTargetPtr_QActor(UnkObject* self) {
+    return self->unk10;
+}
+}   // namespace ns_CombatTargetPtr_QActor
+
+// @f4 0x140ff9270
+namespace ns_CombatInventory_QActorExtents {
+struct Self {
+    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; int f1b8;
+    float value;
+};
+
+// src: reasoned - field accessor at offset 0x1bc
+float CombatInventory_QActorExtents(Self* self)
+{
+    return self->value;
+}
+}   // namespace ns_CombatInventory_QActorExtents
+
+// @f4 0x140ff9280
+namespace ns_CombatAimController_QEquipIndex {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	char pad00[0x30];
+	unsigned char u30;
+};
+
+struct Arg1
+{
+	unsigned int u0;
+};
+
+Arg1* CombatAimController_QEquipIndex(Object* apThis, Arg1* apArg1)
+{
+	apArg1->u0 = apThis->u30;
+	return apArg1;
+}
+}   // namespace ns_CombatAimController_QEquipIndex
+
+// @f4 0x140ff9290
+namespace ns_CombatAimController_QFlags {
+struct FlagHolder
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint32_t unk30;
+    uint32_t flags;
+
+    bool CombatAimController_QFlags(uint32_t mask) const;
+};
+
+bool FlagHolder::CombatAimController_QFlags(uint32_t mask) const
+{
+    return (flags & mask) == mask;
+}
+}   // namespace ns_CombatAimController_QFlags
+
+// @f4 0x140ff92a0
+namespace ns_CombatState_QTargetInvestigated {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint32_t unk20;
+    uint8_t unk24;
+};
+
+unsigned int CombatState_QTargetInvestigated(UnkObject* self) {
+    return self->unk24;
+}
+}   // namespace ns_CombatState_QTargetInvestigated
+
+// @f4 0x140ff92b0
+namespace ns_CombatState_QTargetLOSLocation {
+struct UnknownRecord
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    int unk0c;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1c;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2c;
+};
+int CombatState_QTargetLOSLocation(const UnknownRecord* record)
+{
+    return record->unk2c;
+}
+}   // namespace ns_CombatState_QTargetLOSLocation
+
+// @f4 0x140ff92c0
+namespace ns_CombatState_QTargetLastSeenLocation {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint8_t unk30;
+};
+
+void* CombatState_QTargetLastSeenLocation(UnkObject* self) {
+    return &self->unk30;
+}
+}   // namespace ns_CombatState_QTargetLastSeenLocation
+
+// @f4 0x140ff92d0
+namespace ns_CombatState_QTargetLastVisibleLocation {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint32_t unk38;
+    uint8_t unk3C;
+};
+
+void* CombatState_QTargetLastVisibleLocation(UnkObject* self) {
+    return &self->unk3C;
+}
+}   // namespace ns_CombatState_QTargetLastVisibleLocation
+
+// @f4 0x140ff92e0
+namespace ns_CombatState_QTargetSuspected {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint16_t unk20;
+    uint8_t unk22;
+    uint8_t unk23;
+};
+
+unsigned int CombatState_QTargetSuspected(UnkObject* self) {
+    return self->unk23;
+}
+}   // namespace ns_CombatState_QTargetSuspected
+
+// @f4 0x140ff92f0
+namespace ns_BGSSaveGameBuffer_SaveData_NiPoint2 {
+class NiPoint2
+{
+public:
+    float x;
+    float y;
+};
+
+// src: PC_PDB_2019 0x140ff92f0
+class BGSSaveGameBuffer
+{
+public:
+    void SaveData(const NiPoint2* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg);
+
+    void* vtable;                     // 0x00
+    char* pBuffer;                    // 0x08
+    unsigned int uiBufferSize;        // 0x10
+    unsigned int uiBufferPosition;    // 0x14
+};
+
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, unsigned int newSize);  // ExpandBuffer
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* data, unsigned int size, unsigned int elementSize, unsigned int metaData);  // SaveDataEndian
+
+// Writes the point directly when the caller passes its exact size, otherwise saves it element by element.
+void BGSSaveGameBuffer::SaveData(const NiPoint2* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
+{
+    if (auiSize == sizeof(NiPoint2))
+    {
+        NiPoint2 point = *apData;
+        unsigned int newPosition = uiBufferPosition + auiSize;
+        if (newPosition > uiBufferSize)
+            BGSSaveGameBuffer_ExpandBuffer(this, newPosition);
+        *(NiPoint2*)(pBuffer + uiBufferPosition) = point;
+        uiBufferPosition = newPosition;
+    }
+    else
+    {
+        BGSSaveGameBuffer_SaveDataEndian(this, apData, auiSize, 4, aiUnusuedMetaDataArg);
+    }
+}
+}   // namespace ns_BGSSaveGameBuffer_SaveData_NiPoint2
+
+// @f4 0x140ff9380
+namespace ns_BSTArray_SetSize_CombatProjectileDebugData {
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+// A BSTArray of 8-byte elements.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Sets the element count, growing the block when needed.
+bool BSTArray_SetSize_CombatProjectileDebugData(PointerArray* array, uint32_t count)
+{
+    bool ok = true;
+    if (count == 0) {
+        if (array->allocator.data) {
+            array->base.size = 0;
+        }
+    } else if (count == array->base.size) {
+        ok = true;
+    } else if (count > array->allocator.capacity) {
+        if (array->allocator.capacity == 0) {
+            ok = BSTArrayHeapAllocator_Allocate(&array->allocator, count, 8);
+        } else {
+            ok = BSTArrayHeapAllocator_Reallocate(&array->allocator, count, array->base.size, 0, 0, 8);
+        }
+    }
+    if (ok) {
+        array->base.size = count;
+    }
+    return ok;
+}
+}   // namespace ns_BSTArray_SetSize_CombatProjectileDebugData
+
+// @f4 0x140ff9410
+namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_SetSize {
+struct BSTTupleNiPoint3NiPoint3;  // BSTTuple<NiPoint3,NiPoint3>
+// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+// BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>
+struct BSTTupleNiPoint3NiPoint3Array : BSTArrayHeapAllocator, BSTArrayBase {
+    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+};
+
+// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
+// the block could not grow.
+bool BSTTupleNiPoint3NiPoint3Array::SetSize(uint32_t newSize)
+{
+    bool result = true;
+    if (newSize == 0) {
+        if (data) {
+            size = 0;
+        }
+    } else if (newSize == size) {
+        result = true;
+    } else if (newSize > capacity) {
+        if (capacity == 0) {
+            result = BSTArrayHeapAllocator_Allocate(this, newSize, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
+        } else {
+            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(BSTTuple<NiPoint3,NiPoint3>) */);
+        }
+    }
+    if (result) {
+        size = newSize;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_BSTTuple_NiPoint3_NiPoint3_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x142ab7380
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController {
@@ -8524,48 +9185,48 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAimController
 
 // @f4 0x142ab73c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController
 
 // @f4 0x142ab73d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController
 
 // @f4 0x142ab73e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController
 
 // @f4 0x142ab73f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController
 
 // @f4 0x142ab7400
 namespace ns_init_DEG_15_CombatAimController {
@@ -8605,11 +9266,11 @@ void init_DEG_360_CombatAimController()
 // @f4 0x142ab7460
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAimController {
 extern unsigned char EmptyIdentifierSC_CombatAimController[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAimController()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatAimController, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAimController, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAimController
 
@@ -8825,12 +9486,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -8842,40 +9503,40 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAimController
 
 // @f4 0x142be9d40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAimController
 
 // @f4 0x142be9d50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAimController
 
 // @f4 0x142be9d60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAimController
 
 // @f4 0x142be9d70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAimController_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAimController
 
 // @f4 0x142be9d80
 namespace ns_atexit_registerCombatAimController {

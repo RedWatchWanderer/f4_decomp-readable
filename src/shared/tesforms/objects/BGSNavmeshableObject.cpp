@@ -102,7 +102,7 @@ bool BGSNavmeshableObject_HasEmbeddedNavmesh(void* const* block)
 }   // namespace ns_BGSNavmeshableObject_HasEmbeddedNavmesh
 
 // @f4 0x1402f7a90
-namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount {
+namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject {
 struct RefCountedObject
 {
     virtual void unk00(int flags) = 0;
@@ -120,7 +120,7 @@ struct RefHandle
     RefCountedObject* object;
 };
 
-RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount(RefHandle* handle, RefCountedObject** source)
+RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject(RefHandle* handle, RefCountedObject** source)
 {
     RefCountedObject* incoming = *source;
     RefCountedObject* previous = handle->object;
@@ -138,4 +138,4 @@ RefHandle* BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_ass
 
     return handle;
 }
-}   // namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount
+}   // namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign_BGSNavmeshableObject

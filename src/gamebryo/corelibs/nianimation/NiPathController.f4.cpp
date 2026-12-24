@@ -138,8 +138,8 @@ public:
 
 // Switches the thread's allocation context for as long as it lives.
 struct AllocationContextScope {
-    AllocationContextScope(uint32_t uiContext) throw() : uiSaved(etMemContextS_2) { etMemContextS_2 = uiContext; }
-    ~AllocationContextScope() throw() { etMemContextS_2 = uiSaved; }
+    AllocationContextScope(uint32_t uiContext) throw() : uiSaved(etMemContextS) { etMemContextS = uiContext; }
+    ~AllocationContextScope() throw() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };

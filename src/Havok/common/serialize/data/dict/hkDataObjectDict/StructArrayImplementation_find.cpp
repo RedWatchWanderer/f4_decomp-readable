@@ -230,7 +230,7 @@ private:
 };
 
 // hkString::strDup (the shared map has no name at this address).
-char* hkString_strDup_char(const char* s);
+char* hkString_strDup(const char* s);
 
 inline InternedString hkDataWorldDict::ObjectTracker::intern(const char* sin)
 {
@@ -239,7 +239,7 @@ inline InternedString hkDataWorldDict::ObjectTracker::intern(const char* sin)
         char* s = m_interns.getWithDefault(sin, 0);
         if (s == 0)
         {
-            s = hkString_strDup_char(sin);
+            s = hkString_strDup(sin);
             m_interns.insert(s, s);
         }
         return InternedString(s);

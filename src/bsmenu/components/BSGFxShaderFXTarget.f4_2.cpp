@@ -1,8 +1,57 @@
 // Functions of bsmenu/components/BSGFxShaderFXTarget in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <stdint.h>
+#include <string.h>
 #include "BSTArray.h"
 #include <new>
+
+// @f4 0x1420f1f40
+namespace ns_BSGFxShaderFXTarget_SetGameColors {
+struct ColorSettings {
+    float values[24];
+};
+
+struct SendFlag {
+    uint8_t value;
+};
+
+struct EventSinkList {
+    uint8_t state[0x10];
+};
+
+namespace BSTGlobalEvent {
+template <class Event>
+struct EventSource {
+    EventSource(void* owner);
+    void* operator new(size_t, void* where) { return where; }
+    void operator delete(void*, void*) {}
+    uint8_t unk00[0x10];
+    EventSinkList sinks;        // +0x10
+};
+}
+
+struct ApplyColorUpdateEvent;
+
+extern __declspec(align(16)) ColorSettings BSGFxShaderFXTarget_GameColors;
+extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+void BSTEventSource_ApplyColorUpdateEvent_Notify(EventSinkList* sinks, SendFlag* flag);
+
+
+void BSGFxShaderFXTarget_SetGameColors(const ColorSettings* settings)
+{
+    SendFlag flag = SendFlag();
+    BSGFxShaderFXTarget_GameColors = *settings;
+    BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* source = BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;
+    if (!source) {
+        source = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent) BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = source;
+    }
+    BSTEventSource_ApplyColorUpdateEvent_Notify(&source->sinks, &flag);
+}
+}   // namespace ns_BSGFxShaderFXTarget_SetGameColors
 
 // @f4 0x1420f2360
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

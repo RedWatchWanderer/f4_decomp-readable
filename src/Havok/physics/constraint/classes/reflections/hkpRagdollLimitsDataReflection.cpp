@@ -86,14 +86,14 @@ void* getVtablehkpRagdollLimitsData()
 // @f4 0x142b09260
 namespace ns_init_hkpRagdollLimitsDataAtomsClass {
 extern char hkpRagdollLimitsDataAtomsClass[];
-extern char string_2181[];
+extern char str_hkpRagdollLimitsDataAtoms[];
 extern char hkpRagdollLimitsDataAtomsEnums[];
 extern char hkpRagdollLimitsData_AtomsClass_Members[];
 void hkClass_ctor(void*, void*, unsigned int, unsigned int, unsigned __int64, unsigned int, void*, unsigned int, void*, unsigned int, unsigned __int64, unsigned __int64, unsigned int, unsigned int);
 
 void init_hkpRagdollLimitsDataAtomsClass()
 {
-	hkClass_ctor(hkpRagdollLimitsDataAtomsClass, string_2181, 0, 0xd0, 0, 0, hkpRagdollLimitsDataAtomsEnums, 1, hkpRagdollLimitsData_AtomsClass_Members, 4, 0, 0, 0, 0);
+	hkClass_ctor(hkpRagdollLimitsDataAtomsClass, str_hkpRagdollLimitsDataAtoms, 0, 0xd0, 0, 0, hkpRagdollLimitsDataAtomsEnums, 1, hkpRagdollLimitsData_AtomsClass_Members, 4, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkpRagdollLimitsDataAtomsClass
 

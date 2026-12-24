@@ -22,15 +22,15 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
-extern unsigned char TESObjectANIO_vftable[];
-extern unsigned char TESObjectANIO_vftable_2[];
+extern unsigned char str_empty[];
+extern unsigned char TESObjectANIO_vftable_TESForm[];
+extern unsigned char TESObjectANIO_vftable_BGSModelMaterialSwap[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BGSModelMaterialSwap_ctor(void*);
 void* TESForm_ctor(void*);
-void* BSFixedString_ctor_void(void*);
+void* BSFixedString_ctor(void*);
 void* BSFixedString_ctor_char(void*, void*);
-void* BSFixedString_operator_assign_BSFixedString(void*, void*);
+void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -38,18 +38,18 @@ void* TESObjectANIO_ctor(Object* apArg1)
 {
     TESForm_ctor(apArg1);
     BGSModelMaterialSwap_ctor(&apArg1->m20);
-    apArg1->m0 = TESObjectANIO_vftable;
-    apArg1->m20 = TESObjectANIO_vftable_2;
-    BSFixedString_ctor_void(&apArg1->m60);
-    BSFixedString_ctor_void(&apArg1->m68);
+    apArg1->m0 = TESObjectANIO_vftable_TESForm;
+    apArg1->m20 = TESObjectANIO_vftable_BGSModelMaterialSwap;
+    BSFixedString_ctor(&apArg1->m60);
+    BSFixedString_ctor(&apArg1->m68);
     apArg1->m1a = 0x56;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m68, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m68, BSFixedString_QEmptyString_empty);
     return apArg1;
 }
 }   // namespace ns_TESObjectANIO_ctor
@@ -61,13 +61,13 @@ uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BGSModelMaterialSwap_dtor(uint64_t);
 uint64_t TESForm_dtor(uint64_t);
 
-extern unsigned char TESObjectANIO_vftable[];
-extern unsigned char TESObjectANIO_vftable_2[];
+extern unsigned char TESObjectANIO_vftable_TESForm[];
+extern unsigned char TESObjectANIO_vftable_BGSModelMaterialSwap[];
 
 uint64_t TESObjectANIO_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_TESForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x20) = reinterpret_cast<uintptr_t>(TESObjectANIO_vftable_BGSModelMaterialSwap);
     TESForm_ClearData();
     BSFixedString_dtor(arg1 + 0x68);
     BSFixedString_dtor(arg1 + 0x60);
@@ -296,7 +296,7 @@ struct ModelComponent
     void* modelCache;
 };
 
-extern const void* TESObjectANIO_vftable_2;
+extern const void* TESObjectANIO_vftable_BGSModelMaterialSwap;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -312,7 +312,7 @@ class TESObjectANIO
 public:
     virtual ~TESObjectANIO()
     {
-        model.dispatchTable = &TESObjectANIO_vftable_2;
+        model.dispatchTable = &TESObjectANIO_vftable_BGSModelMaterialSwap;
         TESForm_ClearData(this);
         BSFixedString_dtor(&animationName);
         BSFixedString_dtor(&attachmentName);
@@ -383,7 +383,7 @@ TESObjectANIO* ConcreteFormFactory<TESObjectANIO, static_cast<ENUM_FORM_ID>(86)>
 
 // @f4 0x14032dc70
 namespace ns_TESObjectANIO_GetFormEditorID {
-extern const char string_2[]; // the shared empty string ""
+extern const char str_empty[]; // the shared empty string ""
 
 // src: modding community (BSFixedString-style string holder)
 const char* BSFixedString_QString(void* str);
@@ -405,7 +405,7 @@ const char* TESObjectANIO::GetFormEditorID()
     {
         return BSFixedString_QString(animFile);
     }
-    return string_2;
+    return str_empty;
 }
 }   // namespace ns_TESObjectANIO_GetFormEditorID
 

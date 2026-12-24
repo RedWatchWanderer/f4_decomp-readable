@@ -1,4 +1,9 @@
 // Functions of bspathfinding/BSPathfind in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -6,8 +11,8 @@
 #include "BSIntrusiveRefCounted.h"
 #include <math.h>
 #include <intrin.h>
-#include <float.h>
 #include "BSPathingLocation.h"
+#include <float.h>
 #include "BSScrapArray.h"
 
 // @f4 0x14248c560
@@ -220,15 +225,15 @@ public:
     }
   }
 };
-extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
 extern float fPseudoSweptSegmentMinObstacleWidth_uValue_str;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x47; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x47; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BSPathingLocation {
 public:
@@ -277,7 +282,7 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
                         .Cross(NiPoint3_UNIT_Z);
     step.Unitize();
     step = step * afRadius;
-    NiPoint3 offset = NiPoint3_ZERO_2;
+    NiPoint3 offset = NiPoint3_ZERO;
 
     clear = true;
     for (unsigned i = 0; i < count && clear; ++i) {
@@ -300,9 +305,89 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
 }
 }   // namespace ns_BSPathing_CheckLineOfSightRadius_BSPathfind
 
+// @f4 0x14248f460
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSPathing_CheckCastSphere {
+
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
+extern __declspec(thread) unsigned etMemContextS;
+class MemoryContext {
+  unsigned previous;
+
+public:
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x47; }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+class BSPathingLocation {
+public:
+  NiPoint3 Location;
+  void *pNavmesh, *pNavmeshes, *pCell;
+  unsigned short usTriangle;
+  unsigned char flags, clientData;
+  BSPathingLocation() throw();
+  BSPathingLocation(const BSPathingLocation &) throw();
+  BSPathingLocation(const NiPoint3 &, const BSPathingLocation &) throw();
+  ~BSPathingLocation() throw();
+};
+class BSPathing {
+public:
+  struct CheckLineOfSightFilter;
+  bool CheckLineOfSight(BSPathingLocation &, const NiPoint3 &,
+                        BSPathingLocation *, CheckLineOfSightFilter *) throw();
+  bool Check(BSPathingLocation &start, BSPathingLocation &goal,
+             BSPathingLocation *out, CheckLineOfSightFilter *filter) {
+    MemoryContext scope;
+    return CheckLineOfSight(start, goal.Location, out, filter);
+  }
+  bool CheckCastSphere(BSPathingLocation &, float, unsigned char, const NiPoint3 &);
+};
+extern const char CheckSphereVisitor_vftable[];
+extern bool GatherOpenEdges_BSNavmesh(void *, unsigned short, int, const void *, unsigned char);
+struct CheckSphereVisitor {
+  const void *vtable;
+  NiPoint3 center;
+  float radius;
+  bool clear;
+  CheckSphereVisitor(const NiPoint3 &p, float r) : vtable(CheckSphereVisitor_vftable), center(p), radius(r), clear(true) {}
+};
+extern void ForEachEdgeWithinRadius_BSPathingLocation(decltype(GatherOpenEdges_BSNavmesh) &, BSPathingLocation &, float, unsigned char, CheckSphereVisitor &) throw();
+static inline bool CheckSphere(BSPathingLocation &location, float radius, unsigned char flags) {
+  CheckSphereVisitor visitor(location.Location, radius);
+  ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, location, radius, flags, visitor);
+  return visitor.clear;
+}
+// src: PC_PDB_2019 0x14248f460
+bool BSPathing::CheckCastSphere(BSPathingLocation &aSphereCenter, float afRadius, unsigned char aucActorTraversalFlags, const NiPoint3 &aCastVector) {
+  MemoryContext scope;
+  BSPathingLocation goalLocation(aSphereCenter.Location + aCastVector, aSphereCenter);
+  if (!CheckSphere(aSphereCenter, afRadius, aucActorTraversalFlags) || !Check(aSphereCenter, goalLocation, 0, 0))
+    return false;
+  NiPoint3 offset = (goalLocation.Location - aSphereCenter.Location).UnitCross(NiPoint3_UNIT_Z) * afRadius;
+  BSPathingLocation startLeft(aSphereCenter.Location - offset, aSphereCenter);
+  BSPathingLocation goalLeft(goalLocation.Location - offset, goalLocation);
+  if (!Check(startLeft, goalLeft, 0, 0))
+    return false;
+  BSPathingLocation startRight(offset + aSphereCenter.Location, aSphereCenter);
+  BSPathingLocation goalRight(NiPoint3(offset.x + goalLocation.Location.x, offset.y + goalLocation.Location.y, offset.z + goalLocation.Location.z), goalLocation);
+  return Check(startRight, goalRight, 0, 0) && CheckSphere(goalLocation, afRadius, aucActorTraversalFlags);
+}
+}   // namespace ns_BSPathing_CheckCastSphere
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x142490190
 namespace ns_BSPathing_GetNavMeshZForLocation {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct HeightSource {
     virtual ~HeightSource();
@@ -316,8 +401,8 @@ struct HeightSourcePointer {
     HeightSource* object;
 };
 
-bool BSPathingLocation_ResolveNavMeshInfo_void(const NiPoint3& point);
-bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const NiPoint3& point, HeightSourcePointer& source, uint16_t& index);
+bool BSPathingLocation_ResolveNavMeshInfo(const NiPoint3& point);
+bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const NiPoint3& point, HeightSourcePointer& source, uint16_t& index);
 
 struct SavedContext {
     uint32_t value;
@@ -329,15 +414,15 @@ struct HeightQuery {
 
 bool HeightQuery::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x47;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x47;
     NiPoint3 point = position;
     bool found = false;
-    if (BSPathingLocation_ResolveNavMeshInfo_void(position)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(position)) {
         HeightSourcePointer source;
         source.object = 0;
         uint16_t index = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(position, source, index) && source.object->BSNavmesh_ComputeTriangleZForLocation(index, point, height))
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(position, source, index) && source.object->BSNavmesh_ComputeTriangleZForLocation(index, point, height))
             found = fabsf(*height - point.z) < 180.0f;
         HeightSource* current = source.object;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
@@ -345,7 +430,7 @@ bool HeightQuery::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, flo
     }
     if (!found)
         *height = point.z;
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return found;
 }
 }   // namespace ns_BSPathing_GetNavMeshZForLocation
@@ -400,14 +485,14 @@ public:
     return length;
   }
 };
-extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO_2;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x47; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x47; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BSPathingLocation {
 public:
@@ -471,26 +556,130 @@ NiPoint3 BSPathing::ComputeInitialTangentForActor(
   NiPoint3 next = nextLoc.Location;
   BSPathingLocation retIntersection2;
   if (!CheckLineOfSight(nextLoc, end, &retIntersection2, 0))
-    return NiPoint3_ZERO_2;
+    return NiPoint3_ZERO;
   BSPathingLocation nextLeft(next - offset, nextLoc);
   BSPathingLocation nextGoalLeft(end - offset, nextLoc);
   if (!Check(nextLeft, nextGoalLeft, &retIntersection2, 0))
-    return NiPoint3_ZERO_2;
+    return NiPoint3_ZERO;
   BSPathingLocation nextRight(next + offset, nextLoc);
   BSPathingLocation nextGoalRight(offset + end, nextLoc);
   if (!Check(nextRight, nextGoalRight, &retIntersection2, 0))
-    return NiPoint3_ZERO_2;
+    return NiPoint3_ZERO;
 
   NiPoint3 toNext = next - start;
   float distance = toNext.Unitize();
   float dot = toNext.Dot(heading);
   if (dot < -0.7f)
-    return NiPoint3_ZERO_2;
+    return NiPoint3_ZERO;
   if (dot < 0.0f && distance < 64.0f)
-    return NiPoint3_ZERO_2;
+    return NiPoint3_ZERO;
   return end - start;
 }
 }   // namespace ns_BSPathing_ComputeInitialTangentForActor
+
+// @f4 0x142491570
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSPathing_AdjustPathStartTangent {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class BSPathingStart {
+public:
+    BSPathingLocation Location;
+    float fHeading;
+    bool HasHeading() const { return (Location.uiClientData & 3) == 1; }
+};
+
+class BSPathingRequest {
+public:
+    void* requestState[2];
+    BSPathingStart Start;
+    unsigned char Goal[0x50];
+    unsigned char Restrictions[0x18];
+    unsigned char SearchParameters[0x10];
+    struct {
+        float fRadius;
+        unsigned char movement[0x1c];
+    } ActorAttributes;
+    unsigned char ActorAvoidanceParameters[0x20];
+    void* spDefaultParameters;
+    unsigned char MeanderSettings[0x18];
+    BSTArray<BSPathingStart, BSTArrayHeapAllocator> OptionalStartArray;
+
+    const BSPathingStart& GetOptionalStart(unsigned i) const {
+        return static_cast<const BSPathingStart*>(OptionalStartArray.QBuffer())[i];
+    }
+};
+
+class BSPathingNode {
+public:
+    BSPathingLocation Location;
+    void* spActionAtNode;
+    NiPoint3 Tangent;
+};
+
+class BSPathingSolution {
+public:
+    unsigned refCount;
+    struct { unsigned capacity; union { void* heap; unsigned char nodes[0x70]; }; unsigned count; } VirtualPathingNodes;
+    int iFirstLoadedVirtualNodeIndex;
+    int iLastLoadedVirtualNodeIndex;
+    BSTArray<BSPathingNode, BSTArrayHeapAllocator> CurrentPathingNodes;
+
+    BSPathingNode* GetNode(unsigned i) {
+        return static_cast<BSPathingNode*>(CurrentPathingNodes.QBuffer()) + i;
+    }
+};
+
+class BSPathing {
+public:
+    NiPoint3 ComputeInitialTangentForActor(float afHeading, const BSPathingLocation& aLocation,
+                                          const BSPathingLocation& aNextLocation, float afRadius);
+    bool AdjustPathStartTangent(const BSPathingRequest& arRequest, BSPathingSolution& arPath);
+};
+extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
+
+// src: PC_PDB_2019 0x142491570
+bool BSPathing::AdjustPathStartTangent(const BSPathingRequest& arRequest, BSPathingSolution& arPath) {
+    bool adjusted = false;
+    bool hasHeading = arRequest.Start.HasHeading();
+    float heading = arRequest.Start.fHeading;
+    if (!arPath.iFirstLoadedVirtualNodeIndex && arPath.CurrentPathingNodes.size >= 2) {
+        for (unsigned i = 0; i < arRequest.OptionalStartArray.size; ++i) {
+            const BSPathingStart& start = arRequest.GetOptionalStart(i);
+            const NiPoint3& pos = arPath.GetNode(0)->Location.Location;
+            if (fabsf(pos.x - start.Location.Location.x) < 1.0f &&
+                fabsf(pos.y - start.Location.Location.y) < 1.0f) {
+                hasHeading = arRequest.GetOptionalStart(i).HasHeading();
+                heading = arRequest.GetOptionalStart(i).fHeading;
+            }
+        }
+
+        if (hasHeading) {
+            BSPathingNode* first = arPath.GetNode(0);
+            BSPathingNode* next = arPath.GetNode(1);
+            if (first && next) {
+                NiPoint3 delta = next->Location.Location - first->Location.Location;
+                if (delta.Dot(delta) > 4096.0f) {
+                    first->Tangent = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->ComputeInitialTangentForActor(
+                        heading, first->Location, next->Location, arRequest.ActorAttributes.fRadius);
+                    adjusted = true;
+                }
+            }
+        }
+    }
+    return adjusted;
+}
+}   // namespace ns_BSPathing_AdjustPathStartTangent
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x142491840
 namespace ns_BSPathing_AdjustPathEndTangent {
@@ -626,7 +815,7 @@ public:
     }
   }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 class BSNavmesh {
 public:
   virtual void Destroy(unsigned) throw();
@@ -666,7 +855,7 @@ public:
   BSPathingLocation(const BSPathingLocation &) throw();
   ~BSPathingLocation() throw();
 };
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *, MeshPtr *,
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, MeshPtr *,
                           unsigned short &) throw();
 class BSPathingNode {
 public:
@@ -729,13 +918,13 @@ public:
   void GetSmoothingParameters(BSPathSmootherRayCastParams &) const throw();
   bool GetLargeCreature() const throw();
 };
-extern unsigned BSTArray_Add_PathBuilderClosePoint(void *, BSPathingLocation, NiPoint3) throw();
+extern unsigned BSTArray_Add_BSPathingNode(void *, BSPathingLocation, NiPoint3) throw();
 class BSPathingSolution {
 public:
   char pathData[144];
   struct CurrentNodes : BSTArrayHeapAllocator, BSTArrayBase {
     __forceinline void Add(const BSPathingLocation &location) {
-      BSTArray_Add_PathBuilderClosePoint(this, location, NiPoint3_ZERO_2);
+      BSTArray_Add_BSPathingNode(this, location, NiPoint3_ZERO);
     }
   } CurrentPathingNodes;
 };
@@ -785,7 +974,7 @@ public:
                                         bool, bool, bool, float &) const
       throw();
 };
-extern bool BSTArray_AppendTo_BSTArray_BSPathingNode_BSTArrayHeapAllocator(void *, void *) throw();
+extern bool BSTArray_AppendTo_BSPathingNode(void *, void *) throw();
 
 // src: PC_PDB_2019 0x142492330
 bool BSPathing::BuildStraightPath(BSPathingLocation &arStart,
@@ -797,8 +986,8 @@ bool BSPathing::BuildStraightPath(BSPathingLocation &arStart,
   unsigned short usstartTri = 0xffff;
   MeshPtr spgoalMesh;
   unsigned short usgoalTri = 0xffff;
-  if (!BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&arStart, &spstartMesh, usstartTri) ||
-      !BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&arGoal, &spgoalMesh, usgoalTri))
+  if (!BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arStart, &spstartMesh, usstartTri) ||
+      !BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arGoal, &spgoalMesh, usgoalTri))
     return false;
   BSPathSmootherRayCastParams rayCastParams;
   arRequest.GetSmoothingParameters(rayCastParams);
@@ -830,7 +1019,7 @@ bool BSPathing::BuildStraightPath(BSPathingLocation &arStart,
                  outLocation.triangle == endEdge.triangle;
   if (success && apOutPath) {
     apOutPath->CurrentPathingNodes.Add(BSPathingLocation(startEdge));
-    BSTArray_AppendTo_BSTArray_BSPathingNode_BSTArrayHeapAllocator(&nodes, &apOutPath->CurrentPathingNodes);
+    BSTArray_AppendTo_BSPathingNode(&nodes, &apOutPath->CurrentPathingNodes);
     apOutPath->CurrentPathingNodes.Add(BSPathingLocation(endEdge));
   }
   return success;
@@ -866,86 +1055,6 @@ int EdgeSortFunction(const void* left, const void* right)
 }
 }   // namespace ns_EdgeSortFunction
 
-// @f4 0x1424969c0
-namespace ns_BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers {
-struct BSNavmesh;
-struct __declspec(align(16)) Direction { float x, y, z, w; };
-struct TriangleHandle { BSNavmesh* mesh; unsigned short triangle; };
-struct PathPoint { TriangleHandle face; NiPoint3 position; };
-struct TriangleEdge {
-    TriangleHandle face;
-    int edgeIndex;
-};
-struct NavLocation : TriangleEdge {
-    NiPoint3 position;
-    NavLocation() {}
-    NavLocation(const PathPoint& src) {
-        face.mesh = src.face.mesh;
-        face.triangle = src.face.triangle;
-        edgeIndex = -1;
-        position.x = src.position.x;
-        position.y = src.position.y;
-        position.z = src.position.z;
-    }
-};
-struct NavSegment { const NavLocation& start; const NiPoint3& end; };
-struct TraversalContext;
-typedef bool (*TraversalFilter)(const NavLocation&, const NavLocation&, int);
-extern bool TangentScalerEdgeTraversalFunctor(const NavLocation&, const NavLocation&, int);
-extern bool BSNavmeshRaycast_Cast_BSPathfind(const NavSegment&, TraversalContext&, TraversalFilter, NavLocation&);
-
-void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, float scale, TraversalContext& context, const PathPoint& first,
-                   const Direction& firstDir, float firstScale, const PathPoint& second,
-                   const Direction& secondDir, float secondScale, float& firstLength, float& secondLength) {
-    NavLocation start(first), end(second);
-    NavLocation front(first), back(second), intersection;
-    NavSegment crossing = {front, back.position};
-    firstLength = scale * firstScale;
-    secondLength = scale * secondScale;
-    for (unsigned attempt = 0; attempt < 3; ++attempt) {
-        if (firstScale != 0.0f) {
-            NiPoint3 goal = {firstDir.x, firstDir.y, firstDir.z};
-            float span = firstLength * 0.3333f;
-            goal.x *= span;
-            goal.y *= span;
-            goal.z *= span;
-            goal.x += start.position.x;
-            goal.y += start.position.y;
-            goal.z += start.position.z;
-            NavSegment ray = {start, goal};
-            if (!BSNavmeshRaycast_Cast_BSPathfind(ray, context, TangentScalerEdgeTraversalFunctor, front)) {
-                float dx = front.position.x - first.position.x;
-                float dy = front.position.y - first.position.y;
-                float limit = sqrtf(dx * dx + dy * dy) * 3.0f;
-                firstLength = firstLength < limit ? firstLength : limit;
-            }
-        }
-        if (secondScale != 0.0f) {
-            NiPoint3 goal = {secondDir.x, secondDir.y, secondDir.z};
-            float span = secondLength * 0.3333f;
-            goal.x *= span;
-            goal.y *= span;
-            goal.z *= span;
-            goal.x += end.position.x;
-            goal.y += end.position.y;
-            goal.z += end.position.z;
-            NavSegment ray = {end, goal};
-            if (!BSNavmeshRaycast_Cast_BSPathfind(ray, context, TangentScalerEdgeTraversalFunctor, back)) {
-                float dx = back.position.x - second.position.x;
-                float dy = back.position.y - second.position.y;
-                float limit = sqrtf(dx * dx + dy * dy) * 3.0f;
-                secondLength = secondLength < limit ? secondLength : limit;
-            }
-        }
-        if (BSNavmeshRaycast_Cast_BSPathfind(crossing, context, TangentScalerEdgeTraversalFunctor, intersection)) return;
-        firstLength *= 0.5f;
-        secondLength *= 0.5f;
-    }
-    firstLength = 0.0f;
-    secondLength = 0.0f;
-}
-}   // namespace ns_BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers
-
 // @f4 0x14249a060
 namespace ns_FindClosestOpenEdgeFunctor_operator_call {
 struct Vec3 {
@@ -968,8 +1077,8 @@ struct Functor {
     int FindClosestOpenEdgeFunctor_operator_call(void* obj, uint16_t idx, uint32_t extraValue);
 };
 
-bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(void* obj, uint16_t idx, uint32_t extra, Vec3* a, Vec3* b);
-void BSNavmeshMath_ProjectPointOntoSegment_NiPoint3_NiPoint3_NiPoint3_NiPoint3(Vec3* point, Vec3* a, Vec3* b, Vec3* out);
+bool BSNavmesh_GetEdgeVertices_NiPoint3(void* obj, uint16_t idx, uint32_t extra, Vec3* a, Vec3* b);
+void BSNavmeshMath_ProjectPointOntoSegment(Vec3* point, Vec3* a, Vec3* b, Vec3* out);
 void* BSNavmesh_QNavmeshInfo(void* obj);
 
 int Functor::FindClosestOpenEdgeFunctor_operator_call(void* obj, uint16_t idx, uint32_t extraValue)
@@ -977,8 +1086,8 @@ int Functor::FindClosestOpenEdgeFunctor_operator_call(void* obj, uint16_t idx, u
     Vec3 a;
     Vec3 b;
     Vec3 c;
-    if (BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(obj, idx, extraValue, &a, &b)) {
-        BSNavmeshMath_ProjectPointOntoSegment_NiPoint3_NiPoint3_NiPoint3_NiPoint3(&point, &a, &b, &c);
+    if (BSNavmesh_GetEdgeVertices_NiPoint3(obj, idx, extraValue, &a, &b)) {
+        BSNavmeshMath_ProjectPointOntoSegment(&point, &a, &b, &c);
         float dx = c.x - point.x;
         float dy = c.y - point.y;
         float dz = c.z - point.z;
@@ -1031,16 +1140,16 @@ uint32_t FindFirstGreaterEqualSorted_float_BSScrapArrayAllocator(FloatScrapArray
 void BSTArray_float_BSScrapArrayAllocator_Insert(FloatScrapArray* apArray, uint32_t auiIndex, const float* apValue);
 
 // BSTArray<BSFastNavmeshEdgeLocation,BSScrapArrayAllocator>::Add  // src: PDB 1.10.155
-void BSTArray_Add_BSNavmesh_u_short_int_NiPoint3(EdgeLocationScrapArray* apArray, BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, const NiPoint3* apPoint);
+void BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(EdgeLocationScrapArray* apArray, BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, const NiPoint3* apPoint);
 
 // BSTArray<BSFastNavmeshEdgeLocation,BSScrapArrayAllocator>::Insert  // src: PDB 1.10.155
-void BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3(EdgeLocationScrapArray* apArray, uint32_t auiIndex, BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, const NiPoint3* apPoint);
+void BSTArray_Insert_BSFastNavmeshEdgeLocation(EdgeLocationScrapArray* apArray, uint32_t auiIndex, BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, const NiPoint3* apPoint);
 
 // BSNavmesh::GetEdgeVertices  // src: PDB 1.10.155
-bool BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, NiPoint3* apEdgeVert0, NiPoint3* apEdgeVert1);
+bool BSNavmesh_GetEdgeVertices_NiPoint3(BSNavmesh* apMesh, unsigned short ausTriangle, int aiEdge, NiPoint3* apEdgeVert0, NiPoint3* apEdgeVert1);
 
 // BSNavmeshMath::ProjectPointOntoSegment  // src: PDB 1.10.155
-void BSNavmeshMath_ProjectPointOntoSegment_NiPoint3_NiPoint3_NiPoint3_NiPoint3(const NiPoint3* apCenter, const NiPoint3* apEdgeVert0, const NiPoint3* apEdgeVert1, NiPoint3* apProjectedPoint);
+void BSNavmeshMath_ProjectPointOntoSegment(const NiPoint3* apCenter, const NiPoint3* apEdgeVert0, const NiPoint3* apEdgeVert1, NiPoint3* apProjectedPoint);
 
 // `anonymous namespace'::SortIntersectingEdgesFunctor  // src: PDB 1.10.155
 struct SortIntersectingEdgesFunctor
@@ -1059,11 +1168,11 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
 {
     NiPoint3 edgeVert0;
     NiPoint3 edgeVert1;
-    if (!BSNavmesh_GetEdgeVertices_u_short_int_NiPoint3_NiPoint3(apMesh, ausTriangle, aiEdge, &edgeVert0, &edgeVert1))
+    if (!BSNavmesh_GetEdgeVertices_NiPoint3(apMesh, ausTriangle, aiEdge, &edgeVert0, &edgeVert1))
         return 1;
 
     NiPoint3 projectedPoint;
-    BSNavmeshMath_ProjectPointOntoSegment_NiPoint3_NiPoint3_NiPoint3_NiPoint3(apThis->center, &edgeVert0, &edgeVert1, &projectedPoint);
+    BSNavmeshMath_ProjectPointOntoSegment(apThis->center, &edgeVert0, &edgeVert1, &projectedPoint);
 
     const NiPoint3* center = apThis->center;
     float deltaX = projectedPoint.x - center->x;
@@ -1086,7 +1195,7 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
         point.x = projectedPoint.x;
         point.y = projectedPoint.y;
         point.z = projectedPoint.z;
-        BSTArray_Insert_u_int_BSNavmesh_u_short_int_NiPoint3(apThis->outEdges, index, apMesh, ausTriangle, aiEdge, &point);
+        BSTArray_Insert_BSFastNavmeshEdgeLocation(apThis->outEdges, index, apMesh, ausTriangle, aiEdge, &point);
     }
     else
     {
@@ -1104,7 +1213,7 @@ __int64 SortIntersectingEdgesFunctor_operator_call(SortIntersectingEdgesFunctor*
         scratch.x = projectedPoint.x;
         scratch.y = projectedPoint.y;
         scratch.z = projectedPoint.z;
-        BSTArray_Add_BSNavmesh_u_short_int_NiPoint3(apThis->outEdges, apMesh, ausTriangle, aiEdge, &scratch);
+        BSTArray_Add_BSFastNavmeshEdgeLocation_BSNavmesh(apThis->outEdges, apMesh, ausTriangle, aiEdge, &scratch);
     }
     return 1;
 }

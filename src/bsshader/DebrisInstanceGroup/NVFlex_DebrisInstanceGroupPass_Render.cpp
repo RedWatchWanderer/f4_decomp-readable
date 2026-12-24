@@ -53,7 +53,7 @@ struct RenderDebrisLambda
 };
 
 // src: PC_PDB_2019 0x143097888 (std::_Func_impl vftable for Render's lambda)
-extern const void* const std_Func_impl_vftable_218[];
+extern const void* const std_Func_impl_vftable_lambda_0f372fe2[];
 
 // src: PC_PDB_2019 (allocator for std::_Func_impl backed by MemoryManager)
 struct DebrisReadLambdaAllocator
@@ -71,7 +71,7 @@ struct DebrisReadLambdaAllocator
 class DebrisReadFunctionImplBase
 {
 public:
-    DebrisReadFunctionImplBase() : pVftable(std_Func_impl_vftable_218) {}
+    DebrisReadFunctionImplBase() : pVftable(std_Func_impl_vftable_lambda_0f372fe2) {}
 
     const void* const* pVftable;
 };

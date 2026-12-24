@@ -11,7 +11,7 @@
 namespace ns_GridCellArray_Detach {
 class TESObjectCELL { char cellData[0x44]; public: unsigned char cCellState; };
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void * arFunctor, unsigned int auiAllocSize, unsigned int auiElemSize);
-extern bool RemoveFirstEqual_GridCell_2(void * arArray, class TESObjectCELL * const & arValue);
+extern bool RemoveFirstEqual_GridCellArray_QueuedAttach(void * arArray, class TESObjectCELL * const & arValue);
 extern void TESObjectCELL_Detach(TESObjectCELL *self, bool abDetachHavok, bool abDetachingDuringCellUnload);
 
 struct GridCell { TESObjectCELL* pCell; };
@@ -59,7 +59,7 @@ public:
     void Detach(unsigned, unsigned);
 };
 extern bool bQueueCellAttachDetach_uValue_str;
-extern BSSpinLock AttachDetachQueueLock_2;
+extern BSSpinLock AttachDetachQueueLock;
 
 // src: PC_PDB_2019 0x1401d2f40
 void GridCellArray::Detach(unsigned aiX, unsigned aiY)
@@ -67,13 +67,13 @@ void GridCellArray::Detach(unsigned aiX, unsigned aiY)
     GridCell* gridCell = Get(aiX, aiY);
     if (gridCell->pCell) {
         if (bQueueCellAttachDetach_uValue_str && !CellAttachDetachQueueDisabled) {
-            BSAutoLock<BSSpinLock> guard(AttachDetachQueueLock_2);
+            BSAutoLock<BSSpinLock> guard(AttachDetachQueueLock);
             if (gridCell->pCell->cCellState == 8) {
                 QueuedDetach item = { gridCell->pCell, 0 };
                 if (QueuedDetachA.Find(item) == ~0u)
                     QueuedDetachA.Add(item);
             } else {
-                RemoveFirstEqual_GridCell_2(&QueuedAttachA, gridCell->pCell);
+                RemoveFirstEqual_GridCellArray_QueuedAttach(&QueuedAttachA, gridCell->pCell);
             }
         } else {
             TESObjectCELL_Detach(gridCell->pCell, true, false);
@@ -96,8 +96,8 @@ class AutoMemContext
 {
 public:
     // src: PC_PDB_2019 0x1400078e0
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -253,13 +253,13 @@ public:
   void AttachToWorld(NiNode *, unsigned, unsigned);
 };
 extern bool bQueueCellAttachDetach_uValue_str;
-extern BSSpinLock AttachDetachQueueLock_2;
+extern BSSpinLock AttachDetachQueueLock;
 
 extern class NiNode *TESObjectCELL_Load3D(TESObjectCELL *self);
 extern void TESObjectCELL_LoadAndAttachVisibilityData(TESObjectCELL *self);
 extern class TESObjectLAND *TESObjectCELL_GetLand(TESObjectCELL *self);
 extern void TESObjectLAND_Attach3D(TESObjectLAND *self, bool abCreateHavokData);
-extern bool RemoveFirstEqual_GridCell_4(void *arArray, void *arValue);
+extern bool RemoveFirstEqual_GridCellArray_QueuedDetach(void *arArray, void *arValue);
 extern void TESObjectCELL_AttachToWorld(TESObjectCELL *self, class NiNode *apRoot);
 
 // src: PC_PDB_2019 0x1401d3430
@@ -267,7 +267,7 @@ void GridCellArray::AttachToWorld(NiNode *apRoot, unsigned aiX, unsigned aiY) {
   GridCell *gridCell = Get(aiX, aiY);
   if (gridCell->pCell) {
     if (bQueueCellAttachDetach_uValue_str && !CellAttachDetachQueueDisabled) {
-      BSAutoLock<BSSpinLock> guard(AttachDetachQueueLock_2);
+      BSAutoLock<BSSpinLock> guard(AttachDetachQueueLock);
       if (gridCell->pCell->cCellState != 8) {
         QueuedAttach item = {gridCell->pCell, 0};
         if (QueuedAttachA.Find(item) == ~0u)
@@ -278,7 +278,7 @@ void GridCellArray::AttachToWorld(NiNode *apRoot, unsigned aiX, unsigned aiY) {
         gridCell->pCell->cCellState = 6;
       } else {
         QueuedDetach item = {gridCell->pCell, 0};
-        RemoveFirstEqual_GridCell_4(&QueuedDetachA, &item);
+        RemoveFirstEqual_GridCellArray_QueuedDetach(&QueuedDetachA, &item);
       }
     } else {
       TESObjectCELL_AttachToWorld(gridCell->pCell, apRoot);
@@ -298,7 +298,7 @@ public:
 };
 extern TES* tes_2;
 extern unsigned char bProgressiveCellAttach_uValue_str, bProgressiveCellDetach_uValue_str;
-extern BSSpinLock AttachDetachQueueLock_2;
+extern BSSpinLock AttachDetachQueueLock;
 class TESObjectCELL : public TESForm {
 public:
     void Detach(bool, bool);
@@ -350,7 +350,7 @@ public:
 // src: PC_PDB_2019 0x1401d38e0
 void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
     if (!QueuedDetachA.size && !QueuedAttachA.size) return;
-    BSAutoLock<BSSpinLock> lock(AttachDetachQueueLock_2);
+    BSAutoLock<BSSpinLock> lock(AttachDetachQueueLock);
     if (abAll) {
         for (QueuedDetach& item : QueuedDetachA)
             item.pCell->Detach(true, false);

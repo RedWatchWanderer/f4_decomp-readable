@@ -58,12 +58,12 @@ public:
 
 extern uint8_t * pLoadedReferenceCollection;
 extern int64_t pLODClipVolume;
-extern uint8_t NiPoint3_ZERO_2;
+extern uint8_t NiPoint3_ZERO;
 extern uint8_t BSTreeNode_ms_RTTI;
 
 uint8_t * BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 
-uint8_t * BSTObjectArena_Reserve_TESObjectCELL_2(uint8_t *);
+uint8_t * BSTObjectArena_Reserve_NiPointer_TESObjectREFR(uint8_t *);
 
 char TESObjectREFR_IsDragonCrashMarker(uint64_t);
 
@@ -95,21 +95,21 @@ void TESObjectCELL_DetachRefHelper(uint8_t *self,uint8_t *a1, uint8_t *a2, uint8
         this_00 = ((uint8_t *)(::BGSTerrainManager::GetLODWorld((::TESObjectCELL const *)(self))));
         if (this_00 == (uint8_t *)0x0) {
             this_00 = ((uint8_t *)(((::ExtraDataList *)(*(uint8_t **)(self + 0x48)))->GetInteriorLODWorldSpace()));
-            if (this_00 == (uint8_t *)0x0) goto LAB_1403c3f58;
+            if (this_00 == (uint8_t *)0x0) goto LAB;
         }
         this_01 = ((uint8_t *)(((::TESWorldSpace *)(this_00))->GetTerrainManager(false)));
-        ((::BGSTerrainManager *)(this_01))->SetClipVolume((::BGSPrimitive *)((uint8_t *)0x0), *(::NiPoint3 const *)((uint8_t *)&NiPoint3_ZERO_2));
+        ((::BGSTerrainManager *)(this_01))->SetClipVolume((::BGSPrimitive *)((uint8_t *)0x0), *(::NiPoint3 const *)((uint8_t *)&NiPoint3_ZERO));
     }
-LAB_1403c3f58:
+LAB:
     TESObjectREFR_Events_SendCellAttachDetach(a1,false);
     ::TESObjectREFR_Events::SendObjectLoaded(*(uint32_t *)(*(int64_t *)a1 + 0x14), false);
     ((::TESObjectREFR *)(*(uint8_t **)a1))->RemoveLight(false);
     if (((uint8_t)self[0x40] & 1) != 0) {
         v4 = ((uint8_t *)(((::ExtraDataList *)(GetExtra(*(uint8_t **)a1)))->GetPrimitive()));
-        if (((v4 == (uint8_t *)0x0) || (*(int64_t *)(*(int64_t *)a1 + 0xe0) == 0)) || (*(char *)(*(int64_t *)(*(int64_t *)a1 + 0xe0) + 0x1a) != '\x1b')) goto LAB_1403c3fb6;
+        if (((v4 == (uint8_t *)0x0) || (*(int64_t *)(*(int64_t *)a1 + 0xe0) == 0)) || (*(char *)(*(int64_t *)(*(int64_t *)a1 + 0xe0) + 0x1a) != '\x1b')) goto LocalLAB;
     }
     (*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)a1 + 0x420)))(*(int64_t **)a1,0);
-LAB_1403c3fb6:
+LocalLAB:
     this_02 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)a1 + 0x460)))(*(int64_t **)a1);
     if ((this_02 != (uint8_t *)0x0) && OwnerBit1(*(uint8_t **)a1)) {
         v5 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)this_02 + 0x20)))(this_02);
@@ -121,7 +121,7 @@ LAB_1403c3fb6:
     ((::BGSObjectVisibilityManager *)(this_03))->RemoveReference(*(::TESObjectREFR *)(v1));
     v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(**(int64_t **)a1 + 0x110)))(*(int64_t **)a1));
     if (v2 != '\0') {
-        v6 = (int64_t *)(BSTObjectArena_Reserve_TESObjectCELL_2(a2));
+        v6 = (int64_t *)(BSTObjectArena_Reserve_NiPointer_TESObjectREFR(a2));
         if (v6 != (int64_t *)0x0) {
             *v6 = *(int64_t *)a1;
             v3 = *(int64_t *)a1;
@@ -132,7 +132,7 @@ LAB_1403c3fb6:
         }
     }
     if (*(char *)(*(int64_t *)(*(int64_t *)a1 + 0xe0) + 0x1a) == ' ') {
-        v6 = (int64_t *)(BSTObjectArena_Reserve_TESObjectCELL_2(a3));
+        v6 = (int64_t *)(BSTObjectArena_Reserve_NiPointer_TESObjectREFR(a3));
         if (v6 != (int64_t *)0x0) {
             *v6 = *(int64_t *)a1;
             v3 = *(int64_t *)a1;

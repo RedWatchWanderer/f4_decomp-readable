@@ -1,9 +1,16 @@
 // Functions of shared/facegen/BSFaceGenModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "Setting.h"
+#include "BSNonReentrantSpinLock.h"
+#include "BSTArray_inst.h"
+#include "NiPointer.h"
+#include "NiPoint3.h"
+#include "NiTransform.h"
 
 // @f4 0x14067e8b0
 namespace ns_BSFaceGenModelMeshData_dtor {
@@ -50,7 +57,7 @@ struct TriEntryQueue
     void* pLock;   // 0x10
 };
 
-void BSResource_EntryQueue_Push_ModelLoader_4(TriEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
+void BSResource_EntryQueue_Push_TRI(TriEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
 
 // The database's ring of release queues and the index of the one in use.
 struct TriEntryQueueRing
@@ -64,7 +71,7 @@ struct TriEntryQueueRing
         // keeps the add and the wrap as two separate steps.
         unsigned int uiIndex = uiCurrentQueue + (QUEUE_COUNT - 1);
         __assume(uiIndex < 2 * QUEUE_COUNT);
-        BSResource_EntryQueue_Push_ModelLoader_4(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
+        BSResource_EntryQueue_Push_TRI(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
     }
 
     TriEntryQueue aQueues[QUEUE_COUNT];   // 0x000
@@ -78,7 +85,7 @@ struct TriEntryDB
     TriEntryQueueRing kReleaseQueues;     // 0x11700
 };
 
-extern TriEntryDB* BSTSingletonSDMBase_pinstanceS_27;   // BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits> instance pointer
+extern TriEntryDB* BSTSingletonSDMBase_pinstanceS_TRI;   // BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits> instance pointer
 
 // BSResource::RHandleType<Entry<TriData>, EntryDB<TRI::DBTraits>>: a counted
 // reference to a TRI database entry.
@@ -93,7 +100,7 @@ public:
 
     static void Release(BSResource::EntryBase* apEntry)
     {
-        TriEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_27;
+        TriEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_TRI;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
             pDB->kReleaseQueues.PushReleased(apEntry);
     }
@@ -248,15 +255,15 @@ public:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint64_t BSFaceGenModelExtraData_ctor(uint8_t *, uint8_t *);
-uint64_t BSFaceGenBaseMorphExtraData_ctor_BSGeometry_FffTriFileDataS(uint8_t *, uint8_t *, uint8_t *);
-uint64_t BSFaceGenBaseMorphExtraData_ctor_BSGeometry(uint8_t *, uint8_t *);
+uint64_t BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS(uint8_t *, uint8_t *, uint8_t *);
+uint64_t BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 inline uint32_t decref_17(int64_t * v1, int64_t * v3)
@@ -291,7 +298,7 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1)
     }
     if ((*(int64_t *)(self + 0x10) == 0) || (v4 = *(uint8_t **)(*(int64_t *)(self + 0x10) + 0x10), v4 == (uint8_t *)0x0)) {
         v5 = false;
-        goto LAB_14067ee87;
+        goto LocalLAB;
     }
     v6 = ((uint8_t *)(((NiObject *)(v4))->Clone()));
     v4 = *(uint8_t **)a1;
@@ -317,8 +324,8 @@ bool BSFaceGenModel_CreateNewMesh(uint8_t *self,uint8_t *a1)
         }
         v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
         if (v7 != (uint8_t *)0x0) {
-            v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_BSGeometry_FffTriFileDataS (v7,*(uint8_t **)a1, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x10) + 0x18) + 0x20) + 0x10));
-LAB_14067ee20:
+            v8 = (uint8_t *) BSFaceGenBaseMorphExtraData_ctor_FffTriFileDataS (v7,*(uint8_t **)a1, (uint8_t *)(*(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x10) + 0x18) + 0x20) + 0x10));
+LAB:
             if (v8 != (uint8_t *)0x0) {
                 ((NiObjectNET *)(*(uint8_t **)a1))->AddExtraData((NiExtraData *)(v8));
             }
@@ -330,8 +337,8 @@ LAB_14067ee20:
         }
         v7 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
         if (v7 != (uint8_t *)0x0) {
-            v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSGeometry(v7,*(uint8_t **)a1);
-            goto LAB_14067ee20;
+            v8 = (uint8_t *)BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData(v7,*(uint8_t **)a1);
+            goto LAB;
         }
     }
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -343,145 +350,542 @@ LAB_14067ee20:
     }
     ((NiObjectNET *)(*(uint8_t **)a1))->AddExtraData((NiExtraData *)(v9));
     v5 = true;
-LAB_14067ee87:
+LocalLAB:
     ;
     return v5;
 }
 }   // namespace ns_BSFaceGenModel_CreateNewMesh
 
-// @f4 0x14067ef30
-namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh {
-template<class T>
-class NiPointer
+// @f4 0x14067f110
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSFaceGenModel_LoadModelMesh {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// Layouts below: src: PC_PDB_2019 class layouts.
+
+class NiNode;
+class NiSwitchNode;
+class BSFadeNode;
+class BSMultiBoundNode;
+class BSGeometry;
+class NiTriStrips;
+class BSTriShape;
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
+class NiProperty;
+class NiCamera;
+class NiRTTI;
+
+class NiObject : public NiRefObject
 {
 public:
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            T* old = m_pObject;
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual const NiNode* IsNode() const;
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual NiTriStrips* IsTriStrips();
+    virtual BSTriShape* IsTriShape();
 };
 
-struct BSTSmartPointerIntrusiveRefCount;
-template<class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
+class NiObjectNET : public NiObject
 {
 public:
-    BSTSmartPointer() : pPtr(0) {}
-    ~BSTSmartPointer()
-    {
-        T* p = pPtr;
-        if (p && !_InterlockedDecrement(&p->iRefCount))
-            delete p;
-    }
-    T* operator->() const { return pPtr; }
-    T& operator*() const { return *pPtr; }
-    T* pPtr;
+    void RemoveAllControllers();
+
+    BSFixedString m_kName;
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraDataContainer* m_pkExtra;
 };
 
-void BSFixedString_ctor_char(BSFixedString* apThis, const char* apString);
-void BSFixedString_dtor(BSFixedString* apThis);
+struct NiBound
+{
+    NiPoint3 m_kCenter;
+    float m_fRadius;
+};
 
-class BSTriShape
+struct NiTFlags
+{
+    unsigned __int64 Flags;
+};
+
+class NiUpdateData
 {
 public:
-    char pad[0x164];
-    uint16_t uiNumVertices;
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
-class BSFaceGenMorphDataHead : public NiRefObject
+class NiAVObject : public NiObjectNET
 {
 public:
-    bool ApplyDynamicMorph(const BSFixedString& arMorphName, BSTriShape* apTriShape, float afAmount, bool abApplyToBase) const;
+    void Update(NiUpdateData& arData);
+
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    NiPointer<NiCollisionObject> m_spCollisionObject;
+    NiTFlags m_uFlags;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType;
+    unsigned char cMeshLODFadingLevel;
+    unsigned char ucCurrentMeshLODLevel;
+    unsigned char ucPreviousMeshLODLevel;
 };
 
-namespace BSResource { enum ErrorCode { kNone = 0 }; }
+class NiTObjectArray
+{
+public:
+    virtual ~NiTObjectArray();
 
-namespace BSFaceGenDB {
-    namespace TRI {
-        class TriData
-        {
-        public:
-            ~TriData();
-            static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+    NiAVObject** m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
 
-            long iRefCount;
-            char pad04[0x54];
-            NiPointer<BSFaceGenMorphDataHead> spMorphData;
-        };
-        struct DBTraits {
-            struct ArgsType {
-                ArgsType() {}
-                ArgsType(uint32_t auiNumVertices) { BSFixedString_ctor_char(&strName, 0); uiNumVertices = auiNumVertices; ucFlag0 = 0; ucFlag1 = 0; bFlag = false; }
-                BSFixedString strName;
-                uint32_t uiNumVertices;
-                uint8_t ucFlag0;
-                uint8_t ucFlag1;
-                bool bFlag;
-            };
-        };
-        BSResource::ErrorCode Demand(const char* apName, BSTSmartPointer<TriData>& arspData, const DBTraits::ArgsType& arArgs);
-    }
+class NiNode : public NiAVObject
+{
+public:
+    NiTObjectArray m_kChildren;
+    unsigned int DirtyState;
+    float fMeshLODFadeAmount;
+};
+
+namespace BSSkin
+{
+class BoneData;
+
+class Instance : public NiObject
+{
+public:
+    BSTArray<const NiAVObject*, BSTArrayHeapAllocator> BoneA;
+    BSTArray<const NiTransform*, BSTArrayHeapAllocator> BoneTransA;
+    NiPointer<BoneData> spBoneData;
+    const NiAVObject* pRootParent;
+};
 }
 
-class BaseFormComponent
+class BSGeometry : public NiAVObject
 {
 public:
-    virtual ~BaseFormComponent();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual const char* GetModel();
+    NiBound kModelBound;
+    NiPointer<NiProperty> spProperties[2];
+    NiPointer<BSSkin::Instance> spSkinInstance;
+    void* pRendererData;
+    unsigned __int64 uiVertexDesc;
+    unsigned char ucType;
+    bool Registered;
 };
-class TESModel : public BaseFormComponent {};
-class TESModelTri : public TESModel {};
 
-class BSFaceGenModelMeshData
+class BSTriShape : public BSGeometry
 {
 public:
-    char pad[0x20];
-    NiPointer<BSFaceGenMorphDataHead> spMorphData;
+    unsigned int TriangleCount;
+    unsigned short VertexCount;
 };
 
-class BSNonReentrantSpinLock
+// The cloning process's two hash maps (bssystem scatter tables), reduced to what the stack copies use.
+struct BSTScatterTableDefaultKVStorage {};
+template<class K> struct BSTScatterTableDefaultHashPolicy {};
+template<class K, class V, class S> struct BSTScatterTableEntry;
+template<class E> struct BSTScatterTableHeapAllocator {};
+
+template<class K, class V, class S, class H, class A, unsigned int N>
+struct BSTScatterTableTraits
 {
-    long uiUnknown00;
+    typedef H HashPolicy;
+    typedef A Allocator;
+    typedef BSTScatterTableEntry<K, V, S> Entry;
+};
+
+template<class Traits>
+class BSTScatterTableKernel : public Traits, public Traits::HashPolicy
+{
+public:
+    BSTScatterTableKernel() {}
+
+
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    typename Traits::Entry* pTerminator;
+};
+
+template<class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::Allocator
+{
+public:
+    BSTScatterTableBase() {}
+
+
+protected:
+    ~BSTScatterTableBase();
+
+public:
+    typename Traits::Entry* pTable;
+};
+
+template<class K, class V>
+struct BSTHashMapTraits {};
+
+// A map from cloned objects: an empty traits base, then the table.
+template<class V>
+class NiCloningMap
+    : public BSTHashMapTraits<NiObject*, V>,
+      public BSTScatterTableBase<BSTScatterTableTraits<NiObject*, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject*>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, V, BSTScatterTableDefaultKVStorage> >, 256> >
+{
+public:
+    typedef BSTScatterTableEntry<NiObject*, V, BSTScatterTableDefaultKVStorage> Entry;
+
+    NiCloningMap() {}
+
+};
+
+extern unsigned int BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;   // the clone map's empty-table terminator (0xdeadbeef)
+extern unsigned int BSTScatterTableKernel_deadbeef_NiObject_bool_256;   // the process map's empty-table terminator (0xdeadbeef)
+extern int NiObjectNET_ms_eCopyType;            // the default copy type
+extern char NiObjectNET_ms_cAppendCharacter;           // the default append character
+
+class NiCloningProcess
+{
+public:
+    NiCloningProcess() {}
+
+    NiCloningMap<NiObject*> m_kCloneMap;
+    NiCloningMap<bool> m_kProcessMap;
+    int m_eCopyType;
+    char m_cAppendChar;
+    NiPoint3 Scale;
+};
+
+class BSCloningProcess : public NiCloningProcess
+{
+};
+
+// Resource handles (bsresource).
+namespace BSFaceGenDB
+{
+namespace TRI
+{
+class TriData;
+
+struct DBTraits
+{
+    struct ArgsType
+    {
+        ArgsType(const char* apWrinkleMapPath, unsigned int auiBaseVertexCount, bool abHair, bool abHasWrinkleData)
+            : WrinkleMapPath(apWrinkleMapPath)
+        {
+            bHair = abHair;
+            uiBaseVertexCount = auiBaseVertexCount;
+            bOverrideBaseVertexCount = false;
+            bHasWrinkleData = abHasWrinkleData;
+        }
+
+        BSFixedString WrinkleMapPath;
+        unsigned int uiBaseVertexCount;
+        bool bHair;
+        bool bOverrideBaseVertexCount;
+        bool bHasWrinkleData;
+    };
+};
+}
+}
+
+template<class T> struct BSTSmartPointerIntrusiveRefCount;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+
+namespace BSResource
+{
+enum ErrorCode
+{
+    RC_OK = 0
+};
+
+struct EntryBase;
+
+struct EntryDBBaseUtil
+{
+    static bool ReleaseEntryAction(EntryBase* apEntry);
+};
+
+template<class Traits> class EntryDB;
+
+template<class Traits, class DB>
+struct EntryDBTraits
+{
+    struct CArgs;
+};
+
+template<class T, class CArgs> class Entry;
+
+template<class EntryT>
+class EntryQueue
+{
+public:
+    void Push(EntryT* apEntry);
+
+    EntryT* pHead;
+    EntryT* pTail;
+    unsigned int uiLock;
+};
+
+template<class EntryT, unsigned int N>
+class EntryBucketQueue
+{
+public:
+    // Queues the entry in the bucket before the current step.
+    void Push(EntryT* apEntry) { size_t uiBucket = uiStep + N - 1; Buckets[uiBucket % N].Push(apEntry); }
+
+    EntryQueue<EntryT> Buckets[N];
+    volatile unsigned int uiStep;
+};
+
+typedef Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount>, EntryDBTraits<BSFaceGenDB::TRI::DBTraits, EntryDB<BSFaceGenDB::TRI::DBTraits> >::CArgs> TRIEntry;
+
+}
+extern BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_TRI;   // the TRI database singleton
+namespace BSResource
+{
+template<>
+class EntryDB<BSFaceGenDB::TRI::DBTraits>
+{
+public:
+    static EntryDB* QInstance() { return BSTSingletonSDMBase_pinstanceS_TRI; }
+
+    // EntryDBBase (at +0x100) holds the release queue at its +0x11600; the cache and streamer before it are not modelled.
+    EntryBucketQueue<TRIEntry, 32>& QReleaseQueue() { return *reinterpret_cast<EntryBucketQueue<TRIEntry, 32>*>(reinterpret_cast<char*>(this) + 0x11700); }
+
+    void ReleaseEntry(TRIEntry* apEntry) { QReleaseQueue().Push(apEntry); }
+};
+
+template<class EntryT, class DB>
+class RHandleType
+{
+public:
+    RHandleType() : pEntry(nullptr) {}
+    ~RHandleType()
+    {
+        EntryT* pOldEntry = pEntry;
+        if (pOldEntry)
+        {
+            DB* pDB = DB::QInstance();
+            if (EntryDBBaseUtil::ReleaseEntryAction(reinterpret_cast<EntryBase*>(pOldEntry)))
+                pDB->ReleaseEntry(pOldEntry);
+        }
+    }
+    RHandleType& operator=(const RHandleType& arHandle);
+
+    EntryT* pEntry;
+};
+}
+
+extern BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>* BSTSingletonSDMBase_pinstanceS_TRI;   // the TRI database singleton
+
+
+namespace BSFaceGenDB
+{
+namespace TRI
+{
+typedef BSResource::RHandleType<BSResource::TRIEntry, BSResource::EntryDB<DBTraits> > HandleType;
+BSResource::ErrorCode Demand(const char* apFilename, HandleType& arHandle, const DBTraits::ArgsType& arArgs);
+}
+}
+
+namespace BSModelDB
+{
+struct DBTraits
+{
+    struct ArgsType
+    {
+        ArgsType()
+            : eLODFadeMult(0), uiLoadLevel(3)
+        {
+            bPrepareAfterLoad = false;
+            bFaceGenModel = true;
+            bUseErrorMarker = false;
+            bPerformProcess = true;
+            bCreateFadeNode = false;
+            bLoadTextures = true;
+        }
+
+        int eLODFadeMult;
+        unsigned int uiLoadLevel;
+        bool bPrepareAfterLoad : 1;
+        bool bFaceGenModel : 1;
+        bool bUseErrorMarker : 1;
+        bool bPerformProcess : 1;
+        bool bCreateFadeNode : 1;
+        bool bLoadTextures : 1;
+    };
+};
+
+BSResource::ErrorCode Demand(const char* apFilename, NiPointer<NiNode>& arModel, const DBTraits::ArgsType& arArgs);
+}
+
+// bscore's intrusive count (the shared header has no constructor; the game's zeroes the count).
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+
+    unsigned int uiRefCount;
+};
+
+class BSFaceGenMorphData : public NiRefObject
+{
+};
+
+template<class T> class RawModelPtr
+{
+public:
+    RawModelPtr() : p(0) {}
+    RawModelPtr(const RawModelPtr& o) : p(o.p) {}
+    operator T*() const { return p; }
+    T* operator->() const { return p; }
+    T* p;
+};
+
+class BSFaceGenModelMeshData : public BSIntrusiveRefCounted
+{
+public:
+    BSFaceGenModelMeshData() {}
+    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+
+    RawModelPtr<NiNode> spModelRoot;
+    NiPointer<BSTriShape> spModel;
+    BSFaceGenDB::TRI::HandleType hTri;
+    NiPointer<BSFaceGenMorphData> spCharGenMorphs;
+};
+
+template<>
+class BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount>
+{
+public:
+    const BSTSmartPointer& operator=(BSFaceGenModelMeshData* apData);
+    BSFaceGenModelMeshData* operator->() const { return pPtr; }
+
+    BSFaceGenModelMeshData* pPtr;
 };
 
 class BSFaceGenModel : public NiRefObject
 {
-public:
-    bool ApplyMorphToExistingMesh(const BSFixedString& arMorphName, TESModelTri* apMorphs, NiPointer<BSTriShape>& aspReturnMesh, float afAmount, bool abApplyToBase);
+private:
+    bool LoadModelMesh(const char* apNIFFilename, const char* apTRIFilename, bool abHair, bool abHasWrinkleData, const char* apWrinkleMapPath);
 
-    BSTSmartPointer<BSFaceGenModelMeshData> spMeshData;
+public:
+    BSTSmartPointer<BSFaceGenModelMeshData, BSTSmartPointerIntrusiveRefCount> spMeshData;
     BSNonReentrantSpinLock MeshProtect;
 };
 
-bool BSFaceGenModel::ApplyMorphToExistingMesh(const BSFixedString& arMorphName, TESModelTri* apMorphs, NiPointer<BSTriShape>& aspReturnMesh, float afAmount, bool abApplyToBase)
+// Files the thread's allocations under one memory context while it lives.
+struct MemoryContextScope
 {
-    BSTSmartPointer<BSFaceGenDB::TRI::TriData> sptri; bool bResult = false;
-    BSFaceGenDB::TRI::DBTraits::ArgsType args(aspReturnMesh.m_pObject->uiNumVertices);
-    if (BSFaceGenDB::TRI::Demand(apMorphs->GetModel(), sptri, args) == BSResource::kNone) {
-        spMeshData->spMorphData = sptri->spMorphData.m_pObject;
-         bResult = sptri->spMorphData->ApplyDynamicMorph(arMorphName, aspReturnMesh.m_pObject, afAmount, abApplyToBase);
+    explicit MemoryContextScope(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiOldContext; }
+
+    unsigned int uiOldContext;
+};
+
+// src: PC_PDB_2019 0x14067f110
+bool BSFaceGenModel::LoadModelMesh(const char* apNIFFilename, const char* apTRIFilename, bool abHair, bool abHasWrinkleData, const char* apWrinkleMapPath)
+{
+    bool bResult = true;
+    if (!spMeshData.pPtr)
+    {
+        MemoryContextScope memContext(79);
+
+        spMeshData = new BSFaceGenModelMeshData;
+
+        if (apNIFFilename)
+        {
+            NiPointer<NiNode> pn;
+            if (BSModelDB::Demand(apNIFFilename, pn, BSModelDB::DBTraits::ArgsType()) == BSResource::RC_OK)
+            {
+                BSCloningProcess cloneProc;
+        cloneProc.m_kCloneMap.uiSize = 0;
+        cloneProc.m_kCloneMap.uiFree = 0;
+        cloneProc.m_kCloneMap.uiLastFree = 0;
+        cloneProc.m_kCloneMap.pTerminator = reinterpret_cast<NiCloningMap<NiObject*>::Entry*>(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
+        cloneProc.m_kCloneMap.pTable = 0;
+        cloneProc.m_kProcessMap.uiSize = 0;
+        cloneProc.m_kProcessMap.uiFree = 0;
+        cloneProc.m_kProcessMap.uiLastFree = 0;
+        cloneProc.m_kProcessMap.pTerminator = reinterpret_cast<NiCloningMap<bool>::Entry*>(&BSTScatterTableKernel_deadbeef_NiObject_bool_256);
+        cloneProc.m_eCopyType = NiObjectNET_ms_eCopyType;
+        cloneProc.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
+                NiNode*& rpRoot = spMeshData->spModelRoot.p;
+                NiNode* pNew = pn;
+                NiNode* pOld = rpRoot;
+        cloneProc.m_kProcessMap.pTable = 0;
+        cloneProc.Scale.z = 1.0f;
+        cloneProc.Scale.y = 1.0f;
+        cloneProc.Scale.x = 1.0f;
+                if (pOld != pNew)
+                {
+                    if (pNew) pNew->IncRefCount();
+                    rpRoot = pNew;
+                    if (pOld) pOld->DecRefCount();
+                }
+                if (spMeshData->spModelRoot)
+                {
+                    unsigned int uiCount = spMeshData->spModelRoot->m_kChildren.m_usSize;
+                    for (unsigned int i = 0; i < uiCount; ++i)
+                    {
+                        if (spMeshData->spModel)
+                            break;
+                        NiAVObject* pChild = spMeshData->spModelRoot->m_kChildren.m_pBase[i];
+                        if (pChild)
+                            spMeshData->spModel = pChild->IsTriShape();
+                    }
+
+                    if (spMeshData->spModel)
+                    {
+                        spMeshData->spModel->RemoveAllControllers();
+                        if (spMeshData->spModel->spSkinInstance)
+                            spMeshData->spModel->spSkinInstance->pRootParent = spMeshData->spModel;
+                        bResult = true;
+                        spMeshData->spModel->m_uFlags.Flags |= 2;
+                    }
+                    else
+                    {
+                        bResult = false;
+                    }
+
+                    NiUpdateData updateData;
+                    pn->Update(updateData);
+                }
+            }
+            else
+            {
+                bResult = false;
+            }
+        }
+
+        if (bResult && apTRIFilename && *apTRIFilename)
+        {
+            BSFaceGenDB::TRI::DBTraits::ArgsType args(apWrinkleMapPath, spMeshData->spModel->VertexCount, abHair, abHasWrinkleData);
+            BSFaceGenDB::TRI::HandleType htri;
+            if (BSFaceGenDB::TRI::Demand(apTRIFilename, htri, args) == BSResource::RC_OK)
+                spMeshData->hTri = htri;
+        }
     }
-    BSFixedString_dtor(&args.strName);
     return bResult;
 }
-}   // namespace ns_BSFaceGenModel_ApplyMorphToExistingMesh
+}   // namespace ns_BSFaceGenModel_LoadModelMesh
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x14067f540
 namespace ns_BSFaceGenModelExtraData_KillSDM {
@@ -496,12 +900,12 @@ public:
 
 extern uint8_t BSFaceGenModelExtraData_sTag[];
 
-void BSFixedString_operator_assign_BSFixedString_2(void* target, const BSFixedString& value);
+void BSFixedString_operator_assign_2(void* target, const BSFixedString& value);
 
 // Sets the global string to the empty string.
 void BSFaceGenModelExtraData_KillSDM()
 {
-    BSFixedString_operator_assign_BSFixedString_2(BSFaceGenModelExtraData_sTag, BSFixedString(NULL));
+    BSFixedString_operator_assign_2(BSFaceGenModelExtraData_sTag, BSFixedString(NULL));
 }
 }   // namespace ns_BSFaceGenModelExtraData_KillSDM
 

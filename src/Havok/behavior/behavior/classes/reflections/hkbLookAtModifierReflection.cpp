@@ -50,14 +50,14 @@ void* getVtablehkbLookAtModifier()
 namespace ns_init_hkbLookAtModifierClass {
 extern unsigned char hkbLookAtModifier_Members[];
 extern const char hkbLookAtModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbLookAtModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, uint32_t);
 
 void init_hkbLookAtModifierClass()
 {
-    hkClass_ctor(hkbLookAtModifierClass, "hkbLookAtModifier", hkbModifierClass_2, 256, 0, 0, 0, 0, hkbLookAtModifier_Members, 20, hkbLookAtModifier_Default, 0, 0, 3);
+    hkClass_ctor(hkbLookAtModifierClass, "hkbLookAtModifier", hkbModifierClass, 256, 0, 0, 0, 0, hkbLookAtModifier_Members, 20, hkbLookAtModifier_Default, 0, 0, 3);
 }
 }   // namespace ns_init_hkbLookAtModifierClass
 
@@ -69,8 +69,8 @@ extern void (*hkbLookAtModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbLookAtModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbLookAtModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbLookAtModifierTypeInfo_m_size;
-extern char string_1579[];
-extern char string_2041[];
+extern char str_hkbLookAtModifier[];
+extern char str_hkbLookAtModifier_2[];
 void* getVtablehkbLookAtModifier();
 void finishLoadedObjecthkbLookAtModifier();
 void cleanupLoadedObjecthkbLookAtModifier();
@@ -78,8 +78,8 @@ void cleanupLoadedObjecthkbLookAtModifier();
 void init_hkbLookAtModifierTypeInfo()
 {
 	void* pResult = getVtablehkbLookAtModifier();
-	hkbLookAtModifierTypeInfo = string_1579;
-	hkbLookAtModifierTypeInfo_m_scopedName = string_2041;
+	hkbLookAtModifierTypeInfo = str_hkbLookAtModifier;
+	hkbLookAtModifierTypeInfo_m_scopedName = str_hkbLookAtModifier_2;
 	hkbLookAtModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbLookAtModifier;
 	hkbLookAtModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbLookAtModifier;
 	hkbLookAtModifierTypeInfo_m_vtable = pResult;

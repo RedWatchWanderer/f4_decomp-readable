@@ -1,347 +1,393 @@
 // Functions of bspathfinding/BSDynamicNavmesh in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "Setting.h"
 #include "BSTArray.h"
-#include "NiRefObject.h"
+#include "BSSpinLock.h"
 #include <intrin.h>
-#include "BSScrapArray.h"
-#include <new>
+#include "NiPoint3.h"
 
-// @f4 0x1424da5d0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_DynamicNavmesh_BuildThread_ResetAllNavmeshReplacements {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1424d6ab0
+namespace ns_DynamicNavmesh_dtor {
+class DynamicNavmesh;
 
-// Sets the thread's memory context for as long as it lives.
-class ScopedMemoryContext
-{
-public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+extern "C" {
+extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
+void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void* table);
+void BSThread_Close(void* thread);
+void DynamicNavmesh_BuildThread_Shutdown(void* thread);
+void BSTArray_DestructItems_OperationRecord(void* arr, uint32_t start, uint32_t count);
+}
 
-private:
-    uint32_t uiPreviousContext;
-};
-
-// src: PC_PDB_2019 (NavMeshInfo, a counted object; element type assumed)
-class NavMeshInfo : public NiRefObject
-{
-};
-
-// A counted pointer to a NiRefObject.
 template <class T>
-class NiPointer
-{
+class BSTSingletonSDMBase {
 public:
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
+    ~BSTSingletonSDMBase() {
+        BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = 0;
+    }
+};
+
+struct BSTSetUint32 {
+    ~BSTSetUint32() {
+        BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(&tableStorage);
     }
 
-    T* m_pObject;
+    uint64_t pad0;
+    uint8_t tableStorage[40];
 };
 
-// src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
+template <class T, bool NeedsDestruct>
+class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    ~LocalBSTArray() {
+        if (data) {
+            if (NeedsDestruct) {
+                BSTArray_DestructItems_OperationRecord(this, 0, size);
+            }
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
+    }
+};
+
+class DynamicNavmesh : public BSTSingletonSDMBase<DynamicNavmesh> {
+public:
+    struct PrecutActivationRecord {
+        uint8_t pad[8];
+    };
+
+    struct OperationRecord {
+        uint8_t pad[8];
+    };
+
+    class BuildThread {
+    public:
+        virtual ~BuildThread();
+
+        uint8_t pad08[0x40];
+        volatile bool bIsRunning;
+    };
+
+    ~DynamicNavmesh();
+
+    uint64_t pad00;
+    LocalBSTArray<PrecutActivationRecord, false> PrecutTogglesA;
+    LocalBSTArray<uint32_t, false> NewNavmeshesToPrecutA;
+    BSTSetUint32 ActivePrecutIDsA;
+    LocalBSTArray<OperationRecord, true> OperationsA;
+    BSSpinLock kUpdatePrecutLock;
+    BSSpinLock kUpdateOperationsLock;
+    BuildThread* pBuildThread;
+    float LastModificationTime;
+    bool bNeedsBuild;
+    bool bWaitingForPathManager;
+};
+
+// src: PC_PDB_2019 0x1424d6ab0
+DynamicNavmesh::~DynamicNavmesh() {
+    if (pBuildThread) {
+        if (pBuildThread->bIsRunning) {
+            DynamicNavmesh_BuildThread_Shutdown(pBuildThread);
+            BSThread_Close(pBuildThread);
+        }
+        delete pBuildThread;
+        pBuildThread = 0;
+    }
+}
+}   // namespace ns_DynamicNavmesh_dtor
+
+// @f4 0x1424d94f0
+namespace ns_DynamicNavmesh_BuildThread_ctor {
+extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* apAttributes, int abManualReset, int abInitialState, const char* apName);
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
+void BSTArrayBase_ctor(BSTArrayBase* apBase);
+
+template <class T>
+class BSTArray
+{
+public:
+	BSTArray()
+	{
+		BSTArrayHeapAllocator_ctor(&allocator);
+		BSTArrayBase_ctor(&base);
+	}
+
+	BSTArrayHeapAllocator allocator;
+	BSTArrayBase base;
+};
+
+class BSEventFlag
+{
+public:
+	BSEventFlag() { hEvent = CreateEventA(0, 1, 0, 0); }
+
+	void* hEvent;
+};
+
 template <class T>
 class BSTSmartPointer
 {
 public:
-    void reset()
-    {
-        T* pOld = pObject;
-        if (pOld)
-        {
-            pObject = 0;
-            if (_InterlockedDecrement(&pOld->iRefCount) == 0)
-            {
-                delete pOld;
-            }
-        }
-    }
+	BSTSmartPointer() : pObject(0) {}
 
-    T* pObject;
+	T* pObject;
 };
 
-// src: PC_PDB_2019 (NavMesh: its reference count at 0x30)
-class NavMesh
+class NavMeshInfo;
+
+class BSThread
 {
 public:
-    virtual ~NavMesh();
+	BSThread();
+	virtual ~BSThread();
+	virtual uint32_t ThreadProc();
 
-    char cData08[0x28];
-    long iRefCount;   // 0x30
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	uint64_t unk20;
+	uint64_t unk28;
+	uint64_t unk30;
+	uint64_t unk38;
+	uint64_t unk40;
+	uint64_t unk48;
 };
 
-
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
+class DynamicNavmesh
 {
 public:
-    class iterator
-    {
-    public:
-        explicit iterator(T* apCurrent) : pCurrent(apCurrent) {}
-        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
-        iterator& operator++() { ++pCurrent; return *this; }
-        T& operator*() const { return *pCurrent; }
+	class BuildTask;
 
-        T* pCurrent;
-    };
+	class BuildThread : public BSThread
+	{
+	public:
+		struct NavmeshReplacementRecord
+		{
+			uint64_t unk00;
+		};
 
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+		struct InjectedNavmeshRecord
+		{
+			uint64_t unk00;
+		};
 
-    // Destroys every element.
-    void Clear()
-    {
-        const uint32_t uiCount = size;
-        T* pItem = static_cast<T*>(this->data);
-        for (uint32_t i = 0; i < uiCount; ++i)
-        {
-            pItem->~T();
-            ++pItem;
-        }
-    }
+		BuildThread();
+		virtual uint32_t ThreadProc();
 
-    // Destroys every element and frees the buffer.
-    void clear()
-    {
-        if (this->data)
-        {
-            Clear();
-            Allocator::Deallocate();
+		BSTArray<NavmeshReplacementRecord> CurrentNavmeshReplacementsA;
+		BSTArray<InjectedNavmeshRecord> InjectedNavmeshesA;
+		BSTArray<NavMeshInfo*> PreviousInjectedNavmeshesA;
+		BSEventFlag HasWork;
+		BSEventFlag WorkComplete;
+		BSTSmartPointer<BuildTask> spBuildTask;
+		bool Exiting;
+	};
+};
+
+// src: PC_PDB_2019 0x1424d94f0
+DynamicNavmesh::BuildThread::BuildThread() : Exiting(false)
+{
+}
+}   // namespace ns_DynamicNavmesh_BuildThread_ctor
+
+// @f4 0x1424e55a0
+namespace ns_BSTArray_DestructItems_NavmeshReplacementRecord {
+extern void BSTArrayBase_dtor(BSTArrayBase*);
+extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
+
+template<class T, class A>
+class BSTArray : public A, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+public:
+    ~BSTArray() {
+        T* entries = static_cast<T*>(this->data);
+        if (entries) {
+            const unsigned count = size;
+            for (unsigned i = 0; i < count; ++i)
+                entries[i].~T();
+            this->Deallocate();
             size = 0;
         }
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 
-namespace DynamicNavmesh
-{
-    // src: PC_PDB_2019 (DynamicNavmesh::BuildThread: the navmesh replacements at 0x50)
-    class BuildThread
-    {
-    public:
-        // src: PC_PDB_2019 (NavmeshReplacementRecord, 48 bytes; field names assumed)
-        struct NavmeshReplacementRecord
-        {
-            void* pInfo;                                                     // 0x00
-            BSTSmartPointer<NavMesh> spReplacement;                          // 0x08
-            BSTSmartPointer<NavMesh> spOriginal;                             // 0x10
-            BSTArray<NiPointer<NavMeshInfo>, BSTArrayHeapAllocator> InfosA;  // 0x18
-        };
-
-    private:
-        void ResetAllNavmeshReplacements();
-
-        char cData00[0x50];
-        BSTArray<NavmeshReplacementRecord, BSTArrayHeapAllocator> CurrentNavmeshReplacementsA;   // 0x50
-    };
-
-    // Drops every replacement navmesh and the infos kept with it.
-    // src: PC_PDB_2019 0x1424da5d0
-    void BuildThread::ResetAllNavmeshReplacements()
-    {
-        ScopedMemoryContext kContext(0x4a);
-        for (BSTArray<NavmeshReplacementRecord, BSTArrayHeapAllocator>::iterator it = CurrentNavmeshReplacementsA.begin(), itEnd = CurrentNavmeshReplacementsA.end(); it != itEnd; ++it)
-        {
-            NavmeshReplacementRecord& rRecord = *it;
-            rRecord.spReplacement.reset();
-            BSTArray<NiPointer<NavMeshInfo>, BSTArrayHeapAllocator>& rInfos = rRecord.InfosA;
-            rInfos.clear();
-        }
-    }
-}
-}   // namespace ns_DynamicNavmesh_BuildThread_ResetAllNavmeshReplacements
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1424dd060
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_BSNavmesh_int_u_short_BSScrapArray_BSFastNavmeshEdgeHandle {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: modding community (BSTArray over an allocator and the shared base)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
+class NiRefObject {
 public:
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-};
-
-// src: PC_PDB_2019 (BSNavmeshTriangle, 0x18 bytes: vertices, neighbouring triangles per edge, flags at 0x10)
-struct BSNavmeshTriangle
-{
-    unsigned short usVertices[3];     // 0x00
-    unsigned short usTriangles[3];    // 0x06 (0xffff: an open edge)
-    char cData0C[4];
-    unsigned int uiEdgeFlags;         // 0x10 (bits 0-2: the edge is a portal)
-    char cData14[4];
-};
-
-// src: PC_PDB_2019 (BSNavmesh: Triangles at 0x28)
-class BSNavmesh
-{
-public:
-    int BreakTriangleOnEdge(unsigned short ausTriangle, int aiEdge, unsigned short ausVertex);
-
-    unsigned short GetTriangleCount() const { return static_cast<unsigned short>(Triangles.size); }
-
-    char cData00[0x28];
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;   // 0x28
-};
-
-// src: PC_PDB_2019 (BSFastNavmeshEdgeHandle: the navmesh, the triangle, the edge)
-struct BSFastNavmeshEdgeHandle
-{
-    BSFastNavmeshEdgeHandle(BSNavmesh* apNavmesh, unsigned short ausTriangle, int aiEdge)
-        : pNavmesh(apNavmesh), usTriangle(ausTriangle), iEdge(aiEdge)
-    {
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    long refCount;
+    void DecRefCount() {
+        const unsigned newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0)
+            DeleteThis();
     }
-
-    BSNavmesh* pNavmesh;          // 0x00
-    unsigned short usTriangle;    // 0x08
-    char cPad0A[6];
-    int iEdge;                    // 0x10
-    char cPad14[4];
 };
 
-namespace DynamicNavmesh
-{
-    // src: PC_PDB_2019 (DynamicNavmesh::BuildThread)
-    class BuildThread
-    {
-    private:
-        void BreakEdgeAndUpdateOpenEdgeList(BSNavmesh* apNavmesh, int aOpenEdgeArrayIndex, unsigned short aVertIndex, BSScrapArray<BSFastNavmeshEdgeHandle>& arOpenEdgesA);
-    };
-
-    // Breaks the triangle on an open edge at a new vertex, then lists the open edges of the two triangles that adds.
-    // src: PC_PDB_2019 0x1424dd060
-    void BuildThread::BreakEdgeAndUpdateOpenEdgeList(BSNavmesh* apNavmesh, int aOpenEdgeArrayIndex, unsigned short aVertIndex, BSScrapArray<BSFastNavmeshEdgeHandle>& arOpenEdgesA)
-    {
-        const BSFastNavmeshEdgeHandle& rEdge = arOpenEdgesA[aOpenEdgeArrayIndex];
-        apNavmesh->BreakTriangleOnEdge(rEdge.usTriangle, rEdge.iEdge, aVertIndex);
-        const int iCount = apNavmesh->GetTriangleCount();
-        for (unsigned short usTriangle = static_cast<unsigned short>(iCount - 2); usTriangle < iCount; ++usTriangle)
-        {
-            const BSNavmeshTriangle& rTriangle = apNavmesh->Triangles[usTriangle];
-            for (int iSide = 0; iSide < 3; ++iSide)
-            {
-                if (!(rTriangle.uiEdgeFlags & (1 << iSide)) && rTriangle.usTriangles[iSide] == 0xffff)
-                {
-                    const uint32_t uiCapacity = arOpenEdgesA.capacity;
-                    const uint32_t uiIndex = arOpenEdgesA.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arOpenEdgesA), uiCapacity, sizeof(BSFastNavmeshEdgeHandle));
-                    new (&arOpenEdgesA[uiIndex]) BSFastNavmeshEdgeHandle(apNavmesh, usTriangle, iSide);
-                }
-            }
-        }
-    }
-}
-}   // namespace ns_DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_BSNavmesh_int_u_short_BSScrapArray_BSFastNavmeshEdgeHandle
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1424e17d0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_AppendTo_BSDynamicNavmesh {
-// src: PC_PDB_2019 0x1424e17d0
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class BSNavmeshObstacleData : public NiRefObject {
-};
-
-template <class T>
+class BSNavmeshObstacleData : public NiRefObject {};
+template<class T>
 class NiPointer {
+    T* ptr;
 public:
-    NiPointer(const NiPointer& arSource) : m_pObject(arSource.m_pObject)
-    {
-        T* pObject = arSource.m_pObject;
-        if (pObject)
-            pObject->IncRefCount();
-        m_pObject = pObject;
-    }
-
-    T* m_pObject;
-};
-
-typedef NiPointer<BSNavmeshObstacleData> ObstaclePointer;
-
-template <class T>
-class BSTArrayConstIterator {
-public:
-    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
-    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
-    __forceinline BSTArrayConstIterator& operator++()
-    {
-        ++pElement;
-        return *this;
-    }
-    __forceinline const T& operator*() const { return *pElement; }
-
-    const T* pElement;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    template <class U, class A>
-    bool AppendTo(BSTArray<U, A>& arDestArray) const;
-
-    __forceinline bool Reserve(unsigned int auiCount)
-    {
-        if (this->capacity < auiCount)
-            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
-        return true;
-    }
-
-    __forceinline unsigned int Grow()
-    {
-        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
-        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
-    }
-
-    __forceinline void Add(const T& arValue)
-    {
-        unsigned int uiIndex = Grow();
-        if (uiIndex != 0xffffffff)
-            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
-    }
-
-    __forceinline const T* begin() const
-    {
-        if (!size)
-            return 0;
-        return static_cast<const T*>(this->Allocator::data);
-    }
-    __forceinline const T* end() const
-    {
-        if (!size)
-            return 0;
-        return static_cast<const T*>(this->Allocator::data) + size;
+    ~NiPointer() {
+        if (ptr)
+            ptr->DecRefCount();
     }
 };
 
-template <class T, class Allocator>
-template <class U, class A>
-bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+class TESFileContainer;
+class TESForm {
+public:
+    virtual ~TESForm();
+    TESFileContainer* SourceFiles;
+    unsigned iFormFlags, iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+class TESChildCell { public: virtual ~TESChildCell(); };
+class BSNavmesh {
+public:
+    virtual ~BSNavmesh();
+    long refCount;
+};
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
+struct BSTSmartPointerIntrusiveRefCount;
+template<class T, class P>
+class BSTSmartPointer {
+    T* pPtr;
+public:
+    ~BSTSmartPointer() {
+        T* object = pPtr;
+        if (object && _InterlockedDecrement(&object->refCount) == 0)
+            delete object;
+    }
+};
+
+class NavMeshInfo;
+class DynamicNavmesh {
+public:
+    class BuildThread {
+    public:
+        struct NavmeshReplacementRecord {
+            NavMeshInfo* pInfo;
+            BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spNewNavmesh, spOriginalNavmesh;
+            BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> spObstaclesA;
+        };
+    };
+};
+
+typedef DynamicNavmesh::BuildThread::NavmeshReplacementRecord Replacement;
+template <>
+// src: PC_PDB_2019 0x1424e55a0
+void BSTArray<Replacement, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    bool bResult = false;
-    if (arDestArray.Reserve(size + arDestArray.size)) {
-        bResult = true;
-        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
-            arDestArray.Add(*it);
-    }
-    return bResult;
+    Replacement* next = static_cast<Replacement*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        next->~Replacement();
 }
+}   // namespace ns_BSTArray_DestructItems_NavmeshReplacementRecord
 
-template bool BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::AppendTo<ObstaclePointer, BSTArrayHeapAllocator>(
-    BSTArray<ObstaclePointer, BSTArrayHeapAllocator>&) const;
-}   // namespace ns_BSTArray_AppendTo_BSDynamicNavmesh
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+// @f4 0x1424e5690
+namespace ns_BSTArray_DestructItems_OperationRecord {
+extern void BSTArrayBase_dtor(BSTArrayBase*);
+extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    long refCount;
+};
+class BSNavmeshObstacleData : public NiRefObject {};
+template<class T> class NiPointer {
+    T* ptr;
+public:
+    ~NiPointer() {
+        T* old = ptr;
+        if (old) {
+            unsigned newRefCount = _InterlockedDecrement(&old->refCount);
+            if (newRefCount == 0)
+                old->DeleteThis();
+        }
+    }
+};
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    void* SourceFiles;
+    unsigned iFormFlags, iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+class TESChildCell {
+public:
+    virtual void* GetChildCell() = 0;
+};
+struct BSIntrusiveRefCounted { long refCount; };
+class BSNavmesh : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSNavmesh();
+};
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
+struct BSTSmartPointerIntrusiveRefCount {};
+template<class T, class P> class BSTSmartPointer {
+    T* ptr;
+public:
+    ~BSTSmartPointer() {
+        T* old = ptr;
+        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            delete old;
+    }
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+public:
+    ~BSTArray() {
+        T* item = static_cast<T*>(this->data);
+        if (item) {
+            unsigned count = size;
+            for (unsigned i = 0; i < count; ++i, ++item)
+                item->~T();
+            this->Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+
+struct __declspec(align(16)) NiMatrix3 { float rows[3][4]; };
+struct NiTransform { NiMatrix3 rotate; NiPoint3 translate; float scale; };
+namespace BSNavmeshMath {
+struct OrientedBoundingBox { NiTransform Transform; NiPoint3 MinLocalPos, MaxLocalPos; };
+struct AxisAlignedBoundingBox { NiPoint3 min, max; };
+}
+class DynamicNavmesh {
+public:
+    struct OperationRecord {
+        unsigned uiParentID;
+        unsigned char Layer;
+        BSNavmeshMath::OrientedBoundingBox Bounds;
+        BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spNavmeshToInject;
+        BSNavmeshMath::AxisAlignedBoundingBox NavmeshBounds;
+        BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> spObstaclesA, spUndercutObstaclesA;
+    };
+};
+
+template<>
+// src: PC_PDB_2019 0x1424e5690
+void BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::DestructItems(
+    unsigned aiStartIndex, unsigned aiCount)
+{
+    DynamicNavmesh::OperationRecord* item = static_cast<DynamicNavmesh::OperationRecord*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++item)
+        item->~OperationRecord();
+}
+}   // namespace ns_BSTArray_DestructItems_OperationRecord

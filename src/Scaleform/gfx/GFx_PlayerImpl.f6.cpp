@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x1420f4eb0
-namespace ns_Scaleform_Alg_QuickSortSliced_GFx_PlayerImpl {
+namespace ns_Scaleform_Alg_QuickSortSliced_AutoTabSortFunctor {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_PlayerImpl.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // Note: __forceinline is the library's own SF_INLINE (Kernel/SF_Types.h:388) on Swap (Kernel/SF_Alg.h:28).
@@ -637,10 +637,10 @@ template void Scaleform::Alg::QuickSortSliced<
 >(Scaleform::ArrayDH<Scaleform::Ptr<Scaleform::GFx::InteractiveObject>, Scaleform::GFx::StatMV_Other_Mem>& arr,
   Scaleform::UPInt start, Scaleform::UPInt end, Scaleform::GFx::AutoTabSortFunctor less);
 
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_GFx_PlayerImpl
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_AutoTabSortFunctor
 
 // @f4 0x1420f5380
-namespace ns_Scaleform_Alg_QuickSortSliced_GFx_PlayerImpl_2 {
+namespace ns_Scaleform_Alg_QuickSortSliced_TabIndexSortFunctor {
 namespace Scaleform {
 
 class RefCountNTSImpl {
@@ -796,7 +796,7 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_GFx_PlayerImpl_2
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_TabIndexSortFunctor
 
 // @f4 0x1420fc250
 namespace ns_Scaleform_GFx_MovieImpl_Advance {
@@ -813,7 +813,7 @@ extern "C" void* memmove(void*, const void*, UPInt);
 extern "C" void* memset(void*, int, UPInt);
 extern "C" void* memcpy(void*, const void*, UPInt);
 extern "C" float fmodf(float, float);
-extern unsigned char stateQuery_GFx_PlayerImpl[];
+extern unsigned char stateQuery[];
 // The library writes (float)fmod(TimeRemainder, FrameTime) with float arguments: that is the C++ float
 // overload from the compiler's <math.h>, an inline wrapper around fmodf. Reproduced here (no CRT include).
 inline float fmod(float _X, float _Y)
@@ -2176,7 +2176,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
     Ptr<ActionControl>           pac;
 
     State*                        pstates[10]    = {0,0,0,0,0,0,0,0,0,0};
-    pStateBag->GetStatesAddRef(pstates, (const State::StateType*)stateQuery_GFx_PlayerImpl, 9);
+    pStateBag->GetStatesAddRef(pstates, (const State::StateType*)stateQuery, 9);
 
     Ptr<LogState> logState;
 

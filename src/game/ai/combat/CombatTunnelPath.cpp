@@ -14,7 +14,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1409b94a0
-namespace ns_lambda_3917b636_operator_call_CombatTunnelPath {
+namespace ns_CombatTunnelPath_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -28,24 +28,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_CombatTunnelPath(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTunnelPath_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatTunnelPath
+}   // namespace ns_CombatTunnelPath_lambda_3917b636_operator_call
 
 // @f4 0x1409b94f0
-namespace ns_lambda_4b841932_operator_call_CombatTunnelPath {
+namespace ns_CombatTunnelPath_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -53,26 +53,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatTunnelPath(void* context, ManagedObject* const& object)
+bool CombatTunnelPath_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatTunnelPath
+}   // namespace ns_CombatTunnelPath_lambda_4b841932_operator_call
 
 // @f4 0x1409b9580
-namespace ns_lambda_0c1d3056_operator_call {
+namespace ns_CombatTunnelPath_lambda_0c1d3056_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -90,7 +90,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_0c1d3056_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatTunnelPath_lambda_0c1d3056_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -99,10 +99,10 @@ uint32_t lambda_0c1d3056_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_0c1d3056_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_0c1d3056_operator_call
 
 // @f4 0x1409b95f0
-namespace ns_lambda_ef5766b2_operator_call {
+namespace ns_CombatTunnelPath_lambda_ef5766b2_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -120,7 +120,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_ef5766b2_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatTunnelPath_lambda_ef5766b2_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -129,10 +129,10 @@ uint32_t lambda_ef5766b2_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_ef5766b2_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_ef5766b2_operator_call
 
 // @f4 0x1409b9660
-namespace ns_lambda_56963371_operator_call {
+namespace ns_CombatTunnelPath_lambda_56963371_operator_call {
 struct ConditionOperand
 {
     uint16_t value;
@@ -148,7 +148,7 @@ struct ConditionContext
 typedef bool (*CompareOperands)(const ConditionOperand*, const ConditionOperand*);
 extern const CompareOperands* const* CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-uint32_t lambda_56963371_operator_call(const ConditionContext* context, const ConditionOperand* condition)
+uint32_t CombatTunnelPath_lambda_56963371_operator_call(const ConditionContext* context, const ConditionOperand* condition)
 {
     if (condition->flags & 0x80)
     {
@@ -160,7 +160,7 @@ uint32_t lambda_56963371_operator_call(const ConditionContext* context, const Co
     }
     return 1;
 }
-}   // namespace ns_lambda_56963371_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_56963371_operator_call
 
 // @f4 0x1409b9720
 namespace ns_CombatTunnelPathController_ctor {
@@ -410,7 +410,7 @@ class BSPointerHandle : public Handle
 
 class BGSSaveGameBuffer;
 extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& handle, Actor*& actor);
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer* buffer, const TESForm* form, unsigned int flags);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const TESForm* form, unsigned int flags);
 
 // src: PC_PDB_2019 0x140e8f060
 class AITimer
@@ -546,7 +546,7 @@ void CombatTunnelPathController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
         Actor* actor = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, actor);
         const NiPointer<Actor> resolvedActor(actor, NiPointer<Actor>::kAdoptReference);
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, resolvedActor, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, resolvedActor, 0);
     }
 
     TunnelTimer.SaveGame(apSaveGameBuffer);
@@ -566,7 +566,7 @@ void CombatTunnelPathController::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) c
 // @f4 0x1409ba210
 namespace ns_CombatTunnelPathController_GetObjectType {
 extern uint32_t CombatTunnelPathController_GetClassType_local_static_guard;
-extern const char string_542[];
+extern const char str_CombatTunnelPathController[];
 extern uint32_t CombatTunnelPathController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -574,7 +574,7 @@ uint32_t CombatTunnelPathController_GetObjectType()
 {
     if ((CombatTunnelPathController_GetClassType_local_static_guard & 1) == 0) {
         CombatTunnelPathController_GetClassType_local_static_guard |= 1;
-        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_542);
+        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTunnelPathController);
     }
     return CombatTunnelPathController_GetClassType_uiclassType;
 }
@@ -600,7 +600,7 @@ inline bool HasFlag2(FoundRecord7C* record)
 }
 
 // src: reasoned name. Whether the key's record exists and has flag bit 2.
-bool CanTunnel_CombatTunnelPath(void* key)
+bool CanTunnel(void* key)
 {
     FoundRecord7C* record = TES_GetMaterial(tes_2, key);
     if (record && HasFlag2(record)) {
@@ -611,7 +611,7 @@ bool CanTunnel_CombatTunnelPath(void* key)
 }   // namespace ns_CanTunnel
 
 // @f4 0x1409babb0
-namespace ns_lambda_8f3d73de_operator_call {
+namespace ns_CombatTunnelPath_lambda_8f3d73de_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -625,24 +625,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_8f3d73de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTunnelPath_lambda_8f3d73de_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_8f3d73de_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_8f3d73de_operator_call
 
 // @f4 0x1409bac30
-namespace ns_lambda_a1923cab_operator_call {
+namespace ns_CombatTunnelPath_lambda_a1923cab_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -656,48 +656,48 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_a1923cab_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatTunnelPath_lambda_a1923cab_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_a1923cab_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_a1923cab_operator_call
 
 // @f4 0x1409bacc0
-namespace ns_lambda_1c546336_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatTunnelPath_lambda_1c546336_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_1c546336_operator_call(void*, void* entry)
+bool CombatTunnelPath_lambda_1c546336_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1c546336_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_1c546336_operator_call
 
 // @f4 0x1409bace0
-namespace ns_lambda_1c546336_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatTunnelPath_lambda_1c546336_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_1c546336_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool CombatTunnelPath_lambda_1c546336_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_1c546336_helper_func_cdecl
+}   // namespace ns_CombatTunnelPath_lambda_1c546336_helper_func_cdecl
 
 // @f4 0x1409bad30
-namespace ns_lambda_e72e52a5_operator_call {
+namespace ns_CombatTunnelPath_lambda_e72e52a5_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -705,26 +705,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e72e52a5_operator_call(void* context, ManagedObject* const& object)
+bool CombatTunnelPath_lambda_e72e52a5_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e72e52a5_operator_call
+}   // namespace ns_CombatTunnelPath_lambda_e72e52a5_operator_call
 
 // @f4 0x1409bad80
-namespace ns_lambda_e72e52a5_helper_func_cdecl {
+namespace ns_CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -732,85 +732,85 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e72e52a5_helper_func_cdecl(ManagedObject* const& object)
+bool CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e72e52a5_helper_func_cdecl
+}   // namespace ns_CombatTunnelPath_lambda_e72e52a5_helper_func_cdecl
 
 // @f4 0x1409bae20
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPath {
-void CombatPtr_ctor_void(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath(void);
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPathController {
+void CombatPtr_ctor(void*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController(void);
 
 struct Object {
     uint8_t pad0[0x10];
     void* vtable;
 };
 
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPath(void* apArg1)
+void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPathController(void* apArg1)
 {
-    CombatPtr_ctor_void(apArg1);
+    CombatPtr_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath;
+    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController;
     return apArg1;
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPath
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPathController
 
 // @f4 0x1409bae50
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPath_2 {
-void CombatPtr_ctor_void(void*);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent(void);
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPathTeleportEvent {
+void CombatPtr_ctor(void*);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent(void);
 
 struct Object {
     uint8_t pad0[0x10];
     void* vtable;
 };
 
-void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPath_2(void* apArg1)
+void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPathTeleportEvent(void* apArg1)
 {
-    CombatPtr_ctor_void(apArg1);
+    CombatPtr_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent;
+    obj->vtable = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent;
     return apArg1;
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatTunnelPath_2
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatPathTeleportEvent
 
 // @f4 0x1409bae80
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath {
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController {
 void CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath(void* apArg1, void* apArg2)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController(void* apArg1, void* apArg2)
 {
     void* result = CombatPtr_GetObjectA(apArg1, apArg2);
     CombatTunnelPathController_ProcessEvent_CombatPathStartedEvent(result, apArg2);
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController
 
 // @f4 0x1409baea0
-namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent {
+namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent {
 void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void*, void*);
 void* CombatPtr_GetObjectA(void*, void*);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent(void* apArg1, void* apArg2)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent(void* apArg1, void* apArg2)
 {
     void* result = CombatPtr_GetObjectA(apArg1, apArg2);
     CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(result, apArg2);
 }
-}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent
+}   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent
 
 // @f4 0x1409baf30
 namespace ns_CombatBlackboard_GetValue_AITimer {
@@ -1469,16 +1469,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_138;
+extern char AutoRegisterFactory_vftable_CombatTunnelPathController;
 extern char AutoRegisterCombatObject_CombatTunnelPathController_vftable;
 extern unsigned int CombatTunnelPathController_GetClassType_uiclassType;
 extern unsigned int CombatTunnelPathController_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant* object)
@@ -1492,12 +1492,12 @@ Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_138;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatTunnelPathController;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatTunnelPathController_vftable;
     return object;
@@ -1505,7 +1505,7 @@ Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant*
 }   // namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor
 
 // @f4 0x1409bb3a0
-namespace ns_AutoRegisterCreator_ctor_CombatTunnelPath {
+namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController {
 class CombatTunnelPathController;
 class CombatObjectBase;
 
@@ -1525,8 +1525,8 @@ struct CombatFactoryManager
     }
 };
 
-CombatFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(FactoryTable* table, const uint32_t* key, const void* creator);
+CombatFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(FactoryTable* table, const uint32_t* key, const void* creator);
 
 template<class Key, class Base, unsigned Capacity>
 class BSTCreateFactoryManager;
@@ -1538,7 +1538,7 @@ public:
     AutoRegisterFactory(const uint32_t* key)
     {
         AutoRegisterFactory* creator = this;
-        BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->Table(), key, &creator);
+        BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), key, &creator);
     }
 };
 
@@ -1549,22 +1549,22 @@ class AutoRegisterCreator :
 public:
     AutoRegisterCreator(const uint32_t* key)
         : AutoRegisterFactory<BSTDerivedCreator<Derived, CombatObjectBase>, Manager>(key) {}
-    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatTunnelPath(const uint32_t* key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatTunnelPathController(const uint32_t* key);
 };
 
 typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> Manager;
 
 template<>
 AutoRegisterCreator<CombatTunnelPathController, Manager>*
-AutoRegisterCreator<CombatTunnelPathController, Manager>::AutoRegisterCreator_ctor_CombatTunnelPath(const uint32_t* key)
+AutoRegisterCreator<CombatTunnelPathController, Manager>::AutoRegisterCreator_ctor_CombatTunnelPathController(const uint32_t* key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatTunnelPath
+}   // namespace ns_AutoRegisterCreator_ctor_CombatTunnelPathController
 
 // @f4 0x1409bb3f0
-namespace ns_AutoRegisterFactory_ctor_CombatTunnelPath {
+namespace ns_AutoRegisterFactory_ctor_CombatTunnelPathController {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -1587,7 +1587,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1597,7 +1597,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1611,14 +1611,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatTunnelPath
+}   // namespace ns_AutoRegisterFactory_ctor_CombatTunnelPathController
 
 // @f4 0x1409bb450
 namespace ns_CombatBlackboardKey_AITimer_ctor {
 extern void* CombatBlackboardKey_AITimer_vftable[];  // the vtable of CombatBlackboardKey<AITimer> (src: RTTI)
-extern __declspec(thread) uint32_t etMemContextS_2;  // this thread's context word
+extern __declspec(thread) uint32_t etMemContextS;  // this thread's context word
 
 class CombatBlackboardKeyRegistry;
 
@@ -1637,10 +1637,10 @@ CombatBlackboardKeyView_AITimer* CombatBlackboardKey_AITimer_ctor(CombatBlackboa
 {
     CombatBlackboardMemberBase_ctor(key);
     key->vtable = CombatBlackboardKey_AITimer_vftable;
-    uint32_t saved = etMemContextS_2;
-    etMemContextS_2 = 0x71;
+    uint32_t saved = etMemContextS;
+    etMemContextS = 0x71;
     CombatBlackboardManager_AddMember(BSTSingletonImplicit_CombatBlackboardManager_QInstance(), key);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return key;
 }
 }   // namespace ns_CombatBlackboardKey_AITimer_ctor
@@ -1668,7 +1668,7 @@ VtableObject* CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_ctor(Vta
 namespace ns_CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor {
 struct Object;
 
-Object* CombatPtr_ctor_void(Object* object, uint64_t arg); // base constructor
+Object* CombatPtr_ctor(Object* object, uint64_t arg); // base constructor
 
 struct Object
 {
@@ -1681,7 +1681,7 @@ struct Object
 // Constructor: builds the base, then stores the value.
 Object* Object::CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor(uint64_t arg, uint64_t value)
 {
-    CombatPtr_ctor_void(this, arg);
+    CombatPtr_ctor(this, arg);
     this->value = value;
     return this;
 }
@@ -1749,7 +1749,7 @@ void* AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor(P
 }   // namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_scalar_deleting_dtor
 
 // @f4 0x1409bb680
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPath {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1763,7 +1763,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPath(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IBSTCreator_CombatObjectBase_vftable;
 
@@ -1779,10 +1779,10 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPath(PolymorphicObjec
 
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPath
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTunnelPathController
 
 // @f4 0x1409bb6d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPath {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1796,7 +1796,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPath(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IBSTCreator_CombatObjectBase_vftable;
 
@@ -1812,10 +1812,10 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPath(PolymorphicObjec
 
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPath
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTunnelPathController
 
 // @f4 0x1409bb720
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTunnelPath {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTunnelPathController {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -1846,7 +1846,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatTunnelPathController_Scal
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTunnelPath
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTunnelPathController
 
 // @f4 0x1409bb770
 namespace ns_CombatBlackboardKey_AITimer_scalar_deleting_dtor {
@@ -1872,14 +1872,14 @@ void* CombatBlackboardKey_AITimer_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_CombatBlackboardKey_AITimer_scalar_deleting_dtor
 
 // @f4 0x1409bb7d0
-namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatTunnelPath {
+namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatBlackboardMemberBase_AITimer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* CombatBlackboardMember_scalar_deleting_dtor_CombatTunnelPath(void* apArg1, int apArg2)
+void* CombatBlackboardMember_scalar_deleting_dtor_AITimer(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1892,7 +1892,7 @@ void* CombatBlackboardMember_scalar_deleting_dtor_CombatTunnelPath(void* apArg1,
     }
     return apArg1;
 }
-}   // namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatTunnelPath
+}   // namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatBlackboardMemberBase_AITimer
 
 // @f4 0x1409bb830
 namespace ns_CombatPathController_scalar_deleting_dtor {
@@ -2095,7 +2095,7 @@ CombatObjectBase* BSTDerivedCreator<CombatTunnelPathController, CombatObjectBase
 }   // namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Create
 
 // @f4 0x1409bb9a0
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_void_void {
+namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath {
 // src: reasoned name. A pointer-sized item.
 struct PlacedPointerItem {
     void* value;
@@ -2103,14 +2103,14 @@ struct PlacedPointerItem {
 
 // src: reasoned name (one instance of a container template; the first parameter is the unused owner). Copies the
 // value into the slot when there is one (placement new).
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_void_void(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath(void* owner, PlacedPointerItem* slot, const PlacedPointerItem* value)
 {
     new (slot) PlacedPointerItem(*value);
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_void_void
+}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath
 
 // @f4 0x1409bb9b0
-namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_void {
+namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2 {
 // src: reasoned name. A pair of float bounds.
 struct FloatBounds {
     float low;   // 00
@@ -2119,14 +2119,14 @@ struct FloatBounds {
 
 // src: reasoned name (one instance of a reset helper). Sets both bounds of a non-null pair to -FLT_MAX; the first
 // argument is unused.
-void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_void(void* unused, FloatBounds* bounds)
+void CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2(void* unused, FloatBounds* bounds)
 {
     if (bounds) {
         bounds->low = -FLT_MAX;
         bounds->high = -FLT_MAX;
     }
 }
-}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_void
+}   // namespace ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_CreateObject_CombatTunnelPath_2
 
 // @f4 0x1409bb9d0
 namespace ns_BSTDerivedCreator_CombatTunnelPathController_CombatObjectBase_Destroy {
@@ -2173,13 +2173,13 @@ void CombatPathController_Finish()
 
 // @f4 0x1409bba20
 namespace ns_CombatEvent_GenerateClassType {
-uint32_t* BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 // src: reasoned name (one instance of a template). Looks the name up and returns the id it gives.
 uint32_t CombatEvent_GenerateClassType(const char* name)
 {
     uint32_t id;
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&id, name, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, name, 0, 0);
     return id;
 }
 }   // namespace ns_CombatEvent_GenerateClassType
@@ -2191,7 +2191,7 @@ extern uint32_t CombatPathTeleportEvent_GetClassType_local_static_guard;
 extern uint32_t CombatPathTeleportEvent_GetClassType_uiType;
 extern uint32_t CombatPathMovementMessageEvent_uiclassType;
 
-extern "C" void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const char* string, int unk1, int unk2);
+extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* hash, const char* string, int unk1, int unk2);
 extern "C" uint32_t CombatObjectBase_GenerateClassType(const char* name);
 
 struct CombatPathTeleportEvent {
@@ -2210,7 +2210,7 @@ inline uint32_t GetCombatPathTeleportEventCRC()
     if (!(CombatPathTeleportEvent_GetClassType_local_static_guard & 1)) {
         CombatPathTeleportEvent_GetClassType_local_static_guard |= 1;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&hash, "CombatPathTeleportEvent", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, "CombatPathTeleportEvent", 0, 0);
         CombatPathTeleportEvent_GetClassType_uiType = hash;
     }
     return CombatPathTeleportEvent_GetClassType_uiType;
@@ -2230,7 +2230,7 @@ uint32_t CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetClassType()
 
 // @f4 0x1409bbae0
 namespace ns_CombatPathTeleportEvent_GetClassType {
-uint32_t* BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
+uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 extern uint32_t CombatPathTeleportEvent_GetClassType_local_static_guard;  // initialization flags of the cached id below (bit 0 once computed)
 extern uint32_t CombatPathTeleportEvent_GetClassType_uiType;  // the cached type id
@@ -2242,7 +2242,7 @@ uint32_t CombatPathTeleportEvent_GetClassType()
     uint32_t id;
     if (!(CombatPathTeleportEvent_GetClassType_local_static_guard & 1)) {
         CombatPathTeleportEvent_GetClassType_local_static_guard |= 1;
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&id, "CombatPathTeleportEvent", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "CombatPathTeleportEvent", 0, 0);
         CombatPathTeleportEvent_GetClassType_uiType = id;
     }
     return CombatPathTeleportEvent_GetClassType_uiType;
@@ -2252,7 +2252,7 @@ uint32_t CombatPathTeleportEvent_GetClassType()
 // @f4 0x1409bbb30
 namespace ns_CombatTunnelPathController_GetClassType {
 extern uint32_t CombatTunnelPathController_GetClassType_local_static_guard;
-extern const char string_542[];
+extern const char str_CombatTunnelPathController[];
 extern uint32_t CombatTunnelPathController_GetClassType_uiclassType;
 uint32_t CombatObjectBase_GenerateClassType(const void* argument);
 
@@ -2260,7 +2260,7 @@ uint32_t CombatTunnelPathController_GetClassType()
 {
     if ((CombatTunnelPathController_GetClassType_local_static_guard & 1) == 0) {
         CombatTunnelPathController_GetClassType_local_static_guard |= 1;
-        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_542);
+        CombatTunnelPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatTunnelPathController);
     }
     return CombatTunnelPathController_GetClassType_uiclassType;
 }
@@ -2526,37 +2526,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatTunnelPath
 
 // @f4 0x142a73570
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath
 
 // @f4 0x142a73580
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath
 
 // @f4 0x142a73590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath
 
 // @f4 0x142a735a0
 namespace ns_init_CombatEventT_CombatPathStartedEvent_uiEventID_CombatTunnelPath {
@@ -2586,7 +2586,7 @@ void init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatTunnelPath()
 
 // @f4 0x142a735e0
 namespace ns_init_CombatTunnelPathRestrictTimerKey {
-extern char string_543;
+extern char str_CombatTunnelPathRestrictTimer;
 
 struct KeyObject {
     void* vtable;
@@ -2594,7 +2594,7 @@ struct KeyObject {
 
 extern KeyObject CombatTunnelPathRestrictTimerKey;
 extern char CombatBlackboardKey_AITimer_vftable;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void CombatBlackboardMemberBase_ctor(KeyObject* object, const char* name);
 void* BSTSingletonImplicit_CombatBlackboardManager_QInstance();
@@ -2604,13 +2604,13 @@ int atexit_atonexit(void (*callback)());
 
 // Registers one static key object and returns the registrar's result.
 int init_CombatTunnelPathRestrictTimerKey() {
-    CombatBlackboardMemberBase_ctor(&CombatTunnelPathRestrictTimerKey, &string_543);
+    CombatBlackboardMemberBase_ctor(&CombatTunnelPathRestrictTimerKey, &str_CombatTunnelPathRestrictTimer);
     CombatTunnelPathRestrictTimerKey.vtable = &CombatBlackboardKey_AITimer_vftable;
-    int saved = etMemContextS_2;
-    etMemContextS_2 = 0x71;
+    int saved = etMemContextS;
+    etMemContextS = 0x71;
     void* manager = BSTSingletonImplicit_CombatBlackboardManager_QInstance();
     CombatBlackboardManager_AddMember(manager, &CombatTunnelPathRestrictTimerKey);
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
     return atexit_atonexit(atexit_CombatTunnelPathRestrictTimerKey);
 }
 }   // namespace ns_init_CombatTunnelPathRestrictTimerKey
@@ -2641,11 +2641,11 @@ void init_DEG_1_CombatTunnelPath()
 // @f4 0x142a736a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTunnelPath {
 extern unsigned char EmptyIdentifierSC_CombatTunnelPath[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatTunnelPath()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatTunnelPath, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatTunnelPath, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatTunnelPath
 
@@ -2751,12 +2751,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2768,31 +2768,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatTunnelPath
 
 // @f4 0x142bc5ed0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTunnelPath
 
 // @f4 0x142bc5ee0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTunnelPath
 
 // @f4 0x142bc5ef0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatTunnelPath_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTunnelPath
 
 // @f4 0x142bc5f00
 namespace ns_atexit_CombatTunnelPathRestrictTimerKey {

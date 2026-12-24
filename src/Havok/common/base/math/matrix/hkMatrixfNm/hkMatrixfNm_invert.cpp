@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // src: Havok 2013.2 source, Common/Base/Math/Matrix/hkMatrixfNm.cpp (g_pivotMaskMap, the pivot bits to comparison mask map)
-extern "C" { extern const hkUint8 g_pivotMaskMap_hkMatrixfNm[16]; }
+extern "C" { extern const hkUint8 g_pivotMaskMap[16]; }
 
 // src: Havok 2013.2 source, Common/Base/Math/Matrix/hkMatrixfNm.cpp:608
 // src: PC_PDB_2019 0x1418c99b0
@@ -74,7 +74,7 @@ hkResult hkMatrixfNm::invert()
                         hkVector4f t; t.setAbs(vecCol[k]);
 
                         // Bit 1 corresponds to MASK_X etc, so the pivot mask map is applied.
-                        hkVector4fComparison mask; mask.set(hkVector4ComparisonMask::Mask(g_pivotMaskMap_hkMatrixfNm[pivotMask]));
+                        hkVector4fComparison mask; mask.set(hkVector4ComparisonMask::Mask(g_pivotMaskMap[pivotMask]));
                         t.zeroIfTrue(mask);
 
                         hkVector4fComparison cmp = t.greater(vMax);

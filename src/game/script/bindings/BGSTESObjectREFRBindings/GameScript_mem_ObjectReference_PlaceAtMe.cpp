@@ -9,10 +9,10 @@ public:
   virtual void GetErrorMsg(BSFixedString &) const = 0;
 };
 } // namespace BSScript
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ErrorText : BSFixedString {
-  ErrorText() throw() { BSFixedString_ctor_void(this); }
+  ErrorText() throw() { BSFixedString_ctor(this); }
   ~ErrorText() throw() { BSFixedString_dtor(this); }
 };
 namespace BSScript {
@@ -39,7 +39,7 @@ public:
   }
 };
 } // namespace BSScript
-extern short TESObjectREFR_GetCalcLevel_void(TESObjectREFR const *self) throw();
+extern short TESObjectREFR_GetCalcLevel(TESObjectREFR const *self) throw();
 extern class TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self) throw();
 extern class TESObjectREFR *
 GameScript_PlaceAtMeHelper(class NiPoint3 const &aPos, class NiPoint3 const &aRot,
@@ -158,10 +158,10 @@ TESObjectREFR *mem_ObjectReference_PlaceAtMe(
           apSelf->pRef->spExtraList.pPtr->GetContainerReferenceHandle());
       if (!spplaceatref.m_pObject)
         spplaceatref = apSelf->pRef;
-      level = TESObjectREFR_GetCalcLevel_void(apSelf->pRef);
+      level = TESObjectREFR_GetCalcLevel(apSelf->pRef);
     } else {
       spplaceatref = apSelf->pContainer;
-      level = TESObjectREFR_GetCalcLevel_void(spplaceatref.m_pObject);
+      level = TESObjectREFR_GetCalcLevel(spplaceatref.m_pObject);
     }
 
     TESObjectREFR *place = spplaceatref.m_pObject;

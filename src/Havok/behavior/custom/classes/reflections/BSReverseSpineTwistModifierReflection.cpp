@@ -82,7 +82,7 @@ void cleanupLoadedObjectBSSpringState() {
 }   // namespace ns_cleanupLoadedObjectBSSpringState
 
 // @f4 0x141df26f0
-namespace ns_BSReverseSpineTwistModifier_operator_new_u_int64_void {
+namespace ns_BSReverseSpineTwistModifier_operator_new_BSReverseSpineTwistModifierReflection {
 // src: PC_PDB_2019 0x141df26f0
 class BSSpringState {
 public:
@@ -93,7 +93,7 @@ void * BSSpringState::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_BSReverseSpineTwistModifier_operator_new_u_int64_void
+}   // namespace ns_BSReverseSpineTwistModifier_operator_new_BSReverseSpineTwistModifierReflection
 
 // @f4 0x141df2700
 namespace ns_BSSpringState_operator_new {
@@ -107,14 +107,14 @@ void* BSSpringState_operator_new(__int64, void* p)
 namespace ns_init_BSReverseSpineTwistModifierClass {
 extern const char BSReverseSpineTwistModifier_Default[];
 extern unsigned char BSReverseSpineTwistModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSReverseSpineTwistModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, uint32_t);
 
 void init_BSReverseSpineTwistModifierClass()
 {
-    hkClass_ctor(BSReverseSpineTwistModifierClass, "BSReverseSpineTwistModifier", hkbModifierClass_2, 256, 0, 0, 0, 0, BSReverseSpineTwistModifier_Members, 18, BSReverseSpineTwistModifier_Default, 0, 0, 2);
+    hkClass_ctor(BSReverseSpineTwistModifierClass, "BSReverseSpineTwistModifier", hkbModifierClass, 256, 0, 0, 0, 0, BSReverseSpineTwistModifier_Members, 18, BSReverseSpineTwistModifier_Default, 0, 0, 2);
 }
 }   // namespace ns_init_BSReverseSpineTwistModifierClass
 
@@ -126,17 +126,17 @@ extern void (*BSReverseSpineTwistModifierTypeInfo_m_finishLoadedObjectFunction)(
 extern void (*BSReverseSpineTwistModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSReverseSpineTwistModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSReverseSpineTwistModifierTypeInfo_m_size;
-extern char string_2162[];
-extern char string_2163[];
-void* getVtableBSReverseSpineTwistModifier_BSReverseSpineTwistModifierReflection();
+extern char str_BSReverseSpineTwistModifier[];
+extern char str_BSReverseSpineTwistModifier_2[];
+void* getVtableBSReverseSpineTwistModifier();
 void finishLoadedObjectBSReverseSpineTwistModifier();
 void cleanupLoadedObjectBSReverseSpineTwistModifier();
 
 void init_BSReverseSpineTwistModifierTypeInfo()
 {
-	void* pResult = getVtableBSReverseSpineTwistModifier_BSReverseSpineTwistModifierReflection();
-	BSReverseSpineTwistModifierTypeInfo = string_2162;
-	BSReverseSpineTwistModifierTypeInfo_m_scopedName = string_2163;
+	void* pResult = getVtableBSReverseSpineTwistModifier();
+	BSReverseSpineTwistModifierTypeInfo = str_BSReverseSpineTwistModifier;
+	BSReverseSpineTwistModifierTypeInfo_m_scopedName = str_BSReverseSpineTwistModifier_2;
 	BSReverseSpineTwistModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSReverseSpineTwistModifier;
 	BSReverseSpineTwistModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSReverseSpineTwistModifier;
 	BSReverseSpineTwistModifierTypeInfo_m_vtable = pResult;

@@ -9,7 +9,7 @@
 
 // src: PC_PDB_2019 0x142722250
 
-extern unsigned char BSTScatterTableKernel_deadbeef_407[];           // scatter-table sentinel (deadbeef)
+extern unsigned char BSTScatterTableKernel_deadbeef_ByteCode[];           // scatter-table sentinel (deadbeef)
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_c7ee88db_vftable[];       // CachedErrorMessageImpl<lambda_c7ee88db...> vtable
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_eb086da3_vftable[];       // CachedErrorMessageImpl<lambda_eb086da3...> vtable
 
@@ -267,20 +267,20 @@ namespace BSScript
 }
 
 // External docStrings scatter table functions
-void BSTScatterTableBase_ctor_BShkbUtils(ScrapTable<BSFixedString>* apThis, unsigned int auiCount);
-void BSTScatterTableBase_dtor_BShkbUtils(ScrapTable<BSFixedString>* apThis);
-void BSTScatterTableBase_Rehash_BShkbUtils_3(ScrapTable<BSFixedString>* apThis);
-bool BSTScatterTableKernel_SetAt_BShkbUtils_3(ScrapTable<BSFixedString>* apThis, ScrapTable<BSFixedString>::EntryType* apTable, unsigned int auiHash, const BSFixedString& arKey, const BSFixedString& arVal, NoOpPreviousValueFunctor& arFunctor);
+void BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(ScrapTable<BSFixedString>* apThis, unsigned int auiCount);
+void BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(ScrapTable<BSFixedString>* apThis);
+void BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(ScrapTable<BSFixedString>* apThis);
+bool BSTScatterTableKernel_SetAt_BShkbUtils(ScrapTable<BSFixedString>* apThis, ScrapTable<BSFixedString>::EntryType* apTable, unsigned int auiHash, const BSFixedString& arKey, const BSFixedString& arVal, NoOpPreviousValueFunctor& arFunctor);
 
 // Same-TU non-inlined bodies for variables and initialValueMap
 // @f4-second-body 0x142728d90
-void BSTScatterTableBase_ctor_BSScriptCompiledScriptLoader_5(ScrapTable<BSScript::UnlinkedTypes::ObjVariable>* apThis, unsigned int auiCount)
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(ScrapTable<BSScript::UnlinkedTypes::ObjVariable>* apThis, unsigned int auiCount)
 {
     typedef ScrapTable<BSScript::UnlinkedTypes::ObjVariable>::EntryType EntryType;
     apThis->uiSize = 0;
     apThis->uiFree = 0;
     apThis->uiLastFree = 0;
-    apThis->pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_407);
+    apThis->pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_ByteCode);
     apThis->pHeap = MemoryManager::Instance().GetThreadScrapHeap();
     apThis->pTable = 0;
     if (auiCount)
@@ -300,7 +300,7 @@ void BSTScatterTableBase_ctor_BSScriptCompiledScriptLoader_5(ScrapTable<BSScript
 }
 
 // @f4-second-body 0x14272e840
-void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_6(ScrapTable<BSScript::UnlinkedTypes::ObjVariable>* apThis)
+void BSTScatterTableBase_Rehash_ObjVariable(ScrapTable<BSScript::UnlinkedTypes::ObjVariable>* apThis)
 {
     typedef ScrapTable<BSScript::UnlinkedTypes::ObjVariable>::EntryType EntryType;
     unsigned int uiNewSize = apThis->uiSize ? (apThis->uiSize << 1) : 8;
@@ -314,7 +314,7 @@ void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_6(ScrapTable<BSScri
         apThis->uiSize = uiNewSize;
         apThis->uiFree = uiNewSize;
         apThis->uiLastFree = uiNewSize;
-        apThis->pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_407);
+        apThis->pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_ByteCode);
         if (pOld)
         {
             for (unsigned int i = 0; i < uiOldSize; ++i)
@@ -331,7 +331,7 @@ void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_6(ScrapTable<BSScri
 }
 
 // @f4-second-body 0x14272a5a0
-void BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_5(ScrapTable<BSScript::UnlinkedTypes::ObjVariable>* apThis)
+void BSTScatterTableBase_dtor_ObjVariable(ScrapTable<BSScript::UnlinkedTypes::ObjVariable>* apThis)
 {
     typedef ScrapTable<BSScript::UnlinkedTypes::ObjVariable>::EntryType EntryType;
     EntryType* pEntry = apThis->pTable;
@@ -355,7 +355,7 @@ void BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_5(ScrapTable<BSScript
 }
 
 // @f4-second-body 0x14272e910
-void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_7(ScrapTable<BSScript::ByteCode::Argument>* apThis)
+void BSTScatterTableBase_Rehash_ByteCode(ScrapTable<BSScript::ByteCode::Argument>* apThis)
 {
     typedef ScrapTable<BSScript::ByteCode::Argument>::EntryType EntryType;
     unsigned int uiNewSize = apThis->uiSize ? (apThis->uiSize << 1) : 8;
@@ -369,7 +369,7 @@ void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_7(ScrapTable<BSScri
         apThis->uiSize = uiNewSize;
         apThis->uiFree = uiNewSize;
         apThis->uiLastFree = uiNewSize;
-        apThis->pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_407);
+        apThis->pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_ByteCode);
         if (pOld)
         {
             for (unsigned int i = 0; i < uiOldSize; ++i)
@@ -386,7 +386,7 @@ void BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_7(ScrapTable<BSScri
 }
 
 // @f4-second-body 0x14272a660
-void BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_6(ScrapTable<BSScript::ByteCode::Argument>* apThis)
+void BSTScatterTableBase_dtor_ByteCode(ScrapTable<BSScript::ByteCode::Argument>* apThis)
 {
     typedef ScrapTable<BSScript::ByteCode::Argument>::EntryType EntryType;
     EntryType* pEntry = apThis->pTable;
@@ -414,11 +414,11 @@ class VariableMap : public ScrapMapPrefix, public ScrapTable<BSScript::UnlinkedT
 public:
     __forceinline VariableMap(unsigned int auiCount)
     {
-        BSTScatterTableBase_ctor_BSScriptCompiledScriptLoader_5(this, auiCount);
+        BSTScatterTableBase_ctor_BSFixedString_BSScript_UnlinkedTypes_BSScriptCompiledScriptLoader(this, auiCount);
     }
     __forceinline ~VariableMap()
     {
-        BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_5(this);
+        BSTScatterTableBase_dtor_ObjVariable(this);
     }
 
     // Q14: Split VariableMap insert helper keeps the 64-bit mask materialization and spill at [rbp+0x80] matching the original.
@@ -478,7 +478,7 @@ public:
     {
         unsigned int uiHash = Hash(arKey);
         while (!SetAtVar(pTable, uiHash, arKey, arValue, arFunctor))
-            BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_6(this);
+            BSTScatterTableBase_Rehash_ObjVariable(this);
     }
 };
 
@@ -490,13 +490,13 @@ public:
         uiSize = 0;
         uiFree = 0;
         uiLastFree = 0;
-        pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_407);
+        pTerminator = reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_ByteCode);
         pHeap = MemoryManager::Instance().GetThreadScrapHeap();
         pTable = 0;
     }
     __forceinline ~InitialValueMap()
     {
-        BSTScatterTableBase_dtor_BSScriptCompiledScriptLoader_6(this);
+        BSTScatterTableBase_dtor_ByteCode(this);
     }
 
     __forceinline void SetAt(const BSFixedString& arKey, const BSScript::ByteCode::Argument& arValue)
@@ -504,7 +504,7 @@ public:
         NoOpPreviousValueFunctor kFunctor;
         unsigned int uiHash = Hash(arKey);
         while (!SetAtInline(pTable, uiHash, arKey, arValue, kFunctor))
-            BSTScatterTableBase_Rehash_BSScriptCompiledScriptLoader_7(this);
+            BSTScatterTableBase_Rehash_ByteCode(this);
     }
 };
 
@@ -513,23 +513,23 @@ class DocStringMap : public ScrapMapPrefix, public ScrapTable<BSFixedString>
 public:
     __forceinline DocStringMap(unsigned int auiCount)
     {
-        BSTScatterTableBase_ctor_BShkbUtils(this, auiCount);
+        BSTScatterTableBase_ctor_BSFixedString_BSTScatterTableScrapAllocator_uint(this, auiCount);
     }
     __forceinline ~DocStringMap()
     {
-        BSTScatterTableBase_dtor_BShkbUtils(this);
+        BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(this);
     }
 
     __forceinline void SetAt(const BSFixedString& arKey, const BSFixedString& arValue)
     {
         NoOpPreviousValueFunctor kFunctor;
         unsigned int uiHash = Hash(arKey);
-        if (!BSTScatterTableKernel_SetAt_BShkbUtils_3(this, pTable, uiHash, arKey, arValue, kFunctor))
+        if (!BSTScatterTableKernel_SetAt_BShkbUtils(this, pTable, uiHash, arKey, arValue, kFunctor))
         {
             do
             {
-                BSTScatterTableBase_Rehash_BShkbUtils_3(this);
-            } while (!BSTScatterTableKernel_SetAt_BShkbUtils_3(this, pTable, uiHash, arKey, arValue, kFunctor));
+                BSTScatterTableBase_Rehash_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(this);
+            } while (!BSTScatterTableKernel_SetAt_BShkbUtils(this, pTable, uiHash, arKey, arValue, kFunctor));
         }
     }
 

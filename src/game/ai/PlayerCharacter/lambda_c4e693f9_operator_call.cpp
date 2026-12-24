@@ -6,7 +6,7 @@ class TES;
 class TESObjectCELL;
 class TESObjectREFR;
 class TESWorldSpace;
-uint64_t lambda_c4e693f9_operator_call(uint64_t *a1,uint8_t *a2);
+uint64_t PlayerCharacter_lambda_c4e693f9_operator_call(uint64_t *a1,uint8_t *a2);
 class DoorTeleportData {
 public:
     ::NiPoint3 const & GetTeleportPosition();
@@ -26,9 +26,9 @@ public:
 
 extern uint8_t * tes_2;
 
-uint8_t lambda_419f76bc_operator_call(uint64_t, uint8_t *);
+uint8_t PlayerCharacter_lambda_419f76bc_operator_call(uint64_t, uint8_t *);
 
-uint64_t lambda_c4e693f9_operator_call(uint64_t *a1,uint8_t *a2)
+uint64_t PlayerCharacter_lambda_c4e693f9_operator_call(uint64_t *a1,uint8_t *a2)
 {
     uint8_t *v1;
     uint8_t *v2;
@@ -64,6 +64,6 @@ uint64_t lambda_c4e693f9_operator_call(uint64_t *a1,uint8_t *a2)
     }
     v1 = ((uint8_t *)(((::TESObjectREFR *)(a2))->GetTeleport()));
     v5 = ((uint8_t *)(((::DoorTeleportData *)(v1))->GetTeleportCell()));
-    lambda_419f76bc_operator_call(a1[1],v5);
+    PlayerCharacter_lambda_419f76bc_operator_call(a1[1],v5);
     return 1;
 }

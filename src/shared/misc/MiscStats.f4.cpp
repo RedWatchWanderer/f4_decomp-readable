@@ -8,13 +8,13 @@ namespace ns_MiscStatManager_KillSDM {
 // src: PC_PDB_2019 0x1401e1130
 
 // The memory context of the current thread; scopes set it while they run.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -42,39 +42,39 @@ namespace MiscStatManager {
     void KillSDM();
 }
 
-extern bool bMiscStatsInitialized_2;  // bMiscStatsInitialized
-extern BSTArray<MiscStatManager::MiscStat, BSTArrayHeapAllocator> MiscStatsA_2;  // MiscStatsA
+extern bool bMiscStatsInitialized;  // bMiscStatsInitialized
+extern BSTArray<MiscStatManager::MiscStat, BSTArrayHeapAllocator> MiscStatsA;  // MiscStatsA
 
 // Destroys every statistic and frees the array (in memory context 0x57), then marks the stats uninitialized.
 void MiscStatManager::KillSDM() {
     {
         ScopedMemoryContext kContext(0x57);
-        if (MiscStatsA_2.data) {
-            const uint32_t uiCount = MiscStatsA_2.size;
+        if (MiscStatsA.data) {
+            const uint32_t uiCount = MiscStatsA.size;
             if (uiCount) {
-                MiscStat* pStat = static_cast<MiscStat*>(MiscStatsA_2.data);
+                MiscStat* pStat = static_cast<MiscStat*>(MiscStatsA.data);
                 for (uint64_t i = uiCount; i != 0; --i) {
                     pStat->~MiscStat();
                     ++pStat;
                 }
             }
-            MiscStatsA_2.Deallocate();
-            MiscStatsA_2.size = 0;
+            MiscStatsA.Deallocate();
+            MiscStatsA.size = 0;
         }
     }
-    bMiscStatsInitialized_2 = false;
+    bMiscStatsInitialized = false;
 }
 }   // namespace ns_MiscStatManager_KillSDM
 
 // @f4 0x1401e1660
 namespace ns_AddStatPriv {
 // The allocation context of this thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's allocation context for its scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -131,7 +131,7 @@ public:
 };
 
 // The statistics.  src: PC_PDB_2019 (MiscStats.cpp)
-extern Unknown_Array MiscStatsA_2;
+extern Unknown_Array MiscStatsA;
 
 static const uint32_t kUnknown_StatContext = 0x57;
 
@@ -140,11 +140,11 @@ static const uint32_t kUnknown_StatContext = 0x57;
 bool AddStatPriv(uint32_t aeType, const BSFixedString& astrID, const char* apDisplayName, int aiValue, bool abShowIfZero, bool abSetIfPresent)
 {
     bool notFound = true;
-    for (uint32_t i = 0; i < MiscStatsA_2.size && notFound; ++i) {
-        if (MiscStatsA_2[i].strID == astrID) {
+    for (uint32_t i = 0; i < MiscStatsA.size && notFound; ++i) {
+        if (MiscStatsA[i].strID == astrID) {
             notFound = false;
             if (abSetIfPresent) {
-                MiscStatsA_2[i].iValue = aiValue;
+                MiscStatsA[i].iValue = aiValue;
             }
         }
     }
@@ -156,7 +156,7 @@ bool AddStatPriv(uint32_t aeType, const BSFixedString& astrID, const char* apDis
         stat.strDisplayName = apDisplayName;
         stat.strID = astrID;
         stat.bShowIfZero = abShowIfZero;
-        MiscStatsA_2.Add(stat);
+        MiscStatsA.Add(stat);
     }
     return !notFound;
 }

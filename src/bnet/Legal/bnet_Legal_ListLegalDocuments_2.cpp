@@ -61,7 +61,7 @@ struct JobBase {
     uint64_t m_field118;
 };
 
-namespace bnet_ListLegalDocumentsFlow_ctor_2 {
+namespace bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat {
     class ListLegalDocumentsFlow : public JobBase, public Source {
     public:
         static void* operator new(size_t, void* apMem) {
@@ -96,7 +96,7 @@ namespace bnet_impl_UniquePtrFactory_Create_bnet_Job {
         void* pObj;
         void (*pDeleter)(void*);
 
-        explicit JobPtr(bnet_ListLegalDocumentsFlow_ctor_2::ListLegalDocumentsFlow* apFlow);
+        explicit JobPtr(bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat::ListLegalDocumentsFlow* apFlow);
         void Enqueue(::JobRunner& arRunner) const;
     };
 }
@@ -154,12 +154,12 @@ struct BNetClient {
 
 extern BNetClient* bnet_g_bnet;
 
-Handle bnet_Legal_ListLegalDocuments_2(uint32_t auiPlatform, const char* apLocale, uint32_t auiVersion, bool abFlag, void* apAuth) {
+Handle bnet_Legal_ListLegalDocuments_DocumentFormat(uint32_t auiPlatform, const char* apLocale, uint32_t auiVersion, bool abFlag, void* apAuth) {
     RequestTag kTag;
     void* pTargetSlot = &bnet_g_bnet->pTargetSlot;
-    void* pMem = bnet_impl_Memory_s_allocator(sizeof(bnet_ListLegalDocumentsFlow_ctor_2::ListLegalDocumentsFlow));
-    bnet_ListLegalDocumentsFlow_ctor_2::ListLegalDocumentsFlow* pFlow =
-        new (pMem) bnet_ListLegalDocumentsFlow_ctor_2::ListLegalDocumentsFlow(&kTag, auiPlatform, apLocale, auiVersion, abFlag, pTargetSlot, apAuth);
+    void* pMem = bnet_impl_Memory_s_allocator(sizeof(bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat::ListLegalDocumentsFlow));
+    bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat::ListLegalDocumentsFlow* pFlow =
+        new (pMem) bnet_ListLegalDocumentsFlow_ctor_Language_Legal_DocumentFormat::ListLegalDocumentsFlow(&kTag, auiPlatform, apLocale, auiVersion, abFlag, pTargetSlot, apAuth);
     BNetClient* pClient = bnet_g_bnet;
     bnet_impl_UniquePtrFactory_Create_bnet_Job::JobPtr(pFlow).Enqueue(pClient->m_runner);
     return Handle(pFlow);

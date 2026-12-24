@@ -16,8 +16,8 @@ public:
     void* data;
 };
 
-struct CachedString_BSFixedString_ctor_void {
-    CachedString_BSFixedString_ctor_void();
+struct CachedString_BSFixedString_ctor {
+    CachedString_BSFixedString_ctor();
     BSFixedString str;
 };
 
@@ -27,14 +27,14 @@ union QwordDword {
     uint32_t d;
 };
 
-struct Part_BSScript_Internal_VDescTable_ctor_void {
-    Part_BSScript_Internal_VDescTable_ctor_void();
+struct Part_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable {
+    Part_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable();
     void* field00;
     void* field08;
 };
 
-struct Part_BSScript_ByteCode_PackedInstructionStream_ctor_void {
-    Part_BSScript_ByteCode_PackedInstructionStream_ctor_void();
+struct Part_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode {
+    Part_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode();
     void* field00;
     void* field08;
 };
@@ -49,19 +49,19 @@ extern BSFixedString sUnknownC;
 class Record_BSScript_Internal_ScriptFunction_CreationParameters_ctor {
 public:
     Record_BSScript_Internal_ScriptFunction_CreationParameters_ctor();
-    CachedString_BSFixedString_ctor_void name00;
-    CachedString_BSFixedString_ctor_void name08;
-    CachedString_BSFixedString_ctor_void name10;
+    CachedString_BSFixedString_ctor name00;
+    CachedString_BSFixedString_ctor name08;
+    CachedString_BSFixedString_ctor name10;
     QwordDword field18;
-    Part_BSScript_Internal_VDescTable_ctor_void part20;
+    Part_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable part20;
     uint8_t flag30;
     uint8_t flag31;
     uint8_t flag32;
     uint8_t flag33;
     uint32_t field34;
     void* field38;
-    CachedString_BSFixedString_ctor_void name40;
-    Part_BSScript_ByteCode_PackedInstructionStream_ctor_void part48;
+    CachedString_BSFixedString_ctor name40;
+    Part_BSScript_ByteCode_PackedInstructionStream_ctor_BSScriptByteCode part48;
     BSFixedString text58;
     void* field60;
     void* field68;
@@ -646,9 +646,9 @@ void SetCallableFromTasklets(ScriptFunction*, bool)
 }   // namespace ns_BSScript_Internal_ScriptFunction_SetCallableFromTasklets
 
 // @f4 0x1427ace90
-namespace ns_BSTSmartPointer_ctor_void {
-void* BSTSmartPointer_ctor_void(void** self) { *self = NULL; return self; }
-}   // namespace ns_BSTSmartPointer_ctor_void
+namespace ns_BSTSmartPointer_ctor_BSScript {
+void* BSTSmartPointer_ctor_BSScript(void** self) { *self = NULL; return self; }
+}   // namespace ns_BSTSmartPointer_ctor_BSScript
 
 // @f4 0x1427acea0
 namespace ns_BSScript_Internal_ScriptFunction_scalar_deleting_dtor {
@@ -699,7 +699,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalScriptFunction()
 
 // @f4 0x142b49820
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalScriptFunction[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -707,7 +707,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction()
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalScriptFunction, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalScriptFunction, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalScriptFunction
@@ -746,7 +746,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalScriptFunction()
 
 // @f4 0x142b498b0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -754,7 +754,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScri
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalScriptFunction

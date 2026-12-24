@@ -3,7 +3,7 @@
 #include <string.h>
 
 // @f4 0x140c4b790
-namespace ns_lambda_e73b3edf_operator_call {
+namespace ns_QuestMenuUtils_lambda_e73b3edf_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -14,18 +14,18 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_e73b3edf_operator_call: notify the optional object, then report success.
-int lambda_e73b3edf_operator_call(void* self, Owner6* obj)
+// QuestMenuUtils_lambda_e73b3edf_operator_call: notify the optional object, then report success.
+int QuestMenuUtils_lambda_e73b3edf_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_e73b3edf_operator_call
+}   // namespace ns_QuestMenuUtils_lambda_e73b3edf_operator_call
 
 // @f4 0x140c4b7c0
-namespace ns_lambda_e73b3edf_helper_func_cdecl {
+namespace ns_QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_e73b3edf_helper_func_cdecl(char* arg0)
+uint32_t QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl(char* arg0)
 {
     if (arg0 != 0) {
         char* value1 = *reinterpret_cast<char**>(arg0);
@@ -33,7 +33,7 @@ uint32_t lambda_e73b3edf_helper_func_cdecl(char* arg0)
     }
     return 1;
 }
-}   // namespace ns_lambda_e73b3edf_helper_func_cdecl
+}   // namespace ns_QuestMenuUtils_lambda_e73b3edf_helper_func_cdecl
 
 // @f4 0x140c4b7f0
 namespace ns_QuestMenuUtils_SetDisplayingMiscObjectives {

@@ -46,7 +46,7 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_NiParticlePCH
 
 // @f4 0x142af28a0
-namespace ns_init_std_num_put_id_NiParticlePCH {
+namespace ns_init_std_num_put_id_char_NiParticlePCH {
 namespace std
 {
     class locale
@@ -61,20 +61,20 @@ namespace std
     };
 }
 
-extern std::locale::id std_num_put_id;
-extern std::locale::id std_num_put_id_2;
+extern std::locale::id std_num_put_id_char;
+extern std::locale::id std_num_put_id_wchar_t;
 
 // src: unknown
-void init_std_num_put_id_NiParticlePCH()
+void init_std_num_put_id_char_NiParticlePCH()
 {
-    new (&std_num_put_id) std::locale::id(0);
+    new (&std_num_put_id_char) std::locale::id(0);
 }
 
-void init_std_num_put_id_NiParticlePCH_2()
+void init_std_num_put_id_wchar_t_NiParticlePCH()
 {
-    new (&std_num_put_id_2) std::locale::id(0);
+    new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
-}   // namespace ns_init_std_num_put_id_NiParticlePCH
+}   // namespace ns_init_std_num_put_id_char_NiParticlePCH
 
 // @f4 0x142af28c0
 namespace ns_init_DEG_10_NiParticlePCH {

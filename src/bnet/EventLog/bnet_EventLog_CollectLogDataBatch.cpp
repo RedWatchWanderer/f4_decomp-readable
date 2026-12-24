@@ -147,7 +147,7 @@ struct RequestHandle
 typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> LogCallback;
 
 extern bnet::InternalBNet* bnet_g_bnet;
-bnet::EventLog::RequestHandle bnet_AsyncOperationProxy_ctor_void();   // empty result
+bnet::EventLog::RequestHandle bnet_AsyncOperationProxy_ctor_2();   // empty result
 bnet::EventLog::RequestHandle bnet_EventLog_DoCollectLogDataBatch(uint32_t uiChannel, bnet::EventLog::BatchRange kBatch, void* pCallback);   // SubmitLogBatch (0x14260e520), batch range passed by value
 
 namespace bnet
@@ -171,7 +171,7 @@ RequestHandle SubmitLogBatchChecked(uint32_t uiChannel, const BatchRange& kBatch
             else
                 pPosted->Call();
         }
-        return bnet_AsyncOperationProxy_ctor_void();
+        return bnet_AsyncOperationProxy_ctor_2();
     }
     if (kBatch.uiCount > 100)
     {
@@ -186,7 +186,7 @@ RequestHandle SubmitLogBatchChecked(uint32_t uiChannel, const BatchRange& kBatch
             else
                 pPosted->Call();
         }
-        return bnet_AsyncOperationProxy_ctor_void();
+        return bnet_AsyncOperationProxy_ctor_2();
     }
     if (kBatch.uiCount == 0)
     {
@@ -201,7 +201,7 @@ RequestHandle SubmitLogBatchChecked(uint32_t uiChannel, const BatchRange& kBatch
             else
                 pPosted->Call();
         }
-        return bnet_AsyncOperationProxy_ctor_void();
+        return bnet_AsyncOperationProxy_ctor_2();
     }
     return bnet_EventLog_DoCollectLogDataBatch(uiChannel, kBatch, (void*)&kCallback);
 }

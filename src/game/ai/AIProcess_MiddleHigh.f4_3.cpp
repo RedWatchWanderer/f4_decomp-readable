@@ -347,7 +347,7 @@ const TESIdleForm* SelectGetUpIdle(TESObjectREFR& arActor, const TESRace& arRace
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern AITimeStamp BSUntypedPointerHandle_21_5_hNull;
 
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess*);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 void Actor_RequestStopHover(Actor*);
 
 class AIProcess
@@ -373,7 +373,7 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
     if (apActor->CanFly())
     {
         NiPointer<TESObjectREFR> spTarget;
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this);
         if (pPackage && pPackage->pTarget)
             spTarget = NiPointer<TESObjectREFR>(pPackage->pTarget->GetTargReference());
 

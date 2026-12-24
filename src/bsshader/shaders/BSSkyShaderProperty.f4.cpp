@@ -19,8 +19,8 @@ class AutoMemContext
 {
 public:
     // src: PC_PDB_2019 0x1400078e0
-    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(MEM_CONTEXT context, bool, const char*, int) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };

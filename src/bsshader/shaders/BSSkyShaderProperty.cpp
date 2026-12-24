@@ -123,7 +123,7 @@ struct BSSkyShaderPropertyView {
 extern uint32_t BSSkyShaderProperty_uiCurrentCloudLayer;   // the next cloud number
 void BSShaderMaterial_ctor(SkyShaderLoadData* data) throw();                                                 // builds the scratch data
 void BSShaderMaterial_dtor(SkyShaderLoadData* data) throw();                                                 // destroys it
-void BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(BSSkyShaderPropertyView* property, SkyShaderStream& stream, SkyShaderLoadData* data) throw();  // BSShaderProperty's load
+void BSShaderProperty_LoadBinary_BSShaderMaterial(BSSkyShaderPropertyView* property, SkyShaderStream& stream, SkyShaderLoadData* data) throw();  // BSShaderProperty's load
 void NiStream_LoadCStringAsFixedString(SkyShaderStream& stream, void* name) throw();                                     // loads a fixed string
 void BSShaderProperty_SetMaterial(BSSkyShaderPropertyView* property, SkyShaderLoadData* data, uint32_t flags) throw();  // finishes the load
 
@@ -133,7 +133,7 @@ void LoadBinary(BSSkyShaderPropertyView* property, SkyShaderStream& stream)
 {
     SkyShaderLoadData data;
     BSShaderMaterial_ctor(&data);
-    BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(property, stream, &data);
+    BSShaderProperty_LoadBinary_BSShaderMaterial(property, stream, &data);
     NiStream_LoadCStringAsFixedString(stream, property->name);
     SkyShaderLoadBinary(stream, property->skyType);
     if (property->skyType == 3) {
@@ -224,7 +224,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* BSSkyShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -232,13 +232,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -289,7 +289,7 @@ extern "C" unsigned NiColorA_WHITE_g;
 extern "C" unsigned NiColorA_WHITE_b;
 extern "C" unsigned NiColorA_WHITE_a;
 
-void BSFixedString_ctor_void(void* self) throw();
+void BSFixedString_ctor(void* self) throw();
 
 struct FixedString
 {
@@ -326,7 +326,7 @@ BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
     tex[0] = 0;
     tex[1] = 0;
     tex[2] = 0;
-    BSFixedString_ctor_void(&name);
+    BSFixedString_ctor(&name);
     field_a0 = 0;
     field_a8 = 8;
     field_a4 = 0;
@@ -532,7 +532,7 @@ class NiRTTI;
 class BSSkyShaderProperty;
 extern const NiRTTI BSSkyShaderProperty_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSSkyShaderProperty_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSSkyShaderProperty_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSSkyShaderProperty_GetRTTI(const BSSkyShaderProperty*)
 {
     return &BSSkyShaderProperty_ms_RTTI;
@@ -552,3 +552,18 @@ bool BSSkyShaderProperty_GetVCOnly(Object* object)
     return ((object->state - 2) & ~2u) == 0;
 }
 }   // namespace ns_BSSkyShaderProperty_GetVCOnly
+
+// @f4 0x142b4df00
+namespace ns_init_BSSkyShaderProperty_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSSkyShaderProperty_ms_RTTI;
+extern TypeInfo BSShaderProperty_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSSkyShaderProperty type by name.  src: STRING "BSSkyShaderProperty"
+void init_BSSkyShaderProperty_ms_RTTI()
+{
+    NiRTTI_ctor(&BSSkyShaderProperty_ms_RTTI, "BSSkyShaderProperty", &BSShaderProperty_ms_RTTI);
+}
+}   // namespace ns_init_BSSkyShaderProperty_ms_RTTI

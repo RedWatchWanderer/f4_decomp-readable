@@ -5,8 +5,15 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
-#include <atomic>
+#include <string.h>
 #include <new>
+#include "MemoryManager.h"
+#include <Windows.h>
+#include <emmintrin.h>
+#include "BSFixedString.h"
+#include "BSReadWriteLock.h"
+#include "BSTArray_inst.h"
+#include <atomic>
 
 // @f4 0x141b48000
 namespace ns_BSSystemFileStreamer_Enable {
@@ -79,13 +86,13 @@ void UncacheAll(bool block)
 }   // namespace ns_BSSystemFileStreamer_UncacheAll
 
 // @f4 0x141b480c0
-namespace ns_BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_BSFixedString {
+namespace ns_BSSystemFileStreamer_GetIDForPath_BSFixedString {
 extern "C" {
     void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(void* param_rcx);
     void BSSystemFileStreamer_Streamer_RegisterPath(void* param_rcx, void* param_rdx, void* param_r8);
 }
 
-void BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_BSFixedString(void* param_rcx, void* param_rdx) {
+void BSSystemFileStreamer_GetIDForPath_BSFixedString(void* param_rcx, void* param_rdx) {
     void* result_rax = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(param_rcx);
     void* arg_r8 = param_rdx;
     void* arg_rdx = param_rcx;
@@ -93,10 +100,10 @@ void BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_BSFixedString(voi
 
     BSSystemFileStreamer_Streamer_RegisterPath(arg_rcx, arg_rdx, arg_r8);
 }
-}   // namespace ns_BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_BSFixedString
+}   // namespace ns_BSSystemFileStreamer_GetIDForPath_BSFixedString
 
 // @f4 0x141b48100
-namespace ns_BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_char {
+namespace ns_BSSystemFileStreamer_GetIDForPath_char {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z, ??1BSFixedString@@QEAA@XZ)
 class BSFixedString
 {
@@ -111,11 +118,11 @@ struct Registry;
 Registry* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance() throw();
 void BSSystemFileStreamer_Streamer_RegisterPath(Registry* registry, const char* name, const BSFixedString& key) throw();
 
-void BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_char(const char* name, const char* key)
+void BSSystemFileStreamer_GetIDForPath_char(const char* name, const char* key)
 {
     BSSystemFileStreamer_Streamer_RegisterPath(BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance(), name, BSFixedString(key));
 }
-}   // namespace ns_BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_char
+}   // namespace ns_BSSystemFileStreamer_GetIDForPath_char
 
 // @f4 0x141b48150
 namespace ns_BSSystemFileStreamer_RequestAt {
@@ -374,7 +381,7 @@ BSSystemFile::ErrorCode BSSystemFileStreamer::ReadAt(const BSSystemFile* apFile,
 }   // namespace ns_BSSystemFileStreamer_ReadAt
 
 // @f4 0x141b48350
-namespace ns_BSSystemFileStreamer_ReadAtAsync_BSSystemFileStreamer {
+namespace ns_BSSystemFileStreamer_ReadAtAsync_AsyncParams {
 // src: PC_PDB_2019 0x141b48350
 
 extern "C" void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
@@ -390,10 +397,10 @@ int32_t ReadAtAsync(const void* file, const uint64_t& id, void* buffer, uint64_t
     }
     return result;
 }
-}   // namespace ns_BSSystemFileStreamer_ReadAtAsync_BSSystemFileStreamer
+}   // namespace ns_BSSystemFileStreamer_ReadAtAsync_AsyncParams
 
 // @f4 0x141b483f0
-namespace ns_BSSystemFileStreamer_ReadAtAsync_BSSystemFileStreamer_2 {
+namespace ns_BSSystemFileStreamer_ReadAtAsync_uint {
 // src: PC_PDB_2019 (layout)
 class BSSystemFile
 {
@@ -458,7 +465,7 @@ namespace BSSystemFileStreamer
         return result;
     }
 }
-}   // namespace ns_BSSystemFileStreamer_ReadAtAsync_BSSystemFileStreamer_2
+}   // namespace ns_BSSystemFileStreamer_ReadAtAsync_uint
 
 // @f4 0x141b484d0
 namespace ns_BSSystemFileStreamer_WaitOnSignalCount {
@@ -846,9 +853,9 @@ unsigned int BSSystemFileStreamer_Streamer_PhysicalReadThread_ThreadProc(Thread*
 }   // namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ThreadProc
 
 // @f4 0x141b48900
-namespace ns_lambda_1892d44c_operator_call {
+namespace ns_BSSystemFileStreamer_lambda_1892d44c_operator_call {
 struct DrainTask;
-void lambda_1892d44c_operator_call(DrainTask* self);
+void BSSystemFileStreamer_lambda_1892d44c_operator_call(DrainTask* self);
 
 struct BSSystemFileStreamer {
     struct Entry {
@@ -879,7 +886,7 @@ struct BSSystemFileStreamer {
         uint8_t unk230[0x40];
         int32_t waiting;
     private:
-        friend void lambda_1892d44c_operator_call(DrainTask* self);
+        friend void BSSystemFileStreamer_lambda_1892d44c_operator_call(DrainTask* self);
         bool UpdateEntryFileVersion(Entry* entry);
         unsigned int ServiceRequestsFromCache(Entry* entry);
     };
@@ -905,7 +912,7 @@ static BSSystemFileStreamer::Entry* PopRequest(BSSystemFileStreamer::RequestQueu
 }
 
 // src: PC_PDB_2019 0x141b48900
-void lambda_1892d44c_operator_call(DrainTask* self)
+void BSSystemFileStreamer_lambda_1892d44c_operator_call(DrainTask* self)
 {
     BSSystemFileStreamer::Entry* entry = PopRequest(self->streamer->queue);
     while (entry) {
@@ -938,10 +945,10 @@ void lambda_1892d44c_operator_call(DrainTask* self)
         entry = PopRequest(self->streamer->queue);
     }
 }
-}   // namespace ns_lambda_1892d44c_operator_call
+}   // namespace ns_BSSystemFileStreamer_lambda_1892d44c_operator_call
 
 // @f4 0x141b48a80
-namespace ns_BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer {
+namespace ns_BSTIntrusiveRBTree_Iterate_FileKey {
 // Node in the linked hierarchy walked by this routine. Field offsets are taken
 // from the accesses performed here; the untouched bytes are named stand-ins.
 struct FunNode {
@@ -956,7 +963,7 @@ struct FunNode {
 // Returns the deepest child below this node's first child, or, when there is
 // no first child, the node in the tagged sibling chain whose back-pointer
 // matches the node ahead of it.
-FunNode* BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer(FunNode* a) {
+FunNode* BSTIntrusiveRBTree_Iterate_FileKey(FunNode* a) {
     FunNode* result = 0;
     if (a) {
         if (a->firstChild) {
@@ -989,10 +996,10 @@ FunNode* BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer(FunNode* a) {
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer
+}   // namespace ns_BSTIntrusiveRBTree_Iterate_FileKey
 
 // @f4 0x141b48af0
-namespace ns_BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer_2 {
+namespace ns_BSTIntrusiveRBTree_Iterate_PrioAccess {
 // Tree node layout as used by this function: left child, right child, an unused slot, and the parent
 // pointer with the color flag packed into its low bit.
 struct BSTreeNode {
@@ -1002,7 +1009,7 @@ struct BSTreeNode {
     uintptr_t parentAndColor;
 };
 
-BSTreeNode* BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer_2(BSTreeNode* node) {
+BSTreeNode* BSTIntrusiveRBTree_Iterate_PrioAccess(BSTreeNode* node) {
     BSTreeNode* found = nullptr;
     if (node) {
         BSTreeNode* sub = node->right;
@@ -1031,10 +1038,10 @@ BSTreeNode* BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer_2(BSTreeNode* node) 
     }
     return found;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Iterate_BSSystemFileStreamer_2
+}   // namespace ns_BSTIntrusiveRBTree_Iterate_PrioAccess
 
 // @f4 0x141b48b60
-namespace ns_BSTScatterTableBase_KillTable_BSSystemFileStreamer {
+namespace ns_BSTScatterTableBase_KillTable_BSFixedString_uint {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -1058,7 +1065,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSSystemFileStreamer(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_BSFixedString_uint(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1088,7 +1095,7 @@ void BSTScatterTableBase_KillTable_BSSystemFileStreamer(Container* container, vo
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSSystemFileStreamer
+}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_uint
 
 // @f4 0x141b48c20
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer {
@@ -1133,8 +1140,8 @@ struct TaggedRBNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_3(TaggedRBNode*& root, TaggedRBNode* node);
-extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
 
 static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
     TaggedRBNode* y = node->right;
@@ -1176,7 +1183,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
         if (wr == 0 || wr->IsBlack()) {
             wl->parentAndColor |= 1;
             w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_3(root, w);
+            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft(root, w);
             w = xParent->right;
         }
         w->SetBlackMasked(xParent->IsBlack());
@@ -1184,7 +1191,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
         if (w->right != 0) {
             w->right->parentAndColor |= 1;
         }
-        BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer(root, xParent);
+        BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_LeftRight(root, xParent);
         done = true;
     }
     return done;
@@ -1192,7 +1199,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
 }   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer
 
 // @f4 0x141b48d60
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2 {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer {
 struct TaggedRBNode {
     TaggedRBNode* left;
     TaggedRBNode* right;
@@ -1223,7 +1230,7 @@ struct TaggedRBNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_4(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
 
 static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
     TaggedRBNode* y = node->right;
@@ -1265,7 +1272,7 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
         if (wr == 0 || wr->IsBlack()) {
             wl->parentAndColor |= 1;
             w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_4(root, w);
+            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_RightLeft(root, w);
             w = xParent->right;
         }
         w->SetBlackMasked(xParent->IsBlack());
@@ -1278,10 +1285,10 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer
 
 // @f4 0x141b48f10
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_3 {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2 {
 struct TaggedRBNode {
     TaggedRBNode** rootPtr;
     uint64_t entryField0;
@@ -1323,8 +1330,8 @@ struct TaggedRBNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer(TaggedRBNode*& root, TaggedRBNode* node);
-extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_3(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
 
 static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
     TaggedRBNode* y = node->left;
@@ -1366,7 +1373,7 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNod
         if (wr == 0 || wr->IsBlack()) {
             wl->parentAndColor |= 1;
             w->parentAndColor &= ~static_cast<uintptr_t>(1);
-            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer(root, w);
+            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_LeftRight(root, w);
             w = xParent->left;
         }
         w->SetBlackMasked(xParent->IsBlack());
@@ -1374,15 +1381,3539 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNod
         if (w->left != 0) {
             w->left->parentAndColor |= 1;
         }
-        BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_3(root, xParent);
+        BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft(root, xParent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_3
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2
+
+// @f4 0x141b49050
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2 {
+struct TaggedRBNode {
+    TaggedRBNode* left;
+    TaggedRBNode* right;
+    uint64_t entryField2;
+    uintptr_t parentAndColor;
+
+    TaggedRBNode* GetParent() const {
+        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    }
+    void SetParent(TaggedRBNode* p) {
+        parentAndColor &= static_cast<uintptr_t>(1);
+        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    }
+    bool IsBlack() const {
+        return (parentAndColor & 1) != 0;
+    }
+    bool IsRed() const {
+        return (~parentAndColor & 1) != 0;
+    }
+    void SetBlackMasked(bool b) {
+        uintptr_t v = parentAndColor;
+        if (b) {
+            v |= 1;
+        } else {
+            v &= ~static_cast<uintptr_t>(1);
+        }
+        parentAndColor = v;
+    }
+};
+
+extern void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
+
+static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
+    TaggedRBNode* y = node->left;
+    TaggedRBNode* p = node->GetParent();
+    TaggedRBNode* yl = y->right;
+    y->right = node;
+    node->SetParent(y);
+    node->left = yl;
+    if (yl != 0) {
+        yl->SetParent(node);
+    }
+    if (p == 0) {
+        root = y;
+    } else if (p->right == node) {
+        p->right = y;
+    } else {
+        p->left = y;
+    }
+    y->SetParent(p);
+}
+
+// src: reasoned name (intrusive red-black tree delete fixup, right case)
+bool FixupTaggedRBDeleteRight(TaggedRBNode*& root, TaggedRBNode*& x, TaggedRBNode*& xParent) {
+    TaggedRBNode* w = xParent->left;
+    if (w->IsRed()) {
+        w->parentAndColor |= 1;
+        xParent->parentAndColor &= ~static_cast<uintptr_t>(1);
+        RotateInline(root, xParent);
+        w = xParent->left;
+    }
+    TaggedRBNode* wl = w->right;
+    TaggedRBNode* wr = w->left;
+    bool done = false;
+    if ((wl == 0 || wl->IsBlack()) && (wr == 0 || wr->IsBlack())) {
+        w->parentAndColor &= ~static_cast<uintptr_t>(1);
+        x = xParent;
+        xParent = xParent->GetParent();
+    } else {
+        if (wr == 0 || wr->IsBlack()) {
+            wl->parentAndColor |= 1;
+            w->parentAndColor &= ~static_cast<uintptr_t>(1);
+            BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight(root, w);
+            w = xParent->left;
+        }
+        w->SetBlackMasked(xParent->IsBlack());
+        xParent->parentAndColor |= 1;
+        if (w->left != 0) {
+            w->left->parentAndColor |= 1;
+        }
+        RotateInline(root, xParent);
+        done = true;
+    }
+    return done;
+}
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2
+
+// @f4 0x141b49200
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer {
+struct RbNode {
+    void* m_f00;            // 0x00
+    void* m_f08;            // 0x08
+    void* m_f10;            // 0x10
+    void* m_f18;            // 0x18
+    RbNode* m_left;         // 0x20
+    RbNode* m_right;         // 0x28
+    void* m_f30;            // 0x30
+    union {
+        unsigned __int64 m_parentColor;  // 0x38, parent pointer | colour
+        RbNode* m_parent;
+        unsigned char m_colorByte;
+        struct {
+            unsigned char m_color : 1;
+        };
+    };
+};
+
+struct RbTree {
+    RbNode* m_root;         // 0x00
+};
+
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
+    RbNode* uncle = node->m_right;
+    if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
+        (*b)->m_parentColor |= 1;
+        uncle->m_parentColor |= 1;
+        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
+        *b = grand;
+        if (grand == 0)
+            return true;
+        *a = node;
+        node->m_parentColor &= ~(unsigned __int64)1;
+        return (*b)->m_color;
+    }
+
+    RbNode* n = *b;
+    if (*a == n->m_right) {
+        RbNode* y = n->m_right;
+        RbNode* middle = y->m_left;
+        unsigned __int64 parent = n->m_parentColor;
+        y->m_left = n;
+        n->m_parentColor &= 1;
+        n->m_parentColor |= (unsigned __int64)y;
+        parent &= ~(unsigned __int64)1;
+        n->m_right = middle;
+        if (middle != 0) {
+            middle->m_parentColor &= 1;
+            middle->m_parentColor |= (unsigned __int64)n;
+        }
+        if (parent == 0)
+            self->m_root = y;
+        else if (((RbNode*)parent)->m_left == n)
+            ((RbNode*)parent)->m_left = y;
+        else
+            ((RbNode*)parent)->m_right = y;
+        y->m_parentColor &= 1;
+        y->m_parentColor |= parent;
+        RbNode* oldA = *a;
+        RbNode* oldB = *b;
+        *b = oldA;
+        *a = oldB;
+    }
+
+    RbNode* top = *b;
+    top->m_parentColor |= 1;
+    node->m_parentColor &= ~(unsigned __int64)1;
+    RbNode* l = node->m_left;
+    RbNode* lr = l->m_right;
+    unsigned __int64 parent2 = node->m_parentColor;
+    l->m_right = node;
+    node->m_parentColor &= 1;
+    node->m_parentColor |= (unsigned __int64)l;
+    parent2 &= ~(unsigned __int64)1;
+    node->m_left = lr;
+    if (lr != 0) {
+        lr->m_parentColor &= 1;
+        lr->m_parentColor |= (unsigned __int64)node;
+    }
+    if (parent2 == 0)
+        self->m_root = l;
+    else if (((RbNode*)parent2)->m_right == node)
+        ((RbNode*)parent2)->m_right = l;
+    else
+        ((RbNode*)parent2)->m_left = l;
+    l->m_parentColor &= 1;
+    l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
+    return true;
+}
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer
+
+// @f4 0x141b49340
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer {
+struct Node
+{
+    Node* unk00;
+    Node* unk08;
+    uint64_t unk10;
+    uintptr_t link;
+};
+
+static inline bool invertedBit(Node* node)
+{
+    uint8_t bits = (uint8_t)node->link;
+    uint8_t inverted = (uint8_t)~bits;
+    return (inverted & 1) != 0;
+}
+
+static inline Node* parentOf(Node* node)
+{
+    return (Node*)(node->link & ~(uintptr_t)1);
+}
+
+static inline void setParent(Node* node, Node* parent)
+{
+    node->link = (node->link & 1) | (uintptr_t)parent;
+}
+
+// src: PC_PDB_2019 0x141b49340
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer(Node** root, Node** a, Node** b, Node* node)
+{
+    Node* right = node->unk08;
+    if (right != 0 && invertedBit(right))
+    {
+        Node* first = *b;
+        first->link |= 1;
+        right->link |= 1;
+        Node* p = parentOf(node);
+        *b = p;
+        if (p == 0)
+            return true;
+        *a = node;
+        node->link &= ~(uintptr_t)1;
+        return (*b)->link & 1;
+    }
+
+    Node* cur = *b;
+    Node* next = cur->unk08;
+    if (*a == next)
+    {
+        Node* carry = next->unk00;
+        uintptr_t bits = cur->link;
+        next->unk00 = cur;
+        setParent(cur, next);
+        Node* p = (Node*)(bits & ~(uintptr_t)1);
+        cur->unk08 = carry;
+        if (carry != 0)
+            setParent(carry, cur);
+        if (p == 0)
+            *root = next;
+        else if (p->unk00 == cur)
+            p->unk00 = next;
+        else
+            p->unk08 = next;
+        setParent(next, p);
+        Node* oldA = *a;
+        Node* oldB = *b;
+        *b = oldA;
+        *a = oldB;
+    }
+
+    Node* last = *b;
+    last->link |= 1;
+    uintptr_t pv = node->link & ~(uintptr_t)1;
+    (&node->link)[0] = pv;
+    Node* left = (&node->unk00)[0];
+    Node* p = (Node*)(pv & ~(uintptr_t)1);
+    Node* pAgain = (Node*)((&node->link)[0] & ~(uintptr_t)1);
+    Node* inner = left->unk08;
+    left->unk08 = node;
+    setParent(node, left);
+    node->unk00 = inner;
+    if (inner != 0)
+        setParent(inner, node);
+    if (p == 0)
+    {
+        *root = left;
+        setParent(left, pAgain);
+        return true;
+    }
+    if (p->unk08 == node)
+    {
+        p->unk08 = left;
+        setParent(left, p);
+        return true;
+    }
+    p->unk00 = left;
+    setParent(left, p);
+    return true;
+}
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer
+
+// @f4 0x141b49480
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_2 {
+struct RbNode {
+    void* m_f00;            // 0x00
+    void* m_f08;            // 0x08
+    void* m_f10;            // 0x10
+    void* m_f18;            // 0x18
+    RbNode* m_left;         // 0x20
+    RbNode* m_right;         // 0x28
+    void* m_f30;            // 0x30
+    union {
+        unsigned __int64 m_parentColor;  // 0x38, parent pointer | colour
+        RbNode* m_parent;
+        unsigned char m_colorByte;
+        struct {
+            unsigned char m_color : 1;
+        };
+    };
+};
+
+struct RbTree {
+    RbNode* m_root;         // 0x00
+};
+
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_2(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
+    RbNode* uncle = node->m_left;
+    if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
+        (*b)->m_parentColor |= 1;
+        uncle->m_parentColor |= 1;
+        RbNode* grand = (RbNode*)(node->m_parentColor & ~(unsigned __int64)1);
+        *b = grand;
+        if (grand == 0)
+            return true;
+        *a = node;
+        node->m_parentColor &= ~(unsigned __int64)1;
+        return (*b)->m_color;
+    }
+
+    RbNode* n = *b;
+    if (*a == n->m_left) {
+        RbNode* y = n->m_left;
+        RbNode* middle = y->m_right;
+        unsigned __int64 parent = n->m_parentColor;
+        y->m_right = n;
+        n->m_parentColor &= 1;
+        n->m_parentColor |= (unsigned __int64)y;
+        parent &= ~(unsigned __int64)1;
+        n->m_left = middle;
+        if (middle != 0) {
+            middle->m_parentColor &= 1;
+            middle->m_parentColor |= (unsigned __int64)n;
+        }
+        if (parent == 0)
+            self->m_root = y;
+        else if (((RbNode*)parent)->m_right == n)
+            ((RbNode*)parent)->m_right = y;
+        else
+            ((RbNode*)parent)->m_left = y;
+        y->m_parentColor &= 1;
+        y->m_parentColor |= parent;
+        RbNode* oldA = *a;
+        RbNode* oldB = *b;
+        *b = oldA;
+        *a = oldB;
+    }
+
+    RbNode* top = *b;
+    top->m_parentColor |= 1;
+    node->m_parentColor &= ~(unsigned __int64)1;
+    RbNode* l = node->m_right;
+    RbNode* lr = l->m_left;
+    unsigned __int64 parent2 = node->m_parentColor;
+    l->m_left = node;
+    node->m_parentColor &= 1;
+    node->m_parentColor |= (unsigned __int64)l;
+    parent2 &= ~(unsigned __int64)1;
+    node->m_right = lr;
+    if (lr != 0) {
+        lr->m_parentColor &= 1;
+        lr->m_parentColor |= (unsigned __int64)node;
+    }
+    if (parent2 == 0)
+        self->m_root = l;
+    else if (((RbNode*)parent2)->m_left == node)
+        ((RbNode*)parent2)->m_left = l;
+    else
+        ((RbNode*)parent2)->m_right = l;
+    l->m_parentColor &= 1;
+    l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
+    return true;
+}
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_2
+
+// @f4 0x141b495c0
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2 {
+struct Node
+{
+    Node* left;
+    Node* right;
+    uint64_t unk10;
+    union
+    {
+        uintptr_t parent;
+        uint8_t flag;
+    };
+};
+
+static inline void SetParent(Node* node, Node* parent)
+{
+    node->parent &= 1;
+    node->parent |= (uintptr_t)parent;
+}
+
+// src: PC_PDB_2019 0x141b495c0
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2(Node** result, Node** second, Node** root, Node* node)
+{
+    Node* left = node->left;
+    if (left != 0 && ((uint8_t)~left->flag & 1))
+    {
+        (*root)->parent |= 1;
+        left->parent |= 1;
+        uintptr_t parentBits = node->parent & ~(uintptr_t)1;
+        *root = (Node*)parentBits;
+        if (parentBits == 0)
+            return true;
+        *second = node;
+        node->parent &= ~(uintptr_t)1;
+        return (*root)->parent & 1;
+    }
+
+    Node* currentRoot = *root;
+    Node* rootLeft = currentRoot->left;
+    if (*second == rootLeft)
+    {
+        Node* pivot = rootLeft;
+        Node* pivotNext = pivot->right;
+        uintptr_t oldParent = currentRoot->parent;
+        pivot->right = currentRoot;
+        SetParent(currentRoot, pivot);
+        oldParent &= ~(uintptr_t)1;
+        currentRoot->left = pivotNext;
+        if (pivotNext != 0)
+            SetParent(pivotNext, currentRoot);
+        if (oldParent == 0)
+            *result = pivot;
+        else if (((Node*)oldParent)->right == currentRoot)
+            ((Node*)oldParent)->right = pivot;
+        else
+            ((Node*)oldParent)->left = pivot;
+        SetParent(pivot, (Node*)oldParent);
+
+        Node* savedSecond = *second;
+        Node* savedRoot = *root;
+        *root = savedSecond;
+        *second = savedRoot;
+    }
+
+    (*root)->parent |= 1;
+    uintptr_t pv = node->parent & ~(uintptr_t)1;
+    (&node->parent)[0] = pv;
+    Node* child = (&node->right)[0];
+    uintptr_t parentBits = pv & ~(uintptr_t)1;
+    Node* parentAgain = (Node*)((&node->parent)[0] & ~(uintptr_t)1);
+    Node* childLeft = child->left;
+    child->left = node;
+    SetParent(node, child);
+    node->right = childLeft;
+    if (childLeft != 0)
+        SetParent(childLeft, node);
+
+    if (parentBits == 0)
+    {
+        *result = child;
+        SetParent(child, parentAgain);
+        return true;
+    }
+    if (((Node*)parentBits)->left == node)
+    {
+        ((Node*)parentBits)->left = child;
+        SetParent(child, (Node*)parentBits);
+        return true;
+    }
+    ((Node*)parentBits)->right = child;
+    SetParent(child, (Node*)parentBits);
+    return true;
+}
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2
+
+// @f4 0x141b49700
+namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_LeftRight {
+// src: REASONED rotates the selected node and preserves the color bit in every parent link.
+void RotateTreeLeftWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
+    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[5]);
+    const uintptr_t oldParentAndColor = node[7];
+    const uintptr_t moved = pivot[4];
+    pivot[4] = reinterpret_cast<uintptr_t>(node);
+    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+    const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
+    node[5] = moved;
+    if (moved) {
+        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
+        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+    }
+    uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
+    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
+    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    if (!parent) {
+        *root = replacement;
+    } else if (parent[4] == original) {
+        parent[4] = replacement;
+    } else {
+        parent[5] = replacement;
+    }
+    pivot[7] = (pivot[7] & 1) | oldParent;
+}
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_LeftRight
+
+// @f4 0x141b49770
+namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight {
+struct TreeNode
+{
+    TreeNode* left;
+    TreeNode* right;
+    void* value;
+    uintptr_t parentAndColor;
+
+    TreeNode* Parent() const
+    {
+        return reinterpret_cast<TreeNode*>(parentAndColor & ~uintptr_t(1));
+    }
+
+    void SetParent(TreeNode* parent)
+    {
+        parentAndColor &= 1;
+        parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    }
+};
+
+struct Tree
+{
+    TreeNode* root;
+};
+
+void BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight(Tree* tree, TreeNode* node)
+{
+    TreeNode* pivot = node->right;
+    TreeNode* parent = node->Parent();
+    TreeNode* inner = pivot->left;
+    pivot->left = node;
+    node->SetParent(pivot);
+    node->right = inner;
+    if (inner)
+        inner->SetParent(node);
+    if (!parent)
+        tree->root = pivot;
+    else if (parent->left == node)
+        parent->left = pivot;
+    else
+        parent->right = pivot;
+    pivot->SetParent(parent);
+}
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_LeftRight
+
+// @f4 0x141b497d0
+namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft {
+// src: REASONED rotates the selected node and preserves the color bit in every parent link.
+void RotateTreeRightWithParentTagAt38(uintptr_t* root, uintptr_t* node) {
+    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[4]);
+    const uintptr_t oldParentAndColor = node[7];
+    const uintptr_t moved = pivot[5];
+    pivot[5] = reinterpret_cast<uintptr_t>(node);
+    node[7] = (node[7] & 1) | reinterpret_cast<uintptr_t>(pivot);
+    const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
+    node[4] = moved;
+    if (moved) {
+        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
+        child[7] = (child[7] & 1) | reinterpret_cast<uintptr_t>(node);
+    }
+    uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
+    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
+    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    if (!parent) {
+        *root = replacement;
+    } else if (parent[5] == original) {
+        parent[5] = replacement;
+    } else {
+        parent[4] = replacement;
+    }
+    pivot[7] = (pivot[7] & 1) | oldParent;
+}
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_ControlRequestTree_FileKey_FileAccess_RightLeft
+
+// @f4 0x141b49840
+namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_RightLeft {
+// src: REASONED rotates the selected node and preserves the color bit in every parent link.
+void RotateTreeRightWithParentTagAt18(uintptr_t* root, uintptr_t* node) {
+    uintptr_t* pivot = reinterpret_cast<uintptr_t*>(node[0]);
+    const uintptr_t oldParentAndColor = node[3];
+    const uintptr_t moved = pivot[1];
+    pivot[1] = reinterpret_cast<uintptr_t>(node);
+    node[3] = (node[3] & 1) | reinterpret_cast<uintptr_t>(pivot);
+    const uintptr_t oldParent = oldParentAndColor & ~uintptr_t(1);
+    node[0] = moved;
+    if (moved) {
+        uintptr_t* child = reinterpret_cast<uintptr_t*>(moved);
+        child[3] = (child[3] & 1) | reinterpret_cast<uintptr_t>(node);
+    }
+    uintptr_t* parent = reinterpret_cast<uintptr_t*>(oldParent);
+    const uintptr_t replacement = reinterpret_cast<uintptr_t>(pivot);
+    const uintptr_t original = reinterpret_cast<uintptr_t>(node);
+    if (!parent) {
+        *root = replacement;
+    } else if (parent[1] == original) {
+        parent[1] = replacement;
+    } else {
+        parent[0] = replacement;
+    }
+    pivot[3] = (pivot[3] & 1) | oldParent;
+}
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_BSSystemFileStreamer_ControlRequest_uint64_ControlRequestTree_PrioAccess_RightLeft
+
+// @f4 0x141b498a0
+namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer {
+struct KeyObj { void* pData; };
+extern "C" void BSFixedString_ctor_2(KeyObj* dst, const KeyObj* src);
+
+struct ScatterEntry;
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(ScatterEntry* dst, ScatterEntry* next, const KeyObj* key, const uint32_t* value);
+
+struct ScatterEntry {
+    KeyObj key;
+    uint32_t value;
+    ScatterEntry* next;
+    __forceinline ScatterEntry(ScatterEntry* nextEntry, const KeyObj& newKey, const uint32_t& newValue) {
+        BSFixedString_ctor_2(&key, &newKey);
+        value = newValue;
+        next = nextEntry;
+    }
+};
+
+struct ScatterTable;
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
+
+struct ScatterTable {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry* sentinel;
+    int SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const KeyObj* key, const uint32_t* value, uint32_t* prevVal);
+};
+
+// src: PC_PDB_2019 0x141b498a0
+int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const KeyObj* key, const uint32_t* value, uint32_t* prevVal) {
+    int result = 0;
+    if (entries) {
+        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            new (entry) ScatterEntry(sentinel, *key, *value);
+            --freeCount;
+            result = 1;
+        } else {
+            ScatterEntry* cur = entry;
+            do {
+                if (cur->key.pData == key->pData) {
+                    *prevVal = cur->value;
+                    result = -1;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+            if (!result) {
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(this, entries);
+                if (freeEntry) {
+                    uint32_t existingHash;
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
+                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    if (entry == home) {
+                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(freeEntry, entry->next, key, value);
+                        entry->next = freeEntry;
+                    } else {
+                        while (home->next != entry) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                        home->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(entry, sentinel, key, value);
+                    }
+                    result = 1;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer
+
+// @f4 0x141b49a10
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint {
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
+
+struct HashMap
+{
+    uint32_t unk00;     // 00
+    uint32_t capacity;  // 04
+    uint64_t unk08;     // 08
+    void* sentinel;     // 10
+    uint64_t unk18;     // 18
+    void* entries;      // 20
+
+    int BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer(void* a_entries, uint32_t a_hash, void** a_key, void* a_value, void* a_extra);
+    void BSTScatterTableBase_Rehash_BSFixedString_uint();
+    static uint32_t CalculateHash(void* a_key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)a_key, 0);
+        return hash;
+    }
+
+    bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint(void** a_key, void* a_value, void* a_extra);
+};
+
+bool HashMap::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint(void** a_key, void* a_value, void* a_extra)
+{
+    uint32_t hash = CalculateHash(*a_key);
+    int result = BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer(entries, hash, a_key, a_value, a_extra);
+    while (result == 0) {
+        BSTScatterTableBase_Rehash_BSFixedString_uint();
+        result = BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer(entries, hash, a_key, a_value, a_extra);
+    }
+    return result == 1;
+}
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint
+
+// @f4 0x141b49b60
+namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor {
+extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
+
+// src: REASONED retains the source name and initializes the accompanying fields.
+uint8_t* InitializeRetainedNameAndMetadataAt8(uint8_t* fields, const uintptr_t* name, const uint32_t* metadata) {
+    BSFixedString_ctor_2(fields, name);
+    *reinterpret_cast<uint32_t*>(fields + 8) = *metadata;
+    return fields;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor
+
+// @f4 0x141b49b90
+namespace ns_BSTScatterTableEntry_ctor_BSFixedString_uint {
+extern void* BSFixedString_ctor_2(void* dest, const uintptr_t* source);
+
+// src: REASONED retains the source name and initializes the accompanying fields.
+uint8_t* InitializeRetainedNameAndMetadataAt8WithOwner(uint8_t* fields, const void* owner, const uintptr_t* name, const uint32_t* metadata) {
+    BSFixedString_ctor_2(fields, name);
+    *reinterpret_cast<uint32_t*>(fields + 8) = *metadata;
+    *reinterpret_cast<const void**>(fields + 16) = owner;
+    return fields;
+}
+}   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_uint
+
+// @f4 0x141b49c10
+namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer {
+void BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(void* apThis);
+
+void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer(void* apThis)
+{
+	BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSSystemFileStreamer
+
+// @f4 0x141b49c30
+namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest {
+class BSEventFlag;
+class BSSystemFile;
+namespace BSSystemFileStreamer {
+struct ControlRequestTreeNode {
+    void* pLeft;
+    void* pRight;
+    void** ppRoot;
+    uint64_t uiParentAndBlack;
+};
+struct ControlRequest {
+    ControlRequestTreeNode TRPrio;
+    ControlRequestTreeNode TRFile;
+    BSEventFlag* pEventFlag;
+    uint64_t uiSize;
+    uint64_t uiOffset;
+    ControlRequest* pLeft;
+    ControlRequest* pRight;
+    const BSSystemFile* pFile;
+    volatile uint32_t* puiSignal;
+    uint64_t* puiRead;
+    void* pDest;
+    uint32_t uiID;
+    uint32_t uiPriority;
+    uint32_t ArrivalID;
+    bool bCache;
+    bool bFileTreeNode;
+};
+}  // namespace BSSystemFileStreamer
+namespace BSTLocklessQueue {
+
+template <class T, uint32_t CAPACITY, uint32_t UNKNOWN>
+class PtrMultiProdCons {
+public:
+    PtrMultiProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
+    }
+    void Add(T* apObj);
+
+    T* QueueA[CAPACITY];
+    __declspec(align(128)) volatile uint32_t uiQueueStart;
+    __declspec(align(128)) volatile uint32_t uiQueueFetched;
+    __declspec(align(128)) volatile uint32_t uiQueueEnd;
+    __declspec(align(128)) volatile uint32_t uiQueueAlloced;
+};
+
+template <class T, uint32_t CAPACITY>
+class PtrSingleProdCons {
+public:
+    PtrSingleProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+    }
+    void Add(T* apObj);
+
+    T* QueueA[CAPACITY];
+    __declspec(align(128)) volatile uint32_t uiQueueStart;
+    __declspec(align(128)) volatile uint32_t uiQueueEnd;
+};
+
+template <class QueueContainer, class T, uint32_t COUNT, uint32_t UNKNOWN>
+class ObjQueueBase {
+private:
+    ObjQueueBase();
+
+public:
+    T ObjectA[COUNT];
+    QueueContainer Queued;
+    QueueContainer Free;
+};
+
+// src: PC_PDB_2019 0x141b49c30
+template <>
+ObjQueueBase<
+    PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>,
+    BSSystemFileStreamer::ControlRequest,
+    8192,
+    0>::ObjQueueBase() {
+    for (uint32_t i = 0; i < 8192; ++i) {
+        Free.Add(&ObjectA[i]);
+    }
+}
+
+}  // namespace BSTLocklessQueue
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest
+
+// @f4 0x141b49de0
+namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons {
+class BSSystemFile;
+namespace BSSystemFileStreamer {
+struct Entry;
+struct ControlRequest;
+struct PhysicalRequest {
+    uint64_t uiOffset;
+    const BSSystemFile* pFile;
+    Entry* pEntry;
+    ControlRequest* pReq;
+    uint32_t uiID;
+};
+}  // namespace BSSystemFileStreamer
+namespace BSTLocklessQueue {
+
+template <class T, uint32_t CAPACITY, uint32_t UNKNOWN>
+class PtrMultiProdCons {
+public:
+    PtrMultiProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
+    }
+    void Add(T* apObj);
+
+    T* QueueA[CAPACITY];
+    __declspec(align(128)) volatile uint32_t uiQueueStart;
+    __declspec(align(128)) volatile uint32_t uiQueueFetched;
+    __declspec(align(128)) volatile uint32_t uiQueueEnd;
+    __declspec(align(128)) volatile uint32_t uiQueueAlloced;
+};
+
+template <class T, uint32_t CAPACITY>
+class PtrSingleProdCons {
+public:
+    PtrSingleProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+    }
+    void Add(T* apObj);
+
+    T* QueueA[CAPACITY];
+    __declspec(align(128)) volatile uint32_t uiQueueStart;
+    __declspec(align(128)) volatile uint32_t uiQueueEnd;
+};
+
+template <class QueueContainer, class T, uint32_t COUNT, uint32_t UNKNOWN>
+class ObjQueueBase {
+private:
+    ObjQueueBase();
+
+public:
+    T ObjectA[COUNT];
+    QueueContainer Queued;
+    QueueContainer Free;
+};
+
+// src: PC_PDB_2019 0x141b49de0
+template <>
+ObjQueueBase<
+    PtrSingleProdCons<BSSystemFileStreamer::PhysicalRequest, 8>,
+    BSSystemFileStreamer::PhysicalRequest,
+    4,
+    0>::ObjQueueBase() {
+    for (uint32_t i = 0; i < 4; ++i) {
+        Free.Add(&ObjectA[i]);
+    }
+}
+
+}  // namespace BSTLocklessQueue
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons
+
+// @f4 0x141b49fc0
+namespace ns_BSTLocklessQueue_ObjSingleProdCons_ctor {
+void BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons(void* apThis);
+
+void* BSTLocklessQueue_ObjSingleProdCons_ctor(void* apThis)
+{
+	BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTLocklessQueue_ObjSingleProdCons_ctor
+
+// @f4 0x141b49fe0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer {
+// A fixed buffer followed by its counters.  src: reasoned name
+struct Buffers {
+    char data[0x20000];
+    uint32_t count20000;
+    char unknown20004[0x7c];
+    uint32_t count20080;
+    char unknown20084[0x7c];
+    uint32_t count20100;
+    char unknown20104[0x7c];
+    uint32_t count20180;
+
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer();
+};
+
+// Starts with a cleared buffer and every counter at zero.
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer()
+{
+    memset(data, 0, sizeof(data));
+    count20000 = 0;
+    count20100 = 0;
+    count20080 = 0;
+    count20180 = 0;
+    return this;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemFileStreamer
+
+// @f4 0x141b4a020
+namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_ctor {
+// src: REASONED clears the ring storage and resets its indices.
+uint32_t* ClearRingStorage10000And2Indices(uint32_t* fields) {
+    memset(fields, 0, 0x10000);
+    fields[16384] = 0;
+    fields[16416] = 0;
+    return fields;
+}
+}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_ctor
+
+// @f4 0x141b4a0b0
+namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ctor {
+class BSThread {
+public:
+    BSThread();
+    virtual ~BSThread();
+    virtual unsigned ThreadProc();
+
+private:
+    CRITICAL_SECTION criticalSection;
+    HANDLE thread;
+    HANDLE creatorThread;
+    DWORD threadID;
+    DWORD creatorThreadID;
+    bool initialized;
+};
+
+static_assert(sizeof(BSThread) == 0x50, "thread base size");
+
+class BSSystemFileStreamer {
+public:
+    class Streamer {
+    public:
+        class StreamerThread : public BSThread {
+        public:
+            StreamerThread() : streamer(nullptr), running(false) {}
+            virtual ~StreamerThread();
+
+        private:
+            Streamer* streamer;
+            volatile bool running;
+        };
+
+        class ControlThread : public StreamerThread {
+        public:
+            ControlThread();
+            virtual ~ControlThread();
+            virtual unsigned ThreadProc();
+        };
+    };
+};
+
+// src: PC_PDB_2019 0x141b4a0b0
+BSSystemFileStreamer::Streamer::ControlThread::ControlThread() {}
+}   // namespace ns_BSSystemFileStreamer_Streamer_ControlThread_ctor
+
+// @f4 0x141b4a140
+namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ctor {
+class BSThread {
+public:
+    BSThread();
+    virtual ~BSThread();
+    virtual unsigned ThreadProc();
+
+private:
+    CRITICAL_SECTION criticalSection;
+    HANDLE thread;
+    HANDLE creatorThread;
+    DWORD threadID;
+    DWORD creatorThreadID;
+    bool initialized;
+};
+
+static_assert(sizeof(BSThread) == 0x50, "thread base size");
+
+class BSSystemFileStreamer {
+public:
+    class Streamer {
+    public:
+        class StreamerThread : public BSThread {
+        public:
+            StreamerThread() : streamer(nullptr), running(false) {}
+            virtual ~StreamerThread();
+
+        private:
+            Streamer* streamer;
+            volatile bool running;
+        };
+
+        class PhysicalReadThread : public StreamerThread {
+        public:
+            PhysicalReadThread();
+            virtual ~PhysicalReadThread();
+            virtual unsigned ThreadProc();
+        };
+    };
+};
+
+// src: PC_PDB_2019 0x141b4a140
+BSSystemFileStreamer::Streamer::PhysicalReadThread::PhysicalReadThread() {}
+}   // namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_ctor
+
+// @f4 0x141b4a3a0
+namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_ctor {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x48];
+	unsigned __int64 u50;
+	unsigned char u58;
+};
+extern void* BSSystemFileStreamer_Streamer_StreamerThread_vftable[];
+void BSThread_ctor(Object* apThis);
+
+Object* BSSystemFileStreamer_Streamer_StreamerThread_ctor(Object* apThis)
+{
+	BSThread_ctor(apThis);
+	apThis->pVtable = BSSystemFileStreamer_Streamer_StreamerThread_vftable;
+	apThis->u50 = 0;
+	apThis->u58 = 0;
+	return apThis;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_ctor
+
+// @f4 0x141b4a410
+namespace ns_BSTScatterTableBase_dtor_BSFixedString_uint {
+// One chained hash-table slot.
+struct HashEntry
+{
+    void* key;        // 00
+    void* value;      // 08
+    HashEntry* next;  // 10
+};
+
+// The table: bucket array at 0x20.
+struct HashTable
+{
+    int unk00;
+    uint32_t count;    // 04
+    uint32_t limit;    // 08
+    uint32_t unk0C;    // 0C
+    void* end;         // 10
+    int unk18;
+    HashEntry* buckets;  // 20
+};
+
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(HashEntry* entry, void** value);
+void BSFixedString_dtor(HashEntry* entry);
+void MemoryManager_UpdateInitState(void* global, void* flag);
+void MemoryManager_Deallocate(void* global, void* block, int mode);
+
+// Releases every node of the table and frees its bucket array.
+void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
+{
+    HashEntry* entry = table->buckets;
+    if (entry != 0)
+    {
+        uint32_t remaining = table->count;
+        while (remaining != 0)
+        {
+            --remaining;
+            if (entry->next != 0)
+            {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(entry, &entry->value);
+                entry->next = 0;
+                BSFixedString_dtor(entry);
+            }
+            ++entry;
+        }
+        entry = table->buckets;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entry, 0);
+        table->count = 0;
+        table->limit = 0;
+        table->buckets = 0;
+        table->unk0C = 0;
+    }
+    else
+    {
+        table->count = 0;
+        table->limit = 0;
+        table->unk0C = 0;
+    }
+}
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_uint
+
+// @f4 0x141b4a770
+namespace ns_BSSystemFileStreamer_Entry_vector_deleting_dtor {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+inline void ReleaseMemory(void* allocation)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+}
+
+struct ArrayCookie
+{
+    size_t count;
+};
+
+void* BSSystemFileStreamer_Entry_vector_deleting_dtor(void* elements, uint32_t flags)
+{
+    if (flags & 2)
+    {
+        ArrayCookie* cookie = static_cast<ArrayCookie*>(elements) - 1;
+        if (flags & 1)
+            ReleaseMemory(cookie);
+        return cookie;
+    }
+    if (flags & 1)
+        ReleaseMemory(elements);
+    return elements;
+}
+}   // namespace ns_BSSystemFileStreamer_Entry_vector_deleting_dtor
+
+// @f4 0x141b4a800
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSFixedString_dtor(void*, int);
+
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer(void* apArg1, int apArg2)
+{
+    *(void**)((char*)apArg1 + 0x10) = 0;
+    BSFixedString_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer
+
+// @f4 0x141b4a860
+namespace ns_BSSystemFileStreamer_Streamer_ControlThread_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void BSThread_dtor(void* object);
+
+namespace BSSystemFileStreamer
+{
+	namespace Streamer
+	{
+// src: RTTI (BSSystemFileStreamer::Streamer::StreamerThread, vtable slot 0 is its scalar deleting destructor)
+		class StreamerThread
+		{
+		public:
+			virtual ~StreamerThread() { BSThread_dtor(this); }
+
+			void* BSSystemFileStreamer_Streamer_ControlThread_scalar_deleting_dtor(unsigned int flags);
+		};
+
+		void* StreamerThread::BSSystemFileStreamer_Streamer_ControlThread_scalar_deleting_dtor(unsigned int flags)
+		{
+			this->StreamerThread::~StreamerThread();
+			if (flags & 1) {
+				if (MemoryManager_Instance_uiinitFence != 2)
+					MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+				MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+			}
+			return this;
+		}
+	}
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_ControlThread_scalar_deleting_dtor
+
+// @f4 0x141b4a8c0
+namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dtor {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+// Returns memory to the game heap, setting the heap up first if needed.
+inline void GameHeapFree(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+}
+
+namespace BSSystemFileStreamer
+{
+namespace Streamer
+{
+class StreamerThread;
+}
+}
+
+void BSThread_dtor(BSSystemFileStreamer::Streamer::StreamerThread* thread);
+
+namespace BSSystemFileStreamer
+{
+namespace Streamer
+{
+// Worker thread of the file streamer.  src: RTTI
+class StreamerThread
+{
+public:
+    virtual ~StreamerThread() { BSThread_dtor(this); }
+};
+
+// Thread that performs the physical reads.  src: RTTI
+class PhysicalReadThread : public StreamerThread
+{
+public:
+    PhysicalReadThread* BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dtor(uint32_t flags);
+};
+}
+}
+
+using BSSystemFileStreamer::Streamer::PhysicalReadThread;
+using BSSystemFileStreamer::Streamer::StreamerThread;
+
+// Deleting destructor: tears down to the thread base and frees the object when asked to.
+PhysicalReadThread* PhysicalReadThread::BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dtor(uint32_t flags)
+{
+    this->StreamerThread::~StreamerThread();
+    if (flags & 1)
+        GameHeapFree(this);
+    return this;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dtor
+
+// @f4 0x141b4a920
+namespace ns_BSSystemFileStreamer_Streamer_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+namespace BSSystemFileStreamer {
+    class Streamer;
+}
+
+void BSSystemFileStreamer_Streamer_dtor(BSSystemFileStreamer::Streamer* object);  // BSSystemFileStreamer::Streamer's destructor
+
+// src: RTTI (slot 0 of BSSystemFileStreamer::Streamer's vtable, .?AVStreamer@BSSystemFileStreamer@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSSystemFileStreamer::Streamer* object, unsigned int flags)
+{
+    BSSystemFileStreamer_Streamer_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_scalar_deleting_dtor
+
+// @f4 0x141b4a980
+namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void BSThread_dtor(void* object);
+
+namespace BSSystemFileStreamer
+{
+	namespace Streamer
+	{
+// src: RTTI (BSSystemFileStreamer::Streamer::StreamerThread, vtable slot 0 is its scalar deleting destructor)
+		class StreamerThread
+		{
+		public:
+			virtual ~StreamerThread() { BSThread_dtor(this); }
+
+			void* BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor(unsigned int flags);
+		};
+
+		void* StreamerThread::BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor(unsigned int flags)
+		{
+			this->StreamerThread::~StreamerThread();
+			if (flags & 1) {
+				if (MemoryManager_Instance_uiinitFence != 2)
+					MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+				MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+			}
+			return this;
+		}
+	}
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor
+
+// @f4 0x141b4a9e0
+namespace ns_BSSystemFileStreamer_Streamer_AcquirePinnedEntry {
+struct CacheEntryConcurrentState { volatile unsigned int state; };
+extern void** BSSystemFileStreamer_Streamer_FindSlot(void* cache, unsigned int key, unsigned __int64 tag);
+// src: reasoned name; acquires a matching live cache entry and records hits or misses.
+void* AcquireMatchingCacheEntry(void* cache, const unsigned int* key, unsigned __int64 token, void* context)
+{
+    unsigned __int64 tag = token >> 16;
+    void* entry = *BSSystemFileStreamer_Streamer_FindSlot(cache, *key, tag);
+    void* result = 0;
+    char* state = static_cast<char*>(cache);
+    if (entry && entry != *reinterpret_cast<void**>(state + 0x210)) {
+        char* node = static_cast<char*>(entry);
+        long* lock = reinterpret_cast<long*>(node + 0x50);
+        long expected = *lock & 0x7fffffff;
+        if (_InterlockedCompareExchange(lock, expected + 1, expected) == expected) {
+            if (*reinterpret_cast<unsigned int*>(node + 0x48) == *key &&
+                *reinterpret_cast<unsigned __int64*>(node + 0x10) == tag &&
+                reinterpret_cast<CacheEntryConcurrentState*>(node + 0x4c)->state == 0 &&
+                *reinterpret_cast<void**>(node + 0x18) &&
+                *reinterpret_cast<void**>(node + 0x38) == context) {
+                _InterlockedIncrement(reinterpret_cast<long*>(node + 0x54));
+                result = entry;
+                _InterlockedIncrement64(reinterpret_cast<__int64*>(state + 0x1b8));
+            } else {
+                _InterlockedDecrement(lock);
+            }
+        }
+    }
+    _InterlockedExchangeAdd64(reinterpret_cast<__int64*>(state + 0x1c0), result == 0 ? 1 : 0);
+    return result;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_AcquirePinnedEntry
+
+// @f4 0x141b4aab0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer {
+struct LockFreeQueue {
+    void* items[0x4000];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeTail;
+    uint32_t pad02;
+    uint64_t gap3_00;
+    uint64_t gap3_01;
+    uint64_t gap3_02;
+    uint64_t gap3_03;
+    uint64_t gap3_04;
+    uint64_t gap3_05;
+    uint64_t gap3_06;
+    uint64_t gap3_07;
+    uint64_t gap3_08;
+    uint64_t gap3_09;
+    uint64_t gap3_10;
+    uint64_t gap3_11;
+    uint64_t gap3_12;
+    uint64_t gap3_13;
+    uint64_t gap3_14;
+    volatile long writeHead;
+
+    void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void* item);
+};
+
+// Pushes an item into a lock-free ring buffer and advances the write tail.
+// src: reasoned name
+void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void* item) {
+    long head;
+    for (head = writeHead; ; head = writeHead) {
+        if (((readTail ^ (head + 1)) & 0x3fff) == 0) {
+            Sleep(0);
+        } else if (_InterlockedCompareExchange(&writeHead, head + 1, head) == head) {
+            break;
+        }
+    }
+    items[head & 0x3fff] = item;
+    long tail = writeTail;
+    if (items[tail & 0x3fff]) {
+        do {
+            if (writeTail == writeHead) {
+                break;
+            }
+            if (_InterlockedCompareExchange(&writeTail, tail + 1, tail) != tail) {
+                break;
+            }
+            tail = writeTail;
+        } while (items[tail & 0x3fff]);
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer
+
+// @f4 0x141b4ab80
+namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add {
+namespace BSSystemFileStreamer {
+struct Entry;
+}
+
+namespace BSTLocklessQueue {
+
+// Single-producer/single-consumer ring of pointers; the start and end indices sit on their own 128-byte lines.
+template <class T, unsigned int SIZE>
+class PtrSingleProdCons {
+public:
+    void Add(T* element);
+
+    T* QueueA[SIZE];
+    __declspec(align(128)) volatile unsigned int uiQueueStart;
+    __declspec(align(128)) volatile unsigned int uiQueueEnd;
+};
+
+// src: PC_PDB_2019 0x141b4ab80
+template <>
+void PtrSingleProdCons<BSSystemFileStreamer::Entry, 8192>::Add(BSSystemFileStreamer::Entry* element)
+{
+    unsigned int uiSpinCount = 0;
+    while (((uiQueueEnd + 1) % 8192) == (uiQueueStart % 8192)) {
+        if (uiSpinCount < 10000) {
+            ++uiSpinCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+    QueueA[uiQueueEnd] = element;
+    _mm_mfence();
+    uiQueueEnd = (uiQueueEnd + 1) % 8192;
+}
+
+} // namespace BSTLocklessQueue
+}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add
+
+// @f4 0x141b4ac20
+namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer {
+// src: PC_PDB_2019 0x141b4ac20
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
+class PhysicalRequest;
+class PtrSingleProdCons8 {
+public:
+    PhysicalRequest* QueueA[8];
+    char pad0[0x40];
+    volatile unsigned int uiQueueStart;
+    char pad1[0x7c];
+    volatile unsigned int uiQueueEnd;
+};
+void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(PtrSingleProdCons8* q, PhysicalRequest* element) {
+    unsigned int spins = 0;
+    while (((q->uiQueueEnd + 1) & 7) == (q->uiQueueStart & 7)) {
+        if (spins < 10000) { ++spins; Sleep(0); }
+        else Sleep(1);
+    }
+    q->QueueA[q->uiQueueEnd] = element;
+    _mm_mfence();
+    q->uiQueueEnd = (q->uiQueueEnd + 1) & 7;
+}
+}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer
+
+// @f4 0x141b4ad10
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer {
+class MemoryManager;
+class ArrayAllocator;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer(ArrayAllocator*, uint32_t count)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    const size_t elementSize = 24;
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer
+
+// @f4 0x141b4add0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer {
+// BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
+// src: reasoned (name unknown)
+
+struct Bucket {
+    uint32_t count;        // 00
+    uint32_t entries[31];  // 04
+};
+
+struct Object {
+    void BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer();
+
+    uint64_t       table[0x4000];  // 0
+    Bucket buckets[4];    // 20000
+};
+
+void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer()
+{
+    memset(table, 0, sizeof(table));
+    buckets[0].count = 0;
+    buckets[2].count = 0;
+    buckets[1].count = 0;
+    buckets[3].count = 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer
+
+// @f4 0x141b4ae10
+namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Clear {
+// src: REASONED clears the ring storage and resets its indices.
+void ClearRingStorage10000And2Indices(uint32_t* fields) {
+    memset(fields, 0, 0x10000);
+    fields[16384] = 0;
+    fields[16416] = 0;
+}
+}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Clear
+
+// @f4 0x141b4ae90
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint {
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
+
+struct BSFixedString {
+    void* unk00;
+    uint32_t unk08;
+    uint32_t pad0c;
+    void* unk10;
+};
+
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(BSFixedString* self, void* a2, const void* a3, uint32_t* a4)
+{
+    if (self == nullptr) {
+        return;
+    }
+    BSFixedString_ctor_2(self, a3);
+    uint32_t value = *a4;
+    self->unk10 = a2;
+    self->unk08 = value;
+}
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint
+
+// @f4 0x141b4af20
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint
+
+// @f4 0x141b4b560
+namespace ns_BSSystemFileStreamer_Streamer_FindBestRequest {
+namespace BSSystemFileStreamer {
+
+struct ControlRequest;
+
+namespace ControlRequestTree {
+    // src: PC_PDB_2019 (class key)
+    struct Node {
+        ControlRequest* pChildren[3];
+        unsigned __int64 uiColor;
+    };
+
+    // The file tree's key: an offset within a file.  src: PC_PDB_2019 (class key; field order from the code)
+    struct FileKey {
+        unsigned __int64 uiOffset;    // 0x00
+        unsigned int uiID;            // 0x08
+    };
+}
+
+// src: PC_PDB_2019 (layout)
+struct ControlRequest {
+    ControlRequestTree::Node TRPrio;  // 0x00
+    ControlRequestTree::Node TRFile;  // 0x20
+    void* pEventFlag;                 // 0x40
+    unsigned __int64 uiSize;          // 0x48
+    unsigned __int64 uiOffset;        // 0x50
+    ControlRequest* pLeft;            // 0x58
+    ControlRequest* pRight;           // 0x60
+    const void* pFile;                // 0x68
+    volatile unsigned int* puiSignal; // 0x70
+    unsigned __int64* puiRead;        // 0x78
+    void* pDest;                      // 0x80
+    unsigned int uiID;                // 0x88
+    unsigned int uiPriority;          // 0x8c
+    unsigned int ArrivalID;           // 0x90
+    bool bCache;                      // 0x94
+    bool bFileTreeNode;               // 0x95
+};
+
+// BSTIntrusiveRBTree<ControlRequest, ControlRequestTree::FileKey, ControlRequestTree::FileAccess>::Search
+ControlRequest* BSTIntrusiveRBTree_Search_BSSystemFileStreamer(ControlRequest* apRoot, const ControlRequestTree::FileKey& arKey);
+
+// src: PC_PDB_2019 (layout of the fields this function uses)
+class Streamer {
+public:
+    ControlRequest* FindBestRequest(unsigned int aLastID, unsigned __int64 aLastFileOffset);
+
+    char acUnknown[0x248];                // 0x000 (fields not needed here)
+    ControlRequest* pActiveControl;       // 0x248
+    ControlRequest* pPrioTree;            // 0x250
+    ControlRequest* pLowestPrio;          // 0x258
+    ControlRequest* pFileTree;            // 0x260
+};
+
+// The request to serve next: keep reading the same file near the last offset when that request is as urgent as the
+// most urgent one, else start that one's file from the beginning.
+// src: PC_PDB_2019 0x141b4b560
+ControlRequest* Streamer::FindBestRequest(unsigned int aLastID, unsigned __int64 aLastFileOffset)
+{
+    ControlRequest* pBest = pLowestPrio;
+    if (pBest) {
+        ControlRequestTree::FileKey key;
+        key.uiID = aLastID;
+        key.uiOffset = aLastFileOffset;
+        ControlRequest* pNext = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, key);
+        if (pNext && pNext->uiID == aLastID
+            && (pNext->uiPriority == pBest->uiPriority || pNext->uiOffset - aLastFileOffset < 0x10000)) {
+            pBest = pNext;
+        } else {
+            aLastID = pBest->uiID;   // Q14: the parameter is reused for the second search, as the game's register use shows
+            key.uiID = aLastID;
+            key.uiOffset = 0;
+            ControlRequest* pFirst = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, key);
+            if (pFirst->uiID == aLastID && pFirst->uiPriority == pBest->uiPriority)
+                pBest = pFirst;
+        }
+    }
+    pActiveControl = pBest;
+    return pBest;
+}
+
+} // namespace BSSystemFileStreamer
+}   // namespace ns_BSSystemFileStreamer_Streamer_FindBestRequest
+
+// @f4 0x141b4b640
+namespace ns_BSSystemFileStreamer_Streamer_FindSlot {
+// Cache entry of the system file streamer. // src: PDB 1.10.155
+struct StreamerEntry
+{
+    void* pLeft;            // 0x00
+    void* pRight;           // 0x08
+    uint64_t uiPageNo;      // 0x10
+    uint64_t uiTotalBytes;  // 0x18
+    void** ppTableSlot;     // 0x20
+    void* pBuffer;          // 0x28
+    void* pWaiting;         // 0x30
+    uint64_t uiFileVersion; // 0x38
+    void* pReloadRight;     // 0x40
+    uint32_t uiID;          // 0x48
+    uint32_t uiBusy;        // 0x4C
+    uint32_t PinCtrl;       // 0x50
+    uint32_t Referenced;    // 0x54
+    uint32_t IsHot;         // 0x58
+};
+
+// Streamer state used by the cache lookup. // src: PDB 1.10.155
+struct StreamerState
+{
+    char Reserved[0x1F8];
+    StreamerEntry** CacheTable;      // 0x1F8
+    StreamerEntry* pAlloc;           // 0x200
+    StreamerEntry* pAllocEnd;        // 0x208
+    StreamerEntry* pTombstone;       // 0x210
+    StreamerEntry** ppTombstoneSlot; // 0x218
+};
+
+// Finds the cache slot for a file/page pair, reusing a free slot if present. // src: PDB 1.10.155
+StreamerEntry** BSSystemFileStreamer_Streamer_FindSlot(StreamerState* streamer, unsigned int auiID, uint64_t auiPageNo)
+{
+    StreamerEntry** result = nullptr;
+    if (auiID == 0xFFFFFFFFu)
+        return streamer->ppTombstoneSlot;
+
+    char found = 0;
+    uint64_t index = auiPageNo & 0x3FFF;
+    uint64_t count = 0x4000;
+    do
+    {
+        if (found)
+            return result;
+
+        StreamerEntry* entry = streamer->CacheTable[index];
+        if (entry == nullptr)
+        {
+            if (result == nullptr)
+                result = &streamer->CacheTable[index];
+            found = true;
+        }
+        else if (entry == streamer->pTombstone)
+        {
+            if (result == nullptr)
+                result = &streamer->CacheTable[index];
+        }
+        else if (entry->uiID == auiID && entry->uiPageNo == auiPageNo)
+        {
+            result = &streamer->CacheTable[index];
+            found = true;
+        }
+        index = (5 * index + 1) & 0x3FFF;
+    } while (--count);
+
+    return result;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_FindSlot
+
+// @f4 0x141b4b710
+namespace ns_BSSystemFileStreamer_Streamer_GetEntry {
+extern "C" __declspec(dllimport) void *__stdcall
+VirtualAlloc(void *, size_t, unsigned long, unsigned long);
+extern BSFixedString AllocNameC_BSSystemFileStreamer;
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
+template <class T> class BSTAtomicValue {
+public:
+  T Value;
+  long *interlocked() { return reinterpret_cast<long *>(&Value); }
+};
+namespace BSSystemFileStreamer {
+struct ControlRequest;
+struct Entry {
+  Entry *pLeft, *pRight;
+  unsigned __int64 uiPageNo;
+  unsigned __int64 uiTotalBytes;
+  Entry **ppTableSlot;
+  void *pBuffer;
+  ControlRequest *pWaiting;
+  unsigned __int64 uiFileVersion;
+  Entry *pReloadRight;
+  unsigned uiID;
+  volatile unsigned uiBusy;
+  BSTAtomicValue<unsigned> PinCtrl;
+  BSTAtomicValue<unsigned> Referenced;
+  unsigned IsHot;
+  void unlock() {
+    long observed = PinCtrl.Value, old;
+    do {
+      old = observed;
+      observed = _InterlockedCompareExchange(PinCtrl.interlocked(),
+                                             old + 0x80000000U, old);
+    } while (observed != old);
+  }
+  Entry *acquire(Entry *const &pTombstone) {
+    Entry *result = 0;
+    if (_InterlockedCompareExchange(PinCtrl.interlocked(), 0x80000000U, 0) ==
+        0) {
+      if (!uiTotalBytes ||
+          _InterlockedIncrement(Referenced.interlocked()) == 1) {
+        *ppTableSlot = pTombstone;
+        result = this;
+      } else
+        unlock();
+    }
+    return result;
+  }
+};
+struct Streamer {
+  static const size_t pageSize = 64 * 1024;
+  void *vtable;
+  char RegisteredPaths[0x30];
+  BSTArray<unsigned __int64, BSTArrayHeapAllocator> FileVersionA;
+  BSReadWriteLock FileVersionProtect;
+  char Control[0x60], PhysicalRead[0x60];
+  char threadState[0x1f0 - 0x118];
+  Entry *Entries;
+  Entry **CacheTable;
+  Entry *pAlloc, *pAllocEnd, *pTombstone;
+  Entry **ppTombstoneSlot;
+  Entry *pOldestEntry, *pOldestHot;
+  void *pPageMemAddr;
+  char *pPageMemAlloc;
+  char *pPageMemEnd;
+  ControlRequest *pActiveControl, *pPrioTree, *pLowestPrio, *pFileTree;
+  unsigned uiCurrentID, ThreadEventTls;
+  unsigned HotEntryCount;
+
+private:
+  void MakeHot(Entry *);
+
+public:
+  static void append(Entry *&head, Entry *p) {
+    if (head) {
+      p->pRight = head;
+      p->pLeft = head->pLeft;
+      head->pLeft->pRight = p;
+      head->pLeft = p;
+    } else {
+      p->pRight = p;
+      p->pLeft = p;
+      head = p;
+    }
+  }
+  static void unlink(Entry *&head, Entry *p) {
+    Entry *pRight = p->pRight;
+    if (pRight == p)
+      head = 0;
+    else {
+      if (p == head)
+        head = pRight;
+      pRight->pLeft = p->pLeft;
+      p->pLeft->pRight = pRight;
+    }
+  }
+
+private:
+  Entry *GetEntry(unsigned, unsigned __int64, Entry **);
+};
+// src: PC_PDB_2019 0x141b4b710
+Entry *Streamer::GetEntry(unsigned aID, unsigned __int64 aPageNo,
+                          Entry **appTableSlot) {
+  Entry *page = 0;
+  if (aID != ~0U) {
+    if (pAlloc < pAllocEnd) {
+      AllocNameC_BSSystemFileStreamer.QString();
+      if (VirtualAlloc(pPageMemAlloc, pageSize, 0x1000, 4)) {
+        page = pAlloc++;
+        void **buffer = &page->pBuffer;
+        *buffer = pPageMemAlloc;
+        page->PinCtrl.Value = 0x80000000U;
+        page->pLeft = page->pRight = 0;
+        pPageMemAlloc += pageSize;
+      }
+    }
+    if (!page) {
+      Entry *scan = pOldestEntry;
+      do {
+        if (HotEntryCount > 2048) {
+          Entry *old = pOldestHot;
+          unlink(pOldestHot, old);
+          page = old->acquire(pTombstone);
+          --HotEntryCount;
+          old->IsHot = 0;
+          if (page)
+            break;
+          _InterlockedExchange(old->Referenced.interlocked(), 0);
+          if (scan) {
+            old->pRight = scan;
+            old->pLeft = scan->pLeft;
+            scan->pLeft->pRight = old;
+            scan->pLeft = old;
+          } else {
+            old->IsHot = 0;
+            if (!old->uiTotalBytes)
+              MakeHot(old);
+            else
+              append(pOldestEntry, old);
+          }
+        }
+        if (scan) {
+          page = scan->acquire(pTombstone);
+          if (page) {
+            unlink(pOldestEntry, page);
+            pOldestEntry = page->pRight;
+            break;
+          }
+          _InterlockedExchange(scan->Referenced.interlocked(), 0);
+          scan = scan->pRight;
+        }
+      } while (scan != pOldestEntry);
+      if (page) {
+        page->pRight = 0;
+        page->pLeft = 0;
+      }
+    }
+    if (page) {
+      page->uiPageNo = aPageNo;
+      page->ppTableSlot = appTableSlot;
+      page->uiID = aID;
+      page->pWaiting = 0;
+      page->uiTotalBytes = 0;
+      page->uiBusy = 1;
+      BSReadWriteLock *lock = &FileVersionProtect;
+      BSReadWriteLock_LockForRead(lock);
+      unsigned __int64 version =
+          static_cast<unsigned __int64 *>(FileVersionA.data)[aID];
+      if (lock)
+        BSReadWriteLock_UnlockRead(lock);
+      page->uiFileVersion = version;
+      page->Referenced.Value = page->IsHot = 0;
+      _mm_mfence();
+      *appTableSlot = page;
+      page->unlock();
+    }
+  }
+  return page;
+}
+} // namespace BSSystemFileStreamer
+}   // namespace ns_BSSystemFileStreamer_Streamer_GetEntry
+
+// @f4 0x141b4ba50
+namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion {
+void BSReadWriteLock_LockForRead(void* lock);
+void BSReadWriteLock_UnlockRead(void* lock);
+
+struct ScopedReadLock
+{
+    ScopedReadLock(void* lock) : held(lock)
+    {
+        BSReadWriteLock_LockForRead(lock);
+    }
+
+    ~ScopedReadLock()
+    {
+        if (held != 0)
+            BSReadWriteLock_UnlockRead(held);
+    }
+
+    void* held;
+};
+
+struct LookupTable
+{
+    char pad00[0x38];
+    void** entries;
+};
+
+struct Owner
+{
+    char pad00[0x38];
+    void** entries;
+    char pad40[0x10];
+    void* lock;
+};
+
+void* BSSystemFileStreamer_Streamer_GetFileVersion(Owner* self, uint32_t index)
+{
+    ScopedReadLock guard(&self->lock);
+
+    return self->entries[index];
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion
+
+// @f4 0x141b4baa0
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint {
+// BSTScatterTableEntry<BSFixedString, uint>: one slot of the hash table.
+struct BSFixedStringUintEntry {
+    void* key;
+    uint32_t value;
+    BSFixedStringUintEntry* next;
+};
+
+// BSTScatterTableKernel for keys BSFixedString and values uint: the counts of a hash table.
+struct BSFixedStringUintEntryKernel {
+    uint32_t pad00;
+    uint32_t capacity;   // a power of two
+    uint32_t freeCount;
+    uint32_t freeIndex;  // where the search for a free entry goes on
+
+    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
+    BSFixedStringUintEntry* GetNewEntry(BSFixedStringUintEntry* entries);
+};
+
+// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
+BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringUintEntry* entries)
+{
+    BSFixedStringUintEntry* entry = nullptr;
+    if (freeCount) {
+        uint32_t mask = capacity - 1;
+        do {
+            freeIndex = (freeIndex - 1) & mask;
+            if (!entries[freeIndex].next) {
+                entry = &entries[freeIndex];
+            }
+        } while (!entry);
+        --freeCount;
+    }
+    return entry;
+}
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_uint
+
+// @f4 0x141b4bb10
+namespace ns_BSTIntrusiveRBTree_GetSuccessor_BSSystemFileStreamer {
+// src: REASONED finds the neighboring node in tree order, ignoring the tagged parent color.
+const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
+    const uintptr_t* result = nullptr;
+    if (node) {
+        const uintptr_t* branch = reinterpret_cast<const uintptr_t*>(node[1]);
+        if (branch) {
+            const uintptr_t* child = reinterpret_cast<const uintptr_t*>(branch[0]);
+            if (child) {
+                do {
+                    node = child;
+                    child = reinterpret_cast<const uintptr_t*>(child[0]);
+                } while (child);
+                return node;
+            }
+            return branch;
+        }
+        const uintptr_t* parent = reinterpret_cast<const uintptr_t*>(node[3] & ~uintptr_t(1));
+        while (parent && !result) {
+            if (parent[0] == reinterpret_cast<uintptr_t>(node)) {
+                result = parent;
+            } else {
+                node = parent;
+                parent = reinterpret_cast<const uintptr_t*>(parent[3] & ~uintptr_t(1));
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTIntrusiveRBTree_GetSuccessor_BSSystemFileStreamer
+
+// @f4 0x141b4bb80
+namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// src: reasoned layout: a TLS slot index at +0x26c
+struct Context {
+    char unk000[0x26c];
+    unsigned long tlsIndex;  // 26c
+};
+
+// src: Windows import (TlsGetValue); this thread value for the context TLS slot. Name unknown.
+void* BSSystemFileStreamer_Streamer_GetThreadEventFlag(const Context* context)
+{
+    return TlsGetValue(context->tlsIndex);
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag
+
+// @f4 0x141b4bb90
+namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator(void* rcx, uint64_t rdx, uint32_t r8) {
+    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+
+    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
+
+    uint64_t offset = intermediate + (intermediate * 2);
+
+    return rdx + (offset * 8);
+}
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator
+
+// @f4 0x141b4bbb0
+namespace ns_BSTAtomicValue_unsigned_int64_Increment {
+// src: reasoned; atomically increments the 64-bit counter and returns the new value. Name unknown.
+long long BSTAtomicValue_unsigned_int64_Increment(volatile long long* counter)
+{
+    return _InterlockedIncrement64(counter);
+}
+}   // namespace ns_BSTAtomicValue_unsigned_int64_Increment
+
+// @f4 0x141b4bbc0
+namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_uint {
+struct ArrayObject
+{
+    int32_t unk0;
+    int32_t count;
+};
+
+void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, void** data)
+{
+    if (!data)
+        return;
+    if (obj->count == 0)
+        return;
+
+    void** p = (void**)((uint8_t*)data + 0x10);
+    int count = obj->count;
+    while (count--)
+    {
+        *p = nullptr;
+        p = (void**)((uint8_t*)p + 0x18);
+    }
+}
+}   // namespace ns_BSTScatterTableKernel_InitializeTable_BSFixedString_uint
+
+// @f4 0x141b4bbe0
+namespace ns_BSTIntrusiveRBTree_Insert_FileKey {
+
+// src: PC_PDB_2019 0x141b4bbe0
+struct BSEventFlag;
+struct BSSystemFile;
+
+namespace BSSystemFileStreamer
+{
+    struct ControlRequest;
+    namespace ControlRequestTree
+    {
+        struct FileKey
+        {
+            uint64_t uiOffset;
+            unsigned int uiID;
+        };
+        struct FileAccess;
+        // src: reasoned from the two child links, root reference, and tagged parent.
+        struct Node
+        {
+            ControlRequest* pLeft;
+            ControlRequest* pRight;
+            ControlRequest** ppTreeRoot;
+            uintptr_t parentAndColor;
+        };
+    }
+
+    struct ControlRequest
+    {
+        ControlRequestTree::Node TRPrio;
+        ControlRequestTree::Node TRFile;
+        BSEventFlag* pEventFlag;
+        uint64_t uiSize;
+        uint64_t uiOffset;
+        ControlRequest* pLeft;
+        ControlRequest* pRight;
+        const BSSystemFile* pFile;
+        volatile unsigned int* puiSignal;
+        uint64_t* puiRead;
+        void* pDest;
+        unsigned int uiID;
+        unsigned int uiPriority;
+        unsigned int ArrivalID;
+        bool bCache;
+        bool bFileTreeNode;
+    };
+}
+
+template<class T, class Key, class Access>
+class BSTIntrusiveRBTree
+{
+public:
+    static void Insert(T*& arpTreeRoot, T* apInsertNode, T*& arpCurrent);
+
+private:
+    struct LeftRight;
+    struct RightLeft;
+
+    template<class Direction>
+    static bool ResolveInsertUpwards(T*&, T*&, T*&, T*);
+};
+
+using BSSystemFileStreamer::ControlRequest;
+namespace ControlRequestTree = BSSystemFileStreamer::ControlRequestTree;
+
+// A duplicate sets arpCurrent. Otherwise retain the parent for linking and rebalancing.
+static __forceinline bool FindParent(ControlRequest*& parent, ControlRequest*& rebalanceParent,
+    ControlRequest*& arpCurrent, ControlRequest* pnode, ControlRequest* apInsertNode, unsigned int uiID)
+{
+    unsigned __int64 uiOffset = apInsertNode->uiOffset;
+    bool found = false;
+    while (true)
+    {
+        parent = pnode;
+        unsigned int uiNodeID = pnode->uiID;
+        unsigned __int64 uiNodeOffset = pnode->uiOffset;
+
+        rebalanceParent = parent;
+
+        bool isLess = ((uiID == uiNodeID) & (uiOffset < uiNodeOffset)) | (uiID < uiNodeID); // Q14: Keep both key comparisons eager.
+
+        if (isLess)
+        {
+            pnode = pnode->TRFile.pLeft;
+        }
+        else
+        {
+            bool isGreater = ((uiID == uiNodeID) & (uiOffset > uiNodeOffset)) | (uiID > uiNodeID); // Q14: Keep both key comparisons eager.
+
+            if (isGreater)
+            {
+                pnode = pnode->TRFile.pRight;
+            }
+            else
+            {
+                arpCurrent = pnode;
+                found = true;
+            }
+        }
+
+        if (!pnode)
+            break;
+        if (found)
+            return true;
+    }
+    return found;
+}
+
+// src: PC_PDB_2019 0x141b4bbe0
+template<>
+void BSTIntrusiveRBTree<ControlRequest, ControlRequestTree::FileKey, ControlRequestTree::FileAccess>::Insert(
+    ControlRequest*& arpTreeRoot, ControlRequest* apInsertNode, ControlRequest*& arpCurrent)
+{
+    ControlRequest* pnode = arpTreeRoot;
+    ControlRequest* rebalanceParent;
+
+    if (!arpTreeRoot)
+    {
+        apInsertNode->TRFile.pLeft = nullptr;
+        apInsertNode->TRFile.pRight = nullptr;
+        // Q14: Bind the tagged parent and root link before writing them.
+        uintptr_t* taggedParent = &apInsertNode->TRFile.parentAndColor;
+        ControlRequest*** treeLink = &apInsertNode->TRFile.ppTreeRoot;
+        *taggedParent = 1;
+        *treeLink = &arpTreeRoot;
+        arpTreeRoot = apInsertNode;
+        arpCurrent = apInsertNode;
+        return;
+    }
+
+    unsigned int uiID = apInsertNode->uiID;
+    unsigned __int64 uiOffset = apInsertNode->uiOffset;
+    ControlRequest* parent;
+    bool found = FindParent(parent, rebalanceParent, arpCurrent, pnode, apInsertNode, uiID);
+    if (found)
+        return;
+
+    ControlRequest* pcurrent = apInsertNode;
+    apInsertNode->TRFile.pLeft = nullptr;
+    apInsertNode->TRFile.pRight = nullptr;
+    apInsertNode->TRFile.parentAndColor = reinterpret_cast<uintptr_t>(parent) & ~uintptr_t(1);
+    // Q14: Use the same root link as in the empty-tree case.
+    ControlRequest*** treeLink = &apInsertNode->TRFile.ppTreeRoot;
+    *treeLink = &arpTreeRoot;
+
+    // File keys sort by ID, then offset.
+    const ControlRequestTree::FileKey parentKey = {parent->uiOffset, parent->uiID}; // Q14: Preserve the final comparison order.
+    bool isBefore = ((uiID == parentKey.uiID) & (uiOffset < parentKey.uiOffset)) | (uiID < parentKey.uiID); // Q14: Keep both key comparisons eager.
+
+    if (isBefore)
+    {
+        parent->TRFile.pLeft = apInsertNode;
+    }
+    else
+    {
+        parent->TRFile.pRight = apInsertNode;
+    }
+
+    // The low bit of the parent word is set on black nodes.
+    if (~parent->TRFile.parentAndColor & 1) // Q14: Complement the color word before testing its low bit.
+    {
+        while (true)
+        {
+            ControlRequest* grandparent = reinterpret_cast<ControlRequest*>(parent->TRFile.parentAndColor & ~uintptr_t(1));
+            bool resolved = parent == grandparent->TRFile.pLeft
+                ? ResolveInsertUpwards<LeftRight>(arpTreeRoot, pcurrent, rebalanceParent, grandparent)
+                : ResolveInsertUpwards<RightLeft>(arpTreeRoot, pcurrent, rebalanceParent, grandparent);
+            if (resolved)
+            {
+                break;
+            }
+            parent = rebalanceParent;
+        }
+    }
+
+    arpCurrent = apInsertNode;
+}
+}   // namespace ns_BSTIntrusiveRBTree_Insert_FileKey
+
+// @f4 0x141b4bd50
+namespace ns_BSTIntrusiveRBTree_Insert_PrioAccess {
+namespace BSSystemFileStreamer
+{
+    struct ControlRequest;
+}
+
+struct RequestNode
+{
+    BSSystemFileStreamer::ControlRequest* pLeft;
+    BSSystemFileStreamer::ControlRequest* pRight;
+    BSSystemFileStreamer::ControlRequest** volatile ppRoot;
+    unsigned __int64 ParentAndBlack;
+};
+
+namespace BSSystemFileStreamer
+{
+    struct ControlRequest
+    {
+        RequestNode TRPrio;
+        RequestNode TRFile;
+        void* pEventFlag;
+        unsigned __int64 uiSize;
+        unsigned __int64 uiOffset;
+        ControlRequest* pLeft;
+        ControlRequest* pRight;
+        void* pFile;
+        volatile unsigned int* puiSignal;
+        unsigned __int64* puiRead;
+        void* pDest;
+        unsigned int uiID;
+        unsigned int uiPriority;
+        unsigned int ArrivalID;
+        bool bCache;
+        bool bFileTreeNode;
+    };
+}
+
+extern "C"
+{
+    bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer(BSSystemFileStreamer::ControlRequest*& arpTreeRoot,
+                       BSSystemFileStreamer::ControlRequest*& pcurrent,
+                       BSSystemFileStreamer::ControlRequest*& pparent,
+                       BSSystemFileStreamer::ControlRequest* apNode);
+    bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2(BSSystemFileStreamer::ControlRequest*& arpTreeRoot,
+                       BSSystemFileStreamer::ControlRequest*& pcurrent,
+                       BSSystemFileStreamer::ControlRequest*& pparent,
+                       BSSystemFileStreamer::ControlRequest* apNode);
+}
+
+// src: PC_PDB_2019 0x141b4bd50
+void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*& arpTreeRoot,
+                   BSSystemFileStreamer::ControlRequest* apInsertNode,
+                   BSSystemFileStreamer::ControlRequest*& arpCurrent)
+{
+    BSSystemFileStreamer::ControlRequest* pRight = arpTreeRoot;
+    if (arpTreeRoot == nullptr)
+    {
+        apInsertNode->TRPrio.pLeft = nullptr;
+        apInsertNode->TRPrio.pRight = nullptr;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        apInsertNode->TRPrio.ParentAndBlack = 1;
+        apInsertNode->TRPrio.ppRoot = &arpTreeRoot;
+        arpTreeRoot = apInsertNode;
+        arpCurrent = apInsertNode;
+        return;
+    }
+
+    unsigned __int64 insertKey = ((unsigned __int64)apInsertNode->uiPriority << 32) | apInsertNode->ArrivalID;
+    bool found = false;
+    BSSystemFileStreamer::ControlRequest* pparent;
+    BSSystemFileStreamer::ControlRequest* parent;
+    while (true)
+    {
+        unsigned __int64 nodeKey = ((unsigned __int64)pRight->uiPriority << 32) | pRight->ArrivalID;
+        pparent = pRight;
+        if (insertKey < nodeKey)
+            pRight = pRight->TRPrio.pLeft;
+        else if (insertKey > nodeKey)
+            pRight = pRight->TRPrio.pRight;
+        else
+        {
+            arpCurrent = pRight;
+            found = true;
+        }
+        if (pRight == nullptr)
+            break;
+        if (found)
+            return;
+    }
+
+    parent = pparent;
+    if (!found)
+    {
+        BSSystemFileStreamer::ControlRequest* pcurrent = apInsertNode;
+        apInsertNode->TRPrio.pLeft = nullptr;
+        apInsertNode->TRPrio.pRight = nullptr;
+        apInsertNode->TRPrio.ParentAndBlack = (unsigned __int64)parent & 0xFFFFFFFFFFFFFFFEuLL;
+        apInsertNode->TRPrio.ppRoot = &arpTreeRoot;
+        unsigned __int64 parentKey = ((unsigned __int64)parent->uiPriority << 32) | parent->ArrivalID;
+        if (insertKey < parentKey)
+            parent->TRPrio.pLeft = apInsertNode;
+        else
+            parent->TRPrio.pRight = apInsertNode;
+
+        bool isBlack = !(parent->TRPrio.ParentAndBlack & 1);
+        if (isBlack)
+        {
+            while (true)
+            {
+                BSSystemFileStreamer::ControlRequest* grandparent =
+                    (BSSystemFileStreamer::ControlRequest*)(parent->TRPrio.ParentAndBlack & 0xFFFFFFFFFFFFFFFEuLL);
+                bool rebalanced = (parent == grandparent->TRPrio.pLeft)
+                    ? BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer(arpTreeRoot, pcurrent, pparent, grandparent)
+                    : BSTIntrusiveRBTree_ResolveInsertUpwards_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2(arpTreeRoot, pcurrent, pparent, grandparent);
+                if (rebalanced)
+                    break;
+                parent = pparent;
+            }
+        }
+        arpCurrent = apInsertNode;
+    }
+}
+}   // namespace ns_BSTIntrusiveRBTree_Insert_PrioAccess
+
+// @f4 0x141b4bf60
+namespace ns_BSSystemFileStreamer_Streamer_MakeHot {
+// BSSystemFileStreamer::Entry layout.
+struct StreamEntry
+{
+	StreamEntry* pLeft;
+	StreamEntry* pRight;
+	char gap10[8];
+	uint64_t uiTotalBytes;
+	char gap20[0x38];
+	int IsHot;
+};
+
+// BSSystemFileStreamer::Streamer layout.
+struct FileStreamer
+{
+	char gap0[0x228];
+	StreamEntry* pOldestHot;
+	char gap230[0x40];
+	int HotEntryCount;
+};
+
+// src: PDB 1.10.155 BSSystemFileStreamer::Streamer::MakeHot
+void BSSystemFileStreamer_Streamer_MakeHot(FileStreamer* self, StreamEntry* apEntry)
+{
+	StreamEntry* pOldestHot = self->pOldestHot;
+	++self->HotEntryCount;
+	if (pOldestHot != nullptr)
+	{
+		apEntry->pRight = pOldestHot;
+		apEntry->pLeft = self->pOldestHot->pLeft;
+		self->pOldestHot->pLeft->pRight = apEntry;
+		self->pOldestHot->pLeft = apEntry;
+		if (apEntry->uiTotalBytes == 0)
+			self->pOldestHot = apEntry;
+		apEntry->IsHot = 1;
+	}
+	else
+	{
+		apEntry->pRight = apEntry;
+		apEntry->pLeft = apEntry;
+		self->pOldestHot = apEntry;
+		apEntry->IsHot = 1;
+	}
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_MakeHot
+
+// @f4 0x141b4bfd0
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer {
+// Lock-free bounded ring queue: claim a slot at the head index with a CAS,
+// detach the entry, then advance the reclaim index while released slots are empty.
+// src: reasoned name
+struct RingQueue {
+    void* slots[16384];
+    volatile long head;
+    char pad1[124];
+    volatile long reclaim;
+    char pad2[124];
+    volatile long tail;
+};
+
+void* RingQueuePop(RingQueue* q)
+{
+    long head = q->head;
+    long tail = q->tail;
+    for (;;) {
+        if (head == tail)
+            return nullptr;
+        if (_InterlockedCompareExchange(&q->head, head + 1, head) == head)
+            break;
+        head = q->head;
+        tail = q->tail;
+    }
+
+    void** slot = q->slots + ((unsigned long)head & 0x3fff);
+    void* item = *slot;
+    *slot = nullptr;
+
+    long n = q->reclaim;
+    for (;;) {
+        if (q->slots[q->reclaim & 0x3fff] != nullptr)
+            break;
+        if (q->reclaim == q->head)
+            break;
+        if (_InterlockedCompareExchange(&q->reclaim, n + 1, n) != n)
+            break;
+        n = q->reclaim;
+    }
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer
+
+// @f4 0x141b4c090
+namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Next {
+struct QueueItem;
+
+struct QueueCursor
+{
+    volatile uint32_t index;
+    uint8_t cacheSeparation[124];
+};
+
+struct ItemQueue
+{
+    QueueItem* entries[8192];
+    QueueCursor read;
+    QueueCursor write;
+};
+
+QueueItem* BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Next(ItemQueue* queue)
+{
+    if (queue->read.index == queue->write.index)
+        return 0;
+
+    QueueItem* item = queue->entries[queue->read.index];
+    queue->read.index = (queue->read.index + 1) & 8191;
+    _mm_mfence();
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Next
+
+// @f4 0x141b4c0d0
+namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer {
+// src: reasoned; an eight-entry single-consumer ring (items, then read and write positions)
+struct Ring {
+    void* items[8];                // 00
+    char unk40[0x40];
+    volatile unsigned int read;    // 80
+    char unk84[0x7c];
+    volatile unsigned int write;   // 100
+};
+
+// src: reasoned; pops the next item, or null when the ring is empty. Name unknown.
+void* BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer(Ring* ring)
+{
+    if (ring->read == ring->write) {
+        return 0;
+    }
+    void* item = ring->items[ring->read];
+    ring->read = (ring->read + 1) & 7;
+    _mm_mfence();
+    return item;
+}
+}   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer
+
+// @f4 0x141b4c110
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint()
+{
+}
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint
+
+// @f4 0x141b4c120
+namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x130000];
+    unsigned char m130000; // +0x130000
+};
+
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void*);
+
+void BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest(Object* apArg1)
+{
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&apArg1->m130000);
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest
+
+// @f4 0x141b4c130
+namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x100];
+    unsigned char m100; // +0x100
+};
+
+void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(void*);
+
+void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1)
+{
+    BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(&apArg1->m100);
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
+
+// @f4 0x141b4c140
+namespace ns_BSSystemFileStreamer_AsyncParams_QBytesRead {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* BSSystemFileStreamer_AsyncParams_QBytesRead(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_BSSystemFileStreamer_AsyncParams_QBytesRead
+
+// @f4 0x141b4c150
+namespace ns_BSSystemFileStreamer_AsyncParams_QCompleted {
+// src: reasoned layout: two 32-bit positions
+struct Queue {
+    char unk00[0x10];
+    volatile unsigned int head;   // 10
+    unsigned int unk14;  // 14
+    volatile unsigned int tail;   // 18
+};
+
+// src: reasoned; true when the two positions are equal (empty). Name unknown.
+bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue* queue)
+{
+    return queue->head == queue->tail;
+}
+}   // namespace ns_BSSystemFileStreamer_AsyncParams_QCompleted
+
+// @f4 0x141b4c160
+namespace ns_BSSystemFileStreamer_Streamer_QEnabled {
+// movzx eax, byte ptr [rcx + 0x275]. // src: reasoned name
+
+unsigned char BSSystemFileStreamer_Streamer_QEnabled(void* self, void* a2)
+{
+    return *(unsigned char*)((char*)self + 0x275);
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_QEnabled
+
+// @f4 0x141b4c170
+namespace ns_BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance {
+struct LS { volatile long v; };
+extern LS BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_initBarrier;
+extern "C" {
+    extern int BSTSingletonImplicit_local_static_guard_BSSystemFileStreamer;
+    extern char BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance;
+    extern char atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer;
+    void BSSystemFileStreamer_Streamer_ctor(void*);
+    void atexit_atonexit(void*);
+    __declspec(dllimport) void __stdcall Sleep(uint32_t);
+}
+
+class Factory {
+public:
+    void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
+};
+
+void* Factory::BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance()
+{
+    long state = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_initBarrier.v;
+    if (state != 2) {
+        long old = _InterlockedCompareExchange(&BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_initBarrier.v, 1, 0);
+        state = old;
+        if (old == 1) {
+            for (uint32_t i = 0; ; ) {
+                if (i < 10000) { ++i; Sleep(0); }
+                else Sleep(1);
+                state = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_initBarrier.v;
+                if (state != 1) break;
+            }
+        }
+    }
+    int flags = BSTSingletonImplicit_local_static_guard_BSSystemFileStreamer;
+    void* obj = &BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance;
+    if (!(flags & 1)) {
+        flags |= 1;
+        BSTSingletonImplicit_local_static_guard_BSSystemFileStreamer = flags;
+        BSSystemFileStreamer_Streamer_ctor(obj);
+        atexit_atonexit(&atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer);
+    }
+    if (state == 0) {
+        _mm_mfence();
+        BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_initBarrier.v = 2;
+    }
+    return obj;
+}
+}   // namespace ns_BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance
+
+// @f4 0x141b4c460
+namespace ns_BSSystemFile_ReadAt {
+struct Object;
+
+struct Object
+{
+	unsigned int u0;
+};
+
+unsigned __int64 BSSystemFile_DoReadAt(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+
+void BSSystemFile_ReadAt(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+{
+	unsigned __int64 r0 = BSSystemFile_DoReadAt(apThis, auiArg1, auiArg2, auiArg3, auiArg4);
+	unsigned __int64 v0 = r0;
+	apThis->u0 = apThis->u0 & 0x80000000;
+	apThis->u0 = apThis->u0 | (unsigned int)v0;
+}
+}   // namespace ns_BSSystemFile_ReadAt
+
+// @f4 0x141b4c490
+namespace ns_BSSystemFileStreamer_Streamer_ReadAt {
+struct Object;
+
+struct Object
+{
+    void* unknown000;
+    uint8_t unknown008[0x8];
+    uint8_t unknown010[0x4];
+    uint32_t unknown014;
+    uint32_t unknown018;
+    bool unknown01c;
+};
+
+bool BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(void*, void*, void*, void*, uint64_t, uint64_t, uint32_t, uint8_t*, uint32_t*, uint8_t*, bool, void*);  // BSSystemFileStreamer::Streamer::Request (src: PDB 1.10.155)
+void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void*, uint8_t*, uint32_t, bool, void*);  // BSSystemFileStreamer::Streamer::WaitOnSignalCount (src: PDB 1.10.155)
+
+bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* entry, void* node, void* item, uint64_t value, uint64_t count, Object* object2)
+{
+    bool flag;
+
+    flag = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, entry, node, item, value, count, object2->unknown014, object2->unknown010, &object2->unknown018, object2->unknown008, object2->unknown01c, object2->unknown000);
+    if (flag)
+    {
+        BSSystemFileStreamer_Streamer_WaitOnSignalCount(object, object2->unknown010, object2->unknown018, object2->unknown01c, object2->unknown000);
+    }
+    return flag;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_ReadAt
+
+// @f4 0x141b4c540
+namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_AsyncParams {
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+
+class BSSystemFile;
+
+// src: PC_PDB_2019 (class name).  A Win32 event.
+class BSEventFlag {
+public:
+    void Set() { SetEvent(hEvent); }
+
+    void* hEvent;
+};
+
+// src: PC_PDB_2019 (namespace, class and member names).  Reasoned layouts.
+namespace BSSystemFileStreamer {
+
+    struct ID {
+        unsigned int uiValue;
+    };
+
+    // How an asynchronous read reports back.
+    struct AsyncParams {
+        BSEventFlag* pDoneEvent;               // +0x00
+        unsigned __int64 uiBytesRead;          // +0x08
+        volatile unsigned int uiCompleted;     // +0x10
+        unsigned int uiPriority;               // +0x14
+        volatile unsigned int uiQueued;        // +0x18
+        bool bHighPriority;                    // +0x1c
+    };
+
+    class Streamer {
+    public:
+        virtual ~Streamer();
+
+        bool Request(const BSSystemFile* apFile, const ID& arID, void* apBuffer, unsigned __int64 aSize,
+                     unsigned __int64 aOffset, unsigned int auiPriority, volatile unsigned int* apCompleted,
+                     unsigned int& aruiQueued, unsigned __int64* apBytesRead, bool abHighPriority, BSEventFlag* apDoneEvent);
+        bool ReadAtAsync(const BSSystemFile* apFile, const ID& arID, void* apBuffer, unsigned __int64 aSize,
+                         unsigned __int64 aOffset, AsyncParams& arParams);
+
+        char Unknown08[0x110];
+        BSEventFlag ControlHasWork;   // +0x118
+    };
+
+    // src: PC_PDB_2019 0x141b4c540
+    bool Streamer::ReadAtAsync(const BSSystemFile* apFile, const ID& arID, void* apBuffer, unsigned __int64 aSize,
+                               unsigned __int64 aOffset, AsyncParams& arParams)
+    {
+        const bool bResult = Request(apFile, arID, apBuffer, aSize, aOffset, arParams.uiPriority, &arParams.uiCompleted,
+                                     const_cast<unsigned int&>(arParams.uiQueued), &arParams.uiBytesRead, arParams.bHighPriority, arParams.pDoneEvent);
+        if (bResult && arParams.uiCompleted != arParams.uiQueued) {
+            ControlHasWork.Set();
+        }
+        return bResult;
+    }
+
+}  // namespace BSSystemFileStreamer
+}   // namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_AsyncParams
+
+// @f4 0x141b4c5f0
+namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint {
+class BSSystemFile;
+class BSEventFlag {public:HANDLE hEvent;void Set(){SetEvent(hEvent);}};
+namespace BSSystemFileStreamer {
+struct ID {unsigned uiID;};
+class Streamer { unsigned __int64 field000; unsigned __int64 field008; unsigned __int64 field010; unsigned __int64 field018; unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; public:BSEventFlag ControlHasWork;bool Request(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);bool ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);};
+// src: PC_PDB_2019 0x141b4c5f0
+bool Streamer::ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, unsigned aPriority, volatile unsigned* apSignal, unsigned& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag){bool result=Request(apFile,arID,apBuffer,aSize,aOffset,aPriority,apSignal,arSignalsToWait,apRead,abCache,apEventFlag);if(result&&*apSignal!=arSignalsToWait)ControlHasWork.Set();return result;}
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint
+
+// @f4 0x141b4c7d0
+namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint {
+// MemoryManager instance storage and init fence. // src: PDB 1.10.155
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+
+// Key/value storage plus overflow chain of a scatter-table entry. // src: PDB 1.10.155
+struct ScatterEntry
+{
+    unsigned __int64 Key;
+    unsigned int Value;
+    ScatterEntry* pNext;
+};
+
+// Layout of the scatter table up to its table pointer. // src: PDB 1.10.155
+struct ScatterTable
+{
+    char Reserved[4];
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    void* pTerminator;
+    char Gap18[8];
+    ScatterEntry* pTable;
+};
+
+// MemoryManager helpers. // src: PDB 1.10.155
+void* MemoryManager_Allocate(void* aBuffer, size_t aSize, int aArg3, bool aArg4);
+void MemoryManager_Deallocate(void* aBuffer, void* aPtr, bool aArg3);
+void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
+
+// CRC and insertion helpers. // src: PDB 1.10.155
+void BSCRC32_GenerateCRC_uint64(unsigned int* aCrcOut, unsigned __int64 aKey, int aArg3);
+void BSTScatterTableKernel_SetAt_BSSystemFileStreamer(void* aSelf, ScatterEntry* aNewTable, unsigned int aCrc, ScatterEntry* aEntry);
+
+// Rehash the scatter table into a larger slot array, reinserting live entries.
+// src: PDB 1.10.155
+void BSTScatterTableBase_Rehash_BSFixedString_uint(ScatterTable* aTable)
+{
+    unsigned int uiSize = aTable->uiSize;
+    ScatterEntry* pOldTable = aTable->pTable;
+    unsigned int newSize = uiSize ? 2 * uiSize : 8;
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    ScatterEntry* pNewTable =
+        (ScatterEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (unsigned __int64)newSize * 24, 0, false);
+
+    aTable->uiSize = newSize;
+    aTable->uiFree = newSize;
+    aTable->pTable = pNewTable;
+    aTable->uiLastFree = newSize;
+
+    if (pNewTable != nullptr && newSize != 0)
+    {
+        ScatterEntry** pNext = &pNewTable->pNext;
+        do
+        {
+            *pNext = nullptr;
+            pNext += 3;
+            --newSize;
+        } while (newSize != 0);
+    }
+
+    if (pOldTable != nullptr)
+    {
+        for (ScatterEntry* entry = pOldTable; uiSize != 0; entry += 1)
+        {
+            --uiSize;
+            if (entry->pNext != nullptr)
+            {
+                unsigned int crc;
+                BSCRC32_GenerateCRC_uint64(&crc, entry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSSystemFileStreamer(aTable, aTable->pTable, crc, entry);
+            }
+        }
+
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pOldTable, false);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint
+
+// @f4 0x141b4c8f0
+namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest {
+extern unsigned char imp_SetEvent[];
+__int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __int64);
+
+__int64 BSSystemFileStreamer_Streamer_ReleaseRequest(__int64 a0, __int64 a1)
+{
+
+    __int64 v1005;
+    __int64 v1006;
+
+    __int64 v1009;
+    __int64 v1014;
+    unsigned int v1023;
+    __int64 v1024;
+    __int64 v1004;
+    auto t1 = *(__int64*)((char*)((__int64)(a0)) + 472);
+    v1004 = (__int64)(t1);
+    v1005 = (__int64)((__int64)(a1));
+    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1))));
+    __int64 v1007;
+    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 112));
+    {
+      __int64 v1008;
+    v1008 = (__int64)(*(__int64*)((char*)(v1006) + 64));
+    v1009 = (__int64)(v1004 + (__int64)1376768);
+    v1014 = (__int64)BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((__int64)(v1009), (__int64)(v1006));
+    if (v1007 != (__int64)0) {
+        v1023 = (unsigned int)(*(int*)((char*)(v1007)));
+        {
+              __int64& v1014_in1 = v1014;
+              unsigned int& v1023_in1 = v1023;
+              __int64& v1007_in1 = v1007;
+              v1014_in1 = (unsigned int)(v1023_in1 + (unsigned int)1);
+              *(int*)((char*)(v1007_in1)) = (int)((unsigned int)(v1014_in1));
+          }
+    }
+    if (v1008 != (__int64)0) {
+        v1024 = (__int64)(*(__int64*)((char*)(v1008)));
+        v1014 = (__int64)((__int64 (*)(__int64))((__int64)(*(__int64*)imp_SetEvent)))((__int64)(v1024));
+    }
+    }
+    *(__int64*)((char*)(v1005)) = (__int64)((__int64)0);
+    return (__int64)(v1014);
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest
+
+// @f4 0x141b4c950
+namespace ns_BSTIntrusiveRBTree_Remove_FileKey {
+struct TaggedRBNode {
+    uint64_t entryField0;
+    uint64_t entryField1;
+    uint64_t entryField2;
+    uint64_t entryField3;
+    TaggedRBNode* left;
+    TaggedRBNode* right;
+    TaggedRBNode** rootPtr;
+    uintptr_t parentAndColor;
+
+    TaggedRBNode* GetParent() const {
+        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    }
+    void SetParent(TaggedRBNode* p) {
+        parentAndColor &= static_cast<uintptr_t>(1);
+        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    }
+    bool IsBlack() const {
+        return (parentAndColor & 1) != 0;
+    }
+    bool IsRed() const {
+        return (~parentAndColor & 1) != 0;
+    }
+    void SetBlack(bool b) {
+        if (b) {
+            parentAndColor |= 1;
+        } else {
+            parentAndColor &= ~static_cast<uintptr_t>(1);
+        }
+    }
+    void SetBlackMasked(bool b) {
+        uintptr_t v = parentAndColor;
+        if (b) {
+            v |= 1;
+        } else {
+            v &= ~static_cast<uintptr_t>(1);
+        }
+        parentAndColor = v;
+    }
+};
+
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+
+// src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
+void UnlinkTaggedRBNode(TaggedRBNode* node) {
+    bool isBlack = node->IsBlack();
+    TaggedRBNode** rootPtr = node->rootPtr;
+    TaggedRBNode* x;
+    TaggedRBNode* xParent;
+    TaggedRBNode* y = node;
+    TaggedRBNode* cx;
+    TaggedRBNode* cp;
+
+    TaggedRBNode* left = node->left;
+    TaggedRBNode* right = 0;
+    if (left == 0) {
+        cx = node->right;
+        x = cx;
+    } else {
+        right = node->right;
+        if (right == 0) {
+            cx = left;
+            x = cx;
+        } else {
+            y = right;
+            while (y->left != 0) {
+                y = y->left;
+            }
+            cx = y->right;
+            x = cx;
+        }
+    }
+
+    if (y == node) {
+        cp = node->GetParent();
+        xParent = cp;
+        if (cx != 0) {
+            cx->SetParent(cp);
+        }
+        if (cp != 0) {
+            if (node == cp->left) {
+                cp->left = cx;
+            } else {
+                cp->right = cx;
+            }
+        } else {
+            *rootPtr = cx;
+        }
+    } else {
+        left->SetParent(y);
+        y->left = left;
+        if (right == y) {
+            cp = y;
+            xParent = cp;
+        } else {
+            cp = y->GetParent();
+            xParent = cp;
+            if (cx != 0) {
+                cx->SetParent(cp);
+            }
+            cp->left = cx;
+            y->right = right;
+            right->SetParent(y);
+        }
+        TaggedRBNode* nodeParent = node->GetParent();
+        if (nodeParent != 0) {
+            if (node == nodeParent->left) {
+                nodeParent->left = y;
+            } else {
+                nodeParent->right = y;
+            }
+        } else {
+            *rootPtr = y;
+        }
+        y->SetParent(nodeParent);
+        bool yBlack = y->IsBlack();
+        y->SetBlack(isBlack);
+        isBlack = yBlack;
+    }
+
+    if (isBlack) {
+        bool done = false;
+        while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
+            if (cx == cp->left) {
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer(rootPtr, x, xParent);
+            } else {
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_2(rootPtr, x, xParent);
+            }
+            if (!done) {
+                cx = x;
+                cp = xParent;
+            } else {
+                cx = x;
+            }
+        }
+        if (cx != 0) {
+            cx->SetBlack(true);
+        }
+    }
+}
+}   // namespace ns_BSTIntrusiveRBTree_Remove_FileKey
+
+// @f4 0x141b4caf0
+namespace ns_BSTIntrusiveRBTree_Remove_PrioAccess {
+struct TaggedRBNode {
+    TaggedRBNode* left;
+    TaggedRBNode* right;
+    TaggedRBNode** rootPtr;
+    uintptr_t parentAndColor;
+
+    TaggedRBNode* GetParent() const {
+        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    }
+    void SetParent(TaggedRBNode* p) {
+        parentAndColor &= static_cast<uintptr_t>(1);
+        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    }
+    bool IsBlack() const {
+        return (parentAndColor & 1) != 0;
+    }
+    bool IsRed() const {
+        return (~parentAndColor & 1) != 0;
+    }
+    void SetBlack(bool b) {
+        if (b) {
+            parentAndColor |= 1;
+        } else {
+            parentAndColor &= ~static_cast<uintptr_t>(1);
+        }
+    }
+    void SetBlackMasked(bool b) {
+        uintptr_t v = parentAndColor;
+        if (b) {
+            v |= 1;
+        } else {
+            v &= ~static_cast<uintptr_t>(1);
+        }
+        parentAndColor = v;
+    }
+};
+
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+
+// src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
+void UnlinkTaggedRBNode(TaggedRBNode* node) {
+    bool isBlack = node->IsBlack();
+    TaggedRBNode** rootPtr = node->rootPtr;
+    TaggedRBNode* x;
+    TaggedRBNode* xParent;
+    TaggedRBNode* y = node;
+    TaggedRBNode* cx;
+    TaggedRBNode* cp;
+
+    TaggedRBNode* left = node->left;
+    TaggedRBNode* right = 0;
+    if (left == 0) {
+        cx = node->right;
+        x = cx;
+    } else {
+        right = node->right;
+        if (right == 0) {
+            cx = left;
+            x = cx;
+        } else {
+            y = right;
+            while (y->left != 0) {
+                y = y->left;
+            }
+            cx = y->right;
+            x = cx;
+        }
+    }
+
+    if (y == node) {
+        cp = node->GetParent();
+        xParent = cp;
+        if (cx != 0) {
+            cx->SetParent(cp);
+        }
+        if (cp != 0) {
+            if (node == cp->left) {
+                cp->left = cx;
+            } else {
+                cp->right = cx;
+            }
+        } else {
+            *rootPtr = cx;
+        }
+    } else {
+        left->SetParent(y);
+        y->left = left;
+        if (right == y) {
+            cp = y;
+            xParent = cp;
+        } else {
+            cp = y->GetParent();
+            xParent = cp;
+            if (cx != 0) {
+                cx->SetParent(cp);
+            }
+            cp->left = cx;
+            y->right = right;
+            right->SetParent(y);
+        }
+        TaggedRBNode* nodeParent = node->GetParent();
+        if (nodeParent != 0) {
+            if (node == nodeParent->left) {
+                nodeParent->left = y;
+            } else {
+                nodeParent->right = y;
+            }
+        } else {
+            *rootPtr = y;
+        }
+        y->SetParent(nodeParent);
+        bool yBlack = y->IsBlack();
+        y->SetBlack(isBlack);
+        isBlack = yBlack;
+    }
+
+    if (isBlack) {
+        bool done = false;
+        while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
+            if (cx == cp->left) {
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer(rootPtr, x, xParent);
+            } else {
+                done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSSystemFileStreamer_ControlRequest_uint64_BSSystemFileStreamer_2(rootPtr, x, xParent);
+            }
+            if (!done) {
+                cx = x;
+                cp = xParent;
+            } else {
+                cx = x;
+            }
+        }
+        if (cx != 0) {
+            cx->SetBlack(true);
+        }
+    }
+}
+}   // namespace ns_BSTIntrusiveRBTree_Remove_PrioAccess
+
+// @f4 0x141b4ccb0
+namespace ns_BSTIntrusiveRBTree_ReplaceTreeNode {
+struct RBNode {
+    char pad[0x20];
+    RBNode* left;
+    RBNode* right;
+    uint64_t pad30;
+    uint64_t parentColor;
+
+    bool IsBlack() const { return (parentColor & 1) != 0; }
+    RBNode* GetParent() const { return (RBNode*)(parentColor & ~(uint64_t)1); }
+    void SetColor(bool black) {
+        uint64_t v = parentColor;
+        if (black) v |= 1; else v &= ~(uint64_t)1;
+        parentColor = v;
+    }
+    void SetParent(RBNode* p) {
+        uint64_t v = parentColor & 1;
+        parentColor = v | (uint64_t)p;
+    }
+};
+
+void BSTIntrusiveRBTree_ReplaceTreeNode(RBNode** root, RBNode* oldNode, RBNode* newNode) {
+    newNode->SetColor(oldNode->IsBlack());
+    RBNode* parent = oldNode->GetParent();
+    newNode->SetParent(parent);
+    if (!parent) {
+        *root = newNode;
+    } else if (parent->left == oldNode) {
+        parent->left = newNode;
+    } else {
+        parent->right = newNode;
+    }
+    RBNode* l = oldNode->left;
+    newNode->left = l;
+    if (l) l->SetParent(newNode);
+    RBNode* r = oldNode->right;
+    newNode->right = r;
+    if (r) r->SetParent(newNode);
+    newNode->pad30 = (uint64_t)root;
+}
+}   // namespace ns_BSTIntrusiveRBTree_ReplaceTreeNode
+
+// @f4 0x141b4cd30
+namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams {
+struct Arg6;
+
+struct Member8_Arg6
+{
+	char data[0x8];
+};
+
+struct Member10_Arg6
+{
+	char data[0x4];
+};
+
+struct Member18_Arg6
+{
+	char data[0x4];
+};
+
+struct Arg6
+{
+	unsigned __int64 u0;
+	Member8_Arg6 k8;
+	Member10_Arg6 k10;
+	unsigned int u14;
+	Member18_Arg6 k18;
+	unsigned char u1c;
+};
+
+void BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, void*, void*, void*, unsigned char, unsigned __int64);
+
+void BSSystemFileStreamer_Streamer_Request_AsyncParams(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, Arg6* apArg6)
+{
+	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, apArg6->u14, &apArg6->k10, &apArg6->k18, &apArg6->k8, (unsigned char)apArg6->u1c, apArg6->u0);
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams
+
+// @f4 0x141b4cda0
+namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag {
+class BSSystemFile;
+class BSEventFlag;
+
+class BSAutoReadLock
+{
+public:
+    BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock) {
+            pLock->UnlockRead();
+        }
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
+};
+
+namespace BSSystemFileStreamer
+{
+    struct ID
+    {
+        unsigned int uiID;
+    };
+
+    struct Entry
+    {
+        Entry* pLeft;
+        Entry* pRight;
+        unsigned __int64 uiPageNo;
+        unsigned __int64 uiTotalBytes;
+        Entry** ppTableSlot;
+        void* pBuffer;
+        void* pWaiting;
+        unsigned __int64 uiFileVersion;
+        Entry* pReloadRight;
+        unsigned int uiID;
+        volatile unsigned int uiBusy;
+        long PinCtrl;
+        unsigned int Referenced;
+        unsigned int IsHot;
+        uint8_t unknown054[4];
+    };
+
+    class Streamer
+    {
+    public:
+        virtual ~Streamer();
+
+        Entry* AcquirePinnedEntry(const ID& arID, unsigned __int64 aOffset, unsigned __int64 aFileVersion);
+        bool Request(const BSSystemFile* apFile, const ID& arID, void* apBuffer, unsigned __int64 aSize,
+            unsigned __int64 aOffset, unsigned int aPriority, volatile unsigned int* apSignal, unsigned __int64* apRead,
+            bool abCache, BSEventFlag* apEventFlag);
+        bool Request(const BSSystemFile* apFile, const ID& arID, void* apBuffer, unsigned __int64 aSize,
+            unsigned __int64 aOffset, unsigned int aPriority, volatile unsigned int* apSignal,
+            unsigned int& arSignalsToWait, unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag);
+
+        uint8_t unknown008[0x30];
+        BSTArray<unsigned __int64, BSTArrayHeapAllocator> FileVersionA;
+        BSReadWriteLock FileVersionProtect;
+    };
+}
+
+using namespace BSSystemFileStreamer;
+
+// src: PC_PDB_2019 0x141b4cda0
+bool Streamer::Request(const BSSystemFile* apFile, const ID& arID, void* apBuffer, unsigned __int64 aSize,
+    unsigned __int64 aOffset, unsigned int aPriority, volatile unsigned int* apSignal, unsigned int& arSignalsToWait,
+    unsigned __int64* apRead, bool abCache, BSEventFlag* apEventFlag)
+{
+    bool bResult = true;
+    if (abCache) {
+        unsigned __int64 uiCached = 0;
+        if (aSize) {
+            unsigned int uiID = arID.uiID;
+            unsigned __int64 uiOffset = aOffset;
+            unsigned __int64 uiOffsetInPage = static_cast<unsigned __int16>(aOffset);
+            unsigned __int64 uiRemaining = aSize;
+            unsigned __int64 uiChunkSize = aSize;
+            if (0x10000 - uiOffsetInPage < aSize) {
+                uiChunkSize = 0x10000 - uiOffsetInPage;
+            }
+            unsigned __int64 uiFileVersion;
+            {
+                BSAutoReadLock autoLock(&FileVersionProtect);
+                uiFileVersion = FileVersionA[uiID];
+            }
+            char* pBufferCursor = static_cast<char*>(apBuffer);
+            do {
+                Entry* pEntry = AcquirePinnedEntry(arID, uiOffset, uiFileVersion);
+                if (pEntry) {
+                    unsigned __int64 uiAvailable = uiOffsetInPage < pEntry->uiTotalBytes ? pEntry->uiTotalBytes - uiOffsetInPage : 0;
+                    unsigned __int64 uiCopySize = uiChunkSize < uiAvailable ? uiChunkSize : uiAvailable;
+                    if (uiCopySize) {
+                        memcpy_s(pBufferCursor, uiCopySize, static_cast<char*>(pEntry->pBuffer) + uiOffsetInPage, uiCopySize);
+                        uiCached += uiCopySize;
+                        uiRemaining -= uiCopySize;
+                        uiOffset += uiCopySize;
+                        pBufferCursor += uiCopySize;
+                        uiChunkSize = uiRemaining > 0x10000 ? 0x10000 : uiRemaining;
+                        uiOffsetInPage = 0;
+                    }
+                    if (!uiCopySize || (pEntry->uiTotalBytes < 0x10000 && uiCopySize == uiAvailable)) {
+                        uiRemaining = 0;
+                    }
+                    _InterlockedDecrement(&pEntry->PinCtrl);
+                } else {
+                    bResult = Request(apFile, arID, pBufferCursor, uiChunkSize, uiOffset, aPriority, apSignal, apRead, abCache, apEventFlag);
+                    if (bResult) {
+                        uiRemaining -= uiChunkSize;
+                        uiOffset += uiChunkSize;
+                        pBufferCursor += uiChunkSize;
+                        uiChunkSize = uiRemaining;
+                        if (uiRemaining > 0x10000) {
+                            uiChunkSize = 0x10000;
+                        }
+                        uiOffsetInPage = 0;
+                        ++arSignalsToWait;
+                    }
+                }
+            } while (uiRemaining && bResult);
+        }
+        if (apRead) {
+            _InterlockedExchangeAdd64(reinterpret_cast<__int64*>(apRead), static_cast<__int64>(uiCached));
+        }
+        return bResult;
+    }
+    bool bPhysicalResult = Request(apFile, arID, apBuffer, aSize, aOffset, aPriority, apSignal, apRead, false, apEventFlag);
+    arSignalsToWait += static_cast<unsigned char>(bPhysicalResult);
+    return bPhysicalResult;
+}
+}   // namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag
 
 // @f4 0x141b4d070
-namespace ns_BSSystemFileStreamer_Streamer_Request_BSSystemFileStreamer_3 {
+namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag_2 {
 // Real name: BSSystemFileStreamer::Streamer::Request  // src: PDB 1.10.155
 
 struct BSSystemFile;
@@ -1436,10 +4967,10 @@ extern "C" {
 
     // src: PDB 1.10.155 - PtrMultiProdCons<ControlRequest,16384,0>::Next / Add.
     ControlRequest* __fastcall BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemFileStreamer(void* queue);
-    void __fastcall BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer_ControlRequest(void* queue, ControlRequest* request);
+    void __fastcall BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void* queue, ControlRequest* request);
 }
 
-extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_BSSystemFileStreamer_3(Streamer* pStreamer,
+extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag_2(Streamer* pStreamer,
                                          const BSSystemFile* apFile,
                                          const StreamerID* arID,
                                          void* apBuffer,
@@ -1486,10 +5017,10 @@ extern "C" char __fastcall BSSystemFileStreamer_Streamer_Request_BSSystemFileStr
     request->pLeft = nullptr;
     request->uiID = id;
     request->bCache = idValid && abCache;
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer_ControlRequest(&pStreamer->pControlRequestQueue->queued, request);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&pStreamer->pControlRequestQueue->queued, request);
     return 1;
 }
-}   // namespace ns_BSSystemFileStreamer_Streamer_Request_BSSystemFileStreamer_3
+}   // namespace ns_BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag_2
 
 // @f4 0x141b4d1c0
 namespace ns_BSSystemFileStreamer_Streamer_RequestAt {
@@ -1923,7 +5454,7 @@ struct ReadPoll {
   Entry **&tail;
 };
 // The polling call takes the address of the captured queue state.
-extern void lambda_1892d44c_operator_call(ReadPoll *);
+extern void BSSystemFileStreamer_lambda_1892d44c_operator_call(ReadPoll *);
 class Streamer {
 public:
   char registrationAndThreads[0x118];
@@ -2017,7 +5548,7 @@ void Streamer::RunControl() {
     WaitForSingleObjectEx(ControlHasWork.handle, wait, 0);
     ResetEvent(ControlEndPhase.handle);
     do {
-      lambda_1892d44c_operator_call(&pollReads);
+      BSSystemFileStreamer_lambda_1892d44c_operator_call(&pollReads);
       while (ControlRequest *req = pControlRequestQueue->Queued.Next()) {
         req->ArrivalID = arrival++;
         Schedule(req);
@@ -2126,7 +5657,7 @@ void Streamer::RunControl() {
       }
     } while (bRun && (pLowestPrio || preloadQueueHead) && !pActiveControl);
     if (cachedBusyCount)
-      lambda_1892d44c_operator_call(&pollReads);
+      BSSystemFileStreamer_lambda_1892d44c_operator_call(&pollReads);
     bSignaledForWait = false;
     if (!pLowestPrio && !cachedBusyCount) {
       SetEvent(ControlEndPhase.handle);
@@ -2242,7 +5773,7 @@ struct ReadThread {
 extern unsigned BSSystemFile_DoReadAt(ReadResult *, void *, unsigned __int64, void *,
                               unsigned __int64 *);
 extern void BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(void *, ChunkRequest *);
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer_ControlRequest(void *, ReadRequest *);
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void *, ReadRequest *);
 void BSSystemFileStreamer_Streamer_RunPhysicalRead(ReadThread *worker) {
   while (worker->running) {
     WaitForSingleObjectEx(worker->wakeEvent, ~0UL, 1);
@@ -2272,7 +5803,7 @@ void BSSystemFileStreamer_Streamer_RunPhysicalRead(ReadThread *worker) {
           _InterlockedExchangeAdd64(read->totalBytes, transferred);
         CompletionTag *count = read->completionCount;
         void **event = read->event;
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer_ControlRequest(&worker->storage->completed, read);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&worker->storage->completed, read);
         if (count) {
           const unsigned nextTag = *count + 1;
           *count = nextTag;
@@ -2322,10 +5853,10 @@ struct Streamer // src: PDB 1.10.155
 } // namespace BSSystemFileStreamer
 
 extern "C" {
-void BSTIntrusiveRBTree_Insert_BSSystemFileStreamer(BSSystemFileStreamer::ControlRequest*& root,
+void BSTIntrusiveRBTree_Insert_FileKey(BSSystemFileStreamer::ControlRequest*& root,
                    BSSystemFileStreamer::ControlRequest* node,
                    BSSystemFileStreamer::ControlRequest*& out);
-void BSTIntrusiveRBTree_Insert_BSSystemFileStreamer_2(BSSystemFileStreamer::ControlRequest*& root,
+void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*& root,
                    BSSystemFileStreamer::ControlRequest* node,
                    BSSystemFileStreamer::ControlRequest*& out);
 void BSTIntrusiveRBTree_ReplaceTreeNode(BSSystemFileStreamer::ControlRequest*& root,
@@ -2336,7 +5867,7 @@ void BSTIntrusiveRBTree_ReplaceTreeNode(BSSystemFileStreamer::ControlRequest*& r
 void BSSystemFileStreamer::Streamer::Schedule(ControlRequest* apReq)
 {
     ControlRequest* pcurr = apReq;
-    BSTIntrusiveRBTree_Insert_BSSystemFileStreamer(pFileTree, apReq, pcurr);
+    BSTIntrusiveRBTree_Insert_FileKey(pFileTree, apReq, pcurr);
 
     ControlRequest* pNeighbor = pcurr;
     if (pcurr == apReq)
@@ -2365,7 +5896,7 @@ void BSSystemFileStreamer::Streamer::Schedule(ControlRequest* apReq)
         }
     }
 
-    BSTIntrusiveRBTree_Insert_BSSystemFileStreamer_2(pPrioTree, apReq, pcurr);
+    BSTIntrusiveRBTree_Insert_PrioAccess(pPrioTree, apReq, pcurr);
 
     ControlRequest* pLowestPrio = this->pLowestPrio;
     if (pLowestPrio == nullptr ||
@@ -2535,7 +6066,7 @@ namespace BSSystemFileStreamer
 
 typedef volatile unsigned int* SignalPtr;
 
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer_ControlRequest(void* queue, BSSystemFileStreamer::ControlRequest* req);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void* queue, BSSystemFileStreamer::ControlRequest* req);
 
 bool BSSystemFileStreamer::Streamer::ServiceRequestFromCache(
     BSSystemFileStreamer::ControlRequest*& apReq,
@@ -2578,7 +6109,7 @@ bool BSSystemFileStreamer::Streamer::ServiceRequestFromCache(
 
     SignalPtr signal = apReq->puiSignal;
     HANDLE* event = apReq->pEventFlag;
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer_ControlRequest((char*)pControlRequestQueue + 0x150200, apReq);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((char*)pControlRequestQueue + 0x150200, apReq);
 
     if (signal)
     {
@@ -2736,8 +6267,8 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSSystemFileStreamer(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -2751,9 +6282,9 @@ bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(ScatterTable* table, Scatt
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSSystemFileStreamer(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -3234,3 +6765,23 @@ void InitializeSystemFileStreamerFixedString()
     atexit_atonexit(atexit_BSSystemFileStreamer_AllocNameC);
 }
 }   // namespace ns_init_BSSystemFileStreamer_AllocNameC
+
+// @f4 0x142bfdd60
+namespace ns_atexit_BSSystemFileStreamer_AllocNameC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char AllocNameC_BSSystemFileStreamer;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSSystemFileStreamer_AllocNameC() { BSFixedString_dtor(&AllocNameC_BSSystemFileStreamer); }
+}   // namespace ns_atexit_BSSystemFileStreamer_AllocNameC
+
+// @f4 0x142bfdd70
+namespace ns_atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance;
+void BSSystemFileStreamer_Streamer_dtor(void *object);
+
+void atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer() { BSSystemFileStreamer_Streamer_dtor(&BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer

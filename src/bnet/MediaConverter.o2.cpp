@@ -7,14 +7,14 @@
 
 // @f4 0x1426d6460
 namespace ns_bnet_MediaConverter_ConvertImageFile {
-extern uint8_t string_607;
-extern uint8_t string_2492;
+extern uint8_t str_size;
+extern uint8_t str_url;
 uint64_t bnet_impl_StringUtil_CodePointLength_char(char *);
-uint8_t bnet_impl_detail_FixedString_Append_14(int64_t, char *, uint64_t);
-char bnet_BasicSubString_char_operator_eq_char(int64_t, char *);
+uint8_t bnet_impl_detail_FixedString_Append_char_512_0_uint64(int64_t, char *, uint64_t);
+char bnet_BasicSubString_char_operator_eq_2(int64_t, char *);
 int bnet_ElementNode_GetSizeType(int64_t, uint8_t *, uint64_t *);
 int bnet_ElementNode_GetString(int64_t, uint8_t *, uint64_t *);
-uint8_t bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(uint64_t *, int64_t);
+uint8_t bnet_JsonSubString_CopyTo_300_1(uint64_t *, int64_t);
 
 void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int64_t a4)
 {
@@ -24,21 +24,21 @@ void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int
     uint64_t home_8;
     struct { uint64_t f0; uint64_t f1; } m_s28;
 
-    v1 = bnet_BasicSubString_char_operator_eq_char(a1 + 8,"small");
+    v1 = bnet_BasicSubString_char_operator_eq_2(a1 + 8,"small");
     if (v1 != '\0') {
         *(uint32_t *)(a2 + 0x160) = 0;
         *(uint64_t *)(a2 + 0x168) = 0x300;
         *(uint64_t *)(a2 + 0x170) = 0x1b0;
     }
     else {
-        v1 = bnet_BasicSubString_char_operator_eq_char(a1 + 8,"medium");
+        v1 = bnet_BasicSubString_char_operator_eq_2(a1 + 8,"medium");
         if (v1 != '\0') {
             *(uint32_t *)(a2 + 0x160) = 1;
             *(uint64_t *)(a2 + 0x168) = 0x400;
             *(uint64_t *)(a2 + 0x170) = 0x240;
         }
         else {
-            v1 = bnet_BasicSubString_char_operator_eq_char(a1 + 8,"large");
+            v1 = bnet_BasicSubString_char_operator_eq_2(a1 + 8,"large");
             if (v1 != '\0') {
                 *(uint32_t *)(a2 + 0x160) = 2;
                 *(uint64_t *)(a2 + 0x168) = 0x523;
@@ -52,24 +52,24 @@ void bnet_MediaConverter_ConvertImageFile(int64_t a1,int64_t a2,uint64_t *a3,int
     }
     m_s28.f0 = 0;
     m_s28.f1 = 0;
-    v2 = bnet_ElementNode_GetString(a1,&string_2492,&m_s28.f0);
+    v2 = bnet_ElementNode_GetString(a1,&str_url,&m_s28.f0);
     if (v2 != 0) {
         *a3 = 0x2000000000005;
         *(uint64_t *)(a4 + 8) = 0;
         *(uint8_t *)(a4 + 0x10) = 0;
         v3 = bnet_impl_StringUtil_CodePointLength_char("Media converter: \"url\" not found in Json");
-        bnet_impl_detail_FixedString_Append_14(a4,"Media converter: \"url\" not found in Json",v3);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(a4,"Media converter: \"url\" not found in Json",v3);
     }
     else {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(&m_s28.f0,a2);
+        bnet_JsonSubString_CopyTo_300_1(&m_s28.f0,a2);
         home_8 = 0;
-        v2 = bnet_ElementNode_GetSizeType(a1,&string_607,&home_8);
+        v2 = bnet_ElementNode_GetSizeType(a1,&str_size,&home_8);
         if (v2 != 0) {
             *a3 = 0x2000000000005;
             *(uint64_t *)(a4 + 8) = 0;
             *(uint8_t *)(a4 + 0x10) = 0;
             v3 = bnet_impl_StringUtil_CodePointLength_char("Media converter: \"size\" not found in Json");
-            bnet_impl_detail_FixedString_Append_14(a4,"Media converter: \"size\" not found in Json",v3);
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(a4,"Media converter: \"size\" not found in Json",v3);
         }
         else {
             *(uint64_t *)(a2 + 0x158) = home_8;
@@ -123,10 +123,10 @@ struct StackObj20
 };
 
 void* bnet_impl_StringUtil_CodePointLength_char(const char*);
-void* bnet_impl_detail_FixedString_Append_14(void*, const char*, void*);
+void* bnet_impl_detail_FixedString_Append_char_512_0_uint64(void*, const char*, void*);
 int bnet_ElementNode_GetString(Object*, const char*, void*);
-void* bnet_impl_detail_FixedString_Append_77(void*, void*, void*, void*);
-void* bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(void*, void*);
+void* bnet_impl_detail_FixedString_Append_70_uint64(void*, void*, void*, void*);
+void* bnet_JsonSubString_CopyTo_300_1(void*, void*);
 
 void bnet_MediaConverter_ConvertLink(Object* apArg1, Object2* apArg2, Object3* apArg3, Object4* apArg4)
 {
@@ -136,7 +136,7 @@ void bnet_MediaConverter_ConvertLink(Object* apArg1, Object2* apArg2, Object3* a
     apArg2->m18 = 0;
     (&apArg2->m20)[0] = 0;
     apArg2->m8 = apArg2->m0;
-    bnet_impl_detail_FixedString_Append_77(apArg2, value, value2, apArg4);
+    bnet_impl_detail_FixedString_Append_70_uint64(apArg2, value, value2, apArg4);
     tmp.m0 = 0;
     tmp.m8 = 0;
     int result2 = bnet_ElementNode_GetString(apArg1, "url", &tmp);
@@ -146,11 +146,11 @@ void bnet_MediaConverter_ConvertLink(Object* apArg1, Object2* apArg2, Object3* a
         apArg4->m8 = 0;
         apArg4->m10 = 0;
         void* result3 = bnet_impl_StringUtil_CodePointLength_char("Media converter: \"url\" not found in Json");
-        bnet_impl_detail_FixedString_Append_14(apArg4, "Media converter: \"url\" not found in Json", result3);
+        bnet_impl_detail_FixedString_Append_char_512_0_uint64(apArg4, "Media converter: \"url\" not found in Json", result3);
     }
     else
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char(&tmp, &apArg2->m70);
+        bnet_JsonSubString_CopyTo_300_1(&tmp, &apArg2->m70);
     }
 }
 }   // namespace ns_bnet_MediaConverter_ConvertLink

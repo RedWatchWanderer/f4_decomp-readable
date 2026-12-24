@@ -15,9 +15,9 @@ enum etWindType
     WIND_TYPE_TURBULENT2 = 3
 };
 
-extern "C" __m128 PeriodicC_BSTreeManager;  // PeriodicC
-extern "C" __m128 SmoothC_BSTreeManager;  // SmoothC
-extern "C" const __m128 SmoothBC_BSTreeManager;  // SmoothBC
+extern "C" __m128 PeriodicC;  // PeriodicC
+extern "C" __m128 SmoothC;  // SmoothC
+extern "C" const __m128 SmoothBC;  // SmoothBC
 extern SettingT<INISettingCollection> fFlutterTurbulentC0;
 extern SettingT<INISettingCollection> fFlutterTurbulentC1;
 extern SettingT<INISettingCollection> fFlutterTurbulentC2;
@@ -43,16 +43,16 @@ float GetWindNoise(float afTime, etWindType aeWindType)
     case WIND_TYPE_PERIODIC:
     {
         XMVECTOR sine, cosine;
-        XMVectorSinCosEst(&sine, &cosine, XMVectorSplatX(time) * PeriodicC_BSTreeManager);
-        noise = XMVectorSplatZ(PeriodicC_BSTreeManager) * sine + XMVectorSplatY(cosine);
+        XMVectorSinCosEst(&sine, &cosine, XMVectorSplatX(time) * PeriodicC);
+        noise = XMVectorSplatZ(PeriodicC) * sine + XMVectorSplatY(cosine);
         break;
     }
     case WIND_TYPE_SMOOTH:
     {
         XMVECTOR sine, cosine;
-        XMVectorSinCosEst(&sine, &cosine, XMVectorSplatX(time) * SmoothC_BSTreeManager);
+        XMVectorSinCosEst(&sine, &cosine, XMVectorSplatX(time) * SmoothC);
         XMVECTOR harmonics = XMVectorSplatZ(cosine) * cosine;
-        noise = XMVectorSplatY(harmonics) * (cosine * cosine) + XMVectorSplatW(sine * SmoothBC_BSTreeManager);
+        noise = XMVectorSplatY(harmonics) * (cosine * cosine) + XMVectorSplatW(sine * SmoothBC);
         break;
     }
     case WIND_TYPE_TURBULENT:
@@ -74,7 +74,7 @@ float GetWindNoise(float afTime, etWindType aeWindType)
         break;
     }
     default:
-        noise = XMVectorSplatW(PeriodicC_BSTreeManager);
+        noise = XMVectorSplatW(PeriodicC);
         break;
     }
     XMStoreFloat(&afTime, noise);

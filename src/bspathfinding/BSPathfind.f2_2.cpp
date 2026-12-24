@@ -1,88 +1,109 @@
 // Functions of bspathfinding/BSPathfind in the original source (src: PDB 1.10.155).
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3MATH_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <math.h>
 #include "NiPoint3.h"
+#include <math.h>
 
-// @f4 0x14248f460
-#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+// @f4 0x142490b90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_BSPathing_CheckCastSphere {
-
+namespace ns_BSPathing_ComputeFinalTangentForActor {
 #define NIPOINT3_SPECIAL_MEMBERS
-#define NIPOINT3COPY_SPECIAL_MEMBERS
-#define NIPOINT3OPS_SPECIAL_MEMBERS
-#define NIPOINT3MATH_SPECIAL_MEMBERS
 
-extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO_2;
-extern __declspec(thread) unsigned etMemContextS_2;
-class MemoryContext {
+extern __declspec(thread) unsigned etMemContextS;
+struct PathingMemoryContext {
   unsigned previous;
-
-public:
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x47; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  PathingMemoryContext() : previous(etMemContextS) { etMemContextS = 0x47; }
+  ~PathingMemoryContext() { etMemContextS = previous; }
 };
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
-  NiPoint3 Location;
-  void *pNavmesh, *pNavmeshes, *pCell;
-  unsigned short usTriangle;
-  unsigned char flags, clientData;
   BSPathingLocation() throw();
   BSPathingLocation(const BSPathingLocation &) throw();
   BSPathingLocation(const NiPoint3 &, const BSPathingLocation &) throw();
   ~BSPathingLocation() throw();
+  NiPoint3 Location;
+  const BSNavmeshInfo *pNavMesh;
+  const void *pNavMeshes;
+  BSPathingCell *spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags, uiClientData;
 };
+extern const NiPoint3 NiPoint3_UNIT_Z;
+static inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) {
+  return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+static inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) {
+  return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+static inline NiPoint3 operator*(const NiPoint3 &a, float scale) {
+  return NiPoint3(a.x * scale, a.y * scale, a.z * scale);
+}
+static inline float SqrLength(const NiPoint3 &p) {
+  return p.x * p.x + p.y * p.y + p.z * p.z;
+}
+static inline NiPoint3 UnitCross(const NiPoint3 &a, const NiPoint3 &b) {
+  NiPoint3 cross(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z,
+                 a.x * b.y - a.y * b.x);
+  float length = sqrtf(SqrLength(cross));
+  if (length > 1e-6f) {
+    float inv = 1.f / length;
+    cross.x *= inv;
+    cross.y *= inv;
+    cross.z *= inv;
+  } else {
+    cross.x = 0;
+    cross.y = 0;
+    cross.z = 0;
+  }
+  return cross;
+}
+static inline void AssignPoint(NiPoint3 &a, const NiPoint3 &b) {
+  a.x = b.x;
+  a.y = b.y;
+  a.z = b.z;
+}
 class BSPathing {
 public:
   struct CheckLineOfSightFilter;
-  bool CheckLineOfSight(BSPathingLocation &, const NiPoint3 &,
-                        BSPathingLocation *, CheckLineOfSightFilter *) throw();
-  bool Check(BSPathingLocation &start, BSPathingLocation &goal,
-             BSPathingLocation *out, CheckLineOfSightFilter *filter) {
-    MemoryContext scope;
-    return CheckLineOfSight(start, goal.Location, out, filter);
+  bool CheckLineOfSight(
+      BSPathingLocation &, const NiPoint3 &, BSPathingLocation *,
+      CheckLineOfSightFilter *) throw(); // Q14: nonthrowing path query
+  bool CheckLineOfSight(BSPathingLocation &start, const BSPathingLocation &goal,
+                        BSPathingLocation *hit) {
+    PathingMemoryContext context;
+    return CheckLineOfSight(start, goal.Location, hit, 0);
   }
-  bool CheckCastSphere(BSPathingLocation &, float, unsigned char, const NiPoint3 &);
+  NiPoint3 ComputeFinalTangentForActor(float, const BSPathingLocation &, float);
 };
-extern const char CheckSphereVisitor_vftable[];
-extern bool GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char(void *, unsigned short, int, const void *, unsigned char);
-struct CheckSphereVisitor {
-  const void *vtable;
-  NiPoint3 center;
-  float radius;
-  bool clear;
-  CheckSphereVisitor(const NiPoint3 &p, float r) : vtable(CheckSphereVisitor_vftable), center(p), radius(r), clear(true) {}
-};
-extern void ForEachEdgeWithinRadius_BSPathfind(decltype(GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char) &, BSPathingLocation &, float, unsigned char, CheckSphereVisitor &) throw();
-static inline bool CheckSphere(BSPathingLocation &location, float radius, unsigned char flags) {
-  CheckSphereVisitor visitor(location.Location, radius);
-  ForEachEdgeWithinRadius_BSPathfind(GatherOpenEdges_BSNavmesh_u_short_int_BSNavmeshTriangle_u_char, location, radius, flags, visitor);
-  return visitor.clear;
+// src: PC_PDB_2019 0x142490b90
+NiPoint3 BSPathing::ComputeFinalTangentForActor(
+    float afHeading, const BSPathingLocation &aLocation, float afRadius) {
+  PathingMemoryContext context;
+  NiPoint3 heading(sinf(afHeading), cosf(afHeading), 0);
+  BSPathingLocation startLoc(aLocation);
+  NiPoint3 origin(startLoc.Location.x, startLoc.Location.y,
+                  startLoc.Location.z);
+  NiPoint3 end = origin - heading * 256.0f;
+  BSPathingLocation retIntersection;
+  if (!CheckLineOfSight(startLoc, end, &retIntersection, 0))
+    AssignPoint(end, retIntersection.Location);
+  NiPoint3 direction = end - origin;
+  NiPoint3 side = UnitCross(direction, NiPoint3_UNIT_Z) * afRadius;
+  BSPathingLocation startLeft(origin - side, startLoc);
+  BSPathingLocation goalLeft(end - side, startLoc);
+  if (!CheckLineOfSight(startLeft, goalLeft, &retIntersection) &&
+      SqrLength(retIntersection.Location - startLeft.Location) <
+          SqrLength(direction))
+    AssignPoint(end, retIntersection.Location);
+  BSPathingLocation startRight(origin + side, startLoc);
+  BSPathingLocation goalRight(end + side, startLoc);
+  if (!CheckLineOfSight(startRight, goalRight, &retIntersection) &&
+      SqrLength(retIntersection.Location - startRight.Location) <
+          SqrLength(direction))
+    AssignPoint(end, retIntersection.Location);
+  return origin - end;
 }
-// src: PC_PDB_2019 0x14248f460
-bool BSPathing::CheckCastSphere(BSPathingLocation &aSphereCenter, float afRadius, unsigned char aucActorTraversalFlags, const NiPoint3 &aCastVector) {
-  MemoryContext scope;
-  BSPathingLocation goalLocation(aSphereCenter.Location + aCastVector, aSphereCenter);
-  if (!CheckSphere(aSphereCenter, afRadius, aucActorTraversalFlags) || !Check(aSphereCenter, goalLocation, 0, 0))
-    return false;
-  NiPoint3 offset = (goalLocation.Location - aSphereCenter.Location).UnitCross(NiPoint3_UNIT_Z) * afRadius;
-  BSPathingLocation startLeft(aSphereCenter.Location - offset, aSphereCenter);
-  BSPathingLocation goalLeft(goalLocation.Location - offset, goalLocation);
-  if (!Check(startLeft, goalLeft, 0, 0))
-    return false;
-  BSPathingLocation startRight(offset + aSphereCenter.Location, aSphereCenter);
-  BSPathingLocation goalRight(NiPoint3(offset.x + goalLocation.Location.x, offset.y + goalLocation.Location.y, offset.z + goalLocation.Location.z), goalLocation);
-  return Check(startRight, goalRight, 0, 0) && CheckSphere(goalLocation, afRadius, aucActorTraversalFlags);
-}
-}   // namespace ns_BSPathing_CheckCastSphere
-#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+}   // namespace ns_BSPathing_ComputeFinalTangentForActor
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

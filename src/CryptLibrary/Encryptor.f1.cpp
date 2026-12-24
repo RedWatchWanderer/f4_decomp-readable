@@ -5,13 +5,13 @@
 // @f4 0x142699360
 namespace ns_CryptLibrary_Encryptor_Decrypt {
 extern uint8_t aes_desc;
-extern uint8_t string_2981;
+extern uint8_t str_aes;
 
 extern "C" void register_cipher(void* data);
 extern "C" int find_cipher(void* data);
 extern "C" int ctr_start_2(int handle, void* source, void* context, int option, uint32_t flags, uint32_t length, uint8_t* output);
-int ctr_decrypt_2(void* target, void* target2, uint32_t value, uint8_t* output);
-extern "C" void ctr_done_2(uint8_t* output);
+int ctr_decrypt(void* target, void* target2, uint32_t value, uint8_t* output);
+extern "C" void ctr_done(uint8_t* output);
 
 int CryptLibrary_Encryptor_Decrypt(void* arg1, uint64_t arg2, void* arg3, uint64_t arg4, void* arg5)
 {
@@ -21,13 +21,13 @@ int CryptLibrary_Encryptor_Decrypt(void* arg1, uint64_t arg2, void* arg3, uint64
 
     register_cipher(&aes_desc);
 
-    if (ctr_start_2(find_cipher(&string_2981), arg5, arg3, (int)arg4, 0, 0x1000, buffer) != 0)
+    if (ctr_start_2(find_cipher(&str_aes), arg5, arg3, (int)arg4, 0, 0x1000, buffer) != 0)
         return 2;
 
-    if (ctr_decrypt_2(arg1, arg1, (uint32_t)arg2, buffer) != 0)
+    if (ctr_decrypt(arg1, arg1, (uint32_t)arg2, buffer) != 0)
         return 2;
 
-    ctr_done_2(buffer);
+    ctr_done(buffer);
     return 0;
 }
 }   // namespace ns_CryptLibrary_Encryptor_Decrypt
@@ -66,9 +66,9 @@ int register_cipher(const ltc_cipher_descriptor* descriptor);
 int find_cipher(const char* cipherName);
 extern "C" int ctr_start(int cipher, const unsigned char* iv, const unsigned char* key,
                          int keyLength, int rounds, int mode, symmetric_CTR* state);
-int ctr_encrypt_2(const unsigned char* input, unsigned char* output, unsigned long length,
+int ctr_encrypt(const unsigned char* input, unsigned char* output, unsigned long length,
                   symmetric_CTR* state);
-int ctr_done_2(symmetric_CTR* state);
+int ctr_done(symmetric_CTR* state);
 
 // src: reasoned from the AES descriptor and the in-place CTR call
 int TransformBufferWithAesCtr(unsigned char* buffer, size_t length, const unsigned char* key,
@@ -84,10 +84,10 @@ int TransformBufferWithAesCtr(unsigned char* buffer, size_t length, const unsign
                   bigEndianCounter, &state) != 0)
         return 2;
 
-    if (ctr_encrypt_2(buffer, buffer, static_cast<unsigned long>(length), &state) != 0)
+    if (ctr_encrypt(buffer, buffer, static_cast<unsigned long>(length), &state) != 0)
         return 2;
 
-    ctr_done_2(&state);
+    ctr_done(&state);
     return 0;
 }
 }   // namespace ns_CryptLibrary_Encryptor_Encrypt

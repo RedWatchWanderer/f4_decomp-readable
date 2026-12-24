@@ -6,22 +6,22 @@
 #include "BSTArray.h"
 
 // @f4 0x1426ba370
-namespace ns_bnet_LegalUtil_GenerateListRequiredUrl_2 {
+namespace ns_bnet_LegalUtil_GenerateListRequiredUrl_Legal {
 int RemapCodes8And11(int code);
 const char* bnet_LanguageEnumToString(int language);
 
-class Result_bnet_ListRequiredUrl
+class Result_bnet_ListRequiredUrl_Legal
 {
 public:
-	Result_bnet_ListRequiredUrl(void* a, int b, const char* lang, void* extra, int flag);
-	~Result_bnet_ListRequiredUrl();
+	Result_bnet_ListRequiredUrl_Legal(void* a, int b, const char* lang, void* extra, int flag);
+	~Result_bnet_ListRequiredUrl_Legal();
 
 	void* data;
 };
 
-Result_bnet_ListRequiredUrl bnet_LegalUtil_GenerateListRequiredUrl_2(void* a, int b, int code, void* extra, int flag)
+Result_bnet_ListRequiredUrl_Legal bnet_LegalUtil_GenerateListRequiredUrl_Legal(void* a, int b, int code, void* extra, int flag)
 {
 	const char* lang = bnet_LanguageEnumToString(RemapCodes8And11(code));
-	return Result_bnet_ListRequiredUrl(a, b, lang, extra, flag);
+	return Result_bnet_ListRequiredUrl_Legal(a, b, lang, extra, flag);
 }
-}   // namespace ns_bnet_LegalUtil_GenerateListRequiredUrl_2
+}   // namespace ns_bnet_LegalUtil_GenerateListRequiredUrl_Legal

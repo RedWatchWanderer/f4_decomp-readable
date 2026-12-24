@@ -1,16 +1,33 @@
 // Functions of bnet/Sequence in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include <stdint.h>
-#include <algorithm>
+#include <windows.h>
+#include <assert.h>
 #include <atomic>
+#include <new>
+#include <intrin.h>
+#include <algorithm>
 #include "BSSpinLock.h"
 #include <cstdint>
-#include <new>
 #include <utility>
 #include <stdarg.h>
 #include <cstdarg>
 #include <memory>
+
+// @f4 0x1425fbd80
+namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor {
+extern void* bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
+extern void* bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
+void bnet_Composite_bnet_ta_NonThreadSafe_ctor(void* apThis);
+
+void** bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor(void** apThis)
+{
+	bnet_Composite_bnet_ta_NonThreadSafe_ctor(apThis);
+	apThis[0] = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job;
+	apThis[3] = bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
+	return apThis;
+}
+}   // namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor
 
 // @f4 0x1425fc720
 namespace ns_bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump {
@@ -135,15 +152,15 @@ void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError(bnet::
 
 // @f4 0x1426165c0
 namespace ns_bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_ctor {
-extern void* bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable[];
-extern void* bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_2[];
+extern void* bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
+extern void* bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
 
 void** bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_ctor(void** apThis)
 {
 	bnet_Composite_bnet_ta_ThreadSafe_ctor(apThis);
-	apThis[0] = bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable;
-	apThis[3] = bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_2;
+	apThis[0] = bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_Job;
+	apThis[3] = bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
 	return apThis;
 }
 }   // namespace ns_bnet_Sequence_bnet_ta_ThreadSafe_bnet_ta_ErrorPropagation_ctor
@@ -166,15 +183,15 @@ public:
 };
 }
 
-struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
     uint8_t pad[0x40];
-    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 
 class JobQueueImpl : public bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> {
 public:
     uint64_t pad_08;
-    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor m_buffers[2];
+    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job m_buffers[2];
 };
 
 class _bnet_detail_Composite_dtor {

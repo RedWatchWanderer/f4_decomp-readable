@@ -13,7 +13,7 @@
 #include "BaseFormComponent.h"
 #include <new>
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class NiAVObject : public NiRefObject
 {
@@ -438,8 +438,8 @@ public:
 extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;   // ExteriorCellSingleton::pInstanceS
 
 extern bool bUseCombinedObjects_uValue_str;
-extern TESForm* pBoundMarker_2;
-extern TESForm* pRoomMarker_2;
+extern TESForm* pBoundMarker;
+extern TESForm* pRoomMarker;
 extern TESForm* pPortalMarker;
 
 class bhkWorld
@@ -523,8 +523,8 @@ public:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -595,7 +595,7 @@ void TESObjectCELL::AttachCombinedObjectArt()
                             {
                                 TESObjectREFR* pRef = static_cast<TESObjectREFR*>(pForm);
                                 TESForm* pBase = reinterpret_cast<TESForm*>(pRef->data.pObjectReference);
-                                if (pBase == pBoundMarker_2 || pBase == pRoomMarker_2)
+                                if (pBase == pBoundMarker || pBase == pRoomMarker)
                                 {
                                     NiPointer<BSMultiBoundNode> spMultiBound;
                                     KeyedScatterTable<ReferenceHandle, NiPointer<BSMultiBoundNode> >::Entry* pMB = TESObjectCELL_GetMultiboundRefMap()->Find(pRef->TESObjectREFR_GetHandle());

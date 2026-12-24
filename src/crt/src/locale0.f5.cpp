@@ -37,7 +37,7 @@ struct _Fac_tidy_reg_t
 };
 
 extern _Fac_node* Fac_head;
-void operator_delete_void(void*);
+void operator_delete_BGSAIWorldLocation(void*);
 
 static __forceinline void DestroyNode(_Fac_node* nodeptr, _Facet_base* facet)
 {
@@ -45,7 +45,7 @@ static __forceinline void DestroyNode(_Fac_node* nodeptr, _Facet_base* facet)
     if (result != nullptr)
         (&result->vtbl)[0]->destroy(result, 1);
 
-    operator_delete_void(nodeptr);
+    operator_delete_BGSAIWorldLocation(nodeptr);
 }
 
 void _Fac_tidy_reg_t::std_Fac_tidy_reg_t_dtor()
@@ -104,7 +104,7 @@ struct _Fac_tidy_reg_t
 };
 
 extern _Fac_node* Fac_head;
-void operator_delete_void(void*);
+void operator_delete_BGSAIWorldLocation(void*);
 
 static __forceinline void DestroyNode(_Fac_node* nodeptr, _Facet_base* facet)
 {
@@ -112,7 +112,7 @@ static __forceinline void DestroyNode(_Fac_node* nodeptr, _Facet_base* facet)
     if (result != nullptr)
         (&result->vtbl)[0]->destroy(result, 1);
 
-    operator_delete_void(nodeptr);
+    operator_delete_BGSAIWorldLocation(nodeptr);
 }
 
 void _Fac_tidy_reg_t::atexit_std_Fac_tidy_reg()

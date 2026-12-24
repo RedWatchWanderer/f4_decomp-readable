@@ -90,7 +90,7 @@ struct Source { char unk00[0x120]; char kField[1]; };
 extern ManagerBase* bnet_g_bnet;
 Source* bnet_LegalDocument_CreateDownloader(void* a, void* b) throw();
 Delegate* bnet_impl_UniquePtrFactory_Create_bnet_Job(Delegate* apDelegate, void* aValue) throw();
-void bnet_AsyncOperationProxy_ctor(void* a, void* b) throw();
+void bnet_AsyncOperationProxy_ctor_Observable(void* a, void* b) throw();
 // src: PC_PDB_2019 0x1426bb1d0
 void* bnet_LegalDocument_DownloadContent(void* a, void* b, void* c)
 {
@@ -100,7 +100,7 @@ void* bnet_LegalDocument_DownloadContent(void* a, void* b, void* c)
     ManagerBase* m = bnet_g_bnet;
     Delegate* d = bnet_impl_UniquePtrFactory_Create_bnet_Job(&e.kDelegate, p);
     m->kSink.Process(d);
-    bnet_AsyncOperationProxy_ctor(b, p ? (void*)p->kField : 0);
+    bnet_AsyncOperationProxy_ctor_Observable(b, p ? (void*)p->kField : 0);
     return b;
 }
 }   // namespace ns_bnet_LegalDocument_DownloadContent
@@ -317,19 +317,19 @@ void LegalDocument::OnChunkDownloaded(unsigned __int64 uiOperationId, UniquePtr<
 }   // namespace ns_bnet_LegalDocument_OnChunkDownloaded
 
 // @f4 0x1426db120
-namespace ns_bnet_LegalDocument_ctor {
-struct FixedString_1426a9130 {
+namespace ns_bnet_LegalDocument_ctor_int {
+struct FixedStringCopy {
     uint64_t align;
     uint8_t data[0x60];
-    FixedString_1426a9130(FixedString_1426a9130&&);
-    ~FixedString_1426a9130();
+    FixedStringCopy(FixedStringCopy&&);
+    ~FixedStringCopy();
 };
 
-struct FixedString_1426a90a0 {
+struct LocalFixedString {
     uint64_t align;
     uint8_t data[0x40];
-    FixedString_1426a90a0(FixedString_1426a90a0&&);
-    ~FixedString_1426a90a0();
+    LocalFixedString(LocalFixedString&&);
+    ~LocalFixedString();
 };
 
 namespace bnet {
@@ -351,11 +351,11 @@ public:
 } // namespace bnet
 
 // src: reasoned name 0x1426db120
-struct _bnet_LegalDocument_ctor {
+struct _bnet_LegalDocument_ctor_int {
     uint32_t m_unk00;
-    FixedString_1426a9130 m_str08;
+    FixedStringCopy m_str08;
     bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> > m_str70;
-    FixedString_1426a90a0 m_strB0;
+    LocalFixedString m_strB0;
     uint64_t m_unkF8;
     uint64_t m_unk100;
     uint8_t m_unk108;
@@ -363,22 +363,22 @@ struct _bnet_LegalDocument_ctor {
     uint64_t m_unk118;
     uint64_t m_unk120;
 
-    _bnet_LegalDocument_ctor(
+    _bnet_LegalDocument_ctor_int(
         uint32_t a1,
-        FixedString_1426a9130&& a2,
+        FixedStringCopy&& a2,
         bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >&& a3,
-        FixedString_1426a90a0&& a4);
+        LocalFixedString&& a4);
 };
 
-_bnet_LegalDocument_ctor::_bnet_LegalDocument_ctor(
+_bnet_LegalDocument_ctor_int::_bnet_LegalDocument_ctor_int(
     uint32_t a1,
-    FixedString_1426a9130&& a2,
+    FixedStringCopy&& a2,
     bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >&& a3,
-    FixedString_1426a90a0&& a4)
+    LocalFixedString&& a4)
     : m_unk00(a1)
-    , m_str08(static_cast<FixedString_1426a9130&&>(a2))
+    , m_str08(static_cast<FixedStringCopy&&>(a2))
     , m_str70(static_cast<bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >&&>(a3))
-    , m_strB0(static_cast<FixedString_1426a90a0&&>(a4))
+    , m_strB0(static_cast<LocalFixedString&&>(a4))
     , m_unkF8(0)
     , m_unk100(0)
     , m_unk108(0)
@@ -387,10 +387,10 @@ _bnet_LegalDocument_ctor::_bnet_LegalDocument_ctor(
     , m_unk120(0)
 {
 }
-}   // namespace ns_bnet_LegalDocument_ctor
+}   // namespace ns_bnet_LegalDocument_ctor_int
 
 // @f4 0x1426db1b0
-namespace ns_bnet_LegalDocument_ctor_bnet_LegalDocument {
+namespace ns_bnet_LegalDocument_ctor {
 // A record's move constructor: three strings moved through their (out-of-line) base move constructors, two owned
 // buffers handed over, the rest copied. bnet's strings are thin derived types whose inline move constructor forwards
 // to the base; that forwarding is what makes cl set up the destination before the source.
@@ -402,19 +402,19 @@ public: FixedString(FixedString&& other); ~FixedString(); __int64 data[0x40 / 8]
 template <int N, int A, int B, class Alloc> class FixedString : public _detail::FixedString<char, N, A, B, Alloc> {
 public: FixedString(FixedString&& other) : _detail::FixedString<char, N, A, B, Alloc>(static_cast<_detail::FixedString<char, N, A, B, Alloc>&&>(other)) {} };
 } }
-struct FixedString_1426a9130 { __int64 data[0x68 / 8]; FixedString_1426a9130(FixedString_1426a9130&& other); ~FixedString_1426a9130(); };
-struct FixedString_1426a90a0 { __int64 data[0x48 / 8]; FixedString_1426a90a0(FixedString_1426a90a0&& other); ~FixedString_1426a90a0(); };
+struct FixedStringCopy { __int64 data[0x68 / 8]; FixedStringCopy(FixedStringCopy&& other); ~FixedStringCopy(); };
+struct LocalFixedString { __int64 data[0x48 / 8]; LocalFixedString(LocalFixedString&& other); ~LocalFixedString(); };
 struct Buffer { void* begin; void* end;
   Buffer(Buffer&& other) : begin(other.begin), end(other.end) { other.begin = 0; other.end = 0; } };
 // A string type that moves through its base's move constructor.
 template <class Base> struct Moved : Base {
   Moved(Moved&& other) : Base(static_cast<Base&&>(other)) {} };
-template <class T> inline T&& move_1426db1b0(T& v) { return static_cast<T&&>(v); }
+template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 struct Record {
   int id;
-  Moved<FixedString_1426a9130> name;
+  Moved<FixedStringCopy> name;
   bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > tag;
-  Moved<FixedString_1426a90a0> path;
+  Moved<LocalFixedString> path;
   Buffer first;
   bool flag;
   Buffer second;
@@ -422,8 +422,8 @@ struct Record {
   Record(Record&& other);
 };
 Record::Record(Record&& other)
-  : id(other.id), name(move_1426db1b0(other.name)), tag(move_1426db1b0(other.tag)), path(move_1426db1b0(other.path)),
-    first(move_1426db1b0(other.first)), flag(other.flag), second(move_1426db1b0(other.second)), extra(other.extra)
+  : id(other.id), name(LocalMove(other.name)), tag(LocalMove(other.tag)), path(LocalMove(other.path)),
+    first(LocalMove(other.first)), flag(other.flag), second(LocalMove(other.second)), extra(other.extra)
 {
 }
-}   // namespace ns_bnet_LegalDocument_ctor_bnet_LegalDocument
+}   // namespace ns_bnet_LegalDocument_ctor

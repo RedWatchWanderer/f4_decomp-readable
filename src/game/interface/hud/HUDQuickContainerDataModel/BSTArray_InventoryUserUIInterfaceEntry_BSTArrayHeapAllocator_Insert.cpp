@@ -62,11 +62,11 @@ namespace InventoryInterface
     };
 }
 
-void InventoryInterface_Handle_ctor_InventoryInterface_Handle(InventoryInterface::Handle* apThis, const InventoryInterface::Handle& arHandle) throw();
+void InventoryInterface_Handle_ctor_BGSInventoryInterface(InventoryInterface::Handle* apThis, const InventoryInterface::Handle& arHandle) throw();
 
 inline InventoryInterface::Handle::Handle(const Handle& arHandle)
 {
-    InventoryInterface_Handle_ctor_InventoryInterface_Handle(this, arHandle);
+    InventoryInterface_Handle_ctor_BGSInventoryInterface(this, arHandle);
 }
 
 class InventoryUserUIInterfaceEntry

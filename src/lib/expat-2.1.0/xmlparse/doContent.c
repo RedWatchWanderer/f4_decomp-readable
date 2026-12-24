@@ -518,7 +518,7 @@ struct XML_ParserStruct {
 #define XML_ENCODE_MAX 4
 #define MUST_CONVERT(enc, s) (!(enc)->isUtf8)
 #define XML_T(x) x
-#define XmlEncode XmlUtf8Encode_2
+#define XmlEncode XmlUtf8Encode
 
 #define ASCII_A 0x41
 #define ASCII_B 0x42
@@ -624,7 +624,6 @@ ATTRIBUTE_ID *getAttributeId(XML_Parser parser, const ENCODING *enc, const char 
 int setElementTypePrefix(XML_Parser parser, ELEMENT_TYPE *elementType);
 NAMED *lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize);   /* lookup */
 #define lookup lookup_2
-#define storeAtts storeAtts_2
 static enum XML_Error addBinding(XML_Parser parser, PREFIX *prefix, const ATTRIBUTE_ID *attId, const XML_Char *uri, BINDING **bindingsPtr);
 static enum XML_Error
 storeAtts(XML_Parser parser, const ENCODING *enc,
@@ -1072,7 +1071,7 @@ addBinding(XML_Parser parser, PREFIX *prefix, const ATTRIBUTE_ID *attId,
   return XML_ERROR_NONE;
 }
 /* callees (stock names where the symbol map has them, FUN_<addr> otherwise) */
-int XmlUtf8Encode_2(int c, char *buf);   /* XmlUtf8Encode */
+int XmlUtf8Encode(int c, char *buf);   /* XmlUtf8Encode */
 void reportDefault(XML_Parser parser, const ENCODING *enc, const char *start, const char *end);
 char *poolStoreString(STRING_POOL *pool, const ENCODING *enc, const char *ptr, const char *end);
 void poolClear(STRING_POOL *pool);
@@ -1082,17 +1081,14 @@ enum XML_Error epilogProcessor(XML_Parser parser, const char *s, const char *end
 enum XML_Error cdataSectionProcessor_2(XML_Parser parser, const char *s, const char *end, const char **nextPtr);  /* cdataSectionProcessor */
 NAMED *lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize);   /* lookup */
 const XML_Char *getContext_2(XML_Parser parser);   /* getContext */
-int reportProcessingInstruction_2(XML_Parser parser, const ENCODING *enc, const char *start, const char *end);   /* reportProcessingInstruction */
-int reportComment_2(XML_Parser parser, const ENCODING *enc, const char *start, const char *end);   /* reportComment */
+int reportProcessingInstruction(XML_Parser parser, const ENCODING *enc, const char *start, const char *end);   /* reportProcessingInstruction */
+int reportComment(XML_Parser parser, const ENCODING *enc, const char *start, const char *end);   /* reportComment */
 #define cdataSectionProcessor cdataSectionProcessor_2
 #define lookup lookup_2
 #define getContext getContext_2
-#define storeAtts storeAtts_2
-#define reportProcessingInstruction reportProcessingInstruction_2
-#define reportComment reportComment_2
 
 enum XML_Error
-doContent_2(XML_Parser parser,
+doContent(XML_Parser parser,
           int startTagLevel,
           const ENCODING *enc,
           const char *s,

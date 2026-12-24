@@ -1,319 +1,329 @@
 // Functions of bspathfinding/BSNavmeshMath in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include <xmmintrin.h>
 #include <math.h>
 
-// @f4 0x1424c6560
-namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3_NiPoint3_NiPoint3_NiPoint3_float_float_float {
-class BSNavmeshMath
-{
-public:
-    static bool IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3 const& aTriVert2Loc, NiPoint3 const& aTriVert3Loc, NiPoint3 const& aLocation, float& afZDiff, float afMaxZdistAbove, float afMaxZdistBelow);
-};
-
-extern float real_3f800000;
-
-// src: PC_PDB_2019 0x1424c6560
-bool BSNavmeshMath::IsPointInsideTriangle(NiPoint3 const& aTriVert1Loc, NiPoint3 const& aTriVert2Loc, NiPoint3 const& aTriVert3Loc, NiPoint3 const& aLocation, float& afZDiff, float afMaxZdistAbove, float afMaxZdistBelow)
-{
-    float y0 = aTriVert1Loc.y;
-    float x0 = aTriVert1Loc.x;
-    float y2 = aTriVert2Loc.y;
-    float x2 = aTriVert2Loc.x;
-    float y3 = aTriVert3Loc.y;
-    float x3 = aTriVert3Loc.x;
-
-    float area = (x2 - x0) * (y3 - y0) - (x3 - x0) * (y2 - y0);
-    if (area == 0.0f)
-        return false;
-
-    float x1 = aLocation.x;
-    float y1 = aLocation.y;
-    float dx2 = x2 - x1;
-    float dx3 = x3 - x1;
-    float dy2 = y2 - y1;
-    float dy3 = y3 - y1;
-    float invArea = real_3f800000 / area;
-
-    float w0 = (dy3 * dx2 - dy2 * dx3) * invArea;
-    if (!(w0 >= 0.0f))
-        return false;
-
-    float dy0 = y0 - y1;
-    float dx0 = x0 - x1;
-    float w1 = (dy0 * dx3 - dx0 * dy3) * invArea;
-    if (!(w1 >= 0.0f))
-        return false;
-
-    float w2 = (dx0 * dy2 - dy0 * dx2) * invArea;
-    if (!(w2 >= 0.0f))
-        return false;
-
-    float z = aLocation.z - (w1 * aTriVert2Loc.z + w0 * aTriVert1Loc.z + w2 * aTriVert3Loc.z);
-    if (z > afMaxZdistAbove)
-        return false;
-
-    float lower = -afMaxZdistBelow;
-    if (!(z >= lower))
-        return false;
-
-    afZDiff = z;
-    return true;
-}
-}   // namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3_NiPoint3_NiPoint3_NiPoint3_float_float_float
-
-// @f4 0x1424c66e0
-namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3A_NiPoint3A_NiPoint3A_NiPoint3A_float_float_float {
-class __declspec(align(16)) NiPoint3A {
-public:
-  float x, y, z, w;
-  __m128 Get() const { return _mm_load_ps(&x); }
-};
-
-extern const NiPoint3A ZeroVectorSC;
-
-static __forceinline __m128 Cross2D(__m128 aU, __m128 aV) {
-  __m128 prod = _mm_mul_ps(_mm_shuffle_ps(aV, aV, 0x11), aU);
-  prod = _mm_sub_ss(prod, _mm_shuffle_ps(prod, prod, 0x55));
-  return _mm_shuffle_ps(prod, prod, 0);
-}
-
-static __forceinline bool Equal2D(__m128 aA, __m128 aB) {
-  return (_mm_movemask_ps(_mm_cmpeq_ps(aA, aB)) & 3) == 3;
-}
-
-static __forceinline bool LessEqual2D(__m128 aA, __m128 aB) {
-  return (_mm_movemask_ps(_mm_cmple_ps(aA, aB)) & 3) == 3;
-}
+// @f4 0x1424c5a50
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_BSNavmeshMath_TriTriIntersectionLine {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 
 class BSNavmeshMath {
 public:
-  static bool IsPointInsideTriangle(const NiPoint3A &arTriPos0, const NiPoint3A &arTriPos1,
-                                    const NiPoint3A &arTriPos2, const NiPoint3A &arPoint,
-                                    float &arOUTZDiff, float aMaxDistAbove, float aMaxDistBelow);
+  static bool ComputeIntervalIntersectionLine(float const *const aV0, float const *const aV1, float const *const aV2,
+                                              float afVp0, float afVp1, float afVp2, float afD0, float afD1,
+                                              float afD2, float afD0D1, float afD0D2, float *apIsect0,
+                                              float *apIsect1, float *const aIntersection0,
+                                              float *const aIntersection1);
+  static bool TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &aV1, const NiPoint3 &aV2,
+                                     const NiPoint3 &aU0, const NiPoint3 &aU1, const NiPoint3 &aU2,
+                                     NiPoint3 &aIsect0a, NiPoint3 &aIsect0b);
 };
 
-// src: PC_PDB_2019 0x1424c66e0
-bool BSNavmeshMath::IsPointInsideTriangle(const NiPoint3A &arTriPos0, const NiPoint3A &arTriPos1,
-                                          const NiPoint3A &arTriPos2, const NiPoint3A &arPoint,
-                                          float &arOUTZDiff, float aMaxDistAbove, float aMaxDistBelow) {
-  __m128 zero = ZeroVectorSC.Get();
-  __m128 p0 = arTriPos0.Get();
-  __m128 p1 = arTriPos1.Get();
-  __m128 p2 = arTriPos2.Get();
-  __m128 denom = Cross2D(_mm_sub_ps(p1, p0), _mm_sub_ps(p2, p0));
-  if (!Equal2D(denom, zero)) {
-    __m128 point = arPoint.Get();
-    __m128 toP2 = _mm_sub_ps(p2, point);
-    __m128 toP1 = _mm_sub_ps(p1, point);
-    __m128 w0 = _mm_div_ps(Cross2D(toP1, toP2), denom);
-    if (LessEqual2D(zero, w0)) {
-      __m128 toP0 = _mm_sub_ps(p0, point);
-      __m128 w1 = _mm_div_ps(Cross2D(toP2, toP0), denom);
-      if (LessEqual2D(zero, w1)) {
-        __m128 w2 = _mm_div_ps(Cross2D(toP0, toP1), denom);
-        if (LessEqual2D(zero, w2)) {
-          __m128 surface =
-              _mm_add_ps(_mm_add_ps(_mm_mul_ps(w2, p2), _mm_mul_ps(w1, p1)), _mm_mul_ps(w0, p0));
-          __m128 diff = _mm_sub_ps(arPoint.Get(), surface);
-          float zDiff = _mm_cvtss_f32(_mm_shuffle_ps(diff, diff, 0xaa));
-          arOUTZDiff = zDiff;
-          if (zDiff < -aMaxDistBelow || zDiff > aMaxDistAbove)
-            return false;
-          return true;
-        }
-        return false;
-      }
+static inline void CopyPoint(NiPoint3 &dest, const NiPoint3 &src) {
+  dest.x = src.x;
+  dest.y = src.y;
+  dest.z = src.z;
+}
+
+// src: PC_PDB_2019 0x1424c5a50
+bool BSNavmeshMath::TriTriIntersectionLine(const NiPoint3 &aV0, const NiPoint3 &aV1, const NiPoint3 &aV2,
+                                           const NiPoint3 &aU0, const NiPoint3 &aU1, const NiPoint3 &aU2,
+                                           NiPoint3 &aIsect0a, NiPoint3 &aIsect0b) {
+  // The vertex copies go out of scope before the endpoints are sorted.
+  NiPoint3 U0;
+  NiPoint3 U1;
+  NiPoint3 U2;
+  float du0;
+  float du1;
+  float du2;
+  float du0du1;
+  float du0du2;
+  float a;
+  float b;
+  float c;
+  float max;
+  int index;
+  float sect1[2];
+  NiPoint3 intersectionA2;
+  NiPoint3 intersectionA1;
+  {
+    NiPoint3 V0;
+    CopyPoint(V0, aV0);
+    NiPoint3 V1;
+    CopyPoint(V1, aV1);
+    NiPoint3 V2;
+    CopyPoint(V2, aV2);
+    U0.x = aU0.x;
+    U0.y = aU0.y;
+    U0.z = aU0.z;
+    U1.x = aU1.x;
+    U1.y = aU1.y;
+    U1.z = aU1.z;
+    U2.x = aU2.x;
+    U2.y = aU2.y;
+    U2.z = aU2.z;
+
+    // Project the U vertices onto the normal of triangle V.
+    const float v0y = V0.y;
+    NiPoint3 E1;
+    NiPoint3 E2;
+    E1.x = V1.x - V0.x;
+    E1.y = V1.y - v0y;
+    E1.z = V1.z - V0.z;
+    E2.x = V2.x - V0.x;
+    E2.y = V2.y - v0y;
+    E2.z = V2.z - V0.z;
+    NiPoint3 N1;
+    N1.x = E1.y * E2.z - E1.z * E2.y;
+    N1.y = E1.z * E2.x - E1.x * E2.z;
+    N1.z = E1.x * E2.y - E1.y * E2.x;
+    float fLength = sqrtf(N1.x * N1.x + N1.y * N1.y + N1.z * N1.z);
+    if (fLength == 0.0f)
       return false;
+    float fRecip = 1.0f / fLength;
+    N1.x *= fRecip;
+    N1.y *= fRecip;
+    N1.z *= fRecip;
+    float d1 = -(N1.x * V0.x + N1.y * V0.y + N1.z * V0.z);
+
+    du0 = N1.x * U0.x + N1.y * U0.y + N1.z * U0.z + d1;
+    du1 = N1.x * U1.x + N1.y * U1.y + N1.z * U1.z + d1;
+    du2 = N1.x * U2.x + N1.y * U2.y + N1.z * U2.z + d1;
+    if (fabsf(du0) < 0.0001f)
+      du0 = 0.0f;
+    if (fabsf(du1) < 0.0001f)
+      du1 = 0.0f;
+    if (fabsf(du2) < 0.0001f)
+      du2 = 0.0f;
+    du0du1 = du0 * du1;
+    du0du2 = du0 * du2;
+    if (du0du1 > 0.0f && du0du2 > 0.0f)
+      return false;
+
+    // Repeat with the triangles exchanged.
+    E1.x = U1.x - U0.x;
+    E1.y = U1.y - U0.y;
+    E1.z = U1.z - U0.z;
+    E2.x = U2.x - U0.x;
+    E2.y = U2.y - U0.y;
+    E2.z = U2.z - U0.z;
+    NiPoint3 N2;
+    N2.x = E1.y * E2.z - E1.z * E2.y;
+    N2.y = E1.z * E2.x - E1.x * E2.z;
+    N2.z = E1.x * E2.y - E1.y * E2.x;
+    fLength = sqrtf(N2.x * N2.x + N2.y * N2.y + N2.z * N2.z);
+    if (fLength == 0.0f)
+      return false;
+    fRecip = 1.0f / fLength;
+    N2.x *= fRecip;
+    N2.y *= fRecip;
+    N2.z *= fRecip;
+    float d2 = -(N2.x * U0.x + N2.y * U0.y + N2.z * U0.z);
+
+    float dv0 = N2.x * V0.x + N2.y * V0.y + N2.z * V0.z + d2;
+    float dv1 = N2.x * V1.x + N2.y * V1.y + N2.z * V1.z + d2;
+    float dv2 = N2.x * V2.x + N2.y * V2.y + N2.z * V2.z + d2;
+    if (fabsf(dv0) < 0.0001f)
+      dv0 = 0.0f;
+    if (fabsf(dv1) < 0.0001f)
+      dv1 = 0.0f;
+    if (fabsf(dv2) < 0.0001f)
+      dv2 = 0.0f;
+    float dv0dv1 = dv0 * dv1;
+    float dv0dv2 = dv0 * dv2;
+    if (dv0dv1 > 0.0f && dv0dv2 > 0.0f)
+      return false;
+
+    // Coplanar triangles have no single intersection line.
+    if (du0du1 == 0.0f && du0du2 == 0.0f && dv0dv1 == 0.0f && dv0dv2 == 0.0f)
+      return false;
+
+    // Project each interval onto the dominant axis of the intersection line.
+    NiPoint3 D;
+    D.x = N1.y * N2.z - N1.z * N2.y;
+    D.y = N1.z * N2.x - N1.x * N2.z;
+    D.z = N1.x * N2.y - N1.y * N2.x;
+    a = fabsf(D.x);
+    b = fabsf(D.y);
+    c = fabsf(D.z);
+    max = a;
+    index = 0;
+    if (b > max) {
+      max = b;
+      index = 1;
     }
-    return false;
+    if (c > max)
+      index = 2;
+
+    if (ComputeIntervalIntersectionLine(&V0.x, &V1.x, &V2.x, (&aV0.x)[index], (&aV1.x)[index], (&aV2.x)[index], dv0,
+                                        dv1, dv2, dv0dv1, dv0dv2, &sect1[0], &sect1[1], &intersectionA1.x,
+                                        &intersectionA2.x))
+      return false;
   }
-  return false;
+  {
+    float sect2[2];
+    NiPoint3 intersectionB2;
+    NiPoint3 intersectionB1;
+    ComputeIntervalIntersectionLine(&U0.x, &U1.x, &U2.x, (&aU0.x)[index], (&aU1.x)[index], (&aU2.x)[index], du0, du1,
+                                    du2, du0du1, du0du2, &sect2[0], &sect2[1], &intersectionB1.x, &intersectionB2.x);
 
-}
-}   // namespace ns_BSNavmeshMath_IsPointInsideTriangle_NiPoint3A_NiPoint3A_NiPoint3A_NiPoint3A_float_float_float
-
-// @f4 0x1424c6880
-namespace ns_BSNavmeshMath_SegmentPlaneIntersection {
-class NiPoint3
-{
-public:
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float Dot(const NiPoint3& rhs) const
-    {
-        return x * rhs.x + y * rhs.y + z * rhs.z;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
-class BSNavmeshMath
-{
-public:
-    static int SegmentPlaneIntersection(const NiPoint3& start, const NiPoint3& end,
-                                        const NiPoint3& planePoint, const NiPoint3& normal,
-                                        NiPoint3* intersection);
-};
-
-// src: reasoned (intersection of a segment with the plane through planePoint)
-int BSNavmeshMath::SegmentPlaneIntersection(const NiPoint3& start, const NiPoint3& end,
-                                            const NiPoint3& planePoint, const NiPoint3& normal,
-                                            NiPoint3* intersection)
-{
-    NiPoint3 direction = end - start;
-    const NiPoint3 offset = start - planePoint;
-    const float denominator = direction.Dot(normal);
-    const float numerator = -offset.Dot(normal);
-    if (fabsf(denominator) < 1.0e-7f) {
-        return numerator == 0.0f ? -1 : 0;
-    }
-
-    const float t = numerator / denominator;
-    if (t >= 0.0f && t <= 1.0f) {
-        direction *= t;
-        direction += start;
-        *intersection = direction;
-        return 1;
-    }
-    return 0;
-}
-}   // namespace ns_BSNavmeshMath_SegmentPlaneIntersection
-
-// @f4 0x1424c69e0
-namespace ns_BSNavmeshMath_ClosestPointsBetweenLines {
-struct NavPoint3 {
-    float x, y, z;
-    NavPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NavPoint3& operator=(const NavPoint3& p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-
-    NavPoint3 operator-(const NavPoint3& rhs) const {
-        return NavPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NavPoint3 operator+(const NavPoint3& rhs) const {
-        return NavPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NavPoint3 operator*(float scale) const {
-        return NavPoint3(x * scale, y * scale, z * scale);
-    }
-
-    float Dot(const NavPoint3& other) const {
-        return x * other.x + y * other.y + z * other.z;
-    }
-};
-
-// src: reasoned from the closest-point equations for two lines
-void ClosestPointsOnNavLines(const NavPoint3& a, const NavPoint3& b, const NavPoint3& c,
-                             const NavPoint3& d, NavPoint3& firstPoint, NavPoint3& secondPoint)
-{
-    NavPoint3 u = b - a;
-    NavPoint3 v = d - c;
-    NavPoint3 w = a - c;
-    float uu = u.Dot(u);
-    float uv = u.Dot(v);
-    float vv = v.Dot(v);
-    float uw = u.Dot(w);
-    float vw = v.Dot(w);
-    float determinant = uu * vv - uv * uv;
-    float s, t;
-    if (determinant < 1.0e-7f) {
-        s = 0.0f;
-        t = uv > vv ? uw / uv : vw / vv;
+    int smallest1;
+    if (sect1[0] > sect1[1]) {
+      float t = sect1[0];
+      sect1[0] = sect1[1];
+      sect1[1] = t;
+      smallest1 = 1;
     } else {
-        float inverse = 1.0f / determinant;
-        s = (uv * vw - vv * uw) * inverse;
-        t = (uu * vw - uv * uw) * inverse;
+      smallest1 = 0;
     }
-    firstPoint = a + u * s;
-    secondPoint = c + v * t;
+    int smallest2;
+    if (sect2[0] > sect2[1]) {
+      float t = sect2[0];
+      sect2[0] = sect2[1];
+      sect2[1] = t;
+      smallest2 = 1;
+    } else {
+      smallest2 = 0;
+    }
+
+    if (sect1[1] < sect2[0] || sect2[1] < sect1[0])
+      return false;
+    if (sect1[0] == sect1[1]) {
+      if (intersectionA1.x == intersectionA2.x &&
+          intersectionA1.y == intersectionA2.y &&
+          intersectionA1.z == intersectionA2.z)
+        return false;
+    }
+    if (sect2[0] == sect2[1]) {
+      if (intersectionB1.x == intersectionB2.x &&
+          intersectionB1.y == intersectionB2.y &&
+          intersectionB1.z == intersectionB2.z)
+        return false;
+    }
+
+    NiPoint3 AA0;
+    NiPoint3 AA1;
+    if (smallest1 != 0) {
+      CopyPoint(AA0, intersectionA2);
+      CopyPoint(AA1, intersectionA1);
+    } else {
+      CopyPoint(AA0, intersectionA1);
+      CopyPoint(AA1, intersectionA2);
+    }
+    NiPoint3 BB0;
+    NiPoint3 BB1;
+    if (smallest2 != 0) {
+      CopyPoint(BB0, intersectionB2);
+      CopyPoint(BB1, intersectionB1);
+    } else {
+      CopyPoint(BB0, intersectionB1);
+      CopyPoint(BB1, intersectionB2);
+    }
+
+    if (sect2[0] < sect1[0]) {
+      CopyPoint(aIsect0a, AA0);
+      if (sect2[1] < sect1[1])
+        CopyPoint(aIsect0b, BB1);
+      else
+        CopyPoint(aIsect0b, AA1);
+      return true;
+    }
+    if (sect2[0] > sect1[0]) {
+      CopyPoint(aIsect0a, BB0);
+      if (sect1[1] < sect2[1])
+        CopyPoint(aIsect0b, AA1);
+      else
+        CopyPoint(aIsect0b, BB1);
+      return true;
+    }
+    if (sect2[1] < sect1[1]) {
+      CopyPoint(aIsect0a, BB0);
+      CopyPoint(aIsect0b, BB1);
+      return true;
+    }
+    if (sect2[1] > sect1[1]) {
+      CopyPoint(aIsect0a, AA0);
+      CopyPoint(aIsect0b, AA1);
+      return true;
+    }
+
+    // The intervals coincide. Break ties along the other two axes.
+    bool bFoundA = false;
+    bool bFoundB = false;
+    if (AA0 == BB0) {
+      aIsect0a = AA0;
+      bFoundA = true;
+    }
+    if (AA1 == BB1) {
+      aIsect0b = AA1;
+      bFoundB = true;
+    }
+    if (bFoundA && bFoundB)
+      return true;
+
+    int i1;
+    int i2 = 0;
+    switch (index) {
+    case 0:
+      if (b < c) {
+        i1 = 2;
+        i2 = 1;
+      } else {
+        i1 = 1;
+        i2 = 2;
+      }
+      break;
+    case 1:
+      if (a < c) {
+        i1 = 2;
+        i2 = 0;
+      } else {
+        i1 = 0;
+        i2 = 2;
+      }
+      break;
+    case 2:
+      if (a < b) {
+        i1 = 1;
+        i2 = 0;
+      } else {
+        i1 = 0;
+        i2 = 1;
+      }
+      break;
+    default:
+      i1 = 0;
+      break;
+    }
+
+    float fAA0 = (&AA0.x)[i1];
+    float fAA1 = (&AA1.x)[i1];
+    float fBB0 = (&BB0.x)[i1];
+    float fBB1 = (&BB1.x)[i1];
+    if (!bFoundA) {
+      if (fBB0 < fAA0)
+        aIsect0a = AA0;
+      else if (fBB0 > fAA0)
+        aIsect0a = BB0;
+      else if ((&BB0.x)[i2] < (&AA0.x)[i2])
+        aIsect0a = AA0;
+      else
+        aIsect0a = BB0;
+    }
+    if (!bFoundB) {
+      if (fAA1 < fBB1)
+        aIsect0b = AA1;
+      else if (fAA1 > fBB1)
+        aIsect0b = BB1;
+      else if ((&AA1.x)[i2] < (&BB1.x)[i2])
+        aIsect0b = AA1;
+      else
+        aIsect0b = BB1;
+    }
+    return true;
+  }
 }
-}   // namespace ns_BSNavmeshMath_ClosestPointsBetweenLines
-
-// @f4 0x1424c6c40
-namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint2_NiPoint2_NiPoint2_NiPoint2_NiPoint2 {
-struct NavPoint2 {
-    float x, y;
-
-    NavPoint2& operator-=(const NavPoint2& other) {
-        x -= other.x;
-        y -= other.y;
-        return *this;
-    }
-
-    NavPoint2& operator+=(const NavPoint2& other) {
-        x += other.x;
-        y += other.y;
-        return *this;
-    }
-
-    NavPoint2 operator+(const NavPoint2& rhs) const {
-        NavPoint2 copy(*this);
-        copy += rhs;
-        return copy;
-    }
-    NavPoint2 operator-(const NavPoint2& rhs) const {
-        NavPoint2 copy(*this);
-        copy -= rhs;
-        return copy;
-    }
-    NavPoint2 operator*(float factor) const {
-        NavPoint2 scaled = *this;
-        scaled.x *= factor;
-        scaled.y *= factor;
-        return scaled;
-    }
-};
-
-static inline float twiceArea(const NavPoint2& a, const NavPoint2& b, const NavPoint2& c) {
-    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-}
-
-bool BSNavmeshMath_Find2DIntersection_NiPoint2_NiPoint2_NiPoint2_NiPoint2_NiPoint2(const NavPoint2& a, const NavPoint2& b, const NavPoint2& c, const NavPoint2& d,
-                   NavPoint2& result) {
-    float sideD = twiceArea(d, a, b);
-    float sideC = twiceArea(c, a, b);
-    if (sideC * sideD < 0.0f || sideC == 0.0f) {
-        float sideA = twiceArea(a, c, d);
-        float sideB = sideA + sideC - sideD;
-        if (fabsf(sideB) < 0.1f)
-            sideB = twiceArea(b, c, d);
-        if (sideA * sideB <= 0.0f) {
-            float fraction = sideA / (sideA - sideB);
-            result = a + (b - a) * fraction;
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace ns_BSNavmeshMath_Find2DIntersection_NiPoint2_NiPoint2_NiPoint2_NiPoint2_NiPoint2
+}   // namespace ns_BSNavmeshMath_TriTriIntersectionLine
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

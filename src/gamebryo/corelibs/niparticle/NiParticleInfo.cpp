@@ -16,7 +16,7 @@ struct Point {
     float z;
 };
 
-extern Point NiPoint3_ZERO_2;
+extern Point NiPoint3_ZERO;
 
 struct Value {
     Point point;  // 00
@@ -29,9 +29,9 @@ struct Value {
 // src: reasoned; fills *result with the global point and four zeros and returns result. Name unknown.
 Value* NiParticleInfo_ctor(Value* result)
 {
-    result->point.x = NiPoint3_ZERO_2.x;
-    result->point.y = NiPoint3_ZERO_2.y;
-    result->point.z = NiPoint3_ZERO_2.z;
+    result->point.x = NiPoint3_ZERO.x;
+    result->point.y = NiPoint3_ZERO.y;
+    result->point.z = NiPoint3_ZERO.z;
     memset(&result->a, 0, 16);
     return result;
 }
@@ -39,7 +39,7 @@ Value* NiParticleInfo_ctor(Value* result)
 
 // @f4 0x141c7fcb0
 namespace ns_NiParticleInfo_LoadBinary {
-extern "C" void NiPoint3_LoadBinary_NiStream(void* self, void* arg);
+extern "C" void NiPoint3_LoadBinary(void* self, void* arg);
 
 struct Cls {
     uint8_t unk00[0xc];
@@ -64,10 +64,10 @@ struct Ctx {
 
 extern "C" void NiParticleInfo_LoadBinary(Cls* self, Ctx* ctx)
 {
-    NiPoint3_LoadBinary_NiStream(self, ctx);
+    NiPoint3_LoadBinary(self, ctx);
     if (ctx->unk200 < 0xa030005U) {
         uint8_t tmp[0x10];
-        NiPoint3_LoadBinary_NiStream(tmp, ctx);
+        NiPoint3_LoadBinary(tmp, ctx);
     }
 
     Writer* w = ctx->unk398;
@@ -163,11 +163,11 @@ struct Record {
     uint16_t fifth;
 };
 
-void NiPoint3_SaveBinary_NiStream(Record* record, Stream* stream);
+void NiPoint3_SaveBinary(Record* record, Stream* stream);
 
 void NiParticleInfo_SaveBinary(Record* record, Stream* stream)
 {
-    NiPoint3_SaveBinary_NiStream(record, stream);
+    NiPoint3_SaveBinary(record, stream);
     WriteBytes(stream, &record->first, 4);
     WriteBytes(stream, &record->second, 4);
     WriteBytes(stream, &record->third, 4);

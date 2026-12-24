@@ -89,7 +89,7 @@ public:
     unsigned __int64 uiDisplayPlayerID;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2;   // the BGSSaveLoadManager singleton
+extern BGSSaveLoadManager* pSaveLoadManager;   // the BGSSaveLoadManager singleton
 
 // src: PC_PDB_2019 (class layout)
 class UISaveLoadManager {
@@ -117,18 +117,18 @@ void UISaveLoadManager::StartSaveLoadListLoading(Scaleform::GFx::Movie* apMovie,
         if (aSetRecentCharacter) {
             const unsigned __int64 uiPlayerID = GetContinueCharacter();
             if (uiPlayerID) {
-                pSaveLoadManager_2->DeleteSaveGameList();
-                pSaveLoadManager_2->ChangeDisplayPlayerID(uiPlayerID);
+                pSaveLoadManager->DeleteSaveGameList();
+                pSaveLoadManager->ChangeDisplayPlayerID(uiPlayerID);
             }
         }
-        BGSSaveLoadManager* pManager = pSaveLoadManager_2;
+        BGSSaveLoadManager* pManager = pSaveLoadManager;
         if (!pManager->bSaveGameListBuilt || pManager->uiSaveGameListPlayerID != pManager->uiDisplayPlayerID) {
             pManager->BuildSaveGameList(pManager->uiDisplayPlayerID);
         }
 
         // One placeholder entry per save; the batches fill them in.
         SaveLoadEntryList.ClearElements();
-        for (unsigned int ui = 0; ui < pSaveLoadManager_2->uiNumSaveGames; ++ui) {
+        for (unsigned int ui = 0; ui < pSaveLoadManager->uiNumSaveGames; ++ui) {
             Scaleform::GFx::Value newObj;
             Scaleform_GFx_Movie_CreateObject(apMovie, &newObj, nullptr, nullptr, 0);
             SaveLoadEntryList.PushBack(newObj);
@@ -239,11 +239,11 @@ struct BGSSaveLoadManager
     void* vtable;
     BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator> SaveGameList;
 };
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern SettingT<INISettingCollection> uUISaveBatchLoadInterval;
 
-void SetLocationName_Scaleform_GFx_Value_BGSSaveLoadFileEntry(Scaleform::GFx::Value& arObj, BGSSaveLoadFileEntry* apEntry);
-void SetPlayTime_Scaleform_GFx_Value_BGSSaveLoadFileEntry(Scaleform::GFx::Value& arObj, BGSSaveLoadFileEntry* apEntry);
+void SetLocationName(Scaleform::GFx::Value& arObj, BGSSaveLoadFileEntry* apEntry);
+void SetPlayTime(Scaleform::GFx::Value& arObj, BGSSaveLoadFileEntry* apEntry);
 
 class UISaveLoadManager
 {
@@ -273,28 +273,28 @@ void UISaveLoadManager::UpdateSaveLoadListLoading(Scaleform::GFx::Movie&, Scalef
             return;
     }
 
-    for (unsigned char i = 0; uiCurrIndex < pSaveLoadManager_2->SaveGameList.size && i < byBatchSize; ++i)
+    for (unsigned char i = 0; uiCurrIndex < pSaveLoadManager->SaveGameList.size && i < byBatchSize; ++i)
     {
         Scaleform::GFx::Value currObj;
         int iIndex = (int)uiCurrIndex;
         BGSSaveLoadFileEntry* pEntry = 0;
-        if (iIndex >= 0 && iIndex < (int)pSaveLoadManager_2->SaveGameList.size)
-            pEntry = ((BGSSaveLoadFileEntry**)pSaveLoadManager_2->SaveGameList.data)[pSaveLoadManager_2->SaveGameList.size - iIndex - 1];
+        if (iIndex >= 0 && iIndex < (int)pSaveLoadManager->SaveGameList.size)
+            pEntry = ((BGSSaveLoadFileEntry**)pSaveLoadManager->SaveGameList.data)[pSaveLoadManager->SaveGameList.size - iIndex - 1];
         if (pEntry && SaveLoadEntryList.GetElement(uiCurrIndex, &currObj))
         {
-            SetLocationName_Scaleform_GFx_Value_BGSSaveLoadFileEntry(currObj, pEntry);
+            SetLocationName(currObj, pEntry);
             currObj.SetMember("loaded", Scaleform::GFx::Value(pEntry->bLoaded64 || !pEntry->GetNeedsSync()));
-            SetPlayTime_Scaleform_GFx_Value_BGSSaveLoadFileEntry(currObj, pEntry);
+            SetPlayTime(currObj, pEntry);
         }
         ++uiCurrIndex;
     }
 
-    if (pSaveLoadManager_2->SaveGameList.size == 0)
+    if (pSaveLoadManager->SaveGameList.size == 0)
     {
         uiCurrIndex = 0;
         uiLastBatchUpdateTime = 0;
     }
-    if (uiCurrIndex == pSaveLoadManager_2->SaveGameList.size)
+    if (uiCurrIndex == pSaveLoadManager->SaveGameList.size)
         bLoadingSaves = false;
 
     if (abDoSaveEntryCheck && uiLastBatchUpdateTime == 0)
@@ -510,22 +510,22 @@ public:
 };
 
 // pSaveLoadManager (src: PDB 1.10.155): the save-load manager; the shared map has no name at this address.
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 // `anonymous namespace'::SetLocationName (src: PDB 1.10.155): file-static in the original, which the shared map does
 // not name; declared under its placeholder with external linkage.
-void SetLocationName_Scaleform_GFx_Value_BGSSaveLoadFileEntry(Scaleform::GFx::Value&, BGSSaveLoadFileEntry*);
+void SetLocationName(Scaleform::GFx::Value&, BGSSaveLoadFileEntry*);
 
 // `anonymous namespace'::SetPlayTime (src: PDB 1.10.155): file-static in the original, which the shared map does not
 // name; declared under its placeholder with external linkage.
-void SetPlayTime_Scaleform_GFx_Value_BGSSaveLoadFileEntry(Scaleform::GFx::Value&, BGSSaveLoadFileEntry*);
+void SetPlayTime(Scaleform::GFx::Value&, BGSSaveLoadFileEntry*);
 
 // `anonymous namespace'::GetSaveGame and its parameter (src: PDB 1.10.155): file-static in the original, defined beside
 // this function, which the compiler inlines here. The index counts from the end of the manager's list.
 static BGSSaveLoadFileEntry* GetSaveGame(int aiSaveIndex)
 {
-    if (aiSaveIndex >= 0 && aiSaveIndex < static_cast<int>(pSaveLoadManager_2->SaveGameListA.size))
-        return pSaveLoadManager_2->SaveGameListA.GetAt(pSaveLoadManager_2->SaveGameListA.size - aiSaveIndex - 1);
+    if (aiSaveIndex >= 0 && aiSaveIndex < static_cast<int>(pSaveLoadManager->SaveGameListA.size))
+        return pSaveLoadManager->SaveGameListA.GetAt(pSaveLoadManager->SaveGameListA.size - aiSaveIndex - 1);
     return 0;
 }
 
@@ -571,8 +571,8 @@ bool UISaveLoadManager::PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::
         arSaveEntry.SetMember("progress", fProgress / fThreshold);
         arSaveEntry.SetMember("loaded", pEntry->IsLoaded() || !pEntry->GetNeedsSync());
 
-        SetLocationName_Scaleform_GFx_Value_BGSSaveLoadFileEntry(arSaveEntry, pEntry);
-        SetPlayTime_Scaleform_GFx_Value_BGSSaveLoadFileEntry(arSaveEntry, pEntry);
+        SetLocationName(arSaveEntry, pEntry);
+        SetPlayTime(arSaveEntry, pEntry);
         bPrepared = true;
     }
     return bPrepared;
@@ -697,7 +697,7 @@ void SetPlayTime(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntr
 }   // namespace ns_SetPlayTime
 
 // @f4 0x1412bd5a0
-namespace ns_lambda_1f2d4251_operator_call {
+namespace ns_UISaveLoadManager_lambda_1f2d4251_operator_call {
 class BSFixedString
 {
 public:
@@ -774,8 +774,8 @@ namespace Scaleform
 
 using Scaleform::GFx::Value;
 
-extern const char string_557[];
-extern const char string_609[];
+extern const char str_id[];
+extern const char str_text[];
 
 struct CharacterID
 {
@@ -792,25 +792,25 @@ struct SaveLoadLambda
     Value* pArray;
 
     // src: PC_PDB_2019 0x1412bd5a0
-    int lambda_1f2d4251_operator_call(CharacterID aID, const BSFixedString& arName) const;
+    int UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID aID, const BSFixedString& arName) const;
 };
 
-int SaveLoadLambda::lambda_1f2d4251_operator_call(CharacterID aID, const BSFixedString& arName) const
+int SaveLoadLambda::UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID aID, const BSFixedString& arName) const
 {
     if (arName.QLength())
     {
 
         Scaleform_GFx_Movie_CreateObject(pMovie, pObject, 0, 0, 0);
-        pObject->SetMember(string_609, Value(arName.QString()));
+        pObject->SetMember(str_text, Value(arName.QString()));
         double id = aID.id;
         *pID = id;
-        pObject->SetMember(string_557, Value(id));
+        pObject->SetMember(str_id, Value(id));
         pArray->PushBack(*pObject);
 
     }
     return 1;
 }
-}   // namespace ns_lambda_1f2d4251_operator_call
+}   // namespace ns_UISaveLoadManager_lambda_1f2d4251_operator_call
 
 // @f4 0x142ad1420
 namespace ns_init_uUISaveBatchLoadInterval {

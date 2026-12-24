@@ -1,13 +1,32 @@
 // Functions of Havok/common/visualize/process/hkRemoteObjectProcess in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include "havok_base.h"
 #include <cstdint>
+#include <windows.h>
 #include <stdint.h>
+
+// @f4 0x141a8eff0
+namespace ns_hkRemoteObjectClientSideListener_sendObject {
+struct CallbackHolder
+{
+    uint64_t unk00;
+    void (*callback)(void* arg);
+};
+
+void hkRemoteObjectClientSideListener_sendObject(CallbackHolder* holder, void* arg)
+{
+    if (holder->callback != 0)
+        holder->callback(arg);
+}
+}   // namespace ns_hkRemoteObjectClientSideListener_sendObject
 
 // @f4 0x141a8f010
 namespace ns_hkRemoteObjectProcess_ctor {
 extern "C" {
-extern uint8_t hkRemoteObjectProcess_vftable[];
-extern uint8_t hkRemoteObjectProcess_vftable_2[];
+extern uint8_t hkRemoteObjectProcess_vftable_hkReferencedObject[];
+extern uint8_t hkRemoteObjectProcess_vftable_hkProcess[];
 }
 
 struct hkReferencedObject
@@ -40,8 +59,8 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
 {
     m_memSizeAndFlags = 0xffff0001u;
     m_deleteOnRemove = (uint8_t)1;
-    m_referencedObjectVftable = hkRemoteObjectProcess_vftable;
-    m_processVftable = hkRemoteObjectProcess_vftable_2;
+    m_referencedObjectVftable = hkRemoteObjectProcess_vftable_hkReferencedObject;
+    m_processVftable = hkRemoteObjectProcess_vftable_hkProcess;
     m_listeners.m_capacity = 0x80000000u;
     m_listeners.m_data = 0;
     m_listeners.m_size = 0;
@@ -76,14 +95,14 @@ struct Object2
 
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char hkProcess_vftable[];
-extern unsigned char hkRemoteObjectProcess_vftable[];
-extern unsigned char hkRemoteObjectProcess_vftable_2[];
+extern unsigned char hkRemoteObjectProcess_vftable_hkReferencedObject[];
+extern unsigned char hkRemoteObjectProcess_vftable_hkProcess[];
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
 void* hkRemoteObjectProcess_dtor(Object* apArg1)
 {
-    apArg1->m0 = hkRemoteObjectProcess_vftable;
-    apArg1->m10 = hkRemoteObjectProcess_vftable_2;
+    apArg1->m0 = hkRemoteObjectProcess_vftable_hkReferencedObject;
+    apArg1->m10 = hkRemoteObjectProcess_vftable_hkProcess;
     int value = (&apArg1->m4c)[0];
     apArg1->m48 = 0;
     if (value >= 0)
@@ -505,7 +524,7 @@ template void hkArrayBase<hkRemoteObjectServerSideListener*>::_pushBack(hkMemory
 }   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_pushBack
 
 // @f4 0x141a8f740
-namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectProcess {
+namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a8f740)
 
 struct hkMemoryAllocator {
@@ -540,7 +559,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectProcess
+}   // namespace ns_hkArray_clearAndDeallocate_hkRemoteObjectServerSideListener
 
 // @f4 0x141a8f7b0
 namespace ns_hkRemoteObjectProcess_getProcessTag {

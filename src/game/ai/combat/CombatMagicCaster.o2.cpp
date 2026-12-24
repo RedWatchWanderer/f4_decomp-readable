@@ -130,9 +130,9 @@ struct ReanimateRefHandle {
 
 class ReanimateSaveBuffer;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ReanimateRefHandle& handle, ReanimateedReferencePointer& reference) throw();  // looks the handle up
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(ReanimateSaveBuffer* buffer, ReanimateedReference* reference, int unk) throw();      // writes a reference
-void CombatObjectT_Save_BGSSaveFormBuffer_CombatFormObject(ReanimateSaveBuffer* buffer, void* object);  // writes a combat object reference
-void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(ReanimateSaveBuffer* buffer, void* object);  // writes a second combat object reference
+void BGSSaveGameBuffer_SaveFormID_TESForm(ReanimateSaveBuffer* buffer, ReanimateedReference* reference, int unk) throw();      // writes a reference
+void CombatObjectT_Save_CombatFormObject(ReanimateSaveBuffer* buffer, void* object);  // writes a combat object reference
+void CombatObjectT_Save_CombatObject(ReanimateSaveBuffer* buffer, void* object);  // writes a second combat object reference
 // src: RTTI (.?AVCombatMagicCasterReanimate@@, a CombatMagicCaster); fields from this function
 struct ReanimateSaveView {
     void* vtable;
@@ -143,20 +143,20 @@ struct ReanimateSaveView {
     ReanimateRefHandle corpse;  // 28
 };
 
-void CombatObjectT_SaveGame_BGSSaveFormBuffer(ReanimateSaveView* caster, ReanimateSaveBuffer* buffer);  // CombatObject's save
+void CombatObjectT_SaveGame_CombatFormObject(ReanimateSaveView* caster, ReanimateSaveBuffer* buffer);  // CombatObject's save
 
 // src: RTTI (slot 3 of CombatMagicCasterReanimate's vtable); the function's name is not known. Saves the base object,
 // the objects at +0x10 and +0x20, then the reference held by the handle at +0x28.
 void CombatMagicCasterReanimate_SaveGame(ReanimateSaveView* object, ReanimateSaveBuffer* buffer)
 {
-    CombatObjectT_SaveGame_BGSSaveFormBuffer(object, buffer);
-    CombatObjectT_Save_BGSSaveFormBuffer_CombatFormObject(buffer, object->unk10);
-    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(buffer, object->unk20);
+    CombatObjectT_SaveGame_CombatFormObject(object, buffer);
+    CombatObjectT_Save_CombatFormObject(buffer, object->unk10);
+    CombatObjectT_Save_CombatObject(buffer, object->unk20);
     ReanimateedReferencePointer target;
     target.object = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ReanimateRefHandle(object->corpse), target);
     ReanimateedReference* reference = target.object;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, reference, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, reference, 0);
     // the NiPointer's release
     if (reference) {
         ReanimateHandleRefObject* ref = &reference->handleRef;
@@ -248,7 +248,7 @@ public:
     static Object* Load(LoadBuffer* apLoadGameBuffer);
 
     // The base LoadGame, which reads nothing.
-    void CombatObjectT_LoadGame_BGSLoadFormBuffer(LoadBuffer* apLoadGameBuffer);
+    void CombatObjectT_LoadGame_CombatFormObject(LoadBuffer* apLoadGameBuffer);
 };
 
 // A combat object tied to forms.  src: PC_PDB_2019 CombatFormObject
@@ -293,7 +293,7 @@ class CombatMagicCaster : public CombatFormObject {
 public:
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     {
-        CombatObjectT_LoadGame_BGSLoadFormBuffer(apLoadGameBuffer);
+        CombatObjectT_LoadGame_CombatFormObject(apLoadGameBuffer);
         spMagicItem = static_cast<CombatInventoryItemMagic*>(CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::Load(apLoadGameBuffer));
         pMagic = spMagicItem->Unk_16();
     }
@@ -335,14 +335,14 @@ void CombatMagicCasterReanimate::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x141059200
 namespace ns_CombatMagicCasterReanimate_GetObjectType {
 extern uint32_t CombatMagicCasterReanimate_GetClassType_local_static_guard, CombatMagicCasterReanimate_GetClassType_uiclassType;
-extern const char string_925[];
+extern const char str_CombatMagicCasterReanimate[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterReanimate; caches the registered type ID.
 uint32_t CombatMagicCasterReanimate_GetObjectType() {
     if (!(CombatMagicCasterReanimate_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterReanimate_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_925);
+        return CombatMagicCasterReanimate_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterReanimate);
     }
     return CombatMagicCasterReanimate_GetClassType_uiclassType;
 }
@@ -365,7 +365,7 @@ public:
 class ActorHandler
 {
 public:
-	bool CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic(Actor* a_actor, void* a_context);
+	bool CombatMagicCaster_CheckTargetValid_Actor(Actor* a_actor, void* a_context);
 	bool CombatMagicCasterReanimate_IsTargetValid(void* a_context, Actor* a_actor);
 };
 
@@ -373,7 +373,7 @@ bool ActorHandler::CombatMagicCasterReanimate_IsTargetValid(void* a_context, Act
 {
 	bool result = false;
 	if (a_actor && (a_actor->stateFlags & 0x1E0000) == 0x40000 && !a_actor->IsDisabled() && !a_actor->IsDeleted()) {
-		if (CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic(a_actor, a_context))
+		if (CombatMagicCaster_CheckTargetValid_Actor(a_actor, a_context))
 			result = true;
 	}
 	return result;
@@ -409,7 +409,7 @@ int CombatMagicCasterParalyze_GetCategory(Object* apObject)
 
 // @f4 0x1410598d0
 namespace ns_CombatMagicCasterParalyze_CheckStartCast {
-extern "C" bool CombatMagicCaster_CheckCost_CombatController(void* self, void* other);
+extern "C" bool CombatMagicCaster_CheckCost(void* self, void* other);
 extern "C" bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* self, void* other);
 
 // Accepts the pair when the first check passes and the second one rejects.
@@ -417,7 +417,7 @@ extern "C" bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* self, 
 bool Pair_Compare(void* self, void* other)
 {
     bool result = false;
-    if (CombatMagicCaster_CheckCost_CombatController(self, other)) {
+    if (CombatMagicCaster_CheckCost(self, other)) {
         if (!CombatMagicCaster_CheckAlreadyCast_CombatController(self, other))
             result = true;
     }
@@ -446,14 +446,14 @@ void CombatMagicCasterParalyze_NotifyStopCast(void* self, Ctx_141059940* ctx)
 // @f4 0x141059980
 namespace ns_CombatMagicCasterParalyze_GetObjectType {
 extern uint32_t CombatMagicCasterParalyze_GetClassType_local_static_guard, CombatMagicCasterParalyze_GetClassType_uiclassType;
-extern const char string_926[];
+extern const char str_CombatMagicCasterParalyze[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterParalyze; caches the registered type ID.
 uint32_t CombatMagicCasterParalyze_GetObjectType() {
     if (!(CombatMagicCasterParalyze_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterParalyze_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_926);
+        return CombatMagicCasterParalyze_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterParalyze);
     }
     return CombatMagicCasterParalyze_GetClassType_uiclassType;
 }
@@ -653,13 +653,13 @@ bool CombatMagicCasterScript::CheckShouldEquip(
 // @f4 0x141059bc0
 namespace ns_CombatMagicCasterScript_CheckStartCast {
 // The two cast stages of the script.  src: reasoned name
-extern "C" bool CombatMagicCaster_CheckCost_CombatController(void* pThis, void* pArg);
+extern "C" bool CombatMagicCaster_CheckCost(void* pThis, void* pArg);
 extern "C" bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* pThis, void* pArg);
 
 bool CombatMagicCasterScript_CheckStartCast(void* pThis, void* pArg)
 {
     bool bResult = false;
-    if (CombatMagicCaster_CheckCost_CombatController(pThis, pArg))
+    if (CombatMagicCaster_CheckCost(pThis, pArg))
     {
         if (!CombatMagicCaster_CheckAlreadyCast_CombatController(pThis, pArg))
             bResult = true;
@@ -755,40 +755,40 @@ void CombatMagicCasterScript::NotifyStopCast(const CombatController* apCombatCon
 // @f4 0x141059c80
 namespace ns_CombatMagicCasterScript_GetObjectType {
 extern uint32_t CombatMagicCasterScript_GetClassType_local_static_guard, CombatMagicCasterScript_GetClassType_uiclassType;
-extern const char string_927[];
+extern const char str_CombatMagicCasterScript[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatMagicCasterScript; caches the registered type ID.
 uint32_t CombatMagicCasterScript_GetObjectType() {
     if (!(CombatMagicCasterScript_GetClassType_local_static_guard & 1)) {
         CombatMagicCasterScript_GetClassType_local_static_guard |= 1;
-        return CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_927);
+        return CombatMagicCasterScript_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatMagicCasterScript);
     }
     return CombatMagicCasterScript_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatMagicCasterScript_GetObjectType
 
 // @f4 0x141059d00
-namespace ns_lambda_ee6f2819_operator_call {
+namespace ns_CombatMagicCaster_lambda_ee6f2819_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_ee6f2819_operator_call(void** owner)
+int32_t CombatMagicCaster_lambda_ee6f2819_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_ee6f2819_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_ee6f2819_operator_call
 
 // @f4 0x141059d30
-namespace ns_lambda_2bae8ffb_operator_call {
+namespace ns_CombatMagicCaster_lambda_2bae8ffb_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_2bae8ffb_operator_call(void** owner)
+int32_t CombatMagicCaster_lambda_2bae8ffb_operator_call(void** owner)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_2bae8ffb_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_2bae8ffb_operator_call
 
 // @f4 0x141059d50
 namespace ns_GetEffectMagnitudeStandard {
@@ -968,7 +968,7 @@ struct Player_141059e00
 
 extern "C" float GetEffectScoreStandard(Context_141059e00* context, void* arg2, Request_141059e00* request);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
-extern "C" float Actor_GetActorValuePercentage_ActorValueInfo(Target_141059e00* target, void* form);
+extern "C" float Actor_GetActorValuePercentage(Target_141059e00* target, void* form);
 extern "C" Player_141059e00* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" bool CombatUtilities_IsActorUsingMelee(Target_141059e00* target);
 
@@ -985,7 +985,7 @@ float GetEffectScoreDamageStaminaMagicka(Context_141059e00* context, void* arg2,
         Target_141059e00* target = context->unk28;
         if (target)
         {
-            if (!form || Actor_GetActorValuePercentage_ActorValueInfo(target, form) > real_3e4ccccd)
+            if (!form || Actor_GetActorValuePercentage(target, form) > real_3e4ccccd)
             {
                 if (BSTSingletonImplicit_ActorValue_QInstance()->unk08->id != request->id &&
                     BSTSingletonImplicit_ActorValue_QInstance()->unk240->id != request->id)
@@ -1179,17 +1179,17 @@ bool Query_141059fb0::CheckForHostileCasterFunctor_operator_call(Source_141059fb
 }   // namespace ns_CheckForHostileCasterFunctor_operator_call
 
 // @f4 0x14105a0a0
-namespace ns_lambda_f3c0c492_operator_call {
+namespace ns_CombatMagicCaster_lambda_f3c0c492_operator_call {
 extern uint32_t BGSEquipIndex_INVALID;
 extern float fCombatMagicStaggerDistance_uValue_str;
 
 extern "C" uint8_t Actor_IsAttacking(void* actor, uint32_t index);
 extern "C" uint8_t Actor_GetBlocking(void* actor);
 extern "C" uint8_t Actor_IsCasting(void* actor, void* magic);
-extern "C" float CombatUtilities_GetAttackerTargetExtents_TESObjectREFR_TESObjectREFR(void* a, void* b);
-extern "C" float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(void* a, void* b);
+extern "C" float CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(void* a, void* b);
+extern "C" float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(void* a, void* b);
 
-bool lambda_f3c0c492_operator_call(void* a1, void* a2, void* a3)
+bool CombatMagicCaster_lambda_f3c0c492_operator_call(void* a1, void* a2, void* a3)
 {
     void* attacker = a3;
     void* target = a2;
@@ -1204,8 +1204,8 @@ bool lambda_f3c0c492_operator_call(void* a1, void* a2, void* a3)
             if (Actor_IsCasting(attacker, 0) == 0)
             {
                 radius = fCombatMagicStaggerDistance_uValue_str;
-                measured = CombatUtilities_GetAttackerTargetExtents_TESObjectREFR_TESObjectREFR(target, attacker);
-                (&distance)[0] = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(target, attacker);
+                measured = CombatUtilities_GetAttackerTargetExtents_TESObjectREFR(target, attacker);
+                (&distance)[0] = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(target, attacker);
                 float sum = measured + radius;
                 if (distance >= sum * sum)
                     return false;
@@ -1214,49 +1214,49 @@ bool lambda_f3c0c492_operator_call(void* a1, void* a2, void* a3)
     }
     return true;
 }
-}   // namespace ns_lambda_f3c0c492_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_f3c0c492_operator_call
 
 // @f4 0x14105a180
-namespace ns_lambda_1c7fffcd_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatMagicCaster_lambda_1c7fffcd_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1c7fffcd_operator_call(unsigned int* apValue, void** appObject)
+bool CombatMagicCaster_lambda_1c7fffcd_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1c7fffcd_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_1c7fffcd_operator_call
 
 // @f4 0x14105a200
-namespace ns_lambda_7217366c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatMagicCaster_lambda_7217366c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_7217366c_operator_call(unsigned int* apValue, void** appObject)
+bool CombatMagicCaster_lambda_7217366c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_7217366c_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_7217366c_operator_call
 
 // @f4 0x14105a280
-namespace ns_lambda_4879b27b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatMagicCaster_lambda_4879b27b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4879b27b_operator_call(unsigned int* apValue, void** appObject)
+bool CombatMagicCaster_lambda_4879b27b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4879b27b_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_4879b27b_operator_call
 
 // @f4 0x14105a310
-namespace ns_lambda_0af18164_operator_call {
+namespace ns_CombatMagicCaster_lambda_0af18164_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1264,26 +1264,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0af18164_operator_call(void* context, ManagedObject* const& object)
+bool CombatMagicCaster_lambda_0af18164_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0af18164_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_0af18164_operator_call
 
 // @f4 0x14105a360
-namespace ns_lambda_0af18164_helper_func_cdecl {
+namespace ns_CombatMagicCaster_lambda_0af18164_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1291,51 +1291,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0af18164_helper_func_cdecl(ManagedObject* const& object)
+bool CombatMagicCaster_lambda_0af18164_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0af18164_helper_func_cdecl
+}   // namespace ns_CombatMagicCaster_lambda_0af18164_helper_func_cdecl
 
 // @f4 0x14105a3e0
-namespace ns_lambda_7c24571a_operator_call {
+namespace ns_CombatMagicCaster_lambda_7c24571a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_7c24571a_operator_call(void*, void** handle)
+bool CombatMagicCaster_lambda_7c24571a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_7c24571a_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_7c24571a_operator_call
 
 // @f4 0x14105a400
-namespace ns_lambda_7c24571a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatMagicCaster_lambda_7c24571a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_7c24571a_helper_func_cdecl(void* apArg)
+bool CombatMagicCaster_lambda_7c24571a_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_7c24571a_helper_func_cdecl
+}   // namespace ns_CombatMagicCaster_lambda_7c24571a_helper_func_cdecl
 
 // @f4 0x14105a450
-namespace ns_lambda_27fd5510_operator_call {
+namespace ns_CombatMagicCaster_lambda_27fd5510_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1347,27 +1347,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_27fd5510_operator_call(void* context, Entry** item)
+bool CombatMagicCaster_lambda_27fd5510_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_27fd5510_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_27fd5510_operator_call
 
 // @f4 0x14105a4a0
-namespace ns_lambda_27fd5510_helper_func_cdecl {
+namespace ns_CombatMagicCaster_lambda_27fd5510_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1375,26 +1375,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_27fd5510_helper_func_cdecl(ManagedObject* const& object)
+bool CombatMagicCaster_lambda_27fd5510_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_27fd5510_helper_func_cdecl
+}   // namespace ns_CombatMagicCaster_lambda_27fd5510_helper_func_cdecl
 
 // @f4 0x14105a520
-namespace ns_lambda_4500b518_operator_call {
+namespace ns_CombatMagicCaster_lambda_4500b518_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
 {
@@ -1414,7 +1414,7 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t lambda_4500b518_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t CombatMagicCaster_lambda_4500b518_operator_call(const FormTypeFilter* filter, TESForm* const& form)
 {
     if (form->formType == *filter->formType)
     {
@@ -1422,22 +1422,22 @@ uint32_t lambda_4500b518_operator_call(const FormTypeFilter* filter, TESForm* co
     }
     return 1;
 }
-}   // namespace ns_lambda_4500b518_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_4500b518_operator_call
 
 // @f4 0x14105a560
-namespace ns_lambda_4ef867e2_operator_call {
+namespace ns_CombatMagicCaster_lambda_4ef867e2_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_4ef867e2_operator_call(void* apArg1)
+int CombatMagicCaster_lambda_4ef867e2_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_4ef867e2_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_4ef867e2_operator_call
 
 // @f4 0x14105a6a0
-namespace ns_lambda_0451599c_operator_call {
+namespace ns_CombatMagicCaster_lambda_0451599c_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1467,14 +1467,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_0451599c_operator_call(Functor* self, Form** form)
+uint32_t CombatMagicCaster_lambda_0451599c_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_0451599c_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_0451599c_operator_call
 
 // @f4 0x14105a800
-namespace ns_lambda_046db60e_operator_call {
+namespace ns_CombatMagicCaster_lambda_046db60e_operator_call {
 struct Actor;
 struct Position;
 struct CombatGroup;
@@ -1492,9 +1492,9 @@ struct ActorHandle
     uint32_t value;
 };
 
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Actor*, const Position*);
-bool CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic(CombatGroup*, Actor*, CombatController*);
-bool lambda_f3c0c492_operator_call(CandidateFilter*, Actor*, Actor*);
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(Actor*, const Position*);
+bool CombatMagicCaster_CheckTargetValid_Actor(CombatGroup*, Actor*, CombatController*);
+bool CombatMagicCaster_lambda_f3c0c492_operator_call(CandidateFilter*, Actor*, Actor*);
 ActorHandle* Actor_GetActorHandle(Actor*, ActorHandle*);
 
 struct NearbyActorVisitor
@@ -1507,20 +1507,20 @@ struct NearbyActorVisitor
     CandidateFilter* filter;
     ActorHandle* result;
 
-    bool lambda_046db60e_operator_call(Actor* candidate);
+    bool CombatMagicCaster_lambda_046db60e_operator_call(Actor* candidate);
 };
 
-bool NearbyActorVisitor::lambda_046db60e_operator_call(Actor* candidate)
+bool NearbyActorVisitor::CombatMagicCaster_lambda_046db60e_operator_call(Actor* candidate)
 {
     if (candidate != origin->actor)
     {
-        const float distanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(candidate, center);
+        const float distanceSquared = CombatUtilities_CalculateDistanceSquared_NiPoint3(candidate, center);
         const float searchRadius = *radius;
         if (!(distanceSquared >= searchRadius * searchRadius) &&
-            CombatMagicCaster_CheckTargetValid_CombatController_Actor_CombatInventoryItemMagic(*group, candidate, *controller))
+            CombatMagicCaster_CheckTargetValid_Actor(*group, candidate, *controller))
         {
             Actor* source = origin->actor;
-            if (lambda_f3c0c492_operator_call(filter, source, candidate))
+            if (CombatMagicCaster_lambda_f3c0c492_operator_call(filter, source, candidate))
             {
                 ActorHandle handle;
                 *result = *Actor_GetActorHandle(candidate, &handle);
@@ -1529,7 +1529,7 @@ bool NearbyActorVisitor::lambda_046db60e_operator_call(Actor* candidate)
     }
     return result->value == 0;
 }
-}   // namespace ns_lambda_046db60e_operator_call
+}   // namespace ns_CombatMagicCaster_lambda_046db60e_operator_call
 
 // @f4 0x14105ab70
 namespace ns_CreateMagicItem_CombatMagicCasterArmor {
@@ -1539,14 +1539,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_45;
-extern char CombatInventoryItemMagicT_vftable_46;
-extern char CombatInventoryItemMagicT_vftable_47;
-extern char CombatInventoryItemMagicT_vftable_48;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterArmor(int kind, void* argument, float value)
@@ -1558,8 +1558,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterArmor(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_45;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
             result = object;
         }
         break;
@@ -1569,8 +1569,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterArmor(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_46;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
             result = object;
         }
         break;
@@ -1580,8 +1580,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterArmor(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_47;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
             result = object;
         }
         break;
@@ -1591,8 +1591,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterArmor(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_48;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
             result = object;
         }
         break;
@@ -1610,14 +1610,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_41;
-extern char CombatInventoryItemMagicT_vftable_42;
-extern char CombatInventoryItemMagicT_vftable_43;
-extern char CombatInventoryItemMagicT_vftable_44;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterBoundItem(int kind, void* argument, float value)
@@ -1629,8 +1629,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterBoundItem(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_41;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
             result = object;
         }
         break;
@@ -1640,8 +1640,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterBoundItem(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_42;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
             result = object;
         }
         break;
@@ -1651,8 +1651,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterBoundItem(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_43;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
             result = object;
         }
         break;
@@ -1662,8 +1662,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterBoundItem(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_44;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
             result = object;
         }
         break;
@@ -1681,14 +1681,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_37;
-extern char CombatInventoryItemMagicT_vftable_38;
-extern char CombatInventoryItemMagicT_vftable_39;
-extern char CombatInventoryItemMagicT_vftable_40;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterChameleon(int kind, void* argument, float value)
@@ -1700,8 +1700,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterChameleon(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_37;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
             result = object;
         }
         break;
@@ -1711,8 +1711,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterChameleon(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_38;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
             result = object;
         }
         break;
@@ -1722,8 +1722,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterChameleon(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_39;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
             result = object;
         }
         break;
@@ -1733,8 +1733,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterChameleon(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_40;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
             result = object;
         }
         break;
@@ -1752,14 +1752,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_25;
-extern char CombatInventoryItemMagicT_vftable_26;
-extern char CombatInventoryItemMagicT_vftable_27;
-extern char CombatInventoryItemMagicT_vftable_28;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterCloak(int kind, void* argument, float value)
@@ -1771,8 +1771,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterCloak(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_25;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
             result = object;
         }
         break;
@@ -1782,8 +1782,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterCloak(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_26;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
             result = object;
         }
         break;
@@ -1793,8 +1793,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterCloak(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_27;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
             result = object;
         }
         break;
@@ -1804,8 +1804,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterCloak(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_28;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
             result = object;
         }
         break;
@@ -1823,14 +1823,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_21;
-extern char CombatInventoryItemMagicT_vftable_22;
-extern char CombatInventoryItemMagicT_vftable_23;
-extern char CombatInventoryItemMagicT_vftable_24;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterDisarm(int kind, void* argument, float value)
@@ -1842,8 +1842,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterDisarm(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_21;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
             result = object;
         }
         break;
@@ -1853,8 +1853,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterDisarm(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_22;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
             result = object;
         }
         break;
@@ -1864,8 +1864,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterDisarm(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_23;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
             result = object;
         }
         break;
@@ -1875,8 +1875,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterDisarm(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_24;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
             result = object;
         }
         break;
@@ -1894,14 +1894,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_33;
-extern char CombatInventoryItemMagicT_vftable_34;
-extern char CombatInventoryItemMagicT_vftable_35;
-extern char CombatInventoryItemMagicT_vftable_36;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterInvisibility(int kind, void* argument, float value)
@@ -1913,8 +1913,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterInvisibility(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_33;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
             result = object;
         }
         break;
@@ -1924,8 +1924,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterInvisibility(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_34;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
             result = object;
         }
         break;
@@ -1935,8 +1935,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterInvisibility(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_35;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
             result = object;
         }
         break;
@@ -1946,8 +1946,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterInvisibility(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_36;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
             result = object;
         }
         break;
@@ -1965,14 +1965,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_29;
-extern char CombatInventoryItemMagicT_vftable_30;
-extern char CombatInventoryItemMagicT_vftable_31;
-extern char CombatInventoryItemMagicT_vftable_32;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterLight(int kind, void* argument, float value)
@@ -1984,8 +1984,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterLight(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_29;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
             result = object;
         }
         break;
@@ -1995,8 +1995,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterLight(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_30;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
             result = object;
         }
         break;
@@ -2006,8 +2006,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterLight(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_31;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
             result = object;
         }
         break;
@@ -2017,8 +2017,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterLight(int kind, void* argument, 
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_32;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
             result = object;
         }
         break;
@@ -2037,14 +2037,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable;
-extern char CombatInventoryItemMagicT_vftable_2;
-extern char CombatInventoryItemMagicT_vftable_3;
-extern char CombatInventoryItemMagicT_vftable_4;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterOffensive(int kind, void* argument, float value)
@@ -2056,8 +2056,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterOffensive(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
             result = object;
         }
         break;
@@ -2067,8 +2067,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterOffensive(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_2;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
             result = object;
         }
         break;
@@ -2078,8 +2078,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterOffensive(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_3;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
             result = object;
         }
         break;
@@ -2089,8 +2089,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterOffensive(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_4;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
             result = object;
         }
         break;
@@ -2109,14 +2109,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_57;
-extern char CombatInventoryItemMagicT_vftable_58;
-extern char CombatInventoryItemMagicT_vftable_59;
-extern char CombatInventoryItemMagicT_vftable_60;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterParalyze(int kind, void* argument, float value)
@@ -2128,8 +2128,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterParalyze(int kind, void* argumen
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_57;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
             result = object;
         }
         break;
@@ -2139,8 +2139,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterParalyze(int kind, void* argumen
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_58;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
             result = object;
         }
         break;
@@ -2150,8 +2150,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterParalyze(int kind, void* argumen
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_59;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
             result = object;
         }
         break;
@@ -2161,8 +2161,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterParalyze(int kind, void* argumen
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_60;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
             result = object;
         }
         break;
@@ -2181,14 +2181,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_53;
-extern char CombatInventoryItemMagicT_vftable_54;
-extern char CombatInventoryItemMagicT_vftable_55;
-extern char CombatInventoryItemMagicT_vftable_56;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterReanimate(int kind, void* argument, float value)
@@ -2200,8 +2200,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterReanimate(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_53;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
             result = object;
         }
         break;
@@ -2211,8 +2211,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterReanimate(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_54;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
             result = object;
         }
         break;
@@ -2222,8 +2222,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterReanimate(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_55;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
             result = object;
         }
         break;
@@ -2233,8 +2233,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterReanimate(int kind, void* argume
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_56;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
             result = object;
         }
         break;
@@ -2254,14 +2254,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_9;
-extern char CombatInventoryItemMagicT_vftable_10;
-extern char CombatInventoryItemMagicT_vftable_11;
-extern char CombatInventoryItemMagicT_vftable_12;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterRestore(int kind, void* argument, float value)
@@ -2273,8 +2273,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterRestore(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_9;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
             result = object;
         }
         break;
@@ -2284,8 +2284,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterRestore(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_10;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
             result = object;
         }
         break;
@@ -2295,8 +2295,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterRestore(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_11;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
             result = object;
         }
         break;
@@ -2306,8 +2306,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterRestore(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_12;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
             result = object;
         }
         break;
@@ -2327,14 +2327,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_61;
-extern char CombatInventoryItemMagicT_vftable_62;
-extern char CombatInventoryItemMagicT_vftable_63;
-extern char CombatInventoryItemMagicT_vftable_64;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterScript(int kind, void* argument, float value)
@@ -2346,8 +2346,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterScript(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_61;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
             result = object;
         }
         break;
@@ -2357,8 +2357,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterScript(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_62;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
             result = object;
         }
         break;
@@ -2368,8 +2368,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterScript(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_63;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
             result = object;
         }
         break;
@@ -2379,8 +2379,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterScript(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_64;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
             result = object;
         }
         break;
@@ -2400,14 +2400,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_17;
-extern char CombatInventoryItemMagicT_vftable_18;
-extern char CombatInventoryItemMagicT_vftable_19;
-extern char CombatInventoryItemMagicT_vftable_20;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterStagger(int kind, void* argument, float value)
@@ -2419,8 +2419,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterStagger(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_17;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
             result = object;
         }
         break;
@@ -2430,8 +2430,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterStagger(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_18;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
             result = object;
         }
         break;
@@ -2441,8 +2441,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterStagger(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_19;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
             result = object;
         }
         break;
@@ -2452,8 +2452,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterStagger(int kind, void* argument
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_20;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
             result = object;
         }
         break;
@@ -2472,14 +2472,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_13;
-extern char CombatInventoryItemMagicT_vftable_14;
-extern char CombatInventoryItemMagicT_vftable_15;
-extern char CombatInventoryItemMagicT_vftable_16;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterSummon(int kind, void* argument, float value)
@@ -2491,8 +2491,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterSummon(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_13;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
             result = object;
         }
         break;
@@ -2502,8 +2502,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterSummon(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_14;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
             result = object;
         }
         break;
@@ -2513,8 +2513,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterSummon(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_15;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
             result = object;
         }
         break;
@@ -2524,8 +2524,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterSummon(int kind, void* argument,
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_16;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
             result = object;
         }
         break;
@@ -2543,14 +2543,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_49;
-extern char CombatInventoryItemMagicT_vftable_50;
-extern char CombatInventoryItemMagicT_vftable_51;
-extern char CombatInventoryItemMagicT_vftable_52;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterTargetEffect(int kind, void* argument, float value)
@@ -2562,8 +2562,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterTargetEffect(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_49;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
             result = object;
         }
         break;
@@ -2573,8 +2573,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterTargetEffect(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_50;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
             result = object;
         }
         break;
@@ -2584,8 +2584,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterTargetEffect(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_51;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
             result = object;
         }
         break;
@@ -2595,8 +2595,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterTargetEffect(int kind, void* arg
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_52;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
             result = object;
         }
         break;
@@ -2614,14 +2614,14 @@ struct GenericObject {
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char CombatInventoryItemMagicT_vftable_5;
-extern char CombatInventoryItemMagicT_vftable_6;
-extern char CombatInventoryItemMagicT_vftable_7;
-extern char CombatInventoryItemMagicT_vftable_8;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 
 void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
-void CombatInventoryItemMagic_ctor_TESForm_float(void* object, void* argument, float value);
+void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
 GenericObject* CreateMagicItem_CombatMagicCasterWard(int kind, void* argument, float value)
@@ -2633,8 +2633,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterWard(int kind, void* argument, f
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_5;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
             result = object;
         }
         break;
@@ -2644,8 +2644,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterWard(int kind, void* argument, f
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_6;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
             result = object;
         }
         break;
@@ -2655,8 +2655,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterWard(int kind, void* argument, f
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_7;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
             result = object;
         }
         break;
@@ -2666,8 +2666,8 @@ GenericObject* CreateMagicItem_CombatMagicCasterWard(int kind, void* argument, f
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         GenericObject* object = (GenericObject*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
         if (object) {
-            CombatInventoryItemMagic_ctor_TESForm_float(object, argument, value);
-            object->vtable = &CombatInventoryItemMagicT_vftable_8;
+            CombatInventoryItemMagic_ctor_TESForm(object, argument, value);
+            object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
             result = object;
         }
         break;
@@ -2722,7 +2722,7 @@ struct MagicCastOnTarget
     }
 };
 
-class MagicTarget_14105cae0
+class LocalMagicTarget
 {
 public:
     virtual void v00();
@@ -2737,7 +2737,7 @@ public:
     void MagicTarget_ForEachActiveEffect_MagicCastOnTarget(MagicCastOnTarget& arFunc);
 };
 
-void MagicTarget_14105cae0::MagicTarget_ForEachActiveEffect_MagicCastOnTarget(MagicCastOnTarget& arFunc)
+void LocalMagicTarget::MagicTarget_ForEachActiveEffect_MagicCastOnTarget(MagicCastOnTarget& arFunc)
 {
     ActiveEffectList* pList = GetActiveEffectList();
     if (pList)
@@ -2939,7 +2939,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_07fe3788(void* process, const void* c
 
 // @f4 0x14105cd30
 namespace ns_ProcessLists_ForEachLoadedActor_lambda_046db60e {
-uint64_t lambda_046db60e_operator_call(uint64_t, uint64_t);
+uint64_t CombatMagicCaster_lambda_046db60e_operator_call(uint64_t, uint64_t);
 uint64_t BSTArray_ForEach_lambda_ac43a502(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
@@ -2948,7 +2948,7 @@ uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t arg1, uint64_t
 {
     uint64_t outputValue1;
     const uint64_t value1 = pPlayer_2;
-    const uint64_t callResult1 = lambda_046db60e_operator_call(arg2, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arg2, value1);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
@@ -2960,7 +2960,7 @@ uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t arg1, uint64_t
 
 // @f4 0x14105cd80
 namespace ns_ProcessLists_ForEachLoadedActor_lambda_3e443665 {
-uint64_t lambda_3e443665_operator_call(uint64_t, uint64_t);
+uint64_t CombatMagicCaster_lambda_3e443665_operator_call(uint64_t, uint64_t);
 uint64_t BSTArray_ForEach_lambda_edb3efbe(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
@@ -2969,7 +2969,7 @@ uint64_t ProcessLists_ForEachLoadedActor_lambda_3e443665(uint64_t arg1, uint64_t
 {
     uint64_t outputValue1;
     const uint64_t value1 = pPlayer_2;
-    const uint64_t callResult1 = lambda_3e443665_operator_call(arg2, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arg2, value1);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
@@ -3239,7 +3239,7 @@ bool BSTScatterTableKernel_GetAt_CombatMagicCaster(HashTable* table, HashEntry* 
 }   // namespace ns_BSTScatterTableKernel_GetAt_CombatMagicCaster
 
 // @f4 0x14105cf10
-namespace ns_BSTScatterTableBase_KillTable_void_u_int64_CombatMagicEffectData_bool {
+namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -3263,7 +3263,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_int64_CombatMagicEffectData_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_CombatMagicEffectData(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -3291,10 +3291,10 @@ void BSTScatterTableBase_KillTable_void_u_int64_CombatMagicEffectData_bool(PoolO
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int64_CombatMagicEffectData_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_CombatMagicEffectData
 
 // @f4 0x14105cfd0
-namespace ns_CombatObjectT_Load_BGSLoadFormBuffer_NiPointer_CombatInventoryItemMagic {
+namespace ns_CombatObjectT_Load_CombatInventoryItemMagic {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -3302,11 +3302,11 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted* CombatObjectT_Load_BGSLoadFormBuffer(void* apThis);
+RefCounted* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void* apThis);
 
-void CombatObjectT_Load_BGSLoadFormBuffer_NiPointer_CombatInventoryItemMagic(void* apThis, RefCounted** apOut)
+void CombatObjectT_Load_CombatInventoryItemMagic(void* apThis, RefCounted** apOut)
 {
-	RefCounted* pNew = CombatObjectT_Load_BGSLoadFormBuffer(apThis);
+	RefCounted* pNew = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apThis);
 	RefCounted* pOld = *apOut;
 	if (pOld != pNew)
 	{
@@ -3317,10 +3317,10 @@ void CombatObjectT_Load_BGSLoadFormBuffer_NiPointer_CombatInventoryItemMagic(voi
 			pOld->DeleteThis();
 	}
 }
-}   // namespace ns_CombatObjectT_Load_BGSLoadFormBuffer_NiPointer_CombatInventoryItemMagic
+}   // namespace ns_CombatObjectT_Load_CombatInventoryItemMagic
 
 // @f4 0x14105d010
-namespace ns_BSTScatterTableKernel_SetAt_CombatMagicCaster {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -3336,8 +3336,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicCaster(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -3347,14 +3347,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_CombatMagicCaster(
+    bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatMagicCaster(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -3378,10 +3378,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatMagicCaster(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatMagicCaster(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -3405,10 +3405,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatMagicCaster(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatMagicCaster
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor
 
 // @f4 0x14105d180
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatMagicCaster {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -3417,21 +3417,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_CombatMagicCaster(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_CombatMagicCaster(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_CombatMagicCaster(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatMagicCaster(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_CombatMagicCaster(table);
+    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_CombatMagicEffectData(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatMagicCaster
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableKernel
 
 // @f4 0x14105d210
 namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_ctor {
@@ -3444,28 +3444,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterArmor_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_49(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_17(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_33(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterArmor_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_49(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_17(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_33(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterArmor_ctor
@@ -3482,28 +3482,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterBoundItem_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_2(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_50(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_18(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_34(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterBoundItem_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_2(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_50(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_18(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_34(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_ctor
@@ -3520,28 +3520,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterChameleon_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_3(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_51(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_19(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_35(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterChameleon_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_3(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_51(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_19(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_35(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterChameleon_ctor
@@ -3558,28 +3558,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterCloak_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_4(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_52(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_20(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_36(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterCloak_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_4(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_52(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_20(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_36(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_ctor
@@ -3596,28 +3596,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterDisarm_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_5(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_53(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_21(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_37(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterDisarm_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_5(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_53(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_21(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_37(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterDisarm_ctor
@@ -3634,28 +3634,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterInvisibility_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_6(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_54(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_22(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_38(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterInvisibility_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_6(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_54(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_22(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_38(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterInvisibility_ctor
@@ -3672,28 +3672,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterLight_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_7(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_55(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_23(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_39(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterLight_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterLight_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_7(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_55(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_23(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_39(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterLight_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterLight_ctor
@@ -3710,28 +3710,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterOffensive_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_8(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_56(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_24(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_40(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterOffensive_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_8(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_56(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_24(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_40(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterOffensive_ctor
@@ -3748,28 +3748,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterParalyze_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_9(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_57(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_25(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_41(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterParalyze_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_9(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_57(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_25(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_41(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterParalyze_ctor
@@ -3786,28 +3786,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterReanimate_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_10(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_58(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_26(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_42(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterReanimate_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_10(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_58(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_26(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_42(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterReanimate_ctor
@@ -3824,28 +3824,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterRestore_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_11(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_59(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_27(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_43(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterRestore_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_11(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_59(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_27(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_43(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterRestore_ctor
@@ -3862,28 +3862,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterScript_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_12(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_60(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_28(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_44(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterScript_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterScript_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_12(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_60(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_28(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_44(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterScript_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterScript_ctor
@@ -3900,28 +3900,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterStagger_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_13(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_61(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_29(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_45(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterStagger_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_13(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_61(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_29(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_45(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterStagger_ctor
@@ -3938,28 +3938,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterSummon_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_14(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_62(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_30(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_46(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterSummon_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_14(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_62(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_30(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_46(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_ctor
@@ -3976,28 +3976,28 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterTargetEffect_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_15(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_63(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_31(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_47(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterTargetEffect_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_15(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_63(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_31(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_47(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterTargetEffect_ctor
@@ -4014,36 +4014,36 @@ struct Object {
 };
 
 extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_2;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_3;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_4;
-extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_5;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemMagic;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemStaff;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemPotion;
+extern char AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemScroll;
 extern void AutoRegisterCombatObject_CombatMagicCasterWard_ctor(Object* object);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_16(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_64(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_32(void* part);
-extern void AutoRegisterCombatObject_ctor_CombatMagicCaster_48(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(void* part);
+extern void AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterWard(void* part);
 
 // Constructs an object made of five sub-objects and installs their vtables.
 Object* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_ctor(Object* object) {
     AutoRegisterCombatObject_CombatMagicCasterWard_ctor(object);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_16(&object->field_08);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_64(&object->field_10);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_32(&object->field_18);
-    AutoRegisterCombatObject_ctor_CombatMagicCaster_48(&object->field_20);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(&object->field_08);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(&object->field_10);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(&object->field_18);
+    AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterWard(&object->field_20);
     object->vtable = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable;
-    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_2;
-    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_3;
-    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_4;
-    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_5;
+    object->field_08 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemMagic;
+    object->field_10 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemStaff;
+    object->field_18 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemPotion;
+    object->field_20 = &AutoRegisterCombatMagicCaster_CombatMagicCasterWard_vftable_CombatInventoryItemScroll;
     return object;
 }
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterWard_ctor
 
 // @f4 0x14105dc10
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster {
-extern char AutoRegisterFactory_vftable_357;
-extern char AutoRegisterCombatObject_vftable_56;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4059,41 +4059,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterArmor();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterArmor();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_357;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_56;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x14105dcd0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_2 {
-extern char AutoRegisterFactory_vftable_352;
-extern char AutoRegisterCombatObject_vftable_52;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4109,41 +4109,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_2();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_2(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_2();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_352;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_52;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x14105dd90
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_3 {
-extern char AutoRegisterFactory_vftable_347;
-extern char AutoRegisterCombatObject_vftable_48;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4159,41 +4159,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_3();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterChameleon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_3(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_3();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterChameleon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_347;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_48;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x14105de50
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_4 {
-extern char AutoRegisterFactory_vftable_332;
-extern char AutoRegisterCombatObject_vftable_36;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4209,41 +4209,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_4();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterCloak();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_4(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_4();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterCloak();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_332;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_36;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x14105df10
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_5 {
-extern char AutoRegisterFactory_vftable_327;
-extern char AutoRegisterCombatObject_vftable_32;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4259,39 +4259,39 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_5();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterDisarm();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_5(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_5();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterDisarm();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_327;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_32;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x14105dfd0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 struct CombatFactoryEntry;
 struct CombatFactoryInsertContext {};
 struct CombatFactoryTable
@@ -4314,48 +4314,48 @@ struct InvisibilityFactory
 {
     const void* vtable;
 
-    InvisibilityFactory* AutoRegisterCombatObject_ctor_CombatMagicCaster_6();
+    InvisibilityFactory* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility();
 };
 
-extern const void* const AutoRegisterFactory_vftable_342[];
-extern const void* const AutoRegisterCombatObject_vftable_44[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility[];
+extern const void* const AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility[];
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_6();
-CombatFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(CombatFactoryTable* table, CombatFactoryEntry* entries, uint32_t hash,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility();
+CombatFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(CombatFactoryTable* table, CombatFactoryEntry* entries, uint32_t hash,
                    const uint32_t* key, InvisibilityFactory* const* factory, CombatFactoryInsertContext* context);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(CombatFactoryTable* table);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(CombatFactoryTable* table);
 
 inline uint32_t HashFactoryKey(uint32_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-InvisibilityFactory* InvisibilityFactory::AutoRegisterCombatObject_ctor_CombatMagicCaster_6()
+InvisibilityFactory* InvisibilityFactory::AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility()
 {
-    const uint32_t factoryKey = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_6();
+    const uint32_t factoryKey = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterInvisibility();
     const uint32_t key = factoryKey;
     InvisibilityFactory* factory = this;
-    vtable = AutoRegisterFactory_vftable_342;
-    CombatFactoryTable* table = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories;
+    vtable = AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
+    CombatFactoryTable* table = &BSTSingletonImplicit_QInstance_CombatObjectBase()->factories;
     const uint32_t hash = HashFactoryKey(factoryKey);
     CombatFactoryInsertContext context;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(table, table->GetEntries(), hash, &key, &factory, &context))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(table, table->GetEntries(), hash, &key, &factory, &context))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(table);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(table);
     }
-    vtable = AutoRegisterCombatObject_vftable_44;
+    vtable = AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
     return this;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x14105e090
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_7 {
-extern char AutoRegisterFactory_vftable_337;
-extern char AutoRegisterCombatObject_vftable_40;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterLight {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4371,41 +4371,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_7();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterLight();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_7(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_7();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterLight();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_337;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_40;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x14105e150
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_8 {
-extern char AutoRegisterFactory_vftable_304;
-extern char AutoRegisterCombatObject_vftable_14;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4421,41 +4421,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_8();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterOffensive();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_8(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_8();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterOffensive();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_304;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_14;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x14105e210
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_9 {
-extern char AutoRegisterFactory_vftable_371;
-extern char AutoRegisterCombatObject_vftable_67;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4471,41 +4471,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_9();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterParalyze();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_9(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_9();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterParalyze();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_371;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_67;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x14105e2d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_10 {
-extern char AutoRegisterFactory_vftable_367;
-extern char AutoRegisterCombatObject_vftable_64;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4521,41 +4521,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_10();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterReanimate();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_10(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_10();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterReanimate();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_367;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_64;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x14105e390
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_11 {
-extern char AutoRegisterFactory_vftable_314;
-extern char AutoRegisterCombatObject_vftable_22;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4571,41 +4571,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_11();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterRestore();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_11(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_11();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterRestore();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_314;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_22;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x14105e450
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_12 {
-extern char AutoRegisterFactory_vftable_376;
-extern char AutoRegisterCombatObject_vftable_71;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterScript {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4621,41 +4621,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_12();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterScript();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_12(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_12();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterScript();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_376;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_71;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x14105e510
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_13 {
-extern char AutoRegisterFactory_vftable_323;
-extern char AutoRegisterCombatObject_vftable_29;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4671,41 +4671,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_13();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterStagger();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_13(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_13();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterStagger();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_323;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_29;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x14105e5d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_14 {
-extern char AutoRegisterFactory_vftable_318;
-extern char AutoRegisterCombatObject_vftable_25;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4721,41 +4721,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_14();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterSummon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_14(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_14();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterSummon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_318;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_25;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x14105e690
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_15 {
-extern char AutoRegisterFactory_vftable_362;
-extern char AutoRegisterCombatObject_vftable_60;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4771,41 +4771,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_15();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_15(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_15();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterTargetEffect();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_362;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_60;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x14105e750
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_16 {
-extern char AutoRegisterFactory_vftable_309;
-extern char AutoRegisterCombatObject_vftable_18;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterWard {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4821,41 +4821,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_16();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterWard();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_16(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_16();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemMagic_CombatMagicCasterWard();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_309;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_18;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_16
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x14105e810
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_17 {
-extern char AutoRegisterFactory_vftable_359;
-extern char AutoRegisterCombatObject_vftable_58;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4871,41 +4871,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_17();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterArmor();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_17(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_17();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterArmor();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_359;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_58;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_17
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x14105e8d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_18 {
-extern char AutoRegisterFactory_vftable_354;
-extern char AutoRegisterCombatObject_vftable_54;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4921,41 +4921,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_18();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_18(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_18();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_354;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_54;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_18
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x14105e990
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_19 {
-extern char AutoRegisterFactory_vftable_349;
-extern char AutoRegisterCombatObject_vftable_50;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -4971,43 +4971,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_19();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterChameleon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_19(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_19();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterChameleon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_349;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_50;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_19
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x14105ea50
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_20 {
-extern char AutoRegisterFactory_vftable_334;
-extern char AutoRegisterCombatObject_vftable_38;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5023,43 +5023,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_20();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterCloak();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_20(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_20();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterCloak();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_334;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_38;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_20
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x14105eb10
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_21 {
-extern char AutoRegisterFactory_vftable_329;
-extern char AutoRegisterCombatObject_vftable_34;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5075,43 +5075,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_21();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterDisarm();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_21(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_21();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterDisarm();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_329;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_34;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_21
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x14105ebd0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_22 {
-extern char AutoRegisterFactory_vftable_344;
-extern char AutoRegisterCombatObject_vftable_46;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5127,43 +5127,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_22();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_22(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_22();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterInvisibility();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_344;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_46;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_22
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x14105ec90
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_23 {
-extern char AutoRegisterFactory_vftable_339;
-extern char AutoRegisterCombatObject_vftable_42;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5179,43 +5179,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_23();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterLight();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_23(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_23();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterLight();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_339;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_42;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_23
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14105ed50
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_24 {
-extern char AutoRegisterFactory_vftable_306;
-extern char AutoRegisterCombatObject_vftable_16;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5231,43 +5231,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_24();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterOffensive();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_24(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_24();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterOffensive();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_306;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_16;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_24
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14105ee10
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_25 {
-extern char AutoRegisterFactory_vftable_373;
-extern char AutoRegisterCombatObject_vftable_69;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5283,43 +5283,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_25();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterParalyze();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_25(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_25();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterParalyze();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_373;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_69;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_25
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x14105eed0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_26 {
-extern char AutoRegisterFactory_vftable_368;
-extern char AutoRegisterCombatObject_vftable_65;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5335,43 +5335,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_26();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterReanimate();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_26(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_26();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterReanimate();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_368;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_65;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_26
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x14105ef90
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_27 {
-extern char AutoRegisterFactory_vftable_316;
-extern char AutoRegisterCombatObject_vftable_24;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5387,43 +5387,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_27();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterRestore();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_27(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_27();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterRestore();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_316;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_24;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_27
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x14105f050
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_28 {
-extern char AutoRegisterFactory_vftable_378;
-extern char AutoRegisterCombatObject_vftable_73;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterScript {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5439,41 +5439,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_28();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterScript();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_28(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_28();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterScript();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_378;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_73;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_28
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x14105f110
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_29 {
-extern char AutoRegisterFactory_vftable_325;
-extern char AutoRegisterCombatObject_vftable_31;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5489,41 +5489,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_29();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterStagger();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_29(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_29();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterStagger();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_325;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_31;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_29
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x14105f1d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_30 {
-extern char AutoRegisterFactory_vftable_320;
-extern char AutoRegisterCombatObject_vftable_27;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5539,41 +5539,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_30();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterSummon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_30(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_30();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterSummon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_320;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_27;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_30
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x14105f290
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_31 {
-extern char AutoRegisterFactory_vftable_364;
-extern char AutoRegisterCombatObject_vftable_62;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5589,41 +5589,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_31();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterTargetEffect();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_31(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_31();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterTargetEffect();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_364;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_62;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_31
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x14105f350
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_32 {
-extern char AutoRegisterFactory_vftable_311;
-extern char AutoRegisterCombatObject_vftable_20;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterWard {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5639,41 +5639,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_32();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterWard();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_32(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_32();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemPotion_CombatMagicCasterWard();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_311;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_20;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_32
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x14105f410
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_33 {
-extern char AutoRegisterFactory_vftable_360;
-extern char AutoRegisterCombatObject_vftable_59;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5689,41 +5689,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_33();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterArmor();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_33(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_33();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterArmor();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_360;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_59;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_33
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x14105f4d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_34 {
-extern char AutoRegisterFactory_vftable_355;
-extern char AutoRegisterCombatObject_vftable_55;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
 
 struct CombatObjectRegistration {
     void* vtable;
@@ -5739,41 +5739,41 @@ struct CombatFactoryRegistry {
     CombatFactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_34();
-CombatFactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(CombatFactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(CombatFactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterBoundItem();
+CombatFactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(CombatFactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(CombatFactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    CombatObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the combat factory manager, retrying until the registration is accepted.
-CombatObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_34(CombatObjectRegistration* object)
+CombatObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(CombatObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     CombatObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_34();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterBoundItem();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_355;
-    CombatFactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
+    CombatFactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_55;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_34
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x14105f590
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_35 {
-extern char AutoRegisterFactory_vftable_350;
-extern char AutoRegisterCombatObject_vftable_51;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5789,41 +5789,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_35();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterChameleon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_35(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_35();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterChameleon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_350;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_51;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_35
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x14105f650
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_36 {
-extern char AutoRegisterFactory_vftable_335;
-extern char AutoRegisterCombatObject_vftable_39;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5839,41 +5839,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_36();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterCloak();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_36(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_36();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterCloak();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_335;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_39;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_36
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x14105f710
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_37 {
-extern char AutoRegisterFactory_vftable_330;
-extern char AutoRegisterCombatObject_vftable_35;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5889,41 +5889,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_37();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterDisarm();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_37(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_37();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterDisarm();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_330;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_35;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_37
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x14105f7d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_38 {
-extern char AutoRegisterFactory_vftable_345;
-extern char AutoRegisterCombatObject_vftable_47;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5939,41 +5939,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_38();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterInvisibility();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_38(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_38();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterInvisibility();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_345;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_47;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_38
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x14105f890
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_39 {
-extern char AutoRegisterFactory_vftable_340;
-extern char AutoRegisterCombatObject_vftable_43;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterLight {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
 
 struct ObjectRegistration {
     void* vtable;
@@ -5989,41 +5989,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_39();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterLight();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_39(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_39();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterLight();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_340;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_43;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_39
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x14105f950
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_40 {
-extern char AutoRegisterFactory_vftable_307;
-extern char AutoRegisterCombatObject_vftable_17;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6039,41 +6039,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_40();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterOffensive();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_40(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_40();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterOffensive();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_307;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_17;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_40
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x14105fa10
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_41 {
-extern char AutoRegisterFactory_vftable_374;
-extern char AutoRegisterCombatObject_vftable_70;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6089,41 +6089,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_41();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterParalyze();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_41(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_41();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterParalyze();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_374;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_70;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_41
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x14105fad0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_42 {
-extern char AutoRegisterFactory_vftable_369;
-extern char AutoRegisterCombatObject_vftable_66;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6139,39 +6139,39 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_42();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterReanimate();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_42(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_42();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterReanimate();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_369;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_66;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_42
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x14105fb90
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_43 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 class CombatInventoryItemScroll;
 class CombatMagicCasterRestore;
 class CombatObjectBase;
@@ -6200,12 +6200,12 @@ struct FactoryRegistry
     FactoryTable table;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_43();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t type, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterRestore();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t type, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
     const uint32_t* type, void* const* factory, bool* replaced);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryTable* table);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryTable* table);
 
 template<class Key, class Product, unsigned InlineCapacity>
 class BSTCreateFactoryManager;
@@ -6219,13 +6219,13 @@ public:
     __forceinline AutoRegisterFactory(const uint32_t& key, void* const& factory, bool& replaced)
     {
         const uint32_t type = key;
-        FactoryTable& table = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->table;
+        FactoryTable& table = BSTSingletonImplicit_QInstance_CombatObjectBase()->table;
         uint32_t computedHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&computedHash, type, 0);
+        BSCRC32_GenerateCRC_2(&computedHash, type, 0);
         const uint32_t hash = computedHash;
 
-        while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(&table, table.entries, hash, &key, &factory, &replaced))
-            BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(&table);
+        while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(&table, table.entries, hash, &key, &factory, &replaced))
+            BSTScatterTableBase_Rehash_CombatObjectBase_512(&table);
     }
 };
 
@@ -6239,25 +6239,25 @@ public:
         AutoRegisterFactory<BSTDerivedCreator<Product, CombatObjectBase>,
             BSTCreateFactoryManager<unsigned, CombatObjectBase, 512> >(key, factory, replaced) {}
     virtual void Create();
-    AutoRegisterCombatObject* AutoRegisterCombatObject_ctor_CombatMagicCaster_43();
+    AutoRegisterCombatObject* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore();
 };
 
 template<>
 AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore> >*
-AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore> >::AutoRegisterCombatObject_ctor_CombatMagicCaster_43()
+AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore> >::AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore()
 {
-    uint32_t type = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_43();
+    uint32_t type = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterRestore();
     void* factory = this;
     bool replaced;
     this->AutoRegisterCombatObject::AutoRegisterCombatObject(type, factory, replaced);
     return this;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_43
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x14105fc50
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_44 {
-extern char AutoRegisterFactory_vftable_379;
-extern char AutoRegisterCombatObject_vftable_74;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterScript {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6273,39 +6273,39 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_44();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterScript();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_44(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_44();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterScript();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_379;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_74;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_44
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x14105fd10
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_45 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 class CombatInventoryItemScroll;
 class CombatMagicCasterStagger;
 class CombatObjectBase;
@@ -6334,12 +6334,12 @@ struct FactoryRegistry
     FactoryTable table;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_45();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t type, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterStagger();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t type, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
     const uint32_t* type, void* const* factory, bool* replaced);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryTable* table);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryTable* table);
 
 template<class Key, class Product, unsigned InlineCapacity>
 class BSTCreateFactoryManager;
@@ -6353,13 +6353,13 @@ public:
     __forceinline AutoRegisterFactory(const uint32_t& key, void* const& factory, bool& replaced)
     {
         const uint32_t type = key;
-        FactoryTable& table = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->table;
+        FactoryTable& table = BSTSingletonImplicit_QInstance_CombatObjectBase()->table;
         uint32_t computedHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&computedHash, type, 0);
+        BSCRC32_GenerateCRC_2(&computedHash, type, 0);
         const uint32_t hash = computedHash;
 
-        while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(&table, table.entries, hash, &key, &factory, &replaced))
-            BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(&table);
+        while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(&table, table.entries, hash, &key, &factory, &replaced))
+            BSTScatterTableBase_Rehash_CombatObjectBase_512(&table);
     }
 };
 
@@ -6373,25 +6373,25 @@ public:
         AutoRegisterFactory<BSTDerivedCreator<Product, CombatObjectBase>,
             BSTCreateFactoryManager<unsigned, CombatObjectBase, 512> >(key, factory, replaced) {}
     virtual void Create();
-    AutoRegisterCombatObject* AutoRegisterCombatObject_ctor_CombatMagicCaster_45();
+    AutoRegisterCombatObject* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger();
 };
 
 template<>
 AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger> >*
-AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger> >::AutoRegisterCombatObject_ctor_CombatMagicCaster_45()
+AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger> >::AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger()
 {
-    uint32_t type = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_45();
+    uint32_t type = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterStagger();
     void* factory = this;
     bool replaced;
     this->AutoRegisterCombatObject::AutoRegisterCombatObject(type, factory, replaced);
     return this;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_45
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x14105fdd0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_46 {
-extern char AutoRegisterFactory_vftable_321;
-extern char AutoRegisterCombatObject_vftable_28;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6407,41 +6407,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_46();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterSummon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_46(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_46();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterSummon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_321;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_28;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_46
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x14105fe90
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_47 {
-extern char AutoRegisterFactory_vftable_365;
-extern char AutoRegisterCombatObject_vftable_63;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6457,41 +6457,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_47();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterTargetEffect();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_47(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_47();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterTargetEffect();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_365;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_63;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_47
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x14105ff50
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_48 {
-extern char AutoRegisterFactory_vftable_312;
-extern char AutoRegisterCombatObject_vftable_21;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterWard {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6507,43 +6507,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_48();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterWard();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_48(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterWard(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_48();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemScroll_CombatMagicCasterWard();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_312;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_21;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
     return object;
 }
 
 
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_48
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x141060010
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_49 {
-extern char AutoRegisterFactory_vftable_358;
-extern char AutoRegisterCombatObject_vftable_57;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6559,41 +6559,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_49();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterArmor();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_49(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_49();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterArmor();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_358;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_57;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_49
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x1410600d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_50 {
-extern char AutoRegisterFactory_vftable_353;
-extern char AutoRegisterCombatObject_vftable_53;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6609,39 +6609,39 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_50();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_50(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_50();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterBoundItem();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_353;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_53;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_50
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x141060190
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_51 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 struct FactoryMapEntry {
     uint32_t key;
     uint32_t unk04;
@@ -6661,9 +6661,9 @@ struct FactoryMap {
     FactoryMapEntry storage[512];
     FactoryMapEntry* entries;
 
-    bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryMapEntry* table, uint32_t hash, const uint32_t& key, const void* const& value,
+    bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryMapEntry* table, uint32_t hash, const uint32_t& key, const void* const& value,
                        FactoryInsertHint& hint);
-    void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2();
+    void BSTScatterTableBase_Rehash_CombatObjectBase_512();
 };
 
 struct CombatObjectFactoryManager {
@@ -6671,38 +6671,38 @@ struct CombatObjectFactoryManager {
     FactoryMap creators;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_51();
-CombatObjectFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& crc, uint32_t value, uint32_t seed);
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterChameleon();
+CombatObjectFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t value, uint32_t seed);
 
 // AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>, CombatObjectBase>, ...>
-extern const void* AutoRegisterFactory_vftable_348[];
+extern const void* AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon[];
 // AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>>
-extern const void* AutoRegisterCombatObject_vftable_49[];
+extern const void* AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon[];
 
 // Registers the chameleon staff caster creator under its type id with the combat object factory manager.
 const void** AutoRegisterCombatObject_CombatInventoryItemStaffCasterChameleon(const void** self)  // src: RTTI
 {
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_51();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterChameleon();
     uint32_t key = id;
     const void* value = self;
-    *self = AutoRegisterFactory_vftable_348;
-    FactoryMap& map = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators;
+    *self = AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
+    FactoryMap& map = BSTSingletonImplicit_QInstance_CombatObjectBase()->creators;
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, id, 0);
+    BSCRC32_GenerateCRC_2(crc, id, 0);
     uint32_t hash = crc;
     FactoryInsertHint hint;
-    while (!map.BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(map.entries, hash, key, value, hint))
-        map.BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2();
-    *self = AutoRegisterCombatObject_vftable_49;
+    while (!map.BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(map.entries, hash, key, value, hint))
+        map.BSTScatterTableBase_Rehash_CombatObjectBase_512();
+    *self = AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
     return self;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_51
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x141060250
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_52 {
-extern char AutoRegisterFactory_vftable_333;
-extern char AutoRegisterCombatObject_vftable_37;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6718,41 +6718,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_52();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterCloak();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_52(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_52();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterCloak();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_333;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_37;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_52
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x141060310
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_53 {
-extern char AutoRegisterFactory_vftable_328;
-extern char AutoRegisterCombatObject_vftable_33;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6768,41 +6768,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_53();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterDisarm();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_53(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_53();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterDisarm();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_328;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_33;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_53
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x1410603d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_54 {
-extern char AutoRegisterFactory_vftable_343;
-extern char AutoRegisterCombatObject_vftable_45;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6818,41 +6818,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_54();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_54(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_54();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterInvisibility();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_343;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_45;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_54
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x141060490
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_55 {
-extern char AutoRegisterFactory_vftable_338;
-extern char AutoRegisterCombatObject_vftable_41;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterLight {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6868,39 +6868,39 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_55();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterLight();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_55(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_55();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterLight();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_338;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_41;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_55
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x141060550
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_56 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 struct FactoryEntry
 {
     uint32_t key;
@@ -6923,8 +6923,8 @@ struct FactoryMap
     FactoryEntry storage[512];
     FactoryEntry* entries;
 
-    bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryEntry* table, uint32_t hash, const uint32_t& key, const void* const& value, FactoryInsertHint& hint);
-    void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2();
+    bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryEntry* table, uint32_t hash, const uint32_t& key, const void* const& value, FactoryInsertHint& hint);
+    void BSTScatterTableBase_Rehash_CombatObjectBase_512();
 };
 
 struct FactoryManager
@@ -6933,38 +6933,38 @@ struct FactoryManager
     FactoryMap creators;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_56();
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& crc, uint32_t value, uint32_t seed);
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t value, uint32_t seed);
 
-extern const void* AutoRegisterFactory_vftable_305[];
-extern const void* AutoRegisterCombatObject_vftable_15[];
+extern const void* AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive[];
+extern const void* AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive[];
 
 // Constructor of AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>>:
 // the AutoRegisterFactory base registers this creator under the combat object's type id.
 // src: RTTI (the AutoRegisterFactory and AutoRegisterCombatObject vtables stored by this constructor)
 const void** AutoRegisterCombatObject_CombatInventoryItemStaffCasterOffensive(const void** self)
 {
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_56();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterOffensive();
     uint32_t key = id;
     const void* value = self;
-    *self = AutoRegisterFactory_vftable_305;
-    FactoryMap& map = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators;
+    *self = AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
+    FactoryMap& map = BSTSingletonImplicit_QInstance_CombatObjectBase()->creators;
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, id, 0);
+    BSCRC32_GenerateCRC_2(crc, id, 0);
     uint32_t hash = crc;
     FactoryInsertHint hint;
-    while (!map.BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(map.entries, hash, key, value, hint))
-        map.BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2();
-    *self = AutoRegisterCombatObject_vftable_15;
+    while (!map.BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(map.entries, hash, key, value, hint))
+        map.BSTScatterTableBase_Rehash_CombatObjectBase_512();
+    *self = AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
     return self;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_56
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x141060610
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_57 {
-extern char AutoRegisterFactory_vftable_372;
-extern char AutoRegisterCombatObject_vftable_68;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
 
 struct ObjectRegistration {
     void* vtable;
@@ -6980,39 +6980,39 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_57();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterParalyze();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_57(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_57();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterParalyze();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_372;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_68;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_57
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x1410606d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_58 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 class CombatInventoryItemStaff;
 class CombatMagicCasterReanimate;
 class CombatObjectBase;
@@ -7041,12 +7041,12 @@ struct FactoryRegistry
     FactoryTable table;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_58();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t type, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterReanimate();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t type, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
     const uint32_t* type, void* const* factory, bool* replaced);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryTable* table);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryTable* table);
 
 template<class Key, class Product, unsigned InlineCapacity>
 class BSTCreateFactoryManager;
@@ -7060,13 +7060,13 @@ public:
     __forceinline AutoRegisterFactory(const uint32_t& key, void* const& factory, bool& replaced)
     {
         const uint32_t type = key;
-        FactoryTable& table = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->table;
+        FactoryTable& table = BSTSingletonImplicit_QInstance_CombatObjectBase()->table;
         uint32_t computedHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&computedHash, type, 0);
+        BSCRC32_GenerateCRC_2(&computedHash, type, 0);
         const uint32_t hash = computedHash;
 
-        while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(&table, table.entries, hash, &key, &factory, &replaced))
-            BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(&table);
+        while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(&table, table.entries, hash, &key, &factory, &replaced))
+            BSTScatterTableBase_Rehash_CombatObjectBase_512(&table);
     }
 };
 
@@ -7080,25 +7080,25 @@ public:
         AutoRegisterFactory<BSTDerivedCreator<Product, CombatObjectBase>,
             BSTCreateFactoryManager<unsigned, CombatObjectBase, 512> >(key, factory, replaced) {}
     virtual void Create();
-    AutoRegisterCombatObject* AutoRegisterCombatObject_ctor_CombatMagicCaster_58();
+    AutoRegisterCombatObject* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate();
 };
 
 template<>
 AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate> >*
-AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate> >::AutoRegisterCombatObject_ctor_CombatMagicCaster_58()
+AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate> >::AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate()
 {
-    uint32_t type = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_58();
+    uint32_t type = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterReanimate();
     void* factory = this;
     bool replaced;
     this->AutoRegisterCombatObject::AutoRegisterCombatObject(type, factory, replaced);
     return this;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_58
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x141060790
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_59 {
-extern char AutoRegisterFactory_vftable_315;
-extern char AutoRegisterCombatObject_vftable_23;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
 
 struct ObjectRegistration {
     void* vtable;
@@ -7114,41 +7114,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_59();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterRestore();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_59(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_59();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterRestore();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_315;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_23;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_59
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141060850
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_60 {
-extern char AutoRegisterFactory_vftable_377;
-extern char AutoRegisterCombatObject_vftable_72;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterScript {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
 
 struct ObjectRegistration {
     void* vtable;
@@ -7164,41 +7164,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_60();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterScript();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_60(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_60();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterScript();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_377;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_72;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_60
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x141060910
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_61 {
-extern char AutoRegisterFactory_vftable_324;
-extern char AutoRegisterCombatObject_vftable_30;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
 
 struct ObjectRegistration {
     void* vtable;
@@ -7214,41 +7214,41 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_61();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_61(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_61();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterStagger();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_324;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_30;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_61
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x1410609d0
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_62 {
-extern char AutoRegisterFactory_vftable_319;
-extern char AutoRegisterCombatObject_vftable_26;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
 
 struct ObjectRegistration {
     void* vtable;
@@ -7264,43 +7264,43 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_62();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_62(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_62();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterSummon();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_319;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_26;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_62
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141060a90
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_63 {
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // vtables of AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<Staff, CasterTargetEffect>, ...>, ...>
 // and AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>>
-extern const void* const AutoRegisterFactory_vftable_363;
-extern const void* const AutoRegisterCombatObject_vftable_61;
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
+extern const void* const AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
 
 // Combat object factory table: a fixed-size hash map of creators keyed by type id.
 struct CombatObjectCreatorMap {
@@ -7308,40 +7308,40 @@ struct CombatObjectCreatorMap {
     void* sentinel;
 };
 
-unsigned int CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_63();
-void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(CombatObjectCreatorMap* map, void* sentinel, unsigned int hash, const unsigned int* key,
+unsigned int CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
+void* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(CombatObjectCreatorMap* map, void* sentinel, unsigned int hash, const unsigned int* key,
                    const void* const* creator, void* inserted);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(CombatObjectCreatorMap* map);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(CombatObjectCreatorMap* map);
 
 // src: RTTI AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff,
 // CombatMagicCasterTargetEffect>> (constructor): registers the creator under its type id with the combat object
 // factory manager, growing the table until the insert succeeds.
 const void** AutoRegisterCombatObject_CombatInventoryItemStaffCasterTargetEffect(const void** creator)
 {
-    unsigned int typeId = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_63();
+    unsigned int typeId = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
     unsigned int key = typeId;
-    *creator = &AutoRegisterFactory_vftable_363;
+    *creator = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
     const void* self = creator;
     CombatObjectCreatorMap* map =
-        reinterpret_cast<CombatObjectCreatorMap*>(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()) + 8);
+        reinterpret_cast<CombatObjectCreatorMap*>(static_cast<char*>(BSTSingletonImplicit_QInstance_CombatObjectBase()) + 8);
     unsigned int hashed;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashed, typeId, 0);
+    BSCRC32_GenerateCRC_2(&hashed, typeId, 0);
     unsigned int hash = hashed;
     char inserted;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(map, map->sentinel, hash, &key, &self, &inserted)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(map);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(map, map->sentinel, hash, &key, &self, &inserted)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(map);
     }
-    *creator = &AutoRegisterCombatObject_vftable_61;
+    *creator = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
     return creator;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_63
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x141060b50
-namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_64 {
-extern char AutoRegisterFactory_vftable_310;
-extern char AutoRegisterCombatObject_vftable_19;
+namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterWard {
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
+extern char AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
 
 struct ObjectRegistration {
     void* vtable;
@@ -7357,36 +7357,36 @@ struct FactoryRegistry {
     FactoryManager manager;
 };
 
-uint32_t CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_64();
-FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+uint32_t CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterWard();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
                    ObjectRegistration** owner, bool* inserted);
 
 // Registers the object with the factory manager, retrying until the registration is accepted.
-ObjectRegistration* AutoRegisterCombatObject_ctor_CombatMagicCaster_64(ObjectRegistration* object)
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(ObjectRegistration* object)
 {
     bool inserted;
     uint32_t key;
     uint32_t hash;
     ObjectRegistration* owner;
 
-    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatMagicCaster_64();
+    uint32_t id = CombatInventoryItemMagicT_GetClassType_CombatInventoryItemStaff_CombatMagicCasterWard();
     owner = object;
     key = id;
-    object->vtable = &AutoRegisterFactory_vftable_310;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, bucket, &key, &owner, &inserted))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
-    object->vtable = &AutoRegisterCombatObject_vftable_19;
+    object->vtable = &AutoRegisterCombatObject_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_ctor_CombatMagicCaster_64
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x141060c10
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterArmor_ctor {
@@ -7405,16 +7405,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_356;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterArmor_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterArmor_vftable;
 extern unsigned int CombatMagicCasterArmor_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterArmor_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterArmor_ctor(Registrant* object)
@@ -7428,12 +7428,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterArmor_ctor(Registrant* obj
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_356;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterArmor_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterArmor_vftable;
     return object;
@@ -7458,16 +7458,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_351;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterBoundItem_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterBoundItem_vftable;
 extern unsigned int CombatMagicCasterBoundItem_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterBoundItem_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterBoundItem_ctor(Registrant* object)
@@ -7481,12 +7481,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterBoundItem_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_351;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterBoundItem_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterBoundItem_vftable;
     return object;
@@ -7511,16 +7511,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_346;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterChameleon_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterChameleon_vftable;
 extern unsigned int CombatMagicCasterChameleon_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterChameleon_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterChameleon_ctor(Registrant* object)
@@ -7534,12 +7534,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterChameleon_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_346;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterChameleon_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterChameleon_vftable;
     return object;
@@ -7564,16 +7564,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_331;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterCloak_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterCloak_vftable;
 extern unsigned int CombatMagicCasterCloak_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterCloak_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterCloak_ctor(Registrant* object)
@@ -7587,12 +7587,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterCloak_ctor(Registrant* obj
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_331;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterCloak_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterCloak_vftable;
     return object;
@@ -7617,16 +7617,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_326;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterDisarm_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterDisarm_vftable;
 extern unsigned int CombatMagicCasterDisarm_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterDisarm_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterDisarm_ctor(Registrant* object)
@@ -7640,12 +7640,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterDisarm_ctor(Registrant* ob
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_326;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterDisarm_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterDisarm_vftable;
     return object;
@@ -7669,16 +7669,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_341;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterInvisibility_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable;
 extern unsigned int CombatMagicCasterInvisibility_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterInvisibility_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterInvisibility_ctor(Registrant* object)
@@ -7692,12 +7692,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterInvisibility_ctor(Registra
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_341;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterInvisibility_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterInvisibility_vftable;
     return object;
@@ -7720,16 +7720,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_336;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterLight_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterLight_vftable;
 extern unsigned int CombatMagicCasterLight_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterLight_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterLight_ctor(Registrant* object)
@@ -7743,12 +7743,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterLight_ctor(Registrant* obj
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_336;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterLight_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterLight_vftable;
     return object;
@@ -7771,16 +7771,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_303;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterOffensive_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterOffensive_vftable;
 extern unsigned int CombatMagicCasterOffensive_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterOffensive_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterOffensive_ctor(Registrant* object)
@@ -7794,12 +7794,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterOffensive_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_303;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterOffensive_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterOffensive_vftable;
     return object;
@@ -7822,16 +7822,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_370;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterParalyze_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterParalyze_vftable;
 extern unsigned int CombatMagicCasterParalyze_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterParalyze_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterParalyze_ctor(Registrant* object)
@@ -7845,12 +7845,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterParalyze_ctor(Registrant* 
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_370;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterParalyze_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterParalyze_vftable;
     return object;
@@ -7873,16 +7873,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_366;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterReanimate_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable;
 extern unsigned int CombatMagicCasterReanimate_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterReanimate_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterReanimate_ctor(Registrant* object)
@@ -7896,12 +7896,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterReanimate_ctor(Registrant*
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_366;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterReanimate_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterReanimate_vftable;
     return object;
@@ -7924,16 +7924,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_313;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterRestore_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterRestore_vftable;
 extern unsigned int CombatMagicCasterRestore_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterRestore_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterRestore_ctor(Registrant* object)
@@ -7947,12 +7947,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterRestore_ctor(Registrant* o
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_313;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterRestore_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterRestore_vftable;
     return object;
@@ -7975,16 +7975,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_375;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterScript_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterScript_vftable;
 extern unsigned int CombatMagicCasterScript_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterScript_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterScript_ctor(Registrant* object)
@@ -7998,12 +7998,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterScript_ctor(Registrant* ob
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_375;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterScript_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterScript_vftable;
     return object;
@@ -8026,16 +8026,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_322;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterStagger_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterStagger_vftable;
 extern unsigned int CombatMagicCasterStagger_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterStagger_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterStagger_ctor(Registrant* object)
@@ -8049,12 +8049,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterStagger_ctor(Registrant* o
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_322;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterStagger_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterStagger_vftable;
     return object;
@@ -8077,16 +8077,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_317;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterSummon_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterSummon_vftable;
 extern unsigned int CombatMagicCasterSummon_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterSummon_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterSummon_ctor(Registrant* object)
@@ -8100,12 +8100,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterSummon_ctor(Registrant* ob
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_317;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterSummon_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterSummon_vftable;
     return object;
@@ -8128,16 +8128,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_361;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterTargetEffect_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterTargetEffect_vftable;
 extern unsigned int CombatMagicCasterTargetEffect_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterTargetEffect_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterTargetEffect_ctor(Registrant* object)
@@ -8151,12 +8151,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterTargetEffect_ctor(Registra
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_361;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterTargetEffect_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterTargetEffect_vftable;
     return object;
@@ -8179,16 +8179,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_308;
+extern char AutoRegisterFactory_vftable_CombatMagicCasterWard_CombatObjectBase;
 extern char AutoRegisterCombatObject_CombatMagicCasterWard_vftable;
 extern unsigned int CombatMagicCasterWard_GetClassType_uiclassType;
 extern unsigned int CombatMagicCasterWard_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatMagicCasterWard_ctor(Registrant* object)
@@ -8202,12 +8202,12 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterWard_ctor(Registrant* obje
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_308;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatMagicCasterWard_CombatObjectBase;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatMagicCasterWard_vftable;
     return object;
@@ -8215,7 +8215,7 @@ Registrant* AutoRegisterCombatObject_CombatMagicCasterWard_ctor(Registrant* obje
 }   // namespace ns_AutoRegisterCombatObject_CombatMagicCasterWard_ctor
 
 // @f4 0x141061b10
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8241,7 +8241,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8251,7 +8251,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8266,7 +8266,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8285,16 +8285,16 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x141061b60
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_2 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 struct RegisteredCreator
 {
     const void* vtable;
 
     void Register(const uint32_t& type);
-    RegisteredCreator* AutoRegisterCreator_ctor_CombatMagicCaster(const uint32_t& type);
+    RegisteredCreator* AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(const uint32_t& type);
 };
 
 struct CreatorTable;
@@ -8304,28 +8304,28 @@ struct FactoryManager
     CreatorTable* Table() { return reinterpret_cast<CreatorTable*>(this + 1); }
 };
 
-extern const void* const AutoRegisterFactory_vftable_352[];
-extern const void* const AutoRegisterCreator_vftable_212[];
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(CreatorTable* table, const uint32_t& type, RegisteredCreator* const& creator);
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem[];
+extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem[];
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorTable* table, const uint32_t& type, RegisteredCreator* const& creator);
 
 inline void RegisteredCreator::Register(const uint32_t& type)
 {
-    vtable = AutoRegisterFactory_vftable_352;
+    vtable = AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
     RegisteredCreator* creator = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->Table(), type, creator);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), type, creator);
 }
 
-RegisteredCreator* RegisteredCreator::AutoRegisterCreator_ctor_CombatMagicCaster(const uint32_t& type)
+RegisteredCreator* RegisteredCreator::AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(const uint32_t& type)
 {
     Register(type);
-    vtable = AutoRegisterCreator_vftable_212;
+    vtable = AutoRegisterCreator_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x141061bb0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_3 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8351,7 +8351,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8361,7 +8361,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8376,7 +8376,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8395,10 +8395,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x141061c00
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_4 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8424,7 +8424,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8434,7 +8434,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8449,7 +8449,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8468,10 +8468,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x141061c50
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_5 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8497,7 +8497,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8507,7 +8507,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8522,7 +8522,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8541,10 +8541,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x141061ca0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8570,7 +8570,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8580,7 +8580,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8595,7 +8595,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8614,10 +8614,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x141061cf0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_7 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8643,7 +8643,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8653,7 +8653,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8668,7 +8668,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8687,10 +8687,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x141061d40
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_8 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8716,7 +8716,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8726,7 +8726,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8741,7 +8741,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8760,10 +8760,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x141061d90
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_9 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8789,7 +8789,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8799,7 +8799,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8814,7 +8814,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8833,10 +8833,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x141061de0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_10 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8862,7 +8862,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8872,7 +8872,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8887,7 +8887,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -8906,14 +8906,14 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x141061e30
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_11 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_314[];
-extern const void* const AutoRegisterCreator_vftable_208[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore[];
+extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterRestore[];
 
 struct FixedString {
     const char* data;
@@ -8924,30 +8924,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141061e30 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141061e30* AutoRegisterCreator_ctor_CombatMagicCaster_2(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterRestore(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141061e30* AutoRegisterCreator141061e30::AutoRegisterCreator_ctor_CombatMagicCaster_2(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatMagicCasterRestore(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_314;
+    vftable = AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_208;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatMagicCasterRestore;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x141061e80
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_12 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -8973,7 +8973,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -8983,7 +8983,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -8998,7 +8998,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9017,10 +9017,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x141061ed0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_13 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -9046,7 +9046,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9056,7 +9056,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9071,7 +9071,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9090,10 +9090,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x141061f20
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_14 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -9119,7 +9119,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9129,7 +9129,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9144,7 +9144,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9163,10 +9163,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x141061f70
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_15 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -9192,7 +9192,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9202,7 +9202,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9217,7 +9217,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9236,10 +9236,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x141061fc0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_16 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -9265,7 +9265,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9275,7 +9275,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9290,7 +9290,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9309,10 +9309,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_16
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x141062010
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_17 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9338,7 +9338,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9348,7 +9348,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9363,7 +9363,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9382,10 +9382,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_17
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x141062060
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_18 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9411,7 +9411,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9421,7 +9421,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9436,7 +9436,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9455,10 +9455,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_18
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x1410620b0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_19 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9484,7 +9484,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9494,7 +9494,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9509,7 +9509,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9528,14 +9528,14 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_19
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x141062100
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_20 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_334[];
-extern const void* const AutoRegisterCreator_vftable_209[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak[];
+extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterCloak[];
 
 struct FixedString {
     const char* data;
@@ -9546,30 +9546,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141062100 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141062100* AutoRegisterCreator_ctor_CombatMagicCaster_3(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterCloak(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141062100* AutoRegisterCreator141062100::AutoRegisterCreator_ctor_CombatMagicCaster_3(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatMagicCasterCloak(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_334;
+    vftable = AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_209;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatMagicCasterCloak;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_20
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x141062150
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_21 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9595,7 +9595,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9605,7 +9605,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9620,7 +9620,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9639,10 +9639,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_21
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x1410621a0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_22 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9668,7 +9668,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9678,7 +9678,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9693,7 +9693,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9712,13 +9712,13 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_22
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x1410621f0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_23 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterLight {
 struct CreatorDispatch;
-extern const CreatorDispatch AutoRegisterFactory_vftable_339;
-extern const CreatorDispatch AutoRegisterCreator_vftable_211;
+extern const CreatorDispatch AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
+extern const CreatorDispatch AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
 
 struct Creator
 {
@@ -9735,24 +9735,24 @@ struct FactoryManager
     }
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(CreatorTable* table, const uint32_t& type, Creator* const& creator);
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorTable* table, const uint32_t& type, Creator* const& creator);
 
-Creator* AutoRegisterCreator_ctor_CombatMagicCaster_4(Creator* factory, const uint32_t& type)
+Creator* AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(Creator* factory, const uint32_t& type)
 {
-    factory->dispatch = &AutoRegisterFactory_vftable_339;
+    factory->dispatch = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
     Creator* creator = factory;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->Table(), type, creator);
-    factory->dispatch = &AutoRegisterCreator_vftable_211;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), type, creator);
+    factory->dispatch = &AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
     return factory;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_23
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x141062240
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_24 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 struct CreatorDispatch;
-extern const CreatorDispatch AutoRegisterFactory_vftable_306;
-extern const CreatorDispatch AutoRegisterCreator_vftable_207;
+extern const CreatorDispatch AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
+extern const CreatorDispatch AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
 
 struct Creator
 {
@@ -9769,25 +9769,25 @@ struct FactoryManager
     }
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(CreatorTable* table, const uint32_t& type, Creator* const& creator);
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorTable* table, const uint32_t& type, Creator* const& creator);
 
-Creator* AutoRegisterCreator_ctor_CombatMagicCaster_5(Creator* factory, const uint32_t& type)
+Creator* AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(Creator* factory, const uint32_t& type)
 {
-    factory->dispatch = &AutoRegisterFactory_vftable_306;
+    factory->dispatch = &AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
     Creator* creator = factory;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->Table(), type, creator);
-    factory->dispatch = &AutoRegisterCreator_vftable_207;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->Table(), type, creator);
+    factory->dispatch = &AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
     return factory;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_24
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x141062290
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_25 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_373[];
-extern const void* const AutoRegisterCreator_vftable_216[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze[];
+extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze[];
 
 struct FixedString {
     const char* data;
@@ -9798,30 +9798,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141062290 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141062290* AutoRegisterCreator_ctor_CombatMagicCaster_6(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141062290* AutoRegisterCreator141062290::AutoRegisterCreator_ctor_CombatMagicCaster_6(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_373;
+    vftable = AutoRegisterFactory_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_216;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_25
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x1410622e0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_26 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9847,7 +9847,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9857,7 +9857,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9872,7 +9872,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9891,10 +9891,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_26
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x141062330
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_27 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9920,7 +9920,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -9930,7 +9930,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -9945,7 +9945,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -9964,10 +9964,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_27
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x141062380
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_28 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -9993,7 +9993,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10003,7 +10003,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10018,7 +10018,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10037,10 +10037,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_28
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x1410623d0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_29 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10066,7 +10066,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10076,7 +10076,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10091,7 +10091,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10110,10 +10110,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_29
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x141062420
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_30 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10139,7 +10139,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10149,7 +10149,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10164,7 +10164,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10183,10 +10183,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_30
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x141062470
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_31 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10212,7 +10212,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10222,7 +10222,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10237,7 +10237,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10256,10 +10256,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_31
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x1410624c0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_32 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10285,7 +10285,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10295,7 +10295,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10310,7 +10310,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10329,10 +10329,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_32
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x141062510
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_33 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10358,7 +10358,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10368,7 +10368,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10383,7 +10383,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10402,14 +10402,14 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_33
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x141062560
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_34 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_355[];
-extern const void* const AutoRegisterCreator_vftable_213[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem[];
+extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemScroll[];
 
 struct FixedString {
     const char* data;
@@ -10420,30 +10420,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141062560 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141062560* AutoRegisterCreator_ctor_CombatMagicCaster_7(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141062560* AutoRegisterCreator141062560::AutoRegisterCreator_ctor_CombatMagicCaster_7(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_355;
+    vftable = AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_213;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatInventoryItemScroll;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_34
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x1410625b0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_35 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10469,7 +10469,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10479,7 +10479,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10494,7 +10494,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10513,10 +10513,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_35
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x141062600
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_36 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10542,7 +10542,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10552,7 +10552,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10567,7 +10567,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10586,10 +10586,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_36
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x141062650
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_37 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10615,7 +10615,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10625,7 +10625,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10640,7 +10640,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10659,10 +10659,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_37
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x1410626a0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_38 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10688,7 +10688,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10698,7 +10698,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10713,7 +10713,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10732,10 +10732,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_38
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x1410626f0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_39 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10761,7 +10761,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10771,7 +10771,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10786,7 +10786,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10805,10 +10805,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_39
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x141062740
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_40 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 class CombatObjectBase;
 class CombatInventoryItemScroll;
 class CombatMagicCasterOffensive;
@@ -10830,10 +10830,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
     void* dispatchTable;
     FactoryMap factories;
@@ -10847,7 +10847,7 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, this);
+        Manager::BSTSingletonImplicit_QInstance_CombatObjectBase()->factories.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, this);
     }
 };
 
@@ -10863,7 +10863,7 @@ public:
     {
     }
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCaster_8(const uint32_t& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(const uint32_t& key);
 };
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive> OffensiveScroll;
@@ -10871,15 +10871,15 @@ typedef AutoRegisterCreator<OffensiveScroll, BSTCreateFactoryManager<uint32_t, C
     OffensiveScrollCreator;
 
 template <>
-OffensiveScrollCreator* OffensiveScrollCreator::AutoRegisterCreator_ctor_CombatMagicCaster_8(const uint32_t& key)
+OffensiveScrollCreator* OffensiveScrollCreator::AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(const uint32_t& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_40
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x141062790
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_41 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10905,7 +10905,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10915,7 +10915,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -10930,7 +10930,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -10949,10 +10949,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_41
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x1410627e0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_42 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -10978,7 +10978,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -10988,7 +10988,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11003,7 +11003,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11022,10 +11022,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_42
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x141062830
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_43 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11051,7 +11051,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11061,7 +11061,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11076,7 +11076,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11095,10 +11095,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_43
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x141062880
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_44 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11124,7 +11124,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11134,7 +11134,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11149,7 +11149,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11168,10 +11168,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_44
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x1410628d0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_45 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11197,7 +11197,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11207,7 +11207,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11222,7 +11222,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11241,10 +11241,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_45
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x141062920
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_46 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11270,7 +11270,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11280,7 +11280,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11295,7 +11295,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11314,10 +11314,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_46
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x141062970
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_47 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11343,7 +11343,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11353,7 +11353,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11368,7 +11368,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11387,10 +11387,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_47
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x1410629c0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_48 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11416,7 +11416,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11426,7 +11426,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11441,7 +11441,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11460,10 +11460,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatM
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_48
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x141062a10
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_49 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11489,7 +11489,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11499,7 +11499,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11514,7 +11514,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11533,10 +11533,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_49
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x141062a60
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_50 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11562,7 +11562,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11572,7 +11572,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11587,7 +11587,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11606,10 +11606,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_50
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x141062ab0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_51 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11635,7 +11635,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11645,7 +11645,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11660,7 +11660,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11679,10 +11679,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_51
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x141062b00
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_52 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11708,7 +11708,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11718,7 +11718,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11733,7 +11733,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11752,10 +11752,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_52
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x141062b50
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_53 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11781,7 +11781,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11791,7 +11791,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11806,7 +11806,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11825,10 +11825,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_53
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x141062ba0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_54 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11854,7 +11854,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11864,7 +11864,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11879,7 +11879,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11898,10 +11898,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_54
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x141062bf0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_55 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -11927,7 +11927,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -11937,7 +11937,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -11952,7 +11952,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -11971,13 +11971,13 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_55
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x141062c40
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_56 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 // vftables bound by address (checker compares resolved addresses).
-extern char AutoRegisterFactory_vftable_305;
-extern char AutoRegisterCreator_vftable_206;
+extern char AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
+extern char AutoRegisterCreator_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
 
 // Stand-in owner (Q5 flagged until include/ has the class).
 class Owner {
@@ -11985,26 +11985,26 @@ public:
     void* vtbl;
 };
 
-extern void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(Owner*);
-extern void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void*, void*, Owner**);
+extern void* BSTSingletonImplicit_QInstance_CombatObjectBase(Owner*);
+extern void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void*, void*, Owner**);
 
-Owner* AutoRegisterCreator_ctor_CombatMagicCaster_9(Owner* self, void* a2)
+Owner* AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(Owner* self, void* a2)
 {
-    self->vtbl = &AutoRegisterFactory_vftable_305;
+    self->vtbl = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
     Owner* tmp = self;
-    void* r = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(self);
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase((char*)r + 8, a2, &tmp);
-    self->vtbl = &AutoRegisterCreator_vftable_206;
+    void* r = BSTSingletonImplicit_QInstance_CombatObjectBase(self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)r + 8, a2, &tmp);
+    self->vtbl = &AutoRegisterCreator_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
     return self;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_56
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x141062c90
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_57 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_372[];
-extern const void* const AutoRegisterCreator_vftable_215[];
+extern const void* const AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze[];
+extern const void* const AutoRegisterCreator_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze[];
 
 struct FixedString {
     const char* data;
@@ -12015,30 +12015,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141062c90 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141062c90* AutoRegisterCreator_ctor_CombatMagicCaster_10(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141062c90* AutoRegisterCreator141062c90::AutoRegisterCreator_ctor_CombatMagicCaster_10(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_372;
+    vftable = AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_215;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_57
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x141062ce0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_58 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12064,7 +12064,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12074,7 +12074,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12089,7 +12089,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12108,10 +12108,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_58
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x141062d30
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_59 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12137,7 +12137,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12147,7 +12147,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12162,7 +12162,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12181,10 +12181,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_59
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141062d80
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_60 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12210,7 +12210,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12220,7 +12220,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12235,7 +12235,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12254,10 +12254,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_60
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x141062dd0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_61 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12283,7 +12283,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12293,7 +12293,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12308,7 +12308,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12327,10 +12327,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_61
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x141062e20
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_62 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12356,7 +12356,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12366,7 +12366,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12381,7 +12381,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12400,10 +12400,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_62
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141062e70
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_63 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12429,7 +12429,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12439,7 +12439,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12454,7 +12454,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12473,10 +12473,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_63
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x141062ec0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_64 {
+namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -12502,7 +12502,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12512,7 +12512,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12527,7 +12527,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12546,10 +12546,10 @@ AutoRegisterCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMa
     : AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_64
+}   // namespace ns_AutoRegisterCreator_ctor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x141062f10
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_65 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterArmor_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterArmor;
@@ -12572,7 +12572,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12582,7 +12582,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12597,7 +12597,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12616,10 +12616,10 @@ AutoRegisterCreator<CombatMagicCasterArmor, BSTCreateFactoryManager<uint32_t, Co
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterArmor, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_65
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterArmor_CombatObjectBase
 
 // @f4 0x141062f60
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_66 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterBoundItem_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterBoundItem;
@@ -12642,7 +12642,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12652,7 +12652,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12667,7 +12667,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12686,10 +12686,10 @@ AutoRegisterCreator<CombatMagicCasterBoundItem, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterBoundItem, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_66
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterBoundItem_CombatObjectBase
 
 // @f4 0x141062fb0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_67 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterChameleon_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterChameleon;
@@ -12712,7 +12712,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12722,7 +12722,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12737,7 +12737,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12756,10 +12756,10 @@ AutoRegisterCreator<CombatMagicCasterChameleon, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterChameleon, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_67
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterChameleon_CombatObjectBase
 
 // @f4 0x141063000
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_68 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterCloak_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterCloak;
@@ -12782,7 +12782,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12792,7 +12792,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12807,7 +12807,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12826,10 +12826,10 @@ AutoRegisterCreator<CombatMagicCasterCloak, BSTCreateFactoryManager<uint32_t, Co
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterCloak, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_68
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterCloak_CombatObjectBase
 
 // @f4 0x141063050
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_69 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterDisarm_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterDisarm;
@@ -12852,7 +12852,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12862,7 +12862,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12877,7 +12877,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12896,10 +12896,10 @@ AutoRegisterCreator<CombatMagicCasterDisarm, BSTCreateFactoryManager<uint32_t, C
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterDisarm, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_69
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterDisarm_CombatObjectBase
 
 // @f4 0x1410630a0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_70 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterInvisibility_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterInvisibility;
@@ -12922,7 +12922,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -12932,7 +12932,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -12947,7 +12947,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -12966,14 +12966,14 @@ AutoRegisterCreator<CombatMagicCasterInvisibility, BSTCreateFactoryManager<uint3
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterInvisibility, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_70
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterInvisibility_CombatObjectBase
 
 // @f4 0x1410630f0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_71 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterLight_CombatObjectBase {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_336[];
-extern const void* const AutoRegisterCreator_vftable_210[];
+extern const void* const AutoRegisterFactory_vftable_CombatMagicCasterLight_CombatObjectBase[];
+extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterLight_CombatObjectBase[];
 
 struct FixedString {
     const char* data;
@@ -12984,30 +12984,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1410630f0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1410630f0* AutoRegisterCreator_ctor_CombatMagicCaster_11(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterLight_CombatObjectBase(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1410630f0* AutoRegisterCreator1410630f0::AutoRegisterCreator_ctor_CombatMagicCaster_11(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatMagicCasterLight_CombatObjectBase(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_336;
+    vftable = AutoRegisterFactory_vftable_CombatMagicCasterLight_CombatObjectBase;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_210;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatMagicCasterLight_CombatObjectBase;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_71
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterLight_CombatObjectBase
 
 // @f4 0x141063140
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_72 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterOffensive_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterOffensive;
@@ -13030,7 +13030,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13040,7 +13040,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13055,7 +13055,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -13074,10 +13074,10 @@ AutoRegisterCreator<CombatMagicCasterOffensive, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterOffensive, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_72
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterOffensive_CombatObjectBase
 
 // @f4 0x141063190
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_73 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterParalyze_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterParalyze;
@@ -13100,7 +13100,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13110,7 +13110,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13125,7 +13125,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -13144,10 +13144,10 @@ AutoRegisterCreator<CombatMagicCasterParalyze, BSTCreateFactoryManager<uint32_t,
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterParalyze, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_73
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterParalyze_CombatObjectBase
 
 // @f4 0x1410631e0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_74 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterReanimate_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterReanimate;
@@ -13170,7 +13170,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13180,7 +13180,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13195,7 +13195,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -13214,10 +13214,10 @@ AutoRegisterCreator<CombatMagicCasterReanimate, BSTCreateFactoryManager<uint32_t
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterReanimate, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_74
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterReanimate_CombatObjectBase
 
 // @f4 0x141063230
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_75 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterRestore_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterRestore;
@@ -13240,7 +13240,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13250,7 +13250,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13265,7 +13265,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -13284,14 +13284,14 @@ AutoRegisterCreator<CombatMagicCasterRestore, BSTCreateFactoryManager<uint32_t, 
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterRestore, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_75
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterRestore_CombatObjectBase
 
 // @f4 0x141063280
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_76 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterScript_CombatObjectBase {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_375[];
-extern const void* const AutoRegisterCreator_vftable_217[];
+extern const void* const AutoRegisterFactory_vftable_CombatMagicCasterScript_CombatObjectBase[];
+extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterScript[];
 
 struct FixedString {
     const char* data;
@@ -13302,30 +13302,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141063280 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141063280* AutoRegisterCreator_ctor_CombatMagicCaster_12(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterScript(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141063280* AutoRegisterCreator141063280::AutoRegisterCreator_ctor_CombatMagicCaster_12(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatMagicCasterScript(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_375;
+    vftable = AutoRegisterFactory_vftable_CombatMagicCasterScript_CombatObjectBase;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_217;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatMagicCasterScript;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_76
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterScript_CombatObjectBase
 
 // @f4 0x1410632d0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_77 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterStagger_CombatObjectBase {
 class CombatObjectBase;
 
 class CombatMagicCasterStagger;
@@ -13347,10 +13347,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
     void* dispatchTable;
     FactoryMap factories;
@@ -13364,7 +13364,7 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, this);
+        Manager::BSTSingletonImplicit_QInstance_CombatObjectBase()->factories.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, this);
     }
 };
 
@@ -13380,7 +13380,7 @@ public:
     {
     }
 
-    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCaster_13(const uint32_t& key);
+    AutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterStagger(const uint32_t& key);
 };
 
 
@@ -13388,15 +13388,15 @@ typedef AutoRegisterCreator<CombatMagicCasterStagger, BSTCreateFactoryManager<ui
     StaggerCasterCreator;
 
 template <>
-StaggerCasterCreator* StaggerCasterCreator::AutoRegisterCreator_ctor_CombatMagicCaster_13(const uint32_t& key)
+StaggerCasterCreator* StaggerCasterCreator::AutoRegisterCreator_ctor_CombatMagicCasterStagger(const uint32_t& key)
 {
     this->AutoRegisterCreator::AutoRegisterCreator(key);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_77
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterStagger_CombatObjectBase
 
 // @f4 0x141063320
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_78 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterSummon_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterSummon;
@@ -13419,7 +13419,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13429,7 +13429,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13444,7 +13444,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -13463,14 +13463,14 @@ AutoRegisterCreator<CombatMagicCasterSummon, BSTCreateFactoryManager<uint32_t, C
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterSummon, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_78
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterSummon_CombatObjectBase
 
 // @f4 0x141063370
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_79 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterTargetEffect_CombatObjectBase {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_361[];
-extern const void* const AutoRegisterCreator_vftable_214[];
+extern const void* const AutoRegisterFactory_vftable_CombatMagicCasterTargetEffect_CombatObjectBase[];
+extern const void* const AutoRegisterCreator_vftable_CombatMagicCasterTargetEffect[];
 
 struct FixedString {
     const char* data;
@@ -13481,30 +13481,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator141063370 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator141063370* AutoRegisterCreator_ctor_CombatMagicCaster_14(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatMagicCasterTargetEffect(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator141063370* AutoRegisterCreator141063370::AutoRegisterCreator_ctor_CombatMagicCaster_14(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatMagicCasterTargetEffect(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_361;
+    vftable = AutoRegisterFactory_vftable_CombatMagicCasterTargetEffect_CombatObjectBase;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_214;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatMagicCasterTargetEffect;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_79
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterTargetEffect_CombatObjectBase
 
 // @f4 0x1410633c0
-namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_80 {
+namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterWard_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterWard;
@@ -13527,7 +13527,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13537,7 +13537,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13552,7 +13552,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -13571,15 +13571,15 @@ AutoRegisterCreator<CombatMagicCasterWard, BSTCreateFactoryManager<uint32_t, Com
     : AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterWard, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCaster_80
+}   // namespace ns_AutoRegisterCreator_ctor_CombatMagicCasterWard_CombatObjectBase
 
 // @f4 0x141063410
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster {
-extern const void* AutoRegisterFactory_vftable_357[];
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor {
+extern const void* AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor[];
 
 struct FactoryMap
 {
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(const uint32_t& key, const void* const& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(const uint32_t& key, const void* const& creator);
 };
 
 struct FactoryManager
@@ -13588,7 +13588,7 @@ struct FactoryManager
     FactoryMap creators;        // 08
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>,
 // CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> constructor: registers the
@@ -13596,15 +13596,15 @@ FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
 const void** AutoRegisterFactory_CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterArmor(
     const void** self, const uint32_t& key)  // src: RTTI
 {
-    *self = AutoRegisterFactory_vftable_357;
+    *self = AutoRegisterFactory_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
     const void* creator = self;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x141063460
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_2 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -13630,7 +13630,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13640,7 +13640,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13654,12 +13654,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x1410634b0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_3 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 class CombatObjectBase;
 class CombatInventoryItemMagic;
 class CombatMagicCasterChameleon;
@@ -13684,10 +13684,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
     void* vtable;
     FactoryMap factories;
@@ -13702,10 +13702,10 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, this);
+        Manager::BSTSingletonImplicit_QInstance_CombatObjectBase()->factories.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, this);
     }
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCaster(const uint32_t& key);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(const uint32_t& key);
 };
 
 typedef AutoRegisterFactory<
@@ -13715,15 +13715,15 @@ typedef AutoRegisterFactory<
 
 // Constructs the creator for chameleon magic items and registers it under key.
 template <>
-ChameleonCreator* ChameleonCreator::AutoRegisterFactory_ctor_CombatMagicCaster(const uint32_t& key)
+ChameleonCreator* ChameleonCreator::AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(const uint32_t& key)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(key);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x141063500
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_4 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -13749,7 +13749,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13759,7 +13759,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13773,12 +13773,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x141063550
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_5 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -13804,7 +13804,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13814,7 +13814,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13828,12 +13828,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x1410635a0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -13859,7 +13859,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13869,7 +13869,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13883,12 +13883,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x1410635f0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_7 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -13914,7 +13914,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13924,7 +13924,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13938,12 +13938,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x141063640
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_8 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -13969,7 +13969,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -13979,7 +13979,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -13993,12 +13993,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x141063690
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_9 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 class CombatObjectBase;
 class CombatInventoryItemMagic;
 class CombatMagicCasterParalyze;
@@ -14023,10 +14023,10 @@ public:
     class FactoryMap
     {
     public:
-        void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(const Key& key, void* const& factory);
+        void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(const Key& key, void* const& factory);
     };
 
-    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    static BSTCreateFactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
     void* vtable;
     FactoryMap factories;
@@ -14041,10 +14041,10 @@ public:
 
     AutoRegisterFactory(const uint32_t& key)
     {
-        Manager::BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, this);
+        Manager::BSTSingletonImplicit_QInstance_CombatObjectBase()->factories.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, this);
     }
 
-    AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCaster_2(const uint32_t& key);
+    AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCasterParalyze(const uint32_t& key);
 };
 
 typedef AutoRegisterFactory<
@@ -14054,15 +14054,15 @@ typedef AutoRegisterFactory<
 
 // Constructs the creator for paralyze magic items and registers it under key.
 template <>
-ParalyzeCreator* ParalyzeCreator::AutoRegisterFactory_ctor_CombatMagicCaster_2(const uint32_t& key)
+ParalyzeCreator* ParalyzeCreator::AutoRegisterFactory_ctor_CombatMagicCasterParalyze(const uint32_t& key)
 {
     this->AutoRegisterFactory::AutoRegisterFactory(key);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x1410636e0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_10 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14088,7 +14088,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14098,7 +14098,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14112,12 +14112,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x141063730
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_11 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14143,7 +14143,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14153,7 +14153,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14167,12 +14167,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x141063780
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_12 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14198,7 +14198,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14208,7 +14208,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14222,12 +14222,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x1410637d0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_13 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14253,7 +14253,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14263,7 +14263,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14277,12 +14277,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x141063820
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_14 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14308,7 +14308,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14318,7 +14318,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14332,12 +14332,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x141063870
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_15 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14363,7 +14363,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14373,7 +14373,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14387,12 +14387,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x1410638c0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_16 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatInventoryItemMagic;
@@ -14418,7 +14418,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14428,7 +14428,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14442,12 +14442,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_16
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x141063910
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_17 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14473,7 +14473,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14483,7 +14483,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14497,12 +14497,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_17
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x141063960
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_18 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14528,7 +14528,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14538,7 +14538,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14552,12 +14552,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_18
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x1410639b0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_19 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14583,7 +14583,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14593,7 +14593,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14607,12 +14607,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_19
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x141063a00
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_20 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14638,7 +14638,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14648,7 +14648,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14662,12 +14662,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_20
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x141063a50
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_21 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14693,7 +14693,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14703,7 +14703,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14717,12 +14717,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_21
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x141063aa0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_22 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14748,7 +14748,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14758,7 +14758,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14772,12 +14772,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_22
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x141063af0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_23 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14803,7 +14803,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14813,7 +14813,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14827,12 +14827,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_23
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x141063b40
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_24 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14858,7 +14858,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14868,7 +14868,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14882,12 +14882,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_24
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x141063b90
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_25 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14913,7 +14913,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14923,7 +14923,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14937,12 +14937,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_25
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x141063be0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_26 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -14968,7 +14968,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -14978,7 +14978,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -14992,12 +14992,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_26
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x141063c30
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_27 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15023,7 +15023,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15033,7 +15033,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15047,12 +15047,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_27
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x141063c80
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_28 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15078,7 +15078,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15088,7 +15088,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15102,12 +15102,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_28
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x141063cd0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_29 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15133,7 +15133,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15143,7 +15143,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15157,12 +15157,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_29
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x141063d20
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_30 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon {
 class CombatObjectBase;
 class CombatInventoryItemPotion;
 class CombatMagicCasterSummon;
@@ -15190,7 +15190,7 @@ public:
     CreatorMap creators; // 0x08
 };
 
-BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512>* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512>* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // src: RTTI
 template <class Creator, class Factory>
@@ -15204,19 +15204,19 @@ public:
 typedef AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>,
                             BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> > PotionSummonCreator;
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(CreatorMap* creators, const uint32_t& id, PotionSummonCreator** creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorMap* creators, const uint32_t& id, PotionSummonCreator** creator);
 
 // Registers this creator with the combat object factory under the given id.
 template <>
 PotionSummonCreator::AutoRegisterFactory(const uint32_t& id)
 {
     AutoRegisterFactory* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators, id, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&BSTSingletonImplicit_QInstance_CombatObjectBase()->creators, id, &self);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_30
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x141063d70
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_31 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15242,7 +15242,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15252,7 +15252,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15266,12 +15266,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_31
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x141063dc0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_32 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15297,7 +15297,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15307,7 +15307,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15321,12 +15321,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_32
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x141063e10
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_33 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15352,7 +15352,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15362,7 +15362,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15376,12 +15376,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_33
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x141063e60
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_34 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15407,7 +15407,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15417,7 +15417,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15431,12 +15431,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_34
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x141063eb0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_35 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15462,7 +15462,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15472,7 +15472,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15486,12 +15486,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_35
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x141063f00
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_36 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15517,7 +15517,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15527,7 +15527,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15541,12 +15541,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_36
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x141063f50
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_37 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15572,7 +15572,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15582,7 +15582,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15596,12 +15596,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_37
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x141063fa0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_38 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15627,7 +15627,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15637,7 +15637,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15651,12 +15651,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_38
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x141063ff0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_39 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15682,7 +15682,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15692,7 +15692,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15706,12 +15706,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_39
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x141064040
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_40 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15737,7 +15737,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15747,7 +15747,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15761,12 +15761,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_40
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x141064090
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_41 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15792,7 +15792,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15802,7 +15802,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15816,12 +15816,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_41
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x1410640e0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_42 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15847,7 +15847,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15857,7 +15857,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15871,12 +15871,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_42
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x141064130
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_43 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15902,7 +15902,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15912,7 +15912,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15926,12 +15926,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_43
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x141064180
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_44 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -15957,7 +15957,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -15967,7 +15967,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -15981,12 +15981,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_44
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x1410641d0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_45 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 class CombatInventoryItemScroll;
 class CombatMagicCasterStagger;
 class CombatObjectBase;
@@ -16014,7 +16014,7 @@ public:
     CreatorMap creators; // 0x08
 };
 
-BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512>* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512>* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // src: RTTI
 template <class Creator, class Factory>
@@ -16028,19 +16028,19 @@ public:
 typedef AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>,
                             BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512> > ScrollStaggerCreator;
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(CreatorMap* creators, const uint32_t& id, ScrollStaggerCreator** creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(CreatorMap* creators, const uint32_t& id, ScrollStaggerCreator** creator);
 
 // Registers this creator with the combat object factory under the given id.
 template <>
 ScrollStaggerCreator::AutoRegisterFactory(const uint32_t& id)
 {
     AutoRegisterFactory* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators, id, &self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&BSTSingletonImplicit_QInstance_CombatObjectBase()->creators, id, &self);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_45
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x141064220
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_46 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16066,7 +16066,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16076,7 +16076,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16090,14 +16090,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_46
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x141064270
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_47 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 // Vtable pointer in .rdata  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterFactory_vftable_365[];
+extern const unsigned char AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect[];
 
 // BSTCreateFactoryManager<unsigned int,CombatObjectBase,512>  // src: PDB 1.10.155
 struct FactoryManager
@@ -16112,24 +16112,24 @@ struct AutoRegisterFactory
     void* vftable;           // +0
 };
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(void);  // src: PDB 1.10.155 - QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* table, uint32_t* id, AutoRegisterFactory** outCreator); // src: PDB 1.10.155 - SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase(void);  // src: PDB 1.10.155 - QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* table, uint32_t* id, AutoRegisterFactory** outCreator); // src: PDB 1.10.155 - SetAtImpl
 
 // AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll,CombatMagicCasterTargetEffect>,CombatObjectBase>,BSTCreateFactoryManager<unsigned int,CombatObjectBase,512> >::AutoRegisterFactory  // src: PDB 1.10.155
-AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCaster_3(AutoRegisterFactory* thisObj, uint32_t* aIdentifier)
+AutoRegisterFactory* AutoRegisterFactory_ctor_CombatInventoryItemScroll(AutoRegisterFactory* thisObj, uint32_t* aIdentifier)
 {
-    thisObj->vftable = (void*)&AutoRegisterFactory_vftable_365;
+    thisObj->vftable = (void*)&AutoRegisterFactory_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
     AutoRegisterFactory* registeredCreator = thisObj;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&instance->factories, aIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_CombatObjectBase();
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&instance->factories, aIdentifier, &registeredCreator);
 
     return thisObj;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_47
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x1410642c0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_48 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16155,7 +16155,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16165,7 +16165,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16179,12 +16179,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_48
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x141064310
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_49 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16210,7 +16210,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16220,7 +16220,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16234,12 +16234,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_49
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x141064360
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_50 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16265,7 +16265,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16275,7 +16275,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16289,12 +16289,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_50
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x1410643b0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_51 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16320,7 +16320,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16330,7 +16330,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16344,15 +16344,15 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_51
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x141064400
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_52 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 // The factory vtable this constructor installs; src: RTTI vtable symbol
 // ??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@
-extern void *AutoRegisterFactory_vftable_333;
+extern void *AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
 
 // The object being registered.
 struct RegisterObject {
@@ -16365,22 +16365,22 @@ struct RegisterManager {
     uint64_t unk008;
 };
 
-RegisterManager *BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void *manager, void *creator, RegisterObject **registered);
+RegisterManager *BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void *manager, void *creator, RegisterObject **registered);
 
-void *AutoRegisterFactory_ctor_CombatMagicCaster_4(RegisterObject *self, void *creator)
+void *AutoRegisterFactory_ctor_CombatInventoryItemStaff(RegisterObject *self, void *creator)
 {
-    self->vtable = &AutoRegisterFactory_vftable_333;
+    self->vtable = &AutoRegisterFactory_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
 
     RegisterObject *registered = self;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->unk008, creator, &registered);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&BSTSingletonImplicit_QInstance_CombatObjectBase()->unk008, creator, &registered);
 
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_52
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x141064450
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_53 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16406,7 +16406,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16416,7 +16416,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16430,12 +16430,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_53
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x1410644a0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_54 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16461,7 +16461,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16471,7 +16471,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16485,12 +16485,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_54
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x1410644f0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_55 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterLight {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16516,7 +16516,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16526,7 +16526,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16540,12 +16540,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_55
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x141064540
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_56 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16571,7 +16571,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16581,7 +16581,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16595,12 +16595,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_56
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x141064590
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_57 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16626,7 +16626,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16636,7 +16636,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16650,12 +16650,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_57
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x1410645e0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_58 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16681,7 +16681,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16691,7 +16691,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16705,12 +16705,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_58
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x141064630
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_59 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16736,7 +16736,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16746,7 +16746,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16760,12 +16760,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_59
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141064680
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_60 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterScript {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16791,7 +16791,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16801,7 +16801,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16815,12 +16815,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_60
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x1410646d0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_61 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16846,7 +16846,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16856,7 +16856,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16870,12 +16870,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_61
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x141064720
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_62 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16901,7 +16901,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16911,7 +16911,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16925,12 +16925,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_62
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141064770
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_63 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -16956,7 +16956,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -16966,7 +16966,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -16980,12 +16980,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_63
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x1410647c0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_64 {
+namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterWard {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 template <class T0, class T1>
@@ -17011,7 +17011,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17021,7 +17021,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17035,12 +17035,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_64
+}   // namespace ns_AutoRegisterFactory_ctor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x141064810
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_65 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterArmor_CombatObjectBase {
 class CombatMagicCasterArmor;
 class CombatObjectBase;
 
@@ -17062,27 +17062,27 @@ public:
 typedef AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterArmor, CombatObjectBase>,
                             BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> FactoryRecord;
 
-void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(void* self);
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* slot, void* factory, void** outSlot);
+void* BSTSingletonImplicit_QInstance_CombatObjectBase(void* self);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* slot, void* factory, void** outSlot);
 
 // CandA: explicit qualified constructor call (extension form), no new-expression.
-void* AutoRegisterFactory_ctor_CombatMagicCaster_5(FactoryRecord* self, void* factory)
+void* AutoRegisterFactory_ctor_CombatMagicCasterArmor(FactoryRecord* self, void* factory)
 {
     self->AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterArmor, CombatObjectBase>,
                               BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::
         AutoRegisterFactory();
 
     void* saved = self;
-    void* result = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(self);
+    void* result = BSTSingletonImplicit_QInstance_CombatObjectBase(self);
 
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(static_cast<char*>(result) + 8, factory, &saved);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(static_cast<char*>(result) + 8, factory, &saved);
 
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_65
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterArmor_CombatObjectBase
 
 // @f4 0x141064860
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_66 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterBoundItem_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterBoundItem;
@@ -17105,7 +17105,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17115,7 +17115,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17129,14 +17129,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterBoundItem, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_66
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterBoundItem_CombatObjectBase
 
 // @f4 0x1410648b0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_67 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterChameleon_CombatObjectBase {
 // Vtable pointer in .rdata  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterFactory_vftable_346[];
+extern const unsigned char AutoRegisterFactory_vftable_CombatMagicCasterChameleon_CombatObjectBase[];
 
 // BSTCreateFactoryManager<unsigned int,CombatObjectBase,512>  // src: PDB 1.10.155
 struct FactoryManager
@@ -17151,26 +17151,26 @@ struct AutoRegisterFactory
     void* vftable;           // +0
 };
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(void);  // src: PDB 1.10.155 - QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* table, uint32_t* id, AutoRegisterFactory** outCreator); // src: PDB 1.10.155 - SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase(void);  // src: PDB 1.10.155 - QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* table, uint32_t* id, AutoRegisterFactory** outCreator); // src: PDB 1.10.155 - SetAtImpl
 
 // AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterChameleon,CombatObjectBase>,BSTCreateFactoryManager<unsigned int,CombatObjectBase,512> >::AutoRegisterFactory  // src: PDB 1.10.155
-AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCaster_6(AutoRegisterFactory* thisObj, uint32_t* aIdentifier)
+AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCasterChameleon_CombatObjectBase(AutoRegisterFactory* thisObj, uint32_t* aIdentifier)
 {
-    thisObj->vftable = (void*)&AutoRegisterFactory_vftable_346;
+    thisObj->vftable = (void*)&AutoRegisterFactory_vftable_CombatMagicCasterChameleon_CombatObjectBase;
     AutoRegisterFactory* registeredCreator = thisObj;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&instance->factories, aIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_CombatObjectBase();
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&instance->factories, aIdentifier, &registeredCreator);
 
     return thisObj;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_67
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterChameleon_CombatObjectBase
 
 // @f4 0x141064900
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_68 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterCloak_CombatObjectBase {
 // Vtable pointer in .rdata  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterFactory_vftable_331[];
+extern const unsigned char AutoRegisterFactory_vftable_CombatMagicCasterCloak_CombatObjectBase[];
 
 // BSTCreateFactoryManager<unsigned int,CombatObjectBase,512>  // src: PDB 1.10.155
 struct FactoryManager
@@ -17185,24 +17185,24 @@ struct AutoRegisterFactory
     void* vftable;           // +0
 };
 
-extern "C" FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(void);  // src: PDB 1.10.155 - QInstance
-extern "C" void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* table, uint32_t* id, AutoRegisterFactory** outCreator); // src: PDB 1.10.155 - SetAtImpl
+extern "C" FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase(void);  // src: PDB 1.10.155 - QInstance
+extern "C" void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* table, uint32_t* id, AutoRegisterFactory** outCreator); // src: PDB 1.10.155 - SetAtImpl
 
 // AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterCloak,CombatObjectBase>,BSTCreateFactoryManager<unsigned int,CombatObjectBase,512> >::AutoRegisterFactory  // src: PDB 1.10.155
-AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCaster_7(AutoRegisterFactory* thisObj, uint32_t* aIdentifier)
+AutoRegisterFactory* AutoRegisterFactory_ctor_CombatMagicCasterCloak_CombatObjectBase(AutoRegisterFactory* thisObj, uint32_t* aIdentifier)
 {
-    thisObj->vftable = (void*)&AutoRegisterFactory_vftable_331;
+    thisObj->vftable = (void*)&AutoRegisterFactory_vftable_CombatMagicCasterCloak_CombatObjectBase;
     AutoRegisterFactory* registeredCreator = thisObj;
 
-    FactoryManager* instance = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&instance->factories, aIdentifier, &registeredCreator);
+    FactoryManager* instance = BSTSingletonImplicit_QInstance_CombatObjectBase();
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&instance->factories, aIdentifier, &registeredCreator);
 
     return thisObj;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_68
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterCloak_CombatObjectBase
 
 // @f4 0x141064950
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_69 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterDisarm_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterDisarm;
@@ -17225,7 +17225,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17235,7 +17235,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17249,12 +17249,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterDisarm, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_69
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterDisarm_CombatObjectBase
 
 // @f4 0x1410649a0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_70 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterInvisibility_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterInvisibility;
@@ -17277,7 +17277,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17287,7 +17287,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17301,12 +17301,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterInvisibility, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_70
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterInvisibility_CombatObjectBase
 
 // @f4 0x1410649f0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_71 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterLight_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterLight;
@@ -17329,7 +17329,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17339,7 +17339,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17353,12 +17353,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterLight, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_71
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterLight_CombatObjectBase
 
 // @f4 0x141064a40
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_72 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterOffensive_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterOffensive;
@@ -17381,7 +17381,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17391,7 +17391,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17405,12 +17405,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterOffensive, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_72
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterOffensive_CombatObjectBase
 
 // @f4 0x141064a90
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_73 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterParalyze_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterParalyze;
@@ -17433,7 +17433,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17443,7 +17443,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17457,12 +17457,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterParalyze, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_73
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterParalyze_CombatObjectBase
 
 // @f4 0x141064ae0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_74 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterReanimate_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterReanimate;
@@ -17485,7 +17485,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17495,7 +17495,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17509,12 +17509,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterReanimate, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_74
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterReanimate_CombatObjectBase
 
 // @f4 0x141064b30
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_75 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterRestore_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterRestore;
@@ -17537,7 +17537,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17547,7 +17547,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17561,12 +17561,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterRestore, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_75
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterRestore_CombatObjectBase
 
 // @f4 0x141064b80
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_76 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterScript_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterScript;
@@ -17589,7 +17589,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17599,7 +17599,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17613,12 +17613,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_76
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterScript_CombatObjectBase
 
 // @f4 0x141064bd0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_77 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterStagger_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterStagger;
@@ -17641,7 +17641,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17651,7 +17651,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17665,14 +17665,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterStagger, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_77
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterStagger_CombatObjectBase
 
 // @f4 0x141064c20
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_78 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterSummon_CombatObjectBase {
 // Factory registration record for CombatMagicCasterSummon objects.
-// The vtable pointer sits at offset 0; the registry table is reached through BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement.
+// The vtable pointer sits at offset 0; the registry table is reached through BSTSingletonImplicit_QInstance_CombatObjectBase.
 struct AutoRegisterFactoryCombatMagicCasterSummon {
     void* vtable;
 };
@@ -17684,24 +17684,24 @@ struct CombatFactoryRegistry {
 
 struct BSFixedString;
 
-extern char AutoRegisterFactory_vftable_317[];
+extern char AutoRegisterFactory_vftable_CombatMagicCasterSummon_CombatObjectBase[];
 
-CombatFactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(AutoRegisterFactoryCombatMagicCasterSummon* self);
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* table, BSFixedString* name, AutoRegisterFactoryCombatMagicCasterSummon** owner);
+CombatFactoryRegistry* BSTSingletonImplicit_QInstance_CombatObjectBase(AutoRegisterFactoryCombatMagicCasterSummon* self);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* table, BSFixedString* name, AutoRegisterFactoryCombatMagicCasterSummon** owner);
 
-AutoRegisterFactoryCombatMagicCasterSummon* AutoRegisterFactory_ctor_CombatMagicCaster_8(AutoRegisterFactoryCombatMagicCasterSummon* self,
+AutoRegisterFactoryCombatMagicCasterSummon* AutoRegisterFactory_ctor_CombatMagicCasterSummon(AutoRegisterFactoryCombatMagicCasterSummon* self,
                                                            BSFixedString* name)
 {
-    self->vtable = AutoRegisterFactory_vftable_317;
+    self->vtable = AutoRegisterFactory_vftable_CombatMagicCasterSummon_CombatObjectBase;
     AutoRegisterFactoryCombatMagicCasterSummon* owner = self;
-    CombatFactoryRegistry* registry = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(self);
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&registry->table, name, &owner);
+    CombatFactoryRegistry* registry = BSTSingletonImplicit_QInstance_CombatObjectBase(self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&registry->table, name, &owner);
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_78
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterSummon_CombatObjectBase
 
 // @f4 0x141064c70
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_79 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterTargetEffect_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterTargetEffect;
@@ -17724,7 +17724,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17734,7 +17734,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17748,12 +17748,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterTargetEffect, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_79
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterTargetEffect_CombatObjectBase
 
 // @f4 0x141064cc0
-namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_80 {
+namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterWard_CombatObjectBase {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatMagicCasterWard;
@@ -17776,7 +17776,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -17786,7 +17786,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -17800,14 +17800,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatMagicCasterWard, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCaster_80
+}   // namespace ns_AutoRegisterFactory_ctor_CombatMagicCasterWard_CombatObjectBase
 
 // @f4 0x141065360
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -17816,7 +17816,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -17863,10 +17863,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_CombatMagicCaster
 
 // @f4 0x1410653c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_2 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_TESForm {
 // The object under construction: its vtable pointer comes first.
 struct ConstructedObject
 {
@@ -17874,23 +17874,23 @@ struct ConstructedObject
 };
 
 // Base constructor of the object.
-void CombatInventoryItemMagic_ctor_TESForm_float(ConstructedObject* object);
+void CombatInventoryItemMagic_ctor_TESForm(ConstructedObject* object);
 
-extern const char CombatInventoryItemMagicT_vftable_45;
+extern const char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CombatInventoryItemMagicT_ctor_CombatMagicCaster(ConstructedObject* object)
+ConstructedObject* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_TESForm(ConstructedObject* object)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(object);
-    object->vtable = &CombatInventoryItemMagicT_vftable_45;
+    CombatInventoryItemMagic_ctor_TESForm(object);
+    object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
     return object;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_2
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor_TESForm
 
 // @f4 0x141065460
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_4 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -17899,7 +17899,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -17946,34 +17946,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_4
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster
 
 // @f4 0x1410654c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_5 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_41[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_3();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_3()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_41;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_5
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem_TESForm
 
 // @f4 0x141065560
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_7 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_3 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -17982,7 +17982,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18029,34 +18029,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_7
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_3
 
 // @f4 0x1410655c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_8 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_37[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_5();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_5()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_37;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_8
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon_TESForm
 
 // @f4 0x141065660
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_10 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18065,7 +18065,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18112,34 +18112,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_10
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_CombatMagicCaster
 
 // @f4 0x1410656c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_11 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_25[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_7();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_7()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_25;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_11
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak_TESForm
 
 // @f4 0x141065760
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_13 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18148,7 +18148,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18195,34 +18195,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_13
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_CombatMagicCaster
 
 // @f4 0x1410657c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_14 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_21[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_9();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_9()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_21;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_14
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm_TESForm
 
 // @f4 0x141065860
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_16 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_5 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18231,7 +18231,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18278,34 +18278,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_16
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_5
 
 // @f4 0x1410658c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_17 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_33[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_11();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_11()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_33;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_17
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility_TESForm
 
 // @f4 0x141065960
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_19 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18314,7 +18314,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18361,34 +18361,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_19
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_CombatMagicCaster
 
 // @f4 0x1410659c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_20 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_29[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_13();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_13()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_29;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_20
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight_TESForm
 
 // @f4 0x141065a60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_22 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_7 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18397,7 +18397,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18444,34 +18444,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_22
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_7
 
 // @f4 0x141065ac0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_23 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_15();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_15()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_23
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive_TESForm
 
 // @f4 0x141065b60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_25 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_9 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18480,7 +18480,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18527,34 +18527,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_25
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_9
 
 // @f4 0x141065bc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_26 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_57[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_17();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_17()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_57;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_26
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze_TESForm
 
 // @f4 0x141065c60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_28 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_11 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18563,7 +18563,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18610,34 +18610,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_28
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_11
 
 // @f4 0x141065cc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_29 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_53[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_19();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_19()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_53;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_29
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate_TESForm
 
 // @f4 0x141065d60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_31 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18646,7 +18646,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18693,34 +18693,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_31
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_CombatMagicCaster
 
 // @f4 0x141065dc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_32 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_9[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_21();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_21()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_9;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_32
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm
 
 // @f4 0x141065e60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_34 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18729,7 +18729,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18776,33 +18776,33 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_34
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_CombatMagicCaster
 
 // @f4 0x141065ec0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_35 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_TESForm {
 struct ItemForm;
 struct CombatInventoryItemMagic
 {
     const void* const* dispatch;
 
-    CombatInventoryItemMagic* CombatInventoryItemMagicT_ctor_CombatMagicCaster_23(ItemForm* form, float score);
+    CombatInventoryItemMagic* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_TESForm(ItemForm* form, float score);
 };
 
-extern const void* const CombatInventoryItemMagicT_vftable_61[];
-CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItemMagic* item, ItemForm* form, float score);
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript[];
+CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItemMagic* item, ItemForm* form, float score);
 
-CombatInventoryItemMagic* CombatInventoryItemMagic::CombatInventoryItemMagicT_ctor_CombatMagicCaster_23(ItemForm* form, float score)
+CombatInventoryItemMagic* CombatInventoryItemMagic::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_TESForm(ItemForm* form, float score)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this, form, score);
-    dispatch = CombatInventoryItemMagicT_vftable_61;
+    CombatInventoryItemMagic_ctor_TESForm(this, form, score);
+    dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_35
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_TESForm
 
 // @f4 0x141065f60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_37 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18811,7 +18811,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18858,38 +18858,38 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_37
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_CombatMagicCaster
 
 // @f4 0x141065fc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_38 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_TESForm {
 class TESForm;
 
-extern const void* CombatInventoryItemMagicT_vftable_17[];
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger[];
 
 struct CombatInventoryItemMagicStagger;
 
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItemMagicStagger* item, TESForm* form, float value);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItemMagicStagger* item, TESForm* form, float value);
 
 struct CombatInventoryItemMagicStagger {
     const void* const* vtable;
 
-    CombatInventoryItemMagicStagger* CombatInventoryItemMagicT_ctor_CombatMagicCaster_25(TESForm* form, float value);
+    CombatInventoryItemMagicStagger* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_TESForm(TESForm* form, float value);
 };
 
 // Constructs the magic inventory item base from the form and value, then installs the
 // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger> vtable.
-CombatInventoryItemMagicStagger* CombatInventoryItemMagicStagger::CombatInventoryItemMagicT_ctor_CombatMagicCaster_25(TESForm* form, float value)
+CombatInventoryItemMagicStagger* CombatInventoryItemMagicStagger::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_TESForm(TESForm* form, float value)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this, form, value);
-    vtable = CombatInventoryItemMagicT_vftable_17;
+    CombatInventoryItemMagic_ctor_TESForm(this, form, value);
+    vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_38
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_TESForm
 
 // @f4 0x141066060
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_40 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -18898,7 +18898,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -18945,37 +18945,37 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_40
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_CombatMagicCaster
 
 // @f4 0x1410660c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_41 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_13[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_27();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_27()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_13;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_41
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm
 
 // @f4 0x141066160
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_43 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_13 {
 // Two-phase vtable via the DAT address form (claim 155/178/192 rule).
 extern char CombatInventoryItemMagic_vftable;      // ??_7CombatInventoryItemMagic@@6B@
-extern char CombatInventoryItemMagicT_vftable_49;      // ??_7?$CombatInventoryItemMagicT@...TargetEffect@@@@6B@
+extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;      // ??_7?$CombatInventoryItemMagicT@...TargetEffect@@@@6B@
 
-extern void CombatInventoryItem_ctor_CombatInventoryItem(void*, void*);
+extern void CombatInventoryItem_ctor(void*, void*);
 
 // Source of the five-field tail copy: same pack(4) layout as the target.
 #pragma pack(push, 4)
@@ -18989,7 +18989,7 @@ struct Src194 {
 };
 
 // Stand-in (Q5 flagged until include/ has the class): explicit vtbl member,
-// manual stores because CombatInventoryItemMagicT_ctor_CombatMagicCaster_29 is not a name-matched ctor (claim 174).
+// manual stores because CombatInventoryItemMagicT_ctor_CombatMagicCaster is not a name-matched ctor (claim 174).
 struct Cls {
     void* vtbl;             // +0x00 (VT1, then overwritten with VT2)
     char pad1[0x30];        // Q4 debt (0x08-0x37)
@@ -18999,27 +18999,27 @@ struct Cls {
     uint32_t f48;           // +0x48
     uint64_t f4c;           // +0x4c unaligned qword (pack 4)
 
-    Cls* CombatInventoryItemMagicT_ctor_CombatMagicCaster_29(Src194* src);
+    Cls* CombatInventoryItemMagicT_ctor_CombatMagicCaster(Src194* src);
 };
 #pragma pack(pop)
 
-Cls* Cls::CombatInventoryItemMagicT_ctor_CombatMagicCaster_29(Src194* src)
+Cls* Cls::CombatInventoryItemMagicT_ctor_CombatMagicCaster(Src194* src)
 {
-    CombatInventoryItem_ctor_CombatInventoryItem(this, src);
+    CombatInventoryItem_ctor(this, src);
     vtbl = &CombatInventoryItemMagic_vftable;
     f38 = src->f38;
     f40 = src->f40;
     f44 = src->f44;
     f48 = src->f48;
     f4c = src->f4c;
-    vtbl = &CombatInventoryItemMagicT_vftable_49;
+    vtbl = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_43
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_13
 
 // @f4 0x1410661c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_44 {
-extern "C" void CombatInventoryItemMagic_ctor_TESForm_float(void* a1);
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_TESForm {
+extern "C" void CombatInventoryItemMagic_ctor_TESForm(void* a1);
 
 class CombatInventoryItemMagic {};
 class CombatMagicCasterTargetEffect {};
@@ -19033,18 +19033,18 @@ public:
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect> ItemT;
 
-ItemT* CombatInventoryItemMagicT_ctor_CombatMagicCaster_30(ItemT* self)
+ItemT* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_TESForm(ItemT* self)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(self);
+    CombatInventoryItemMagic_ctor_TESForm(self);
     self->CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT();
     return self;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_44
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect_TESForm
 
 // @f4 0x141066260
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_46 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19053,7 +19053,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19100,32 +19100,32 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_46
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_CombatMagicCaster
 
 // @f4 0x1410662c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_47 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_5[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_32();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_32()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_5;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_47
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm
 
 // @f4 0x1410662f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_48 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_CombatMagicCaster_2 {
 struct ItemForm;
 struct ItemInstanceData;
 
@@ -19162,32 +19162,32 @@ struct WardInventoryItem
     uint8_t magicItemState[0x14];
     CastTiming timing;
 
-    WardInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_33();
+    WardInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard();
 };
 
 extern const void* const NiRefObject_vftable[];
 extern const void* const CombatInventoryItem_vftable[];
-extern const void* const CombatInventoryItemMagicT_vftable_5[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard[];
 extern long NiRefObject_ms_uiObjects;
 
-ObjectInstance* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
+ObjectInstance* BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
-WardInventoryItem* WardInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_33()
+WardInventoryItem* WardInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard()
 {
     dispatch = NiRefObject_vftable;
     references = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     dispatch = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&instance, 0, 0);
     selection.InventorySelection::InventorySelection();
     timing.CastTiming::CastTiming();
-    dispatch = CombatInventoryItemMagicT_vftable_5;
+    dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_48
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_CombatMagicCaster_2
 
 // @f4 0x141066360
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_49 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster {
 struct MagicItem;
 struct InventoryRecord;
 struct InventoryExtraData;
@@ -19221,49 +19221,49 @@ struct CombatInventoryItemMagic
 };
 
 extern const void* CombatInventoryItemMagic_vftable[];
-extern const void* CombatInventoryItemMagicT_vftable_47[];
-CombatInventoryItem* CombatInventoryItem_ctor_CombatInventoryItem(CombatInventoryItem* item, const CombatInventoryItem* source);
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor[];
+CombatInventoryItem* CombatInventoryItem_ctor(CombatInventoryItem* item, const CombatInventoryItem* source);
 
-CombatInventoryItemMagic* CombatInventoryItemMagicT_ctor_CombatMagicCaster_34(CombatInventoryItemMagic* item, const CombatInventoryItemMagic* source)
+CombatInventoryItemMagic* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster(CombatInventoryItemMagic* item, const CombatInventoryItemMagic* source)
 {
-    CombatInventoryItem_ctor_CombatInventoryItem(&item->inventoryItem, &source->inventoryItem);
+    CombatInventoryItem_ctor(&item->inventoryItem, &source->inventoryItem);
     item->inventoryItem.vtable = CombatInventoryItemMagic_vftable;
     item->magic = source->magic;
     item->category = source->category;
     item->castingState = source->castingState;
     item->effectState = source->effectState;
     item->use = source->use;
-    item->inventoryItem.vtable = CombatInventoryItemMagicT_vftable_47;
+    item->inventoryItem.vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
     return item;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_49
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster
 
 // @f4 0x1410663c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_50 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_47[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_35();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_35()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_47;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_50
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm
 
 // @f4 0x141066460
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_52 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_15 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19272,7 +19272,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19325,34 +19325,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_52
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_15
 
 // @f4 0x1410664c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_53 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_43[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_37();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_37()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_43;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_53
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm
 
 // @f4 0x141066560
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_55 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_17 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19361,7 +19361,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19414,34 +19414,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_55
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_17
 
 // @f4 0x1410665c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_56 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_39[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_39();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_39()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_39;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_56
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm
 
 // @f4 0x141066660
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_58 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19450,7 +19450,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19503,34 +19503,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_58
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_CombatMagicCaster
 
 // @f4 0x1410666c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_59 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_27[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_41();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_41()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_27;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_59
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm
 
 // @f4 0x141066760
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_61 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19539,7 +19539,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19592,34 +19592,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_61
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_CombatMagicCaster
 
 // @f4 0x1410667c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_62 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_23[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_43();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_43()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_23;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_62
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm
 
 // @f4 0x141066860
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_64 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_19 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19628,7 +19628,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19681,34 +19681,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_64
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_19
 
 // @f4 0x1410668c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_65 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_35[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_45();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_45()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_35;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_65
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm
 
 // @f4 0x141066960
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_67 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19717,7 +19717,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19770,34 +19770,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_67
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_CombatMagicCaster
 
 // @f4 0x1410669c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_68 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_31[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_47();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_47()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_31;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_68
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm
 
 // @f4 0x141066a60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_70 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_21 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19806,7 +19806,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19859,34 +19859,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_70
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_21
 
 // @f4 0x141066ac0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_71 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_3[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_49();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_49()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_3;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_71
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm
 
 // @f4 0x141066b60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_73 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_23 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19895,7 +19895,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -19948,34 +19948,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_73
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_23
 
 // @f4 0x141066bc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_74 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_59[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_51();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_51()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_59;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_74
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze_TESForm
 
 // @f4 0x141066c60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_76 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_25 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -19984,7 +19984,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20037,34 +20037,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_76
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_25
 
 // @f4 0x141066cc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_77 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_55[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_53();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_53()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_55;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_77
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate_TESForm
 
 // @f4 0x141066d60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_79 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_27 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20073,7 +20073,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20126,34 +20126,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_79
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_27
 
 // @f4 0x141066dc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_80 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_11[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_55();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_55()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_11;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_80
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore_TESForm
 
 // @f4 0x141066e60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_82 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20162,7 +20162,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20215,38 +20215,38 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_82
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_CombatMagicCaster
 
 // @f4 0x141066ec0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_83 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_63[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_57();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_57()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_63;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_83
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_TESForm
 
 // @f4 0x141066ef0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_84 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_CombatMagicCaster_2 {
 extern long NiRefObject_ms_uiObjects;
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* obj, uint32_t a, uint32_t b);
+extern "C" void BGSObjectInstance_ctor_TESForm(void* obj, uint32_t a, uint32_t b);
 
 extern void* NiRefObject_vftable[];
 extern void* CombatInventoryItem_vftable[];
-extern void* CombatInventoryItemMagicT_vftable_63[];
+extern void* CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript[];
 
 struct MagicItem {
     void** vtable;
@@ -20266,27 +20266,27 @@ struct MagicItem {
     uint32_t unk50;
 };
 
-MagicItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_58(MagicItem* self)
+MagicItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(MagicItem* self)
 {
     self->vtable = NiRefObject_vftable;
     self->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&self->unk10, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
     (&self->unk4c)[0] = 0;
     self->unk50 = 0;
-    (&self->vtable)[0] = CombatInventoryItemMagicT_vftable_63;
+    (&self->vtable)[0] = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
     return self;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_84
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript_CombatMagicCaster_2
 
 // @f4 0x141066f60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_85 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_29 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20295,7 +20295,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20348,34 +20348,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_85
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_29
 
 // @f4 0x141066fc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_86 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_19[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_59();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_59()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_19;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_86
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger_TESForm
 
 // @f4 0x141067060
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_88 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20384,7 +20384,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20437,10 +20437,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_88
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_CombatMagicCaster
 
 // @f4 0x1410670c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_89 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_TESForm {
 struct Potion;
 
 struct SummonPotionItem
@@ -20448,21 +20448,21 @@ struct SummonPotionItem
     const void* vtable;
 };
 
-extern const void* CombatInventoryItemMagicT_vftable_15[];
-void CombatInventoryItemMagic_ctor_TESForm_float(SummonPotionItem* item, Potion* potion, float score);
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon[];
+void CombatInventoryItemMagic_ctor_TESForm(SummonPotionItem* item, Potion* potion, float score);
 
-SummonPotionItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_61(SummonPotionItem* item, Potion* potion, float score)
+SummonPotionItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_TESForm(SummonPotionItem* item, Potion* potion, float score)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(item, potion, score);
-    item->vtable = CombatInventoryItemMagicT_vftable_15;
+    CombatInventoryItemMagic_ctor_TESForm(item, potion, score);
+    item->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
     return item;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_89
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon_TESForm
 
 // @f4 0x141067160
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_91 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_31 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20471,7 +20471,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20524,34 +20524,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_91
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_31
 
 // @f4 0x1410671c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_92 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_51[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_63();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_63()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_51;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_92
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect_TESForm
 
 // @f4 0x141067260
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_94 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20560,7 +20560,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20613,34 +20613,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_94
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_CombatMagicCaster
 
 // @f4 0x1410672c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_95 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_7[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_65();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_65()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_7;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_95
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm
 
 // @f4 0x141067360
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_97 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20649,7 +20649,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20702,10 +20702,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_97
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor_CombatMagicCaster
 
 // @f4 0x1410673c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_98 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor_TESForm {
 // The constructor of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>:
 // builds its base part, then sets its own vtable.  src: RTTI (the vtable it stores)
 
@@ -20713,10 +20713,10 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_98 {
 // yet, so this stand-in only forwards to it.
 class __declspec(novtable) Base {
 public:
-    Base() { CombatInventoryItemMagic_ctor_TESForm_float(); }
+    Base() { CombatInventoryItemMagic_ctor_TESForm(); }
     virtual ~Base();
 
-    void CombatInventoryItemMagic_ctor_TESForm_float();  // the base part's constructor body
+    void CombatInventoryItemMagic_ctor_TESForm();  // the base part's constructor body
 };
 
 class CombatInventoryItemScroll;    // src: RTTI
@@ -20736,16 +20736,16 @@ CombatInventoryItemMagicT<A, B>::CombatInventoryItemMagicT()
 }
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>::CombatInventoryItemMagicT();
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_98
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor_TESForm
 
 // @f4 0x1410673f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_99 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor_CombatMagicCaster_2 {
 extern long NiRefObject_ms_uiObjects;
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* obj, uint32_t a, uint32_t b);
+extern "C" void BGSObjectInstance_ctor_TESForm(void* obj, uint32_t a, uint32_t b);
 
 extern void* NiRefObject_vftable[];
 extern void* CombatInventoryItem_vftable[];
-extern void* CombatInventoryItemMagicT_vftable_48[];
+extern void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor[];
 
 struct MagicItem {
     void** vtable;
@@ -20765,27 +20765,27 @@ struct MagicItem {
     uint32_t unk50;
 };
 
-MagicItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_67(MagicItem* self)
+MagicItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(MagicItem* self)
 {
     self->vtable = NiRefObject_vftable;
     self->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&self->unk10, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
     self->unk24 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
     (&self->unk4c)[0] = 0;
     self->unk50 = 0;
-    (&self->vtable)[0] = CombatInventoryItemMagicT_vftable_48;
+    (&self->vtable)[0] = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
     return self;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_99
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor_CombatMagicCaster_2
 
 // @f4 0x141067460
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_100 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_33 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20794,7 +20794,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20847,34 +20847,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_100
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_33
 
 // @f4 0x1410674c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_101 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_44[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_68();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_68()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_44;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_101
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm
 
 // @f4 0x141067560
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_103 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_35 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20883,7 +20883,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -20936,10 +20936,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_103
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_35
 
 // @f4 0x1410675c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_104 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon_TESForm {
 struct SpellScroll;
 
 struct ChameleonScrollItem
@@ -20947,21 +20947,21 @@ struct ChameleonScrollItem
     const void* vtable;
 };
 
-extern const void* CombatInventoryItemMagicT_vftable_40[];
-void CombatInventoryItemMagic_ctor_TESForm_float(ChameleonScrollItem* item, SpellScroll* scroll, float score);
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon[];
+void CombatInventoryItemMagic_ctor_TESForm(ChameleonScrollItem* item, SpellScroll* scroll, float score);
 
-ChameleonScrollItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_70(ChameleonScrollItem* item, SpellScroll* scroll, float score)
+ChameleonScrollItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon_TESForm(ChameleonScrollItem* item, SpellScroll* scroll, float score)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(item, scroll, score);
-    item->vtable = CombatInventoryItemMagicT_vftable_40;
+    CombatInventoryItemMagic_ctor_TESForm(item, scroll, score);
+    item->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
     return item;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_104
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon_TESForm
 
 // @f4 0x141067660
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_106 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -20970,7 +20970,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -21023,32 +21023,32 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_106
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_CombatMagicCaster
 
 // @f4 0x1410676c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_107 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_28[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_72();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_72()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_28;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_107
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm
 
 // @f4 0x1410676f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_108 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_CombatMagicCaster_2 {
 struct ItemForm;
 struct ItemInstanceData;
 
@@ -21089,33 +21089,33 @@ struct CloakScrollItem
         return *reinterpret_cast<CloakTiming*>(reinterpret_cast<char*>(this) + cloakTimingOffset);
     }
 
-    CloakScrollItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_73();
+    CloakScrollItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak();
 };
 
 extern const void* NiRefObject_vftable[];
 extern const void* CombatInventoryItem_vftable[];
-extern const void* CombatInventoryItemMagicT_vftable_28[];
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak[];
 extern long NiRefObject_ms_uiObjects;
-ObjectInstance* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
+ObjectInstance* BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
-CloakScrollItem* CloakScrollItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_73()
+CloakScrollItem* CloakScrollItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak()
 {
     dispatch = NiRefObject_vftable;
     references = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     dispatch = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&instance, 0, 0);
     selection.InventorySelection::InventorySelection();
     GetCloakTiming().CloakTiming::CloakTiming();
-    dispatch = CombatInventoryItemMagicT_vftable_28;
+    dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_108
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_CombatMagicCaster_2
 
 // @f4 0x141067760
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_109 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -21124,7 +21124,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -21177,34 +21177,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_109
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_CombatMagicCaster
 
 // @f4 0x1410677c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_110 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_24[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_74();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_74()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_24;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_110
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm
 
 // @f4 0x141067860
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_112 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_37 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -21213,7 +21213,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -21266,42 +21266,42 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_112
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_37
 
 // @f4 0x1410678c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_113 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_36[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_76();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_76()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_36;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_113
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm
 
 // @f4 0x141067960
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_115 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_CombatMagicCaster {
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-// Stand-in for CombatInventoryItem (src: RTTI); its copy constructor is CombatInventoryItem_ctor_CombatInventoryItem.
-class CombatInventoryItem_ctor_CombatInventoryItem_
+// Stand-in for CombatInventoryItem (src: RTTI); its copy constructor is CombatInventoryItem_ctor.
+class CombatInventoryItem_ctor_
 {
 public:
-    CombatInventoryItem_ctor_CombatInventoryItem_(const CombatInventoryItem_ctor_CombatInventoryItem_& other) throw();
-    virtual ~CombatInventoryItem_ctor_CombatInventoryItem_();
+    CombatInventoryItem_ctor_(const CombatInventoryItem_ctor_& other) throw();
+    virtual ~CombatInventoryItem_ctor_();
 
     char pad08[0x38 - 0x8];
 };
@@ -21313,7 +21313,7 @@ struct CombatMagicPair
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
-class CombatInventoryItemMagic : public CombatInventoryItem_ctor_CombatInventoryItem_
+class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
 public:
     virtual ~CombatInventoryItemMagic();
@@ -21349,4 +21349,4 @@ CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>::Co
     : CombatInventoryItemScroll(other)
 {
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_115
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_CombatMagicCaster

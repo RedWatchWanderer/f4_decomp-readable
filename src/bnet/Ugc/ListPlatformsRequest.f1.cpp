@@ -148,9 +148,9 @@ public:
 
 // A unique pointer built by the SDK's out-of-line constructor.
 template <class T>
-class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_22 : public UniquePtr<T> {
+class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Platform : public UniquePtr<T> {
 public:
-    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_22(T* apObject);
+    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Platform(T* apObject);
 };
 
 }  // namespace bnet
@@ -195,13 +195,13 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_31(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_Platform(Unknown_Callback** appCallback);
 
 // "platform.response", "platforms" and their "not found" messages.
-extern const char string_2822[];
-extern const char string_2823[];
-extern const char string_2838[];
-extern const char string_2861[];
+extern const char str_platform_response[];
+extern const char str_platform_response_not_found_in_Json[];
+extern const char str_platforms[];
+extern const char str_platforms_not_found_or_invalid_in_respon[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -234,22 +234,22 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Ugc_ListPlatformsRequest_Ap
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(string_2822, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(string_2823);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::Unknown_Names kNames;
-    if (pResponse->GetSubStringArray(string_2838, kNames) != bnet::ElementNode::kOK) {
-        SetError(string_2861);
+    if (pResponse->GetSubStringArray(str_platforms, kNames) != bnet::ElementNode::kOK) {
+        SetError(str_platforms_not_found_or_invalid_in_respon);
         return MakeResult(0x0002000000000005ull);
     }
-    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_22<SmallUIntArray> spPlatforms(
+    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Platform<SmallUIntArray> spPlatforms(
         new (bnet_impl_Memory_s_allocator(sizeof(SmallUIntArray))) SmallUIntArray);
     SmallUIntArray* pPlatforms = spPlatforms.m_pObject;
     pPlatforms->Resize(kNames.m_uiSize);
     Transform(kNames.begin(), kNames.end(), pPlatforms->data(), ParsePlatformName());
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<SmallUIntArray>&&>(spPlatforms);
-    return bnet_impl_UniquePtrFactory_StaticCast_31(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_Platform(&m_pCallback);
 }
 }   // namespace ns_bnet_Ugc_ListPlatformsRequest_ApplyResponse

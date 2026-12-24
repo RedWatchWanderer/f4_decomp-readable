@@ -1,9 +1,494 @@
 // Functions of Havok/animation/animation/animation/quantized/hkaQuantizedAnimation in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include <cstdint>
+#include <new>
+#include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-#include <intrin.h>
 #include <xmmintrin.h>
+
+// @f4 0x141fab890
+namespace ns_hkaQuantizedAnimation_sampleFullPose {
+class hkQsTransformf;
+
+template <class T>
+struct hkArray
+{
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkaSkeleton
+{
+public:
+    char pad[0x38];
+    hkArray<hkQsTransformf> m_referencePose;     // 0x38
+    hkArray<float> m_referenceFloats;            // 0x48 (pointer field read at +0x48)
+};
+
+class hkaAnimation
+{
+public:
+    virtual ~hkaAnimation();
+    char pad08[0x30];
+};
+
+class hkaQuantizedAnimation : public hkaAnimation
+{
+public:
+    static void sampleFullPose(const unsigned char* data, int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, const hkQsTransformf* refPose, const float* refFloats, float time, bool useSlerp, float frameSteppingTolerance);
+    void sampleFullPose(hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, float time, bool useSlerp, float frameSteppingTolerance) const;
+
+    hkArray<unsigned char> m_data;   // 0x38
+    unsigned int m_endian;           // 0x48
+    int pad4c;
+    const hkaSkeleton* m_skeleton;   // 0x50
+};
+
+// src: PC_PDB_2019 0x141fab890
+void hkaQuantizedAnimation::sampleFullPose(hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, float time, bool useSlerp, float frameSteppingTolerance) const
+{
+    sampleFullPose(m_data.m_data, *(const unsigned short*)(m_data.m_data + 2), *(const unsigned short*)(m_data.m_data + 4), bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, m_skeleton->m_referencePose.m_data, m_skeleton->m_referenceFloats.m_data, time, useSlerp, frameSteppingTolerance);
+}
+}   // namespace ns_hkaQuantizedAnimation_sampleFullPose
+
+// @f4 0x141fab920
+namespace ns_hkaQuantizedAnimation_sampleFullPose_int {
+class hkQsTransformf;
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    const T* data() const { return m_data; }
+    T* data() { return m_data; }
+};
+
+class hkaSkeleton {
+public:
+    char m_pad[0x38];
+    hkArray<hkQsTransformf> m_referencePose;
+    hkArray<float> m_referenceFloats;
+};
+
+class hkaQuantizedAnimation {
+public:
+    char m_pad[0x38];
+    hkArray<unsigned char> m_data;
+    unsigned int m_endian;
+    char m_pad2[4];
+    const hkaSkeleton* m_skeleton;
+
+    static void sampleFullPose(unsigned char const* data, int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, hkQsTransformf const* referencePose, float const* referenceFloats, float time, bool useSlerp, float frameSteppingTolerance);
+
+    // src: PC_PDB_2019 0x141fab920
+    void sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, float time, bool useSlerp, float frameSteppingTolerance) const;
+};
+
+void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, float time, bool useSlerp, float frameSteppingTolerance) const
+{
+    sampleFullPose(m_data.data(), numBones, numFloats, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, m_skeleton->m_referencePose.data(), m_skeleton->m_referenceFloats.data(), time, useSlerp, frameSteppingTolerance);
+}
+}   // namespace ns_hkaQuantizedAnimation_sampleFullPose_int
+
+// @f4 0x141fab9a0
+namespace ns_hkaQuantizedAnimation_sampleFullPose_int_2 {
+// src: PC_PDB_2019 0x141fab9a0 (Havok/Animation/Animation/Animation/Quantized/hkaQuantizedAnimation.cpp)
+// hkaQuantizedAnimation::sampleFullPose (member): forwards to the static sampler with this animation's data and the
+// skeleton's reference pose.
+
+typedef unsigned char hkUint8;
+typedef float hkReal;
+
+class hkQsTransformf;
+class hkaAnnotationTrack;
+class hkaAnimatedReferenceFrame;
+
+// src: Havok SDK (hkArray)
+template <class T>
+class hkArray
+{
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// src: Havok SDK (hkReferencedObject)
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+};
+
+// src: Havok SDK (hkaSkeleton, fields up to the reference floats)
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    const char* m_name;                          // +0x10
+    hkArray<short> m_parentIndices;              // +0x18
+    hkArray<void*> m_bones;                      // +0x28
+    hkArray<hkQsTransformf> m_referencePose;     // +0x38
+    hkArray<hkReal> m_referenceFloats;           // +0x48
+};
+
+// src: Havok SDK (hkaAnimation)
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    int m_type;                                         // +0x10
+    hkReal m_duration;                                  // +0x14
+    int m_numberOfTransformTracks;                      // +0x18
+    int m_numberOfFloatTracks;                          // +0x1c
+    hkaAnimatedReferenceFrame* m_extractedMotion;       // +0x20
+    hkArray<hkaAnnotationTrack> m_annotationTracks;     // +0x28
+};
+
+// src: PC_PDB_2019 (hkaQuantizedAnimation)
+class hkaQuantizedAnimation : public hkaAnimation
+{
+public:
+    void sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut,
+                        float* floatWeightsOut, hkQsTransformf* bonesScratch0, hkQsTransformf* bonesScratch1,
+                        float* floatsScratch0, float* floatsScratch1, float time, bool useSlerp,
+                        float frameSteppingTolerance) const;
+
+    static void sampleFullPose(const hkUint8* data, int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut,
+                               float* boneWeightsOut, float* floatWeightsOut, const hkQsTransformf* referencePose,
+                               const float* referenceFloats, hkQsTransformf* bonesScratch0, hkQsTransformf* bonesScratch1,
+                               float* floatsScratch0, float* floatsScratch1, float time, bool useSlerp,
+                               float frameSteppingTolerance);
+
+    hkArray<hkUint8> m_data;            // +0x38
+    unsigned int m_endian;              // +0x48
+    const hkaSkeleton* m_skeleton;      // +0x50
+};
+
+void hkaQuantizedAnimation::sampleFullPose(int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut,
+                                           float* boneWeightsOut, float* floatWeightsOut, hkQsTransformf* bonesScratch0,
+                                           hkQsTransformf* bonesScratch1, float* floatsScratch0, float* floatsScratch1,
+                                           float time, bool useSlerp, float frameSteppingTolerance) const
+{
+    sampleFullPose(m_data.m_data, numBones, numFloats, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut,
+                   m_skeleton->m_referencePose.m_data, m_skeleton->m_referenceFloats.m_data, bonesScratch0, bonesScratch1,
+                   floatsScratch0, floatsScratch1, time, useSlerp, frameSteppingTolerance);
+}
+}   // namespace ns_hkaQuantizedAnimation_sampleFullPose_int_2
+
+// @f4 0x141fac3f0
+namespace ns_hkaQuantizedAnimation_sampleIndividualTransformTracks {
+// Empty stub: returns immediately without touching any state.
+void hkaQuantizedAnimation_sampleIndividualTransformTracks() {
+}
+}   // namespace ns_hkaQuantizedAnimation_sampleIndividualTransformTracks
+
+// @f4 0x141fac400
+namespace ns_hkaQuantizedAnimation_sampleIndividualFloatTracks {
+// Empty stub: returns immediately without touching any state.
+void hkaQuantizedAnimation_sampleIndividualFloatTracks() {
+}
+}   // namespace ns_hkaQuantizedAnimation_sampleIndividualFloatTracks
+
+// @f4 0x141fac410
+namespace ns_hkaQuantizedAnimation_getNumOriginalFrames {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x6];
+    unsigned short m6; // +0x6
+};
+
+
+int hkaQuantizedAnimation_getNumOriginalFrames(Object* apArg1)
+{
+    return apArg1->m38->m6;
+}
+}   // namespace ns_hkaQuantizedAnimation_getNumOriginalFrames
+
+// @f4 0x141fac710
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int_2 {
+// src: rebuilt from the listing and PDB layouts; getFrameAndDelta from Havok 2014 hkaQuantizedAnimation.inl:33-65 (HK_FORCE_INLINE at :33)
+
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkLocalFrame;
+class hkaAnimatedReferenceFrame;
+class hkaAnimation;
+class hkaAnnotationTrack;
+class hkaBone;
+class hkaQuantizedAnimation;
+class hkaSkeleton;
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    enum AnimationType {};   // enumerators are not in the PDB facts
+    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
+    float m_duration;   // 0x14
+    int m_numberOfTransformTracks;   // 0x18
+    int m_numberOfFloatTracks;   // 0x1c
+    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
+    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
+};
+class hkaQuantizedAnimation : public hkaAnimation
+{
+public:
+    static void sampleFullPose(unsigned char const * headerData, int numBones, int numFloats, hkQsTransformf * bonesOut, float * floatsOut, float * boneWeightsOut, float * floatWeightsOut, hkQsTransformf const * referencePose, float const * referenceFloats, hkQsTransformf * bonesScratch0, hkQsTransformf * bonesScratch1, float * floatsScratch0, float * floatsScratch1, float time, bool useSlerp, float frameSteppingTolerance);   // the target
+    static void sampleFullPose(unsigned char const * headerData, unsigned char const * frameData0, unsigned char const * frameData1, int numBones, int numFloats, hkQsTransformf * bonesOut, float * floatsOut, float * boneWeightsOut, float * floatWeightsOut, hkQsTransformf const * referencePose, float const * referenceFloats, hkQsTransformf * bonesScratch0, hkQsTransformf * bonesScratch1, float * floatsScratch0, float * floatsScratch1, float delta, bool useSlerp, float frameSteppingTolerance);   // callee 0x141fac8b0
+    hkArray<unsigned char,hkContainerHeapAllocator> m_data;   // 0x38
+    unsigned int m_endian;   // 0x48
+    const hkaSkeleton* m_skeleton;   // 0x50
+};
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
+    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
+};
+class hkaAnnotationTrack
+{
+public:
+    struct Annotation;
+    // havok/source/animation/animation/animation/hkaannotationtrack.h:32  (size 0x10)
+    struct Annotation
+    {
+        float m_time;   // 0x0
+        hkStringPtr m_text;   // 0x8
+    };
+    hkStringPtr m_trackName;   // 0x0
+    hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
+};
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone;
+    struct Partition;
+    // havok/source/animation/animation/rig/hkaskeleton.h:41  (size 0x10)
+    struct LocalFrameOnBone
+    {
+        hkRefPtr<hkLocalFrame> m_localFrame;   // 0x0
+        short m_boneIndex;   // 0x8
+    };
+    // havok/source/animation/animation/rig/hkaskeleton.h:57  (size 0x10)
+    struct Partition
+    {
+        hkStringPtr m_name;   // 0x0
+        short m_startBoneIndex;   // 0x8
+        short m_numBones;   // 0xa
+    };
+    hkStringPtr m_name;   // 0x10
+    hkArray<short,hkContainerHeapAllocator> m_parentIndices;   // 0x18
+    hkArray<hkaBone,hkContainerHeapAllocator> m_bones;   // 0x28
+    hkArray<hkQsTransformf,hkContainerHeapAllocator> m_referencePose;   // 0x38
+    hkArray<float,hkContainerHeapAllocator> m_referenceFloats;   // 0x48
+    hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
+    hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
+    hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
+};
+class hkaBone
+{
+public:
+    hkStringPtr m_name;   // 0x0
+    hkBool m_lockTranslation;   // 0x8
+};
+
+
+// Havok 2014 hkaQuantizedAnimation.h:244 (QuantizedAnimationHeader), copied at file scope
+struct QuantizedAnimationHeader
+{
+    unsigned short m_headerSize;
+    unsigned short m_numBones;
+    unsigned short m_numFloats;
+    unsigned short m_numFrames;
+    float m_duration;
+    unsigned short m_numStaticTranslations;
+    unsigned short m_numStaticRotations;
+    unsigned short m_numStaticScales;
+    unsigned short m_numStaticFloats;
+    unsigned short m_numDynamicTranslations;
+    unsigned short m_numDynamicRotations;
+    unsigned short m_numDynamicScales;
+    unsigned short m_numDynamicFloats;
+    unsigned short m_frameSize;
+    unsigned short m_staticElementsOffset;
+    unsigned short m_dynamicElementsOffset;
+    unsigned short m_staticValuesOffset;
+    unsigned short m_dynamicRangeMinimumsOffset;
+    unsigned short m_dynamicRangeSpansOffset;
+};
+
+// Havok 2014 hkaQuantizedAnimation.inl:36 (HK_FORCE_INLINE getFrameAndDelta)
+__forceinline static void getFrameAndDelta(const unsigned char* data, float time, unsigned int& frameOut, float& deltaOut)
+{
+    const QuantizedAnimationHeader* header = reinterpret_cast<const QuantizedAnimationHeader*>(data);
+    const unsigned int maxFrameIndex = header->m_numFrames - 1;
+    const hkSimdFloat32 t = hkSimdFloat32::fromFloat(time);
+    hkSimdFloat32 frameFloat; frameFloat.setReciprocal(hkSimdFloat32::fromFloat(header->m_duration));
+    frameFloat.mul(t * hkSimdFloat32::fromInt32(maxFrameIndex));
+    unsigned int frame; frameFloat.storeSaturateInt32((int*)&frame);
+    bool lastFrame = frame > maxFrameIndex - 1;
+    if (lastFrame)
+    {
+        deltaOut = 1.0f;
+        frameOut = maxFrameIndex - 1;
+    }
+    else
+    {
+        frameOut = frame;
+        const hkSimdFloat32 frameDelta = frameFloat - hkSimdFloat32::fromInt32(frame);
+        hkSimdFloat32 clampedDelta; clampedDelta.setClampedZeroOne(frameDelta);
+        deltaOut = clampedDelta.getReal();
+    }
+}
+
+void hkaQuantizedAnimation::sampleFullPose(const unsigned char* headerData, int numBones, int numFloats, hkQsTransformf* bonesOut, float* floatsOut, float* boneWeightsOut, float* floatWeightsOut, const hkQsTransformf* referencePose, const float* referenceFloats, hkQsTransformf* bonesScratch0, hkQsTransformf* bonesScratch1, float* floatsScratch0, float* floatsScratch1, float time, bool useSlerp, float frameSteppingTolerance)
+{
+    unsigned int frame;
+    float delta;
+    getFrameAndDelta(headerData, time, frame, delta);
+    const QuantizedAnimationHeader* header = reinterpret_cast<const QuantizedAnimationHeader*>(headerData);
+    const int frame0Off = header->m_headerSize + frame * header->m_frameSize;
+    const int frame1Off = header->m_headerSize + (frame + 1) * header->m_frameSize;
+    sampleFullPose(headerData, headerData + frame0Off, headerData + frame1Off, numBones, numFloats, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, delta, useSlerp, frameSteppingTolerance);
+}
+}   // namespace ns_hkaQuantizedAnimation_sampleFullPose_uchar_int_2
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141facf70
+namespace ns_hkaQuantizedAnimation_getNumDataChunks {
+// Fixed result: always reports four.
+int hkaQuantizedAnimation_getNumDataChunks()
+{
+    return 4;
+}
+}   // namespace ns_hkaQuantizedAnimation_getNumDataChunks
+
+// @f4 0x141facf80
+namespace ns_hkaQuantizedAnimation_getDataChunks {
+class hkaAnimationReferenceFrame;
+class hkaAnnotationTrack;
+class hkaSkeleton;
+
+// The animation and skeleton members follow the executable's class reflection.
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    struct DataChunk
+    {
+        void set(const void* data, int size)
+        {
+            m_data = data;
+            m_size = size;
+        }
+
+        const void* m_data;
+        int m_size;
+    };
+
+    virtual void sampleTracks(float, hkQsTransformf*, float*) const = 0;
+    virtual void samplePartialTracks(float, unsigned int, hkQsTransformf*, unsigned int, float*) const;
+    virtual void sampleIndividualTransformTracks(float, const short*, unsigned int, hkQsTransformf*) const = 0;
+    virtual void sampleIndividualFloatTracks(float, const short*, unsigned int, float*) const = 0;
+    virtual int getSizeInBytes() const = 0;
+    virtual int getNumOriginalFrames() const = 0;
+    virtual int getNumDataChunks(unsigned int, float) const;
+    virtual void getDataChunks(unsigned int, float, DataChunk*, int) const;
+    virtual int getMaxSizeOfCombinedDataChunks() const;
+    virtual int getMaxDecompressionTempBytes() const;
+
+protected:
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkRefPtr<hkaAnimationReferenceFrame> m_extractedMotion;
+    hkArray<hkaAnnotationTrack> m_annotationTracks;
+};
+
+class hkaQuantizedAnimation : public hkaAnimation
+{
+public:
+    virtual void getDataChunks(unsigned int frame, float delta, DataChunk* chunks, int numChunks) const;
+
+private:
+    // The builder emits twenty 16-bit header words before the static payload.
+    struct QuantizedAnimationHeader
+    {
+        unsigned short m_staticBytes;
+        unsigned short m_numBones;
+        unsigned short m_numFloats;
+        unsigned short m_numFrames;
+        unsigned short m_staticHeaderWords[10];
+        unsigned short m_frameBytes;
+        unsigned short m_frameHeaderWords[5];
+    };
+
+    static_assert(sizeof(QuantizedAnimationHeader) == 0x28, "Quantized data header size");
+    static_assert(offsetof(QuantizedAnimationHeader, m_frameBytes) == 0x1c, "Quantized frame byte count");
+
+    hkArray<unsigned char> m_data;
+    unsigned int m_endian;
+    const hkaSkeleton* m_skeleton;
+};
+
+static_assert(sizeof(hkaAnimation::DataChunk) == 0x10, "Animation data chunk size");
+static_assert(sizeof(hkaAnimation) == 0x38, "Animation base size");
+static_assert(sizeof(hkaQuantizedAnimation) == 0x58, "Quantized animation size");
+
+// src: PC_PDB_2019 0x141facf80
+void hkaQuantizedAnimation::getDataChunks(unsigned int frame, float, DataChunk* chunks, int) const
+{
+    const unsigned char* const data = m_data.begin();
+    const QuantizedAnimationHeader& header = *reinterpret_cast<const QuantizedAnimationHeader*>(data);
+    const unsigned char* const frames = data + header.m_staticBytes;
+    const unsigned int frameBytes = header.m_frameBytes;
+
+    chunks[0].set(this, sizeof(*this));
+    chunks[1].set(data, header.m_staticBytes);
+    chunks[2].set(frames + frame * frameBytes, frameBytes);
+    chunks[3].set(frames + (frame + 1) * frameBytes, frameBytes);
+}
+}   // namespace ns_hkaQuantizedAnimation_getDataChunks
+
+// @f4 0x141facfe0
+namespace ns_hkaQuantizedAnimation_getMaxSizeOfCombinedDataChunks {
+// src: PC_PDB_2019 0x141facfe0
+// hkaQuantizedAnimation::getMaxSizeOfCombinedDataChunks
+
+class hkaQuantizedAnimation
+{
+public:
+    virtual void reservedSlot();
+    virtual int getMaxSizeOfCombinedDataChunks() const;
+
+private:
+    unsigned char m_state[0x30];    // 0x08
+    unsigned char* m_data;          // 0x38
+};
+
+int hkaQuantizedAnimation::getMaxSizeOfCombinedDataChunks() const
+{
+    const unsigned int chunkCount = *reinterpret_cast<const unsigned short*>(m_data);
+    const unsigned int chunkSize = *reinterpret_cast<const unsigned short*>(m_data + 0x1C);
+    return static_cast<int>(((chunkCount + 0x0F) & ~static_cast<unsigned __int64>(0x0F)) + 0x60 + ((chunkSize + 0x0F) & ~0x0F) * 2);
+}
+}   // namespace ns_hkaQuantizedAnimation_getMaxSizeOfCombinedDataChunks
 
 // @f4 0x141fad010
 namespace ns_hkaQuantizedAnimation_getMaxDecompressionTempBytes {
@@ -90,6 +575,178 @@ int hkaQuantizedAnimation::getMaxDecompressionTempBytes() const
     return static_cast<int>(3 * poseBufferBytes + boneWeightBytes + 4 * static_cast<hk_size_t>(floatBufferBytes));
 }
 }   // namespace ns_hkaQuantizedAnimation_getMaxDecompressionTempBytes
+
+// @f4 0x141fad040
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaQuantizedAnimation_samplePartialWithDataChunks {
+// src: rebuilt from the listing and PDB layouts; QuantizedAnimationHeader copied from Havok 2014 hkaQuantizedAnimation.h:244; hkAllocateStack/hkDeallocateStack are the prelude's (SDK hkMemoryRouter.h:310,323)
+
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkLocalFrame;
+class hkaAnimatedReferenceFrame;
+class hkaAnimation;
+class hkaAnnotationTrack;
+class hkaBone;
+class hkaQuantizedAnimation;
+class hkaSkeleton;
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    struct DataChunk;
+    enum AnimationType {};   // enumerators are not in the PDB facts
+    struct DataChunk
+    {
+        const unsigned char* m_data;   // 0x0
+        unsigned int m_size;   // 0x8
+    };
+    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
+    float m_duration;   // 0x14
+    int m_numberOfTransformTracks;   // 0x18
+    int m_numberOfFloatTracks;   // 0x1c
+    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
+    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
+};
+class hkaQuantizedAnimation : public hkaAnimation
+{
+public:
+    static void samplePartialWithDataChunks(unsigned int frameIndex, float frameDelta, unsigned int maxNumTransformTracks, unsigned int maxNumFloatTracks, hkQsTransformf const * referenceTransforms, float const * referenceFloats, hkaAnimation::DataChunk const * dataChunks, int numDataChunks, hkQsTransformf * transformTracksOut, float * floatTracksOut);   // the target
+    static void sampleFullPose(unsigned char const * headerData, unsigned char const * frameData0, unsigned char const * frameData1, int numBones, int numFloats, hkQsTransformf * bonesOut, float * floatsOut, float * boneWeightsOut, float * floatWeightsOut, hkQsTransformf const * referencePose, float const * referenceFloats, hkQsTransformf * bonesScratch0, hkQsTransformf * bonesScratch1, float * floatsScratch0, float * floatsScratch1, float delta, bool useSlerp, float frameSteppingTolerance);   // callee 0x141fac8b0
+    hkArray<unsigned char,hkContainerHeapAllocator> m_data;   // 0x38
+    unsigned int m_endian;   // 0x48
+    const hkaSkeleton* m_skeleton;   // 0x50
+};
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
+    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
+};
+class hkaAnnotationTrack
+{
+public:
+    struct Annotation;
+    struct Annotation
+    {
+        float m_time;   // 0x0
+        hkStringPtr m_text;   // 0x8
+    };
+    hkStringPtr m_trackName;   // 0x0
+    hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
+};
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone;
+    struct Partition;
+    struct LocalFrameOnBone
+    {
+        hkRefPtr<hkLocalFrame> m_localFrame;   // 0x0
+        short m_boneIndex;   // 0x8
+    };
+    struct Partition
+    {
+        hkStringPtr m_name;   // 0x0
+        short m_startBoneIndex;   // 0x8
+        short m_numBones;   // 0xa
+    };
+    hkStringPtr m_name;   // 0x10
+    hkArray<short,hkContainerHeapAllocator> m_parentIndices;   // 0x18
+    hkArray<hkaBone,hkContainerHeapAllocator> m_bones;   // 0x28
+    hkArray<hkQsTransformf,hkContainerHeapAllocator> m_referencePose;   // 0x38
+    hkArray<float,hkContainerHeapAllocator> m_referenceFloats;   // 0x48
+    hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
+    hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
+    hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
+};
+class hkaBone
+{
+public:
+    hkStringPtr m_name;   // 0x0
+    hkBool m_lockTranslation;   // 0x8
+};
+
+
+// Havok 2014 hkaQuantizedAnimation.h:244 (QuantizedAnimationHeader), copied at file scope
+struct QuantizedAnimationHeader
+{
+    unsigned short m_headerSize;
+    unsigned short m_numBones;
+    unsigned short m_numFloats;
+    unsigned short m_numFrames;
+    float m_duration;
+    unsigned short m_numStaticTranslations;
+    unsigned short m_numStaticRotations;
+    unsigned short m_numStaticScales;
+    unsigned short m_numStaticFloats;
+    unsigned short m_numDynamicTranslations;
+    unsigned short m_numDynamicRotations;
+    unsigned short m_numDynamicScales;
+    unsigned short m_numDynamicFloats;
+    unsigned short m_frameSize;
+    unsigned short m_staticElementsOffset;
+    unsigned short m_dynamicElementsOffset;
+    unsigned short m_staticValuesOffset;
+    unsigned short m_dynamicRangeMinimumsOffset;
+    unsigned short m_dynamicRangeSpansOffset;
+};
+
+extern const float real_3a83126f;
+void hkaQuantizedAnimation::samplePartialWithDataChunks(unsigned int frameIndex, float frameDelta, unsigned int maxNumTransformTracks, unsigned int maxNumFloatTracks, const hkQsTransformf* referenceTransforms, const float* referenceFloats, const hkaAnimation::DataChunk* dataChunks, int numDataChunks, hkQsTransformf* transformTracksOut, float* floatTracksOut)
+{
+    const unsigned char* headerData = dataChunks[1].m_data;
+    const unsigned char* frame0Data = dataChunks[2].m_data;
+    const unsigned char* frame1Data = dataChunks[3].m_data;
+    const QuantizedAnimationHeader* header = reinterpret_cast<const QuantizedAnimationHeader*>(headerData);
+    const unsigned int numBones = header->m_numBones;
+    const unsigned int numFloats = header->m_numFloats;
+    const int nb = (numBones + 3) & ~3;
+    const int nf = (numFloats + 3) & ~3;
+
+    hkQsTransformf* bones = hkAllocateStack<hkQsTransformf>(nb);
+    hkQsTransformf* bonesScratch0 = hkAllocateStack<hkQsTransformf>(nb);
+    hkQsTransformf* bonesScratch1 = hkAllocateStack<hkQsTransformf>(nb);
+    float* boneWeights = hkAllocateStack<float>(nb);
+    float* floats = hkAllocateStack<float>(nf);
+    float* floatsScratch0 = hkAllocateStack<float>(nf);
+    float* floatsScratch1 = hkAllocateStack<float>(nf);
+    float* floatWeights = hkAllocateStack<float>(nf);
+
+    sampleFullPose(headerData, frame0Data, frame1Data, numBones, numFloats, bones, floats, boneWeights, floatWeights, referenceTransforms, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, frameDelta, true, real_3a83126f);
+
+    unsigned int i = 0;
+    unsigned int j = 0;
+    for (; i < numBones && j < maxNumTransformTracks; i++)
+    {
+        if (!(0.0f >= boneWeights[i]))
+        {
+            *transformTracksOut++ = bones[i];
+            j++;
+        }
+    }
+    i = 0; j = 0;
+    for (; i < numFloats && j < maxNumFloatTracks; i++)
+    {
+        if (!(0.0f >= floatWeights[i]))
+        {
+            *floatTracksOut++ = floats[i];
+            j++;
+        }
+    }
+
+    hkDeallocateStack<float>(floatWeights, nf);
+    hkDeallocateStack<float>(floatsScratch1, nf);
+    hkDeallocateStack<float>(floatsScratch0, nf);
+    hkDeallocateStack<float>(floats, nf);
+    hkDeallocateStack<float>(boneWeights, nb);
+    hkDeallocateStack<hkQsTransformf>(bonesScratch1, nb);
+    hkDeallocateStack<hkQsTransformf>(bonesScratch0, nb);
+    hkDeallocateStack<hkQsTransformf>(bones, nb);
+}
+}   // namespace ns_hkaQuantizedAnimation_samplePartialWithDataChunks
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141fad810
 namespace ns_hkaQuantizedAnimation_requiresSkeleton {

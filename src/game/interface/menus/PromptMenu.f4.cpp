@@ -137,7 +137,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -153,7 +153,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -265,7 +265,7 @@ public:
     BSTEventSource<MenuOpenCloseEvent> menuOpenCloseEventSource;   // +18
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // A counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -315,8 +315,8 @@ PromptMenu::PromptMenu(const UIMessage&)
     uiMenuFlags |= 0x84c800;
     ucDepthPriority = 5;
     const char* name = InterfaceStrings::QPromptMenu().QString();
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
-    BSTSingletonSDMBase_pinstanceS_26->menuOpenCloseEventSource.RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.RegisterSink(this);
     BSGFxObject::make_unique_ptr(filterHolder, MenuObj, "PromptMenuPanel_mc.MessageHolder_mc");
     filterHolder->CreateAndSetFiltersToHUD(kGameplayHUDColor, real_3f800000);
     shaderFXObjects.push_back(filterHolder.get());
@@ -409,7 +409,7 @@ public:
     int ProcessEvent(const KillSDMEvent& event, void* source);
 };
 
-extern SaveLoadMessageStringEventSource* BSTSingletonSDMBase_pinstanceS_191;
+extern SaveLoadMessageStringEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent;
 
 // A value kept in place, constructed on demand.
 template <class T>
@@ -431,8 +431,8 @@ template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event> {
 public:
     ~BSTValueEventSink() {
-        if (BSTSingletonSDMBase_pinstanceS_191) {
-            BSTSingletonSDMBase_pinstanceS_191->UnregisterSink(this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent) {
+            BSTSingletonSDMBase_pinstanceS_EventSource_SaveLoadMessageStringEvent->UnregisterSink(this);
         }
     }
     int ProcessEvent(const Event& event, void* source);
@@ -563,7 +563,7 @@ public:
     BSTEventSource<MenuOpenCloseEvent> menuOpenCloseEventSource;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // The yes/no prompt menu.  src: PC_PDB_2019
 class PromptMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
@@ -580,7 +580,7 @@ public:
 // src: PC_PDB_2019 0x140ba8de0
 PromptMenu::~PromptMenu()
 {
-    BSTSingletonSDMBase_pinstanceS_26->menuOpenCloseEventSource.UnregisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.UnregisterSink(this);
 }
 }   // namespace ns_PromptMenu_dtor
 
@@ -686,7 +686,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 
 // What a prompt shows.  src: PC_PDB_2019 (class name); layout src: reasoned (the fields the menu reads)
@@ -763,7 +763,7 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
             DisplayTimer.duration = time;
             UpdateVisibility();
         } else {
-            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             queue->AddMessage(InterfaceStrings::QPromptMenu(), kMessage_Hide);
         }
         break;
@@ -855,7 +855,7 @@ bool GetButtonHTMLFromUserEvent(const BSFixedStringCS& eventName, BSStringT<char
 }
 
 extern "C" uint32_t S3_PromptMenu;
-extern "C" BSStringT<char, -1, DynamicMemoryManagementPol> strtemp_PromptMenu;
+extern "C" BSStringT<char, -1, DynamicMemoryManagementPol> strtemp;
 extern "C" void atexit_PromptMenu_Call_strtemp();
 extern "C" int atexit(void (*func)());
 
@@ -863,14 +863,14 @@ void PromptMenu_Call(void* self, Scaleform::GFx::Params& params) {
     if (params.userData == 0 && params.argCount == 1 && (params.args[0].type & 0x8F) == 6) {
         if ((S3_PromptMenu & 1) == 0) {
             S3_PromptMenu |= 1;
-            strtemp_PromptMenu.data = nullptr;
-            strtemp_PromptMenu.size = 0;
-            strtemp_PromptMenu.capacity = 0;
+            strtemp.data = nullptr;
+            strtemp.size = 0;
+            strtemp.capacity = 0;
             atexit(atexit_PromptMenu_Call_strtemp);
         }
         BSFixedStringCS eventName(params.args[0].GetString());
-        UIUtils::GetButtonHTMLFromUserEvent(eventName, strtemp_PromptMenu, 0);
-        params.retVal->SetString(strtemp_PromptMenu.c_str());
+        UIUtils::GetButtonHTMLFromUserEvent(eventName, strtemp, 0);
+        params.retVal->SetString(strtemp.c_str());
     }
 }
 }   // namespace ns_PromptMenu_Call
@@ -891,14 +891,14 @@ class RefHandle
 public:
     RefHandle(const RefHandle& other)
     {
-        BSFixedStringCS_ctor_BSFixedString(other);
+        BSFixedStringCS_ctor_2(other);
     }
     ~RefHandle()
     {
         BSFixedStringCS_dtor();
     }
 
-    void BSFixedStringCS_ctor_BSFixedString(const RefHandle& other);
+    void BSFixedStringCS_ctor_2(const RefHandle& other);
     void BSFixedStringCS_dtor();
 
     void* ptr;
@@ -961,8 +961,8 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-bool UI_GetMenuOpen_BSTArray_BSFixedString_BSTArrayHeapAllocator(void* manager, void* key);
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+bool UI_GetMenuOpen_BSTArray(void* manager, void* key);
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 class Owner
 {
@@ -1018,7 +1018,7 @@ public:
 
 void Owner::PromptMenu_UpdateVisibility()
 {
-    const bool idle = !UI_GetMenuOpen_BSTArray_BSFixedString_BSTArrayHeapAllocator(BSTSingletonSDMBase_pinstanceS_26, &keyE8) && !GetRequestState().request.engaged;
+    const bool idle = !UI_GetMenuOpen_BSTArray(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, &keyE8) && !GetRequestState().request.engaged;
     IMenu_SetMenuCanBeVisible(idle);
 }
 }   // namespace ns_PromptMenu_UpdateVisibility
@@ -1108,7 +1108,7 @@ public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType, std::unique_ptr<T>& arpData);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace nsPromptMenu {
 
@@ -1117,7 +1117,7 @@ void ShowMenu(IPromptMenuRequest* apRequestObj)
 {
     if (apRequestObj) {
         std::unique_ptr<UIMessage> pdata(new PromptMenuData(apRequestObj));
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings::QPromptMenu(), UI_MESSAGE_SHOW, pdata);
     }
 }
@@ -1218,12 +1218,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

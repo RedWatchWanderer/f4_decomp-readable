@@ -18,9 +18,9 @@ namespace ns_bnet_UgcMtxPurchaseFlow_dtor {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void* pObj);
-void bnet_impl_FixedVector_ClearStaticBuffer_19(void* pObj);
-void std_vector_clear_11(void* pObj);
-void std_vector_Tidy_19(void* pObj);
+void bnet_impl_FixedVector_ClearStaticBuffer_32_0(void* pObj);
+void std_vector_clear_32_0(void* pObj);
+void std_vector_Tidy_32_0(void* pObj);
 void eh_vector_destructor_iterator(void* pArray, size_t uiSize, int iCount, void (*pDtor)(void*));
 void bnet_ProducerConsumerQueue_QueueInternal_dtor(void* pItem);
 
@@ -87,7 +87,7 @@ struct SlotStorage
     void* pBegin;
     void* pEnd;
     void* pCap;
-    ~SlotStorage() { std_vector_Tidy_19(this); }
+    ~SlotStorage() { std_vector_Tidy_32_0(this); }
 };
 
 struct SlotVector : SlotStorage
@@ -96,9 +96,9 @@ struct SlotVector : SlotStorage
     ~SlotVector()
     {
         if (pBegin == pEnd)
-            bnet_impl_FixedVector_ClearStaticBuffer_19(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_32_0(this);
         else
-            std_vector_clear_11(this);
+            std_vector_clear_32_0(this);
         uiCount = 0;
     }
 };
@@ -328,8 +328,8 @@ extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void* bnet_Logger_s_logFct;
 
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int32_t level, const char* text);
-CG bnet_impl_UniquePtrFactory_StaticCast_75(void* extra);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* text);
+CG bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult(void* extra);
 
 // The callback goes to the owner, or is told off directly when there is none.
 static __forceinline void Dispatch(__int64 a0, const CG& cb)
@@ -347,7 +347,7 @@ void bnet_UgcMtxPurchaseFlow_OnCompletion(__int64 a0)
     void* cbptr = *(void**)((uint8_t*)a0 + 0x150);
     if (cbptr == 0) {
         if (bnet_Logger_s_logFct != cbptr && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char((int)((uintptr_t)cbptr + 5),
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char((int)((uintptr_t)cbptr + 5),
                 "Call to OnCompletion with m_callback null, likely caused by concurrent callback from multiple threads\n");
         }
         return;
@@ -355,7 +355,7 @@ void bnet_UgcMtxPurchaseFlow_OnCompletion(__int64 a0)
     if (*(uint8_t*)((uint8_t*)a0 + 0x2d8) != 0) {
         *(uint64_t*)((uint8_t*)cbptr + 0x28) = 0x3000000000008ULL;
     }
-    Dispatch(a0, bnet_impl_UniquePtrFactory_StaticCast_75((void*)((uint8_t*)a0 + 0x150)));
+    Dispatch(a0, bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_VCCS_Wallet_PurchaseResult((void*)((uint8_t*)a0 + 0x150)));
 }
 }   // namespace ns_bnet_UgcMtxPurchaseFlow_OnCompletion
 
@@ -363,8 +363,8 @@ void bnet_UgcMtxPurchaseFlow_OnCompletion(__int64 a0)
 namespace ns_bnet_UgcMtxPurchaseFlow_OnUgcRefreshCompleted {
 struct FixedStr {
     void* vt; unsigned __int64 length; char buf[0x200];
-    void bnet_impl_detail_FixedString_Append_14(const char* s, unsigned __int64 n);
-    void Assign(const FixedStr& o) { length = 0; buf[0] = 0; bnet_impl_detail_FixedString_Append_14(o.buf, o.length); }
+    void bnet_impl_detail_FixedString_Append_char_512_0_uint64(const char* s, unsigned __int64 n);
+    void Assign(const FixedStr& o) { length = 0; buf[0] = 0; bnet_impl_detail_FixedString_Append_char_512_0_uint64(o.buf, o.length); }
 };
 struct Params { unsigned int a, b; FixedStr name; FixedStr path; };
 struct State { char pad[0x28]; void* user; unsigned int a, b; FixedStr name; FixedStr path; };

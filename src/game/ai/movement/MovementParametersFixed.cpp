@@ -12,7 +12,7 @@
 #include "BSTArray.h"
 
 // @f4 0x1409c3bb0
-namespace ns_lambda_3917b636_operator_call_MovementParametersFixed {
+namespace ns_MovementParametersFixed_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -26,24 +26,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_MovementParametersFixed(const RegistryKey* key, RegistryItem* const& item)
+bool MovementParametersFixed_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_MovementParametersFixed
+}   // namespace ns_MovementParametersFixed_lambda_3917b636_operator_call
 
 // @f4 0x1409c3c00
-namespace ns_lambda_4b841932_operator_call_MovementParametersFixed {
+namespace ns_MovementParametersFixed_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -51,26 +51,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_MovementParametersFixed(void* context, ManagedObject* const& object)
+bool MovementParametersFixed_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_MovementParametersFixed
+}   // namespace ns_MovementParametersFixed_lambda_4b841932_operator_call
 
 // @f4 0x1409c3c50
-namespace ns_MovementParametersFixed_ctor_void {
+namespace ns_MovementParametersFixed_ctor {
 // src: PC_PDB_2019 0x1409c3c50 (class layout from the same build)
 extern char MovementParametersFixed_vftable[];   // MovementParametersFixed's vtable
 
@@ -103,7 +103,7 @@ MovementParametersFixed::MovementParametersFixed()
     fAngleAcceleration = -1.0f;
     hActor = 0;
 }
-}   // namespace ns_MovementParametersFixed_ctor_void
+}   // namespace ns_MovementParametersFixed_ctor
 
 // @f4 0x1409c3ca0
 namespace ns_MovementParametersFixed_dtor {
@@ -121,7 +121,7 @@ IMovementParameters::~IMovementParameters()
 }   // namespace ns_MovementParametersFixed_dtor
 
 // @f4 0x1409c3cc0
-namespace ns_MovementParametersFixed_ctor_MovementParametersFixed {
+namespace ns_MovementParametersFixed_ctor_BSPointerHandle {
 struct Position
 {
     float x;
@@ -152,7 +152,7 @@ struct MovementParametersFixed : MovementParameters
 
 extern const void* const MovementParametersFixed_vftable[];
 
-MovementParametersFixed* MovementParametersFixed_ctor_MovementParametersFixed(MovementParametersFixed* parameters,
+MovementParametersFixed* MovementParametersFixed_ctor_BSPointerHandle(MovementParametersFixed* parameters,
                                       const uint32_t& flags, float speed, float acceleration,
                                       float turnSpeed, const Position& destination, float tolerance)
 {
@@ -166,7 +166,7 @@ MovementParametersFixed* MovementParametersFixed_ctor_MovementParametersFixed(Mo
     parameters->movementFlags = flags;
     return parameters;
 }
-}   // namespace ns_MovementParametersFixed_ctor_MovementParametersFixed
+}   // namespace ns_MovementParametersFixed_ctor_BSPointerHandle
 
 // @f4 0x1409c3d20
 namespace ns_MovementParametersFixed_GetMaxSpeed {
@@ -299,13 +299,13 @@ extern "C" float MovementParametersFixed_GetAngleAcceleration(Cls* self)
 // @f4 0x1409c3e90
 namespace ns_MovementParametersFixed_GetType {
 extern int MovementParametersFixed_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementParametersFixed_GetType()
 {
     if (MovementParametersFixed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
     }
     return MovementParametersFixed_GetClassType_icrc;
 }
@@ -346,7 +346,7 @@ void MovementParametersFixed_Write(MovementParametersFixed* self, MovementWriter
 }   // namespace ns_MovementParametersFixed_Write
 
 // @f4 0x1409c4070
-namespace ns_lambda_28812ad4_operator_call {
+namespace ns_MovementParametersFixed_lambda_28812ad4_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -360,24 +360,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_28812ad4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool MovementParametersFixed_lambda_28812ad4_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_28812ad4_operator_call
+}   // namespace ns_MovementParametersFixed_lambda_28812ad4_operator_call
 
 // @f4 0x1409c40f0
-namespace ns_lambda_ff5bd5f3_operator_call {
+namespace ns_MovementParametersFixed_lambda_ff5bd5f3_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -391,48 +391,48 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ff5bd5f3_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool MovementParametersFixed_lambda_ff5bd5f3_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_ff5bd5f3_operator_call
+}   // namespace ns_MovementParametersFixed_lambda_ff5bd5f3_operator_call
 
 // @f4 0x1409c4180
-namespace ns_lambda_b2c37769_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_b2c37769_operator_call(void*, void* entry)
+bool MovementParametersFixed_lambda_b2c37769_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b2c37769_operator_call
+}   // namespace ns_MovementParametersFixed_lambda_b2c37769_operator_call
 
 // @f4 0x1409c41a0
-namespace ns_lambda_b2c37769_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MovementParametersFixed_lambda_b2c37769_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_b2c37769_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool MovementParametersFixed_lambda_b2c37769_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_b2c37769_helper_func_cdecl
+}   // namespace ns_MovementParametersFixed_lambda_b2c37769_helper_func_cdecl
 
 // @f4 0x1409c41f0
-namespace ns_lambda_6ddd36ca_operator_call {
+namespace ns_MovementParametersFixed_lambda_6ddd36ca_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -444,27 +444,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_6ddd36ca_operator_call(void* context, Entry** item)
+bool MovementParametersFixed_lambda_6ddd36ca_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_6ddd36ca_operator_call
+}   // namespace ns_MovementParametersFixed_lambda_6ddd36ca_operator_call
 
 // @f4 0x1409c4240
-namespace ns_lambda_6ddd36ca_helper_func_cdecl {
+namespace ns_MovementParametersFixed_lambda_6ddd36ca_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -472,23 +472,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6ddd36ca_helper_func_cdecl(ManagedObject* const& object)
+bool MovementParametersFixed_lambda_6ddd36ca_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6ddd36ca_helper_func_cdecl
+}   // namespace ns_MovementParametersFixed_lambda_6ddd36ca_helper_func_cdecl
 
 // @f4 0x1409c42a0
 namespace ns_MovementParametersFixed_scalar_deleting_dtor {
@@ -520,13 +520,13 @@ IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deletin
 // @f4 0x1409c42f0
 namespace ns_MovementParametersFixed_GetClassType {
 extern int MovementParametersFixed_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementParametersFixed_GetClassType()
 {
     if (MovementParametersFixed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
     }
     return MovementParametersFixed_GetClassType_icrc;
 }
@@ -564,37 +564,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementParametersFixed
 
 // @f4 0x142a73c20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed
 
 // @f4 0x142a73c30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed
 
 // @f4 0x142a73c40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed
 
 // @f4 0x142a73c50
 namespace ns_init_DEG_15_MovementParametersFixed {
@@ -622,11 +622,11 @@ void init_DEG_1_MovementParametersFixed()
 // @f4 0x142a73c90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed {
 extern unsigned char EmptyIdentifierSC_MovementParametersFixed[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MovementParametersFixed, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementParametersFixed, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed
 
@@ -718,12 +718,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -735,28 +735,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
 
 // @f4 0x142bc6220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementParametersFixed
 
 // @f4 0x142bc6230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementParametersFixed
 
 // @f4 0x142bc6240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementParametersFixed

@@ -52,14 +52,14 @@ struct Source {
     void* b;         // 08
     char rest[1];    // 10
 };
-void bnet_impl_detail_FixedString_ctor_BSModsManager(void* rest, const void* other);
+void bnet_impl_detail_FixedString_ctor_char_64(void* rest, const void* other);
 
-// Copies the two pointers, then the rest through bnet_impl_detail_FixedString_ctor_BSModsManager.
+// Copies the two pointers, then the rest through bnet_impl_detail_FixedString_ctor_char_64.
 Source* bnet_CdpChunk_ctor(Source* to, const Source* from)
 {
     to->a = from->a;
     to->b = from->b;
-    bnet_impl_detail_FixedString_ctor_BSModsManager(to->rest, from->rest);
+    bnet_impl_detail_FixedString_ctor_char_64(to->rest, from->rest);
     return to;
 }
 }   // namespace ns_bnet_CdpChunk_ctor
@@ -105,7 +105,7 @@ struct Holder
 };
 
 extern "C" void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Data* destination, Data* source);
-extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_10(Data* destination, uint8_t* source, uint64_t length);
+extern "C" void bnet_impl_detail_FixedString_Append_64_uint64(Data* destination, uint8_t* source, uint64_t length);
 
 static inline void resetData(Data* data)
 {
@@ -131,7 +131,7 @@ Holder* bnet_CdpChunk_operator_assign(Holder* destination, Holder* source)
     }
     else
     {
-        bnet_impl_detail_FixedString_Append_BSModsManager_10(destinationData, &sourceData->unk20, sourceData->unk18);
+        bnet_impl_detail_FixedString_Append_64_uint64(destinationData, &sourceData->unk20, sourceData->unk18);
     }
 
     resetData(sourceData);

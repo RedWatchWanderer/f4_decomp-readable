@@ -496,7 +496,7 @@ public:
     BSPathingLocation MakePathingLocation(const Actor* apActor);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;  // the Pathing singleton's instance pointer
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;  // the Pathing singleton's instance pointer
 extern const BSFixedString IMovementSetGoal_TypeString;  // IMovementSetGoal::TypeString
 
 // src: PDB 1.10.155 (class ActorMover: pActor at 0x8; the size, 0x10)
@@ -534,8 +534,8 @@ bool ActorMover::RequestRotateActor(float afTargetAngle, float afAngleTolerance)
     {
         BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount> spRequest = new PathingRequestRotate;
         spRequest->SetTraversalFlags(pActor->GetTraversalFlags());
-        spRequest->SetOrigin(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pActor));
-        spRequest->SetDestination(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pActor));
+        spRequest->SetOrigin(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor));
+        spRequest->SetDestination(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pActor));
 
         BSPathingFaceTarget faceTarget;
         faceTarget.eType = BSPathingFaceTarget::FACE_TARGET_ANGLE;

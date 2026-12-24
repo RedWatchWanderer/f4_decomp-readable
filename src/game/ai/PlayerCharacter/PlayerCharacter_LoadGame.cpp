@@ -735,11 +735,11 @@ namespace RadioManager
 void SetCameraShakeData(float afMult, float afCurrentTime);
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_44;
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern bool bStartPipboyLight;
 extern bool RadioEnableQueued;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
@@ -752,7 +752,7 @@ unsigned int Actor_GetSex(const Actor* apThis);                                 
 void Actor_Reset3D(Actor* apThis, bool abA, unsigned int auiB, bool abC, unsigned int auiD);   // Actor::Reset3D
 ObjectRefHandle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ObjectRefHandle* apResult, TESObjectREFR* apRef);  // BSPointerHandleManagerInterface<TESObjectREFR>::CreateHandle (returns through apResult)
 ActorHandle* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(ActorHandle* apResult, Actor* apActor);                 // BSPointerHandleManagerInterface<Actor>::CreateHandle (returns through apResult)
-void SetMapMarkerHelper_PlayerCharacter(const NiPoint3& aLoc, TESForm* apForm, ObjectRefHandle& ahMarker, TeleportPath*& apPath);   // SetMapMarkerHelper
+void SetMapMarkerHelper(const NiPoint3& aLoc, TESForm* apForm, ObjectRefHandle& ahMarker, TeleportPath*& apPath);   // SetMapMarkerHelper
 void ActorMagicCaster_LoadReticuleController(BGSLoadFormBuffer* apBuffer);                                  // ActorMagicCaster::LoadReticuleController
 void AITimeStamp_LoadGame(AITimeStamp* apThis, BGSLoadGameBuffer* apBuffer);              // AITimeStamp::LoadGame
 void TESObjectREFR_LoadInventory(TESObjectREFR* apThis, BGSLoadFormBuffer* apBuffer);          // TESObjectREFR::LoadInventory
@@ -1214,9 +1214,9 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadFormID(uiFormID);
         TESForm* pMarker = TESForm_GetFormByNumericID(uiFormID);
         if (pMarker)
-            SetMapMarkerHelper_PlayerCharacter(playerMarkerLoc, pMarker, hPlayerMapMarker, pPlayerMarkerPath);
+            SetMapMarkerHelper(playerMarkerLoc, pMarker, hPlayerMapMarker, pPlayerMarkerPath);
     }
-    BSTSingletonSDMBase_pinstanceS_44->LoadGame(apLoadGameBuffer);
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState->LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadFormID(reinterpret_cast<unsigned int&>(pClosestConversation));
     apLoadGameBuffer->LoadFormID(reinterpret_cast<unsigned int&>(pAIConversationRunning));
     hGrabbedObject = GetRefHandle(LoadFormPointer<TESObjectREFR>(apLoadGameBuffer));
@@ -1281,13 +1281,13 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     unsigned int igroupID = 0;
     apLoadGameBuffer->LoadDataEndian(&igroupID, 4, 4);
     if (igroupID)
-        pCombatGroup = BSTSingletonSDMBase_pinstanceS_75->GetCombatGroup(igroupID);
+        pCombatGroup = BSTSingletonSDMBase_pinstanceS_CombatManager->GetCombatGroup(igroupID);
     float fcameraShakeMult = 0.0f;
     float fcameraShakeCurrentTime = 0.0f;
     apLoadGameBuffer->LoadDataEndian(&fcameraShakeMult, 4, 4);
     apLoadGameBuffer->LoadDataEndian(&fcameraShakeCurrentTime, 4, 4);
     SetCameraShakeData(fcameraShakeMult, fcameraShakeCurrentTime);
-    BSTSingletonSDMBase_pinstanceS_6->LoadGame(apLoadGameBuffer);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->LoadGame(apLoadGameBuffer);
 
     unsigned int uicrimes = apLoadGameBuffer->LoadVariableSizedValue();
     for (unsigned int i = 0; i < uicrimes; ++i) {
@@ -1321,7 +1321,7 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&ccrimeType, 1, 1);
     if (ccrimeType != -1) {
         apLoadGameBuffer->LoadDataEndian(&icrimeIndex, 2, 2);
-        pCurrentCrime = BSTSingletonSDMBase_pinstanceS_15->GetCrimeByIndex(static_cast<PackageNS::CRIME_TYPE>(ccrimeType), icrimeIndex);
+        pCurrentCrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeByIndex(static_cast<PackageNS::CRIME_TYPE>(ccrimeType), icrimeIndex);
     }
     pCachedWorldspace = LoadFormPointer<TESWorldSpace>(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&ExteriorPosition, 12, 4);
@@ -1548,5 +1548,5 @@ void PlayerCharacter::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&b, 1, 1);
         bFlagI6 = b;
     }
-    bFlagI6 = bFlagI6 || BSTSingletonSDMBase_pinstanceS_17->CheckModsLoaded(false);
+    bFlagI6 = bFlagI6 || BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(false);
 }

@@ -21,15 +21,15 @@ extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
     void BSFixedString_ctor_char(BSFixedString* dst, const char* str);
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* dst, const BSFixedString* src);
+    BSFixedString& BSFixedString_operator_assign(BSFixedString* dst, const BSFixedString* src);
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*func)(void));
-    void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const uint32_t& k, const void* v);
-    void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3(const uint32_t& k, const void* v);
-    void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
-    void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
+    void BSTScatterTableKernel_NoOpFunctor_Fragment(const uint32_t& k, const void* v);
+    void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(const uint32_t& k, const void* v);
+    void BSTScatterTableBase_KillTable_QuestStageFragments(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
+    void BSTScatterTableBase_KillTable_Fragment(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
     void BSFixedString_dtor(void* str);
 }
 
@@ -91,7 +91,7 @@ struct FragMap {
 
     __forceinline bool Find(uint32_t key, SP& out) const {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         const MapEntry<V>* buckets = entries;
         const MapEntry<V>* found = 0;
         if (buckets) {
@@ -124,7 +124,7 @@ struct MidObj {
     FragMap<InnerObj, SmartPtrXAdd<InnerObj> > subMap;
 
     __forceinline void Destroy() {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
@@ -138,7 +138,7 @@ struct OuterObj {
     FragMap<MidObj, SmartPtrXAdd<MidObj> > subMap;
 
     __forceinline void Destroy() {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+        BSTScatterTableBase_KillTable_QuestStageFragments(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
@@ -172,8 +172,8 @@ bool FragmentSystem::GetQuestFragment(uint32_t formId, uint32_t stageId, uint32_
     bool hasMid = hasOuter && outer.ptr->subMap.Find(stageId, mid) && mid.ptr;
     SmartPtrXAdd<InnerObj> inner;
     bool ok = hasMid && mid.ptr->subMap.Find(itemId, inner) && inner.ptr;
-    BSFixedString_operator_assign_BSFixedString(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
-    BSFixedString_operator_assign_BSFixedString(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
+    BSFixedString_operator_assign(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
+    BSFixedString_operator_assign(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
     return ok;
 }
 }   // namespace ns_GameScript_FragmentSystem_GetQuestFragment
@@ -191,9 +191,9 @@ extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
     void BSFixedString_ctor_char(BSFixedString* dst, const char* str);
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* dst, const BSFixedString* src);
+    BSFixedString& BSFixedString_operator_assign(BSFixedString* dst, const BSFixedString* src);
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*func)(void));
     void GameScript_FragmentSystem_SceneFragments_dtor(void* obj);
@@ -258,7 +258,7 @@ struct FragMap {
 
     __forceinline bool Find(uint32_t key, SP& out) const {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         const MapEntry<V>* buckets = entries;
         const MapEntry<V>* found = 0;
         if (buckets) {
@@ -325,8 +325,8 @@ bool FragmentSystem::GetSceneActionFragment(uint32_t formId, uint32_t subId, BSF
     bool hasOuter = fragMap.Find(formId, outer) && outer.ptr;
     SmartPtrXAdd<InnerObj> inner;
     bool ok = hasOuter && outer.ptr->subMap.Find(subId, inner) && inner.ptr;
-    BSFixedString_operator_assign_BSFixedString(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
-    BSFixedString_operator_assign_BSFixedString(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
+    BSFixedString_operator_assign(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
+    BSFixedString_operator_assign(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
     return ok;
 }
 }   // namespace ns_GameScript_FragmentSystem_GetSceneActionFragment
@@ -344,13 +344,13 @@ extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
     void BSFixedString_ctor_char(BSFixedString* dst, const char* str);
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* dst, const BSFixedString* src);
+    BSFixedString& BSFixedString_operator_assign(BSFixedString* dst, const BSFixedString* src);
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*func)(void));
-    void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const uint32_t& k, const void* v);
-    void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
+    void BSTScatterTableKernel_NoOpFunctor_Fragment(const uint32_t& k, const void* v);
+    void BSTScatterTableBase_KillTable_Fragment(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
     void BSFixedString_dtor(void* str);
 }
 
@@ -412,7 +412,7 @@ struct FragMap {
 
     __forceinline bool Find(uint32_t key, SP& out) const {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         const MapEntry<V>* buckets = entries;
         const MapEntry<V>* found = 0;
         if (buckets) {
@@ -445,7 +445,7 @@ struct OuterObj {
     FragMap<InnerObj, SmartPtrXAdd<InnerObj> > subMap;
 
     __forceinline void Destroy() {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
@@ -478,8 +478,8 @@ bool FragmentSystem::GetPerkEntryFragment(uint32_t formId, uint32_t subId, BSFix
     bool hasOuter = fragMap.Find(formId, outer) && outer.ptr;
     SmartPtrXAdd<InnerObj> inner;
     bool ok = hasOuter && outer.ptr->subMap.Find(subId, inner) && inner.ptr;
-    BSFixedString_operator_assign_BSFixedString(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
-    BSFixedString_operator_assign_BSFixedString(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
+    BSFixedString_operator_assign(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
+    BSFixedString_operator_assign(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
     return ok;
 }
 }   // namespace ns_GameScript_FragmentSystem_GetPerkEntryFragment
@@ -497,13 +497,13 @@ extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
     void BSFixedString_ctor_char(BSFixedString* dst, const char* str);
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* dst, const BSFixedString* src);
+    BSFixedString& BSFixedString_operator_assign(BSFixedString* dst, const BSFixedString* src);
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*func)(void));
-    void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const uint32_t& k, const void* v);
-    void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
+    void BSTScatterTableKernel_NoOpFunctor_Fragment(const uint32_t& k, const void* v);
+    void BSTScatterTableBase_KillTable_Fragment(void* tbl, void (*fn)(const uint32_t&, const void*), bool freeBuf);
     void BSFixedString_dtor(void* str);
 }
 
@@ -565,7 +565,7 @@ struct FragMap {
 
     __forceinline bool Find(uint32_t key, SP& out) const {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         const MapEntry<V>* buckets = entries;
         const MapEntry<V>* found = 0;
         if (buckets) {
@@ -598,7 +598,7 @@ struct OuterObj {
     FragMap<InnerObj, SmartPtrXAdd<InnerObj> > subMap;
 
     __forceinline void Destroy() {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(reinterpret_cast<uint8_t*>(this) + 0x10, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
@@ -631,8 +631,8 @@ bool FragmentSystem::GetTerminalMenuItemFragment(uint32_t formId, uint32_t subId
     bool hasOuter = fragMap.Find(formId, outer) && outer.ptr;
     SmartPtrXAdd<InnerObj> inner;
     bool ok = hasOuter && outer.ptr->subMap.Find(subId, inner) && inner.ptr;
-    BSFixedString_operator_assign_BSFixedString(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
-    BSFixedString_operator_assign_BSFixedString(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
+    BSFixedString_operator_assign(&outScriptName, ok ? &inner.ptr->scriptName : &GetEmptyString());
+    BSFixedString_operator_assign(&outFuncName, ok ? &inner.ptr->funcName : &GetEmptyString());
     return ok;
 }
 }   // namespace ns_GameScript_FragmentSystem_GetTerminalMenuItemFragment
@@ -676,7 +676,7 @@ struct BSAutoLock
 
 struct ScriptTable {};
 
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_2(ScriptTable* table, uint32_t* id, ScriptRecord** out) throw();
+bool BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(ScriptTable* table, uint32_t* id, ScriptRecord** out) throw();
 
 struct Holder
 {
@@ -692,7 +692,7 @@ bool Holder::GameScript_FragmentSystem_GetFragmentBoundInfo(uint32_t id, ScriptR
 {
     BSAutoLock guard(&lock);
     bool result;
-    if (BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_2(&table, &id, out) && *out != 0) {
+    if (BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(&table, &id, out) && *out != 0) {
         result = true;
     } else {
         result = false;
@@ -927,26 +927,26 @@ void FragmentSystem::ClearFragments(unsigned int auiFormID)
 // @f4 0x1412d89e0
 namespace ns_GameScript_FragmentSystem_GetOrCreateTopicInfoFragments {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern uint8_t MemoryManager_Instance_cbuffer;
     extern uint32_t MemoryManager_Instance_uiinitFence;
-    bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem(void* map, uint32_t* key, void* outPtr);
+    bool BSTScatterTableBase_GetAtImpl_BeginEndFragments(void* map, uint32_t* key, void* outPtr);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem(void* map, void* entries, uint32_t hash, uint32_t* key, void* valPtr, void* outPos);
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(void* map);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(void* map, void* entries, uint32_t hash, uint32_t* key, void* valPtr, void* outPos);
+    void BSTScatterTableBase_Rehash_BeginEndFragments(void* map);
     void GameScript_FragmentSystem_BeginEndFragments_dtor(void* obj);
 }
 
 struct MemoryContextTracker {
     uint32_t prev;
-    MemoryContextTracker(uint32_t ctx) : prev(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    MemoryContextTracker(uint32_t ctx) : prev(etMemContextS) {
+        etMemContextS = ctx;
     }
     ~MemoryContextTracker() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -991,10 +991,10 @@ struct FragMap {
     void* entries;
     __forceinline bool Insert(uint32_t& key, SmartPtr& val, bool* inserted) {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         uint32_t h = hash;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem(this, entries, h, &key, &val, inserted)) {
-            BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(this, entries, h, &key, &val, inserted)) {
+            BSTScatterTableBase_Rehash_BeginEndFragments(this);
         }
         return true;
     }
@@ -1011,7 +1011,7 @@ struct FragmentSystem {
 // src: PC_PDB_2019 0x1412d89e0
 void FragmentSystem::GetOrCreateTopicInfoFragments(uint32_t formId, SmartPtr& out) {
     FragMap* map = &fragMap;
-    if (!BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem(map, &formId, &out) || !out.ptr) {
+    if (!BSTScatterTableBase_GetAtImpl_BeginEndFragments(map, &formId, &out) || !out.ptr) {
         MemoryContextTracker tracker(0x16);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1039,28 +1039,28 @@ void FragmentSystem::GetOrCreateTopicInfoFragments(uint32_t formId, SmartPtr& ou
 // @f4 0x1412d8b70
 namespace ns_GameScript_FragmentSystem_GetOrCreateSceneFragments {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern uint8_t MemoryManager_Instance_cbuffer;
     extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t BSTScatterTableKernel_deadbeef_275[];
-    extern uint8_t BSTScatterTableKernel_deadbeef_277[];
-    bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_8(void* map, uint32_t* key, void* outPtr);
+    extern uint8_t BSTScatterTableKernel_deadbeef_Fragment[];
+    extern uint8_t BSTScatterTableKernel_deadbeef_BeginEndFragments[];
+    bool BSTScatterTableBase_GetAtImpl_SceneFragments(void* map, uint32_t* key, void* outPtr);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8(void* map, void* entries, uint32_t hash, uint32_t* key, void* valPtr, void* outPos);
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8(void* map);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(void* map, void* entries, uint32_t hash, uint32_t* key, void* valPtr, void* outPos);
+    void BSTScatterTableBase_Rehash_SceneFragments(void* map);
     void GameScript_FragmentSystem_SceneFragments_dtor(void* obj);
 }
 
 struct MemoryContextTracker {
     uint32_t prev;
-    MemoryContextTracker(uint32_t ctx) : prev(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    MemoryContextTracker(uint32_t ctx) : prev(etMemContextS) {
+        etMemContextS = ctx;
     }
     ~MemoryContextTracker() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -1083,7 +1083,7 @@ struct SceneFragments {
     SubTable t1;
     SubTable t2;
 
-    __forceinline SceneFragments() : refCount(0), f08(0), f10(0), t1(BSTScatterTableKernel_deadbeef_275), t2(BSTScatterTableKernel_deadbeef_277) {}
+    __forceinline SceneFragments() : refCount(0), f08(0), f10(0), t1(BSTScatterTableKernel_deadbeef_Fragment), t2(BSTScatterTableKernel_deadbeef_BeginEndFragments) {}
 
     __forceinline void Destroy() {
         GameScript_FragmentSystem_SceneFragments_dtor(this);
@@ -1120,10 +1120,10 @@ struct FragMap {
     void* entries;
     __forceinline bool Insert(uint32_t& key, SmartPtr& val, bool* inserted) {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         uint32_t h = hash;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8(this, entries, h, &key, &val, inserted)) {
-            BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(this, entries, h, &key, &val, inserted)) {
+            BSTScatterTableBase_Rehash_SceneFragments(this);
         }
         return true;
     }
@@ -1140,7 +1140,7 @@ struct FragmentSystem {
 // src: PC_PDB_2019 0x1412d8b70
 void FragmentSystem::GetOrCreateSceneFragments(uint32_t formId, SmartPtr& out) {
     FragMap* map = &fragMap;
-    if (!BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_8(map, &formId, &out) || !out.ptr) {
+    if (!BSTScatterTableBase_GetAtImpl_SceneFragments(map, &formId, &out) || !out.ptr) {
         MemoryContextTracker tracker(0x16);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1165,26 +1165,26 @@ void FragmentSystem::GetOrCreateSceneFragments(uint32_t formId, SmartPtr& out) {
 // @f4 0x1412d8d30
 namespace ns_GameScript_FragmentSystem_GetOrCreatePackageFragments {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern uint8_t MemoryManager_Instance_cbuffer;
     extern uint32_t MemoryManager_Instance_uiinitFence;
-    bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_4(void* map, uint32_t* key, void* outPtr);
+    bool BSTScatterTableBase_GetAtImpl_PackageFragments(void* map, uint32_t* key, void* outPtr);
     void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
     void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
     void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-    bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4(void* map, void* entries, uint32_t hash, uint32_t* key, void* valPtr, void* outPos);
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4(void* map);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(void* map, void* entries, uint32_t hash, uint32_t* key, void* valPtr, void* outPos);
+    void BSTScatterTableBase_Rehash_PackageFragments(void* map);
     void GameScript_FragmentSystem_PackageFragments_dtor(void* obj);
 }
 
 struct MemoryContextTracker {
     uint32_t prev;
-    MemoryContextTracker(uint32_t ctx) : prev(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    MemoryContextTracker(uint32_t ctx) : prev(etMemContextS) {
+        etMemContextS = ctx;
     }
     ~MemoryContextTracker() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -1230,10 +1230,10 @@ struct FragMap {
     void* entries;
     __forceinline bool Insert(uint32_t& key, SmartPtr& val, bool* inserted) {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         uint32_t h = hash;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4(this, entries, h, &key, &val, inserted)) {
-            BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4(this);
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(this, entries, h, &key, &val, inserted)) {
+            BSTScatterTableBase_Rehash_PackageFragments(this);
         }
         return true;
     }
@@ -1250,7 +1250,7 @@ struct FragmentSystem {
 // src: PC_PDB_2019 0x1412d8d30
 void FragmentSystem::GetOrCreatePackageFragments(uint32_t formId, SmartPtr& out) {
     FragMap* map = &fragMap;
-    if (!BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_4(map, &formId, &out) || !out.ptr) {
+    if (!BSTScatterTableBase_GetAtImpl_PackageFragments(map, &formId, &out) || !out.ptr) {
         MemoryContextTracker tracker(0x16);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1277,7 +1277,7 @@ void FragmentSystem::GetOrCreatePackageFragments(uint32_t formId, SmartPtr& out)
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreatePackageFragments
 
 // @f4 0x1412d9230
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1295,7 +1295,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem(HandleMapEntry* entry, int flags);
+void BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments(HandleMapEntry* entry, int flags);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1312,9 +1312,9 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments(entry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments(entry, 0);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1328,10 +1328,10 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments
 
 // @f4 0x1412d9320
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1349,7 +1349,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(HandleMapEntry* entry);
+void BSTScatterTableEntry_dtor_BSScript_BoundScript(HandleMapEntry* entry);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1366,9 +1366,9 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(entry);
+                        BSTScatterTableEntry_dtor_BSScript_BoundScript(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(entry);
+                        BSTScatterTableEntry_dtor_BSScript_BoundScript(entry);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1382,10 +1382,10 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript
 
 // @f4 0x1412d9410
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1403,7 +1403,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_4(HandleMapEntry* entry, int flags);
+void BSTScatterTableEntry_scalar_deleting_dtor_PackageFragments(HandleMapEntry* entry, int flags);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1420,9 +1420,9 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_4(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_PackageFragments(entry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_4(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_PackageFragments(entry, 0);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1436,10 +1436,10 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments
 
 // @f4 0x1412d9500
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1457,7 +1457,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(HandleMapEntry* entry);
+void BSTScatterTableEntry_dtor_PerkFragments(HandleMapEntry* entry);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1474,9 +1474,9 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(entry);
+                        BSTScatterTableEntry_dtor_PerkFragments(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(entry);
+                        BSTScatterTableEntry_dtor_PerkFragments(entry);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1490,10 +1490,10 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments
 
 // @f4 0x1412d95f0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1511,7 +1511,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(HandleMapEntry* entry);
+void BSTScatterTableEntry_dtor_QuestFragments(HandleMapEntry* entry);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1528,9 +1528,9 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(entry);
+                        BSTScatterTableEntry_dtor_QuestFragments(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(entry);
+                        BSTScatterTableEntry_dtor_QuestFragments(entry);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1544,10 +1544,10 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments
 
 // @f4 0x1412d96e0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1565,7 +1565,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_8(HandleMapEntry* entry, int flags);
+void BSTScatterTableEntry_scalar_deleting_dtor_SceneFragments(HandleMapEntry* entry, int flags);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1582,9 +1582,9 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_8(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_SceneFragments(entry, 0);
                     } else {
-                        BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_8(entry, 0);
+                        BSTScatterTableEntry_scalar_deleting_dtor_SceneFragments(entry, 0);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1598,10 +1598,10 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* entries, uint32_t
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments
 
 // @f4 0x1412d97d0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments {
 struct HandleMapEntry
 {
     uint32_t key;
@@ -1619,7 +1619,7 @@ struct HandleMap
     HandleMapEntry* sentinel;
 };
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9(HandleMapEntry* entry);
+void BSTScatterTableEntry_dtor_TerminalFragments(HandleMapEntry* entry);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
 bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
@@ -1636,9 +1636,9 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
                     if (next == map->sentinel) {
                         if (previous)
                             previous->next = map->sentinel;
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9(entry);
+                        BSTScatterTableEntry_dtor_TerminalFragments(entry);
                     } else {
-                        BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9(entry);
+                        BSTScatterTableEntry_dtor_TerminalFragments(entry);
                         memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
                         next->next = 0;
                     }
@@ -1652,11 +1652,11 @@ bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments
 
 // @f4 0x1412d98c0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem {
+extern "C" void BSTSmartPointer_operator_assign_BeginEndFragments(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1669,7 +1669,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1686,15 +1686,15 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem(Table* t, Entry* en
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem(outVal, &found->val);
+        BSTSmartPointer_operator_assign_BeginEndFragments(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem
 
 // @f4 0x1412d9930
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_2 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem {
+extern "C" void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1707,7 +1707,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_2(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1724,15 +1724,15 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_2(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(outVal, &found->val);
+        BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem
 
 // @f4 0x1412d99a0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_3 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2 {
+extern "C" void BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1745,7 +1745,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_3(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1762,15 +1762,15 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_3(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(outVal, &found->val);
+        BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2
 
 // @f4 0x1412d9a10
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_4 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3 {
+extern "C" void BSTSmartPointer_operator_assign_PackageFragments(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1783,7 +1783,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_4(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1800,14 +1800,14 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_4(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4(outVal, &found->val);
+        BSTSmartPointer_operator_assign_PackageFragments(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3
 
 // @f4 0x1412d9a80
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4 {
 struct SharedRecord;
 
 struct RecordReference
@@ -1848,28 +1848,28 @@ struct FormTable
         return found;
     }
 
-    bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_5(const FormEntry* entries, uint32_t hash, const uint32_t& formId,
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(const FormEntry* entries, uint32_t hash, const uint32_t& formId,
                       RecordReference& value) const;
 };
 
-RecordReference* BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(RecordReference* output, const RecordReference* source);
+RecordReference* BSTSmartPointer_operator_assign_PerkFragments(RecordReference* output, const RecordReference* source);
 
-bool FormTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_5(const FormEntry* entries, uint32_t hash, const uint32_t& formId,
+bool FormTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(const FormEntry* entries, uint32_t hash, const uint32_t& formId,
                              RecordReference& value) const
 {
     const FormEntry* entry = Find(entries, hash, formId);
     const bool found = entry ? true : false;
     if (found)
     {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(&value, &entry->value);
+        BSTSmartPointer_operator_assign_PerkFragments(&value, &entry->value);
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4
 
 // @f4 0x1412d9af0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_6 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5 {
+extern "C" void BSTSmartPointer_operator_assign_QuestFragments(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1882,7 +1882,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_6(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1899,15 +1899,15 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_6(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(outVal, &found->val);
+        BSTSmartPointer_operator_assign_QuestFragments(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5
 
 // @f4 0x1412d9b60
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_7 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6 {
+extern "C" void BSTSmartPointer_operator_assign_QuestStageFragments(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1920,7 +1920,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_7(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1937,15 +1937,15 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_7(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(outVal, &found->val);
+        BSTSmartPointer_operator_assign_QuestStageFragments(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6
 
 // @f4 0x1412d9bd0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_8 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_8(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7 {
+extern "C" void BSTSmartPointer_operator_assign_SceneFragments(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1958,7 +1958,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_8(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -1975,15 +1975,15 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_8(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_8(outVal, &found->val);
+        BSTSmartPointer_operator_assign_SceneFragments(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7
 
 // @f4 0x1412d9c40
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_9 {
-extern "C" void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(void* dst, void* src);
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8 {
+extern "C" void BSTSmartPointer_operator_assign_TerminalFragments(void* dst, void* src);
 struct Entry {
     uint32_t key;
     uint32_t pad4;
@@ -1996,7 +1996,7 @@ struct Table {
     void* pad8;
     Entry* sentinel;
 };
-bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_9(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(Table* t, Entry* entries, uint32_t hash, uint32_t* keyPtr, void* outVal) {
     Entry* found = 0;
     if (entries) {
         Entry* e = &entries[hash & (t->cap - 1)];
@@ -2013,14 +2013,14 @@ bool BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_9(Table* t, Entry* 
     }
     bool ok = (found != 0);
     if (ok) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(outVal, &found->val);
+        BSTSmartPointer_operator_assign_TerminalFragments(outVal, &found->val);
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8
 
 // @f4 0x1412d9cb0
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableBase_KillTable_BeginEndFragments {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
@@ -2055,7 +2055,7 @@ struct EntryList
 };
 
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem(EntryList* list, EntryCallback callback, bool freeStorage)
+void BSTScatterTableBase_KillTable_BeginEndFragments(EntryList* list, EntryCallback callback, bool freeStorage)
 {
     Entry* entry = list->entries;
     if (entry != 0)
@@ -2103,10 +2103,10 @@ void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem(EntryList* list, 
     list->field_08 = list->count;
     list->field_0c = list->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableBase_KillTable_BeginEndFragments
 
 // @f4 0x1412d9dc0
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableBase_KillTable_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -2132,7 +2132,7 @@ struct Entry {
     void* unk10;
 };
 
-extern "C" void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(Cls* self, void (*fn)(void*, void*), uint8_t flag)
+extern "C" void BSTScatterTableBase_KillTable_Fragment(Cls* self, void (*fn)(void*, void*), uint8_t flag)
 {
     Entry* entry = static_cast<Entry*>(self->unk20);
     if (entry != nullptr) {
@@ -2174,14 +2174,14 @@ extern "C" void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(Cls*
     self->unk08 = n;
     self->unk0c = n;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableBase_KillTable_Fragment
 
 // @f4 0x1412d9ee0
-namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3 {
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+namespace ns_BSTScatterTableBase_KillTable_QuestStageFragments {
+extern char BSTScatterTableKernel_NoOpFunctor_Fragment;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* object, void* table, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(void* object, void* table, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
@@ -2217,7 +2217,7 @@ static inline void HeapFree(void* memory) {
 }
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(EntryTable* table, EntryCallback callback, bool freeStorage) {
+void BSTScatterTableBase_KillTable_QuestStageFragments(EntryTable* table, EntryCallback callback, bool freeStorage) {
     Entry* entry = table->entries;
     if (entry) {
         uint32_t remaining = table->count;
@@ -2230,7 +2230,7 @@ void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(EntryTable* tab
                     entry->active = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->refCount) == 0) {
-                            BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+                            BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
                             HeapFree(shared);
                         }
                     }
@@ -2249,10 +2249,10 @@ void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(EntryTable* tab
     table->field_08 = table->count;
     table->field_0c = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableBase_KillTable_QuestStageFragments
 
 // @f4 0x1412da000
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2303,7 +2303,7 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPoi
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2341,7 +2341,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPoint
                 UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2361,10 +2361,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPoint
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem
 
 // @f4 0x1412da1e0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2389,8 +2389,8 @@ struct UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEn
 };
 
 struct UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(SmartPtr* dst, const SmartPtr* src);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(SmartPtr* dst, const SmartPtr* src);
 
 struct UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2417,7 +2417,7 @@ bool UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntr
             UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(&cur->value, value);
+                    BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(&cur->value, value);
                     result = true;
                     break;
                 }
@@ -2428,7 +2428,7 @@ bool UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntr
                 UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2448,10 +2448,10 @@ bool UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntr
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem
 
 // @f4 0x1412da370
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2476,8 +2476,8 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntru
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(SmartPtr* dst, const SmartPtr* src);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(SmartPtr* dst, const SmartPtr* src);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2504,7 +2504,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusi
             UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(&cur->value, value);
+                    BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(&cur->value, value);
                     result = true;
                     break;
                 }
@@ -2515,7 +2515,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusi
                 UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2535,10 +2535,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusi
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2
 
 // @f4 0x1412da500
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2589,7 +2589,7 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPoin
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2627,7 +2627,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointe
                 UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2647,10 +2647,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointe
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3
 
 // @f4 0x1412da6e0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2675,8 +2675,8 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointer
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(SmartPtr* dst, const SmartPtr* src);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_PerkFragments(SmartPtr* dst, const SmartPtr* src);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2703,7 +2703,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIn
             UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(&cur->value, value);
+                    BSTSmartPointer_operator_assign_PerkFragments(&cur->value, value);
                     result = true;
                     break;
                 }
@@ -2714,7 +2714,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIn
                 UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2734,10 +2734,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIn
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4
 
 // @f4 0x1412da870
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2762,8 +2762,8 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointe
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(SmartPtr* dst, const SmartPtr* src);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_QuestFragments(SmartPtr* dst, const SmartPtr* src);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2790,7 +2790,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerI
             UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(&cur->value, value);
+                    BSTSmartPointer_operator_assign_QuestFragments(&cur->value, value);
                     result = true;
                     break;
                 }
@@ -2801,7 +2801,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerI
                 UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2821,10 +2821,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerI
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5
 
 // @f4 0x1412daa00
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2849,8 +2849,8 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartP
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(SmartPtr* dst, const SmartPtr* src);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_QuestStageFragments(SmartPtr* dst, const SmartPtr* src);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -2877,7 +2877,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPoi
             UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(&cur->value, value);
+                    BSTSmartPointer_operator_assign_QuestStageFragments(&cur->value, value);
                     result = true;
                     break;
                 }
@@ -2888,7 +2888,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPoi
                 UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -2908,10 +2908,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPoi
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6
 
 // @f4 0x1412dab90
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -2962,7 +2962,7 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointe
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -3000,7 +3000,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerI
                 UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -3020,10 +3020,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerI
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7
 
 // @f4 0x1412dad70
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8 {
 struct RefCounted {
     volatile long refCount;
 };
@@ -3048,8 +3048,8 @@ struct UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPoi
 };
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(SmartPtr* dst, const SmartPtr* src);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_TerminalFragments(SmartPtr* dst, const SmartPtr* src);
 
 struct UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t flagsOrReserved;
@@ -3076,7 +3076,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPoint
             UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
             do {
                 if (cur->key == *key) {
-                    BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(&cur->value, value);
+                    BSTSmartPointer_operator_assign_TerminalFragments(&cur->value, value);
                     result = true;
                     break;
                 }
@@ -3087,7 +3087,7 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPoint
                 UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
@@ -3107,10 +3107,10 @@ bool UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPoint
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8
 
 // @f4 0x1412daf00
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem {
 struct Key {
     uint32_t value;
 };
@@ -3120,23 +3120,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_BeginEndFragments(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_BeginEndFragments(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem
 
 // @f4 0x1412daf90
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_2 {
 struct Key {
     uint32_t value;
 };
@@ -3146,23 +3146,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_2(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_2(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_2(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_2
 
 // @f4 0x1412db020
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_3 {
 struct Key {
     uint32_t value;
 };
@@ -3172,23 +3172,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_3(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_Fragment(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_3(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_3(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_3(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_Fragment(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_3
 
 // @f4 0x1412db0b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_4 {
 struct Key {
     uint32_t value;
 };
@@ -3198,23 +3198,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_PackageFragments(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_4(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_4(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_PackageFragments(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_4
 
 // @f4 0x1412db140
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_5 {
 struct Key {
     uint32_t value;
 };
@@ -3224,23 +3224,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_PerkFragments(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_5(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_5(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_PerkFragments(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_5
 
 // @f4 0x1412db1d0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_6 {
 struct Key {
     uint32_t value;
 };
@@ -3250,23 +3250,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_QuestFragments(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_6(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_6(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_QuestFragments(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_6
 
 // @f4 0x1412db260
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_7 {
 struct Key {
     uint32_t value;
 };
@@ -3276,23 +3276,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_7(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_7(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_QuestStageFragments(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_7(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_7(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_7(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_7(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_QuestStageFragments(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_7
 
 // @f4 0x1412db2f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_8 {
 struct Key {
     uint32_t value;
 };
@@ -3302,52 +3302,52 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_SceneFragments(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_8(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_8(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8(object);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_SceneFragments(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_8
 
 // @f4 0x1412db380
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_9 {
 struct Table
 {
     char pad00[0x20];
     void* entries;              // 0x20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9(Table* table, void* entries, uint32_t hash, const uint32_t* key, void* value, void* extra);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(Table* table);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(Table* table, void* entries, uint32_t hash, const uint32_t* key, void* value, void* extra);
+void BSTScatterTableBase_Rehash_TerminalFragments(Table* table);
 
 static inline uint32_t Hash(uint32_t key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-// Inserts the key, growing the table with BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9 until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_9(Table* table, const uint32_t* key, void* value, void* extra)
+// Inserts the key, growing the table with BSTScatterTableBase_Rehash_TerminalFragments until the insert succeeds.
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_9(Table* table, const uint32_t* key, void* value, void* extra)
 {
     uint32_t hash = Hash(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9(table, table->entries, hash, key, value, extra))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(table, table->entries, hash, key, value, extra))
+        BSTScatterTableBase_Rehash_TerminalFragments(table);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_9
 
 // @f4 0x1412dbb00
 namespace ns_GameScript_FragmentSystem_Fragment_ctor {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, void* src);
+extern "C" void BSFixedString_ctor_2(void* self, void* src);
 
 struct Cls {
     uint32_t unk00;
@@ -3359,14 +3359,14 @@ struct Cls {
 extern "C" Cls* GameScript_FragmentSystem_Fragment_ctor(Cls* self, void* src, void* src2)
 {
     self->unk00 = 0;
-    BSFixedString_ctor_BSFixedString(&self->unk08, src);
-    BSFixedString_ctor_BSFixedString(&self->unk10, src2);
+    BSFixedString_ctor_2(&self->unk08, src);
+    BSFixedString_ctor_2(&self->unk10, src2);
     return self;
 }
 }   // namespace ns_GameScript_FragmentSystem_Fragment_ctor
 
 // @f4 0x1412dbd70
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_BeginEndFragments {
 struct MemoryManager;
 
 // Reference-counted shared block; the count is its first field.
@@ -3390,7 +3390,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 // Drops the holder's reference; the last one destroys the block and returns its memory to the heap.
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem(SharedBlockHolder* holder)
+void BSTScatterTableDefaultKVStorage_dtor_BeginEndFragments(SharedBlockHolder* holder)
 {
     SharedBlock* block = holder->block;
     if (block && _InterlockedDecrement(&block->refCount) == 0)
@@ -3401,10 +3401,10 @@ void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem(SharedBloc
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BeginEndFragments
 
 // @f4 0x1412dbdd0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3414,7 +3414,7 @@ void BSScript_BoundScript_ClearProperties(char*);
 void BSFixedString_dtor(void* member);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_2(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
     if (value1 != 0) {
@@ -3431,10 +3431,10 @@ void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_2(char* ar
         return;
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_uint_BoundScript
 
 // @f4 0x1412dbe30
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -3453,7 +3453,7 @@ struct Holder {
     RefCounted* ptr;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_3(Holder* self)
+extern "C" void BSTScatterTableDefaultKVStorage_dtor_Fragment(Holder* self)
 {
     RefCounted* obj = self->ptr;
     if (obj != nullptr) {
@@ -3467,10 +3467,10 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem
         }
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_Fragment
 
 // @f4 0x1412dbe90
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_PackageFragments {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3479,7 +3479,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void GameScript_FragmentSystem_PackageFragments_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_4(char* arg0)
+void BSTScatterTableDefaultKVStorage_dtor_PackageFragments(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
     if (value1 != 0) {
@@ -3495,10 +3495,10 @@ void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_4(char* ar
         return;
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_PackageFragments
 
 // @f4 0x1412dbef0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_PerkFragments {
 // Stand-in for the reference-counted control block held by the smart pointer.
 // src: reasoned from the release path and the neighbouring scatter-table helpers.
 struct RefCountedObject {
@@ -3506,7 +3506,7 @@ struct RefCountedObject {
     uint32_t unk04;     // +0x04
     uint32_t unk08;     // +0x08
     uint32_t unk0C;     // +0x0c
-    char table;         // +0x10 managed scatter table passed to BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2
+    char table;         // +0x10 managed scatter table passed to BSTScatterTableBase_KillTable_Fragment
 };
 
 // Stand-in for the holder: the object pointer lives at offset 8.
@@ -3516,29 +3516,29 @@ struct SmartPtr {
     RefCountedObject* object; // +0x08
 };
 
-extern "C" char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern "C" char BSTScatterTableKernel_NoOpFunctor_Fragment;
 extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" long MemoryManager_Instance_uiinitFence;
 
-extern "C" void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* table, const void* dispose, bool freeEntries);
+extern "C" void BSTScatterTableBase_KillTable_Fragment(void* table, const void* dispose, bool freeEntries);
 extern "C" void MemoryManager_UpdateInitState(void* allocator, long* initFlag);
 extern "C" void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_5(SmartPtr* self)
+extern "C" void BSTScatterTableDefaultKVStorage_dtor_PerkFragments(SmartPtr* self)
 {
     RefCountedObject* object = self->object;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&object->table, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(&object->table, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_PerkFragments
 
 // @f4 0x1412dbf50
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_QuestFragments {
 // Releases a reference to a shared, ref-counted hash map block and frees it on the last release.
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -3550,9 +3550,9 @@ struct SharedMap {
 };
 
 struct SharedMapEntry;
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3(SharedMapEntry* entry, void* value);
+void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(SharedMapEntry* entry, void* value);
 typedef void (*SharedMapVisitor)(SharedMapEntry* entry, void* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
+void BSTScatterTableBase_KillTable_QuestStageFragments(SharedMap* map, SharedMapVisitor visitor, bool freeEntries);
 
 struct SharedMapBlock {
     volatile long refCount;
@@ -3566,21 +3566,21 @@ struct SharedMapHandle {
     SharedMapBlock* block;
 };
 
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_6(SharedMapHandle* handle)
+void BSTScatterTableDefaultKVStorage_dtor_QuestFragments(SharedMapHandle* handle)
 {
     SharedMapBlock* block = handle->block;
     if (block && _InterlockedDecrement(&block->refCount) == 0) {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(&block->map, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+        BSTScatterTableBase_KillTable_QuestStageFragments(&block->map, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_QuestFragments
 
 // @f4 0x1412dbfb0
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_QuestStageFragments {
 struct MemoryManager;
 struct FixedString;
 struct NameIndexEntry;
@@ -3610,33 +3610,33 @@ struct NameIndexReference
     Registry* registry;
     SharedNameIndex* sharedIndex;
 
-    void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_7();
+    void BSTScatterTableDefaultKVStorage_dtor_QuestStageFragments();
 };
 
 typedef void (*UnlinkNameRecord)(FixedString* key, NameRecord** record);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(FixedString* key, NameRecord** record);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(NameIndex* index, UnlinkNameRecord unlink, bool releaseEntries);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(FixedString* key, NameRecord** record);
+void BSTScatterTableBase_KillTable_Fragment(NameIndex* index, UnlinkNameRecord unlink, bool releaseEntries);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-void NameIndexReference::BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_7()
+void NameIndexReference::BSTScatterTableDefaultKVStorage_dtor_QuestStageFragments()
 {
     SharedNameIndex* held = sharedIndex;
     if (held && !_InterlockedDecrement(&held->referenceCount))
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&held->index, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(&held->index, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_QuestStageFragments
 
 // @f4 0x1412dc010
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_SceneFragments {
 struct SharedState
 {
     volatile long referenceCount;
@@ -3656,7 +3656,7 @@ void GameScript_FragmentSystem_SceneFragments_dtor(SharedState* state);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_8(SharedReference* reference)
+void BSTScatterTableDefaultKVStorage_dtor_SceneFragments(SharedReference* reference)
 {
     SharedState* state = reference->state;
     if (state && !_InterlockedDecrement(&state->referenceCount))
@@ -3667,14 +3667,14 @@ void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_8(SharedRe
         return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, state, false);
     }
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_SceneFragments
 
 // @f4 0x1412dc070
-namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_9 {
-extern "C" void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* self, void* a, bool b);
+namespace ns_BSTScatterTableDefaultKVStorage_dtor_TerminalFragments {
+extern "C" void BSTScatterTableBase_KillTable_Fragment(void* self, void* a, bool b);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern "C" void* BSTScatterTableKernel_NoOpFunctor_Fragment;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
@@ -3689,7 +3689,7 @@ struct Ref {
     uint8_t body[1];
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_9(Cls* self)
+extern "C" void BSTScatterTableDefaultKVStorage_dtor_TerminalFragments(Cls* self)
 {
     Ref* ref = static_cast<Ref*>(self->ref);
     if (ref == nullptr) {
@@ -3698,16 +3698,16 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem
     if (_InterlockedDecrement(&ref->refCount) != 0) {
         return;
     }
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(ref->body, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(ref->body, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ref, false);
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_TerminalFragments
 
 // @f4 0x1412dc0d0
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableEntry_dtor_BeginEndFragments {
 struct RefCounted
 {
     long refCount;
@@ -3729,7 +3729,7 @@ void GameScript_FragmentSystem_BeginEndFragments_dtor(RefCounted* object);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem(Reference* reference)
+void BSTScatterTableEntry_dtor_BeginEndFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     reference->unknown010 = 0;
@@ -3744,10 +3744,10 @@ void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem(Reference* reference)
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableEntry_dtor_BeginEndFragments
 
 // @f4 0x1412dc130
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableEntry_dtor_BSScript_BoundScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -3757,7 +3757,7 @@ void BSScript_BoundScript_ClearProperties(char*);
 void BSFixedString_dtor(void* member);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(char* arg0)
+void BSTScatterTableEntry_dtor_BSScript_BoundScript(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>((arg0 + 0x8));
     *reinterpret_cast<char**>((arg0 + 0x10)) = 0;
@@ -3775,10 +3775,10 @@ void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(char* arg0)
         return;
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableEntry_dtor_BSScript_BoundScript
 
 // @f4 0x1412dc1a0
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableEntry_dtor_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -3798,7 +3798,7 @@ struct Holder {
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_3(Holder* self)
+extern "C" void BSTScatterTableEntry_dtor_Fragment(Holder* self)
 {
     RefCounted* p = self->ptr;
     self->unk10 = 0;
@@ -3813,10 +3813,10 @@ extern "C" void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_3(Holder* 
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableEntry_dtor_Fragment
 
 // @f4 0x1412dc210
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableEntry_dtor_PackageFragments {
 struct RefCounted
 {
     long refCount;
@@ -3838,7 +3838,7 @@ void GameScript_FragmentSystem_PackageFragments_dtor(RefCounted* object);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_4(Reference* reference)
+void BSTScatterTableEntry_dtor_PackageFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     reference->unknown010 = 0;
@@ -3853,10 +3853,10 @@ void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_4(Reference* referenc
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableEntry_dtor_PackageFragments
 
 // @f4 0x1412dc270
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableEntry_dtor_PerkFragments {
 struct RefCounted
 {
     long refCount;
@@ -3872,16 +3872,16 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_Fragment[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(unsigned char* manager, int* state);
 void MemoryManager_Deallocate(unsigned char* manager, void* object, int flags);
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(Reference* reference)
+void BSTScatterTableEntry_dtor_PerkFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     reference->unknown010 = 0;
@@ -3889,39 +3889,39 @@ void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(Reference* referenc
     {
         if (_InterlockedDecrement(&object->refCount) == 0)
         {
-            BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+            BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
         }
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableEntry_dtor_PerkFragments
 
 // @f4 0x1412dc2e0
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6 {
-extern "C" void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(void* self, const void* param, uint8_t flag);
+namespace ns_BSTScatterTableEntry_dtor_QuestFragments {
+extern "C" void BSTScatterTableBase_KillTable_QuestStageFragments(void* self, const void* param, uint8_t flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3;
+extern "C" void* BSTScatterTableKernel_NoOpFunctor_QuestStageFragments;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_RefCounted
+struct BSTScatterTableEntry_dtor_QuestFragments_RefCounted
 {
     volatile long refCount;
 };
 
-struct BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_Struct
+struct BSTScatterTableEntry_dtor_QuestFragments_Struct
 {
     uint64_t unk00;
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_RefCounted* ptr08;
+    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr08;
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_Struct* self)
+extern "C" void BSTScatterTableEntry_dtor_QuestFragments(BSTScatterTableEntry_dtor_QuestFragments_Struct* self)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_RefCounted* ptr = self->ptr08;
+    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr = self->ptr08;
     self->unk10 = 0;
     if (ptr == nullptr) {
         return;
@@ -3929,38 +3929,38 @@ extern "C" void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(BSTScatt
     if (_InterlockedDecrement(&ptr->refCount) != 0) {
         return;
     }
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(reinterpret_cast<uint8_t*>(ptr) + 0x10, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, 1);
+    BSTScatterTableBase_KillTable_QuestStageFragments(reinterpret_cast<uint8_t*>(ptr) + 0x10, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, 1);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableEntry_dtor_QuestFragments
 
 // @f4 0x1412dc350
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_7 {
-extern "C" void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* self, const void* param, uint8_t flag);
+namespace ns_BSTScatterTableEntry_dtor_QuestStageFragments {
+extern "C" void BSTScatterTableBase_KillTable_Fragment(void* self, const void* param, uint8_t flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern "C" void* BSTScatterTableKernel_NoOpFunctor_Fragment;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_RefCounted
+struct BSTScatterTableEntry_dtor_QuestFragments_RefCounted
 {
     volatile long refCount;
 };
 
-struct BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_Struct
+struct BSTScatterTableEntry_dtor_QuestFragments_Struct
 {
     uint64_t unk00;
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_RefCounted* ptr08;
+    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr08;
     uint64_t unk10;
 };
 
-extern "C" void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_7(BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_Struct* self)
+extern "C" void BSTScatterTableEntry_dtor_QuestStageFragments(BSTScatterTableEntry_dtor_QuestFragments_Struct* self)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6_RefCounted* ptr = self->ptr08;
+    BSTScatterTableEntry_dtor_QuestFragments_RefCounted* ptr = self->ptr08;
     self->unk10 = 0;
     if (ptr == nullptr) {
         return;
@@ -3968,16 +3968,16 @@ extern "C" void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_7(BSTScatt
     if (_InterlockedDecrement(&ptr->refCount) != 0) {
         return;
     }
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(reinterpret_cast<uint8_t*>(ptr) + 0x10, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, 1);
+    BSTScatterTableBase_KillTable_Fragment(reinterpret_cast<uint8_t*>(ptr) + 0x10, &BSTScatterTableKernel_NoOpFunctor_Fragment, 1);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableEntry_dtor_QuestStageFragments
 
 // @f4 0x1412dc3c0
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableEntry_dtor_SceneFragments {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -4003,64 +4003,64 @@ public:
 class Holder
 {
 public:
-    void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_8();
+    void BSTScatterTableEntry_dtor_SceneFragments();
 
     void* unknown00;
     Shared_GameScript_FragmentSystem_SceneFragments_dtor* shared;   // 0x08
     uint64_t value;                 // 0x10
 };
 
-void Holder::BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_8()
+void Holder::BSTScatterTableEntry_dtor_SceneFragments()
 {
     Shared_GameScript_FragmentSystem_SceneFragments_dtor* p = shared;
     value = 0;
     if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
         delete p;
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableEntry_dtor_SceneFragments
 
 // @f4 0x1412dc420
-namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableEntry_dtor_TerminalFragments {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern char BSTScatterTableKernel_NoOpFunctor_Fragment;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* p, void* arg, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(void* p, void* arg, bool flag);
 
-struct SharedBlock_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9
+struct SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments
 {
     volatile long refCount;
     long pad;
     char payload[1];
 };
 
-struct Holder_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9
+struct Holder_BSTScatterTableEntry_dtor_TerminalFragments
 {
     void* pad0;
-    SharedBlock_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9* block;
+    SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments* block;
     void* second;
 
-    void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9();
+    void BSTScatterTableEntry_dtor_TerminalFragments();
 };
 
-void Holder_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9::BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9()
+void Holder_BSTScatterTableEntry_dtor_TerminalFragments::BSTScatterTableEntry_dtor_TerminalFragments()
 {
-    SharedBlock_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9* b = block;
+    SharedBlock_BSTScatterTableEntry_dtor_TerminalFragments* b = block;
     second = 0;
     if (b && _InterlockedDecrement(&b->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(b->payload + 8, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(b->payload + 8, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, b, false);
     }
 }
-}   // namespace ns_BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableEntry_dtor_TerminalFragments
 
 // @f4 0x1412dc4f0
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem {
+namespace ns_BSTSmartPointer_dtor_BeginEndFragments {
 // Allocator instance used for the block and the lock word that guards it.
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4077,7 +4077,7 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem(RefCountedBlock** slot)
+void BSTSmartPointer_dtor_BeginEndFragments(RefCountedBlock** slot)
 {
     RefCountedBlock* object = *slot;
     if (object == nullptr)
@@ -4093,17 +4093,17 @@ void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem(RefCountedBlock** slot)
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTSmartPointer_dtor_BeginEndFragments
 
 // @f4 0x1412dc550
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTSmartPointer_dtor_Fragment {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-struct BSTSmartPointer_dtor_BGSKeywordFunc_Struct
+struct BSTSmartPointer_dtor_BSConnectPoint_Struct
 {
     volatile long refCount;
     uint32_t pad04;
@@ -4111,9 +4111,9 @@ struct BSTSmartPointer_dtor_BGSKeywordFunc_Struct
     uint64_t unk10;
 };
 
-extern "C" void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_2(BSTSmartPointer_dtor_BGSKeywordFunc_Struct** self)
+extern "C" void BSTSmartPointer_dtor_Fragment(BSTSmartPointer_dtor_BSConnectPoint_Struct** self)
 {
-    BSTSmartPointer_dtor_BGSKeywordFunc_Struct* obj = *self;
+    BSTSmartPointer_dtor_BSConnectPoint_Struct* obj = *self;
     if (obj != nullptr)
     {
         if (_InterlockedDecrement(&obj->refCount) == 0)
@@ -4128,10 +4128,10 @@ extern "C" void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_2(BSTSmartPoint
         }
     }
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTSmartPointer_dtor_Fragment
 
 // @f4 0x1412dc5b0
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTSmartPointer_dtor_PackageFragments {
 // Lock-ceremony globals (claim 115/133 family).
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
@@ -4145,7 +4145,7 @@ struct P1_196 {
     void* f00;              // +0x00
 };
 
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_3(P1_196* p1)
+void BSTSmartPointer_dtor_PackageFragments(P1_196* p1)
 {
     void* obj = p1->f00;
     if (obj && _InterlockedDecrement((long*)obj) == 0) {
@@ -4156,10 +4156,10 @@ void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_3(P1_196* p1)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, 0);
     }
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTSmartPointer_dtor_PackageFragments
 
 // @f4 0x1412dc610
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTSmartPointer_dtor_PerkFragments {
 struct MemoryManager;
 
 struct RefCounted
@@ -4175,31 +4175,31 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_Fragment[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_4(Reference* reference)
+void BSTSmartPointer_dtor_PerkFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTSmartPointer_dtor_PerkFragments
 
 // @f4 0x1412dc670
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTSmartPointer_dtor_QuestFragments {
 struct MemoryManager;
 
 struct RefCounted
@@ -4215,31 +4215,31 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_QuestStageFragments[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_QuestStageFragments(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_5(Reference* reference)
+void BSTSmartPointer_dtor_QuestFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+    BSTScatterTableBase_KillTable_QuestStageFragments(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTSmartPointer_dtor_QuestFragments
 
 // @f4 0x1412dc6d0
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTSmartPointer_dtor_QuestStageFragments {
 struct MemoryManager;
 
 struct RefCounted
@@ -4255,31 +4255,31 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_Fragment[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_6(Reference* reference)
+void BSTSmartPointer_dtor_QuestStageFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTSmartPointer_dtor_QuestStageFragments
 
 // @f4 0x1412dc730
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTSmartPointer_dtor_SceneFragments {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4293,7 +4293,7 @@ struct RefCountedBuffer
 
 void GameScript_FragmentSystem_SceneFragments_dtor(RefCountedBuffer* buffer);
 
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_7(RefCountedBuffer* const* reference)
+void BSTSmartPointer_dtor_SceneFragments(RefCountedBuffer* const* reference)
 {
     RefCountedBuffer* buffer = *reference;
     if (buffer && _InterlockedDecrement(&buffer->referenceCount) == 0)
@@ -4304,10 +4304,10 @@ void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_7(RefCountedBuffer* const*
         return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
     }
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTSmartPointer_dtor_SceneFragments
 
 // @f4 0x1412dc790
-namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTSmartPointer_dtor_TerminalFragments {
 struct MemoryManager;
 
 struct RefCounted
@@ -4323,28 +4323,28 @@ struct Reference
 };
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_Fragment[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" long _InterlockedDecrement(long* addend);
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(uint8_t* object, unsigned char* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(uint8_t* object, unsigned char* info, bool flag);
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
-void BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_8(Reference* reference)
+void BSTSmartPointer_dtor_TerminalFragments(Reference* reference)
 {
     RefCounted* object = reference->object;
     if (object == NULL)
         return;
     if (_InterlockedDecrement(&object->refCount) != 0)
         return;
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(&object->unknown010, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
 }
-}   // namespace ns_BSTSmartPointer_dtor_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTSmartPointer_dtor_TerminalFragments
 
 // @f4 0x1412dc7f0
 namespace ns_GameScript_FragmentSystem_BeginEndFragments_dtor {
@@ -4565,16 +4565,16 @@ struct Type2_8
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem[];
-extern char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2[];
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem(void*, void*, unsigned char);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void*, void*, unsigned char);
+extern char BSTScatterTableKernel_NoOpFunctor_BeginEndFragments[];
+extern char BSTScatterTableKernel_NoOpFunctor_Fragment[];
+void BSTScatterTableBase_KillTable_BeginEndFragments(void*, void*, unsigned char);
+void BSTScatterTableBase_KillTable_Fragment(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void GameScript_FragmentSystem_SceneFragments_dtor(Object* apThis)
 {
-	BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem(&apThis->k50, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem, 1);
-	BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&apThis->k20, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, 1);
+	BSTScatterTableBase_KillTable_BeginEndFragments(&apThis->k50, BSTScatterTableKernel_NoOpFunctor_BeginEndFragments, 1);
+	BSTScatterTableBase_KillTable_Fragment(&apThis->k20, BSTScatterTableKernel_NoOpFunctor_Fragment, 1);
 	Type1_10* v0 = apThis->p10;
 	if (v0)
 	{
@@ -4607,7 +4607,7 @@ void GameScript_FragmentSystem_SceneFragments_dtor(Object* apThis)
 }   // namespace ns_GameScript_FragmentSystem_SceneFragments_dtor
 
 // @f4 0x1412dcb70
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem {
+namespace ns_BSTSmartPointer_operator_assign_BeginEndFragments {
 struct Ref {
     volatile long ref;
 };
@@ -4615,7 +4615,7 @@ extern "C" void GameScript_FragmentSystem_BeginEndFragments_dtor(Ref*);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager*, int*);
-Ref** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem(Ref** dst, Ref** src) {
+Ref** BSTSmartPointer_operator_assign_BeginEndFragments(Ref** dst, Ref** src) {
     Ref* val = *src;
     Ref* old = *dst;
     if (val != old) {
@@ -4631,10 +4631,10 @@ Ref** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem(Ref** dst, Ref
     }
     return dst;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTSmartPointer_operator_assign_BeginEndFragments
 
 // @f4 0x1412dcc10
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem {
 extern "C" void BSScript_BoundScript_ClearProperties(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -4650,7 +4650,7 @@ struct Cls {
     void* ptr;
 };
 
-extern "C" Cls* BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(Cls* self, void** src)
+extern "C" Cls* BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(Cls* self, void** src)
 {
     void* rax = *src;
     void* rdi = self->ptr;
@@ -4672,10 +4672,10 @@ extern "C" Cls* BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(Cl
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem
 
 // @f4 0x1412dcc90
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -4690,7 +4690,7 @@ struct Cls {
     RefCounted* ptr;
 };
 
-extern "C" Cls* BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(Cls* self, Cls* other)
+extern "C" Cls* BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(Cls* self, Cls* other)
 {
     RefCounted* rax = other->ptr;
     RefCounted* rdi = self->ptr;
@@ -4712,10 +4712,10 @@ extern "C" Cls* BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(Cl
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem
 
 // @f4 0x1412dcd10
-namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment {
+namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -4731,7 +4731,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment(void** self, long* rhs) {
+void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2(void** self, long* rhs) {
     long* old = static_cast<long*>(*self);
     if (rhs != old) {
         if (rhs != nullptr) {
@@ -4747,10 +4747,10 @@ void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment(void**
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment
+}   // namespace ns_BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2
 
 // @f4 0x1412dcdb0
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTSmartPointer_operator_assign_PackageFragments {
 struct Ref {
     volatile long ref;
 };
@@ -4758,7 +4758,7 @@ extern "C" void GameScript_FragmentSystem_PackageFragments_dtor(Ref*);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager*, int*);
-Ref** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4(Ref** dst, Ref** src) {
+Ref** BSTSmartPointer_operator_assign_PackageFragments(Ref** dst, Ref** src) {
     Ref* val = *src;
     Ref* old = *dst;
     if (val != old) {
@@ -4774,14 +4774,14 @@ Ref** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4(Ref** dst, R
     }
     return dst;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTSmartPointer_operator_assign_PackageFragments
 
 // @f4 0x1412dce50
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTSmartPointer_operator_assign_PerkFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_Fragment;
 
 struct SharedBlock {
     int32_t refCount;
@@ -4791,12 +4791,12 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(SharedBlock** self, SharedBlock** source)
+SharedBlock** BSTSmartPointer_operator_assign_PerkFragments(SharedBlock** self, SharedBlock** source)
 {
     SharedBlock* block = *source;
     SharedBlock* previous = *self;
@@ -4805,7 +4805,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(Shar
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+            BSTScatterTableBase_KillTable_Fragment(previous->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -4813,14 +4813,14 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(Shar
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTSmartPointer_operator_assign_PerkFragments
 
 // @f4 0x1412dcef0
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTSmartPointer_operator_assign_QuestFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_QuestStageFragments;
 
 struct SharedBlock {
     int32_t refCount;
@@ -4830,12 +4830,12 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_QuestStageFragments(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(SharedBlock** self, SharedBlock** source)
+SharedBlock** BSTSmartPointer_operator_assign_QuestFragments(SharedBlock** self, SharedBlock** source)
 {
     SharedBlock* block = *source;
     SharedBlock* previous = *self;
@@ -4844,7 +4844,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(Shar
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+            BSTScatterTableBase_KillTable_QuestStageFragments(previous->payload, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -4852,14 +4852,14 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(Shar
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTSmartPointer_operator_assign_QuestFragments
 
 // @f4 0x1412dcf90
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTSmartPointer_operator_assign_QuestStageFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_Fragment;
 
 struct SharedBlock {
     int32_t refCount;
@@ -4869,12 +4869,12 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(SharedBlock** self, SharedBlock** source)
+SharedBlock** BSTSmartPointer_operator_assign_QuestStageFragments(SharedBlock** self, SharedBlock** source)
 {
     SharedBlock* block = *source;
     SharedBlock* previous = *self;
@@ -4883,7 +4883,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(Shar
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+            BSTScatterTableBase_KillTable_Fragment(previous->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -4891,10 +4891,10 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(Shar
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTSmartPointer_operator_assign_QuestStageFragments
 
 // @f4 0x1412dd030
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTSmartPointer_operator_assign_SceneFragments {
 // Intrusive smart pointer assignment: takes a reference on the new object, then drops the old one; the last
 // reference destroys the old object and returns its memory to the pool.
 
@@ -4939,14 +4939,14 @@ RefPointer& RefPointer::operator=(const RefPointer& a_rhs)
 	}
 	return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTSmartPointer_operator_assign_SceneFragments
 
 // @f4 0x1412dd0d0
-namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTSmartPointer_operator_assign_TerminalFragments {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2;
+extern uint8_t BSTScatterTableKernel_NoOpFunctor_Fragment;
 
 struct SharedBlock {
     int32_t refCount;
@@ -4956,12 +4956,12 @@ struct SharedBlock {
     uint8_t payload[1];
 };
 
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* payload, void* info, bool flag);
+void BSTScatterTableBase_KillTable_Fragment(void* payload, void* info, bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Assigns a counted reference, releasing the previous target and freeing it when its count reaches zero.
-SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(SharedBlock** self, SharedBlock** source)
+SharedBlock** BSTSmartPointer_operator_assign_TerminalFragments(SharedBlock** self, SharedBlock** source)
 {
     SharedBlock* block = *source;
     SharedBlock* previous = *self;
@@ -4970,7 +4970,7 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(Shar
             _InterlockedIncrement(reinterpret_cast<long*>(&block->refCount));
         *self = block;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(previous->payload, &BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+            BSTScatterTableBase_KillTable_Fragment(previous->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, 0);
@@ -4978,10 +4978,10 @@ SharedBlock** BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(Shar
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTSmartPointer_operator_assign_TerminalFragments
 
 // @f4 0x1412dd470
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5024,30 +5024,30 @@ struct StateHandle
         }
     }
 
-    StateHandle* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem(uint32_t flags);
+    StateHandle* BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments(uint32_t flags);
 };
 
 // Deleting destructor: releases the shared state and frees the handle when asked to.
-StateHandle* StateHandle::BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem(uint32_t flags)
+StateHandle* StateHandle::BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments(uint32_t flags)
 {
     this->~StateHandle();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BeginEndFragments
 
 // @f4 0x1412dd520
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTSmartPointer {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(void*, int);
+void BSTScatterTableEntry_dtor_BSScript_BoundScript(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_2(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSTSmartPointer(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_BSScript_BoundScript(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5058,19 +5058,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_2(vo
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTSmartPointer
 
 // @f4 0x1412dd580
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Fragment {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_3(void*, int);
+void BSTScatterTableEntry_dtor_Fragment(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_3(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_Fragment(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_3(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_Fragment(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5081,10 +5081,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_3(vo
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_Fragment
 
 // @f4 0x1412dd5e0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PackageFragments {
 class MemoryManager;
 
 struct SharedScriptStorage {
@@ -5124,19 +5124,19 @@ SharedScriptStorageOwner* DestroySharedScriptStorageOwner(SharedScriptStorageOwn
     }
     return owner;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PackageFragments
 
 // @f4 0x1412dd690
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PerkFragments {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(void*, int);
+void BSTScatterTableEntry_dtor_PerkFragments(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_5(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_PerkFragments(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_5(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_PerkFragments(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5147,19 +5147,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_5(vo
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PerkFragments
 
 // @f4 0x1412dd6f0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QuestFragments {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(void*, int);
+void BSTScatterTableEntry_dtor_QuestFragments(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_6(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_QuestFragments(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_6(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_QuestFragments(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5170,19 +5170,19 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_6(vo
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QuestFragments
 
 // @f4 0x1412dd750
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QuestStageFragments {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_7(void*, int);
+void BSTScatterTableEntry_dtor_QuestStageFragments(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_7(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_QuestStageFragments(void* apArg1, int apArg2)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_7(apArg1, apArg2);
+    BSTScatterTableEntry_dtor_QuestStageFragments(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -5193,10 +5193,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_7(vo
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QuestStageFragments
 
 // @f4 0x1412dd7b0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SceneFragments {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -5237,7 +5237,7 @@ typedef BSTScatterTableEntry<unsigned int, SceneFragmentsPtr, BSTScatterTableDef
 void GameScript_FragmentSystem_SceneFragments_dtor(GameScript::FragmentSystem::SceneFragments* pPtr);
 
 // BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::FragmentSystem::SceneFragments,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStorage>::`scalar deleting destructor'  // src: PDB 1.10.155
-SceneFragmentsEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_8(SceneFragmentsEntry* entry, int flags)
+SceneFragmentsEntry* BSTScatterTableEntry_scalar_deleting_dtor_SceneFragments(SceneFragmentsEntry* entry, int flags)
 {
     GameScript::FragmentSystem::SceneFragments* pPtr = entry->Value.pPtr;
     entry->pNext = nullptr;
@@ -5259,10 +5259,10 @@ SceneFragmentsEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFrag
 
     return entry;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SceneFragments
 
 // @f4 0x1412dd860
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalFragments {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5280,17 +5280,17 @@ inline MemoryManager* GetMemoryManager()
 
 struct Object;
 
-void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9(Object* object);
+void BSTScatterTableEntry_dtor_TerminalFragments(Object* object);
 
 // Deleting destructor: destroys the object and frees it when asked to.
-Object* BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_9(Object* object, uint32_t flags)
+Object* BSTScatterTableEntry_scalar_deleting_dtor_TerminalFragments(Object* object, uint32_t flags)
 {
-    BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_9(object);
+    BSTScatterTableEntry_dtor_TerminalFragments(object);
     if (flags & 1)
         MemoryManager_Deallocate(GetMemoryManager(), object, false);
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalFragments
 
 // @f4 0x1412dd8c0
 namespace ns_GameScript_FragmentSystem_BeginEndFragments_scalar_deleting_dtor {
@@ -5372,14 +5372,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(void* member);
+void BSTScatterTableBase_KillTable_Fragment(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_FragmentSystem_PerkFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(object->members, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5399,14 +5399,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(void* member);
+void BSTScatterTableBase_KillTable_QuestStageFragments(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_FragmentSystem_QuestFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+    BSTScatterTableBase_KillTable_QuestStageFragments(object->members, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5426,14 +5426,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(void* member);
+void BSTScatterTableBase_KillTable_Fragment(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_FragmentSystem_QuestStageFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(object->members, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5476,14 +5476,14 @@ struct ManagedObject {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(void* member);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* members, void (*destroy)(void*), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(void* member);
+void BSTScatterTableBase_KillTable_Fragment(void* members, void (*destroy)(void*), bool flag);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 void* GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
 {
-    BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(object->members, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+    BSTScatterTableBase_KillTable_Fragment(object->members, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5494,7 +5494,7 @@ void* GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor(ManagedOb
 }   // namespace ns_GameScript_FragmentSystem_TerminalFragments_scalar_deleting_dtor
 
 // @f4 0x1412ddca0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BeginEndFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5504,7 +5504,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BeginEndFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5512,10 +5512,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem(ArrayAll
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BeginEndFragments
 
 // @f4 0x1412ddcf0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5525,7 +5525,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_2(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5533,10 +5533,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_2(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSScript_BoundScript
 
 // @f4 0x1412ddd40
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_Fragment {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5546,7 +5546,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_3(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_Fragment(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5554,10 +5554,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_3(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_Fragment
 
 // @f4 0x1412ddd90
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_PackageFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5567,7 +5567,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_4(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_PackageFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5575,10 +5575,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_4(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PackageFragments
 
 // @f4 0x1412ddde0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_PerkFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5588,7 +5588,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_5(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_PerkFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5596,10 +5596,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_5(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PerkFragments
 
 // @f4 0x1412dde30
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5609,7 +5609,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_6(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_QuestFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5617,10 +5617,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_6(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestFragments
 
 // @f4 0x1412dde80
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestStageFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5630,7 +5630,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_7(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_QuestStageFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5638,10 +5638,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_7(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_QuestStageFragments
 
 // @f4 0x1412dded0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5651,7 +5651,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_8(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_SceneFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5659,10 +5659,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_8(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SceneFragments
 
 // @f4 0x1412ddf20
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalFragments {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -5672,7 +5672,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_9(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_TerminalFragments(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5680,10 +5680,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_9(ArrayA
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalFragments
 
 // @f4 0x1412de120
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BeginEndFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5692,17 +5692,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BeginEndFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BeginEndFragments
 
 // @f4 0x1412de160
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_BoundScript {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5711,17 +5711,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSScript_BoundScript(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSScript_BoundScript
 
 // @f4 0x1412de1a0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_Fragment {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5730,17 +5730,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_3(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_Fragment(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_Fragment
 
 // @f4 0x1412de1e0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_PackageFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5749,17 +5749,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_4(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_PackageFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PackageFragments
 
 // @f4 0x1412de220
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_PerkFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5768,17 +5768,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_5(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_PerkFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PerkFragments
 
 // @f4 0x1412de260
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5787,17 +5787,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_6(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_QuestFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestFragments
 
 // @f4 0x1412de2a0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestStageFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5806,17 +5806,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_7(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_QuestStageFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_QuestStageFragments
 
 // @f4 0x1412de2e0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_SceneFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5825,17 +5825,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_8(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_SceneFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SceneFragments
 
 // @f4 0x1412de320
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TerminalFragments {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5844,17 +5844,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_9(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_TerminalFragments(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TerminalFragments
 
 // @f4 0x1412de480
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_10 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -5869,11 +5869,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_10(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_10(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -5894,10 +5894,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_10(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_10
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9
 
 // @f4 0x1412de4e0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_11 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -5911,10 +5911,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_11(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_11(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -5931,10 +5931,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_1
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_11
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2
 
 // @f4 0x1412de540
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_12 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -5948,10 +5948,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_12(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_12(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -5968,10 +5968,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_1
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_12
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10
 
 // @f4 0x1412de5a0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_13 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -5985,10 +5985,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_13(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_13(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -6005,10 +6005,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_1
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_13
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11
 
 // @f4 0x1412de600
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_14 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -6022,10 +6022,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_14(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_14(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -6042,10 +6042,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_1
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_14
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12
 
 // @f4 0x1412de660
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_15 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -6060,11 +6060,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_15(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_15(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -6085,10 +6085,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_15(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_15
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13
 
 // @f4 0x1412de6c0
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_16 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -6103,11 +6103,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_16(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_16(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -6128,10 +6128,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_16(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_16
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14
 
 // @f4 0x1412de720
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_17 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -6146,11 +6146,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_17(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_17(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -6171,10 +6171,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_17(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_17
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15
 
 // @f4 0x1412de780
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_18 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -6188,10 +6188,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_18(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_18(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -6208,10 +6208,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_1
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptFragmentSystem_18
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16
 
 // @f4 0x1412de7e0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableBase_GetAtImpl_BeginEndFragments {
 
 struct HashEntry
 {
@@ -6231,14 +6231,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_BeginEndFragments(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_BeginEndFragments(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6254,14 +6254,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem(HashTable* table,
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem(destination, &found->value);
+        BSTSmartPointer_operator_assign_BeginEndFragments(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BeginEndFragments
 
 // @f4 0x1412de880
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
 
 struct HashEntry
 {
@@ -6281,14 +6281,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_2(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6304,14 +6304,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_2(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_2(destination, &found->value);
+        BSTSmartPointer_operator_assign_BSScript_BGSGameScriptFragmentSystem(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x1412de920
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableBase_GetAtImpl_Fragment {
 
 struct HashEntry
 {
@@ -6331,14 +6331,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_3(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_Fragment(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6354,14 +6354,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_3(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_3(destination, &found->value);
+        BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_Fragment
 
 // @f4 0x1412de9c0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableBase_GetAtImpl_PackageFragments {
 
 struct HashEntry
 {
@@ -6381,14 +6381,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_PackageFragments(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_4(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_PackageFragments(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6404,14 +6404,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_4(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_4(destination, &found->value);
+        BSTSmartPointer_operator_assign_PackageFragments(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_PackageFragments
 
 // @f4 0x1412dea60
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableBase_GetAtImpl_PerkFragments {
 
 struct HashEntry
 {
@@ -6431,14 +6431,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_PerkFragments(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_5(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_PerkFragments(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6454,14 +6454,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_5(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_5(destination, &found->value);
+        BSTSmartPointer_operator_assign_PerkFragments(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_PerkFragments
 
 // @f4 0x1412deb00
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableBase_GetAtImpl_QuestFragments {
 
 struct HashEntry
 {
@@ -6481,14 +6481,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_QuestFragments(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_6(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_QuestFragments(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6504,14 +6504,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_6(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_6(destination, &found->value);
+        BSTSmartPointer_operator_assign_QuestFragments(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_QuestFragments
 
 // @f4 0x1412deba0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableBase_GetAtImpl_QuestStageFragments {
 // A chain node in the hash table: key at offset 0, reference-counted payload
 // at offset 8, next node in the chain at offset 0x10.
 struct Node {
@@ -6538,15 +6538,15 @@ struct Key {
 };
 
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hashOut, uint32_t key, uint32_t seed);
-void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(void** dst, void** src);
+void BSCRC32_GenerateCRC_2(uint32_t* hashOut, uint32_t key, uint32_t seed);
+void BSTSmartPointer_operator_assign_QuestStageFragments(void** dst, void** src);
 }
 
 // Look up a key in the table and, when found, assign its payload into *out.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_7(Table* table, Key* key, void** out)
+bool BSTScatterTableBase_GetAtImpl_QuestStageFragments(Table* table, Key* key, void** out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key->value, 0);
+    BSCRC32_GenerateCRC_2(&hash, key->value, 0);
 
     Node* found = nullptr;
     Node* buckets = table->buckets;
@@ -6566,14 +6566,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_7(Table* table, K
 
     bool result = (found != nullptr);
     if (result) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_7(out, &found->value);
+        BSTSmartPointer_operator_assign_QuestStageFragments(out, &found->value);
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_QuestStageFragments
 
 // @f4 0x1412dec40
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableBase_GetAtImpl_SceneFragments {
 
 struct HashEntry
 {
@@ -6593,14 +6593,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_8(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_SceneFragments(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_8(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_SceneFragments(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6616,14 +6616,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_8(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_8(destination, &found->value);
+        BSTSmartPointer_operator_assign_SceneFragments(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_SceneFragments
 
 // @f4 0x1412dece0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableBase_GetAtImpl_TerminalFragments {
 
 struct HashEntry
 {
@@ -6643,14 +6643,14 @@ struct HashTable
     HashEntry* entries;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern void BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(void* destination, uintptr_t* source);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSTSmartPointer_operator_assign_TerminalFragments(void* destination, uintptr_t* source);
 
 // Looks up a key in a chained scatter table and copies the value out if it is present.
-bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_9(HashTable* table, const uint32_t* key, void* destination)
+bool BSTScatterTableBase_GetAtImpl_TerminalFragments(HashTable* table, const uint32_t* key, void* destination)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     HashEntry* found = 0;
     if (table->entries) {
         HashEntry* entry = &table->entries[size_t(hash) & (table->capacity - 1)];
@@ -6666,14 +6666,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_9(HashTable* tabl
     }
     bool present = found != 0;
     if (present) {
-        BSTSmartPointer_operator_assign_BGSGameScriptFragmentSystem_9(destination, &found->value);
+        BSTSmartPointer_operator_assign_TerminalFragments(destination, &found->value);
     }
     return present;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TerminalFragments
 
 // @f4 0x1412ded80
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BeginEndFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::BeginEndFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6708,10 +6708,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_BeginEndFragmentsBSTSmartPointerInt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BeginEndFragments
 
 // @f4 0x1412dede0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
 // BSTScatterTableEntry<uint, BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6746,10 +6746,10 @@ UintBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* Ui
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x1412dee40
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_Fragment {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::Fragment,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6784,10 +6784,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_FragmentBSTSmartPointerIntrusiveRef
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_Fragment
 
 // @f4 0x1412deea0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_PackageFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::PackageFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6822,10 +6822,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_PackageFragmentsBSTSmartPointerIntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PackageFragments
 
 // @f4 0x1412def00
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_PerkFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::PerkFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6860,10 +6860,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_PerkFragmentsBSTSmartPointerIntrusi
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PerkFragments
 
 // @f4 0x1412def60
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_QuestFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::QuestFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6898,10 +6898,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_QuestFragmentsBSTSmartPointerIntrus
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_QuestFragments
 
 // @f4 0x1412defc0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_QuestStageFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6936,10 +6936,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_QuestStageFragmentsBSTSmartPointerI
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_QuestStageFragments
 
 // @f4 0x1412df020
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_SceneFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::SceneFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -6974,10 +6974,10 @@ UintBSTSmartPointerGameScript_FragmentSystem_SceneFragmentsBSTSmartPointerIntrus
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SceneFragments
 
 // @f4 0x1412df080
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalFragments {
 // BSTScatterTableEntry<uint, BSTSmartPointer<GameScript::FragmentSystem::TerminalFragments,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -7012,37 +7012,37 @@ UintBSTSmartPointerGameScript_FragmentSystem_TerminalFragmentsBSTSmartPointerInt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalFragments
 
 // @f4 0x1412df4d0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BeginEndFragments {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem()
+void BSTScatterTableKernel_NoOpFunctor_BeginEndFragments()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BeginEndFragments
 
 // @f4 0x1412df4e0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_Fragment {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2()
+void BSTScatterTableKernel_NoOpFunctor_Fragment()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_Fragment
 
 // @f4 0x1412df4f0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_QuestStageFragments {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3()
+void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_QuestStageFragments
 
 // @f4 0x1412df790
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableBase_Rehash_BeginEndFragments {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7052,7 +7052,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7079,7 +7079,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7096,10 +7096,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem();
+    void BSTScatterTableBase_Rehash_BeginEndFragments();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_BeginEndFragments() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7130,18 +7130,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableBase_Rehash_BeginEndFragments
 
 // @f4 0x1412df8a0
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7151,7 +7151,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7178,7 +7178,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7195,10 +7195,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2();
+    void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7229,18 +7229,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2()
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount
 
 // @f4 0x1412df9b0
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableBase_Rehash_Fragment {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7250,7 +7250,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7277,7 +7277,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7294,10 +7294,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3();
+    void BSTScatterTableBase_Rehash_Fragment();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_Fragment() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7328,18 +7328,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3()
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableBase_Rehash_Fragment
 
 // @f4 0x1412dfac0
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableBase_Rehash_PackageFragments {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7349,7 +7349,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7376,7 +7376,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7393,10 +7393,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4();
+    void BSTScatterTableBase_Rehash_PackageFragments();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_PackageFragments() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7427,18 +7427,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4()
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableBase_Rehash_PackageFragments
 
 // @f4 0x1412dfbd0
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableBase_Rehash_PerkFragments {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7448,7 +7448,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7475,7 +7475,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7492,10 +7492,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5();
+    void BSTScatterTableBase_Rehash_PerkFragments();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_PerkFragments() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7526,18 +7526,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5()
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableBase_Rehash_PerkFragments
 
 // @f4 0x1412dfce0
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableBase_Rehash_QuestFragments {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7547,7 +7547,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7574,7 +7574,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7591,10 +7591,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6();
+    void BSTScatterTableBase_Rehash_QuestFragments();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_QuestFragments() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7625,23 +7625,23 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6()
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableBase_Rehash_QuestFragments
 
 // @f4 0x1412dfdf0
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableBase_Rehash_QuestStageFragments {
 struct MemoryManager;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -7663,7 +7663,7 @@ struct UInt32ScatterEntry24 {
 };
 
 struct UInt32Entry24ScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(
     UInt32Entry24ScatterTable* table,
     UInt32ScatterEntry24* entries,
     uint32_t hash,
@@ -7713,18 +7713,18 @@ void UInt32Entry24ScatterTable::Grow() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableBase_Rehash_QuestStageFragments
 
 // @f4 0x1412dff00
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8 {
+namespace ns_BSTScatterTableBase_Rehash_SceneFragments {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -7734,7 +7734,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -7761,7 +7761,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17(
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -7778,10 +7778,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8();
+    void BSTScatterTableBase_Rehash_SceneFragments();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_SceneFragments() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -7812,18 +7812,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8()
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8
+}   // namespace ns_BSTScatterTableBase_Rehash_SceneFragments
 
 // @f4 0x1412e0010
-namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9 {
+namespace ns_BSTScatterTableBase_Rehash_TerminalFragments {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -7834,17 +7834,17 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9
+struct Entry_BSTScatterTableBase_Rehash_TerminalFragments
 {
     unsigned int key;
     unsigned int pad04;
     void* value;
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* next;
+    Entry_BSTScatterTableBase_Rehash_TerminalFragments* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9
+struct Table_BSTScatterTableBase_Rehash_TerminalFragments
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -7852,20 +7852,20 @@ struct Table_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* entries;
+    Entry_BSTScatterTableBase_Rehash_TerminalFragments* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18(Table_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* table, Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(Table_BSTScatterTableBase_Rehash_TerminalFragments* table, Entry_BSTScatterTableBase_Rehash_TerminalFragments* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_TerminalFragments* source);
 
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(Table_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* table)
+void BSTScatterTableBase_Rehash_TerminalFragments(Table_BSTScatterTableBase_Rehash_TerminalFragments* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_TerminalFragments* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* entries = (Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9), 0, false);
+    Entry_BSTScatterTableBase_Rehash_TerminalFragments* entries = (Entry_BSTScatterTableBase_Rehash_TerminalFragments*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_TerminalFragments), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -7882,15 +7882,15 @@ void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(Table_BSTScatterTa
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_TerminalFragments* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -7899,10 +7899,10 @@ void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(Table_BSTScatterTa
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9
+}   // namespace ns_BSTScatterTableBase_Rehash_TerminalFragments
 
 // @f4 0x1412e0120
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_BeginEndFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BeginEndFragments {
 class MemoryManager;
 
 struct ReferencedResourceStorage {
@@ -7927,10 +7927,10 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_BeginEndFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_BeginEndFragments
 
 // @f4 0x1412e01d0
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_PackageFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PackageFragments {
 class MemoryManager;
 
 struct ReferencedResourceStorag {
@@ -7955,10 +7955,10 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_PackageFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PackageFragments
 
 // @f4 0x1412e0220
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_PerkFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PerkFragments {
 struct VMValue;
 struct MemoryManager;
 
@@ -7974,8 +7974,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(VMValue* value);
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(VMValue** values, void (*destroy)(VMValue* value), bool releaseStorage);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(VMValue* value);
+void BSTScatterTableBase_KillTable_Fragment(VMValue** values, void (*destroy)(VMValue* value), bool releaseStorage);
 
 inline void ReleaseStorage(void* allocation)
 {
@@ -7984,18 +7984,18 @@ inline void ReleaseStorage(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_PerkFragments(ValueStorage* storage)
+void BSTSmartPointerIntrusiveRefCount_Release_PerkFragments(ValueStorage* storage)
 {
     if (storage && !_InterlockedDecrement(&storage->references))
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(&storage->values, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(&storage->values, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         ReleaseStorage(storage);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_PerkFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_PerkFragments
 
 // @f4 0x1412e0280
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestFragments {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -8003,9 +8003,9 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Clear the contents, calling `destroy` for each item.
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(void* contents, void (*destroy)(void* item), bool release);
+void BSTScatterTableBase_KillTable_QuestStageFragments(void* contents, void (*destroy)(void* item), bool release);
 // The per-item destroy callback.
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3(void* item);
+void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(void* item);
 
 // A BSIntrusiveRefCounted container.
 struct Shared {
@@ -8015,11 +8015,11 @@ struct Shared {
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestFragments(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_QuestFragments(Shared* shared)
 {
     if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_3(shared->contents, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+        BSTScatterTableBase_KillTable_QuestStageFragments(shared->contents, BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8027,10 +8027,10 @@ void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestFra
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, shared, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestFragments
 
 // @f4 0x1412e02e0
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestStageFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -8038,9 +8038,9 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Clear the contents, calling `destroy` for each item.
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* contents, void (*destroy)(void* item), bool release);
+void BSTScatterTableBase_KillTable_Fragment(void* contents, void (*destroy)(void* item), bool release);
 // The per-item destroy callback.
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(void* item);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(void* item);
 
 // A BSIntrusiveRefCounted container.
 struct Shared {
@@ -8050,11 +8050,11 @@ struct Shared {
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestStageFragments(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments(Shared* shared)
 {
     if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(shared->contents, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(shared->contents, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8062,10 +8062,10 @@ void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestSta
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, shared, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_QuestStageFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_QuestStageFragments
 
 // @f4 0x1412e0340
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_SceneFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_SceneFragments {
 class MemoryManager;
 
 struct ReferencedResourceStorag {
@@ -8090,10 +8090,10 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_SceneFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_SceneFragments
 
 // @f4 0x1412e0390
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_TerminalFragments {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments {
 // The global heap and its singleton state (2 = initialised).
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -8101,9 +8101,9 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Clear the contents, calling `destroy` for each item.
-void BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(void* contents, void (*destroy)(void* item), bool release);
+void BSTScatterTableBase_KillTable_Fragment(void* contents, void (*destroy)(void* item), bool release);
 // The per-item destroy callback.
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(void* item);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(void* item);
 
 // A BSIntrusiveRefCounted container.
 struct Shared {
@@ -8113,11 +8113,11 @@ struct Shared {
 };
 
 // Drop a reference to `shared`; the last one clears and frees it.
-void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_TerminalFragments(Shared* shared)
+void BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments(Shared* shared)
 {
     if (shared != NULL && _InterlockedDecrement(&shared->refCount) == 0)
     {
-        BSTScatterTableBase_KillTable_BGSGameScriptFragmentSystem_2(shared->contents, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        BSTScatterTableBase_KillTable_Fragment(shared->contents, BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8125,10 +8125,10 @@ void BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_Terminal
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, shared, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_TerminalFragments
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TerminalFragments
 
 // @f4 0x1412e03f0
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem {
+namespace ns_BSTHashMapBase_Remove_BeginEndFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8144,21 +8144,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_BeginEndFragments(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTHashMapBase_Remove_BeginEndFragments
 
 // @f4 0x1412e0440
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTHashMapBase_Remove_BSScript_BoundScript {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8174,21 +8174,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_2(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_BSScript_BoundScript(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTHashMapBase_Remove_BSScript_BoundScript
 
 // @f4 0x1412e0490
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTHashMapBase_Remove_PackageFragments {
 struct Key {
     uint32_t value;
 };
@@ -8200,28 +8200,28 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
 struct Holder {
     uint64_t field_00;
     Object inner;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3(Object* object, void* data, uint32_t key, uint32_t* id, void* result);
+bool BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(Object* object, void* data, uint32_t key, uint32_t* id, void* result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_3(Holder* holder, uint32_t* id)
+bool BSTHashMapBase_Remove_PackageFragments(Holder* holder, uint32_t* id)
 {
     Object* obj = &holder->inner;
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
     void* data = obj->field_20;
     uint8_t result;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3(obj, data, value, id, &result);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(obj, data, value, id, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTHashMapBase_Remove_PackageFragments
 
 // @f4 0x1412e04e0
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTHashMapBase_Remove_PerkFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8237,21 +8237,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_4(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_PerkFragments(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTHashMapBase_Remove_PerkFragments
 
 // @f4 0x1412e0530
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTHashMapBase_Remove_QuestFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8267,21 +8267,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_5(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_QuestFragments(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTHashMapBase_Remove_QuestFragments
 
 // @f4 0x1412e0580
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTHashMapBase_Remove_SceneFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8297,21 +8297,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_6(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_SceneFragments(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTHashMapBase_Remove_SceneFragments
 
 // @f4 0x1412e05d0
-namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTHashMapBase_Remove_TerminalFragments {
 struct Key {
     uint32_t value;
 };
@@ -8323,28 +8323,28 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
 struct Holder {
     uint64_t field_00;
     Object inner;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7(Object* object, void* data, uint32_t key, uint32_t* id, void* result);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments(Object* object, void* data, uint32_t key, uint32_t* id, void* result);
 
-bool BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_7(Holder* holder, uint32_t* id)
+bool BSTHashMapBase_Remove_TerminalFragments(Holder* holder, uint32_t* id)
 {
     Object* obj = &holder->inner;
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
     void* data = obj->field_20;
     uint8_t result;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7(obj, data, value, id, &result);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments(obj, data, value, id, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTHashMapBase_Remove_TerminalFragments
 
 // @f4 0x1412e0620
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableKernel_Remove_BeginEndFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -8354,30 +8354,30 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_BeginEndFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableKernel_Remove_BeginEndFragments
 
 // @f4 0x1412e0640
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_2 {
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2(void* object, void* first, void* second, void* third, void** outExtra);
+namespace ns_BSTScatterTableKernel_Remove_BSScript_BoundScript {
+void* BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(void* object, void* first, void* second, void* third, void** outExtra);
 
 // src: reasoned name (overload that discards the extra out-value)
-void* BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_2(void* object, void* first, void* second, void* third)
+void* BSTScatterTableKernel_Remove_BSScript_BoundScript(void* object, void* first, void* second, void* third)
 {
     void* extra;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2(object, first, second, third, &extra);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(object, first, second, third, &extra);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableKernel_Remove_BSScript_BoundScript
 
 // @f4 0x1412e0660
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableKernel_Remove_PackageFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -8387,18 +8387,18 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_3(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_PackageFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableKernel_Remove_PackageFragments
 
 // @f4 0x1412e0680
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableKernel_Remove_PerkFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -8408,18 +8408,18 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_4(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_PerkFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableKernel_Remove_PerkFragments
 
 // @f4 0x1412e06a0
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableKernel_Remove_QuestFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -8429,30 +8429,30 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_5(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_QuestFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableKernel_Remove_QuestFragments
 
 // @f4 0x1412e06c0
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_6 {
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6(void* owner, void* key, void* data, void* context, void** outEntry);
+namespace ns_BSTScatterTableKernel_Remove_SceneFragments {
+void* BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(void* owner, void* key, void* data, void* context, void** outEntry);
 
 // src: reasoned name (the lookup with the out entry discarded)
 void* FindEntryIgnoringResult(void* owner, void* key, void* data, void* context)
 {
     void* entry;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6(owner, key, data, context, &entry);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(owner, key, data, context, &entry);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableKernel_Remove_SceneFragments
 
 // @f4 0x1412e06e0
-namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableKernel_Remove_TerminalFragments {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -8462,18 +8462,18 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_6(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_TerminalFragments(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableKernel_Remove_TerminalFragments
 
 // @f4 0x1412e0700
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem {
+namespace ns_BSTScatterTableBase_RemoveImpl_BeginEndFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8483,20 +8483,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_BeginEndFragments(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BeginEndFragments(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BeginEndFragments
 
 // @f4 0x1412e0750
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_2 {
+namespace ns_BSTScatterTableBase_RemoveImpl_BSScript_BoundScript {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8506,20 +8506,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_2(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_BSScript_BoundScript(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_2(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSScript_BoundScript(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_2
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSScript_BoundScript
 
 // @f4 0x1412e07a0
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_3 {
+namespace ns_BSTScatterTableBase_RemoveImpl_PackageFragments {
 // The hash of a key: the low word is the value used for the lookup.
 // src: reasoned name
 struct Hash
@@ -8542,25 +8542,25 @@ struct Self
 };
 
 // Computes the hash of the key.  src: reasoned name
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(Hash* aOut, unsigned int aKey, unsigned int aSeed);
+extern "C" void BSCRC32_GenerateCRC_2(Hash* aOut, unsigned int aKey, unsigned int aSeed);
 
 // Removes the entry for the key, reporting the position through aIter.
 // src: reasoned name
-extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3(void* aMap, void* aEntry, unsigned int aHash, const unsigned int* aKey, Iter* aIter);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(void* aMap, void* aEntry, unsigned int aHash, const unsigned int* aKey, Iter* aIter);
 
 // Removes the entry for the key.
 // src: reasoned name
-bool BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_3(Self* self, const unsigned int* a2)
+bool BSTScatterTableBase_RemoveImpl_PackageFragments(Self* self, const unsigned int* a2)
 {
     Hash h;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&h, *a2, 0);
+    BSCRC32_GenerateCRC_2(&h, *a2, 0);
     Iter it;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_3(self, self->m_p20, h.value, a2, &it);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PackageFragments(self, self->m_p20, h.value, a2, &it);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_3
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_PackageFragments
 
 // @f4 0x1412e07f0
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_4 {
+namespace ns_BSTScatterTableBase_RemoveImpl_PerkFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8570,20 +8570,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_4(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_PerkFragments(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_4(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_PerkFragments(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_4
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_PerkFragments
 
 // @f4 0x1412e0840
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_5 {
+namespace ns_BSTScatterTableBase_RemoveImpl_QuestFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8593,20 +8593,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_5(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_QuestFragments(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_5(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_QuestFragments(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_5
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_QuestFragments
 
 // @f4 0x1412e0890
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_6 {
+namespace ns_BSTScatterTableBase_RemoveImpl_SceneFragments {
 struct UnkMap
 {
     uint64_t unk00;
@@ -8616,20 +8616,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_6(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_SceneFragments(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_6(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SceneFragments(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_6
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_SceneFragments
 
 // @f4 0x1412e08e0
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_7 {
+namespace ns_BSTScatterTableBase_RemoveImpl_TerminalFragments {
 struct Entry;
 struct FormTable
 {
@@ -8642,21 +8642,21 @@ struct FormTable
     Entry* buckets;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t formId, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7(FormTable* table, Entry* buckets, uint32_t hash,
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t formId, uint32_t seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments(FormTable* table, Entry* buckets, uint32_t hash,
     const uint32_t* formId, bool* relocated);
 
-bool BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_7(FormTable* table, const uint32_t* formId)
+bool BSTScatterTableBase_RemoveImpl_TerminalFragments(FormTable* table, const uint32_t* formId)
 {
     uint32_t hash;
     bool relocated;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *formId, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptFragmentSystem_7(table, table->buckets, hash, formId, &relocated);
+    BSCRC32_GenerateCRC_2(&hash, *formId, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_TerminalFragments(table, table->buckets, hash, formId, &relocated);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSGameScriptFragmentSystem_7
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_TerminalFragments
 
 // @f4 0x1412e09c0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8673,11 +8673,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BeginEndFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8688,9 +8688,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BeginEndFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8710,10 +8710,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_10
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_9
 
 // @f4 0x1412e0b10
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8730,11 +8730,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8745,9 +8745,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_2(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8767,10 +8767,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_11
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem_2
 
 // @f4 0x1412e0c60
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8787,11 +8787,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_3(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Fragment(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8802,9 +8802,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_3(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Fragment(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8824,10 +8824,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_12
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_10
 
 // @f4 0x1412e0db0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8844,11 +8844,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_4(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PackageFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8859,9 +8859,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_4(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PackageFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8881,10 +8881,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_13
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_11
 
 // @f4 0x1412e0f00
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8901,11 +8901,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_5(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PerkFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8916,9 +8916,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_5(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PerkFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8938,10 +8938,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_14
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_12
 
 // @f4 0x1412e1050
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8958,11 +8958,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_6(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_QuestFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8973,9 +8973,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_6(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QuestFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8995,10 +8995,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_15
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_13
 
 // @f4 0x1412e11a0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -9015,11 +9015,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_7(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_QuestStageFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -9030,9 +9030,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_7(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QuestStageFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -9052,10 +9052,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_16
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_14
 
 // @f4 0x1412e12f0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -9072,11 +9072,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_8(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_SceneFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -9087,9 +9087,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_8(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_SceneFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -9109,10 +9109,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_17
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_15
 
 // @f4 0x1412e1440
-namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16 {
 struct ScatterEntry
 {
     uint32_t key;
@@ -9129,11 +9129,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_9(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TerminalFragments(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -9144,9 +9144,9 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18(ScatterTable* ta
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem_9(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TerminalFragments(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -9166,10 +9166,10 @@ bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18(ScatterTable* ta
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_18
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_16
 
 // @f4 0x1412e1590
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_10 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_10 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9180,30 +9180,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BeginEndFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_10(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_10(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(map);
+        BSTScatterTableBase_Rehash_BeginEndFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_10
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_10
 
 // @f4 0x1412e1620
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_11 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_11 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9214,30 +9214,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_11(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_11(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_2(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptFragmentSystem(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_2(map);
+        BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_11
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_11
 
 // @f4 0x1412e16b0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_12 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_12 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9248,30 +9248,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_Fragment(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_12(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_12(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_3(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_2(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_3(map);
+        BSTScatterTableBase_Rehash_Fragment(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_12
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_12
 
 // @f4 0x1412e1740
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_13 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_13 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9282,30 +9282,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_PackageFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_13(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_13(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_4(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_3(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_4(map);
+        BSTScatterTableBase_Rehash_PackageFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_13
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_13
 
 // @f4 0x1412e17d0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_14 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_14 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9316,30 +9316,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_PerkFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_14(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_14(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_5(map);
+        BSTScatterTableBase_Rehash_PerkFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_14
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_14
 
 // @f4 0x1412e1860
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_15 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_15 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9350,30 +9350,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_QuestFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_15(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_15(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_6(map);
+        BSTScatterTableBase_Rehash_QuestFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_15
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_15
 
 // @f4 0x1412e18f0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_16 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_16 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9384,30 +9384,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_7(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_7(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_QuestStageFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_16(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_16(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_7(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_6(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_7(map);
+        BSTScatterTableBase_Rehash_QuestStageFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_16
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_16
 
 // @f4 0x1412e1980
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_17 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_17 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9418,30 +9418,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_SceneFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_17(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_17(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_8(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_7(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_8(map);
+        BSTScatterTableBase_Rehash_SceneFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_17
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_17
 
 // @f4 0x1412e1a10
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_18 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_18 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -9452,27 +9452,27 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_TerminalFragments(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_18(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_18(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem_9(map);
+        BSTScatterTableBase_Rehash_TerminalFragments(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGameScriptFragmentSystem_18
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BGSGameScriptFragmentSystem_18
 
 // @f4 0x142ad25d0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem {
@@ -9492,7 +9492,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptFragmentSystem()
 
 // @f4 0x142ad2600
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptFragmentSystem[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -9500,7 +9500,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptFragmentSystem, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptFragmentSystem, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptFragmentSystem
@@ -9543,7 +9543,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptFragmentSystem()
 
 // @f4 0x142ad2690
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -9551,7 +9551,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmen
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptFragmentSystem

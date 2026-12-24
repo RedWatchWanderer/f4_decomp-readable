@@ -8,7 +8,7 @@
 #include <intrin.h>
 
 // @f4 0x141bae200
-namespace ns_NiFrustum_ctor_bool {
+namespace ns_NiFrustum_ctor {
 // src: REASONED initializes selected object fields from the argument and defaults.
 uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t value) {
     fields[24] = value;
@@ -17,10 +17,10 @@ uint8_t* InitializeFieldsFromArgumentAt18And0And8And10(uint8_t* fields, uint8_t 
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     return fields;
 }
-}   // namespace ns_NiFrustum_ctor_bool
+}   // namespace ns_NiFrustum_ctor
 
 // @f4 0x141bae220
-namespace ns_NiFrustum_ctor_float_float_float_float_float_float_bool {
+namespace ns_NiFrustum_ctor_float {
 struct Result
 {
     float value000;
@@ -32,7 +32,7 @@ struct Result
     uint8_t value018;
 };
 
-Result* NiFrustum_ctor_float_float_float_float_float_float_bool(Result* object, float value000, float value004, float value008, float value00c, float value010, float value014, uint8_t value018)
+Result* NiFrustum_ctor_float(Result* object, float value000, float value004, float value008, float value00c, float value010, float value014, uint8_t value018)
 {
     object->value000 = value000;
     object->value004 = value004;
@@ -43,4 +43,4 @@ Result* NiFrustum_ctor_float_float_float_float_float_float_bool(Result* object, 
     object->value018 = value018;
     return object;
 }
-}   // namespace ns_NiFrustum_ctor_float_float_float_float_float_float_bool
+}   // namespace ns_NiFrustum_ctor_float

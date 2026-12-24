@@ -14,7 +14,7 @@ namespace ns_NiPSysData_CreateClone {
 // NiPSysData::CreateClone (vtable slot 26): makes a new particle-system data
 // object on the game heap (memory context 0x3E) and copies the members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct NiObject;
 struct NiCloningProcess;
@@ -41,8 +41,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysData_CreateClone
 {
-	explicit ContextSave_NiPSysData_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysData_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -132,11 +132,11 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -196,7 +196,7 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-extern void NiFree_void(uint64_t);
+extern void NiFree_NiMemoryDefines(uint64_t);
 extern void NiParticlesData_dtor(uint64_t);
 
 void NiPSysData_dtor(uint64_t *argument1)
@@ -209,7 +209,7 @@ void NiPSysData_dtor(uint64_t *argument1)
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
-  NiFree_void((uint64_t)(argument1[0x13]));
+  NiFree_NiMemoryDefines((uint64_t)(argument1[0x13]));
   NiParticlesData_dtor((uint64_t)(argument1));
   return;
 }
@@ -243,12 +243,12 @@ void NiPSysData_Replace(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x141c64390
 namespace ns_NiPSysData_ReplaceRotationSpeeds {
-uint64_t NiFree_void(uint64_t);
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 uint64_t NiPSysData_ReplaceRotationSpeeds(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x98);
-    const uint64_t callResult1 = NiFree_void(value1);
+    const uint64_t callResult1 = NiFree_NiMemoryDefines(value1);
     *reinterpret_cast<uint64_t*>(arg1 + 0x98) = arg2;
     return callResult1;
 }
@@ -342,7 +342,7 @@ public:
     }
 };
 
-extern "C" const NiPoint3 NiPoint3_ZERO_2;  // Zero position.
+extern "C" const NiPoint3 NiPoint3_ZERO;  // Zero position.
 
 class NiParticlesData {
 public:
@@ -431,7 +431,7 @@ void NiPSysData::ResolveAddedParticles() {
             m_usActive = index;
 
         for (unsigned int position = m_usAddedParticlesBase; position < m_usActive; ++position)
-            m_pkVertex[position] = NiPoint3_ZERO_2;
+            m_pkVertex[position] = NiPoint3_ZERO;
     } else {
         m_usActive += m_usNumAddedParticles;
     }
@@ -441,7 +441,7 @@ void NiPSysData::ResolveAddedParticles() {
 }   // namespace ns_NiPSysData_ResolveAddedParticles
 
 // @f4 0x141c645a0
-namespace ns_NiPSysData_ctor_void {
+namespace ns_NiPSysData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -462,7 +462,7 @@ Object* NiPSysData_ctor(Object* apThis)
 	apThis->ua0 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysData_ctor_void
+}   // namespace ns_NiPSysData_ctor
 
 // @f4 0x141c645e0
 namespace ns_CreateNS_NiPSysData_Create {

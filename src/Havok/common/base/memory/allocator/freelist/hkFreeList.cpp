@@ -3,6 +3,281 @@
 #include "hkPlanarPrelude.h"
 #include <windows.h>
 #include <cstdint>
+#include <Windows.h>
+
+// @f4 0x1419e8d00
+namespace ns_hkFreeList_ctor {
+class hkMemoryAllocator;
+
+class hkFreeList
+{
+public:
+    hkFreeList(unsigned __int64 elementSize, unsigned __int64 align, unsigned __int64 blockSize, hkMemoryAllocator* elementAllocator, hkMemoryAllocator* blockAllocator);
+protected:
+    void _init(unsigned __int64 elementSize, unsigned __int64 align, unsigned __int64 blockSize, hkMemoryAllocator* elementAllocator, hkMemoryAllocator* blockAllocator);
+};
+
+// src: PC_PDB_2019 0x1419e8d00
+hkFreeList::hkFreeList(unsigned __int64 elementSize, unsigned __int64 align, unsigned __int64 blockSize, hkMemoryAllocator* elementAllocator, hkMemoryAllocator* blockAllocator)
+{
+    _init(elementSize, align, blockSize, elementAllocator, blockAllocator);
+}
+}   // namespace ns_hkFreeList_ctor
+
+// @f4 0x1419e8d80
+namespace ns_hkFreeList_init {
+class hkFreeList;
+class hkMemoryAllocator;
+
+class hkFreeList
+{
+public:
+    // src: PC_PDB_2019 0x1419e8dd0
+    void freeAllMemory();
+    // src: PC_PDB_2019 0x1419e8d80
+    void init(unsigned __int64, unsigned __int64, unsigned __int64, hkMemoryAllocator*, hkMemoryAllocator*);
+protected:
+    // src: PC_PDB_2019 0x1419e9870
+    void _init(unsigned __int64, unsigned __int64, unsigned __int64, hkMemoryAllocator*, hkMemoryAllocator*);
+};
+
+// src: PC_PDB_2019 0x1419e8d80 (function name)
+// src: PDB 1.10.155 (parameter names)
+void hkFreeList::init(unsigned __int64 elementSize, unsigned __int64 align, unsigned __int64 blockSize, hkMemoryAllocator* elementAllocator, hkMemoryAllocator* blockAllocator)
+{
+    freeAllMemory();
+    _init(elementSize, align, blockSize, elementAllocator, blockAllocator);
+}
+}   // namespace ns_hkFreeList_init
+
+// @f4 0x1419e8dd0
+namespace ns_hkFreeList_freeAllMemory {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    void* m10; // +0x10
+    void* m18; // +0x18
+    void* m20; // +0x20
+    void* m28; // +0x28
+    uint8_t pad30[0x10];
+    void* m40; // +0x40
+    void* m48; // +0x48
+    uint8_t pad50[0x10];
+    void* m60; // +0x60
+    void* m68; // +0x68
+};
+
+void hkFreeList_freeBlocks(Object*, void*);
+
+void hkFreeList_freeAllMemory(Object* apArg1)
+{
+    hkFreeList_freeBlocks(apArg1, apArg1->m18);
+    void* value = apArg1->m20;
+    apArg1->m18 = 0;
+    hkFreeList_freeBlocks(apArg1, value);
+    apArg1->m20 = 0;
+    apArg1->m0 = 0;
+    apArg1->m28 = 0;
+    apArg1->m68 = 0;
+    apArg1->m60 = 0;
+    apArg1->m40 = 0;
+    apArg1->m48 = 0;
+    apArg1->m10 = 0;
+}
+}   // namespace ns_hkFreeList_freeAllMemory
+
+// @f4 0x1419e8e30
+namespace ns_hkFreeList_freeAll {
+void hkFreeList_freeAll(uint64_t *argument1)
+{
+  int64_t *value1;
+  int64_t value2;
+  uint64_t value3;
+
+  argument1[0xd] = argument1[0xc];
+  value1 = (int64_t *)argument1[3];
+  if (value1 != (int64_t *)0x0) {
+    *argument1 = 0;
+    value2 = *value1;
+    while (value2 != 0) {
+      value1 = (int64_t *)*value1;
+      value2 = *value1;
+    }
+    *value1 = argument1[4];
+    value3 = argument1[3];
+    argument1[3] = 0;
+    argument1[8] = 0;
+    argument1[9] = 0;
+    argument1[2] = 0;
+    argument1[4] = value3;
+  }
+  return;
+}
+}   // namespace ns_hkFreeList_freeAll
+
+// @f4 0x1419e8e80
+namespace ns_hkFreeList_getMemoryStatistics {
+struct Source {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+};
+
+struct Result {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+};
+
+uint64_t hkFreeList_calculateBlockAllocatedSize(Source* source, uint64_t value);
+
+void hkFreeList_getMemoryStatistics(Source* source, Result* result)
+{
+    result->unk00 = hkFreeList_calculateBlockAllocatedSize(source, source->unk20) + hkFreeList_calculateBlockAllocatedSize(source, source->unk18);
+    uint64_t offset = source->unk68;
+    uint64_t scale = source->unk08;
+    uint64_t span = source->unk60;
+    uint64_t product = scale * offset;
+    result->unk18 = product;
+    uint64_t remaining = span - offset;
+    uint64_t scaledRemaining = remaining * source->unk08;
+    result->unk08 = scaledRemaining;
+    uint64_t finalScale = source->unk08;
+    result->unk20 = product;
+    result->unk28 = finalScale;
+}
+}   // namespace ns_hkFreeList_getMemoryStatistics
+
+// @f4 0x1419e8f00
+namespace ns_hkFreeList_findGarbage {
+class hkFreeList
+{
+public:
+    struct Element
+    {
+        Element* m_next;
+    };
+
+    struct Block
+    {
+        Block* m_next;
+        hkUint8* m_elementsAlloc;
+        hkUint8* m_elements;
+        hk_size_t m_numElements;
+    };
+
+    int findGarbage();
+
+protected:
+    void _moveTopToFree();
+
+    Element* m_free;
+    hk_size_t m_elementSize;
+    Block* m_lastIncrementalBlock;
+    Block* m_activeBlocks;
+    Block* m_freeBlocks;
+    hk_size_t m_blockSize;
+    hk_size_t m_align;
+    hk_size_t m_numBlockElements;
+    hkUint8* m_top;
+    hkUint8* m_blockEnd;
+    hkMemoryAllocator* m_elementAllocator;
+    hkMemoryAllocator* m_blockAllocator;
+    hk_size_t m_totalNumElements;
+    hk_size_t m_numFreeElements;
+};
+
+// hkAlgorithm::sortList<hkFreeList::Element>
+hkFreeList::Element* hkAlgorithm_sortList_hkFreeList_Element(hkFreeList::Element* head);
+
+hkFreeList::Block* _sortByAllocationAddress(hkFreeList::Block* blocks);
+
+// src: PC_PDB_2019 0x1419e8f00
+int hkFreeList::findGarbage()
+{
+    if (!m_activeBlocks)
+    {
+        return 0;
+    }
+
+    // Sort the blocks and the free elements by address, so they can be walked together
+    m_activeBlocks = _sortByAllocationAddress(m_activeBlocks);
+    _moveTopToFree();
+    m_free = hkAlgorithm_sortList_hkFreeList_Element(m_free);
+
+    // Dummy list heads, so the first block and element unlink like the rest
+    Block activeBlocksHead;
+    activeBlocksHead.m_next = m_activeBlocks;
+    Element freeElementsHead;
+    freeElementsHead.m_next = m_free;
+
+    Block* prevBlock = &activeBlocksHead;
+    Element* prevElement = &freeElementsHead;
+
+    int numFreeBlocks = 0;
+    Element* cur = freeElementsHead.m_next;
+    Block* block = activeBlocksHead.m_next;
+    while (block)
+    {
+        hkUint8* start = block->m_elements;
+        hkUint8* end = start + block->m_numElements * m_elementSize;
+
+        // Count how many consecutive free elements start the block
+        while (start == (hkUint8*)cur && start < end)
+        {
+            cur = cur->m_next;
+            start += m_elementSize;
+        }
+
+        if (start == end)
+        {
+            // Every element is free: move the block to the free block list, and drop its elements
+            prevBlock->m_next = block->m_next;
+            numFreeBlocks++;
+            block->m_next = m_freeBlocks;
+            m_freeBlocks = block;
+            block = prevBlock->m_next;
+            prevElement->m_next = cur;
+        }
+        else
+        {
+            // Skip the free elements that are in this block
+            while (cur && (hkUint8*)cur < end)
+            {
+                cur = cur->m_next;
+            }
+            while (prevElement->m_next != cur)
+            {
+                prevElement = prevElement->m_next;
+            }
+            prevBlock = block;
+            block = block->m_next;
+        }
+    }
+
+    m_free = freeElementsHead.m_next;
+    m_activeBlocks = activeBlocksHead.m_next;
+    m_lastIncrementalBlock = nullptr;
+    return numFreeBlocks;
+}
+}   // namespace ns_hkFreeList_findGarbage
 
 // @f4 0x1419e9010
 namespace ns_hkFreeList_incrementalFindGarbage {
@@ -511,7 +786,7 @@ int64_t hkFreeList_calcNumFreeElements(uint64_t *argument1)
 }   // namespace ns_hkFreeList_calcNumFreeElements
 
 // @f4 0x1419e9690
-namespace ns_hkFreeList_calcTotalNumElements_void {
+namespace ns_hkFreeList_calcTotalNumElements {
 // src: PC_PDB_2019 0x1419e9690
 // hkFreeList::_calcTotalNumElements
 // Returns the number of elements held by the free list: the elements of its
@@ -540,10 +815,10 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 {
     return _calcTotalNumElements(m_freeBlocks) + _calcTotalNumElements(m_activeBlocks);
 }
-}   // namespace ns_hkFreeList_calcTotalNumElements_void
+}   // namespace ns_hkFreeList_calcTotalNumElements
 
 // @f4 0x1419e96d0
-namespace ns_hkFreeList_calcTotalNumElements_hkFreeList_Block {
+namespace ns_hkFreeList_calcTotalNumElements_Block {
 int64_t hkFreeList_calcTotalNumElements(uint64_t *argument1)
 {
   int64_t value1;
@@ -554,7 +829,7 @@ int64_t hkFreeList_calcTotalNumElements(uint64_t *argument1)
   }
   return value1;
 }
-}   // namespace ns_hkFreeList_calcTotalNumElements_hkFreeList_Block
+}   // namespace ns_hkFreeList_calcTotalNumElements_Block
 
 // @f4 0x1419e9700
 namespace ns_hkFreeList_freeBlocks {
@@ -669,7 +944,7 @@ size_t hkFreeList::_calculateBlockAllocatedSize(Block* cur) const
 }   // namespace ns_hkFreeList_calculateBlockAllocatedSize
 
 // @f4 0x1419e9870
-namespace ns_hkFreeList_init_hkFreeList_2 {
+namespace ns_hkFreeList_init_2 {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 struct Allocator
@@ -721,7 +996,7 @@ void hkFreeList_init(Allocator* allocator, uint64_t start, uint64_t end, uint64_
     allocator->alignment = align;
     allocator->unk38 = size / align;
 }
-}   // namespace ns_hkFreeList_init_hkFreeList_2
+}   // namespace ns_hkFreeList_init_2
 
 // @f4 0x1419e9920
 namespace ns_hkFreeList_walkMemoryBlockList {
@@ -1107,3 +1382,184 @@ namespace hkAlgorithm
 template void hkAlgorithm::quickSortRecursive<hkFreeList::Element*, hkBool (*)(const hkFreeList::Element*, const hkFreeList::Element*)>(
     hkFreeList::Element** pArr, int d, int h, hkBool (*cmpLess)(const hkFreeList::Element*, const hkFreeList::Element*));
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkFreeList
+
+// @f4 0x1419ea030
+namespace ns_hkAlgorithm_sortList_hkFreeList_Block {
+void hkAlgorithm_sortList();
+
+void hkAlgorithm_sortList_hkFreeList_Block(void)
+{
+    hkAlgorithm_sortList();
+    return;
+}
+}   // namespace ns_hkAlgorithm_sortList_hkFreeList_Block
+
+// @f4 0x1419ea040
+namespace ns_hkAlgorithm_sortList_hkFreeList_Element {
+void hkAlgorithm_sortList();
+
+void hkAlgorithm_sortList_hkFreeList_Element(void)
+{
+    hkAlgorithm_sortList();
+    return;
+}
+}   // namespace ns_hkAlgorithm_sortList_hkFreeList_Element
+
+// @f4 0x1419ea050
+namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor {
+// src: PC_PDB_2019 0x1419ea050
+//
+// hkEnum<enum hkMemorySnapshot::StatusBits, signed char>::hkEnum
+// Stores the enum value into the single-byte storage field and returns this.
+
+namespace hkMemorySnapshot {
+    enum StatusBits : signed char {
+        STATUS_NONE = 0
+    };
+}
+
+struct hkEnumStorage {
+    char m_storage;
+};
+
+hkEnumStorage* hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor(hkEnumStorage* self, hkMemorySnapshot::StatusBits e) {
+    self->m_storage = static_cast<char>(e);
+    return self;
+}
+}   // namespace ns_hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor
+
+// @f4 0x1419ea060
+namespace ns_hkFixedArray_hkFreeList_Element_ctor {
+// src: PC_PDB_2019 0x1419ea060  hkFixedArray<hkFreeList::Element*>::hkFixedArray<hkFreeList::Element*>()
+struct hkFixedArray_hkFreeList_Element_ctor
+{
+    hkFixedArray_hkFreeList_Element_ctor();
+};
+
+hkFixedArray_hkFreeList_Element_ctor::hkFixedArray_hkFreeList_Element_ctor()
+{
+}
+}   // namespace ns_hkFixedArray_hkFreeList_Element_ctor
+
+// @f4 0x1419ea070
+namespace ns_hkLocalBuffer_hkFreeList_Element_ctor {
+extern DWORD hkMemoryRouter_s_memoryRouter;
+
+class hkLifoAllocator
+{
+public:
+    class Implementation;
+    Implementation* m_impl;
+    void* m_slabAllocator;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+
+protected:
+    void* allocateFromNewSlab(int numBytes);
+
+public:
+    char* blockAlloc(int numBytes)
+    {
+        char* p = m_cur;
+        char* end = p + numBytes;
+        if (numBytes > m_slabSize || end > m_end)
+            return static_cast<char*>(allocateFromNewSlab(numBytes));
+        m_cur = end;
+        return p;
+    }
+};
+
+template <typename T>
+class hkFixedArray
+{
+protected:
+    T* m_data;
+    int m_size;
+};
+
+template <typename T>
+class hkLocalBuffer : public hkFixedArray<T>
+{
+public:
+    hkLocalBuffer(int capacity, const char* what);
+};
+
+class hkFreeList { public: struct Element; };
+
+// src: PC_PDB_2019 0x1419ea070
+template <>
+hkLocalBuffer<hkFreeList::Element*>::hkLocalBuffer(int capacity, const char*)
+{
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (capacity * static_cast<int>(sizeof(hkFreeList::Element*)) + 127) & ~127;
+    m_data = reinterpret_cast<hkFreeList::Element**>(allocator->blockAlloc(numBytes));
+    m_size = capacity;
+}
+}   // namespace ns_hkLocalBuffer_hkFreeList_Element_ctor
+
+// @f4 0x1419ea0e0
+namespace ns_hkLocalBuffer_hkFreeList_Element_dtor {
+extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
+
+// src: PC_PDB_2019 0x1419ea0e0
+extern unsigned int hkMemoryRouter_s_memoryRouter;
+
+class hkLifoAllocator
+{
+public:
+	static void free(void* p, int numBytes)
+	{
+		int iSize = (numBytes + 0x7F) & ~0x7F;
+		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+		int iSize16 = (iSize + 0xF) & ~0xF;
+		if (iSize <= pAlloc->m_iBlockSize
+			&& (char*)p + iSize16 == pAlloc->m_pCur
+			&& pAlloc->m_pBlockStart != p)
+		{
+			pAlloc->m_pCur = (char*)p;
+			return;
+		}
+		pAlloc->slowBlockFree(p, iSize16);
+	}
+
+	char m_pad0[0x10];
+	int m_iBlockSize;
+	char m_pad1[4];
+	char* m_pCur;
+	char m_pad2[8];
+	void* m_pBlockStart;
+
+protected:
+	void slowBlockFree(void* p, int numBytes);
+};
+
+struct Elem
+{
+	char m_pad[8];
+};
+
+template <typename T>
+class hkLocalBuffer
+{
+public:
+	T* m_pData;
+	int m_iSize;
+
+	~hkLocalBuffer()
+	{
+		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+	}
+};
+
+template class hkLocalBuffer<Elem>;
+}   // namespace ns_hkLocalBuffer_hkFreeList_Element_dtor
+
+// @f4 0x1419ea1b0
+namespace ns_hkFreeList_compareElements {
+bool* hkFreeList_compareElements(bool* result, uint64_t left, uint64_t right)
+{
+    *result = left < right;
+    return result;
+}
+}   // namespace ns_hkFreeList_compareElements

@@ -376,7 +376,7 @@ namespace UserEvents
     const BSFixedString& QRTrigger();   // src: PC_PDB_2019 0x1409f5c70
 }
 
-extern InspectModeRepeatHandler InputRepeatHandler_2;   // the repeat handler
+extern InspectModeRepeatHandler InputRepeatHandler;   // the repeat handler
 extern bool InspectModeRepeatHandler_ShouldHandleEvent(InspectModeRepeatHandler* apHandler, const ButtonEvent* apEvent);
 extern SettingT<INISettingCollection> fInspectModeZoomDelta;        // src: PC_PDB_2019 0x14377d6c8
 extern SettingT<INISettingCollection> fInspectModeMaxZoomDistance;  // src: PC_PDB_2019 0x14377d6e0
@@ -389,10 +389,10 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
     if (InspectMode)
     {
         ForwardEventTo3D(apEvent);
-        if (InspectModeRepeatHandler_ShouldHandleEvent(&InputRepeatHandler_2, apEvent))
+        if (InspectModeRepeatHandler_ShouldHandleEvent(&InputRepeatHandler, apEvent))
         {
-            InputRepeatHandler_2.HandleEvent(apEvent);
-            if (apEvent->unk24 == 2 && InputRepeatHandler_2.unk020 && InputRepeatHandler_2.unk018)
+            InputRepeatHandler.HandleEvent(apEvent);
+            if (apEvent->unk24 == 2 && InputRepeatHandler.unk020 && InputRepeatHandler.unk018)
             {
                 if (*apEvent->GetUserEvent() == UserEvents::QLTrigger())
                 {

@@ -29,7 +29,7 @@ bool NavMeshSearchFitSphere_IsGoalNode(uint8_t *self,uint8_t *a1)
     v1 = false;
     if (*(uint8_t **)(self + 0x198) != (uint8_t *)0x0) {
         v2 = ((::BSPathingAvoidNodeArray *)(*(uint8_t **)(self + 0x198)))->GetCostForPoint(*(::NiPoint3 const *)((uint8_t *)s38));
-        if (0.0f < v2) goto LAB_1407861aa;
+        if (0.0f < v2) goto LAB;
     }
     if (self[0x1a0] != (uint8_t)0x0) {
         v1 = ((::BSPathing *)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS))->CheckSphere(*(::BSPathingLocation *)(s38), *(float *)(self + 0x178), (uint8_t)self[0x1a1]);
@@ -39,12 +39,12 @@ bool NavMeshSearchFitSphere_IsGoalNode(uint8_t *self,uint8_t *a1)
             v1 = ((::BSPathing *)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS))->CheckSphereNoWater(*(::BSPathingLocation *)(s38), *(float *)(self + 0x178), (uint8_t)self[0x1a1]) ;
             if (v1) {
                 v1 = true;
-                goto LAB_1407861aa;
+                goto LAB;
             }
         }
         v1 = false;
     }
-LAB_1407861aa:
+LAB:
     BSPathingLocation_dtor(s38);
     return v1;
 }

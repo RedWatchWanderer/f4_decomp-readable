@@ -545,7 +545,7 @@ private:
 extern bool HasLockedExtraDataType9(void* apCell);
 extern bool TESObjectREFR_GetRefPersists(TESObjectREFR* apRef);
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 extern bool bUseCombinedObjects_uValue_str;
 extern BSSpinLock AddRefLock;
@@ -553,10 +553,10 @@ extern NiPointer<PlayerCharacter> pPlayer;
 extern ShadowSceneNode* BSShaderManager_St;
 extern BGSLoadedReferenceCollection* pLoadedReferenceCollection;
 extern TES* tes;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_69;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern QueuedCellAttachManager* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern BSNonReentrantSpinLock TESObjectCELL_AutoWaterListLock;
 extern BSSimpleList<ObjectRefHandle> TESObjectCELL_AutoWaterReflectList;
@@ -564,11 +564,11 @@ extern BSSimpleList<ObjectRefHandle> TESObjectCELL_AutoWaterReflectList;
 struct AutoMemContext {
     unsigned int uiOld;
     AutoMemContext(MEM_CONTEXT aeCtx) {
-        uiOld = etMemContextS_2;
-        etMemContextS_2 = static_cast<unsigned int>(aeCtx);
+        uiOld = etMemContextS;
+        etMemContextS = static_cast<unsigned int>(aeCtx);
     }
     ~AutoMemContext() {
-        etMemContextS_2 = uiOld;
+        etMemContextS = uiOld;
     }
 };
 
@@ -687,7 +687,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         bool attachNow = tes->IsCellLoaded(this, false) && cCellState != 3;
         if (attachNow || cCellState == 2) {
             Actor* pActor = apRef->AsActor();
-            if (pActor && !pActor->GetEditorDead() && pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false)) {
+            if (pActor && !pActor->GetEditorDead() && pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false)) {
                 pActor->InitInventoryIfRequired(!pActor->GetRefRespawns());
             }
         }
@@ -704,17 +704,17 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
                             pActor->MovetoHigh();
                         }
                     }
-                    ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_14; pLoader->QueueReference(apRef, tes->GetCellPriority(this, 0), false);
+                    ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader; pLoader->QueueReference(apRef, tes->GetCellPriority(this, 0), false);
                     goto done_attach;
                 }
             }
             if (apRef->AsActor() && apRef != TESObjectREFR::pPlayerRefr) {
-                BSTSingletonSDMBase_pinstanceS_15->AddActorToTempChangeList(apRef->AsActor());
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(apRef->AsActor());
             }
         done_attach:
             ;
         } else {
-            BSTSingletonSDMBase_pinstanceS_69->UnqueueAttach(*apRef);
+            BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager->UnqueueAttach(*apRef);
             if (apRef->AsActor() && !pPlayer->IsSleepingorResting()) {
                 if (!(apRef->Get3D())) {
                     apRef->Set3D(0, true);
@@ -731,7 +731,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
             AddSkyActorRef(pActor);
         }
         if (HasLockedExtraDataType9(this)) {
-            BSTSingletonSDMBase_pinstanceS_15->AddActorToTempChangeList(pActor);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToTempChangeList(pActor);
         }
     }
 

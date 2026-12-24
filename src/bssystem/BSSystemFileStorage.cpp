@@ -11,7 +11,7 @@ namespace ns_BSSystemFileStorage_ctor {
 // do: read for access modes 0/1, write for modes 1/2, and whether the open succeeded (no error bits set).
 
 class BSSystemFile;
-BSSystemFile* BSSystemFile_ctor_BSSystemFile(BSSystemFile* file, const char* path, uint32_t accessMode, uint32_t openMode,
+BSSystemFile* BSSystemFile_ctor_char(BSSystemFile* file, const char* path, uint32_t accessMode, uint32_t openMode,
                             bool truncate, size_t bufferSize, bool unknown) throw();
 
 class BSSystemFile
@@ -20,7 +20,7 @@ public:
     BSSystemFile(const char* path, uint32_t accessMode, uint32_t openMode, bool truncate, size_t bufferSize,
                  bool unknown)
     {
-        BSSystemFile_ctor_BSSystemFile(this, path, accessMode, openMode, truncate, bufferSize, unknown);
+        BSSystemFile_ctor_char(this, path, accessMode, openMode, truncate, bufferSize, unknown);
     }
 
     uint32_t flags;   // 00: error code in the low 30 bits

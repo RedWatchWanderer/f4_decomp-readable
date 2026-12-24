@@ -106,7 +106,7 @@ private:
 };
 
 // The VATS singleton's instance pointer (a function static of its singleton base in the game).
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 // Two float values in the game's static data: the longest a deferred record may wait before its limb is forced hidden
 // (the first normally, the second while VATS plays back).
 extern float fExplodeLimbRemovalDelay_uValue_str;
@@ -118,7 +118,7 @@ void AIProcess::UpdateDeferredHideDismemberedLimbs(Actor* apActor, float afDelta
 {
     if (pMiddleHigh)
     {
-        float fMaxWait = (BSTSingletonSDMBase_pinstanceS_57->GetMode() == VATS::VATS_PLAYBACK) ? fExplodeLimbRemovalDelayVATS_uValue_str : fExplodeLimbRemovalDelay_uValue_str;
+        float fMaxWait = (BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == VATS::VATS_PLAYBACK) ? fExplodeLimbRemovalDelayVATS_uValue_str : fExplodeLimbRemovalDelay_uValue_str;
         DeferredHideLimb* pPrevious = 0;
         DeferredHideLimb* pCurrent = pMiddleHigh->pHeadDeferredHideLimb;
         while (pCurrent)

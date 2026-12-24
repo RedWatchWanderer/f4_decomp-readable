@@ -650,7 +650,7 @@ RenderBufferManager::CreateTempRenderTarget(const ImageSize& size)
 
 // @f4 0x14233dcd0
 #pragma push_macro("SF_NOVTABLE")
-namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget_Render_BufferGeneric_2 {
+namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget {
 // __declspec(novtable) (spelled as a macro so the lint sees these as class bodies)
 #define SF_NOVTABLE __declspec(novtable)
 
@@ -892,5 +892,5 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget_Render_BufferGeneric_2
+}   // namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_createRenderTarget
 #pragma pop_macro("SF_NOVTABLE")

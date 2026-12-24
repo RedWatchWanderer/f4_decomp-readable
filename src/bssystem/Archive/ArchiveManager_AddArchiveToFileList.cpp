@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct CRITICAL_SECTION {
     uint8_t ucData[0x28];
@@ -17,11 +17,11 @@ extern "C" {
 struct AutoMemContext {
     uint32_t uiOldContext;
     AutoMemContext(uint32_t auiContext) {
-        uiOldContext = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiOldContext = etMemContextS;
+        etMemContextS = auiContext;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = uiOldContext;
+        etMemContextS = uiOldContext;
     }
 };
 

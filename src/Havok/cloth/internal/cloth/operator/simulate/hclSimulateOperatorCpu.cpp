@@ -1,7 +1,58 @@
 // Functions of Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "havok_base.h"
 #include <intrin.h>
+#include <emmintrin.h>
+
+// @f4 0x141ebcdc0
+namespace ns_hclSimulateOperator_ctor_hclSimulateOperatorCpu {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    unsigned char m10; // +0x10
+    uint8_t pad11[0x7];
+    int m18; // +0x18
+    uint8_t pad1c[0x4];
+    int m20; // +0x20
+    int m24; // +0x24
+    int m28; // +0x28
+    uint8_t pad2c[0x4];
+    void* m30; // +0x30
+    int m38; // +0x38
+    unsigned int m3c; // +0x3c
+    unsigned char m40; // +0x40
+};
+
+extern unsigned char hclOperator_vftable[];
+extern unsigned char hclSimulateOperator_vftable[];
+void hkStringPtr_ctor_char(void*, int);
+void hkStringPtr_operator_assign_char(void*, const char*);
+
+void* hclSimulateOperator_ctor(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m0 = hclOperator_vftable;
+    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    apArg1->m18 = 1;
+    apArg1->m24 = 1;
+    (&apArg1->m28)[0] = 2;
+    apArg1->m0 = hclSimulateOperator_vftable;
+    apArg1->m20 = 0;
+    apArg1->m30 = 0;
+    apArg1->m38 = 0;
+    (&apArg1->m3c)[0] = 0x80000000;
+    apArg1->m40 = 0;
+    hkStringPtr_operator_assign_char(&apArg1->m10, "Simulate");
+    return apArg1;
+}
+}   // namespace ns_hclSimulateOperator_ctor_hclSimulateOperatorCpu
 
 // @f4 0x141ebd500
 namespace ns_hclSimulateOperator_spuElfsSupported {
@@ -17,7 +68,7 @@ unsigned int hclSimulateOperator_spuElfsSupported(const hclSimulateOperator*)
 namespace ns_hclSimulateOperator_spuSupported {
 extern "C" uint8_t HK_flyingcolors_cloth_hclSimulateOperatorCpu;
 
-extern "C" void hclProcessFlyingColors_hclSimulateOperatorCpu(uint8_t* flag);
+extern "C" void hclProcessFlyingColors(uint8_t* flag);
 
 struct Item;
 
@@ -91,7 +142,7 @@ BoolResult Operator::hclSimulateOperator_spuSupported(const ClothInstance* cloth
 
     if (HK_flyingcolors_cloth_hclSimulateOperatorCpu == 0)
     {
-        hclProcessFlyingColors_hclSimulateOperatorCpu(&HK_flyingcolors_cloth_hclSimulateOperatorCpu);
+        hclProcessFlyingColors(&HK_flyingcolors_cloth_hclSimulateOperatorCpu);
         if (HK_flyingcolors_cloth_hclSimulateOperatorCpu == 0)
         {
             result.value = 0;
@@ -520,6 +571,243 @@ unsigned int hclSimulateOperator::_prepareOperatorTempMemory(const hclClothInsta
 }
 }   // namespace ns_hclSimulateOperator_prepareOperatorTempMemory
 
+// @f4 0x141ebe610
+#pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hclSimulateOperator_updateNormalsCpu {
+#define HK_DISABLE_ALL_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+class hkMonitorStream
+{
+public:
+	struct TimerCommand
+	{
+		const char* m_commandAndMonitor;
+		hkUint32 m_time0;
+		hkUint32 m_time1;
+	};
+	bool memoryAvailable() const { return m_end < m_capacityMinus16; }
+	void timerCommand(const char* name)
+	{
+		if (memoryAvailable())
+		{
+			TimerCommand* h = m_end;
+			h->m_commandAndMonitor = name;
+			h->m_time0 = (hkUint32)__rdtsc();
+			m_end = h + 1;
+		}
+	}
+	TimerCommand* m_start;
+	TimerCommand* m_end;
+	TimerCommand* m_capacity;
+	TimerCommand* m_capacityMinus16;
+};
+
+extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+
+struct hclSimClothDataParticleData
+{
+	float m_mass;
+	float m_invMass;
+	float m_radius;
+	float m_friction;
+};
+
+class hclSimClothData : public hkReferencedObject
+{
+public:
+	uint64_t unk10;
+	uint64_t unk18;
+	uint64_t unk20;
+	uint64_t unk28;
+	uint64_t unk30;
+	hkArray<hclSimClothDataParticleData> m_particleDatas;
+	hkArray<hkUint16> m_fixedParticles;
+	hkArray<hkUint16> m_triangleIndices;
+	hkArray<hkUint8> m_triangleFlips;
+};
+
+class hclSimClothInstance : public hkReferencedObject
+{
+public:
+	const hclSimClothData* m_simClothData;
+	hkArray<hkVector4f> m_particlePositions;
+	hkArray<hkVector4f> m_particlePositionsPrevious;
+	hkArray<hkVector4f> m_particleNormals;
+};
+
+class hclSimulateOperator
+{
+public:
+	void _updateNormalsCpu(hclSimClothInstance* simClothInstance) const;
+};
+
+// src: PC_PDB_2019 0x141ebe610
+void hclSimulateOperator::_updateNormalsCpu(hclSimClothInstance* simClothInstance) const
+{
+	hkMonitorStream__m_instance.getData()->timerCommand("TtUpdate Sim Normals");
+	const hclSimClothData* simClothData = simClothInstance->m_simClothData;
+	hkVector4f* particlePositions = simClothInstance->m_particlePositions.begin();
+	const int numParticles = simClothData->m_particleDatas.getSize();
+	hkVector4f* particleNormals = simClothInstance->m_particleNormals.begin();
+	const int numTriangles = simClothData->m_triangleIndices.getSize() / 3;
+	hkString::memClear16(particleNormals, numParticles);
+	const hkUint8* triangleFlips = simClothData->m_triangleFlips.begin();
+	const hkUint16* triangleIndices = simClothData->m_triangleIndices.begin();
+	const int numBlocks = numTriangles >> 3;
+	for (int b = 0; b < numBlocks; b++)
+	{
+		hkVector4f four;
+		four.setAll(4.0f);
+		const hkUint16 a0 = triangleIndices[0];
+		const hkUint16 b0 = triangleIndices[1];
+		const hkUint16 c0 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a1 = triangleIndices[0];
+		const hkUint16 b1 = triangleIndices[1];
+		const hkUint16 c1 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a2 = triangleIndices[0];
+		const hkUint16 b2 = triangleIndices[1];
+		const hkUint16 c2 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a3 = triangleIndices[0];
+		const hkUint16 b3 = triangleIndices[1];
+		const hkUint16 c3 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a4 = triangleIndices[0];
+		const hkUint16 b4 = triangleIndices[1];
+		const hkUint16 c4 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a5 = triangleIndices[0];
+		const hkUint16 b5 = triangleIndices[1];
+		const hkUint16 c5 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a6 = triangleIndices[0];
+		const hkUint16 b6 = triangleIndices[1];
+		const hkUint16 c6 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkUint16 a7 = triangleIndices[0];
+		const hkUint16 b7 = triangleIndices[1];
+		const hkUint16 c7 = triangleIndices[2];
+		triangleIndices += 3;
+		const hkVector4f& pA0 = particlePositions[a0];
+		const hkVector4f& pA1 = particlePositions[a1];
+		const hkVector4f& pA2 = particlePositions[a2];
+		const hkVector4f& pA3 = particlePositions[a3];
+		const hkVector4f& pA4 = particlePositions[a4];
+		const hkVector4f& pA5 = particlePositions[a5];
+		const hkVector4f& pA6 = particlePositions[a6];
+		const hkVector4f& pA7 = particlePositions[a7];
+		hkVector4f e10; e10.setSub(particlePositions[b0], pA0);
+		hkVector4f e11; e11.setSub(particlePositions[b1], pA1);
+		hkVector4f e12; e12.setSub(particlePositions[b2], pA2);
+		hkVector4f e13; e13.setSub(particlePositions[b3], pA3);
+		hkVector4f e14; e14.setSub(particlePositions[b4], pA4);
+		hkVector4f e15; e15.setSub(particlePositions[b5], pA5);
+		hkVector4f e16; e16.setSub(particlePositions[b6], pA6);
+		hkVector4f e17; e17.setSub(particlePositions[b7], pA7);
+		hkVector4f e20; e20.setSub(particlePositions[c0], pA0);
+		hkVector4f e21; e21.setSub(particlePositions[c1], pA1);
+		hkVector4f e22; e22.setSub(particlePositions[c2], pA2);
+		hkVector4f e23; e23.setSub(particlePositions[c3], pA3);
+		hkVector4f e24; e24.setSub(particlePositions[c4], pA4);
+		hkVector4f e25; e25.setSub(particlePositions[c5], pA5);
+		hkVector4f e26; e26.setSub(particlePositions[c6], pA6);
+		hkVector4f e27; e27.setSub(particlePositions[c7], pA7);
+		hkVector4f n0; n0.setCross(e10, e20);
+		hkVector4f n1; n1.setCross(e11, e21);
+		hkVector4f n2; n2.setCross(e12, e22);
+		hkVector4f n3; n3.setCross(e13, e23);
+		hkVector4f n4; n4.setCross(e14, e24);
+		hkVector4f n5; n5.setCross(e15, e25);
+		hkVector4f n6; n6.setCross(e16, e26);
+		hkVector4f n7; n7.setCross(e17, e27);
+		const hkUint8 flips = *triangleFlips;
+		const hkVector4f& one = hkVector4f::getConstant<HK_QUADREAL_1>();
+		hkVector4f s0; s0.setAll(hkFloat32((flips >> 7) & 1)); s0.mul(four); s0.setSub(one, s0); n0.mul(s0);
+		hkVector4f s1; s1.setAll(hkFloat32((flips >> 6) & 1)); s1.mul(four); s1.setSub(one, s1); n1.mul(s1);
+		hkVector4f s2; s2.setAll(hkFloat32((flips >> 5) & 1)); s2.mul(four); s2.setSub(one, s2); n2.mul(s2);
+		hkVector4f s3; s3.setAll(hkFloat32((flips >> 4) & 1)); s3.mul(four); s3.setSub(one, s3); n3.mul(s3);
+		hkVector4f s4; s4.setAll(hkFloat32((flips >> 3) & 1)); s4.mul(four); s4.setSub(one, s4); n4.mul(s4);
+		hkVector4f s5; s5.setAll(hkFloat32((flips >> 2) & 1)); s5.mul(four); s5.setSub(one, s5); n5.mul(s5);
+		hkVector4f s6; s6.setAll(hkFloat32((flips >> 1) & 1)); s6.mul(four); s6.setSub(one, s6); n6.mul(s6);
+		hkVector4f s7; s7.setAll(hkFloat32(flips & 1)); s7.mul(four); s7.setSub(one, s7); n7.mul(s7);
+		particleNormals[a0].add(n0);
+		particleNormals[b0].add(n0);
+		particleNormals[c0].add(n0);
+		particleNormals[a1].add(n1);
+		particleNormals[b1].add(n1);
+		particleNormals[c1].add(n1);
+		particleNormals[a2].add(n2);
+		particleNormals[b2].add(n2);
+		particleNormals[c2].add(n2);
+		particleNormals[a3].add(n3);
+		particleNormals[b3].add(n3);
+		particleNormals[c3].add(n3);
+		particleNormals[a4].add(n4);
+		particleNormals[b4].add(n4);
+		particleNormals[c4].add(n4);
+		particleNormals[a5].add(n5);
+		particleNormals[b5].add(n5);
+		particleNormals[c5].add(n5);
+		particleNormals[a6].add(n6);
+		particleNormals[b6].add(n6);
+		particleNormals[c6].add(n6);
+		particleNormals[a7].add(n7);
+		particleNormals[b7].add(n7);
+		particleNormals[c7].add(n7);
+		triangleFlips++;
+	}
+	const hkUint8 numLeft = hkUint8(numTriangles) % 8;
+	for (hkUint8 i = 0; i < numLeft; i++)
+	{
+		const hkUint16 a = triangleIndices[0];
+		const hkUint16 b = triangleIndices[1];
+		const hkUint16 c = triangleIndices[2];
+		triangleIndices += 3;
+		const hkVector4f& pA = particlePositions[a];
+		hkVector4f e1; e1.setSub(particlePositions[b], pA);
+		hkVector4f e2; e2.setSub(particlePositions[c], pA);
+		hkVector4f n; n.setCross(e1, e2);
+		hkVector4f s; s.setAll(hkFloat32(hkUint8(*triangleFlips & hkUint8(1 << (7 - i))) >> (7 - i)));
+		hkVector4f f4; f4.setAll(4.0f);
+		s.mul(f4);
+		s.setSub(hkVector4f::getConstant<HK_QUADREAL_1>(), s);
+		n.mul(s);
+		const hkVector4f& nr = simClothData ? n : n;
+		hkVector4f& nA = particleNormals[a]; nA.setAdd(nr, nA);
+		hkVector4f& nB = particleNormals[b]; nB.setAdd(nr, nB);
+		particleNormals[c].add(nr);
+	}
+	hkVector4f* particleNormal = particleNormals;
+	for (int i = 0; i < (numParticles >> 3); i++)
+	{
+		particleNormal[0].fastNormalize3();
+		particleNormal[1].fastNormalize3();
+		particleNormal[2].fastNormalize3();
+		particleNormal[3].fastNormalize3();
+		particleNormal[4].fastNormalize3();
+		particleNormal[5].fastNormalize3();
+		particleNormal[6].fastNormalize3();
+		particleNormal[7].fastNormalize3();
+		particleNormal += 8;
+	}
+	for (int i = 0; i < numParticles % 8; i++)
+	{
+		particleNormal->fastNormalize3();
+		particleNormal++;
+	}
+	hkMonitorStream__m_instance.getData()->timerCommand("Et");
+}
+}   // namespace ns_hclSimulateOperator_updateNormalsCpu
+#pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x141ebf660
 namespace ns_hclSimulateOperator_releaseStuckParticlesCpu {
 struct hkSimdFloat32
@@ -557,8 +845,8 @@ struct hclStandardLinkConstraintSet;
 struct hclStandardLinkConstraintSetMx;
 class hkVector4f;
 
-extern void hclLandscapeUtil_releaseStuckParticles_hclLandscapeUtil(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSet* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);
-extern void hclLandscapeUtil_releaseStuckParticles_hclLandscapeUtil_2(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSetMx* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);
+extern void hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSet* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);
+extern void hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSetMx(const hclSimClothInstance* simClothInstance, const hclStandardLinkConstraintSetMx* constraintSet, const hkSimdFloat32& stretchFactorSquared, hkVector4f* contactPlanes);
 
 class hclSimulateOperator
 {
@@ -580,10 +868,10 @@ void hclSimulateOperator::_releaseStuckParticlesCpu(hclSimClothInstance* simClot
             switch (constraintSet->m_type)
             {
             case 1:
-                hclLandscapeUtil_releaseStuckParticles_hclLandscapeUtil(simClothInstance, (const hclStandardLinkConstraintSet*)constraintSet, stretchFactorSquared, contactPlanes);
+                hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet(simClothInstance, (const hclStandardLinkConstraintSet*)constraintSet, stretchFactorSquared, contactPlanes);
                 break;
             case 13:
-                hclLandscapeUtil_releaseStuckParticles_hclLandscapeUtil_2(simClothInstance, (const hclStandardLinkConstraintSetMx*)constraintSet, stretchFactorSquared, contactPlanes);
+                hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSetMx(simClothInstance, (const hclStandardLinkConstraintSetMx*)constraintSet, stretchFactorSquared, contactPlanes);
                 break;
             }
         }
@@ -707,8 +995,8 @@ extern "C" {
 }
 
 extern const char HK_CLOTH_KEYCODE[]; // the embedded keycode string
-extern const char string_2319[]; // the invalid-key message string
-extern const char string_2320[]; // the expired-key message string
+extern const char str_Product_hcl_Key_Code_is_invalid_or_is_fo[]; // the invalid-key message string
+extern const char str_Product_hcl_Key_Code_has_expired_or_is_f[]; // the expired-key message string
 
 // ours: reads one hexadecimal digit (inlined by the compiler at its call sites, as in the game)
 static inline int hexDigit(char c) {
@@ -770,7 +1058,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     }
 
     if (!keyValid) {
-        hkErrorMessage(string_2319);
+        hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
         return 1;
     }
 
@@ -778,13 +1066,13 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
-        hkErrorMessage(string_2319);
+        hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
         return 1;
     }
     ++dot;
     dot = findChar(dot, '.');
     if (!dot) {
-        hkErrorMessage(string_2319);
+        hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
         return 1;
     }
 
@@ -795,11 +1083,11 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
         int64_t currentTime = hkGetSystemTime() >> 8;
         int64_t timeRemaining = static_cast<int64_t>(expiryVal) - currentTime;
         if (currentTime < 0x50e0d5) {
-            hkErrorMessage(string_2320);
+            hkErrorMessage(str_Product_hcl_Key_Code_has_expired_or_is_f);
             return 2;
         }
         if (static_cast<int64_t>(expiryVal) < currentTime) {
-            hkErrorMessage(string_2320);
+            hkErrorMessage(str_Product_hcl_Key_Code_has_expired_or_is_f);
             return 2;
         }
         if (timeRemaining > 0 && timeRemaining < 3375) result = 3;
@@ -832,7 +1120,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
     int64_t totalFromStr = (totalDays * 86400) >> 8;
 
     if (hkAbs64(totalFromStr - static_cast<int64_t>(expiryVal)) > 1012) {
-        hkErrorMessage(string_2320);
+        hkErrorMessage(str_Product_hcl_Key_Code_has_expired_or_is_f);
         return 2;
     }
 
@@ -847,7 +1135,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
         total ^= 0x16d5ce4eu;
         total &= 0x7fffffffu;
         if (static_cast<uint32_t>(clientHash) != total) {
-            hkErrorMessage(string_2319);
+            hkErrorMessage(str_Product_hcl_Key_Code_is_invalid_or_is_fo);
             return 1;
         }
     }
@@ -860,7 +1148,7 @@ int hclProcessFlyingColors(hkBool& flyingColors) {
 // @f4 0x141ebffe0
 namespace ns_hclCheckKeycode {
 // Does nothing (an empty override or callback).
-void hclCheckKeycode_hclSimulateOperatorCpu()
+void hclCheckKeycode()
 {
 }
 }   // namespace ns_hclCheckKeycode
@@ -873,3 +1161,317 @@ int64_t hkMath_abs_int64(int64_t value)
     return value < 0 ? -value : value;
 }
 }   // namespace ns_hkMath_abs_int64
+
+// @f4 0x141ec0000
+namespace ns_hkAllocate_hclCollidable {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
+
+void* hkMemoryRouter_easyAlloc(void* allocator, int size);
+
+// Allocates `count` 0x90-byte blocks from the current thread's allocator (hkMemoryRouter_easyAlloc).
+void* hkAllocate_hclCollidable(int count)
+{
+    char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    return hkMemoryRouter_easyAlloc(*reinterpret_cast<void**>(router + 0x58), count * 0x90);
+}
+}   // namespace ns_hkAllocate_hclCollidable
+
+// @f4 0x141ec0030
+namespace ns_hkAllocateStack_hclSimulateOperator_ParticleInterpolation {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
+
+struct hkLifoAllocator {
+    uint64_t unk00[2];
+    int32_t m_maxAllocSize;
+    uint32_t pad14;
+    uint8_t* m_cur;
+    uint8_t* m_end;
+};
+
+struct hkMemoryRouter {
+    hkLifoAllocator m_stack;
+};
+
+struct Elem { uint64_t d[4]; };
+
+Elem* hkAllocateStack_hclSimulateOperator_ParticleInterpolation(int numElems) {
+    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* next = cur + bytes;
+    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+        r->m_stack.m_cur = next;
+        return (Elem*)cur;
+    }
+    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+}
+}   // namespace ns_hkAllocateStack_hclSimulateOperator_ParticleInterpolation
+
+// @f4 0x141ec0080
+namespace ns_hkDeallocateStack_hclSimulateOperator_ParticleInterpolation {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// The TLS slot holding this thread's scrap heap.  src: reasoned name
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// A per-thread bump allocator: blocks grow up from base; top is the next free byte.  src: reasoned name
+struct ScrapHeap {
+    char pad0[0x10];
+    int limit;
+    char pad14[0x4];
+    char* top;
+    char pad20[0x8];
+    char* base;
+};
+
+void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, int size);
+
+// An entry of 0x20 bytes.  src: reasoned name
+struct Entry20 {
+    char data[0x20];
+};
+
+// Frees a block of count entries: pops it off the scrap heap when it is the last block, else hands it back.
+void hkDeallocateStack_hclSimulateOperator_ParticleInterpolation(Entry20* block, int count)
+{
+    int size = (count * (int)sizeof(Entry20) + 0x7f) & ~0x7f;
+    ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int aligned = (size + 0xf) & ~0xf;
+    if (size <= heap->limit && (char*)block + aligned == heap->top && heap->base != (char*)block)
+        heap->top = (char*)block;
+    else
+        hkLifoAllocator_slowBlockFree(heap, block, aligned);
+}
+}   // namespace ns_hkDeallocateStack_hclSimulateOperator_ParticleInterpolation
+
+// @f4 0x141ec0100
+namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
+    // hkLifoAllocator::slowBlockFree  // src: modding community (Buffout 4 PDB)
+    void hkLifoAllocator_slowBlockFree(void* block, int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+
+    // Frees a block; the top block of the current slab just moves the top back.  src: reasoned
+    void blockFree(void* block, int numBytes)
+    {
+        int alignedBytes = (numBytes + 15) & ~15;
+        if (numBytes <= slabSize && static_cast<char*>(block) + alignedBytes == current && firstNonLifoEnd != block) {
+            current = block;
+        } else {
+            hkLifoAllocator_slowBlockFree(block, alignedBytes);
+        }
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+    void* firstNonLifoEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+inline hkLifoAllocator& hkStackAllocator()
+{
+    return *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+}
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+T* hkAllocateStack(int numElements, const char* what);
+
+template <class T>
+inline T* hkAllocateStackInline(int numElements)
+{
+    hkLifoAllocator& allocator = hkStackAllocator();
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+inline void hkDeallocateStackInline(T* elements, int numElements)
+{
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    hkStackAllocator().blockFree(elements, numBytes);
+}
+
+// src: RTTI (class key)
+class hclSimulateOperator {
+public:
+    // class key unknown (no RTTI)
+    struct ParticleInterpolation {
+        uint8_t data[0x20];  // src: reasoned (the size the code uses)
+    };
+};
+
+// A block of Ts on the thread's Havok stack for the lifetime of the object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalBuffer {
+public:
+    hkLocalBuffer(int numElements, const char* what);
+    ~hkLocalBuffer();
+
+    T* m_p;
+    int m_size;
+};
+
+template <>
+hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::hkLocalBuffer(int numElements, const char* what)
+{
+    m_p = hkAllocateStackInline<hclSimulateOperator::ParticleInterpolation>(numElements);
+    m_size = numElements;
+}
+}   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_ctor
+
+// @f4 0x141ec0170
+namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);
+    // hkLifoAllocator::slowBlockFree  // src: modding community (Buffout 4 PDB)
+    void hkLifoAllocator_slowBlockFree(void* block, int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+
+    // Frees a block; the top block of the current slab just moves the top back.  src: reasoned
+    void blockFree(void* block, int numBytes)
+    {
+        int alignedBytes = (numBytes + 15) & ~15;
+        if (numBytes <= slabSize && static_cast<char*>(block) + alignedBytes == current && firstNonLifoEnd != block) {
+            current = block;
+        } else {
+            hkLifoAllocator_slowBlockFree(block, alignedBytes);
+        }
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+    void* firstNonLifoEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+inline hkLifoAllocator& hkStackAllocator()
+{
+    return *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+}
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+T* hkAllocateStack(int numElements, const char* what);
+
+template <class T>
+inline T* hkAllocateStackInline(int numElements)
+{
+    hkLifoAllocator& allocator = hkStackAllocator();
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+inline void hkDeallocateStackInline(T* elements, int numElements)
+{
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    hkStackAllocator().blockFree(elements, numBytes);
+}
+
+// src: RTTI (class key)
+class hclSimulateOperator {
+public:
+    // class key unknown (no RTTI)
+    struct ParticleInterpolation {
+        uint8_t data[0x20];  // src: reasoned (the size the code uses)
+    };
+};
+
+// A block of Ts on the thread's Havok stack for the lifetime of the object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalBuffer {
+public:
+    hkLocalBuffer(int numElements, const char* what);
+    ~hkLocalBuffer();
+
+    T* m_p;
+    int m_size;
+};
+
+template <>
+hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::~hkLocalBuffer()
+{
+    hkDeallocateStackInline(m_p, m_size);
+}
+}   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_dtor
+
+// @f4 0x141ec0430
+namespace ns_getExpiryValueFromStr_hclSimulateOperatorCpu {
+// Parses a "YYYY-MM-DD" date string (stopping at '.' or 10 characters) into a day count since 1970-01-01.
+// src: PC_PDB_2019 0x141ec0430
+__int64 getExpiryValueFromStr(const char* s)
+{
+    int date[3] = { 0, 0, 0 };
+    int* cur = date;
+    for (int64_t i = 0; i < 10; ++i)
+    {
+        if (s[i] == '.')
+        {
+            break;
+        }
+        if (s[i] == '-')
+        {
+            ++cur;
+            ++i;
+        }
+        *cur = *cur * 10 + s[i] - '0';
+    }
+
+    date[0] -= 1970;
+    int cumulative[12] = { 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 };
+    int days = date[0] * 365 + date[0] / 400 - date[0] / 100 + date[0] / 4;
+    return static_cast<__int64>(days) + cumulative[date[1] - 1] + (date[2] - 1);
+}
+}   // namespace ns_getExpiryValueFromStr_hclSimulateOperatorCpu

@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include "MemoryManager.h"
 #include <new>
+#include "BSSpinLock.h"
 
 // @f4 0x141ca8de0
 namespace ns_BSCurrent_Velocities_SetVel {
@@ -66,7 +67,7 @@ extern "C" BSCurrent_Point_ctor_Struct* BSCurrent_Point_ctor(BSCurrent_Point_cto
 // @f4 0x141ca8e80
 namespace ns_BSCurrent_Point_Finalize {
 using namespace DirectX;
-extern XMVECTORI32 ZeroC_BSCurrent; // ZeroC
+extern XMVECTORI32 ZeroC; // ZeroC
 
 namespace BSCurrent {
 class Velocities {
@@ -86,21 +87,21 @@ void Point::Finalize(bool abApplied, const Velocities& arVels)
         XMVECTOR scale = XMVectorSplatW(FinalLinear);
         XMVECTOR linear = arVels.Linear;
         XMVECTOR angular = arVels.Angular;
-        XMVECTOR linearZero = XMVectorEqual(linear, ZeroC_BSCurrent);
-        XMVECTOR angularZero = XMVectorEqual(angular, ZeroC_BSCurrent);
-        FinalLinear = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(linear, FinalLinear), scale), ZeroC_BSCurrent, linearZero);
-        FinalAngular = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(angular, FinalAngular), scale), ZeroC_BSCurrent, angularZero);
+        XMVECTOR linearZero = XMVectorEqual(linear, ZeroC);
+        XMVECTOR angularZero = XMVectorEqual(angular, ZeroC);
+        FinalLinear = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(linear, FinalLinear), scale), ZeroC, linearZero);
+        FinalAngular = XMVectorSelect(XMVectorMultiply(XMVectorSubtract(angular, FinalAngular), scale), ZeroC, angularZero);
     } else {
-        FinalLinear = ZeroC_BSCurrent;
-        FinalAngular = ZeroC_BSCurrent;
+        FinalLinear = ZeroC;
+        FinalAngular = ZeroC;
     }
 }
 }
 }   // namespace ns_BSCurrent_Point_Finalize
 
 // @f4 0x141ca8f20
-namespace ns_BSCurrent_Action_ctor_BSCurrent_Velocities {
-extern __m128 ZeroC_BSCurrent;
+namespace ns_BSCurrent_Action_ctor {
+extern __m128 ZeroC;
 
 namespace BSCurrent {
 struct Velocities {
@@ -117,17 +118,17 @@ struct Params {
 struct Action {
     float base[8]; // +0x0
     __m128 ParamA; // +0x20
-    Action* BSCurrent_Action_ctor_BSCurrent_Velocities(const Velocities& arVelocities);
+    Action* BSCurrent_Action_ctor(const Velocities& arVelocities);
 };
 
-Action* Action::BSCurrent_Action_ctor_BSCurrent_Velocities(const Velocities& arVelocities)
+Action* Action::BSCurrent_Action_ctor(const Velocities& arVelocities)
 {
     uint32_t zeroBits = 0;
     __m128 first = (&arVelocities.linear)[0];
     _mm_storeu_ps(this->base, first);
     __m128 second = (&arVelocities.angular)[0];
     _mm_storeu_ps(this->base + 4, second);
-    (&this->ParamA)[0] = ZeroC_BSCurrent;
+    (&this->ParamA)[0] = ZeroC;
     __m128 z = _mm_load_ss((const float*)&zeroBits);
     Params p;
     _mm_store_ps((float*)&p.home, z);
@@ -139,10 +140,10 @@ Action* Action::BSCurrent_Action_ctor_BSCurrent_Velocities(const Velocities& arV
     return this;
 }
 }
-}   // namespace ns_BSCurrent_Action_ctor_BSCurrent_Velocities
+}   // namespace ns_BSCurrent_Action_ctor
 
 // @f4 0x141ca8f80
-namespace ns_BSCurrent_Action_ctor_BSCurrent_Velocities_m128 {
+namespace ns_BSCurrent_Action_ctor_m128 {
 namespace BSCurrent {
 struct Velocities {
     __m128 linear;
@@ -158,10 +159,10 @@ struct Params {
 struct Action {
     float base[8];
     __m128 ParamA;
-    void* BSCurrent_Action_ctor_BSCurrent_Velocities_m128(const Velocities& arVelocities, const __m128& arSphere);
+    void* BSCurrent_Action_ctor_m128(const Velocities& arVelocities, const __m128& arSphere);
 };
 
-void* Action::BSCurrent_Action_ctor_BSCurrent_Velocities_m128(const Velocities& arVelocities, const __m128& arSphere)
+void* Action::BSCurrent_Action_ctor_m128(const Velocities& arVelocities, const __m128& arSphere)
 {
     uint32_t oneBits = 1;
     __m128 first = (&arVelocities.linear)[0];
@@ -180,12 +181,12 @@ void* Action::BSCurrent_Action_ctor_BSCurrent_Velocities_m128(const Velocities& 
     return this;
 }
 }
-}   // namespace ns_BSCurrent_Action_ctor_BSCurrent_Velocities_m128
+}   // namespace ns_BSCurrent_Action_ctor_m128
 
 // @f4 0x141ca8fe0
-namespace ns_BSCurrent_Action_ctor_BSCurrent_Velocities_m128_m128_BSCurrent_Action_TYPE {
+namespace ns_BSCurrent_Action_ctor_TYPE {
 // DirectX::g_XMZero (XMVECTORI32 ZeroC)
-extern const __m128 ZeroC_BSCurrent;
+extern const __m128 ZeroC;
 
 // Returns V with its W lane replaced by the integer w: a permute of (V, w) picking x, y, z of V and w.
 static __forceinline __m128 SetIntW(const __m128& V, unsigned int w)
@@ -237,7 +238,7 @@ Action::Action(const Velocities& arVelocities, const __m128& arValue0, const __m
     switch (aeType)
     {
     case TYPE_NONE:
-        ParamA[0] = ZeroC_BSCurrent;
+        ParamA[0] = ZeroC;
         break;
     case TYPE_ONE:
         ParamA[0] = arValue0;
@@ -256,7 +257,7 @@ Action::Action(const Velocities& arVelocities, const __m128& arValue0, const __m
 }
 
 }
-}   // namespace ns_BSCurrent_Action_ctor_BSCurrent_Velocities_m128_m128_BSCurrent_Action_TYPE
+}   // namespace ns_BSCurrent_Action_ctor_TYPE
 
 // @f4 0x141ca90c0
 namespace ns_BSCurrent_Action_TestAndApply {
@@ -355,9 +356,9 @@ void Action::SetType(TYPE aeType)
 namespace ns_BSCurrent_Action_Apply {
 extern const __m128 NegYC;
 extern const __m128 FullPercC;
-extern const __m128 ZeroC_BSCurrent;
-extern const __m128 x1y1z0w0C_BSCurrent;
-extern const __m128i x0y0z1w0C_BSCurrent;
+extern const __m128 ZeroC;
+extern const __m128 x1y1z0w0C;
+extern const __m128i x0y0z1w0C;
 
 namespace DirectX {
 
@@ -417,7 +418,7 @@ void BSCurrent::Action::Apply(Velocities& arDest, const __m128& arRes) const
 
     XMVECTOR ang = Angular;
     XMVECTOR lin = Linear;
-    XMVECTOR xy = _mm_and_ps(arRes, x1y1z0w0C_BSCurrent);
+    XMVECTOR xy = _mm_and_ps(arRes, x1y1z0w0C);
     XMVECTOR weight = _mm_shuffle_ps(ang, ang, 0xff);
     XMVECTOR swapped = XMVectorSwizzle(xy, 1, 0, 2, 3);
 
@@ -426,8 +427,8 @@ void BSCurrent::Action::Apply(Velocities& arDest, const __m128& arRes) const
     XMVECTOR rest = _mm_sub_ps(FullPercC, t);
 
     XMVECTOR zeroW;
-    _mm_store_ps(zeroW.m128_f32, _mm_cmpeq_ps(_mm_shuffle_ps(lin, lin, 0xff), ZeroC_BSCurrent));
-    XMVECTOR keep = _mm_castsi128_ps(_mm_or_si128(x0y0z1w0C_BSCurrent, _mm_castps_si128(zeroW)));
+    _mm_store_ps(zeroW.m128_f32, _mm_cmpeq_ps(_mm_shuffle_ps(lin, lin, 0xff), ZeroC));
+    XMVECTOR keep = _mm_castsi128_ps(_mm_or_si128(x0y0z1w0C, _mm_castps_si128(zeroW)));
     lin = _mm_mul_ps(lin, t);
 
     XMVECTOR rotated = _mm_mul_ps(swapped, NegYC);
@@ -442,9 +443,9 @@ void BSCurrent::Action::Apply(Velocities& arDest, const __m128& arRes) const
 // @f4 0x141ca9300
 namespace ns_BSCurrent_Action_SphereVsPoint {
 extern "C" {
-extern const __m128 ZeroC_BSCurrent;   // DirectX::XMVECTORI32 ZeroC
-extern const __m128 x1y1z0w0C_BSCurrent;   // DirectX::XMVECTORI32 x1y1z0w0C
-extern const __m128 x0y0z1w0C_BSCurrent;   // DirectX::XMVECTORI32 x0y0z1w0C
+extern const __m128 ZeroC;   // DirectX::XMVECTORI32 ZeroC
+extern const __m128 x1y1z0w0C;   // DirectX::XMVECTORI32 x1y1z0w0C
+extern const __m128 x0y0z1w0C;   // DirectX::XMVECTORI32 x0y0z1w0C
 extern const __m128 DirectX_g_XMInfinity;   // infinity
 extern const __m128 DirectX_g_XMOne;   // one
 extern const __m128 DirectX_g_XMQNaN;   // quiet NaN
@@ -509,19 +510,19 @@ static __forceinline __m128 Vector2Normalize(__m128 v)
 // src: PC_PDB_2019 0x141ca9300
 bool BSCurrent::Action::SphereVsPoint(const Point& arPoint, __m128& arResult) const
 {
-    __m128 delta = _mm_and_ps(_mm_sub_ps(arPoint.Position, ParamA), x1y1z0w0C_BSCurrent);
+    __m128 delta = _mm_and_ps(_mm_sub_ps(arPoint.Position, ParamA), x1y1z0w0C);
     VectorU32 normal;
     normal.v = Vector2Normalize(delta);
     __m128 len = _mm_sqrt_ps(Vector2Dot(delta, delta));
     __m128 recip = _mm_div_ps(DirectX_g_XMOne, ParamA);
     __m128 diff = _mm_sub_ps(ParamA, len);
     diff = _mm_shuffle_ps(diff, diff, 0xaa);
-    uint32_t cr = Vector4GreaterOrEqualR(diff, ZeroC_BSCurrent);
-    __m128 mask = _mm_cmpge_ps(diff, ZeroC_BSCurrent);
+    uint32_t cr = Vector4GreaterOrEqualR(diff, ZeroC);
+    __m128 mask = _mm_cmpge_ps(diff, ZeroC);
     __m128 scaled = _mm_mul_ps(diff, recip);
-    __m128 sel = _mm_or_ps(_mm_and_ps(mask, scaled), _mm_andnot_ps(mask, ZeroC_BSCurrent));
+    __m128 sel = _mm_or_ps(_mm_and_ps(mask, scaled), _mm_andnot_ps(mask, ZeroC));
     __m128 res = SetIntW(normal, GetIntZ(mask));
-    arResult = _mm_or_ps(_mm_and_ps(sel, x0y0z1w0C_BSCurrent), _mm_andnot_ps(x0y0z1w0C_BSCurrent, res));
+    arResult = _mm_or_ps(_mm_and_ps(sel, x0y0z1w0C), _mm_andnot_ps(x0y0z1w0C, res));
     return (cr & 0x80u) == 0x80u;
 }
 }   // namespace ns_BSCurrent_Action_SphereVsPoint
@@ -556,7 +557,7 @@ private:
     bool PlaneVsPoint(const Point& arPoint, __m128& arResult) const;
 };
 
-extern const XMVECTORF32 ZeroC_BSCurrent;   // g_XMZero (folded)
+extern const XMVECTORF32 ZeroC;   // g_XMZero (folded)
 extern const XMVECTORI32 DirectX_g_XMInfinity;   // g_XMInfinity
 extern const XMVECTORI32 DirectX_g_XMQNaN;   // g_XMQNaN
 
@@ -584,7 +585,7 @@ bool BSCurrent::Action::PlaneVsPoint(const Point& arPoint, __m128& arResult) con
 {
     const __m128 plane = ParamA[1];
     const __m128 delta = _mm_sub_ps(arPoint.Position, ParamA[0]);
-    const __m128 zero = ZeroC_BSCurrent;   // Q14: one named zero for both compares and the select, kept for the bytes
+    const __m128 zero = ZeroC;   // Q14: one named zero for both compares and the select, kept for the bytes
     uint32_t uiSideCR;
     DirectX::XMVectorGreaterR(&uiSideCR, DirectX::XMVector3Dot(delta, plane), zero);
     const bool bSide = !DirectX::XMComparisonAllTrue(uiSideCR);
@@ -608,7 +609,7 @@ bool BSCurrent::Action::PlaneVsPoint(const Point& arPoint, __m128& arResult) con
 }   // namespace ns_BSCurrent_Action_PlaneVsPoint
 
 // @f4 0x141ca9780
-namespace ns_BSCurrent_ActionArray_ctor_u_int {
+namespace ns_BSCurrent_ActionArray_ctor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" uint32_t BSCurrent_Action_Size;
@@ -621,7 +622,7 @@ struct Cls {
     uint32_t unk0c;
 };
 
-extern "C" Cls* BSCurrent_ActionArray_ctor_u_int(Cls* self, uint32_t count)
+extern "C" Cls* BSCurrent_ActionArray_ctor(Cls* self, uint32_t count)
 {
     self->data = nullptr;
     uint32_t total = BSCurrent_Action_Size + count;
@@ -634,10 +635,10 @@ extern "C" Cls* BSCurrent_ActionArray_ctor_u_int(Cls* self, uint32_t count)
     self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
     return self;
 }
-}   // namespace ns_BSCurrent_ActionArray_ctor_u_int
+}   // namespace ns_BSCurrent_ActionArray_ctor
 
 // @f4 0x141ca97f0
-namespace ns_BSCurrent_ActionArray_ctor_m128_u_int_u_int {
+namespace ns_BSCurrent_ActionArray_ctor_m128 {
 using namespace DirectX;
 extern unsigned BSCurrent_Action_Size[];
 
@@ -667,7 +668,7 @@ ActionArray::ActionArray(XMVECTOR* apBuffer, unsigned auiEffectiveSize, unsigned
     }
 }
 }
-}   // namespace ns_BSCurrent_ActionArray_ctor_m128_u_int_u_int
+}   // namespace ns_BSCurrent_ActionArray_ctor_m128
 
 // @f4 0x141ca9a00
 namespace ns_BSCurrent_ActionArray_dtor {
@@ -698,9 +699,9 @@ void AlignedBuffer::BSCurrent_ActionArray_dtor()
 }   // namespace ns_BSCurrent_ActionArray_dtor
 
 // @f4 0x141ca9a90
-namespace ns_BSCurrent_ActionArray_Add_m128_m128 {
+namespace ns_BSCurrent_ActionArray_Add {
 using namespace DirectX;
-extern XMVECTORI32 ZeroC_BSCurrent; // ZeroC
+extern XMVECTORI32 ZeroC; // ZeroC
 extern unsigned BSCurrent_Action_Size[]; // buffer slots per action type
 
 namespace BSCurrent {
@@ -717,7 +718,7 @@ class Action : public Velocities {
     }
 public:
     explicit Action(const Velocities& velocities) : Velocities(velocities) {
-        ParamA[0] = ZeroC_BSCurrent;
+        ParamA[0] = ZeroC;
         SetType(kDefault);
     }
 };
@@ -743,10 +744,10 @@ Action* ActionArray::Add(const XMVECTOR& arLinear, const XMVECTOR& arAngular)
     return result;
 }
 }
-}   // namespace ns_BSCurrent_ActionArray_Add_m128_m128
+}   // namespace ns_BSCurrent_ActionArray_Add
 
 // @f4 0x141ca9b40
-namespace ns_BSCurrent_ActionArray_Add_m128_m128_m128 {
+namespace ns_BSCurrent_ActionArray_Add_2 {
 using namespace DirectX;
 extern unsigned BSCurrent_Action_Size[]; // buffer slots per action type
 
@@ -789,12 +790,12 @@ Action* ActionArray::Add(const XMVECTOR& arLinear, const XMVECTOR& arAngular, co
     return result;
 }
 }
-}   // namespace ns_BSCurrent_ActionArray_Add_m128_m128_m128
+}   // namespace ns_BSCurrent_ActionArray_Add_2
 
 // @f4 0x141ca9c00
-namespace ns_BSCurrent_ActionArray_Add_m128_m128_m128_m128_BSCurrent_Action_TYPE {
+namespace ns_BSCurrent_ActionArray_Add_Action {
 using namespace DirectX;
-extern XMVECTORI32 ZeroC_BSCurrent; // ZeroC
+extern XMVECTORI32 ZeroC; // ZeroC
 extern unsigned BSCurrent_Action_Size[]; // buffer slots per action type
 
 namespace BSCurrent {
@@ -814,7 +815,7 @@ private:
 public:
     Action(const Velocities& velocities, const XMVECTOR& value0, const XMVECTOR& value1, TYPE type) : Velocities(velocities) {
         switch (type) {
-        case kDefault: ParamA[0] = ZeroC_BSCurrent; break;
+        case kDefault: ParamA[0] = ZeroC; break;
         case kSphere: ParamA[0] = value0; break;
         case kTwoValues:
             ParamA[0] = value0;
@@ -849,7 +850,7 @@ Action* ActionArray::Add(const XMVECTOR& arLinear, const XMVECTOR& arAngular, co
     return result;
 }
 }
-}   // namespace ns_BSCurrent_ActionArray_Add_m128_m128_m128_m128_BSCurrent_Action_TYPE
+}   // namespace ns_BSCurrent_ActionArray_Add_Action
 
 // @f4 0x141ca9d00
 namespace ns_BSCurrent_ActionArray_GetIndex {
@@ -1002,7 +1003,7 @@ Action* ActionArray::GetFirstActionOfType(Action::TYPE aeType, Action* apStartAt
 
 // @f4 0x141ca9e10
 namespace ns_BSCurrent_ActionArray_Remove {
-extern const __m128 ZeroC_BSCurrent; // zero vector
+extern const __m128 ZeroC; // zero vector
 extern unsigned int BSCurrent_Action_Size[]; // record length in 16-byte units, indexed by kind in ParamA.w
 
 namespace BSCurrent {
@@ -1056,9 +1057,9 @@ void BSCurrent::ActionArray::Remove(Action* apAction)
         apAction = Next(apAction);
         pNext = pRaw < pEnd ? reinterpret_cast<Action*>(pRaw) : 0;
     }
-    apAction->Linear = ZeroC_BSCurrent;
-    apAction->Angular = ZeroC_BSCurrent;
-    apAction->ParamA = ZeroC_BSCurrent;
+    apAction->Linear = ZeroC;
+    apAction->Angular = ZeroC;
+    apAction->ParamA = ZeroC;
     uiEffectiveSize -= uiLength;
     --uiCount;
 }
@@ -1070,9 +1071,9 @@ extern unsigned BSCurrent_Action_Size[4];
 
 extern const __m128 NegYC;
 extern const __m128 FullPercC;
-extern const __m128 ZeroC_BSCurrent;
-extern const __m128 x1y1z0w0C_BSCurrent;
-extern const __m128i x0y0z1w0C_BSCurrent;
+extern const __m128 ZeroC;
+extern const __m128 x1y1z0w0C;
+extern const __m128i x0y0z1w0C;
 
 namespace DirectX {
 
@@ -1125,17 +1126,17 @@ public:
         using namespace DirectX;
         if (abApplied) {
             XMVECTOR rate = _mm_shuffle_ps(FinalLinear, FinalLinear, 255);
-            XMVECTOR linearZero = _mm_cmpeq_ps(arVels.Linear, ZeroC_BSCurrent);
+            XMVECTOR linearZero = _mm_cmpeq_ps(arVels.Linear, ZeroC);
             XMVECTOR angular;
             _mm_store_ps(angular.m128_f32, arVels.Angular);
-            XMVECTOR angularZero = _mm_cmpeq_ps(angular, ZeroC_BSCurrent);
+            XMVECTOR angularZero = _mm_cmpeq_ps(angular, ZeroC);
             XMVECTOR linearDelta = _mm_mul_ps(_mm_sub_ps(arVels.Linear, FinalLinear), rate);
-            _mm_store_ps(FinalLinear.m128_f32, XMVectorSelect(linearDelta, ZeroC_BSCurrent, linearZero));
+            _mm_store_ps(FinalLinear.m128_f32, XMVectorSelect(linearDelta, ZeroC, linearZero));
             XMVECTOR angularDelta = _mm_mul_ps(_mm_sub_ps(angular, FinalAngular), rate);
-            _mm_store_ps(FinalAngular.m128_f32, XMVectorSelect(angularDelta, ZeroC_BSCurrent, angularZero));
+            _mm_store_ps(FinalAngular.m128_f32, XMVectorSelect(angularDelta, ZeroC, angularZero));
         } else {
-            FinalLinear = ZeroC_BSCurrent;
-            FinalAngular = ZeroC_BSCurrent;
+            FinalLinear = ZeroC;
+            FinalAngular = ZeroC;
         }
     }
 };
@@ -1153,7 +1154,7 @@ class Action : public Velocities {
 
         XMVECTOR ang = Angular;
         XMVECTOR lin = Linear;
-        XMVECTOR xy = _mm_and_ps(arRes, x1y1z0w0C_BSCurrent);
+        XMVECTOR xy = _mm_and_ps(arRes, x1y1z0w0C);
         XMVECTOR weight = _mm_shuffle_ps(ang, ang, 0xff);
         XMVECTOR swapped = XMVectorSwizzle(xy, 1, 0, 2, 3);
 
@@ -1161,8 +1162,8 @@ class Action : public Velocities {
         t = _mm_shuffle_ps(t, t, 0xaa);
         XMVECTOR rest = _mm_sub_ps(FullPercC, t);
 
-        XMVECTOR zeroW = _mm_cmpeq_ps(_mm_shuffle_ps(lin, lin, 0xff), ZeroC_BSCurrent);
-        XMVECTOR keep = _mm_castsi128_ps(_mm_or_si128(x0y0z1w0C_BSCurrent, _mm_castps_si128(zeroW)));
+        XMVECTOR zeroW = _mm_cmpeq_ps(_mm_shuffle_ps(lin, lin, 0xff), ZeroC);
+        XMVECTOR keep = _mm_castsi128_ps(_mm_or_si128(x0y0z1w0C, _mm_castps_si128(zeroW)));
         lin = _mm_mul_ps(lin, t);
 
         XMVECTOR rotated = _mm_mul_ps(swapped, NegYC);
@@ -1227,8 +1228,8 @@ public:
 bool ActionArray::Do(Point& arPoint) const
 {
     Velocities accum;
-    accum.Linear = ZeroC_BSCurrent;
-    accum.Angular = ZeroC_BSCurrent;
+    accum.Linear = ZeroC;
+    accum.Angular = ZeroC;
     bool applied = false;
     const Action* action = reinterpret_cast<const Action*>(pBuffer);
     for (unsigned remaining = uiCount; remaining-- && action; action = Next(action))
@@ -1238,3 +1239,44 @@ bool ActionArray::Do(Point& arPoint) const
 }
 }
 }   // namespace ns_BSCurrent_ActionArray_Do
+
+// @f4 0x141caa490
+namespace ns_DirectX_XMVectorPermute {
+// src: PC_PDB_2019 0x141caa490
+// Out-of-line copy of the DirectXMath (Windows 8 SDK) portable permute path.
+
+namespace DirectX {
+
+typedef __m128 XMVECTOR;
+typedef const XMVECTOR& FXMVECTOR;
+
+XMVECTOR XMVectorPermute(FXMVECTOR V1, FXMVECTOR V2, uint32_t PermuteX, uint32_t PermuteY, uint32_t PermuteZ, uint32_t PermuteW)
+{
+    const uint32_t* aPtr[2];
+    aPtr[0] = (const uint32_t*)(&V1);
+    aPtr[1] = (const uint32_t*)(&V2);
+
+    XMVECTOR Result;
+    uint32_t* pWork = (uint32_t*)(&Result);
+
+    const uint32_t i0 = PermuteX & 3;
+    const uint32_t vi0 = PermuteX >> 2;
+    pWork[0] = aPtr[vi0][i0];
+
+    const uint32_t i1 = PermuteY & 3;
+    const uint32_t vi1 = PermuteY >> 2;
+    pWork[1] = aPtr[vi1][i1];
+
+    const uint32_t i2 = PermuteZ & 3;
+    const uint32_t vi2 = PermuteZ >> 2;
+    pWork[2] = aPtr[vi2][i2];
+
+    const uint32_t i3 = PermuteW & 3;
+    const uint32_t vi3 = PermuteW >> 2;
+    pWork[3] = aPtr[vi3][i3];
+
+    return Result;
+}
+
+} // namespace DirectX
+}   // namespace ns_DirectX_XMVectorPermute

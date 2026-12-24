@@ -8,11 +8,11 @@ class BSFixedString {
     BSFixedString &operator=(const BSFixedString &);
     const char *QString() const;
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 extern bool Scaleform_GFx_Value_ObjectInterface_HasMember(void *, void *, const char *, bool);
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *, void *, void *, const char *, void *, unsigned __int64, bool);

@@ -3,6 +3,8 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
+#include <xmmintrin.h>
+#include "havok_base.h"
 
 // @f4 0x141f49a00
 namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag {
@@ -46,7 +48,7 @@ hkbCustomTestGeneratorSimpleTypes::hkbCustomTestGeneratorSimpleTypes(hkFinishLoa
 }   // namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f49b10
-namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_hkbCustomTestGeneratorNestedTypesBase {
+namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor {
 // A behavior graph node that produces a pose.  src: PC_PDB_2019 (class name)
 class hkbGenerator : public hkReferencedObject {
 };
@@ -122,7 +124,447 @@ hkbCustomTestGeneratorNestedTypesBase::hkbCustomTestGeneratorNestedTypesBase(
     m_nestedTypeArrayHkbCustomIdSelectorPtr = gen.m_nestedTypeArrayHkbCustomIdSelectorPtr;
     m_nestedTypeArrayHkbCustomIdSelectorRefPtr = gen.m_nestedTypeArrayHkbCustomIdSelectorRefPtr;
 }
-}   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor_hkbCustomTestGeneratorNestedTypesBase
+}   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_ctor
+
+// @f4 0x141f4adf0
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbCustomTestGeneratorNestedTypes_ctor {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    hkReferencedObject(const hkReferencedObject&) : m_memSizeAndRefCount(0xffff0001) {}
+
+    // Havok objects come from the thread's heap.  src: reasoned
+
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+class hkbNode : public hkbBindable {
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int oldSize = m_size;
+        const int numAssigned = n > oldSize ? oldSize : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        destruct(m_data + n, oldSize - n);
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void destruct(T* p, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+            p[i].~T();
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+class hkbEventPayload : public hkReferencedObject {
+};
+// An event with its payload.  src: modding community (Buffout 4 PDB)
+class hkbEventBase {
+public:
+    HK_FORCE_INLINE hkbEventBase(int id) { m_id = id; }
+    int m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+// An event as stored in a behavior file.  src: modding community (Buffout 4 PDB)
+class hkbEventProperty : public hkbEventBase {
+public:
+    HK_FORCE_INLINE hkbEventProperty(const hkbEventProperty& other) : hkbEventBase(other.m_id) { m_payload = other.m_payload.val(); }
+};
+// A test generator with pointer, counted-pointer and array members.  src: PC_PDB_2019 (class name)
+struct hkbCustomTestGeneratorNestedTypesBase : public hkReferencedObject {
+    // src: PC_PDB_2019 (bound name)
+    hkbCustomTestGeneratorNestedTypesBase();
+    // src: PC_PDB_2019 (bound name)
+    hkbCustomTestGeneratorNestedTypesBase(const hkbCustomTestGeneratorNestedTypesBase& gen);
+    // src: PC_PDB_2019 (bound name)
+    hkbCustomTestGeneratorNestedTypesBase& operator=(const hkbCustomTestGeneratorNestedTypesBase& other);
+    uint8_t pad10[0x2b0];
+};
+
+// A test generator that also holds nested-types objects.  src: PC_PDB_2019 (class name)
+struct hkbCustomTestGeneratorNestedTypes : public hkbCustomTestGeneratorNestedTypesBase {
+    // src: PC_PDB_2019 0x141f4adf0
+    hkbCustomTestGeneratorNestedTypes(const hkbCustomTestGeneratorNestedTypes& gen);
+
+    hkbCustomTestGeneratorNestedTypesBase m_nestedTypeStruct;                                       // +2C0
+    hkArray<hkbCustomTestGeneratorNestedTypesBase, hkContainerHeapAllocator> m_nestedTypeArrayStruct;  // +580
+};
+
+// src: PC_PDB_2019 0x141f4adf0
+hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(const hkbCustomTestGeneratorNestedTypes& gen) :
+    hkbCustomTestGeneratorNestedTypesBase(gen)
+{
+    m_nestedTypeStruct = gen.m_nestedTypeStruct;
+    m_nestedTypeArrayStruct = gen.m_nestedTypeArrayStruct;
+}
+}   // namespace ns_hkbCustomTestGeneratorNestedTypes_ctor
+#pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x141f4af90
+namespace ns_hkbCustomTestGeneratorNestedTypes_ctor_hkFinishLoadedObjectFlag {
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_finishing;
+};
+
+// src: RTTI
+class hkbCustomTestGeneratorNestedTypesBase
+{
+public:
+    hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag flag);
+    virtual ~hkbCustomTestGeneratorNestedTypesBase();
+    char pad08[0x2c0 - 8];
+};
+
+// src: RTTI
+class hkbCustomTestGeneratorNestedTypes : public hkbCustomTestGeneratorNestedTypesBase
+{
+public:
+    hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag);
+    virtual ~hkbCustomTestGeneratorNestedTypes();
+    hkbCustomTestGeneratorNestedTypesBase m_nestedTypeStruct;   // 0x2c0
+};
+
+// src: PC_PDB_2019 0x141f4af90
+hkbCustomTestGeneratorNestedTypes::hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag)
+    : hkbCustomTestGeneratorNestedTypesBase(flag), m_nestedTypeStruct(flag)
+{
+}
+}   // namespace ns_hkbCustomTestGeneratorNestedTypes_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141f4afd0
+namespace ns_hkbCustomTestGeneratorBoneTypes_ctor {
+extern void hkString_memCpy(void* destination, const void* source, int bytes);
+
+struct hkbCustomTestGeneratorNestedTypes {
+    virtual ~hkbCustomTestGeneratorNestedTypes();
+    hkbCustomTestGeneratorNestedTypes(const hkbCustomTestGeneratorNestedTypes&);
+    char nestedFields[1416];
+};
+class hkbBindable : public hkReferencedObject {
+public:
+    void* m_variableBindingSet;
+    char bindingState[24];
+};
+class hkbBoneWeightArray : public hkbBindable {
+public:
+    hkArray<float> m_boneWeights;
+    hkbBoneWeightArray(const hkbBoneWeightArray&);
+};
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    hkArray<short> m_boneIndices;
+    hkbBoneIndexArray(const hkbBoneIndexArray&);
+};
+struct hkbCustomTestGeneratorBoneTypes : hkbCustomTestGeneratorNestedTypes {
+    bool m_boneHiddenTypeCopyStart;
+    short m_oldBoneIndex, m_oldBoneIndexNoVar, m_boneIndex, m_boneIndexNoVar;
+    short m_boneChainIndex0, m_boneChainIndex1, m_boneChainIndex2;
+    short m_boneContractIndex0, m_boneContractIndex1, m_boneContractIndex2;
+    bool m_boneHiddenTypeCopyEnd;
+    hkRefPtr<hkbBoneWeightArray> m_boneWeightArray;
+    hkRefPtr<hkbBoneIndexArray> m_boneIndexArray;
+    hkbCustomTestGeneratorBoneTypes(const hkbCustomTestGeneratorBoneTypes&);
+    virtual ~hkbCustomTestGeneratorBoneTypes();
+};
+// src: PC_PDB_2019 0x141f4afd0
+hkbCustomTestGeneratorBoneTypes::hkbCustomTestGeneratorBoneTypes(const hkbCustomTestGeneratorBoneTypes& gen)
+    : hkbCustomTestGeneratorNestedTypes(gen)
+{
+    hkString_memCpy(&m_boneHiddenTypeCopyStart, &gen.m_boneHiddenTypeCopyStart, 23);
+    if (gen.m_boneWeightArray && gen.m_boneWeightArray->m_variableBindingSet)
+        m_boneWeightArray.setAndDontIncrementRefCount(new hkbBoneWeightArray(*gen.m_boneWeightArray));
+    else
+        m_boneWeightArray = gen.m_boneWeightArray;
+    if (gen.m_boneIndexArray && gen.m_boneIndexArray->m_variableBindingSet)
+        m_boneIndexArray.setAndDontIncrementRefCount(new hkbBoneIndexArray(*gen.m_boneIndexArray));
+    else
+        m_boneIndexArray = gen.m_boneIndexArray;
+}
+}   // namespace ns_hkbCustomTestGeneratorBoneTypes_ctor
+
+// @f4 0x141f4b3f0
+namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag {
+// src: PC_PDB_2019 0x141f4b3f0 (class layout from the same build; stand-in types are named after the
+// field types, their members after offsets)
+
+class hkFinishLoadedObjectFlag { public: int unk00; };
+
+struct hkbCustomTestGeneratorBoneTypes
+{
+public:
+    hkbCustomTestGeneratorBoneTypes(hkFinishLoadedObjectFlag);
+    virtual ~hkbCustomTestGeneratorBoneTypes();
+    uint8_t pad08[0x5b8];
+};
+
+class hkStringPtr
+{
+public:
+    hkStringPtr(hkFinishLoadedObjectFlag);
+    ~hkStringPtr();
+
+    uint8_t data[0x8];
+};
+
+class hkbCustomTestGeneratorAnnotatedTypes : public hkbCustomTestGeneratorBoneTypes
+{
+public:
+    hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag);
+
+    void* m_annotatedTypeCStringFilename;   // 5C0 const char*
+    hkStringPtr m_annotatedTypeHkStringPtrFilename;   // 5C8
+    void* m_annotatedTypeCStringScript;   // 5D0 const char*
+    hkStringPtr m_annotatedTypeHkStringPtrScript;   // 5D8
+    void* m_annotatedTypeCStringBoneAttachment;   // 5E0 const char*
+    hkStringPtr m_annotatedTypeHkStringPtrBoneAttachment;   // 5E8
+    void* m_annotatedTypeCStringLocalFrame;   // 5F0 const char*
+    hkStringPtr m_annotatedTypeHkStringPtrLocalFrame;   // 5F8
+    bool m_annotatedHiddenTypeCopyStart;   // 600
+    int m_annotatedTypeHkInt32EventID;   // 604
+    int m_annotatedTypeHkInt32VariableIndex;   // 608
+    int m_annotatedTypeHkInt32AttributeIndex;   // 60C
+    float m_annotatedTypeHkRealTime;   // 610
+    bool m_annotatedTypeBoolNoVar;   // 614
+    uint8_t m_annotatedTypeHkBoolNoVar[0x1];   // 615 hkBool
+    char m_annotatedTypeHkInt8NoVar;   // 616
+    short m_annotatedTypeHkInt16NoVar;   // 618
+    int m_annotatedTypeHkInt32NoVar;   // 61C
+    unsigned char m_annotatedTypeHkUint8NoVar;   // 620
+    unsigned short m_annotatedTypeHkUint16NoVar;   // 622
+    unsigned int m_annotatedTypeHkUint32NoVar;   // 624
+    float m_annotatedTypeHkRealNoVar;   // 628
+    bool m_annotatedTypeBoolOutput;   // 62C
+    uint8_t m_annotatedTypeHkBoolOutput[0x1];   // 62D hkBool
+    char m_annotatedTypeHkInt8Output;   // 62E
+    short m_annotatedTypeHkInt16Output;   // 630
+    int m_annotatedTypeHkInt32Output;   // 634
+    unsigned char m_annotatedTypeHkUint8Output;   // 638
+    unsigned short m_annotatedTypeHkUint16Output;   // 63A
+    unsigned int m_annotatedTypeHkUint32Output;   // 63C
+    float m_annotatedTypeHkRealOutput;   // 640
+    bool m_annotatedHiddenTypeBool;   // 644
+    uint8_t m_annotatedHiddenTypeHkBool[0x3];   // 645 hkBool
+    void* m_annotatedHiddenTypeCString1;   // 648 const char*
+    hkStringPtr m_annotatedHiddenTypeHkStringPtr1;   // 650
+    void* m_annotatedHiddenTypeCString2;   // 658 const char*
+    hkStringPtr m_annotatedHiddenTypeHkStringPtr2;   // 660
+    char m_annotatedHiddenTypeHkInt8;   // 668
+    short m_annotatedHiddenTypeHkInt16;   // 66A
+    int m_annotatedHiddenTypeHkInt32;   // 66C
+    unsigned char m_annotatedHiddenTypeHkUint8;   // 670
+    unsigned short m_annotatedHiddenTypeHkUint16;   // 672
+    unsigned int m_annotatedHiddenTypeHkUint32;   // 674
+    bool m_annotatedHiddenTypeCopyEnd;   // 678
+};
+
+hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag flag)
+    : hkbCustomTestGeneratorBoneTypes(flag), m_annotatedTypeHkStringPtrFilename(flag), m_annotatedTypeHkStringPtrScript(flag), m_annotatedTypeHkStringPtrBoneAttachment(flag), m_annotatedTypeHkStringPtrLocalFrame(flag), m_annotatedHiddenTypeHkStringPtr1(flag), m_annotatedHiddenTypeHkStringPtr2(flag)
+{
+}
+}   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f4c490
 namespace ns_hkbCustomTestGeneratorComplexTypes_dtor {
@@ -390,7 +832,7 @@ template void instantiateDestructor<hkbCustomTestGeneratorNestedTypesBase>(hkbCu
 
 // @f4 0x141f4d1f0
 #pragma push_macro("s_alloc")
-namespace ns_hkArray_operator_assign_hkbCustomTestGenerator {
+namespace ns_hkArray_operator_assign_hkbCustomTestGeneratorNestedTypesBase {
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
 #define s_alloc hkContainerHeapAllocator_s_alloc
 
@@ -403,12 +845,12 @@ struct hkbCustomTestGeneratorNestedTypesBase
 };
 
 // src: PC_PDB_2019 0x141f4d1f0
-hkArray<hkbCustomTestGeneratorNestedTypesBase,hkContainerHeapAllocator>& hkArray_operator_assign_hkbCustomTestGenerator(hkArray<hkbCustomTestGeneratorNestedTypesBase,hkContainerHeapAllocator>* self, hkArray<hkbCustomTestGeneratorNestedTypesBase,hkContainerHeapAllocator> const* a)
+hkArray<hkbCustomTestGeneratorNestedTypesBase,hkContainerHeapAllocator>& hkArray_operator_assign_hkbCustomTestGeneratorNestedTypesBase(hkArray<hkbCustomTestGeneratorNestedTypesBase,hkContainerHeapAllocator>* self, hkArray<hkbCustomTestGeneratorNestedTypesBase,hkContainerHeapAllocator> const* a)
 {
 	*self = *a;
 	return *self;
 }
-}   // namespace ns_hkArray_operator_assign_hkbCustomTestGenerator
+}   // namespace ns_hkArray_operator_assign_hkbCustomTestGeneratorNestedTypesBase
 #pragma pop_macro("s_alloc")
 
 // @f4 0x141f4dd80
@@ -656,3 +1098,300 @@ hkbCustomTestGeneratorNestedTypesBase& hkbCustomTestGeneratorNestedTypesBase::op
     return *this;
 }
 }   // namespace ns_hkbCustomTestGeneratorNestedTypesBase_operator_assign
+
+// @f4 0x141f4f360
+namespace ns_hkbCustomTestGenerator_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x141f4f360
+// hkbCustomTestGenerator's vector deleting destructor: runs the destructor, then (when asked) returns the object to the thread's
+// Havok heap using its recorded allocation size (or the class size when none was recorded).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance();
+    hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unk00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS index)
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+}
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    uint16_t m_referenceCount;
+    uint16_t m_memSizeAndFlags;
+};
+
+class hkStringPtr
+{
+public:
+    ~hkStringPtr();
+
+    uint8_t unk00[0x10];
+};
+
+class hkbCustomTestGeneratorBoneTypes : public hkReferencedObject
+{
+public:
+    virtual ~hkbCustomTestGeneratorBoneTypes();
+
+    uint8_t unk10[0x5c8 - 0x10];
+};
+
+class __declspec(novtable) hkbCustomTestGenerator : public hkbCustomTestGeneratorBoneTypes
+{
+public:
+    virtual ~hkbCustomTestGenerator() {}
+
+    void operator delete(void* p)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        int size = (b->m_memSizeAndFlags == 0xffff) ? (int)sizeof(hkbCustomTestGenerator) : b->m_memSizeAndFlags;
+        hkMemoryRouter::getInstance().heap().blockFree(p, size);
+    }
+
+    void* hkbCustomTestGenerator_scalar_deleting_dtor(unsigned int auiFlags);
+
+    hkStringPtr m_member5c8;
+    hkStringPtr m_member5d8;
+    hkStringPtr m_member5e8;
+    hkStringPtr m_member5f8;
+    uint8_t unk608[0x650 - 0x608];
+    hkStringPtr m_member650;
+    hkStringPtr m_member660;
+    uint8_t unk670[0x690 - 0x670];
+};
+
+// The compiler-generated vector deleting destructor, written out under the placeholder name.
+void* hkbCustomTestGenerator::hkbCustomTestGenerator_scalar_deleting_dtor(unsigned int auiFlags)
+{
+    this->hkbCustomTestGenerator::~hkbCustomTestGenerator();
+    if (auiFlags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace ns_hkbCustomTestGenerator_scalar_deleting_dtor
+
+// @f4 0x141f4f410
+namespace ns_hkbCustomTestGeneratorAnnotatedTypes_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x141f4f410
+// hkbCustomTestGeneratorAnnotatedTypes's vector deleting destructor: runs the destructor, then (when asked) returns the object to the thread's
+// Havok heap using its recorded allocation size (or the class size when none was recorded).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance();
+    hkMemoryAllocator& heap() { return *m_heap; }
+
+    uint8_t unk00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS index)
+
+inline hkMemoryRouter& hkMemoryRouter::getInstance()
+{
+    return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+}
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    uint16_t m_referenceCount;
+    uint16_t m_memSizeAndFlags;
+};
+
+class hkStringPtr
+{
+public:
+    ~hkStringPtr();
+
+    uint8_t unk00[0x10];
+};
+
+class hkbCustomTestGeneratorBoneTypes : public hkReferencedObject
+{
+public:
+    virtual ~hkbCustomTestGeneratorBoneTypes();
+
+    uint8_t unk10[0x5c8 - 0x10];
+};
+
+class __declspec(novtable) hkbCustomTestGeneratorAnnotatedTypes : public hkbCustomTestGeneratorBoneTypes
+{
+public:
+    virtual ~hkbCustomTestGeneratorAnnotatedTypes() {}
+
+    void operator delete(void* p)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        int size = (b->m_memSizeAndFlags == 0xffff) ? (int)sizeof(hkbCustomTestGeneratorAnnotatedTypes) : b->m_memSizeAndFlags;
+        hkMemoryRouter::getInstance().heap().blockFree(p, size);
+    }
+
+    void* hkbCustomTestGeneratorAnnotatedTypes_scalar_deleting_dtor(unsigned int auiFlags);
+
+    hkStringPtr m_member5c8;
+    hkStringPtr m_member5d8;
+    hkStringPtr m_member5e8;
+    hkStringPtr m_member5f8;
+    uint8_t unk608[0x650 - 0x608];
+    hkStringPtr m_member650;
+    hkStringPtr m_member660;
+    uint8_t unk670[0x680 - 0x670];
+};
+
+// The compiler-generated vector deleting destructor, written out under the placeholder name.
+void* hkbCustomTestGeneratorAnnotatedTypes::hkbCustomTestGeneratorAnnotatedTypes_scalar_deleting_dtor(unsigned int auiFlags)
+{
+    this->hkbCustomTestGeneratorAnnotatedTypes::~hkbCustomTestGeneratorAnnotatedTypes();
+    if (auiFlags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_scalar_deleting_dtor
+
+// @f4 0x141f50420
+namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int32_t numBytes) = 0;
+    virtual void blockFree(void* p, int32_t numBytes) = 0;
+    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
+    virtual void bufFree(void* p, int32_t numBytes) = 0;
+};
+
+struct hkResult {
+    int32_t m_enum;
+    hkResult() {}
+};
+
+struct hkArrayUtil {
+    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
+};
+
+class hkStringPtr {
+public:
+    const char* m_stringAndFlag;
+    hkStringPtr();
+    hkStringPtr(const hkStringPtr& other);
+    ~hkStringPtr();
+    hkStringPtr& operator=(const hkStringPtr& other);
+};
+
+namespace hkTrait {
+template <bool B>
+struct TraitBool {};
+}
+
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+
+    static __forceinline void destruct(T* p, int32_t n)
+    {
+        for (int32_t i = n - 1; i >= 0; --i) {
+            p[i].~T();
+        }
+    }
+
+    static __forceinline void copy(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            dst[i] = src[i];
+        }
+    }
+
+    static __forceinline void construct(T* dst, const T* src, int32_t n)
+    {
+        for (int32_t i = 0; i < n; ++i) {
+            new (&dst[i]) T(src[i]);
+        }
+    }
+
+protected:
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
+    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
+};
+
+struct hkbCustomTestGeneratorNestedTypesBase {
+    uint8_t unk08[0x2b8];
+    hkbCustomTestGeneratorNestedTypesBase(const hkbCustomTestGeneratorNestedTypesBase& other);
+    virtual ~hkbCustomTestGeneratorNestedTypesBase();
+    hkbCustomTestGeneratorNestedTypesBase& operator=(const hkbCustomTestGeneratorNestedTypesBase& other);
+};
+
+// src: PC_PDB_2019 0x141f50420
+template <>
+hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>&
+hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>::copyFromArray(
+    hkMemoryAllocator& a,
+    const hkArrayBase<hkbCustomTestGeneratorNestedTypesBase>& other,
+    hkTrait::TraitBool<false>)
+{
+    int32_t oldSize = m_size;
+    int32_t newSize = other.m_size;
+    int32_t common = (newSize > oldSize) ? oldSize : newSize;
+    int32_t cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < newSize) {
+        int32_t cap2 = 2 * cap;
+        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
+        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkbCustomTestGeneratorNestedTypesBase));
+    }
+    destruct(m_data + newSize, oldSize - newSize);
+    copy(m_data, other.m_data, common);
+    construct(m_data + common, other.m_data + common, newSize - common);
+    m_size = newSize;
+    return *this;
+}
+}   // namespace ns_hkArrayBase_hkbCustomTestGeneratorNestedTypesBase_copyFromArray

@@ -8,35 +8,35 @@ namespace ns_TESKey_ctor {
 uint64_t TESObjectMISC_ctor();
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 
-extern unsigned char TESKey_vftable[];
-extern unsigned char TESKey_vftable_2[];
-extern unsigned char TESKey_vftable_3[];
-extern unsigned char TESKey_vftable_4[];
-extern unsigned char TESKey_vftable_5[];
-extern unsigned char TESKey_vftable_6[];
-extern unsigned char TESKey_vftable_7[];
-extern unsigned char TESKey_vftable_8[];
-extern unsigned char TESKey_vftable_9[];
-extern unsigned char TESKey_vftable_10[];
-extern unsigned char TESKey_vftable_11[];
-extern unsigned char TESKey_vftable_12[];
+extern unsigned char TESKey_vftable_TESBoundObject[];
+extern unsigned char TESKey_vftable_TESFullName[];
+extern unsigned char TESKey_vftable_BGSModelMaterialSwap[];
+extern unsigned char TESKey_vftable_TESIcon[];
+extern unsigned char TESKey_vftable_TESValueForm[];
+extern unsigned char TESKey_vftable_TESWeightForm[];
+extern unsigned char TESKey_vftable_BGSDestructibleObjectForm[];
+extern unsigned char TESKey_vftable_BGSMessageIcon[];
+extern unsigned char TESKey_vftable_BGSPickupPutdownSounds[];
+extern unsigned char TESKey_vftable_BaseFormComponent[];
+extern unsigned char TESKey_vftable_IKeywordFormBase[];
+extern unsigned char TESKey_vftable_BGSFeaturedItemMessage[];
 
 uint64_t TESKey_ctor(uint64_t arg1)
 {
     TESObjectMISC_ctor();
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESKey_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESKey_vftable_2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESKey_vftable_3);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSModelMaterialSwap);
     *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x2f;
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESKey_vftable_4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESKey_vftable_5);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESKey_vftable_6);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe8) = reinterpret_cast<uintptr_t>(TESKey_vftable_7);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = reinterpret_cast<uintptr_t>(TESKey_vftable_8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(TESKey_vftable_9);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(TESKey_vftable_10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x130) = reinterpret_cast<uintptr_t>(TESKey_vftable_11);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(TESKey_vftable_12);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESIcon);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESValueForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESKey_vftable_TESWeightForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xe8) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSDestructibleObjectForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSMessageIcon);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSPickupPutdownSounds);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(TESKey_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x130) = reinterpret_cast<uintptr_t>(TESKey_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(TESKey_vftable_BGSFeaturedItemMessage);
     TESForm_SetInitialized(arg1, 1);
     return arg1;
 }
@@ -46,18 +46,18 @@ uint64_t TESKey_ctor(uint64_t arg1)
 namespace ns_TESKey_dtor {
 // src: RTTI and vtables from the target identify TESKey.
 // Reference: FNV teskey.cpp lifecycle ordering. Explicit ABI storage view; complete polymorphic headers remain pending.
-extern const unsigned char TESKey_vftable[];
-extern const unsigned char TESKey_vftable_2[];
-extern const unsigned char TESKey_vftable_3[];
-extern const unsigned char TESKey_vftable_4[];
-extern const unsigned char TESKey_vftable_5[];
-extern const unsigned char TESKey_vftable_6[];
-extern const unsigned char TESKey_vftable_7[];
-extern const unsigned char TESKey_vftable_8[];
-extern const unsigned char TESKey_vftable_9[];
-extern const unsigned char TESKey_vftable_10[];
-extern const unsigned char TESKey_vftable_11[];
-extern const unsigned char TESKey_vftable_12[];
+extern const unsigned char TESKey_vftable_TESBoundObject[];
+extern const unsigned char TESKey_vftable_TESFullName[];
+extern const unsigned char TESKey_vftable_BGSModelMaterialSwap[];
+extern const unsigned char TESKey_vftable_TESIcon[];
+extern const unsigned char TESKey_vftable_TESValueForm[];
+extern const unsigned char TESKey_vftable_TESWeightForm[];
+extern const unsigned char TESKey_vftable_BGSDestructibleObjectForm[];
+extern const unsigned char TESKey_vftable_BGSMessageIcon[];
+extern const unsigned char TESKey_vftable_BGSPickupPutdownSounds[];
+extern const unsigned char TESKey_vftable_BaseFormComponent[];
+extern const unsigned char TESKey_vftable_IKeywordFormBase[];
+extern const unsigned char TESKey_vftable_BGSFeaturedItemMessage[];
 struct TESKey;void TESObjectMISC_dtor(TESKey*);
 struct TESKey {
 const void* vtable0;
@@ -104,18 +104,18 @@ unsigned __int64 field140;
 const void* vtable148;
 void TESObjectMISC_ClearData();~TESKey();};
 TESKey::~TESKey(){
-vtable0=TESKey_vftable;
-vtable68=TESKey_vftable_2;
-vtable78=TESKey_vftable_3;
-vtableb8=TESKey_vftable_4;
-vtablec8=TESKey_vftable_5;
-vtabled8=TESKey_vftable_6;
-vtablee8=TESKey_vftable_7;
-vtablef8=TESKey_vftable_8;
-vtable110=TESKey_vftable_9;
-vtable128=TESKey_vftable_10;
-vtable130=TESKey_vftable_11;
-vtable148=TESKey_vftable_12;
+vtable0=TESKey_vftable_TESBoundObject;
+vtable68=TESKey_vftable_TESFullName;
+vtable78=TESKey_vftable_BGSModelMaterialSwap;
+vtableb8=TESKey_vftable_TESIcon;
+vtablec8=TESKey_vftable_TESValueForm;
+vtabled8=TESKey_vftable_TESWeightForm;
+vtablee8=TESKey_vftable_BGSDestructibleObjectForm;
+vtablef8=TESKey_vftable_BGSMessageIcon;
+vtable110=TESKey_vftable_BGSPickupPutdownSounds;
+vtable128=TESKey_vftable_BaseFormComponent;
+vtable130=TESKey_vftable_IKeywordFormBase;
+vtable148=TESKey_vftable_BGSFeaturedItemMessage;
 TESObjectMISC_ClearData();TESObjectMISC_dtor(this);}
 }   // namespace ns_TESKey_dtor
 

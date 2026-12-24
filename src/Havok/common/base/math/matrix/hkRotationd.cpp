@@ -1,11 +1,33 @@
 // Functions of Havok/common/base/math/matrix/hkRotationd in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <xmmintrin.h>
 #include <intrin.h>
 #include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 
+// @f4 0x141a95ff0
+namespace ns_hkRotationd_setAxisAngle_double {
+struct __declspec(align(32)) ParamBuffer
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+void hkQuaterniond_setAxisAngle_double(ParamBuffer* params);
+void* hkRotationd_set(void* arg, ParamBuffer* params);
+
+void* hkRotationd_setAxisAngle_double(void* arg)
+{
+    ParamBuffer params;
+    hkQuaterniond_setAxisAngle_double(&params);
+    return hkRotationd_set(arg, &params);
+}
+}   // namespace ns_hkRotationd_setAxisAngle_double
+
 // @f4 0x141a96030
-namespace ns_hkRotationd_setAxisAngle_hkVector4d_hkSimdDouble64 {
+namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64 {
 // src: PC_PDB_2019 0x141a96030
 
 // A quaternion stored as four doubles, aligned for SIMD access.
@@ -30,16 +52,16 @@ struct hkRotationd
 };
 
 // Builds a quaternion from an axis and an angle, then installs it as the rotation.
-void hkQuaterniond_setAxisAngle_hkVector4d_hkSimdDouble64(hkQuaterniond* q, const hkVector4d* axis, const hkSimdDouble64* angle);
+void hkQuaterniond_setAxisAngle_hkSimdDouble64(hkQuaterniond* q, const hkVector4d* axis, const hkSimdDouble64* angle);
 void hkRotationd_set(hkRotationd* self, const hkQuaterniond* q);
 
-void hkRotationd_setAxisAngle_hkVector4d_hkSimdDouble64(hkRotationd* self, const hkVector4d* axis, const hkSimdDouble64* angle)
+void hkRotationd_setAxisAngle_hkSimdDouble64(hkRotationd* self, const hkVector4d* axis, const hkSimdDouble64* angle)
 {
     hkQuaterniond q;
-    hkQuaterniond_setAxisAngle_hkVector4d_hkSimdDouble64(&q, axis, angle);
+    hkQuaterniond_setAxisAngle_hkSimdDouble64(&q, axis, angle);
     hkRotationd_set(self, &q);
 }
-}   // namespace ns_hkRotationd_setAxisAngle_hkVector4d_hkSimdDouble64
+}   // namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64
 
 // @f4 0x141a96220
 namespace ns_hkRotationd_isOk {
@@ -118,14 +140,14 @@ struct __declspec(align(32)) hkQuaterniond {
     __m128d m_xy;
     __m128d m_zw;
 
-    void set_141a968a0(const hkRotationd& r);
+    void LocalSet(const hkRotationd& r);
 };
 
 static __forceinline double sqrt_d(double v) {
     return _mm_cvtsd_f64(_mm_sqrt_sd(_mm_setzero_pd(), _mm_load_sd(&v)));
 }
 
-void hkQuaterniond::set_141a968a0(const hkRotationd& r)
+void hkQuaterniond::LocalSet(const hkRotationd& r)
 {
     double trace = r.m_col[0].m_xy[0] + r.m_col[1].m_xy[1] + r.m_col[2].m_zw[0];
     __declspec(align(32)) double q[4];
@@ -248,7 +270,7 @@ void hkVector4UtilImpl<double>::convertQuaternionToRotation(hkQuaterniond const&
 // @f4 0x141a96cc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("hkQuaternion_setFromRotationFpu")
-namespace ns_hkQuaternion_setFromRotationFpu_hkRotationd_hkVector4d {
+namespace ns_hkQuaternion_setFromRotationFpu_hkRotationd {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define hkQuaternion_setFromRotationFpu hkQuaternion_setFromRotationFpu_prelude
 #undef hkQuaternion_setFromRotationFpu
@@ -285,6 +307,6 @@ void hkQuaternion_setFromRotationFpu(const hkRotationd& r, hkVector4d& vec)
 	}
 	vec.load<4>(v);
 }
-}   // namespace ns_hkQuaternion_setFromRotationFpu_hkRotationd_hkVector4d
+}   // namespace ns_hkQuaternion_setFromRotationFpu_hkRotationd
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("hkQuaternion_setFromRotationFpu")

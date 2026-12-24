@@ -7,7 +7,7 @@
 namespace ns_AIProcess_GetTimeDelta {
 // Elapsed time since the stored start hour (+0x48), wrapping past midnight (real_41c00000 hours), scaled by
 // real_45610000 over the value of global 0x3a (TESForm_GetFormByNumericID; value at +0x30). The current hour comes from the
-// calendar in BSTSingletonSDMBase_pinstanceS_34 (Calendar_GetHour). Real names unknown.
+// calendar in BSTSingletonSDMBase_pinstanceS_Calendar (Calendar_GetHour). Real names unknown.
 
 extern const float real_41c00000;   // hours per day
 extern const float real_45610000;   // scale numerator
@@ -21,7 +21,7 @@ struct Global
 Global* TESForm_GetFormByNumericID(uint32_t index);
 
 struct Calendar;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 float Calendar_GetHour(Calendar* calendar);
 
 struct Timer
@@ -35,7 +35,7 @@ struct Timer
 float Timer::GetElapsed() const
 {
     Global* global = TESForm_GetFormByNumericID(0x3a);
-    float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+    float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     if (now < startHour)
         now += real_41c00000;
     return (real_45610000 / global->value) * (now - startHour);

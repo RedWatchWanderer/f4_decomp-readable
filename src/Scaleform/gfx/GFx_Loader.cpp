@@ -28,7 +28,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor(ObjectSlot* destinat
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FileOpenerBase_ctor
 
 // @f4 0x142040a00
-namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct ObjectSlot
@@ -36,7 +36,7 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
     if (object)
@@ -44,10 +44,10 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_Scaleform_Ptr_Scale
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_Loader
 
 // @f4 0x142040a60
-namespace ns_Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader_LoaderConfig {
+namespace ns_Scaleform_GFx_Loader_ctor_LoaderConfig {
 struct Object;
 
 struct Object
@@ -58,16 +58,16 @@ struct Object
 extern unsigned char Scaleform_GFx_Loader_vftable[];
 void Scaleform_GFx_Loader_InitLoader(Object*);
 
-void* Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader_LoaderConfig(Object* apArg1)
+void* Scaleform_GFx_Loader_ctor_LoaderConfig(Object* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_Loader_vftable;
     Scaleform_GFx_Loader_InitLoader(apArg1);
     return apArg1;
 }
-}   // namespace ns_Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader_LoaderConfig
+}   // namespace ns_Scaleform_GFx_Loader_ctor_LoaderConfig
 
 // @f4 0x142040a90
-namespace ns_Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader {
+namespace ns_Scaleform_GFx_Loader_ctor {
 extern void* Scaleform_GFx_Loader_vftable;
 extern void* Scaleform_Memory_pGlobalHeap;
 
@@ -89,7 +89,7 @@ struct Result
     void* unk10;
 };
 
-Result* Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader(Result* result, Source* source)
+Result* Scaleform_GFx_Loader_ctor(Result* result, Source* source)
 {
     result->vtable = &Scaleform_GFx_Loader_vftable;
     GFx_ValidateEvaluation(result);
@@ -108,10 +108,10 @@ Result* Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader(Result* result, Source* s
 
     return result;
 }
-}   // namespace ns_Scaleform_GFx_Loader_ctor_Scaleform_GFx_Loader
+}   // namespace ns_Scaleform_GFx_Loader_ctor
 
 // @f4 0x142040b00
-namespace ns_Scaleform_GFx_Loader_ctor_GFx_Loader {
+namespace ns_Scaleform_GFx_Loader_ctor_Ptr {
 extern void* Scaleform_GFx_Loader_vftable;
 
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -130,7 +130,7 @@ struct Args
     RefPtr second;
 };
 
-void* Scaleform_GFx_Loader_ctor_GFx_Loader(void* self, RefPtr* a, RefPtr* b)
+void* Scaleform_GFx_Loader_ctor_Ptr(void* self, RefPtr* a, RefPtr* b)
 {
     *(void**)self = &Scaleform_GFx_Loader_vftable;
 
@@ -160,7 +160,7 @@ void* Scaleform_GFx_Loader_ctor_GFx_Loader(void* self, RefPtr* a, RefPtr* b)
 
     return self;
 }
-}   // namespace ns_Scaleform_GFx_Loader_ctor_GFx_Loader
+}   // namespace ns_Scaleform_GFx_Loader_ctor_Ptr
 
 // @f4 0x142040b90
 namespace ns_Scaleform_GFx_Loader_LoaderConfig_ctor {
@@ -197,18 +197,18 @@ Scaleform::GFx::Loader::LoaderConfig::LoaderConfig(unsigned loadFlags, const Ptr
 }   // namespace ns_Scaleform_GFx_Loader_LoaderConfig_ctor
 
 // @f4 0x142040c70
-namespace ns_Scaleform_GFx_System_ctor_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase {
-extern void Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase(uint64_t, uint64_t);
+namespace ns_Scaleform_GFx_System_ctor_MemoryHeap {
+extern void Scaleform_System_Init_MemoryHeap(uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_System_ctor(uint64_t argument1,uint64_t argument2,uint64_t argument3)
 {
-  Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase((uint64_t)(argument2), (uint64_t)(argument3));
+  Scaleform_System_Init_MemoryHeap((uint64_t)(argument2), (uint64_t)(argument3));
   return argument1;
 }
-}   // namespace ns_Scaleform_GFx_System_ctor_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase
+}   // namespace ns_Scaleform_GFx_System_ctor_MemoryHeap
 
 // @f4 0x142040c90
-namespace ns_Scaleform_GFx_System_ctor_Scaleform_SysAllocBase {
+namespace ns_Scaleform_GFx_System_ctor_GFx_Loader {
 namespace Scaleform
 {
     class SysAllocBase;
@@ -250,7 +250,7 @@ Scaleform::GFx::System::System(Scaleform::SysAllocBase* psysAlloc)
     MemoryHeap::HeapDesc rootHeapDesc = { 0, 16, 0x4000, 0x4000, 0x40000, 0, 1, 0 };
     Scaleform::System::Init(rootHeapDesc, psysAlloc);
 }
-}   // namespace ns_Scaleform_GFx_System_ctor_Scaleform_SysAllocBase
+}   // namespace ns_Scaleform_GFx_System_ctor_GFx_Loader
 
 // @f4 0x142040d40
 namespace ns_Scaleform_GFx_Loader_dtor {
@@ -319,7 +319,7 @@ struct Object
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_Scaleform_GFx_ResourceWeakLib(Object* apArg1, void* apArg2)
+void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader(Object* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -372,7 +372,7 @@ void* Scaleform_RefCountBase_Scaleform_GFx_State_2_scalar_deleting_dtor(void* ap
 // @f4 0x142040f10
 namespace ns_Scaleform_GFx_Loader_scalar_deleting_dtor {
 void Scaleform_RefCountImpl_Release(void* object);
-void operator_delete_void(void* object);
+void operator_delete_BGSAIWorldLocation(void* object);
 
 extern void* Scaleform_GFx_Loader_vftable;
 extern void* Scaleform_GFx_StateBag_vftable;
@@ -397,7 +397,7 @@ UnkObject* Scaleform_GFx_Loader_scalar_deleting_dtor(UnkObject* object, int flag
     object->vftable = &Scaleform_GFx_StateBag_vftable;
 
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
 
     return object;
 }
@@ -491,7 +491,7 @@ void* Scaleform_GFx_State_scalar_deleting_dtor(Object* apArg1, int apArg2)
 
 // @f4 0x142041010
 namespace ns_Scaleform_GFx_StateBag_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_GFx_StateBag_vftable;
 
@@ -504,7 +504,7 @@ UnkObject *Scaleform_GFx_StateBag_scalar_deleting_dtor(UnkObject *object, unsign
 {
     object->vftable = &Scaleform_GFx_StateBag_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_scalar_deleting_dtor
@@ -649,10 +649,10 @@ MovieDef* Loader::CreateMovie(const char* filename, uint32_t loadConstants, uint
 // @f4 0x142041150
 namespace ns_Scaleform_GFx_URLBuilder_DefaultBuildURL {
 extern "C" bool Scaleform_GFx_URLBuilder_IsPathAbsolute(void* self);
-extern "C" void Scaleform_String_operator_assign_Scaleform_String(void* self, void* other);
-extern "C" void Scaleform_String_AppendString_char_int64(void* self, const char* str, int64_t len);
+extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* other);
+extern "C" void Scaleform_String_AppendString_char(void* self, const char* str, int64_t len);
 extern "C" void Scaleform_String_operator_add_assign(void* self, void* other);
-extern "C" const char string_797[];
+extern "C" const char str_empty_39[];
 
 struct Cls {
     uint8_t unk00[8];
@@ -664,21 +664,21 @@ extern "C" void Scaleform_GFx_URLBuilder_DefaultBuildURL(Cls* self, Cls* other)
 {
     uint64_t v = other->unk08 & 0xFFFFFFFFFFFFFFFCULL;
     if (Scaleform_GFx_URLBuilder_IsPathAbsolute(reinterpret_cast<void*>(v + 0xC))) {
-        Scaleform_String_operator_assign_Scaleform_String(self, &other->unk08);
+        Scaleform_String_operator_assign_SF_String(self, &other->unk08);
         return;
     }
     uint64_t a = other->unk10 & 0xFFFFFFFFFFFFFFFCULL;
     uint64_t len = *reinterpret_cast<uint64_t*>(a) & 0x7FFFFFFFFFFFFFFFULL;
     if (len > 0) {
-        Scaleform_String_operator_assign_Scaleform_String(self, &other->unk10);
+        Scaleform_String_operator_assign_SF_String(self, &other->unk10);
         uint64_t b = other->unk10 & 0xFFFFFFFFFFFFFFFCULL;
         int c = *reinterpret_cast<signed char*>(b + len + 0xB);
         if (c != 0x5C && c != 0x2F) {
-            Scaleform_String_AppendString_char_int64(self, string_797, -1);
+            Scaleform_String_AppendString_char(self, str_empty_39, -1);
         }
         Scaleform_String_operator_add_assign(self, &other->unk08);
     } else {
-        Scaleform_String_operator_assign_Scaleform_String(self, &other->unk08);
+        Scaleform_String_operator_assign_SF_String(self, &other->unk08);
     }
 }
 }   // namespace ns_Scaleform_GFx_URLBuilder_DefaultBuildURL
@@ -717,7 +717,7 @@ struct Scaleform_String_DataDesc {
 unsigned __int64 __fastcall Scaleform_String_GetLength(Scaleform_String *str);
 unsigned int __fastcall Scaleform_String_GetCharAt(Scaleform_String *str, __int64 index);
 const Scaleform_String *__fastcall Scaleform_String_Substring(Scaleform_String *str, Scaleform_String *result, unsigned int start, unsigned __int64 length);
-void __fastcall Scaleform_String_operator_assign_Scaleform_String(Scaleform_String *dst, const Scaleform_String *src);
+void __fastcall Scaleform_String_operator_assign_SF_String(Scaleform_String *dst, const Scaleform_String *src);
 
 // Global heap pointer
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
@@ -737,7 +737,7 @@ bool __fastcall Scaleform_GFx_URLBuilder_ExtractFilePath(Scaleform_String *str) 
     }
     Scaleform_String temp;
     const Scaleform_String *sub = Scaleform_String_Substring(str, &temp, 0, index + 1);
-    Scaleform_String_operator_assign_Scaleform_String(str, sub);
+    Scaleform_String_operator_assign_SF_String(str, sub);
     Scaleform_String_DataDesc *desc = (Scaleform_String_DataDesc *)(temp.___u0.HeapTypeBits & ~(unsigned __int64)3);
     if (_InterlockedDecrement(&desc->RefCount) == 0) {
       void *heapPtr = (void *)Scaleform_Memory_pGlobalHeap;
@@ -934,15 +934,15 @@ void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const Ev
 }   // namespace ns_Scaleform_GFx_StateBag_GetStatesAddRef
 
 // @f4 0x1420414b0
-namespace ns_Scaleform_GFx_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase {
-void Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase();
+namespace ns_Scaleform_GFx_System_Init_MemoryHeap {
+void Scaleform_System_Init_MemoryHeap();
 
-void Scaleform_GFx_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase(void)
+void Scaleform_GFx_System_Init_MemoryHeap(void)
 {
-    Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase();
+    Scaleform_System_Init_MemoryHeap();
     return;
 }
-}   // namespace ns_Scaleform_GFx_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase
+}   // namespace ns_Scaleform_GFx_System_Init_MemoryHeap
 
 // @f4 0x1420415e0
 namespace ns_Scaleform_GFx_URLBuilder_IsPathAbsolute {

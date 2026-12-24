@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1409f9470
-namespace ns_lambda_3917b636_operator_call_PipboyCommand {
+namespace ns_PipboyCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -19,24 +19,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_PipboyCommand(const RegistryKey* key, RegistryItem* const& item)
+bool PipboyCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyCommand
+}   // namespace ns_PipboyCommand_lambda_3917b636_operator_call
 
 // @f4 0x1409f94c0
-namespace ns_lambda_4b841932_operator_call_PipboyCommand {
+namespace ns_PipboyCommand_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -44,23 +44,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PipboyCommand(void* context, ManagedObject* const& object)
+bool PipboyCommand_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyCommand
+}   // namespace ns_PipboyCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409f9510
 namespace ns_PipboyCommand_ctor {
@@ -120,7 +120,7 @@ extern "C" void PipboyCommand_dtor(PipboyCommand* self)
 namespace ns_PipboyCommand_Validate {
 // src: reasoned name unknown; kept as the placeholder.
 
-extern void* BSTSingletonSDMBase_pinstanceS_40;
+extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
@@ -145,7 +145,7 @@ struct Owner {
 // Creates the backing object: a fresh heap object when allowed, otherwise the virtual default.
 void Owner::PipboyCommand_Validate()
 {
-    if (!unk20 && PipboyDataManager_IsReadOnly(BSTSingletonSDMBase_pinstanceS_40)) {
+    if (!unk20 && PipboyDataManager_IsReadOnly(BSTSingletonSDMBase_pinstanceS_PipboyDataManager)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
@@ -203,7 +203,7 @@ extern "C" void PipboyCommand_DoValidate(Cls* self)
 }   // namespace ns_PipboyCommand_DoValidate
 
 // @f4 0x1409f96d0
-namespace ns_lambda_c231b5c0_operator_call {
+namespace ns_PipboyCommand_lambda_c231b5c0_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -217,24 +217,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_c231b5c0_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PipboyCommand_lambda_c231b5c0_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_c231b5c0_operator_call
+}   // namespace ns_PipboyCommand_lambda_c231b5c0_operator_call
 
 // @f4 0x1409f9750
-namespace ns_lambda_eea52224_operator_call {
+namespace ns_PipboyCommand_lambda_eea52224_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -248,53 +248,53 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_eea52224_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool PipboyCommand_lambda_eea52224_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_eea52224_operator_call
+}   // namespace ns_PipboyCommand_lambda_eea52224_operator_call
 
 // @f4 0x1409f97e0
-namespace ns_lambda_4b6a5454_operator_call {
+namespace ns_PipboyCommand_lambda_4b6a5454_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4b6a5454_operator_call(void*, void** handle)
+bool PipboyCommand_lambda_4b6a5454_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4b6a5454_operator_call
+}   // namespace ns_PipboyCommand_lambda_4b6a5454_operator_call
 
 // @f4 0x1409f9800
-namespace ns_lambda_4b6a5454_helper_func_cdecl {
+namespace ns_PipboyCommand_lambda_4b6a5454_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_4b6a5454_helper_func_cdecl(EventSink* sink)
+bool PipboyCommand_lambda_4b6a5454_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_4b6a5454_helper_func_cdecl
+}   // namespace ns_PipboyCommand_lambda_4b6a5454_helper_func_cdecl
 
 // @f4 0x1409f9850
-namespace ns_lambda_58035552_operator_call {
+namespace ns_PipboyCommand_lambda_58035552_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -302,26 +302,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_58035552_operator_call(void* context, ManagedObject* const& object)
+bool PipboyCommand_lambda_58035552_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_58035552_operator_call
+}   // namespace ns_PipboyCommand_lambda_58035552_operator_call
 
 // @f4 0x1409f98a0
-namespace ns_lambda_58035552_helper_func_cdecl {
+namespace ns_PipboyCommand_lambda_58035552_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -329,23 +329,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_58035552_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyCommand_lambda_58035552_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_58035552_helper_func_cdecl
+}   // namespace ns_PipboyCommand_lambda_58035552_helper_func_cdecl
 
 // @f4 0x1409f9900
 namespace ns_PipboyCommand_scalar_deleting_dtor {
@@ -432,37 +432,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyCommand
 
 // @f4 0x142a76360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand
 
 // @f4 0x142a76370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand
 
 // @f4 0x142a76380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand
 
 // @f4 0x142a76390
 namespace ns_init_DEG_15_PipboyCommand {
@@ -490,11 +490,11 @@ void init_DEG_1_PipboyCommand()
 // @f4 0x142a763d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCommand {
 extern unsigned char EmptyIdentifierSC_PipboyCommand[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCommand()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyCommand, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyCommand, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyCommand
 
@@ -586,12 +586,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -603,28 +603,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyCommand
 
 // @f4 0x142bc74b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyCommand
 
 // @f4 0x142bc74c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyCommand
 
 // @f4 0x142bc74d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyCommand_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyCommand

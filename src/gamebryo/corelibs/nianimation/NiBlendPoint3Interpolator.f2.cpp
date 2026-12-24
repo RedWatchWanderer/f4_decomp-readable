@@ -26,14 +26,14 @@ struct BlendPoint3InterpolatorView {
 
 class NiStream;
 void NiBlendInterpolator_LoadBinary(BlendPoint3InterpolatorView* interpolator, NiStream& stream);  // NiBlendInterpolator::LoadBinary
-void NiPoint3_LoadBinary_NiStream(BlendPoint3Value* point, NiStream& stream);                     // NiPoint3::LoadBinary
+void NiPoint3_LoadBinary(BlendPoint3Value* point, NiStream& stream);                     // NiPoint3::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by NiBlendPoint3Interpolator) and RTTI. Loads the
 // base part and the stored value, which counts as valid unless it is the invalid point.
 void LoadBinary(BlendPoint3InterpolatorView* interpolator, NiStream& stream)
 {
     NiBlendInterpolator_LoadBinary(interpolator, stream);
-    NiPoint3_LoadBinary_NiStream(&interpolator->point3Value, stream);
+    NiPoint3_LoadBinary(&interpolator->point3Value, stream);
     if (!(interpolator->point3Value == NiInterpolator_INVALID_POINT3)) {
         interpolator->validValue = true;
     }
@@ -220,7 +220,7 @@ struct NiPoint3 {
     return *this;
   }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 struct NiObjectNET;
 struct NiInterpolator;
 struct InterpolatorMethods {
@@ -268,7 +268,7 @@ struct NiBlendPoint3Interpolator {
 bool NiBlendPoint3Interpolator::BlendValues(float time, NiObjectNET *target,
                                             NiPoint3 &result) {
   valid = false;
-  value = NiPoint3_ZERO_2;
+  value = NiPoint3_ZERO;
   float totalWeight = 1.0f;
   for (unsigned char i = 0; i < arraySize; ++i) {
     NiInterpolator *child = items[i].interpolator;

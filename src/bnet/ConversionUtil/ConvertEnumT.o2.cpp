@@ -6,25 +6,25 @@
 #include <new>
 
 // @f4 0x1426c8f70
-namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call {
+namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType {
 struct Arg;
-void bnet_ConversionUtil_ConvertEnumT_operator_call_2(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
+void bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void bnet_ConversionUtil_ConvertEnumT_operator_call(Arg* a, Arg* b, Arg* c, Arg* d)
+void bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType(Arg* a, Arg* b, Arg* c, Arg* d)
 {
-    bnet_ConversionUtil_ConvertEnumT_operator_call_2(a, b, c, d, false);
+    bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call
+}   // namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType
 
 // @f4 0x1426e15f0
-namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_3 {
+namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS {
 struct Arg;
-void bnet_ConversionUtil_ConvertEnumT_operator_call_4(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
+void bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillment_DetailsType_bool(Arg* a, Arg* b, Arg* c, Arg* d, bool flag);
 
 // Forwards the call with the flag off.
-void bnet_ConversionUtil_ConvertEnumT_operator_call_3(Arg* a, Arg* b, Arg* c, Arg* d)
+void bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS(Arg* a, Arg* b, Arg* c, Arg* d)
 {
-    bnet_ConversionUtil_ConvertEnumT_operator_call_4(a, b, c, d, false);
+    bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillment_DetailsType_bool(a, b, c, d, false);
 }
-}   // namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_3
+}   // namespace ns_bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS

@@ -46,8 +46,8 @@ inline void BSSpinLock::Lock(const char *) {
 }
 
 enum MEM_CONTEXT { MC_AUDIO_INIT = 46 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
-extern BSSpinLock MessageSpinLock_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+extern BSSpinLock MessageSpinLock;
 
 class BSAudio {
 public:
@@ -71,7 +71,7 @@ public:
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<BSAudio>, 4, BSTSingletonImplicit> BSAudioFactoryManager;
 typedef BSTSingletonImplicit<BSAudioFactoryManager> AudioFactories;
 extern BSAudio *tPlatformInstanceS;
-extern int uiNextID_2;
+extern int uiNextID;
 
 // The null audio system supplies an interned name by reference.
 extern const BSFixedString &BSNullImplAudio_GetNullImplSystemName();
@@ -185,11 +185,11 @@ public:
     Enter(memContext, overridable, apFile, aiLine);
   }
   void Enter(MEM_CONTEXT memContext, bool, const char *, int) {
-    iOldMemContext = etMemContextS_2;
-    etMemContextS_2 = memContext;
+    iOldMemContext = etMemContextS;
+    etMemContextS = memContext;
   }
   ~AutoMemContext() { Leave(); }
-  void Leave() { etMemContextS_2 = iOldMemContext; }
+  void Leave() { etMemContextS = iOldMemContext; }
 };
 class BSAudioManager {
 public:
@@ -228,7 +228,7 @@ protected:
     BSSoundMessage *msg;
     {
       AutoMemContext messageContext(MC_AUDIO_INIT);
-      BSAutoLock<BSSpinLock> lock(MessageSpinLock_2);
+      BSAutoLock<BSSpinLock> lock(MessageSpinLock);
       msg = pFreeMessages->Pop();
     }
     if (msg)
@@ -259,7 +259,7 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
       bNullImpl = false;
     }
   }
-  uiNextID_2 = 0;
+  uiNextID = 0;
   BSSoundMessage *ptmpMsgPtr = 0;
   for (int i = 0; i < 256; ++i) {
     ptmpMsgPtr = new BSSoundMessage;
@@ -274,7 +274,7 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
   StartAudioThread();
   BSSemaphore platformInitSema;
   {
-    BSAutoLock<BSSpinLock> lock(MessageSpinLock_2);
+    BSAutoLock<BSSpinLock> lock(MessageSpinLock);
     BSSoundMessage *msg = AcquireMessage(InitializePlatform, 0, 0, &platformInitSema);
     pMessages[iMessageListIndex]->AddTail(msg);
   }

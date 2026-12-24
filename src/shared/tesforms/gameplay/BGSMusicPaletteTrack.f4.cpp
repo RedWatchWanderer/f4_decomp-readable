@@ -224,7 +224,7 @@ void BGSMusicPaletteTrack::Load(TESFile* apFile)
 }   // namespace ns_BGSMusicPaletteTrack_Load
 
 // @f4 0x1404b7010
-namespace ns_BSTArray_ConditionalRemove_NullTrackTester_bool {
+namespace ns_BSTArray_ConditionalRemove_BSIMusicTrack {
 struct Ctx {
     int operator()(void* const& e, bool& remove) const {
         remove = (e == 0); return 1;
@@ -283,4 +283,4 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_NullTrackTester_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BSIMusicTrack

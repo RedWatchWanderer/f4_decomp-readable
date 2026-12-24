@@ -28,12 +28,12 @@ protected:
 };
 
 enum MEM_CONTEXT : int { kCamera = 0x3b };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS) { etMemContextS = context; }
     MEM_CONTEXT previousContext;
 };
 
@@ -84,7 +84,7 @@ NiObject* NiParticleMeshes::CreateClone(NiCloningProcess& kCloning)
     AutoMemContext context(kCamera);
     NiParticleMeshes* clone = new NiParticleMeshes;
     CopyMembers(clone, kCloning);
-    etMemContextS_2 = context.previousContext;
+    etMemContextS = context.previousContext;
     return clone;
 }
 }   // namespace ns_NiParticleMeshes_CreateClone
@@ -558,8 +558,8 @@ void NiParticleMeshes_SetSelectiveUpdateFlags(Object* apThis, unsigned __int64 a
 }   // namespace ns_NiParticleMeshes_SetSelectiveUpdateFlags
 
 // @f4 0x141bd4500
-namespace ns_NiParticleMeshes_ctor_void {
-extern "C" void NiParticles_ctor_void(void* self);
+namespace ns_NiParticleMeshes_ctor {
+extern "C" void NiParticles_ctor(void* self);
 extern "C" void* NiParticleMeshes_vftable;
 
 struct NiParticleMeshes {
@@ -569,15 +569,15 @@ struct NiParticleMeshes {
     uint8_t unk174;
 };
 
-extern "C" NiParticleMeshes* NiParticleMeshes_ctor_void(NiParticleMeshes* self)
+extern "C" NiParticleMeshes* NiParticleMeshes_ctor(NiParticleMeshes* self)
 {
-    NiParticles_ctor_void(self);
+    NiParticles_ctor(self);
     self->vtable = &NiParticleMeshes_vftable;
     self->unk174 = 1;
     self->unk170 = 0;
     return self;
 }
-}   // namespace ns_NiParticleMeshes_ctor_void
+}   // namespace ns_NiParticleMeshes_ctor
 
 // @f4 0x141bd4560
 namespace ns_NiParticleMeshes_scalar_deleting_dtor {

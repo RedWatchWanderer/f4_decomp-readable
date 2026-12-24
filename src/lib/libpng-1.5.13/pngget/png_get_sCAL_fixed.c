@@ -298,8 +298,8 @@ struct png_info_def
 // src: libpng 1.5.13 pngpriv.h
 #  define PNG_EXTERN extern
 
-// png_fixed (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_2: the shared symbol map does not name it
-PNG_EXTERN png_fixed_point png_fixed_2 PNGARG((png_structp png_ptr, double fp,
+// png_fixed (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed: the shared symbol map does not name it
+PNG_EXTERN png_fixed_point png_fixed PNGARG((png_structp png_ptr, double fp,
    png_const_charp text));
 
 // src: f4decomp symbol map
@@ -312,8 +312,8 @@ png_get_sCAL_fixed(png_structp png_ptr, png_const_infop info_ptr,
    {
       *unit = info_ptr->scal_unit;
       /*TODO: make this work without FP support */
-      *width = png_fixed_2(png_ptr, atof(info_ptr->scal_s_width), "sCAL width");
-      *height = png_fixed_2(png_ptr, atof(info_ptr->scal_s_height),
+      *width = png_fixed(png_ptr, atof(info_ptr->scal_s_width), "sCAL width");
+      *height = png_fixed(png_ptr, atof(info_ptr->scal_s_height),
          "sCAL height");
       return (PNG_INFO_sCAL);
    }

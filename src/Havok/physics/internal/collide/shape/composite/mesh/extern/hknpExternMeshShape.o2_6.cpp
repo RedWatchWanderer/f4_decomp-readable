@@ -1,2557 +1,550 @@
 // Functions of Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-#include "hkcdRay.h"
-#include "havok_base.h"
-#include "hkAabb16.h"
 
-// @f4 0x141680470
-namespace ns_hkcdStaticTree_Tree_processLeaf_hknpExternMeshShape_5 {
-// hknpShapeKeyPath: masks of the bits already used, by path length
-extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
+// @f4 0x14165fdb0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpExternMeshShape {
+#define HK_DISABLE_MATH_CONSTRUCTORS
 
-class hknpBody;
-
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    void* m_mutationSignals;
-};
-
-class hknpShapeKeyMask;
-
-struct hknpShapeKeyPath
-{
-    __forceinline hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
-
-    __forceinline void appendSubKey(hkUint32 subKey, int numSubKeyBits)
-    {
-        m_key = makeKey(subKey, numSubKeyBits);
-        m_size += numSubKeyBits;
-    }
-
-    __forceinline hkUint32 makeKey(hkUint32 subKey, int numSubKeyBits) const
-    {
-        return (((subKey + 1) << (sizeof(hkUint32) * 8 - (m_size + numSubKeyBits))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
-    }
-
-    __forceinline hkUint32 getKey() const { return m_key; }
-
-    hkUint32 m_key;
-    int m_size;
-};
-
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
-
-struct hknpQueryFilterData
-{
-    __forceinline hknpQueryFilterData() : m_collisionFilterInfo(0), m_userData(0) { m_materialId.m_value = 0xffff; }
-
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
-
-
-struct hknpShapeQueryInfo
-{
-    hkPadSpu<const hknpBody*> m_body;
-    hkPadSpu<const hknpShape*> m_rootShape;
-    hkPadSpu<const hknpShape*> m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    hkPadSpu<const hkTransformf*> m_shapeToWorld;
-    hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-    hkPadSpu<float> m_shapeConvexRadius;
-    hkPadSpu<unsigned int> m_shapeIsScaled;
-    hkPadSpu<unsigned int> m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-};
-
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        RAY_CAST,
-        GET_CLOSEST_POINTS,
-        SHAPE_CAST,
-        UNDEFINED3,
-        UNDEFINED4,
-        QUERY_AABB
-    };
-};
-
-struct hknpBodyIdDiscriminant;
+struct hknpBodyIdDiscriminant {};
 typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
 
-class hknpBody
-{
-public:
-    hkUint8 m_pad0[0x60];
-    hknpBodyId m_id;
-};
+struct hknpMaterialIdDiscriminant {};
+typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
 
-__forceinline hknpBodyId getBodyIdOrInvalid(const hknpBody* body)
-{
-    return body ? body->m_id : hknpBodyId::invalid();
-}
-
-class hknpCollisionFilter : public hkReferencedObject
-{
-public:
-    // The game keeps both filter inputs on 16-byte slots (HK_ALIGN16).
-    struct __declspec(align(16)) FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        hkPadSpu<const hknpBody*> m_body;
-        hkPadSpu<const hknpShape*> m_rootShape;
-        hkPadSpu<const hknpShape*> m_parentShape;
-        hkPadSpu<hkUint32> m_shapeKey;
-        hkPadSpu<const hknpShape*> m_shape;
-    };
-
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-        const FilterInput& shapeInputA, const FilterInput& shapeInputB) const = 0;
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpBody* bodyA,
-        const hknpBody* bodyB) const = 0;
-};
-
-class hknpShapeTagCodec : public hkReferencedObject
-{
-public:
-    virtual void decode(hkUint16 shapeTag, hknpCollisionQueryType::Enum queryType, const hknpBody* body,
-        const hknpShape* rootShape, const hknpShape* parentShape, hkUint32 shapeKey, const hknpShape* shape,
-        hknpQueryFilterData* filterDataInOut) const = 0;
-    virtual void decode(hkUint16 shapeTag, const void* context, hkUint32* collisionFilterInfo, hknpMaterialId* materialId,
-        hkUint64* userData) const = 0;
-};
-
-class hknpCollisionQueryDispatcherBase;
-
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-};
-
-struct hknpCollisionQuery
-{
-    hkPadSpu<const hknpCollisionFilter*> m_filter;
-    hknpQueryFilterData m_filterData;
-    hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-struct hknpAabbQuery : hknpCollisionQuery
-{
-    hkAabb m_aabb;
-};
-
-struct hknpCollisionResult
-{
-    struct BodyInfo
-    {
-        hknpBodyId m_bodyId;
-        hknpMaterialId m_shapeMaterialId;
-        hkUint32 m_shapeKey;
-        hkUint32 m_shapeCollisionFilterInfo;
-        hkUint64 m_shapeUserData;
-    };
-
-    __forceinline hknpCollisionResult()
-    {
-        m_queryBodyInfo.m_shapeMaterialId.m_value = 0xffff;
-        m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
-        m_queryBodyInfo.m_shapeUserData = 0;
-        m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
-        m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
-        m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryBodyInfo.m_bodyId = hknpBodyId::invalid();
-        m_queryBodyInfo.m_shapeKey = 0xffffffff;
-        m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
-        m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
-        m_hitResult = 0;
-        m_position.setZero();
-        m_normal.setZero();
-        m_fraction = 3.40282e38f;
-    }
-
-    hkVector4f m_position;
-    hkVector4f m_normal;
-    hkPadSpu<float> m_fraction;
-    BodyInfo m_queryBodyInfo;
-    BodyInfo m_hitBodyInfo;
-    int m_queryType;
-    int m_hitResult;
-};
-
-class hknpCollisionQueryCollector
-{
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void vf01();
-    virtual void reset() = 0;
-    virtual void addHit(const hknpCollisionResult& hit) = 0;
-};
-
-class hknpCompositeShape : public hknpShape
-{
-public:
-    hkUint32 m_shapeTagCodecInfo;
-    hkUint32 m_pad34;
-    hkUint8 m_pad38[0x28];
-};
-
-class hknpExternMeshShape : public hknpCompositeShape
-{
-public:
-    class Mesh : public hkReferencedObject
-    {
-    public:
-        virtual int getNumTriangles() const = 0;
-        virtual void getTriangleVertices(int index, hkVector4f* verticesOut) const = 0;
-        virtual hkUint16 getTriangleShapeTag(int index) const = 0;
-    };
-
-    const Mesh* m_mesh;
-};
-
-namespace hkcdStaticTree
-{
-struct Codec3Axis6
-{
-    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
-
-    hkUint8 m_xyz[3];
-    hkUint8 m_hiData;
-    hkUint16 m_loData;
-};
-
-class DynamicStorage6
-{
-public:
-    Codec3Axis6* m_nodes;
-    int m_nodesSize;
-    int m_nodesCapacityAndFlags;
-};
-
-template <typename STORAGE>
-class Tree : public STORAGE
-{
-public:
-    struct Slot
-    {
-        hkAabb m_aabb;
-        int m_index;
-    };
-
-    struct NodeContext : public Slot
-    {
-        const Codec3Axis6* m_node;
-    };
-
-    template <typename QUERY>
-    __forceinline void processLeaf(QUERY& q, const NodeContext& leaf) const
-    {
-        q.processLeaf(leaf);
-    }
-
-    hkAabb m_domain;
-};
-}
-
-namespace hknpExternMeshShapeInternals
-{
-template <typename COLLECTOR>
-struct AabbOverlaps
-{
-    __forceinline hkUint32 processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
-    {
-        return processLeaf(leaf.m_node->getData());
-    }
-
-    __forceinline hkUint32 processLeaf(int triangleIndex)
-    {
-        const hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
-
-        if (m_queryContext->m_shapeTagCodec)
-        {
-            hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
-            const hkUint16 shapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
-            m_targetShapeTagCodec->decode(shapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
-                m_targetShapeInfo->m_rootShape, m_shape, shapeKey, 0, &targetShapeFilterData);
-
-            if (m_query->m_filter)
-            {
-                hknpCollisionFilter::FilterInput shapeFilterInputA;
-                shapeFilterInputA.m_filterData = m_query->m_filterData;
-                shapeFilterInputA.m_body = m_queryShapeInfo->m_body;
-                shapeFilterInputA.m_rootShape = m_queryShapeInfo->m_rootShape;
-                shapeFilterInputA.m_parentShape = m_queryShapeInfo->m_parentShape;
-                shapeFilterInputA.m_shapeKey = m_queryShapeInfo->m_shapeKeyPath.getKey();
-                shapeFilterInputA.m_shape = 0;
-
-                hknpCollisionFilter::FilterInput shapeFilterInputB;
-                shapeFilterInputB.m_filterData = targetShapeFilterData;
-                shapeFilterInputB.m_body = m_targetShapeInfo->m_body;
-                shapeFilterInputB.m_rootShape = m_targetShapeInfo->m_rootShape;
-                shapeFilterInputB.m_parentShape = m_shape;
-                shapeFilterInputB.m_shapeKey = shapeKey;
-                shapeFilterInputB.m_shape = 0;
-
-                if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_AABB, true,
-                        shapeFilterInputA, shapeFilterInputB))
-                {
-                    return 1;
-                }
-            }
-
-            addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_query->m_filterData,
-                targetShapeFilterData, m_collector);
-        }
-        else
-        {
-            addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_collector);
-        }
-        return 1;
-    }
-
-    static __forceinline void addHit(const hknpBody* queryBody, const hknpBody* targetBody, hkUint32 shapeKey,
-        const hknpQueryFilterData& queryFilterData, const hknpQueryFilterData& targetFilterData, COLLECTOR* collector)
-    {
-        hknpCollisionResult hit;
-        hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-        hit.m_queryBodyInfo.m_bodyId = getBodyIdOrInvalid(queryBody);
-        hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
-        hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
-        hit.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
-        hit.m_hitBodyInfo.m_bodyId = getBodyIdOrInvalid(targetBody);
-        hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-        hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
-        hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
-        hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
-        collector->addHit(hit);
-    }
-
-    static __forceinline void addHit(const hknpBody* queryBody, const hknpBody* targetBody, hkUint32 shapeKey,
-        COLLECTOR* collector)
-    {
-        hknpCollisionResult hit;
-        hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-        hit.m_queryBodyInfo.m_bodyId = getBodyIdOrInvalid(queryBody);
-        hit.m_hitBodyInfo.m_bodyId = getBodyIdOrInvalid(targetBody);
-        hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-        collector->addHit(hit);
-    }
-
-    const hknpExternMeshShape* m_shape;
-    hknpCollisionQueryContext* m_queryContext;
-    const hknpAabbQuery* m_query;
-    const hknpShapeQueryInfo* m_queryShapeInfo;
-    const hknpShapeQueryInfo* m_targetShapeInfo;
-    const hknpShapeTagCodec* m_targetShapeTagCodec;
-    const hknpQueryFilterData* m_targetShapeFilterData;
-    COLLECTOR* m_collector;
-};
-}
-
-namespace hkcdTreeQueriesStacks
-{
-template <int N, typename SLOT>
-struct Dynamic;
-}
-
-template <template <int, typename> class STACK, int MAX_STACK_SIZE, int FLAGS>
-struct hkcdTreeQueries
-{
-    template <typename QUERY>
-    struct BaseWrapper
-    {
-        QUERY* m_query;
-    };
-
-    template <typename QUERY>
-    struct AabbOverlapsNoEarlyExitWrapper : public BaseWrapper<QUERY>
-    {
-        template <typename NODE>
-        __forceinline void processLeaf(const NODE& leaf) const
-        {
-            this->m_query->processLeaf(leaf);
-        }
-
-        hkAabb m_aabb;
-    };
-};
-
-typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> hkcdTreeQueriesDynamic64;
-
-// src: PC_PDB_2019 0x141680470
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::processLeaf<
-//     hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::AabbOverlapsNoEarlyExitWrapper<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> > >
-void hkcdStaticTree_Tree_processLeaf_hknpExternMeshShape_3(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>* tree,
-    hkcdTreeQueriesDynamic64::AabbOverlapsNoEarlyExitWrapper<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector> >& q,
-    const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
-{
-    tree->processLeaf(q, leaf);
-}
-}   // namespace ns_hkcdStaticTree_Tree_processLeaf_hknpExternMeshShape_5
-
-// @f4 0x1416807a0
-namespace ns_hkcdStaticTree_Tree_processLeaf_hknpExternMeshShape_6 {
-class hknpShape;
-struct hknpShapeKeyMask;
-struct hknpMaterialIdBaseDiscriminant;
-typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
-    hknpMaterialId;
 struct hknpQueryFilterData {
-  hknpMaterialId m_materialId;
-  hkPadSpu<unsigned> m_collisionFilterInfo;
-  hkPadSpu<hkUlong> m_userData;
+    hknpMaterialId m_materialId;             // 0x00
+    hkUint16 m_pad02;                        // 0x02
+    hkUint32 m_collisionFilterInfo;          // 0x04
+    hkUint64 m_userData;                     // 0x08
 };
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
-  hknpBodyId() : hkHandle(0x7fffffff) {}
+
+struct hknpCollisionQuery {
+    const class hknpCollisionFilter* m_filter; // 0x00
+    hknpQueryFilterData m_filterData;          // 0x08
+    hkUint8 m_levelOfDetail;                   // 0x18
+    hkUint8 m_pad19[7];                        // 0x19
 };
-struct hknpCollisionResult {
-  struct BodyInfo {
-    BodyInfo() {
-      m_shapeKey = 0xffffffff;
-      m_shapeMaterialId = hknpMaterialId::invalid();
-      m_shapeCollisionFilterInfo = 0;
-      m_shapeUserData = 0;
-    }
-    hknpBodyId m_bodyId;
-    hknpMaterialId m_shapeMaterialId;
-    hkPadSpu<unsigned> m_shapeKey;
-    hkPadSpu<unsigned> m_shapeCollisionFilterInfo;
-    hkPadSpu<hkUlong> m_shapeUserData;
-  };
-  hkVector4f m_position;
-  hkVector4f m_normal;
-  hkPadSpu<float> m_fraction;
-  BodyInfo m_queryBodyInfo;
-  BodyInfo m_hitBodyInfo;
-  unsigned m_queryType;
-  hkPadSpu<unsigned> m_hitResult;
-};
-class hknpCollisionQueryCollector : public hkBaseObject {
-public:
-  virtual void reset();
-  virtual void addHit(const hknpCollisionResult &hit);
-  virtual bool hasHit() const;
-  unsigned m_hints;
-  hkSimdFloat32 m_earlyOutThreshold;
-};
-struct hknpBody {
-  hkTransformf m_transform;
-  unsigned m_flags, m_collisionFilterInfo;
-  const hknpShape *m_shape;
-  hkAabb16 m_aabb;
-  hknpBodyId m_id;
-};
-extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
-namespace hknpCollisionQueryType {
-enum Enum { RAY_CAST = 1 };
-}
+
 struct hknpShapeKeyPath {
-
-  uint32_t m_key;
-  int m_size;
-  hknpShapeKeyPath() : m_key(~0u), m_size(0) {}
+    hkUint32 m_key;  // 0x00
+    hkInt32 m_size;  // 0x04
 };
 
-struct hknpShapeQueryInfo {
-  hkPadSpu<const hknpBody *> m_body;
-  hkPadSpu<const hknpShape *> m_rootShape;
-  hkPadSpu<const hknpShape *> m_parentShape;
-  hknpShapeKeyPath m_shapeKeyPath;
-  hkPadSpu<const hkTransformf *> m_shapeToWorld;
-  hkPadSpu<const hknpShapeKeyMask *> m_shapeKeyMask;
-  hkPadSpu<float> m_shapeConvexRadius;
-  hkPadSpu<unsigned> m_shapeIsScaled;
-  hkPadSpu<unsigned> m_shapeScaleMode;
-  hkVector4f m_shapeScale;
-  hkVector4f m_shapeScaleOffset;
-};
-
-class hknpWorld;
-struct hknpBodyIdPair;
-struct hknpCollisionFilter : hkReferencedObject {
-  struct FilterInput {
-    FilterInput() {
-      m_filterData.m_materialId = hknpMaterialId(0xffff);
-      m_filterData.m_collisionFilterInfo = 0;
-      m_filterData.m_userData = 0;
-    }
-    hknpQueryFilterData m_filterData;
-    const hknpBody *m_body;
-    const hknpShape *m_rootShape;
-    const hknpShape *m_parentShape;
-    unsigned m_shapeKey;
-    const hknpShape *m_shape;
-  };
-  virtual int filterBodyPairs(const hknpWorld &world, hknpBodyIdPair *pairs,
-                              int numPairs) const;
-  virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum type,
-                                  bool swapped, const FilterInput &a,
-                                  const FilterInput &b) const;
-};
-struct hknpShapeTagCodec : hkReferencedObject {
-  virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum,
-                                         const hknpBody *, const hknpShape *,
-                                         hknpQueryFilterData *) const;
-  virtual void decode(unsigned short tag, hknpCollisionQueryType::Enum type,
-                      const hknpBody *body, const hknpShape *root,
-                      const hknpShape *parent, unsigned key,
-                      const hknpShape *child, hknpQueryFilterData *data) const;
-};
-struct hknpCollisionQueryContext {
-  const class hknpCollisionQueryDispatcherBase *m_dispatcher;
-  const hknpShapeTagCodec *m_shapeTagCodec;
-  class hknpTriangleShape *m_queryTriangle, *m_targetTriangle;
-};
-struct __declspec(align(16)) hknpCollisionQuery {
-  hkPadSpu<hknpCollisionFilter *> m_filter;
-  hknpQueryFilterData m_filterData;
-  unsigned char m_levelOfDetail;
-};
-template <class T> class hkRelArray {
+class hknpBody {
 public:
-  T *begin() {
-    return reinterpret_cast<T *>(reinterpret_cast<char *>(this) + m_offset);
-  }
-  hkUint16 m_size;
-  hkUint16 m_offset;
+    hkTransformf m_transform;                 // 0x00
+    hkUint32 m_flags;                         // 0x40
+    hkUint32 m_collisionFilterInfo;           // 0x44
+    const class hknpShape* m_shape;           // 0x48
+    hkUint8 m_aabb[16];                       // 0x50
+    hknpBodyId m_id;                          // 0x60
+    __forceinline hknpBodyId getId() const { return m_id; }
+    hkUint8 m_pad64[0x2c];                    // 0x64
 };
 
-class hknpShape : public hkReferencedObject {
-public:
-  hkUint16 m_flags;
-  hkUint8 m_numShapeKeyBits, m_dispatchType;
-  float m_convexRadius;
-  hkUlong m_userData;
-  class hkRefCountedProperties *m_properties;
-};
-class hkcdVertex : public hkVector4f {};
-class hknpConvexShape : public hknpShape {
-protected:
-  __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
-};
-class hknpConvexPolytopeShape : public hknpConvexShape {
-protected:
-  hkRelArray<hkVector4f> m_planes;
-};
-class hknpTriangleShape : public hknpConvexPolytopeShape {
-public:
-  hkVector4f *getVertices() { return m_vertices.begin(); }
-  hkVector4f *getPlanes() { return m_planes.begin(); }
-
-  __forceinline void _setVertices(const hkVector4f &a, const hkVector4f &b,
-                                  const hkVector4f &c) {
-    hkVector4f *vertices = getVertices();
-    hkVector4f *planes = getPlanes();
-    hkVector4f normal;
-    hkVector4Util::setNormalOfTriangle(normal, a, b, c);
-    const hkSimdFloat32 invLength = normal.lengthInverse<3>();
-    hkVector4f plane;
-    plane.setXYZ_W(normal, -a.dot<3>(normal));
-    plane.mul(invLength);
-    vertices[0] = a;
-    vertices[1] = b;
-    vertices[2] = c;
-    vertices[3] = a;
-    vertices[0].setInt24W(0);
-    vertices[1].setInt24W(1);
-    vertices[2].setInt24W(2);
-    vertices[3].setInt24W(0);
-    planes[0] = plane;
-    planes[1].setNeg<4>(plane);
-    planes[2] = plane;
-    planes[3] = plane;
-  }
+class hkcdVertex : public hkVector4f {
 };
 
-struct hknpExternMeshShapeGeometry : hkReferencedObject {
-  virtual int getNumTriangles() const;
-  virtual void getTriangleVertices(int index, hkVector4f *vertices) const;
-  virtual unsigned short getTriangleShapeTag(int index) const;
-};
-class hknpExternMeshShape : public hknpShape {
-public:
-  char m_compositeData[0x38];
-  const hknpExternMeshShapeGeometry *m_geometry;
-};
-namespace hkcdRayQueryFlags {
-enum Enum { DEFAULT = 0 };
-}
-struct hkcdRayCastResult {
-  unsigned m_value;
-  hkcdRayCastResult(unsigned value) : m_value(value) {}
-};
-struct hknpRayCastQuery : hknpCollisionQuery {
-  hkcdRay m_ray;
-  hkFlags<hkcdRayQueryFlags::Enum, unsigned> m_flags;
-};
-namespace hkcdRayCastTriangle {
-hkcdRayCastResult safeUsingDynamicTolerance(
-    const hkcdRay &, const hkVector4f &, const hkVector4f &, const hkVector4f &,
-    hkFlags<hkcdRayQueryFlags::Enum, unsigned>, hkSimdFloat32 &, hkVector4f &);
-}
-// The rotation call passes the destination vector as its first argument.
-extern void hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(hkVector4f *, const hkMatrix3f &, const hkVector4f &);
-// The position transform passes the destination vector as its first argument.
-extern void hkVector4f_setTransformedPos_hkTransformf_hkVector4f(hkVector4f *, const hkTransformf &,
-                          const hkVector4f &);
-extern const float real_7f7fffee;
-namespace hkcdStaticTree {
-struct Codec3Axis6 {
-  hkUint8 m_xyz[3], m_hiData;
-  hkUint16 m_loData;
-  unsigned getData() const { return (unsigned(m_hiData) << 16) | m_loData; }
-};
-class DynamicStorage6;
-template <class Storage> struct Tree {
-  struct NodeContext {
-    hkAabb m_bounds;
-    hkVector4f m_extent;
-    const Codec3Axis6 *m_node;
-  };
-  template <class Query>
-  void processLeaf(Query &query, const NodeContext &leaf) const;
-};
-} // namespace hkcdStaticTree
-typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext
-    LeafContext;
-
-namespace hknpExternMeshShapeInternals {
-struct BaseQuery {
-  const hknpExternMeshShape *m_targetShape;
-};
-struct RayCastQuery : BaseQuery {
-  hknpCollisionQueryContext *m_queryContext;
-  const hknpRayCastQuery *m_query;
-  const hknpShapeTagCodec *m_shapeTagCodec;
-  const hknpShapeQueryInfo *m_targetShapeInfo;
-  const hknpQueryFilterData *m_targetShapeFilterData;
-  hknpCollisionQueryCollector *m_collector;
-  __forceinline void processLeaf(const LeafContext &leaf, const hkcdRay &ray);
-};
-} // namespace hknpExternMeshShapeInternals
-__forceinline void
-hknpExternMeshShapeInternals::RayCastQuery::processLeaf(const LeafContext &leaf,
-                                                        const hkcdRay &ray) {
-  const unsigned leafData = leaf.m_node->getData();
-  const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-  const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
-  const unsigned targetShapeKey =
-      (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-      (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
-  struct TriangleVertices {
-    hkVector4f points[3];
-  };
-  TriangleVertices triangle;
-  m_targetShape->m_geometry->getTriangleVertices(leafData, triangle.points);
-  hknpQueryFilterData targetChildShapeFilterData = *m_targetShapeFilterData;
-  if (m_queryContext->m_shapeTagCodec) {
-    hknpTriangleShape *targetTriangleShape = m_queryContext->m_targetTriangle;
-    targetTriangleShape->_setVertices(triangle.points[0], triangle.points[1],
-                                      triangle.points[2]);
-    const hknpExternMeshShape &meshShape = *m_targetShape;
-    const float &radius = meshShape.m_convexRadius;
-    targetTriangleShape->m_convexRadius = radius;
-    const hknpExternMeshShapeGeometry *mesh = meshShape.m_geometry;
-    unsigned short targetShapeTag = mesh->getTriangleShapeTag(leafData);
-    m_shapeTagCodec->decode(targetShapeTag, hknpCollisionQueryType::RAY_CAST,
-                            m_targetShapeInfo->m_body,
-                            m_targetShapeInfo->m_rootShape, m_targetShape,
-                            targetShapeKey, targetTriangleShape,
-                            &targetChildShapeFilterData);
-    if (m_query->m_filter) {
-      hknpCollisionFilter::FilterInput shapeFilterInputA;
-      shapeFilterInputA.m_filterData = m_query->m_filterData;
-      shapeFilterInputA.m_body = 0;
-      shapeFilterInputA.m_rootShape = 0;
-      shapeFilterInputA.m_parentShape = 0;
-      shapeFilterInputA.m_shapeKey = ~0u;
-      shapeFilterInputA.m_shape = 0;
-      hknpCollisionFilter::FilterInput shapeFilterInputB;
-      shapeFilterInputB.m_filterData = targetChildShapeFilterData;
-      shapeFilterInputB.m_body = m_targetShapeInfo->m_body;
-      shapeFilterInputB.m_rootShape = m_targetShapeInfo->m_rootShape;
-      shapeFilterInputB.m_parentShape = m_targetShape;
-      shapeFilterInputB.m_shapeKey = targetShapeKey;
-      shapeFilterInputB.m_shape = targetTriangleShape;
-      if (!m_query->m_filter->isCollisionEnabled(
-              hknpCollisionQueryType::RAY_CAST, true, shapeFilterInputA,
-              shapeFilterInputB))
-        return;
-    }
-  }
-  hkSimdFloat32 fraction = m_collector->m_earlyOutThreshold;
-  hkVector4f normal;
-  hkcdRayCastResult hitResult = hkcdRayCastTriangle::safeUsingDynamicTolerance(
-      ray, triangle.points[0], triangle.points[1], triangle.points[2],
-      m_query->m_flags, fraction, normal);
-  if (hitResult.m_value) {
-    normal.normalize<3, HK_ACC_23_BIT, HK_SQRT_IGNORE>();
-    hknpCollisionResult result;
-    result.m_position.setZero();
-    result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
-    result.m_queryType = hknpCollisionQueryType::RAY_CAST;
-    result.m_hitResult = 0;
-    result.m_queryBodyInfo.m_shapeMaterialId =
-        m_query->m_filterData.m_materialId;
-    result.m_queryBodyInfo.m_shapeCollisionFilterInfo =
-        m_query->m_filterData.m_collisionFilterInfo;
-    result.m_queryBodyInfo.m_shapeUserData = m_query->m_filterData.m_userData;
-    result.m_hitBodyInfo.m_shapeMaterialId =
-        targetChildShapeFilterData.m_materialId;
-    result.m_hitBodyInfo.m_shapeCollisionFilterInfo =
-        targetChildShapeFilterData.m_collisionFilterInfo;
-    result.m_hitBodyInfo.m_shapeUserData =
-        targetChildShapeFilterData.m_userData;
-    result.m_hitBodyInfo.m_bodyId = m_targetShapeInfo->m_body
-                                        ? m_targetShapeInfo->m_body->m_id
-                                        : hknpBodyId();
-    hkVector4f rayEnd;
-    rayEnd.setAddMul(m_query->m_ray.m_origin, m_query->m_ray.m_direction,
-                     fraction);
-    hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(&result.m_normal,
-                  m_targetShapeInfo->m_shapeToWorld->getRotation(), normal);
-    hkVector4f_setTransformedPos_hkTransformf_hkVector4f(&result.m_position, *m_targetShapeInfo->m_shapeToWorld,
-                  rayEnd);
-    result.m_fraction = fraction.getReal();
-    result.m_hitResult = hitResult.m_value;
-    result.m_hitBodyInfo.m_shapeKey = targetShapeKey;
-    m_collector->addHit(result);
-  }
-}
-
-namespace hkcdTreeQueriesStacks {
-template <int Capacity, class Slot> struct Dynamic;
-}
-template <template <int, class> class Stack, int Capacity, int Options>
-struct hkcdTreeQueries {
-  template <class Query> struct RayCastWrapperExternal {
-    Query *m_query;
-    hkcdRay m_ray;
-    template <class Context>
-    __forceinline void processLeaf(const Context &leaf) const {
-      m_query->processLeaf(leaf, m_ray);
-    }
-  };
-};
-typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::
-    RayCastWrapperExternal<hknpExternMeshShapeInternals::RayCastQuery>
-        RayWrapper;
-
-template <class Storage>
-template <class Query>
-void hkcdStaticTree::Tree<Storage>::processLeaf(Query &query,
-                                                const NodeContext &leaf) const {
-  query.processLeaf(leaf);
-}
-// src: SYMBOL 0x1416807a0
-template void
-hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::processLeaf<RayWrapper>(
-    RayWrapper &, const LeafContext &) const;
-}   // namespace ns_hkcdStaticTree_Tree_processLeaf_hknpExternMeshShape_6
-
-// @f4 0x141680c60
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processLeaf_hknpExternMeshShape {
-// hkMath::hkSse_floatThree and hkMath::hkSse_floatHalf are not bound in the shared map yet. Their 16-byte constants
-// (3.0f x4 and 0.5f x4) sit at 0x142db9ea0 and 0x142db9eb0, right after hkMath::hkSse_floatTwo (0x142db9e90),
-// so the prelude's declarations are named by placeholder here.
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-
-// hknpShapeKeyPath: masks of the bits already used, by path length
-extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
-
-class hkcdVertex : public hkVector4f
-{
-};
-
-template <typename T>
-struct hkRelArray
-{
-    __forceinline T* begin() const { return (T*)(hkUlong(this) + m_offset); }
-    __forceinline int getSize() const { return m_size; }
-
+struct hkRelArrayHeader {
     hkUint16 m_size;
     hkUint16 m_offset;
+    __forceinline const hkcdVertex* begin() const {
+        return reinterpret_cast<const hkcdVertex*>(
+            reinterpret_cast<const char*>(this) + m_offset);
+    }
 };
 
-class hknpBody;
-
-class hknpShape : public hkReferencedObject
-{
+class hknpConvexShape {
 public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    void* m_mutationSignals;
-};
-
-class hknpConvexShape : public hknpShape
-{
-public:
-    __forceinline hkcdVertex* getVertices() const { return m_vertices.begin(); }
-
-    hkRelArray<hkcdVertex> m_vertices;
-    hkUint32 m_reserved[3];
-};
-
-class hknpConvexPolytopeShape : public hknpConvexShape
-{
-public:
-    struct Face
-    {
-        hkUint16 m_firstIndex;
-        hkUint8 m_numIndices;
-        hkUint8 m_minHalfAngle;
+    hkUint8 m_pad00[0x14];                    // 0x00
+    hkFloat32 m_convexRadius;                 // 0x14
+    hkUint8 m_pad18[0x18];                    // 0x18
+    union {
+        struct {
+            hkUint16 m_numVertices;                   // 0x30
+            hkUint16 m_verticesOffset;                // 0x32
+        };
+        hkRelArrayHeader m_vertices;
     };
 
-    __forceinline hkVector4f* getPlanes() const { return m_planes.begin(); }
-
-    hkRelArray<hkVector4f> m_planes;
-    hkRelArray<Face> m_faces;
-    hkRelArray<hkUint8> m_indices;
-};
-
-class hknpTriangleShape : public hknpConvexPolytopeShape
-{
-public:
-    __forceinline void _setVertices(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c)
-    {
-        hkcdVertex* vertices = getVertices();
-        hkVector4f* planes = getPlanes();
-        hkVector4f plane;
-        calcPlane(a, b, c, plane);
-        vertices[0] = (const hkcdVertex&)a;
-        vertices[1] = (const hkcdVertex&)b;
-        vertices[2] = (const hkcdVertex&)c;
-        vertices[3] = (const hkcdVertex&)a;
-        vertices[0].setInt24W(0);
-        vertices[1].setInt24W(1);
-        vertices[2].setInt24W(2);
-        vertices[3].setInt24W(0);
-        planes[0] = plane;
-        planes[1].setNeg<4>(plane);
-        planes[2] = plane;
-        planes[3] = plane;
-    }
-
-    static __forceinline void calcPlane(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c,
-        hkVector4f& planeOut)
-    {
-        hkVector4f ab;
-        ab.setSub(b, a);
-        hkVector4f ac;
-        ac.setSub(c, a);
-        // normal.setCross(ab, ac), written out: the original's scheduling here takes the second product first
-        hkVector4f normal;
-        const __m128 cross1 = _mm_mul_ps(ac.m_quad, _mm_shuffle_ps(ab.m_quad, ab.m_quad, _MM_SHUFFLE(3, 0, 2, 1)));
-        const __m128 cross0 = _mm_mul_ps(ab.m_quad, _mm_shuffle_ps(ac.m_quad, ac.m_quad, _MM_SHUFFLE(3, 0, 2, 1)));
-        const __m128 diff = _mm_sub_ps(cross0, cross1);
-        normal.m_quad = _mm_shuffle_ps(diff, diff, _MM_SHUFFLE(3, 0, 2, 1));
-        const hkSimdFloat32 invLength = normal.lengthInverse<3, HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-        normal.setW(-normal.dot<3>(a));
-        normal.mul(invLength);
-        planeOut = normal;
+    __forceinline const hkcdVertex* getVertices() const {
+        return m_vertices.begin();
     }
 };
 
-class hknpShapeKeyMask;
-
-struct hknpShapeKeyPath
-{
-    __forceinline hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
-
-    __forceinline void appendSubKey(hkUint32 subKey, int numSubKeyBits)
-    {
-        m_key = makeKey(subKey, numSubKeyBits);
-        m_size += numSubKeyBits;
-    }
-
-    __forceinline hkUint32 makeKey(hkUint32 subKey, int numSubKeyBits) const
-    {
-        return (((subKey + 1) << (sizeof(hkUint32) * 8 - (m_size + numSubKeyBits))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
-    }
-
-    __forceinline hkUint32 getKey() const { return m_key; }
-
-    hkUint32 m_key;
-    int m_size;
+struct hknpShapeCastQuery : public hknpCollisionQuery {
+    const hknpConvexShape* m_shape;           // 0x20
+    hkUint8 m_pad28[0x18];                    // 0x28
+    hkVector4f m_ray;                         // 0x40
+    hkUint8 m_pad50[0x10];                    // 0x50
+    hkFloat32 m_maxExtraPenetration;          // 0x60
+    hkFloat32 m_startFraction;                // 0x64
+    hkFloat32 m_accuracy;                     // 0x68
 };
 
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
+struct hknpShapeQueryInfo {
+    const hknpBody* m_body;                   // 0x00
+    const class hknpShape* m_rootShape;       // 0x08
+    const class hknpShape* m_parentShape;     // 0x10
+    hknpShapeKeyPath m_shapeKeyPath;          // 0x18
+    const hkTransformf* m_shapeToWorld;       // 0x20
+    const void* m_scalingInternals;           // 0x28
+    hkFloat32 m_scaledRadius;                 // 0x30
+    hkBool32 m_isScaled;                      // 0x34
+    hkUint64 m_pad38;                         // 0x38
+    hkVector4f m_scale;                       // 0x40
+    hkVector4f m_offset;                      // 0x50
 };
 
-struct hknpQueryFilterData
-{
-    __forceinline hknpQueryFilterData() : m_collisionFilterInfo(0), m_userData(0) { m_materialId.m_value = 0xffff; }
-
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
-
-struct hknpShapeQueryInfo
-{
-    __forceinline hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
-    {
-        m_body = other.m_body;
-        m_rootShape = other.m_rootShape;
-        m_parentShape = other.m_parentShape;
-        m_shapeKeyPath = other.m_shapeKeyPath;
-        m_shapeToWorld = other.m_shapeToWorld;
-        m_shapeKeyMask = 0;
-        m_shapeIsScaled = other.m_shapeIsScaled;
-        m_shapeScaleMode = other.m_shapeScaleMode;
-        m_shapeScale = other.m_shapeScale;
-        m_shapeScaleOffset = other.m_shapeScaleOffset;
-        m_shapeConvexRadius = other.m_shapeConvexRadius;
-    }
-
-    hkPadSpu<const hknpBody*> m_body;
-    hkPadSpu<const hknpShape*> m_rootShape;
-    hkPadSpu<const hknpShape*> m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    hkPadSpu<const hkTransformf*> m_shapeToWorld;
-    hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-    hkPadSpu<float> m_shapeConvexRadius;
-    hkPadSpu<unsigned int> m_shapeIsScaled;
-    hkPadSpu<unsigned int> m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-};
-
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        RAY_CAST,
-        GET_CLOSEST_POINTS,
-        SHAPE_CAST
-    };
-};
-
-class hknpCollisionFilter : public hkReferencedObject
-{
-public:
-    struct FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        hkPadSpu<const hknpBody*> m_body;
-        hkPadSpu<const hknpShape*> m_rootShape;
-        hkPadSpu<const hknpShape*> m_parentShape;
-        hkPadSpu<hkUint32> m_shapeKey;
-        hkPadSpu<const hknpShape*> m_shape;
-    };
-
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-        const FilterInput& shapeInputA, const FilterInput& shapeInputB) const = 0;
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpBody* bodyA,
-        const hknpBody* bodyB) const = 0;
-};
-
-class hknpShapeTagCodec : public hkReferencedObject
-{
-public:
-    virtual void decode(hkUint16 shapeTag, hknpCollisionQueryType::Enum queryType, const hknpBody* body,
-        const hknpShape* rootShape, const hknpShape* parentShape, hkUint32 shapeKey, const hknpShape* shape,
-        hknpQueryFilterData* filterDataInOut) const = 0;
-    virtual void decode(hkUint16 shapeTag, const void* context, hkUint32* collisionFilterInfo, hknpMaterialId* materialId,
-        hkUint64* userData) const = 0;
-};
-
-class hknpCollisionQueryDispatcherBase;
-
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    unsigned int m_externallyAllocatedTriangles;
-};
-
-struct hknpCollisionQuery
-{
-    hkPadSpu<const hknpCollisionFilter*> m_filter;
-    hknpQueryFilterData m_filterData;
-    hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-struct hkcdRay
-{
-    hkVector4f m_origin;
-    hkVector4f m_direction;
-    hkVector4f m_invDirection;
-};
-
-struct hknpShapeCastQuery : hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkcdRay m_ray;
-    hkPadSpu<float> m_accuracy;
-    hkPadSpu<float> m_startTolerance;
-    hkPadSpu<float> m_hitTolerance;
-    hkPadSpu<const hknpBody*> m_body;
-};
-
-class hknpCollisionQueryCollector;
-
-class hknpCollisionQueryDispatcherBase
-{
-public:
-    void castShape(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
-        const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
-        const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
-        const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
-        hknpCollisionQueryCollector* startCollector) const;
-};
-
-class hknpCompositeShape : public hknpShape
-{
-public:
-    hkUint32 m_shapeTagCodecInfo;
-    hkUint32 m_pad34;
-    hkUint8 m_pad38[0x28];
-};
-
-class hknpExternMeshShape : public hknpCompositeShape
-{
-public:
-    class Mesh : public hkReferencedObject
-    {
-    public:
-        virtual int getNumTriangles() const = 0;
-        virtual void getTriangleVertices(int index, hkVector4f* verticesOut) const = 0;
-        virtual hkUint16 getTriangleShapeTag(int index) const = 0;
-    };
-
-    const Mesh* m_mesh;
-};
-
-namespace hkcdStaticTree
-{
-struct Codec3Axis6
-{
-    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
-
-    hkUint8 m_xyz[3];
-    hkUint8 m_hiData;
-    hkUint16 m_loData;
-};
-
-class DynamicStorage6
-{
-public:
-    Codec3Axis6* m_nodes;
-    int m_nodesSize;
-    int m_nodesCapacityAndFlags;
-};
-
-template <typename STORAGE>
-class Tree : public STORAGE
-{
-public:
-    struct Slot
-    {
-        hkAabb m_aabb;
-        int m_index;
-    };
-
-    struct NodeContext : public Slot
-    {
-        const Codec3Axis6* m_node;
-    };
-
-    template <typename QUERY>
-    __forceinline void processLeaf(QUERY& q, const NodeContext& leaf) const
-    {
-        q.processLeaf(leaf);
-    }
-
-    hkAabb m_domain;
-};
-}
-
-namespace hknpExternMeshShapeInternals
-{
-struct ShapeCastQueryUnscaled
-{
-    __forceinline void processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
-    {
-        const hkUint32 triangleIndex = leaf.m_node->getData();
-        const hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
-
-        hkVector4f vertices[3];
-        m_shape->m_mesh->getTriangleVertices(triangleIndex, vertices);
-        vertices[0].setInt24W(0);
-        vertices[1].setInt24W(1);
-        vertices[2].setInt24W(2);
-
-        hknpTriangleShape* targetTriangleShape = m_queryContext->m_targetTriangle;
-        targetTriangleShape->_setVertices(vertices[0], vertices[1], vertices[2]);
-        targetTriangleShape->m_convexRadius = m_shape->m_convexRadius;
-
-        hknpShapeQueryInfo targetChildShapeInfo(*m_targetShapeInfo);
-        targetChildShapeInfo.m_parentShape = m_shape;
-        targetChildShapeInfo.m_shapeKeyPath.appendSubKey(triangleIndex, m_shape->m_numShapeKeyBits);
-
-        hknpQueryFilterData targetChildShapeFilterData = *m_targetShapeFilterData;
-
-        if (m_queryContext->m_shapeTagCodec)
-        {
-            const hkUint16 targetShapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
-            m_targetShapeTagCodec->decode(targetShapeTag, hknpCollisionQueryType::SHAPE_CAST,
-                m_targetShapeInfo->m_body, m_targetShapeInfo->m_rootShape, m_shape, shapeKey, targetTriangleShape,
-                &targetChildShapeFilterData);
-
-            if (m_query->m_filter)
-            {
-                hknpCollisionFilter::FilterInput shapeFilterInputA;
-                shapeFilterInputA.m_filterData = m_query->m_filterData;
-                shapeFilterInputA.m_body = m_queryShapeInfo->m_body;
-                shapeFilterInputA.m_rootShape = m_queryShapeInfo->m_rootShape;
-                shapeFilterInputA.m_parentShape = m_queryShapeInfo->m_parentShape;
-                shapeFilterInputA.m_shapeKey = m_queryShapeInfo->m_shapeKeyPath.getKey();
-                shapeFilterInputA.m_shape = m_query->m_shape;
-
-                hknpCollisionFilter::FilterInput shapeFilterInputB;
-                shapeFilterInputB.m_filterData = targetChildShapeFilterData;
-                shapeFilterInputB.m_body = m_targetShapeInfo->m_body;
-                shapeFilterInputB.m_rootShape = m_targetShapeInfo->m_rootShape;
-                shapeFilterInputB.m_parentShape = m_shape;
-                shapeFilterInputB.m_shapeKey = shapeKey;
-                shapeFilterInputB.m_shape = targetTriangleShape;
-
-                if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST, !m_queryAndTargetSwapped,
-                        shapeFilterInputA, shapeFilterInputB))
-                {
-                    return;
-                }
-            }
-        }
-
-        m_queryContext->m_dispatcher->castShape(m_queryContext, *m_query, *m_queryShapeInfo, targetTriangleShape,
-            targetChildShapeFilterData, targetChildShapeInfo, m_queryToTarget, m_queryAndTargetSwapped, m_collector,
-            m_startCollector);
-    }
-
-    const hknpExternMeshShape* m_shape;
-    void* m_pad08;
-    hkTransformf m_queryToTarget;
-    hknpCollisionQueryContext* m_queryContext;
-    const hknpShapeCastQuery* m_query;
-    const hknpShapeQueryInfo* m_queryShapeInfo;
-    const hknpQueryFilterData* m_targetShapeFilterData;
-    const hknpShapeTagCodec* m_targetShapeTagCodec;
-    const hknpShapeQueryInfo* m_targetShapeInfo;
-    bool m_queryAndTargetSwapped;
-    hknpCollisionQueryCollector* m_collector;
-    hknpCollisionQueryCollector* m_startCollector;
-};
-}
-
-namespace hkcdTreeQueriesStacks
-{
-template <int N, typename SLOT>
-struct Dynamic;
-}
-
-template <template <int, typename> class STACK, int MAX_STACK_SIZE, int FLAGS>
-struct hkcdTreeQueries
-{
-    template <typename QUERY>
-    struct BaseWrapper
-    {
-        QUERY* m_query;
-    };
-
-    template <typename QUERY>
-    struct AabbCastWrapperExternal : public BaseWrapper<QUERY>
-    {
-        template <typename NODE>
-        __forceinline void processLeaf(const NODE& leaf) const
-        {
-            this->m_query->processLeaf(leaf);
-        }
-
-        hkcdRay m_ray;
-        hkVector4f m_halfExtent;
-        int m_selectResult;
-    };
-};
-
-typedef hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0> hkcdTreeQueriesDynamic64;
-
-// src: PC_PDB_2019 0x141680c60
-// hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::AabbCastWrapperExternal<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>
-//     ::processLeaf<hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>
-void hkcdTreeQueries_AabbCastWrapperExternal_processLeaf(const hkcdTreeQueriesDynamic64::AabbCastWrapperExternal<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>* self, const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
-{
-    self->processLeaf(leaf);
-}
-}   // namespace ns_hkcdTreeQueries_AabbCastWrapperExternal_processLeaf_hknpExternMeshShape
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x141692300
-namespace ns_hknpExternMeshShapeInternals_AabbOverlaps_processLeafNmp_hknpExternMeshShape_2 {
-// hknpShapeKeyPath: masks of the bits already used, by path length
-extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
-
-class hknpBody;
-
-class hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-    void* m_mutationSignals;
-};
-
-class hknpShapeKeyMask;
-
-struct hknpShapeKeyPath
-{
-    __forceinline hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
-
-    __forceinline void appendSubKey(hkUint32 subKey, int numSubKeyBits)
-    {
-        m_key = makeKey(subKey, numSubKeyBits);
-        m_size += numSubKeyBits;
-    }
-
-    __forceinline hkUint32 makeKey(hkUint32 subKey, int numSubKeyBits) const
-    {
-        return (((subKey + 1) << (sizeof(hkUint32) * 8 - (m_size + numSubKeyBits))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
-    }
-
-    __forceinline hkUint32 getKey() const { return m_key; }
-
-    hkUint32 m_key;
-    int m_size;
-};
-
-struct hknpMaterialId : hkHandle<hkUint16, 0x7fff, hknpMaterialId>
-{
-};
-
-struct hknpQueryFilterData
-{
-    __forceinline hknpQueryFilterData() : m_collisionFilterInfo(0), m_userData(0) { m_materialId.m_value = 0xffff; }
-
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
-
-
-struct hknpShapeQueryInfo
-{
-    hkPadSpu<const hknpBody*> m_body;
-    hkPadSpu<const hknpShape*> m_rootShape;
-    hkPadSpu<const hknpShape*> m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    hkPadSpu<const hkTransformf*> m_shapeToWorld;
-    hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-    hkPadSpu<float> m_shapeConvexRadius;
-    hkPadSpu<unsigned int> m_shapeIsScaled;
-    hkPadSpu<unsigned int> m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-};
-
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        RAY_CAST,
-        GET_CLOSEST_POINTS,
-        SHAPE_CAST,
-        UNDEFINED3,
-        UNDEFINED4,
-        QUERY_AABB
-    };
-};
-
-struct hknpBodyIdDiscriminant;
-typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
-
-class hknpBody
-{
-public:
-    hkUint8 m_pad0[0x60];
-    hknpBodyId m_id;
-};
-
-__forceinline hknpBodyId getBodyIdOrInvalid(const hknpBody* body)
-{
-    return body ? body->m_id : hknpBodyId::invalid();
-}
-
-class hknpCollisionFilter : public hkReferencedObject
-{
-public:
-    // The game keeps both filter inputs on 16-byte slots (HK_ALIGN16).
-    struct __declspec(align(16)) FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        hkPadSpu<const hknpBody*> m_body;
-        hkPadSpu<const hknpShape*> m_rootShape;
-        hkPadSpu<const hknpShape*> m_parentShape;
-        hkPadSpu<hkUint32> m_shapeKey;
-        hkPadSpu<const hknpShape*> m_shape;
-    };
-
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-        const FilterInput& shapeInputA, const FilterInput& shapeInputB) const = 0;
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpBody* bodyA,
-        const hknpBody* bodyB) const = 0;
-};
-
-class hknpShapeTagCodec : public hkReferencedObject
-{
-public:
-    virtual void decode(hkUint16 shapeTag, hknpCollisionQueryType::Enum queryType, const hknpBody* body,
-        const hknpShape* rootShape, const hknpShape* parentShape, hkUint32 shapeKey, const hknpShape* shape,
-        hknpQueryFilterData* filterDataInOut) const = 0;
-    virtual void decode(hkUint16 shapeTag, const void* context, hkUint32* collisionFilterInfo, hknpMaterialId* materialId,
-        hkUint64* userData) const = 0;
-};
-
-class hknpCollisionQueryDispatcherBase;
-
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-};
-
-struct hknpCollisionQuery
-{
-    hkPadSpu<const hknpCollisionFilter*> m_filter;
-    hknpQueryFilterData m_filterData;
-    hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-struct hknpAabbQuery : hknpCollisionQuery
-{
-    hkAabb m_aabb;
-};
-
-struct hknpCollisionResult
-{
-    struct BodyInfo
-    {
-        hknpBodyId m_bodyId;
-        hknpMaterialId m_shapeMaterialId;
-        hkUint32 m_shapeKey;
-        hkUint32 m_shapeCollisionFilterInfo;
-        hkUint64 m_shapeUserData;
-    };
-
-    __forceinline hknpCollisionResult()
-    {
-        m_queryBodyInfo.m_shapeMaterialId.m_value = 0xffff;
-        m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
-        m_queryBodyInfo.m_shapeUserData = 0;
-        m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
-        m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
-        m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryBodyInfo.m_bodyId = hknpBodyId::invalid();
-        m_queryBodyInfo.m_shapeKey = 0xffffffff;
-        m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
-        m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
-        m_hitResult = 0;
-        m_position.setZero();
-        m_normal.setZero();
-        m_fraction = 3.40282e38f;
-    }
-
-    hkVector4f m_position;
-    hkVector4f m_normal;
-    hkPadSpu<float> m_fraction;
-    BodyInfo m_queryBodyInfo;
-    BodyInfo m_hitBodyInfo;
-    int m_queryType;
-    int m_hitResult;
-};
-
-class hknpCollisionQueryCollector
-{
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void vf01();
-    virtual void reset() = 0;
-    virtual void addHit(const hknpCollisionResult& hit) = 0;
-};
-
-class hknpCompositeShape : public hknpShape
-{
-public:
-    hkUint32 m_shapeTagCodecInfo;
-    hkUint32 m_pad34;
-    hkUint8 m_pad38[0x28];
-};
-
-class hknpExternMeshShape : public hknpCompositeShape
-{
-public:
-    class Mesh : public hkReferencedObject
-    {
-    public:
-        virtual int getNumTriangles() const = 0;
-        virtual void getTriangleVertices(int index, hkVector4f* verticesOut) const = 0;
-        virtual hkUint16 getTriangleShapeTag(int index) const = 0;
-    };
-
-    const Mesh* m_mesh;
-};
-
-namespace hkcdStaticTree
-{
-struct Codec3Axis6
-{
-    __forceinline hkUint32 getData() const { return (hkUint32(m_hiData) << 16) | m_loData; }
-
-    hkUint8 m_xyz[3];
-    hkUint8 m_hiData;
-    hkUint16 m_loData;
-};
-
-class DynamicStorage6
-{
-public:
-    Codec3Axis6* m_nodes;
-    int m_nodesSize;
-    int m_nodesCapacityAndFlags;
-};
-
-template <typename STORAGE>
-class Tree : public STORAGE
-{
-public:
-    struct Slot
-    {
-        hkAabb m_aabb;
-        int m_index;
-    };
-
-    struct NodeContext : public Slot
-    {
-        const Codec3Axis6* m_node;
-    };
-
-    template <typename QUERY>
-    __forceinline void processLeaf(QUERY& q, const NodeContext& leaf) const
-    {
-        q.processLeaf(leaf);
-    }
-
-    hkAabb m_domain;
-};
-}
-
-namespace hknpExternMeshShapeInternals
-{
-template <typename COLLECTOR>
-struct AabbOverlaps
-{
-    __forceinline hkUint32 processLeaf(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf)
-    {
-        return processLeaf(leaf.m_node->getData());
-    }
-
-    hkUint32 processLeafNmp(const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf, hkAabb* nmpAabb);
-
-    __forceinline hkUint32 processLeaf(int triangleIndex)
-    {
-        const hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
-
-        if (m_queryContext->m_shapeTagCodec)
-        {
-            hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
-            const hkUint16 shapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
-            m_targetShapeTagCodec->decode(shapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
-                m_targetShapeInfo->m_rootShape, m_shape, shapeKey, 0, &targetShapeFilterData);
-
-            if (m_query->m_filter)
-            {
-                hknpCollisionFilter::FilterInput shapeFilterInputA;
-                shapeFilterInputA.m_filterData = m_query->m_filterData;
-                shapeFilterInputA.m_body = m_queryShapeInfo->m_body;
-                shapeFilterInputA.m_rootShape = m_queryShapeInfo->m_rootShape;
-                shapeFilterInputA.m_parentShape = m_queryShapeInfo->m_parentShape;
-                shapeFilterInputA.m_shapeKey = m_queryShapeInfo->m_shapeKeyPath.getKey();
-                shapeFilterInputA.m_shape = 0;
-
-                hknpCollisionFilter::FilterInput shapeFilterInputB;
-                shapeFilterInputB.m_filterData = targetShapeFilterData;
-                shapeFilterInputB.m_body = m_targetShapeInfo->m_body;
-                shapeFilterInputB.m_rootShape = m_targetShapeInfo->m_rootShape;
-                shapeFilterInputB.m_parentShape = m_shape;
-                shapeFilterInputB.m_shapeKey = shapeKey;
-                shapeFilterInputB.m_shape = 0;
-
-                if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_AABB, true,
-                        shapeFilterInputA, shapeFilterInputB))
-                {
-                    return 1;
-                }
-            }
-
-            addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_query->m_filterData,
-                targetShapeFilterData, m_collector);
-        }
-        else
-        {
-            addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_collector);
-        }
-        return 1;
-    }
-
-    static __forceinline void addHit(const hknpBody* queryBody, const hknpBody* targetBody, hkUint32 shapeKey,
-        const hknpQueryFilterData& queryFilterData, const hknpQueryFilterData& targetFilterData, COLLECTOR* collector)
-    {
-        hknpCollisionResult hit;
-        hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-        hit.m_queryBodyInfo.m_bodyId = getBodyIdOrInvalid(queryBody);
-        hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
-        hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
-        hit.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
-        hit.m_hitBodyInfo.m_bodyId = getBodyIdOrInvalid(targetBody);
-        hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-        hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
-        hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
-        hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
-        collector->addHit(hit);
-    }
-
-    static __forceinline void addHit(const hknpBody* queryBody, const hknpBody* targetBody, hkUint32 shapeKey,
-        COLLECTOR* collector)
-    {
-        hknpCollisionResult hit;
-        hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-        hit.m_queryBodyInfo.m_bodyId = getBodyIdOrInvalid(queryBody);
-        hit.m_hitBodyInfo.m_bodyId = getBodyIdOrInvalid(targetBody);
-        hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-        collector->addHit(hit);
-    }
-
-    const hknpExternMeshShape* m_shape;
-    hknpCollisionQueryContext* m_queryContext;
-    const hknpAabbQuery* m_query;
-    const hknpShapeQueryInfo* m_queryShapeInfo;
-    const hknpShapeQueryInfo* m_targetShapeInfo;
-    const hknpShapeTagCodec* m_targetShapeTagCodec;
-    const hknpQueryFilterData* m_targetShapeFilterData;
-    COLLECTOR* m_collector;
-};
-}
-
-// src: PC_PDB_2019 0x141692300
-template <>
-hkUint32 hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>::processLeafNmp(
-    const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext& leaf, hkAabb* nmpAabb)
-{
-    return processLeaf(leaf);
-}
-}   // namespace ns_hknpExternMeshShapeInternals_AabbOverlaps_processLeafNmp_hknpExternMeshShape_2
-
-// @f4 0x141692840
-namespace ns_hknpExternMeshShapeInternals_AabbOverlaps_processSimdTreeLeaf_hknpExternMeshShape_2 {
-// Mask of the shape-key bits a key path of the given length has already used.
-extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
-
-class hknpBody;
-class hknpShapeKeyMask;
-
-// src: PDB 1.10.155
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUint64 m_userData;
-    void* m_properties;
-};
-
-// src: PDB 1.10.155
-struct hknpShapeKeyPath
-{
-    __forceinline hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
-
-    __forceinline void appendSubKey(hkUint32 subKey, int numSubKeyBits)
-    {
-        m_key = makeKey(subKey, numSubKeyBits);
-        m_size += numSubKeyBits;
-    }
-
-    __forceinline hkUint32 makeKey(hkUint32 subKey, int numSubKeyBits) const
-    {
-        return (((subKey + 1) << (sizeof(hkUint32) * 8 - (m_size + numSubKeyBits))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
-    }
-
-    __forceinline hkUint32 getKey() const { return m_key; }
-
-    hkUint32 m_key;
-    int m_size;
-};
-
-// src: PDB 1.10.155
-struct hknpMaterialIdBaseDiscriminant;
-typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant> hknpMaterialId;
-
-// src: PDB 1.10.155
-struct hknpQueryFilterData
-{
-    __forceinline hknpQueryFilterData() : m_collisionFilterInfo(0), m_userData(0) { m_materialId.m_value = 0xffff; }
-
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<hkUint64> m_userData;
-};
-
-// src: PDB 1.10.155
-struct hknpShapeQueryInfo
-{
-    hkPadSpu<const hknpBody*> m_body;
-    hkPadSpu<const hknpShape*> m_rootShape;
-    hkPadSpu<const hknpShape*> m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    hkPadSpu<const hkTransformf*> m_shapeToWorld;
-    hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-    hkPadSpu<float> m_shapeConvexRadius;
-    hkPadSpu<unsigned int> m_shapeIsScaled;
-    hkPadSpu<unsigned int> m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-};
-
-// src: PDB 1.10.155
-struct hknpCollisionQueryType
-{
-    enum Enum
-    {
-        UNDEFINED = 0,
-        RAY_CAST = 1,
-        SHAPE_CAST = 2,
-        POINT_QUERY = 3,
-        GET_CLOSEST_POINTS = 4,
-        QUERY_AABB = 5
-    };
-};
-
-// src: PDB 1.10.155
-struct hknpBodyIdBaseDiscriminant;
-typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant> hknpBodyId;
-
-// The body members this query reads; the rest of the layout is not needed here.
-// src: PDB 1.10.155
-class hknpBody
-{
-public:
-    hkUint8 m_pad0[0x60];
-    hknpBodyId m_id;
-};
-
-__forceinline hknpBodyId getBodyIdOrInvalid(const hknpBody* body)
-{
-    return body ? body->m_id : hknpBodyId::invalid();
-}
-
-// src: PDB 1.10.155
-class hknpCollisionFilter : public hkReferencedObject
-{
-public:
-    // Both filter inputs sit on 16-byte stack slots.
-    struct __declspec(align(16)) FilterInput
-    {
-        hknpQueryFilterData m_filterData;
-        hkPadSpu<const hknpBody*> m_body;
-        hkPadSpu<const hknpShape*> m_rootShape;
-        hkPadSpu<const hknpShape*> m_parentShape;
-        hkPadSpu<hkUint32> m_shapeKey;
-        hkPadSpu<const hknpShape*> m_shape;
-    };
-
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, bool targetShapeIsB,
-        const FilterInput& shapeInputA, const FilterInput& shapeInputB) const = 0;
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum queryType, const hknpBody* bodyA,
-        const hknpBody* bodyB) const = 0;
-};
-
-// src: PDB 1.10.155
-class hknpShapeTagCodec : public hkReferencedObject
-{
-public:
-    virtual void decode(hkUint16 shapeTag, hknpCollisionQueryType::Enum queryType, const hknpBody* body,
-        const hknpShape* rootShape, const hknpShape* parentShape, hkUint32 shapeKey, const hknpShape* shape,
-        hknpQueryFilterData* filterDataInOut) const = 0;
-    virtual void decode(hkUint16 shapeTag, const void* context, hkUint32* collisionFilterInfo,
-        hknpMaterialId* materialId, hkUint64* userData) const = 0;
-};
-
-class hknpCollisionQueryDispatcherBase;
-
-// src: PDB 1.10.155
-struct hknpCollisionQueryContext
-{
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-};
-
-// src: PDB 1.10.155
-struct hknpCollisionQuery
-{
-    hkPadSpu<const hknpCollisionFilter*> m_filter;
-    hknpQueryFilterData m_filterData;
-    hkPadSpu<hkUint8> m_levelOfDetail;
-};
-
-// src: PDB 1.10.155
-struct hknpAabbQuery : hknpCollisionQuery
-{
-    hkAabb m_aabb;
-};
-
-// src: PDB 1.10.155
-struct hknpCollisionResult
-{
-    // src: PDB 1.10.155
-    struct BodyInfo
-    {
-        hknpBodyId m_bodyId;
-        hknpMaterialId m_shapeMaterialId;
-        hkPadSpu<hkUint32> m_shapeKey;
-        hkPadSpu<hkUint32> m_shapeCollisionFilterInfo;
-        hkPadSpu<hkUint64> m_shapeUserData;
-    };
-
-    __forceinline hknpCollisionResult()
-    {
-        m_queryBodyInfo.m_shapeMaterialId.m_value = 0xffff;
-        m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
-        m_queryBodyInfo.m_shapeUserData = 0;
-        m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
-        m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
-        m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryBodyInfo.m_bodyId = hknpBodyId::invalid();
-        m_queryBodyInfo.m_shapeKey = 0xffffffff;
-        m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
-        m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = hknpCollisionQueryType::UNDEFINED;
-        m_hitResult = 0;
-        m_position.setZero();
-        m_normal.setZero();
-        m_fraction = 3.40282e38f;
-    }
-
-    hkVector4f m_position;
-    hkVector4f m_normal;
-    hkPadSpu<float> m_fraction;
-    BodyInfo m_queryBodyInfo;
-    BodyInfo m_hitBodyInfo;
-    hknpCollisionQueryType::Enum m_queryType;
-    hkPadSpu<hkUint32> m_hitResult;
-};
-
-// src: PDB 1.10.155
-class hknpCollisionQueryCollector : public hkBaseObject
-{
-public:
-    virtual void reset() = 0;
-    virtual void addHit(const hknpCollisionResult* hit) = 0;
-    virtual bool hasHit() = 0;
-    virtual int getNumHits() = 0;
-    virtual const hknpCollisionResult* getHits() = 0;
-
-    int m_hints;
-    hkSimdFloat32 m_earlyOutThreshold;
-};
-
-// src: PDB 1.10.155
-template <typename TYPE>
-struct hknpSparseCompactMap;
-
-// src: PDB 1.10.155
-template <>
-struct hknpSparseCompactMap<hkUint16>
-{
-    hkUint32 m_secondaryKeyMask;
-    hkUint32 m_sencondaryKeyBits;
-    hkArray<hkUint16, hkContainerHeapAllocator> m_primaryKeyToIndex;
-    hkArray<hkUint16, hkContainerHeapAllocator> m_valueAndSecondaryKeys;
-};
-
-// src: PDB 1.10.155
-class hknpCompositeShape : public hknpShape
-{
-public:
-    hknpSparseCompactMap<hkUint16> m_edgeWeldingMap;
-    hkUint32 m_shapeTagCodecInfo;
-};
-
-// src: PDB 1.10.155
-class hknpExternMeshShapeGeometry : public hkReferencedObject
-{
-public:
-    virtual int getNumTriangles() const = 0;
-    virtual void getTriangleVertices(int index, hkVector4f* verticesOut) const = 0;
-    virtual hkUint16 getTriangleShapeTag(int index) const = 0;
-    virtual bool isMutable() const = 0;
-};
-
-// src: PDB 1.10.155
-class hknpExternMeshShape : public hknpCompositeShape
-{
-public:
-    const hknpExternMeshShapeGeometry* m_geometry;
-    const void* m_boundingVolumeData;
-};
-
-namespace hknpExternMeshShapeInternals
-{
-// src: PDB 1.10.155
-struct BaseQuery
-{
-    const hknpExternMeshShape* m_targetShape;
-};
-
-// src: PDB 1.10.155
-template <typename COLLECTOR>
-struct AabbOverlaps : BaseQuery
-{
-    void processSimdTreeLeaf(hkUint32 leafData);
-
-    static __forceinline void addHit(const hknpBody* queryBody, const hknpBody* targetBody, hkUint32 shapeKey,
-        const hknpQueryFilterData& queryFilterData, const hknpQueryFilterData& targetFilterData, COLLECTOR* collector)
-    {
-        hknpCollisionResult hit;
-        hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-        hit.m_queryBodyInfo.m_bodyId = getBodyIdOrInvalid(queryBody);
-        hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
-        hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
-        hit.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
-        hit.m_hitBodyInfo.m_bodyId = getBodyIdOrInvalid(targetBody);
-        hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-        hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
-        hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
-        hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
-        collector->addHit(&hit);
-    }
-
-    static __forceinline void addHit(const hknpBody* queryBody, const hknpBody* targetBody, hkUint32 shapeKey,
-        COLLECTOR* collector)
-    {
-        hknpCollisionResult hit;
-        hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
-        hit.m_queryBodyInfo.m_bodyId = getBodyIdOrInvalid(queryBody);
-        hit.m_hitBodyInfo.m_bodyId = getBodyIdOrInvalid(targetBody);
-        hit.m_hitBodyInfo.m_shapeKey = shapeKey;
-        collector->addHit(&hit);
-    }
-
-    hknpCollisionQueryContext* m_queryContext;
-    const hknpAabbQuery* m_query;
-    const hknpShapeQueryInfo* m_queryShapeInfo;
-    const hknpShapeQueryInfo* m_targetShapeInfo;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    const hknpQueryFilterData* m_targetShapeFilterData;
-    COLLECTOR* m_collector;
-};
-}
-
-// src: PC_PDB_2019 0x141692840
-template <>
-void hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>::processSimdTreeLeaf(hkUint32 leafData)
-{
-    const hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(leafData, m_targetShape->m_numShapeKeyBits);
-
-    if (m_queryContext->m_shapeTagCodec)
-    {
-        hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
-        const hkUint16 shapeTag = m_targetShape->m_geometry->getTriangleShapeTag(leafData);
-        m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
-            m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &targetShapeFilterData);
-
-        if (m_query->m_filter)
-        {
-            hknpCollisionFilter::FilterInput queryFilterInput;
-            queryFilterInput.m_filterData = m_query->m_filterData;
-            queryFilterInput.m_body = m_queryShapeInfo->m_body;
-            queryFilterInput.m_rootShape = m_queryShapeInfo->m_rootShape;
-            queryFilterInput.m_parentShape = m_queryShapeInfo->m_parentShape;
-            queryFilterInput.m_shapeKey = m_queryShapeInfo->m_shapeKeyPath.getKey();
-            queryFilterInput.m_shape = 0;
-
-            hknpCollisionFilter::FilterInput targetFilterInput;
-            targetFilterInput.m_filterData = targetShapeFilterData;
-            targetFilterInput.m_body = m_targetShapeInfo->m_body;
-            targetFilterInput.m_rootShape = m_targetShapeInfo->m_rootShape;
-            targetFilterInput.m_parentShape = m_targetShape;
-            targetFilterInput.m_shapeKey = shapeKey;
-            targetFilterInput.m_shape = 0;
-
-            if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::QUERY_AABB, true,
-                    queryFilterInput, targetFilterInput))
-            {
-                return;
-            }
-        }
-
-        addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_query->m_filterData,
-            targetShapeFilterData, m_collector);
-    }
-    else
-    {
-        addHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, shapeKey, m_collector);
-    }
-}
-}   // namespace ns_hknpExternMeshShapeInternals_AabbOverlaps_processSimdTreeLeaf_hknpExternMeshShape_2
-
-// @f4 0x141692b10
-namespace ns_hknpExternMeshShapeInternals_RayCastQuery_processSimdTreeLeaf {
-class hknpShape;
-struct hknpShapeKeyMask;
-struct hknpMaterialIdBaseDiscriminant;
-typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdBaseDiscriminant>
-    hknpMaterialId;
-struct hknpQueryFilterData {
-  hknpMaterialId m_materialId;
-  hkPadSpu<unsigned> m_collisionFilterInfo;
-  hkPadSpu<hkUlong> m_userData;
-};
-struct hknpBodyId
-    : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
-  hknpBodyId() : hkHandle(0x7fffffff) {}
-};
 struct hknpCollisionResult {
-  struct BodyInfo {
-    BodyInfo() {
-      m_shapeKey = 0xffffffff;
-      m_shapeMaterialId = hknpMaterialId::invalid();
-      m_shapeCollisionFilterInfo = 0;
-      m_shapeUserData = 0;
+    struct BodyInfo {
+        hknpBodyId m_bodyId;                  // 0x00
+        hknpMaterialId m_shapeMaterialId;     // 0x04
+        hkUint16 m_pad06;                     // 0x06
+        hkUint32 m_shapeKey;                  // 0x08
+        hkUint32 m_shapeCollisionFilterInfo;  // 0x0c
+        hkUint64 m_shapeUserData;             // 0x10
+
+        __forceinline BodyInfo()
+            : m_bodyId(0x7fffffff)
+            , m_shapeKey(0xffffffffU)
+        {
+            m_shapeMaterialId = hknpMaterialId(0xffff);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;                    // 0x00
+    hkVector4f m_normal;                      // 0x10
+    hkFloat32 m_fraction;                     // 0x20
+    hkUint32 m_pad24;                         // 0x24
+    BodyInfo m_queryBodyInfo;                 // 0x28
+    BodyInfo m_hitBodyInfo;                   // 0x40
+    hkUint64 m_queryType;                     // 0x58
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.402820018375656e38f;
     }
-    hknpBodyId m_bodyId;
-    hknpMaterialId m_shapeMaterialId;
-    hkPadSpu<unsigned> m_shapeKey;
-    hkPadSpu<unsigned> m_shapeCollisionFilterInfo;
-    hkPadSpu<hkUlong> m_shapeUserData;
-  };
-  hkVector4f m_position;
-  hkVector4f m_normal;
-  hkPadSpu<float> m_fraction;
-  BodyInfo m_queryBodyInfo;
-  BodyInfo m_hitBodyInfo;
-  unsigned m_queryType;
-  hkPadSpu<unsigned> m_hitResult;
 };
+
 class hknpCollisionQueryCollector : public hkBaseObject {
 public:
-  virtual void reset();
-  virtual void addHit(const hknpCollisionResult &hit);
-  virtual bool hasHit() const;
-  unsigned m_hints;
-  hkSimdFloat32 m_earlyOutThreshold;
-};
-struct hknpBody {
-  hkTransformf m_transform;
-  unsigned m_flags, m_collisionFilterInfo;
-  const hknpShape *m_shape;
-  hkAabb16 m_aabb;
-  hknpBodyId m_id;
-};
-extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
-namespace hknpCollisionQueryType {
-enum Enum { RAY_CAST = 1 };
-}
-struct hknpShapeKeyPath {
+    virtual void reset() = 0;                                  // 0x10
+    virtual void addHit(const hknpCollisionResult& hit) = 0;   // 0x18
+    virtual bool hasHit() const = 0;                           // 0x20
+    virtual int getNumHits() const = 0;                        // 0x28
+    virtual const hknpCollisionResult* getHits() const = 0;    // 0x30
 
-  uint32_t m_key;
-  int m_size;
-  hknpShapeKeyPath() : m_key(~0u), m_size(0) {}
+    hkInt32 m_numHits;                        // 0x08
+    hkSimdFloat32 m_earlyOutThreshold;        // 0x10
 };
 
-struct hknpShapeQueryInfo {
-  hkPadSpu<const hknpBody *> m_body;
-  hkPadSpu<const hknpShape *> m_rootShape;
-  hkPadSpu<const hknpShape *> m_parentShape;
-  hknpShapeKeyPath m_shapeKeyPath;
-  hkPadSpu<const hkTransformf *> m_shapeToWorld;
-  hkPadSpu<const hknpShapeKeyMask *> m_shapeKeyMask;
-  hkPadSpu<float> m_shapeConvexRadius;
-  hkPadSpu<unsigned> m_shapeIsScaled;
-  hkPadSpu<unsigned> m_shapeScaleMode;
-  hkVector4f m_shapeScale;
-  hkVector4f m_shapeScaleOffset;
-};
-
-class hknpWorld;
-struct hknpBodyIdPair;
-struct hknpCollisionFilter : hkReferencedObject {
-  struct FilterInput {
-    FilterInput() {
-      m_filterData.m_materialId = hknpMaterialId(0xffff);
-      m_filterData.m_collisionFilterInfo = 0;
-      m_filterData.m_userData = 0;
-    }
-    hknpQueryFilterData m_filterData;
-    const hknpBody *m_body;
-    const hknpShape *m_rootShape;
-    const hknpShape *m_parentShape;
-    unsigned m_shapeKey;
-    const hknpShape *m_shape;
-  };
-  virtual int filterBodyPairs(const hknpWorld &world, hknpBodyIdPair *pairs,
-                              int numPairs) const;
-  virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum type,
-                                  bool swapped, const FilterInput &a,
-                                  const FilterInput &b) const;
-};
-struct hknpShapeTagCodec : hkReferencedObject {
-  virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum,
-                                         const hknpBody *, const hknpShape *,
-                                         hknpQueryFilterData *) const;
-  virtual void decode(unsigned short tag, hknpCollisionQueryType::Enum type,
-                      const hknpBody *body, const hknpShape *root,
-                      const hknpShape *parent, unsigned key,
-                      const hknpShape *child, hknpQueryFilterData *data) const;
-};
-struct hknpCollisionQueryContext {
-  const class hknpCollisionQueryDispatcherBase *m_dispatcher;
-  const hknpShapeTagCodec *m_shapeTagCodec;
-  class hknpTriangleShape *m_queryTriangle, *m_targetTriangle;
-};
-struct __declspec(align(16)) hknpCollisionQuery {
-  hkPadSpu<hknpCollisionFilter *> m_filter;
-  hknpQueryFilterData m_filterData;
-  unsigned char m_levelOfDetail;
-};
-template <class T> class hkRelArray {
-public:
-  T *begin() {
-    return reinterpret_cast<T *>(reinterpret_cast<char *>(this) + m_offset);
-  }
-  hkUint16 m_size;
-  hkUint16 m_offset;
-};
-
-class hknpShape : public hkReferencedObject {
-public:
-  hkUint16 m_flags;
-  hkUint8 m_numShapeKeyBits, m_dispatchType;
-  float m_convexRadius;
-  hkUlong m_userData;
-  class hkRefCountedProperties *m_properties;
-};
-class hkcdVertex : public hkVector4f {};
-class hknpConvexShape : public hknpShape {
-protected:
-  __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
-};
-class hknpConvexPolytopeShape : public hknpConvexShape {
-protected:
-  hkRelArray<hkVector4f> m_planes;
-};
-class hknpTriangleShape : public hknpConvexPolytopeShape {
-public:
-  hkVector4f *getVertices() { return m_vertices.begin(); }
-  hkVector4f *getPlanes() { return m_planes.begin(); }
-
-  __forceinline void _setVertices(const hkVector4f &a, const hkVector4f &b,
-                                  const hkVector4f &c) {
-    hkVector4f *vertices = getVertices();
-    hkVector4f *planes = getPlanes();
-    hkVector4f normal;
-    // The triangle normal, as hkVector4Util::setNormalOfTriangle computes it; the game's cross product multiplies
-    // the shuffled second edge by the first (the shared header has the operands the other way round).
-    hkVector4f ba; ba.setSub(b, a);
-    hkVector4f ca; ca.setSub(c, a);
-    {
-      const hkQuadFloat32 cross0 = _mm_mul_ps(_mm_shuffle_ps(ca.m_quad, ca.m_quad, 0xc9), ba.m_quad);
-      const hkQuadFloat32 cross1 = _mm_mul_ps(ca.m_quad, _mm_shuffle_ps(ba.m_quad, ba.m_quad, 0xc9));
-      const hkQuadFloat32 diff = _mm_sub_ps(cross0, cross1);
-      normal.m_quad = _mm_shuffle_ps(diff, diff, 0xc9);
-    }
-    const hkSimdFloat32 invLength = normal.lengthInverse<3>();
-    hkVector4f plane;
-    plane.setXYZ_W(normal, -a.dot<3>(normal));
-    plane.mul(invLength);
-    vertices[0] = a;
-    vertices[1] = b;
-    vertices[2] = c;
-    vertices[3] = a;
-    vertices[0].setInt24W(0);
-    vertices[1].setInt24W(1);
-    vertices[2].setInt24W(2);
-    vertices[3].setInt24W(0);
-    planes[0] = plane;
-    planes[1].setNeg<4>(plane);
-    planes[2] = plane;
-    planes[3] = plane;
-  }
-};
-
-struct hknpExternMeshShapeGeometry : hkReferencedObject {
-  virtual int getNumTriangles() const;
-  virtual void getTriangleVertices(int index, hkVector4f *vertices) const;
-  virtual unsigned short getTriangleShapeTag(int index) const;
-};
-class hknpExternMeshShape : public hknpShape {
-public:
-  char m_compositeData[0x38];
-  const hknpExternMeshShapeGeometry *m_geometry;
-};
-namespace hkcdRayQueryFlags {
-enum Enum { DEFAULT = 0 };
-}
-struct hkcdRayCastResult {
-  unsigned m_value;
-  hkcdRayCastResult(unsigned value) : m_value(value) {}
-};
-struct hknpRayCastQuery : hknpCollisionQuery {
-  hkcdRay m_ray;
-  hkFlags<hkcdRayQueryFlags::Enum, unsigned> m_flags;
-};
-namespace hkcdRayCastTriangle {
-hkcdRayCastResult safeUsingDynamicTolerance(
-    const hkcdRay &, const hkVector4f &, const hkVector4f &, const hkVector4f &,
-    hkFlags<hkcdRayQueryFlags::Enum, unsigned>, hkSimdFloat32 &, hkVector4f &);
-}
-// The rotation call passes the destination vector as its first argument.
-extern void hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(hkVector4f *, const hkMatrix3f &, const hkVector4f &);
-// The position transform passes the destination vector as its first argument.
-extern void hkVector4f_setTransformedPos_hkTransformf_hkVector4f(hkVector4f *, const hkTransformf &,
-                          const hkVector4f &);
-extern const float real_7f7fffee;
-namespace hkcdStaticTree {
-struct Codec3Axis6 {
-  hkUint8 m_xyz[3], m_hiData;
-  hkUint16 m_loData;
-  unsigned getData() const { return (unsigned(m_hiData) << 16) | m_loData; }
-};
-class DynamicStorage6;
-template <class Storage> struct Tree {
-  struct NodeContext {
-    hkAabb m_bounds;
-    hkVector4f m_extent;
-    const Codec3Axis6 *m_node;
-  };
-  template <class Query>
-  void processLeaf(Query &query, const NodeContext &leaf) const;
-};
-} // namespace hkcdStaticTree
-typedef hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext
-    LeafContext;
-
-namespace hknpExternMeshShapeInternals {
-struct BaseQuery {
-  const hknpExternMeshShape *m_targetShape;
-};
-struct RayCastQuery : BaseQuery {
-  hknpCollisionQueryContext *m_queryContext;
-  const hknpRayCastQuery *m_query;
-  const hknpShapeTagCodec *m_shapeTagCodec;
-  const hknpShapeQueryInfo *m_targetShapeInfo;
-  const hknpQueryFilterData *m_targetShapeFilterData;
-  hknpCollisionQueryCollector *m_collector;
-  __forceinline void processLeaf(int leafShapeKey, const hkcdRay &ray);
-  bool processSimdTreeLeaf(unsigned int leafData, const hkcdRay &ray);
-};
-} // namespace hknpExternMeshShapeInternals
-__forceinline void hknpExternMeshShapeInternals::RayCastQuery::processLeaf(int leafShapeKey,
-                                                             const hkcdRay &ray) {
-  const unsigned leafData = leafShapeKey;
-  const hknpShapeKeyPath &path = m_targetShapeInfo->m_shapeKeyPath;
-  const int bits = path.m_size + m_targetShape->m_numShapeKeyBits;
-  const unsigned targetShapeKey =
-      (((unsigned(leafData) + 1) << (sizeof(path.m_key) * 8 - bits)) - 1) |
-      (hknpShapeKeyPath_usedBitsMaskTable[path.m_size] & path.m_key);
-  struct TriangleVertices {
-    hkVector4f points[3];
-  };
-  TriangleVertices triangle;
-  m_targetShape->m_geometry->getTriangleVertices(leafData, triangle.points);
-  hknpQueryFilterData targetChildShapeFilterData = *m_targetShapeFilterData;
-  if (m_queryContext->m_shapeTagCodec) {
-    hknpTriangleShape *targetTriangleShape = m_queryContext->m_targetTriangle;
-    targetTriangleShape->_setVertices(triangle.points[0], triangle.points[1],
-                                      triangle.points[2]);
-    const hknpExternMeshShape &meshShape = *m_targetShape;
-    const float &radius = meshShape.m_convexRadius;
-    targetTriangleShape->m_convexRadius = radius;
-    const hknpExternMeshShapeGeometry *mesh = meshShape.m_geometry;
-    unsigned short targetShapeTag = mesh->getTriangleShapeTag(leafData);
-    m_shapeTagCodec->decode(targetShapeTag, hknpCollisionQueryType::RAY_CAST,
-                            m_targetShapeInfo->m_body,
-                            m_targetShapeInfo->m_rootShape, m_targetShape,
-                            targetShapeKey, targetTriangleShape,
-                            &targetChildShapeFilterData);
-    if (m_query->m_filter) {
-      hknpCollisionFilter::FilterInput shapeFilterInputA;
-      shapeFilterInputA.m_filterData = m_query->m_filterData;
-      shapeFilterInputA.m_body = 0;
-      shapeFilterInputA.m_rootShape = 0;
-      shapeFilterInputA.m_parentShape = 0;
-      shapeFilterInputA.m_shapeKey = ~0u;
-      shapeFilterInputA.m_shape = 0;
-      hknpCollisionFilter::FilterInput shapeFilterInputB;
-      shapeFilterInputB.m_filterData = targetChildShapeFilterData;
-      shapeFilterInputB.m_body = m_targetShapeInfo->m_body;
-      shapeFilterInputB.m_rootShape = m_targetShapeInfo->m_rootShape;
-      shapeFilterInputB.m_parentShape = m_targetShape;
-      shapeFilterInputB.m_shapeKey = targetShapeKey;
-      shapeFilterInputB.m_shape = targetTriangleShape;
-      if (!m_query->m_filter->isCollisionEnabled(
-              hknpCollisionQueryType::RAY_CAST, true, shapeFilterInputA,
-              shapeFilterInputB))
-        return;
-    }
-  }
-  hkSimdFloat32 fraction = m_collector->m_earlyOutThreshold;
-  hkVector4f normal;
-  hkcdRayCastResult hitResult = hkcdRayCastTriangle::safeUsingDynamicTolerance(
-      ray, triangle.points[0], triangle.points[1], triangle.points[2],
-      m_query->m_flags, fraction, normal);
-  if (hitResult.m_value) {
-    normal.normalize<3, HK_ACC_23_BIT, HK_SQRT_IGNORE>();
-    hknpCollisionResult result;
-    result.m_position.setZero();
-    result.m_normal.setZero();
-    result.m_fraction = real_7f7fffee;
-    result.m_queryType = hknpCollisionQueryType::RAY_CAST;
-    result.m_hitResult = 0;
-    result.m_queryBodyInfo.m_shapeMaterialId =
-        m_query->m_filterData.m_materialId;
-    result.m_queryBodyInfo.m_shapeCollisionFilterInfo =
-        m_query->m_filterData.m_collisionFilterInfo;
-    result.m_queryBodyInfo.m_shapeUserData = m_query->m_filterData.m_userData;
-    result.m_hitBodyInfo.m_shapeMaterialId =
-        targetChildShapeFilterData.m_materialId;
-    result.m_hitBodyInfo.m_shapeCollisionFilterInfo =
-        targetChildShapeFilterData.m_collisionFilterInfo;
-    result.m_hitBodyInfo.m_shapeUserData =
-        targetChildShapeFilterData.m_userData;
-    result.m_hitBodyInfo.m_bodyId = m_targetShapeInfo->m_body
-                                        ? m_targetShapeInfo->m_body->m_id
-                                        : hknpBodyId();
-    hkVector4f rayEnd;
-    rayEnd.setAddMul(m_query->m_ray.m_origin, m_query->m_ray.m_direction,
-                     fraction);
-    hkVector4f_setRotatedDir_hkMatrix3f_hkVector4f(&result.m_normal,
-                  m_targetShapeInfo->m_shapeToWorld->getRotation(), normal);
-    hkVector4f_setTransformedPos_hkTransformf_hkVector4f(&result.m_position, *m_targetShapeInfo->m_shapeToWorld,
-                  rayEnd);
-    result.m_fraction = fraction.getReal();
-    result.m_hitResult = hitResult.m_value;
-    result.m_hitBodyInfo.m_shapeKey = targetShapeKey;
-    m_collector->addHit(result);
-  }
-}
-
-
-// src: PC_PDB_2019 0x141692b10
-bool hknpExternMeshShapeInternals::RayCastQuery::processSimdTreeLeaf(unsigned int leafData, const hkcdRay &ray) {
-  processLeaf(leafData, ray);
-  return m_collector->hasHit();
-}
-}   // namespace ns_hknpExternMeshShapeInternals_RayCastQuery_processSimdTreeLeaf
-
-// @f4 0x141692fc0
-#pragma push_macro("hkSse_floatHalf")
-#pragma push_macro("hkSse_floatThree")
-namespace ns_hknpExternMeshShapeInternals_ShapeCastQueryUnscaled_processSimdTreeLeaf {
-#define hkSse_floatThree hkMath_hkSse_floatThree
-#define hkSse_floatHalf hkMath_hkSse_floatHalf
-
-// src: PC_PDB_2019 0x1416918b0
-class hknpBody;
-class hknpShapeKeyMask;
-class hkRefCountedProperties;
-class hknpCollisionQueryCollector;
-struct hknpCollisionQueryType { enum Enum { SHAPE_CAST = 2 }; };
-struct hknpCollisionDispatchType { enum Enum { CONVEX = 0 }; };
-extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
-
-template<class T> class hkRelArray {
-public:
-    unsigned short m_size;
-    unsigned short m_offset;
-    T* begin() { return reinterpret_cast<T*>(reinterpret_cast<char*>(this) + m_offset); }
-};
-class hkcdVertex : public hkVector4f {};
-class __declspec(align(16)) hknpShape : public hkReferencedObject {
-public:
-    enum FlagsEnum { IS_CONVEX = 1 };
-    hkFlags<FlagsEnum,unsigned short> m_flags;
-    unsigned char m_numShapeKeyBits;
-    hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
-    float m_convexRadius;
-    unsigned __int64 m_userData;
-    hkRefCountedProperties* m_properties;
-    int getNumShapeKeyBits() const { return m_numShapeKeyBits; }
-};
-class hknpConvexShape : public hknpShape {
-public: __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
-};
-class hknpConvexPolytopeShape : public hknpConvexShape {
-public:
-    struct Face;
-    __declspec(align(16)) hkRelArray<hkVector4f> m_planes;
-    hkRelArray<Face> m_faces;
-    hkRelArray<unsigned char> m_indices;
-};
-class hknpTriangleShape : public hknpConvexPolytopeShape {
-public:
-
-};
-template<class T> class hknpSparseCompactMap {
-public:
-    unsigned int m_secondaryKeyMask;
-    unsigned int m_sencondaryKeyBits;
-    hkArray<unsigned short,hkContainerHeapAllocator> m_primaryKeyToIndex;
-    hkArray<T,hkContainerHeapAllocator> m_valueAndSecondaryKeys;
-};
-class hknpCompositeShape : public hknpShape {
-public:
-    hknpSparseCompactMap<unsigned short> m_edgeWeldingMap;
-    unsigned int m_shapeTagCodecInfo;
-};
-class hknpExternMeshShapeGeometry : public hkReferencedObject {
-public:
-    virtual bool isMutable() const;
-    virtual void getTriangleVertices(int key,hkVector4f* vertices) const = 0;
-    virtual unsigned short getTriangleShapeTag(int key) const = 0;
-};
-class hknpExternMeshShapeData;
-class hknpExternMeshShape : public hknpCompositeShape {
-public:
-    const hknpExternMeshShapeGeometry* m_geometry;
-    const hknpExternMeshShapeData* m_boundingVolumeData;
-    const hknpExternMeshShapeGeometry* getGeometry() const { return m_geometry; }
-};
-struct hknpShapeKeyPath {
-    unsigned int m_key;
-    int m_size;
-    hknpShapeKeyPath() : m_key(0xffffffff),m_size(0) {}
-    unsigned int makeKey(unsigned int key,int bits) const {
-        return (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]) | (((key+1) << (sizeof(unsigned int)*8-(m_size+bits)))-1);
-    }
-    void appendSubKey(unsigned int key,int bits) {
-        m_key = makeKey(key,bits);
-        m_size += bits;
-    }
-};
-struct hknpShapeQueryInfo {
-    hkPadSpu<const hknpBody*> m_body;
-    hkPadSpu<const hknpShape*> m_rootShape;
-    hkPadSpu<const hknpShape*> m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
-    hkPadSpu<const hkTransformf*> m_shapeToWorld;
-    hkPadSpu<const hknpShapeKeyMask*> m_shapeKeyMask;
-    hkPadSpu<float> m_shapeConvexRadius;
-    hkPadSpu<unsigned int> m_shapeIsScaled;
-    hkPadSpu<unsigned int> m_shapeScaleMode;
-    hkVector4f m_shapeScale;
-    hkVector4f m_shapeScaleOffset;
-    void operator=(const hknpShapeQueryInfo& other) {
-        m_body=other.m_body; m_rootShape=other.m_rootShape; m_parentShape=other.m_parentShape;
-        m_shapeKeyPath=other.m_shapeKeyPath; m_shapeToWorld=other.m_shapeToWorld;
-        m_shapeKeyMask=0; m_shapeIsScaled=other.m_shapeIsScaled; m_shapeScaleMode=other.m_shapeScaleMode;
-        m_shapeScale=other.m_shapeScale; m_shapeScaleOffset=other.m_shapeScaleOffset;
-        m_shapeConvexRadius=other.m_shapeConvexRadius;
-    }
-};
-struct hknpMaterialIdBaseDiscriminant;
-struct hknpMaterialId : hkHandle<unsigned short,65535,hknpMaterialIdBaseDiscriminant> { hknpMaterialId() : hkHandle(65535) {} };
-struct hknpQueryFilterData {
-    hknpMaterialId m_materialId;
-    hkPadSpu<unsigned int> m_collisionFilterInfo;
-    hkPadSpu<unsigned __int64> m_userData;
-    hknpQueryFilterData() : m_collisionFilterInfo(0), m_userData(0) {}
-    void operator=(const hknpQueryFilterData& x) {
-        m_materialId=x.m_materialId; m_collisionFilterInfo=x.m_collisionFilterInfo; m_userData=x.m_userData;
-    }
-};
-class hknpCollisionFilter : public hkReferencedObject {
-public:
-    struct FilterInput {
-        hknpQueryFilterData m_filterData;
-        const hknpBody* m_body;
-        const hknpShape* m_rootShape;
-        const hknpShape* m_parentShape;
-        unsigned int m_shapeKey;
-        const hknpShape* m_shape;
+namespace hkcdGsk {
+    enum GetClosestPointStatus {
+        GET_CLOSEST_POINT_STATUS_OK = 0
     };
-    virtual int filterBodyPairs(const class hknpWorld&,struct hknpBodyIdPair*,int) const = 0;
-    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum,bool,const FilterInput&,const FilterInput&) const = 0;
-};
-struct hknpCollisionQuery {
-    hkPadSpu<hknpCollisionFilter*> m_filter;
-    hknpQueryFilterData m_filterData;
-    unsigned char m_levelOfDetail;
-};
-struct hknpShapeCastQuery : hknpCollisionQuery {
-    hkPadSpu<const hknpShape*> m_shape;
-};
-class hknpShapeTagCodec : public hkReferencedObject {
-public:
-    virtual void overrideInitialFilterData(hknpCollisionQueryType::Enum,const hknpBody*,const hknpShape*,hknpQueryFilterData*) const;
-    virtual void decode(unsigned short,hknpCollisionQueryType::Enum,const hknpBody*,const hknpShape*,const hknpShape*,unsigned int,const hknpShape*,hknpQueryFilterData*) const = 0;
-};
-struct hknpCollisionQueryContext;
-class hknpCollisionQueryDispatcherBase {
-public:
-    void castShape(hknpCollisionQueryContext*,const hknpShapeCastQuery&,const hknpShapeQueryInfo&,const hknpShape*,const hknpQueryFilterData&,const hknpShapeQueryInfo&,const hkTransformf&,bool,hknpCollisionQueryCollector*,hknpCollisionQueryCollector*) const;
-};
-struct hknpCollisionQueryContext {
-    const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const hknpShapeTagCodec* m_shapeTagCodec;
-    hknpTriangleShape* m_queryTriangle;
-    hknpTriangleShape* m_targetTriangle;
-    unsigned int m_externallyAllocatedTriangles;
-};
-namespace hknpExternMeshShapeInternals {
-struct BaseQuery { const hknpExternMeshShape* m_targetShape; };
-struct ShapeCastQueryBase : BaseQuery {
-    hkTransformf m_queryToMesh;
-    hknpCollisionQueryContext* m_queryContext;
-    const hknpShapeCastQuery* m_query;
-    const hknpShapeQueryInfo* m_queryShapeInfo;
-    const hknpQueryFilterData* m_targetShapeFilterData;
-    const hknpShapeTagCodec* m_targetShapeTagCodec;
-    const hknpShapeQueryInfo* m_targetShapeInfo;
-    bool m_queryAndTargetSwapped;
-    hknpCollisionQueryCollector* m_collector;
-    hknpCollisionQueryCollector* m_startCollector;
-    void processLeaf(int leafShapeKey);
-};
+
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;                   // 0x00
+        hkUint32 m_enableGjk;                 // 0x40
+        hkUint32 m_pad44[3];                  // 0x44
+        hkSimdFloat32 m_maxDistance;          // 0x50
+        hkFloat32 m_tolerance;                // 0x60
+        hkUint32 m_pad64[3];                  // 0x64
+    };
+
+    struct Cache {
+        hkUint8 m_data[4];                    // 0x00
+        hkUint8 m_gskFlags;                   // 0x04
+    };
+
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;             // 0x00
+        hkVector4f m_normalInA;               // 0x10
+        hkVector4f m_closestPointOnA;         // 0x20
+    };
+
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA,
+        int numVertsA,
+        const hkcdVertex* vertsB,
+        int numVertsB,
+        const GetClosestPointInput& input,
+        Cache* __restrict cache,
+        GetClosestPointOutput& output);
 }
-__forceinline void hknpExternMeshShapeInternals::ShapeCastQueryBase::processLeaf(int leafShapeKey) {
-    unsigned int targetShapeKey=m_targetShapeInfo->m_shapeKeyPath.makeKey(leafShapeKey,m_targetShape->getNumShapeKeyBits());
-    hkVector4f vertices[3];
-    m_targetShape->getGeometry()->getTriangleVertices(leafShapeKey,vertices);
-    vertices[0].setInt24W(0); vertices[1].setInt24W(1); vertices[2].setInt24W(2);
-    hknpTriangleShape* targetTriangleShape=m_queryContext->m_targetTriangle;
+
+class hknpCollisionQueryContext;
+
+extern "C" {
+    extern const __m128 hkMath_hkSse_floatThree;
+    extern const __m128 hkMath_hkSse_floatHalf;
+}
+static __forceinline __m128 quadRsqrt23(const __m128& r)
+{
+    const __m128 e = _mm_rsqrt_ps(r);
+    const __m128 he = _mm_mul_ps(_mm_load_ps(reinterpret_cast<const float*>(&hkMath_hkSse_floatHalf)), e);
+    const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
+    return _mm_mul_ps(he, _mm_sub_ps(_mm_load_ps(reinterpret_cast<const float*>(&hkMath_hkSse_floatThree)), ree));
+}
+
+static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
+{
+    const __m128 equalsZero = _mm_cmple_ps(r.m_real, _mm_setzero_ps());
+    hkSimdFloat32 rNonZero = r;
+    const __m128 e = quadRsqrt23(rNonZero.m_real);
+    hkSimdFloat32 out; out.m_real = _mm_andnot_ps(equalsZero, e);
+    return out;
+}
+
+static __forceinline void setDiv12ZeroP_B(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    hkSimdFloat32 bNonZero = b;
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_real, z.m_real);
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP_B(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    hkVector4f bNonZero = b;
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_quad, z.m_real);
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(b.m_real, z.m_real);
+    hkSimdFloat32 bNonZero = b;
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(b.m_quad, z.m_real);
+    hkVector4f bNonZero = b;
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void closestPointOnTriangleRef(
+    const hkVector4f& p,
+    const hkcdVertex* targetVerts,
+    hkVector4f& closestPoint,
+    hkSimdFloat32Parameter zeroParam)
+{
+    hkVector4f zeroVec;
+    zeroVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_0>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());
+    hkVector4f oneVec;
+    oneVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_1>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
+
+    const hkVector4f v0 = targetVerts[0];
+    const hkVector4f v1 = targetVerts[1];
+    const hkVector4f v2 = targetVerts[2];
+
+    hkVector4f e01; e01.setSub(v1, v0);
+    hkVector4f e12; e12.setSub(v2, v1);
+    hkVector4f e20; e20.setSub(v0, v2);
+    hkVector4f p0; p0.setSub(p, v0);
+    hkVector4f p2; p2.setSub(p, v2);
+    hkVector4f p1; p1.setSub(p, v1);
+
+    hkVector4f n; n.setCross(e01, e12);
+    hkVector4f c0; c0.setCross(e01, p0);
+    hkVector4f c1; c1.setCross(e12, p1);
+    hkVector4f c2; c2.setCross(e20, p2);
+
+    hkVector4f dots;
+    hkVector4fUtil::dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+    if (dots.greater(zeroVec).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+        const hkSimdFloat32 nLenSq = n.lengthSquared<3>();
+        const hkSimdFloat32 nDotP0 = n.dot<3>(p0);
+        hkSimdFloat32 d;
+        setDiv12ZeroP_B(d, nDotP0, nLenSq, zeroParam);
+        closestPoint.setSubMul(p, n, d);
+    } else {
+        hkVector4f edgeLenSq;
+        hkVector4fUtil::dot3_3vs3(e01, e01, e12, e12, e20, e20, edgeLenSq);
+        hkVector4f edgeDots;
+        hkVector4fUtil::dot3_3vs3(p0, e01, p1, e12, p2, e20, edgeDots);
+
+        hkVector4f t;
+        setDiv12ZeroP_B(t, edgeDots, edgeLenSq, zeroParam);
+        hkVector4fComparison cmp = t.less(oneVec);
+        t.setSelect(cmp, t, oneVec);
+        t.setMax(zeroVec, t);
+
+        hkVector4f d0; d0.setSubMul(p0, e01, t.getComponent<0>());
+        hkVector4f d1; d1.setSubMul(p1, e12, t.getComponent<1>());
+        hkVector4f d2; d2.setSubMul(p2, e20, t.getComponent<2>());
+
+        const hkSimdFloat32 len0 = d0.lengthSquared<3>();
+        const hkSimdFloat32 len1 = d1.lengthSquared<3>();
+        hkVector4fComparison cmp01 = len0.less(len1);
+        hkVector4f bestD;
+        bestD.setSelect(cmp01, d0, d1);
+        const hkSimdFloat32 lenBest = bestD.lengthSquared<3>();
+        const hkSimdFloat32 len2 = d2.lengthSquared<3>();
+        hkVector4fComparison cmp2 = lenBest.less(len2);
+        bestD.setSelect(cmp2, bestD, d2);
+        closestPoint.setSub(p, bestD);
+    }
+}
+
+static __forceinline bool sphereVsTriangleStep(
+    const hkTransformf& curBToA,
+    const hkcdVertex* queryVerts,
+    const hkcdVertex* targetVerts,
+    const hkSimdFloat32& zero,
+    const hkSimdFloat32& combinedRadius,
+    const hkSimdFloat32& radB,
+    hkSimdFloat32& bestFrac,
+    hkVector4f& hitPos,
+    hkVector4f& hitNormal)
+{
+    hkVector4f p;
+    const hkVector4f qv0 = queryVerts[0];
+    p.setMul(curBToA.getColumn<0>(), qv0.getComponent<0>());
+    p.addMul(curBToA.getColumn<1>(), qv0.getComponent<1>());
+    p.addMul(curBToA.getColumn<2>(), qv0.getComponent<2>());
+    p.add(curBToA.getTranslation());
+    hkVector4f closestPoint;
+    closestPointOnTriangleRef(p, targetVerts, closestPoint, zero);
+    hkVector4f normalInA;
+    normalInA.setSub(p, closestPoint);
+    const hkSimdFloat32 len2 = normalInA.lengthSquared<3>();
+    const hkSimdFloat32 lenInv = rsqrt23SetZero(len2);
+    normalInA.mul(lenInv);
+    const hkSimdFloat32 rawDist = len2 * lenInv;
+    hkSimdFloat32 dist;
+    dist.setSub(rawDist, combinedRadius);
+    if (dist >= bestFrac) {
+        return false;
+    }
+    hitPos.setAddMul(closestPoint, normalInA, radB);
+    hitNormal = normalInA;
+    bestFrac = dist;
+    return true;
+}
+
+static __forceinline void loadBothRadiiSwapOrder(
+    hkFloat32 t, hkFloat32 q,
+    hkSimdFloat32& combined, hkSimdFloat32& radB)
+{
+    __m128 tb = _mm_load_ss(&t);
+    __m128 qa = _mm_load_ss(&q);
+    qa = _mm_shuffle_ps(qa, qa, 0);
+    tb = _mm_shuffle_ps(tb, tb, 0);
+    radB.m_real = tb;
+    combined.m_real = _mm_add_ps(qa, tb);
+}
+
+static __forceinline hkSimdFloat32 byvalFromFloat(hkFloat32 val)
+{
+    return hkSimdFloat32::fromFloat(val);
+}
+
+static __forceinline hkSimdFloat32 simdFromFloatVal(hkFloat32 val)
+{
+    hkSimdFloat32 r;
+    r.m_real = _mm_set1_ps(val);
+    return r;
+}
+
+static __forceinline const hkcdVertex* scaleVerticesPtr(
+    const hkcdVertex* srcVerts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    hkcdVertex* dst = hkAllocateStack<hkcdVertex>(numVerts);
+    const hkcdVertex* src = srcVerts;
+    hkInt64 n = numVerts;
+    if (numVerts > 0) {
+        hkInt64 diff = reinterpret_cast<const char*>(dst) - reinterpret_cast<const char*>(src);
+        do {
+            hkVector4f v;
+            v.setMul(*src, info.m_scale);
+            v.add(info.m_offset);
+            reinterpret_cast<hkcdVertex*>(const_cast<char*>(reinterpret_cast<const char*>(src) + diff))->setXYZ_W(v, *src);
+            ++src;
+            --n;
+        } while (n != 0);
+    }
+    return dst;
+}
+
+static __forceinline void freeScaledVertices(
+    const hkcdVertex* verts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    if (info.m_isScaled) {
+        hkDeallocateStack<hkcdVertex>(const_cast<hkcdVertex*>(verts), numVerts);
+    }
+}
+
+static __forceinline void fillCollisionResult(
+    hknpCollisionResult& hit,
+    const hkVector4f& posLocal,
+    const hkVector4f& normalLocal,
+    hkSimdFloat32Parameter fraction,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    hkUint64 queryType)
+{
+    (void)targetShape;
+    hit.m_queryType = queryType;
+    hit.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, posLocal);
+    hit.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normalLocal);
+    hit.m_fraction = fraction.getReal();
     {
-        hkcdVertex* storedVertices = targetTriangleShape->m_vertices.begin();
-        hkVector4f* planes = targetTriangleShape->m_planes.begin();
-        hkVector4f ab, ac, plane;
-        ab.setSub(vertices[1],vertices[0]);
-        ac.setSub(vertices[2],vertices[0]);
-        plane.setCross(ab,ac);
-        hkSimdFloat32 inverseLength = plane.lengthInverse<3>();
-        plane.setPlaneConstant(vertices[0]);
-        plane.mul(inverseLength);
-        static_cast<hkVector4f&>(storedVertices[0]) = vertices[0];
-        static_cast<hkVector4f&>(storedVertices[1]) = vertices[1];
-        static_cast<hkVector4f&>(storedVertices[2]) = vertices[2];
-        static_cast<hkVector4f&>(storedVertices[3]) = vertices[0];
-        storedVertices[0].setInt24W(0);
-        storedVertices[1].setInt24W(1);
-        storedVertices[2].setInt24W(2);
-        storedVertices[3].setInt24W(0);
-        planes[0] = plane;
-        planes[2] = plane;
-        planes[3] = plane;
-        planes[1].setNeg<4>(plane);
+        const hknpBodyId& qBodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_queryBodyInfo.m_bodyId = qBodyId;
     }
-    targetTriangleShape->m_convexRadius=m_targetShape->m_convexRadius;
-    hknpShapeQueryInfo targetShapeInfo;
-    targetShapeInfo=*m_targetShapeInfo;
-    targetShapeInfo.m_parentShape=m_targetShape;
-    targetShapeInfo.m_shapeKeyPath.appendSubKey(leafShapeKey,m_targetShape->getNumShapeKeyBits());
-    hknpQueryFilterData targetChildShapeFilterData=*m_targetShapeFilterData;
-    if (m_queryContext->m_shapeTagCodec) {
-        unsigned short targetShapeTag=m_targetShape->getGeometry()->getTriangleShapeTag(leafShapeKey);
-        m_targetShapeTagCodec->decode(targetShapeTag,hknpCollisionQueryType::SHAPE_CAST,m_targetShapeInfo->m_body,m_targetShapeInfo->m_rootShape,m_targetShape,targetShapeKey,targetTriangleShape,&targetChildShapeFilterData);
-        if (m_query->m_filter) {
-            hknpCollisionFilter::FilterInput shapeFilterInputA;
-            shapeFilterInputA.m_filterData=m_query->m_filterData;
-            shapeFilterInputA.m_body=m_queryShapeInfo->m_body;
-            shapeFilterInputA.m_rootShape=m_queryShapeInfo->m_rootShape;
-            shapeFilterInputA.m_parentShape=m_queryShapeInfo->m_parentShape;
-            shapeFilterInputA.m_shapeKey=m_queryShapeInfo->m_shapeKeyPath.m_key;
-            shapeFilterInputA.m_shape=m_query->m_shape;
-            hknpCollisionFilter::FilterInput shapeFilterInputB;
-            shapeFilterInputB.m_filterData=targetChildShapeFilterData;
-            shapeFilterInputB.m_body=m_targetShapeInfo->m_body;
-            shapeFilterInputB.m_rootShape=m_targetShapeInfo->m_rootShape;
-            shapeFilterInputB.m_parentShape=m_targetShape;
-            shapeFilterInputB.m_shapeKey=targetShapeKey;
-            shapeFilterInputB.m_shape=targetTriangleShape;
-            if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::SHAPE_CAST,!m_queryAndTargetSwapped,shapeFilterInputA,shapeFilterInputB)) return;
+    hit.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+    hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+    hit.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+    {
+        const hknpBodyId& tBodyId = targetShapeInfo.m_body ? targetShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_hitBodyInfo.m_bodyId = tBodyId;
+    }
+    hit.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+    hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+    hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+}
+
+// src: PC_PDB_2019 0x14165fdb0
+void hknpCastShapeFuncs_castShapeConvex_hknpExternMeshShape(
+    hknpCollisionQueryContext* /*queryContext*/,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    const hkTransformf& bToA,
+    bool /*queryAndTargetSwapped*/,
+    hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector)
+{
+    bool hitFound = false;
+    const hknpConvexShape* queryShape = query.m_shape;
+    hkTransformf curBToA = bToA;
+    hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    const hkcdVertex* queryVerts = queryShape->getVertices();
+    int numTargetVerts = targetShape->m_numVertices;
+    hkSimdFloat32 frac; frac.setZero();
+    hkSimdFloat32 maxPen = byvalFromFloat(query.m_maxExtraPenetration);
+    hkFloat32 targetRadius = targetShape->m_convexRadius;
+    int numQueryVerts = queryShape->m_numVertices;
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkSimdFloat32 zero; zero.setZero();
+    hkFloat32 queryRadius = queryShape->m_convexRadius;
+    hkVector4f hitPos; hitPos.setZero();
+    const hkcdVertex* targetVerts = targetShape->getVertices();
+    hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
+    if (queryShapeInfo.m_isScaled) {
+        queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
+        queryRadius = queryShapeInfo.m_scaledRadius;
+    }
+    if (targetShapeInfo.m_isScaled) {
+        targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
+        targetRadius = targetShapeInfo.m_scaledRadius;
+    }
+
+    int iter = 0;
+    hkSimdFloat32 radB, combinedRadius;
+    loadBothRadiiSwapOrder(targetRadius, queryRadius, combinedRadius, radB);
+
+    do {
+        if (numQueryVerts == 1 && numTargetVerts == 3) {
+            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, bestFrac, hitPos, hitNormal)) {
+                break;
+            }
+        } else {
+            hkcdGsk::GetClosestPointInput input;
+            input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            input.m_aTb = curBToA;
+            input.m_enableGjk = 1;
+            input.m_tolerance = 1.4f;
+
+            hkcdGsk::Cache cache;
+            *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
+            cache.m_gskFlags = 0x41;
+
+            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
+                targetVerts, numTargetVerts,
+                queryVerts, numQueryVerts,
+                input, &cache, output);
+            hkSimdFloat32 dist;
+            dist.setSub(output.m_distance, combinedRadius);
+            if (st > 4 || dist >= bestFrac) {
+                break;
+            }
+            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            bestFrac = dist;
         }
+
+        hkSimdFloat32 accuracy = byvalFromFloat(query.m_accuracy);
+        hkSimdFloat32 distWithAcc;
+        distWithAcc.setAdd(bestFrac, accuracy);
+
+        if (iter == 0 && startCollector != 0 && bestFrac <= startThresh) {
+            hknpCollisionResult hit;
+            fillCollisionResult(
+                hit, hitPos, hitNormal, bestFrac,
+                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+            startCollector->addHit(hit);
+        }
+
+        if (distWithAcc <= maxPen) {
+            hitFound = true;
+            break;
+        }
+        curBToA.getTranslation() = query.m_ray;
+        hkSimdFloat32 proj = curBToA.getTranslation().dot<3>(hitNormal);
+        if (proj >= zero) {
+            break;
+        }
+        hkSimdFloat32 step;
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, proj);
+        hkSimdFloat32 nextFrac;
+        nextFrac.setSub(frac, step);
+        if (nextFrac > collector->m_earlyOutThreshold) {
+            break;
+        }
+        curBToA.getTranslation().mul(nextFrac);
+        curBToA.getTranslation().add(bToA.getTranslation());
+        frac = nextFrac;
+        ++iter;
+    } while (iter < 0x100);
+
+    freeScaledVertices(targetVerts, numTargetVerts, targetShapeInfo);
+    freeScaledVertices(queryVerts, numQueryVerts, queryShapeInfo);
+
+    if (hitFound) {
+        hknpCollisionResult hit;
+        fillCollisionResult(
+            hit, hitPos, hitNormal, frac,
+            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+        collector->addHit(hit);
     }
-    m_queryContext->m_dispatcher->castShape(m_queryContext,*m_query,*m_queryShapeInfo,targetTriangleShape,targetChildShapeFilterData,targetShapeInfo,m_queryToMesh,m_queryAndTargetSwapped,m_collector,m_startCollector);
 }
-
-struct hkcdRay;
-class hknpCollisionQueryCollector {
-public:
-    virtual ~hknpCollisionQueryCollector();
-    virtual void reset();
-    virtual void addHit(const void* hit);
-    virtual bool hasHit() const;
-    virtual bool getEarlyOut() const;
-};
-namespace hknpExternMeshShapeInternals {
-struct ShapeCastQueryUnscaled : ShapeCastQueryBase {
-    bool processSimdTreeLeaf(unsigned int leafData, const hkcdRay& ray, const hkVector4f& halfExtents);
-};
-}
-// src: PC_PDB_2019 0x141692fc0
-bool hknpExternMeshShapeInternals::ShapeCastQueryUnscaled::processSimdTreeLeaf(unsigned int leafData, const hkcdRay&, const hkVector4f&) {
-    processLeaf(leafData);
-    return m_collector->getEarlyOut();
-}
-
-static_assert(sizeof(hknpShape)==48,"Shape size");
-static_assert(sizeof(hknpConvexShape)==64,"Convex shape size");
-static_assert(sizeof(hknpConvexPolytopeShape)==80,"Polytope shape size");
-static_assert(sizeof(hknpTriangleShape)==80,"Triangle shape size");
-static_assert(offsetof(hknpConvexShape,m_vertices)==48,"Vertices offset");
-static_assert(offsetof(hknpConvexPolytopeShape,m_planes)==64,"Planes offset");
-static_assert(sizeof(hknpCompositeShape)==96,"Composite shape size");
-static_assert(sizeof(hknpExternMeshShape)==112,"Mesh shape size");
-static_assert(offsetof(hknpExternMeshShape,m_geometry)==96,"Geometry offset");
-static_assert(sizeof(hknpShapeKeyPath)==8,"Key path size");
-static_assert(sizeof(hknpShapeQueryInfo)==96,"Shape query info size");
-static_assert(sizeof(hknpQueryFilterData)==16,"Query filter data size");
-static_assert(sizeof(hknpCollisionFilter::FilterInput)==56,"Filter input size");
-static_assert(sizeof(hknpCollisionQueryContext)==40,"Query context size");
-static_assert(offsetof(hknpShapeCastQuery,m_shape)==32,"Query shape offset");
-static_assert(sizeof(hknpExternMeshShapeInternals::ShapeCastQueryBase)==160,"Leaf query size");
-}   // namespace ns_hknpExternMeshShapeInternals_ShapeCastQueryUnscaled_processSimdTreeLeaf
-#pragma pop_macro("hkSse_floatHalf")
-#pragma pop_macro("hkSse_floatThree")
+}   // namespace ns_hknpCastShapeFuncs_castShapeConvex_hknpExternMeshShape
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

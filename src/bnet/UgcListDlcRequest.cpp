@@ -24,7 +24,7 @@ struct RequestString {
         }
     }
 };
-RequestString bnet_BuildUrl_bnet_GlobalInfo(const void*);
+RequestString bnet_BuildUrl_GlobalInfo(const void*);
 
 namespace bnet {
 namespace _impl {
@@ -54,7 +54,7 @@ public:
 
 // src: bnet::UgcListDlcRequest RTTI and the bound HTTP base constructor.
 UgcListDlcRequest::UgcListDlcRequest(const void* service, const CbBase& callback)
-    : DlcNamesRequestBase(6, service, bnet_BuildUrl_bnet_GlobalInfo(service).Data(), 0, callback, false)
+    : DlcNamesRequestBase(6, service, bnet_BuildUrl_GlobalInfo(service).Data(), 0, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
@@ -188,9 +188,9 @@ public:
 
 // A unique pointer built by the SDK's out-of-line constructor.
 template <class T>
-class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_21 : public UniquePtr<T> {
+class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_32_16 : public UniquePtr<T> {
 public:
-    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_21(T* apObject);
+    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_32_16(T* apObject);
 };
 
 // The SDK's error codes.
@@ -247,16 +247,16 @@ struct Unknown_NameIter {
 };
 
 // Unescapes a reply string into a short text (UnescapeString, here given the name through its iterator).
-__declspec(noalias) void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(Unknown_NameIter aName, void* apText);
+__declspec(noalias) void bnet_JsonSubString_CopyTo_32_1(Unknown_NameIter aName, void* apText);
 
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_30(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_32_16(Unknown_Callback** appCallback);
 
-// string_2854 and its "not found" message.
-extern const char string_2854[];
-extern const char string_2855[];
+// str_platform_response_dlc and its "not found" message.
+extern const char str_platform_response_dlc[];
+extern const char str_platform_response_dlc_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -289,20 +289,20 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcListDlcRequest_ApplyResp
         return MakeResult(uiResult);
     }
     bnet::StringRefArray kNames;
-    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray(string_2854, kNames) != bnet::ElementNode::kOK) {
-        SetError(string_2855);
+    if (apResp->bnet_HttpResponse_GetData()->GetSubStringArray(str_platform_response_dlc, kNames) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_dlc_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
-    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_21<Unknown_Dlcs> spDlcs(
+    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_32_16<Unknown_Dlcs> spDlcs(
         new (bnet_impl_Memory_s_allocator(sizeof(Unknown_Dlcs))) Unknown_Dlcs);
     size_t uiCount = kNames.size();
     Unknown_Dlcs* pDlcs = spDlcs.m_pObject;
     pDlcs->resize(uiCount);
     for (size_t i = 0; i < uiCount; ++i) {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char(Unknown_NameIter(&kNames[i]), &(*pDlcs)[i]);
+        bnet_JsonSubString_CopyTo_32_1(Unknown_NameIter(&kNames[i]), &(*pDlcs)[i]);
     }
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<Unknown_Dlcs>&&>(spDlcs);
-    return bnet_impl_UniquePtrFactory_StaticCast_30(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_32_16(&m_pCallback);
 }
 }   // namespace ns_bnet_UgcListDlcRequest_ApplyResponse

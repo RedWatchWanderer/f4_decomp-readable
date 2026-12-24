@@ -1,9 +1,14 @@
 // Functions of gamebryo/corelibs/nimain/NiGeometry in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "NiTransform.h"
+#include <xmmintrin.h>
 #include <string.h>
 #include <cstdint>
 #include <new>
@@ -64,7 +69,7 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* a1, uint8_t* a2)
 namespace ns_NiGeometry_LoadBinary {
 // src: PC_PDB_2019 0x141bc6a80 (declaration types; members are read and written at byte offsets)
 
-void BSFixedString_ctor_void(uint8_t*);
+void BSFixedString_ctor(uint8_t*);
 void BSFixedString_dtor(uint8_t*);
 void NiAVObject_LoadBinary(uint8_t*, uint8_t*);
 void NiStream_LoadFixedString(uint8_t*, uint8_t*);
@@ -109,7 +114,7 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* a1)
         v1 = t0;
         v2 = 0;
         do {
-            BSFixedString_ctor_void(((uint8_t*)l20));
+            BSFixedString_ctor(((uint8_t*)l20));
             NiStream_LoadFixedString(a1, ((uint8_t*)l20));
             t4 = *(uint64_t*)(a1 + 0x398);
             t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
@@ -1015,6 +1020,144 @@ void SetModelData(NiGeometryModelView* geometry, NiGeometryData* data)
 }
 }   // namespace ns_NiGeometry_SetModelData
 
+// @f4 0x141bc7100
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiGeometry_ApplyTransform {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// Q14: Weight X before Y in the first column and Y before X in the other two.
+template <int first, int second>
+static inline __m128 rotateRow(const __m128 &row, const __m128 *world) {
+    NiMatrix3 weighted;
+    _mm_store_ps(weighted.m_pEntry[first].m_pt,
+                 _mm_mul_ps(world[first], _mm_shuffle_ps(row, row, 0x55 * first)));
+    _mm_store_ps(weighted.m_pEntry[second].m_pt,
+                 _mm_mul_ps(world[second], _mm_shuffle_ps(row, row, 0x55 * second)));
+    _mm_store_ps(weighted.m_pEntry[2].m_pt,
+                 _mm_mul_ps(world[2], _mm_shuffle_ps(row, row, 0xaa)));
+    return _mm_add_ps(_mm_add_ps(_mm_load_ps(weighted.m_pEntry[0].m_pt),
+                                 _mm_load_ps(weighted.m_pEntry[1].m_pt)),
+                      _mm_load_ps(weighted.m_pEntry[2].m_pt));
+}
+
+static inline NiMatrix3 multiply(const NiMatrix3& a, const NiMatrix3& b) {
+    __m128 left[3], right[3];
+    NiMatrix3 result;
+    left[0] = _mm_load_ps(a.m_pEntry[0].m_pt);
+    left[2] = _mm_load_ps(a.m_pEntry[2].m_pt);
+    left[1] = _mm_load_ps(a.m_pEntry[1].m_pt);
+    right[0] = _mm_load_ps(b.m_pEntry[0].m_pt);
+    right[1] = _mm_load_ps(b.m_pEntry[1].m_pt);
+    right[0] = rotateRow<0, 1>(right[0], left);
+    right[2] = _mm_load_ps(b.m_pEntry[2].m_pt);
+    right[1] = rotateRow<1, 0>(right[1], left);
+    right[2] = rotateRow<1, 0>(right[2], left);
+    _mm_store_ps(result.m_pEntry[0].m_pt, right[0]);
+    _mm_store_ps(result.m_pEntry[1].m_pt, right[1]);
+    _mm_store_ps(result.m_pEntry[2].m_pt, right[2]);
+    return result;
+}
+
+static inline NiPoint3 transposeMultiply(const NiMatrix3& a, const NiPoint3& v) {
+    NiPoint3 out;
+    float y = v.y;
+    float x = v.x;
+    float z = v.z;
+    out.y = a.m_pEntry[1].m_pt[0] * x + a.m_pEntry[1].m_pt[1] * y + a.m_pEntry[1].m_pt[2] * z;
+    out.z = a.m_pEntry[2].m_pt[0] * x + a.m_pEntry[2].m_pt[1] * y + a.m_pEntry[2].m_pt[2] * z;
+    out.x = a.m_pEntry[0].m_pt[0] * x + a.m_pEntry[0].m_pt[1] * y + a.m_pEntry[0].m_pt[2] * z;
+    return out;
+}
+
+struct NiBound {
+    NiPoint3 center;
+    float radius;
+    void ComputeFromData(int count, const NiPoint3* vertices);
+};
+
+struct NiGeometryData;
+struct GeometryDataVTable {
+    void* inherited[41];
+    unsigned short (*activeVertices)(NiGeometryData*);
+};
+struct NiGeometryData {
+    GeometryDataVTable* functions;
+    unsigned char objectAndFlags[0x18];
+    NiBound bound;
+    NiPoint3* vertices;
+    NiPoint3* normals;
+};
+
+struct NiGeometry {
+    unsigned char objectNET[0x30];
+    NiTransform local;
+    NiTransform world;
+    NiBound worldBound;
+    unsigned char sceneAndGeometryState[0x70];
+    NiGeometryData* modelData;
+
+    void ApplyTransform(const NiMatrix3& rotation, const NiPoint3& translation, bool relative);
+};
+
+void NiGeometry::ApplyTransform(const NiMatrix3& rotation, const NiPoint3& translation,
+                               bool relative) {
+    unsigned short count = modelData->functions->activeVertices(modelData);
+    NiPoint3* vertices = modelData->vertices;
+    NiPoint3* normals = modelData->normals;
+    if (relative) {
+        NiMatrix3 localRotation = local.m_Rotate.TransposeTimes(multiply(rotation, local.m_Rotate));
+        NiPoint3 displacement = (translation - local.m_Translate) + rotation * local.m_Translate;
+        NiPoint3 offset;
+        offset.y = local.m_Rotate.m_pEntry[1].v.x * displacement.x +
+                   local.m_Rotate.m_pEntry[1].v.y * displacement.y +
+                   local.m_Rotate.m_pEntry[1].v.z * displacement.z;
+        offset.z = local.m_Rotate.m_pEntry[2].v.x * displacement.x +
+                   local.m_Rotate.m_pEntry[2].v.y * displacement.y +
+                   local.m_Rotate.m_pEntry[2].v.z * displacement.z;
+        const float reciprocal = 1.0f / local.m_fScale;
+        offset.x = local.m_Rotate.m_pEntry[0].v.x * displacement.x +
+                   local.m_Rotate.m_pEntry[0].v.y * displacement.y +
+                   local.m_Rotate.m_pEntry[0].v.z * displacement.z;
+        offset = offset * reciprocal;
+        if (vertices) {
+            for (unsigned short i = 0; i < count; ++i) {
+                vertices[i] = localRotation * vertices[i];
+                vertices[i] += offset;
+            }
+        }
+        if (normals) {
+            NiMatrix3 inverse;
+            localRotation.Inverse(inverse);
+            for (unsigned short i = 0; i < count; ++i) {
+                normals[i] = transposeMultiply(inverse, normals[i]);
+            }
+        }
+    } else {
+        if (vertices) {
+            for (unsigned short i = 0; i < count; ++i) {
+                vertices[i] = rotation * vertices[i];
+                vertices[i] += translation;
+            }
+        }
+        if (normals) {
+            NiMatrix3 inverse;
+            rotation.Inverse(inverse);
+            for (unsigned short i = 0; i < count; ++i) {
+                normals[i] = transposeMultiply(inverse, normals[i]);
+            }
+        }
+    }
+    modelData->bound.ComputeFromData(count, vertices);
+}
+}   // namespace ns_NiGeometry_ApplyTransform
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x141bc77f0
 namespace ns_NiGeometry_CalculateNormals {
 struct Base {
@@ -1228,7 +1371,7 @@ public:
   long m_uiRefCount;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData,
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData,
                           unsigned int aInitialValue);
 extern void NiAVObject_ProcessClone(NiAVObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
@@ -1246,7 +1389,7 @@ public:
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
     if (entries) {
       Node *node = entries + (hash & (capacity - 1));
@@ -1422,7 +1565,7 @@ uint8_t* NiGeometry_CreateWorldNormals(uint8_t* self)
 }   // namespace ns_NiGeometry_CreateWorldNormals
 
 // @f4 0x141bc8690
-namespace ns_NiGeometry_ctor_void {
+namespace ns_NiGeometry_ctor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
 class NiRefObject
@@ -1480,10 +1623,10 @@ NiGeometry::NiGeometry() throw() : pRendererData(0)
     spProperties[1] = 0;
     spProperties[0] = 0;
 }
-}   // namespace ns_NiGeometry_ctor_void
+}   // namespace ns_NiGeometry_ctor
 
 // @f4 0x141bc8930
-namespace ns_BSTScatterTableKernel_GetAt_NiGeometry {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry {
 // The value stored under a table key.  src: reasoned name
 struct LookupValue {
     uint32_t m_value0;
@@ -1533,10 +1676,10 @@ bool FindEntry(HashTable* table, HashEntry* data, uint32_t hash,
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NiGeometry
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry
 
 // @f4 0x141bc89a0
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_NiGeometry_VertexDist_bool {
+namespace ns_BSTScatterTableBase_KillTable_NiGeometry {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1551,7 +1694,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_void_u_int_NiGeometry_VertexDist_bool(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
+void BSTScatterTableBase_KillTable_NiGeometry(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
         uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
@@ -1575,10 +1718,10 @@ void BSTScatterTableBase_KillTable_void_u_int_NiGeometry_VertexDist_bool(uint8_t
     *reinterpret_cast<uint32_t*>(self + 8) = cap;
     *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_NiGeometry_VertexDist_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_NiGeometry
 
 // @f4 0x141bc8a60
-namespace ns_BSTScatterTableKernel_SetAt_NiGeometry {
+namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor {
 struct Value {
     uint32_t first;
     uint32_t second;
@@ -1600,7 +1743,7 @@ struct Table {
 };
 
 Entry* BSTScatterTableKernel_GetNewEntry_NiGeometry(Table* table, Entry* entries);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, int flags);
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, int flags);
 
 inline void Fill(Entry* entry, Entry* next, const uint32_t* key, const Value* value)
 {
@@ -1622,7 +1765,7 @@ inline Entry* Find(Table* table, Entry* start, const uint32_t* key)
 }
 
 // Inserts or updates an entry in a chained scatter table.
-bool BSTScatterTableKernel_SetAt_NiGeometry(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const Value* value)
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, const uint32_t* key, const Value* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1640,7 +1783,7 @@ bool BSTScatterTableKernel_SetAt_NiGeometry(Table* table, Entry* entries, uint32
                 Entry* fresh = BSTScatterTableKernel_GetNewEntry_NiGeometry(table, entries);
                 if (fresh) {
                     uint32_t occupantHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&occupantHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&occupantHash, slot->key, 0);
                     Entry* home = &entries[size_t(occupantHash) & (table->capacity - 1)];
                     if (slot == home) {
                         Fill(fresh, slot->next, key, value);
@@ -1660,10 +1803,10 @@ bool BSTScatterTableKernel_SetAt_NiGeometry(Table* table, Entry* entries, uint32
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiGeometry
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor
 
 // @f4 0x141bc8c00
-namespace ns_BSTScatterTableBase_SetAtImpl_NiGeometry {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -1673,25 +1816,25 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_NiGeometry(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
 void BSTScatterTableBase_Rehash_NiGeometry(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_NiGeometry(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_NiGeometry(object, object->field_20, value, id, arg, extra))
+    while (!BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
         BSTScatterTableBase_Rehash_NiGeometry(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiGeometry
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableKernel
 
 // @f4 0x141bc8e60
 namespace ns_BSTScatterTableBase_dtor_NiGeometry {
 extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist(void* entry, void* val);
+void BSTScatterTableKernel_NoOpFunctor_NiGeometry(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1706,7 +1849,7 @@ void BSTScatterTableBase_dtor_NiGeometry(uint8_t* self)
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 16)) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist(entries, entries + 4);
+                BSTScatterTableKernel_NoOpFunctor_NiGeometry(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 16) = nullptr;
             }
             entries += 24;
@@ -1802,7 +1945,6 @@ RefCell42a* NiPointer_NiSkinInstance_operator_assign(RefCell42a* self, RefCounte
 
 // @f4 0x141bc90b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiGeometry {
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -1858,7 +2000,6 @@ void* NiGeometry_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141bc9180
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiGeometry {
-class MemoryManager;
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1879,7 +2020,6 @@ void* BSTScatterTableHeapAllocator_Allocate_NiGeometry(ArrayAllocator*, uint32_t
 
 // @f4 0x141bc9280
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiGeometry {
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1897,7 +2037,7 @@ void BSTScatterTableHeapAllocator_Deallocate_NiGeometry(void*, void* block)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiGeometry
 
 // @f4 0x141bc9370
-namespace ns_BSTScatterTableKernel_GetAt_NiGeometry_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -1937,10 +2077,10 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_NiGeometry(Entry* entries, uint
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_NiGeometry_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2
 
 // @f4 0x141bc9400
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NiGeometry_VertexDist {
+namespace ns_BSTScatterTableBase_GetAtImpl_NiGeometry {
 struct Value
 {
     uint32_t a, b, c;
@@ -1963,7 +2103,7 @@ struct Table
     Entry* entries;   // 0x20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 static inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uint32_t* key)
 {
@@ -1987,17 +2127,17 @@ static inline Entry* Find(Table* table, Entry* entries, uint32_t hash, const uin
     return result;
 }
 
-bool BSTScatterTableBase_GetAtImpl_u_int_NiGeometry_VertexDist(Table* table, const uint32_t* key, Value* out)
+bool BSTScatterTableBase_GetAtImpl_NiGeometry(Table* table, const uint32_t* key, Value* out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     Entry* entry = Find(table, table->entries, hash, key);
     bool found = entry != 0;
     if (found)
         *out = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NiGeometry_VertexDist
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_NiGeometry
 
 // @f4 0x141bc94c0
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiGeometry {
@@ -2170,8 +2310,8 @@ void* NiGeometryData_GetVertices(UnkObject* self) {
 }   // namespace ns_NiGeometryData_GetVertices
 
 // @f4 0x141bc95b0
-namespace ns_BSTScatterTableKernel_HashToEntry_NiGeometry {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiGeometry(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2181,11 +2321,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiGeometry(void* rcx, uint
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_NiGeometry
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry
 
 // @f4 0x141bc95d0
-namespace ns_BSTScatterTableKernel_HashToEntry_NiGeometry_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiGeometry_2(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2 {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2195,7 +2335,7 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_NiGeometry_2(void* rcx, ui
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_NiGeometry_2
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_NiGeometry_VertexDist_NiGeometry_2
 
 // @f4 0x141bc95f0
 namespace ns_BSTScatterTableKernel_HashToIndex_NiGeometry {
@@ -2234,12 +2374,12 @@ void Table::BSTScatterTableKernel_InitializeTable_NiGeometry(Entry* a_entries)
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_NiGeometry
 
 // @f4 0x141bc9620
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiGeometry {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist()
+void BSTScatterTableKernel_NoOpFunctor_NiGeometry()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NiGeometry_VertexDist
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiGeometry
 
 // @f4 0x141bc9630
 namespace ns_NiGeometry_QAlphaProperty {
@@ -2278,7 +2418,7 @@ void* NiGeometry_QNiShadeProperty(Obj* self) { return self->m_value; }
 
 // @f4 0x141bc9670
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry {
-extern char BSTScatterTableKernel_deadbeef_365;
+extern char BSTScatterTableKernel_deadbeef_NiGeometry;
 
 class BGSProcedureRangeExecState
 {
@@ -2288,7 +2428,7 @@ public:
 
 const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_NiGeometry() const
 {
-    return &BSTScatterTableKernel_deadbeef_365;
+    return &BSTScatterTableKernel_deadbeef_NiGeometry;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_NiGeometry
 
@@ -2328,7 +2468,7 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
 struct Entry_BSTScatterTableBase_Rehash_NiGeometry
 {
@@ -2349,7 +2489,7 @@ struct Table_BSTScatterTableBase_Rehash_NiGeometry
     Entry_BSTScatterTableBase_Rehash_NiGeometry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_NiGeometry_2(Table_BSTScatterTableBase_Rehash_NiGeometry* table, Entry_BSTScatterTableBase_Rehash_NiGeometry* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_NiGeometry* source);
+void BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_NiGeometry* table, Entry_BSTScatterTableBase_Rehash_NiGeometry* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_NiGeometry* source);
 
 void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGeometry* table)
 {
@@ -2383,8 +2523,8 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_NiGeometry_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -2396,7 +2536,7 @@ void BSTScatterTableBase_Rehash_NiGeometry(Table_BSTScatterTableBase_Rehash_NiGe
 }   // namespace ns_BSTScatterTableBase_Rehash_NiGeometry
 
 // @f4 0x141bc97e0
-namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_2 {
+namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint32_t key;
@@ -2414,9 +2554,9 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_NiGeometry(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_NiGeometry_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -2428,7 +2568,7 @@ bool BSTScatterTableKernel_SetAt_NiGeometry_2(HashTable* table, HashEntry* entri
         } else {
             HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiGeometry(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -2447,10 +2587,10 @@ bool BSTScatterTableKernel_SetAt_NiGeometry_2(HashTable* table, HashEntry* entri
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_BSTScatterTableHeapAllocator
 
 // @f4 0x141bc9930
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NiGeometry_VertexDist {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHeapAllocator {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -2461,24 +2601,39 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NiGeometry(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_NiGeometry(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_NiGeometry_VertexDist(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_NiGeometry(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_NiGeometry_VertexDist_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
         BSTScatterTableBase_Rehash_NiGeometry(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NiGeometry_VertexDist
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiGeometry_VertexDist_BSTScatterTableHeapAllocator
+
+// @f4 0x142aefa60
+namespace ns_init_NiGeometry_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiGeometry_ms_RTTI;
+extern TypeInfo NiAVObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiGeometry type by name.  src: STRING "NiGeometry"
+void init_NiGeometry_ms_RTTI()
+{
+    NiRTTI_ctor(&NiGeometry_ms_RTTI, "NiGeometry", &NiAVObject_ms_RTTI);
+}
+}   // namespace ns_init_NiGeometry_ms_RTTI

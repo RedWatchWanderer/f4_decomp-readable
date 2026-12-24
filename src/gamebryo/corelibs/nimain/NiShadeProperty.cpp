@@ -5,11 +5,13 @@
 #include "MemoryManager.h"
 #include <new>
 #include <stdint.h>
+#include "BSTArray.h"
+#include "Setting.h"
 
 // @f4 0x141bcf340
 namespace ns_NiShadeProperty_CreateClone {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* NiShadeProperty_vftable[];
@@ -19,28 +21,28 @@ void NiObjectNET_ctor(void* mem);
 void NiProperty_CopyMembers(void* self, void* prop, void* arg);
 }
 
-struct _141bcf340_Tls {
+struct Tls {
     uint32_t prev;
-    _141bcf340_Tls(uint32_t v) : prev(etMemContextS_2) {
-        etMemContextS_2 = v;
+    Tls(uint32_t v) : prev(etMemContextS) {
+        etMemContextS = v;
     }
-    ~_141bcf340_Tls() {
-        etMemContextS_2 = prev;
+    ~Tls() {
+        etMemContextS = prev;
     }
 };
 
-struct _141bcf340_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
 void* CreateGuardedProperty(void* self, void* arg) {
-    _141bcf340_Tls guard(0x3b);
+    Tls guard(0x3b);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _141bcf340_Obj* obj = (_141bcf340_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
     if (obj) {
         NiObjectNET_ctor(obj);
         obj->vtbl = NiShadeProperty_vftable;
@@ -120,7 +122,6 @@ void NiShadeProperty_IsEqual(void)
 
 // @f4 0x141bcf470
 namespace ns_NiShadeProperty_CreateObject {
-struct MemoryManager;
 
 struct ShadeProperty
 {
@@ -132,7 +133,7 @@ struct ShadeProperty
 };
 
 extern const char NiShadeProperty_vftable;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -146,13 +147,13 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -292,7 +293,7 @@ DispatchObject* NiShadeProperty_ctor(DispatchObject* self)
 }   // namespace ns_NiShadeProperty_ctor
 
 // @f4 0x141bcf680
-namespace ns_NiPointer_NiShadeProperty_operator_assign_NiShadeProperty {
+namespace ns_NiPointer_NiShadeProperty_operator_assign {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -308,7 +309,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiShadeProperty_operator_assign_NiShadeProperty(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiShadeProperty_operator_assign(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -326,7 +327,7 @@ RefCell42a* NiPointer_NiShadeProperty_operator_assign_NiShadeProperty(RefCell42a
 
     return self;
 }
-}   // namespace ns_NiPointer_NiShadeProperty_operator_assign_NiShadeProperty
+}   // namespace ns_NiPointer_NiShadeProperty_operator_assign
 
 // @f4 0x141bcf6c0
 namespace ns_NiShadeProperty_scalar_deleting_dtor {
@@ -434,3 +435,21 @@ void init_NiShadeProperty_ms_spDefault()
     atexit_atonexit(atexit_NiShadeProperty_ms_spDefault);
 }
 }   // namespace ns_init_NiShadeProperty_ms_spDefault
+
+// @f4 0x142bfe0e0
+namespace ns_atexit_NiShadeProperty_ms_spDefault {
+struct RefObject
+{
+    virtual ~RefObject();
+    virtual void DeleteThis();
+    volatile long refs;
+};
+extern RefObject* NiShadeProperty_ms_spDefault;
+
+void atexit_NiShadeProperty_ms_spDefault()
+{
+    RefObject* object = NiShadeProperty_ms_spDefault;
+    if (object && _InterlockedDecrement(&object->refs) == 0)
+        object->DeleteThis();
+}
+}   // namespace ns_atexit_NiShadeProperty_ms_spDefault

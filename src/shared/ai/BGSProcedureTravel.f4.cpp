@@ -216,15 +216,15 @@ protected:
 extern bool Actor_GetCurrentPathingRequest(const Actor *, RequestPtr<BSPathingRequest> &);
 extern bool Actor_IsPathingComplete(const Actor *);
 extern bool TESObjectREFR_IsSkyMarker(const TESObjectREFR *);
-extern void Actor_WarpActorAndFollowers_Actor(Actor *, const NiPoint3 &, float, float, TESObjectCELL *, TESWorldSpace *, bool,
+extern void Actor_WarpActorAndFollowers_NiPoint3(Actor *, const NiPoint3 &, float, float, TESObjectCELL *, TESWorldSpace *, bool,
                           bool, bool);
 extern void Actor_StopFlight(Actor *, bool);
 extern void BGSProcessContext_SetNodeSucceeded(BGSProcessContext *);
 extern void Actor_StartFlight(Actor *, int);
-extern void Actor_BuildRequest_Actor_2(Actor *, const RequestPtr<BSPathingRequest> &, const NiPoint3 &, TESObjectCELL *,
+extern void Actor_BuildRequest_TESObjectCELL(Actor *, const RequestPtr<BSPathingRequest> &, const NiPoint3 &, TESObjectCELL *,
                           TESWorldSpace *, float, void *, bool);
 extern bool TESObjectREFR_IsDragonCrashMarker(const TESObjectREFR *);
-extern bool Actor_SetPathfindingGoal_Actor(Actor *, const RequestPtr<BSPathingRequest> &);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const RequestPtr<BSPathingRequest> &);
 
 // src: PC_PDB_2019 0x140703940
 void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arContext) {
@@ -237,7 +237,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
         NiPointer<TESObjectREFR> spdestRef(pDestination->GetRef());
         if (!spdestRef.pObject || !TESObjectREFR_IsSkyMarker(spdestRef.pObject)) {
           bTriggeredLandingProcedure = true;
-          Actor_WarpActorAndFollowers_Actor(actor, pDestination->GetPosition(), pDestination->GetAngle(), 0.0f,
+          Actor_WarpActorAndFollowers_NiPoint3(actor, pDestination->GetPosition(), pDestination->GetAngle(), 0.0f,
                         pDestination->GetCell(), pDestination->GetWorldSpace(), false, false, true);
           Actor_StopFlight(actor, true);
         }
@@ -254,7 +254,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
     {
       RequestPtr<BSPathingRequest> request(landing);
       const IAIWorldLocation *dest = pDestination;
-      Actor_BuildRequest_Actor_2(actor, request, dest->GetPosition(), dest->GetCell(), dest->GetWorldSpace(), -1.0f, 0,
+      Actor_BuildRequest_TESObjectCELL(actor, request, dest->GetPosition(), dest->GetCell(), dest->GetWorldSpace(), -1.0f, 0,
                     false);
     }
     if (pDestination->HasAngle()) {
@@ -271,7 +271,7 @@ void BGSProcedureTravelExecState::ProcessNonHighFlight(BGSProcessContext &arCont
     landing.ptr->bPerch = true;
     landing.ptr->fLandRadius = 200.0f;
     landing.ptr->fLandHeight = 400.0f;
-    Actor_SetPathfindingGoal_Actor(actor, landing);
+    Actor_SetPathfindingGoal_BSTSmartPointer(actor, landing);
     spRequest.Set(landing);
   }
 }
@@ -392,7 +392,7 @@ public:
     const BSTSmartPointer &operator=(T *apRhs);
 };
 
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(class AIProcess *self);
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(class AIProcess *self);
 extern unsigned PathingRequest_GetClassType();
 extern unsigned PathingRequestFly_GetClassType();
 extern bool Actor_GetCurrentPathingRequest(const class Actor *self, void *aspRetPathingSolution);
@@ -501,11 +501,11 @@ protected:
     bool bTriggeredLandingProcedure;
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct ScopedMemoryTag {
     unsigned saved;
-    ScopedMemoryTag() : saved(etMemContextS_2) { etMemContextS_2 = 0x4a; }
-    ~ScopedMemoryTag() { etMemContextS_2 = saved; }
+    ScopedMemoryTag() : saved(etMemContextS) { etMemContextS = 0x4a; }
+    ~ScopedMemoryTag() { etMemContextS = saved; }
 };
 extern float fAIMoveDistanceToRecalcTravelToActor_uValue_str;
 extern float fAIMoveDistanceToRecalcTravelPath_uValue_str;
@@ -516,7 +516,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
     Actor *pActor = arContext.pData->pActor;
     bNewPackage = false;
     AIProcess *process = pActor->process;
-    if (!process || !AIProcess_GetPackageThatIsRunning_AIProcess_2(process))
+    if (!process || !AIProcess_GetPackageThatIsRunning_2(process))
         return;
     unsigned level = (pActor->flags130 >> 14) & 7;
     if (level == 0 || level == 5) {
@@ -639,11 +639,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -984,7 +984,7 @@ static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "Actor layout");
 
 unsigned int PathingRequest_GetClassType();  // PathingRequest::GetClassType
 unsigned int PathingRequestFly_GetClassType();  // PathingRequestFly::GetClassType
-void* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* pProcess);  // AIProcess::GetPackageThatIsRunning
+void* AIProcess_GetPackageThatIsRunning_2(AIProcess* pProcess);  // AIProcess::GetPackageThatIsRunning
 bool Actor_IsWaitingOnPath(Actor* pActor);         // Actor::IsPathing (pack name; a second function under the same name)
 bool Actor_IsPathing(Actor* pActor);         // Actor::IsPathing
 
@@ -1048,7 +1048,7 @@ void BGSProcedureTravelExecState::ProcessLow(BGSProcessContext& arContext, bool 
 {
     Actor* pActor = arContext.rParams.pActor;
     bNewPackage = false;
-    if (!pActor->pCurrentProcess || !AIProcess_GetPackageThatIsRunning_AIProcess_2(pActor->pCurrentProcess) || Actor_IsWaitingOnPath(pActor))
+    if (!pActor->pCurrentProcess || !AIProcess_GetPackageThatIsRunning_2(pActor->pCurrentProcess) || Actor_IsWaitingOnPath(pActor))
         return;
 
     unsigned int flightState = (pActor->ActorState::uiUnknown08 >> 14) & 7;

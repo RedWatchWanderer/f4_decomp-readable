@@ -34,11 +34,11 @@ int pattern_position;
 int next_item_length;
 const unsigned char *mark;
 } pcre_callout_block;
-extern void *(*pcre_malloc_2)(size_t);
-extern void (*pcre_free_2)(void *);
+extern void *(*pcre_malloc)(size_t);
+extern void (*pcre_free)(void *);
 extern void *(*pcre_stack_malloc)(size_t);
 extern void (*pcre_stack_free)(void *);
-extern int (*pcre_callout_2)(pcre_callout_block *);
+extern int (*pcre_callout)(pcre_callout_block *);
 typedef pcre_jit_stack *(*pcre_jit_callback)(void *);
 extern pcre *pcre_compile(const char *, int, const char **, int *,
 const unsigned char *);
@@ -548,7 +548,7 @@ extern real_pcre *_pcre_try_flipped(const real_pcre *, real_pcre *,
 const pcre_study_data *, pcre_study_data *);
 extern int _pcre_valid_utf8(const unsigned char *, int, int *);
 extern BOOL pcre_was_newline(const unsigned char *, int, const unsigned char *, int *, BOOL);
-extern BOOL pcre_xclass_2(int, const uschar *);
+extern BOOL pcre_xclass(int, const uschar *);
 typedef struct {
 uschar script;
 uschar chartype;
@@ -560,7 +560,7 @@ extern const pcre_uint16 _pcre_ucd_stage2[];
 extern const int _pcre_ucp_gentype[];
 extern const char pcre_rep_min[];
 extern const char pcre_rep_max[];
-int match_ref_2(int offset, const unsigned char * eptr, int length, match_data *md, BOOL caseless);
+int match_ref(int offset, const unsigned char * eptr, int length, match_data *md, BOOL caseless);
 int
 match_2(const unsigned char * eptr, const uschar *ecode, const unsigned char * mstart,
 int offset_top, match_data *md, eptrblock *eptrb, unsigned int rdepth)
@@ -894,7 +894,7 @@ case OP_SCOND:
 codelink = (((ecode)[1] << 8) | (ecode)[(1)+1]);
 if (ecode[2 +1] == OP_CALLOUT)
 {
-if (pcre_callout_2 != NULL)
+if (pcre_callout != NULL)
 {
 pcre_callout_block cb;
 cb.version = 2;
@@ -910,7 +910,7 @@ cb.capture_top = offset_top/2;
 cb.capture_last = md->capture_last;
 cb.callout_data = md->callout_data;
 cb.mark = md->nomatch_mark;
-if ((rrc = (*pcre_callout_2)(&cb)) > 0) return 0;
+if ((rrc = (*pcre_callout)(&cb)) > 0) return 0;
 if (rrc < 0) return rrc;
 }
 ecode += pcre_OP_lengths[OP_CALLOUT];
@@ -1155,7 +1155,7 @@ if (eptr < md->start_used_ptr) md->start_used_ptr = eptr;
 ecode += 1 + 2;
 break;
 case OP_CALLOUT:
-if (pcre_callout_2 != NULL)
+if (pcre_callout != NULL)
 {
 pcre_callout_block cb;
 cb.version = 2;
@@ -1171,7 +1171,7 @@ cb.capture_top = offset_top/2;
 cb.capture_last = md->capture_last;
 cb.callout_data = md->callout_data;
 cb.mark = md->nomatch_mark;
-if ((rrc = (*pcre_callout_2)(&cb)) > 0) return 0;
+if ((rrc = (*pcre_callout)(&cb)) > 0) return 0;
 if (rrc < 0) return rrc;
 }
 ecode += 2 + 2*2;
@@ -1197,7 +1197,7 @@ new_recursive.offset_save = stacksave;
 else
 {
 new_recursive.offset_save =
-(int *)(pcre_malloc_2)(new_recursive.saved_max * sizeof(int));
+(int *)(pcre_malloc)(new_recursive.saved_max * sizeof(int));
 if (new_recursive.offset_save == NULL) return (-6);
 }
 memcpy(new_recursive.offset_save, md->offset_vector,
@@ -1215,7 +1215,7 @@ if (rrc == 1 || rrc == (-999))
 {
 ;
 if (new_recursive.offset_save != stacksave)
-(pcre_free_2)(new_recursive.offset_save);
+(pcre_free)(new_recursive.offset_save);
 eptr = md->end_match_ptr;
 mstart = md->start_match_ptr;
 goto RECURSION_MATCHED;
@@ -1224,7 +1224,7 @@ else if (rrc != 0 && rrc != (-992))
 {
 ;
 if (new_recursive.offset_save != stacksave)
-(pcre_free_2)(new_recursive.offset_save);
+(pcre_free)(new_recursive.offset_save);
 return rrc;
 }
 md->recursive = &new_recursive;
@@ -1234,7 +1234,7 @@ while (*callpat == OP_ALT);
 ;
 md->recursive = new_recursive.prevrec;
 if (new_recursive.offset_save != stacksave)
-(pcre_free_2)(new_recursive.offset_save);
+(pcre_free)(new_recursive.offset_save);
 return 0;
 }
 RECURSION_MATCHED:
@@ -1726,7 +1726,7 @@ if (max == 0) max = INT_MAX;
 ecode += 5;
 break;
 default:
-if ((length = match_ref_2(offset, eptr, length, md, caseless)) < 0)
+if ((length = match_ref(offset, eptr, length, md, caseless)) < 0)
 {
 if (md->partial != 0 && eptr >= md->end_subject && eptr > md->start_used_ptr) { md->hitend = 1; if (md->partial > 1) return (-12); };
 return 0;
@@ -1738,7 +1738,7 @@ if (length == 0) continue;
 for (i = 1; i <= min; i++)
 {
 int slength;
-if ((slength = match_ref_2(offset, eptr, length, md, caseless)) < 0)
+if ((slength = match_ref(offset, eptr, length, md, caseless)) < 0)
 {
 if (md->partial != 0 && eptr >= md->end_subject && eptr > md->start_used_ptr) { md->hitend = 1; if (md->partial > 1) return (-12); };
 return 0;
@@ -1754,7 +1754,7 @@ int slength;
 rrc = match_2(eptr,ecode,mstart,offset_top,md,eptrb,rdepth+1);
 if (rrc != 0) return rrc;
 if (i >= max) return 0;
-if ((slength = match_ref_2(offset, eptr, length, md, caseless)) < 0)
+if ((slength = match_ref(offset, eptr, length, md, caseless)) < 0)
 {
 if (md->partial != 0 && eptr >= md->end_subject && eptr > md->start_used_ptr) { md->hitend = 1; if (md->partial > 1) return (-12); };
 return 0;
@@ -1768,7 +1768,7 @@ pp = eptr;
 for (i = min; i < max; i++)
 {
 int slength;
-if ((slength = match_ref_2(offset, eptr, length, md, caseless)) < 0)
+if ((slength = match_ref(offset, eptr, length, md, caseless)) < 0)
 {
 if (md->partial != 0 && eptr >= md->end_subject && eptr > md->start_used_ptr) { md->hitend = 1; if (md->partial > 1) return (-12); };
 break;
@@ -1983,7 +1983,7 @@ if (md->partial != 0 && eptr > md->start_used_ptr) { md->hitend = 1; if (md->par
 return 0;
 }
 c = *eptr++; if (utf8 && c >= 0xc0) { if ((c & 0x20) == 0) c = ((c & 0x1f) << 6) | (*eptr++ & 0x3f); else if ((c & 0x10) == 0) { c = ((c & 0x0f) << 12) | ((*eptr & 0x3f) << 6) | (eptr[1] & 0x3f); eptr += 2; } else if ((c & 0x08) == 0) { c = ((c & 0x07) << 18) | ((*eptr & 0x3f) << 12) | ((eptr[1] & 0x3f) << 6) | (eptr[2] & 0x3f); eptr += 3; } else if ((c & 0x04) == 0) { c = ((c & 0x03) << 24) | ((*eptr & 0x3f) << 18) | ((eptr[1] & 0x3f) << 12) | ((eptr[2] & 0x3f) << 6) | (eptr[3] & 0x3f); eptr += 4; } else { c = ((c & 0x01) << 30) | ((*eptr & 0x3f) << 24) | ((eptr[1] & 0x3f) << 18) | ((eptr[2] & 0x3f) << 12) | ((eptr[3] & 0x3f) << 6) | (eptr[4] & 0x3f); eptr += 5; } };;
-if (!pcre_xclass_2(c, data)) return 0;
+if (!pcre_xclass(c, data)) return 0;
 }
 if (min == max) continue;
 if (minimize)
@@ -1999,7 +1999,7 @@ if (md->partial != 0 && eptr > md->start_used_ptr) { md->hitend = 1; if (md->par
 return 0;
 }
 c = *eptr++; if (utf8 && c >= 0xc0) { if ((c & 0x20) == 0) c = ((c & 0x1f) << 6) | (*eptr++ & 0x3f); else if ((c & 0x10) == 0) { c = ((c & 0x0f) << 12) | ((*eptr & 0x3f) << 6) | (eptr[1] & 0x3f); eptr += 2; } else if ((c & 0x08) == 0) { c = ((c & 0x07) << 18) | ((*eptr & 0x3f) << 12) | ((eptr[1] & 0x3f) << 6) | (eptr[2] & 0x3f); eptr += 3; } else if ((c & 0x04) == 0) { c = ((c & 0x03) << 24) | ((*eptr & 0x3f) << 18) | ((eptr[1] & 0x3f) << 12) | ((eptr[2] & 0x3f) << 6) | (eptr[3] & 0x3f); eptr += 4; } else { c = ((c & 0x01) << 30) | ((*eptr & 0x3f) << 24) | ((eptr[1] & 0x3f) << 18) | ((eptr[2] & 0x3f) << 12) | ((eptr[3] & 0x3f) << 6) | (eptr[4] & 0x3f); eptr += 5; } };;
-if (!pcre_xclass_2(c, data)) return 0;
+if (!pcre_xclass(c, data)) return 0;
 }
 }
 else
@@ -2014,7 +2014,7 @@ if (md->partial != 0 && eptr > md->start_used_ptr) { md->hitend = 1; if (md->par
 break;
 }
 c = *eptr; if (utf8 && c >= 0xc0) { if ((c & 0x20) == 0) { c = ((c & 0x1f) << 6) | (eptr[1] & 0x3f); len++; } else if ((c & 0x10) == 0) { c = ((c & 0x0f) << 12) | ((eptr[1] & 0x3f) << 6) | (eptr[2] & 0x3f); len += 2; } else if ((c & 0x08) == 0) { c = ((c & 0x07) << 18) | ((eptr[1] & 0x3f) << 12) | ((eptr[2] & 0x3f) << 6) | (eptr[3] & 0x3f); len += 3; } else if ((c & 0x04) == 0) { c = ((c & 0x03) << 24) | ((eptr[1] & 0x3f) << 18) | ((eptr[2] & 0x3f) << 12) | ((eptr[3] & 0x3f) << 6) | (eptr[4] & 0x3f); len += 4; } else { c = ((c & 0x01) << 30) | ((eptr[1] & 0x3f) << 24) | ((eptr[2] & 0x3f) << 18) | ((eptr[3] & 0x3f) << 12) | ((eptr[4] & 0x3f) << 6) | (eptr[5] & 0x3f); len += 5; } };;
-if (!pcre_xclass_2(c, data)) break;
+if (!pcre_xclass(c, data)) break;
 eptr += len;
 }
 for(;;)

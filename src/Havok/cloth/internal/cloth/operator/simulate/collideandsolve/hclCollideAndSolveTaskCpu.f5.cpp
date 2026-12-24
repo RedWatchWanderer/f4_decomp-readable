@@ -107,7 +107,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu(
+extern "C" void collideAndSolveSingleCollidable_hclCapsuleShape(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -238,7 +238,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu(
+            collideAndSolveSingleCollidable_hclCapsuleShape(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,
@@ -421,7 +421,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_6(
+extern "C" void collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -440,7 +440,7 @@ extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_6(
 }
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_7(
+extern "C" void collideAndSolveSingleCollidable_hclConvexGeometryShape_hclRegularContactHandler(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -552,7 +552,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_6(
+            collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinchedContactHandlerCPU(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,
@@ -610,7 +610,7 @@ void _collectParticles(
             }
         }
 
-        collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_7(
+        collideAndSolveSingleCollidable_hclConvexGeometryShape_hclRegularContactHandler(
             collidable,
             collectedNonPinchEnabledParticles,
             particleFrictions,
@@ -760,7 +760,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_4(
+extern "C" void collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -779,7 +779,7 @@ extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_4(
 }
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_5(
+extern "C" void collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclRegularContactHandler(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -896,7 +896,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_4(
+            collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclPinchedContactHandlerCPU(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,
@@ -959,7 +959,7 @@ void _collectParticles(
             }
         }
 
-        collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_5(
+        collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclRegularContactHandler(
             collidable,
             collectedNonPinchEnabledParticles,
             particleFrictions,
@@ -1084,7 +1084,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_12(
+extern "C" void collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedContactHandlerCPU(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -1103,7 +1103,7 @@ extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_12(
 }
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_13(
+extern "C" void collideAndSolveSingleCollidable_hclConvexPlanesShape_hclRegularContactHandler(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -1215,7 +1215,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_12(
+            collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedContactHandlerCPU(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,
@@ -1273,7 +1273,7 @@ void _collectParticles(
             }
         }
 
-        collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_13(
+        collideAndSolveSingleCollidable_hclConvexPlanesShape_hclRegularContactHandler(
             collidable,
             collectedNonPinchEnabledParticles,
             particleFrictions,
@@ -1398,7 +1398,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_8(
+extern "C" void collideAndSolveSingleCollidable_hclPlaneShape(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -1529,7 +1529,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_8(
+            collideAndSolveSingleCollidable_hclPlaneShape(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,
@@ -1712,7 +1712,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_10(
+extern "C" void collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclPinchedContactHandlerCPU(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -1731,7 +1731,7 @@ extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_10(
 }
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_11(
+extern "C" void collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclRegularContactHandler(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -1842,7 +1842,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_10(
+            collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclPinchedContactHandlerCPU(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,
@@ -1900,7 +1900,7 @@ void _collectParticles(
             }
         }
 
-        collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_11(
+        collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclRegularContactHandler(
             collidable,
             collectedNonPinchEnabledParticles,
             particleFrictions,
@@ -2025,7 +2025,7 @@ class hclRegularContactHandler
 static size_t _g_ro_sink;
 
 // @f4-second-body
-extern "C" void collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_9(
+extern "C" void collideAndSolveSingleCollidable_hclSphereShape(
     const hclCollidable* collidable,
     const hkLocalArray<hkUint16>& particleIndices,
     const hkLocalArray<float>& particleFrictions,
@@ -2156,7 +2156,7 @@ void _collectParticles(
                 }
             }
 
-            collideAndSolveSingleCollidable_hclCollideAndSolveTaskCpu_9(
+            collideAndSolveSingleCollidable_hclSphereShape(
                 collidable,
                 collectedPinchEnabledParticles,
                 particleFrictions,

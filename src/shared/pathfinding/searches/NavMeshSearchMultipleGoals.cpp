@@ -114,7 +114,7 @@ struct ScrapArr {
     }
 };
 
-struct NavMeshSearchMultipleGoals_14078d320 {
+struct LocalNavMeshSearchMultipleGoals {
     const void* vftable;
     uint8_t pad08[0x1b0];
     ScrapArr arr;
@@ -124,7 +124,7 @@ struct NavMeshSearchMultipleGoals_14078d320 {
 
 // Destroys NavMeshSearchMultipleGoals array and optionally deallocates the instance.
 // src: PC_PDB_2019 0x14078d320
-void* NavMeshSearchMultipleGoals_14078d320::ScalarDtor(uint32_t flags) {
+void* LocalNavMeshSearchMultipleGoals::ScalarDtor(uint32_t flags) {
     vftable = NavMeshSearchMultipleGoals_vftable;
     arr.~ScrapArr();
     BSNavmeshSearch_dtor(this);

@@ -85,7 +85,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysSpawnModifier
 {
 	char pad00[0x30];
@@ -261,23 +261,23 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 // Vtable stamped on a freshly created object.  src: RTTI (??_7NiPSysSpawnModifier@@6B@)
 extern "C" char NiPSysSpawnModifier_vftable;
 // Thread-local allocation-context marker at offset 0x9c0.  src: engine TLS slot
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Saves and restores the thread-local allocation context around an allocation.
 struct AllocationContext {
     uint32_t previous;
 
     void Enter(uint32_t context) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void NiPSysModifier_ctor_void(void* object);
+extern "C" void NiPSysModifier_ctor(void* object);
 
 // NiPSysSpawnModifier stand-in: named fields at their offsets.
 struct NiPSysSpawnModifier {
@@ -303,7 +303,7 @@ void* NiPSysSpawnModifier_CreateObject()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
     if (memory) {
-        NiPSysModifier_ctor_void(memory);
+        NiPSysModifier_ctor(memory);
         NiPSysSpawnModifier* object = (NiPSysSpawnModifier*)memory;
         object->unk34 = 1.0f;
         object->vtable = &NiPSysSpawnModifier_vftable;
@@ -318,7 +318,7 @@ void* NiPSysSpawnModifier_CreateObject()
 }   // namespace ns_NiPSysSpawnModifier_CreateObject
 
 // @f4 0x141c79210
-namespace ns_NiPSysSpawnModifier_ctor_char_u_short_float_u_short_u_short_float_float_float_float {
+namespace ns_NiPSysSpawnModifier_ctor_char {
 // src: PC_PDB_2019 0x141c79210
 class BSFixedString
 {
@@ -363,7 +363,7 @@ NiPSysSpawnModifier::NiPSysSpawnModifier(const char* pcName, unsigned short usNu
       m_fSpawnDirChaos(fSpawnDirChaos), m_fLifeSpan(fLifeSpan), m_fLifeSpanVar(fLifeSpanVar)
 {
 }
-}   // namespace ns_NiPSysSpawnModifier_ctor_char_u_short_float_u_short_u_short_float_float_float_float
+}   // namespace ns_NiPSysSpawnModifier_ctor_char
 
 // @f4 0x141c792c0
 namespace ns_NiPSysSpawnModifier_Update {
@@ -376,8 +376,8 @@ bool NiPSysSpawnModifier_Update(const NiPSysSpawnModifier*)
 }   // namespace ns_NiPSysSpawnModifier_Update
 
 // @f4 0x141c79330
-namespace ns_NiPSysSpawnModifier_ctor_void {
-extern "C" void NiPSysModifier_ctor_void(void* self);
+namespace ns_NiPSysSpawnModifier_ctor {
+extern "C" void NiPSysModifier_ctor(void* self);
 extern "C" void* NiPSysSpawnModifier_vftable;
 
 struct NiPSysSpawnModifier {
@@ -398,7 +398,7 @@ struct NiPSysSpawnModifier {
 
 extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* self)
 {
-    NiPSysModifier_ctor_void(self);
+    NiPSysModifier_ctor(self);
     self->vtable = &NiPSysSpawnModifier_vftable;
     self->unk30 = 1;
     self->unk34 = 1.0f;
@@ -408,7 +408,7 @@ extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* se
     self->unk48 = 0;
     return self;
 }
-}   // namespace ns_NiPSysSpawnModifier_ctor_void
+}   // namespace ns_NiPSysSpawnModifier_ctor
 
 // @f4 0x141c79380
 namespace ns_CreateNS_NiPSysSpawnModifier_Create {

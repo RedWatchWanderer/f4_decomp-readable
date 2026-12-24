@@ -35,7 +35,7 @@ public:
 };
 
 extern BSCriticalSection DecalDataLock;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // DirectXMath globals not yet named in f4decomp_symbols.json.
 extern const DirectX::XMVECTORI32 DirectX_g_XMMaskX; // DirectX::g_XMMaskX
@@ -86,17 +86,17 @@ static __forceinline DirectX::XMMATRIX NiTransformToXMMatrix(const NiTransform &
     return XMMATRIX(r0, r1, r2, vTrans);
 }
 
-// Our name for the TLS memory-context RAII guard (TLS etMemContextS_2).
-// Q14: destructor restores etMemContextS_2 directly while ctor calls GetContext/SetContext
+// Our name for the TLS memory-context RAII guard (TLS etMemContextS).
+// Q14: destructor restores etMemContextS directly while ctor calls GetContext/SetContext
 // so c2 symbol keys match the original operand sort order.
 struct ScopedMemoryContext {
     unsigned int uiOldContext;
-    static unsigned int GetContext() { return etMemContextS_2; }
-    static void SetContext(unsigned int auiContext) { etMemContextS_2 = auiContext; }
+    static unsigned int GetContext() { return etMemContextS; }
+    static void SetContext(unsigned int auiContext) { etMemContextS = auiContext; }
     explicit ScopedMemoryContext(unsigned int auiContext) : uiOldContext(GetContext()) {
         SetContext(auiContext);
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiOldContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiOldContext; }
 };
 
 class NiRTTI;
@@ -107,13 +107,13 @@ class NiNode;
 class ProcessLists;
 
 extern const NiRTTI BSTempEffectScreenSpaceDecal_ms_RTTI;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned int BGSDecalManager_iMaxDecals_uValue_str;
 // Our helper names for late-referenced globals.
 // Q14: inline getter indirection places these globals after DirectX::g_XMIdentityR0..R2
 // in c2's global symbol table, matching the original XMMatrixMultiply operand order.
 static inline const NiRTTI *GetScreenSpaceDecalRTTI() { return &BSTempEffectScreenSpaceDecal_ms_RTTI; }
-static inline ProcessLists *GetProcessLists() { return BSTSingletonSDMBase_pinstanceS_15; }
+static inline ProcessLists *GetProcessLists() { return BSTSingletonSDMBase_pinstanceS_ProcessLists; }
 static inline unsigned int GetMaxDecals() { return BGSDecalManager_iMaxDecals_uValue_str; }
 
 namespace BSTextureDB {
@@ -144,14 +144,14 @@ typedef EntryDB<BSTextureDB::DBTraits> TextureDB;
 typedef Entry<NiPointer<NiTexture>, EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
 } // namespace BSResource
 
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, BSResource::EntryBase *apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(void *self, BSResource::EntryBase *apEntry);
 
 // Our names (TextureEntryQueue, TextureEntryDB) modelling BSResource::EntryDB<BSTextureDB::DBTraits>.
 struct TextureEntryQueue {
     size_t lock;
     BSResource::EntryBase *head;
     BSResource::EntryBase **tail;
-    void PushEntry(BSResource::EntryBase *apEntry) { BSResource_EntryQueue_Push_ModelLoader_5(this, apEntry); }
+    void PushEntry(BSResource::EntryBase *apEntry) { BSResource_EntryQueue_Push_NiTexture(this, apEntry); }
 };
 
 struct TextureEntryDB {
@@ -170,8 +170,8 @@ struct TextureEntryDB {
     }
 };
 
-extern TextureEntryDB *BSTSingletonSDMBase_pinstanceS_23;
-inline TextureEntryDB *TextureEntryDB::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_23; }
+extern TextureEntryDB *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+inline TextureEntryDB *TextureEntryDB::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_BSTextureDB; }
 
 namespace BSResource {
 template <class T, class DB> class RHandleType {
@@ -408,7 +408,7 @@ public:
 } // namespace
 
 extern void ProcessLists_AddTempEffect(ProcessLists *self, BSTempEffect *apTempEffect);
-extern unsigned int BSTArray_Add_BSTempEffectScreenSpaceDecal(void *self, BSTempEffectScreenSpaceDecal *apEffect);
+extern unsigned int BSTArray_Add_BSTempEffect(void *self, BSTempEffectScreenSpaceDecal *apEffect);
 
 // Our names (DecalIterator, DecalArray) for BSTArray iteration/SetAllocSize wrappers.
 // Q14: 1-pointer iterator struct paired with raw end pointer matches the Spot-1 loop codegen.
@@ -548,7 +548,7 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
 
             BSTempEffectScreenSpaceDecal *pEffect = new BSTempEffectScreenSpaceDecal(pDecal, arDecalData);
             if (arDecalData.bPermanent) {
-                BSTArray_Add_BSTempEffectScreenSpaceDecal(&kPermanentDecalA, pEffect);
+                BSTArray_Add_BSTempEffect(&kPermanentDecalA, pEffect);
             } else if (arDecalData.bForceFade) {
                 ProcessLists_AddTempEffect(GetProcessLists(), pEffect);
             } else {
@@ -557,7 +557,7 @@ unsigned int BGSDecalManager::InitializeNonSkinnedDecal(DECAL_CREATION_DATA &arD
                     kDecalA.SetAllocSize(uiMaxDecals);
                 }
                 if (kDecalA.size < uiMaxDecals || kDecalA.size <= uiNextDecalWriteIdx) {
-                    BSTArray_Add_BSTempEffectScreenSpaceDecal(&kDecalA, pEffect);
+                    BSTArray_Add_BSTempEffect(&kDecalA, pEffect);
                 } else {
                     BSTempEffect *pOldEffect = kDecalA[uiNextDecalWriteIdx];
                     if (pOldEffect && pOldEffect->GetRTTI() == GetScreenSpaceDecalRTTI()) {

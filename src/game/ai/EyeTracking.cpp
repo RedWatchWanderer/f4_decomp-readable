@@ -1,9 +1,15 @@
 // Functions of game/ai/EyeTracking in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include <intrin.h>
+#include "NiMatrix3.h"
+#include "NiPoint2.h"
 #include "Setting.h"
+#include <intrin.h>
 #include <string.h>
 #include "BSSpinLock.h"
 #include <emmintrin.h>
@@ -108,11 +114,55 @@ void GetEyeWorldSpaceTransforms(const NiPointer<BSGeometry>* apNodes, const NiPo
 }
 }   // namespace ns_GetEyeWorldSpaceTransforms
 
+// @f4 0x1409be800
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CalculateTargetTexCoordOffsets {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+extern float fSinEyeLeftRightMaximumAngle, fSinEyeUpMaximumAngle, fSinEyeDownMaximumAngle;
+
+extern SettingT<GameSettingCollection> fEyeProjectionMult;
+namespace {
+// src: PC_PDB_2019 0x1409be800
+void CalculateTargetTexCoordOffsets(const NiPoint3 *apNormalizedRelativeToEye,
+                                    const NiMatrix3 **apEyeParentWorldMatrices,
+                                    unsigned uiNumToCompute,
+                                    NiPoint2 *apTexCoords) {
+  const unsigned count = uiNumToCompute;
+  for (unsigned i = 0; i < count; ++i) {
+    const NiMatrix3 &parent = *apEyeParentWorldMatrices[i];
+    const NiPoint3 up = NiPoint3(parent.m_pEntry[2].v.x, parent.m_pEntry[2].v.y, parent.m_pEntry[2].v.z);
+    const float upDot = (apNormalizedRelativeToEye[i] * up);
+    const NiPoint3 upOffset = apNormalizedRelativeToEye[i] - upDot * up;
+    float horizontal = -upOffset.z;
+    const NiPoint3 right = NiPoint3(parent.m_pEntry[0].v.x, parent.m_pEntry[0].v.y, parent.m_pEntry[0].v.z);
+    float vertical = (apNormalizedRelativeToEye[i] - right * (apNormalizedRelativeToEye[i] * right)).x;
+    if (horizontal >= fSinEyeLeftRightMaximumAngle) horizontal = fSinEyeLeftRightMaximumAngle;
+    const float horizontalScale = fEyeProjectionMult.Float();
+    apTexCoords[i].x = (-fSinEyeLeftRightMaximumAngle > horizontal ? -fSinEyeLeftRightMaximumAngle : horizontal) * horizontalScale;
+    if (vertical >= fSinEyeUpMaximumAngle) vertical = fSinEyeUpMaximumAngle;
+    const float verticalScale = fEyeProjectionMult.Float();
+    apTexCoords[i].y = (fSinEyeDownMaximumAngle > vertical ? fSinEyeDownMaximumAngle : vertical) * verticalScale;
+  }
+}
+}
+}   // namespace ns_CalculateTargetTexCoordOffsets
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x1409beeb0
 namespace ns_PickRandomFromArray {
 // PickRandomFromArray: 38 bytes.
 // src: disasm analysis - array lookup with bitmask
-extern "C" uint32_t BSRandom_UnsignedInt_void(void*);
+extern "C" uint32_t BSRandom_UnsignedInt(void*);
 
 struct SomeClass {
     float array[16];  // at offset 0
@@ -121,7 +171,7 @@ struct SomeClass {
 float PickRandomFromArray(SomeClass* this_, uint32_t mask)
 {
     uint32_t ebx = mask;
-    uint32_t eax = BSRandom_UnsignedInt_void(this_);
+    uint32_t eax = BSRandom_UnsignedInt(this_);
     eax &= ebx;
     return this_->array[eax];
 }
@@ -216,16 +266,16 @@ void BSSwap(T& to, T& from)
 }
 
 
-extern unsigned int HandleMap_2[];
+extern unsigned int HandleMap[];
 extern float TimeToNextStateTransition[];
-extern unsigned short EyeTrackingState_2[];
-extern float TimeAtExtents_2[];
-extern NiPointer<NiAVObject> HeadTrackTargets_2[];
+extern unsigned short EyeTrackingState[];
+extern float TimeAtExtents[];
+extern NiPointer<NiAVObject> HeadTrackTargets[];
 extern NiPointer<BSGeometry> EyesTracking[];
 extern NiPointer<NiNode> EyeRotationParents[];
 extern NiPoint2 SaccadeTargets[];
 extern NiPoint3 WorldSaccadeTargets[];
-extern NiPointer<BSFaceGenAnimationData> FaceAnimationDatas_2[];
+extern NiPointer<BSFaceGenAnimationData> FaceAnimationDatas[];
 extern NiPointer<NiAVObject> spEyeTrackingDebugSphere[];
 
 namespace
@@ -236,16 +286,16 @@ void SwapEyeTrackingEntry(unsigned int auiFrom, unsigned int auiTo)
     if (auiFrom == auiTo)
         return;
 
-    BSSwap(HandleMap_2[auiTo], HandleMap_2[auiFrom]);
+    BSSwap(HandleMap[auiTo], HandleMap[auiFrom]);
     BSSwap(EyesTracking[auiTo], EyesTracking[auiFrom]);
     BSSwap(EyeRotationParents[auiTo], EyeRotationParents[auiFrom]);
-    BSSwap(HeadTrackTargets_2[auiTo], HeadTrackTargets_2[auiFrom]);
-    BSSwap(EyeTrackingState_2[auiTo], EyeTrackingState_2[auiFrom]);
+    BSSwap(HeadTrackTargets[auiTo], HeadTrackTargets[auiFrom]);
+    BSSwap(EyeTrackingState[auiTo], EyeTrackingState[auiFrom]);
     BSSwap(TimeToNextStateTransition[auiTo], TimeToNextStateTransition[auiFrom]);
     BSSwap(SaccadeTargets[auiTo], SaccadeTargets[auiFrom]);
     BSSwap(WorldSaccadeTargets[auiTo], WorldSaccadeTargets[auiFrom]);
-    BSSwap(TimeAtExtents_2[auiTo], TimeAtExtents_2[auiFrom]);
-    BSSwap(FaceAnimationDatas_2[auiTo], FaceAnimationDatas_2[auiFrom]);
+    BSSwap(TimeAtExtents[auiTo], TimeAtExtents[auiFrom]);
+    BSSwap(FaceAnimationDatas[auiTo], FaceAnimationDatas[auiFrom]);
     BSSwap(spEyeTrackingDebugSphere[auiTo], spEyeTrackingDebugSphere[auiFrom]);
 }
 }
@@ -257,7 +307,7 @@ namespace ns_ZeroEyeTrackingEntry {
 // three counters and restores its look direction to the shared default.
 
 extern unsigned char lambda_1472f570_operator_call_helper[];
-extern unsigned char NiPoint3_ZERO_2[];
+extern unsigned char NiPoint3_ZERO[];
 extern float NiPoint3_ZERO_z;
 
 // Private stand-ins until the shared headers declare these types.
@@ -343,7 +393,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
             previous->DeleteThis();
     }
 
-    Point3 look = *reinterpret_cast<const Point3*>(NiPoint3_ZERO_2);
+    Point3 look = *reinterpret_cast<const Point3*>(NiPoint3_ZERO);
     Point3* target = &direction[auiIndex];
     target->x = look.x;
     float lookZ = NiPoint3_ZERO_z;
@@ -354,7 +404,7 @@ void ZeroEyeTrackingEntry(unsigned int auiIndex)
 
 // @f4 0x1409bf900
 namespace ns_UpdateFaceAnimationDatas {
-extern void* FaceAnimationDatas_2[];
+extern void* FaceAnimationDatas[];
 
 void BSFaceGenAnimationData_SetLidsToFollowEyes(void* obj, float value);
 
@@ -362,7 +412,7 @@ void BSFaceGenAnimationData_SetLidsToFollowEyes(void* obj, float value);
 // global table, skipping table slots that are empty.
 void UpdateFaceAnimationDatas(float* values, uint32_t count)
 {
-    void** table = FaceAnimationDatas_2;
+    void** table = FaceAnimationDatas;
     for (uint32_t i = 0; i < count; ++i) {
         void* obj = table[i];
         if (obj)
@@ -375,7 +425,7 @@ void UpdateFaceAnimationDatas(float* values, uint32_t count)
 namespace ns_EyeTrackingService_InitSDM {
 extern int uiCurrentNumberTracking;
 extern int uiNumNonNullTargets;
-extern char HandleMap_2[0x78];
+extern char HandleMap[0x78];
 extern float TimeToNextStateTransition[0x1e];
 
 extern SettingT<GameSettingCollection> fEyeUpMaximumAngleDegrees;
@@ -390,7 +440,7 @@ extern SettingT<GameSettingCollection> fEyeUpMaximumSaccadeCoordOffset;
 extern SettingT<GameSettingCollection> fEyeDownMaximumSaccadeCoordOffset;
 
 extern char UpdateEyeUpMaximumAngleConstants;
-extern char UpdateEyeDownMaximumAngleConstants_Setting;
+extern char UpdateEyeDownMaximumAngleConstants;
 extern char UpdateEyeLeftRightMaximumAngleConstants;
 extern char UpdateMinTimeOnTargetBeforeSaccade;
 extern char UpdateMaxTimeOnTargetBeforeSaccade;
@@ -401,16 +451,16 @@ extern char UpdateUpDownEyeSaccadePositions;
 
 extern void SettingHandlerMap_InstallSettingHandler(Setting*, void*);
 
-void fn_1409bf960() {
+void LocalFn() {
     if (uiCurrentNumberTracking == 0) {
-        memset(HandleMap_2, 0xff, 0x78);
+        memset(HandleMap, 0xff, 0x78);
         uiCurrentNumberTracking = 0;
         uiNumNonNullTargets = 0;
         for (int i = 0; i < 0x1e; ++i) {
             TimeToNextStateTransition[i] = -1.0f;
         }
         SettingHandlerMap_InstallSettingHandler(&fEyeUpMaximumAngleDegrees, &UpdateEyeUpMaximumAngleConstants);
-        SettingHandlerMap_InstallSettingHandler(&fEyeDownMaximumAngleDegrees, &UpdateEyeDownMaximumAngleConstants_Setting);
+        SettingHandlerMap_InstallSettingHandler(&fEyeDownMaximumAngleDegrees, &UpdateEyeDownMaximumAngleConstants);
         SettingHandlerMap_InstallSettingHandler(&fEyeLeftRightMaximumAngleDegrees, &UpdateEyeLeftRightMaximumAngleConstants);
         SettingHandlerMap_InstallSettingHandler(&fEyeMinTimeOnTargetBeforeSaccade, &UpdateMinTimeOnTargetBeforeSaccade);
         SettingHandlerMap_InstallSettingHandler(&fEyeMaxTimeOnTargetBeforeSaccade, &UpdateMaxTimeOnTargetBeforeSaccade);
@@ -455,7 +505,7 @@ struct GlobalData
 extern GlobalData lambda_1472f570_operator_call_helper;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t uiNumNonNullTargets;
-extern GlobalData::Point3 NiPoint3_ZERO_2;
+extern GlobalData::Point3 NiPoint3_ZERO;
 
 static inline void ReleaseRef(RefObject* object)
 {
@@ -516,7 +566,7 @@ void EyeTrackingService::KillSDM()
                 ReleaseRef(old);
             }
 
-            (&lambda_1472f570_operator_call_helper)->unk930[index] = NiPoint3_ZERO_2;
+            (&lambda_1472f570_operator_call_helper)->unk930[index] = NiPoint3_ZERO;
 
             ++i;
         } while (i < uiCurrentNumberTracking);
@@ -548,7 +598,7 @@ public:
 
 extern BSSpinLock EyeTrackingLock_2;
 extern unsigned uiCurrentNumberTracking;
-extern NiPointer<NiAVObject> HeadTrackTargets_2[];
+extern NiPointer<NiAVObject> HeadTrackTargets[];
 
 namespace EyeTrackingService {
 // src: PC_PDB_2019 0x1409bfbf0
@@ -557,11 +607,11 @@ void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAV
     EyeTrackingLock_2.Lock();
     if (aspFrom.m_pObject && aspTo.m_pObject) {
         for (unsigned i = 0; i < uiCurrentNumberTracking; i++) {
-            NiAVObject* old = HeadTrackTargets_2[i].m_pObject;
+            NiAVObject* old = HeadTrackTargets[i].m_pObject;
             if (old == aspFrom.m_pObject && old != aspTo.m_pObject) {
                 NiAVObject* n = aspTo.m_pObject;
                 if (n) _InterlockedIncrement(&n->refCount);
-                HeadTrackTargets_2[i].m_pObject = n;
+                HeadTrackTargets[i].m_pObject = n;
                 if (old && AtomicDecrement(&old->refCount) == 0) old->DeleteThis();
             }
         }
@@ -575,7 +625,7 @@ void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAV
 namespace ns_EyeTrackingService_SetNewEyeGeometry {
 extern "C" void BSSpinLock_Lock(void* self, uint32_t a);
 extern "C" uint32_t uiCurrentNumberTracking;
-extern "C" uint32_t HandleMap_2;
+extern "C" uint32_t HandleMap;
 extern "C" uint8_t EyesTracking;
 extern "C" volatile long EyeTrackingLock_2;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
@@ -591,7 +641,7 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t id, void** value)
     uint32_t count = uiCurrentNumberTracking;
     uint32_t idx = 0;
     if (count != 0) {
-        uint32_t* table = &HandleMap_2;
+        uint32_t* table = &HandleMap;
         do {
             if (*table == id) {
                 uint8_t* base = &EyesTracking;
@@ -665,17 +715,17 @@ struct EyePoint {
     return *this;
   }
 };
-extern const EyePoint NiPoint3_ZERO_2;
+extern const EyePoint NiPoint3_ZERO;
 extern EyePoint WorldSaccadeTargets[30];
-extern EyeNodePtr EyesTracking[30], EyeRotationParents[30], HeadTrackTargets_2[30],
-    FaceAnimationDatas_2[30];
+extern EyeNodePtr EyesTracking[30], EyeRotationParents[30], HeadTrackTargets[30],
+    FaceAnimationDatas[30];
 extern unsigned uiCurrentNumberTracking, uiNumNonNullTargets, uiNextValidHandle;
-extern unsigned HandleMap_2[30], TimeAtExtents_2[30];
-extern unsigned short EyeTrackingState_2[30];
+extern unsigned HandleMap[30], TimeAtExtents[30];
+extern unsigned short EyeTrackingState[30];
 extern float TimeToNextStateTransition[30];
 extern BSSpinLock EyeTrackingLock_2;
 extern void BSSpinLock_Lock(BSSpinLock *, unsigned);
-extern void SwapEyeTrackingEntry_u_int_u_int(unsigned, unsigned);
+extern void SwapEyeTrackingEntry_uint(unsigned, unsigned);
 struct EyeTrackingLock {
   BSSpinLock &lock;
   EyeTrackingLock(BSSpinLock &mutex) : lock(mutex) { BSSpinLock_Lock(&lock, 0); }
@@ -697,17 +747,17 @@ unsigned EyeTrackingService_AddEyeTarget(const EyeNodePtr &left, const EyeNodePt
   if (left.node && right.node && uiCurrentNumberTracking < 30) {
     EyesTracking[uiCurrentNumberTracking] = left;
     EyeRotationParents[uiCurrentNumberTracking] = right;
-    HeadTrackTargets_2[uiCurrentNumberTracking] = focus;
+    HeadTrackTargets[uiCurrentNumberTracking] = focus;
     id = uiNextValidHandle++;
-    HandleMap_2[uiCurrentNumberTracking] = id;
+    HandleMap[uiCurrentNumberTracking] = id;
     TimeToNextStateTransition[uiCurrentNumberTracking] = -1.0f;
-    TimeAtExtents_2[uiCurrentNumberTracking] = 0;
-    EyeTrackingState_2[uiCurrentNumberTracking] = 16;
-    FaceAnimationDatas_2[uiCurrentNumberTracking] = root;
-    WorldSaccadeTargets[uiCurrentNumberTracking] = NiPoint3_ZERO_2;
+    TimeAtExtents[uiCurrentNumberTracking] = 0;
+    EyeTrackingState[uiCurrentNumberTracking] = 16;
+    FaceAnimationDatas[uiCurrentNumberTracking] = root;
+    WorldSaccadeTargets[uiCurrentNumberTracking] = NiPoint3_ZERO;
     if (focus.node) {
       if (uiNumNonNullTargets != uiCurrentNumberTracking)
-        SwapEyeTrackingEntry_u_int_u_int(uiNumNonNullTargets, uiCurrentNumberTracking);
+        SwapEyeTrackingEntry_uint(uiNumNonNullTargets, uiCurrentNumberTracking);
       ++uiNumNonNullTargets;
     }
     ++uiCurrentNumberTracking;
@@ -765,37 +815,37 @@ extern "C" {
 extern BSSpinLock EyeTrackingLock_2;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t uiNumNonNullTargets;
-extern uint32_t HandleMap_2[];
+extern uint32_t HandleMap[];
 extern float TimeToNextStateTransition[];
-extern uint16_t EyeTrackingState_2[];
-extern NiPointerAV HeadTrackTargets_2[];
+extern uint16_t EyeTrackingState[];
+extern NiPointerAV HeadTrackTargets[];
 extern Vec3 WorldSaccadeTargets[];
 extern NiPointerAV spEyeTrackingDebugSphere[];
-extern Vec3 NiPoint3_ZERO_2;
+extern Vec3 NiPoint3_ZERO;
 
-void SwapEyeTrackingEntry_u_int_u_int(uint32_t, uint32_t);
+void SwapEyeTrackingEntry_uint(uint32_t, uint32_t);
 }
 
 namespace EyeTrackingService {
 void ChangeEyeTarget(uint32_t auiHandle, const NiPointerAV& aspTarget) {
     EyeTrackingLock_2.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
-        if (HandleMap_2[i] == auiHandle) {
-            NiAVObject* cur = HeadTrackTargets_2[i].ptr;
-            EyeTrackingState_2[i] = 16;
+        if (HandleMap[i] == auiHandle) {
+            NiAVObject* cur = HeadTrackTargets[i].ptr;
+            EyeTrackingState[i] = 16;
             TimeToNextStateTransition[i] = -1.0f;
             NiAVObject* target = aspTarget.ptr;
             if (target) {
                 if (cur) {
-                    HeadTrackTargets_2[i] = target;
+                    HeadTrackTargets[i] = target;
                 } else {
                     _InterlockedIncrement(reinterpret_cast<long*>(&target->refCount));
-                    HeadTrackTargets_2[i].ptr = target;
-                    SwapEyeTrackingEntry_u_int_u_int(i, uiNumNonNullTargets);
+                    HeadTrackTargets[i].ptr = target;
+                    SwapEyeTrackingEntry_uint(i, uiNumNonNullTargets);
                     uiNumNonNullTargets++;
                 }
             } else if (cur) {
-                HeadTrackTargets_2[i].ptr = nullptr;
+                HeadTrackTargets[i].ptr = nullptr;
                 long count79 = _InterlockedDecrement(reinterpret_cast<long*>(&cur->refCount));
                 if (count79 == 0) {
                     cur->V1();
@@ -807,8 +857,8 @@ void ChangeEyeTarget(uint32_t auiHandle, const NiPointerAV& aspTarget) {
                         other->V1();
                     }
                 }
-                WorldSaccadeTargets[i] = NiPoint3_ZERO_2;
-                SwapEyeTrackingEntry_u_int_u_int(i, uiNumNonNullTargets - 1);
+                WorldSaccadeTargets[i] = NiPoint3_ZERO;
+                SwapEyeTrackingEntry_uint(i, uiNumNonNullTargets - 1);
                 uiNumNonNullTargets--;
             }
             i = uiCurrentNumberTracking;
@@ -851,18 +901,18 @@ struct Obj {
 
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t uiNumNonNullTargets;
-extern uint32_t HandleMap_2[30];
+extern uint32_t HandleMap[30];
 extern BSSpinLock EyeTrackingLock_2;
-extern void* HeadTrackTargets_2[30];
+extern void* HeadTrackTargets[30];
 extern Obj* EyesTracking[30];
 extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
-extern "C" void SwapEyeTrackingEntry_u_int_u_int(uint32_t a, uint32_t b);
-extern "C" void ZeroEyeTrackingEntry_u_int(uint32_t a);
+extern "C" void SwapEyeTrackingEntry_uint(uint32_t a, uint32_t b);
+extern "C" void ZeroEyeTrackingEntry(uint32_t a);
 
 void cand(uint32_t* arg1, Vec2* out) {
     EyeTrackingLock_2.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
-        if (HandleMap_2[i] == *arg1) {
+        if (HandleMap[i] == *arg1) {
             if (out) {
                 Sub* sub = EyesTracking[i]->m138;
                 if (sub) {
@@ -871,16 +921,16 @@ void cand(uint32_t* arg1, Vec2* out) {
                     out->y = v.y;
                 }
             }
-            if (HeadTrackTargets_2[i] == nullptr) {
-                SwapEyeTrackingEntry_u_int_u_int(i, uiCurrentNumberTracking - 1);
+            if (HeadTrackTargets[i] == nullptr) {
+                SwapEyeTrackingEntry_uint(i, uiCurrentNumberTracking - 1);
             } else {
-                SwapEyeTrackingEntry_u_int_u_int(i, uiNumNonNullTargets - 1);
+                SwapEyeTrackingEntry_uint(i, uiNumNonNullTargets - 1);
                 if (uiNumNonNullTargets != uiCurrentNumberTracking) {
-                    SwapEyeTrackingEntry_u_int_u_int(uiNumNonNullTargets - 1, uiCurrentNumberTracking - 1);
+                    SwapEyeTrackingEntry_uint(uiNumNonNullTargets - 1, uiCurrentNumberTracking - 1);
                 }
                 --uiNumNonNullTargets;
             }
-            ZeroEyeTrackingEntry_u_int(uiCurrentNumberTracking - 1);
+            ZeroEyeTrackingEntry(uiCurrentNumberTracking - 1);
             --uiCurrentNumberTracking;
             i = uiCurrentNumberTracking;
         }
@@ -894,17 +944,17 @@ void cand(uint32_t* arg1, Vec2* out) {
 namespace ns_EyeTrackingService_TrackTargetFor {
 extern BSSpinLock EyeTrackingLock_2;
 extern uint32_t uiCurrentNumberTracking;
-extern uint32_t HandleMap_2[];
+extern uint32_t HandleMap[];
 extern float TimeToNextStateTransition[];
-extern uint16_t EyeTrackingState_2[];
+extern uint16_t EyeTrackingState[];
 
 void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
     EyeTrackingLock_2.Lock();
     uint32_t n = uiCurrentNumberTracking;
     for (uint32_t i = 0; i < n; ++i) {
-        if (HandleMap_2[i] == key) {
+        if (HandleMap[i] == key) {
             TimeToNextStateTransition[i] = val;
-            EyeTrackingState_2[i] = 16;
+            EyeTrackingState[i] = 16;
             i = n;
         }
     }
@@ -934,16 +984,16 @@ struct BSAutoLock {
 
 extern BSSpinLock EyeTrackingLock_2;
 extern uint32_t uiCurrentNumberTracking;
-extern uint32_t HandleMap_2[];
-extern uint16_t EyeTrackingState_2[];
+extern uint32_t HandleMap[];
+extern uint16_t EyeTrackingState[];
 
 // Marks the registered entry for id with flag 0x100.
 void EyeTrackingService_ReleaseAtExtents(uint32_t id) {
     BSAutoLock guard(&EyeTrackingLock_2);
     uint32_t count = uiCurrentNumberTracking;
     for (uint32_t i = 0; i < count; ++i) {
-        if (HandleMap_2[i] == id) {
-            EyeTrackingState_2[i] |= 0x100;
+        if (HandleMap[i] == id) {
+            EyeTrackingState[i] |= 0x100;
             i = count;
         }
     }
@@ -1283,7 +1333,7 @@ void init_EyesTracking()
 
 // @f4 0x142a73ab0
 namespace ns_init_FaceAnimationDatas {
-extern void* FaceAnimationDatas_2[30];
+extern void* FaceAnimationDatas[30];
 
 void atexit_FaceAnimationDatas();          // dynamic atexit destructor for FaceAnimationDatas // src: PDB 1.10.155
 __int64 atexit_atonexit(__int64); // atexit
@@ -1292,7 +1342,7 @@ __int64 atexit_atonexit(__int64); // atexit
 __int64 init_FaceAnimationDatas()
 {
     for (int i = 0; i < 30; ++i)
-        FaceAnimationDatas_2[i] = nullptr;
+        FaceAnimationDatas[i] = nullptr;
     return atexit_atonexit((__int64)&atexit_FaceAnimationDatas);
 }
 }   // namespace ns_init_FaceAnimationDatas
@@ -1304,13 +1354,13 @@ extern "C" int atexit_atonexit(void (__cdecl*)());
 
 // The engine global zeroed by the initialiser.
 // src: reasoned name
-extern "C" uint64_t HeadTrackTargets_2[];
+extern "C" uint64_t HeadTrackTargets[];
 
 // Zero-initialises the global and registers its destructor.
 // src: reasoned name
 void init_HeadTrackTargets()
 {
-    uint64_t* slot = HeadTrackTargets_2;
+    uint64_t* slot = HeadTrackTargets;
     for (uint32_t i = 0; i < 0x1e; ++i)
         slot[i] = 0;
     atexit_atonexit(atexit_HeadTrackTargets);
@@ -1478,11 +1528,11 @@ public:
 };
 
 // A static array of 30 reference-counted pointers; atexit_FaceAnimationDatas is its atexit destructor.
-extern NiPointer<NiRefObject> FaceAnimationDatas_2[30];
+extern NiPointer<NiRefObject> FaceAnimationDatas[30];
 
 void atexit_FaceAnimationDatas()
 {
-	NiPointer<NiRefObject>* element = FaceAnimationDatas_2 + 30;
+	NiPointer<NiRefObject>* element = FaceAnimationDatas + 30;
 	for (int count = 29; count >= 0; --count) {
 		--element;
 		element->Release();
@@ -1526,11 +1576,11 @@ public:
 };
 
 // A static array of 30 reference-counted pointers; atexit_HeadTrackTargets is its atexit destructor.
-extern NiPointer<NiRefObject> HeadTrackTargets_2[30];
+extern NiPointer<NiRefObject> HeadTrackTargets[30];
 
 void atexit_HeadTrackTargets()
 {
-	NiPointer<NiRefObject>* element = HeadTrackTargets_2 + 30;
+	NiPointer<NiRefObject>* element = HeadTrackTargets + 30;
 	for (int count = 29; count >= 0; --count) {
 		--element;
 		element->Release();

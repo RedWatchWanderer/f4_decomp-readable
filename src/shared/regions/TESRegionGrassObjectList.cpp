@@ -181,16 +181,16 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
 }   // namespace ns_TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject
 
 // @f4 0x140291870
-namespace ns_TESRegionGrassObjectList_RemoveTOL_u_int_int {
+namespace ns_TESRegionGrassObjectList_RemoveTOL_uint {
 extern "C" void* TESRegionGrassObjectList_Find(void* param);
 extern "C" void TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(void* param, void* param2);
 
-void TESRegionGrassObjectList_RemoveTOL_u_int_int(void* param)
+void TESRegionGrassObjectList_RemoveTOL_uint(void* param)
 {
     void* result = TESRegionGrassObjectList_Find(param);
     TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(param, result);
 }
-}   // namespace ns_TESRegionGrassObjectList_RemoveTOL_u_int_int
+}   // namespace ns_TESRegionGrassObjectList_RemoveTOL_uint
 
 // @f4 0x1402918a0
 namespace ns_TESRegionGrassObjectList_Clear {

@@ -11,7 +11,7 @@ extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 }
 extern unsigned long hkMonitorStream_m_instance;
-extern "C" char string_92[];
+extern "C" char str_Et[];
 
 struct ProfileEvent {
     const void* m_name;      // +0x00
@@ -97,7 +97,7 @@ void hknpAddActiveBodyPairsProcess(hknpSolverData const* solverData, hknpDeactiv
 
     if (log->m_current < log->m_end) {
         ProfileEvent* event = log->m_current;
-        event->m_name = string_92;
+        event->m_name = str_Et;
         event->m_ticks = (unsigned int)__rdtsc();
         log->m_current = event + 1;
     }

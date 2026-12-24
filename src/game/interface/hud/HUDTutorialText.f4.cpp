@@ -271,12 +271,12 @@ public:
 };
 
 // BSTGlobalEvent::EventSource<HUDTutorialTextEvent>'s singleton pointer
-extern BSTGlobalEvent::EventSource<HUDTutorialTextEvent>* BSTSingletonSDMBase_pinstanceS_200;
+extern BSTGlobalEvent::EventSource<HUDTutorialTextEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<HUDTutorialTextEvent>* BSTGlobalEvent::EventSource<HUDTutorialTextEvent>::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_200;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
 }
 
 template <class Event>

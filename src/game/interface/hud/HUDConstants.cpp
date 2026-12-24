@@ -74,13 +74,13 @@ void InitializeHdtHideSubtitleFixedString()
 // @f4 0x142a79140
 namespace ns_init_HUDCRC32_HDT_INVALID {
 extern unsigned char HUDCRC32_HDT_INVALID[];
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void atexit_atonexit(void (*)());
 void atexit_HUDCRC32_HDT_INVALID();
 
 void init_HUDCRC32_HDT_INVALID()
 {
-    BSFixedString_ctor_void(HUDCRC32_HDT_INVALID);
+    BSFixedString_ctor(HUDCRC32_HDT_INVALID);
     atexit_atonexit(atexit_HUDCRC32_HDT_INVALID);
 }
 }   // namespace ns_init_HUDCRC32_HDT_INVALID

@@ -47,7 +47,7 @@ struct Unknown_TemplateArray {
     BSTArrayBase base;
 };
 
-void BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator(Unknown_TemplateArray* array, const Unknown_TemplateArray& other);
+void BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(Unknown_TemplateArray* array, const Unknown_TemplateArray& other);
 
 // A BSTArray<BSTArray<DebrisTemplate*>>.
 struct Unknown_Array {
@@ -62,7 +62,7 @@ struct Unknown_Array {
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         Unknown_TemplateArray* slot = Data() + index;
         if (slot) {
-            BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor_BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator(slot, item);
+            BSTArray_NVFlex_DebrisTemplate_BSTArrayHeapAllocator_ctor(slot, item);
         }
     }
 
@@ -137,12 +137,12 @@ struct ModelQueue {
   unsigned lock;
   ModelEntry *head, **tail;
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *, void *);
+extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
   void PushAbsolute(ModelEntry *entry, unsigned n) {
-    BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[n % 512], entry);
+    BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
   void Push(ModelEntry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
@@ -152,7 +152,7 @@ struct ModelDatabase {
   char cacheAndStreamer[0x88700];
   ReleaseQueue queue;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
 struct ModelHandle {
@@ -161,7 +161,7 @@ struct ModelHandle {
   ~ModelHandle() {
     ModelEntry *current = entry;
     if (current) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
         db->queue.Push(current, 511);
     }
@@ -180,7 +180,7 @@ struct ModelArgs {
     postProcess = 1;
   }
 };
-extern int BSModelDB_Demand_BSModelDB(const char *, void *, void *);
+extern int BSModelDB_Demand_BSResource(const char *, void *, void *);
 extern FlexExtAsset *NVFlex_ConvertMeshToFlexAsset(NiAVObject *, float, float, const char *);
 
 namespace NVFlex {
@@ -196,7 +196,7 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
                            float particleSpacingScale) {
   ModelArgs argstype;
   ModelHandle hmodel;
-  int error = BSModelDB_Demand_BSModelDB(path, &hmodel, &argstype);
+  int error = BSModelDB_Demand_BSResource(path, &hmodel, &argstype);
   if (!error) {
     NiAVObject *root = hmodel.entry->model;
     FlexExtAsset *asset =

@@ -10,7 +10,7 @@
 #include <intrin.h>
 
 // @f4 0x14014c810
-namespace ns_lambda_b4f61d57_ctor_TESAIForm {
+namespace ns_TESAIForm_lambda_b4f61d57_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -18,16 +18,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_b4f61d57_ctor_TESAIForm(PairB220* self, void* first, void* second)
+PairB220* TESAIForm_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_b4f61d57_ctor_TESAIForm
+}   // namespace ns_TESAIForm_lambda_b4f61d57_ctor
 
 // @f4 0x14014c830
-namespace ns_lambda_b4f61d57_operator_call_TESAIForm {
+namespace ns_TESAIForm_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -40,7 +40,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_TESAIForm(FlagHolder14b5* self, void* unused, void* arg)
+int TESAIForm_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -51,10 +51,10 @@ int lambda_b4f61d57_operator_call_TESAIForm(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_TESAIForm
+}   // namespace ns_TESAIForm_lambda_b4f61d57_operator_call
 
 // @f4 0x14014c890
-namespace ns_lambda_8070c6ed_operator_call_TESAIForm {
+namespace ns_TESAIForm_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -73,13 +73,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_TESAIForm(CheckAll* state, Unused* unused, Item* item)
+int TESAIForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_TESAIForm
+}   // namespace ns_TESAIForm_lambda_8070c6ed_operator_call
 
 // @f4 0x14014c8d0
 namespace ns_TESAIForm_ctor {
@@ -431,12 +431,12 @@ uint64_t TESAIForm_SetAssistance(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_TESAIForm_SetAssistance
 
 // @f4 0x14014caf0
-namespace ns_TESAIForm_GetConfidenceLevel_void {
+namespace ns_TESAIForm_GetConfidenceLevel {
 extern "C" {
     extern void* pConfidenceLevelsA[];
 }
 
-float TESAIForm_GetConfidenceLevel_void(void* rcx) {
+float TESAIForm_GetConfidenceLevel(void* rcx) {
     struct Target {
         uint64_t unk00;
         float val;
@@ -451,10 +451,10 @@ float TESAIForm_GetConfidenceLevel_void(void* rcx) {
     Target* target = (Target*)ptr;
     return target->val;
 }
-}   // namespace ns_TESAIForm_GetConfidenceLevel_void
+}   // namespace ns_TESAIForm_GetConfidenceLevel
 
 // @f4 0x14014cb20
-namespace ns_TESAIForm_GetConfidenceLevel_u_char {
+namespace ns_TESAIForm_GetConfidenceLevel_uchar {
 // The confidence setting's value for a level below 5 (the settings at pConfidenceLevelsA); 0 for any other level.
 // Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
 
@@ -510,7 +510,7 @@ float TESAIForm::GetConfidenceLevel(uint8_t level)
         return 0.0f;
     return pConfidenceLevelsA[level]->GetFloat();
 }
-}   // namespace ns_TESAIForm_GetConfidenceLevel_u_char
+}   // namespace ns_TESAIForm_GetConfidenceLevel_uchar
 
 // @f4 0x14014cb50
 namespace ns_TESAIForm_GetConfidenceLevel_float {
@@ -1185,48 +1185,48 @@ void TESAIForm_LoadGame(void* target, Flaggable* source)
 }   // namespace ns_TESAIForm_LoadGame
 
 // @f4 0x14014d0d0
-namespace ns_lambda_537554c4_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESAIForm_lambda_537554c4_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_537554c4_operator_call(const uint32_t& key, void* const& item)
+bool TESAIForm_lambda_537554c4_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_537554c4_operator_call
+}   // namespace ns_TESAIForm_lambda_537554c4_operator_call
 
 // @f4 0x14014d160
-namespace ns_lambda_62660755_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESAIForm_lambda_62660755_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_62660755_operator_call(void* context, void* const& item)
+bool TESAIForm_lambda_62660755_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_62660755_operator_call
+}   // namespace ns_TESAIForm_lambda_62660755_operator_call
 
 // @f4 0x14014d180
-namespace ns_lambda_62660755_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESAIForm_lambda_62660755_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_62660755_helper_func_cdecl(void* const& item)
+bool TESAIForm_lambda_62660755_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_62660755_helper_func_cdecl
+}   // namespace ns_TESAIForm_lambda_62660755_helper_func_cdecl
 
 // @f4 0x14014d1b0
 namespace ns_TESAIForm_scalar_deleting_dtor {
@@ -1296,22 +1296,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bFixAIPackagesOnLoad_2;   // INISetting "bFixAIPackagesOnLoad:General"
+extern Setting bFixAIPackagesOnLoad;   // INISetting "bFixAIPackagesOnLoad:General"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bFixAIPackagesOnLoad();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bFixAIPackagesOnLoad:General": registers it with the INISettingCollection.
-// src: STRING "bFixAIPackagesOnLoad:General" (the key of the setting at bFixAIPackagesOnLoad_2)
+// src: STRING "bFixAIPackagesOnLoad:General" (the key of the setting at bFixAIPackagesOnLoad)
 void InitINISetting_bFixAIPackagesOnLoad_General()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bFixAIPackagesOnLoad_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bFixAIPackagesOnLoad);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bFixAIPackagesOnLoad);
 }
 }   // namespace ns_init_bFixAIPackagesOnLoad
@@ -1364,11 +1364,11 @@ public:
 };
 
 // The INI setting "bFixAIPackagesOnLoad:General".
-extern SettingT<INISettingCollection> bFixAIPackagesOnLoad_2;
+extern SettingT<INISettingCollection> bFixAIPackagesOnLoad;
 
 // Exit-time destructor of the INI setting "bFixAIPackagesOnLoad:General".  src: STRING "bFixAIPackagesOnLoad:General" (the setting's key)
 void DestroyINISetting_bFixAIPackagesOnLoad_General()
 {
-    bFixAIPackagesOnLoad_2.~SettingT();
+    bFixAIPackagesOnLoad.~SettingT();
 }
 }   // namespace ns_atexit_bFixAIPackagesOnLoad

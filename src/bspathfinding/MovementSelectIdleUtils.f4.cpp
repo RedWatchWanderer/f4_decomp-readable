@@ -162,7 +162,7 @@ void ComputeRotationFromEulerAngles(float afX, float afY, float afZ, NiMatrix3& 
 
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;   // DirectX::g_XMInfinity
 extern const float real_41200000;
-extern const NiPoint3 NiPoint3_ZERO_2;               // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;               // NiPoint3::ZERO
 extern MovementManager* BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS;             // MovementManager::pInstanceS
 extern const float fMinMoveSpeedSqrS_MovementSelectIdleUtils;                  // fMinMoveSpeedSqrS
 extern const NiPoint3 WorldForwardS_MovementSelectIdleUtils;               // WorldForwardS
@@ -226,9 +226,9 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
         XMVECTOR length = XMVector3Length(LoadPoint(resultData.kUnknown00));
         float fDistance = XMVectorGetX(XMVectorAndInt(length, XMVectorNotEqual(DirectX_g_XMInfinity, length)));
         __declspec(align(16)) NiPoint3A closestPointOnPath;
-        closestPointOnPath.x = NiPoint3_ZERO_2.x;
-        closestPointOnPath.y = NiPoint3_ZERO_2.y;
-        closestPointOnPath.z = NiPoint3_ZERO_2.z;
+        closestPointOnPath.x = NiPoint3_ZERO.x;
+        closestPointOnPath.y = NiPoint3_ZERO.y;
+        closestPointOnPath.z = NiPoint3_ZERO.z;
         if (!(fDistance > real_41200000) || arPathFollowingInterfaceC.GetPointAlongPath(fDistance, closestPointOnPath))
         {
             bPlayed = true;
@@ -252,7 +252,7 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
             MovementCorrection correction;
             if (!arQueryState.IsMoving())
             {
-                correction.SetupCorrectionUpdateToFaceTarget(resultData, idleEndLoc, orientationAngleCorrection, NiPoint3_ZERO_2, NiPoint3_ZERO_2);
+                correction.SetupCorrectionUpdateToFaceTarget(resultData, idleEndLoc, orientationAngleCorrection, NiPoint3_ZERO, NiPoint3_ZERO);
             }
             else
             {

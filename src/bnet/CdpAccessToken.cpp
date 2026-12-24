@@ -74,14 +74,14 @@ public:
         return m_length;
     }
 
-    void bnet_impl_detail_FixedString_Append_85(const char* apStr, size_t auiLen);
+    void bnet_impl_detail_FixedString_Append_1800_uint64(const char* apStr, size_t auiLen);
 
     BnetFixedString(const BnetFixedString& arOther)
         : m_heap(), m_length(0)
     {
         m_inlineBuf[0] = 0;
         m_heap.Clear();
-        bnet_impl_detail_FixedString_Append_85(arOther.CStr(), arOther.Length());
+        bnet_impl_detail_FixedString_Append_1800_uint64(arOther.CStr(), arOther.Length());
     }
 };
 
@@ -112,7 +112,7 @@ struct SmallBufferArray
 };
 
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
-void bnet_impl_detail_FixedString_Append_85(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+void bnet_impl_detail_FixedString_Append_1800_uint64(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
 
 SmallBufferArray* bnet_CdpAccessToken_operator_assign(SmallBufferArray* a_this, SmallBufferArray* a_other)
 {
@@ -123,7 +123,7 @@ SmallBufferArray* bnet_CdpAccessToken_operator_assign(SmallBufferArray* a_this, 
         std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
         a_this->size = a_other->size;
     } else {
-        bnet_impl_detail_FixedString_Append_85(a_this, a_other->buffer, a_other->size);
+        bnet_impl_detail_FixedString_Append_1800_uint64(a_this, a_other->buffer, a_other->size);
     }
     a_other->size = 0;
     a_other->buffer[0] = 0;
@@ -133,23 +133,23 @@ SmallBufferArray* bnet_CdpAccessToken_operator_assign(SmallBufferArray* a_this, 
 }   // namespace ns_bnet_CdpAccessToken_operator_assign
 
 // @f4 0x1426dc370
-namespace ns_bnet_CdpAccessToken_ctor_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char {
-void bnet_impl_detail_FixedString_ctor_31(void* apThis);
+namespace ns_bnet_CdpAccessToken_ctor_FixedString {
+void bnet_impl_detail_FixedString_ctor_char_1800(void* apThis);
 
-void* bnet_CdpAccessToken_ctor_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char(void* apThis)
+void* bnet_CdpAccessToken_ctor_FixedString(void* apThis)
 {
-	bnet_impl_detail_FixedString_ctor_31(apThis);
+	bnet_impl_detail_FixedString_ctor_char_1800(apThis);
 	return apThis;
 }
-}   // namespace ns_bnet_CdpAccessToken_ctor_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char
+}   // namespace ns_bnet_CdpAccessToken_ctor_FixedString
 
 // @f4 0x1426dc390
 namespace ns_bnet_CdpAccessToken_ctor_2 {
-void bnet_impl_detail_FixedString_ctor_31(void* apThis);
+void bnet_impl_detail_FixedString_ctor_char_1800(void* apThis);
 
-void* bnet_CdpAccessToken_ctor_bnet_CdpAccessToken(void* apThis)
+void* bnet_CdpAccessToken_ctor(void* apThis)
 {
-	bnet_impl_detail_FixedString_ctor_31(apThis);
+	bnet_impl_detail_FixedString_ctor_char_1800(apThis);
 	return apThis;
 }
 }   // namespace ns_bnet_CdpAccessToken_ctor_2

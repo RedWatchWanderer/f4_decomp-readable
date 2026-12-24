@@ -31,10 +31,10 @@ public:
     void Clear();
 };
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_1425b50c0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_1425b50c0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 
 namespace BSPlatform {
 

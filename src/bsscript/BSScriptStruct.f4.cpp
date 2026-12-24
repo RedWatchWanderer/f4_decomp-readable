@@ -419,9 +419,9 @@ uint32_t Node::BSScript_Struct_CountRefsToRef(void* a, void* b, uint32_t depth)
 }   // namespace ns_BSScript_Struct_CountRefsToRef
 
 // @f4 0x14271c950
-namespace ns_lambda_7f4e4e03_operator_call {
-extern "C" const char string_2[];
-extern "C" const char string_1848[];
+namespace ns_BSScriptStruct_lambda_7f4e4e03_operator_call {
+extern "C" const char str_empty[];
+extern "C" const char str_s_s_14[];
 
 namespace BSStringPool
 {
@@ -450,7 +450,7 @@ public:
     ~BSStringT() { pString = nullptr; }
 
     int SPrintF(const Char* format, ...);
-    const Char* QString() const { return pString ? pString : string_2; }
+    const Char* QString() const { return pString ? pString : str_empty; }
 
 private:
     Char storage[Capacity];
@@ -495,7 +495,7 @@ void lambda_7f4e4e03826a9abe37163875e4a1e5f3::operator()(BSFixedString& arName) 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
     const char* name = varName.QString();
     const char* prefix = namePrefix.QString();
-    buffer.SPrintF(string_1848, prefix, name);
+    buffer.SPrintF(str_s_s_14, prefix, name);
     arName = buffer.QString();
 }
-}   // namespace ns_lambda_7f4e4e03_operator_call
+}   // namespace ns_BSScriptStruct_lambda_7f4e4e03_operator_call

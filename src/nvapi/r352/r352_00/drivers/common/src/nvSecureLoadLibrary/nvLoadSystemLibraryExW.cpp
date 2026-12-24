@@ -1,10 +1,10 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296b600;
+struct HINSTANCE;
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
-extern "C" __declspec(dllimport) HINSTANCE_14296b600* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
+extern "C" __declspec(dllimport) HINSTANCE* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
 
 // Does the name contain a path separator?
 int ContainsPathSeparator(const wchar_t* pszPath);
@@ -12,9 +12,9 @@ int ContainsPathSeparator(const wchar_t* pszPath);
 wchar_t* CreateSystemFilePath(const wchar_t* pszModuleName);
 
 // src: PC_PDB_2019 0x14296b600 (loads a module by bare name from the system directory only)
-extern "C" HINSTANCE_14296b600* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags)
+extern "C" HINSTANCE* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags)
 {
-    HINSTANCE_14296b600* hResult = 0;
+    HINSTANCE* hResult = 0;
     wchar_t* pszWideFileName;
 
     SetLastError(0);

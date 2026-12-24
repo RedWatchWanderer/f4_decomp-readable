@@ -4,7 +4,7 @@
 // @f4 0x1405581d0
 namespace ns_ScriptVariable_Compare {
 // The sub-object comparator.  src: traced callee
-extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSStringT_char_1_DynamicMemoryManagementPol(void* a1, void* a2);
+extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(void* a1, void* a2);
 
 // The compared object.  src: reasoned name
 struct CompareObject {
@@ -28,6 +28,6 @@ bool ScriptVariable_Compare(CompareObject* self, CompareObject* other)
     if (self->m_fField4 != other->m_fField4)
         return true;
 
-    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_BSStringT_char_1_DynamicMemoryManagementPol(self->m_subField10, other->m_subField10) != 0;
+    return BSStringT_char_1_DynamicMemoryManagementPol_operator_ne_TESScriptVariable(self->m_subField10, other->m_subField10) != 0;
 }
 }   // namespace ns_ScriptVariable_Compare

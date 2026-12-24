@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f5d460
-namespace ns_hkMemoryMeshTexture_ctor_void {
+namespace ns_hkMemoryMeshTexture_ctor {
 // src: PC_PDB_2019 0x141f5d460 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -81,4 +81,4 @@ hkMemoryMeshTexture::hkMemoryMeshTexture()
     : m_filename(), m_data(), m_format(), m_hasMipMaps(), m_filterMode(), m_usageHint(), m_textureCoordChannel((int)0xffffffff)
 {
 }
-}   // namespace ns_hkMemoryMeshTexture_ctor_void
+}   // namespace ns_hkMemoryMeshTexture_ctor

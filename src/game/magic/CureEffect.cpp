@@ -6,20 +6,20 @@
 #include <stddef.h>
 
 // @f4 0x140c58f60
-namespace ns_lambda_3917b636_operator_call_CureEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CureEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CureEffect(unsigned int* apValue, void** appObject)
+bool CureEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CureEffect
+}   // namespace ns_CureEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c58fb0
-namespace ns_lambda_4b841932_operator_call_CureEffect {
+namespace ns_CureEffect_lambda_4b841932_operator_call {
 struct FormTrackingRecord {
     void* dispatch;
     uint32_t unknown08;
@@ -29,27 +29,27 @@ struct FormTrackingRecord {
 class FormTrackingRegistry;
 class TrackedFormSet;
 
-extern FormTrackingRegistry* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(TrackedFormSet* set, FormTrackingRecord* record);
+extern FormTrackingRegistry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(TrackedFormSet* set, FormTrackingRecord* record);
 
 // src: reasoned name from filtering two form flag categories before adding the record.
 bool TrackSelectedFormCategories(void*, FormTrackingRecord* const& source)
 {
     FormTrackingRecord* record = source;
-    FormTrackingRegistry* registry = BSTSingletonSDMBase_pinstanceS_4;
+    FormTrackingRegistry* registry = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t category = record->flags & 0x70000000u;
     if (((category - 0x10000000u) & 0xefffffffu) == 0) {
         TrackedFormSet* tracked = reinterpret_cast<TrackedFormSet*>(
             reinterpret_cast<unsigned char*>(registry) + 0x100);
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(tracked, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(tracked, record);
         (void)record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CureEffect
+}   // namespace ns_CureEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c59000
-namespace ns_CureEffect_ctor_Actor_MagicItem_EffectItem_MagicSystem_SpellType {
+namespace ns_CureEffect_ctor_MagicSystem {
 struct Object;
 
 struct Object
@@ -63,7 +63,7 @@ struct Object
 extern void* CureEffect_vftable[];
 void ActiveEffect_ctor();
 
-Object* CureEffect_ctor_Actor_MagicItem_EffectItem_MagicSystem_SpellType(Object* apThis, void*, void*, void*, unsigned int auiArg4)
+Object* CureEffect_ctor_MagicSystem(Object* apThis, void*, void*, void*, unsigned int auiArg4)
 {
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
@@ -71,10 +71,10 @@ Object* CureEffect_ctor_Actor_MagicItem_EffectItem_MagicSystem_SpellType(Object*
 	apThis->u98 = (unsigned int)auiArg4;
 	return apThis;
 }
-}   // namespace ns_CureEffect_ctor_Actor_MagicItem_EffectItem_MagicSystem_SpellType
+}   // namespace ns_CureEffect_ctor_MagicSystem
 
 // @f4 0x140c59040
-namespace ns_CureEffect_ctor_Actor_MagicItem_EffectItem_EffectArchetypes_ArchetypeID {
+namespace ns_CureEffect_ctor_EffectArchetypes {
 struct Object;
 
 struct Object
@@ -88,7 +88,7 @@ struct Object
 extern void* CureEffect_vftable[];
 void ActiveEffect_ctor();
 
-Object* CureEffect_ctor_Actor_MagicItem_EffectItem_EffectArchetypes_ArchetypeID(Object* apThis, void*, void*, void*, unsigned int auiArg4)
+Object* CureEffect_ctor_EffectArchetypes(Object* apThis, void*, void*, void*, unsigned int auiArg4)
 {
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
@@ -96,7 +96,7 @@ Object* CureEffect_ctor_Actor_MagicItem_EffectItem_EffectArchetypes_ArchetypeID(
 	apThis->u9c = (unsigned int)auiArg4;
 	return apThis;
 }
-}   // namespace ns_CureEffect_ctor_Actor_MagicItem_EffectItem_EffectArchetypes_ArchetypeID
+}   // namespace ns_CureEffect_ctor_EffectArchetypes
 
 // @f4 0x140c59240
 namespace ns_CureEffect_InstantiateCureAddiction {
@@ -110,11 +110,11 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -211,76 +211,76 @@ void CureEffect::Start()
 }   // namespace ns_CureEffect_Start
 
 // @f4 0x140c59430
-namespace ns_lambda_062d597c_ctor {
+namespace ns_CureEffect_lambda_062d597c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_062d597c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CureEffect_lambda_062d597c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_062d597c_ctor
+}   // namespace ns_CureEffect_lambda_062d597c_ctor
 
 // @f4 0x140c59440
-namespace ns_lambda_062d597c_operator_call {
+namespace ns_CureEffect_lambda_062d597c_operator_call {
 struct Manager;
 struct Object;
 struct ObjectQueue;
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_2;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(ObjectQueue* queue, Object* object, uint32_t flags);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(ObjectQueue* queue, Object* object, uint32_t flags);
 
 // Hands a non-null object to the manager's queue at +0x200 together with
 // the entry's flags; always returns false.
-bool lambda_062d597c_operator_call(const uint32_t* flags, Object* const* object)
+bool CureEffect_lambda_062d597c_operator_call(const uint32_t* flags, Object* const* object)
 {
     Object* current = *object;
     if (current)
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(reinterpret_cast<ObjectQueue*>(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200), current, *flags);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(reinterpret_cast<ObjectQueue*>(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200), current, *flags);
     return false;
 }
-}   // namespace ns_lambda_062d597c_operator_call
+}   // namespace ns_CureEffect_lambda_062d597c_operator_call
 
 // @f4 0x140c594c0
-namespace ns_lambda_cf7d85b7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CureEffect_lambda_cf7d85b7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_cf7d85b7_operator_call(unsigned int* apValue, void** appObject)
+bool CureEffect_lambda_cf7d85b7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_cf7d85b7_operator_call
+}   // namespace ns_CureEffect_lambda_cf7d85b7_operator_call
 
 // @f4 0x140c59550
-namespace ns_lambda_ef5a3b1c_operator_call {
+namespace ns_CureEffect_lambda_ef5a3b1c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ef5a3b1c_operator_call(void*, void** handle)
+bool CureEffect_lambda_ef5a3b1c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ef5a3b1c_operator_call
+}   // namespace ns_CureEffect_lambda_ef5a3b1c_operator_call
 
 // @f4 0x140c59570
-namespace ns_lambda_ef5a3b1c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CureEffect_lambda_ef5a3b1c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_ef5a3b1c_helper_func_cdecl(void* apArg)
+bool CureEffect_lambda_ef5a3b1c_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_ef5a3b1c_helper_func_cdecl
+}   // namespace ns_CureEffect_lambda_ef5a3b1c_helper_func_cdecl
 
 // @f4 0x140c595c0
-namespace ns_lambda_bcc02ac3_operator_call {
+namespace ns_CureEffect_lambda_bcc02ac3_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -288,26 +288,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bcc02ac3_operator_call(void* context, ManagedObject* const& object)
+bool CureEffect_lambda_bcc02ac3_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bcc02ac3_operator_call
+}   // namespace ns_CureEffect_lambda_bcc02ac3_operator_call
 
 // @f4 0x140c59610
-namespace ns_lambda_bcc02ac3_helper_func_cdecl {
+namespace ns_CureEffect_lambda_bcc02ac3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -315,23 +315,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_bcc02ac3_helper_func_cdecl(ManagedObject* const& object)
+bool CureEffect_lambda_bcc02ac3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_bcc02ac3_helper_func_cdecl
+}   // namespace ns_CureEffect_lambda_bcc02ac3_helper_func_cdecl
 
 // @f4 0x140c59680
 namespace ns_CureEffect_scalar_deleting_dtor {
@@ -391,40 +391,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CureEffect
 
 // @f4 0x142a94ed0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CureEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CureEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CureEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect
 
 // @f4 0x142a94ee0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect
 
 // @f4 0x142a94ef0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect
 
 // @f4 0x142a94f00
 namespace ns_init_DEG_15_CureEffect {
@@ -452,11 +452,11 @@ void init_DEG_1_CureEffect()
 // @f4 0x142a94f40
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect {
 extern unsigned char EmptyIdentifierSC_CureEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CureEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CureEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CureEffect
 
@@ -604,12 +604,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -621,28 +621,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CureEffect
 
 // @f4 0x142bd4c60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CureEffect
 
 // @f4 0x142bd4c70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CureEffect
 
 // @f4 0x142bd4c80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CureEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CureEffect

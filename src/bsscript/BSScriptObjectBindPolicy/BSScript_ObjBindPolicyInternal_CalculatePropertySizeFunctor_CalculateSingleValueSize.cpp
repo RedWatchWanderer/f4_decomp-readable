@@ -86,8 +86,8 @@ public:
     static EntryType* QTerminatorAddr()
     {
         // The terminator entry of this table type (src: PDB 1.10.155), read through its placeholder: the shared map has no name for it.
-        extern EntryType BSTScatterTableKernel_deadbeef_288;
-        return &BSTScatterTableKernel_deadbeef_288;
+        extern EntryType BSTScatterTableKernel_deadbeef_SimpleValue;
+        return &BSTScatterTableKernel_deadbeef_SimpleValue;
     }
 
     unsigned int uiSize;

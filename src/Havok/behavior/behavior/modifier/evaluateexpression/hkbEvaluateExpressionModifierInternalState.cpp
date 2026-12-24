@@ -292,7 +292,7 @@ void* hkbEvaluateExpressionModifierInternalState::operator new(size_t nbytes) {
 }   // namespace ns_hkbEvaluateExpressionModifierInternalState_operator_new
 
 // @f4 0x141fcb7d0
-namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifierInternalSta {
+namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifier {
 struct hkResult
 {
     hkResult() throw() {}
@@ -372,7 +372,7 @@ hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAl
     this->m_size = n;
     return *this;
 }
-}   // namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifierInternalSta
+}   // namespace ns_hkArray_operator_assign_hkbEvaluateExpressionModifier
 
 // @f4 0x141fcb8e0
 namespace ns_hkArrayBase_copyFromArray {

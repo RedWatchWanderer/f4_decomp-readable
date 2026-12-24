@@ -120,7 +120,7 @@ struct DynFixedString {
     DynFixedString& operator=(const DynFixedString& other);
 };
 
-extern "C" void bnet_impl_detail_FixedString_Append_39(DynFixedString* self, const char* str, unsigned __int64 len);
+extern "C" void bnet_impl_detail_FixedString_Append_33_uint64(DynFixedString* self, const char* str, unsigned __int64 len);
 
 DynFixedString& DynFixedString::operator=(const DynFixedString& other)
 {
@@ -129,7 +129,7 @@ DynFixedString& DynFixedString::operator=(const DynFixedString& other)
     m_pAlias = m_pData;
     const unsigned __int64 len = other.m_length;
     const char* str = (other.m_pEnd != other.m_pData) ? other.m_pData : other.m_buffer;
-    bnet_impl_detail_FixedString_Append_39(this, str, len);
+    bnet_impl_detail_FixedString_Append_33_uint64(this, str, len);
     return *this;
 }
 
@@ -165,10 +165,10 @@ Obj* bnet_UgcReleaseNote_operator_assign(Obj* dest, const Obj* src)
 
 // @f4 0x1426aa150
 namespace ns_bnet_UgcReleaseNote_ctor {
-extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_2(void*, const char*, unsigned __int64) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_6(void*, const char*, unsigned __int64) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(void*, const char*, unsigned __int64) throw(...);
-extern "C" void bnet_impl_detail_FixedString_Append_39(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_10_uint64(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_char_512_1(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_32_uint64(void*, const char*, unsigned __int64) throw(...);
+extern "C" void bnet_impl_detail_FixedString_Append_33_uint64(void*, const char*, unsigned __int64) throw(...);
 
 namespace bnet
 {
@@ -194,7 +194,7 @@ namespace bnet
             {
                 static void Apply(void* destination, const char* text, unsigned __int64 length)
                 {
-                    bnet_impl_detail_FixedString_Append_BSModsManager_2(destination, text, length);
+                    bnet_impl_detail_FixedString_Append_10_uint64(destination, text, length);
                 }
             };
 
@@ -203,7 +203,7 @@ namespace bnet
             {
                 static void Apply(void* destination, const char* text, unsigned __int64 length)
                 {
-                    bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(destination, text, length);
+                    bnet_impl_detail_FixedString_Append_32_uint64(destination, text, length);
                 }
             };
 
@@ -212,7 +212,7 @@ namespace bnet
             {
                 static void Apply(void* destination, const char* text, unsigned __int64 length)
                 {
-                    bnet_impl_detail_FixedString_Append_BSModsManager_6(destination, text, length);
+                    bnet_impl_detail_FixedString_Append_char_512_1(destination, text, length);
                 }
             };
 
@@ -221,7 +221,7 @@ namespace bnet
             {
                 static void Apply(void* destination, const char* text, unsigned __int64 length)
                 {
-                    bnet_impl_detail_FixedString_Append_39(destination, text, length);
+                    bnet_impl_detail_FixedString_Append_33_uint64(destination, text, length);
                 }
             };
 

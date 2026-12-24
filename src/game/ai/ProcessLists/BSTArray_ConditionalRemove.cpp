@@ -111,13 +111,13 @@ public:
         --size;
         return at(index);
     }
-    template<class Predicate> void BSTArray_ConditionalRemove_lambda_2cd66446_bool(const Predicate&, bool);
+    template<class Predicate> void BSTArray_ConditionalRemove_lambda_2cd66446(const Predicate&, bool);
 };
 
 // BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>::ConditionalRemove<lambda_2cd66446094c8a36bc0cd8b98b346f18>
 // src: PC_PDB_2019 0x140f15210
 template<>
-void BSTArray<ActorHandle, BSTArrayHeapAllocator>::BSTArray_ConditionalRemove_lambda_2cd66446_bool(
+void BSTArray<ActorHandle, BSTArrayHeapAllocator>::BSTArray_ConditionalRemove_lambda_2cd66446(
     const InitAnimPositionQueueLambda& aFunctor, bool abRemoveFast) {
     iterator curr = begin();
     BSContainer::ForEachResult result = BSContainer::Continue;

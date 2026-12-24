@@ -216,10 +216,10 @@ struct SpriteArray : BSTArrayHeapAllocator, BSTArrayBase
     }
 };
 
-class BGSLensFlare_1402efbb0
+class LocalBGSLensFlare
 {
 public:
-    virtual ~BGSLensFlare_1402efbb0();
+    virtual ~LocalBGSLensFlare();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -233,14 +233,14 @@ public:
     SpriteArray sprites;
 };
 
-void BGSLensFlare_1402efbb0::BGSLensFlare_ClearData()
+void LocalBGSLensFlare::BGSLensFlare_ClearData()
 {
     sprites.Clear();
 }
 }   // namespace ns_BGSLensFlare_ClearData
 
 // @f4 0x1402efc20
-namespace ns_BSTArray_Add_BGSLensFlareSprite {
+namespace ns_BSTArray_Add_BSLensFlareSpriteRenderData {
 struct RefCounted {
     void* field_00;
     unsigned int refCount;
@@ -262,7 +262,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BGSLensFlareSprite(RefArray* array, RefCounted* item)
+unsigned int BSTArray_Add_BSLensFlareSpriteRenderData(RefArray* array, RefCounted* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -271,21 +271,21 @@ unsigned int BSTArray_Add_BGSLensFlareSprite(RefArray* array, RefCounted* item)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSLensFlareSprite
+}   // namespace ns_BSTArray_Add_BSLensFlareSpriteRenderData
 
 // @f4 0x1402efcc0
-namespace ns_BSTArray_ctor_BGSLensFlare {
+namespace ns_BSTArray_ctor_BSLensFlareSpriteRenderData {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSLensFlare(Obj* self)
+Obj* BSTArray_ctor_BSLensFlareSpriteRenderData(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BGSLensFlare
+}   // namespace ns_BSTArray_ctor_BSLensFlareSpriteRenderData
 
 // @f4 0x1402efce0
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_ctor {
@@ -343,7 +343,7 @@ BSLensFlareRenderData::BSLensFlareRenderData() : count(0)
 }   // namespace ns_BSLensFlareRenderData_ctor
 
 // @f4 0x1402efdb0
-namespace ns_BSTArray_dtor_BGSLensFlare {
+namespace ns_BSTArray_dtor_BSLensFlareSpriteRenderData {
 struct RefBase {
     virtual void Delete0();
     virtual void Destroy();
@@ -366,13 +366,13 @@ struct ScrapArr {
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
-    void BSTArray_dtor_BGSLensFlare();
+    void BSTArray_dtor_BSLensFlareSpriteRenderData();
 };
 
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_dtor_BGSLensFlare() {
+void ScrapArr::BSTArray_dtor_BSLensFlareSpriteRenderData() {
     Elem* p = data;
     if (p) {
         if (size) {
@@ -391,7 +391,7 @@ void ScrapArr::BSTArray_dtor_BGSLensFlare() {
     BSTArrayBase_dtor(&size);
     BSTArrayHeapAllocator_dtor();
 }
-}   // namespace ns_BSTArray_dtor_BGSLensFlare
+}   // namespace ns_BSTArray_dtor_BSLensFlareSpriteRenderData
 
 // @f4 0x1402efe20
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_dtor {
@@ -566,7 +566,7 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSLensFlare_scalar_deleting_dtor
 
 // @f4 0x1402f0070
-namespace ns_BSTArray_AddUninitialized_BGSLensFlare {
+namespace ns_BSTArray_AddUninitialized_BSLensFlareSpriteRenderData {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -577,16 +577,16 @@ struct BhkNPCollisionObjectPtrArray {
 };
 
 // Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BGSLensFlare(BhkNPCollisionObjectPtrArray* array)
+uint32_t BSTArray_AddUninitialized_BSLensFlareSpriteRenderData(BhkNPCollisionObjectPtrArray* array)
 {
     uint32_t currentCapacity = array->heap.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSLensFlare
+}   // namespace ns_BSTArray_AddUninitialized_BSLensFlareSpriteRenderData
 
 // @f4 0x1402f00b0
-namespace ns_BSTArray_Clear_BGSLensFlare {
+namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData {
 struct RefBase {
     virtual void Delete0();
     virtual void Destroy();
@@ -614,11 +614,11 @@ struct ScrapArr {
     uint32_t size;
 
     void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_BGSLensFlare(bool freeMem);
+    void BSTArray_Clear_BSLensFlareSpriteRenderData(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_BGSLensFlare(bool freeMem) {
+void ScrapArr::BSTArray_Clear_BSLensFlareSpriteRenderData(bool freeMem) {
     Elem8* p = data;
     if (p) {
         if (size) {
@@ -637,7 +637,7 @@ void ScrapArr::BSTArray_Clear_BGSLensFlare(bool freeMem) {
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BGSLensFlare
+}   // namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData
 
 // @f4 0x1402f0130
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create {
@@ -720,7 +720,7 @@ TESForm* ConcreteFormFactory_BGSLensFlare_155_Create(void*)
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create
 
 // @f4 0x1402f01d0
-namespace ns_BSTArray_DestructItems_BGSLensFlare {
+namespace ns_BSTArray_DestructItems_BSLensFlareSpriteRenderData {
 // A reference-counted object: vtable at offset 0, refcount at offset 8.
 // Destroy is the second virtual function (vtable slot 1).
 struct RefObject {
@@ -737,7 +737,7 @@ struct ArrayHolder {
 
 // Release a range of intrusive-refcounted pointers held in an array.
 // src: reasoned name - BSTArray-style release of a half-open index range
-void BSTArray_DestructItems_BGSLensFlare(ArrayHolder* holder, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_BSLensFlareSpriteRenderData(ArrayHolder* holder, uint32_t index, uint32_t count)
 {
     RefObject** items = holder->data + index;
     for (uint32_t i = 0; i < count; ++i) {
@@ -746,7 +746,7 @@ void BSTArray_DestructItems_BGSLensFlare(ArrayHolder* holder, uint32_t index, ui
             obj->Destroy();
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BGSLensFlare
+}   // namespace ns_BSTArray_DestructItems_BSLensFlareSpriteRenderData
 
 // @f4 0x1402f0220
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormID {

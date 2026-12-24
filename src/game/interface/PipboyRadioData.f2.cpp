@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x140c4bb20
-namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioData {
+namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiData, uint32_t auiSeed);
 }
@@ -200,10 +200,10 @@ BSEventNotifyControl PipboyRadioData::ProcessEvent(const RadioManager::PipboyFre
     static_cast<PipboyDataGroup_LockDataGroup_Group*>(static_cast<PipboyDataGroup*>(this))->PipboyDataGroup_UnlockDataGroup();
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioData
+}   // namespace ns_PipboyRadioData_ProcessEvent_PipboyFrequencyDetectionEvent
 
 // @f4 0x140c4bd50
-namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioData_2 {
+namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent {
 // src: PC_PDB_2019 0x140c4bd50
 // PipboyRadioData::ProcessEvent(const RadioManager::PipboyRadioTuningEvent&, BSTEventSource<...>*)
 
@@ -361,7 +361,7 @@ int32_t PipboyRadioData::ProcessEvent(const PipboyRadioTuningEvent& event, void*
     PipboyDataGroup_UnlockDataGroup(this);
     return 0;
 }
-}   // namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioData_2
+}   // namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent
 
 // @f4 0x140c4bee0
 namespace ns_PipboyRadioData_AddStation {
@@ -373,7 +373,7 @@ extern unsigned char PipboyRadioData_StationFrequencyKeySC[];
 extern unsigned char PipboyRadioData_StationActiveKeySC[];
 extern unsigned char PipboyRadioData_StationInRangeKeySC[];
 __int64 PipboyArray_CreateElement_PipboyObject(__int64);
-void PipboyObject_CreateMember_float_BSFixedString_float(__int64, __int64, __int64);
+void PipboyObject_CreateMember_float_PipboyInventoryData(__int64, __int64, __int64);
 void PipboyObject_CreateMember_BSFixedStringCS(__int64, __int64, __int64);
 void PipboyObject_AddMember(__int64, __int64, __int64);
 void PipboyValue_ctor(__int64, __int64);
@@ -460,17 +460,17 @@ void PipboyRadioData_AddStation(__int64 a0, float a1)
         v1083 = (__int64)((__int64)&a1);
         v1084 = (__int64)((__int64)PipboyRadioData_StationFrequencyKeySC);
         v1085 = (__int64)(v1039);
-        PipboyObject_CreateMember_float_BSFixedString_float((__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
+        PipboyObject_CreateMember_float_PipboyInventoryData((__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
         v1103 = (unsigned char)RadioManager_QPlayerRadioEnabled();
         if (v1103 != (unsigned char)0) {
             v1119 = (float)RadioManager_QCurrentPlayerFreq();
             if (!(v1008 != v1119)) {
                 v1125 = (unsigned char)((unsigned char)1);
-                goto L140c4bf7c;
+                goto LocalL;
             }
         }
         v1125 = (unsigned char)((unsigned char)0);
-        L140c4bf7c:;
+        LocalL:;
         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
             v1126 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
             v1127 = (__int64)((__int64)MemoryManager_Instance_cbuffer);

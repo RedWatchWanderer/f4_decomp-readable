@@ -204,7 +204,7 @@ extern bool bGeneralSubtitles_G_uValue_str;
 extern bool bDialogueSubtitles_G_uValue_str;
 extern float fMaxSubtitleDistance_G_uValue_str;
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 class SubtitleManager
 {
 protected:
@@ -232,7 +232,7 @@ bool SubtitleManager::DisplayNextSubtitle()
                 if (info.iPriority == 3 || info.fDistanceSq <= fMaxSubtitleDistance_G_uValue_str * fMaxSubtitleDistance_G_uValue_str) {
                     bFound = true;
                     if (SubtitlePriorityArray[i].hSpeaker != hCurrentSpeaker) {
-                        if ((BSTSingletonSDMBase_pinstanceS_7->bDialogueOpen && bDialogueSubtitles_G_uValue_str) || (!BSTSingletonSDMBase_pinstanceS_7->bDialogueOpen && bGeneralSubtitles_G_uValue_str)) {
+                        if ((BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueOpen && bDialogueSubtitles_G_uValue_str) || (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueOpen && bGeneralSubtitles_G_uValue_str)) {
 
                             const char* pName;
                             if (info.pTopicInfo && info.pTopicInfo->GetSpeaker()) {

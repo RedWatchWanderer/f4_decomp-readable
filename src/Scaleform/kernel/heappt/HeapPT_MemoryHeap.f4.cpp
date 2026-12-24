@@ -3,7 +3,7 @@
 #include <windows.h>
 
 // @f4 0x142120120
-namespace ns_Scaleform_MemoryHeapPT_Alloc_u_int64_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142120120
@@ -133,10 +133,10 @@ void* MemoryHeapPT::Alloc(UPInt size, UPInt align, const AllocInfo* info)
     return allocMem(size, align, info);
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_Alloc_u_int64_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap
 
 // @f4 0x1421201b0
-namespace ns_Scaleform_MemoryHeapPT_Alloc_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapPT/HeapPT_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1421201b0
@@ -266,10 +266,10 @@ void* MemoryHeapPT::Alloc(UPInt size, const AllocInfo* info)
     return allocMem(size, info);
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_Alloc_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapPT_Alloc_HeapPT_MemoryHeap_2
 
 // @f4 0x142120320
-namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_void_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap_2 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
 
@@ -355,7 +355,7 @@ void* Scaleform::MemoryHeapPT::AllocAutoHeap(const void* thisPtr, size_t size, c
     }
     return heap->pEngine->Alloc(size);
 }
-}   // namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_void_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapPT_AllocAutoHeap_HeapPT_MemoryHeap_2
 
 // @f4 0x1421204a0
 namespace ns_Scaleform_MemoryHeapPT_CreateHeap {

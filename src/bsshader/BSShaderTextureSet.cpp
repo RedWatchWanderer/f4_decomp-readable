@@ -265,7 +265,7 @@ public:
     enum TextureTypeEnum : int;
 };
 
-extern __declspec(thread) bool bAllowDegrade_2;
+extern __declspec(thread) bool bAllowDegrade;
 
 namespace BSResource {
 enum ErrorCode : int;
@@ -351,7 +351,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
             BSTextureDB::NameContext ctx(name);
             const char* resolved = ctx.m_resolved;
             BSTextureDB::RequestStreamerPrefetch(resolved, apOutHandles[textureType], textureType == 4,
-                                                 NiTexture::QLoadLevel(), auiPriority, bSRGB, bAllowDegrade_2);
+                                                 NiTexture::QLoadLevel(), auiPriority, bSRGB, bAllowDegrade);
         }
         ++args;
     } while (--remaining != 0);
@@ -361,7 +361,7 @@ void BSTextureSet::AttemptPrefetch(TextureHandle* apOutHandles, PrefetchArgs con
 // @f4 0x1427bcf70
 namespace ns_BSTextureSet_GetTextureFileID {
 extern "C" void BSTextureDB_NameContext_ctor(void* self, void* obj);
-extern "C" void* BSResource_ID_ctor_char(void* self, void* a);
+extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* self, void* a);
 extern "C" void BSTextureDB_NameContext_dtor(void* self);
 
 struct Cls {
@@ -384,7 +384,7 @@ extern "C" bool BSTextureSet_GetTextureFileID(Cls* self, void* a2, Out* out)
         uint8_t buf[0x120];
         BSTextureDB_NameContext_ctor(buf + 0x10, rax);
         void* rdx = *reinterpret_cast<void**>(buf + 0x118);
-        void* rax2 = BSResource_ID_ctor_char(buf, rdx);
+        void* rax2 = BSResource_ID_ctor_char_BSResourceID(buf, rdx);
         uint8_t* p = static_cast<uint8_t*>(rax2);
         out->unk08 = *reinterpret_cast<uint32_t*>(p + 8);
         uint32_t ecx = *reinterpret_cast<uint32_t*>(p);
@@ -712,7 +712,7 @@ public:
     static void GetTexture(const char*, bool, NiPointer<NiTexture>&, bool, bool, bool);
 };
 
-extern __declspec(thread) bool bAllowDegrade_2;
+extern __declspec(thread) bool bAllowDegrade;
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
 
@@ -721,7 +721,7 @@ void BSShaderTextureSet::GetTexture(BSShaderProperty::TextureTypeEnum aiType, Ni
 {
     const char* pcName = GetTextureFilename(aiType);
     if (pcName && *pcName) {
-        BSShaderManager::GetTexture(pcName, true, aspTexture, aiType == BSShaderProperty::TEXTYPE_ENV, abSRGB, bAllowDegrade_2);
+        BSShaderManager::GetTexture(pcName, true, aspTexture, aiType == BSShaderProperty::TEXTYPE_ENV, abSRGB, bAllowDegrade);
         return;
     }
     aspTexture = abSRGB ? BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject : BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
@@ -749,7 +749,7 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 void BSFixedString_ctor_char(FixedTexturePath* path, const char* text);
 void BSFixedString_operator_shl(FixedTexturePath* path, const char* text);
-void BSFixedString_operator_assign_BSFixedString(FixedTexturePath* path, const FixedTexturePath* source);
+void BSFixedString_operator_assign(FixedTexturePath* path, const FixedTexturePath* source);
 void atexit_BSFixedString_QEmptyString_empty();
 void atexit_atonexit(void (*cleanup)());
 
@@ -764,14 +764,14 @@ void ShaderTextureSet::BSShaderTextureSet_SetTextureFilename(int32_t slot, const
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    return BSFixedString_operator_assign_BSFixedString(&paths[slot], &BSFixedString_QEmptyString_empty);
+    return BSFixedString_operator_assign(&paths[slot], &BSFixedString_QEmptyString_empty);
 }
 }   // namespace ns_BSShaderTextureSet_SetTextureFilename
 
 // @f4 0x1427bd450
 namespace ns_BSShaderTextureSet_CopyTextureFileNames {
 // Refcounted slot assignment: *dst = *src (src: callee at 0x141b41ed0).
-void BSFixedString_operator_assign_BSFixedString(void** dst, void** src);
+void BSFixedString_operator_assign(void** dst, void** src);
 
 struct TargetData {
     uint64_t m_header[2];
@@ -781,7 +781,7 @@ struct TargetData {
 void BSShaderTextureSet_CopyTextureFileNames(TargetData* self, TargetData* other)
 {
     for (int i = 0; i < 10; ++i) {
-        BSFixedString_operator_assign_BSFixedString(&self->m_slots[i], &other->m_slots[i]);
+        BSFixedString_operator_assign(&self->m_slots[i], &other->m_slots[i]);
     }
 }
 }   // namespace ns_BSShaderTextureSet_CopyTextureFileNames
@@ -789,12 +789,12 @@ void BSShaderTextureSet_CopyTextureFileNames(TargetData* self, TargetData* other
 // @f4 0x1427bd4a0
 namespace ns_BSShaderTextureSet_SetAllowDegradeOverride {
 // The thread-local byte written by the setter.  src: reasoned name
-extern "C" __declspec(thread) uint8_t bAllowDegrade_2;
+extern "C" __declspec(thread) uint8_t bAllowDegrade;
 
 // Stores the flag in this thread's slot.  src: reasoned name
 void ThreadFlag_Set(uint8_t value)
 {
-    bAllowDegrade_2 = value;
+    bAllowDegrade = value;
 }
 }   // namespace ns_BSShaderTextureSet_SetAllowDegradeOverride
 
@@ -810,52 +810,52 @@ void CreateNS_BSShaderTextureSet_Create(void)
 }   // namespace ns_CreateNS_BSShaderTextureSet_Create
 
 // @f4 0x1427bd4e0
-namespace ns_lambda_5536399b_ctor {
+namespace ns_BSShaderTextureSet_lambda_5536399b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_5536399b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderTextureSet_lambda_5536399b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_5536399b_ctor
+}   // namespace ns_BSShaderTextureSet_lambda_5536399b_ctor
 
 // @f4 0x1427bd4f0
-namespace ns_lambda_5536399b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShaderTextureSet_lambda_5536399b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5536399b_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderTextureSet_lambda_5536399b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5536399b_operator_call
+}   // namespace ns_BSShaderTextureSet_lambda_5536399b_operator_call
 
 // @f4 0x1427bd580
-namespace ns_lambda_1db17da3_operator_call {
+namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1db17da3_operator_call(void*, void** handle)
+bool BSShaderTextureSet_lambda_1db17da3_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1db17da3_operator_call
+}   // namespace ns_BSShaderTextureSet_lambda_1db17da3_operator_call
 
 // @f4 0x1427bd5a0
-namespace ns_lambda_1db17da3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_1db17da3_helper_func_cdecl(void* apArg)
+bool BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_1db17da3_helper_func_cdecl
+}   // namespace ns_BSShaderTextureSet_lambda_1db17da3_helper_func_cdecl
 
 // @f4 0x1427bd5d0
 namespace ns_NiBinaryStreamSave_BSShaderProperty_TextureTypeEnum {

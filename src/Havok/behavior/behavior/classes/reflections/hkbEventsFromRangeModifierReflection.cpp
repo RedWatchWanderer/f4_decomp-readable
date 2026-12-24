@@ -3,6 +3,8 @@
 #include <cstdint>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include <stdint.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141de29d0
 namespace ns_finishLoadedObjecthkbEventRangeData {
@@ -765,3 +767,376 @@ struct hkbEventRangeData
 
 template void hkArrayBase<hkbEventRangeData>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbEventRangeData_clearAndDeallocate
+
+// @f4 0x141de3090
+namespace ns_hkArrayBase_hkbEventRangeData_clear {
+typedef uint16_t hkUint16;
+typedef uint32_t hkUint32;
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
+
+    // The low 16 bits are the reference count; objects without a memory size are not counted.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+            if ((newValue & 0xffff) == 0)
+            {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    mutable hkUint32 m_memSizeAndRefCount;
+};
+
+template<typename T>
+class hkRefPtr
+{
+public:
+    __forceinline ~hkRefPtr()
+    {
+        if (m_pntr)
+        {
+            m_pntr->removeReference();
+        }
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+namespace hkArrayUtil
+{
+    // (Havok declares this HK_FORCE_INLINE.)
+    template<typename T>
+    __forceinline void destruct(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+        {
+            t[i].~T();
+        }
+    }
+}
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // Destroys the elements.
+    // src: PC_PDB_2019 0x141de3090
+    void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    // Destroys the elements and frees the buffer (unless it is not owned).
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
+    {
+        clear();
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        {
+            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+struct hkBool
+{
+    char m_bool;
+};
+
+class hkbEventPayload : public hkReferencedObject
+{
+};
+
+class hkbEventBase
+{
+public:
+    int                       m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+
+class hkbEventProperty : public hkbEventBase
+{
+};
+
+template<typename ENUM, typename STORAGE>
+class hkEnum
+{
+public:
+    STORAGE m_storage;
+};
+
+struct hkbEventRangeData
+{
+    enum EventRangeMode
+    {
+        EVENT_MODE_SEND_ON_ENTER_RANGE = 0,
+        EVENT_MODE_SEND_WHEN_IN_RANGE = 1
+    };
+
+    float                                   m_upperBound;
+    hkbEventProperty                        m_event;
+    hkEnum<EventRangeMode, signed char>     m_eventMode;
+};
+
+template void hkArrayBase<hkbEventRangeData>::clear();
+}   // namespace ns_hkArrayBase_hkbEventRangeData_clear
+
+// @f4 0x141de3140
+namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate {
+// src: PC_PDB_2019 0x141de3140
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
+
+struct Elem
+{
+	char m_head[16];
+	hkReferencedObject* m_ref;
+	char m_tail[8];
+
+	~Elem()
+	{
+		if (m_ref != 0)
+			m_ref->removeReference();
+		m_ref = 0;
+	}
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x141de3140
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate
+
+// @f4 0x142afbd40
+namespace ns_init_hkbEventRangeDataArrayClass {
+extern unsigned char hkbEventRangeDataArrayClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbEventRangeDataArrayClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbEventRangeDataArrayClass()
+{
+    hkClass_ctor(hkbEventRangeDataArrayClass, "hkbEventRangeDataArray", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbEventRangeDataArrayClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbEventRangeDataArrayClass
+
+// @f4 0x142afbdb0
+namespace ns_init_hkbEventRangeDataArrayTypeInfo {
+void finishLoadedObjecthkbEventRangeDataArray(void* object);
+void cleanupLoadedObjecthkbEventRangeDataArray(void* object);
+void* getVtablehkbEventRangeDataArray();
+
+struct TypeInfo
+{
+    const char* name;                     // 0x00
+    const char* scopedName;               // 0x08
+    void (*finishLoaded)(void* object);   // 0x10
+    void (*cleanupLoaded)(void* object);  // 0x18
+    void* classInfo;                      // 0x20
+    uint64_t size;                        // 0x28
+};
+
+extern TypeInfo hkbEventRangeDataArrayTypeInfo;
+
+// Registers the Havok type info for hkbEventRangeDataArray (src: STRING "hkbEventRangeDataArray").
+void init_hkbEventRangeDataArrayTypeInfo()
+{
+    void* classInfo = getVtablehkbEventRangeDataArray();
+    hkbEventRangeDataArrayTypeInfo.name = "hkbEventRangeDataArray";
+    hkbEventRangeDataArrayTypeInfo.scopedName = "!hkbEventRangeDataArray";
+    hkbEventRangeDataArrayTypeInfo.finishLoaded = finishLoadedObjecthkbEventRangeDataArray;
+    hkbEventRangeDataArrayTypeInfo.cleanupLoaded = cleanupLoadedObjecthkbEventRangeDataArray;
+    hkbEventRangeDataArrayTypeInfo.classInfo = classInfo;
+    hkbEventRangeDataArrayTypeInfo.size = 0x20;
+}
+}   // namespace ns_init_hkbEventRangeDataArrayTypeInfo
+
+// @f4 0x142afbe10
+namespace ns_init_hkbEventRangeDataClass {
+extern unsigned char hkbEventRangeDataEnums[];
+extern unsigned char hkbEventRangeData_Default[];
+extern unsigned char hkbEventRangeDataClass_Members[];
+extern unsigned char hkbEventRangeDataClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, int);
+
+void init_hkbEventRangeDataClass()
+{
+    hkClass_ctor(hkbEventRangeDataClass, "hkbEventRangeData", 0, 32, 0, 0, hkbEventRangeDataEnums, 1, hkbEventRangeDataClass_Members, 3, hkbEventRangeData_Default, 0, 0, 0);
+}
+}   // namespace ns_init_hkbEventRangeDataClass
+
+// @f4 0x142afbe80
+namespace ns_init_hkbEventRangeDataClass_Members {
+extern uint64_t hkbEventRangeDataEventRangeModeEnum;
+extern uint64_t hkbEventRangeDataClass_Members_2_m_enum;
+
+void init_hkbEventRangeDataClass_Members()
+{
+    hkbEventRangeDataClass_Members_2_m_enum = hkbEventRangeDataEventRangeModeEnum;
+}
+}   // namespace ns_init_hkbEventRangeDataClass_Members
+
+// @f4 0x142afbe90
+namespace ns_init_hkbEventsFromRangeModifierClass {
+extern unsigned char hkbEventsFromRangeModifier_Members[];
+extern unsigned char hkbModifierClass[];
+extern unsigned char hkbEventsFromRangeModifierClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbEventsFromRangeModifierClass()
+{
+    hkClass_ctor(hkbEventsFromRangeModifierClass, "hkbEventsFromRangeModifier", hkbModifierClass, 120, 0, 0, 0, 0, hkbEventsFromRangeModifier_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbEventsFromRangeModifierClass
+
+// @f4 0x142afbf00
+namespace ns_init_hkbEventsFromRangeModifierTypeInfo {
+extern const char* hkbEventsFromRangeModifierTypeInfo;
+extern const char* hkbEventsFromRangeModifierTypeInfo_m_scopedName;
+extern void* hkbEventsFromRangeModifierTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbEventsFromRangeModifierTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbEventsFromRangeModifierTypeInfo_m_vtable;
+extern unsigned __int64 hkbEventsFromRangeModifierTypeInfo_m_size;
+void* getVtablehkbEventsFromRangeModifier();
+void finishLoadedObjecthkbEventsFromRangeModifier(void* apObject);
+void cleanupLoadedObjecthkbEventsFromRangeModifier(void* apObject);
+
+void init_hkbEventsFromRangeModifierTypeInfo()
+{
+	void* pType = getVtablehkbEventsFromRangeModifier();
+	hkbEventsFromRangeModifierTypeInfo = "hkbEventsFromRangeModifier";
+	hkbEventsFromRangeModifierTypeInfo_m_scopedName = "!hkbEventsFromRangeModifier";
+	hkbEventsFromRangeModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbEventsFromRangeModifier;
+	hkbEventsFromRangeModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbEventsFromRangeModifier;
+	hkbEventsFromRangeModifierTypeInfo_m_vtable = pType;
+	hkbEventsFromRangeModifierTypeInfo_m_size = 0x78;
+}
+}   // namespace ns_init_hkbEventsFromRangeModifierTypeInfo

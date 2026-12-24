@@ -18,14 +18,14 @@ extern unsigned int BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(v
 namespace BSGraphics { class RenderTargetManager; }
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 extern unsigned BSShadowLight_uiPrimaryResolution;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class NiMemObject {

@@ -9,23 +9,23 @@
 #include "BSTArray.h"
 
 // @f4 0x14031e180
-namespace ns_lambda_3917b636_operator_call_TESLevSpell {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESLevSpell_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESLevSpell(const uint32_t& key, void* const& item)
+bool TESLevSpell_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESLevSpell
+}   // namespace ns_TESLevSpell_lambda_3917b636_operator_call
 
 // @f4 0x14031e1d0
-namespace ns_lambda_4b841932_operator_call_TESLevSpell {
+namespace ns_TESLevSpell_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -33,31 +33,31 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESLevSpell(void* context, ManagedObject* const& object)
+bool TESLevSpell_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESLevSpell
+}   // namespace ns_TESLevSpell_lambda_4b841932_operator_call
 
 // @f4 0x14031e250
 namespace ns_TESLevSpell_ctor {
 extern "C" void TESBoundObject_ctor(void* self);
 extern "C" void TESLeveledList_ctor(void* self);
 extern "C" void TESForm_SetInitialized(void* self, bool flag);
-extern "C" void* TESLevSpell_vftable;
-extern "C" void* TESLevSpell_vftable_2;
+extern "C" void* TESLevSpell_vftable_TESBoundObject;
+extern "C" void* TESLevSpell_vftable_TESLeveledList;
 
 struct TESLevSpell {
     void* vtable;
@@ -71,8 +71,8 @@ extern "C" TESLevSpell* TESLevSpell_ctor(TESLevSpell* self)
 {
     TESBoundObject_ctor(self);
     TESLeveledList_ctor(&self->vtable68);
-    self->vtable = &TESLevSpell_vftable;
-    self->vtable68 = &TESLevSpell_vftable_2;
+    self->vtable = &TESLevSpell_vftable_TESBoundObject;
+    self->vtable68 = &TESLevSpell_vftable_TESLeveledList;
     self->unk1a = 0x55;
     TESForm_SetInitialized(self, true);
     return self;
@@ -87,16 +87,16 @@ struct Object
 	char pad08[0x60];
 	void** pVtable68;
 };
-extern void* TESLevSpell_vftable[];
-extern void* TESLevSpell_vftable_2[];
+extern void* TESLevSpell_vftable_TESBoundObject[];
+extern void* TESLevSpell_vftable_TESLeveledList[];
 void TESForm_ClearData(Object* apThis);
 void TESLeveledList_dtor(void* apThis);
 void TESBoundObject_dtor(Object* apThis);
 
 void TESLevSpell_dtor(Object* apThis)
 {
-	apThis->pVtable = TESLevSpell_vftable;
-	apThis->pVtable68 = TESLevSpell_vftable_2;
+	apThis->pVtable = TESLevSpell_vftable_TESBoundObject;
+	apThis->pVtable68 = TESLevSpell_vftable_TESLeveledList;
 	TESForm_ClearData(apThis);
 	TESLeveledList_dtor(&apThis->pVtable68);
 	TESBoundObject_dtor(apThis);
@@ -132,7 +132,7 @@ SpellItem* TESLevSpell::GetLeveledSpell(int aeSchool, short asLevel)
 }   // namespace ns_TESLevSpell_GetLeveledSpell
 
 // @f4 0x14031e7d0
-namespace ns_TESLevSpell_GetLeveledSpells_MagicSystem_School_short {
+namespace ns_TESLevSpell_GetLeveledSpells_MagicSystem {
 // src: PC_PDB_2019 0x14031e7d0
 
 class SpellItem : public TESForm
@@ -355,13 +355,13 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
 
     return pResult;
 }
-}   // namespace ns_TESLevSpell_GetLeveledSpells_MagicSystem_School_short
+}   // namespace ns_TESLevSpell_GetLeveledSpells_MagicSystem
 
 // @f4 0x14031eb20
 namespace ns_TESLevSpell_GetLeveledSpells_Actor {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
-__int64 TESLevSpell_GetLeveledSpells_MagicSystem_School_short(__int64, int, int);
+__int64 TESLevSpell_GetLeveledSpells_MagicSystem(__int64, int, int);
 void BSSimpleList_SpellItem_dtor(__int64);
 __int64 MemoryManager_Allocate(__int64, int, int, int);
 void MemoryManager_Deallocate(__int64, __int64, int);
@@ -420,7 +420,7 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
         v1013 = (unsigned int)((unsigned int)0);
         v1014 = (unsigned int)(v1012);
         v1015 = (__int64)(v1010);
-        v1020 = (__int64)TESLevSpell_GetLeveledSpells_MagicSystem_School_short((__int64)(v1015), (int)((int)(v1014)), (int)((int)(v1013)));
+        v1020 = (__int64)TESLevSpell_GetLeveledSpells_MagicSystem((__int64)(v1015), (int)((int)(v1014)), (int)((int)(v1013)));
         v1029 = (__int64)(v1020);
         v1030 = (__int64)(v1020);
         if (v1020 != (__int64)0) {
@@ -449,14 +449,14 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
                         notFound = true;
                     } else {
                         v1063 = (__int64)(v1011);
-                        L14031ebd0:;
+                        LocalL:;
                         if ((__int64)*(__int64*)((char*)(v1063)) != v1031) {
                             v1063 = (__int64)(*(__int64*)((char*)(v1063) + 8));
-                            if (v1063 != (__int64)0) goto L14031ebd0;
+                            if (v1063 != (__int64)0) goto LocalL;
                         }
                         notFound = (v1063 == (__int64)0);
                     }
-                    if (!notFound) goto L14031ec45;
+                    if (!notFound) goto LCopy;
                     if ((__int64)*(__int64*)((char*)(v1011)) != v1009) {
                         if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
                             v1064 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
@@ -482,7 +482,7 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 a0)
                     }
                     *(__int64*)((char*)(v1011)) = (__int64)(v1031);
                 }
-                L14031ec45:;
+                LCopy:;
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 8));
             } while (v1029 != (__int64)0);
             if ((__int64)*(__int64*)((char*)(v1030) + 8) != v1009) {
@@ -630,7 +630,7 @@ class TESLevSpell : public TESBoundObject, public TESLeveledList {
   void CalculateCurrentForm(MagicSystem::School, unsigned short, TESForm *&,
                             unsigned short &, bool);
 };
-extern unsigned int BSRandom_UnsignedInt_u_int(unsigned int aMax);
+extern unsigned int BSRandom_UnsignedInt_uint(unsigned int aMax);
 extern MagicSystem::School MagicSystem_MagicSkillToSchool(ActorValueInfo const *apSkill);
 
 // src: PC_PDB_2019 0x14031ee00
@@ -642,7 +642,7 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
   apOutForm = 0;
   asOutCount = 0;
   unsigned char chance = GetChanceNone();
-  if (chance && static_cast<int>(BSRandom_UnsignedInt_u_int(-1) % 100) < chance)
+  if (chance && static_cast<int>(BSRandom_UnsignedInt_uint(-1) % 100) < chance)
     return;
   unsigned first = -1;
   unsigned short level = 0;
@@ -665,7 +665,7 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
   }
   if (first > 255)
     return;
-  LEVELED_OBJECT &choice = objects[first + BSRandom_UnsignedInt_u_int(-1) % choices];
+  LEVELED_OBJECT &choice = objects[first + BSRandom_UnsignedInt_uint(-1) % choices];
   TESForm *result = choice.form;
   unsigned short count = choice.count;
   TESLevSpell *nested = dynamic_cast<TESLevSpell *>(result);
@@ -683,55 +683,55 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
 }   // namespace ns_TESLevSpell_CalculateCurrentForm
 
 // @f4 0x14031f030
-namespace ns_lambda_8a81a20c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESLevSpell_lambda_8a81a20c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_8a81a20c_operator_call(const uint32_t& key, void* const& item)
+bool TESLevSpell_lambda_8a81a20c_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_8a81a20c_operator_call
+}   // namespace ns_TESLevSpell_lambda_8a81a20c_operator_call
 
 // @f4 0x14031f0b0
-namespace ns_lambda_82da6c9b_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLevSpell_lambda_82da6c9b_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_82da6c9b_operator_call(const uint32_t& key, void* const& item)
+bool TESLevSpell_lambda_82da6c9b_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_82da6c9b_operator_call
+}   // namespace ns_TESLevSpell_lambda_82da6c9b_operator_call
 
 // @f4 0x14031f130
-namespace ns_lambda_c7053dbf_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESLevSpell_lambda_c7053dbf_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_c7053dbf_operator_call(const uint32_t& key, void* const& item)
+bool TESLevSpell_lambda_c7053dbf_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_c7053dbf_operator_call
+}   // namespace ns_TESLevSpell_lambda_c7053dbf_operator_call
 
 // @f4 0x14031f1c0
-namespace ns_lambda_9af65224_operator_call {
+namespace ns_TESLevSpell_lambda_9af65224_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -739,26 +739,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9af65224_operator_call(void* context, ManagedObject* const& object)
+bool TESLevSpell_lambda_9af65224_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9af65224_operator_call
+}   // namespace ns_TESLevSpell_lambda_9af65224_operator_call
 
 // @f4 0x14031f210
-namespace ns_lambda_9af65224_helper_func_cdecl {
+namespace ns_TESLevSpell_lambda_9af65224_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -766,51 +766,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9af65224_helper_func_cdecl(ManagedObject* const& object)
+bool TESLevSpell_lambda_9af65224_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9af65224_helper_func_cdecl
+}   // namespace ns_TESLevSpell_lambda_9af65224_helper_func_cdecl
 
 // @f4 0x14031f290
-namespace ns_lambda_30832dc7_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESLevSpell_lambda_30832dc7_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_30832dc7_operator_call(void*, void* entry)
+bool TESLevSpell_lambda_30832dc7_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_30832dc7_operator_call
+}   // namespace ns_TESLevSpell_lambda_30832dc7_operator_call
 
 // @f4 0x14031f2b0
-namespace ns_lambda_30832dc7_helper_func_cdecl {
+namespace ns_TESLevSpell_lambda_30832dc7_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_30832dc7_helper_func_cdecl(void** handle)
+bool TESLevSpell_lambda_30832dc7_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_30832dc7_helper_func_cdecl
+}   // namespace ns_TESLevSpell_lambda_30832dc7_helper_func_cdecl
 
 // @f4 0x14031f2e0
-namespace ns_lambda_480acfb0_operator_call {
+namespace ns_TESLevSpell_lambda_480acfb0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -818,26 +818,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_480acfb0_operator_call(void* context, ManagedObject* const& object)
+bool TESLevSpell_lambda_480acfb0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_480acfb0_operator_call
+}   // namespace ns_TESLevSpell_lambda_480acfb0_operator_call
 
 // @f4 0x14031f330
-namespace ns_lambda_480acfb0_helper_func_cdecl {
+namespace ns_TESLevSpell_lambda_480acfb0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -845,23 +845,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_480acfb0_helper_func_cdecl(ManagedObject* const& object)
+bool TESLevSpell_lambda_480acfb0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_480acfb0_helper_func_cdecl
+}   // namespace ns_TESLevSpell_lambda_480acfb0_helper_func_cdecl
 
 // @f4 0x14031f3c0
 namespace ns_ConcreteFormFactory_TESLevSpell_85_ctor {
@@ -1084,8 +1084,8 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteObjectFormFactory_TESLevSpell_85_2
 
 // @f4 0x14031f680
 namespace ns_TESLevSpell_scalar_deleting_dtor {
-extern "C" void* TESLevSpell_vftable;
-extern "C" void* TESLevSpell_vftable_2;
+extern "C" void* TESLevSpell_vftable_TESBoundObject;
+extern "C" void* TESLevSpell_vftable_TESLeveledList;
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void TESLeveledList_dtor(void* self);
 extern "C" void TESBoundObject_dtor(void* self);
@@ -1097,8 +1097,8 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* TESLevSpell_scalar_deleting_dtor(void* self, uint32_t flags)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    *reinterpret_cast<void**>(p) = &TESLevSpell_vftable;
-    *reinterpret_cast<void**>(p + 0x68) = &TESLevSpell_vftable_2;
+    *reinterpret_cast<void**>(p) = &TESLevSpell_vftable_TESBoundObject;
+    *reinterpret_cast<void**>(p + 0x68) = &TESLevSpell_vftable_TESLeveledList;
     TESForm_ClearData(p);
     TESLeveledList_dtor(p + 0x68);
     TESBoundObject_dtor(p);
@@ -1169,7 +1169,7 @@ void TESForm_SetInitialized(void* form, bool flag) throw();
 
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char TESLevSpell_vftable_2;
+extern char TESLevSpell_vftable_TESLeveledList;
 
 class __declspec(novtable) TESLevSpellBase {
 public:
@@ -1199,7 +1199,7 @@ class TESLevSpell : public TESLevSpellBase, public TESLevSpellList {
 public:
     TESLevSpell() throw()
     {
-        vtable = &TESLevSpell_vftable_2;
+        vtable = &TESLevSpell_vftable_TESLeveledList;
         formType = 0x55;
         TESForm_SetInitialized(this, true);
     }
@@ -1378,11 +1378,11 @@ void init_DEG_1_TESLevSpell()
 // @f4 0x1429c4110
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell {
 extern unsigned char EmptyIdentifierSC_TESLevSpell[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESLevSpell, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESLevSpell, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLevSpell
 
@@ -1494,12 +1494,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

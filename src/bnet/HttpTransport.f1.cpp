@@ -11,15 +11,15 @@ namespace ns_bnet_HttpTransport_LogRequest {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char string_2708[], string_2710[], string_1502[];
-extern const char string_3144[], string_3147[], string_3148[],
-    string_3149[];
-extern const wchar_t string_2950[], string_3145[], string_3146[];
+extern const char str_Appending_FixedString_with_nullptr[], str_FixedString_Warning_s_Add_BNET_FIXED_STR[], str_s_8[];
+extern const char str_Sending_request_I64u_ls_ls_ls[], str_Header_ls_ls[], str_Body_s[],
+    str_Body_binary_I64u_bytes[];
+extern const wchar_t str_Content_Type[], str_application_json_2[], str_application_octet_stream[];
 extern const wchar_t *bnet_BaseHttpRequest_METHOD_STR[];
 extern void bnet_Logger_Log_bnet_BdkMemoryLogT(int logLevel, const char *format, ...);
-extern void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int logLevel, const char *format, ...);
+extern void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int logLevel, const char *format, ...);
 extern size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t *text);
-extern int bnet_impl_StringUtil_Compare_wchar_t_wchar_t_u_int64(const wchar_t *left, const wchar_t *right,
+extern int bnet_impl_StringUtil_Compare_wchar_t(const wchar_t *left, const wchar_t *right,
                          size_t count);
 
 namespace bnet {
@@ -47,7 +47,7 @@ template <class T, size_t N> struct FixedString<T, N, true, true> {
   }
   const T *data() const { return heap.capacity() > 0 ? heap.data() : buffer; }
   bool operator==(const T *other) const {
-    return bnet_impl_StringUtil_Compare_wchar_t_wchar_t_u_int64(data(), other,
+    return bnet_impl_StringUtil_Compare_wchar_t(data(), other,
                          std::min(length + 1, bnet_impl_StringUtil_CodePointLength_wchar_t(other) + 1)) == 0;
   }
 };
@@ -64,10 +64,10 @@ typedef FixedString<char, 2048, true, true> BodyLine;
 typedef FixedString<char, 2000, false, false> HeaderLine;
 typedef FixedString<char, 4096, false, false> RequestLog;
 
-extern RequestLine &bnet_impl_detail_FixedString_format_15(RequestLine *, const char *format, ...);
-extern HeaderLine &bnet_impl_detail_FixedString_format_16(HeaderLine *, const char *format, ...);
-extern BodyLine &bnet_impl_detail_FixedString_format_17(BodyLine *, const char *format, ...);
-extern void bnet_impl_detail_FixedString_Append_98(RequestLog *, const char *data, size_t count);
+extern RequestLine &bnet_impl_detail_FixedString_format_2000_1(RequestLine *, const char *format, ...);
+extern HeaderLine &bnet_impl_detail_FixedString_format_2000_0(HeaderLine *, const char *format, ...);
+extern BodyLine &bnet_impl_detail_FixedString_format_2048_1(BodyLine *, const char *format, ...);
+extern void bnet_impl_detail_FixedString_Append_4096_0(RequestLog *, const char *data, size_t count);
 
 static __forceinline void append(RequestLog &log, const char *data,
                                  size_t chars) {
@@ -82,7 +82,7 @@ static __forceinline void append(RequestLog &log, const char *data,
     }
   } else if (chars && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 &&
              bnet_Logger_s_maxDetail >= 0) {
-    bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, string_2708);
+    bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Appending_FixedString_with_nullptr);
   }
 }
 
@@ -135,10 +135,10 @@ static __forceinline void appendRequest(RequestLog &log,
   const wchar_t *server = url.data();
   const wchar_t *method = bnet_BaseHttpRequest_METHOD_STR[request.methodIndex];
   const RequestLine &formatted =
-      bnet_impl_detail_FixedString_format_15(&line, string_3144, request.methods->requestId(&request),
+      bnet_impl_detail_FixedString_format_2000_1(&line, str_Sending_request_I64u_ls_ls_ls, request.methods->requestId(&request),
                     method, server, request.methods->path(&request));
   const size_t count = formatted.length;
-  bnet_impl_detail_FixedString_Append_98(&log, formatted.data(), count);
+  bnet_impl_detail_FixedString_Append_4096_0(&log, formatted.data(), count);
 }
 
 class HttpTransport {
@@ -153,29 +153,29 @@ void HttpTransport::LogRequest(const BaseHttpRequest &request) {
 
   bool json = false, binary = false;
   for (const HttpHeader &header : request.headers) {
-    if (header.name == string_2950) { // Content-Type
-      json = header.value == string_3145;
-      binary = header.value == string_3146;
+    if (header.name == str_Content_Type) { // Content-Type
+      json = header.value == str_application_json_2;
+      binary = header.value == str_application_octet_stream;
     }
     const wchar_t *value = header.value.data();
     const wchar_t *name = header.name.data();
     HeaderLine line;
     const HeaderLine &formatted =
-        bnet_impl_detail_FixedString_format_16(&line, string_3147, name, value);
+        bnet_impl_detail_FixedString_format_2000_0(&line, str_Header_ls_ls, name, value);
     appendFormatted(log, formatted);
   }
 
   if (json) {
     HeaderLine line;
     const HeaderLine &formatted =
-        bnet_impl_detail_FixedString_format_16(&line, string_3148,
+        bnet_impl_detail_FixedString_format_2000_0(&line, str_Body_s,
                       static_cast<int>(request.methods->bodyLength(&request)),
                       request.methods->body(&request));
     appendFormatted(log, formatted);
   } else if (binary) {
     BodyLine line;
-    const BodyLine &formatted = bnet_impl_detail_FixedString_format_17(
-        &line, string_3149, request.methods->bodyLength(&request));
+    const BodyLine &formatted = bnet_impl_detail_FixedString_format_2048_1(
+        &line, str_Body_binary_I64u_bytes, request.methods->bodyLength(&request));
     appendFormatted(log, formatted);
   } else {
     const int limit = 1024;
@@ -183,13 +183,13 @@ void HttpTransport::LogRequest(const BaseHttpRequest &request) {
         static_cast<int>(request.methods->bodyLength(&request));
     BodyLine line;
     const int &length = std::min(bodySize, limit);
-    const BodyLine &formatted = bnet_impl_detail_FixedString_format_17(&line, string_3148, length,
+    const BodyLine &formatted = bnet_impl_detail_FixedString_format_2048_1(&line, str_Body_s, length,
                                               request.methods->body(&request));
     appendFormatted(log, formatted);
   }
 
   if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1)
-    bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(2, string_1502, log.data());
+    bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, str_s_8, log.data());
 }
 } // namespace bnet
 }   // namespace ns_bnet_HttpTransport_LogRequest
@@ -255,12 +255,12 @@ extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_3150[];
-extern const char string_3151[];
+extern const char str_Header_s[];
+extern const char str_Body_I64u_s[];
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-int bnet_impl_StringUtil_Compare_char_char_u_int64(const char* left, const char* right, size_t length);
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int level, const char* format, ...);
+int bnet_impl_StringUtil_Compare_char_uint64(const char* left, const char* right, size_t length);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int level, const char* format, ...);
 const bnet::HeaderValue* bnet_HttpResponse_GetHeaderValue(const bnet::ResponseInfo& response, const char* name);
 const bnet::HeaderText* bnet_BasicSubString_char_str(const bnet::HeaderValue& value, bnet::HeaderText& text);
 
@@ -284,11 +284,11 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
     if (bnet_Logger_s_logFct) {
         int logLevel = bnet_Logger_s_minSeverity;
         if (logLevel <= 2 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(2, "Response received (%I64u): HTTP %d", requestId, status);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, "Response received (%I64u): HTTP %d", requestId, status);
             logLevel = bnet_Logger_s_minSeverity;
         }
         if (bnet_Logger_s_logFct && logLevel <= 1 && bnet_Logger_s_maxDetail >= 1) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(1, string_3150, headers);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, str_Header_s, headers);
         }
     }
 
@@ -317,9 +317,9 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
         } else {
             compareLength = comparisonLength;
         }
-        if (compareLength == jsonLength && bnet_impl_StringUtil_Compare_char_char_u_int64(data, jsonType, compareLength) == 0) {
+        if (compareLength == jsonLength && bnet_impl_StringUtil_Compare_char_uint64(data, jsonType, compareLength) == 0) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(2, string_3151, requestId, static_cast<int>(body.length), body.text);
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, str_Body_I64u_s, requestId, static_cast<int>(body.length), body.text);
             }
             return;
         }
@@ -328,7 +328,7 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
         const int maxLength = 1024;
         const int bodyLength = static_cast<int>(body.length);
-        bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(2, string_3151, requestId, std::min(bodyLength, maxLength), body.text);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, str_Body_I64u_s, requestId, std::min(bodyLength, maxLength), body.text);
     }
 }
 }   // namespace ns_bnet_HttpTransport_LogResponse

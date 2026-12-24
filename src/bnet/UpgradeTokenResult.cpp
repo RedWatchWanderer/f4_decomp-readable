@@ -3,7 +3,7 @@
 
 // @f4 0x1426c4060
 namespace ns_bnet_UpgradeTokenResult_ctor {
-extern "C" void bnet_impl_detail_FixedString_ctor_16(void* self, void* src);
+extern "C" void bnet_impl_detail_FixedString_ctor_char_1100(void* self, void* src);
 
 struct Obj {
     uint8_t unk000[0x470];
@@ -14,7 +14,7 @@ struct Obj {
 
 extern "C" Obj* bnet_UpgradeTokenResult_ctor(Obj* self, Obj* src, uint8_t* flag)
 {
-    bnet_impl_detail_FixedString_ctor_16(self, src);
+    bnet_impl_detail_FixedString_ctor_char_1100(self, src);
     self->unk470 = src->unk470;
     self->unk478 = *flag;
     return self;

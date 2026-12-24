@@ -69,12 +69,12 @@ BGSSaveGameBuffer::~BGSSaveGameBuffer() throw()
 
 // @f4 0x140d09940
 namespace ns_BGSSaveGameBuffer_GetVersion {
-extern void* pSaveLoadManager_2;
+extern void* pSaveLoadManager;
 void BGSSaveLoadManager_GetMinorVersion(void*);
 
 void BGSSaveGameBuffer_GetVersion()
 {
-    BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager_2);
+    BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
 }
 }   // namespace ns_BGSSaveGameBuffer_GetVersion
 
@@ -82,13 +82,13 @@ void BGSSaveGameBuffer_GetVersion()
 namespace ns_BGSSaveGameBuffer_Save {
 void SaveGameDataToFileFunction(char*, char*, uint32_t);
 void BGSSaveLoadFile_Write(char*, char*, uint32_t);
-extern char* pSaveLoadManager_2;
+extern char* pSaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSSaveGameBuffer_Save(char* arg0, char* arg1)
 {
     SaveGameDataToFileFunction(arg1, (arg0 + 0x14), 4);
-    char* value2 = pSaveLoadManager_2;
+    char* value2 = pSaveLoadManager;
     uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x14));
     uint8_t value4 = *reinterpret_cast<uint8_t*>((value2 + 0x3C));
     if (value4 != 0) {
@@ -107,7 +107,7 @@ void BGSSaveGameBuffer_Save(char* arg0, char* arg1)
 }   // namespace ns_BGSSaveGameBuffer_Save
 
 // @f4 0x140d09a20
-namespace ns_BGSSaveGameBuffer_SaveFormID_u_int_u_int {
+namespace ns_BGSSaveGameBuffer_SaveFormID {
 // src: PC_PDB_2019 0x140d09a20
 // Packs a numeric form ID into a 3-byte index and writes it to the buffer.
 
@@ -123,7 +123,7 @@ public:
 	bool bSkipWrites;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_global;
+extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 struct BGSNumericIDIndex {
 	unsigned char cData1;
@@ -155,7 +155,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 	if (end > iBufferSize) {
 		ExpandBuffer(end);
 	}
-	if (!pSaveLoadManager_2_global->bSkipWrites) {
+	if (!pSaveLoadManager_global->bSkipWrites) {
 		memcpy(Buffer.pData + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
@@ -172,10 +172,10 @@ void BGSSaveGameBuffer::SaveFormID(unsigned int aiFormID, unsigned int aiUnusued
 	formIDIndex.SetNumericID(aiFormID);
 	WriteBytes(&formIDIndex, 3, iBufferPosition);
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveFormID_u_int_u_int
+}   // namespace ns_BGSSaveGameBuffer_SaveFormID
 
 // @f4 0x140d09aa0
-namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm_u_int {
+namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm {
 // src: PC_PDB_2019 0x140d09aa0
 // Packs a form's numeric ID into a 3-byte index and writes it to the buffer.
 
@@ -191,7 +191,7 @@ public:
 	bool bSkipWrites;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_global;
+extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 struct BGSNumericIDIndex {
 	unsigned char cData1;
@@ -229,7 +229,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 	if (end > iBufferSize) {
 		ExpandBuffer(end);
 	}
-	if (!pSaveLoadManager_2_global->bSkipWrites) {
+	if (!pSaveLoadManager_global->bSkipWrites) {
 		memcpy(Buffer.pData + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
@@ -247,7 +247,7 @@ void BGSSaveGameBuffer::SaveFormID(const TESForm* apForm, unsigned int aiUnusued
 	formIDIndex.SetNumericID(formID);
 	WriteBytes(&formIDIndex, 3, iBufferPosition);
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm_u_int
+}   // namespace ns_BGSSaveGameBuffer_SaveFormID_TESForm
 
 // @f4 0x140d09b30
 namespace ns_BGSSaveGameBuffer_SaveString {
@@ -266,7 +266,7 @@ public:
 	bool bSkipWrites;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_global;
+extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 class BGSSaveGameBuffer {
 public:
@@ -290,7 +290,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 	if (end > iBufferSize) {
 		ExpandBuffer(end);
 	}
-	if (!pSaveLoadManager_2_global->bSkipWrites) {
+	if (!pSaveLoadManager_global->bSkipWrites) {
 		memcpy(Buffer.pData + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
@@ -310,7 +310,7 @@ void BGSSaveGameBuffer::SaveString(const char* apString, unsigned int aiUnusuedM
 		if (end > iBufferSize) {
 			ExpandBuffer(end);
 		}
-		if (!pSaveLoadManager_2_global->bSkipWrites) {
+		if (!pSaveLoadManager_global->bSkipWrites) {
 			memcpy(Buffer.pData + pos, apString, n);
 		}
 		if (end > iBufferPosition) {
@@ -337,7 +337,7 @@ public:
 	bool bSkipWrites;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_global;
+extern BGSSaveLoadManager* pSaveLoadManager_global;
 
 class BGSSaveGameBuffer {
 public:
@@ -361,7 +361,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 	if (end > iBufferSize) {
 		ExpandBuffer(end);
 	}
-	if (!pSaveLoadManager_2_global->bSkipWrites) {
+	if (!pSaveLoadManager_global->bSkipWrites) {
 		memcpy(Buffer.pData + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
@@ -379,7 +379,7 @@ unsigned int BGSSaveGameBuffer::StartVariableSizedValue()
 }   // namespace ns_BGSSaveGameBuffer_StartVariableSizedValue
 
 // @f4 0x140d09c70
-namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_u_int {
+namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue {
 // src: PC_PDB_2019 0x140d09c70
 // Writes the value shifted left by 2 with its size class (1, 2 or 4 bytes) in the low 2 bits.
 
@@ -395,8 +395,8 @@ public:
 	bool bSkipWrites;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_global;
-extern const char string_755[];
+extern BGSSaveLoadManager* pSaveLoadManager_global;
+extern const char str_Variable_sized_value_08X_is_too_large_to[];
 
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -422,7 +422,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 	if (end > iBufferSize) {
 		ExpandBuffer(end);
 	}
-	if (!pSaveLoadManager_2_global->bSkipWrites) {
+	if (!pSaveLoadManager_global->bSkipWrites) {
 		memcpy(Buffer.pData + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
@@ -442,13 +442,13 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue)
 		unsigned int ivalue = (aiVariableValue << 2) | 2;
 		WriteBytes(&ivalue, 4, iBufferPosition);
 	} else {
-		SaveGameWarning(string_755, aiVariableValue);
+		SaveGameWarning(str_Variable_sized_value_08X_is_too_large_to, aiVariableValue);
 	}
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_u_int
+}   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue
 
 // @f4 0x140d09d80
-namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_u_int_u_int {
+namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2 {
 // src: PC_PDB_2019 0x140d09d80
 // Writes the value shifted left by 2 with its size class at aiPosition, shifting the buffer when the encoding grows.
 
@@ -464,8 +464,8 @@ public:
 	bool bSkipWrites;
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2_global;
-extern const char string_755[];
+extern BGSSaveLoadManager* pSaveLoadManager_global;
+extern const char str_Variable_sized_value_08X_is_too_large_to[];
 
 void SaveGameWarning(const char* apFormat, ...);
 
@@ -492,7 +492,7 @@ inline void BGSSaveGameBuffer::WriteBytes(const void* apData, unsigned int aiSiz
 	if (end > iBufferSize) {
 		ExpandBuffer(end);
 	}
-	if (!pSaveLoadManager_2_global->bSkipWrites) {
+	if (!pSaveLoadManager_global->bSkipWrites) {
 		memcpy(Buffer.pData + aiOffset, apData, aiSize);
 	}
 	if (end > iBufferPosition) {
@@ -514,10 +514,10 @@ void BGSSaveGameBuffer::SaveVariableSizedValue(unsigned int aiVariableValue, uns
 		unsigned int ivalue = (aiVariableValue << 2) | 2;
 		WriteBytes(&ivalue, 4, aiPosition);
 	} else {
-		SaveGameWarning(string_755, aiVariableValue);
+		SaveGameWarning(str_Variable_sized_value_08X_is_too_large_to, aiVariableValue);
 	}
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_u_int_u_int
+}   // namespace ns_BGSSaveGameBuffer_SaveVariableSizedValue_2
 
 // @f4 0x140d09eb0
 namespace ns_BGSSaveGameBuffer_SaveDataEndian {
@@ -526,7 +526,7 @@ struct StreamSettings {
     bool readOnly;
 };
 
-extern StreamSettings* pSaveLoadManager_2;
+extern StreamSettings* pSaveLoadManager;
 
 struct ByteBuffer {
     void BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t count);
@@ -546,7 +546,7 @@ void ByteBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t c
     if (end > capacity) {
         BGSSaveGameBuffer_ExpandBuffer(this, end);
     }
-    if (!pSaveLoadManager_2->readOnly) {
+    if (!pSaveLoadManager->readOnly) {
         memcpy(data + offset, source, count);
     }
     if (end > size) {
@@ -556,7 +556,7 @@ void ByteBuffer::BGSSaveGameBuffer_SaveDataEndian(const void* source, uint32_t c
 }   // namespace ns_BGSSaveGameBuffer_SaveDataEndian
 
 // @f4 0x140d09f30
-namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3_u_int_u_int {
+namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3 {
 class NiPoint4 {
 public:
     float x;
@@ -613,10 +613,10 @@ void BGSSaveGameBuffer::SaveData(const NiMatrix3* apData, unsigned int auiSize, 
         SaveData(quat);
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3_u_int_u_int
+}   // namespace ns_BGSSaveGameBuffer_SaveData_NiMatrix3
 
 // @f4 0x140d09fd0
-namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A_u_int_u_int {
+namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A {
 struct NiPoint4
 {
     float x;
@@ -633,11 +633,11 @@ struct GrowableBuffer
     uint32_t size;      // 14
 
     void BGSSaveGameBuffer_ExpandBuffer(uint32_t required);
-    void BGSSaveGameBuffer_SaveData_NiPoint3A_u_int_u_int(const NiPoint4* points, uint32_t byteCount);
+    void BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points, uint32_t byteCount);
 };
 
 // Appends the xyz part of each 16-byte point as a packed 12-byte point.
-void GrowableBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A_u_int_u_int(const NiPoint4* points, uint32_t byteCount)
+void GrowableBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A(const NiPoint4* points, uint32_t byteCount)
 {
     uint32_t count = byteCount >> 4;
     for (uint32_t i = 0; i < count; ++i)
@@ -655,13 +655,13 @@ void GrowableBuffer::BGSSaveGameBuffer_SaveData_NiPoint3A_u_int_u_int(const NiPo
         size = newSize;
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A_u_int_u_int
+}   // namespace ns_BGSSaveGameBuffer_SaveData_NiPoint3A
 
 // @f4 0x140d0a090
-namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool {
+namespace ns_BGSSaveGameBuffer_SaveDataToBuffer {
 extern "C" void* memcpy_2(void* dst, const void* src, size_t size);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-extern "C" uint8_t* pSaveLoadManager_2;
+extern "C" uint8_t* pSaveLoadManager;
 
 struct Cls {
     uint8_t unk00[8];
@@ -670,20 +670,20 @@ struct Cls {
     uint32_t unk14;
 };
 
-extern "C" void BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool(Cls* self, const void* src, uint32_t offset, uint32_t count)
+extern "C" void BGSSaveGameBuffer_SaveDataToBuffer(Cls* self, const void* src, uint32_t offset, uint32_t count)
 {
     uint32_t total = offset + count;
     if (total > self->unk10) {
         BGSSaveGameBuffer_ExpandBuffer(self, total);
     }
-    if (pSaveLoadManager_2[0x3c] == 0) {
+    if (pSaveLoadManager[0x3c] == 0) {
         memcpy_2(static_cast<uint8_t*>(self->data) + count, src, offset);
     }
     if (total > self->unk14) {
         self->unk14 = total;
     }
 }
-}   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_void_u_int_u_int_bool
+}   // namespace ns_BGSSaveGameBuffer_SaveDataToBuffer
 
 // @f4 0x140d0a220
 namespace ns_BGSSaveGameBuffer_ShiftBuffer {
@@ -711,7 +711,7 @@ struct BGSSaveGameFlagData
     unsigned char flag3c;
 };
 
-extern BGSSaveGameFlagData* pSaveLoadManager_2;
+extern BGSSaveGameFlagData* pSaveLoadManager;
 
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);
 
@@ -722,7 +722,7 @@ void BGSSaveGameBuffer::ShiftBuffer(unsigned int aiPosition, int aiAmount)
     if (newBufferSize > 0)
     {
         ExpandBuffer(static_cast<unsigned int>(newBufferSize));
-        if (pSaveLoadManager_2->flag3c == 0)
+        if (pSaveLoadManager->flag3c == 0)
         {
             BGSSaveLoadBuffer block = Buffer;
             memmove_s(block.pBuffer + aiPosition + aiAmount, iBufferSize - aiPosition - aiAmount, block.pBuffer + aiPosition, iBufferPosition - aiPosition);

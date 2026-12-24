@@ -3,7 +3,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x141bff460
-namespace ns_NiSqrDistance_Compute_NiPoint3_NiSegment_float {
+namespace ns_NiSqrDistance_Compute_NiPoint3_NiSegment {
 struct Point
 {
     float x, y, z;
@@ -21,7 +21,7 @@ struct Segment
     Point dir;        // 0x0c
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiSegment_float(const Point* p, const Segment* s, float* t)
+float NiSqrDistance_Compute_NiPoint3_NiSegment(const Point* p, const Segment* s, float* t)
 {
     Point d = *p - s->start;
     float dot = d.Dot(s->dir);
@@ -50,4 +50,4 @@ float NiSqrDistance_Compute_NiPoint3_NiSegment_float(const Point* p, const Segme
     }
     return d.Dot(d);
 }
-}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiSegment_float
+}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiSegment

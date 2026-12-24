@@ -154,7 +154,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>* BSTSingletonSDMBase_pinstanceS_214;
+extern BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -196,7 +196,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_214 = static_cast<BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = static_cast<BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -206,7 +206,7 @@ BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal>::EventSource(void* manag
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor
 
 // @f4 0x140a82650
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPlayerHealthMeter {
+namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -231,7 +231,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >* BSTSingletonSDMBase_pinstanceS_213;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -273,11 +273,11 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_213 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPlayerHealthMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal

@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 // ActorCause::GetActorCauseByID: under the cause lock, finds the registered cause with this ID (none for a negative ID).
 
 // src: PC_PDB_2019 (BSNonReentrantSpinLock: one lock word; spins with Sleep(0), then Sleep(1) after 10000 tries)
-class BSNonReentrantSpinLock_140699d50
+class LocalBSNonReentrantSpinLock
 {
 public:
     void Lock()
@@ -58,11 +58,11 @@ template <class T>
 class ActorCauseArray
 {
 public:
-    struct iterator_140699d50 : BSTArrayIteratorBase {
-        iterator_140699d50(T* a) : p(a) {}
+    struct LocalIterator : BSTArrayIteratorBase {
+        LocalIterator(T* a) : p(a) {}
         T* p;
         T& operator*() const { return *p; }
-        iterator_140699d50& operator++() { ++p; return *this; }
+        LocalIterator& operator++() { ++p; return *this; }
         bool operator!=(T* o) const { return p != o; }
     };
     T* beginptr() { T* p = pData; if (!uiSize) p = 0; return p; }
@@ -75,10 +75,10 @@ public:
 };
 
 // src: PC_PDB_2019 (ActorCause)
-class ActorCause_140699d50
+class LocalActorCause
 {
 public:
-    static ActorCause_140699d50* ActorCause_GetActorCauseByID(int aiActorCauseID);
+    static LocalActorCause* ActorCause_GetActorCauseByID(int aiActorCauseID);
 
     uint32_t hActor;        // 00
     float kOrigin[3];       // 04
@@ -86,20 +86,20 @@ public:
     int iRefCount;          // 14
 };
 
-extern BSNonReentrantSpinLock_140699d50 kCauseLock_2;          // kCauseLock
-extern ActorCauseArray<ActorCause_140699d50*> kCauseList_2;    // kCauseList
+extern LocalBSNonReentrantSpinLock kCauseLock;          // kCauseLock
+extern ActorCauseArray<LocalActorCause*> kCauseList;    // kCauseList
 
-ActorCause_140699d50* ActorCause_140699d50::ActorCause_GetActorCauseByID(int aiActorCauseID)
+LocalActorCause* LocalActorCause::ActorCause_GetActorCauseByID(int aiActorCauseID)
 {
     if (aiActorCauseID < 0)
         return 0;
 
-    BSAutoLock<BSNonReentrantSpinLock_140699d50> kLock(kCauseLock_2);
-    ActorCauseArray<ActorCause_140699d50*>::iterator_140699d50 it(kCauseList_2.beginptr());
-    ActorCause_140699d50** last = kCauseList_2.end();
+    BSAutoLock<LocalBSNonReentrantSpinLock> kLock(kCauseLock);
+    ActorCauseArray<LocalActorCause*>::LocalIterator it(kCauseList.beginptr());
+    LocalActorCause** last = kCauseList.end();
     for (; it != last; ++it)
     {
-        ActorCause_140699d50* pCause = *it;
+        LocalActorCause* pCause = *it;
         if (pCause->iActorCauseID == aiActorCauseID)
             return pCause;
     }

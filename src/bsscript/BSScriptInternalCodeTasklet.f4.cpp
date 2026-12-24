@@ -1,4 +1,6 @@
 // Functions of bsscript/BSScriptInternalCodeTasklet in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -6,21 +8,25 @@
 #include <string.h>
 #include <functional>
 #include <type_traits>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include <math.h>
 #include <stdint.h>
+#include <utility>
 
 // @f4 0x14276e380
 namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo {
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString *);
+void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 
 class BSFixedString {
 public:
   const char *entry;
-  BSFixedString() { BSFixedString_ctor_void(this); }
+  BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
 
@@ -155,12 +161,12 @@ extern void BSScript_Object_QObjectType(BSScript::Object *,
 extern void BSScript_ObjectTypeInfo_QParent(BSScript::ObjectTypeInfo *,
                           BSScript::SmartPtr<BSScript::ObjectTypeInfo> &);
 extern bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(BSScript::ScrapArray *, unsigned);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct ScopedMemoryContext {
   unsigned previous;
-  ScopedMemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x15; }
-  ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+  ScopedMemoryContext() : previous(etMemContextS) { etMemContextS = 0x15; }
+  ~ScopedMemoryContext() { etMemContextS = previous; }
 };
 
 namespace BSScript {
@@ -1080,11 +1086,11 @@ private:
     const char* entry;
 };
 
-void BSFixedString_ctor_void(BSFixedString* string) throw();
+void BSFixedString_ctor(BSFixedString* string) throw();
 
 inline BSFixedString::BSFixedString()
 {
-    BSFixedString_ctor_void(this);
+    BSFixedString_ctor(this);
 }
 
 namespace BSScript {
@@ -1230,9 +1236,9 @@ class CodeTasklet;
 
 enum Severity { Error = 2 }; // src: reasoned name
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(VirtualMachine* vm, const char* message, int operandCount,
+void BSScript_FormatError_Stack(VirtualMachine* vm, const char* message, int operandCount,
     char* buffer, unsigned int bufferSize) throw();
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(ErrorLogger* logger, CachedErrorMessage* message, Severity severity) throw();
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLogger* logger, CachedErrorMessage* message, Severity severity) throw();
 unsigned char BSScript_ByteCode_Argument_ReadBitStream(ByteCode::Operand* operand,
     ByteCode::PackedInstructionStream* instructions, unsigned int operandWidth,
     unsigned int stringWidth) throw();
@@ -1329,11 +1335,11 @@ void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* instr
             BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(this, &operands.destination, &result, false, callbacks.resolve, callbacks.update, callbacks.filter);
         } else {
             char message[1024];
-            BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(vm, "Cannot do integer subtraction on non-integers", 2, message,
+            BSScript_FormatError_Stack(vm, "Cannot do integer subtraction on non-integers", 2, message,
                 sizeof(message));
             ErrorLogger* errorLogger = logger;
             CachedErrorMessageImpl<char*> error(message);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(errorLogger, &error, Error);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(errorLogger, &error, Error);
         }
     }
 }
@@ -1573,6 +1579,1098 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 }
 } // namespace BSScript
 }   // namespace ns_BSScript_Internal_CodeTasklet_HandleFSubtract
+
+// @f4 0x142770150
+namespace ns_BSScript_Internal_CodeTasklet_HandleIMultiply {
+// src: PC_PDB_2019 0x142770150
+
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+    const char* data;
+};
+
+class BSBitReader;
+
+template <class Sig>
+class BSTThreadScrapFunction {
+public:
+    struct Impl {
+        virtual void f0() = 0;
+        virtual void f1() = 0;
+        virtual void f2() = 0;
+        virtual void f3() = 0;
+        virtual void Destroy(bool freeHeap) = 0;
+    };
+    uint8_t storage[0x18];
+    Impl* impl;
+
+    BSTThreadScrapFunction() : impl(0) {}
+    ~BSTThreadScrapFunction() {
+        if (impl) {
+            impl->Destroy(impl != reinterpret_cast<Impl*>(storage));
+        }
+    }
+};
+
+namespace BSScript {
+
+class Stack;
+
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& out) const = 0;
+};
+
+class ErrorLogger {
+public:
+    enum Severity {
+        kInfo = 0,
+        kWarning = 1,
+        kError = 2,
+        kFatal = 3
+    };
+    void PostError(char* msg, Severity severity);
+private:
+    void PostCachedError(const ICachedErrorMessage& msg, Severity severity);
+};
+
+void FormatError(Stack* stack, const char* msg, ErrorLogger::Severity severity, char* outBuf, uint32_t bufSize);
+
+class TypeInfo {
+public:
+    enum RawType {
+        kNone = 0,
+        kObject = 1,
+        kString = 2,
+        kInt = 3,
+        kFloat = 4,
+        kBool = 5
+    };
+
+    union {
+        uint64_t raw;
+        RawType rawType;
+    } data;
+
+    TypeInfo() {
+        data.raw = 0;
+        data.rawType = kNone;
+    }
+    TypeInfo(RawType t) {
+        data.raw = 0;
+        data.rawType = t;
+    }
+
+    RawType GetRawType() const;
+
+    bool operator==(const TypeInfo& rhs) const {
+        return data.raw == rhs.data.raw;
+    }
+};
+
+class Variable {
+public:
+    TypeInfo varType;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint64_t u;
+    } value;
+
+    Variable() : varType(TypeInfo::kNone) {
+        value.u = 0;
+    }
+    Variable(const TypeInfo& t) : varType(t) {
+        value.u = 0;
+    }
+    ~Variable() {
+        Cleanup();
+    }
+
+private:
+    void Cleanup();
+public:
+
+    int32_t GetInt() const {
+        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+    }
+    float GetFloat() const {
+        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+    }
+    void SetFloat(float v) {
+        if (varType.GetRawType() == TypeInfo::kFloat) {
+            value.u = *reinterpret_cast<uint32_t*>(&v);
+        }
+    }
+    void SetInt(int32_t v) {
+        if (varType.GetRawType() == TypeInfo::kInt) {
+            value.u = static_cast<uint32_t>(v);
+        }
+    }
+};
+
+namespace ByteCode {
+
+class __declspec(align(4)) Argument {
+public:
+    uint32_t type;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint32_t raw[2];
+    };
+    Argument() : type(0), i(0) {
+        memset(raw, 0, sizeof(raw));
+    }
+    ~Argument() {
+        if (type == 1 || type == 2 || type == 8) {
+            reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
+        }
+    }
+    static bool ReadBitStream(Argument& arg, BSBitReader& reader, uint32_t majorVer, uint32_t minorVer);
+};
+} // namespace ByteCode
+
+namespace Internal {
+
+template <class T>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    T msg;
+    BSFixedString cached;
+
+    CachedErrorMessageImpl(T m) : msg(m) {}
+    virtual void GetErrorMsg(BSFixedString&) const {}
+};
+
+class CodeTasklet {
+public:
+    uint8_t unk00[0x10];
+    Stack* stack;
+    uint8_t unk18[0x08];
+    ErrorLogger* errorLogger;
+    uint8_t unk28[0x15];
+    uint8_t majorVer;
+    uint8_t minorVer;
+
+private:
+    bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
+    bool SetVariable(
+        const ByteCode::Argument& dest,
+        const Variable& val,
+        bool unk = false,
+        const BSTThreadScrapFunction<Variable*(Variable&)>& fn1 = BSTThreadScrapFunction<Variable*(Variable&)>(),
+        const BSTThreadScrapFunction<void(Variable&)>& fn2 = BSTThreadScrapFunction<void(Variable&)>(),
+        const BSTThreadScrapFunction<void(Variable&)>& fn3 = BSTThreadScrapFunction<void(Variable&)>());
+
+    void HandleIMultiply(BSBitReader& reader);
+};
+
+static __forceinline Variable MakeIntVar(int32_t v) {
+    Variable res((TypeInfo(TypeInfo::kInt)));
+    res.SetInt(v);
+    return res;
+}
+
+void CodeTasklet::HandleIMultiply(BSBitReader& reader)
+{
+    ByteCode::Argument dest;
+    ByteCode::Argument arg1;
+    ByteCode::Argument arg2;
+
+    bool ok = true;
+    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+
+    Variable var1;
+    Variable var2;
+
+    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
+        if (TypeInfo(TypeInfo::kInt) == var1.varType && TypeInfo(TypeInfo::kInt) == var2.varType) {
+            int32_t a = var1.GetInt();
+            int32_t b = var2.GetInt();
+            SetVariable(dest, MakeIntVar(a * b));
+        } else {
+            char buf[1024];
+            FormatError(stack, "Cannot do integer multiplication on non-integers", ErrorLogger::kError, buf, sizeof(buf));
+            errorLogger->PostError(buf, ErrorLogger::kError);
+        }
+    }
+}
+
+} // namespace Internal
+inline void ErrorLogger::PostError(char* msg, Severity severity) {
+    PostCachedError(Internal::CachedErrorMessageImpl<char*>(msg), severity);
+}
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_HandleIMultiply
+
+// @f4 0x142770490
+namespace ns_BSScript_Internal_CodeTasklet_HandleFMultiply {
+// src: PC_PDB_2019 0x142770490
+
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+    const char* data;
+};
+
+class BSBitReader;
+
+template <class Sig>
+class BSTThreadScrapFunction {
+public:
+    struct Impl {
+        virtual void f0() = 0;
+        virtual void f1() = 0;
+        virtual void f2() = 0;
+        virtual void f3() = 0;
+        virtual void Destroy(bool freeHeap) = 0;
+    };
+    uint8_t storage[0x18];
+    Impl* impl;
+
+    BSTThreadScrapFunction() : impl(0) {}
+    ~BSTThreadScrapFunction() {
+        if (impl) {
+            impl->Destroy(impl != reinterpret_cast<Impl*>(storage));
+        }
+    }
+};
+
+namespace BSScript {
+
+class Stack;
+
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& out) const = 0;
+};
+
+class ErrorLogger {
+public:
+    enum Severity {
+        kInfo = 0,
+        kWarning = 1,
+        kError = 2,
+        kFatal = 3
+    };
+    void PostError(char* msg, Severity severity);
+private:
+    void PostCachedError(const ICachedErrorMessage& msg, Severity severity);
+};
+
+void FormatError(Stack* stack, const char* msg, ErrorLogger::Severity severity, char* outBuf, uint32_t bufSize);
+
+class TypeInfo {
+public:
+    enum RawType {
+        kNone = 0,
+        kObject = 1,
+        kString = 2,
+        kInt = 3,
+        kFloat = 4,
+        kBool = 5
+    };
+
+    union {
+        uint64_t raw;
+        RawType rawType;
+    } data;
+
+    TypeInfo() {
+        data.raw = 0;
+        data.rawType = kNone;
+    }
+    TypeInfo(RawType t) {
+        data.raw = 0;
+        data.rawType = t;
+    }
+
+    RawType GetRawType() const;
+
+    bool operator==(const TypeInfo& rhs) const {
+        return data.raw == rhs.data.raw;
+    }
+};
+
+class Variable {
+public:
+    TypeInfo varType;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint64_t u;
+    } value;
+
+    Variable() : varType(TypeInfo::kNone) {
+        value.u = 0;
+    }
+    Variable(const TypeInfo& t) : varType(t) {
+        value.u = 0;
+    }
+    ~Variable() {
+        Cleanup();
+    }
+
+private:
+    void Cleanup();
+public:
+
+    int32_t GetInt() const {
+        return (varType.GetRawType() == TypeInfo::kFloat) ? value.i : 0;
+    }
+    float GetFloat() const {
+        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+    }
+    void SetFloat(float v) {
+        if (varType.GetRawType() == TypeInfo::kFloat) {
+            value.u = *reinterpret_cast<uint32_t*>(&v);
+        }
+    }
+    void SetInt(int32_t v) {
+        if (varType.GetRawType() == TypeInfo::kFloat) {
+            value.u = static_cast<uint32_t>(v);
+        }
+    }
+};
+
+namespace ByteCode {
+
+class __declspec(align(4)) Argument {
+public:
+    uint32_t type;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint32_t raw[2];
+    };
+    Argument() : type(0), i(0) {
+        memset(raw, 0, sizeof(raw));
+    }
+    ~Argument() {
+        if (type == 1 || type == 2 || type == 8) {
+            reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
+        }
+    }
+    static bool ReadBitStream(Argument& arg, BSBitReader& reader, uint32_t majorVer, uint32_t minorVer);
+};
+} // namespace ByteCode
+
+namespace Internal {
+
+template <class T>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    T msg;
+    BSFixedString cached;
+
+    CachedErrorMessageImpl(T m) : msg(m) {}
+    virtual void GetErrorMsg(BSFixedString&) const {}
+};
+
+class CodeTasklet {
+public:
+    uint8_t unk00[0x10];
+    Stack* stack;
+    uint8_t unk18[0x08];
+    ErrorLogger* errorLogger;
+    uint8_t unk28[0x15];
+    uint8_t majorVer;
+    uint8_t minorVer;
+
+private:
+    bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
+    bool SetVariable(
+        const ByteCode::Argument& dest,
+        const Variable& val,
+        bool unk = false,
+        const BSTThreadScrapFunction<Variable*(Variable&)>& fn1 = BSTThreadScrapFunction<Variable*(Variable&)>(),
+        const BSTThreadScrapFunction<void(Variable&)>& fn2 = BSTThreadScrapFunction<void(Variable&)>(),
+        const BSTThreadScrapFunction<void(Variable&)>& fn3 = BSTThreadScrapFunction<void(Variable&)>());
+
+    void HandleFMultiply(BSBitReader& reader);
+};
+
+static __forceinline Variable MakeFloatVar(float v) {
+    Variable res((TypeInfo(TypeInfo::kFloat)));
+    res.SetFloat(v);
+    return res;
+}
+
+void CodeTasklet::HandleFMultiply(BSBitReader& reader)
+{
+    ByteCode::Argument dest;
+    ByteCode::Argument arg1;
+    ByteCode::Argument arg2;
+
+    bool ok = true;
+    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+
+    Variable var1;
+    Variable var2;
+
+    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
+        if (TypeInfo(TypeInfo::kFloat) == var1.varType && TypeInfo(TypeInfo::kFloat) == var2.varType) {
+            float a = var1.GetFloat();
+            float b = var2.GetFloat();
+            SetVariable(dest, MakeFloatVar(a * b));
+        } else {
+            char buf[1024];
+            FormatError(stack, "Cannot do float multiplication on non-floats", ErrorLogger::kError, buf, sizeof(buf));
+            errorLogger->PostError(buf, ErrorLogger::kError);
+        }
+    }
+}
+
+} // namespace Internal
+inline void ErrorLogger::PostError(char* msg, Severity severity) {
+    PostCachedError(Internal::CachedErrorMessageImpl<char*>(msg), severity);
+}
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_HandleFMultiply
+
+// @f4 0x142770810
+namespace ns_BSScript_Internal_CodeTasklet_HandleIDivide {
+struct BSFixedString;
+void BSFixedString_ctor(BSFixedString *);
+void BSFixedString_dtor(BSFixedString *);
+
+struct BSFixedString {
+  const char *entry;
+  BSFixedString() { BSFixedString_ctor(this); }
+  ~BSFixedString() { BSFixedString_dtor(this); }
+};
+
+namespace BSScript {
+class ICachedErrorMessage;
+
+} // namespace BSScript
+
+void BSScript_ICachedErrorMessage_ctor(BSScript::ICachedErrorMessage *);
+void BSScript_ICachedErrorMessage_dtor(BSScript::ICachedErrorMessage *);
+namespace BSScript {
+class __declspec(novtable) ICachedErrorMessage {
+public:
+  ICachedErrorMessage() { BSScript_ICachedErrorMessage_ctor(this); }
+  virtual ~ICachedErrorMessage() { BSScript_ICachedErrorMessage_dtor(this); }
+  virtual void GetErrorMsg(BSFixedString &) const = 0;
+};
+
+namespace Internal {
+template <class T> class CachedErrorMessageImpl : public ICachedErrorMessage {
+  T message;
+  BSFixedString cache;
+
+public:
+  explicit CachedErrorMessageImpl(T text) : message(text) {}
+  virtual void GetErrorMsg(BSFixedString &) const;
+};
+} // namespace Internal
+} // namespace BSScript
+
+class BSBitReader;
+namespace BSScript {
+class Stack;
+class StackFrame;
+class ErrorLogger;
+namespace ByteCode {
+class Argument {
+public:
+  enum Type {
+    None,
+    Identifier,
+    String,
+    Integer,
+    Float,
+    Boolean,
+    Local,
+    Member,
+    Property
+  };
+  Type kType;
+  __declspec(align(4)) unsigned char cValBuffer[8];
+  static bool ReadBitStream(Argument &, BSBitReader &, unsigned, unsigned);
+  Argument() : kType(None) {
+    memset(cValBuffer, 0, sizeof(cValBuffer));
+    ::new (cValBuffer) int(0);
+  }
+  ~Argument() {
+    if (kType == Identifier || kType == String || kType == Property)
+      reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
+          ->~BSFixedString();
+  }
+};
+} // namespace ByteCode
+class TypeInfo {
+public:
+  enum RawType { None, Integer = 3 };
+  union {
+    size_t bits;
+    RawType raw;
+  } uData;
+  TypeInfo(RawType value = None) {
+    uData.bits = 0;
+    uData.raw = value;
+  }
+  bool operator==(const TypeInfo &other) const {
+    return uData.bits == other.uData.bits;
+  }
+  RawType GetRawType() const;
+};
+class Variable {
+public:
+  TypeInfo VarType;
+  size_t uiValue;
+  Variable() : uiValue(0) {}
+  Variable(const TypeInfo &type, int value) : VarType(type), uiValue(0) {
+    if (VarType.GetRawType() == TypeInfo::Integer)
+      uiValue = static_cast<unsigned>(value);
+  }
+  int GetInt() const {
+    return VarType.GetRawType() == TypeInfo::Integer ? int(uiValue) : 0;
+  }
+  ~Variable();
+};
+} // namespace BSScript
+extern void BSScript_Variable_Cleanup(BSScript::Variable *);
+inline BSScript::Variable::~Variable() { BSScript_Variable_Cleanup(this); }
+template <class Signature> class BSTThreadScrapFunction {
+public:
+  struct Callable {
+    struct Methods {
+      void *slots[4];
+      void (*destroy)(Callable *, bool);
+    } *methods;
+  };
+  void *storage[3];
+  Callable *callable;
+  BSTThreadScrapFunction() : callable(0) {}
+  ~BSTThreadScrapFunction() {
+    if (callable)
+      callable->methods->destroy(
+          callable, callable != reinterpret_cast<Callable *>(storage));
+  }
+};
+
+extern void BSScript_FormatError_Stack(BSScript::Stack *, const char *, int, char *,
+                          unsigned);
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger *,
+                          const BSScript::ICachedErrorMessage &, int);
+namespace BSScript {
+namespace Internal {
+class VirtualMachine;
+class CodeTasklet {
+  void *queryState[2];
+  Stack *pStack;
+  VirtualMachine &rkVM;
+  ErrorLogger &rkErrorLogger;
+  unsigned eResumeReason;
+  StackFrame *pTopFrame;
+  unsigned uiFrameMemoryPage;
+  unsigned char ubJumpBitCount, ubLocalVarBitCount, ubMemberVarBitCount;
+  bool ConvertArgument(const ByteCode::Argument &, Variable &) const;
+  typedef BSTThreadScrapFunction<Variable *(Variable &)> GetDestVar;
+  typedef BSTThreadScrapFunction<void(Variable &)> LockFunc;
+  bool SetVariable(const ByteCode::Argument &, const Variable &, bool,
+                   const GetDestVar & = GetDestVar(),
+                   const LockFunc & = LockFunc(),
+                   const LockFunc & = LockFunc());
+  void HandleIDivide(BSBitReader &);
+};
+
+// src: PC_PDB_2019 0x142770810
+void CodeTasklet::HandleIDivide(BSBitReader &akArgStream) {
+  ByteCode::Argument destArg, srcArg1, srcArg2;
+  bool ok = true;
+  ok = ByteCode::Argument::ReadBitStream(
+           destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
+       ok;
+  ok = ByteCode::Argument::ReadBitStream(
+           srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
+       ok;
+  ok = ByteCode::Argument::ReadBitStream(
+           srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
+       ok;
+  Variable ksource1, ksource2;
+  if (ok && ConvertArgument(srcArg1, ksource1) &&
+      ConvertArgument(srcArg2, ksource2)) {
+
+    if (TypeInfo(TypeInfo::Integer) == ksource1.VarType &&
+        TypeInfo(TypeInfo::Integer) == ksource2.VarType) {
+      int dividend = ksource1.GetInt();
+      int divisor = ksource2.GetInt();
+      if (divisor) {
+        SetVariable(destArg, Variable(TypeInfo::Integer, dividend / divisor),
+                    false);
+      } else {
+        char serrorText[1024];
+        BSScript_FormatError_Stack(pStack, "Cannot divide by zero", 2, serrorText,
+                      sizeof(serrorText));
+        ErrorLogger &logger = rkErrorLogger;
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+      }
+    } else {
+      char serrorText[1024];
+      BSScript_FormatError_Stack(pStack, "Cannot do integer division on non-integers", 2,
+                    serrorText, sizeof(serrorText));
+      ErrorLogger &logger = rkErrorLogger;
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+    }
+  }
+}
+} // namespace Internal
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_HandleIDivide
+
+// @f4 0x142770b60
+namespace ns_BSScript_Internal_CodeTasklet_HandleFDivide {
+// src: PC_PDB_2019 0x142770b60
+
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+    const char* data;
+};
+
+class BSBitReader;
+
+template <class Sig>
+class BSTThreadScrapFunction {
+public:
+    struct Impl {
+        virtual void f0() = 0;
+        virtual void f1() = 0;
+        virtual void f2() = 0;
+        virtual void f3() = 0;
+        virtual void Destroy(bool freeHeap) = 0;
+    };
+    uint8_t storage[0x18];
+    Impl* impl;
+
+    BSTThreadScrapFunction() : impl(0) {}
+    ~BSTThreadScrapFunction() {
+        if (impl) {
+            impl->Destroy(impl != reinterpret_cast<Impl*>(storage));
+        }
+    }
+};
+
+namespace BSScript {
+
+class Stack;
+
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMsg(BSFixedString& out) const = 0;
+};
+
+class ErrorLogger {
+public:
+    enum Severity {
+        kInfo = 0,
+        kWarning = 1,
+        kError = 2,
+        kFatal = 3
+    };
+    void PostError(char* msg, Severity severity);
+private:
+    void PostCachedError(const ICachedErrorMessage& msg, Severity severity);
+};
+
+void FormatError(Stack* stack, const char* msg, ErrorLogger::Severity severity, char* outBuf, uint32_t bufSize);
+
+class TypeInfo {
+public:
+    enum RawType {
+        kNone = 0,
+        kObject = 1,
+        kString = 2,
+        kInt = 3,
+        kFloat = 4,
+        kBool = 5
+    };
+
+    union {
+        uint64_t raw;
+        RawType rawType;
+    } data;
+
+    TypeInfo() {
+        data.raw = 0;
+        data.rawType = kNone;
+    }
+    TypeInfo(RawType t) {
+        data.raw = 0;
+        data.rawType = t;
+    }
+
+    RawType GetRawType() const;
+
+    bool operator==(const TypeInfo& rhs) const {
+        return data.raw == rhs.data.raw;
+    }
+};
+
+class Variable {
+public:
+    TypeInfo varType;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint64_t u;
+    } value;
+
+    Variable() : varType(TypeInfo::kNone) {
+        value.u = 0;
+    }
+    Variable(const TypeInfo& t) : varType(t) {
+        value.u = 0;
+    }
+    ~Variable() {
+        Cleanup();
+    }
+
+private:
+    void Cleanup();
+public:
+
+    int32_t GetInt() const {
+        return (varType.GetRawType() == TypeInfo::kFloat) ? value.i : 0;
+    }
+    float GetFloat() const {
+        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+    }
+    void SetFloat(float v) {
+        if (varType.GetRawType() == TypeInfo::kFloat) {
+            value.u = *reinterpret_cast<uint32_t*>(&v);
+        }
+    }
+    void SetInt(int32_t v) {
+        if (varType.GetRawType() == TypeInfo::kFloat) {
+            value.u = static_cast<uint32_t>(v);
+        }
+    }
+};
+
+namespace ByteCode {
+
+class __declspec(align(4)) Argument {
+public:
+    uint32_t type;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint32_t raw[2];
+    };
+    Argument() : type(0), i(0) {
+        memset(raw, 0, sizeof(raw));
+    }
+    ~Argument() {
+        if (type == 1 || type == 2 || type == 8) {
+            reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
+        }
+    }
+    static bool ReadBitStream(Argument& arg, BSBitReader& reader, uint32_t majorVer, uint32_t minorVer);
+};
+} // namespace ByteCode
+
+namespace Internal {
+
+template <class T>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    T msg;
+    BSFixedString cached;
+
+    CachedErrorMessageImpl(T m) : msg(m) {}
+    virtual void GetErrorMsg(BSFixedString&) const {}
+};
+
+class CodeTasklet {
+public:
+    uint8_t unk00[0x10];
+    Stack* stack;
+    uint8_t unk18[0x08];
+    ErrorLogger* errorLogger;
+    uint8_t unk28[0x15];
+    uint8_t majorVer;
+    uint8_t minorVer;
+
+private:
+    bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
+    bool SetVariable(
+        const ByteCode::Argument& dest,
+        const Variable& val,
+        bool unk = false,
+        const BSTThreadScrapFunction<Variable*(Variable&)>& fn1 = BSTThreadScrapFunction<Variable*(Variable&)>(),
+        const BSTThreadScrapFunction<void(Variable&)>& fn2 = BSTThreadScrapFunction<void(Variable&)>(),
+        const BSTThreadScrapFunction<void(Variable&)>& fn3 = BSTThreadScrapFunction<void(Variable&)>());
+
+    void HandleFDivide(BSBitReader& reader);
+};
+
+static __forceinline float abs_f(float x) {
+    return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(x), _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
+}
+
+static __forceinline Variable MakeFloatVar(float v) {
+    Variable res((TypeInfo(TypeInfo::kFloat)));
+    res.SetFloat(v);
+    return res;
+}
+
+void CodeTasklet::HandleFDivide(BSBitReader& reader)
+{
+    ByteCode::Argument dest;
+    ByteCode::Argument arg1;
+    ByteCode::Argument arg2;
+
+    bool ok = true;
+    ok = ByteCode::Argument::ReadBitStream(dest, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(arg1, reader, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(arg2, reader, majorVer, minorVer) && ok;
+
+    Variable var1;
+    Variable var2;
+
+    if (ok && ConvertArgument(arg1, var1) && ConvertArgument(arg2, var2)) {
+        if (TypeInfo(TypeInfo::kFloat) == var1.varType && TypeInfo(TypeInfo::kFloat) == var2.varType) {
+            float a = var1.GetFloat();
+            float b = var2.GetFloat();
+            if (!(abs_f(b) >= 0.0001f)) {
+                char buf[1024];
+                FormatError(stack, "Cannot divide by zero", ErrorLogger::kError, buf, sizeof(buf));
+                errorLogger->PostError(buf, ErrorLogger::kError);
+            } else {
+                SetVariable(dest, MakeFloatVar(a / b));
+            }
+        } else {
+            char buf[1024];
+            FormatError(stack, "Cannot do float division on non-floats", ErrorLogger::kError, buf, sizeof(buf));
+            errorLogger->PostError(buf, ErrorLogger::kError);
+        }
+    }
+}
+
+} // namespace Internal
+inline void ErrorLogger::PostError(char* msg, Severity severity) {
+    PostCachedError(Internal::CachedErrorMessageImpl<char*>(msg), severity);
+}
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_HandleFDivide
+
+// @f4 0x142770f00
+namespace ns_BSScript_Internal_CodeTasklet_HandleIMod {
+struct BSFixedString;
+void BSFixedString_ctor(BSFixedString *);
+void BSFixedString_dtor(BSFixedString *);
+
+struct BSFixedString {
+  const char *entry;
+  BSFixedString() { BSFixedString_ctor(this); }
+  ~BSFixedString() { BSFixedString_dtor(this); }
+};
+
+namespace BSScript {
+class ICachedErrorMessage;
+
+} // namespace BSScript
+
+void BSScript_ICachedErrorMessage_ctor(BSScript::ICachedErrorMessage *);
+void BSScript_ICachedErrorMessage_dtor(BSScript::ICachedErrorMessage *);
+namespace BSScript {
+class __declspec(novtable) ICachedErrorMessage {
+public:
+  ICachedErrorMessage() { BSScript_ICachedErrorMessage_ctor(this); }
+  virtual ~ICachedErrorMessage() { BSScript_ICachedErrorMessage_dtor(this); }
+  virtual void GetErrorMsg(BSFixedString &) const = 0;
+};
+
+namespace Internal {
+template <class T> class CachedErrorMessageImpl : public ICachedErrorMessage {
+  T message;
+  BSFixedString cache;
+
+public:
+  explicit CachedErrorMessageImpl(T text) : message(text) {}
+  virtual void GetErrorMsg(BSFixedString &) const;
+};
+} // namespace Internal
+} // namespace BSScript
+
+class BSBitReader;
+namespace BSScript {
+class Stack;
+class StackFrame;
+class ErrorLogger;
+namespace ByteCode {
+class Argument {
+public:
+  enum Type {
+    None,
+    Identifier,
+    String,
+    Integer,
+    Float,
+    Boolean,
+    Local,
+    Member,
+    Property
+  };
+  Type kType;
+  __declspec(align(4)) unsigned char cValBuffer[8];
+  static bool ReadBitStream(Argument &, BSBitReader &, unsigned, unsigned);
+  Argument() : kType(None) {
+    memset(cValBuffer, 0, sizeof(cValBuffer));
+    ::new (cValBuffer) int(0);
+  }
+  ~Argument() {
+    if (kType == Identifier || kType == String || kType == Property)
+      reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
+          ->~BSFixedString();
+  }
+};
+} // namespace ByteCode
+class TypeInfo {
+public:
+  enum RawType { None, Integer = 3 };
+  union {
+    size_t bits;
+    RawType raw;
+  } uData;
+  TypeInfo(RawType value = None) {
+    uData.bits = 0;
+    uData.raw = value;
+  }
+  bool operator==(const TypeInfo &other) const {
+    return uData.bits == other.uData.bits;
+  }
+  RawType GetRawType() const;
+};
+class Variable {
+public:
+  TypeInfo VarType;
+  size_t uiValue;
+  Variable() : uiValue(0) {}
+  Variable(const TypeInfo &type, int value) : VarType(type), uiValue(0) {
+    if (VarType.GetRawType() == TypeInfo::Integer)
+      uiValue = static_cast<unsigned>(value);
+  }
+  int GetInt() const {
+    return VarType.GetRawType() == TypeInfo::Integer ? int(uiValue) : 0;
+  }
+  ~Variable();
+};
+} // namespace BSScript
+extern void BSScript_Variable_Cleanup(BSScript::Variable *);
+inline BSScript::Variable::~Variable() { BSScript_Variable_Cleanup(this); }
+template <class Signature> class BSTThreadScrapFunction {
+public:
+  struct Callable {
+    struct Methods {
+      void *slots[4];
+      void (*destroy)(Callable *, bool);
+    } *methods;
+  };
+  void *storage[3];
+  Callable *callable;
+  BSTThreadScrapFunction() : callable(0) {}
+  ~BSTThreadScrapFunction() {
+    if (callable)
+      callable->methods->destroy(
+          callable, callable != reinterpret_cast<Callable *>(storage));
+  }
+};
+
+extern void BSScript_FormatError_Stack(BSScript::Stack *, const char *, int, char *,
+                          unsigned);
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger *,
+                          const BSScript::ICachedErrorMessage &, int);
+namespace BSScript {
+namespace Internal {
+class VirtualMachine;
+class CodeTasklet {
+  void *queryState[2];
+  Stack *pStack;
+  VirtualMachine &rkVM;
+  ErrorLogger &rkErrorLogger;
+  unsigned eResumeReason;
+  StackFrame *pTopFrame;
+  unsigned uiFrameMemoryPage;
+  unsigned char ubJumpBitCount, ubLocalVarBitCount, ubMemberVarBitCount;
+  bool ConvertArgument(const ByteCode::Argument &, Variable &) const;
+  typedef BSTThreadScrapFunction<Variable *(Variable &)> GetDestVar;
+  typedef BSTThreadScrapFunction<void(Variable &)> LockFunc;
+  bool SetVariable(const ByteCode::Argument &, const Variable &, bool,
+                   const GetDestVar & = GetDestVar(),
+                   const LockFunc & = LockFunc(),
+                   const LockFunc & = LockFunc());
+  void HandleIMod(BSBitReader &);
+};
+
+// src: PC_PDB_2019 0x142770f00
+void CodeTasklet::HandleIMod(BSBitReader &akArgStream) {
+  ByteCode::Argument destArg, srcArg1, srcArg2;
+  bool ok = true;
+  ok = ByteCode::Argument::ReadBitStream(
+           destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
+       ok;
+  ok = ByteCode::Argument::ReadBitStream(
+           srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
+       ok;
+  ok = ByteCode::Argument::ReadBitStream(
+           srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) &&
+       ok;
+  Variable ksource1, ksource2;
+  if (ok && ConvertArgument(srcArg1, ksource1) &&
+      ConvertArgument(srcArg2, ksource2)) {
+
+    if (TypeInfo(TypeInfo::Integer) == ksource1.VarType &&
+        TypeInfo(TypeInfo::Integer) == ksource2.VarType) {
+      int dividend = ksource1.GetInt();
+      int divisor = ksource2.GetInt();
+      if (divisor) {
+        SetVariable(destArg, Variable(TypeInfo::Integer, dividend % divisor),
+                    false);
+      } else {
+        char serrorText[1024];
+        BSScript_FormatError_Stack(pStack, "Cannot divide by zero", 2, serrorText,
+                      sizeof(serrorText));
+        ErrorLogger &logger = rkErrorLogger;
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+      }
+    } else {
+      char serrorText[1024];
+      BSScript_FormatError_Stack(pStack, "Cannot do integer division on non-integers", 2,
+                    serrorText, sizeof(serrorText));
+      ErrorLogger &logger = rkErrorLogger;
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+    }
+  }
+}
+} // namespace Internal
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_HandleIMod
 
 // @f4 0x142771250
 namespace ns_BSScript_Internal_CodeTasklet_HandleNot {
@@ -5037,15 +6135,15 @@ inline void ErrorLogger::PostError(char* msg, Severity severity) {
 namespace ns_BSScript_Internal_CodeTasklet_HandleArrayFindStruct {
 namespace BSStringPool { class Entry; }
 class BSFixedString;
-void BSFixedString_ctor_void(BSFixedString *);
+void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-void BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString *);
+void BSFixedString_ctor_2(BSFixedString *, const BSFixedString *);
 
 class BSFixedString {
 public:
   BSStringPool::Entry *pData;
-  BSFixedString() { BSFixedString_ctor_void(this); }
-  BSFixedString(const BSFixedString &other) { BSFixedString_ctor_BSFixedString(this, &other); }
+  BSFixedString() { BSFixedString_ctor(this); }
+  BSFixedString(const BSFixedString &other) { BSFixedString_ctor_2(this, &other); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
 
@@ -5218,14 +6316,14 @@ extern void BSScript_ByteCode_Argument_GetMemberVarIndex(const void *self, unsig
 extern bool BSScript_TypeTraits_TypeMatches(void *akVar, void *arVM);
 extern bool BSScript_Variable_IsNone(void *self);
 extern void *BSScript_Variable_AsObjectReference(void *self);
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void *apStack, char const *asText, int aeSeverity,
+extern void BSScript_FormatError_Stack(void *apStack, char const *asText, int aeSeverity,
                           char *apOut, unsigned int auiStringSize);
 extern void BSScript_ByteCode_Argument_GetVarName(const void *self, class BSFixedString &arsVar);
 extern char const *BSFixedString_QString(BSFixedString const *self);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize,
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          char const *apFormat, ...);
 
-extern void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::ErrorLogger *, const void *, int);
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger *, const void *, int);
 namespace BSScript {
 namespace Internal {
 class VirtualMachine;
@@ -5305,11 +6403,11 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
         success = true;
       } else {
         char serrorText[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(pStack, "Static functions cannot set state", 2,
+        BSScript_FormatError_Stack(pStack, "Static functions cannot set state", 2,
                       serrorText, sizeof serrorText);
         ErrorLogger &logger = rkErrorLogger;
         CachedErrorMessageImpl<char *> msg(serrorText);
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &msg, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, 2);
       }
       break;
     default:
@@ -5320,11 +6418,11 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
         success = true;
       } else {
         char serrorText[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(pStack, "Static functions cannot set member variables", 2,
+        BSScript_FormatError_Stack(pStack, "Static functions cannot set member variables", 2,
                       serrorText, sizeof serrorText);
         ErrorLogger &logger = rkErrorLogger;
         CachedErrorMessageImpl<char *> msg(serrorText);
-        BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &msg, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, 2);
       }
       break;
     }
@@ -5332,14 +6430,14 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
     BSFixedString svarName;
     BSScript_ByteCode_Argument_GetVarName(&akArg, svarName);
     char serror[1024], serrorText[1024];
-    BSsprintf_char_u_int64_char(serror, sizeof serror,
+    BSsprintf_char_uint64(serror, sizeof serror,
                   "Attempting to manipulate variable \"%s\" was not "
                   "successfully looked up",
                   BSFixedString_QString(&svarName));
-    BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(pStack, serror, 2, serrorText, sizeof serrorText);
+    BSScript_FormatError_Stack(pStack, serror, 2, serrorText, sizeof serrorText);
     ErrorLogger &logger = rkErrorLogger;
     CachedErrorMessageImpl<char *> msg(serrorText);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &msg, 2);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, 2);
   }
   return success;
 }
@@ -5376,12 +6474,12 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
       ErrorLogger &logger = rkErrorLogger;
       SelfLambda lambda = {this};
       ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_vftable, lambda);
-      BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &error, 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
     } else if (TypeInfo(TypeInfo::Integer) != startIndexVar.VarType) {
       ErrorLogger &logger = rkErrorLogger;
       SelfLambda lambda = {this};
       ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_vftable, lambda);
-      BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &error, 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
     } else {
       Variable *parrayVar = 0;
       bool found;
@@ -5402,7 +6500,7 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
               ErrorLogger &logger = rkErrorLogger;
               SelfLambda lambda = {this};
               ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_vftable, lambda);
-              BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &error, 2);
+              BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
             } else {
               unsigned ivarIndex = info->GetVariableIndex(svarName);
               int found = BSScript_Internal_CodeTasklet_FindArrayElementImpl(this, BSScript_Variable_AsArrayReference(arrayVar),
@@ -5415,13 +6513,13 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
             NamedLambda lambda = {this, svarName};
             ErrorLogger &logger = rkErrorLogger;
             ErrorMessage<NamedLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_vftable, lambda);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &error, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
           }
         } else {
           ErrorLogger &logger = rkErrorLogger;
           SelfLambda lambda = {this};
           ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_vftable, lambda);
-          BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, &error, 2);
+          BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
         }
       }
     }
@@ -6416,6 +7514,583 @@ bool CodeTasklet::VarIsType(const TypeInfo& aTargetType, const Variable& aSource
 }
 }   // namespace ns_BSScript_Internal_CodeTasklet_VarIsType
 
+// @f4 0x142779240
+namespace ns_BSScript_Internal_CodeTasklet_GetVarForArgument {
+class BSFixedString {
+public:
+  const char *entry;
+  BSFixedString();
+  ~BSFixedString();
+};
+namespace BSScript {
+class ICachedErrorMessage;
+
+} // namespace BSScript
+
+namespace BSScript {
+class __declspec(novtable) ICachedErrorMessage {
+public:
+  ICachedErrorMessage();
+  virtual ~ICachedErrorMessage();
+  virtual void GetErrorMsg(BSFixedString &) const = 0;
+};
+
+namespace Internal {
+template <class T> class CachedErrorMessageImpl : public ICachedErrorMessage {
+  T message;
+  BSFixedString cache;
+
+public:
+  explicit CachedErrorMessageImpl(T text) : message(text) {}
+  virtual void GetErrorMsg(BSFixedString &) const;
+};
+} // namespace Internal
+} // namespace BSScript
+
+namespace BSScript {
+class Variable {
+public:
+  size_t type, value;
+};
+class Object {
+public:
+  char objectData[48];
+  Variable variables[1];
+};
+class ErrorLogger;
+class Stack;
+class StackFrame {
+public:
+  Stack *pStack;
+  char frameState[32];
+  Variable self;
+};
+namespace ByteCode {
+class Argument {
+public:
+  enum Type { Identifier = 1, Local = 6, Member = 7 };
+  Type kType;
+};
+} // namespace ByteCode
+namespace Internal {
+class CodeTasklet {
+public:
+  char queryState[16];
+  Stack *pStack;
+  void *rkVM;
+  ErrorLogger &rkErrorLogger;
+  unsigned eResumeReason;
+  StackFrame *pTopFrame;
+  unsigned uiFrameMemoryPage;
+  bool GetVarForArgument(const ByteCode::Argument &akArg, bool &arbIsSelfVar,
+                         bool &arbIsStateVar, Variable *&arpVariable) const;
+};
+} // namespace Internal
+} // namespace BSScript
+extern void BSScript_ByteCode_Argument_GetLocalVarIndex(const void *self, unsigned int &auiIndex);
+extern void *BSScript_Stack_GetStackFrameVariable(void *self, void *apFrame, unsigned int auiIndex,
+                           unsigned int auiPageHint);
+extern void BSScript_ByteCode_Argument_GetMemberVarIndex(const void *self, unsigned int &auiIndex);
+extern bool BSScript_TypeTraits_TypeMatches(void *akVar, void *arVM);
+extern bool BSScript_Variable_IsNone(void *self);
+extern void *BSScript_Variable_AsObjectReference(void *self);
+extern void BSScript_FormatError_Stack(void *apStack, char const *asText, int aeSeverity,
+                          char *apOut, unsigned int auiStringSize);
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void *self,
+                          const BSScript::ICachedErrorMessage &aErrorFunctor,
+                          int aeSeverity);
+extern void BSScript_ByteCode_Argument_GetVarName(const void *self, class BSFixedString &arsVar);
+extern char const *BSFixedString_QString(BSFixedString const *self);
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
+                         char const *apFormat, ...);
+
+namespace BSScript {
+namespace Internal {
+// src: PC_PDB_2019 0x142779240
+bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
+                                    bool &arbIsSelfVar, bool &arbIsStateVar,
+                                    Variable *&arpVariable) const {
+  bool success = false;
+  arbIsSelfVar = false;
+  arbIsStateVar = false;
+  if (akArg.kType == ByteCode::Argument::Local) {
+    unsigned uivarIndex = 0;
+    BSScript_ByteCode_Argument_GetLocalVarIndex(&akArg, uivarIndex);
+    arpVariable = static_cast<Variable *>(BSScript_Stack_GetStackFrameVariable(
+        pTopFrame->pStack, pTopFrame, uivarIndex, uiFrameMemoryPage));
+    success = true;
+  } else if (akArg.kType == ByteCode::Argument::Member) {
+    unsigned uivarIndex = 0;
+    BSScript_ByteCode_Argument_GetMemberVarIndex(&akArg, uivarIndex);
+    switch (uivarIndex) {
+    case 0:
+      arpVariable = &pTopFrame->self;
+      arbIsSelfVar = true;
+      success = true;
+      break;
+    case 1:
+      if (*static_cast<Object **>(BSScript_Variable_AsObjectReference(&pTopFrame->self))) {
+        arpVariable = 0;
+        arbIsStateVar = true;
+        success = true;
+      } else {
+        char serrorText[1024];
+        BSScript_FormatError_Stack(pStack, "Static functions cannot set state", 2,
+                      serrorText, sizeof serrorText);
+        ErrorLogger &logger = rkErrorLogger;
+        CachedErrorMessageImpl<char *> msg(serrorText);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, 2);
+      }
+      break;
+    default:
+      Variable &self = pTopFrame->self;
+      if (BSScript_TypeTraits_TypeMatches(&self, rkVM) && !BSScript_Variable_IsNone(&self)) {
+        Object *obj = *static_cast<Object **>(BSScript_Variable_AsObjectReference(&self));
+        arpVariable = &obj->variables[uivarIndex - 2];
+        success = true;
+      } else {
+        char serrorText[1024];
+        BSScript_FormatError_Stack(pStack, "Static functions cannot set member variables", 2,
+                      serrorText, sizeof serrorText);
+        ErrorLogger &logger = rkErrorLogger;
+        CachedErrorMessageImpl<char *> msg(serrorText);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, 2);
+      }
+      break;
+    }
+  } else if (akArg.kType == ByteCode::Argument::Identifier) {
+    BSFixedString svarName;
+    BSScript_ByteCode_Argument_GetVarName(&akArg, svarName);
+    char serror[1024], serrorText[1024];
+    BSsprintf_char_uint64(serror, sizeof serror,
+                  "Attempting to manipulate variable \"%s\" was not "
+                  "successfully looked up",
+                  BSFixedString_QString(&svarName));
+    BSScript_FormatError_Stack(pStack, serror, 2, serrorText, sizeof serrorText);
+    ErrorLogger &logger = rkErrorLogger;
+    CachedErrorMessageImpl<char *> msg(serrorText);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, 2);
+  }
+  return success;
+}
+} // namespace Internal
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_GetVarForArgument
+
+// @f4 0x142779830
+namespace ns_BSScript_Internal_CodeTasklet_GetStructVariable {
+// BSScript::Internal::CodeTasklet::GetStructVariable: clears the out pointer, then, when the variable holds a
+// struct that has a member named asVarName, points arpVariable at that member's Variable inside the struct and
+// returns true. A variable that is not a struct, an unknown member name or a none struct posts an error (kError).
+// No exception frame in the game: builds without /EHsc.
+// Q14: CachedErrorMessageImpl<lambda_...>'s vtables cannot bind by name (VC2012 lambda hashes depend on the source
+// path), so a novtable stand-in installs extern BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_vftable / BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_vftable / BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_vftable as the vptr
+// (user OK 2026-12-03).
+
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+    BSStringPool::Entry* pData;
+};
+
+class BSIntrusiveRefCounted {
+public:
+    unsigned int IncRef() { return _InterlockedIncrement((long*)&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement((long*)&uiRefCount); }
+
+    unsigned int uiRefCount;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr) {
+        if (arOther.pPtr)
+            arOther.pPtr->IncRef();
+    }
+    ~BSTSmartPointer() {
+        T* pObject = pPtr;
+        if (pObject && pObject->DecRef() == 0)
+            delete pObject;
+    }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
+
+private:
+    T* pPtr;
+};
+
+namespace BSScript {
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage();
+    virtual ~ICachedErrorMessage();
+    virtual void GetErrorMessage(BSFixedString& arMessage) const = 0;
+};
+
+namespace Internal {
+template <class T>
+class __declspec(novtable) CachedErrorMessageVtable : public ICachedErrorMessage {
+protected:
+    // Q14: stand-in vptr store for the lambda-named vtable (see file header)
+    CachedErrorMessageVtable() { *reinterpret_cast<const void* const**>(this) = T::Vtable(); }
+};
+
+template <class T>
+class __declspec(novtable) CachedErrorMessageImpl : public CachedErrorMessageVtable<T> {
+public:
+    CachedErrorMessageImpl(const T& arFunctor) : rFunctor(arFunctor) {}
+    virtual void GetErrorMessage(BSFixedString& arMessage) const;
+
+    const T& rFunctor;                     // 08
+    mutable BSFixedString sCachedMessage;  // 10
+};
+}
+
+class ErrorLogger {
+public:
+    enum Severity { kInfo = 0, kWarning, kError, kFatal };
+
+    template <class T>
+    void PostError(const T& arFunctor, Severity aeSeverity) {
+        PostCachedError(Internal::CachedErrorMessageImpl<T>(arFunctor), aeSeverity);
+    }
+
+private:
+    void PostCachedError(const ICachedErrorMessage& arError, Severity aeSeverity);
+};
+
+class StructTypeInfo {
+public:
+    unsigned int GetVariableIndex(const BSFixedString& asVarName) const;
+};
+
+class TypeInfo {
+public:
+    enum RawType {
+        kNone = 0,
+        kObject,
+        kString,
+        kInt,
+        kFloat,
+        kBool,
+        kVar,
+        kStruct
+    };
+    RawType GetRawType() const;
+    StructTypeInfo* GetStructTypeInfo() const;
+
+    unsigned __int64 uiData;
+};
+
+class Struct;
+
+class Variable {
+public:
+    const BSTSmartPointer<Struct>& AsStructReference() const;
+
+    TypeInfo VarType;           // 00
+    unsigned __int64 uiValue;   // 08
+};
+
+class Struct : public BSIntrusiveRefCounted {
+public:
+    ~Struct();
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    BSSpinLock StructLock;                          // 04
+    void* spType;                                   // 10
+    bool bConstructed;                              // 18
+    bool bValid;                                    // 19
+    Variable Variables[1];                          // 20
+};
+
+class Stack;
+class StackFrame;
+
+namespace Internal {
+class VirtualMachine;
+
+class CodeTasklet {
+public:
+    virtual ~CodeTasklet();
+private:
+    bool GetStructVariable(Variable& arStructVar, const BSFixedString& asVarName, Variable*& arpVariable) const;
+
+    unsigned int uiRefCount;               // 08
+    Stack* pStack;                         // 10
+    VirtualMachine& rkVM;                  // 18
+    ErrorLogger& rkErrorLogger;            // 20
+    unsigned int eResumeReason;            // 28
+    StackFrame* pTopFrame;                 // 30
+    unsigned int uiFrameMemoryPage;        // 38
+    unsigned char ubJumpBitCount;          // 3c
+    unsigned char ubLocalVarBitCount;      // 3d
+    unsigned char ubMemberVarBitCount;     // 3e
+    unsigned int uiInstructionDataBitCount;   // 40
+    const void* pInstructionDataStart;     // 48
+};
+}
+}
+
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_vftable[];   // vtable of CachedErrorMessageImpl<lambda_db105bbcf6b344a998e2a712c4aaf918>
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_vftable[];   // vtable of CachedErrorMessageImpl<lambda_df72233bb555817fc5d61a5aef375967>
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_vftable[];   // vtable of CachedErrorMessageImpl<lambda_55b0c554b1350278029c169d86615681>
+
+namespace BSScript {
+namespace Internal {
+// the none-struct lambda's closure: [this]
+struct GetStructVariableNoneClosure {
+    GetStructVariableNoneClosure(const CodeTasklet* apThis) : pThis(apThis) {}
+    static const void* const* Vtable() { return BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_vftable; }
+
+    const CodeTasklet* pThis;
+};
+
+// the unknown-member lambda's closure: [&pstructTypeInfo, &asVarName, this]
+struct GetStructVariableNameClosure {
+    GetStructVariableNameClosure(StructTypeInfo*& arpstructTypeInfo, const BSFixedString& arVarName, const CodeTasklet* apThis)
+        : pstructTypeInfo(arpstructTypeInfo), asVarName(arVarName), pThis(apThis) {}
+    static const void* const* Vtable() { return BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_vftable; }
+
+    StructTypeInfo*& pstructTypeInfo;
+    const BSFixedString& asVarName;
+    const CodeTasklet* pThis;
+};
+
+// the not-a-struct lambda's closure: [this]
+struct GetStructVariableTypeClosure {
+    GetStructVariableTypeClosure(const CodeTasklet* apThis) : pThis(apThis) {}
+    static const void* const* Vtable() { return BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_vftable; }
+
+    const CodeTasklet* pThis;
+};
+
+// src: PC_PDB_2019 0x142779830
+bool CodeTasklet::GetStructVariable(Variable& arStructVar, const BSFixedString& asVarName, Variable*& arpVariable) const {
+    bool bResult = false;
+    arpVariable = 0;
+    if (arStructVar.VarType.GetRawType() == TypeInfo::kStruct) {
+        StructTypeInfo* pstructTypeInfo = arStructVar.VarType.GetStructTypeInfo();
+        unsigned int uiIndex = pstructTypeInfo->GetVariableIndex(asVarName);
+        if (uiIndex != static_cast<unsigned int>(-1)) {
+            BSTSmartPointer<Struct> spStruct(arStructVar.AsStructReference());
+            if (spStruct) {
+                arpVariable = &spStruct->Variables[uiIndex];
+                bResult = true;
+            } else {
+                rkErrorLogger.PostError(GetStructVariableNoneClosure(this), ErrorLogger::kError);
+            }
+        } else {
+            rkErrorLogger.PostError(GetStructVariableNameClosure(pstructTypeInfo, asVarName, this), ErrorLogger::kError);
+        }
+    } else {
+        rkErrorLogger.PostError(GetStructVariableTypeClosure(this), ErrorLogger::kError);
+    }
+    return bResult;
+}
+}
+}
+}   // namespace ns_BSScript_Internal_CodeTasklet_GetStructVariable
+
+// @f4 0x142779a30
+namespace ns_BSScript_Internal_CodeTasklet_IsTrue {
+// src: PC_PDB_2019 0x142779a30
+
+class BSFixedString {
+public:
+    static const BSFixedString& QEmptyString();
+    const char* data;
+    bool operator!=(const BSFixedString& rhs) const { return data != rhs.data; }
+};
+
+class MemoryManager {
+public:
+    static MemoryManager& GetSingleton();
+    void Deallocate(void* ptr, bool aligned);
+protected:
+    static void UpdateInitState(char* state, uint32_t* flag);
+};
+
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+
+struct MemoryManagerHelper : public MemoryManager {
+    static __forceinline void Free(void* p) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    }
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+namespace BSScript {
+
+class Object;
+class Struct;
+
+class Array {
+public:
+    volatile long refCount;
+    uint8_t unk04[0x0c];
+    BSSpinLock elementsLock;
+    void* elements;
+    uint64_t unk20;
+    uint32_t size;
+
+    ~Array();
+
+    void IncRef() { _InterlockedIncrement(&refCount); }
+    void DecRef() {
+        if (_InterlockedDecrement(&refCount) == 0) {
+            this->~Array();
+            MemoryManagerHelper::Free(this);
+        }
+    }
+};
+
+} // namespace BSScript
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    T* ptr;
+    BSTSmartPointer(const BSTSmartPointer& rhs) : ptr(rhs.ptr) {
+        if (ptr) {
+            ptr->IncRef();
+        }
+    }
+    ~BSTSmartPointer() {
+        if (ptr) {
+            ptr->DecRef();
+        }
+    }
+};
+
+namespace BSScript {
+
+class TypeInfo {
+public:
+    enum RawType {
+        kNone = 0,
+        kObject = 1,
+        kString = 2,
+        kInt = 3,
+        kFloat = 4,
+        kBool = 5,
+        kVar = 6,
+        kStruct = 7
+    };
+
+    union {
+        uint64_t raw;
+        RawType rawType;
+    } data;
+
+    RawType GetRawType() const;
+    bool IsArray() const {
+        uint32_t t = static_cast<uint32_t>(data.rawType);
+        return (t >= 11 && t <= 17) || (t >= 18 && (t & 1) != 0);
+    }
+};
+
+class Variable {
+public:
+    TypeInfo varType;
+    union {
+        int32_t i;
+        float f;
+        bool b;
+        uint64_t u;
+    } value;
+
+    ~Variable() { Cleanup(); }
+
+    const BSTSmartPointer<Object>& AsObjectReference() const;
+    const BSTSmartPointer<Struct>& AsStructReference() const;
+    const BSFixedString& AsStringReference() const;
+    const BSTSmartPointer<Array>& AsArrayReference() const;
+    Variable AsVar() const;
+
+    __forceinline int32_t GetInt() const { return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0; }
+    __forceinline float GetFloat() const { return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f; }
+    __forceinline bool GetBool() const { return (varType.GetRawType() == TypeInfo::kBool) ? (value.u != 0) : false; }
+
+private:
+    void Cleanup();
+};
+
+namespace Internal {
+
+static __forceinline float abs_f(float x) {
+    return (x >= 0.0f) ? x : -x;
+}
+
+class CodeTasklet {
+private:
+    bool IsTrue(const Variable& var) const;
+};
+
+bool CodeTasklet::IsTrue(const Variable& var) const
+{
+    bool result = false;
+    if (var.varType.IsArray()) {
+        BSTSmartPointer<Array> arr(var.AsArrayReference());
+        result = (arr.ptr != 0);
+        if (result) {
+            arr.ptr->elementsLock.Lock();
+            result = (arr.ptr->size > 0);
+            arr.ptr->elementsLock.Unlock();
+        }
+    } else {
+    switch (var.varType.GetRawType()) {
+    case TypeInfo::kObject:
+        result = (var.AsObjectReference().ptr != 0);
+        break;
+    case TypeInfo::kStruct:
+        result = (var.AsStructReference().ptr != 0);
+        break;
+    case TypeInfo::kString: {
+        const BSFixedString& str = var.AsStringReference();
+        result = (str != BSFixedString::QEmptyString());
+        break;
+    }
+    case TypeInfo::kInt:
+        result = (var.GetInt() != 0);
+        break;
+    case TypeInfo::kFloat: {
+        float f = var.GetFloat();
+        result = (abs_f(f) >= 0.0001f);
+        break;
+    }
+    case TypeInfo::kBool:
+        result = var.GetBool();
+        break;
+    case TypeInfo::kVar: {
+        Variable inner = var.AsVar();
+        result = IsTrue(inner);
+        break;
+    }
+    default:
+        break;
+    }
+    }
+    return result;
+}
+
+} // namespace Internal
+} // namespace BSScript
+}   // namespace ns_BSScript_Internal_CodeTasklet_IsTrue
+
 // @f4 0x14277a240
 namespace ns_BSScript_Internal_CodeTasklet_FindArrayElementImpl {
 extern const char BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_vftable;
@@ -6764,8 +8439,8 @@ struct ScriptOwner
 	ScriptContext* m_context;
 };
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* a_source, const char* a_message, int a_kind, char* a_buffer, int a_bufferSize);
-void BSFixedString_operator_assign_BSFixedString(void* a_result, BSFixedString* a_value);
+void BSScript_FormatError_Stack(void* a_source, const char* a_message, int a_kind, char* a_buffer, int a_bufferSize);
+void BSFixedString_operator_assign(void* a_result, BSFixedString* a_value);
 
 // The value it describes: when its name is still the empty string, it is set to an error text for a comparison of
 // Boolean values. Then the result is built from the name.
@@ -6790,10 +8465,10 @@ void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13
 	if (m_name.m_data == BSFixedString_QEmptyString_empty.m_data)
 	{
 		char buffer[1024];
-		BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(m_owner->m_context->m_unk10, "Boolean values cannot be greater than another", 2, buffer, 1024);
+		BSScript_FormatError_Stack(m_owner->m_context->m_unk10, "Boolean values cannot be greater than another", 2, buffer, 1024);
 		m_name = buffer;
 	}
-	BSFixedString_operator_assign_BSFixedString(a_result, &m_name);
+	BSFixedString_operator_assign(a_result, &m_name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg
 
@@ -6802,7 +8477,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -6817,7 +8492,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -6829,7 +8504,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -6857,19 +8532,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Array start index must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Array start index must be an integer", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg
 
@@ -6878,7 +8553,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -6893,7 +8568,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -6905,7 +8580,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -6933,19 +8608,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Struct values cannot be greater than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Struct values cannot be greater than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg
 
@@ -6954,7 +8629,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -6969,7 +8644,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -6981,7 +8656,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7009,19 +8684,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Array add count must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Array add count must be an integer", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg
 
@@ -7030,7 +8705,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7045,7 +8720,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7057,7 +8732,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7085,19 +8760,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Variable isn't an array and cannot cleared", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Variable isn't an array and cannot cleared", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg
 
@@ -7106,7 +8781,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7121,7 +8796,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7133,7 +8808,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7161,19 +8836,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Object values cannot be less than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Object values cannot be less than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg
 
@@ -7182,7 +8857,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7197,7 +8872,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7209,7 +8884,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7237,19 +8912,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Cannot access a variable of a None struct", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Cannot access a variable of a None struct", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg
 
@@ -7258,7 +8933,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7273,7 +8948,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7285,7 +8960,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7313,19 +8988,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Object values cannot be greater than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Object values cannot be greater than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg
 
@@ -7334,7 +9009,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7349,7 +9024,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7361,7 +9036,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7389,19 +9064,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Array element index must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Array element index must be an integer", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg
 
@@ -7410,7 +9085,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7425,7 +9100,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7437,7 +9112,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7465,19 +9140,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Struct values cannot be less than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Struct values cannot be less than another", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg
 
@@ -7486,7 +9161,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7501,7 +9176,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7513,7 +9188,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7541,19 +9216,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Variable isn't an array and cannot be added to", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Variable isn't an array and cannot be added to", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg
 
@@ -7562,7 +9237,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7577,7 +9252,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7589,7 +9264,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7617,19 +9292,19 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Variable isn't an array and cannot be indexed", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Variable isn't an array and cannot be indexed", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg
 
@@ -7638,7 +9313,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMs
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
 // BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg: when the value's text is still the empty string (a static built on first use), replaces it with a
-// translated error message; then hands the text to BSFixedString_operator_assign_BSFixedString with the destination. The value, its message source
+// translated error message; then hands the text to BSFixedString_operator_assign with the destination. The value, its message source
 // and the destination are private stand-ins in own words; BSFixedString's members are bound by name.
 
 class BSFixedString
@@ -7653,7 +9328,7 @@ public:
     const void* data;
 };
 
-extern const char string_2[];   // an empty text
+extern const char str_empty[];   // an empty text
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;        // guard bit of the empty text
 extern BSFixedString BSFixedString_QEmptyString_empty;   // the empty text
@@ -7665,7 +9340,7 @@ static inline const BSFixedString& EmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -7693,18 +9368,122 @@ struct ErrorValue
 
 class Destination;
 
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
-void BSFixedString_operator_assign_BSFixedString(Destination* destination, const BSFixedString* text);
+void BSScript_FormatError_Stack(MessageTable* table, const char* key, int unknown, char* buffer, uint32_t size);
+void BSFixedString_operator_assign(Destination* destination, const BSFixedString* text);
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorValue* value, Destination* destination)
 {
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(value->source->messages->table, "Cannot compare non-identical types", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->table, "Cannot compare non-identical types", 2, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(destination, &value->text);
+    BSFixedString_operator_assign(destination, &value->text);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg
+
+// @f4 0x142787350
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Insert {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
+// the game's code uses (the functor built for the insertion).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x142787350 (function name, parameter names)
+// src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts)
+
+// The heap allocator's accessors, which BSTArray.h declares, with the bodies of the game's own copies
+// (0x140011fe0, 0x1400248d0); the game's code inlines them.
+
+namespace BSScript
+{
+class IComplexType;
+
+// src: PDB 1.10.155 (the type union, the constructors and the assignment, with the bodies of the game's own copies
+// 0x1404dd1a0, 0x1404dd190 and 0x14054b410); a private stand-in until include/ has it
+class TypeInfo
+{
+public:
+    enum RawType
+    {
+        NONE = 0
+    };
+
+    TypeInfo()
+    {
+        uData.pComplexTypeInfo = 0;
+        uData.eRawType = NONE;
+    }
+
+    TypeInfo(const TypeInfo& arOther) { uData.pComplexTypeInfo = arOther.uData.pComplexTypeInfo; }
+
+    TypeInfo& operator=(const TypeInfo& arOther)
+    {
+        uData.pComplexTypeInfo = arOther.uData.pComplexTypeInfo;
+        return *this;
+    }
+
+private:
+    union
+    {
+        RawType eRawType;
+        IComplexType* pComplexTypeInfo;
+    } uData;
+};
+
+// src: PDB 1.10.155 (members, the default and move constructors and Swap with their parameters, with the bodies of
+// the game's own copies 0x1404dd1b0, 0x140549a30 and 0x140551700); a private stand-in until include/ has it
+class Variable
+{
+public:
+    Variable() : uiValue(0) {}
+    Variable(Variable&& arOther) : uiValue(0) { Swap(arOther); }
+
+    void Swap(Variable& arOther)
+    {
+        std::swap(arOther.VarType, VarType);
+        std::swap(arOther.uiValue, uiValue);
+    }
+
+private:
+    TypeInfo VarType;
+    unsigned __int64 uiValue;
+};
+}
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, Insert and InsertUninitialized with
+// their parameters); the inline members with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
+
+    bool Insert(unsigned int aiIndex, T&& amValue);
+
+private:
+    bool InsertUninitialized(unsigned int aiIndex)
+    {
+        return BSTArrayBase::InsertUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), this->QBuffer(),
+                                                 QAllocSize(), aiIndex, sizeof(T));
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member; the body is the template's for this element. A slot is opened at the given index
+// (growing the block when it is full) and the given variable is moved into it; the result says whether it was.
+template <>
+bool BSTArray<BSScript::Variable, BSTArrayHeapAllocator>::Insert(unsigned int aiIndex, BSScript::Variable&& amValue)
+{
+    bool result = InsertUninitialized(aiIndex);
+    if (result)
+        new (static_cast<BSScript::Variable*>(QBuffer()) + aiIndex) BSScript::Variable(std::move(amValue));
+    return result;
+}
+}   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Insert
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

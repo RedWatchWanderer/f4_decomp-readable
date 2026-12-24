@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x141cfff30
-namespace ns_BSCombinedTriShape_ctor_void_u_int64_u_int_u_int_u_int_u_int_void_BSGraphics_Texture {
+namespace ns_BSCombinedTriShape_ctor_uint64 {
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager members)
 class MemoryManager {
 public:
@@ -351,7 +351,7 @@ BSCombinedTriShape::BSCombinedTriShape(void* apRendererData, uint64_t auiVertexD
     ucType = 15;
     pCombinedData = new CombinedData[uiNumObjects];
 }
-}   // namespace ns_BSCombinedTriShape_ctor_void_u_int64_u_int_u_int_u_int_u_int_void_BSGraphics_Texture
+}   // namespace ns_BSCombinedTriShape_ctor_uint64
 
 // @f4 0x141d00310
 namespace ns_BSCombinedTriShape_dtor {

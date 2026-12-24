@@ -1,14 +1,10 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <memory>
-
-struct MemoryManager
-{
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char std_Func_impl_vftable_10;
+extern char std_Func_impl_vftable_lambda_929d9fe2;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct Closure
@@ -42,7 +38,7 @@ inline void* operator new(size_t size)
 void std_Func_class_Reset_lambda_929d9fe2(Callback* callback, Closure& closure)
 {
     Implementation* object = std::allocator<Implementation>().allocate(1);
-    object->vtable = &std_Func_impl_vftable_10;
+    object->vtable = &std_Func_impl_vftable_lambda_929d9fe2;
     object->closure = closure;
     callback->implementation = object;
 }

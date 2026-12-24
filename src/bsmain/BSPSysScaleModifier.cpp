@@ -178,7 +178,7 @@ namespace ns_BSPSysScaleModifier_CreateObject {
 // Creates a scale modifier through the game's memory manager.
 
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;    // thread-local memory-manager marker  // src: PDB 1.10.155
+extern __declspec(thread) int etMemContextS;    // thread-local memory-manager marker  // src: PDB 1.10.155
 
 extern const unsigned char BSPSysScaleModifier_vftable[];     // BSPSysScaleModifier vftable  // src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];           // MemoryManager instance buffer  // src: PDB 1.10.155
@@ -186,7 +186,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;                  // MemoryMa
 
 void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);              // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void* MemoryManager_Allocate(unsigned char* buffer, unsigned size, unsigned alignment, bool clear);  // MemoryManager::Allocate  // src: PDB 1.10.155
-void NiPSysModifier_ctor_void(void* object);                                        // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
+void NiPSysModifier_ctor(void* object);                                        // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
 
 struct BSPSysScaleModifier
 {
@@ -199,7 +199,7 @@ struct BSPSysScaleModifier
 struct Marker
 {
     int saved;
-    Marker() : saved(etMemContextS_2) { etMemContextS_2 = 0x3b; }
+    Marker() : saved(etMemContextS) { etMemContextS = 0x3b; }
 };
 
 void* BSPSysScaleModifier_CreateObject()
@@ -212,33 +212,33 @@ void* BSPSysScaleModifier_CreateObject()
     BSPSysScaleModifier* object = (BSPSysScaleModifier*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (object != nullptr)
     {
-        NiPSysModifier_ctor_void(object);
+        NiPSysModifier_ctor(object);
         object->vftable = BSPSysScaleModifier_vftable;
         object->tableCurveObject = nullptr;
-        etMemContextS_2 = marker.saved;
+        etMemContextS = marker.saved;
         return object;
     }
 
-    etMemContextS_2 = marker.saved;
+    etMemContextS = marker.saved;
     return object;
 }
 }   // namespace ns_BSPSysScaleModifier_CreateObject
 
 // @f4 0x141cfe4e0
-namespace ns_BSPSysScaleModifier_ctor_char_BSTableCurve {
+namespace ns_BSPSysScaleModifier_ctor_char {
 extern uint8_t BSPSysScaleModifier_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
-void NiPSysModifier_ctor_BSFixedString_u_int(uint64_t, uint64_t, uint64_t);
+void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-uint64_t * BSPSysScaleModifier_ctor_char_BSTableCurve(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t * BSPSysScaleModifier_ctor_char(uint64_t *argument1,uint64_t argument2,int64_t argument3)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString_u_int((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(3000));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(3000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *argument1 = (uint64_t)BSPSysScaleModifier_vftable;
   argument1[6] = argument3;
@@ -247,7 +247,7 @@ uint64_t * BSPSysScaleModifier_ctor_char_BSTableCurve(uint64_t *argument1,uint64
   }
   return argument1;
 }
-}   // namespace ns_BSPSysScaleModifier_ctor_char_BSTableCurve
+}   // namespace ns_BSPSysScaleModifier_ctor_char
 
 // @f4 0x141cfe540
 namespace ns_BSPSysScaleModifier_dtor {
@@ -389,7 +389,7 @@ bool Update(BSPSysScaleModifier* modifier, float time, ParticleData* data)
 }   // namespace ns_BSPSysScaleModifier_Update
 
 // @f4 0x141cfe650
-namespace ns_BSPSysScaleModifier_ctor_void {
+namespace ns_BSPSysScaleModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -397,16 +397,16 @@ struct Object
 	volatile unsigned __int64 uiValue;
 };
 extern void* BSPSysScaleModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
-Object* BSPSysScaleModifier_ctor_void(Object* apThis)
+Object* BSPSysScaleModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = BSPSysScaleModifier_vftable;
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_BSPSysScaleModifier_ctor_void
+}   // namespace ns_BSPSysScaleModifier_ctor
 
 // @f4 0x141cfe680
 namespace ns_CreateNS_BSPSysScaleModifier_Create {
@@ -421,7 +421,7 @@ void CreateNS_BSPSysScaleModifier_Create(void)
 }   // namespace ns_CreateNS_BSPSysScaleModifier_Create
 
 // @f4 0x141cfe6d0
-namespace ns_NiPointer_BSTableCurve_operator_assign_NiPointer_BSTableCurve {
+namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -430,7 +430,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTableCurve_operator_assign_NiPointer_BSTableCurve(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -444,10 +444,10 @@ OwnedRef** NiPointer_BSTableCurve_operator_assign_NiPointer_BSTableCurve(OwnedRe
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSTableCurve_operator_assign_NiPointer_BSTableCurve
+}   // namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier
 
 // @f4 0x141cfe710
-namespace ns_NiPointer_BSTableCurve_operator_assign_BSTableCurve {
+namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -463,7 +463,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTableCurve_operator_assign_BSTableCurve(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -481,7 +481,7 @@ RefCell42a* NiPointer_BSTableCurve_operator_assign_BSTableCurve(RefCell42a* self
 
     return self;
 }
-}   // namespace ns_NiPointer_BSTableCurve_operator_assign_BSTableCurve
+}   // namespace ns_NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2
 
 // @f4 0x141cfe770
 namespace ns_BSPSysScaleModifier_scalar_deleting_dtor {

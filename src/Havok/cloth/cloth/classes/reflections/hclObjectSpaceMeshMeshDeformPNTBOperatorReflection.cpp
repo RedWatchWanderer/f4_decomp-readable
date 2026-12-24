@@ -62,7 +62,7 @@ hclObjectSpaceMeshMeshDeformPNTBOperator::hclObjectSpaceMeshMeshDeformPNTBOperat
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfdcd0
-namespace ns_hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator {
+namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -78,7 +78,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator(hkArray48* self) {
+void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -87,10 +87,10 @@ void hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator
+}   // namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockPNTB
 
 // @f4 0x141dfdd30
-namespace ns_hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator_2 {
+namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB {
 class hkMemoryAllocator {
 public:
     virtual void Unk00();
@@ -117,7 +117,7 @@ struct Block1KArray {
 };
 
 // Empties the array and frees its buffer unless the buffer is not owned.
-void hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator_2(Block1KArray* array) {
+void hkArray_dtor_LocalBlockUnpackedPNTB(Block1KArray* array) {
     array->size = 0;
     if ((array->capacityAndFlags & 0x80000000) == 0) {
         ContainerAllocator().bufFree(array->data, (array->capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Block1K)));
@@ -125,7 +125,7 @@ void hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator_2(Block1KArray* array
     array->data = 0;
     array->capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclObjectSpaceMeshMeshDeformPNTBOperator_2
+}   // namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x141dfddc0
 namespace ns_hclObjectSpaceMeshMeshDeformPNTBOperator_operator_delete {
@@ -231,7 +231,7 @@ void LargeElementArray::hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearA
 }   // namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockPNTB_clearAndDeallocate
 
 // @f4 0x141dfded0
-namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator {
+namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB {
 class hkDataAllocator
 {
 public:
@@ -251,14 +251,14 @@ struct hkArray
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    void hkArrayBase_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator(hkDataAllocator& alloc);
+    void hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB(hkDataAllocator& alloc);
 
     Element* m_data;          // 0x00
     int m_size;                         // 0x08
     int m_capacityAndFlags;             // 0x0c
 };
 
-void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator(hkDataAllocator& alloc)
+void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB(hkDataAllocator& alloc)
 {
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
@@ -266,10 +266,10 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOpe
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB
 
 // @f4 0x141dfdf50
-namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator {
+namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -285,7 +285,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -294,10 +294,10 @@ void hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator(hkArray
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator
+}   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPNTB
 
 // @f4 0x141dfdfb0
-namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator_2 {
+namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB {
 class hkMemoryAllocator
 {
 public:
@@ -318,10 +318,10 @@ struct Arr
     int m_size;
     int m_capacityAndFlags;
 
-    void hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator_2();
+    void hkArray_clearAndDeallocate_LocalBlockUnpackedPNTB();
 };
 
-void Arr::hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator_2()
+void Arr::hkArray_clearAndDeallocate_LocalBlockUnpackedPNTB()
 {
     m_size = 0;
     if ((m_capacityAndFlags & 0x80000000) == 0)
@@ -332,4 +332,42 @@ void Arr::hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator_2(
     m_data = 0;
     m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceMeshMeshDeformPNTBOperator_2
+}   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedPNTB
+
+// @f4 0x142b0ced0
+namespace ns_init_hclObjectSpaceMeshMeshDeformPNTBOperatorClass {
+extern const char hclObjectSpaceMeshMeshDeformPNTBOperatorClass_Members[];
+extern unsigned char hclObjectSpaceMeshMeshDeformOperatorClass[];
+extern unsigned char hclObjectSpaceMeshMeshDeformPNTBOperatorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hclObjectSpaceMeshMeshDeformPNTBOperatorClass()
+{
+    hkClass_ctor(hclObjectSpaceMeshMeshDeformPNTBOperatorClass, "hclObjectSpaceMeshMeshDeformPNTBOperator", hclObjectSpaceMeshMeshDeformOperatorClass, 200, 0, 0, 0, 0, hclObjectSpaceMeshMeshDeformPNTBOperatorClass_Members, 2, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hclObjectSpaceMeshMeshDeformPNTBOperatorClass
+
+// @f4 0x142b0cf40
+namespace ns_init_hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo {
+extern const char* hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo;
+extern const char* hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_scopedName;
+extern void* hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_finishLoadedObjectFunction;
+extern void* hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_size;
+void* getVtablehclObjectSpaceMeshMeshDeformPNTBOperator();
+void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(void* apObject);
+void cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator(void* apObject);
+
+void init_hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo()
+{
+	void* pType = getVtablehclObjectSpaceMeshMeshDeformPNTBOperator();
+	hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo = "hclObjectSpaceMeshMeshDeformPNTBOperator";
+	hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_scopedName = "!hclObjectSpaceMeshMeshDeformPNTBOperator";
+	hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator;
+	hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPNTBOperator;
+	hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_vtable = pType;
+	hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo_m_size = 0xc8;
+}
+}   // namespace ns_init_hclObjectSpaceMeshMeshDeformPNTBOperatorTypeInfo

@@ -1,88 +1,10 @@
 // Functions of bsmenu/components/BSGFxDisplayObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSTArray.h"
-#include <memory>
 #include <string.h>
 #include <stdint.h>
-#include <windows.h>
-#include <intrin.h>
 
-// @f4 0x14210e2f0
-namespace ns_BSGFxDisplayObjectScopedUpdate_AlignHorizontal {
-template <class T>
-class NiRect
-{
-public:
-    T m_left;
-    T m_right;
-    T m_top;
-    T m_bottom;
-};
-
-class BSGFxDisplayObjectScopedUpdate;
-
-class BSGFxDisplayObject
-{
-    friend class BSGFxDisplayObjectScopedUpdate;
-protected:
-    NiRect<float> GetBounds(const char* apRelativeTo) const;
-};
-
-struct DisplayInfo
-{
-    double X;
-    char pad[0xd4 - 8];
-    unsigned short VarsSet;
-    char pad2[0xe0 - 0xd6];
-};
-
-class BSGFxDisplayObjectScopedUpdate
-{
-public:
-    enum HORIZONTAL_ALIGNMENT
-    {
-        HA_LEFT = 0,
-        HA_CENTER = 1,
-        HA_RIGHT = 2
-    };
-
-    void AlignHorizontal(HORIZONTAL_ALIGNMENT eAlignment, float aX);
-
-    BSGFxDisplayObject* RefDisplayObject;       // 0x00 (reference)
-    char pad08[8];
-    DisplayInfo BeginningDisplayInfo;           // 0x10
-    DisplayInfo DisplayInfoUpdate;              // 0xf0
-};
-
-// src: PC_PDB_2019 0x14210e2f0
-void BSGFxDisplayObjectScopedUpdate::AlignHorizontal(HORIZONTAL_ALIGNMENT eAlignment, float aX)
-{
-    NiRect<float> currentBounds = RefDisplayObject->GetBounds("_parent");
-    float offset = 0.0f;
-    switch (eAlignment)
-    {
-    case HA_LEFT:
-        offset = aX - currentBounds.m_left;
-        break;
-    case HA_CENTER:
-        offset = aX - (currentBounds.m_right + currentBounds.m_left) * 0.5f;
-        break;
-    case HA_RIGHT:
-        offset = aX - currentBounds.m_right;
-        break;
-    }
-    float newX = (float)BeginningDisplayInfo.X + offset;
-    float delta = newX - (float)BeginningDisplayInfo.X;
-    if ((delta < 0.0f ? -delta : delta) > 0.0001f)
-    {
-        DisplayInfoUpdate.VarsSet |= 1;
-        DisplayInfoUpdate.X = newX;
-    }
-}
-}   // namespace ns_BSGFxDisplayObjectScopedUpdate_AlignHorizontal
-
-// @f4 0x14210e5a0
-namespace ns_BSGFxDisplayObject_scalar_deleting_dtor {
+// @f4 0x14210d400
+namespace ns_BSGFxDisplayObject_RemoveChild {
 namespace Scaleform
 {
 namespace GFx
@@ -93,102 +15,110 @@ public:
     class ObjectInterface
     {
     public:
-        void ObjectRelease(Value* value, void* object);
+        bool Invoke(void*, Value*, const char*, const Value*, size_t, bool) throw();
+        void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value*, void*) throw();
     };
 
-    bool IsManaged() const { return ((type >> 6) & 1) != 0; }
+    Value() throw() : interface(0), type(0) {}
 
-    void Reset()
+    ~Value() throw()
     {
-        if (IsManaged())
-        {
-            objectInterface->ObjectRelease(this, object);
-            objectInterface = 0;
+        if (IsManaged()) {
+            interface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, data.object);
+            interface = 0;
         }
         type = 0;
     }
 
-    ObjectInterface* objectInterface;
+    bool IsManaged() const throw() { return (type >> 6) & 1; }
+    bool IsDisplayObject() const throw() { return (type & 0x8f) == 10; }
+
+    void Invoke(const char* method, Value* result, const Value* args, size_t count) throw()
+    {
+        interface->Invoke(data.object, result, method, args, count, IsDisplayObject());
+    }
+
+    ObjectInterface* interface;
+    unsigned type;
+    union {
+        void* object;
+        int number;
+    } data;
+    void* extra;
+};
+}
+}
+
+struct Child
+{
+    char pad0[8];
+    char inner[1];
+};
+
+void Scaleform_GFx_Value_operator_assign(Scaleform::GFx::Value* value, const void* source) throw();
+
+struct Display
+{
+    char pad0[8];
+    Scaleform::GFx::Value root;
+
+    void BSGFxDisplayObject_RemoveChild(Child* child);
+};
+
+void Display::BSGFxDisplayObject_RemoveChild(Child* child)
+{
+    Scaleform::GFx::Value result;
+    Scaleform::GFx::Value arg;
+    Scaleform_GFx_Value_operator_assign(&arg, child->inner);
+    root.Invoke("removeChild", &result, &arg, 1);
+}
+}   // namespace ns_BSGFxDisplayObject_RemoveChild
+
+// @f4 0x14210d590
+namespace ns_BSGFxDisplayObject_dtor {
+class GFxObjectInterface;
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, void* value, void* object) throw();
+void BSGFxDisplayObject_RemoveChild(void* owner, void* child) throw();
+void BSTArray_dtor_BSGFxFunctionBase(void* self) throw();
+
+class GFxValue {
+public:
+    GFxValue() throw() {}
+    ~GFxValue() throw()
+    {
+        if (IsManaged())
+        {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
+            interface = 0;
+        }
+        type = 0;
+    }
+
+private:
+    bool IsManaged() const { return (type >> 6) & 1; }
+    GFxObjectInterface* interface;
     uint32_t type;
     void* object;
 };
-}
-}
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern const void* const BSGFxDisplayObject_vftable[];
-
-class MemoryManager
+struct Member
 {
+    ~Member() throw() { BSTArray_dtor_BSGFxFunctionBase(this); }
+    char data[0x18];
+};
+
+class BSGFxDisplayObject {
 public:
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* object, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
+    virtual ~BSGFxDisplayObject();
+    GFxValue value;                 // 0x08
+    char pad20[8];
+    Member member;        // 0x28
+    void* owner;
 };
 
-class BSGFxFunctionBase;
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
+BSGFxDisplayObject::~BSGFxDisplayObject()
 {
-public:
-    ~BSTArray();
-};
-
-class BSGFxDisplayObject
-{
-public:
-    void* Destroy(unsigned int flags);
-    void RemoveChild(const BSGFxDisplayObject& child);
-
-private:
-    const void* const* displayVtable;
-    Scaleform::GFx::Value value;
-    uint64_t objectState;
-    BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
-    BSGFxDisplayObject* pParentDisplayObject;
-};
-
-// src: PC_PDB_2019 0x14210e5a0 (BSGFxDisplayObject scalar deleting destructor)
-void* BSGFxDisplayObject::Destroy(unsigned int flags)
-{
-    displayVtable = BSGFxDisplayObject_vftable;
-    if (pParentDisplayObject)
-        pParentDisplayObject->RemoveChild(*this);
-    functions.~BSTArray();
-    value.Reset();
-
-    if ((flags & 1) != 0)
-        MemoryManager::GetInstance()->Deallocate(this, false);
-
-    return this;
+    if (owner)
+        BSGFxDisplayObject_RemoveChild(owner, this);
 }
-}   // namespace ns_BSGFxDisplayObject_scalar_deleting_dtor
-
-// @f4 0x14210e650
-namespace ns_Scaleform_GFx_Value_AttachMovie {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-	char pad08[0x8];
-	unsigned __int64 u10;
-};
-
-void Scaleform_GFx_Value_ObjectInterface_AttachMovie(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
-
-void Scaleform_GFx_Value_AttachMovie(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
-{
-	Scaleform_GFx_Value_ObjectInterface_AttachMovie(apThis->u0, apThis->u10, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
-}
-}   // namespace ns_Scaleform_GFx_Value_AttachMovie
+}   // namespace ns_BSGFxDisplayObject_dtor

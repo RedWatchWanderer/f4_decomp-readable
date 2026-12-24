@@ -103,8 +103,8 @@ struct Result {
     Object slot7;
 };
 
-void hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(void* dest, void* context, const Object* value);
-void hkVector4f_setTransformedInversePos_hkTransformf_hkVector4f(void* dest, void* context, void* value);
+void hkVector4f_setRotatedInverseDir_hkMatrix3f(void* dest, void* context, const Object* value);
+void hkVector4f_setTransformedInversePos_hkTransformf(void* dest, void* context, void* value);
 
 void hkpWheelFrictionConstraintData_setInWorldSpace(Result* result, void* context1, void* context2, void* extra, const Object* a, const Object* b)
 {
@@ -118,13 +118,13 @@ void hkpWheelFrictionConstraintData_setInWorldSpace(Result* result, void* contex
     temp = _mm_sub_ps(temp, other);
     crossed = _mm_shuffle_ps(temp, temp, 0xc9);
 
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&result->slot0, context1, (const Object*)&crossed);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&result->slot1, context1, a);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&result->slot2, context1, b);
-    hkVector4f_setTransformedInversePos_hkTransformf_hkVector4f(&result->slot3, context1, extra);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&result->slot4, context2, (const Object*)&crossed);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&result->slot5, context2, a);
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&result->slot6, context2, b);
-    hkVector4f_setTransformedInversePos_hkTransformf_hkVector4f(&result->slot7, context2, extra);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->slot0, context1, (const Object*)&crossed);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->slot1, context1, a);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->slot2, context1, b);
+    hkVector4f_setTransformedInversePos_hkTransformf(&result->slot3, context1, extra);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->slot4, context2, (const Object*)&crossed);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->slot5, context2, a);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&result->slot6, context2, b);
+    hkVector4f_setTransformedInversePos_hkTransformf(&result->slot7, context2, extra);
 }
 }   // namespace ns_hkpWheelFrictionConstraintData_setInWorldSpace

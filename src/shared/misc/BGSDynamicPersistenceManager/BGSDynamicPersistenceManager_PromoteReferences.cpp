@@ -40,12 +40,12 @@ class TESDataHandler;
 class ProcessLists;
 class TESObjectCELL : public TESForm {};
 class TESWorldSpace : public TESForm {};
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 
-extern TESObjectCELL *pLastLoadedCell_2;
-extern TESWorldSpace *pLastLoadedWorld_2;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern TESObjectCELL *pLastLoadedCell;
+extern TESWorldSpace *pLastLoadedWorld;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 extern class TESFile *TESForm_GetFile(TESForm const *self, int aiIndex);
@@ -73,10 +73,10 @@ static inline bool isInitiallyDisabled(const TESForm *form) {
 }
 
 // @f4-second-body 0x14018cbb0
-void ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(const UnloadedRefData &arData, NiPointer<TESObjectREFR> &arspOutRef) {
+void ConstructUnloadedRef(const UnloadedRefData &arData, NiPointer<TESObjectREFR> &arspOutRef) {
   arspOutRef = 0;
-  pLastLoadedCell_2 = 0;
-  pLastLoadedWorld_2 = 0;
+  pLastLoadedCell = 0;
+  pLastLoadedWorld = 0;
   TESFile *found = 0;
   TESForm *parent = TESForm_GetFormByNumericID(arData.iParentSpaceID);
   if (parent) {
@@ -90,7 +90,7 @@ void ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(const Unloaded
         unsigned key = arData.uiCellKey;
         if (TESWorldSpace_FindCellInFile(world, file, short(key >> 16), short(key)) &&
             TESObjectCELL_FindReferenceInFile(file, arData.iRefID)) {
-          pLastLoadedWorld_2 = world;
+          pLastLoadedWorld = world;
           found = file;
         }
         break;
@@ -100,7 +100,7 @@ void ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(const Unloaded
         unsigned offset = TESObjectCELL_GetTempDataOffset(cell, file);
         if ((offset ? TESFile_SetOffset(file, offset) : TESFile_FindForm(file, cell)) &&
             TESObjectCELL_FindReferenceInFile(file, arData.iRefID)) {
-          pLastLoadedCell_2 = cell;
+          pLastLoadedCell = cell;
           found = file;
         }
         break;
@@ -110,7 +110,7 @@ void ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(const Unloaded
   }
   BGSSaveLoadGame_iThreadSpecificFlags |= 1;
   TESDataHandler_bSaveLoad = true;
-  if (found && TESDataHandler_ConstructObject(BSTSingletonSDMBase_pinstanceS_17, found, false, 0, true)) {
+  if (found && TESDataHandler_ConstructObject(BSTSingletonSDMBase_pinstanceS_TESDataHandler, found, false, 0, true)) {
     TESForm *form = TESForm_GetFormByNumericID(arData.iRefID);
     arspOutRef = form ? form->IsReference() : 0;
   }
@@ -118,7 +118,7 @@ void ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(const Unloaded
     TESForm_InitItem(arspOutRef.m_pObject);
     Actor *actor = asActor(arspOutRef.m_pObject);
     if (actor && isInitiallyDisabled(actor)) {
-      ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_15;
+      ProcessLists *lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
       ActorHandle handle;
       ProcessLists_RemoveReference(lists, Actor_GetActorHandle(actor, handle), Actor_GetCurrentProcessType(actor));
       AIProcess *process = actor->pCurrentProcess;
@@ -131,15 +131,15 @@ void ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(const Unloaded
   }
   BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
   TESDataHandler_bSaveLoad = false;
-  pLastLoadedCell_2 = 0;
-  pLastLoadedWorld_2 = 0;
+  pLastLoadedCell = 0;
+  pLastLoadedWorld = 0;
 }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool TESDataHandler_bPromoteReferences;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 100; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 100; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BSTObjectArenaScrapAllocBase {
   void *scrapHeap;
@@ -223,10 +223,10 @@ struct RefIDSet : BSTObjectArenaScrapAlloc {
     root = page;
   }
 };
-extern void BSTBTreePolicy_dtor_BGSDynamicPersistenceManager(RefIDSet *);
-extern bool BSTBTreePolicy_SetAtIfNotPresentImpl_u_int_u_int(RefIDSet *, const unsigned &, const unsigned &);
+extern void BSTBTreePolicy_dtor_uint_BSTScrapSet(RefIDSet *);
+extern bool BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(RefIDSet *, const unsigned &, const unsigned &);
 struct IDSet : RefIDSet {
-  ~IDSet() { BSTBTreePolicy_dtor_BGSDynamicPersistenceManager(this); }
+  ~IDSet() { BSTBTreePolicy_dtor_uint_BSTScrapSet(this); }
 };
 
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -273,7 +273,7 @@ public:
   unsigned flags;
   bool IsLoading() const { return ((flags >> 1) & 1) != 0; }
 };
-extern BGSSaveLoadGame *pSaveLoadGame_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *, unsigned);
 extern void BGSSaveLoadGame_LoadCreatedReference(BGSSaveLoadGame *, unsigned);
 
@@ -303,7 +303,7 @@ void BGSDynamicPersistenceManager::PromoteReferences(const RefDataArray *apRefDa
         RefHandle handle;
         Add(apPromotedReferences, TESObjectREFR_GetHandle(ref, handle));
       }
-    } else if (BSTBTreePolicy_SetAtIfNotPresentImpl_u_int_u_int(&refIDsToLoadMap, data.iRefID, data.iRefID))
+    } else if (BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(&refIDsToLoadMap, data.iRefID, data.iRefID))
       loadedRefA.append(&data);
   }
   TESDataHandler_bPromoteReferences = true;
@@ -313,13 +313,13 @@ void BGSDynamicPersistenceManager::PromoteReferences(const RefDataArray *apRefDa
        it.advance()) {
     const UnloadedRefData *data = *it.value;
     unsigned id = data->iRefID;
-    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, id)) {
-      BGSSaveLoadGame_LoadCreatedReference(pSaveLoadGame_2, id);
+    if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, id)) {
+      BGSSaveLoadGame_LoadCreatedReference(pSaveLoadGame, id);
       TESForm *form = TESForm_GetFormByNumericID(id);
       if (form && form->IsReference())
         spref = static_cast<TESObjectREFR *>(form);
     } else {
-      ConstructUnloadedRef_UnloadedRefData_NiPointer_TESObjectREFR(*data, spref);
+      ConstructUnloadedRef(*data, spref);
     }
     if (spref.m_pObject && PromoteReference(spref.m_pObject, apOwner)) {
       RefHandle handle;
@@ -327,6 +327,6 @@ void BGSDynamicPersistenceManager::PromoteReferences(const RefDataArray *apRefDa
     }
   }
   TESDataHandler_bPromoteReferences = false;
-  if (!pSaveLoadGame_2->IsLoading())
-    BGSSaveLoadGame_InitForms(pSaveLoadGame_2, false);
+  if (!pSaveLoadGame->IsLoading())
+    BGSSaveLoadGame_InitForms(pSaveLoadGame, false);
 }

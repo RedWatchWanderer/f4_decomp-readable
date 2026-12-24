@@ -1,8 +1,62 @@
 // Functions of Scaleform/render/imagefiles/Render_ImageFileUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <stdint.h>
 #include <intrin.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <stdint.h>
 #include <windows.h>
+
+// @f4 0x142422fe0
+namespace ns_Scaleform_Render_FileHeaderReaderImpl_ctor {
+struct Item;
+
+class Object
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual bool v2();
+    virtual void v3();
+    virtual void v4();
+    virtual Item* v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual int v10(void* arg, int flag);
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15(Item* item, int flag);
+};
+
+struct Result
+{
+    void* value;
+};
+
+Result* Scaleform_Render_FileHeaderReaderImpl_ctor(Result* out, Object* object, void* first, uint64_t limit, void* second, uint8_t flag)
+{
+    out->value = 0;
+    if (object && object->v2())
+    {
+        if (first && limit >= flag)
+        {
+            out->value = first;
+        }
+        else
+        {
+            Item* item = object->v5();
+            int result = object->v10(second, flag);
+            object->v15(item, 0);
+            if (result >= flag)
+                out->value = second;
+        }
+    }
+    return out;
+}
+}   // namespace ns_Scaleform_Render_FileHeaderReaderImpl_ctor
 
 // @f4 0x1424230c0
 namespace ns_Scaleform_Render_FileImageSource_ctor {
@@ -230,12 +284,12 @@ void Scaleform_Render_ImageScanlineBufferImpl_dtor(uint64_t arg1)
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_dtor
 
 // @f4 0x142423450
-namespace ns_Scaleform_ArrayBase_operator_index_Render_ImageFileUtil {
+namespace ns_Scaleform_ArrayBase_operator_index_uchar {
 // src: REASONED adds the offset to the stored base address.
 uintptr_t AddReferencedOffset(const uintptr_t* base, uintptr_t offset) {
     return *base + offset;
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_Render_ImageFileUtil
+}   // namespace ns_Scaleform_ArrayBase_operator_index_uchar
 
 // @f4 0x142423460
 namespace ns_Scaleform_Render_FileImageSource_scalar_deleting_dtor {
@@ -728,7 +782,7 @@ Texture* MemoryBufferImage::GetTexture(TextureManager* pmanager)
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetTexture
 
 // @f4 0x142423640
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil {
+namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -826,66 +880,66 @@ void ArrayDataBase<unsigned char, AllocatorLH<unsigned char, 2>, ArrayDefaultPol
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH
 
 // @f4 0x1424236f0
-namespace ns_Scaleform_ArrayData_Resize_Render_ImageFileUtil {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil(void* self, void* param_rdx, uint64_t param_r8);
+namespace ns_Scaleform_ArrayData_Resize_uchar_2 {
+extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_Render_HAL_Struct
+struct Scaleform_ArrayData_Resize_UserDataState_Struct
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Render_ImageFileUtil(Scaleform_ArrayData_Resize_Render_HAL_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_uchar_2(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
 {
     if (newSize < self->unk08)
     {
         if (newSize < (self->unk10 >> 1))
         {
-            Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil(self, self, newSize);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(self, self, newSize);
             self->unk08 = newSize;
             return;
         }
     }
     else if (newSize > self->unk10)
     {
-        Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil(self, self, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(self, self, newSize + (newSize >> 2));
         self->unk08 = newSize;
         return;
     }
     self->unk08 = newSize;
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_ImageFileUtil
+}   // namespace ns_Scaleform_ArrayData_Resize_uchar_2
 
 // @f4 0x142423770
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ImageFileUtil {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil(void* self, void* alloc, size_t cap);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH {
+extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(void* self, void* alloc, size_t cap);
 struct GArr {
     void* data;
     size_t size;
     size_t cap;
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ImageFileUtil(void* alloc, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ImageFileUtil(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH(void* alloc, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, alloc, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_ImageFileUtil(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH(this, alloc, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_ImageFileUtil
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_AllocatorLH
 
 // @f4 0x1424237d0
 namespace ns_Scaleform_Render_FileImageSource_seekFileToDecodeStart {

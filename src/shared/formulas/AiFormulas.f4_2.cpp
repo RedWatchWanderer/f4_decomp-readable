@@ -2,6 +2,13 @@
 #include "f4_common.h"
 #include "Setting.h"
 
+// @f4 0x142b79a90
+namespace ns_atexit_fVoiceRateBase {
+// src: PC_PDB_2019 0x1429ea120: fVoiceRateBase. One definition, two functions: its dynamic initializer 0x1429ea120 and its atexit
+// destructor 0x142b79a90.
+SettingT<GameSettingCollection> fVoiceRateBase("fVoiceRateBase", 5.0f);
+}   // namespace ns_atexit_fVoiceRateBase
+
 // @f4 0x142b79ad0
 namespace ns_atexit_fWarningTimer {
 // src: PC_PDB_2019 0x1429ea190: fWarningTimer. One definition, two functions: its dynamic initializer 0x1429ea190 and its atexit

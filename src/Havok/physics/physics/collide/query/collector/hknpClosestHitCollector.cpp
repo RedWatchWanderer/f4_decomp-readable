@@ -101,13 +101,13 @@ void hkSimdFloat32_load_1(float* destination, float* source)
 // @f4 0x1414ae880
 namespace ns_hkSimdReal_AdvancedInterface_unrollf_load_1_apply {
 // src: Havok hkVector4
-struct hkVector4_1414ae880
+struct LocalHkVector4
 {
     void hkSimdReal_AdvancedInterface_unrollf_load_1_apply(const float& value); // setAll
     __m128 quad;
 };
 
-void hkVector4_1414ae880::hkSimdReal_AdvancedInterface_unrollf_load_1_apply(const float& value)
+void LocalHkVector4::hkSimdReal_AdvancedInterface_unrollf_load_1_apply(const float& value)
 {
     quad = _mm_set1_ps(value);
 }

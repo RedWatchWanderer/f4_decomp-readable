@@ -7,15 +7,15 @@
 #include <vector>
 
 // @f4 0x1426707e0
-namespace ns_bnet_Entitlements_Item_ctor_bnet_Entitlements_Item {
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(void*, const void*, void*);
-void bnet_impl_detail_FixedString_Append_BSModsManager_8(void*, const void*, void*);
-void bnet_impl_detail_FixedString_Append_52(void*, const void*, void*);
-void bnet_impl_detail_FixedString_Append_29(void*, const void*, void*);
-void bnet_impl_detail_FixedString_Append_39(void*, const void*, void*);
-void bnet_impl_detail_FixedString_Append_3(void*, const void*, void*);
+namespace ns_bnet_Entitlements_Item_ctor {
+void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, const void*, void*);
+void bnet_impl_detail_FixedString_Append_50_uint64(void*, const void*, void*);
+void bnet_impl_detail_FixedString_Append_200_uint64(void*, const void*, void*);
+void bnet_impl_detail_FixedString_Append_80_uint64(void*, const void*, void*);
+void bnet_impl_detail_FixedString_Append_33_uint64(void*, const void*, void*);
+void bnet_impl_detail_FixedString_Append_40_uint64(void*, const void*, void*);
 void bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign(void*, const void*);
-void bnet_impl_FixedVector_operator_assign_5(void*, const void*);
+void bnet_impl_FixedVector_operator_assign_Platform_8(void*, const void*);
 
 struct FixedStr256
 {
@@ -27,7 +27,7 @@ struct FixedStr256
     {
         m8 = 0;
         buf[0] = 0;
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(this, other.buf, other.m8);
+        bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(this, other.buf, other.m8);
     }
 };
 
@@ -79,35 +79,35 @@ struct DynVec
     ~DynVec();
 };
 
-struct bnet_Entitlements_Item_ctor_bnet_Entitlements_Item
+struct bnet_Entitlements_Item_ctor
 {
     int m0;
     int m4;
     int m8;
     int mc;
     FixedStr256 s1;
-    DynStr<0x38, bnet_impl_detail_FixedString_Append_BSModsManager_8> s2;
-    DynStr<0xc8, bnet_impl_detail_FixedString_Append_52> s3;
-    DynStr<0x50, bnet_impl_detail_FixedString_Append_29> s4;
+    DynStr<0x38, bnet_impl_detail_FixedString_Append_50_uint64> s2;
+    DynStr<0xc8, bnet_impl_detail_FixedString_Append_200_uint64> s3;
+    DynStr<0x50, bnet_impl_detail_FixedString_Append_80_uint64> s4;
     int m2d0;
     int m2d4;
     int m2d8;
     int m2dc;
     int m2e0;
-    DynStr<0x28, bnet_impl_detail_FixedString_Append_39> s5;
+    DynStr<0x28, bnet_impl_detail_FixedString_Append_33_uint64> s5;
     uint8_t m330;
     uint8_t m331;
     uint8_t m332;
     void* m338;
-    DynStr<0x28, bnet_impl_detail_FixedString_Append_3> s6;
+    DynStr<0x28, bnet_impl_detail_FixedString_Append_40_uint64> s6;
     FixedStr256 s7;
     DynVec<0x20, bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign> v1;
-    DynVec<0x20, bnet_impl_FixedVector_operator_assign_5> v2;
+    DynVec<0x20, bnet_impl_FixedVector_operator_assign_Platform_8> v2;
 
-    bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(const bnet_Entitlements_Item_ctor_bnet_Entitlements_Item& other);
+    bnet_Entitlements_Item_ctor(const bnet_Entitlements_Item_ctor& other);
 };
 
-bnet_Entitlements_Item_ctor_bnet_Entitlements_Item::bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(const bnet_Entitlements_Item_ctor_bnet_Entitlements_Item& other)
+bnet_Entitlements_Item_ctor::bnet_Entitlements_Item_ctor(const bnet_Entitlements_Item_ctor& other)
     : m0(other.m0)
     , m4(other.m4)
     , m8(other.m8)
@@ -132,10 +132,10 @@ bnet_Entitlements_Item_ctor_bnet_Entitlements_Item::bnet_Entitlements_Item_ctor_
     , v2(other.v2)
 {
 }
-}   // namespace ns_bnet_Entitlements_Item_ctor_bnet_Entitlements_Item
+}   // namespace ns_bnet_Entitlements_Item_ctor
 
 // @f4 0x142670aa0
-namespace ns_bnet_Entitlements_Item_ctor_void {
+namespace ns_bnet_Entitlements_Item_ctor_2 {
 // src: reasoned
 struct RangeBuf {
     volatile uint64_t pBegin, pCur; uint64_t pEnd, pCap;
@@ -173,7 +173,7 @@ struct Holder {
     Quad q1;
 };
 
-Holder* bnet_Entitlements_Item_ctor_void(Holder* self) {
+Holder* bnet_Entitlements_Item_ctor_2(Holder* self) {
     self->s0.Init();
     self->r0.Init();
     self->r1.Init();
@@ -185,7 +185,7 @@ Holder* bnet_Entitlements_Item_ctor_void(Holder* self) {
     self->q1.Init();
     return self;
 }
-}   // namespace ns_bnet_Entitlements_Item_ctor_void
+}   // namespace ns_bnet_Entitlements_Item_ctor_2
 
 // @f4 0x142670eb0
 namespace ns_bnet_Entitlements_Item_dtor {

@@ -5,7 +5,7 @@
 // @f4 0x1424402d0
 namespace ns_isNever {
 // Reports that no special handling is requested.
-int isNever_2()
+int isNever()
 {
     return 0;
 }
@@ -22,7 +22,7 @@ struct GlobalDataTable
 
 extern GlobalDataTable lambda_1472f570_operator_call_helper;
 
-uint32_t utf8_isName2_2(void* object, const uint8_t* source)
+uint32_t utf8_isName2(void* object, const uint8_t* source)
 {
     GlobalDataTable* table = &lambda_1472f570_operator_call_helper;
     uint64_t first = source[0];
@@ -43,7 +43,7 @@ uint32_t utf8_isName2_2(void* object, const uint8_t* source)
 namespace ns_utf8_isNmstrt2 {
 extern "C" uint8_t lambda_1472f570_operator_call_helper;
 
-uint32_t utf8_isNmstrt2_2(const void* unused, const uint8_t* input)
+uint32_t utf8_isNmstrt2(const void* unused, const uint8_t* input)
 {
     const uint8_t* image = &lambda_1472f570_operator_call_helper;
     uint64_t low = input[0];
@@ -63,12 +63,12 @@ uint32_t utf8_isNmstrt2_2(const void* unused, const uint8_t* input)
 // @f4 0x142440460
 namespace ns_utf8_isInvalid2 {
 // Reasoned: 0 for the start of a valid two-byte UTF-8 sequence, else 1 (the decoder itself is not used).
-struct utf8_isInvalid2_2_Decoder
+struct utf8_isInvalid2_Decoder
 {
-    int32_t utf8_isInvalid2_2(const uint8_t* text) const;
+    int32_t utf8_isInvalid2(const uint8_t* text) const;
 };
 
-int32_t utf8_isInvalid2_2_Decoder::utf8_isInvalid2_2(const uint8_t* text) const
+int32_t utf8_isInvalid2_Decoder::utf8_isInvalid2(const uint8_t* text) const
 {
     if (text[0] < 0xc2 || (int8_t)text[1] >= 0 || (text[1] & 0xc0) == 0xc0)
         return 1;
@@ -80,7 +80,7 @@ int32_t utf8_isInvalid2_2_Decoder::utf8_isInvalid2_2(const uint8_t* text) const
 namespace ns_utf8_isInvalid4 {
 // Validates the three trail bytes of a four-byte UTF-8 character.
 // Returns 1 when the four bytes are a malformed sequence, 0 when they are well formed.
-int utf8_isInvalid4_2(void* owner, const unsigned char* text)
+int utf8_isInvalid4(void* owner, const unsigned char* text)
 {
     if ((text[3] & 0x80) == 0 || (text[3] & 0xC0) == 0xC0)
         return 1;
@@ -115,7 +115,7 @@ namespace ns_latin1_toUtf8 {
 // Encodes bytes from the source range into the destination buffer, using a
 // two-byte form for source bytes with the high bit set and one byte otherwise.
 // The first argument is unused by this routine.
-void latin1_toUtf8_2(void*, char** src, char* srcEnd, char** dst, char* dstEnd)
+void latin1_toUtf8(void*, char** src, char* srcEnd, char** dst, char* dstEnd)
 {
     if (*src == srcEnd) {
         return;
@@ -144,7 +144,7 @@ void latin1_toUtf8_2(void*, char** src, char* srcEnd, char** dst, char* dstEnd)
 // @f4 0x142443d40
 namespace ns_unicode_byte_type {
 // Classifies a UTF-16 code unit from its high and low bytes.
-int unicode_byte_type_2(char hi, char lo)
+int unicode_byte_type(char hi, char lo)
 {
     switch ((unsigned char)hi) {
     case 0xD8:
@@ -173,11 +173,11 @@ int unicode_byte_type_2(char hi, char lo)
 
 // @f4 0x14244b300
 namespace ns_initUpdatePosition {
-extern uint8_t utf8_encoding_2;
-void* normal_updatePosition_2(void*);
+extern uint8_t utf8_encoding;
+void* normal_updatePosition(void*);
 
 void* initUpdatePosition(void) {
-    return normal_updatePosition_2(&utf8_encoding_2);
+    return normal_updatePosition(&utf8_encoding);
 }
 }   // namespace ns_initUpdatePosition
 
@@ -189,7 +189,7 @@ namespace ns_checkCharRefNumber {
 extern const unsigned char latin1_encoding_type[];
 
 // Validates a character reference: surrogates, U+FFFE/U+FFFF and non-XML Latin-1 characters give -1.
-int checkCharRefNumber_2(int result)
+int checkCharRefNumber(int result)
 {
     switch (result >> 8) {
     case 0xD8:
@@ -218,7 +218,7 @@ int checkCharRefNumber_2(int result)
 
 // @f4 0x14244b920
 namespace ns_XmlUtf8Encode {
-uint32_t XmlUtf8Encode_2(int codePoint, uint8_t* buffer)
+uint32_t XmlUtf8Encode(int codePoint, uint8_t* buffer)
 {
     if (codePoint < 0)
         return 0;
@@ -283,7 +283,7 @@ int Utf16_EncodeScalar(int codePoint, uint16_t* out)
 // @f4 0x14244ba20
 namespace ns_XmlSizeOfUnknownEncoding {
 // Returns the fixed value 0x7e8; what the value means is not known yet.
-int XmlSizeOfUnknownEncoding_2()
+int XmlSizeOfUnknownEncoding()
 {
     return 0x7e8;
 }
@@ -291,11 +291,11 @@ int XmlSizeOfUnknownEncoding_2()
 
 // @f4 0x14244bb10
 namespace ns_unknown_isInvalid {
-int32_t checkCharRefNumber_2(uint32_t code); // looks the code up
+int32_t checkCharRefNumber(uint32_t code); // looks the code up
 
 struct Object
 {
-    uint32_t unknown_isInvalid_2();
+    uint32_t unknown_isInvalid();
 
     uint8_t  unk000[0x1D8];
     uint32_t (*query)(void* context); // 0x1D8
@@ -303,10 +303,10 @@ struct Object
 };
 
 // 1 when the queried code is out of range or unknown, otherwise 0.
-uint32_t Object::unknown_isInvalid_2()
+uint32_t Object::unknown_isInvalid()
 {
     uint32_t code = query(context);
-    if ((code & 0xFFFF0000) == 0 && checkCharRefNumber_2(code) >= 0)
+    if ((code & 0xFFFF0000) == 0 && checkCharRefNumber(code) >= 0)
     {
         return 0;
     }
@@ -321,11 +321,11 @@ struct UnkStruct {
     uint8_t unkca;
 };
 
-extern "C" UnkStruct* XmlInitUnknownEncoding_2();
+extern "C" UnkStruct* XmlInitUnknownEncoding();
 
-void XmlInitUnknownEncodingNS_2()
+void XmlInitUnknownEncodingNS()
 {
-    UnkStruct* ptr = XmlInitUnknownEncoding_2();
+    UnkStruct* ptr = XmlInitUnknownEncoding();
 
     if (ptr != nullptr)
     {

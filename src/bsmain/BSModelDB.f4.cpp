@@ -1,22 +1,25 @@
 // Functions of bsmain/BSModelDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
 #include <intrin.h>
+#include "BSTArray.h"
+#include "BSTSmallArrayHeapAllocator_48.h"
 #include <string.h>
 
 // @f4 0x141c8df60
-namespace ns_BSModelDB_Demand_BSModelDB {
+namespace ns_BSModelDB_Demand_BSResource {
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
 // the thread's memory-context word (.tls offset 0x9c0); the symbol map has no name for it
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // sets the thread's memory context for a scope and puts the old one back at exit
 struct MemoryContextScope {   // src: reasoned (save/set/restore of the context word)
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;   // src: reasoned
 };
 
@@ -228,8 +231,8 @@ namespace BSResource {
     const char* PrepareName(char* apBuffer, unsigned int auiSize, const char* apNameText, const char* apPrefix);   // src: map (exe symbol name); parameter names src: reasoned
 }
 
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;   // the model database instance
-inline BSResource::EntryDB<BSModelDB::DBTraits>* QModelDB() { return BSTSingletonSDMBase_pinstanceS_4; }   // src: reasoned (singleton accessor)
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;   // the model database instance
+inline BSResource::EntryDB<BSModelDB::DBTraits>* QModelDB() { return BSTSingletonSDMBase_pinstanceS_BSModelDB; }   // src: reasoned (singleton accessor)
 extern bool BSModelDB_bCreateIfNotExist;   // src: reasoned (switch: pass the name and force a reload)
 
 namespace BSModelDB {
@@ -268,7 +271,7 @@ namespace BSModelDB {
         return eError;
     }
 }
-}   // namespace ns_BSModelDB_Demand_BSModelDB
+}   // namespace ns_BSModelDB_Demand_BSResource
 
 // @f4 0x141c8e250
 namespace ns_BSModelDB_FindModel {
@@ -362,12 +365,12 @@ namespace BSResource {
     };
 }
 
-extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 template <>
 inline ModelHandle::~RHandleType() {
     if (pEntry) {
-        ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+        ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry)) {
             // The ring slot before the current one; kept as add/and like the shipped code.
             const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;
@@ -390,6 +393,320 @@ bool BSModelDB::FindModel(const char* apNameText, NiPointer<NiNode>& arResult) {
     return bFound;
 }
 }   // namespace ns_BSModelDB_FindModel
+
+// @f4 0x141c8e510
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSModelDB_QueuedHandles_AddRequest {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+template <class T> struct BSTAtomicValue {
+  T value;
+  long compareExchange(T expected, T desired) {
+    return _InterlockedCompareExchange(&value, desired, expected);
+  }
+  void decrement() { _InterlockedDecrement(&value); }
+  void increment() { _InterlockedIncrement(&value); }
+};
+struct BSSafeSleep {
+  unsigned attempts;
+  BSSafeSleep() : attempts(0) {}
+  void wait() {
+    if (attempts < 10000) {
+      ++attempts;
+      Sleep(0);
+    } else
+      Sleep(1);
+  }
+};
+
+namespace BSResource {
+enum ErrorCode { Success, NotFound, Busy = 6 };
+enum RequestAction { NoAction, Load };
+struct ID {
+  unsigned uiFile, uiExt, uiDir;
+  ID(const char *name);
+  unsigned __int64 fileKey() const {
+    return (static_cast<unsigned __int64>(uiExt) << 32) | uiFile;
+  }
+  bool operator==(const ID &other) const {
+    return (fileKey() == other.fileKey()) & (uiDir == other.uiDir);
+  }
+};
+struct EntryBase {
+  ID id;
+  BSTAtomicValue<volatile long> Ctrl;
+};
+struct Cursor;
+} // namespace BSResource
+namespace BSModelDB {
+struct DBTraits {
+  struct ArgsType {
+    int eLODFadeMult;
+    unsigned uiLoadLevel;
+    unsigned char flags;
+    void *spOwner;
+  };
+};
+} // namespace BSModelDB
+using namespace BSResource;
+using BSModelDB::DBTraits;
+struct EntryQueue {
+  unsigned long long lock;
+  EntryBase *head;
+  EntryBase **tail;
+};
+extern void BSResource_EntryQueue_Push_NiNode(EntryQueue *, EntryBase *);
+extern EntryBase BSResource_REntryCache_deadbeef_NiNode;
+struct Cache {
+  BSTAtomicValue<volatile long> Ctrl;
+  EntryBase **ppTable;
+  unsigned TableSize;
+  __forceinline void AcquireReadCtrl(BSSafeSleep &arSleeper) {
+    auto &lock = Ctrl;
+    long prior = lock.value & 0x7fffffffu;
+    long observed = lock.compareExchange(prior, prior + 1u);
+    while (observed != prior) {
+      if (observed < 0) {
+        arSleeper.wait();
+        prior = lock.value;
+      } else
+        prior = observed;
+      prior &= 0x7fffffffu;
+      observed = lock.compareExchange(prior, prior + 1u);
+    }
+  }
+
+  __forceinline EntryBase **findSlot(const ID &id) {
+    EntryBase **result = 0;
+    unsigned mask = TableSize - 1, i = id.uiFile & mask, left = TableSize;
+    do {
+      EntryBase **slot = ppTable + i;
+      if (!*slot) {
+        if (!result)
+          result = slot;
+        left = 1;
+      } else if (*slot == &BSResource_REntryCache_deadbeef_NiNode) {
+        if (!result)
+          result = slot;
+        i = (i * 5 + 1) & mask;
+      } else if ((*slot)->id == id) {
+        result = slot;
+        left = 1;
+      } else
+        i = (i * 5 + 1) & mask;
+    } while (--left);
+    return result;
+  }
+  __forceinline EntryBase *find(const ID &id) {
+    BSSafeSleep sleep;
+    AcquireReadCtrl(sleep);
+    EntryBase *e = 0;
+    EntryBase **slot = findSlot(id);
+    EntryBase *old = slot ? *slot : 0;
+    if (old && old != &BSResource_REntryCache_deadbeef_NiNode && old->id == id) {
+      old->Ctrl.increment();
+      e = old;
+      // Publish the entry reference before dropping the cache read lock.
+      _mm_mfence();
+    }
+    Ctrl.decrement();
+    return e;
+  }
+};
+// The request sees the database base, with the cache following its utility.
+struct EntryDBBase {
+  char entryDB[0x80];
+  Cache cache;
+};
+struct EntryDB {
+  char database[0x100];
+  EntryDBBase base;
+  char cacheStorage[0x88700 - 0x180 - sizeof(Cache)];
+  struct {
+    EntryQueue queues[512];
+    volatile unsigned step;
+    void Push(EntryBase *e, unsigned delay) {
+      delay += step;
+      delay &= 511;
+      BSResource_EntryQueue_Push_NiNode(&queues[delay], e);
+    }
+  } releaseQueue;
+};
+extern EntryDB *BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase *);
+struct Handle {
+  EntryBase *entry;
+  Handle() : entry(0) {}
+  Handle(Handle &&other) : entry(other.entry) { other.entry = 0; }
+  static void Release(EntryBase *entry) {
+    if (entry) {
+      EntryDB *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
+      if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
+        db->releaseQueue.Push(entry, 511);
+    }
+  }
+  void reset(EntryBase *value) {
+    if (entry != value) {
+      EntryBase *old = entry;
+      entry = value;
+      Release(old);
+    }
+  }
+  ~Handle() { Release(entry); }
+};
+struct HandleEntry {
+  Handle handle;
+  BSFixedString name;
+  unsigned nextBusy;
+  HandleEntry(Handle &&h, BSFixedString &&n)
+      : handle(static_cast<Handle &&>(h)),
+        name(static_cast<BSFixedString &&>(n)), nextBusy(~0u) {}
+  HandleEntry(HandleEntry &&other)
+      : handle(static_cast<Handle &&>(other.handle)),
+        name(static_cast<BSFixedString &&>(other.name)),
+        nextBusy(other.nextBusy) {
+    other.nextBusy = ~0u;
+  }
+};
+extern void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
+struct HandleArray {
+  // The high capacity bit selects the inline pair in the allocator buffer.
+  struct Buffer {
+    unsigned capacity;
+    union {
+      char local[48];
+      HandleEntry *heap;
+    } storage;
+  };
+  union {
+    BSTSmallArrayHeapAllocator<48> allocator;
+    Buffer buffer;
+  };
+  BSTArrayBase count;
+  HandleEntry *data() {
+    return buffer.capacity & 0x80000000
+               ? reinterpret_cast<HandleEntry *>(buffer.storage.local)
+               : buffer.storage.heap;
+  }
+  __forceinline unsigned append(HandleEntry &&entry) {
+    struct SmallArrayFunctor {
+      void **vtable;
+      BSTSmallArrayHeapAllocator<48> *allocator;
+    } f = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable, &allocator};
+    unsigned i = count.AddUninitialized(
+        reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(f),
+        buffer.capacity & 0x7fffffff, sizeof(HandleEntry));
+    f.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+    new (data() + i) HandleEntry(static_cast<HandleEntry &&>(entry));
+    return i;
+  }
+};
+extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
+struct Reader {
+  Cursor *cursor;
+  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
+};
+// The reader returns through a single cursor slot and releases it on scope
+// exit.
+extern Reader BSResource_SDirectory2_GetReader();
+extern bool BSResource_SDirectory2_Exists(Cursor &, const ID &);
+// The cache receives the address of a captured directory reader.
+struct CursorInitializer {
+  Reader &reader;
+  explicit CursorInitializer(Reader &r) : reader(r) {}
+};
+extern EntryBase *BSResource_REntryCache_Acquire_lambda_5a6cca69(Cache *, const ID &, const CursorInitializer &);
+// Both calls pass the embedded database first and the action occupies one word.
+extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(const EntryDBBase *, EntryBase *,
+                               RequestAction &, unsigned);
+extern ErrorCode BSResource_EntryDBBase_QueueToStreamer_BSModelDB(EntryDBBase *, const char *, EntryBase *,
+                               unsigned, const DBTraits::ArgsType &);
+extern const char str_meshes[];
+extern const char *BSResource_PrepareName(char *, unsigned, const char *, const char *);
+// The busy path passes the embedded handle array and a movable entry.
+extern unsigned BSTArray_Add_BSModelDB_48(HandleArray *, HandleEntry &&);
+extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
+namespace BSModelDB {
+class QueuedHandles {
+  char taskHeader[15];
+  unsigned char priority;
+  char collection[0x78 - 16];
+  unsigned uiBusyCount;
+  int ePreviousPriority;
+  bool bWarnOnError;
+  HandleArray HandlesA;
+  unsigned BusyList;
+  static __forceinline ErrorCode request(EntryDBBase *db, const ID &aID,
+                                         const DBTraits::ArgsType &arArgs,
+                                         Handle &h, unsigned requestPriority) {
+    ErrorCode result = NotFound;
+    EntryBase *e = db->cache.find(aID);
+    if (!e) {
+      Reader reader = BSResource_SDirectory2_GetReader();
+      if (BSResource_SDirectory2_Exists(*reader.cursor, aID))
+        e = BSResource_REntryCache_Acquire_lambda_5a6cca69(&db->cache, aID, CursorInitializer(reader));
+    }
+    if (e) {
+      RequestAction action = NoAction;
+      result = BSResource_EntryDBBaseUtil_RequestEntryAction(db, e, action, requestPriority);
+      h.reset(e);
+      if (action == Load)
+        result = BSResource_EntryDBBase_QueueToStreamer_BSModelDB(db, 0, e, requestPriority, arArgs);
+      if (result == Busy)
+        BSResource_IEntryDB_QRequestQueuedCB_instance();
+    }
+    return result;
+  }
+  __forceinline unsigned addHandle(Handle &h, BSFixedString &&name) {
+    return HandlesA.append(HandleEntry(static_cast<Handle &&>(h),
+                                       static_cast<BSFixedString &&>(name)));
+  }
+  __forceinline void addReady(Handle &h, BSFixedString &&name) {
+    if (h.entry)
+      addHandle(h, static_cast<BSFixedString &&>(name));
+  }
+  __forceinline void addBusy(Handle &h, BSFixedString &&name) {
+    if (h.entry) {
+      unsigned index = BSTArray_Add_BSModelDB_48(
+          &HandlesA, HandleEntry(static_cast<Handle &&>(h),
+                                 static_cast<BSFixedString &&>(name)));
+      ++uiBusyCount;
+      HandlesA.data()[index].nextBusy = BusyList;
+      BusyList = index;
+    }
+  }
+
+public:
+  ErrorCode AddRequest(const char *apNameText,
+                       const DBTraits::ArgsType &arArgs);
+};
+// src: PC_PDB_2019 0x141c8e510
+ErrorCode QueuedHandles::AddRequest(const char *apNameText,
+                                    const DBTraits::ArgsType &arArgs) {
+  ErrorCode result = Success;
+  if (apNameText && *apNameText) {
+    struct NameContext {
+      char buffer[260];
+      const char *name;
+    } ctx;
+    ctx.name = BSResource_PrepareName(ctx.buffer, sizeof(ctx.buffer), apNameText,
+                             str_meshes);
+    ID id(ctx.name);
+    Handle h;
+    result = request(&BSTSingletonSDMBase_pinstanceS_BSModelDB->base, id, arArgs, h, priority);
+    const size_t status = result;
+    if (status == Success || result == Busy) {
+      if (status != Success)
+        addBusy(h, BSFixedString(ctx.name));
+      else
+        addReady(h, BSFixedString(ctx.name));
+    }
+  }
+  return result;
+}
+} // namespace BSModelDB
+}   // namespace ns_BSModelDB_QueuedHandles_AddRequest
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x141c8f390
 namespace ns_BSResource_EntryDBBase_CachedForEach_BSModelDB_OutputModelInfoFunctor {
@@ -466,7 +783,7 @@ namespace BSResource {
     };
 }
 
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;   // EntryDB<BSModelDB::DBTraits>::pinstanceS
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;   // EntryDB<BSModelDB::DBTraits>::pinstanceS
 
 // A handle to a model entry; releasing it returns the entry to the database.
 struct ModelHandle {
@@ -474,7 +791,7 @@ struct ModelHandle {
     ~ModelHandle()
     {
         if (entry) {
-            BSTSingletonSDMBase_pinstanceS_4->Release(entry);
+            BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(entry);
         }
     }
 
@@ -514,7 +831,7 @@ void BSResource::EntryDBBase<ModelDBTraits>::CachedForEach<BSModelDB::OutputMode
 }   // namespace ns_BSResource_EntryDBBase_CachedForEach_BSModelDB_OutputModelInfoFunctor
 
 // @f4 0x141c900c0
-namespace ns_BSResource_Streamer_ctor_BSModelDB {
+namespace ns_BSResource_Streamer_ctor_NiNode {
 // src: PC_PDB_2019 (BSFixedString default constructor 0x141b41ca0, destructor out of line)
 class BSFixedString {
 public:
@@ -604,7 +921,7 @@ typedef BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSMod
 typedef BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, ModelDBTraits::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > ModelHandle;
 typedef BSResource::StreamerTraits<ModelHandle, 4096>::StreamRequest ModelStreamRequest;
 
-extern ModelStreamRequest BSResource_Streamer_deadbeef_12;  // the tombstone request ("deadbeef")
+extern ModelStreamRequest BSResource_Streamer_deadbeef_NiNode;  // the tombstone request ("deadbeef")
 
 namespace BSResource {
     template <class HandleT, unsigned int N>
@@ -629,14 +946,14 @@ namespace BSResource {
     // src: PC_PDB_2019 0x141c900c0
     template <>
     Streamer<ModelHandle, 4096>::Streamer()
-        : pRoot(0), pLowest(0), pTombstone(&BSResource_Streamer_deadbeef_12), TableActive(0)
+        : pRoot(0), pLowest(0), pTombstone(&BSResource_Streamer_deadbeef_NiNode), TableActive(0)
     {
         RescheduleSearchRequest.pLeft = 0;
         RescheduleSearchRequest.pRight = 0;
         memset(pTableA, 0, sizeof(pTableA));
     }
 }
-}   // namespace ns_BSResource_Streamer_ctor_BSModelDB
+}   // namespace ns_BSResource_Streamer_ctor_NiNode
 
 // @f4 0x141c90f60
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB {
@@ -779,7 +1096,7 @@ void BSResource::EntryDBBase<ThisTraits>::EmptyLoadQueue() {
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSModelDB
 
 // @f4 0x141c91120
-namespace ns_BSResource_Streamer_PopBestRequest_BSModelDB {
+namespace ns_BSResource_Streamer_PopBestRequest_NiNode {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -859,14 +1176,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSGrassManager(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BGSDeferredPathHelper(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_NiNode(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_NiNode(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_NiNode(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_NiNode(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -892,11 +1209,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSGrassManager(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiNode(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 const CArgs& src = aArgs[(uint32_t)(pReq - aRequests)];
@@ -928,7 +1245,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(pReq);
+                BSTIntrusiveRBTree_Remove_NiNode(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -938,11 +1255,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSDeferredPathHelper(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_NiNode(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSModelDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_NiNode

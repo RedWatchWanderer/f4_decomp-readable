@@ -9,9 +9,9 @@
 #undef g_XMQNaN
 
 extern "C" {
-extern const DirectX::XMVECTORI32 ZeroC_BSCurrent = {0, 0, 0, 0};  // ZeroC
-extern const DirectX::XMVECTORI32 x1y1z0w0C_BSCurrent = {-1, -1, 0, 0};  // x1y1z0w0C
-extern const DirectX::XMVECTORI32 x0y0z1w0C_BSCurrent = {0, 0, -1, 0};  // x0y0z1w0C
+extern const DirectX::XMVECTORI32 ZeroC = {0, 0, 0, 0};  // ZeroC
+extern const DirectX::XMVECTORI32 x1y1z0w0C = {-1, -1, 0, 0};  // x1y1z0w0C
+extern const DirectX::XMVECTORI32 x0y0z1w0C = {0, 0, -1, 0};  // x0y0z1w0C
 }
 
 namespace BSCurrent
@@ -42,7 +42,7 @@ bool BSCurrent::Action::CapsuleVsPoint(const Point& arPoint, __m128& arResult) c
     using namespace DirectX;
 
     const __m128 start = ParamA[0];  // Q14: Keep the start vector in one register.
-    const XMVECTOR axis = XMVectorAndInt(XMVectorSubtract(ParamA[1], start), x1y1z0w0C_BSCurrent);
+    const XMVECTOR axis = XMVectorAndInt(XMVectorSubtract(ParamA[1], start), x1y1z0w0C);
     const XMVECTOR pointProjection = XMVector2Dot(arPoint.Position, axis);
     const XMVECTOR startProjection = XMVector2Dot(axis, start);
     const XMVECTOR projection = XMVectorSubtract(pointProjection, startProjection);
@@ -50,20 +50,20 @@ bool BSCurrent::Action::CapsuleVsPoint(const Point& arPoint, __m128& arResult) c
 
     const XMVECTOR fraction = XMVectorSelect(
         XMVectorMultiply(XMVectorReciprocal(axisLengthSquared), projection),
-        ZeroC_BSCurrent, XMVectorEqual(ZeroC_BSCurrent, axisLengthSquared));
+        ZeroC, XMVectorEqual(ZeroC, axisLengthSquared));
     XMVECTOR closest = XMVectorMultiplyAdd(fraction, axis, start);
-    closest = XMVectorSelect(closest, start, XMVectorLess(projection, ZeroC_BSCurrent));
+    closest = XMVectorSelect(closest, start, XMVectorLess(projection, ZeroC));
     closest = XMVectorSelect(closest, ParamA[1], XMVectorLess(axisLengthSquared, projection));
 
-    const XMVECTOR delta = XMVectorSubtract(arPoint.Position, XMVectorAndInt(closest, x1y1z0w0C_BSCurrent));
+    const XMVECTOR delta = XMVectorSubtract(arPoint.Position, XMVectorAndInt(closest, x1y1z0w0C));
     const XMVECTOR normal = XMVector2Normalize(delta);
     const XMVECTOR inverseRadius = XMVectorReciprocal(start);  // Q14: This placement preserves the reciprocal load order.
     const XMVECTOR reach = XMVectorSplatZ(XMVectorSubtract(start, XMVector2Length(delta)));
 
     uint32_t comparison;
-    const XMVECTOR inside = XMVectorGreaterOrEqualR(&comparison, reach, ZeroC_BSCurrent);
-    const XMVECTOR strength = XMVectorSelect(ZeroC_BSCurrent, XMVectorMultiply(reach, inverseRadius), inside);
+    const XMVECTOR inside = XMVectorGreaterOrEqualR(&comparison, reach, ZeroC);
+    const XMVECTOR strength = XMVectorSelect(ZeroC, XMVectorMultiply(reach, inverseRadius), inside);
     const XMVECTOR result = XMVectorPermute(normal, inside, 0, 1, 2, 6);
-    arResult = XMVectorSelect(result, strength, x0y0z1w0C_BSCurrent);
+    arResult = XMVectorSelect(result, strength, x0y0z1w0C);
     return XMComparisonAllTrue(comparison);
 }

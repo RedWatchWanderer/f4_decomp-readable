@@ -105,7 +105,7 @@ public:
     bool IsFormIDCreated(uint32_t aiFormID);
 };
 // src: reasoned name (the data handler singleton)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: reasoned name (looks a reference up by handle, adding a reference)
 inline NiPointer<TESObjectREFR> GetRefFromHandle(const BSPointerHandle<TESObjectREFR>& handle)
@@ -131,11 +131,11 @@ void TESPackage::SetNeverRun(TESObjectREFR* pref, bool abVal)
     if (pPackTarg && GetRefFromHandle(pPackTarg->GetTargReference()) == pref) {
         if (abVal) {
             iPackFlags |= 0x8000;
-            if (!BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID))
+            if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
                 AddChange(0x80000000);
         } else {
             iPackFlags &= ~0x8000;
-            if (!BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(iFormID))
+            if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
                 RemoveChange(0x80000000);
         }
     }
@@ -282,11 +282,11 @@ enum CHUNK_ID {
 enum ENUM_FORM_ID : unsigned char { kPackage = 0x52 };
 enum PTYPE : int {};
 
-extern __declspec(thread) unsigned etMemContextS_2; // thread memory context
+extern __declspec(thread) unsigned etMemContextS; // thread memory context
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // The engine's two allocation forms, as the listing shows them: classes with the heap macro allocate inline through
@@ -918,7 +918,7 @@ class AIProcess
 public:
     BSPointerHandle<TESObjectREFR> GetGenericLocation() const;   // src: PC_PDB_2019 0x140e2b870
     // src: PC_PDB_2019 0x140e2a710 (AIProcess::GetPackageThatIsRunning)
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2();
+    TESPackage* AIProcess_GetPackageThatIsRunning_2();
 };
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
@@ -1156,7 +1156,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
         case PACK_LOC_OBJECT_TYPE:
             // While the actor runs this package: the worldspace of the object its process picked as the
             // location, else the worldspace the actor is in.
-            if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_AIProcess_2() == this) {
+            if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2() == this) {
                 // Q14: the looked-up pointer is copied into a second holder that owns the release; a single
                 // holder with a destructor, filled by the lookup, is read back from the stack after the calls and
                 // compiles to different code, 36 bytes shorter.
@@ -1319,7 +1319,7 @@ class AIProcess
 public:
     BSPointerHandle<TESObjectREFR> GetSecondGenericLocation() const;   // src: PC_PDB_2019 0x140e2b8e0
     // src: PC_PDB_2019 0x140e2a710 (AIProcess::GetPackageThatIsRunning)
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2();
+    TESPackage* AIProcess_GetPackageThatIsRunning_2();
 };
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
@@ -1589,7 +1589,7 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
             break;
         case PACK_LOC_OBJECT_ID:
         case PACK_LOC_OBJECT_TYPE:
-            if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_AIProcess_2() == this) {
+            if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2() == this) {
                 // While the actor runs this package: the worldspace of the object its process picked as the
                 // second location, else the worldspace the actor is in.
                 // Q14: the looked-up pointer is copied into a second holder that owns the release; a single
@@ -1688,7 +1688,7 @@ int32_t PackageLocation_GetLocType(PackageLocation* location);
 TESObjectCELL* PackageLocation_GetLocCell(PackageLocation* location);
 TESObjectREFR* PackageLocation_GetLocReference(PackageLocation* location);
 TESObjectCELL* Actor_GetEditorLocationInteriorCell(Actor* actor);
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* process);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);
 ObjectRefHandle* AIProcess_GetGenericLocation(AIProcess* process, ObjectRefHandle* outHandle);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle* handle, NiPointer<TESObjectREFR>* outRef);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectRefHandle* handle, NiPointer<TESObjectREFR>* outRef);
@@ -1727,7 +1727,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* actor) {
         break;
     case 4:
     case 5:
-        if (actor && actor->currentProcess && AIProcess_GetPackageThatIsRunning_AIProcess_2(actor->currentProcess) == this) {
+        if (actor && actor->currentProcess && AIProcess_GetPackageThatIsRunning_2(actor->currentProcess) == this) {
             ObjectRefHandle handle;
             ObjectRefHandle* handlePtr = AIProcess_GetGenericLocation(actor->currentProcess, &handle);
             NiPointer<TESObjectREFR> targetRef;

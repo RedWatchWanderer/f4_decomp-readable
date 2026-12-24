@@ -1,8 +1,14 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 #include <string.h>
+#include "NiPoint3.h"
+#include <float.h>
+#include <xmmintrin.h>
 #include "Setting.h"
 #include "SCRIPT_PARAMETER.h"
 #include "BSScrapArray.h"
@@ -213,7 +219,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -240,14 +246,14 @@ public:
     const char* name;  // 10
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;   // the player camera
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // the player camera
 extern SetCameraFOVRenderer* Main_spWorldRoot;  // the main scene renderer
 extern Setting BSSceneGraph_fDefaultWorldFOV;  // the world field of view setting
 extern Setting BSSceneGraph_fDefault1stPersonFOV;  // the first person field of view setting
 
 void SettingHandlerMap_SettingUpdated(Setting* changed);  // called after a setting changes
 
-void BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(SetCameraFOVRenderer* renderer, float fov, void* unk1, void* unk2, bool unk3);  // sets the camera FOV
+void BSShaderUtil_SetCameraFOV_BSSceneGraph(SetCameraFOVRenderer* renderer, float fov, void* unk1, void* unk2, bool unk3);  // sets the camera FOV
 void BSShaderManager_SetFOV(float fov);                                                                  // updates the culling FOV
 
 // src: STRING "SetCameraFOV" in the console command table (its execute slot points here); named the way the modding
@@ -276,10 +282,10 @@ bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* parameters, const char* co
     }
     const float world = worldFOV > 0.0f ? worldFOV : -1.0f / worldFOV;
     const float firstPerson = firstPersonFOV > 0.0f ? firstPersonFOV : -1.0f / firstPersonFOV;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(Main_spWorldRoot, world, NULL, NULL, false);
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, world, NULL, NULL, false);
     BSShaderManager_SetFOV(world);
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_6) + 0x168) = world;
-    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_6) + 0x16C) = world;
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = world;
+    *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x16C) = world;
     BSSceneGraph_fDefaultWorldFOV.value.f = world;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefaultWorldFOV);
     BSSceneGraph_fDefault1stPersonFOV.value.f = firstPerson;
@@ -333,8 +339,8 @@ struct FaceSettings {
 struct ActorHandle {
   unsigned value;
 };
-extern FaceSettings *BSTSingletonSDMBase_pinstanceS_24;
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern FaceSettings *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern TESObjectREFR *pPlayer_2;
 extern bool Script_ParseParameters(const SCRIPT_PARAMETER *, const char *, unsigned &,
                           TESObjectREFR *, TESObjectREFR *, Script *,
@@ -376,7 +382,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
   if (ref->formType == 65)
     actor = static_cast<Actor *>(ref);
   if (!input[0]) {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                   "Need to specify morphs, reset, coord, or swap");
   } else if (actor) {
     BSFaceGenAnimationData *animation =
@@ -387,7 +393,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
     if (animation) {
       if (!_stricmp(input, "reset")) {
         BSFaceGenAnimationData_ResetCurrentMorphs(animation, 1.0f);
-        BSTSingletonSDMBase_pinstanceS_24->modified = true;
+        BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->modified = true;
       } else if (!_stricmp(input, "coord")) {
         switch (type) {
         case -1:
@@ -446,7 +452,7 @@ public:
     void ConsoleLog_PrintLine(const char* format, ...);  // prints one formatted line to the console
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;  // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 extern __declspec(thread) bool Script_m_bSystemOutput;  // whether this thread echoes condition results to the console
 
 // Reads a command's compiled arguments into the variables passed after scriptLocals.
@@ -657,6 +663,402 @@ bool Cmd_SetBloodParam_Execute(const SCRIPT_PARAMETER* parameters, const char* c
 }
 }   // namespace ns_Script_SetBloodParam
 
+// @f4 0x14052ee50
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Script_TestAimFunction {
+// src: PC_PDB_2019 0x14052ee50 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, virtual slots)
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+
+// src: PDB 1.10.155 (base, constructors, the conversion to __m128, operator+); a point held in one SSE register,
+// 16-byte aligned, as its size and the game's aligned copies show
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    NiPoint3A(float fX, float fY, float fZ) : NiPoint3(fX, fY, fZ) {}
+    NiPoint3A(const NiPoint3& arRhs) : NiPoint3(arRhs) {}
+    NiPoint3A(const __m128& aRhs) { _mm_store_ps(&x, aRhs); }
+
+    operator __m128() const { return _mm_load_ps(&x); }
+
+    NiPoint3A operator+(const NiPoint3A& pt) const { return NiPoint3A(_mm_add_ps(*this, pt)); }
+};
+
+// DEG_1 (src: PDB 1.10.155), a header constant of the unit (one degree in radians), which the shared map does not
+// name
+extern const float DEG_1_TESScriptFunctions_Console;
+extern const float real_7f7fffff;  // FLT_MAX
+
+struct SCRIPT_PARAMETER;
+class ScriptLocals;
+class TESObjectREFR;
+
+// src: PDB 1.10.155 (ParseParameters, TestAimFunction and their parameters)
+class Script
+{
+public:
+    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                                unsigned int& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+                                Script* apScript, ScriptLocals* apScriptLocals, ...);
+
+    static bool TestAimFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                                TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                                ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
+};
+
+// src: PDB 1.10.155 (the form type of actors)
+enum ENUM_FORM_ID
+{
+    ACHR_ID = 0x41
+};
+
+class Actor;
+
+// src: PDB 1.10.155 (member, IsActor; the size, 0x20); IsActor tests the form type, as the game's own copy of the
+// const overload does (0x1400439a0)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    Actor* IsActor();
+
+private:
+    uint8_t unknown008[0x12];
+    unsigned char cFormType;  // 1A
+    uint8_t unknown01b[0x5];
+};
+
+// src: PDB 1.10.155 (members)
+struct OBJ_REFR
+{
+    NiPoint3A Angle;     // 00
+    NiPoint3A Location;  // 10
+    uint8_t unknown020[0x10];
+};
+
+// src: PDB 1.10.155 (member; the size, 0x110); the virtual slots by their offset
+class TESObjectREFR : public TESForm
+{
+public:
+    virtual void unknownVirtual008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknownVirtual020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0A0();
+    virtual void unknown0A8();
+    virtual void unknown0B0();
+    virtual void unknown0B8();
+    virtual void unknown0C0();
+    virtual void unknown0C8();
+    virtual void unknown0D0();
+    virtual void unknown0D8();
+    virtual void unknown0E0();
+    virtual void unknown0E8();
+    virtual void unknownVirtual0F0();
+    virtual void unknown0F8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void unknown110();
+    virtual void unknown118();
+    virtual void unknown120();
+    virtual void unknown128();
+    virtual void unknown130();
+    virtual void unknown138();
+    virtual void unknown140();
+    virtual void unknown148();
+    virtual void unknown150();
+    virtual void unknown158();
+    virtual void unknown160();
+    virtual void unknown168();
+    virtual void unknown170();
+    virtual void unknown178();
+    virtual void unknown180();
+    virtual void unknown188();
+    virtual void unknown190();
+    virtual void unknown198();
+    virtual void unknown1A0();
+    virtual void unknown1A8();
+    virtual void unknown1B0();
+    virtual void unknown1B8();
+    virtual void unknown1C0();
+    virtual void unknown1C8();
+    virtual void unknown1D0();
+    virtual void unknown1D8();
+    virtual void unknown1E0();
+    virtual void unknown1E8();
+    virtual void unknown1F0();
+    virtual void unknown1F8();
+    virtual void unknown200();
+    virtual void unknown208();
+    virtual void unknown210();
+    virtual void unknown218();
+    virtual void unknown220();
+    virtual void unknown228();
+    virtual void unknown230();
+    virtual void unknown238();
+    virtual void unknown240();
+    virtual void unknown248();
+    virtual void unknown250();
+    virtual void unknown258();
+    virtual void unknown260();
+    virtual void unknown268();
+    virtual void unknown270();
+    virtual void unknown278();
+    virtual void unknown280();
+    virtual void unknown288();
+    virtual void unknown290();
+    virtual void unknown298();
+    virtual void unknown2A0();
+    virtual void unknown2A8();
+    virtual void unknown2B0();
+    virtual void unknown2B8();
+    virtual void unknown2C0();
+    virtual void unknown2C8();
+    virtual void unknown2D0();
+    virtual void unknown2D8();
+    virtual void unknown2E0();
+    virtual void unknown2E8();
+    virtual void unknown2F0();
+    virtual void unknown2F8();
+    virtual void unknown300();
+    virtual void unknown308();
+    virtual void unknown310();
+    virtual void unknown318();
+    virtual void unknown320();
+    virtual void unknown328();
+    virtual void unknown330();
+    virtual void unknown338();
+    virtual void unknown340();
+    virtual void unknown348();
+    virtual void unknown350();
+    virtual void unknown358();
+    virtual void unknown360();
+    virtual void unknown368();
+    virtual void unknown370();
+    virtual void unknown378();
+    virtual void unknown380();
+    virtual void unknown388();
+    virtual void unknown390();
+    virtual void unknown398();
+    virtual void unknown3A0();
+    virtual void unknown3A8();
+    virtual void unknown3B0();
+    virtual void unknown3B8();
+    virtual void unknown3C0();
+    virtual void unknown3C8();
+    virtual void unknown3D0();
+    virtual void unknown3D8();
+    virtual void unknown3E0();
+    virtual void unknown3E8();
+    virtual void unknown3F0();
+    virtual void unknown3F8();
+    virtual void unknown400();
+    virtual void unknown408();
+    virtual void unknown410();
+    virtual void unknown418();
+    virtual void unknown420();
+    virtual void unknown428();
+    virtual void unknown430();
+    virtual void unknown438();
+    virtual void unknown440();
+    virtual void unknown448();
+    virtual void unknown450();
+    virtual void unknown458();
+    virtual void unknown460();
+    virtual void unknown468();
+    virtual void unknown470();
+    virtual void unknown478();
+    virtual void unknown480();
+    virtual void unknown488();
+    virtual void unknown490();
+    virtual void unknown498();
+    virtual void unknown4A0();
+    virtual void unknown4A8();
+    virtual void unknown4B0();
+    virtual void unknown4B8();
+    virtual void unknown4C0();
+    virtual void unknown4C8();
+    virtual void unknown4D0();
+    virtual void unknown4D8();
+    virtual void unknown4E0();
+    virtual void unknown4E8();
+    virtual void unknown4F0();
+    virtual void unknown4F8();
+    virtual void unknown500();
+    virtual void unknown508();
+    virtual void unknown510();
+    virtual void unknown518();
+    virtual void unknown520();
+    virtual void unknown528();
+    virtual void unknown530();
+    virtual void unknown538();
+    virtual void unknown540();
+    virtual void unknown548();
+    virtual void unknown550();
+    virtual void unknown558();
+    virtual void unknown560();
+    virtual void unknown568();
+    virtual void unknown570();
+    virtual void unknown578();
+    virtual void unknown580();
+    virtual void unknown588();
+    virtual void unknown590();
+    virtual void unknown598();
+    virtual void unknown5A0();
+    virtual void unknown5A8();
+    virtual void unknown5B0();
+    virtual void unknown5B8();
+    virtual void unknown5C0();
+    virtual void unknown5C8();
+    virtual void unknown5D0();
+    virtual void unknown5D8();
+    virtual void unknown5E0();
+    virtual void unknown5E8();
+    virtual void unknown5F0();
+    virtual void unknown5F8();
+    virtual void unknown600();
+    virtual void unknown608();
+    virtual void unknown610();
+    virtual void unknown618();
+    virtual void unknown620();
+    virtual void unknown628();
+    virtual void unknown630();
+
+    uint8_t unknown020[0xA0];
+    OBJ_REFR data;  // C0
+    uint8_t unknown0F0[0x20];
+};
+
+// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+private:
+    uint8_t unknown008[0x10];
+};
+
+// src: PDB 1.10.155 (the destructor in slot 0, DoGetLookingHeight in slot 16, GetLookingHeight); the other slots by
+// their offset
+class IMovementState
+{
+public:
+    virtual ~IMovementState();
+    virtual void unknownVirtual008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknownVirtual020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual float DoGetLookingHeight() const = 0;
+
+    float GetLookingHeight() const { return DoGetLookingHeight(); }
+};
+
+// src: PDB 1.10.155 (base)
+class ActorState : public IMovementState
+{
+};
+
+// src: PDB 1.10.155 (bases, GetHeading in slot 199, ClearLookAtTarget, GetMaximumAimHeadingAngles, SetLookAtTarget)
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState
+{
+public:
+    virtual float GetHeading() const;
+
+    void ClearLookAtTarget();
+    bool GetMaximumAimHeadingAngles(float&, float&) const;
+    void SetLookAtTarget(const float, const float, const NiPoint3&, const float, const float);
+};
+
+inline Actor* TESForm::IsActor()
+{
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
+}
+
+// src: PDB 1.10.155 (CalculateHeadingVector)
+class CombatUtilities
+{
+public:
+    static NiPoint3& CalculateHeadingVector(float, float, NiPoint3&);
+};
+
+// The console's TestAim: points an actor's head the given heading and looking angles (in degrees, from its own
+// heading) away, at the given distance from its looking height (8192 when none is given), within its maximum aim
+// heading angles; with neither angle given it clears the actor's look-at target.
+bool Script::TestAimFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
+                             TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                             ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+{
+    float fheadingAngle = FLT_MAX;
+    float flookingAngle = FLT_MAX;
+    float fdistance = FLT_MAX;
+    if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
+                         apScriptLocals, &fheadingAngle, &flookingAngle, &fdistance))
+        return false;
+
+    if (Actor* pactor = apRefObject->IsActor())  // Q14: the actor pointer from IsActor, kept for the bytes (the PDB lists no such local); 512 B with it, 523 B without
+    {
+        if (fheadingAngle == real_7f7fffff)
+        {
+            if (flookingAngle == real_7f7fffff)
+            {
+                pactor->ClearLookAtTarget();
+                return true;
+            }
+        }
+        else if (flookingAngle == real_7f7fffff)
+        {
+            flookingAngle = 0.0f;
+        }
+        NiPoint3 vec;
+        CombatUtilities::CalculateHeadingVector(pactor->GetHeading() + DEG_1_TESScriptFunctions_Console * fheadingAngle,
+                                                -(DEG_1_TESScriptFunctions_Console * flookingAngle), vec);
+        NiPoint3 location = pactor->data.Location + NiPoint3(0.0f, 0.0f, pactor->GetLookingHeight()) + vec * (fdistance == real_7f7fffff ? 8192.0f : fdistance);
+        float ftoleranceCCW = 0.0f;
+        float ftoleranceCW = 0.0f;
+
+        pactor->GetMaximumAimHeadingAngles(ftoleranceCCW, ftoleranceCW);
+        pactor->SetLookAtTarget(ftoleranceCCW, ftoleranceCW, location, 1.0f, 1.0f);
+    }
+    return true;
+}
+}   // namespace ns_Script_TestAimFunction
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x14052fac0
 namespace ns_Script_UpdateGodraySettings {
 struct SCRIPT_PARAMETER;
@@ -684,7 +1086,7 @@ class ConsoleLog {
 public:
   void PrintLine(const char *apFormat, ...);
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 namespace SettingHandlerMap {
 void SettingUpdated(const Setting &arSetting);
@@ -784,9 +1186,9 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
       if (param1 >= 0.0f) {
         NVGodrays_debug_mode = (int)param1;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr debug <mode>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    1 - wireframe");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    2 - godray-only");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr debug <mode>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    1 - wireframe");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    2 - godray-only");
       }
       return true;
     }
@@ -815,8 +1217,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_gManualMediumSettings_vScatterBack_r = back * param3;
         NVGodrays_use_manual_settings = true;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr scatter <air> <fwd> <back>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    sets the scatter contributions");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr scatter <air> <fwd> <back>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    sets the scatter contributions");
       }
       return true;
     }
@@ -827,8 +1229,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_use_manual_settings = true;
         return false;
       }
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr phase <fwd> <back>");
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("    sets the anisotropic scattering distributions");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr phase <fwd> <back>");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    sets the anisotropic scattering distributions");
       return false;
     }
     if (_stricmp(sSettingName, "air") == 0) {
@@ -841,8 +1243,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_gManualMediumSettings = NiColor(param1, param2, param3) * fmax;
         NVGodrays_use_manual_settings = true;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr air <r> <g> <b>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    sets the air-scattering component color");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr air <r> <g> <b>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    sets the air-scattering component color");
       }
       return true;
     }
@@ -856,8 +1258,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_gManualMediumSettings_vScatterFwd_r = NiColor(param1, param2, param3) * fmax;
         NVGodrays_use_manual_settings = true;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fwd <r> <g> <b>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    sets the forward-scattering component");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fwd <r> <g> <b>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    sets the forward-scattering component");
       }
       return true;
     }
@@ -871,8 +1273,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_gManualMediumSettings_vScatterBack_r = NiColor(param1, param2, param3) * fmax;
         NVGodrays_use_manual_settings = true;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr back <r> <g> <b>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    sets the back-scattering component");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr back <r> <g> <b>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    sets the back-scattering component");
       }
       return true;
     }
@@ -881,8 +1283,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_gManualPostSettings = param1;
         NVGodrays_use_manual_settings = true;
       } else if (param1 < 0.0f) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr intensity <factor>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Sets the intensity of the atmospheric effect");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr intensity <factor>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Sets the intensity of the atmospheric effect");
       }
       return true;
     }
@@ -891,8 +1293,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         NVGodrays_fog_enabled = (unsigned int)param1 == 1;
         return false;
       }
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fog <0|1>");
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Turn atmospheric fogging on/off");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fog <0|1>");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Turn atmospheric fogging on/off");
       return false;
     }
     if (_stricmp(sSettingName, "fogcolor") == 0) {
@@ -903,9 +1305,9 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
           NVGodrays_absorption_color = NiColor(param1, param1, param1);
         }
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fogcolor <factor>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fogcolor <r> <g> <b>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Sets the fog component");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fogcolor <factor>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fogcolor <r> <g> <b>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Sets the fog component");
       }
       return true;
     }
@@ -913,8 +1315,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
       if (param1 >= 0.0f) {
         NVGodrays_fog_multiscatter = param1;
       } else if (param1 < 0.0f) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr multiscatter <factor>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Sets the intensity of the fog multiscattering");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr multiscatter <factor>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Sets the intensity of the fog multiscattering");
       }
       return true;
     }
@@ -922,8 +1324,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
       if (param1 >= 0.0f) {
         NVGodrays_distance_scale = param1;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr scale <factor>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Set the world scale factor");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr scale <factor>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Set the world scale factor");
       }
       return true;
     }
@@ -931,8 +1333,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
       if (param1 >= 1.0f) {
         NVGodrays_override_grid_resolution = (unsigned int)param1;
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr grid <size>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Sets the base godray grid resolution");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr grid <size>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Sets the base godray grid resolution");
       }
       return true;
     }
@@ -945,8 +1347,8 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
         iNVGodraysQuality.uValue.i = (int)param1;
         SettingHandlerMap::SettingUpdated(iNVGodraysQuality);
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr quality <quality level>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("    Sets the Godray rendering quality level");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr quality <quality level>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("    Sets the Godray rendering quality level");
       }
       return true;
     }
@@ -954,41 +1356,41 @@ bool Script::UpdateGodraySettings(const SCRIPT_PARAMETER *apParameters, const ch
       if (param1 >= 0.0f) {
         NVGodrays_MAX_CASCADE = Max((unsigned int)param1, 1u);
       } else {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("  maxcascade = %u", NVGodrays_MAX_CASCADE);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  maxcascade = %u", NVGodrays_MAX_CASCADE);
       }
       return true;
     }
     if (_stricmp(sSettingName, "info") == 0) {
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("Godray Settings");
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  phase = %.2f, %.2f", NVGodrays_gManualMediumSettings_fScatterFwdPhase, NVGodrays_gManualMediumSettings_fScatterBackPhase);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  air = %.2f, %.2f, %.2f", NVGodrays_gManualMediumSettings.r, NVGodrays_gManualMediumSettings.g, NVGodrays_gManualMediumSettings.b);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  fwd = %.2f, %.2f, %.2f", NVGodrays_gManualMediumSettings_vScatterFwd_r.r, NVGodrays_gManualMediumSettings_vScatterFwd_r.g, NVGodrays_gManualMediumSettings_vScatterFwd_r.b);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  back = %.2f, %.2f, %.2f", NVGodrays_gManualMediumSettings_vScatterBack_r.r, NVGodrays_gManualMediumSettings_vScatterBack_r.g, NVGodrays_gManualMediumSettings_vScatterBack_r.b);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  intensity = %.2f", NVGodrays_gManualPostSettings);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  fog = %d | %.2f, %.2f, %.2f", NVGodrays_fog_enabled, NVGodrays_absorption_color.r, NVGodrays_absorption_color.g,
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Godray Settings");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  phase = %.2f, %.2f", NVGodrays_gManualMediumSettings_fScatterFwdPhase, NVGodrays_gManualMediumSettings_fScatterBackPhase);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  air = %.2f, %.2f, %.2f", NVGodrays_gManualMediumSettings.r, NVGodrays_gManualMediumSettings.g, NVGodrays_gManualMediumSettings.b);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  fwd = %.2f, %.2f, %.2f", NVGodrays_gManualMediumSettings_vScatterFwd_r.r, NVGodrays_gManualMediumSettings_vScatterFwd_r.g, NVGodrays_gManualMediumSettings_vScatterFwd_r.b);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  back = %.2f, %.2f, %.2f", NVGodrays_gManualMediumSettings_vScatterBack_r.r, NVGodrays_gManualMediumSettings_vScatterBack_r.g, NVGodrays_gManualMediumSettings_vScatterBack_r.b);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  intensity = %.2f", NVGodrays_gManualPostSettings);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  fog = %d | %.2f, %.2f, %.2f", NVGodrays_fog_enabled, NVGodrays_absorption_color.r, NVGodrays_absorption_color.g,
                                NVGodrays_absorption_color.b);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  multiscatter = %.2f", NVGodrays_fog_multiscatter);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  grid = %d", NVGodrays_override_grid_resolution);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  quality = %d", iNVGodraysQuality.uValue.i);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine("  maxcascade = %u", NVGodrays_MAX_CASCADE);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  multiscatter = %.2f", NVGodrays_fog_multiscatter);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  grid = %d", NVGodrays_override_grid_resolution);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  quality = %d", iNVGodraysQuality.uValue.i);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  maxcascade = %u", NVGodrays_MAX_CASCADE);
       return true;
     }
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr <off|on>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr info");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr debug <mode>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr scatter <air> <fwd> <back>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr phase <fwd> <back>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr air <r> <g> <b>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fwd <r> <g> <b>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr back <r> <g> <b>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fog <0|1>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr fogcolor <r> <g> <b>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr multiscatter <factor>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr intensity <factor>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr scale <factor>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr grid <size>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr quality <level>");
-    BSTSingletonSDMBase_pinstanceS_54->PrintLine("  gr maxcascade <1-3>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr <off|on>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr info");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr debug <mode>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr scatter <air> <fwd> <back>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr phase <fwd> <back>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr air <r> <g> <b>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fwd <r> <g> <b>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr back <r> <g> <b>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fog <0|1>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr fogcolor <r> <g> <b>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr multiscatter <factor>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr intensity <factor>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr scale <factor>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr grid <size>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr quality <level>");
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("  gr maxcascade <1-3>");
   }
   return false;
 }
@@ -1087,7 +1489,7 @@ class ConsoleLog {
 public:
   void PrintLine(const char *apFormat, ...);
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Image-space stand-ins (not in the PDB facts; offsets from the listing, names descriptive)
@@ -1171,7 +1573,7 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
       NVHBAO_Params.Output.Blend.Mode = GFSDK_SSAO_OVERWRITE_RGB;
       NVHBAO_Params.BackgroundAO.Enable = NVHBAO::bBackgroundAOEnable.uValue.b;
       NVHBAO_Params.BackgroundAO.BackgroundViewDepth = NVHBAO::fBackgroundAOViewDepth.uValue.f;
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(" Settings loaded from INI settings. ");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" Settings loaded from INI settings. ");
       printNVHBAOSettingsToLog();
     } else if (_stricmp(sSettingName, "save") == 0) {
       NVHBAO::fRadius.uValue.f = NVHBAO_Params.Radius;
@@ -1211,96 +1613,96 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
       SettingHandlerMap::SettingUpdated(NVHBAO::bBackgroundAOEnable);
       NVHBAO::fBackgroundAOViewDepth.uValue.f = NVHBAO_Params.BackgroundAO.BackgroundViewDepth;
       SettingHandlerMap::SettingUpdated(NVHBAO::fBackgroundAOViewDepth);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(" Settings saved to INI settings. ");
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" Settings saved to INI settings. ");
       printNVHBAOSettingsToLog();
     } else if (_stricmp(sSettingName, "radius") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" radius = %f ", NVHBAO_Params.Radius);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" radius = %f ", NVHBAO_Params.Radius);
       else
         NVHBAO_Params.Radius = fParam1;
     } else if (_stricmp(sSettingName, "bias") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" bias = %f ", NVHBAO_Params.Bias);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" bias = %f ", NVHBAO_Params.Bias);
       else
         NVHBAO_Params.Bias = fParam1;
     } else if (_stricmp(sSettingName, "powerexponent") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" powerexponent = %f ", NVHBAO_Params.PowerExponent);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" powerexponent = %f ", NVHBAO_Params.PowerExponent);
       else
         NVHBAO_Params.PowerExponent = fParam1;
     } else if (_stricmp(sSettingName, "blurenable") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blurenable = %d ", NVHBAO_Params.Blur.Enable != 0);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurenable = %d ", NVHBAO_Params.Blur.Enable != 0);
       else
         NVHBAO_Params.Blur.Enable = fParam1 != 0.0f;
     } else if (_stricmp(sSettingName, "blurradius") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blurradius = %d ", NVHBAO_Params.Blur.Radius);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurradius = %d ", NVHBAO_Params.Blur.Radius);
       else
         NVHBAO_Params.Blur.Radius = static_cast<GFSDK_SSAO_BlurRadius>(static_cast<int>(fParam1));
     } else if (_stricmp(sSettingName, "blursharpness") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blursharpness = %f ", NVHBAO_Params.Blur.Sharpness);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blursharpness = %f ", NVHBAO_Params.Blur.Sharpness);
       else
         NVHBAO_Params.Blur.Sharpness = fParam1;
     } else if (_stricmp(sSettingName, "blurp") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blurp = %d ", NVHBAO_Params.Blur.SharpnessProfile.Enable != 0);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurp = %d ", NVHBAO_Params.Blur.SharpnessProfile.Enable != 0);
       else
         NVHBAO_Params.Blur.SharpnessProfile.Enable = fParam1 != 0.0f;
     } else if (_stricmp(sSettingName, "blurpscale") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blurpscale = %f ", NVHBAO_Params.Blur.SharpnessProfile.ForegroundSharpnessScale);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurpscale = %f ", NVHBAO_Params.Blur.SharpnessProfile.ForegroundSharpnessScale);
       else
         NVHBAO_Params.Blur.SharpnessProfile.ForegroundSharpnessScale = fParam1;
     } else if (_stricmp(sSettingName, "blurpfvd") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blurpfvd = %f ", NVHBAO_Params.Blur.SharpnessProfile.ForegroundViewDepth);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurpfvd = %f ", NVHBAO_Params.Blur.SharpnessProfile.ForegroundViewDepth);
       else
         NVHBAO_Params.Blur.SharpnessProfile.ForegroundViewDepth = fParam1;
     } else if (_stricmp(sSettingName, "blurpbvd") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" blurpbvd = %f ", NVHBAO_Params.Blur.SharpnessProfile.BackgroundViewDepth);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" blurpbvd = %f ", NVHBAO_Params.Blur.SharpnessProfile.BackgroundViewDepth);
       else
         NVHBAO_Params.Blur.SharpnessProfile.BackgroundViewDepth = fParam1;
     } else if (_stricmp(sSettingName, "detailao") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" DetailAO = %f ", NVHBAO_Params.DetailAO);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" DetailAO = %f ", NVHBAO_Params.DetailAO);
       else
         NVHBAO_Params.DetailAO = fParam1;
     } else if (_stricmp(sSettingName, "coarseao") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" CoarseAO = %f ", NVHBAO_Params.CoarseAO);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" CoarseAO = %f ", NVHBAO_Params.CoarseAO);
       else
         NVHBAO_Params.CoarseAO = fParam1;
     } else if (_stricmp(sSettingName, "depthclamp") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" depthclamp = %d ", NVHBAO_Params.DepthClampMode);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depthclamp = %d ", NVHBAO_Params.DepthClampMode);
       else
         NVHBAO_Params.DepthClampMode = static_cast<GFSDK_SSAO_DepthClampMode>(static_cast<int>(fParam1));
     } else if (_stricmp(sSettingName, "depththresh") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" depththresh = %d ", NVHBAO_Params.DepthThreshold.Enable != 0);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depththresh = %d ", NVHBAO_Params.DepthThreshold.Enable != 0);
       else
         NVHBAO_Params.DepthThreshold.Enable = fParam1 != 0.0f;
     } else if (_stricmp(sSettingName, "depthmax") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" depthmax = %f ", NVHBAO_Params.DepthThreshold.MaxViewDepth);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depthmax = %f ", NVHBAO_Params.DepthThreshold.MaxViewDepth);
       else
         NVHBAO_Params.DepthThreshold.MaxViewDepth = fParam1;
     } else if (_stricmp(sSettingName, "depthsharp") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" depthsharp = %f ", NVHBAO_Params.DepthThreshold.Sharpness);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" depthsharp = %f ", NVHBAO_Params.DepthThreshold.Sharpness);
       else
         NVHBAO_Params.DepthThreshold.Sharpness = fParam1;
     } else if (_stricmp(sSettingName, "backao") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" backao = %d ", NVHBAO_Params.BackgroundAO.Enable != 0);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" backao = %d ", NVHBAO_Params.BackgroundAO.Enable != 0);
       else
         NVHBAO_Params.BackgroundAO.Enable = fParam1 != 0.0f;
     } else if (_stricmp(sSettingName, "backviewdepth") == 0) {
       if (fParam1 == -1.0f)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(" backviewdepth = %f ", NVHBAO_Params.BackgroundAO.BackgroundViewDepth);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(" backviewdepth = %f ", NVHBAO_Params.BackgroundAO.BackgroundViewDepth);
       else
         NVHBAO_Params.BackgroundAO.BackgroundViewDepth = fParam1;
     } else {
@@ -1313,7 +1715,7 @@ bool Script::UpdateHBAOSettings(const SCRIPT_PARAMETER *apParameters, const char
 }   // namespace ns_Script_UpdateHBAOSettings
 
 // @f4 0x14053c950
-namespace ns_ArrayPartitionRecursive_TESScriptFunctions_Console_2 {
+namespace ns_ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR {
 class ScrapHeap;
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits>
@@ -1382,4 +1784,4 @@ unsigned ArrayPartitionRecursive(BSTArray<ReferenceEntry, BSScrapArrayAllocator>
     memcpy(&end, &temp, sizeof(end));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_TESScriptFunctions_Console_2
+}   // namespace ns_ArrayPartitionRecursive_BSPointerHandle_TESObjectREFR

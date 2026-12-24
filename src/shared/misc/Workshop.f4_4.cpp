@@ -8,7 +8,7 @@
 
 // @f4 0x140229980
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTBTreePolicy_IterateNode_Workshop_8 {
+namespace ns_BSTBTreePolicy_IterateNode_lambda_e509066e {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
@@ -108,7 +108,7 @@ BSContainer::ForEachResult IterateNode(const ScrapNode* apNode, const Visitor& a
 }
 
 template BSContainer::ForEachResult IterateNode<ConstShimFunctor>(const ScrapNode*, const ConstShimFunctor&);
-}   // namespace ns_BSTBTreePolicy_IterateNode_Workshop_8
+}   // namespace ns_BSTBTreePolicy_IterateNode_lambda_e509066e
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14022af40

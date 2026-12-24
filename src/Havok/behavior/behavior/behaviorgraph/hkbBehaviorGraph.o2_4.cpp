@@ -425,7 +425,7 @@ struct Object4
 
 extern Object4* IBehaviorGraphSymbolSwapSingleton_pInstance;
 extern int hkMemoryRouter_s_memoryRouter;
-void* hkbBehaviorGraph_ctor_hkbBehaviorGraph(void*, void*);
+void* hkbBehaviorGraph_ctor(void*, void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 
 void* hkbBehaviorGraph_cloneNode(Object3* apArg1, void* apArg2)
@@ -435,7 +435,7 @@ void* hkbBehaviorGraph_cloneNode(Object3* apArg1, void* apArg2)
     void* value5;
     if (result2 != 0)
     {
-        void* result3 = hkbBehaviorGraph_ctor_hkbBehaviorGraph(result2, apArg1);
+        void* result3 = hkbBehaviorGraph_ctor(result2, apArg1);
         value5 = result3;
     }
     else
@@ -451,16 +451,16 @@ void* hkbBehaviorGraph_cloneNode(Object3* apArg1, void* apArg2)
 }   // namespace ns_hkbBehaviorGraph_cloneNode
 
 // @f4 0x14173bc20
-namespace ns_hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_hkbGeneratorOutput_float {
+namespace ns_hkbBehaviorGraph_generate {
 void hkbGeneratorOutputUtils_copyGeneratorOutput(void* a, void* b);
 
-void hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_hkbGeneratorOutput_float(void* unused1, void* unused2, void** slot, void* value)
+void hkbBehaviorGraph_generate(void* unused1, void* unused2, void** slot, void* value)
 {
     void* current = *slot;
     if (value != current)
         hkbGeneratorOutputUtils_copyGeneratorOutput(current, value);
 }
-}   // namespace ns_hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_hkbGeneratorOutput_float
+}   // namespace ns_hkbBehaviorGraph_generate
 
 // @f4 0x14173bc40
 namespace ns_hkbBehaviorGraph_canRecycleOutput {
@@ -538,7 +538,7 @@ struct Object7
 extern int hkMemoryRouter_s_memoryRouter;
 void* hkString_memCpy(void*, void*, int);
 Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
-void* hkbGeneratorSyncInfo_ctor_void(void*);
+void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
 // src: PC_PDB_2019 0x14173bc50
@@ -559,7 +559,7 @@ void hkbBehaviorGraph::updateSync(Object* context)
         void* value7 = result3;
         if (result3 != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor_void(result3);
+            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
             value7 = result4;
         }
         this->m78 = (Object7*)value7;

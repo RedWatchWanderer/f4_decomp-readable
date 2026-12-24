@@ -261,19 +261,19 @@ enum MEM_CONTEXT : int
     kBlendBoolInterpolator = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -324,7 +324,7 @@ NiObject* NiBlendBoolInterpolator::CreateObject()
 }   // namespace ns_NiBlendBoolInterpolator_CreateObject
 
 // @f4 0x141c31560
-namespace ns_NiBlendBoolInterpolator_ctor_bool_float_u_char {
+namespace ns_NiBlendBoolInterpolator_ctor_bool {
 struct Object;
 
 struct Object
@@ -336,16 +336,16 @@ struct Object
 
 extern unsigned char NiInterpolator_INVALID_BOOL;
 extern void* NiBlendBoolInterpolator_vftable[];
-void NiBlendInterpolator_ctor_bool_float_u_char();
+void NiBlendInterpolator_ctor_bool();
 
-Object* NiBlendBoolInterpolator_ctor_bool_float_u_char(Object* apThis)
+Object* NiBlendBoolInterpolator_ctor_bool(Object* apThis)
 {
-	NiBlendInterpolator_ctor_bool_float_u_char();
+	NiBlendInterpolator_ctor_bool();
 	apThis->pVtable = NiBlendBoolInterpolator_vftable;
 	apThis->u48 = (unsigned char)NiInterpolator_INVALID_BOOL;
 	return apThis;
 }
-}   // namespace ns_NiBlendBoolInterpolator_ctor_bool_float_u_char
+}   // namespace ns_NiBlendBoolInterpolator_ctor_bool
 
 // @f4 0x141c31650
 namespace ns_NiBlendBoolInterpolator_IsBoolValueSupported {
@@ -358,7 +358,7 @@ bool NiBlendBoolInterpolator_IsBoolValueSupported(const NiBlendBoolInterpolator*
 }   // namespace ns_NiBlendBoolInterpolator_IsBoolValueSupported
 
 // @f4 0x141c31660
-namespace ns_NiBlendBoolInterpolator_ctor_void {
+namespace ns_NiBlendBoolInterpolator_ctor {
 struct Object;
 
 struct Object
@@ -370,16 +370,16 @@ struct Object
 
 extern unsigned char NiInterpolator_INVALID_BOOL;
 extern void* NiBlendBoolInterpolator_vftable[];
-void NiBlendInterpolator_ctor_void();
+void NiBlendInterpolator_ctor();
 
-Object* NiBlendBoolInterpolator_ctor_void(Object* apThis)
+Object* NiBlendBoolInterpolator_ctor(Object* apThis)
 {
-	NiBlendInterpolator_ctor_void();
+	NiBlendInterpolator_ctor();
 	apThis->pVtable = NiBlendBoolInterpolator_vftable;
 	apThis->u48 = (unsigned char)NiInterpolator_INVALID_BOOL;
 	return apThis;
 }
-}   // namespace ns_NiBlendBoolInterpolator_ctor_void
+}   // namespace ns_NiBlendBoolInterpolator_ctor
 
 // @f4 0x141c316a0
 namespace ns_NiBlendBoolInterpolator_InterpolatorIsCorrectType {
@@ -501,59 +501,59 @@ const NiRTTI* NiBlendBoolInterpolator::GetRTTI() const
 }   // namespace ns_NiBlendBoolInterpolator_GetRTTI
 
 // @f4 0x141c31940
-namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBlendBoolInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiBlendBoolInterpolator_Update_float_NiObjectNET_float(void)
+void NiBlendBoolInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBlendBoolInterpolator_Update
 
 // @f4 0x141c31950
-namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBlendBoolInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBlendBoolInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBlendBoolInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBlendBoolInterpolator_Update_NiColorA
 
 // @f4 0x141c31960
-namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBlendBoolInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBlendBoolInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBlendBoolInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBlendBoolInterpolator_Update_NiPoint3
 
 // @f4 0x141c31970
-namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBlendBoolInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBlendBoolInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBlendBoolInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBlendBoolInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c31980
-namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBlendBoolInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBlendBoolInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBlendBoolInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendBoolInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBlendBoolInterpolator_Update_NiQuaternion
 
 // @f4 0x142af14a0
 namespace ns_init_NiBlendBoolInterpolator_ms_RTTI {

@@ -1,11 +1,701 @@
 // Functions of Havok/animation/animation/mapper/hkaSkeletonMapper in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 #include <windows.h>
 #include <xmmintrin.h>
 #include <cstdint>
 #include <intrin.h>
-#include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "havok_base.h"
+
+// @f4 0x141873340
+namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    unsigned char m10; // +0x10
+};
+
+extern unsigned char hkaSkeletonMapper_vftable[];
+void hkaSkeletonMapperData_operator_assign(void*, void*);
+void hkaSkeletonMapperData_ctor(void*, void*);
+
+void* hkaSkeletonMapper_ctor(Object* apArg1, void* apArg2)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m0 = hkaSkeletonMapper_vftable;
+    hkaSkeletonMapperData_ctor(&apArg1->m10, apArg2);
+    hkaSkeletonMapperData_operator_assign(&apArg1->m10, apArg2);
+    return apArg1;
+}
+}   // namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData
+
+// @f4 0x141874120
+namespace ns_hkaSkeletonMapper_mapPoseLocalSpace {
+namespace hkaAnimationBinding
+{
+    enum BlendHint
+    {
+        BLEND_HINT_NONE = 0
+    };
+}
+
+class hkQsTransformf
+{
+public:
+    long long m_translation;
+    long long m_rotation;
+    long long m_scale;
+};
+
+class hkaSkeletonMapper
+{
+public:
+    void mapPoseLocalSpace(const hkQsTransformf* poseALocalSpace,
+                           hkQsTransformf* poseBLocalSpaceInOut,
+                           hkaAnimationBinding::BlendHint blendHint) const;
+    void mapPoseLocalSpace(const hkQsTransformf* poseALocalSpace,
+                           hkQsTransformf* poseBLocalSpaceInOut,
+                           const short* a, const short* b,
+                           hkaAnimationBinding::BlendHint blendHint,
+                           const float* c, float* d) const;
+};
+
+// src: PC_PDB_2019 0x141874120
+void hkaSkeletonMapper::mapPoseLocalSpace(const hkQsTransformf* poseALocalSpace,
+                                          hkQsTransformf* poseBLocalSpaceInOut,
+                                          hkaAnimationBinding::BlendHint blendHint) const
+{
+    mapPoseLocalSpace(poseALocalSpace, poseBLocalSpaceInOut,
+                      (const short*)0, (const short*)0, blendHint,
+                      (const float*)0, (float*)0);
+}
+}   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace
+
+// @f4 0x141874270
+namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkArray {
+class hkQsTransformf {
+public:
+    uint8_t pad[48];
+};
+
+struct hkContainerHeapAllocator {};
+
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <typename T, typename Allocator = hkContainerHeapAllocator>
+class hkArray : public hkArrayBase<T> {
+};
+
+class hkaAnimationBinding {
+public:
+    enum BlendHint {
+        NORMAL = 0,
+        ADDITIVE_DEPRECATED = 1,
+        ADDITIVE = 2
+    };
+};
+
+class hkReferencedObject {
+public:
+    uint8_t pad[16];
+};
+
+class hkaSkeletonMapperData {
+public:
+    uint8_t pad[176];
+};
+
+class hkaSkeletonMapper : public hkReferencedObject {
+public:
+    void mapPoseLocalSpace(
+        const hkQsTransformf* poseALocalSpaceOriginal,
+        hkQsTransformf* poseBLocalSpaceInOut,
+        const hkArray<short, hkContainerHeapAllocator>& partitionIndicesA,
+        hkaAnimationBinding::BlendHint blendHint,
+        bool mapToFullPose,
+        const float* weightsA,
+        float* weightsBOut) const;
+
+    hkaSkeletonMapperData m_mapping;
+
+private:
+    static void mapPoseLocalSpaceInternal(
+        const hkaSkeletonMapperData& mapping,
+        const hkQsTransformf* poseALocalSpaceOriginal,
+        hkQsTransformf* poseBLocalSpaceInOut,
+        const short* partitionIndicesA,
+        const short* partitionIndicesB,
+        const hkArray<short, hkContainerHeapAllocator>& partitionIndices,
+        hkaAnimationBinding::BlendHint blendHint,
+        bool mapToFullPose,
+        const float* weightsA,
+        float* weightsBOut);
+};
+
+// src: PC_PDB_2019 0x141874270
+void hkaSkeletonMapper::mapPoseLocalSpace(
+    const hkQsTransformf* poseALocalSpaceOriginal,
+    hkQsTransformf* poseBLocalSpaceInOut,
+    const hkArray<short, hkContainerHeapAllocator>& partitionIndicesA,
+    hkaAnimationBinding::BlendHint blendHint,
+    bool mapToFullPose,
+    const float* weightsA,
+    float* weightsBOut) const {
+    mapPoseLocalSpaceInternal(
+        m_mapping,
+        poseALocalSpaceOriginal,
+        poseBLocalSpaceInOut,
+        nullptr,
+        nullptr,
+        partitionIndicesA,
+        blendHint,
+        mapToFullPose,
+        weightsA,
+        weightsBOut);
+}
+}   // namespace ns_hkaSkeletonMapper_mapPoseLocalSpace_hkArray
+
+// @f4 0x1418742f0
+namespace ns_hkaSkeletonMapper_mapPose_hkaPose {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0xb4];
+    int mb4; // +0xb4
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct Object3
+{
+    void* m0; // +0x0
+};
+
+struct Object4
+{
+    void* m0; // +0x0
+};
+
+struct Object5
+{
+    void* m0; // +0x0
+};
+
+void hkaSkeletonMapper_mapPose_hkQsTransformf(Object*, void*, void*, void*, int);
+void hkaSkeletonMapper_mapPoseLocalSpace(Object*, void*, void*, int);
+Object3* hkaPose_getSyncedPoseLocalSpace(void*);
+Object2* hkaPose_getSyncedPoseModelSpace(void*, void*, void*, int);
+Object5* hkaPose_accessSyncedPoseLocalSpace(void*);
+Object4* hkaPose_accessSyncedPoseModelSpace(void*);
+
+void hkaSkeletonMapper_mapPose_hkaPose(Object* apArg1, void* apArg2, void* apArg3, int apArg4)
+{
+    if (apArg1->mb4 == 0)
+    {
+        Object2* result = (Object2*)(hkaPose_getSyncedPoseModelSpace(apArg2, apArg2, apArg3, apArg4));
+        void* value2 = result->m0;
+        Object3* result2 = (Object3*)hkaPose_getSyncedPoseLocalSpace(apArg3);
+        void* value4 = result2->m0;
+        Object4* result3 = (Object4*)hkaPose_accessSyncedPoseModelSpace(apArg3);
+        hkaSkeletonMapper_mapPose_hkQsTransformf(apArg1, value2, value4, result3->m0, apArg4);
+    }
+    else
+    {
+        if (apArg1->mb4 == 1)
+        {
+            Object3* result5 = (Object3*)hkaPose_getSyncedPoseLocalSpace(apArg2);
+            void* value8 = result5->m0;
+            Object5* result6 = (Object5*)hkaPose_accessSyncedPoseLocalSpace(apArg3);
+            hkaSkeletonMapper_mapPoseLocalSpace(apArg1, value8, result6->m0, 0);
+        }
+    }
+}
+}   // namespace ns_hkaSkeletonMapper_mapPose_hkaPose
+
+// @f4 0x1418743a0
+namespace ns_hkaSkeletonMapper_mapExtractedMotion {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x80];
+    unsigned char m80; // +0x80
+    uint8_t pad81[0x33];
+    int mb4; // +0xb4
+};
+
+void hkaSkeletonMapper_setMulWithScaling(int, void*, void*, void*);
+
+void hkaSkeletonMapper_mapExtractedMotion(Object* apArg1, void* apArg2, void* apArg3)
+{
+    hkaSkeletonMapper_setMulWithScaling(apArg1->mb4, apArg3, &apArg1->m80, apArg2);
+}
+}   // namespace ns_hkaSkeletonMapper_mapExtractedMotion
+
+// @f4 0x1418747c0
+namespace ns_hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose {
+void hkaSkeletonMapper_combineSparsePoseWithFullPose();
+
+void hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose(void)
+{
+    hkaSkeletonMapper_combineSparsePoseWithFullPose();
+    return;
+}
+}   // namespace ns_hkaSkeletonMapper_combinedPoseFromAdditivePoseAndReferencePose
+
+// @f4 0x1418747d0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hkaSkeletonMapper_additivePoseFromCombinedPoseAndReferencePose {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define g_vectorfConstants g_vectorfConstants_2
+
+class hkaAnimationBinding {
+public:
+    enum BlendHint { NORMAL = 0, ADDITIVE_DEPRECATED = 1, ADDITIVE = 2 };
+};
+
+class hkaSkeletonMapper {
+public:
+    static void combineSparsePoseWithFullPose(const hkQsTransformf* combinedPose, const hkQsTransformf* referencePose,
+                                              const hkInt16* boneToTrackIndices, int startBoneIndex, int numBones,
+                                              hkaAnimationBinding::BlendHint additiveHint, hkQsTransformf* poseOut);
+    static void additivePoseFromCombinedPoseAndReferencePose(const hkQsTransformf* combinedPose,
+                                                             const hkQsTransformf* referencePose,
+                                                             const hkInt16* boneToTrackIndices, int startBoneIndex,
+                                                             int numBones, hkaAnimationBinding::BlendHint additiveHint,
+                                                             hkQsTransformf* additivePoseOut);
+};
+
+// src: PC_PDB_2019 0x1418747d0
+void hkaSkeletonMapper::additivePoseFromCombinedPoseAndReferencePose(const hkQsTransformf* combinedPose,
+                                                                     const hkQsTransformf* referencePose,
+                                                                     const hkInt16* boneToTrackIndices,
+                                                                     int startBoneIndex, int numBones,
+                                                                     hkaAnimationBinding::BlendHint additiveHint,
+                                                                     hkQsTransformf* additivePoseOut) {
+    hkQsTransformf* inverseReference = hkAllocateStack<hkQsTransformf>(numBones);
+    for (int i = 0; i < numBones; i++) {
+        const hkQsTransformf& reference = referencePose[startBoneIndex + i];
+        hkQsTransformf& inverse = inverseReference[i];
+        hkVector4f& translation = inverse.m_translation;
+        translation.setRotatedInverseDir(reference.m_rotation, reference.m_translation);
+        translation.setNeg<4>(translation);
+        inverse.m_rotation.setInverse(reference.m_rotation);
+        inverse.m_scale.setReciprocal(reference.m_scale);
+        inverse.m_scale.zeroComponent<3>();
+    }
+    combineSparsePoseWithFullPose(combinedPose, inverseReference, boneToTrackIndices, 0, numBones, additiveHint,
+                                  additivePoseOut);
+    hkDeallocateStack(inverseReference, numBones);
+}
+}   // namespace ns_hkaSkeletonMapper_additivePoseFromCombinedPoseAndReferencePose
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x1418749d0
+namespace ns_hkaSkeletonMapper_combineSparsePoseWithFullPose {
+// src: PC_PDB_2019 0x1418749d0
+// The animation classes below are minimal stand-ins for the types this unit
+// needs; only the members and signatures used here are declared.
+
+namespace hkaAnimationBinding
+{
+    enum BlendHint
+    {
+        BLEND_HINT_NONE = 0,
+        BLEND_HINT_ADDITIVE = 1,
+        BLEND_HINT_ADDITIVE_SEQUENTIAL = 2
+    };
+}
+
+class hkaAdditiveAnimationUtility
+{
+public:
+    static void applyAdditiveTransform(hkQsTransformf const& reference,
+                                       hkQsTransformf const& delta,
+                                       hkaAnimationBinding::BlendHint hint,
+                                       hkQsTransformf& result);
+};
+
+class hkaSkeletonMapper
+{
+public:
+    static void combineSparsePoseWithFullPose(
+        hkQsTransformf const* sparsePose,
+        hkQsTransformf const* fullPose,
+        short const* sparsePoseBoneToTrackIndices,
+        int startBoneIndex,
+        int numBones,
+        hkaAnimationBinding::BlendHint additiveHint,
+        hkQsTransformf* sparseMulFull_sparseOut);
+};
+
+void hkaSkeletonMapper::combineSparsePoseWithFullPose(
+    hkQsTransformf const* sparsePose,
+    hkQsTransformf const* fullPose,
+    short const* sparsePoseBoneToTrackIndices,
+    int startBoneIndex,
+    int numBones,
+    hkaAnimationBinding::BlendHint additiveHint,
+    hkQsTransformf* sparseMulFull_sparseOut)
+{
+    if (!sparsePoseBoneToTrackIndices)
+    {
+        for (int i = 0; i < numBones; ++i)
+        {
+            hkaAdditiveAnimationUtility::applyAdditiveTransform(
+                fullPose[startBoneIndex + i], sparsePose[i], additiveHint,
+                sparseMulFull_sparseOut[i]);
+        }
+    }
+    else
+    {
+        hkQsTransformf trackTransform;
+        for (int i = 0; i < numBones; ++i)
+        {
+            const short index = sparsePoseBoneToTrackIndices[i];
+            if (index >= 0)
+            {
+                trackTransform = sparsePose[index];
+                hkaAdditiveAnimationUtility::applyAdditiveTransform(
+                    fullPose[i], trackTransform, additiveHint,
+                    sparseMulFull_sparseOut[index]);
+            }
+        }
+    }
+}
+}   // namespace ns_hkaSkeletonMapper_combineSparsePoseWithFullPose
+
+// @f4 0x1418753e0
+namespace ns_hkaSkeletonMapper_checkTransform {
+// src: PC_PDB_2019 0x1418753e0
+class hkaSkeletonMapperData
+{
+public:
+    enum MappingType : int;
+};
+
+// src: PC_PDB_2019 0x1418753e0
+class hkaSkeletonMapper
+{
+public:
+    static bool checkTransform(hkaSkeletonMapperData::MappingType type, const hkQsTransformf& q);
+};
+
+extern "C" const float real_3a83126f;
+
+// src: PC_PDB_2019 0x1418753e0
+bool hkaSkeletonMapper::checkTransform(hkaSkeletonMapperData::MappingType, const hkQsTransformf& q)
+{
+    if (!q.getRotation().isOk(real_3a83126f))
+        return false;
+
+    if (!q.getTranslation().isOk<3>())
+        return false;
+
+    const hkQuadFloat32& scale = q.getScale().getQuad();
+    const hkUint8 xyzMask = hkVector4ComparisonMask::MASK_XYZ;
+    const hkUint8 ordered =
+        static_cast<hkUint8>(_mm_movemask_ps(_mm_cmpord_ps(scale, scale)) & xyzMask);
+    const hkBool32 scaleIsOk = ordered == xyzMask;
+    return scaleIsOk;
+}
+}   // namespace ns_hkaSkeletonMapper_checkTransform
+
+// @f4 0x141876e40
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaSkeletonMapper_setMulWithScaling {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// Layout header for hkaSkeletonMapper::setMulWithScaling (0x141876e40, 158 bytes). Inline this text into the source; keep the shared include.
+//
+// decorated:  ?setMulWithScaling@hkaSkeletonMapper@@CAXW4MappingType@hkaSkeletonMapperData@@AEAVhkQsTransformf@@AEBV4@2@Z
+// signature:  private: static void __cdecl hkaSkeletonMapper::setMulWithScaling(enum hkaSkeletonMapperData::MappingType,class hkQsTransformf &,class hkQsTransformf const &,class hkQsTransformf const &)
+// params:     hkaSkeletonMapperData::MappingType type, hkQsTransformf & dst, hkQsTransformf const & map, hkQsTransformf const & src
+// locals:     (none)  (names only: the PDB facts carry no local types)
+// inlined:    (none recorded)
+// lines:      7 statement groups from the dev PDB line table (1.10.155 rva 0x1876e30, identical)
+//   +0x00..+0x03 hkaskeletonmapper.cpp:1106  1 ins
+//   +0x04..+0x17 hkaskeletonmapper.cpp:1110  5 ins
+//   +0x18..+0x8b hkaskeletonmapper.cpp:1113  34 ins
+//   +0x8c..+0x90 hkaskeletonmapper.cpp:1116  1 ins
+//   +0x91..+0x94 hkaskeletonmapper.cpp:1117  1 ins
+//   +0x95..+0x98 hkaskeletonmapper.cpp:1116  1 ins
+//   +0x99..+0x9d hkaskeletonmapper.cpp:1117  2 ins
+//   statement order: 1106 1110 1113 1116 1117 1116 1117
+// NOTE:       hkArray growth: the prelude's pushBack/reserve name hkContainerHeapAllocator::s_alloc (game: hkContainerHeapAllocator_s_alloc). On 2026-11-28
+//             the checker showed that lea as an unnamed [rip] row with s_alloc, with extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc
+//             and with a byte-array cast alike (one row each time); pushBack and an explicit _reserveMore + pushBackUnchecked gave the same code.
+//             Index with a[(int)i] (operator[]), not a.begin()[i]: on 141755c00 begin() moved the address math (5 rows -> 15).
+// object:     hkaSkeletonMapper.obj  (module hkaSkeletonMapper.obj, compiler 17.0.61030.0, build_diff identical, tier high)
+// source:     Havok/Animation/Animation/Mapper/hkaSkeletonMapper.cpp
+// flags:      -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuAnimation/Animation/hkaAnimation.h -Gd -TP
+// NOTE:       this unit is /fp:fast WITHOUT /EHsc (no C++ exception handling): check with those flags
+// defines:    _WINDOWS WIN32 _WIN32 NDEBUG _LIB _ALLOW_ITERATOR_DEBUG_LEVEL_MISMATCH HK_DISABLE_MATH_CONSTRUCTORS HK_DISABLE_OLD_VECTOR4_INTERFACE HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS HK_ANIMATION_BUILD _UNICODE UNICODE
+// class hdr:  havok/source/animation/animation/mapper/hkaskeletonmapper.h:23
+// types:      9 defined here, 1 forward-declared, 1 enums
+// enums:      hkaSkeletonMapperData::MappingType (no class record: taken as enums, 4 bytes; enumerators not in the facts)
+// Every field below is at its PDB offset; the checks at the end generate no code.
+
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkLocalFrame;
+class hkaBone;
+class hkaSkeleton;
+class hkaSkeletonMapper;
+class hkaSkeletonMapperData;
+// havok/source/animation/animation/mapper/hkaskeletonmapperdata.h:23  (size 0xb0)
+class hkaSkeletonMapperData
+{
+public:
+    struct ChainMapping;
+    struct PartitionMappingRange;
+    struct SimpleMapping;
+    enum MappingType {};   // enumerators are not in the PDB facts
+    // havok/source/animation/animation/mapper/hkaskeletonmapperdata.h:103  (size 0x8)
+    struct PartitionMappingRange
+    {
+        int m_startMappingIndex;   // 0x0
+        int m_numMappings;   // 0x4
+    };
+    // havok/source/animation/animation/mapper/hkaskeletonmapperdata.h:41  (size 0x40)
+    struct SimpleMapping
+    {
+        short m_boneA;   // 0x0
+        short m_boneB;   // 0x2
+        hkQsTransformf m_aFromBTransform;   // 0x10
+    };
+    // havok/source/animation/animation/mapper/hkaskeletonmapperdata.h:66  (size 0x70)
+    struct ChainMapping
+    {
+        short m_startBoneA;   // 0x0
+        short m_endBoneA;   // 0x2
+        short m_startBoneB;   // 0x4
+        short m_endBoneB;   // 0x6
+        hkQsTransformf m_startAFromBTransform;   // 0x10
+        hkQsTransformf m_endAFromBTransform;   // 0x40
+    };
+    hkRefPtr<hkaSkeleton const > m_skeletonA;   // 0x0
+    hkRefPtr<hkaSkeleton const > m_skeletonB;   // 0x8
+    hkArray<short,hkContainerHeapAllocator> m_partitionMap;   // 0x10
+    hkArray<hkaSkeletonMapperData::PartitionMappingRange,hkContainerHeapAllocator> m_simpleMappingPartitionRanges;   // 0x20
+    hkArray<hkaSkeletonMapperData::PartitionMappingRange,hkContainerHeapAllocator> m_chainMappingPartitionRanges;   // 0x30
+    hkArray<hkaSkeletonMapperData::SimpleMapping,hkContainerHeapAllocator> m_simpleMappings;   // 0x40
+    hkArray<hkaSkeletonMapperData::ChainMapping,hkContainerHeapAllocator> m_chainMappings;   // 0x50
+    hkArray<short,hkContainerHeapAllocator> m_unmappedBones;   // 0x60
+    hkQsTransformf m_extractedMotionMapping;   // 0x70
+    hkBool m_keepUnmappedLocal;   // 0xa0
+    hkEnum<hkaSkeletonMapperData::MappingType,int> m_mappingType;   // 0xa4
+};
+// havok/source/animation/animation/mapper/hkaskeletonmapper.h:23  (size 0xc0)
+class hkaSkeletonMapper : public hkReferencedObject
+{
+public:
+private:
+    static void setMulWithScaling(hkaSkeletonMapperData::MappingType type, hkQsTransformf & dst, hkQsTransformf const & map, hkQsTransformf const & src);   // the target
+public:
+    hkaSkeletonMapperData m_mapping;   // 0x10
+};
+// havok/source/animation/animation/rig/hkaskeleton.h:29  (size 0x88)
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone;
+    struct Partition;
+    // havok/source/animation/animation/rig/hkaskeleton.h:41  (size 0x10)
+    struct LocalFrameOnBone
+    {
+        hkRefPtr<hkLocalFrame> m_localFrame;   // 0x0
+        short m_boneIndex;   // 0x8
+    };
+    // havok/source/animation/animation/rig/hkaskeleton.h:57  (size 0x10)
+    struct Partition
+    {
+        hkStringPtr m_name;   // 0x0
+        short m_startBoneIndex;   // 0x8
+        short m_numBones;   // 0xa
+    };
+    hkStringPtr m_name;   // 0x10
+    hkArray<short,hkContainerHeapAllocator> m_parentIndices;   // 0x18
+    hkArray<hkaBone,hkContainerHeapAllocator> m_bones;   // 0x28
+    hkArray<hkQsTransformf,hkContainerHeapAllocator> m_referencePose;   // 0x38
+    hkArray<float,hkContainerHeapAllocator> m_referenceFloats;   // 0x48
+    hkArray<hkStringPtr,hkContainerHeapAllocator> m_floatSlots;   // 0x58
+    hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator> m_localFrames;   // 0x68
+    hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator> m_partitions;   // 0x78
+};
+// havok/source/animation/animation/rig/hkabone.h:17  (size 0x10)
+class hkaBone
+{
+public:
+    hkStringPtr m_name;   // 0x0
+    hkBool m_lockTranslation;   // 0x8
+};
+
+// Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.
+typedef hkaSkeletonMapper hkl_t0;
+typedef char hkl_size0[sizeof(hkl_t0) == 192 ? 1 : -1];
+typedef char hkl_off0_m_mapping[offsetof(hkl_t0, m_mapping) == 16 ? 1 : -1];
+typedef hkaSkeletonMapperData hkl_t1;
+typedef char hkl_size1[sizeof(hkl_t1) == 176 ? 1 : -1];
+typedef char hkl_off1_m_skeletonA[offsetof(hkl_t1, m_skeletonA) == 0 ? 1 : -1];
+typedef char hkl_off1_m_skeletonB[offsetof(hkl_t1, m_skeletonB) == 8 ? 1 : -1];
+typedef char hkl_off1_m_partitionMap[offsetof(hkl_t1, m_partitionMap) == 16 ? 1 : -1];
+typedef char hkl_off1_m_simpleMappingPartitionRanges[offsetof(hkl_t1, m_simpleMappingPartitionRanges) == 32 ? 1 : -1];
+typedef char hkl_off1_m_chainMappingPartitionRanges[offsetof(hkl_t1, m_chainMappingPartitionRanges) == 48 ? 1 : -1];
+typedef char hkl_off1_m_simpleMappings[offsetof(hkl_t1, m_simpleMappings) == 64 ? 1 : -1];
+typedef char hkl_off1_m_chainMappings[offsetof(hkl_t1, m_chainMappings) == 80 ? 1 : -1];
+typedef char hkl_off1_m_unmappedBones[offsetof(hkl_t1, m_unmappedBones) == 96 ? 1 : -1];
+typedef char hkl_off1_m_extractedMotionMapping[offsetof(hkl_t1, m_extractedMotionMapping) == 112 ? 1 : -1];
+typedef char hkl_off1_m_keepUnmappedLocal[offsetof(hkl_t1, m_keepUnmappedLocal) == 160 ? 1 : -1];
+typedef char hkl_off1_m_mappingType[offsetof(hkl_t1, m_mappingType) == 164 ? 1 : -1];
+typedef hkaSkeleton hkl_t2;
+typedef char hkl_size2[sizeof(hkl_t2) == 136 ? 1 : -1];
+typedef char hkl_off2_m_name[offsetof(hkl_t2, m_name) == 16 ? 1 : -1];
+typedef char hkl_off2_m_parentIndices[offsetof(hkl_t2, m_parentIndices) == 24 ? 1 : -1];
+typedef char hkl_off2_m_bones[offsetof(hkl_t2, m_bones) == 40 ? 1 : -1];
+typedef char hkl_off2_m_referencePose[offsetof(hkl_t2, m_referencePose) == 56 ? 1 : -1];
+typedef char hkl_off2_m_referenceFloats[offsetof(hkl_t2, m_referenceFloats) == 72 ? 1 : -1];
+typedef char hkl_off2_m_floatSlots[offsetof(hkl_t2, m_floatSlots) == 88 ? 1 : -1];
+typedef char hkl_off2_m_localFrames[offsetof(hkl_t2, m_localFrames) == 104 ? 1 : -1];
+typedef char hkl_off2_m_partitions[offsetof(hkl_t2, m_partitions) == 120 ? 1 : -1];
+typedef hkaBone hkl_t3;
+typedef char hkl_size3[sizeof(hkl_t3) == 16 ? 1 : -1];
+typedef char hkl_off3_m_name[offsetof(hkl_t3, m_name) == 0 ? 1 : -1];
+typedef char hkl_off3_m_lockTranslation[offsetof(hkl_t3, m_lockTranslation) == 8 ? 1 : -1];
+typedef hkaSkeleton::LocalFrameOnBone hkl_t4;
+typedef char hkl_size4[sizeof(hkl_t4) == 16 ? 1 : -1];
+typedef char hkl_off4_m_localFrame[offsetof(hkl_t4, m_localFrame) == 0 ? 1 : -1];
+typedef char hkl_off4_m_boneIndex[offsetof(hkl_t4, m_boneIndex) == 8 ? 1 : -1];
+typedef hkaSkeleton::Partition hkl_t5;
+typedef char hkl_size5[sizeof(hkl_t5) == 16 ? 1 : -1];
+typedef char hkl_off5_m_name[offsetof(hkl_t5, m_name) == 0 ? 1 : -1];
+typedef char hkl_off5_m_startBoneIndex[offsetof(hkl_t5, m_startBoneIndex) == 8 ? 1 : -1];
+typedef char hkl_off5_m_numBones[offsetof(hkl_t5, m_numBones) == 10 ? 1 : -1];
+typedef hkaSkeletonMapperData::PartitionMappingRange hkl_t6;
+typedef char hkl_size6[sizeof(hkl_t6) == 8 ? 1 : -1];
+typedef char hkl_off6_m_startMappingIndex[offsetof(hkl_t6, m_startMappingIndex) == 0 ? 1 : -1];
+typedef char hkl_off6_m_numMappings[offsetof(hkl_t6, m_numMappings) == 4 ? 1 : -1];
+typedef hkaSkeletonMapperData::SimpleMapping hkl_t7;
+typedef char hkl_size7[sizeof(hkl_t7) == 64 ? 1 : -1];
+typedef char hkl_off7_m_boneA[offsetof(hkl_t7, m_boneA) == 0 ? 1 : -1];
+typedef char hkl_off7_m_boneB[offsetof(hkl_t7, m_boneB) == 2 ? 1 : -1];
+typedef char hkl_off7_m_aFromBTransform[offsetof(hkl_t7, m_aFromBTransform) == 16 ? 1 : -1];
+typedef hkaSkeletonMapperData::ChainMapping hkl_t8;
+typedef char hkl_size8[sizeof(hkl_t8) == 112 ? 1 : -1];
+typedef char hkl_off8_m_startBoneA[offsetof(hkl_t8, m_startBoneA) == 0 ? 1 : -1];
+typedef char hkl_off8_m_endBoneA[offsetof(hkl_t8, m_endBoneA) == 2 ? 1 : -1];
+typedef char hkl_off8_m_startBoneB[offsetof(hkl_t8, m_startBoneB) == 4 ? 1 : -1];
+typedef char hkl_off8_m_endBoneB[offsetof(hkl_t8, m_endBoneB) == 6 ? 1 : -1];
+typedef char hkl_off8_m_startAFromBTransform[offsetof(hkl_t8, m_startAFromBTransform) == 16 ? 1 : -1];
+typedef char hkl_off8_m_endAFromBTransform[offsetof(hkl_t8, m_endAFromBTransform) == 64 ? 1 : -1];
+
+void hkaSkeletonMapper::setMulWithScaling(hkaSkeletonMapperData::MappingType type, hkQsTransformf& dst, const hkQsTransformf& map, const hkQsTransformf& src)
+{
+	dst.m_translation.setAddMul(map.m_translation, src.m_translation, map.m_scale);
+	dst.m_rotation.setMul(map.m_rotation, src.m_rotation);
+	dst.m_scale = src.m_scale;
+}
+
+}   // namespace ns_hkaSkeletonMapper_setMulWithScaling
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141876ef0
+namespace ns_normalize3TwoAtOnce {
+// src: PC_PDB_2019 0x141876ef0
+// Normalizes two vectors (xyz) with one inverse square root.
+void normalize3TwoAtOnce(hkVector4f& a, hkVector4f& b)
+{
+	hkVector4f lenSq;
+	lenSq.setAll(a.lengthSquared<3>());
+	lenSq.setXYZ_W(lenSq, b.lengthSquared<3>());
+	hkVector4f invLen;
+	invLen.setSqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>(lenSq);
+	a.mul(invLen.getComponent<0>());
+	b.mul(invLen.getComponent<3>());
+}
+}   // namespace ns_normalize3TwoAtOnce
+
+// @f4 0x141876f90
+namespace ns_getBoneIndexFromPartition {
+// src: PDB 1.10.155 (names and layouts of this function and its classes)
+
+int getBoneIndexFromPartition(bool mapToFullPose, int boneIndex, int partitionStartIndex, int offset)
+{
+    if (mapToFullPose)
+        return boneIndex;
+    return offset + boneIndex - partitionStartIndex;
+}
+}   // namespace ns_getBoneIndexFromPartition
+
+// @f4 0x141876fb0
+namespace ns_hkMath_max2_short_short {
+namespace hkMath {
+
+// Returns the larger of the two values, converted to the first argument's type.
+template <typename T1, typename T2> T1 max2(T1 x, T2 y) // src: PC_PDB_2019 0x141876fb0
+{
+    return x > y ? x : static_cast<T1>(y);
+}
+
+template short max2<short, short>(short x, short y);
+
+} // namespace hkMath
+}   // namespace ns_hkMath_max2_short_short
+
+// @f4 0x141876fc0
+namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping {
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+struct ChainMapping
+{
+    uint8_t unknown000[0x70];
+};
+
+struct hkMemoryAllocator
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void* unknown018(int& size);
+};
+
+ChainMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping(hkMemoryAllocator* object, int& size)
+{
+    int bytes = size * 0x70;
+    void* memory = object->unknown018(bytes);
+    size = bytes / 0x70;
+    return static_cast<ChainMapping*>(memory);
+}
+}   // namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping
 
 // @f4 0x141877010
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange {
@@ -328,8 +1018,81 @@ void hkaSkeletonMapper_operator_delete(GameObject* object, uint64_t index)
 }
 }   // namespace ns_hkaSkeletonMapper_operator_delete
 
+// @f4 0x1418773e0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkArray_operator_assign_ChainMapping {
+// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+
+class hkaSkeletonMapperData
+{
+public:
+    struct ChainMapping
+    {
+        short m_startBoneA;
+        short m_endBoneA;
+        short m_startBoneB;
+        short m_endBoneB;
+        hkQsTransformf m_startAFromBTransform;
+        hkQsTransformf m_endAFromBTransform;
+    };
+};
+
+struct ChainMappingArray : hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>
+{
+    int getCapFlags() const { return static_cast<int>(m_capacityAndFlags); }
+    void setCapFlags(int v) { m_capacityAndFlags = v; }
+    int getSizeVal() const { return static_cast<uint32_t>(m_size); }
+    void setSizeVal(int v) { m_size = v; }
+    hkaSkeletonMapperData::ChainMapping* getDataPtr() { return m_data; }
+    const hkaSkeletonMapperData::ChainMapping* getDataPtr() const { return m_data; }
+    void setDataPtr(hkaSkeletonMapperData::ChainMapping* p) { m_data = p; }
+};
+
+// src: PC_PDB_2019 0x1418773e0
+hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>& hkArray_operator_assign_hkaSkeletonMapperData(
+    hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>* self,
+    const hkArray<hkaSkeletonMapperData::ChainMapping, hkContainerHeapAllocator>& a)
+{
+    ChainMappingArray* dstArr = static_cast<ChainMappingArray*>(self);
+    int capAndFlags = dstArr->getCapFlags();
+    const ChainMappingArray& srcArr = static_cast<const ChainMappingArray&>(a);
+    int cap = 0x3fffffff & capAndFlags;
+    if (cap < srcArr.getSizeVal())
+    {
+        hkMemoryAllocator& alloc = hkContainerHeapAllocator::s_alloc;
+        if ((capAndFlags & static_cast<int>(0x80000000)) == 0)
+        {
+            alloc.bufFree(dstArr->getDataPtr(), cap * static_cast<int>(sizeof(hkaSkeletonMapperData::ChainMapping)));
+        }
+        int reqBytes = srcArr.getSizeVal() * static_cast<int>(sizeof(hkaSkeletonMapperData::ChainMapping));
+        dstArr->setDataPtr(static_cast<hkaSkeletonMapperData::ChainMapping*>(alloc.bufAlloc(reqBytes)));
+        dstArr->setCapFlags(reqBytes / static_cast<int>(sizeof(hkaSkeletonMapperData::ChainMapping)));
+    }
+    int n = srcArr.getSizeVal();
+    dstArr->setSizeVal(n);
+    const hkaSkeletonMapperData::ChainMapping* src = srcArr.getDataPtr();
+    hkaSkeletonMapperData::ChainMapping* dst = dstArr->getDataPtr();
+    for (int i = 0; n > i; ++i)
+    {
+        hkaSkeletonMapperData::ChainMapping& d = dst[i];
+        const hkaSkeletonMapperData::ChainMapping& s = src[i];
+        d.m_startBoneA = s.m_startBoneA;
+        d.m_endBoneA = s.m_endBoneA;
+        d.m_startBoneB = s.m_startBoneB;
+        d.m_endBoneB = s.m_endBoneB;
+        dst[i].m_startAFromBTransform = src[i].m_startAFromBTransform;
+        dst[i].m_endAFromBTransform = src[i].m_endAFromBTransform;
+    }
+    return *self;
+}
+}   // namespace ns_hkArray_operator_assign_ChainMapping
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x141877510
-namespace ns_hkArray_operator_assign_hkaSkeletonMapper_2 {
+namespace ns_hkArray_operator_assign_PartitionMappingRange {
 struct hkMemoryAllocator {
     virtual void f00();
     virtual void f08();
@@ -370,10 +1133,10 @@ hkArray& hkArray::operator=(const hkArray& a) {
     }
     return *this;
 }
-}   // namespace ns_hkArray_operator_assign_hkaSkeletonMapper_2
+}   // namespace ns_hkArray_operator_assign_PartitionMappingRange
 
 // @f4 0x1418775c0
-namespace ns_hkArray_operator_assign_hkaSkeletonMapper_3 {
+namespace ns_hkArray_operator_assign_SimpleMapping {
 struct hkMemoryAllocator
 {
     virtual ~hkMemoryAllocator() = 0;
@@ -467,7 +1230,7 @@ hkArray<hkaSkeletonMapperData::SimpleMapping, hkContainerHeapAllocator>::operato
     }
     return *this;
 }
-}   // namespace ns_hkArray_operator_assign_hkaSkeletonMapper_3
+}   // namespace ns_hkArray_operator_assign_SimpleMapping
 
 // @f4 0x1418776a0
 namespace ns_hkRefPtr_hkaSkeleton_operator_assign_hkaSkeletonMapper {
@@ -670,7 +1433,7 @@ struct EntryArray
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-void hkStringPtr_ctor_hkStringPtr(void*,void*);
+void hkStringPtr_ctor_2(void*,void*);
 
 void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* lock, const Object* entry)
 {
@@ -680,7 +1443,7 @@ void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* lock, c
     Object* slot = &array->data[array->size];
     if (slot != 0)
     {
-        hkStringPtr_ctor_hkStringPtr((void*)slot, (void*)entry);
+        hkStringPtr_ctor_2((void*)slot, (void*)entry);
         slot->unk08 = entry->unk08;
         slot->unk0a = entry->unk0a;
     }
@@ -690,7 +1453,7 @@ void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* lock, c
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_pushBack
 
 // @f4 0x141877e50
-namespace ns_hkArrayBase_short_setSize_hkMemoryAllocator_int_short {
+namespace ns_hkArrayBase_short_setSize_hkaSkeletonMapper {
 // Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
 // to every operation that allocates or frees.
 
@@ -897,4 +1660,413 @@ void hkArrayBase<short>::_setSize(hkMemoryAllocator& alloc, int n, short const& 
     hkArrayUtil::constructWithCopy<short>(m_data + m_size, n - m_size, fill);
     m_size = n;
 }
-}   // namespace ns_hkArrayBase_short_setSize_hkMemoryAllocator_int_short
+}   // namespace ns_hkArrayBase_short_setSize_hkaSkeletonMapper
+
+// @f4 0x141878000
+namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_copyFromArray {
+typedef int16_t hkInt16;
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+
+    template<typename T>
+    T* _bufAlloc(int& reqNumInOut)
+    {
+        const int SIZE_ELEM = sizeof(T);
+        int n = reqNumInOut * SIZE_ELEM;
+        void* p = bufAlloc(n);
+        reqNumInOut = n / SIZE_ELEM;
+        return static_cast<T*>(p);
+    }
+};
+
+namespace hkTrait
+{
+    template<bool B>
+    struct TraitBool
+    {
+    };
+}
+
+class hkVector4f
+{
+public:
+    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+
+    __m128 m_quad;
+};
+
+class hkQuaternionf
+{
+public:
+    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
+
+    hkVector4f m_vec;
+};
+
+class hkQsTransformf
+{
+public:
+    hkVector4f m_translation;
+    hkQuaternionf m_rotation;
+    hkVector4f m_scale;
+};
+
+class hkaSkeletonMapperData
+{
+public:
+    struct ChainMapping
+    {
+        hkInt16 m_startBoneA;
+        hkInt16 m_endBoneA;
+        hkInt16 m_startBoneB;
+        hkInt16 m_endBoneB;
+        hkQsTransformf m_startAFromBTransform;
+        hkQsTransformf m_endAFromBTransform;
+    };
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    int getSize() const { return m_size; }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    // (Havok declares this HK_FORCE_INLINE.)
+    static __forceinline void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            dst[i] = src[i];
+        }
+    }
+
+protected:
+    // Assigns a's elements (plain-data version): reallocates exactly when the capacity is too small, then copies.
+    // src: PC_PDB_2019 0x141878000
+    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<true>)
+    {
+        if (getCapacity() < a.getSize())
+        {
+            if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+                alloc.bufFree(m_data, getCapacity() * int(sizeof(T)));
+            int n = a.getSize();
+            m_data = alloc._bufAlloc<T>(n);
+            m_capacityAndFlags = n;
+        }
+        m_size = a.getSize();
+        copy(m_data, a.m_data, m_size);
+        return *this;
+    }
+
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template hkArrayBase<hkaSkeletonMapperData::ChainMapping>& hkArrayBase<hkaSkeletonMapperData::ChainMapping>::copyFromArray(
+    hkMemoryAllocator& alloc, const hkArrayBase<hkaSkeletonMapperData::ChainMapping>& a, hkTrait::TraitBool<true>);
+}   // namespace ns_hkArrayBase_hkaSkeletonMapperData_ChainMapping_copyFromArray
+
+// @f4 0x141878130
+namespace ns_hkArrayBase_hkaSkeletonMapperData_PartitionMappingRange_copyFromArray {
+// hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>::copyFromArray
+// src: PDB 1.10.155
+
+class hkMemoryAllocator
+{
+public:
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* memory, int numBytes) = 0;
+    virtual void* blockRealloc(void* memory, int numBytes) = 0;
+    virtual void* bufAlloc(int& numBytes) = 0;
+    virtual void bufFree(void* memory, int numBytes) = 0;
+};
+
+struct hkaSkeletonMapperData
+{
+    struct PartitionMappingRange
+    {
+        int partitionIndex;
+        int rangeIndex;
+    };
+};
+
+template <typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        ELEMENT_SIZE = sizeof(T)
+    };
+
+    hkArrayBase& copyFromArray(hkMemoryAllocator* allocator, const hkArrayBase& array);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <typename T>
+hkArrayBase<T>& hkArrayBase<T>::copyFromArray(hkMemoryAllocator* allocator, const hkArrayBase& array)
+{
+    int capacity = m_capacityAndFlags & CAPACITY_MASK;
+    if (capacity < array.m_size)
+    {
+        if (m_capacityAndFlags >= 0)
+        {
+            allocator->bufFree(m_data, capacity * ELEMENT_SIZE);
+        }
+
+        int numBytes = array.m_size * ELEMENT_SIZE;
+        m_data = static_cast<T*>(allocator->bufAlloc(numBytes));
+        m_capacityAndFlags = numBytes / ELEMENT_SIZE;
+    }
+
+    int count = array.m_size;
+    m_size = count;
+    T* dst = m_data;
+    const T* src = array.m_data;
+    for (int i = 0; i < count; ++i)
+    {
+        dst[i] = src[i];
+    }
+    return *this;
+}
+
+template class hkArrayBase<hkaSkeletonMapperData::PartitionMappingRange>;
+}   // namespace ns_hkArrayBase_hkaSkeletonMapperData_PartitionMappingRange_copyFromArray
+
+// @f4 0x1418781f0
+namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray {
+// src: PDB 1.10.155
+
+struct hkTrait {
+    template <bool B> struct TraitBool {};
+};
+
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+struct hkVector4f {
+    __m128 m_quad;
+    __forceinline hkVector4f& operator=(const hkVector4f& o) { m_quad = o.m_quad; return *this; }
+};
+
+class __declspec(align(16)) hkQsTransformf {
+public:
+    hkVector4f m_translation;
+    hkVector4f m_rotation;
+    hkVector4f m_scale;
+    __forceinline hkQsTransformf& operator=(const hkQsTransformf& o) {
+        m_translation = o.m_translation;
+        m_rotation = o.m_rotation;
+        m_scale = o.m_scale;
+        return *this;
+    }
+};
+
+struct hkaSkeletonMapperData {
+    struct __declspec(align(16)) SimpleMapping {
+        int16_t m_boneA;
+        int16_t m_boneB;
+        hkQsTransformf m_aFromBTransform;
+    };
+};
+
+template <class T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    hkArrayBase<T>& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTrait::TraitBool<true>);
+};
+
+template <>
+hkArrayBase<hkaSkeletonMapperData::SimpleMapping>& hkArrayBase<hkaSkeletonMapperData::SimpleMapping>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkaSkeletonMapperData::SimpleMapping>& a, hkTrait::TraitBool<true>) {
+    int oldCap = getCapacity();
+    if (oldCap < a.m_size) {
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            alloc.bufFree(m_data, oldCap * static_cast<int>(sizeof(hkaSkeletonMapperData::SimpleMapping)));
+        }
+        int numBytes = a.m_size * static_cast<int>(sizeof(hkaSkeletonMapperData::SimpleMapping));
+        m_data = static_cast<hkaSkeletonMapperData::SimpleMapping*>(alloc.bufAlloc(numBytes));
+        m_capacityAndFlags = numBytes / static_cast<int>(sizeof(hkaSkeletonMapperData::SimpleMapping));
+    }
+    int n = a.m_size;
+    m_size = n;
+    hkaSkeletonMapperData::SimpleMapping* dst = m_data;
+    const hkaSkeletonMapperData::SimpleMapping* src = a.m_data;
+    for (int i = 0; i < n; ++i) {
+        dst[i] = src[i];
+    }
+    return *this;
+}
+}   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray
+
+// @f4 0x141878330
+namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack {
+struct Object
+{
+    uint64_t unk00;
+    uint16_t unk08;
+    uint16_t unk0a;
+    uint32_t unk0c;
+};
+
+struct EntryArray
+{
+    Object* data;
+    int32_t size;
+    uint32_t capacityBits;
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc;
+
+void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
+void hkStringPtr_ctor_2(void*,void*);
+
+void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray* array, const Object* entry)
+{
+    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
+
+    Object* slot = &array->data[array->size];
+    if (slot != 0)
+    {
+        hkStringPtr_ctor_2((void*)slot, (void*)entry);
+        slot->unk08 = entry->unk08;
+        slot->unk0a = entry->unk0a;
+    }
+
+    ++array->size;
+}
+}   // namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack
+
+// @f4 0x1418783b0
+namespace ns_hkArray_short_hkContainerHeapAllocator_setSize_hkaSkeletonMapper {
+enum hkResultEnum
+{
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+class hkArrayUtil
+{
+public:
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
+
+    // Copies tcopy into n elements (the POD path assigns).
+    template<typename T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            t[i] = tcopy;
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n)
+        {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+
+    // Resizes to n elements, filling new ones with a copy of fill.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
+    {
+        _reserve(alloc, n);
+        const int numToAdd = n - m_size;
+        hkArrayUtil::constructWithCopy<T>(m_data + m_size, numToAdd, fill);
+        m_size = n;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    // src: PC_PDB_2019 0x1418783b0
+    void setSize(int n, const T& fill)
+    {
+        this->_setSize(Allocator::get(this), n, fill);
+    }
+};
+
+template void hkArray<short, hkContainerHeapAllocator>::setSize(int n, short const& fill);
+}   // namespace ns_hkArray_short_hkContainerHeapAllocator_setSize_hkaSkeletonMapper

@@ -8,13 +8,13 @@
 // src: PC_PDB_2019 MessageBoxMenu::ShowMessage 0x1412adfd0 (MessageBoxMenu.obj)
 
 // src: PC_PDB_2019 (thread memory context, TLS offset 0x9c0)
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext
 {
     uint32_t iOldMemContext;
-    AutoMemContext(uint32_t aeContext) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = aeContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    AutoMemContext(uint32_t aeContext) : iOldMemContext(etMemContextS) { etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 
 template <class T, int N>
@@ -333,9 +333,9 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType);
 };
 
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 struct MenuModeChangeEvent;
 
@@ -385,9 +385,9 @@ void MessageBoxMenu::ShowMessage()
         pCurrMessage = 0;
     }
 
-    while (!BSTSingletonSDMBase_pinstanceS_39->QMessagesArrayEmpty() && !pCurrMessage && !GFxIsUndefined(MenuObj))
+    while (!BSTSingletonSDMBase_pinstanceS_MessageMenuManager->QMessagesArrayEmpty() && !pCurrMessage && !GFxIsUndefined(MenuObj))
     {
-        pCurrMessage = BSTSingletonSDMBase_pinstanceS_39->GetNextMessage();
+        pCurrMessage = BSTSingletonSDMBase_pinstanceS_MessageMenuManager->GetNextMessage();
         if (strPrevBodyText.QLength() > 0 && pCurrMessage && pCurrMessage->bEnsureUnique &&
             pCurrMessage->strBodyText == strPrevBodyText)
         {
@@ -418,7 +418,7 @@ void MessageBoxMenu::ShowMessage()
             }
 
             {
-                UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+                UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 GFxValue menuMode(Scaleform::GFx::Value::VT_Boolean);
                 menuMode.mValue.BValue = pUI->GetMenuOpen(GetMenuModeMenuNames());
                 GFxSetMember(MenuObj, "menuMode", menuMode);
@@ -431,7 +431,7 @@ void MessageBoxMenu::ShowMessage()
 
     if (!pCurrMessage)
     {
-        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QMessageBoxMenu(), UI_MESSAGE_TYPE_HIDE);
     }
 }

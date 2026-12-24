@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x140792ff0
-namespace ns_lambda_3763db3e_ctor_PathingRequestFlyAction {
+namespace ns_PathingRequestFlyAction_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -15,16 +15,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_PathingRequestFlyAction(PairB220* self, void* first, void* second)
+PairB220* PathingRequestFlyAction_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_PathingRequestFlyAction
+}   // namespace ns_PathingRequestFlyAction_lambda_3763db3e_ctor
 
 // @f4 0x140793010
-namespace ns_lambda_3763db3e_operator_call_PathingRequestFlyAction {
+namespace ns_PathingRequestFlyAction_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -34,10 +34,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_PathingRequestFlyAction(void **item);
+    bool PathingRequestFlyAction_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_PathingRequestFlyAction(void **item)
+bool HolderStub::PathingRequestFlyAction_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -47,30 +47,30 @@ bool HolderStub::lambda_3763db3e_operator_call_PathingRequestFlyAction(void **it
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_PathingRequestFlyAction
+}   // namespace ns_PathingRequestFlyAction_lambda_3763db3e_operator_call
 
 // @f4 0x140793050
-namespace ns_PathingRequestFlyAction_ctor_void {
-extern const float NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
+namespace ns_PathingRequestFlyAction_ctor {
+extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 
-// Stand-in for the PathingRequest base constructor (PathingRequestFly_ctor_void).
+// Stand-in for the PathingRequest base constructor (PathingRequestFly_ctor).
 struct Vec3
 {
-    Vec3() throw() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    Vec3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x, y, z;
 };
 
-class PathingRequestBase_PathingRequestFly_ctor_void
+class PathingRequestBase_PathingRequestFly_ctor
 {
 public:
-    PathingRequestBase_PathingRequestFly_ctor_void() throw();
-    virtual ~PathingRequestBase_PathingRequestFly_ctor_void() throw();
+    PathingRequestBase_PathingRequestFly_ctor() throw();
+    virtual ~PathingRequestBase_PathingRequestFly_ctor() throw();
 
     char pad08[0x160 - 8];
 };
 
 // src: RTTI (vtable ??_7PathingRequestFlyAction@@6B@)
-class PathingRequestFlyAction : public PathingRequestBase_PathingRequestFly_ctor_void
+class PathingRequestFlyAction : public PathingRequestBase_PathingRequestFly_ctor
 {
 public:
     PathingRequestFlyAction() throw();
@@ -90,10 +90,10 @@ PathingRequestFlyAction::PathingRequestFlyAction() throw()
     : actionType(0x18a), field178(0), field180(0), field188(0), flag190(0), field194(0)
 {
 }
-}   // namespace ns_PathingRequestFlyAction_ctor_void
+}   // namespace ns_PathingRequestFlyAction_ctor
 
 // @f4 0x1407930e0
-namespace ns_PathingRequestFlyAction_ctor_PathingRequestFlyAction {
+namespace ns_PathingRequestFlyAction_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -133,11 +133,11 @@ struct Arg1
 };
 
 extern void* PathingRequestFlyAction_vftable[];
-void PathingRequestFly_ctor_PathingRequestFly();
+void PathingRequestFly_ctor_2();
 
-Object* PathingRequestFlyAction_ctor_PathingRequestFlyAction(Object* apThis, Arg1* apArg1)
+Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
 {
-	PathingRequestFly_ctor_PathingRequestFly();
+	PathingRequestFly_ctor_2();
 	apThis->pVtable = PathingRequestFlyAction_vftable;
 	apThis->u160 = apArg1->u160;
 	apThis->u164 = apArg1->u164;
@@ -151,7 +151,7 @@ Object* PathingRequestFlyAction_ctor_PathingRequestFlyAction(Object* apThis, Arg
 	apThis->u194 = apArg1->u194;
 	return apThis;
 }
-}   // namespace ns_PathingRequestFlyAction_ctor_PathingRequestFlyAction
+}   // namespace ns_PathingRequestFlyAction_ctor_2
 
 // @f4 0x1407931a0
 namespace ns_PathingRequestFlyAction_operator_assign {
@@ -202,13 +202,13 @@ uint64_t PathingRequestFlyAction_CopyTo(uint64_t arg1, uint64_t arg2, uint64_t a
 // @f4 0x140793260
 namespace ns_PathingRequestFlyAction_GetType {
 extern int icrc_PathingRequestFlyAction;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestFlyAction_GetType()
 {
     if (icrc_PathingRequestFlyAction == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
     }
     return icrc_PathingRequestFlyAction;
 }
@@ -217,13 +217,13 @@ int PathingRequestFlyAction_GetType()
 // @f4 0x1407932a0
 namespace ns_PathingRequestFlyAction_GetClassType {
 extern int icrc_PathingRequestFlyAction;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestFlyAction_GetClassType()
 {
     if (icrc_PathingRequestFlyAction == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
     }
     return icrc_PathingRequestFlyAction;
 }
@@ -418,47 +418,47 @@ void PathingRequestFlyAction::Read(BSPathingStreamRead &arStream) {
 }   // namespace ns_PathingRequestFlyAction_Read
 
 // @f4 0x140793660
-namespace ns_lambda_2feccaa0_operator_call {
+namespace ns_PathingRequestFlyAction_lambda_2feccaa0_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2feccaa0_operator_call(uint32_t* key, uint64_t* value) {
+bool PathingRequestFlyAction_lambda_2feccaa0_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_2feccaa0_operator_call
+}   // namespace ns_PathingRequestFlyAction_lambda_2feccaa0_operator_call
 
 // @f4 0x1407936e0
-namespace ns_lambda_ec1ee69e_operator_call {
+namespace ns_PathingRequestFlyAction_lambda_ec1ee69e_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ec1ee69e_operator_call(uint32_t* key, uint64_t* value) {
+bool PathingRequestFlyAction_lambda_ec1ee69e_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_ec1ee69e_operator_call
+}   // namespace ns_PathingRequestFlyAction_lambda_ec1ee69e_operator_call
 
 // @f4 0x140793770
-namespace ns_lambda_64845043_operator_call {
+namespace ns_PathingRequestFlyAction_lambda_64845043_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -470,27 +470,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_64845043_operator_call(void* context, Entry** item)
+bool PathingRequestFlyAction_lambda_64845043_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_64845043_operator_call
+}   // namespace ns_PathingRequestFlyAction_lambda_64845043_operator_call
 
 // @f4 0x1407937c0
-namespace ns_lambda_64845043_helper_func_cdecl {
+namespace ns_PathingRequestFlyAction_lambda_64845043_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -498,50 +498,50 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_64845043_helper_func_cdecl(ManagedObject* const& object)
+bool PathingRequestFlyAction_lambda_64845043_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_64845043_helper_func_cdecl
+}   // namespace ns_PathingRequestFlyAction_lambda_64845043_helper_func_cdecl
 
 // @f4 0x140793840
-namespace ns_lambda_40a06804_operator_call {
+namespace ns_PathingRequestFlyAction_lambda_40a06804_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_40a06804_operator_call(void*, void** handle)
+bool PathingRequestFlyAction_lambda_40a06804_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_40a06804_operator_call
+}   // namespace ns_PathingRequestFlyAction_lambda_40a06804_operator_call
 
 // @f4 0x140793860
-namespace ns_lambda_40a06804_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_40a06804_helper_func_cdecl(void* const& item)
+bool PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_40a06804_helper_func_cdecl
+}   // namespace ns_PathingRequestFlyAction_lambda_40a06804_helper_func_cdecl
 
 // @f4 0x140793890
 namespace ns_AutoRegisterCreator_ctor_PathingRequestFlyAction {
@@ -567,7 +567,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -577,7 +577,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -592,7 +592,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<BSPathingRequest>* creator = this;
-        BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+        BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
     }
 };
 
@@ -637,7 +637,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -647,7 +647,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -661,14 +661,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestFlyAction
 
 // @f4 0x140793930
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction {
-extern const uint8_t AutoRegisterFactory_vftable_110;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_8;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestFlyAction;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyAction;
 
 struct Factory {
     const void* vtable;
@@ -684,11 +684,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Factory* factory, uint32_t id)
@@ -699,14 +699,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Fac
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_110;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFlyAction;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_8;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyAction;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction
@@ -867,7 +867,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern PathingRequestFlyAction* PathingRequestFlyAction_ctor_void(void* storage);
+extern PathingRequestFlyAction* PathingRequestFlyAction_ctor(void* storage);
 
 template <class Derived, class Base>
 class BSTDerivedCreator;
@@ -890,7 +890,7 @@ PathingRequestFlyAction* BSTDerivedCreator<PathingRequestFlyAction, BSPathingReq
     const size_t objectSize = 0x198;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return PathingRequestFlyAction_ctor_void(storage);
+        return PathingRequestFlyAction_ctor(storage);
     }
     return nullptr;
 }
@@ -955,11 +955,11 @@ Obj* PathingRequestFlyAction_QTarget(Obj* self) { return (Obj*)((char*)self + 0x
 // @f4 0x142a66250
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyAction {
 extern unsigned char EmptyIdentifierSC_PathingRequestFlyAction[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyAction()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PathingRequestFlyAction, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestFlyAction, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestFlyAction
 
@@ -968,7 +968,7 @@ namespace ns_init_autoRegisterPathingRequestFlyAction {
 extern int icrc_PathingRequestFlyAction;
 extern unsigned char autoRegisterPathingRequestFlyAction[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestFlyAction();
 
@@ -976,7 +976,7 @@ void init_autoRegisterPathingRequestFlyAction()
 {
     if (icrc_PathingRequestFlyAction == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestFlyAction, "PathingRequestFlyAction", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(autoRegisterPathingRequestFlyAction, icrc_PathingRequestFlyAction);
     atexit_atonexit(atexit_autoRegisterPathingRequestFlyAction);
@@ -996,12 +996,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

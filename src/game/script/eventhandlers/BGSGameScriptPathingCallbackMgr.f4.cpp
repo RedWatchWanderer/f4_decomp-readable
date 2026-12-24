@@ -170,8 +170,8 @@ struct InitializedSpinLock : BSSpinLock
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -199,13 +199,13 @@ struct BSTScatterTableSentinel
 {
 };
 
-extern const BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_291;   // the end marker every empty scatter table points at
+extern const BSTScatterTableSentinel BSTScatterTableKernel_deadbeef_LatentPathingCallback;   // the end marker every empty scatter table points at
 
 // An empty hash map (the scatter table's fields as the modding community names them).
 class PathingCallbackMap
 {
 public:
-    PathingCallbackMap() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_291), pEntries(0) {}
+    PathingCallbackMap() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_LatentPathingCallback), pEntries(0) {}
     unsigned __int64 uiPad00;
     unsigned int uiPad08;
     unsigned int uiCapacity;
@@ -221,7 +221,7 @@ namespace GameScript
 class PathingCallbackMgr;
 }
 
-extern GameScript::PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_316;   // BSTSingletonSDM<PathingCallbackMgr>::spInstance
+extern GameScript::PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;   // BSTSingletonSDM<PathingCallbackMgr>::spInstance
 
 class PathingCallbackMgrSingleton
 {
@@ -237,7 +237,7 @@ public:
     BSTEventSource<BSPathEvent> kPathEventSource;
 };
 
-extern PathingEventOwner* BSTSingletonSDMBase_pinstanceS_285;
+extern PathingEventOwner* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
 namespace GameScript
 {
@@ -254,7 +254,7 @@ public:
 
 inline PathingCallbackMgrSingleton::PathingCallbackMgrSingleton()
 {
-    BSTSingletonSDMBase_pinstanceS_316 = static_cast<GameScript::PathingCallbackMgr*>(this);
+    BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = static_cast<GameScript::PathingCallbackMgr*>(this);
 }
 
 namespace GameScript
@@ -263,8 +263,8 @@ namespace GameScript
 PathingCallbackMgr::PathingCallbackMgr()
 {
     MemoryContextScope kContext(0x12);
-    if (BSTSingletonSDMBase_pinstanceS_285)
-        BSTSingletonSDMBase_pinstanceS_285->kPathEventSource.RegisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_BSPathEventManager)
+        BSTSingletonSDMBase_pinstanceS_BSPathEventManager->kPathEventSource.RegisterSink(this);
 }
 }
 }   // namespace ns_GameScript_PathingCallbackMgr_ctor
@@ -300,16 +300,16 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 struct ContextScope {
-    ContextScope() : saved(etMemContextS_2) { etMemContextS_2 = 0x12; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope() : saved(etMemContextS) { etMemContextS = 0x12; }
+    ~ContextScope() { etMemContextS = saved; }
     int saved;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* out, unsigned int value, unsigned int seed);
-extern bool BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(ScatterTable* t, void* storage, unsigned int hash, const unsigned int* key, LatentCallback* value, NoOpFunctor* fn);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(ScatterTable* t);
+extern void BSCRC32_GenerateCRC_2(unsigned int* out, unsigned int value, unsigned int seed);
+extern bool BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(ScatterTable* t, void* storage, unsigned int hash, const unsigned int* key, LatentCallback* value, NoOpFunctor* fn);
+extern void BSTScatterTableBase_Rehash_LatentPathingCallback(ScatterTable* t);
 
 struct PathingCallbackMgr {
     char pad0[0xc];
@@ -328,13 +328,13 @@ bool PathingCallbackMgr::AddLatent(unsigned int uniqueID, IVirtualMachine* vm, u
         LatentCallback value(stackID, vm);
         ScatterTable* t = &table;
         unsigned int hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, uniqueID, 0);
+        BSCRC32_GenerateCRC_2(&hash, uniqueID, 0);
         const unsigned int h = hash;
         NoOpFunctor fn;
-        ok = BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(t, t->storage, h, &uniqueID, &value, &fn);
+        ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &uniqueID, &value, &fn);
         while (!ok) {
-            BSTScatterTableBase_Rehash_BGSGameScriptPathingCallbackMgr(t);
-            ok = BSTScatterTableKernel_SetAt_BGSGameScriptPathingCallbackMgr(t, t->storage, h, &uniqueID, &value, &fn);
+            BSTScatterTableBase_Rehash_LatentPathingCallback(t);
+            ok = BSTScatterTableKernel_SetAt_GameScript_Internal_LatentPathingCallback_NoOpPreviousValueFunctor(t, t->storage, h, &uniqueID, &value, &fn);
         }
     }
     return ok;
@@ -597,13 +597,13 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine> spVM;
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 namespace GameScript {
 namespace Internal {
 class LatentPathingCallback {
 public:
-    LatentPathingCallback() : uiStackID(0) { spVM = BSTSingletonSDMBase_pinstanceS_45->spVM; }
+    LatentPathingCallback() : uiStackID(0) { spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM; }
 
     unsigned int uiStackID;
     BSTSmartPointer<BSScript::IVirtualMachine> spVM;
@@ -644,16 +644,16 @@ bool PathingCallbackMgr::LoadGame(const BSStorage& akStorage)
 
 // @f4 0x141340430
 namespace ns_GameScript_PathingCallbackMgr_DropAllRunningData {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct TLSAutoTag {
     uint32_t prev;
     inline TLSAutoTag(uint32_t tag) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = tag;
+        prev = etMemContextS;
+        etMemContextS = tag;
     }
     inline ~TLSAutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -670,7 +670,7 @@ struct Entry {
 };
 
 extern "C" {
-    void __fastcall BSTScatterTableKernel_NoOpFunctor_u_int_GameScript_Internal_LatentPathingCallback(Entry* e, uint64_t* p);
+    void __fastcall BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback(Entry* e, uint64_t* p);
 }
 
 struct PathingCallbackMgr {
@@ -696,7 +696,7 @@ void PathingCallbackMgr::DropAllRunningData() {
         while (n != 0) {
             --n;
             if (e->m_18) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_GameScript_Internal_LatentPathingCallback(e, &e->m_08);
+                BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback(e, &e->m_08);
                 IRefObj* r = e->m_10;
                 e->m_18 = 0;
                 if (r && _InterlockedDecrement(&r->refCount) == 0) {
@@ -987,11 +987,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -1058,7 +1058,7 @@ namespace GameScript
 }   // namespace ns_GameScript_PathingCallbackMgr_ProcessEvent
 
 // @f4 0x141340740
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback {
 struct RefObj {
     virtual ~RefObj();
     volatile long refCount;
@@ -1126,10 +1126,10 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_LatentPathingCallback
 
 // @f4 0x1413410e0
-namespace ns_BSTScatterTableBase_dtor_BGSGameScriptPathingCallbackMgr {
+namespace ns_BSTScatterTableBase_dtor_LatentPathingCallback {
 // Destroys the scatter table that maps latent pathing requests to their script callbacks: releases every used
 // entry, returns the entry block to the engine heap and empties the table.
 
@@ -1307,4 +1307,4 @@ BSTScatterTableBase<LatentPathingCallbackTableTraits>::~BSTScatterTableBase()
     this->free = this->capacity;
     this->lastFree = this->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSGameScriptPathingCallbackMgr
+}   // namespace ns_BSTScatterTableBase_dtor_LatentPathingCallback

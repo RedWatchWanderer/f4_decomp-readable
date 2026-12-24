@@ -70,7 +70,7 @@ hclTransitionConstraintSet::hclTransitionConstraintSet()
 }   // namespace ns_hclTransitionConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e03e50
-namespace ns_hkArray_dtor_hclTransitionConstraintSetReflection {
+namespace ns_hkArray_dtor_hclTransitionConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct HeapAllocator {
     virtual void Slot0();
@@ -83,31 +83,31 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct Item141e03e50 {
+struct LocalItem {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    Item141e03e50* data;  // 00
+    LocalItem* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
-    void hkArray_dtor_hclTransitionConstraintSetReflection();
+    void hkArray_dtor_hclTransitionConstraintSet();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_dtor_hclTransitionConstraintSetReflection()
+void HavokArray::hkArray_dtor_hclTransitionConstraintSet()
 {
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Item141e03e50)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
 }
-}   // namespace ns_hkArray_dtor_hclTransitionConstraintSetReflection
+}   // namespace ns_hkArray_dtor_hclTransitionConstraintSet
 
 // @f4 0x141e03ed0
 namespace ns_hclTransitionConstraintSet_operator_delete {
@@ -283,7 +283,7 @@ void hkVector4Array::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAnd
 }   // namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate
 
 // @f4 0x141e03ff0
-namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSetReflection {
+namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -293,7 +293,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclTransitionConstraintSetReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclTransitionConstraintSet(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -302,7 +302,7 @@ void hkArray_clearAndDeallocate_hclTransitionConstraintSetReflection(PhysicsArra
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet
 
 // @f4 0x142b0f9d0
 namespace ns_init_hclTransitionConstraintSetClass {
@@ -346,8 +346,8 @@ extern void (*hclTransitionConstraintSetTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hclTransitionConstraintSetTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclTransitionConstraintSetTypeInfo_m_vtable;
 extern unsigned __int64 hclTransitionConstraintSetTypeInfo_m_size;
-extern char string_1601[];
-extern char string_2245[];
+extern char str_hclTransitionConstraintSet[];
+extern char str_hclTransitionConstraintSet_2[];
 void* getVtablehclTransitionConstraintSet();
 void finishLoadedObjecthclTransitionConstraintSet();
 void cleanupLoadedObjecthclTransitionConstraintSet();
@@ -355,8 +355,8 @@ void cleanupLoadedObjecthclTransitionConstraintSet();
 void init_hclTransitionConstraintSetTypeInfo()
 {
 	void* pResult = getVtablehclTransitionConstraintSet();
-	hclTransitionConstraintSetTypeInfo = string_1601;
-	hclTransitionConstraintSetTypeInfo_m_scopedName = string_2245;
+	hclTransitionConstraintSetTypeInfo = str_hclTransitionConstraintSet;
+	hclTransitionConstraintSetTypeInfo_m_scopedName = str_hclTransitionConstraintSet_2;
 	hclTransitionConstraintSetTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclTransitionConstraintSet;
 	hclTransitionConstraintSetTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclTransitionConstraintSet;
 	hclTransitionConstraintSetTypeInfo_m_vtable = pResult;

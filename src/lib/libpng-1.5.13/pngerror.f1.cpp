@@ -19,7 +19,7 @@ typedef const png_struct_def* png_const_structrp;
 typedef const char* png_const_charp;
 
 // png_error
-__declspec(noreturn) void png_error_2(png_const_structrp png_ptr, png_const_charp error_message);
+__declspec(noreturn) void png_error(png_const_structrp png_ptr, png_const_charp error_message);
 
 __declspec(noreturn) void png_fixed_error(png_const_structrp png_ptr, png_const_charp name)
 {
@@ -36,7 +36,7 @@ __declspec(noreturn) void png_fixed_error(png_const_structrp png_ptr, png_const_
         }
     }
     *(msg + fixed_message_ln + iin) = 0;
-    png_error_2(png_ptr, msg);
+    png_error(png_ptr, msg);
 }
 }   // namespace ns_png_fixed_error
 #pragma pop_macro("PNG_MAX_ERROR_TEXT")

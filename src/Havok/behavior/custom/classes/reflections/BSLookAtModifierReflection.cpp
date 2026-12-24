@@ -56,14 +56,14 @@ namespace ns_init_BSLookAtModifierClass {
 extern unsigned char BSLookAtModifierEnums[];
 extern unsigned char BSLookAtModifier_Default[];
 extern unsigned char BSLookAtModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSLookAtModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSLookAtModifierClass()
 {
-    hkClass_ctor(BSLookAtModifierClass, "BSLookAtModifier", hkbModifierClass_2, 816, 0, 0, BSLookAtModifierEnums, 2, BSLookAtModifierClass_Members, 38, BSLookAtModifier_Default, 0, 0, 5);
+    hkClass_ctor(BSLookAtModifierClass, "BSLookAtModifier", hkbModifierClass, 816, 0, 0, BSLookAtModifierEnums, 2, BSLookAtModifierClass_Members, 38, BSLookAtModifier_Default, 0, 0, 5);
 }
 }   // namespace ns_init_BSLookAtModifierClass
 

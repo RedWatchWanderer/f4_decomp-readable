@@ -177,13 +177,13 @@ void* hkpPositionConstraintMotor_dtor(Object* apArg1)
 }   // namespace ns_hkpPositionConstraintMotor_dtor
 
 // @f4 0x141ddf640
-namespace ns_hkpPositionConstraintMotor_operator_new_u_int64_void {
+namespace ns_hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection {
 // src: PC_PDB_2019 0x141ddf640  static void* hkpPositionConstraintMotor::operator new(unsigned __int64, void* p)
-void* hkpPositionConstraintMotor_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkpPositionConstraintMotor_operator_new_u_int64_void
+}   // namespace ns_hkpPositionConstraintMotor_operator_new_hkpPositionConstraintMotorReflection
 
 // @f4 0x141ddf650
 namespace ns_hkpConstraintMotor_operator_delete {

@@ -181,7 +181,7 @@ namespace Json
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
 // @f4 0x1414962c0
-namespace ns_Json_Value_get_basic_string_char_char_traits_char_allocator_char_Json_Value {
+namespace ns_Json_Value_get_basic_string {
 // src: PC_PDB_2019 0x1414962c0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(const std::string&, const Value&))
 
@@ -202,29 +202,29 @@ private:
 };
 Value Value::get(std::string const& key, Value const& defaultValue) const { return get(key.data(), key.data() + key.length(), defaultValue); }
 }
-}   // namespace ns_Json_Value_get_basic_string_char_char_traits_char_allocator_char_Json_Value
+}   // namespace ns_Json_Value_get_basic_string
 
 // @f4 0x141496320
-namespace ns_Json_Value_get_u_int_Json_Value {
+namespace ns_Json_Value_get_uint {
 struct ScaleformValue;
 
 extern const ScaleformValue* Json_Value_nullRef;
 
-const ScaleformValue* Json_Value_operator_index_jsoncpp_3(const ScaleformValue* array, uint32_t index,
+const ScaleformValue* Json_Value_operator_index_uint_jsoncpp_2(const ScaleformValue* array, uint32_t index,
                                    uint32_t indexContext, const ScaleformValue* fallback, uint32_t flags);
-void Json_Value_ctor_Json_Value(ScaleformValue* result, const ScaleformValue* value);
+void Json_Value_ctor_jsoncpp(ScaleformValue* result, const ScaleformValue* value);
 
-ScaleformValue* Json_Value_get_u_int_Json_Value(const ScaleformValue* array, ScaleformValue* result,
+ScaleformValue* Json_Value_get_uint(const ScaleformValue* array, ScaleformValue* result,
                               uint32_t index, const ScaleformValue* fallback)
 {
-    const ScaleformValue* value = Json_Value_operator_index_jsoncpp_3(array, index, index, fallback, 0);
-    Json_Value_ctor_Json_Value(result, value == Json_Value_nullRef ? fallback : value);
+    const ScaleformValue* value = Json_Value_operator_index_uint_jsoncpp_2(array, index, index, fallback, 0);
+    Json_Value_ctor_jsoncpp(result, value == Json_Value_nullRef ? fallback : value);
     return result;
 }
-}   // namespace ns_Json_Value_get_u_int_Json_Value
+}   // namespace ns_Json_Value_get_uint
 
 // @f4 0x141496370
-namespace ns_Json_Value_get_char_char_Json_Value {
+namespace ns_Json_Value_get_char_jsoncpp {
 // src: PC_PDB_2019 0x141496370
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(key, end, default))
 
@@ -245,10 +245,10 @@ private:
 };
 Value Value::get(char const* key, char const* end, Value const& defaultValue) const { Value const* found = find(key, end); return !found ? defaultValue : *found; }
 }
-}   // namespace ns_Json_Value_get_char_char_Json_Value
+}   // namespace ns_Json_Value_get_char_jsoncpp
 
 // @f4 0x1414963b0
-namespace ns_Json_Value_get_char_Json_Value {
+namespace ns_Json_Value_get_char_jsoncpp_2 {
 // src: PC_PDB_2019 0x1414963b0
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::get(const char*, const Value&))
 
@@ -269,7 +269,7 @@ private:
 };
 Value Value::get(char const* key, Value const& defaultValue) const { return get(key, key + strlen(key), defaultValue); }
 }
-}   // namespace ns_Json_Value_get_char_Json_Value
+}   // namespace ns_Json_Value_get_char_jsoncpp_2
 
 // @f4 0x1414963f0
 namespace ns_Json_Value_getComment {
@@ -310,7 +310,7 @@ void* Json_Reader_getFormatedErrorMessages(void* a, void* result, void* c, void*
 }   // namespace ns_Json_Reader_getFormatedErrorMessages
 
 // @f4 0x14149f0b0
-namespace ns_Json_Path_resolve_Json_Value {
+namespace ns_Json_Path_resolve_jsoncpp_2 {
 // VS2012 std::string layout.
 struct PathString
 {
@@ -337,7 +337,7 @@ struct PathStep
 struct JsonValue
 {
 	void Json_Value_size();                                             // convert to an array
-	JsonValue* Json_Value_operator_index_jsoncpp_3(uint32_t a_index);                       // element (created on demand)
+	JsonValue* Json_Value_operator_index_uint_jsoncpp_2(uint32_t a_index);                       // element (created on demand)
 	JsonValue* Json_Value_find(const char* a_begin, const char* a_end);  // member by name
 
 	uint64_t unk00;  // 00
@@ -361,7 +361,7 @@ JsonValue* JsonPath::Json_Path_resolve(JsonValue* a_value) const
 		if (step->kind == 1) {
 			if (a_value->type == 6)
 				a_value->Json_Value_size();
-			a_value = a_value->Json_Value_operator_index_jsoncpp_3(step->index);
+			a_value = a_value->Json_Value_operator_index_uint_jsoncpp_2(step->index);
 		} else if (step->kind == 2) {
 			a_value = a_value->Json_Value_find(step->key.c_str(), step->key.end());
 			if (!a_value)
@@ -370,12 +370,12 @@ JsonValue* JsonPath::Json_Path_resolve(JsonValue* a_value) const
 	}
 	return a_value;
 }
-}   // namespace ns_Json_Path_resolve_Json_Value
+}   // namespace ns_Json_Path_resolve_jsoncpp_2
 
 // @f4 0x14149f160
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
-namespace ns_Json_Value_resolveReference_char_char {
+namespace ns_Json_Value_resolveReference_jsoncpp {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The engine routes the global delete through its own heap.
@@ -617,14 +617,14 @@ namespace Json
         return value;
     }
 }
-}   // namespace ns_Json_Value_resolveReference_char_char
+}   // namespace ns_Json_Value_resolveReference_jsoncpp
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
 // @f4 0x14149f430
 #pragma push_macro("JSON_ASSERT_MESSAGE")
 #pragma push_macro("JSON_FAIL_MESSAGE")
-namespace ns_Json_Value_resolveReference_char {
+namespace ns_Json_Value_resolveReference_jsoncpp_2 {
 void FreeDefaultAlignedAllocation(void* memory);
 
 // The engine routes the global delete through its own heap.
@@ -866,15 +866,15 @@ namespace Json
         return value;
     }
 }
-}   // namespace ns_Json_Value_resolveReference_char
+}   // namespace ns_Json_Value_resolveReference_jsoncpp_2
 #pragma pop_macro("JSON_ASSERT_MESSAGE")
 #pragma pop_macro("JSON_FAIL_MESSAGE")
 
 // @f4 0x14149f740
 namespace ns_Json_Value_CommentInfo_setComment {
-extern const wchar_t string_1345[];
-extern const wchar_t string_1351[];
-extern const wchar_t string_1350[];
+extern const wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern const wchar_t str_text_0[];
+extern const wchar_t str_false_oss_str_c_str[];
 char* Json_duplicateStringValue(const char*, size_t);
 namespace Json {
 class Value {
@@ -891,11 +891,11 @@ void Value::CommentInfo::setComment(const char* text, size_t len) {
         comment_ = 0;
     }
     if (!text)
-        _wassert(string_1351, string_1345, 2602);
+        _wassert(str_text_0, str_src_lib_json_jsoncpp_cpp, 2602);
     if (!(text[0] == '\0' || text[0] == '/')) {
         std::ostringstream oss;
         oss << "in Json::Value::setComment(): Comments must start with /";
-        _wassert(string_1350, string_1345, 2605);
+        _wassert(str_false_oss_str_c_str, str_src_lib_json_jsoncpp_cpp, 2605);
         abort();
     }
     comment_ = Json_duplicateStringValue(text, len);
@@ -1010,7 +1010,7 @@ namespace ns_Json_Value_size {
 // src: PC_PDB_2019 0x14149fe80
 // src: jsoncpp 1.6.2 src/lib_json/json_value.cpp (Value::size)
 
-extern wchar_t string_1345[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -1042,7 +1042,7 @@ private:
   unsigned long long start_;
   unsigned long long limit_;
 };
-extern wchar_t string_1352[];
+extern wchar_t str_false_2[];
 unsigned int Value::size() const {
   switch (type_) {
   case nullValue:
@@ -1062,7 +1062,7 @@ unsigned int Value::size() const {
   case objectValue:
     return unsigned int(value_.map_->size());
   }
-  if (!(false)) imp_wassert(string_1352, string_1345, 3259);
+  if (!(false)) imp_wassert(str_false_2, str_src_lib_json_jsoncpp_cpp, 3259);
   return 0;
 }
 }

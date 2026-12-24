@@ -9,21 +9,21 @@
 
 // @f4 0x1429717a0
 namespace ns_NiGetCurrentTimeInSec {
-extern bool bFirst_NiSystem;
+extern bool bFirst;
 extern LARGE_INTEGER freq_NiSystem;
-extern LARGE_INTEGER initial_NiSystem;
+extern LARGE_INTEGER initial;
 
 // Seconds since the first call (the counter's start is taken then).
 float NiGetCurrentTimeInSec()
 {
-    if (bFirst_NiSystem) {
+    if (bFirst) {
         QueryPerformanceFrequency(&freq_NiSystem);
-        QueryPerformanceCounter(&initial_NiSystem);
-        bFirst_NiSystem = false;
+        QueryPerformanceCounter(&initial);
+        bFirst = false;
     }
     LARGE_INTEGER now;
     QueryPerformanceCounter(&now);
-    return static_cast<float>(static_cast<double>(now.QuadPart - initial_NiSystem.QuadPart) / static_cast<double>(freq_NiSystem.QuadPart));
+    return static_cast<float>(static_cast<double>(now.QuadPart - initial.QuadPart) / static_cast<double>(freq_NiSystem.QuadPart));
 }
 }   // namespace ns_NiGetCurrentTimeInSec
 

@@ -106,7 +106,7 @@ static_assert(offsetof(hkgpConvexHullImpl, m_localTransform) == 320, "local tran
 // hkMatrix3f::sub and hkError::messageAssert have no bindings in this unit.
 void hkMatrix3f_sub(hkMatrix3f*, const hkMatrix3f&);
 int hkError_messageWarning(int id, const char* text, const char* file, int line);
-extern const char string_1508[];
+extern const char str_Y_NightlyJobs_06_23_Mon_05_Source_Common[];
 
 static __forceinline hkVector4f getPlane(hkVector4f c, hkVector4f b, hkVector4f a)
 {
@@ -312,7 +312,7 @@ hkResult hkgpConvexHullImpl::buildMassProperties<hkgpConvexHullImpl::PositionAsT
                     char assertBuf[512];
                     hkErrStream ostr(assertBuf, sizeof(assertBuf));
                     ostr << "Failed to diagonalize inertia matrix (" << m_uid << ")";
-                    hkError_messageWarning(0x45465, assertBuf, string_1508, 1989);
+                    hkError_messageWarning(0x45465, assertBuf, str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 1989);
                 }
                 eigenVectors.transpose();
                 eigenVectors.renormalize();

@@ -4,7 +4,7 @@ typedef uint64_t vfunc_t(...);
 
 class Actor;
 class MovementControllerNPC;
-uint64_t lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2);
+uint64_t PlayerCharacter_lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2);
 class Actor {
 public:
     bool MoveToSafePoint(bool);
@@ -16,7 +16,7 @@ public:
 
 uint8_t * Actor_QMovementControllerNPC(uint8_t *);
 
-uint64_t lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2)
+uint64_t PlayerCharacter_lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2)
 {
     uint8_t *v1;
     uint8_t *self;
@@ -29,11 +29,11 @@ uint64_t lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *a2)
         _InterlockedIncrement((long *)&*(int *)(self + 8));
         if (self > 0) {
             v2 = ((::MovementControllerNPC *)(self))->GetControlsDriven();
-            if (v2) goto LAB_140ec4fdc;
+            if (v2) goto LAB;
         }
     }
     ((::Actor *)(a2))->MoveToSafePoint(false);
-LAB_140ec4fdc:
+LAB:
     if (self != (uint8_t *)0x0) {
         v1 = self + 8;
         if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {

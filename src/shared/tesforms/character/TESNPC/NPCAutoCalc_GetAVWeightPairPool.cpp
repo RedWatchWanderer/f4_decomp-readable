@@ -11,8 +11,8 @@ extern "C"
 }
 
 struct AVWeightPairPoolNode;
-extern __declspec(thread) AVWeightPairPoolNode* pthreadLocal_TESNPC;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) AVWeightPairPoolNode* pthreadLocal;
+extern __declspec(thread) unsigned int etMemContextS;
 
 namespace NPCAutoCalc
 {
@@ -62,12 +62,12 @@ inline void* operator new(size_t auiSize)
 class MemoryContext
 {
 public:
-    MemoryContext() : m_uiPrevious(etMemContextS_2)
+    MemoryContext() : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = 101;
+        etMemContextS = 101;
     }
 
-    ~MemoryContext() { etMemContextS_2 = m_uiPrevious; }
+    ~MemoryContext() { etMemContextS = m_uiPrevious; }
 
 private:
     unsigned int m_uiPrevious;
@@ -78,23 +78,23 @@ private:
 NPCAutoCalc::AVWeightPairPool* NPCAutoCalc::GetAVWeightPairPool()
 {
     NPCAutoCalc::AVWeightPairPool * pResult = 0;
-    if (!pthreadLocal_TESNPC)
+    if (!pthreadLocal)
     {
         MemoryContext context;
         AVWeightPairPoolNode * pNode = new AVWeightPairPoolNode;
         AVWeightPairPoolNode * pHead =(AVWeightPairPoolNode *) *(void * *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10);
-        pthreadLocal_TESNPC = pNode;
+        pthreadLocal = pNode;
         AVWeightPairPoolNode * pPrevious;
         do
         {
             pPrevious = pHead;
-            pNode = pthreadLocal_TESNPC;
+            pNode = pthreadLocal;
             pNode->pNext = pPrevious;
-            pHead =(AVWeightPairPoolNode *) _InterlockedCompareExchange64((__int64 *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10),(__int64) pthreadLocal_TESNPC,(__int64) pPrevious);
+            pHead =(AVWeightPairPoolNode *) _InterlockedCompareExchange64((__int64 *)(vBS2HkScaleSC_m128_f32_2_TESIdleManager + 0x10),(__int64) pthreadLocal,(__int64) pPrevious);
         }
         while (pHead != pPrevious);
     }
-    AVWeightPairPoolNode * pNode =(AVWeightPairPoolNode *) pthreadLocal_TESNPC;
+    AVWeightPairPoolNode * pNode =(AVWeightPairPoolNode *) pthreadLocal;
     if (pNode)
     {
         pResult = & pNode->pool;

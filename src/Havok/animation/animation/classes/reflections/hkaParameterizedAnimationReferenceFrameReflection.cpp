@@ -237,8 +237,8 @@ extern void (*hkaParameterizedAnimationReferenceFrameTypeInfo_m_finishLoadedObje
 extern void (*hkaParameterizedAnimationReferenceFrameTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaParameterizedAnimationReferenceFrameTypeInfo_m_vtable;
 extern unsigned __int64 hkaParameterizedAnimationReferenceFrameTypeInfo_m_size;
-extern char string_2286[];
-extern char string_2287[];
+extern char str_hkaParameterizedAnimationReferenceFrame[];
+extern char str_hkaParameterizedAnimationReferenceFrame_2[];
 void* getVtablehkaParameterizedAnimationReferenceFrame();
 void finishLoadedObjecthkaParameterizedAnimationReferenceFrame();
 void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame();
@@ -246,8 +246,8 @@ void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame();
 void init_hkaParameterizedAnimationReferenceFrameTypeInfo()
 {
 	void* pResult = getVtablehkaParameterizedAnimationReferenceFrame();
-	hkaParameterizedAnimationReferenceFrameTypeInfo = string_2286;
-	hkaParameterizedAnimationReferenceFrameTypeInfo_m_scopedName = string_2287;
+	hkaParameterizedAnimationReferenceFrameTypeInfo = str_hkaParameterizedAnimationReferenceFrame;
+	hkaParameterizedAnimationReferenceFrameTypeInfo_m_scopedName = str_hkaParameterizedAnimationReferenceFrame_2;
 	hkaParameterizedAnimationReferenceFrameTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaParameterizedAnimationReferenceFrame;
 	hkaParameterizedAnimationReferenceFrameTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame;
 	hkaParameterizedAnimationReferenceFrameTypeInfo_m_vtable = pResult;

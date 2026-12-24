@@ -493,10 +493,10 @@ public:
     bool bFlagC6;
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_29;
-extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_44;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern MainState* tes_2;
 extern SettingT<INISettingCollection> bEnableBorderRegion;
 extern float HALF_CELL_WIDTH_FLOAT;
@@ -625,15 +625,15 @@ void PlayerCharacter::SetParentCell(TESObjectCELL* apCell)
     Actor::SetParentCell(apCell);
     if (apCell) {
         UpdateCellTransitionState(false);
-        BSTSingletonSDMBase_pinstanceS_6->MovePhysicsBodyToWorld(pOldCell, apCell);
-        BSTSingletonSDMBase_pinstanceS_14->UpdateQueuedReferencePriorities(0);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->MovePhysicsBodyToWorld(pOldCell, apCell);
+        BSTSingletonSDMBase_pinstanceS_ModelLoader->UpdateQueuedReferencePriorities(0);
         TESWorldSpace* pWorldSpace = apCell->GetWorldSpace();
         TESClimate* pClimate = pWorldSpace ? pWorldSpace->GetClimate() : 0;
         Sky::GetInstance()->SetCurrentClimate(pClimate, false);
-        BSTSingletonSDMBase_pinstanceS_29->SetEnabled(pWorldSpace ? !pWorldSpace->GetNoGrass() : false);
+        BSTSingletonSDMBase_pinstanceS_BGSGrassManager->SetEnabled(pWorldSpace ? !pWorldSpace->GetNoGrass() : false);
         RefreshMapMarkerArray();
         if (bEnableBorderRegion.uValue.b && pWorldSpace && pWorldSpace->GetHasBorderRegion() && !tes_2->bFlagC5 &&
-            !tes_2->bFlagC6 && !GetIsCommandable(false) && !BSTSingletonSDMBase_pinstanceS_44->bInRegion) {
+            !tes_2->bFlagC6 && !GetIsCommandable(false) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->bInRegion) {
             TESForm* pLast = pLastKnownGoodLocation;
             if (pLast) {
                 switch (pLast->GetFormType()) {
@@ -924,7 +924,7 @@ class TESDataHandler
 public:
     TESObjectCELL* GetCellFromCellCoord(int aiX, int aiY, TESWorldSpace* apWorldSpace, bool abCreate);
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
 
 
 class NiUpdateData
@@ -1424,7 +1424,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
             short sCellX = (short)((int)(LastKnownGoodPosition.x - fFloorX >= 0.0f ? fFloorX : fFloorX - 1.0f) >> 12);
             float fFloorY = (float)(int)LastKnownGoodPosition.y;
             short sCellY = (short)((int)(LastKnownGoodPosition.y - fFloorY >= 0.0f ? fFloorY : fFloorY - 1.0f) >> 12);
-            pCell = BSTSingletonSDMBase_pinstanceS_17->GetCellFromCellCoord(sCellX, sCellY, (TESWorldSpace*)pLastKnownGoodLocation, false);
+            pCell = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetCellFromCellCoord(sCellX, sCellY, (TESWorldSpace*)pLastKnownGoodLocation, false);
         }
     }
     if (pCell && pCell != spactorToMove->pParentCell)
@@ -1609,14 +1609,14 @@ template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor>, BSTArrayHea
 }   // namespace ns_BSTArray_ForEach_CheckGetMatchesPCLevelVisitor
 
 // @f4 0x140ecea50
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1721,16 +1721,16 @@ void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
 
 template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent> >(
     AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent>&);
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent
 
 // @f4 0x140eceb50
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_2 {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent {
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemTagGuard {
     uint32_t oldTag;
-    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~MemTagGuard() { etMemContextS_2 = oldTag; }
+    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS) { etMemContextS = tag; }
+    ~MemTagGuard() { etMemContextS = oldTag; }
 };
 
 struct LockGuard {
@@ -1765,7 +1765,7 @@ struct Obj {
     void TargetFunc(Fn_eceb50* fn);
 };
 
-extern "C" uint32_t BSTArray_Add_PlayerCharacter_11(void* arr, void* graph);
+extern "C" uint32_t BSTArray_Add_BSTransformDeltaEvent(void* arr, void* graph);
 
 void Obj::TargetFunc(Fn_eceb50* fn) {
     MemTagGuard tag(0x73);
@@ -1773,15 +1773,15 @@ void Obj::TargetFunc(Fn_eceb50* fn) {
     for (uint32_t i = 0; i < arr40.size; ++i) {
         void* graph = arr40.Data()[i];
         if (graph) {
-            BSTArray_Add_PlayerCharacter_11(fn->outArr, graph);
+            BSTArray_Add_BSTransformDeltaEvent(fn->outArr, graph);
             fn->added = 1;
         }
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_2
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent
 
 // @f4 0x140ecec50
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_3 {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor {
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -1792,11 +1792,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -2010,4 +2010,4 @@ void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
 
 template void BSAnimationGraphManager::ForEachAnimationGraph<AnimationSystemUtils::VisithkbGraphFunctor<SetIsFirstPersonActiveVarFunctor> >(
     AnimationSystemUtils::VisithkbGraphFunctor<SetIsFirstPersonActiveVarFunctor>& arFunctor);
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_3
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor

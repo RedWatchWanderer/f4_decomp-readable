@@ -53,15 +53,15 @@ struct ICachedErrorMessage
 }
 
 extern "C" void TESLeveledList_AddScriptAddedLeveledObject(TESLeveledList* list, TESLevSpell* spell, uint16_t level, int flag, TESForm* form);
-extern "C" void GameScript_LogFormError_BGSGameScriptUtils(const TESForm* form, const char* message, BSScript::IVirtualMachine* vm, unsigned int stackId, int severity);
-extern "C" void BSFixedString_ctor_void(BSFixedString* str);
+extern "C" void GameScript_LogFormError_TESForm(const TESForm* form, const char* message, BSScript::IVirtualMachine* vm, unsigned int stackId, int severity);
+extern "C" void BSFixedString_ctor(BSFixedString* str);
 extern "C" void BSFixedString_dtor(BSFixedString* str);
 extern "C" void BSScript_ICachedErrorMessage_ctor(BSScript::ICachedErrorMessage* message);
 extern "C" void BSScript_ICachedErrorMessage_dtor(BSScript::ICachedErrorMessage* message);
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern char string_1221;
-extern char string_1223;
+extern char str_Cannot_add_form_None_to_leveled_list;
+extern char str_Cannot_add_invalid_form_to_leveled_spell;
 
 namespace GameScript
 {
@@ -74,14 +74,14 @@ void mem_LeveledSpell_AddForm(BSScript::IVirtualMachine* apVM, unsigned int auiS
         if (apSelf->leveledList.AcceptsFormType(arg1->cFormType)) {
             TESLeveledList_AddScriptAddedLeveledObject(&apSelf->leveledList, apSelf, static_cast<uint16_t>(arg2), 1, arg1);
         } else {
-            GameScript_LogFormError_BGSGameScriptUtils(arg1, &string_1223, apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, &str_Cannot_add_invalid_form_to_leveled_spell, apVM, auiStackID, 2);
         }
     } else {
         BSScript::ICachedErrorMessage errorMessage;
         BSScript_ICachedErrorMessage_ctor(&errorMessage);
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        errorMessage.message = &string_1221;
-        BSFixedString_ctor_void(&errorMessage.name);
+        errorMessage.message = &str_Cannot_add_form_None_to_leveled_list;
+        BSFixedString_ctor(&errorMessage.name);
         void** vtable = *reinterpret_cast<void***>(apVM);
         reinterpret_cast<void (__fastcall *)(BSScript::IVirtualMachine*, BSScript::ICachedErrorMessage*, unsigned int, unsigned int)>(vtable[0x1e0 / 8])(apVM, &errorMessage, auiStackID, 2);
         BSFixedString_dtor(&errorMessage.name);
@@ -140,8 +140,8 @@ void GameScript_BindTESLevSpellToScript_mem_LeveledSpell_Revert_LeveledSpell_Rev
 
 // @f4 0x1413f3900
 namespace ns_BSScript_NativeFunction0_TESLevSpell_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_TESLevSpell_void_vftable[];
 struct TypeInfo
 {
@@ -156,8 +156,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -176,7 +176,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_TESLevSpell_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_TESLevSpell_void_vftable;
 	{
@@ -211,14 +211,14 @@ void* BSScript_NativeFunction0_TESLevSpell_void_scalar_deleting_dtor(void* apArg
 }   // namespace ns_BSScript_NativeFunction0_TESLevSpell_void_scalar_deleting_dtor
 
 // @f4 0x1413f3b20
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESLevSpellBindings {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESLevSpell {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESLevSpellBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevSpell(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -231,13 +231,13 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESLevSpellBindings(void*
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSTESLevSpellBindings
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESLevSpell
 
 // @f4 0x1413f3b80
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings: looks up the item for a context and hands it to a callback; then the script result is reset to a
+// BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell: looks up the item for a context and hands it to a callback; then the script result is reset to a
 // copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -306,7 +306,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
 
 Item* BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
 {
     bool found = true;
     Item* item = BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(source, context);
@@ -318,13 +318,13 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings(ItemSo
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell
 
 // @f4 0x1413f3c60
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSTESLevSpellBindings {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings: looks up the item for a context and hands it to a callback with one extra float; then the script
+// BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot: looks up the item for a context and hands it to a callback with one extra float; then the script
 // result is reset to a copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -393,7 +393,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSTESLevSpellBindings(ItemSource* source, ItemCallback callback, void* extra, uint32_t secondExtra, void* context, uint32_t argument,
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(ItemSource* source, ItemCallback callback, void* extra, uint32_t secondExtra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -406,7 +406,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSTESLevSpellBindings(ItemSo
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSTESLevSpellBindings
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell
 
 // @f4 0x1413f3d60
 namespace ns_BSScript_TypeTraits_TESLevSpell_ExtractFromVariable {
@@ -559,7 +559,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESLevSpell, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESLevSpell, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -570,7 +570,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESLevSpellBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESLevSpell(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<TESLevSpell, void>::MarshallAndDispatch(
@@ -580,7 +580,7 @@ template bool NativeFunction0<TESLevSpell, void>::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction0_TESLevSpell_void_MarshallAndDispatch
 
 // @f4 0x1413f3eb0
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSTESLevSpellBindings {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevSpell {
 class TESForm;
 class TESLevSpell;
 
@@ -622,7 +622,7 @@ uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
 TESForm* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSTESLevSpellBindings(BSScript::Variable& baseValue, void* callback, TESForm* arg1, unsigned int arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(BSScript::Variable& baseValue, void* callback, TESForm* arg1, unsigned int arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
@@ -654,9 +654,9 @@ bool BSScript::NativeFunction2<TESLevSpell, void, TESForm*, unsigned int>::Marsh
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     TESForm* arg1 = 0 < frame.size ? BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     uint32_t arg2 = 1 < frame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0u;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSTESLevSpellBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_TESLevSpell(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSTESLevSpellBindings
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESLevSpell
 
 // @f4 0x1413f3fa0
 namespace ns_BSScript_TypeTraits_TESLevSpell_TypeMatches {
@@ -666,12 +666,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413f3fa0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413f3fa0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -706,7 +706,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSTESLevSpellBindings()
 
 // @f4 0x142adb050
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSTESLevSpellBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -714,7 +714,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESLevSpellBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESLevSpellBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESLevSpellBindings
@@ -753,7 +753,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSTESLevSpellBindings()
 
 // @f4 0x142adb0e0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -761,7 +761,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESLevSpellBindings

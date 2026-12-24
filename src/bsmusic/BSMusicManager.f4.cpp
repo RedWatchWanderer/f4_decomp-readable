@@ -6,7 +6,7 @@
 // @f4 0x142486d60
 namespace ns_BSMusicManager_InitSDM {
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -20,8 +20,8 @@ struct Unknown_Functor {
 
 // Files the allocations of a scope under a memory context.
 struct Unknown_ContextScope {
-    Unknown_ContextScope(uint32_t context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~Unknown_ContextScope() { etMemContextS_2 = previousContext; }
+    Unknown_ContextScope(uint32_t context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~Unknown_ContextScope() { etMemContextS = previousContext; }
 
     uint32_t previousContext;
 };
@@ -48,7 +48,7 @@ class Unknown_MusicArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // Moves the music type at an index to its place in the priority order.
-void BSTBinaryHeap_MoveUp_BSMusicManager(Unknown_MusicArray* apArray, uint32_t auiIndex);
+void BSTBinaryHeap_MoveUp_BSIMusicType(Unknown_MusicArray* apArray, uint32_t auiIndex);
 
 extern BSIMusicType* pCurrent_2;
 extern Unknown_MusicArray MusicQueue;
@@ -74,7 +74,7 @@ void BSMusicManager::InitSDM()
         if (slot) {
             *slot = &NoMusicType;
         }
-        BSTBinaryHeap_MoveUp_BSMusicManager(&MusicQueue, index);
+        BSTBinaryHeap_MoveUp_BSIMusicType(&MusicQueue, index);
     }
     pCurrent_2 = &NoMusicType;
     MESource.RegisterSink(&MESink);
@@ -85,7 +85,7 @@ void BSMusicManager::InitSDM()
 // @f4 0x142487220
 namespace ns_MusicEventSink_ProcessEvent {
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -99,8 +99,8 @@ struct Unknown_Functor {
 
 // Files the allocations of a scope under a memory context.
 struct Unknown_ContextScope {
-    Unknown_ContextScope(uint32_t context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~Unknown_ContextScope() { etMemContextS_2 = previousContext; }
+    Unknown_ContextScope(uint32_t context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~Unknown_ContextScope() { etMemContextS = previousContext; }
 
     uint32_t previousContext;
 };
@@ -172,8 +172,8 @@ class Unknown_MusicArray;
 
 // BSTBinaryHeap<BSIMusicType*, TrackPriorityCompareFunctor, BSTArrayHeapAllocator>::MoveDown and MoveUp.
 // src: PC_PDB_2019 0x142488230, 0x142488380
-uint32_t BSTBinaryHeap_MoveDown_BSMusicManager(Unknown_MusicArray* apArray, uint32_t aiIndex);
-uint32_t BSTBinaryHeap_MoveUp_BSMusicManager(Unknown_MusicArray* apArray, uint32_t aiIndex);
+uint32_t BSTBinaryHeap_MoveDown_BSIMusicType(Unknown_MusicArray* apArray, uint32_t aiIndex);
+uint32_t BSTBinaryHeap_MoveUp_BSIMusicType(Unknown_MusicArray* apArray, uint32_t aiIndex);
 
 // The music types waiting to play, kept in priority order: a BSTBinaryHeap<BSIMusicType*>.
 class Unknown_MusicArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -212,7 +212,7 @@ public:
             item = lastItem;
             lastItem = temp;
             --size;
-            BSTBinaryHeap_MoveDown_BSMusicManager(this, auiIndex);
+            BSTBinaryHeap_MoveDown_BSIMusicType(this, auiIndex);
         }
     }
 };
@@ -257,7 +257,7 @@ BSEventNotifyControl Unknown::MusicEventSink_ProcessEvent(const BSMusicEvent& aE
                         if (slot) {
                             *slot = aEvt.pMusicType;
                         }
-                        BSTBinaryHeap_MoveUp_BSMusicManager(&MusicQueue, newIndex);
+                        BSTBinaryHeap_MoveUp_BSIMusicType(&MusicQueue, newIndex);
                     }
                 }
             }

@@ -88,13 +88,13 @@ struct SearchedTriangleVisitor {
     BSScrapArray<BSFastNavmeshTriHandle>& triangles;
 };
 struct NavmeshSearchTreeNode;
-extern "C" int BSTBTreePolicy_IterateNode_BSNavmeshSearch(const NavmeshSearchTreeNode*, SearchedTriangleVisitor&);
+extern "C" int BSTBTreePolicy_IterateNode_AStarNode(const NavmeshSearchTreeNode*, SearchedTriangleVisitor&);
 struct NavmeshSearchTree {
     unsigned count, nodeCapacity;
     NavmeshSearchTreeNode* root;
     void ForEach(SearchedTriangleVisitor& visitor) const {
         if (root)
-            BSTBTreePolicy_IterateNode_BSNavmeshSearch(root, visitor);
+            BSTBTreePolicy_IterateNode_AStarNode(root, visitor);
     }
 };
 class BSNavmeshSearch {
@@ -118,7 +118,7 @@ bool BSNavmeshSearch::GetSearchedTriangles(BSScrapArray<BSFastNavmeshTriHandle>&
 }   // namespace ns_BSNavmeshSearch_GetSearchedTriangles
 
 // @f4 0x14251ae80
-namespace ns_lambda_e835a7fe_operator_call {
+namespace ns_BSNavmeshSearch_lambda_e835a7fe_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -160,7 +160,7 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
-uint32_t lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, Object2* apArg3)
+uint32_t BSNavmeshSearch_lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, Object2* apArg3)
 {
     StackObj20 tmp;
     Object3* value = apArg1->m0;
@@ -183,10 +183,10 @@ uint32_t lambda_e835a7fe_operator_call(Object* apArg1, void* apArg2, Object2* ap
     }
     return 1;
 }
-}   // namespace ns_lambda_e835a7fe_operator_call
+}   // namespace ns_BSNavmeshSearch_lambda_e835a7fe_operator_call
 
 // @f4 0x14251af00
-namespace ns_BSTArray_Add_BSFastNavmeshTriLocation {
+namespace ns_BSTArray_Add_BSFastNavmeshTriHandle {
 struct Object;
 struct Object2;
 struct Object3;
@@ -221,7 +221,7 @@ struct StackObj20
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_BSFastNavmeshTriLocation(Object* apArg1, Object2* apArg2)
+int BSTArray_Add_BSFastNavmeshTriHandle(Object* apArg1, Object2* apArg2)
 {
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -240,7 +240,7 @@ int BSTArray_Add_BSFastNavmeshTriLocation(Object* apArg1, Object2* apArg2)
     }
     return result;
 }
-}   // namespace ns_BSTArray_Add_BSFastNavmeshTriLocation
+}   // namespace ns_BSTArray_Add_BSFastNavmeshTriHandle
 
 // @f4 0x14251af70
 namespace ns_AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator {
@@ -262,7 +262,7 @@ void AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator(Array* arra
 }   // namespace ns_AllocateSufficient_BSFastNavmeshTriHandle_BSScrapArrayAllocator
 
 // @f4 0x14251b010
-namespace ns_BSTBTreePolicy_IterateNode_BSNavmeshSearch {
+namespace ns_BSTBTreePolicy_IterateNode_AStarNode {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -359,10 +359,10 @@ struct Unknown_Node {
 // src: PC_PDB_2019 0x14251b010
 struct Unknown_Policy {
     // Visits the entries of apNode and its children in order; stops when the functor does not continue.
-    static Unknown_Result BSTBTreePolicy_IterateNode_BSNavmeshSearch(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor);
+    static Unknown_Result BSTBTreePolicy_IterateNode_AStarNode(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor);
 };
 
-Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_BSNavmeshSearch(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor)
+Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_AStarNode(const Unknown_Node* apNode, const Unknown_Lambda& arFunctor)
 {
     uint32_t count = apNode->count;
     if (count != 0) {
@@ -370,7 +370,7 @@ Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_BSNavmeshSearch(const 
         Unknown_Node* const* ppChild = apNode->children;
         do {
             if (*ppChild) {
-                Unknown_Result result = BSTBTreePolicy_IterateNode_BSNavmeshSearch(*ppChild, arFunctor);
+                Unknown_Result result = BSTBTreePolicy_IterateNode_AStarNode(*ppChild, arFunctor);
                 if (result != kUnknown_Continue) {
                     return result;
                 }
@@ -384,7 +384,7 @@ Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_BSNavmeshSearch(const 
         } while (--count);
         Unknown_Result result;
         if (*ppChild) {
-            result = BSTBTreePolicy_IterateNode_BSNavmeshSearch(*ppChild, arFunctor);
+            result = BSTBTreePolicy_IterateNode_AStarNode(*ppChild, arFunctor);
         } else {
             result = kUnknown_Continue;
         }
@@ -392,7 +392,7 @@ Unknown_Result Unknown_Policy::BSTBTreePolicy_IterateNode_BSNavmeshSearch(const 
     }
     return kUnknown_Continue;
 }
-}   // namespace ns_BSTBTreePolicy_IterateNode_BSNavmeshSearch
+}   // namespace ns_BSTBTreePolicy_IterateNode_AStarNode
 
 // @f4 0x14251b130
 namespace ns_BSNavmeshSearch_scalar_deleting_dtor {

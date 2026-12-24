@@ -81,12 +81,12 @@ public:
 OAuthClientSettings* bnet_GlobalInfo_GetProduct(const void* context);
 bool bnet_BaseHttpRequest_HasBNETKey(bnet::SessionTokenRequest* request);
 void bnet_BaseHttpRequest_AddBEAMKey(bnet::SessionTokenRequest* request);
-void bnet_BaseHttpRequest_AddPlatform_void(bnet::SessionTokenRequest* request);
+void bnet_BaseHttpRequest_AddPlatform(bnet::SessionTokenRequest* request);
 const char* bnet_User_GetSessionId(const bnet::SessionToken& token);
 void bnet_impl_JsonBuilder_AddKeyValue_char(JsonWriter* writer, const char* name, const char* value);
 void bnet_impl_JsonBuilder_ObjectEnd(JsonWriter* writer);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void bnet_impl_detail_FixedString_Append_14(ErrorMessage* message, const char* text, size_t length);
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(ErrorMessage* message, const char* text, size_t length);
 
 // src: RTTI and the game account link resolution endpoint
 bnet::GameAccountLinkConflictResolveRequest::GameAccountLinkConflictResolveRequest(
@@ -104,14 +104,14 @@ bnet::GameAccountLinkConflictResolveRequest::GameAccountLinkConflictResolveReque
             message.length = 0;
             message.firstCharacter = '\0';
             const char* text = "Missing OAuth client id";
-            bnet_impl_detail_FixedString_Append_14(&message, text, bnet_impl_StringUtil_CodePointLength_char(text));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(&message, text, bnet_impl_StringUtil_CodePointLength_char(text));
         }
     }
     else
     {
         if (!bnet_BaseHttpRequest_HasBNETKey(this))
             bnet_BaseHttpRequest_AddBEAMKey(this);
-        bnet_BaseHttpRequest_AddPlatform_void(this);
+        bnet_BaseHttpRequest_AddPlatform(this);
         json.BeginObject();
         bnet_impl_JsonBuilder_AddKeyValue_char(&json, "selected_token", bnet_User_GetSessionId(selectedToken));
         bnet_impl_JsonBuilder_AddKeyValue_char(&json, "rejected_token", bnet_User_GetSessionId(rejectedToken));

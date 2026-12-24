@@ -55,14 +55,14 @@ void* getVtableBSEventOnFalseToTrueModifier()
 namespace ns_init_BSEventOnFalseToTrueModifierClass {
 extern unsigned char BSEventOnFalseToTrueModifier_Members[];
 extern unsigned char BSEventOnFalseToTrueModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSEventOnFalseToTrueModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSEventOnFalseToTrueModifierClass()
 {
-    hkClass_ctor(BSEventOnFalseToTrueModifierClass, "BSEventOnFalseToTrueModifier", hkbModifierClass_2, 168, 0, 0, 0, 0, BSEventOnFalseToTrueModifier_Members, 12, BSEventOnFalseToTrueModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSEventOnFalseToTrueModifierClass, "BSEventOnFalseToTrueModifier", hkbModifierClass, 168, 0, 0, 0, 0, BSEventOnFalseToTrueModifier_Members, 12, BSEventOnFalseToTrueModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSEventOnFalseToTrueModifierClass
 
@@ -74,8 +74,8 @@ extern void (*BSEventOnFalseToTrueModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*BSEventOnFalseToTrueModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSEventOnFalseToTrueModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSEventOnFalseToTrueModifierTypeInfo_m_size;
-extern char string_2134[];
-extern char string_2135[];
+extern char str_BSEventOnFalseToTrueModifier[];
+extern char str_BSEventOnFalseToTrueModifier_2[];
 void* getVtableBSEventOnFalseToTrueModifier();
 void finishLoadedObjectBSEventOnFalseToTrueModifier();
 void cleanupLoadedObjectBSEventOnFalseToTrueModifier();
@@ -83,8 +83,8 @@ void cleanupLoadedObjectBSEventOnFalseToTrueModifier();
 void init_BSEventOnFalseToTrueModifierTypeInfo()
 {
 	void* pResult = getVtableBSEventOnFalseToTrueModifier();
-	BSEventOnFalseToTrueModifierTypeInfo = string_2134;
-	BSEventOnFalseToTrueModifierTypeInfo_m_scopedName = string_2135;
+	BSEventOnFalseToTrueModifierTypeInfo = str_BSEventOnFalseToTrueModifier;
+	BSEventOnFalseToTrueModifierTypeInfo_m_scopedName = str_BSEventOnFalseToTrueModifier_2;
 	BSEventOnFalseToTrueModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventOnFalseToTrueModifier;
 	BSEventOnFalseToTrueModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventOnFalseToTrueModifier;
 	BSEventOnFalseToTrueModifierTypeInfo_m_vtable = pResult;

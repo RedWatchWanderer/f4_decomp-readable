@@ -3,7 +3,7 @@
 #include <windows.h>
 
 // @f4 0x1420392e0
-namespace ns_Scaleform_MemoryHeapMH_Alloc_u_int64_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1420392e0
@@ -140,10 +140,10 @@ void* MemoryHeapMH::Alloc(UPInt size, UPInt align, const AllocInfo* info)
     return allocMem(size, align, info, false);
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_Alloc_u_int64_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap
 
 // @f4 0x142039380
-namespace ns_Scaleform_MemoryHeapMH_Alloc_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap_2 {
 struct CRITICAL_SECTION {
     void* debugInfo;
     long lockCount, recursionCount;
@@ -159,7 +159,7 @@ struct Scratch {
 };
 
 struct Table;
-void* Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool(Table* table, void* key, Scratch* tmp, uint64_t zero);
+void* Scaleform_HeapMH_AllocEngineMH_Alloc_2(Table* table, void* key, Scratch* tmp, uint64_t zero);
 
 class Owner {
 public:
@@ -183,14 +183,14 @@ void* Owner::Scaleform_MemoryHeapMH_Alloc(void* key)
     Scratch tmp;
     if (useLock) {
         Guard guard(&lock);
-        return Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool(table, key, &tmp, 0);
+        return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, key, &tmp, 0);
     }
-    return Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool(table, key, &tmp, 0);
+    return Scaleform_HeapMH_AllocEngineMH_Alloc_2(table, key, &tmp, 0);
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_Alloc_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapMH_Alloc_HeapMH_MemoryHeap_2
 
 // @f4 0x142039410
-namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_void_u_int64_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x142039410
@@ -448,10 +448,10 @@ void* MemoryHeapMH::AllocAutoHeap(const void *thisPtr, UPInt size, UPInt align,
     return ptr;
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_void_u_int64_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap
 
 // @f4 0x1420395a0
-namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_void_u_int64_Scaleform_AllocInfo {
+namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap_2 {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x1420395a0
@@ -708,7 +708,7 @@ void* MemoryHeapMH::AllocAutoHeap(const void *thisPtr, UPInt size,
     return ptr;
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_void_u_int64_Scaleform_AllocInfo
+}   // namespace ns_Scaleform_MemoryHeapMH_AllocAutoHeap_HeapMH_MemoryHeap_2
 
 // @f4 0x142039720
 namespace ns_Scaleform_MemoryHeapMH_AllocSysDirect {
@@ -2328,7 +2328,7 @@ void MemoryHeapMH::getUserDebugStats(RootStats* stats) const
 }   // namespace ns_Scaleform_MemoryHeapMH_getUserDebugStats
 
 // @f4 0x14203a900
-namespace ns_Scaleform_MemoryHeapMH_reallocMem_Scaleform_HeapMH_PageMH_void_u_int64_bool {
+namespace ns_Scaleform_MemoryHeapMH_reallocMem_PageMH {
 // src: Scaleform GFx 4.3.28, Src/Kernel/HeapMH/HeapMH_MemoryHeap.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x14203a900
@@ -2514,4 +2514,4 @@ void* MemoryHeapMH::reallocMem(HeapMH::PageMH* page, void* oldPtr, UPInt newSize
     return newPtr;
 }
 }
-}   // namespace ns_Scaleform_MemoryHeapMH_reallocMem_Scaleform_HeapMH_PageMH_void_u_int64_bool
+}   // namespace ns_Scaleform_MemoryHeapMH_reallocMem_PageMH

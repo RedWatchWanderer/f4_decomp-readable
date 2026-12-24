@@ -88,7 +88,7 @@ public:
     unsigned char unk00[0xb0];
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;   // 0xb0
 };
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 template<class Key, class Value>
 struct BSTHashMapEntry
@@ -169,7 +169,7 @@ namespace GameScript
     class Profiler;
 }
 
-struct lambda_be08c49b_operator_call_
+struct BGSGameScriptProfiler_lambda_be08c49b_operator_call_
 {
     char** pslogLine;
     GameScript::Internal::IProfileCallQuery** papQuery;
@@ -178,7 +178,7 @@ struct lambda_be08c49b_operator_call_
     unsigned int* pauiStackID;
     unsigned int* pauiFrameNumber;
 };
-void lambda_be08c49b_operator_call(const lambda_be08c49b_operator_call_* apLambda, BSLog* apLog);
+void BGSGameScriptProfiler_lambda_be08c49b_operator_call(const BGSGameScriptProfiler_lambda_be08c49b_operator_call_* apLambda, BSLog* apLog);
 
 namespace GameScript
 {
@@ -202,32 +202,32 @@ namespace GameScript
 void GameScript::Profiler::EvaluateStackMessage(const char* asPrefix, unsigned int auiStackID, unsigned int auiFrameNumber, Internal::IProfileCallQuery* apQuery)
 {
     char* slogLine = 0;
-    lambda_be08c49b_operator_call_ logEvent = { &slogLine, &apQuery, this, &asPrefix, &auiStackID, &auiFrameNumber };
+    BGSGameScriptProfiler_lambda_be08c49b_operator_call_ logEvent = { &slogLine, &apQuery, this, &asPrefix, &auiStackID, &auiFrameNumber };
 
     if (pGlobalProfilingLog)
-        lambda_be08c49b_operator_call(&logEvent, pGlobalProfilingLog);
+        BGSGameScriptProfiler_lambda_be08c49b_operator_call(&logEvent, pGlobalProfilingLog);
 
     BSLog* pLog;
     if (kWatchedStacks.GetAt(auiStackID, pLog) && pLog)
-        lambda_be08c49b_operator_call(&logEvent, pLog);
+        BGSGameScriptProfiler_lambda_be08c49b_operator_call(&logEvent, pLog);
 
     if (kWatchedScripts.QSize() != 0)
     {
         BSFixedString sscriptName(apQuery->GetScriptName());
         if (kWatchedScripts.GetAt(sscriptName, pLog) && pLog)
-            lambda_be08c49b_operator_call(&logEvent, pLog);
+            BGSGameScriptProfiler_lambda_be08c49b_operator_call(&logEvent, pLog);
     }
 
     if (kWatchedObjects.QSize() != 0)
     {
         BSScript::Variable kself;
         apQuery->GetSelfVariable(kself);
-        BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM(BSTSingletonSDMBase_pinstanceS_45->spVM.pPtr);
+        BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM(BSTSingletonSDMBase_pinstanceS_GameVM->spVM.pPtr);
         BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject(kself.AsObjectReference());
         if (spObject)
         {
             if (kWatchedObjects.GetAt(spObject->GetHandle(), pLog) && pLog)
-                lambda_be08c49b_operator_call(&logEvent, pLog);
+                BGSGameScriptProfiler_lambda_be08c49b_operator_call(&logEvent, pLog);
         }
     }
 

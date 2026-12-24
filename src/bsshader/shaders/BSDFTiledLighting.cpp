@@ -70,16 +70,16 @@ extern void* BSDFTiledLighting_pSBDepthBound;
 extern char BSGraphics_gRenderer;
 
 void BSComputeShader_FreeComputeShaders(void* object);
-void BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(void* pool, void* entry);
+void BSGraphics_Renderer_DecRef_StructuredBuffer(void* pool, void* entry);
 
 // Shuts down BSDFTiledLighting_pDFTLCS and returns the four cached entries to the pool.
 void BSDFTiledLighting_Free()
 {
     BSComputeShader_FreeComputeShaders(BSDFTiledLighting_pDFTLCS);
-    BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBLightData);
-    BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBLightData_1);
-    BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBLightIndices);
-    BSGraphics_Renderer_DecRef_BSGraphics_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBDepthBound);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBLightData);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBLightData_1);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBLightIndices);
+    BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, BSDFTiledLighting_pSBDepthBound);
     BSDFTiledLighting_pDFTLCS = 0;
 }
 }   // namespace ns_BSDFTiledLighting_Free

@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <stdint.h>
+#include "hkPlanarPrelude.h"
+#include "BSTArray.h"
 
 // @f4 0x141ac3410
 namespace ns_hkMemoryTracker_isBasicType {
@@ -65,7 +67,7 @@ int64_t hkMemoryTracker_findClassDefinition_char(int64_t *argument1)
 // @f4 0x141ac34b0
 namespace ns_hkMemoryTracker_getInstance {
 extern void* hkMemoryTracker_s_singleton;
-extern void* dummy_hkMemoryTracker;
+extern void* dummy;
 extern uint32_t S1_hkMemoryTracker;
 extern uint8_t atexit_hkMemoryTracker_getInstance_dummy;
 extern void* hkDummyMemoryTrackerImpl_vftable;
@@ -80,10 +82,10 @@ void* hkMemoryTracker_getInstance()
         if ((S1_hkMemoryTracker & 1) == 0)
         {
             S1_hkMemoryTracker |= 1;
-            dummy_hkMemoryTracker = &hkDummyMemoryTrackerImpl_vftable;
+            dummy = &hkDummyMemoryTrackerImpl_vftable;
             atexit_atonexit(&atexit_hkMemoryTracker_getInstance_dummy);
         }
-        result = &dummy_hkMemoryTracker;
+        result = &dummy;
     }
     return result;
 }
@@ -219,3 +221,16 @@ namespace ns_hkDummyMemoryTrackerImpl_onNewReferencedObject {
 void hkDummyMemoryTrackerImpl_onNewReferencedObject() {
 }
 }   // namespace ns_hkDummyMemoryTrackerImpl_onNewReferencedObject
+
+// @f4 0x142bfcb40
+namespace ns_atexit_hkMemoryTracker_getInstance_dummy {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char hkMemoryTracker_vftable;
+extern void* dummy;
+
+void atexit_hkMemoryTracker_getInstance_dummy()
+{
+    dummy = &hkMemoryTracker_vftable;
+}
+}   // namespace ns_atexit_hkMemoryTracker_getInstance_dummy

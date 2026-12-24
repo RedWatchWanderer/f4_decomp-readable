@@ -78,7 +78,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptSavePatcher()
 
 // @f4 0x142ad4400
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptSavePatcher[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -86,7 +86,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSavePatcher, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptSavePatcher, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptSavePatcher
@@ -125,7 +125,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptSavePatcher()
 
 // @f4 0x142ad4490
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -133,7 +133,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePat
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptSavePatcher

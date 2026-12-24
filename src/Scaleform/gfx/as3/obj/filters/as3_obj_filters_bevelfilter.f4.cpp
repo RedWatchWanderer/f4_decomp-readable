@@ -6,7 +6,7 @@
 #include <string.h>
 
 // @f4 0x1423d78c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_5 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter {
 
 struct Source {
     char field_00[0x10];
@@ -19,8 +19,8 @@ struct Subject {
 };
 
 extern char Scaleform_GFx_AS3_fl_ArrayTI;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_478)(int64_t key, void* argument, void* value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_156;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter)(int64_t key, void* argument, void* value);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter_at_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter;
 
 struct Variant;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
@@ -51,7 +51,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_5(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -61,14 +61,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_5(void* unused, Subje
         value = result.value;
     }
     if (!subject->skip) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_478(Scaleform_GFx_AS3_ThunkFunc1_Method_part_156 + base, argument, value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter(Scaleform_GFx_AS3_ThunkFunc1_Method_ColorMatrixFilter_at_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter + base, argument, value);
     }
 }
 
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorMatrixFilter
 
 // @f4 0x1423d98f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_29 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23 {
 struct Parent;
 
 struct Counted {
@@ -112,10 +112,10 @@ struct Item {
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_Scaleform_GFx_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_474)(char* base, void* data, Counted** target);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_153;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23)(char* base, void* data, Counted** target);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23_at_8;
 
 inline void Release(Counted* object)
 {
@@ -140,7 +140,7 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_22(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -154,17 +154,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_22(void* unused, Sour
             Release(frame.counted);
             frame.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_Scaleform_GFx_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
         }
     }
     if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_474(base + Scaleform_GFx_AS3_ThunkFunc1_Method_part_153, frame.data, &frame.counted);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23(base + Scaleform_GFx_AS3_ThunkFunc1_Method_BevelFilter_23_at_8, frame.data, &frame.counted);
     Release(frame.counted);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_29
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_BevelFilter_23
 
 // @f4 0x1423d9f60
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_32 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData {
 
 struct Source {
     char field_00[0x10];
@@ -177,8 +177,8 @@ struct Subject {
 };
 
 extern char Scaleform_GFx_AS3_fl_display_BitmapDataTI;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_483)(int64_t key, void* argument, void* value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_158;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData)(int64_t key, void* argument, void* value);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData_at_8;
 
 struct Variant;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
@@ -209,7 +209,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_25(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -219,14 +219,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_25(void* unused, Subj
         value = result.value;
     }
     if (!subject->skip) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_483(Scaleform_GFx_AS3_ThunkFunc1_Method_part_158 + base, argument, value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData(Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_BitmapData_at_8 + base, argument, value);
     }
 }
 
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_32
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_BitmapData
 
 // @f4 0x1423da2a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_34 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point {
 
 struct Source {
     char field_00[0x10];
@@ -239,8 +239,8 @@ struct Subject {
 };
 
 extern char Scaleform_GFx_AS3_fl_geom_PointTI;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_484)(int64_t key, void* argument, void* value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_159;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point)(int64_t key, void* argument, void* value);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point_at_8;
 
 struct Variant;
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
@@ -271,7 +271,7 @@ struct Variant {
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_27(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point(void* unused, Subject* subject, Source* source, void* argument, uint32_t count, void* extra)
 {
     int64_t base = source->base;
     void* value = 0;
@@ -281,14 +281,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_27(void* unused, Subj
         value = result.value;
     }
     if (!subject->skip) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_484(Scaleform_GFx_AS3_ThunkFunc1_Method_part_159 + base, argument, value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point(Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_Point_at_8 + base, argument, value);
     }
 }
 
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_34
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_Point
 
 // @f4 0x1423da5e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_37 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_13 {
 struct Parent;
 
 struct Counted {
@@ -332,10 +332,10 @@ struct Item {
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
-void Scaleform_GFx_AS3_Value_Convert2String_Scaleform_GFx_ASString(Item* item, unsigned int* count, Counted** target);
+void Scaleform_GFx_AS3_Value_Convert2String_ASString(Item* item, unsigned int* count, Counted** target);
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_485)(char* base, void* data, Counted** target);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_160;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13)(char* base, void* data, Counted** target);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13_at_8;
 
 inline void Release(Counted* object)
 {
@@ -360,7 +360,7 @@ struct Frame {
 };
 
 // Runs a handler on a shared counted object, optionally replacing it with its parent's first.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_29(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_13(void* unused, Source* source, Target* target, void* data, unsigned int count, Item* item)
 {
     char* base = target->base;
     Ref guard(&source->inner->holder->counted);
@@ -374,14 +374,14 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_29(void* unused, Sour
             Release(frame.counted);
             frame.counted = replacement;
         } else {
-            Scaleform_GFx_AS3_Value_Convert2String_Scaleform_GFx_ASString(item, &count, &frame.counted);
+            Scaleform_GFx_AS3_Value_Convert2String_ASString(item, &count, &frame.counted);
         }
     }
     if (source->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_485(base + Scaleform_GFx_AS3_ThunkFunc1_Method_part_160, frame.data, &frame.counted);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13(base + Scaleform_GFx_AS3_ThunkFunc1_Method_DisplacementMapFilter_13_at_8, frame.data, &frame.counted);
     Release(frame.counted);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Filters_All_37
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplacementMapFilter_13
 
 // @f4 0x1423dd4b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_AS3Constructor {
@@ -2870,7 +2870,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_AS3Constructor
 
 // @f4 0x1423def40
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_AS3_Obj_Filters_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr {
 namespace Scaleform {
 namespace Render {
 struct Color {
@@ -3169,10 +3169,10 @@ void BevelFilter::clone(SPtr<BitmapFilter> &result) {
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_AS3_Obj_Filters_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr
 
 // @f4 0x1423dfab0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_AS3_Obj_Filters_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -3987,10 +3987,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_AS3_Obj_Filters_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr
 
 // @f4 0x1423dfdc0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr {
 namespace Scaleform
 {
     typedef size_t UPInt;
@@ -4774,10 +4774,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr
 
 // @f4 0x1423e0550
-namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr {
 // src: PC_PDB_2019 0x1423e0550 (function name, class names)
 // src: PDB 1.10.155 (members, parameter, local and helper names, layouts, base classes, template arguments, virtual slots, enum values)
 namespace Scaleform
@@ -5103,4 +5103,4 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Array
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr

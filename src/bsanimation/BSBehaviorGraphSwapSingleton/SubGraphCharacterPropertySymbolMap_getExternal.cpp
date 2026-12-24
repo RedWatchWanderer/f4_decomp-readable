@@ -16,7 +16,7 @@ public:
 
 bool operator==(const BSFixedString& arLHS, const char* apRHS);
 
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 
 // src: Havok (hkStringPtr: the low bit of the pointer is the ownership flag)
 struct hkStringPtr
@@ -103,7 +103,7 @@ namespace
         if (pSubSetup && pSubSetup->m_stringData && iID < pSubSetup->m_stringData->m_characterPropertyNames.getSize())
             pName = pSubSetup->m_stringData->m_characterPropertyNames[iID].cString();
         else
-            pName = string_2;
+            pName = str_empty;
         BSFixedString kName(pName);
 
         hkbCharacter* pParent = pParentGraph->pCharacter;

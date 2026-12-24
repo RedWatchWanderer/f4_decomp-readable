@@ -3,9 +3,11 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
-#include "Setting.h"
-#include <intrin.h>
 #include <stdint.h>
+#include <intrin.h>
+#include "BSFixedString.h"
+#include <xmmintrin.h>
+#include "Setting.h"
 #include <emmintrin.h>
 
 // @f4 0x14065ef90
@@ -46,18 +48,18 @@ float CombatFormulas_GetDamageSkillMultiplier(Object* apArg1, float apArg2)
 }   // namespace ns_CombatFormulas_GetDamageSkillMultiplier
 
 // @f4 0x14065f010
-namespace ns_CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_float_float {
-void CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_TESAmmo_float_float(void* a, void* b, void* c, float d, float e);
+namespace ns_CombatFormulas_CalcWeaponDamage {
+void CombatFormulas_CalcWeaponDamage_TESAmmo(void* a, void* b, void* c, float d, float e);
 
-// Reasoned: CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_TESAmmo_float_float without the third argument.
-void CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_float_float(void* a, void* b, float d, float e)
+// Reasoned: CombatFormulas_CalcWeaponDamage_TESAmmo without the third argument.
+void CombatFormulas_CalcWeaponDamage(void* a, void* b, float d, float e)
 {
-    CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_TESAmmo_float_float(a, b, NULL, d, e);
+    CombatFormulas_CalcWeaponDamage_TESAmmo(a, b, NULL, d, e);
 }
-}   // namespace ns_CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_float_float
+}   // namespace ns_CombatFormulas_CalcWeaponDamage
 
 // @f4 0x14065f030
-namespace ns_CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_TESAmmo_float_float {
+namespace ns_CombatFormulas_CalcWeaponDamage_TESAmmo {
 class TESAmmo;
 class ActorValueInfo {
 public:
@@ -178,7 +180,7 @@ float CombatFormulas::CalcWeaponDamage(
   }
   return (damage + conditionBonus + bonus) * multiplier;
 }
-}   // namespace ns_CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_TESAmmo_float_float
+}   // namespace ns_CombatFormulas_CalcWeaponDamage_TESAmmo
 
 // @f4 0x14065f2f0
 namespace ns_CombatFormulas_CalcWeaponDamagePerSecond {
@@ -623,6 +625,710 @@ float CombatFormulas_CalcWeaponReach(float scalar)
 }
 }   // namespace ns_CombatFormulas_CalcWeaponReach
 
+// @f4 0x1406601f0
+namespace ns_CombatFormulas_CalcExplosionStagger {
+uint64_t CombatFormulas_CalcStagger(uint32_t, uint64_t, uint32_t, uint64_t);
+
+extern float fCombatExplosionStaggerPowerThreshold_uValue_str;
+
+uint64_t CombatFormulas_CalcExplosionStagger(uint64_t arg1, uint64_t arg2, float arg3, uint64_t arg4)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2 + 0x140);
+    if (!(value1 == 0)) {
+        const float value2 = fCombatExplosionStaggerPowerThreshold_uValue_str;
+        if (!(!(arg3 > value2))) {
+            return CombatFormulas_CalcStagger(0, arg1, value1, arg4);
+        }
+        return static_cast<uint64_t>(0);
+    }
+    return static_cast<uint64_t>(0);
+}
+}   // namespace ns_CombatFormulas_CalcExplosionStagger
+
+// @f4 0x140660220
+namespace ns_CombatFormulas_CalcStagger {
+class TESForm;
+
+class TBO_InstanceData {
+public:
+    virtual ~TBO_InstanceData() throw();
+    long refCount;
+};
+
+class BGSObjectInstance {
+public:
+    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData) throw();
+    ~BGSObjectInstance() throw()
+    {
+        TBO_InstanceData* pData = pInstanceData;
+        if (pData && _InterlockedDecrement(&pData->refCount) == 0)
+            delete pData;
+    }
+
+    TESForm* pObject;
+    TBO_InstanceData* pInstanceData;
+};
+
+class TESActorBase {
+public:
+    uint8_t unk00[0x1ac];
+    int iLevel;
+};
+
+class Actor {
+public:
+    virtual void vfunc0();
+    virtual void vfunc1();
+    virtual void vfunc2();
+    virtual void vfunc3();
+    virtual void vfunc4();
+    virtual void vfunc5();
+    virtual void vfunc6();
+    virtual void vfunc7();
+    virtual void vfunc8();
+    virtual void vfunc9();
+    virtual void vfunc10();
+    virtual void vfunc11();
+    virtual void vfunc12();
+    virtual void vfunc13();
+    virtual void vfunc14();
+    virtual void vfunc15();
+    virtual void vfunc16();
+    virtual void vfunc17();
+    virtual void vfunc18();
+    virtual void vfunc19();
+    virtual void vfunc20();
+    virtual void vfunc21();
+    virtual void vfunc22();
+    virtual void vfunc23();
+    virtual void vfunc24();
+    virtual void vfunc25();
+    virtual void vfunc26();
+    virtual void vfunc27();
+    virtual void vfunc28();
+    virtual void vfunc29();
+    virtual void vfunc30();
+    virtual void vfunc31();
+    virtual void vfunc32();
+    virtual void vfunc33();
+    virtual void vfunc34();
+    virtual void vfunc35();
+    virtual void vfunc36();
+    virtual void vfunc37();
+    virtual void vfunc38();
+    virtual void vfunc39();
+    virtual void vfunc40();
+    virtual void vfunc41();
+    virtual void vfunc42();
+    virtual void vfunc43();
+    virtual void vfunc44();
+    virtual void vfunc45();
+    virtual void vfunc46();
+    virtual void vfunc47();
+    virtual void vfunc48();
+    virtual void vfunc49();
+    virtual void vfunc50();
+    virtual void vfunc51();
+    virtual void vfunc52();
+    virtual void vfunc53();
+    virtual void vfunc54();
+    virtual void vfunc55();
+    virtual void vfunc56();
+    virtual void vfunc57();
+    virtual void vfunc58();
+    virtual void vfunc59();
+    virtual void vfunc60();
+    virtual void vfunc61();
+    virtual void vfunc62();
+    virtual void vfunc63();
+    virtual void vfunc64();
+    virtual void vfunc65();
+    virtual void vfunc66();
+    virtual void vfunc67();
+    virtual void vfunc68();
+    virtual void vfunc69();
+    virtual void vfunc70();
+    virtual void vfunc71();
+    virtual void vfunc72();
+    virtual void vfunc73();
+    virtual void vfunc74();
+    virtual void vfunc75();
+    virtual void vfunc76();
+    virtual void vfunc77();
+    virtual void vfunc78();
+    virtual void vfunc79();
+    virtual void vfunc80();
+    virtual void vfunc81();
+    virtual void vfunc82();
+    virtual void vfunc83();
+    virtual void vfunc84();
+    virtual void vfunc85();
+    virtual void vfunc86();
+    virtual void vfunc87();
+    virtual void vfunc88();
+    virtual void vfunc89();
+    virtual void vfunc90();
+    virtual void vfunc91();
+    virtual void vfunc92();
+    virtual void vfunc93();
+    virtual void vfunc94();
+    virtual void vfunc95();
+    virtual void vfunc96();
+    virtual void vfunc97();
+    virtual void vfunc98();
+    virtual void vfunc99();
+    virtual void vfunc100();
+    virtual void vfunc101();
+    virtual void vfunc102();
+    virtual void vfunc103();
+    virtual void vfunc104();
+    virtual void vfunc105();
+    virtual void vfunc106();
+    virtual void vfunc107();
+    virtual void vfunc108();
+    virtual void vfunc109();
+    virtual void vfunc110();
+    virtual void vfunc111();
+    virtual void vfunc112();
+    virtual void vfunc113();
+    virtual void vfunc114();
+    virtual void vfunc115();
+    virtual void vfunc116();
+    virtual void vfunc117();
+    virtual void vfunc118();
+    virtual void vfunc119();
+    virtual void vfunc120();
+    virtual void vfunc121();
+    virtual void vfunc122();
+    virtual void vfunc123();
+    virtual void vfunc124();
+    virtual void vfunc125();
+    virtual void vfunc126();
+    virtual void vfunc127();
+    virtual void vfunc128();
+    virtual void vfunc129();
+    virtual void vfunc130();
+    virtual void vfunc131();
+    virtual void vfunc132();
+    virtual void vfunc133();
+    virtual void vfunc134();
+    virtual void vfunc135();
+    virtual void vfunc136();
+    virtual void vfunc137();
+    virtual void vfunc138();
+    virtual void vfunc139();
+    virtual void vfunc140();
+    virtual void vfunc141();
+    virtual void vfunc142();
+    virtual void vfunc143();
+    virtual void vfunc144();
+    virtual TESActorBase* GetActorBase() throw();
+};
+
+class ActorValueOwner {
+public:
+    virtual void vfunc00();
+};
+
+class BGSEntryPoint {
+public:
+    enum ENTRY_POINT {
+        kModStaggerTarget = 0x21,
+        kModStaggerAttacker = 0x22
+    };
+    static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...) throw();
+};
+
+enum STAGGER_MAGNITUDE {
+    kStaggerNone = 0,
+    kStaggerLarge = 4
+};
+
+class CombatFormulas {
+public:
+    static STAGGER_MAGNITUDE CalcStagger(ActorValueOwner* apAttacker, ActorValueOwner* apTarget, int aiStaggerMagnitude);
+};
+
+static inline Actor* ActorFromOwner(ActorValueOwner* apOwner)
+{
+    return apOwner ? (Actor*)((char*)apOwner - 0x58) : 0;
+}
+
+// src: PC_PDB_2019 0x140660220
+STAGGER_MAGNITUDE CombatFormulas::CalcStagger(ActorValueOwner* apAttacker, ActorValueOwner* apTarget, int aiStaggerMagnitude)
+{
+    Actor* attacker = ActorFromOwner(apAttacker);
+    Actor* target = ActorFromOwner(apTarget);
+    int attackerLevel = attacker ? attacker->GetActorBase()->iLevel : 1;
+    aiStaggerMagnitude += attackerLevel;
+    int targetLevel = target ? target->GetActorBase()->iLevel : 1;
+    float ftempMagnitude = (float)(aiStaggerMagnitude - targetLevel);
+    BGSObjectInstance attackerInstance((TESForm*)attacker, 0);
+    BGSObjectInstance targetInstance((TESForm*)target, 0);
+    if (attackerInstance.pObject)
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModStaggerAttacker, (Actor*)attackerInstance.pObject, &targetInstance, &ftempMagnitude);
+    if (targetInstance.pObject)
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModStaggerTarget, (Actor*)targetInstance.pObject, &attackerInstance, &ftempMagnitude);
+    int result = (int)ftempMagnitude;
+    if (result > 4)
+        result = 4;
+    else if (result < 0)
+        result = 0;
+    return (STAGGER_MAGNITUDE)result;
+}
+}   // namespace ns_CombatFormulas_CalcStagger
+
+// @f4 0x140660370
+namespace ns_CombatFormulas_CalcAttackActionPointsDrain {
+extern const float real_3f800000;
+extern float fActionPointsBashBase_uValue_str;
+extern float fActionPointsPowerBashBase_uValue_str;
+extern float fActionPointsAttackWeaponBase_uValue_str;
+extern float fActionPointsAttackWeaponMult_uValue_str;
+extern float fPowerAttackActionPointsPenalty_uValue_str;
+
+class Actor;
+class ActorValueOwner;
+class BGSEquipSlot;
+class BGSKeyword;
+class SpellItem;
+class TESForm;
+class TESObjectWEAP;
+
+// src: PDB 1.10.155
+class TBO_InstanceData
+{
+public:
+	virtual void Release(int a_delete);
+	long iRefCount;  // 08
+};
+
+// src: PDB 1.10.155
+template <class T>
+class BSTSmartPointer
+{
+public:
+	T* pPtr;  // 00
+};
+
+// src: PDB 1.10.155
+class BGSObjectInstance
+{
+public:
+	TESForm* pObject;                                  // 00
+	BSTSmartPointer<TBO_InstanceData> spInstanceData;  // 08
+};
+
+// src: PDB 1.10.155
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+};
+
+// src: PDB 1.10.155
+class NiRefObject
+{
+public:
+	virtual void dtr_NiRefObject();
+	long iRefCount;  // 08
+};
+
+// src: PDB 1.10.155
+struct AttackData
+{
+	float fDamageMult;            // 00
+	float fAttackChance;          // 04
+	SpellItem* pAttackSpell;      // 08
+	unsigned int uiFlags;         // 10
+	float fAttackAngle;           // 14
+	float fStrikeAngle;           // 18
+	int iStaggerOffset;           // 1C
+	BGSKeyword* pAttackType;      // 20
+	float fKnockdown;             // 28
+	float fRecoveryTime;          // 2C
+	float fActionPointsMult;      // 30
+};
+
+// src: PDB 1.10.155
+class BGSAttackData : public NiRefObject
+{
+public:
+	BSFixedString Event;               // 10
+	AttackData Data;                   // 18
+	BGSEquipSlot* pWeaponEquipSlot;    // 50
+	BGSEquipSlot* pRequiredEquipSlot;  // 58
+};
+
+extern "C" float TESWeightForm_GetFormWeight(TESForm* apObject, TBO_InstanceData* apInstanceData);
+extern "C" const BGSObjectInstanceT<TESObjectWEAP>* Actor_GetUnarmedWeapon(Actor* apActor, BGSObjectInstanceT<TESObjectWEAP>* apResult);
+extern "C" void BGSObjectInstance_ctor(BGSObjectInstance* apInstance, const BGSObjectInstanceT<TESObjectWEAP>* apWeapon);
+extern "C" void BGSEntryPoint_HandleEntryPoint(int aiEntryPoint, Actor* apActor, const BGSObjectInstance* apInstance, float* apValue);
+
+static inline void ReleaseInstanceData(TBO_InstanceData* apInstanceData)
+{
+	if (apInstanceData != nullptr && _InterlockedDecrement(&apInstanceData->iRefCount) == 0)
+		apInstanceData->Release(1);
+}
+
+struct CombatFormulas
+{
+	// src: PC_PDB_2019 0x140660370
+	static float CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSAttackData* apAttackData, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon);
+};
+
+float CombatFormulas::CalcAttackActionPointsDrain(ActorValueOwner* apActor, BGSAttackData* apAttackData, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
+{
+	float fActionPoints = 0.0f;
+
+	// ActorValueOwner is a base subobject at offset 0x58 inside Actor
+	Actor* pActor = apActor != nullptr ? reinterpret_cast<Actor*>(reinterpret_cast<char*>(apActor) - 0x58) : nullptr;
+
+	if (((unsigned char)(apAttackData->Data.uiFlags >> 1) & 1) != 0)
+	{
+		if (((unsigned char)(apAttackData->Data.uiFlags >> 2) & 1) != 0)
+			fActionPoints = fActionPointsPowerBashBase_uValue_str;
+		else
+			fActionPoints = fActionPointsBashBase_uValue_str;
+	}
+	else if (((unsigned char)(apAttackData->Data.uiFlags >> 2) & 1) != 0)
+	{
+		BGSObjectInstanceT<TESObjectWEAP> weaponInstance;
+		BGSObjectInstance unarmedInstance;
+
+		float fFormWeight = TESWeightForm_GetFormWeight(arWeapon.pObject, arWeapon.spInstanceData.pPtr);
+		fFormWeight = fFormWeight > 0.0f ? fFormWeight : real_3f800000;
+		fActionPoints = (fActionPointsAttackWeaponMult_uValue_str * fFormWeight + fActionPointsAttackWeaponBase_uValue_str) * fPowerAttackActionPointsPenalty_uValue_str;
+
+		const BGSObjectInstanceT<TESObjectWEAP>* pUnarmedWeapon = Actor_GetUnarmedWeapon(pActor, &weaponInstance);
+		BGSObjectInstance_ctor(&unarmedInstance, pUnarmedWeapon);
+		ReleaseInstanceData(weaponInstance.spInstanceData.pPtr);
+
+		const BGSObjectInstance* pInstance = &unarmedInstance;
+		if (arWeapon.pObject != nullptr)
+			pInstance = &arWeapon;
+
+		BGSEntryPoint_HandleEntryPoint(27, pActor, pInstance, &fActionPoints);
+
+		ReleaseInstanceData(unarmedInstance.spInstanceData.pPtr);
+	}
+
+	return fActionPoints * apAttackData->Data.fActionPointsMult;
+}
+}   // namespace ns_CombatFormulas_CalcAttackActionPointsDrain
+
+// @f4 0x1406604c0
+namespace ns_CombatFormulas_CalcBlockActionPointsDrain {
+extern "C" float fActionPointsBlockStaggerMult_uValue_str;
+extern "C" float fActionPointsBlockDmgMult_uValue_str;
+extern "C" float fActionPointsBlockBase_uValue_str;
+
+struct CombatFormulas_CalcBlockActionPointsDrain_Struct {
+    uint8_t unk00[0x94];
+    float unk94;
+    uint8_t unk98[0x08];
+    float unka0;
+    uint8_t unka4[0x08];
+    int32_t unkac;
+};
+
+extern "C" float CombatFormulas_CalcBlockActionPointsDrain(CombatFormulas_CalcBlockActionPointsDrain_Struct* self)
+{
+    float a = self->unka0 * self->unk94;
+    float b = (float)self->unkac * fActionPointsBlockStaggerMult_uValue_str + fActionPointsBlockBase_uValue_str;
+    return a * fActionPointsBlockDmgMult_uValue_str + b;
+}
+}   // namespace ns_CombatFormulas_CalcBlockActionPointsDrain
+
+// @f4 0x140660500
+namespace ns_CombatFormulas_CheckKnockdown {
+extern float real_42c80000;
+extern float fKnockdownBaseHealthThreshold_uValue_str;
+extern float fKnockdownCurrentHealthThreshold_uValue_str;
+extern float fKnockdownDamageMult_uValue_str;
+extern float fKnockdownAgilMult_uValue_str;
+extern float fKnockdownChance_uValue_str;
+extern float real_42480000;
+extern float fKnockdownDamageBase_uValue_str;
+extern float fKnockdownAgilBase_uValue_str;
+extern float real_447a0000;
+
+struct Value {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    uint64_t unkb8;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+};
+
+Value* BSTSingletonImplicit_ActorValue_QInstance();
+
+struct Object {
+    virtual void unk00();
+    virtual float unk08(uint64_t id);
+    virtual void unk10();
+    virtual float unk18(uint64_t id);
+};
+
+uint32_t BSRandom_UnsignedInt_uint(uint32_t max);
+
+bool CombatFormulas_CheckKnockdown(Object* owner, int arg)
+{
+    bool result = false;
+    uint64_t id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
+    float value = owner->unk08(id);
+    if (value > 0.0f && (value - static_cast<float>(arg)) > 0.0f) {
+        id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
+        float max = owner->unk18(id);
+        if (static_cast<float>(arg) / max * real_42c80000 > fKnockdownBaseHealthThreshold_uValue_str) {
+            result = true;
+        } else if (static_cast<float>(arg) / value * real_42c80000 > fKnockdownCurrentHealthThreshold_uValue_str) {
+            float chance = (static_cast<float>(arg) * fKnockdownDamageMult_uValue_str + fKnockdownDamageBase_uValue_str) /
+                           (real_42480000 * fKnockdownAgilMult_uValue_str + fKnockdownAgilBase_uValue_str);
+            if (chance >= fKnockdownChance_uValue_str)
+                (&chance)[0] = fKnockdownChance_uValue_str;
+            unsigned int roll = BSRandom_UnsignedInt_uint(0xFFFFFFFFu) % 1000;
+            chance *= real_447a0000;
+            if (static_cast<int>(roll) < static_cast<int>(chance))
+                result = true;
+        }
+    }
+    return result;
+}
+}   // namespace ns_CombatFormulas_CheckKnockdown
+
+// @f4 0x140660660
+namespace ns_CombatFormulas_GetKnockbackSpeed {
+extern float fKnockbackAgilMult_uValue_str;
+extern const float real_42480000;
+extern float fKnockbackAgilBase_uValue_str;
+extern float fKnockbackDamageMult_uValue_str;
+extern float fKnockbackDamageBase_uValue_str;
+// src: reasoned — evaluates an integer-scaled value with shared affine factors.
+float EvaluateScaledIntegerValue(void *context, int32_t value) {
+  (void)context;
+  float factor = real_42480000 * fKnockbackAgilMult_uValue_str + fKnockbackAgilBase_uValue_str;
+  float result = static_cast<float>(value) * fKnockbackDamageMult_uValue_str + fKnockbackDamageBase_uValue_str;
+  return result * factor;
+}
+}   // namespace ns_CombatFormulas_GetKnockbackSpeed
+
+// @f4 0x1406606d0
+namespace ns_CombatFormulas_GetArrowGravity {
+extern "C" float fArrowGravityMult_uValue_str;
+extern "C" float fArrowGravityBase_uValue_str;
+extern "C" float real_3f800000;
+extern "C" float fArrowWeakGravity_uValue_str;
+
+extern "C" float CombatFormulas_GetArrowGravity(float a, float b)
+{
+    float t = (fArrowGravityBase_uValue_str - fArrowGravityMult_uValue_str * b) * a + (real_3f800000 - a) * fArrowWeakGravity_uValue_str;
+    return t >= 0.0f ? t : 0.0f;
+}
+}   // namespace ns_CombatFormulas_GetArrowGravity
+
+// @f4 0x140660720
+namespace ns_CombatFormulas_CalcArrowPower {
+extern float fArrowBowMinTime_uValue_str;
+extern float real_3f800000;
+extern float fArrowMinPower_uValue_str;
+extern float fBowDrawTime_uValue_str;
+
+float CombatFormulas_CalcArrowPower(float value, float range, float fallbackRange)
+{
+    float low = fArrowBowMinTime_uValue_str;
+    float delta = value - low;
+    float result = real_3f800000;
+
+    if (!(0.0f < delta))
+        return fArrowMinPower_uValue_str;
+
+    if (!(0.0f < range))
+        range = result;
+
+    float span = (fBowDrawTime_uValue_str - low) / range;
+
+    if (!(span <= delta))
+    {
+        result = (result - fArrowMinPower_uValue_str) * (delta / span) + fArrowMinPower_uValue_str;
+    }
+
+    return result;
+}
+}   // namespace ns_CombatFormulas_CalcArrowPower
+
+// @f4 0x140660790
+namespace ns_CombatFormulas_GetArrowPowerSpeedMult {
+extern float fArrowMinPower_uValue_str;
+extern float real_3f800000;
+extern float fArrowMinVelocity_uValue_str;
+
+float CombatFormulas_GetArrowPowerSpeedMult(float value)
+{
+    return (value - fArrowMinPower_uValue_str) / (real_3f800000 - fArrowMinPower_uValue_str) * (real_3f800000 - fArrowMinVelocity_uValue_str) + fArrowMinVelocity_uValue_str;
+}
+}   // namespace ns_CombatFormulas_GetArrowPowerSpeedMult
+
+// @f4 0x1406607d0
+namespace ns_CombatFormulas_GetArrowWeaponSpeedMult {
+extern uint32_t S5_CombatFormulas;
+extern float fconst;
+extern float fArrowBowFastMult_uValue_str;
+extern float fArrowBowSlowMult_uValue_str;
+extern float real_3f800000;
+extern float fArrowMinBowVelocity_uValue_str;
+
+float CombatFormulas_GetArrowWeaponSpeedMult(float value)
+{
+    float upper = fArrowBowFastMult_uValue_str;
+    float lower = fArrowBowSlowMult_uValue_str;
+    float one = real_3f800000;
+    float clamped = value;
+    float scale;
+
+    if ((S5_CombatFormulas & 1) == 0)
+    {
+        scale = (one - fArrowMinBowVelocity_uValue_str) / (upper - lower);
+        S5_CombatFormulas |= 1;
+        fconst = scale;
+    }
+    else
+    {
+        scale = fconst;
+    }
+
+    if (clamped >= upper)
+        clamped = upper;
+    if (clamped > lower)
+        ;
+    else
+        clamped = lower;
+
+    return one + (lower - clamped) * scale;
+}
+}   // namespace ns_CombatFormulas_GetArrowWeaponSpeedMult
+
+// @f4 0x1406608f0
+namespace ns_CombatFormulas_GetInitialTargetValue {
+// addr: 0x1406608f0
+// src: reasoned from disassembly, names from PC_PDB_2019 0x1406608f0
+extern "C" float powf(float, float);
+extern "C" float fCombatDistanceMin_uValue_str;
+extern "C" float fCombatVulnerabilityMod_uValue_str;
+extern "C" float fCombatRelativeDamageMod_uValue_str;
+extern "C" float real_3c23d70a;
+extern "C" float real_3f800000;
+extern "C" float fCombatDamageScale_uValue_str;
+float CombatFormulas_GetInitialTargetValue(float afTargetBaseHealth, float afTargetCurrentHealth, float afActorBaseHealth, float afTargetModfiedDamage, float afDistance) {
+    float fHealthLost = (afTargetBaseHealth - afTargetCurrentHealth) * fCombatVulnerabilityMod_uValue_str;
+    float fDamageRatio = (afTargetModfiedDamage / afActorBaseHealth) * fCombatRelativeDamageMod_uValue_str;
+    float fDist = afDistance - fCombatDistanceMin_uValue_str;
+    float fScaled = (fDist > 0.0f ? fDist : 0.0f) * real_3c23d70a;
+    return powf(real_3f800000 / (fScaled + real_3f800000), fCombatDamageScale_uValue_str) * (fDamageRatio + fHealthLost);
+}
+}   // namespace ns_CombatFormulas_GetInitialTargetValue
+
+// @f4 0x140660980
+namespace ns_CombatFormulas_GetCriticalChance {
+extern void *BSTSingletonImplicit_ActorValue_QInstance();
+// src: reasoned — evaluates an optional object's interface with a shared
+// context.
+float EvaluateOptionalObjectInterface(void *object) {
+  if (object) {
+    void *manager = BSTSingletonImplicit_ActorValue_QInstance();
+    void *context =
+        *reinterpret_cast<void **>(static_cast<uint8_t *>(manager) + 0xA0);
+    void *component = static_cast<uint8_t *>(object) + 0x58;
+    typedef float (*Evaluate)(void *, void *);
+    Evaluate *methods = *static_cast<Evaluate **>(component);
+    return methods[1](component, context);
+  }
+  return 0.0f;
+}
+}   // namespace ns_CombatFormulas_GetCriticalChance
+
+// @f4 0x140660af0
+namespace ns_CombatFormulas_CalcExplosionPower {
+// The unit value.  src: reasoned name
+extern "C" float real_3f800000;
+
+// Blends a value between two bounds and returns the falloff weight.
+// src: reasoned name
+float CombatFormulas_CalcExplosionPower(float value, float upper, float limit)
+{
+    if (value >= limit)
+        return real_3f800000;
+
+    if (upper >= limit) {
+        float t = (limit - value) / (upper - value);
+        return real_3f800000 - t * t;
+    }
+
+    return 0.0f;
+}
+}   // namespace ns_CombatFormulas_CalcExplosionPower
+
+// @f4 0x140660ba0
+namespace ns_CombatFormulas_GetGrenadeBounceTime {
+extern float fCombatGrenadeBounceTimeMin_uValue_str;
+extern float fCombatGrenadeBounceTimeMax_uValue_str;
+
+float CombatFormulas_GetGrenadeBounceTime()
+{
+    return ((fCombatGrenadeBounceTimeMax_uValue_str - fCombatGrenadeBounceTimeMin_uValue_str) * 0.5f) + fCombatGrenadeBounceTimeMin_uValue_str;
+}
+}   // namespace ns_CombatFormulas_GetGrenadeBounceTime
+
+// @f4 0x140660bd0
+namespace ns_CombatFormulas_GetBaseChanceToHitFromSize {
+// Does nothing (an empty override or callback).
+void CombatFormulas_GetBaseChanceToHitFromSize()
+{
+}
+}   // namespace ns_CombatFormulas_GetBaseChanceToHitFromSize
+
+// @f4 0x140660c80
+namespace ns_CombatFormulas_GetScreenSplatterCount {
+extern float fBloodSplatterCountRandomMargin_uValue_str;
+extern float fBloodSplatterCountBase_uValue_str;
+extern float fBloodSplatterCountDamageMult_uValue_str;
+extern float fBloodSplatterCountDamageBase_uValue_str;
+
+float BSRandom_Float(float lo, float hi);
+
+int CombatFormulas_GetScreenSplatterCount(float level)
+{
+    float range = fBloodSplatterCountRandomMargin_uValue_str;
+    float offset = fBloodSplatterCountBase_uValue_str;
+    float base = fBloodSplatterCountDamageMult_uValue_str * level + fBloodSplatterCountDamageBase_uValue_str;
+    float rnd = BSRandom_Float(-range, range);
+    int value = (int)((base + offset) + rnd);
+    return value < 0 ? 0 : value;
+}
+}   // namespace ns_CombatFormulas_GetScreenSplatterCount
+
 // @f4 0x140661300
 namespace ns_CombatFormulas_CalculateActorAccuracyMult {
 struct ValueHolder {
@@ -652,12 +1358,12 @@ extern float fCombatAccuracyTargetLostMult_uValue_str;
 
 extern ValueHolder* Actor_GetCombatStyle();
 extern float CombatAIFormulas_CalcGroupOffensiveMult(Owner* owner);
-extern float CombatAIFormulas_Interpolate_float_float_float(float a, float b, float c);
+extern float CombatAIFormulas_Interpolate(float a, float b, float c);
 extern bool Actor_IsBlindFiring(Owner* owner);
 
 float CombatFormulas_CalculateActorAccuracyMult(Owner* owner) {
     float result = Actor_GetCombatStyle()->value;
-    result *= CombatAIFormulas_Interpolate_float_float_float(CombatAIFormulas_CalcGroupOffensiveMult(owner), fCombatAccuracyGroupMultMin_uValue_str, fCombatAccuracyGroupMultMax_uValue_str);
+    result *= CombatAIFormulas_Interpolate(CombatAIFormulas_CalcGroupOffensiveMult(owner), fCombatAccuracyGroupMultMin_uValue_str, fCombatAccuracyGroupMultMax_uValue_str);
     if (Actor_IsBlindFiring(owner))
         result *= fCombatAccuracyBlindFireMult_uValue_str;
     SubObject* sub = owner->sub;
@@ -1125,29 +1831,29 @@ struct WeaponFlags {
 };
 
 // BSIntrusiveRefCounted with a virtual deleting destructor
-struct BSIntrusiveRefCounted_140661530 {
+struct LocalBSIntrusiveRefCounted {
     virtual void DeleteThis(unsigned int aFlags);
     long m_uiRefCount;
 };
 
 // TESObjectWEAP::InstanceData
-struct WeaponInstanceData : BSIntrusiveRefCounted_140661530 {
+struct WeaponInstanceData : LocalBSIntrusiveRefCounted {
     char pad10[0x100];
     WeaponFlags flags;
 };
 
 // TESObjectWEAP
-struct TESObjectWEAP_140661530 {
+struct LocalTESObjectWEAP {
     char pad00[0x2a8];
     WeaponFlags flags;
 };
 
 // BGSObjectInstanceT<TESObjectWEAP>
-struct BGSObjectInstanceT_140661530 {
-    TESObjectWEAP_140661530* pObject;
+struct LocalBGSObjectInstanceT {
+    LocalTESObjectWEAP* pObject;
     WeaponInstanceData* spInstanceData;
 
-    ~BGSObjectInstanceT_140661530() throw() {
+    ~LocalBGSObjectInstanceT() throw() {
         WeaponInstanceData* data = spInstanceData;
         if (data) {
             if (_InterlockedDecrement(&data->m_uiRefCount) == 0) {
@@ -1158,19 +1864,19 @@ struct BGSObjectInstanceT_140661530 {
 };
 
 // BGSEquipIndex
-struct BGSEquipIndex_140661530 {
+struct LocalBGSEquipIndex {
     uint32_t uiIndex;
 };
 
 // Actor
-struct Actor_140661530 {
+struct LocalActor {
     char pad00[0x134];
     uint32_t uiStateFlags;
 
     // GetBodyPartData
     BGSBodyPartData* Actor_GetBodyPartData() const;
     // GetCurrentWeapon
-    BGSObjectInstanceT_140661530 Actor_GetCurrentWeapon(BGSEquipIndex_140661530 aIndex) const;
+    LocalBGSObjectInstanceT Actor_GetCurrentWeapon(LocalBGSEquipIndex aIndex) const;
 };
 
 struct EmptyFunctor {
@@ -1179,7 +1885,7 @@ struct EmptyFunctor {
 // captured lambda state
 struct Closure {
     uint32_t* pCount;
-    Actor_140661530* pActor;
+    LocalActor* pActor;
     EmptyFunctor* pFunctor;
 };
 
@@ -1190,9 +1896,9 @@ extern float fAimCrippleWobbleSingleLimb_uValue_str;
 extern float fAimCrippleWobbleScopeMult_uValue_str;
 extern float fAimCrippleWobbleIronSightMult_uValue_str;
 extern float fAimCrippleWobbleHipMult_uValue_str;
-extern BGSEquipIndex_140661530 BGSEquipIndex_DEFAULT;
+extern LocalBGSEquipIndex BGSEquipIndex_DEFAULT;
 
-float CombatFormulas_CalculateAimCrippleWobble(Actor_140661530& arActor) {
+float CombatFormulas_CalculateAimCrippleWobble(LocalActor& arActor) {
     uint32_t count = 0;
     BGSBodyPartData* data = arActor.Actor_GetBodyPartData();
     if (data) {
@@ -1211,7 +1917,7 @@ float CombatFormulas_CalculateAimCrippleWobble(Actor_140661530& arActor) {
     } else {
         wobble = 0.0f;
     }
-    BGSObjectInstanceT_140661530 weapon = arActor.Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    LocalBGSObjectInstanceT weapon = arActor.Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     uint32_t state = (arActor.uiStateFlags >> 14) & 0xf;
     if (((state - 6) & 0xfffffffd) == 0) {
         bool flagSet = false;
@@ -1791,27 +2497,27 @@ float CombatFormulas_GetWeaponDisplayAccuracy(Unit* self)
 }   // namespace ns_CombatFormulas_GetWeaponDisplayAccuracy
 
 // @f4 0x140661f60
-namespace ns_lambda_3917b636_operator_call_CombatFormulas {
+namespace ns_CombatFormulas_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_CombatFormulas(uint32_t* key, uint64_t* value) {
+bool CombatFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatFormulas
+}   // namespace ns_CombatFormulas_lambda_3917b636_operator_call
 
 // @f4 0x140661fb0
-namespace ns_lambda_4b841932_operator_call_CombatFormulas {
+namespace ns_CombatFormulas_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1831,24 +2537,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_CombatFormulas(void* unused, Record** recordSlot) {
+bool CombatFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatFormulas
+}   // namespace ns_CombatFormulas_lambda_4b841932_operator_call
 
 // @f4 0x140662020
-namespace ns_lambda_b4f61d57_operator_call_CombatFormulas {
+namespace ns_CombatFormulas_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -1861,7 +2567,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_CombatFormulas(FlagHolder14b5* self, void* unused, void* arg)
+int CombatFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -1872,11 +2578,11 @@ int lambda_b4f61d57_operator_call_CombatFormulas(FlagHolder14b5* self, void* unu
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_CombatFormulas
+}   // namespace ns_CombatFormulas_lambda_b4f61d57_operator_call
 
 // @f4 0x140662080
-namespace ns_lambda_8070c6ed_operator_call_CombatFormulas {
-// lambda_8070c6ed_operator_call_CombatFormulas: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_CombatFormulas_lambda_8070c6ed_operator_call {
+// CombatFormulas_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -1895,42 +2601,42 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_CombatFormulas(void* a_key, Item* a_item);
+    uint32_t CombatFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_CombatFormulas(void* a_key, Item* a_item)
+uint32_t Callback::CombatFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_CombatFormulas
+}   // namespace ns_CombatFormulas_lambda_8070c6ed_operator_call
 
 // @f4 0x1406620d0
-namespace ns_lambda_b9c944ed_operator_call {
+namespace ns_CombatFormulas_lambda_b9c944ed_operator_call {
 // BSTArray<EquippedItem, BSScrapArrayAllocator>::Add; adds one item and returns its index.  // src: PDB 1.10.155
 extern "C" int BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, const void* item);
 
-// lambda_b9c944ed_operator_call  // src: PDB 1.10.155 (<lambda_b9c944ed12adca13f3e08d8c84a6d106>::operator())
-__int64 lambda_b9c944ed_operator_call(void** arEquippedItem, const void* item) {
+// CombatFormulas_lambda_b9c944ed_operator_call  // src: PDB 1.10.155 (<lambda_b9c944ed12adca13f3e08d8c84a6d106>::operator())
+__int64 CombatFormulas_lambda_b9c944ed_operator_call(void** arEquippedItem, const void* item) {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*arEquippedItem, item);
     return 1;
 }
-}   // namespace ns_lambda_b9c944ed_operator_call
+}   // namespace ns_CombatFormulas_lambda_b9c944ed_operator_call
 
 // @f4 0x140662100
-namespace ns_lambda_30d350e1_operator_call {
+namespace ns_CombatFormulas_lambda_30d350e1_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_30d350e1_operator_call(Target** slot)
+int CombatFormulas_lambda_30d350e1_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_30d350e1_operator_call
+}   // namespace ns_CombatFormulas_lambda_30d350e1_operator_call
 
 // @f4 0x140662210
 namespace ns_GetResistanceFactors {
@@ -2050,9 +2756,9 @@ bool GetResistanceFactors(const ActorValueInfo* value, ResistanceSettings* setti
 }   // namespace ns_GetResistanceFactors
 
 // @f4 0x140662680
-namespace ns_lambda_c6672402_operator_call {
+namespace ns_CombatFormulas_lambda_c6672402_operator_call {
 // The float combiner.  src: traced callee
-extern "C" float lambda_a0c20160_operator_call(void* p0, float value, void* p20);
+extern "C" float CombatFormulas_lambda_a0c20160_operator_call(void* p0, float value, void* p20);
 
 // The argument object.  src: reasoned name
 struct ArgObject {
@@ -2069,25 +2775,25 @@ struct Accumulator {
 };
 
 // Combines the float into the accumulator.  src: reasoned name
-uint32_t lambda_c6672402_operator_call(Accumulator* self, ArgObject* arg, float value)
+uint32_t CombatFormulas_lambda_c6672402_operator_call(Accumulator* self, ArgObject* arg, float value)
 {
     if (arg && arg->m_ucKind1a == 0xc) {
         float result = value;
         if (arg->m_pField20)
-            result = lambda_a0c20160_operator_call(self->m_pField0, value, arg->m_pField20);
+            result = CombatFormulas_lambda_a0c20160_operator_call(self->m_pField0, value, arg->m_pField20);
 
         float* pOut = self->m_pField8;
         *pOut += result;
     }
     return 1;
 }
-}   // namespace ns_lambda_c6672402_operator_call
+}   // namespace ns_CombatFormulas_lambda_c6672402_operator_call
 
 // @f4 0x140662740
-namespace ns_lambda_3309ef2b_operator_call {
+namespace ns_CombatFormulas_lambda_3309ef2b_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-uint8_t lambda_3309ef2b_operator_call(uint64_t argument1,int64_t argument2)
+uint8_t CombatFormulas_lambda_3309ef2b_operator_call(uint64_t argument1,int64_t argument2)
 
 {
 
@@ -2122,13 +2828,13 @@ uint8_t lambda_3309ef2b_operator_call(uint64_t argument1,int64_t argument2)
   return 1;
 
 }
-}   // namespace ns_lambda_3309ef2b_operator_call
+}   // namespace ns_CombatFormulas_lambda_3309ef2b_operator_call
 
 // @f4 0x1406627a0
-namespace ns_lambda_3309ef2b_helper_func_cdecl {
+namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 
-uint8_t lambda_3309ef2b_helper_func_cdecl(int64_t argument1)
+uint8_t CombatFormulas_lambda_3309ef2b_helper_func_cdecl(int64_t argument1)
 
 {
 
@@ -2163,13 +2869,13 @@ uint8_t lambda_3309ef2b_helper_func_cdecl(int64_t argument1)
   return 1;
 
 }
-}   // namespace ns_lambda_3309ef2b_helper_func_cdecl
+}   // namespace ns_CombatFormulas_lambda_3309ef2b_helper_func_cdecl
 
 // @f4 0x140662830
-namespace ns_lambda_ccbd8470_operator_call {
+namespace ns_CombatFormulas_lambda_ccbd8470_operator_call {
 typedef float (*MemberCallback_27)(uint64_t, uint64_t);
 
-uint64_t lambda_ccbd8470_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t CombatFormulas_lambda_ccbd8470_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arg2 + 0x100);
     if (!(value61 == 0)) {
@@ -2188,76 +2894,76 @@ uint64_t lambda_ccbd8470_operator_call(uint64_t arg1, uint64_t arg2)
     const uint8_t value611 = *reinterpret_cast<const uint8_t*>(value561);
     return static_cast<uint8_t>(value611 == static_cast<uint8_t>(0));
 }
-}   // namespace ns_lambda_ccbd8470_operator_call
+}   // namespace ns_CombatFormulas_lambda_ccbd8470_operator_call
 
 // @f4 0x140662890
-namespace ns_lambda_d02714e6_operator_call {
+namespace ns_CombatFormulas_lambda_d02714e6_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d02714e6_operator_call(uint32_t* key, uint64_t* value) {
+bool CombatFormulas_lambda_d02714e6_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_d02714e6_operator_call
+}   // namespace ns_CombatFormulas_lambda_d02714e6_operator_call
 
 // @f4 0x140662910
-namespace ns_lambda_055bd46b_operator_call {
+namespace ns_CombatFormulas_lambda_055bd46b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_055bd46b_operator_call(uint32_t* key, uint64_t* value) {
+bool CombatFormulas_lambda_055bd46b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_055bd46b_operator_call
+}   // namespace ns_CombatFormulas_lambda_055bd46b_operator_call
 
 // @f4 0x1406629a0
-namespace ns_lambda_2238e371_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatFormulas_lambda_2238e371_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_2238e371_operator_call(void*, void* entry)
+bool CombatFormulas_lambda_2238e371_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_2238e371_operator_call
+}   // namespace ns_CombatFormulas_lambda_2238e371_operator_call
 
 // @f4 0x1406629c0
-namespace ns_lambda_2238e371_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatFormulas_lambda_2238e371_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_2238e371_helper_func_cdecl(void* const& item)
+bool CombatFormulas_lambda_2238e371_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_2238e371_helper_func_cdecl
+}   // namespace ns_CombatFormulas_lambda_2238e371_helper_func_cdecl
 
 // @f4 0x140662a30
-namespace ns_lambda_9505c0fb_operator_call {
+namespace ns_CombatFormulas_lambda_9505c0fb_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -2277,24 +2983,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_9505c0fb_operator_call(void* unused, Record** recordSlot) {
+bool CombatFormulas_lambda_9505c0fb_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_9505c0fb_operator_call
+}   // namespace ns_CombatFormulas_lambda_9505c0fb_operator_call
 
 // @f4 0x140662a80
-namespace ns_lambda_9505c0fb_helper_func_cdecl {
+namespace ns_CombatFormulas_lambda_9505c0fb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2302,26 +3008,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_9505c0fb_helper_func_cdecl(ManagedObject* const& object)
+bool CombatFormulas_lambda_9505c0fb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_9505c0fb_helper_func_cdecl
+}   // namespace ns_CombatFormulas_lambda_9505c0fb_helper_func_cdecl
 
 // @f4 0x140662b00
-namespace ns_lambda_82c4be2d_operator_call {
+namespace ns_CombatFormulas_lambda_82c4be2d_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -2346,22 +3052,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_82c4be2d_operator_call
+}   // namespace ns_CombatFormulas_lambda_82c4be2d_operator_call
 
 // @f4 0x140662b40
-namespace ns_lambda_c6a13caa_operator_call {
+namespace ns_CombatFormulas_lambda_c6a13caa_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_c6a13caa_operator_call(void* apArg1)
+int CombatFormulas_lambda_c6a13caa_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_c6a13caa_operator_call
+}   // namespace ns_CombatFormulas_lambda_c6a13caa_operator_call
 
 // @f4 0x140662bd0
-namespace ns_lambda_8b8b7bb9_operator_call {
+namespace ns_CombatFormulas_lambda_8b8b7bb9_operator_call {
 // The object the counter lives on.  src: reasoned name
 struct CountHolder
 {
@@ -2380,7 +3086,7 @@ struct CountCandidate
 bool Actor_IsCrippled(void* aField8, void* aCandidate);
 
 // Counts the candidate when it is the current one.  src: reasoned name
-bool lambda_8b8b7bb9_operator_call(CountHolder* self, CountCandidate* aCandidate)
+bool CombatFormulas_lambda_8b8b7bb9_operator_call(CountHolder* self, CountCandidate* aCandidate)
 {
     void* candidate = aCandidate->m_pField100;
     if (candidate)
@@ -2393,14 +3099,14 @@ bool lambda_8b8b7bb9_operator_call(CountHolder* self, CountCandidate* aCandidate
     }
     return true;
 }
-}   // namespace ns_lambda_8b8b7bb9_operator_call
+}   // namespace ns_CombatFormulas_lambda_8b8b7bb9_operator_call
 
 // @f4 0x140662c30
-namespace ns_lambda_057807cb_operator_call {
+namespace ns_CombatFormulas_lambda_057807cb_operator_call {
 uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 uint64_t Actor_IsCrippled(uint64_t, uint64_t);
 
-uint8_t lambda_057807cb_operator_call(uint64_t *argument1,int64_t argument2)
+uint8_t CombatFormulas_lambda_057807cb_operator_call(uint64_t *argument1,int64_t argument2)
 
 {
   int64_t value1;
@@ -2423,10 +3129,10 @@ uint8_t lambda_057807cb_operator_call(uint64_t *argument1,int64_t argument2)
   }
   return static_cast<uint8_t>(1);
 }
-}   // namespace ns_lambda_057807cb_operator_call
+}   // namespace ns_CombatFormulas_lambda_057807cb_operator_call
 
 // @f4 0x140662cd0
-namespace ns_lambda_1f64d414_operator_call {
+namespace ns_CombatFormulas_lambda_1f64d414_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2444,13 +3150,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_1f64d414_operator_call(TypeMatcher* matcher, Form** slot)
+int CombatFormulas_lambda_1f64d414_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_1f64d414_operator_call
+}   // namespace ns_CombatFormulas_lambda_1f64d414_operator_call
 
 // @f4 0x140662e80
 namespace ns_AIProcess_ForEachAimModel_lambda_db94416c {
@@ -2507,7 +3213,7 @@ struct Context
     float* total;
 };
 
-extern "C" float lambda_a0c20160_operator_call(void* target, float value, void* data);
+extern "C" float CombatFormulas_lambda_a0c20160_operator_call(void* target, float value, void* data);
 
 void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* context, PairArray* array)
 {
@@ -2531,7 +3237,7 @@ void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* context, Pa
             void* ptr = form->ptr;
             float value;
             if (ptr)
-                value = lambda_a0c20160_operator_call(context->unk00, *(float*)&valueBits, ptr);
+                value = CombatFormulas_lambda_a0c20160_operator_call(context->unk00, *(float*)&valueBits, ptr);
             else
                 value = *(float*)&valueBits;
             *context->total = value + *context->total;
@@ -3037,12 +3743,12 @@ bool TESObjectWEAP_IsVariablePowerWeapon(UnknownData* object, UnknownData* other
 }   // namespace ns_TESObjectWEAP_IsVariablePowerWeapon
 
 // @f4 0x140663560
-namespace ns_NiMax_int_int {
+namespace ns_NiMax_int {
 // Returns the larger of the two values.
 int NiMax(int a, int b) {
     return a > b ? a : b;
 }
-}   // namespace ns_NiMax_int_int
+}   // namespace ns_NiMax_int
 
 // @f4 0x140663570
 namespace ns_ActorValue_QAIM_STABILITY {
@@ -4325,14 +5031,14 @@ void *ActorValue_QUNARMED_DAMAGE() {
 
 // @f4 0x142a14910
 namespace ns_init_ActionAttackMissed {
-extern unsigned char ActionAttackMissed_2[];
+extern unsigned char ActionAttackMissed[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_ActionAttackMissed();
 
 void init_ActionAttackMissed()
 {
-    BGSDefaultObject_ctor(ActionAttackMissed_2, "ActionAttackMissed_DO", 6, "Action sent when the actor performs an attack, but misses");
+    BGSDefaultObject_ctor(ActionAttackMissed, "ActionAttackMissed_DO", 6, "Action sent when the actor performs an attack, but misses");
     atexit_atonexit(atexit_ActionAttackMissed);
 }
 }   // namespace ns_init_ActionAttackMissed
@@ -4340,7 +5046,7 @@ void init_ActionAttackMissed()
 // @f4 0x142a14950
 namespace ns_init_ActionLegsCritical {
 struct DefaultObjectDefinition;
-extern DefaultObjectDefinition ActionLegsCritical_2;
+extern DefaultObjectDefinition ActionLegsCritical;
 
 void BGSDefaultObject_ctor(DefaultObjectDefinition* definition, const char* key, uint8_t formType,
                    const char* description);
@@ -4349,7 +5055,7 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_ActionLegsCritical()
 {
-    BGSDefaultObject_ctor(&ActionLegsCritical_2, "ActionLegsCritical_DO", 6,
+    BGSDefaultObject_ctor(&ActionLegsCritical, "ActionLegsCritical_DO", 6,
                    "Action performed when an actor's legs hit critical condition");
     return atexit_atonexit(atexit_ActionLegsCritical);
 }
@@ -4371,28 +5077,28 @@ void init_ActionLegsHeal()
 
 // @f4 0x142a149d0
 namespace ns_init_ActorAllowSubsegmentDamage_DO {
-extern unsigned char ActorAllowSubsegmentDamage_DO_2[];
+extern unsigned char ActorAllowSubsegmentDamage_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_ActorAllowSubsegmentDamage_DO();
 
 void init_ActorAllowSubsegmentDamage_DO()
 {
-    BGSDefaultObject_ctor(ActorAllowSubsegmentDamage_DO_2, "ActorAllowSubsegmentDamage_DO", 4, "Actors with this keyword will take subsegment damage even if they are the player's teammate.");
+    BGSDefaultObject_ctor(ActorAllowSubsegmentDamage_DO, "ActorAllowSubsegmentDamage_DO", 4, "Actors with this keyword will take subsegment damage even if they are the player's teammate.");
     atexit_atonexit(atexit_ActorAllowSubsegmentDamage_DO);
 }
 }   // namespace ns_init_ActorAllowSubsegmentDamage_DO
 
 // @f4 0x142a14a10
 namespace ns_init_ActorPreventSubsegmentDamage_DO {
-extern unsigned char ActorPreventSubsegmentDamage_DO_2[];
+extern unsigned char ActorPreventSubsegmentDamage_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_ActorPreventSubsegmentDamage_DO();
 
 void init_ActorPreventSubsegmentDamage_DO()
 {
-    BGSDefaultObject_ctor(ActorPreventSubsegmentDamage_DO_2, "ActorPreventSubsegmentDamage_DO", 4, "Actors with this keyword will not take subsegment damage.");
+    BGSDefaultObject_ctor(ActorPreventSubsegmentDamage_DO, "ActorPreventSubsegmentDamage_DO", 4, "Actors with this keyword will not take subsegment damage.");
     atexit_atonexit(atexit_ActorPreventSubsegmentDamage_DO);
 }
 }   // namespace ns_init_ActorPreventSubsegmentDamage_DO
@@ -4400,8 +5106,8 @@ void init_ActorPreventSubsegmentDamage_DO()
 // @f4 0x142a14a50
 namespace ns_init_AttackInjuredAlt1 {
 struct StringSetting;
-extern StringSetting AttackInjuredAlt1_2;
-extern const char string_425;
+extern StringSetting AttackInjuredAlt1;
+extern const char str_Keyword_applied_to_indicate_actor_s_Alt1;
 
 void BGSDefaultObject_ctor(StringSetting* setting, const char* key, uint8_t type, const char* defaultValue);
 void atexit_AttackInjuredAlt1();
@@ -4409,63 +5115,63 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_AttackInjuredAlt1()
 {
-    BGSDefaultObject_ctor(&AttackInjuredAlt1_2, "AttackInjuredAlt1", 4, &string_425);
+    BGSDefaultObject_ctor(&AttackInjuredAlt1, "AttackInjuredAlt1", 4, &str_Keyword_applied_to_indicate_actor_s_Alt1);
     return atexit_atonexit(atexit_AttackInjuredAlt1);
 }
 }   // namespace ns_init_AttackInjuredAlt1
 
 // @f4 0x142a14a90
 namespace ns_init_AttackInjuredAlt2 {
-extern unsigned char AttackInjuredAlt2_2[];
+extern unsigned char AttackInjuredAlt2[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_AttackInjuredAlt2();
 
 void init_AttackInjuredAlt2()
 {
-    BGSDefaultObject_ctor(AttackInjuredAlt2_2, "AttackInjuredAlt2", 4, "Keyword applied to indicate actor's Alt2 attack condition has been injured");
+    BGSDefaultObject_ctor(AttackInjuredAlt2, "AttackInjuredAlt2", 4, "Keyword applied to indicate actor's Alt2 attack condition has been injured");
     atexit_atonexit(atexit_AttackInjuredAlt2);
 }
 }   // namespace ns_init_AttackInjuredAlt2
 
 // @f4 0x142a14ad0
 namespace ns_init_AttackInjuredLeft {
-extern unsigned char AttackInjuredLeft_2[];
+extern unsigned char AttackInjuredLeft[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_AttackInjuredLeft();
 
 void init_AttackInjuredLeft()
 {
-    BGSDefaultObject_ctor(AttackInjuredLeft_2, "AttackInjuredLeft", 4, "Keyword applied to indicate actor's left attack condition has been injured");
+    BGSDefaultObject_ctor(AttackInjuredLeft, "AttackInjuredLeft", 4, "Keyword applied to indicate actor's left attack condition has been injured");
     atexit_atonexit(atexit_AttackInjuredLeft);
 }
 }   // namespace ns_init_AttackInjuredLeft
 
 // @f4 0x142a14b10
 namespace ns_init_AttackInjuredRight {
-extern unsigned char AttackInjuredRight_2[];
+extern unsigned char AttackInjuredRight[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_AttackInjuredRight();
 
 void init_AttackInjuredRight()
 {
-    BGSDefaultObject_ctor(AttackInjuredRight_2, "AttackInjuredRight", 4, "Keyword applied to indicate actor's right attack condition has been injured");
+    BGSDefaultObject_ctor(AttackInjuredRight, "AttackInjuredRight", 4, "Keyword applied to indicate actor's right attack condition has been injured");
     atexit_atonexit(atexit_AttackInjuredRight);
 }
 }   // namespace ns_init_AttackInjuredRight
 
 // @f4 0x142a14b50
 namespace ns_init_CombatGunButtImageSpaceModifier_DO {
-extern unsigned char CombatGunButtImageSpaceModifier_DO_2[];
+extern unsigned char CombatGunButtImageSpaceModifier_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_CombatGunButtImageSpaceModifier_DO();
 
 void init_CombatGunButtImageSpaceModifier_DO()
 {
-    BGSDefaultObject_ctor(CombatGunButtImageSpaceModifier_DO_2, "CombatGunButtImageSpaceModifier_DO", 0x5d, "Imagespace modifier applied when a gun butt attack is used.");
+    BGSDefaultObject_ctor(CombatGunButtImageSpaceModifier_DO, "CombatGunButtImageSpaceModifier_DO", 0x5d, "Imagespace modifier applied when a gun butt attack is used.");
     atexit_atonexit(atexit_CombatGunButtImageSpaceModifier_DO);
 }
 }   // namespace ns_init_CombatGunButtImageSpaceModifier_DO
@@ -4510,52 +5216,52 @@ void init_DeathclawAOEAttackExplosion()
 // @f4 0x142a14c10
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas {
 extern unsigned char EmptyIdentifierSC_CombatFormulas[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatFormulas, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatFormulas, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatFormulas
 
 // @f4 0x142a14c20
 namespace ns_init_FailSafeCameraPath_DO {
-extern unsigned char FailSafeCameraPath_DO_2[];
+extern unsigned char FailSafeCameraPath_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_FailSafeCameraPath_DO();
 
 void init_FailSafeCameraPath_DO()
 {
-    BGSDefaultObject_ctor(FailSafeCameraPath_DO_2, "FailSafeCameraPath_DO", 0x64, "Dialogue CameraPath to use if all else fails");
+    BGSDefaultObject_ctor(FailSafeCameraPath_DO, "FailSafeCameraPath_DO", 0x64, "Dialogue CameraPath to use if all else fails");
     atexit_atonexit(atexit_FailSafeCameraPath_DO);
 }
 }   // namespace ns_init_FailSafeCameraPath_DO
 
 // @f4 0x142a14c60
 namespace ns_init_FatManExplosionsFormList_DO {
-extern unsigned char FatManExplosionsFormList_DO_2[];
+extern unsigned char FatManExplosionsFormList_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_FatManExplosionsFormList_DO();
 
 void init_FatManExplosionsFormList_DO()
 {
-    BGSDefaultObject_ctor(FatManExplosionsFormList_DO_2, "FatManExplosionsFormList_DO", 0x5e, "The list of explosions which can spawn from a fatman shell.");
+    BGSDefaultObject_ctor(FatManExplosionsFormList_DO, "FatManExplosionsFormList_DO", 0x5e, "The list of explosions which can spawn from a fatman shell.");
     atexit_atonexit(atexit_FatManExplosionsFormList_DO);
 }
 }   // namespace ns_init_FatManExplosionsFormList_DO
 
 // @f4 0x142a14ca0
 namespace ns_init_IgnoreExplosionKnockdownAV_DO {
-extern unsigned char IgnoreExplosionKnockdownAV_DO_2[];
+extern unsigned char IgnoreExplosionKnockdownAV_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_IgnoreExplosionKnockdownAV_DO();
 
 void init_IgnoreExplosionKnockdownAV_DO()
 {
-    BGSDefaultObject_ctor(IgnoreExplosionKnockdownAV_DO_2, "IgnoreExplosionKnockdownAV_DO", 0x62, "if not zero for an actor, the actor will never be knocked down by explosions");
+    BGSDefaultObject_ctor(IgnoreExplosionKnockdownAV_DO, "IgnoreExplosionKnockdownAV_DO", 0x62, "if not zero for an actor, the actor will never be knocked down by explosions");
     atexit_atonexit(atexit_IgnoreExplosionKnockdownAV_DO);
 }
 }   // namespace ns_init_IgnoreExplosionKnockdownAV_DO
@@ -4565,8 +5271,8 @@ namespace ns_init_IgnoreWeapAccBonusInUI {
 // Initialises the global default object named "IgnoreWeapAccBonusInUI" and
 // registers its destructor.  src: string in the executable
 
-extern char IgnoreWeapAccBonusInUI_2;              // storage of the global default object
-extern const char string_427[];      // description text of that object
+extern char IgnoreWeapAccBonusInUI;              // storage of the global default object
+extern const char str_If_a_weapon_has_this_keyword_its_accurac[];      // description text of that object
 extern void atexit_IgnoreWeapAccBonusInUI();            // destructor thunk for the global
 
 void* BGSDefaultObject_ctor(void* storage, const char* name, unsigned char formType, const char* description);
@@ -4574,7 +5280,7 @@ int atexit_atonexit(void (*function)());
 
 void init_IgnoreWeapAccBonusInUI()
 {
-    BGSDefaultObject_ctor(&IgnoreWeapAccBonusInUI_2, "IgnoreWeapAccBonusInUI", 4, string_427);
+    BGSDefaultObject_ctor(&IgnoreWeapAccBonusInUI, "IgnoreWeapAccBonusInUI", 4, str_If_a_weapon_has_this_keyword_its_accurac);
     atexit_atonexit(atexit_IgnoreWeapAccBonusInUI);
 }
 }   // namespace ns_init_IgnoreWeapAccBonusInUI
@@ -4585,7 +5291,7 @@ namespace ns_init_KeywordCanBeThrownDO_SC {
 struct BGSDefaultObject;
 
 extern BGSDefaultObject KeywordCanBeThrownDO_SC;
-extern const char string_426[];
+extern const char str_Keyword_used_to_denote_movable_statics_t[];
 
 void BGSDefaultObject_ctor(BGSDefaultObject* object, const char* name, uint8_t formType, const char* description);
 int atexit_atonexit(void (*function)());
@@ -4594,91 +5300,91 @@ void atexit_KeywordCanBeThrownDO_SC();
 // Dynamic initializer: registers the "KeywordCanBeThrown_DO" keyword slot and its release at exit.
 void init_KeywordCanBeThrownDO_SC()
 {
-    BGSDefaultObject_ctor(&KeywordCanBeThrownDO_SC, "KeywordCanBeThrown_DO", 4, string_426);
+    BGSDefaultObject_ctor(&KeywordCanBeThrownDO_SC, "KeywordCanBeThrown_DO", 4, str_Keyword_used_to_denote_movable_statics_t);
     atexit_atonexit(atexit_KeywordCanBeThrownDO_SC);
 }
 }   // namespace ns_init_KeywordCanBeThrownDO_SC
 
 // @f4 0x142a14d60
 namespace ns_init_KeywordCanUnarmedBlock_DO {
-extern unsigned char KeywordCanUnarmedBlock_DO_2[];
+extern unsigned char KeywordCanUnarmedBlock_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_KeywordCanUnarmedBlock_DO();
 
 void init_KeywordCanUnarmedBlock_DO()
 {
-    BGSDefaultObject_ctor(KeywordCanUnarmedBlock_DO_2, "KeywordCanUnarmedBlock_DO", 4, "Keyword to indicate an unarmed weapon can be used for blocking");
+    BGSDefaultObject_ctor(KeywordCanUnarmedBlock_DO, "KeywordCanUnarmedBlock_DO", 4, "Keyword to indicate an unarmed weapon can be used for blocking");
     atexit_atonexit(atexit_KeywordCanUnarmedBlock_DO);
 }
 }   // namespace ns_init_KeywordCanUnarmedBlock_DO
 
 // @f4 0x142a14da0
 namespace ns_init_KeywordCannotUsePowerArmor_DO {
-extern unsigned char KeywordCannotUsePowerArmor_DO_2[];
+extern unsigned char KeywordCannotUsePowerArmor_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_KeywordCannotUsePowerArmor_DO();
 
 void init_KeywordCannotUsePowerArmor_DO()
 {
-    BGSDefaultObject_ctor(KeywordCannotUsePowerArmor_DO_2, "KeywordCannotUsePowerArmor_DO", 4, "Keyword for preventing an actor from being able to use power armor");
+    BGSDefaultObject_ctor(KeywordCannotUsePowerArmor_DO, "KeywordCannotUsePowerArmor_DO", 4, "Keyword for preventing an actor from being able to use power armor");
     atexit_atonexit(atexit_KeywordCannotUsePowerArmor_DO);
 }
 }   // namespace ns_init_KeywordCannotUsePowerArmor_DO
 
 // @f4 0x142a14de0
 namespace ns_init_KeywordDisableTunneling_DO {
-extern unsigned char KeywordDisableTunneling_DO_2[];
+extern unsigned char KeywordDisableTunneling_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_KeywordDisableTunneling_DO();
 
 void init_KeywordDisableTunneling_DO()
 {
-    BGSDefaultObject_ctor(KeywordDisableTunneling_DO_2, "KeywordDisableTunneling_DO", 4, "Keyword used to disable tunneling for an actor");
+    BGSDefaultObject_ctor(KeywordDisableTunneling_DO, "KeywordDisableTunneling_DO", 4, "Keyword used to disable tunneling for an actor");
     atexit_atonexit(atexit_KeywordDisableTunneling_DO);
 }
 }   // namespace ns_init_KeywordDisableTunneling_DO
 
 // @f4 0x142a14e20
 namespace ns_init_KeywordTeammateDontUseAmmo_DO {
-extern unsigned char KeywordTeammateDontUseAmmo_DO_2[];
+extern unsigned char KeywordTeammateDontUseAmmo_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_KeywordTeammateDontUseAmmo_DO();
 
 void init_KeywordTeammateDontUseAmmo_DO()
 {
-    BGSDefaultObject_ctor(KeywordTeammateDontUseAmmo_DO_2, "KeywordTeammateDontUseAmmo_DO", 4, "Keyword to indicate a teammate who shouldn't use ammo");
+    BGSDefaultObject_ctor(KeywordTeammateDontUseAmmo_DO, "KeywordTeammateDontUseAmmo_DO", 4, "Keyword to indicate a teammate who shouldn't use ammo");
     atexit_atonexit(atexit_KeywordTeammateDontUseAmmo_DO);
 }
 }   // namespace ns_init_KeywordTeammateDontUseAmmo_DO
 
 // @f4 0x142a14e60
 namespace ns_init_MobilityInjuredLeft {
-extern unsigned char MobilityInjuredLeft_2[];
+extern unsigned char MobilityInjuredLeft[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_MobilityInjuredLeft();
 
 void init_MobilityInjuredLeft()
 {
-    BGSDefaultObject_ctor(MobilityInjuredLeft_2, "MobilityInjuredLeft", 4, "Keyword applied to indicate actor's left mobility condition has been injured");
+    BGSDefaultObject_ctor(MobilityInjuredLeft, "MobilityInjuredLeft", 4, "Keyword applied to indicate actor's left mobility condition has been injured");
     atexit_atonexit(atexit_MobilityInjuredLeft);
 }
 }   // namespace ns_init_MobilityInjuredLeft
 
 // @f4 0x142a14ea0
 namespace ns_init_MobilityInjuredRight {
-extern unsigned char MobilityInjuredRight_2[];
+extern unsigned char MobilityInjuredRight[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_MobilityInjuredRight();
 
 void init_MobilityInjuredRight()
 {
-    BGSDefaultObject_ctor(MobilityInjuredRight_2, "MobilityInjuredRight", 4, "Keyword applied to indicate actor's right mobility condition has been injured");
+    BGSDefaultObject_ctor(MobilityInjuredRight, "MobilityInjuredRight", 4, "Keyword applied to indicate actor's right mobility condition has been injured");
     atexit_atonexit(atexit_MobilityInjuredRight);
 }
 }   // namespace ns_init_MobilityInjuredRight
@@ -4699,84 +5405,84 @@ void init_OneHandBlockEquipSlot()
 
 // @f4 0x142a14f20
 namespace ns_init_PlayerCoverSoundWeaponAIn {
-extern unsigned char PlayerCoverSoundWeaponAIn_2[];
+extern unsigned char PlayerCoverSoundWeaponAIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PlayerCoverSoundWeaponAIn();
 
 void init_PlayerCoverSoundWeaponAIn()
 {
-    BGSDefaultObject_ctor(PlayerCoverSoundWeaponAIn_2, "PlayerCoverSoundWeaponAIn", 0x84, "Sound played when entering cover with Weapon A");
+    BGSDefaultObject_ctor(PlayerCoverSoundWeaponAIn, "PlayerCoverSoundWeaponAIn", 0x84, "Sound played when entering cover with Weapon A");
     atexit_atonexit(atexit_PlayerCoverSoundWeaponAIn);
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponAIn
 
 // @f4 0x142a14f60
 namespace ns_init_PlayerCoverSoundWeaponAKeyword {
-extern unsigned char PlayerCoverSoundWeaponAKeyword_2[];
+extern unsigned char PlayerCoverSoundWeaponAKeyword[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PlayerCoverSoundWeaponAKeyword();
 
 void init_PlayerCoverSoundWeaponAKeyword()
 {
-    BGSDefaultObject_ctor(PlayerCoverSoundWeaponAKeyword_2, "PlayerCoverSoundWeaponAKeyword", 4, "Keyword used to identify weapons that play cover sounds");
+    BGSDefaultObject_ctor(PlayerCoverSoundWeaponAKeyword, "PlayerCoverSoundWeaponAKeyword", 4, "Keyword used to identify weapons that play cover sounds");
     atexit_atonexit(atexit_PlayerCoverSoundWeaponAKeyword);
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponAKeyword
 
 // @f4 0x142a14fa0
 namespace ns_init_PlayerCoverSoundWeaponAOut {
-extern unsigned char PlayerCoverSoundWeaponAOut_2[];
+extern unsigned char PlayerCoverSoundWeaponAOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PlayerCoverSoundWeaponAOut();
 
 void init_PlayerCoverSoundWeaponAOut()
 {
-    BGSDefaultObject_ctor(PlayerCoverSoundWeaponAOut_2, "PlayerCoverSoundWeaponAOut", 0x84, "Sound played when exiting cover with Weapon A");
+    BGSDefaultObject_ctor(PlayerCoverSoundWeaponAOut, "PlayerCoverSoundWeaponAOut", 0x84, "Sound played when exiting cover with Weapon A");
     atexit_atonexit(atexit_PlayerCoverSoundWeaponAOut);
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponAOut
 
 // @f4 0x142a14fe0
 namespace ns_init_PlayerCoverSoundWeaponDefaultIn {
-extern unsigned char PlayerCoverSoundWeaponDefaultIn_2[];
+extern unsigned char PlayerCoverSoundWeaponDefaultIn[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PlayerCoverSoundWeaponDefaultIn();
 
 void init_PlayerCoverSoundWeaponDefaultIn()
 {
-    BGSDefaultObject_ctor(PlayerCoverSoundWeaponDefaultIn_2, "PlayerCoverSoundWeaponDefaultIn", 0x84, "Sound played when entering cover with default weapon");
+    BGSDefaultObject_ctor(PlayerCoverSoundWeaponDefaultIn, "PlayerCoverSoundWeaponDefaultIn", 0x84, "Sound played when entering cover with default weapon");
     atexit_atonexit(atexit_PlayerCoverSoundWeaponDefaultIn);
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponDefaultIn
 
 // @f4 0x142a15020
 namespace ns_init_PlayerCoverSoundWeaponDefaultOut {
-extern unsigned char PlayerCoverSoundWeaponDefaultOut_2[];
+extern unsigned char PlayerCoverSoundWeaponDefaultOut[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PlayerCoverSoundWeaponDefaultOut();
 
 void init_PlayerCoverSoundWeaponDefaultOut()
 {
-    BGSDefaultObject_ctor(PlayerCoverSoundWeaponDefaultOut_2, "PlayerCoverSoundWeaponDefaultOut", 0x84, "Sound played when exiting cover with default weapon");
+    BGSDefaultObject_ctor(PlayerCoverSoundWeaponDefaultOut, "PlayerCoverSoundWeaponDefaultOut", 0x84, "Sound played when exiting cover with default weapon");
     atexit_atonexit(atexit_PlayerCoverSoundWeaponDefaultOut);
 }
 }   // namespace ns_init_PlayerCoverSoundWeaponDefaultOut
 
 // @f4 0x142a15060
 namespace ns_init_PlayerGrenadeMineArmedSound_DO {
-extern unsigned char PlayerGrenadeMineArmedSound_DO_2[];
+extern unsigned char PlayerGrenadeMineArmedSound_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_PlayerGrenadeMineArmedSound_DO();
 
 void init_PlayerGrenadeMineArmedSound_DO()
 {
-    BGSDefaultObject_ctor(PlayerGrenadeMineArmedSound_DO_2, "PlayerGrenadeMineArmedSound_DO", 0x84, "Sound played when the player's grenade/mine is armed and ready to throw");
+    BGSDefaultObject_ctor(PlayerGrenadeMineArmedSound_DO, "PlayerGrenadeMineArmedSound_DO", 0x84, "Sound played when the player's grenade/mine is armed and ready to throw");
     atexit_atonexit(atexit_PlayerGrenadeMineArmedSound_DO);
 }
 }   // namespace ns_init_PlayerGrenadeMineArmedSound_DO
@@ -4811,14 +5517,14 @@ void init_SubsegmentDefaultExplosion()
 
 // @f4 0x142a15120
 namespace ns_init_VATSStrangerChance {
-extern unsigned char VATSStrangerChance_2[];
+extern unsigned char VATSStrangerChance[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_VATSStrangerChance();
 
 void init_VATSStrangerChance()
 {
-    BGSDefaultObject_ctor(VATSStrangerChance_2, "VATSStrangerChance", 0xb, "Global variable for odds of Mysterious Stranger");
+    BGSDefaultObject_ctor(VATSStrangerChance, "VATSStrangerChance", 0xb, "Global variable for odds of Mysterious Stranger");
     atexit_atonexit(atexit_VATSStrangerChance);
 }
 }   // namespace ns_init_VATSStrangerChance
@@ -4958,20 +5664,20 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 namespace ns_atexit_ActionAttackMissed {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActionAttackMissed_2;
+extern char ActionAttackMissed;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActionAttackMissed() { BGSDefaultObject_dtor(&ActionAttackMissed_2); }
+void atexit_ActionAttackMissed() { BGSDefaultObject_dtor(&ActionAttackMissed); }
 }   // namespace ns_atexit_ActionAttackMissed
 
 // @f4 0x142b92340
 namespace ns_atexit_ActionLegsCritical {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActionLegsCritical_2;
+extern char ActionLegsCritical;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActionLegsCritical() { BGSDefaultObject_dtor(&ActionLegsCritical_2); }
+void atexit_ActionLegsCritical() { BGSDefaultObject_dtor(&ActionLegsCritical); }
 }   // namespace ns_atexit_ActionLegsCritical
 
 // @f4 0x142b92350
@@ -4988,70 +5694,70 @@ void atexit_ActionLegsHeal() { BGSDefaultObject_dtor(&ActionLegsHeal); }
 namespace ns_atexit_ActorAllowSubsegmentDamage_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorAllowSubsegmentDamage_DO_2;
+extern char ActorAllowSubsegmentDamage_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorAllowSubsegmentDamage_DO() { BGSDefaultObject_dtor(&ActorAllowSubsegmentDamage_DO_2); }
+void atexit_ActorAllowSubsegmentDamage_DO() { BGSDefaultObject_dtor(&ActorAllowSubsegmentDamage_DO); }
 }   // namespace ns_atexit_ActorAllowSubsegmentDamage_DO
 
 // @f4 0x142b92370
 namespace ns_atexit_ActorPreventSubsegmentDamage_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorPreventSubsegmentDamage_DO_2;
+extern char ActorPreventSubsegmentDamage_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorPreventSubsegmentDamage_DO() { BGSDefaultObject_dtor(&ActorPreventSubsegmentDamage_DO_2); }
+void atexit_ActorPreventSubsegmentDamage_DO() { BGSDefaultObject_dtor(&ActorPreventSubsegmentDamage_DO); }
 }   // namespace ns_atexit_ActorPreventSubsegmentDamage_DO
 
 // @f4 0x142b92380
 namespace ns_atexit_AttackInjuredAlt1 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char AttackInjuredAlt1_2;
+extern char AttackInjuredAlt1;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_AttackInjuredAlt1() { BGSDefaultObject_dtor(&AttackInjuredAlt1_2); }
+void atexit_AttackInjuredAlt1() { BGSDefaultObject_dtor(&AttackInjuredAlt1); }
 }   // namespace ns_atexit_AttackInjuredAlt1
 
 // @f4 0x142b92390
 namespace ns_atexit_AttackInjuredAlt2 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char AttackInjuredAlt2_2;
+extern char AttackInjuredAlt2;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_AttackInjuredAlt2() { BGSDefaultObject_dtor(&AttackInjuredAlt2_2); }
+void atexit_AttackInjuredAlt2() { BGSDefaultObject_dtor(&AttackInjuredAlt2); }
 }   // namespace ns_atexit_AttackInjuredAlt2
 
 // @f4 0x142b923a0
 namespace ns_atexit_AttackInjuredLeft {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char AttackInjuredLeft_2;
+extern char AttackInjuredLeft;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_AttackInjuredLeft() { BGSDefaultObject_dtor(&AttackInjuredLeft_2); }
+void atexit_AttackInjuredLeft() { BGSDefaultObject_dtor(&AttackInjuredLeft); }
 }   // namespace ns_atexit_AttackInjuredLeft
 
 // @f4 0x142b923b0
 namespace ns_atexit_AttackInjuredRight {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char AttackInjuredRight_2;
+extern char AttackInjuredRight;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_AttackInjuredRight() { BGSDefaultObject_dtor(&AttackInjuredRight_2); }
+void atexit_AttackInjuredRight() { BGSDefaultObject_dtor(&AttackInjuredRight); }
 }   // namespace ns_atexit_AttackInjuredRight
 
 // @f4 0x142b923c0
 namespace ns_atexit_CombatGunButtImageSpaceModifier_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CombatGunButtImageSpaceModifier_DO_2;
+extern char CombatGunButtImageSpaceModifier_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_CombatGunButtImageSpaceModifier_DO() { BGSDefaultObject_dtor(&CombatGunButtImageSpaceModifier_DO_2); }
+void atexit_CombatGunButtImageSpaceModifier_DO() { BGSDefaultObject_dtor(&CombatGunButtImageSpaceModifier_DO); }
 }   // namespace ns_atexit_CombatGunButtImageSpaceModifier_DO
 
 // @f4 0x142b923d0
@@ -5068,40 +5774,40 @@ void atexit_DeathclawAOEAttackExplosion() { BGSDefaultObject_dtor(&DeathclawAOEA
 namespace ns_atexit_FailSafeCameraPath_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char FailSafeCameraPath_DO_2;
+extern char FailSafeCameraPath_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_FailSafeCameraPath_DO() { BGSDefaultObject_dtor(&FailSafeCameraPath_DO_2); }
+void atexit_FailSafeCameraPath_DO() { BGSDefaultObject_dtor(&FailSafeCameraPath_DO); }
 }   // namespace ns_atexit_FailSafeCameraPath_DO
 
 // @f4 0x142b923f0
 namespace ns_atexit_FatManExplosionsFormList_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char FatManExplosionsFormList_DO_2;
+extern char FatManExplosionsFormList_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_FatManExplosionsFormList_DO() { BGSDefaultObject_dtor(&FatManExplosionsFormList_DO_2); }
+void atexit_FatManExplosionsFormList_DO() { BGSDefaultObject_dtor(&FatManExplosionsFormList_DO); }
 }   // namespace ns_atexit_FatManExplosionsFormList_DO
 
 // @f4 0x142b92400
 namespace ns_atexit_IgnoreExplosionKnockdownAV_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char IgnoreExplosionKnockdownAV_DO_2;
+extern char IgnoreExplosionKnockdownAV_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_IgnoreExplosionKnockdownAV_DO() { BGSDefaultObject_dtor(&IgnoreExplosionKnockdownAV_DO_2); }
+void atexit_IgnoreExplosionKnockdownAV_DO() { BGSDefaultObject_dtor(&IgnoreExplosionKnockdownAV_DO); }
 }   // namespace ns_atexit_IgnoreExplosionKnockdownAV_DO
 
 // @f4 0x142b92410
 namespace ns_atexit_IgnoreWeapAccBonusInUI {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char IgnoreWeapAccBonusInUI_2;
+extern char IgnoreWeapAccBonusInUI;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_IgnoreWeapAccBonusInUI() { BGSDefaultObject_dtor(&IgnoreWeapAccBonusInUI_2); }
+void atexit_IgnoreWeapAccBonusInUI() { BGSDefaultObject_dtor(&IgnoreWeapAccBonusInUI); }
 }   // namespace ns_atexit_IgnoreWeapAccBonusInUI
 
 // @f4 0x142b92420
@@ -5118,60 +5824,60 @@ void atexit_KeywordCanBeThrownDO_SC() { BGSDefaultObject_dtor(&KeywordCanBeThrow
 namespace ns_atexit_KeywordCanUnarmedBlock_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char KeywordCanUnarmedBlock_DO_2;
+extern char KeywordCanUnarmedBlock_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_KeywordCanUnarmedBlock_DO() { BGSDefaultObject_dtor(&KeywordCanUnarmedBlock_DO_2); }
+void atexit_KeywordCanUnarmedBlock_DO() { BGSDefaultObject_dtor(&KeywordCanUnarmedBlock_DO); }
 }   // namespace ns_atexit_KeywordCanUnarmedBlock_DO
 
 // @f4 0x142b92440
 namespace ns_atexit_KeywordCannotUsePowerArmor_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char KeywordCannotUsePowerArmor_DO_2;
+extern char KeywordCannotUsePowerArmor_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_KeywordCannotUsePowerArmor_DO() { BGSDefaultObject_dtor(&KeywordCannotUsePowerArmor_DO_2); }
+void atexit_KeywordCannotUsePowerArmor_DO() { BGSDefaultObject_dtor(&KeywordCannotUsePowerArmor_DO); }
 }   // namespace ns_atexit_KeywordCannotUsePowerArmor_DO
 
 // @f4 0x142b92450
 namespace ns_atexit_KeywordDisableTunneling_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char KeywordDisableTunneling_DO_2;
+extern char KeywordDisableTunneling_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_KeywordDisableTunneling_DO() { BGSDefaultObject_dtor(&KeywordDisableTunneling_DO_2); }
+void atexit_KeywordDisableTunneling_DO() { BGSDefaultObject_dtor(&KeywordDisableTunneling_DO); }
 }   // namespace ns_atexit_KeywordDisableTunneling_DO
 
 // @f4 0x142b92460
 namespace ns_atexit_KeywordTeammateDontUseAmmo_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char KeywordTeammateDontUseAmmo_DO_2;
+extern char KeywordTeammateDontUseAmmo_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_KeywordTeammateDontUseAmmo_DO() { BGSDefaultObject_dtor(&KeywordTeammateDontUseAmmo_DO_2); }
+void atexit_KeywordTeammateDontUseAmmo_DO() { BGSDefaultObject_dtor(&KeywordTeammateDontUseAmmo_DO); }
 }   // namespace ns_atexit_KeywordTeammateDontUseAmmo_DO
 
 // @f4 0x142b92470
 namespace ns_atexit_MobilityInjuredLeft {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char MobilityInjuredLeft_2;
+extern char MobilityInjuredLeft;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_MobilityInjuredLeft() { BGSDefaultObject_dtor(&MobilityInjuredLeft_2); }
+void atexit_MobilityInjuredLeft() { BGSDefaultObject_dtor(&MobilityInjuredLeft); }
 }   // namespace ns_atexit_MobilityInjuredLeft
 
 // @f4 0x142b92480
 namespace ns_atexit_MobilityInjuredRight {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char MobilityInjuredRight_2;
+extern char MobilityInjuredRight;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_MobilityInjuredRight() { BGSDefaultObject_dtor(&MobilityInjuredRight_2); }
+void atexit_MobilityInjuredRight() { BGSDefaultObject_dtor(&MobilityInjuredRight); }
 }   // namespace ns_atexit_MobilityInjuredRight
 
 // @f4 0x142b92490
@@ -5188,60 +5894,60 @@ void atexit_OneHandBlockEquipSlot() { BGSDefaultObject_dtor(&OneHandBlockEquipSl
 namespace ns_atexit_PlayerCoverSoundWeaponAIn {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerCoverSoundWeaponAIn_2;
+extern char PlayerCoverSoundWeaponAIn;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PlayerCoverSoundWeaponAIn() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponAIn_2); }
+void atexit_PlayerCoverSoundWeaponAIn() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponAIn); }
 }   // namespace ns_atexit_PlayerCoverSoundWeaponAIn
 
 // @f4 0x142b924b0
 namespace ns_atexit_PlayerCoverSoundWeaponAKeyword {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerCoverSoundWeaponAKeyword_2;
+extern char PlayerCoverSoundWeaponAKeyword;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PlayerCoverSoundWeaponAKeyword() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponAKeyword_2); }
+void atexit_PlayerCoverSoundWeaponAKeyword() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponAKeyword); }
 }   // namespace ns_atexit_PlayerCoverSoundWeaponAKeyword
 
 // @f4 0x142b924c0
 namespace ns_atexit_PlayerCoverSoundWeaponAOut {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerCoverSoundWeaponAOut_2;
+extern char PlayerCoverSoundWeaponAOut;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PlayerCoverSoundWeaponAOut() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponAOut_2); }
+void atexit_PlayerCoverSoundWeaponAOut() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponAOut); }
 }   // namespace ns_atexit_PlayerCoverSoundWeaponAOut
 
 // @f4 0x142b924d0
 namespace ns_atexit_PlayerCoverSoundWeaponDefaultIn {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerCoverSoundWeaponDefaultIn_2;
+extern char PlayerCoverSoundWeaponDefaultIn;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PlayerCoverSoundWeaponDefaultIn() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponDefaultIn_2); }
+void atexit_PlayerCoverSoundWeaponDefaultIn() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponDefaultIn); }
 }   // namespace ns_atexit_PlayerCoverSoundWeaponDefaultIn
 
 // @f4 0x142b924e0
 namespace ns_atexit_PlayerCoverSoundWeaponDefaultOut {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerCoverSoundWeaponDefaultOut_2;
+extern char PlayerCoverSoundWeaponDefaultOut;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PlayerCoverSoundWeaponDefaultOut() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponDefaultOut_2); }
+void atexit_PlayerCoverSoundWeaponDefaultOut() { BGSDefaultObject_dtor(&PlayerCoverSoundWeaponDefaultOut); }
 }   // namespace ns_atexit_PlayerCoverSoundWeaponDefaultOut
 
 // @f4 0x142b924f0
 namespace ns_atexit_PlayerGrenadeMineArmedSound_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char PlayerGrenadeMineArmedSound_DO_2;
+extern char PlayerGrenadeMineArmedSound_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_PlayerGrenadeMineArmedSound_DO() { BGSDefaultObject_dtor(&PlayerGrenadeMineArmedSound_DO_2); }
+void atexit_PlayerGrenadeMineArmedSound_DO() { BGSDefaultObject_dtor(&PlayerGrenadeMineArmedSound_DO); }
 }   // namespace ns_atexit_PlayerGrenadeMineArmedSound_DO
 
 // @f4 0x142b92500
@@ -5268,8 +5974,8 @@ void atexit_SubsegmentDefaultExplosion() { BGSDefaultObject_dtor(&SubsegmentDefa
 namespace ns_atexit_VATSStrangerChance {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char VATSStrangerChance_2;
+extern char VATSStrangerChance;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_VATSStrangerChance() { BGSDefaultObject_dtor(&VATSStrangerChance_2); }
+void atexit_VATSStrangerChance() { BGSDefaultObject_dtor(&VATSStrangerChance); }
 }   // namespace ns_atexit_VATSStrangerChance

@@ -62,12 +62,12 @@ struct ReleaseQueue
     size_t lock;
     TextureEntry *head, **tail;
 };
-extern void BSResource_EntryQueue_Push_ModelLoader_5(ReleaseQueue* self, TextureEntry* apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(ReleaseQueue* self, TextureEntry* apEntry);
 struct EntryBucketQueue
 {
     ReleaseQueue buckets[64];
     volatile unsigned step;
-    void enqueue(TextureEntry* entry, unsigned bucket) { BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry); }
+    void enqueue(TextureEntry* entry, unsigned bucket) { BSResource_EntryQueue_Push_NiTexture(&buckets[bucket % 64], entry); }
     void release(TextureEntry* entry) { enqueue(entry, step + 63); }
 };
 struct TextureDB
@@ -87,10 +87,10 @@ struct TextureHandle
 } // namespace BSResource
 using namespace BSResource;
 
-extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern const char* PlayerCustomizationTextureIDs[][4];
-extern void BSResource_REntryCache_NoOpFunctor_ChargenUtils(const TextureEntry&);
-extern TextureEntry* BSResource_REntryCache_Acquire_ChargenUtils(void* self, const ID& arID, void (&arFunctor)(const TextureEntry&));
+extern void BSResource_REntryCache_NoOpFunctor_NiTexture(const TextureEntry&);
+extern TextureEntry* BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(void* self, const ID& arID, void (&arFunctor)(const TextureEntry&));
 extern TextureHandle& BSResource_RHandleType_operator_assign_TESDataHandler(TextureHandle* self, TextureEntry* apRhs);
 namespace BSResource
 {
@@ -105,7 +105,7 @@ inline TextureHandle::~TextureHandle()
 {
     if (entry)
     {
-        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(entry))
             db->releaseQueue.release(entry);
     }
@@ -132,7 +132,7 @@ extern void BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baec
 static __forceinline ErrorCode RequestTexture(TextureDB* db, TextureHandle& handle, const ID& id)
 {
     ErrorCode result = RC_INVALID;
-    TextureEntry* entry = BSResource_REntryCache_Acquire_ChargenUtils(db->cache, id, BSResource_REntryCache_NoOpFunctor_ChargenUtils);
+    TextureEntry* entry = BSResource_REntryCache_Acquire_NiTexture_BSTextureDB(db->cache, id, BSResource_REntryCache_NoOpFunctor_NiTexture);
     if (entry)
     {
         if (handle.entry == entry)
@@ -145,7 +145,7 @@ static __forceinline ErrorCode RequestTexture(TextureDB* db, TextureHandle& hand
         handle.entry = entry;
         if (old)
         {
-            TextureDB* rdb = BSTSingletonSDMBase_pinstanceS_23;
+            TextureDB* rdb = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(old))
                 rdb->releaseQueue.release(old);
         }
@@ -186,12 +186,12 @@ void BGSChargenUtils::GenerateCharacterCustomizationTextureArrays()
         TextureHandle& handle = CharacterCustomizationTextureArraysHandles[i];
         if (handle == TextureHandle())
         {
-            TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+            TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             ErrorCode result = RequestTexture(db, handle, ID(PlayerCustomizationTextureIDs[eSex][i]));
             if (result == RC_NOT_EXIST)
             {
                 TextureArrayArgs args = {i, eSex};
-                BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(BSTSingletonSDMBase_pinstanceS_23, &CharacterCustomizationTextureArraysHandles[i], args);
+                BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(BSTSingletonSDMBase_pinstanceS_BSTextureDB, &CharacterCustomizationTextureArraysHandles[i], args);
             }
         }
         TexturePointer spTexture = handle.GetData();

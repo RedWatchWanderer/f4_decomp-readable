@@ -55,7 +55,7 @@ struct ExtraFollower {
   }
 };
 extern ExtraFollower *ExtraDataList_GetFollowerExtra(ExtraDataList *);
-extern bool Actor_IsFollowing_Actor(Actor *, Actor *);
+extern bool Actor_IsFollowing_2(Actor *, Actor *);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
 struct ReadLock {
@@ -215,7 +215,7 @@ st_Game_GetPlayerFollowers(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
     for (; it != last; ++it) {
       const Follower &f = *it;
       NiPointer<Actor> spactor(f.handle);
-      if (spactor.m_pObject && Actor_IsFollowing_Actor(spactor.m_pObject, pPlayer_2))
+      if (spactor.m_pObject && Actor_IsFollowing_2(spactor.m_pObject, pPlayer_2))
         temparray.AddUnique(spactor.m_pObject);
     }
   }

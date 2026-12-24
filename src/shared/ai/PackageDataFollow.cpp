@@ -7,7 +7,7 @@
 #include <stddef.h>
 
 // @f4 0x140723500
-namespace ns_TESFollowPackageData_ctor_void {
+namespace ns_TESFollowPackageData_ctor_PackageDataFollow {
 struct Object
 {
 	void** pVtable;
@@ -16,14 +16,14 @@ struct Object
 };
 extern void* TESFollowPackageData_vftable[];
 
-Object* TESFollowPackageData_ctor_void(Object* apThis)
+Object* TESFollowPackageData_ctor_PackageDataFollow(Object* apThis)
 {
 	apThis->pVtable = TESFollowPackageData_vftable;
 	apThis->u8 = 0;
 	apThis->u10 = 0;
 	return apThis;
 }
-}   // namespace ns_TESFollowPackageData_ctor_void
+}   // namespace ns_TESFollowPackageData_ctor_PackageDataFollow
 
 // @f4 0x140723520
 namespace ns_TESFollowPackageData_ctor_PACK_FOLLOW_DATA {
@@ -65,7 +65,7 @@ class PackageTarget {
 public:
     virtual ~PackageTarget();
 
-    PackageTarget* PackageLocation_ctor_void();
+    PackageTarget* PackageLocation_ctor();
     void PackageLocation_Copy(PackageTarget* source, bool flag);
 };
 
@@ -93,7 +93,7 @@ void TESFollowPackageData::Copy(TESPackageData* other) {
         }
         if (source->target) {
             void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
-            target = memory ? static_cast<PackageTarget*>(memory)->PackageLocation_ctor_void() : 0;
+            target = memory ? static_cast<PackageTarget*>(memory)->PackageLocation_ctor() : 0;
             target->PackageLocation_Copy(source->target, false);
         }
     }
@@ -232,7 +232,7 @@ struct SaveStream;
 void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* buffer, uint32_t size, uint32_t count);
 
 struct LoadedData;
-LoadedData* PackageLocation_ctor_void(void* memory);
+LoadedData* PackageLocation_ctor(void* memory);
 void PackageLocation_LoadGame(LoadedData* data, SaveStream* stream);
 
 struct DataOwner {
@@ -250,7 +250,7 @@ void DataOwner::TESFollowPackageData_LoadGame(SaveStream* stream) {
     BGSLoadGameBuffer_LoadDataEndian(stream, &present, 1, 1);
     if (present) {
         void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
-        LoadedData* loaded = memory ? PackageLocation_ctor_void(memory) : 0;
+        LoadedData* loaded = memory ? PackageLocation_ctor(memory) : 0;
         data = loaded;
         PackageLocation_LoadGame(loaded, stream);
     }

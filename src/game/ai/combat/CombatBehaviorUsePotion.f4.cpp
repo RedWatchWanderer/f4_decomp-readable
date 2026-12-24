@@ -941,7 +941,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -986,17 +986,17 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextMagic...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorMagic();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorMagic(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(); }
 };
 
 // The context CombatBehaviorContextUsePotion behaviors run in.  src: RTTI (name); layout src: reasoned (40 bytes)
 class CombatBehaviorContextUsePotion {
 public:
-    CombatBehaviorContextUsePotion() { CombatBehaviorContextMagic_ctor_void(); }
+    CombatBehaviorContextUsePotion() { CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(); }
 
     // CombatBehaviorContextMagic::CombatBehaviorContextMagic(void)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorContextUsePotion* CombatBehaviorContextMagic_ctor_void();
+    CombatBehaviorContextUsePotion* CombatBehaviorContextMagic_ctor_CombatBehaviorMagic();
 
     // Nothing to do here for this context.  src: reasoned
     void Enter() {}
@@ -1061,7 +1061,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -1106,17 +1106,17 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextMagic...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorMagic();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorMagic(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic(); }
 };
 
 // The context CombatBehaviorContextUsePotion behaviors run in.  src: RTTI (name); layout src: reasoned (40 bytes)
 class CombatBehaviorContextUsePotion {
 public:
-    CombatBehaviorContextUsePotion() { CombatBehaviorContextMagic_ctor_void(); }
+    CombatBehaviorContextUsePotion() { CombatBehaviorContextMagic_ctor_CombatBehaviorMagic(); }
 
     // CombatBehaviorContextMagic::CombatBehaviorContextMagic(void)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorContextUsePotion* CombatBehaviorContextMagic_ctor_void();
+    CombatBehaviorContextUsePotion* CombatBehaviorContextMagic_ctor_CombatBehaviorMagic();
 
     // Nothing to do here for this context.  src: reasoned
     void Enter() {}
@@ -1146,7 +1146,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }
@@ -1168,7 +1168,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Enter
 
 // @f4 0x1411d8b40
-namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorUsePotion {
+namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextUsePotion {
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();
@@ -1328,4 +1328,4 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::LoadGa
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorUsePotion
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextUsePotion

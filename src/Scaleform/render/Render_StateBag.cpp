@@ -58,7 +58,7 @@ uint64_t * Scaleform_Render_StateBag_ctor(uint64_t *argument1,uint64_t *argument
 
 // @f4 0x1421cb800
 namespace ns_Scaleform_Render_StateData_Interface_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_StateData_Interface_vftable;
 
@@ -71,7 +71,7 @@ UnkObject *Scaleform_Render_StateData_Interface_scalar_deleting_dtor(UnkObject *
 {
     object->vftable = &Scaleform_Render_StateData_Interface_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_Render_StateData_Interface_scalar_deleting_dtor

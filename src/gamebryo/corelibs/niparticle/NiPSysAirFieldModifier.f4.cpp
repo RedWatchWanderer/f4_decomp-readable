@@ -3,7 +3,7 @@
 #include <float.h>
 
 // @f4 0x141c686a0
-namespace ns_NiPSysAirFieldModifier_ctor_NiPSysAirFieldModifier {
+namespace ns_NiPSysAirFieldModifier_ctor_char {
 class NiAVObject;
 
 class NiPoint3 {
@@ -86,4 +86,4 @@ NiPSysAirFieldModifier::NiPSysAirFieldModifier(const char* name, NiAVObject* fie
     m_lastPosition = NiPSysAirFieldModifier_m_ckUninitializePosition;
     m_lastTime = FLT_MAX;
 }
-}   // namespace ns_NiPSysAirFieldModifier_ctor_NiPSysAirFieldModifier
+}   // namespace ns_NiPSysAirFieldModifier_ctor_char

@@ -162,12 +162,12 @@ namespace ns_NiFloatsExtraDataController_CreateObject {
 extern const unsigned char NiFloatsExtraDataController_vftable[];        // NiFloatsExtraDataController vtable
 extern unsigned char MemoryManager_Instance_cbuffer[];              // MemoryManager cbuffer
 extern unsigned MemoryManager_Instance_uiinitFence;                     // MemoryManager initFence
-extern "C" __declspec(thread) int etMemContextS_2;   // dynamic-initialization guard
+extern "C" __declspec(thread) int etMemContextS;   // dynamic-initialization guard
 
 extern "C" {
 void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned int* fence);              // MemoryManager::UpdateInitState
 void* MemoryManager_Allocate(unsigned char* buffer, unsigned int size, unsigned int alignment, bool flag);  // MemoryManager::Allocate
-void NiExtraDataController_ctor_void(void* self);                                             // NiExtraDataController::NiExtraDataController
+void NiExtraDataController_ctor(void* self);                                             // NiExtraDataController::NiExtraDataController
 void BSFixedString_ctor_char(void* string, const char* value);                        // BSFixedString::BSFixedString
 }
 
@@ -190,7 +190,7 @@ struct NiFloatsExtraDataController          // src: PDB 1.10.155
 struct AllocationTagScope
 {
     int saved;
-    AllocationTagScope(int tag) : saved(etMemContextS_2) { etMemContextS_2 = tag; }
+    AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
 // NiFloatsExtraDataController::CreateObject  // src: PDB 1.10.155
@@ -205,21 +205,21 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject()
         (NiFloatsExtraDataController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x70u, 0u, false);
     if (object != nullptr)
     {
-        NiExtraDataController_ctor_void(object);
+        NiExtraDataController_ctor(object);
         object->m_vftable = NiFloatsExtraDataController_vftable;
         object->m_iFloatsExtraDataIndex = -1;
         BSFixedString_ctor_char(&object->m_kCtlrID, nullptr);
-        etMemContextS_2 = scope.saved;
+        etMemContextS = scope.saved;
         return object;
     }
 
-    etMemContextS_2 = scope.saved;
+    etMemContextS = scope.saved;
     return object;
 }
 }   // namespace ns_NiFloatsExtraDataController_CreateObject
 
 // @f4 0x141c3a560
-namespace ns_NiFloatsExtraDataController_ctor_BSFixedString_int {
+namespace ns_NiFloatsExtraDataController_ctor_BSFixedString {
 extern "C" void NiExtraDataController_ctor_BSFixedString(void* self);
 extern "C" void BSFixedString_ctor_char(void* self, uint32_t value);
 extern "C" void* NiFloatsExtraDataController_vftable;
@@ -232,7 +232,7 @@ struct NiFloatsExtraDataController {
     uint8_t unk68[0x10];
 };
 
-extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixedString_int(NiFloatsExtraDataController* self, uint32_t a2, uint32_t a3)
+extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixedString(NiFloatsExtraDataController* self, uint32_t a2, uint32_t a3)
 {
     NiExtraDataController_ctor_BSFixedString(self);
     self->vtable = &NiFloatsExtraDataController_vftable;
@@ -240,7 +240,7 @@ extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixed
     BSFixedString_ctor_char(&self->unk68, 0);
     return self;
 }
-}   // namespace ns_NiFloatsExtraDataController_ctor_BSFixedString_int
+}   // namespace ns_NiFloatsExtraDataController_ctor_BSFixedString
 
 // @f4 0x141c3a5b0
 namespace ns_NiFloatsExtraDataController_dtor {
@@ -379,7 +379,7 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 // src: modding community (engine runtime helpers)
 void MemoryManager_UpdateInitState(void* singleton, int* guard);
 void* MemoryManager_Allocate(void* singleton, unsigned int size, unsigned int flags, unsigned int extra);
-void* NiBlendFloatInterpolator_ctor_bool_float_u_char(void* object, bool enabled, float value, unsigned char index);
+void* NiBlendFloatInterpolator_ctor_bool(void* object, bool enabled, float value, unsigned char index);
 
 // NiFloatsExtraDataController_CreateBlendInterpolator: 99 bytes, NiFloatsExtraDataController virtual slot 60.
 // Creates a controller-owned float record from the supplied value and index.
@@ -390,7 +390,7 @@ void* NiFloatsExtraDataController_CreateBlendInterpolator(int slot, int flags, b
 
     void* record = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     if (record) {
-        return NiBlendFloatInterpolator_ctor_bool_float_u_char(record, enabled, value, index);
+        return NiBlendFloatInterpolator_ctor_bool(record, enabled, value, index);
     }
     return nullptr;
 }
@@ -441,8 +441,8 @@ const char* NiFloatsExtraDataController::GetCtlrID() {
 }   // namespace ns_NiFloatsExtraDataController_GetCtlrID
 
 // @f4 0x141c3a8e0
-namespace ns_NiFloatsExtraDataController_ctor_void {
-extern "C" void NiExtraDataController_ctor_void(void* self);
+namespace ns_NiFloatsExtraDataController_ctor {
+extern "C" void NiExtraDataController_ctor(void* self);
 extern "C" void BSFixedString_ctor_char(void* self, uint32_t value);
 extern "C" void* NiFloatsExtraDataController_vftable;
 
@@ -454,15 +454,15 @@ struct NiFloatsExtraDataController {
     uint64_t unk68;
 };
 
-extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_void(NiFloatsExtraDataController* self)
+extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor(NiFloatsExtraDataController* self)
 {
-    NiExtraDataController_ctor_void(self);
+    NiExtraDataController_ctor(self);
     self->unk60 = 0xFFFFFFFF;
     self->vtable = &NiFloatsExtraDataController_vftable;
     BSFixedString_ctor_char(&self->unk68, 0);
     return self;
 }
-}   // namespace ns_NiFloatsExtraDataController_ctor_void
+}   // namespace ns_NiFloatsExtraDataController_ctor
 
 // @f4 0x141c3a920
 namespace ns_NiFloatsExtraDataController_InterpolatorIsCorrectType {
@@ -618,3 +618,18 @@ const NiRTTI* NiFloatsExtraDataController::GetRTTI() const
     return &NiFloatsExtraDataController_ms_RTTI;
 }
 }   // namespace ns_NiFloatsExtraDataController_GetRTTI
+
+// @f4 0x142af17d0
+namespace ns_init_NiFloatsExtraDataController_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiFloatsExtraDataController_ms_RTTI;
+extern TypeInfo NiExtraDataController_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiFloatsExtraDataController type by name.  src: STRING "NiFloatsExtraDataController"
+void init_NiFloatsExtraDataController_ms_RTTI()
+{
+    NiRTTI_ctor(&NiFloatsExtraDataController_ms_RTTI, "NiFloatsExtraDataController", &NiExtraDataController_ms_RTTI);
+}
+}   // namespace ns_init_NiFloatsExtraDataController_ms_RTTI

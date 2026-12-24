@@ -4,10 +4,10 @@
 #include "BSSpinLock.h"
 #include <new>
 
-extern void* BSTSingletonSDMBase_pinstanceS_55;      // DynamicNavmesh* pinstanceS
+extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;      // DynamicNavmesh* pinstanceS
 extern uint8_t MemoryManager_Instance_cbuffer;    // MemoryManager singleton / init buffer
 extern uint32_t MemoryManager_Instance_uiinitFence;   // unsigned uiinitFence
-extern const uint8_t BSTScatterTableKernel_deadbeef_12;  // deadbeef sentinel of the empty scatter table
+extern const uint8_t BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;  // deadbeef sentinel of the empty scatter table
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -52,7 +52,7 @@ class BSTSingletonSDM
 public:
     BSTSingletonSDM()
     {
-        BSTSingletonSDMBase_pinstanceS_55 = reinterpret_cast<void*>(this);
+        BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = reinterpret_cast<void*>(this);
     }
 
     uint64_t unk00;
@@ -145,7 +145,7 @@ public:
 DynamicNavmesh::DynamicNavmesh()
     : PrecutTogglesA()
     , NewNavmeshesToPrecutA()
-    , ActivePrecutIDsA(&BSTScatterTableKernel_deadbeef_12)
+    , ActivePrecutIDsA(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy)
     , OperationsA()
     , kUpdatePrecutLock()
     , kUpdateOperationsLock()

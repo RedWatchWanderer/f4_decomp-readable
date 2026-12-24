@@ -41,7 +41,7 @@ float BSGFxObject_GetMemberFloat(GFxValue* object, const char* member);
 void BSGFxObject_SetMemberString(GFxValue* object, const char* member, const char* text);
 void* nsHUDModes_QEnemyHealthMeterModesA();
 
-extern const char string_27[];
+extern const char str_empty_11[];
 
 struct ApplyColorUpdateEvent;
 
@@ -79,11 +79,11 @@ public:
     uint64_t unk48;
 };
 
-// src: RTTI (BSGFxShaderFXTarget); its constructor from a value is BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value.
-class BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
+// src: RTTI (BSGFxShaderFXTarget); its constructor from a value is BSGFxShaderFXTarget_ctor_Scaleform_Value.
+class BSGFxShaderFXTarget_ctor_Scaleform_Value_ : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_(const GFxValue& value);
-    virtual ~BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_();
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue& value);
+    virtual ~BSGFxShaderFXTarget_ctor_Scaleform_Value_();
 
     uint64_t unk58;
     uint64_t unk60;
@@ -92,12 +92,12 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    PointerArray<BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_*> shaderTargets;
+    PointerArray<BSGFxShaderFXTarget_ctor_Scaleform_Value_*> shaderTargets;
     uint64_t unkA8;
 };
 
 // src: RTTI
-class HUDComponentBase : public BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ {
+class HUDComponentBase : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ {
 public:
     virtual ~HUDComponentBase();
     void HUDComponentBase_DisableWidgetDisplay();
@@ -118,10 +118,10 @@ class HUDMeterBase : public HUDComponentBase {
 public:
     virtual ~HUDMeterBase();
 
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ displayText;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ meterBar;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ bracket;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_* optional;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ displayText;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ meterBar;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ bracket;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_* optional;
     uint64_t unk310;
     bool unk318;
 };
@@ -161,8 +161,8 @@ public:
     virtual ~HUDEnemyHealthMeter();
 
     BSTValueEventSink_HUDEnemyHealthDisplayEvent displayEventSink;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ legendaryIcon;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ skullIcon;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ legendaryIcon;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ skullIcon;
     float legendaryIconWidth;
     float skullIconWidth;
 };
@@ -178,7 +178,7 @@ HUDEnemyHealthMeter::HUDEnemyHealthMeter(const GFxValue& value, void* arg2)
     HUDComponentBase_DisableWidgetDisplay();
     BSGFxObject_SetMemberString(&displayText.value, "autoSize", "center");
     unk328 = 2;
-    HUDMeterBase_SetLabel(string_27, 0);
+    HUDMeterBase_SetLabel(str_empty_11, 0);
     HUDMeterBase_SetBackgroundPercent(0.0f);
     shaderTargets.push_back(&legendaryIcon);
     shaderTargets.push_back(&skullIcon);
@@ -304,7 +304,7 @@ public:
 class HUDMeter : public HUDMeterBase {
 };
 
-extern const char string_162[];   // "x"
+extern const char str_x[];   // "x"
 extern const float fSpacingBetweenStarAndSkull_uValue_str;    // gap between the label and an icon
 
 class HUDEnemyHealthMeter : public HUDMeter {
@@ -341,14 +341,14 @@ void HUDEnemyHealthMeter::UpdateDisplayObject()
             LegendaryIcon_mc.object.SetMemberBool("visible", data.bLegendary);
             SkullIcon_mc.object.SetMemberBool("visible", data.bShowSkull);
             if (data.bLegendary || data.bShowSkull) {
-                const float labelX = displayObject.GetMemberFloat(string_162);
+                const float labelX = displayObject.GetMemberFloat(str_x);
                 float iconX = displayObject.GetMemberFloat("width") + labelX;
                 if (data.bLegendary) {
-                    LegendaryIcon_mc.object.SetMemberFloat(string_162, iconX);
+                    LegendaryIcon_mc.object.SetMemberFloat(str_x, iconX);
                     iconX += fSpacingBetweenStarAndSkull_uValue_str + LegendaryWidth;
                 }
                 if (data.bShowSkull) {
-                    SkullIcon_mc.object.SetMemberFloat(string_162, iconX);
+                    SkullIcon_mc.object.SetMemberFloat(str_x, iconX);
                 }
             }
         } else {
@@ -360,12 +360,12 @@ void HUDEnemyHealthMeter::UpdateDisplayObject()
 }   // namespace ns_HUDEnemyHealthMeter_UpdateDisplayObject
 
 // @f4 0x140a2c400
-namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_BSTOptional_HUDEnemyHealthDisplayData {
+namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter {
 // BSTOptional<HUDEnemyHealthDisplayData> copy constructor.  src: PDB 1.10.155
 
 struct BSFixedString;  // src: PDB 1.10.155
 
-void BSFixedString_ctor_BSFixedString(BSFixedString* self, const BSFixedString* rhs);
+void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* rhs);
 
 struct BSFixedString
 {
@@ -373,7 +373,7 @@ struct BSFixedString
 
     BSFixedString(const BSFixedString& arRHS)
     {
-        BSFixedString_ctor_BSFixedString(this, &arRHS);
+        BSFixedString_ctor_2(this, &arRHS);
     }
 };
 
@@ -393,7 +393,7 @@ struct __declspec(align(8)) BSTOptionalHUDEnemyHealthDisplayData  // src: PDB 1.
     bool hasValue;
 };
 
-BSTOptionalHUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor_BSTOptional_HUDEnemyHealthDisplayData(BSTOptionalHUDEnemyHealthDisplayData* self,
+BSTOptionalHUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(BSTOptionalHUDEnemyHealthDisplayData* self,
                                                     const BSTOptionalHUDEnemyHealthDisplayData* rhs)
 {
     self->hasValue = false;
@@ -404,10 +404,10 @@ BSTOptionalHUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor
     }
     return self;
 }
-}   // namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_BSTOptional_HUDEnemyHealthDisplayData
+}   // namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter
 
 // @f4 0x140a2c610
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthMeter {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -432,7 +432,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_152;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -474,17 +474,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_152 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent
 
 // @f4 0x140a2c770
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDEnemyHealthMeter {
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDEnemyHealthDisplayEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -586,7 +586,7 @@ BSTValueEventSink<HUDEnemyHealthDisplayEvent>::BSTEventValueData::BSTEventValueD
     : optionalValue(other.optionalValue), eventReceived(other.eventReceived)
 {
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDEnemyHealthMeter
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDEnemyHealthDisplayEvent
 
 // @f4 0x140a2cd80
 namespace ns_BSTValueEventSink_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor {
@@ -724,12 +724,12 @@ public:
 };
 
 // BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>'s singleton pointer
-extern BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>* BSTSingletonSDMBase_pinstanceS_151;
+extern BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>* BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_151;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;
 }
 
 template <class Event>

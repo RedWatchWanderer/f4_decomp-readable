@@ -10,14 +10,14 @@
 #include "MemoryManager.h"
 
 // @f4 0x142793f90
-namespace ns_BSScript_Internal_VDescTable_ctor_void {
-void** BSScript_Internal_VDescTable_ctor_void(void** apThis)
+namespace ns_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable {
+void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(void** apThis)
 {
 	apThis[0] = 0;
 	*reinterpret_cast<int*>(apThis + 1) = 0;
 	return apThis;
 }
-}   // namespace ns_BSScript_Internal_VDescTable_ctor_void
+}   // namespace ns_BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable
 
 // @f4 0x1427940a0
 namespace ns_BSScript_Internal_VDescTable_dtor {
@@ -369,13 +369,13 @@ void* BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor(void* apArg1, un
 // @f4 0x1427946e0
 namespace ns_BSScript_Internal_HashToSlot {
 void* BSFixedString_QString(void* name);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* result, void* text, uint32_t mode, uint32_t seed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* result, void* text, uint32_t mode, uint32_t seed);
 
-// The hash of the name (BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int, mode 2) masked to the table size.
+// The hash of the name (BSCRC32_GenerateCRC_char_ForceCaseMode, mode 2) masked to the table size.
 uint32_t BSScript_Internal_HashToSlot(void* name, uint32_t mask)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&hash, BSFixedString_QString(name), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, BSFixedString_QString(name), 2, 0);
     return hash & mask;
 }
 }   // namespace ns_BSScript_Internal_HashToSlot
@@ -398,7 +398,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable()
 
 // @f4 0x142b49310
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalVDescTable[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -406,7 +406,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalVDescTable, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalVDescTable, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable
@@ -445,7 +445,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable()
 
 // @f4 0x142b493a0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -453,7 +453,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDes
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable

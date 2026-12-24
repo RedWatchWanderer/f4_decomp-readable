@@ -79,8 +79,8 @@ class hkbFootIkDriver : public hkReferencedObject {
 };
 
 const hkVector4f& hkbContext_getWorldUpWS(const hkbContext& context);
-extern const float MIN_DOT_PRODUCT_hkbFootIkDriver;  // MIN_DOT_PRODUCT
-extern const float MAX_DOT_PRODUCT_hkbFootIkDriver;  // MAX_DOT_PRODUCT
+extern const float MIN_DOT_PRODUCT;  // MIN_DOT_PRODUCT
+extern const float MAX_DOT_PRODUCT;  // MAX_DOT_PRODUCT
 
 // src: PC_PDB_2019 0x141727d00
 void hkbFootIkDriver::adjustGroundNormalUsingAlignFractions(const hkbContext& context,
@@ -136,7 +136,7 @@ void hkbFootIkDriver::adjustGroundNormalUsingAlignFractions(const hkbContext& co
             modelRightWS.normalize<3>();
             const hkVector4f worldUpWS = hkbContext_getWorldUpWS(context);
             const float rightUpDot = worldUpWS.dot<3>(modelRightWS).getReal();
-            if (rightUpDot >= MIN_DOT_PRODUCT_hkbFootIkDriver && rightUpDot <= MAX_DOT_PRODUCT_hkbFootIkDriver) {
+            if (rightUpDot >= MIN_DOT_PRODUCT && rightUpDot <= MAX_DOT_PRODUCT) {
                 worldForwardWS.setCross(worldUpWS, modelRightWS);
                 worldForwardWS.normalize<3>();
                 computeAxis(driverInfo->m_forwardAlignFraction, worldForwardWS, desiredForwardWS);

@@ -7,20 +7,20 @@
 #include "MemoryManager.h"
 
 // @f4 0x140e92af0
-namespace ns_lambda_3917b636_operator_call_HighActorCuller {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_HighActorCuller_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_HighActorCuller(unsigned int* apValue, void** appObject)
+bool HighActorCuller_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HighActorCuller
+}   // namespace ns_HighActorCuller_lambda_3917b636_operator_call
 
 // @f4 0x140e92b40
-namespace ns_lambda_4b841932_operator_call_HighActorCuller {
+namespace ns_HighActorCuller_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -32,24 +32,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_HighActorCuller(void* context, Entry** item)
+bool HighActorCuller_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HighActorCuller
+}   // namespace ns_HighActorCuller_lambda_4b841932_operator_call
 
 // @f4 0x140e92b90
 namespace ns_HighActorCuller_ctor {
@@ -147,8 +147,8 @@ public:
   char actorState[0x484];
   unsigned nVisFlags : 4;
 };
-extern NiAVObject *TESObjectREFR_Get3D_void(const TESObjectREFR *);
-extern bool BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_NiPoint3_NiCullingProcess_BSMultiBound(const NiPoint3 &, NiCullingProcess &, BSMultiBound *);
+extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
+extern bool BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound(const NiPoint3 &, NiCullingProcess &, BSMultiBound *);
 class HighActorCuller {
   char operatorState[8];
   BSFadeNodeCuller Culler;
@@ -162,7 +162,7 @@ public:
 
 // src: PC_PDB_2019 0x140e92f70
 void HighActorCuller::Operate(Actor *apMob) {
-  NiAVObject *obj = TESObjectREFR_Get3D_void(apMob);
+  NiAVObject *obj = TESObjectREFR_Get3D(apMob);
   unsigned flags = 0;
   if (obj) {
     BSFadeNode *fade;
@@ -178,7 +178,7 @@ void HighActorCuller::Operate(Actor *apMob) {
         const NiCamera *camera = Culler.m_pkCamera;
         BSMultiBound *bound = spMB;
         spMBSphere->Radius = kbound.radius;
-        if (!BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_NiPoint3_NiCullingProcess_BSMultiBound(camera->worldTranslate, Culler, bound)) {
+        if (!BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound(camera->worldTranslate, Culler, bound)) {
           if (!fade->HasFlag(11))
             fade->m_uFlags |= 1ULL << 39;
           flags &= ~2u;
@@ -199,7 +199,7 @@ extern "C" void ProcessLists_IterateMobs(void* self, void* obj);
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_264b3742(void* self, void** out);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_15;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void* pLoadedReferenceCollection;
 
 struct Cls {
@@ -218,7 +218,7 @@ extern "C" void HighActorCuller_Run(Cls* self, uint8_t* arg)
         self->unk28 = arg;
         NiCullingProcess_SetFrustum(&self->unk10, arg + 0x160);
     }
-    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_15, self);
+    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
     void* obj = self;
     uint8_t* rbx = reinterpret_cast<uint8_t*>(pLoadedReferenceCollection) + 0xe0;
     BSReadWriteLock_LockForRead(rbx);
@@ -231,14 +231,14 @@ extern "C" void HighActorCuller_Run(Cls* self, uint8_t* arg)
 }   // namespace ns_HighActorCuller_Run
 
 // @f4 0x140e931a0
-namespace ns_lambda_524687b9_operator_call {
+namespace ns_HighActorCuller_lambda_524687b9_operator_call {
 extern "C" bool TESObjectREFR_GetEditorDead(void* self);
 
 struct Cls {
     void* unk00;
 };
 
-extern "C" int lambda_524687b9_operator_call(Cls* self, void* obj)
+extern "C" int HighActorCuller_lambda_524687b9_operator_call(Cls* self, void* obj)
 {
     void* target = nullptr;
     if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1a) == 0x41) {
@@ -251,60 +251,60 @@ extern "C" int lambda_524687b9_operator_call(Cls* self, void* obj)
     }
     return 1;
 }
-}   // namespace ns_lambda_524687b9_operator_call
+}   // namespace ns_HighActorCuller_lambda_524687b9_operator_call
 
 // @f4 0x140e93200
-namespace ns_lambda_0cd467fd_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_HighActorCuller_lambda_0cd467fd_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0cd467fd_operator_call(unsigned int* apValue, void** appObject)
+bool HighActorCuller_lambda_0cd467fd_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0cd467fd_operator_call
+}   // namespace ns_HighActorCuller_lambda_0cd467fd_operator_call
 
 // @f4 0x140e93280
-namespace ns_lambda_c3833a5c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_HighActorCuller_lambda_c3833a5c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c3833a5c_operator_call(unsigned int* apValue, void** appObject)
+bool HighActorCuller_lambda_c3833a5c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c3833a5c_operator_call
+}   // namespace ns_HighActorCuller_lambda_c3833a5c_operator_call
 
 // @f4 0x140e93310
-namespace ns_lambda_70cb4b05_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HighActorCuller_lambda_70cb4b05_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_70cb4b05_operator_call(void*, void* entry)
+bool HighActorCuller_lambda_70cb4b05_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_70cb4b05_operator_call
+}   // namespace ns_HighActorCuller_lambda_70cb4b05_operator_call
 
 // @f4 0x140e93330
-namespace ns_lambda_70cb4b05_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HighActorCuller_lambda_70cb4b05_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_70cb4b05_helper_func_cdecl(void* apArg)
+bool HighActorCuller_lambda_70cb4b05_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_70cb4b05_helper_func_cdecl
+}   // namespace ns_HighActorCuller_lambda_70cb4b05_helper_func_cdecl
 
 // @f4 0x140e93380
-namespace ns_lambda_c8332158_operator_call {
+namespace ns_HighActorCuller_lambda_c8332158_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -312,26 +312,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c8332158_operator_call(void* context, ManagedObject* const& object)
+bool HighActorCuller_lambda_c8332158_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c8332158_operator_call
+}   // namespace ns_HighActorCuller_lambda_c8332158_operator_call
 
 // @f4 0x140e933d0
-namespace ns_lambda_c8332158_helper_func_cdecl {
+namespace ns_HighActorCuller_lambda_c8332158_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -339,23 +339,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c8332158_helper_func_cdecl(ManagedObject* const& object)
+bool HighActorCuller_lambda_c8332158_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c8332158_helper_func_cdecl
+}   // namespace ns_HighActorCuller_lambda_c8332158_helper_func_cdecl
 
 // @f4 0x140e93630
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9 {
@@ -477,64 +477,64 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HighActorCuller
 
 // @f4 0x142aa96c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller
 
 // @f4 0x142aa96d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller
 
 // @f4 0x142aa96e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller
 
 // @f4 0x142aa96f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller
 
 // @f4 0x142aa9700
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller
 
 // @f4 0x142aa9710
 namespace ns_init_DEG_15_HighActorCuller {
@@ -562,11 +562,11 @@ void init_DEG_1_HighActorCuller()
 // @f4 0x142aa9750
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller {
 extern unsigned char EmptyIdentifierSC_HighActorCuller[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HighActorCuller, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HighActorCuller, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller
 
@@ -658,12 +658,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -675,46 +675,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
 
 // @f4 0x142be00d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HighActorCuller
 
 // @f4 0x142be00e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HighActorCuller
 
 // @f4 0x142be00f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HighActorCuller
 
 // @f4 0x142be0100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HighActorCuller
 
 // @f4 0x142be0110
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HighActorCuller

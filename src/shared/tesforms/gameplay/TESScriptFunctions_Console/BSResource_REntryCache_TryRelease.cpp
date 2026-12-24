@@ -42,7 +42,7 @@ public:
     unsigned int uiCounter;
 };
 
-extern unsigned char BSResource_REntryCache_deadbeef_14[4];
+extern unsigned char BSResource_REntryCache_deadbeef_NiTexture[4];
 
 class NiTexture;
 template <class T> class NiPointer { T* m_pObject; };
@@ -157,7 +157,7 @@ namespace BSResource
         {
             // The function-local static deadbeef (four bytes, DE AD BE EF), read through its placeholder because the
             // checker cannot bind it. src: PDB 1.10.155 (the static's name)
-            return reinterpret_cast<TextureEntry*>(BSResource_REntryCache_deadbeef_14);
+            return reinterpret_cast<TextureEntry*>(BSResource_REntryCache_deadbeef_NiTexture);
         }
         void ReleaseWriteCtrl()
         {

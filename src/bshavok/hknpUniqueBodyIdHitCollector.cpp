@@ -8,6 +8,8 @@
 #include "hkPlanarPrelude.h"
 #include <stddef.h>
 #include <windows.h>
+#include <emmintrin.h>
+#include "BSTArray.h"
 
 // @f4 0x141db49e0
 namespace ns_hknpUniqueBodyIdHitCollector_addHit {
@@ -183,7 +185,7 @@ void hknpUniqueBodyIdHitCollector::hknpUniqueBodyIdHitCollector_onBodyDestroyedS
 }   // namespace ns_hknpUniqueBodyIdHitCollector_onBodyDestroyedSignal
 
 // @f4 0x141db4b90
-namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_void {
+namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hknpUniqueBodyIdHitCollector {
 // src: PC_PDB_2019 0x141db4b90 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -207,7 +209,7 @@ hknpClosestUniqueBodyIdHitCollector::hknpClosestUniqueBodyIdHitCollector()
     ((void**)this)[0] = (void*)hknpClosestUniqueBodyIdHitCollector_vftable;
     Center.unk00 = g_vectorfConstants_2_m128_f32_0;
 }
-}   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_void
+}   // namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hknpUniqueBodyIdHitCollector
 
 // @f4 0x141db4bd0
 namespace ns_hknpClosestUniqueBodyIdHitCollector_ctor_hkVector4f {
@@ -253,7 +255,7 @@ void hknpClosestUniqueBodyIdHitCollector_SetCenter(char* object, const __m128* v
 }   // namespace ns_hknpClosestUniqueBodyIdHitCollector_SetCenter
 
 // @f4 0x141db4d50
-namespace ns_hkSignal2_Slot_ctor_hkPtrAndInt_hkSlot_u_int_3_hknpUniqueBodyIdHitCollector_char {
+namespace ns_hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector {
 struct Object;
 
 struct Object
@@ -264,9 +266,9 @@ struct Object
 };
 
 extern unsigned char hkSlot_vftable[];
-extern unsigned char hkSignal2_Slot_vftable[];
+extern unsigned char hkSignal2_Slot_vftable_hknpBodyId[];
 
-Object* hkSignal2_Slot_ctor_hkPtrAndInt_hkSlot_u_int_3_hknpUniqueBodyIdHitCollector_char(Object* apArg1, void* apArg2, void* apArg3)
+Object* hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector(Object* apArg1, void* apArg2, void* apArg3)
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)apArg2;
@@ -274,10 +276,10 @@ Object* hkSignal2_Slot_ctor_hkPtrAndInt_hkSlot_u_int_3_hknpUniqueBodyIdHitCollec
     apArg1->m10 = apArg3;
     uintptr_t low = *(uint32_t*)apArg2 & 3;
     *(uintptr_t*)apArg2 = low | (uintptr_t)apArg1;
-    apArg1->m0 = hkSignal2_Slot_vftable;
+    apArg1->m0 = hkSignal2_Slot_vftable_hknpBodyId;
     return apArg1;
 }
-}   // namespace ns_hkSignal2_Slot_ctor_hkPtrAndInt_hkSlot_u_int_3_hknpUniqueBodyIdHitCollector_char
+}   // namespace ns_hkSignal2_Slot_ctor_hknpUniqueBodyIdHitCollector
 
 // @f4 0x141db4d90
 namespace ns_hkSignal2_subscribe_hknpUniqueBodyIdHitCollector {
@@ -896,3 +898,63 @@ int hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector(void* a, void*
     return 0;
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpUniqueBodyIdHitCollector
+
+// @f4 0x141db5000
+namespace ns_hkArrayBase_hknpCollisionResult_removeAt {
+// hkArrayBase_hknpCollisionResult_removeAt: removes entry a_index (96-byte entries) by moving the last entry into its
+// place.
+
+struct Entry96
+{
+    unsigned long long data[12];
+};
+
+struct Entry96List
+{
+    void hkArrayBase_hknpCollisionResult_removeAt(int a_index);
+
+    Entry96* entries;
+    int count;
+};
+
+void Entry96List::hkArrayBase_hknpCollisionResult_removeAt(int a_index)
+{
+    --count;
+    int last = count;
+    if (last != a_index) {
+        Entry96* list = entries;
+        const unsigned long long* source = list[last].data;
+        unsigned long long* destination = list[a_index].data;
+        for (unsigned long long i = 0; i < 12; ++i) {
+            destination[i] = source[i];
+        }
+    }
+}
+}   // namespace ns_hkArrayBase_hknpCollisionResult_removeAt
+
+// @f4 0x142af8380
+namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector {
+extern float fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;
+extern float fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector()
+{
+    fBS2HkScaleSC_hknpUniqueBodyIdHitCollector = 1.0f / fHk2BSScaleSC_hknpUniqueBodyIdHitCollector;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_hknpUniqueBodyIdHitCollector
+
+// @f4 0x142af83a0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpUniqueBodyIdHitCollector {
+extern float fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
+extern float vBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
+extern float vBS2HkScaleSC_m128_f32_1_hknpUniqueBodyIdHitCollector;
+extern float vBS2HkScaleSC_m128_f32_2_hknpUniqueBodyIdHitCollector;
+
+void init_bhkConvert_vBS2HkScaleSC_hknpUniqueBodyIdHitCollector()
+{
+	vBS2HkScaleSC_hknpUniqueBodyIdHitCollector = fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
+	vBS2HkScaleSC_m128_f32_1_hknpUniqueBodyIdHitCollector = fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
+	vBS2HkScaleSC_m128_f32_2_hknpUniqueBodyIdHitCollector = fBS2HkScaleSC_hknpUniqueBodyIdHitCollector;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_hknpUniqueBodyIdHitCollector

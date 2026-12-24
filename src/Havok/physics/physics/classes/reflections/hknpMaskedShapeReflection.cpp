@@ -168,17 +168,17 @@ extern void (*hknpMaskedShapeMaskWrapperTypeInfo_m_finishLoadedObjectFunction)()
 extern void (*hknpMaskedShapeMaskWrapperTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpMaskedShapeMaskWrapperTypeInfo_m_vtable;
 extern unsigned __int64 hknpMaskedShapeMaskWrapperTypeInfo_m_size;
-extern char string_2260[];
-extern char string_2261[];
-void* getVtablehknpMaskedShapeMaskWrapper_hknpMaskedShapeReflection();
+extern char str_hknpMaskedShapeMaskWrapper[];
+extern char str_hknpMaskedShape_MaskWrapper[];
+void* getVtablehknpMaskedShapeMaskWrapper();
 void finishLoadedObjecthknpMaskedShapeMaskWrapper();
 void cleanupLoadedObjecthknpMaskedShapeMaskWrapper();
 
 void init_hknpMaskedShapeMaskWrapperTypeInfo()
 {
-	void* pResult = getVtablehknpMaskedShapeMaskWrapper_hknpMaskedShapeReflection();
-	hknpMaskedShapeMaskWrapperTypeInfo = string_2260;
-	hknpMaskedShapeMaskWrapperTypeInfo_m_scopedName = string_2261;
+	void* pResult = getVtablehknpMaskedShapeMaskWrapper();
+	hknpMaskedShapeMaskWrapperTypeInfo = str_hknpMaskedShapeMaskWrapper;
+	hknpMaskedShapeMaskWrapperTypeInfo_m_scopedName = str_hknpMaskedShape_MaskWrapper;
 	hknpMaskedShapeMaskWrapperTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpMaskedShapeMaskWrapper;
 	hknpMaskedShapeMaskWrapperTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpMaskedShapeMaskWrapper;
 	hknpMaskedShapeMaskWrapperTypeInfo_m_vtable = pResult;
@@ -200,14 +200,14 @@ struct hkTypeInfo
 };
 
 extern hkTypeInfo hknpMaskedShapeTypeInfo;
-const void* getVtablehknpMaskedShape_hknpMaskedShapeReflection();
+const void* getVtablehknpMaskedShape();
 void finishLoadedObjecthknpMaskedShape(void* object, int finishing);
 void cleanupLoadedObjecthknpMaskedShape(void* object);
 
 // src: string ("hknpMaskedShape" type info registration)
 void InitTypeInfo_hknpMaskedShape()
 {
-    const void* vtable = getVtablehknpMaskedShape_hknpMaskedShapeReflection();
+    const void* vtable = getVtablehknpMaskedShape();
     hknpMaskedShapeTypeInfo.typeName = "hknpMaskedShape";
     hknpMaskedShapeTypeInfo.scopedName = "!hknpMaskedShape";
     hknpMaskedShapeTypeInfo.finishLoadedObject = finishLoadedObjecthknpMaskedShape;

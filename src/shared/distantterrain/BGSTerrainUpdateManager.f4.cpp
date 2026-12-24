@@ -143,13 +143,13 @@ namespace BSResource {
     };
 }
 
-extern BtoDB* BSTSingletonSDMBase_pinstanceS_94;
+extern BtoDB* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
 namespace BSResource {
     template <>
     inline void RHandleType<BtoEntry, BtoDB>::Release(BtoEntry* apEntry) {
         if (apEntry) {
-            BtoDB* pDB = BSTSingletonSDMBase_pinstanceS_94;
+            BtoDB* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
             if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)apEntry))
                 pDB->ReleaseQueue.Push(apEntry);
         }

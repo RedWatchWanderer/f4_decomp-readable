@@ -22,8 +22,8 @@ namespace ns_PlayerCharacter_RefreshQuestTargets {
 
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -424,9 +424,9 @@ public:
 };
 
 // TESQuest::UpdateCurrentTargets (into the quest's persistent array)
-void TESQuest_UpdateCurrentTargets_TESQuest(TESQuest* apQuest, QuestTargetArray* apTargets, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>& arObjectives, bool abForceRepath);
+void TESQuest_UpdateCurrentTargets_QuestTargetArray(TESQuest* apQuest, QuestTargetArray* apTargets, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>& arObjectives, bool abForceRepath);
 // TESQuest::UpdateCurrentTargets (into a scrap array)
-void TESQuest_UpdateCurrentTargets_TESQuest_2(TESQuest* apQuest, BSScrapArray<TESQuestTarget*>& arTargets, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>& arObjectives, bool abForceRepath);
+void TESQuest_UpdateCurrentTargets_BSScrapArray(TESQuest* apQuest, BSScrapArray<TESQuestTarget*>& arTargets, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>& arObjectives, bool abForceRepath);
 
 class PlayerCharacter
 {
@@ -473,7 +473,7 @@ void PlayerCharacter::RefreshQuestTargets()
                 bRepathed = true;
                 bForce = bRepathed;
             }
-            TESQuest_UpdateCurrentTargets_TESQuest(pcurrQuest, ptargetArray, listObjectives, bForce);
+            TESQuest_UpdateCurrentTargets_QuestTargetArray(pcurrQuest, ptargetArray, listObjectives, bForce);
             if (ptargetArray->QSize() == 0)
             {
                 QuestTargets.RemoveAt(pcurrQuest);
@@ -484,7 +484,7 @@ void PlayerCharacter::RefreshQuestTargets()
         else
         {
             BSScrapArray<TESQuestTarget*> temparray(16);
-            TESQuest_UpdateCurrentTargets_TESQuest_2(pcurrQuest, temparray, listObjectives, bRefreshQuestTargets);
+            TESQuest_UpdateCurrentTargets_BSScrapArray(pcurrQuest, temparray, listObjectives, bRefreshQuestTargets);
             if (temparray.QSize())
             {
                 ptargetArray = new QuestTargetArray(temparray);

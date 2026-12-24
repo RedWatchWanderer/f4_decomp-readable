@@ -171,8 +171,8 @@ namespace BSRandom
 float Float(float aMin, float aMax);
 float Float0To1();
 } // namespace BSRandom
-extern float s_fSinTableA_2[512];
-extern float s_fCosTableA_2[512];
+extern float s_fSinTableA[512];
+extern float s_fCosTableA[512];
 extern const float NI_TWO_PI_NiPSysRotationModifier;
 extern const float TWOPI_NiPSysRotationModifier;
 extern IRendererResourceManager *IRendererResourceManager_pInstance;
@@ -184,15 +184,15 @@ inline float NiSqrt(float value)
 inline float NiCosQ(float angle)
 {
     int index = static_cast<int>((512.0f / NI_TWO_PI_NiPSysRotationModifier) * angle) & 511;
-    return s_fCosTableA_2[index];
+    return s_fCosTableA[index];
 }
 
 // src: PC_PDB_2019 0x140323310
 inline void NiSinCosQ(float angle, float &sine, float &cosine)
 {
     int index = static_cast<int>((512.0f / NI_TWO_PI_NiPSysRotationModifier) * angle) & 511;
-    sine = s_fSinTableA_2[index];
-    cosine = s_fCosTableA_2[index];
+    sine = s_fSinTableA[index];
+    cosine = s_fCosTableA[index];
 }
 
 // src: PC_PDB_2019 NiPoint3

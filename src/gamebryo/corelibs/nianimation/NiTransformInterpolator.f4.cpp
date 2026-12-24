@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
+#include <intrin.h>
 
 // @f4 0x141c1ffb0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -12,13 +13,13 @@ namespace ns_NiTransformInterpolator_CreateObject {
 
 // src: PC_PDB_2019 0x141c1ffb0
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -100,3 +101,121 @@ NiObject* NiTransformInterpolator::CreateObject()
 }
 }   // namespace ns_NiTransformInterpolator_CreateObject
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x141c20b30
+namespace ns_NiTransformInterpolator_GetSequenceInterpolator {
+// src: PC_PDB_2019 0x141c20b30 (function name)
+// src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
+
+// src: PDB 1.10.155 (members, virtual slots 0 and 1, IncRefCount, DecRefCount); the decremented count in a named local
+// as CommonLibF4 NiRefObject.h spells it
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+
+    unsigned int m_uiRefCount;
+};
+
+// src: PDB 1.10.155 (member); the assignment takes the new object, stores it, then releases the old one, as the game
+// does
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    NiPointer& operator=(T* pObject)
+    {
+        T* previous = m_pObject;
+        if (previous != pObject)
+        {
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (previous)
+                previous->DecRefCount();
+        }
+        return *this;
+    }
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+private:
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (base, GetSequenceData and its parameters)
+class NiTransformData : public NiRefObject
+{
+public:
+    void GetSequenceData(float fStartTime, float fEndTime, NiPointer<NiTransformData>& aspTransformData);
+};
+
+// src: PDB 1.10.155 (members, the virtual destructor, GetSequenceInterpolator and its parameters)
+class NiInterpolator
+{
+public:
+    virtual ~NiInterpolator();
+    virtual NiInterpolator* GetSequenceInterpolator(float aStartTime, float aEndTime);
+
+protected:
+    uint8_t unknown008[0x10];
+};
+
+// src: PDB 1.10.155 (base)
+class NiKeyBasedInterpolator : public NiInterpolator
+{
+};
+
+// src: PDB 1.10.155 (base, members, SetTransformData, GetSequenceInterpolator and its parameters, the local)
+class NiTransformInterpolator : public NiKeyBasedInterpolator
+{
+public:
+    void SetTransformData(NiTransformData* pkData) { m_spData = pkData; }
+
+    virtual NiInterpolator* GetSequenceInterpolator(float aStartTime, float aEndTime);
+
+private:
+    uint8_t unknown018[0x20];
+    NiPointer<NiTransformData> m_spData;
+    unsigned short m_usLastTransIdx;
+    unsigned short m_usLastRotIdx;
+    unsigned short m_usLastScaleIdx;
+    bool bPose;
+};
+
+// A copy of this interpolator for the time range from aStartTime to aEndTime, with its own copy of the transform keys
+// in that range.
+NiInterpolator* NiTransformInterpolator::GetSequenceInterpolator(float aStartTime, float aEndTime)
+{
+    NiTransformInterpolator* sequenceInterpolator =
+        static_cast<NiTransformInterpolator*>(NiInterpolator::GetSequenceInterpolator(aStartTime, aEndTime));
+    if (sequenceInterpolator && m_spData)
+    {
+        NiPointer<NiTransformData> spnewData;
+        m_spData->GetSequenceData(aStartTime, aEndTime, spnewData);
+        sequenceInterpolator->SetTransformData(spnewData);
+        sequenceInterpolator->m_usLastTransIdx = 0;
+        sequenceInterpolator->m_usLastRotIdx = 0;
+        sequenceInterpolator->m_usLastScaleIdx = 0;
+    }
+
+    return sequenceInterpolator;
+}
+}   // namespace ns_NiTransformInterpolator_GetSequenceInterpolator

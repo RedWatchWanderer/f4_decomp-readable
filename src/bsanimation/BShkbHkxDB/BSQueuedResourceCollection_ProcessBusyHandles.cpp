@@ -168,8 +168,8 @@ class EntryDB<BShkbHkxDB::DBTraits> {
 }
 
 using BSResource::ResourceEntry;
-extern BSResource::HkxDB* BSTSingletonSDMBase_pinstanceS;
-extern BSFixedString hkxDBDataName_BShkbHkxDB;
+extern BSResource::HkxDB* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+extern BSFixedString hkxDBDataName;
 
 // src: PC_PDB_2019 0x1414a88d0
 struct HandleEntry {
@@ -240,10 +240,10 @@ uint32_t HkxQueuedResourceCollection::BSQueuedResourceCollection_ProcessBusyHand
             ResourceEntry* entry = HandlesA[index].entry;
             if (entry && entry->IsBusy()) {
                 entry = HandlesA[index].entry;
-                BSResource::HkxDB* database = BSTSingletonSDMBase_pinstanceS;
+                BSResource::HkxDB* database = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
                 if (entry->IsBusy()) {
                     {
-                        BSResource::HkxTraits::CArgs args(hkxDBDataName_BShkbHkxDB);
+                        BSResource::HkxTraits::CArgs args(hkxDBDataName);
                         database->loader.LoadQueuedEntry(entry, args);
                     }
                     (void)entry->flags;

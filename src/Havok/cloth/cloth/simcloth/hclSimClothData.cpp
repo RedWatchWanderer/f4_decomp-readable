@@ -4,6 +4,11 @@
 #include <stdint.h>
 #include <windows.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include <atomic>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x141ec2100
 namespace ns_hclSimClothData_addAction {
@@ -472,7 +477,7 @@ int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArray16* self, int32
 }   // namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve
 
 // @f4 0x141ec2fd0
-namespace ns_hkArray_pushBack_hclSimClothData_CollidablePinchingData {
+namespace ns_hkArray_pushBack_hclSimClothData {
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" float hkContainerHeapAllocator_s_alloc;
 
@@ -482,7 +487,7 @@ struct Cls {
     uint32_t capacity;
 };
 
-extern "C" void hkArray_pushBack_hclSimClothData_CollidablePinchingData(Cls* self, void** item)
+extern "C" void hkArray_pushBack_hclSimClothData(Cls* self, void** item)
 {
     uint32_t cap = self->capacity & 0x3FFFFFFF;
     if (self->size == cap) {
@@ -495,4 +500,48 @@ extern "C" void hkArray_pushBack_hclSimClothData_CollidablePinchingData(Cls* sel
     }
     self->size++;
 }
-}   // namespace ns_hkArray_pushBack_hclSimClothData_CollidablePinchingData
+}   // namespace ns_hkArray_pushBack_hclSimClothData
+
+// @f4 0x141ec3030
+namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize {
+struct Elem
+{
+    char pad[0x10];
+};
+
+struct Array
+{
+    Elem* data;       // 0x00
+    int size;                   // 0x08
+    uint32_t capacityAndFlags;  // 0x0c
+
+    void hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize);
+};
+
+extern char hkContainerHeapAllocator_s_alloc;
+void hkArrayUtil_reserve(void* result, void* info, Array* self, int newCapacity, int elemSize);
+void hclSimClothData_ParticleData_ctor(Elem* e);
+
+void Array::hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize(int newSize)
+{
+    int capacity = capacityAndFlags & 0x3fffffff;
+    if (capacity < newSize)
+    {
+        int grown = capacity * 2;
+        int wanted = newSize;
+        if (newSize < grown)
+            wanted = grown;
+        bool result;
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, wanted, 0x10);
+    }
+    int count = newSize - size;
+    Elem* e = &data[size];
+    for (int i = 0; i < count; ++i)
+    {
+        if (e)
+            hclSimClothData_ParticleData_ctor(e);
+        ++e;
+    }
+    size = newSize;
+}
+}   // namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize

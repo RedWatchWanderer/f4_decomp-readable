@@ -79,7 +79,7 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 // src: PDB 1.10.155 (the closure's member in its order and kind, its call operator and parameter; the closure's name
 // is ours): ForEachObjectModPropertyModAndRank's lambda, which keeps the priorities of the mods it is given, each
 // once, in ascending order
-struct ModPriorityCollector_1403543d0
+struct ModPriorityCollector
 {
     BSContainer::ForEachResult operator()(const BGSMod::Attachment::Mod& arMod, unsigned int) const;
 
@@ -89,7 +89,7 @@ struct ModPriorityCollector_1403543d0
 // the index that marks a priority the array already holds (our name)
 const unsigned int ALREADY_HELD = 0xFFFFFFFF;
 
-BSContainer::ForEachResult ModPriorityCollector_1403543d0::operator()(const BGSMod::Attachment::Mod& arMod, unsigned int) const
+BSContainer::ForEachResult ModPriorityCollector::operator()(const BGSMod::Attachment::Mod& arMod, unsigned int) const
 {
     const char cPriority = arMod.QPriority();
     unsigned int uiIndex = 0;

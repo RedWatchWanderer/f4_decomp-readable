@@ -41,7 +41,7 @@ struct TESDataHandler {
 };
 
 extern "C" {
-    extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+    extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 }
 
 class NiObject : public NiRefObject {
@@ -89,7 +89,7 @@ public:
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::CreateInstance(const BSFixedString& arName) {
     ImageSpaceModifierInstanceForm* pResult = nullptr;
     TESImageSpaceModifier* pFound = nullptr;
-    BSTArray<TESForm*>& rArr = BSTSingletonSDMBase_pinstanceS_17->pFormArrayIMAD;
+    BSTArray<TESForm*>& rArr = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayIMAD;
     TESForm** it = rArr.begin();
     TESForm** end = rArr.end();
     if (it != end) {

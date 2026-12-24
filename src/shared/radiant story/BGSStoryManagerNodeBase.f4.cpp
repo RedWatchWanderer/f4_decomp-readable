@@ -45,15 +45,15 @@ struct ChunkedForm {
     }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern "C" void TESForm_LoadForm(ChunkedForm*, TESFile*);
 extern "C" int TESFile_GetTESChunk(TESFile*);
-extern "C" void TESFile_GetChunkData_void_u_int(TESFile*, void*, unsigned);
+extern "C" void TESFile_GetChunkData_uint(TESFile*, void*, unsigned);
 extern "C" void TESForm_LoadVMData(ChunkedForm*, TESFile*);
 extern "C" void TESForm_LoadSoundTagComponent(ChunkedForm*, TESFile*);
 extern "C" void TESCondition_LoadCompact(void*, TESFile*);
 extern "C" void BGSMod_Template_Items_Load(void*, TESFile*);
-extern "C" void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(char**, unsigned, unsigned);
+extern "C" void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, unsigned, unsigned);
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(char**);
 
 struct EditorIDBuffer {
@@ -61,7 +61,7 @@ struct EditorIDBuffer {
 
     explicit EditorIDBuffer(unsigned count) throw()
     {
-        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&data, count, 8);
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&data, count, 8);
     }
 
     ~EditorIDBuffer() throw()
@@ -73,14 +73,14 @@ struct EditorIDBuffer {
 struct ScopedMemoryCategory {
     unsigned previous;
 
-    explicit ScopedMemoryCategory(unsigned value) throw() : previous(etMemContextS_2)
+    explicit ScopedMemoryCategory(unsigned value) throw() : previous(etMemContextS)
     {
-        etMemContextS_2 = value;
+        etMemContextS = value;
     }
 
     ~ScopedMemoryCategory() throw()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -99,7 +99,7 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* file)
                 ScopedMemoryCategory scope(0x62);
                 EditorIDBuffer buffer(file->chunkSize);
                 const char* const value = buffer.data;
-                TESFile_GetChunkData_void_u_int(file, buffer.data, file->chunkSize);
+                TESFile_GetChunkData_uint(file, buffer.data, file->chunkSize);
                 form->SetEditorID(value);
                 break;
             }
@@ -110,22 +110,22 @@ bool LoadFormChunks(ChunkedForm* form, TESFile* file)
                 TESCondition_LoadCompact(&form->conditions, file);
                 break;
             case 'MAND':
-                TESFile_GetChunkData_void_u_int(file, &form->dnam, sizeof(form->dnam));
+                TESFile_GetChunkData_uint(file, &form->dnam, sizeof(form->dnam));
                 break;
             case 'MANP': {
                 unsigned id = 0;
-                TESFile_GetChunkData_void_u_int(file, &id, sizeof(id));
+                TESFile_GetChunkData_uint(file, &id, sizeof(id));
                 form->pnam = id;
                 break;
             }
             case 'MANS': {
                 unsigned id = 0;
-                TESFile_GetChunkData_void_u_int(file, &id, sizeof(id));
+                TESFile_GetChunkData_uint(file, &id, sizeof(id));
                 form->snam = id;
                 break;
             }
             case 'MANX':
-                TESFile_GetChunkData_void_u_int(file, &form->xnam, sizeof(form->xnam));
+                TESFile_GetChunkData_uint(file, &form->xnam, sizeof(form->xnam));
                 break;
             case 'LMBO':
             case 'ETBO':

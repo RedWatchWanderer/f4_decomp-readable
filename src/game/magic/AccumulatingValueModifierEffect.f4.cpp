@@ -95,7 +95,7 @@ namespace ns_AccumulatingValueModifierEffect_Instantiate {
 // the three given arguments, and returns it.  The allocation runs under the
 // engine's 0x5c memory context.
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;      // MemoryManager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;           // MemoryManager::FlagsMemoryManager
@@ -109,13 +109,13 @@ struct AllocationTagScope
 
     AllocationTagScope(int tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
 
     ~AllocationTagScope()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 

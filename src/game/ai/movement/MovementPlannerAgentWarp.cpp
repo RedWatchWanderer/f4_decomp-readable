@@ -9,22 +9,22 @@
 #include <new>
 
 // @f4 0x140f3c9d0
-namespace ns_lambda_3763db3e_ctor_MovementPlannerAgentWarp {
+namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* lambda_3763db3e_ctor_MovementPlannerAgentWarp(TwoPointers* ptr, void* first, void* second)
+TwoPointers* MovementPlannerAgentWarp_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_lambda_3763db3e_ctor_MovementPlannerAgentWarp
+}   // namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_ctor
 
 // @f4 0x140f3c9f0
-namespace ns_lambda_3763db3e_operator_call_MovementPlannerAgentWarp {
+namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -34,10 +34,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_MovementPlannerAgentWarp(void **item);
+    bool MovementPlannerAgentWarp_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_MovementPlannerAgentWarp(void **item)
+bool HolderStub::MovementPlannerAgentWarp_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -47,34 +47,34 @@ bool HolderStub::lambda_3763db3e_operator_call_MovementPlannerAgentWarp(void **i
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_MovementPlannerAgentWarp
+}   // namespace ns_MovementPlannerAgentWarp_lambda_3763db3e_operator_call
 
 // @f4 0x140f3ca30
-namespace ns_lambda_3917b636_ctor_MovementPlannerAgentWarp {
-// lambda_3917b636_ctor_MovementPlannerAgentWarp: copy dword from arg2 to arg1, return arg1.
+namespace ns_MovementPlannerAgentWarp_lambda_3917b636_ctor {
+// MovementPlannerAgentWarp_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* lambda_3917b636_ctor_MovementPlannerAgentWarp(Self* self, Self* other) {
+Self* MovementPlannerAgentWarp_lambda_3917b636_ctor(Self* self, Self* other) {
     self->value = other->value;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_MovementPlannerAgentWarp
+}   // namespace ns_MovementPlannerAgentWarp_lambda_3917b636_ctor
 
 // @f4 0x140f3ca40
-namespace ns_lambda_3917b636_operator_call_MovementPlannerAgentWarp {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_MovementPlannerAgentWarp(unsigned int* apValue, void** appObject)
+bool MovementPlannerAgentWarp_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_MovementPlannerAgentWarp
+}   // namespace ns_MovementPlannerAgentWarp_lambda_3917b636_operator_call
 
 // @f4 0x140f3ca90
-namespace ns_lambda_4b841932_operator_call_MovementPlannerAgentWarp {
+namespace ns_MovementPlannerAgentWarp_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -86,24 +86,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_MovementPlannerAgentWarp(void* context, Entry** item)
+bool MovementPlannerAgentWarp_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_MovementPlannerAgentWarp
+}   // namespace ns_MovementPlannerAgentWarp_lambda_4b841932_operator_call
 
 // @f4 0x140f3cc70
 namespace ns_MovementPlannerAgentWarp_dtor {
@@ -112,9 +112,9 @@ extern "C" void BSPathingLocation_dtor(void* self);
 extern "C" void IMovementInterface_dtor(void* self);
 extern "C" void MovementPlannerAgent_dtor(void* self);
 extern "C" uint8_t IMovementSetWarp_TypeString[];
+extern "C" uint8_t MovementPlannerAgentWarp_vftable_MovementAgent[];
+extern "C" uint8_t MovementPlannerAgentWarp_vftable_IMovementPlannerAgent[];
 extern "C" uint8_t MovementPlannerAgentWarp_vftable[];
-extern "C" uint8_t MovementPlannerAgentWarp_vftable_2[];
-extern "C" uint8_t MovementPlannerAgentWarp_vftable_3[];
 extern "C" uint8_t IMovementSetWarp_vftable[];
 
 struct Cls {
@@ -134,9 +134,9 @@ struct RefCounted {
 
 extern "C" void MovementPlannerAgentWarp_dtor(Cls* self)
 {
-    self->vtbl00 = MovementPlannerAgentWarp_vftable;
-    self->vtbl18 = MovementPlannerAgentWarp_vftable_2;
-    self->vtbl20 = MovementPlannerAgentWarp_vftable_3;
+    self->vtbl00 = MovementPlannerAgentWarp_vftable_MovementAgent;
+    self->vtbl18 = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
+    self->vtbl20 = MovementPlannerAgentWarp_vftable;
 
     void* p = self->unka8;
     if (p != nullptr) {
@@ -808,26 +808,26 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(BSTSmartPointer<BSPathingRequ
 }   // namespace ns_MovementPlannerAgentWarp_BuildForwardRequest
 
 // @f4 0x140f3e450
-namespace ns_lambda_df918afb_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MovementPlannerAgentWarp_lambda_df918afb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_df918afb_operator_call(unsigned int* apValue, void** appObject)
+bool MovementPlannerAgentWarp_lambda_df918afb_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_df918afb_operator_call
+}   // namespace ns_MovementPlannerAgentWarp_lambda_df918afb_operator_call
 
 // @f4 0x140f3e4d0
-namespace ns_lambda_c02cab9e_operator_call {
-// lambda_c02cab9e_operator_call: visitor body. Registers each visited item under the visitor's ID in the
+namespace ns_MovementPlannerAgentWarp_lambda_c02cab9e_operator_call {
+// MovementPlannerAgentWarp_lambda_c02cab9e_operator_call: visitor body. Registers each visited item under the visitor's ID in the
 // global table. Returns false.
 
 struct RegistryTable
 {
-    void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* a_item, unsigned int a_id);
+    void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* a_item, unsigned int a_id);
 };
 
 struct GlobalRegistry
@@ -836,54 +836,54 @@ struct GlobalRegistry
     RegistryTable table;
 };
 
-extern GlobalRegistry* BSTSingletonSDMBase_pinstanceS;
+extern GlobalRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 struct RegisterItemsVisitor
 {
-    bool lambda_c02cab9e_operator_call(void** a_item);
+    bool MovementPlannerAgentWarp_lambda_c02cab9e_operator_call(void** a_item);
 
     unsigned int id;
 };
 
-bool RegisterItemsVisitor::lambda_c02cab9e_operator_call(void** a_item)
+bool RegisterItemsVisitor::MovementPlannerAgentWarp_lambda_c02cab9e_operator_call(void** a_item)
 {
     void* item = *a_item;
     if (item) {
-        BSTSingletonSDMBase_pinstanceS->table.BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(item, id);
+        BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table.BSResource_Streamer_RescheduleEntry_BSAnimationDBData(item, id);
     }
     return false;
 }
-}   // namespace ns_lambda_c02cab9e_operator_call
+}   // namespace ns_MovementPlannerAgentWarp_lambda_c02cab9e_operator_call
 
 // @f4 0x140f3e560
-namespace ns_lambda_2b1331f6_operator_call {
+namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2b1331f6_operator_call(void*, void** handle)
+bool MovementPlannerAgentWarp_lambda_2b1331f6_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2b1331f6_operator_call
+}   // namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_operator_call
 
 // @f4 0x140f3e580
-namespace ns_lambda_2b1331f6_helper_func_cdecl {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // Forces an entry into the static tri-shape database. // src: PDB 1.10.155
 extern "C" void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(unsigned __int64 aSingleton, void* aHandle);
 
 // src: PDB 1.10.155  <lambda_2b1331f66542bc670ec6de51c5a9399c>::<helper_func_cdecl>
-char lambda_2b1331f6_helper_func_cdecl(void* aHandle) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, aHandle);
+char MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return 1;
 }
-}   // namespace ns_lambda_2b1331f6_helper_func_cdecl
+}   // namespace ns_MovementPlannerAgentWarp_lambda_2b1331f6_helper_func_cdecl
 
 // @f4 0x140f3e5d0
-namespace ns_lambda_e0d9fdf6_operator_call {
+namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -891,26 +891,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e0d9fdf6_operator_call(void* context, ManagedObject* const& object)
+bool MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e0d9fdf6_operator_call
+}   // namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_operator_call
 
 // @f4 0x140f3e620
-namespace ns_lambda_e0d9fdf6_helper_func_cdecl {
+namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -918,26 +918,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e0d9fdf6_helper_func_cdecl(ManagedObject* const& object)
+bool MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e0d9fdf6_helper_func_cdecl
+}   // namespace ns_MovementPlannerAgentWarp_lambda_e0d9fdf6_helper_func_cdecl
 
 // @f4 0x140f3e6a0
-namespace ns_BSTArray_Add_NiPoint3_float_float_BSPathingAvoidNode_AVOID_NODE_TYPE {
+namespace ns_BSTArray_Add_AVOID_NODE_TYPE {
 struct Object;
 struct Arg1;
 struct Elem2_0;
@@ -966,7 +966,7 @@ struct Elem2_0
 	unsigned int u20;
 };
 
-unsigned int BSTArray_Add_NiPoint3_float_float_BSPathingAvoidNode_AVOID_NODE_TYPE(Object* apThis, Arg1* apArg1, float afArg2, float afArg3, unsigned int auiArg4)
+unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, Arg1* apArg1, float afArg2, float afArg3, unsigned int auiArg4)
 {
 	unsigned int v0 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
@@ -987,10 +987,10 @@ unsigned int BSTArray_Add_NiPoint3_float_float_BSPathingAvoidNode_AVOID_NODE_TYP
 	}
 	return v1;
 }
-}   // namespace ns_BSTArray_Add_NiPoint3_float_float_BSPathingAvoidNode_AVOID_NODE_TYPE
+}   // namespace ns_BSTArray_Add_AVOID_NODE_TYPE
 
 // @f4 0x140f3e750
-namespace ns_BSTArray_ConstructItems_MovementPlannerAgentWarp {
+namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -1025,7 +1025,7 @@ void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const N
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSPathingAvoidNode(aP0, aP1, aP2, aP3);
 }
-}   // namespace ns_BSTArray_ConstructItems_MovementPlannerAgentWarp
+}   // namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE
 
 // @f4 0x140f3e8b0
 namespace ns_BSPathingStreamRead_ReadEnum_MovementPlannerAgentWarp_STATE {
@@ -1073,7 +1073,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1083,7 +1083,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1098,7 +1098,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -1144,7 +1144,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1154,7 +1154,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1168,14 +1168,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentWarp, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentWarp
 
 // @f4 0x140f3e980
 namespace ns_AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_154;
+extern void* AutoRegisterFactory_vftable_MovementPlannerAgentWarp;
 extern void* AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_vftable;
 
 struct FactoryBase {
@@ -1188,18 +1188,18 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_154;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentWarp;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
     object->vtable = &AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_vftable;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
@@ -1745,37 +1745,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementPlannerAgentWarp
 
 // @f4 0x142aaf8c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp
 
 // @f4 0x142aaf8d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp
 
 // @f4 0x142aaf8e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp
 
 // @f4 0x142aaf8f0
 namespace ns_init_IMovementSetWarp_TypeString {
@@ -1820,11 +1820,11 @@ void init_DEG_1_MovementPlannerAgentWarp()
 // @f4 0x142aaf960
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp {
 extern unsigned char EmptyIdentifierSC_MovementPlannerAgentWarp[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MovementPlannerAgentWarp, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MovementPlannerAgentWarp, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementPlannerAgentWarp
 
@@ -1833,9 +1833,9 @@ namespace ns_init_bWarpOnConsecutiveFailuresSC {
 // dynamic initializer for 'bWarpOnConsecutiveFailuresSC'  // src: PDB 1.10.155
 
 extern unsigned int tls_index;            // thread-local guard index
-extern __declspec(thread) int etMemContextS_2;  // dynamic-initialization guard
+extern __declspec(thread) int etMemContextS;  // dynamic-initialization guard
 extern void* SettingT_INISettingCollection_pCollection;                   // INISettingCollection instance
-extern unsigned char bWarpOnConsecutiveFailuresSC_2[];         // bWarpOnConsecutiveFailuresSC
+extern unsigned char bWarpOnConsecutiveFailuresSC[];         // bWarpOnConsecutiveFailuresSC
 
 void SettingT_INISettingCollection_InitCollection();                 // initialize the settings collection
 __int64 atexit_atonexit(__int64);       // register an atexit callback
@@ -1845,16 +1845,16 @@ typedef void (*AddSettingFn)(void* collection, void* setting);
 
 __int64 init_bWarpOnConsecutiveFailuresSC()
 {
-    int savedGuard = etMemContextS_2;
-    etMemContextS_2 = 99;
+    int savedGuard = etMemContextS;
+    etMemContextS = 99;
 
     SettingT_INISettingCollection_InitCollection();
     void* collection = SettingT_INISettingCollection_pCollection;
     AddSettingFn* vtable = *(AddSettingFn**)collection;
-    vtable[1](collection, bWarpOnConsecutiveFailuresSC_2);
+    vtable[1](collection, bWarpOnConsecutiveFailuresSC);
 
     __int64 destructor = (__int64)&atexit_bWarpOnConsecutiveFailuresSC;
-    etMemContextS_2 = savedGuard;
+    etMemContextS = savedGuard;
     return atexit_atonexit(destructor);
 }
 }   // namespace ns_init_bWarpOnConsecutiveFailuresSC
@@ -1915,7 +1915,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting iWarpMaxPathFailureCountSC;   // INISetting "iWarpMaxPathFailureCount:Pathfinding"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1926,11 +1926,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iWarpMaxPathFailureCount:Pathfinding" (the key of the setting at iWarpMaxPathFailureCountSC)
 void InitINISetting_iWarpMaxPathFailureCount_Pathfinding()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&iWarpMaxPathFailureCountSC);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iWarpMaxPathFailureCountSC);
 }
 }   // namespace ns_init_iWarpMaxPathFailureCountSC
@@ -1978,12 +1978,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1995,31 +1995,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementPlannerAgentWarp
 
 // @f4 0x142be5540
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementPlannerAgentWarp
 
 // @f4 0x142be5550
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementPlannerAgentWarp
 
 // @f4 0x142be5560
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementPlannerAgentWarp_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementPlannerAgentWarp
 
 // @f4 0x142be5570
 namespace ns_atexit_IMovementSetWarp_TypeString {
@@ -2058,18 +2058,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* bWarpOnConsecutiveFailuresSC_2;
+extern void* bWarpOnConsecutiveFailuresSC;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bWarpOnConsecutiveFailures:Pathfinding" (the key of the setting at bWarpOnConsecutiveFailuresSC_2)
+// src: STRING "bWarpOnConsecutiveFailures:Pathfinding" (the key of the setting at bWarpOnConsecutiveFailuresSC)
 void DestroyINISetting_bWarpOnConsecutiveFailures_Pathfinding()
 {
-	bWarpOnConsecutiveFailuresSC_2 = SettingT_INISettingCollection_vftable;
+	bWarpOnConsecutiveFailuresSC = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bWarpOnConsecutiveFailuresSC_2));
-	Setting_dtor(&bWarpOnConsecutiveFailuresSC_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bWarpOnConsecutiveFailuresSC));
+	Setting_dtor(&bWarpOnConsecutiveFailuresSC);
 }
 }   // namespace ns_atexit_bWarpOnConsecutiveFailuresSC
 

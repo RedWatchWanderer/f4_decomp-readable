@@ -15,9 +15,9 @@ struct NiPoint4
     float x, y, z, w;
 };
 
-struct NiMatrix3_1402e0c80 {};
+struct LocalNiMatrix3 {};
 
-class NiMatrix3 : NiMatrix3_1402e0c80
+class NiMatrix3 : LocalNiMatrix3
 {
 public:
     void FromEulerAnglesXYZ(float fXAngle, float fYAngle, float fZAngle);
@@ -45,21 +45,21 @@ struct NiUpdateData
     unsigned int uiFlags;
 };
 
-class NiAVObject_1402e0c80
+class LocalNiAVObject
 {
 public:
     char pad00[0x30];
     NiTransform m_kLocal;
 };
 
-class NiAVObject : public NiAVObject_1402e0c80
+class NiAVObject : public LocalNiAVObject
 {
 public:
 };
 
-struct bhkNPCollisionObject_1402e0c80 {};
+struct LocalBhkNPCollisionObject {};
 
-class bhkNPCollisionObject : bhkNPCollisionObject_1402e0c80
+class bhkNPCollisionObject : LocalBhkNPCollisionObject
 {
 public:
     static void ResetSim(NiAVObject* ap3D, bool abReset);

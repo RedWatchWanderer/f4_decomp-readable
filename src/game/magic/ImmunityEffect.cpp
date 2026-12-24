@@ -11,7 +11,7 @@
 #include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140c5f790
-namespace ns_lambda_3763db3e_ctor_ImmunityEffect {
+namespace ns_ImmunityEffect_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -19,16 +19,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_ImmunityEffect(PairB220* self, void* first, void* second)
+PairB220* ImmunityEffect_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_ImmunityEffect
+}   // namespace ns_ImmunityEffect_lambda_3763db3e_ctor
 
 // @f4 0x140c5f7b0
-namespace ns_lambda_3763db3e_operator_call_ImmunityEffect {
+namespace ns_ImmunityEffect_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -38,10 +38,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_ImmunityEffect(void **item);
+    bool ImmunityEffect_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_ImmunityEffect(void **item)
+bool HolderStub::ImmunityEffect_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -51,33 +51,33 @@ bool HolderStub::lambda_3763db3e_operator_call_ImmunityEffect(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_ImmunityEffect
+}   // namespace ns_ImmunityEffect_lambda_3763db3e_operator_call
 
 // @f4 0x140c5f7f0
-namespace ns_lambda_3917b636_ctor_ImmunityEffect {
+namespace ns_ImmunityEffect_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_ImmunityEffect(unsigned int* self, const unsigned int* source)
+unsigned int* ImmunityEffect_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_ImmunityEffect
+}   // namespace ns_ImmunityEffect_lambda_3917b636_ctor
 
 // @f4 0x140c5f800
-namespace ns_lambda_3917b636_operator_call_ImmunityEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ImmunityEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ImmunityEffect(unsigned int* apValue, void** appObject)
+bool ImmunityEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ImmunityEffect
+}   // namespace ns_ImmunityEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c5f850
-namespace ns_lambda_4b841932_operator_call_ImmunityEffect {
+namespace ns_ImmunityEffect_lambda_4b841932_operator_call {
 // Control word of a model database entry. // src: PDB 1.10.155
 struct ModelDBEntry
 {
@@ -85,108 +85,108 @@ struct ModelDBEntry
     volatile uint32_t Ctrl;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_4;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* aDatabase, ModelDBEntry* aEntry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* aDatabase, ModelDBEntry* aEntry);
 
 // Force-loads the model entry when its control word is in the pending state.
 // src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
-char lambda_4b841932_operator_call_ImmunityEffect(void* aHandle, ModelDBEntry** aEntryPtr)
+char ImmunityEffect_lambda_4b841932_operator_call(void* aHandle, ModelDBEntry** aEntryPtr)
 {
     (void)aHandle;
     ModelDBEntry* entry = *aEntryPtr;
-    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_4;
+    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t state = entry->Ctrl & 0x70000000u;
     state += 0xF0000000u;
     if ((state & 0xEFFFFFFFu) == 0)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((void*)(databasePtr + 0x100), entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB((void*)(databasePtr + 0x100), entry);
         (void)entry->Ctrl;
     }
     return 1;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ImmunityEffect
+}   // namespace ns_ImmunityEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c5f8b0
-namespace ns_lambda_6063a572_operator_call {
+namespace ns_ImmunityEffect_lambda_6063a572_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS_2;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor140c5f8b0 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_6063a572_operator_call(void* const* object);
+    bool ImmunityEffect_lambda_6063a572_operator_call(void* const* object);
 };
 
-bool Visitor140c5f8b0::lambda_6063a572_operator_call(void* const* object)
+bool LocalVisitor::ImmunityEffect_lambda_6063a572_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_6063a572_operator_call
+}   // namespace ns_ImmunityEffect_lambda_6063a572_operator_call
 
 // @f4 0x140c5f930
-namespace ns_lambda_0e4356ef_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0e4356ef_operator_call(unsigned int* apValue, void** appObject)
+bool ImmunityEffect_lambda_0e4356ef_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0e4356ef_operator_call
+}   // namespace ns_ImmunityEffect_lambda_0e4356ef_operator_call
 
 // @f4 0x140c5f9b0
-namespace ns_lambda_a18914ab_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ImmunityEffect_lambda_a18914ab_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a18914ab_operator_call(unsigned int* apValue, void** appObject)
+bool ImmunityEffect_lambda_a18914ab_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a18914ab_operator_call
+}   // namespace ns_ImmunityEffect_lambda_a18914ab_operator_call
 
 // @f4 0x140c5fa40
-namespace ns_lambda_baaff5bf_operator_call {
+namespace ns_ImmunityEffect_lambda_baaff5bf_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_baaff5bf_operator_call(void*, void** handle)
+bool ImmunityEffect_lambda_baaff5bf_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_baaff5bf_operator_call
+}   // namespace ns_ImmunityEffect_lambda_baaff5bf_operator_call
 
 // @f4 0x140c5fa60
-namespace ns_lambda_baaff5bf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ImmunityEffect_lambda_baaff5bf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_baaff5bf_helper_func_cdecl(void* apArg)
+bool ImmunityEffect_lambda_baaff5bf_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_baaff5bf_helper_func_cdecl
+}   // namespace ns_ImmunityEffect_lambda_baaff5bf_helper_func_cdecl
 
 // @f4 0x140c5fab0
-namespace ns_lambda_5a00c5f8_operator_call {
+namespace ns_ImmunityEffect_lambda_5a00c5f8_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -194,26 +194,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5a00c5f8_operator_call(void* context, ManagedObject* const& object)
+bool ImmunityEffect_lambda_5a00c5f8_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5a00c5f8_operator_call
+}   // namespace ns_ImmunityEffect_lambda_5a00c5f8_operator_call
 
 // @f4 0x140c5fb00
-namespace ns_lambda_5a00c5f8_helper_func_cdecl {
+namespace ns_ImmunityEffect_lambda_5a00c5f8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -221,26 +221,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_5a00c5f8_helper_func_cdecl(ManagedObject* const& object)
+bool ImmunityEffect_lambda_5a00c5f8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_5a00c5f8_helper_func_cdecl
+}   // namespace ns_ImmunityEffect_lambda_5a00c5f8_helper_func_cdecl
 
 // @f4 0x140c5fb60
-namespace ns_lambda_aeed3b54_operator_call {
+namespace ns_ImmunityEffect_lambda_aeed3b54_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -248,26 +248,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_aeed3b54_operator_call(void* context, ManagedObject* const& object)
+bool ImmunityEffect_lambda_aeed3b54_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_aeed3b54_operator_call
+}   // namespace ns_ImmunityEffect_lambda_aeed3b54_operator_call
 
 // @f4 0x140c5fbb0
-namespace ns_lambda_aeed3b54_helper_func_cdecl {
+namespace ns_ImmunityEffect_lambda_aeed3b54_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -275,34 +275,34 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& object)
+bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_aeed3b54_helper_func_cdecl
+}   // namespace ns_ImmunityEffect_lambda_aeed3b54_helper_func_cdecl
 
 // @f4 0x140c5fc10
 namespace ns_ImmunityEffect_ctor {
-void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem();
+void ValueModifierEffect_ctor();
 char* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* ImmunityEffect_ctor(char* arg0)
 {
-    ValueModifierEffect_ctor_Actor_MagicItem_EffectItem();
+    ValueModifierEffect_ctor();
     *reinterpret_cast<char**>(arg0) = ImmunityEffect_vftable;
     char* result2 = ActiveEffect_QEffectSetting(arg0);
     char* value3 = *reinterpret_cast<char**>((result2 + 0x78));
@@ -346,13 +346,13 @@ void* ScalarDeletingDestructor(ImmunityEffect* object, unsigned int flags)
 // @f4 0x140c5fcd0
 namespace ns_ImmunityEffect_Instantiate {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* ImmunityEffect_vftable[];
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void __fastcall ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(void* mem, void* a, void* b, void* c);
+void __fastcall ValueModifierEffect_ctor(void* mem, void* a, void* b, void* c);
 struct Setting* __fastcall ActiveEffect_QEffectSetting(void* obj);
 }
 
@@ -370,8 +370,8 @@ struct Setting {
 
 struct AutoTag {
     uint32_t prev;
-    AutoTag(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~AutoTag() { etMemContextS_2 = prev; }
+    AutoTag(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~AutoTag() { etMemContextS = prev; }
 };
 
 struct Effect {
@@ -389,7 +389,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     }
     Effect* obj = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false));
     if (obj) {
-        ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(obj, a, b, c);
+        ValueModifierEffect_ctor(obj, a, b, c);
         obj->vtbl = ImmunityEffect_vftable;
         Form* form = ActiveEffect_QEffectSetting(obj)->form;
         if (form && form->formType == 0xc) {
@@ -433,40 +433,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_I
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ImmunityEffect
 
 // @f4 0x142a96180
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect
 
 // @f4 0x142a96190
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect
 
 // @f4 0x142a961a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect
 
 // @f4 0x142a961b0
 namespace ns_init_DEG_15_ImmunityEffect {
@@ -494,11 +494,11 @@ void init_DEG_1_ImmunityEffect()
 // @f4 0x142a961f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ImmunityEffect {
 extern unsigned char EmptyIdentifierSC_ImmunityEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ImmunityEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ImmunityEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ImmunityEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ImmunityEffect
 
@@ -604,12 +604,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -621,28 +621,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect
 
 // @f4 0x142bd5200
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect
 
 // @f4 0x142bd5210
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect
 
 // @f4 0x142bd5220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImmunityEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect

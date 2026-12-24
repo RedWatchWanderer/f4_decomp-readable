@@ -43,7 +43,7 @@ void hkResource_getContents_hkReferencedObject(Object2* apArg1)
 }   // namespace ns_hkResource_getContents_hkReferencedObject
 
 // @f4 0x141a9ca80
-namespace ns_hkPackfileWriter_Options_ctor_void {
+namespace ns_hkPackfileWriter_Options_ctor_hkObjectSerialize {
 // src: PC_PDB_2019 0x141a9ca80
 
 typedef unsigned char hkBool;
@@ -103,7 +103,7 @@ Options::Options()
 }
 
 }
-}   // namespace ns_hkPackfileWriter_Options_ctor_void
+}   // namespace ns_hkPackfileWriter_Options_ctor_hkObjectSerialize
 
 // @f4 0x141a9cac0
 namespace ns_hkArray_hkObjectSerialize_LocalFixup_hkContainerHeapAllocator_dtor {
@@ -265,12 +265,12 @@ namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct HashSlot_141a9cc60
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141a9cc60
+struct LocalHashTable
 {
     int unk00;
     int unk04;
@@ -279,7 +279,7 @@ struct HashTable_141a9cc60
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141a9cc60* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(HashTable_141a9cc60* table, HashSlot_141a9cc60* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -368,7 +368,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_setSize
 
 // @f4 0x141a9cd80
-namespace ns_hkArray_clearAndDeallocate_hkObjectSerialize {
+namespace ns_hkArray_clearAndDeallocate_LocalFixup {
 // src: PC_PDB_2019 0x140060630 (twin 0x141a9cd80)
 
 struct hkMemoryAllocator {
@@ -403,7 +403,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkObjectSerialize
+}   // namespace ns_hkArray_clearAndDeallocate_LocalFixup
 
 // @f4 0x141a9cde0
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne {
@@ -471,11 +471,11 @@ struct Object2
     unsigned char m0; // +0x0
 };
 
-int hkMapBase_findKey_u_int64(void*, void*, void*);
+int hkMapBase_findKey_uint64(void*, void*, void*);
 
 void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* apArg3)
 {
-    apArg2->m0 = (hkMapBase_findKey_u_int64(apArg1, apArg3, apArg3) <= apArg1->mc);
+    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, apArg3, apArg3) <= apArg1->mc);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey
@@ -491,7 +491,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141a9ce80 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -512,12 +512,12 @@ public:
 
 // src: PC_PDB_2019 0x141a9ce80
 template <>
-hkResult hkArray<Elem, Alloc_141a9ce80>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_141a9ce80::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }
@@ -534,7 +534,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141a9cee0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -555,12 +555,12 @@ public:
 
 // src: PC_PDB_2019 0x141a9cee0
 template <>
-void hkArray<Elem, Alloc_141a9cee0>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141a9cee0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
@@ -577,7 +577,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141a9cf40 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -598,12 +598,12 @@ public:
 
 // src: PC_PDB_2019 0x141a9cf40
 template <>
-void hkArray<Elem, Alloc_141a9cf40>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_141a9cf40::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }

@@ -418,12 +418,12 @@ const unsigned char *decodeWholeBlock(const unsigned char *data, Block *block) {
 
 // @f4 0x142015770
 namespace ns_hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock {
-extern const char string_74[];
-extern const char string_2401[];
-extern const char string_2402[];
-extern const char string_2403[];
-extern const char string_2404[];
-extern const char string_2405[];
+extern const char str_Block[];
+extern const char str_Predictive_Block_Compression[];
+extern const char str_samples_compressed_to[];
+extern const char str_bytes[];
+extern const char str_of_original[];
+extern const char str_Compression_Predictive_hkaPredictiveBloc[];
 extern hkError* hkSingleton_hkError_s_instance;
 
 __declspec(noalias) void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(hkInt16* track, int nframes, hkUint8*& out, hkUint8& sizeByte);
@@ -474,15 +474,15 @@ namespace hkaPredictiveBlockCompression
                 }
             }
 
-            hkSingleton_hkError_s_instance->sectionBegin(0x9832bf32, string_2401);
+            hkSingleton_hkError_s_instance->sectionBegin(0x9832bf32, str_Predictive_Block_Compression);
 
             {
                 char reportBuf[512];
                 hkErrStream ostr(reportBuf, sizeof(reportBuf));
-                ostr << string_74 << nframes * nchannels << string_2402
-                     << (int)(out - start) << string_2403
-                     << (int)((out - start) * 100 / (2 * nframes * nchannels)) << string_2404;
-                hkError::messageReport(-1, reportBuf, string_2405, 309);
+                ostr << str_Block << nframes * nchannels << str_samples_compressed_to
+                     << (int)(out - start) << str_bytes
+                     << (int)((out - start) * 100 / (2 * nframes * nchannels)) << str_of_original;
+                hkError::messageReport(-1, reportBuf, str_Compression_Predictive_hkaPredictiveBloc, 309);
             }
 
             hkSingleton_hkError_s_instance->sectionEnd();
@@ -596,7 +596,7 @@ void hkaPredictiveBlockCompression_ScalarEncoder_encodeTrackBlock(const uint16_t
 namespace ns_hkaPredictiveBlockCompression_ScalarDecoder_decodeSegment {
 extern unsigned char HK_flyingcolors_animation_hkaPredictiveBlockCompression;
 extern void hkaCheckKeycode_hkaProcessFlyingColors();
-extern void hkaProcessFlyingColors_hkaProcessFlyingColors(unsigned char* flyingColors);
+extern void hkaProcessFlyingColors_2(unsigned char* flyingColors);
 
 namespace hkaPredictiveBlockCompression
 {
@@ -636,7 +636,7 @@ void decodeSegment(const unsigned char* coded, short* decoded)
     lowBytes[7] = coded[-8];
 
     if (HK_flyingcolors_animation_hkaPredictiveBlockCompression != 0
-        || (hkaCheckKeycode_hkaProcessFlyingColors(), hkaProcessFlyingColors_hkaProcessFlyingColors(&HK_flyingcolors_animation_hkaPredictiveBlockCompression), HK_flyingcolors_animation_hkaPredictiveBlockCompression != 0))
+        || (hkaCheckKeycode_hkaProcessFlyingColors(), hkaProcessFlyingColors_2(&HK_flyingcolors_animation_hkaPredictiveBlockCompression), HK_flyingcolors_animation_hkaPredictiveBlockCompression != 0))
     {
         int n;
         int nbits;

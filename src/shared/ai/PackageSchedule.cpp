@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 // @f4 0x140728e90
-namespace ns_PackageSchedule_ctor_void {
+namespace ns_PackageSchedule_ctor {
 struct Object
 {
 	unsigned int u0;
@@ -16,14 +16,14 @@ struct Object
 };
 
 
-Object* PackageSchedule_ctor_void(Object* apThis)
+Object* PackageSchedule_ctor(Object* apThis)
 {
 	apThis->u0 = 0xff00ff00;
 	apThis->u4 = 0xff;
 	apThis->u8 = 0;
 	return apThis;
 }
-}   // namespace ns_PackageSchedule_ctor_void
+}   // namespace ns_PackageSchedule_ctor
 
 // @f4 0x140728eb0
 namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA {
@@ -144,7 +144,7 @@ uint8_t PackageSchedule_Compare(Entry* first, Entry* second)
 
 // @f4 0x140728fc0
 namespace ns_PackageSchedule_GetDayOfWeekName {
-extern unsigned char string_475[];
+extern unsigned char str_Any[];
 extern unsigned char DayOfWeekNames[];
 
 uint64_t PackageSchedule_GetDayOfWeekName(uint64_t arg1)
@@ -154,23 +154,23 @@ uint64_t PackageSchedule_GetDayOfWeekName(uint64_t arg1)
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(DayOfWeekNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
         return value2;
     }
-    return reinterpret_cast<uintptr_t>(string_475);
+    return reinterpret_cast<uintptr_t>(str_Any);
 }
 }   // namespace ns_PackageSchedule_GetDayOfWeekName
 
 // @f4 0x140728ff0
 namespace ns_PackageSchedule_GetMonthName {
-extern unsigned char string_475[];
-extern unsigned char MonthNames_2[];
+extern unsigned char str_Any[];
+extern unsigned char MonthNames[];
 
 uint64_t PackageSchedule_GetMonthName(uint64_t arg1)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint64_t>(static_cast<uint32_t>(value1)) - 0x1)) > 15)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(MonthNames_2) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(MonthNames) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int8_t>(static_cast<uint8_t>(static_cast<uint32_t>(value1))))) * 8));
         return value2;
     }
-    return reinterpret_cast<uintptr_t>(string_475);
+    return reinterpret_cast<uintptr_t>(str_Any);
 }
 }   // namespace ns_PackageSchedule_GetMonthName
 

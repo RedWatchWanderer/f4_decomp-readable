@@ -9,52 +9,52 @@
 // @f4 0x14032d5d0
 namespace ns_TESObjectANIO_Load {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     void __fastcall TESForm_LoadForm(void* form, void* file);
     int32_t __fastcall TESFile_GetTESChunk(void* file);
     void __fastcall TESModel_LoadModelChunk(void* modl, void* file);
     void __fastcall TESForm_LoadVMData(void* form, void* file);
-    void __fastcall TESFile_GetChunkData_void_u_int(void* file, void* dst, uint32_t sz);
-    void* __fastcall MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(void* outBuf, uint32_t sz, uint32_t align);
+    void __fastcall TESFile_GetChunkData_uint(void* file, void* dst, uint32_t sz);
+    void* __fastcall MemoryManager_AutoScrapBuffer_ctor_uint64(void* outBuf, uint32_t sz, uint32_t align);
     void __fastcall MemoryManager_AutoScrapBuffer_dtor(void* buf);
     void __fastcall TESForm_LoadSoundTagComponent(void* form, void* file);
     void __fastcall BGSMod_Template_Items_Load(void* obj, void* file);
     bool __fastcall TESFile_NextChunk(void* file);
     char __fastcall TESFile_GetTESForm(void* file);
     void* __fastcall BSFixedString_ctor_char(void* s, const char* txt);
-    void __fastcall BSFixedString_operator_assign_BSFixedString_2(void* dst, void* s);
+    void __fastcall BSFixedString_operator_assign_2(void* dst, void* s);
     void __fastcall BSFixedString_dtor(void* s);
 }
 
-struct _14032d5d0_Model {
+struct Model {
     uint8_t pad00[0x30];
     uint64_t f30;
     float f38;
     uint32_t pad3C;
 };
 
-struct _14032d5d0_File {
+struct File {
     uint8_t pad00[0x2b8];
     uint32_t chunkSize;
 };
 
-struct _14032d5d0_TlsGuard {
+struct TlsGuard {
     uint32_t saved;
-    _14032d5d0_TlsGuard(uint32_t v) { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~_14032d5d0_TlsGuard() { etMemContextS_2 = saved; }
+    TlsGuard(uint32_t v) { saved = etMemContextS; etMemContextS = v; }
+    ~TlsGuard() { etMemContextS = saved; }
 };
 
-struct _14032d5d0_Buf {
+struct Buf {
     void* p;
-    _14032d5d0_Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(this, sz, 8); }
-    ~_14032d5d0_Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
+    Buf(uint32_t sz) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, sz, 8); }
+    ~Buf() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
-struct _14032d5d0_BSFS {
+struct BSFS {
     void* p;
-    ~_14032d5d0_BSFS() { BSFixedString_dtor(this); }
+    ~BSFS() { BSFixedString_dtor(this); }
 };
 
-struct _14032d5d0_Form {
+struct Form {
     virtual void v00() {}
     virtual void v08() {}
     virtual void v10() {}
@@ -125,14 +125,14 @@ struct _14032d5d0_Form {
     virtual void v218() {}
     virtual void* __fastcall Call220() { return 0; }
     uint8_t pad08[24];
-    _14032d5d0_Model modl;
+    Model modl;
     uint8_t f60[0x10];
 
     // src: reasoned name
-    bool __fastcall Load(_14032d5d0_File* file);
+    bool __fastcall Load(File* file);
 };
 
-bool __fastcall _14032d5d0_Form::Load(_14032d5d0_File* file) {
+bool __fastcall Form::Load(File* file) {
     if (TESFile_GetTESForm(file) != 'V') return false;
     TESForm_LoadForm(this, file);
     for (int32_t tag = TESFile_GetTESChunk(file); tag != 0; tag = TESFile_NextChunk(file) ? TESFile_GetTESChunk(file) : 0) {
@@ -148,16 +148,16 @@ bool __fastcall _14032d5d0_Form::Load(_14032d5d0_File* file) {
             break;
         case 0x43444f4d: {
             float v = 0.0f;
-            TESFile_GetChunkData_void_u_int(file, &v, 4);
-            _14032d5d0_Model* m = this ? &modl : 0;
+            TESFile_GetChunkData_uint(file, &v, 4);
+            Model* m = this ? &modl : 0;
             m->f38 = v;
             break;
         }
         case 0x44494445: {
-            _14032d5d0_TlsGuard guard(0x62);
-            _14032d5d0_Buf buf(file->chunkSize);
+            TlsGuard guard(0x62);
+            Buf buf(file->chunkSize);
             void* p = buf.p;
-            TESFile_GetChunkData_void_u_int(file, p, file->chunkSize);
+            TESFile_GetChunkData_uint(file, p, file->chunkSize);
             Call1D8(p);
             break;
         }
@@ -179,18 +179,18 @@ bool __fastcall _14032d5d0_Form::Load(_14032d5d0_File* file) {
             break;
         case 0x53444f4d: {
             uint32_t v = 0;
-            TESFile_GetChunkData_void_u_int(file, &v, 4);
-            _14032d5d0_Model* m = this ? &modl : 0;
+            TESFile_GetChunkData_uint(file, &v, 4);
+            Model* m = this ? &modl : 0;
             m->f30 = v;
             break;
         }
         case 0x4d414e42: {
             char buf[0x104];
             buf[0] = 0;
-            TESFile_GetChunkData_void_u_int(file, buf, 0x104);
+            TESFile_GetChunkData_uint(file, buf, 0x104);
             if (buf[0]) {
-                _14032d5d0_BSFS s;
-                BSFixedString_operator_assign_BSFixedString_2(f60 + 8, BSFixedString_ctor_char(&s, buf));
+                BSFS s;
+                BSFixedString_operator_assign_2(f60 + 8, BSFixedString_ctor_char(&s, buf));
             }
             break;
         }
@@ -283,21 +283,21 @@ namespace ns_ConcreteObjectFormFactory_TESObjectANIO_86_28_4_ctor {
 class TESObjectANIO;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_14032d9f0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_14032d9f0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_14032d9f0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_14032d9f0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_14032d9f0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_14032d9f0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

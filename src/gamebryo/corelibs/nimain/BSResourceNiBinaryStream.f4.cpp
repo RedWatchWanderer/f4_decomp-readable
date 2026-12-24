@@ -5,11 +5,11 @@
 #include <new>
 
 // @f4 0x141b93840
-namespace ns_BSResourceNiBinaryStream_ctor_BSResourceNiBinaryStream {
+namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -141,7 +141,7 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
         eLastError = pStream->DoOpen();
     }
 }
-}   // namespace ns_BSResourceNiBinaryStream_ctor_BSResourceNiBinaryStream
+}   // namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer
 
 // @f4 0x141b93a00
 namespace ns_BSResourceNiBinaryStream_dtor {

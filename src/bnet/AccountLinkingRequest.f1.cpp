@@ -34,10 +34,10 @@ struct LinkDetails {
     char inlineToken[1];
     const char* Token() const { return limit == first ? inlineToken : first; }
 };
-RequestString bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_ExternalAuthInfo(const char* route, const LinkDetails* details);
+RequestString bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo(const char* route, const LinkDetails* details);
 extern const char* bnet_ENDPOINT;
 struct RequestBodyWriter {
-    void bnet_impl_JsonBuilder_ObjectBegin_void();
+    void bnet_impl_JsonBuilder_ObjectBegin();
     void bnet_impl_JsonBuilder_AddKeyValue_char(const char* name, const char* value);
     void bnet_impl_JsonBuilder_ObjectBegin_char(const char* name);
     void bnet_impl_JsonBuilder_ObjectEnd();
@@ -61,7 +61,7 @@ public:
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
     void bnet_BaseHttpRequest_AddContentType(const char*);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void*);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void*);
     void bnet_BaseHttpRequest_AddBEAMPlatform();
 };
 typedef HttpRequest<Callback<AccountLinkingCallbackValue,HttpResponseInfo> > AccountLinkingBase;
@@ -74,15 +74,15 @@ private:
 };
 // src: bnet::AccountLinkingRequest RTTI, bound HTTP base and nested JSON token field.
 AccountLinkingRequest::AccountLinkingRequest(const void* service, const void* session, const LinkDetails* details, int, const CbBase& callback)
-    : AccountLinkingBase(1, service, bnet_AccountUtil_GenerateLinkAccountUrl_char_bnet_ExternalAuthInfo(bnet_ENDPOINT, details).Data(), 2, callback, false)
+    : AccountLinkingBase(1, service, bnet_AccountUtil_GenerateLinkAccountUrl_ExternalAuthInfo(bnet_ENDPOINT, details).Data(), 2, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(session);
+    bnet_BaseHttpRequest_AddUserToken_User(session);
     bnet_BaseHttpRequest_AddBEAMPlatform();
     const char* token = details->Token();
-    writer.bnet_impl_JsonBuilder_ObjectBegin_void();
+    writer.bnet_impl_JsonBuilder_ObjectBegin();
     writer.bnet_impl_JsonBuilder_ObjectBegin_char("payload");
     writer.bnet_impl_JsonBuilder_AddKeyValue_char("token", token);
     writer.bnet_impl_JsonBuilder_ObjectEnd();
@@ -97,10 +97,10 @@ namespace ns_bnet_AccountLinkingRequest_ApplyResponse {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-// Decoded token bytes.  src: f4decomp_symbols.json (FixedString_1426501b0 move constructor)
-struct FixedString_1426501b0 {
-    FixedString_1426501b0(FixedString_1426501b0&& arOther);
-    ~FixedString_1426501b0() throw()
+// Decoded token bytes.  src: f4decomp_symbols.json (LocalFixedString move constructor)
+struct LocalFixedString {
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString() throw()
     {
         if (m_pFirst) {
             bnet_impl_detail_ToValue_ctor_helper(m_pFirst);
@@ -153,9 +153,9 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Decodes the token bytes.
-    FixedString_1426501b0 bnet_JsonSubString_str_6() const;
+    LocalFixedString bnet_JsonSubString_str_1100_1() const;
     // Unescapes the text.
-    MessageString bnet_JsonSubString_str_5() const;
+    MessageString bnet_JsonSubString_str_1024_1() const;
 
     const char* pText;
     size_t uiLength;
@@ -209,10 +209,10 @@ inline int TokenKind(int aiError)
 
 // A token and its kind.
 struct Unknown_Token {
-    Unknown_Token(FixedString_1426501b0&& arBytes, int aiError) : kBytes(static_cast<FixedString_1426501b0&&>(arBytes)), iKind(TokenKind(aiError)) {}
-    Unknown_Token(Unknown_Token&& arOther) : kBytes(static_cast<FixedString_1426501b0&&>(arOther.kBytes)), iKind(arOther.iKind) {}
+    Unknown_Token(LocalFixedString&& arBytes, int aiError) : kBytes(static_cast<LocalFixedString&&>(arBytes)), iKind(TokenKind(aiError)) {}
+    Unknown_Token(Unknown_Token&& arOther) : kBytes(static_cast<LocalFixedString&&>(arOther.kBytes)), iKind(arOther.iKind) {}
 
-    FixedString_1426501b0 kBytes;   // 000
+    LocalFixedString kBytes;   // 000
     int iKind;                      // 470
 };
 
@@ -237,7 +237,7 @@ bnet::UniquePtr<Unknown_Reply> bnet_impl_UniquePtrFactory_Create_bnet_AccountLin
 // Where a request's reply goes.
 struct Unknown_Callback {
     // Stores the reply's data.
-    void bnet_Callback_SetData_bnet_UniquePtr_bnet_AccountLinkingResult(bnet::UniquePtr<Unknown_Reply>&& arReply);
+    void bnet_Callback_SetData_AccountLinkingResult(bnet::UniquePtr<Unknown_Reply>&& arReply);
 
     char acHeader[0x28];
     uint64_t uiResult;      // 28
@@ -266,13 +266,13 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_41(Unknown_Callback** appCallback);
+Unknown_Result bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountLinkingResult(Unknown_Callback** appCallback);
 
 // "access_token", "message" and their "not found" messages.
-extern const char string_2915[];
-extern const char string_2916[];
-extern const char string_556[];
-extern const char string_2917[];
+extern const char str_access_token[];
+extern const char str_access_token_not_found_in_Json[];
+extern const char str_message[];
+extern const char str_message_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -305,18 +305,18 @@ Unknown_Result ReqHandler::bnet_AccountLinkingRequest_ApplyResponse(HttpResp* ap
         return MakeResult(uiResult);
     }
     bnet::StringRef kAccessToken;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(string_2915, &kAccessToken) != bnet::ElementNode::kOK) {
-        SetError(string_2916);
+    if (apResp->bnet_HttpResponse_GetData()->GetString(str_access_token, &kAccessToken) != bnet::ElementNode::kOK) {
+        SetError(str_access_token_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::StringRef kMessage;
-    if (apResp->bnet_HttpResponse_GetData()->GetString(string_556, &kMessage) != bnet::ElementNode::kOK) {
-        SetError(string_2917);
+    if (apResp->bnet_HttpResponse_GetData()->GetString(str_message, &kMessage) != bnet::ElementNode::kOK) {
+        SetError(str_message_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
-    Unknown_Token kToken(kAccessToken.bnet_JsonSubString_str_6(), apResp->bnet_HttpResponse_GetCode());
+    Unknown_Token kToken(kAccessToken.bnet_JsonSubString_str_1100_1(), apResp->bnet_HttpResponse_GetCode());
     m_pCallback->uiResult = uiResult;
-    m_pCallback->bnet_Callback_SetData_bnet_UniquePtr_bnet_AccountLinkingResult(bnet_impl_UniquePtrFactory_Create_bnet_AccountLinkingResult(NewReply(static_cast<Unknown_Token&&>(kToken), kMessage.bnet_JsonSubString_str_5())));
-    return bnet_impl_UniquePtrFactory_StaticCast_41(&m_pCallback);
+    m_pCallback->bnet_Callback_SetData_AccountLinkingResult(bnet_impl_UniquePtrFactory_Create_bnet_AccountLinkingResult(NewReply(static_cast<Unknown_Token&&>(kToken), kMessage.bnet_JsonSubString_str_1024_1())));
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_AccountLinkingResult(&m_pCallback);
 }
 }   // namespace ns_bnet_AccountLinkingRequest_ApplyResponse

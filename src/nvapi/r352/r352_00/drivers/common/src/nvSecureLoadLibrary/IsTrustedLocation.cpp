@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-struct OSVERSIONINFOEXW_14296cb90 {
+struct OSVERSIONINFOEXW {
     unsigned long dwOSVersionInfoSize;
     unsigned long dwMajorVersion;
     unsigned long dwMinorVersion;
@@ -15,7 +15,7 @@ struct OSVERSIONINFOEXW_14296cb90 {
 };
 
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall VerSetConditionMask(unsigned __int64 ConditionMask, unsigned long TypeMask, unsigned char Condition);
-extern "C" __declspec(dllimport) int __stdcall VerifyVersionInfoW(OSVERSIONINFOEXW_14296cb90* lpVersionInformation, unsigned long dwTypeMask, unsigned __int64 dwlConditionMask);
+extern "C" __declspec(dllimport) int __stdcall VerifyVersionInfoW(OSVERSIONINFOEXW* lpVersionInformation, unsigned long dwTypeMask, unsigned __int64 dwlConditionMask);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFullPathNameW(const wchar_t* lpFileName, unsigned long nBufferLength, wchar_t* lpBuffer, wchar_t** lpFilePart);
 extern "C" __declspec(dllimport) void* __stdcall LocalAlloc(unsigned int uFlags, size_t uBytes);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
@@ -23,11 +23,11 @@ extern "C" size_t __cdecl wcslen(const wchar_t* psz);
 extern "C" int __cdecl _wcsnicmp(const wchar_t* psz1, const wchar_t* psz2, size_t cch);   // the statically linked CRT copy
 
 // The LocalAlloc'd path of a shell folder (by CSIDL), using the shell32 entry points cached in apCache
-wchar_t* CreateSHFolderFilePath_nvSecureLoadLibrary(int nFolder, void* apCache);
+wchar_t* CreateSHFolderFilePath(int nFolder, void* apCache);
 
-extern OSVERSIONINFOEXW_14296cb90 osVersionInfo;   // Windows 7 SP0, filled on first use
+extern OSVERSIONINFOEXW osVersionInfo;   // Windows 7 SP0, filled on first use
 extern int bTrustAnyLocation;                          // 1 when the system is older than Windows 7
-extern void* szFilePath_2;                        // shell32 entry points for CreateSHFolderFilePath_nvSecureLoadLibrary
+extern void* szFilePath_IsTrustedLocation;                        // shell32 entry points for CreateSHFolderFilePath
 
 // src: reasoned name (nvapi secure-load helpers: does the file lie under the Windows or Program Files folders?)
 int IsTrustedLocation(const wchar_t* pszFileName)
@@ -85,7 +85,7 @@ int IsTrustedLocation(const wchar_t* pszFileName)
                 {
                     for (i = 0; i < nFolders; i++)
                     {
-                        pszDir = CreateSHFolderFilePath_nvSecureLoadLibrary(rgFolders[i], &szFilePath_2);
+                        pszDir = CreateSHFolderFilePath(rgFolders[i], &szFilePath_IsTrustedLocation);
                         if (pszDir == 0)
                         {
                             break;

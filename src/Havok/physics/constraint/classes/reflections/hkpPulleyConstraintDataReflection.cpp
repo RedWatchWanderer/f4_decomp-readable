@@ -134,8 +134,8 @@ extern void (*hkpPulleyConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkpPulleyConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpPulleyConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpPulleyConstraintDataTypeInfo_m_size;
-extern char string_2177[];
-extern char string_2178[];
+extern char str_hkpPulleyConstraintData[];
+extern char str_hkpPulleyConstraintData_2[];
 void* getVtablehkpPulleyConstraintData();
 void finishLoadedObjecthkpPulleyConstraintData();
 void cleanupLoadedObjecthkpPulleyConstraintData();
@@ -143,8 +143,8 @@ void cleanupLoadedObjecthkpPulleyConstraintData();
 void init_hkpPulleyConstraintDataTypeInfo()
 {
 	void* pResult = getVtablehkpPulleyConstraintData();
-	hkpPulleyConstraintDataTypeInfo = string_2177;
-	hkpPulleyConstraintDataTypeInfo_m_scopedName = string_2178;
+	hkpPulleyConstraintDataTypeInfo = str_hkpPulleyConstraintData;
+	hkpPulleyConstraintDataTypeInfo_m_scopedName = str_hkpPulleyConstraintData_2;
 	hkpPulleyConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpPulleyConstraintData;
 	hkpPulleyConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpPulleyConstraintData;
 	hkpPulleyConstraintDataTypeInfo_m_vtable = pResult;

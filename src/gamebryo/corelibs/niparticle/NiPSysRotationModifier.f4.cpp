@@ -29,20 +29,20 @@ extern void* NiPSysRotationModifier_vftable;
 extern float NiPoint3_UNIT_X;
 extern float NiPoint3_UNIT_X_y;
 extern float NiPoint3_UNIT_X_z;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, size_t alignment, bool aligned);
-void NiPSysModifier_ctor_void(void* object);
+void NiPSysModifier_ctor(void* object);
 
 struct AllocationTagScope {
     int previous;
     AllocationTagScope(int tag) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
     ~AllocationTagScope() {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -55,7 +55,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     NiPSysRotationModifier* modifier;
     modifier = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
     if (modifier) {
-        NiPSysModifier_ctor_void(modifier);
+        NiPSysModifier_ctor(modifier);
         modifier->vtable = &NiPSysRotationModifier_vftable;
         modifier->initialAxis = 0;
         modifier->randomAxis = 0;
@@ -71,7 +71,7 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
 }   // namespace ns_NiPSysRotationModifier_CreateObject
 
 // @f4 0x141c78500
-namespace ns_NiPSysRotationModifier_ctor_char_float_float_bool_float_float_bool_NiPoint3 {
+namespace ns_NiPSysRotationModifier_ctor_char {
 struct Object;
 struct Arg8;
 
@@ -107,11 +107,11 @@ struct Arg8
 };
 
 extern void* NiPSysRotationModifier_vftable[];
-void NiPSysModifier_ctor_BSFixedString_u_int(Object*, const BSFixedString&, unsigned int);
+void NiPSysModifier_ctor_BSFixedString(Object*, const BSFixedString&, unsigned int);
 
 Object* NiPSysRotationModifier_ctor(Object* apThis, const char* apArg1, float afArg2, float afArg3, unsigned char auiArg4, float afArg5, float afArg6, unsigned char auiArg7, Arg8* apArg8)
 {
-	NiPSysModifier_ctor_BSFixedString_u_int(apThis, BSFixedString(apArg1), 0xbb8);
+	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
 	apThis->f30 = afArg2;
 	apThis->pVtable = NiPSysRotationModifier_vftable;
 	apThis->f34 = afArg3;
@@ -124,4 +124,4 @@ Object* NiPSysRotationModifier_ctor(Object* apThis, const char* apArg1, float af
 	apThis->u4d = (unsigned char)((unsigned char)auiArg4);
 	return apThis;
 }
-}   // namespace ns_NiPSysRotationModifier_ctor_char_float_float_bool_float_float_bool_NiPoint3
+}   // namespace ns_NiPSysRotationModifier_ctor_char

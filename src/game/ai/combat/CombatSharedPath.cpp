@@ -8,7 +8,7 @@
 #include "TESForm.h"
 
 // @f4 0x1409b3f60
-namespace ns_lambda_3917b636_operator_call_CombatSharedPath {
+namespace ns_CombatSharedPath_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -22,24 +22,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_CombatSharedPath(const RegistryKey* key, RegistryItem* const& item)
+bool CombatSharedPath_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatSharedPath
+}   // namespace ns_CombatSharedPath_lambda_3917b636_operator_call
 
 // @f4 0x1409b3fb0
-namespace ns_lambda_4b841932_operator_call_CombatSharedPath {
+namespace ns_CombatSharedPath_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -47,23 +47,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatSharedPath(void* context, ManagedObject* const& object)
+bool CombatSharedPath_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatSharedPath
+}   // namespace ns_CombatSharedPath_lambda_4b841932_operator_call
 
 // @f4 0x1409b4000
 namespace ns_CombatSharedPath_FindPartner {
@@ -303,7 +303,7 @@ ActorHandle CombatSharedPath::GetPartner(const CombatPath& arPath)
 }   // namespace ns_CombatSharedPath_GetPartner
 
 // @f4 0x1409b4440
-namespace ns_lambda_dedc3329_operator_call {
+namespace ns_CombatSharedPath_lambda_dedc3329_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -321,7 +321,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_dedc3329_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatSharedPath_lambda_dedc3329_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -330,10 +330,10 @@ uint32_t lambda_dedc3329_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_dedc3329_operator_call
+}   // namespace ns_CombatSharedPath_lambda_dedc3329_operator_call
 
 // @f4 0x1409b44b0
-namespace ns_lambda_39ded4a7_operator_call {
+namespace ns_CombatSharedPath_lambda_39ded4a7_operator_call {
 struct CombatCondition
 {
     uint16_t value;
@@ -349,7 +349,7 @@ struct CombatConditionInput
 typedef bool (*CompareCondition)(const CombatCondition* actual, const CombatCondition* expected);
 extern CompareCondition** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
-int lambda_39ded4a7_operator_call(const CombatConditionInput* input, const CombatCondition* condition)
+int CombatSharedPath_lambda_39ded4a7_operator_call(const CombatConditionInput* input, const CombatCondition* condition)
 {
     const uint8_t unconditional = 0x80;
     const uint8_t expectedResult = 1;
@@ -365,10 +365,10 @@ int lambda_39ded4a7_operator_call(const CombatConditionInput* input, const Comba
 
     return 1;
 }
-}   // namespace ns_lambda_39ded4a7_operator_call
+}   // namespace ns_CombatSharedPath_lambda_39ded4a7_operator_call
 
 // @f4 0x1409b4520
-namespace ns_lambda_b55866cf_operator_call {
+namespace ns_CombatSharedPath_lambda_b55866cf_operator_call {
 // src: reasoned name. A collision pair handler (the dispatch tables hold one per pair of shape types).
 typedef void (*CollisionPairHandler)();
 
@@ -394,7 +394,7 @@ inline bool Handle(CollisionShapeHeader* shape, CollisionShapeHeader* other)
 }
 
 // src: reasoned name (one instance of a collision filter template). 1 unless the shape takes part (flag 0x80) and the pair handler disagrees with its expected answer (flag bit 0).
-uint32_t lambda_b55866cf_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
+uint32_t CombatSharedPath_lambda_b55866cf_operator_call(CollisionPairQuery* query, CollisionShapeHeader* shape)
 {
     if (shape->flags & 0x80) {
         if (Handle(shape, query->other) != (shape->flags & 1)) {
@@ -403,10 +403,10 @@ uint32_t lambda_b55866cf_operator_call(CollisionPairQuery* query, CollisionShape
     }
     return 1;
 }
-}   // namespace ns_lambda_b55866cf_operator_call
+}   // namespace ns_CombatSharedPath_lambda_b55866cf_operator_call
 
 // @f4 0x1409b4590
-namespace ns_lambda_64e8f245_operator_call {
+namespace ns_CombatSharedPath_lambda_64e8f245_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -420,24 +420,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_64e8f245_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatSharedPath_lambda_64e8f245_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_64e8f245_operator_call
+}   // namespace ns_CombatSharedPath_lambda_64e8f245_operator_call
 
 // @f4 0x1409b4610
-namespace ns_lambda_a4bf5501_operator_call {
+namespace ns_CombatSharedPath_lambda_a4bf5501_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -451,48 +451,48 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_a4bf5501_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool CombatSharedPath_lambda_a4bf5501_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_a4bf5501_operator_call
+}   // namespace ns_CombatSharedPath_lambda_a4bf5501_operator_call
 
 // @f4 0x1409b46a0
-namespace ns_lambda_16a96f1c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatSharedPath_lambda_16a96f1c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_16a96f1c_operator_call(void*, void* entry)
+bool CombatSharedPath_lambda_16a96f1c_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_16a96f1c_operator_call
+}   // namespace ns_CombatSharedPath_lambda_16a96f1c_operator_call
 
 // @f4 0x1409b46c0
-namespace ns_lambda_16a96f1c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatSharedPath_lambda_16a96f1c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_16a96f1c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool CombatSharedPath_lambda_16a96f1c_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_16a96f1c_helper_func_cdecl
+}   // namespace ns_CombatSharedPath_lambda_16a96f1c_helper_func_cdecl
 
 // @f4 0x1409b4710
-namespace ns_lambda_41e2b80d_operator_call {
+namespace ns_CombatSharedPath_lambda_41e2b80d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -500,26 +500,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_41e2b80d_operator_call(void* context, ManagedObject* const& object)
+bool CombatSharedPath_lambda_41e2b80d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_41e2b80d_operator_call
+}   // namespace ns_CombatSharedPath_lambda_41e2b80d_operator_call
 
 // @f4 0x1409b4760
-namespace ns_lambda_41e2b80d_helper_func_cdecl {
+namespace ns_CombatSharedPath_lambda_41e2b80d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -527,26 +527,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_41e2b80d_helper_func_cdecl(ManagedObject* const& object)
+bool CombatSharedPath_lambda_41e2b80d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_41e2b80d_helper_func_cdecl
+}   // namespace ns_CombatSharedPath_lambda_41e2b80d_helper_func_cdecl
 
 // @f4 0x1409b47d0
-namespace ns_lambda_7592e58a_operator_call {
+namespace ns_CombatSharedPath_lambda_7592e58a_operator_call {
 struct Object {
     virtual void unk00();
     virtual void unk08();
@@ -560,7 +560,7 @@ struct Object {
     long packedRefCount;
 };
 
-struct Reference_1409b47d0 {
+struct LocalReference {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
 };
@@ -584,26 +584,26 @@ struct Filter {
 };
 
 struct __declspec(align(16)) ReferenceHolder {
-    Reference_1409b47d0* pointer;
+    LocalReference* pointer;
 };
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, Reference_1409b47d0** reference);
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Reference_1409b47d0* reference, const void* points);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, LocalReference** reference);
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(LocalReference* reference, const void* points);
 
 static inline const void* PointsOrNull(const PathSource* source)
 {
     return source->pointCount == 0 ? 0 : source->points;
 }
 
-static inline bool IsBeyondRadius(const Filter* self, Reference_1409b47d0* reference)
+static inline bool IsBeyondRadius(const Filter* self, LocalReference* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(reference, PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3(reference, PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
 
 // src: PC_PDB_2019 0x1409b47d0
-int lambda_7592e58a_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatSharedPath_lambda_7592e58a_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
     uint32_t target = *ahPartner;
@@ -611,7 +611,7 @@ int lambda_7592e58a_operator_call(Filter* self, const uint32_t* ahPartner, uint8
     sppartner.pointer = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
 
-    Reference_1409b47d0* reference = sppartner.pointer;
+    LocalReference* reference = sppartner.pointer;
     if (!reference || IsBeyondRadius(self, reference))
         isOutside = 1;
     *arbRemove = (uint8_t)isOutside;
@@ -620,12 +620,12 @@ int lambda_7592e58a_operator_call(Filter* self, const uint32_t* ahPartner, uint8
         reference->handleRef.Release();
     return 1;
 }
-}   // namespace ns_lambda_7592e58a_operator_call
+}   // namespace ns_CombatSharedPath_lambda_7592e58a_operator_call
 
 // @f4 0x1409b48a0
-namespace ns_lambda_01ec114c_operator_call {
-struct Reference_1409b47d0;
-struct Reference_140853bf0;
+namespace ns_CombatSharedPath_lambda_01ec114c_operator_call {
+struct LocalReference;
+struct Reference;
 
 struct Object {
     virtual void unk00();
@@ -640,7 +640,7 @@ struct Object {
     long packedRefCount;
 };
 
-struct Reference_1409b48a0 {
+struct ReferenceCopy {
     uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
     Object handleRef;
 };
@@ -664,33 +664,33 @@ struct Filter {
 };
 
 struct __declspec(align(16)) ReferenceHolder {
-    Reference_1409b48a0* pointer;
+    ReferenceCopy* pointer;
 };
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t*,Reference_1409b47d0**);
-float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Reference_1409b47d0*,const void*);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t*,LocalReference**);
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(LocalReference*,const void*);
 
 static inline const void* PointsOrNull(const PathSource* source)
 {
     return source->pointCount == 0 ? 0 : source->points;
 }
 
-static inline bool IsBeyondRadius(const Filter* self, Reference_1409b48a0* reference)
+static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3((Reference_1409b47d0*)((Reference_140853bf0*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
 
 // src: PC_PDB_2019 0x1409b48a0
-int lambda_01ec114c_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+int CombatSharedPath_lambda_01ec114c_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
 {
     uint32_t isOutside = 0;
     uint32_t target = *ahPartner;
     ReferenceHolder sppartner;
     sppartner.pointer = 0;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (Reference_1409b47d0**)((Reference_140853bf0**)&sppartner.pointer));
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (LocalReference**)((Reference**)&sppartner.pointer));
 
-    Reference_1409b48a0* reference = sppartner.pointer;
+    ReferenceCopy* reference = sppartner.pointer;
     if (!reference || IsBeyondRadius(self, reference))
         isOutside = 1;
     *arbRemove = (uint8_t)isOutside;
@@ -699,7 +699,7 @@ int lambda_01ec114c_operator_call(Filter* self, const uint32_t* ahPartner, uint8
         reference->handleRef.Release();
     return 1;
 }
-}   // namespace ns_lambda_01ec114c_operator_call
+}   // namespace ns_CombatSharedPath_lambda_01ec114c_operator_call
 
 // @f4 0x142a730b0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath {
@@ -733,37 +733,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatSharedPath
 
 // @f4 0x142a730f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath
 
 // @f4 0x142a73100
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath
 
 // @f4 0x142a73110
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath
 
 // @f4 0x142a73120
 namespace ns_init_CombatEventT_CombatMovementRequestEvent_uiEventID_CombatSharedPath {
@@ -804,11 +804,11 @@ void init_DEG_1_CombatSharedPath()
 // @f4 0x142a73180
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath {
 extern unsigned char EmptyIdentifierSC_CombatSharedPath[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatSharedPath, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatSharedPath, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatSharedPath
 
@@ -900,12 +900,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -917,28 +917,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatSharedPath
 
 // @f4 0x142bc5d90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatSharedPath
 
 // @f4 0x142bc5da0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatSharedPath
 
 // @f4 0x142bc5db0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatSharedPath_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatSharedPath

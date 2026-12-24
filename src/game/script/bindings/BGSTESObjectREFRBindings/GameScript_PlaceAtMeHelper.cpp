@@ -174,7 +174,7 @@ class TESDataHandler {
 public:
     RefHandle CreateReferenceAtLocation(NEW_REFR_DATA &data);
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void TESObjectREFR_SetWantsDelete(TESObjectREFR *self, bool abVal);
 extern void GameScript_AttachRefHelper(TESObjectREFR &arAttachParent, TESObjectREFR &arAttachChild);
 // The all-below mode is passed as a zero integer in the fifth argument.
@@ -207,13 +207,13 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
                         extra.ptr->SetCount(short(count < 32767 ? count : 32767));
                         NEW_REFR_DATA refData(aPos, aRot, item.object, apCell, apWorld,
                                               extra.ptr, 0, abForcePersist, abInitiallyDisable);
-                        handle = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+                        handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
                         auiCount -= count;
                         item.count = 0;
                     } else {
                         NEW_REFR_DATA refData(aPos, aRot, item.object, apCell, apWorld,
                                               0, &item.instanceFilter, abForcePersist);
-                        handle = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+                        handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
                         NiPointer<TESObjectREFR> spplacedref;
                         RefHandle placed = handle;
                         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(placed, spplacedref);
@@ -234,12 +234,12 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
             extra.ptr->SetCount(short(auiCount < 32767 ? auiCount : 32767));
             NEW_REFR_DATA refData(aPos, aRot, object, apCell, apWorld,
                                   extra.ptr, 0, abForcePersist, abInitiallyDisable);
-            handle = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+            handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         } else {
             NEW_REFR_DATA refData(aPos, aRot, object, apCell, apWorld,
                                   0, 0, abForcePersist, abInitiallyDisable);
             for (unsigned i = 0; i < auiCount; ++i)
-                handle = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+                handle = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         }
     }
     if (handle.iBits) {

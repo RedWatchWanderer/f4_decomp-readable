@@ -64,8 +64,8 @@ struct NiRect {
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern unsigned char BSGraphics_gState_bLetterbox;
 extern NiRect BSShaderManager_kFramebufferViewport;
-extern SettingT<INISettingCollection> fSafeZoneX_2, fSafeZoneY_2, fSafeZoneXWide_2,
-    fSafeZoneYWide_2, fSafeZoneXWide16x10_2, fSafeZoneYWide16x10_2;
+extern SettingT<INISettingCollection> fSafeZoneX, fSafeZoneY, fSafeZoneXWide,
+    fSafeZoneYWide, fSafeZoneXWide16x10, fSafeZoneYWide16x10;
 
 static const float fTolerance = 0.0001f;
 static __forceinline float SafeZone(float fAspect,
@@ -103,8 +103,8 @@ void BSScaleformManager::InitMovieViewport(Scaleform::GFx::Movie &arMovie,
   float fRight = (float)iWidth;
   float fBottom = (float)iHeight;
   float fAspect = fWidth / fHeight;
-  float fLeft = SafeZone(fAspect, fSafeZoneX_2, fSafeZoneXWide_2, fSafeZoneXWide16x10_2);
-  float fTop = SafeZone(fAspect, fSafeZoneY_2, fSafeZoneYWide_2, fSafeZoneYWide16x10_2);
+  float fLeft = SafeZone(fAspect, fSafeZoneX, fSafeZoneXWide, fSafeZoneXWide16x10);
+  float fTop = SafeZone(fAspect, fSafeZoneY, fSafeZoneYWide, fSafeZoneYWide16x10);
   Scaleform::Rect<float> safeRect = {fLeft, fTop, fRight - fLeft,
                                      fBottom - fTop};
   arMovie.SetSafeRect(safeRect);

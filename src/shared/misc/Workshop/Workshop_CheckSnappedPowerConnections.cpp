@@ -228,7 +228,7 @@ extern void ExtraDataList_ForEachPowerLink_lambda_f072903c(ExtraDataList* self, 
 
 extern ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 extern bhkWorld* TESObjectCELL_GetbhkWorld(const TESObjectCELL* self);
-extern TESObjectREFR* GetSnappedReference_TESObjectREFR_NiPoint3_bhkWorld_float(const TESObjectREFR& arRefr, const NiPoint3& arConnectPointWS, const bhkWorld& arPhysicsWorld, float aRadius);
+extern TESObjectREFR* GetSnappedReference_Workshop(const TESObjectREFR& arRefr, const NiPoint3& arConnectPointWS, const bhkWorld& arPhysicsWorld, float aRadius);
 extern bool PowerUtils_TransmitsPowerWhenSnapped(const TESObjectREFR& arItem);
 extern bool PowerUtils_ItemIsPowerConnection(const TESObjectREFR& arRefr);
 // The callback object starts with the array traversed after the call.
@@ -288,7 +288,7 @@ void CheckSnappedPowerConnections(const Workshop::ContextData& arContext, TESObj
                 for (const SnapPointPtr& snapPoint : arItemData.SnapPointsA) {
                     AlignedPoint worldPoint = TransformPoint(itemTransform, snapPoint.pPtr->position);
                     NiPoint3 snapPointPosition = worldPoint;
-                    TESObjectREFR* psnapped = GetSnappedReference_TESObjectREFR_NiPoint3_bhkWorld_float(arItem, snapPointPosition, *pworld, 8.0f);
+                    TESObjectREFR* psnapped = GetSnappedReference_Workshop(arItem, snapPointPosition, *pworld, 8.0f);
                     if (psnapped && PowerUtils_TransmitsPowerWhenSnapped(*psnapped)) {
                         if (snappedRefsA.Find(psnapped) == 0xffffffff)
                             snappedRefsA.Add(psnapped);

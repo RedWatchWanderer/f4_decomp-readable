@@ -59,7 +59,7 @@ struct ReleaseQueue {
   EntryBase **tail;
 };
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *self, void *apEntry);
+extern void BSResource_EntryQueue_Push_NiNode(void *self, void *apEntry);
 struct ModelDB {
   char resourceState[0x88700];
   struct {
@@ -68,17 +68,17 @@ struct ModelDB {
     void Push(EntryBase *entry, unsigned delay) {
       delay += uiStep;
       delay &= 511;
-      BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[delay], entry);
+      BSResource_EntryQueue_Push_NiNode(&Buckets[delay], entry);
     }
   } ReleaseQueueData;
 };
-extern ModelDB *BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 struct ModelHandleType {
   EntryBase *entry;
   ~ModelHandleType() {
     EntryBase *released = entry;
     if (released) {
-      ModelDB *db = BSTSingletonSDMBase_pinstanceS_4;
+      ModelDB *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
         db->ReleaseQueueData.Push(released, 511);
     }
@@ -125,13 +125,13 @@ public:
 extern void BSTempEffectParticle_StopSounds(BSTempEffectParticle *self);
 extern void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(void *self, NiAVObject *ap3D);
 extern bool TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode *apNode);
-extern void *BSTSingletonSDMBase_pinstanceS_31;
+extern void *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 // src: PC_PDB_2019 0x140734410
 BSTempEffectParticle::~BSTempEffectParticle() {
   BSTempEffectParticle_StopSounds(this);
   if (spParticleObject.ptr) {
-    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_31, spParticleObject.ptr);
+    BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, spParticleObject.ptr);
     NiAVObject *particle = spParticleObject.ptr;
     NiNode *parent = particle->m_pkParent;
     if (parent)
@@ -216,39 +216,39 @@ void BSTempEffectParticle::PlaySequence(const char* apcSequenceName)
 }   // namespace ns_BSTempEffectParticle_PlaySequence
 
 // @f4 0x140736450
-namespace ns_BSResource_Replicate_BSTempEffectParticle {
+namespace ns_BSResource_Replicate_NiNode {
 // addr: 0x140736450
 // src: PC_PDB_2019 0x140736450
 // src: public symbol name, PC_PDB_2019 0x140736450
 
 // BSResource::Entry
-struct Entry_140736450
+struct LocalEntry
 {
     uint8_t pad00[0xC];
     long iRefCount;
 };
 
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry_140736450* apEntry) throw();
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void* apThis, Entry_140736450* apEntry) throw();
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LocalEntry* apEntry) throw();
+void BSResource_EntryQueue_Push_NiNode(void* apThis, LocalEntry* apEntry) throw();
 
 // BSResource::EntryQueue
-struct EntryQueue_140736450
+struct LocalEntryQueue
 {
     void* pItems[3];
-    void Push(Entry_140736450* apEntry) { BSResource_EntryQueue_Push_BGSDeferredPathHelper(this, apEntry); }
+    void Push(LocalEntry* apEntry) { BSResource_EntryQueue_Push_NiNode(this, apEntry); }
 };
 
 // BSResource::EntryDB for models
-struct EntryDB_140736450
+struct LocalEntryDB
 {
     uint8_t pad00[0x88700];
-    EntryQueue_140736450 kQueues[512];
+    LocalEntryQueue kQueues[512];
     volatile uint32_t uiQueueIndex;
-    EntryQueue_140736450& GetQueue(uint32_t auiOffset)
+    LocalEntryQueue& GetQueue(uint32_t auiOffset)
     {
         uint32_t i = uiQueueIndex + auiOffset; return kQueues[i % 512];
     }
-    void Release(Entry_140736450* apEntry)
+    void Release(LocalEntry* apEntry)
     {
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry))
         {
@@ -257,14 +257,14 @@ struct EntryDB_140736450
     }
 };
 
-extern EntryDB_140736450* BSTSingletonSDMBase_pinstanceS_4;
+extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // BSResource::RHandleType
 class RHandle
 {
 public:
     RHandle() : pEntry(0) {}
-    RHandle(Entry_140736450* apEntry)
+    RHandle(LocalEntry* apEntry)
     {
         _InterlockedIncrement(&apEntry->iRefCount);
         pEntry = apEntry;
@@ -273,34 +273,34 @@ public:
     {
         if (pEntry)
         {
-            BSTSingletonSDMBase_pinstanceS_4->Release(pEntry);
+            BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(pEntry);
         }
     }
     void Swap(RHandle& arRhs)
     {
-        Entry_140736450* pLhs = pEntry;
-        Entry_140736450* pRhs = arRhs.pEntry;
+        LocalEntry* pLhs = pEntry;
+        LocalEntry* pRhs = arRhs.pEntry;
         if (pLhs != pRhs)
         {
             arRhs.pEntry = pLhs;
             pEntry = pRhs;
         }
     }
-    Entry_140736450* pEntry;
+    LocalEntry* pEntry;
 };
 
 // BSResource
-namespace BSResource_140736450
+namespace LocalBSResource
 {
     // Replicate
-    void BSResource_Replicate_BSTempEffectParticle(RHandle& arDest, const RHandle& arSource);
+    void BSResource_Replicate_NiPointer(RHandle& arDest, const RHandle& arSource);
 }
 
-void BSResource_140736450::BSResource_Replicate_BSTempEffectParticle(RHandle& arDest, const RHandle& arSource)
+void LocalBSResource::BSResource_Replicate_NiPointer(RHandle& arDest, const RHandle& arSource)
 {
     (arSource.pEntry ? RHandle(arSource.pEntry) : RHandle()).Swap(arDest);
 }
-}   // namespace ns_BSResource_Replicate_BSTempEffectParticle
+}   // namespace ns_BSResource_Replicate_NiNode
 
 // @f4 0x1407368e0
 namespace ns_BGSParticleObjectCloneTask_dtor {
@@ -375,14 +375,14 @@ namespace BSResource {
     };
 }
 
-extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource {
     template <>
     inline RHandleType<ModelEntry, ModelDB>::~RHandleType() {
         ModelEntry* pEntry = this->pEntry;
         if (pEntry) {
-            ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)pEntry)) {
                 // The ring slot before the current one; kept as add/and like the shipped code.
                 const uint64_t& ruiPrev = pDB->uiQueueIndex + 511;

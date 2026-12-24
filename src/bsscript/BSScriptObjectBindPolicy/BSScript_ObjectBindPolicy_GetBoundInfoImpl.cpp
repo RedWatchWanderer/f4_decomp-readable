@@ -20,7 +20,7 @@ enum MEM_CONTEXT
 };
 
 // the thread-local current memory context
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (class AutoMemContext, member, the constructor, Enter and Leave)
 class AutoMemContext
@@ -35,11 +35,11 @@ public:
 
     void Enter(MEM_CONTEXT aeMemContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = aeMemContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = aeMemContext;
     }
 
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -388,8 +388,8 @@ BSTScatterTableBase<TTraits>::BSTScatterTableBase(unsigned int auiSize)
     this->uiSize = uiAlloc;
     this->uiFree = uiAlloc;
     this->uiLastFree = uiAlloc;
-    extern char BSTScatterTableKernel_deadbeef_399;
-    this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_399);
+    extern char BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
+    this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator);
     this->pHeap = MemoryManager::Instance().GetThreadScrapHeap();
     if (auiSize)
     {
@@ -486,7 +486,7 @@ typedef BSTScatterTableTraits<BSFixedString, BSScript::MergedBoundScript, BSTSca
 template <>
 inline BSTScatterTableBase<ChildScriptTraits>::~BSTScatterTableBase() {}
 
-void BSTScatterTableKernel_NoOpFunctor_BSScriptObjectBindPolicy(const BSFixedString&, const BSScript::BoundScriptPtr&);
+void BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTScatterTableScrapAllocator(const BSFixedString&, const BSScript::BoundScriptPtr&);
 
 template <>
 __forceinline BSTHashMap<ChildScriptTraits>::~BSTHashMap()
@@ -500,7 +500,7 @@ __forceinline BSTHashMap<ChildScriptTraits>::~BSTHashMap()
             --uiCount;
             if (pEntry->pNext)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSScriptObjectBindPolicy(pEntry->QKey(), pEntry->QValue());
+                BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTScatterTableScrapAllocator(pEntry->QKey(), pEntry->QValue());
                 {
                     ValueType kTmp;
                     kTmp.pPtr = pEntry->value.pPtr;

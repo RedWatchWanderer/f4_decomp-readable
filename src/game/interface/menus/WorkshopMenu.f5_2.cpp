@@ -285,15 +285,15 @@ struct PruneLambda {
 };
 extern void Workshop_WorkshopMenuNode_VisitSelectedChildren_lambda_433b68d9(WorkshopMenuNode *self, BuildListLambda &fn,
                           unsigned short a, unsigned b, bool c);
-extern void BSTArray_ConditionalRemove_lambda_030bd659_bool(BSTArray<LoadEntry> *self, const PruneLambda &fn,
+extern void BSTArray_ConditionalRemove_nsInventory3DManager(BSTArray<LoadEntry> *self, const PruneLambda &fn,
                           unsigned a);
-extern unsigned BSTArray_Add_WorkshopMenu(BSTArray<LoadEntry> *self,
+extern unsigned BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(BSTArray<LoadEntry> *self,
                               const LoadEntry &aValue);
-extern void BSTArray_Remove_WorkshopMenu_2(BSTArray<LoadEntry> *self, unsigned aiIndex,
+extern void BSTArray_Remove_nsInventory3DManager(BSTArray<LoadEntry> *self, unsigned aiIndex,
                           unsigned aiHowMany);
 extern unsigned short Workshop_uiCurrentRow;
 struct SelectedLambda;
-extern bool lambda_75145c06_operator_call(const SelectedLambda *fn, DisplayEntry entry,
+extern bool WorkshopMenu_lambda_75145c06_operator_call(const SelectedLambda *fn, DisplayEntry entry,
                           unsigned short row);
 struct SelectedLambda {
   WorkshopMenu *menu;
@@ -302,7 +302,7 @@ struct SelectedLambda {
 };
 extern bool Workshop_WorkshopMenuNode_FindLocation(WorkshopMenuNode *self, unsigned aUniqueID,
                           unsigned short &aOUTRow, unsigned short &aOUTColumn);
-extern bool Workshop_GetAvailableCount_u_int_u_int_u_int(unsigned &auiTotalAvailable, unsigned auiRow,
+extern bool Workshop_GetAvailableCount(unsigned &auiTotalAvailable, unsigned auiRow,
                           unsigned auiColumn);
 extern void nsWorkshopMenu_Fade3D(NiAVObject *apObj, float aAlpha);
 extern WorkshopMenuNode *Workshop_GetSelectedWorkshopMenuNode(unsigned auiRow, unsigned &auiColumn);
@@ -333,19 +333,19 @@ __forceinline unsigned FindSelectedIndex(BSTArray<DisplayEntry> &array,
   unsigned found = 0xffffffff;
   unsigned count = array.size();
   for (unsigned i = 0; i < count && found == 0xffffffff; ++i) {
-    if (lambda_75145c06_operator_call(&pred, array[i], Workshop_uiCurrentRow))
+    if (WorkshopMenu_lambda_75145c06_operator_call(&pred, array[i], Workshop_uiCurrentRow))
       found = i;
   }
   return found;
 }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
   unsigned previous;
-  MemoryContextScope(unsigned n) : previous(etMemContextS_2) {
-    etMemContextS_2 = n;
+  MemoryContextScope(unsigned n) : previous(etMemContextS) {
+    etMemContextS = n;
   }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 extern WorkshopMenuNode Workshop_RootNode;
@@ -388,7 +388,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
   BSTArray<LoadEntry> tmploadTaskA;
   BuildListLambda lambda = {this, &abLeft, &tmploadTaskA};
   Workshop_WorkshopMenuNode_VisitSelectedChildren_lambda_433b68d9(&Workshop_RootNode, lambda, 0, 0, true);
-  BSTArray_ConditionalRemove_lambda_030bd659_bool(&spLoadTaskA, PruneLambda(&tmploadTaskA), 0);
+  BSTArray_ConditionalRemove_nsInventory3DManager(&spLoadTaskA, PruneLambda(&tmploadTaskA), 0);
 
   {
   BSTArray<LoadEntry>::iterator it = tmploadTaskA.begin();
@@ -397,7 +397,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
     SameTask same = {it};
     unsigned found = FindIndex(spLoadTaskA, same);
     if (found == 0xffffffff)
-      BSTArray_Add_WorkshopMenu(&spLoadTaskA, *it);
+      BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(&spLoadTaskA, *it);
   }
   }
   tmploadTaskA.Clear();
@@ -439,7 +439,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
           if (Workshop_WorkshopMenuNode_FindLocation(&Workshop_RootNode,
                             DisplayItemModelsA[uiIndex].first.uiUniqueID, row,
                             column) &&
-              Workshop_GetAvailableCount_u_int_u_int_u_int(total, row, column) && total <= 0)
+              Workshop_GetAvailableCount(total, row, column) && total <= 0)
             alpha = fWorkshopFadeOut3DAlpha_uValue_str;
           else
             alpha = 1.0f;
@@ -451,7 +451,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
       DisplayItemModelsA.Remove(uiIndex);
       --uiIndex;
     } else {
-      BSTArray_Remove_WorkshopMenu_2(&spLoadTaskA, loadIndex, 1);
+      BSTArray_Remove_nsInventory3DManager(&spLoadTaskA, loadIndex, 1);
     }
 
     unsigned uiselectedIndexOffset = 0;
@@ -598,12 +598,12 @@ extern void Interface3D_Renderer_Offscreen_SetDirectionalLight(void *self, float
 extern void Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(void *self, char const *apMaskedGeomName,
                           char const *apMaskedMaterialName);
 extern void Interface3D_Renderer_Offscreen_Set3D(void *self, class NiAVObject *ap3D);
-extern int BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(char const *apNameText, void *arResult, void *arArgs);
+extern int BSModelDB_Demand(char const *apNameText, void *arResult, void *arArgs);
 extern void Interface3D_Renderer_MainScreen_SetScreenAttached3D(void *self, class NiAVObject *apRoot3D);
 extern void NiAVObject_Update(NiAVObject *self, class NiUpdateData &arData);
-extern bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY(SimpleAnimationGraphManagerHolder *self,
+extern bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(SimpleAnimationGraphManagerHolder *self,
                           class NiAVObject &ar3DForInfo, int aePriority);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern BSFixedString strWorkshopMenu3D;
 extern float fWorkshopMenuItem3DCameraFOV_uValue_str, fWorkshopDirectionalLightXYAngle_uValue_str, fWorkshopDirectionalLightZAngle_uValue_str, fWorkshopDirectionalLIghtDimmer_uValue_str,
     fWorkshopMenuItemGlassPosition_uValue_str;
@@ -612,10 +612,10 @@ extern float fWorkshopDirectionalLightColorR_uValue_str, fWorkshopDirectionalLig
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned n) : previous(etMemContextS_2) {
-    etMemContextS_2 = n;
+  explicit MemoryContext(unsigned n) : previous(etMemContextS) {
+    etMemContextS = n;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 // src: PC_PDB_2019 0x140bf7630
 WorkshopMenuGeometry::WorkshopMenuGeometry() {
@@ -641,17 +641,17 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     ModelArgs dbArgs;
     float ratio = static_cast<float>(BSGraphics_gState_uiBackBufferWidth) / BSGraphics_gState_uiBackBufferHeight;
     if (!(fabsf(1.6f - ratio) > 0.0001f))
-      BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType("Interface/WorkshopMenu/WorkshopMenuGlass16x10.nif",
+      BSModelDB_Demand("Interface/WorkshopMenu/WorkshopMenuGlass16x10.nif",
                     &spdbGlass, &dbArgs);
     else
-      BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType("Interface/WorkshopMenu/WorkshopMenuGlass.nif", &spdbGlass,
+      BSModelDB_Demand("Interface/WorkshopMenu/WorkshopMenuGlass.nif", &spdbGlass,
                     &dbArgs);
     Interface3D_Renderer_MainScreen_SetScreenAttached3D(renderer, spdbGlass.p->IsFadeNode());
     spdbGlass.p->SetTranslate(0, fWorkshopMenuItemGlassPosition_uValue_str, 0);
     NiUpdateData updateData;
     NiAVObject_Update(spdbGlass.p, updateData);
     if (spdbGlass.p)
-      SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY(this, *spdbGlass.p, 3);
+      SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(this, *spdbGlass.p, 3);
   }
 }
 }   // namespace ns_WorkshopMenuGeometry_ctor

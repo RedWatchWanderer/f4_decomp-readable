@@ -60,7 +60,7 @@ private:
 };
 
 extern TES* tes_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
 extern const float real_3e4ccccd;
 
@@ -78,7 +78,7 @@ void AIProcess_SetSleepingTimer(AIProcess*, float);
 const BGSKeyword* PowerArmor_GetFurnitureKeyword();
 ObjectRefHandle* PowerArmor_GetArmorFurnitureHandle(ObjectRefHandle*, const Actor&);
 bool TESObjectREFR_ActivateRef(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int, bool, bool, bool);
-void SendAnimObjectEnterEvents_AIProcess_High(Actor&, TESObjectREFR* const&);
+void SendAnimObjectEnterEvents(Actor&, TESObjectREFR* const&);
 void Actor_StopInteractingQuick(Actor*, bool, bool, bool);
 
 inline TESFurniture* GetFurnitureBase(const TESObjectREFR& arObject)
@@ -89,7 +89,7 @@ inline TESFurniture* GetFurnitureBase(const TESObjectREFR& arObject)
 inline bool IsInInteractionSetupQueue(Actor& arActor)
 {
     // Q14: Read the process lists before acquiring the actor handle.
-    const ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_15;
+    const ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ActorHandle hActor;
     const ActorHandle& rHandle = *Actor_GetActorHandle(&arActor, &hActor);
     return ProcessLists_QInInitAnimationPositionQueue(pProcessLists, rHandle);
@@ -137,7 +137,7 @@ bool AIProcess_PerformInstantInteractionAnimationIfQueued(AIProcess* apProcess, 
                                 }
                             }
                             apProcess->pMiddleHigh->queuedModifyInitialAnimationPose = false;
-                            SendAnimObjectEnterEvents_AIProcess_High(arActor, pResolved);
+                            SendAnimObjectEnterEvents(arActor, pResolved);
                         }
                     }
                     if (!bPerformed) {

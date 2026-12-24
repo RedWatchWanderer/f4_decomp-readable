@@ -431,8 +431,8 @@ struct png_struct_def
 #define PNG_CHUNK(b1,b2,b3,b4) (PNG_32b(b1,24) | PNG_32b(b2,16) | PNG_32b(b3,8) | PNG_32b(b4,0))
 #define png_tEXt PNG_CHUNK(116,  69,  88, 116)
 
-// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_write_data_2 PNGARG((png_structp png_ptr,
+// png_write_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_write_data: the shared symbol map does not name it
+PNG_EXTERN void png_write_data PNGARG((png_structp png_ptr,
     png_const_bytep data, png_size_t length));
 
 PNG_EXTERN void png_calculate_crc PNGARG((png_structp png_ptr,
@@ -493,7 +493,7 @@ png_write_chunk_data(png_structp png_ptr, png_const_bytep data,
 
    if (data != NULL && length > 0)
    {
-      png_write_data_2(png_ptr, data, length);
+      png_write_data(png_ptr, data, length);
 
       /* Update the CRC after writing the data,
        * in case that the user I/O routine alters it.
@@ -521,7 +521,7 @@ png_write_chunk_end(png_structp png_ptr)
    /* Write the crc in a single operation */
    png_save_uint_32(buf, png_ptr->crc);
 
-   png_write_data_2(png_ptr, buf, (png_size_t)4);
+   png_write_data(png_ptr, buf, (png_size_t)4);
 }
 
 // src: libpng 1.5.13 pngwutil.c

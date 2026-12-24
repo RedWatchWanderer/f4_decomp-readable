@@ -302,7 +302,7 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const BSPointerHandle* handle, NiPointer<Actor>* out);
 BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 bool MagicItem_IsLoading(MagicItem* spell);
-void* TESObjectREFR_Get3D_void(TESObjectREFR* ref);
+void* TESObjectREFR_Get3D(TESObjectREFR* ref);
 const BSPointerHandle* TESObjectREFR_GetHandle(void* ref, BSPointerHandle* result);
 void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(NiPointer<TESObjectREFR>* caster, NiPointer<TESObjectREFR>* target, unsigned short id, bool applied);
 void ActiveEffect_StopHitEffects(ActiveEffect* effect);
@@ -364,7 +364,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
         if (!effect->GetFlag(16) && !effect->GetFlag(17) && effect->IsNotSuspended())
         {
             bool delayed;
-            if (targetRef && !TESObjectREFR_Get3D_void(targetRef))
+            if (targetRef && !TESObjectREFR_Get3D(targetRef))
             {
                 effect->uiFlags |= 0x20;
                 delayed = true;
@@ -433,7 +433,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             {
                 bool restartHitEffects = TestBit(flags, 6);
                 bool restartSound = TestBit(flags, 5);
-                if ((restartHitEffects || restartSound) && (!targetRef || TESObjectREFR_Get3D_void(targetRef)))
+                if ((restartHitEffects || restartSound) && (!targetRef || TESObjectREFR_Get3D(targetRef)))
                 {
                     if (restartHitEffects)
                     {

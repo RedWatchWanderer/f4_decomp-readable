@@ -362,11 +362,11 @@ void init_DEG_1_BSNavmeshObstacleData()
 namespace ns_init_OBSTACLE_MIN_ANGLE_DELTA {
 extern float DEG_1_BSNavmeshObstacleData;
 extern float real_40a00000;
-extern float OBSTACLE_MIN_ANGLE_DELTA_BSNavmeshObstacleData;
+extern float OBSTACLE_MIN_ANGLE_DELTA;
 
 void init_OBSTACLE_MIN_ANGLE_DELTA()
 {
-	OBSTACLE_MIN_ANGLE_DELTA_BSNavmeshObstacleData = real_40a00000 * DEG_1_BSNavmeshObstacleData;
+	OBSTACLE_MIN_ANGLE_DELTA = real_40a00000 * DEG_1_BSNavmeshObstacleData;
 }
 }   // namespace ns_init_OBSTACLE_MIN_ANGLE_DELTA
 

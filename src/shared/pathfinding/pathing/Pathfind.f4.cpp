@@ -1,17 +1,31 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include <math.h>
-#include "NiPoint3.h"
 #include "BSScrapArray.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
 #include <float.h>
 #include <new>
 #include "Setting.h"
 #include "TESForm.h"
-#include "BSTArray_inst.h"
+#include "BSSpinLock.h"
+#include <xmmintrin.h>
+#include "BSTSingletonSDM.h"
 #include "BSReadWriteLock.h"
+#include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
+#include "NiPointer.h"
+#include "BSTArray_inst.h"
+#include <stddef.h>
+#include <string.h>
+#include "BSPathingLocation.h"
 
 // @f4 0x140768510
 namespace ns_Pathing_GetSelectedDebugRef {
@@ -104,7 +118,7 @@ unsigned int Pathing::GetSelectedDebugRef() const
 }   // namespace ns_Pathing_GetSelectedDebugRef
 
 // @f4 0x140768b50
-namespace ns_Pathing_FindClosestPointOnNavmesh_Pathfind_2 {
+namespace ns_Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter {
 struct NiPoint3 {
     __forceinline NiPoint3& operator=(const NiPoint3& other) {
         x = other.x;
@@ -146,25 +160,25 @@ struct PathQuery {
     uint8_t unk0c[0x24];
 };
 
-void BSPathingLocation_ctor_BSPathingLocation_2(PathQuery* query, void* start, void* end);
+void BSPathingLocation_ctor_BSTSmartPointer(PathQuery* query, void* start, void* end);
 bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(PathQuery* query, void* filter);
-bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(PathQuery* query, NiRefObject** result, uint32_t* extra);
+bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(PathQuery* query, NiRefObject** result, uint32_t* extra);
 void BSPathingLocation_dtor(PathQuery* query);
 
 struct PathFinder {
-    bool Pathing_FindClosestPointOnNavmesh_Pathfind_2(void* end, void* start, void* filter, NiPoint3* point);
+    bool Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* end, void* start, void* filter, NiPoint3* point);
 };
 
 // Finds a point on the path between start and end.
-bool PathFinder::Pathing_FindClosestPointOnNavmesh_Pathfind_2(void* end, void* start, void* filter, NiPoint3* point) {
+bool PathFinder::Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter(void* end, void* start, void* filter, NiPoint3* point) {
     bool found = false;
     PathQuery query;
-    BSPathingLocation_ctor_BSPathingLocation_2(&query, start, end);
+    BSPathingLocation_ctor_BSTSmartPointer(&query, start, end);
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&query, filter)) {
         uint32_t extra;
         NiPointer<NiRefObject> result;
         result.object = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&query, &result.object, &extra)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&query, &result.object, &extra)) {
             *point = query.point;
             found = true;
         }
@@ -172,265 +186,332 @@ bool PathFinder::Pathing_FindClosestPointOnNavmesh_Pathfind_2(void* end, void* s
     BSPathingLocation_dtor(&query);
     return found;
 }
-}   // namespace ns_Pathing_FindClosestPointOnNavmesh_Pathfind_2
+}   // namespace ns_Pathing_FindClosestPointOnNavmesh_FindTriangleForLocationFilter
 
-// @f4 0x140768f60
-namespace ns_Pathing_FindClosePointViaNavMesh {
+// @f4 0x1407692b0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+
 class BSNavmeshInfo;
-class BSPathingCell;
-class BSPathingRequest;
-
-class NiPoint3 {
+class BSPathingCell {
 public:
-  float x, y, z;
-  NiPoint3() throw() {}
-  NiPoint3(float ax, float ay, float az) throw() : x(ax), y(ay), z(az) {}
-  NiPoint3(const NiPoint3 &o) throw() : x(o.x), y(o.y), z(o.z) {}
-  NiPoint3 &operator=(const NiPoint3 &o) throw() {
-    x = o.x;
-    y = o.y;
-    z = o.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &o) const throw() {
-    return NiPoint3(x - o.x, y - o.y, z - o.z);
-  }
-  NiPoint3 operator+(const NiPoint3 &o) const throw() {
-    return NiPoint3(x + o.x, y + o.y, z + o.z);
-  }
-  NiPoint3 operator*(float s) const throw() {
-    return NiPoint3(x * s, y * s, z * s);
-  }
-  NiPoint3 &operator+=(const NiPoint3 &o) throw() {
-    x += o.x;
-    y += o.y;
-    z += o.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float s) throw() {
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-  }
-  float SqrLength() const throw() { return x * x + y * y + z * z; }
-  float Length() const throw() { return sqrtf(x * x + y * y + z * z); }
-  __forceinline float Unitize() throw() {
-    float length = Length();
-    if (length > 1e-6f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      x = 0.0f;
-      y = 0.0f;
-      z = 0.0f;
-      length = 0.0f;
-    }
-    return length;
-  }
+  virtual ~BSPathingCell();
+  long refCount;
 };
 
-extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const class BSNavmesh *) throw();
-
-class BSNavmesh {
+template <class T, class Policy> class BSTSmartPointer {
 public:
-  virtual ~BSNavmesh() throw();
-  void DeleteThis() throw() { delete this; }
-  BSNavmeshInfo *QNavmeshInfo() const throw() { return BSNavmesh_QNavmeshInfo(this); }
-  volatile long refCount;
-  NiPoint3 *vertices;
-  char pad[0x10];
-  struct Triangle {
-    uint16_t vertex[3];
-    char rest[18];
-  } *triangles;
-};
-
-struct BSTSmartPointerIntrusiveRefCount {};
-template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-  T *ptr;
-  BSTSmartPointer() throw() : ptr(0) {}
-  BSTSmartPointer(T *p) throw() : ptr(p) {
+  BSTSmartPointer() : ptr(0) {}
+  BSTSmartPointer(T *p) : ptr(p) {
     if (ptr)
       _InterlockedIncrement(&ptr->refCount);
   }
-  ~BSTSmartPointer() throw() {
-    T *p = ptr;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
-      p->DeleteThis();
+  template <class U> BSTSmartPointer(U *p) {
+    if (p)
+      _InterlockedIncrement(&p->refCount);
+    ptr = p;
   }
-  T *operator->() const throw() { return ptr; }
-  T &operator*() const throw() { return *ptr; }
-  operator T *() const throw() { return ptr; }
+  ~BSTSmartPointer() {
+    T *p = ptr;
+    if (p && !_InterlockedDecrement(&p->refCount))
+      delete p;
+  }
+  T *ptr;
 };
+struct BSTSmartPointerIntrusiveRefCount;
+typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>
+    BSPathingCellPtr;
 
-struct BSFastNavmeshTriHandle {
-  BSNavmesh *navmesh;
-  unsigned short triangle;
-  BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &rhs)
-      : navmesh(rhs.navmesh), triangle(rhs.triangle) {}
-  BSFastNavmeshTriHandle(BSNavmesh *m, unsigned short t)
-      : navmesh(m), triangle(t) {}
-};
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 center;
-  BSFastNavmeshTriLocation(BSNavmesh *p, unsigned short t, const NiPoint3 &pos)
-      : BSFastNavmeshTriHandle(p, t), center(pos) {}
-  BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation &o)
-      : BSFastNavmeshTriHandle(o), center(o.center) {}
-};
-static_assert(sizeof(BSFastNavmeshTriLocation) == 32, "node stride");
-struct BSFastNavmeshEdgeHandle {
-  char edgeData[24];
-};
-struct FindTriangleForLocationFilter {
-  virtual bool Accept() throw();
-  ~FindTriangleForLocationFilter() throw() {}
-  float distance;
-  float height;
-};
-
-struct FindTriangleForLocationTraversableFilter;
-extern void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraversableFilter *,
-                          unsigned char, float, float) throw();
-
-struct FindTriangleForLocationTraversableFilter
-    : FindTriangleForLocationFilter {
-  FindTriangleForLocationTraversableFilter(unsigned char traversal, float a,
-                                           float b) throw();
-  unsigned char flags;
-};
-
+struct FindTriangleForLocationFilter;
+class BSNavmesh;
 class BSPathingLocation {
 public:
-  NiPoint3 Location;
-  void *pNavMesh;
-  void *pNavMeshes;
-  void *spCell;
-  unsigned short usTriangle;
-  unsigned char uiFlags, uiClientData;
+  bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter &);
+  bool GetNavMeshAndTriangle(
+      BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &,
+      unsigned short &) const;
+  BSPathingLocation();
+  BSPathingLocation(const NiPoint3 &arPoint, const BSPathingCellPtr &aspCell);
+  BSPathingLocation &operator=(const BSPathingLocation &arLoc);
+  ~BSPathingLocation();
 
-  BSPathingLocation &operator=(const BSPathingLocation &) throw();
-  ~BSPathingLocation() throw();
+  NiPoint3 Location;
+  const BSNavmeshInfo *pNavMesh;
+  const BSTArray<const BSNavmeshInfo *, BSTArrayHeapAllocator> *pNavMeshes;
+  BSPathingCellPtr spCell;
+  unsigned short usTriangle;
+  unsigned char uiFlags;
+  unsigned char uiClientData;
 };
-extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation *,
-                          FindTriangleForLocationFilter &) throw();
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *,
-                          BSTSmartPointer<BSNavmesh> &,
-                          unsigned short &) throw();
-class BSPathingRequest {
+
+struct BSPathingStart {
+  BSPathingLocation Location;
+  float Tangent;
+  void SetLocation(const BSPathingLocation &arDestination) {
+    unsigned char data = Location.uiClientData;
+    Location = arDestination;
+    Location.uiClientData = data;
+  }
+};
+
+struct BSPathingGoal {
+  NiPoint3 TargetPoint;
+  float fTargetAngleTolerance;
+  BSPathingLocation Location;
+  float fZDelta;
+  float fGoalRadius;
+  float fNormalizedSpeedAtGoal;
+  void SetLocation(const BSPathingLocation &arLoc) {
+    unsigned char data = Location.uiClientData;
+    Location = arLoc;
+    Location.uiClientData = data;
+  }
+};
+
+struct BSPathingActorAttributes {
+  float fRadius;
+  float fHeight;
+  float fFloatHeight;
+  void *spLockData;
+  unsigned uiData;
+  unsigned char ucTraversalFlags;
+};
+
+class __declspec(novtable) BSPathingRequest {
 public:
-  virtual ~BSPathingRequest() throw();
+  virtual ~BSPathingRequest();
+  virtual void CopyTo(BSPathingRequest *) const;
   long refCount;
-  unsigned alignment;
-  BSPathingLocation Start;
-  char startSettings[24];
-  BSPathingLocation Goal;
-  char pathSettings[0xdc - 0x88];
-  unsigned char traversal;
-  char searchParameters[0x140 - 0xdd];
-  void DeleteThis() throw() { delete this; }
+  BSPathingStart Start;
+  BSPathingGoal Goal;
+  unsigned __int64 Restrictions[3];
+  unsigned __int64 SearchParameters[2];
+  BSPathingActorAttributes ActorAttributes;
+  unsigned __int64 ActorAvoidanceParameters[4];
+  void *spDefaultParameters;
+  unsigned __int64 MeanderSettings[3];
+  unsigned __int64 OptionalStartArray[3];
+  bool bShouldMotionCorrectStartIdle;
+  bool bRequiresPathStartIdle;
+  bool bDisablePathEndIdle;
 };
-class PathingRequestClosePoint : public BSPathingRequest {
+
+class __declspec(novtable) PathingRequest : public BSPathingRequest {
 public:
-  char parameters[0x42];
-  bool bUseGoal;
+  PathingRequest();
+  ~PathingRequest();
 };
-class BSScrapArrayAllocator {
+
+class IValidateGoalFunctor {
 public:
-  void *heap;
-  void *data;
-  unsigned capacity;
-  BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
-  void Deallocate();
+  virtual ~IValidateGoalFunctor();
+  long refCount;
 };
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSTArrayBase_dtor(BSTArrayBase *);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                          unsigned, unsigned);
+class __declspec(novtable) PathingRequestClosePoint : public PathingRequest {
+public:
+  PathingRequestClosePoint();
+  BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>
+      spValidGoalFunc;
+  BSPathingLocation MinDistLoc;
+  float fMinDistance;
+  float fMaxDistance;
+  bool bPreferredTrisOnly;
+  bool NonPreferredTrisOnly;
+  bool bStochastic;
+  bool bSucceeded;
+};
+
+class TESObjectREFR;
+class __declspec(novtable) PathingRequestSafeStraightLine
+    : public PathingRequestClosePoint {
+public:
+  PathingRequestSafeStraightLine();
+  TESObjectREFR *pTarget;
+};
+
+template <class T> class BSPathfindingTemporary : public T {
+public:
+  BSPathfindingTemporary() { _InterlockedIncrement(&this->refCount); }
+  virtual ~BSPathfindingTemporary() { _InterlockedDecrement(&this->refCount); }
+};
+
+class BSNavmesh {
+public:
+  virtual ~BSNavmesh();
+  long refCount;
+};
+struct FindTriangleForLocationFilter {
+  virtual ~FindTriangleForLocationFilter() {}
+  char conditions[8];
+};
+struct FindTriangleForLocationTraversableFilter
+    : FindTriangleForLocationFilter {
+  unsigned char ucTraversalFlags;
+  FindTriangleForLocationTraversableFilter(unsigned char, float, float);
+};
+class ExpiredNavmeshesAutoReadLock {
+public:
+  ExpiredNavmeshesAutoReadLock();
+  ~ExpiredNavmeshesAutoReadLock();
+};
+struct BSFastNavmeshEdgeHandle;
+struct BSFastNavmeshTriHandle {
+  BSNavmesh *mesh;
+  unsigned short triangle;
+};
+inline void CopyPoint(NiPoint3 &dest, const NiPoint3 &src) {
+  dest.x = src.x;
+  dest.y = src.y;
+  dest.z = src.z;
+}
+struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
+  NiPoint3 position;
+  BSFastNavmeshTriLocation(BSNavmesh *m, unsigned short t, const NiPoint3 &p) {
+    mesh = m;
+    triangle = t;
+    CopyPoint(position, p);
+  }
+};
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
-  explicit BSScrapArray(unsigned reserve) {
-    BSTArrayBase_ctor(this);
-    size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> f(this);
-    BSTArrayBase_InitialReserve(this, f, reserve, sizeof(T));
-  }
   ~BSScrapArray() {
     if (data) {
       Deallocate();
       size = 0;
     }
-    BSTArrayBase_dtor(this);
   }
-  T &back() { return static_cast<T *>(data)[size - 1]; }
 };
-class NavMeshSearchClosePoint;
-extern void NavMeshSearchClosePoint_ctor(NavMeshSearchClosePoint *);
-extern void NavMeshSearchClosePoint_dtor(NavMeshSearchClosePoint *);
-class NavMeshSearchClosePoint {
+class NavMeshSearchSLPoint {
 public:
-  void *searchState[58];
-  NavMeshSearchClosePoint() { NavMeshSearchClosePoint_ctor(this); }
-  ~NavMeshSearchClosePoint() { NavMeshSearchClosePoint_dtor(this); }
-  bool BuildNodePath(const BSTSmartPointer<PathingRequestClosePoint> &,
-                     const BSFastNavmeshTriLocation &,
-                     BSScrapArray<BSFastNavmeshTriLocation> &,
-                     BSScrapArray<BSFastNavmeshEdgeHandle> &);
+  virtual ~NavMeshSearchSLPoint();
+  char searchState[0x1b8 - 8];
+  NiPoint3 GoalLocation;
+  char searchParameters[0x200 - 0x1c4];
+  NavMeshSearchSLPoint(const PathingRequestSafeStraightLine &,
+                       const BSScrapArray<const BSNavmeshInfo *> &,
+                       const BSScrapArray<BSFastNavmeshEdgeHandle> &);
+  bool FindStraightLinePath(BSFastNavmeshTriLocation &,
+                            BSFastNavmeshTriLocation &);
 };
-extern void BSNavmeshMath_RandomPointOnTriangle(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
-                          NiPoint3 &);
-extern __declspec(thread) unsigned etMemContextS_2;
-struct MemoryContext {
-  unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
-};
-class Pathing {
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
+class BSPathingSolution;
+extern void BSPathingSolution_dtor(BSPathingSolution *);
+class BSPathingSolution {
 public:
-  bool
-  FindClosePointViaNavMesh(const BSTSmartPointer<PathingRequestClosePoint> &,
-                           NiPoint3 *);
-};
-// src: PC_PDB_2019 0x140768f60
-bool Pathing::FindClosePointViaNavMesh(
-    const BSTSmartPointer<PathingRequestClosePoint> &aspRequest,
-    NiPoint3 *apRetPt) {
-  MemoryContext ctx(71);
-  FindTriangleForLocationTraversableFilter filter(aspRequest->traversal, 0.0f,
-                                                  64.0f);
-  if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&aspRequest->Start, filter))
-    return false;
-  BSTSmartPointer<BSNavmesh> spNavMesh;
-  unsigned short stri = 0xffff;
-  if (!BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest->Start, spNavMesh, stri))
-    return false;
-  BSFastNavmeshTriLocation startNode(spNavMesh.ptr, stri,
-                                     aspRequest->Start.Location);
-  NavMeshSearchClosePoint closePointSearch;
-  BSScrapArray<BSFastNavmeshTriLocation> nodes(32);
-  BSScrapArray<BSFastNavmeshEdgeHandle> links(32);
-  if (!closePointSearch.BuildNodePath(aspRequest, startNode, nodes, links))
-    return false;
-  if (aspRequest->bUseGoal) {
-    if ((aspRequest->Goal.uiFlags & 2u) <= 0)
-      *apRetPt = aspRequest->Goal.Location;
-  } else {
-    BSFastNavmeshTriLocation endNode = nodes.back();
-    BSNavmesh::Triangle &tri = endNode.navmesh->triangles[endNode.triangle];
-    NiPoint3 verts[3] = {endNode.navmesh->vertices[tri.vertex[0]],
-                         endNode.navmesh->vertices[tri.vertex[1]],
-                         endNode.navmesh->vertices[tri.vertex[2]]};
-    BSNavmeshMath_RandomPointOnTriangle(verts[0], verts[1], verts[2], *apRetPt);
+  long refCount;
+  char pathNodes[0x90 - 4];
+  struct CurrentNodes {
+    void *buffer;
+    unsigned capacity;
+    unsigned reserved;
+    unsigned size;
+  } CurrentPathingNodes;
+  float fGoalRadius;
+  unsigned pathState;
+  BSPathingSolution();
+  ~BSPathingSolution() { BSPathingSolution_dtor(this); }
+  static void operator delete(void *p) {
+    MemoryManager::Instance().Deallocate(p, false);
   }
+  bool FindPointOnPath(float, float, bool, float &, NiPoint3A &, float) const;
+};
+typedef BSTSmartPointerIntrusiveRefCount Policy;
+class BSPathing {
+public:
+  virtual ~BSPathing();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void GetLoadedMeshes(BSScrapArray<const BSNavmeshInfo *> &);
+  bool Pathfind(const BSTSmartPointer<BSPathingRequest, Policy> &,
+                const BSTSmartPointer<BSPathingSolution, Policy> &);
+};
+class Pathing : public BSPathing {
+public:
+  bool FindClosePointViaNavMesh(
+      const BSTSmartPointer<PathingRequestClosePoint, Policy> &, NiPoint3 *);
+  bool FindSafeStraightLinePathPoint(
+      const BSTSmartPointer<PathingRequestSafeStraightLine, Policy> &,
+      NiPoint3 *, BSTArray<NiPoint3, BSTArrayHeapAllocator> *);
+};
+
+// src: PC_PDB_2019 0x1407692b0
+bool Pathing::FindSafeStraightLinePathPoint(
+    const BSTSmartPointer<PathingRequestSafeStraightLine, Policy> &aspRequest,
+    NiPoint3 *apRetPt,
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> *pDebugPointsArray) {
+  FindTriangleForLocationTraversableFilter filter(
+      aspRequest.ptr->ActorAttributes.ucTraversalFlags, 0.0f, 64.0f);
+  if (!aspRequest.ptr->Start.Location.ResolveToClosestNavmeshAndTriangle(
+          filter))
+    return false;
+  BSTSmartPointer<BSNavmesh, Policy> spstartNavMesh;
+  unsigned short istartTri = 0xffff;
+  if (!aspRequest.ptr->Start.Location.GetNavMeshAndTriangle(spstartNavMesh,
+                                                            istartTri))
+    return false;
+  BSFastNavmeshTriLocation startNode(spstartNavMesh.ptr, istartTri,
+                                     aspRequest.ptr->Start.Location.Location);
+  if (!aspRequest.ptr->Goal.Location.ResolveToClosestNavmeshAndTriangle(filter))
+    return false;
+  BSTSmartPointer<BSNavmesh, Policy> spgoalNavMesh;
+  unsigned short sgoalTri = 0xffff;
+  if (!aspRequest.ptr->Goal.Location.GetNavMeshAndTriangle(spgoalNavMesh,
+                                                           sgoalTri))
+    return false;
+  BSFastNavmeshTriLocation goalNode(spgoalNavMesh.ptr, sgoalTri,
+                                    aspRequest.ptr->Goal.Location.Location);
+  ExpiredNavmeshesAutoReadLock lockNavmeshes;
+  BSScrapArray<const BSNavmeshInfo *> loadedMeshes;
+  GetLoadedMeshes(loadedMeshes);
+  BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
+  NavMeshSearchSLPoint straightLinePointSearch(*aspRequest.ptr, loadedMeshes,
+                                               ignoreBadNodes);
+  if (!straightLinePointSearch.FindStraightLinePath(startNode, goalNode)) {
+    BSPathfindingTemporary<PathingRequest> request;
+    aspRequest.ptr->BSPathingRequest::CopyTo(&request);
+    BSPathfindingTemporary<BSPathingSolution> solution;
+    bool found;
+    {
+      BSTSmartPointer<BSPathingRequest, Policy> requestPtr(&request);
+      BSTSmartPointer<BSPathingSolution, Policy> solutionPtr(
+          static_cast<BSPathingSolution *>(&solution));
+      found = Pathfind(requestPtr, solutionPtr);
+    }
+    if (found) {
+      NiPoint3A retPoint;
+      float fparam;
+      float distance = aspRequest.ptr->fMinDistance;
+      if (solution.FindPointOnPath(float(solution.CurrentPathingNodes.size - 1),
+                                   distance, false, fparam, retPoint, 1.0f)) {
+        if (apRetPt)
+          CopyPoint(*apRetPt, retPoint);
+        return true;
+      }
+      BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
+      aspRequest.ptr->BSPathingRequest::CopyTo(&closePointRequest);
+      closePointRequest.Start.SetLocation(aspRequest.ptr->Goal.Location);
+      closePointRequest.fMinDistance = aspRequest.ptr->fMinDistance;
+      closePointRequest.fMaxDistance = aspRequest.ptr->fMaxDistance;
+      if (FindClosePointViaNavMesh(
+              static_cast<PathingRequestClosePoint *>(&closePointRequest),
+              apRetPt))
+        return true;
+    }
+    return false;
+  }
+  CopyPoint(*apRetPt, straightLinePointSearch.GoalLocation);
   return true;
 }
-}   // namespace ns_Pathing_FindClosePointViaNavMesh
+}   // namespace ns_Pathing_FindSafeStraightLinePathPoint_BSTSmartPointer
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14076ab60
 namespace ns_Pathing_BuildTeleportDoorPath {
@@ -446,12 +527,12 @@ enum DOOR_LOCK_DISPOSITION : int;
 class BSPathingLockData;
 
 enum MEM_CONTEXT { kPathingContext = 0x4a };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 private:
     MEM_CONTEXT previous;
 };
@@ -520,277 +601,6 @@ bool Pathing::BuildTeleportDoorPath(const BSPathingLocation& start, const BSPath
 }
 }   // namespace ns_Pathing_BuildTeleportDoorPath
 
-// @f4 0x14076aea0
-namespace ns_Pathing_BuildLowPath {
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    void Delete() throw() { DeleteThis(); }
-    void IncRefCount() throw() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() throw()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            Delete();
-    }
-};
-
-class NiAVObject;
-
-template <unsigned IndexBits, unsigned AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned handle;
-};
-
-template <class T, class Handle>
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& o) { handle = o.handle; }
-    bool operator==(const BSPointerHandle& o) const { return handle == o.handle; }
-};
-
-class TESForm { public: virtual ~TESForm(); char record[0x18]; };
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
-template <class T>
-class NiPointer {
-public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    NiPointer(const NiPointer& o) throw() : ptr(o.ptr)
-    {
-        if (ptr)
-            ptr->IncRefCount();
-    }
-    ~NiPointer() throw()
-    {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-    void Set(T* value) throw()
-    {
-        T* old = ptr;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            ptr = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
-};
-
-// One slot of the handle manager's table.
-struct HandleEntry {
-    unsigned state;
-    BSHandleRefObject* object;
-};
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-class HandleManager;
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-public:
-    typedef T Object;
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw()
-    {
-        unsigned value = aHandle.handle;
-        if (!value) {
-            spSmartPointerOut.Set(0);
-        } else {
-            unsigned index = value & 0x1fffff;
-            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-            spSmartPointerOut.Set(static_cast<T*>(entry.object));
-            if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
-                spSmartPointerOut.Set(0);
-            }
-        }
-        return spSmartPointerOut.ptr != 0;
-    }
-};
-
-class DoorPointer : public NiPointer<TESObjectREFR> {
-public:
-    DoorPointer(const RefHandle& door) {
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(door, *this);
-    }
-};
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& location) : x(location.x), y(location.y), z(location.z) {}
-};
-class TESWorldSpace;
-class TESObjectCELL;
-class BSPathingCell {};
-class PathingCell : public BSPathingCell {
-public:
-    TESWorldSpace* GetWorldSpace() const;
-    TESObjectCELL* GetInteriorCell() const;
-};
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class Policy> class BSTSmartPointer { public: T* ptr; };
-typedef BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> CellPtr;
-class BSNavmeshInfo {
-public:
-    char connectivity[0x50];
-    CellPtr spCell;
-};
-struct FindTriangleForLocationFilter {
-    void* table;
-    float minDelta, maxDelta;
-};
-extern char FindTriangleForLocationFilterCheckDeltaZ_vftable[], FindTriangleForLocationFilter_vftable[];
-class BSPathingLocation {
-public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    void* pNavMeshes;
-    CellPtr spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-    BSPathingLocation(const NiPoint3&, const CellPtr&);
-    ~BSPathingLocation();
-    const BSNavmeshInfo* GetNavmesh() const { return pNavMesh; }
-    const CellPtr& GetCell() const;
-    bool ResolveNavMeshInfo();
-    bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter&);
-    const BSNavmeshInfo* GetBestNavMeshInfo() const;
-    void SetNavMeshInfo(const BSNavmeshInfo*);
-    void SetTriangleIndex(unsigned short);
-};
-class PathingDoor {
-public:
-    RefHandle QDoor() const;
-};
-class DoorTeleportData;
-extern DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR*);
-extern const NiPoint3& DoorTeleportData_GetTeleportPosition(DoorTeleportData*);
-struct ParentSpaceNode {
-    bool bIsWorldSpace;
-    TESWorldSpace* pWorldSpace;
-    TESObjectCELL* pCell;
-    ParentSpaceNode(bool worldSpace, TESObjectCELL* cell, TESWorldSpace* world)
-        : bIsWorldSpace(worldSpace), pWorldSpace(world), pCell(cell) {}
-};
-struct TeleportLink {
-    TESObjectREFR* pPathNodeDoor;
-    NiPoint3 m_kDestinationPosition;
-    TeleportLink(TESObjectREFR* door, const NiPoint3& position)
-        : pPathNodeDoor(door), m_kDestinationPosition(position) {}
-};
-extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
-template <class T> class PathArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    __forceinline void append(const T& value) {
-        struct Functor { void* table; BSTArrayHeapAllocator* heap; };
-        Functor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this};
-        unsigned index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.table = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != ~0u)
-            new (static_cast<T*>(data) + index) T(value);
-    }
-};
-class TeleportPath {
-public:
-    PathArray<ParentSpaceNode> Spaces;
-    PathArray<TeleportLink> Doors;
-    NiPoint3 Start, End;
-    bool bWorldMapOnly;
-};
-template <class T> struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase {
-    T& operator[](unsigned i) const { return static_cast<T*>(data)[i]; }
-};
-extern void BSTArray_dtor_TESScriptFunctions(ScrapArray<PathingDoor*>*);
-extern void BSTArrayBase_dtor(BSTArrayBase*);
-struct BSScrapNavmeshInfoPath {
-    ScrapArray<const BSNavmeshInfo*> meshes;
-    ScrapArray<PathingDoor*> doors;
-    BSScrapNavmeshInfoPath();
-    ~BSScrapNavmeshInfoPath() {
-        BSTArray_dtor_TESScriptFunctions(&doors);
-        if (meshes.data) {
-            meshes.Deallocate();
-            meshes.size = 0;
-        }
-        BSTArrayBase_dtor(&meshes);
-    }
-};
-class BSPathingLockData;
-class BSPathing {
-public:
-    enum DOOR_LOCK_DISPOSITION { kDefaultLockDisposition };
-    bool BuildNavmeshInfoPathUsingPrecomputedPaths(BSPathingLockData* apActorLockData, const NiPoint3& arStartLocation,
-    const BSNavmeshInfo* apStartMesh, const NiPoint3& arGoalLocation, const BSNavmeshInfo* apGoalMesh,
-    BSScrapNavmeshInfoPath& arOutNavmeshInfoPath, BSPathing::DOOR_LOCK_DISPOSITION aeDoorLockDisposition);
-};
-
-class TeleportDoorSearch {
-public:
-    unsigned __int64 searchState[(0x1d0-8)/8];
-    TeleportDoorSearch();
-    virtual ~TeleportDoorSearch();
-};
-extern bool TeleportDoorSearch_BuildNodePath(TeleportDoorSearch*, const BSPathingLocation&, const BSPathingLocation&,
-    TeleportPath*, int, float, BSPathingLockData*, BSPathing::DOOR_LOCK_DISPOSITION);
-class Pathing : public BSPathing {
-public:
-    bool BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDestination, TeleportPath* apRetPath,
-        BSPathingLockData* apActorLockData, DOOR_LOCK_DISPOSITION aeDoorLockDisp, bool abRunTeleportSearchIfNoNavmeshPath);
-};
-
-// src: PC_PDB_2019 0x14076aea0
-bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDestination, TeleportPath* apRetPath,
-    BSPathingLockData* apActorLockData, DOOR_LOCK_DISPOSITION aeDoorLockDisp, bool abRunTeleportSearchIfNoNavmeshPath) {
-    bool found = false;
-    if (aOrigin.ResolveNavMeshInfo() && aDestination.ResolveNavMeshInfo()) {
-        if (aDestination.usTriangle == 0xffff) {
-            BSPathingLocation scraplocation(aDestination.Location, aDestination.GetCell());
-            FindTriangleForLocationFilter filter = {FindTriangleForLocationFilterCheckDeltaZ_vftable, FLT_MAX, FLT_MAX};
-            if (scraplocation.ResolveToClosestNavmeshAndTriangle(filter)) {
-                aDestination.SetNavMeshInfo(scraplocation.GetBestNavMeshInfo());
-                aDestination.SetTriangleIndex(scraplocation.usTriangle);
-                aDestination.Location.x = scraplocation.Location.x;
-                aDestination.Location.y = scraplocation.Location.y;
-                aDestination.Location.z = scraplocation.Location.z;
-            }
-            filter.table = FindTriangleForLocationFilter_vftable;
-        }
-        BSScrapNavmeshInfoPath infoPath;
-        found = BuildNavmeshInfoPathUsingPrecomputedPaths(apActorLockData, aOrigin.Location, aOrigin.GetNavmesh(),
-            aDestination.Location, aDestination.GetNavmesh(), infoPath, aeDoorLockDisp);
-        if (found) {
-            PathingCell* cell = static_cast<PathingCell*>(infoPath.meshes[0]->spCell.ptr);
-            ParentSpaceNode space(cell->GetWorldSpace() != 0, cell->GetInteriorCell(), cell->GetWorldSpace());
-            apRetPath->Spaces.append(space);
-            for (unsigned i = 0; i < infoPath.doors.size; ++i) {
-                if (infoPath.doors[i]) {
-                    DoorPointer spdoor(infoPath.doors[i]->QDoor());
-                    TeleportLink link(spdoor.ptr, DoorTeleportData_GetTeleportPosition(TESObjectREFR_GetTeleport(spdoor.ptr)));
-                    apRetPath->Doors.append(link);
-                    PathingCell* cell = static_cast<PathingCell*>(infoPath.meshes[i + 1]->spCell.ptr);
-                    ParentSpaceNode nextSpace(cell->GetWorldSpace() != 0, cell->GetInteriorCell(), cell->GetWorldSpace());
-                    apRetPath->Spaces.append(nextSpace);
-                }
-            }
-            apRetPath->Start = aOrigin.Location;
-            apRetPath->End = aDestination.Location;
-        }
-    }
-    if (!found && abRunTeleportSearchIfNoNavmeshPath) {
-        TeleportDoorSearch teleSearch;
-        found = TeleportDoorSearch_BuildNodePath(&teleSearch, aOrigin, aDestination, apRetPath, 0, 0.0f, apActorLockData, aeDoorLockDisp);
-    }
-    return found;
-}
-}   // namespace ns_Pathing_BuildLowPath
-
 // @f4 0x14076b7e0
 namespace ns_Pathing_ComputeLowPathDistance {
 class BSPathingLocation;
@@ -831,11 +641,11 @@ bool Pathing::ComputeLowPathDistance(BSPathingLocation& aStartLocation, BSPathin
 }   // namespace ns_Pathing_ComputeLowPathDistance
 
 // @f4 0x14076bfd0
-namespace ns_Pathing_GetPathingCell_Pathfind {
+namespace ns_Pathing_GetPathingCell_NiPoint3 {
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -903,10 +713,976 @@ bool Pathing::GetPathingCell(const NiPoint3& aLocation, const BSTSmartPointer<BS
     }
     return false;
 }
-}   // namespace ns_Pathing_GetPathingCell_Pathfind
+}   // namespace ns_Pathing_GetPathingCell_NiPoint3
+
+// @f4 0x14076c3b0
+namespace ns_Pathing_GetPathingCell_BGSWorldLocation {
+// src: PC_PDB_2019 0x14076c3b0
+
+// The memory context of the current thread; scopes set it while they run.
+extern __declspec(thread) uint32_t etMemContextS;
+
+// Sets the thread's memory context for the lifetime of the scope.
+class ScopedMemoryContext {
+public:
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
+
+private:
+    uint32_t uiPrevious;
+};
+
+class TESObjectCELL : public TESForm {};
+
+class TESWorldSpace : public TESForm {
+public:
+    static int GetKeyForWorldCoord(const NiPoint3& arCoord);
+};
+
+class BGSWorldLocation {
+public:
+    bool GetCellOrWorld(TESObjectCELL*& arpCell, TESWorldSpace*& arpWorldSpace) const;
+
+    NiPoint3 Point;  // 0x00
+    TESForm* pSpace; // 0x10
+};
+
+// Key of a pathing cell: an exterior is its worldspace's form ID and the cell key of the coordinate, an interior
+// cell is its own form ID (field names are descriptive).
+struct PathingCellInfo {
+    PathingCellInfo() : uiWorldSpaceID(0), uiCellID(0) {}
+
+    uint32_t uiWorldSpaceID;  // 0x00
+    uint32_t uiCellID;        // 0x04
+};
+
+class BSPathingCell;
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefManager>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+};
+
+class Pathing {
+public:
+    bool GetPathingCell(const BGSWorldLocation& arWorldLocation, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell);
+    bool GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell);
+};
+
+bool Pathing::GetPathingCell(const BGSWorldLocation& arWorldLocation, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell) {
+    ScopedMemoryContext kContext(0x47);
+    PathingCellInfo newCellInfo;
+    TESWorldSpace* pworldSpace = nullptr;
+    TESObjectCELL* pcell = nullptr;
+    arWorldLocation.GetCellOrWorld(pcell, pworldSpace);
+    if (pworldSpace) {
+        newCellInfo.uiWorldSpaceID = pworldSpace->iFormID;
+        newCellInfo.uiCellID = TESWorldSpace::GetKeyForWorldCoord(arWorldLocation.Point);
+    } else {
+        newCellInfo.uiCellID = pcell->iFormID;
+    }
+    return GetPathingCell(newCellInfo, aspRetCell);
+}
+}   // namespace ns_Pathing_GetPathingCell_BGSWorldLocation
+
+// @f4 0x14076c470
+namespace ns_Pathing_GetPathingCell_PathingCellInfo {
+// Memory contexts.  src: PDB 1.10.155
+enum MEM_CONTEXT
+{
+    MC_NM_SYSTEM = 0x47,
+};
+
+// The thread's current memory context.  src: PDB 1.10.155
+extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
+
+// The last timer tick, stamped on cache entries.  src: reasoned
+extern unsigned __int64 appTimer_uiLastTime;
+
+// Switches the thread's memory context for its scope.  src: PDB 1.10.155
+struct AutoMemContext
+{
+    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS) { etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+namespace BSCRC32
+{
+    // src: PC_PDB_2019
+    void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiValue, unsigned int auiSeed);
+}
+
+// A cell's identity: its worldspace and cell.  src: PDB 1.10.155
+struct PathingCellInfo
+{
+    unsigned int WorldSpaceID; // 0x0
+    int iCellKey;              // 0x4
+};
+
+// The form in which a cell info reaches the cell constructor.  src: PC_PDB_2019
+struct Position : PathingCellInfo
+{
+};
+
+class BSPathingCell
+{
+public:
+    virtual ~BSPathingCell(); // slot 0
+
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedExchangeAdd(&uiRefCount, -1) - 1; }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&uiRefCount) == 0)
+            delete this;
+    }
+
+    long uiRefCount; // 0x8
+};
+
+class PathingCell : public BSPathingCell
+{
+public:
+    PathingCell(const Position* apPosition); // src: PC_PDB_2019
+
+    PathingCellInfo Info; // 0x10
+};
+
+// Refcount release through BSIntrusiveRefCounted.  src: PDB 1.10.155
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Acquire(T* apObject) { apObject->IncRef(); }
+    static void Release(T* apObject)
+    {
+        if (apObject->DecRef() == 0)
+            delete apObject;
+    }
+};
+
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(nullptr) {}
+    BSTSmartPointer(T* apPtr) : pPtr(apPtr)
+    {
+        if (pPtr)
+            RefManager<T>::Acquire(pPtr);
+    }
+    BSTSmartPointer(const BSTSmartPointer& aOther) : pPtr(aOther.pPtr)
+    {
+        if (pPtr)
+            RefManager<T>::Acquire(pPtr);
+    }
+    template <class U>
+    BSTSmartPointer(const BSTSmartPointer<U, RefManager>& aOther) : pPtr(aOther.pPtr)
+    {
+        if (pPtr)
+            RefManager<T>::Acquire(pPtr);
+    }
+    ~BSTSmartPointer()
+    {
+        T* pObject = pPtr;
+        if (pObject)
+            pObject->DecRefCount();
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& aOther)
+    {
+        T* old = pPtr;
+        T* next = aOther.pPtr;
+        if (next == old) return *this;
+        if (next)
+            RefManager<T>::Acquire(next);
+        pPtr = next;
+        if (old)
+            RefManager<T>::Release(old);
+        return *this;
+    }
+    template <class U>
+    BSTSmartPointer& operator=(const BSTSmartPointer<U, RefManager>& aOther)
+    {
+        T* old = pPtr;
+        T* next = aOther.pPtr;
+        if (next)
+            RefManager<T>::Acquire(next);
+        pPtr = next;
+        if (old)
+            RefManager<T>::Release(old);
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* apPtr)
+    {
+        if (pPtr != apPtr)
+        {
+            T* old = pPtr;
+            if (apPtr)
+                RefManager<T>::Acquire(apPtr);
+            pPtr = apPtr;
+            if (old)
+                RefManager<T>::Release(old);
+        }
+        return *this;
+    }
+
+    T* pPtr; // 0x0
+};
+
+// A key/value pair.  src: PDB 1.10.155
+template <class T0, class T1>
+struct BSTTuple
+{
+    T0 first;  // 0x0
+    T1 second; // 0x8
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    template <class T0, class T1>
+    unsigned int Add(T0 aaFirst, T1 aaSecond); // src: PC_PDB_2019
+};
+
+// One loaded-cell table entry.  src: PDB 1.10.155
+struct LoadedCellEntry
+{
+    PathingCellInfo Key;                                                  // 0x0
+    BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> Value; // 0x8
+    LoadedCellEntry* pNext;                                               // 0x10
+};
+
+// The loaded-cells hash table.  src: PDB 1.10.155
+struct LoadedCellsTable
+{
+    char pad0[0xC];
+    unsigned int uiSize;               // 0xC
+    unsigned int uiFree;               // 0x10
+    unsigned int uiLastFree;           // 0x14
+    LoadedCellEntry* pTerminator;      // 0x18
+    char pad20[8];
+    LoadedCellEntry* pTable;           // 0x28
+};
+
+class Pathing
+{
+public:
+    // src: PC_PDB_2019 0x14076c470
+    bool GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell);
+
+    char pad0[0x88];
+    BSSpinLock CellCacheLock; // 0x88
+    LoadedCellsTable LoadedCells; // 0x90
+    BSTArray<BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> >, BSTArrayHeapAllocator> RecentCells; // 0xC0
+};
+
+// Finds the pathing cell for a cell info, creating and caching it on a miss.  src: PC_PDB_2019 0x14076c470
+static_assert(sizeof(PathingCellInfo)==8,"cell key");
+static_assert(offsetof(PathingCell,Info)==0x10,"cell info");
+static_assert(sizeof(PathingCell)==0x18,"cell allocation");
+static_assert(sizeof(LoadedCellEntry)==0x18,"bucket stride");
+static_assert(offsetof(LoadedCellEntry,Value)==8,"cell");
+static_assert(offsetof(LoadedCellEntry,pNext)==0x10,"chain");
+static_assert(offsetof(Pathing,CellCacheLock)==0x88,"lock");
+static_assert(offsetof(Pathing,LoadedCells)+offsetof(LoadedCellsTable,uiSize)==0x9c,"size");
+static_assert(offsetof(Pathing,LoadedCells)+offsetof(LoadedCellsTable,pTerminator)==0xa8,"end");
+static_assert(offsetof(Pathing,LoadedCells)+offsetof(LoadedCellsTable,pTable)==0xb8,"buckets");
+static_assert(offsetof(Pathing,RecentCells)==0xc0,"recent");
+bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell)
+{
+    AutoMemContext memContext(MC_NM_SYSTEM);
+    BSAutoLock<BSSpinLock> cellCacheLock(CellCacheLock);
+    BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
+
+    unsigned int uiCRC;
+    BSCRC32::GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&arCellInfo), 0);
+
+    LoadedCellEntry* pFoundEntry = nullptr;
+    LoadedCellEntry* pTable = LoadedCells.pTable;
+    if (pTable != nullptr)
+    {
+        LoadedCellEntry* pEntry = &pTable[uiCRC & (LoadedCells.uiSize - 1)];
+        if (pEntry != nullptr && pEntry->pNext != nullptr)
+        {
+            do
+            {
+                if (pEntry->Key.WorldSpaceID == arCellInfo.WorldSpaceID && pEntry->Key.iCellKey == arCellInfo.iCellKey)
+                {
+                    pFoundEntry = pEntry;
+                    break;
+                }
+                pEntry = pEntry->pNext;
+            } while (pEntry && pEntry != LoadedCells.pTerminator);
+        }
+    }
+
+    bool found = pFoundEntry != nullptr;
+
+    if (found)
+    {
+        if (pFoundEntry->Value.pPtr)
+            spCell = pFoundEntry->Value;
+    }
+    if (!found)
+    {
+        typedef BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> > RecentEntry;
+
+        unsigned __int64 uiOldestTime = -1;
+        auto& recent = RecentCells;
+        unsigned int uiOldestIndex = -1;
+        unsigned int uiFoundIndex = -1;
+
+        unsigned int uiSize = recent.size;
+        for (unsigned int uiIndex = 0; uiIndex < uiSize; ++uiIndex)
+        {
+            if (uiFoundIndex != -1)
+                break;
+            RecentEntry& arEntry = static_cast<RecentEntry*>(recent.data)[uiIndex];
+            PathingCell* pCell = arEntry.second.pPtr;
+            if (pCell->Info.WorldSpaceID == arCellInfo.WorldSpaceID && pCell->Info.iCellKey == arCellInfo.iCellKey)
+            {
+                uiFoundIndex = uiIndex;
+                uiOldestIndex = -1;
+            }
+            else if (arEntry.first < uiOldestTime)
+            {
+                uiOldestTime = arEntry.first;
+                uiOldestIndex = uiIndex;
+            }
+        }
+
+        unsigned __int64 uiLastTime = appTimer_uiLastTime;
+        if (uiFoundIndex != -1)
+        {
+            static_cast<RecentEntry*>(recent.data)[uiFoundIndex].first = uiLastTime;
+            if (static_cast<RecentEntry*>(recent.data)[uiFoundIndex].second.pPtr)
+                spCell = static_cast<RecentEntry*>(recent.data)[uiFoundIndex].second;
+        }
+        else
+        {
+            void* pMemory = MemoryManager::Instance().Allocate(0x18, 0, false);
+            if (pMemory != nullptr)
+            {
+                PathingCell* pNewCell = new (pMemory) PathingCell(static_cast<const Position*>(&arCellInfo));
+                if (pNewCell != nullptr)
+                    spCell = pNewCell;
+            }
+
+            if (RecentCells.size >= 0x20)
+            {
+                static_cast<RecentEntry*>(recent.data)[uiOldestIndex].first = uiLastTime;
+                static_cast<RecentEntry*>(recent.data)[uiOldestIndex].second = spCell;
+            }
+            else
+            {
+                recent.Add(uiLastTime, spCell);
+            }
+        }
+    }
+
+    aspRetCell = spCell;
+    return aspRetCell.pPtr != nullptr;
+}
+}   // namespace ns_Pathing_GetPathingCell_PathingCellInfo
+
+// @f4 0x14076c9e0
+namespace ns_Pathing_GetPathingDoorRefrAngle {
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
+
+class TESFileArray;
+class TESForm : public BaseFormComponent {
+public:
+    const TESFileArray* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+};
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
+protected:
+    long refCount;
+};
+
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+
+template <class Event> class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class Event> class BSTEventSource {
+    BSSpinLock lock;
+    BSTArray<BSTEventSink<Event>*> sinks;
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
+    uint8_t notifying;
+};
+
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { struct Event; }
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+class IAnimationGraphManagerHolder { protected: virtual ~IAnimationGraphManagerHolder(); };
+class IKeywordFormBase { public: virtual ~IKeywordFormBase(); };
+class ActorValueOwner { public: virtual ~ActorValueOwner(); };
+
+class NiPoint3A {
+    __m128 value;
+public:
+    const NiPoint3A& operator=(const NiPoint3A& rhs) {
+        value = rhs.value;
+        return *this;
+    }
+};
+
+class TESBoundObject : public TESForm {};
+class TESObjectCELL;
+class NiAVObject;
+struct OBJ_REFR {
+    NiPoint3A angle;
+    NiPoint3A location;
+    TESBoundObject* objectReference;
+};
+
+// The base offsets are present in RTTI. The reference constructor at
+// 0x1403eb590 initializes the event source before pParentCell and data.
+class TESObjectREFR : public TESForm, public BSHandleRefObject,
+    public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
+    public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
+    public IKeywordFormBase, public ActorValueOwner, public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    static TESObjectREFR* FindReferenceFor3D(NiAVObject* object);
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+    T* pPtr;
+public:
+    T* get() const { return pPtr; }
+};
+
+template <class T> class NiPointer {
+    T* pPtr;
+public:
+    NiPointer() : pPtr(0) {}
+    ~NiPointer() { if (pPtr) pPtr->DecRefCount(); }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    NiPointer(const NiPointer& other) : pPtr(other.pPtr) {
+        if (pPtr)
+            pPtr->IncRefCount();
+    }
+private:
+    NiPointer& operator=(const NiPointer&);
+};
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+    uint32_t bits;
+public:
+    BSUntypedPointerHandle() : bits(0) {}
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
+    Handle handle;
+public:
+    NiPointer<T> get() const;
+};
+
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& result);
+};
+
+template <class T, class Handle>
+NiPointer<T> BSPointerHandle<T, Handle>::get() const
+{
+    NiPointer<T> result;
+    BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(*this, result);
+    return result;
+}
+
+struct BSIntrusiveRefCounted { long refCount; };
+class BSPathingDoor : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSPathingDoor();
+};
+class PathingDoor : public BSPathingDoor {
+public:
+    BSPointerHandle<TESObjectREFR> QDoor() const;
+};
+
+class Pathing {
+public:
+    virtual bool GetPathingDoorRefrAngle(const BSTSmartPointer<BSPathingDoor>& door, NiPoint3A& angle);
+};
+
+// src: PC_PDB_2019 0x14076c9e0
+bool Pathing::GetPathingDoorRefrAngle(const BSTSmartPointer<BSPathingDoor>& door, NiPoint3A& angle)
+{
+    bool found = false;
+    NiPointer<TESObjectREFR> reference = static_cast<PathingDoor*>(door.get())->QDoor().get();
+    if (reference.get()) {
+        angle = reference->data.angle;
+        found = true;
+    }
+    return found;
+}
+}   // namespace ns_Pathing_GetPathingDoorRefrAngle
+
+// @f4 0x14076cc70
+#pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_Pathing_ProcessEvent {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+
+namespace BSCRC32 {
+    void GenerateCRC(unsigned int& auiCRC, uint64_t auiVal, unsigned int auiSize);
+}
+
+enum BSEventNotifyControl {
+    kContinue = 0,
+    kStop = 1
+};
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount {
+    static void Acquire(T* apPtr) { apPtr->IncRefCount(); }
+    static void Release(T* apPtr) { apPtr->DecRefCount(); }
+};
+
+template <class T, template <class> class RefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() {
+        if (pPtr) {
+            RefCount<T>::Release(pPtr);
+        }
+    }
+    BSTSmartPointer& operator=(T* apPtr) {
+        T* pOld = pPtr;
+        if (apPtr != pOld) {
+            if (apPtr) {
+                RefCount<T>::Acquire(apPtr);
+            }
+            pPtr = apPtr;
+            if (pOld) {
+                RefCount<T>::Release(pOld);
+            }
+        }
+        return *this;
+    }
+    BSTSmartPointer(const BSTSmartPointer& arPointer) : pPtr(arPointer.pPtr) {
+        if (pPtr) {
+            RefCount<T>::Acquire(pPtr);
+        }
+    }
+    BSTSmartPointer& operator=(const BSTSmartPointer& arPointer) {
+        if (pPtr != arPointer.pPtr) {
+            BSTSmartPointer kCopy(arPointer);
+            T* pOld = pPtr;
+            pPtr = kCopy.pPtr;
+            kCopy.pPtr = pOld;
+        }
+        return *this;
+    }
+
+    T* pPtr;
+};
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+};
+
+struct PathingCellInfo {
+    PathingCellInfo() : WorldSpaceID(0), iCellKey(0) {}
+
+    unsigned int WorldSpaceID;
+    int iCellKey;
+
+    bool operator==(const PathingCellInfo& arOther) const {
+        return WorldSpaceID == arOther.WorldSpaceID && iCellKey == arOther.iCellKey;
+    }
+};
+
+// src: PC_PDB_2019 0x1400030d0
+void* AllocateDefaultAlignedBytes(size_t size);
+
+class BSPathingCell : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSPathingCell();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount() {
+        if (DecRef() == 0) {
+            delete this;
+        }
+    }
+};
+
+class PathingCell : public BSPathingCell {
+public:
+    // Q14: the allocator returns null on failure and the constructor is skipped.
+    static void* operator new(size_t size) throw() { return AllocateDefaultAlignedBytes(size); }
+    PathingCell(const PathingCellInfo& arInfo);
+
+    PathingCellInfo Info;
+};
+
+template <class Key, class Value>
+struct BSTScatterTableDefaultKVStorage {
+    Key key;
+    Value value;
+};
+
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {
+    static unsigned int Hash(const Key& arKey) {
+        unsigned int crc;
+        BSCRC32::GenerateCRC(crc, *reinterpret_cast<const uint64_t*>(&arKey), 0);
+        return crc;
+    }
+};
+
+template <class Key, class Value, template <class, class> class Storage>
+struct BSTScatterTableEntry : public Storage<Key, Value> {
+    BSTScatterTableEntry(const Key& arKey, const Value& arValue, BSTScatterTableEntry* apNext) : pNext(apNext) {
+        this->key = arKey;
+        this->value = arValue;
+    }
+    BSTScatterTableEntry* pNext;
+};
+
+template <class T>
+struct BSTScatterTableHeapAllocator {};
+
+template <class Key, class Value, template <class, class> class Storage, class HashPolicy, class Allocator, int N>
+struct BSTScatterTableTraits {
+    typedef Key key_type;
+    typedef Value mapped_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef HashPolicy hash_policy;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::mapped_type mapped_type;
+    typedef typename Traits::entry_type entry_type;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(mapped_type&) const {}
+    };
+    struct AlwaysMatchFunctor {};
+
+    entry_type* GetNewEntry(entry_type* apEntries);
+
+    template <class Functor>
+    bool SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& arKey, const mapped_type& arVal, Functor& arFunctor)
+    {
+        if (!apEntries) {
+            return false;
+        }
+        entry_type* pEntry = &apEntries[auiHash & (uiCapacity - 1)];
+        if (!pEntry->pNext) {
+            new (pEntry) entry_type(arKey, arVal, pSentinel);
+            --uiFree;
+            return true;
+        }
+        for (entry_type* pIter = pEntry; pIter != pSentinel; pIter = pIter->pNext) {
+            if (pIter->key == arKey) {
+                arFunctor(pIter->value);
+                pIter->value = arVal;
+                return true;
+            }
+        }
+        entry_type* pFree = GetNewEntry(apEntries);
+        if (!pFree) {
+            return false;
+        }
+        entry_type* pHome = &apEntries[Traits::hash_policy::Hash(pEntry->key) & (uiCapacity - 1)];
+        if (pHome == pEntry) {
+            new (pFree) entry_type(arKey, arVal, pEntry->pNext);
+            pEntry->pNext = pFree;
+        } else {
+            entry_type* pPrev = pHome;
+            while (pPrev->pNext != pEntry) {
+                pPrev = pPrev->pNext;
+            }
+            memcpy_s(pFree, sizeof(entry_type), pEntry, sizeof(entry_type));
+            pPrev->pNext = pFree;
+            new (pEntry) entry_type(arKey, arVal, pSentinel);
+        }
+        return true;
+    }
+
+    template <class Functor>
+    bool ConditionalRemoveAt(entry_type* apEntries, unsigned int auiHash, const key_type& arKey, Functor& arFunctor);
+
+    uint32_t uiReserved;
+    uint32_t uiCapacity;
+    uint32_t uiFree;
+    uint32_t uiFreeIndex;
+    entry_type* pSentinel;
+    uint64_t uiAllocatorReserved;
+    entry_type* pEntries;
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+    typedef typename Kernel::key_type key_type;
+    typedef typename Kernel::mapped_type mapped_type;
+
+    // Q14: the map wrapper hashes the key and passes the hash in.
+    __forceinline void SetAt(unsigned int auiHash, const key_type& arKey, const mapped_type& arVal) {
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->pEntries, auiHash, arKey, arVal, functor)) {
+            Rehash();
+        }
+    }
+    bool RemoveAt(const key_type& arKey) {
+        unsigned int uiHash = Traits::hash_policy::Hash(arKey);
+        typename Kernel::AlwaysMatchFunctor functor;
+        return Kernel::ConditionalRemoveAt(this->pEntries, uiHash, arKey, functor);
+    }
+private:
+    void Rehash();
+};
+
+struct BSTScatterTableHeader {
+    uint64_t uiReserved;
+};
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable : public BSTScatterTableHeader, public BSTScatterTableBase<
+    BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<Key>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> >
+{
+};
+
+template <class Key, class Value, template <class, class> class Table>
+class BSTHashMap : public Table<Key, Value>
+{
+public:
+    __forceinline void SetAt(const Key& arKey, const Value& arVal) {
+        Table<Key, Value>::SetAt(BSTScatterTableDefaultHashPolicy<Key>::Hash(arKey), arKey, arVal);
+    }
+};
+
+class TESWorldSpace : public TESForm {};
+
+class TESFullName : public BaseFormComponent {
+public:
+    BSFixedString strFullName;
+};
+
+class ExtraDataList;
+class TESObjectLAND;
+class NavMeshArray;
+class TESObjectREFR;
+class BGSWaterAutoWater;
+
+class TESObjectCELL : public TESForm, public TESFullName {
+public:
+    void GetDataXandY(int& arX, int& arY) const;
+
+    BSSpinLock GrassCreateLock;
+    BSSpinLock GrassTaskLock;
+    unsigned short sCellFlags;
+    unsigned short sCellGameFlags;
+    unsigned char cCellState;
+    bool bAutoWaterLoaded;
+    bool bCellDetached;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+    void* pCellData;
+    TESObjectLAND* pCellLand;
+    float fWaterHeight;
+    NavMeshArray* pNavMeshes;
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
+    BSTSmartPointer<BGSWaterAutoWater, BSTSmartPointerIntrusiveRefCount> spAutoWater;
+    BSTHashMap<uint64_t, BSTSmartPointer<BGSWaterAutoWater, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> WaterSet;
+    BSSpinLock kSpinLock;
+    TESWorldSpace* pWorldSpace;
+};
+
+struct CellAttachDetachEvent {
+    enum EVENT_TYPE {
+        kAttach = 1,
+        kDetach = 2
+    };
+    TESObjectCELL& rCell;
+    EVENT_TYPE eType;
+};
+
+class BSNavmesh;
+class MovementArbitrationVectorAdd;
+class MovementArbitrationAverageFloat;
+class MovementArbitrationMaxWeightPoint;
+class MovementArbitrationMaxWeightParameters;
+class MovementMessageBlocked;
+class IMovementPlayIdleResult;
+class BSPathingSolution;
+
+struct FindTriangleForLocationFilterCheckDeltaZ {
+    virtual ~FindTriangleForLocationFilterCheckDeltaZ();
+    float fMaxDeltaZ;
+};
+
+class BSPathing {
+public:
+    virtual ~BSPathing();
+
+    FindTriangleForLocationFilterCheckDeltaZ DefaultTriangleFilter;
+    BSTArray<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> ExpiredNavmeshArray;
+    BSReadWriteLock ExpiredNavmeshLock;
+};
+
+class BSPathingCellManager {
+public:
+    virtual ~BSPathingCellManager();
+};
+
+class MovementManager {
+public:
+    BSTSmartPointer<MovementArbitrationVectorAdd, BSTSmartPointerIntrusiveRefCount> spVectorAdd;
+    BSTSmartPointer<MovementArbitrationAverageFloat, BSTSmartPointerIntrusiveRefCount> spFloatAverage;
+    BSTSmartPointer<MovementArbitrationMaxWeightPoint, BSTSmartPointerIntrusiveRefCount> spVectorMaxWeight;
+    BSTSmartPointer<MovementArbitrationMaxWeightParameters, BSTSmartPointerIntrusiveRefCount> spParametersMaxWeight;
+    BSTSmartPointer<MovementMessageBlocked, BSTSmartPointerIntrusiveRefCount> spMovementBlockedMessage;
+    BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> spNullPlayIdleResult;
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spEmptySolution;
+};
+
+void BSTArray_RemoveFast_PathingCell(void* apArray, unsigned int auiIndex, unsigned int auiCount);
+
+namespace {
+    struct FindCellByInfoFunctor {
+        bool operator()(const BSTTuple<uint64_t, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> >& arItem, const PathingCellInfo& arInfo) const {
+            return arItem.second.pPtr->Info == arInfo;
+        }
+    };
+}
+
+// The game keeps an out-of-line copy of this template (0x14076e210) and inlines it here.
+template <class T, class Functor, class Allocator, class Key>
+unsigned int Find(const BSTArray<T, Allocator>& arArray, const Key& arKey, unsigned int auiStart, const Functor& arFunctor)
+{
+    unsigned int uiIndex = static_cast<unsigned int>(-1);
+    for (unsigned int i = auiStart; i < arArray.size && uiIndex == static_cast<unsigned int>(-1); ++i) {
+        if (arFunctor(static_cast<const T*>(arArray.QBuffer())[i], arKey)) {
+            uiIndex = i;
+        }
+    }
+    return uiIndex;
+}
+
+template <class T> class BSTEventSource;
+
+// Q14: the shared sink declares only its destructor; the event slot is declared here.
+struct CellEventSink : BSTEventSink<CellAttachDetachEvent> {
+    virtual BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent&, BSTEventSource<CellAttachDetachEvent>*) = 0;
+};
+
+typedef BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> PathingCellPtr;
+typedef BSTTuple<uint64_t, PathingCellPtr> RecentCell;
+
+class Pathing :
+    public BSPathing,
+    public BSPathingCellManager,
+    public CellEventSink,
+    public BSTSingletonSDM<Pathing, BSTSingletonSDMOpStaticBuffer>,
+    public MovementManager
+{
+public:
+    BSSpinLock CellCacheLock;
+    BSTHashMap<PathingCellInfo, PathingCellPtr, BSTDefaultScatterTable> LoadedCells;
+    BSTArray<RecentCell, BSTArrayHeapAllocator> RecentCells;
+
+private:
+    virtual BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent& arEvent, BSTEventSource<CellAttachDetachEvent>*) override;
+};
+
+static_assert(sizeof(Pathing) == 216, "Pathing");
+static_assert(offsetof(Pathing, CellCacheLock) == 136, "CellCacheLock");
+static_assert(offsetof(Pathing, LoadedCells) == 144, "LoadedCells");
+static_assert(offsetof(Pathing, RecentCells) == 192, "RecentCells");
+static_assert(sizeof(TESObjectCELL) >= 208 && offsetof(TESObjectCELL, pWorldSpace) == 200, "pWorldSpace");
+static_assert(offsetof(TESObjectCELL, sCellFlags) == 64, "sCellFlags");
+static_assert(offsetof(PathingCell, Info) == 16 && sizeof(PathingCell) == 24, "PathingCell");
+// src: PC_PDB_2019 0x14076cc70
+BSEventNotifyControl Pathing::ProcessEvent(const CellAttachDetachEvent& arEvent, BSTEventSource<CellAttachDetachEvent>*)
+{
+    BSAutoLock<BSSpinLock> lock(CellCacheLock);
+    if ((static_cast<uint8_t>(arEvent.rCell.iFormFlags >> 13) & 1) || (arEvent.eType != CellAttachDetachEvent::kAttach && arEvent.eType != CellAttachDetachEvent::kDetach)) {
+        return kContinue;
+    }
+
+    PathingCellInfo cellInfo;
+    if (!(arEvent.rCell.sCellFlags & 1) && arEvent.rCell.pWorldSpace) {
+        cellInfo.WorldSpaceID = arEvent.rCell.pWorldSpace->iFormID;
+        int icellx, icelly;
+        arEvent.rCell.GetDataXandY(icellx, icelly);
+        cellInfo.iCellKey = (static_cast<int16_t>(icellx) << 16) | static_cast<uint16_t>(icelly);
+    } else {
+        cellInfo.WorldSpaceID = 0;
+        cellInfo.iCellKey = static_cast<int32_t>(arEvent.rCell.iFormID);
+    }
+
+    if (arEvent.eType == CellAttachDetachEvent::kAttach) {
+        PathingCellPtr spcell;
+        unsigned int uiIndex = Find(RecentCells, cellInfo, 0, FindCellByInfoFunctor());
+        if (uiIndex != static_cast<unsigned int>(-1)) {
+            spcell = static_cast<RecentCell*>(RecentCells.QBuffer())[uiIndex].second;
+            BSTArray_RemoveFast_PathingCell(&RecentCells, uiIndex, 1);
+        } else {
+            spcell = new PathingCell(cellInfo);
+        }
+
+        LoadedCells.SetAt(cellInfo, spcell);
+    } else {
+        LoadedCells.RemoveAt(cellInfo);
+    }
+
+    return kContinue;
+}
+}   // namespace ns_Pathing_ProcessEvent
+#pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x14076d890
-namespace ns_BSTObjectArena_Add_Pathfind {
+namespace ns_BSTObjectArena_Add_BSNavmesh_NavMesh {
 class BSIntrusiveRefCounted {
 public:
     volatile long uiRefCount;
@@ -1000,10 +1776,10 @@ unsigned int BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc
         new (memory) BSTSmartPointer<BSNavmesh>(aP0);
     return Size - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_Pathfind
+}   // namespace ns_BSTObjectArena_Add_BSNavmesh_NavMesh
 
 // @f4 0x14076df00
-namespace ns_BSTArray_ConstructItems_u_int_u_int_PathingCoverLocation {
+namespace ns_BSTArray_ConstructItems_PathingCoverLocation {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -1056,10 +1832,309 @@ void BSTArray<PathingCoverLocation, BSScrapArrayAllocator>::ConstructItems<const
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) PathingCoverLocation(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_PathingCoverLocation
+}   // namespace ns_BSTArray_ConstructItems_PathingCoverLocation
+
+// @f4 0x14076f4b0
+#pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_FindNavmeshesForLocation_BSTObjectArena {
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class BSPathingCell : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSPathingCell();
+};
+class PathingCell : public BSPathingCell {};
+class BSPathing;
+class TESWorldSpace;
+class NavMeshArray;
+class TESObjectCELL : public TESForm {
+public:
+    void *fullNameTable;
+    const char *fullName;
+    BSSpinLock GrassCreateLock, GrassTaskLock;
+    unsigned short sCellFlags, sCellGameFlags;
+    unsigned char cCellState;
+    bool bAutoWaterLoaded, bCellDetached;
+    void *spExtraList;
+    void *pCellData;
+    class TESObjectLAND *pCellLand;
+    float fWaterHeight;
+    NavMeshArray *pNavMeshes;
+    BSTArray<class TESObjectREFR *, BSTArrayHeapAllocator> ReferencesA;
+    void *spAutoWater;
+    unsigned char WaterSet[48];
+    BSSpinLock kSpinLock;
+    TESWorldSpace *pWorldSpace;
+
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
+};
+
+class BSNavmesh : public BSIntrusiveRefCounted {
+public:
+    virtual ~BSNavmesh();
+    long *refs() { return reinterpret_cast<long *>(&uiRefCount); }
+};
+class TESChildCell {
+public:
+    virtual ~TESChildCell();
+};
+class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
+public:
+    virtual ~NavMesh();
+    bool deleted() const { return ((iFormFlags >> 5) & 1) != 0; }
+};
+
+template<class T, template<class> class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    T *pPtr;
+    explicit BSTSmartPointer(T *ptr) : pPtr(ptr) { Acquire(ptr); }
+    BSTSmartPointer() : pPtr(0) {}
+    static void Acquire(T *ptr) {
+        if (ptr) _InterlockedIncrement(ptr->refs());
+    }
+    BSTSmartPointer(const BSTSmartPointer &other) : pPtr(other.pPtr) {
+        Acquire(other.pPtr);
+    }
+    template<class U> explicit BSTSmartPointer(const BSTSmartPointer<U> &other) : pPtr(other.pPtr) {
+        if (other.pPtr) _InterlockedIncrement(other.pPtr->refs());
+    }
+    ~BSTSmartPointer() {
+        T *ptr = pPtr;
+        if (ptr && ptr->DecRef() == 0) delete ptr;
+    }
+    T *operator->() const { return pPtr; }
+    bool operator==(const BSTSmartPointer &other) const { return pPtr == other.pPtr; }
+};
+typedef BSTSmartPointer<BSNavmesh> MeshPtr;
+typedef BSTSmartPointer<BSPathingCell> CellPtr;
+
+extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
+extern const float CELL_WIDTH_FLOAT;
+extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
+struct NavMeshReadLock {
+    NavMeshReadLock() { NavMeshArray_ArrayAccessLock.LockForRead(); }
+    ~NavMeshReadLock() { NavMeshArray_ArrayAccessLock.UnlockRead(); }
+};
+class NavMeshArray {
+public:
+    BSTArray<BSTSmartPointer<NavMesh>, BSTArrayHeapAllocator> NavMeshes;
+    __forceinline BSTSmartPointer<NavMesh> operator[](unsigned i) const {
+        NavMeshReadLock lock;
+        if (i >= NavMeshes.size) return BSTSmartPointer<NavMesh>();
+        return static_cast<BSTSmartPointer<NavMesh> *>(NavMeshes.data)[i];
+    }
+};
+
+class BSNavmeshInfo {
+public:
+    unsigned NavMeshID;
+    NiPoint3 ApproxLocation;
+    void *pConnectedDoorsA;
+    unsigned *pAdjacentMeshesA;
+    BSTArray<unsigned, BSTArrayHeapAllocator> AdjacentDynamicMeshesA;
+    unsigned short usConnectedDoorCount, usAdjacentMeshCount;
+
+    unsigned short Count() const {
+        return static_cast<unsigned short>(usAdjacentMeshCount + AdjacentDynamicMeshesA.size);
+    }
+    unsigned GetAdjacentMesh(unsigned short index) const {
+        unsigned id = 0;
+        if (index < usAdjacentMeshCount) {
+            if (pAdjacentMeshesA) id = pAdjacentMeshesA[index];
+        } else {
+            index -= usAdjacentMeshCount;
+            if (index < AdjacentDynamicMeshesA.size)
+                id = static_cast<unsigned *>(AdjacentDynamicMeshesA.data)[index];
+        }
+        return id;
+    }
+};
+class BSNavmeshInfoMap {
+public:
+    virtual ~BSNavmeshInfoMap();
+    virtual void UnknownSlot1();
+    virtual BSNavmeshInfo *GetNavMeshInfo(unsigned id);
+};
+extern BSNavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+
+extern const CellPtr &BSPathingLocation_GetCell(const BSPathingLocation *self);
+extern TESObjectCELL *PathingCell_GetCell(const PathingCell *self);
+extern void TESObjectCELL_GetDataXandY(const TESObjectCELL *self, int &arX, int &arY);
+extern bool BSPathing_DoAABBsOverlap(const BSPathing *self, const NiPoint3 &bound1Min, const NiPoint3 &bound1Max,
+                          const NiPoint3 &bound2Min, const NiPoint3 &bound2Max);
+extern TESWorldSpace *TESObjectCELL_GetWorldSpace(const TESObjectCELL *self);
+extern TESObjectCELL *TESWorldSpace_GetCellFromKey(const TESWorldSpace *self, unsigned auiKey);
+extern NavMeshArray *TESObjectCELL_GetNavMeshArray(TESObjectCELL *self);
+extern bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation *self);
+extern bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLocation *self, MeshPtr &arRetNavMesh);
+extern BSNavmeshInfo *BSNavmesh_QNavmeshInfo(const BSNavmesh *self);
+extern bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo *self, MeshPtr &aReturnNavMeshPtr);
+// Returns the address of spParentCell, which the caller dereferences before GetCell.
+extern const CellPtr &BSNavmesh_QParentCell(const BSNavmesh *self);
+extern bool BSNavmesh_GetBounds(const BSNavmesh *self, NiPoint3 &aRetMin, NiPoint3 &aRetMax);
+
+class CellList : public BSTArray<TESObjectCELL *, BSScrapArrayAllocator> {
+    typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> Functor;
+public:
+    CellList() { InitialReserve(Functor(this), 25, sizeof(TESObjectCELL *)); }
+    ~CellList() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+    TESObjectCELL *operator[](unsigned i) const {
+        return static_cast<TESObjectCELL **>(data)[i];
+    }
+    void Add(TESObjectCELL *cell) {
+        unsigned index = AddUninitialized(Functor(this), capacity, sizeof(cell));
+        new (static_cast<TESObjectCELL **>(data) + index) TESObjectCELL *(cell);
+    }
+};
+
+struct BSTObjectArenaScrapAlloc { ScrapHeap *pScrapHeap; };
+template<class T, class Allocator, unsigned N>
+class BSTObjectArena : public Allocator {
+    struct Page { T entries[N]; Page *next; };
+    Page *pHead, **ppTail, *pCurr, *pAvail;
+    T *pCurrAddPos, *pCurrHeadPos;
+    void *Reserve();
+public:
+    unsigned Size;
+    struct iterator {
+        T *pos;
+        Page *page;
+        iterator(T *p, Page *b) : pos(p), page(b) {}
+        iterator(const iterator &it) : pos(it.pos), page(it.page) {}
+        T &operator*() const { return *pos; }
+        bool operator!=(const iterator &it) const { return pos != it.pos; }
+        iterator &operator++() {
+            if (++pos >= page->entries + N) {
+                page = page->next;
+                if (page) pos = page->entries;
+            }
+            return *this;
+        }
+    };
+    iterator begin() const {
+        return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead ? pCurrHeadPos : 0, pHead);
+    }
+    iterator end() const {
+        T *p = pCurrAddPos;
+        if (pCurr && p >= pCurr->entries + N && pCurr->next)
+            p = pCurr->next->entries;
+        return iterator(p, 0);
+    }
+    template<class U> unsigned Add(const U &item) {
+        new (Reserve()) T(item);
+        return Size - 1;
+    }
+    unsigned Find(const T &item) const {
+        unsigned index = 0;
+        for (const T &entry : *this) {
+            if (entry == item) return index;
+            ++index;
+        }
+        return ~0u;
+    }
+};
+typedef BSTObjectArena<MeshPtr, BSTObjectArenaScrapAlloc, 32> MeshArena;
+
+static inline TESObjectCELL *GetCell(const CellPtr &cell) {
+    return PathingCell_GetCell(static_cast<PathingCell *>(cell.pPtr));
+}
+
+// The external specialization retains the call signature of the local template.
+template<class Container>
+bool FindNavmeshesForLocation(BSPathingLocation &, float, Container &, bool);
+template<>
+// src: PC_PDB_2019 0x14076f4b0
+bool FindNavmeshesForLocation<MeshArena>(BSPathingLocation &aLocation, float afRadius,
+                                         MeshArena &arRetNavMeshes, bool abConnected) {
+    const NiPoint3 &center = aLocation.Location;
+    TESObjectCELL *cell = GetCell(BSPathingLocation_GetCell(&aLocation));
+    bool found = cell != 0;
+    if (found) {
+        NiPoint3 searchAABBMin(center.x - afRadius, center.y - afRadius, -FLT_MAX);
+        NiPoint3 searchAABBMax(center.x + afRadius, center.y + afRadius, FLT_MAX);
+        if (!abConnected) {
+            CellList cells;
+            if (!cell->IsInterior()) {
+                int icellx, icelly;
+                TESObjectCELL_GetDataXandY(cell, icellx, icelly);
+                for (int x = icellx - 1; x < icellx + 2; ++x) {
+                    for (int y = icelly - 1; y < icelly + 2; ++y) {
+                        NiPoint3 cellmin(float(int(unsigned(x) << 12)), float(int(unsigned(y) << 12)), -FLT_MAX);
+                        NiPoint3 cellmax(cellmin.x + CELL_WIDTH_FLOAT, cellmin.y + CELL_WIDTH_FLOAT, FLT_MAX);
+                        if (BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, cellmin, cellmax, searchAABBMin, searchAABBMax)) {
+                            TESWorldSpace *world = TESObjectCELL_GetWorldSpace(cell);
+                            unsigned key = (unsigned(short(x)) << 16) | static_cast<unsigned short>(y);
+                            cells.Add(TESWorldSpace_GetCellFromKey(world, key));
+                        }
+                    }
+                }
+            } else {
+                cells.Add(GetCell(BSPathingLocation_GetCell(&aLocation)));
+            }
+            found = cells.size != 0;
+            if (found) {
+                for (unsigned i = 0; i < cells.size; ++i) {
+                    TESObjectCELL *current = cells[i];
+                    if (current && TESObjectCELL_GetNavMeshArray(current)) {
+                        for (unsigned j = 0; j < TESObjectCELL_GetNavMeshArray(current)->NavMeshes.size; ++j) {
+                            if (!(*TESObjectCELL_GetNavMeshArray(current))[j]->deleted())
+                                arRetNavMeshes.Add((*TESObjectCELL_GetNavMeshArray(current))[j]);
+                        }
+                    }
+                }
+            }
+        } else {
+            MeshPtr spmesh;
+            found = BSPathingLocation_ResolveNavMeshInfo(&aLocation) && BSPathingLocation_GetNavMesh_BSTSmartPointer(&aLocation, spmesh) &&
+                    BSNavmesh_QNavmeshInfo(spmesh.pPtr) && arRetNavMeshes.Add(spmesh) != ~0u;
+        }
+        found = found && arRetNavMeshes.Size != 0;
+        if (found) {
+            for (const MeshPtr &entry : arRetNavMeshes) {
+                BSNavmesh *mesh = entry.pPtr;
+                MeshPtr spmesh(mesh);
+                unsigned count = BSNavmesh_QNavmeshInfo(mesh)->Count();
+                for (unsigned short i = 0; i < count; ++i) {
+                    BSNavmeshInfoMap *map = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+                    BSNavmeshInfo *info = map->GetNavMeshInfo(BSNavmesh_QNavmeshInfo(mesh)->GetAdjacentMesh(i));
+                    if (!info) continue;
+                    MeshPtr spotherMesh;
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(info, spotherMesh) && arRetNavMeshes.Find(spotherMesh) == ~0u) {
+                        TESObjectCELL *other = GetCell(BSNavmesh_QParentCell(spotherMesh.pPtr));
+                        if (other && ((cell->IsInterior() && other == cell) ||
+                            (!cell->IsInterior() && TESObjectCELL_GetWorldSpace(cell) == (other->IsInterior() ? 0 : other->pWorldSpace)))) {
+                            NiPoint3 boundsMin, boundsMax;
+                            if (BSNavmesh_GetBounds(spotherMesh.pPtr, boundsMin, boundsMax) &&
+                                BSPathing_DoAABBsOverlap(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, boundsMin, boundsMax, searchAABBMin, searchAABBMax))
+                                arRetNavMeshes.Add(spotherMesh);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return found;
+}
+}   // namespace ns_FindNavmeshesForLocation_BSTObjectArena
+#pragma pop_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140770770
-namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind {
+namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray {
 class NiPoint3 {
 public:
     float x;
@@ -1128,11 +2203,11 @@ extern "C" {
 extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-int FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_2(Functor* functor, const BSNavmeshInfo* info);
+int FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(Functor* functor, const BSNavmeshInfo* info);
 void BSNavmeshBounds_ctor(BSNavmeshBounds* bounds);
 void BSNavmeshBounds_dtor(BSNavmeshBounds* bounds);
 bool BSNavmeshInfo_GetBounds(const BSNavmeshInfo* info, BSNavmeshBounds* bounds);
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSNavmeshInfo* info, BSNavmesh** outMesh);
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* info, BSNavmesh** outMesh);
 bool BSNavmesh_GetBounds(const BSNavmesh* mesh, NiPoint3* outMin, NiPoint3* outMax);
 bool BSPathing_DoAABBsOverlap(BSPathing* pathing, const NiPoint3* minA, const NiPoint3* maxA, const NiPoint3* minB, const NiPoint3* maxB);
 }
@@ -1166,7 +2241,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     Functor& arFunctor)
 {
     bool bContinue = (apNavmeshInfo != 0);
-    if (bContinue && FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_2(&arFunctor, apNavmeshInfo) == 1) {
+    if (bContinue && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(&arFunctor, apNavmeshInfo) == 1) {
         for (uint16_t i = 0; bContinue && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
@@ -1178,7 +2253,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(pAdj, &spmesh.ptr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.ptr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
@@ -1193,10 +2268,10 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     }
     return bContinue;
 }
-}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind
+}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray
 
 // @f4 0x1407709c0
-namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind_2 {
+namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena {
 class NiPoint3 {
 public:
     float x;
@@ -1265,11 +2340,11 @@ extern "C" {
 extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
-int FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_3(Functor* functor, const BSNavmeshInfo* info);
+int FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(Functor* functor, const BSNavmeshInfo* info);
 void BSNavmeshBounds_ctor(BSNavmeshBounds* bounds);
 void BSNavmeshBounds_dtor(BSNavmeshBounds* bounds);
 bool BSNavmeshInfo_GetBounds(const BSNavmeshInfo* info, BSNavmeshBounds* bounds);
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSNavmeshInfo* info, BSNavmesh** outMesh);
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* info, BSNavmesh** outMesh);
 bool BSNavmesh_GetBounds(const BSNavmesh* mesh, NiPoint3* outMin, NiPoint3* outMax);
 bool BSPathing_DoAABBsOverlap(BSPathing* pathing, const NiPoint3* minA, const NiPoint3* maxA, const NiPoint3* minB, const NiPoint3* maxB);
 }
@@ -1303,7 +2378,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     Functor& arFunctor)
 {
     bool bContinue = (apNavmeshInfo != 0);
-    if (bContinue && FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_3(&arFunctor, apNavmeshInfo) == 1) {
+    if (bContinue && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(&arFunctor, apNavmeshInfo) == 1) {
         for (uint16_t i = 0; bContinue && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
@@ -1315,7 +2390,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(pAdj, &spmesh.ptr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.ptr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
@@ -1330,10 +2405,10 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     }
     return bContinue;
 }
-}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind_2
+}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena
 
 // @f4 0x140770c10
-namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind_3 {
+namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator {
 class NiPoint3 {
 public:
     float x;
@@ -1406,7 +2481,7 @@ int FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(Functor
 void BSNavmeshBounds_ctor(BSNavmeshBounds* bounds);
 void BSNavmeshBounds_dtor(BSNavmeshBounds* bounds);
 bool BSNavmeshInfo_GetBounds(const BSNavmeshInfo* info, BSNavmeshBounds* bounds);
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSNavmeshInfo* info, BSNavmesh** outMesh);
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* info, BSNavmesh** outMesh);
 bool BSNavmesh_GetBounds(const BSNavmesh* mesh, NiPoint3* outMin, NiPoint3* outMax);
 bool BSPathing_DoAABBsOverlap(BSPathing* pathing, const NiPoint3* minA, const NiPoint3* maxA, const NiPoint3* minB, const NiPoint3* maxB);
 }
@@ -1452,7 +2527,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(pAdj, &spmesh.ptr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.ptr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
@@ -1467,10 +2542,10 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     }
     return bContinue;
 }
-}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind_3
+}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator
 
 // @f4 0x140770e60
-namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind_4 {
+namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor {
 class NiPoint3 {
 public:
     float x;
@@ -1543,7 +2618,7 @@ int FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(Functor
 void BSNavmeshBounds_ctor(BSNavmeshBounds* bounds);
 void BSNavmeshBounds_dtor(BSNavmeshBounds* bounds);
 bool BSNavmeshInfo_GetBounds(const BSNavmeshInfo* info, BSNavmeshBounds* bounds);
-bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSNavmeshInfo* info, BSNavmesh** outMesh);
+bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(const BSNavmeshInfo* info, BSNavmesh** outMesh);
 bool BSNavmesh_GetBounds(const BSNavmesh* mesh, NiPoint3* outMin, NiPoint3* outMax);
 bool BSPathing_DoAABBsOverlap(BSPathing* pathing, const NiPoint3* minA, const NiPoint3* maxA, const NiPoint3* minB, const NiPoint3* maxB);
 }
@@ -1589,7 +2664,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
                     }
                 } else {
                     NavmeshSmartPtr spmesh;
-                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(pAdj, &spmesh.ptr)) {
+                    if (BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pAdj, &spmesh.ptr)) {
                         NiPoint3 boundsMin;
                         NiPoint3 boundsMax;
                         if (BSNavmesh_GetBounds(spmesh.ptr, &boundsMin, &boundsMax)) {
@@ -1604,7 +2679,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     }
     return bContinue;
 }
-}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_Pathfind_4
+}   // namespace ns_ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor
 
 // @f4 0x140771420
 namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator {
@@ -1961,7 +3036,7 @@ void NavMeshArray::ForEachNonDeleted(Unknown_Fetch& arFunctor)
 }   // namespace ns_NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator
 
 // @f4 0x1407716c0
-namespace ns_NavMeshArray_ForEachNonDeleted_Pathfind {
+namespace ns_NavMeshArray_ForEachNonDeleted_BSTArray {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -2165,10 +3240,10 @@ void NavMeshArray::ForEachNonDeleted(FetchNavmeshPtr<BSNavmeshPtrArray>& arFunct
     ForEachItem(NavMeshes, kWrapper);
     NavMeshArray_ArrayAccessLock.UnlockRead();
 }
-}   // namespace ns_NavMeshArray_ForEachNonDeleted_Pathfind
+}   // namespace ns_NavMeshArray_ForEachNonDeleted_BSTArray
 
 // @f4 0x140773350
-namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind {
+namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray {
 class ScrapHeap;
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BSNavmesh:public BSIntrusiveRefCounted {public:virtual ~BSNavmesh();};
@@ -2224,10 +3299,10 @@ namespace {
   return result;
  }
 }
-}   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind
+}   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray
 
 // @f4 0x140773450
-namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_2 {
+namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray {
 class BSIntrusiveRefCounted {public:unsigned int uiRefCount;};
 class BSNavmesh:public BSIntrusiveRefCounted {public:virtual ~BSNavmesh();};
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -2281,10 +3356,10 @@ namespace {
   return result;
  }
 }
-}   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_2
+}   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray
 
 // @f4 0x140773540
-namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_3 {
+namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena {
 namespace BSContainer {
 enum ForEachResult {
     kStop,
@@ -2467,10 +3542,10 @@ BSContainer::ForEachResult FetchConnectedNavmeshPtrFunctor<NavmeshArena>::operat
     }
     return result;
 }
-}   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_Pathfind_3
+}   // namespace ns_FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena
 
 // @f4 0x140773b20
-namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_3 {
+namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTArray {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -2581,13 +3656,13 @@ struct Unknown_Fetch {
 // NavMeshArray::NonDeletedWrapper<FetchNavmeshPtr<...> >.  src: PC_PDB_2019 0x140773b20
 struct Unknown_Wrapper {
     // NonDeletedWrapper::operator()  src: PC_PDB_2019 0x140773b20
-    Unknown_Result NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_3(Unknown_NavMeshPtr& aspNavmesh);
+    Unknown_Result NavMeshArray_NonDeletedWrapper_operator_call_BSTArray(Unknown_NavMeshPtr& aspNavmesh);
 
     const Unknown_Fetch& functor;
 };
 
 // Adds the navmesh to the fetch functor's array unless it is deleted.
-Unknown_Result Unknown_Wrapper::NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_3(Unknown_NavMeshPtr& aspNavmesh)
+Unknown_Result Unknown_Wrapper::NavMeshArray_NonDeletedWrapper_operator_call_BSTArray(Unknown_NavMeshPtr& aspNavmesh)
 {
     if (!aspNavmesh.get()->GetDeleted()) {
         Unknown_NavmeshPtr item(aspNavmesh);
@@ -2595,10 +3670,10 @@ Unknown_Result Unknown_Wrapper::NavMeshArray_NonDeletedWrapper_operator_call_Pat
     }
     return kContinue;
 }
-}   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_3
+}   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTArray
 
 // @f4 0x140773bf0
-namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_4 {
+namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena {
 class BSIntrusiveRefCounted
 {
 public:
@@ -2692,14 +3767,14 @@ struct NavmeshCollector
     NavmeshArena*& arena;
 };
 
-int NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_4(NavmeshCollector& collector, NavMesh* const& navmesh)
+int NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena(NavmeshCollector& collector, NavMesh* const& navmesh)
 {
     if (!navmesh->IsDeleted()) {
         collector.arena->Add(BSTSmartPointer<BSNavmesh>(navmesh));
     }
     return 1;
 }
-}   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_Pathfind_4
+}   // namespace ns_NavMeshArray_NonDeletedWrapper_operator_call_BSTObjectArena
 
 // @f4 0x140773c70
 namespace ns_NavMeshArray_NonDeletedWrapper_FetchNavmeshPtrIntoScrapMap_operator_call {

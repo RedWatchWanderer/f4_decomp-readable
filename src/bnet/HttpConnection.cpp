@@ -1,12 +1,31 @@
 // Functions of bnet/HttpConnection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <utility>
+#include <windows.h>
+#include <winhttp.h>
+#include <memory>
 #include <new>
 #include <vector>
 #include <stdlib.h>
 #include <string.h>
 
+// @f4 0x142620170
+namespace ns_bnet_HttpConnection_IsSecure {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint8_t unk10;
+};
+
+unsigned int bnet_HttpConnection_IsSecure(UnkObject* self) {
+    return self->unk10;
+}
+}   // namespace ns_bnet_HttpConnection_IsSecure
+
 // @f4 0x14267d190
-namespace ns_bnet_HttpConnection_ctor_bnet_HttpConnection {
+namespace ns_bnet_HttpConnection_ctor {
 struct Arg1;
 struct Object;
 
@@ -24,7 +43,7 @@ struct Object
 	unsigned char u10;
 };
 
-Object* bnet_HttpConnection_ctor_bnet_HttpConnection(Object* apThis, Arg1* apArg1)
+Object* bnet_HttpConnection_ctor(Object* apThis, Arg1* apArg1)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u8 = apArg1->u8;
@@ -34,10 +53,10 @@ Object* bnet_HttpConnection_ctor_bnet_HttpConnection(Object* apThis, Arg1* apArg
 	apArg1->u8 = 0;
 	return apThis;
 }
-}   // namespace ns_bnet_HttpConnection_ctor_bnet_HttpConnection
+}   // namespace ns_bnet_HttpConnection_ctor
 
 // @f4 0x14267d1c0
-namespace ns_bnet_HttpConnection_ctor_void {
+namespace ns_bnet_HttpConnection_ctor_2 {
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -45,7 +64,7 @@ uint8_t* InitializeFields0And8And10(uint8_t* fields) {
     fields[16] = 0;
     return fields;
 }
-}   // namespace ns_bnet_HttpConnection_ctor_void
+}   // namespace ns_bnet_HttpConnection_ctor_2
 
 // @f4 0x14267d1d0
 namespace ns_bnet_HttpConnection_dtor {
@@ -100,7 +119,7 @@ extern "C" __declspec(dllimport) void* __stdcall WinHttpOpen(const wchar_t* agen
 extern "C" __declspec(dllimport) int __stdcall WinHttpSetOption(void* handle, unsigned long option, void* buffer, unsigned long length);
 extern "C" __declspec(dllimport) void* __stdcall WinHttpConnect(void* session, const wchar_t* server, unsigned short port, unsigned long reserved);
 
-extern const wchar_t string_2947[];
+extern const wchar_t str_bnet[];
 
 struct Config
 {
@@ -139,7 +158,7 @@ uint64_t Session::bnet_HttpConnection_Connect(Config* config)
     if (connection)
         return 0x3000000000004ULL;
     flag = *((uint8_t*)config + 0x242);
-    session = WinHttpOpen(string_2947, 0, 0, 0, 0x10000000);
+    session = WinHttpOpen(str_bnet, 0, 0, 0, 0x10000000);
     if (!session)
         return bnet_WindowsToSDKError_GetLastError();
     unsigned long option = 0xa80;

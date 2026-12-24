@@ -137,7 +137,7 @@ namespace
     };
 }
 
-extern NMFM_InternalInstanceData* pUpdateList_2;
+extern NMFM_InternalInstanceData* pUpdateList;
 void BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor(BSAnimationGraphManager*, EachGraphMgrFunctor&);
 
 namespace NonMorphFaceManagement
@@ -147,7 +147,7 @@ namespace NonMorphFaceManagement
     void Update(float afDeltaTime)
     {
         using namespace BSFaceGenAnimationUtils;
-        NMFM_InternalInstanceData* data = pUpdateList_2;
+        NMFM_InternalInstanceData* data = pUpdateList;
         for (; data; data = data->next)
         {
             if (!data->lip.entry)

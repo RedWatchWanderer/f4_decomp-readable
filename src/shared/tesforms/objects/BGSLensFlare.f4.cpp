@@ -7,12 +7,12 @@
 
 // @f4 0x1402ef830
 namespace ns_BGSLensFlare_Load {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's allocation context for the lifetime of the scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -445,15 +445,15 @@ bool BGSLensFlare::Load(TESFile* apFile)
 // @f4 0x1402efb50
 namespace ns_BGSLensFlare_InitItemImpl {
 // The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // Sets a flag bit on the form's flags word.  src: reasoned
 void SetDwordBitAt10Mask8(uint32_t* form, bool value);
 
 // Sets the thread's allocation context until it is restored.  src: reasoned
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     int32_t saved;
 };
@@ -487,21 +487,21 @@ namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_ctor {
 class BGSLensFlare;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1402efd10 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1402efd10(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1402efd10();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1402efd10* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1402efd10 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1402efd10(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

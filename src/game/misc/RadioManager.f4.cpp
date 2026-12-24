@@ -1,19 +1,30 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include <string.h>
+#include "BSScrapArray.h"
+#include "BSReadWriteLock.h"
+#include "BSPointerHandle.h"
+#include "TESObjectREFR.h"
 #include <intrin.h>
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x140cc0bc0
 namespace ns_RadioManager_Reset {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class BSReadWriteLock {
 public:
   void LockForWrite();
   void UnlockWrite();
 };
-extern BSReadWriteLock RadioStateLock_2;
+extern BSReadWriteLock RadioStateLock;
 class BSIMusicType {
 public:
   virtual ~BSIMusicType();
@@ -25,12 +36,12 @@ namespace BGSAudio {
 BGSMusicType *QRadioMusicTypeOverride();
 }
 
-extern const char string_2[];
+extern const char str_empty[];
 
 struct BSMusicEvent {
   BSMusicEvent(BSIMusicType *apMusicType, unsigned int auiEventType)
       : pMusicType(apMusicType), uiEventType(auiEventType),
-        pName(string_2) {}
+        pName(str_empty) {}
   BSIMusicType *pMusicType;
   unsigned int uiEventType;
   const char *pName;
@@ -52,16 +63,16 @@ struct ReceiverData {
 struct TransmitterCache;
 struct ReceiverCache;
 struct RepeaterCache;
-extern TransmitterCache TransmitterDataCache_2;
-extern ReceiverCache ReceiverDataCache_2;
-extern RepeaterCache RepeaterDataCache_2;
+extern TransmitterCache TransmitterDataCache;
+extern ReceiverCache ReceiverDataCache;
+extern RepeaterCache RepeaterDataCache;
 void StaticObjectCache_TransmitterData_64_Release(TransmitterCache *, TransmitterData *);
 void StaticObjectCache_ReceiverData_64_Release(ReceiverCache *, ReceiverData *);
 void StaticObjectCache_RepeaterData_16_Release(RepeaterCache *, RepeaterData *);
 void BSTScatterTableKernel_NoOpFunctor_float_int(const float &, const int &);
-void BSTScatterTableKernel_NoOpFunctor_float_float(const float &, const float &);
+void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(const float &, const float &);
 void InitPipboyReceiver();
-extern bool bFirstUpdate_2;
+extern bool bFirstUpdate;
 
 template <class T> struct ObjectEntry {
   unsigned handle;
@@ -78,20 +89,20 @@ struct FrequencyEntry {
   FrequencyEntry *next;
 };
 inline void ReleaseEntry(ObjectEntry<TransmitterData> &e) {
-  StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache_2, e.value);
+  StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache, e.value);
 }
 inline void ReleaseEntry(ObjectEntry<ReceiverData> &e) {
   ReceiverData *receiver = e.value;
   if (static_cast<unsigned char>(BSSoundHandle_IsValid(&receiver->sound)))
     receiver->sound.Release(false);
-  StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache_2, receiver);
+  StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache, receiver);
 }
 inline void ReleaseEntry(ObjectEntry<RepeaterData> &e) {
-  StaticObjectCache_RepeaterData_16_Release(&RepeaterDataCache_2, e.value);
+  StaticObjectCache_RepeaterData_16_Release(&RepeaterDataCache, e.value);
 }
 inline void ReleaseEntry(CountEntry &e) { BSTScatterTableKernel_NoOpFunctor_float_int(e.frequency, e.count); }
 inline void ReleaseEntry(FrequencyEntry &e) {
-  BSTScatterTableKernel_NoOpFunctor_float_float(e.frequency, e.frequency);
+  BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(e.frequency, e.frequency);
 }
 template <class Entry> struct RadioTable {
   void *policy;
@@ -121,16 +132,16 @@ extern RadioTable<FrequencyEntry> DiscoveredFreqs;
 extern RadioTable<ObjectEntry<RepeaterData>> RepeaterMap_2;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned n) : previous(etMemContextS_2) {
-    etMemContextS_2 = n;
+  explicit MemoryContext(unsigned n) : previous(etMemContextS) {
+    etMemContextS = n;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 namespace RadioManager {
 // src: PC_PDB_2019 0x140cc0bc0
 void Reset(bool aShuttingDown) {
   MemoryContext context(47);
-  RadioStateLock_2.LockForWrite();
+  RadioStateLock.LockForWrite();
   BGSMusicType *type = BGSAudio::QRadioMusicTypeOverride();
   BSMusicEvent event(type, 1);
   BSMusicEvent::ProcessEvent(event);
@@ -155,30 +166,30 @@ void Reset(bool aShuttingDown) {
   RepeaterMap_2.Clear();
   if (!aShuttingDown) {
     InitPipboyReceiver();
-    bFirstUpdate_2 = true;
+    bFirstUpdate = true;
   }
-  RadioStateLock_2.UnlockWrite();
+  RadioStateLock.UnlockWrite();
 }
 } // namespace RadioManager
 }   // namespace ns_RadioManager_Reset
 
 // @f4 0x140cc10d0
 namespace ns_RadioManager_UnregisterRadioTransmitter {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned current) : previous(etMemContextS_2) {
-    etMemContextS_2 = current;
+  explicit MemoryContext(unsigned current) : previous(etMemContextS) {
+    etMemContextS = current;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class BSReadWriteLock {
 public:
   void UnlockWrite();
 };
-extern BSReadWriteLock RadioStateLock_2;
+extern BSReadWriteLock RadioStateLock;
 void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned *, unsigned, unsigned);
+void BSCRC32_GenerateCRC_2(unsigned *, unsigned, unsigned);
 class WriteGuard {
   BSReadWriteLock *lock;
 
@@ -210,7 +221,7 @@ template <class T> struct RadioMap {
   } storage;
   static unsigned Hash(unsigned key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
   }
   bool get(const unsigned &key, unsigned hash, T &out) const {
@@ -293,16 +304,16 @@ struct TransmitterCache;
 struct FrequencyMap;
 extern RadioMap<TransmitterData *> TransmitterMap_2;
 extern RadioMap<Station *> RepeaterMap_2;
-extern RadioMap<RadioState *> *pPipboyReceiver_2;
-extern TransmitterCache TransmitterDataCache_2;
+extern RadioMap<RadioState *> *pPipboyReceiver;
+extern TransmitterCache TransmitterDataCache;
 extern FrequencyMap ReceiverMap_at_8;
-void BSTScatterTableBase_ForEachImpl_RadioManager_2(RadioMap<unsigned>::Storage *,
+void BSTScatterTableBase_ForEachImpl_lambda_11b8970e(RadioMap<unsigned>::Storage *,
                    const RemoveVisitor<UnregisterChild> &);
 template <class F> void ForEachChild(Station &station, const F &f) {
   RemoveVisitor<F> visit = {f};
-  BSTScatterTableBase_ForEachImpl_RadioManager_2(&station.transmitters.storage, visit);
+  BSTScatterTableBase_ForEachImpl_lambda_11b8970e(&station.transmitters.storage, visit);
 }
-void RemoveDetectedTransmitter_TransmitterData(const TransmitterData &);
+void RemoveDetectedTransmitter(const TransmitterData &);
 void StaticObjectCache_TransmitterData_64_Release(TransmitterCache *, TransmitterData *);
 void BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(FrequencyMap *, const FrequencyVisitor &);
 namespace RadioManager {
@@ -313,7 +324,7 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
   ReferenceHandle htransRef;
   TESObjectREFR_GetHandle(&arTransmitterRef, &htransRef);
   {
-    WriteGuard guard(RadioStateLock_2);
+    WriteGuard guard(RadioStateLock);
     TransmitterData *data;
     if (TransmitterMap_2.get(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value), data) &&
@@ -359,7 +370,7 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
           }
         }
         RadioState *state;
-        RadioMap<RadioState *> *radio = pPipboyReceiver_2;
+        RadioMap<RadioState *> *radio = pPipboyReceiver;
         if (radio &&
             radio->get(data->parentHandle,
                        RadioMap<unsigned>::Hash(data->parentHandle), state)) {
@@ -368,10 +379,10 @@ void UnregisterRadioTransmitter(TESObjectREFR &arTransmitterRef,
         }
       }
       if (data->detected)
-        RemoveDetectedTransmitter_TransmitterData(*data);
+        RemoveDetectedTransmitter(*data);
       TransmitterMap_2.erase(htransRef.value,
                           RadioMap<unsigned>::Hash(htransRef.value));
-      StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache_2, data);
+      StaticObjectCache_TransmitterData_64_Release(&TransmitterDataCache, data);
       BSTScatterTableBase_ForEachImpl_lambda_57ffba7b(&ReceiverMap_at_8, FrequencyVisitor(foldTransFreq));
     }
   }
@@ -391,11 +402,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -513,12 +524,12 @@ public:
     }
 
     // BSTScatterTableKernel<...>::SetAt<NoOpPreviousValueFunctor> (pdb name; the symbol map binds only its address).
-    bool BSTScatterTableKernel_SetAt_RadioManager_5(entry_type* apTable, unsigned int auiHash, const key_type& aKey, const value_type& aValue,
+    bool BSTScatterTableKernel_SetAt_RadioManager_2(entry_type* apTable, unsigned int auiHash, const key_type& aKey, const value_type& aValue,
                        NoOpPreviousValueFunctor& arFunctor);
     bool SetAt(entry_type* apTable, unsigned int auiHash, const key_type& aKey, const value_type& aValue,
                NoOpPreviousValueFunctor& arFunctor)
     {
-        return BSTScatterTableKernel_SetAt_RadioManager_5(apTable, auiHash, aKey, aValue, arFunctor);
+        return BSTScatterTableKernel_SetAt_RadioManager_2(apTable, auiHash, aKey, aValue, arFunctor);
     }
 
     unsigned int uiSize;
@@ -568,8 +579,8 @@ public:
     }
 
     // BSTScatterTableBase<...>::Rehash (pdb name; the symbol map binds only its address).
-    void BSTScatterTableBase_Rehash_RadioManager_5();
-    void Rehash() { BSTScatterTableBase_Rehash_RadioManager_5(); }
+    void BSTScatterTableBase_Rehash_ReceiverData();
+    void Rehash() { BSTScatterTableBase_Rehash_ReceiverData(); }
 
     entry_type* pTable;
 };
@@ -650,10 +661,10 @@ BGSSoundOutput* BGSAudio_QWorldRadioOutputModel();
 
 typedef BSPointerHandle<TESObjectREFR> ReceiverHandle;
 
-extern BSReadWriteLock RadioStateLock_2;   // RadioStateLock
+extern BSReadWriteLock RadioStateLock;   // RadioStateLock
 // The receiver table of RadioManager.cpp (its real symbol name is unknown).
 extern BSTDefaultScatterTable<ReceiverHandle, ReceiverData*> ReceiverMap_at_8;
-extern StaticObjectCache<ReceiverData, 64> ReceiverDataCache_2;   // ReceiverDataCache
+extern StaticObjectCache<ReceiverData, 64> ReceiverDataCache;   // ReceiverDataCache
 
 namespace RadioManager
 {
@@ -666,7 +677,7 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
     AutoMemContext kContext(static_cast<MEM_CONTEXT>(47), false, 0, 0);
     ReceiverHandle hreceiver = arReceiver.GetHandle();
     bool bWasActive = false;
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(RadioStateLock_2);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(RadioStateLock);
 
     ReceiverData* preceiverData = 0;
     BSTDefaultScatterTable<ReceiverHandle, ReceiverData*>::entry_type* pEntry = ReceiverMap_at_8.Find(hreceiver);
@@ -679,7 +690,7 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
     }
     else
     {
-        preceiverData = ReceiverDataCache_2.Acquire();
+        preceiverData = ReceiverDataCache.Acquire();
         preceiverData->hReceiver = hreceiver;
         ReceiverMap_at_8.SetAt(hreceiver, preceiverData);
     }
@@ -707,12 +718,12 @@ void RadioManager::RegisterRadioReceiver(TESObjectREFR& arReceiver, TESObjectACT
 // @f4 0x140cc1720
 namespace ns_RadioManager_UnregisterRadioReceiver {
 enum MEM_CONTEXT { kRadioContext = 47 };
-extern "C" __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -747,12 +758,12 @@ public:
     void LockForWrite();
     void UnlockWrite();
 };
-extern "C" BSReadWriteLock RadioStateLock_2;
+extern "C" BSReadWriteLock RadioStateLock;
 
 struct ReceiverData;
 class ReceiverPool;
-extern "C" ReceiverPool ReceiverDataCache_2;
-extern "C" void StopHandlesForReceiver_ReceiverData_bool(ReceiverData* receiver, bool releaseSound);
+extern "C" ReceiverPool ReceiverDataCache;
+extern "C" void StopHandlesForReceiver(ReceiverData* receiver, bool releaseSound);
 extern "C" void StaticObjectCache_ReceiverData_64_Release(ReceiverPool* pool, ReceiverData* receiver);
 
 namespace BSCRC32 {
@@ -814,13 +825,13 @@ namespace RadioManager {
 void UnregisterRadioReceiver(TESObjectREFR& receiverRef) {
     AutoMemContext memoryContext(kRadioContext);
     const ObjectRefHandle handle = receiverRef.GetHandle();
-    RadioStateLock_2.LockForWrite();
+    RadioStateLock.LockForWrite();
     ReceiverData* receiver;
     if (ReceiverMap_at_8.Remove(handle, receiver)) {
-        StopHandlesForReceiver_ReceiverData_bool(receiver, true);
-        StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache_2, receiver);
+        StopHandlesForReceiver(receiver, true);
+        StaticObjectCache_ReceiverData_64_Release(&ReceiverDataCache, receiver);
     }
-    RadioStateLock_2.UnlockWrite();
+    RadioStateLock.UnlockWrite();
 }
 }
 }   // namespace ns_RadioManager_UnregisterRadioReceiver
@@ -828,12 +839,12 @@ void UnregisterRadioReceiver(TESObjectREFR& receiverRef) {
 // @f4 0x140cc1b90
 namespace ns_RadioManager_EnablePlayerRadio {
 enum MEM_CONTEXT { kRadioContext = 47 };
-extern "C" __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern "C" __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -932,24 +943,24 @@ float QCurrentPlayerFreq();
 void EnablePlayerRadio(bool enable, bool playMenuSound);
 }
 
-extern "C" BSReadWriteLock RadioStateLock_2;
-extern "C" ReceiverData* pPipboyReceiver_2;
-extern "C" bool LastDeactivateWasAuto_2;
+extern "C" BSReadWriteLock RadioStateLock;
+extern "C" ReceiverData* pPipboyReceiver;
+extern "C" bool LastDeactivateWasAuto;
 extern "C" TESObjectREFR* pPlayer_2;
 extern "C" BSTEventSource<RadioManager::PipboyRadioTuningEvent> PipboyRadioTuningEventSource;
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 
 // src: PC_PDB_2019 0x140cc1b90
 void RadioManager::EnablePlayerRadio(bool enable, bool playMenuSound)
 {
     AutoMemContext memoryContext(kRadioContext);
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock_2);
-    if (pPipboyReceiver_2 && pPipboyReceiver_2->active != enable) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock);
+    if (pPipboyReceiver && pPipboyReceiver->active != enable) {
         SetReceiverActive(pPlayer_2->GetHandle(), enable);
         if (playMenuSound)
             UIUtils::PlayMenuSound(enable ? "UIPipboyRadioOn" : "UIPipboyRadioOff");
 
-        BSMusicEvent musicEvent(BGSAudio::QRadioMusicTypeOverride(), string_2);
+        BSMusicEvent musicEvent(BGSAudio::QRadioMusicTypeOverride(), str_empty);
         if (enable) {
             musicEvent.action = BSMusicEvent::Add;
             musicEvent.Send();
@@ -960,7 +971,7 @@ void RadioManager::EnablePlayerRadio(bool enable, bool playMenuSound)
             musicEvent.Send();
             const PipboyRadioTuningEvent tuningEvent = { 0.0f, false };
             PipboyRadioTuningEventSource.Notify(tuningEvent);
-            LastDeactivateWasAuto_2 = false;
+            LastDeactivateWasAuto = false;
         }
     }
 }
@@ -1059,8 +1070,8 @@ struct RangeIter_140cc1d40
     __forceinline RangeIter_140cc1d40(RangeEntry_140cc1d40* e) : p(e) {}
 };
 
-extern BSReadWriteLock RadioStateLock_2;
-extern RangeMap_140cc1d40* pPipboyReceiver_2;
+extern BSReadWriteLock RadioStateLock;
+extern RangeMap_140cc1d40* pPipboyReceiver;
 extern const float real_7f7fffff;
 
 namespace RadioManager
@@ -1071,8 +1082,8 @@ namespace RadioManager
 // src: PC_PDB_2019 0x140cc1d40
 float RadioManager::GetPlayerDistanceToTransmitter(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aTransmitterRef)
 {
-    ReadGuard_140cc1d40 guard(&RadioStateLock_2);
-    RangeMap_140cc1d40* map = pPipboyReceiver_2;
+    ReadGuard_140cc1d40 guard(&RadioStateLock);
+    RangeMap_140cc1d40* map = pPipboyReceiver;
     float fDistance = real_7f7fffff;
     if (map)
     {
@@ -1084,6 +1095,882 @@ float RadioManager::GetPlayerDistanceToTransmitter(BSPointerHandle<TESObjectREFR
     return fDistance;
 }
 }   // namespace ns_RadioManager_GetPlayerDistanceToTransmitter
+
+// @f4 0x140cc1e00
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_RadioManager_RadioSound {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+  unsigned previous;
+  explicit MemoryContext(unsigned current) : previous(etMemContextS) {
+    etMemContextS = current;
+  }
+  ~MemoryContext() { etMemContextS = previous; }
+};
+extern BSReadWriteLock RadioStateLock;
+namespace BSCRC32 {
+void GenerateCRC(unsigned &, unsigned, unsigned);
+}
+class WriteGuard {
+  BSReadWriteLock *lock;
+
+public:
+  explicit WriteGuard(BSReadWriteLock &l) : lock(&l) { lock->LockForWrite(); }
+  ~WriteGuard() {
+    if (lock)
+      lock->UnlockWrite();
+  }
+};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ReferenceHandle;
+// The member writes its result through a second argument after the reference.
+extern ReferenceHandle *TESObjectREFR_GetHandle(TESObjectREFR *self, ReferenceHandle *result);
+template <class T> struct RadioMap {
+  struct Entry {
+    unsigned key;
+    T value;
+    Entry *next;
+    void init(const unsigned &id, T const &data, Entry *chain) {
+      key = id;
+      value = data;
+      next = chain;
+    }
+    bool matches(const unsigned &value) const { return key == value; }
+  };
+  char allocator[8];
+  struct NoOpPreviousValueHandler {};
+  struct Storage {
+    unsigned flags, capacity, freeCount, lastFree;
+    Entry *sentinel;
+    void *allocator;
+    Entry *entries;
+    __forceinline Entry *find(const unsigned &key) const {
+      unsigned hash;
+      BSCRC32::GenerateCRC(hash, key, 0);
+      Entry *found = 0;
+      if (entries) {
+        Entry *e = &entries[hash & (capacity - 1)];
+        if (e && e->next) {
+          do {
+            if (e->matches(key)) {
+              found = e;
+              break;
+            }
+            e = e->next;
+          } while (e && e != sentinel);
+        }
+      }
+      return found;
+    }
+    __forceinline bool get(const unsigned &key, T &out) const {
+      Entry *found = find(key);
+      bool valid = found != 0;
+      if (valid)
+        out = found->value;
+      return valid;
+    }
+  } storage;
+  static unsigned Hash(const unsigned &key) {
+    unsigned hash;
+    BSCRC32::GenerateCRC(hash, key, 0);
+    return hash;
+  }
+};
+
+class BSISoundDescriptor {
+public:
+  struct ExtraResolutionData;
+  void *vtable;
+};
+class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor {};
+class BSSoundHandle {
+public:
+  unsigned instance;
+  bool assumeSuccess;
+  unsigned char state;
+  BSSoundHandle() : instance(~0u), assumeSuccess(false), state(0) {}
+};
+struct SoundPair {
+  BSSoundHandle first, second;
+};
+class SceneChannel : public RadioMap<SoundPair> {
+public:
+  unsigned current, soundID;
+  float remaining;
+  bool active;
+};
+struct TransmitterData {
+  RadioMap<SceneChannel *> channels;
+};
+struct BSISoundOutputModel {
+  void *vtable;
+};
+struct BSISoundCategory {
+  void *vtable;
+};
+struct BGSSoundOutput : TESForm, BSISoundOutputModel {};
+struct CategoryForm : TESForm {
+  char categoryData[0x10];
+};
+struct BGSSoundCategory : CategoryForm, BSISoundCategory {};
+struct Receiver {
+  char stationData[0x38];
+  ReferenceHandle handle;
+  BGSSoundOutput *output;
+};
+extern Receiver *pPipboyReceiver;
+extern RadioMap<TransmitterData *> TransmitterMap_2;
+extern RadioMap<Receiver *> ReceiverMap_2;
+extern char SceneChannelCache_2[];
+extern SceneChannel *StaticObjectCache_SceneChannel_32_Acquire(void *);
+typedef RadioMap<SceneChannel *> ChannelMap;
+typedef ChannelMap::Entry ChannelEntry;
+extern ChannelEntry *BSTScatterTableKernel_GetNewEntry_uint_SceneChannel(ChannelMap::Storage *, ChannelEntry *);
+// Both table operations receive the storage object in the first argument.
+// @f4-second-body 0x140ccc160
+bool BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(ChannelMap::Storage *self, ChannelEntry *apTable, unsigned auiHashValue,
+                   const unsigned &aKey, SceneChannel *const &aValue,
+                   ChannelMap::NoOpPreviousValueHandler &arPreviousValueHandler) {
+  bool inserted = false;
+  if (apTable) {
+    ChannelEntry *slot = apTable + (size_t(auiHashValue) & (self->capacity - 1));
+    if (!slot->next) {
+      slot->init(aKey, aValue, self->sentinel);
+      --self->freeCount;
+      inserted = true;
+    } else {
+      ChannelEntry *e = slot;
+      do {
+        if (e->key == aKey) {
+          e->value = aValue;
+          inserted = true;
+          break;
+        }
+        e = e->next;
+      } while (e != self->sentinel);
+      if (!inserted) {
+        ChannelEntry *fresh = BSTScatterTableKernel_GetNewEntry_uint_SceneChannel(self, apTable);
+        if (fresh) {
+          unsigned hash = ChannelMap::Hash(slot->key);
+          ChannelEntry *home = apTable + (size_t(hash) & (self->capacity - 1));
+          if (slot == home) {
+            fresh->init(aKey, aValue, slot->next);
+            slot->next = fresh;
+          } else {
+            while (home->next != slot)
+              home = home->next;
+            memcpy_s(fresh, sizeof(*fresh), slot, sizeof(*slot));
+            home->next = fresh;
+            slot->init(aKey, aValue, self->sentinel);
+          }
+          inserted = true;
+        }
+      }
+    }
+  }
+  return inserted;
+}
+
+extern void BSTScatterTableBase_Rehash_uint_SceneChannel(RadioMap<SceneChannel *>::Storage *);
+extern bool BSTScatterTableKernel_SetAt_RadioManager_5(RadioMap<SoundPair>::Storage *,
+                          RadioMap<SoundPair>::Entry *, unsigned,
+                          const ReferenceHandle &, const SoundPair &,
+                          RadioMap<SoundPair>::NoOpPreviousValueHandler &);
+extern void BSTScatterTableBase_Rehash_Handles(RadioMap<SoundPair>::Storage *);
+extern unsigned BSSoundHandle_IsValid(const BSSoundHandle *);
+extern unsigned short BGSAudio_QRadioStaticAttackTimeMS();
+extern bool BSSoundHandle_FadeOutAndRelease(BSSoundHandle *, unsigned short);
+class BSAudioManager {};
+class BSAudio : public BSAudioManager {};
+extern BSAudio &BSAudioManager_QInstance();
+extern bool BSAudioManager_GetSoundHandle(BSAudioManager *, BSSoundHandle &,
+                          const BSISoundDescriptor &, float, unsigned,
+                          BSISoundDescriptor::ExtraResolutionData *);
+extern void BSAudioManager_GetSyncedPlaybackSoundHandle(BSAudioManager *, BSSoundHandle &, BSSoundHandle &,
+                          unsigned);
+// The receiver argument is passed indirectly using a fresh handle copy.
+extern void SetSoundPositionFromReceiver(BSSoundHandle &, const ReferenceHandle &);
+extern BGSSoundCategory *BGSAudio_QPipboyRadioSoundCategory();
+extern BGSSoundCategory *BGSAudio_QWorldRadioSoundCategory();
+extern void BSSoundHandle_SetOutputModel(BSSoundHandle *, const BSISoundOutputModel *);
+extern void BSSoundHandle_SetSoundCategory(BSSoundHandle *, const BSISoundCategory *,
+                          unsigned short);
+extern bool BSSoundHandle_Play(BSSoundHandle *);
+struct ReceiverArray : BSScrapArrayAllocator, BSTArrayBase {
+  explicit ReceiverArray(unsigned n) {
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    InitialReserve(functor, n, sizeof(Receiver *));
+  }
+  ~ReceiverArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  struct Iterator {
+    Receiver **p;
+    Iterator(Receiver **at) : p(at) {}
+    Receiver *const &operator*() const { return *p; }
+    Iterator &operator++() { ++p; return *this; }
+    bool operator!=(const Iterator &other) const { return p != other.p; }
+  };
+  Receiver **buffer() const { return static_cast<Receiver **>(data); }
+  Iterator begin() const {
+    return Iterator(size == 0 ? nullptr : buffer());
+  }
+  Iterator end() const {
+    return Iterator(size == 0 ? nullptr : buffer() + size);
+  }
+};
+struct CollectReceivers {
+  TransmitterData *transmitter;
+  ReceiverArray &active;
+};
+extern void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(void *, const CollectReceivers &);
+
+namespace RadioManager {
+static __forceinline void Set(RadioMap<SoundPair>::Storage &table,
+                       const ReferenceHandle &key, SoundPair const &value) {
+  RadioMap<SoundPair>::NoOpPreviousValueHandler previous;
+  unsigned hash = RadioMap<SoundPair>::Hash(key.iBits);
+  while (!BSTScatterTableKernel_SetAt_RadioManager_5(&table, table.entries, hash, key, value, previous))
+    BSTScatterTableBase_Rehash_Handles(&table);
+}
+
+static __forceinline void Set(RadioMap<SceneChannel *>::Storage &table,
+                       const unsigned &key, SceneChannel *value) {
+  RadioMap<SceneChannel *>::NoOpPreviousValueHandler previous;
+  unsigned hash = RadioMap<SceneChannel *>::Hash(key);
+  while (!BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(&table, table.entries, hash, key, value, previous))
+    BSTScatterTableBase_Rehash_uint_SceneChannel(&table);
+}
+
+// src: PC_PDB_2019 0x140cc1e00
+unsigned RadioSound(unsigned auiSceneID, TESObjectREFR &arTransmitterRef,
+                    BGSSoundDescriptorForm &arSound, float afDurationRemaining) {
+  unsigned result = ~0u;
+  MemoryContext context(47);
+  WriteGuard guard(RadioStateLock);
+  ReceiverArray activeReceiversA(ReceiverMap_2.storage.capacity -
+                                 ReceiverMap_2.storage.freeCount);
+  ReferenceHandle htransRef;
+  TESObjectREFR_GetHandle(&arTransmitterRef, &htransRef);
+  TransmitterData *transmitter;
+  if (!TransmitterMap_2.storage.get(htransRef.iBits, transmitter))
+    return result;
+  {
+    CollectReceivers collect = {transmitter, activeReceiversA};
+    BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(&ReceiverMap_2.storage, collect);
+  }
+  if (activeReceiversA.size > 0u) {
+    SceneChannel *pchannel;
+    RadioMap<SceneChannel *>::Storage &channels = transmitter->channels.storage;
+    bool present;
+    {
+      auto *entry = channels.find(auiSceneID);
+      present = entry != 0;
+      if (present)
+        pchannel = entry->value;
+    }
+    if (!present) {
+      pchannel = StaticObjectCache_SceneChannel_32_Acquire(SceneChannelCache_2);
+      Set(channels, auiSceneID, pchannel);
+    }
+    BSSoundHandle hfirstOne;
+    for (Receiver *const &receiver : activeReceiversA) {
+      SoundPair receiverHandles;
+      RadioMap<SoundPair>::Entry *entry =
+          pchannel->storage.find(receiver->handle.iBits);
+      if (entry)
+        receiverHandles = entry->value;
+      if (static_cast<unsigned char>(BSSoundHandle_IsValid(&receiverHandles.second)))
+        BSSoundHandle_FadeOutAndRelease(&receiverHandles.second, BGSAudio_QRadioStaticAttackTimeMS());
+      if (hfirstOne.instance == ~0u) {
+        BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), receiverHandles.second, arSound,
+                      0.0f, 0x8090, 0);
+        hfirstOne = receiverHandles.second;
+        pchannel->current = receiver->handle.iBits;
+      } else
+        BSAudioManager_GetSyncedPlaybackSoundHandle(&BSAudioManager_QInstance(), receiverHandles.second, hfirstOne,
+                      0x8090);
+      if (receiver != pPipboyReceiver)
+        SetSoundPositionFromReceiver(receiverHandles.second, ReferenceHandle(receiver->handle));
+      BSSoundHandle_SetOutputModel(&receiverHandles.second, receiver->output);
+      BGSSoundCategory *category =
+          receiver == pPipboyReceiver ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
+      BSSoundHandle_SetSoundCategory(&receiverHandles.second, category, 0);
+      BSSoundHandle_Play(&receiverHandles.second);
+      Set(pchannel->storage, receiver->handle, receiverHandles);
+    }
+    pchannel->active = true;
+    pchannel->remaining = afDurationRemaining > 0 ? afDurationRemaining : 0;
+    pchannel->soundID = result = arSound.iFormID;
+  }
+  return result;
+}
+} // namespace RadioManager
+}   // namespace ns_RadioManager_RadioSound
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140cc2340
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_RadioManager_RadioFile {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140cc2340
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiPrevious; }
+
+    unsigned int uiPrevious;
+};
+
+class BSAutoWriteLock {
+public:
+    BSAutoWriteLock(BSReadWriteLock& arLock) : pLock(&arLock) { pLock->LockForWrite(); }
+    ~BSAutoWriteLock() { pLock->UnlockWrite(); }
+
+    BSReadWriteLock* pLock;
+};
+
+class TESObjectREFR;
+
+template <int iIndexBits, int iAgeBits>
+class BSUntypedPointerHandle {
+public:
+    unsigned int handle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arOther) { this->handle = arOther.handle; }
+    bool operator==(const BSPointerHandle& arOther) const { return this->handle == arOther.handle; }
+};
+
+typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
+
+class TESObjectREFR {
+public:
+    ObjectRefHandle GetHandle();
+};
+
+namespace BSResource {
+struct FileID {
+    unsigned int uiFile;
+    unsigned int uiExt;
+};
+
+struct ID : public FileID {
+    unsigned int uiDir;
+};
+}
+
+class BSISoundOutputModel {
+public:
+    virtual ~BSISoundOutputModel();
+};
+
+class BGSSoundOutputBase {
+public:
+    virtual ~BGSSoundOutputBase();
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+class BGSSoundOutput : public BGSSoundOutputBase, public BSISoundOutputModel {
+};
+
+class BSISoundCategory {
+public:
+    virtual ~BSISoundCategory();
+};
+
+class BGSSoundCategoryBase {
+public:
+    virtual ~BGSSoundCategoryBase();
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+};
+
+class BGSSoundCategory : public BGSSoundCategoryBase, public BSISoundCategory {
+};
+
+class BSSoundHandle {
+public:
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
+    void Clear() { iSoundID = 0xffffffff; bAssumeSuccess = false; eState = 0; }
+    bool BSSoundHandle_IsValid() const;
+    bool FadeOutAndRelease(unsigned short ausFadeTimeMS);
+    void SetOutputModel(const BSISoundOutputModel* apOutputModel);
+    void SetSoundCategory(const BSISoundCategory* apCategory, unsigned short ausFlags);
+    bool Play();
+
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
+
+class BSAudioManager {
+public:
+    void GetSoundHandleByFile(BSSoundHandle& arHandle, const BSResource::ID& arFile, unsigned int auiFlags, unsigned char aePriority, const char* apDebugName);
+    void GetSyncedPlaybackSoundHandle(BSSoundHandle& arHandle, BSSoundHandle& arSyncHandle, unsigned int auiFlags);
+};
+
+BSAudioManager* BSAudioManager_QInstance();
+
+namespace BGSAudio {
+unsigned short QRadioStaticAttackTimeMS();
+}
+
+BGSSoundOutput* BGSAudio_QPipboyVoiceOutputModel();
+BGSSoundCategory* BGSAudio_QPipboyRadioSoundCategory();
+BGSSoundCategory* BGSAudio_QWorldRadioSoundCategory();
+
+void SetSoundPositionFromReceiver(BSSoundHandle& arHandle, ObjectRefHandle ahReceiver);
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& arCRC, unsigned int auiValue, unsigned int auiSeed);
+}
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    explicit BSTArray(unsigned int auiCapacity)
+    {
+        InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), auiCapacity, sizeof(T));
+    }
+    ~BSTArray()
+    {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+
+    unsigned int QSize() const { return size; }
+    struct iterator {
+        T* ptr;
+        iterator(T* p) : ptr(p) {}
+        iterator(const iterator& o) : ptr(o.ptr) {}
+        bool operator!=(const iterator& o) const { return ptr != o.ptr; }
+        iterator& operator++() { ++ptr; return *this; }
+        T& operator*() const { return *ptr; }
+    };
+    iterator begin()
+    {
+        T* p = static_cast<T*>(this->data);
+        if (!size)
+            p = 0;
+        return iterator(p);
+    }
+    iterator end()
+    {
+        T* p = 0;
+        if (size)
+            p = static_cast<T*>(this->data) + size;
+        return iterator(p);
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+    explicit BSScrapArray(unsigned int auiCapacity) : BSTArray<T, BSScrapArrayAllocator>(auiCapacity) {}
+};
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <>
+struct BSTScatterTableDefaultHashPolicy<ObjectRefHandle> {
+    static bool Equal(const ObjectRefHandle& left, const ObjectRefHandle& right) { return left == right; }
+    static unsigned int Hash(const ObjectRefHandle& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key.handle, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                    if (!entry)
+                        break;
+                } while (entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    bool BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor);
+    bool BSTScatterTableKernel_SetAt_RadioManager_5(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x140ccc160
+template <class Traits>
+bool BSTScatterTableKernel<Traits>::BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+// @f4-second-body 0x140cccb30
+template <class Traits>
+bool BSTScatterTableKernel<Traits>::BSTScatterTableKernel_SetAt_RadioManager_5(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAtCh(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::BSTScatterTableKernel_SetAt_SceneChannel_NoOpPreviousValueFunctor(this->entries, hash, key, value, functor))
+            BSTScatterTableBase_Rehash_uint_SceneChannel();
+    }
+
+    __forceinline void SetAtHd(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::BSTScatterTableKernel_SetAt_RadioManager_5(this->entries, hash, key, value, functor))
+            BSTScatterTableBase_Rehash_Handles();
+    }
+
+    void BSTScatterTableBase_Rehash_uint_SceneChannel();
+    void BSTScatterTableBase_Rehash_Handles();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    typedef BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> Traits;
+
+    uint32_t GetSize() const { return table.size - table.freeCount; }
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<Traits> table;
+};
+
+struct ReceiverData {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    ObjectRefHandle hReceiver;
+    uint32_t unk3c;
+    BGSSoundOutput* pOutputModel;
+};
+
+struct SceneChannel {
+    struct Handles {
+        BSSoundHandle First;
+        BSSoundHandle Second;
+    };
+
+    typedef BSTHashMap<ObjectRefHandle, Handles, BSTDefaultScatterTable> HandlesMap;
+
+    HandlesMap handlesMap;
+    ObjectRefHandle hPrimaryReceiver;
+};
+
+struct TransmitterData {
+    typedef BSTHashMap<unsigned int, SceneChannel*, BSTDefaultScatterTable> ChannelMap;
+
+    ChannelMap channels;
+};
+
+struct CollectActiveReceivers {
+    CollectActiveReceivers(TransmitterData* apTransmitter, BSScrapArray<ReceiverData*>& arActive)
+        : pTransmitter(apTransmitter), activeReceiversA(arActive) {}
+
+    TransmitterData* pTransmitter;
+    BSScrapArray<ReceiverData*>& activeReceiversA;
+};
+
+struct ActiveReceiverTable {
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+
+    uint32_t GetSize() const { return size - freeCount; }
+
+    void BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(const CollectActiveReceivers& arFunctor) const;
+};
+
+struct SceneChannelCache {
+    SceneChannel* StaticObjectCache_SceneChannel_32_Acquire();
+};
+
+extern BSReadWriteLock RadioStateLock;
+extern BSTHashMap<ObjectRefHandle, TransmitterData*, BSTDefaultScatterTable> TransmitterMap_2;
+extern ActiveReceiverTable ReceiverMap_at_8;
+extern SceneChannelCache SceneChannelCache_2;
+extern ReceiverData* pPipboyReceiver;
+
+namespace RadioManager {
+
+// src: PC_PDB_2019 0x140cc2340
+void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSoundHandle& ahOutHandle, const BSResource::ID& arFile, const char* apDebugName)
+{
+    AutoMemContext memContext(47);
+    ahOutHandle.Clear();
+    BSAutoWriteLock lock(RadioStateLock);
+
+    BSScrapArray<ReceiverData*> activeReceiversA(ReceiverMap_at_8.GetSize());
+    ObjectRefHandle htransRef = arTransmitterRef.GetHandle();
+
+    TransmitterData* ptransmitter = 0;
+    TransmitterMap_2.GetAt(htransRef, ptransmitter);
+    if (ptransmitter) {
+        ReceiverMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(CollectActiveReceivers(ptransmitter, activeReceiversA));
+
+        if (activeReceiversA.QSize() > 0) {
+            SceneChannel* pchannel = 0;
+            if (!ptransmitter->channels.GetAt(auiSceneID, pchannel)) {
+                pchannel = SceneChannelCache_2.StaticObjectCache_SceneChannel_32_Acquire();
+                ptransmitter->channels.table.SetAtCh(auiSceneID, pchannel);
+            }
+
+            for (BSScrapArray<ReceiverData*>::iterator it = activeReceiversA.begin(), end = activeReceiversA.end(); it != end; ++it) {
+                SceneChannel::Handles receiverHandles;
+                pchannel->handlesMap.GetAt((*it)->hReceiver, receiverHandles);
+
+                if (receiverHandles.First.BSSoundHandle_IsValid())
+                    receiverHandles.First.FadeOutAndRelease(BGSAudio::QRadioStaticAttackTimeMS());
+
+                if (ahOutHandle.iSoundID == 0xffffffff) {
+                    BSAudioManager_QInstance()->GetSoundHandleByFile(receiverHandles.First, arFile, 0x90, 0x80, apDebugName);
+                    ahOutHandle = receiverHandles.First;
+                    pchannel->hPrimaryReceiver = (*it)->hReceiver;
+                } else {
+                    BSAudioManager_QInstance()->GetSyncedPlaybackSoundHandle(receiverHandles.First, ahOutHandle, 0x90);
+                }
+
+                bool bpipboy = (*it == pPipboyReceiver);
+                BGSSoundOutput* poutputModel;
+                if (!bpipboy) {
+                    ObjectRefHandle hrec = (*it)->hReceiver;
+                    SetSoundPositionFromReceiver(receiverHandles.First, hrec);
+                    poutputModel = (*it)->pOutputModel;
+                } else {
+                    poutputModel = BGSAudio_QPipboyVoiceOutputModel();
+                }
+                receiverHandles.First.SetOutputModel(poutputModel);
+
+                BGSSoundCategory* pcategory = bpipboy ? BGSAudio_QPipboyRadioSoundCategory() : BGSAudio_QWorldRadioSoundCategory();
+                receiverHandles.First.SetSoundCategory(pcategory, 0);
+                receiverHandles.First.Play();
+
+                pchannel->handlesMap.table.SetAtHd((*it)->hReceiver, receiverHandles);
+            }
+        }
+    }
+}
+
+}
+}   // namespace ns_RadioManager_RadioFile
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140cc3120
 namespace ns_RadioManager_SetReceiverActive {
@@ -1097,11 +1984,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -1277,7 +2164,7 @@ void ReceiverData_RecalcTunedFreq(ReceiverData* apReceiver);
 
 typedef BSPointerHandle<TESObjectREFR> ReceiverHandle;
 
-extern BSReadWriteLock RadioStateLock_2;   // RadioStateLock
+extern BSReadWriteLock RadioStateLock;   // RadioStateLock
 // The receiver table of RadioManager.cpp (its real symbol name is unknown).
 extern BSTDefaultScatterTable<ReceiverHandle, ReceiverData*> ReceiverMap_at_8;
 
@@ -1291,7 +2178,7 @@ bool RadioManager::SetReceiverActive(BSPointerHandle<TESObjectREFR, BSUntypedPoi
 {
     AutoMemContext kContext(static_cast<MEM_CONTEXT>(47), false, 0, 0);
     ReceiverData* pReceiver = 0;
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(RadioStateLock_2);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(RadioStateLock);
 
     if (ReceiverMap_at_8.GetAt(ahReceiverRef, pReceiver) && abActive != pReceiver->bActive)
     {
@@ -1456,7 +2343,7 @@ struct ReceiverMap
 };
 
 extern ReceiverMap ReceiverMap_2;
-extern BSReadWriteLock RadioStateLock_2;   // RadioStateLock
+extern BSReadWriteLock RadioStateLock;   // RadioStateLock
 extern const float real_3f800000;       // 1.0f
 
 namespace RadioManager
@@ -1473,7 +2360,7 @@ bool RadioManager::SetReceiverVolume(BSPointerHandle<TESObjectREFR> ahReceiverRe
 		afVolume = 0.0f;
 
 	RadioReceiverData* pReceiver = 0;
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(RadioStateLock_2);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(RadioStateLock);
 	if (ReceiverMap_2.kMap.GetAt(ahReceiverRef, pReceiver))
 		pReceiver->fVolume = afVolume;
 	return pReceiver != 0;
@@ -1620,12 +2507,12 @@ public:
 	bool bTuned;   // 5c
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 struct AutoMemContext
 {
-	AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-	~AutoMemContext() { etMemContextS_2 = iOld; }
+	AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+	~AutoMemContext() { etMemContextS = iOld; }
 	int iOld;
 };
 
@@ -1641,7 +2528,7 @@ struct ReceiverMap
 };
 
 extern ReceiverMap ReceiverMap_2;
-extern BSReadWriteLock RadioStateLock_2;   // RadioStateLock
+extern BSReadWriteLock RadioStateLock;   // RadioStateLock
 
 namespace RadioManager
 {
@@ -1653,7 +2540,7 @@ bool RadioManager::SetReceiverFrequency(BSPointerHandle<TESObjectREFR> ahReceive
 {
 	AutoMemContext kMemContext(0x2f);
 	ReceiverData* pReceiver = 0;
-	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(RadioStateLock_2);
+	BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLocker(RadioStateLock);
 	if (ReceiverMap_2.kMap.GetAt(ahReceiverRef, pReceiver))
 	{
 		pReceiver->SetCurrFreq(afFrequency);
@@ -1667,15 +2554,15 @@ bool RadioManager::SetReceiverFrequency(BSPointerHandle<TESObjectREFR> ahReceive
 // @f4 0x140cc3450
 namespace ns_RadioManager_Update {
 enum MEM_CONTEXT { kAudioContext = 47 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     MEM_CONTEXT previousContext;
@@ -1761,28 +2648,28 @@ struct TransmitterUpdate {};
 struct ReceiverUpdate {
     const float& elapsed;
 
-    BSContainer::ForEachResult lambda_d5b93287_operator_call(const TransmitterUpdate&, ReceiverData* receiver) const;
+    BSContainer::ForEachResult RadioManager_lambda_d5b93287_operator_call(const TransmitterUpdate&, ReceiverData* receiver) const;
 };
 
 struct TransmitterTable {
     BSContainer::ForEachResult BSTScatterTableBase_ForEachImpl_lambda_298336ac(const TransmitterUpdate& update);
 };
 
-extern "C" BSReadWriteLock RadioStateLock_2;
+extern "C" BSReadWriteLock RadioStateLock;
 extern "C" float appTimer_fDelta;
-extern "C" uint32_t uiPathSearchesThisFrame_2;
+extern "C" uint32_t uiPathSearchesThisFrame;
 extern "C" ReceiverTable ReceiverMap_at_8;
 extern "C" TransmitterTable TransmitterMap_at_8;
-extern "C" bool bFirstUpdate_2;
+extern "C" bool bFirstUpdate;
 
 namespace RadioManager {
 // src: PC_PDB_2019 0x140cc3450
 void Update()
 {
     AutoMemContext memoryContext(kAudioContext);
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock_2);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RadioStateLock);
     const float elapsed = appTimer_fDelta;
-    uiPathSearchesThisFrame_2 = 0;
+    uiPathSearchesThisFrame = 0;
     const ReceiverUpdate receiverUpdate = {elapsed};
     const TransmitterUpdate transmitterUpdate;
 
@@ -1790,10 +2677,10 @@ void Update()
     const ReceiverTable::const_iterator end = ReceiverMap_at_8.end();
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (; entry != end && result == BSContainer::kContinue; ++entry)
-        result = receiverUpdate.lambda_d5b93287_operator_call(transmitterUpdate, entry->value);
+        result = receiverUpdate.RadioManager_lambda_d5b93287_operator_call(transmitterUpdate, entry->value);
 
     TransmitterMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_298336ac(transmitterUpdate);
-    bFirstUpdate_2 = false;
+    bFirstUpdate = false;
 }
 }
 }   // namespace ns_RadioManager_Update
@@ -1852,28 +2739,28 @@ struct ArenaWrapper {
     BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>* list;
 };
 
-extern void* pPipboyReceiver_2;
-extern BSReadWriteLock RadioStateLock_2;
+extern void* pPipboyReceiver;
+extern BSReadWriteLock RadioStateLock;
 extern char TransmitterMap_at_8;
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_2b1b7881(void* target, ArenaWrapper* wrapper);
 
 void UpdateInteriorReception(TESObjectCELL* cell) {
-    if ((cell->flags40 & 1) == 0 || !pPipboyReceiver_2) {
+    if ((cell->flags40 & 1) == 0 || !pPipboyReceiver) {
         return;
     }
 
     BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> list;
     cell->BuildTeleportDoorList(list);
-    RadioStateLock_2.LockForWrite();
+    RadioStateLock.LockForWrite();
     ArenaWrapper wrapper;
     wrapper.list = &list;
     BSTScatterTableBase_ForEachImpl_lambda_2b1b7881(&TransmitterMap_at_8, &wrapper);
-    RadioStateLock_2.UnlockWrite();
+    RadioStateLock.UnlockWrite();
 }
 }   // namespace ns_UpdateInteriorReception
 
 // @f4 0x140cc5860
-namespace ns_lambda_2b1b7881_operator_call {
+namespace ns_RadioManager_lambda_2b1b7881_operator_call {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -2250,7 +3137,7 @@ public:
 
 typedef BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> ReceiverArena;
 
-float RadioPathSearch_TESObjectREFR_TESObjectREFR_float(TESObjectREFR& arTransmitter, TESObjectREFR& arReceiver, float afRange); // RadioPathSearch
+float RadioPathSearch(TESObjectREFR& arTransmitter, TESObjectREFR& arReceiver, float afRange); // RadioPathSearch
 
 namespace {
 struct RangeInfo {
@@ -2271,20 +3158,20 @@ struct RangeInfoCache {
 };
 }
 
-extern A0xa30a2e76::ReceiverData* pPipboyReceiver_2; // pPipboyReceiver
+extern A0xa30a2e76::ReceiverData* pPipboyReceiver; // pPipboyReceiver
 extern A0xa30a2e76::RangeInfoCache RangeInfoCache_2; // RangeInfoCache
 
 namespace {
 
 // the receiver range visitor of RadioManager (a lambda capturing the receivers)
 struct RangeVisitor {
-    BSContainer::ForEachResult lambda_2b1b7881_operator_call(ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* __formal) const;
+    BSContainer::ForEachResult RadioManager_lambda_2b1b7881_operator_call(ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* __formal) const;
 
     ReceiverArena& rReceivers;
 };
 
 // src: PC_PDB_2019 0x140cc5860
-BSContainer::ForEachResult RangeVisitor::lambda_2b1b7881_operator_call(ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* __formal) const
+BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_call(ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* __formal) const
 {
     NiPointer<TESObjectREFR> sptrans;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahTransRef, sptrans);
@@ -2303,15 +3190,15 @@ BSContainer::ForEachResult RangeVisitor::lambda_2b1b7881_operator_call(ObjectRef
             if (ffrequency >= BGSAudio::QPipboyRadioMinFrequency() && !(ffrequency > BGSAudio::QPipboyRadioMaxFrequency())) {
                 bool binRange = false;
                 for (TESObjectREFR* preceiver : rReceivers) {
-                    if (!preceiver->IsDisabled() && !(RadioPathSearch_TESObjectREFR_TESObjectREFR_float(*sptrans, *preceiver, radioData.fRange) > radioData.fRange)) {
+                    if (!preceiver->IsDisabled() && !(RadioPathSearch(*sptrans, *preceiver, radioData.fRange) > radioData.fRange)) {
                         binRange = true;
                         break;
                     }
                 }
                 RangeInfo* prangeInfo;
-                if (!pPipboyReceiver_2->map.GetAt(ahTransRef, prangeInfo)) {
+                if (!pPipboyReceiver->map.GetAt(ahTransRef, prangeInfo)) {
                     prangeInfo = RangeInfoCache_2.StaticObjectCache_RangeInfo_256_Acquire();
-                    pPipboyReceiver_2->map.SetAt(ahTransRef, prangeInfo);
+                    pPipboyReceiver->map.SetAt(ahTransRef, prangeInfo);
                 }
                 prangeInfo->bInRange = binRange;
             }
@@ -2321,10 +3208,10 @@ BSContainer::ForEachResult RangeVisitor::lambda_2b1b7881_operator_call(ObjectRef
 }
 
 }
-}   // namespace ns_lambda_2b1b7881_operator_call
+}   // namespace ns_RadioManager_lambda_2b1b7881_operator_call
 
 // @f4 0x140cc5ba0
-namespace ns_lambda_a048067f_operator_call {
+namespace ns_RadioManager_lambda_a048067f_operator_call {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -2626,23 +3513,23 @@ struct ReceiverData {
     BSTHashMap<ObjectRefHandle, ReceiverSlot*, BSTDefaultScatterTable> map;
 };
 
-void AddDetectedTransmitter_TransmitterData(TransmitterData* apTransData); // AddDetectedTransmitter
+void AddDetectedTransmitter(TransmitterData* apTransData); // AddDetectedTransmitter
 }
 
-extern uint32_t uiPathSearchesThisFrame_2; // uiPathSearchesThisFrame
-extern A0xa30a2e76::ReceiverData* pPipboyReceiver_2; // pPipboyReceiver
+extern uint32_t uiPathSearchesThisFrame; // uiPathSearchesThisFrame
+extern A0xa30a2e76::ReceiverData* pPipboyReceiver; // pPipboyReceiver
 
 namespace {
 
 // the transmitter visitor of RadioManager (a lambda without captures)
 struct TransmitterVisitor {
-    BSContainer::ForEachResult lambda_a048067f_operator_call(const ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* apTransData) const;
+    BSContainer::ForEachResult RadioManager_lambda_a048067f_operator_call(const ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* apTransData) const;
 };
 
 // src: PC_PDB_2019 0x140cc5ba0
-BSContainer::ForEachResult TransmitterVisitor::lambda_a048067f_operator_call(const ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* apTransData) const
+BSContainer::ForEachResult TransmitterVisitor::RadioManager_lambda_a048067f_operator_call(const ObjectRefHandle& ahTransRef, A0xa30a2e76::TransmitterData* apTransData) const
 {
-    uiPathSearchesThisFrame_2 = 0;
+    uiPathSearchesThisFrame = 0;
     RADIO_DATA radioData;
     bool bhasData = false;
     {
@@ -2655,15 +3542,15 @@ BSContainer::ForEachResult TransmitterVisitor::lambda_a048067f_operator_call(con
     if (bhasData) {
         float ffrequency = radioData.fFrequency;
         if (ffrequency >= BGSAudio::QPipboyRadioMinFrequency() && !(ffrequency > BGSAudio::QPipboyRadioMaxFrequency())) {
-            A0xa30a2e76::ReceiverData* preceiver = pPipboyReceiver_2;
+            A0xa30a2e76::ReceiverData* preceiver = pPipboyReceiver;
             A0xa30a2e76::ReceiverSlot* pslot = 0;
             if (preceiver->map.GetAt(ahTransRef, pslot)) {
                 pslot->unk30 = 0;
                 pslot->unk20 = 0;
             }
-            if (pPipboyReceiver_2->UpdateRangeInfo(ahTransRef, radioData, apTransData->unk34, pslot)->bDetected) {
+            if (pPipboyReceiver->UpdateRangeInfo(ahTransRef, radioData, apTransData->unk34, pslot)->bDetected) {
                 apTransData->bDetected = true;
-                A0xa30a2e76::AddDetectedTransmitter_TransmitterData(apTransData);
+                A0xa30a2e76::AddDetectedTransmitter(apTransData);
             }
         }
     }
@@ -2671,7 +3558,262 @@ BSContainer::ForEachResult TransmitterVisitor::lambda_a048067f_operator_call(con
 }
 
 }
-}   // namespace ns_lambda_a048067f_operator_call
+}   // namespace ns_RadioManager_lambda_a048067f_operator_call
+
+// @f4 0x140cc6560
+#pragma push_macro("BSSPINLOCK_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_RequestDeferredTeleportDoorDistance {
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class TESObjectREFR;
+class BSNavmeshInfo;
+class BSPathingCell;
+
+// src: PC_PDB_2019 (reference counting kept in the object itself)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static __forceinline void Acquire(T* object) { object->IncRef(); }
+    static __forceinline void Release(T* object) { if (object->DecRef() == 0) object->DeleteThis(); }
+};
+
+// src: PC_PDB_2019 (8 bytes: pPtr)
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(nullptr) {}
+    explicit BSTSmartPointer(T* object) : pPtr(object) { if (pPtr) RefManager<T>::Acquire(pPtr); }
+    template <class U> BSTSmartPointer(const BSTSmartPointer<U, RefManager>& other) : pPtr(other.pPtr) { if (pPtr) RefManager<T>::Acquire(pPtr); }
+    ~BSTSmartPointer() { T* object = pPtr; if (object) RefManager<T>::Release(object); }
+    __forceinline BSTSmartPointer& operator=(T* object)
+    {
+        T* old = pPtr;
+        if (object != old)
+        {
+            if (object)
+                RefManager<T>::Acquire(object);
+            pPtr = object;
+            if (old)
+                RefManager<T>::Release(old);
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+
+    T* pPtr;
+};
+
+// src: PC_PDB_2019 (4 bytes)
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted() : refCount(0) {}
+    __forceinline long IncRef() { return _InterlockedIncrement(&refCount); }
+    __forceinline long DecRef() { return _InterlockedDecrement(&refCount); }
+
+    long refCount;
+};
+
+// src: PC_PDB_2019 (0x30 bytes)
+class BSPathingLocation
+{
+public:
+    BSPathingLocation(const BSPathingLocation& other);             // 0x142488de0
+    ~BSPathingLocation();                                          // 0x1424891c0
+    BSPathingLocation& operator=(const BSPathingLocation& other);  // 0x1424891f0
+
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const void* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags;
+    unsigned char uiClientData;
+};
+
+class Pathing
+{
+public:
+    BSPathingLocation MakePathingLocation(const TESObjectREFR* refr);  // 0x140768620
+};
+
+class TESObjectREFR
+{
+public:
+    TESObjectREFR* GetWorldLocationMarkerRef() const;  // 0x1403f7410
+};
+
+// src: PDB 1.10.155
+struct BSPathingStart
+{
+    __forceinline void SetLocation(const BSPathingLocation& location)
+    {
+        const unsigned char clientData = Location.uiClientData;
+        Location = location;
+        Location.uiClientData = clientData;
+    }
+
+    BSPathingLocation Location;
+    float Tangent;
+};
+
+// src: PDB 1.10.155
+struct BSPathingGoal
+{
+    __forceinline void SetLocation(const BSPathingLocation& location)
+    {
+        const unsigned char clientData = Location.uiClientData;
+        Location = location;
+        Location.uiClientData = clientData;
+    }
+
+    NiPoint3 TargetPoint;
+    float fTargetAngleTolerance;
+    BSPathingLocation Location;
+    float fZDelta;
+    float fGoalRadius;
+    float fNormalizedSpeedAtGoal;
+};
+
+// src: PDB 1.10.155
+struct BSPathingActorAttributes
+{
+    float fRadius;
+    float fHeight;
+    float fFloatHeight;
+    void* spLockData;
+    __forceinline void ClearFlags(unsigned int mask) { uiData &= ~mask; }
+    __forceinline void SetFlags(unsigned int mask) { uiData |= mask; }
+    unsigned int uiData;
+    unsigned char ucTraversalFlags;
+};
+
+// src: PDB 1.10.155
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+    __forceinline long IncRef() { return _InterlockedIncrement(&refCount); }
+    __forceinline long DecRef() { return _InterlockedDecrement(&refCount); }
+    __forceinline void DeleteThis() { delete this; }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    long refCount;
+    BSPathingStart Start;
+    BSPathingGoal Goal;
+    unsigned char pad98[0x28];
+    BSPathingActorAttributes ActorAttributes;
+};
+
+// src: PDB 1.10.155 (0x190 bytes)
+class QuestPathingRequest : public BSPathingRequest
+{
+public:
+    QuestPathingRequest();                                                                             // 0x140288920
+    virtual ~QuestPathingRequest();
+    void SetFallbackStartAndEnd(BSPathingLocation& start, BSPathingLocation& end);          // 0x140288a60
+
+    unsigned char padE0[0xb0];
+};
+
+// src: PDB 1.10.155 (heap allocator with inline elements)
+struct PathingMessageAllocator
+{
+    PathingMessageAllocator() : capacity(0x80000000) {}
+
+    unsigned int capacity;
+    void* local[3];
+};
+
+// src: PDB 1.10.155
+struct PathingMessageArray : public PathingMessageAllocator, public BSTArrayBase
+{
+};
+
+class BSActorPathingMessageQueue;
+void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* queue, int flags);
+
+// src: PDB 1.10.155 (0x38 bytes)
+class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
+{
+public:
+    __forceinline BSActorPathingMessageQueue() {}
+    __forceinline void DeleteThis() { BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1); }  // the scalar deleting destructor
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    PathingMessageArray messages;
+    BSSpinLock messagesLock;
+};
+
+class BSPathManager
+{
+public:
+    BSPathManager();                                                                                    // 0x1424a4830
+    bool BuildPath(const BSTSmartPointer<BSPathingRequest>& request, const BSTSmartPointer<BSActorPathingMessageQueue>& queue, bool background);  // 0x1424a4ab0
+};
+
+// src: PDB 1.10.155
+struct RangeInfo
+{
+    NiPoint3 LastTransLoc;
+    NiPoint3 LastRcvrLoc;
+    BSTSmartPointer<BSActorPathingMessageQueue> spPathMessageQueue;
+};
+
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern unsigned char BSPathManager_QInstance_instance[];
+extern unsigned int BSPathManager_QInstance_local_static_guard;
+void BSPathManager_ctor(void* instance);
+void atexit_BSPathManager_QInstance_instance();
+int atexit_atonexit(void (*fn)());
+
+// Q14: the first-use guard is written out; the function static, its guard and its exit destructor have no names in the shared map.
+static __forceinline BSPathManager& PathManager()
+{
+    if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
+    {
+        BSPathManager_QInstance_local_static_guard |= 1;
+        BSPathManager_ctor(BSPathManager_QInstance_instance);
+        atexit_atonexit(&atexit_BSPathManager_QInstance_instance);
+    }
+    return *reinterpret_cast<BSPathManager*>(BSPathManager_QInstance_instance);
+}
+
+// src: PC_PDB_2019 0x140cc6560
+void RequestDeferredTeleportDoorDistance(const TESObjectREFR& arTransmitter, const TESObjectREFR& arReceiver, RangeInfo* apCurrRange)
+{
+    if (apCurrRange && !apCurrRange->spPathMessageQueue.pPtr)
+    {
+        BSPathingLocation transmitterPathingLoc(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(&arTransmitter));
+        BSPathingLocation receiverPathingLoc(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(&arReceiver));
+
+        apCurrRange->spPathMessageQueue = new BSActorPathingMessageQueue;
+
+        BSTSmartPointer<QuestPathingRequest> spRequest(new QuestPathingRequest);
+        spRequest->ActorAttributes.ClearFlags(8);
+        spRequest->ActorAttributes.SetFlags(4);
+        spRequest->Start.SetLocation(transmitterPathingLoc);
+        spRequest->Goal.SetLocation(receiverPathingLoc);
+
+        const TESObjectREFR* pReceiverMarker = arReceiver.GetWorldLocationMarkerRef();
+        const TESObjectREFR* pTransmitterMarker = arTransmitter.GetWorldLocationMarkerRef();
+        if (pReceiverMarker || pTransmitterMarker)
+        {
+            BSPathingLocation altReceiverPathingLoc(pReceiverMarker ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pReceiverMarker) : receiverPathingLoc);
+            BSPathingLocation altTransmitterPathingLoc(pTransmitterMarker ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pTransmitterMarker) : transmitterPathingLoc);
+            spRequest->SetFallbackStartAndEnd(altTransmitterPathingLoc, altReceiverPathingLoc);
+        }
+
+        PathManager().BuildPath(spRequest, apCurrRange->spPathMessageQueue, true);
+    }
+}
+}   // namespace ns_RequestDeferredTeleportDoorDistance
+#pragma pop_macro("BSSPINLOCK_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140cc68b0
 namespace ns_CheckForDeferredTeleportDoorDistanceResults {
@@ -2713,7 +3855,7 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float fRadioPathSearchInterval_uValue_str;
 extern float fRadioPathSearchFailTimeMult_uValue_str;
 extern float real_3f800000;
-extern ReceiverData* pPipboyReceiver_2;
+extern ReceiverData* pPipboyReceiver;
 extern PipboyRadioManager* pPlayer_2;
 
 inline void FreeGameMemory(void* apMemory)
@@ -2888,7 +4030,7 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
             if (resultMsg.eType == 0 && spRequest)
             {
                 float fDist = spRequest->Path.ComputeLength();
-                if (apReceiverDataC == pPipboyReceiver_2)
+                if (apReceiverDataC == pPipboyReceiver)
                 {
                     PipboyRadioManager* pMgr = pPlayer_2;
                     if (pMgr && pMgr->pHolder && (pMgr->pHolder->uiFlags & 1))
@@ -2924,7 +4066,7 @@ bool CheckForDeferredTeleportDoorDistanceResults(const ReceiverData* const apRec
 }   // namespace ns_CheckForDeferredTeleportDoorDistanceResults
 
 // @f4 0x140ccadc0
-namespace ns_BSTScatterTableBase_ForEachImpl_RadioManager_3 {
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5013f851 {
 class BSHandleRefObject
 {
 public:
@@ -3277,8 +4419,8 @@ typedef BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR>, BSTScatterTableD
 // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<...>::SetForEachConstShimFunctor<lambda> >; a lambda type cannot be
 // named in a matching symbol, so the instantiation is written out here.
 // src: PC_PDB_2019 0x140ccadc0
-void BSTScatterTableBase_ForEachImpl_RadioManager_3(const TransmitterSet::table_type* apTable, const TransmitterSet::SetForEachConstShimFunctor<RegisterTransmitterFunctor>& aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_5013f851(const TransmitterSet::table_type* apTable, const TransmitterSet::SetForEachConstShimFunctor<RegisterTransmitterFunctor>& aFunctor)
 {
     apTable->ForEachImpl(aFunctor);
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_RadioManager_3
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5013f851

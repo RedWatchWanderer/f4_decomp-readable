@@ -274,7 +274,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkInplaceArray_unsigned_int_128_hkContainerHeapAllocator_dtor
 
 // @f4 0x141799340
-namespace ns_hkInplaceArray_dtor_hknpHybridBroadPhase {
+namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkAabb16_Node_32 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141799340)
 
 struct hkMemoryAllocator {
@@ -309,10 +309,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkInplaceArray_dtor_hknpHybridBroadPhase
+}   // namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkAabb16_Node_32
 
 // @f4 0x1417993a0
-namespace ns_hkInplaceArray_dtor_hknpHybridBroadPhase_2 {
+namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x1417993a0)
 
 struct hkMemoryAllocator {
@@ -347,10 +347,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkInplaceArray_dtor_hknpHybridBroadPhase_2
+}   // namespace ns_hkInplaceArray_dtor_hknpHybridAabbTree_hkContainerTempAllocator
 
 // @f4 0x141799400
-namespace ns_hkInplaceArray_dtor_hknpHybridBroadPhase_3 {
+namespace ns_hkInplaceArray_dtor_TraverseHelper {
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
@@ -414,7 +414,7 @@ typedef TraverseHelper<unsigned int, unsigned int, hkAabb16>::LevelData TLevelDa
 template <>
 hkInplaceArray<TLevelData, 32, hkContainerTempAllocator>::~hkInplaceArray() {
 }
-}   // namespace ns_hkInplaceArray_dtor_hknpHybridBroadPhase_3
+}   // namespace ns_hkInplaceArray_dtor_TraverseHelper
 
 // @f4 0x141799460
 namespace ns_hkInplaceArray_UpdateWorkStruct_64_hkContainerTempAllocator_dtor {

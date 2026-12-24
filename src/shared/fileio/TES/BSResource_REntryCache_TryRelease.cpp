@@ -42,7 +42,7 @@ public:
     unsigned int uiCounter;
 };
 
-extern unsigned char BSResource_REntryCache_deadbeef_12[4];
+extern unsigned char BSResource_REntryCache_deadbeef_BGSDistantObjectBlock[4];
 
 class BGSDistantObjectBlock;
 
@@ -156,7 +156,7 @@ namespace BSResource
         {
             // The function-local static deadbeef (four bytes, DE AD BE EF), read through its placeholder because the
             // checker cannot bind it. src: PDB 1.10.155 (the static's name)
-            return reinterpret_cast<BGSDistantObjectBlockEntry*>(BSResource_REntryCache_deadbeef_12);
+            return reinterpret_cast<BGSDistantObjectBlockEntry*>(BSResource_REntryCache_deadbeef_BGSDistantObjectBlock);
         }
         void ReleaseWriteCtrl()
         {

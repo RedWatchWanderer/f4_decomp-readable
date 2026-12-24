@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141ec07a0
-namespace ns_hclInputConvertOperator_ctor_void {
+namespace ns_hclInputConvertOperator_ctor_hclInputConvertOperatorCpu {
 extern const void* hclOperator_vftable;
 extern const void* hclInputConvertOperator_vftable;
 void hkStringPtr_ctor_char(void* base, uint32_t arg);
@@ -38,7 +38,7 @@ hclOperator* hclInputConvertOperator_ctor(hclOperator* self)
 
     return self;
 }
-}   // namespace ns_hclInputConvertOperator_ctor_void
+}   // namespace ns_hclInputConvertOperator_ctor_hclInputConvertOperatorCpu
 
 // @f4 0x141ec0810
 namespace ns_hclInputConvertOperator_dtor {
@@ -145,7 +145,7 @@ void hclInputConvertOperator_getTransformSetUsage(hclInputConvertOperator* objec
 // @f4 0x141ec08d0
 namespace ns_hclInputConvertOperator_executeCpu {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 class hkMonitorStream {
     struct TimerCommand {
         const char *m_command;
@@ -311,7 +311,7 @@ void hclInputConvertOperator::executeCpu(const hclBuffer &userBuffer, const hclB
             break;
         }
     }
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_hclInputConvertOperator_executeCpu
 

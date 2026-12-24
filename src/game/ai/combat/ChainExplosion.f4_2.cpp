@@ -1,473 +1,461 @@
 // Functions of game/ai/combat/ChainExplosion in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include <float.h>
+#include "NiRefObject.h"
+#include "BSTArray.h"
 #include <intrin.h>
-#include <new>
-#include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include <new>
 
-// @f4 0x140d20b90
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_ChainExplosion_FindNextTarget {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-class BSHandleRefObject {
+// @f4 0x140d20130
+namespace ns_ChainExplosion_ctor {
+// A data record.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
+class BaseFormComponent {
 public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    uint32_t QHandleIndex() const { return static_cast<uint32_t>(refCount) >> 11; }
-
-    long refCount;
+    virtual ~BaseFormComponent();
+};
+class TESForm : public BaseFormComponent {
+public:
+    uint8_t pad08[0x12];
+    uint8_t formType;   // +1A
+    uint8_t pad1B[5];
+};
+class BSHandleRefObject : public NiRefObject {
+};
+// An event receiver.  src: PC_PDB_2019 (class name)
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+};
+// An event sender (no vtable).  src: PC_PDB_2019 (class name); layout src: reasoned
+template <class Event>
+class BSTEventSource {
+public:
+    uint8_t pad00[0x58];
+};
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent {
+    struct Event;
+}
+namespace ActorValueEvents {
+    struct ActorValueChangedEvent;
+}
+struct BeamProjectileImpactEvent;
+// The other bases of a reference.  src: PC_PDB_2019 (class names)
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+};
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
 };
 
+class Projectile;
+// A placed object.  src: PC_PDB_2019 (class name and bases); layout src: modding community (CommonLibF4)
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+    public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+    public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner,
+    public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    virtual void VirtualSlot001();
+    virtual void VirtualSlot002();
+    virtual void VirtualSlot003();
+    virtual void VirtualSlot004();
+    virtual void VirtualSlot005();
+    virtual void VirtualSlot006();
+    virtual void VirtualSlot007();
+    virtual void VirtualSlot008();
+    virtual void VirtualSlot009();
+    virtual void VirtualSlot010();
+    virtual void VirtualSlot011();
+    virtual void VirtualSlot012();
+    virtual void VirtualSlot013();
+    virtual void VirtualSlot014();
+    virtual void VirtualSlot015();
+    virtual void VirtualSlot016();
+    virtual void VirtualSlot017();
+    virtual void VirtualSlot018();
+    virtual void VirtualSlot019();
+    virtual void VirtualSlot020();
+    virtual void VirtualSlot021();
+    virtual void VirtualSlot022();
+    virtual void VirtualSlot023();
+    virtual void VirtualSlot024();
+    virtual void VirtualSlot025();
+    virtual void VirtualSlot026();
+    virtual void VirtualSlot027();
+    virtual void VirtualSlot028();
+    virtual void VirtualSlot029();
+    virtual void VirtualSlot030();
+    virtual void VirtualSlot031();
+    virtual void VirtualSlot032();
+    virtual void VirtualSlot033();
+    virtual void VirtualSlot034();
+    virtual void VirtualSlot035();
+    virtual void VirtualSlot036();
+    virtual void VirtualSlot037();
+    virtual void VirtualSlot038();
+    virtual void VirtualSlot039();
+    virtual void VirtualSlot040();
+    virtual void VirtualSlot041();
+    virtual void VirtualSlot042();
+    virtual void VirtualSlot043();
+    virtual void VirtualSlot044();
+    virtual void VirtualSlot045();
+    virtual void VirtualSlot046();
+    virtual void VirtualSlot047();
+    virtual void VirtualSlot048();
+    virtual void VirtualSlot049();
+    virtual void VirtualSlot050();
+    virtual void VirtualSlot051();
+    virtual void VirtualSlot052();
+    virtual void VirtualSlot053();
+    virtual void VirtualSlot054();
+    virtual void VirtualSlot055();
+    virtual void VirtualSlot056();
+    virtual void VirtualSlot057();
+    virtual void VirtualSlot058();
+    virtual void VirtualSlot059();
+    virtual void VirtualSlot060();
+    virtual void VirtualSlot061();
+    virtual void VirtualSlot062();
+    virtual void VirtualSlot063();
+    virtual void VirtualSlot064();
+    virtual void VirtualSlot065();
+    virtual void VirtualSlot066();
+    virtual void VirtualSlot067();
+    virtual void VirtualSlot068();
+    virtual void VirtualSlot069();
+    virtual void VirtualSlot070();
+    virtual void VirtualSlot071();
+    virtual void VirtualSlot072();
+    virtual void VirtualSlot073();
+    virtual void VirtualSlot074();
+    virtual void VirtualSlot075();
+    virtual void VirtualSlot076();
+    virtual void VirtualSlot077();
+    virtual void VirtualSlot078();
+    virtual void VirtualSlot079();
+    virtual void VirtualSlot080();
+    virtual void VirtualSlot081();
+    virtual void VirtualSlot082();
+    virtual void VirtualSlot083();
+    virtual void VirtualSlot084();
+    virtual void VirtualSlot085();
+    virtual void VirtualSlot086();
+    virtual void VirtualSlot087();
+    virtual void VirtualSlot088();
+    virtual void VirtualSlot089();
+    virtual void VirtualSlot090();
+    virtual void VirtualSlot091();
+    virtual void VirtualSlot092();
+    virtual void VirtualSlot093();
+    virtual void VirtualSlot094();
+    virtual void VirtualSlot095();
+    virtual void VirtualSlot096();
+    virtual void VirtualSlot097();
+    virtual void VirtualSlot098();
+    virtual void VirtualSlot099();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual void VirtualSlot103();
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual void VirtualSlot107();
+    virtual void VirtualSlot108();
+    virtual void VirtualSlot109();
+    virtual void VirtualSlot110();
+    virtual void VirtualSlot111();
+    virtual void VirtualSlot112();
+    virtual void VirtualSlot113();
+    virtual void VirtualSlot114();
+    virtual void VirtualSlot115();
+    virtual void VirtualSlot116();
+    virtual void VirtualSlot117();
+    virtual void VirtualSlot118();
+    virtual void VirtualSlot119();
+    virtual void VirtualSlot120();
+    virtual void VirtualSlot121();
+    virtual void VirtualSlot122();
+    virtual void VirtualSlot123();
+    virtual void VirtualSlot124();
+    virtual void VirtualSlot125();
+    virtual void VirtualSlot126();
+    virtual void VirtualSlot127();
+    virtual void VirtualSlot128();
+    virtual void VirtualSlot129();
+    virtual void VirtualSlot130();
+    virtual void VirtualSlot131();
+    virtual void VirtualSlot132();
+    virtual void VirtualSlot133();
+    virtual void VirtualSlot134();
+    virtual void VirtualSlot135();
+    virtual void VirtualSlot136();
+    virtual void VirtualSlot137();
+    virtual void VirtualSlot138();
+    virtual void VirtualSlot139();
+    virtual void VirtualSlot140();
+    virtual void VirtualSlot141();
+    virtual void VirtualSlot142();
+    virtual void VirtualSlot143();
+    virtual void VirtualSlot144();
+    virtual void VirtualSlot145();
+    virtual void VirtualSlot146();
+    virtual void VirtualSlot147();
+    virtual void VirtualSlot148();
+    virtual void VirtualSlot149();
+    virtual void VirtualSlot150();
+    virtual void VirtualSlot151();
+    virtual void VirtualSlot152();
+    virtual void VirtualSlot153();
+    virtual void VirtualSlot154();
+    virtual void VirtualSlot155();
+    virtual void VirtualSlot156();
+    virtual void VirtualSlot157();
+    virtual void VirtualSlot158();
+    virtual void VirtualSlot159();
+    virtual void VirtualSlot160();
+    virtual void VirtualSlot161();
+    virtual void VirtualSlot162();
+    virtual void VirtualSlot163();
+    virtual void VirtualSlot164();
+    virtual void VirtualSlot165();
+    virtual void VirtualSlot166();
+    virtual void VirtualSlot167();
+    virtual void VirtualSlot168();
+    virtual void VirtualSlot169();
+    virtual void VirtualSlot170();
+    virtual void VirtualSlot171();
+    virtual void VirtualSlot172();
+    virtual void VirtualSlot173();
+    virtual void VirtualSlot174();
+    virtual void VirtualSlot175();
+    virtual void VirtualSlot176();
+    virtual void VirtualSlot177();
+    virtual void VirtualSlot178();
+    virtual void VirtualSlot179();
+    virtual void VirtualSlot180();
+    virtual void VirtualSlot181();
+    // The reference as a projectile, or null.  src: reasoned
+    virtual Projectile* AsProjectile();
+    uint8_t padB8[0x58];
+};
+
+class TBO_InstanceData;
+class TESObjectWEAP : public TESForm {
+};
+// A form with its instance data.  src: PC_PDB_2019 (class name); layout src: reasoned
+class BGSObjectInstance {
+public:
+    // src: PC_PDB_2019 (bound names)
+    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
+    BGSObjectInstance& operator=(const BGSObjectInstance& arOther);
+    TESForm* pObject;
+    TBO_InstanceData* pInstanceData;
+};
+// The same for one form type.  src: PC_PDB_2019 (class name)
 template <class T>
-class NiPointer;
+class BGSObjectInstanceT : public BGSObjectInstance {
+public:
+    BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
+};
+
+// A position.  src: PC_PDB_2019 (class name)
+class NiPoint3 {
+public:
+    NiPoint3& operator=(const NiPoint3& arPoint)
+    {
+        x = arPoint.x;
+        y = arPoint.y;
+        z = arPoint.z;
+        return *this;
+    }
+    float x;
+    float y;
+    float z;
+};
+// A rotation.  src: PC_PDB_2019 (class name)
+class NiMatrix3 {
+public:
+    float entry[3][4];
+};
+
+// The magic system's types.  src: PC_PDB_2019 (namespace name)
+namespace MagicSystem {
+    // Where a spell is cast from.  src: PC_PDB_2019 (enum name); value names src: modding community (CommonLibF4)
+    enum CastingSource {
+        kLeftHand = 0,
+        kRightHand = 1,
+        kOther = 2,
+        kInstant = 3,
+        kCastingSourceCount = 4,
+    };
+}
+
+class BGSProjectile;
+// A shot in flight.  src: PC_PDB_2019 (class name); layout src: reasoned
+class Projectile : public TESObjectREFR {
+public:
+    // src: PC_PDB_2019 (bound name)
+    BGSProjectile* GetProjectileBase() const;
+    uint8_t pad110[0xc0];
+    MagicSystem::CastingSource eCastingSource;    // +1D0
+    uint8_t pad1D4[0x44];
+    float fPower;                                 // +218
+    uint8_t pad21C[0x1c];
+    BGSObjectInstanceT<TESObjectWEAP> kWeaponSource;  // +238
+};
 
 class Actor;
+class TESObjectCELL;
+class MagicItem;
+class EffectItem;
+// What casts a spell.  src: PC_PDB_2019 (class name); virtual order src: reasoned
+class MagicCaster {
+public:
+    virtual void VirtualSlot00();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    // src: reasoned
+    virtual MagicSystem::CastingSource GetCastingSource() const;
+};
+// An explosion's base form.  src: PC_PDB_2019 (class name); layout src: reasoned
+class BGSExplosion {
+public:
+    uint8_t pad00[0x100];
+    BGSProjectile* pSpawnProjectile;   // +100
+};
 
+// What an explosion is made from.  src: PC_PDB_2019 (struct name, fields and types)
+struct SpawnExplosionData {
+    BGSExplosion* pExplosionBase;    // +00
+    TESObjectCELL* pCell;            // +08
+    TESObjectREFR* pOwnerRef;        // +10
+    TESObjectREFR* pExplodedRef;     // +18
+    TESObjectREFR* pSpawnRef;        // +20
+    MagicItem* pSpell;               // +28
+    EffectItem* pEffect;             // +30
+    MagicCaster* pCaster;            // +38
+    NiPoint3 Origin;                 // +40
+    NiMatrix3 Rotation;              // +50
+    float fScale;                    // +80
+};
+
+// An explosion.  src: PC_PDB_2019 (class name); layout src: reasoned
+class Explosion : public TESObjectREFR {
+public:
+    // src: PC_PDB_2019 (bound name)
+    Explosion(SpawnExplosionData& arData);
+    uint8_t pad110[0x4f0];
+};
+
+// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+// BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
+void BSTArrayBase_ctor(BSTArrayBase* array);
+// A dynamic array.  src: PC_PDB_2019 (class name)
+template <class T, class Allocator>
+class BSTArray {
+public:
+    BSTArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+    Allocator allocator;
+    BSTArrayBase base;
+};
+
+// A handle to a reference.  src: PC_PDB_2019 (class names)
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
 public:
-    uint32_t handle;
+    BSUntypedPointerHandle() : iHandle(0) {}
+    uint32_t iHandle;
+};
+template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Untyped {
 };
 
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
+// An explosion that jumps from target to target.  src: PC_PDB_2019 (class name, bases, fields and types)
+class ChainExplosion : public Explosion, public BSTEventSink<BeamProjectileImpactEvent> {
 public:
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { this->handle = other.handle; }
-    BSPointerHandle& operator=(const BSPointerHandle& other)
-    {
-        this->handle = other.handle;
-        return *this;
-    }
-    BSPointerHandle& operator=(T* object);
-    bool operator!=(const BSPointerHandle& other) const { return this->handle != other.handle; }
-    operator bool() const;
-};
-
-extern uint32_t BSUntypedPointerHandle_21_5_hNull;   // the null handle
-
-class HandleManager;
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-public:
-    static BSPointerHandle<T> CreateHandle(T* object);
-    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& smartPointer);
-};
-
-template <class T, class Handle>
-inline BSPointerHandle<T, Handle>& BSPointerHandle<T, Handle>::operator=(T* object)
-{
-    BSPointerHandle created = BSPointerHandleManagerInterface<T, HandleManager>::CreateHandle(object);
-    this->handle = created.handle;
-    return *this;
-}
-
-template <class T, class Handle>
-inline BSPointerHandle<T, Handle>::operator bool() const
-{
-    return this->handle != BSUntypedPointerHandle_21_5_hNull;
-}
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(BSPointerHandle<T> handle) : m_pObject(0)
-    {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, *this);
-    }
-    NiPointer& operator=(T* object)
-    {
-        if (m_pObject != object) {
-            if (object)
-                object->IncRefCount();
-            T* previous = m_pObject;
-            m_pObject = object;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray() {}
-    BSTArray(uint32_t count) { InitialReserve(BSTArrayAllocatorFunctor<Allocator>(this), count, sizeof(T)); }
-    ~BSTArray()
-    {
-        T* items = static_cast<T*>(this->QBuffer());
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            size = 0;
-        }
-    }
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    uint32_t QSize() const { return size; }
-    uint32_t Add(const T& item)
-    {
-        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new (&(*this)[index]) T(item);
-        return index;
-    }
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
-public:
-    BSScrapArray() {}
-    BSScrapArray(uint32_t count) : BSTArray<T, BSScrapArrayAllocator>(count) {}
-};
-
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    float GetDistanceSqFromPoint(const NiPoint3& point) const;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
-    uint64_t unk0A8;
-    uint64_t unk0B0;
-    uint64_t unk0B8;
-    uint64_t unk0C0;
-    uint64_t unk0C8;
-    NiPoint3 location;
-    uint32_t unkDC;
-};
-
-class Actor : public TESObjectREFR {
-public:
-    float GetHeight() const;
-};
-
-class Explosion : public TESObjectREFR {
-public:
-    Actor* GetOwnerActor() const;
-
-    uint64_t unk0E0;
-    uint64_t unk0E8;
-    uint64_t unk0F0;
-    uint64_t unk0F8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint64_t unk1A8;
-    uint64_t unk1B0;
-    uint64_t unk1B8;
-    uint64_t unk1C0;
-    uint64_t unk1C8;
-    uint64_t unk1D0;
-    uint64_t unk1D8;
-    uint64_t unk1E0;
-    uint64_t unk1E8;
-    uint64_t unk1F0;
-    uint64_t unk1F8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2A0;
-    uint64_t unk2A8;
-    uint64_t unk2B0;
-    uint64_t unk2B8;
-    uint64_t unk2C0;
-    uint64_t unk2C8;
-    uint64_t unk2D0;
-    uint64_t unk2D8;
-    uint64_t unk2E0;
-    uint64_t unk2E8;
-    uint64_t unk2F0;
-    uint64_t unk2F8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
-    uint64_t unk340;
-    uint64_t unk348;
-    uint64_t unk350;
-    uint64_t unk358;
-    uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
-    uint64_t unk378;
-    uint64_t unk380;
-    uint64_t unk388;
-    uint64_t unk390;
-    uint64_t unk398;
-    uint64_t unk3A0;
-    uint64_t unk3A8;
-    uint64_t unk3B0;
-    uint64_t unk3B8;
-    uint64_t unk3C0;
-    uint64_t unk3C8;
-    uint64_t unk3D0;
-    uint64_t unk3D8;
-    uint64_t unk3E0;
-    uint64_t unk3E8;
-    uint64_t unk3F0;
-    uint64_t unk3F8;
-    uint64_t unk400;
-    uint64_t unk408;
-    uint64_t unk410;
-    uint64_t unk418;
-    uint64_t unk420;
-    uint64_t unk428;
-    uint64_t unk430;
-    uint64_t unk438;
-    uint64_t unk440;
-    uint64_t unk448;
-    uint64_t unk450;
-    uint64_t unk458;
-    uint64_t unk460;
-    uint64_t unk468;
-    uint64_t unk470;
-    uint64_t unk478;
-    uint64_t unk480;
-    uint64_t unk488;
-    uint64_t unk490;
-    uint64_t unk498;
-    uint64_t unk4A0;
-    uint64_t unk4A8;
-    uint64_t unk4B0;
-    uint64_t unk4B8;
-    uint64_t unk4C0;
-    uint64_t unk4C8;
-    uint64_t unk4D0;
-    uint64_t unk4D8;
-    uint64_t unk4E0;
-    uint64_t unk4E8;
-    uint64_t unk4F0;
-    uint64_t unk4F8;
-    uint64_t unk500;
-    uint64_t unk508;
-    uint64_t unk510;
-    uint64_t unk518;
-    uint64_t unk520;
-    uint64_t unk528;
-    uint64_t unk530;
-    uint32_t unk538;
-    float radius;
-    uint64_t unk540;
-    uint64_t unk548;
-    uint64_t unk550;
-    uint64_t unk558;
-    uint64_t unk560;
-    uint64_t unk568;
-    uint64_t unk570;
-    uint64_t unk578;
-    uint64_t unk580;
-    uint64_t unk588;
-    uint64_t unk590;
-    uint64_t unk598;
-    uint64_t unk5A0;
-    uint64_t unk5A8;
-    uint64_t unk5B0;
-    uint64_t unk5B8;
-    uint64_t unk5C0;
-    uint64_t unk5C8;
-    uint64_t unk5D0;
-    uint64_t unk5D8;
-    uint64_t unk5E0;
-    uint64_t unk5E8;
-    uint64_t unk5F0;
-    uint64_t unk5F8;
-};
-
-class ProcessLists {
-public:
-    class GetActorsFilter {
-    public:
-        virtual ~GetActorsFilter() {}
-        virtual bool IsValid(Actor* actor) = 0;
-    };
-
-    void GetActorsWithinRangeOfPointFilter(const NiPoint3& point, float range, BSScrapArray<NiPointer<Actor> >& actors,
-        GetActorsFilter& filter) const;
-};
-
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-
-// The table of live handles.
-struct HandleEntry {
-    uint32_t bits;
-    BSHandleRefObject* object;
-};
-
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
-
-// @f4-second-body 0x140023870
-template <class T, class Manager>
-bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
-{
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
-            smartPointer = 0;
-    } else {
-        smartPointer = 0;
-    }
-    return smartPointer != 0;
-}
-
-namespace {
-class ActorTargetCheck : public ProcessLists::GetActorsFilter {
-public:
-    ActorTargetCheck(const NiPoint3& point, Actor* ownerActor, const BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>& targets)
-        : origin(&point), owner(ownerActor), pastTargets(&targets)
-    {
-    }
-    virtual bool IsValid(Actor* actor);
-
-    const NiPoint3* origin;
-    Actor* owner;
-    const BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator>* pastTargets;
-};
-}
-
-class ChainExplosion : public Explosion {
+    // src: PC_PDB_2019 (bound name)
+    ChainExplosion(SpawnExplosionData& arData);
 protected:
-    bool FindNextTarget();
-    void SetCurrentTarget(Actor* actor);
+    // src: PC_PDB_2019 (bound name)
+    void SetCurrentTarget(Actor* apTarget);
 
-public:
-    uint64_t unk600;
-    NiPoint3 NextProjectileOrigin;
-    BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator> hPastTargetsA;
-    BSPointerHandle<Actor> hCurrentTarget;
+    NiPoint3 NextProjectileOrigin;                                         // +608
+    BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator> hPastTargetsA; // +618
+    BSPointerHandle<Actor> hCurrentTarget;                                 // +630
+    BSPointerHandle<Projectile> hProjectile;                               // +634
+    BGSProjectile* pOriginalProjectileBase;                                // +638
+    MagicItem* pSpell;                                                     // +640
+    BGSObjectInstanceT<TESObjectWEAP> SourceWeapon;                        // +648
+    MagicSystem::CastingSource eCastingSource;                             // +658
+    float fTimer;                                                          // +65C
+    float fEffectiveness;                                                  // +660
+    float fProjectilePower;                                                // +664
+    bool bWaiting;                                                         // +668
 };
 
-// src: PC_PDB_2019 0x140d20b90
-bool ChainExplosion::FindNextTarget()
+// The effectiveness one jump takes away.  src: reasoned
+extern const float fMagicChainExplosionEffectivenessDelta_uValue_str;
+
+// Copies the spawn data, takes the casting source, power and projectile from the projectile it came from (or the
+// caster and the explosion's own projectile), and aims at the exploded actor.  src: PC_PDB_2019 0x140d20130
+ChainExplosion::ChainExplosion(SpawnExplosionData& arData) : Explosion(arData), pOriginalProjectileBase(0),
+    pSpell(arData.pSpell), SourceWeapon(0, 0), eCastingSource(MagicSystem::kCastingSourceCount), fTimer(0.0f),
+    fEffectiveness(1.0f), fProjectilePower(1.0f), bWaiting(false)
 {
-    bool found = false;
-    NiPoint3 origin;
-    origin.x = location.x;
-    origin.y = location.y;
-    origin.z = location.z;
-
-    NiPointer<Actor> sptarget(hCurrentTarget);
-    if (sptarget) {
-        origin.x = sptarget->location.x;
-        origin.y = sptarget->location.y;
-        origin.z = sptarget->location.z;
-        origin.z += sptarget->GetHeight() * 0.5f;
-    }
-
-    hCurrentTarget = 0;
-    if (hCurrentTarget)
-        hPastTargetsA.Add(hCurrentTarget);
-
-    Actor* owner = GetOwnerActor();
-    BSScrapArray<NiPointer<Actor> > actorA(4);
-    ActorTargetCheck filter(origin, owner, hPastTargetsA);
-    BSTSingletonSDMBase_pinstanceS_15->GetActorsWithinRangeOfPointFilter(origin, radius, actorA, filter);
-
-    if (actorA.QSize()) {
-        uint32_t closest = 0;
-        float closestDistance = FLT_MAX;
-        for (uint32_t i = 0; i < actorA.QSize(); ++i) {
-            float distance = actorA[i]->GetDistanceSqFromPoint(origin);
-            if (distance >= closestDistance)
-                continue;
-            closest = i;
-            closestDistance = distance;
+    NextProjectileOrigin = arData.Origin;
+    Projectile* pProjectile;
+    if (arData.pSpawnRef && (pProjectile = arData.pSpawnRef->AsProjectile()) != 0) {
+        SourceWeapon = pProjectile->kWeaponSource;
+        eCastingSource = pProjectile->eCastingSource;
+        fProjectilePower = pProjectile->fPower;
+        pOriginalProjectileBase = pProjectile->GetProjectileBase();
+    } else {
+        MagicSystem::CastingSource eSource = MagicSystem::kCastingSourceCount;
+        if (arData.pCaster) {
+            eSource = arData.pCaster->GetCastingSource();
         }
-        SetCurrentTarget(actorA[closest]);
-        found = true;
+        eCastingSource = eSource;
+        fProjectilePower = 1.0f;
+        pOriginalProjectileBase = arData.pExplosionBase->pSpawnProjectile;
     }
-    return found;
+    fEffectiveness -= fMagicChainExplosionEffectivenessDelta_uValue_str;
+    if (arData.pExplodedRef) {
+        // 0x41 is the form type of a placed actor.
+        SetCurrentTarget(arData.pExplodedRef->formType == 0x41 ? reinterpret_cast<Actor*>(arData.pExplodedRef) : 0);
+    }
 }
-}   // namespace ns_ChainExplosion_FindNextTarget
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_ChainExplosion_ctor

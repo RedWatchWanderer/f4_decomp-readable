@@ -74,8 +74,8 @@ extern int bnet_Logger_s_minSeverity;
 extern bool bnet_impl_Memory_s_initialized;
 extern AllocatorCallbacks bnet_impl_Memory_s_allocator;
 extern CallbackOwner atexit_caller_helper_data;
-extern const wchar_t string_2766[];
-extern const wchar_t string_2765[];
+extern const wchar_t str_isEqual[];
+extern const wchar_t str_src_BNet_cpp[];
 extern char bnet_impl_Memory_Allocate[];
 extern char bnet_impl_Memory_Deallocate[];
 extern char bnet_BNet_Log_address[];
@@ -139,7 +139,7 @@ int bnet_BNet_DoInitialize(void* title, int environment, void* platform,
     {
         const bool installed = InstallAllocator(options->allocator) == 0;
         if (!installed)
-            _wassert(string_2766, string_2765, 110);
+            _wassert(str_isEqual, str_src_BNet_cpp, 110);
     }
 
     bnet_Configuration_Initialize();
@@ -186,7 +186,7 @@ long bnet_BNet_GetLanguage()
 }   // namespace ns_bnet_BNet_GetLanguage
 
 // @f4 0x1425b0340
-namespace ns_bnet_BNet_Initialize {
+namespace ns_bnet_BNet_Initialize_ServerInfo_Callback_BNetError {
 void bnet_BNet_DoInitialize(const uint8_t* first, const uint8_t* second, const uint8_t* third,
                    const uint8_t* fourth, const uint8_t* fifth, const uint8_t* sixth,
                    uint8_t* result);
@@ -195,16 +195,16 @@ struct Result {
     uint8_t value;
 };
 
-void bnet_BNet_Initialize(const uint8_t* first, const uint8_t* second, const uint8_t* third,
+void bnet_BNet_Initialize_BNetOption(const uint8_t* first, const uint8_t* second, const uint8_t* third,
                    const uint8_t* fourth, const uint8_t* fifth, const uint8_t* sixth)
 {
     Result result = {};
     bnet_BNet_DoInitialize(first, second, third, fourth, fifth, sixth, &result.value);
 }
-}   // namespace ns_bnet_BNet_Initialize
+}   // namespace ns_bnet_BNet_Initialize_ServerInfo_Callback_BNetError
 
 // @f4 0x1425b0390
-namespace ns_bnet_BNet_Initialize_2 {
+namespace ns_bnet_BNet_Initialize_ServerInfo_Callback_BNetError_2 {
 void bnet_BNet_DoInitialize(const uint8_t* first, const uint8_t* second, const uint8_t* third,
                    const uint8_t* fourth, const uint8_t* fifth, const uint8_t* sixth,
                    uint8_t* result);
@@ -213,13 +213,13 @@ struct Result {
     uint8_t value;
 };
 
-void bnet_BNet_Initialize_2(const uint8_t* first, const uint8_t* second, const uint8_t* third,
+void bnet_BNet_Initialize_BNetOption_2(const uint8_t* first, const uint8_t* second, const uint8_t* third,
                    const uint8_t* fourth, const uint8_t* fifth, const uint8_t* sixth)
 {
     Result result = {};
     bnet_BNet_DoInitialize(first, second, third, fourth, fifth, sixth, &result.value);
 }
-}   // namespace ns_bnet_BNet_Initialize_2
+}   // namespace ns_bnet_BNet_Initialize_ServerInfo_Callback_BNetError_2
 
 // @f4 0x1425b0730
 namespace ns_bnet_BNet_InitializeCryptLibrary {
@@ -374,72 +374,72 @@ Handle bnet_BNet_Resume(const ResumeFlowCallback& request)
 }   // namespace ns_bnet_BNet_Resume
 
 // @f4 0x1425b09a0
-namespace ns_bnet_BNet_SetConfiguration_char_char {
+namespace ns_bnet_BNet_SetConfiguration {
 extern "C" {
     void* bnet_Configuration_GetInstance(void* param_rcx);
-    void bnet_Configuration_SetVariable_char_char(void* param_rcx, void* param_rdx, void* param_r8);
+    void bnet_Configuration_SetVariable(void* param_rcx, void* param_rdx, void* param_r8);
 }
 
-void bnet_BNet_SetConfiguration_char_char(void* param_rcx, void* param_rdx) {
+void bnet_BNet_SetConfiguration(void* param_rcx, void* param_rdx) {
     void* result_rax = bnet_Configuration_GetInstance(param_rcx);
     void* arg_r8 = param_rdx;
     void* arg_rdx = param_rcx;
     void* arg_rcx = result_rax;
 
-    bnet_Configuration_SetVariable_char_char(arg_rcx, arg_rdx, arg_r8);
+    bnet_Configuration_SetVariable(arg_rcx, arg_rdx, arg_r8);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_char_char
+}   // namespace ns_bnet_BNet_SetConfiguration
 
 // @f4 0x1425b09d0
-namespace ns_bnet_BNet_SetConfiguration_char_int {
+namespace ns_bnet_BNet_SetConfiguration_int {
 unsigned __int64 bnet_Configuration_GetInstance();
-void bnet_Configuration_SetVariable_char_int(unsigned __int64, unsigned __int64, unsigned int);
+void bnet_Configuration_SetVariable_int(unsigned __int64, unsigned __int64, unsigned int);
 
-void bnet_BNet_SetConfiguration_char_int(unsigned __int64 auiArg0, unsigned int auiArg1)
+void bnet_BNet_SetConfiguration_int(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	unsigned __int64 r0 = bnet_Configuration_GetInstance();
-	bnet_Configuration_SetVariable_char_int(r0, auiArg0, (unsigned int)auiArg1);
+	bnet_Configuration_SetVariable_int(r0, auiArg0, (unsigned int)auiArg1);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_char_int
+}   // namespace ns_bnet_BNet_SetConfiguration_int
 
 // @f4 0x1425b0a00
-namespace ns_bnet_BNet_SetConfiguration_char_float {
+namespace ns_bnet_BNet_SetConfiguration_float {
 unsigned __int64 bnet_Configuration_GetInstance();
-void bnet_Configuration_SetVariable_char_float(unsigned __int64, unsigned __int64, float);
+void bnet_Configuration_SetVariable_float(unsigned __int64, unsigned __int64, float);
 
-void bnet_BNet_SetConfiguration_char_float(unsigned __int64 auiArg0, float afArg1)
+void bnet_BNet_SetConfiguration_float(unsigned __int64 auiArg0, float afArg1)
 {
 	unsigned __int64 r0 = bnet_Configuration_GetInstance();
-	bnet_Configuration_SetVariable_char_float(r0, auiArg0, afArg1);
+	bnet_Configuration_SetVariable_float(r0, auiArg0, afArg1);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_char_float
+}   // namespace ns_bnet_BNet_SetConfiguration_float
 
 // @f4 0x1425b0a30
-namespace ns_bnet_BNet_SetConfiguration_char_int64 {
+namespace ns_bnet_BNet_SetConfiguration_int64 {
 extern "C" {
     void* bnet_Configuration_GetInstance(void* param_rcx);
-    void bnet_Configuration_SetVariable_char_int64(void* param_rcx, void* param_rdx, void* param_r8);
+    void bnet_Configuration_SetVariable_int64(void* param_rcx, void* param_rdx, void* param_r8);
 }
 
-void bnet_BNet_SetConfiguration_char_int64(void* param_rcx, void* param_rdx) {
+void bnet_BNet_SetConfiguration_int64(void* param_rcx, void* param_rdx) {
     void* result_rax = bnet_Configuration_GetInstance(param_rcx);
     void* arg_r8 = param_rdx;
     void* arg_rdx = param_rcx;
     void* arg_rcx = result_rax;
 
-    bnet_Configuration_SetVariable_char_int64(arg_rcx, arg_rdx, arg_r8);
+    bnet_Configuration_SetVariable_int64(arg_rcx, arg_rdx, arg_r8);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_char_int64
+}   // namespace ns_bnet_BNet_SetConfiguration_int64
 
 // @f4 0x1425b0a60
-namespace ns_bnet_BNet_SetConfiguration_char_bool {
+namespace ns_bnet_BNet_SetConfiguration_bool {
 extern void *bnet_Configuration_GetInstance();
-extern void bnet_Configuration_SetVariable_char_bool(void *service, void *owner, uint8_t enabled);
+extern void bnet_Configuration_SetVariable_bool(void *service, void *owner, uint8_t enabled);
 // src: reasoned forwarding of an owner and byte option through the active service.
 void ForwardOwnerOption(void *owner, uint8_t enabled) {
-  bnet_Configuration_SetVariable_char_bool(bnet_Configuration_GetInstance(), owner, enabled);
+  bnet_Configuration_SetVariable_bool(bnet_Configuration_GetInstance(), owner, enabled);
 }
-}   // namespace ns_bnet_BNet_SetConfiguration_char_bool
+}   // namespace ns_bnet_BNet_SetConfiguration_bool
 
 // @f4 0x1425b0ae0
 namespace ns_bnet_BNet_Suspend {

@@ -401,7 +401,7 @@ public:
     };
 };
 
-class hkBlockStreamCommandWriter14176b650 : public hkReferencedObject
+class LocalHkBlockStreamCommandWriter : public hkReferencedObject
 {
 public:
     hkBlockStreamBase::Writer m_writer;   // 10
@@ -419,7 +419,7 @@ public:
     uint8_t unk280[0x2a0 - 0x280];
     hkBlockStreamBase::Stream m_commandBlockStream;       // 2a0
     uint8_t unk2b0[0x3a0 - 0x2b0];
-    hkBlockStreamCommandWriter14176b650* m_commandWriter;          // 3a0
+    LocalHkBlockStreamCommandWriter* m_commandWriter;          // 3a0
     uint8_t unk3a8[0x3b0 - 0x3a8];
     hkBlockStreamBase::Range m_commandRange;              // 3b0
 };

@@ -344,7 +344,7 @@ void ApplyLandscapeTextureLayer(LandscapeProperty& property, unsigned layer, Lan
 }   // namespace ns_BSLightingShaderProperty_SetLandscapeTextureSet
 
 // @f4 0x1427cfd50
-namespace ns_Find_BSLightingShaderProperty {
+namespace ns_Find_NiColor {
 class NiColor {
 public:
     float r, g, b;
@@ -379,4 +379,4 @@ unsigned Find<NiColor, ArrayEqualFunctor<NiColor, NiColor>, BSTArrayHeapAllocato
     }
     return found;
 }
-}   // namespace ns_Find_BSLightingShaderProperty
+}   // namespace ns_Find_NiColor

@@ -225,7 +225,7 @@ bool BSAnimNote::ParseTextKey(uint32_t* value)
 
 // @f4 0x141c47e60
 namespace ns_BSAnimNotes_LoadBinary {
-class Stream_141c44600;
+class Stream;
 
 class StreamReader
 {
@@ -240,7 +240,7 @@ public:
     uint64_t field08;
 };
 
-class Stream_141c47e60
+class LocalStream
 {
 public:
     uint64_t unk000[115];
@@ -256,8 +256,8 @@ struct Holder
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-void NiObject_LoadBinary(void*,Stream_141c44600*);
-void NiStream_ReadLinkID(Stream_141c47e60* stream);
+void NiObject_LoadBinary(void*,Stream*);
+void NiStream_ReadLinkID(LocalStream* stream);
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
@@ -272,15 +272,15 @@ struct ArrayItem
     }
 };
 
-static inline void ReadBytes(Stream_141c47e60* stream, void* buffer, uint32_t size)
+static inline void ReadBytes(LocalStream* stream, void* buffer, uint32_t size)
 {
     StreamReader* r = stream->reader;
     r->field08 += r->unk28(buffer, size);
 }
 
-void BSAnimNotes_LoadBinary(Holder* self, Stream_141c47e60* stream)
+void BSAnimNotes_LoadBinary(Holder* self, LocalStream* stream)
 {
-    NiObject_LoadBinary(self, (Stream_141c44600*)stream);
+    NiObject_LoadBinary(self, (Stream*)stream);
     ReadBytes(stream, &self->count, 2);
     if (self->count != 0)
         self->items = (void**)new ArrayItem[self->count];
@@ -490,15 +490,15 @@ void BSAnimNotes_IsEqual(void)
 namespace ns_BSAnimNotes_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

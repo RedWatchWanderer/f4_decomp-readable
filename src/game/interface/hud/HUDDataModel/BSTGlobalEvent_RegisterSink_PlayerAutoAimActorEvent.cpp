@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >* BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >* BSTSingletonSDMBase_pinstanceS_181;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_80[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PlayerAutoAimActorEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAutoAimActorEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PlayerAutoAimActorEvent >(BSTEventSink<PlayerAutoAimActorEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_181) {
-        BSTSingletonSDMBase_pinstanceS_181 = BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_80, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent = BSTGlobalEvent_EventSource_PlayerAutoAimActorEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAutoAimActorEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_181->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAutoAimActorEvent->RegisterSink(sink);
 }

@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -108,13 +110,13 @@ struct Object
 };
 
 void NiPosKey_LoadBinary();
-void NiPoint3_LoadBinary_NiStream(void*, unsigned __int64);
+void NiPoint3_LoadBinary(void*, unsigned __int64);
 
 void NiBezPosKey_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 {
 	NiPosKey_LoadBinary();
-	NiPoint3_LoadBinary_NiStream(&apThis->k10, auiArg1);
-	NiPoint3_LoadBinary_NiStream(&apThis->k1c, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k10, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k1c, auiArg1);
 }
 }   // namespace ns_NiBezPosKey_LoadBinary
 
@@ -131,15 +133,15 @@ struct StreamedRecord {
 };
 
 void NiPosKey_SaveBinary(NiStream* stream, StreamedRecord* record);
-void NiPoint3_SaveBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_SaveBinary(NiPoint3* point, NiStream* stream);
 
 // src: reasoned name (streams each record's header and two points through the NiStream)
 void StreamRecordArray(NiStream* stream, StreamedRecord* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; ++i) {
         NiPosKey_SaveBinary(stream, &records[i]);
-        NiPoint3_SaveBinary_NiStream(&records[i].first, stream);
-        NiPoint3_SaveBinary_NiStream(&records[i].second, stream);
+        NiPoint3_SaveBinary(&records[i].first, stream);
+        NiPoint3_SaveBinary(&records[i].second, stream);
     }
 }
 }   // namespace ns_NiBezPosKey_SaveToStream
@@ -166,13 +168,13 @@ struct Arg1
 };
 
 void NiPosKey_SaveBinary();
-void NiPoint3_SaveBinary_NiStream(void*, unsigned __int64);
+void NiPoint3_SaveBinary(void*, unsigned __int64);
 
 void NiBezPosKey_SaveBinary(unsigned __int64 auiArg0, Arg1* apArg1)
 {
 	NiPosKey_SaveBinary();
-	NiPoint3_SaveBinary_NiStream(&apArg1->k10, auiArg0);
-	NiPoint3_SaveBinary_NiStream(&apArg1->k1c, auiArg0);
+	NiPoint3_SaveBinary(&apArg1->k10, auiArg0);
+	NiPoint3_SaveBinary(&apArg1->k1c, auiArg0);
 }
 }   // namespace ns_NiBezPosKey_SaveBinary
 
@@ -247,6 +249,43 @@ void NiBezPosKey_DeleteArray(void* apArg1)
     }
 }
 }   // namespace ns_NiBezPosKey_DeleteArray
+
+// @f4 0x141c4c140
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_NiBezPosKey_Interpolate {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+class NiAnimationKey
+{
+protected:
+    float time;         // 0x00
+};
+class NiPosKey : public NiAnimationKey
+{
+protected:
+    NiPoint3 position;  // 0x04
+};
+class NiBezPosKey : public NiPosKey
+{
+protected:
+    NiPoint3 inTangent;         // 0x10
+    NiPoint3 firstCoefficient;  // 0x1c
+    NiPoint3 secondCoefficient; // 0x28
+    NiPoint3 thirdCoefficient;  // 0x34
+    static void Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* endKey, void* result);
+};
+
+// src: TABLE (Interpolate slot of the interpolation table of the animation keys; the other functions of the class are in the same row)
+void NiBezPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, const NiAnimationKey* /*endKey*/, void* result)
+{
+    const NiBezPosKey& start = *static_cast<const NiBezPosKey*>(startKey);
+    *static_cast<NiPoint3*>(result) = ((start.thirdCoefficient * fraction + start.secondCoefficient) * fraction + start.firstCoefficient) * fraction + start.position;
+}
+}   // namespace ns_NiBezPosKey_Interpolate
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c4c1c0
 namespace ns_NiBezPosKey_InterpolateD1 {

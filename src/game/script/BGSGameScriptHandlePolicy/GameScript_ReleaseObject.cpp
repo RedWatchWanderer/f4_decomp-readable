@@ -119,7 +119,7 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> impVM;   // 0xB0
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;   // the GameVM singleton
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // the GameVM singleton
 
 // A layer of input disabling made by a script (only its ID is modelled).
 class BSInputEnableLayer
@@ -145,13 +145,13 @@ public:
     bool DemoteReference(TESObjectREFR* apRef, TESForm* apForm, bool abFlag);   // the bool's meaning is not known
 };
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;   // the persistence manager singleton
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;   // the persistence manager singleton
 
 // TESForm::GetFormByNumericID (a static member of the shared TESForm, which does not declare it yet).
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 // BSTArray<BSTSmartPointer<BSInputEnableLayer>>::Remove (the shared array template does not declare it yet).
-void BSTArray_Remove_BGSGameScriptHandlePolicy(BSTArray<InputLayerPointer, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex, unsigned int auiCount);
+void BSTArray_Remove_BSInputEnableLayer(BSTArray<InputLayerPointer, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex, unsigned int auiCount);
 
 // Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
 // the helper's own copy of the pointer.
@@ -188,13 +188,13 @@ namespace GameScript
 // src: PC_PDB_2019 0x1412e5180
 bool ReleaseObject(unsigned __int64 auiHandle)
 {
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM(BSTSingletonSDMBase_pinstanceS_45->impVM);
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM(BSTSingletonSDMBase_pinstanceS_GameVM->impVM);
     TESObjectREFR* pRef = static_cast<TESObjectREFR*>(spVM->GetObjectHandlePolicy().GetObjectForHandle(0x40, auiHandle));   // 0x40: the reference form type
     bool bReleased = pRef != 0;
     if (bReleased)
     {
         if (!QFormFlag21(pRef))
-            BSTSingletonExplicit_pInstanceS->DemoteReference(pRef, TESForm_GetFormByNumericID(0x28A), false);
+            BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(pRef, TESForm_GetFormByNumericID(0x28A), false);
         else
             bReleased = false;
     }
@@ -206,7 +206,7 @@ bool ReleaseObject(unsigned __int64 auiHandle)
         {
             const unsigned int uiIndex = FindIndexInArray(GameScript_kPersistedInputLayers, &GameScript_FindInputLayerByID, pLayer->uiLayerID);
             if (uiIndex < GameScript_kPersistedInputLayers.size)
-                BSTArray_Remove_BGSGameScriptHandlePolicy(GameScript_kPersistedInputLayers, uiIndex, 1);
+                BSTArray_Remove_BSInputEnableLayer(GameScript_kPersistedInputLayers, uiIndex, 1);
         }
     }
     return bReleased;

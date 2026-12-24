@@ -253,8 +253,8 @@ extern BGSKeyword *Workshop_WorkshopItemKeyword_pForm;
 extern BGSSoundDescriptorForm *PowerUtils_PowerLineCableStartSound_pForm;
 extern BGSSoundDescriptorForm *PowerUtils_PowerLineCableStopSound_pForm;
 extern BGSSoundDescriptorForm *Workshop_WorkshopItemPlaceFailSound_pForm;
-extern DynamicNavmesh *BSTSingletonSDMBase_pinstanceS_55;
-extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_41;
+extern DynamicNavmesh *BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
+extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern Workshop::PlacementItemData Workshop_CurrentPlacementItemData;
 
 struct HandleEntry {
@@ -312,7 +312,7 @@ extern bool Workshop_ExtraData_UseDeletedItem(Workshop::ExtraData *self, TESObje
 extern Workshop::WorkshopMenuNode *Workshop_GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int &auiColumn);
 extern bool PlayerCharacter_IsGodMode();
 extern bool Workshop_FreeBuild();
-extern bool BGSConstructibleObject_RefHasRequiredItems_BGSConstructibleObject_2(BGSConstructibleObject const *self, TESObjectREFR &arRef, UsedItemArray *apOutItemA,
+extern bool BGSConstructibleObject_RefHasRequiredItems(BGSConstructibleObject const *self, TESObjectREFR &arRef, UsedItemArray *apOutItemA,
                           bool aRepairing);
 extern void Workshop_StartBuildTimer(TESObjectREFR &arBuiltItem);
 extern void Workshop_Budget_AddObject(TESObjectREFR &arObject);
@@ -320,7 +320,7 @@ extern void RewardWorkshopExperience(BGSConstructibleObject &arObject);
 // The recipe supplies its required items as an opaque array pointer.
 extern void nsWorkbenchUtils_GiveSpareChangeToPlayer(void *apRequiredItems, UsedItemArray &aUseItems,
                           TESObjectREFR &arRefToReceiveComponents, bool aRepairing);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
 extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *apcSoundA, bool abThrottle, bool abWarning);
 extern void Workshop_RemoveItemFromWorkshopContainers(TESBoundObject *apObj, unsigned int auiCount);
 extern void Workshop_RefillSharedWorkshopContainer();
@@ -433,7 +433,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
             const bool bfree = (PlayerCharacter_IsGodMode() || Workshop_FreeBuild()) | bisSpline;
             if (bvalid && (busedDeleted || Workshop_bEditMode || bfree ||
                            (spworkshopsharedcont && precipe &&
-                            BGSConstructibleObject_RefHasRequiredItems_BGSConstructibleObject_2(precipe, *spworkshopsharedcont, &useditemsA, false)))) {
+                            BGSConstructibleObject_RefHasRequiredItems(precipe, *spworkshopsharedcont, &useditemsA, false)))) {
                 bplaced = true;
                 Workshop_StartBuildTimer(*spcurrentItem);
                 if (!Workshop_bEditMode)
@@ -446,7 +446,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                         const char *pcmessage;
                         if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str && (pcmessage = Workshop_sWorkshopItemsUsed_uValue_str) != 0 && *pcmessage) {
                             char acBuffer[0x104];
-                            BSsprintf_char_u_int64_char(
+                            BSsprintf_char_uint64(
                                 acBuffer, sizeof(acBuffer), "%s %s %u", pcmessage,
                                 (*reinterpret_cast<BoundObjectMethods **>(item.first))->GetName(item.first),
                                 item.second);
@@ -503,7 +503,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                     obb.Transform.m_fScale = parentXF.m_fScale;
                     obb.Min = static_cast<RefrBounds *>(spcurrentItem.m_pObject)->GetBoundMin();
                     obb.Max = static_cast<RefrBounds *>(spcurrentItem.m_pObject)->GetBoundMax();
-                    DynamicNavmesh *pdynamicNavmesh = BSTSingletonSDMBase_pinstanceS_55;
+                    DynamicNavmesh *pdynamicNavmesh = BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
                     DynamicNavmesh_AddNavmeshForObject(pdynamicNavmesh, spcurrentItem, spnewNavmesh, obb,
                                   Workshop_GetNavmeshLayer(spcurrentItem));
                 }
@@ -530,7 +530,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                         pextra->OffGridItems = true;
                 }
                 if (spcurrentItem->GetObstacle())
-                    NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_41, spcurrentItem);
+                    NavMeshObstacleManager_AddObstacleForReference(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, spcurrentItem);
                 {
                     Workshop::ItemPlacedEvent event(*spworkshop, *spcurrentItem);
                     BSTEventSource_Workshop_ItemPlacedEvent_Notify(&Workshop_QSource_Workshop_ItemPlacedEvent(), event);

@@ -10,7 +10,7 @@ extern bool Actor_CanChildUseObject(Actor const *self, class TESObjectREFR *apOb
 extern bool TESPackage_FormMatchesPackageObjectType(class TESForm *apForm, int aeType);
 extern void TESObjectREFR_SetTargeted(TESObjectREFR *self, bool abVal);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
-extern bool BGSInventoryItem_IsEquipped_u_int(BGSInventoryItem const *self, unsigned int auiStackID);
+extern bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem const *self, unsigned int auiStackID);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 extern class TESContainer *TESObjectREFR_HasContainer(TESObjectREFR const *self);
 extern class BGSInventoryItem &BGSInventoryItem_GetScratchItem();
@@ -82,7 +82,7 @@ struct InventoryFilter {
   LocationFilter *filter;
   bool found;
   bool visit(BGSInventoryItem &item) {
-    if (!BGSInventoryItem_IsEquipped_u_int(&item, 0) && filter->objectType)
+    if (!BGSInventoryItem_IsEquipped_uint(&item, 0) && filter->objectType)
       TESPackage_FormMatchesPackageObjectType(item.pObject, filter->objectType);
     return found;
   }

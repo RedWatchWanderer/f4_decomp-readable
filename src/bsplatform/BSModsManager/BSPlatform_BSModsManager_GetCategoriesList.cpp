@@ -9,7 +9,7 @@ extern "C" {
 extern void MemoryManager_UpdateInitState(char* mgr, unsigned int* state);
 extern void* MemoryManager_Allocate(char* mgr, size_t sz, unsigned int align, bool aligned);
 extern void MemoryManager_Deallocate(char* mgr, void* ptr, bool aligned);
-extern void BSTArray_CopyTo_BSUserContent(const void* src, void* dst);
+extern void BSTArray_CopyTo_BSStringT(const void* src, void* dst);
 
 __forceinline void* __cdecl operator new(size_t sz) {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -65,10 +65,10 @@ namespace BSPlatform {
 
 enum BNetResult { kBNetResult_OK = 0 };
 
-typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> Fn_1425820c0;
+typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> LocalFn;
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_1425820c0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 
 namespace BSPlatform {
 
@@ -100,7 +100,7 @@ BNetResult BSModsManager::GetCategoriesList(BSTArray<BSStringT<char, -1, Dynamic
     BNetResult ret = kBNetResult_OK;
     if (IsReady()) {
         if (cachedCategories.size != 0 && bUseCache) {
-            BSTArray_CopyTo_BSUserContent(&cachedCategories, &arOut);
+            BSTArray_CopyTo_BSStringT(&cachedCategories, &arOut);
         } else {
             uint64_t reqId = GetCategoriesListAsync(std::bind(&BSModsManager::GetCategoriesListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
             pPlatform->FlushRequest(reqId);

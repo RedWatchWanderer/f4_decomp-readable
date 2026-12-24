@@ -6,6 +6,14 @@
 #include <algorithm>
 #include <cstring>
 #include <intrin.h>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <memory>
+#include <windows.h>
+#include <bitset>
+#include <atomic>
+#include <vector>
+#include <chrono>
 
 // @f4 0x1425afc90
 namespace ns_bnet_UserProcessorCollection_dtor {
@@ -25,15 +33,15 @@ public:
 };
 }
 
-struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
     uint8_t pad[0x40];
-    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 
 class JobQueueImpl : public bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> {
 public:
     uint64_t pad_08;
-    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor m_buffers[2];
+    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job m_buffers[2];
 };
 
 class _bnet_detail_Composite_dtor {
@@ -62,15 +70,15 @@ JobQueueHolder::~JobQueueHolder()
 
 // @f4 0x1425f9c60
 namespace ns_bnet_UserProcessorCollection_ctor {
-extern void* bnet_UserProcessorCollection_vftable[];
-extern void* bnet_UserProcessorCollection_vftable_2[];
+extern void* bnet_UserProcessorCollection_vftable_Job[];
+extern void* bnet_UserProcessorCollection_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
 
 void** bnet_UserProcessorCollection_ctor(void** apThis)
 {
 	bnet_Composite_bnet_ta_ThreadSafe_ctor(apThis);
-	apThis[0] = bnet_UserProcessorCollection_vftable;
-	apThis[3] = bnet_UserProcessorCollection_vftable_2;
+	apThis[0] = bnet_UserProcessorCollection_vftable_Job;
+	apThis[3] = bnet_UserProcessorCollection_vftable_IJobCollection;
 	return apThis;
 }
 }   // namespace ns_bnet_UserProcessorCollection_ctor
@@ -149,7 +157,7 @@ public:
     UserProcessor(void* apUser, void* const* appNetwork);
 
     std::aligned_storage<0x178 - 0x20, 8>::type unk020;
-    std::aligned_storage<0x188 - 0x178, 8>::type unk178; // built by bnet_UserProvider_ctor_bnet_User from apUser
+    std::aligned_storage<0x188 - 0x178, 8>::type unk178; // built by bnet_UserProvider_ctor_User from apUser
     std::aligned_storage<0x190 - 0x188, 8>::type unk188; // built by bnet_impl_WinSRWMutex_ctor
     void* unk190;
     bool unk198;
@@ -205,3 +213,18 @@ void bnet::UserProcessorCollection::bnet_UserProcessorCollection_AddUser(User* a
     Submit(pOwned);
 }
 }   // namespace ns_bnet_UserProcessorCollection_AddUser
+
+// @f4 0x14264a830
+namespace ns_bnet_UserProcessorCollection_DoIsCompleted {
+struct Guard;
+struct Record { unsigned __int64 field00; unsigned __int64 field08; unsigned int field10; long count; };
+extern void bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(Record*,Guard*);
+extern bool bnet_detail_Composite_DoIsCompleted(Record*);
+extern void bnet_impl_WinSRWMutex_unlock_shared(void*);
+struct Guard { void* lock; Guard(Record* object) { bnet_detail_implComposite_bnet_ta_ThreadSafe_JobSharedLock(object,this); } ~Guard() { if(lock) bnet_impl_WinSRWMutex_unlock_shared(lock); } };
+bool bnet_JobProcessorCollection_DoIsCompleted(Record* object) {
+ bool result;
+ { Guard guard(object); result=bnet_detail_Composite_DoIsCompleted(object); }
+ return result && _InterlockedOr(&object->count,0) != 0;
+}
+}   // namespace ns_bnet_UserProcessorCollection_DoIsCompleted

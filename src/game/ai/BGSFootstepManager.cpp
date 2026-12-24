@@ -9,10 +9,10 @@
 // @f4 0x140e8f480
 namespace ns_BGSFootstepManager_ProcessEvent {
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
-extern "C" { extern __declspec(thread) uint32_t etMemContextS_2; }
+extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
 
 // The footstep reset.  src: traced callee
-extern "C" void InitCachedFormData_void();
+extern "C" void InitCachedFormData();
 
 // The saved thread-local state.  src: reasoned name
 struct TlsState {
@@ -23,13 +23,13 @@ struct TlsState {
 int BGSFootstepManager_ProcessEvent(void* self, uint32_t* a2)
 {
     TlsState state;
-    state.m_uSaved = etMemContextS_2;
-    etMemContextS_2 = 0x2e;
+    state.m_uSaved = etMemContextS;
+    etMemContextS = 0x2e;
 
     if (*a2 == 2)
-        InitCachedFormData_void();
+        InitCachedFormData();
 
-    etMemContextS_2 = state.m_uSaved;
+    etMemContextS = state.m_uSaved;
     return 0;
 }
 }   // namespace ns_BGSFootstepManager_ProcessEvent
@@ -56,82 +56,82 @@ void* BGSFootstepManager_IsValidMidairFootstep(void) {
 }   // namespace ns_BGSFootstepManager_IsValidMidairFootstep
 
 // @f4 0x140e8f950
-namespace ns_lambda_c1bcd173_operator_call {
+namespace ns_BGSFootstepManager_lambda_c1bcd173_operator_call {
 uint64_t BSFixedString_QLength(uint64_t);
-uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(uint64_t, uint64_t, uint64_t);
+uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint64_t, uint64_t, uint64_t);
 
 extern unsigned char ValidFootstepTags_at_8[];
 
-uint32_t lambda_c1bcd173_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
     if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
         const uint64_t callResult261 = BSFixedString_QLength(arg2 + 0x20);
         if (!(static_cast<uint32_t>(callResult261) == 0)) {
-            BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), arg2 + 0x20, arg2 + 0x20);
+            BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), arg2 + 0x20, arg2 + 0x20);
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_c1bcd173_operator_call
+}   // namespace ns_BGSFootstepManager_lambda_c1bcd173_operator_call
 
 // @f4 0x140e8f9b0
-namespace ns_lambda_c1bcd173_helper_func_cdecl {
+namespace ns_BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl {
 uint64_t BSFixedString_QLength(uint64_t);
-uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(uint64_t, uint64_t, uint64_t);
+uint64_t BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint64_t, uint64_t, uint64_t);
 
 extern unsigned char ValidFootstepTags_at_8[];
 
-uint32_t lambda_c1bcd173_helper_func_cdecl(uint64_t arg1)
+uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t arg1)
 {
     const uint32_t value41 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
     if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
         const uint64_t callResult261 = BSFixedString_QLength(arg1 + 0x20);
         if (!(static_cast<uint32_t>(callResult261) == 0)) {
-            BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), arg1 + 0x20, arg1 + 0x20);
+            BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), arg1 + 0x20, arg1 + 0x20);
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_c1bcd173_helper_func_cdecl
+}   // namespace ns_BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl
 
 // @f4 0x140e8fa30
-namespace ns_lambda_53c48bf4_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_53c48bf4_operator_call(unsigned int* apValue, void** appObject)
+bool BGSFootstepManager_lambda_53c48bf4_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_53c48bf4_operator_call
+}   // namespace ns_BGSFootstepManager_lambda_53c48bf4_operator_call
 
 // @f4 0x140e8fac0
-namespace ns_lambda_e3e41769_operator_call {
+namespace ns_BGSFootstepManager_lambda_e3e41769_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e3e41769_operator_call(void*, void** handle)
+bool BGSFootstepManager_lambda_e3e41769_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e3e41769_operator_call
+}   // namespace ns_BGSFootstepManager_lambda_e3e41769_operator_call
 
 // @f4 0x140e8fae0
-namespace ns_lambda_e3e41769_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSFootstepManager_lambda_e3e41769_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_e3e41769_helper_func_cdecl(void* apArg)
+bool BGSFootstepManager_lambda_e3e41769_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_e3e41769_helper_func_cdecl
+}   // namespace ns_BGSFootstepManager_lambda_e3e41769_helper_func_cdecl
 
 // @f4 0x140e8fb10
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_c1bcd173 {
@@ -147,7 +147,7 @@ struct TESForm {
 struct ExtraList;
 int32_t BSFixedString_QLength(ExtraList* list);
 extern uint8_t ValidFootstepTags_at_8;
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(uint8_t* registry, ExtraList* first, ExtraList* second);
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(uint8_t* registry, ExtraList* first, ExtraList* second);
 
 struct FormArray {
     struct iterator {
@@ -182,7 +182,7 @@ void FormGroups::TESDataHandler_ForEachFormOfType_lambda_c1bcd173(int32_t group)
         if (form && !form->IsDeleted()) {
             ExtraList* extra = reinterpret_cast<ExtraList*>(form->extra);
             if (BSFixedString_QLength(extra)) {
-                BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(&ValidFootstepTags_at_8, extra, extra);
+                BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(&ValidFootstepTags_at_8, extra, extra);
             }
         }
     }
@@ -363,11 +363,11 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 // @f4 0x142aa9210
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager {
 extern unsigned char EmptyIdentifierSC_BGSFootstepManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSFootstepManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSFootstepManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSFootstepManager
 
@@ -409,9 +409,9 @@ namespace ns_atexit_ValidFootstepTags {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ValidFootstepTags_at_8;
-void BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(void *object);
+void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
 
-void atexit_ValidFootstepTags() { BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(&ValidFootstepTags_at_8); }
+void atexit_ValidFootstepTags() { BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(&ValidFootstepTags_at_8); }
 }   // namespace ns_atexit_ValidFootstepTags
 
 // @f4 0x142bdfed0
@@ -419,7 +419,7 @@ namespace ns_atexit_ValidMidairTags {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char ValidMidairTags_at_8;
-void BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(void *object);
+void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
 
-void atexit_ValidMidairTags() { BSTScatterTableBase_dtor_TESScriptFunctions_Console_2(&ValidMidairTags_at_8); }
+void atexit_ValidMidairTags() { BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(&ValidMidairTags_at_8); }
 }   // namespace ns_atexit_ValidMidairTags

@@ -1,7 +1,10 @@
 // Functions of game/ai/movement/MovementPlannerAgentDirectControl in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
+#include <xmmintrin.h>
+#include "BSSpinLock.h"
 #include <new>
 
 // @f4 0x140f3bd50
@@ -40,15 +43,15 @@ public:
 
 class IMovementControllerRegisterInterface;
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
 struct __declspec(align(16)) MovementVector {
     MovementVector() : eType(0)
     {
-        Vector.x = NiPoint3_ZERO_2.x;
-        Vector.y = NiPoint3_ZERO_2.y;
-        Vector.z = NiPoint3_ZERO_2.z;
+        Vector.x = NiPoint3_ZERO.x;
+        Vector.y = NiPoint3_ZERO.y;
+        Vector.z = NiPoint3_ZERO.z;
     }
 
     NiPoint3 Vector;
@@ -99,6 +102,149 @@ MovementPlannerAgentDirectControl::MovementPlannerAgentDirectControl()
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_ctor
 
+// @f4 0x140f3bfe0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_MovementPlannerAgentDirectControl_UpdateSmallDelta {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140f3bfe0
+// MovementPlannerAgentDirectControl::UpdateSmallDelta
+// (Game/AI/Movement/MovementPlannerAgentDirectControl.cpp)
+//
+// Under the read lock, hands the planner the directly controlled movement vector
+// at full weight, and a half-weight target angle: the angle towards the face
+// target, or the fixed default when the face target can be ignored.
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    NiPoint3A() {}
+    NiPoint3A(const NiPoint3A& arPoint) { _mm_store_ps(&x, _mm_load_ps(&arPoint.x)); }
+    const NiPoint3A& operator=(const NiPoint3A& arPoint) { _mm_store_ps(&x, _mm_load_ps(&arPoint.x)); return *this; }
+
+    float fPad;
+};
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    unsigned int uiWriterThread;   // 0x0
+    unsigned int uiLock;           // 0x4
+};
+
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+struct IMovementState;
+struct IMovementControllerRegisterInterface;
+
+struct BSPathingFaceTarget
+{
+    void ComputeTargetAngle(const IMovementState& arState, NiPoint3& arAngle) const;
+};
+
+// A direction and the speed to move along it.
+struct MovementVector
+{
+    MovementVector() {}
+    MovementVector(const NiPoint3A& arDirection, float afSpeed) : kDirection(arDirection), fSpeed(afSpeed) {}
+
+    NiPoint3A kDirection;   // 0x00
+    float     fSpeed;       // 0x10
+};
+
+// A value and how strongly it applies.
+template <class T>
+struct WeightedModifier
+{
+    WeightedModifier(const T& arValue, float afWeight) : fWeight(afWeight), Value(arValue) {}
+
+    float fWeight;   // 0x00
+    T     Value;
+};
+
+struct MovementPlannerUpdateDataSmallDelta
+{
+    float fTimeDelta;   // 0x0
+};
+
+class MovementPlannerAgentReturnDataSmallDelta
+{
+public:
+    void SetTranslation(const MovementVector& arVector) { Translation = WeightedModifier<MovementVector>(arVector, 1.0f); }
+    void SetAngle(NiPoint3 aAngle) { Angle.fWeight = 0.5f; Angle.Value = aAngle; }
+
+    WeightedModifier<MovementVector> Translation;   // 0x00
+    WeightedModifier<NiPoint3>       Angle;         // 0x30
+};
+
+class MovementAgent
+{
+public:
+    virtual ~MovementAgent();
+
+    void*           pUnknown08;   // 0x08
+    IMovementState* pState;       // 0x10
+};
+
+struct IMovementPlannerAgent
+{
+    virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta& arData, MovementPlannerAgentReturnDataSmallDelta& aRetData) = 0;
+};
+
+class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent
+{
+};
+
+struct IMovementQueryState
+{
+    virtual void Unk00() = 0;
+    virtual void Unk01() = 0;
+    virtual bool CanIgnoreFaceTarget() const = 0;
+};
+
+extern NiPoint3 NiPoint3_ZERO;
+extern NiPoint3 NiPoint3_INFINITY_POINT3;
+
+class MovementPlannerAgentDirectControl : public MovementPlannerAgent, public IMovementQueryState
+{
+public:
+    virtual void UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta& arData, MovementPlannerAgentReturnDataSmallDelta& aRetData);
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual bool CanIgnoreFaceTarget() const;
+
+    IMovementControllerRegisterInterface* pRegisterInterface;   // 0x28
+    BSReadWriteLock                       Lock;                 // 0x30
+    MovementVector                        TargetVector;         // 0x40
+    BSPathingFaceTarget                   Target;               // 0x60
+};
+
+void MovementPlannerAgentDirectControl::UpdateSmallDelta(const MovementPlannerUpdateDataSmallDelta&, MovementPlannerAgentReturnDataSmallDelta& aRetData)
+{
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(Lock);
+    aRetData.SetTranslation(TargetVector);
+    if (!CanIgnoreFaceTarget())
+    {
+        NiPoint3 targetAngle = NiPoint3_ZERO;
+        Target.ComputeTargetAngle(*pState, targetAngle);
+        aRetData.SetAngle(targetAngle);
+    }
+    else
+    {
+        aRetData.SetAngle(NiPoint3_INFINITY_POINT3);
+    }
+}
+}   // namespace ns_MovementPlannerAgentDirectControl_UpdateSmallDelta
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
 // @f4 0x142aaf700
 namespace ns_init_autoRegisterMovementPlannerAgentDirectControl {
 class BSFixedString {
@@ -134,14 +280,14 @@ extern "C" {
 extern uint32_t S2_MovementPlannerAgentDirectControl;
 extern BSFixedString typeString_MovementPlannerAgentDirectControl;
 extern void* autoRegisterMovementPlannerAgentDirectControl;
-extern const void* AutoRegisterFactory_vftable_153;
-extern const void* AutoRegisterMovementAgentCreator_vftable_10;
+extern const void* AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl;
+extern const void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl;
 void atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString();
 void atexit_autoRegisterMovementPlannerAgentDirectControl();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementAgent();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -153,8 +299,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementAgent(table);
     }
 }
 
@@ -167,11 +313,11 @@ int InitMovementPlannerAgentDirectControlCreator() {
             new (&typeString_MovementPlannerAgentDirectControl) BSFixedString("Planner Direct Control");
             atexit(atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString);
         }
-        autoRegisterMovementPlannerAgentDirectControl = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_153));
+        autoRegisterMovementPlannerAgentDirectControl = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementPlannerAgentDirectControl));
         void* creator = &autoRegisterMovementPlannerAgentDirectControl;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementAgent();
         InsertEntry(&mgr.table, typeString_MovementPlannerAgentDirectControl, creator);
-        autoRegisterMovementPlannerAgentDirectControl = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_10));
+        autoRegisterMovementPlannerAgentDirectControl = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentDirectControl));
         MovementAgent::RegisterSaveType(136, typeString_MovementPlannerAgentDirectControl);
     }
     return atexit(atexit_autoRegisterMovementPlannerAgentDirectControl);

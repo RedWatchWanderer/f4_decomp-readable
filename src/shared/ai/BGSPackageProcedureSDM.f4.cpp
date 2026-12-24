@@ -174,7 +174,7 @@ BGSProcedureTreeSimultaneousExecState::~BGSProcedureTreeSimultaneousExecState()
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_dtor
 
 // @f4 0x1406bd610
-namespace ns_BSTDerivedCreator_Create_BGSPackageProcedureSDM_4 {
+namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -265,10 +265,10 @@ IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureDialogueExecState, IProce
     void* memory = GetMemoryManager().Allocate(0x20, 0, false);  // sizeof(BGSProcedureDialogueExecState)
     return memory ? new (memory) BGSProcedureDialogueExecState : 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_BGSPackageProcedureSDM_4
+}   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState
 
 // @f4 0x1406bdfe0
-namespace ns_BSTDerivedCreator_Create_BGSPackageProcedureSDM_29 {
+namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSimultaneousExecState {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -334,4 +334,4 @@ IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState
     void* memory = GetMemoryManager().Allocate(0x20, 0, false);  // sizeof(BGSProcedureTreeSimultaneousExecState)
     return memory ? new (memory) BGSProcedureTreeSimultaneousExecState : 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_BGSPackageProcedureSDM_29
+}   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSimultaneousExecState

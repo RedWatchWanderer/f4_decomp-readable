@@ -176,7 +176,7 @@ struct ContainerVisitor {
     BGSInventoryItem &item;
     InventoryVisitor &visitor;
 };
-extern void UnloadPowerArmorPreloadData_Actor(Actor &) throw();
+extern void UnloadPowerArmorPreloadData(Actor &) throw();
 extern int QueueAddonsFunctor_operator_call(QueueAddonsFunctor *, const TESObjectARMO::ArmorAddon &) throw();
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6afe4bd(ItemArray<BGSInventoryItem> *, InventoryVisitor &) throw();
 extern TESContainer *TESObjectREFR_HasContainer(TESObjectREFR const *) throw();
@@ -184,7 +184,7 @@ extern void TESContainer_ForEachContainerObject_lambda_35866f85(TESContainer *, 
 namespace PowerArmor {
 // src: PC_PDB_2019 0x1409ce020
 void PreloadSwitchFromPowerArmor(Actor &arWearer, TESObjectREFR &arArmorFurniture) throw() {
-    UnloadPowerArmorPreloadData_Actor(arWearer);
+    UnloadPowerArmorPreloadData(arWearer);
     ExtraPowerArmorPreload *preload = new ExtraPowerArmorPreload();
     preload->spQueuedFile = new QueuedFile(Immediate, 0, true);
     ModelQueue queuedModel(Immediate, preload->spQueuedFile.ptr);

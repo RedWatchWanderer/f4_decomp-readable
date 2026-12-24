@@ -101,9 +101,9 @@ AsyncOperationProxy bnet_Status_GetExtServerStatus(int aiType, const void* apDat
 
 // @f4 0x1426142c0
 namespace ns_bnet_Status_StatusEntryValueStringToEnum {
-extern "C" int bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char*, const char*);
+extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(const char*, const char*);
 
-extern const char string_568[];
+extern const char str_Up[];
 
 struct Optional {
     int value;
@@ -124,7 +124,7 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
     s.v = 0;
     int cmp;
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare_char_char(ref, string_568);
+    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, str_Up);
     if (cmp == 0) {
         result->hasValue = 1;
         int v = cmp;
@@ -132,7 +132,7 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
         return result;
     }
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare_char_char(ref, "Down");
+    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "Down");
     if (cmp == 0) {
         result->hasValue = 1;
         int v = 1;
@@ -140,7 +140,7 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
         return result;
     }
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare_char_char(ref, "Unknown");
+    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "Unknown");
     if (cmp == 0) {
         result->hasValue = 1;
         int v = 2;
@@ -155,12 +155,12 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
 
 // @f4 0x142695b90
 namespace ns_bnet_Status_ExtServerStatusResult_scalar_deleting_dtor {
-void bnet_impl_FixedVector_dtor_32(void* apArg1, int apArg2);
+void bnet_impl_FixedVector_dtor_Status(void* apArg1, int apArg2);
 void FreeDefaultAlignedAllocation(void* apArg1);
 
 void* bnet_Status_ExtServerStatusResult_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
-    bnet_impl_FixedVector_dtor_32(apArg1, apArg2);
+    bnet_impl_FixedVector_dtor_Status(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
         FreeDefaultAlignedAllocation(apArg1);
@@ -172,7 +172,7 @@ void* bnet_Status_ExtServerStatusResult_scalar_deleting_dtor(void* apArg1, int a
 // @f4 0x142695bc0
 namespace ns_bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor {
 
-extern "C" void operator_delete_void(void* p);
+extern "C" void operator_delete_BGSAIWorldLocation(void* p);
 
 struct HttpRequestBase {
     virtual ~HttpRequestBase();
@@ -204,7 +204,7 @@ void* bnet_Status_GetExtServerStatusRequest_scalar_deleting_dtor(HttpRequest* p,
 {
     p->HttpRequest::~HttpRequest();
     if (flags & 1)
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     return p;
 }
 

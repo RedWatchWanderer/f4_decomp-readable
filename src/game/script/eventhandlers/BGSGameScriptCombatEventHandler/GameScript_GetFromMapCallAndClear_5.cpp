@@ -48,7 +48,7 @@ enum MEM_CONTEXT
 };
 
 // Thread-local memory context has no shared-map name (etMemContextS, src: PDB 1.10.155).
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (class AutoMemContext: member, constructor, destructor, Enter, Leave)
 class AutoMemContext
@@ -63,11 +63,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
 
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -187,7 +187,7 @@ public:
     };
 
     // src: PDB 1.10.155 (BSTScatterTableKernel<...>::NoOpFunctor for the MagicEffectApplyFilterSet map; the shared map names a COMDAT sibling at 0x1413033c0)
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3(const KeyType&, const ValueType&);
+    static void BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet(const KeyType&, const ValueType&);
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     unsigned int HashToIndex(unsigned int aHash) const { return aHash & (uiSize - 1); }
@@ -401,17 +401,17 @@ namespace GameScript
     };
 }
 
-// The magic-effect-apply filter map's NoOpFunctor shares 0x1413033c0 with a COMDAT sibling, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3 (src: PDB 1.10.155).
+// The magic-effect-apply filter map's NoOpFunctor shares 0x1413033c0 with a COMDAT sibling, so this instance's ClearImpl names its placeholder BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet (src: PDB 1.10.155).
 template <>
 inline void GameScript::MagicEffectApplyFilterMapBase::ClearImpl(bool abFreeMemory)
 {
-    KillTable(GameScript::MagicEffectApplyFilterMapBase::BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_3, abFreeMemory);
+    KillTable(GameScript::MagicEffectApplyFilterMapBase::BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, abFreeMemory);
 }
 
 typedef BSTHashMap<unsigned __int64, BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> MagicEffectApplyMap;
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<unsigned __int64,GameScript::Internal::MagicEffectApplyRegistrationList,<lambda_6ceeec5bb504410218d413efc75d68ec> >, parameters)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_6(MagicEffectApplyMap& arMap, const unsigned __int64& arKeyToFind, const GameScript::MagicEffectApplyProcessEventVisit& aFunctor)
+void GameScript_GetFromMapCallAndClear_lambda_6ceeec5b(MagicEffectApplyMap& arMap, const unsigned __int64& arKeyToFind, const GameScript::MagicEffectApplyProcessEventVisit& aFunctor)
 {
     BSTSmartPointer<GameScript::Internal::MagicEffectApplyRegistrationList, BSTSmartPointerIntrusiveRefCount> pvalue;
     if (arMap.GetAt(arKeyToFind, pvalue))

@@ -139,7 +139,7 @@ inline void retainNi(Obj object) {
 inline void releaseNi(Obj object) {
 	if (object) static_cast<NiRefObject*>(object)->DecRefCount();
 }
-extern __declspec(thread) U32 etMemContextS_2;
+extern __declspec(thread) U32 etMemContextS;
 extern __declspec(thread) U8 bhkAutoWorldMark_UseEmptyMarks;
 
 // src: PC_PDB_2019 BGSObjectInstance, constructor 0x1402f7b50. The destructor is the smart pointer's release.
@@ -173,7 +173,7 @@ struct QueuedUpdateData {
 
 // src: PC_PDB_2019. The comment behind a FUN_ declaration is the PDB name at that address.
 extern Obj BSShaderManager_St[];
-extern Obj BSTSingletonSDMBase_pinstanceS_41;
+extern Obj BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern U32 MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern const Obj FilterBipedPartOnAdd_vftable[];
@@ -189,8 +189,8 @@ void Actor_CreateBloodOnWeapon(Obj, float, Obj, Obj);  // CreateBloodOnWeapon@Ac
 void HitData_dtor(Obj);  // 1HitData
 void MemoryManager_UpdateInitState(char*, U32*);  // UpdateInitState@MemoryManager
 void MemoryManager_Deallocate(Obj, Obj, bool);  // Deallocate@MemoryManager
-void TESObjectREFR_DamageObject_float_bool(Obj, float, bool);  // DamageObject@TESObjectREFR
-void TESObjectREFR_DamageObject_ActorValueInfo_float_bool(Obj, Obj, float, bool);  // DamageObject@TESObjectREFR
+void TESObjectREFR_DamageObject(Obj, float, bool);  // DamageObject@TESObjectREFR
+void TESObjectREFR_DamageObject_ActorValueInfo(Obj, Obj, float, bool);  // DamageObject@TESObjectREFR
 bool Actor_DoDamage(Obj, float, Obj);  // DoDamage@Actor
 void AIProcess_SetDeathForce(Obj, float);  // SetDeathForce@AIProcess
 void AIProcess_SetDeathForceDirection(Obj, const NiPoint3&);  // SetDeathForceDirection@AIProcess
@@ -329,17 +329,17 @@ void BGSDecalManager_DoRemoveDecal(Obj, U32, bool);  // DoRemoveDecal@BGSDecalMa
 void BGSDecalManager_RemoveAllDecals_bool(Obj, bool);  // RemoveAllDecals@BGSDecalManager
 void BGSDecalManager_AddDecalEmitter(Obj, Obj);  // AddDecalEmitter@BGSDecalManager
 void TESObjectREFR_AttachEnchantmentVisuals(Obj, Obj, Obj, Obj);  // AttachEnchantmentVisuals@TESObjectREFR
-void IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_SetPhysicsWorldFunctor(Obj, Obj);  // $ForEachAnimationGraph@USetPhysicsWorldFunctor@RagdollSystemUtils
-void IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(Obj, Obj);  // $ForEachAnimationGraph@UAddRagdollToWorldFunctor@RagdollSystemUtils
+void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(Obj, Obj);  // $ForEachAnimationGraph@USetPhysicsWorldFunctor@RagdollSystemUtils
+void IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(Obj, Obj);  // $ForEachAnimationGraph@UAddRagdollToWorldFunctor@RagdollSystemUtils
 float TESObjectREFR_GetRelevantWaterHeight(Obj);  // GetRelevantWaterHeight@TESObjectREFR
 void bhkCharacterController_SetBumperEnabled(Obj, bool);  // SetBumperEnabled@bhkCharacterController
 void PlayerCharacter_DoShow1stPerson(Obj, bool);  // DoShow1stPerson@PlayerCharacter
 void Actor_ConfigureFlightActionCollision(Obj, bool);  // ConfigureFlightActionCollision@Actor
-Obj TESObjectREFR_Get3D_void(Obj);  // Get3D@TESObjectREFR
+Obj TESObjectREFR_Get3D(Obj);  // Get3D@TESObjectREFR
 void ProcessLists_AddTempEffectNow(Obj, Obj);  // AddTempEffectNow@ProcessLists
 void ProcessLists_RemoveTempEffectNow(Obj, Obj);  // RemoveTempEffectNow@ProcessLists
 void TESObjectREFR_Disable(Obj);  // Disable@TESObjectREFR
-bool KillHighProcessActor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5(U32*);  // KillHighProcessActor@?A0x67517ecc
+bool KillHighProcessActor(U32*);  // KillHighProcessActor@?A0x67517ecc
 void TESObjectREFR_MoveRefToNewSpace(Obj, Obj, Obj);  // MoveRefToNewSpace
 void AIProcess_DoUpdate3dModel(Obj, Obj, U16);  // DoUpdate3dModel@AIProcess
 void TutorialMenu_OpenTutorialMenu(U32);  // OpenTutorialMenu@TutorialMenu
@@ -347,17 +347,17 @@ void Actor_DoRemovePerk(Obj, Obj, bool);  // DoRemovePerk@Actor
 void MagicUtilities_SendSwitchRaceComplete(Obj);  // SendSwitchRaceComplete@MagicUtilities
 void TESWaterSystem_UpdateActorInWater(Obj, ActorHandle, bool);  // UpdateActorInWater@TESWaterSystem
 bool Actor_Disarm(Actor*, Actor*);  // Disarm@Actor
-void Actor_DoWeaponKillForce_HitData_bool(Obj, Obj, bool);  // DoWeaponKillForce@Actor
+void Actor_DoWeaponKillForce_Actor_Combat(Obj, Obj, bool);  // DoWeaponKillForce@Actor
 Obj HitData_scalar_deleting_dtor(Obj, U32);  // _GHitData
 void Actor_RemoveSpell(Obj, Obj);  // RemoveSpell@Actor
-void MagicTarget_Dispel_MagicTarget(Obj, Obj, ActorHandle, Obj);  // Dispel@MagicTarget
+void MagicTarget_Dispel_BSPointerHandle(Obj, Obj, ActorHandle, Obj);  // Dispel@MagicTarget
 void BGSPerk_ApplyPerk(Obj, Obj, U8, U8);  // ApplyPerk@BGSPerk
 void bhkWorld_KillHavok(Obj, bool);  // KillHavok@bhkWorld
 Obj ExtraDataList_GetBoneScaleMap(const ExtraDataList&);  // GetBoneScaleMap@ExtraDataList
 void BSVisit_TraverseScenegraphAVObjects_lambda_046e47ec(Obj, Obj*);
 Obj BGSTextureSet_CreateShaderTextureSet(Obj);  // CreateShaderTextureSet@BGSTextureSet
 void BSShaderProperty_MakeUnique(Obj);  // MakeUnique@BSShaderProperty
-Obj NiPointer_BSTextureSet_operator_assign_BSTextureSet(Obj, Obj);  // 4?$NiPointer@VBSTextureSet
+Obj NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(Obj, Obj);  // 4?$NiPointer@VBSTextureSet
 void BSLightingShaderProperty_LoadTextureSet(Obj, U32);  // LoadTextureSet@BSLightingShaderProperty
 void BSLightingShaderProperty_MakeValidForRendering(Obj, Obj);  // MakeValidForRendering@BSLightingShaderProperty
 // Only the primary reference-counting base is used here.
@@ -378,11 +378,11 @@ public:
 	static void AddOcclusionQuery(const VatsTargetPtr&);
 	static void AddEffectOccluder(const NiPointer<NiAVObject>&);
 };
-void TintScenegraph_NiAVObject_NiColorA(Obj, const NiColorA&);  // TintScenegraph
-void UnTintScenegraph_NiAVObject(Obj);  // UnTintScenegraph
+void TintScenegraph(Obj, const NiColorA&);  // TintScenegraph
+void UnTintScenegraph(Obj);  // UnTintScenegraph
 Obj TESForm_GetFormByNumericID(U32);  // GetFormByNumericID@TESForm
 Obj BGSStoryTeller_GetRunningQuestTopicInfo(Obj, U32, U32, Obj, Obj, Obj, Obj, Obj);  // GetRunningQuestTopicInfo@BGSStoryTeller
-bool AIProcess_ProcessGreet_AIProcess_High(Obj, Obj, U32, U32, Obj, Obj, bool, bool, bool, bool);  // ProcessGreet@AIProcess
+bool AIProcess_ProcessGreet_DIALOGUE_TYPE(Obj, Obj, U32, U32, Obj, Obj, bool, bool, bool, bool);  // ProcessGreet@AIProcess
 void Actor_StartGreetingPlayer(Obj, Obj, bool);  // StartGreetingPlayer@Actor
 bool PlayerCharacter_IsSleepingorResting(Obj);  // IsSleepingorResting@PlayerCharacter
 void PlayerCharacter_InterruptSleep(Obj);  // InterruptSleep@PlayerCharacter
@@ -400,7 +400,7 @@ void CombatController_SetDefaultTargetSelector(Obj, Obj);  // SetDefaultTargetSe
 Obj AIProcess_GetCurrentPackageSpell(Obj);  // GetCurrentPackageSpell@AIProcess
 void MagicCaster_CastSpell(Obj, Obj, Obj, bool);  // CastSpell@MagicCaster
 void PlayerCharacter_PassTime(Obj, U32, bool);  // PassTime@PlayerCharacter
-bool BSInputEnableManager_UserEventEnabled_u_int(Obj, U32);  // UserEventEnabled@BSInputEnableManager
+bool BSInputEnableManager_UserEventEnabled(Obj, U32);  // UserEventEnabled@BSInputEnableManager
 bool PlayerControls_DoAction(Obj, U32, U32);  // DoAction@PlayerControls
 void PipboyManager_OnPipboyOpenAnim(Obj);  // OnPipboyOpenAnim@PipboyManager
 void PipboyManager_OnPipboyOpenAnimFailed(Obj);  // OnPipboyOpenAnimFailed@PipboyManager
@@ -471,7 +471,7 @@ namespace InventoryInterface {
 void BGSInventoryItemEvent_NotifyOfItemStackUpdated(ObjectRefHandle&, InventoryInterface::Handle);
 
 extern Obj TESObjectREFR_pPlayerRefr;  // pPlayerRefr@TESObjectREFR
-extern Obj BSTSingletonSDMBase_pinstanceS_32, BSTSingletonSDMBase_pinstanceS_48, pPlayer_2, BSTSingletonSDMBase_pinstanceS_15, BSTSingletonSDMBase_pinstanceS_19;
+extern Obj BSTSingletonSDMBase_pinstanceS_TESWaterSystem, BSTSingletonSDMBase_pinstanceS_BGSDecalManager, pPlayer_2, BSTSingletonSDMBase_pinstanceS_ProcessLists, BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern U8 g_vectorfConstants_2_m128_f32_0[], BSLightingShaderProperty_ms_RTTI[], BSGrassShaderProperty_ms_RTTI[];
 extern U32 BSUntypedPointerHandle_21_5_hNull;
 
@@ -480,8 +480,8 @@ struct WorldVisitor {
 	bool processed;
 };
 
-extern Obj BSTSingletonSDMBase_pinstanceS_20, BSTSingletonSDMBase_pinstanceS_85, BSTSingletonSDMBase_pinstanceS_76, BSTSingletonSDMBase_pinstanceS_57, BSTSingletonSDMBase_pinstanceS_70, BSTSingletonSDMBase_pinstanceS_54, BSTSingletonSDMBase_pinstanceS_6;
-extern const char string_820[], string_821[], string_822[], string_823[];
+extern Obj BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, BSTSingletonSDMBase_pinstanceS_PlayerControls, BSTSingletonSDMBase_pinstanceS_PipboyManager, BSTSingletonSDMBase_pinstanceS_VATS, BSTSingletonSDMBase_pinstanceS_AnimationObjects, BSTSingletonSDMBase_pinstanceS_ConsoleLog, BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern const char str_Workshop_Budget_Details[], str_References_Scrapped_u_Stored_u[], str_Draws_Before_u_After_u_From_Scrap_Store[], str_Triangles_Before_u_After_u_From_Scrap_St[];
 extern const float real_7f7fffff;
 extern U8 NiSwitchNode_ms_RTTI[];
 inline Obj magicTarget(Obj ref) {
@@ -511,8 +511,8 @@ inline void incNi(Obj o) {
 
 struct ScopedTaskTls {
 	U32 previous;
-	ScopedTaskTls() : previous(etMemContextS_2) { etMemContextS_2 = 0x56; }
-	~ScopedTaskTls() { etMemContextS_2 = previous; }
+	ScopedTaskTls() : previous(etMemContextS) { etMemContextS = 0x56; }
+	~ScopedTaskTls() { etMemContextS = previous; }
 };
 
 typedef BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> VatsOccluders;
@@ -671,9 +671,9 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		if (actor)
 			Actor_DoDamage(actor, damage, 0);
 		else if (value)
-			TESObjectREFR_DamageObject_ActorValueInfo_float_bool(object, value, damage, flag);
+			TESObjectREFR_DamageObject_ActorValueInfo(object, value, damage, flag);
 		else
-			TESObjectREFR_DamageObject_float_bool(object, damage, flag);
+			TESObjectREFR_DamageObject(object, damage, flag);
 		decRef(object);
 		break;
 	}
@@ -702,12 +702,12 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 75: {
-		Obj lists = BSTSingletonSDMBase_pinstanceS_15;
+		Obj lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
 		bool more = true;
 		for (U32 i=0; i<field<U32>(lists,0x50) && more; ++i)
 		{
 			U32* handles = field<U32*>(lists,0x40);
-			more = KillHighProcessActor_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5(&handles[i]);
+			more = KillHighProcessActor(&handles[i]);
 		}
 		break;
 	}
@@ -806,7 +806,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 114: {
 		Obj object = arTask.pTaskDataA[1].pData;
-		AnimationObjects_Loaded(BSTSingletonSDMBase_pinstanceS_70,object,false);
+		AnimationObjects_Loaded(BSTSingletonSDMBase_pinstanceS_AnimationObjects,object,false);
 		if (!_InterlockedDecrement(&field<long>(object,0x30)) && object) vcall<0, void>(object,1u);
 		break;
 	}
@@ -893,13 +893,13 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 23: {
 		Obj door = arTask.pTaskDataA[1].pData;
-		NavMeshObstacleManager_OnDoorOpen(BSTSingletonSDMBase_pinstanceS_41, door);
+		NavMeshObstacleManager_OnDoorOpen(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, door);
 		if (door) decRef(door);
 		break;
 	}
 	case 24: {
 		Obj door = arTask.pTaskDataA[1].pData;
-		NavMeshObstacleManager_OnDoorClose(BSTSingletonSDMBase_pinstanceS_41, door);
+		NavMeshObstacleManager_OnDoorClose(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, door);
 		if (door) decRef(door);
 		break;
 	}
@@ -1019,7 +1019,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 37: {
 		NiPoint3 location = {arTask.pTaskDataA[2].fData,arTask.pTaskDataA[3].fData,arTask.pTaskDataA[4].fData};
-		TESWaterSystem_AddRipple(BSTSingletonSDMBase_pinstanceS_32,location,arTask.pTaskDataA[1].fData);
+		TESWaterSystem_AddRipple(BSTSingletonSDMBase_pinstanceS_TESWaterSystem,location,arTask.pTaskDataA[1].fData);
 		break;
 	}
 	case 38: {
@@ -1113,7 +1113,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		ActorHandle htargetActor(arTask.pTaskDataA[1].uiData);
 		ActorPtr sptargetActor(htargetActor);
 		if (sptargetActor)
-			MagicTarget_Dispel_MagicTarget(part(sptargetActor,0x110),spell,BSUntypedPointerHandle_21_5_hNull,0);
+			MagicTarget_Dispel_BSPointerHandle(part(sptargetActor,0x110),spell,BSUntypedPointerHandle_21_5_hNull,0);
 		break;
 	}
 	case 113: {
@@ -1189,10 +1189,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		U32 first = 0, second = 0;
 		Workshop_GetLoadedCounts(&first,&second);
 		U32 a = arTask.pTaskDataA[1].uiData, b = arTask.pTaskDataA[2].uiData, c = arTask.pTaskDataA[3].uiData, d = arTask.pTaskDataA[4].uiData;
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,string_820);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,string_821,c,d);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,string_822,a,first,a-first);
-		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54,string_823,b,second,b-second);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Workshop_Budget_Details);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_References_Scrapped_u_Stored_u,c,d);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Draws_Before_u_After_u_From_Scrap_Store,a,first,a-first);
+		ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,str_Triangles_Before_u_After_u_From_Scrap_St,b,second,b-second);
 		break;
 	}
 	case 50: {
@@ -1252,15 +1252,15 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		}
 		break;
 	}
-	case 61: BGSDecalManager_DoRemoveDecal(BSTSingletonSDMBase_pinstanceS_48,arTask.pTaskDataA[1].uiData,arTask.pTaskDataA[2].bData); break;
-	case 62: BGSDecalManager_RemoveAllDecals_bool(BSTSingletonSDMBase_pinstanceS_48,arTask.pTaskDataA[1].bData); break;
-	case 63: BGSDecalManager_AddDecalEmitter(BSTSingletonSDMBase_pinstanceS_48,arTask.pTaskDataA[1].pData); break;
+	case 61: BGSDecalManager_DoRemoveDecal(BSTSingletonSDMBase_pinstanceS_BGSDecalManager,arTask.pTaskDataA[1].uiData,arTask.pTaskDataA[2].bData); break;
+	case 62: BGSDecalManager_RemoveAllDecals_bool(BSTSingletonSDMBase_pinstanceS_BGSDecalManager,arTask.pTaskDataA[1].bData); break;
+	case 63: BGSDecalManager_AddDecalEmitter(BSTSingletonSDMBase_pinstanceS_BGSDecalManager,arTask.pTaskDataA[1].pData); break;
 	case 66: {
 		Obj actor = arTask.pTaskDataA[1].pData, world = arTask.pTaskDataA[2].pData;
 		if (actor) {
 			if (!world || field<U32>(world,8)>1) {
 				WorldVisitor setWorldFunc = {world,false};
-				IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_SetPhysicsWorldFunctor(part(actor,0x48),&setWorldFunc);
+				IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(part(actor,0x48),&setWorldFunc);
 			}
 			decRef(actor);
 		}
@@ -1271,7 +1271,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		Obj actor = arTask.pTaskDataA[1].pData;
 		if (actor) {
 			bool addRagdollToWorldFunctor = false;
-			IAnimationGraphManagerHolder_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(part(actor,0x48),&addRagdollToWorldFunctor);
+			IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(part(actor,0x48),&addRagdollToWorldFunctor);
 			decRef(actor);
 		}
 		break;
@@ -1288,9 +1288,9 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	case 71: {
 		Obj first = arTask.pTaskDataA[2].pData, second = arTask.pTaskDataA[3].pData;
 		Obj left = arTask.pTaskDataA[4].pData, right = arTask.pTaskDataA[5].pData;
-		Obj node1 = first ? TESObjectREFR_Get3D_void(first) : 0;
+		Obj node1 = first ? TESObjectREFR_Get3D(first) : 0;
 		retainNi(node1);
-		Obj node2 = second ? TESObjectREFR_Get3D_void(second) : 0;
+		Obj node2 = second ? TESObjectREFR_Get3D(second) : 0;
 		retainNi(node2);
 		TESObjectCELL* cell = first ? parentCell(*static_cast<TESObjectREFR*>(first)) : 0;
 		if (cell) TESObjectCELL_GetbhkWorld(cell);
@@ -1304,20 +1304,20 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 72: {
 		Obj effect = arTask.pTaskDataA[1].pData;
-		if (effect) ProcessLists_AddTempEffectNow(BSTSingletonSDMBase_pinstanceS_15,effect);
+		if (effect) ProcessLists_AddTempEffectNow(BSTSingletonSDMBase_pinstanceS_ProcessLists,effect);
 		releaseNi(effect);
 		break;
 	}
 	case 73: {
 		Obj effect = arTask.pTaskDataA[1].pData;
-		if (effect) ProcessLists_RemoveTempEffectNow(BSTSingletonSDMBase_pinstanceS_15,effect);
+		if (effect) ProcessLists_RemoveTempEffectNow(BSTSingletonSDMBase_pinstanceS_ProcessLists,effect);
 		releaseNi(effect);
 		break;
 	}
 	case 78: {
 		Obj effect = arTask.pTaskDataA[1].pData;
 		if (effect) {
-			ProcessLists_RemoveTempEffectNow(BSTSingletonSDMBase_pinstanceS_15,effect);
+			ProcessLists_RemoveTempEffectNow(BSTSingletonSDMBase_pinstanceS_ProcessLists,effect);
 			vcall<0x150, void>(effect);
 			decNi(effect);
 		}
@@ -1339,10 +1339,10 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 				if (!topic || field<U8>(topic,0x1a)!=0x4f)
 					topic = 0;
 			}
-			if (BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19,7,118,pPlayer_2,spactor,0,0,0) &&
+			if (BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller,7,118,pPlayer_2,spactor,0,0,0) &&
 					(!topic || field<U16>(field<Obj>(topic,0x20),0x32)==0x58)) {
 				Obj process = field<Obj>(pPlayer_2,0x300);
-				if (!AIProcess_ProcessGreet_AIProcess_High(process,pPlayer_2,7,118,spactor,0,false,false,false,false))
+				if (!AIProcess_ProcessGreet_DIALOGUE_TYPE(process,pPlayer_2,7,118,spactor,0,false,false,false,false))
 					Actor_StartGreetingPlayer(spactor,topic,false);
 			} else Actor_StartGreetingPlayer(spactor,0,false);
 		}
@@ -1355,7 +1355,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		if (spactor && sptarget) {
 			if (sptarget==TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
 				PlayerCharacter_InterruptSleep(pPlayer_2);
-				ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_15,spactor);
+				ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists,spactor);
 			}
 			bool change = false;
 			if (!field<NiTFlags<U32, Actor> >(spactor,0x2d0).GetBit(1u << 30)) {
@@ -1423,7 +1423,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 82: {
-		TESWaterSystem_UpdateActorInWater(BSTSingletonSDMBase_pinstanceS_32,arTask.pTaskDataA[1].uiData,arTask.pTaskDataA[2].bData);
+		TESWaterSystem_UpdateActorInWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem,arTask.pTaskDataA[1].uiData,arTask.pTaskDataA[2].bData);
 		break;
 	}
 	case 83: {
@@ -1439,7 +1439,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	case 84: {
 		Obj hit = arTask.pTaskDataA[1].pData;
 		ActorPtr spagressor(ActorHandle(field<U32>(hit,0x40)));
-		if (spagressor) Actor_DoWeaponKillForce_HitData_bool(spagressor,hit,arTask.pTaskDataA[2].bData);
+		if (spagressor) Actor_DoWeaponKillForce_Actor_Combat(spagressor,hit,arTask.pTaskDataA[2].bData);
 		HitData_scalar_deleting_dtor(hit,1);
 		break;
 	}
@@ -1449,7 +1449,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 			Obj replacement = BGSTextureSet_CreateShaderTextureSet(set);
 			BSShaderProperty_MakeUnique(prop);
 			Obj material = field<Obj>(prop,0x58);
-			NiPointer_BSTextureSet_operator_assign_BSTextureSet(part(material,0x78),replacement);
+			NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(part(material,0x78),replacement);
 			vcall<0x50, void>(material);
 			BSLightingShaderProperty_LoadTextureSet(prop,0);
 			BSLightingShaderProperty_MakeValidForRendering(prop,node);
@@ -1512,24 +1512,24 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		Obj node = arTask.pTaskDataA[1].pData;
 		if (node) {
 			NiColorA color = {arTask.pTaskDataA[2].fData,arTask.pTaskDataA[3].fData,arTask.pTaskDataA[4].fData,arTask.pTaskDataA[5].fData};
-			if (color.a>0) TintScenegraph_NiAVObject_NiColorA(node,color);
-			else UnTintScenegraph_NiAVObject(node);
+			if (color.a>0) TintScenegraph(node,color);
+			else UnTintScenegraph(node);
 			decNi(node);
 		}
 		break;
 	}
 	case 100: PlayerCharacter_PassTime(pPlayer_2,100,arTask.pTaskDataA[1].bData); break;
 	case 101:
-		if (BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20,0x100) && PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85,arTask.pTaskDataA[1].uiData,2))
-			PipboyManager_OnPipboyOpenAnim(BSTSingletonSDMBase_pinstanceS_76);
-		else PipboyManager_OnPipboyOpenAnimFailed(BSTSingletonSDMBase_pinstanceS_76);
+		if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager,0x100) && PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,arTask.pTaskDataA[1].uiData,2))
+			PipboyManager_OnPipboyOpenAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
+		else PipboyManager_OnPipboyOpenAnimFailed(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		break;
 	case 102:
-		if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85,0x7c,2)) PipboyManager_OnPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_76);
-		else PipboyManager_OnPipboyCloseAnimFailed(BSTSingletonSDMBase_pinstanceS_76);
+		if (PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls,0x7c,2)) PipboyManager_OnPipboyCloseAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager);
+		else PipboyManager_OnPipboyCloseAnimFailed(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 		break;
 	case 103: PlayerCharacter_TogglePipboyLight(pPlayer_2); break;
-	case 104: VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_57,arTask.pTaskDataA[1].fData,arTask.pTaskDataA[2].fData); break;
+	case 104: VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_VATS,arTask.pTaskDataA[1].fData,arTask.pTaskDataA[2].fData); break;
 	case 105: LooksMenu_ThrowPick(); break;
 	case 106: {
 		Obj furniture = arTask.pTaskDataA[1].pData;
@@ -1680,7 +1680,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 		break;
 	}
 	case 130: {
-		Obj name = arTask.pTaskDataA[1].pData, camera = BSTSingletonSDMBase_pinstanceS_6, fixed;
+		Obj name = arTask.pTaskDataA[1].pData, camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera, fixed;
 		bool flag = arTask.pTaskDataA[2].bData;
 		PlayerCamera_StartAnimatedMode(camera,BSFixedString_ctor_char(&fixed,name),flag);
 		BSFixedString_dtor(&fixed);
@@ -1703,7 +1703,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 	}
 	case 132: {
 		Obj door = arTask.pTaskDataA[1].pData;
-		ProcessLists_AlertActorsToDoorOpen(BSTSingletonSDMBase_pinstanceS_15,door);
+		ProcessLists_AlertActorsToDoorOpen(BSTSingletonSDMBase_pinstanceS_ProcessLists,door);
 		decRef(door);
 		break;
 	}

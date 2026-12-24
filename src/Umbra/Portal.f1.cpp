@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x142915500
-namespace ns_Umbra_Portal_getQuad_m128_m128_m128_m128_m128 {
+namespace ns_Umbra_Portal_getQuad_m128 {
 struct PackedBounds
 {
     uint32_t uiHeader;   // bits 30-31: axis stored in uiAxisWord (field names are guesses)
@@ -14,7 +14,7 @@ struct PackedBounds
     uint32_t uiThird;
 };
 
-void Umbra_Portal_getQuad_m128_m128_m128_m128_m128(const PackedBounds* pNode, hkVector4f* pOutMin, hkVector4f* pOutMax, const hkVector4f* pExtent, const hkVector4f* pScale, const hkVector4f* pCenter)
+void Umbra_Portal_getQuad_m128(const PackedBounds* pNode, hkVector4f* pOutMin, hkVector4f* pOutMax, const hkVector4f* pExtent, const hkVector4f* pScale, const hkVector4f* pCenter)
 {
     // quantized offsets: high 16 bits give the min corner, low 16 bits the max corner
     hkIntVector ivMinQ;
@@ -41,4 +41,4 @@ void Umbra_Portal_getQuad_m128_m128_m128_m128_m128(const PackedBounds* pNode, hk
     pOutMin->setAddMul(vMin, vMinQ, *pScale);
     pOutMax->setAddMul(vMax, vMaxQ, *pScale);
 }
-}   // namespace ns_Umbra_Portal_getQuad_m128_m128_m128_m128_m128
+}   // namespace ns_Umbra_Portal_getQuad_m128

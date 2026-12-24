@@ -106,7 +106,7 @@ void hkbModifierUtils::handleEvent(const hkbContext& context, hkbModifier& modif
 // @f4 0x1418e0d00
 namespace ns_hkbModifierUtils_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_1374[];
+extern const char str_lt[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -213,6 +213,6 @@ void hkbModifierUtils::update(const hkbContext &context, hkbModifier &modifier,
       modifier.copyVariablesToMembers(syncVariableSetup, *context.root(), true);
     }
   }
-  hkMonitorStream::getInstance().timer(string_1374);
+  hkMonitorStream::getInstance().timer(str_lt);
 }
 }   // namespace ns_hkbModifierUtils_update

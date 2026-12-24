@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x141ac1c30
-namespace ns_hkMemoryMeshBody_ctor_hkMemoryMeshBody {
+namespace ns_hkMemoryMeshBody_ctor_hkMeshSystem {
 class hkMemoryAllocator
 {
 public:
@@ -592,7 +592,7 @@ hkMemoryMeshBody::hkMemoryMeshBody(hkMeshSystem* meshSystem, const hkMeshShape* 
     m_transform = transform;
     m_shape = shape;
 }
-}   // namespace ns_hkMemoryMeshBody_ctor_hkMemoryMeshBody
+}   // namespace ns_hkMemoryMeshBody_ctor_hkMeshSystem
 
 // @f4 0x141ac2450
 namespace ns_hkMemoryMeshBody_dtor {

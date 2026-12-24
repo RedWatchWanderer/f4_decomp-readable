@@ -96,7 +96,7 @@ uint32_t BSLines_CopyMembers(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_BSLines_CopyMembers
 
 // @f4 0x142976680
-namespace ns_BSLines_ctor_void_u_int64_u_int_u_int {
+namespace ns_BSLines_ctor_uint64 {
 class BSGeometry
 {
 public:
@@ -128,15 +128,15 @@ BSLines::BSLines(void* apRendererData, unsigned __int64 auiVertexDesc, unsigned 
 {
     ucType = 12;
 }
-}   // namespace ns_BSLines_ctor_void_u_int64_u_int_u_int
+}   // namespace ns_BSLines_ctor_uint64
 
 // @f4 0x1429766d0
-namespace ns_BSLines_ctor_void {
+namespace ns_BSLines_ctor {
 // src: RTTI and the vftable ??_7BSLines@@6B@ in the executable identify this as
 // the default constructor of BSLines, built on the engine's shared base helper.
 class BSLines;
 
-extern "C" void* BSGeometry_ctor_void(const void* obj);
+extern "C" void* BSGeometry_ctor(const void* obj);
 
 struct BaseHelper {
     BaseHelper(void* self);
@@ -157,7 +157,7 @@ public:
 
 inline BaseHelper::BaseHelper(void* self)
 {
-    BSGeometry_ctor_void(self);
+    BSGeometry_ctor(self);
 }
 
 BSLines::BSLines() : BaseHelper(this)
@@ -165,7 +165,7 @@ BSLines::BSLines() : BaseHelper(this)
     state = 0xc;
     memset(&count, 0, sizeof(count));
 }
-}   // namespace ns_BSLines_ctor_void
+}   // namespace ns_BSLines_ctor
 
 // @f4 0x142976710
 namespace ns_BSLines_dtor {

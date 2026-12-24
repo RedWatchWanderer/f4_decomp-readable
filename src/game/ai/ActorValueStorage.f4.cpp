@@ -1,106 +1,12 @@
 // Functions of game/ai/ActorValueStorage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <stdint.h>
 #include "Setting.h"
-
-// @f4 0x140e25c40
-namespace ns_ActorValueStorage_SetBaseActorValue {
-class TESFile;
-struct TESFileContainer {
-    TESFile** files;
-};
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESForm : public BaseFormComponent {
-public:
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-};
-
-class ActorValueInfo : public TESForm {};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
-template <class T>
-struct BSAutoLockWriteLockPolicy {
-    static void Lock(T& lock) { lock.LockForWrite(); }
-    static void Unlock(T& lock) { lock.UnlockWrite(); }
-};
-
-template <class First, class Second>
-struct BSTTuple {
-    BSTTuple(First aFirst, Second aSecond) : first(aFirst), second(aSecond) {}
-    First first;
-    Second second;
-};
-
-template <class T>
-class BSTArrayIterator
-{
-public:
-    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
-    BSTArrayIterator(const BSTArrayIterator& aRhs) : pEntry(aRhs.pEntry) {}
-    ~BSTArrayIterator() {}
-    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
-    BSTArrayIterator& operator++() { ++pEntry; return *this; }
-    T& operator*() const { return *pEntry; }
-
-    T* pEntry;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    typedef BSTArrayIterator<T> iterator;
-
-    T* GetData() const { return static_cast<T*>(this->data); }
-    iterator begin() { return iterator(size == 0 ? 0 : GetData()); }
-    iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
-
-};
-
-struct Modifiers;
-
-class ActorValueStorage {
-public:
-    void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
-    BSTArray<BSTTuple<unsigned int, float> > BaseValuesA;
-    BSTArray<BSTTuple<unsigned int, Modifiers> > ModifiersA;
-    BSReadWriteLock AVLock;
-};
-
-// src: PC_PDB_2019 0x140e25c40
-void ActorValueStorage::SetBaseActorValue(const ActorValueInfo& arInfo, float afValue)
-{
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(AVLock);
-    typedef BSTTuple<unsigned int, float> Entry;
-    for (Entry& value : BaseValuesA) {
-        if (value.first == arInfo.iFormID) {
-            value.second = afValue;
-            return;
-        }
-    }
-
-    unsigned int formID = arInfo.iFormID;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&BaseValuesA);
-    unsigned int index = BaseValuesA.AddUninitialized(allocator, BaseValuesA.capacity, sizeof(Entry));
-    if (index != ~0u)
-        new (static_cast<Entry*>(BaseValuesA.data) + index) Entry(formID, afValue);
-}
-}   // namespace ns_ActorValueStorage_SetBaseActorValue
 
 // @f4 0x140e25d20
 namespace ns_ActorValueStorage_RemoveBaseActorValue {
@@ -280,14 +186,14 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext {
-    explicit AutoMemContext(uint32_t id) : prev(etMemContextS_2) {
-        etMemContextS_2 = id;
+    explicit AutoMemContext(uint32_t id) : prev(etMemContextS) {
+        etMemContextS = id;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
     uint32_t prev;
 };
@@ -312,8 +218,8 @@ void Target::Fn() {
 // @f4 0x140e25f50
 namespace ns_ActorValueStorage_AddModifiers {
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -586,14 +492,14 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext {
-    explicit AutoMemContext(uint32_t id) : prev(etMemContextS_2) {
-        etMemContextS_2 = id;
+    explicit AutoMemContext(uint32_t id) : prev(etMemContextS) {
+        etMemContextS = id;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
     uint32_t prev;
 };
@@ -627,7 +533,7 @@ void Target::Fn() {
 }   // namespace ns_ActorValueStorage_ClearData
 
 // @f4 0x140e26990
-namespace ns_BSTArray_ConditionalRemove_lambda_5d249a7d_bool {
+namespace ns_BSTArray_ConditionalRemove_Modifiers {
 struct Elem { uint32_t id; uint32_t pad[3]; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
 struct Ctx {
@@ -690,10 +596,10 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_5d249a7d_bool
+}   // namespace ns_BSTArray_ConditionalRemove_Modifiers
 
 // @f4 0x140e26ae0
-namespace ns_BSTArray_ConditionalRemove_lambda_71264f54_bool {
+namespace ns_BSTArray_ConditionalRemove_float {
 struct Elem { uint32_t id; uint32_t pad; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
 struct Ctx {
@@ -756,4 +662,342 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_71264f54_bool
+}   // namespace ns_BSTArray_ConditionalRemove_float
+
+// @f4 0x140e27040
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_LoadActorValueData_float {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
+// the game's code uses (the functor's vtable reset after each addition).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (function name; class, base, member, method, parameter and local names, layouts)
+
+// The heap allocator's accessors, which BSTArray.h declares, with the bodies of the game's own copies (0x140011fe0,
+// 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, SetAllocSize, Add, AddUninitialized
+// and ConstructItems with their parameters); the inline members with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
+
+    bool SetAllocSize(unsigned int aiAllocSize)
+    {
+        return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), aiAllocSize,
+                                          sizeof(T));
+    }
+
+    unsigned int Add(const T& aValue)
+    {
+        unsigned int index = AddUninitialized();
+        if (index != 0xFFFFFFFF)
+            ConstructItems<const T&>(index, 1, aValue);
+        return index;
+    }
+
+private:
+    unsigned int AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), sizeof(T));
+    }
+
+    template <class ItemArgument>
+    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, ItemArgument aP0)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T(aP0);
+            ++item;
+        }
+    }
+};
+
+// src: PDB 1.10.155 (members, the constructor from the two values and the copy constructor it declares, with their
+// parameters)
+template <class FirstType, class SecondType>
+struct BSTTuple
+{
+    BSTTuple(const FirstType& arFirst, const SecondType& arSecond) : First(arFirst), Second(arSecond) {}
+    BSTTuple(const BSTTuple& arOtherPair) : First(arOtherPair.First), Second(arOtherPair.Second) {}
+
+    FirstType First;
+    SecondType Second;
+};
+
+// src: PDB 1.10.155 (the virtual destructor, members, GetFormID and GetFormByNumericID; GetFormID with the body of the
+// game's own copy 0x1400234c0); a private stand-in until include/ has it
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    unsigned int GetFormID() const { return iFormID; }
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
+
+private:
+    uint8_t unknown008[0xC];
+    unsigned int iFormID;
+    uint8_t unknown018[0x8];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x190); a private stand-in until include/ has it
+class ActorValueInfo : public TESForm
+{
+private:
+    uint8_t unknown020[0x170];
+};
+
+// src: PDB 1.10.155 (LoadVariableSizedValue, LoadDataEndian, LoadFormID and the member template LoadFormID with their
+// parameters and local); the template with the body of the game's own copy of its ActorValueInfo instance in this unit
+// (0x140e27370); a private stand-in until include/ has it
+class BGSLoadGameBuffer
+{
+public:
+    unsigned int LoadVariableSizedValue();
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+    bool LoadFormID(unsigned int& aiFormID);
+
+    template <class T>
+    bool LoadFormID(T*& arpForm)
+    {
+        unsigned int iformID = 0;
+        bool result = LoadFormID(iformID);
+        arpForm = dynamic_cast<T*>(TESForm::GetFormByNumericID(iformID));
+        return result;
+    }
+
+private:
+    uint8_t unknown000[0x28];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x50); a private stand-in until include/ has it
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+private:
+    uint8_t unknown028[0x28];
+};
+
+namespace
+{
+// `anonymous namespace'::LoadValueData for a float (src: PDB 1.10.155, function and parameter names): the value read as
+// one endian-swapped float
+void LoadValueData(BGSLoadFormBuffer* apLoadGameBuffer, float& arIntoData)
+{
+    apLoadGameBuffer->LoadDataEndian(&arIntoData, sizeof(float), sizeof(float));
+}
+}
+
+// `anonymous namespace'::LoadActorValueData<float> (src: PDB 1.10.155, function, parameter and local names), the
+// instance for float values, under its placeholder because a function template in the anonymous namespace cannot be
+// bound. Reads a count, makes room for that many more entries, then reads each actor value and its value and adds the
+// pair for every actor value that still exists.
+void LoadActorValueData_float(BGSLoadFormBuffer* apLoadGameBuffer,
+                   BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>& arIntoData)
+{
+    const unsigned int count = apLoadGameBuffer->LoadVariableSizedValue();
+    if (count)
+    {
+        const unsigned int newSize = arIntoData.size + count;
+        if (newSize > arIntoData.QAllocSize())
+            arIntoData.SetAllocSize(newSize);
+
+        for (unsigned int i = 0; i < count; ++i)
+        {
+            const ActorValueInfo* actorValue;
+            apLoadGameBuffer->LoadFormID(actorValue);
+            float data;
+            LoadValueData(apLoadGameBuffer, data);
+            if (actorValue)
+            {
+                BSTTuple<unsigned int, float> kitem(actorValue->GetFormID(), data);
+                arIntoData.Add(kitem);
+            }
+        }
+    }
+}
+}   // namespace ns_LoadActorValueData_float
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140e271c0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_LoadActorValueData_Modifiers {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
+// the game's code uses (the functor's vtable reset after each addition).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (function name; class, base, member, method, parameter and local names, layouts)
+
+// The heap allocator's accessors, which BSTArray.h declares, with the bodies of the game's own copies (0x140011fe0,
+// 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, SetAllocSize, Add, AddUninitialized
+// and ConstructItems with their parameters); the inline members with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
+
+    bool SetAllocSize(unsigned int aiAllocSize)
+    {
+        return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), aiAllocSize,
+                                          sizeof(T));
+    }
+
+    unsigned int Add(const T& aValue)
+    {
+        unsigned int index = AddUninitialized();
+        if (index != 0xFFFFFFFF)
+            ConstructItems<const T&>(index, 1, aValue);
+        return index;
+    }
+
+private:
+    unsigned int AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), sizeof(T));
+    }
+
+    template <class ItemArgument>
+    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, ItemArgument aP0)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T(aP0);
+            ++item;
+        }
+    }
+};
+
+// src: PDB 1.10.155 (members, the constructor from the two values and the copy constructor it declares, with their
+// parameters)
+template <class FirstType, class SecondType>
+struct BSTTuple
+{
+    BSTTuple(const FirstType& arFirst, const SecondType& arSecond) : First(arFirst), Second(arSecond) {}
+    BSTTuple(const BSTTuple& arOtherPair) : First(arOtherPair.First), Second(arOtherPair.Second) {}
+
+    FirstType First;
+    SecondType Second;
+};
+
+// src: PDB 1.10.155 (the virtual destructor, members, GetFormID and GetFormByNumericID; GetFormID with the body of the
+// game's own copy 0x1400234c0); a private stand-in until include/ has it
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    unsigned int GetFormID() const { return iFormID; }
+    static TESForm* GetFormByNumericID(unsigned int aiSearchID);
+
+private:
+    uint8_t unknown008[0xC];
+    unsigned int iFormID;
+    uint8_t unknown018[0x8];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x190); a private stand-in until include/ has it
+class ActorValueInfo : public TESForm
+{
+private:
+    uint8_t unknown020[0x170];
+};
+
+// src: PDB 1.10.155 (LoadVariableSizedValue, LoadDataEndian, LoadFormID and the member template LoadFormID with their
+// parameters and local); the template with the body of the game's own copy of its ActorValueInfo instance in this unit
+// (0x140e27370); a private stand-in until include/ has it
+class BGSLoadGameBuffer
+{
+public:
+    unsigned int LoadVariableSizedValue();
+    void LoadDataEndian(void* apData, unsigned int auiSize, unsigned int auiElementSize);
+    bool LoadFormID(unsigned int& aiFormID);
+
+    template <class T>
+    bool LoadFormID(T*& arpForm)
+    {
+        unsigned int iformID = 0;
+        bool result = LoadFormID(iformID);
+        arpForm = dynamic_cast<T*>(TESForm::GetFormByNumericID(iformID));
+        return result;
+    }
+
+private:
+    uint8_t unknown000[0x28];
+};
+
+// src: PDB 1.10.155 (member, the default and copy constructors with its parameter; the constructors with the bodies of
+// the game's own copies 0x140e257e0 and 0x140e25800); a private stand-in until include/ has it
+struct Modifiers
+{
+    Modifiers()
+    {
+        for (int i = 0; i < 3; ++i)
+            fModifiers[i] = 0.0f;
+    }
+
+    Modifiers(const Modifiers& arThat)
+    {
+        for (int i = 0; i < 3; ++i)
+            fModifiers[i] = arThat.fModifiers[i];
+    }
+
+    float fModifiers[3];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x50); a private stand-in until include/ has it
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+private:
+    uint8_t unknown028[0x28];
+};
+
+namespace
+{
+// `anonymous namespace'::LoadValueData for modifiers (src: PDB 1.10.155, function and parameter names): each of the
+// three values read as an endian-swapped float
+void LoadValueData(BGSLoadFormBuffer* apLoadGameBuffer, Modifiers& arIntoData)
+{
+    for (int i = 0; i < 3; ++i)
+        apLoadGameBuffer->LoadDataEndian(&arIntoData.fModifiers[i], sizeof(float), sizeof(float));
+}
+}
+
+// `anonymous namespace'::LoadActorValueData<Modifiers> (src: PDB 1.10.155, function, parameter and local names), the
+// instance for modifier values, under its placeholder because a function template in the anonymous namespace cannot be
+// bound. Reads a count, makes room for that many more entries, then reads each actor value and its value and adds the
+// pair for every actor value that still exists.
+void LoadActorValueData_Modifiers(BGSLoadFormBuffer* apLoadGameBuffer,
+                   BSTArray<BSTTuple<unsigned int, Modifiers>, BSTArrayHeapAllocator>& arIntoData)
+{
+    const unsigned int count = apLoadGameBuffer->LoadVariableSizedValue();
+    if (count)
+    {
+        const unsigned int newSize = arIntoData.size + count;
+        if (newSize > arIntoData.QAllocSize())
+            arIntoData.SetAllocSize(newSize);
+
+        for (unsigned int i = 0; i < count; ++i)
+        {
+            const ActorValueInfo* actorValue;
+            apLoadGameBuffer->LoadFormID(actorValue);
+            Modifiers data;
+            LoadValueData(apLoadGameBuffer, data);
+            if (actorValue)
+            {
+                BSTTuple<unsigned int, Modifiers> kitem(actorValue->GetFormID(), data);
+                arIntoData.Add(kitem);
+            }
+        }
+    }
+}
+}   // namespace ns_LoadActorValueData_Modifiers
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

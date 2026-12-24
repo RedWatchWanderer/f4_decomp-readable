@@ -31,7 +31,7 @@ extern float AITimer_fTimer;
 extern float fCombatFlankingDisableAttackTime_uValue_str;
 extern float fCombatFlankingStalkRange_uValue_str;
 extern float real_ff7fffff;
-extern uint8_t BSTScatterTableKernel_deadbeef_172[];
+extern uint8_t BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 
 class TESForm
 {
@@ -498,7 +498,7 @@ class BSTScatterTableBase
 {
 public:
 	BSTScatterTableBase()
-		: unknown004(0), unknown008(0), unknown00c(0), unknown010((uint8_t*)BSTScatterTableKernel_deadbeef_172), unknown020(0)
+		: unknown004(0), unknown008(0), unknown00c(0), unknown010((uint8_t*)BSTScatterTableKernel_deadbeef_BSTTuple_uchar), unknown020(0)
 	{
 	}
 

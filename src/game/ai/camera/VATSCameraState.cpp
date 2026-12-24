@@ -6,24 +6,25 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <type_traits>
+#include <xmmintrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
 // @f4 0x141256350
-namespace ns_lambda_3917b636_operator_call_VATSCameraState {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSCameraState_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_VATSCameraState(unsigned int* apValue, void** appObject)
+bool VATSCameraState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_VATSCameraState
+}   // namespace ns_VATSCameraState_lambda_3917b636_operator_call
 
 // @f4 0x1412563a0
-namespace ns_lambda_4b841932_operator_call_VATSCameraState {
+namespace ns_VATSCameraState_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -31,26 +32,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_VATSCameraState(void* context, ManagedObject* const& object)
+bool VATSCameraState_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_VATSCameraState
+}   // namespace ns_VATSCameraState_lambda_4b841932_operator_call
 
 // @f4 0x141256410
-namespace ns_lambda_b4f61d57_operator_call_VATSCameraState {
+namespace ns_VATSCameraState_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -63,7 +64,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_VATSCameraState(FlagHolder14b5* self, void* unused, void* arg)
+int VATSCameraState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -74,11 +75,11 @@ int lambda_b4f61d57_operator_call_VATSCameraState(FlagHolder14b5* self, void* un
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_VATSCameraState
+}   // namespace ns_VATSCameraState_lambda_b4f61d57_operator_call
 
 // @f4 0x141256470
-namespace ns_lambda_8070c6ed_operator_call_VATSCameraState {
-// lambda_8070c6ed_operator_call_VATSCameraState: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_VATSCameraState_lambda_8070c6ed_operator_call {
+// VATSCameraState_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -97,17 +98,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_VATSCameraState(void* a_key, Item* a_item);
+    uint32_t VATSCameraState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_VATSCameraState(void* a_key, Item* a_item)
+uint32_t Callback::VATSCameraState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_VATSCameraState
+}   // namespace ns_VATSCameraState_lambda_8070c6ed_operator_call
 
 // @f4 0x141256530
 namespace ns_VATSCameraState_dtor {
@@ -212,89 +213,89 @@ void CopyDword0To3CAnd4To40And8To44(uint32_t* dest, const uint32_t* src) {
 }   // namespace ns_VATSCameraState_SetCameraTranslation
 
 // @f4 0x141257210
-namespace ns_lambda_41e5d599_ctor {
-void* lambda_41e5d599_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_41e5d599_ctor
+namespace ns_VATSCameraState_lambda_41e5d599_ctor {
+void* VATSCameraState_lambda_41e5d599_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_VATSCameraState_lambda_41e5d599_ctor
 
 // @f4 0x141257220
-namespace ns_lambda_41e5d599_operator_call {
+namespace ns_VATSCameraState_lambda_41e5d599_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_41e5d599_operator_call(Target** slot)
+int VATSCameraState_lambda_41e5d599_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_41e5d599_operator_call
+}   // namespace ns_VATSCameraState_lambda_41e5d599_operator_call
 
 // @f4 0x141257250
-namespace ns_lambda_5e67d8cb_operator_call {
+namespace ns_VATSCameraState_lambda_5e67d8cb_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_5e67d8cb_operator_call(Target** slot)
+int VATSCameraState_lambda_5e67d8cb_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_5e67d8cb_operator_call
+}   // namespace ns_VATSCameraState_lambda_5e67d8cb_operator_call
 
 // @f4 0x141257280
-namespace ns_lambda_13c7e1dc_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSCameraState_lambda_13c7e1dc_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_13c7e1dc_operator_call(unsigned int* apValue, void** appObject)
+bool VATSCameraState_lambda_13c7e1dc_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_13c7e1dc_operator_call
+}   // namespace ns_VATSCameraState_lambda_13c7e1dc_operator_call
 
 // @f4 0x141257300
-namespace ns_lambda_a66cfdaf_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_VATSCameraState_lambda_a66cfdaf_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a66cfdaf_operator_call(unsigned int* apValue, void** appObject)
+bool VATSCameraState_lambda_a66cfdaf_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a66cfdaf_operator_call
+}   // namespace ns_VATSCameraState_lambda_a66cfdaf_operator_call
 
 // @f4 0x1412573b0
-namespace ns_lambda_1b6b3bf3_operator_call {
+namespace ns_VATSCameraState_lambda_1b6b3bf3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1b6b3bf3_operator_call(void*, void** handle)
+bool VATSCameraState_lambda_1b6b3bf3_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1b6b3bf3_operator_call
+}   // namespace ns_VATSCameraState_lambda_1b6b3bf3_operator_call
 
 // @f4 0x1412573d0
-namespace ns_lambda_1b6b3bf3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_VATSCameraState_lambda_1b6b3bf3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_1b6b3bf3_helper_func_cdecl(void* entry)
+bool VATSCameraState_lambda_1b6b3bf3_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1b6b3bf3_helper_func_cdecl
+}   // namespace ns_VATSCameraState_lambda_1b6b3bf3_helper_func_cdecl
 
 // @f4 0x141257420
-namespace ns_lambda_222f37c0_operator_call {
+namespace ns_VATSCameraState_lambda_222f37c0_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -302,26 +303,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_222f37c0_operator_call(void* context, ManagedObject* const& object)
+bool VATSCameraState_lambda_222f37c0_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_222f37c0_operator_call
+}   // namespace ns_VATSCameraState_lambda_222f37c0_operator_call
 
 // @f4 0x141257470
-namespace ns_lambda_222f37c0_helper_func_cdecl {
+namespace ns_VATSCameraState_lambda_222f37c0_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -329,30 +330,30 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_222f37c0_helper_func_cdecl(ManagedObject* const& object)
+bool VATSCameraState_lambda_222f37c0_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_222f37c0_helper_func_cdecl
+}   // namespace ns_VATSCameraState_lambda_222f37c0_helper_func_cdecl
 
 // @f4 0x1412574f0
-namespace ns_lambda_05b15e94_operator_call {
+namespace ns_VATSCameraState_lambda_05b15e94_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_05b15e94_operator_call(const EntryFilter* self, const void* const* entry)
+int VATSCameraState_lambda_05b15e94_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -362,10 +363,10 @@ int lambda_05b15e94_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_05b15e94_operator_call
+}   // namespace ns_VATSCameraState_lambda_05b15e94_operator_call
 
 // @f4 0x141257530
-namespace ns_lambda_9c27e995_operator_call {
+namespace ns_VATSCameraState_lambda_9c27e995_operator_call {
 struct EntryArray;
 struct ArrayEntry;
 
@@ -380,18 +381,18 @@ struct AppendEntryVisitor
 {
     EntryDestination* destination;
 
-    int32_t lambda_9c27e995_operator_call(const ArrayEntry& entry);
+    int32_t VATSCameraState_lambda_9c27e995_operator_call(const ArrayEntry& entry);
 };
 
-int32_t AppendEntryVisitor::lambda_9c27e995_operator_call(const ArrayEntry& entry)
+int32_t AppendEntryVisitor::VATSCameraState_lambda_9c27e995_operator_call(const ArrayEntry& entry)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(destination->array, entry);
     return 1;
 }
-}   // namespace ns_lambda_9c27e995_operator_call
+}   // namespace ns_VATSCameraState_lambda_9c27e995_operator_call
 
 // @f4 0x141257570
-namespace ns_lambda_553c362c_operator_call {
+namespace ns_VATSCameraState_lambda_553c362c_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -421,11 +422,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_553c362c_operator_call(Functor* self, Form** form)
+uint32_t VATSCameraState_lambda_553c362c_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_553c362c_operator_call
+}   // namespace ns_VATSCameraState_lambda_553c362c_operator_call
 
 // @f4 0x1412575a0
 namespace ns_VATSCameraState_scalar_deleting_dtor {
@@ -462,6 +463,126 @@ Object* VATSCameraState_scalar_deleting_dtor(Object* apThis, unsigned int auiFla
 	return apThis;
 }
 }   // namespace ns_VATSCameraState_scalar_deleting_dtor
+
+// @f4 0x142ac6250
+namespace ns_init_DEG_15_VATSCameraState {
+extern float DEG_1_VATSCameraState;
+extern float real_41700000;
+extern float DEG_15_VATSCameraState;
+
+void init_DEG_15_VATSCameraState()
+{
+	DEG_15_VATSCameraState = real_41700000 * DEG_1_VATSCameraState;
+}
+}   // namespace ns_init_DEG_15_VATSCameraState
+
+// @f4 0x142ac6270
+namespace ns_init_DEG_1_VATSCameraState {
+extern float DEG_TO_RAD_VATSCameraState;
+extern float DEG_1_VATSCameraState;
+
+void init_DEG_1_VATSCameraState()
+{
+    DEG_1_VATSCameraState = DEG_TO_RAD_VATSCameraState;
+}
+}   // namespace ns_init_DEG_1_VATSCameraState
+
+// @f4 0x142ac6290
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraState {
+extern unsigned char EmptyIdentifierSC_VATSCameraState[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraState()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_VATSCameraState, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_VATSCameraState
+
+// @f4 0x142ac62a0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraState {
+extern float fHk2BSScaleSC_VATSCameraState;
+extern float fBS2HkScaleSC_VATSCameraState;
+
+float init_bhkConvert_fBS2HkScaleSC_VATSCameraState()
+{
+    fBS2HkScaleSC_VATSCameraState = 1.0f / fHk2BSScaleSC_VATSCameraState;
+    return 1.0f / fHk2BSScaleSC_VATSCameraState;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_VATSCameraState
+
+// @f4 0x142ac6330
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCameraState {
+extern float DEG_15_VATSCameraState;
+extern float fMaxAngleToConsiderForwardC_VATSCameraState;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCameraState()
+{
+    fMaxAngleToConsiderForwardC_VATSCameraState = DEG_15_VATSCameraState;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCameraState
+
+// @f4 0x142ac6350
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSCameraState {
+extern float DEG_15_VATSCameraState;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSCameraState;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSCameraState()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSCameraState = DEG_15_VATSCameraState;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_VATSCameraState
+
+// @f4 0x142ac6370
+namespace ns_init_Movement_Constants_fSmallAngleS_VATSCameraState {
+extern float DEG_1_VATSCameraState;
+extern float fSmallAngleS_VATSCameraState;
+
+void init_Movement_Constants_fSmallAngleS_VATSCameraState()
+{
+    fSmallAngleS_VATSCameraState = DEG_1_VATSCameraState;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_VATSCameraState
+
+// @f4 0x142ac6390
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCameraState {
+extern float DEG_1_VATSCameraState;
+extern float fSmallAngleSpeedS_VATSCameraState;
+
+void init_Movement_Constants_fSmallAngleSpeedS_VATSCameraState()
+{
+    fSmallAngleSpeedS_VATSCameraState = DEG_1_VATSCameraState;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCameraState
+
+// @f4 0x142ac6420
+namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSCameraState {
+extern float fBS2HkScaleSC_VATSCameraState;
+extern float vBS2HkScaleSC_VATSCameraState;
+extern float vBS2HkScaleSC_m128_f32_1_VATSCameraState;
+extern float vBS2HkScaleSC_m128_f32_2_VATSCameraState;
+
+void init_bhkConvert_vBS2HkScaleSC_VATSCameraState()
+{
+	vBS2HkScaleSC_VATSCameraState = fBS2HkScaleSC_VATSCameraState;
+	vBS2HkScaleSC_m128_f32_1_VATSCameraState = fBS2HkScaleSC_VATSCameraState;
+	vBS2HkScaleSC_m128_f32_2_VATSCameraState = fBS2HkScaleSC_VATSCameraState;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_VATSCameraState
+
+// @f4 0x142ac6450
+namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSCameraState {
+extern float fHk2BSScaleSC_VATSCameraState;
+extern float vHk2BSScaleSC_VATSCameraState;
+extern float vHk2BSScaleSC_m128_f32_1_VATSCameraState;
+extern float vHk2BSScaleSC_m128_f32_2_VATSCameraState;
+
+void init_bhkConvert_vHk2BSScaleSC_VATSCameraState()
+{
+	vHk2BSScaleSC_VATSCameraState = fHk2BSScaleSC_VATSCameraState;
+	vHk2BSScaleSC_m128_f32_1_VATSCameraState = fHk2BSScaleSC_VATSCameraState;
+	vHk2BSScaleSC_m128_f32_2_VATSCameraState = fHk2BSScaleSC_VATSCameraState;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_VATSCameraState
 
 // @f4 0x142bf0260
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_VATSCameraState {

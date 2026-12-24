@@ -63,11 +63,11 @@ struct _1413b6270_VM {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_1413b6270_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_1413b6270_VarType* out, _1413b6270_TypePtr* ptr, bool arr);
+_1413b6270_VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(_1413b6270_VarType* out, _1413b6270_TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_1413b6270_VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void** objPtr, void* obj, _1413b6270_Policy* pol, _1413b6270_VM* vm);
-_1413b6270_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_1413b6270_VarType* out, uint8_t* info, bool arr);
+_1413b6270_VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(_1413b6270_VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(_1413b6270_Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(_1413b6270_Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
@@ -122,7 +122,7 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
             _1413b6270_VarType def;
             _1413b6270_VarType* p;
             if (vm->ResolveType(0x50, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -141,7 +141,7 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
         }
         if (objPtr.ptr) {
             _1413b6270_VarType tmp2;
-            ResetVar_1413b6270(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            ResetVar_1413b6270(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -150,7 +150,7 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings
 
 // @f4 0x1413b6ac0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSceneBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest {
 // The object the native function is bound to.
 struct Self_1413b6ac0;
 // The object the native function returns.
@@ -201,7 +201,7 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(void* ap
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSceneBindings(Variable_1413b6ac0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(Variable_1413b6ac0& arSelf,
 	Return_1413b6ac0* (*apStub)(IVirtualMachine_1413b6ac0*, unsigned int, Self_1413b6ac0*), VirtualMachine_1413b6ac0* apVM,
 	unsigned int auiStackID, Variable_1413b6ac0& arRetValue)
 {
@@ -215,10 +215,10 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSceneBindings(Variable_
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSSceneBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest
 
 // @f4 0x1413b6de0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSceneBindings_2 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2 {
 class BGSScene;
 
 namespace BSScript {
@@ -352,4 +352,4 @@ public:
 template bool NativeFunction1<BGSScene, bool, unsigned int>::StubHandler<bool, unsigned int, false, NativeFunction1<BGSScene, bool, unsigned int>::DummyStruct>::CallStub(Variable&, bool (*)(IVirtualMachine*, unsigned int, BGSScene*, unsigned int), unsigned int, Internal::VirtualMachine*, unsigned int, Variable&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSceneBindings_2
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2

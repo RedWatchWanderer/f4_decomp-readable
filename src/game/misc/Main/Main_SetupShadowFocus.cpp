@@ -674,7 +674,7 @@ public:
     BSTArray<BSTTuple<float, ActorHandle>, BSTArrayHeapAllocator> sortedVisibleHighActorsA;
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern SettingT<INIPrefSettingCollection> fMaxFocusShadowMapDistance;
 
@@ -692,7 +692,7 @@ static bool IsFocusCandidate(TESObjectREFR* apRef)
 void Main::SetupShadowFocus()
 {
     bool bResult = true;
-    BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_6->spCurrentState);
+    BSTSmartPointer<TESCameraState> spState(BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState);
     bool bDialogue = spState.pPtr && spState->uiId == 12;
     if (pPlayer->Get3D(false) && !pPlayer->Get3D(false)->GetAppCulled())
     {

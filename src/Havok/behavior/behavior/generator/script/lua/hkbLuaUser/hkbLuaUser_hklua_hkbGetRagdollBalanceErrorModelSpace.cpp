@@ -68,7 +68,7 @@ class hkbCharacter {
     char driverData[0x10];
     hkbRagdollInterface *m_ragdollInterface;
 };
-extern void hkbLuaBase_checkNumArgs_hkbInternal_lua_State_int_char(hkbInternal::lua_State *, int, const char *);
+extern void hkbLuaBase_checkNumArgs(hkbInternal::lua_State *, int, const char *);
 // The returned options pointer is passed as a context.
 extern const hkbContext *hkbLuaBase_getOptions(hkbInternal::lua_State *);
 // The returned object's first field is the character passed to the pose calculation.
@@ -82,19 +82,19 @@ extern void hkbRagdollUtils_computeRagdollBalancedCom(hkbPhysicsInterface *, con
                           const hkQsTransformf &, int, int, float, hkVector4f &);
 extern hkVector4f &hkbLuaBase_hkVector4_push(hkbInternal::lua_State *, const hkVector4f &);
 extern const hkVector4f xmm_0000000000000000000000003c75c28f;
-extern const char string_1874[];
+extern const char str_Character_must_have_a_ragdollInterface_c[];
 class hkbLuaUser {
     static int hklua_hkbGetRagdollBalanceErrorModelSpace(hkbInternal::lua_State *L);
 };
 
 // src: PC_PDB_2019 0x141a7ebd0
 int hkbLuaUser::hklua_hkbGetRagdollBalanceErrorModelSpace(hkbInternal::lua_State *L) {
-    hkbLuaBase_checkNumArgs_hkbInternal_lua_State_int_char(L, 3, "getRagdollBalanceErrorModelSpace");
+    hkbLuaBase_checkNumArgs(L, 3, "getRagdollBalanceErrorModelSpace");
     const hkbContext *options = hkbLuaBase_getOptions(L);
     const hkbContext *context = hkbLuaBase_accessContext(L, options);
     hkbRagdollInterface *ragdoll = context->m_character->m_ragdollInterface;
     hkbGeneratorOutput *output = context->m_character->m_generatorOutput;
-    hkbLuaBase_hklua_error(L, ragdoll != 0, string_1874);
+    hkbLuaBase_hklua_error(L, ragdoll != 0, str_Character_must_have_a_ragdollInterface_c);
     int leftFoot = hkbInternal_lua_tointeger(L, 1);
     int rightFoot = hkbInternal_lua_tointeger(L, 2);
     int upAxis = hkbInternal_lua_tointeger(L, 3);

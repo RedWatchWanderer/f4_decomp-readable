@@ -1,4 +1,5 @@
 // Functions of Havok/animation/animation/animation/lossless/hkaLosslessAnimation in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
@@ -6,6 +7,337 @@
 #include "havok_base.h"
 #include <intrin.h>
 #include <new>
+
+// @f4 0x141fa2aa0
+namespace ns_hkaLosslessCompressedAnimation_sampleTracks {
+class hkQsTransformf;
+
+class hkaAnimation
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void sampleTracks(float time, int numTransformTracks, hkQsTransformf* transformTracksOut, int numFloatTracks, float* floatTracksOut) const;
+    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
+    int pad4;
+    int pad8;
+    int pad10;
+    int pad14;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+};
+
+class hkaLosslessCompressedAnimation : public hkaAnimation
+{
+public:
+    using hkaAnimation::sampleTracks;
+    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
+};
+
+// src: PC_PDB_2019 0x141fa2aa0
+void hkaLosslessCompressedAnimation::sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const
+{
+    sampleTracks(time, m_numberOfTransformTracks, transformTracksOut, m_numberOfFloatTracks, floatTracksOut);
+}
+}   // namespace ns_hkaLosslessCompressedAnimation_sampleTracks
+
+// @f4 0x141fa2ad0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaLosslessCompressedAnimation_samplePartialTracks {
+// src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141fa2ad0); hkl_getFrameAndDelta ported from Havok 2014.1 hkaAnimation.inl:22-49 (hkaAnimation::getFrameAndDelta, HK_FORCE_INLINE at :22, written as a free helper because the PDB layout class has no such member); hkQsTransformf::setInterpolate4 from the prelude (SDK hkQsTransformf.inl:126)
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// Layout header for hkaLosslessCompressedAnimation::samplePartialTracks (0x141fa2ad0, 1042 bytes). Inline this text into the source; keep the shared include.
+//
+// decorated:  ?samplePartialTracks@hkaLosslessCompressedAnimation@@UEBAXMIPEAVhkQsTransformf@@IPEAM@Z
+// signature:  public: virtual void __cdecl hkaLosslessCompressedAnimation::samplePartialTracks(float,unsigned int,class hkQsTransformf *,unsigned int,float *)const
+// params:     float time, unsigned int maxNumTransformTracks, hkQsTransformf * transformTracksOut, unsigned int maxNumFloatTracks, float * floatTracksOut
+// locals:     delta, nextTransform, prevTransform  (names only: the PDB facts carry no local types)
+// inlined:    (none recorded)
+// callee:     0x141fa34e0 hkaLosslessCompressedAnimation::getFrameTransform
+// vcalls:     through vtable slots +0x48 (slot 9)
+//   vtable:   hkaAnimatedReferenceFrame: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
+//   vtable:   hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
+//   vtable:   hkaLosslessCompressedAnimation: base hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
+// lines:      21 statement groups from the dev PDB line table (1.10.155 rva 0x1fa2ac0, relocations only)
+//   +0x00..+0x1f hkalosslessanimation.cpp:180  11 ins
+//   +0x20..+0x10f hkalosslessanimation.cpp:185  64 ins  calls qword ptr [rax + 0x48]
+//   +0x110..+0x111 hkalosslessanimation.cpp:192  1 ins
+//   +0x112..+0x11a hkalosslessanimation.cpp:185  1 ins
+//   +0x11b..+0x12c hkalosslessanimation.cpp:187  2 ins
+//   +0x12d..+0x133 hkalosslessanimation.cpp:192  2 ins
+//   +0x134..+0x138 hkalosslessanimation.cpp:187  1 ins
+//   +0x139..+0x141 hkalosslessanimation.cpp:192  2 ins
+//   +0x142..+0x14f hkalosslessanimation.cpp:187  2 ins
+//   +0x150..+0x161 hkalosslessanimation.cpp:194  5 ins  calls ?getFrameTransform@hkaLosslessCompressedAnimation@@AEBAXHHAE
+//   +0x162..+0x17b hkalosslessanimation.cpp:195  7 ins  calls ?getFrameTransform@hkaLosslessCompressedAnimation@@AEBAXHHAE
+//   +0x17c..+0x233 hkalosslessanimation.cpp:197  45 ins
+//   +0x234..+0x23c hkalosslessanimation.cpp:192  2 ins
+//   +0x23d..+0x29f hkalosslessanimation.cpp:201  20 ins
+//   +0x2a0..+0x2a9 hkalosslessanimation.cpp:203  2 ins
+//   +0x2aa..+0x2ad hkalosslessanimation.cpp:204  1 ins
+//   +0x2ae..+0x3a9 hkalosslessanimation.cpp:207  59 ins
+//   +0x3aa..+0x3b5 hkalosslessanimation.cpp:201  3 ins
+//   +0x3b6..+0x3bf hkalosslessanimation.cpp:203  2 ins
+//   +0x3c0..+0x3f3 hkalosslessanimation.cpp:207  14 ins
+//   +0x3f4..+0x411 hkalosslessanimation.cpp:209  9 ins
+//   statement order: 180 185 192 185 187 192 187 192 187 194 195 197 192 201 203 204 207 201 203 207 209
+// NOTE:       hkArray growth: the prelude's pushBack/reserve name hkContainerHeapAllocator::s_alloc (game: hkContainerHeapAllocator_s_alloc). On 2026-11-28
+//             the checker showed that lea as an unnamed [rip] row with s_alloc, with extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc
+//             and with a byte-array cast alike (one row each time); pushBack and an explicit _reserveMore + pushBackUnchecked gave the same code.
+//             Index with a[(int)i] (operator[]), not a.begin()[i]: on 141755c00 begin() moved the address math (5 rows -> 15).
+// object:     hkaLosslessAnimation.obj  (module hkaLosslessAnimation.obj, compiler 17.0.61030.0, build_diff relocations only, tier high)
+// source:     Havok/Animation/Animation/Animation/Lossless/hkaLosslessAnimation.cpp
+// flags:      -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuAnimation/Animation/hkaAnimation.h -Gd -TP
+// NOTE:       this unit is /fp:fast WITHOUT /EHsc (no C++ exception handling): check with those flags
+// defines:    _WINDOWS WIN32 _WIN32 NDEBUG _LIB _ALLOW_ITERATOR_DEBUG_LEVEL_MISMATCH HK_DISABLE_MATH_CONSTRUCTORS HK_DISABLE_OLD_VECTOR4_INTERFACE HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION HK_DISABLE_MIXED_FLOAT_DOUBLE_OPERATORS HK_ANIMATION_BUILD _UNICODE UNICODE
+// class hdr:  Havok/animation/animation/animation/lossless/hkalosslessanimation.h:16
+// types:      5 defined here, 0 forward-declared, 2 enums
+// enums:      hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum, hkaAnimation::AnimationType (no class record: taken as enums, 4 bytes; enumerators not in the facts)
+// Every field below is at its PDB offset; the checks at the end generate no code.
+
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkaAnimatedReferenceFrame;
+class hkaAnimation;
+class hkaAnnotationTrack;
+class hkaLosslessCompressedAnimation;
+// havok/source/animation/animation/animation/hkaanimation.h:22  (size 0x38)
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    enum AnimationType {};   // enumerators are not in the PDB facts
+    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const = 0;
+    virtual void samplePartialTracks(float time, unsigned int maxNumTransformTracks, hkQsTransformf* transformTracksOut, unsigned int maxNumFloatTracks, float* floatTracksOut) const;
+    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const = 0;
+    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const = 0;
+    virtual int getSizeInBytes() const = 0;
+    virtual int getNumOriginalFrames() const = 0;
+    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
+    float m_duration;   // 0x14
+    int m_numberOfTransformTracks;   // 0x18
+    int m_numberOfFloatTracks;   // 0x1c
+    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
+    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
+};
+// Havok/animation/animation/animation/lossless/hkalosslessanimation.h:16  (size 0xe0)
+class hkaLosslessCompressedAnimation : public hkaAnimation
+{
+public:
+    // virtual list not emitted: base hkaAnimation: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimation member (folded code or pure virtual)
+    virtual void samplePartialTracks(float time, unsigned int maxNumTransformTracks, hkQsTransformf * transformTracksOut, unsigned int maxNumFloatTracks, float * floatTracksOut) const;   // the target
+private:
+    void getFrameTransform(int frame, int track, hkQsTransformf & outTransform) const;   // callee 0x141fa34e0
+public:
+    hkArray<float,hkContainerHeapAllocator> m_dynamicTranslations;   // 0x38
+    hkArray<float,hkContainerHeapAllocator> m_staticTranslations;   // 0x48
+    hkArray<unsigned __int64,hkContainerHeapAllocator> m_translationTypeAndOffsets;   // 0x58
+    hkArray<hkQuaternionf,hkContainerHeapAllocator> m_dynamicRotations;   // 0x68
+    hkArray<hkQuaternionf,hkContainerHeapAllocator> m_staticRotations;   // 0x78
+    hkArray<unsigned short,hkContainerHeapAllocator> m_rotationTypeAndOffsets;   // 0x88
+    hkArray<float,hkContainerHeapAllocator> m_dynamicScales;   // 0x98
+    hkArray<float,hkContainerHeapAllocator> m_staticScales;   // 0xa8
+    hkArray<unsigned __int64,hkContainerHeapAllocator> m_scaleTypeAndOffsets;   // 0xb8
+    hkArray<float,hkContainerHeapAllocator> m_floats;   // 0xc8
+    int m_numFrames;   // 0xd8
+};
+// havok/source/animation/animation/motion/hkaanimatedreferenceframe.h:16  (size 0x18)
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
+    // virtual list not emitted: slot 4 (+0x20) holds __atonexitinit, not a hkaAnimatedReferenceFrame member (folded code or pure virtual)
+    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
+};
+// havok/source/animation/animation/animation/hkaannotationtrack.h:20  (size 0x18)
+class hkaAnnotationTrack
+{
+public:
+    struct Annotation;
+    // havok/source/animation/animation/animation/hkaannotationtrack.h:32  (size 0x10)
+    struct Annotation
+    {
+        float m_time;   // 0x0
+        hkStringPtr m_text;   // 0x8
+    };
+    hkStringPtr m_trackName;   // 0x0
+    hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
+};
+
+// Layout checks (PDB size and field offsets): a wrong layout fails to compile; no code is generated.
+typedef hkaLosslessCompressedAnimation hkl_t0;
+typedef char hkl_size0[sizeof(hkl_t0) == 224 ? 1 : -1];
+typedef char hkl_off0_m_dynamicTranslations[offsetof(hkl_t0, m_dynamicTranslations) == 56 ? 1 : -1];
+typedef char hkl_off0_m_staticTranslations[offsetof(hkl_t0, m_staticTranslations) == 72 ? 1 : -1];
+typedef char hkl_off0_m_translationTypeAndOffsets[offsetof(hkl_t0, m_translationTypeAndOffsets) == 88 ? 1 : -1];
+typedef char hkl_off0_m_dynamicRotations[offsetof(hkl_t0, m_dynamicRotations) == 104 ? 1 : -1];
+typedef char hkl_off0_m_staticRotations[offsetof(hkl_t0, m_staticRotations) == 120 ? 1 : -1];
+typedef char hkl_off0_m_rotationTypeAndOffsets[offsetof(hkl_t0, m_rotationTypeAndOffsets) == 136 ? 1 : -1];
+typedef char hkl_off0_m_dynamicScales[offsetof(hkl_t0, m_dynamicScales) == 152 ? 1 : -1];
+typedef char hkl_off0_m_staticScales[offsetof(hkl_t0, m_staticScales) == 168 ? 1 : -1];
+typedef char hkl_off0_m_scaleTypeAndOffsets[offsetof(hkl_t0, m_scaleTypeAndOffsets) == 184 ? 1 : -1];
+typedef char hkl_off0_m_floats[offsetof(hkl_t0, m_floats) == 200 ? 1 : -1];
+typedef char hkl_off0_m_numFrames[offsetof(hkl_t0, m_numFrames) == 216 ? 1 : -1];
+typedef hkaAnimation hkl_t1;
+typedef char hkl_size1[sizeof(hkl_t1) == 56 ? 1 : -1];
+typedef char hkl_off1_m_type[offsetof(hkl_t1, m_type) == 16 ? 1 : -1];
+typedef char hkl_off1_m_duration[offsetof(hkl_t1, m_duration) == 20 ? 1 : -1];
+typedef char hkl_off1_m_numberOfTransformTracks[offsetof(hkl_t1, m_numberOfTransformTracks) == 24 ? 1 : -1];
+typedef char hkl_off1_m_numberOfFloatTracks[offsetof(hkl_t1, m_numberOfFloatTracks) == 28 ? 1 : -1];
+typedef char hkl_off1_m_extractedMotion[offsetof(hkl_t1, m_extractedMotion) == 32 ? 1 : -1];
+typedef char hkl_off1_m_annotationTracks[offsetof(hkl_t1, m_annotationTracks) == 40 ? 1 : -1];
+typedef hkaAnimatedReferenceFrame hkl_t2;
+typedef char hkl_size2[sizeof(hkl_t2) == 24 ? 1 : -1];
+typedef char hkl_off2_m_frameType[offsetof(hkl_t2, m_frameType) == 16 ? 1 : -1];
+typedef hkaAnnotationTrack hkl_t3;
+typedef char hkl_size3[sizeof(hkl_t3) == 24 ? 1 : -1];
+typedef char hkl_off3_m_trackName[offsetof(hkl_t3, m_trackName) == 0 ? 1 : -1];
+typedef char hkl_off3_m_annotations[offsetof(hkl_t3, m_annotations) == 8 ? 1 : -1];
+typedef hkaAnnotationTrack::Annotation hkl_t4;
+typedef char hkl_size4[sizeof(hkl_t4) == 16 ? 1 : -1];
+typedef char hkl_off4_m_time[offsetof(hkl_t4, m_time) == 0 ? 1 : -1];
+typedef char hkl_off4_m_text[offsetof(hkl_t4, m_text) == 8 ? 1 : -1];
+
+static __forceinline void hkl_getFrameAndDelta(const hkaAnimation* anim, hkReal time, hkUint32& frameOut, hkReal& deltaOut)
+{
+    const hkUint32 maxFrameIndex = anim->getNumOriginalFrames() - 1;
+    const hkSimdReal t = hkSimdReal::fromFloat(time);
+    hkSimdReal frameFloat;
+    hkSimdReal d; d.load<1>(&anim->m_duration);
+    frameFloat.setFromInt32((hkInt32)maxFrameIndex);
+    frameFloat.mul(t / d);
+    frameFloat.zeroIfFalse(d.greaterZero());
+    hkSimdReal floorFrame;
+    floorFrame.setFloor(frameFloat);
+    floorFrame.storeSaturateInt32((hkInt32*)&frameOut);
+    if (frameOut > maxFrameIndex - 1)
+    {
+        frameOut = maxFrameIndex - 1;
+        deltaOut = hkReal(1);
+        return;
+    }
+    hkSimdReal clampedDelta;
+    clampedDelta.setClampedZeroOne(frameFloat - floorFrame);
+    deltaOut = clampedDelta.getReal();
+}
+
+void hkaLosslessCompressedAnimation::samplePartialTracks(float time, unsigned int maxNumTransformTracks, hkQsTransformf* transformTracksOut, unsigned int maxNumFloatTracks, float* floatTracksOut) const
+{
+    hkUint32 frame;
+    float delta;
+    hkl_getFrameAndDelta(this, time, frame, delta);
+
+    const float oneMinusDelta = 1.0f - delta;
+    const hkSimdReal simdDelta = hkSimdReal::fromFloat(delta);
+    hkQsTransformf prevTransform;
+    hkQsTransformf nextTransform;
+    for (hkUint32 i = 0; i < maxNumTransformTracks; i++)
+    {
+        getFrameTransform(frame, i, prevTransform);
+        getFrameTransform(frame + 1, i, nextTransform);
+        transformTracksOut[i].setInterpolate4(prevTransform, nextTransform, simdDelta);
+    }
+
+    for (hkUint32 i = 0; i < maxNumFloatTracks; i++)
+    {
+        const hkReal* f = m_floats.begin() + m_numberOfFloatTracks * frame;
+        floatTracksOut[i] = delta * f[m_numberOfFloatTracks + i] + oneMinusDelta * f[i];
+    }
+}
+}   // namespace ns_hkaLosslessCompressedAnimation_samplePartialTracks
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141fa2ef0
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_hkaLosslessCompressedAnimation_sampleIndividualTransformTracks {
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define g_vectorfConstants g_vectorfConstants_2
+
+extern const __m128 two23_hkaLosslessAnimation;
+class hkaAnnotationTrack;
+class hkaAnimation : public hkReferencedObject {
+public:
+    virtual void sampleTracks(float, hkQsTransformf*, float*) const = 0;
+    virtual void samplePartialTracks(float, unsigned, hkQsTransformf*, unsigned, float*) const;
+    virtual void sampleIndividualTransformTracks(float, const short*, unsigned, hkQsTransformf*) const = 0;
+    virtual void sampleIndividualFloatTracks(float, const short*, unsigned, float*) const = 0;
+    virtual int getSizeInBytes() const = 0;
+    virtual int getNumOriginalFrames() const = 0;
+    void getFrameAndDelta(float time, unsigned& frame, float& delta) const;
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks, m_numberOfFloatTracks;
+    const class hkaAnimatedReferenceFrame* m_extractedMotion;
+    hkArray<hkaAnnotationTrack> m_annotationTracks;
+};
+__forceinline void hkaAnimation::getFrameAndDelta(float time, unsigned& frame, float& delta) const
+{
+    unsigned maxFrameIndex = getNumOriginalFrames() - 1;
+    hkSimdFloat32 sampleTime, duration, frameFloat;
+    sampleTime.setFromFloat(time);
+    duration.load<1>(&m_duration);
+    frameFloat.setFromInt32(static_cast<int>(maxFrameIndex));
+    frameFloat.mul(sampleTime / duration);
+    frameFloat.zeroIfFalse(duration.greaterZero());
+    hkSimdFloat32 floorFrame;
+    const __m128 &input = frameFloat.m_real;
+    const __m128 &wholeLimit = two23_hkaLosslessAnimation;
+    __m128 magnitude = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(input), 1), 1));
+    __m128 nearest = _mm_sub_ps(_mm_add_ps(_mm_add_ps(_mm_sub_ps(input, wholeLimit), wholeLimit), wholeLimit), wholeLimit);
+    __m128 correction = _mm_cvtepi32_ps(_mm_castps_si128(_mm_cmplt_ps(input, nearest)));
+    __m128 integral = _mm_cmpgt_ps(magnitude, wholeLimit);
+    floorFrame.m_real = _mm_or_ps(_mm_and_ps(input, integral), _mm_andnot_ps(integral, _mm_add_ps(nearest, correction)));
+    int wholeFrame;
+    floorFrame.storeSaturateInt32(&wholeFrame);
+    frame = static_cast<unsigned>(wholeFrame);
+    if (frame > maxFrameIndex - 1) {
+        frame = maxFrameIndex - 1;
+        delta = 1.0f;
+    } else {
+        hkSimdFloat32 value = frameFloat - floorFrame;
+        value.setClampedZeroOne(value);
+        delta = value.getReal();
+    }
+}
+
+class hkaLosslessCompressedAnimation : public hkaAnimation {
+public:
+    virtual void sampleIndividualTransformTracks(float, const short*, unsigned, hkQsTransformf*) const;
+private:
+    void getFrameTransform(int frame, int track, hkQsTransformf& transform) const;
+};
+
+// src: PC_PDB_2019 0x141fa2ef0
+void hkaLosslessCompressedAnimation::sampleIndividualTransformTracks(
+    float time, const short* tracks, unsigned numTracks, hkQsTransformf* transformTracksOut) const
+{
+    unsigned frame;
+    float delta;
+    getFrameAndDelta(time, frame, delta);
+    hkSimdFloat32 fraction; fraction.setFromFloat(delta);
+    for (unsigned i = 0; i < numTracks; ++i) {
+        short track = tracks[i];
+        if (track >= 0 && track < m_numberOfTransformTracks) {
+            hkQsTransformf prevTransform, nextTransform;
+            getFrameTransform(frame, i, prevTransform);
+            getFrameTransform(frame + 1, i, nextTransform);
+            transformTracksOut[i].setInterpolate4(prevTransform, nextTransform, fraction);
+        }
+    }
+}
+}   // namespace ns_hkaLosslessCompressedAnimation_sampleIndividualTransformTracks
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+#pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141fa3170
 #pragma push_macro("g_vectorfConstants")
@@ -313,7 +645,7 @@ void hkaLosslessCompressedAnimation::getFrameTransform(int frame, int track, hkQ
 }   // namespace ns_hkaLosslessCompressedAnimation_getFrameTransform
 
 // @f4 0x141fa36f0
-namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f_hkVector4f_hkVector4f_int_float {
+namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f {
 class hkVector4f
 {
 public:
@@ -364,10 +696,10 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
         return LOSSLESS_REFERENCE;
     return LOSSLESS_DYNAMIC;
 }
-}   // namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f_hkVector4f_hkVector4f_int_float
+}   // namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f
 
 // @f4 0x141fa3790
-namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf_hkQuaternionf_hkQuaternionf_float {
+namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hkQuaternionf
@@ -399,7 +731,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
     int mask = _mm_movemask_ps(_mm_cmple_ps(first_diff, tolerance_vec));
     return (hkaLosslessCompressedAnimation::LosslessTrackType)(1 + (mask != 0xf));
 }
-}   // namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf_hkQuaternionf_hkQuaternionf_float
+}   // namespace ns_hkaLosslessCompressedAnimation_compare_hkQuaternionf
 
 // @f4 0x141fa37e0
 namespace ns_hkArrayUtil_constructWithCopy_hkQuaternionf {

@@ -287,7 +287,7 @@ float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, P
 }   // namespace ns_hknpVehicleDefaultTransmission_getCurrentRatio
 
 // @f4 0x141f96f00
-namespace ns_hknpVehicleTransmission_ctor_void {
+namespace ns_hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission {
 struct Object;
 
 struct Object
@@ -298,10 +298,10 @@ struct Object
 
 extern unsigned char hknpVehicleTransmission_vftable[];
 
-Object* hknpVehicleTransmission_ctor_void(Object* apArg1)
+Object* hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hknpVehicleTransmission_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleTransmission_ctor_void
+}   // namespace ns_hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission

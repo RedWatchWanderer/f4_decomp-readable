@@ -25,23 +25,23 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1428a1180 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1428a1180() throw() {}
+    LocalBSTArray() throw() {}
 };
 
-class BSInstanceGroupBase_BSGeometry_ctor_void
+class BSInstanceGroupBase_BSGeometry_ctor
 {
 public:
-    BSInstanceGroupBase_BSGeometry_ctor_void() throw();
-    virtual ~BSInstanceGroupBase_BSGeometry_ctor_void();
+    BSInstanceGroupBase_BSGeometry_ctor() throw();
+    virtual ~BSInstanceGroupBase_BSGeometry_ctor();
 
     char pad08[0x158 - 0x8];
 };
 
 // src: RTTI (class name)
-class BSInstanceGroup : public BSInstanceGroupBase_BSGeometry_ctor_void
+class BSInstanceGroup : public BSInstanceGroupBase_BSGeometry_ctor
 {
 public:
     BSInstanceGroup();
@@ -49,7 +49,7 @@ public:
 
     uint8_t state;                      // 0x158
     char pad159[0x160 - 0x159];
-    BSTArray_1428a1180<void*> parts;    // 0x160
+    LocalBSTArray<void*> parts;    // 0x160
     uint8_t flag;                       // 0x178
     char pad179[0x180 - 0x179];
     char slots[0x5460];                 // 0x180
@@ -235,15 +235,15 @@ struct vc0 {
 };
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern unsigned char BSTScatterTableKernel_deadbeef_38[];
-extern unsigned char BSTScatterTableKernel_deadbeef_39[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
 extern unsigned char NiPoint3_UNIT_ALL[];
 extern unsigned char NiPoint3_UNIT_ALL_y[];
 extern unsigned char NiPoint3_UNIT_ALL_z[];
 extern unsigned char NiObjectNET_ms_cAppendCharacter[];
 extern unsigned char NiObjectNET_ms_eCopyType[];
-extern "C" __int64 BSTScatterTableBase_dtor_BGSGrassManager(__int64);
-extern "C" void BSTScatterTableBase_dtor_BGSGrassManager_2(__int64);
+extern "C" __int64 BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(__int64);
+extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(__int64);
 extern "C" int BSTArrayBase_AddUninitialized(__int64, __int64, int, int);
 extern "C" __int64 NiObject_Clone_NiCloningProcess(void*, void*);
 
@@ -314,14 +314,14 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
         v1029 = (float)((float)(*(float*)NiPoint3_UNIT_ALL));
         v1030 = (float)((float)(*(float*)NiPoint3_UNIT_ALL_y));
         v1031 = (unsigned int)((unsigned int)0);
-        v1032 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_38);
+        v1032 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256);
         *(__int64*)((char*)((__int64)&lframe) + 28) = (__int64)(v1031);
         *(int*)((char*)((__int64)&lframe) + 36) = (int)((unsigned int)(v1031));
         *(float*)((char*)((__int64)&lframe) + 120) = (float)(v1029);
         v1033 = (float)((float)(*(float*)NiPoint3_UNIT_ALL_z));
         *(float*)((char*)((__int64)&lframe) + 124) = (float)(v1030);
         *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1032);
-        v1034 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_39);
+        v1034 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_NiObject_bool_256);
         *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1031);
         *(float*)((char*)((__int64)&lframe) + 128) = (float)(v1033);
         *(__int64*)((char*)((__int64)&lframe) + 88) = (__int64)(v1034);
@@ -352,9 +352,9 @@ __int64 BSInstanceGroup_Add(__int64 a0, __int64 a1)
             }
         }
         v1067 = (__int64)((__int64)&lframe + (__int64)72);
-        BSTScatterTableBase_dtor_BGSGrassManager_2((__int64)(v1067));
+        BSTScatterTableBase_dtor_NiObject_bool_256((__int64)(v1067));
         v1081 = (__int64)((__int64)&lframe + (__int64)24);
-        v1028 = (__int64)BSTScatterTableBase_dtor_BGSGrassManager((__int64)(v1081));
+        v1028 = (__int64)BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((__int64)(v1081));
     }
     v1094 = (__int64)((__int64)&v_l8);
     v1095 = (__int64)(*(__int64*)((char*)(v1094) + 24));
@@ -467,12 +467,12 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  void restore() const { etMemContextS_2 = previous; }
+  MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  void restore() const { etMemContextS = previous; }
 };
 struct InstanceGroup;
 struct RenderPass;
@@ -611,7 +611,7 @@ void BSInstanceGroupPass_dtor(PayloadOwner* owner)
 }   // namespace ns_BSInstanceGroupPass_dtor
 
 // @f4 0x1428a2080
-namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator_u_int {
+namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator {
 extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* a, void* b, uint32_t c);
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* a, uint32_t b);
 extern "C" char BSGraphics_gRenderer;
@@ -624,7 +624,7 @@ struct Cls {
     uint8_t data20[1];
 };
 
-extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator_u_int(Cls* self, uint32_t arg2, uint32_t arg3)
+extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator(Cls* self, uint32_t arg2, uint32_t arg3)
 {
     void* p = self->ptr08;
     if (p == nullptr) {
@@ -640,15 +640,15 @@ extern "C" void BSInstanceGroupPass_Render_BSShaderAccumulator_u_int(Cls* self, 
     BSGraphics_Renderer_SetInstanceTransformConstants(&BSGraphics_gRenderer, self->data20, count * 0x90);
     BSBatchRenderer_RenderPassInstanceGroup(self->ptr08, self->count10);
 }
-}   // namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator_u_int
+}   // namespace ns_BSInstanceGroupPass_Render_BSShaderAccumulator
 
 // @f4 0x1428a20e0
-namespace ns_BSInstanceGroupPass_Render_void {
+namespace ns_BSInstanceGroupPass_Render {
 extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* self, void* src, uint32_t size);
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* data, uint32_t count);
 extern "C" void* BSGraphics_gRenderer;
 
-struct BSInstanceGroupPass_Render_void_Struct {
+struct BSInstanceGroupPass_Render_Struct {
     uint64_t unk00;
     void* unk08;
     uint32_t unk10;
@@ -657,7 +657,7 @@ struct BSInstanceGroupPass_Render_void_Struct {
     uint8_t unk20;
 };
 
-extern "C" void BSInstanceGroupPass_Render_void(BSInstanceGroupPass_Render_void_Struct* self)
+extern "C" void BSInstanceGroupPass_Render(BSInstanceGroupPass_Render_Struct* self)
 {
     if (self->unk08 != nullptr && self->unk10 != 0) {
         uint32_t size = self->unk10 * 0x90;
@@ -665,48 +665,48 @@ extern "C" void BSInstanceGroupPass_Render_void(BSInstanceGroupPass_Render_void_
         BSBatchRenderer_RenderPassInstanceGroup(self->unk08, self->unk10);
     }
 }
-}   // namespace ns_BSInstanceGroupPass_Render_void
+}   // namespace ns_BSInstanceGroupPass_Render
 
 // @f4 0x1428a2140
-namespace ns_lambda_ebe87d63_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ebe87d63_operator_call(unsigned int* apValue, void** appObject)
+bool BSInstanceGroup_lambda_ebe87d63_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ebe87d63_operator_call
+}   // namespace ns_BSInstanceGroup_lambda_ebe87d63_operator_call
 
 // @f4 0x1428a21d0
-namespace ns_lambda_acb57a91_operator_call {
+namespace ns_BSInstanceGroup_lambda_acb57a91_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_acb57a91_operator_call(void*, void** handle)
+bool BSInstanceGroup_lambda_acb57a91_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_acb57a91_operator_call
+}   // namespace ns_BSInstanceGroup_lambda_acb57a91_operator_call
 
 // @f4 0x1428a21f0
-namespace ns_lambda_acb57a91_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_acb57a91_helper_func_cdecl(void* apArg)
+bool BSInstanceGroup_lambda_acb57a91_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_acb57a91_helper_func_cdecl
+}   // namespace ns_BSInstanceGroup_lambda_acb57a91_helper_func_cdecl
 
 // @f4 0x1428a2220
-namespace ns_Find_BSInstanceGroup {
+namespace ns_Find_BSGeometry_ArrayEqualFunctor {
 struct BSGeometry;  // BSGeometry
 
 // BSTArray<BSGeometry*, BSTArrayHeapAllocator>
@@ -730,7 +730,7 @@ uint32_t Find(BSGeometryPtrArray& array, BSGeometry*& key, uint32_t start, BSGeo
     }
     return index;
 }
-}   // namespace ns_Find_BSInstanceGroup
+}   // namespace ns_Find_BSGeometry_ArrayEqualFunctor
 
 // @f4 0x1428a2270
 namespace ns_Find_BSGeometry_BSTArrayHeapAllocator_BSGeometry {
@@ -852,7 +852,7 @@ class NiRTTI;
 class BSInstanceGroup;
 extern const NiRTTI BSInstanceGroup_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSInstanceGroup_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSInstanceGroup_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSInstanceGroup_GetRTTI(const BSInstanceGroup*)
 {
     return &BSInstanceGroup_ms_RTTI;

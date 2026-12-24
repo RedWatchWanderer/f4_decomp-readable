@@ -189,8 +189,8 @@ extern float fFurnitureMarkerAngleTolerance_uValue_str;
 extern float fHeadingMarkerAngleTolerance_uValue_str;
 extern float DEG_TO_RAD_AIProcess_High;
 extern const int *Procedure_Action[];
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_34;
-extern unsigned __int64 pXMarker_2;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
+extern unsigned __int64 pXMarker;
 extern Actor *pPlayer_2;
 extern float appTimer_fDelta;
 
@@ -310,11 +310,11 @@ extern "C"
     void Actor_SetRunOnceExtraPackage(Actor *, TESPackage *, char);
     bool Actor_IsTryingToEnterFurniture(const Actor *);
     TESPackage *Actor_GetCurrentPackage(const Actor *);
-    bool Actor_SetPathfindingGoal_Actor(Actor *, const BSTSmartPointer<BSPathingRequest> &);
-    bool Actor_SetPathfindingGoal_Actor_2(Actor *, const NiPoint3 &, TESObjectCELL *, TESWorldSpace *, float, void *);
-    bool Actor_RequestRotate_NiPoint3_float(Actor *, NiPoint3, float);
-    bool Actor_RequestRotate_float_float(Actor *, float, float);
-    void Actor_BuildRequest_Actor_2(Actor *, const BSTSmartPointer<BSPathingRequest> &, const NiPoint3 &, TESObjectCELL *,
+    bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *, const BSTSmartPointer<BSPathingRequest> &);
+    bool Actor_SetPathfindingGoal_NiPoint3(Actor *, const NiPoint3 &, TESObjectCELL *, TESWorldSpace *, float, void *);
+    bool Actor_RequestRotate_NiPoint3(Actor *, NiPoint3, float);
+    bool Actor_RequestRotate(Actor *, float, float);
+    void Actor_BuildRequest_TESObjectCELL(Actor *, const BSTSmartPointer<BSPathingRequest> &, const NiPoint3 &, TESObjectCELL *,
                        TESWorldSpace *, float, void *, bool);
     bool Actor_IsPathingComplete(Actor *);
     bool Actor_IsPathing(Actor *);
@@ -326,7 +326,7 @@ extern "C"
     void AIProcess_SetTarget(AIProcess *, Actor *, const ObjectRefHandle &);
     void AIProcess_ClearTarget(AIProcess *);
     int AIProcess_GetCurrentProcedureIndex(const AIProcess *);
-    TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *);
+    TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *);
     void AIProcess_SetProcedureIndexRunning(AIProcess *, int);
     void AIProcess_AddToProcedureIndexRunning(AIProcess *, Actor *, int);
     bool AIProcess_FindSpecialIdletoPlay(AIProcess *, Actor &, unsigned int, TESBoundObject *, TESObjectREFR *);
@@ -343,8 +343,8 @@ extern "C"
     int Procedure_GetProcedureCount(int);
 }
 
-struct Owner_140e33e70;
-Owner_140e33e70 *ReleaseOwner(Owner_140e33e70 *, unsigned);
+struct Owner;
+Owner *ReleaseOwner(Owner *, unsigned);
 void SetByteBitAtDEMask1(unsigned char *, bool);
 
 static_assert(offsetof(HighProcessData, idleTimer) == 0x3e4, "activation timer");
@@ -401,7 +401,7 @@ static inline bool PackageForcesRun(const ActorPackage &package)
 static __forceinline void ReleaseAcquire(AIProcess *process)
 {
     if (process->pAcquireObject)
-        ReleaseOwner(reinterpret_cast<Owner_140e33e70 *>(process->pAcquireObject), 1);
+        ReleaseOwner(reinterpret_cast<Owner *>(process->pAcquireObject), 1);
     process->pAcquireObject = nullptr;
 }
 static __forceinline void FinishAcquisition(AIProcess *process, TESPackage *package)
@@ -453,7 +453,7 @@ static __forceinline void ConfigureFurnitureGoal(const BSTSmartPointer<PathingRe
         BSTSmartPointer<BSPathingRequest> base(request);
         TESObjectCELL *cell = targetCell;
         TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-        Actor_BuildRequest_Actor_2(actor, base, process->pMiddleHigh->furniturePosition, cell, world,
+        Actor_BuildRequest_TESObjectCELL(actor, base, process->pMiddleHigh->furniturePosition, cell, world,
                       useEntryMarker ? real_41a00000 : real_40a00000, nullptr, false);
     }
     float turn = fFurnitureMarkerAngleTolerance_uValue_str * DEG_TO_RAD_AIProcess_High;
@@ -504,7 +504,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
     if (sitSleepState != 3 && sitSleepState != 0)
         return false;
 
-    TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
+    TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
     TESPackage *packageExtra = ExtraDataList_GetPackageExtra(actor->spExtraList.pPtr);
     float minimumRotation;
     RefHandlePtr targetOwner;
@@ -555,7 +555,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
     if ((locationRef && TESObjectREFR_IsFurniture(locationRef)) || sitSleepState == 3)
     {
         const TESForm *object = reinterpret_cast<const TESForm *>(target->data.pObjectReference);
-        if (object->IsHeadingMarker() || target->data.pObjectReference == reinterpret_cast<void *>(pXMarker_2))
+        if (object->IsHeadingMarker() || target->data.pObjectReference == reinterpret_cast<void *>(pXMarker))
         {
             AIProcess_SetActionHeadTrackTarget(process, actor, locationRef);
             return true;
@@ -600,7 +600,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                             furniture = targetOwner;
                             BSTSmartPointer<PathingRequest> request(new PathingRequest());
                             ConfigureFurnitureGoal(request, process, actor, target, targetCell, true, minimumRotation);
-                            if (!Actor_SetPathfindingGoal_Actor(actor, request))
+                            if (!Actor_SetPathfindingGoal_BSTSmartPointer(actor, request))
                                 return false;
                         }
                     }
@@ -663,7 +663,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                 {
                     TESObjectCELL *cell = target->pParentCell;
                     TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-                    if (!Actor_SetPathfindingGoal_Actor_2(actor, *TESObjectREFR_GetLinkedDoorTeleportPosition(target), cell, world, packageRadius, nullptr))
+                    if (!Actor_SetPathfindingGoal_NiPoint3(actor, *TESObjectREFR_GetLinkedDoorTeleportPosition(target), cell, world, packageRadius, nullptr))
                         return false;
                 }
                 else if (TESObjectREFR_IsFurniture(target))
@@ -675,7 +675,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                         {
                             BSTSmartPointer<PathingRequest> request(new PathingRequest());
                             ConfigureFurnitureGoal(request, process, actor, target, target->pParentCell, false, minimumRotation);
-                            if (!Actor_SetPathfindingGoal_Actor(actor, request))
+                            if (!Actor_SetPathfindingGoal_BSTSmartPointer(actor, request))
                                 return false;
                         }
                     }
@@ -694,7 +694,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                         GetSitSleepState(GetActorState(*AsActor(targetOwner)));
                     TESObjectCELL *cell = target->pParentCell;
                     TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-                    const bool reached = Actor_SetPathfindingGoal_Actor_2(actor, goal, cell, world, packageRadius, nullptr);
+                    const bool reached = Actor_SetPathfindingGoal_NiPoint3(actor, goal, cell, world, packageRadius, nullptr);
                     if (!reached)
                     {
                         result = reached;
@@ -719,7 +719,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
     {
         const TESForm *object = reinterpret_cast<const TESForm *>(target->data.pObjectReference);
         if (object->IsHeadingMarker() && !Actor_DidPathingFail(actor))
-            Actor_RequestRotate_float_float(actor, target->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
+            Actor_RequestRotate(actor, target->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
         else if (target != actor && AsActor(target) != nullptr && sitSleepState != 3)
         {
             if (sitSleepState == 7)
@@ -727,7 +727,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                 Queries(actor)->InitiateGetUpPackage(actor);
                 return true;
             }
-            Actor_RequestRotate_NiPoint3_float(actor, targetOwner->data.Location, minimumRotation);
+            Actor_RequestRotate_NiPoint3(actor, targetOwner->data.Location, minimumRotation);
         }
     }
     if (iterate)
@@ -817,7 +817,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                 AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(process, *actor);
                 goto completedAcquire;
             }
-            process->pHigh->hourToProcess = Calendar_GetHour(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_34));
+            process->pHigh->hourToProcess = Calendar_GetHour(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_Calendar));
             Actor *enteringActor = AsActor(target);
             if (enteringActor && Actor_IsTryingToEnterFurniture(enteringActor))
             {
@@ -828,7 +828,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                 package->GetSchedule() && package->GetSchedule()->duration == 0)
             {
                 AIProcess_AddToProcedureIndexRunning(process, actor, 2);
-                Actor_SetRunOnceExtraPackage(actor, package, Calendar_GetDay(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_34)));
+                Actor_SetRunOnceExtraPackage(actor, package, Calendar_GetDay(reinterpret_cast<void *>(BSTSingletonSDMBase_pinstanceS_Calendar)));
             }
             if (!package->GetIsCreated() && Queries(target)->IsDead(target, true) && !process->pAcquireObject)
                 package->SetNeverRun(target, true);
@@ -863,7 +863,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                             if (process->iNumberItemsActivate <= process->pAcquireObject->count)
                                 AIProcess_AddToProcedureIndexRunning(process, actor, 1);
                             if (process->pAcquireObject)
-                                ReleaseOwner(reinterpret_cast<Owner_140e33e70 *>(process->pAcquireObject), 1);
+                                ReleaseOwner(reinterpret_cast<Owner *>(process->pAcquireObject), 1);
                         }
                         else
                             --process->iNumberItemsActivate;
@@ -884,7 +884,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                     TESObjectCELL *cell = target->pParentCell;
                     float radius = 0.0f;
                     TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-                    Actor_SetPathfindingGoal_Actor_2(actor, process->pMiddleHigh->furniturePosition, cell, world, radius, nullptr);
+                    Actor_SetPathfindingGoal_NiPoint3(actor, process->pMiddleHigh->furniturePosition, cell, world, radius, nullptr);
                 }
                 return true;
             }
@@ -893,7 +893,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
                 TESObjectCELL *cell = target->pParentCell;
                 float radius = 0.0f;
                 TESWorldSpace *world = TESObjectREFR_GetWorldSpace(target);
-                Actor_SetPathfindingGoal_Actor_2(actor, target->data.Location, cell, world, radius, nullptr);
+                Actor_SetPathfindingGoal_NiPoint3(actor, target->data.Location, cell, world, radius, nullptr);
             }
             return false;
         }
@@ -901,11 +901,11 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
         TESObjectCELL *cell = target->pParentCell;
         if (furnitureGoal)
         {
-            Actor_SetPathfindingGoal_Actor_2(actor, process->pMiddleHigh->furniturePosition, cell, TESObjectREFR_GetWorldSpace(target), 0.0f, nullptr);
+            Actor_SetPathfindingGoal_NiPoint3(actor, process->pMiddleHigh->furniturePosition, cell, TESObjectREFR_GetWorldSpace(target), 0.0f, nullptr);
         }
         else
         {
-            Actor_SetPathfindingGoal_Actor_2(actor, target->data.Location, cell, TESObjectREFR_GetWorldSpace(target),
+            Actor_SetPathfindingGoal_NiPoint3(actor, target->data.Location, cell, TESObjectREFR_GetWorldSpace(target),
                           package->GetPackageRadiusActorToRefTarget(actor, false), nullptr);
         }
         return false;
@@ -989,7 +989,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
         {
             {
                 TESObjectCELL *cell = target->pParentCell;
-                Actor_SetPathfindingGoal_Actor_2(actor, target->data.Location, cell, TESObjectREFR_GetWorldSpace(target),
+                Actor_SetPathfindingGoal_NiPoint3(actor, target->data.Location, cell, TESObjectREFR_GetWorldSpace(target),
                               package->GetPackageRadiusActorToRefTarget(actor, false), nullptr);
             }
             return false;

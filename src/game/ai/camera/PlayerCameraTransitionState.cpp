@@ -156,7 +156,7 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t arg1, uint64_t arg2)
 // @f4 0x141250630
 namespace ns_PlayerCameraTransitionState_GetTranslation {
 extern "C" bool TESCamera_GetCameraRoot(void* self, void** out);
-extern "C" float NiPoint3_ZERO_2;
+extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
@@ -186,7 +186,7 @@ extern "C" void PlayerCameraTransitionState_GetTranslation(Cls* self, Vec3* out)
         out->y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa4);
         out->z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa8);
     } else {
-        out->x = NiPoint3_ZERO_2;
+        out->x = NiPoint3_ZERO;
         out->y = NiPoint3_ZERO_y;
         out->z = NiPoint3_ZERO_z;
     }

@@ -40,11 +40,11 @@ void init_DEG_1_BShkbHkxDB()
 // @f4 0x142adf740
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB {
 extern unsigned char EmptyIdentifierSC_BShkbHkxDB[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BShkbHkxDB, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BShkbHkxDB, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BShkbHkxDB
 
@@ -67,14 +67,14 @@ void init_HktExtensionSC()
 // @f4 0x142adf780
 namespace ns_init_BShkbHkxDB_HktID {
 extern unsigned char HktExtensionSC[];
-extern unsigned char HktID_BShkbHkxDB[];
+extern unsigned char HktID[];
 
 void* BSFixedString_QString(void*);
-void BSResource_ID_ctor_char(void*, void*);
+void BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void init_BShkbHkxDB_HktID()
 {
-    BSResource_ID_ctor_char(HktID_BShkbHkxDB, BSFixedString_QString(HktExtensionSC));
+    BSResource_ID_ctor_char_BSResourceID(HktID, BSFixedString_QString(HktExtensionSC));
 }
 }   // namespace ns_init_BShkbHkxDB_HktID
 
@@ -97,21 +97,21 @@ void init_HkxExtensionSC()
 // @f4 0x142adf7e0
 namespace ns_init_BShkbHkxDB_HkxID {
 extern unsigned char HkxExtensionSC[];
-extern unsigned char HkxID_BShkbHkxDB[];
+extern unsigned char HkxID[];
 
 void* BSFixedString_QString(void*);
-void BSResource_ID_ctor_char(void*, void*);
+void BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void init_BShkbHkxDB_HkxID()
 {
-    BSResource_ID_ctor_char(HkxID_BShkbHkxDB, BSFixedString_QString(HkxExtensionSC));
+    BSResource_ID_ctor_char_BSResourceID(HkxID, BSFixedString_QString(HkxExtensionSC));
 }
 }   // namespace ns_init_BShkbHkxDB_HkxID
 
 // @f4 0x142adf810
 namespace ns_init_ProjecthkxDBDataName {
 class BSFixedString;
-extern BSFixedString ProjecthkxDBDataName_BShkbHkxDB;
+extern BSFixedString ProjecthkxDBDataName;
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* value);
 void atexit_ProjecthkxDBDataName();
@@ -120,7 +120,7 @@ int atexit_atonexit(void (*cleanup)());
 // src: reasoned from the "ProjecthkxDBData" string literal.
 void InitializeProjecthkxDBDataFixedString()
 {
-    BSFixedString_ctor_char(&ProjecthkxDBDataName_BShkbHkxDB, "ProjecthkxDBData");
+    BSFixedString_ctor_char(&ProjecthkxDBDataName, "ProjecthkxDBData");
     atexit_atonexit(atexit_ProjecthkxDBDataName);
 }
 }   // namespace ns_init_ProjecthkxDBDataName
@@ -147,11 +147,11 @@ extern unsigned char TxtExtensionSC[];
 extern unsigned char TxtID[];
 
 void* BSFixedString_QString(void*);
-void BSResource_ID_ctor_char(void*, void*);
+void BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void init_BShkbHkxDB_TxtID()
 {
-    BSResource_ID_ctor_char(TxtID, BSFixedString_QString(TxtExtensionSC));
+    BSResource_ID_ctor_char_BSResourceID(TxtID, BSFixedString_QString(TxtExtensionSC));
 }
 }   // namespace ns_init_BShkbHkxDB_TxtID
 
@@ -169,7 +169,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 // @f4 0x142adf8c0
 namespace ns_init_hkxDBDataName {
 class BSFixedString;
-extern BSFixedString hkxDBDataName_BShkbHkxDB;
+extern BSFixedString hkxDBDataName;
 
 void BSFixedString_ctor_char(BSFixedString* string, const char* value);
 void atexit_hkxDBDataName();
@@ -178,7 +178,7 @@ int atexit_atonexit(void (*cleanup)());
 // src: reasoned from the "hkxDBData" string literal.
 void InitializeHkxDBDataFixedString()
 {
-    BSFixedString_ctor_char(&hkxDBDataName_BShkbHkxDB, "hkxDBData");
+    BSFixedString_ctor_char(&hkxDBDataName, "hkxDBData");
     atexit_atonexit(atexit_hkxDBDataName);
 }
 }   // namespace ns_init_hkxDBDataName
@@ -186,13 +186,13 @@ void InitializeHkxDBDataFixedString()
 // @f4 0x142adf8f0
 namespace ns_init_registerProjectDBData {
 extern unsigned char atexit_registerProjectDBData[];
-extern unsigned char AutoRegisterCreator_vftable_240[];
+extern unsigned char AutoRegisterCreator_vftable_ProjectDBData[];
 extern unsigned char registerProjectDBData[];
-extern unsigned char ProjecthkxDBDataName_BShkbHkxDB[];
-unsigned char BSTScatterTableKernel_SetAt_BShkbHkxDB(__int64, __int64, int, __int64, __int64, __int64);
-__int64 BSTSingletonImplicit_QInstance_BShkbHkxDB();
-void BSTScatterTableBase_Rehash_BShkbHkxDB(__int64);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(__int64, __int64, int);
+extern unsigned char ProjecthkxDBDataName[];
+unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(__int64, __int64, int, __int64, __int64, __int64);
+__int64 BSTSingletonImplicit_QInstance_BSAnimationDBData();
+void BSTScatterTableBase_Rehash_BSAnimationDBData(__int64);
+void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 
 void init_registerProjectDBData(void)
 {
@@ -224,35 +224,35 @@ void init_registerProjectDBData(void)
         char v_lh0;
         v1003 = (__int64)((__int64)registerProjectDBData);
         v_lh2 = (__int64)(v1003);
-        v1008 = (__int64)BSTSingletonImplicit_QInstance_BShkbHkxDB();
-        v1017 = (__int64)((__int64)(*(__int64*)ProjecthkxDBDataName_BShkbHkxDB));
+        v1008 = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
+        v1017 = (__int64)((__int64)(*(__int64*)ProjecthkxDBDataName));
         v1018 = (__int64)((__int64)&v_lh1);
         v1019 = (unsigned int)((unsigned int)0);
         v1020 = (__int64)(v1008 + (__int64)8);
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
+        BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
         v1034 = (unsigned int)(v_lh1);
         v1035 = (__int64)(*(__int64*)((char*)(v1020) + 792));
         v1036 = (__int64)((__int64)&v_lh0);
-        v1037 = (__int64)((__int64)ProjecthkxDBDataName_BShkbHkxDB);
+        v1037 = (__int64)((__int64)ProjecthkxDBDataName);
         v1038 = (unsigned int)(v1034);
         v1039 = (__int64)((__int64)&v_lh2);
         v1040 = (__int64)(v1020);
-        v1045 = (unsigned char)BSTScatterTableKernel_SetAt_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        v1045 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
         if (v1045 == (unsigned char)0) {
             do {
                 v1054 = (__int64)(v1020);
-                BSTScatterTableBase_Rehash_BShkbHkxDB((__int64)(v1054));
+                BSTScatterTableBase_Rehash_BSAnimationDBData((__int64)(v1054));
                 v1068 = (__int64)(*(__int64*)((char*)(v1020) + 792));
                 v1069 = (__int64)((__int64)&v_lh0);
                 v1070 = (__int64)((__int64)&v_lh2);
-                v1071 = (__int64)((__int64)ProjecthkxDBDataName_BShkbHkxDB);
+                v1071 = (__int64)((__int64)ProjecthkxDBDataName);
                 v1072 = (unsigned int)(v1034);
                 v1073 = (__int64)(v1020);
-                v1078 = (unsigned char)BSTScatterTableKernel_SetAt_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+                v1078 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
             } while (v1078 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_240);
+    __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_ProjectDBData);
     __int64 v1088 = (__int64)((__int64)atexit_registerProjectDBData);
     *(__int64*)registerProjectDBData = (__int64)(v1087);
     atexit((void (*)())v1088);
@@ -262,13 +262,13 @@ void init_registerProjectDBData(void)
 // @f4 0x142adf9c0
 namespace ns_init_registerhkxDBData {
 extern unsigned char atexit_registerhkxDBData[];
-extern unsigned char AutoRegisterCreator_vftable_239[];
+extern unsigned char AutoRegisterCreator_vftable_hkxDBData[];
 extern unsigned char registerhkxDBData[];
-extern unsigned char hkxDBDataName_BShkbHkxDB[];
-unsigned char BSTScatterTableKernel_SetAt_BShkbHkxDB(__int64, __int64, int, __int64, __int64, __int64);
-__int64 BSTSingletonImplicit_QInstance_BShkbHkxDB();
-void BSTScatterTableBase_Rehash_BShkbHkxDB(__int64);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(__int64, __int64, int);
+extern unsigned char hkxDBDataName[];
+unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(__int64, __int64, int, __int64, __int64, __int64);
+__int64 BSTSingletonImplicit_QInstance_BSAnimationDBData();
+void BSTScatterTableBase_Rehash_BSAnimationDBData(__int64);
+void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 
 void init_registerhkxDBData(void)
 {
@@ -300,35 +300,35 @@ void init_registerhkxDBData(void)
         char v_lh0;
         v1003 = (__int64)((__int64)registerhkxDBData);
         v_lh2 = (__int64)(v1003);
-        v1008 = (__int64)BSTSingletonImplicit_QInstance_BShkbHkxDB();
-        v1017 = (__int64)((__int64)(*(__int64*)hkxDBDataName_BShkbHkxDB));
+        v1008 = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
+        v1017 = (__int64)((__int64)(*(__int64*)hkxDBDataName));
         v1018 = (__int64)((__int64)&v_lh1);
         v1019 = (unsigned int)((unsigned int)0);
         v1020 = (__int64)(v1008 + (__int64)8);
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
+        BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
         v1034 = (unsigned int)(v_lh1);
         v1035 = (__int64)(*(__int64*)((char*)(v1020) + 792));
         v1036 = (__int64)((__int64)&v_lh0);
-        v1037 = (__int64)((__int64)hkxDBDataName_BShkbHkxDB);
+        v1037 = (__int64)((__int64)hkxDBDataName);
         v1038 = (unsigned int)(v1034);
         v1039 = (__int64)((__int64)&v_lh2);
         v1040 = (__int64)(v1020);
-        v1045 = (unsigned char)BSTScatterTableKernel_SetAt_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        v1045 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
         if (v1045 == (unsigned char)0) {
             do {
                 v1054 = (__int64)(v1020);
-                BSTScatterTableBase_Rehash_BShkbHkxDB((__int64)(v1054));
+                BSTScatterTableBase_Rehash_BSAnimationDBData((__int64)(v1054));
                 v1068 = (__int64)(*(__int64*)((char*)(v1020) + 792));
                 v1069 = (__int64)((__int64)&v_lh0);
                 v1070 = (__int64)((__int64)&v_lh2);
-                v1071 = (__int64)((__int64)hkxDBDataName_BShkbHkxDB);
+                v1071 = (__int64)((__int64)hkxDBDataName);
                 v1072 = (unsigned int)(v1034);
                 v1073 = (__int64)(v1020);
-                v1078 = (unsigned char)BSTScatterTableKernel_SetAt_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+                v1078 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
             } while (v1078 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_239);
+    __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_hkxDBData);
     __int64 v1088 = (__int64)((__int64)atexit_registerhkxDBData);
     *(__int64*)registerhkxDBData = (__int64)(v1087);
     atexit((void (*)())v1088);

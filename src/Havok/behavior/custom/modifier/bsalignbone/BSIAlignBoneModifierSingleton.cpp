@@ -20,14 +20,14 @@ DispatchObject* BSIAlignBoneModifierSingleton_ctor(DispatchObject* self)
 
 // @f4 0x141720f30
 namespace ns_BSIAlignBoneModifierSingleton_dtor {
-struct C141720f30 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char BSIAlignBoneModifierSingleton_vftable;
 
-void BSIAlignBoneModifierSingleton_dtor(C141720f30* self)
+void BSIAlignBoneModifierSingleton_dtor(LocalC* self)
 {
     self->vptr = &BSIAlignBoneModifierSingleton_vftable;
 }

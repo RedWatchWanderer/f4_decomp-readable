@@ -147,7 +147,7 @@ template<> void Matrix4F::EncloseTransformHomogeneous(RectF *pr, const RectF& r)
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_EncloseTransformHomogeneous
 
 // @f4 0x1423259f0
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4 {
+namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix {
 // src: PC_PDB_2019 0x1423259f0 (function name, class names)
 // src: PDB 1.10.155 (members, parameter names, layout, base class, template arguments)
 namespace Scaleform
@@ -213,10 +213,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix
 
 // @f4 0x142325b30
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_2 {
+namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4 {
 // src: PC_PDB_2019 0x142325b30 (function name)
 // src: PDB 1.10.155 (class, member and parameter names, layouts, template arguments)
 namespace Scaleform
@@ -295,10 +295,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_2
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4
 
 // @f4 0x142325c00
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_3 {
+namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4 {
 extern const __m128i Scaleform_SIMD_SSE_InstructionSet_Constant_0_0_0_4294967295_v; // src: Selects the fourth component of a row.
 
 namespace Scaleform {
@@ -367,11 +367,11 @@ void Matrix4x4<float>::MultiplyMatrix(const Matrix4x4& m1, const Matrix3x4<float
 
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_3
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4
 
 // @f4 0x142325d30
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_4 {
-void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_3(float* out, const float* translation, const float* matrix)
+namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4_2 {
+void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(float* out, const float* translation, const float* matrix)
 {
     __m128 t0 = _mm_load_ps(translation);
     __m128 t1 = _mm_load_ps(translation + 4);
@@ -401,10 +401,10 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_3(float* o
     _mm_store_ps(out + 8, m2);
     _mm_store_ps(out + 12, m3);
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_4
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4_2
 
 // @f4 0x142325df0
-namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_5 {
+namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2 {
 struct TransformMatrix
 {
     __m128 row[4];
@@ -424,7 +424,7 @@ inline __m128 TransformRow(__m128 row, const TransformMatrix& right)
     return _mm_add_ps(_mm_add_ps(_mm_add_ps(y, x), z), w);
 }
 
-void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_4(TransformMatrix* destination, const AffineMatrix& leftMatrix, const TransformMatrix& rightMatrix)
+void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2(TransformMatrix* destination, const AffineMatrix& leftMatrix, const TransformMatrix& rightMatrix)
 {
     const AffineMatrix left = leftMatrix;
     const TransformMatrix right = rightMatrix;
@@ -433,4 +433,4 @@ void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_4(Transfor
     destination->row[2] = TransformRow(left.row[2], right);
     _mm_store_ps(reinterpret_cast<float*>(&destination->row[3]), right.row[3]);
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_5
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4_2

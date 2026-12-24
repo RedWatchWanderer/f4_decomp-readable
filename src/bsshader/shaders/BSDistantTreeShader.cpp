@@ -4,12 +4,13 @@
 #include <d3d11.h>
 #include <DirectXMath.h>
 #include "NiPoint3A.h"
+#include "BSTArray.h"
 
 // @f4 0x142889380
 namespace ns_BSDistantTreeShader_ctor {
 extern "C" void BSShader_ctor(void* self, const char* name);
-extern "C" void* BSDistantTreeShader_vftable;
-extern "C" void* BSDistantTreeShader_vftable_2;
+extern "C" void* BSDistantTreeShader_vftable_NiRefObject;
+extern "C" void* BSDistantTreeShader_vftable_BSReloadShaderI;
 extern "C" void* BSDistantTreeShader_pInstance;
 
 struct BSDistantTreeShader {
@@ -25,9 +26,9 @@ extern "C" BSDistantTreeShader* BSDistantTreeShader_ctor(BSDistantTreeShader* se
 {
     BSShader_ctor(self, "DistantTree");
     self->unk11c = 0;
-    self->vtable = &BSDistantTreeShader_vftable;
+    self->vtable = &BSDistantTreeShader_vftable_NiRefObject;
     self->unk18 = 2;
-    self->vtable10 = &BSDistantTreeShader_vftable_2;
+    self->vtable10 = &BSDistantTreeShader_vftable_BSReloadShaderI;
     BSDistantTreeShader_pInstance = self;
     return self;
 }
@@ -45,15 +46,15 @@ struct Object
 };
 
 extern unsigned __int64 BSDistantTreeShader_pInstance;
-extern void* BSDistantTreeShader_vftable[];
-extern void* BSDistantTreeShader_vftable_2[];
+extern void* BSDistantTreeShader_vftable_NiRefObject[];
+extern void* BSDistantTreeShader_vftable_BSReloadShaderI[];
 void BSShader_DeleteShaders();
 void BSShader_dtor(Object*);
 
 void BSDistantTreeShader_dtor(Object* apThis)
 {
-	apThis->pVtable = BSDistantTreeShader_vftable;
-	apThis->pVtable10 = BSDistantTreeShader_vftable_2;
+	apThis->pVtable = BSDistantTreeShader_vftable_NiRefObject;
+	apThis->pVtable10 = BSDistantTreeShader_vftable_BSReloadShaderI;
 	BSDistantTreeShader_pInstance = 0;
 	BSShader_DeleteShaders();
 	BSShader_dtor(apThis);
@@ -219,17 +220,17 @@ void BSDistantTreeShader::RestoreGeometry(BSRenderPass* currentPass)
 
 // @f4 0x142889bc0
 namespace ns_BSDistantTreeShader_GetTechniqueName {
-void BSsprintf_char_u_int64_char(void* buffer, uint32_t size, const char* text);
+void BSsprintf_char_uint64(void* buffer, uint32_t size, const char* text);
 
 // Writes the name of distant-tree pass index into the buffer.
 void BSDistantTreeShader_GetTechniqueName(void* unused, uint32_t index, void* buffer, uint32_t size)
 {
     switch (index) {
     case 0:
-        BSsprintf_char_u_int64_char(buffer, size, "BSDistantTree");
+        BSsprintf_char_uint64(buffer, size, "BSDistantTree");
         break;
     case 1:
-        BSsprintf_char_u_int64_char(buffer, size, "BSDistantTreeDepth");
+        BSsprintf_char_uint64(buffer, size, "BSDistantTreeDepth");
         break;
     }
 }
@@ -253,52 +254,52 @@ void BSDistantTreeShader_Shutdown(void)
 }   // namespace ns_BSDistantTreeShader_Shutdown
 
 // @f4 0x142889c20
-namespace ns_lambda_3060215c_ctor {
+namespace ns_BSDistantTreeShader_lambda_3060215c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3060215c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSDistantTreeShader_lambda_3060215c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3060215c_ctor
+}   // namespace ns_BSDistantTreeShader_lambda_3060215c_ctor
 
 // @f4 0x142889c30
-namespace ns_lambda_3060215c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSDistantTreeShader_lambda_3060215c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3060215c_operator_call(unsigned int* apValue, void** appObject)
+bool BSDistantTreeShader_lambda_3060215c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3060215c_operator_call
+}   // namespace ns_BSDistantTreeShader_lambda_3060215c_operator_call
 
 // @f4 0x142889cc0
-namespace ns_lambda_3a27b8b2_operator_call {
+namespace ns_BSDistantTreeShader_lambda_3a27b8b2_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3a27b8b2_operator_call(void*, void** handle)
+bool BSDistantTreeShader_lambda_3a27b8b2_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3a27b8b2_operator_call
+}   // namespace ns_BSDistantTreeShader_lambda_3a27b8b2_operator_call
 
 // @f4 0x142889ce0
-namespace ns_lambda_3a27b8b2_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_3a27b8b2_helper_func_cdecl(void* apArg)
+bool BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_3a27b8b2_helper_func_cdecl
+}   // namespace ns_BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl
 
 // @f4 0x142889d10
 namespace ns_BSDistantTreeShader_scalar_deleting_dtor {
@@ -315,9 +316,9 @@ struct BSDistantTreeShader {
 };
 
 // src: RTTI vtable ??_7BSDistantTreeShader@@6B@
-extern const void* const BSDistantTreeShader_vftable[];
+extern const void* const BSDistantTreeShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSDistantTreeShader@@6BBSReloadShaderI@@@
-extern const void* const BSDistantTreeShader_vftable_2[];
+extern const void* const BSDistantTreeShader_vftable_BSReloadShaderI[];
 extern void* BSDistantTreeShader_pInstance;
 void BSShader_DeleteShaders(void* object);
 void BSShader_dtor(void* object);
@@ -325,8 +326,8 @@ void BSShader_dtor(void* object);
 // src: RTTI (scalar deleting destructor, slot 0 of the BSDistantTreeShader vtable)
 BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeShader* object, uint32_t flags)
 {
-    object->vtable = BSDistantTreeShader_vftable;
-    object->vtableBSReloadShaderI = BSDistantTreeShader_vftable_2;
+    object->vtable = BSDistantTreeShader_vftable_NiRefObject;
+    object->vtableBSReloadShaderI = BSDistantTreeShader_vftable_BSReloadShaderI;
     BSDistantTreeShader_pInstance = 0;
     BSShader_DeleteShaders(object);
     BSShader_dtor(object);
@@ -338,3 +339,25 @@ BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeS
     return object;
 }
 }   // namespace ns_BSDistantTreeShader_scalar_deleting_dtor
+
+// @f4 0x142b4e350
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader {
+// src: reasoned name (thin registration thunk: forwards the address of a
+// callback object/function to a registrar)
+void atexit_atonexit(void (*callback)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader
+
+// @f4 0x142c0aea0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader

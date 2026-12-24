@@ -182,7 +182,7 @@ public:
     bool inDialogue;
 };
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern Actor* pPlayer_2;
 extern BSPointerHandle<Actor> hPlayer_2;
@@ -266,8 +266,8 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
     if (skipStart)
         return;
 
-    MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_7);
-    MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_7);
+    MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
+    MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
     TESQuest* quest = scene->owningQuest;
     const SmartPtr speaker = quest->GetAliasedRef(actorID).ResolveReference();
     if (TESObjectREFR* speakerRef = speaker.ptr) {
@@ -280,16 +280,16 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                     if (!actor->IsDead(true) && !actor->IsDisabled() && !actor->IsDeleted() &&
                         actor->currentProcess && actor != TESObjectREFR_pPlayerRefr) {
                         Actor* menuSpeaker = nullptr;
-                        BSTSingletonSDMBase_pinstanceS_7->GetSpeakerAsActor(menuSpeaker);
+                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetSpeakerAsActor(menuSpeaker);
                         const bool dialogueScene =
                             scene->parentScene ? BGSScene_QPlayerDialogueScene(scene->parentScene) : scene->HasPlayerDialogueFlag();
-                        if (dialogueScene && !scene->SuppressesPlayerDialogue() && !BSTSingletonSDMBase_pinstanceS_7->inDialogue) {
+                        if (dialogueScene && !scene->SuppressesPlayerDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue) {
                             actor->SetDialoguewithPlayer(true, false, nullptr);
                         }
                         if (UpdatesSpeaker() && menuSpeaker != actor) {
                             if (actor->currentProcess)
                                 actor->currentProcess->SetTalkingtoPC(true);
-                            BSTSingletonSDMBase_pinstanceS_7->SetSpeaker(speakerRef);
+                            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(speakerRef);
                         }
                     } else {
                         EndAction(scene);
@@ -300,7 +300,7 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                     if (TracksPlayer()) {
                         process->SetScriptHeadTrackTarget(actor, pPlayer_2);
                         actor->dialogueHeadTrackTarget = hPlayer_2;
-                        if (!BSTSingletonSDMBase_pinstanceS_7->inDialogue &&
+                        if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->inDialogue &&
                             (scene->parentScene ? BGSScene_QPlayerDialogueScene(scene->parentScene) : scene->HasPlayerDialogueFlag()))
                             actor->SetDialoguewithPlayer(true, false, nullptr);
                         if (!ShouldFaceTarget(scene))
@@ -336,7 +336,7 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                     EndAction(scene);
                 }
             } else {
-                MenuTopicManager* manager = BSTSingletonSDMBase_pinstanceS_7;
+                MenuTopicManager* manager = BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
                 if (!manager->inDialogue &&
                     (scene->parentScene ? BGSScene_QPlayerDialogueScene(scene->parentScene) : scene->HasPlayerDialogueFlag()))
                     manager->Initialize(speakerRef, true, nullptr, false);
@@ -346,7 +346,7 @@ void BGSSceneActionNPCResponseDialogue::StartAction(BGSScene* scene) {
                 if (!GetSayToTopicInfoExtraData(speakerRef->extraList))
                     EndAction(scene);
                 if (UpdatesSpeaker())
-                    BSTSingletonSDMBase_pinstanceS_7->SetSpeaker(speakerRef);
+                    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(speakerRef);
             }
         } else {
             EndAction(scene);
@@ -535,7 +535,7 @@ public:
     return (uiFlags >> 5) & 1;
   }
 };
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCharacter *pPlayer_2;
 extern Actor *TESObjectREFR_pPlayerRefr;
 class BGSSceneAction {
@@ -625,7 +625,7 @@ extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *a
 extern class TESTopicInfo *
 BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo(BGSSceneActionNPCResponseDialogue const *self,
               class BGSScene *apParentScene);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess *self, class Actor *apActor,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess *self, class Actor *apActor,
                           class TESTopic *apGreetTopic,
                           class TESTopicInfo *apGreetTopicInfo, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
@@ -673,7 +673,7 @@ void BGSSceneActionNPCResponseDialogue::EndAction(BGSScene *apParentScene) {
     bActionComplete = true;
   bActive = false;
   iFlags &= ~0x6000u;
-  MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_7);
+  MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
 }
 }   // namespace ns_BGSSceneActionNPCResponseDialogue_EndAction
 
@@ -852,7 +852,7 @@ public:
     return (uiFlags >> 5) & 1;
   }
 };
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCharacter *pPlayer_2;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern float appTimer_fDelta;
@@ -917,8 +917,8 @@ public:
 class ModelLoader;
 class PlayerCamera;
 class ExtraSayToTopicInfo;
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const char *sSpeechChallengeFailed_uValue_str;
 extern class ExtraSayToTopicInfo *ExtraDataList_GetSayToExtra(ExtraDataList const *self);
 extern class DialogueItem *AIProcess_GetGreetingInfo(AIProcess *self);
@@ -937,7 +937,7 @@ extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *a
 extern class TESTopicInfo *
 BGSSceneActionNPCResponseDialogue_GetCurrentTopicInfo(BGSSceneActionNPCResponseDialogue const *self,
               class BGSScene *apParentScene);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess *self, class Actor *apActor,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess *self, class Actor *apActor,
                           class TESTopic *apGreetTopic,
                           class TESTopicInfo *apGreetTopicInfo, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
@@ -996,7 +996,7 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
             }
           } else if (sptarget.ptr &&
                      ((actor->nVisFlags & 7) == 7 ||
-                      PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12)) &&
+                      PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) &&
                      Actor_CanHeadTrack(actor, *sptarget.ptr, false) &&
                      QFaceHeadTrackTarget(apParentScene)) {
             if (Actor_ShouldRotateToTrack(actor))
@@ -1013,7 +1013,7 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
           return;
         AIProcess *process = actor->pCurrentProcess;
         if (!actor->IsTalking()) {
-          if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_14, actor))
+          if (ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, actor))
             return;
           if (PlayerCharacter_GetChallengeTestInfo(pPlayer_2) &&
               !TESTopicInfo_GetSuccessLevel(PlayerCharacter_GetChallengeTestInfo(pPlayer_2)))
@@ -1022,10 +1022,10 @@ void BGSSceneActionNPCResponseDialogue::UpdateAction(BGSScene *apParentScene) {
           if (info) {
             pCurrentTopic = info->pTopic;
             iFlags |= 1u << 14;
-            if (process && AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(process, actor, info->pTopic, info,
+            if (process && AIProcess_ProcessGreet_TESTopic(process, actor, info->pTopic, info,
                                          false, false, false, false)) {
-              MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_7, false);
-              MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_7);
+              MenuTopicManager_SetCanSkip(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, false);
+              MenuTopicManager_StartCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
               if (FlagClear(21)) {
                 BGSScene_SetLastSpeakerID(apParentScene, iActorID);
                 BGSScene_SetLastTarget(apParentScene, pPlayer_2);
@@ -1460,7 +1460,7 @@ public:
     }
 };
 
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;              // BGSStoryTeller::pinstanceS
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;              // BGSStoryTeller::pinstanceS
 // The player, held through its smart pointer.
 // Q14: declared as the smart pointer and read through it; as a plain PlayerCharacter* global the player is kept in
 // rdx rather than rax, the response index moves to other registers and the story teller's arguments are set up in
@@ -1514,7 +1514,7 @@ TESTopic* BGSSceneActionNPCResponseDialogue::GetCurrentTopic(BGSScene* apParentS
             // This response answers with the topic of a running quest's info, picked by its subtype keyword when
             // there is one.
             BGSKeyword* pKeyword = pResponseKeywordA[iResponse];
-            pTopic = BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(DIALOGUE_TYPE_TOPIC,
+            pTopic = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_TOPIC,
                 pKeyword ? DIALOGUE_SUBTYPE_CUSTOM : DIALOGUE_SUBTYPE_SCENE, spref, pPlayer_2, 0, 0,
                 pKeyword)->pParentTopic;
         } else {
@@ -1675,7 +1675,7 @@ public:
     }
 };
 
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;              // BGSStoryTeller::pinstanceS
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;              // BGSStoryTeller::pinstanceS
 // The player, held through its smart pointer.
 // Q14: declared as the smart pointer and read through it; as a plain PlayerCharacter* global the player is kept in
 // rdx rather than r8 and the story teller's arguments are set up in another order.
@@ -1727,7 +1727,7 @@ TESTopicInfo* BGSSceneActionNPCResponseDialogue::GetCurrentTopicInfo(BGSScene* a
         if (iFlags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[iResponse]) {
             // This response answers with a running quest topic, picked by its subtype keyword when there is one.
             BGSKeyword* pKeyword = pResponseKeywordA[iResponse];
-            pInfo = BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(DIALOGUE_TYPE_TOPIC,
+            pInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_TOPIC,
                 pKeyword ? DIALOGUE_SUBTYPE_CUSTOM : DIALOGUE_SUBTYPE_SCENE, spref, pPlayer_2, 0, 0, pKeyword);
         } else {
             // Otherwise the response's own topic gives the info that matches the speaker and the player.

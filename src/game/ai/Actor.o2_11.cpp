@@ -1,229 +1,263 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
-#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiPoint3.h"
-#include "NiRefObject.h"
-#include "TESForm.h"
+#include <float.h>
+#include "Setting.h"
+#include <type_traits>
+#include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include <intrin.h>
+#include <stdint.h>
+#include "Actor.h"
+#include "BSFixedString.h"
+#include "BSPathingLocation.h"
+#include "NiPoint3A.h"
 
-// @f4 0x140d79810
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_Actor_InitializeChairBedQuickPosition {
-#define NIPOINT3_SPECIAL_MEMBERS
-extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2;
-namespace DirectX {
-void XMScalarSinCos(float *, float *, float) throw();
-}
-struct RotationMatrix {
-    __m128 m_pEntry[4];
-    static __forceinline RotationMatrix MakeZRotation(float angle) {
-        RotationMatrix matrix;
-        float sine, cosine;
-        DirectX::XMScalarSinCos(&sine, &cosine, -angle);
-        __m128 cs = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(sine));
-        matrix.m_pEntry[0] = cs;
-        matrix.m_pEntry[1] = _mm_mul_ps(_mm_shuffle_ps(cs, cs, 0xe1), DirectX_g_XMNegateX);
-        matrix.m_pEntry[2] = DirectX_g_XMIdentityR2;
-        matrix.m_pEntry[3] = _mm_set_ps(1, 0, 0, 0);
-        return matrix;
-    }
-};
-class NiMatrix3 {
-  public:
-    struct Row {
-        __m128 v;
-        Row &operator=(__m128 rhs) {
-            v = rhs;
-            return *this;
-        }
-        Row &operator=(const Row &rhs) {
-            v = rhs.v;
-            return *this;
-        }
+// @f4 0x140dacfa0
+namespace ns_Actor_StartHover {
+class BGSAction;
+class TESIdleForm;
+class TESConditionItem;
+
+// src: reasoned name for the flight state set after a failed hover action.
+enum FLY_STATE { kFlyStateHovering = 3 };
+
+extern "C" void BSFixedString_ctor(BSFixedString*);
+extern "C" void BSFixedString_dtor(BSFixedString*);
+extern "C" BSFixedString& BSFixedString_operator_assign(BSFixedString*, const BSFixedString&);
+extern "C" unsigned int PathingRequestFlyHover_GetClassType();
+extern const float real_7f7fffff;
+
+// src: PC_PDB_2019 0x14016a990, with the layout from Actor::StopHover.
+class ActionInput {
+public:
+    enum ACTIONPRIORITY { kNormal = 0 };
+
+    struct Data {
+        Data() : value(0.0f) {}
+
+        union {
+            float value;
+            unsigned int equipIndex;
+        };
     };
-    Row m_pEntry[3];
-    bool ToEulerAnglesZXY(float &, float &, float &) const throw();
-    void Set(const RotationMatrix &r) {
-        m_pEntry[0] = r.m_pEntry[0];
-        m_pEntry[1] = r.m_pEntry[1];
-        m_pEntry[2] = r.m_pEntry[2];
-    }
-};
-class NiTransform {
-  public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-    NiTransform() : scale(1.0f) {}
-    NiTransform(const NiPoint3 &offset, float heading) {
-        translate = offset;
-        rotate.Set(RotationMatrix::MakeZRotation(heading));
-        scale = 1.0f;
-    }
-    NiTransform operator*(const NiTransform &) const throw();
-};
-class BSFurnitureMarker {
-  public:
-    NiPoint3 offset;
-    char markerData[12];
-    float heading;
-};
-class TESFurniture {
-  public:
-    const BSFurnitureMarker *GetMarker(unsigned) throw();
-};
-class TESObjectCELL : public TESForm {
-  public:
-    char cellData[0x24];
-    unsigned char cCellState;
-};
-class BSHandleRefObject : public NiRefObject {
-  public:
-    void DecRefCount() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
-            DeleteThis();
-    }
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-  public:
-    struct Methods {
-        void *baseMethods[140];
-        void *(*Get3D)(TESObjectREFR *);
-    };
-    char referenceState[0xb8 - 0x30];
-    TESObjectCELL *pParentCell;
-    char placement[0x20];
-    TESFurniture *pObjectReference;
-    void *Get3D() { return (*reinterpret_cast<Methods **>(this))->Get3D(this); }
-    bool IsPerch() const throw();
-    void GetTransform(NiTransform &) const throw();
-};
-struct HandleEntry {
-    unsigned state;
-    BSHandleRefObject *object;
-};
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct SmartPtr;
-bool ResolveHandle(const unsigned *, SmartPtr &) throw();
-struct SmartPtr {
-    TESObjectREFR *p;
-    __forceinline SmartPtr(const unsigned *ahHandle) throw() : p(0) {
-        ResolveHandle(ahHandle, *this);
-    }
-    ~SmartPtr() throw() {
-        if (p)
-            p->DecRefCount();
-    }
-    void Set(TESObjectREFR *value) throw() {
-        TESObjectREFR *old = p;
-        if (old != value) {
-            if (value)
-                value->IncRefCount();
-            p = value;
-            if (old)
-                old->DecRefCount();
-        }
-    }
+    virtual ~ActionInput();
+
+protected:
+    ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
+
+private:
+    TESObjectREFR* subject;
+    TESObjectREFR* target;
+    BGSAction* action;
+    ACTIONPRIORITY priority;
+    Data data;
 };
 
-inline bool ResolveHandle(const unsigned *ahHandle, SmartPtr &out) throw() {
-    if (*ahHandle) {
-        unsigned index = *ahHandle & 0x1fffff;
-        unsigned age = *ahHandle & 0x3e00000;
-        HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        out.Set(static_cast<TESObjectREFR *>(entry.object));
-        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.p->m_uiRefCount >> 11) != index)
-            out.Set(0);
-    } else
-        out.Set(0);
-    return out.p != 0;
+// src: Actor::StopHover.
+class ActionOutput {
+public:
+    ActionOutput()
+    {
+        BSFixedString_ctor(&animEvent);
+        BSFixedString_ctor(&targetAnimEvent);
+        sequenceType = kNoSequence;
+        idleSequence = nullptr;
+        selectedIdle = nullptr;
+        sequenceIndex = 0;
+    }
+
+    ~ActionOutput()
+    {
+        BSFixedString_dtor(&targetAnimEvent);
+        BSFixedString_dtor(&animEvent);
+    }
+
+    BSFixedString animEvent;
+    BSFixedString targetAnimEvent;
+    enum SequenceType { kNoSequence } sequenceType;
+    TESIdleForm* idleSequence;
+    TESIdleForm* selectedIdle;
+    unsigned int sequenceIndex;
+};
+
+// src: Actor::StopHover.
+class BGSActionData : public ActionInput, public ActionOutput {
+public:
+    virtual ~BGSActionData() {}
+
+protected:
+    BGSActionData(ACTIONPRIORITY priority, TESObjectREFR* subject, BGSAction* action,
+                  TESObjectREFR* target, Data data)
+        : ActionInput(priority, subject, action, target, data), flags(0) {}
+
+private:
+    unsigned int flags;
+};
+
+// src: Actor::StopHover.
+class TESActionData : public BGSActionData {
+public:
+    virtual ~TESActionData() {}
+
+    TESActionData(TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data)
+        : BGSActionData(kNormal, subject, action, target, data) {}
+};
+
+static_assert(sizeof(TESActionData) == 0x60, "TESActionData layout");
+
+class BGSDefaultObjectManager;
+
+// src: PC_PDB_2019 0x14006b2a0.
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+// src: Actor::StopHover, with the start-hover action index inferred from its slot.
+enum DEFAULT_OBJECT { kActionStartHover = 0x4f, kTotalDefaultObjects = 0x18a };
+
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
+public:
+    TESForm* objects[kTotalDefaultObjects];
+};
+
+// src: Actor::StopHover, which uses the same event-name member.
+class TESIdleForm : public TESForm {
+private:
+    // src: Reasoned prefix from the idle condition, child, and event members.
+    TESConditionItem* conditions;
+    uint32_t idleFlags;
+    TESIdleForm** children;
+    TESIdleForm* parent;
+    TESIdleForm* previous;
+    BSFixedString animationFile;
+
+public:
+    BSFixedString eventName;
+};
+
+// src: PC_PDB_2019 0x142503660. The location follows the goal's facing data.
+class BSPathingGoal {
+public:
+    float GetZAngle(const NiPoint3&, float) const;
+
+private:
+    std::aligned_storage<0x10, 8>::type faceTarget;
+
+public:
+    BSPathingLocation destination;
+};
+
+// src: Actor::StopHover for the request hierarchy and intrusive reference count.
+class BSPathingRequest {
+public:
+    virtual ~BSPathingRequest();
+    virtual unsigned int GetType() const;
+
+    mutable long refCount;
+
+private:
+    BSPathingLocation start;
+    float startAngle;
+
+public:
+    BSPathingGoal goal;
+
+private:
+    // The flight request follows the base request's search parameters.
+    std::aligned_storage<0xb8, 8>::type pathSearchData;
+};
+
+// src: RTTI.
+class PathingRequest : public BSPathingRequest {};
+
+// src: RTTI, with the flight request fields from Actor::StopHover.
+class PathingRequestFly : public PathingRequest {
+private:
+    unsigned int conditionSubjectHandle;
+    unsigned int flightFlags;
+};
+
+// src: Actor::StopHover for the adjacent idle field. The start idle and hover
+// position are named for their use in preparing the hover action.
+class PathingRequestFlyHover : public PathingRequestFly {
+public:
+    TESIdleForm* hoverIdle;
+
+private:
+    NiPoint3A hoverOrientation;
+
+public:
+    NiPoint3 hoverPosition;
+};
+
+static_assert(sizeof(BSPathingRequest) == 0x140, "BSPathingRequest layout");
+
+// src: Actor::StopHover, with the policy template from the request signature.
+template <>
+class BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> {
+public:
+    BSTSmartPointer() : pPtr(nullptr) {}
+
+    ~BSTSmartPointer() { Release(pPtr); }
+
+    BSPathingRequest* get() const { return pPtr; }
+    BSPathingRequest* operator->() const { return pPtr; }
+
+private:
+    static void Release(BSPathingRequest* request)
+    {
+        if (request && _InterlockedDecrement(&request->refCount) == 0)
+            delete request;
+    }
+
+    BSPathingRequest* pPtr;
+};
+
+// src: PC_PDB_2019 0x140f21130.
+class ActorMover {
+public:
+    bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>&) const;
+};
+
+// src: PC_PDB_2019 0x140e20fb0.
+class ActorMediator {
+public:
+    bool DoAction(BGSActionData&);
+};
+
+// src: PC_PDB_2019, ActorMediator::pinstanceS.
+extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
+
+extern "C" ActorMover* Actor_GetCurrentActorMover(const Actor*);
+extern "C" bool Actor_SetFlyState(Actor*, FLY_STATE);
+extern "C" void Actor_SetupGraphTweener(Actor*, const NiPoint3&, const NiPoint3&);
+
+// src: PC_PDB_2019 0x140dacfa0, Actor::StartHover.
+extern "C" void Actor_StartHover(Actor* actor)
+{
+    const BGSDefaultObjectManager& defaults = BGSDefaultObjectManager::QInstance();
+    BGSAction* action = reinterpret_cast<BGSAction*>(defaults.objects[kActionStartHover]);
+    TESObjectREFR* subject = actor;
+    TESActionData actionData(subject, action, nullptr, ActionInput::Data());
+
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest;
+    Actor_GetCurrentActorMover(actor)->GetCurrentRequest(sprequest);
+    if (sprequest.get() && sprequest->GetType() == PathingRequestFlyHover_GetClassType()) {
+        PathingRequestFlyHover* hover = static_cast<PathingRequestFlyHover*>(sprequest.get());
+        if (const TESIdleForm* idle = hover->hoverIdle)
+            BSFixedString_operator_assign(&actionData.animEvent, idle->eventName);
+
+        const BSPathingGoal& goal = sprequest->goal;
+        const NiPoint3 targetRotation = {
+            0.0f, 0.0f, goal.GetZAngle(goal.destination.Location, real_7f7fffff)
+        };
+        Actor_SetupGraphTweener(actor, hover->hoverPosition, targetRotation);
+    }
+
+    if (!BSTSingletonSDMBase_pinstanceS_ActorMediator->DoAction(actionData))
+        Actor_SetFlyState(actor, kFlyStateHovering);
 }
-
-struct ObjectRefHandle {
-    unsigned handle;
-    const unsigned *Raw() const { return &handle; }
-    ObjectRefHandle() {}
-    ObjectRefHandle(const ObjectRefHandle &rhs) : handle(rhs.handle) {}
-};
-class AIProcess {
-  public:
-    char processData[0xdf];
-    unsigned char ucProcessLevel;
-    ObjectRefHandle GetOccupiedFurniture() const throw();
-};
-
-extern unsigned AIProcess_GetOccupiedFurnitureMarkerID(AIProcess const *) throw();
-enum QUICK_FURN_INIT { PositionFailed, PositionSucceeded, AwaitingFurniture };
-class ActorState {
-  public:
-    struct Methods {
-        void *stateMethods[36];
-        unsigned (*DoGetSitSleepState)(ActorState *);
-    };
-    Methods *methods;
-};
-class Actor : public TESObjectREFR {
-  public:
-    char magicTarget[0x128 - sizeof(TESObjectREFR)];
-    ActorState actorState;
-    char actorData[0x300 - 0x130];
-    AIProcess *pCurrentProcess;
-    int GetProcessLevel() const { return pCurrentProcess ? pCurrentProcess->ucProcessLevel : -1; }
-    void StopInteractingQuick(bool, bool, bool) throw();
-    bool CanFly() const throw();
-    void ClearPath() throw();
-    QUICK_FURN_INIT InitializeChairBedQuickPosition() throw();
-};
-class TaskQueueInterface {
-  public:
-    void QueueActorSetPosition(Actor *, TESObjectCELL *, const NiPoint3 &, float, bool, bool) throw();
-    void QueueActorSetRotation(Actor &, const NiPoint3 &) throw();
-};
-extern TaskQueueInterface *TaskQueueInterface_pInstance;
-
-// src: PC_PDB_2019 0x140d79810
-QUICK_FURN_INIT Actor::InitializeChairBedQuickPosition() throw() {
-    QUICK_FURN_INIT result = PositionFailed;
-    if (GetProcessLevel() <= 1 && pCurrentProcess) {
-        unsigned state = actorState.methods->DoGetSitSleepState(&actorState);
-        if ((state >= 1 && state <= 3) || (state >= 5 && state <= 7)) {
-            SmartPtr spfurniture(pCurrentProcess->GetOccupiedFurniture().Raw());
-            unsigned markerID = AIProcess_GetOccupiedFurnitureMarkerID(pCurrentProcess);
-            TESObjectREFR *furniture = spfurniture.p;
-            if (furniture) {
-                TESFurniture *base = furniture->pObjectReference;
-                if (furniture->Get3D()) {
-                    if (base) {
-                        const BSFurnitureMarker *marker = base->GetMarker(markerID);
-                        if (marker) {
-                            ClearPath();
-                            NiTransform furnXForm;
-                            furniture->GetTransform(furnXForm);
-                            NiTransform markerXForm(marker->offset, marker->heading);
-                            NiTransform startPointXForm = furnXForm * markerXForm;
-                            float fangleX, fangleY, fangleZ;
-                            startPointXForm.rotate.ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
-                            TaskQueueInterface_pInstance->QueueActorSetPosition(this, pParentCell, startPointXForm.translate,
-                                                                 fangleZ, false, true);
-                            if (CanFly()) {
-                                NiPoint3 rotation(fangleX, fangleY, fangleZ);
-                                TaskQueueInterface_pInstance->QueueActorSetRotation(*this, rotation);
-                            }
-                            result = PositionSucceeded;
-                        }
-                    }
-                } else if (furniture->IsPerch())
-                    result = PositionSucceeded;
-                else if (furniture->pParentCell && furniture->pParentCell->cCellState >= 2)
-                    result = AwaitingFurniture;
-            }
-        } else
-            StopInteractingQuick(true, true, true);
-    }
-    return result;
-}
-}   // namespace ns_Actor_InitializeChairBedQuickPosition
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+}   // namespace ns_Actor_StartHover

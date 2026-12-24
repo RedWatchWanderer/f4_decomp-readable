@@ -1071,9 +1071,9 @@ public:
 
 // The singleton instance pointers and the other .data globals this function reads, through their placeholders because
 // the shared map names none of them; pPlayer below it names.
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS; // BGSDynamicPersistenceManager's instance pointer (src: PDB 1.10.155)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;                 // ProcessLists' instance pointer (src: PDB 1.10.155)
-extern BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spContainerOwner_PlayerCharacter; // spContainerOwner (src: PDB 1.10.155)
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager; // BGSDynamicPersistenceManager's instance pointer (src: PDB 1.10.155)
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;                 // ProcessLists' instance pointer (src: PDB 1.10.155)
+extern BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spContainerOwner; // spContainerOwner (src: PDB 1.10.155)
 extern unsigned int BGSAddToPlayerInventoryEvent_uiIndex;                  // BGSAddToPlayerInventoryEvent::uiIndex (src: PDB 1.10.155)
 extern BGSKeyword* FeaturedItem_DO_pForm;                   // BGSDefaultObject FeaturedItem_DO's pForm (src: PDB 1.10.155)
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -1193,7 +1193,7 @@ class PlayerCamera;
 
 // The PlayerCamera singleton's instance pointer, read at its use through its placeholder because the shared map names
 // none of it (src: PDB 1.10.155: BSTSingletonSDMBase<BSTSDMTraits<PlayerCamera, ...> >::QInstancePtr's pinstanceS).
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PDB 1.10.155 (base TESCamera)
 class PlayerCamera : public TESCamera
@@ -1468,7 +1468,7 @@ bool PlayerCharacter::UseLeftSideDialogueCameras() const
     bool buseLeftSide = false;
     BGSScene* pscene = pPlayer->QSceneAllowsDialogueCamera();
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> spcameraState =
-        BSTSingletonSDMBase_pinstanceS_6->spCurrentState;
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->spCurrentState;
     bhkWorld* pworld = pParentCell ? pParentCell->GetbhkWorld() : 0;
     if (pscene && spcameraState != 0 && spcameraState->uiID == CS_DIALOGUE && pworld)
     {

@@ -7,7 +7,7 @@ namespace ns_WaterNodeAndTangentModifyFunctor_operator_call {
 // src: PC_PDB_2019 0x14255a6a0
 // `anonymous namespace'::WaterNodeAndTangentModifyFunctor::operator()
 
-extern "C" NiPoint3 NiPoint3_ZERO_2;
+extern "C" NiPoint3 NiPoint3_ZERO;
 
 class BSNavmeshMath {
 public:
@@ -67,7 +67,7 @@ bool WaterNodeAndTangentModifyFunctor::operator()(BSPathingNode& arNodeToModify)
         nodeTangent.x = arNodeToModify.Tangent.x;
         nodeTangent.y = arNodeToModify.Tangent.y;
         nodeTangent.z = arNodeToModify.Tangent.z;
-        if (BSNavmeshMath::SnapPointToPlane(nodeTangent, NiPoint3_ZERO_2, *planePoint, nodeTangent.z))
+        if (BSNavmeshMath::SnapPointToPlane(nodeTangent, NiPoint3_ZERO, *planePoint, nodeTangent.z))
         {
             arNodeToModify.Tangent.x = nodeTangent.x;
             arNodeToModify.Tangent.y = nodeTangent.y;

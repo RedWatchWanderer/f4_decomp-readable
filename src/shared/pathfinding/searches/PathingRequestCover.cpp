@@ -17,7 +17,7 @@ struct Point3
     float z;
 };
 
-extern Point3 NiPoint3_ZERO_2;
+extern Point3 NiPoint3_ZERO;
 
 struct RequestFlags
 {
@@ -27,11 +27,11 @@ struct RequestFlags
     uint32_t bits;
 };
 
-class PathingRequest_ctor_void_
+class PathingRequest_ctor_
 {
 public:
-    PathingRequest_ctor_void_();
-    virtual ~PathingRequest_ctor_void_();
+    PathingRequest_ctor_();
+    virtual ~PathingRequest_ctor_();
 
     uint64_t unk08;     // 08
     uint64_t unk10;     // 10
@@ -64,7 +64,7 @@ public:
 };
 
 // src: RTTI (PathingRequestCover)
-class PathingRequestCover : public PathingRequest_ctor_void_
+class PathingRequestCover : public PathingRequest_ctor_
 {
 public:
     PathingRequestCover();
@@ -108,25 +108,25 @@ PathingRequestCover::PathingRequestCover()
     unk15C = 1;
     unk160 = false;
     unk161 = false;
-    point164.x = NiPoint3_ZERO_2.x;
-    point164.y = NiPoint3_ZERO_2.y;
-    point164.z = NiPoint3_ZERO_2.z;
-    point170.x = NiPoint3_ZERO_2.x;
-    point170.y = NiPoint3_ZERO_2.y;
-    point170.z = NiPoint3_ZERO_2.z;
+    point164.x = NiPoint3_ZERO.x;
+    point164.y = NiPoint3_ZERO.y;
+    point164.z = NiPoint3_ZERO.z;
+    point170.x = NiPoint3_ZERO.x;
+    point170.y = NiPoint3_ZERO.y;
+    point170.z = NiPoint3_ZERO.z;
 }
 }   // namespace ns_PathingRequestCover_ctor
 
 // @f4 0x140790e80
 namespace ns_PathingRequestCover_GetType {
 extern int icrc_PathingRequestCover;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestCover_GetType()
 {
     if (icrc_PathingRequestCover == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
     }
     return icrc_PathingRequestCover;
 }
@@ -135,13 +135,13 @@ int PathingRequestCover_GetType()
 // @f4 0x140790ec0
 namespace ns_PathingRequestCover_GetClassType {
 extern int icrc_PathingRequestCover;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestCover_GetClassType()
 {
     if (icrc_PathingRequestCover == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
     }
     return icrc_PathingRequestCover;
 }
@@ -209,8 +209,8 @@ void PathingRequestCover::CopyTo(PathingRequestCover* a_other)
 
 // @f4 0x140790fe0
 namespace ns_PathingCoverLocation_ctor_TESObjectREFR {
-uint64_t BSPathingLocation_ctor_void(uint64_t);
-uint64_t Pathing_GetPathingCell_Pathfind(uint64_t, uint64_t, uint64_t);
+uint64_t BSPathingLocation_ctor(uint64_t);
+uint64_t Pathing_GetPathingCell_TESObjectREFR(uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_72 {
 public:
@@ -219,16 +219,16 @@ public:
 };
 
 extern unsigned char PathingCoverLocation_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_3;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
-    BSPathingLocation_ctor_void((arg1 + 8));
+    BSPathingLocation_ctor((arg1 + 8));
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_3;
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_Pathfind(value3, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_TESObjectREFR(value3, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(arg1 + 0x8, arg2 + 0xd0, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
@@ -244,9 +244,9 @@ uint64_t PathingCoverLocation_ctor_TESObjectREFR(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_PathingCoverLocation_ctor_TESObjectREFR
 
 // @f4 0x140791070
-namespace ns_PathingCoverLocation_ctor_NiPoint3_TESObjectCELL {
-uint64_t BSPathingLocation_ctor_void(uint64_t);
-uint64_t Pathing_GetPathingCell_Pathfind_2(uint64_t, uint64_t, uint64_t);
+namespace ns_PathingCoverLocation_ctor_TESObjectCELL {
+uint64_t BSPathingLocation_ctor(uint64_t);
+uint64_t Pathing_GetPathingCell_TESObjectCELL(uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_77 {
 public:
@@ -255,16 +255,16 @@ public:
 };
 
 extern unsigned char PathingCoverLocation_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_3;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t PathingCoverLocation_ctor_NiPoint3_TESObjectCELL(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t PathingCoverLocation_ctor_TESObjectCELL(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     uint64_t outputValue1;
-    BSPathingLocation_ctor_void((arg1 + 8));
+    BSPathingLocation_ctor((arg1 + 8));
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_3;
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_Pathfind_2(value3, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_TESObjectCELL(value3, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(arg1 + 0x8, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
@@ -277,12 +277,12 @@ uint64_t PathingCoverLocation_ctor_NiPoint3_TESObjectCELL(uint64_t arg1, uint64_
     reinterpret_cast<DispatchInterface_77*>(value7)->Invoke(1);
     return arg1;
 }
-}   // namespace ns_PathingCoverLocation_ctor_NiPoint3_TESObjectCELL
+}   // namespace ns_PathingCoverLocation_ctor_TESObjectCELL
 
 // @f4 0x140791110
-namespace ns_PathingCoverLocation_ctor_NiPoint3_TESWorldSpace {
-uint64_t BSPathingLocation_ctor_void(uint64_t);
-uint64_t Pathing_GetPathingCell_Pathfind_3(uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_PathingCoverLocation_ctor_TESWorldSpace {
+uint64_t BSPathingLocation_ctor(uint64_t);
+uint64_t Pathing_GetPathingCell_NiPoint3_TESWorldSpace(uint64_t, uint64_t, uint64_t, uint64_t);
 uint64_t BSPathingLocation_SetLocationAndCell(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_7a {
 public:
@@ -291,16 +291,16 @@ public:
 };
 
 extern unsigned char PathingCoverLocation_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_3;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
-uint64_t PathingCoverLocation_ctor_NiPoint3_TESWorldSpace(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t PathingCoverLocation_ctor_TESWorldSpace(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     uint64_t outputValue1;
-    BSPathingLocation_ctor_void((arg1 + 8));
+    BSPathingLocation_ctor((arg1 + 8));
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(PathingCoverLocation_vftable);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_3;
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_Pathing;
     outputValue1 = 0;
-    Pathing_GetPathingCell_Pathfind_3(value3, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
+    Pathing_GetPathingCell_NiPoint3_TESWorldSpace(value3, arg2, arg3, reinterpret_cast<uintptr_t>(&outputValue1));
     BSPathingLocation_SetLocationAndCell(arg1 + 0x8, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value7 = outputValue1;
     if (value7 == 0) {
@@ -313,10 +313,10 @@ uint64_t PathingCoverLocation_ctor_NiPoint3_TESWorldSpace(uint64_t arg1, uint64_
     reinterpret_cast<DispatchInterface_7a*>(value7)->Invoke(1);
     return arg1;
 }
-}   // namespace ns_PathingCoverLocation_ctor_NiPoint3_TESWorldSpace
+}   // namespace ns_PathingCoverLocation_ctor_TESWorldSpace
 
 // @f4 0x1407911b0
-namespace ns_PathingCoverLocation_ctor_NiPoint3_BSNavmeshInfo_u_short {
+namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo {
 struct Member8
 {
 	char data[0x8];
@@ -327,16 +327,16 @@ struct Object
 	void** pVtable;
 	Member8 k8;
 };
-void BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(void* apThis);
+void BSPathingLocation_ctor_ushort(void* apThis);
 extern void* PathingCoverLocation_vftable[];
 
-Object* PathingCoverLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(Object* apThis)
+Object* PathingCoverLocation_ctor_BSNavmeshInfo(Object* apThis)
 {
-	BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(&apThis->k8);
+	BSPathingLocation_ctor_ushort(&apThis->k8);
 	apThis->pVtable = PathingCoverLocation_vftable;
 	return apThis;
 }
-}   // namespace ns_PathingCoverLocation_ctor_NiPoint3_BSNavmeshInfo_u_short
+}   // namespace ns_PathingCoverLocation_ctor_BSNavmeshInfo
 
 // @f4 0x1407911e0
 namespace ns_PathingCoverLocation_Read {
@@ -547,7 +547,7 @@ bool Pair::PathingCoverLocation_IsLeftSideClosest(const Point3 *point) const {
 
 // @f4 0x140791570
 namespace ns_PathingCoverLocation_GetKey {
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(void* self, void** out, void* out2);
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(void* self, void** out, void* out2);
 
 struct Cls {
     uint8_t unk00[8];
@@ -565,7 +565,7 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
     uint32_t result = 0;
     void* ptr = nullptr;
     uint16_t word = 0;
-    if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(self->unk08, &ptr, &word)) {
+    if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(self->unk08, &ptr, &word)) {
         uint8_t edi = self->unk61;
         uint32_t ebx = word;
         void** vtbl = *reinterpret_cast<void***>(ptr);
@@ -585,47 +585,47 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
 }   // namespace ns_PathingCoverLocation_GetKey
 
 // @f4 0x1407917b0
-namespace ns_lambda_044198ba_operator_call {
+namespace ns_PathingRequestCover_lambda_044198ba_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_044198ba_operator_call(uint32_t* key, uint64_t* value) {
+bool PathingRequestCover_lambda_044198ba_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_044198ba_operator_call
+}   // namespace ns_PathingRequestCover_lambda_044198ba_operator_call
 
 // @f4 0x140791830
-namespace ns_lambda_e8e31d15_operator_call {
+namespace ns_PathingRequestCover_lambda_e8e31d15_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e8e31d15_operator_call(uint32_t* key, uint64_t* value) {
+bool PathingRequestCover_lambda_e8e31d15_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_e8e31d15_operator_call
+}   // namespace ns_PathingRequestCover_lambda_e8e31d15_operator_call
 
 // @f4 0x1407918c0
-namespace ns_lambda_3a803e76_operator_call {
+namespace ns_PathingRequestCover_lambda_3a803e76_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -633,26 +633,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3a803e76_operator_call(void* context, ManagedObject* const& object)
+bool PathingRequestCover_lambda_3a803e76_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3a803e76_operator_call
+}   // namespace ns_PathingRequestCover_lambda_3a803e76_operator_call
 
 // @f4 0x140791910
-namespace ns_lambda_3a803e76_helper_func_cdecl {
+namespace ns_PathingRequestCover_lambda_3a803e76_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -660,69 +660,69 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3a803e76_helper_func_cdecl(ManagedObject* const& object)
+bool PathingRequestCover_lambda_3a803e76_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3a803e76_helper_func_cdecl
+}   // namespace ns_PathingRequestCover_lambda_3a803e76_helper_func_cdecl
 
 // @f4 0x140791990
-namespace ns_lambda_18cf8fa4_operator_call {
+namespace ns_PathingRequestCover_lambda_18cf8fa4_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_18cf8fa4_operator_call(void*, void** handle)
+bool PathingRequestCover_lambda_18cf8fa4_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_18cf8fa4_operator_call
+}   // namespace ns_PathingRequestCover_lambda_18cf8fa4_operator_call
 
 // @f4 0x1407919b0
-namespace ns_lambda_18cf8fa4_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_18cf8fa4_helper_func_cdecl(void* const& item)
+bool PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_18cf8fa4_helper_func_cdecl
+}   // namespace ns_PathingRequestCover_lambda_18cf8fa4_helper_func_cdecl
 
 // @f4 0x140791a00
 namespace ns_AutoRegisterCreator_ctor_PathingRequestCover {
-extern const unsigned char AutoRegisterFactory_vftable_107[]; // AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover,BSPathingRequest>,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
-extern const unsigned char AutoRegisterCreator_vftable_82[]; // AutoRegisterCreator<PathingRequestCover,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
+extern const unsigned char AutoRegisterFactory_vftable_PathingRequestCover[]; // AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover,BSPathingRequest>,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
+extern const unsigned char AutoRegisterCreator_vftable_PathingRequestCover[]; // AutoRegisterCreator<PathingRequestCover,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::`vftable'  // src: PDB 1.10.155
 
-void* BSTSingletonImplicit_QInstance_QuestPathingRequest();                                  // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingRequest>,64,BSTSingletonImplicit> >::QInstance  // src: PDB 1.10.155
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(void* table, void* key, void** value); // BSTScatterTableBase<...>::SetAtImpl  // src: PDB 1.10.155
+void* BSTSingletonImplicit_QInstance_BSPathingRequest();                                  // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingRequest>,64,BSTSingletonImplicit> >::QInstance  // src: PDB 1.10.155
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(void* table, void* key, void** value); // BSTScatterTableBase<...>::SetAtImpl  // src: PDB 1.10.155
 
 // AutoRegisterCreator<PathingRequestCover,BSTSmartPointerPathingFactoryManager<BSPathingRequest,64> >::AutoRegisterCreator  // src: PDB 1.10.155
 void* AutoRegisterCreator_ctor_PathingRequestCover(void* thisPtr, unsigned int* arIdentifier)
 {
-    *reinterpret_cast<const void**>(thisPtr) = AutoRegisterFactory_vftable_107;
+    *reinterpret_cast<const void**>(thisPtr) = AutoRegisterFactory_vftable_PathingRequestCover;
 
     void* self = thisPtr;
-    void* manager = BSTSingletonImplicit_QInstance_QuestPathingRequest();
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(reinterpret_cast<char*>(manager) + 8, arIdentifier, &self);
+    void* manager = BSTSingletonImplicit_QInstance_BSPathingRequest();
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(reinterpret_cast<char*>(manager) + 8, arIdentifier, &self);
 
-    *reinterpret_cast<const void**>(thisPtr) = AutoRegisterCreator_vftable_82;
+    *reinterpret_cast<const void**>(thisPtr) = AutoRegisterCreator_vftable_PathingRequestCover;
     return thisPtr;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestCover
@@ -751,7 +751,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -761,7 +761,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -775,14 +775,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestCover, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestCover
 
 // @f4 0x140791aa0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover {
-extern const uint8_t AutoRegisterFactory_vftable_107;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_5;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestCover;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestCover;
 
 struct Factory {
     const void* vtable;
@@ -798,11 +798,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(Factory* factory, uint32_t id)
@@ -813,14 +813,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(Factory
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_107;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestCover;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_5;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestCover;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover
@@ -1212,37 +1212,37 @@ void BSPathingStream_Trait_unsigned_char_Write(__int64 a0)
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write
 
 // @f4 0x142a65fe0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover
 
 // @f4 0x142a65ff0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover
 
 // @f4 0x142a66000
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover {
 extern unsigned char EmptyIdentifierSC_PathingRequestCover[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PathingRequestCover, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PathingRequestCover, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PathingRequestCover
 
@@ -1251,7 +1251,7 @@ namespace ns_init_autoRegisterPathingRequestCover {
 extern int icrc_PathingRequestCover;
 extern unsigned char autoRegisterPathingRequestCover[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestCover();
 
@@ -1259,7 +1259,7 @@ void init_autoRegisterPathingRequestCover()
 {
     if (icrc_PathingRequestCover == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestCover, "PathingRequestCover", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(autoRegisterPathingRequestCover, icrc_PathingRequestCover);
     atexit_atonexit(atexit_autoRegisterPathingRequestCover);
@@ -1311,22 +1311,22 @@ void init_bhkConvert_vHk2BSScaleSC_PathingRequestCover()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PathingRequestCover
 
 // @f4 0x142bbe370
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathingRequestCover
 
 // @f4 0x142bbe380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathingRequestCover_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathingRequestCover
 
 // @f4 0x142bbe390
 namespace ns_atexit_autoRegisterPathingRequestCover {

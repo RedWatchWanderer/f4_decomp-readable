@@ -116,10 +116,10 @@ struct ScriptArrayCallbackVTable {
 };
 
 // The function implementation for the anonymous struct member description callback.
-extern "C" const ScriptArrayCallbackVTable std_Func_impl_vftable_210;
+extern "C" const ScriptArrayCallbackVTable std_Func_impl_vftable_lambda_42508bb0;
 
 struct ScriptArrayCallbackImpl2 {
-    ScriptArrayCallbackImpl2(StructVariableDescription desc) : vtable(&std_Func_impl_vftable_210), description(desc) {}
+    ScriptArrayCallbackImpl2(StructVariableDescription desc) : vtable(&std_Func_impl_vftable_lambda_42508bb0), description(desc) {}
     const ScriptArrayCallbackVTable* vtable;
     struct Callable {
         Callable(StructVariableDescription desc) : data(desc) {}

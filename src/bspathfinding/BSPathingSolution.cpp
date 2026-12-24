@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathingSolution in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -8,15 +10,18 @@
 #include <climits>
 #include <float.h>
 #include "NiPoint3.h"
+#include "BSPathingLocation.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray_inst.h"
 #include <atomic>
 #include <cstdint>
 #include "BSScrapArray.h"
-#include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "BSSpinLock.h"
 #include <xlocale>
 
 // @f4 0x14249c410
-namespace ns_BSPathingSolution_ctor_void {
+namespace ns_BSPathingSolution_ctor {
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* pThis);
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* pThis);
 
@@ -66,10 +71,10 @@ BSPathingSolution::BSPathingSolution()
     , bRequestGoalUnused(false)
 {
 }
-}   // namespace ns_BSPathingSolution_ctor_void
+}   // namespace ns_BSPathingSolution_ctor
 
 // @f4 0x14249c480
-namespace ns_BSPathingSolution_ctor_BSPathingSolution {
+namespace ns_BSPathingSolution_ctor_2 {
 void BSTArrayBase_ctor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 
@@ -141,7 +146,7 @@ BSPathingSolution::BSPathingSolution(const BSPathingSolution& arPath)
 {
     arPath.CopyTo(this);
 }
-}   // namespace ns_BSPathingSolution_ctor_BSPathingSolution
+}   // namespace ns_BSPathingSolution_ctor_2
 
 // @f4 0x14249c4f0
 namespace ns_BSPathingSolution_dtor {
@@ -229,7 +234,7 @@ struct Entry
 
 void BSPathingNode_Write(Entry* entry, SaveWriter* writer) throw();
 void BSPathingNode_dtor(Entry* entry) throw();
-void BSPathingStream_Trait_Write_BSPathingSolution(SaveWriter* writer, void* header) throw();
+void BSPathingStream_Trait_Write_BSVirtualPathingNode(SaveWriter* writer, void* header) throw();
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
@@ -272,7 +277,7 @@ struct Owner
 
 void Owner::BSPathingSolution_Write(SaveWriter* writer)
 {
-    BSPathingStream_Trait_Write_BSPathingSolution(writer, &header);
+    BSPathingStream_Trait_Write_BSVirtualPathingNode(writer, &header);
     writer->WriteUInt(value88);
     writer->WriteUInt(value8c);
     uint32_t count = entries.size;
@@ -315,13 +320,13 @@ void Owner::BSPathingSolution_Write(SaveWriter* writer)
 // @f4 0x14249c860
 namespace ns_BSPathingSolution_GetType {
 extern int icrc_BSPathingSolution;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BSPathingSolution_GetType()
 {
     if (icrc_BSPathingSolution == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
     }
     return icrc_BSPathingSolution;
 }
@@ -330,13 +335,13 @@ int BSPathingSolution_GetType()
 // @f4 0x14249c8a0
 namespace ns_BSPathingSolution_GetClassType {
 extern int icrc_BSPathingSolution;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BSPathingSolution_GetClassType()
 {
     if (icrc_BSPathingSolution == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
     }
     return icrc_BSPathingSolution;
 }
@@ -439,25 +444,25 @@ void BSPathingSolution_SetLoadedVirtualNodeIndices(void* self, unsigned int a, u
 }   // namespace ns_BSPathingSolution_SetLoadedVirtualNodeIndices
 
 // @f4 0x14249cba0
-namespace ns_BSPathingSolution_ComputeVirtualPathLength_void {
-// Reasoned: BSPathingSolution_ComputeVirtualPathLength_u_int_u_int over all but the last point (count at 0x80), or 0 with fewer than two.
-struct BSPathingSolution_ComputeVirtualPathLength_void_Path
+namespace ns_BSPathingSolution_ComputeVirtualPathLength {
+// Reasoned: BSPathingSolution_ComputeVirtualPathLength_uint over all but the last point (count at 0x80), or 0 with fewer than two.
+struct BSPathingSolution_ComputeVirtualPathLength_Path
 {
-    float BSPathingSolution_ComputeVirtualPathLength_u_int_u_int(uint32_t first, uint32_t last);
-    float BSPathingSolution_ComputeVirtualPathLength_void();
+    float BSPathingSolution_ComputeVirtualPathLength_uint(uint32_t first, uint32_t last);
+    float BSPathingSolution_ComputeVirtualPathLength();
 
     uint8_t  unk00[0x80];
     uint32_t count; // 0x80
 };
 
-float BSPathingSolution_ComputeVirtualPathLength_void_Path::BSPathingSolution_ComputeVirtualPathLength_void()
+float BSPathingSolution_ComputeVirtualPathLength_Path::BSPathingSolution_ComputeVirtualPathLength()
 {
     uint32_t n = count;
     if (n > 1)
-        return BSPathingSolution_ComputeVirtualPathLength_u_int_u_int(0, n - 1);
+        return BSPathingSolution_ComputeVirtualPathLength_uint(0, n - 1);
     return 0.0f;
 }
-}   // namespace ns_BSPathingSolution_ComputeVirtualPathLength_void
+}   // namespace ns_BSPathingSolution_ComputeVirtualPathLength
 
 // @f4 0x14249d2e0
 namespace ns_BSPathingSolution_ComputeTotalPathLength {
@@ -520,7 +525,7 @@ struct HermiteSegment {
   PathPoint cubic, quadratic, linear, origin, displacement;
   float inversePlanarLengthSquared;
   void BSPathingSpline_ctor();
-  void BSPathingSpline_SetKeys_NiPoint3_NiPoint3_NiPoint3_NiPoint3_bool(const PathPoint &, const PathPoint &, const PathPoint &,
+  void BSPathingSpline_SetKeys_NiPoint3(const PathPoint &, const PathPoint &, const PathPoint &,
                      const PathPoint &, bool);
   float BSPathingSpline_ApproxLength(float start, float end, unsigned steps) const;
 };
@@ -539,7 +544,7 @@ struct Path {
   void setup(HermiteSegment &curve, unsigned index) const {
     const PathKnot &a = *at(index);
     const PathKnot &b = *at(index + 1);
-    curve.BSPathingSpline_SetKeys_NiPoint3_NiPoint3_NiPoint3_NiPoint3_bool(a.position, a.tangent, b.position, b.tangent, false);
+    curve.BSPathingSpline_SetKeys_NiPoint3(a.position, a.tangent, b.position, b.tangent, false);
   }
   float BSPathingSolution_ComputeDistanceBetweenParameters(float start, float end) const;
 };
@@ -583,13 +588,13 @@ public:
     float z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2; // Zero vector.
+extern const NiPoint3 NiPoint3_ZERO; // Zero vector.
 
 class BSPathingSpline {
 public:
     BSPathingSpline()
-        : c3(NiPoint3_ZERO_2), c2(NiPoint3_ZERO_2), c1(NiPoint3_ZERO_2), c0(NiPoint3_ZERO_2),
-          SplineDelta(NiPoint3_ZERO_2), fOneOverDeltaSqrXYLength(FLT_MAX)
+        : c3(NiPoint3_ZERO), c2(NiPoint3_ZERO), c1(NiPoint3_ZERO), c0(NiPoint3_ZERO),
+          SplineDelta(NiPoint3_ZERO), fOneOverDeltaSqrXYLength(FLT_MAX)
     {
     }
 
@@ -694,7 +699,7 @@ struct StackObj80
 };
 
 bool BSPathingSolution_ComputeLocationFromParameter(Object*, float, void*);
-bool BSPathingSolution_FindPointOnPathImpl_BSPathingSolution(Object*, void*, float, float, unsigned char, void*, void*, float);
+bool BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(Object*, void*, float, float, unsigned char, void*, void*, float);
 
 bool BSPathingSolution_FindPointOnPath(Object* apArg1, float apArg2, float apArg3, unsigned char apArg4, void* apArg5, void* apArg6, float apArg7)
 {
@@ -705,7 +710,7 @@ bool BSPathingSolution_FindPointOnPath(Object* apArg1, float apArg2, float apArg
     {
         BSPathingSolution_ComputeLocationFromParameter(apArg1, apArg2, tmp);
         tmp2.m0 = tmp;
-        result = BSPathingSolution_FindPointOnPathImpl_BSPathingSolution(apArg1, &tmp2, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+        result = BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(apArg1, &tmp2, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
     }
     return result;
 }
@@ -724,7 +729,7 @@ struct Segment
 struct Query
 {
     void BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, float a, float halfHeight, float b, bool c, uint64_t d, uint64_t e, float f);
-    void BSPathingSolution_FindPointOnPathImpl_BSPathingSolution_2(const Segment* seg, float b, float a, bool c, uint64_t d, uint64_t e, float f);
+    void BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor(const Segment* seg, float b, float a, bool c, uint64_t d, uint64_t e, float f);
 };
 
 void Query::BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, float a, float halfHeight, float b, bool c, uint64_t d, uint64_t e, float f)
@@ -736,9 +741,89 @@ void Query::BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, floa
     seg.end.x = center->x;
     seg.end.y = center->y;
     seg.end.z = center->z - halfHeight;
-    BSPathingSolution_FindPointOnPathImpl_BSPathingSolution_2(&seg, b, a, c, d, e, f);
+    BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor(&seg, b, a, c, d, e, f);
 }
 }   // namespace ns_BSPathingSolution_FindPointOnPathOnCylinder
+
+// @f4 0x14249e0b0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSPathingSolution_FindTangentOnPath {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class MovementMessage;
+class BSVirtualPathingNode;
+
+class BSPathingNode {
+public:
+  BSPathingLocation Location;
+  MovementMessage *spActionAtNode;
+  NiPoint3 Tangent;
+};
+
+class BSPathingSpline {
+public:
+  NiPoint3 c3, c2, c1, c0, SplineDelta;
+  float fOneOverDeltaSqrXYLength;
+  BSPathingSpline()
+      : c3(NiPoint3::ZERO.x, NiPoint3::ZERO.y, NiPoint3::ZERO.z),
+        c2(NiPoint3::ZERO.x, NiPoint3::ZERO.y, NiPoint3::ZERO.z),
+        c1(NiPoint3::ZERO.x, NiPoint3::ZERO.y, NiPoint3::ZERO.z),
+        c0(NiPoint3::ZERO.x, NiPoint3::ZERO.y, NiPoint3::ZERO.z),
+        SplineDelta(NiPoint3::ZERO.x, NiPoint3::ZERO.y, NiPoint3::ZERO.z),
+        fOneOverDeltaSqrXYLength(FLT_MAX) {}
+  void SetKeys(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
+               const NiPoint3 &, bool);
+  void FindTangentOnSpline(float, NiPoint3 &) const;
+};
+
+class BSPathingSolution : public BSIntrusiveRefCounted {
+public:
+  // The two inline virtual nodes share a 112-byte buffer.
+  BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> > VirtualPathingNodes;
+  int iFirstLoadedVirtualNodeIndex;
+  int iLastLoadedVirtualNodeIndex;
+  BSTArray<BSPathingNode, BSTArrayHeapAllocator> CurrentPathingNodes;
+
+  const BSPathingNode *Nodes() const {
+    return static_cast<const BSPathingNode *>(CurrentPathingNodes.QBuffer());
+  }
+  const BSPathingNode *Begin() const {
+    return CurrentPathingNodes.size ? Nodes() : 0;
+  }
+  bool FindTangentOnPath(float afCurrentParameter, NiPoint3 &arReturnTangent) const;
+};
+
+// src: PC_PDB_2019 0x14249e0b0
+bool BSPathingSolution::FindTangentOnPath(float afCurrentParameter, NiPoint3 &arReturnTangent) const {
+  const int index = static_cast<int>(afCurrentParameter);
+  unsigned count = CurrentPathingNodes.size;
+  const int last = static_cast<int>(count) - 1;
+  if (index < last) {
+    BSPathingSpline spline;
+    const BSPathingNode *nodes = Nodes();
+    const BSPathingNode &start = nodes[static_cast<unsigned>(index)];
+    const BSPathingNode &end = nodes[static_cast<unsigned>(index) + 1];
+    spline.SetKeys(start.Location.Location, start.Tangent,
+                   end.Location.Location, end.Tangent, false);
+    spline.FindTangentOnSpline(afCurrentParameter - static_cast<float>(index), arReturnTangent);
+    return true;
+  }
+
+  const BSPathingNode *tail = CurrentPathingNodes.size ? &Begin()[--count] : 0;
+  if (tail) {
+    arReturnTangent.x = tail->Tangent.x;
+    arReturnTangent.y = tail->Tangent.y;
+    arReturnTangent.z = tail->Tangent.z;
+    if (index == last && !(afCurrentParameter - static_cast<float>(last) >= 0.0001f))
+      return true;
+  }
+  return false;
+}
+}   // namespace ns_BSPathingSolution_FindTangentOnPath
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14249e220
 namespace ns_BSPathingSolution_FindTangentAndAccelerationOnPath {
@@ -746,18 +831,18 @@ __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
 };
 
-extern float NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
+extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 extern const float real_7f7fffff;
 
 class BSPathingSpline {
 public:
     BSPathingSpline()
     {
-        c3.x = NiPoint3_ZERO_2; c3.y = NiPoint3_ZERO_y; c3.z = NiPoint3_ZERO_z;
-        c2.x = NiPoint3_ZERO_2; c2.y = NiPoint3_ZERO_y; c2.z = NiPoint3_ZERO_z;
-        c1.x = NiPoint3_ZERO_2; c1.y = NiPoint3_ZERO_y; c1.z = NiPoint3_ZERO_z;
-        c0.x = NiPoint3_ZERO_2; c0.y = NiPoint3_ZERO_y; c0.z = NiPoint3_ZERO_z;
-        SplineDelta.x = NiPoint3_ZERO_2; SplineDelta.y = NiPoint3_ZERO_y; SplineDelta.z = NiPoint3_ZERO_z;
+        c3.x = NiPoint3_ZERO; c3.y = NiPoint3_ZERO_y; c3.z = NiPoint3_ZERO_z;
+        c2.x = NiPoint3_ZERO; c2.y = NiPoint3_ZERO_y; c2.z = NiPoint3_ZERO_z;
+        c1.x = NiPoint3_ZERO; c1.y = NiPoint3_ZERO_y; c1.z = NiPoint3_ZERO_z;
+        c0.x = NiPoint3_ZERO; c0.y = NiPoint3_ZERO_y; c0.z = NiPoint3_ZERO_z;
+        SplineDelta.x = NiPoint3_ZERO; SplineDelta.y = NiPoint3_ZERO_y; SplineDelta.z = NiPoint3_ZERO_z;
         fOneOverDeltaSqrXYLength = real_7f7fffff;
     }
 
@@ -838,12 +923,12 @@ void BSPathingSolution_FindClosestPointOnPath(unsigned __int64 auiArg0, unsigned
 
 // @f4 0x14249e380
 namespace ns_BSPathingSolution_FindClosestPointOnPathXY {
-void FindClosestXYPointFunctor_NiPoint3_NiPoint3_NiPoint3_NiPoint3_float_float();
+void FindClosestXYPointFunctor();
 void BSPathingSolution_FindClosestPointOnPathImpl(unsigned __int64, void*, unsigned __int64, float, unsigned __int64, unsigned __int64);
 
 void BSPathingSolution_FindClosestPointOnPathXY(unsigned __int64 auiArg0, unsigned __int64 auiArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	BSPathingSolution_FindClosestPointOnPathImpl(auiArg0, FindClosestXYPointFunctor_NiPoint3_NiPoint3_NiPoint3_NiPoint3_float_float, auiArg1, afArg2, auiArg3, auiArg4);
+	BSPathingSolution_FindClosestPointOnPathImpl(auiArg0, FindClosestXYPointFunctor, auiArg1, afArg2, auiArg3, auiArg4);
 }
 }   // namespace ns_BSPathingSolution_FindClosestPointOnPathXY
 
@@ -894,21 +979,21 @@ struct Arg1
 	unsigned char uad;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSTArray_CopyTo_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112(void*, void*);
-void BSTArray_CopyTo_CombatPathBuilder_2(void*, void*);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSTArray_CopyTo_BSVirtualPathingNode(void*, void*);
+void BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(void*, void*);
 
 void BSPathingSolution_CopyTo(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x4a;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x4a;
 	apArg1->u88 = apThis->u88;
 	apArg1->u8c = apThis->u8c;
 	apArg1->uac = (unsigned char)apThis->uac;
 	apArg1->uad = (unsigned char)apThis->uad;
-	BSTArray_CopyTo_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112(&apThis->k8, &apArg1->k8);
-	BSTArray_CopyTo_CombatPathBuilder_2(&apThis->k90, &apArg1->k90);
-	etMemContextS_2 = v0;
+	BSTArray_CopyTo_BSVirtualPathingNode(&apThis->k8, &apArg1->k8);
+	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&apThis->k90, &apArg1->k90);
+	etMemContextS = v0;
 }
 }   // namespace ns_BSPathingSolution_CopyTo
 
@@ -963,8 +1048,8 @@ void BSPathingSolution::TrimPath(const NiPoint3& point)
 }   // namespace ns_BSPathingSolution_TrimPath_NiPoint3
 
 // @f4 0x1424a09a0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSVirtualPathingNode {
-void BSVirtualPathingNode_ctor_BSVirtualPathingNode(void* item, void* ctx);
+namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
+void BSVirtualPathingNode_ctor_2(void* item, void* ctx);
 
 struct ProcessedItem
 {
@@ -983,7 +1068,7 @@ struct ItemContainer
     void* items;     // +8
 };
 
-void BSTArray_ConstructItems_u_int_u_int_BSVirtualPathingNode(ItemContainer* container, uint32_t index, uint32_t count, void* ctx)
+void BSTArray_ConstructItems_BSVirtualPathingNode_112(ItemContainer* container, uint32_t index, uint32_t count, void* ctx)
 {
     char* base = (container->flags & 0x80000000u)
                      ? reinterpret_cast<char*>(container) + 8
@@ -994,15 +1079,15 @@ void BSTArray_ConstructItems_u_int_u_int_BSVirtualPathingNode(ItemContainer* con
         for (size_t i = count; i != 0; --i)
         {
             if (item)
-                BSVirtualPathingNode_ctor_BSVirtualPathingNode(item, ctx);
+                BSVirtualPathingNode_ctor_2(item, ctx);
             ++item;
         }
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSVirtualPathingNode
+}   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112
 
 // @f4 0x1424a0a00
-namespace ns_BSTArray_CopyTo_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
+namespace ns_BSTArray_CopyTo_BSVirtualPathingNode {
 struct BSTArrayBaseAllocSize : BSTArrayBase
 {
     bool BSTArrayBase_SetAllocSize(const IAllocatorFunctor& arFunctor, uint32_t auiCurrentCapacity, uint32_t auiNewCapacity,
@@ -1136,10 +1221,10 @@ bool BSTArray<T, Allocator>::CopyTo(BSTArray<T2, Allocator2>& arDestArray) const
 template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >::CopyTo<
     BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >(
     BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >& arDestArray) const;
-}   // namespace ns_BSTArray_CopyTo_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112
+}   // namespace ns_BSTArray_CopyTo_BSVirtualPathingNode
 
 // @f4 0x1424a1270
-namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSolution {
+namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSpline {
 class BSPathingLocation {
 public:
     NiPoint3 Location;
@@ -1352,10 +1437,10 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
     }
     return bValid;
 }
-}   // namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSolution
+}   // namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSpline
 
 // @f4 0x1424a16b0
-namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSolution_2 {
+namespace ns_BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor {
 class BSPathingLocation {
 public:
     NiPoint3 Location;
@@ -1574,7 +1659,7 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
     }
     return bValid;
 }
-}   // namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSolution_2
+}   // namespace ns_BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor
 
 // @f4 0x1424a2870
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingSolution {
@@ -1595,7 +1680,7 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -1635,7 +1720,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution(HashTable* table, HashEntry* 
                 HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1658,24 +1743,24 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution(HashTable* table, HashEntry* 
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSPathingSolution
 
 // @f4 0x1424a29e0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSPathingSolution {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution {
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_BSPathingSolution(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
 void BSTScatterTableBase_Rehash_BSPathingSolution(char* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSPathingSolution(char* map, unsigned int* key, void* value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution(char* map, unsigned int* key, void* value, bool* inserted)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, *key, 0);
     const unsigned int hash = hashOut;
     while (!BSTScatterTableKernel_SetAt_BSPathingSolution(map, *(void**)(map + 0x618), hash, key, value, inserted))
     {
         BSTScatterTableBase_Rehash_BSPathingSolution(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathingSolution
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution
 
 // @f4 0x1424a2a80
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSPathingNode_BSScrapArrayAllocator {
@@ -1756,7 +1841,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(uint32_t& key, IBSTCreator<BSPathingSolution>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(uint32_t& key, IBSTCreator<BSPathingSolution>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1766,7 +1851,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingSolution();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1781,7 +1866,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<BSPathingSolution>* creator = this;
-        BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(key, creator);
+        BSTSingletonImplicit_QInstance_BSPathingSolution()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(key, creator);
     }
 };
 
@@ -1825,7 +1910,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(uint32_t& key, IBSTCreator<BSPathingSolution>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(uint32_t& key, IBSTCreator<BSPathingSolution>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1835,7 +1920,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingSolution();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1849,14 +1934,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BSPathingSolution, BSPathingSolution >, BSTSmartPointerPathingFactoryManager<BSPathingSolution, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingSolution>* creator = this;
-    BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingSolution()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BSPathingSolution
 
 // @f4 0x1424a2bf0
 namespace ns_AutoRegisterPathing_ctor_BSPathingSolution {
-extern const uint8_t AutoRegisterFactory_vftable_561;
-extern const uint8_t AutoRegisterPathing_vftable_3;
+extern const uint8_t AutoRegisterFactory_vftable_BSPathingSolution;
+extern const uint8_t AutoRegisterPathing_vftable_BSPathingSolution;
 
 struct Factory {
     const void* vtable;
@@ -1872,8 +1957,8 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingSolution();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_BSPathingSolution(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
 void BSTScatterTableBase_Rehash_BSPathingSolution(FactoryManager* manager);
@@ -1887,14 +1972,14 @@ Factory* AutoRegisterPathing_ctor_BSPathingSolution(Factory* factory, uint32_t i
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_561;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_PathingStreamSaveLoadGame()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_BSPathingSolution;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_BSPathingSolution(manager, manager->registry, bucket, &id, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingSolution(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_3;
+    factory->vtable = &AutoRegisterPathing_vftable_BSPathingSolution;
     return factory;
 }
 }   // namespace ns_AutoRegisterPathing_ctor_BSPathingSolution
@@ -1953,11 +2038,11 @@ InitializedOwner* BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_BSPathingSol
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ctor_BSPathingSolution
 
 // @f4 0x1424a2d40
-namespace ns_BSTArray_ctor_BSPathingSolution {
+namespace ns_BSTArray_ctor_SmoothHeights {
 struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
 void BSTArrayBase_ctor(void* child);
 
-InitializedOwner* BSTArray_ctor_BSPathingSolution(InitializedOwner* self)
+InitializedOwner* BSTArray_ctor_SmoothHeights(InitializedOwner* self)
 {
     self->first = nullptr;
     self->second = nullptr;
@@ -1965,7 +2050,7 @@ InitializedOwner* BSTArray_ctor_BSPathingSolution(InitializedOwner* self)
     BSTArrayBase_ctor(&self->childStorage);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_BSPathingSolution
+}   // namespace ns_BSTArray_ctor_SmoothHeights
 
 // @f4 0x1424a2d70
 namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor {
@@ -2117,7 +2202,7 @@ void AllocatorArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathing
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathingSolution
 
 // @f4 0x1424a2f50
-namespace ns_BSTArray_dtor_BSPathingSolution {
+namespace ns_BSTArray_dtor_SmoothHeights {
 // An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
 struct ArrayCount {
     uint32_t size;
@@ -2130,14 +2215,14 @@ struct AllocatorArray {
     uint32_t unknown014;
     ArrayCount count;
 
-    void BSTArray_dtor_BSPathingSolution();
+    void BSTArray_dtor_SmoothHeights();
 };
 
 void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_BSPathingSolution()
+void AllocatorArray::BSTArray_dtor_SmoothHeights()
 {
     if (data) {
         BSScrapArrayAllocator_Deallocate(this);
@@ -2145,7 +2230,7 @@ void AllocatorArray::BSTArray_dtor_BSPathingSolution()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_BSTArray_dtor_BSPathingSolution
+}   // namespace ns_BSTArray_dtor_SmoothHeights
 
 // @f4 0x1424a2f80
 namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_dtor {
@@ -2155,11 +2240,11 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 void BSTArrayBase_dtor(void* member);
 }
 
-struct _1424a2f80_Elem {
+struct Elem {
     uint8_t bytes[56];
 };
 
-struct _SmallArr_1424a2f80 {
+struct SmallArr {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2175,10 +2260,10 @@ struct _SmallArr_1424a2f80 {
 
 // Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
 // src: reasoned name
-void _SmallArr_1424a2f80::Clear() {
+void SmallArr::Clear() {
     if (Data()) {
         uint32_t n = size;
-        _1424a2f80_Elem* p = (_1424a2f80_Elem*)Data();
+        Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             BSVirtualPathingNode_dtor(&p[i]);
         }
@@ -2272,7 +2357,6 @@ IBSTCreator<BSPathingSolution>* AutoRegisterCreator_BSPathingSolution_BSTSmartPo
 // @f4 0x1424a31d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingSolution {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2306,7 +2390,6 @@ void* IBSTCreator<BSPathingSolution>::AutoRegisterFactory_scalar_deleting_dtor_B
 // @f4 0x1424a3220
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_BSPathingSolution {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -2453,7 +2536,7 @@ void NiCamera::BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_BSPathingSolut
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_Clear_BSPathingSolution
 
 // @f4 0x1424a3440
-namespace ns_BSTArray_Clear_BSPathingSolution {
+namespace ns_BSTArray_Clear_SmoothHeights {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -2464,10 +2547,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_BSPathingSolution(bool enable);
+    void BSTArray_Clear_SmoothHeights(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSPathingSolution(bool enable)
+void NiCamera::BSTArray_Clear_SmoothHeights(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -2476,7 +2559,7 @@ void NiCamera::BSTArray_Clear_BSPathingSolution(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSPathingSolution
+}   // namespace ns_BSTArray_Clear_SmoothHeights
 
 // @f4 0x1424a3470
 namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_Clear {
@@ -2485,12 +2568,12 @@ void BSVirtualPathingNode_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 }
 
-struct _Elem_1424a3470 {
+struct Elem {
     uint8_t raw[0x38];
-    ~_Elem_1424a3470() { BSVirtualPathingNode_dtor(this); }
+    ~Elem() { BSVirtualPathingNode_dtor(this); }
 };
 
-struct _SmallArr_1424a3470 {
+struct SmallArr {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2500,13 +2583,13 @@ struct _SmallArr_1424a3470 {
     };
     uint32_t size;
 
-    _Elem_1424a3470* Data() {
-        return local ? (_Elem_1424a3470*)inlineBuf : (_Elem_1424a3470*)heapPtr;
+    Elem* Data() {
+        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
     }
 
-    static __forceinline void DestroyItems(_Elem_1424a3470* p, uint32_t count) {
+    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
         for (size_t i = count; i > 0; --i) {
-            p->~_Elem_1424a3470();
+            p->~Elem();
             ++p;
         }
     }
@@ -2516,10 +2599,10 @@ struct _SmallArr_1424a3470 {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void _SmallArr_1424a3470::ClearElements(bool freeMem) {
+void SmallArr::ClearElements(bool freeMem) {
     if (Data()) {
         uint32_t n = size;
-        _Elem_1424a3470* p = Data();
+        Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
         }
@@ -2536,7 +2619,7 @@ namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ConstructDefaultItems 
 // BSPathingNode (72 bytes)
 struct BSPathingNode {
     // BSPathingNode::BSPathingNode  // src: modding community (Buffout 4 PDB)
-    void BSPathingNode_ctor_void();
+    void BSPathingNode_ctor();
 
     uint8_t bytes[72];
 };
@@ -2553,7 +2636,7 @@ void BSPathingNodeArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t cou
     BSPathingNode* item = &static_cast<BSPathingNode*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->BSPathingNode_ctor_void();
+            item->BSPathingNode_ctor();
         }
         ++item;
     }
@@ -2561,8 +2644,8 @@ void BSPathingNodeArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t cou
 }   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_ConstructDefaultItems
 
 // @f4 0x1424a3550
-namespace ns_BSTArray_ConstructDefaultItems_BSPathingSolution {
-extern "C" void BSVirtualPathingNode_ctor_void(void* self);
+namespace ns_BSTArray_ConstructDefaultItems_BSVirtualPathingNode {
+extern "C" void BSVirtualPathingNode_ctor(void* self);
 
 struct Cls {
     uint32_t flags;
@@ -2570,7 +2653,7 @@ struct Cls {
     void* data;
 };
 
-extern "C" void BSTArray_ConstructDefaultItems_BSPathingSolution(Cls* self, uint32_t index, uint32_t count)
+extern "C" void BSTArray_ConstructDefaultItems_BSVirtualPathingNode(Cls* self, uint32_t index, uint32_t count)
 {
     uint8_t* base;
     if (self->flags & 0x80000000U) {
@@ -2583,21 +2666,16 @@ extern "C" void BSTArray_ConstructDefaultItems_BSPathingSolution(Cls* self, uint
         uint64_t n = count;
         do {
             if (item != nullptr) {
-                BSVirtualPathingNode_ctor_void(item);
+                BSVirtualPathingNode_ctor(item);
             }
             item += 0x38;
         } while (--n);
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_BSPathingSolution
+}   // namespace ns_BSTArray_ConstructDefaultItems_BSVirtualPathingNode
 
 // @f4 0x1424a35d0
 namespace ns_BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2651,7 +2729,7 @@ void BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy(void* unused,
 }   // namespace ns_BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy
 
 // @f4 0x1424a3690
-namespace ns_BSTArray_DestructItems_BSPathingSolution {
+namespace ns_BSTArray_DestructItems_BSVirtualPathingNode {
 struct ElementReference;
 struct ArrayElement
 {
@@ -2677,10 +2755,10 @@ struct ElementArray
         return heapElements;
     }
 
-    void BSTArray_DestructItems_BSPathingSolution(uint32_t firstIndex, uint32_t count);
+    void BSTArray_DestructItems_BSVirtualPathingNode(uint32_t firstIndex, uint32_t count);
 };
 
-void ElementArray::BSTArray_DestructItems_BSPathingSolution(uint32_t firstIndex, uint32_t count)
+void ElementArray::BSTArray_DestructItems_BSVirtualPathingNode(uint32_t firstIndex, uint32_t count)
 {
     ArrayElement* element = Data() + firstIndex;
     if (count)
@@ -2693,11 +2771,11 @@ void ElementArray::BSTArray_DestructItems_BSPathingSolution(uint32_t firstIndex,
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_BSPathingSolution
+}   // namespace ns_BSTArray_DestructItems_BSVirtualPathingNode
 
 // @f4 0x1424a3700
-namespace ns_BSPathingSolution_GetFirstNode_BSPathingSolution {
-struct BSPathingSolution_GetFirstNode_BSPathingSolution_Struct
+namespace ns_BSPathingSolution_GetFirstNode {
+struct BSPathingSolution_GetFirstNode_Struct
 {
     uint8_t unk00[0x90];
     uint64_t unk90;
@@ -2705,7 +2783,7 @@ struct BSPathingSolution_GetFirstNode_BSPathingSolution_Struct
     uint32_t unka0;
 };
 
-extern "C" uint64_t BSPathingSolution_GetFirstNode_BSPathingSolution(BSPathingSolution_GetFirstNode_BSPathingSolution_Struct* self)
+extern "C" uint64_t BSPathingSolution_GetFirstNode(BSPathingSolution_GetFirstNode_Struct* self)
 {
     if (self->unka0 == 0)
     {
@@ -2714,7 +2792,7 @@ extern "C" uint64_t BSPathingSolution_GetFirstNode_BSPathingSolution(BSPathingSo
 
     return self->unk90;
 }
-}   // namespace ns_BSPathingSolution_GetFirstNode_BSPathingSolution
+}   // namespace ns_BSPathingSolution_GetFirstNode
 
 // @f4 0x1424a3720
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution {
@@ -2740,7 +2818,7 @@ BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BS
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution
 
 // @f4 0x1424a3740
-namespace ns_BSPathingSolution_GetLastNode_BSPathingSolution {
+namespace ns_BSPathingSolution_GetLastNode {
 struct Entry {
     uint8_t data[72];
 };
@@ -2759,14 +2837,14 @@ struct Container {
     Array array;
 };
 
-Entry* BSPathingSolution_GetLastNode_BSPathingSolution(Container* container)
+Entry* BSPathingSolution_GetLastNode(Container* container)
 {
     if (container->array.Empty()) {
         return nullptr;
     }
     return container->array.Last();
 }
-}   // namespace ns_BSPathingSolution_GetLastNode_BSPathingSolution
+}   // namespace ns_BSPathingSolution_GetLastNode
 
 // @f4 0x1424a3770
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingSolution {
@@ -2887,7 +2965,7 @@ extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocat
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read
 
 // @f4 0x1424a3990
-namespace ns_BSPathingStream_Trait_Read_BSPathingSolution {
+namespace ns_BSPathingStream_Trait_Read_BSVirtualPathingNode {
 struct Elem38 {
     uint8_t data[0x38];
 };
@@ -2919,7 +2997,7 @@ bool copy_elems_38(BaseV20* self, InlineArr38* a2) {
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Read_BSPathingSolution
+}   // namespace ns_BSPathingStream_Trait_Read_BSVirtualPathingNode
 
 // @f4 0x1424a3a30
 namespace ns_BSPathingStream_Trait_BSPathingNode_Read {
@@ -2948,7 +3026,7 @@ bool BSPathingStream_Trait_BSVirtualPathingNode_Read(char* rcx, char* rdx)
 }   // namespace ns_BSPathingStream_Trait_BSVirtualPathingNode_Read
 
 // @f4 0x1424a3a70
-namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSPathingSolution {
+namespace ns_BSTFactoryManager_RegisterFactory_BSPathingSolution {
 struct Arg;
 
 // An object with a member at +0x08.  src: reasoned name
@@ -2960,22 +3038,22 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSPathingSolution(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_BSPathingSolution(Arg* first, Arg* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSPathingSolution(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_BSPathingSolution(Arg* first, Arg* second)
 {
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(&member, first, &second);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_BSPathingSolution
+}   // namespace ns_BSTFactoryManager_RegisterFactory_BSPathingSolution
 
 // @f4 0x1424a3a90
 namespace ns_BSTScatterTableBase_Rehash_BSPathingSolution {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_BSPathingSolution_2(void* table, void* entries, uint32_t hash, void* entry);
 
 void BSTScatterTableBase_Rehash_BSPathingSolution(void* self)
@@ -3004,7 +3082,7 @@ void BSTScatterTableBase_Rehash_BSPathingSolution(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
+                BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_BSPathingSolution_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
             }
             oldEntries += 0x18;
@@ -3079,7 +3157,7 @@ struct ScatterTable
 };
 
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -3095,7 +3173,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, Scatte
         } else {
             ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -3118,24 +3196,24 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, Scatte
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSPathingSolution_2
 
 // @f4 0x1424a3d60
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2 {
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_BSPathingSolution(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
 void BSTScatterTableBase_Rehash_BSPathingSolution(char* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2(char* a_map, const uint32_t* a_key, void* a_value)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
 	while (!BSTScatterTableKernel_SetAt_BSPathingSolution(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
 		BSTScatterTableBase_Rehash_BSPathingSolution(a_map);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingSolution
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSPathingSolution_2
 
 // @f4 0x1424a3e00
 namespace ns_BSTArray_SetSize_BSPathingSolution {
@@ -3258,8 +3336,8 @@ void BSTArrayBase_dtor(void* base);
 void operator_delete_array(void* ptr);
 }
 
-extern "C" void BSTArray_ConstructDefaultItems_BSPathingSolution(void* arr, uint32_t startIndex, uint32_t count);
-extern "C" void BSTArray_DestructItems_BSPathingSolution(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_ConstructDefaultItems_BSVirtualPathingNode(void* arr, uint32_t startIndex, uint32_t count);
+extern "C" void BSTArray_DestructItems_BSVirtualPathingNode(void* arr, uint32_t startIndex, uint32_t count);
 extern "C" void BSVirtualPathingNode_dtor(void* p);
 
 class SmallAlloc {
@@ -3320,12 +3398,12 @@ bool BSTArraySetSize::SetSize(uint32_t newSize) {
             ok = Reallocate(newSize, size, 0, 0, sizeof(Elem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_BSPathingSolution(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_BSVirtualPathingNode(this, size, newSize - size);
         }
     } else if (newSize < size) {
-        BSTArray_DestructItems_BSPathingSolution(this, newSize, size - newSize);
+        BSTArray_DestructItems_BSVirtualPathingNode(this, newSize, size - newSize);
     } else {
-        BSTArray_ConstructDefaultItems_BSPathingSolution(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_BSVirtualPathingNode(this, size, newSize - size);
     }
     if (ok) {
         size = newSize;
@@ -3407,7 +3485,7 @@ bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(Ou
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write
 
 // @f4 0x1424a4230
-namespace ns_BSPathingStream_Trait_Write_BSPathingSolution {
+namespace ns_BSPathingStream_Trait_Write_BSVirtualPathingNode {
 class BSFixedString;
 class BSPathingStreamWrite {
 public:
@@ -3484,7 +3562,7 @@ bool BSPathingStream::Trait<VirtualNodes>::Write(BSPathingStreamWrite& stream, c
         nodes[i].Write(stream);
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_BSPathingSolution
+}   // namespace ns_BSPathingStream_Trait_Write_BSVirtualPathingNode
 
 // @f4 0x1424a42c0
 namespace ns_BSPathingStream_Trait_BSPathingNode_Write {
@@ -3539,7 +3617,7 @@ void init_DEG_1_BSPathingSolution()
 namespace ns_init_autoRegisterBSPathingSolution {
 extern int icrc_BSPathingSolution;
 extern unsigned char autoRegisterBSPathingSolution[];
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void AutoRegisterPathing_ctor_BSPathingSolution(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterBSPathingSolution();
@@ -3548,7 +3626,7 @@ void init_autoRegisterBSPathingSolution()
 {
     if (icrc_BSPathingSolution == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_BSPathingSolution, "BSPathingSolution", 0, 0);
     }
     AutoRegisterPathing_ctor_BSPathingSolution(autoRegisterBSPathingSolution, icrc_BSPathingSolution);
     atexit_atonexit(atexit_autoRegisterBSPathingSolution);

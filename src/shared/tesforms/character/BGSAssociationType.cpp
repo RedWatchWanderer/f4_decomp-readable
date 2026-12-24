@@ -11,7 +11,7 @@ extern "C" char BGSAssociationType_vftable[];
 extern "C" void TESForm_ctor(void* self);
 
 // Constructs one inline string element.  src: reasoned name
-extern "C" void BSFixedStringCS_ctor_void(void* element);
+extern "C" void BSFixedStringCS_ctor(void* element);
 
 // Finishes initialisation of the association type.  src: reasoned name
 extern "C" void BGSAssociationType_InitializeData(void* self);
@@ -35,7 +35,7 @@ BGSAssociationType* BuildAssociationType(BGSAssociationType* self)
     void** element = &self->strings[0];
     int remaining = 3;
     do {
-        BSFixedStringCS_ctor_void(element);
+        BSFixedStringCS_ctor(element);
         ++element;
     } while (--remaining >= 0);
 
@@ -50,7 +50,7 @@ namespace ns_BGSAssociationType_dtor {
 extern void* BGSAssociationType_vftable[]; // ??_7BGSAssociationType@@6B@
 
 // src: Bethesda's BSFixedString
-struct BSFixedString_14055b080
+struct LocalBSFixedString
 {
     void BSFixedStringCS_dtor(); // destructor
     void* data;
@@ -66,7 +66,7 @@ public:
 
     void**                  vtable;   // 0x00
     uint8_t                 unk08[0x18];
-    BSFixedString_14055b080 names[4]; // 0x20: parent/child titles, male and female
+    LocalBSFixedString names[4]; // 0x20: parent/child titles, male and female
 };
 
 // Destructor.
@@ -74,7 +74,7 @@ void BGSAssociationType::BGSAssociationType_dtor()
 {
     vtable = BGSAssociationType_vftable;
     TESForm_ClearData();
-    BSFixedString_14055b080* name = names + 4;
+    LocalBSFixedString* name = names + 4;
     for (int32_t i = 3; i >= 0; --i)
         (--name)->BSFixedStringCS_dtor();
     TESForm_dtor();
@@ -89,14 +89,14 @@ namespace ns_BGSAssociationType_InitializeData {
 class BSFixedStringCS;
 BSFixedStringCS* BSFixedStringCS_ctor_char(BSFixedStringCS* string, const char* text) throw();          // BSFixedStringCS(const char*) constructor, returns the string
 void BSFixedStringCS_dtor(BSFixedStringCS* string) throw();                                 // ~BSFixedStringCS
-BSFixedStringCS* BSFixedStringCS_operator_assign_BSFixedString_2(BSFixedStringCS* string, const BSFixedStringCS& rhs) throw(); // operator=
+BSFixedStringCS* BSFixedStringCS_operator_assign_2(BSFixedStringCS* string, const BSFixedStringCS& rhs) throw(); // operator=
 
 class BSFixedStringCS
 {
 public:
     BSFixedStringCS() {}
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
-    BSFixedStringCS& operator=(const BSFixedStringCS& rhs) { BSFixedStringCS_operator_assign_BSFixedString_2(this, rhs); return *this; }
+    BSFixedStringCS& operator=(const BSFixedStringCS& rhs) { BSFixedStringCS_operator_assign_2(this, rhs); return *this; }
 
     void* data;
 };
@@ -174,18 +174,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -318,7 +318,7 @@ public:
 struct BSFixedString
 {
     BSFixedString* BSFixedStringCS_ctor_char(const char* string);           // constructor, returns this
-    void BSFixedStringCS_operator_assign_BSFixedString_2(const BSFixedString& other);             // operator=
+    void BSFixedStringCS_operator_assign_2(const BSFixedString& other);             // operator=
     void BSFixedStringCS_dtor();                                       // destructor
 
     const char* m_data;
@@ -354,7 +354,7 @@ bool BGSAssociationType::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -377,7 +377,7 @@ bool BGSAssociationType::Load(TESFile* file)
             char title[0x104];
             file->GetChunkData(title, sizeof(title));
             BSFixedString string;
-            m_maleParentTitle.BSFixedStringCS_operator_assign_BSFixedString_2(*string.BSFixedStringCS_ctor_char(title));
+            m_maleParentTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
             string.BSFixedStringCS_dtor();
             break;
         }
@@ -385,7 +385,7 @@ bool BGSAssociationType::Load(TESFile* file)
             char title[0x104];
             file->GetChunkData(title, sizeof(title));
             BSFixedString string;
-            m_femaleParentTitle.BSFixedStringCS_operator_assign_BSFixedString_2(*string.BSFixedStringCS_ctor_char(title));
+            m_femaleParentTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
             string.BSFixedStringCS_dtor();
             break;
         }
@@ -393,7 +393,7 @@ bool BGSAssociationType::Load(TESFile* file)
             char title[0x104];
             file->GetChunkData(title, sizeof(title));
             BSFixedString string;
-            m_maleChildTitle.BSFixedStringCS_operator_assign_BSFixedString_2(*string.BSFixedStringCS_ctor_char(title));
+            m_maleChildTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
             string.BSFixedStringCS_dtor();
             break;
         }
@@ -401,7 +401,7 @@ bool BGSAssociationType::Load(TESFile* file)
             char title[0x104];
             file->GetChunkData(title, sizeof(title));
             BSFixedString string;
-            m_femaleChildTitle.BSFixedStringCS_operator_assign_BSFixedString_2(*string.BSFixedStringCS_ctor_char(title));
+            m_femaleChildTitle.BSFixedStringCS_operator_assign_2(*string.BSFixedStringCS_ctor_char(title));
             string.BSFixedStringCS_dtor();
             break;
         }

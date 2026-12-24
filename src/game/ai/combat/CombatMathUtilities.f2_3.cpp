@@ -9,7 +9,7 @@
 
 // @f4 0x1408cb860
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3 {
+namespace ns_CombatMathUtilities_CalculateSupport_Capsule {
 // CombatMathUtilities::CalculateSupport(Capsule): GJK support point of a capsule (segment end facing the direction,
 // pushed out by the radius along the unit direction). Builds on earlier contributors' attempts (Normalized helper,
 // endpoint ternary). Q14: the length sum is written y*y + x*x + z*z (gives the game's x*x-first register order under
@@ -66,12 +66,12 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
   return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 }
-}   // namespace ns_CombatMathUtilities_CalculateSupport_CombatMathUtilities_Capsule_NiPoint3
+}   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408da9a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_58 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<Capsule>>,Point> 0x1408da9a0: GJK distance between a
 // twice swept capsule and a point. Built under /fp:fast. Port of an earlier contributor's near miss for
 // <SweptShape<Capsule>,Point> (0x1408f8170: Capsule twin, CopyPoint false branch) and of the matched
@@ -293,12 +293,12 @@ float CalculateDistance(const SweptShape<SweptShape<Capsule> > &arShape1, const 
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_58
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408ded00
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_77 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<Cone>>,Point>: GJK distance between a twice swept cone and a point.
 // Builds on earlier contributors' GJK recipes for this file (Box/AABB, Cone/AABB, Cone/Capsule, SweptShape<AABB>/Box):
 // noalias UpdateClosestPoint declaration, support results named before subtracting. Length here is sqrtf(Dot(a, a)).
@@ -492,12 +492,12 @@ float CalculateDistance(const SweptShape<SweptShape<Cone> > &arShape1, const Poi
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_77
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408e2fa0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_96 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<HalfSpace>>,Point>: GJK distance between a twice swept half space and a point.
 // Builds on earlier contributors' GJK recipes for this file (Box/AABB, Cone/AABB, Cone/Capsule, SweptShape<AABB>/Box):
 // noalias UpdateClosestPoint declaration, support results named before subtracting. Length here is sqrtf(Dot(a, a)).
@@ -688,12 +688,12 @@ float CalculateDistance(const SweptShape<SweptShape<HalfSpace> > &arShape1, cons
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_96
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_HalfSpace_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408e7240
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_115 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_3 {
 // CombatMathUtilities::CalculateDistance<SweptShape<SweptShape<Point>>,Point> 0x1408e7240: GJK distance between a twice
 // swept point and a point. Built under /fp:fast; the tolerance is a named constant so it stays a memory operand.
 // Builds on earlier contributors' attempts of 2026-12-04 (best_1/best_2: both supports inlined, the swept support
@@ -881,12 +881,12 @@ float CalculateDistance(const SweptShape<SweptShape<Point> > &arShape1, const Po
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_115
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_3
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408ee1e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_147 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_5 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,SweptShape<Point> >: GJK distance.
 // Port of the matched SweptShape<AABB>,AABB (0x1408ee6b0); the first push calls the support difference
 // CalculateSupport<SweptShape<AABB>,SweptShape<Point> > (0x14092e180) out of line; the loop inlines both supports.
@@ -1071,12 +1071,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const SweptShape<Point
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_147
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_5
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408ee6b0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_148 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,AABB>: GJK distance.
 // Builds on the Cone/AABB and Box/AABB recipes by earlier contributors (noalias UpdateClosestPoint declaration,
 // both support results named before subtracting) and the SweptShape<AABB>/Box near miss.
@@ -1231,12 +1231,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const AABB &arShape2) 
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_148
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408eebc0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_149 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Box>: GJK distance.
 // Builds on the Cone/AABB and Box/AABB recipes by earlier contributors (noalias UpdateClosestPoint declaration,
 // both support results named before subtracting).
@@ -1435,12 +1435,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_149
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Box_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408ef0c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_150 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Capsule>: GJK distance. Built under /fp:fast.
 // Builds on an earlier contributor's exact-size near miss of 2026-12-04 (best_1, one swapped load pair left); the
 // final change is the CopyPoint form of the loop-site translation add below.
@@ -1649,12 +1649,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Capsule &arShape
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_150
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Capsule_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408ef6a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_151 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Cone>: GJK distance.
 // Port of the SweptShape<AABB>,Box match at 0x1408eebc0 (same layout; Cone support called out of line at both sites).
 // Builds on the Cone/AABB and Box/AABB recipes by earlier contributors (noalias UpdateClosestPoint declaration,
@@ -1854,12 +1854,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Cone &arShape2) 
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_151
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Cone_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408efba0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_152 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,HalfSpace>: GJK distance.
 // Port of the SweptShape<AABB>,Box match at 0x1408eebc0 (same layout; HalfSpace support called out of line at both sites).
 // Builds on the Cone/AABB and Box/AABB recipes by earlier contributors (noalias UpdateClosestPoint declaration,
@@ -2059,12 +2059,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const HalfSpace &arSha
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_152
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_HalfSpace_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408f00a0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_153 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<AABB>,Point>: GJK distance.
 // Builds on the Cone/AABB and Box/AABB recipes by earlier contributors (noalias UpdateClosestPoint declaration,
 // both support results named before subtracting) and the SweptShape<AABB>/Box near miss.
@@ -2239,12 +2239,12 @@ float CalculateDistance(const SweptShape<AABB> &arShape1, const Point &arShape2)
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_153
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_AABB_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408f4290
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_172 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Box>,Point>: GJK distance between a swept box and a point.
 // Builds on earlier contributors' GJK recipes for this file (Box/AABB, Cone/AABB, Cone/Capsule, SweptShape<AABB>/Box):
 // noalias UpdateClosestPoint declaration, support results named before subtracting. Length here is sqrtf(Dot(a, a)).
@@ -2426,12 +2426,12 @@ float CalculateDistance(const SweptShape<Box> &arShape1, const Point &arShape2) 
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_172
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Box_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408f8170
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_190 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Capsule>,Point>: GJK distance between a swept capsule and a point.
 // Port of the matched CalculateDistance<AABB,Capsule> (0x1409084f0) and <Cone,Capsule> by earlier contributors
 // (noalias UpdateClosestPoint, support results named, Capsule support inlined in the loop via a __forceinline twin,
@@ -2655,12 +2655,12 @@ float CalculateDistance(const SweptShape<Capsule> &arShape1, const Point &arShap
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_190
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Capsule_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408fc490
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_209 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Cone>,Point>: GJK distance between a swept cone and a point.
 // Builds on earlier contributors' GJK recipes for this file (Box/AABB, Cone/AABB, Cone/Capsule, SweptShape<AABB>/Box):
 // noalias UpdateClosestPoint declaration, support results named before subtracting. Length here is sqrtf(Dot(a, a)).
@@ -2847,12 +2847,12 @@ float CalculateDistance(const SweptShape<Cone> &arShape1, const Point &arShape2)
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_209
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Cone_Point_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140903800
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_242 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,AABB> 0x140903800 (from the matched HalfSpace/AABB siblings).
 // Under /fp:fast. Both supports inline; the tolerance is a named constant so it stays a memory operand.
 // Builds on an earlier contributor's best attempt of 2026-12-04 (3 rows); the loop-site twin and the while-loop
@@ -3028,12 +3028,12 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const AABB &arShape2)
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_242
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_AABB_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140903c90
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_243 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,Box>: GJK distance between a swept point and an oriented box.
 // Builds on earlier contributors' work on this family: the CalculateDistance<Box,AABB> recipe (__declspec(noalias)
 // on the UpdateClosestPoint declaration, support bodies in the same file) and this function's exact-size near miss
@@ -3209,12 +3209,12 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Box &arShape2) 
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_243
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Box_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409040f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_244 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,Capsule> 0x1409040f0: GJK distance between a swept point and a
 // capsule. Built under /fp:fast. Builds on an earlier contributor's best_1 of 2026-12-04 (pair support out of line for
 // the first push, __forceinline Capsule twin in the loop, noalias UpdateClosestPoint) and on the matched
@@ -3408,12 +3408,12 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Capsule &arShap
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_244
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Capsule_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140904620
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_245 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,Cone>: GJK distance between a swept point and a cone.
 // Builds on earlier contributors' work on this family: the CalculateDistance<Box,AABB> recipe (__declspec(noalias)
 // on the UpdateClosestPoint declaration, support bodies in the same file), the matched CalculateSupport(Cone) body
@@ -3614,12 +3614,12 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const Cone &arShape2)
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_245
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_Cone_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140904a80
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_246 {
+namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6 {
 // CombatMathUtilities::CalculateDistance<SweptShape<Point>,HalfSpace>: GJK distance between a swept point and a half space.
 // Builds on another contributor's exact-size near miss of 2026-12-04 (only the callee-saved register of arShape1 and
 // of the loop counter were swapped) and on the matched <SweptShape<Point>,Box> sibling. Built with /fp:fast.
@@ -3780,12 +3780,12 @@ float CalculateDistance(const SweptShape<Point> &arShape1, const HalfSpace &arSh
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_246
+}   // namespace ns_CombatMathUtilities_CalculateDistance_SweptShape_Point_HalfSpace_6
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140907c40
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_260 {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2 {
 // CombatMathUtilities::CalculateDistance<AABB,SweptShape<Point> >: GJK distance.
 // Port of the matched SweptShape<AABB>,SweptShape<Point> (0x1408ee1e0); the first push calls the support difference
 // CalculateSupport<AABB,SweptShape<Point> > (0x140939700) out of line; the loop inlines both supports.
@@ -3959,12 +3959,12 @@ float CalculateDistance(const AABB &arShape1, const SweptShape<Point> &arShape2)
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_260
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_SweptShape_Point_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409080c0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_Box {
 // CombatMathUtilities::CalculateDistance<AABB,Box> 0x1409080c0
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -4118,12 +4118,12 @@ float CalculateDistance(const AABB &arShape1, const Box &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Box
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409084f0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Capsule {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_Capsule {
 // CombatMathUtilities::CalculateDistance<AABB,Capsule>: GJK distance between a box and a capsule.
 // Port of the matched CalculateDistance<Cone,Capsule> by an earlier contributor (noalias UpdateClosestPoint, both
 // support results named, Capsule support inlined in the loop via a __forceinline twin, Q14). The first push calls
@@ -4320,12 +4320,12 @@ float CalculateDistance(const AABB &arShape1, const Capsule &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Capsule
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409089e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_Cone {
 // CombatMathUtilities::CalculateDistance<AABB,Cone> 0x1409089e0
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -4479,12 +4479,12 @@ float CalculateDistance(const AABB &arShape1, const Cone &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_Cone
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140908e10
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CalculateDistance_AABB_HalfSpace {
 // CombatMathUtilities::CalculateDistance<AABB,HalfSpace> 0x140908e10
 #define NIPOINT3_SPECIAL_MEMBERS
 
@@ -4638,12 +4638,12 @@ float CalculateDistance(const AABB &arShape1, const HalfSpace &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_AABB_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CalculateDistance_AABB_HalfSpace
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14090c420
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_AABB {
 // 0x14090c420 CombatMathUtilities::CalculateDistance<Box,AABB> -- CHECKPOINT (worker 6, H086, kit 2026-12-03.2)
 // f4check MATCH (/fp:fast) with: UpdateClosestPoint 0x1408cc960 as a plain DECLARATION with __declspec(noalias)
 // (allowed since 2026-12-03; replaces the old stand-in body) + CalculateSupport(Box) 0x1408cbc50 BODY in the TU.
@@ -4805,12 +4805,12 @@ float CalculateDistance(const Box &arShape1, const AABB &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14090c880
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Capsule {
+namespace ns_CombatMathUtilities_CalculateDistance_Box_Capsule {
 // CombatMathUtilities::CalculateDistance<Box,Capsule>: GJK distance between an oriented box and a capsule.
 // Builds on an earlier contributor's CalculateDistance<Box,AABB> recipe (noalias UpdateClosestPoint declaration +
 // the support functions' bodies in the same file, as the game built CombatMathUtilities.cpp whole) and on the
@@ -5039,12 +5039,12 @@ float CalculateDistance(const Box &arShape1, const Capsule &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Box_CombatMathUtilities_Capsule
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Box_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14090fc10
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_285 {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2 {
 // CombatMathUtilities::CalculateDistance<Capsule,SweptShape<Point>>: GJK distance between a capsule and a swept point.
 // Port of the matched CalculateDistance<AABB,Capsule> (0x1409084f0) and <Cone,Capsule> by earlier contributors
 // (noalias UpdateClosestPoint, support results named, Capsule support inlined in the loop via a __forceinline twin,
@@ -5251,12 +5251,12 @@ float CalculateDistance(const Capsule &arShape1, const SweptShape<Point> &arShap
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_285
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_SweptShape_Point_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140910140
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CalculateDistance_Capsule_AABB {
 // CombatMathUtilities::CalculateDistance<Capsule,AABB>: GJK distance between a capsule and a box.
 // Port of the matched CalculateDistance<AABB,Capsule> (0x1409084f0) and <Cone,Capsule> by earlier contributors
 // (noalias UpdateClosestPoint, support results named, Capsule support inlined in the loop via a __forceinline twin,
@@ -5458,12 +5458,12 @@ float CalculateDistance(const Capsule &arShape1, const AABB &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Capsule_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Capsule_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140914750
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_AABB {
 // CombatMathUtilities::CalculateDistance<Cone,AABB>: GJK distance between a cone and an AABB (twin of the Box version).
 // Builds on an earlier contributor's CalculateDistance<Box,AABB> recipe (noalias UpdateClosestPoint declaration +
 // the support function's body in the same file, as the game built CombatMathUtilities.cpp whole).
@@ -5644,12 +5644,12 @@ float CalculateDistance(const Cone &arShape1, const AABB &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140914fe0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Capsule {
+namespace ns_CombatMathUtilities_CalculateDistance_Cone_Capsule {
 // CombatMathUtilities::CalculateDistance<Cone,Capsule>: GJK distance between a cone and a capsule.
 // Builds on an earlier contributor's CalculateDistance<Box,AABB> recipe (noalias UpdateClosestPoint declaration +
 // the support functions' bodies in the same file, as the game built CombatMathUtilities.cpp whole) and on the
@@ -5871,12 +5871,12 @@ float CalculateDistance(const Cone &arShape1, const Capsule &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Cone_CombatMathUtilities_Capsule
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Cone_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140918b50
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_AABB {
 // CombatMathUtilities::CalculateDistance<HalfSpace,AABB> 0x140918b50, ported from the Box twin 0x14090c420.
 // Under /fp:fast. CalculateSupport(HalfSpace) 0x1408cbe90 is only declared; Support2 copies the direction
 // into locals before the out-of-line call so the negated direction stays in registers (loop body), while the
@@ -6029,12 +6029,12 @@ float CalculateDistance(const HalfSpace &arShape1, const AABB &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_AABB
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1409193e0
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_Capsule {
+namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Capsule {
 // CombatMathUtilities::CalculateDistance<HalfSpace,Capsule> 0x1409193e0, ported from the verified Cone/Capsule twin
 // 0x140914fe0. CalculateSupport(HalfSpace) 0x1408cbe90 is declared __declspec(noalias) (Q14: lets the direction stay in
 // registers across the call); the loop support copies the direction into locals before the call and negates after it.
@@ -6237,12 +6237,12 @@ float CalculateDistance(const HalfSpace &arShape1, const Capsule &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_HalfSpace_CombatMathUtilities_Capsule
+}   // namespace ns_CombatMathUtilities_CalculateDistance_HalfSpace_Capsule
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140919d70
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Point_CombatMathUtilities_Point {
+namespace ns_CombatMathUtilities_CalculateDistance_Point {
 // CombatMathUtilities::CalculateDistance<Point,Point> 0x140919d70 (from the matched HalfSpace/AABB siblings).
 // Under /fp:fast. Both supports inline; the tolerance is a named constant so it stays a memory operand.
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -6409,12 +6409,12 @@ float CalculateDistance(const Point &arShape1, const Point &arShape2) {
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_Point_CombatMathUtilities_Point
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14091ca40
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_324 {
+namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_2 {
 // CombatMathUtilities::CalculateDistance<Point,SweptShape<Point>> 0x14091ca40 (from the matched HalfSpace/AABB siblings).
 // Under /fp:fast. Both supports inline; the tolerance is a named constant so it stays a memory operand.
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -6590,378 +6590,5 @@ float CalculateDistance(const Point &arShape1, const SweptShape<Point> &arShape2
 }
 
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CalculateDistance_CombatMathUtilities_324
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
-
-// @f4 0x140949b60
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_61 {
-// CombatMathUtilities::CheckIntersection<SweptShape<SweptShape<Capsule>>,Point>: GJK intersection test.
-// Port of the CheckIntersection<Capsule,Sphere> near miss (itself from an earlier contributor's exact-size attempt of
-// 2026-11-27) with the swept support recipe. Q14: __forceinline loop twins (SupportLoop); throw() on externs.
-#define NIPOINT3_SPECIAL_MEMBERS
-
-inline NiPoint3 CopyPoint(const NiPoint3 &a) { return NiPoint3(a.x, a.y, a.z); }
-inline float Dot(const NiPoint3 &a, const NiPoint3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-inline NiPoint3 operator*(const NiPoint3 &a, float scale) {
-  NiPoint3 p(a.x, a.y, a.z);
-  p.x *= scale;
-  p.y *= scale;
-  p.z *= scale;
-  return p;
-}
-inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) {
-  NiPoint3 result(a.x, a.y, a.z);
-  result.x -= b.x;
-  result.y -= b.y;
-  result.z -= b.z;
-  return result;
-}
-inline NiPoint3 operator-(const NiPoint3 &a) { return NiPoint3(-a.x, -a.y, -a.z); }
-// Capsule-support unitize: x is divided by the length, y and z use the reciprocal (under /fp:fast the game
-// copies the reciprocal for the x product).
-inline void UnitizeC(NiPoint3 &a) {
-  float length = sqrtf(Dot(a, a));
-  if (length > 0.000001f) {
-    const float inverse = 1.0f / length;
-    a.x /= length;
-    a.y *= inverse;
-    a.z *= inverse;
-  } else {
-    a.x = 0.0f;
-    a.y = 0.0f;
-    a.z = 0.0f;
-  }
-}
-inline void Unitize(NiPoint3 &a) {
-  float length = sqrtf(Dot(a, a));
-  if (length > 0.000001f) {
-    const float inverse = 1.0f / length;
-    a.x *= inverse;
-    a.y *= inverse;
-    a.z *= inverse;
-  } else {
-    a.x = 0.0f;
-    a.y = 0.0f;
-    a.z = 0.0f;
-  }
-}
-
-namespace CombatMathUtilities {
-template <class T> class ShapeT {
-public:
-  unsigned int shapeType;
-};
-class Point : public ShapeT<Point> {
-public:
-  NiPoint3 m_Point;
-};
-template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-  T mShape;
-  NiPoint3 Translation;
-};
-inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
-inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.m_Point; }
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit = CopyPoint(d);
-  UnitizeC(unit);
-  return (Dot(unit, c.segment.direction) > 0.0f ? c.segment.End()
-                                               : NiPoint3(c.segment.start.x, c.segment.start.y, c.segment.start.z)) +
-         unit * c.radius;
-}
-
-static __forceinline NiPoint3 SupportLoop(const Capsule &c, const NiPoint3 &d) { return Support(c, d); }
-__forceinline float DotS(const NiPoint3 &a, const NiPoint3 &b) { float fY = a.y * b.y; return a.x * b.x + fY + a.z * b.z; }
-template <class T> __forceinline NiPoint3 SupportLoop(const SweptShape<T> &arShape, const NiPoint3 &arDirection) {
-  NiPoint3 kSupport = SupportLoop(arShape.mShape, arDirection);
-  const NiPoint3 &kT = arShape.Translation;
-  if (DotS(arDirection, kT) > 0.0f)
-    kSupport += kT;
-  return kSupport;
-}
-
-extern NiPoint3 CalculateSupport(const SweptShape<SweptShape<Capsule> > &, const Point &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140949b60
-bool CheckIntersection<SweptShape<SweptShape<Capsule> >, Point>(const SweptShape<SweptShape<Capsule> > &arShape1,
-                                     const Point &arShape2) {
-  Simplex simplex;
-  simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = SupportLoop(arShape1, dir);
-    NiPoint3 opposite = CalculateSupport(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(Dot(simplex.Back(), dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_61
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
-
-// @f4 0x140972f50
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_291 {
-// CombatMathUtilities::CheckIntersection<Capsule,SweptShape<Point>>: GJK intersection test (capsule vs swept point).
-// Port of the CheckIntersection<Capsule,Sphere> near miss (itself from an earlier contributor's exact-size attempt of
-// 2026-11-27) with the swept support recipe of the CombatMath family. Q14: __forceinline loop twin; throw() on externs.
-#define NIPOINT3_SPECIAL_MEMBERS
-
-inline NiPoint3 CopyPoint(const NiPoint3 &a) { return NiPoint3(a.x, a.y, a.z); }
-inline float Dot(const NiPoint3 &a, const NiPoint3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-inline NiPoint3 operator*(const NiPoint3 &a, float scale) {
-  NiPoint3 p(a.x, a.y, a.z);
-  p.x *= scale;
-  p.y *= scale;
-  p.z *= scale;
-  return p;
-}
-inline NiPoint3 operator+(const NiPoint3 &a, const NiPoint3 &b) { return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline NiPoint3 operator-(const NiPoint3 &a, const NiPoint3 &b) {
-  NiPoint3 result(a.x, a.y, a.z);
-  result.x -= b.x;
-  result.y -= b.y;
-  result.z -= b.z;
-  return result;
-}
-inline NiPoint3 operator-(const NiPoint3 &a) { return NiPoint3(-a.x, -a.y, -a.z); }
-// Capsule-support unitize: x is divided by the length, y and z use the reciprocal (under /fp:fast the game
-// copies the reciprocal for the x product).
-inline void UnitizeC(NiPoint3 &a) {
-  float length = sqrtf(Dot(a, a));
-  if (length > 0.000001f) {
-    const float inverse = 1.0f / length;
-    a.x /= length;
-    a.y *= inverse;
-    a.z *= inverse;
-  } else {
-    a.x = 0.0f;
-    a.y = 0.0f;
-    a.z = 0.0f;
-  }
-}
-inline void Unitize(NiPoint3 &a) {
-  float length = sqrtf(Dot(a, a));
-  if (length > 0.000001f) {
-    const float inverse = 1.0f / length;
-    a.x *= inverse;
-    a.y *= inverse;
-    a.z *= inverse;
-  } else {
-    a.x = 0.0f;
-    a.y = 0.0f;
-    a.z = 0.0f;
-  }
-}
-
-namespace CombatMathUtilities {
-template <class T> class ShapeT {
-public:
-  unsigned int shapeType;
-};
-class Point : public ShapeT<Point> {
-public:
-  NiPoint3 Position;
-};
-template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
-public:
-  T mShape;
-  NiPoint3 Translation;
-};
-inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
-inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.Position; }
-template <class T> inline NiPoint3 CalculateSupport(const SweptShape<T> &arShape, const NiPoint3 &arDirection) {
-  NiPoint3 kSupport = CalculateSupport(arShape.mShape, arDirection);
-  const NiPoint3 &kT = arShape.Translation;
-  if (Dot(arDirection, kT) > 0.0f)
-    kSupport += kT;
-  return kSupport;
-}
-
-class Capsule {
-public:
-  unsigned int shapeType;
-  struct LineSegment {
-    NiPoint3 start, direction;
-    float lengthSquared;
-    const NiPoint3 &Start() const { return start; }
-    NiPoint3 End() const { return start + direction; }
-  } segment;
-  float radius;
-};
-} // namespace CombatMathUtilities
-
-class SmallAllocator48 {
-public:
-  unsigned int capacity : 31;
-  unsigned int local : 1;
-  union {
-    void *heap;
-    unsigned char buffer[48];
-  };
-  void *GetData() { return local ? buffer : heap; }
-  SmallAllocator48() {
-    capacity = 0;
-    local = 1;
-  }
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator48 *) throw();
-extern const void *BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
-extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
-
-extern unsigned BSTArrayBase_AddUninitialized(BSTArrayBase *, BSTArrayBase::IAllocatorFunctor &,
-                              unsigned, unsigned) throw();
-struct SimplexFunctor {
-  const void *const *vtable;
-  SmallAllocator48 *allocator;
-};
-
-class Simplex : public SmallAllocator48, public BSTArrayBase {
-public:
-  Simplex() { BSTArrayBase_ctor(this); }
-  ~Simplex() {
-    if (GetData()) {
-      BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-      size = 0;
-    }
-    BSTArrayBase_dtor(this);
-  }
-  void Push(const NiPoint3 &p) {
-    SimplexFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = this;
-    unsigned int index = BSTArrayBase_AddUninitialized(
-        this, reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor),
-        capacity, 12);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    new (static_cast<NiPoint3 *>(GetData()) + index) NiPoint3(p);
-  }
-  NiPoint3 &Back() { return static_cast<NiPoint3 *>(GetData())[size - 1]; }
-};
-
-extern bool CombatMathUtilities_UpdateSimplex(Simplex &arSimplex, NiPoint3 &arDirection) throw();
-extern NiPoint3 NiPoint3_UNIT_X;
-
-namespace CombatMathUtilities {
-static __forceinline NiPoint3 Support(const Capsule &c, const NiPoint3 &d) {
-  NiPoint3 unit = CopyPoint(d);
-  UnitizeC(unit);
-  const NiPoint3 &kAxis = c.segment.direction;
-  return (Dot(unit, kAxis) > 0.0f ? c.segment.start + c.segment.direction : NiPoint3(c.segment.start.x, c.segment.start.y, c.segment.start.z)) + unit * c.radius;
-}
-
-extern NiPoint3 CalculateSupport(const Capsule &, const SweptShape<Point> &, const NiPoint3 &) throw();
-
-template <class A, class B> bool CheckIntersection(const A &, const B &);
-
-template <>
-// src: PC_PDB_2019 0x140972f50
-bool CheckIntersection<Capsule, SweptShape<Point> >(const Capsule &arShape1,
-                                     const SweptShape<Point> &arShape2) {
-  Simplex simplex;
-  simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
-  NiPoint3 dir = -simplex.Back();
-  char result = -1;
-  unsigned int i = 0;
-  do {
-    if (i >= 20)
-      break;
-    NiPoint3 point = Support(arShape1, dir);
-    NiPoint3 opposite = CalculateSupport(arShape2, -dir);
-    simplex.Push(point - opposite);
-    if (!(Dot(simplex.Back(), dir) >= 0.0f))
-      result = 0;
-    else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
-      result = 1;
-    ++i;
-  } while (result == -1);
-  return result == 1;
-}
-} // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_291
+}   // namespace ns_CombatMathUtilities_CalculateDistance_Point_SweptShape_2
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

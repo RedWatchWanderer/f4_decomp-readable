@@ -1,6 +1,103 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <xmmintrin.h>
+#include <math.h>
 #include "NiPoint3.h"
+#include "BSFixedString.h"
+#include "BSScrapArray.h"
+#include "BSTArray_inst.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
+
+// @f4 0x141ce2760
+namespace ns_BSGeometryConstructor_AddWireCapsule {
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+
+    NiPoint3 operator+(const NiPoint3& r) const { return NiPoint3(x + r.x, y + r.y, z + r.z); }
+    NiPoint3 operator-(const NiPoint3& r) const { return NiPoint3(x - r.x, y - r.y, z - r.z); }
+    NiPoint3 operator*(float s) const { return NiPoint3(x * s, y * s, z * s); }
+
+    float GetDistance(const NiPoint3& r) const
+    {
+        float dx = x - r.x;
+        float dy = y - r.y;
+        float dz = z - r.z;
+        return sqrtf(dx * dx + dy * dy + dz * dz);
+    }
+};
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    float w;
+    NiPoint3A() {}
+    NiPoint3A(const NiPoint3& p) : NiPoint3(p) {}
+};
+
+class NiColorA
+{
+public:
+    float r, g, b, a;
+};
+
+class __declspec(align(16)) NiMatrix3
+{
+public:
+    float entry[3][4];
+};
+
+class BSUtilities
+{
+public:
+    static void GetRotationZToVectorTranspose(const NiPoint3A& arVector, NiMatrix3& arMatrix);
+};
+
+class BSShapeConstructor
+{
+public:
+    virtual ~BSShapeConstructor();
+};
+
+class BSCapsuleConstructor : public BSShapeConstructor
+{
+public:
+    float fRadius;
+    float fHeight;
+    unsigned int uiSegments;
+
+    BSCapsuleConstructor(float afRadius, float afHeight, unsigned int auiSegments)
+        : fRadius(afRadius), fHeight(afHeight), uiSegments(auiSegments) {}
+};
+
+class BSGeometryConstructor
+{
+public:
+    void AddWireShape(BSShapeConstructor& arShape, const NiPoint3& arCenter, const NiColorA& arColor, const NiMatrix3& arMatrix) throw();
+    void AddWireCapsule(float afRadius, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor);
+};
+
+// src: PC_PDB_2019 0x141ce2760
+void BSGeometryConstructor::AddWireCapsule(float afRadius, const NiPoint3& arPoint1, const NiPoint3& arPoint2, const NiColorA& arColor)
+{
+    NiMatrix3 rot;
+    BSUtilities::GetRotationZToVectorTranspose(arPoint2 - arPoint1, rot);
+
+    BSCapsuleConstructor capsule(afRadius, arPoint1.GetDistance(arPoint2) + afRadius * 2.0f, 20);
+    AddWireShape(capsule, (arPoint1 + arPoint2) * 0.5f, arColor, rot);
+}
+}   // namespace ns_BSGeometryConstructor_AddWireCapsule
 
 // @f4 0x141ce3770
 namespace ns_BSGeometryConstructor_AddAxisArrows {
@@ -42,14 +139,14 @@ protected:
 extern NiColor NiColor_BLUE;
 extern NiColor NiColor_GREEN;
 extern NiColorA NiColorA_RED;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern NiMatrix3 NiMatrix3_IDENTITY;
 extern unsigned int S4_BSGeometryConstructor;
 extern float fLETTERSIZE;
 
 __forceinline void BSGeometryConstructor::AddSegment(NiPoint3* v, const NiColorA& clr)
 {
-    TransformVertices(v, 2, NiPoint3_ZERO_2, NiMatrix3_IDENTITY);
+    TransformVertices(v, 2, NiPoint3_ZERO, NiMatrix3_IDENTITY);
     LinesConstructor.AddLine(v[0], v[1], clr, clr);
 }
 
@@ -147,7 +244,7 @@ void BSGeometryConstructor::AddAxisArrows(const NiPoint3& arStart, float afScale
 }   // namespace ns_BSGeometryConstructor_AddAxisArrows
 
 // @f4 0x141ce3ed0
-namespace ns_BSGeometryConstructor_TransformVertices_NiPoint3_u_int_NiPoint3_NiMatrix3 {
+namespace ns_BSGeometryConstructor_TransformVertices_uint {
 // src: PDB 1.10.155
 class NiPoint3
 {
@@ -232,7 +329,7 @@ protected:
 };
 
 extern "C" const float real_38d1b717;          // 0.0001f
-extern "C" const float NiPoint3_ZERO_2;          // NiPoint3::ZERO.x
+extern "C" const float NiPoint3_ZERO;          // NiPoint3::ZERO.x
 extern "C" const float NiPoint3_ZERO_y;          // NiPoint3::ZERO.y
 extern "C" const float NiPoint3_ZERO_z;          // NiPoint3::ZERO.z
 extern "C" const NiMatrix3 NiMatrix3_IDENTITY;      // NiMatrix3::IDENTITY
@@ -262,7 +359,7 @@ void BSGeometryConstructor::TransformVertices(NiPoint3 *apVertexArray, unsigned 
 {
     NiNode *parent = spParentNode;
 
-    if (NiPoint3_ZERO_2 == parent->m_kLocalTranslate.x &&
+    if (NiPoint3_ZERO == parent->m_kLocalTranslate.x &&
         NiPoint3_ZERO_y == parent->m_kLocalTranslate.y &&
         NiPoint3_ZERO_z == parent->m_kLocalTranslate.z)
     {
@@ -283,4 +380,115 @@ void BSGeometryConstructor::TransformVertices(NiPoint3 *apVertexArray, unsigned 
     NiPoint3 offset=MakePoint(arCenter.x-parent->m_kLocalTranslate.x,arCenter.y-parent->m_kLocalTranslate.y,arCenter.z-parent->m_kLocalTranslate.z);
     for(unsigned int i=0;i<auiVertexCount;++i)apVertexArray[i]+=offset;
 }
-}   // namespace ns_BSGeometryConstructor_TransformVertices_NiPoint3_u_int_NiPoint3_NiMatrix3
+}   // namespace ns_BSGeometryConstructor_TransformVertices_uint
+
+// @f4 0x141ce43b0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSGeometryConstructor_TransformVertices_BSScrapArray {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+extern const NiMatrix3 NiMatrix3_IDENTITY;
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiColorA;
+
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString m_kName;
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraDataContainer* pExtra;
+};
+
+class NiAVObject : public NiObjectNET
+{
+public:
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+};
+
+class NiNode : public NiAVObject {};
+
+class BSNiTriShapeConstructor
+{
+    NiPointer<NiNode> pUnknown00;  // meaning unknown
+    NiPoint3* pUnknown08;  // meaning unknown
+    NiColorA* pUnknown10;  // meaning unknown
+    uint16_t* pUnknown18;  // meaning unknown
+    uint32_t uiUnknown20;  // meaning unknown
+    uint32_t uiUnknown24;  // meaning unknown
+};
+
+class BSNiLinesConstructor
+{
+    uint32_t uiUnknown00;  // meaning unknown
+    NiPoint3* pUnknown08;  // meaning unknown
+    NiColorA* pUnknown10;  // meaning unknown
+    uint8_t* pUnknown18;  // meaning unknown
+    NiPointer<NiNode> pUnknown20;  // meaning unknown
+};
+
+class BSGeometryConstructor
+{
+    BSNiTriShapeConstructor TriShapeConstructor;
+    BSNiLinesConstructor LinesConstructor;
+    NiPointer<NiNode> spParentNode;
+
+protected:
+    void TransformVertices(BSScrapArray<NiPoint3>& arVertexArray, const NiPoint3& arCenter,
+                           const NiMatrix3& arOrientation);
+};
+
+// src: PC_PDB_2019 0x141ce43b0
+void BSGeometryConstructor::TransformVertices(BSScrapArray<NiPoint3>& arVertexArray, const NiPoint3& arCenter,
+                                             const NiMatrix3& arOrientation)
+{
+    NiNode* pParentNode = spParentNode.m_pObject;
+    if (NiPoint3::ZERO == pParentNode->m_kLocal.m_Translate)
+    {
+        NiPoint3 kTranslate = static_cast<NiPoint3*>(arVertexArray.QBuffer())[0] + arCenter;
+        kTranslate.z += 0.0001f;
+        pParentNode->m_kLocal.m_Translate = kTranslate;
+    }
+
+    if (&arOrientation != &NiMatrix3_IDENTITY)
+    {
+        for (uint32_t i = 0; i < arVertexArray.size; ++i)
+        {
+            NiPoint3& kVertex = static_cast<NiPoint3*>(arVertexArray.QBuffer())[i];
+            const float fZX = kVertex.z * arOrientation.m_pEntry[2].v.x;  // Q14: Schedule scalar products.
+            const float fXY = kVertex.x * arOrientation.m_pEntry[0].v.y;  // Q14: Schedule scalar products.
+            const float fXZ = kVertex.x * arOrientation.m_pEntry[0].v.z;  // Q14: Schedule scalar products.
+            const float fYX = kVertex.y * arOrientation.m_pEntry[1].v.x;  // Q14: Schedule scalar products.
+            const float fYY = kVertex.y * arOrientation.m_pEntry[1].v.y;  // Q14: Schedule scalar products.
+            const float fResultX = (kVertex.x * arOrientation.m_pEntry[0].v.x + fYX) + fZX;  // Q14: Preserve scalar scheduling.
+            const float fResultY = (fXY + fYY) + kVertex.z * arOrientation.m_pEntry[2].v.y;  // Q14: Preserve scalar scheduling.
+            const float fResultZ = (kVertex.y * arOrientation.m_pEntry[1].v.z + fXZ) + kVertex.z * arOrientation.m_pEntry[2].v.z;  // Q14: Preserve scalar scheduling.
+            kVertex = NiPoint3(fResultX, fResultY, fResultZ);  // Q14: Preserve scalar scheduling.
+        }
+    }
+
+    const NiPoint3 kCenterOffset = arCenter - pParentNode->m_kLocal.m_Translate;
+    for (uint32_t i = 0; i < arVertexArray.size; ++i)
+        static_cast<NiPoint3*>(arVertexArray.QBuffer())[i] += kCenterOffset;
+}
+}   // namespace ns_BSGeometryConstructor_TransformVertices_BSScrapArray
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

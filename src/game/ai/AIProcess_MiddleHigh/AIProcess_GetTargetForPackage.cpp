@@ -387,8 +387,8 @@ public:
 };
 
 inline bool TestFormFlag(const TESForm* apForm, unsigned int auiBit) { return ((apForm->iFormFlags >> auiBit) & 1) != 0; }
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler instance (src: PDB 1.10.155)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists instance (src: PDB 1.10.155)
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler instance (src: PDB 1.10.155)
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists instance (src: PDB 1.10.155)
 extern float real_7f7fffff;   // a search radius (src: PDB 1.10.155)
 extern float fAIAcquireObjectDistance_uValue_str;   // the default acquire radius (src: PDB 1.10.155)
 
@@ -607,13 +607,13 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                             facquireDist = static_cast<float>(uiRadius);
                         else
                             facquireDist = (pCell->unknown040 & 1) ? real_7f7fffff : fAIAcquireObjectDistance_uValue_str;
-                        BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist, &AIProcessPriv::EvaluateReferenceforAcquire, reinterpret_cast<__int64>(&results));
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist, &AIProcessPriv::EvaluateReferenceforAcquire, reinterpret_cast<__int64>(&results));
                     }
                     else
                     {
                         if (!apPackage->GetAcquireRadius(apActor, facquireDist))
                             facquireDist = fAIAcquireObjectDistance_uValue_str;
-                        BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(pParentCell, pointB, facquireDist, apActor->data.Location, facquireDist, &AIProcessPriv::EvaluateReferenceforAcquire, reinterpret_cast<__int64>(&results));
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pParentCell, pointB, facquireDist, apActor->data.Location, facquireDist, &AIProcessPriv::EvaluateReferenceforAcquire, reinterpret_cast<__int64>(&results));
                     }
 
                     EvaluateOrderAcquireList_MiddleHigh(results);
@@ -643,7 +643,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                         TESNPC* pNpc = dynamic_cast<TESNPC*>(static_cast<TESObjectREFR*>(spref)->GetOwner());   // Q14: the owner as an NPC, kept for the bytes (the PDB lists no such local)
                         if (pNpc)
                         {
-                            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sprtActor(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(pNpc, false));   // Q14: the owner's actor reference, kept for the bytes (the PDB lists no such local)
+                            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sprtActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(pNpc, false));   // Q14: the owner's actor reference, kept for the bytes (the PDB lists no such local)
                             sprt = static_cast<Actor*>(sprtActor);
                         }
                     }

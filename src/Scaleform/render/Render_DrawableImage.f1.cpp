@@ -78,8 +78,8 @@ public:
 
 extern uint8_t Scaleform_Render_DICommand_vftable;
 extern uint64_t security_cookie;
-bool Scaleform_Render_DICommandQueue_AddCommand_NTS_Scaleform_Render_DICommand_ColorTransform(uint8_t *, uint8_t *);
-uint64_t Scaleform_Render_DICommand_ColorTransform_ctor_Render_DrawableImage(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
+bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform(uint8_t *, uint8_t *);
+uint64_t Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 
 void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *a1,uint8_t *a2)
 {
@@ -92,13 +92,13 @@ void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *a1,uin
     uint64_t s18;
 
     s18 = security_cookie ^ (uint64_t)buf_88;
-    this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_Render_DrawableImage((uint8_t *)&m_s68.f0,self,a1,a2);
+    this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,a1,a2);
     if ((*(int64_t *)(self + 0xb0) != 0) && (v1 = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), v1 != 0)) {
         *(uint8_t *)(v1 + 0x93) = 1;
     }
     v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
     if (!v2) {
-        Scaleform_Render_DICommandQueue_AddCommand_NTS_Scaleform_Render_DICommand_ColorTransform (*(uint8_t **)(self + 0x50),(uint8_t *)this_00);
+        Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_ColorTransform (*(uint8_t **)(self + 0x50),(uint8_t *)this_00);
         v3 = (*(uint64_t (**)(uint8_t *))(*(int64_t *)this_00 + 0x18))(this_00);
         if ((v3 & 0x10) != 0) {
             ((Scaleform::Render::DICommandQueue *)(*(uint8_t **)(self + 0x50)))->ExecuteCommandsAndWait();
@@ -165,14 +165,14 @@ struct DrawableImage
 extern "C" unsigned char Scaleform_Render_DICommand_PaletteMap_vftable[];
 extern "C" unsigned char Scaleform_Render_DICommand_vftable[];
 extern "C" Object4* Scaleform_Memory_pGlobalHeap;
-extern "C" void* Scaleform_Render_DICommand_PaletteMap_ctor_Render_DrawableImage(void*, void*, void*, void*, void*, void*);
-extern "C" void Scaleform_Render_DrawableImage_addCommand_Scaleform_Render_DICommand_PaletteMap(void*, void*);
+extern "C" void* Scaleform_Render_DICommand_PaletteMap_ctor_DrawableImage(void*, void*, void*, void*, void*, void*);
+extern "C" void Scaleform_Render_DrawableImage_addCommand_DICommand_PaletteMap(void*, void*);
 
 void DrawableImage::PaletteMap(DrawableImage* source, void* sourceRect, void* destPoint, uint32_t** channels)
 {
     uint8_t commandStorage[0x40];
-    void* commandResult = Scaleform_Render_DICommand_PaletteMap_ctor_Render_DrawableImage(commandStorage, this, source, sourceRect, destPoint, channels);
-    Scaleform_Render_DrawableImage_addCommand_Scaleform_Render_DICommand_PaletteMap(this, commandResult);
+    void* commandResult = Scaleform_Render_DICommand_PaletteMap_ctor_DrawableImage(commandStorage, this, source, sourceRect, destPoint, channels);
+    Scaleform_Render_DrawableImage_addCommand_DICommand_PaletteMap(this, commandResult);
 
     Command* command = (Command*)commandStorage;
     command->vtable = Scaleform_Render_DICommand_PaletteMap_vftable;

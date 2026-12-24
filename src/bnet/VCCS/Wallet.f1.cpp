@@ -4,14 +4,14 @@
 #include <vector>
 
 // @f4 0x142685690
-namespace ns_bnet_VCCS_Wallet_BuildUrl_bnet_VCCS_Currency_Id {
+namespace ns_bnet_VCCS_Wallet_BuildUrl_Currency {
 // bnet::Url, named after its destructor.
 class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
-extern const char string_15[];
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
+extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -49,7 +49,7 @@ struct NumberText
             bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit == first ? local : first; }
-    NumberText& bnet_impl_detail_FixedString_format_3(const char* format, ...);
+    NumberText& bnet_impl_detail_FixedString_format_32_1(const char* format, ...);
 };
 
 namespace bnet
@@ -76,11 +76,11 @@ namespace WalletBalanceFile
 Url BuildUrl(Currency::Id currencyId)
 {
     Url url("/wallet/balance");
-    bnet_Url_AppendQuery_char_char(&url, "currency_id", NumberText().bnet_impl_detail_FixedString_format_3(string_15, currencyId).Data());
+    bnet_Url_AppendQuery(&url, "currency_id", NumberText().bnet_impl_detail_FixedString_format_32_1(str_d, currencyId).Data());
     return url;
 }
 }
 }
 }
 }
-}   // namespace ns_bnet_VCCS_Wallet_BuildUrl_bnet_VCCS_Currency_Id
+}   // namespace ns_bnet_VCCS_Wallet_BuildUrl_Currency

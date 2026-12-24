@@ -2,28 +2,28 @@
 
 extern "C" int memcmp(const void* buf1, const void* buf2, size_t count);
 
-class JsonValue1414827e0
+class JsonValue
 {
 public:
-    bool operator==(const JsonValue1414827e0& other) const;
+    bool operator==(const JsonValue& other) const;
 };
 
-struct JsonCZString1414827e0
+struct JsonCZString
 {
     const char* str;
     uint32_t lengthFlags;
 };
 
-struct JsonPair1414827e0
+struct JsonPair
 {
-    JsonCZString1414827e0 first;
-    JsonValue1414827e0 second;
+    JsonCZString first;
+    JsonValue second;
 };
 
-extern bool Json_Value_operator_eq(const JsonValue1414827e0& left, const JsonValue1414827e0& right);
+extern bool Json_Value_operator_eq(const JsonValue& left, const JsonValue& right);
 
 // src: PC_PDB_2019 0x1414827e0
-bool operator==(const JsonPair1414827e0& _Left, const JsonPair1414827e0& _Right)
+bool operator==(const JsonPair& _Left, const JsonPair& _Right)
 {
     bool equal;
 

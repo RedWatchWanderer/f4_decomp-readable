@@ -20,7 +20,7 @@ enum MEM_CONTEXT {
     MC_INPUT = 0x56
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
@@ -28,12 +28,12 @@ public:
         (void)abPush;
         (void)apFile;
         (void)aiLine;
-        eOldContext = etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        eOldContext = etMemContextS;
+        etMemContextS = aeContext;
     }
 
     ~AutoMemContext() {
-        etMemContextS_2 = eOldContext;
+        etMemContextS = eOldContext;
     }
 
 private:

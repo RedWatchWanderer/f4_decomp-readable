@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<OpenContainerMenuEventData >* BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<OpenContainerMenuEventData >* BSTSingletonSDMBase_pinstanceS_222;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_120[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<OpenContainerMenuEventData >* BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_OpenContainerMenuEventData[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<OpenContainerMenuEventData >(BSTEventSink<OpenContainerMenuEventData >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_222) {
-        BSTSingletonSDMBase_pinstanceS_222 = BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_120, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData) {
+        BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData = BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_OpenContainerMenuEventData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_222->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData->RegisterSink(sink);
 }

@@ -11,7 +11,7 @@
 #include "NiPointer.h"
 
 // @f4 0x140b3bab0
-namespace ns_lambda_3763db3e_ctor_LooksMenu {
+namespace ns_LooksMenu_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -19,16 +19,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_LooksMenu(PairB220* self, void* first, void* second)
+PairB220* LooksMenu_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_LooksMenu
+}   // namespace ns_LooksMenu_lambda_3763db3e_ctor
 
 // @f4 0x140b3bad0
-namespace ns_lambda_3763db3e_operator_call_LooksMenu {
+namespace ns_LooksMenu_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -38,10 +38,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_LooksMenu(void **item);
+    bool LooksMenu_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_LooksMenu(void **item)
+bool HolderStub::LooksMenu_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -51,41 +51,41 @@ bool HolderStub::lambda_3763db3e_operator_call_LooksMenu(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_LooksMenu
+}   // namespace ns_LooksMenu_lambda_3763db3e_operator_call
 
 // @f4 0x140b3bb10
-namespace ns_lambda_3917b636_ctor_LooksMenu {
+namespace ns_LooksMenu_lambda_3917b636_ctor {
 // mov eax, dword ptr [rdx]. // src: reasoned name
 
-void* lambda_3917b636_ctor_LooksMenu(void* self, void* a2, void* a3, void* a4)
+void* LooksMenu_lambda_3917b636_ctor(void* self, void* a2, void* a3, void* a4)
 {
     *(int*)((char*)self + 0) = *(int*)((char*)a2 + 0);
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_LooksMenu
+}   // namespace ns_LooksMenu_lambda_3917b636_ctor
 
 // @f4 0x140b3bb20
-namespace ns_lambda_3917b636_operator_call_LooksMenu {
+namespace ns_LooksMenu_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_LooksMenu(uint32_t* key, uint64_t* value) {
+bool LooksMenu_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_LooksMenu
+}   // namespace ns_LooksMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b3bb90
-namespace ns_lambda_4b841932_operator_call_LooksMenu {
+namespace ns_LooksMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -93,26 +93,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_LooksMenu(void* context, ManagedObject* const& object)
+bool LooksMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_LooksMenu
+}   // namespace ns_LooksMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b3bc00
-namespace ns_lambda_b4f61d57_operator_call_LooksMenu {
+namespace ns_LooksMenu_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -125,7 +125,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_LooksMenu(FlagHolder14b5* self, void* unused, void* arg)
+int LooksMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -136,11 +136,11 @@ int lambda_b4f61d57_operator_call_LooksMenu(FlagHolder14b5* self, void* unused, 
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_LooksMenu
+}   // namespace ns_LooksMenu_lambda_b4f61d57_operator_call
 
 // @f4 0x140b3bc60
-namespace ns_lambda_8070c6ed_operator_call_LooksMenu {
-// lambda_8070c6ed_operator_call_LooksMenu: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_LooksMenu_lambda_8070c6ed_operator_call {
+// LooksMenu_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -159,17 +159,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_LooksMenu(void* a_key, Item* a_item);
+    uint32_t LooksMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_LooksMenu(void* a_key, Item* a_item)
+uint32_t Callback::LooksMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_LooksMenu
+}   // namespace ns_LooksMenu_lambda_8070c6ed_operator_call
 
 // @f4 0x140b3bca0
 namespace ns_LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset {
@@ -178,7 +178,7 @@ namespace ns_LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset {
 // cache and releases the two BGSChargenUtils singletons.
 
 extern void *LooksMenuUtils_pChargenUtils[2];          // LooksMenuUtils::pChargenUtils[2]
-extern void *BSTSingletonSDMBase_pinstanceS_24;             // BSFaceGenManager pinstanceS
+extern void *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;             // BSFaceGenManager pinstanceS
 extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager uiinitFence
 
@@ -195,7 +195,7 @@ void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
     if (LooksMenuUtils_pChargenUtils[1])
         BGSChargenUtils_UnloadAllPresetTextures(LooksMenuUtils_pChargenUtils[1]);
 
-    BSFaceGenManager_UnloadAllCachedModelMeshData(BSTSingletonSDMBase_pinstanceS_24);
+    BSFaceGenManager_UnloadAllCachedModelMeshData(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager);
 
     void *pChargen0 = LooksMenuUtils_pChargenUtils[0];
     if (pChargen0)
@@ -244,7 +244,7 @@ extern float fLooksMenuDirectionRepeatRateLong_uValue_str;
 extern float fLooksMenuDirectionRepeatRateShort_uValue_str;
 extern Object BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern uint8_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(Object* string, const char* text);
@@ -264,7 +264,7 @@ Handler* LooksInputRepeatHandler_ctor(Handler* handler)
         handler->counts[i] = 0;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
         handler->names[i] = &BSFixedString_QEmptyString_empty;
@@ -504,7 +504,7 @@ extern BSFixedString UserEvents_QLShoulder_LShoulderStr;
 extern void atexit_UserEvents_QLShoulder_LShoulderStr();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char string_2[];
+extern char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 
 class BSInputEventUser
@@ -546,7 +546,7 @@ void LooksInputRepeatHandler::SetBumpersRepeat(bool abVal)
         name = &BSFixedString_QEmptyString_empty;
         if (!(guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard = guard | 1;
-            BSFixedString_ctor_char(name, string_2);
+            BSFixedString_ctor_char(name, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         pLastEventA[1] = name;
@@ -564,7 +564,7 @@ struct StateRequest
     uint32_t mode;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 bool BSInputDeviceManager_IsGamepadConnected(void* object);
 
@@ -574,7 +574,7 @@ bool LooksMenu_ShouldHandleEvent(void* unused, StateRequest* request)
     {
         if (request->mode == 1)
         {
-            if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116))
+            if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
                 return false;
         }
         else
@@ -1099,30 +1099,30 @@ void LooksMenu::ChangePresetIntensity(unsigned int auiRegionID, float afNewInten
 }   // namespace ns_LooksMenu_ChangePresetIntensity
 
 // @f4 0x140b42aa0
-namespace ns_lambda_195b744c_operator_call {
+namespace ns_LooksMenu_lambda_195b744c_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_195b744c_operator_call(Target** slot)
+int LooksMenu_lambda_195b744c_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_195b744c_operator_call
+}   // namespace ns_LooksMenu_lambda_195b744c_operator_call
 
 // @f4 0x140b42ad0
-namespace ns_lambda_b27f3e1f_operator_call {
+namespace ns_LooksMenu_lambda_b27f3e1f_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b27f3e1f_operator_call(Target** slot)
+int LooksMenu_lambda_b27f3e1f_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_b27f3e1f_operator_call
+}   // namespace ns_LooksMenu_lambda_b27f3e1f_operator_call
 
 // @f4 0x140b42c00
 namespace ns_LooksMenuUtils_ClearCachedCharGenData {
@@ -1143,10 +1143,10 @@ void LooksMenuUtils_ClearCachedCharGenData()
 }   // namespace ns_LooksMenuUtils_ClearCachedCharGenData
 
 // @f4 0x140b42d90
-namespace ns_lambda_f0b5b0e1_operator_call {
+namespace ns_LooksMenu_lambda_f0b5b0e1_operator_call {
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 
-extern "C" int lambda_f0b5b0e1_operator_call(void* self, void* obj)
+extern "C" int LooksMenu_lambda_f0b5b0e1_operator_call(void* self, void* obj)
 {
     uint32_t flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(obj, &flags);
@@ -1159,13 +1159,13 @@ extern "C" int lambda_f0b5b0e1_operator_call(void* self, void* obj)
     fn(obj, flags);
     return 0;
 }
-}   // namespace ns_lambda_f0b5b0e1_operator_call
+}   // namespace ns_LooksMenu_lambda_f0b5b0e1_operator_call
 
 // @f4 0x140b42dd0
-namespace ns_lambda_f0b5b0e1_helper_func_cdecl {
+namespace ns_LooksMenu_lambda_f0b5b0e1_helper_func_cdecl {
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 
-extern "C" int lambda_f0b5b0e1_helper_func_cdecl(void* self)
+extern "C" int LooksMenu_lambda_f0b5b0e1_helper_func_cdecl(void* self)
 {
     uint32_t flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(self, &flags);
@@ -1178,23 +1178,23 @@ extern "C" int lambda_f0b5b0e1_helper_func_cdecl(void* self)
     fn(self, flags);
     return 0;
 }
-}   // namespace ns_lambda_f0b5b0e1_helper_func_cdecl
+}   // namespace ns_LooksMenu_lambda_f0b5b0e1_helper_func_cdecl
 
 // @f4 0x140b42e30
-namespace ns_lambda_a1c8c968_operator_call {
+namespace ns_LooksMenu_lambda_a1c8c968_operator_call {
 struct Target;
 void LooksMenu_ChangeHeadPart(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a1c8c968_operator_call(Target** slot)
+int LooksMenu_lambda_a1c8c968_operator_call(Target** slot)
 {
     LooksMenu_ChangeHeadPart(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a1c8c968_operator_call
+}   // namespace ns_LooksMenu_lambda_a1c8c968_operator_call
 
 // @f4 0x140b42e70
-namespace ns_lambda_67582782_operator_call {
+namespace ns_LooksMenu_lambda_67582782_operator_call {
 // src: PC_PDB_2019 0x140b42e70
 
 namespace Scaleform { namespace GFx {
@@ -1286,50 +1286,50 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
     Scaleform::GFx::Value* arr = ctx->f18;
     return arr->pObj->PushBack(arr->u.ptr, *ctx->f8);
 }
-}   // namespace ns_lambda_67582782_operator_call
+}   // namespace ns_LooksMenu_lambda_67582782_operator_call
 
 // @f4 0x140b42fb0
-namespace ns_lambda_0f156e64_operator_call {
+namespace ns_LooksMenu_lambda_0f156e64_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_0f156e64_operator_call(uint32_t* key, uint64_t* value) {
+bool LooksMenu_lambda_0f156e64_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_0f156e64_operator_call
+}   // namespace ns_LooksMenu_lambda_0f156e64_operator_call
 
 // @f4 0x140b43030
-namespace ns_lambda_d276795f_operator_call {
+namespace ns_LooksMenu_lambda_d276795f_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d276795f_operator_call(uint32_t* key, uint64_t* value) {
+bool LooksMenu_lambda_d276795f_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_d276795f_operator_call
+}   // namespace ns_LooksMenu_lambda_d276795f_operator_call
 
 // @f4 0x140b430e0
-namespace ns_lambda_6932865c_operator_call {
+namespace ns_LooksMenu_lambda_6932865c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1341,27 +1341,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_6932865c_operator_call(void* context, Entry** item)
+bool LooksMenu_lambda_6932865c_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_6932865c_operator_call
+}   // namespace ns_LooksMenu_lambda_6932865c_operator_call
 
 // @f4 0x140b43130
-namespace ns_lambda_6932865c_helper_func_cdecl {
+namespace ns_LooksMenu_lambda_6932865c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1369,55 +1369,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6932865c_helper_func_cdecl(ManagedObject* const& object)
+bool LooksMenu_lambda_6932865c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6932865c_helper_func_cdecl
+}   // namespace ns_LooksMenu_lambda_6932865c_helper_func_cdecl
 
 // @f4 0x140b431b0
-namespace ns_lambda_3e5461be_operator_call {
+namespace ns_LooksMenu_lambda_3e5461be_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_3e5461be_operator_call(void*, void** handle)
+bool LooksMenu_lambda_3e5461be_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_3e5461be_operator_call
+}   // namespace ns_LooksMenu_lambda_3e5461be_operator_call
 
 // @f4 0x140b431d0
-namespace ns_lambda_3e5461be_helper_func_cdecl {
+namespace ns_LooksMenu_lambda_3e5461be_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_3e5461be_helper_func_cdecl(EventSink* sink)
+bool LooksMenu_lambda_3e5461be_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_3e5461be_helper_func_cdecl
+}   // namespace ns_LooksMenu_lambda_3e5461be_helper_func_cdecl
 
 // @f4 0x140b43260
-namespace ns_lambda_8f9db9e7_operator_call {
+namespace ns_LooksMenu_lambda_8f9db9e7_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -1435,28 +1435,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_8f9db9e7_operator_call(TypeMatcher* matcher, Form** slot)
+int LooksMenu_lambda_8f9db9e7_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_8f9db9e7_operator_call
+}   // namespace ns_LooksMenu_lambda_8f9db9e7_operator_call
 
 // @f4 0x140b432a0
-namespace ns_lambda_4df45cb5_operator_call {
+namespace ns_LooksMenu_lambda_4df45cb5_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_4df45cb5_operator_call(void* apArg1)
+int LooksMenu_lambda_4df45cb5_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_4df45cb5_operator_call
+}   // namespace ns_LooksMenu_lambda_4df45cb5_operator_call
 
 // @f4 0x140b432e0
-namespace ns_lambda_54cd5d97_operator_call {
+namespace ns_LooksMenu_lambda_54cd5d97_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -1474,46 +1474,46 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_54cd5d97_operator_call(TypeMatcher* matcher, Form** slot)
+int LooksMenu_lambda_54cd5d97_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_54cd5d97_operator_call
+}   // namespace ns_LooksMenu_lambda_54cd5d97_operator_call
 
 // @f4 0x140b43310
-namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BGSHeadPart_HeadPartType_u_int {
+namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu {
 // A 32-bit handle.  src: reasoned name
 struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Handle* handle, uint32_t id, int flags);
+void BSCRC32_GenerateCRC_2(Handle* handle, uint32_t id, int flags);
 
 // The handle for the id.
-uint32_t BSCRC32_CRC_BGSHeadPart_HeadPartType_BGSHeadPart_HeadPartType_u_int(const uint32_t* id, int flags)
+uint32_t BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu(const uint32_t* id, int flags)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, *id, flags);
+    BSCRC32_GenerateCRC_2(&handle, *id, flags);
     return handle.value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BGSHeadPart_HeadPartType_u_int
+}   // namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_LooksMenu
 
 // @f4 0x140b43330
-namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BGSHeadPart_HeadPartType_u_int_BSIntToType_4 {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(int* apOut, int aiA, int aiB);
+namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType {
+void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
-int BSCRC32_CRC_BGSHeadPart_HeadPartType_BGSHeadPart_HeadPartType_u_int_BSIntToType_4(int* apThis, int aiValue, void* apUnused)
+int BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType(int* apThis, int aiValue, void* apUnused)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&iResult, *apThis, aiValue);
+	BSCRC32_GenerateCRC_2(&iResult, *apThis, aiValue);
 	return iResult;
 }
-}   // namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BGSHeadPart_HeadPartType_u_int_BSIntToType_4
+}   // namespace ns_BSCRC32_CRC_BGSHeadPart_HeadPartType_BSIntToType
 
 // @f4 0x140b433b0
-namespace ns_BSTHashMapBase_CopyTo_LooksMenu {
+namespace ns_BSTHashMapBase_CopyTo_BGSHeadPart {
 // The 16-byte element walked by the clear loop.
 struct Entry {
     uint32_t field00;
@@ -1537,10 +1537,10 @@ struct Container {
     Inner   inner;       // +0x08
 };
 
-extern void BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int(void* object, void* field);
-extern void BSTScatterTableBase_ForEachImpl_LooksMenu(Inner* inner, Container** source);
+extern void BSTScatterTableKernel_NoOpFunctor_HeadPartType(void* object, void* field);
+extern void BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(Inner* inner, Container** source);
 
-void BSTHashMapBase_CopyTo_LooksMenu(Container* self, Container* source)
+void BSTHashMapBase_CopyTo_BGSHeadPart(Container* self, Container* source)
 {
     if (self == source)
         return;
@@ -1551,7 +1551,7 @@ void BSTHashMapBase_CopyTo_LooksMenu(Container* self, Container* source)
         while (count != 0) {
             --count;
             if (entry->field08 != 0) {
-                BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int(entry, &entry->field04);
+                BSTScatterTableKernel_NoOpFunctor_HeadPartType(entry, &entry->field04);
                 entry->field08 = 0;
             }
             ++entry;
@@ -1564,18 +1564,18 @@ void BSTHashMapBase_CopyTo_LooksMenu(Container* self, Container* source)
     source->inner.count10 = count;
     source->inner.count14 = count;
     Container* temp = source;
-    BSTScatterTableBase_ForEachImpl_LooksMenu(&self->inner, &temp);
+    BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(&self->inner, &temp);
 }
-}   // namespace ns_BSTHashMapBase_CopyTo_LooksMenu
+}   // namespace ns_BSTHashMapBase_CopyTo_BGSHeadPart
 
 // @f4 0x140b43450
-namespace ns_Find_LooksMenu {
+namespace ns_Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_LooksMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1584,17 +1584,17 @@ int32_t Find_LooksMenu(BSTPointerArray* array, void* const* key, uint32_t startI
     }
     return index;
 }
-}   // namespace ns_Find_LooksMenu
+}   // namespace ns_Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x140b434a0
-namespace ns_Find_LooksMenu_2 {
+namespace ns_Find_BSTEventSink_ChargenCharacterUpdateEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_LooksMenu_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ChargenCharacterUpdateEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1604,16 +1604,16 @@ int32_t Find_LooksMenu_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_LooksMenu_2
+}   // namespace ns_Find_BSTEventSink_ChargenCharacterUpdateEvent
 
 // @f4 0x140b434f0
-namespace ns_Find_LooksMenu_3 {
+namespace ns_Find_LooksMenuEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_LooksMenu_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_LooksMenuEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1622,17 +1622,17 @@ int32_t Find_LooksMenu_3(BSTPointerArray* array, void* const* key, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_LooksMenu_3
+}   // namespace ns_Find_LooksMenuEvent_ArrayEqualFunctor
 
 // @f4 0x140b43540
-namespace ns_Find_LooksMenu_4 {
+namespace ns_Find_BSTEventSink_LooksMenuEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_LooksMenu_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_LooksMenuEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1642,10 +1642,10 @@ int32_t Find_LooksMenu_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_LooksMenu_4
+}   // namespace ns_Find_BSTEventSink_LooksMenuEvent
 
 // @f4 0x140b435b0
-namespace ns_BSTScatterTableBase_ForEachImpl_LooksMenu {
+namespace ns_BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType {
 // One pending record: a key, a value and the link that marks it as live.  src: reasoned name
 struct PendingEntry {
     uint32_t key;    // 0x00
@@ -1673,10 +1673,10 @@ struct HashSlot {
     uint32_t padding;         // 0x04
 };
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
-extern "C" char BSTScatterTableKernel_SetAt_LooksMenu(EntryTable* table, void* buckets, uint32_t hash, const PendingEntry* entry,
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
+extern "C" char BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(EntryTable* table, void* buckets, uint32_t hash, const PendingEntry* entry,
                              const uint32_t* value, const uint32_t* extra);
-extern "C" void BSTScatterTableBase_Rehash_LooksMenu(EntryTable* table);
+extern "C" void BSTScatterTableBase_Rehash_HeadPartType(EntryTable* table);
 
 // True while p is inside the range and its record has no link yet.  src: reasoned name
 inline bool Skip(PendingEntry* p, const PendingEntry* end)
@@ -1707,16 +1707,16 @@ void InsertPendingEntries(PendingList* list, void** holder)
         uint32_t* value = &it->value;
         HashSlot hash;
         uint32_t extra;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int((uint32_t*)&hash.value, it->key, 0);
+        BSCRC32_GenerateCRC_2((uint32_t*)&hash.value, it->key, 0);
         uint32_t h = hash.value;
-        while (!BSTScatterTableKernel_SetAt_LooksMenu(table, table->buckets, h, it, value, &extra))
-            BSTScatterTableBase_Rehash_LooksMenu(table);
+        while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(table, table->buckets, h, it, value, &extra))
+            BSTScatterTableBase_Rehash_HeadPartType(table);
         do {
             ++it;
         } while (it < end1 && it->link == 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_LooksMenu
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType
 
 // @f4 0x140b436d0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a1c8c968 {
@@ -1850,8 +1850,8 @@ void HeadPartTable::BSTScatterTableBase_ForEachImpl_lambda_a1c8c968<ChangeHeadPa
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a1c8c968
 
 // @f4 0x140b43770
-namespace ns_IsInArray_LooksMenu {
-// Private type for IsInArray_LooksMenu (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_ChargenCharacterUpdateEvent_ArrayEqualFunctor {
+// Private type for IsInArray_ChargenCharacterUpdateEvent (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -1860,7 +1860,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_LooksMenu(PointerArray* self, void* const* candidate)
+bool IsInArray_ChargenCharacterUpdateEvent(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -1875,10 +1875,10 @@ bool IsInArray_LooksMenu(PointerArray* self, void* const* candidate)
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_LooksMenu
+}   // namespace ns_IsInArray_ChargenCharacterUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x140b437d0
-namespace ns_IsInArray_LooksMenu_2 {
+namespace ns_IsInArray_BSTEventSink_ChargenCharacterUpdateEvent {
 struct BSTEventSinkChargenCharacterUpdateEvent;  // BSTEventSink<ChargenCharacterUpdateEvent>
 
 // BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>
@@ -1897,10 +1897,10 @@ bool IsInArray(BSTEventSinkChargenCharacterUpdateEventPtrArray& array, BSTEventS
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_LooksMenu_2
+}   // namespace ns_IsInArray_BSTEventSink_ChargenCharacterUpdateEvent
 
 // @f4 0x140b43830
-namespace ns_IsInArray_LooksMenu_3 {
+namespace ns_IsInArray_LooksMenuEvent_ArrayEqualFunctor {
 struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
 
 // BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
@@ -1924,10 +1924,10 @@ bool IsInArray(BSTEventSinkLooksMenuEventPtrArray& array, BSTEventSinkLooksMenuE
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_LooksMenu_3
+}   // namespace ns_IsInArray_LooksMenuEvent_ArrayEqualFunctor
 
 // @f4 0x140b43890
-namespace ns_IsInArray_LooksMenu_4 {
+namespace ns_IsInArray_BSTEventSink_LooksMenuEvent {
 // A container whose element storage is a flat array of pointers.  The layout is stand-in:
 // data at offset 0, count at offset 0x10.
 struct PointerArray {
@@ -1937,7 +1937,7 @@ struct PointerArray {
 };
 
 // Returns whether the array contains the pointer value pointed to by key.
-bool IsInArray_LooksMenu_2(PointerArray* self, void** key) {
+bool IsInArray_LooksMenuEvent(PointerArray* self, void** key) {
     uint32_t found = (uint32_t)-1;
     for (uint32_t i = 0; i < self->count && found == (uint32_t)-1; ++i) {
         if (self->data[i] == *key) {
@@ -1946,10 +1946,10 @@ bool IsInArray_LooksMenu_2(PointerArray* self, void** key) {
     }
     return found != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_LooksMenu_4
+}   // namespace ns_IsInArray_BSTEventSink_LooksMenuEvent
 
 // @f4 0x140b438f0
-namespace ns_BSTScatterTableBase_KillTable_void_BGSHeadPart_HeadPartType_u_int_bool {
+namespace ns_BSTScatterTableBase_KillTable_HeadPartType {
 extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
 extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -1972,11 +1972,11 @@ struct OwnerStub
     void *unk18;
     NodeStub *list;
 
-    void BSTScatterTableBase_KillTable_void_BGSHeadPart_HeadPartType_u_int_bool(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag);
+    void BSTScatterTableBase_KillTable_HeadPartType(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag);
 };
 
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void OwnerStub::BSTScatterTableBase_KillTable_void_BGSHeadPart_HeadPartType_u_int_bool(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag)
+void OwnerStub::BSTScatterTableBase_KillTable_HeadPartType(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag)
 {
     NodeStub *node = this->list;
 
@@ -2007,10 +2007,10 @@ void OwnerStub::BSTScatterTableBase_KillTable_void_BGSHeadPart_HeadPartType_u_in
     this->field8 = c;
     this->fieldC = c;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BGSHeadPart_HeadPartType_u_int_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_HeadPartType
 
 // @f4 0x140b439e0
-namespace ns_BSTScatterTableKernel_SetAt_LooksMenu {
+namespace ns_BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint32_t key;
@@ -2027,8 +2027,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_LooksMenu(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uint32_t* value)
 {
@@ -2050,7 +2050,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_LooksMenu(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uint32_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -2065,10 +2065,10 @@ bool BSTScatterTableKernel_SetAt_LooksMenu(HashTable* table, HashEntry* entries,
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_LooksMenu(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HeadPartType(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -2088,10 +2088,10 @@ bool BSTScatterTableKernel_SetAt_LooksMenu(HashTable* table, HashEntry* entries,
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_LooksMenu
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor
 
 // @f4 0x140b43b50
-namespace ns_BSTScatterTableBase_SetAtImpl_LooksMenu {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -2101,20 +2101,20 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_LooksMenu(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_LooksMenu(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_HeadPartType(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_LooksMenu(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_LooksMenu(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_LooksMenu(object);
+    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_HeadPartType(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_LooksMenu
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel
 
 // @f4 0x140b43be0
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f0b5b0e1 {
@@ -2176,7 +2176,7 @@ uint32_t SetSceneCollisionFilterBit19(NiAVObject* object, CollisionTraversalStat
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f0b5b0e1
 
 // @f4 0x140b43cc0
-namespace ns_BSGFxObject_make_unique_ptr_LooksMenu {
+namespace ns_BSGFxObject_make_unique_ptr_Value_46 {
 struct Object {
     virtual void* Destroy(uint32_t flags);
 };
@@ -2205,31 +2205,31 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
-Object* BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char(void* memory, void* first, void* second);
+Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_LooksMenu(Holder* target, void* first, void* second)
+void BSGFxObject_make_unique_ptr_Value_46(Holder* target, void* first, void* second)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_char(memory, first, second) : 0));
+    target->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, first, second) : 0));
 }
-}   // namespace ns_BSGFxObject_make_unique_ptr_LooksMenu
+}   // namespace ns_BSGFxObject_make_unique_ptr_Value_46
 
 // @f4 0x140b43d80
-namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_LooksMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_LooksMenu(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_ctor_LooksMenu
 
 // @f4 0x140b43ef0
 namespace ns_TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor {
@@ -2239,7 +2239,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu(Argument* argument);
@@ -2248,20 +2248,20 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the LooksMenu creator with the UI, creating the UI on first use.  src: STRING "LooksMenu"
 Registration* TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "LooksMenu", TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "LooksMenu", TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_LooksMenu_g_pLooksMenuNameA_ctor
 
 // @f4 0x140b43f50
-namespace ns_ButtonEvent_ctor_void {
+namespace ns_ButtonEvent_ctor_LooksMenu {
 void IDEvent_ctor(char*);
 extern char ButtonEvent_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ButtonEvent_ctor_void(char* p0)
+char* ButtonEvent_ctor_LooksMenu(char* p0)
 {
     IDEvent_ctor(p0);
     *reinterpret_cast<char**>(p0) = ButtonEvent_vftable;
@@ -2269,7 +2269,7 @@ char* ButtonEvent_ctor_void(char* p0)
     *reinterpret_cast<uint32_t*>((p0 + 0x10)) = 0;
     return p0;
 }
-}   // namespace ns_ButtonEvent_ctor_void
+}   // namespace ns_ButtonEvent_ctor_LooksMenu
 
 // @f4 0x140b43fd0
 namespace ns_IDEvent_ctor {
@@ -2292,11 +2292,11 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char IDEvent_vftable[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void* BSFixedString_ctor_char(void*, void*);
-void* BSFixedString_ctor_BSFixedString(void*, void*);
+void* BSFixedString_ctor_2(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -2312,10 +2312,10 @@ Object* IDEvent_ctor(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_ctor_BSFixedString(&apArg1->m28, BSFixedString_QEmptyString_empty);
+    BSFixedString_ctor_2(&apArg1->m28, BSFixedString_QEmptyString_empty);
     apArg1->m30 = 0xffffffff;
     apArg1->m34 = 0;
     return apArg1;
@@ -2348,7 +2348,7 @@ void UcharArray::BSTArray_unsigned_char_BSTArrayHeapAllocator_dtor()
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140b44190
-namespace ns_BSTScatterTableBase_dtor_LooksMenu {
+namespace ns_BSTScatterTableBase_dtor_HeadPartType {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -2362,7 +2362,7 @@ struct StringEntry
     const char* text;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int(StringEntry* entry, uint32_t* handle);
+void BSTScatterTableKernel_NoOpFunctor_HeadPartType(StringEntry* entry, uint32_t* handle);
 
 inline void FreeStringEntries(StringEntry* entries)
 {
@@ -2381,10 +2381,10 @@ struct StringTable
     void* endOfChain;
     StringEntry* entries;
 
-    void BSTScatterTableBase_dtor_LooksMenu();
+    void BSTScatterTableBase_dtor_HeadPartType();
 };
 
-void StringTable::BSTScatterTableBase_dtor_LooksMenu()
+void StringTable::BSTScatterTableBase_dtor_HeadPartType()
 {
     StringEntry* entry = entries;
     if (entry)
@@ -2395,7 +2395,7 @@ void StringTable::BSTScatterTableBase_dtor_LooksMenu()
             --remaining;
             if (entry->text)
             {
-                BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int(entry, &entry->handle);
+                BSTScatterTableKernel_NoOpFunctor_HeadPartType(entry, &entry->handle);
                 entry->text = 0;
             }
             ++entry;
@@ -2413,7 +2413,7 @@ void StringTable::BSTScatterTableBase_dtor_LooksMenu()
         freeCount = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_LooksMenu
+}   // namespace ns_BSTScatterTableBase_dtor_HeadPartType
 
 // @f4 0x140b44290
 namespace ns_ButtonEvent_dtor {
@@ -2442,17 +2442,17 @@ void IDEvent_dtor(char* arg0)
 }   // namespace ns_IDEvent_dtor
 
 // @f4 0x140b44420
-namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSHeadPart_HeadPartType_u_int {
-void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_u_int(void*);
+namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSHeadPart {
+void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator(void*);
 
-int BSTHashMapBase_CopyKV_operator_call_BGSHeadPart_HeadPartType_u_int(void* apArg1)
+int BSTHashMapBase_CopyKV_operator_call_BGSHeadPart(void* apArg1)
 {
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
-    BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_u_int(v1);
+    BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSHeadPart_HeadPartType_u_int
+}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BGSHeadPart
 
 // @f4 0x140b44440
 namespace ns_LooksMenuUtils_ChangePresetConfirmCallback_operator_call {
@@ -2503,7 +2503,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ChargenCharacterUpdateEvent>* object
 }   // namespace ns_BSTEventSink_ChargenCharacterUpdateEvent_scalar_deleting_dtor
 
 // @f4 0x140b44590
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_LooksMenu {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2518,14 +2518,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_LooksMenu(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType(void** self, uint32_t flags) {
     self[1] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_LooksMenu
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType
 
 // @f4 0x140b445e0
 namespace ns_BGSChargenUtils_scalar_deleting_dtor {
@@ -2822,7 +2822,7 @@ void *ObjectStub::LooksMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_LooksMenu_scalar_deleting_dtor
 
 // @f4 0x140b448a0
-namespace ns_BSTArray_Add_BSTEventSink_ChargenCharacterUpdateEvent {
+namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2830,7 +2830,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_ChargenCharacterUpdateEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ChargenCharacterUpdateEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -2842,7 +2842,7 @@ uint32_t BSTArray_Add_BSTEventSink_ChargenCharacterUpdateEvent(PointerArray* arr
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_ChargenCharacterUpdateEvent
+}   // namespace ns_BSTArray_Add_ChargenCharacterUpdateEvent
 
 // @f4 0x140b44900
 namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add {
@@ -2868,7 +2868,7 @@ uint32_t BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add(PointerA
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140b44960
-namespace ns_BSTArray_AddUninitialized_LooksMenu {
+namespace ns_BSTArray_AddUninitialized_ChargenCharacterUpdateEvent {
 struct BSTEventSinkChargenCharacterUpdateEvent;  // BSTEventSink<ChargenCharacterUpdateEvent>
 
 // BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>
@@ -2883,10 +2883,10 @@ uint32_t BSTEventSinkChargenCharacterUpdateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkChargenCharacterUpdateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_LooksMenu
+}   // namespace ns_BSTArray_AddUninitialized_ChargenCharacterUpdateEvent
 
 // @f4 0x140b449a0
-namespace ns_BSTArray_AddUninitialized_LooksMenu_2 {
+namespace ns_BSTArray_AddUninitialized_LooksMenuEvent {
 struct BSTEventSinkLooksMenuEvent;  // BSTEventSink<LooksMenuEvent>
 
 // BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>
@@ -2901,10 +2901,10 @@ uint32_t BSTEventSinkLooksMenuEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLooksMenuEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_LooksMenu_2
+}   // namespace ns_BSTArray_AddUninitialized_LooksMenuEvent
 
 // @f4 0x140b449e0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_LooksMenu {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2914,7 +2914,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_LooksMenu(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2922,7 +2922,7 @@ void* BSTScatterTableHeapAllocator_Allocate_LooksMenu(ArrayAllocator*, uint32_t 
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_LooksMenu
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType
 
 // @f4 0x140b44af0
 namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_Clear {
@@ -2967,7 +2967,7 @@ void BSTEventSinkLooksMenuEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140b44c50
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_LooksMenu {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2976,14 +2976,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_LooksMenu(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_HeadPartType(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LooksMenu
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_HeadPartType
 
 // @f4 0x140b44ca0
 namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems {
@@ -2994,12 +2994,12 @@ void BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140b44cb0
-namespace ns_BSTArray_DestructItems_LooksMenu {
+namespace ns_BSTArray_DestructItems_ChargenCharacterUpdateEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LooksMenu()
+void BSTArray_DestructItems_ChargenCharacterUpdateEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_LooksMenu
+}   // namespace ns_BSTArray_DestructItems_ChargenCharacterUpdateEvent
 
 // @f4 0x140b44cc0
 namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems {
@@ -3010,7 +3010,7 @@ void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems()
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140b44cd0
-namespace ns_BSTScatterTableBase_EndImpl_LooksMenu {
+namespace ns_BSTScatterTableBase_EndImpl_BGSHeadPart {
 struct SourceContainer
 {
     uint8_t unk00[0x20];
@@ -3023,7 +3023,7 @@ struct ResultStruct
     uint64_t field_0x08;
 };
 
-extern "C" ResultStruct* BSTScatterTableBase_EndImpl_LooksMenu(SourceContainer* self, ResultStruct* out_result)
+extern "C" ResultStruct* BSTScatterTableBase_EndImpl_BGSHeadPart(SourceContainer* self, ResultStruct* out_result)
 {
     uint64_t base_ptr = self->data_ptr;
 
@@ -3042,7 +3042,7 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_LooksMenu(SourceContainer* 
     out_result->field_0x08 = 0;
     return out_result;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_LooksMenu
+}   // namespace ns_BSTScatterTableBase_EndImpl_BGSHeadPart
 
 // @f4 0x140b44d00
 namespace ns_BGSChargenUtils_GetHairColor {
@@ -3106,7 +3106,7 @@ Entry* Table::BGSChargenUtils_GetHeadPart(int bucket, uint32_t index)
 }   // namespace ns_BGSChargenUtils_GetHeadPart
 
 // @f4 0x140b44d50
-namespace ns_BSTScatterTableKernel_GetNewEntry_LooksMenu {
+namespace ns_BSTScatterTableKernel_GetNewEntry_HeadPartType {
 struct HashEntry
 {
     uint64_t value;     // 00
@@ -3122,7 +3122,7 @@ struct HashTable
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_LooksMenu(HashTable* table, HashEntry* entries)
+HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* entries)
 {
     HashEntry* result = 0;
     if (table->freeCount != 0) {
@@ -3138,11 +3138,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_LooksMenu(HashTable* table, HashEnt
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_LooksMenu
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_HeadPartType
 
 // @f4 0x140b44da0
-namespace ns_BSTScatterTableKernel_GetOccupied_LooksMenu {
-// BSTScatterTableKernel_GetOccupied_LooksMenu: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
+namespace ns_BSTScatterTableKernel_GetOccupied_BGSHeadPart {
+// BSTScatterTableKernel_GetOccupied_BGSHeadPart: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
 struct Entry {
     uint64_t unk00;  // 00
@@ -3155,14 +3155,14 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_LooksMenu(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_BGSHeadPart(Entry* a_begin, Entry* a_end)
 {
     while (IsEmpty(a_begin, a_end)) {
         ++a_begin;
     }
     return a_begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_LooksMenu
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSHeadPart
 
 // @f4 0x140b44dc0
 namespace ns_IDEvent_HasIDCode {
@@ -3186,28 +3186,28 @@ bool InputEvent_HasIDCode(const InputEvent*)
 
 // @f4 0x140b44de0
 namespace ns_BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(int* apOut, int aiA, int aiB);
+void BSCRC32_GenerateCRC_2(int* apOut, int aiA, int aiB);
 
 int BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash(void* apThis, int* apValue)
 {
 	int iResult;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&iResult, *apValue, 0);
+	BSCRC32_GenerateCRC_2(&iResult, *apValue, 0);
 	return iResult;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSHeadPart_HeadPartType_Hash
 
 // @f4 0x140b44e50
-namespace ns_BSTArray_MoveItems_LooksMenu {
+namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_LooksMenu(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_ChargenCharacterUpdateEvent(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
 }
-}   // namespace ns_BSTArray_MoveItems_LooksMenu
+}   // namespace ns_BSTArray_MoveItems_ChargenCharacterUpdateEvent
 
 // @f4 0x140b44e80
 namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems {
@@ -3226,12 +3226,12 @@ void BSTEventSinkLooksMenuEventPtrArray::MoveItems(uint32_t destIndex, uint32_t 
 }   // namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140b44eb0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_HeadPartType {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int()
+void BSTScatterTableKernel_NoOpFunctor_HeadPartType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_HeadPartType
 
 // @f4 0x140b44ec0
 namespace ns_BSTEventSource_LooksMenuEvent_Notify {
@@ -3574,7 +3574,7 @@ extern "C" void* IDEvent_QUserEvent(TargetStruct* self) {
 // @f4 0x140b45650
 namespace ns_InputEvent_QUserEvent {
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -3585,7 +3585,7 @@ void* InputEvent_QUserEvent()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -3688,7 +3688,7 @@ void BSTEventSource::RegisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink
 
 // @f4 0x140b45880
-namespace ns_BSTScatterTableBase_Rehash_LooksMenu {
+namespace ns_BSTScatterTableBase_Rehash_HeadPartType {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -3699,16 +3699,16 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_LooksMenu
+struct Entry_BSTScatterTableBase_Rehash_HeadPartType
 {
     unsigned int key;
     unsigned int pad04;
-    Entry_BSTScatterTableBase_Rehash_LooksMenu* next;
+    Entry_BSTScatterTableBase_Rehash_HeadPartType* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_LooksMenu
+struct Table_BSTScatterTableBase_Rehash_HeadPartType
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -3716,20 +3716,20 @@ struct Table_BSTScatterTableBase_Rehash_LooksMenu
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_LooksMenu* entries;
+    Entry_BSTScatterTableBase_Rehash_HeadPartType* entries;
 };
 
-void BSTScatterTableKernel_SetAt_LooksMenu_2(Table_BSTScatterTableBase_Rehash_LooksMenu* table, Entry_BSTScatterTableBase_Rehash_LooksMenu* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_LooksMenu* source);
+void BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_HeadPartType* table, Entry_BSTScatterTableBase_Rehash_HeadPartType* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_HeadPartType* source);
 
-void BSTScatterTableBase_Rehash_LooksMenu(Table_BSTScatterTableBase_Rehash_LooksMenu* table)
+void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_HeadPartType* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_LooksMenu* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_HeadPartType* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_LooksMenu* entries = (Entry_BSTScatterTableBase_Rehash_LooksMenu*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_LooksMenu), 0, false);
+    Entry_BSTScatterTableBase_Rehash_HeadPartType* entries = (Entry_BSTScatterTableBase_Rehash_HeadPartType*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_HeadPartType), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -3746,15 +3746,15 @@ void BSTScatterTableBase_Rehash_LooksMenu(Table_BSTScatterTableBase_Rehash_Looks
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_LooksMenu* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_HeadPartType* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_LooksMenu_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_2(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -3763,11 +3763,11 @@ void BSTScatterTableBase_Rehash_LooksMenu(Table_BSTScatterTableBase_Rehash_Looks
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_LooksMenu
+}   // namespace ns_BSTScatterTableBase_Rehash_HeadPartType
 
 // @f4 0x140b45990
-namespace ns_BSTArray_RemoveFast_LooksMenu {
-void BSTArray_RemoveFast_LooksMenu(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent {
+void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3780,7 +3780,7 @@ void BSTArray_RemoveFast_LooksMenu(void* storage, uint32_t first, uint32_t count
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_LooksMenu
+}   // namespace ns_BSTArray_RemoveFast_ChargenCharacterUpdateEvent
 
 // @f4 0x140b459f0
 namespace ns_BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -3813,7 +3813,7 @@ void LooksMenuEventHelper_SendEvent(char* arg0, uint32_t arg1)
 }   // namespace ns_LooksMenuEventHelper_SendEvent
 
 // @f4 0x140b45a80
-namespace ns_BSTScatterTableKernel_SetAt_LooksMenu_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint32_t key;
@@ -3829,7 +3829,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -3848,7 +3848,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_LooksMenu_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -3860,7 +3860,7 @@ bool BSTScatterTableKernel_SetAt_LooksMenu_2(SetTable* table, SetEntry* entries,
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -3879,10 +3879,10 @@ bool BSTScatterTableKernel_SetAt_LooksMenu_2(SetTable* table, SetEntry* entries,
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_LooksMenu_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator
 
 // @f4 0x140b45c10
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_u_int {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -3893,27 +3893,27 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_LooksMenu(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_LooksMenu(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_HeadPartType(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_u_int(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_LooksMenu(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_LooksMenu(map);
+        BSTScatterTableBase_Rehash_HeadPartType(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x140b45d00
 namespace ns_BSTArray_unsigned_char_BSTArrayHeapAllocator_SetSize {
@@ -3957,7 +3957,7 @@ bool UcharArray::SetSize(uint32_t newSize)
 namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_LooksMenu(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_ChargenCharacterUpdateEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -4042,7 +4042,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_LooksMenu(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ChargenCharacterUpdateEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -4103,76 +4103,76 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_LooksMenu
 
 // @f4 0x142a84be0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu
 
 // @f4 0x142a84bf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu
 
 // @f4 0x142a84c00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu
 
 // @f4 0x142a84c10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu
 
 // @f4 0x142a84c20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu
 
 // @f4 0x142a84c30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu
 
 // @f4 0x142a84c40
 namespace ns_init_BodyCameraRotationSC {
 class BSFixedString;
 
-extern BSFixedString BodyCameraRotationSC_LooksMenu;
+extern BSFixedString BodyCameraRotationSC;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
 extern int atexit_atonexit(void (*callback)());
 extern void atexit_BodyCameraRotationSC();
@@ -4180,7 +4180,7 @@ extern void atexit_BodyCameraRotationSC();
 // src: The initializer's string literal supplies the name.
 void InitializeFBodyCameraRotationFixedString()
 {
-    BSFixedString_ctor_char(&BodyCameraRotationSC_LooksMenu, "fBodyCameraRotation");
+    BSFixedString_ctor_char(&BodyCameraRotationSC, "fBodyCameraRotation");
     atexit_atonexit(atexit_BodyCameraRotationSC);
 }
 }   // namespace ns_init_BodyCameraRotationSC
@@ -4240,11 +4240,11 @@ void InitializeBDoNotInterruptFixedString()
 // @f4 0x142a84d00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LooksMenu {
 extern unsigned char EmptyIdentifierSC_LooksMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_LooksMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_LooksMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LooksMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LooksMenu
 
@@ -4336,7 +4336,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_LooksMenu()
 
 // @f4 0x142a855e0
 namespace ns_init_g_LooksMenuFactory {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
 extern "C" void UI_RegisterMenu(void* p, const char* name, void (*fn)(), int flags);
@@ -4344,10 +4344,10 @@ extern "C" void TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu();
 
 void init_g_LooksMenuFactory()
 {
-    void* p = BSTSingletonSDMBase_pinstanceS_26;
+    void* p = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!p) {
         p = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = p;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = p;
     }
     UI_RegisterMenu(p, "LooksMenu", TMenuFactory_LooksMenu_g_pLooksMenuNameA_CreateMenu, 0);
 }
@@ -4427,7 +4427,7 @@ int init_BSScript_Constants_sStateVarNameC_LooksMenu()
 
 // @f4 0x142a857a0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_LooksMenu[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4435,7 +4435,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_LooksMenu, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_LooksMenu, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_LooksMenu
@@ -4502,12 +4502,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -4519,67 +4519,67 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LooksMenu
 
 // @f4 0x142bcc9c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LooksMenu
 
 // @f4 0x142bcc9d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LooksMenu
 
 // @f4 0x142bcc9e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LooksMenu
 
 // @f4 0x142bcc9f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LooksMenu
 
 // @f4 0x142bcca00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LooksMenu
 
 // @f4 0x142bcca10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LooksMenu_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LooksMenu
 
 // @f4 0x142bcca20
 namespace ns_atexit_BodyCameraRotationSC {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char BodyCameraRotationSC_LooksMenu;
+extern char BodyCameraRotationSC;
 void BSFixedString_dtor(void *object);
 
-void atexit_BodyCameraRotationSC() { BSFixedString_dtor(&BodyCameraRotationSC_LooksMenu); }
+void atexit_BodyCameraRotationSC() { BSFixedString_dtor(&BodyCameraRotationSC); }
 }   // namespace ns_atexit_BodyCameraRotationSC
 
 // @f4 0x142bcca30

@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTSingletonSDMBase_pinstanceS_260;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_154[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PerkPointIncreaseEvent >* BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PerkPointIncreaseEvent >(BSTEventSink<PerkPointIncreaseEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_260) {
-        BSTSingletonSDMBase_pinstanceS_260 = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_154, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent) {
+        BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent = BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_260->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent->RegisterSink(sink);
 }

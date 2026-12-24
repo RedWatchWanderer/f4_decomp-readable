@@ -5,7 +5,7 @@
 
 // @f4 0x141bc9a10
 namespace ns_NiObjectGroup_ctor {
-extern "C" void* NiMalloc_u_int64(uint32_t size);
+extern "C" void* NiMalloc_uint64(uint32_t size);
 
 struct NiObjectGroup_ctor_Struct {
     uint32_t unk00;
@@ -19,7 +19,7 @@ extern "C" NiObjectGroup_ctor_Struct* NiObjectGroup_ctor(NiObjectGroup_ctor_Stru
 {
     self->unk00 = size;
     if (size != 0) {
-        self->unk08 = NiMalloc_u_int64(size);
+        self->unk08 = NiMalloc_uint64(size);
     } else {
         self->unk08 = nullptr;
     }
@@ -33,7 +33,7 @@ extern "C" NiObjectGroup_ctor_Struct* NiObjectGroup_ctor(NiObjectGroup_ctor_Stru
 // @f4 0x141bc9a60
 namespace ns_NiObjectGroup_dtor {
 class PinnedArrayAllocator;
-void NiFree_void(PinnedArrayAllocator* allocator);
+void NiFree_NiMemoryDefines(PinnedArrayAllocator* allocator);
 
 class PinnedArrayAllocatorFunctor
 {
@@ -47,6 +47,6 @@ private:
 
 void PinnedArrayAllocatorFunctor::NiObjectGroup_dtor()
 {
-    NiFree_void(allocator);
+    NiFree_NiMemoryDefines(allocator);
 }
 }   // namespace ns_NiObjectGroup_dtor

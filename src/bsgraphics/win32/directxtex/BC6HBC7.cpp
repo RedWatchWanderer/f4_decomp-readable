@@ -141,8 +141,8 @@ private:
 extern const D3DX_BC6H::ModeDescriptor DirectX_D3DX_BC6H_ms_aDesc[][82];
 extern D3DX_BC6H::ModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
 extern const int DirectX_D3DX_BC6H_ms_aModeToInfo[];
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
-extern const uint8_t g_aFixUp_BC6HBC7[3][64][3];
+extern const uint8_t g_aPartitionTable[3][64][16];
+extern const uint8_t g_aFixUp[3][64][3];
 extern const int DirectX_g_aWeights3[];
 extern const int DirectX_g_aWeights4[];
 
@@ -156,7 +156,7 @@ inline static bool IsFixUpOffset(_In_range_(0,2) size_t uPartitions, _In_range_(
 {
     for(size_t p = 0; p <= uPartitions; p++)
     {
-        if(uOffset == g_aFixUp_BC6HBC7[uPartitions][uShape][p])
+        if(uOffset == g_aFixUp[uPartitions][uShape][p])
         {
             return true;
         }
@@ -277,7 +277,7 @@ void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
                 return;
             }
 
-            size_t uRegion = g_aPartitionTable_BC6HBC7[info.uPartitions][uShape][i];
+            size_t uRegion = g_aPartitionTable[info.uPartitions][uShape][i];
 
             // Unquantize endpoints and interpolate
             int r1 = Unquantize(aEndPts[uRegion].A.r, info.RGBAPrec[0][0].r, bSigned);
@@ -956,11 +956,11 @@ private:
 
 extern const D3DX_BC6H::ModeDescriptor DirectX_D3DX_BC6H_ms_aDesc[][82];
 extern D3DX_BC6H::ModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-extern const uint8_t g_aFixUp_BC6HBC7[3][64][3];
+extern const uint8_t g_aFixUp[3][64][3];
 
 inline bool IsFixUpOffset(size_t uPartitions, size_t uShape, size_t uOffset) {
   for (size_t p = 0; p <= uPartitions; p++)
-    if (uOffset == g_aFixUp_BC6HBC7[uPartitions][uShape][p])
+    if (uOffset == g_aFixUp[uPartitions][uShape][p])
       return true;
   return false;
 }
@@ -1041,7 +1041,7 @@ struct BC6HModeInfo {
 struct BC6HEncoder;
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
+extern const uint8_t g_aPartitionTable[3][64][16];
 extern void DirectX_OptimizeRGB_BC6HBC7(const BC6HHdrColor*, BC6HHdrColor*, BC6HHdrColor*,
                          uint32_t, size_t, const size_t*) throw();
 extern void DirectX_INTColor_Set(BC6HIntegerColor*, const BC6HHdrColor&, bool) throw();
@@ -1058,7 +1058,7 @@ float DirectX_D3DX_BC6H_RoughMSE(const BC6HEncoder* encoder, BC6HEncodeParams* p
     for (size_t partition = 0; partition <= partitions; ++partition) {
         size_t count = 0;
         for (size_t i = 0; i < 16; ++i) {
-            if (g_aPartitionTable_BC6HBC7[partitions][parameters->shape][i] == partition)
+            if (g_aPartitionTable[partitions][parameters->shape][i] == partition)
                 pixelIndices[count++] = i;
         }
 
@@ -1098,8 +1098,8 @@ namespace ns_DirectX_D3DX_BC7_Decode {
 extern const int DirectX_g_aWeights2[4];                 // g_aWeights2
 extern const int DirectX_g_aWeights3[8];                 // g_aWeights3
 extern const int DirectX_g_aWeights4[16];                // g_aWeights4
-extern const uint8_t g_aFixUp_BC6HBC7[3][64][3];      // g_aFixUp
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];     // g_aPartitionTable
+extern const uint8_t g_aFixUp[3][64][3];      // g_aFixUp
+extern const uint8_t g_aPartitionTable[3][64][16];     // g_aPartitionTable
 
 // src: PC_PDB_2019 0x141d5e3a0
 // src: DirectXTex jan2013 BC6HBC7.cpp / BC.h (MIT licence, Microsoft Corporation)
@@ -1297,7 +1297,7 @@ inline static bool IsFixUpOffset(size_t uPartitions, size_t uShape, size_t uOffs
 {
     for(size_t p = 0; p <= uPartitions; p++)
     {
-        if(uOffset == g_aFixUp_BC6HBC7[uPartitions][uShape][p])
+        if(uOffset == g_aFixUp[uPartitions][uShape][p])
         {
             return true;
         }
@@ -1490,7 +1490,7 @@ void D3DX_BC7::Decode(HDRColorA* pOut) const
 
         for(i = 0; i < 16; ++i)
         {
-            uint8_t uRegion = g_aPartitionTable_BC6HBC7[uPartitions][uShape][i];
+            uint8_t uRegion = g_aPartitionTable[uPartitions][uShape][i];
             LDRColorA outPixel;
             if(uIndexPrec2 == 0)
             {
@@ -1740,8 +1740,8 @@ struct BC7ModeInfo {
 
 extern "C" {
     extern const BC7ModeInfo DirectX_D3DX_BC7_ms_aInfo[8];
-    extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
-    extern const uint8_t g_aFixUp_BC6HBC7[3][64][3];
+    extern const uint8_t g_aPartitionTable[3][64][16];
+    extern const uint8_t g_aFixUp[3][64][3];
     float DirectX_ComputeError(const LDRColorA& pixel, const LDRColorA aPalette[], uint8_t uIndexPrec, uint8_t uIndexPrec2, size_t* pBestIndex, size_t* pBestIndex2);
 }
 
@@ -1777,16 +1777,16 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
     }
 
     for (size_t i = 0; i < 16; ++i) {
-        size_t p = g_aPartitionTable_BC6HBC7[uPartitions][uShape][i];
+        size_t p = g_aPartitionTable[uPartitions][uShape][i];
         afTotErr[p] += DirectX_ComputeError(pEP->aLDRPixels[i], aPalette[p], uIndexPrec, uIndexPrec2, &aIndices[i], &aIndices2[i]);
     }
 
     if (uIndexPrec2 == 0) {
         for (size_t p = 0; p <= uPartitions; ++p) {
-            if (aIndices[g_aFixUp_BC6HBC7[uPartitions][uShape][p]] & uMostSignificantBit) {
+            if (aIndices[g_aFixUp[uPartitions][uShape][p]] & uMostSignificantBit) {
                 std::swap(endPts[p].A, endPts[p].B);
                 for (size_t i = 0; i < 16; ++i) {
-                    if (g_aPartitionTable_BC6HBC7[uPartitions][uShape][i] == p) {
+                    if (g_aPartitionTable[uPartitions][uShape][i] == p) {
                         aIndices[i] = static_cast<size_t>(uNumIndices - 1) - aIndices[i];
                     }
                 }
@@ -1794,12 +1794,12 @@ void D3DX_BC7::AssignIndices(const EncodeParams* pEP, size_t uShape, size_t uInd
         }
     } else {
         for (size_t p = 0; p <= uPartitions; ++p) {
-            if (aIndices[g_aFixUp_BC6HBC7[uPartitions][uShape][p]] & uMostSignificantBit) {
+            if (aIndices[g_aFixUp[uPartitions][uShape][p]] & uMostSignificantBit) {
                 std::swap(endPts[p].A.r, endPts[p].B.r);
                 std::swap(endPts[p].A.g, endPts[p].B.g);
                 std::swap(endPts[p].A.b, endPts[p].B.b);
                 for (size_t i = 0; i < 16; ++i) {
-                    if (g_aPartitionTable_BC6HBC7[uPartitions][uShape][i] == p) {
+                    if (g_aPartitionTable[uPartitions][uShape][i] == p) {
                         aIndices[i] = static_cast<size_t>(uNumIndices - 1) - aIndices[i];
                     }
                 }
@@ -1822,8 +1822,8 @@ namespace ns_DirectX_D3DX_BC7_EmitBlock {
 extern const int DirectX_g_aWeights2[4];                 // g_aWeights2
 extern const int DirectX_g_aWeights3[8];                 // g_aWeights3
 extern const int DirectX_g_aWeights4[16];                // g_aWeights4
-extern const uint8_t g_aFixUp_BC6HBC7[3][64][3];      // g_aFixUp
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];     // g_aPartitionTable
+extern const uint8_t g_aFixUp[3][64][3];      // g_aFixUp
+extern const uint8_t g_aPartitionTable[3][64][16];     // g_aPartitionTable
 
 // src: PC_PDB_2019 0x141d60d80
 // src: DirectXTex jan2013 BC6HBC7.cpp / BC.h (MIT licence, Microsoft Corporation)
@@ -2021,7 +2021,7 @@ inline static bool IsFixUpOffset(size_t uPartitions, size_t uShape, size_t uOffs
 {
     for(size_t p = 0; p <= uPartitions; p++)
     {
-        if(uOffset == g_aFixUp_BC6HBC7[uPartitions][uShape][p])
+        if(uOffset == g_aFixUp[uPartitions][uShape][p])
         {
             return true;
         }
@@ -2251,7 +2251,7 @@ struct ModeInfo
 };
 
 extern const ModeInfo DirectX_D3DX_BC7_ms_aInfo[];       // D3DX_BC7::ms_aInfo
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];   // g_aPartitionTable
+extern const uint8_t g_aPartitionTable[3][64][16];   // g_aPartitionTable
 
 float OptimizeRGBA(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, size_t cSteps, size_t cPixels, const size_t* pIndex);
 float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, size_t cSteps, size_t cPixels, const size_t* pIndex);   // OptimizeRGB
@@ -2288,7 +2288,7 @@ float D3DX_BC7::RoughMSE(EncodeParams* pEP, size_t uShape, size_t uIndexMode)
         size_t np = 0;
         for (size_t i = 0; i < 16; i++)
         {
-            if (g_aPartitionTable_BC6HBC7[uPartitions][uShape][i] == p)
+            if (g_aPartitionTable[uPartitions][uShape][i] == p)
             {
                 auPixIdx[np++] = i;
             }
@@ -2367,7 +2367,7 @@ float D3DX_BC7::RoughMSE(EncodeParams* pEP, size_t uShape, size_t uIndexMode)
     float fTotalErr = 0;
     for (size_t i = 0; i < 16; i++)
     {
-        uint8_t uRegion = g_aPartitionTable_BC6HBC7[uPartitions][uShape][i];
+        uint8_t uRegion = g_aPartitionTable[uPartitions][uShape][i];
         fTotalErr += ComputeError(pEP->aLDRPixels[i], aPalette[uRegion], uIndexPrec, uIndexPrec2, 0, 0);
     }
 
@@ -2635,7 +2635,7 @@ Vector4 Vector4::DirectX_HDRColorA_operator_mul_float(float factor) const
 }   // namespace ns_DirectX_HDRColorA_operator_mul_float
 
 // @f4 0x141d65aa0
-namespace ns_DirectX_HDRColorA_operator_mul_DirectX_HDRColorA {
+namespace ns_DirectX_HDRColorA_operator_mul_BC6HBC7 {
 struct Vector4
 {
     float x;
@@ -2644,12 +2644,12 @@ struct Vector4
     float w;
 };
 
-struct V4_141d65aa0 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_DirectX_HDRColorA(const V4_141d65aa0& o) const; };
-float V4_141d65aa0::DirectX_HDRColorA_operator_mul_DirectX_HDRColorA(const V4_141d65aa0& o) const
+struct LocalV4 { float x, y, z, w; float DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const; };
+float LocalV4::DirectX_HDRColorA_operator_mul_BC6HBC7(const LocalV4& o) const
 {
     return x * o.x + y * o.y + z * o.z + w * o.w;
 }
-}   // namespace ns_DirectX_HDRColorA_operator_mul_DirectX_HDRColorA
+}   // namespace ns_DirectX_HDRColorA_operator_mul_BC6HBC7
 
 // @f4 0x141d65ae0
 namespace ns_DirectX_HDRColorA_operator_sub {

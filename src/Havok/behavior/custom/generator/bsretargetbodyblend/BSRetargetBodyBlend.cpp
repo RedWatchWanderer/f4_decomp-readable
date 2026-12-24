@@ -3,9 +3,12 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <math.h>
 
 // @f4 0x141f72bf0
-namespace ns_BSRetargetBodyBlend_ctor_void {
+namespace ns_BSRetargetBodyBlend_ctor {
 // Havok node type tags.  src: PC_PDB_2019 (hkbNodeType)
 enum hkbNodeType
 {
@@ -71,7 +74,7 @@ BSRetargetBodyBlend::BSRetargetBodyBlend()
     m_pDefaultGenerator = NULL;
     m_pTargetGenerator = NULL;
 }
-}   // namespace ns_BSRetargetBodyBlend_ctor_void
+}   // namespace ns_BSRetargetBodyBlend_ctor
 
 // @f4 0x141f72c50
 namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag {
@@ -83,7 +86,7 @@ extern "C" char BSRetargetBodyBlend_vftable[];   // ??_7BSRetargetBodyBlend@@6B@
 void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self);
 
 // Constructs the generator data at +0x50.  src: reasoned name
-void hkbGeneratorPartitionInfo_ctor_void(void* data);
+void hkbGeneratorPartitionInfo_ctor(void* data);
 
 // Options passed to the constructor.  src: reasoned name
 struct BlendOptions {
@@ -106,7 +109,7 @@ RetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(RetargetBod
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self);
     self->vtable = (void**)hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(self->generator50);
+    hkbGeneratorPartitionInfo_ctor(self->generator50);
     self->flags30 |= 1;
     self->vtable = (void**)BSRetargetBodyBlend_vftable;
     if (flags.value)
@@ -209,18 +212,18 @@ namespace ns_BSRetargetBodyBlend_isValid {
 uint64_t hkStringPtr_getLength(uint64_t);
 uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 
-extern unsigned char string_2379[];
-extern unsigned char string_2378[];
+extern unsigned char str_A_BSRetargetBodyBlend_must_have_a_target[];
+extern unsigned char str_A_BSRetargetBodyBlend_must_have_a_defaul[];
 
 bool BSRetargetBodyBlend_isValid(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
     if (!(value101 != 0)) {
-        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(string_2378));
+        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(str_A_BSRetargetBodyBlend_must_have_a_defaul));
     }
     const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa0);
     if (!(value411 != 0)) {
-        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(string_2379));
+        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(str_A_BSRetargetBodyBlend_must_have_a_target));
     }
     const uint64_t callResult691 = hkStringPtr_getLength(arg3);
     return static_cast<uint32_t>(callResult691) == 0;
@@ -231,7 +234,7 @@ bool BSRetargetBodyBlend_isValid(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 namespace ns_BSRetargetBodyBlend_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(void* mem, void* arg);
+extern "C" void* BSRetargetBodyBlend_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -248,7 +251,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0xb0);
-    return mem ? BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(mem, arg) : 0;
+    return mem ? BSRetargetBodyBlend_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSRetargetBodyBlend_cloneNode
 
@@ -272,7 +275,7 @@ void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 aui
 }   // namespace ns_BSRetargetBodyBlend_generate
 
 // @f4 0x141f72e50
-namespace ns_BSRetargetBodyBlend_ctor_BSRetargetBodyBlend {
+namespace ns_BSRetargetBodyBlend_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -305,14 +308,14 @@ struct Arg1
 
 extern void* hkbGenerator_vftable[];
 extern void* BSRetargetBodyBlend_vftable[];
-void hkbNode_ctor_hkbNode();
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbNode_ctor();
+void hkbGeneratorPartitionInfo_ctor(void*);
 
-Object* BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(Object* apThis, Arg1* apArg1)
+Object* BSRetargetBodyBlend_ctor(Object* apThis, Arg1* apArg1)
 {
-	hkbNode_ctor_hkbNode();
+	hkbNode_ctor();
 	apThis->pVtable = hkbGenerator_vftable;
-	hkbGeneratorPartitionInfo_ctor_void(&apThis->k50);
+	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
 	apThis->pVtable = BSRetargetBodyBlend_vftable;
 	apThis->u78 = 0;
 	apThis->u90 = apArg1->u90;
@@ -321,7 +324,7 @@ Object* BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(Object* apThis, Arg1* apArg
 	apThis->ua0 = v0;
 	return apThis;
 }
-}   // namespace ns_BSRetargetBodyBlend_ctor_BSRetargetBodyBlend
+}   // namespace ns_BSRetargetBodyBlend_ctor_2
 
 // @f4 0x141f72ec0
 namespace ns_AddChildInfo {
@@ -509,3 +512,20 @@ void* DeleteBSRetargetBodyBlend(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace ns_BSRetargetBodyBlend_scalar_deleting_dtor
+
+// @f4 0x141f73020
+namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve {
+extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
+extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
+struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int numElem) {
+    int cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (cap < numElem) {
+        int cap2 = cap + cap;
+        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x18);
+        return res;
+    }
+    *res = 0;
+    return res;
+}
+}   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_reserve

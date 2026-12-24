@@ -246,9 +246,9 @@ public:
     };
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>* BSTSingletonSDMBase_pinstanceS_223;
-extern BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate> BSTSingletonSDMOpStaticBuffer_cBuffer_121;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
+extern BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate> BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateRequiresUpdate;
 
 // src: PDB 1.10.155 0x140a98e10 (InitSDM over the global event's killer source); the lazy source's pointer and its static
 // storage are read through their placeholders here, because the checker binds only placeholders
@@ -256,15 +256,15 @@ template <>
 template <>
 inline void BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>, BSTSingletonSDMOpStaticBuffer>::InitSDM<BSTGlobalEvent::KillSDMEventSource*>(BSTGlobalEvent::KillSDMEventSource* apKiller)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_223)
-        BSTSingletonSDMBase_pinstanceS_223 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_121) BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>(apKiller);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate)
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateRequiresUpdate) BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>(apKiller);
 }
 
 // src: PDB 1.10.155 0x140aa4550 (QInstance)
 template <>
 inline BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>& BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>, BSTSingletonSDMOpStaticBuffer>::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_223;
+    return *BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;
 }
 
 // src: PDB 1.10.155 (class template, the dereference)
@@ -292,7 +292,7 @@ public:
 // the singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised static pinstanceS of the singleton base (src: PDB 1.10.155), which the game
 // reads where the code calls QInstance()
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 // src: PDB 1.10.155 (class, the nested enumeration and OnButtonRelease with its parameter)
 class MultiActivateManager
@@ -311,7 +311,7 @@ public:
     void OnButtonRelease(BUTTON_INDEX aeButton);
 };
 
-extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_221;
+extern MultiActivateManager* BSTSingletonSDMBase_pinstanceS_MultiActivateManager;
 
 // src: PDB 1.10.155 (class BSInputEventUser: vtable slots and member)
 class BSInputEventUser
@@ -428,7 +428,7 @@ void HUDQuickContainerDataModel::HandleEvent(const ButtonEvent* apEvent)
 
         if (ReceivedActivatePress && apEvent->QReleased(0.0f))
         {
-            if (BSTSingletonSDMBase_pinstanceS_20->OtherEventEnabled(2)) OnActivate();
+            if (BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(2)) OnActivate();
             ReceivedActivatePress = false;
             apEvent->SetHandled_Continue();
             return;
@@ -485,12 +485,12 @@ void HUDQuickContainerDataModel::HandleEvent(const ButtonEvent* apEvent)
     {
         if (apEvent->QReleased(0.0f))
         {
-            BSTSingletonSDMBase_pinstanceS_221->OnButtonRelease(MultiActivateManager::BTN_SECONDARYACTIVATE);
+            BSTSingletonSDMBase_pinstanceS_MultiActivateManager->OnButtonRelease(MultiActivateManager::BTN_SECONDARYACTIVATE);
 
             // Q14: the event Notify is sent, kept for the bytes (the PDB lists no such local)
             QuickContainerStateRequiresUpdate requiresUpdate;
-            if (!BSTSingletonSDMBase_pinstanceS_223)
-                BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>, BSTSingletonSDMOpStaticBuffer>::InitSDM(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
+            if (!BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate)
+                BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>, BSTSingletonSDMOpStaticBuffer>::InitSDM(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
             BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>, BSTSingletonSDMOpStaticBuffer>::QInstance().Notify(requiresUpdate);
         }
 

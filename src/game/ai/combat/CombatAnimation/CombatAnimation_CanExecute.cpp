@@ -164,7 +164,7 @@ public:
     bool HasAction(const TESObjectREFR* apRef, const BGSAction* apAction);
 };
 
-extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_30;
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 extern const int pCombatAnimationActionArray[];   // default-object index of each CombatAnimation::ANIM
 
 class TESObjectREFR
@@ -206,7 +206,7 @@ CombatAnimation::CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data 
 
 bool CombatAnimation::CanExecute() const
 {
-    return BSTSingletonSDMBase_pinstanceS_30->HasAction(ActionData.spSource.m_pObject, ActionData.pAction);
+    return BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(ActionData.spSource.m_pObject, ActionData.pAction);
 }
 
 // src: PC_PDB_2019 0x140ffa350

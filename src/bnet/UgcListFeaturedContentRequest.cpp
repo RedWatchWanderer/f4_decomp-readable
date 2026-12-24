@@ -2,6 +2,87 @@
 #include "f4_common.h"
 
 // @f4 0x14263c740
+namespace ns_bnet_UgcListFeaturedContentRequest_ctor_Ugc_ListFeaturedParams {
+// src: RTTI (??_7UgcListFeaturedContentRequest@bnet@@6B@; bases HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>,
+// HttpResponseInfo>> and BaseHttpRequest). Builds the "list featured content" query URL into a temporary, hands it to the
+// HttpRequest base (request kind 6), then fills the request.
+
+namespace bnet
+{
+    class Session;
+    class UgcContentListCallback;
+    struct UgcListFeaturedContentOptions;
+
+    // bnet's free hook (set at startup).
+    extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
+
+    // Fixed-capacity string with heap overflow, as built by the query builders.
+    class QueryString
+    {
+    public:
+        ~QueryString()
+        {
+            if (m_pHeapBegin)
+            {
+                bnet_impl_detail_ToValue_ctor_helper(m_pHeapBegin);
+                m_pHeapBegin = 0;
+                m_pHeapEnd = 0;
+                m_pHeapCapacity = 0;
+            }
+        }
+
+        const char* c_str() const { return m_pHeapCapacity == m_pHeapBegin ? m_acBuffer : m_pHeapBegin; }
+
+        char*    m_pHeapBegin;     // 00
+        char*    m_pHeapEnd;       // 08
+        char*    m_pHeapCapacity;  // 10
+        uint64_t m_uiLength;       // 18
+        char     m_acBuffer[0xFB0];// 20
+    };
+
+    QueryString BuildUrl(const Session* apSession, const char* apEndpoint, const UgcListFeaturedContentOptions& akOptions);
+
+    class BaseHttpRequest;
+    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent;
+    void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
+    void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
+    void bnet_BaseHttpRequest_AddLanguage(BaseHttpRequest* apThis);
+
+    class __declspec(novtable) BaseHttpRequest
+    {
+    public:
+        virtual ~BaseHttpRequest();
+    };
+
+    // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
+    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent : public BaseHttpRequest
+    {
+    public:
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+            const UgcContentListCallback& akCallback, bool abFlag);
+    };
+
+    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent
+    {
+    public:
+        UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
+            const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback);
+        virtual ~UgcListFeaturedContentRequest();
+    };
+
+    UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
+        const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback) :
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
+    {
+        bnet_BaseHttpRequest_AddBNETKey(this);
+        bnet_BaseHttpRequest_AddFingerprint(this);
+        bnet_BaseHttpRequest_AddLanguage(this);
+    }
+}
+}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor_Ugc_ListFeaturedParams
+
+// @f4 0x14263c820
 namespace ns_bnet_UgcListFeaturedContentRequest_ctor {
 // src: RTTI (??_7UgcListFeaturedContentRequest@bnet@@6B@; bases HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>,
 // HttpResponseInfo>> and BaseHttpRequest). Builds the "list featured content" query URL into a temporary, hands it to the
@@ -40,95 +121,14 @@ namespace bnet
         char     m_acBuffer[0xFB0];// 20
     };
 
-    QueryString BuildUrl(const Session* apSession, const char* apEndpoint, const UgcListFeaturedContentOptions& akOptions);
-
-    class BaseHttpRequest;
-    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_3;
-    void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
-    void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
-    void bnet_BaseHttpRequest_AddLanguage(BaseHttpRequest* apThis);
-
-    class __declspec(novtable) BaseHttpRequest
-    {
-    public:
-        virtual ~BaseHttpRequest();
-    };
-
-    // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_3 : public BaseHttpRequest
-    {
-    public:
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
-            const UgcContentListCallback& akCallback, bool abFlag);
-    };
-
-    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_3
-    {
-    public:
-        UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
-            const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback);
-        virtual ~UgcListFeaturedContentRequest();
-    };
-
-    UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
-        const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(6, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
-    {
-        bnet_BaseHttpRequest_AddBNETKey(this);
-        bnet_BaseHttpRequest_AddFingerprint(this);
-        bnet_BaseHttpRequest_AddLanguage(this);
-    }
-}
-}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor
-
-// @f4 0x14263c820
-namespace ns_bnet_UgcListFeaturedContentRequest_ctor_2 {
-// src: RTTI (??_7UgcListFeaturedContentRequest@bnet@@6B@; bases HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>,
-// HttpResponseInfo>> and BaseHttpRequest). Builds the "list featured content" query URL into a temporary, hands it to the
-// HttpRequest base (request kind 6), then fills the request.
-
-namespace bnet
-{
-    class Session;
-    class UgcContentListCallback;
-    struct UgcListFeaturedContentOptions;
-
-    // bnet's free hook (set at startup).
-    extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* apMemory);
-
-    // Fixed-capacity string with heap overflow, as built by the query builders.
-    class QueryString
-    {
-    public:
-        ~QueryString()
-        {
-            if (m_pHeapBegin)
-            {
-                bnet_impl_detail_ToValue_ctor_helper(m_pHeapBegin);
-                m_pHeapBegin = 0;
-                m_pHeapEnd = 0;
-                m_pHeapCapacity = 0;
-            }
-        }
-
-        const char* c_str() const { return m_pHeapCapacity == m_pHeapBegin ? m_acBuffer : m_pHeapBegin; }
-
-        char*    m_pHeapBegin;     // 00
-        char*    m_pHeapEnd;       // 08
-        char*    m_pHeapCapacity;  // 10
-        uint64_t m_uiLength;       // 18
-        char     m_acBuffer[0xFB0];// 20
-    };
-
     int GetCurrentPlatform();
     QueryString BuildUrl(const Session* apSession, const char* apEndpoint, int aePlatform);
 
     class BaseHttpRequest;
-    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_3;
+    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent;
     void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
     void bnet_BaseHttpRequest_AddLanguage(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -138,14 +138,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_3 : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent : public BaseHttpRequest
     {
     public:
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
             const UgcContentListCallback& akCallback, bool abFlag);
     };
 
-    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_3
+    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent
     {
     public:
         UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
@@ -155,17 +155,17 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
         const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(6, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
         bnet_BaseHttpRequest_AddLanguage(this);
     }
 }
-}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor_2
+}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor
 
 // @f4 0x14263c910
-namespace ns_bnet_UgcListFeaturedContentRequest_ctor_3 {
+namespace ns_bnet_UgcListFeaturedContentRequest_ctor_User_Ugc {
 // src: RTTI (??_7UgcListFeaturedContentRequest@bnet@@6B@; bases HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>,
 // HttpResponseInfo>> and BaseHttpRequest). Builds the "list featured content" query URL into a temporary, hands it to the
 // HttpRequest base (request kind 6), then fills the request.
@@ -206,10 +206,10 @@ namespace bnet
     QueryString BuildUrl(const Session* apSession, const char* apEndpoint, const UgcListFeaturedContentOptions& akOptions);
 
     class BaseHttpRequest;
-    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_3;
+    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent;
     void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
     void bnet_BaseHttpRequest_AddLanguage(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -219,14 +219,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_3 : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent : public BaseHttpRequest
     {
     public:
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
             const UgcContentListCallback& akCallback, bool abFlag);
     };
 
-    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_3
+    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent
     {
     public:
         UgcListFeaturedContentRequest(const char* apBody, const Session* apSession, const char* apEndpoint,
@@ -236,18 +236,18 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const char* apBody, const Session* apSession,
         const char* apEndpoint, const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(6, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
-        bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, apBody, true);
+        bnet_BaseHttpRequest_AddUserToken_User_bool(this, apBody, true);
         bnet_BaseHttpRequest_AddLanguage(this);
     }
 }
-}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor_3
+}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor_User_Ugc
 
 // @f4 0x14263ca10
-namespace ns_bnet_UgcListFeaturedContentRequest_ctor_4 {
+namespace ns_bnet_UgcListFeaturedContentRequest_ctor_User {
 // src: RTTI (??_7UgcListFeaturedContentRequest@bnet@@6B@; bases HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>,
 // HttpResponseInfo>> and BaseHttpRequest). Builds the "list featured content" query URL into a temporary, hands it to the
 // HttpRequest base (request kind 6), then fills the request.
@@ -289,10 +289,10 @@ namespace bnet
     QueryString BuildUrl(const Session* apSession, const char* apEndpoint, int aePlatform);
 
     class BaseHttpRequest;
-    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_3;
+    class HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent;
     void bnet_BaseHttpRequest_AddBNETKey(BaseHttpRequest* apThis);
     void bnet_BaseHttpRequest_AddFingerprint(BaseHttpRequest* apThis);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(BaseHttpRequest* apThis, const char* apBody, bool abFlag);
     void bnet_BaseHttpRequest_AddLanguage(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -302,14 +302,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_3 : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent : public BaseHttpRequest
     {
     public:
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
             const UgcContentListCallback& akCallback, bool abFlag);
     };
 
-    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_3
+    class UgcListFeaturedContentRequest : public HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent
     {
     public:
         UgcListFeaturedContentRequest(const char* apBody, const Session* apSession, const char* apEndpoint,
@@ -319,15 +319,15 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const char* apBody, const Session* apSession,
         const char* apEndpoint, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_3(6, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
-        bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, apBody, true);
+        bnet_BaseHttpRequest_AddUserToken_User_bool(this, apBody, true);
         bnet_BaseHttpRequest_AddLanguage(this);
     }
 }
-}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor_4
+}   // namespace ns_bnet_UgcListFeaturedContentRequest_ctor_User
 
 // @f4 0x14263cbf0
 namespace ns_bnet_UgcListFeaturedContentRequest_ApplyResponse {
@@ -405,24 +405,24 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_5(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UgcContent_25(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
-__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_19(BNetScopedData* self, void* ptr) throw(...);
+__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertContentArray(void* node, bool flag, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_28(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_28(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_FixedVector_UgcContent_25(this, (BNetResponseData**)&other);
 }
 
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
-    bnet_impl_UniquePtrFactory_Create_19(this, p);
+    bnet_impl_UniquePtrFactory_Create_FixedVector_UgcContent_25(this, p);
 }
 
 static inline BNetPayload* AllocPayload() {
@@ -441,7 +441,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_5(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UgcContent_25(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

@@ -134,7 +134,7 @@ private:
     bool QCameraEquals(unsigned cameraState) const;
 };
 
-extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern SettingT<INIPrefSettingCollection> fPipboyEffectColorR;
 extern SettingT<INIPrefSettingCollection> fPipboyEffectColorG;
 extern SettingT<INIPrefSettingCollection> fPipboyEffectColorB;
@@ -157,7 +157,7 @@ void PipboyStatusData::Update()
     PipboyPrimitiveValue<bool>* animationValue = status->GetPrimitiveMember<bool>(PipboyStatusData_IsInAnimationKeySC);
     animationValue->SetValue(IsInAnimation());
 
-    const bool inAutoVanity = BSTSingletonSDMBase_pinstanceS_6 && BSTSingletonSDMBase_pinstanceS_6->IsInAutoVanityMode();
+    const bool inAutoVanity = BSTSingletonSDMBase_pinstanceS_PlayerCamera && BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInAutoVanityMode();
     status->GetPrimitiveMember<bool>(PipboyStatusData_IsInAutoVanityKeySC)->SetValue(inAutoVanity);
 
     effectColor->GetPrimitiveMember<float>(0)->SetValue(fPipboyEffectColorR.uValue.f);

@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x1401c4b90
-namespace ns_lambda_b5488091_operator_call {
+namespace ns_BipedAnim_lambda_b5488091_operator_call {
 class BSLight;
 class NiCollisionObject;
 class NiExtraData;
@@ -388,4 +388,4 @@ BSVisit::BSVisitControl lambda_b548809170cc7245b61d6187626d0412::operator()(NiAV
     }
     return BSVisit::kContinue;
 }
-}   // namespace ns_lambda_b5488091_operator_call
+}   // namespace ns_BipedAnim_lambda_b5488091_operator_call

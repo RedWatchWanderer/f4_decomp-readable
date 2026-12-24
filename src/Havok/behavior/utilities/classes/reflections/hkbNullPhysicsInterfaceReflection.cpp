@@ -18,15 +18,15 @@ struct Object
     void* m10; // +0x10
 };
 
-extern unsigned char hkbNullPhysicsInterface_vftable[];
-extern unsigned char hkbNullPhysicsInterface_vftable_2[];
+extern unsigned char hkbNullPhysicsInterface_vftable_hkReferencedObject[];
+extern unsigned char hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 
 void finishLoadedObjecthkbNullPhysicsInterface(Object* apArg1)
 {
     if (apArg1 != 0)
     {
-        apArg1->m0 = hkbNullPhysicsInterface_vftable;
-        apArg1->m10 = hkbNullPhysicsInterface_vftable_2;
+        apArg1->m0 = hkbNullPhysicsInterface_vftable_hkReferencedObject;
+        apArg1->m10 = hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface;
     }
 }
 }   // namespace ns_finishLoadedObjecthkbNullPhysicsInterface
@@ -50,11 +50,11 @@ void cleanupLoadedObjecthkbNullPhysicsInterface(Object* apArg1)
 
 // @f4 0x141dee7c0
 namespace ns_getVtablehkbNullPhysicsInterface {
-extern unsigned char hkbNullPhysicsInterface_vftable[];
+extern unsigned char hkbNullPhysicsInterface_vftable_hkReferencedObject[];
 
 void* getVtablehkbNullPhysicsInterface()
 {
-    return hkbNullPhysicsInterface_vftable;
+    return hkbNullPhysicsInterface_vftable_hkReferencedObject;
 }
 }   // namespace ns_getVtablehkbNullPhysicsInterface
 
@@ -69,13 +69,13 @@ struct Object
     void* m10; // +0x10
 };
 
-extern unsigned char hkbNullPhysicsInterface_vftable[];
-extern unsigned char hkbNullPhysicsInterface_vftable_2[];
+extern unsigned char hkbNullPhysicsInterface_vftable_hkReferencedObject[];
+extern unsigned char hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 
 Object* hkbNullPhysicsInterface_ctor(Object* apArg1)
 {
-    apArg1->m0 = hkbNullPhysicsInterface_vftable;
-    apArg1->m10 = hkbNullPhysicsInterface_vftable_2;
+    apArg1->m0 = hkbNullPhysicsInterface_vftable_hkReferencedObject;
+    apArg1->m10 = hkbNullPhysicsInterface_vftable_hkbSpatialQueryInterface;
     return apArg1;
 }
 }   // namespace ns_hkbNullPhysicsInterface_ctor
@@ -203,3 +203,40 @@ void* hkbNullPhysicsInterface_scalar_deleting_dtor(Object* apArg1, unsigned char
     return apArg1;
 }
 }   // namespace ns_hkbNullPhysicsInterface_scalar_deleting_dtor
+
+// @f4 0x142b04c20
+namespace ns_init_hkbNullPhysicsInterfaceClass {
+extern unsigned char hkbPhysicsInterfaceClass[];
+extern unsigned char hkbNullPhysicsInterfaceClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, uint32_t, int);
+
+void init_hkbNullPhysicsInterfaceClass()
+{
+    hkClass_ctor(hkbNullPhysicsInterfaceClass, "hkbNullPhysicsInterface", hkbPhysicsInterfaceClass, 24, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0);
+}
+}   // namespace ns_init_hkbNullPhysicsInterfaceClass
+
+// @f4 0x142b04c80
+namespace ns_init_hkbNullPhysicsInterfaceTypeInfo {
+extern const char* hkbNullPhysicsInterfaceTypeInfo;
+extern const char* hkbNullPhysicsInterfaceTypeInfo_m_scopedName;
+extern void* hkbNullPhysicsInterfaceTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbNullPhysicsInterfaceTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbNullPhysicsInterfaceTypeInfo_m_vtable;
+extern unsigned __int64 hkbNullPhysicsInterfaceTypeInfo_m_size;
+void* getVtablehkbNullPhysicsInterface();
+void finishLoadedObjecthkbNullPhysicsInterface(void* apObject);
+void cleanupLoadedObjecthkbNullPhysicsInterface(void* apObject);
+
+void init_hkbNullPhysicsInterfaceTypeInfo()
+{
+	void* pType = getVtablehkbNullPhysicsInterface();
+	hkbNullPhysicsInterfaceTypeInfo = "hkbNullPhysicsInterface";
+	hkbNullPhysicsInterfaceTypeInfo_m_scopedName = "!hkbNullPhysicsInterface";
+	hkbNullPhysicsInterfaceTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbNullPhysicsInterface;
+	hkbNullPhysicsInterfaceTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbNullPhysicsInterface;
+	hkbNullPhysicsInterfaceTypeInfo_m_vtable = pType;
+	hkbNullPhysicsInterfaceTypeInfo_m_size = 0x18;
+}
+}   // namespace ns_init_hkbNullPhysicsInterfaceTypeInfo

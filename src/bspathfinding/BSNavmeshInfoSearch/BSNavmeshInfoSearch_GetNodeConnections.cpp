@@ -100,13 +100,13 @@ class BSNavmeshInfo {
     }
 };
 
-extern void BSPathingLocation_ctor_void(BSPathingLocation *);
+extern void BSPathingLocation_ctor(BSPathingLocation *);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
-extern bool BSPathingLocation_ResolveNavMeshInfo_void(BSPathingLocation *);
+extern bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation *);
 
 // Each side of a door owns a location until this iteration ends.
 struct DoorLocation : BSPathingLocation {
-    DoorLocation() { BSPathingLocation_ctor_void(this); }
+    DoorLocation() { BSPathingLocation_ctor(this); }
     ~DoorLocation() { BSPathingLocation_dtor(this); }
 };
 
@@ -388,7 +388,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
             DoorLocation thisSideDoorLoc;
             DoorLocation otherSideDoorLoc;
             if (spdoorToCheck->GetThisSideLocation(thisSideDoorLoc) &&
-                spdoorToCheck->GetOtherSideLocation(otherSideDoorLoc) && BSPathingLocation_ResolveNavMeshInfo_void(&otherSideDoorLoc) &&
+                spdoorToCheck->GetOtherSideLocation(otherSideDoorLoc) && BSPathingLocation_ResolveNavMeshInfo(&otherSideDoorLoc) &&
                 (!bRestrictToLoadedArea ||
                  (otherSideDoorLoc.spCell.pPtr && otherSideDoorLoc.spCell.pPtr->IsLoaded()))) {
                 const BSNavmeshInfo *pOther = otherSideDoorLoc.pNavMesh;

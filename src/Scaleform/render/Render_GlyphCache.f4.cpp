@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x142430f20
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Render_VectorGlyphShape_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache {
 struct RefBase {
     virtual void v0();
     virtual void AddRef();
@@ -76,14 +76,14 @@ struct HashSetBase {
     void add(void* pmemAddr, VGS* const& key, uintptr_t hashValue);
 };
 
-extern void Scaleform_HashSetBase_setRawCapacity_Render_GlyphCache(HashSetBase* self, void* pmemAddr, uintptr_t newSize);
+extern void Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(HashSetBase* self, void* pmemAddr, uintptr_t newSize);
 
 // src: PC_PDB_2019 0x142430f20
 void HashSetBase::add(void* pmemAddr, VGS* const& key, uintptr_t hashValue) {
     if (pTable == 0) {
-        Scaleform_HashSetBase_setRawCapacity_Render_GlyphCache(this, pmemAddr, 8);
+        Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(this, pmemAddr, 8);
     } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
-        Scaleform_HashSetBase_setRawCapacity_Render_GlyphCache(this, pmemAddr, (pTable->SizeMask + 1) * 2);
+        Scaleform_HashSetBase_setRawCapacity_VectorGlyphShape(this, pmemAddr, (pTable->SizeMask + 1) * 2);
     }
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
@@ -120,10 +120,10 @@ void HashSetBase::add(void* pmemAddr, VGS* const& key, uintptr_t hashValue) {
     }
     naturalEntry->SetCachedHash(hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Render_VectorGlyphShape_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache
 
 // @f4 0x142431120
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_u_int64 {
+namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache_2 {
 struct RefBase {
     virtual void v0();
     virtual void AddRef();
@@ -195,11 +195,11 @@ struct HashSetBase {
     void add(void* pmemAddr, const Ptr& key, uintptr_t hashValue);
 };
 
-extern void Scaleform_HashSetBase_CheckExpand_Render_GlyphCache(HashSetBase* self, void* pmemAddr);
+extern void Scaleform_HashSetBase_CheckExpand_VectorGlyphShape(HashSetBase* self, void* pmemAddr);
 
 // src: PC_PDB_2019 0x142431120
 void HashSetBase::add(void* pmemAddr, const Ptr& key, uintptr_t hashValue) {
-    Scaleform_HashSetBase_CheckExpand_Render_GlyphCache(this, pmemAddr);
+    Scaleform_HashSetBase_CheckExpand_VectorGlyphShape(this, pmemAddr);
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
 
@@ -235,7 +235,7 @@ void HashSetBase::add(void* pmemAddr, const Ptr& key, uintptr_t hashValue) {
     }
     naturalEntry->SetCachedHash(hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Ptr_Scaleform_Render_VectorGlyphShape_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache_2
 
 // @f4 0x142431830
 namespace ns_Scaleform_Render_FontCacheHandleManager_ctor {
@@ -332,9 +332,9 @@ namespace ns_Scaleform_Render_GlyphCache_ctor {
 // map yet, so the constructors below are given them by address. GlyphCache's primary table is stored over
 // RefCountImplCore's by RefCountBase (the derived classes are novtable, so the compiler stores no other); the
 // interface bases, the notifier and the paths hold their table as a plain member.
-extern const void* const Scaleform_Render_GlyphCache_vftable[];   // GlyphCache (primary)
-extern const void* const Scaleform_Render_GlyphCache_vftable_2[];   // GlyphCache in CacheBase
-extern const void* const Scaleform_Render_GlyphCache_vftable_3[];   // GlyphCache in GlyphCacheConfig
+extern const void* const Scaleform_Render_GlyphCache_vftable_RefCountBase[];   // GlyphCache (primary)
+extern const void* const Scaleform_Render_GlyphCache_vftable_CacheBase[];   // GlyphCache in CacheBase
+extern const void* const Scaleform_Render_GlyphCache_vftable_GlyphCacheConfig[];   // GlyphCache in GlyphCacheConfig
 extern const void* const Scaleform_Render_GlyphCache_EvictNotifier_vftable[];   // GlyphCache::EvictNotifier
 extern const void* const Scaleform_Render_VertexPath_vftable[];   // VertexPath
 
@@ -382,7 +382,7 @@ struct List {
 
 }
 
-extern const unsigned int FontSizeRamp_Render_GlyphCache[];   // FontSizeRamp: the font size where each map step starts
+extern const unsigned int FontSizeRamp[];   // FontSizeRamp: the font size where each map step starts
 
 namespace Scaleform {
 namespace Render {
@@ -680,7 +680,7 @@ public:
 
 // src: PC_PDB_2019 0x1424318a0
 GlyphCache::GlyphCache(MemoryHeap* heap)
-    : RefCountBase<GlyphCache, 2>(Scaleform_Render_GlyphCache_vftable), CacheBase(Scaleform_Render_GlyphCache_vftable_2), GlyphCacheConfig(Scaleform_Render_GlyphCache_vftable_3),
+    : RefCountBase<GlyphCache, 2>(Scaleform_Render_GlyphCache_vftable_RefCountBase), CacheBase(Scaleform_Render_GlyphCache_vftable_CacheBase), GlyphCacheConfig(Scaleform_Render_GlyphCache_vftable_GlyphCacheConfig),
       pHeap(heap), pRenderer(0), pFillMan(0), pTexMan(0), TextureWidth(0), TextureHeight(0), MaxNumTextures(0),
       MaxSlotHeight(0), SlotPadding(0), ScaleU(0.0f), ScaleV(0.0f), ShadowQuality(1.0f), Method(0),
       UpdateBuffer(0), Notifier(Scaleform_Render_GlyphCache_EvictNotifier_vftable), pRQCaches(0),
@@ -693,7 +693,7 @@ GlyphCache::GlyphCache(MemoryHeap* heap)
 
     uint32_t ramp = 0;
     for (uint32_t i = 0; i < 256; ++i) {
-        if (i > FontSizeRamp_Render_GlyphCache[ramp + 1]) {
+        if (i > FontSizeRamp[ramp + 1]) {
             ++ramp;
         }
         FontSizeMap[i] = static_cast<uint8_t>(ramp);

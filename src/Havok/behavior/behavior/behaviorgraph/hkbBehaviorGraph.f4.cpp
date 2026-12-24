@@ -1,15 +1,1094 @@
 // Functions of Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <intrin.h>
+#include <new>
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+
+// @f4 0x14173a0c0
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbBehaviorGraph_ctor {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(T* e)
+    {
+        if (e)
+            e->addReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+// The kinds of behavior nodes.  src: modding community (Havok headers)
+enum hkbNodeType {
+    HKB_NODE_TYPE_INVALID = 0,
+    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
+    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR
+};
+class hkbNode : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(hkbNodeType nodeType);
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// A list of bones.  src: modding community (Buffout 4 PDB)
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbBoneIndexArray(const hkbBoneIndexArray& other);
+    uint8_t m_boneIndices[0x10];
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    HK_FORCE_INLINE void reserve(int n)
+    {
+        if (getCapacity() < n)
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n, sizeof(T));
+    }
+    HK_FORCE_INLINE void pushBack(const T& t)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), &m_data, sizeof(T));
+        m_data[m_size++] = t;
+    }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int numAssigned = n > m_size ? m_size : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorPartitionInfo {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbGeneratorPartitionInfo();
+    uint8_t pad00[0x28];
+};
+// A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGenerator : public hkbNode {
+protected:
+    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
+    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
+    void* m_syncInfo;                           // +78
+    uint64_t pad80;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    HK_FORCE_INLINE hkEnum() {}
+    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
+    STORAGE m_storage;
+};
+class hkbBehaviorGraphData : public hkReferencedObject {
+};
+class hkbSymbolIdMap : public hkReferencedObject {
+};
+class hkbStateMachine;
+class hkbNodeInfo;
+class hkbVariableValueSet;
+class hkbStateListener;
+class hkbNodePartitionInfo;
+class hkbGenerateNodesJob;
+// A small pseudo-random number generator.  src: modding community (Havok headers)
+class hkPseudoRandomGenerator {
+public:
+    // Comes from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+    HK_FORCE_INLINE hkPseudoRandomGenerator(int s) : m_seed(s), m_current(s) {}
+    unsigned int m_seed;
+    unsigned int m_current;
+};
+// Havok's pointer-keyed hash map.  src: modding community (Buffout 4 PDB)
+template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
+class hkPointerMap;
+
+// A whole behavior graph.  src: PC_PDB_2019 (class name, field names and types of 0x14173a500)
+class hkbBehaviorGraph : public hkbGenerator {
+public:
+    enum VariableMode {
+        VARIABLE_MODE_DISCARD_WHEN_INACTIVE = 0,
+        VARIABLE_MODE_MAINTAIN_VALUES_WHEN_INACTIVE = 1
+    };
+    // The transitions shared by the whole graph.  src: PC_PDB_2019 (struct name)
+    struct GlobalTransitionData : public hkReferencedObject {
+    };
+
+    // src: PC_PDB_2019 0x14173a0c0
+    hkbBehaviorGraph();
+
+    hkEnum<VariableMode, signed char> m_variableMode;                                                      // +88
+    hkArray<unsigned short, hkContainerHeapAllocator> m_uniqueIdPool;                                     // +90
+    hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;  // +A0
+    hkArray<int, hkContainerHeapAllocator> m_mirroredExternalIdMap;                                       // +A8
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;                                                     // +B8
+    hkRefPtr<hkbGenerator> m_rootGenerator;                                                               // +C0
+    hkRefPtr<hkbBehaviorGraphData> m_data;                                                                // +C8
+    hkRefPtr<hkbBehaviorGraph> m_template;                                                                // +D0
+    hkbGenerator* m_rootGeneratorClone;                                                                   // +D8
+    hkArray<hkbNodeInfo*, hkContainerHeapAllocator>* m_activeNodes;                                       // +E0
+    hkRefPtr<GlobalTransitionData> m_globalTransitionData;                                                // +E8
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;                                                                // +F0
+    hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;                                                            // +F8
+    hkRefPtr<hkbSymbolIdMap> m_variableIdMap;                                                             // +100
+    hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;                                                    // +108
+    hkbVariableValueSet* m_variableValueSet;                                                              // +110
+    hkPointerMap<hkbNode*, hkbNode*, hkContainerHeapAllocator>* m_nodeTemplateToCloneMap;                 // +118
+    hkPointerMap<hkbStateListener*, hkbStateListener*, hkContainerHeapAllocator>* m_stateListenerTemplateToCloneMap;  // +120
+    hkArray<hkbNode*, hkContainerHeapAllocator> m_recentlyCreatedClones;                                  // +128
+    hkbNodePartitionInfo* m_nodePartitionInfo;                                                            // +138
+    int m_numIntermediateOutputs;                                                                         // +140
+    hkArray<short, hkContainerHeapAllocator> m_intermediateOutputSizes;                                   // +148
+    hkArray<hkbGenerateNodesJob*, hkContainerHeapAllocator> m_jobs;                                       // +158
+    hkArray<void*, hkContainerHeapAllocator> m_allPartitionMemory;                                        // +168
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootVariableIdMap;                                 // +178
+    hkArray<int, hkContainerHeapAllocator> m_internalToCharacterCharacterPropertyIdMap;                   // +188
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootAttributeIdMap;                                // +198
+    unsigned short m_nextUniqueId;                                                                        // +1A8
+    hkBool m_isActive;                                                                                    // +1AA
+    hkBool m_isLinked;                                                                                    // +1AB
+    hkBool m_updateActiveNodes;                                                                           // +1AC
+    hkBool m_updateActiveNodesForEnable;                                                                  // +1AD
+    hkBool m_checkNodeValidity;                                                                           // +1AE
+    hkBool m_stateOrTransitionChanged;                                                                    // +1AF
+};
+
+// Makes an empty, inactive graph.
+// src: PC_PDB_2019 0x14173a0c0
+hkbBehaviorGraph::hkbBehaviorGraph() :
+    hkbGenerator(HKB_NODE_TYPE_BEHAVIOR_GRAPH), m_variableMode(VARIABLE_MODE_DISCARD_WHEN_INACTIVE),
+    m_idToStateMachineTemplateMap(0), m_pseudoRandomGenerator(0),
+    m_rootGeneratorClone(0), m_activeNodes(0), m_variableValueSet(0), m_nodeTemplateToCloneMap(0),
+    m_stateListenerTemplateToCloneMap(0), m_nodePartitionInfo(0), m_numIntermediateOutputs(0), m_nextUniqueId(0),
+    m_isActive(false), m_isLinked(false), m_updateActiveNodes(false), m_updateActiveNodesForEnable(false),
+    m_checkNodeValidity(false), m_stateOrTransitionChanged(false)
+{
+    m_pseudoRandomGenerator = new hkPseudoRandomGenerator(1321);
+}
+}   // namespace ns_hkbBehaviorGraph_ctor
+#pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x14173a2b0
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbBehaviorGraph_ctor_hkbGenerator_hkbBehaviorGraphData {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(T* e)
+    {
+        if (e)
+            e->addReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+// The kinds of behavior nodes.  src: modding community (Havok headers)
+enum hkbNodeType {
+    HKB_NODE_TYPE_INVALID = 0,
+    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
+    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR
+};
+class hkbNode : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(hkbNodeType nodeType);
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// A list of bones.  src: modding community (Buffout 4 PDB)
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbBoneIndexArray(const hkbBoneIndexArray& other);
+    uint8_t m_boneIndices[0x10];
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    HK_FORCE_INLINE void reserve(int n)
+    {
+        if (getCapacity() < n)
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n, sizeof(T));
+    }
+    HK_FORCE_INLINE void pushBack(const T& t)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), &m_data, sizeof(T));
+        m_data[m_size++] = t;
+    }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int numAssigned = n > m_size ? m_size : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorPartitionInfo {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbGeneratorPartitionInfo();
+    uint8_t pad00[0x28];
+};
+// A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGenerator : public hkbNode {
+protected:
+    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
+    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
+    void* m_syncInfo;                           // +78
+    uint64_t pad80;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    HK_FORCE_INLINE hkEnum() {}
+    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
+    STORAGE m_storage;
+};
+class hkbBehaviorGraphData : public hkReferencedObject {
+};
+class hkbSymbolIdMap : public hkReferencedObject {
+};
+class hkbStateMachine;
+class hkbNodeInfo;
+class hkbVariableValueSet;
+class hkbStateListener;
+class hkbNodePartitionInfo;
+class hkbGenerateNodesJob;
+// A small pseudo-random number generator.  src: modding community (Havok headers)
+class hkPseudoRandomGenerator {
+public:
+    // Comes from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+    HK_FORCE_INLINE hkPseudoRandomGenerator(int s) : m_seed(s), m_current(s) {}
+    unsigned int m_seed;
+    unsigned int m_current;
+};
+// Havok's pointer-keyed hash map.  src: modding community (Buffout 4 PDB)
+template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
+class hkPointerMap;
+
+// A whole behavior graph.  src: PC_PDB_2019 (class name, field names and types of 0x14173a500)
+class hkbBehaviorGraph : public hkbGenerator {
+public:
+    enum VariableMode {
+        VARIABLE_MODE_DISCARD_WHEN_INACTIVE = 0,
+        VARIABLE_MODE_MAINTAIN_VALUES_WHEN_INACTIVE = 1
+    };
+    // The transitions shared by the whole graph.  src: PC_PDB_2019 (struct name)
+    struct GlobalTransitionData : public hkReferencedObject {
+    };
+
+    // src: PC_PDB_2019 0x14173a2b0
+    hkbBehaviorGraph(hkbGenerator* rootGenerator, hkbBehaviorGraphData* data);
+
+    hkEnum<VariableMode, signed char> m_variableMode;                                                      // +88
+    hkArray<unsigned short, hkContainerHeapAllocator> m_uniqueIdPool;                                     // +90
+    hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;  // +A0
+    hkArray<int, hkContainerHeapAllocator> m_mirroredExternalIdMap;                                       // +A8
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;                                                     // +B8
+    hkRefPtr<hkbGenerator> m_rootGenerator;                                                               // +C0
+    hkRefPtr<hkbBehaviorGraphData> m_data;                                                                // +C8
+    hkRefPtr<hkbBehaviorGraph> m_template;                                                                // +D0
+    hkbGenerator* m_rootGeneratorClone;                                                                   // +D8
+    hkArray<hkbNodeInfo*, hkContainerHeapAllocator>* m_activeNodes;                                       // +E0
+    hkRefPtr<GlobalTransitionData> m_globalTransitionData;                                                // +E8
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;                                                                // +F0
+    hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;                                                            // +F8
+    hkRefPtr<hkbSymbolIdMap> m_variableIdMap;                                                             // +100
+    hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;                                                    // +108
+    hkbVariableValueSet* m_variableValueSet;                                                              // +110
+    hkPointerMap<hkbNode*, hkbNode*, hkContainerHeapAllocator>* m_nodeTemplateToCloneMap;                 // +118
+    hkPointerMap<hkbStateListener*, hkbStateListener*, hkContainerHeapAllocator>* m_stateListenerTemplateToCloneMap;  // +120
+    hkArray<hkbNode*, hkContainerHeapAllocator> m_recentlyCreatedClones;                                  // +128
+    hkbNodePartitionInfo* m_nodePartitionInfo;                                                            // +138
+    int m_numIntermediateOutputs;                                                                         // +140
+    hkArray<short, hkContainerHeapAllocator> m_intermediateOutputSizes;                                   // +148
+    hkArray<hkbGenerateNodesJob*, hkContainerHeapAllocator> m_jobs;                                       // +158
+    hkArray<void*, hkContainerHeapAllocator> m_allPartitionMemory;                                        // +168
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootVariableIdMap;                                 // +178
+    hkArray<int, hkContainerHeapAllocator> m_internalToCharacterCharacterPropertyIdMap;                   // +188
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootAttributeIdMap;                                // +198
+    unsigned short m_nextUniqueId;                                                                        // +1A8
+    hkBool m_isActive;                                                                                    // +1AA
+    hkBool m_isLinked;                                                                                    // +1AB
+    hkBool m_updateActiveNodes;                                                                           // +1AC
+    hkBool m_updateActiveNodesForEnable;                                                                  // +1AD
+    hkBool m_checkNodeValidity;                                                                           // +1AE
+    hkBool m_stateOrTransitionChanged;                                                                    // +1AF
+};
+
+// Makes an inactive graph around a root generator and its data.
+// src: PC_PDB_2019 0x14173a2b0
+hkbBehaviorGraph::hkbBehaviorGraph(hkbGenerator* rootGenerator, hkbBehaviorGraphData* data) :
+    hkbGenerator(HKB_NODE_TYPE_BEHAVIOR_GRAPH), m_variableMode(VARIABLE_MODE_DISCARD_WHEN_INACTIVE),
+    m_idToStateMachineTemplateMap(0), m_pseudoRandomGenerator(0), m_rootGenerator(rootGenerator), m_data(data),
+    m_rootGeneratorClone(0), m_activeNodes(0), m_variableValueSet(0), m_nodeTemplateToCloneMap(0),
+    m_stateListenerTemplateToCloneMap(0), m_nodePartitionInfo(0), m_numIntermediateOutputs(0), m_nextUniqueId(0),
+    m_isActive(false), m_isLinked(false), m_updateActiveNodes(false), m_updateActiveNodesForEnable(false),
+    m_checkNodeValidity(false), m_stateOrTransitionChanged(false)
+{
+    m_pseudoRandomGenerator = new hkPseudoRandomGenerator(1321);
+}
+}   // namespace ns_hkbBehaviorGraph_ctor_hkbGenerator_hkbBehaviorGraphData
+#pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x14173a500
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbBehaviorGraph_ctor_2 {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(T* e)
+    {
+        if (e)
+            e->addReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+class hkbNode : public hkbBindable {
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// A list of bones.  src: modding community (Buffout 4 PDB)
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbBoneIndexArray(const hkbBoneIndexArray& other);
+    uint8_t m_boneIndices[0x10];
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    HK_FORCE_INLINE void reserve(int n)
+    {
+        if (getCapacity() < n)
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n, sizeof(T));
+    }
+    HK_FORCE_INLINE void pushBack(const T& t)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), &m_data, sizeof(T));
+        m_data[m_size++] = t;
+    }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int numAssigned = n > m_size ? m_size : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorPartitionInfo {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbGeneratorPartitionInfo();
+    uint8_t pad00[0x28];
+};
+// A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGenerator : public hkbNode {
+protected:
+    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
+    void* m_syncInfo;                           // +78
+    uint64_t pad80;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    STORAGE m_storage;
+};
+class hkbBehaviorGraphData : public hkReferencedObject {
+};
+class hkbSymbolIdMap : public hkReferencedObject {
+};
+class hkbStateMachine;
+class hkbNodeInfo;
+class hkbVariableValueSet;
+class hkbStateListener;
+class hkbNodePartitionInfo;
+class hkbGenerateNodesJob;
+class hkPseudoRandomGenerator;
+// Havok's pointer-keyed hash map.  src: modding community (Buffout 4 PDB)
+template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
+class hkPointerMap;
+
+// A whole behavior graph.  src: PC_PDB_2019 (class name, field names and types of 0x14173a500)
+class hkbBehaviorGraph : public hkbGenerator {
+public:
+    enum VariableMode {
+        VARIABLE_MODE_DISCARD_WHEN_INACTIVE = 0,
+        VARIABLE_MODE_MAINTAIN_VALUES_WHEN_INACTIVE = 1
+    };
+    // The transitions shared by the whole graph.  src: PC_PDB_2019 (struct name)
+    struct GlobalTransitionData : public hkReferencedObject {
+    };
+
+    // src: PC_PDB_2019 0x14173a500
+    hkbBehaviorGraph(const hkbBehaviorGraph& that);
+
+    hkEnum<VariableMode, signed char> m_variableMode;                                                      // +88
+    hkArray<unsigned short, hkContainerHeapAllocator> m_uniqueIdPool;                                     // +90
+    hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;  // +A0
+    hkArray<int, hkContainerHeapAllocator> m_mirroredExternalIdMap;                                       // +A8
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;                                                     // +B8
+    hkRefPtr<hkbGenerator> m_rootGenerator;                                                               // +C0
+    hkRefPtr<hkbBehaviorGraphData> m_data;                                                                // +C8
+    hkRefPtr<hkbBehaviorGraph> m_template;                                                                // +D0
+    hkbGenerator* m_rootGeneratorClone;                                                                   // +D8
+    hkArray<hkbNodeInfo*, hkContainerHeapAllocator>* m_activeNodes;                                       // +E0
+    hkRefPtr<GlobalTransitionData> m_globalTransitionData;                                                // +E8
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;                                                                // +F0
+    hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;                                                            // +F8
+    hkRefPtr<hkbSymbolIdMap> m_variableIdMap;                                                             // +100
+    hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;                                                    // +108
+    hkbVariableValueSet* m_variableValueSet;                                                              // +110
+    hkPointerMap<hkbNode*, hkbNode*, hkContainerHeapAllocator>* m_nodeTemplateToCloneMap;                 // +118
+    hkPointerMap<hkbStateListener*, hkbStateListener*, hkContainerHeapAllocator>* m_stateListenerTemplateToCloneMap;  // +120
+    hkArray<hkbNode*, hkContainerHeapAllocator> m_recentlyCreatedClones;                                  // +128
+    hkbNodePartitionInfo* m_nodePartitionInfo;                                                            // +138
+    int m_numIntermediateOutputs;                                                                         // +140
+    hkArray<short, hkContainerHeapAllocator> m_intermediateOutputSizes;                                   // +148
+    hkArray<hkbGenerateNodesJob*, hkContainerHeapAllocator> m_jobs;                                       // +158
+    hkArray<void*, hkContainerHeapAllocator> m_allPartitionMemory;                                        // +168
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootVariableIdMap;                                 // +178
+    hkArray<int, hkContainerHeapAllocator> m_internalToCharacterCharacterPropertyIdMap;                   // +188
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootAttributeIdMap;                                // +198
+    unsigned short m_nextUniqueId;                                                                        // +1A8
+    hkBool m_isActive;                                                                                    // +1AA
+    hkBool m_isLinked;                                                                                    // +1AB
+    hkBool m_updateActiveNodes;                                                                           // +1AC
+    hkBool m_updateActiveNodesForEnable;                                                                  // +1AD
+    hkBool m_checkNodeValidity;                                                                           // +1AE
+    hkBool m_stateOrTransitionChanged;                                                                    // +1AF
+};
+
+// Copies the graph; the new graph shares the template's generators and maps and starts inactive.
+// src: PC_PDB_2019 0x14173a500
+hkbBehaviorGraph::hkbBehaviorGraph(const hkbBehaviorGraph& that) :
+    hkbGenerator(that), m_variableMode(that.m_variableMode), m_idToStateMachineTemplateMap(0),
+    m_pseudoRandomGenerator(0), m_rootGenerator(that.m_rootGenerator), m_data(that.m_data),
+    m_template(that.m_template), m_rootGeneratorClone(0), m_activeNodes(0), m_globalTransitionData(0),
+    m_eventIdMap(that.m_eventIdMap), m_attributeIdMap(that.m_attributeIdMap), m_variableIdMap(that.m_variableIdMap),
+    m_characterPropertyIdMap(that.m_characterPropertyIdMap), m_variableValueSet(0), m_nodeTemplateToCloneMap(0),
+    m_stateListenerTemplateToCloneMap(0), m_nodePartitionInfo(0), m_numIntermediateOutputs(0), m_nextUniqueId(0),
+    m_isActive(false), m_isLinked(that.m_isLinked), m_updateActiveNodes(false), m_updateActiveNodesForEnable(false),
+    m_stateOrTransitionChanged(false)
+{
+}
+}   // namespace ns_hkbBehaviorGraph_ctor_2
+#pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14173b260
 #pragma push_macro("TIMER_INTERN")
 #pragma push_macro("TIMER_LIST")
 namespace ns_hkbBehaviorGraph_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
-extern const char string_1374[];
+extern const char str_Et[];
+extern const char str_lt[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -251,11 +1330,11 @@ void hkbBehaviorGraph::update(const hkbContext &context, hkReal timestep) {
             node->copyVariablesToMembers(syncVariableSetup, *this, true);
           }
         }
-        TIMER_INTERN(string_1374)
+        TIMER_INTERN(str_lt)
       } else {
         TIMER_INTERN("TthkbModifierUtils::update")
         hkbModifierUtils::update(context, *static_cast<hkbModifier *>(node), nodeTimestep, syncVariableSetup);
-        TIMER_INTERN(string_92)
+        TIMER_INTERN(str_Et)
       }
     }
     context.m_eventQueue = oldEventQueue;
@@ -269,7 +1348,7 @@ void hkbBehaviorGraph::update(const hkbContext &context, hkReal timestep) {
   }
   TIMER_INTERN("StupdateSyncOnActiveNodes2")
   updateSyncOnActiveNodes(context);
-  TIMER_INTERN(string_1374)
+  TIMER_INTERN(str_lt)
   }
   hkDeallocateStack(nodeTimesteps, numActiveNodes);
 }
@@ -532,8 +1611,8 @@ public:
 
 extern const hkClass hkbGeneratorClass;
 extern const hkClass hkbClipGeneratorClass;
-extern const hkClass hkbBehaviorReferenceGeneratorClass_2;
-extern const hkClass hkbBehaviorGraphClass_2;
+extern const hkClass hkbBehaviorReferenceGeneratorClass;
+extern const hkClass hkbBehaviorGraphClass;
 extern const hkClass hkbSequenceClass;
 
 // src: Havok 2014.1.0 SDK, Common/Serialize/Util/hkVtableClassRegistry.h
@@ -771,7 +1850,7 @@ hkbBehaviorGraph* hkbBehaviorGraph::cloneDeep(
                 control->removeReference();
             }
         }
-        else if (copyReferencedBehaviors && hkbBehaviorReferenceGeneratorClass_2.isSuperClass(*klass)) {
+        else if (copyReferencedBehaviors && hkbBehaviorReferenceGeneratorClass.isSuperClass(*klass)) {
             const hkbBehaviorReferenceGenerator* originalRef =
                 static_cast<const hkbBehaviorReferenceGenerator*>(original);
             if (originalRef->m_behavior) {
@@ -791,7 +1870,7 @@ hkbBehaviorGraph* hkbBehaviorGraph::cloneDeep(
                 }
             }
         }
-        else if (copyIdMappers && hkbBehaviorGraphClass_2.isSuperClass(*klass)) {
+        else if (copyIdMappers && hkbBehaviorGraphClass.isSuperClass(*klass)) {
             const hkbBehaviorGraph* originalGraph = static_cast<const hkbBehaviorGraph*>(original);
             if (originalGraph) {
                 hkbBehaviorGraph* graph = static_cast<hkbBehaviorGraph*>(copyFromOriginal.getValue(it));
@@ -827,11 +1906,11 @@ hkbBehaviorGraph* hkbBehaviorGraph::cloneDeep(
 }   // namespace ns_hkbBehaviorGraph_cloneDeep
 
 // @f4 0x14173c880
-namespace ns_hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool {
+namespace ns_hkbBehaviorGraph_generate_bool {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_1429[];
-extern const char string_1430[];
-extern const char string_1374[];
+extern const char str_StgenerateInternal[];
+extern const char str_StpostGenerate[];
+extern const char str_lt[];
 
 class hkMonitorStream
 {
@@ -940,13 +2019,13 @@ void hkbBehaviorGraph::generate(const hkbContext& context, hkbGeneratorOutput& o
     data.m_generateOnCpu = true;
     data.m_expandPartialPose = expandPartialPose;
     preGenerate(data, updateActiveNodes, true);
-    hkMonitorStream::getInstance().addTimerCommand(string_1429);
+    hkMonitorStream::getInstance().addTimerCommand(str_StgenerateInternal);
     generateInternal(data);
-    hkMonitorStream::getInstance().addTimerCommand(string_1430);
+    hkMonitorStream::getInstance().addTimerCommand(str_StpostGenerate);
     postGenerate(data);
-    hkMonitorStream::getInstance().addTimerCommand(string_1374);
+    hkMonitorStream::getInstance().addTimerCommand(str_lt);
 }
-}   // namespace ns_hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool
+}   // namespace ns_hkbBehaviorGraph_generate_bool
 
 // @f4 0x14173d510
 namespace ns_hkbBehaviorGraph_startEchoOnSubgraph {
@@ -1452,6 +2531,1388 @@ void hkbBehaviorGraph::initializeGlobalTransitionData()
 }
 }   // namespace ns_hkbBehaviorGraph_initializeGlobalTransitionData
 
+// @f4 0x14173e010
+namespace ns_hkbBehaviorGraph_getInternalStateOfGraph {
+extern "C" {
+    __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+    extern uint32_t hkMemoryRouter_s_memoryRouter;
+    extern char hkContainerHeapAllocator_s_alloc[];
+    extern void* hkSingleton_hkError_s_instance;
+}
+
+class hkBool {
+public:
+    char m_bool;
+    __forceinline hkBool() {}
+    __forceinline hkBool(bool b) : m_bool(static_cast<char>(b)) {}
+    __forceinline operator bool() const { return m_bool != 0; }
+};
+
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+};
+
+class hkMemoryRouter {
+public:
+    uint8_t unk00[0x58];
+    hkMemoryAllocator* m_heap;
+
+    static __forceinline hkMemoryRouter& getInstance() {
+        return *reinterpret_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    }
+};
+
+struct hkContainerHeapAllocator {
+    static __forceinline hkMemoryAllocator& get() {
+        return *reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    }
+};
+
+struct hkArrayUtil {
+    static void _reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);
+};
+
+template <class T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(static_cast<int32_t>(0x80000000)) {}
+
+    __forceinline int32_t getSize() const { return m_size; }
+    __forceinline int32_t getCapacity() const { return m_capacityAndFlags & 0x3FFFFFFF; }
+
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+
+    __forceinline void _pushBack(hkMemoryAllocator& a, const T& e) {
+        if (m_size == getCapacity()) {
+            hkArrayUtil::_reserveMore(a, this, static_cast<int>(sizeof(T)));
+        }
+        ::new (&m_data[m_size]) T(e);
+        m_size++;
+    }
+};
+
+template <class T>
+class hkArray : public hkArrayBase<T> {
+public:
+    __forceinline hkArray() {}
+    __forceinline void pushBack(const T& e) {
+        hkArrayBase<T>::_pushBack(hkContainerHeapAllocator::get(), e);
+    }
+};
+
+class hkStringPtr {
+public:
+    const char* m_stringAndFlag;
+    hkStringPtr();
+    hkStringPtr& operator=(const hkStringPtr& s);
+};
+
+class hkBaseObject {
+public:
+    virtual ~hkBaseObject();
+};
+
+class hkReferencedObject : public hkBaseObject {
+public:
+    virtual void vfn08();
+    virtual void vfn10();
+    virtual void deleteThis() const;
+
+    union {
+        long m_refCountAndSize;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+    };
+
+    __forceinline hkReferencedObject() : m_refCountAndSize(static_cast<long>(0xFFFF0001u)) {}
+
+    static __forceinline void* operator new(size_t nbytes) {
+        return hkMemoryRouter::getInstance().m_heap->blockAlloc(static_cast<int>(nbytes));
+    }
+
+    __forceinline void addReference() const {
+        if (m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal + 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
+        }
+    }
+
+    __forceinline void removeReference() const {
+        if (m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
+            if (static_cast<uint16_t>(nextVal) == 0) {
+                deleteThis();
+            }
+        }
+    }
+};
+
+template <class T>
+class hkRefPtr {
+public:
+    T* m_pntr;
+
+    __forceinline hkRefPtr() : m_pntr(0) {}
+    __forceinline hkRefPtr(T* e) {
+        if (e) {
+            e->addReference();
+        }
+        m_pntr = e;
+    }
+    __forceinline hkRefPtr(const hkRefPtr& rp) {
+        if (rp.m_pntr) {
+            rp.m_pntr->addReference();
+        }
+        m_pntr = rp.m_pntr;
+    }
+    __forceinline ~hkRefPtr() {
+        if (m_pntr) {
+            m_pntr->removeReference();
+        }
+    }
+
+    __forceinline T* val() const { return m_pntr; }
+    __forceinline T* operator->() const { return m_pntr; }
+    __forceinline T& operator*() const { return *m_pntr; }
+
+    __forceinline void setAndDontIncrementRefCount(T* e) {
+        if (m_pntr && m_pntr != e) {
+            m_pntr->removeReference();
+        }
+        m_pntr = e;
+    }
+};
+
+class hkError : public hkReferencedObject {
+public:
+    virtual void vfn20();
+    virtual void setEnabled(int id, hkBool enabled);
+    virtual hkBool isEnabled(int id);
+
+    static __forceinline hkError& getInstance() {
+        return *reinterpret_cast<hkError*>(hkSingleton_hkError_s_instance);
+    }
+};
+
+struct hkScopedErrorDisable {
+    int m_id;
+    hkBool m_wasEnabled;
+
+    __forceinline hkScopedErrorDisable(int id) : m_id(id) {
+        hkError& err = hkError::getInstance();
+        m_wasEnabled = err.isEnabled(id);
+        err.setEnabled(id, false);
+    }
+
+    __forceinline ~hkScopedErrorDisable() {
+        hkError::getInstance().setEnabled(m_id, m_wasEnabled);
+    }
+};
+
+class hkbGeneratorSyncInfo {
+public:
+    uint8_t unk00[0xa8];
+};
+
+class hkbReferencedGeneratorSyncInfo : public hkReferencedObject {
+public:
+    hkbGeneratorSyncInfo m_syncInfo;
+    hkbReferencedGeneratorSyncInfo(const hkbGeneratorSyncInfo& syncInfo);
+};
+
+class hkbNodeInternalStateInfo : public hkReferencedObject {
+public:
+    hkRefPtr<hkbReferencedGeneratorSyncInfo> m_syncInfo;
+    hkStringPtr m_name;
+    hkRefPtr<hkReferencedObject> m_internalState;
+    uint16_t m_nodeId;
+    hkBool m_hasActivateBeenCalled;
+    hkBool m_isModifierEnabled;
+
+    __forceinline hkbNodeInternalStateInfo() {}
+};
+
+struct hkbVariableValue {
+    int32_t m_value;
+};
+
+struct hkVector4f {
+    float v[4];
+};
+
+struct hkRefVariant {
+    void* m_pntr;
+};
+
+class hkbVariableValueSet : public hkReferencedObject {
+public:
+    hkArray<hkbVariableValue> m_wordVariableValues;
+    hkArray<hkVector4f> m_quadVariableValues;
+    hkArray<hkRefVariant> m_variantVariableValues;
+
+    __forceinline hkbVariableValueSet() {}
+    void operator=(const hkbVariableValueSet& other);
+};
+
+class hkbBehaviorGraphInternalState : public hkReferencedObject {
+public:
+    hkArray<hkRefPtr<hkbNodeInternalStateInfo> > m_nodeInternalStateInfos;
+    hkRefPtr<hkbVariableValueSet> m_variableValueSet;
+};
+
+class hkbBehaviorGraph;
+
+class hkbBindable : public hkReferencedObject {
+public:
+    uint8_t unk10[0x20];
+};
+
+class hkbNode : public hkbBindable {
+public:
+    virtual void vfn20();
+    virtual void vfn28();
+    virtual void vfn30();
+    virtual void vfn38();
+    virtual void vfn40();
+    virtual void vfn48();
+    virtual void vfn50();
+    virtual void vfn58();
+    virtual void vfn60();
+    virtual void vfn68();
+    virtual void vfn70();
+    virtual void vfn78();
+    virtual hkReferencedObject* createInternalState();
+    virtual void getInternalState(hkReferencedObject* internalState) const;
+    virtual void getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject* internalState);
+
+    uint64_t m_userData;
+    hkStringPtr m_name;
+    uint16_t m_id;
+    int8_t m_cloneState;
+    uint8_t m_type;
+    void* m_nodeInfo;
+};
+
+class hkbGenerator : public hkbNode {
+public:
+    uint8_t m_partitionInfo[0x28];
+    hkbGeneratorSyncInfo* m_syncInfo;
+    uint8_t unk80[8];
+
+    __forceinline const hkbGeneratorSyncInfo& getSyncInfo() const {
+        return *m_syncInfo;
+    }
+};
+
+struct hkbNodeInfo {
+    hkbNode* m_nodeTemplate;
+    hkbNode* m_nodeClone;
+    hkbBehaviorGraph* m_behavior;
+    hkbNode* m_rootwardmostParentClone;
+    hkbNode* m_parentClone;
+    hkArray<void*> m_activeChildren;
+    int16_t m_index;
+    uint8_t m_numParents;
+    uint8_t m_countParents;
+    int8_t m_flags;
+    uint8_t unk3d[3];
+
+    __forceinline hkBool getFlag(int mask) const {
+        return (m_flags & mask) != 0;
+    }
+};
+
+class hkbBehaviorGraph : public hkbGenerator {
+public:
+    uint8_t unk88[0x58];
+    hkArray<hkbNodeInfo*>* m_activeNodes;
+    uint8_t unke8[0x28];
+    hkbVariableValueSet* m_variableValueSet;
+    uint8_t unk118[0x98];
+
+    void getInternalStateOfGraph(hkbBehaviorGraphInternalState& behaviorInternalState);
+};
+
+// src: PC_PDB_2019 0x14173e010
+void hkbBehaviorGraph::getInternalStateOfGraph(hkbBehaviorGraphInternalState& behaviorInternalState) {
+    int numActiveNodes = m_activeNodes->getSize();
+    for (int i = 0; i < numActiveNodes; ++i) {
+        hkbNodeInfo* nodeInfo = (*m_activeNodes)[i];
+        hkbNode* nodeTemplate = nodeInfo->m_nodeTemplate;
+        if (nodeTemplate->m_type < 0x30 || nodeTemplate->m_type > 0x3F) {
+            hkbNode* nodeClone = nodeInfo->m_nodeClone;
+            hkReferencedObject* internalState = nodeClone->createInternalState();
+            if (internalState != 0) {
+                nodeClone->getInternalState(internalState);
+                nodeClone->getInternalStateUser(*this, internalState);
+            }
+
+            hkbNodeInternalStateInfo* stateInfo = new hkbNodeInternalStateInfo();
+            behaviorInternalState.m_nodeInternalStateInfos.pushBack(stateInfo);
+            stateInfo->removeReference();
+
+            stateInfo->m_internalState.setAndDontIncrementRefCount(internalState);
+            stateInfo->m_name = nodeTemplate->m_name;
+            stateInfo->m_nodeId = nodeClone->m_id;
+            stateInfo->m_hasActivateBeenCalled = nodeInfo->getFlag(0x10);
+            stateInfo->m_isModifierEnabled = nodeInfo->getFlag(0x40);
+
+            if (nodeInfo->getFlag(0x02)) {
+                hkbReferencedGeneratorSyncInfo* syncInfo = new hkbReferencedGeneratorSyncInfo(
+                    static_cast<hkbGenerator*>(nodeInfo->m_nodeClone)->getSyncInfo());
+                stateInfo->m_syncInfo.setAndDontIncrementRefCount(syncInfo);
+            }
+        }
+    }
+
+    if (m_variableValueSet != 0) {
+        hkbVariableValueSet* varSet = new hkbVariableValueSet();
+        behaviorInternalState.m_variableValueSet.setAndDontIncrementRefCount(varSet);
+
+        hkScopedErrorDisable disableWarn(0x6172bc84);
+        *behaviorInternalState.m_variableValueSet = *m_variableValueSet;
+    }
+}
+}   // namespace ns_hkbBehaviorGraph_getInternalStateOfGraph
+
+// @f4 0x14173e480
+namespace ns_hkbBehaviorGraph_activateWithInternalState {
+// Graph-local scratch uses 128-byte allocation granularity.
+template <class T>
+class hkLocalBuffer
+{
+public:
+    explicit hkLocalBuffer(int size) : m_size(size)
+    {
+        hkLifoAllocator& stack = hkMemoryRouter::getInstance().stack();
+        m_data = static_cast<T*>(stack.fastBlockAlloc(getAllocationSize(size)));
+    }
+
+    ~hkLocalBuffer()
+    {
+        const int allocationSize = getAllocationSize(m_size);
+        T* data = m_data;
+        hkMemoryRouter::getInstance().stack().fastBlockFree(data, allocationSize);
+    }
+
+    T* begin() const { return m_data; }
+    int getSize() const { return m_size; }
+
+private:
+    static int getAllocationSize(int size) { return (size * static_cast<int>(sizeof(T)) + 127) & ~127; }
+
+    T* m_data;
+    int m_size;
+};
+
+template <class K, class V, class Allocator = hkContainerHeapAllocator>
+class hkLocalPointerMap : public hkPointerMap<K, V, Allocator>
+{
+    typedef hkPointerMap<K, V, Allocator> Base;
+
+public:
+    explicit hkLocalPointerMap(int numKeys)
+        : Base(Base::UNINITIALIZED), m_buffer(Base::getSizeInBytesFor(numKeys))
+    {
+        this->init(m_buffer.begin(), m_buffer.getSize());
+    }
+
+    ~hkLocalPointerMap() { this->m_map.clearAndDeallocate(Allocator().get(this)); }
+
+private:
+    hkLocalBuffer<char> m_buffer;
+};
+
+class hkbGeneratorSyncInfo;
+class hkbVariableInfo;
+struct hkbNodeInfo;
+
+class hkbVariableValue
+{
+    hkInt32 m_value;
+};
+
+class hkbVariableValueSet : public hkReferencedObject
+{
+public:
+    virtual ~hkbVariableValueSet();
+    void operator=(const hkbVariableValueSet& other);
+
+private:
+    hkArray<hkbVariableValue> m_wordVariableValues;
+    hkArray<hkVector4> m_quadVariableValues;
+    hkArray<hkRefVariant> m_variantVariableValues;
+};
+
+class hkbNodeInternalStateInfo : public hkReferencedObject
+{
+public:
+    hkRefPtr<hkReferencedObject> m_internalState;
+    hkStringPtr m_nodeName;
+    hkbGeneratorSyncInfo* m_syncInfo;
+    hkInt16 m_nodeId;
+};
+
+class hkbBehaviorGraphInternalState : public hkReferencedObject
+{
+public:
+    hkArray<hkRefPtr<hkbNodeInternalStateInfo> > m_nodeInternalStateInfo;
+    hkRefPtr<hkbVariableValueSet> m_variableValueSet;
+};
+
+typedef hkPointerMap<hkInt16, const hkbNodeInternalStateInfo*> NodeInternalStateMap;
+
+class hkbContext
+{
+    char m_opaqueContext[0x48];
+
+public:
+    mutable NodeInternalStateMap* m_nodeInternalStateMap;
+};
+
+class hkbBehaviorGraphData : public hkReferencedObject
+{
+public:
+    hkArray<hkReal> m_attributeDefaults;
+    hkArray<hkbVariableInfo> m_variableInfos;
+};
+
+class hkbBindable : public hkReferencedObject
+{
+    char m_opaqueBindable[0x20];
+};
+
+class hkbNode : public hkbBindable
+{
+    char m_opaqueNode[0x20];
+};
+
+class hkbGenerator : public hkbNode
+{
+    char m_opaqueGenerator[0x38];
+};
+
+class hkbBehaviorGraph : public hkbGenerator
+{
+public:
+    void activateWithInternalState(const hkbContext& context, const hkbBehaviorGraphInternalState& state);
+
+private:
+    void addRootNodeReference(const hkbContext& context, hkbNode* root);
+    void updateActiveNodes(const hkbContext& context, NodeInternalStateMap* nodeStates);
+    void setSyncOnActiveNodes(NodeInternalStateMap& nodeStates);
+    void updateSyncOnActiveNodes(const hkbContext& context);
+
+    char m_opaqueGraphSettings[0x38];
+    hkRefPtr<hkbGenerator> m_rootGenerator;
+    hkRefPtr<hkbBehaviorGraphData> m_data;
+    char m_opaqueGraphStorage[0x10];
+    hkArray<hkbNodeInfo*>* m_activeNodes;
+    char m_opaqueGraphMappings[0x28];
+    hkbVariableValueSet* m_variableValueSet;
+    char m_opaqueGraphRuntime[0x92];
+    hkBool m_isActive;
+};
+
+// src: PC_PDB_2019 0x14173e480
+void hkbBehaviorGraph::activateWithInternalState(const hkbContext& context, const hkbBehaviorGraphInternalState& state)
+{
+    const int numNodes = state.m_nodeInternalStateInfo.getSize();
+    hkLocalPointerMap<hkInt16, const hkbNodeInternalStateInfo*> nodeStates(numNodes);
+    for (int i = 0; i < numNodes; ++i) {
+        const hkbNodeInternalStateInfo* nodeState = state.m_nodeInternalStateInfo[i];
+        nodeStates.insert(nodeState->m_nodeId, nodeState);
+    }
+    context.m_nodeInternalStateMap = &nodeStates;
+
+    if (m_data && m_data->m_variableInfos.getSize() > 0) {
+        if (!m_variableValueSet) {
+            m_variableValueSet = new hkbVariableValueSet;
+        }
+        *m_variableValueSet = *state.m_variableValueSet;
+    }
+
+    m_activeNodes = new hkArray<hkbNodeInfo*>;
+    m_isActive = true;
+    addRootNodeReference(context, m_rootGenerator);
+    updateActiveNodes(context, 0);
+    setSyncOnActiveNodes(nodeStates);
+    updateSyncOnActiveNodes(context);
+
+    context.m_nodeInternalStateMap = 0;
+}
+}   // namespace ns_hkbBehaviorGraph_activateWithInternalState
+
+// @f4 0x14173e840
+namespace ns_hkbBehaviorGraph_initializeGlobalTransitionDataFromGenerator {
+class hkbGenerator;
+
+template <class K, class V>
+class hkLocalPointerMap : public hkPointerMap<K, V>
+{
+public:
+    __forceinline hkLocalPointerMap(int numKeys)
+        : hkPointerMap<K, V>(hkPointerMap<K, V>::UNINITIALIZED)
+    {
+        m_numData = this->m_map.getSizeInBytesFor(numKeys);
+        m_data = hkAllocateStack<char>(m_numData);
+        this->m_map.init(m_data, m_numData);
+    }
+
+    __forceinline ~hkLocalPointerMap()
+    {
+        this->m_map.clearAndDeallocate(hkContainerHeapAllocator().get(this));
+        hkDeallocateStack(m_data, m_numData);
+    }
+
+private:
+    char* m_data;
+    int m_numData;
+};
+
+class hkbBehaviorGraph
+{
+public:
+    void initializeGlobalTransitionDataFromGenerator(hkbGenerator& generator, hkbBehaviorGraph& behavior, int parentStateMachineInfoIndex, int childIndex, bool abLinkGlobalTransitions);
+
+    char m_pad[0xe8];
+    void* m_globalTransitionData;
+
+private:
+    int collectStateMachinesRootFirstInternal(hkbGenerator* generator, hkbBehaviorGraph* behavior, int parentStateMachineInfoIndex, int childIndex, hkPointerMap<hkbGenerator*, int>& generatorToIndexMap, bool& foundNestedTransitions, hkPointerMap<hkbGenerator*, int>& generatorToNestedStateMachineInfoIndexMap, bool abLinkGlobalTransitions);
+};
+
+// src: PC_PDB_2019 0x14173e840
+void hkbBehaviorGraph::initializeGlobalTransitionDataFromGenerator(hkbGenerator& generator, hkbBehaviorGraph& behavior, int parentStateMachineInfoIndex, int childIndex, bool abLinkGlobalTransitions)
+{
+    if (m_globalTransitionData)
+    {
+        hkLocalPointerMap<hkbGenerator*, int> generatorToIndexMap(0x400);
+        hkLocalPointerMap<hkbGenerator*, int> generatorToNestedStateMachineInfoIndexMap(0x400);
+        bool foundNestedTransitions = false;
+        collectStateMachinesRootFirstInternal(&generator, (&behavior != this) ? &behavior : 0, parentStateMachineInfoIndex, childIndex, generatorToIndexMap, foundNestedTransitions, generatorToNestedStateMachineInfoIndexMap, abLinkGlobalTransitions);
+    }
+}
+}   // namespace ns_hkbBehaviorGraph_initializeGlobalTransitionDataFromGenerator
+
+// @f4 0x14173eab0
+namespace ns_hkbBehaviorGraph_traverseActiveStates {
+class hkbBehaviorGraph;
+class hkbNode;
+
+struct hkbNodeChildInfo
+{
+    hkbNode* m_nodeTemplate;
+    hkbNode* m_nodeClone;
+    unsigned char m_childFlags[8];
+};
+
+struct hkbNodeInfo
+{
+    unsigned char m_nodeLinks[0x10];
+    hkbBehaviorGraph* m_behavior;
+    unsigned char m_runtimeData[0x10];
+    hkArray<hkbNodeChildInfo> m_children;
+};
+
+class hkbBindable : public hkReferencedObject
+{
+    unsigned char m_bindingData[0x20];
+};
+
+enum hkbNodeType
+{
+    HKB_NODE_TYPE_STATE_MACHINE = 8
+};
+
+class hkbNode : public hkbBindable
+{
+public:
+    hkbNodeType getType() const { return m_type; }
+    const hkbNodeInfo& getNodeInfo() const { return *m_nodeInfo; }
+
+private:
+    hkUlong m_userData;
+    hkStringPtr m_name;
+    hkInt16 m_id;
+    hkUint8 m_cloneState;
+    hkEnum<hkbNodeType, hkUint8> m_type;
+    hkbNodeInfo* m_nodeInfo;
+};
+
+class hkbGenerator : public hkbNode
+{
+};
+
+class hkbCharacter : public hkReferencedObject
+{
+public:
+    hkbBehaviorGraph* getBehavior() const { return m_behavior; }
+private:
+    unsigned char m_characterData[0x70];
+    hkbBehaviorGraph* m_behavior;
+};
+
+class hkbContext
+{
+public:
+    hkbContext(const hkbContext& other);
+    ~hkbContext();
+
+    void setCurrentBehavior(hkbBehaviorGraph* behavior) { m_currentBehavior = behavior; }
+
+private:
+    friend class hkbBehaviorGraph;
+
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_currentBehavior;
+    unsigned char m_contextData[0x48];
+};
+
+class hkbStateMachine : public hkbGenerator
+{
+public:
+    class StateInfo : public hkbBindable
+    {
+    private:
+        unsigned char m_stateData[0x28];
+
+    public:
+        hkRefPtr<hkbGenerator> m_generator;
+    };
+
+    void sendCurrentStateOnEnter(const hkbContext& context);
+    void sendCurrentStateOnExit(const hkbContext& context);
+    int getStateIndex(int stateId) const;
+
+    unsigned char m_machineData[0x70];
+    int m_currentStateId;
+    unsigned char m_transitionData[0xC];
+    hkArray<hkRefPtr<StateInfo> > m_states;
+};
+
+class hkbBehaviorGraph
+{
+public:
+    static void traverseActiveStates(const hkbContext& context, hkbNode* root, bool sendOnEnter);
+    hkbNode* getNodeClone(hkbNode* nodeTemplate) const;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T>
+{
+public:
+    explicit hkLocalArray(int capacity) : m_localCapacity(capacity)
+    {
+        this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+        this->m_capacityAndFlags = capacity | this->DONT_DEALLOCATE_FLAG;
+        m_localStorage = this->m_data;
+    }
+
+    ~hkLocalArray()
+    {
+        if (m_localStorage == this->m_data) {
+            this->clear();
+        }
+        hkDeallocateStack(m_localStorage, m_localCapacity);
+    }
+
+private:
+    T* m_localStorage;
+    int m_localCapacity;
+};
+
+// src: Shared symbol map, 0x14173eab0
+void hkbBehaviorGraph::traverseActiveStates(const hkbContext& context, hkbNode* root, bool sendOnEnter)
+{
+    hkLocalArray<hkbNode*> pendingNodes(32);
+    pendingNodes.pushBack(root);
+
+    while (pendingNodes.getSize() > 0) {
+        hkbNode* node = pendingNodes.back();
+        pendingNodes.popBack();
+        if (node == 0) {
+            continue;
+        }
+
+        if (node->getType() == HKB_NODE_TYPE_STATE_MACHINE) {
+            hkbStateMachine* stateMachine = static_cast<hkbStateMachine*>(node);
+            hkbContext stateContext(context);
+            stateContext.setCurrentBehavior(node->getNodeInfo().m_behavior);
+            if (sendOnEnter) {
+                stateMachine->sendCurrentStateOnEnter(stateContext);
+            } else {
+                stateMachine->sendCurrentStateOnExit(stateContext);
+            }
+
+            int stateIndex = stateMachine->getStateIndex(stateMachine->m_currentStateId);
+            hkbGenerator* generator = stateMachine->m_states[stateIndex]->m_generator;
+            hkbNode* clone;
+            if (context.m_rootBehavior) {
+                clone = context.m_rootBehavior->getNodeClone(generator);
+            } else {
+                clone = context.m_character->getBehavior()->getNodeClone(generator);
+            }
+            pendingNodes.pushBack(clone);
+        } else {
+            const hkbNodeInfo& nodeInfo = node->getNodeInfo();
+            for (int i = 0; i < nodeInfo.m_children.getSize(); ++i) {
+                pendingNodes.pushBack(nodeInfo.m_children[i].m_nodeClone);
+            }
+        }
+    }
+}
+}   // namespace ns_hkbBehaviorGraph_traverseActiveStates
+
+// @f4 0x14173edb0
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbBehaviorGraph_ctor_bool {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(T* e)
+    {
+        if (e)
+            e->addReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+// The kinds of behavior nodes.  src: modding community (Havok headers)
+enum hkbNodeType {
+    HKB_NODE_TYPE_INVALID = 0,
+    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
+    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR
+};
+class hkbNode : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(hkbNodeType nodeType);
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// A list of bones.  src: modding community (Buffout 4 PDB)
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbBoneIndexArray(const hkbBoneIndexArray& other);
+    uint8_t m_boneIndices[0x10];
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    HK_FORCE_INLINE void reserve(int n)
+    {
+        if (getCapacity() < n)
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n, sizeof(T));
+    }
+    HK_FORCE_INLINE void pushBack(const T& t)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), &m_data, sizeof(T));
+        m_data[m_size++] = t;
+    }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int numAssigned = n > m_size ? m_size : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorPartitionInfo {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbGeneratorPartitionInfo();
+    uint8_t pad00[0x28];
+};
+// A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGenerator : public hkbNode {
+protected:
+    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
+    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
+    void* m_syncInfo;                           // +78
+    uint64_t pad80;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    HK_FORCE_INLINE hkEnum() {}
+    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
+    STORAGE m_storage;
+};
+class hkbBehaviorGraphData : public hkReferencedObject {
+};
+class hkbSymbolIdMap : public hkReferencedObject {
+};
+class hkbStateMachine;
+class hkbNodeInfo;
+class hkbVariableValueSet;
+class hkbStateListener;
+class hkbNodePartitionInfo;
+class hkbGenerateNodesJob;
+// A small pseudo-random number generator.  src: modding community (Havok headers)
+class hkPseudoRandomGenerator {
+public:
+    // Comes from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+    HK_FORCE_INLINE hkPseudoRandomGenerator(int s) : m_seed(s), m_current(s) {}
+    unsigned int m_seed;
+    unsigned int m_current;
+};
+// Havok's pointer-keyed hash map.  src: modding community (Buffout 4 PDB)
+template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
+class hkPointerMap;
+
+// A whole behavior graph.  src: PC_PDB_2019 (class name, field names and types of 0x14173a500)
+class hkbBehaviorGraph : public hkbGenerator {
+public:
+    enum VariableMode {
+        VARIABLE_MODE_DISCARD_WHEN_INACTIVE = 0,
+        VARIABLE_MODE_MAINTAIN_VALUES_WHEN_INACTIVE = 1
+    };
+    // The transitions shared by the whole graph.  src: PC_PDB_2019 (struct name)
+    struct GlobalTransitionData : public hkReferencedObject {
+    };
+
+private:
+    // src: PC_PDB_2019 0x14173edb0
+    hkbBehaviorGraph(hkbGenerator* rootGenerator, hkbBehaviorGraphData* data, bool isaClone);
+public:
+
+    hkEnum<VariableMode, signed char> m_variableMode;                                                      // +88
+    hkArray<unsigned short, hkContainerHeapAllocator> m_uniqueIdPool;                                     // +90
+    hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;  // +A0
+    hkArray<int, hkContainerHeapAllocator> m_mirroredExternalIdMap;                                       // +A8
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;                                                     // +B8
+    hkRefPtr<hkbGenerator> m_rootGenerator;                                                               // +C0
+    hkRefPtr<hkbBehaviorGraphData> m_data;                                                                // +C8
+    hkRefPtr<hkbBehaviorGraph> m_template;                                                                // +D0
+    hkbGenerator* m_rootGeneratorClone;                                                                   // +D8
+    hkArray<hkbNodeInfo*, hkContainerHeapAllocator>* m_activeNodes;                                       // +E0
+    hkRefPtr<GlobalTransitionData> m_globalTransitionData;                                                // +E8
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;                                                                // +F0
+    hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;                                                            // +F8
+    hkRefPtr<hkbSymbolIdMap> m_variableIdMap;                                                             // +100
+    hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;                                                    // +108
+    hkbVariableValueSet* m_variableValueSet;                                                              // +110
+    hkPointerMap<hkbNode*, hkbNode*, hkContainerHeapAllocator>* m_nodeTemplateToCloneMap;                 // +118
+    hkPointerMap<hkbStateListener*, hkbStateListener*, hkContainerHeapAllocator>* m_stateListenerTemplateToCloneMap;  // +120
+    hkArray<hkbNode*, hkContainerHeapAllocator> m_recentlyCreatedClones;                                  // +128
+    hkbNodePartitionInfo* m_nodePartitionInfo;                                                            // +138
+    int m_numIntermediateOutputs;                                                                         // +140
+    hkArray<short, hkContainerHeapAllocator> m_intermediateOutputSizes;                                   // +148
+    hkArray<hkbGenerateNodesJob*, hkContainerHeapAllocator> m_jobs;                                       // +158
+    hkArray<void*, hkContainerHeapAllocator> m_allPartitionMemory;                                        // +168
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootVariableIdMap;                                 // +178
+    hkArray<int, hkContainerHeapAllocator> m_internalToCharacterCharacterPropertyIdMap;                   // +188
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootAttributeIdMap;                                // +198
+    unsigned short m_nextUniqueId;                                                                        // +1A8
+    hkBool m_isActive;                                                                                    // +1AA
+    hkBool m_isLinked;                                                                                    // +1AB
+    hkBool m_updateActiveNodes;                                                                           // +1AC
+    hkBool m_updateActiveNodesForEnable;                                                                  // +1AD
+    hkBool m_checkNodeValidity;                                                                           // +1AE
+    hkBool m_stateOrTransitionChanged;                                                                    // +1AF
+};
+
+// Makes an inactive graph around a root generator and its data; the flag is not used here.
+// src: PC_PDB_2019 0x14173edb0
+hkbBehaviorGraph::hkbBehaviorGraph(hkbGenerator* rootGenerator, hkbBehaviorGraphData* data, bool isaClone) :
+    hkbGenerator(HKB_NODE_TYPE_BEHAVIOR_GRAPH), m_variableMode(VARIABLE_MODE_DISCARD_WHEN_INACTIVE),
+    m_idToStateMachineTemplateMap(0), m_pseudoRandomGenerator(0), m_rootGenerator(rootGenerator), m_data(data),
+    m_rootGeneratorClone(0), m_activeNodes(0), m_variableValueSet(0), m_nodeTemplateToCloneMap(0),
+    m_stateListenerTemplateToCloneMap(0), m_nodePartitionInfo(0), m_numIntermediateOutputs(0), m_nextUniqueId(0),
+    m_isActive(false), m_isLinked(false), m_updateActiveNodes(false), m_updateActiveNodesForEnable(false),
+    m_checkNodeValidity(false), m_stateOrTransitionChanged(false)
+{
+    m_pseudoRandomGenerator = new hkPseudoRandomGenerator(1321);
+}
+}   // namespace ns_hkbBehaviorGraph_ctor_bool
+#pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x141740660
+namespace ns_hkbBehaviorGraph_processGlobalTransition {
+class hkbBehaviorGraph;
+class hkbCharacter;
+class hkbContext;
+class hkbCondition : public hkReferencedObject
+{
+public:
+    virtual bool isTrue(const hkbContext& context) const;
+};
+
+struct hkbNodeInfo
+{
+    unsigned char reserved[0x3c];
+    signed char m_flags;
+};
+
+class hkbNode : public hkReferencedObject
+{
+public:
+    __forceinline bool isActive() const
+    {
+        return m_nodeInfo && (static_cast<char>(static_cast<unsigned int>(m_nodeInfo->m_flags) >> 4) & 1);
+    }
+
+    unsigned char reserved[0x30];
+    unsigned short m_id;
+    unsigned char nodeMetadata[6];
+    hkbNodeInfo* m_nodeInfo;
+};
+
+class hkbStateMachine : public hkbNode
+{
+public:
+    struct TransitionInfo
+    {
+        enum Flag
+        {
+            FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE = 0x200
+        };
+
+        unsigned char intervalsAndEffect[0x28];
+        hkbCondition* m_condition;
+        int m_eventId;
+        int m_toStateId;
+        int m_fromNestedStateId;
+        int m_toNestedStateId;
+        short m_priority;
+        hkFlags<Flag, unsigned short> m_flags;
+    };
+
+    class TransitionInfoArray : public hkReferencedObject
+    {
+    public:
+        hkArray<TransitionInfo> m_transitions;
+    };
+
+    struct StateInfo : public hkReferencedObject
+    {
+        unsigned char properties[0x58];
+        int m_stateId;
+    };
+
+    struct TransitionInfoReference
+    {
+        short m_fromStateIndex;
+        short m_transitionIndex;
+        short m_stateMachineId;
+    };
+
+    struct ProspectiveTransitionInfo
+    {
+        TransitionInfoReference m_transitionInfoReference;
+        TransitionInfoReference m_transitionInfoReferenceForTE;
+        int m_toStateId;
+    };
+
+    int getStateIndex(int stateId) const;
+    void beginGlobalTransition(const hkbContext&, ProspectiveTransitionInfo&);
+
+    unsigned char generatorState[0x70];
+    int m_currentStateId;
+    unsigned char stateMachineSettings[0xc];
+    hkArray<hkRefPtr<StateInfo>> m_states;
+    TransitionInfoArray* m_wildcardTransitions;
+    unsigned char runtimeTransitionState[0x54];
+    int m_nextStartStateIndexOverride;
+};
+
+class hkbCharacter : public hkReferencedObject
+{
+public:
+    unsigned char characterState[0x70];
+    hkbBehaviorGraph* m_behaviorGraph;
+};
+
+class hkbContext
+{
+public:
+    hkbContext(const hkbContext&);
+    ~hkbContext();
+    __forceinline hkbBehaviorGraph* getBehavior() const
+    {
+        return m_behavior ? m_behavior : m_character->m_behaviorGraph;
+    }
+
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_behavior;
+    mutable hkbBehaviorGraph* m_behaviorForVariables;
+    unsigned char contextState[0x48];
+};
+
+class hkbBehaviorGraph : public hkbNode
+{
+public:
+    hkbNode* getNodeClone(hkbNode*) const;
+    hkbNode* getOrCreateNodeClone(const hkbContext&, hkbNode*, bool);
+    static void traverseActiveStates(const hkbContext&, hkbNode*, bool);
+
+    __forceinline bool isActive(const hkbNode* node) const
+    {
+        const hkbNode* clone = getNodeClone(const_cast<hkbNode*>(node));
+        return clone && clone->isActive();
+    }
+
+private:
+    struct StateMachineInfo
+    {
+        hkbStateMachine* m_stateMachine;
+        hkbBehaviorGraph* m_behavior;
+        void* m_transitions;
+        void* m_eventToTransitionIndex;
+        void* m_nestedStateMachineIndices;
+        int m_parentStateMachineIndex;
+        int m_parentStateIndex;
+    };
+
+    class GlobalTransitionData : public hkReferencedObject
+    {
+    public:
+        hkArray<StateMachineInfo> m_stateMachineInfos;
+
+        static StateMachineInfo* getStateMachineInfo(hkArray<StateMachineInfo>& infos, int index)
+        {
+            return index >= 0 && index < infos.getSize() ? &infos[index] : 0;
+        }
+    };
+
+    bool processGlobalTransition(const hkbContext&, StateMachineInfo*, int);
+
+    unsigned char graphState[0x98];
+    GlobalTransitionData* m_globalTransitionData;
+};
+
+bool hkbBehaviorGraph::processGlobalTransition(const hkbContext& context, StateMachineInfo* target, int transitionIndex)
+{
+    // src: paired hkbBehaviorGraph::processGlobalTransitions call
+    const hkbStateMachine::TransitionInfoArray* wildcardTransitions = target->m_stateMachine->m_wildcardTransitions;
+    const hkArray<hkbStateMachine::TransitionInfo>* transitions = wildcardTransitions ? &wildcardTransitions->m_transitions : 0;
+    if (!transitions || transitionIndex < 0 || transitionIndex >= transitions->getSize()) {
+        return false;
+    }
+
+    const hkbStateMachine::TransitionInfo* transition = &(*transitions)[transitionIndex];
+    hkbBehaviorGraph* savedBehavior = context.m_behaviorForVariables;
+    bool transitioned = false;
+    context.m_behaviorForVariables = target->m_behavior
+        ? static_cast<hkbBehaviorGraph*>(getOrCreateNodeClone(context, target->m_behavior, true))
+        : context.getBehavior();
+    const hkbCondition* condition = transition->m_condition;
+    if (!condition || condition->isTrue(context)) {
+        hkArray<StateMachineInfo>& stateMachineInfos = m_globalTransitionData->m_stateMachineInfos;
+        StateMachineInfo* traversalRoot = target;
+        StateMachineInfo* child = target;
+        StateMachineInfo* info = target;
+        while (info) {
+            hkbStateMachine* clone = static_cast<hkbStateMachine*>(getNodeClone(info->m_stateMachine));
+            if (!isActive(info->m_stateMachine) ||
+                (clone && clone->m_currentStateId !=
+                    (info == target ? transition->m_toStateId : clone->m_states[child->m_parentStateIndex]->m_stateId))) {
+                hkbContext cloneContext(context);
+                if (info->m_behavior) {
+                    cloneContext.m_behaviorForVariables =
+                        static_cast<hkbBehaviorGraph*>(getOrCreateNodeClone(context, info->m_behavior, true));
+                } else if (context.m_behavior) {
+                    cloneContext.m_behaviorForVariables = context.m_behavior;
+                } else {
+                    cloneContext.m_behaviorForVariables = context.m_character->m_behaviorGraph;
+                }
+                clone = static_cast<hkbStateMachine*>(getOrCreateNodeClone(cloneContext, info->m_stateMachine, true));
+                clone->m_nextStartStateIndexOverride = info == target
+                    ? target->m_stateMachine->getStateIndex(transition->m_toStateId)
+                    : child->m_parentStateIndex;
+            }
+
+            if (isActive(info->m_stateMachine) && info != child) {
+                hkbStateMachine* activeClone = static_cast<hkbStateMachine*>(getNodeClone(info->m_stateMachine));
+                if (activeClone->m_currentStateId != activeClone->m_states[child->m_parentStateIndex]->m_stateId) {
+                    traversalRoot = info;
+                }
+            }
+            int parentIndex = info->m_parentStateMachineIndex;
+            child = info;
+            info = GlobalTransitionData::getStateMachineInfo(stateMachineInfos, parentIndex);
+        }
+
+        hkbBehaviorGraph* traversalBehavior = traversalRoot->m_behavior;
+        hkbStateMachine::ProspectiveTransitionInfo prospective;
+        prospective.m_transitionInfoReference.m_stateMachineId = -1;
+        prospective.m_transitionInfoReferenceForTE.m_transitionIndex = -1;
+        prospective.m_transitionInfoReferenceForTE.m_stateMachineId = -1;
+        prospective.m_transitionInfoReferenceForTE.m_fromStateIndex = -2;
+        prospective.m_transitionInfoReference.m_fromStateIndex = -1;
+        prospective.m_transitionInfoReference.m_transitionIndex = static_cast<short>(transitionIndex);
+        context.m_behaviorForVariables = !traversalBehavior ? context.getBehavior()
+            : static_cast<hkbBehaviorGraph*>(getNodeClone(traversalBehavior));
+        traverseActiveStates(context, getNodeClone(traversalRoot->m_stateMachine), false);
+
+        child = target;
+        info = target;
+        for (;;) {
+            hkbStateMachine* clone = isActive(info->m_stateMachine)
+                ? static_cast<hkbStateMachine*>(getNodeClone(info->m_stateMachine)) : 0;
+            prospective.m_transitionInfoReference.m_stateMachineId = static_cast<short>(target->m_stateMachine->m_id);
+            prospective.m_toStateId = info != target && clone
+                ? clone->m_states[child->m_parentStateIndex]->m_stateId : transition->m_toStateId;
+            prospective.m_transitionInfoReferenceForTE = prospective.m_transitionInfoReference;
+            if (clone && clone->m_currentStateId != prospective.m_toStateId) {
+                context.m_behaviorForVariables = !info->m_behavior ? context.getBehavior()
+                    : static_cast<hkbBehaviorGraph*>(getNodeClone(info->m_behavior));
+                clone->beginGlobalTransition(context, prospective);
+                transitioned = true;
+            }
+            int parentIndex = info->m_parentStateMachineIndex;
+            child = info;
+            if (parentIndex < 0) {
+                break;
+            }
+            info = &stateMachineInfos[parentIndex];
+        }
+
+        if (!transitioned && (transition->m_flags.get() &
+                                   hkbStateMachine::TransitionInfo::FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE) &&
+            isActive(target->m_stateMachine)) {
+            hkbStateMachine* clone = static_cast<hkbStateMachine*>(getNodeClone(target->m_stateMachine));
+            prospective.m_transitionInfoReference.m_stateMachineId = static_cast<short>(target->m_stateMachine->m_id);
+            prospective.m_toStateId = transition->m_toStateId;
+            prospective.m_transitionInfoReferenceForTE = prospective.m_transitionInfoReference;
+            context.m_behaviorForVariables = !target->m_behavior ? context.getBehavior()
+                : static_cast<hkbBehaviorGraph*>(getNodeClone(target->m_behavior));
+            clone->beginGlobalTransition(context, prospective);
+        }
+
+        context.m_behaviorForVariables = !traversalRoot->m_behavior ? context.getBehavior()
+            : static_cast<hkbBehaviorGraph*>(getNodeClone(traversalRoot->m_behavior));
+        traverseActiveStates(context, getNodeClone(traversalRoot->m_stateMachine), true);
+        transitioned = true;
+    }
+    context.m_behaviorForVariables = savedBehavior;
+    return transitioned;
+}
+}   // namespace ns_hkbBehaviorGraph_processGlobalTransition
+
 // @f4 0x1417418a0
 namespace ns_hkbBehaviorGraph_discardUnusedStateListenerClones {
 class hkbStateListener : public hkReferencedObject {};
@@ -1514,7 +3975,7 @@ void hkbBehaviorGraph::discardUnusedStateListenerClones() {
 // @f4 0x141741c70
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodes {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -1590,10 +4051,10 @@ struct hkbNodeInfo {
     bool isGenerator() const { return bitSet(m_flags, 1); }
 };
 
-extern void hkStringPtr_ctor_void(void *self) throw();
+extern void hkStringPtr_ctor(void *self) throw();
 extern void hkStringPtr_dtor(void *self) throw();
 struct ErrorString {
-    __forceinline ErrorString() throw() { hkStringPtr_ctor_void(this); }
+    __forceinline ErrorString() throw() { hkStringPtr_ctor(this); }
     __forceinline ~ErrorString() throw() { hkStringPtr_dtor(this); }
     char m_data[8];
 };
@@ -1662,7 +4123,7 @@ void hkbBehaviorGraph::updateSyncOnActiveNodes(const hkbContext &context) {
         }
     }
     context.m_behavior = 0;
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
 }
 }   // namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodes
 
@@ -1827,8 +4288,8 @@ class hkbNode;
 class hkbSyncVariableSetup;
 
 extern void hkbSyncVariableSetup_setCurrentBehavior(hkbSyncVariableSetup *self, hkbBehaviorGraph &currentBehavior);
-extern unsigned __int64 hkMapBase_getWithDefault_u_int64_u_int64(void *self, unsigned __int64 key, unsigned __int64 def);
-extern void hkStringPtr_ctor_void(void *self) throw();
+extern unsigned __int64 hkMapBase_getWithDefault_uint64(void *self, unsigned __int64 key, unsigned __int64 def);
+extern void hkStringPtr_ctor(void *self) throw();
 extern void hkStringPtr_dtor(void *self) throw();
 
 class hkbCharacter {
@@ -1881,7 +4342,7 @@ public:
 
 struct StrBuf {
   char m_s[8];
-  StrBuf() throw() { hkStringPtr_ctor_void(this); }
+  StrBuf() throw() { hkStringPtr_ctor(this); }
   ~StrBuf() throw() { hkStringPtr_dtor(this); }
 };
 
@@ -1954,7 +4415,7 @@ hkbNode *hkbBehaviorGraph::addNodeReference(const hkbContext &context, hkbNode *
       void *map = context.m_nodeIdToInternalState;
       if (map) {
         hkbNodeInternalStateInfo *info =
-            (hkbNodeInternalStateInfo *)hkMapBase_getWithDefault_u_int64_u_int64(map, (unsigned __int64)(__int64)(hkInt16)nodeTemplate->m_id, 0);
+            (hkbNodeInternalStateInfo *)hkMapBase_getWithDefault_uint64(map, (unsigned __int64)(__int64)(hkInt16)nodeTemplate->m_id, 0);
         if (info) {
           if (info->m_internalState) {
             nodeClone->setInternalState(*info->m_internalState);
@@ -1981,3 +4442,1531 @@ hkbNode *hkbBehaviorGraph::addNodeReference(const hkbContext &context, hkbNode *
   return nodeClone;
 }
 }   // namespace ns_hkbBehaviorGraph_addNodeReference
+
+// @f4 0x141743270
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// Passed to constructors that finish objects loaded from a packfile.  src: modding community (Buffout 4 PDB)
+class hkFinishLoadedObjectFlag {
+public:
+    int m_finishing;
+};
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    // A loaded pointer is already filled in.  src: reasoned
+    HK_FORCE_INLINE hkRefPtr(hkFinishLoadedObjectFlag) {}
+    HK_FORCE_INLINE hkRefPtr(T* e)
+    {
+        if (e)
+            e->addReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+// The kinds of behavior nodes.  src: modding community (Havok headers)
+enum hkbNodeType {
+    HKB_NODE_TYPE_INVALID = 0,
+    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
+    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR
+};
+class hkbNode : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(hkbNodeType nodeType);
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(hkFinishLoadedObjectFlag flag);
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    unsigned short m_id;    // +40
+    signed char m_cloneState;  // +42
+    unsigned char m_type;   // +43
+    void* m_nodeInfo;       // +48
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// A list of bones.  src: modding community (Buffout 4 PDB)
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbBoneIndexArray(const hkbBoneIndexArray& other);
+    uint8_t m_boneIndices[0x10];
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    // A loaded array is already filled in.  src: reasoned
+    HK_FORCE_INLINE hkArray(hkFinishLoadedObjectFlag) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    HK_FORCE_INLINE void reserve(int n)
+    {
+        if (getCapacity() < n)
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n, sizeof(T));
+    }
+    HK_FORCE_INLINE void pushBack(const T& t)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), &m_data, sizeof(T));
+        m_data[m_size++] = t;
+    }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int numAssigned = n > m_size ? m_size : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorPartitionInfo {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbGeneratorPartitionInfo();
+    uint8_t pad00[0x28];
+};
+// A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGenerator : public hkbNode {
+protected:
+    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
+    HK_FORCE_INLINE hkbGenerator(hkFinishLoadedObjectFlag flag) : hkbNode(flag) {}
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
+    void* m_syncInfo;                           // +78
+    uint64_t pad80;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    HK_FORCE_INLINE hkEnum() {}
+    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
+    STORAGE m_storage;
+};
+class hkbBehaviorGraphData : public hkReferencedObject {
+};
+class hkbSymbolIdMap : public hkReferencedObject {
+};
+class hkbStateMachine;
+class hkbNodeInfo;
+class hkbVariableValueSet;
+class hkbStateListener;
+class hkbNodePartitionInfo;
+class hkbGenerateNodesJob;
+// A small pseudo-random number generator.  src: modding community (Havok headers)
+class hkPseudoRandomGenerator {
+public:
+    // Comes from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+    HK_FORCE_INLINE hkPseudoRandomGenerator(int s) : m_seed(s), m_current(s) {}
+    unsigned int m_seed;
+    unsigned int m_current;
+};
+// Havok's pointer-keyed hash map.  src: modding community (Buffout 4 PDB)
+template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
+class hkPointerMap;
+
+// A whole behavior graph.  src: PC_PDB_2019 (class name, field names and types of 0x14173a500)
+class hkbBehaviorGraph : public hkbGenerator {
+public:
+    enum VariableMode {
+        VARIABLE_MODE_DISCARD_WHEN_INACTIVE = 0,
+        VARIABLE_MODE_MAINTAIN_VALUES_WHEN_INACTIVE = 1
+    };
+    // The transitions shared by the whole graph.  src: PC_PDB_2019 (struct name)
+    struct GlobalTransitionData : public hkReferencedObject {
+    };
+
+    // src: PC_PDB_2019 0x141743270
+    hkbBehaviorGraph(hkFinishLoadedObjectFlag flag);
+
+    hkEnum<VariableMode, signed char> m_variableMode;                                                      // +88
+    hkArray<unsigned short, hkContainerHeapAllocator> m_uniqueIdPool;                                     // +90
+    hkPointerMap<unsigned short, hkbStateMachine*, hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;  // +A0
+    hkArray<int, hkContainerHeapAllocator> m_mirroredExternalIdMap;                                       // +A8
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;                                                     // +B8
+    hkRefPtr<hkbGenerator> m_rootGenerator;                                                               // +C0
+    hkRefPtr<hkbBehaviorGraphData> m_data;                                                                // +C8
+    hkRefPtr<hkbBehaviorGraph> m_template;                                                                // +D0
+    hkbGenerator* m_rootGeneratorClone;                                                                   // +D8
+    hkArray<hkbNodeInfo*, hkContainerHeapAllocator>* m_activeNodes;                                       // +E0
+    hkRefPtr<GlobalTransitionData> m_globalTransitionData;                                                // +E8
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap;                                                                // +F0
+    hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;                                                            // +F8
+    hkRefPtr<hkbSymbolIdMap> m_variableIdMap;                                                             // +100
+    hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;                                                    // +108
+    hkbVariableValueSet* m_variableValueSet;                                                              // +110
+    hkPointerMap<hkbNode*, hkbNode*, hkContainerHeapAllocator>* m_nodeTemplateToCloneMap;                 // +118
+    hkPointerMap<hkbStateListener*, hkbStateListener*, hkContainerHeapAllocator>* m_stateListenerTemplateToCloneMap;  // +120
+    hkArray<hkbNode*, hkContainerHeapAllocator> m_recentlyCreatedClones;                                  // +128
+    hkbNodePartitionInfo* m_nodePartitionInfo;                                                            // +138
+    int m_numIntermediateOutputs;                                                                         // +140
+    hkArray<short, hkContainerHeapAllocator> m_intermediateOutputSizes;                                   // +148
+    hkArray<hkbGenerateNodesJob*, hkContainerHeapAllocator> m_jobs;                                       // +158
+    hkArray<void*, hkContainerHeapAllocator> m_allPartitionMemory;                                        // +168
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootVariableIdMap;                                 // +178
+    hkArray<int, hkContainerHeapAllocator> m_internalToCharacterCharacterPropertyIdMap;                   // +188
+    hkArray<int, hkContainerHeapAllocator> m_internalToRootAttributeIdMap;                                // +198
+    unsigned short m_nextUniqueId;                                                                        // +1A8
+    hkBool m_isActive;                                                                                    // +1AA
+    hkBool m_isLinked;                                                                                    // +1AB
+    hkBool m_updateActiveNodes;                                                                           // +1AC
+    hkBool m_updateActiveNodesForEnable;                                                                  // +1AD
+    hkBool m_checkNodeValidity;                                                                           // +1AE
+    hkBool m_stateOrTransitionChanged;                                                                    // +1AF
+};
+
+// Finishes a graph loaded from a packfile: the members that are not saved are set to their defaults.
+// src: PC_PDB_2019 0x141743270
+hkbBehaviorGraph::hkbBehaviorGraph(hkFinishLoadedObjectFlag flag) :
+    hkbGenerator(flag), m_mirroredExternalIdMap(flag), m_rootGenerator(flag), m_data(flag), m_globalTransitionData(flag), m_eventIdMap(flag),
+    m_attributeIdMap(flag), m_variableIdMap(flag), m_characterPropertyIdMap(flag)
+{
+    if (flag.m_finishing) {
+        m_pseudoRandomGenerator = new hkPseudoRandomGenerator(1321);
+        m_type = HKB_NODE_TYPE_BEHAVIOR_GRAPH;
+    }
+}
+}   // namespace ns_hkbBehaviorGraph_ctor_hkFinishLoadedObjectFlag
+#pragma pop_macro("HK_FORCE_INLINE")
+
+// @f4 0x141744190
+namespace ns_hkLocalArray_hkbNodeInfo_ctor {
+// Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
+// the requested capacity from the stack allocator (none for a capacity of zero).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void* fastBlockAlloc(int numBytes)
+    {
+        void* oldCur = m_cur;
+        void* nextCur = static_cast<char*>(oldCur) + numBytes;
+        if (numBytes <= m_slabSize && nextCur <= m_end)
+        {
+            m_cur = nextCur;
+            return oldCur;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+    void* allocateFromNewSlab(int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Takes room for n elements from the thread's stack allocator.
+template <class T>
+inline T* hkAllocateStack(int n)
+{
+    hkLifoAllocator& stack = hkMemoryRouter::getInstance().stack();
+    return static_cast<T*>(stack.fastBlockAlloc((sizeof(T) * n + 127) & ~127));
+}
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    hkLocalArray(int capacity);
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+struct hkbNodeInfo;
+
+// src: PC_PDB_2019 0x141744190
+template <>
+hkLocalArray<hkbNodeInfo*>::hkLocalArray(int capacity) : m_initialCapacity(capacity)
+{
+    m_data = capacity ? hkAllocateStack<hkbNodeInfo*>(capacity) : 0;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+    m_localMemory = m_data;
+}
+}   // namespace ns_hkLocalArray_hkbNodeInfo_ctor
+
+// @f4 0x141744220
+namespace ns_hkLocalArray_hkbGeneratorOutput_ctor {
+// Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
+// the requested capacity from the stack allocator (none for a capacity of zero).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void* fastBlockAlloc(int numBytes)
+    {
+        void* oldCur = m_cur;
+        void* nextCur = static_cast<char*>(oldCur) + numBytes;
+        if (numBytes <= m_slabSize && nextCur <= m_end)
+        {
+            m_cur = nextCur;
+            return oldCur;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+    void* allocateFromNewSlab(int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Takes room for n elements from the thread's stack allocator.
+template <class T>
+inline T* hkAllocateStack(int n)
+{
+    hkLifoAllocator& stack = hkMemoryRouter::getInstance().stack();
+    return static_cast<T*>(stack.fastBlockAlloc((sizeof(T) * n + 127) & ~127));
+}
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    hkLocalArray(int capacity);
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hkbGeneratorOutput;
+
+// src: PC_PDB_2019 0x141744220
+template <>
+hkLocalArray<hkbGeneratorOutput*>::hkLocalArray(int capacity) : m_initialCapacity(capacity)
+{
+    m_data = capacity ? hkAllocateStack<hkbGeneratorOutput*>(capacity) : 0;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+    m_localMemory = m_data;
+}
+}   // namespace ns_hkLocalArray_hkbGeneratorOutput_ctor
+
+// @f4 0x1417442b0
+namespace ns_hkLocalArray_hkbNode_ctor {
+// Havok array with an initial buffer taken from the thread's stack allocator: construction takes room for
+// the requested capacity from the stack allocator (none for a capacity of zero).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void* fastBlockAlloc(int numBytes)
+    {
+        void* oldCur = m_cur;
+        void* nextCur = static_cast<char*>(oldCur) + numBytes;
+        if (numBytes <= m_slabSize && nextCur <= m_end)
+        {
+            m_cur = nextCur;
+            return oldCur;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+    void* allocateFromNewSlab(int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Takes room for n elements from the thread's stack allocator.
+template <class T>
+inline T* hkAllocateStack(int n)
+{
+    hkLifoAllocator& stack = hkMemoryRouter::getInstance().stack();
+    return static_cast<T*>(stack.fastBlockAlloc((sizeof(T) * n + 127) & ~127));
+}
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    hkLocalArray(int capacity);
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hkbNode;
+
+// src: PC_PDB_2019 0x1417442b0
+template <>
+hkLocalArray<hkbNode*>::hkLocalArray(int capacity) : m_initialCapacity(capacity)
+{
+    m_data = capacity ? hkAllocateStack<hkbNode*>(capacity) : 0;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+    m_localMemory = m_data;
+}
+}   // namespace ns_hkLocalArray_hkbNode_ctor
+
+// @f4 0x141744f10
+namespace ns_hkLocalArray_hkbNodeInfo_dtor {
+// Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
+// buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+struct hkbNodeInfo;
+
+// src: PC_PDB_2019 0x141744f10
+template <>
+hkLocalArray<hkbNodeInfo*>::~hkLocalArray()
+{
+    if (m_localMemory == m_data)
+        m_size = 0;
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+}
+}   // namespace ns_hkLocalArray_hkbNodeInfo_dtor
+
+// @f4 0x141744fd0
+namespace ns_hkLocalArray_hkbGeneratorOutput_dtor {
+// Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
+// buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hkbGeneratorOutput;
+
+// src: PC_PDB_2019 0x141744fd0
+template <>
+hkLocalArray<hkbGeneratorOutput*>::~hkLocalArray()
+{
+    if (m_localMemory == m_data)
+        m_size = 0;
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+}
+}   // namespace ns_hkLocalArray_hkbGeneratorOutput_dtor
+
+// @f4 0x141745090
+namespace ns_hkLocalArray_hkbNode_dtor {
+// Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
+// buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hkbNode;
+
+// src: PC_PDB_2019 0x141745090
+template <>
+hkLocalArray<hkbNode*>::~hkLocalArray()
+{
+    if (m_localMemory == m_data)
+        m_size = 0;
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+}
+}   // namespace ns_hkLocalArray_hkbNode_dtor
+
+// @f4 0x141745150
+namespace ns_hkLocalArray_hkbStateListener_dtor {
+// Havok array with an initial buffer taken from the thread's stack allocator: on destruction the local
+// buffer goes back to the stack allocator, then the heap buffer (if the array grew) is freed.
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Last-in first-out allocator for short-lived per-thread buffers.
+class hkLifoAllocator
+{
+public:
+    void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p)
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+
+    void* vtable;
+    void* m_jobQueue;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void slowBlockFree(void* p, int numBytes);
+};
+
+// The thread-local memory router index.
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+
+    hkLifoAllocator m_stack;
+};
+
+// Returns a buffer of n elements to the thread's stack allocator.
+template <class T>
+inline void hkDeallocateStack(T* p, int n)
+{
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (sizeof(T) * n + 127) & ~127);
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray()
+    {
+        m_size = 0;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
+{
+public:
+    ~hkLocalArray();
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+class hkbStateListener;
+
+// src: PC_PDB_2019 0x141745150
+template <>
+hkLocalArray<hkbStateListener*>::~hkLocalArray()
+{
+    if (m_localMemory == m_data)
+        m_size = 0;
+    hkDeallocateStack(m_localMemory, m_initialCapacity);
+}
+}   // namespace ns_hkLocalArray_hkbStateListener_dtor
+
+// @f4 0x141745280
+namespace ns_hkLocalPointerMap_dtor_short {
+extern "C" void* (__stdcall* __imp_TlsGetValue)(unsigned long dwTlsIndex);
+
+// src: PC_PDB_2019 0x141745280
+extern unsigned int hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+class hkContainerHeapAllocator : public hkMemoryAllocator
+{
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkLifoAllocator
+{
+public:
+	static void free(void* p, int numBytes)
+	{
+		int iSize = (numBytes + 0x7F) & ~0x7F;
+		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+		int iSize16 = (iSize + 0xF) & ~0xF;
+		if (iSize <= pAlloc->m_iBlockSize
+			&& (char*)p + iSize16 == pAlloc->m_pCur
+			&& pAlloc->m_pBlockStart != p)
+		{
+			pAlloc->m_pCur = (char*)p;
+			return;
+		}
+		pAlloc->slowBlockFree(p, iSize16);
+	}
+
+	char m_pad0[0x10];
+	int m_iBlockSize;
+	char m_pad1[4];
+	char* m_pCur;
+	char* m_pBlockEnd;
+	void* m_pBlockStart;
+
+protected:
+	void slowBlockFree(void* p, int numBytes);
+};
+
+template <typename K>
+struct hkMapOperations
+{
+};
+
+template <typename K, typename V, typename OPS>
+class hkMapBase
+{
+public:
+	void clearAndDeallocate(hkMemoryAllocator& alloc);
+	~hkMapBase();
+
+	char m_pad[0x10];
+};
+
+template <typename K, typename V, typename OPS>
+class hkLocalPointerMap : public hkMapBase<K, V, OPS>
+{
+public:
+	void* m_pStorage;
+	int m_iNumBytes;
+
+	~hkLocalPointerMap()
+	{
+		this->clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
+		hkLifoAllocator::free(m_pStorage, m_iNumBytes);
+		this->clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
+	}
+};
+
+template class hkLocalPointerMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >;
+}   // namespace ns_hkLocalPointerMap_dtor_short
+
+// @f4 0x141745310
+namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
+class hkLifoAllocator {
+public:
+    virtual ~hkLifoAllocator();
+    void fastBlockFree(void* p, int numBytesIn) {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && (static_cast<char*>(p) + numBytes == m_cur) && (m_firstNonLifoEnd != p))
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+protected:
+    void slowBlockFree(void* p, int numBytes);
+public:
+    void* m_impl;              // 08
+    int m_slabSize;            // 10
+    void* m_cur;               // 18
+    void* m_end;               // 20
+    void* m_firstNonLifoEnd;   // 28
+};
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+    hkLifoAllocator m_stack;
+};
+template <typename T>
+inline void hkDeallocateStack(T* p, int n) {
+    hkMemoryRouter::getInstance().stack().fastBlockFree(p, (n * static_cast<int>(sizeof(T)) + 127) & ~127);
+}
+class hkMemoryAllocator;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
+template <typename K> struct hkMapOperations {};
+template <typename KEY, typename VAL, typename OPS>
+class hkMapBase {
+public:
+    ~hkMapBase();
+    void clearAndDeallocate(hkMemoryAllocator& alloc);
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+template <typename KEY, typename VAL, typename OPS, typename Allocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS> {
+public:
+    __forceinline ~hkMap() { clearAndDeallocate(); }
+    void clearAndDeallocate() { hkMapBase<KEY, VAL, OPS>::clearAndDeallocate(Allocator::get()); }
+};
+template <typename K, typename V, typename Allocator>
+class hkPointerMap {
+public:
+    hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, Allocator> m_map;
+};
+template <typename K, typename V, typename Allocator>
+class hkLocalPointerMap : public hkPointerMap<K, V, Allocator> {
+public:
+    ~hkLocalPointerMap();
+    char* m_mem;   // 10
+    int m_size;    // 18
+};
+class hkbGenerator;
+
+// src: PC_PDB_2019 0x141745310
+template <>
+hkLocalPointerMap<hkbGenerator*, int, hkContainerHeapAllocator>::~hkLocalPointerMap() {
+    this->m_map.clearAndDeallocate();
+    hkDeallocateStack(m_mem, m_size);
+}
+}   // namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_dtor
+
+// @f4 0x141745800
+namespace ns_hkbVariableValueSet_dtor {
+// src: PC_PDB_2019 0x141745800
+
+class hkMemoryAllocator {
+public:
+    virtual void f00();
+    virtual void f08();
+    virtual void f10();
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+extern "C" char hkContainerHeapAllocator_s_alloc[];
+
+struct hkContainerHeapAllocator {
+    static __forceinline hkMemoryAllocator& get() {
+        return *reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
+    }
+};
+
+class hkBaseObject {
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject {
+public:
+    virtual void vfn08();
+    virtual void vfn10();
+    virtual void deleteThis() const;
+
+    union {
+        long m_refCountAndSize;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+    };
+
+    __forceinline void removeReference() const {
+        if (m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refCountAndSize), nextVal, oldVal) != oldVal);
+            if (static_cast<uint16_t>(nextVal) == 0) {
+                deleteThis();
+            }
+        }
+    }
+};
+
+template <class T>
+struct hkRefPtr {
+    T* m_pntr;
+
+    __forceinline ~hkRefPtr() {
+        if (m_pntr) {
+            m_pntr->removeReference();
+        }
+        m_pntr = 0;
+    }
+};
+
+template <class T>
+struct hkPodArray {
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline ~hkPodArray() {
+        int32_t cap = m_capacityAndFlags;
+        m_size = 0;
+        if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
+            hkContainerHeapAllocator::get().bufFree(m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    }
+};
+
+template <class T>
+struct hkObjArray {
+    T* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+
+    __forceinline ~hkObjArray() {
+        T* data = m_data;
+        for (int32_t i = m_size - 1; i >= 0; --i) {
+            data[i].~T();
+        }
+        int32_t cap = m_capacityAndFlags;
+        m_size = 0;
+        if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
+            hkContainerHeapAllocator::get().bufFree(m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    }
+};
+
+struct Elem16 {
+    uint8_t b[16];
+};
+
+class __declspec(novtable) hkbVariableValueSet : public hkReferencedObject {
+public:
+    virtual ~hkbVariableValueSet();
+    hkPodArray<uint32_t> m_unk10;         // +0x10
+    hkPodArray<Elem16> m_unk20;           // +0x20
+    hkObjArray<hkRefPtr<hkReferencedObject> > m_unk30; // +0x30
+};
+
+hkbVariableValueSet::~hkbVariableValueSet() {
+}
+}   // namespace ns_hkbVariableValueSet_dtor

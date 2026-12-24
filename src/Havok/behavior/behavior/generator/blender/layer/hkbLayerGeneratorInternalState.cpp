@@ -92,7 +92,7 @@ hkReferencedObject* hkbLayerGenerator::createInternalState()
 namespace ns_hkbLayerGenerator_getInternalState {
 class Allocator;
 
-class Allocator_141fcd510 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -149,9 +149,9 @@ struct Dest {
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-static inline Allocator_141fcd510* GlobalAllocator()
+static inline LocalAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator_141fcd510*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
 void hkbLayerGenerator_getInternalState(Source* source, Dest* dest)
@@ -248,10 +248,10 @@ void hkbLayerGeneratorInternalState_operator_new(unsigned long long value)
 }   // namespace ns_hkbLayerGeneratorInternalState_operator_new
 
 // @f4 0x141fcd7b0
-namespace ns_hkArray_operator_assign_hkbLayerGeneratorInternalState {
+namespace ns_hkArray_operator_assign_hkbLayerGenerator {
 class Allocator;
 
-class Allocator_141fcd7b0 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -275,12 +275,12 @@ struct ItemList {
 
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
-static inline Allocator_141fcd7b0* GlobalAllocator()
+static inline LocalAllocator* GlobalAllocator()
 {
-    return reinterpret_cast<Allocator_141fcd7b0*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
+    return reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-ItemList* hkArray_operator_assign_hkbLayerGeneratorInternalState(ItemList* dest, ItemList* source)
+ItemList* hkArray_operator_assign_hkbLayerGenerator(ItemList* dest, ItemList* source)
 {
     uint32_t capacity = dest->capacity;
     uint32_t used = capacity & 0x3fffffff;
@@ -303,7 +303,7 @@ ItemList* hkArray_operator_assign_hkbLayerGeneratorInternalState(ItemList* dest,
 
     return dest;
 }
-}   // namespace ns_hkArray_operator_assign_hkbLayerGeneratorInternalState
+}   // namespace ns_hkArray_operator_assign_hkbLayerGenerator
 
 // @f4 0x141fcd8c0
 namespace ns_hkArrayBase_hkbLayerGenerator_LayerInternalState_copyFromArray {

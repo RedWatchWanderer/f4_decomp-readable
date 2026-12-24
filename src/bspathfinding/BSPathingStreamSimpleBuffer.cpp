@@ -1,5 +1,6 @@
 // Functions of bspathfinding/BSPathingStreamSimpleBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // @f4 0x1424f9300
 namespace ns_BSPathingStreamRead_DoReadPathingRequest {
@@ -64,13 +65,13 @@ bool BSPathingStreamWrite_DoWritePlayIdleResult(const BSPathingStreamWrite*)
 // @f4 0x1424f9360
 namespace ns_BSPathingStreamSimpleBufferRead_GetType {
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BSPathingStreamSimpleBufferRead_GetType()
 {
     if (BSPathingStreamSimpleBufferRead_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", 0, 0);
     }
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
@@ -133,7 +134,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_char(Buffer* stream, unsigned char* 
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_char
 
 // @f4 0x1424f9400
-namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_char {
+namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uchar {
 class BSPathingStreamSimpleBufferRead;
 
 struct Buffer {
@@ -149,7 +150,7 @@ struct Buffer {
 
 // src: RTTI (slot 8 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a bool
 // (1 byte) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_u_char(Buffer* stream, bool* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_uchar(Buffer* stream, bool* value)
 {
     bool available = stream->HasData(sizeof(bool));
     if (available) {
@@ -158,7 +159,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_u_char(Buffer* stream, bool* value)
     }
     return available;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_char
+}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uchar
 
 // @f4 0x1424f9430
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_short {
@@ -189,7 +190,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_short(Buffer* stream, uint16_t* valu
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_short
 
 // @f4 0x1424f9470
-namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_short {
+namespace ns_BSPathingStreamSimpleBufferRead_DoRead_ushort {
 class BSPathingStreamSimpleBufferRead;
 
 struct Buffer {
@@ -205,7 +206,7 @@ struct Buffer {
 
 // src: RTTI (slot 6 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a int16_t
 // (2 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_u_short(Buffer* stream, int16_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_ushort(Buffer* stream, int16_t* value)
 {
     bool available = stream->HasData(sizeof(int16_t));
     if (available) {
@@ -214,7 +215,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_u_short(Buffer* stream, int16_t* val
     }
     return available;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_short
+}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_ushort
 
 // @f4 0x1424f94b0
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int {
@@ -245,7 +246,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int(Buffer* stream, uint32_t* value)
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int
 
 // @f4 0x1424f94e0
-namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_int {
+namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint {
 class BSPathingStreamSimpleBufferRead;
 
 struct Buffer {
@@ -261,7 +262,7 @@ struct Buffer {
 
 // src: RTTI (slot 4 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a int32_t
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_u_int(Buffer* stream, int32_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_uint(Buffer* stream, int32_t* value)
 {
     bool available = stream->HasData(sizeof(int32_t));
     if (available) {
@@ -270,7 +271,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_u_int(Buffer* stream, int32_t* value
     }
     return available;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_int
+}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint
 
 // @f4 0x1424f9510
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int64 {
@@ -301,7 +302,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int64(Buffer* stream, uint64_t* valu
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_int64
 
 // @f4 0x1424f9540
-namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_int64 {
+namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint64 {
 class BSPathingStreamSimpleBufferRead;
 
 struct Buffer {
@@ -317,7 +318,7 @@ struct Buffer {
 
 // src: RTTI (slot 2 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a int64_t
 // (8 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoRead_u_int64(Buffer* stream, int64_t* value)
+bool BSPathingStreamSimpleBufferRead_DoRead_uint64(Buffer* stream, int64_t* value)
 {
     bool available = stream->HasData(sizeof(int64_t));
     if (available) {
@@ -326,7 +327,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_u_int64(Buffer* stream, int64_t* val
     }
     return available;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_u_int64
+}   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_uint64
 
 // @f4 0x1424f9570
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_float {
@@ -357,7 +358,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_float(Buffer* stream, float* value)
 }   // namespace ns_BSPathingStreamSimpleBufferRead_DoRead_float
 
 // @f4 0x1424f95a0
-namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int {
+namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID {
 class BSPathingStreamSimpleBufferRead;
 
 struct Buffer {
@@ -373,7 +374,7 @@ struct Buffer {
 
 // src: RTTI (slot 12 of BSPathingStreamSimpleBufferRead's vtable); the function's name is not known. Reads a uint32_t
 // (4 bytes) into *value when the buffer still holds one; answers whether it did.
-bool BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int(Buffer* stream, uint32_t* value)
+bool BSPathingStreamSimpleBufferRead_DoReadNumericID(Buffer* stream, uint32_t* value)
 {
     bool available = stream->HasData(sizeof(uint32_t));
     if (available) {
@@ -382,10 +383,10 @@ bool BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int(Buffer* stream, uint3
     }
     return available;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int
+}   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID
 
 // @f4 0x1424f95d0
-namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int_bool {
+namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_bool {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -403,13 +404,13 @@ struct vc0 {
 };
 
 
-void BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int_bool(__int64 a0)
+void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
     ((vc0*)((__int64)(a0)))->s12();
     return;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_u_int_bool
+}   // namespace ns_BSPathingStreamSimpleBufferRead_DoReadNumericID_bool
 
 // @f4 0x1424f95e0
 namespace ns_BSPathingStreamSimpleBufferRead_DoRead_BSFixedString {
@@ -419,7 +420,7 @@ struct PathingStreamString {
 };
 
 PathingStreamString* BSFixedString_ctor_char(PathingStreamString* string, const char* text);            // BSFixedString::BSFixedString(const char*)
-void BSFixedString_operator_assign_BSFixedString_2(PathingStreamString* string, const PathingStreamString* other);           // BSFixedString::operator=
+void BSFixedString_operator_assign_2(PathingStreamString* string, const PathingStreamString* other);           // BSFixedString::operator=
 void BSFixedString_dtor(PathingStreamString* string);                                             // BSFixedString::~BSFixedString
 
 // src: RTTI (.?AVBSPathingStreamSimpleBufferRead@@); fields from this function
@@ -446,7 +447,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBuf
         ok = stream->HasRoom(length);
         if (ok) {
             PathingStreamString text;
-            BSFixedString_operator_assign_BSFixedString_2(result, BSFixedString_ctor_char(&text, stream->cursor));
+            BSFixedString_operator_assign_2(result, BSFixedString_ctor_char(&text, stream->cursor));
             BSFixedString_dtor(&text);
             stream->cursor += length;
         }
@@ -478,13 +479,13 @@ int BSPathingStreamSimpleBufferRead_GetDynamicDataVersionNumber(const BSPathingS
 // @f4 0x1424f9690
 namespace ns_BSPathingStreamSimpleBufferWrite_GetType {
 extern int BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BSPathingStreamSimpleBufferWrite_GetType()
 {
     if (BSPathingStreamSimpleBufferWrite_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", 0, 0);
     }
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }
@@ -547,7 +548,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_char(Buffer* stream, unsigned char
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_char
 
 // @f4 0x1424f9730
-namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_char {
+namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uchar {
 class BSPathingStreamSimpleBufferWrite;
 
 struct Buffer {
@@ -563,7 +564,7 @@ struct Buffer {
 
 // src: RTTI (slot 8 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a bool
 // as one byte while the buffer has room; answers whether it fit.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_u_char(Buffer* stream, bool value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(Buffer* stream, bool value)
 {
     bool room = stream->HasRoom();
     if (room) {
@@ -572,7 +573,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_u_char(Buffer* stream, bool value)
     }
     return room;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_char
+}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uchar
 
 // @f4 0x1424f9760
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_short {
@@ -603,7 +604,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_short(Buffer* stream, uint16_t val
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_short
 
 // @f4 0x1424f9790
-namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_short {
+namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_ushort {
 class BSPathingStreamSimpleBufferWrite;
 
 struct Buffer {
@@ -619,7 +620,7 @@ struct Buffer {
 
 // src: RTTI (slot 6 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a int16_t
 // (two bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_u_short(Buffer* stream, int16_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(Buffer* stream, int16_t value)
 {
     bool room = stream->HasRoom(sizeof(int16_t));
     if (room) {
@@ -628,7 +629,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_u_short(Buffer* stream, int16_t va
     }
     return room;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_short
+}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_ushort
 
 // @f4 0x1424f97c0
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int {
@@ -659,7 +660,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int(Buffer* stream, uint32_t value
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int
 
 // @f4 0x1424f97f0
-namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_int {
+namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint {
 class BSPathingStreamSimpleBufferWrite;
 
 struct Buffer {
@@ -675,7 +676,7 @@ struct Buffer {
 
 // src: RTTI (slot 4 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a int32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_u_int(Buffer* stream, int32_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(Buffer* stream, int32_t value)
 {
     bool room = stream->HasRoom(sizeof(int32_t));
     if (room) {
@@ -684,7 +685,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_u_int(Buffer* stream, int32_t valu
     }
     return room;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_int
+}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint
 
 // @f4 0x1424f9820
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int64 {
@@ -715,7 +716,7 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(Buffer* stream, uint64_t val
 }   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_int64
 
 // @f4 0x1424f9850
-namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_int64 {
+namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint64 {
 struct ByteWriter
 {
     void* vtable;
@@ -723,10 +724,10 @@ struct ByteWriter
     uint8_t* cursor;
     uint32_t capacity;
 
-    bool BSPathingStreamSimpleBufferWrite_DoWrite_u_int64(uint64_t value);
+    bool BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value);
 };
 
-bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_u_int64(uint64_t value)
+bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t value)
 {
     bool fits = cursor <= buffer + (static_cast<size_t>(capacity) - sizeof(value));
     if (fits)
@@ -736,7 +737,7 @@ bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_u_int64(uint64_t value
     }
     return fits;
 }
-}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_u_int64
+}   // namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_uint64
 
 // @f4 0x1424f9880
 namespace ns_BSPathingStreamSimpleBufferWrite_DoWrite_float {
@@ -831,13 +832,13 @@ extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self
 // @f4 0x1424f9cb0
 namespace ns_BSPathingStreamSimpleBufferRead_GetClassType {
 extern int BSPathingStreamSimpleBufferRead_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BSPathingStreamSimpleBufferRead_GetClassType()
 {
     if (BSPathingStreamSimpleBufferRead_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferRead_GetClassType_icrc, "BSPathingStreamSimpleBufferRead", 0, 0);
     }
     return BSPathingStreamSimpleBufferRead_GetClassType_icrc;
 }
@@ -846,13 +847,13 @@ int BSPathingStreamSimpleBufferRead_GetClassType()
 // @f4 0x1424f9cf0
 namespace ns_BSPathingStreamSimpleBufferWrite_GetClassType {
 extern int BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int BSPathingStreamSimpleBufferWrite_GetClassType()
 {
     if (BSPathingStreamSimpleBufferWrite_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&BSPathingStreamSimpleBufferWrite_GetClassType_icrc, "BSPathingStreamSimpleBufferWrite", 0, 0);
     }
     return BSPathingStreamSimpleBufferWrite_GetClassType_icrc;
 }

@@ -77,11 +77,11 @@ static inline const ActorCalls* Calls(TESObjectREFR* ref) {
     return *reinterpret_cast<const ActorCalls**>(ref);
 }
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
 extern Actor* pPlayer_2;
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void Workshop_UnstackItem(class TESObjectREFR & arChild);
 extern class TESForm * TESForm_GetFormByNumericID(unsigned int aiSearchID);
@@ -143,7 +143,7 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
 {
     Workshop_UnstackItem(*apObjREFR);
     if (HasGameFlag(apObjREFR, 3))
-        BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS, apObjREFR, TESForm_GetFormByNumericID(0x28b));
+        BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apObjREFR, TESForm_GetFormByNumericID(0x28b));
     if (IsHighProcess(self->pCurrentProcess) &&
         (!self->pCombatController || self->pCombatController->bInactive || self->pCombatController->bPaused)) {
         AIProcess_SetActivationHeight(self->pCurrentProcess, apObjREFR->data.Location.z - self->data.Location.z);
@@ -153,7 +153,7 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
     TESBoundObject* base = Object(apObjREFR);
     int type = base ? base->cFormType : 0;
     TargetingActors targetingObjectA;
-    ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_15, apObjREFR->GetFormID(), self, targetingObjectA);
+    ProcessLists_GetActorTargetinganObject(BSTSingletonSDMBase_pinstanceS_ProcessLists, apObjREFR->GetFormID(), self, targetingObjectA);
     if (abPlayPickUpSounds)
         Calls(self)->PlayPickUpSound(self, base, true, false);
 
@@ -218,7 +218,7 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
         WeaponInstance best;
         TESObjectREFR_GetBestWeapon(self, &best, 7, -1, false, 0);
         if (Actor_CanUseWeapon(self, best, true)) {
-            ActorEquipManager* manager = BSTSingletonSDMBase_pinstanceS_71;
+            ActorEquipManager* manager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
             ActorEquipManager_EquipObject(manager, self, best, TESObjectREFR_GetInventoryItemStack(self, best), 1, 0, false, false, true, false, false);
         }
     }

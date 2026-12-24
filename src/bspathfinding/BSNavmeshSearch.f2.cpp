@@ -62,13 +62,13 @@ class SearchNode {
     SearchNode *next;
 };
 class BSNavmeshSearch;
-void AStarSearch_ClearSearchData_NavMeshSearchMaxCost(BSNavmeshSearch *);
+void AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(BSNavmeshSearch *);
 SearchNode *AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(BSNavmeshSearch *, unsigned __int64, const BSFastNavmeshTriLocation &, float,
                           float);
 bool BSPathManagerUtils_QIsTaskletThread();
 __int64 BSPrecisionTimer_GetTimer();
-bool AStarSearch_BuildPathStep_NavMeshSearchClosePoint(BSNavmeshSearch *);
-void AStarSearch_GetPathToNode_NavMeshSearchClosePoint(BSNavmeshSearch *, SearchNode *, BSScrapArray<BSFastNavmeshTriLocation> &,
+bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(BSNavmeshSearch *);
+void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(BSNavmeshSearch *, SearchNode *, BSScrapArray<BSFastNavmeshTriLocation> &,
                    BSScrapArray<BSFastNavmeshEdgeHandle> &);
 extern float fMaxFitnessMultiplierSC_uValue_str;
 
@@ -93,7 +93,7 @@ class BSNavmeshSearch {
     }
     bool FinishSearch(SearchNode *&best) {
         while (pLastSearchedNode && (!timeLimit || BSPrecisionTimer_GetTimer() - startTime <= timeLimit)) {
-            if (!AStarSearch_BuildPathStep_NavMeshSearchClosePoint(this))
+            if (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(this))
                 continue;
             best = pBestNodeSoFar;
             if (!best)
@@ -141,7 +141,7 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
                                     const BSScrapArray<BSFastNavmeshTriLocation> *apOptionalStartsArray) {
     arReturnNodeArray.Clear();
     arReturnLinkArray.Clear();
-    AStarSearch_ClearSearchData_NavMeshSearchMaxCost(this);
+    AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(this);
     StartNode = arStartNode;
     GoalNode = arGoalNode;
     float maxDistance = 0.0f;
@@ -173,7 +173,7 @@ bool BSNavmeshSearch::BuildNodePath(const BSFastNavmeshTriLocation &arStartNode,
     SearchNode *best;
     bool complete = FinishSearch(best);
     if (best && !pLastSearchedNode)
-        AStarSearch_GetPathToNode_NavMeshSearchClosePoint(this, best, arReturnNodeArray, arReturnLinkArray);
+        AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(this, best, arReturnNodeArray, arReturnLinkArray);
     pFilters = 0;
     return complete;
 }

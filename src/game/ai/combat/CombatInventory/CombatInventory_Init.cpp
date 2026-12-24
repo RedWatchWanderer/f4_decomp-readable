@@ -281,13 +281,13 @@ struct AddContainerObjectFunctor
 void BGSInventoryItem_ForEachStack_lambda_26edd084(BGSInventoryItem* apItem, AddStacksFunctor& arFunctor);            // BGSInventoryItem::ForEachStack<lambda>
 void TESContainer_ForEachContainerObject_lambda_cd692fed(TESContainer* apContainer, AddContainerObjectFunctor& arFunctor);  // TESContainer::ForEachContainerObject<lambda>
 
-extern const void* ForEachFunctorAdapter_vftable;   // ForEachFunctorAdapter<SpellItem&, Actor::ForEachSpellVisitor, lambda>
+extern const void* ForEachFunctorAdapter_vftable_lambda_74d47e06;   // ForEachFunctorAdapter<SpellItem&, Actor::ForEachSpellVisitor, lambda>
 extern const void* Actor_ForEachSpellVisitor_vftable;   // Actor::ForEachSpellVisitor
 
 // Actor::ForEachSpellVisitor adapter holding the spell lambda (captures the inventory).
 struct AddSpellAdapter
 {
-    AddSpellAdapter(CombatInventory* apThis) : pVtable(&ForEachFunctorAdapter_vftable), pThis(apThis) {}
+    AddSpellAdapter(CombatInventory* apThis) : pVtable(&ForEachFunctorAdapter_vftable_lambda_74d47e06), pThis(apThis) {}
     ~AddSpellAdapter() { pVtable = &Actor_ForEachSpellVisitor_vftable; }
 
     const void* pVtable;

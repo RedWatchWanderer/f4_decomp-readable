@@ -11,8 +11,8 @@
 #include <memory>
 
 // @f4 0x1425e28a0
-namespace ns_bnet_CdpFileLocation_ctor_char_int_int {
-extern const char string_15;
+namespace ns_bnet_CdpFileLocation_ctor_char {
+extern const char str_d;
 
 namespace bnet
 {
@@ -87,7 +87,7 @@ namespace _detail
 typedef bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char> > BnetFixedString10;
 typedef bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> > BnetFixedString32;
 
-BnetFixedString32* bnet_impl_detail_FixedString_format_3(BnetFixedString32* apStr, const char* apFmt, ...);
+BnetFixedString32* bnet_impl_detail_FixedString_format_32_1(BnetFixedString32* apStr, const char* apFmt, ...);
 
 class BnetRecordEntry
 {
@@ -103,10 +103,10 @@ public:
 BnetRecordEntry::BnetRecordEntry(const char* apText, uint32_t auiFirstValue, uint32_t auiSecondValue)
     : kFirst(apText)
 {
-    bnet_impl_detail_FixedString_format_3(&kSecond, &string_15, auiFirstValue);
-    bnet_impl_detail_FixedString_format_3(&kThird, &string_15, auiSecondValue);
+    bnet_impl_detail_FixedString_format_32_1(&kSecond, &str_d, auiFirstValue);
+    bnet_impl_detail_FixedString_format_32_1(&kThird, &str_d, auiSecondValue);
 }
-}   // namespace ns_bnet_CdpFileLocation_ctor_char_int_int
+}   // namespace ns_bnet_CdpFileLocation_ctor_char
 
 // @f4 0x1425e29f0
 namespace ns_bnet_CdpFileLocation_dtor {
@@ -139,7 +139,7 @@ void bnet_CdpFileLocation_dtor(uint64_t arg1)
 }   // namespace ns_bnet_CdpFileLocation_dtor
 
 // @f4 0x14261b0e0
-namespace ns_bnet_CdpFileLocation_ctor_bnet_CdpFileLocation {
+namespace ns_bnet_CdpFileLocation_ctor {
 // The heap half of the string.
 struct CharBlock
 {
@@ -233,23 +233,23 @@ public:
 
 
 // Stand-in for bnet::_impl::_detail::FixedString<char,32,1,1,StdAllocator<char> > (0x40 bytes):
-// bnet_impl_detail_FixedString_ctor_11 is its out-of-line move ctor (swaps the heap vector or appends the inline buffer,
+// bnet_impl_detail_FixedString_ctor_char_32 is its out-of-line move ctor (swaps the heap vector or appends the inline buffer,
 // then empties the source); the symbol map has the same move ctor for N = 64/1024, not for 32.
-class FixedStringBase32_bnet_impl_detail_FixedString_ctor_11
+class FixedStringBase32_bnet_impl_detail_FixedString_ctor_char_32
 {
 public:
-    FixedStringBase32_bnet_impl_detail_FixedString_ctor_11(FixedStringBase32_bnet_impl_detail_FixedString_ctor_11&& that);
-    ~FixedStringBase32_bnet_impl_detail_FixedString_ctor_11();
+    FixedStringBase32_bnet_impl_detail_FixedString_ctor_char_32(FixedStringBase32_bnet_impl_detail_FixedString_ctor_char_32&& that);
+    ~FixedStringBase32_bnet_impl_detail_FixedString_ctor_char_32();
     char data[0x40];
 };
 
 // bnet::_impl::FixedString<32,...>: derives from the _detail base (as in PC_PDB_2019 0x1425dc310)
 // and forwards its move ctor inline.
-class FixedString32 : public FixedStringBase32_bnet_impl_detail_FixedString_ctor_11
+class FixedString32 : public FixedStringBase32_bnet_impl_detail_FixedString_ctor_char_32
 {
 public:
     FixedString32(FixedString32&& that)
-        : FixedStringBase32_bnet_impl_detail_FixedString_ctor_11(std::move(that))
+        : FixedStringBase32_bnet_impl_detail_FixedString_ctor_char_32(std::move(that))
     {
     }
 };
@@ -267,7 +267,7 @@ Record::Record(Record&& other)
     : name(other.name), a(std::move(other.a)), b(std::move(other.b))
 {
 }
-}   // namespace ns_bnet_CdpFileLocation_ctor_bnet_CdpFileLocation
+}   // namespace ns_bnet_CdpFileLocation_ctor
 
 // @f4 0x14261d550
 namespace ns_bnet_CdpFileLocation_GetProjectId {

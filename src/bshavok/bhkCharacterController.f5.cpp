@@ -4,7 +4,7 @@
 
 // @f4 0x142af7ba0
 namespace ns_init_bhkCharacterController_fCharControllerWarpDistSqr {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_bhkCharacterController_fCharControllerWarpDistSqr();
@@ -14,18 +14,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &bhkCharacterController_fCharControllerWarpDistSqr);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_bhkCharacterController_fCharControllerWarpDistSqr);
 }
 }   // namespace ns_init_bhkCharacterController_fCharControllerWarpDistSqr
 
 // @f4 0x142af7cd0
 namespace ns_init_fGoodPosCastCheckDepthS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fGoodPosCastCheckDepthS();
@@ -35,18 +35,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fGoodPosCastCheckDepthS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fGoodPosCastCheckDepthS);
 }
 }   // namespace ns_init_fGoodPosCastCheckDepthS
 
 // @f4 0x142af7d40
 namespace ns_init_fGoodPosCheckDepthS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fGoodPosCheckDepthS();
@@ -56,32 +56,32 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fGoodPosCheckDepthS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fGoodPosCheckDepthS);
 }
 }   // namespace ns_init_fGoodPosCheckDepthS
 
 // @f4 0x142af7db0
 namespace ns_init_fStepHeightModifier {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fStepHeightModifier();
-extern "C" uint8_t fStepHeightModifier_2[];
+extern "C" uint8_t fStepHeightModifier[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fStepHeightModifier_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fStepHeightModifier);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fStepHeightModifier);
 }
 }   // namespace ns_init_fStepHeightModifier

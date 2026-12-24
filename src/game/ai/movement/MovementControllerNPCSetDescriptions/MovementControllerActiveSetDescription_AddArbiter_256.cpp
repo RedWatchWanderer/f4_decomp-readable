@@ -17,7 +17,7 @@ public:
 
 // The allocator of a BSTSmallArray with room for 256 bytes in place: the top bit of the capacity word says the items
 // are in the local buffer.  src: RTTI (BSTSmallArrayHeapAllocator<256>)
-struct Unknown140f360a0Allocator {
+struct Unknown_Allocator {
     uint32_t capacity;
     union {
         void* heapData;
@@ -26,14 +26,14 @@ struct Unknown140f360a0Allocator {
 };
 
 // A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<256>>, its vtable set by hand.
-struct Unknown140f360a0Functor {
+struct Unknown_Functor {
     const void* const* vtable;
-    Unknown140f360a0Allocator* allocator;
+    Unknown_Allocator* allocator;
 };
 
 // A BSTSmallArray of items with room for 256 bytes in place.  src: PC_PDB_2019 MovementControllerActiveSetDescription
 template <class T>
-class Unknown140f360a0SmallArray {
+class Unknown_SmallArray {
 public:
     T* Data()
     {
@@ -48,7 +48,7 @@ public:
 
     void Add(const T& item)
     {
-        Unknown140f360a0Functor functor;
+        Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_256_vftable;
         functor.allocator = &allocator;
         uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(T));
@@ -56,7 +56,7 @@ public:
         new (Data() + index) T(item);
     }
 
-    Unknown140f360a0Allocator allocator;
+    Unknown_Allocator allocator;
     BSTArrayBase base;
 };
 
@@ -83,7 +83,7 @@ public:
         Arbiters.Add(Description(arIdentifier, arMovementState, apInitBuffer, N));
     }
 
-    Unknown140f360a0SmallArray<Description> Arbiters;
+    Unknown_SmallArray<Description> Arbiters;
 };
 
 // src: PC_PDB_2019 0x140f360a0

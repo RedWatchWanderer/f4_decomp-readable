@@ -1,4 +1,5 @@
 // Functions of Havok/physics/internal/dynamics/solver/constraintatom/hknpBuildJacobiansFromAtoms in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
@@ -535,6 +536,145 @@ void NpJacobianBuilder::buildJacobianFromCogWheelAtom(const hkpCogWheelConstrain
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_SIMDFLOAT32_MEMBER_COMPARISONS")
 
+// @f4 0x1419dc0d0
+namespace ns_NpJacobianBuilder_buildJacobianFromLinMotorAtom_hkpConstraintQueryIn {
+class hkpConstraintMotor;
+
+// Results the solver wrote for one constraint row.
+class hkpSolverResults
+{
+public:
+    hkpSolverResults() : impulse(0.0f), solverData(0.0f) {}
+
+    hkReal impulse;      // guess
+    hkReal solverData;   // guess
+};
+
+class hkpConstraintQueryIn;
+
+class hkpConstraintQueryOut
+{
+public:
+    hkPadSpu<hkUint8*> jacobians;
+    hkPadSpu<hkUint8*> runtime;
+};
+
+// Field names below are guesses from how this function uses them.
+struct hkpLinMotorConstraintAtom
+{
+    hkUint16 type;
+    hkBool enabled;
+    hkUint8 axis;
+    hkInt16 initializedOffset;
+    hkInt16 previousTargetPositionOffset;
+    hkReal targetPosition;
+    hkpConstraintMotor* motor;
+};
+
+// Type names MotorInput/MotorOutput are guesses (pdb locals motorIn/motorOut).
+class MotorInput
+{
+public:
+    hkReal fUnknown00;   // meaning unknown: written by the begin-Jacobian call
+    const hkpConstraintQueryIn* queryIn;
+    hkpSolverResults previousResults;
+    hkReal targetChange;
+    hkReal distanceToTarget;
+};
+
+class MotorOutput
+{
+public:
+    hkUint64 uiUnknown00;   // meaning unknown
+    hkUint64 uiUnknown08;   // meaning unknown
+    hkUint64 uiUnknown10;   // meaning unknown
+};
+
+// Solver schema record that stands in for a disabled atom's result slot.
+struct SkippedResultsSchema
+{
+    union
+    {
+        hkUint8 schemaType;
+        hkReal value;   // meaning unknown
+    };
+    hkUint8 numResults;   // guess
+    hkUint64 uiUnknown08;   // meaning unknown
+};
+
+extern "C" void hk1dLinearVelocityMotorBeginJacobian(const hkVector4f& direction, const hkVector4f& pivot,
+                                          const hkpConstraintQueryIn& in, hkUint8* jac,
+                                          MotorInput& motorIn);
+extern "C" void hkCalcMotorData(const hkpConstraintMotor* motor, const MotorInput* motorIn,
+                     MotorOutput* motorOut);
+extern "C" void hk1dLinearVelocityMotorCommitJacobian(MotorOutput& motorOut, const hkpConstraintQueryIn& in,
+                                           hkUint8* jac, hkpConstraintQueryOut& out);
+
+inline void hkSkipSolverResults(hkpConstraintQueryOut& out)
+{
+    SkippedResultsSchema* schema = reinterpret_cast<SkippedResultsSchema*>(out.jacobians.val());
+    schema->numResults = 2;
+    schema->value += FLT_EPSILON;
+    schema->schemaType = 3;
+    out.jacobians = reinterpret_cast<hkUint8*>(schema + 1);
+}
+
+namespace NpJacobianBuilder
+{
+    // src: PC_PDB_2019 0x1419dc0d0
+    template <class IN>
+    void buildJacobianFromLinMotorAtom(const hkpLinMotorConstraintAtom* atom, const IN& in,
+                                       const hkTransformf& baseA, const hkTransformf& baseB,
+                                       hkpConstraintQueryOut& out)
+    {
+        if (!atom->enabled || !atom->motor)
+        {
+            hkSkipSolverResults(out);
+            return;
+        }
+        hkpConstraintMotor* motor = atom->motor;
+
+        hkUint8* runtime = out.runtime.val();
+        hkBool* initialized = reinterpret_cast<hkBool*>(hkAddByteOffset(runtime, atom->initializedOffset));
+        hkReal* previousTargetPosition =
+            reinterpret_cast<hkReal*>(hkAddByteOffset(runtime, atom->previousTargetPositionOffset));
+        if (!*initialized)
+        {
+            *previousTargetPosition = atom->targetPosition;
+        }
+
+        hkUint8* jac = out.jacobians.val();
+        const hkVector4f& pivot = baseA.getTranslation();
+        MotorInput motorIn;
+        hk1dLinearVelocityMotorBeginJacobian(baseB.getColumn(atom->axis), pivot, in, jac, motorIn);
+
+        hkpSolverResults sr = *reinterpret_cast<const hkpSolverResults*>(out.runtime.val());
+        motorIn.queryIn = &in;
+        motorIn.previousResults = sr;
+        motorIn.targetChange = atom->targetPosition - *previousTargetPosition;
+
+        hkVector4f pivotDiff;
+        pivotDiff.setSub(pivot, baseB.getTranslation());
+        motorIn.distanceToTarget =
+            *previousTargetPosition - pivotDiff.dot<3>(baseB.getColumn(atom->axis)).getReal();
+
+        MotorOutput motorOut;
+        hkCalcMotorData(motor, &motorIn, &motorOut);
+        hk1dLinearVelocityMotorCommitJacobian(motorOut, in, jac, out);
+
+        if (atom->targetPosition != *previousTargetPosition || !*initialized)
+        {
+            *previousTargetPosition = atom->targetPosition;
+            *initialized = true;
+        }
+    }
+
+    template void buildJacobianFromLinMotorAtom<hkpConstraintQueryIn>(
+        const hkpLinMotorConstraintAtom*, const hkpConstraintQueryIn&, const hkTransformf&, const hkTransformf&,
+        hkpConstraintQueryOut&);
+}
+}   // namespace ns_NpJacobianBuilder_buildJacobianFromLinMotorAtom_hkpConstraintQueryIn
+
 // @f4 0x1419dc290
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_NpJacobianBuilder_buildJacobianFromAngFrictionAtom_hkpConstraintQueryIn {
@@ -679,3 +819,633 @@ void buildJacobianFromAngFrictionAtom<hkpConstraintQueryIn>(
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromAngFrictionAtom_hkpConstraintQueryIn
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x1419dc4a0
+namespace ns_NpJacobianBuilder_buildJacobianFromAngMotorAtom_hkpConstraintQueryIn {
+struct __declspec(align(16)) hkpConstraintQueryStepInfo {
+  hkPadSpu<float> m_subStepDeltaTime, m_microStepDeltaTime, m_subStepInvDeltaTime, m_frameDeltaTime,
+      m_frameInvDeltaTime, m_invNumSteps, m_invNumStepsTimesMicroSteps,
+      m_maxConstraintViolationSqrd, m_rhsFactor, m_virtMassFactor, m_frictionRhsFactor;
+};
+struct hkpVelocityAccumulator;
+struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
+  hkPadSpu<const hkpVelocityAccumulator *> m_bodyA, m_bodyB;
+  hkPadSpu<const hkTransformf *> m_transformA, m_transformB;
+  hkPadSpu<float> m_tau, m_damping;
+  hkSimdFloat32 m_maxConstraintViolationSqrd;
+};
+
+struct hkpVelocityAccumulator {
+  hkUint8 m_type, m_context;
+  hkUint32 m_deactivationClass;
+  float m_gravityFactor;
+  hkVector4f m_linearVel, m_angularVel;
+  hkVector4f m_invMasses;
+  hkVector4f m_scratch0, m_scratch1, m_scratch2, m_scratch3;
+  const hkMatrix3f &getCoreFromWorldMatrix() const {
+    return *reinterpret_cast<const hkMatrix3f *>(&m_scratch0);
+  }
+};
+struct hkpConstraintMotor;
+struct hkpAngMotorConstraintAtom {
+  unsigned short m_type;
+  hkBool m_isEnabled;
+  hkUint8 m_motorAxis;
+  short m_initializedOffset, m_previousTargetAngleOffset, m_correspondingAngLimitSolverResultOffset;
+  float m_targetAngle;
+  hkpConstraintMotor *m_motor;
+};
+struct hkpSolverResults {
+  float m_impulseApplied, m_internalSolverData;
+  hkpSolverResults() : m_impulseApplied(0), m_internalSolverData(0) {}
+};
+struct hkp1dBilateralConstraintStatus {
+  hkPadSpu<float> m_effMass;
+};
+struct hkpConstraintMotorInput : public hkp1dBilateralConstraintStatus {
+  hkPadSpu<const hkpConstraintQueryStepInfo *> m_stepInfo;
+  hkpSolverResults m_lastResults;
+  hkPadSpu<float> m_deltaTarget, m_positionError;
+};
+struct hkp1dConstraintMotorInfo {
+  hkPadSpu<float> m_targetPosition, m_targetVelocity, m_maxForce, m_minForce, m_tau, m_damping;
+};
+struct hkpConstraintMotorOutput : hkp1dConstraintMotorInfo {};
+struct hkp2AngJacobian {
+  hkVector4f m_angular[2];
+};
+struct hkp1dMotorSolverInfo {
+  float m_maxImpulsePerSubstep, m_minImpulsePerSubstep, m_velocity, m_tau, m_damping;
+};
+struct hkpJacobianSchema {};
+struct hkpJacobian1dAngularMotorSchema {
+  hkp2AngJacobian m_jac;
+  hkp1dMotorSolverInfo m_motorSolverInfo;
+  hkUint32 m_motorIndex;
+};
+struct hkpConstraintRuntime;
+struct hkpConstraintQueryOut {
+  hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
+  hkPadSpu<hkpConstraintRuntime *> m_constraintRuntime;
+  hkPadSpu<void *> m_constraintRuntimeInMainMemory;
+};
+extern "C" void hkCalcMotorData(const hkpConstraintMotor *, const hkpConstraintMotorInput *,
+                                hkpConstraintMotorOutput *);
+extern const hkUint8 modulo3Table[];
+
+struct SchemaHeader {
+  float m_taggedValue;
+  hkUint8 m_numSolverResults;
+};
+static __forceinline void setSchemaType(char *schema, hkUint8 type) {
+  SchemaHeader *header = reinterpret_cast<SchemaHeader *>(schema);
+  header->m_taggedValue += FLT_EPSILON;
+  *reinterpret_cast<hkUint8 *>(&header->m_taggedValue) = type;
+}
+
+static __forceinline void
+beginAngularMotor(hkVector4fParameter axis, const hkpVelocityAccumulator &bodyA,
+                  const hkpVelocityAccumulator &bodyB, hkp2AngJacobian *jac,
+                  hkp1dBilateralConstraintStatus &motorIn, float virtualMassFactor) {
+
+  hkVector4f angularA, angularB, negAxis;
+  negAxis.setNeg<4>(axis);
+  angularA._setRotatedDir(bodyA.getCoreFromWorldMatrix(), axis);
+  angularB._setRotatedDir(bodyB.getCoreFromWorldMatrix(), negAxis);
+  jac->m_angular[1] = angularB;
+  hkVector4f massA, massB;
+  massA.setMul(angularA, angularA);
+  massA.mul(bodyA.m_invMasses);
+  massB.setMul(angularB, angularB);
+  massB.mul(bodyB.m_invMasses);
+  massB.add(massA);
+  hkSimdFloat32 denominator =
+      massB.horizontalAdd<3>() + hkSimdFloat32::getConstant<HK_QUADREAL_EPS>();
+  hkSimdFloat32 effMass = hkSimdFloat32::fromFloat(virtualMassFactor);
+  effMass.div(denominator);
+  angularA.setW(effMass);
+  jac->m_angular[0] = angularA;
+  motorIn.m_effMass = jac->m_angular[0](3);
+}
+
+static __forceinline void hk1dAngularVelocityMotorCommitJacobian(hkp1dConstraintMotorInfo &info,
+                                                                 const hkpConstraintQueryIn &in,
+                                                                 hkp2AngJacobian *__restrict jac,
+                                                                 hkpConstraintQueryOut &out) {
+  jac->m_angular[1](3) = info.m_targetPosition * in.m_subStepInvDeltaTime;
+  char *schema = reinterpret_cast<char *>(out.m_jacobianSchemas.val());
+  setSchemaType(schema, 15);
+  hkpJacobian1dAngularMotorSchema *motor =
+      reinterpret_cast<hkpJacobian1dAngularMotorSchema *>(schema);
+  // The motor fields follow the two angular rows in the same slot.
+  hkp1dMotorSolverInfo *__restrict solver = &motor->m_motorSolverInfo;
+  solver->m_maxImpulsePerSubstep = info.m_maxForce * in.m_microStepDeltaTime;
+  solver->m_minImpulsePerSubstep = info.m_minForce * in.m_microStepDeltaTime;
+  solver->m_velocity = info.m_targetVelocity;
+  solver->m_tau = info.m_tau;
+  solver->m_damping = info.m_damping;
+  out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(motor + 1);
+}
+
+namespace NpJacobianBuilder {
+template <class Query>
+void buildJacobianFromAngMotorAtom(const hkpAngMotorConstraintAtom &, const Query &,
+                                   const hkRotationf &, const hkRotationf &,
+                                   hkpConstraintQueryOut *);
+template <>
+// src: PC_PDB_2019 0x1419dc4a0
+void buildJacobianFromAngMotorAtom<hkpConstraintQueryIn>(const hkpAngMotorConstraintAtom &atom,
+                                                         const hkpConstraintQueryIn &in,
+                                                         const hkRotationf &baseA,
+                                                         const hkRotationf &baseB,
+                                                         hkpConstraintQueryOut *out) {
+  const hkpConstraintMotor *motorImage = atom.m_motor;
+  if (!motorImage || !atom.m_isEnabled) {
+    char *schema = reinterpret_cast<char *>(out->m_jacobianSchemas.val());
+    reinterpret_cast<SchemaHeader *>(schema)->m_numSolverResults = 2;
+    setSchemaType(schema, 3);
+    out->m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema + 16);
+    return;
+  }
+  hkpSolverResults *sr = reinterpret_cast<hkpSolverResults *>(out->m_constraintRuntime.val());
+  hkBool &initialized = *hkAddByteOffset(reinterpret_cast<hkBool *>(sr), atom.m_initializedOffset);
+  float &previousTargetAngle =
+      *hkAddByteOffset(reinterpret_cast<float *>(sr), atom.m_previousTargetAngleOffset);
+  const hkVector4f &ca =
+      *hkAddByteOffset(&baseA.getColumn<0>(), modulo3Table[atom.m_motorAxis + 1]);
+  const hkVector4f &la =
+      *hkAddByteOffset(&baseB.getColumn<0>(), modulo3Table[atom.m_motorAxis + 2]);
+
+  hkSimdFloat32 sinx = ca.dot<3>(la);
+  hkVector4f cosCheck;
+  cosCheck.setCross(la, baseB.getColumn(atom.m_motorAxis));
+  hkSimdFloat32 cosx = ca.dot<3>(cosCheck);
+  hkSimdFloat32 angle;
+  angle.m_real = hkMath::quadAtan2(sinx.m_real, cosx.m_real);
+
+  // Unwrap the angle relative to the previous limit result.
+  if (atom.m_correspondingAngLimitSolverResultOffset) {
+    float lastAngle =
+        hkAddByteOffset(sr, atom.m_correspondingAngLimitSolverResultOffset)->m_internalSolverData *
+        -1.0f;
+    hkSimdFloat32 turns;
+    hkVector4UtilImpl<float>::toRange(angle - hkSimdFloat32::fromFloat(lastAngle),
+                                      hkSimdFloat32::getConstant<HK_QUADREAL_PI>(),
+                                      hkSimdFloat32::getConstant<HK_QUADREAL_TWO_PI>(), turns);
+    angle.subMul(turns, hkSimdFloat32::getConstant<HK_QUADREAL_TWO_PI>());
+  }
+  float computedAngle;
+  angle.store<1>(&computedAngle);
+  if (!initialized)
+    previousTargetAngle = computedAngle;
+
+  // The runtime owns the previous results. The new Jacobian occupies the output stream.
+  hkpConstraintMotorOutput motorOut;
+  hkpConstraintMotorInput motorIn;
+  {
+    const hkpVelocityAccumulator &bodyA = *in.m_bodyA.val();
+    const hkpVelocityAccumulator &bodyB = *in.m_bodyB.val();
+    float virtualMassFactor = 1.0f;
+    hkp2AngJacobian *__restrict jac =
+        reinterpret_cast<hkp2AngJacobian *>(out->m_jacobianSchemas.val());
+    const hkVector4f &axis = baseA.getColumn(atom.m_motorAxis);
+    beginAngularMotor(axis, bodyA, bodyB, jac, motorIn, virtualMassFactor);
+    motorIn.m_stepInfo = &in;
+    const hkpSolverResults *__restrict lastResults = sr;
+    motorIn.m_lastResults = *lastResults;
+    motorIn.m_deltaTarget = atom.m_targetAngle - previousTargetAngle;
+    motorIn.m_positionError = previousTargetAngle - computedAngle;
+    hkCalcMotorData(motorImage, &motorIn, &motorOut);
+    hk1dAngularVelocityMotorCommitJacobian(motorOut, in, jac, *out);
+  }
+  if (atom.m_targetAngle != previousTargetAngle || !initialized) {
+    previousTargetAngle = atom.m_targetAngle;
+    initialized = true;
+  }
+}
+} // namespace NpJacobianBuilder
+}   // namespace ns_NpJacobianBuilder_buildJacobianFromAngMotorAtom_hkpConstraintQueryIn
+
+// @f4 0x1419dca40
+#pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+namespace ns_NpJacobianBuilder_buildJacobianFromRagdollMotorAtom_hkpConstraintQueryIn {
+// src: PC_PDB_2019 0x1419dca40
+// src: Havok 2014.1 SDK (hkpConstraintAtom.h, hkpConstraintQueryIn.h, hkpConstraintQueryOut.h, hkpMotorConstraintInfo.h, hkpInternalConstraintUtils.h)
+// src: Havok 2013.2 SDK (hkpJacobianElement.h, hkpJacobianElement.inl, hkpJacobianSchema.h, hkpSolverInfo.h, hkpSolverResults.h, hkpVelocityAccumulator.h)
+// src: fnv_decomp hkpbuildjacobianfromatoms.cpp (case19 in 0x00d6f460)
+
+#ifndef HK_DISABLE_ALL_MATH_CONSTRUCTORS
+#define HK_DISABLE_ALL_MATH_CONSTRUCTORS
+#endif
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+#ifndef HK_DISABLE_OLD_VECTOR4_INTERFACE
+#define HK_DISABLE_OLD_VECTOR4_INTERFACE
+#endif
+#ifndef HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#endif
+
+// Using HK_REAL_EPSILON (1.192092896e-07F) per Havok 2013.2 hkpJacobianSchema.h:182
+
+class hkpConstraintMotor;
+// src: Havok 2013 SDK, Physics/ConstraintSolver/Jacobian/hkpJacobianSchema.h
+class hkpJacobianSchema
+{
+public:
+    enum SchemaType
+    {
+        SCHEMA_TYPE_SHIFT_SOLVER_RESULTS_POINTER = 3,
+        SCHEMA_TYPE_1D_ANGULAR_MOTOR = 15
+    };
+    typedef hkEnum<SchemaType, hkInt8> JointSchemaType;
+
+    // src: PC_PDB_2019 0x1418f95a0
+    // @f4-second-body 0x1418f95a0
+    static __forceinline void setType(hkpJacobianSchema* schema, SchemaType type)
+    {
+        *reinterpret_cast<hkReal*>(schema) += FLT_EPSILON;
+        *reinterpret_cast<JointSchemaType*>(hkAddByteOffset(schema, 0)) = type;
+    }
+};
+struct hkpConstraintRuntime;
+
+class hkpSolverResults
+{
+public:
+    __forceinline hkpSolverResults() { init(); }
+    __forceinline void init()
+    {
+        m_impulseApplied = 0.0f;
+        m_internalSolverData = 0.0f;
+    }
+    hkReal m_impulseApplied;
+    hkReal m_internalSolverData;
+};
+
+class __declspec(align(16)) hkpVelocityAccumulator
+{
+public:
+    hkEnum<int, hkUint8> m_type;
+    hkEnum<int, hkUint8> m_context;
+    hkUint32 m_deactivationClass;
+    hkReal m_gravityFactor;
+    hkVector4f m_linearVel;
+    hkVector4f m_angularVel;
+    hkVector4f m_invMasses;
+    hkVector4f m_scratch0;
+    hkVector4f m_scratch1;
+    hkVector4f m_scratch2;
+    hkVector4f m_scratch3;
+
+    __forceinline const hkRotationf& getCoreFromWorldMatrix() const
+    {
+        return *reinterpret_cast<const hkRotationf*>(&m_scratch0);
+    }
+};
+
+class hkpConstraintQueryStepInfo
+{
+public:
+    __declspec(align(16)) hkPadSpu<hkReal> m_subStepDeltaTime;
+    hkPadSpu<hkReal> m_microStepDeltaTime;
+    hkPadSpu<hkReal> m_subStepInvDeltaTime;
+    hkPadSpu<hkReal> m_frameDeltaTime;
+    hkPadSpu<hkReal> m_frameInvDeltaTime;
+    hkPadSpu<hkReal> m_invNumSteps;
+    hkPadSpu<hkReal> m_invNumStepsTimesMicroSteps;
+    hkPadSpu<hkReal> m_maxConstraintViolationSqrd;
+    hkPadSpu<hkReal> m_rhsFactor;
+    hkPadSpu<hkReal> m_virtMassFactor;
+    hkPadSpu<hkReal> m_frictionRhsFactor;
+};
+
+class hkpConstraintQueryIn : public hkpConstraintQueryStepInfo
+{
+public:
+    __declspec(align(16)) hkPadSpu<const hkpVelocityAccumulator*> m_bodyA;
+    hkPadSpu<const hkpVelocityAccumulator*> m_bodyB;
+    hkPadSpu<const hkTransformf*> m_transformA;
+    hkPadSpu<const hkTransformf*> m_transformB;
+};
+
+class hkpConstraintQueryOut
+{
+public:
+    hkPadSpu<hkpJacobianSchema*> m_jacobianSchemas;
+    hkPadSpu<hkpConstraintRuntime*> m_constraintRuntime;
+    hkPadSpu<void*> m_constraintRuntimeInMainMemory;
+};
+
+struct hkpRagdollMotorConstraintAtom
+{
+    hkUint16 m_type;
+    hkBool m_isEnabled;
+    hkUint8 m_pad3;
+    hkInt16 m_initializedOffset;
+    hkInt16 m_previousTargetAnglesOffset;
+    hkUint8 m_pad8[8];
+    hkMatrix3f m_target_bRca;
+    hkpConstraintMotor* m_motors[3];
+};
+
+class hkp1dBilateralConstraintStatus
+{
+public:
+    hkPadSpu<hkReal> m_effMass;
+};
+
+class hkp1dConstraintMotorInfo
+{
+public:
+    hkPadSpu<hkReal> m_targetPosition;
+    hkPadSpu<hkReal> m_targetVelocity;
+    hkPadSpu<hkReal> m_maxForce;
+    hkPadSpu<hkReal> m_minForce;
+    hkPadSpu<hkReal> m_tau;
+    hkPadSpu<hkReal> m_damping;
+};
+
+class hkpConstraintMotorInput : public hkp1dBilateralConstraintStatus
+{
+public:
+    hkPadSpu<const hkpConstraintQueryStepInfo*> m_stepInfo;
+    hkpSolverResults m_lastResults;
+    hkPadSpu<hkReal> m_deltaTarget;
+    hkPadSpu<hkReal> m_positionError;
+};
+
+class hkpConstraintMotorOutput : public hkp1dConstraintMotorInfo
+{
+};
+
+struct hkp1dMotorSolverInfo
+{
+    hkReal m_maxImpulsePerSubstep;
+    hkReal m_minImpulsePerSubstep;
+    hkReal m_velocity;
+    hkReal m_tau;
+    hkReal m_damping;
+};
+
+class hkp2AngJacobian
+{
+public:
+    hkVector4f m_angular[2];
+
+    __forceinline hkReal getInvJacDiag() const { return m_angular[0](3); }
+    __forceinline void setEffMass(hkSimdFloat32Parameter v) { m_angular[0].setComponent<3>(v); }
+    __forceinline void setAngularRhs(hkReal v) { m_angular[1](3) = v; }
+
+    // src: PC_PDB_2019 0x1419de3b0
+    // @f4-second-body 0x1419de3b0
+    __forceinline hkSimdFloat32 getAngularDiag(const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB) const
+    {
+        hkVector4f ang0; ang0.setMul(m_angular[0], m_angular[0]);
+        hkVector4f ang1; ang1.setMul(m_angular[1], m_angular[1]);
+        ang0.mul(mA.m_invMasses);
+        ang1.mul(mB.m_invMasses);
+        ang0.add(ang1);
+        const hkSimdFloat32 d = ang0.horizontalAdd<3>();
+        return d + hkSimdFloat32::getConstant<HK_QUADREAL_EPS>();
+    }
+};
+
+// src: PC_PDB_2019 hkpJacobian1dAngularMotorSchema
+class __declspec(align(16)) hkpJacobian1dAngularMotorSchema
+{
+public:
+    hkp2AngJacobian m_jac;
+    hkp1dMotorSolverInfo m_motorSolverInfo;
+    hkUint32 m_motorIndex;
+
+    // src: PC_PDB_2019 0x1419de710
+    // @f4-second-body 0x1419de710
+    __forceinline hkp1dMotorSolverInfo& init1dAngularMotor()
+    {
+        hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema*>(this), hkpJacobianSchema::SCHEMA_TYPE_1D_ANGULAR_MOTOR);
+        return m_motorSolverInfo;
+    }
+};
+
+// src: PC_PDB_2019 hkpJacobianShiftSolverResultsPointerSchema
+class __declspec(align(16)) hkpJacobianShiftSolverResultsPointerSchema
+{
+public:
+    hkUint32 m_padding_1;
+    hkUint8 m_numSolverResultsToSkip;
+    hkUint32 m_padding2[2];
+
+    // src: PC_PDB_2019 0x1419de830
+    // @f4-second-body 0x1419de830
+    __forceinline void initShiftSolverResultsPointer(hkUint8 count)
+    {
+        m_numSolverResultsToSkip = count;
+        hkpJacobianSchema::setType(reinterpret_cast<hkpJacobianSchema*>(this), hkpJacobianSchema::SCHEMA_TYPE_SHIFT_SOLVER_RESULTS_POINTER);
+    }
+};
+
+extern "C" void __cdecl hkCalcMotorData(const hkpConstraintMotor* someMotor, const hkpConstraintMotorInput* input, hkpConstraintMotorOutput* output);
+
+namespace NpJacobianBuilder
+{
+// src: PC_PDB_2019 0x1419d7b70
+// @f4-second-body 0x1419d7b70
+__forceinline void hkSkipSolverResults(int numSolverResultsToSkip, hkpConstraintQueryOut& out)
+{
+    hkpJacobianShiftSolverResultsPointerSchema* s = reinterpret_cast<hkpJacobianShiftSolverResultsPointerSchema*>(out.m_jacobianSchemas.val());
+    s->initShiftSolverResultsPointer(static_cast<hkUint8>(numSolverResultsToSkip));
+    out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>(s + 1);
+}
+
+}
+
+// src: PC_PDB_2019 0x1419322e0
+// @f4-second-body 0x1419322e0
+__forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
+    const hkVector4f& twistAxisAinWorld, const hkVector4f& twistAxisBinWorld,
+    const hkVector4f& planeAxisAinWorld, const hkVector4f& planeAxisBinWorld,
+    hkVector4f& axisOut, hkPadSpu<hkReal>& angleOut, hkPadSpu<hkReal>& tauMaxOut)
+{
+    hkVector4f twist_axis_ws;
+    twist_axis_ws.setAdd(twistAxisBinWorld, twistAxisAinWorld);
+
+    const hkSimdFloat32 twist_axis_ws_length3 = twist_axis_ws.length<3>();
+    if (twist_axis_ws_length3 > hkSimdFloat32::fromFloat(1e-16f))
+    {
+        const hkSimdFloat32 tauMax = twist_axis_ws_length3 * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();
+        tauMax.store<1>(reinterpret_cast<hkReal*>(&tauMaxOut));
+
+        hkSimdFloat32 invF;
+        invF.setReciprocal(twist_axis_ws_length3);
+        twist_axis_ws.mul(invF);
+    }
+    else
+    {
+        tauMaxOut = hkReal(0);
+        twist_axis_ws = twistAxisBinWorld;
+    }
+
+    hkRotationf m_ws_us;
+    {
+        hkVector4f& c0 = m_ws_us.getColumn(0);
+        hkVector4f& c1 = m_ws_us.getColumn(1);
+        hkVector4f& c2 = m_ws_us.getColumn(2);
+        c0 = twist_axis_ws;
+        c1.setCross(twist_axis_ws, planeAxisBinWorld);
+        c2.setCross(c1, c0);
+    }
+
+    hkSimdFloat32 d1 = m_ws_us.getColumn<1>().dot<3>(planeAxisAinWorld);
+    hkSimdFloat32 d2 = m_ws_us.getColumn<2>().dot<3>(planeAxisAinWorld);
+    hkSimdFloat32 a = hkVector4Util::atan2(d1, d2);
+    a.store<1>(reinterpret_cast<hkReal*>(&angleOut));
+    axisOut = twist_axis_ws;
+}
+
+namespace hkJacobianBuilder
+{
+    // src: PC_PDB_2019 0x1419dde40
+    // @f4-second-body 0x1419dde40
+    __forceinline void buildAngularJacobian(const hkpVelocityAccumulator* bodyA, const hkpVelocityAccumulator* bodyB, const hkVector4f& directionOfConstraint, hkReal factor, hkp2AngJacobian* __restrict jac)
+    {
+        hkVector4f negDir;
+        negDir.setNeg<4>(directionOfConstraint);
+        hkVector4f a0;
+        a0._setRotatedDir(bodyA->getCoreFromWorldMatrix(), directionOfConstraint);
+        hkVector4f a1;
+        a1._setRotatedDir(bodyB->getCoreFromWorldMatrix(), negDir);
+
+        jac->m_angular[0] = a0;
+        jac->m_angular[1] = a1;
+        const hkSimdFloat32 diag = jac->getAngularDiag(*bodyA,*bodyB);
+        hkSimdFloat32 invJacDiag;
+        invJacDiag.setFromFloat(factor);
+        invJacDiag.div(diag);
+        jac->setEffMass(invJacDiag);
+    }
+}
+
+namespace NpJacobianBuilder
+{
+// src: PC_PDB_2019 0x1419d7a40
+// @f4-second-body 0x1419d7a40
+__forceinline void _hk1dAngularVelocityMotorBeginJacobian(
+    hkVector4fParameter directionOfConstraint, const hkpConstraintQueryIn& in,
+    hkp2AngJacobian* __restrict jac, hkp1dBilateralConstraintStatus& statusOut)
+{
+    const hkpVelocityAccumulator* bodyB = in.m_bodyB;
+    hkJacobianBuilder::buildAngularJacobian(in.m_bodyA, bodyB, directionOfConstraint, 1.0f, jac);
+    statusOut.m_effMass = jac->getInvJacDiag();
+}
+
+// src: PC_PDB_2019 0x1419dd9f0
+// @f4-second-body 0x1419dd9f0
+__forceinline void _hk1dAngularVelocityMotorCommitJacobian(
+    hkp1dConstraintMotorInfo& info, const hkpConstraintQueryIn& in,
+    hkp2AngJacobian* __restrict jac, hkpConstraintQueryOut& out)
+{
+    const hkReal rhs = info.m_targetPosition * in.m_subStepInvDeltaTime;
+    jac->setAngularRhs(rhs);
+    hkpJacobian1dAngularMotorSchema* __restrict schema = reinterpret_cast<hkpJacobian1dAngularMotorSchema*>(out.m_jacobianSchemas.val());
+    hkp1dMotorSolverInfo* __restrict solver = &schema->init1dAngularMotor();
+    solver->m_maxImpulsePerSubstep = info.m_maxForce * in.m_microStepDeltaTime;
+    solver->m_minImpulsePerSubstep = info.m_minForce * in.m_microStepDeltaTime;
+    solver->m_velocity = info.m_targetVelocity;
+    solver->m_tau = info.m_tau;
+    solver->m_damping = info.m_damping;
+    out.m_jacobianSchemas = hkAddByteOffset(reinterpret_cast<hkpJacobianSchema*>(schema), sizeof(hkpJacobian1dAngularMotorSchema));
+}
+
+// src: PC_PDB_2019 0x1419dca40
+template <typename QueryIn>
+void buildJacobianFromRagdollMotorAtom(
+    const hkpRagdollMotorConstraintAtom& atom, const QueryIn& in,
+    const hkTransformf& baseA, const hkTransformf& baseB, hkpConstraintQueryOut& out);
+
+template <>
+void buildJacobianFromRagdollMotorAtom<hkpConstraintQueryIn>(
+    const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in,
+    const hkTransformf& baseA, const hkTransformf& baseB, hkpConstraintQueryOut& out)
+{
+    if (atom.m_isEnabled)
+    {
+        hkBool* initialized = hkAddByteOffset(reinterpret_cast<hkBool*>(out.m_constraintRuntime.val()), atom.m_initializedOffset);
+        hkReal* previousTargetAngles = hkAddByteOffset(reinterpret_cast<hkReal*>(out.m_constraintRuntime.val()), atom.m_previousTargetAnglesOffset);
+
+        hkMatrix3f targetFrameW;
+        hkMatrix3f_setMulMat3Mat3(&targetFrameW, in.m_transformB->getRotation(), atom.m_target_bRca);
+
+        hkpConstraintMotorInput motorIn;
+        motorIn.m_stepInfo = &in;
+
+        int twistAxisIndex[3] = { 0, 1, 2 };
+        int planeAxisIndex[3] = { 1, 0, 0 };
+
+        for (int m = 0; m < 3; ++m)
+        {
+            hkpConstraintMotor* motorImage = atom.m_motors[m];
+            if (motorImage)
+            {
+                const hkVector4f& twistAxisA = baseA.getColumn(twistAxisIndex[m]);
+                const hkVector4f& planeAxisA = baseA.getColumn(planeAxisIndex[m]);
+                hkVector4f axis;
+                hkPadSpu<hkReal> currentAngle;
+                hkPadSpu<hkReal> maxTau;
+                hkInternalConstraintUtils_inlineCalcRelativeAngle(
+                    twistAxisA, baseB.getColumn(twistAxisIndex[m]),
+                    planeAxisA, baseB.getColumn(planeAxisIndex[m]),
+                    axis, currentAngle, maxTau);
+
+                hkPadSpu<hkReal> targetAngle;
+                hkInternalConstraintUtils_inlineCalcRelativeAngle(
+                    targetFrameW.getColumn(twistAxisIndex[m]), baseB.getColumn(twistAxisIndex[m]),
+                    targetFrameW.getColumn(planeAxisIndex[m]), baseB.getColumn(planeAxisIndex[m]),
+                    axis, targetAngle, maxTau);
+
+                if (!initialized[m])
+                {
+                    previousTargetAngles[m] = currentAngle;
+                    initialized[m] = true;
+                }
+
+                {
+                    hkp2AngJacobian* __restrict jac = reinterpret_cast<hkp2AngJacobian*>(out.m_jacobianSchemas.val());
+                    _hk1dAngularVelocityMotorBeginJacobian(axis, in, jac, motorIn);
+                }
+                hkpJacobian1dAngularMotorSchema* __restrict motorSchema = reinterpret_cast<hkpJacobian1dAngularMotorSchema*>(out.m_jacobianSchemas.val());
+                hkpConstraintRuntime* runtime = out.m_constraintRuntime.val();
+                hkpSolverResults* __restrict sr = reinterpret_cast<hkpSolverResults*>(runtime);
+                motorSchema->m_motorIndex = m;
+                motorIn.m_lastResults = sr[2 * m];
+                motorIn.m_deltaTarget = targetAngle - previousTargetAngles[m];
+                motorIn.m_positionError = previousTargetAngles[m] - currentAngle;
+                hkpConstraintMotorOutput motorOut;
+                hkCalcMotorData(motorImage, &motorIn, &motorOut);
+                _hk1dAngularVelocityMotorCommitJacobian(motorOut, in, &motorSchema->m_jac, out);
+                if (previousTargetAngles[m] != targetAngle)
+                {
+                    previousTargetAngles[m] = targetAngle;
+                }
+            }
+            else
+            {
+                hkSkipSolverResults(2, out);
+            }
+        }
+    }
+    else
+    {
+        hkSkipSolverResults(6, out);
+    }
+}
+}
+}   // namespace ns_NpJacobianBuilder_buildJacobianFromRagdollMotorAtom_hkpConstraintQueryIn
+#pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")

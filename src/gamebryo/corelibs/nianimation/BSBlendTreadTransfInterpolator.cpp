@@ -85,10 +85,10 @@ namespace ns_BSBlendTreadTransfInterpolator_ctor {
 // this stand-in only forwards to it.
 class __declspec(novtable) Base {
 public:
-    Base() { NiBlendInterpolator_ctor_void(); }
+    Base() { NiBlendInterpolator_ctor(); }
     virtual ~Base();
 
-    void NiBlendInterpolator_ctor_void();  // the base part's constructor body
+    void NiBlendInterpolator_ctor();  // the base part's constructor body
 
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -126,7 +126,7 @@ void BSBlendTreadTransfInterpolator_dtor(Obj* self) { self->m_value = &BSBlendTr
 }   // namespace ns_BSBlendTreadTransfInterpolator_dtor
 
 // @f4 0x141c2b820
-namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_BSBlendTreadTransfInterpolator_Update_NiQuatTransform {
 class NiObjectNET;
 struct NiQuatTransform;
 
@@ -159,7 +159,7 @@ bool Update(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float time, 
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_BSBlendTreadTransfInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c2b8a0
 namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType {
@@ -310,59 +310,59 @@ float BSTreadTransfInterpolator_QDiffLerp(Self* self)
 }   // namespace ns_BSTreadTransfInterpolator_QDiffLerp
 
 // @f4 0x141c2bc70
-namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_BSBlendTreadTransfInterpolator_Update {
+void NiInterpolator_Update();
 
-void BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_float(void)
+void BSBlendTreadTransfInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_BSBlendTreadTransfInterpolator_Update
 
 // @f4 0x141c2bc80
-namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_BSBlendTreadTransfInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void BSBlendTreadTransfInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_BSBlendTreadTransfInterpolator_Update_NiColorA
 
 // @f4 0x141c2bc90
-namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_BSBlendTreadTransfInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void BSBlendTreadTransfInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_BSBlendTreadTransfInterpolator_Update_NiPoint3
 
 // @f4 0x141c2bca0
-namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_BSBlendTreadTransfInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void BSBlendTreadTransfInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_BSBlendTreadTransfInterpolator_Update_NiQuaternion
 
 // @f4 0x141c2bcb0
-namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_BSBlendTreadTransfInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_bool(void)
+void BSBlendTreadTransfInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_BSBlendTreadTransfInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_BSBlendTreadTransfInterpolator_Update_bool
 
 // @f4 0x142af1040
 namespace ns_init_BSBlendTreadTransfInterpolator_ms_RTTI {

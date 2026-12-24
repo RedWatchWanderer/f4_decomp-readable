@@ -169,7 +169,7 @@ public:
     unsigned char m_ucAlphaTestRef;
 };
 
-extern float NiPoint3_ZERO_z, NiPoint3_ZERO_y, NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_z, NiPoint3_ZERO_y, NiPoint3_ZERO;
 extern float real_3b808081, real_bf800000, real_41200000, real_3f800000;
 class NiColor {
 public:
@@ -190,8 +190,8 @@ struct GenerationParams {
     unsigned char ucBendAxis;
     bool bScaleTextureCoords;
     GenerationParams()
-        : StartPos(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z),
-          EndPos(NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z),
+        : StartPos(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z),
+          EndPos(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z),
           fThickness(real_41200000), fSegmentLength(0.0f),
           fSegmentLengthMult(1.0f), fSlack(0.0f), fFlexibility(0.0f), fWindSensibility(0.0f),
           bEndDetached(false), fNumTiles(real_3f800000), Color(0.1f, 0.1f, 0.1f), usNumSlices(4),
@@ -203,12 +203,12 @@ using BSProceduralGeometry::BendableSpline::GenerationParams;
 
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR*, const NiPoint3&);
 extern void TESObjectREFR_SetOrientation(TESObjectREFR*, const NiMatrix3&);
-extern void NiObjectNET_SetName_NiObjectNET(NiObjectNET *, BSFixedString &&);
-extern void BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry_2(NiNode *, const GenerationParams &, const BSBezierCurve &, BSTextureSet *, bool, bool);
+extern void NiObjectNET_SetName(NiObjectNET *, BSFixedString &&);
+extern void BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve(NiNode *, const GenerationParams &, const BSBezierCurve &, BSTextureSet *, bool, bool);
 extern BSLightingShaderProperty *BSLightingShaderProperty_FindPerPixelLighting(NiNode *);
 extern void BSShaderProperty_SetFlag(BSShaderProperty *, unsigned, bool);
 extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *, const BSFixedString &, bool, bool);
-extern ShaderReferenceEffect *ReferenceEffect_InstantiateTransientHitEffect_TESObjectREFR(TESObjectREFR *, TESEffectShader *, float, TESObjectREFR *, bool, bool, NiAVObject *, bool);
+extern ShaderReferenceEffect *ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(TESObjectREFR *, TESEffectShader *, float, TESObjectREFR *, bool, bool, NiAVObject *, bool);
 extern void NiAVObject_Update(NiAVObject*, NiUpdateData&);
 extern RefHandle PerkUtilities_hGrenadeTrajectory;
 extern BSFixedString GrenadeTrajectoryNameC;
@@ -239,7 +239,7 @@ void UpdateGrenadeTrajectory() {
             TESObjectREFR_SetOrientation(spgrenadeTrajectory, trajectoryOrientation);
             MethodsOf<ReferenceMethods>(&*spgrenadeTrajectory).UpdateTransform(spgrenadeTrajectory, true);
             NiPointer<NiNode> node = new NiNode(0);
-            NiObjectNET_SetName_NiObjectNET(node, (BSFixedString &&)GrenadeTrajectoryNameC);
+            NiObjectNET_SetName(node, (BSFixedString &&)GrenadeTrajectoryNameC);
             GenerationParams params;
             const BSBezierCurve::Sample* samples = static_cast<const BSBezierCurve::Sample*>(trajectory.SamplesA.data);
             params.StartPos = samples[0].Position;
@@ -254,7 +254,7 @@ void UpdateGrenadeTrajectory() {
             params.Color.r = (iPerkGrenadeTrajectorySplineColor_uValue_str & 0xffu) * real_3b808081;
             params.Color.g = ((iPerkGrenadeTrajectorySplineColor_uValue_str >> 8) & 0xff) * real_3b808081;
             params.Color.b = (static_cast<unsigned short>(iPerkGrenadeTrajectorySplineColor_uValue_str >> 16) & 0xff) * real_3b808081;
-            BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry_2(node, params, trajectory, 0, true, false);
+            BSProceduralGeometry_BendableSpline_CreateInstance_BSBezierCurve(node, params, trajectory, 0, true, false);
             NiAlphaProperty *alpha = new NiAlphaProperty;
             alpha->m_uFlags |= 0x200;
             (&alpha->m_ucAlphaTestRef)[0] = 0xff;
@@ -275,7 +275,7 @@ void UpdateGrenadeTrajectory() {
             parent->AttachChild(node, true);
             if (!PerkUtilities_spGrenadeTrajectoryEffect) {
                 if (PerkGrenadeTrajectoryShader_DO_pForm)
-                    PerkUtilities_spGrenadeTrajectoryEffect = ReferenceEffect_InstantiateTransientHitEffect_TESObjectREFR(spgrenadeTrajectory, PerkGrenadeTrajectoryShader_DO_pForm, real_bf800000, 0, false, false, 0, false);
+                    PerkUtilities_spGrenadeTrajectoryEffect = ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(spgrenadeTrajectory, PerkGrenadeTrajectoryShader_DO_pForm, real_bf800000, 0, false, false, 0, false);
             } else {
                 MethodsOf<EffectMethods>(&*PerkUtilities_spGrenadeTrajectoryEffect).Refresh(PerkUtilities_spGrenadeTrajectoryEffect);
             }

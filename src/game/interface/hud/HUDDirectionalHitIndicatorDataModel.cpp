@@ -7,7 +7,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x140a26c50
-namespace ns_lambda_3917b636_operator_call_HUDDirectionalHitIndicatorDataModel {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -21,24 +21,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_HUDDirectionalHitIndicatorDataModel(const RegistryKey* key, RegistryItem* const& item)
+bool HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call
 
 // @f4 0x140a26ca0
-namespace ns_lambda_4b841932_operator_call_HUDDirectionalHitIndicatorDataModel {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -46,26 +46,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_HUDDirectionalHitIndicatorDataModel(void* context, ManagedObject* const& object)
+bool HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_4b841932_operator_call
 
 // @f4 0x140a26d10
-namespace ns_lambda_b4f61d57_operator_call_HUDDirectionalHitIndicatorDataModel {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -78,7 +78,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_HUDDirectionalHitIndicatorDataModel(FlagHolder14b5* self, void* unused, void* arg)
+int HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -89,11 +89,11 @@ int lambda_b4f61d57_operator_call_HUDDirectionalHitIndicatorDataModel(FlagHolder
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_b4f61d57_operator_call
 
 // @f4 0x140a26d70
-namespace ns_lambda_8070c6ed_operator_call_HUDDirectionalHitIndicatorDataModel {
-// lambda_8070c6ed_operator_call_HUDDirectionalHitIndicatorDataModel: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call {
+// HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -112,20 +112,20 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_HUDDirectionalHitIndicatorDataModel(void* a_key, Item* a_item);
+    uint32_t HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_HUDDirectionalHitIndicatorDataModel(void* a_key, Item* a_item)
+uint32_t Callback::HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_8070c6ed_operator_call
 
 // @f4 0x140a27690
-namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_HUDModeEvent_BSTEventSource_HUDModeEvent {
+namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_HUDModeEvent {
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x58.
@@ -143,10 +143,10 @@ uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object
     HUDModes_OnHUDModesChanged(object->collection, *item);
     return 0;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_HUDModeEvent_BSTEventSource_HUDModeEvent
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_HUDModeEvent
 
 // @f4 0x140a276b0
-namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent_BSTEventSource_TESHitEvent {
+namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent {
 class Actor;
 class NiPoint3;
 
@@ -272,10 +272,10 @@ BSEventNotifyControl HUDDirectionalHitIndicatorDataModel::ProcessEvent(const TES
     }
     return BSEventNotifyControl::kContinue;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent_BSTEventSource_TESHitEvent
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_ProcessEvent_TESHitEvent
 
 // @f4 0x140a27940
-namespace ns_lambda_10e8fcb1_operator_call {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_10e8fcb1_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -289,24 +289,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_10e8fcb1_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDDirectionalHitIndicatorDataModel_lambda_10e8fcb1_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_10e8fcb1_operator_call
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_10e8fcb1_operator_call
 
 // @f4 0x140a279c0
-namespace ns_lambda_17da203d_operator_call {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_17da203d_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -320,24 +320,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_17da203d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDDirectionalHitIndicatorDataModel_lambda_17da203d_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_17da203d_operator_call
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_17da203d_operator_call
 
 // @f4 0x140a27a50
-namespace ns_lambda_2487a46b_operator_call {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -349,27 +349,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_2487a46b_operator_call(void* context, Entry** item)
+bool HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_2487a46b_operator_call
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_operator_call
 
 // @f4 0x140a27aa0
-namespace ns_lambda_2487a46b_helper_func_cdecl {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -377,51 +377,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2487a46b_helper_func_cdecl(ManagedObject* const& object)
+bool HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2487a46b_helper_func_cdecl
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_2487a46b_helper_func_cdecl
 
 // @f4 0x140a27b20
-namespace ns_lambda_01f36e3c_operator_call {
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_01f36e3c_operator_call(void*, void** handle)
+bool HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_01f36e3c_operator_call
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_operator_call
 
 // @f4 0x140a27b40
-namespace ns_lambda_01f36e3c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_01f36e3c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_01f36e3c_helper_func_cdecl
+}   // namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_01f36e3c_helper_func_cdecl
 
 // @f4 0x140a27e60
-namespace ns_BSTArray_ConstructItems_u_int_u_int_HUDDirectionalHitIndicatorData {
+namespace ns_BSTArray_ConstructItems_HUDDirectionalHitIndicatorData {
 struct ObjectHandle {
     unsigned value;
     ObjectHandle(const ObjectHandle& other) : value(other.value) {}
@@ -449,10 +449,10 @@ void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructI
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) HUDDirectionalHitIndicatorData(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_HUDDirectionalHitIndicatorData
+}   // namespace ns_BSTArray_ConstructItems_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a27fa0
-namespace ns_BSTArray_CopyTo_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_CopyTo_HUDDirectionalHitIndicatorData {
 struct HUDDirectionalHitIndicatorData
 {
     HUDDirectionalHitIndicatorData& operator=(const HUDDirectionalHitIndicatorData& arOther)
@@ -534,17 +534,17 @@ bool BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUD
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_CopyTo_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a28150
-namespace ns_Find_HUDDirectionalHitIndicatorDataModel {
+namespace ns_Find_HUDModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDDirectionalHitIndicatorDataModel(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_HUDModeEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -554,17 +554,17 @@ int32_t Find_HUDDirectionalHitIndicatorDataModel(const PointerArray* array, void
     }
     return index;
 }
-}   // namespace ns_Find_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_Find_HUDModeEvent_ArrayEqualFunctor
 
 // @f4 0x140a281a0
-namespace ns_Find_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_Find_BSTEventSink_HUDModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDDirectionalHitIndicatorDataModel_2(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDModeEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -574,17 +574,17 @@ int32_t Find_HUDDirectionalHitIndicatorDataModel_2(const PointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_Find_BSTEventSink_HUDModeEvent
 
 // @f4 0x140a281f0
-namespace ns_Find_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_Find_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDDirectionalHitIndicatorDataModel_3(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -594,17 +594,17 @@ int32_t Find_HUDDirectionalHitIndicatorDataModel_3(const PointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_Find_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
 // @f4 0x140a28240
-namespace ns_Find_HUDDirectionalHitIndicatorDataModel_4 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDDirectionalHitIndicatorDataModel_4(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -614,17 +614,17 @@ int32_t Find_HUDDirectionalHitIndicatorDataModel_4(const PointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_HUDDirectionalHitIndicatorDataModel_4
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28290
-namespace ns_Find_HUDDirectionalHitIndicatorDataModel_5 {
+namespace ns_Find_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDDirectionalHitIndicatorDataModel_5(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -634,17 +634,17 @@ int32_t Find_HUDDirectionalHitIndicatorDataModel_5(const PointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_HUDDirectionalHitIndicatorDataModel_5
+}   // namespace ns_Find_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
 // @f4 0x140a282e0
-namespace ns_Find_HUDDirectionalHitIndicatorDataModel_6 {
+namespace ns_Find_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDDirectionalHitIndicatorDataModel_6(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_DirectionalHitIndicatorResultEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -654,142 +654,142 @@ int32_t Find_HUDDirectionalHitIndicatorDataModel_6(const PointerArray* array, vo
     }
     return index;
 }
-}   // namespace ns_Find_HUDDirectionalHitIndicatorDataModel_6
+}   // namespace ns_Find_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28330
-namespace ns_BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTSingletonSDM_InitSDM_HUDModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_48;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_148;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_HUDModeEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_148) {
-        BSTSingletonSDMBase_pinstanceS_148 = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_48, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTSingletonSDM_InitSDM_HUDModeEvent
 
 // @f4 0x140a28360
-namespace ns_BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_49;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_149;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel_2(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_149) {
-        BSTSingletonSDMBase_pinstanceS_149 = BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(&BSTSingletonSDMOpStaticBuffer_cBuffer_49, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28390
-namespace ns_BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_50;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_150;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel_3(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_50, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a283c0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTSingletonSDMBase_InitSDM_HUDModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_HUDModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_48;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_148;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_HUDModeEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_148) {
-        BSTSingletonSDMBase_pinstanceS_148 = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_48, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDModeEvent
 
 // @f4 0x140a283f0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_49;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_149;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel_2(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_149) {
-        BSTSingletonSDMBase_pinstanceS_149 = BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(&BSTSingletonSDMOpStaticBuffer_cBuffer_49, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28420
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_50;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_150;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel_3(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_50, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28450
-namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel {
+namespace ns_IsInArray_HUDModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDDirectionalHitIndicatorDataModel(const PointerArray* array, void* const& item)
+bool IsInArray_HUDModeEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -799,16 +799,16 @@ bool IsInArray_HUDDirectionalHitIndicatorDataModel(const PointerArray* array, vo
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_IsInArray_HUDModeEvent_ArrayEqualFunctor
 
 // @f4 0x140a284b0
-namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_IsInArray_BSTEventSink_HUDModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDDirectionalHitIndicatorDataModel_2(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_HUDModeEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -818,16 +818,16 @@ bool IsInArray_HUDDirectionalHitIndicatorDataModel_2(const PointerArray* array, 
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_IsInArray_BSTEventSink_HUDModeEvent
 
 // @f4 0x140a28510
-namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_IsInArray_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDDirectionalHitIndicatorDataModel_3(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -837,16 +837,16 @@ bool IsInArray_HUDDirectionalHitIndicatorDataModel_3(const PointerArray* array, 
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_IsInArray_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
 // @f4 0x140a28570
-namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_4 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDDirectionalHitIndicatorDataModel_4(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -856,16 +856,16 @@ bool IsInArray_HUDDirectionalHitIndicatorDataModel_4(const PointerArray* array, 
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_4
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a285d0
-namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_5 {
+namespace ns_IsInArray_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDDirectionalHitIndicatorDataModel_5(const PointerArray* array, void* const& item)
+bool IsInArray_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -875,16 +875,16 @@ bool IsInArray_HUDDirectionalHitIndicatorDataModel_5(const PointerArray* array, 
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_5
+}   // namespace ns_IsInArray_DirectionalHitIndicatorResultEvent_ArrayEqualFunctor
 
 // @f4 0x140a28630
-namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_6 {
+namespace ns_IsInArray_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDDirectionalHitIndicatorDataModel_6(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_DirectionalHitIndicatorResultEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -894,7 +894,7 @@ bool IsInArray_HUDDirectionalHitIndicatorDataModel_6(const PointerArray* array, 
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDDirectionalHitIndicatorDataModel_6
+}   // namespace ns_IsInArray_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28690
 namespace ns_BSTGlobalEvent_Notify_DirectionalHitIndicatorResultEvent {
@@ -909,20 +909,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_150;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_50[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent[];
 Manager* BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(void* storage, void* source);
 void BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_DirectionalHitIndicatorResultEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_150;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_50, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_150 = manager;
+        manager = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = manager;
     }
     BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(manager->items, item);
 }
@@ -943,21 +943,21 @@ Obj* BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140a287e0
-namespace ns_BSTArray_ctor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDDirectionalHitIndicatorDataModel(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28800
-namespace ns_BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -967,31 +967,31 @@ struct ElementArray
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;  // 0x10
 
-    ElementArray* BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_2();
+    ElementArray* BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorResultEvent();
 };
 
 // Constructor: an empty array.
-ElementArray* ElementArray::BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_2()
+ElementArray* ElementArray::BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorResultEvent()
 {
     BSTArrayHeapAllocator_ctor(&allocator);
     BSTArrayBase_ctor(&base);
     return this;
 }
-}   // namespace ns_BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_ctor_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28820
-namespace ns_BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTArray_ctor_uint64_Actor {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_3(Obj* self)
+Obj* BSTArray_ctor_uint64_Actor(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTArray_ctor_uint64_Actor
 
 // @f4 0x140a28840
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel {
@@ -1113,18 +1113,18 @@ template class BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>;
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x140a28950
-namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel_2(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel_2
 
 // @f4 0x140a289e0
 namespace ns_BSTEventSource_HUDModeEvent_ctor {
@@ -1146,9 +1146,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140a289e0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140a289e0();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -1157,13 +1157,13 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140a289e0::BSTEventSource_140a289e0() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDModeEvent_ctor
 
 // @f4 0x140a28a50
-namespace ns_BSTEventSource_ctor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTEventSource_ctor_DirectionalHitIndicatorResultEvent {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1182,9 +1182,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140a28a50 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140a28a50();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -1193,10 +1193,10 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140a28a50::BSTEventSource_140a28a50() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
-}   // namespace ns_BSTEventSource_ctor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTEventSource_ctor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28ac0
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_ctor {
@@ -1218,9 +1218,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140a28ac0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140a28ac0();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -1229,13 +1229,13 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140a28ac0::BSTEventSource_140a28ac0() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_ctor
 
 // @f4 0x140a28b30
-namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataArray {
+namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x18.
 struct OptionalInPlaceF18 {
     char value[0x18];  // 00
@@ -1245,14 +1245,14 @@ struct OptionalInPlaceF18 {
 void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(OptionalInPlaceF18* optional);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF18* BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataArray(OptionalInPlaceF18* optional)
+OptionalInPlaceF18* BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel(OptionalInPlaceF18* optional)
 {
     optional->present = false;
     BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(optional);
     optional->present = true;
     return optional;
 }
-}   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataArray
+}   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x140a28cd0
 namespace ns_BSTValueEvent_HUDDirectionalHitIndicatorDataArray_ctor {
@@ -1277,11 +1277,11 @@ OptionalInPlaceF18* BSTValueEvent_HUDDirectionalHitIndicatorDataArray_ctor(Optio
 // @f4 0x140a28d00
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ctor {
 extern "C" void* BSTValueEventSource_DirectionalHitIndicatorResultEvent_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_149;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_49[];
-extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(void* guard, uint8_t* arg);
-extern "C" void BSTEventSource_RegisterSink_HUDDirectionalHitIndicatorDataModel(void* mgrPlus10, void* self);
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent[];
+extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(void* guard, uint8_t* arg);
+extern "C" void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(void* self);
 
 struct LockFields {
@@ -1311,10 +1311,10 @@ struct EventSource : EventSink, PadBase {
 // src: reasoned name
 EventSource::EventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_149) {
-        BSTSingletonSDMBase_pinstanceS_149 = BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel(BSTSingletonSDMOpStaticBuffer_cBuffer_49, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    BSTEventSource_RegisterSink_HUDDirectionalHitIndicatorDataModel(BSTSingletonSDMBase_pinstanceS_149 + 0x10, this);
+    BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent + 0x10, this);
     BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_ctor
@@ -1340,29 +1340,29 @@ OptionalInPlaceF18* DirectionalHitIndicatorResultEvent_ctor(OptionalInPlaceF18* 
 }   // namespace ns_DirectionalHitIndicatorResultEvent_ctor
 
 // @f4 0x140a29020
-namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataArray {
+namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel {
 void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(void* apThis);
 
-void* HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataArray(void* apThis)
+void* HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel(void* apThis)
 {
 	BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(apThis);
 	return apThis;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataArray
+}   // namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x140a29040
-namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_void {
+namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* HUDDirectionalHitIndicatorDataArray_ctor_void(Obj* self)
+Obj* HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_void
+}   // namespace ns_HUDDirectionalHitIndicatorDataArray_ctor_HUDDirectionalHitIndicatorDataModel_2
 
 // @f4 0x140a29060
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_dtor {
@@ -1382,7 +1382,7 @@ void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_dtor(Arr* self)
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140a290a0
-namespace ns_BSTArray_dtor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1391,11 +1391,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDDirectionalHitIndicatorDataModel();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray::BSTArray_dtor_HUDDirectionalHitIndicatorDataModel()
+void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent()
 {
     if (data) {
         Deallocate();
@@ -1404,10 +1404,10 @@ void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray:
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a290e0
-namespace ns_BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTArray_dtor_BSTEventSink_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1416,11 +1416,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkDirectionalHitIndicatorResultEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_DirectionalHitIndicatorResultEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_2()
+void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::BSTArray_dtor_BSTEventSink_DirectionalHitIndicatorResultEvent()
 {
     if (data) {
         Deallocate();
@@ -1429,10 +1429,10 @@ void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::BSTArray_dtor_HUDDi
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_dtor_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29120
-namespace ns_BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTArray_dtor_uint64_Actor {
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1441,11 +1441,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_uint64_Actor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_3()
+void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_dtor_uint64_Actor()
 {
     if (data) {
         Deallocate();
@@ -1454,7 +1454,7 @@ void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::BSTArray_
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTArray_dtor_uint64_Actor
 
 // @f4 0x140a29160
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_dtor {
@@ -1523,7 +1523,7 @@ void ObjectStub::BSTEventSource_HUDModeEvent_dtor()
 }   // namespace ns_BSTEventSource_HUDModeEvent_dtor
 
 // @f4 0x140a292b0
-namespace ns_BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTEventSource_dtor_DirectionalHitIndicatorResultEvent {
 extern "C" void BSTArrayBase_dtor(void *base);
 extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
 
@@ -1541,7 +1541,7 @@ struct ObjectStub
     ArrayStub third;
 
     // src: reasoned name - releases and reinitialises the three array members from last to first.
-    void BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel();
+    void BSTEventSource_dtor_DirectionalHitIndicatorResultEvent();
 };
 
 static void DestroyOne(ArrayStub *array)
@@ -1555,13 +1555,13 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel()
+void ObjectStub::BSTEventSource_dtor_DirectionalHitIndicatorResultEvent()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
     DestroyOne(&this->first);
 }
-}   // namespace ns_BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTEventSource_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29350
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_dtor {
@@ -1671,9 +1671,9 @@ namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_148;
+extern void* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
 
-struct EventSource140a29580 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -1684,16 +1684,16 @@ struct EventSource140a29580 {
 void BSTEventSource_HUDModeEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a29580::BSTGlobalEvent_EventSource_HUDModeEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_HUDModeEvent_dtor()
 {
     BSTEventSource_HUDModeEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_148 = NULL;
+    BSTSingletonSDMBase_pinstanceS_HUDModeEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_dtor
 
 // @f4 0x140a295b0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTGlobalEvent_EventSource_dtor_DirectionalHitIndicatorResultEvent {
 struct EventSource;
 struct KillSDMDispatch;
 
@@ -1705,26 +1705,26 @@ struct KillSDMEventSink
 };
 
 extern const KillSDMDispatch BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-extern KillSDMEventSink* BSTSingletonSDMBase_pinstanceS_149;
+extern KillSDMEventSink* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
 
-void BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel(EventSource** source);
+void BSTEventSource_dtor_DirectionalHitIndicatorResultEvent(EventSource** source);
 
-void BSTGlobalEvent_EventSource_dtor_HUDDirectionalHitIndicatorDataModel(KillSDMEventSink* sink)
+void BSTGlobalEvent_EventSource_dtor_DirectionalHitIndicatorResultEvent(KillSDMEventSink* sink)
 {
-    BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel(&sink->source);
+    BSTEventSource_dtor_DirectionalHitIndicatorResultEvent(&sink->source);
     sink->dispatch = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_149 = 0;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a295e0
 namespace ns_BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_150;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
 
-struct EventSource140a295e0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -1735,11 +1735,11 @@ struct EventSource140a295e0 {
 void BSTEventSource_DirectionalHitIndicatorResultEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a295e0::BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_dtor()
 {
     BSTEventSource_DirectionalHitIndicatorResultEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_150 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_dtor
 
@@ -1826,9 +1826,9 @@ void* BSTEventSink<HUDModeEvent>::BSTEventSink_HUDModeEvent_scalar_deleting_dtor
 }   // namespace ns_BSTEventSink_HUDModeEvent_scalar_deleting_dtor
 
 // @f4 0x140a298e0
-namespace ns_BSTEventSink_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent {
 // The event sink's virtual table.
-extern const void* const BSTEventSink_vftable[];
+extern const void* const BSTEventSink_vftable_DirectionalHitIndicatorResultEvent[];
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1841,9 +1841,9 @@ struct TriggerEnterEventSink
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
-void* BSTEventSink_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel(TriggerEnterEventSink* sink, uint32_t flags)
+void* BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(TriggerEnterEventSink* sink, uint32_t flags)
 {
-    sink->vtable = BSTEventSink_vftable;
+    sink->vtable = BSTEventSink_vftable_DirectionalHitIndicatorResultEvent;
 
     if (flags & 1)
     {
@@ -1853,17 +1853,17 @@ void* BSTEventSink_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel(Trig
     }
     return sink;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29930
-namespace ns_BSTValueEventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTValueEventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel(void* apArg1, int apArg2)
+void* BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(void* apArg1, int apArg2)
 {
     BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1876,11 +1876,11 @@ void* BSTValueEventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataMod
     }
     return apArg1;
 }
-}   // namespace ns_BSTValueEventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29990
 namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_148;
+extern void* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
@@ -1901,7 +1901,7 @@ void* BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor(EventSinkObje
 {
     BSTEventSource_HUDModeEvent_dtor(&object->registration);
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_148 = 0;
+    BSTSingletonSDMBase_pinstanceS_HUDModeEvent = 0;
     if ((flags & 1) != 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1913,7 +1913,7 @@ void* BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor(EventSinkObje
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor
 
 // @f4 0x140a29a00
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1953,30 +1953,30 @@ struct BSTGlobalEvent
 class HitIndicatorEventSource : public BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 {
 public:
-    HitIndicatorEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel(uint32_t flags);
+    HitIndicatorEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(uint32_t flags);
 
     uint64_t unk08;
     uint8_t source[0x58];  // 0x10
 };
 
-extern HitIndicatorEventSource* BSTSingletonSDMBase_pinstanceS_149;
+extern HitIndicatorEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
 
-void BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel(void* source);
+void BSTEventSource_dtor_DirectionalHitIndicatorResultEvent(void* source);
 
 // Deleting destructor: tears down the source, the sink base, clears the instance pointer and frees when asked to.
-HitIndicatorEventSource* HitIndicatorEventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel(uint32_t flags)
+HitIndicatorEventSource* HitIndicatorEventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(uint32_t flags)
 {
-    BSTEventSource_dtor_HUDDirectionalHitIndicatorDataModel(source);
+    BSTEventSource_dtor_DirectionalHitIndicatorResultEvent(source);
     this->BSTEventSink<BSTGlobalEvent::KillSDMEvent>::~BSTEventSink();
-    BSTSingletonSDMBase_pinstanceS_149 = 0;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = 0;
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29a70
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
@@ -1987,25 +1987,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_150;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
 
-struct EventSource140a29a70 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource140a29a70* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel_2(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_DirectionalHitIndicatorResultEvent_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource140a29a70* EventSource140a29a70::BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel_2(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(uint32_t flags)
 {
     BSTEventSource_DirectionalHitIndicatorResultEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_150 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2016,7 +2016,7 @@ EventSource140a29a70* EventSource140a29a70::BSTGlobalEvent_EventSource_scalar_de
     }
     return this;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29ae0
 namespace ns_HUDDirectionalHitIndicatorDataArray_scalar_deleting_dtor {
@@ -2122,7 +2122,7 @@ uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(SinkArray*
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a29c20
-namespace ns_BSTArray_Add_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -2130,7 +2130,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_HUDDirectionalHitIndicatorDataModel(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -2142,7 +2142,7 @@ uint32_t BSTArray_Add_HUDDirectionalHitIndicatorDataModel(PointerArray* array, v
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29c80
 namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent {
@@ -2168,7 +2168,7 @@ uint32_t BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArr
 }   // namespace ns_BSTArray_Add_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29ce0
-namespace ns_BSTArray_Add_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTArray_Add_uint64_BSPointerHandle {
 // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215 {
     BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215(const BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215& other)
@@ -2197,7 +2197,7 @@ uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(c
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_Add_uint64_BSPointerHandle
 
 // @f4 0x140a29d40
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add {
@@ -2238,90 +2238,90 @@ uint32_t HUDDirectionalHitIndicatorDataArray::Add(const HUDDirectionalHitIndicat
 }   // namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a29dd0
-namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_AddUninitialized_HUDModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_HUDModeEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_AddUninitialized_HUDModeEvent
 
 // @f4 0x140a29e10
-namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_2(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29e50
-namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_3(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a29e90
-namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_4 {
+namespace ns_BSTArray_AddUninitialized_uint64_Actor {
 // A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
 // 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_4(HeapArray10* array)
+uint32_t BSTArray_AddUninitialized_uint64(HeapArray10* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, 0x10);
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_4
+}   // namespace ns_BSTArray_AddUninitialized_uint64_Actor
 
 // @f4 0x140a29ed0
-namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_5 {
+namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData {
 // A BSTArray of 0x18-byte items on the engine heap (allocator at +0, count at +0x10).
 struct HeapArray18 : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
 // 0x18-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_5(HeapArray18* array)
+uint32_t BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData(HeapArray18* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, 0x18);
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorDataModel_5
+}   // namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a29f10
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent {
-extern __int64 BSTSingletonSDMBase_pinstanceS_8;
-extern __int64 BSTSingletonSDMBase_pinstanceS_150;
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_50[];
+extern __int64 BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern __int64 BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent[];
 void BSSpinLock_Lock(__int64, int);
 void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(__int64, __int64);
 __int64 BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor(__int64, __int64);
@@ -2366,11 +2366,11 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(__int
         value2 = (__int64)&locals;
         locals.fifth = (unsigned char)0;
         BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(value2, value);
-        value3 = BSTSingletonSDMBase_pinstanceS_150;
+        value3 = BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
         locals.fifth = 1;
         if (value3 == 0) {
-            value3 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor((__int64)BSTSingletonSDMOpStaticBuffer_cBuffer_50, BSTSingletonSDMBase_pinstanceS_8 + 16);
-            BSTSingletonSDMBase_pinstanceS_150 = value3;
+            value3 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor((__int64)BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+            BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = value3;
         }
         BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(value3 + 16, (__int64)&locals);
         if (locals.fifth == (unsigned char)0) goto done;
@@ -2381,11 +2381,11 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(__int
         BSTArrayBase_dtor((__int64)&locals.third);
         value4 = (__int64)&locals;
     } else {
-        value5 = BSTSingletonSDMBase_pinstanceS_150;
+        value5 = BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
         locals.item14 = (unsigned char)0;
         if (value5 == 0) {
-            value5 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor((__int64)BSTSingletonSDMOpStaticBuffer_cBuffer_50, BSTSingletonSDMBase_pinstanceS_8 + 16);
-            BSTSingletonSDMBase_pinstanceS_150 = value5;
+            value5 = BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor((__int64)BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DirectionalHitIndicatorResultEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+            BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = value5;
         }
         BSTEventSource_DirectionalHitIndicatorResultEvent_Notify(value5 + 16, (__int64)&locals.tenth);
         if (locals.item14 == (unsigned char)0) goto done;
@@ -2433,7 +2433,7 @@ void BSTEventSinkHUDModeEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a2a0a0
-namespace ns_BSTArray_Clear_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>
@@ -2451,10 +2451,10 @@ void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray:
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a0d0
-namespace ns_BSTArray_Clear_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTArray_Clear_BSTEventSink_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
 
 // BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>
@@ -2472,10 +2472,10 @@ void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::Clear(bool freeMemo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_Clear_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a100
-namespace ns_BSTArray_Clear_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTArray_Clear_uint64_Actor {
 struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 
 // BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
@@ -2493,7 +2493,7 @@ void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(boo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTArray_Clear_uint64_Actor
 
 // @f4 0x140a2a130
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear {
@@ -2548,7 +2548,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue(OptionalHeapArra
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_ClearValue
 
 // @f4 0x140a2a240
-namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData {
 struct ObjectHandle {
     unsigned int value;
     ObjectHandle(const ObjectHandle& other) : value(other.value) {}
@@ -2579,7 +2579,7 @@ void BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::ConstructD
     for (unsigned int i = 0; i < aiCount; ++i, ++next)
         new (next) HUDDirectionalHitIndicatorData;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a2a280
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_Create {
@@ -2633,7 +2633,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue(OptionalPlain
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_DestructValue
 
 // @f4 0x140a2a370
-namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData {
 // A BSTArray on the engine heap, seen as its allocator and base parts.
 struct HeapArrayParts {
     BSTArrayHeapAllocator allocator;  // 00
@@ -2645,11 +2645,11 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 
 // src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x18 bytes
 // through a temporary heap-allocator functor.
-void BSTArray_InitialReserve_HUDDirectionalHitIndicatorDataModel(HeapArrayParts* array, uint32_t count)
+void BSTArray_InitialReserve_HUDDirectionalHitIndicatorData(HeapArrayParts* array, uint32_t count)
 {
     BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), count, 0x18);
 }
-}   // namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_InitialReserve_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a2a3b0
 namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue {
@@ -2664,14 +2664,14 @@ struct EnabledChecker {
     bool enabled;  // 18
 };
 
-bool CompareArrays_HUDDirectionalHitIndicatorDataModel(void* subject, EnabledChecker* checker, CheckScratch* scratch);  // the check
+bool CompareArrays_HUDDirectionalHitIndicatorData(void* subject, EnabledChecker* checker, CheckScratch* scratch);  // the check
 
 // src: reasoned name (one instance of a template). Whether the checker is enabled and the subject passes its check.
 bool BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue(EnabledChecker* checker, void* subject)
 {
     if (checker->enabled) {
         CheckScratch scratch;
-        if (CompareArrays_HUDDirectionalHitIndicatorDataModel(subject, checker, &scratch)) {
+        if (CompareArrays_HUDDirectionalHitIndicatorData(subject, checker, &scratch)) {
             return true;
         }
     }
@@ -2680,31 +2680,31 @@ bool BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue(EnabledChecker
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_IsEqualValue
 
 // @f4 0x140a2a3e0
-namespace ns_BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTSingletonSDM_KillSDM_HUDModeEvent {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_148;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel() {
-    if (BSTSingletonSDMBase_pinstanceS_148) {
-        BSTSingletonSDMBase_pinstanceS_148->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_148 = nullptr;
+void BSTSingletonSDM_KillSDM_HUDModeEvent() {
+    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTSingletonSDM_KillSDM_HUDModeEvent
 
 // @f4 0x140a2a410
-namespace ns_BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_149;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEventSingleton {
@@ -2715,22 +2715,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResu
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_149) {
-        BSTSingletonSDMBase_pinstanceS_149->~BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent();
-        BSTSingletonSDMBase_pinstanceS_149 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a440
-namespace ns_BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent();
 };
 
-extern BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_150;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSingleton {
@@ -2741,22 +2741,22 @@ struct BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150->~BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent();
-        BSTSingletonSDMBase_pinstanceS_150 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->~BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a470
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTSingletonSDMBase_KillSDM_HUDModeEvent {
 // BSTGlobalEvent::EventSource<HUDModeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDModeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceHUDModeEvent();
 };
 
-extern BSTGlobalEvent_EventSourceHUDModeEvent* BSTSingletonSDMBase_pinstanceS_148_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceHUDModeEvent* BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<HUDModeEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDModeEvent>>>>
 struct BSTGlobalEvent_EventSourceHUDModeEventSingleton {
@@ -2767,22 +2767,22 @@ struct BSTGlobalEvent_EventSourceHUDModeEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceHUDModeEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_148_global) {
-        BSTSingletonSDMBase_pinstanceS_148_global->~BSTGlobalEvent_EventSourceHUDModeEvent();
-        BSTSingletonSDMBase_pinstanceS_148_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global->~BSTGlobalEvent_EventSourceHUDModeEvent();
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDModeEvent
 
 // @f4 0x140a2a4a0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_149;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEventSDMBase {
@@ -2793,22 +2793,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResu
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_149) {
-        BSTSingletonSDMBase_pinstanceS_149->~BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent();
-        BSTSingletonSDMBase_pinstanceS_149 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventDirectionalHitIndicatorResultEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a4d0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DirectionalHitIndicatorResultEvent {
 // BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent();
 };
 
-extern BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_150;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>>>>
 struct BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSDMBase {
@@ -2819,12 +2819,12 @@ struct BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150->~BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent();
-        BSTSingletonSDMBase_pinstanceS_150 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->~BSTGlobalEvent_EventSourceDirectionalHitIndicatorResultEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a500
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_MoveItems {
@@ -2843,7 +2843,7 @@ void BSTEventSinkHUDModeEventPtrArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140a2a530
-namespace ns_BSTArray_MoveItems_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent;  // BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>
@@ -2856,10 +2856,10 @@ void BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEventPtrArray:
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventDirectionalHitIndicatorResultEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a560
-namespace ns_BSTArray_MoveItems_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_DirectionalHitIndicatorResultEvent {
 struct BSTEventSinkDirectionalHitIndicatorResultEvent;  // BSTEventSink<DirectionalHitIndicatorResultEvent>
 
 // BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>
@@ -2872,7 +2872,7 @@ void BSTEventSinkDirectionalHitIndicatorResultEventPtrArray::MoveItems(uint32_t 
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDirectionalHitIndicatorResultEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2a590
 namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_Notify {
@@ -3077,7 +3077,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDModeEvent >* BSTSingletonSDMBase_pinstanceS_148_global;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<HUDModeEvent >* BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3085,16 +3085,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDModeEvent >::ProcessEvent(Ki
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_148_global) {
-        BSTSingletonSDMBase_pinstanceS_148_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_148_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent_global = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ProcessEvent
 
 // @f4 0x140a2aa00
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3139,7 +3139,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent > >* BSTSingletonSDMBase_pinstanceS_149;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3147,16 +3147,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<Directiona
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_149) {
-        BSTSingletonSDMBase_pinstanceS_149->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_149 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2aa40
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -3199,7 +3199,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_150;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3207,13 +3207,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEv
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_150) {
-        BSTSingletonSDMBase_pinstanceS_150->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_150 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2aaf0
 namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_QHasValue {
@@ -3348,7 +3348,7 @@ void BSTEventSource_HUDModeEvent_RegisterSink(EventSinkLists* source, void* sink
 }   // namespace ns_BSTEventSource_HUDModeEvent_RegisterSink
 
 // @f4 0x140a2adf0
-namespace ns_BSTEventSource_RegisterSink_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 // A BSTArray of pointers: heap block, then the count.
@@ -3385,7 +3385,7 @@ struct EventSinkLists
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_HUDDirectionalHitIndicatorDataModel(EventSinkLists* source, void* sink)
+void BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent(EventSinkLists* source, void* sink)
 {
     if (!sink)
         return;
@@ -3435,7 +3435,7 @@ void BSTEventSource_RegisterSink_HUDDirectionalHitIndicatorDataModel(EventSinkLi
         _InterlockedDecrement((long*)&source->lock.lockCount);
     }
 }
-}   // namespace ns_BSTEventSource_RegisterSink_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTEventSource_RegisterSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2afa0
 namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast {
@@ -3455,8 +3455,8 @@ void BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast(void* s
 }   // namespace ns_BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140a2b000
-namespace ns_BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel {
-void BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3469,11 +3469,11 @@ void BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel(void* storage, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2b060
-namespace ns_BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel_2 {
-void BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent {
+void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -3486,10 +3486,10 @@ void BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel_2(void* storage, ui
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2b0c0
-namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData {
 // A BSTArray on the engine heap (allocator first, then the count).
 struct HeapArrayForResize : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -3499,13 +3499,13 @@ void BSTArrayBase_SetAllocSize(BSTArrayBase* base, const BSTArrayBase::IAllocato
 
 // src: reasoned name (one instance of a BSTArray template). Passes the current capacity and the wanted count of
 // 0x18-byte items to 0x141b10f40 with a heap-allocator functor.
-void BSTArray_SetAllocSize_HUDDirectionalHitIndicatorDataModel(HeapArrayForResize* array, uint32_t count)
+void BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData(HeapArrayForResize* array, uint32_t count)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
     BSTArrayBase_SetAllocSize(&static_cast<BSTArrayBase&>(*array), allocator, capacity, count, 0x18);
 }
-}   // namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTArray_SetAllocSize_HUDDirectionalHitIndicatorData
 
 // @f4 0x140a2b100
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_SetSize {
@@ -3519,7 +3519,7 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 struct HUDDirectionalHitIndicatorDataArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
     // BSTArray::ConstructItems  // src: modding community (Buffout 4 PDB)
-    void BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorDataModel(uint32_t start, uint32_t count);
+    void BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData(uint32_t start, uint32_t count);
 };
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
@@ -3540,10 +3540,10 @@ bool HUDDirectionalHitIndicatorDataArray::SetSize(uint32_t newSize)
             result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 24  /* sizeof(HUDDirectionalHitIndicatorData) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorDataModel(size, newSize - size);
+            BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData(size, newSize - size);
         }
     } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorDataModel(size, newSize - size);
+        BSTArray_ConstructDefaultItems_HUDDirectionalHitIndicatorData(size, newSize - size);
     }
     if (result) {
         size = newSize;
@@ -3560,7 +3560,7 @@ struct ExchangedOptional {
     bool present;      // 18
 };
 
-void BSTArray_CopyTo_HUDDirectionalHitIndicatorDataModel(void* target, ExchangedOptional* optional);  // copies the held value out
+void BSTArray_CopyTo_HUDDirectionalHitIndicatorData(void* target, ExchangedOptional* optional);  // copies the held value out
 void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(ExchangedOptional* optional, void* source);  // constructs the value from the source
 
 // src: reasoned name (one instance of a template). When a value is held, copies it out to the target; otherwise
@@ -3568,7 +3568,7 @@ void BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirec
 void BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValue(ExchangedOptional* optional, void* other)
 {
     if (optional->present) {
-        BSTArray_CopyTo_HUDDirectionalHitIndicatorDataModel(other, optional);
+        BSTArray_CopyTo_HUDDirectionalHitIndicatorData(other, optional);
     } else {
         BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_ctor_HUDDirectionalHitIndicatorDataModel(optional, other);
         optional->present = true;
@@ -3577,7 +3577,7 @@ void BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValue(ExchangedOptional*
 }   // namespace ns_BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValue
 
 // @f4 0x140a2b270
-namespace ns_BSTValueEventSource_SetValueIfDifferent_HUDDirectionalHitIndicatorDataArray {
+namespace ns_BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);  // BSSpinLock::Lock (spins, then yields)
 
 // Holds a spin lock for its lifetime; the last release of the owning thread clears the owner first.
@@ -3614,7 +3614,7 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(Locke
 
 // src: reasoned name (one instance of a template). Under the lock, stores the value and, when it changed, tells
 // the listeners; returns whether it changed.
-bool BSTValueEventSource_SetValueIfDifferent_HUDDirectionalHitIndicatorDataArray(LockedValueOwner28* owner, const void* newValue)
+bool BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent(LockedValueOwner28* owner, const void* newValue)
 {
     BSAutoSpinLock locker(&owner->lock);
     bool changed = BSTOptional_HUDDirectionalHitIndicatorDataArray_SetValueIfDifferent(owner->value, newValue);
@@ -3623,7 +3623,7 @@ bool BSTValueEventSource_SetValueIfDifferent_HUDDirectionalHitIndicatorDataArray
     }
     return changed;
 }
-}   // namespace ns_BSTValueEventSource_SetValueIfDifferent_HUDDirectionalHitIndicatorDataArray
+}   // namespace ns_BSTValueEventSource_SetValueIfDifferent_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a2b300
 namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink {
@@ -3734,10 +3734,10 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 }   // namespace ns_BSTEventSource_HUDModeEvent_UnregisterSink
 
 // @f4 0x140a2b4a0
-namespace ns_BSTEventSource_UnregisterSink_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -3828,7 +3828,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDDirectionalHitIndicatorDataModel(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -3839,7 +3839,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 
     UnlockSpinLock(lock);
 }
-}   // namespace ns_BSTEventSource_UnregisterSink_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent
 
 // @f4 0x142a79880
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel {
@@ -3889,37 +3889,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142a79940
 namespace ns_init_DEG_15_HUDDirectionalHitIndicatorDataModel {
@@ -3947,11 +3947,11 @@ void init_DEG_1_HUDDirectionalHitIndicatorDataModel()
 // @f4 0x142a79980
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel {
 extern unsigned char EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDDirectionalHitIndicatorDataModel
 
@@ -4066,28 +4066,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142bc8800
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142bc8810
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDDirectionalHitIndicatorDataModel
 
 // @f4 0x142bc8820
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDDirectionalHitIndicatorDataModel_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDDirectionalHitIndicatorDataModel

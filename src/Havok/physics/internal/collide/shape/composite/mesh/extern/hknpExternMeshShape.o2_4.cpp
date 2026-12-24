@@ -1,18 +1,59 @@
 // Functions of Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hknpExternMeshShape[64]; }
+extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine[64]; }
 
-// @f4 0x14168ab50
+// @f4 0x141666b40
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_1 {
-// src: PC_PDB_2019 0x14168ab50
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_CompactAndCount_GenericSimd_hknpExternMeshShapeInternals_hkArray {
+// src: PC_PDB_2019 0x141666b40
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+extern "C" {
+	extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+	extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
+}
+
+struct hkVectorSort
+{
+	template <hkMathSortDir ORDER>
+	static __forceinline hkVector4Comparison vectorCompareT(const hkVector4& a, const hkVector4& b)
+	{
+		return (ORDER == HK_SORT_ASCENDING) ? a.less(b) : b.less(a);
+	}
+
+	template <hkMathSortDir ORDER, typename KEYS, typename VALUES>
+	static __forceinline void sort(const KEYS& keys, const VALUES& values, KEYS* __restrict keysOut, VALUES* __restrict valuesOut)
+	{
+		VALUES yxwz_v; yxwz_v.template setPermutation<hkVectorPermutation::YXWZ>(values);
+		KEYS yxwz_k; yxwz_k.template setPermutation<hkVectorPermutation::YXWZ>(keys);
+		KEYS yyww; yyww.template setPermutation<hkVectorPermutation::YYWW>(keys);
+		KEYS xxzz; xxzz.template setPermutation<hkVectorPermutation::XXZZ>(keys);
+		hkVector4Comparison c1 = vectorCompareT<ORDER>(yyww, xxzz);
+		KEYS k1; k1.setSelect(c1, yxwz_k, keys);
+		VALUES v1; v1.setSelect(c1, yxwz_v, values);
+		VALUES zwxy_v; zwxy_v.template setPermutation<hkVectorPermutation::ZWXY>(v1);
+		KEYS zwxy_k; zwxy_k.template setPermutation<hkVectorPermutation::ZWXY>(k1);
+		KEYS zwzw; zwzw.template setPermutation<hkVectorPermutation::ZWZW>(k1);
+		KEYS xyxy; xyxy.template setPermutation<hkVectorPermutation::XYXY>(k1);
+		hkVector4Comparison c2 = vectorCompareT<ORDER>(zwzw, xyxy);
+		KEYS k2; k2.setSelect(c2, zwxy_k, k1);
+		VALUES v2; v2.setSelect(c2, zwxy_v, v1);
+		VALUES xzyw_v; xzyw_v.template setPermutation<hkVectorPermutation::XZYW>(v2);
+		KEYS xzyw_k; xzyw_k.template setPermutation<hkVectorPermutation::XZYW>(k2);
+		KEYS xzzw; xzzw.template setPermutation<hkVectorPermutation::XZZW>(k2);
+		KEYS xyyw; xyyw.template setPermutation<hkVectorPermutation::XYYW>(k2);
+		hkVector4Comparison c3 = vectorCompareT<ORDER>(xzzw, xyyw);
+		KEYS k3; k3.setSelect(c3, xzyw_k, k2);
+		VALUES v3; v3.setSelect(c3, xzyw_v, v2);
+		*keysOut = k3;
+		*valuesOut = v3;
+	}
+};
 
 struct hkcdFourAabb
 {
@@ -29,129 +70,494 @@ struct hkcdSimdTree : hkBaseObject
 	struct Node : hkcdFourAabb
 	{
 		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
 	};
 	struct TransposedAabb : hkcdFourAabb {};
 	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 };
 
+struct hknpCollisionQueryType
+{
+	enum Enum
+	{
+		AABB_QUERY = 5
+	};
+};
+
+struct hknpBodyId
+{
+	hkUint32 m_serialAndIndex;
+	__forceinline hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
+};
+
+class hknpBody
+{
+public:
+	unsigned char _pad0[0x60];
+	hknpBodyId m_id;
+	__forceinline hknpBodyId getId() const { return m_id; }
+};
+
+class hknpShape;
+
+struct hknpQueryFilterData
+{
+	hkUint16 m_materialId;
+	hkUint32 m_collisionFilterInfo;
+	hkUint64 m_userData;
+
+	__forceinline hknpQueryFilterData()
+		: m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0)
+	{}
+
+	__forceinline hknpQueryFilterData& operator=(const hknpQueryFilterData& other)
+	{
+		m_materialId = other.m_materialId;
+		m_collisionFilterInfo = other.m_collisionFilterInfo;
+		m_userData = other.m_userData;
+		return *this;
+	}
+};
+
+struct hknpShapeKeyPath
+{
+	hkUint32 m_key;
+	int m_size;
+
+	__forceinline hkUint32 append(hkUint32 subKey, int numBits) const
+	{
+		int newSize = numBits + m_size;
+		hkUint32 parent = m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size];
+		hkUint32 shifted = ((subKey + 1) << (sizeof(hkUint32) * 8 - newSize)) - 1;
+		return parent | shifted;
+	}
+};
+
+struct hknpShapeQueryInfo
+{
+	const hknpBody* m_body;
+	const hknpShape* m_rootShape;
+	const hknpShape* m_parentShape;
+	hknpShapeKeyPath m_shapeKeyPath;
+};
+
+class hknpShapeTagCodec
+{
+public:
+	virtual ~hknpShapeTagCodec();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void pad3();
+	virtual void pad4();
+	virtual void decode(
+		hkUint16 shapeTag,
+		hknpCollisionQueryType::Enum queryType,
+		const hknpBody* body,
+		const hknpShape* rootShape,
+		const hknpShape* parentShape,
+		hkUint32 shapeKey,
+		const hknpShape* childShape,
+		hknpQueryFilterData* filterDataOut) const;
+};
+
+class hknpCollisionFilter
+{
+public:
+	struct FilterInput
+	{
+		hknpQueryFilterData m_filterData;
+		const hknpBody* m_body;
+		const hknpShape* m_rootShape;
+		const hknpShape* m_parentShape;
+		hkUint32 m_shapeKey;
+		const hknpShape* m_shape;
+	};
+
+	virtual ~hknpCollisionFilter();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void pad3();
+	virtual void pad4();
+	virtual bool isCollisionEnabled(
+		hknpCollisionQueryType::Enum queryType,
+		bool isNew,
+		const FilterInput& inputA,
+		const FilterInput& inputB) const;
+};
+
+struct hknpCollisionQueryContext
+{
+	void* m_pad0;
+	const hknpShapeTagCodec* m_shapeTagCodec;
+};
+
+struct hknpAabbQuery
+{
+	const hknpCollisionFilter* m_filter;
+	hknpQueryFilterData m_filterData;
+};
+
+class hknpExternMeshShapeGeometry
+{
+public:
+	virtual ~hknpExternMeshShapeGeometry();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void pad3();
+	virtual void pad4();
+	virtual void pad5();
+	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
+};
+
+class hknpExternMeshShape
+{
+public:
+	unsigned char _pad0[0x12];
+	hkUint8 m_numShapeKeyBits;
+	unsigned char _pad1[0x60 - 0x13];
+	const hknpExternMeshShapeGeometry* m_geometry;
+};
+
+struct hknpCollisionResult
+{
+	struct BodyInfo
+	{
+		hknpBodyId m_bodyId;
+		hkUint16 m_shapeMaterialId;
+		hkUint32 m_shapeKey;
+		hkUint32 m_shapeCollisionFilterInfo;
+		hkUint64 m_shapeUserData;
+
+		__forceinline BodyInfo()
+			: m_shapeMaterialId(0xffff)
+			, m_shapeKey(0xffffffffu)
+			, m_shapeCollisionFilterInfo(0)
+			, m_shapeUserData(0)
+		{}
+	};
+
+	hkVector4f m_position;
+	hkVector4f m_normal;
+	hkReal m_fraction;
+	BodyInfo m_queryBodyInfo;
+	BodyInfo m_hitBodyInfo;
+	hkUint64 m_queryType;
+
+	__forceinline hknpCollisionResult()
+	{
+		m_position.setZero();
+		m_normal.setZero();
+		m_fraction = 3.40282e38f;
+		m_queryType = hknpCollisionQueryType::AABB_QUERY;
+	}
+};
+
+class hknpCollisionQueryCollector
+{
+public:
+	virtual ~hknpCollisionQueryCollector();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void addHit(const hknpCollisionResult& hit);
+};
+
+struct hknpAabbQueryUtil
+{
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		hkArray<unsigned int, hkContainerHeapAllocator>* collector)
+	{
+		collector->pushBack(shapeKey);
+	}
+
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpQueryFilterData& queryFilterData,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		const hknpQueryFilterData& targetFilterData,
+		hkArray<unsigned int, hkContainerHeapAllocator>* collector)
+	{
+		collector->pushBack(shapeKey);
+	}
+
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		hknpCollisionQueryCollector* collector)
+	{
+		hknpCollisionResult hit;
+		hit.m_queryBodyInfo.m_bodyId = queryBody ? queryBody->getId() : hknpBodyId();
+		hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->getId() : hknpBodyId();
+		hit.m_hitBodyInfo.m_shapeKey = shapeKey;
+		collector->addHit(hit);
+	}
+
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpQueryFilterData& queryFilterData,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		const hknpQueryFilterData& targetFilterData,
+		hknpCollisionQueryCollector* collector)
+	{
+		hknpCollisionResult hit;
+		hit.m_queryBodyInfo.m_bodyId = queryBody ? queryBody->getId() : hknpBodyId();
+		hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
+		hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
+		hit.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
+		hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->getId() : hknpBodyId();
+		hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+		hit.m_hitBodyInfo.m_shapeKey = shapeKey;
+		hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+		hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+		collector->addHit(hit);
+	}
+};
+
+namespace hknpExternMeshShapeInternals
+{
+	template <typename COLLECTOR>
+	struct AabbOverlaps
+	{
+		const hknpExternMeshShape* m_shape;
+		hknpCollisionQueryContext* m_queryContext;
+		const hknpAabbQuery* m_query;
+		const hknpShapeQueryInfo* m_queryShapeInfo;
+		const hknpShapeQueryInfo* m_targetShapeInfo;
+		const hknpShapeTagCodec* m_shapeTagCodec;
+		const hknpQueryFilterData* m_targetShapeFilterData;
+		COLLECTOR* m_collector;
+
+		__forceinline void processSimdTreeLeaf(hkUint32 leafKey)
+		{
+			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.append(leafKey, m_shape->m_numShapeKeyBits);
+			if (m_queryContext->m_shapeTagCodec != 0)
+			{
+				hknpQueryFilterData filterData = *m_targetShapeFilterData;
+				hkUint16 shapeTag = m_shape->m_geometry->getShapeTag(leafKey);
+				m_shapeTagCodec->decode(
+					shapeTag,
+					hknpCollisionQueryType::AABB_QUERY,
+					m_targetShapeInfo->m_body,
+					m_targetShapeInfo->m_rootShape,
+					reinterpret_cast<const hknpShape*>(m_shape),
+					shapeKey,
+					0,
+					&filterData);
+				if (m_query->m_filter != 0)
+				{
+					hknpCollisionFilter::FilterInput inputA;
+					inputA.m_filterData = m_query->m_filterData;
+					inputA.m_body = m_queryShapeInfo->m_body;
+					inputA.m_rootShape = m_queryShapeInfo->m_rootShape;
+					inputA.m_parentShape = m_queryShapeInfo->m_parentShape;
+					inputA.m_shapeKey = m_queryShapeInfo->m_shapeKeyPath.m_key;
+					inputA.m_shape = 0;
+
+					hknpCollisionFilter::FilterInput inputB;
+					inputB.m_filterData = filterData;
+					inputB.m_body = m_targetShapeInfo->m_body;
+					inputB.m_rootShape = m_targetShapeInfo->m_rootShape;
+					inputB.m_parentShape = reinterpret_cast<const hknpShape*>(m_shape);
+					inputB.m_shapeKey = shapeKey;
+					inputB.m_shape = 0;
+
+					if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::AABB_QUERY, true, inputA, inputB))
+					{
+						return;
+					}
+				}
+				hknpAabbQueryUtil::addHit(
+					m_queryShapeInfo->m_body,
+					m_query->m_filterData,
+					m_targetShapeInfo->m_body,
+					shapeKey,
+					filterData,
+					m_collector);
+			}
+			else
+			{
+				hknpAabbQueryUtil::addHit(
+					m_queryShapeInfo->m_body,
+					m_targetShapeInfo->m_body,
+					shapeKey,
+					m_collector);
+			}
+		}
+
+		__forceinline void processSimdTreeLeaves(const hkIntVector& leaves, int count)
+		{
+			switch (count)
+			{
+			case 4:
+				processSimdTreeLeaf(leaves.getU32<3>());
+			case 3:
+				processSimdTreeLeaf(leaves.getU32<2>());
+			case 2:
+				processSimdTreeLeaf(leaves.getU32<1>());
+			case 1:
+				processSimdTreeLeaf(leaves.getU32<0>());
+			default:
+				break;
+			}
+		}
+	};
+}
+
 namespace hkcdSimdTreeUtils
 {
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
+	__forceinline hkVector4fComparison overlaps_aabb_1v4(const hkcdSimdTree::TransposedAabb& a, const hkcdFourAabb& b)
 	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
+		hkVector4fComparison x, y, z, xy, xyz;
+		x.setAnd(a.m_lx.lessEqual(b.m_hx), a.m_hx.greaterEqual(b.m_lx));
+		y.setAnd(a.m_ly.lessEqual(b.m_hy), a.m_hy.greaterEqual(b.m_ly));
+		z.setAnd(a.m_lz.lessEqual(b.m_hz), a.m_hz.greaterEqual(b.m_lz));
+		xy.setAnd(x, y);
+		xyz.setAnd(xy, z);
+		return xyz;
 	}
 
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
+	struct CompactAndCount_GenericSimd
+	{
+		static __forceinline int compactAndCount(const hkVector4fComparison& mask, const hkIntVector& vals, hkIntVector* __restrict valsOut)
+		{
+			hkVector4f keys = (*(const hkVector4f*)(g_vectorfConstants + HK_QUADREAL_8421));
+			keys.zeroIfFalse(mask);
+			hkVector4f sortedKeys;
+			hkVectorSort::sort<HK_SORT_DESCENDING>(keys, vals, &sortedKeys, valsOut);
+			return hkcdSimdTreeUtils_Tables_g_maskToBitCount[mask.getMask()];
+		}
+	};
+
+	template <typename COMPACT>
+	struct processA_leaves
+	{
+		template <typename QUERY>
+		static __forceinline void process(
+			const hkcdSimdTree::TransposedAabb& aabbT,
+			const hkcdSimdTree::Node* nodes,
+			const hkcdSimdTree::Node* node,
+			QUERY& query,
+			unsigned int* __restrict& stack)
+		{
+			hkIntVector data; data.load<4>(node->m_data);
+			hkIntVector dataMasked; dataMasked.setShiftLeft32<31>(data);
+			hkIntVector dataValues; dataValues.setShiftRight32<1>(data);
+			hkVector4fComparison internals = dataMasked.equalZeroS32();
+			hkVector4fComparison overlaps = overlaps_aabb_1v4(aabbT, *node);
+			hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
+			hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
+			hkIntVector internalData; int numInternals = COMPACT::compactAndCount(validInternals, dataValues, &internalData);
+			internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack); stack += numInternals;
+			hkIntVector leavesData; int numLeaves = COMPACT::compactAndCount(validLeaves, dataValues, &leavesData);
+			query.processSimdTreeLeaves(leavesData, numLeaves);
+		}
+	};
+
+	template <typename COMPACT, bool B0, bool B1, bool HAS_FLUSH, typename QUERY>
+	void aabbOverlaps_Internal(
+		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::Node* nodes,
+		QUERY& query,
+		const unsigned int* stack,
+		unsigned int* __restrict top);
 
 	template <>
-	unsigned int updateNmpAndPush<1>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
+	void aabbOverlaps_Internal<CompactAndCount_GenericSimd, true, false, false, hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >>(
+		const hkcdSimdTree::TransposedAabb& aabb,
+		const hkcdSimdTree::Node* nodes,
+		hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> >& query,
+		const unsigned int* stack,
+		unsigned int* __restrict top)
 	{
-		updateNmpImpl<15 ^ 1>(node, query, nmp);
-		if (1 & 1) { *stack++ = node->getChildData<0>(); }
-		if (1 & 2) { *stack++ = node->getChildData<1>(); }
-		if (1 & 4) { *stack++ = node->getChildData<2>(); }
-		if (1 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
+		size_t count = (size_t)(top - stack);
+		if (count != 0)
+		{
+			do
+			{
+				if (count >= 2)
+				{
+					const hkcdSimdTree::Node* node0 = &nodes[top[-2]];
+					const hkcdSimdTree::Node* node1 = &nodes[top[-1]];
+					top -= 2;
+					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, node0, query, top);
+					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, node1, query, top);
+				}
+				else
+				{
+					--top;
+					processA_leaves<CompactAndCount_GenericSimd>::process(aabb, nodes, &nodes[*top], query, top);
+				}
+				count = (size_t)(top - stack);
+			}
+			while (count != 0);
+		}
 	}
 }
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_1
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_CompactAndCount_GenericSimd_hknpExternMeshShapeInternals_hkArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x14168ae00
+// @f4 0x14167dbc0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_2 {
-// src: PC_PDB_2019 0x14168ae00
+namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hknpExternMeshShapeInternals_hknpCollisionQueryCollector {
+// src: PC_PDB_2019 0x14167dbc0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+extern "C" {
+	extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+	extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
+}
+
+struct hkVectorSort
+{
+	template <hkMathSortDir ORDER>
+	static __forceinline hkVector4Comparison vectorCompareT(const hkVector4& a, const hkVector4& b)
+	{
+		return (ORDER == HK_SORT_ASCENDING) ? a.less(b) : b.less(a);
+	}
+
+	template <hkMathSortDir ORDER, typename KEYS, typename VALUES>
+	static __forceinline void sort(const KEYS& keysIn, const VALUES& valuesIn, KEYS* __restrict keysOut, VALUES* __restrict valuesOut)
+	{
+		KEYS k = keysIn;
+		VALUES v = valuesIn;
+		{
+			KEYS yxwz_k; yxwz_k.template setPermutation<hkVectorPermutation::YXWZ>(k);
+			VALUES yxwz_v; yxwz_v.template setPermutation<hkVectorPermutation::YXWZ>(v);
+			KEYS yyww; yyww.template setPermutation<hkVectorPermutation::YYWW>(k);
+			KEYS xxzz; xxzz.template setPermutation<hkVectorPermutation::XXZZ>(k);
+			hkVector4Comparison c = vectorCompareT<ORDER>(yyww, xxzz);
+			k.setSelect(c, yxwz_k, k);
+			v.setSelect(c, yxwz_v, v);
+		}
+		{
+			KEYS zwxy_k; zwxy_k.template setPermutation<hkVectorPermutation::ZWXY>(k);
+			VALUES zwxy_v; zwxy_v.template setPermutation<hkVectorPermutation::ZWXY>(v);
+			KEYS zwzw; zwzw.template setPermutation<hkVectorPermutation::ZWZW>(k);
+			KEYS xyxy; xyxy.template setPermutation<hkVectorPermutation::XYXY>(k);
+			hkVector4Comparison c = vectorCompareT<ORDER>(zwzw, xyxy);
+			k.setSelect(c, zwxy_k, k);
+			v.setSelect(c, zwxy_v, v);
+		}
+		{
+			KEYS xzyw_k; xzyw_k.template setPermutation<hkVectorPermutation::XZYW>(k);
+			VALUES xzyw_v; xzyw_v.template setPermutation<hkVectorPermutation::XZYW>(v);
+			KEYS xzzw; xzzw.template setPermutation<hkVectorPermutation::XZZW>(k);
+			KEYS xyyw; xyyw.template setPermutation<hkVectorPermutation::XYYW>(k);
+			hkVector4Comparison c = vectorCompareT<ORDER>(xzzw, xyyw);
+			k.setSelect(c, xzyw_k, k);
+			v.setSelect(c, xzyw_v, v);
+		}
+		*keysOut = k;
+		*valuesOut = v;
+	}
+};
 
 struct hkcdFourAabb
 {
@@ -168,1388 +574,401 @@ struct hkcdSimdTree : hkBaseObject
 	struct Node : hkcdFourAabb
 	{
 		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
 	};
 	struct TransposedAabb : hkcdFourAabb {};
 	hkArray<Node, hkContainerHeapAllocator> m_nodes;
 };
 
-namespace hkcdSimdTreeUtils
+struct hknpCollisionQueryType
 {
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
+	enum Enum
 	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
+		AABB_QUERY = 5
+	};
+};
 
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
+struct hknpBodyId
+{
+	hkUint32 m_serialAndIndex;
+	__forceinline hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
+};
 
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
+class hknpBody
+{
+public:
+	unsigned char _pad0[0x60];
+	hknpBodyId m_id;
+	__forceinline hknpBodyId getId() const { return m_id; }
+};
 
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
+class hknpShape;
 
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
+struct hknpQueryFilterData
+{
+	hkUint16 m_materialId;
+	hkUint32 m_collisionFilterInfo;
+	hkUint64 m_userData;
 
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
+	__forceinline hknpQueryFilterData()
+		: m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0)
+	{}
 
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
+	__forceinline hknpQueryFilterData& operator=(const hknpQueryFilterData& other)
+	{
+		m_materialId = other.m_materialId;
+		m_collisionFilterInfo = other.m_collisionFilterInfo;
+		m_userData = other.m_userData;
+		return *this;
+	}
+};
 
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
+struct hknpShapeKeyPath
+{
+	hkUint32 m_key;
+	int m_size;
 
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
+	__forceinline hkUint32 append(hkUint32 subKey, int numBits) const
+	{
+		int newSize = numBits + m_size;
+		hkUint32 parent = m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size];
+		hkUint32 shifted = ((subKey + 1) << (sizeof(hkUint32) * 8 - newSize)) - 1;
+		return parent | shifted;
+	}
+};
 
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
+struct hknpShapeQueryInfo
+{
+	const hknpBody* m_body;
+	const hknpShape* m_rootShape;
+	const hknpShape* m_parentShape;
+	hknpShapeKeyPath m_shapeKeyPath;
+};
 
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
+class hknpShapeTagCodec
+{
+public:
+	virtual ~hknpShapeTagCodec();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void pad3();
+	virtual void pad4();
+	virtual void decode(
+		hkUint16 shapeTag,
+		hknpCollisionQueryType::Enum queryType,
+		const hknpBody* body,
+		const hknpShape* rootShape,
+		const hknpShape* parentShape,
+		hkUint32 shapeKey,
+		const hknpShape* childShape,
+		hknpQueryFilterData* filterDataOut) const;
+};
 
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
+class hknpCollisionFilter
+{
+public:
+	struct FilterInput
+	{
+		hknpQueryFilterData m_filterData;
+		const hknpBody* m_body;
+		const hknpShape* m_rootShape;
+		const hknpShape* m_parentShape;
+		hkUint32 m_shapeKey;
+		const hknpShape* m_shape;
+	};
 
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
+	virtual ~hknpCollisionFilter();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void pad3();
+	virtual void pad4();
+	virtual bool isCollisionEnabled(
+		hknpCollisionQueryType::Enum queryType,
+		bool isNew,
+		const FilterInput& inputA,
+		const FilterInput& inputB) const;
+};
 
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
+struct hknpCollisionQueryContext
+{
+	void* m_pad0;
+	const hknpShapeTagCodec* m_shapeTagCodec;
+};
 
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
+struct hknpAabbQuery
+{
+	const hknpCollisionFilter* m_filter;
+	hknpQueryFilterData m_filterData;
+};
 
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
+class hknpExternMeshShapeGeometry
+{
+public:
+	virtual ~hknpExternMeshShapeGeometry();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void pad3();
+	virtual void pad4();
+	virtual void pad5();
+	virtual hkUint16 getShapeTag(hkUint32 leafKey) const;
+};
 
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
+class hknpExternMeshShape
+{
+public:
+	unsigned char _pad0[0x12];
+	hkUint8 m_numShapeKeyBits;
+	unsigned char _pad1[0x60 - 0x13];
+	const hknpExternMeshShapeGeometry* m_geometry;
+};
+
+struct hknpCollisionResult
+{
+	struct BodyInfo
+	{
+		hknpBodyId m_bodyId;
+		hkUint16 m_shapeMaterialId;
+		hkUint32 m_shapeKey;
+		hkUint32 m_shapeCollisionFilterInfo;
+		hkUint64 m_shapeUserData;
+	};
+
+	hkVector4f m_position;
+	hkVector4f m_normal;
+	hkReal m_fraction;
+	BodyInfo m_queryBodyInfo;
+	BodyInfo m_hitBodyInfo;
+	hknpCollisionQueryType::Enum m_queryType;
+	int m_hitStatus;
+
+	__forceinline hknpCollisionResult()
+	{
+		m_position.setZero();
+		m_normal.setZero();
+		m_fraction = 3.40282e38f;
+		m_queryBodyInfo.m_shapeKey = 0xffffffffu;
+		m_queryBodyInfo.m_shapeMaterialId = 0xffff;
+		m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+		m_queryBodyInfo.m_shapeUserData = 0;
+		m_hitBodyInfo.m_shapeMaterialId = 0xffff;
+		m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+		m_hitBodyInfo.m_shapeUserData = 0;
+		m_queryType = hknpCollisionQueryType::AABB_QUERY;
+		m_hitStatus = 0;
+	}
+};
+
+class hknpCollisionQueryCollector
+{
+public:
+	virtual ~hknpCollisionQueryCollector();
+	virtual void pad1();
+	virtual void pad2();
+	virtual void addHit(const hknpCollisionResult& hit);
+};
+
+struct hknpAabbQueryUtil
+{
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		hkArray<unsigned int, hkContainerHeapAllocator>* collector)
+	{
+		collector->pushBack(shapeKey);
 	}
 
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpQueryFilterData& queryFilterData,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		const hknpQueryFilterData& targetFilterData,
+		hkArray<unsigned int, hkContainerHeapAllocator>* collector)
+	{
+		collector->pushBack(shapeKey);
+	}
+
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		hknpCollisionQueryCollector* collector)
+	{
+		hknpCollisionResult hit;
+		hit.m_queryBodyInfo.m_bodyId = queryBody ? queryBody->getId() : hknpBodyId();
+		hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->getId() : hknpBodyId();
+		hit.m_hitBodyInfo.m_shapeKey = shapeKey;
+		collector->addHit(hit);
+	}
+
+	static __forceinline void addHit(
+		const hknpBody* __restrict queryBody,
+		const hknpQueryFilterData& queryFilterData,
+		const hknpBody* __restrict targetBody,
+		hkUint32 shapeKey,
+		const hknpQueryFilterData& targetFilterData,
+		hknpCollisionQueryCollector* collector)
+	{
+		hknpCollisionResult hit;
+		hit.m_queryBodyInfo.m_bodyId = queryBody ? queryBody->getId() : hknpBodyId();
+		hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
+		hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;
+		hit.m_queryBodyInfo.m_shapeUserData = queryFilterData.m_userData;
+		hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->getId() : hknpBodyId();
+		hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+		hit.m_hitBodyInfo.m_shapeKey = shapeKey;
+		hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+		hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+		collector->addHit(hit);
+	}
+};
+
+namespace hknpExternMeshShapeInternals
+{
+	template <typename COLLECTOR>
+	struct AabbOverlaps
+	{
+		const hknpExternMeshShape* m_shape;
+		hknpCollisionQueryContext* m_queryContext;
+		const hknpAabbQuery* m_query;
+		const hknpShapeQueryInfo* m_queryShapeInfo;
+		const hknpShapeQueryInfo* m_targetShapeInfo;
+		const hknpShapeTagCodec* m_shapeTagCodec;
+		const hknpQueryFilterData* m_targetShapeFilterData;
+		COLLECTOR* m_collector;
+
+		__forceinline void processSimdTreeLeaf(hkUint32 leafKey)
+		{
+			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.append(leafKey, m_shape->m_numShapeKeyBits);
+			if (m_queryContext->m_shapeTagCodec != 0)
+			{
+				hknpQueryFilterData filterData = *m_targetShapeFilterData;
+				hkUint16 shapeTag = m_shape->m_geometry->getShapeTag(leafKey);
+				m_shapeTagCodec->decode(
+					shapeTag,
+					hknpCollisionQueryType::AABB_QUERY,
+					m_targetShapeInfo->m_body,
+					m_targetShapeInfo->m_rootShape,
+					reinterpret_cast<const hknpShape*>(m_shape),
+					shapeKey,
+					0,
+					&filterData);
+				if (m_query->m_filter != 0)
+				{
+					hknpCollisionFilter::FilterInput inputA;
+					inputA.m_filterData = m_query->m_filterData;
+					inputA.m_body = m_queryShapeInfo->m_body;
+					inputA.m_rootShape = m_queryShapeInfo->m_rootShape;
+					inputA.m_parentShape = m_queryShapeInfo->m_parentShape;
+					inputA.m_shapeKey = m_queryShapeInfo->m_shapeKeyPath.m_key;
+					inputA.m_shape = 0;
+
+					hknpCollisionFilter::FilterInput inputB;
+					inputB.m_filterData = filterData;
+					inputB.m_body = m_targetShapeInfo->m_body;
+					inputB.m_rootShape = m_targetShapeInfo->m_rootShape;
+					inputB.m_parentShape = reinterpret_cast<const hknpShape*>(m_shape);
+					inputB.m_shapeKey = shapeKey;
+					inputB.m_shape = 0;
+
+					if (!m_query->m_filter->isCollisionEnabled(hknpCollisionQueryType::AABB_QUERY, true, inputA, inputB))
+					{
+						return;
+					}
+				}
+				hknpAabbQueryUtil::addHit(
+					m_queryShapeInfo->m_body,
+					m_query->m_filterData,
+					m_targetShapeInfo->m_body,
+					shapeKey,
+					filterData,
+					m_collector);
+			}
+			else
+			{
+				const hknpBody* tBody = m_targetShapeInfo->m_body;
+				hknpAabbQueryUtil::addHit(m_queryShapeInfo->m_body, tBody, shapeKey, m_collector);
+			}
+		}
+
+		__forceinline void processSimdTreeLeaves(const hkIntVector& leaves, int count)
+		{
+			switch (count)
+			{
+			case 4:
+				processSimdTreeLeaf(leaves.getU32<3>());
+			case 3:
+				processSimdTreeLeaf(leaves.getU32<2>());
+			case 2:
+				processSimdTreeLeaf(leaves.getU32<1>());
+			case 1:
+				processSimdTreeLeaf(leaves.getU32<0>());
+			default:
+				break;
+			}
+		}
+	};
+}
+
+namespace hkcdSimdTreeUtils
+{
+	__forceinline hkVector4fComparison overlaps_aabb_1v4(const hkcdSimdTree::TransposedAabb& a, const hkcdFourAabb& b)
+	{
+		hkVector4fComparison x, y, z, xy, xyz;
+		x.setAnd(a.m_lx.lessEqual(b.m_hx), a.m_hx.greaterEqual(b.m_lx));
+		y.setAnd(a.m_ly.lessEqual(b.m_hy), a.m_hy.greaterEqual(b.m_ly));
+		z.setAnd(a.m_lz.lessEqual(b.m_hz), a.m_hz.greaterEqual(b.m_lz));
+		xy.setAnd(x, y);
+		xyz.setAnd(xy, z);
+		return xyz;
+	}
+
+	struct CompactAndCount_GenericSimd
+	{
+		static __forceinline int compactAndCount(const hkVector4fComparison& mask, const hkIntVector& vals, hkIntVector* __restrict valsOut)
+		{
+			hkVector4f keys = hkVector4f::getConstant<HK_QUADREAL_8421>();
+			keys.zeroIfFalse(mask);
+			hkVector4f sortedKeys;
+			hkVectorSort::sort<HK_SORT_DESCENDING>(keys, vals, &sortedKeys, valsOut);
+			return hkcdSimdTreeUtils_Tables_g_maskToBitCount[mask.getMask()];
+		}
+	};
+
+	template <typename COMPACT>
+	struct processA_leaves
+	{
+		template <typename QUERY>
+		static void process(
+			const hkcdSimdTree::TransposedAabb& aabbT,
+			const hkcdSimdTree::Node* nodes,
+			const hkcdSimdTree::Node* node,
+			QUERY& query,
+			unsigned int* __restrict& stack);
+	};
 
 	template <>
-	unsigned int updateNmpAndPush<2>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 2>(node, query, nmp);
-		if (2 & 1) { *stack++ = node->getChildData<0>(); }
-		if (2 & 2) { *stack++ = node->getChildData<1>(); }
-		if (2 & 4) { *stack++ = node->getChildData<2>(); }
-		if (2 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_2
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168b0b0
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_3 {
-// src: PC_PDB_2019 0x14168b0b0
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
 	template <>
-	unsigned int updateNmpAndPush<3>(
-		unsigned int*& stack,
+	void processA_leaves<CompactAndCount_GenericSimd>::process<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>>(
+		const hkcdSimdTree::TransposedAabb& aabbT,
+		const hkcdSimdTree::Node* nodes,
 		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
+		hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>& query,
+		unsigned int* __restrict& stack)
 	{
-		updateNmpImpl<15 ^ 3>(node, query, nmp);
-		if (3 & 1) { *stack++ = node->getChildData<0>(); }
-		if (3 & 2) { *stack++ = node->getChildData<1>(); }
-		if (3 & 4) { *stack++ = node->getChildData<2>(); }
-		if (3 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
+		hkIntVector data; data.load<4>(node->m_data);
+		hkIntVector dataMasked; dataMasked.setShiftLeft32<31>(data);
+		hkIntVector dataValues; dataValues.setShiftRight32<1>(data);
+		hkVector4fComparison internals = dataMasked.equalZeroS32();
+		hkVector4fComparison overlaps = overlaps_aabb_1v4(aabbT, *node);
+		hkVector4fComparison validInternals; validInternals.setAnd(overlaps, internals);
+		hkVector4fComparison validLeaves; validLeaves.setAndNot(overlaps, internals);
+		hkIntVector internalData; int numInternals = CompactAndCount_GenericSimd::compactAndCount(validInternals, dataValues, &internalData);
+		internalData.store<4, HK_IO_NATIVE_ALIGNED>(stack); stack += numInternals;
+		hkIntVector leavesData; int numLeaves = CompactAndCount_GenericSimd::compactAndCount(validLeaves, dataValues, &leavesData);
+		query.processSimdTreeLeaves(leavesData, numLeaves);
 	}
 }
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_3
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168b370
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_4 {
-// src: PC_PDB_2019 0x14168b370
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<4>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 4>(node, query, nmp);
-		if (4 & 1) { *stack++ = node->getChildData<0>(); }
-		if (4 & 2) { *stack++ = node->getChildData<1>(); }
-		if (4 & 4) { *stack++ = node->getChildData<2>(); }
-		if (4 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_4
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168b620
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_5 {
-// src: PC_PDB_2019 0x14168b620
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<5>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 5>(node, query, nmp);
-		if (5 & 1) { *stack++ = node->getChildData<0>(); }
-		if (5 & 2) { *stack++ = node->getChildData<1>(); }
-		if (5 & 4) { *stack++ = node->getChildData<2>(); }
-		if (5 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_5
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168b8e0
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_6 {
-// src: PC_PDB_2019 0x14168b8e0
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<6>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 6>(node, query, nmp);
-		if (6 & 1) { *stack++ = node->getChildData<0>(); }
-		if (6 & 2) { *stack++ = node->getChildData<1>(); }
-		if (6 & 4) { *stack++ = node->getChildData<2>(); }
-		if (6 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_6
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168bba0
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_7 {
-// src: PC_PDB_2019 0x14168bba0
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<7>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 7>(node, query, nmp);
-		if (7 & 1) { *stack++ = node->getChildData<0>(); }
-		if (7 & 2) { *stack++ = node->getChildData<1>(); }
-		if (7 & 4) { *stack++ = node->getChildData<2>(); }
-		if (7 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_7
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168be70
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_8 {
-// src: PC_PDB_2019 0x14168be70
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<8>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 8>(node, query, nmp);
-		if (8 & 1) { *stack++ = node->getChildData<0>(); }
-		if (8 & 2) { *stack++ = node->getChildData<1>(); }
-		if (8 & 4) { *stack++ = node->getChildData<2>(); }
-		if (8 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_8
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168c120
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_9 {
-// src: PC_PDB_2019 0x14168c120
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<9>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 9>(node, query, nmp);
-		if (9 & 1) { *stack++ = node->getChildData<0>(); }
-		if (9 & 2) { *stack++ = node->getChildData<1>(); }
-		if (9 & 4) { *stack++ = node->getChildData<2>(); }
-		if (9 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_9
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x14168c3e0
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_10 {
-// src: PC_PDB_2019 0x14168c3e0
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	unsigned int updateNmpAndPush(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp);
-
-	template <>
-	unsigned int updateNmpAndPush<10>(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ 10>(node, query, nmp);
-		if (10 & 1) { *stack++ = node->getChildData<0>(); }
-		if (10 & 2) { *stack++ = node->getChildData<1>(); }
-		if (10 & 4) { *stack++ = node->getChildData<2>(); }
-		if (10 & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush_10
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141697040
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_updateNmpAndPush {
-// src: PC_PDB_2019 0x141697040
-#define HK_DISABLE_MATH_CONSTRUCTORS
-
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpExternMeshShape
-
-struct hkcdFourAabb
-{
-	hkVector4f m_lx;
-	hkVector4f m_hx;
-	hkVector4f m_ly;
-	hkVector4f m_hy;
-	hkVector4f m_lz;
-	hkVector4f m_hz;
-};
-
-struct hkcdSimdTree : hkBaseObject
-{
-	struct Node : hkcdFourAabb
-	{
-		hkUint32 m_data[4];
-
-		template <int I>
-		__forceinline hkUint32 getChildData() const { return m_data[I]; }
-	};
-	struct TransposedAabb : hkcdFourAabb {};
-	hkArray<Node, hkContainerHeapAllocator> m_nodes;
-};
-
-namespace hkcdSimdTreeUtils
-{
-	template <int MASK>
-	__forceinline void updateNmpImpl(
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		if (MASK != 0)
-		{
-			hkVector4f dxMin; dxMin.setSub(node->m_lx, query->m_hx);
-			hkVector4f dxMax; dxMax.setSub(node->m_hx, query->m_lx);
-			hkVector4f dyMin; dyMin.setSub(node->m_ly, query->m_hy);
-			hkVector4f dyMax; dyMax.setSub(node->m_hy, query->m_ly);
-			hkVector4f dzMin; dzMin.setSub(node->m_lz, query->m_hz);
-			hkVector4f dzMax; dzMax.setSub(node->m_hz, query->m_lz);
-
-			const hkVector4f zero = hkVector4f::getZero();
-			hkVector4f dx; dx.setMin(zero, dxMax); dx.setMax(dx, dxMin);
-			hkVector4f dy; dy.setMin(zero, dyMax); dy.setMax(dy, dyMin);
-			hkVector4f dz; dz.setMin(zero, dzMax); dz.setMax(dz, dzMin);
-
-			hkVector4fComparison sx = dx.lessZero();
-			hkVector4fComparison sy = dy.lessZero();
-			hkVector4fComparison sz = dz.lessZero();
-
-			hkVector4f dx2; dx2.setMul(dx, dx);
-			hkVector4f dy2; dy2.setMul(dy, dy);
-			hkVector4f dz2; dz2.setMul(dz, dz);
-
-			hkVector4f posMax; posMax.setAll(hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-			hkVector4f negMax; negMax.setAll(-hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
-
-			hkVector4f infX; infX.setSelect(sx, negMax, posMax);
-			hkVector4f infY; infY.setSelect(sy, negMax, posMax);
-			hkVector4f infZ; infZ.setSelect(sz, negMax, posMax);
-
-			hkVector4f planeX; planeX.setSelect(sx, query->m_lx, query->m_hx); planeX.add(dx);
-			hkVector4f planeY; planeY.setSelect(sy, query->m_ly, query->m_hy); planeY.add(dy);
-			hkVector4f planeZ; planeZ.setSelect(sz, query->m_lz, query->m_hz); planeZ.add(dz);
-
-			hkVector4fComparison ignore; ignore.set<(hkVector4ComparisonMask::Mask)(~MASK & 15)>();
-
-			hkVector4fComparison notMaxX;
-			notMaxX.setOr(dx2.less(dy2), dx2.less(dz2));
-			notMaxX.setOr(notMaxX, ignore);
-
-			hkVector4fComparison notMaxY;
-			notMaxY.setOr(dy2.less(dx2), dy2.less(dz2));
-			notMaxY.setOr(notMaxY, ignore);
-
-			hkVector4fComparison notMaxZ;
-			notMaxZ.setOr(dz2.less(dx2), dz2.less(dy2));
-			notMaxZ.setOr(notMaxZ, ignore);
-
-			planeX.setSelect(notMaxX, infX, planeX);
-			planeY.setSelect(notMaxY, infY, planeY);
-			planeZ.setSelect(notMaxZ, infZ, planeZ);
-
-			hkVector4f p1X; p1X.setSelect(sx, posMax, negMax);
-			hkVector4f p1Y; p1Y.setSelect(sy, posMax, negMax);
-			hkVector4f p1Z; p1Z.setSelect(sz, posMax, negMax);
-
-			hkVector4f loX; loX.setMin(planeX, p1X);
-			hkVector4f loY; loY.setMin(planeY, p1Y);
-			hkVector4f loZ; loZ.setMin(planeZ, p1Z);
-
-			hkVector4f hiX; hiX.setMax(planeX, p1X);
-			hkVector4f hiY; hiY.setMax(planeY, p1Y);
-			hkVector4f hiZ; hiZ.setMax(planeZ, p1Z);
-
-			nmp->m_lx.setMax(loX, nmp->m_lx);
-			nmp->m_ly.setMax(loY, nmp->m_ly);
-			nmp->m_lz.setMax(loZ, nmp->m_lz);
-
-			nmp->m_hx.setMin(hiX, nmp->m_hx);
-			nmp->m_hy.setMin(hiY, nmp->m_hy);
-			nmp->m_hz.setMin(hiZ, nmp->m_hz);
-		}
-	}
-
-	template <int MASK>
-	__forceinline unsigned int updateNmpAndPushT(
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		updateNmpImpl<15 ^ MASK>(node, query, nmp);
-		if (MASK & 1) { *stack++ = node->getChildData<0>(); }
-		if (MASK & 2) { *stack++ = node->getChildData<1>(); }
-		if (MASK & 4) { *stack++ = node->getChildData<2>(); }
-		if (MASK & 8) { *stack++ = node->getChildData<3>(); }
-		return *--stack;
-	}
-
-	unsigned int updateNmpAndPush(
-		int mask,
-		unsigned int*& stack,
-		const hkcdSimdTree::Node* node,
-		const hkcdSimdTree::TransposedAabb* __restrict query,
-		hkcdSimdTree::TransposedAabb* __restrict nmp)
-	{
-		switch (mask & 0xf)
-		{
-		case 1: return updateNmpAndPushT<1>(stack, node, query, nmp);
-		case 2: return updateNmpAndPushT<2>(stack, node, query, nmp);
-		case 3: return updateNmpAndPushT<3>(stack, node, query, nmp);
-		case 4: return updateNmpAndPushT<4>(stack, node, query, nmp);
-		case 5: return updateNmpAndPushT<5>(stack, node, query, nmp);
-		case 6: return updateNmpAndPushT<6>(stack, node, query, nmp);
-		case 7: return updateNmpAndPushT<7>(stack, node, query, nmp);
-		case 8: return updateNmpAndPushT<8>(stack, node, query, nmp);
-		case 9: return updateNmpAndPushT<9>(stack, node, query, nmp);
-		case 10: return updateNmpAndPushT<10>(stack, node, query, nmp);
-		case 11: return updateNmpAndPushT<11>(stack, node, query, nmp);
-		case 12: return updateNmpAndPushT<12>(stack, node, query, nmp);
-		case 13: return updateNmpAndPushT<13>(stack, node, query, nmp);
-		case 14: return updateNmpAndPushT<14>(stack, node, query, nmp);
-		default: return updateNmpAndPushT<15>(stack, node, query, nmp);
-		}
-	}
-}
-}   // namespace ns_hkcdSimdTreeUtils_updateNmpAndPush
+}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hknpExternMeshShapeInternals_hknpCollisionQueryCollector
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

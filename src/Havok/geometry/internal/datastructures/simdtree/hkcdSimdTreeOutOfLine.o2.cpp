@@ -8,7 +8,7 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 // @f4 0x14184ffa0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_processA_leaves_process_PairwiseQueryWrapper_1 {
 // src: PC_PDB_2019 0x14184ffa0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -231,14 +231,14 @@ namespace hkcdSimdTreeUtils
 			const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, const hkcdSimdTree::Node*,
 			PairwiseQueryWrapper<true, BufferedQuery>&, unsigned int* __restrict&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_PairwiseQueryWrapper_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x1418502d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hkcdSimdTreeOutOfLine_2 {
+namespace ns_hkcdSimdTreeUtils_processA_leaves_process_PairwiseQueryWrapper_0 {
 // src: PC_PDB_2019 0x1418502d0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -461,14 +461,14 @@ namespace hkcdSimdTreeUtils
 			const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, const hkcdSimdTree::Node*,
 			PairwiseQueryWrapper<false, BufferedQuery>&, unsigned int* __restrict&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hkcdSimdTreeOutOfLine_2
+}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_PairwiseQueryWrapper_0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141850600
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hkcdSimdTreeOutOfLine_3 {
+namespace ns_hkcdSimdTreeUtils_processA_leaves_process_LeafCollectorQuery {
 // src: PC_PDB_2019 0x141850600
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -648,14 +648,14 @@ namespace hkcdSimdTreeUtils
 			const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, const hkcdSimdTree::Node*,
 			LeafCollectorQuery&, unsigned int* __restrict&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_hkcdSimdTreeOutOfLine_3
+}   // namespace ns_hkcdSimdTreeUtils_processA_leaves_process_LeafCollectorQuery
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141855220
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processAB_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_processAB_CompactAndCount_GenericSimd {
 // src: PC_PDB_2019 0x141855220
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1108,14 +1108,14 @@ namespace hkcdSimdTreeUtils
 			const hkcdSimdTree::Node*, const hkcdSimdTree::Node&, unsigned int* __restrict&,
 			const hkcdSimdTree::Node*, const hkcdSimdTree::Node&, unsigned int* __restrict&, BufferedQuery&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processAB_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_processAB_CompactAndCount_GenericSimd
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x14185fe20
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_1 {
 // src: PC_PDB_2019 0x14185fe20
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1437,14 +1437,14 @@ namespace hkcdSimdTreeUtils
 			unsigned int* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
 			const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_1
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x1418602a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_2 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_2 {
 // src: PC_PDB_2019 0x1418602a0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -1766,14 +1766,14 @@ namespace hkcdSimdTreeUtils
 			unsigned int* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
 			const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_2
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141860720
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_3 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_3 {
 // src: PC_PDB_2019 0x141860720
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -2095,14 +2095,14 @@ namespace hkcdSimdTreeUtils
 			unsigned int* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
 			const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_3
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_3
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
 
 // @f4 0x141860ba0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_4 {
+namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_0 {
 // src: PC_PDB_2019 0x141860ba0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -2424,6 +2424,6 @@ namespace hkcdSimdTreeUtils
 			unsigned int* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
 			const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
 }
-}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_4
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_CompactAndCount_GenericSimd_0
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

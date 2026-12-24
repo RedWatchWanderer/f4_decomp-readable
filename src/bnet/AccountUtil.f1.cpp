@@ -37,13 +37,13 @@ struct ConvertedSegment {
     explicit ConvertedSegment(const wchar_t* name) : first(nullptr), limit(nullptr), length(0) {
         local[0] = 0;
         last = first;
-        bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(name, bnet_impl_StringUtil_CodePointLength_wchar_t(name) + 1);
+        bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(name, bnet_impl_StringUtil_CodePointLength_wchar_t(name) + 1);
     }
     ~ConvertedSegment() {
         if (first) bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit - first ? first : local; }
-    void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(const wchar_t*, size_t);
+    void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(const wchar_t*, size_t);
 };
 namespace bnet
 {

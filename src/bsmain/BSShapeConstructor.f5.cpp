@@ -27,7 +27,7 @@ namespace ns_BSArrowConstructor_CreateTriangleData {
 class NiColorA;
 
 // src: PDB 1.10.155 (constants the shared map names: Head, NI_HALF_PI, DEG_90)
-extern const unsigned short Head_BSShapeConstructor[24];
+extern const unsigned short Head[24];
 extern const float NI_HALF_PI_BSShapeConstructor;
 extern const float DEG_90_BSShapeConstructor;
 
@@ -143,7 +143,7 @@ bool BSArrowConstructor::CreateTriangleData(BSScrapArray<NiPoint3>& arVertexArra
         arIndicesArray.Reserve(arIndicesArray.GetSize() + 24);
         for (unsigned int i = 0; i < 24; ++i)
         {
-            arIndicesArray.Add((unsigned short)(uiFirstVertex + Head_BSShapeConstructor[i]));
+            arIndicesArray.Add((unsigned short)(uiFirstVertex + Head[i]));
         }
 
         NiMatrix3 orientation;

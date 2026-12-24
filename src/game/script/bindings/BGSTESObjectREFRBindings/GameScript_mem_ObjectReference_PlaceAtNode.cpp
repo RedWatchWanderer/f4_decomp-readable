@@ -9,10 +9,10 @@ public:
   virtual void GetErrorMsg(BSFixedString &) const = 0;
 };
 }
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 struct ErrorText : BSFixedString {
-  ErrorText() { BSFixedString_ctor_void(this); }
+  ErrorText() { BSFixedString_ctor(this); }
   ~ErrorText() { BSFixedString_dtor(this); }
 };
 namespace BSScript {
@@ -49,7 +49,7 @@ class TESWorldSpace;
 extern class NiAVObject *BSUtilities_GetObjectByName(class NiAVObject *apScene, class BSFixedString const &aName,
                                        bool bTestScenegraph, bool abDefer);
 extern bool NiMatrix3_ToEulerAnglesXYZ(NiMatrix3 const *self, float &rfXAngle, float &rfYAngle, float &rfZAngle);
-extern short TESObjectREFR_GetCalcLevel_void(TESObjectREFR const *self);
+extern short TESObjectREFR_GetCalcLevel(TESObjectREFR const *self);
 extern class TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
 extern class TESObjectREFR *GameScript_PlaceAtMeHelper(class NiPoint3 const &aPos, class NiPoint3 const &aRot,
                                           class TESObjectCELL *apCell, class TESWorldSpace *apWorld,
@@ -58,8 +58,8 @@ extern class TESObjectREFR *GameScript_PlaceAtMeHelper(class NiPoint3 const &aPo
                                           bool abInitiallyDisable, bool abTransient,
                                           class TESObjectREFR *apAttachParent);
 extern char const *BSFixedString_QString(BSFixedString const *self);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
-extern void GameScript_LogFormError_BGSGameScriptUtils(class TESForm const *apObj, char const *apError, void *apVM,
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize, char const *apFormat, ...);
+extern void GameScript_LogFormError_TESForm(class TESForm const *apObj, char const *apError, void *apVM,
                           unsigned int aStackID, int aSeverity);
 
 #include <xmmintrin.h>
@@ -111,18 +111,18 @@ TESObjectREFR *mem_ObjectReference_PlaceAtNode(BSScript::IVirtualMachine *apVM, 
         if (count) {
           TESObjectCELL *cell = apSelf->pParentCell;
           result = GameScript_PlaceAtMeHelper(placepos, placerot, cell, TESObjectREFR_GetWorldSpace(apSelf), *object, count,
-                                 TESObjectREFR_GetCalcLevel_void(apSelf), forcePersist, initiallyDisable, transient,
+                                 TESObjectREFR_GetCalcLevel(apSelf), forcePersist, initiallyDisable, transient,
                                  attachParent ? apSelf : 0);
         }
       } else {
         char message[260];
         const char *name = BSFixedString_QString(&nodeName);
-        BSsprintf_char_u_int64_char(message, sizeof(message), "does not have a node named '%s'",
+        BSsprintf_char_uint64(message, sizeof(message), "does not have a node named '%s'",
                       name ? name : "<UNKNOWN>");
-        GameScript_LogFormError_BGSGameScriptUtils(apSelf, message, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, message, apVM, auiStackID, 2);
       }
     } else
-      GameScript_LogFormError_BGSGameScriptUtils(apSelf, "does not have any 3d and so cannot be placed at", apVM, auiStackID, 2);
+      GameScript_LogFormError_TESForm(apSelf, "does not have any 3d and so cannot be placed at", apVM, auiStackID, 2);
   }
   return result;
 }

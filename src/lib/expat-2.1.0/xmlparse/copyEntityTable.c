@@ -395,7 +395,7 @@ typedef enum XML_Error  Processor(XML_Parser parser,
                                          const char *end,
                                          const char **endPtr);
 int
-copyEntityTable_2(XML_Parser oldParser,
+copyEntityTable(XML_Parser oldParser,
                 HASH_TABLE *, STRING_POOL *, const HASH_TABLE *);
 NAMED *
 lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize);
@@ -403,9 +403,9 @@ static void
 hashTableIterInit(HASH_TABLE_ITER *, const HASH_TABLE *);
 static NAMED *  hashTableIterNext(HASH_TABLE_ITER *);
 const XML_Char * 
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s);
+poolCopyString(STRING_POOL *pool, const XML_Char *s);
 const XML_Char *
-poolCopyStringN_2(STRING_POOL *pool, const XML_Char *s, int n);
+poolCopyStringN(STRING_POOL *pool, const XML_Char *s, int n);
 struct XML_ParserStruct {
   void *m_userData;
   void *m_handlerArg;
@@ -518,15 +518,15 @@ hashTableIterNext(HASH_TABLE_ITER *iter)
   return NULL;
 }
 const XML_Char * 
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s)
+poolCopyString(STRING_POOL *pool, const XML_Char *s)
 ;
 const XML_Char *
-poolCopyStringN_2(STRING_POOL *pool, const XML_Char *s, int n)
+poolCopyStringN(STRING_POOL *pool, const XML_Char *s, int n)
 ;
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 int
-copyEntityTable_2(XML_Parser oldParser,
+copyEntityTable(XML_Parser oldParser,
                 HASH_TABLE *newTable,
                 STRING_POOL *newPool,
                 const HASH_TABLE *oldTable)
@@ -541,14 +541,14 @@ copyEntityTable_2(XML_Parser oldParser,
     const ENTITY *oldE = (ENTITY *)hashTableIterNext(&iter);
     if (!oldE)
       break;
-    name = poolCopyString_2(newPool, oldE->name);
+    name = poolCopyString(newPool, oldE->name);
     if (!name)
       return 0;
     newE = (ENTITY *)lookup_2(oldParser, newTable, name, sizeof(ENTITY));
     if (!newE)
       return 0;
     if (oldE->systemId) {
-      const XML_Char *tem = poolCopyString_2(newPool, oldE->systemId);
+      const XML_Char *tem = poolCopyString(newPool, oldE->systemId);
       if (!tem)
         return 0;
       newE->systemId = tem;
@@ -557,21 +557,21 @@ copyEntityTable_2(XML_Parser oldParser,
           newE->base = cachedNewBase;
         else {
           cachedOldBase = oldE->base;
-          tem = poolCopyString_2(newPool, cachedOldBase);
+          tem = poolCopyString(newPool, cachedOldBase);
           if (!tem)
             return 0;
           cachedNewBase = newE->base = tem;
         }
       }
       if (oldE->publicId) {
-        tem = poolCopyString_2(newPool, oldE->publicId);
+        tem = poolCopyString(newPool, oldE->publicId);
         if (!tem)
           return 0;
         newE->publicId = tem;
       }
     }
     else {
-      const XML_Char *tem = poolCopyStringN_2(newPool, oldE->textPtr,
+      const XML_Char *tem = poolCopyStringN(newPool, oldE->textPtr,
                                             oldE->textLen);
       if (!tem)
         return 0;
@@ -579,7 +579,7 @@ copyEntityTable_2(XML_Parser oldParser,
       newE->textLen = oldE->textLen;
     }
     if (oldE->notation) {
-      const XML_Char *tem = poolCopyString_2(newPool, oldE->notation);
+      const XML_Char *tem = poolCopyString(newPool, oldE->notation);
       if (!tem)
         return 0;
       newE->notation = tem;

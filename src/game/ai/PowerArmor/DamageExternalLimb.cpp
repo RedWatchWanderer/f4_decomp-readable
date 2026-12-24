@@ -200,7 +200,7 @@ namespace TESObjectREFR_Events
 void SendLimbCrippleEvent(const ActorValueInfo& arInfo, bool abCrippled, NiPointer<TESObjectREFR> aspRef, bool abFromSave);
 }
 
-extern TESForm* pDefaultUnarmedWeapon_2;   // the default unarmed weapon form
+extern TESForm* pDefaultUnarmedWeapon;   // the default unarmed weapon form
 
 namespace
 {
@@ -241,7 +241,7 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(haggressor, spaggressor);
         Actor* paggressor = spaggressor;
         BGSObjectInstance aggressorInstance(paggressor, 0);
-        BGSObjectInstance unarmedInstance(paggressor ? paggressor->GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon_2, 0));
+        BGSObjectInstance unarmedInstance(paggressor ? paggressor->GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, 0));
         TESForm* pweaponObject = rweapon.pObject;
         if (spaggressor)
         {

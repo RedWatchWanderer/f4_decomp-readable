@@ -71,10 +71,10 @@ struct BGSTopicSubtypeUnion
 };
 
 extern SubtypeData pTopicSubtypeData_0_eType[];
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 TESForm* TESForm_GetFormByNumericID(unsigned int id);
-TESTopicInfo* TESTopic_GetMatchingInfo_TESTopic(
+TESTopicInfo* TESTopic_GetMatchingInfo_TESTopicInfo(
     const TESTopic* topic,
     bool& dispositionFailure,
     TESObjectREFR* speaker,
@@ -107,14 +107,14 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
         TESTopic* topic = (TESTopic*)TESForm_GetFormByNumericID(self->uiSpecificTopicID);
         if (topic)
         {
-            result = TESTopic_GetMatchingInfo_TESTopic(topic, arbDispositionFailureOut, apSpeaker, apTalkTarget, false, nullptr, nullptr, nullptr);
+            result = TESTopic_GetMatchingInfo_TESTopicInfo(topic, arbDispositionFailureOut, apSpeaker, apTalkTarget, false, nullptr, nullptr, nullptr);
         }
     }
     else
     {
         int subtype = self->eGeneralTopicSubtype;
         int type = (subtype < 0x7d) ? pTopicSubtypeData_0_eType[subtype].type : 8;
-        result = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, type, subtype, apSpeaker, apTalkTarget, nullptr, nullptr, nullptr);
+        result = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, type, subtype, apSpeaker, apTalkTarget, nullptr, nullptr, nullptr);
     }
 
     return result;
@@ -249,7 +249,7 @@ struct Named
     virtual const char* GetName();
 };
 
-extern const char string_50[];
+extern const char str_s[];
 extern Entry pTopicSubtypeData[];
 
 Named* TESForm_GetFormByNumericID(uint32_t id);
@@ -267,7 +267,7 @@ int Reference::BGSTopicSubtypeUnion_GetDescription(BSString* out)
     if (kind == 0) {
         Named* object = TESForm_GetFormByNumericID(index);
         const char* name = object ? object->GetName() : "NONE";
-        return FormatBSString(out, string_50, name);
+        return FormatBSString(out, str_s, name);
     }
     return FormatBSString(out, "(%s)", pTopicSubtypeData[index].name);
 }
@@ -299,14 +299,14 @@ struct FormReference
     void BGSTopicSubtypeUnion_Load(LoadBuffer* buffer);
 };
 
-void TESFile_GetChunkData_void_u_int(LoadBuffer* buffer, void* destination, uint32_t size);
+void TESFile_GetChunkData_uint(LoadBuffer* buffer, void* destination, uint32_t size);
 void TESForm_AddCompileIndex(uint32_t* id, LoadBuffer* buffer);
 uint32_t TESTopic_GetDialogueSubtypeFrom4CC(uint32_t id);
 
 void FormReference::BGSTopicSubtypeUnion_Load(LoadBuffer* buffer)
 {
     SerializedReference record = {};
-    TESFile_GetChunkData_void_u_int(buffer, &record, sizeof(record));
+    TESFile_GetChunkData_uint(buffer, &record, sizeof(record));
     kind = record.kind;
     if (kind == 0)
     {
@@ -403,7 +403,7 @@ bool BGSTopicSubtypeUnion_Compare(const Handle* a, const Handle* b)
 // @f4 0x1405a1170
 namespace ns_BGSTopicSubtypeUnion_SaveGame {
 uint64_t BGSSaveGameBuffer_SaveDataEndian(uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-uint64_t BGSSaveGameBuffer_SaveFormID_u_int_u_int(uint64_t, uint32_t, uint32_t);
+uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
 
 uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t arg1, uint64_t arg2)
 {
@@ -411,7 +411,7 @@ uint64_t BGSTopicSubtypeUnion_SaveGame(uint64_t arg1, uint64_t arg2)
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg1);
     if (!(value2 != 0)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
-        return BGSSaveGameBuffer_SaveFormID_u_int_u_int(arg2, value3, 0);
+        return BGSSaveGameBuffer_SaveFormID(arg2, value3, 0);
     }
     const uint64_t callResult2 = BGSSaveGameBuffer_SaveDataEndian(arg2, arg1 + 0x4, 4, 4, 0);
     return callResult2;

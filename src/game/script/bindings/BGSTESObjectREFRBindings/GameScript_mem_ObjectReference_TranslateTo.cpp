@@ -16,7 +16,7 @@ class ExtraRefrPath;
 ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR*, ObjectRefHandle*);
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock*);
-void BSFixedString_ctor_void(BSFixedString*) throw(); // Q14: This constructor cannot throw.
+void BSFixedString_ctor(BSFixedString*) throw(); // Q14: This constructor cannot throw.
 void BSFixedString_dtor(BSFixedString*) throw(); // Q14: Interned string cleanup cannot throw.
 ExtraRefrPath* ExtraRefrPath_ctor(void*);
 void ExtraRefrPath_SetupTranslation(ExtraRefrPath*, const NiPoint3&, const NiPoint3&, const NiPoint3&,
@@ -130,7 +130,7 @@ namespace Internal
 class ErrorMessageString : public BSFixedString
 {
 public:
-    ErrorMessageString() { BSFixedString_ctor_void(this); }
+    ErrorMessageString() { BSFixedString_ctor(this); }
     ~ErrorMessageString() { BSFixedString_dtor(this); }
 };
 
@@ -171,7 +171,7 @@ inline NiRefObject* GetLoaded3D(const TESObjectREFR* object)
 }
 }
 
-extern const char string_1285[];
+extern const char str_Failed_to_setup_moving_reference_because[];
 extern const float DEG_TO_RAD_BGSTESObjectREFRBindings;
 
 namespace GameScript
@@ -223,7 +223,7 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
     else
     {
         {
-            BSScript::Internal::CachedErrorMessageImpl<const char*> message(string_1285);
+            BSScript::Internal::CachedErrorMessageImpl<const char*> message(str_Failed_to_setup_moving_reference_because);
             apVM->PostErrorToLogger(message, auiStackID, 2);
         }
         TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::kFailed);

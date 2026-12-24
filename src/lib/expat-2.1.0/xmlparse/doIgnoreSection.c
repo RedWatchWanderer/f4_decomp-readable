@@ -34,7 +34,7 @@ struct XML_ParserStruct
    int ps_parsing;
 };
 
-void reportDefault_2(XML_Parser parser, const ENCODING *enc, const char *start,
+void reportDefault(XML_Parser parser, const ENCODING *enc, const char *start,
     const char *end);
 
 XML_Error doIgnoreSection(XML_Parser parser, const ENCODING *enc,
@@ -66,7 +66,7 @@ XML_Error doIgnoreSection(XML_Parser parser, const ENCODING *enc,
    {
    case 42:
       if (parser->defaultHandler)
-         reportDefault_2(parser, enc, s, next);
+         reportDefault(parser, enc, s, next);
       *startPtr = next;
       *nextPtr = next;
       if (parser->ps_parsing == 2)

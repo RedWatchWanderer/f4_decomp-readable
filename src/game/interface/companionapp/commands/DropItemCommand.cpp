@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1409f7e40
-namespace ns_lambda_3917b636_operator_call_DropItemCommand {
+namespace ns_DropItemCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -20,24 +20,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_DropItemCommand(const RegistryKey* key, RegistryItem* const& item)
+bool DropItemCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_DropItemCommand
+}   // namespace ns_DropItemCommand_lambda_3917b636_operator_call
 
 // @f4 0x1409f7e90
-namespace ns_lambda_4b841932_operator_call_DropItemCommand {
+namespace ns_DropItemCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -49,24 +49,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_DropItemCommand(void* context, Entry** item)
+bool DropItemCommand_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_DropItemCommand
+}   // namespace ns_DropItemCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409f7ee0
 namespace ns_DropItemCommand_ctor {
@@ -82,10 +82,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1409f7ee0 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1409f7ee0() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class CommandBase_PipboyCommand_ctor
@@ -103,7 +103,7 @@ public:
     virtual void Dummy0();
     void* target;                   // 0x28
     uint32_t slot;                  // 0x30
-    BSTArray_1409f7ee0<void*> a;    // 0x38
+    LocalBSTArray<void*> a;    // 0x38
 };
 
 DropItemCommand::DropItemCommand() : target(0), slot(0)
@@ -191,11 +191,11 @@ void DropItemCommand::Init(Json::Value& arParams)
 
 // @f4 0x1409f8070
 namespace ns_DropItemCommand_DoValidate {
-struct MemoryManager_1409f8070;
-extern MemoryManager_1409f8070 MemoryManager_Instance_cbuffer;
+struct LocalMemoryManager;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager_1409f8070* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager_1409f8070* manager, size_t size, uint32_t alignment, bool aligned);
+void MemoryManager_UpdateInitState(LocalMemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(LocalMemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct CountTable;
 struct Registry;
@@ -211,8 +211,8 @@ struct Request {
     uint32_t required;         // 48
 };
 
-extern uint8_t* BSTSingletonSDMBase_pinstanceS_40;
-extern CountTable* BSTSingletonSDMBase_pinstanceS_49;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern CountTable* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 uint32_t PipboyInventoryData_QInventoryVersion(void* source);
 bool BGSInventoryInterface_IsValidHandle(uint32_t* formId);
@@ -222,9 +222,9 @@ void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32
 
 static __forceinline bool IsSatisfied(Request* request)
 {
-    if (request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_40 + 0x358) && BGSInventoryInterface_IsValidHandle(&request->formId)) {
+    if (request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358) && BGSInventoryInterface_IsValidHandle(&request->formId)) {
         uint32_t required = request->required;
-        Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, &request->formId);
+        Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, &request->formId);
         if (BGSInventoryItem_GetStackCount(entry) >= required)
             return true;
     }
@@ -287,7 +287,7 @@ void DropItemCommand_DoExecute(Object* apThis)
 }   // namespace ns_DropItemCommand_DoExecute
 
 // @f4 0x1409f81d0
-namespace ns_lambda_8ab60873_operator_call {
+namespace ns_DropItemCommand_lambda_8ab60873_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -301,24 +301,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_8ab60873_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool DropItemCommand_lambda_8ab60873_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_8ab60873_operator_call
+}   // namespace ns_DropItemCommand_lambda_8ab60873_operator_call
 
 // @f4 0x1409f8250
-namespace ns_lambda_fc25a7d9_operator_call {
+namespace ns_DropItemCommand_lambda_fc25a7d9_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -332,49 +332,49 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_fc25a7d9_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool DropItemCommand_lambda_fc25a7d9_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_fc25a7d9_operator_call
+}   // namespace ns_DropItemCommand_lambda_fc25a7d9_operator_call
 
 // @f4 0x1409f82e0
-namespace ns_lambda_2a03b3ae_operator_call {
+namespace ns_DropItemCommand_lambda_2a03b3ae_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2a03b3ae_operator_call(void*, void** handle)
+bool DropItemCommand_lambda_2a03b3ae_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2a03b3ae_operator_call
+}   // namespace ns_DropItemCommand_lambda_2a03b3ae_operator_call
 
 // @f4 0x1409f8300
-namespace ns_lambda_2a03b3ae_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_DropItemCommand_lambda_2a03b3ae_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_2a03b3ae_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool DropItemCommand_lambda_2a03b3ae_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_2a03b3ae_helper_func_cdecl
+}   // namespace ns_DropItemCommand_lambda_2a03b3ae_helper_func_cdecl
 
 // @f4 0x1409f8350
-namespace ns_lambda_686f5cde_operator_call {
+namespace ns_DropItemCommand_lambda_686f5cde_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -386,27 +386,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_686f5cde_operator_call(void* context, Entry** item)
+bool DropItemCommand_lambda_686f5cde_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_686f5cde_operator_call
+}   // namespace ns_DropItemCommand_lambda_686f5cde_operator_call
 
 // @f4 0x1409f83a0
-namespace ns_lambda_686f5cde_helper_func_cdecl {
+namespace ns_DropItemCommand_lambda_686f5cde_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -414,23 +414,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_686f5cde_helper_func_cdecl(ManagedObject* const& object)
+bool DropItemCommand_lambda_686f5cde_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_686f5cde_helper_func_cdecl
+}   // namespace ns_DropItemCommand_lambda_686f5cde_helper_func_cdecl
 
 // @f4 0x1409f8400
 namespace ns_DropItemCommand_dtor {
@@ -564,37 +564,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_DropItemCommand
 
 // @f4 0x142a75e20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand
 
 // @f4 0x142a75e30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand
 
 // @f4 0x142a75e40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand
 
 // @f4 0x142a75e50
 namespace ns_init_DEG_15_DropItemCommand {
@@ -622,11 +622,11 @@ void init_DEG_1_DropItemCommand()
 // @f4 0x142a75e90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand {
 extern unsigned char EmptyIdentifierSC_DropItemCommand[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DropItemCommand, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DropItemCommand, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DropItemCommand
 
@@ -718,12 +718,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -735,28 +735,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DropItemCommand
 
 // @f4 0x142bc72e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DropItemCommand
 
 // @f4 0x142bc72f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DropItemCommand
 
 // @f4 0x142bc7300
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DropItemCommand_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DropItemCommand

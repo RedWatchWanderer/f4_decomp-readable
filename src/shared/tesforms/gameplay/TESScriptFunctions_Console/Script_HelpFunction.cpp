@@ -19,7 +19,7 @@ struct FORM_ENUM_STRING {
     const char* formString;
     unsigned sortOrder;
 };
-extern FORM_ENUM_STRING formEnumString_2[];
+extern FORM_ENUM_STRING formEnumString[];
 
 struct FormSortFunc {
     int operator()(const TESForm* ap1, const TESForm* ap2) const
@@ -27,8 +27,8 @@ struct FormSortFunc {
         int result = 0;
         if (ap1) {
             if (ap2) {
-                unsigned a = formEnumString_2[ap1->cFormType].sortOrder;
-                unsigned b = formEnumString_2[ap2->cFormType].sortOrder;
+                unsigned a = formEnumString[ap1->cFormType].sortOrder;
+                unsigned b = formEnumString[ap2->cFormType].sortOrder;
                 if (a == b) {
                     result = _stricmp(ap1->GetFormEditorID(), ap2->GetFormEditorID());
                     if (result == 0) {
@@ -82,11 +82,11 @@ struct SCRIPT_FUNCTION {
     char pad20[0x30];
 };
 
-extern SCRIPT_FUNCTION scriptConsole_2[];
+extern SCRIPT_FUNCTION scriptConsole[];
 extern SCRIPT_FUNCTION scriptFunctions_2[];
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern const char string_50[], string_304[], string_305[];
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern const char str_s[], str_filters_0_all_1_functions_2_settings_3_g[], str_form_type_is_4_characters_and_is_ignored[];
 
 extern const char* BSstristr(const char* apString1, const char* apString2);
 extern ENUM_FORM_ID TESForm_GetFormTypeFromString(const char* apFormTypeString);
@@ -106,7 +106,7 @@ struct CellLookupImplBase {
     virtual void Target();
     virtual void DeleteThis(bool abDeallocate);
 };
-extern const void* std_Func_impl_vftable_17[];
+extern const void* std_Func_impl_vftable_lambda_bddc1f6b[];
 struct CellLookupImpl {
     const void* const* vtable;
     CellHelpLambda callee;
@@ -122,7 +122,7 @@ struct CellLookupFunction {
         std::allocator<CellLookupImpl> allocator;
         CellLookupImpl* ptr = allocator.allocate(1);
         new (ptr) CellLookupImpl;
-        ptr->vtable = std_Func_impl_vftable_17;
+        ptr->vtable = std_Func_impl_vftable_lambda_bddc1f6b;
         CellHelpLambda* fn = &ptr->callee;
         *fn = aCallee;
         impl = reinterpret_cast<CellLookupImplBase*>(ptr);
@@ -177,7 +177,7 @@ public:
 typedef FormMatchArray<TESForm*, BSTArrayHeapAllocator> FormArray;
 
 // The recursive call receives the same array base and stateless comparison object as the inline partition.
-extern void ArrayQuickSortRecursive_TESScriptFunctions_Console(FormArray& arArray, const FormSortFunc& arFunctor, unsigned aiLowIndex, unsigned aiHighIndex);
+extern void ArrayQuickSortRecursive_FormSortFunc(FormArray& arArray, const FormSortFunc& arFunctor, unsigned aiLowIndex, unsigned aiHighIndex);
 
 template <class T, class F, class A>
 inline unsigned ArrayPartitionRecursive(FormMatchArray<T, A>& arArray, const F& arFunctor, unsigned aiLowIndex, unsigned aiHighIndex)
@@ -212,9 +212,9 @@ inline void ArrayQuickSortRecursive(FormArray& arArray, const FormSortFunc& arFu
     if (aiLowIndex < aiHighIndex) {
         unsigned pivot = ArrayPartitionRecursive(arArray, arFunctor, aiLowIndex, aiHighIndex);
         if (pivot != 0)
-            ArrayQuickSortRecursive_TESScriptFunctions_Console(arArray, arFunctor, aiLowIndex, pivot - 1);
+            ArrayQuickSortRecursive_FormSortFunc(arArray, arFunctor, aiLowIndex, pivot - 1);
         if (pivot < arArray.QSize() - 1)
-            ArrayQuickSortRecursive_TESScriptFunctions_Console(arArray, arFunctor, pivot + 1, aiHighIndex);
+            ArrayQuickSortRecursive_FormSortFunc(arArray, arFunctor, pivot + 1, aiHighIndex);
     }
 }
 
@@ -293,28 +293,28 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
     ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                   helpSearchString, &ifilter, formTypeString);
     if (ifilter <= 1) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("----CONSOLE COMMANDS--------------------");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----CONSOLE COMMANDS--------------------");
         for (unsigned i = 0; i < 0x209; ++i) {
-            const SCRIPT_FUNCTION* func = &scriptConsole_2[i];
+            const SCRIPT_FUNCTION* func = &scriptConsole[i];
             if (!helpSearchString[0] || BSstristr(func->pHelpString, helpSearchString) ||
                 BSstristr(func->pFunctionName, helpSearchString) || BSstristr(func->pShortName, helpSearchString)) {
                 const char* help = func->pHelpString;
                 if (help && strlen(help)) {
                     const char* shortName = func->pShortName;
                     if (shortName && strlen(shortName))
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s (%s) -> %s", func->pFunctionName, shortName, help);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%s) -> %s", func->pFunctionName, shortName, help);
                     else
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s -> %s", func->pFunctionName, help);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s -> %s", func->pFunctionName, help);
                 } else {
                     const char* shortName = func->pShortName;
                     if (shortName && strlen(shortName))
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s (%s)", func->pFunctionName, shortName);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%s)", func->pFunctionName, shortName);
                     else
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_50, func->pFunctionName);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s, func->pFunctionName);
                 }
             }
         }
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("----SCRIPT FUNCTIONS--------------------");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----SCRIPT FUNCTIONS--------------------");
         for (unsigned i = 0; i < 0x332; ++i) {
             const SCRIPT_FUNCTION* func = &scriptFunctions_2[i];
             if (!helpSearchString[0] || BSstristr(func->pHelpString, helpSearchString) ||
@@ -323,28 +323,28 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 if (help && strlen(help)) {
                     const char* shortName = func->pShortName;
                     if (shortName && strlen(shortName))
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s (%s) -> %s", func->pFunctionName, shortName, help);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%s) -> %s", func->pFunctionName, shortName, help);
                     else
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s -> %s", func->pFunctionName, help);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s -> %s", func->pFunctionName, help);
                 } else {
                     const char* shortName = func->pShortName;
                     if (shortName && strlen(shortName))
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine("%s (%s)", func->pFunctionName, shortName);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s (%s)", func->pFunctionName, shortName);
                     else
-                        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_50, func->pFunctionName);
+                        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s, func->pFunctionName);
                 }
             }
         }
     }
     if (helpSearchString[0]) {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("----VIEWER STRINGS NOT AVAILABLE--------");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----VIEWER STRINGS NOT AVAILABLE--------");
         if (ifilter == 0 || ifilter == 3) {
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("----GLOBAL VARIABLES--------------------");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----GLOBAL VARIABLES--------------------");
             ShowGlobalHelp fn(helpSearchString);
-            TESDataHandler_ForEachFormOfType_ShowGlobalHelp(BSTSingletonSDMBase_pinstanceS_17, static_cast<ENUM_FORM_ID>(0xb), fn);
+            TESDataHandler_ForEachFormOfType_ShowGlobalHelp(BSTSingletonSDMBase_pinstanceS_TESDataHandler, static_cast<ENUM_FORM_ID>(0xb), fn);
         }
         if (ifilter == 0 || ifilter == 4) {
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("----OTHER FORMS--------------------");
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("----OTHER FORMS--------------------");
             FormMap* forms = TESForm_pAllForms;
             FormMap::iterator it = forms->begin();
             FormMap::iterator itEnd = forms->end();
@@ -371,19 +371,19 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
             for (unsigned i = 0; i < matchesA.QSize(); ++i) {
                 TESForm* match = matchesA[i];
                 unsigned formID = match->iFormID;
-                const char* formString = formEnumString_2[match->cFormType].formString;
-                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_54;
+                const char* formString = formEnumString[match->cFormType].formString;
+                ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->PrintLine("%s: %s (%08X) '%s'", formString, match->GetFormEditorID(), formID, TESFullName_GetFullName_TESForm(match));
             }
             bool bheaderShown = false;
             if (formType == 0 || formType == 0x3f) {
                 CellLookupFunction fn(CellHelpLambda(helpSearchString, &bheaderShown));
-                TESDataHandler_RunCellEditorIDLookUp(BSTSingletonSDMBase_pinstanceS_17, fn, helpSearchString[0] != 0);
+                TESDataHandler_RunCellEditorIDLookUp(BSTSingletonSDMBase_pinstanceS_TESDataHandler, fn, helpSearchString[0] != 0);
             }
         }
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("usage: help <matchstring> <filter> <form type>");
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_304);
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_305);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("usage: help <matchstring> <filter> <form type>");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_filters_0_all_1_functions_2_settings_3_g);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_form_type_is_4_characters_and_is_ignored);
     }
     return true;
 }

@@ -93,7 +93,7 @@ struct LoadingWork
 };
 
 extern TES* tes_2;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 // The game reads this pointer again before every use, so it is declared volatile.
 extern LoadingWork* volatile pIOManager_2;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
@@ -125,7 +125,7 @@ bool mem_ObjectReference_IsTeleportAreaLoaded(BSScript::IVirtualMachine* apVM, u
             TES* tes = tes_2;
             if (cell->IsInterior())
             {
-                if (tes->IsCellLoaded(cell, false) && !BSTSingletonSDMBase_pinstanceS_14->IsFileQueuedForCell(cell, true))
+                if (tes->IsCellLoaded(cell, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(cell, true))
                 {
                     if (cell->HasLoadedCombinedObjects())
                     {

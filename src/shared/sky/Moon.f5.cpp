@@ -263,13 +263,13 @@ public:
 class AutoMemContext
 {
 public:
-    AutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS_2)
+    AutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
     ~AutoMemContext()
     {
-        etMemContextS_2 = uiOldContext;
+        etMemContextS = uiOldContext;
     }
 
 private:

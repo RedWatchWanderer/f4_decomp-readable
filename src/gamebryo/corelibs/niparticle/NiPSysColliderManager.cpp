@@ -285,14 +285,14 @@ bool NiPSysColliderManager_IsEqual(NiPSysColliderManager* self, NiPSysColliderMa
 
 // @f4 0x141c6d3d0
 namespace ns_NiPSysColliderManager_CreateObject {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext_141c6d3d0
 {
-    explicit ScopedMemoryContext_141c6d3d0(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_141c6d3d0() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_141c6d3d0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141c6d3d0() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -305,12 +305,12 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
-// Stand-in for NiPSysCollider base (src: RTTI); its constructor is NiPSysModifier_ctor_void.
-class NiPSysColliderManager_Base_NiPSysModifier_ctor_void
+// Stand-in for NiPSysCollider base (src: RTTI); its constructor is NiPSysModifier_ctor.
+class NiPSysColliderManager_Base_NiPSysModifier_ctor
 {
 public:
-    NiPSysColliderManager_Base_NiPSysModifier_ctor_void() throw();
-    virtual ~NiPSysColliderManager_Base_NiPSysModifier_ctor_void();
+    NiPSysColliderManager_Base_NiPSysModifier_ctor() throw();
+    virtual ~NiPSysColliderManager_Base_NiPSysModifier_ctor();
 
     char pad08[0x30 - 0x8];
 };
@@ -318,7 +318,7 @@ public:
 struct Ptr_141c6d3d0 { Ptr_141c6d3d0() throw() : p(0) {} void* p; };
 
 // src: RTTI (class name)
-class NiPSysColliderManager : public NiPSysColliderManager_Base_NiPSysModifier_ctor_void
+class NiPSysColliderManager : public NiPSysColliderManager_Base_NiPSysModifier_ctor
 {
 public:
     NiPSysColliderManager() throw();
@@ -328,7 +328,7 @@ public:
 };
 
 NiPSysColliderManager::NiPSysColliderManager() throw()
-    : NiPSysColliderManager_Base_NiPSysModifier_ctor_void()
+    : NiPSysColliderManager_Base_NiPSysModifier_ctor()
 {
 }
 
@@ -343,20 +343,20 @@ NiPSysColliderManager* NiPSysColliderManager_CreateObject()
 }   // namespace ns_NiPSysColliderManager_CreateObject
 
 // @f4 0x141c6d490
-namespace ns_NiPSysColliderManager_ctor_char_NiPSysCollider {
+namespace ns_NiPSysColliderManager_ctor_char {
 extern uint8_t NiPSysColliderManager_vftable[];
 uint64_t BSFixedString_ctor_char(uint64_t);
-void NiPSysModifier_ctor_BSFixedString_u_int(uint64_t, uint64_t, uint64_t);
+void NiPSysModifier_ctor_BSFixedString(uint64_t, uint64_t, uint64_t);
 void BSFixedString_dtor(uint64_t);
 
-uint64_t * NiPSysColliderManager_ctor_char_NiPSysCollider(uint64_t *argument1,uint64_t argument2,int64_t argument3)
+uint64_t * NiPSysColliderManager_ctor_char(uint64_t *argument1,uint64_t argument2,int64_t argument3)
 
 {
   uint64_t value1;
   uint8_t auStackX_8 [8];
 
   value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  NiPSysModifier_ctor_BSFixedString_u_int((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(5000));
+  NiPSysModifier_ctor_BSFixedString((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(5000));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   *argument1 = (uint64_t)NiPSysColliderManager_vftable;
   argument1[6] = argument3;
@@ -365,7 +365,7 @@ uint64_t * NiPSysColliderManager_ctor_char_NiPSysCollider(uint64_t *argument1,ui
   }
   return argument1;
 }
-}   // namespace ns_NiPSysColliderManager_ctor_char_NiPSysCollider
+}   // namespace ns_NiPSysColliderManager_ctor_char
 
 // @f4 0x141c6d4f0
 namespace ns_NiPSysColliderManager_Update {
@@ -602,7 +602,7 @@ uint64_t NiPSysColliderManager_ProcessClone(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_NiPSysColliderManager_ProcessClone
 
 // @f4 0x141c6d700
-namespace ns_NiPSysColliderManager_ctor_void {
+namespace ns_NiPSysColliderManager_ctor {
 struct Object
 {
 	void** pVtable;
@@ -610,16 +610,16 @@ struct Object
 	volatile unsigned __int64 uiValue;
 };
 extern void* NiPSysColliderManager_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
-Object* NiPSysColliderManager_ctor_void(Object* apThis)
+Object* NiPSysColliderManager_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysColliderManager_vftable;
 	apThis->uiValue = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysColliderManager_ctor_void
+}   // namespace ns_NiPSysColliderManager_ctor
 
 // @f4 0x141c6d730
 namespace ns_CreateNS_NiPSysColliderManager_Create {

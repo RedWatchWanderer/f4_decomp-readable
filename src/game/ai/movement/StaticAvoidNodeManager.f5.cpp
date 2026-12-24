@@ -55,15 +55,15 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_SetAt_StaticAvoidNodeManager(void *, Bucket *, unsigned, const BSNavmeshInfo *const &,
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(void *, Bucket *, unsigned, const BSNavmeshInfo *const &,
                           StaticAvoidNodeArray *const &, void *);
-extern void BSTScatterTableBase_Rehash_StaticAvoidNodeManager(void *);
-extern unsigned Find_StaticAvoidNodeManager(void *, const StaticAvoidNode &, unsigned, void *);
+extern void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(void *);
+extern unsigned Find_StaticAvoidNode(void *, const StaticAvoidNode &, unsigned, void *);
 extern float fNodeDistanceThresholdSC_uValue_str;
 inline bool NodeMap::find(const BSNavmeshInfo *key, StaticAvoidNodeArray *&value) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<size_t>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key), 0);
     Bucket *found = 0;
     if (entries) {
         Bucket *entry = &entries[hash & (capacity - 1)];
@@ -112,19 +112,19 @@ void StaticAvoidNodeManager::AddAvoidNode(BSPathingLocation &arLocation, float a
             parray = 0;
         cached = parray;
         unsigned crc;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, reinterpret_cast<size_t>(pinfo), 0);
+        BSCRC32_GenerateCRC_uint64(crc, reinterpret_cast<size_t>(pinfo), 0);
         const unsigned keyHash = crc;
         struct PreviousValueHandler {
         } handler;
-        while (!BSTScatterTableKernel_SetAt_StaticAvoidNodeManager(&map, map.entries, keyHash, storedKey, parray, &handler))
-            BSTScatterTableBase_Rehash_StaticAvoidNodeManager(&map);
+        while (!BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(&map, map.entries, keyHash, storedKey, parray, &handler))
+            BSTScatterTableBase_Rehash_StaticAvoidNodeArray(&map);
     }
     if (!cached)
         return;
     const NiPoint3 position(arLocation.position);
     const StaticAvoidNode newNode = {position, afRadius, auiFlags};
     float findPrevNode = fNodeDistanceThresholdSC_uValue_str * fNodeDistanceThresholdSC_uValue_str;
-    unsigned index = Find_StaticAvoidNodeManager(cached, newNode, 0, &findPrevNode);
+    unsigned index = Find_StaticAvoidNode(cached, newNode, 0, &findPrevNode);
     if (index == ~0u) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&cached->allocator);
         index = cached->nodes.AddUninitialized(functor, cached->allocator.capacity,

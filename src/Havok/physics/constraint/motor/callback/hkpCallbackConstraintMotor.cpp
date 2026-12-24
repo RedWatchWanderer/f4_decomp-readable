@@ -79,7 +79,7 @@ hkpConstraintMotor* hkpCallbackConstraintMotor::clone() const {
 }   // namespace ns_hkpCallbackConstraintMotor_clone
 
 // @f4 0x141f6fcb0
-namespace ns_hkpCallbackConstraintMotor_operator_new_u_int64 {
+namespace ns_hkpCallbackConstraintMotor_operator_new {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
 // code needs; offsets as in the x64 build.
@@ -158,8 +158,8 @@ public:
 };
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
-void* hkpCallbackConstraintMotor_operator_new_u_int64(hk_size_t nbytes)
+void* hkpCallbackConstraintMotor_operator_new(hk_size_t nbytes)
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
 }
-}   // namespace ns_hkpCallbackConstraintMotor_operator_new_u_int64
+}   // namespace ns_hkpCallbackConstraintMotor_operator_new

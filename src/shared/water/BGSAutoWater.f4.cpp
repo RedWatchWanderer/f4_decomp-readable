@@ -1,10 +1,14 @@
 // Functions of shared/water/BGSAutoWater in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
 
 // @f4 0x1407d1080
 namespace ns_BGSAutoWater_ctor {
@@ -115,13 +119,13 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -173,7 +177,7 @@ public:
 };
 
 class BGSAutoWater;
-extern BGSAutoWater* BSTSingletonSDMBase_pinstanceS_33; // pInstanceS
+extern BGSAutoWater* BSTSingletonSDMBase_pinstanceS_BGSAutoWater; // pInstanceS
 
 template<class T> struct BSTSingletonSDMOpStaticBuffer {};
 template<class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
@@ -181,7 +185,7 @@ template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {}
 template<class T, template<class> class Storage>
 struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > >
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_33 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BGSAutoWater = static_cast<T*>(this); }
 };
 
 class BSMultiBoundAABB;
@@ -216,13 +220,13 @@ BGSAutoWater::BGSAutoWater()
 namespace ns_BGSAutoWater_GeneratePlaceableWaterForCell {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
     uint32_t saved;
-    ScopedMemoryContext(uint32_t v) throw() { saved = etMemContextS_2; etMemContextS_2 = v; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t v) throw() { saved = etMemContextS; etMemContextS = v; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
 class NiObject
@@ -325,15 +329,15 @@ void BGSAutoWater::GeneratePlaceableWaterForCell(TESObjectCELL* apCell)
 
 // @f4 0x1407d19c0
 namespace ns_BGSAutoWater_GeneratePlaceableWater {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -363,7 +367,7 @@ public:
     float z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class NiRefObject
 {
@@ -899,7 +903,7 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
     pRef->kLocation.Set(fX, fY, fHeight);
 
     BSMultiBoundAABB* pAABB = new BSMultiBoundAABB;
-    pAABB->SetCenter(NiPoint3_ZERO_2);
+    pAABB->SetCenter(NiPoint3_ZERO);
     pAABB->kHalfExtents.x = 2048.0f;
     pAABB->kHalfExtents.y = 2048.0f;
     pAABB->kHalfExtents.z = 0.0f;
@@ -920,3 +924,55 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* apCell, NiAVObject* apW
 
 }
 }   // namespace ns_BGSAutoWater_GeneratePlaceableWater
+
+// @f4 0x1407d2b00
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_SubBound_CreateMultiBound {
+#define NIPOINT3_SPECIAL_MEMBERS
+extern const float real_3f000000;
+
+class BSMultiBoundShape : public NiObject
+{
+public:
+    BSMultiBoundShape();
+    enum BSMBCullResult : int;
+    BSMBCullResult kCullResult;
+};
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+public:
+    NiPoint3A(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; }
+};
+
+class BSMultiBoundAABB : public BSMultiBoundShape
+{
+public:
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 16, true); }
+    BSMultiBoundAABB(const NiPoint3& center, const NiPoint3& halfExtents)
+        : Center(center), HalfExtents(halfExtents) {}
+    NiPoint3A Center;
+    NiPoint3A HalfExtents;
+};
+
+namespace
+{
+struct SubBound
+{
+    float fMinX; // reasoned: center = (min + max) * k, half extent = (max - min) * k
+    float fMinY; // reasoned
+    float fMaxX; // reasoned
+    float fMaxY; // reasoned
+    BSMultiBoundAABB* CreateMultiBound(float afWaterHeight) const;
+};
+}
+
+// src: PC_PDB_2019 0x1407d2b00
+BSMultiBoundAABB* SubBound::CreateMultiBound(float afWaterHeight) const
+{
+    return new BSMultiBoundAABB(
+        NiPoint3((fMinX + fMaxX) * real_3f000000, (fMinY + fMaxY) * real_3f000000, afWaterHeight),
+        NiPoint3((fMaxX - fMinX) * real_3f000000, (fMaxY - fMinY) * real_3f000000, 0.0f));
+}
+}   // namespace ns_SubBound_CreateMultiBound
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

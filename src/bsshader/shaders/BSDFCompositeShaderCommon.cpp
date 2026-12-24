@@ -41,59 +41,59 @@ unsigned int GetSize(unsigned int auiIndex, unsigned int auiTechnique)
 
 // @f4 0x1428de7d0
 namespace ns_BSDFCompositeShaderSamplers_GetString {
-extern uint8_t string_3475[];
-extern uint8_t string_3481[];
-extern uint8_t string_3498[];
-extern uint8_t string_3549[];
-extern uint8_t string_3550[];
-extern uint8_t string_3556[];
-extern uint8_t string_3563[];
-extern uint8_t string_3564[];
-extern uint8_t string_3565[];
-extern uint8_t string_3566[];
-extern uint8_t string_3567[];
-extern uint8_t string_3568[];
-extern uint8_t string_3569[];
-extern uint8_t string_3570[];
-extern uint8_t string_3571[];
-extern uint8_t string_3572[];
+extern uint8_t str_DepthSampler[];
+extern uint8_t str_NormalSampler[];
+extern uint8_t str_BaseSampler[];
+extern uint8_t str_DiffuseAlbedoSpecPowSampler[];
+extern uint8_t str_AmbientMatIDSampler[];
+extern uint8_t str_Add_your_constant_to_BSDFLightShaderSamp[];
+extern uint8_t str_SSREnvSampler[];
+extern uint8_t str_EmitSampler[];
+extern uint8_t str_LightSampler[];
+extern uint8_t str_SpecSampler[];
+extern uint8_t str_EnvmapSampler[];
+extern uint8_t str_MainCopySampler[];
+extern uint8_t str_DecalNormalSampler[];
+extern uint8_t str_DecalSpecSampler[];
+extern uint8_t str_SSRSampler[];
+extern uint8_t str_SSRBlendSampler[];
 
 uint8_t * BSDFCompositeShaderSamplers_GetString(uint32_t argument1)
 
 {
   switch(argument1) {
   case 0:
-    return string_3549;
+    return str_DiffuseAlbedoSpecPowSampler;
   case 1:
-    return string_3481;
+    return str_NormalSampler;
   case 2:
-    return string_3563;
+    return str_SSREnvSampler;
   case 3:
-    return string_3550;
+    return str_AmbientMatIDSampler;
   case 4:
-    return string_3564;
+    return str_EmitSampler;
   case 5:
-    return string_3565;
+    return str_LightSampler;
   case 6:
-    return string_3566;
+    return str_SpecSampler;
   case 7:
-    return string_3475;
+    return str_DepthSampler;
   case 8:
-    return string_3567;
+    return str_EnvmapSampler;
   case 9:
-    return string_3498;
+    return str_BaseSampler;
   case 10:
-    return string_3568;
+    return str_MainCopySampler;
   case 0xb:
-    return string_3569;
+    return str_DecalNormalSampler;
   case 0xc:
-    return string_3570;
+    return str_DecalSpecSampler;
   case 0xd:
-    return string_3571;
+    return str_SSRSampler;
   case 0xe:
-    return string_3572;
+    return str_SSRBlendSampler;
   default:
-    return string_3556;
+    return str_Add_your_constant_to_BSDFLightShaderSamp;
   }
 }
 }   // namespace ns_BSDFCompositeShaderSamplers_GetString

@@ -90,14 +90,14 @@ struct RemovalArray : BSScrapArrayAllocator, BSTArrayBase {
     }
   }
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern bool bFixNavmeshInfosOnLoadSC_uValue_str, bINIGlobalNavMeshCheck_uValue_str;
 struct AutoMemContext {
   unsigned previous;
-  AutoMemContext(unsigned ctx) : previous(etMemContextS_2) {
-    etMemContextS_2 = ctx;
+  AutoMemContext(unsigned ctx) : previous(etMemContextS) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = previous; }
+  ~AutoMemContext() { etMemContextS = previous; }
 };
 class NavMeshInfoMap : public TESForm {
   char inheritedFormData[112];

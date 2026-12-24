@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 
 // @f4 0x14147fa60
-namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent_BSTEventSource_TESWaitStartEvent {
+namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::WaitEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptWaitEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
@@ -121,7 +121,7 @@ struct WaitStopArgumentsFunctor
     void* pHandler;
 };
 
-extern const void* std_Func_impl_vftable_156;   // the _Func_impl vtable of that lambda
+extern const void* std_Func_impl_vftable_lambda_4d6e63e2;   // the _Func_impl vtable of that lambda
 
 // std::_Callable_base / _Callable_obj: hold the stored functor.
 struct CallableBase
@@ -147,7 +147,7 @@ struct WaitStopArgumentsFuncImpl : FuncImplBase
 {
     WaitStopArgumentsFuncImpl(const WaitStopArgumentsFunctor& func,
         const BSTThreadScrapSTLAllocator<WaitStopArgumentsFuncImpl>& al = BSTThreadScrapSTLAllocator<WaitStopArgumentsFuncImpl>())
-        : FuncImplBase(&std_Func_impl_vftable_156), callee(func), allocator(al)
+        : FuncImplBase(&std_Func_impl_vftable_lambda_4d6e63e2), callee(func), allocator(al)
     {
     }
 
@@ -225,10 +225,10 @@ BSEventNotifyControl GameScript::WaitEventHandler::ProcessEvent(const TESWaitSta
     EventManager.Broadcast(*spVM, sOnPlayerWaitStartEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent_BSTEventSource_TESWaitStartEvent
+}   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStartEvent
 
 // @f4 0x14147fb50
-namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent_BSTEventSource_TESWaitStopEvent {
+namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::WaitEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptWaitEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
@@ -343,7 +343,7 @@ struct WaitStopArgumentsFunctor
     void* pHandler;
 };
 
-extern const void* std_Func_impl_vftable_157;   // the _Func_impl vtable of that lambda
+extern const void* std_Func_impl_vftable_lambda_4c3a9600;   // the _Func_impl vtable of that lambda
 
 // std::_Callable_base / _Callable_obj: hold the stored functor.
 struct CallableBase
@@ -369,7 +369,7 @@ struct WaitStopArgumentsFuncImpl : FuncImplBase
 {
     WaitStopArgumentsFuncImpl(const WaitStopArgumentsFunctor& func,
         const BSTThreadScrapSTLAllocator<WaitStopArgumentsFuncImpl>& al = BSTThreadScrapSTLAllocator<WaitStopArgumentsFuncImpl>())
-        : FuncImplBase(&std_Func_impl_vftable_157), callee(func), allocator(al)
+        : FuncImplBase(&std_Func_impl_vftable_lambda_4c3a9600), callee(func), allocator(al)
     {
     }
 
@@ -445,10 +445,10 @@ BSEventNotifyControl GameScript::WaitEventHandler::ProcessEvent(const TESWaitSto
     EventManager.Broadcast(*spVM, sOnPlayerWaitStopEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent_BSTEventSource_TESWaitStopEvent
+}   // namespace ns_GameScript_WaitEventHandler_ProcessEvent_TESWaitStopEvent
 
 // @f4 0x14147fd60
-namespace ns_lambda_4d6e63e2_operator_call {
+namespace ns_BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call {
 namespace BSScript
 {
 class TypeInfo
@@ -529,12 +529,12 @@ struct WaitPosition
 // <lambda_4d6e63e22afb2d37e36510106c6a6393>::operator() in BGSGameScriptWaitEventHandler.cpp
 struct WaitEventArgsFunctor
 {
-    bool lambda_4d6e63e2_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
+    bool BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 
     const WaitPosition& rPosition;
 };
 
-bool WaitEventArgsFunctor::lambda_4d6e63e2_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
+bool WaitEventArgsFunctor::BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
 {
     arArgs.SetSize(2);
     {
@@ -549,10 +549,10 @@ bool WaitEventArgsFunctor::lambda_4d6e63e2_operator_call(BSTArray<BSScript::Vari
     }
     return true;
 }
-}   // namespace ns_lambda_4d6e63e2_operator_call
+}   // namespace ns_BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operator_call
 
 // @f4 0x14147fea0
-namespace ns_lambda_4c3a9600_operator_call {
+namespace ns_BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call {
 class BSScrapArrayAllocator {
 public:
     void* pScrapHeap;
@@ -619,10 +619,10 @@ public:
 struct WaitEventPackLambda {
     const bool& rbValue;
 
-    bool lambda_4c3a9600_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
+    bool BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 };
 
-bool WaitEventPackLambda::lambda_4c3a9600_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
+bool WaitEventPackLambda::BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
 {
     arArgs.SetSize(1);
     bool bValue = rbValue;
@@ -631,4 +631,4 @@ bool WaitEventPackLambda::lambda_4c3a9600_operator_call(BSTArray<BSScript::Varia
     arArgs[0].Swap(var);
     return true;
 }
-}   // namespace ns_lambda_4c3a9600_operator_call
+}   // namespace ns_BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call

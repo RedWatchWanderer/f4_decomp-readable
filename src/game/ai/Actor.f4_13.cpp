@@ -11,13 +11,13 @@
 // @f4 0x140dbe530
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_Actor_ProcessEvent_Actor_6 {
+namespace ns_Actor_ProcessEvent_bhkNonSupportContactEvent {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
-  ActionEventName() throw() { BSFixedString_ctor_void(this); }
+  ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
@@ -228,6 +228,6 @@ Actor::ProcessEvent(const bhkNonSupportContactEvent &arEventC,
   actionData.DoIt();
   return kContinue;
 }
-}   // namespace ns_Actor_ProcessEvent_Actor_6
+}   // namespace ns_Actor_ProcessEvent_bhkNonSupportContactEvent
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

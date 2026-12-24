@@ -1,7 +1,139 @@
 // Functions of Havok/physics/physics/collide/shape/hknpShape in the original source (src: PDB 1.10.155).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include <intrin.h>
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+
+// @f4 0x1414d88a0
+namespace ns_hknpShape_convertVertexIdsToVertices {
+class hkcdVertex;
+class hkRefCountedProperties;
+
+class hkError {
+public:
+    static int messageError(int id, const char* msg, const char* file, int line);
+};
+
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+
+    int32_t memSizeAndFlags;
+    int32_t referenceCount;
+};
+
+class hknpShape : public hkReferencedObject {
+public:
+    virtual void convertVertexIdsToVertices(unsigned char const* ids, int numIds, hkcdVertex* verticesOut) const;
+
+    uint16_t m_flags;
+    uint8_t m_numShapeKeyBits;
+    uint8_t m_dispatchType;
+    float m_convexRadius;
+    uint64_t m_userData;
+    hkRefCountedProperties* m_properties;
+};
+
+class hkOstream {
+public:
+    virtual ~hkOstream();
+    hkOstream& operator<<(const char* text);
+
+    void* m_writer;
+    char* m_buffer;
+    int32_t m_bufferSize;
+    int32_t m_length;
+};
+
+class hkErrStream : public hkOstream {
+public:
+    hkErrStream(void* buffer, int size);
+    virtual ~hkErrStream();
+};
+
+// src: PC_PDB_2019 0x1414d88a0
+void hknpShape::convertVertexIdsToVertices(unsigned char const* ids, int numIds, hkcdVertex* verticesOut) const
+{
+    char assertBuf[512];
+    hkErrStream ostr(assertBuf, sizeof(assertBuf));
+    ostr << "Not implemented";
+    if (hkError::messageError(0x43342a57, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x42)) {
+        __debugbreak();
+    }
+}
+}   // namespace ns_hknpShape_convertVertexIdsToVertices
+
+// @f4 0x1414d8a60
+namespace ns_hknpShape_getSupportingFace {
+class hkOstream
+{
+public:
+    virtual ~hkOstream();
+    hkOstream& operator<<(const char* text);
+
+    char reserved[0x18];
+};
+
+class hkErrStream : public hkOstream
+{
+public:
+    hkErrStream(void* buf, int bufSize);
+    virtual ~hkErrStream();
+};
+
+class hkError
+{
+public:
+    static int messageError(int id, const char* description, const char* file, int line);
+};
+
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+namespace hkcdGsk {
+struct Cache
+{
+    uint8_t m_vertexIds[4];
+    uint8_t m_dimAb;
+};
+}
+
+class hknpShape
+{
+public:
+    virtual ~hknpShape();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual int getSupportingFace(const hkVector4f& direction, const hkVector4f& surfacePoint, const hkcdGsk::Cache* gskCache, bool useB, unsigned int prevFaceId, hkVector4f& planeOut, int& minAngleOut) const;
+};
+
+// src: PC_PDB_2019 0x1414d8a60
+int hknpShape::getSupportingFace(const hkVector4f& direction, const hkVector4f& surfacePoint, const hkcdGsk::Cache* gskCache, bool useB, unsigned int prevFaceId, hkVector4f& planeOut, int& minAngleOut) const
+{
+    char assertBuf[0x200];
+    hkErrStream ostr(assertBuf, sizeof(assertBuf));
+    ostr << "Not implemented";
+    if (hkError::messageError(0xa03840a, assertBuf, "Collide\\Shape\\hknpShape.cpp", 0x5a))
+        __debugbreak();
+    return 0;
+}
+}   // namespace ns_hknpShape_getSupportingFace
 
 // @f4 0x1414d8bb0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -419,8 +551,8 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
-extern const char string_1382[];
-extern const char string_1383[];
+extern const char str_Unhandled_query_shape_dispatch_type[];
+extern const char str_E_Projects_Institute_Havok_Source_Physic[];
 
 class hknpShapeUtil
 {
@@ -494,7 +626,7 @@ __forceinline int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape*
 	}
 	else
 	{
-		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << string_1382; if ( hkError::messageError(0xf034cdff, assertBuf, string_1383, 111) ) { __debugbreak();; } } else;
+		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << str_Unhandled_query_shape_dispatch_type; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
 		return 0;
 	}
 }
@@ -508,9 +640,107 @@ int hknpShape::getSignedDistanceContacts(const hknpCdBody& queryBody, float maxD
 }   // namespace ns_hknpShape_getSignedDistanceContacts
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
+// @f4 0x1414d93f0
+namespace ns_hknpShape_getShapeKeys {
+extern int hkError_messageError(int id, const char* description, const char* file, int line);
+extern void hkErrStream_ctor(void* stream, void* buf, int bufSize);
+extern void hkErrStream_dtor(void* stream);
+extern void* hkOstream_operator_shl_char_2(void* stream, const char* text);
+
+struct hkErrStream {
+    uint8_t data[0x20];
+    hkErrStream(void* buf, int bufSize) {
+        hkErrStream_ctor(this, buf, bufSize);
+    }
+    ~hkErrStream() {
+        hkErrStream_dtor(this);
+    }
+    hkErrStream& operator<<(const char* text) {
+        hkOstream_operator_shl_char_2(this, text);
+        return *this;
+    }
+};
+
+struct hknpShape {
+    struct GetShapeKeysConfig {};
+    // src: PC_PDB_2019 0x1414d93f0
+    virtual int getShapeKeys(
+        unsigned int* shapeKeysOut,
+        int capacity,
+        unsigned int previousKey,
+        const GetShapeKeysConfig& config) const;
+};
+
+int hknpShape::getShapeKeys(
+    unsigned int* shapeKeysOut,
+    int capacity,
+    unsigned int previousKey,
+    const GetShapeKeysConfig& config) const {
+    (void)shapeKeysOut;
+    (void)previousKey;
+    (void)config;
+    char buf[512];
+    hkErrStream stream(buf, sizeof(buf));
+    stream << "Not implemented";
+    if (hkError_messageError(static_cast<int>(0xafb26dedu), buf, "Collide\\Shape\\hknpShape.cpp", 0x7a)) {
+        __debugbreak();
+    }
+    return capacity;
+}
+}   // namespace ns_hknpShape_getShapeKeys
+
+// @f4 0x1414d9460
+namespace ns_hknpShape_getLeafShapes {
+// src: PC_PDB_2019 0x1414d9460
+
+struct hknpShapeCollector;
+
+class hkOstream
+{
+public:
+	virtual ~hkOstream();
+	hkOstream& operator<<(const char* str);
+};
+
+class hkErrStream : public hkOstream
+{
+public:
+	hkErrStream(void* buf, int bufSize);
+	virtual ~hkErrStream();
+
+	void* m_buf;
+	int m_bufSize;
+	int m_pad;
+	void* m_reserved;
+};
+
+struct hkError
+{
+	static int messageError(int msgId, const char* description, const char* file, int line);
+};
+
+class hknpShape
+{
+public:
+	virtual int getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const;
+};
+
+int hknpShape::getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const
+{
+	char assertBuf[512];
+	hkErrStream ostr(assertBuf, 512);
+	ostr << "Not implemented";
+	if (hkError::messageError(0x1d729a31, assertBuf, "Collide\\Shape\\hknpShape.cpp", 128))
+	{
+		__debugbreak();
+	}
+	return 0;
+}
+}   // namespace ns_hknpShape_getLeafShapes
+
 // @f4 0x1414d9990
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_hknpShape {
+namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Havok 2014.1 physics (hknpShape.cpp / hknpShapeUtil.inl): signed distance field contacts between this shape and a
@@ -924,8 +1154,8 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
-extern const char string_1382[];
-extern const char string_1383[];
+extern const char str_Unhandled_query_shape_dispatch_type[];
+extern const char str_E_Projects_Institute_Havok_Source_Physic[];
 
 class hknpShapeUtil
 {
@@ -999,16 +1229,16 @@ int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape* sdfShape, con
 	}
 	else
 	{
-		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << string_1382; if ( hkError::messageError(0xf034cdff, assertBuf, string_1383, 111) ) { __debugbreak();; } } else;
+		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << str_Unhandled_query_shape_dispatch_type; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
 		return 0;
 	}
 }
-}   // namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_hknpShape
+}   // namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1414da1a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_hknpShape_2 {
+namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_2 {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Havok 2014.1 physics (hknpShape.cpp / hknpShapeUtil.inl): signed distance field contacts between this shape and a
@@ -1422,8 +1652,8 @@ struct hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 };
 
 // "Unhandled query shape dispatch type" and the hknpShapeUtil.inl source path.
-extern const char string_1382[];
-extern const char string_1383[];
+extern const char str_Unhandled_query_shape_dispatch_type[];
+extern const char str_E_Projects_Institute_Havok_Source_Physic[];
 
 class hknpShapeUtil
 {
@@ -1496,7 +1726,7 @@ __forceinline int hknpShapeUtil::_getSignedDistanceContactsImpl(const hknpShape*
 	}
 	else
 	{
-		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << string_1382; if ( hkError::messageError(0xf034cdff, assertBuf, string_1383, 111) ) { __debugbreak();; } } else;
+		if(1) { char assertBuf[512]; hkErrStream ostr(assertBuf,sizeof(assertBuf)); ostr << str_Unhandled_query_shape_dispatch_type; if ( hkError::messageError(0xf034cdff, assertBuf, str_E_Projects_Institute_Havok_Source_Physic, 111) ) { __debugbreak();; } } else;
 		return 0;
 	}
 }
@@ -1507,5 +1737,5 @@ int hknpShapeUtil::getSignedDistanceContactsImpl(const hknpShape* sdfShape, cons
 {
 	return _getSignedDistanceContactsImpl(sdfShape, queryBody, maxDistance, vertexIdOffset, contactPointsOut);
 }
-}   // namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_hknpShape_2
+}   // namespace ns_hknpShapeUtil_getSignedDistanceContactsImpl_2
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

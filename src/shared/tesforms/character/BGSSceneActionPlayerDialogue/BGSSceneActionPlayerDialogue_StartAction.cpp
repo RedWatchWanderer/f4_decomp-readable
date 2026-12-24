@@ -566,7 +566,7 @@ extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
 // bchallengesent (src: PDB 1.10.155), the dialogue challenge flag: a .data global the shared map does not name, so it
 // is read through its address. Q14: file-local (static) in this unit: the game compares ePlayerInput before this
 // store, which VS2012 schedules only when the flag cannot alias *this (an extern flag keeps the store first).
-static bool bchallengesent_BGSSceneActionPlayerDialogue;
+static bool bchallengesent;
 
 // src: PC_PDB_2019 0x1405dcf60 (GetAliasedRef, its parameter aiAliasID); src: PDB 1.10.155 (class; the size, 0x2f0)
 class TESQuest
@@ -610,19 +610,19 @@ public:
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155),
 // which the game reads where the code calls QInstance().
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // fAICommentWaitingForPlayerInput (src: PDB 1.10.155), a float game setting: a .data global the shared map does not
 // name, so it is read through its address.
-extern SettingT<GameSettingCollection> fAICommentWaitingForPlayerInput_2;
+extern SettingT<GameSettingCollection> fAICommentWaitingForPlayerInput;
 
 // fAISwitchHeadtrackTargetTimerMin (src: PDB 1.10.155), a float game setting: a .data global the shared map does not
 // name, so it is read through its address.
-extern SettingT<GameSettingCollection> fAISwitchHeadtrackTargetTimerMin_2;
+extern SettingT<GameSettingCollection> fAISwitchHeadtrackTargetTimerMin;
 
 // fAISwitchHeadtrackTargetTimerMax (src: PDB 1.10.155), a float game setting: a .data global the shared map does not
 // name, so it is read through its address.
-extern SettingT<GameSettingCollection> fAISwitchHeadtrackTargetTimerMax_2;
+extern SettingT<GameSettingCollection> fAISwitchHeadtrackTargetTimerMax;
 
 // src: PC_PDB_2019 0x141b12de0 (Int, its parameters aMin and aMax)
 namespace BSRandom
@@ -714,7 +714,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
     iFlags &= 0xf9ffbfff;
     bActive = true;
 
-    bchallengesent_BGSSceneActionPlayerDialogue = false;
+    bchallengesent = false;
 
     if (ePlayerInput == SAPR_NONE)
         iFlags &= 0xfdffffff;
@@ -772,8 +772,8 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
 
                 if (!sphead)
                 {
-                    TESObjectREFR* pDialogueRef = BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue()
-                                                       ? BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue()
+                    TESObjectREFR* pDialogueRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue()
+                                                       ? BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue()
                                                        : static_cast<TESObjectREFR*>(spitem);
                     if (pDialogueRef)
                         sphead = pDialogueRef;
@@ -785,30 +785,30 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
 
                     Actor* pDialogueActor = sphead->cFormType == 'A' ? static_cast<Actor*>(sphead.getPtr()) : 0;
 
-                    if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+                    if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
                     {
                         if (pDialogueActor)
                             pDialogueActor->SetDialoguewithPlayer(true, false, 0);
                         else
-                            BSTSingletonSDMBase_pinstanceS_7->Initialize(sphead, true, 0, false);
+                            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->Initialize(sphead, true, 0, false);
                     }
-                    else if (BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue() != sphead)
+                    else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue() != sphead)
                     {
                         if (pDialogueActor && pDialogueActor->pCurrentProcess)
                             pDialogueActor->pCurrentProcess->SetTalkingtoPC(true);
-                        BSTSingletonSDMBase_pinstanceS_7->SetSpeaker(sphead);
+                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetSpeaker(sphead);
                         pPlayer_2->StartDialogueRotation(sphead, false);
-                        BSTSingletonSDMBase_pinstanceS_7->SetCanSkip(false);
+                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetCanSkip(false);
                     }
-                    else if (BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue() && !BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue()->IsTalking())
+                    else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue() && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue()->IsTalking())
                     {
-                        BSTSingletonSDMBase_pinstanceS_7->SetCanSkip(true);
+                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetCanSkip(true);
                     }
                 }
             }
             else
             {
-                pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput_2.Float());
+                pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
                 pPlayer_2->pCurrentProcess->SetScriptHeadTrackTarget(pPlayer_2, spref);
                 pProcess->SetScriptHeadTrackTarget(pActor, pPlayer_2);
                 pActor->SetSceneRotationHeadTrack(QFaceHeadTrackTarget(apParentScene));
@@ -825,7 +825,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                 else
                     pActor->SetDialogueItemTarget(hPlayer_2);
 
-                if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+                if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
                 {
                     bool bPlayerDialogueScene = apParentScene->pTemplateScene
                                                     ? apParentScene->pTemplateScene->QPlayerDialogueScene()
@@ -854,7 +854,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                             pActor->SetDialogueItemTarget(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(pHeadActor));
                         }
                         fHeadTrackChangeTimer =
-                            CombatFormulas::GetRandomBetween(fAISwitchHeadtrackTargetTimerMin_2.Float(), fAISwitchHeadtrackTargetTimerMax_2.Float());
+                            CombatFormulas::GetRandomBetween(fAISwitchHeadtrackTargetTimerMin.Float(), fAISwitchHeadtrackTargetTimerMax.Float());
                         if (!QFaceHeadTrackTarget(apParentScene))
                             apParentScene->bShouldNotRotateToTrack = true;
                     }
@@ -876,14 +876,14 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
 
         if (spref.getPtr() != TESObjectREFR_pPlayerRefr)
         {
-            if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
+            if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
             {
                 if (pActor)
                     pActor->SetDialoguewithPlayer(true, false, 0);
                 else
-                    BSTSingletonSDMBase_pinstanceS_7->Initialize(spref, true, 0, false);
+                    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->Initialize(spref, true, 0, false);
             }
-            else if (BSTSingletonSDMBase_pinstanceS_7->GetActorIsInDialogue() != spref)
+            else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue() != spref)
             {
                 if (pActor)
                     pActor->pCurrentProcess->SetTalkingtoPC(true);

@@ -123,11 +123,11 @@ struct QuickContainerCanOpen
 	FormTypeCalculation* pFormType;
 	RefCalculation* pRef;
 
-	bool lambda_7523a3a4_operator_call();
+	bool HUDQuickContainerDataModel_lambda_7523a3a4_operator_call();
 };
 
 // src: PC_PDB_2019 0x140a955f0
-bool QuickContainerCanOpen::lambda_7523a3a4_operator_call()
+bool QuickContainerCanOpen::HUDQuickContainerDataModel_lambda_7523a3a4_operator_call()
 {
 	bool bCanOpen = true;
 	switch ((*pFormType)())

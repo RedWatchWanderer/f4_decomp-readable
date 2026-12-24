@@ -214,7 +214,7 @@ public:
     InstanceData weaponData;   // 0x198
 };
 
-extern TESObjectWEAP* pDefaultUnarmedWeapon_2;   // the default unarmed weapon
+extern TESObjectWEAP* pDefaultUnarmedWeapon;   // the default unarmed weapon
 
 // src: PC_PDB_2019 (TESRace: the unarmed weapon at its offset)
 class TESRace : public TESForm
@@ -224,7 +224,7 @@ public:
     TESObjectWEAP* pUnarmedWeapon;   // 0x5f8
 
     // Q14: the race's unarmed weapon, or the default one
-    TESObjectWEAP* GetUnarmedWeapon() const { return pUnarmedWeapon ? pUnarmedWeapon : pDefaultUnarmedWeapon_2; }
+    TESObjectWEAP* GetUnarmedWeapon() const { return pUnarmedWeapon ? pUnarmedWeapon : pDefaultUnarmedWeapon; }
 };
 
 
@@ -952,7 +952,7 @@ public:
     bool PlayImpactDataSounds(ImpactSoundData& arData, const ImpactSoundDebugData& arDebugData);
 };
 
-extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_79;
+extern BGSImpactManager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 
 // src: PC_PDB_2019 (DamageImpactData: the hit's location, normal and velocity)
 struct DamageImpactData
@@ -1111,15 +1111,15 @@ public:
 
 extern NiPointer<PlayerCharacter> pPlayer;
 
-extern SettingT<GameSettingCollection> iActivatePickLength_2;   // the default melee reach
-extern SettingT<GameSettingCollection> fObjectHitWeaponReach_2;   // the melee reach of other weapon types
-extern SettingT<GameSettingCollection> fObjectHitH2HReach_2;   // the melee reach of hand to hand
-extern SettingT<GameSettingCollection> fObjectHitTwoHandReach_2;   // the melee reach of the two weapon types 5 and 6
-extern SettingT<GameSettingCollection> fWeaponClutterKnockMult_2;   // the impulse of a swing
-extern SettingT<GameSettingCollection> fWeaponClutterKnockMaxWeaponMass_2;   // the largest weapon mass of an impulse
-extern SettingT<GameSettingCollection> fWeaponClutterKnockMinClutterMass_2;   // the body mass that takes the full impulse
-extern SettingT<GameSettingCollection> fWeaponClutterKnockBipedScale_2;   // the impulse factor of the two layers
-extern SettingT<INISettingCollection> bDisableAllGore_2;    // no particles on actors
+extern SettingT<GameSettingCollection> iActivatePickLength;   // the default melee reach
+extern SettingT<GameSettingCollection> fObjectHitWeaponReach;   // the melee reach of other weapon types
+extern SettingT<GameSettingCollection> fObjectHitH2HReach;   // the melee reach of hand to hand
+extern SettingT<GameSettingCollection> fObjectHitTwoHandReach;   // the melee reach of the two weapon types 5 and 6
+extern SettingT<GameSettingCollection> fWeaponClutterKnockMult;   // the impulse of a swing
+extern SettingT<GameSettingCollection> fWeaponClutterKnockMaxWeaponMass;   // the largest weapon mass of an impulse
+extern SettingT<GameSettingCollection> fWeaponClutterKnockMinClutterMass;   // the body mass that takes the full impulse
+extern SettingT<GameSettingCollection> fWeaponClutterKnockBipedScale;   // the impulse factor of the two layers
+extern SettingT<INISettingCollection> bDisableAllGore;    // no particles on actors
 extern float appTimer_fDelta;
 extern unsigned __int64 customDecalLayerCollision_Actor_Combat;   // ObjectHit's static customDecalLayerCollision
 extern unsigned int S37_Actor_Combat;       // its guard
@@ -1194,20 +1194,20 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
       }
       item.pObject->IsBoundObject();
 
-      float fReach = static_cast<float>(iActivatePickLength_2.uValue.i);
+      float fReach = static_cast<float>(iActivatePickLength.uValue.i);
       if (hitData.Weapon.pObject)
       {
           switch (hitData.Weapon->weaponData.GetType())
           {
           case 0:
-              fReach = fObjectHitH2HReach_2.uValue.f;
+              fReach = fObjectHitH2HReach.uValue.f;
               break;
           case 5:
           case 6:
-              fReach = fObjectHitTwoHandReach_2.uValue.f;
+              fReach = fObjectHitTwoHandReach.uValue.f;
               break;
           default:
-              fReach = fObjectHitWeaponReach_2.uValue.f;
+              fReach = fObjectHitWeaponReach.uValue.f;
               break;
           }
       }
@@ -1274,16 +1274,16 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           bArmed = false;
                       float fMass = fWeight + 3.0f;
                       unsigned int uiMaterial = bhkUtilFunctions::GetMaterialForShape(body.m_shape, hitCollector.m_hit.m_hitBodyInfo.m_shapeKey);
-                      if (fMass >= fWeaponClutterKnockMaxWeaponMass_2.uValue.f)
-                          fMass = fWeaponClutterKnockMaxWeaponMass_2.uValue.f;
-                      AlignedPoint3A forceNI = Scale(Scale(direction, fWeaponClutterKnockMult_2.uValue.f), fMass);
+                      if (fMass >= fWeaponClutterKnockMaxWeaponMass.uValue.f)
+                          fMass = fWeaponClutterKnockMaxWeaponMass.uValue.f;
+                      AlignedPoint3A forceNI = Scale(Scale(direction, fWeaponClutterKnockMult.uValue.f), fMass);
 
                       float fBodyMass = pWorld->pWorld->getMotion(body.m_motionId).getMass().getReal();
-                      if (fBodyMass < fWeaponClutterKnockMinClutterMass_2.uValue.f)
-                          forceNI = Scale(forceNI, fBodyMass / fWeaponClutterKnockMinClutterMass_2.uValue.f);
+                      if (fBodyMass < fWeaponClutterKnockMinClutterMass.uValue.f)
+                          forceNI = Scale(forceNI, fBodyMass / fWeaponClutterKnockMinClutterMass.uValue.f);
                       unsigned int uiLayer = body.m_collisionFilterInfo & 0x7f;
                       if (uiLayer == 8 || uiLayer - 0x20 <= 1)
-                          forceNI = Scale(forceNI, fWeaponClutterKnockBipedScale_2.uValue.f);
+                          forceNI = Scale(forceNI, fWeaponClutterKnockBipedScale.uValue.f);
 
                       hkVector4f forceHK;
                       ToHavok(forceNI, forceHK);
@@ -1392,7 +1392,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                       {
                           bool bSpawn = bArmed;
                           if (bSpawn && spTarget && AsActor(spTarget))
-                              bSpawn = !bDisableAllGore_2.uValue.b;
+                              bSpawn = !bDisableAllGore.uValue.b;
                           if (bSpawn && pImpactData && pImpactData->Model.GetModel() && *pImpactData->Model.GetModel())
                           {
                               NiPoint3 orientation = static_cast<const NiPoint3&>(direction) - Scale(eyeDir, (direction.x * eyeDir.x + direction.y * eyeDir.y + direction.z * eyeDir.z));
@@ -1422,7 +1422,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
                           soundData.bSwapSounds = false;
                           soundData.pUnk30 = 0;
                           BGSImpactManager::ImpactSoundDebugData debugData;
-                          BSTSingletonSDMBase_pinstanceS_79->PlayImpactDataSounds(soundData, debugData);
+                          BSTSingletonSDMBase_pinstanceS_BGSImpactManager->PlayImpactDataSounds(soundData, debugData);
                       }
 
                       if (spTarget)

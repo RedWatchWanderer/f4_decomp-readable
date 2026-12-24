@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ee9be0
-namespace ns_hkbLayer_ctor_void {
+namespace ns_hkbLayer_ctor {
 struct Object;
 
 struct Object
@@ -33,7 +33,7 @@ struct Object
 
 extern unsigned char hkbLayer_vftable[];
 
-Object* hkbLayer_ctor_void(Object* apArg1)
+Object* hkbLayer_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m10 = 0;
@@ -51,7 +51,7 @@ Object* hkbLayer_ctor_void(Object* apArg1)
     (&apArg1->m5a)[0] = 0;
     return apArg1;
 }
-}   // namespace ns_hkbLayer_ctor_void
+}   // namespace ns_hkbLayer_ctor
 
 // @f4 0x141ee9e60
 namespace ns_hkbLayer_dtor {

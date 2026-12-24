@@ -32,9 +32,9 @@ void CryptLibrary_CryptLogger_Log(const char* apFormat, ...);   // the library's
 namespace CryptLibrary_ScopedBuffer_dtor {
 
 // One owned heap block: its data and its size.
-class ScopedBuffer_1425fb920 {
+class LocalScopedBuffer {
 public:
-    ~ScopedBuffer_1425fb920();
+    ~LocalScopedBuffer();
 
     unsigned char* pData;
     unsigned __int64 uiSize;
@@ -42,15 +42,15 @@ public:
 
 }   // namespace CryptLibrary_ScopedBuffer_dtor
 
-using CryptLibrary_ScopedBuffer_dtor::ScopedBuffer_1425fb920;
+using CryptLibrary_ScopedBuffer_dtor::LocalScopedBuffer;
 
 void CryptLibrary_ScopedBuffer_ctor(void* apBuffer);   // ScopedBuffer::ScopedBuffer
 namespace Cleanup {
 void CryptLibrary_ScopedBuffer_dtor(void* apBuffer);   // ScopedBuffer::~ScopedBuffer
 }
-bool CryptLibrary_ScopedBuffer_Allocate(ScopedBuffer_1425fb920* apBuffer, unsigned __int64 auiSize);   // ScopedBuffer::Allocate
-unsigned char* CryptLibrary_ScopedBuffer_Get(ScopedBuffer_1425fb920* apBuffer);                   // ScopedBuffer::GetData
-unsigned __int64 CryptLibrary_ScopedBuffer_Size(ScopedBuffer_1425fb920* apBuffer);                 // ScopedBuffer::GetSize
+bool CryptLibrary_ScopedBuffer_Allocate(LocalScopedBuffer* apBuffer, unsigned __int64 auiSize);   // ScopedBuffer::Allocate
+unsigned char* CryptLibrary_ScopedBuffer_Get(LocalScopedBuffer* apBuffer);                   // ScopedBuffer::GetData
+unsigned __int64 CryptLibrary_ScopedBuffer_Size(LocalScopedBuffer* apBuffer);                 // ScopedBuffer::GetSize
 void eh_vector_constructor_iterator(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apConstructor)(void*), void (*apDestructor)(void*));   // eh vector constructor iterator
 
 #define MAX_SCOPED_BUFFER_LIST 10
@@ -105,8 +105,8 @@ ECompressorErrorCode Compressor::Decompress(CompressorStream& arStream)
         return COMPRESSOR_OUT_OF_MEMORY;
     }
 
-    ScopedBuffer_1425fb920 kBufferList[MAX_SCOPED_BUFFER_LIST];
-    eh_vector_constructor_iterator(kBufferList, sizeof(ScopedBuffer_1425fb920), MAX_SCOPED_BUFFER_LIST, CryptLibrary_ScopedBuffer_ctor, Cleanup::CryptLibrary_ScopedBuffer_dtor);
+    LocalScopedBuffer kBufferList[MAX_SCOPED_BUFFER_LIST];
+    eh_vector_constructor_iterator(kBufferList, sizeof(LocalScopedBuffer), MAX_SCOPED_BUFFER_LIST, CryptLibrary_ScopedBuffer_ctor, Cleanup::CryptLibrary_ScopedBuffer_dtor);
     __nop();
     arStream.uiOutputSize = 0;
     unsigned int BufferListIndex = 0;
@@ -123,7 +123,7 @@ ECompressorErrorCode Compressor::Decompress(CompressorStream& arStream)
                     assert(BufferListIndex < MAX_SCOPED_BUFFER_LIST);
                     return COMPRESSOR_DECOMPRESS_ERROR;
                 }
-                ScopedBuffer_1425fb920* pScoped = &kBufferList[BufferListIndex];
+                LocalScopedBuffer* pScoped = &kBufferList[BufferListIndex];
                 if (!CryptLibrary_ScopedBuffer_Allocate(pScoped, uiProduced))
                     return COMPRESSOR_OUT_OF_MEMORY;
                 memcpy_s(CryptLibrary_ScopedBuffer_Get(pScoped), uiProduced, pBuffer, uiProduced);
@@ -143,7 +143,7 @@ ECompressorErrorCode Compressor::Decompress(CompressorStream& arStream)
     unsigned __int64 uiOffset = 0;
     unsigned __int64 uiLeft = BufferListIndex;
     if (BufferListIndex) {
-        ScopedBuffer_1425fb920* pScoped = kBufferList;
+        LocalScopedBuffer* pScoped = kBufferList;
         do {
             memcpy_s(arStream.pOutput + uiOffset, CryptLibrary_ScopedBuffer_Size(pScoped), CryptLibrary_ScopedBuffer_Get(pScoped), CryptLibrary_ScopedBuffer_Size(pScoped));
             uiOffset += CryptLibrary_ScopedBuffer_Size(pScoped);

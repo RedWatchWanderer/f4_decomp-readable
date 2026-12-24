@@ -33,7 +33,7 @@ template<class K,class V,template<class,class>class Table>class BSTHashMap:publi
     typedef BSTHashMapBase<BSTHashMapTraits<K,V,Table<K,V> > > Base;
 public:BSTHashMap(void* sentinel):Base(sentinel){}
 };
-extern unsigned int BSTScatterTableKernel_deadbeef_358,BSTScatterTableKernel_deadbeef_359;
+extern unsigned int BSTScatterTableKernel_deadbeef_BSInputDevice,BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern float fThumbstickRepeatLong_uValue_str,fThumbstickRepeatShort_uValue_str;
 class BSFixedStringCS;
 enum INPUT_DEVICE {UnknownDevice=-1,GamepadDevice=2};
@@ -44,7 +44,7 @@ public:
     INPUT_DEVICE eDeviceType;int _DeviceID;
     BSTHashMap<unsigned int,InputButton*,BSTDefaultScatterTable> DeviceButtons;
     BSTHashMap<BSFixedStringCS,unsigned int,BSTDefaultScatterTable> ButtonNameIDMap;
-    BSInputDevice():eDeviceType(UnknownDevice),_DeviceID(0),DeviceButtons(&BSTScatterTableKernel_deadbeef_358),ButtonNameIDMap(&BSTScatterTableKernel_deadbeef_359){}
+    BSInputDevice():eDeviceType(UnknownDevice),_DeviceID(0),DeviceButtons(&BSTScatterTableKernel_deadbeef_BSInputDevice),ButtonNameIDMap(&BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint){}
 };
 enum DIRECTION_VAL {NoDirection=0};
 class ThumbstickDirectionHandler {

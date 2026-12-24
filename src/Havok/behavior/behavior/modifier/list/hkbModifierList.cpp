@@ -179,7 +179,7 @@ namespace ns_hkbModifierList_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbModifierList_ctor_hkbModifierList(uint64_t, uint64_t);
+extern void hkbModifierList_ctor(uint64_t, uint64_t);
 
 void hkbModifierList_cloneNode(uint64_t argument1)
 {
@@ -190,7 +190,7 @@ void hkbModifierList_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbModifierList_ctor_hkbModifierList((uint64_t)(value1), (uint64_t)(argument1));
+  hkbModifierList_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbModifierList_cloneNode
@@ -412,7 +412,7 @@ struct Object
 };
 
 Object* hkbBehaviorGraph_getNodeClone(Context* context, void* element);
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 void hkStringPtr_dtor(void*);
 
 void hkbModifierList_modifySyncInfo(Arg1* arg1, Arg2* arg2, void* third)
@@ -431,7 +431,7 @@ void hkbModifierList_modifySyncInfo(Arg1* arg1, Arg2* arg2, void* third)
             continue;
 
         Local local;
-        hkStringPtr_ctor_void((void*)&local);
+        hkStringPtr_ctor((void*)&local);
 
         Context* checkContext = arg2->directContext ? arg2->directContext : arg2->inner->context;
         if (checkContext->flag1ae == 0 || object->unk68(arg2->inner, &local))

@@ -168,7 +168,7 @@ struct EquippedItemCollector {
   BSScrapArray<EquippedItem> *items;
 };
 
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool Actor_IsPathingComplete(Actor const *self);
 extern bool Actor_DidPathingFail(Actor const *self);
 extern bool ActorState_DoSetMoveMode(ActorState *self, unsigned short anMoveMode);
@@ -190,7 +190,7 @@ extern bool TESObjectREFR_SetMarkerUsed(TESObjectREFR *self, unsigned int aiMark
 extern void BSFaceGenAnimationData_SetDead(BSFaceGenAnimationData *self, bool abDead, bool abInstant);
 extern int PackageLocation_GetLocType(PackageLocation const *self);
 extern void AIProcess_ForEachEquippedItem_lambda_18ba0da5(AIProcess *self, unsigned char aSlot, const EquippedItemCollector &arFunctor);
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern PlayerCharacter *pPlayer_2;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
 
@@ -223,7 +223,7 @@ static inline bool HasFlag21(ActorPackage *current) {
 // src: PC_PDB_2019 0x140e7f820
 void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage, bool abInterateindex,
                               int aemovemode) {
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(self);
   const float fradius = real_bf800000;
   if ((abNewpackage && !package->AtLocation(apActor, fradius)) ||
       (Actor_IsPathingComplete(apActor) && !package->AtLocation(apActor, fradius) && !Actor_DidPathingFail(apActor))) {
@@ -311,7 +311,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
       BSScrapArray<EquippedItem> itemArray;
       AIProcess_ForEachEquippedItem_lambda_18ba0da5(apActor->pCurrentProcess, 0x2b, EquippedItemCollector(itemArray));
       AIProcess_ForEachEquippedItem_lambda_18ba0da5(apActor->pCurrentProcess, 0x2c, EquippedItemCollector(itemArray));
-      ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_71, apActor, itemArray, false);
+      ActorEquipManager_UnequipItems(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apActor, itemArray, false);
     }
   }
     if (pref && TESObjectREFR_IsFurniture(pref)) {

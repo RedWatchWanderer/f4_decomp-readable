@@ -77,7 +77,7 @@ class TESFullName {
 public:
   static const char *GetFullName(const TESForm *) throw();
 };
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...) throw();
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...) throw();
 extern void TESObjectREFR_AddTemporaryInventoryItem(TESObjectREFR *, BGSInventoryItem &) throw();
 extern Actor *pPlayer_2;
 extern SettingT<GameSettingCollection> sActiveExplosiveDescription;
@@ -204,7 +204,7 @@ bool ContainerMenu::PlantExplosiveWeapon(
                                                  target, weapon)) {
         char pname[260];
         const char *prefix = sActiveExplosiveDescription.uValue.str;
-        BSsprintf_char_u_int64_char(pname, sizeof(pname), "%s %s", prefix,
+        BSsprintf_char_uint64(pname, sizeof(pname), "%s %s", prefix,
                       TESFullName::GetFullName(weapon));
         ExtraDataList *extra = new ExtraDataList;
         extra->SetOverrideName(pname);

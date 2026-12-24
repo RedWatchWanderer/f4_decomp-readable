@@ -91,23 +91,23 @@ private:
     void ReleaseWeakRef();
 };
 
-struct StringManager_142416b90 {
+struct StringManager {
     uint8_t pad00[0x208];
     ASStringManager* pManager;
 };
 
-struct VM_142416b90 {
+struct LocalVM {
     uint8_t pad00[0x10];
-    StringManager_142416b90* StringManagerRef;
+    StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
         return *StringManagerRef->pManager;
     }
 };
 
-struct Traits_142416b90 {
+struct LocalTraits {
     uint8_t pad00[0x80];
-    VM_142416b90* pVM;
+    LocalVM* pVM;
 };
 
 namespace Instances {
@@ -116,10 +116,10 @@ namespace fl_events {
 class Event {
 public:
     uint8_t pad00[0x28];
-    Traits_142416b90* pTraits;
+    LocalTraits* pTraits;
     uint8_t pad30[0x30];
 
-    VM_142416b90& GetVM() const {
+    LocalVM& GetVM() const {
         return *pTraits->pVM;
     }
 
@@ -139,7 +139,7 @@ public:
 // src: PC_PDB_2019 0x142416b90
 void GamePadAnalogEvent::toString(ASString& result) {
     Value res;
-    VM_142416b90& vm = GetVM();
+    LocalVM& vm = GetVM();
     Value params[] = {
         Value(vm.GetStringManager().CreateConstString("GamePadAnalogEvent")),
         Value(vm.GetStringManager().CreateConstString("type")),

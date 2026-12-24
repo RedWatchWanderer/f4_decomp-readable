@@ -44,23 +44,23 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_BSPathfindingPCH
 
 // @f4 0x142b3fda0
-namespace ns_init_std_num_put_id_BSPathfindingPCH {
-extern std::locale::id std_num_put_id;
-extern std::locale::id std_num_put_id_2;
+namespace ns_init_std_num_put_id_char_BSPathfindingPCH {
+extern std::locale::id std_num_put_id_char;
+extern std::locale::id std_num_put_id_wchar_t;
 
 typedef void (*InitIdFn)(std::locale::id*, unsigned __int64);
 extern InitIdFn imp_0id_locale_std_QEAA_K_Z;
 
-void init_std_num_put_id_BSPathfindingPCH()
+void init_std_num_put_id_char_BSPathfindingPCH()
 {
-    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id, 0);
+    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_char, 0);
 }
 
-void init_std_num_put_id_BSPathfindingPCH_alt()
+void init_std_num_put_id_char_BSPathfindingPCH_alt()
 {
-    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_2, 0);
+    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id_wchar_t, 0);
 }
-}   // namespace ns_init_std_num_put_id_BSPathfindingPCH
+}   // namespace ns_init_std_num_put_id_char_BSPathfindingPCH
 
 // @f4 0x142b3fdc0
 namespace ns_init_DEG_10_BSPathfindingPCH {

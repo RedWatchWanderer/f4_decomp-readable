@@ -753,7 +753,7 @@ struct MemberHandlerArray
     uint32_t size;
 };
 
-MemberHandlerArray* BSTSingletonImplicit_QInstance_CombatBehaviorRangedBow();
+MemberHandlerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
 
 class CombatProjectileAimController : public NiRefObject
 {
@@ -788,7 +788,7 @@ class CombatBehaviorContext
 public:
     ~CombatBehaviorContext()
     {
-        MemberHandlerArray* handlers = BSTSingletonImplicit_QInstance_CombatBehaviorRangedBow();
+        MemberHandlerArray* handlers = BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
         if (handlers->size)
         {
             for (uint32_t i = 0; i < handlers->size; ++i)
@@ -901,18 +901,18 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextBow...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorRangedBow();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorRangedBow(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextBow();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextBow(); }
 };
 
 // The blackboard part of a context.  src: modding community (Buffout 4 PDB)
 template <class Blackboard>
 class CombatStaticBlackboard {
 public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorRangedBow(); }
+    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextBow(); }
 
     // CombatStaticBlackboard<...Bow...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorRangedBow();
+    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextBow();
 };
 
 // The context CombatBehaviorContextBow behaviors run in.  src: RTTI (name); layout src: reasoned (16 bytes)

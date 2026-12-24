@@ -79,7 +79,7 @@ extern float NiPoint3_UNIT_X_z;
 extern float NiPoint3_UNIT_Z;
 extern float NiPoint3_UNIT_Z_y;
 extern float NiPoint3_UNIT_Z_z;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -113,7 +113,7 @@ public:
     Field<uint32_t> unk40;   // 40
 };
 
-BSAudioListener::BSAudioListener() : unk08(NiPoint3_ZERO_2), unk0c(NiPoint3_ZERO_y), unk10(NiPoint3_ZERO_z), unk14(NiPoint3_UNIT_X), unk18(NiPoint3_UNIT_X_y), unk1c(NiPoint3_UNIT_X_z), unk20(NiPoint3_UNIT_Z), unk24(NiPoint3_UNIT_Z_y), unk28(NiPoint3_UNIT_Z_z), unk2c(NiPoint3_ZERO_2), unk30(NiPoint3_ZERO_y), unk34(NiPoint3_ZERO_z), unk38(0), unk40(0)
+BSAudioListener::BSAudioListener() : unk08(NiPoint3_ZERO), unk0c(NiPoint3_ZERO_y), unk10(NiPoint3_ZERO_z), unk14(NiPoint3_UNIT_X), unk18(NiPoint3_UNIT_X_y), unk1c(NiPoint3_UNIT_X_z), unk20(NiPoint3_UNIT_Z), unk24(NiPoint3_UNIT_Z_y), unk28(NiPoint3_UNIT_Z_z), unk2c(NiPoint3_ZERO), unk30(NiPoint3_ZERO_y), unk34(NiPoint3_ZERO_z), unk38(0), unk40(0)
 {
 }
 }   // namespace ns_BSAudioListener_ctor

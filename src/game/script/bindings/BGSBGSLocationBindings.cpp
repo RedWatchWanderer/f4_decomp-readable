@@ -32,10 +32,10 @@ struct BGSKeyword;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
 void BGSLocation_AddLocationLink(BGSLocation* location, BGSLocation* linkedLocation, BGSKeyword* keyword);
-void BSScript_IVirtualMachine_PostErrorToLogger_char_40_char_40_u_int_BSScript_ErrorLogger_Severity(ScriptVirtualMachine* machine, const char* message, uint32_t stackId, uint32_t severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint(ScriptVirtualMachine* machine, const char* message, uint32_t stackId, uint32_t severity);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
-void BSFixedString_ctor_void(FixedString* name);
+void BSFixedString_ctor(FixedString* name);
 void BSFixedString_dtor(FixedString* name);
 
 void GameScript_mem_Location_AddLinkedLocation(ScriptVirtualMachine* machine, uint32_t stackId, BGSLocation* location, BGSLocation* linkedLocation, BGSKeyword* keyword)
@@ -46,12 +46,12 @@ void GameScript_mem_Location_AddLinkedLocation(ScriptVirtualMachine* machine, ui
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     message.text = "Cannot link to None Location";
-    BSFixedString_ctor_void(&name);
+    BSFixedString_ctor(&name);
     void** machineTable = machine->vtable;
     reinterpret_cast<void (*)(ScriptVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(machineTable[60])(machine, &message, stackId, 2);
     BSFixedString_dtor(&name);
     BSScript_ICachedErrorMessage_dtor(&message);    } else if (!keyword) {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_40_char_40_u_int_BSScript_ErrorLogger_Severity(machine, "Cannot link locations with None Keyword", stackId, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint(machine, "Cannot link locations with None Keyword", stackId, 2);
     } else {
         BGSLocation_AddLocationLink(location, linkedLocation, keyword);
     }
@@ -75,7 +75,7 @@ public:
                                           bool value, unsigned int* total, bool includeUnloaded);
 };
 
-extern const char string_1149[];
+extern const char str_Cannot_get_a_count_from_a_None_location[];
 
 namespace BSScript {
 struct ErrorMessageVTable;
@@ -90,7 +90,7 @@ extern const BSScript::ErrorMessageVTable BSScript_Internal_CachedErrorMessageIm
 
 void BSScript_ICachedErrorMessage_ctor(BSScript::ICachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(BSScript::ICachedErrorMessage* message);
-void BSFixedString_ctor_void(const char** cache);
+void BSFixedString_ctor(const char** cache);
 void BSFixedString_dtor(const char** cache);
 
 namespace BSScript {
@@ -106,7 +106,7 @@ struct CachedErrorMessageImpl : ICachedErrorMessage {
         BSScript_ICachedErrorMessage_ctor(this);
         vtable = &dispatch;
         text = message;
-        BSFixedString_ctor_void(&cachedMessage);
+        BSFixedString_ctor(&cachedMessage);
     }
 
     void Destroy()
@@ -155,7 +155,7 @@ unsigned int mem_Location_GetRefTypeAliveCount(BSScript::IVirtualMachine* vm, un
         count = location->GetRefTypeFlagValueCount(refType, SpecialRefMetaData::kDead, false, nullptr, true);
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> message;
-        message.Initialize(BSScript_Internal_CachedErrorMessageImpl_char_vftable, string_1149);
+        message.Initialize(BSScript_Internal_CachedErrorMessageImpl_char_vftable, str_Cannot_get_a_count_from_a_None_location);
         vm->PostCachedErrorToLogger(message, stackID, BSScript::ErrorLogger::kError);
         message.Destroy();
     }
@@ -189,13 +189,13 @@ struct BGSKeyword;
 
 extern "C" {
 extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_1151[];  // "Cannot evaluate links for None Location"
-extern const char string_1152[];  // "Cannot evaluate links for None Keyword"
+extern const char str_Cannot_evaluate_links_for_None_Location[];  // "Cannot evaluate links for None Location"
+extern const char str_Cannot_evaluate_links_for_None_Keyword[];  // "Cannot evaluate links for None Keyword"
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* self);  // ICachedErrorMessage ctor  // src: PDB 1.10.155
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* self);  // ICachedErrorMessage dtor  // src: PDB 1.10.155
-void BSFixedString_ctor_void(BSFixedString* self);       // BSFixedString ctor  // src: PDB 1.10.155
+void BSFixedString_ctor(BSFixedString* self);       // BSFixedString ctor  // src: PDB 1.10.155
 void BSFixedString_dtor(BSFixedString* self);       // BSFixedString dtor  // src: PDB 1.10.155
-void BSScript_IVirtualMachine_PostErrorToLogger_char_39_char_39_u_int_BSScript_ErrorLogger_Severity(IVirtualMachine* self, const char* text, unsigned int stackId, int severity);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(IVirtualMachine* self, const char* text, unsigned int stackId, int severity);
 bool BGSLocation_AreLocationsLinked(BGSLocation* self, BGSLocation* other, BGSKeyword* keyword);
 }
 
@@ -210,8 +210,8 @@ bool mem_Location_IsLinkedLocation(IVirtualMachine* apVM, unsigned int auiStackI
         CachedErrorMessage msg;
         BSScript_ICachedErrorMessage_ctor(&msg);
         msg.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-        msg.Message = string_1151;
-        BSFixedString_ctor_void(&msg.sCachedValue);
+        msg.Message = str_Cannot_evaluate_links_for_None_Location;
+        BSFixedString_ctor(&msg.sCachedValue);
 
         // PostCachedErrorToLogger is virtual, at slot 0x1e0 / 8 = 60.  // src: PDB 1.10.155
         ((void(__fastcall*)(IVirtualMachine*, const CachedErrorMessage*, unsigned int, int))apVM->__vftable[60])(
@@ -222,7 +222,7 @@ bool mem_Location_IsLinkedLocation(IVirtualMachine* apVM, unsigned int auiStackI
     }
     else if (arg2 == nullptr)
     {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_39_char_39_u_int_BSScript_ErrorLogger_Severity(apVM, string_1152, auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(apVM, str_Cannot_evaluate_links_for_None_Keyword, auiStackID, 2);
     }
     else
     {
@@ -319,7 +319,7 @@ extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 void BGSLocation_SetKeywordData(Location* object, BGSKeyword* keyword, float data);
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
-void BSFixedString_ctor_void(BSFixedString* name);
+void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: sets the data of a keyword on the location, or reports a None keyword to the script VM.
@@ -333,7 +333,7 @@ void GameScript_mem_Location_SetKeywordData(VirtualMachine* virtualMachine, uint
         BSScript_ICachedErrorMessage_ctor(&errorMessage);
         errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         errorMessage.message = "Cannot set keyword data with a None keyword";
-        BSFixedString_ctor_void(&errorMessage.name);
+        BSFixedString_ctor(&errorMessage.name);
         virtualMachine->LogError(&errorMessage, stackId, 2);
         BSFixedString_dtor(&errorMessage.name);
         BSScript_ICachedErrorMessage_dtor(&errorMessage);
@@ -371,7 +371,7 @@ struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-extern __declspec(thread) int32_t etMemContextS_2; // allocation context of the current thread
+extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -390,10 +390,10 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // Type descriptor of a script value: a primitive kind, or a pointer to a complex type.
@@ -493,16 +493,16 @@ struct VirtualMachine
 
 NativeFunction* BSScript_NativeFunction2_BGSLocation_void_BGSLocation_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
 void GameScript_mem_Location_AddLinkedLocation();
-NativeFunction* BSScript_NativeFunction1_ctor_BGSBGSLocationBindings_2(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_ctor_BGSLocation_ArrayWrapper(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
 void GameScript_mem_Location_GetAllLinkedLocations();
 NativeFunction* BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
 void GameScript_BindBGSLocationToScript_mem_Location_GetKeywordData_Location_GetKeywordData();
-NativeFunction* BSScript_NativeFunction1_ctor_BGSBGSLocationBindings(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
+NativeFunction* BSScript_NativeFunction1_ctor_BGSLocationRefType(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
 void GameScript_mem_Location_GetRefTypeAliveCount();
 void GameScript_mem_Location_GetRefTypeDeadCount();
 NativeFunction* BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_ctor(NativeFunction*, const char* name, const char* scriptClass, NativeCallback callback, VirtualMachine*& machine);
 void GameScript_mem_Location_HasCommonParent();
-NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeFunction* function, const char* name, const char* scriptClass, bool isStatic,
+NativeFunction* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction* function, const char* name, const char* scriptClass, bool isStatic,
                               uint32_t parameterCount);
 extern const void* const BSScript_NativeFunction0_BGSLocation_bool_vftable[];
 void GameScript_BindBGSLocationToScript_mem_Location_HasEverBeenCleared_Location_HasEverBeenCleared();
@@ -535,7 +535,7 @@ inline NativeFunction* NewObjectFunction(ObjectFunctionConstructor construct, co
 inline NativeFunction* ConstructFunction0(NativeFunction* function, const char* name, const char* scriptClass,
                                           bool isStatic, NativeCallback callback, const void* dispatch, ScriptType::Kind result)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(function, name, scriptClass, isStatic, 0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, isStatic, 0);
     function->dispatch = dispatch;
     function->callback = callback;
     AllocationContext context;
@@ -556,7 +556,7 @@ inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* 
                                           bool isStatic, NativeCallback callback, const void* dispatch, ScriptType::Kind result,
                                           ScriptType::Kind first)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(function, name, scriptClass, isStatic, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, scriptClass, isStatic, 1);
     function->dispatch = dispatch;
     function->callback = callback;
     AllocationContext context;
@@ -580,11 +580,11 @@ void GameScript_BindBGSLocationToScript(VirtualMachine*& machine)
     context.Enter(0x17);
 
     machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction2_BGSLocation_void_BGSLocation_BGSKeyword_ctor, "AddLinkedLocation", "Location", GameScript_mem_Location_AddLinkedLocation, machine));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_BGSBGSLocationBindings_2, "GetAllLinkedLocations", "Location", GameScript_mem_Location_GetAllLinkedLocations, machine));
+    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_BGSLocation_ArrayWrapper, "GetAllLinkedLocations", "Location", GameScript_mem_Location_GetAllLinkedLocations, machine));
     machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ctor, "GetKeywordData", "Location", GameScript_BindBGSLocationToScript_mem_Location_GetKeywordData_Location_GetKeywordData, machine));
     machine->SetCallableFromTasklets("Location", "GetKeywordData", true);
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_BGSBGSLocationBindings, "GetRefTypeAliveCount", "Location", GameScript_mem_Location_GetRefTypeAliveCount, machine));
-    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_BGSBGSLocationBindings, "GetRefTypeDeadCount", "Location", GameScript_mem_Location_GetRefTypeDeadCount, machine));
+    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_BGSLocationRefType, "GetRefTypeAliveCount", "Location", GameScript_mem_Location_GetRefTypeAliveCount, machine));
+    machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_ctor_BGSLocationRefType, "GetRefTypeDeadCount", "Location", GameScript_mem_Location_GetRefTypeDeadCount, machine));
     machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_ctor, "HasCommonParent", "Location", GameScript_mem_Location_HasCommonParent, machine));
     machine->BindNativeMethod(NewFunction0("HasEverBeenCleared", "Location", false, GameScript_BindBGSLocationToScript_mem_Location_HasEverBeenCleared_Location_HasEverBeenCleared, BSScript_NativeFunction0_BGSLocation_bool_vftable, ScriptType::kBoolean));
     machine->BindNativeMethod(NewObjectFunction(BSScript_NativeFunction1_BGSLocation_bool_BGSLocationRefType_ctor, "HasRefType", "Location", GameScript_BindBGSLocationToScript_mem_Location_HasRefType_Location_HasRefType, machine));
@@ -850,11 +850,11 @@ struct Context {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-TypeDesc* BSScript_TypeInfo_ctor_BSScriptTypeInfo(TypeDesc* result, RefCounted** object, int flag);
+TypeDesc* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeDesc* result, RefCounted** object, int flag);
 Info* BSScript_TypeInfo_GetObjectTypeInfo(TypeDesc* type);
 void* BSFixedString_QString(void* key);
 void BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(RefCounted** object, void* name, Factory* factory, Context* context);
-TypeDesc* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(TypeDesc* result, Info* info, int flag);
+TypeDesc* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeDesc* result, Info* info, int flag);
 void BSScript_Variable_Cleanup(VariableValue* variable);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, RefCounted** object);
 int BSScript_Object_DecRef(RefCounted* object);
@@ -884,7 +884,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
         TypeDesc one;
         TypeDesc* source;
         if (context->slot_09(0x6b, &owner)) {
-            source = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&buffer, &owner, 0);
+            source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
             source = &one;
@@ -904,7 +904,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
         }
         if (found != 0) {
             TypeDesc other;
-            TypeDesc newType = *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&other, info, 0);
+            TypeDesc newType = *BSScript_TypeInfo_ctor_ObjectTypeInfo(&other, info, 0);
             VariableValue old;
             old.type = result.type;
             result.type = newType;
@@ -1036,7 +1036,7 @@ void BindScriptObjectToNative(BSScript::Object** object, const void* native, BSS
 }   // namespace ns_BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings
 
 // @f4 0x1413abb40
-namespace ns_BSTScatterTableKernel_GetAt_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings {
 // Scatter-table lookup: finds the entry for a key in a bucket chain and copies out its byte value.
 
 struct ScatterEntry
@@ -1075,7 +1075,7 @@ struct ScatterTable
     }
 };
 
-bool BSTScatterTableKernel_GetAt_BGSBGSLocationBindings(ScatterTable* table, ScatterEntry* entries, unsigned int hash, const unsigned long long* key, unsigned char* out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings(ScatterTable* table, ScatterEntry* entries, unsigned int hash, const unsigned long long* key, unsigned char* out)
 {
     ScatterEntry* entry = table->FindEntry(entries, hash, *key);
     bool found = entry != 0;
@@ -1083,10 +1083,10 @@ bool BSTScatterTableKernel_GetAt_BGSBGSLocationBindings(ScatterTable* table, Sca
         *out = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings
 
 // @f4 0x1413abbb0
-namespace ns_BSTScatterTableBase_KillTable_void_BGSLocation_bool_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -1110,7 +1110,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_BGSLocation_bool_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -1138,10 +1138,10 @@ void BSTScatterTableBase_KillTable_void_BGSLocation_bool_bool(PoolOwner* owner, 
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BGSLocation_bool_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSLocation_BSTScatterTableHeapAllocator
 
 // @f4 0x1413abef0
-namespace ns_BSTScatterTableKernel_SetAt_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint64_t key;
@@ -1158,8 +1158,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSBGSLocationBindings(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uint8_t* value)
 {
@@ -1181,7 +1181,7 @@ inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
+bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint8_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -1196,10 +1196,10 @@ bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(HashTable* table, HashEn
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBGSLocationBindings(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1219,10 +1219,10 @@ bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(HashTable* table, HashEn
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor
 
 // @f4 0x1413ac060
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1231,24 +1231,24 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSBGSLocationBindings(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BGSLocation_bool(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSBGSLocationBindings(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSBGSLocationBindings(table);
+    while (!BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BGSLocation_bool(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableKernel
 
 // @f4 0x1413ac0f0
-namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_BSScript_IVirtualMachine {
+namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_IVirtualMachine {
 class BGSLocation;
 
 namespace BSScript {
@@ -1321,10 +1321,10 @@ BSScript::ArrayWrapper<T>::ArrayWrapper(BSScript::IVirtualMachine& arVM)
 }
 
 template BSScript::ArrayWrapper<BGSLocation*>::ArrayWrapper(BSScript::IVirtualMachine& arVM);
-}   // namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_BSScript_IVirtualMachine
+}   // namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_IVirtualMachine
 
 // @f4 0x1413ac150
-namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_BSScript_ArrayWrapper_BGSLocation {
+namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_BGSBGSLocationBindings {
 void BSScript_Variable_Assign(void*);
 
 void* BSScript_ArrayWrapper_BGSLocation_ctor(void* apArg1)
@@ -1335,12 +1335,12 @@ void* BSScript_ArrayWrapper_BGSLocation_ctor(void* apArg1)
     BSScript_Variable_Assign(apArg1);
     return apArg1;
 }
-}   // namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_BSScript_ArrayWrapper_BGSLocation
+}   // namespace ns_BSScript_ArrayWrapper_BGSLocation_ctor_BGSBGSLocationBindings
 
 // @f4 0x1413ac290
 namespace ns_BSScript_NativeFunction0_BGSLocation_void_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
 extern void* BSScript_NativeFunction0_BGSLocation_void_vftable[];
 struct TypeInfo
 {
@@ -1355,8 +1355,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -1375,7 +1375,7 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction0_BGSLocation_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 0);
 	apThis->pCallback = apCallback;
 	apThis->vptr = BSScript_NativeFunction0_BGSLocation_void_vftable;
 	{
@@ -1389,8 +1389,8 @@ NativeFunction* BSScript_NativeFunction0_BGSLocation_void_ctor(NativeFunction* a
 // @f4 0x1413ac310
 namespace ns_BSScript_NativeFunction0_BGSLocation_bool_ctor {
 extern char BSScript_NativeFunction0_BGSLocation_bool_vftable;
-extern __declspec(thread) int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* object, void* first, void* second, int third, int fourth);
+extern __declspec(thread) int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* object, void* first, void* second, int third, int fourth);
 
 struct TypeCode {
     struct Fields {
@@ -1407,10 +1407,10 @@ struct TypeCode {
 struct ScopedTag {
     int previous;
     ScopedTag(int tag) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~ScopedTag() { etMemContextS_2 = previous; }
+    ~ScopedTag() { etMemContextS = previous; }
 };
 
 struct Function {
@@ -1423,7 +1423,7 @@ struct Function {
 
 // Constructs a function object: base setup, vtable, callback and return type.
 Function* BSScript_NativeFunction0_BGSLocation_bool_ctor(Function* object, void* first, void* second, void* callback) {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(object, first, second, 0, 0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 0);
     object->callback = callback;
     object->vtable = &BSScript_NativeFunction0_BGSLocation_bool_vftable;
     TypeCode code;
@@ -1437,7 +1437,7 @@ Function* BSScript_NativeFunction0_BGSLocation_bool_ctor(Function* object, void*
 // @f4 0x1413ac690
 namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_ctor {
 extern char BSScript_NativeFunction1_BGSLocation_void_bool_vftable;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // An eight byte type descriptor: the type code and a reserved word.
 union TypeDesc {
@@ -1474,18 +1474,18 @@ struct ScopeObject {
 struct AllocationTagScope {
     int previous;
     explicit AllocationTagScope(int tag) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(ScopeObject* object, void* first, void* second, void* third, int flag);
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
 ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* object, void* first, void* second, void* extra)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(object, first, second, 0, 1);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, first, second, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSLocation_void_bool_vftable;
     object->field_50 = extra;
     AllocationTagScope scope(0x12);
@@ -1497,7 +1497,7 @@ ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* ob
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_ctor
 
 // @f4 0x1413acdc0
-namespace ns_BSTScatterTableBase_dtor_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableBase_dtor_BGSLocation_bool {
 struct Entry
 {
     void* key;
@@ -1536,7 +1536,7 @@ inline void FreeEntries(Entry* entries)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
 }
 
-void BSTScatterTableBase_dtor_BGSBGSLocationBindings(ScatterTable* table)
+void BSTScatterTableBase_dtor_BGSLocation_bool(ScatterTable* table)
 {
     Entry* entry = table->entries;
     const uint64_t emptySize = 0;
@@ -1563,10 +1563,10 @@ void BSTScatterTableBase_dtor_BGSBGSLocationBindings(ScatterTable* table)
     }
     table->nextFree = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableBase_dtor_BGSLocation_bool
 
 // @f4 0x1413acf70
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_bool {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1581,14 +1581,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSBGSLocationBindings(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_bool(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_bool
 
 // @f4 0x1413acfc0
 namespace ns_BSScript_NativeFunction0_BGSLocation_void_scalar_deleting_dtor {
@@ -1653,14 +1653,14 @@ void* BSScript_NativeFunction0_BGSLocation_bool_scalar_deleting_dtor(void* apArg
 }   // namespace ns_BSScript_NativeFunction0_BGSLocation_bool_scalar_deleting_dtor
 
 // @f4 0x1413ad080
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1673,10 +1673,10 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings(void*
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation
 
 // @f4 0x1413ad0e0
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_BGSKeyword {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1686,7 +1686,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Destroys the object, then frees its memory when the low flag bit is set.
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_2(void* self, uint32_t flags)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_BGSKeyword(void* self, uint32_t flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
 
@@ -1702,17 +1702,17 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_2(voi
 
     return self;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_BGSKeyword
 
 // @f4 0x1413ad140
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_3 {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_ArrayWrapper {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_3(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_ArrayWrapper(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1725,7 +1725,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_3(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_3
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_ArrayWrapper
 
 // @f4 0x1413ad1a0
 namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_scalar_deleting_dtor {
@@ -1751,14 +1751,14 @@ void* BSScript_NativeFunction1_BGSLocation_void_bool_scalar_deleting_dtor(void* 
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_scalar_deleting_dtor
 
 // @f4 0x1413ad200
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_4 {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_4(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1771,17 +1771,17 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_4(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_4
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool
 
 // @f4 0x1413ad260
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_5 {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool_BGSLocationRefType {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_5(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool_BGSLocationRefType(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1794,17 +1794,17 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_5(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSLocationBindings_5
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSLocation_bool_BGSLocationRefType
 
 // @f4 0x1413ad2c0
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1817,17 +1817,17 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings(void*
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation
 
 // @f4 0x1413ad320
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_BGSKeyword_float {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_2(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_BGSKeyword_float(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1840,17 +1840,17 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_2(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_BGSKeyword_float
 
 // @f4 0x1413ad380
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_3 {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_3(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1863,10 +1863,10 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_3(voi
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSLocationBindings_3
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSLocation_bool_BGSKeyword
 
 // @f4 0x1413ad3e0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1876,7 +1876,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSBGSLocationBindings(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1884,10 +1884,10 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSBGSLocationBindings(ArrayAllocato
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocation_bool
 
 // @f4 0x1413ad6b0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_0 {
 struct PapyrusVariable
 {
     union
@@ -1942,10 +1942,10 @@ bool CallNativeFunction_1413ad6b0(void* stack, NativeFunction1413ad6b0 function,
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_0
 
 // @f4 0x1413ad790
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float {
 union ScriptType
 {
     uint64_t encoding;
@@ -1977,7 +1977,7 @@ int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(ScriptValue* destination, const ScriptValue* source);
 void BSScript_Variable_Cleanup(ScriptValue* value);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings(const ScriptValue* receiver, NativeCallback callback, ScriptArguments* arguments,
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(const ScriptValue* receiver, NativeCallback callback, ScriptArguments* arguments,
                    float input, ScriptVm* vm, uint32_t stackId, ScriptValue* result)
 {
     bool invoked = true;
@@ -2004,13 +2004,13 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings(const 
     BSScript_Variable_Cleanup(&temporary);
     return invoked;
 }
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float
 
 // @f4 0x1413ad890
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0 {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings: looks up the item for a context and hands it to a callback with one extra float; then the script
+// BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot: looks up the item for a context and hands it to a callback with one extra float; then the script
 // result is reset to a copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -2079,7 +2079,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, void*
 
 Item* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_2(ItemSource* source, ItemCallback callback, void* extra, void* secondExtra, void* context, uint32_t argument,
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0(ItemSource* source, ItemCallback callback, void* extra, void* secondExtra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -2092,13 +2092,13 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_2(Item
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0
 
 // @f4 0x1413ad990
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_4 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundCategorySnapshotBindings: looks up the item for a context and hands it to a callback with one extra float; then the script
+// BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategorySnapshot: looks up the item for a context and hands it to a callback with one extra float; then the script
 // result is reset to a copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -2167,7 +2167,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool 
 
 Item* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_4(ItemSource* source, ItemCallback callback, bool extra, void* context, uint32_t argument,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings(ItemSource* source, ItemCallback callback, bool extra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -2180,10 +2180,10 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_4(Item
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_4
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings
 
 // @f4 0x1413ada70
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_bool {
 // src: RTTI
 class Actor;
 
@@ -2265,7 +2265,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 // The native call stub for a no-argument script function on an actor that returns a boolean.
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings_2(Variable_14139e0e0& arSelf, bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*),
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_bool(Variable_14139e0e0& arSelf, bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*),
 	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, Variable_1413ada70& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_BGSLocation_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
@@ -2277,10 +2277,10 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings_2(Vari
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_bool
 
 // @f4 0x1413adb30
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_5 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2 {
 // The object the native function is bound to.
 struct Self_1413adb30;
 // The native function's one argument; only passed on by reference here.
@@ -2355,7 +2355,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 
 // Resolves the bound object, calls the native stub on it with the one argument and stores the boolean
 // result in arRetValue. Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_5(Variable_1413adb30& arSelf,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(Variable_1413adb30& arSelf,
 	bool (*apStub)(IVirtualMachine_1413adb30*, unsigned int, Self_1413adb30*, const Param_1413adb30&), const Param_1413adb30& p1,
 	VirtualMachine_1413adb30* apVM, unsigned int auiStackID, Variable_1413adb30& arRetValue)
 {
@@ -2368,10 +2368,10 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_5(Vari
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_5
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2
 
 // @f4 0x1413adc00
-namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_3 {
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword {
 // src: RTTI
 class Actor;
 
@@ -2450,7 +2450,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 // The native call stub for a two-argument script function on an actor that returns a boolean.
 // Resolves the bound object, calls the native stub on it with the two arguments and stores the boolean
 // result in arRetValue. Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_3(Variable_14139e0e0& arSelf,
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_1413adc00*, Param2_1413adc00*),
 	Param1_1413adc00* p1, Param2_1413adc00* p2,
 	VirtualMachine_1413adc00* apVM, unsigned int auiStackID, Variable_1413adc00& arRetValue)
@@ -2464,10 +2464,10 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_3(Vari
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_3
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword
 
 // @f4 0x1413adcd0
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_6 {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType {
 // The object the native function is bound to.
 struct Self_1413adcd0;
 // The native function's one argument; only passed on by reference here.
@@ -2542,7 +2542,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 
 // Resolves the bound object, calls the native stub on it with the one argument and stores the boolean
 // result in arRetValue. Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_6(Variable_1413adcd0& arSelf,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(Variable_1413adcd0& arSelf,
 	bool (*apStub)(IVirtualMachine_1413adcd0*, unsigned int, Self_1413adcd0*, const Param_1413adcd0&), const Param_1413adcd0& p1,
 	VirtualMachine_1413adcd0* apVM, unsigned int auiStackID, Variable_1413adcd0& arRetValue)
 {
@@ -2555,7 +2555,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_6(Vari
 	}
 	return bSuccess;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_6
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType
 
 // @f4 0x1413addc0
 namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue {
@@ -2574,7 +2574,7 @@ void* BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue(v
 }   // namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue
 
 // @f4 0x1413ade00
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLocation_bool {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2583,14 +2583,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSBGSLocationBindings(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSLocation_bool(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSLocation_bool
 
 // @f4 0x1413ade50
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable {
@@ -2649,7 +2649,7 @@ void* UnpackScriptForm_1413ade50(const void* var) {
 }   // namespace ns_BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable
 
 // @f4 0x1413adf20
-namespace ns_BSTScatterTableKernel_GetAt_BGSBGSLocationBindings_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -2662,10 +2662,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSBGSLocationBindings_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSBGSLocationBindings_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -2682,7 +2682,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSBGSLocationBindings_2(Tabl
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSBGSLocationBindings_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2
 
 // @f4 0x1413adf80
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSLocation_bool {
@@ -2704,12 +2704,12 @@ struct Map {
 };
 
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
 bool Map::BSTScatterTableBase_GetAtImpl_BGSLocation_bool(const uint64_t* key, uint8_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -2756,7 +2756,7 @@ void* UnpackStackFrameArgument(BSScriptStackFrame* frame, uint32_t index, uint32
 }   // namespace ns_BSScript_TypeTraits_BGSLocationRefType_GetFromStackFrame
 
 // @f4 0x1413ae060
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocation_bool {
 // BSTScatterTableEntry<BGSLocation*, bool>: one slot of the hash table.
 struct BGSLocationBoolEntry {
     void* key;
@@ -2791,7 +2791,7 @@ BGSLocationBoolEntry* BGSLocationBoolEntryKernel::GetNewEntry(BGSLocationBoolEnt
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLocation_bool
 
 // @f4 0x1413ae0c0
 namespace ns_BSScript_NativeFunction0_BGSLocation_void_HasStub {
@@ -2824,7 +2824,7 @@ bool BSScript_NativeFunction0_BGSLocation_bool_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_BGSLocation_bool_HasStub
 
 // @f4 0x1413ae0e0
-namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction1_HasStub_BGSLocationRefType {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -2832,11 +2832,11 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BGSBGSLocationBindings(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BGSLocationRefType(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSLocationRefType
 
 // @f4 0x1413ae0f0
 namespace ns_BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_HasStub {
@@ -2854,7 +2854,7 @@ bool BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_HasStub(Attached12ed*
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_HasStub
 
 // @f4 0x1413ae100
-namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction1_HasStub_BGSLocation_ArrayWrapper {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -2862,11 +2862,11 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BGSBGSLocationBindings_2(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BGSLocation_ArrayWrapper(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSLocation_ArrayWrapper
 
 // @f4 0x1413ae110
 namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_HasStub {
@@ -2959,8 +2959,8 @@ bool BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_HasStub(At
 }   // namespace ns_BSScript_NativeFunction2_BGSLocation_bool_BGSLocation_BGSKeyword_HasStub
 
 // @f4 0x1413ae170
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2970,11 +2970,11 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings(voi
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings
 
 // @f4 0x1413ae190
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings_2 {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings_2(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2 {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2984,26 +2984,26 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings_2(v
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSBGSLocationBindings_2
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSLocation_bool_BGSBGSLocationBindings_2
 
 // @f4 0x1413ae1b0
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation_bool {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSBGSLocationBindings(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BGSLocation_bool(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSLocation_bool
 
 // @f4 0x1413ae1c0
-namespace ns_BSTScatterTableKernel_InitializeTable_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableKernel_InitializeTable_BGSLocation_bool {
 struct ArrayObject
 {
     int32_t unk0;
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_BGSBGSLocationBindings(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_BGSLocation_bool(ArrayObject* obj, void** data)
 {
     if (!data)
         return;
@@ -3018,7 +3018,7 @@ void BSTScatterTableKernel_InitializeTable_BGSBGSLocationBindings(ArrayObject* o
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_InitializeTable_BGSLocation_bool
 
 // @f4 0x1413ae1e0
 namespace ns_BSScript_SelfTraits_BGSLocation_IsValid {
@@ -3082,7 +3082,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSLocation, void>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_0(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSLocation, void>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -3093,7 +3093,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_0(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<BGSLocation, void>::MarshallAndDispatch(
@@ -3149,7 +3149,7 @@ public:
 }  // namespace BSScript
 
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSLocation, bool>::Callback callback,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_bool(BSScript::Variable& baseValue, BSScript::NativeFunction0<BGSLocation, bool>::Callback callback,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -3160,7 +3160,7 @@ bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtual
                                                    Variable& result, const StackFrame& frame) const
 {
     BSScript_Stack_GetPageForFrame(frame.parent, &frame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSLocationBindings_2(baseValue, callback, vm, stackID, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSLocation_bool(baseValue, callback, vm, stackID, result);
 }
 
 template bool NativeFunction0<BGSLocation, bool>::MarshallAndDispatch(
@@ -3170,7 +3170,7 @@ template bool NativeFunction0<BGSLocation, bool>::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction0_BGSLocation_bool_MarshallAndDispatch
 
 // @f4 0x1413ae2b0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation {
 class BGSLocation;
 class BGSLocationRefType;
 
@@ -3219,7 +3219,7 @@ public:
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSLocationRefType* BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType*>::Callback callback, BGSLocationRefType* arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType*>::Callback callback, BGSLocationRefType* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -3231,17 +3231,17 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSLocationRefType_0(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation
 
 // @f4 0x1413ae350
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword {
 class BGSKeyword;
 struct VMValue;
 struct VMStack;
@@ -3260,7 +3260,7 @@ typedef float (*LocationKeywordCallback)();
 uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
 VMValue* BSScript_Stack_GetStackFrameVariable(VMStack* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(VMValue* value, VirtualMachine* vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_2(VMValue* result, LocationKeywordCallback callback, BGSKeyword* keyword, VirtualMachine* vm,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(VMValue* result, LocationKeywordCallback callback, BGSKeyword* keyword, VirtualMachine* vm,
                    uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding taking one BGSKeyword argument on a BGSLocation and returning a float.
@@ -3269,11 +3269,11 @@ struct LocationKeywordNativeFunction
     uint8_t pad00[0x50];
     LocationKeywordCallback callback;  // 0x50
 
-    bool BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
+    bool BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
 };
 
 // Unpacks the keyword argument from the frame and invokes the bound callback.
-bool LocationKeywordNativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings(VMValue* result, VirtualMachine* vm, uint32_t stackID,
+bool LocationKeywordNativeFunction::BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* result, VirtualMachine* vm, uint32_t stackID,
                                                   void* baseValue, StackFrame* frame)
 {
     uint32_t pageHint = BSScript_Stack_GetPageForFrame(frame->stack, frame);
@@ -3282,12 +3282,12 @@ bool LocationKeywordNativeFunction::BSScript_NativeFunction1_MarshallAndDispatch
         keyword = BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame->stack, frame, 0, pageHint), vm);
     else
         keyword = 0;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_2(result, callback, keyword, vm, stackID, baseValue);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(result, callback, keyword, vm, stackID, baseValue);
 }
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword
 
 // @f4 0x1413ae3f0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_3 {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_ArrayWrapper {
 class BGSKeyword;
 class BGSLocation;
 
@@ -3331,7 +3331,7 @@ extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_3(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 namespace BSScript {
@@ -3358,9 +3358,9 @@ bool BSScript::NativeFunction1<BGSLocation, BSScript::ArrayWrapper<BGSLocation*>
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     BGSKeyword* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_3(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_ArrayWrapper(baseValue, callback, arg1, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_3
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_ArrayWrapper
 
 // @f4 0x1413ae490
 namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_MarshallAndDispatch {
@@ -3428,7 +3428,7 @@ inline bool UnpackBool(BSScript::Variable* variable)
     return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
 }
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_4(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, void, bool>::Callback callback, bool arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, void, bool>::Callback callback, bool arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -3440,7 +3440,7 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_4(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSLocation, void, bool>::MarshallAndDispatch(
@@ -3450,7 +3450,7 @@ template bool NativeFunction1<BGSLocation, void, bool>::MarshallAndDispatch(
 }   // namespace ns_BSScript_NativeFunction1_BGSLocation_void_bool_MarshallAndDispatch
 
 // @f4 0x1413ae540
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_4 {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_bool {
 class BGSLocation;
 
 namespace BSScript {
@@ -3498,7 +3498,7 @@ public:
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSLocation* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_5(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, bool, BGSLocation*>::Callback callback, BGSLocation* arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, bool, BGSLocation*>::Callback callback, BGSLocation* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -3510,17 +3510,17 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_5(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSLocation, bool, BGSLocation*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_4
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_bool
 
 // @f4 0x1413ae5e0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_5 {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_bool_BGSLocationRefType {
 class BGSLocation;
 class BGSLocationRefType;
 
@@ -3569,7 +3569,7 @@ public:
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSLocationRefType* BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_6(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType*>::Callback callback, BGSLocationRefType* arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, bool, BGSLocationRefType*>::Callback callback, BGSLocationRefType* arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -3581,17 +3581,17 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSLocationRefType_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSLocationBindings_6(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSLocation, bool, BGSLocationRefType*>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSLocationBindings_5
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_bool_BGSLocationRefType
 
 // @f4 0x1413ae680
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSLocationBindings {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation {
 class BGSKeyword;
 class BGSLocation;
 
@@ -3633,7 +3633,7 @@ uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
 BGSLocation* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_2(BSScript::Variable& baseValue, void* callback, BGSLocation* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0(BSScript::Variable& baseValue, void* callback, BGSLocation* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 namespace BSScript {
@@ -3661,12 +3661,12 @@ bool BSScript::NativeFunction2<BGSLocation, void, BGSLocation*, BGSKeyword*>::Ma
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     BGSLocation* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     BGSKeyword* arg2 = 1 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_2(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_0(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSLocationBindings
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation
 
 // @f4 0x1413ae760
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSLocationBindings_2 {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_BGSKeyword_float {
 class BGSKeyword;
 class BGSLocation;
 
@@ -3708,7 +3708,7 @@ uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
@@ -3740,12 +3740,12 @@ bool BSScript::NativeFunction2<BGSLocation, void, BGSKeyword*, float>::MarshallA
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     BGSKeyword* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     float arg2 = 1 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSLocationBindings_2
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_BGSKeyword_float
 
 // @f4 0x1413ae850
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSLocationBindings_3 {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_bool_BGSKeyword {
 class BGSKeyword;
 class BGSLocation;
 
@@ -3787,7 +3787,7 @@ uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
 BGSLocation* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_3(BSScript::Variable& baseValue, void* callback, BGSLocation* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(BSScript::Variable& baseValue, void* callback, BGSLocation* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 namespace BSScript {
@@ -3815,9 +3815,9 @@ bool BSScript::NativeFunction2<BGSLocation, bool, BGSLocation*, BGSKeyword*>::Ma
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     BGSLocation* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     BGSKeyword* arg2 = 1 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSLocationBindings_3(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSLocationBindings_3
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSLocation_bool_BGSKeyword
 
 // @f4 0x1413ae930
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSLocation_bool {
@@ -3837,12 +3837,12 @@ void* BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSLocation_bool_QKey
 
 // @f4 0x1413ae950
-namespace ns_BSTScatterTableEntry_QKey_BGSBGSLocationBindings {
-void* BSTScatterTableEntry_QKey_BGSBGSLocationBindings(void* value)
+namespace ns_BSTScatterTableEntry_QKey_BGSLocation_bool {
+void* BSTScatterTableEntry_QKey_BGSLocation_bool(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSLocation_bool
 
 // @f4 0x1413ae960
 namespace ns_BGSLocation_QLocationEverCleared {
@@ -3855,48 +3855,48 @@ unsigned char BGSLocation_QLocationEverCleared(void* self, void* a2)
 }   // namespace ns_BGSLocation_QLocationEverCleared
 
 // @f4 0x1413ae970
-namespace ns_BSTHashMapBase_QSize_BGSBGSLocationBindings {
+namespace ns_BSTHashMapBase_QSize_BGSLocation {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSBGSLocationBindings(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSBGSLocationBindings
+int BSTHashMapBase_QSize_BGSLocation(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_BGSLocation
 
 // @f4 0x1413ae980
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableBase_QSizeImpl_BGSLocation {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_BGSBGSLocationBindings(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_BGSLocation(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSLocation
 
 // @f4 0x1413ae990
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSBGSLocationBindings {
-extern char BSTScatterTableKernel_deadbeef_310;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool {
+extern char BSTScatterTableKernel_deadbeef_BGSLocation_bool;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSBGSLocationBindings() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSBGSLocationBindings() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool() const
 {
-    return &BSTScatterTableKernel_deadbeef_310;
+    return &BSTScatterTableKernel_deadbeef_BGSLocation_bool;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSLocation_bool
 
 // @f4 0x1413aea60
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_QTypeInfo_BGSBGSLocationBindings {
-extern "C" uint64_t* BSScript_TypeInfo_ctor_BSScriptTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
+extern "C" uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(uint64_t* out, void** smartptr, uint32_t zero);
 
 uint64_t* BSScript_TypeTraits_BGSLocationRefType_QTypeInfo_BGSBGSLocationBindings(uint64_t* out, void* obj)
 {
@@ -3906,7 +3906,7 @@ uint64_t* BSScript_TypeTraits_BGSLocationRefType_QTypeInfo_BGSBGSLocationBinding
     uint64_t tmp2;
     uint64_t* src;
     if ((*reinterpret_cast<VFn**>(obj))[72 / 8](obj, 5, &p)) {
-        src = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp1, &p, 0);
+        src = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp1, &p, 0);
     } else {
         tmp2 = 0;
         *reinterpret_cast<uint32_t*>(&tmp2) = 1;
@@ -3949,7 +3949,7 @@ char* BSScript_ArrayWrapper_BGSLocation_QVariable(void* p0, char* p1)
 }   // namespace ns_BSScript_ArrayWrapper_BGSLocation_QVariable
 
 // @f4 0x1413aeb50
-namespace ns_BSTScatterTableBase_Rehash_BGSBGSLocationBindings {
+namespace ns_BSTScatterTableBase_Rehash_BGSLocation_bool {
 struct MemoryManager
 {
 	uint8_t unk00[0x10];
@@ -3979,11 +3979,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BGSBGSLocationBindings(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BGSLocation_bool(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -4015,8 +4015,8 @@ void BSTScatterTableBase_Rehash_BGSBGSLocationBindings(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -4024,10 +4024,10 @@ void BSTScatterTableBase_Rehash_BGSBGSLocationBindings(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSBGSLocationBindings
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSLocation_bool
 
 // @f4 0x1413aec70
-namespace ns_BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -4044,11 +4044,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSBGSLocationBindings(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -4059,9 +4059,9 @@ bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2(ScatterTable* table, S
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBGSLocationBindings(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLocation_bool(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -4081,10 +4081,10 @@ bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2(ScatterTable* table, S
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBGSLocationBindings_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1413aedc0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -4094,20 +4094,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSBGSLocationBindings(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BGSLocation_bool(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSLocation_bool(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSBGSLocationBindings(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSBGSLocationBindings(map);
+    while (!BSTScatterTableKernel_SetAt_BGSLocation_bool_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BGSLocation_bool(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSLocation_bool_BSTScatterTableHeapAllocator
 
 // @f4 0x1413aee80
 namespace ns_BSScript_TypeTraits_BGSLocationRefType_TypeMatches {
@@ -4117,12 +4117,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413aee80_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413aee80_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -4157,7 +4157,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationBindings()
 
 // @f4 0x142ad6f50
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSLocationBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4165,7 +4165,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSLocationBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationBindings
@@ -4204,7 +4204,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSLocationBindings()
 
 // @f4 0x142ad6fe0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSLocationBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4212,7 +4212,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindin
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSLocationBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSLocationBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationBindings

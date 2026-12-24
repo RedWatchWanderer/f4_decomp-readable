@@ -21,12 +21,12 @@ struct Object
 	unsigned __int64 u100;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_84;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_SwitchGamepadBindings(unsigned __int64, unsigned int);
 
 void BSPCGamepadDevice_Initialize(Object* apThis)
 {
-	ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_84, 0);
+	ControlMap_SwitchGamepadBindings(BSTSingletonSDMBase_pinstanceS_ControlMap, 0);
 	apThis->ub8 = 0;
 	apThis->uc0 = 0;
 	apThis->uc8 = 0;
@@ -220,7 +220,7 @@ struct GiantLock {
 };
 
 // SCE_PAD_ERROR_* // src: reasoned
-int scePadGetControllerInformation_2(unsigned int handle, PadInfo* info)
+int scePadGetControllerInformation(unsigned int handle, PadInfo* info)
 {
     if (scePadInit_data == 0)
         return (int)0x80920005; // not initialized

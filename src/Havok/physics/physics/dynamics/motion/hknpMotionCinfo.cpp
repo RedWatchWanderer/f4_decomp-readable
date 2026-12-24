@@ -1,456 +1,63 @@
 // Functions of Havok/physics/physics/dynamics/motion/hknpMotionCinfo in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
+#include "BSTArray.h"
+#include <new>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
-// @f4 0x141722600
-#pragma push_macro("g_vectorfConstants")
-namespace ns_hknpMotionCinfo_initialize {
-#define g_vectorfConstants g_vectorfConstants_2
-#undef g_vectorfConstants
+// @f4 0x1417225a0
+namespace ns_hknpMotionCinfo_ctor {
+struct Object;
 
-struct hkMassProperties
+struct Object
 {
-    hkMassProperties() : m_volume(0.0f), m_mass(0.0f)
-    {
-        m_centerOfMass.setZero();
-        m_inertiaTensor.setZero();
-    }
-
-    hkReal m_volume;
-    hkReal m_mass;
-    hkVector4f m_centerOfMass;
-    hkMatrix3f m_inertiaTensor;
+    unsigned short m0;
+    unsigned char m2;
+    uint8_t pad3[0x1];
+    int m4;
+    int m8;
+    int mc;
+    int m10;
+    uint8_t pad14[0xc];
+    __m128 m20;
+    __m128 m30;
+    __m128 m40;
+    __m128 m50;
+    __m128 m60;
 };
 
-struct hkDiagonalizedMassProperties
+extern __m128 g_vectorfConstants_3_m128_f32_0;
+extern __m128 g_vectorfConstants_32_m128_f32_0;
+
+Object* hknpMotionCinfo_ctor(Object* apArg1)
 {
-    void unpack(hkMassProperties* properties) const;
+    apArg1->m0 = 0xffff;
+    (&apArg1->m2)[0] = 1;
+    apArg1->m4 = 0x3f800000;
+    apArg1->m8 = 0x3f800000;
+    __m128 value1 = g_vectorfConstants_3_m128_f32_0;
+    apArg1->mc = 0x5f7ffff0;
+    apArg1->m10 = 0x5f7ffff0;
+    apArg1->m20 = value1;
+    apArg1->m30 = _mm_setzero_ps();
+    __m128 value2 = g_vectorfConstants_32_m128_f32_0;
+    apArg1->m50 = _mm_setzero_ps();
+    apArg1->m60 = _mm_setzero_ps();
+    apArg1->m40 = value2;
+    return apArg1;
+}
+}   // namespace ns_hknpMotionCinfo_ctor
 
-    hkReal m_volume;
-    hkReal m_mass;
-    hkVector4f m_centerOfMass;
-    hkVector4f m_inertia;
-    hkQuaternionf m_inertiaOrientation;
-};
+// @f4 0x1417233b0
+namespace ns_hknpMotionCinfo_setBoxInertia {
 
-struct hkCompressedMassProperties
-{
-    void unpack(hkMassProperties& properties) const;
-
-    hkInt16 m_centerOfMass[4];
-    hkInt16 m_inertia[4];
-    hkInt16 m_inertiaOrientation[4];
-    hkReal m_mass;
-    hkReal m_volume;
-};
-
-struct hkMassElement
-{
-    hkMassElement() { m_transform.setIdentity(); }
-
-    hkMassProperties m_properties;
-    hkTransformf m_transform;
-};
-
-class hkInertiaTensorComputer
-{
-public:
-    static hkResult combineMassProperties(const hkArray<hkMassElement>& elements, hkMassProperties& properties);
-};
-
-class hkRefCountedProperties
-{
-public:
-    hkReferencedObject* accessProperty(hkUint16 key) const;
-};
-
-struct hknpShapeMassProperties : hkReferencedObject
-{
-    hkCompressedMassProperties m_massProperties;
-};
-
-struct hknpShapeType
-{
-    enum Enum : int;
-};
-class hkcdVertex;
-class hknpShapeSignals;
-struct hknpCdBody;
-struct hknpShapeKeyMask;
-struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
-struct hknpRayCastQuery;
-struct hknpPointQuery;
-struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-class hknpCollisionQueryCollector;
-struct hknpSolverInfo;
-
-class hkcdGsk
-{
-public:
-    struct Cache;
-};
-
-template <typename T>
-class hkBlockStream
-{
-public:
-    class Writer;
-};
-
-class hknpShape : public hkReferencedObject
-{
-public:
-    struct MassConfig
-    {
-        enum Quality
-        {
-            QUALITY_LOW
-        };
-
-        MassConfig()
-        {
-            m_massOrNegativeDensity = -1.0f;
-            m_inertiaFactor = 1.5f;
-            m_quality = QUALITY_LOW;
-        }
-
-        Quality m_quality;
-        hkReal m_inertiaFactor;
-        hkReal m_massOrNegativeDensity;
-    };
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(const hkVector4f&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(const hkUint8*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex*) const;
-    virtual int getSupportingFace(const hkVector4f&, const hkVector4f&, const hkcdGsk::Cache*, bool, hkUint32,
-                                  hkVector4f&, int&) const;
-    virtual hkReal calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(const SdfQuery&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(const hknpCdBody&, hkReal, int,
-                                          hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(hkUint32*, int, hkUint32, const GetShapeKeysConfig&) const;
-    virtual int getLeafShapes(const hkUint32*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(hknpCollisionQueryContext*, const hknpRayCastQuery&, const hknpQueryFilterData&,
-                             const hknpShapeQueryInfo&, hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(hknpCollisionQueryContext*, const hknpPointQuery&, const hknpQueryFilterData&,
-                                const hknpShapeQueryInfo&, hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext*, const hknpAabbQuery&, const hknpShapeQueryInfo&,
-                               const hknpQueryFilterData&, const hknpShapeQueryInfo&, hkArray<hkUint32>*, hkAabb*) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext*, const hknpAabbQuery&, const hknpShapeQueryInfo&,
-                               const hknpQueryFilterData&, const hknpShapeQueryInfo&, hknpCollisionQueryCollector*,
-                               hkAabb*) const;
-    virtual int selectLevelOfDetail(const hknpSolverInfo&, const hknpCdBody&, int) const;
-    virtual void buildMassProperties(const MassConfig&, hkDiagonalizedMassProperties&) const;
-
-    __forceinline hkResult getMassProperties(hkMassProperties& properties) const
-    {
-        const hkReferencedObject* stored = m_properties ? m_properties->accessProperty(0xf100) : nullptr;
-        if (!stored) {
-            return HK_FAILURE;
-        }
-        static_cast<const hknpShapeMassProperties*>(stored)->m_massProperties.unpack(properties);
-        return HK_SUCCESS;
-    }
-
-    hkUint8 m_shapeSettings[16];
-    const hkRefCountedProperties* m_properties;
-};
-
-struct hknpBodyCinfo
-{
-    const hknpShape* m_shape;
-    hkUint8 m_bodySettings[40];
-    hkVector4f m_position;
-    hkQuaternionf m_orientation;
-    hkUint8 m_attachmentSettings[16];
-};
-
+struct hknpMotionPropertiesId { hkUint16 value; };
 struct hknpMotionCinfo
 {
-    void initialize(const hknpBodyCinfo* bodyCinfos, int numBodies);
-    void setOrientationAndInertiaLocal(const hkQuaternionf& orientation, const hkMatrix3f& inertiaTensor);
-
-    hkUint16 m_motionPropertiesId;
-    hkBool m_enableDeactivation;
-    hkReal m_inverseMass;
-    hkReal m_massFactor;
-    hkReal m_maxLinearAccelerationDistancePerStep;
-    hkReal m_maxRotationToPreventTunneling;
-    hkVector4f m_inverseInertiaLocal;
-    hkVector4f m_centerOfMassWorld;
-    hkQuaternionf m_orientation;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-};
-
-static_assert(sizeof(hkMassProperties) == 0x50, "hkMassProperties layout");
-static_assert(sizeof(hkMassElement) == 0x90, "hkMassElement layout");
-static_assert(sizeof(hknpBodyCinfo) == 0x60, "hknpBodyCinfo layout");
-
-// src: shared symbol map
-void hknpMotionCinfo::initialize(const hknpBodyCinfo* bodyCinfos, int numBodies)
-{
-    const hkQuaternionf& orientation = bodyCinfos[0].m_orientation;
-    hkTransformf referenceTransform;
-    referenceTransform.setRotation(orientation);
-    const hkVector4f position = bodyCinfos[0].m_position;
-
-    hkMassProperties massProperties;
-    referenceTransform.getTranslation().setXYZ_W(position, hkVector4f::getZero());
-    if (numBodies == 1) {
-        const hknpShape* shape = bodyCinfos[0].m_shape;
-        if (shape->getMassProperties(massProperties) != HK_SUCCESS) {
-            const hknpShape::MassConfig config;
-            hkDiagonalizedMassProperties diagonalized;
-            shape->buildMassProperties(config, diagonalized);
-            diagonalized.unpack(&massProperties);
-        }
-    } else {
-        hkArray<hkMassElement> massElements;
-        massElements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i) {
-            hkMassElement& element = massElements[i];
-            const hknpShape* shape = bodyCinfos[i].m_shape;
-            if (shape->getMassProperties(element.m_properties) != HK_SUCCESS) {
-                const hknpShape::MassConfig config;
-                hkDiagonalizedMassProperties diagonalized;
-                shape->buildMassProperties(config, diagonalized);
-                diagonalized.unpack(&element.m_properties);
-            }
-            hkTransformf bodyTransform;
-            bodyTransform.setRotation(bodyCinfos[i].m_orientation);
-            bodyTransform.setTranslation(bodyCinfos[i].m_position);
-            massElements[i].m_transform.setMulMulInverse(bodyTransform, referenceTransform);
-        }
-        hkInertiaTensorComputer::combineMassProperties(massElements, massProperties);
-    }
-    m_inverseMass = 1.0f / massProperties.m_mass;
-    m_massFactor = 1.0f;
-    setOrientationAndInertiaLocal(orientation, massProperties.m_inertiaTensor);
-    m_centerOfMassWorld.setTransformedPos(referenceTransform, massProperties.m_centerOfMass);
-}
-}   // namespace ns_hknpMotionCinfo_initialize
-#pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x141722940
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatTwo")
-namespace ns_hknpMotionCinfo_initializeWithMass {
-// The Havok vector constants and SSE reciprocal coefficient used in this unit.
-#define g_vectorfConstants g_vectorfConstants_2
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#undef hkSse_floatTwo
-#undef g_vectorfConstants
-
-struct hkMassProperties
-{
-    float m_volume;
-    float m_mass;
-    hkVector4f m_centerOfMass;
-    hkMatrix3f m_inertiaTensor;
-
-    hkMassProperties() : m_volume(0.0f), m_mass(0.0f)
-    {
-        m_centerOfMass.setZero();
-        m_inertiaTensor.setZero();
-    }
-};
-
-struct hkDiagonalizedMassProperties
-{
-    float m_volume;
-    float m_mass;
-    hkVector4f m_centerOfMass;
-    hkVector4f m_inertiaTensor;
-    hkQuaternionf m_inertiaOrientation;
-
-    void unpack(hkMassProperties* propertiesOut) const;
-};
-
-struct hkCompressedMassProperties
-{
-    hkInt16 m_centerOfMass[4];
-    hkInt16 m_inertiaTensor[4];
-    hkInt16 m_inertiaOrientation[4];
-    float m_mass;
-    float m_volume;
-
-    void unpack(hkMassProperties& propertiesOut) const;
-};
-
-struct hknpShapeMassProperties : hkReferencedObject
-{
-    hkCompressedMassProperties m_massProperties;
-};
-
-struct hkMassElement
-{
-    hkMassProperties m_properties;
-    hkTransformf m_transform;
-
-    hkMassElement() { m_transform.setIdentity(); }
-};
-
-class hkInertiaTensorComputer
-{
-public:
-    static hkResult combineMassProperties(const hkArray<hkMassElement>& elements, hkMassProperties& propertiesOut);
-};
-
-class hkRefCountedProperties
-{
-public:
-    hkReferencedObject* accessProperty(hkUint16 key) const;
-};
-
-class hknpShapeSignals;
-class hkcdVertex;
-struct hknpCdBody;
-struct hknpShapeKeyMask;
-struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
-struct hknpRayCastQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-class hknpCollisionQueryCollector;
-struct hknpPointQuery;
-struct hknpAabbQuery;
-struct hknpSolverInfo;
-
-struct hknpShapeType
-{
-    enum Enum : int;
-};
-
-namespace hkcdGsk
-{
-struct Cache;
-}
-
-template <class T>
-class hkBlockStream
-{
-public:
-    class Writer;
-};
-
-class hknpShape : public hkReferencedObject
-{
-public:
-    struct MassConfig
-    {
-        enum Quality
-        {
-            QUALITY_LOW
-        };
-
-        Quality m_quality;
-        float m_inertiaFactor;
-        float m_massOrDensity;
-
-        MassConfig(Quality quality, float massOrDensity, float inertiaFactor)
-        {
-            m_massOrDensity = massOrDensity;
-            m_inertiaFactor = inertiaFactor;
-            m_quality = quality;
-        }
-    };
-
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertexOut) const;
-    virtual void convertVertexIdsToVertices(const hkUint8* ids, int count, hkcdVertex* verticesOut) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int face, hkVector4f& planeOut, int& angleOut) const;
-    virtual int getFaceVertices(int face, hkVector4f& planeOut, hkcdVertex verticesOut[]) const;
-    virtual int getSupportingFace(const hkVector4f& direction, const hkVector4f& position, const hkcdGsk::Cache* cache,
-                                  bool useCache, unsigned int previousFace, hkVector4f& planeOut, int& angleOut) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(const SdfQuery& query, SdfContactPoint* contactsOut) const;
-    virtual int getSignedDistanceContacts(const hknpCdBody& body, float maxDistance, int vertexOffset,
-                                          hkBlockStream<SdfContactPoint>::Writer& writer) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(unsigned int* keysOut, int capacity, unsigned int previousKey,
-                             const GetShapeKeysConfig& config) const;
-    virtual int getLeafShapes(const unsigned int* keys, int count, hknpShapeCollector* collector) const;
-    virtual void castRayImpl(hknpCollisionQueryContext* context, const hknpRayCastQuery& query,
-                             const hknpQueryFilterData& filter, const hknpShapeQueryInfo& shapeInfo,
-                             hknpCollisionQueryCollector* collector) const;
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filter, const hknpShapeQueryInfo& shapeInfo,
-                                hknpCollisionQueryCollector* collector) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                               const hknpShapeQueryInfo& queryInfo, const hknpQueryFilterData& filter,
-                               const hknpShapeQueryInfo& targetInfo, hkArray<unsigned int>* keysOut, hkAabb* aabbOut) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                               const hknpShapeQueryInfo& queryInfo, const hknpQueryFilterData& filter,
-                               const hknpShapeQueryInfo& targetInfo, hknpCollisionQueryCollector* collector,
-                               hkAabb* aabbOut) const;
-    virtual int selectLevelOfDetail(const hknpSolverInfo& solverInfo, const hknpCdBody& body, int lod) const;
-    virtual void buildMassProperties(const MassConfig& config, hkDiagonalizedMassProperties& propertiesOut) const;
-
-    __forceinline hkResult getMassProperties(hkMassProperties& propertiesOut) const
-    {
-        if (m_properties)
-        {
-            const hknpShapeMassProperties* properties =
-                static_cast<const hknpShapeMassProperties*>(m_properties->accessProperty(MASS_PROPERTIES_KEY));
-            if (properties)
-            {
-                properties->m_massProperties.unpack(propertiesOut);
-                return HK_SUCCESS;
-            }
-        }
-        return HK_FAILURE;
-    }
-
-private:
-    enum { MASS_PROPERTIES_KEY = 0xf100 };
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    float m_convexRadius;
-    hkUlong m_userData;
-    hkRefCountedProperties* m_properties;
-};
-
-struct hknpBodyCinfo
-{
-    const hknpShape* m_shape;
-    char m_bodySettings[0x28];
-    hkVector4f m_position;
-    hkQuaternionf m_orientation;
-    char m_creationSettings[0x10];
-};
-
-struct hknpMotionCinfo
-{
-    hkUint16 m_motionPropertiesId;
+    hknpMotionPropertiesId m_motionPropertiesId;
     hkBool m_enableDeactivation;
     float m_inverseMass;
     float m_massFactor;
@@ -462,558 +69,391 @@ struct hknpMotionCinfo
     hkVector4f m_linearVelocity;
     hkVector4f m_angularVelocity;
 
-    void initializeWithMass(const hknpBodyCinfo* bodyCinfos, int numBodies, float mass);
-    void setOrientationAndInertiaLocal(const hkQuaternionf& orientation, const hkMatrix3f& inertia);
+    void setBoxInertia(const hkVector4f& halfExtents, float mass);
 };
 
-static_assert(sizeof(hknpBodyCinfo) == 0x60, "hknpBodyCinfo layout");
-static_assert(sizeof(hkMassProperties) == 0x50, "hkMassProperties layout");
-static_assert(sizeof(hkMassElement) == 0x90, "hkMassElement layout");
-
-static __forceinline void getOrBuildMassProperties(const hknpShape* shape, hkMassProperties& propertiesOut)
+// src: PC_PDB_2019 0x1417233b0
+void hknpMotionCinfo::setBoxInertia(const hkVector4f& halfExtents, float mass)
 {
-    if (shape->getMassProperties(propertiesOut) != HK_SUCCESS)
-    {
-        const hknpShape::MassConfig config(hknpShape::MassConfig::QUALITY_LOW, -1.0f, 1.5f);
-        hkDiagonalizedMassProperties diagonalized;
-        shape->buildMassProperties(config, diagonalized);
-        diagonalized.unpack(&propertiesOut);
-    }
+    const float factor = mass * (1.0f / 3.0f);
+    const float x = halfExtents(0);
+    const float y = halfExtents(1);
+    const float z = halfExtents(2);
+    hkVector4f inertia;
+    inertia.set(factor * (y*y + z*z), factor * (x*x + z*z), factor * (x*x + y*y), 1.0f);
+    m_inverseInertiaLocal.setReciprocal(inertia);
+    m_inverseInertiaLocal.setW(hkVector4f::getConstant<HK_QUADREAL_1>());
+    m_inverseMass = 1.0f / mass;
+}
+}   // namespace ns_hknpMotionCinfo_setBoxInertia
+
+// @f4 0x141723460
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatHigh")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hknpMotionCinfo_setOrientationAndInertiaLocal {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define hkSse_floatHigh xmm_5f7ffff05f7ffff05f7ffff05f7ffff0
+#undef hkSse_floatThree
+#undef hkSse_floatHalf
+#undef hkSse_floatHigh
+
+struct hknpMotionCinfo
+{
+    unsigned short m_motionPropertiesId;
+    hkBool m_enableDeactivation;
+    float m_inverseMass;
+    float m_massFactor;
+    float m_maxLinearAccelerationDistancePerStep;
+    float m_maxRotationToPreventTunneling;
+    hkVector4f m_inverseInertiaLocal;
+    hkVector4f m_centerOfMassWorld;
+    hkQuaternionf m_orientation;
+
+    void setOrientationAndInertiaLocal(const hkQuaternionf& bodyOrientation, const hkMatrix3f& inertia);
+};
+
+// src: PC_PDB_2019 0x141723460
+void hknpMotionCinfo::setOrientationAndInertiaLocal(const hkQuaternionf& bodyOrientation,
+                                                  const hkMatrix3f& inertia)
+{
+    hkRotationf eigenVec;
+    hkVector4f eigenVal;
+    inertia.diagonalizeSymmetricApproximation(eigenVec, eigenVal, 10);
+    hkVector4f inverseInertia;
+    inverseInertia.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_HIGH>(eigenVal);
+    inverseInertia.setComponent<3>(hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+    m_inverseInertiaLocal = inverseInertia;
+    hkQuaternionf bodyQmotion;
+    bodyQmotion.set(eigenVec);
+    bodyQmotion.normalize<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
+    m_orientation.setMul(bodyOrientation, bodyQmotion);
 }
 
-// src: PC_PDB_2019 0x141722940
-void hknpMotionCinfo::initializeWithMass(const hknpBodyCinfo* bodyCinfos, int numBodies, float mass)
-{
-    const hkQuaternionf& orientation = bodyCinfos[0].m_orientation;
-    hkTransformf firstBodyTransform;
-    firstBodyTransform.setRotation(orientation);
-    hkMassProperties properties;
-    firstBodyTransform.setTranslation(bodyCinfos[0].m_position);
-    firstBodyTransform.getTranslation().setW(hkVector4f::getConstant<HK_QUADREAL_0>());
 
-    if (numBodies == 1)
+}   // namespace ns_hknpMotionCinfo_setOrientationAndInertiaLocal
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatHigh")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x1417235c0
+namespace ns_getOrBuildMassProperties {
+struct Object2 {
+    uint8_t unk00[0x40];
+};
+
+struct Setup {
+    uint32_t unk00;
+    float unk04;
+    float unk08;
+};
+
+struct Holder;
+
+struct Found {
+    uint8_t unk00[0x10];
+    Object2 location;
+};
+
+struct Object {
+    virtual void unk00() = 0;
+    virtual void unk08() = 0;
+    virtual void unk10() = 0;
+    virtual void unk18() = 0;
+    virtual void unk20() = 0;
+    virtual void unk28() = 0;
+    virtual void unk30() = 0;
+    virtual void unk38() = 0;
+    virtual void unk40() = 0;
+    virtual void unk48() = 0;
+    virtual void unk50() = 0;
+    virtual void unk58() = 0;
+    virtual void unk60() = 0;
+    virtual void unk68() = 0;
+    virtual void unk70() = 0;
+    virtual void unk78() = 0;
+    virtual void unk80() = 0;
+    virtual void unk88() = 0;
+    virtual void unk90() = 0;
+    virtual void unk98() = 0;
+    virtual void unka0() = 0;
+    virtual void unka8() = 0;
+    virtual void unkb0() = 0;
+    virtual void unkb8() = 0;
+    virtual void unkc0() = 0;
+    virtual void unkc8() = 0;
+    virtual void unkd0() = 0;
+    virtual void unkd8(Setup* setup, Object2* result) = 0;
+
+    uint8_t unk08data[0x18];
+    Holder* holder;
+};
+
+extern "C" {
+extern float real_3fc00000;
+extern float real_bf800000;
+
+Found* hkRefCountedProperties_accessProperty(Holder* holder, uint32_t code);
+void hkCompressedMassProperties_unpack_hkMassProperties(Object2* location, void* arg);
+void hkDiagonalizedMassProperties_unpack(Object2* result, void* arg);
+}
+
+void getOrBuildMassProperties(Object* object, void* arg)
+{
+    Holder* holder = object->holder;
+    Found* found;
+    if (holder == 0)
+        goto useDefault;
+    found = hkRefCountedProperties_accessProperty(holder, 0xf100);
+    if (found == 0)
+        goto useDefault;
+    return hkCompressedMassProperties_unpack_hkMassProperties(&found->location, arg);
+
+useDefault:
     {
-        getOrBuildMassProperties(bodyCinfos[0].m_shape, properties);
+        Setup input;
+        input.unk08 = real_bf800000;
+        input.unk04 = real_3fc00000;
+        input.unk00 = 0;
+
+        Object2 result;
+        object->unkd8(&input, &result);
+        hkDiagonalizedMassProperties_unpack(&result, arg);
+    }
+}
+}   // namespace ns_getOrBuildMassProperties
+
+// @f4 0x141723910
+namespace ns_hkArrayBase_hkMassElement_reserve {
+struct HashSlot
+{
+    uint32_t value;
+};
+
+struct HashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+
+void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+
+HashSlot* hkArrayBase_hkMassElement_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve(slot, key, table, capacity, 0x90);
     }
     else
     {
-        hkArray<hkMassElement> elements;
-        elements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i)
-        {
-            const hknpShape* shape = bodyCinfos[i].m_shape;
-            hkMassProperties& elementProperties = elements[i].m_properties;
-            getOrBuildMassProperties(shape, elementProperties);
-            hkTransformf bodyTransform;
-            bodyTransform.set(bodyCinfos[i].m_orientation, bodyCinfos[i].m_position);
-            elements[i].m_transform.setMulMulInverse(bodyTransform, firstBodyTransform);
-        }
-        hkInertiaTensorComputer::combineMassProperties(elements, properties);
+        slot->value = 0;
     }
-
-    m_inverseMass = 1.0f / mass;
-    hkSimdFloat32 massFactor = hkSimdFloat32::fromFloat(mass);
-    massFactor.div(hkSimdFloat32::fromFloat(properties.m_mass));
-    m_massFactor = massFactor.getReal();
-    properties.m_inertiaTensor.mul(massFactor);
-    setOrientationAndInertiaLocal(orientation, properties.m_inertiaTensor);
-    m_centerOfMassWorld.setTransformedPos(firstBodyTransform, properties.m_centerOfMass);
+    return slot;
 }
-}   // namespace ns_hknpMotionCinfo_initializeWithMass
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatTwo")
+}   // namespace ns_hkArrayBase_hkMassElement_reserve
 
-// @f4 0x141722cd0
-#pragma push_macro("g_vectorfConstants")
-#pragma push_macro("hkSse_floatTwo")
-namespace ns_hknpMotionCinfo_initializeWithDensity {
-#define g_vectorfConstants g_vectorfConstants_2
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-
-struct hkMassProperties
+// @f4 0x141723960
+namespace ns_hkArrayBase_hkMassElement_setSize {
+enum hkResultEnum
 {
-    inline hkMassProperties() : m_volume(0.0f), m_mass(0.0f)
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult
+{
+    hkResult(hkResultEnum b) : m_enum(b) {}
+
+    hkResultEnum m_enum;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+class hkArrayUtil
+{
+public:
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
+
+    // (Havok declares these HK_FORCE_INLINE.)
+    template<typename T>
+    static __forceinline void destruct(T* t, int n)
     {
-        m_centerOfMass.setZero();
-        m_inertiaTensor.setZero();
-    }
-
-    float m_volume;
-    float m_mass;
-    hkVector4f m_centerOfMass;
-    hkMatrix3f m_inertiaTensor;
-};
-
-struct hkDiagonalizedMassProperties
-{
-    void unpack(hkMassProperties* properties) const;
-
-    float m_volume;
-    float m_mass;
-    hkVector4f m_centerOfMass;
-    hkVector4f m_inertiaTensor;
-    hkQuaternionf m_majorAxisSpace;
-};
-
-struct hkCompressedMassProperties
-{
-    void unpack(hkMassProperties& properties) const;
-
-    __declspec(align(16)) hkUint8 m_packed[32];
-};
-
-struct hknpShapeMassProperties : public hkReferencedObject
-{
-    hkCompressedMassProperties m_massProperties;
-};
-
-struct hkMassElement
-{
-    inline hkMassElement()
-    {
-        m_transform.setIdentity();
-    }
-
-    hkMassProperties m_properties;
-    hkTransformf m_transform;
-};
-
-class hkInertiaTensorComputer
-{
-public:
-    static hkResult combineMassProperties(const hkArray<hkMassElement>& elements, hkMassProperties& properties);
-};
-
-class hkRefCountedProperties
-{
-public:
-    hkReferencedObject* accessProperty(hkUint16 key) const;
-};
-
-struct hknpShapeType
-{
-    enum Enum { INVALID };
-};
-
-class hknpShapeSignals;
-class hkcdVertex;
-namespace hkcdGsk { struct Cache; }
-template <class T>
-class hkBlockStream
-{
-public:
-    class Writer;
-};
-struct hknpCdBody;
-struct hknpShapeKeyMask;
-struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
-struct hknpRayCastQuery;
-struct hknpPointQuery;
-struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-class hknpCollisionQueryCollector;
-struct hknpSolverInfo;
-
-class hknpShape : public hkReferencedObject
-{
-public:
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-
-    struct MassConfig
-    {
-        enum Quality { QUALITY_LOW };
-
-        inline MassConfig()
+        for (int i = n - 1; i >= 0; --i)
         {
-            m_massOrDensity = -1.0f;
-            m_inertiaFactor = 1.5f;
-            m_quality = QUALITY_LOW;
+            t[i].~T();
         }
+    }
 
-        Quality m_quality;
-        float m_inertiaFactor;
-        float m_massOrDensity;
+    template<typename T>
+    static __forceinline void construct(T* t, int n)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            new (t + i) T();
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
     };
 
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf&, hkAabb&) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex*, int) const;
-    virtual void getSupportingVertex(const hkVector4f&, hkcdVertex*) const;
-    virtual void convertVertexIdsToVertices(const hkUint8*, int, hkcdVertex*) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int, hkVector4f&, int&) const;
-    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex*) const;
-    virtual int getSupportingFace(const hkVector4f&, const hkVector4f&, const hkcdGsk::Cache*, bool, hkUint32,
-                                  hkVector4f&, int&) const;
-    virtual float calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(const SdfQuery&, SdfContactPoint*) const;
-    virtual int getSignedDistanceContacts(const hknpCdBody&, float, int, hkBlockStream<SdfContactPoint>::Writer&) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(hkUint32*, int, hkUint32, const GetShapeKeysConfig&) const;
-    virtual int getLeafShapes(const hkUint32*, int, hknpShapeCollector*) const;
-    virtual void castRayImpl(hknpCollisionQueryContext*, const hknpRayCastQuery&, const hknpQueryFilterData&,
-                             const hknpShapeQueryInfo&, hknpCollisionQueryCollector*) const;
-    virtual void queryPointImpl(hknpCollisionQueryContext*, const hknpPointQuery&, const hknpQueryFilterData&,
-                                const hknpShapeQueryInfo&, hknpCollisionQueryCollector*) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext*, const hknpAabbQuery&, const hknpShapeQueryInfo&,
-                               const hknpQueryFilterData&, const hknpShapeQueryInfo&, hknpCollisionQueryCollector*,
-                               hkAabb*) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext*, const hknpAabbQuery&, const hknpShapeQueryInfo&,
-                               const hknpQueryFilterData&, const hknpShapeQueryInfo&, hkArray<hkUint32>*, hkAabb*) const;
-    virtual int selectLevelOfDetail(const hknpSolverInfo&, const hknpCdBody&, int) const;
-    virtual void buildMassProperties(const MassConfig& config, hkDiagonalizedMassProperties& properties) const;
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    inline hkResult getMassProperties(hkMassProperties& properties) const
+    void _reserve(hkMemoryAllocator& alloc, int n)
     {
-        const hkReferencedObject* property = m_properties ? m_properties->accessProperty(MASS_PROPERTIES) : 0;
-        if (property) {
-            static_cast<const hknpShapeMassProperties*>(property)->m_massProperties.unpack(properties);
-            return HK_SUCCESS;
-        }
-        return HK_FAILURE;
-    }
-
-private:
-    enum { MASS_PROPERTIES = 0xf100 };
-
-    hkUint8 m_shapeData[16];
-    hkRefCountedProperties* m_properties;
-};
-
-struct hknpBodyCinfo
-{
-    const hknpShape* m_shape;
-    hkUint8 m_bodyData[40];
-    hkVector4f m_position;
-    hkQuaternionf m_orientation;
-    hkUint8 m_attachmentData[16];
-};
-
-struct hknpMotionCinfo
-{
-    void initializeWithDensity(const hknpBodyCinfo* bodyCinfos, int numBodies, float density);
-    void setOrientationAndInertiaLocal(const hkQuaternionf& orientation, const hkMatrix3f& inertiaTensor);
-
-    hkUint16 m_motionPropertiesId;
-    hkBool m_enableDeactivation;
-    float m_inverseMass;
-    float m_massFactor;
-    float m_maxLinearAccelerationDistancePerStep;
-    float m_maxRotationToPreventTunneling;
-    hkVector4f m_inverseInertiaLocal;
-    hkVector4f m_centerOfMassWorld;
-    hkQuaternionf m_orientation;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-};
-
-static_assert(sizeof(hkMassProperties) == 0x50, "mass properties layout");
-static_assert(sizeof(hkDiagonalizedMassProperties) == 0x40, "diagonalized mass properties layout");
-static_assert(sizeof(hkMassElement) == 0x90, "mass element layout");
-static_assert(sizeof(hknpBodyCinfo) == 0x60, "body configuration stride");
-
-// src: shared executable symbol map, 0x141722cd0
-void hknpMotionCinfo::initializeWithDensity(const hknpBodyCinfo* bodyCinfos, int numBodies, float density)
-{
-    const hkQuaternionf& firstOrientation = bodyCinfos[0].m_orientation;
-    hkTransformf worldFromFirstBody;
-    worldFromFirstBody.setRotation(firstOrientation);
-    hkVector4f firstPosition;
-    firstPosition.setXYZ_W(bodyCinfos[0].m_position, hkVector4f::getConstant<HK_QUADREAL_0>());
-    hkMassProperties massProperties;
-    worldFromFirstBody.setTranslation(firstPosition);
-
-    if (numBodies == 1) {
-        const hknpShape* shape = bodyCinfos[0].m_shape;
-        if (shape->getMassProperties(massProperties) != HK_SUCCESS) {
-            hknpShape::MassConfig config;
-            hkDiagonalizedMassProperties diagonalized;
-            shape->buildMassProperties(config, diagonalized);
-            diagonalized.unpack(&massProperties);
-        }
-    } else {
-        hkArray<hkMassElement> elements;
-        elements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i) {
-            const hknpShape* shape = bodyCinfos[i].m_shape;
-            hkMassProperties& bodyMassProperties = elements[i].m_properties;
-            if (shape->getMassProperties(bodyMassProperties) != HK_SUCCESS) {
-                hknpShape::MassConfig config;
-                hkDiagonalizedMassProperties diagonalized;
-                shape->buildMassProperties(config, diagonalized);
-                diagonalized.unpack(&bodyMassProperties);
-            }
-            hkTransformf worldFromBody;
-            worldFromBody.setRotation(bodyCinfos[i].m_orientation);
-            worldFromBody.setTranslation(bodyCinfos[i].m_position);
-            elements[i].m_transform.setMulMulInverse(worldFromBody, worldFromFirstBody);
-        }
-        hkInertiaTensorComputer::combineMassProperties(elements, massProperties);
-    }
-
-    const float mass = massProperties.m_volume * density;
-    m_inverseMass = 1.0f / mass;
-    hkSimdFloat32 massFactor = hkSimdFloat32::fromFloat(mass);
-    massFactor.div(hkSimdFloat32::fromFloat(massProperties.m_mass));
-    m_massFactor = massFactor.getReal();
-    massProperties.m_inertiaTensor.mul(massFactor);
-    setOrientationAndInertiaLocal(firstOrientation, massProperties.m_inertiaTensor);
-    m_centerOfMassWorld.setTransformedPos(worldFromFirstBody, massProperties.m_centerOfMass);
-}
-}   // namespace ns_hknpMotionCinfo_initializeWithDensity
-#pragma pop_macro("g_vectorfConstants")
-#pragma pop_macro("hkSse_floatTwo")
-
-// @f4 0x141723070
-#pragma push_macro("g_vectorfConstants")
-namespace ns_hknpMotionCinfo_initializeAsKeyFramed {
-// The Havok vector constant table used by this physics unit.
-#define g_vectorfConstants g_vectorfConstants_2
-#undef g_vectorfConstants
-
-struct hkMassProperties {
-    hkReal m_volume;
-    hkReal m_mass;
-    hkVector4f m_centerOfMass;
-    hkMatrix3f m_inertiaTensor;
-
-    hkMassProperties() : m_volume(0.0f), m_mass(0.0f)
-    {
-        m_centerOfMass.setZero();
-        m_inertiaTensor.setZero();
-    }
-};
-
-struct hkDiagonalizedMassProperties {
-    hkReal m_volume;
-    hkReal m_mass;
-    hkVector4f m_centerOfMass;
-    hkVector4f m_inertia;
-    hkQuaternionf m_majorAxisSpace;
-
-    void unpack(hkMassProperties* properties) const;
-};
-
-struct hkCompressedMassProperties {
-    hkInt16 m_centerOfMass[4];
-    hkInt16 m_inertia[4];
-    hkUint16 m_majorAxisSpace[4];
-    hkReal m_volume;
-    hkReal m_mass;
-
-    void unpack(hkMassProperties& properties) const;
-};
-
-struct hknpShapeMassProperties : hkReferencedObject {
-    hkCompressedMassProperties m_massProperties;
-};
-
-class hkRefCountedProperties {
-public:
-    hkReferencedObject* accessProperty(hkUint16 key) const;
-};
-
-namespace hknpShapeType {
-enum Enum : int;
-}
-class hknpShapeSignals;
-class hkcdVertex;
-class hkcdGsk {
-public:
-    struct Cache;
-};
-template <typename T>
-class hkBlockStream {
-public:
-    class Writer;
-};
-struct hknpCdBody;
-struct hknpShapeKeyMask;
-struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
-struct hknpRayCastQuery;
-struct hknpPointQuery;
-struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-class hknpCollisionQueryCollector;
-struct hknpSolverInfo;
-
-class hknpShape : public hkReferencedObject {
-public:
-    enum PropertyKey { MASS_PROPERTIES = 0xf100 };
-
-    struct MassConfig {
-        enum Quality { QUALITY_LOW };
-
-        Quality m_quality;
-        hkReal m_inertiaFactor;
-        hkReal m_massOrNegativeDensity;
-
-        MassConfig()
+        const int capacity = getCapacity();
+        if (capacity < n)
         {
-            m_massOrNegativeDensity = -1.0f;
-            m_inertiaFactor = 1.5f;
-            m_quality = QUALITY_LOW;
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
         }
-    };
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabb) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertex) const;
-    virtual void convertVertexIdsToVertices(const hkUint8* ids, int numIds, hkcdVertex* vertices) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int face, hkVector4f& plane, int& minAngle) const;
-    virtual int getFaceVertices(int face, hkVector4f& plane, hkcdVertex* vertices) const;
-    virtual int getSupportingFace(const hkVector4f& point, const hkVector4f& direction, const hkcdGsk::Cache* cache,
-                                  bool useB, hkUint32 key, hkVector4f& plane, int& minAngle) const;
-    virtual hkReal calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(const SdfQuery& query, SdfContactPoint* contacts) const;
-    virtual int getSignedDistanceContacts(const hknpCdBody& body, hkReal maxDistance, int vertexOffset,
-                                          hkBlockStream<SdfContactPoint>::Writer& contacts) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(hkUint32* keys, int capacity, hkUint32 previousKey, const GetShapeKeysConfig& config) const;
-    virtual int getLeafShapes(const hkUint64* keys, int numKeys, hknpShapeCollector* collector) const;
-    virtual void castRayImpl(hknpCollisionQueryContext* context, const hknpRayCastQuery& query,
-                             const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& shapeInfo,
-                             hknpCollisionQueryCollector* collector) const;
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& shapeInfo,
-                                hknpCollisionQueryCollector* collector) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                               const hknpShapeQueryInfo& queryInfo, const hknpQueryFilterData& filterData,
-                               const hknpShapeQueryInfo& shapeInfo, hknpCollisionQueryCollector* collector,
-                               hkAabb* aabb) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                               const hknpShapeQueryInfo& queryInfo, const hknpQueryFilterData& filterData,
-                               const hknpShapeQueryInfo& shapeInfo, hkArray<hkUint32>* keys,
-                               hkAabb* aabb) const;
-    virtual int selectLevelOfDetail(const hknpSolverInfo& solverInfo, const hknpCdBody& body, int lod) const;
-    virtual void buildMassProperties(const MassConfig& config, hkDiagonalizedMassProperties& properties) const;
-
-    hkUint8 m_shapeData[0x10];
-    hkRefCountedProperties* m_properties;
-};
-
-struct hkMassElement {
-    hkMassProperties m_properties;
-    hkTransformf m_transform;
-
-    hkMassElement() { m_transform.setIdentity(); }
-};
-
-class hkInertiaTensorComputer {
-public:
-    static hkResult combineMassProperties(const hkArray<hkMassElement>& elements, hkMassProperties& properties);
-};
-
-struct hknpBodyCinfo {
-    const hknpShape* m_shape;
-    hkUint8 m_bodyData[0x28];
-    hkVector4f m_position;
-    hkQuaternionf m_orientation;
-    hkUint8 m_bodyOptions[0x10];
-};
-
-struct hknpMotionPropertiesId : hkHandle<hkUint16, 0xffff, hknpMotionPropertiesId> {
-    enum Preset { KEYFRAMED = 2 };
-
-    explicit hknpMotionPropertiesId(int value) { m_value = static_cast<hkUint16>(value); }
-};
-
-struct hknpMotionCinfo {
-    hknpMotionPropertiesId m_motionPropertiesId;
-    hkBool m_enableDeactivation;
-    hkReal m_inverseMass;
-    hkReal m_massFactor;
-    hkReal m_maxLinearAccelerationDistancePerStep;
-    hkReal m_maxRotationToPreventTunneling;
-    hkVector4f m_inverseInertiaLocal;
-    hkVector4f m_centerOfMassWorld;
-    hkQuaternionf m_orientation;
-    hkVector4f m_linearVelocity;
-    hkVector4f m_angularVelocity;
-
-    void initializeAsKeyFramed(const hknpBodyCinfo* bodyCinfos, int numBodies);
-};
-
-static inline const hknpShapeMassProperties* getShapeMassProperties(const hknpShape* shape)
-{
-    return shape->m_properties
-        ? static_cast<const hknpShapeMassProperties*>(shape->m_properties->accessProperty(hknpShape::MASS_PROPERTIES))
-        : 0;
-}
-
-static_assert(sizeof(hknpBodyCinfo) == 0x60, "hknpBodyCinfo stride");
-static_assert(sizeof(hkMassElement) == 0x90, "hkMassElement stride");
-
-// src: shared symbols, 0x141723070
-void hknpMotionCinfo::initializeAsKeyFramed(const hknpBodyCinfo* bodyCinfos, int numBodies)
-{
-    const hkQuaternionf& orientation = bodyCinfos[0].m_orientation;
-    hkTransformf bodyTransform;
-    bodyTransform.getRotation().set(orientation);
-    bodyTransform.getTranslation().setXYZ_W(bodyCinfos[0].m_position, hkVector4f::getZero());
-
-    hkMassProperties properties;
-    if (numBodies == 1) {
-        const hknpShape* shape = bodyCinfos[0].m_shape;
-        if (const hknpShapeMassProperties* stored = getShapeMassProperties(shape)) {
-            stored->m_massProperties.unpack(properties);
-        } else {
-            const hknpShape::MassConfig config;
-            hkDiagonalizedMassProperties diagonalized;
-            shape->buildMassProperties(config, diagonalized);
-            diagonalized.unpack(&properties);
-        }
-    } else {
-        hkArray<hkMassElement> elements;
-        elements.setSize(numBodies);
-        for (int i = 0; i < numBodies; ++i) {
-            const hknpShape* shape = bodyCinfos[i].m_shape;
-            hkMassProperties& elementProperties = elements[i].m_properties;
-            if (const hknpShapeMassProperties* stored = getShapeMassProperties(shape)) {
-                stored->m_massProperties.unpack(elementProperties);
-            } else {
-                const hknpShape::MassConfig config;
-                hkDiagonalizedMassProperties diagonalized;
-                shape->buildMassProperties(config, diagonalized);
-                diagonalized.unpack(&elementProperties);
-            }
-            hkTransformf bodyTransformOther;
-            bodyTransformOther.set(bodyCinfos[i].m_orientation, bodyCinfos[i].m_position);
-            elements[i].m_transform.setMulMulInverse(bodyTransformOther, bodyTransform);
-        }
-        hkInertiaTensorComputer::combineMassProperties(elements, properties);
     }
 
-    m_centerOfMassWorld.setTransformedPos(bodyTransform, properties.m_centerOfMass);
-    m_orientation = orientation;
-    m_inverseInertiaLocal.setZero();
-    m_inverseMass = 0.0f;
-    m_motionPropertiesId = hknpMotionPropertiesId(hknpMotionPropertiesId::KEYFRAMED);
-}
-}   // namespace ns_hknpMotionCinfo_initializeAsKeyFramed
-#pragma pop_macro("g_vectorfConstants")
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
 
-// @f4 0x141723660
-#pragma push_macro("g_vectorfConstants")
-namespace ns_getCombinedMassProperties {
-#define g_vectorfConstants g_vectorfConstants_2
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
+    {
+        clear();
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        {
+            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    // Resizes to n elements, destroying removed ones and default-constructing new ones.
+    // src: PC_PDB_2019 0x141723960
+    void _setSize(hkMemoryAllocator& alloc, int n)
+    {
+        _reserve(alloc, n);
+        hkArrayUtil::destruct(m_data + n, m_size - n);
+        hkArrayUtil::construct(m_data + m_size, n - m_size);
+        m_size = n;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    hkArray()
+    {
+        this->m_data = 0;
+        this->m_size = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+
+    ~hkArray()
+    {
+        this->_clearAndDeallocate(Allocator::get(this));
+    }
+};
+
+
+class hkVector4f
+{
+public:
+    void setZero() { m_quad = _mm_setzero_ps(); }
+
+    __m128 m_quad;
+};
+
+// hkVector4f constants (1,0,0,0), (0,1,0,0), (0,0,1,0) in the game's data.
+extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
+extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
+extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
+
+class hkMatrix3f
+{
+public:
+    void setZero()
+    {
+        m_col0.setZero();
+        m_col1.setZero();
+        m_col2.setZero();
+    }
+
+    void setIdentity()
+    {
+        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
+        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0.m_quad;
+        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0.m_quad;
+    }
+
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+};
+
+class hkRotationf : public hkMatrix3f
+{
+};
+
+class hkTransformf
+{
+public:
+    void setIdentity()
+    {
+        m_rotation.setIdentity();
+        m_translation.setZero();
+    }
+
+    hkRotationf m_rotation;
+    hkVector4f  m_translation;
+};
 
 struct hkMassProperties
 {
@@ -1023,8 +463,8 @@ struct hkMassProperties
         m_inertiaTensor.setZero();
     }
 
-    hkReal m_volume;
-    hkReal m_mass;
+    float      m_volume;
+    float      m_mass;
     hkVector4f m_centerOfMass;
     hkMatrix3f m_inertiaTensor;
 };
@@ -1037,199 +477,235 @@ struct hkMassElement
     }
 
     hkMassProperties m_properties;
-    hkTransformf m_transform;
+    hkTransformf     m_transform;
 };
 
-struct hkDiagonalizedMassProperties
+template void hkArrayBase<hkMassElement>::_setSize(hkMemoryAllocator& alloc, int n);
+}   // namespace ns_hkArrayBase_hkMassElement_setSize
+
+// @f4 0x141723a50
+namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_setSize {
+enum hkResultEnum
 {
-    void unpack(hkMassProperties* propertiesOut) const;
-
-    hkVector4f m_centerOfMass;
-    hkVector4f m_inertiaTensor;
-    hkQuaternionf m_majorAxisSpace;
-    hkReal m_volume;
-    hkReal m_mass;
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
 };
 
-struct hkCompressedMassProperties
+struct hkResult
 {
-    void unpack(hkMassProperties& propertiesOut) const;
+    hkResult(hkResultEnum b) : m_enum(b) {}
 
-    hkInt16 m_centerOfMass[4];
-    hkInt16 m_inertiaTensor[4];
-    hkInt16 m_majorAxisSpace[4];
-    hkReal m_volume;
-    hkReal m_mass;
+    hkResultEnum m_enum;
 };
 
-struct hknpShapeMassProperties : hkReferencedObject
-{
-    hkCompressedMassProperties m_massProperties;
-};
-
-class hkRefCountedProperties
+class hkMemoryAllocator
 {
 public:
-    hkReferencedObject* accessProperty(hkUint16 key) const;
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
 };
 
-class hkcdVertex;
-struct hkcdGsk
-{
-    struct Cache;
-};
-template <typename T>
-class hkBlockStream
+class hkArrayUtil
 {
 public:
-    class Writer;
-};
-struct hkGeometry;
-struct hknpCdBody;
-struct hknpShapeKeyMask;
-struct hknpShapeCollector;
-struct hknpCollisionQueryContext;
-struct hknpRayCastQuery;
-struct hknpPointQuery;
-struct hknpAabbQuery;
-struct hknpQueryFilterData;
-struct hknpShapeQueryInfo;
-struct hknpSolverInfo;
-class hknpCollisionQueryCollector;
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
 
-namespace hknpShapeType
-{
-enum Enum : int;
-}
-
-// src: PC_PDB_2019 0x1414d9650 (shape mass interface and adjacent virtuals)
-class hknpShape : public hkReferencedObject
-{
-public:
-    struct MassConfig
+    // (Havok declares these HK_FORCE_INLINE.)
+    template<typename T>
+    static __forceinline void destruct(T* t, int n)
     {
-        enum Quality
+        for (int i = n - 1; i >= 0; --i)
         {
-            QUALITY_LOW
-        };
-
-        Quality m_quality;
-        hkReal m_inertiaFactor;
-        hkReal m_massOrDensity;
-    };
-
-    struct SdfQuery;
-    struct SdfContactPoint;
-    struct GetShapeKeysConfig;
-
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
-    virtual class hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertexOut) const;
-    virtual void convertVertexIdsToVertices(const hkUint8* ids, int count, hkcdVertex* verticesOut) const;
-    virtual int getNumberOfFaces() const;
-    virtual void getFaceInfo(int face, hkVector4f& planeOut, int& vertexCountOut) const;
-    virtual int getFaceVertices(int face, hkVector4f& planeOut, hkcdVertex* verticesOut) const;
-    virtual int getSupportingFace(const hkVector4f& direction, const hkVector4f& position, const hkcdGsk::Cache* cache,
-                                  bool useCache, hkUint32 previousFace, hkVector4f& planeOut, int& vertexCountOut) const;
-    virtual hkReal calcMinAngleBetweenFaces() const;
-    virtual void getSignedDistances(const SdfQuery& query, SdfContactPoint* contactsOut) const;
-    virtual int getSignedDistanceContacts(const hknpCdBody& body, hkReal maxDistance, int vertexOffset,
-                                          hkBlockStream<SdfContactPoint>::Writer& contactsOut) const;
-    virtual hknpShapeKeyMask* createShapeKeyMask() const;
-    virtual int getShapeKeys(hkUint32* keys, int count, hkUint32 previousKey, const GetShapeKeysConfig& config) const;
-    virtual int getLeafShapes(const hkUint32* keys, int count, hknpShapeCollector* collector) const;
-    virtual void castRayImpl(hknpCollisionQueryContext* context, const hknpRayCastQuery& query,
-                             const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& targetShape,
-                             hknpCollisionQueryCollector* collector) const;
-    virtual void queryPointImpl(hknpCollisionQueryContext* context, const hknpPointQuery& query,
-                                const hknpQueryFilterData& filterData, const hknpShapeQueryInfo& targetShape,
-                                hknpCollisionQueryCollector* collector) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                               const hknpShapeQueryInfo& queryShape, const hknpQueryFilterData& filterData,
-                               const hknpShapeQueryInfo& targetShape, hkArray<hkUint32>* keysOut, hkAabb* aabbOut) const;
-    virtual void queryAabbImpl(hknpCollisionQueryContext* context, const hknpAabbQuery& query,
-                               const hknpShapeQueryInfo& queryShape, const hknpQueryFilterData& filterData,
-                               const hknpShapeQueryInfo& targetShape, hknpCollisionQueryCollector* collector,
-                               hkAabb* aabbOut) const;
-    virtual int selectLevelOfDetail(const hknpSolverInfo& solverInfo, const hknpCdBody& body, int level) const;
-    virtual void buildMassProperties(const MassConfig& config, hkDiagonalizedMassProperties& propertiesOut) const;
-
-    hkUint16 m_flags;
-    hkUint8 m_numShapeKeyBits;
-    hkUint8 m_dispatchType;
-    hkReal m_convexRadius;
-    hkUlong m_userData;
-    const hkRefCountedProperties* m_properties;
-};
-
-// src: reasoned field layout for the body creation parameters
-struct hknpBodyCinfo
-{
-    hkRefPtr<const hknpShape> m_shape;
-    hkUint32 m_motionId;
-    hkUint16 m_materialId;
-    hkUint8 m_qualityId;
-    hkUint32 m_collisionFilterInfo;
-    hkUint32 m_flags;
-    const char* m_name;
-    hkUlong m_userData;
-    hkReal m_collisionLookAheadDistance;
-    hkVector4f m_position;
-    hkQuaternionf m_orientation;
-    hkVector4f m_centerOfMass;
-};
-
-class hkInertiaTensorComputer
-{
-public:
-    static hkResult combineMassProperties(const hkArray<hkMassElement>& elements, hkMassProperties& propertiesOut);
-};
-
-namespace
-{
-// src: PC_PDB_2019 0x141723660
-void getCombinedMassProperties(const hknpBodyCinfo* bodyInfos, int numCinfos, const hkTransformf& refTransform,
-                               hkMassProperties& massPropertiesOut)
-{
-    hkArray<hkMassElement> massElements;
-    massElements.setSize(numCinfos);
-
-    for (int i = 0; i < numCinfos; ++i)
-    {
-        const hknpShape* shape = bodyInfos[i].m_shape;
-        hkMassElement& element = massElements[i];
-        const hkUint16 massPropertiesKey = 0xf100;
-        const hknpShapeMassProperties* shapeMassProperties = shape->m_properties
-            ? static_cast<const hknpShapeMassProperties*>(shape->m_properties->accessProperty(massPropertiesKey))
-            : 0;
-
-        if (shapeMassProperties)
-        {
-            shapeMassProperties->m_massProperties.unpack(element.m_properties);
+            t[i].~T();
         }
-        else
-        {
-            hkDiagonalizedMassProperties properties;
-            hknpShape::MassConfig config;
-            config.m_quality = hknpShape::MassConfig::QUALITY_LOW;
-            config.m_massOrDensity = -1.0f;
-            config.m_inertiaFactor = 1.5f;
-            shape->buildMassProperties(config, properties);
-            properties.unpack(&element.m_properties);
-        }
-
-        hkTransformf bodyTransform;
-        bodyTransform.setRotation(bodyInfos[i].m_orientation);
-        bodyTransform.setTranslation(bodyInfos[i].m_position);
-        massElements[i].m_transform.setMulMulInverse(bodyTransform, refTransform);
     }
 
-    hkInertiaTensorComputer::combineMassProperties(massElements, massPropertiesOut);
+    template<typename T>
+    static __forceinline void construct(T* t, int n)
+    {
+        for (int i = 0; i < n; ++i)
+        {
+            new (t + i) T();
+        }
+    }
+};
+
+template<typename T>
+class hkArrayBase
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n)
+        {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
+        }
+    }
+
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc)
+    {
+        clear();
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        {
+            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
+        }
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+    }
+
+    // Resizes to n elements, destroying removed ones and default-constructing new ones.
+    // (Havok declares this HK_FORCE_INLINE.)
+    __forceinline void _setSize(hkMemoryAllocator& alloc, int n)
+    {
+        _reserve(alloc, n);
+        hkArrayUtil::destruct(m_data + n, m_size - n);
+        hkArrayUtil::construct(m_data + m_size, n - m_size);
+        m_size = n;
+    }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkContainerHeapAllocator
+{
+    struct Allocator : public hkMemoryAllocator
+    {
+    };
+
+    static hkMemoryAllocator& get(const void*);
+};
+
+// hkContainerHeapAllocator::s_alloc
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
+
+inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
+{
+    return hkContainerHeapAllocator_s_alloc;
 }
-}
-}   // namespace ns_getCombinedMassProperties
-#pragma pop_macro("g_vectorfConstants")
+
+template<typename T, typename Allocator>
+class hkArray : public hkArrayBase<T>
+{
+public:
+    // src: PC_PDB_2019 0x141723a50
+    void setSize(int n)
+    {
+        this->_setSize(Allocator::get(this), n);
+    }
+
+    hkArray()
+    {
+        this->m_data = 0;
+        this->m_size = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+
+    ~hkArray()
+    {
+        this->_clearAndDeallocate(Allocator::get(this));
+    }
+};
+
+
+class hkVector4f
+{
+public:
+    void setZero() { m_quad = _mm_setzero_ps(); }
+
+    __m128 m_quad;
+};
+
+// hkVector4f constants (1,0,0,0), (0,1,0,0), (0,0,1,0) in the game's data.
+extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
+extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
+extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
+
+class hkMatrix3f
+{
+public:
+    void setZero()
+    {
+        m_col0.setZero();
+        m_col1.setZero();
+        m_col2.setZero();
+    }
+
+    void setIdentity()
+    {
+        m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
+        m_col1.m_quad = g_vectorfConstants_30_m128_f32_0.m_quad;
+        m_col2.m_quad = g_vectorfConstants_31_m128_f32_0.m_quad;
+    }
+
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+};
+
+class hkRotationf : public hkMatrix3f
+{
+};
+
+class hkTransformf
+{
+public:
+    void setIdentity()
+    {
+        m_rotation.setIdentity();
+        m_translation.setZero();
+    }
+
+    hkRotationf m_rotation;
+    hkVector4f  m_translation;
+};
+
+struct hkMassProperties
+{
+    hkMassProperties() : m_volume(0.0f), m_mass(0.0f)
+    {
+        m_centerOfMass.setZero();
+        m_inertiaTensor.setZero();
+    }
+
+    float      m_volume;
+    float      m_mass;
+    hkVector4f m_centerOfMass;
+    hkMatrix3f m_inertiaTensor;
+};
+
+struct hkMassElement
+{
+    hkMassElement()
+    {
+        m_transform.setIdentity();
+    }
+
+    hkMassProperties m_properties;
+    hkTransformf     m_transform;
+};
+
+template void hkArray<hkMassElement, hkContainerHeapAllocator>::setSize(int n);
+}   // namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_setSize

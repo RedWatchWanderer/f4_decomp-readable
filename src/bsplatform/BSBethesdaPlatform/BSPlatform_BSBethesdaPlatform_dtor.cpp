@@ -118,7 +118,7 @@ public:
 };
 
 class BSBethesdaPlatform;
-extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;   // pinstanceS
+extern BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;   // pinstanceS
 
 struct BSTSingletonSDMOpStaticBuffer {};
 
@@ -126,7 +126,7 @@ template <class T, class Policy>
 class BSTSingletonSDM
 {
 public:
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_256 = 0; }
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BSPlatform = 0; }
 };
 
 class BSBethesdaPlatform : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer>

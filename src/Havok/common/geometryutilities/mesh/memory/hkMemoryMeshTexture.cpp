@@ -72,14 +72,14 @@ hkImage* hkMemoryMeshTexture::Sampler::getImage(int mipLevel) const
 // @f4 0x141f5d420
 namespace ns_hkMemoryMeshTexture_Sampler_ctor {
 extern uint8_t hkMemoryMeshTexture_Sampler_vftable[];
-extern void hkStringPtr_ctor_hkStringPtr(uint64_t, uint64_t);
+extern void hkStringPtr_ctor_2(uint64_t, uint64_t);
 extern void hkMeshTexture_Sampler_ctor(void);
 
 uint64_t * hkMemoryMeshTexture_Sampler_ctor(uint64_t *argument1,uint64_t argument2)
 {
   hkMeshTexture_Sampler_ctor();
   *argument1 = reinterpret_cast<uint64_t>(hkMemoryMeshTexture_Sampler_vftable);
-  hkStringPtr_ctor_hkStringPtr((uint64_t)(argument1 + 2), (uint64_t)(argument2));
+  hkStringPtr_ctor_2((uint64_t)(argument1 + 2), (uint64_t)(argument2));
   return argument1;
 }
 }   // namespace ns_hkMemoryMeshTexture_Sampler_ctor
@@ -356,7 +356,7 @@ public:
     bool equals(const hkClass* other) const;
 };
 
-extern const hkClass hkMemoryMeshTextureClass_2;   // hkMemoryMeshTextureClass
+extern const hkClass hkMemoryMeshTextureClass;   // hkMemoryMeshTextureClass
 
 // src: Havok (hkString)
 class hkString
@@ -460,7 +460,7 @@ public:
 
 bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 {
-    if (!other || !hkMemoryMeshTextureClass_2.equals(other->getClassType())) {
+    if (!other || !hkMemoryMeshTextureClass.equals(other->getClassType())) {
         return false;
     }
     const hkMemoryMeshTexture* otherTexture = static_cast<const hkMemoryMeshTexture*>(other);
@@ -477,11 +477,11 @@ bool hkMemoryMeshTexture::equals(const hkMeshTexture* other) const
 
 // @f4 0x141f5d770
 namespace ns_hkMemoryMeshTexture_getClassType {
-extern unsigned char hkMemoryMeshTextureClass_2[];
+extern unsigned char hkMemoryMeshTextureClass[];
 
 void* hkMemoryMeshTexture_getClassType()
 {
-    return hkMemoryMeshTextureClass_2;
+    return hkMemoryMeshTextureClass;
 }
 }   // namespace ns_hkMemoryMeshTexture_getClassType
 

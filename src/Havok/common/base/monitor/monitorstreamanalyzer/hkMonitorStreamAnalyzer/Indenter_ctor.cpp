@@ -1,23 +1,23 @@
 #include "f4_common.h"
 
-struct ReserveResult_141aa6260
+struct ReserveResult
 {
     int m_enum;
-    ReserveResult_141aa6260() {}
-    ReserveResult_141aa6260(const ReserveResult_141aa6260& o) : m_enum(o.m_enum) {}
+    ReserveResult() {}
+    ReserveResult(const ReserveResult& o) : m_enum(o.m_enum) {}
 };
 
 class hkMemoryAllocator;
 extern char hkContainerDebugAllocator_s_alloc[];
 
-ReserveResult_141aa6260 hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+ReserveResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
 void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 
 struct PlacementTag {};
 inline void* operator new(size_t, void* p, PlacementTag) { return p; }
 inline void operator delete(void*, void*, PlacementTag) {}
 
-struct Indenter_141aa6260
+struct Indenter
 {
     char* m_data;
     int m_size;
@@ -37,7 +37,7 @@ struct Indenter_141aa6260
 };
 
 // src: PC_PDB_2019 0x141aa6260
-Indenter_141aa6260* Indenter_ctor_void(Indenter_141aa6260* self)
+Indenter* Indenter_ctor_hkMonitorStreamAnalyzer(Indenter* self)
 {
     self->m_data = 0;
     self->m_size = 0;

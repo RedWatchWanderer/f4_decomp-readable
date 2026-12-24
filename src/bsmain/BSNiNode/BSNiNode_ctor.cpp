@@ -207,7 +207,7 @@ public:
   BSNiNode(NiNode *, bool) throw();
   static void SetNewName(NiNode *, const char *);
 };
-#define SetNodeName NiObjectNET_SetName_NiObjectNET
+#define SetNodeName NiObjectNET_SetName
 extern void SetNodeName(NiObjectNET *, BSFixedString &&);
 namespace BSNiNodeUtils {
 void ReparentSkinInstances(NiNode *, NiNode *);

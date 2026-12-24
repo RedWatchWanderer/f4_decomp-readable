@@ -127,7 +127,7 @@ struct FilePageCache {
   unsigned indexPageCount;
   FilePageRead *reads;
 };
-bool BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64(FilePageIndex *, FilePageSlot **, size_t, size_t *, size_t *,
+bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, FilePageSlot **, size_t, size_t *, size_t *,
                    size_t);
 void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, FilePageSlot **);
 
@@ -160,7 +160,7 @@ unsigned BSFile_PageCache_ReadAt(FilePageCache *cache, PageSource *source,
     FilePageIndex *index = &cache->index;
     FilePageSlot *entry = 0;
     char *buffer =
-        BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64(index, &entry, (prefix | page) + 1, &oldKey, &existing, 1)
+        BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, (prefix | page) + 1, &oldKey, &existing, 1)
             ? index->buffer + ((entry - index->entries) << 16)
             : 0;
     size_t slot = (size_t(buffer) - size_t(index->buffer)) >> 16;
@@ -251,7 +251,7 @@ struct FilePageCache {
 };
 struct FileReadService;
 struct FileRequest;
-bool BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64(FilePageIndex *, FilePageSlot **, size_t, size_t *, size_t *,
+bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, FilePageSlot **, size_t, size_t *, size_t *,
                    size_t);
 void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, FilePageSlot **);
 unsigned BSSystemFileStreamer_ReadAtAsync(FileReadService *, FileRequest *, char *, size_t, size_t,
@@ -273,7 +273,7 @@ void BSFile_PageCache_PrefetchAt(FilePageCache *cache, FileReadService *file,
     size_t key = (prefix | page) + 1;
     FilePageIndex *index = &cache->index;
     FilePageSlot *entry = 0;
-    char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64(index, &entry, key, &oldKey, &existing, 1)
+    char *buffer = BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(index, &entry, key, &oldKey, &existing, 1)
                        ? index->buffer + ((entry - index->entries) << 16)
                        : 0;
     if (!existing) {
@@ -412,7 +412,7 @@ public:
 
 extern unsigned int NiFile_ms_iSeekSet;
 unsigned char BSSystemFileStreamer_QEnabled();
-void BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_char(void*, void*);
+void BSSystemFileStreamer_GetIDForPath_char(void*, void*);
 
 void BSFile_EnableReadThroughStreamer(Object* apThis, unsigned char auiArg1, unsigned int auiArg2)
 {
@@ -430,7 +430,7 @@ void BSFile_EnableReadThroughStreamer(Object* apThis, unsigned char auiArg1, uns
 	unsigned char r1 = BSSystemFileStreamer_QEnabled();
 	if ((unsigned char)r1)
 	{
-	BSSystemFileStreamer_GetIDForPath_BSSystemFileStreamer_ID_char(&apThis->k1a0, &apThis->k6c);
+	BSSystemFileStreamer_GetIDForPath_char(&apThis->k1a0, &apThis->k6c);
 	apThis->u1a9 = (unsigned char)((unsigned char)auiArg1);
 	}
 	}
@@ -498,7 +498,7 @@ struct StateGuard {
 };
 struct ScratchBuffer;
 void NiFile_Flush(ScratchBuffer* buffer);
-void BSSystemFile_ctor_BSSystemFile_Win32(StateGuard* guard, uint32_t* state);
+void BSSystemFile_ctor_BSSystemFile_Win32_2(StateGuard* guard, uint32_t* state);
 void BSSystemFile_dtor(StateGuard* guard);
 
 struct ScratchBuffer {
@@ -520,7 +520,7 @@ void ScratchBuffer::BSFile_Close() {
         }
     }
     StateGuard guard;
-    BSSystemFile_ctor_BSSystemFile_Win32(&guard, &state);
+    BSSystemFile_ctor_BSSystemFile_Win32_2(&guard, &state);
     BSSystemFile_dtor(&guard);
     void* block = memory;
     if (block) {
@@ -680,7 +680,7 @@ uint64_t BSFile::GetSize()
 }   // namespace ns_BSFile_GetSize
 
 // @f4 0x141b553d0
-namespace ns_BSFile_ReadString_BSStringT_wchar_t_1_DynamicMemoryManagementPol_u_int64 {
+namespace ns_BSFile_ReadString_wchar_t {
 // Source: disassembly of 0x141b553d0 + PC_PDB_2019 facts: PDB function facts (name, params arString / auiMaxLength, locals ptempBuf / ch),
 // PDB class layouts of NiBinaryStream, NiFile, BSSystemFile, BSFile, BSStringT; exe vftable ??_7BSFile@@6B@ slots named by PDB function facts.
 
@@ -789,10 +789,10 @@ uint64_t BSFile::ReadString(BSStringT<wchar_t, -1, DynamicMemoryManagementPol>& 
     }
     return arString.GetLength();
 }
-}   // namespace ns_BSFile_ReadString_BSStringT_wchar_t_1_DynamicMemoryManagementPol_u_int64
+}   // namespace ns_BSFile_ReadString_wchar_t
 
 // @f4 0x141b55500
-namespace ns_BSFile_ReadString_BSStringT_char_1_DynamicMemoryManagementPol_u_int64 {
+namespace ns_BSFile_ReadString_char {
 class DynamicMemoryManagementPol;
 
 template <class T, int N, class Policy>
@@ -894,7 +894,7 @@ unsigned __int64 BSFile::ReadString(BSStringT<char, -1, DynamicMemoryManagementP
 
     return arString.GetLength();
 }
-}   // namespace ns_BSFile_ReadString_BSStringT_char_1_DynamicMemoryManagementPol_u_int64
+}   // namespace ns_BSFile_ReadString_char
 
 // @f4 0x141b55620
 namespace ns_BSFile_GetLine {
@@ -933,8 +933,8 @@ extern "C" uint64_t BSFile_GetLine(Cls* self, char* buf, uint64_t size, uint16_t
 }   // namespace ns_BSFile_GetLine
 
 // @f4 0x141b556d0
-namespace ns_BSFile_WriteString_BSStringT_wchar_t_1_DynamicMemoryManagementPol_bool {
-extern "C" char string_1912;
+namespace ns_BSFile_WriteString_wchar_t {
+extern "C" char str_empty_69;
 
 struct Cls {
     uint8_t unk00[8];
@@ -964,7 +964,7 @@ extern "C" uint64_t BSFile_WriteString(Cls* self, Arg* arg, uint8_t flag)
     }
     void* rcx = arg->data;
     uint64_t* r9 = *reinterpret_cast<uint64_t**>(self);
-    void* rdx = &string_1912;
+    void* rdx = &str_empty_69;
     if (rcx != nullptr) {
         rdx = rcx;
     }
@@ -977,10 +977,10 @@ extern "C" uint64_t BSFile_WriteString(Cls* self, Arg* arg, uint8_t flag)
     self->unk180 += rax;
     return rax >> 1;
 }
-}   // namespace ns_BSFile_WriteString_BSStringT_wchar_t_1_DynamicMemoryManagementPol_bool
+}   // namespace ns_BSFile_WriteString_wchar_t
 
 // @f4 0x141b55750
-namespace ns_BSFile_WriteString_BSStringT_char_1_DynamicMemoryManagementPol_bool {
+namespace ns_BSFile_WriteString_char {
 // src: PC_PDB_2019 0x141b55750
 
 class DynamicMemoryManagementPol {};
@@ -1041,10 +1041,10 @@ unsigned __int64 BSFile::WriteString(BSStringT<char, -1, DynamicMemoryManagement
     uiTrueFilePos += written;
     return written;
 }
-}   // namespace ns_BSFile_WriteString_BSStringT_char_1_DynamicMemoryManagementPol_bool
+}   // namespace ns_BSFile_WriteString_char
 
 // @f4 0x141b557d0
-namespace ns_BSFile_WriteString_BSFixedStringWCS_bool {
+namespace ns_BSFile_WriteString_BSFixedStringWCS {
 // src: PC_PDB_2019 0x141b557d0
 
 class BSFixedStringWCS {
@@ -1088,10 +1088,10 @@ unsigned __int64 BSFile::WriteString(BSFixedStringWCS const& arString, bool abBi
     uiTrueFilePos += written;
     return written / sizeof(wchar_t);
 }
-}   // namespace ns_BSFile_WriteString_BSFixedStringWCS_bool
+}   // namespace ns_BSFile_WriteString_BSFixedStringWCS
 
 // @f4 0x141b55840
-namespace ns_BSFile_WriteString_BSFixedStringCS_bool {
+namespace ns_BSFile_WriteString_BSFixedStringCS {
 // src: PC_PDB_2019 0x141b55840
 class BSFixedStringCS
 {
@@ -1124,7 +1124,7 @@ unsigned __int64 BSFile::WriteString(const BSFixedStringCS& arString, bool abBin
     uiTrueLength += uiWritten;
     return uiWritten;
 }
-}   // namespace ns_BSFile_WriteString_BSFixedStringCS_bool
+}   // namespace ns_BSFile_WriteString_BSFixedStringCS
 
 // @f4 0x141b558b0
 namespace ns_BSFile_Exist {
@@ -1440,7 +1440,7 @@ protected:
     unsigned __int64 ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 uiBytes);
 };
 
-extern "C" unsigned __int64 lambda_3c105f59_operator_call(void* pClosure, void* pBuffer, unsigned __int64 uiBytes);
+extern "C" unsigned __int64 BSFile_lambda_3c105f59_operator_call(void* pClosure, void* pBuffer, unsigned __int64 uiBytes);
 
 struct DiskReadClosure
 {
@@ -1467,11 +1467,11 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
             Flush();
             if (uiBytes > uiIOSize)
             {
-                unsigned __int64 uiResult = uiCopied + lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
+                unsigned __int64 uiResult = uiCopied + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
                 Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
                 return uiResult;
             }
-            unsigned __int64 uiRead = lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
+            unsigned __int64 uiRead = BSFile_lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
             uiBytes = uiRead < uiBytes ? uiRead : uiBytes;
             uiAuxWritePos = uiRead;
             Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
@@ -1485,7 +1485,7 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
 }   // namespace ns_BSFile_ReadUsingExtraFeatures
 
 // @f4 0x141b55d50
-namespace ns_BSFile_ctor_void {
+namespace ns_BSFile_ctor {
 struct FileHandle
 {
     uint32_t state;
@@ -1526,13 +1526,13 @@ struct BSFile : NiFile
 };
 
 extern const void* BSFile_vftable[];
-NiFile* NiFile_ctor_void(NiFile* file);
-FileHandle* BSSystemFile_ctor_BSSystemFile_Win32(FileHandle* temporary, FileHandle* source);
+NiFile* NiFile_ctor_NiFile_Win32(NiFile* file);
+FileHandle* BSSystemFile_ctor_BSSystemFile_Win32_2(FileHandle* temporary, FileHandle* source);
 void BSSystemFile_dtor(FileHandle* handle);
 
-BSFile* BSFile_ctor_void(BSFile* file)
+BSFile* BSFile_ctor(BSFile* file)
 {
-    NiFile_ctor_void(file);
+    NiFile_ctor_NiFile_Win32(file);
     file->useArchive = false;
     file->dispatch = BSFile_vftable;
     void*& archive = file->archive;
@@ -1547,7 +1547,7 @@ BSFile* BSFile_ctor_void(BSFile* file)
     file->file = 0;
 
     FileHandle previousHandle;
-    BSSystemFile_ctor_BSSystemFile_Win32(&previousHandle, &file->handle);
+    BSSystemFile_ctor_BSSystemFile_Win32_2(&previousHandle, &file->handle);
     BSSystemFile_dtor(&previousHandle);
 
     file->path[0] = '\0';
@@ -1562,7 +1562,7 @@ BSFile* BSFile_ctor_void(BSFile* file)
     file->swapBytes = false;
     return file;
 }
-}   // namespace ns_BSFile_ctor_void
+}   // namespace ns_BSFile_ctor
 
 // @f4 0x141b55ef0
 namespace ns_BSFile_AllocateBuffer {
@@ -1647,7 +1647,7 @@ void __fastcall BSFile_FreeBuffer(NiFile* file)
 
 // @f4 0x141b56010
 #pragma push_macro("RET_T")
-namespace ns_lambda_3c105f59_operator_call {
+namespace ns_BSFile_lambda_3c105f59_operator_call {
 #ifndef RET_T
 #define RET_T uint64_t
 #endif
@@ -1710,11 +1710,11 @@ public:
 struct Lambda
 {
 	BSFile* pThis;
-	RET_T lambda_3c105f59_operator_call(void* apBuffer, uint64_t auiBytes) const;
+	RET_T BSFile_lambda_3c105f59_operator_call(void* apBuffer, uint64_t auiBytes) const;
 };
 
 // src: PC_PDB_2019 0x141b56010
-uint64_t Lambda::lambda_3c105f59_operator_call(void* apBuffer, uint64_t auiBytes) const
+uint64_t Lambda::BSFile_lambda_3c105f59_operator_call(void* apBuffer, uint64_t auiBytes) const
 {
 	uint64_t uiread = 0;
 	BSFile::PageCache* pPageCache = pThis->pPageCache;
@@ -1738,7 +1738,7 @@ uint64_t Lambda::lambda_3c105f59_operator_call(void* apBuffer, uint64_t auiBytes
 	pThis->uiPosition += (uint32_t)uiBytesRead;
 	return uiBytesRead;
 }
-}   // namespace ns_lambda_3c105f59_operator_call
+}   // namespace ns_BSFile_lambda_3c105f59_operator_call
 #pragma pop_macro("RET_T")
 
 // @f4 0x141b56110
@@ -1831,7 +1831,7 @@ extern "C" {
 bool __fastcall BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set(void* self, const wchar_t* str, size_t minSize);
 }
 
-struct BSStringT_141b562d0 {
+struct LocalBSStringT {
     wchar_t* pData;
     uint16_t usLen;
     uint16_t usMax;
@@ -1843,12 +1843,12 @@ struct BSStringT_141b562d0 {
         return usLen;
     }
 
-    BSStringT_141b562d0& Append(const wchar_t* apStr);
+    LocalBSStringT& Append(const wchar_t* apStr);
 };
 
 // Appends a null-terminated string to a BSStringT buffer, resizing if necessary.
 // src: PC_PDB_2019 0x141b562d0
-BSStringT_141b562d0& BSStringT_141b562d0::Append(const wchar_t* apStr) {
+LocalBSStringT& LocalBSStringT::Append(const wchar_t* apStr) {
     if (apStr) {
         size_t addLen = wcslen(apStr);
         size_t newLen = static_cast<size_t>(Length()) + addLen;
@@ -1947,7 +1947,7 @@ namespace BSFile
 
 // @f4 0x141b56510
 namespace ns_BSBTreeFile_PageCache_16_Acquire {
-uint64_t BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 int64_t BSBTreeFile_PageCache_16_Acquire(int64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4,
                       uint64_t argument5)
@@ -1957,7 +1957,7 @@ int64_t BSBTreeFile_PageCache_16_Acquire(int64_t argument1,uint64_t argument2,ui
   int64_t alStack_18 [2];
 
   alStack_18[0] = 0;
-  value1 = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSBTreeFile_PageInfo_u_int64_u_int64_u_int64_u_int64((uint64_t)(argument1),(uint64_t)(alStack_18),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(argument4),(uint64_t)(argument5)));
+  value1 = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(argument1),(uint64_t)(alStack_18),(uint64_t)(argument2),(uint64_t)(argument3),(uint64_t)(argument4),(uint64_t)(argument5)));
   if (value1 != '\0') {
     return ((alStack_18[0] - *(int64_t *)(argument1 + 0x18)) / 0x18) * 0x10000 +
            *(int64_t *)(argument1 + 0x30);
@@ -2023,7 +2023,7 @@ struct BSFile_InvalidateFilePointer_Source
 {
     uint8_t data[8];
 };
-void BSSystemFile_ctor_BSSystemFile_Win32(BSFile_InvalidateFilePointer_Temp* temp, BSFile_InvalidateFilePointer_Source* source);
+void BSSystemFile_ctor_BSSystemFile_Win32_2(BSFile_InvalidateFilePointer_Temp* temp, BSFile_InvalidateFilePointer_Source* source);
 void BSSystemFile_dtor(BSFile_InvalidateFilePointer_Temp* temp);
 
 // Reasoned: builds a temporary from the source (0x38) and processes it.
@@ -2038,7 +2038,7 @@ struct BSFile_InvalidateFilePointer_Object
 void BSFile_InvalidateFilePointer_Object::BSFile_InvalidateFilePointer()
 {
     BSFile_InvalidateFilePointer_Temp temp;
-    BSSystemFile_ctor_BSSystemFile_Win32(&temp, &source);
+    BSSystemFile_ctor_BSSystemFile_Win32_2(&temp, &source);
     BSSystemFile_dtor(&temp);
 }
 }   // namespace ns_BSFile_InvalidateFilePointer
@@ -2096,7 +2096,7 @@ extern "C" uint64_t BSBTreeFile_PageCache_16_QPageToInfo(BSBTreeFile_PageCache_1
 
 // @f4 0x141b567d0
 namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString {
-extern char string_1912;
+extern char str_empty_69;
 
 struct Holder {
     const char* text;  // 00
@@ -2106,7 +2106,7 @@ struct Holder {
 const char* BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString(const Holder* holder)
 {
     const char* text = holder->text;
-    return text ? text : &string_1912;
+    return text ? text : &str_empty_69;
 }
 }   // namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_QString
 

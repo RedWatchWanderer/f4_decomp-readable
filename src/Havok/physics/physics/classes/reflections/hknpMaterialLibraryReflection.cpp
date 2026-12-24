@@ -21,7 +21,7 @@ struct Object
 
 extern unsigned char hknpMaterialLibrary_vftable[];
 
-void finishLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection(Object* apArg1)
+void finishLoadedObjecthknpMaterialLibrary(Object* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -44,7 +44,7 @@ struct Object
     virtual void vf0(int);
 };
 
-void cleanupLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection(Object* apArg1)
+void cleanupLoadedObjecthknpMaterialLibrary(Object* apArg1)
 {
     apArg1->vf0(0);
 }
@@ -54,7 +54,7 @@ void cleanupLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection(Object
 namespace ns_getVtablehknpMaterialLibrary {
 extern unsigned char hknpMaterialLibrary_vftable[];
 
-void* getVtablehknpMaterialLibrary_hknpMaterialLibraryReflection()
+void* getVtablehknpMaterialLibrary()
 {
     return hknpMaterialLibrary_vftable;
 }
@@ -86,7 +86,7 @@ Object* hknpMaterialLibrary_ctor(Object* apArg1)
 }   // namespace ns_hknpMaterialLibrary_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e066d0
-namespace ns_hknpMaterialLibrary_operator_new_u_int64_void {
+namespace ns_hknpMaterialLibrary_operator_new_hknpMaterialLibraryReflection {
 // src: PC_PDB_2019 0x141e066d0
 class hknpMaterialLibrary {
 public:
@@ -97,7 +97,7 @@ void * hknpMaterialLibrary::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hknpMaterialLibrary_operator_new_u_int64_void
+}   // namespace ns_hknpMaterialLibrary_operator_new_hknpMaterialLibraryReflection
 
 // @f4 0x142b113d0
 namespace ns_init_hknpMaterialLibraryClass {
@@ -115,29 +115,29 @@ void init_hknpMaterialLibraryClass()
 
 // @f4 0x142b11440
 namespace ns_init_hknpMaterialLibraryTypeInfo {
-extern const char string_2262[];  // "hknpMaterialLibrary"
-extern const char string_2263[];  // "!hknpMaterialLibrary"
-extern unsigned __int64 hknpMaterialLibraryTypeInfo_2;
+extern const char str_hknpMaterialLibrary[];  // "hknpMaterialLibrary"
+extern const char str_hknpMaterialLibrary_2[];  // "!hknpMaterialLibrary"
+extern unsigned __int64 hknpMaterialLibraryTypeInfo;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_scopedName;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_finishLoadedObjectFunction;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_cleanupLoadedObjectFunction;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_vtable;
 extern unsigned __int64 hknpMaterialLibraryTypeInfo_m_size;
 
-void* getVtablehknpMaterialLibrary_hknpMaterialLibraryReflection(void);          // getVtablehknpMaterialLibrary
-void finishLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection(void*, int);     // finishLoadedObjecthknpMaterialLibrary
-void cleanupLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection(void*);          // cleanupLoadedObjecthknpMaterialLibrary
+void* getVtablehknpMaterialLibrary(void);          // getVtablehknpMaterialLibrary
+void finishLoadedObjecthknpMaterialLibrary(void*, int);     // finishLoadedObjecthknpMaterialLibrary
+void cleanupLoadedObjecthknpMaterialLibrary(void*);          // cleanupLoadedObjecthknpMaterialLibrary
 
 // dynamic initializer for 'hknpMaterialLibraryTypeInfo'  // src: PDB 1.10.155
 void* init_hknpMaterialLibraryTypeInfo()
 {
-    void* vtable = getVtablehknpMaterialLibrary_hknpMaterialLibraryReflection();
+    void* vtable = getVtablehknpMaterialLibrary();
     hknpMaterialLibraryTypeInfo_m_size = 0x40;
-    hknpMaterialLibraryTypeInfo_2 = (unsigned __int64)string_2262;
+    hknpMaterialLibraryTypeInfo = (unsigned __int64)str_hknpMaterialLibrary;
     hknpMaterialLibraryTypeInfo_m_vtable = (unsigned __int64)vtable;
-    hknpMaterialLibraryTypeInfo_m_scopedName = (unsigned __int64)string_2263;
-    hknpMaterialLibraryTypeInfo_m_finishLoadedObjectFunction = (unsigned __int64)finishLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection;
-    hknpMaterialLibraryTypeInfo_m_cleanupLoadedObjectFunction = (unsigned __int64)cleanupLoadedObjecthknpMaterialLibrary_hknpMaterialLibraryReflection;
+    hknpMaterialLibraryTypeInfo_m_scopedName = (unsigned __int64)str_hknpMaterialLibrary_2;
+    hknpMaterialLibraryTypeInfo_m_finishLoadedObjectFunction = (unsigned __int64)finishLoadedObjecthknpMaterialLibrary;
+    hknpMaterialLibraryTypeInfo_m_cleanupLoadedObjectFunction = (unsigned __int64)cleanupLoadedObjecthknpMaterialLibrary;
     return vtable;
 }
 }   // namespace ns_init_hknpMaterialLibraryTypeInfo

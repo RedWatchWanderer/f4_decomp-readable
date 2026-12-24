@@ -27,16 +27,16 @@ typedef PNG_CONST char            FAR * png_const_charp;
 typedef struct png_struct_def png_struct;
 typedef png_struct FAR * png_structp;
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
-// png_ascii_from_fixed (src: libpng 1.5.13 png.c): the shared symbol map does not name this function, so it is written under its placeholder png_ascii_from_fixed_2
+// png_ascii_from_fixed (src: libpng 1.5.13 png.c): the shared symbol map does not name this function, so it is written under its placeholder png_ascii_from_fixed
 /* Function to format a fixed point value in ASCII.
  */
 void /* PRIVATE */
-png_ascii_from_fixed_2(png_structp png_ptr, png_charp ascii, png_size_t size,
+png_ascii_from_fixed(png_structp png_ptr, png_charp ascii, png_size_t size,
     png_fixed_point fp)
 {
    /* Require space for 10 decimal digits, a decimal point, a minus sign and a
@@ -101,5 +101,5 @@ png_ascii_from_fixed_2(png_structp png_ptr, png_charp ascii, png_size_t size,
    }
 
    /* Here on buffer too small. */
-   png_error_2(png_ptr, "ASCII conversion buffer too small");
+   png_error(png_ptr, "ASCII conversion buffer too small");
 }

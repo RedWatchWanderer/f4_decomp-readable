@@ -287,10 +287,10 @@ struct ImageEffect {
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_SetBlurClearMode(ShaderPass*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
-void ImageSpaceShaderParam_SetPixelConstant_int_float_int(ShaderPass*, unsigned slot, const float* constants, unsigned size);
+void ImageSpaceShaderParam_SetPixelConstant_3(ShaderPass*, unsigned slot, const float* constants, unsigned size);
 void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 extern const float fDownSample1024[];
 
 static inline ShaderPass* NewShaderPass() {
@@ -301,8 +301,8 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 
-void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageEffect*,unsigned,unsigned,unsigned);
-void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs(ImageEffect*,unsigned,unsigned,unsigned);
+void ImageSpaceEffect_SetEffectInputs_2(ImageEffect*,unsigned,unsigned,unsigned,unsigned,unsigned);
 void ImageSpaceEffectFullScreenBlur_Setup(ImageEffect* effect, ImageManager* manager) {
     ImageSpaceEffect_SetEffectCount(effect,18);
     {
@@ -310,66 +310,66 @@ void ImageSpaceEffectFullScreenBlur_Setup(ImageEffect* effect, ImageManager* man
         ImageSpaceShaderParam_SetBlurClearMode(pass);
         ImageShader* shader=static_cast<ImageShader*>(manager->effects[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_int(pass,2,fDownSample1024,64);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,0,*shader,pass,2);
+        ImageSpaceShaderParam_SetPixelConstant_3(pass,2,fDownSample1024,64);
+        ImageSpaceEffect_SetEffect(effect,0,*shader,pass,2);
         effect->passes.SetAt(0,pass);
     }
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect,0,1,1);
+    ImageSpaceEffect_SetEffectInputs(effect,0,1,1);
     effect->passes.SetAt(1,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,1,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,1,*manager->effects[23],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,1,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,1,*manager->effects[23],0,2);
     effect->passes.SetAt(2,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,2,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,2,*manager->effects[24],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,2,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,2,*manager->effects[24],0,2);
     effect->passes.SetAt(3,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,3,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,3,*manager->effects[25],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,3,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,3,*manager->effects[25],0,2);
     effect->passes.SetAt(4,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,4,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,4,*manager->effects[26],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,4,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,4,*manager->effects[26],0,2);
     effect->passes.SetAt(5,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,5,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,5,*manager->effects[27],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,5,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,5,*manager->effects[27],0,2);
     effect->passes.SetAt(6,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,6,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,6,*manager->effects[28],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,6,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,6,*manager->effects[28],0,2);
     effect->passes.SetAt(7,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,7,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,7,*manager->effects[29],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,7,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,7,*manager->effects[29],0,2);
     effect->passes.SetAt(10,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,10,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,10,*manager->effects[47],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,10,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,10,*manager->effects[47],0,2);
     effect->passes.SetAt(11,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,11,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,11,*manager->effects[48],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,11,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,11,*manager->effects[48],0,2);
     effect->passes.SetAt(12,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,12,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,12,*manager->effects[49],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,12,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,12,*manager->effects[49],0,2);
     effect->passes.SetAt(13,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,13,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,13,*manager->effects[50],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,13,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,13,*manager->effects[50],0,2);
     effect->passes.SetAt(14,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,14,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,14,*manager->effects[51],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,14,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,14,*manager->effects[51],0,2);
     effect->passes.SetAt(15,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,15,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,15,*manager->effects[52],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,15,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,15,*manager->effects[52],0,2);
     effect->passes.SetAt(16,0);
-    ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(effect,16,2,3,0,0);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,16,*manager->effects[53],0,2);
+    ImageSpaceEffect_SetEffectInputs_2(effect,16,2,3,0,0);
+    ImageSpaceEffect_SetEffect(effect,16,*manager->effects[53],0,2);
     {
         ShaderPass* pass=NewShaderPass();
         ImageSpaceShaderParam_SetBlurClearMode(pass);
         ImageShader* shader=static_cast<ImageShader*>(manager->effects[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass,shader->textureCount-1,shader->targetCount);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_int(pass,2,fDownSample1024,64);
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,8,*shader,pass,0);
+        ImageSpaceShaderParam_SetPixelConstant_3(pass,2,fDownSample1024,64);
+        ImageSpaceEffect_SetEffect(effect,8,*shader,pass,0);
         effect->passes.SetAt(8,pass);
     }
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect,8,2,1);
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect,9,*manager->effects[72],0,0);
+    ImageSpaceEffect_SetEffectInputs(effect,8,2,1);
+    ImageSpaceEffect_SetEffect(effect,9,*manager->effects[72],0,0);
     effect->passes.SetAt(9,0);
-    ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(effect,9,1,0);
+    ImageSpaceEffect_SetEffectInputs(effect,9,1,0);
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_Setup
 

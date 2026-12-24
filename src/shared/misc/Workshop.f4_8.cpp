@@ -248,7 +248,7 @@ extern TESObjectREFR *TESHavokUtilities_FindBodyIdRef(const hknpBSWorld &, hknpB
 extern bool PowerUtils_ItemIsPowerReceiver(const TESObjectREFR &);
 // The set passes its tree as the receiver and the reference as both key and
 // value.
-extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(BSTScrapSet<TESObjectREFR *> *,
+extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(BSTScrapSet<TESObjectREFR *> *,
                           TESObjectREFR *const &, TESObjectREFR *const &);
 
 namespace PowerUtils {
@@ -301,7 +301,7 @@ void GatherPotentialConnectionsAroundRadiator(
       const hknpBodyId body = hits[i].m_hitBodyInfo.m_bodyId;
       TESObjectREFR *pref = TESHavokUtilities_FindBodyIdRef(*world, body);
       if (pref && PowerUtils_ItemIsPowerReceiver(*pref))
-        BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(&arPotentialPoweredSet, pref, pref);
+        BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&arPotentialPoweredSet, pref, pref);
     }
   }
 }

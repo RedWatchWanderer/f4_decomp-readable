@@ -138,14 +138,14 @@ public:
 
 extern hkbPhysicsInterface* hkbContext_getPhysicsInterface(const hkbContext* self);
 // The copy constructor and destructor take the storage address as their object argument.
-extern hkbContext* hkbContext_ctor_hkbContext(hkbContext* self, const hkbContext& other);
+extern hkbContext* hkbContext_ctor(hkbContext* self, const hkbContext& other);
 extern void hkbContext_dtor(hkbContext* self);
 
 struct ContextCopy {
     hkUint64 storage[sizeof(hkbContext) / sizeof(hkUint64)];
 
     hkbContext* get() { return reinterpret_cast<hkbContext*>(storage); }
-    explicit ContextCopy(const hkbContext& context) { hkbContext_ctor_hkbContext(get(), context); }
+    explicit ContextCopy(const hkbContext& context) { hkbContext_ctor(get(), context); }
     ~ContextCopy() { hkbContext_dtor(get()); }
 };
 
@@ -195,10 +195,10 @@ struct hkbGeneratorOutput::Tracks {
 };
 
 // The output constructor takes the output address followed by the setup reference.
-extern hkbGeneratorOutput* hkbGeneratorOutput_ctor_hkbGeneratorOutput_OutputSetup(hkbGeneratorOutput* self, const OutputSetup& setup);
+extern hkbGeneratorOutput* hkbGeneratorOutput_ctor_OutputSetup(hkbGeneratorOutput* self, const OutputSetup& setup);
 
 struct ScopedOutput : hkbGeneratorOutput {
-    explicit ScopedOutput(const OutputSetup& setup) { hkbGeneratorOutput_ctor_hkbGeneratorOutput_OutputSetup(this, setup); }
+    explicit ScopedOutput(const OutputSetup& setup) { hkbGeneratorOutput_ctor_OutputSetup(this, setup); }
 
     __forceinline void clearTracks()
     {

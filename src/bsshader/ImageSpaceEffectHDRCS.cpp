@@ -1,6 +1,9 @@
 // Functions of bsshader/ImageSpaceEffectHDRCS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <new>
 #include "BSTArray.h"
 
 // @f4 0x1428d3790
@@ -161,10 +164,10 @@ struct ImageEffect {
 ShaderPass* ImageSpaceShaderParam_ctor(void* storage);
 void ImageSpaceShaderParam_SetBlurClearMode(ShaderPass*);
 void ImageSpaceShaderParam_ResizeConstantGroup(ShaderPass*, unsigned textures, unsigned targets);
-void ImageSpaceShaderParam_SetPixelConstant_int_float_int(ShaderPass*, unsigned slot, const float* constants, unsigned size);
+void ImageSpaceShaderParam_SetPixelConstant_3(ShaderPass*, unsigned slot, const float* constants, unsigned size);
 void ImageSpaceEffect_SetEffectCount(ImageEffect*, unsigned passCount);
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(RenderTargets*, unsigned count);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
+void ImageSpaceEffect_SetEffect(ImageEffect*, unsigned index, ImageEffectBase& shader, ShaderPass* pass, unsigned flags);
 extern const float fDownSample1024[];
 
 static inline ShaderPass* NewShaderPass() {
@@ -183,9 +186,9 @@ void ImageSpaceEffectHDRCS_Setup(ImageEffect* effect, ImageManager* manager)
         ImageSpaceShaderParam_SetBlurClearMode(pass);
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[102]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_int(pass, 2, fDownSample1024, 64);
+        ImageSpaceShaderParam_SetPixelConstant_3(pass, 2, fDownSample1024, 64);
         shader->enabled = false;
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 4, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 4, *shader, pass, 0);
         effect->passes.SetAt(4, pass);
     }
     {
@@ -194,7 +197,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageEffect* effect, ImageManager* manager)
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[110]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = false;
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 5, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 5, *shader, pass, 0);
         effect->passes.SetAt(5, pass);
     }
     {
@@ -203,7 +206,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageEffect* effect, ImageManager* manager)
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[111]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = false;
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 6, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 6, *shader, pass, 0);
         effect->passes.SetAt(6, pass);
     }
     {
@@ -212,7 +215,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageEffect* effect, ImageManager* manager)
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[113]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = false;
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 8, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 8, *shader, pass, 0);
         effect->passes.SetAt(8, pass);
     }
     {
@@ -220,7 +223,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageEffect* effect, ImageManager* manager)
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[99]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = true;
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 2, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 2, *shader, pass, 0);
         effect->passes.SetAt(2, pass);
     }
     {
@@ -228,7 +231,7 @@ void ImageSpaceEffectHDRCS_Setup(ImageEffect* effect, ImageManager* manager)
         ImageShader* shader = static_cast<ImageShader*>(manager->effects[100]);
         ImageSpaceShaderParam_ResizeConstantGroup(pass, shader->textureCount - 1, shader->targetCount);
         shader->enabled = true;
-        ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 3, *shader, pass, 0);
+        ImageSpaceEffect_SetEffect(effect, 3, *shader, pass, 0);
         effect->passes.SetAt(3, pass);
     }
 }
@@ -322,7 +325,7 @@ extern bool ImageSpaceEffectHDRCS_bEditor, ImageSpaceEffectHDRCS_bClearAdaptedLi
 extern ImageSpaceTextureState ImageSpaceEffectHDRCS_spAdaptedLight;
 extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, BSShaderManager_St_fTimerValues_1;
 void ImageSpaceTexture_ClearTexture(ImageSpaceTextureState*);
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ImageSpaceEffectParam*, int index, float x, float y, float z, float w);
+void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceEffectParam*, int index, float x, float y, float z, float w);
 void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceEffectParam*);
 
 // src: ImageSpaceEffectHDRCS RTTI, UpdateParams virtual slot and CommonLibF4 image-space settings.
@@ -352,20 +355,20 @@ bool ImageSpaceEffectHDRCS::UpdateParams(ImageSpaceEffectParam*)
     ImageSpaceEffectParam* pass;
     if (fadeAmount > 0.0f) {
         pass = effectParamList.data[3];
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 4, fadeRed, fadeGreen, fadeBlue, fadeAmount);
+        ImageSpaceShaderParam_SetPixelConstant_2(pass, 4, fadeRed, fadeGreen, fadeBlue, fadeAmount);
     } else {
         pass = effectParamList.data[2];
     }
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 0, threshold, white, strength, blur);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 1, saturation, 0.0f, contrast, brightness);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 2, red, green, blue, tintAmount);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, threshold, white, strength, blur);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, saturation, 0.0f, contrast, brightness);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, red, green, blue, tintAmount);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
 
     ImageSpaceEffectParam* adapt = effectParamList.data[8];
     float frameTime = BSShaderManager_St_fTimerValues_1;
     ImageSpaceShaderParam_SetBlurClearMode(adapt);
     float fraction = 1.0f - powf(1.0f - ImageSpaceManager_pInstance->hdr.eyeAdaptSpeed * 0.01f, frameTime * 30.0f);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(adapt, 1, 0.0f, 0.0f, fraction, fraction);
+    ImageSpaceShaderParam_SetPixelConstant_2(adapt, 1, 0.0f, 0.0f, fraction, fraction);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_UpdateParams
@@ -409,6 +412,17 @@ void ImageSpaceEffectHDRCS_Shutdown()
     ImageSpaceEffectHDRCS_bClearAdaptedLight = 0;
 }
 }   // namespace ns_ImageSpaceEffectHDRCS_Shutdown
+
+// @f4 0x142b50040
+namespace ns_init_ImageSpaceEffectHDRCS_spAdaptedLight {
+void atexit_atonexit(void (*)());
+void atexit_ImageSpaceEffectHDRCS_spAdaptedLight();
+
+void init_ImageSpaceEffectHDRCS_spAdaptedLight()
+{
+    atexit_atonexit(atexit_ImageSpaceEffectHDRCS_spAdaptedLight);
+}
+}   // namespace ns_init_ImageSpaceEffectHDRCS_spAdaptedLight
 
 // @f4 0x142c0ba70
 namespace ns_atexit_ImageSpaceEffectHDRCS_spAdaptedLight {

@@ -29,10 +29,10 @@ public:
 
 void BSMultiBoundShape_CopyMembers(void* source, void* clone, void* arg) throw();   // copies the base part
 
-struct NiPoint3_141cfd060
+struct LocalNiPoint3
 {
     float x, y, z;
-    NiPoint3_141cfd060& operator=(const NiPoint3_141cfd060& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    LocalNiPoint3& operator=(const LocalNiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
 // src: RTTI (class name)
@@ -55,8 +55,8 @@ public:
         return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
     }
 
-    NiPoint3_141cfd060 pointA;   // 0x18
-    NiPoint3_141cfd060 pointB;   // 0x24
+    LocalNiPoint3 pointA;   // 0x18
+    LocalNiPoint3 pointB;   // 0x24
     float radius;                // 0x30
 };
 
@@ -104,7 +104,7 @@ void BSMultiBoundCapsule_CopyMembers(BSMultiBoundCapsule* thisPtr, BSMultiBoundC
 // @f4 0x141cfd170
 namespace ns_BSMultiBoundCapsule_LoadBinary {
 extern "C" void BSMultiBoundShape_LoadBinary(void* self);
-extern "C" void NiPoint3_LoadBinary_NiStream(void* self, void* src);
+extern "C" void NiPoint3_LoadBinary(void* self, void* src);
 
 struct Cls {
     uint8_t unk00[0x18];
@@ -121,8 +121,8 @@ struct Cls_arg {
 extern "C" void BSMultiBoundCapsule_LoadBinary(Cls* self, Cls_arg* arg)
 {
     BSMultiBoundShape_LoadBinary(self);
-    NiPoint3_LoadBinary_NiStream(self->unk18, arg);
-    NiPoint3_LoadBinary_NiStream(self->unk24, arg);
+    NiPoint3_LoadBinary(self->unk18, arg);
+    NiPoint3_LoadBinary(self->unk24, arg);
     void* p = arg->ptr398;
     void** vtbl = *reinterpret_cast<void***>(p);
     uint64_t r = reinterpret_cast<uint64_t (__fastcall*)(void*, void*, uint32_t)>(vtbl[5])(p, self->unk30, 4);
@@ -155,7 +155,7 @@ bool BSMultiBoundCapsule_RegisterStreamables()
 // @f4 0x141cfd200
 namespace ns_BSMultiBoundCapsule_SaveBinary {
 uint64_t BSMultiBoundShape_SaveBinary();
-uint64_t NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_44 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -170,8 +170,8 @@ public:
 uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t arg1, uint64_t arg2)
 {
     BSMultiBoundShape_SaveBinary();
-    NiPoint3_SaveBinary_NiStream(arg1 + 0x18, arg2);
-    NiPoint3_SaveBinary_NiStream(arg1 + 0x24, arg2);
+    NiPoint3_SaveBinary(arg1 + 0x18, arg2);
+    NiPoint3_SaveBinary(arg1 + 0x24, arg2);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_44*>(value4)->Invoke(arg1 + 0x30, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
@@ -403,7 +403,7 @@ class NiRTTI;
 class BSMultiBoundCapsule;
 extern const NiRTTI BSMultiBoundCapsule_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSMultiBoundCapsule_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSMultiBoundCapsule_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSMultiBoundCapsule_GetRTTI(const BSMultiBoundCapsule*)
 {
     return &BSMultiBoundCapsule_ms_RTTI;

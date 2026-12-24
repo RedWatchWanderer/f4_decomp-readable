@@ -12,7 +12,7 @@ namespace ns_hknpNeighborWeldingModifier_postMeshCollideCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *command;
@@ -185,7 +185,7 @@ template <class T> class hkLocalBuffer : public hkFixedArray<T> {
 extern const unsigned char LOOKUP_EDGE_BITS_FROM_TWO_VERTICES[2][4][4], LOOKUP_EDGE_BITS_FROM_SINGLE_VERTEX[2][4];
 // Setup receives the buffer descriptor. Cleanup uses the original allocation even if setup changes it.
 // Motion setup returns a failure code and has no unwind path here.
-extern hkResult setupMotionWeldConfigBodyA_hknpWeldingModifier(const hknpSolverInfo *__restrict solverInfo, const hknpCdBody &cdBodyA,
+extern hkResult setupMotionWeldConfigBodyA(const hknpSolverInfo *__restrict solverInfo, const hknpCdBody &cdBodyA,
                               const hknpCdBodyBase &cdBodyB, const hkSimdFloat32 &accuracy,
                               hkFixedArray<hkcdVertex> *vertexBufferA,
                               hkcdWeldingUtil::MotionWeldConfig &configOut) throw();
@@ -292,7 +292,7 @@ void hknpNeighborWeldingModifier::postMeshCollideCallback(
         unsigned useMotionWelding = wInfo.m_qualityFlags.get(hknpBodyQuality::ENABLE_MOTION_WELDING);
         if (useMotionWelding) {
             hkResult result =
-                setupMotionWeldConfigBodyA_hknpWeldingModifier(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, motionWeldConfig);
+                setupMotionWeldConfigBodyA(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, motionWeldConfig);
             if (result == HK_FAILURE)
                 useMotionWelding = 0;
         }
@@ -301,7 +301,7 @@ void hknpNeighborWeldingModifier::postMeshCollideCallback(
         hknpWeldingUtil_neighborWeld(manifolds, extraDatas.begin(), sizeof(hknpManifold), numManifolds, cdBodyA, cdBodyB,
                       &leafShapeCollector, config, useMotionWelding ? &motionWeldConfig : 0);
     }
-    monitor.timer(string_92);
+    monitor.timer(str_Et);
 }
 }   // namespace ns_hknpNeighborWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -311,8 +311,8 @@ void hknpNeighborWeldingModifier::postMeshCollideCallback(
 namespace ns_hknpMotionWeldingModifier_postMeshCollideCallback {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-extern "C" const char string_92[];
-extern "C" const char string_1470[];
+extern "C" const char str_Et[];
+extern "C" const char str_TtMotionWelding[];
 extern "C" hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
 extern "C" hkVector4f g_vectorfConstants_33_m128_f32_0;
 extern "C" unsigned hkMonitorStream_m_instance;
@@ -482,7 +482,7 @@ struct hknpWeldingModifier
     struct WeldingInfo;
 };
 
-hkResult setupMotionWeldConfigBodyA_hknpWeldingModifier(const void* solverInfo, const hknpCdBody& cdBodyA, const hknpCdBodyBase& cdBodyB,
+hkResult setupMotionWeldConfigBodyA(const void* solverInfo, const hknpCdBody& cdBodyA, const hknpCdBodyBase& cdBodyB,
                        const hkSimdFloat32& accuracy, VertexBuffer* vertexBufferA, MotionWeldConfig& config) throw();
 int hknpWeldingUtil_setupMotionWeldConfigBodyB(const hknpCdBody& cdBodyA, const hknpCdBodyBase& cdBodyB, const hknpManifold& manifold,
                   const hkSimdFloat32& accuracy, MotionWeldConfig* config, hkcdVertex* vertexBufferB,
@@ -493,7 +493,7 @@ inline bool setupBodyA(const void* solverInfo, const hknpCdBody& cdBodyA, const 
                               const hkSimdFloat32& accuracy, hkcdVertex* vertices, MotionWeldConfig& config)
 {
     VertexBuffer vertexBufferA = { vertices, 256 };
-    return setupMotionWeldConfigBodyA_hknpWeldingModifier(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, config).m_enum == 0;
+    return setupMotionWeldConfigBodyA(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, config).m_enum == 0;
 }
 
 class hknpMotionWeldingModifier
@@ -510,7 +510,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
                                                         const hknpCdBodyBase& cdBodyB, hknpManifold* __restrict manifolds, int numManifolds)
 {
     hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    stream->add(string_1470);
+    stream->add(str_TtMotionWelding);
 
     hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_quality->m_maxLinearAccelerationDistancePerStep);
     hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_quality->m_maxLinearAccelerationDistancePerStep);
@@ -574,7 +574,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
         }
     }
 
-    stream->add(string_92);
+    stream->add(str_Et);
 }
 }   // namespace ns_hknpMotionWeldingModifier_postMeshCollideCallback
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

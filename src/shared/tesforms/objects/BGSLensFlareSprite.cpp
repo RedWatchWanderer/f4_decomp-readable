@@ -91,12 +91,12 @@ struct Object
 	Member58_Object k58;
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 void BSLensFlareSpriteRenderData_StartTextureLoad(Object*);
 
 void BGSLensFlareSprite_StartTextureLoad(Object* apThis)
 {
-	BSFixedString_operator_assign_BSFixedString(&apThis->k38, &apThis->k58);
+	BSFixedString_operator_assign(&apThis->k38, &apThis->k58);
 	BSLensFlareSpriteRenderData_StartTextureLoad(apThis);
 }
 }   // namespace ns_BGSLensFlareSprite_StartTextureLoad
@@ -171,7 +171,7 @@ struct StackObj20
     unsigned short m18; // +0x18
 };
 
-unsigned char TESFile_GetChunkData_void_u_int(Object*, void*, int);
+unsigned char TESFile_GetChunkData_uint(Object*, void*, int);
 void* BGSLensFlareSpriteData_LoadFrom(void*, void*);
 void* BSStreamer_ScrapAllocator_Allocate(void*, void*);
 void* BSStreamer_ScrapAllocator_Free(void*);
@@ -184,7 +184,7 @@ int TESFile_GetChunkDataStructStream_BGSLensFlareSpriteData(Object* apArg1, void
     int value2 = apArg1->m2b0;
     tmp.m10 = tmp.m0;
     tmp.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData_void_u_int(apArg1, tmp.m0, tmp.m8);
+    unsigned char result2 = TESFile_GetChunkData_uint(apArg1, tmp.m0, tmp.m8);
     if (result2 != 0)
     {
         BGSLensFlareSpriteData_LoadFrom(apArg2, &tmp);

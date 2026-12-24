@@ -98,7 +98,7 @@ namespace CameraCaster
     bool Pick(bhkWorld* apWorld, const NiPoint3& arFrom, NiPoint3& arResult, Actor*& arCollidedActorP, float afReach);
 }
 
-extern "C" VATS* BSTSingletonSDMBase_pinstanceS_57;   // VATS singleton
+extern "C" VATS* BSTSingletonSDMBase_pinstanceS_VATS;   // VATS singleton
 extern "C" float fCameraCasterSize_G_uValue_str;   // default caster reach
 extern "C" float fCameraCasterBleedOutSize_G_uValue_str;   // caster reach, first state / VATS
 extern "C" float fCameraCasterDialogueSize_G_uValue_str;   // caster reach, second state
@@ -143,7 +143,7 @@ bool PlayerCamera::ApplyCameraCaster(const NiPoint3& arFrom, NiPoint3& arCameraP
     if (pWorld && (!currentState || currentState != firstPersonState))
     {
         float fReach = fCameraCasterSize_G_uValue_str;
-        if (!(currentState && currentState == thirdPersonState) && BSTSingletonSDMBase_pinstanceS_57->iMode == 0)
+        if (!(currentState && currentState == thirdPersonState) && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 0)
         {
             if (currentState && currentState == vatsState)
                 fReach = fCameraCasterDialogueSize_G_uValue_str;

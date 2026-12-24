@@ -131,9 +131,9 @@ struct hkClassEnum;
 struct hkClassMember;
 struct hkCustomAttributes;
 
-extern const char string_1482[];       // "hkClass"
+extern const char str_hkClass[];       // "hkClass"
 extern const unsigned char hkClassVersion2_Members[];
-extern unsigned char hkClassVersion2Class_2[];
+extern unsigned char hkClassVersion2Class[];
 
 // hkClass::hkClass  // src: PDB 1.10.155
 extern "C" hkClass* hkClass_ctor(
@@ -156,8 +156,8 @@ extern "C" hkClass* hkClass_ctor(
 void init_hkClassVersion2Class()
 {
     hkClass_ctor(
-        (hkClass*)hkClassVersion2Class_2,
-        string_1482,
+        (hkClass*)hkClassVersion2Class,
+        str_hkClass,
         nullptr,
         64,
         nullptr,

@@ -22,7 +22,7 @@ inline void operator delete(void* apPtr)
     MemoryManager::Instance().Deallocate(apPtr, false);
 }
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator used here, its value)
 enum MEM_CONTEXT
@@ -41,11 +41,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = static_cast<unsigned int>(memContext);
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = static_cast<unsigned int>(memContext);
     }
 
-    void Leave() { etMemContextS_2 = static_cast<unsigned int>(iOldMemContext); }
+    void Leave() { etMemContextS = static_cast<unsigned int>(iOldMemContext); }
 
     ~AutoMemContext() { Leave(); }
 

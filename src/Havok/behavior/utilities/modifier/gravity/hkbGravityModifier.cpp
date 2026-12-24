@@ -9,7 +9,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f50b40
-namespace ns_hkbGravityModifier_ctor_void {
+namespace ns_hkbGravityModifier_ctor {
 struct Object;
 
 struct Object
@@ -30,7 +30,7 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern unsigned char hkbGravityModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbGravityModifier_ctor_void(Object* apArg1)
+void* hkbGravityModifier_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x67);
     apArg1->m50 = 1;
@@ -41,7 +41,7 @@ void* hkbGravityModifier_ctor_void(Object* apArg1)
     (&apArg1->m90)[0] = 0;
     return apArg1;
 }
-}   // namespace ns_hkbGravityModifier_ctor_void
+}   // namespace ns_hkbGravityModifier_ctor
 
 // @f4 0x141f50ba0
 namespace ns_hkbGravityModifier_activate {

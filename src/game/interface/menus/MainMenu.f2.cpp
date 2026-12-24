@@ -48,7 +48,7 @@ public:
     void Clear();
 };
 
-extern BinkMovieQueue* pMoviePlayer_2;
+extern BinkMovieQueue* pMoviePlayer;
 extern const char* sMenuStartSoundFile_uValue_str;
 extern unsigned int uMenuPreESMAttenmB_uValue_str;
 
@@ -123,7 +123,7 @@ void MainMenu::HandleEvent(const ButtonEvent* event) {
         }
     } else if (event->IsUp() && allowSkip) {
         if (!introFinished) {
-            pMoviePlayer_2->Clear();
+            pMoviePlayer->Clear();
         } else {
             UIUtils::PlayMenuSound_PreESM(sMenuStartSoundFile_uValue_str, uMenuPreESMAttenmB_uValue_str);
             InvokeSetAllowSkip(allowSkip, false);

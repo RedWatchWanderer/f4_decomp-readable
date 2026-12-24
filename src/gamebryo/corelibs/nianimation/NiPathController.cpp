@@ -36,19 +36,19 @@ enum MEM_CONTEXT : int
     kAnimationController = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -730,7 +730,7 @@ struct Object3
 
 
 extern unsigned char NiPathController_vftable[];
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 void NiTimeController_dtor(void*);
 
 void NiPathController_dtor(Object* apArg1)
@@ -755,7 +755,7 @@ void NiPathController_dtor(Object* apArg1)
             value3->vf1();
         }
     }
-    NiFree_void(apArg1->m68);
+    NiFree_NiMemoryDefines(apArg1->m68);
     if (apArg1->m60 != 0)
     {
         Object3* value6 = apArg1->m60;
@@ -1422,8 +1422,8 @@ struct NiPathController
     float NiPathController_GetTotalPathLength() const;
 };
 
-void* NiMalloc_u_int64(unsigned __int64);
-void NiFree_void(void*);
+void* NiMalloc_uint64(unsigned __int64);
+void NiFree_NiMemoryDefines(void*);
 float NiPathController_PathLength(const void*, int, int, float);
 
 float NiPathController::NiPathController_GetTotalPathLength() const
@@ -1431,8 +1431,8 @@ float NiPathController::NiPathController_GetTotalPathLength() const
     if (0.0f > m_fTotalLength)
     {
         unsigned int uiNumKeys = m_spPathData ? m_spPathData->m_uiNumKeys : 0;
-        NiFree_void(m_pfPartialLength);
-        const_cast<NiPathController*>(this)->m_pfPartialLength = (float*)NiMalloc_u_int64((unsigned __int64)uiNumKeys * sizeof(float));
+        NiFree_NiMemoryDefines(m_pfPartialLength);
+        const_cast<NiPathController*>(this)->m_pfPartialLength = (float*)NiMalloc_uint64((unsigned __int64)uiNumKeys * sizeof(float));
         m_pfPartialLength[0] = 0.0f;
 
         unsigned int uiNumKeysMinus1 = uiNumKeys - 1;

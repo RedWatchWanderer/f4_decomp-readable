@@ -4,11 +4,11 @@
 
 // @f4 0x1427b6750
 namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Scope {
-    Scope(uint32_t a_type) : saved(etMemContextS_2) { etMemContextS_2 = a_type; }
-    ~Scope() { etMemContextS_2 = saved; }
+    Scope(uint32_t a_type) : saved(etMemContextS) { etMemContextS = a_type; }
+    ~Scope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -18,17 +18,17 @@ struct EntryDB {
     void* root;
 };
 
-extern EntryDB* BSTSingletonSDMBase_pinstanceS_64;
+extern EntryDB* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 extern uint32_t BSPrecomputedVisibility_BSVisDB_VisID_uiExt;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_226[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSVisDB[];
 EntryDB* BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(void*);
 void BSResource_GetLocationRoot(void** out, bool flag);
 void BSResource_RegisterDBForExtension(uint32_t id, EntryDB* db);
 
 static inline void Help_1()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_64)
-        BSTSingletonSDMBase_pinstanceS_64 = BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_226);
+    if (!BSTSingletonSDMBase_pinstanceS_BSVisDB)
+        BSTSingletonSDMBase_pinstanceS_BSVisDB = BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSVisDB);
 }
 
 void BSPrecomputedVisibility_BSVisDB_InitSDM()
@@ -37,13 +37,13 @@ void BSPrecomputedVisibility_BSVisDB_InitSDM()
     void* root = 0;
     Help_1();
     BSResource_GetLocationRoot(&root, false);
-    BSTSingletonSDMBase_pinstanceS_64->root = root;
-    BSResource_RegisterDBForExtension(BSPrecomputedVisibility_BSVisDB_VisID_uiExt, BSTSingletonSDMBase_pinstanceS_64);
+    BSTSingletonSDMBase_pinstanceS_BSVisDB->root = root;
+    BSResource_RegisterDBForExtension(BSPrecomputedVisibility_BSVisDB_VisID_uiExt, BSTSingletonSDMBase_pinstanceS_BSVisDB);
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_InitSDM
 
 // @f4 0x1427b8f60
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BSVisDB {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -97,8 +97,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSVisDB(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BSVisDB(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -120,13 +120,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSVisDB(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSVisDB(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSPrecomputedVisibility(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BSVisDB(this, pReq);
+                BSResource_Streamer_ScheduleRequest_BSPrecomputedVisibility(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x7f);
                 uint32_t slot = 0x80;
                 uint32_t probes = 0x80;
@@ -157,10 +157,10 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSVisDB
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility
 
 // @f4 0x1427b9410
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSVisDB {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSPrecomputedVisibility {
 // src: PDB 1.10.155
 
 class BSFixedString {
@@ -251,10 +251,10 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSPrecomputedVisibility::
         }
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSVisDB
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BSPrecomputedVisibility
 
 // @f4 0x1427b98d0
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSVisDB {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility {
 class BSFixedString {
 public:
     BSFixedString();
@@ -464,10 +464,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSVisDB
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSPrecomputedVisibility
 
 // @f4 0x1427b9b50
-namespace ns_BSResource_Streamer_PopBestRequest_BSVisDB {
+namespace ns_BSResource_Streamer_PopBestRequest_BSPrecomputedVisibility {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -534,14 +534,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BSVisDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSVisDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSVisDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BSVisDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -567,11 +567,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSVisDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSVisDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
@@ -598,7 +598,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSVisDB(pReq);
+                BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -608,17 +608,17 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSVisDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BSVisDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BSVisDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_BSPrecomputedVisibility
 
 // @f4 0x1427b9de0
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSVisDB {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSPrecomputedVisibility {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -685,14 +685,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BSVisDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSVisDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BSVisDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BSVisDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -718,11 +718,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BSVisDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSVisDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSPrecomputedVisibility(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
@@ -749,7 +749,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BSVisDB(pReq);
+                BSTIntrusiveRBTree_Remove_BSPrecomputedVisibility(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -759,17 +759,17 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSVisDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BSPrecomputedVisibility(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BSVisDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSVisDB
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BSPrecomputedVisibility
 
 // @f4 0x1427ba370
-namespace ns_BSResource_Streamer_ReleaseRequest_BSVisDB {
+namespace ns_BSResource_Streamer_ReleaseRequest_BSPrecomputedVisibility {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
 class BSFixedString {
@@ -830,14 +830,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_64;
+extern "C" BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_64;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSVisDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -878,10 +878,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_BSVisDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_BSPrecomputedVisibility
 
 // @f4 0x1427ba420
-namespace ns_BSResource_Streamer_ReleaseRequestList_BSVisDB {
+namespace ns_BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility {
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class R> class BSTSmartPointer { public: T* pObject; };
 class BSFixedString {
@@ -942,14 +942,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_64;
+extern "C" BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_64;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSVisDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -997,4 +997,4 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSVisDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSPrecomputedVisibility

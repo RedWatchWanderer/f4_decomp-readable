@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include <algorithm>
 
-extern const char string_2709[];   // "Source is bigger than available space on buffer"
-extern const char string_2710[];   // "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."
+extern const char str_Source_is_bigger_than_available_space_on[];   // "Source is bigger than available space on buffer"
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];   // "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."
 extern int bnet_Logger_s_minSeverity;            // log level
 extern int bnet_Logger_s_maxDetail;            // log level
 extern unsigned __int64 bnet_Logger_s_logFct;  // log sink
@@ -10,7 +10,7 @@ extern unsigned __int64 bnet_Logger_s_logFct;  // log sink
 // bnet::_impl::Logger::Log<bnet::BdkMemoryLogT>  // src: PDB 1.10.155
 void bnet_Logger_Log_bnet_BdkMemoryLogT(int level, const char* format, const char* detail);
 // bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::StdAllocator<char> >::Append  // src: PDB 1.10.155
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(void* dest, const char* src, unsigned __int64 len);
+void bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void* dest, const char* src, unsigned __int64 len);
 
 // bnet::_impl::StringUtil::ConvertUTF16toUTF8Code  // src: PDB 1.10.155
 unsigned short bnet_impl_StringUtil_ConvertUTF16toUTF8Code(const char* hexDigits);
@@ -44,7 +44,7 @@ public:
     {
         const unsigned __int64 len = N - 1;
         if (m_Length + len > Size - 1 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, string_2710, string_2709);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, str_Source_is_bigger_than_available_space_on);
         const unsigned __int64 avail = Size - 1 - m_Length;
         const unsigned __int64 copy = std::min(avail, len);
         memcpy_2(&m_Data[m_Length], src, copy);
@@ -97,7 +97,7 @@ unsigned __int64 bnet::_impl::StringUtil::UTF16toUTF8(char const* text, unsigned
         }
         else
         {
-            bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(&dest, cur, 1);
+            bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(&dest, cur, 1);
         }
     }
     return (unsigned __int64)(end - text);

@@ -6,7 +6,7 @@
 
 // @f4 0x1428defc0
 namespace ns_BSFaceCustomizationShaderVertexConstants_GetString {
-extern const char string_3573[];
+extern const char str_Add_your_constant_to_BSFaceCustomization[];
 
 // The name of constant index (0 "World", 1 "QuadTransform").
 const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t index)
@@ -17,7 +17,7 @@ const char* BSFaceCustomizationShaderVertexConstants_GetString(uint32_t index)
     case 1:
         return "QuadTransform";
     }
-    return string_3573;
+    return str_Add_your_constant_to_BSFaceCustomization;
 }
 }   // namespace ns_BSFaceCustomizationShaderVertexConstants_GetString
 
@@ -38,7 +38,7 @@ uint32_t BSFaceCustomizationShaderVertexConstants_GetSize(uint32_t value)
 
 // @f4 0x1428df010
 namespace ns_BSFaceCustomizationShaderPixelConstants_GetString {
-extern const char string_3548[];
+extern const char str_Add_your_constant_to_BSDFLightShaderPixe[];
 
 const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t index)
 {
@@ -54,7 +54,7 @@ const char* BSFaceCustomizationShaderPixelConstants_GetString(uint32_t index)
     case 4:
         return "MapIndex";
     default:
-        return string_3548;
+        return str_Add_your_constant_to_BSDFLightShaderPixe;
     }
 }
 }   // namespace ns_BSFaceCustomizationShaderPixelConstants_GetString
@@ -82,7 +82,7 @@ int BSFaceCustomizationShaderPixelConstants_GetSize(int type)
 
 // @f4 0x1428df080
 namespace ns_BSFaceCustomizationShaderSamplers_GetString {
-extern const char string_3574[];
+extern const char str_Add_your_constant_to_BSFaceCustomization_2[];
 
 const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
 {
@@ -99,7 +99,7 @@ const char* BSFaceCustomizationShaderSamplers_GetString(uint32_t index)
     case 4:
         return "ColorLookupSampler";
     default:
-        return string_3574;
+        return str_Add_your_constant_to_BSFaceCustomization_2;
     }
 }
 }   // namespace ns_BSFaceCustomizationShaderSamplers_GetString

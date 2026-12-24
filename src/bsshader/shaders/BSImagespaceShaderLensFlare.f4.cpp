@@ -237,7 +237,7 @@ public:
 
 extern bool bLensFlare_uValue_str;
 extern unsigned NumLensFlareLights;
-extern unsigned WriteMode_2;
+extern unsigned WriteMode;
 extern BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator> BSImagespaceShaderLensFlare_SceneLights;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
@@ -279,8 +279,8 @@ void BSImagespaceShaderLensFlare::RenderLensFlare(const NiCamera& arCamera)
             RenderLensFlareSprite(arCamera, pshader, light);
         RestoreRenderState();
         BSGraphics_gRenderTargetManager.ReleaseRenderTarget(65);
-        if (++WriteMode_2 > 3)
-            WriteMode_2 = 0;
+        if (++WriteMode > 3)
+            WriteMode = 0;
     }
     BSImagespaceShaderLensFlare_SceneLights.Clear();
 }
@@ -356,7 +356,7 @@ namespace BSGraphics {
 }
 
 // The thread's memory context id.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // The lens flare quad.
 extern NiPointer<BSTriShape> spLensFlareSprite;
@@ -364,8 +364,8 @@ extern NiPointer<BSTriShape> spLensFlareSprite;
 // Sets the thread's memory context id for the scope and restores it after.
 class MemoryContextScope {
 public:
-    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     unsigned int uiSaved;
 };
@@ -454,10 +454,10 @@ extern void ImageSpaceEffect_SetTexture(ShaderInputs *, unsigned, ShaderTextureS
                           unsigned);
 extern void ImageSpaceShaderParam_SetVertexConstant(ShaderConstants *, unsigned, float, float, float,
                           float);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ShaderConstants *, unsigned, float, float, float,
+extern void ImageSpaceShaderParam_SetPixelConstant_2(ShaderConstants *, unsigned, float, float, float,
                           float);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float(ShaderConstants *, unsigned, const FlareVector &);
-extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, WriteMode_2;
+extern void ImageSpaceShaderParam_SetPixelConstant(ShaderConstants *, unsigned, const FlareVector &);
+extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight, WriteMode;
 extern float BSImagespaceShaderLensFlare_WeatherColor, BSImagespaceShaderLensFlare_WeatherColor_g, BSImagespaceShaderLensFlare_WeatherColor_b;
 extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha_2;
 extern FlareVector VisScales[4][4];
@@ -498,13 +498,13 @@ void BSImagespaceShaderLensFlare_SetupLensFlareSprite(LensFlareShader *shader, c
                    green * InfluencedColor_g;
   float blueOut = sprite.brightness * sprite.blue * gain * fAlpha_2 *
                   blue * InfluencedColor_b;
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(&shader->constants, 0, redOut, greenOut, blueOut,
+  ImageSpaceShaderParam_SetPixelConstant_2(&shader->constants, 0, redOut, greenOut, blueOut,
                 sprite.flags & 2 ? 1.0f : 0.0f);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(&shader->constants, 1, float(mode), 0, 0, 0);
+  ImageSpaceShaderParam_SetPixelConstant_2(&shader->constants, 1, float(mode), 0, 0, 0);
   int level = element - 1;
   int upper = level < 3 ? level : 3;
   int index = upper < 0 ? 0 : upper;
-  ImageSpaceShaderParam_SetPixelConstant_int_float(&shader->constants, 2, VisScales[index][WriteMode_2]);
+  ImageSpaceShaderParam_SetPixelConstant(&shader->constants, 2, VisScales[index][WriteMode]);
 }
 }   // namespace ns_BSImagespaceShaderLensFlare_SetupLensFlareSprite
 

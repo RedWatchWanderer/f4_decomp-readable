@@ -82,18 +82,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -220,7 +220,7 @@ bool BGSReferenceEffect::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -431,33 +431,33 @@ void BGSReferenceEffect::Data::LoadFrom(const BSStreamer::ScrapStreamer& arStrea
 }   // namespace ns_BGSReferenceEffect_Data_LoadFrom
 
 // @f4 0x14038dae0
-namespace ns_lambda_4a57735c_ctor {
+namespace ns_BGSReferenceEffect_lambda_4a57735c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_4a57735c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSReferenceEffect_lambda_4a57735c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_4a57735c_ctor
+}   // namespace ns_BGSReferenceEffect_lambda_4a57735c_ctor
 
 // @f4 0x14038daf0
-namespace ns_lambda_4a57735c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSReferenceEffect_lambda_4a57735c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4a57735c_operator_call(const uint32_t& key, void* const& item)
+bool BGSReferenceEffect_lambda_4a57735c_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4a57735c_operator_call
+}   // namespace ns_BGSReferenceEffect_lambda_4a57735c_operator_call
 
 // @f4 0x14038db60
-namespace ns_lambda_7bb9a946_operator_call {
+namespace ns_BGSReferenceEffect_lambda_7bb9a946_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -477,24 +477,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_7bb9a946_operator_call(void* unused, Record** recordSlot) {
+bool BGSReferenceEffect_lambda_7bb9a946_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_7bb9a946_operator_call
+}   // namespace ns_BGSReferenceEffect_lambda_7bb9a946_operator_call
 
 // @f4 0x14038dbb0
-namespace ns_lambda_7bb9a946_helper_func_cdecl {
+namespace ns_BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl {
 struct RefTarget {
     uint32_t unk00;
     uint32_t unk04;
@@ -502,21 +502,21 @@ struct RefTarget {
     volatile uint32_t flags;
 };
 
-extern char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* owner, RefTarget* target);
+extern char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* owner, RefTarget* target);
 
-bool lambda_7bb9a946_helper_func_cdecl(RefTarget** targetRef)
+bool BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl(RefTarget** targetRef)
 {
-    char* owner = BSTSingletonSDMBase_pinstanceS_4;
+    char* owner = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     RefTarget* target = *targetRef;
     uint32_t kind = target->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(owner + 0x100, target);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(owner + 0x100, target);
         target->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_7bb9a946_helper_func_cdecl
+}   // namespace ns_BGSReferenceEffect_lambda_7bb9a946_helper_func_cdecl
 
 // @f4 0x14038dd40
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_ctor {

@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f5b370
-namespace ns_BSAlignBoneModifier_ctor_void {
+namespace ns_BSAlignBoneModifier_ctor {
 class hkbVariableBindingSet;
 class hkbNodeInternalStateInfo;
 
@@ -100,32 +100,32 @@ BSAlignBoneModifier::BSAlignBoneModifier()
     m_hasTarget = false;
     m_targetMS.setIdentity();
 }
-}   // namespace ns_BSAlignBoneModifier_ctor_void
+}   // namespace ns_BSAlignBoneModifier_ctor
 
 // @f4 0x141f5b9a0
-namespace ns_BSAlignBoneModifier_ctor_BSAlignBoneModifier {
-class hkbNode_ctor_hkbNode_
+namespace ns_BSAlignBoneModifier_ctor_2 {
+class hkbNode_ctor_
 {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& other);
-    virtual ~hkbNode_ctor_hkbNode_();
+    hkbNode_ctor_(const hkbNode_ctor_& other);
+    virtual ~hkbNode_ctor_();
 
     char pad08[0x50 - 0x08];
 };
 
-class hkbModifier : public hkbNode_ctor_hkbNode_
+class hkbModifier : public hkbNode_ctor_
 {
 public:
-    hkbModifier(const hkbModifier& other) : hkbNode_ctor_hkbNode_(other), enable(other.enable) {}
+    hkbModifier(const hkbModifier& other) : hkbNode_ctor_(other), enable(other.enable) {}
     virtual ~hkbModifier();
 
     uint8_t enable;                 // 0x50
 };
 
-class Member_hkStringPtr_ctor_hkStringPtr
+class Member_hkStringPtr_ctor_2
 {
 public:
-    Member_hkStringPtr_ctor_hkStringPtr(const Member_hkStringPtr_ctor_hkStringPtr& other);
+    Member_hkStringPtr_ctor_2(const Member_hkStringPtr_ctor_2& other);
 
     void* data;
 };
@@ -139,7 +139,7 @@ public:
     uint8_t f58;                    // 0x58
     uint16_t f5a;                   // 0x5a
     char pad5c[4];
-    Member_hkStringPtr_ctor_hkStringPtr member;    // 0x60
+    Member_hkStringPtr_ctor_2 member;    // 0x60
     uint8_t f68;
     uint8_t f69;
     uint8_t f6a;
@@ -164,4 +164,4 @@ BSAlignBoneModifier::BSAlignBoneModifier(const BSAlignBoneModifier& other)
       fa0(other.fa0), vb0(other.vb0), vc0(other.vc0), vd0(other.vd0)
 {
 }
-}   // namespace ns_BSAlignBoneModifier_ctor_BSAlignBoneModifier
+}   // namespace ns_BSAlignBoneModifier_ctor_2

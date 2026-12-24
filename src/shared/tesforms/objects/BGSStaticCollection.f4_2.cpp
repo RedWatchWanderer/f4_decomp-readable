@@ -1,501 +1,532 @@
 // Functions of shared/tesforms/objects/BGSStaticCollection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
+#include "BSTArray.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
+#include <new>
 #include <intrin.h>
-#include "hkPlanarPrelude.h"
-#include "havok_base.h"
+#include <emmintrin.h>
 
-// @f4 0x140302000
-namespace ns_BGSStaticCollection_RootFacade_ctor_u_int {
+// @f4 0x1402ff190
+namespace ns_BGSStaticCollection_lambda_e6d70c67_operator_call {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Engine memory
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
+extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 
-static inline void* HeapAllocate(uint64_t size)
+static inline void* AllocateFromManager(size_t size, unsigned alignment, bool aligned)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, aligned);
 }
 
-class Collection_BSFadeNode_ctor_void {
-public:
-    Collection_BSFadeNode_ctor_void();
-    virtual ~Collection_BSFadeNode_ctor_void();
-    uint8_t unk08[0x1b8];
+// ---------------------------------------------------------------------------------------------------------------
+// Havok memory
+
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
 };
 
-class BGSStaticCollection {
-public:
-    class RootFacade : public Collection_BSFadeNode_ctor_void {
-    public:
-        class HandleArray {
-        public:
-            HandleArray(uint32_t count);
-            static void* operator new(size_t size) { return HeapAllocate(size); }
-            uint32_t refCount;
-            uint32_t unk04;
-            void* unk08[3];
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
+
+static inline hkMemoryAllocator& ContainerAllocator() { return hkContainerHeapAllocator_s_alloc; }
+
+struct hkLifoAllocator : hkMemoryAllocator {
+    void* allocateFromNewSlab(int numBytes);             // allocateFromNewSlab
+    void slowBlockFree(void* p, int numBytes);     // slowBlockFree
+
+    inline void* fastBlockAlloc(int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 127) & ~127;
+        void* ret = m_cur;
+        void* nextCur = static_cast<char*>(ret) + numBytes;
+        if (numBytes <= m_slabSize && nextCur <= m_end) {
+            m_cur = nextCur;
+            return ret;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    inline void fastBlockFree(void* p, int numBytesIn)
+    {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p) {
+            m_cur = p;
+        } else {
+            slowBlockFree(p, numBytes);
+        }
+    }
+
+    void* m_impl;
+    int m_slabSize;
+    void* m_cur;
+    void* m_end;
+    void* m_firstNonLifoEnd;
+    void* m_cachedEmptySlab;
+    hkMemoryAllocator* m_slabAllocator;
+    hkMemoryAllocator* m_largeAllocator;
+    hkMemoryAllocator* m_internalAllocator;
+};
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct hkMemoryRouter {
+    static inline hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+
+    hkLifoAllocator m_stack;
+    hkMemoryAllocator* m_temp;
+    hkMemoryAllocator* m_heap;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Havok reference counting
+
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
+    virtual void firstVirtualTableFunction();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    inline void addReference()
+    {
+        if (m_memSizeAndFlags) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_word;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&m_word, newValue, oldValue) != oldValue);
+        }
+    }
+
+    inline void removeReference()
+    {
+        if (m_memSizeAndFlags) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_word;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&m_word, newValue, oldValue) != oldValue);
+            if ((newValue & 0xffff) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    union {
+        long m_word;
+        struct {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
         };
-
-        RootFacade(uint32_t count);
-        virtual ~RootFacade() {}
-
-        HandleArray* handles;
-        void* unk1c8;
     };
 };
 
-BGSStaticCollection::RootFacade::RootFacade(uint32_t count)
-{
-    HandleArray* array = new HandleArray(count);
-    handles = array;
-    if (array)
-        _InterlockedIncrement((long*)&array->refCount);
-    unk1c8 = 0;
-}
-}   // namespace ns_BGSStaticCollection_RootFacade_ctor_u_int
+// ---------------------------------------------------------------------------------------------------------------
+// Havok containers
 
-// @f4 0x1403023b0
-namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
+template <class T>
+struct hkArrayBase {
+    static const int CAPACITY_MASK = 0x3fffffff;
+    static const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    __forceinline void clear()
+    {
+        T* data = m_data;
+        for (int i = m_size - 1; i >= 0; --i) {
+            data[i].~T();
+        }
+        m_size = 0;
+    }
+
+    T& expandOne()
+    {
+        if (m_size == getCapacity()) {
+            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
+        }
+        ::new (m_data + m_size) T();
+        return m_data[m_size++];
+    }
+
+    template <class A>
+    void pushBack(const A& a)
+    {
+        if (m_size == getCapacity()) {
+            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
+        }
+        ::new (m_data + m_size) T(a);
+        m_size++;
+    }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T>
+struct hkArray : hkArrayBase<T> {
+    hkArray()
+    {
+        this->m_data = 0;
+        this->m_size = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+    __forceinline ~hkArray()
+    {
+        this->clear();
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0) {
+            ContainerAllocator().bufFree(this->m_data, this->getCapacity() * sizeof(T));
+        }
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+
+template <class T>
+struct hkLocalArray : hkArray<T> {
+    __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity)
+    {
+        if (capacity) {
+            this->m_data = static_cast<T*>(hkMemoryRouter::getInstance().m_stack.fastBlockAlloc(capacity * sizeof(T)));
+        } else {
+            this->m_data = 0;
+        }
+        this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+        m_localMemory = this->m_data;
+    }
+    __forceinline ~hkLocalArray()
+    {
+        if (m_localMemory == this->m_data) {
+            this->clear();
+        }
+        void* memory = m_localMemory;
+        int numBytes = (m_initialCapacity * sizeof(T) + 127) & ~127;
+        hkMemoryRouter::getInstance().m_stack.fastBlockFree(memory, numBytes);
+    }
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Havok math
+
+extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_4_BGSStaticCollection[4];
+extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_8_BGSStaticCollection[4];
+extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_BGSStaticCollection[4];
+extern const float fHk2BSScaleSC_BGSStaticCollection;
+
+struct hkVector4f {
+    hkVector4f() {}
+
+    inline float getComponent(const float* mask) const
+    {
+        __m128 selected = _mm_and_ps(_mm_load_ps(mask), m_quad);
+        selected = _mm_or_ps(_mm_shuffle_ps(selected, selected, 0x4e), selected);
+        selected = _mm_or_ps(_mm_shuffle_ps(selected, selected, 0xb1), selected);
+        return _mm_cvtss_f32(selected);
+    }
+
+    __m128 m_quad;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Havok physics data
+
+class hknpShape : public hkReferencedObject {
+};
+class hknpCompressedMeshShape : public hknpShape {
+};
+
+struct hkStringPtr {
+    void* m_stringAndFlag;
+};
+void hkStringPtr_dtor(hkStringPtr* self);          // ~hkStringPtr
+
+void hknpBodyCinfo_ctor(void* self);                 // hknpBodyCinfo::hknpBodyCinfo
+
+struct hknpBodyCinfo {
+    hknpBodyCinfo() { hknpBodyCinfo_ctor(this); }
+    ~hknpBodyCinfo()
+    {
+        hkReferencedObject* frame = m_localFrame;
+        if (frame)
+            frame->removeReference();
+        m_localFrame = 0;
+        hkStringPtr_dtor(&m_name);
+    }
+
+    hknpShape* m_shape;
+    unsigned m_reservedBodyId;
+    unsigned m_motionId;
+    unsigned char m_qualityId;
+    unsigned short m_materialId;
+    unsigned m_collisionFilterInfo;
+    unsigned m_flags;
+    float m_collisionLookAheadDistance;
+    hkStringPtr m_name;
+    unsigned long long m_userData;
+    __m128 m_position;
+    __m128 m_orientation;
+    unsigned long long m_spuFlags;
+    hkReferencedObject* m_localFrame;
+};
+
+struct hknpMaterial;
+void hknpMaterial_ctor(hknpMaterial* self);                                  // hknpMaterial::hknpMaterial
+hknpMaterial& hknpMaterial_operator_assign(hknpMaterial* self, const hknpMaterial& that);   // hknpMaterial::operator=
+
+struct hknpMaterial {
+    hknpMaterial() { hknpMaterial_ctor(this); }
+    hknpMaterial& operator=(const hknpMaterial& that) { return hknpMaterial_operator_assign(this, that); }
+
+    unsigned long long m_fields[10];
+};
+
+struct hkReferencedObjectPtr {
+    hkReferencedObjectPtr(hkReferencedObject* p)
+    {
+        if (p)
+            p->addReference();
+        m_pntr = p;
+    }
+    hkReferencedObject* m_pntr;
+};
+
+class hknpPhysicsSystemData;
+hknpPhysicsSystemData* hknpPhysicsSystemData_ctor_CellHfCollision(void* self);   // hknpPhysicsSystemData::hknpPhysicsSystemData
+
+class hknpPhysicsSystemData : public hkReferencedObject {
 public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
+    hkArrayBase<hknpMaterial> m_materials;
+    hkArrayBase<char> m_motionProperties;
+    hkArrayBase<char> m_motionCinfos;
+    hkArrayBase<hknpBodyCinfo> m_bodyCinfos;
+    hkArrayBase<char> m_constraintCinfos;
+    hkArrayBase<hkReferencedObjectPtr> m_referencedObjects;
+    void* m_name;
 };
 
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
+extern hknpCompressedMeshShape* bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(void* arCombinedBodies, hkVector4f& arCombinedBodyPosOUT);
 
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
+// ---------------------------------------------------------------------------------------------------------------
+// Scene graph
 
-// The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-};
-
-// The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    void DecRefCount()
+    inline void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    inline void DecRefCount()
     {
-        long count = _InterlockedDecrement(&refCount);
-        if (count == 0) {
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        if (newRefCount == 0)
             DeleteThis();
-        }
     }
 
-    long refCount;
+    uint32_t m_uiRefCount;
 };
 
-// A pointer that holds a reference to a Gamebryo object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
+class NiObjectNET : public NiObject {
 public:
+    char m_reserved[0x50];
+};
+struct NiPoint3 {
+    NiPoint3() {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+    float x;
+    float y;
+    float z;
+};
+
+class NiAVObject : public NiObjectNET {
+public:
+    NiPoint3 m_translate;
+};
+class NiNode : public NiAVObject {
+public:
+    NiNode(unsigned int uiArrayLength);
+};
+
+class NiCollisionObject : public NiObject {
+};
+class bhkPhysicsSystem;
+
+void NiAVObject_SetCollisionObject(NiAVObject* self, NiCollisionObject* pkCollisionObject);   // NiAVObject::SetCollisionObject
+bool NiObjectNET_AddExtraData(NiObjectNET* self, NiExtraData* pkExtra);                   // NiObjectNET::AddExtraData
+bhkPhysicsSystem* bhkPhysicsSystem_ctor_hknpPhysicsSystemData(void* mem, hknpPhysicsSystemData* data);
+NiCollisionObject* bhkNPCollisionObject_ctor(void* mem, unsigned flags, bhkPhysicsSystem* system);
+NiExtraData* BSXFlags_ctor_int(void* mem, unsigned value);
+
+template <class T>
+struct NiPointer {
+    NiPointer(T* p) : m_pObject(p)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    NiPointer(const NiPointer& other)
+    {
+        m_pObject = other.m_pObject;
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
     ~NiPointer()
     {
-        if (object) {
-            object->DecRefCount();
-        }
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    T* object;
+    T* m_pObject;
 };
 
-// src: PC_PDB_2019 (class name)
-class NiAVObject : public NiRefObject {
+struct NodeArena {
+    NiPointer<NiNode>* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Reserve();   // Reserve
 };
 
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T items[N];
-        Page* next;
-    };
+// ---------------------------------------------------------------------------------------------------------------
+// The lambda and its helpers
 
-    typedef T value_type;
-
-    ~BSTObjectArena();
-
-    void ClearFront(bool freePages);
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
-};
-
-// Removes the front item; frees its page when it was the page's last item.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::ClearFront(bool freePages)
-{
-    front->~T();
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<T*>(link)) {
-        Page* next = *link;
-        if (page == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(page);
-            head = next;
-        } else {
-            *link = this->freePages;
-            this->freePages = head;
-            head = next;
-        }
-    }
-    --size;
-}
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::Clear(bool freePages)
-{
-    while (size) {
-        ClearFront(freePages);
-    }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(head);
-        } else {
-            head->next = this->freePages;
-            this->freePages = head;
-        }
-        head = next;
-    }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
-    if (freePages) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
-        }
-    }
-}
-
-// Frees every item and page.  src: PC_PDB_2019 0x1403023b0
-template <>
-BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena()
-{
-    Clear(true);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_dtor
-
-// @f4 0x1403028a0
-namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor {
-// The destructor of ConcreteFormFactory<BGSStaticCollection, 37>: clears the factory slot of form type 37 (0x25), then
-// destroys the base part.  src: RTTI (the vtable it stores)
-
-void IFormFactory_UnregisterFormFactory(uint8_t a_formType);  // clears the form factory registered for a form type
-
-// The base of every form factory. Its out-of-line destructor (0x140151af0) has no bound name yet, so this stand-in
-// only forwards to it.  src: RTTI (IFormFactory)
-class __declspec(novtable) FormFactoryBase {
-public:
-    virtual ~FormFactoryBase() { IFormFactory_dtor(); }
-
-    void IFormFactory_dtor();  // the base destructor's body
-};
-
-class BGSStaticCollection;  // src: RTTI
-
-// The factory for one form class and its form type.  src: RTTI
-template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public FormFactoryBase {
-public:
-    void ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor();
-    virtual ~ConcreteFormFactory();
-};
-
-template <class T, uint32_t FORM_TYPE>
-ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
-{
-    IFormFactory_UnregisterFormFactory(FORM_TYPE);
-}
-
-// The same code as the destructor, under its own address (the destructor's name belongs to another copy of it).
-template <class T, uint32_t FORM_TYPE>
-void ConcreteFormFactory<T, FORM_TYPE>::ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor()
-{
-    this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
-}
-
-template void ConcreteFormFactory<BGSStaticCollection, 37>::ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor();
-}   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_dtor
-
-// @f4 0x140302950
-namespace ns_hkLocalArray_hknpBodyCinfo_dtor {
-template <class T> class hkLocalArray : public hkArray<T> {
-public:
-    __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity) {
-        this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
-        this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
-        m_localMemory = this->m_data;
-    }
-    __forceinline hkBool wasReallocated() const { return m_localMemory != this->m_data; }
-    ~hkLocalArray();
-
-    T *m_localMemory;
-    int m_initialCapacity;
-};
-
-class hkLocalFrame : public hkReferencedObject {};
-
-// stand-in: body construction info (0x60 bytes); only the members with destructors are laid out
-struct hknpBodyCinfo {
-    char m_header[0x20];
-    hkStringPtr m_name;
-    char m_body[0x30];
-    hkRefPtr<const hkLocalFrame> m_localFrame;
-};
-
-// src: PC_PDB_2019 0x140302950
-template <class T> hkLocalArray<T>::~hkLocalArray() {
-    if (wasReallocated() != true) {
-        hkArray<T>::clear();
-    }
-    hkDeallocateStack<T>(m_localMemory, m_initialCapacity);
-}
-
-template hkLocalArray<hknpBodyCinfo>::~hkLocalArray();
-}   // namespace ns_hkLocalArray_hknpBodyCinfo_dtor
-
-// @f4 0x140302c50
-namespace ns_QueuedBGSStaticCollection_dtor {
-class NiNode;
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
+extern void BSTArrayBase_ctor(BSTArrayBase*);
+extern void BSTArrayBase_dtor(BSTArrayBase*);
+extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
 template <class T>
-class NiPointer;   // NiPointer.h (Gamebryo): the counted node pointer, at global scope
-
-enum IO_TASK_PRIORITY;
-enum BS_TASK_STATE;
-
-// The resource system's entry database types this file needs (BSResource/EntryDB.h, BSResource/EntryQueue.h). Not in include/ yet.
-namespace BSResource
-{
-    // One entry of the database: its state word (interlocked) and the link the queues thread it on.
-    struct EntryBase
+struct BSTArrayIterator {
+    BSTArrayIterator(T* p) : m_ptr(p) {}
+    BSTArrayIterator& operator++()
     {
-        unsigned int unk00;
-        unsigned int unk04;
-        unsigned int unk08;
-        unsigned int uiState;   // 0x0c: interlocked; ReleaseEntryAction decides on it
-        unsigned char unk10[8];
-        EntryBase* pNext;   // 0x18
-    };
+        ++m_ptr;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return m_ptr != other.m_ptr; }
+    T& operator*() const { return *m_ptr; }
 
-    template <class TDBTraits, class TEntryDB>
-    struct EntryDBTraits
-    {
-        struct CArgs;
-    };
+    T* m_ptr;
+};
 
-    template <class TDBTraits>
-    class EntryDB;
-
-    template <class T, class TArgs>
-    class Entry : public EntryBase
-    {
-    };
-
-    // A locked list of entries on one queue: spin lock, then the intrusive chain's first and last link.
-    template <class T>
-    class EntryQueue
-    {
-    public:
-        void Push(T* apEntry);   // EntryQueue<T>::Push, 0x14000e6f0
-
-    private:
-        unsigned int uiLock;   // 0x00
-        T* pFirst;             // 0x08
-        T* pLast;              // 0x10
-    };
-
-    class EntryDBBaseUtil
-    {
-    public:
-        static bool ReleaseEntryAction(EntryBase* apEntry);   // 0x141b6e100
-    };
-
-    class IEntryDB
-    {
-    public:
-        class PostFlushNotify
-        {
-        public:
-            virtual ~PostFlushNotify();   // 0x141b6d090
-            virtual bool DoOnNotify() = 0;   // slot 1: BSQueuedResourceCollectionBase overrides it (0x141ca8a50)
-            virtual void unresolved_vfunc_2() = 0;   // slot 2: the override at 0x141ca8b50 releases the owning task
-
-        private:
-            unsigned char unk68[0x10];   // the notifier's own state
-        };
-    };
-}
-
-// The model database's traits (BSModelDB/BSModelDB.h): its resource is a node model. Not in include/ yet.
-namespace BSModelDB
-{
-    struct DBTraits
-    {
-        typedef NiPointer<NiNode> T;
-    };
-}
-
-namespace BSResource
-{
-    // The model database: released entries wait in a ring of queues until the next flush.
-    template <class TDBTraits>
-    class EntryDB
-    {
-    public:
-        typedef Entry<typename TDBTraits::T, typename EntryDBTraits<TDBTraits, EntryDB<TDBTraits> >::CArgs> TEntry;
-        typedef EntryQueue<TEntry> TReleaseQueue;
-
-        static const unsigned int kNumReleaseQueues = 512;
-
-        unsigned char unk0000[0x88700];   // the entry database (IEntryDB, the entry cache, the streamer): not modelled
-        TReleaseQueue releaseQueues[kNumReleaseQueues];   // 0x88700
-        unsigned int uiReleaseQueue;   // 0x8b700: the queue the next flush takes
-    };
-}
-
-// The queued file behind a resource request (QueuedFile.h: an IOTask with a parent) and the queued-resource collection
-// that groups requests (BSQueuedResourceCollection.h). The task's own slots are not modelled here. Not in include/ yet.
-class QueuedFile
-{
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    virtual ~QueuedFile();   // 0x141ca7c70
-    virtual void Finish();   // 0x141ca7ef0 (slot 3)
-    virtual void Cancel(BS_TASK_STATE aeState, void* apResult);   // 0x141ca7f90 (slot 4)
-    virtual void Requeue(IO_TASK_PRIORITY aePriority);   // 0x141ca7f00 (slot 7)
+    typedef BSTArrayIterator<T> iterator;
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
 
-private:
-    unsigned char unk08[0x58];   // IOTask and QueuedFile fields
+    BSTArray()
+    {
+        BSTArrayHeapAllocator_ctor(this);
+        BSTArrayBase_ctor(this);
+    }
+    ~BSTArray()
+    {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
+    }
 };
 
-class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify
-{
-public:
-    BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abArg);   // 0x141ca8880
+class Item;
+class StaticCollection;
 
-protected:
-    virtual bool DoOnNotify();   // 0x141ca8a50
-
-private:
-    unsigned int unk78;   // 0x78: zeroed by DoOnNotify
-    unsigned int uiState;   // 0x7c: 5 when constructed
-    bool b80;   // 0x80: true when constructed
-    unsigned char unk81[7];
+struct CollectLambda {
+    unsigned* aLayer;
+    BSTArray<Item*>* items;
 };
 
-template <class TEntryDB>
-class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
-{
-private:
-    unsigned int unk88;   // 0x88: 0x80000000 when constructed
-    unsigned char unk8C[0x34];
-    unsigned int uiHandleCount;   // 0xc0: the handle array (BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48>>) starts here
-    unsigned char unkC4[4];
+struct CombineLambda {
+    hkLocalArray<hknpBodyCinfo>* combinedStaticBodies;
+    NodeArena* arena;
+    int BGSStaticCollection_lambda_2e21cd35_operator_call(Item* item);
 };
 
-namespace BSModelDB
+struct BuildLambda {
+    StaticCollection* collection;
+    NodeArena* arena;
+    hknpMaterial* material;
+};
+
+void BSTObjectArena_ForEach_bhkNPCollisionObject(StaticCollection* collection, CollectLambda* functor);
+
+// src: PC_PDB_2019 0x1402ff190
+int BGSStaticCollection_lambda_e6d70c67_operator_call(BuildLambda* self, unsigned aLayer)
 {
-    // The queued handles of a model request (BSModelDB/BSModelDB.h).
-    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits> >
-    {
-    public:
-        virtual ~QueuedHandles();   // 0x141c8e4a0
-    };
-}
+    BSTArray<Item*> items;
+    CollectLambda collect = { &aLayer, &items };
+    BSTObjectArena_ForEach_bhkNPCollisionObject(self->collection, &collect);
 
-namespace TESModelDB
-{
-    // The queued handles of a form's models (TESModelDB/TESModelDB.h): the model database's handles with the form requests.
-    class TESQueuedHandles : public BSModelDB::QueuedHandles
-    {
-    public:
-        TESQueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent);   // 0x14007a160
-        virtual ~TESQueuedHandles() {}
+    hkLocalArray<hknpBodyCinfo> combinedStaticBodies(items.size);
+    CombineLambda combine = { &combinedStaticBodies, self->arena };
+    Item** it = items.size == 0 ? 0 : static_cast<Item**>(items.data);
+    Item** end = items.size == 0 ? 0 : static_cast<Item**>(items.data) + items.size;
+    Item*** cursor = &it;
+    for (; *cursor != end; ++*cursor) {
+        if (combine.BGSStaticCollection_lambda_2e21cd35_operator_call(**cursor) != 1)
+            break;
+    }
 
-    private:
-        int unkC8;   // 0xc8: -1 when constructed
-    };
-}
+    if (combinedStaticBodies.m_size) {
+        hkVector4f combinedBodyPos;
+        hknpCompressedMeshShape* colA = bhkUtilFunctions_GenerateCombinedShape_hkLocalArray(&combinedStaticBodies, combinedBodyPos);
+        if (colA) {
+            NiNode* nodeMemory = static_cast<NiNode*>(AllocateFromManager(0x140, 16, true));
+            NiPointer<NiNode> node(new (nodeMemory) NiNode(0));
 
-namespace
-{
-    // The queued models of a static collection (Shared/TESForms/Objects/BGSStaticCollection.cpp): the form's queued handles
-    // plus the collection's own entry in the model database.
-    class QueuedBGSStaticCollection : public TESModelDB::TESQueuedHandles
-    {
-    public:
-        QueuedBGSStaticCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent);   // 0x140301ea0
-        virtual ~QueuedBGSStaticCollection();   // src: PC_PDB_2019 0x140302c50
+            void* dataMemory = hkMemoryRouter::getInstance().m_heap->blockAlloc(0x78);
+            hknpPhysicsSystemData* data = dataMemory ? hknpPhysicsSystemData_ctor_CellHfCollision(dataMemory) : 0;
 
-    private:
-        BSResource::EntryDB<BSModelDB::DBTraits>::TEntry* pEntry;   // 0xd0: the collection's model entry
-    };
-}
+            hknpBodyCinfo& cinfo = data->m_bodyCinfos.expandOne();
+            cinfo.m_shape = colA;
+            cinfo.m_collisionFilterInfo = aLayer;
+            colA->addReference();
+            data->m_referencedObjects.pushBack(colA);
+            colA->removeReference();
+            colA->removeReference();
 
-namespace
-{
-    typedef BSResource::EntryDB<BSModelDB::DBTraits> ModelDB;   // the model database (BSModelDB::DBTraits)
-}
+            data->m_materials.expandOne() = *self->material;
 
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;   // BSResource::EntryDB<BSModelDB::DBTraits>::pinstanceS (not named in the shared map)
+            void* systemMemory = AllocateFromManager(0x28, 0, false);
+            bhkPhysicsSystem* system = systemMemory ? bhkPhysicsSystem_ctor_hknpPhysicsSystemData(systemMemory, data) : 0;
+            data->removeReference();
 
-QueuedBGSStaticCollection::~QueuedBGSStaticCollection()
-{
-    ModelDB::TEntry* pQueuedEntry = pEntry;
-    if (pQueuedEntry)
-    {
-        ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
-        if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pQueuedEntry))
-        {
-            // The queue before the one the next flush takes, wrapping round the ring: (uiReleaseQueue + 512 - 1) & 511.
-            // Q14: the mask is written in this form on purpose: as a plain `t & 511` the compiler folds the + 511 into a
-            // decrement (`dec`, then `and`), where the game's code keeps `add 511`, then `and 511`.
-            unsigned long long t = (unsigned int)(pDB->uiReleaseQueue + 0x1ff);
-            const unsigned long long idx = t ^ (t & 0xfffffffffffffe00ull);
-            pDB->releaseQueues[idx].Push(pQueuedEntry);
+            void* collisionMemory = AllocateFromManager(0x30, 0, false);
+            NiPointer<NiCollisionObject> collision(collisionMemory ? bhkNPCollisionObject_ctor(collisionMemory, 0, system) : 0);
+            NiAVObject_SetCollisionObject(node.m_pObject, collision.m_pObject);
+
+            void* extraMemory = AllocateFromManager(0x20, 0, false);
+            NiObjectNET_AddExtraData(node.m_pObject, extraMemory ? BSXFlags_ctor_int(extraMemory, 2) : 0);
+
+            NodeArena* arena = self->arena;
+            NiPoint3 translate;
+            translate.x = combinedBodyPos.getComponent(hkVector4fComparison_maskToComparison_4_BGSStaticCollection) * fHk2BSScaleSC_BGSStaticCollection;
+            translate.y = combinedBodyPos.getComponent(hkVector4fComparison_maskToComparison_8_BGSStaticCollection) * fHk2BSScaleSC_BGSStaticCollection;
+            translate.z = combinedBodyPos.getComponent(hkVector4fComparison_maskToComparison_16_BGSStaticCollection) * fHk2BSScaleSC_BGSStaticCollection;
+            node.m_pObject->m_translate = translate;
+
+            NiPointer<NiNode>* slot = arena->BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Reserve();
+            if (slot) {
+                new (slot) NiPointer<NiNode>(node);
+                slot->m_pObject = node.m_pObject;
+            }
         }
     }
+    return 1;
 }
-}   // namespace ns_QueuedBGSStaticCollection_dtor
+}   // namespace ns_BGSStaticCollection_lambda_e6d70c67_operator_call

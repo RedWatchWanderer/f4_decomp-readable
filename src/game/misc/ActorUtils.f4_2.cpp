@@ -1,213 +1,120 @@
 // Functions of game/misc/ActorUtils in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
-#include "AIProcess.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "BSSpinLock.h"
+#include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
 #include "NiRefObject.h"
 
-// @f4 0x140ca6590
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_ActorUtils_UnequipItems {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x140ca6be0
+namespace ns_ActorUtils_GetSynchronizedAnimationPartner {
+template <uint32_t A, uint32_t B>
+class BSUntypedPointerHandle { public: uint32_t m_uiHandleValue; };
 
-class ActorValueInfo;
-class BGSEquipSlot;
-class ActorEquipManager;
-class TESForm;
 
-class ActorEquipManager;
+template <class T, class U>
+class BSPointerHandle { public: BSPointerHandle() {} BSPointerHandle(const BSPointerHandle& o) : m_Handle(o.m_Handle) {} U m_Handle; };
 
-// Instance data of an object instance, reference counted.
-class TBO_InstanceData
+class TESObjectREFR;
+class HandleManager;
+
+struct HandleRefObject
+{
+    virtual void Unknown00();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+class TESObjectREFR
 {
 public:
-    virtual ~TBO_InstanceData();
-    unsigned int refCount;
+    char pad000[0x1a];
+    uint8_t formType;                       // 0x1a
+    char pad01b[5];
+    HandleRefObject handleRef;              // 0x20
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
 };
 
-// Counted reference to instance data: releases it when the count drops to zero.
-struct InstanceDataPtr
-{
-    TBO_InstanceData* object;
+class Actor : public TESObjectREFR {};
 
-    ~InstanceDataPtr() throw()
-    {
-        TBO_InstanceData* instance = object;
-        if (instance && _InterlockedDecrement(reinterpret_cast<long*>(&instance->refCount)) == 0)
-            delete instance;
-    }
-};
-
-// A base object together with its instance data.
-class BGSObjectInstance
+template <class T>
+class NiPointer
 {
 public:
-    TESForm* object;
-    InstanceDataPtr instanceData;
+    T* m_pObject;
 };
 
-// Counted pointer to an engine reference-counted object.
-template <class T>
-struct NiPointer
-{
-    T* object;
-
-    NiPointer(T* object = nullptr) : object(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-
-    ~NiPointer() throw()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-};
-
-// One equipped item: the object instance, its equip slot, its index and its data.
-struct EquippedItem
-{
-    BGSObjectInstance item;
-    const BGSEquipSlot* equipSlot;
-    unsigned int equipIndex;
-    NiPointer<NiRefObject> data;
-};
-
-// Iterator over a BSTArray's elements.
-template <class T>
-struct BSTArrayConstIterator
-{
-    const T* current;
-
-    explicit BSTArrayConstIterator(const T* item) : current(item) {}
-    ~BSTArrayConstIterator() {}
-    const T& operator*() const { return *current; }
-    bool operator!=(const BSTArrayConstIterator& other) const { return current != other.current; }
-    BSTArrayConstIterator& operator++() { ++current; return *this; }
-};
-
-template <class T>
-struct BSTArrayIterator : BSTArrayConstIterator<T>
-{
-    explicit BSTArrayIterator(T* item) : BSTArrayConstIterator<T>(item) {}
-
-    T& operator*() const { return const_cast<T&>(BSTArrayConstIterator<T>::operator*()); }
-    BSTArrayIterator& operator++()
-    {
-        BSTArrayConstIterator<T>::operator++();
-        return *this;
-    }
-};
-
-// A BSTArray whose buffer lives on the scrap heap.
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+template <class T, class M>
+class BSPointerHandleManagerInterface
 {
 public:
-    __forceinline BSTArrayIterator<T> begin()
-    {
-        T* first = static_cast<T*>(data);
-        if (size == 0)
-            first = nullptr;
-        return BSTArrayIterator<T>(first);
-    }
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
+};
 
-    __forceinline BSTArrayIterator<T> end()
-    {
-        if (size == 0)
-            return BSTArrayIterator<T>(nullptr);
-        return BSTArrayIterator<T>(static_cast<T*>(data) + size);
-    }
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
-    ~BSScrapArray() throw() {}
-
-    static __forceinline void DestructItems(T* items, uint32_t first, uint32_t count)
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator
+{
+public:
+    BSScrapArray() { heap = 0; data = 0; capacity = 0; BSTArrayBase_ctor(&base); }
+    ~BSScrapArray()
     {
-        if (count)
+        if (data)
         {
-            // Q14: Walk the slot records by their instance-data member during destruction.
-            const size_t instanceOffset = offsetof(T, item) + offsetof(BGSObjectInstance, instanceData);
-            unsigned char* cursor = reinterpret_cast<unsigned char*>(&items[first].item.instanceData);
-            size_t remaining = count;
-            do
-            {
-                T* item = reinterpret_cast<T*>(cursor - instanceOffset);
-                item->data.~NiPointer();
-                reinterpret_cast<InstanceDataPtr*>(cursor)->~InstanceDataPtr();
-                cursor += sizeof(T);
-            } while (--remaining);
+            Deallocate();
+            base.size = 0;
         }
+        BSTArrayBase_dtor(&base);
     }
+    T& operator[](uint32_t i) { return ((T*)data)[i]; }
+
+    BSTArrayBase base;
 };
 
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
-
-extern "C" {
-
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess*);
-void* AIProcess_GetEquippedItemArray(AIProcess*);
-void BSTArray_CopyTo_BSTArray_EquippedItem_BSScrapArrayAllocator(void*, BSScrapArray<EquippedItem>*);
-bool BGSEquipSlot_ConditionRequired(const BGSEquipSlot*, const ActorValueInfo&);
-void ActorEquipManager_UnequipSlot(ActorEquipManager*, Actor&, const BGSEquipSlot*, bool, bool);
-}
-
-class ActorUtils
+class BGSSynchronizedAnimationManager
 {
 public:
-    static void UnequipItems(Actor& arActor, const ActorValueInfo& arCondition);
+    bool FindSceneCharacters(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > h,
+        BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > >& out) const;
 };
 
-// src: PC_PDB_2019 0x140ca6590
-void ActorUtils::UnequipItems(Actor& arActor, const ActorValueInfo& arCondition)
-{
-    if (arActor.pCurrentProcess)
-    {
-        BSScrapArray<EquippedItem> equippedItemArray;
-        AIProcess* currentProcess = arActor.pCurrentProcess;
-        BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(currentProcess);
-        if (lock)
-            lock->Lock();
-        void* items = AIProcess_GetEquippedItemArray(currentProcess);
-        if (items)
-            BSTArray_CopyTo_BSTArray_EquippedItem_BSScrapArrayAllocator(items, &equippedItemArray);
-        if (lock)
-            lock->Unlock();
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;     // pinstanceS
 
-        EquippedItem* buffer = static_cast<EquippedItem*>(equippedItemArray.data);
-        uint32_t count = equippedItemArray.size;
-        EquippedItem* first = buffer;
-        if (count == 0)
-            first = nullptr;
-        BSTArrayIterator<EquippedItem> item(first);
-        const EquippedItem* last = count == 0 ? nullptr : buffer + count;
-        if (item.current != last)
+namespace ActorUtils { Actor* GetSynchronizedAnimationPartner(Actor& arActor); }
+
+// src: PC_PDB_2019 0x140ca6be0
+Actor* ActorUtils::GetSynchronizedAnimationPartner(Actor& arActor)
+{
+    typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Handle;
+    Actor* result = 0;
+    Handle hactor = arActor.GetHandle();
+    BSScrapArray<Handle> sceneCharacterArray;
+    if (BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->FindSceneCharacters(hactor, sceneCharacterArray))
+    {
+        for (uint32_t i = 0; i < sceneCharacterArray.base.size && !result; ++i)
         {
-            do
+            if (sceneCharacterArray[i].m_Handle.m_uiHandleValue != hactor.m_Handle.m_uiHandleValue)
             {
-                if (BGSEquipSlot_ConditionRequired((*item).equipSlot, arCondition))
+                NiPointer<TESObjectREFR> spref;
+                spref.m_pObject = 0;
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(sceneCharacterArray[i], spref);
+                result = 0;
+                if (spref.m_pObject)
                 {
-                    ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_71, arActor, (*item).equipSlot, true, false);
-                    count = equippedItemArray.size;
-                    buffer = static_cast<EquippedItem*>(equippedItemArray.data);
-                    break;
+                    if (spref.m_pObject->formType == 0x41)
+                        result = (Actor*)spref.m_pObject;
+                    HandleRefObject* ref = &spref.m_pObject->handleRef;
+                    if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
+                        ref->DeleteThis();
                 }
-            } while ((++item).current != last);
-        }
-        if (buffer)
-        {
-            BSScrapArray<EquippedItem>::DestructItems(buffer, 0, count);
-            equippedItemArray.Deallocate();
-            equippedItemArray.size = 0;
+            }
         }
     }
+    return result;
 }
-}   // namespace ns_ActorUtils_UnequipItems
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_ActorUtils_GetSynchronizedAnimationPartner

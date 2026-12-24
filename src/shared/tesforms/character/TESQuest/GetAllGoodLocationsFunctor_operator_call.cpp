@@ -107,7 +107,7 @@ void TESObjectREFR_SetEncounterZone(TESObjectREFR* apRef, BGSEncounterZone* apZo
 // TESQuest::CanLocBeAlias
 bool TESQuest_CanLocBeAlias(BGSLocation* apLocation, bool abAllowCleared, bool abAllowReserved);
 // ConditionCheckParams::ConditionCheckParams
-void ConditionCheckParams_ctor_TESObjectREFR_TESObjectREFR_TESForm(ConditionCheckParams* apParams, TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESQuest* apQuest);
+void ConditionCheckParams_ctor_TESForm(ConditionCheckParams* apParams, TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESQuest* apQuest);
 // TESCondition::IsTrue
 bool TESCondition_IsTrue_ConditionCheckParams(TESCondition* apCondition, ConditionCheckParams* apParams);
 
@@ -155,7 +155,7 @@ BSContainer::ForEachResult GetAllGoodLocationsFunctor::operator()(TESForm* apFor
     }
 
     ConditionCheckParams paramdata;
-    ConditionCheckParams_ctor_TESObjectREFR_TESObjectREFR_TESForm(&paramdata, this->spRef.m_pObject, nullptr, this->pQuest);
+    ConditionCheckParams_ctor_TESForm(&paramdata, this->spRef.m_pObject, nullptr, this->pQuest);
     TESCondition* pConditions = this->pAlias->pConditions;
     if (TESCondition_IsTrue_ConditionCheckParams(pConditions, &paramdata))
     {

@@ -19,13 +19,13 @@ extern int BSsprintf(char *apDest, unsigned __int64 auiSize, const char *apForma
 
 extern BSFixedString sOnInitEventNameC;
 extern BSFixedString sEmptyStateNameC_BSScriptInternalVirtualMachine;
-extern const char string_3297[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern const char str_error_Unable_to_call_member_function_OnI[];
+extern __declspec(thread) unsigned etMemContextS;
 
 struct BSMemoryContextScope {
     unsigned previous;
-    explicit BSMemoryContextScope(unsigned auiContext) : previous(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSMemoryContextScope() { etMemContextS_2 = previous; }
+    explicit BSMemoryContextScope(unsigned auiContext) : previous(etMemContextS) { etMemContextS = auiContext; }
+    ~BSMemoryContextScope() { etMemContextS = previous; }
 };
 template <class T, template <class> class P = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
   public:
@@ -299,7 +299,7 @@ void VirtualMachine::CallOnInit(const BSTSmartPointer<Object> &apSelf) {
         PendingStack pstack = {newStack};
         if (!pstack.stack || !QueueFunctionCall(pstack.stack, spQuery)) {
             char swarningText[1024];
-            BSsprintf(swarningText, sizeof(swarningText), string_3297, pobjType.ptr->sName.QString());
+            BSsprintf(swarningText, sizeof(swarningText), str_error_Unable_to_call_member_function_OnI, pobjType.ptr->sName.QString());
             ErrorLogger &logger = rkErrorLogger;
             // The temporary message dies before the failed stack is cleaned up.
             logger.PostCachedError(CachedErrorMessageImpl<char *>(swarningText), ErrorLogger::ERR_ERROR);

@@ -282,7 +282,7 @@ public:
 extern bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self);
 extern TESObjectREFR *ExtraDataList_GetLinkedRefChild(ExtraDataList *self, BGSKeyword *apKeyword,
                                     TESObjectREFR *apFindAfter);
-extern void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(const ObjectRefHandle &ahRef);
+extern void DeferredDeleter_Add_BSPointerHandle(const ObjectRefHandle &ahRef);
 extern bool bhkWorld_RemoveObjects(NiAVObject *apObject, bool abRecurse, bool abForce);
 extern void SplineUtils_DisconnectSpline(TESObjectREFR &arSpline);
 extern void Workshop_ClearSnappedPowerConnections(TESObjectREFR &arItem);
@@ -310,7 +310,7 @@ __forceinline void RemoveLinkedChild(TESObjectREFR &arRefr) {
     if (pchild) {
       TESObjectREFR_SetLinkedRef(pchild, 0, pKeyword);
       ObjectRefHandle hchild;
-      DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(TESObjectREFR_GetHandle(pchild, hchild));
+      DeferredDeleter_Add_BSPointerHandle(TESObjectREFR_GetHandle(pchild, hchild));
     }
   }
 }
@@ -577,12 +577,12 @@ namespace Workshop {
 void GetGroundInfo(GroundInfo &, const PlacementItemData &, TESObjectREFR *, const NiTransform &,
                    const TESObjectREFR *, bool);
 }
-extern unsigned AddUnique_Workshop_2(BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> &,
+extern unsigned AddUnique_BSPointerHandle_TESObjectREFR(BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> &,
                               const ObjectRefHandle &);
 namespace Workshop {
 bool ItemCanBeMoved(TESObjectREFR &);
 }
-extern bool HasSnapPoints_TESObjectREFR(const TESObjectREFR *);
+extern bool HasSnapPoints(const TESObjectREFR *);
 namespace UIUtils {
 void PlayMenuSound(const char *);
 }
@@ -621,7 +621,7 @@ void DropUnsupportedItems(const ContextData &arContext) {
       }
       TESObjectREFR_SetLocationOnReference(item, groundLoc);
       ObjectRefHandle hitem;
-      AddUnique_Workshop_2(Workshop_UpdatePositionItemsA, TESObjectREFR_GetHandle(item, hitem));
+      AddUnique_BSPointerHandle_TESObjectREFR(Workshop_UpdatePositionItemsA, TESObjectREFR_GetHandle(item, hitem));
       if (!TESObjectREFR_CanBeMoved(item)) {
         TESForm_SetInGameFormFlags(item, 0x100, true);
         item->AddChange(0x2000);
@@ -636,7 +636,7 @@ void DropUnsupportedItems(const ContextData &arContext) {
           const bool isNonProjectile =
               (*reinterpret_cast<ReferenceMethods **>(support))->IsProjectile(support) == 0;
           if ((!TESContainer_ContainerCanHoldForm(support->data.pObjectReference) || !isNonProjectile) &&
-              ItemCanBeMoved(*support) && !HasSnapPoints_TESObjectREFR(item) && !TESObjectREFR_IsSpline(item) && WorkshopStackedItemParentObject_pForm)
+              ItemCanBeMoved(*support) && !HasSnapPoints(item) && !TESObjectREFR_IsSpline(item) && WorkshopStackedItemParentObject_pForm)
             TESObjectREFR_SetLinkedRef(item, support, WorkshopStackedItemParentObject_pForm);
         }
       } else if (WorkshopStackedItemParentObject_pForm)

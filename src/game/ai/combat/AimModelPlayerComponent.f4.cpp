@@ -35,7 +35,7 @@ struct NiPointerNode {
     }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* pPlayer_2;
 
 struct PlayerCharacter;
@@ -47,7 +47,7 @@ extern "C" void NiMatrix3_FromEulerAnglesZXY(NiMatrix3* mat, float x, float y, f
 void GetPlayerAimVec(NiPoint3A& arAimVec)
 {
     NiPointerNode spcamRoot;
-    TESCamera_GetCameraRoot(BSTSingletonSDMBase_pinstanceS_6, spcamRoot);
+    TESCamera_GetCameraRoot(BSTSingletonSDMBase_pinstanceS_PlayerCamera, spcamRoot);
     if (spcamRoot.m_pObject != 0) {
         arAimVec.v = spcamRoot.m_pObject->m_rot.v;
     } else {

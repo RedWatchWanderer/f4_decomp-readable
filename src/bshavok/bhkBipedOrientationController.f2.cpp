@@ -184,7 +184,7 @@ extern float bhkCharacterController_fMaxSlopeDefaultS;
 extern const __m128 hkVector4fComparison_maskToComparison_4_bhkBipedOrientationController;
 extern const __m128 hkVector4fComparison_maskToComparison_8_bhkBipedOrientationController;
 
-void hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(__m128* result, const RotationMatrix* rotation, const __m128* direction);
+void hkVector4f_setRotatedInverseDir_hkMatrix3f(__m128* result, const RotationMatrix* rotation, const __m128* direction);
 
 inline float ProjectAxis(__m128 direction, __m128 axisMask)
 {
@@ -208,7 +208,7 @@ void bhkBipedOrientationController_CalculatePitchAndRollImpl(void* cameraControl
     RotationMatrix rotation;
     state->dispatch[0x1b8 / sizeof(CameraAimState::GetRotation)](state, &rotation);
     __m128 direction;
-    hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&direction, &rotation, &state->direction);
+    hkVector4f_setRotatedInverseDir_hkMatrix3f(&direction, &rotation, &state->direction);
 
     const uint32_t flags = state->flags;
     const bool holdAngles = static_cast<uint8_t>(flags >> 17) & 1;

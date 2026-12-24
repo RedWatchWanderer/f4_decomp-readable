@@ -28,7 +28,7 @@ void* bhkNPCollisionObject_Getbhk_hknpBody(Obj* self) { return self->m_value; }
 }   // namespace ns_bhkNPCollisionObject_Getbhk_hknpBody
 
 // @f4 0x141d7f280
-namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld_hknpBodyId {
+namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld {
 class bhkNPCollisionObject;
 struct hknpBodyId { unsigned int value; };
 class hknpThreadSafetyCheck { public: void acquireReadAccess(); void releaseReadAccess(); };
@@ -41,10 +41,10 @@ class bhkNPCollisionObject { public: static bhkNPCollisionObject* Getbhk(const h
 bhkNPCollisionObject* bhkNPCollisionObject::Getbhk(const hknpBSWorld* apWorld,const hknpBodyId& aBodyId) {
  if(!apWorld || aBodyId.value==0x7fffffff) return 0; return apWorld->getBody(aBodyId).userData;
 }
-}   // namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld_hknpBodyId
+}   // namespace ns_bhkNPCollisionObject_Getbhk_hknpBSWorld
 
 // @f4 0x141d7f2f0
-namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld_hknpBodyId {
+namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld {
 struct EntryLock;
 
 void hknpThreadSafetyCheck_acquireReadAccess(EntryLock* lock) throw();
@@ -87,7 +87,7 @@ struct TableOwner
 };
 
 // Returns the value of the entry the handle names, or null for a missing owner, table or invalid handle.
-void* bhkNPCollisionObject_Getbhk_bhkWorld_hknpBodyId(TableOwner* owner, const int* handle)
+void* bhkNPCollisionObject_Getbhk_bhkWorld(TableOwner* owner, const int* handle)
 {
     if (owner)
     {
@@ -108,7 +108,7 @@ void* bhkNPCollisionObject_Getbhk_bhkWorld_hknpBodyId(TableOwner* owner, const i
     }
     return 0;
 }
-}   // namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld_hknpBodyId
+}   // namespace ns_bhkNPCollisionObject_Getbhk_bhkWorld
 
 // @f4 0x141d7f370
 namespace ns_bhkNPCollisionObject_GetbhkNPCollisionObject {

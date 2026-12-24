@@ -499,7 +499,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher
 
 // @f4 0x141774eb0
-namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher_TriggerEventWithCount {
+namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher {
 struct IntArray;
 
 struct Object
@@ -524,7 +524,7 @@ struct EntryArray
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArray_pushBack_hknpEventMergeAndDispatcher_TriggerEventWithCount(EntryArray* array, const Object* entry)
+void hkArray_pushBack_hknpEventMergeAndDispatcher(EntryArray* array, const Object* entry)
 {
     if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
@@ -535,4 +535,4 @@ void hkArray_pushBack_hknpEventMergeAndDispatcher_TriggerEventWithCount(EntryArr
 
     array->size++;
 }
-}   // namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher_TriggerEventWithCount
+}   // namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher

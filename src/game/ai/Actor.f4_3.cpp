@@ -191,13 +191,13 @@ class BGSKeyword;
 class TESObjectREFR;
 class TESPackage;
 
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 extern "C" __declspec(thread) bool TESDataHandler_bSaveLoad;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     unsigned int previous;
@@ -214,8 +214,8 @@ private:
 
 class Calendar;
 extern "C" float Calendar_GetHour(const Calendar* calendar); // Elapsed game time in days.
-extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_34;
-extern "C" BGSSaveLoadGame* pSaveLoadGame_2;
+extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
 
 class ExtraDataList {
@@ -399,7 +399,7 @@ private:
 };
 
 extern "C" void TESPackage_SetScriptPackage(TESPackage* package, bool enabled); // Toggles the package's scene flag.
-extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* process); // Gets the effective package.
+extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process); // Gets the effective package.
 
 class TESPackage {
 public:
@@ -527,7 +527,7 @@ extern "C" PlayerCharacter* pPlayer_2;
 void Actor::SetCurrentScene(BGSScene* scene)
 {
     AutoMemContext context(0x70);
-    if (!pSaveLoadGame_2->IsLoading() && !TESDataHandler_bSaveLoad)
+    if (!pSaveLoadGame->IsLoading() && !TESDataHandler_bSaveLoad)
         uiFlags &= ~kForcePackageUpdate;
 
     if (!scene) {
@@ -557,7 +557,7 @@ void Actor::SetCurrentScene(BGSScene* scene)
                         AIProcess* const& process = pCurrentProcess;
                         RequestPackageEvaluation(false);
                         if (process)
-                            process->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - 1.0f, false);
+                            process->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, false);
                     }
                 }
                 pCurrentProcess->SetProcedureEvalTimer(0.0f);
@@ -592,7 +592,7 @@ void Actor::SetCurrentScene(BGSScene* scene)
                    !scene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
             scene->EvaluateOutsideActorAction(this, kDialogueAction, false);
         } else if (pCurrentProcess) {
-            const TESPackage* package = AIProcess_GetPackageThatIsRunning_AIProcess_2(pCurrentProcess);
+            const TESPackage* package = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
             if (package && package->GetType() == TESPackage::kSceneInterruptPackage &&
                 !scene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions))
                 scene->EvaluateOutsideActorAction(this, kPackageAction, false);
@@ -900,7 +900,7 @@ class TESObjectCELL;
 class TESObjectREFR;
 class bhkWorld;
 
-extern void CalcCameraShotDirection_NiPoint3A_Actor_TESObjectREFR_float(NiPoint3A &arDirection, Actor *apFrom,
+extern void CalcCameraShotDirection(NiPoint3A &arDirection, Actor *apFrom,
                           TESObjectREFR *apTarget, float afModAngleRad) throw();
 extern bhkNPCollisionObject *AIProcess_GetCharController(AIProcess *self) throw();
 extern bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self) throw();
@@ -993,7 +993,7 @@ struct VATS {
   char state[0x40];
   unsigned mode;
 };
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern float fVATSSmartCameraCheckHeightOffset_uValue_str, fVATSSmartCameraCheckHeightMin_uValue_str, fDialogueSmartCameraCheckHeightOffset_uValue_str;
 extern const float real_461c4000;
 extern unsigned __int64 GetVATSPickFilter() throw();
@@ -1002,14 +1002,14 @@ extern unsigned __int64 GetVATSPickFilter() throw();
 float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   NiPoint3 fromPos;
   vtable->GetLookingAtLocation(this, &fromPos);
-  if (BSTSingletonSDMBase_pinstanceS_57->mode) {
+  if (BSTSingletonSDMBase_pinstanceS_VATS->mode) {
     float minimum = location.z + fVATSSmartCameraCheckHeightMin_uValue_str;
     float raised = fromPos.z + fVATSSmartCameraCheckHeightOffset_uValue_str;
     fromPos.z = raised > minimum ? raised : minimum;
   } else
     fromPos.z += fDialogueSmartCameraCheckHeightOffset_uValue_str;
   NiPoint3A direction;
-  CalcCameraShotDirection_NiPoint3A_Actor_TESObjectREFR_float(direction, this, apTarget, afAngle);
+  CalcCameraShotDirection(direction, this, apTarget, afAngle);
   NiPoint3A delta = direction * 10000.0f;
   NiPoint3 toPos;
   toPos = fromPos + delta;
@@ -1478,7 +1478,7 @@ extern const hkVector4f xmm_000000003f8000000000000000000000, xmm_00000000000000
 extern class bhkCharacterController *AIProcess_GetCharController(AIProcess *self);
 extern class hknpBSWorld *bhkNPCollisionObject_GetWorld(bhkNPCollisionObject const *self);
 extern void hknpBSWorld_markForWrite(hknpBSWorld const *self);
-extern void hkQuaternionf_setAxisAngle_hkVector4f_float(hkQuaternionf *self, class hkVector4f const &axis,
+extern void hkQuaternionf_setAxisAngle_float(hkQuaternionf *self, class hkVector4f const &axis,
                           float angle);
 extern void bhkCharacterController_ApplyRotation(bhkCharacterController *self,
                           class hkQuaternionf const &arRotZ, bool abForceWarp);
@@ -1517,9 +1517,9 @@ void Actor::SetRotation(const NiPoint3 &arRot) {
     if (controller) {
       WorldLock lock(bhkNPCollisionObject_GetWorld(controller));
       hkQuaternionf yawRot, pitchRot, rollRot, rotation;
-      hkQuaternionf_setAxisAngle_hkVector4f_float(&yawRot, hkVector4f(xmm_000000003f8000000000000000000000), arRot.z);
-      hkQuaternionf_setAxisAngle_hkVector4f_float(&pitchRot, hkVector4f(xmm_0000000000000000000000003f800000), arRot.x);
-      hkQuaternionf_setAxisAngle_hkVector4f_float(&rollRot, hkVector4f(xmm_00000000000000003f80000000000000), arRot.y);
+      hkQuaternionf_setAxisAngle_float(&yawRot, hkVector4f(xmm_000000003f8000000000000000000000), arRot.z);
+      hkQuaternionf_setAxisAngle_float(&pitchRot, hkVector4f(xmm_0000000000000000000000003f800000), arRot.x);
+      hkQuaternionf_setAxisAngle_float(&rollRot, hkVector4f(xmm_00000000000000003f80000000000000), arRot.y);
       rotation.setMul(yawRot, pitchRot);
       rotation.mul(rollRot);
       bhkCharacterController_ApplyRotation(controller, rotation, true);
@@ -1705,7 +1705,7 @@ struct DialogueRuntimeState
     bool SuppressesDialogueResults() const { return ((flags >> 1) & 1) != 0; }
 };
 
-extern DialogueRuntimeState* pSaveLoadGame_2;
+extern DialogueRuntimeState* pSaveLoadGame;
 
 class SubtitleManager
 {
@@ -1723,8 +1723,8 @@ public:
     ActorHandle lastSpeaker;
 };
 
-extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_38;
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // These declarations preserve the primary vtable slots of the recovered methods.
 #define RESERVED_VIRTUALS_4(group) virtual void Reserved##group##A(); virtual void Reserved##group##B(); virtual void Reserved##group##C(); virtual void Reserved##group##D()
@@ -1915,7 +1915,7 @@ void Actor::StopCurrentDialogue(bool killSubtitles)
 
             if (sayToInfo)
             {
-                if (!pSaveLoadGame_2->SuppressesDialogueResults())
+                if (!pSaveLoadGame->SuppressesDialogueResults())
                     sayToInfo->RunResult(kEndResult, GetHandle(), false);
                 actorFlags.Set(kSayToEnded);
                 GetCurrentProcess()->SetDoingSayTo(false);
@@ -1934,9 +1934,9 @@ void Actor::StopCurrentDialogue(bool killSubtitles)
 
             if (IsMenuDialogue())
             {
-                BSTSingletonSDMBase_pinstanceS_38->HideSubtitle(this);
+                BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
                 DialogueItem* greeting = currentProcess->GetGreetingInfo();
-                if (greeting && !pSaveLoadGame_2->SuppressesDialogueResults())
+                if (greeting && !pSaveLoadGame->SuppressesDialogueResults())
                 {
                     if (!SkipsEndResult())
                         greeting->RunResult(kEndResult, false);
@@ -1954,13 +1954,13 @@ void Actor::StopCurrentDialogue(bool killSubtitles)
                     currentProcess->ClearGreetingInfoData();
                 }
                 const uint32_t thisHandle = GetActorHandle().Value();
-                if (BSTSingletonSDMBase_pinstanceS_7->lastSpeaker.Value() == thisHandle)
-                    BSTSingletonSDMBase_pinstanceS_7->SetLastSpeaker(nullptr);
+                if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->lastSpeaker.Value() == thisHandle)
+                    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetLastSpeaker(nullptr);
             }
             else
             {
                 DialogueItem* greeting = currentProcess->GetGreetingInfo();
-                if (greeting && !pSaveLoadGame_2->SuppressesDialogueResults())
+                if (greeting && !pSaveLoadGame->SuppressesDialogueResults())
                 {
                     if (!SkipsEndResult())
                         greeting->RunResult(kEndResult, false);
@@ -1989,14 +1989,14 @@ void Actor::StopCurrentDialogue(bool killSubtitles)
                     if (lastGreetedReference == pPlayer_2)
                         pPlayer_2->ResetPlayerGreetFlag();
                     currentProcess->CleanUpGreetingInfo();
-                    if (BSTSingletonSDMBase_pinstanceS_7->lastSpeaker == GetActorHandle())
-                        BSTSingletonSDMBase_pinstanceS_7->SetLastSpeaker(nullptr);
+                    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->lastSpeaker == GetActorHandle())
+                        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->SetLastSpeaker(nullptr);
                 }
 
                 if (killSubtitles)
-                    BSTSingletonSDMBase_pinstanceS_38->KillSubtitles();
+                    BSTSingletonSDMBase_pinstanceS_SubtitleManager->KillSubtitles();
                 else
-                    BSTSingletonSDMBase_pinstanceS_38->HideSubtitle(this);
+                    BSTSingletonSDMBase_pinstanceS_SubtitleManager->HideSubtitle(this);
             }
 
             if (Get3D())
@@ -2354,7 +2354,7 @@ public:
     unsigned int iGlobalFlags;
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;   // BGSSaveLoadGame singleton
+extern BGSSaveLoadGame* pSaveLoadGame;   // BGSSaveLoadGame singleton
 
 class Actor;
 
@@ -2539,7 +2539,7 @@ bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphM
                 pCurrentProcess->SetPreloadedInitialSubgraphs(*this, *pPreload);
             else
             {
-                bool bLoadingGame = pSaveLoadGame_2 && (bool)((pSaveLoadGame_2->iGlobalFlags >> 1) & 1);
+                bool bLoadingGame = pSaveLoadGame && (bool)((pSaveLoadGame->iGlobalFlags >> 1) & 1);
                 if (bLoadingGame)
                     pCurrentProcess->LoadSubGraphsForLoadGame(*this, *arspAnimGraphMgr);
                 else
@@ -2686,16 +2686,16 @@ BGSAction* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype(); 
 BGSAction* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState(); // AnimationSystemUtils::GetDefaultObjectForActionInstantInitializeToBaseState
 
 class BGSSynchronizedAnimationManager;
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73; // BGSSynchronizedAnimationManager::pinstanceS
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; // BGSSynchronizedAnimationManager::pinstanceS
 
 class BGSSynchronizedAnimationManager
 {
 public:
-    static BGSSynchronizedAnimationManager* QInstance() { return BSTSingletonSDMBase_pinstanceS_73; }
+    static BGSSynchronizedAnimationManager* QInstance() { return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; }
     bool IsReferenceInSynchronizedScene(ObjectRefHandle ahRef) const;
 };
 
-extern BSFixedString ManualGraphChange_Actor;                    // ManualGraphChange
+extern BSFixedString ManualGraphChange;                    // ManualGraphChange
 
 class AIProcess
 {
@@ -2789,7 +2789,7 @@ void Actor::PollDefaultArchetypeChange(bool abForceChangeC)
     bool bmanualGraphChange = false;
     if (GetLifeState() < ACTOR_LIFE_STATE_UNCONSCIOUS && !(uiStateFlags2 & 0xC0000) && !ShouldBeRagdolled() &&
         !BGSSynchronizedAnimationManager::QInstance()->IsReferenceInSynchronizedScene(GetHandle()) &&
-        !(GetGraphVariableBool(ManualGraphChange_Actor, bmanualGraphChange) && bmanualGraphChange))
+        !(GetGraphVariableBool(ManualGraphChange, bmanualGraphChange) && bmanualGraphChange))
     {
         ArchetypePendingChangeType eType = pCurrentProcess->GetArchetypeChangeType();
         if (eType != ARCHETYPE_CHANGE_NONE)
@@ -2852,15 +2852,15 @@ class BGSSynchronizedAnimationManager {
 public:
   bool IsReferenceInSynchronizedScene(ObjectRefHandle) const;
 };
-extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 static inline BGSSynchronizedAnimationManager *QSyncManager() {
-  return BSTSingletonSDMBase_pinstanceS_73;
+  return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 }
-extern BSFixedString ManualGraphChange_Actor;
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern BSFixedString ManualGraphChange;
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
-  ActionEventName() throw() { BSFixedString_ctor_void(this); }
+  ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class BGSAction;
@@ -2983,7 +2983,7 @@ void Actor::PollItemEquip(bool abForceEquipC) {
         bool graphBusy = false;
         if (!inFurniture && !ShouldBeRagdolled() &&
             !QSyncManager()->IsReferenceInSynchronizedScene(GetHandle()) &&
-            !(graph.methods->GetGraphVariableImpl(&graph, ManualGraphChange_Actor,
+            !(graph.methods->GetGraphVariableImpl(&graph, ManualGraphChange,
                                                   graphBusy) &&
               graphBusy)) {
           BGSDefaultObjectManager &defaultObjects = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -3127,7 +3127,7 @@ public:
   bool SetGraphVariable(const BSFixedString &arVariable,
                         const NiQuaternion &arValue);
 };
-extern bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_NiPoint3(IAnimationGraphManagerHolder *self,
+extern bool IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(IAnimationGraphManagerHolder *self,
                           const BSFixedString &arVariable,
                           const NiPoint3 &arValue);
 
@@ -3159,7 +3159,7 @@ void Actor::SetupGraphTweener(const NiPoint3 &arTargetLocation,
                                                   rotation);
     NiQuaternion currentRot;
     currentRot.FromRotation(rotation);
-    IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_NiPoint3(&animHolder, FixedStrings_strTweenPosition, arTargetLocation);
+    IAnimationGraphManagerHolder_SetGraphVariable_NiPoint3(&animHolder, FixedStrings_strTweenPosition, arTargetLocation);
     animHolder.SetGraphVariable(FixedStrings_strTweenRotation, currentRot);
     AnimationSystemUtils::GetAnimCharacterFunctor characterFunctor;
     characterFunctor.pCharacter = 0;

@@ -5,12 +5,12 @@
 #include <wchar.h>
 
 // @f4 0x14210fc30
-namespace ns_Scaleform_Alg_LowerBoundSliced_SF_Std {
+namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641 {
 extern "C" {
-    typedef bool (*Scaleform_Alg_LowerBoundSliced_SF_Std_Cmp)(void* elem, uint16_t value);
+    typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
 
-extern "C" int64_t Scaleform_Alg_LowerBoundSliced_SF_Std(void* base, int64_t lo, int64_t hi, uint16_t* key, Scaleform_Alg_LowerBoundSliced_SF_Std_Cmp cmp)
+extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641(void* base, int64_t lo, int64_t hi, uint16_t* key, Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp cmp)
 {
     int64_t count = hi - lo;
     int64_t pos = lo;
@@ -29,15 +29,15 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_SF_Std(void* base, int64_t lo,
     }
     return pos;
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_SF_Std
+}   // namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641
 
 // @f4 0x14210fcd0
-namespace ns_Scaleform_Alg_LowerBoundSliced_SF_Std_2 {
+namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677 {
 extern "C" {
-    typedef bool (*Scaleform_Alg_LowerBoundSliced_SF_Std_Cmp)(void* elem, uint16_t value);
+    typedef bool (*Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp)(void* elem, uint16_t value);
 }
 
-extern "C" int64_t Scaleform_Alg_LowerBoundSliced_SF_Std_2(void* base, int64_t lo, int64_t hi, uint16_t* key, Scaleform_Alg_LowerBoundSliced_SF_Std_Cmp cmp)
+extern "C" int64_t Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677(void* base, int64_t lo, int64_t hi, uint16_t* key, Scaleform_Alg_LowerBoundSliced_GUnicodePairType_641_Cmp cmp)
 {
     int64_t count = hi - lo;
     int64_t pos = lo;
@@ -56,7 +56,7 @@ extern "C" int64_t Scaleform_Alg_LowerBoundSliced_SF_Std_2(void* base, int64_t l
     }
     return pos;
 }
-}   // namespace ns_Scaleform_Alg_LowerBoundSliced_SF_Std_2
+}   // namespace ns_Scaleform_Alg_LowerBoundSliced_GUnicodePairType_677
 
 // @f4 0x14210fd80
 namespace ns_Scaleform_SFstrcpy {

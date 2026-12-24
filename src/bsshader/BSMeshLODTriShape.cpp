@@ -1,6 +1,130 @@
 // Functions of bsshader/BSMeshLODTriShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <intrin.h>
+#include <DirectXMath.h>
 #include <string.h>
+
+// @f4 0x1428bcf10
+namespace ns_BSMeshLODTriShape_CopyMembers {
+// src: reasoned
+struct Object
+{
+    void BSMeshLODTriShape_CopyMembers(Object* clone);
+
+    uint8_t  unk000[0x170];
+    uint32_t values[3]; // 0x170
+};
+
+void BSTriShape_CopyMembers(Object* object, Object* clone); // the base class's CopyMembers
+
+// CopyMembers: the base part, then the three values.
+void Object::BSMeshLODTriShape_CopyMembers(Object* clone)
+{
+    BSTriShape_CopyMembers(this, clone);
+    clone->values[0] = values[0];
+    clone->values[1] = values[1];
+    clone->values[2] = values[2];
+}
+}   // namespace ns_BSMeshLODTriShape_CopyMembers
+
+// @f4 0x1428bcf60
+namespace ns_BSMeshLODTriShape_LoadBinary {
+class Stream {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual size_t Read(void* buffer, size_t size);  // slot 5
+    uint64_t position;  // 08
+};
+struct Source {
+    char pad00[0x398];
+    Stream* stream;  // 398
+};
+struct Object {
+    char pad00[0x170];
+    char header[0xc];  // 170
+};
+void BSTriShape_LoadBinary(Object* object, Source* source);
+
+// Loads the base (BSTriShape_LoadBinary), then reads the 12-byte header at +0x170 from the source's stream.
+void BSMeshLODTriShape_LoadBinary(Object* object, Source* source)
+{
+    BSTriShape_LoadBinary(object, source);
+    Stream* stream = source->stream;
+    stream->position += stream->Read(object->header, 0xC);
+}
+}   // namespace ns_BSMeshLODTriShape_LoadBinary
+
+// @f4 0x1428bcfb0
+namespace ns_BSMeshLODTriShape_LinkObject {
+void BSTriShape_LinkObject();
+
+void BSMeshLODTriShape_LinkObject(void)
+{
+    BSTriShape_LinkObject();
+    return;
+}
+}   // namespace ns_BSMeshLODTriShape_LinkObject
+
+// @f4 0x1428bcfc0
+namespace ns_BSMeshLODTriShape_RegisterStreamables {
+void BSTriShape_RegisterStreamables();
+
+void BSMeshLODTriShape_RegisterStreamables(void)
+{
+    BSTriShape_RegisterStreamables();
+    return;
+}
+}   // namespace ns_BSMeshLODTriShape_RegisterStreamables
+
+// @f4 0x1428bcfd0
+namespace ns_BSMeshLODTriShape_SaveBinary {
+struct SaveStream
+{
+    virtual void Open();
+    virtual void Close();
+    virtual void Flush();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void Read();
+    virtual size_t Write(const void* source, size_t size);
+
+    size_t bytesWritten;
+
+    void WriteField(const void* source, size_t size)
+    {
+        bytesWritten += Write(source, size);
+    }
+};
+
+struct SaveContext
+{
+    uint8_t serializationState[0x3a0];
+    SaveStream* stream;
+};
+
+struct Position
+{
+    float x, y, z;
+};
+
+struct SpatialRecord
+{
+    uint8_t baseRecord[0x170];
+    Position position;
+};
+
+void BSTriShape_SaveBinary(SpatialRecord* record, SaveContext* context);
+
+void BSMeshLODTriShape_SaveBinary(SpatialRecord* record, SaveContext* context)
+{
+    BSTriShape_SaveBinary(record, context);
+    context->stream->WriteField(&record->position, sizeof(record->position));
+}
+}   // namespace ns_BSMeshLODTriShape_SaveBinary
 
 // @f4 0x1428bd020
 namespace ns_BSMeshLODTriShape_IsEqual {
@@ -31,11 +155,11 @@ static inline void* HeapAllocate(size_t size, uint32_t alignment) {
     return MemoryManager_Instance_cbuffer.Allocate(size, alignment, true);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ContextSave() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    ~ContextSave() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -93,7 +217,7 @@ struct BSMeshLODTriShapeData {
 };
 
 extern const unsigned char BSMeshLODTriShape_vftable[];
-void BSTriShape_ctor_void(void* object) throw();
+void BSTriShape_ctor(void* object) throw();
 
 class BSMeshLODTriShape {
 public:
@@ -106,7 +230,7 @@ NiObject* BSMeshLODTriShape::CreateObject()
     ContextSave context(0x3b);
     BSMeshLODTriShapeData* mesh = (BSMeshLODTriShapeData*)HeapAllocate(0x180, 0x10);
     if (mesh != nullptr) {
-        BSTriShape_ctor_void(mesh);
+        BSTriShape_ctor(mesh);
         void** vtableSlot = &mesh->vftable;
         mesh->type158 = 5;
         *vtableSlot = (void*)BSMeshLODTriShape_vftable;
@@ -121,7 +245,7 @@ NiObject* BSMeshLODTriShape::CreateObject()
 }   // namespace ns_BSMeshLODTriShape_CreateObject
 
 // @f4 0x1428bd110
-namespace ns_BSMeshLODTriShape_ctor_void {
+namespace ns_BSMeshLODTriShape_ctor {
 extern const void* BSMeshLODTriShape_vftable[];
 
 // BSTriShape -> BSGeometry -> NiAVObject -> NiObjectNET -> NiObject -> NiRefObject (RTTI); only the fields this
@@ -133,12 +257,12 @@ public:
     const void* const* vtable;  // 000
 };
 
-void BSTriShape_ctor_void(BSMeshLODTriShape* shape);
+void BSTriShape_ctor(BSMeshLODTriShape* shape);
 
 // src: RTTI (default constructor: stores the BSMeshLODTriShape vtable after the BSTriShape base constructor)
 BSMeshLODTriShape::BSMeshLODTriShape()
 {
-    BSTriShape_ctor_void(this);
+    BSTriShape_ctor(this);
     uint8_t* object = reinterpret_cast<uint8_t*>(this);
     uint8_t& geometryType = *(object + 0x158);
     geometryType = 5;
@@ -148,7 +272,7 @@ BSMeshLODTriShape::BSMeshLODTriShape()
     *reinterpret_cast<void**>(object + 0x170) = 0;
     *reinterpret_cast<uint32_t*>(object + 0x178) = 0;
 }
-}   // namespace ns_BSMeshLODTriShape_ctor_void
+}   // namespace ns_BSMeshLODTriShape_ctor
 
 // @f4 0x1428bd160
 namespace ns_BSMeshLODTriShape_GetStartIndex {
@@ -269,7 +393,7 @@ class NiRTTI;
 class BSMeshLODTriShape;
 extern const NiRTTI BSMeshLODTriShape_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSMeshLODTriShape_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSMeshLODTriShape_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSMeshLODTriShape_GetRTTI(const BSMeshLODTriShape*)
 {
     return &BSMeshLODTriShape_ms_RTTI;

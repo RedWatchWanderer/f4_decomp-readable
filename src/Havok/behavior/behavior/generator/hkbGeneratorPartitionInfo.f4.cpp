@@ -500,7 +500,7 @@ void hkbGeneratorPartitionInfo::truncatePartitionMaskToNumBones(const hkaSkeleto
 }   // namespace ns_hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones
 
 // @f4 0x141872f90
-namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_int_hkBitFieldValue_Uninitialized {
+namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Uninitialized {
 struct hkBitFieldValue
 {
     enum Initialized
@@ -559,4 +559,4 @@ hkLocalBitField::hkBitFieldBase(int numBits, hkBitFieldValue::Uninitialized)
     : m_storage(0, numBits)
 {
 }
-}   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_int_hkBitFieldValue_Uninitialized
+}   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Uninitialized

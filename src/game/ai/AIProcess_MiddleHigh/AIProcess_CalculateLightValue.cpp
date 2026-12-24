@@ -27,13 +27,13 @@ struct ActorMethods {
 };
 extern void Actor_InitLightingPropertyPtr(Actor *, NiAVObject *);
 extern bool TESObjectREFR_GetLight(const TESObjectREFR *, REFR_LIGHT &);
-extern NiAVObject *TESObjectREFR_Get3D_void(const TESObjectREFR *);
+extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 class AiFormulas {
 public:
   static bool GetInDetectionExterior(Actor *);
 };
 extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
-extern Setting fLightRecalcTimerPlayer_2, fLightRecalcTimer_2, iLightLevelExteriorMod_2, iLightLevelInteriorMod_2;
+extern Setting fLightRecalcTimerPlayer, fLightRecalcTimer, iLightLevelExteriorMod, iLightLevelInteriorMod;
 extern float AITimer_fTimer;
 class BSBitFieldHeapAllocator {
 public:
@@ -151,8 +151,8 @@ void AIProcess::CalculateLightValue(Actor *apActor, bool abIgnoreTorch) {
   if (!pMiddleHigh->bCalcLight && !interior)
     return;
   float sceneLight = 0.0f;
-  float interval = apActor == TESObjectREFR_pPlayerRefr ? fLightRecalcTimerPlayer_2.Float()
-                                            : fLightRecalcTimer_2.Float();
+  float interval = apActor == TESObjectREFR_pPlayerRefr ? fLightRecalcTimerPlayer.Float()
+                                            : fLightRecalcTimer.Float();
   if (AITimer_fTimer - GetLightLevelTimeStamp().fTimeStamp > interval) {
     if (pMiddleHigh->pLightingProperty) {
       float fambientpoint = 0.0f, fdirpoint = 0.0f;
@@ -164,7 +164,7 @@ void AIProcess::CalculateLightValue(Actor *apActor, bool abIgnoreTorch) {
       }
       ShadowSceneNode *scene = BSShaderManager_St;
       if (!scene) {
-        Actor_InitLightingPropertyPtr(apActor, TESObjectREFR_Get3D_void(apActor));
+        Actor_InitLightingPropertyPtr(apActor, TESObjectREFR_Get3D(apActor));
       } else {
         bool exterior = AiFormulas::GetInDetectionExterior(apActor);
         BSLight *sun = scene->pSunLight;
@@ -200,10 +200,10 @@ void AIProcess::CalculateLightValue(Actor *apActor, bool abIgnoreTorch) {
                 : fambientpoint;
         float level = (illumination + luminance) * 100.0f;
         if (exterior) {
-          float baseline = static_cast<float>(iLightLevelExteriorMod_2.uValue.i);
+          float baseline = static_cast<float>(iLightLevelExteriorMod.uValue.i);
           sceneLight = NiMax(level - baseline, 0.0f);
         } else {
-          float cap = static_cast<float>(iLightLevelInteriorMod_2.uValue.i);
+          float cap = static_cast<float>(iLightLevelInteriorMod.uValue.i);
           float baseline = NiMin(fambientpoint * 100.0f, cap);
           sceneLight = NiMax(level - baseline, 0.0f);
         }

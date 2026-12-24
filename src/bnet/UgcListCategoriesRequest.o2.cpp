@@ -43,7 +43,7 @@ class bnet_Url_dtor;
 typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
-void bnet_Url_AppendQuery_char_char(Url* url, const char* key, const char* value);
+void bnet_Url_AppendQuery(Url* url, const char* key, const char* value);
 extern const char* bnet_UgcListCategoriesRequest_ENDPOINT;
 
 class bnet_Url_dtor
@@ -80,9 +80,9 @@ private:
 Url bnet::UgcListCategoriesRequest::GenerateUrl(const GlobalInfo& info, bool ccMod)
 {
     Url url(bnet_UgcListCategoriesRequest_ENDPOINT);
-    bnet_Url_AppendQuery_char_char(&url, "product", bnet_GlobalInfo_GetProduct(info));
+    bnet_Url_AppendQuery(&url, "product", bnet_GlobalInfo_GetProduct(info));
     if (ccMod)
-        bnet_Url_AppendQuery_char_char(&url, "cc_mod", "true");
+        bnet_Url_AppendQuery(&url, "cc_mod", "true");
     return url;
 }
 }   // namespace ns_bnet_UgcListCategoriesRequest_GenerateUrl

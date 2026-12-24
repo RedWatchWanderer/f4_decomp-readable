@@ -176,9 +176,9 @@ enum UI_MESSAGE_TYPE { kUpdate, kShow, kHide = 3 };
 class UIMessageQueue { public: void AddMessage(const BSFixedString&, UI_MESSAGE_TYPE); };
 class BSInputDeviceManager;
 bool BSInputDeviceManager_QUsingGamepad(BSInputDeviceManager*); // BSInputDeviceManager::IsGamepadConnected
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     void RefreshPlatform();
@@ -193,7 +193,7 @@ private:
 // src: PC_PDB_2019 0x14210ef40
 void IMenu::RefreshPlatform()
 {
-    bool gamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116);
+    bool gamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     Scaleform::GFx::Value platformInfo[2];
     if (gamepad)
         platformInfo[0].SetUInt(1);
@@ -207,13 +207,13 @@ void IMenu::RefreshPlatform()
     if ((uiMenuFlags & 0x400) > 0) {
         if (gamepad) {
             uiMenuFlags &= ~4u;
-            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             queue->AddMessage(InterfaceStrings::QCursorMenu(), kHide);
         } else {
             uiMenuFlags |= 4u;
-            UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+            UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             bool cursorOpen = ui->GetMenuOpen(InterfaceStrings::QCursorMenu());
-            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             if (cursorOpen)
                 queue->AddMessage(InterfaceStrings::QCursorMenu(), kUpdate);
             else

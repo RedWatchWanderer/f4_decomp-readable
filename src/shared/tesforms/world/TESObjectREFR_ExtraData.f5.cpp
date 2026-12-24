@@ -1449,12 +1449,12 @@ public:
     ExtraDataList* pExtraList;       // 100
 };
 
-void RemoveAttachedRefController_TESObjectREFR(TESObjectREFR& rRef);  // (anonymous)::RemoveAttachedRefController
+void RemoveAttachedRefController(TESObjectREFR& rRef);  // (anonymous)::RemoveAttachedRefController
 
 void TESObjectREFR::DetachFromParentRef3D()
 {
     if (bUseAttachRefController_uValue_str) {
-        RemoveAttachedRefController_TESObjectREFR(*this);
+        RemoveAttachedRefController(*this);
     } else {
         NiPointer<TESObjectREFR> spAttachRef;
         pExtraList->GetAttachRef(spAttachRef);

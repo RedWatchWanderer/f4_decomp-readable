@@ -52,7 +52,7 @@ public:
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;     // BSUntypedPointerHandle<21,5>::hNull.iBits
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;        // Calendar::pinstanceS
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;        // Calendar::pinstanceS
 extern PlayerCharacter* pPlayer_2; // PlayerCharacter::pPlayer
 
 float Calendar_GetHour(Calendar* apCalendar);
@@ -96,7 +96,7 @@ void ActorPackage_InitFromPackage(ActorPackage* apThis, TESPackage* apPackage, T
         ActorPackage_Clear(apThis, arActor);
         if (apPackage != nullptr)
         {
-            apThis->fPackageStartTime = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+            apThis->fPackageStartTime = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
             BGSProcedureCleanUpContext cleanUpContext;
             cleanUpContext.rActor = &arActor;
             cleanUpContext.rActorPackage = apThis;

@@ -34,22 +34,22 @@ public:
 };
 extern BSFixedString humanoidFootIKDisableNameSC, WorldFromModelFeedbackGainSC, footIKPlantedGainSC, FixedStrings_strSpeed,
     errorOutTranslationNameSC, alignWithGroundRotationNameSC;
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float appTimer_fDelta;
 extern const float real_3f333333;
 extern __m128 hkVector4fComparison_maskToComparison_16_FootIKUtils, xmm_7fffffff7fffffff7fffffff7fffffff, g_vectorfConstants_2_m128_f32_0;
-extern bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_bool(const BShkbAnimationGraph *, const BSFixedString &,
+extern bool BShkbAnimationGraph_GetVariableImpl_bool(const BShkbAnimationGraph *, const BSFixedString &,
                           bool &);
 extern bool PlayerCamera_QCameraEquals(const PlayerCamera *, unsigned);
-extern bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(BShkbAnimationGraph *, const BSFixedString &, float);
-extern bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(const BShkbAnimationGraph *, const BSFixedString &,
+extern bool BShkbAnimationGraph_SetVariableImpl_float(BShkbAnimationGraph *, const BSFixedString &, float);
+extern bool BShkbAnimationGraph_GetVariableImpl_float(const BShkbAnimationGraph *, const BSFixedString &,
                           float &);
 extern void hkbFootIkDriver_setDisabled(hkbFootIkDriver *, hkBool);
 extern void hkbFootIkDriver_getErrorOutTranslation(const hkbFootIkDriver *, hkVector4f &);
 extern void hkbFootIkDriver_getAlignWithGroundRotation(const hkbFootIkDriver *, hkQuaternionf &);
-extern bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_NiPoint3(const BShkbAnimationGraph *, const BSFixedString &,
+extern bool BShkbAnimationGraph_GetVariableImpl_NiPoint3(const BShkbAnimationGraph *, const BSFixedString &,
                           NiPoint3 &);
-extern bool BShkbAnimationGraph_GetVariableImpl_BSFixedString_hkQuaternionf(const BShkbAnimationGraph *, const BSFixedString &,
+extern bool BShkbAnimationGraph_GetVariableImpl_hkQuaternionf(const BShkbAnimationGraph *, const BSFixedString &,
                           hkQuaternionf &);
 namespace BSContainer {
 enum ForEachResult { Continue };
@@ -70,18 +70,18 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
         arhkbGraph.character->data->footIKInfo && arhkbGraph.footIKDriver) {
       bool bdisableFootIK = false;
       float fspeed = 0;
-      if (BShkbAnimationGraph_GetVariableImpl_BSFixedString_bool(&arhkbGraph, humanoidFootIKDisableNameSC, bdisableFootIK)) {
+      if (BShkbAnimationGraph_GetVariableImpl_bool(&arhkbGraph, humanoidFootIKDisableNameSC, bdisableFootIK)) {
         if (bIsPlayer) {
-          if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12))
-            BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(&arhkbGraph, WorldFromModelFeedbackGainSC, 0.1f);
+          if (PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12))
+            BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, WorldFromModelFeedbackGainSC, 0.1f);
           else
-            BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(&arhkbGraph, WorldFromModelFeedbackGainSC, 0.6f);
+            BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, WorldFromModelFeedbackGainSC, 0.6f);
         }
         bHumanGraph = true;
         if (!bdisableFootIK) {
-          BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(&arhkbGraph, FixedStrings_strSpeed, fspeed);
+          BShkbAnimationGraph_GetVariableImpl_float(&arhkbGraph, FixedStrings_strSpeed, fspeed);
           if (fspeed >= 200.f)
-            BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(&arhkbGraph, footIKPlantedGainSC, real_3f333333);
+            BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, real_3f333333);
         }
         hkbFootIkDriver_setDisabled(arhkbGraph.footIKDriver, bdisableFootIK);
       }
@@ -92,7 +92,7 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
         hkbFootIkDriver_getAlignWithGroundRotation(arhkbGraph.footIKDriver, FootIKAlignment);
         if (fspeed < 200.f) {
           float curGain = 0;
-          BShkbAnimationGraph_GetVariableImpl_BSFixedString_float(&arhkbGraph, footIKPlantedGainSC, curGain);
+          BShkbAnimationGraph_GetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, curGain);
           __m128 masked = _mm_and_ps(hkVector4fComparison_maskToComparison_16_FootIKUtils, hkFootIKError.m_quad);
           masked = _mm_or_ps(_mm_shuffle_ps(masked, masked, 0x4e), masked);
           masked = _mm_or_ps(_mm_shuffle_ps(masked, masked, 0xb1), masked);
@@ -103,7 +103,7 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
             float lowered = curGain - appTimer_fDelta;
             curGain = lowered > 0.2f ? lowered : 0.2f;
           }
-          BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(&arhkbGraph, footIKPlantedGainSC, curGain);
+          BShkbAnimationGraph_SetVariableImpl_float(&arhkbGraph, footIKPlantedGainSC, curGain);
         }
         _mm_store_ps(&FootIKError.x, hkFootIKError.m_quad);
         bHitSomething = arhkbGraph.footIKDriver->getHitSomething();
@@ -111,8 +111,8 @@ FootIKUtilFunctor::operator()(BShkbAnimationGraph &arhkbGraph) {
         bRotError = true;
       }
     } else {
-      bTranslError = BShkbAnimationGraph_GetVariableImpl_BSFixedString_NiPoint3(&arhkbGraph, errorOutTranslationNameSC, FootIKError);
-      bRotError = BShkbAnimationGraph_GetVariableImpl_BSFixedString_hkQuaternionf(&arhkbGraph, alignWithGroundRotationNameSC, FootIKAlignment);
+      bTranslError = BShkbAnimationGraph_GetVariableImpl_NiPoint3(&arhkbGraph, errorOutTranslationNameSC, FootIKError);
+      bRotError = BShkbAnimationGraph_GetVariableImpl_hkQuaternionf(&arhkbGraph, alignWithGroundRotationNameSC, FootIKAlignment);
       bHitSomething = true;
     }
   }

@@ -15,12 +15,12 @@
 // @f4 0x141b20890
 namespace ns_BSInputEnableManager_RegisterForUserEventEnabled {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -62,12 +62,12 @@ void BSInputEnableManager::RegisterForUserEventEnabled(BSTEventSink<UserEventEna
 // @f4 0x141b208e0
 namespace ns_BSInputEnableManager_UnregisterForUserEventEnabled {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -109,12 +109,12 @@ void BSInputEnableManager::UnregisterForUserEventEnabled(BSTEventSink<UserEventE
 // @f4 0x141b20930
 namespace ns_BSInputEnableManager_RegisterForOtherEventEnabled {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -307,14 +307,14 @@ struct ScopedInputEnableMemContext
     uint32_t uiPrevContext;
 
     explicit ScopedInputEnableMemContext(uint32_t auiContext)
-        : uiPrevContext(etMemContextS_2)
+        : uiPrevContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~ScopedInputEnableMemContext()
     {
-        etMemContextS_2 = uiPrevContext;
+        etMemContextS = uiPrevContext;
     }
 };
 
@@ -393,15 +393,15 @@ namespace ns_BSInputEnableManager_Revert {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct MemoryContextScope {
     MemoryContextScope(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = iPrevious; }
+    ~MemoryContextScope() { etMemContextS = iPrevious; }
 
     int32_t iPrevious;
 };
@@ -487,7 +487,7 @@ struct Unk40 {
 };
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char string_2[];
+extern const char str_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
@@ -566,7 +566,7 @@ void BSInputEnableManager::Revert()
             // for it or its guard yet
             if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
                 BSFixedString_QEmptyString_local_static_guard |= 1;
-                new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+                new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
                 atexit(atexit_BSFixedString_QEmptyString_empty);
             }
             kDebugNames[i] = BSFixedString_QEmptyString_empty;
@@ -778,8 +778,8 @@ namespace ns_BSInputEnableManager_LayerFreed {
 // Sets the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -849,7 +849,7 @@ void BSInputEnableManager::LayerFreed(unsigned int auiLayer) {
 }   // namespace ns_BSInputEnableManager_LayerFreed
 
 // @f4 0x141b22690
-namespace ns_lambda_3abba1c1_operator_call {
+namespace ns_BSInputEnableManager_lambda_3abba1c1_operator_call {
 // src: PC_PDB_2019 0x141b22690
 // Lambda in BSDevices/BSInputEnableManager.cpp mapping a user-event flag to its name.
 
@@ -875,12 +875,12 @@ extern BSFixedString sUnknownFlagC_BSInputEnableManager;                // sUnkn
 extern unsigned int S1_BSInputEnableManager;                 // its init guard, runtime-initialized
 void __cdecl atexit_lambda_3abba1c1_operator_sUnknownFlagC();                      // destroys sUnknownFlagC
 
-struct lambda_3abba1c1_operator_call
+struct BSInputEnableManager_lambda_3abba1c1_operator_call
 {
 	bool operator()(unsigned int auiFlag, BSFixedString& arName) const;
 };
 
-bool lambda_3abba1c1_operator_call::operator()(unsigned int auiFlag, BSFixedString& arName) const
+bool BSInputEnableManager_lambda_3abba1c1_operator_call::operator()(unsigned int auiFlag, BSFixedString& arName) const
 {
 	if (!(S1_BSInputEnableManager & 1)) {
 		S1_BSInputEnableManager |= 1;
@@ -900,10 +900,10 @@ bool lambda_3abba1c1_operator_call::operator()(unsigned int auiFlag, BSFixedStri
 	} while (!bFound);
 	return bFound;
 }
-}   // namespace ns_lambda_3abba1c1_operator_call
+}   // namespace ns_BSInputEnableManager_lambda_3abba1c1_operator_call
 
 // @f4 0x141b22df0
-namespace ns_BSTArray_ForEach_lambda_0f518b3e {
+namespace ns_BSTArray_ForEach_BSInputEnableLayer {
 namespace BSContainer
 {
     enum ForEachResult { kStop = 0, kContinue = 1 };   // src: PC_PDB_2019 BSContainer::ForEachResult (enumerator names src: reasoned; 1 keeps going)
@@ -923,7 +923,7 @@ private:
 };
 
 // BSTSingletonSDM<BSInputEnableManager> instance pointer (pinstanceS)
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 // src: PC_PDB_2019 BSInputEnableLayer
 class BSInputEnableLayer
@@ -944,7 +944,7 @@ struct BSTSmartPointerIntrusiveRefCount<BSInputEnableLayer>
     {
         const long lCount = _InterlockedDecrement((long*)&apObject->uiRefCount);   // src: reasoned (local name)
         if (lCount == 1)
-            BSTSingletonSDMBase_pinstanceS_20->LayerFreed(apObject->uiLayerID);
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->LayerFreed(apObject->uiLayerID);
         else if (lCount == 0)
             delete apObject;
     }
@@ -977,7 +977,7 @@ public:
 typedef BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> BSInputEnableLayerPtr;   // src: reasoned (typedef name)
 
 // the lambda in BSInputEnableManager.cpp that picks the first layer wrapper no one else holds
-struct lambda_141b22df0   // src: reasoned (stands for <lambda_0f518b3e0ef6b254e04ff3be5fd23ae1>)
+struct LocalLambda   // src: reasoned (stands for <lambda_0f518b3e0ef6b254e04ff3be5fd23ae1>)
 {
     BSInputEnableLayerPtr& rspLayer;   // src: reasoned (captured by reference)
 
@@ -1035,8 +1035,8 @@ BSContainer::ForEachResult BSTArray<T, A>::ForEach(const F& functor)
     return eResult;
 }
 
-template BSContainer::ForEachResult BSTArray<BSInputEnableLayerPtr, BSTArrayHeapAllocator>::ForEach<lambda_141b22df0>(const lambda_141b22df0&);
-}   // namespace ns_BSTArray_ForEach_lambda_0f518b3e
+template BSContainer::ForEachResult BSTArray<BSInputEnableLayerPtr, BSTArrayHeapAllocator>::ForEach<LocalLambda>(const LocalLambda&);
+}   // namespace ns_BSTArray_ForEach_BSInputEnableLayer
 
 // @f4 0x141b23440
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_614d467d {
@@ -1223,13 +1223,13 @@ public:
     BSSpinLock lock128;
 };
 
-extern "C" bool lambda_6bafdd82_operator_call(void* arg1);
+extern "C" bool BSInputEnableManager_lambda_6bafdd82_operator_call(void* arg1);
 
 void BSInputEnableManager_NotifyLayerChanged_lambda_6bafdd82(BSInputEnableManager* self, void* arg1, uint32_t arg2) {
     uint32_t oldA = 0, newA = 0, oldB = 0, newB = 0;
     {
         BSAutoLock<BSSpinLock> g1(self->lock128);
-        if (lambda_6bafdd82_operator_call(arg1)) {
+        if (BSInputEnableManager_lambda_6bafdd82_operator_call(arg1)) {
             BSAutoLock<BSSpinLock> g2(self->lock110);
             oldA = self->val118;
             oldB = self->val11C;

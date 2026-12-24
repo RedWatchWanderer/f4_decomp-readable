@@ -86,7 +86,7 @@ struct FieldDescription {
     void operator()(BSFixedString &name) const;
 };
 
-extern const char std_Func_impl_vftable_197;
+extern const char std_Func_impl_vftable_lambda_7f4e4e03;
 template <class Base, const char *Table> struct StoredVtable : Base {
   __forceinline StoredVtable() {
     *reinterpret_cast<const char **>(this) = Table;
@@ -98,7 +98,7 @@ class __declspec(novtable) std::_Func_impl<
     std::_Callable_obj<FieldDescription>, BSTThreadScrapSTLAllocator<void>,
     void, BSFixedString &>
     : public StoredVtable<std::_Func_base<void, BSFixedString &>,
-                          &std_Func_impl_vftable_197> {
+                          &std_Func_impl_vftable_lambda_7f4e4e03> {
 public:
   typedef BSTThreadScrapSTLAllocator<_Func_impl> _Myalty;
   template <class Other>

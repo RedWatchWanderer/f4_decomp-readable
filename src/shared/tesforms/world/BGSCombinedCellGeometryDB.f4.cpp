@@ -399,8 +399,8 @@ public:
   BGSCombinedCellGeometryDB::EntryBucketQueue ReleaseQueue;
 };
 } // namespace BSResource
-extern BGSCombinedCellGeometryDB::CDX *BSTSingletonSDMBase_pinstanceS_62;
-extern BGSCombinedCellGeometryDB::CellDB *BSTSingletonSDMBase_pinstanceS_61;
+extern BGSCombinedCellGeometryDB::CDX *BSTSingletonSDMBase_pinstanceS_CDX;
+extern BGSCombinedCellGeometryDB::CellDB *BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 // The system task acquires the new reference before releasing the previous task.
 template <class T> class BSTSmartPointer {
 public:
@@ -422,20 +422,20 @@ public:
 extern BSTSmartPointer<BGSCombinedCellGeometryDB::PreloadTask> BGSCombinedCellGeometryDB_spPreloadTaskInstance;
 
 namespace BGSCombinedCellGeometryDB {
-extern void BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB(const CellEntry &);
+extern void BSResource_REntryCache_NoOpFunctor_Data(const CellEntry &);
 // The cache address and callback identify the cell entry specialization.
-extern CellEntry *BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB(void *, const BSResource::ID &, void (&)(const CellEntry &));
+extern CellEntry *BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(void *, const BSResource::ID &, void (&)(const CellEntry &));
 // The queue is one of the 128 release buckets for cell entries.
-extern void BSResource_EntryQueue_Push_ModelLoader(EntryQueue *, CellEntry *);
+extern void BSResource_EntryQueue_Push_Data(EntryQueue *, CellEntry *);
 } // namespace BGSCombinedCellGeometryDB
 namespace BSResource {
 template <class T, class DB> inline RHandleType<T, DB>::~RHandleType() {
   if (pEntry) {
-    DB *db = BSTSingletonSDMBase_pinstanceS_61;
+    DB *db = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
     if (EntryDBBaseUtil::ReleaseEntryAction(pEntry)) {
       unsigned next = db->ReleaseQueue.uiStep + 127u;
       size_t i = static_cast<size_t>(next) & 127u;
-      BGSCombinedCellGeometryDB::BSResource_EntryQueue_Push_ModelLoader(&db->ReleaseQueue.Buckets[i], pEntry);
+      BGSCombinedCellGeometryDB::BSResource_EntryQueue_Push_Data(&db->ReleaseQueue.Buckets[i], pEntry);
     }
   }
 }
@@ -447,13 +447,13 @@ BSResource::ErrorCode RequestPreload(unsigned aFormID, int aCellX, int aCellY, T
   BSResource::ErrorCode result = BSResource::kNotExist;
   CDXInfoKey cellKey(aFormID, aCellX, aCellY, !apWorldSpace);
   const uint64_t cellID = cellKey.HighBits;
-  if (BSTSingletonSDMBase_pinstanceS_62->HasCell(cellKey)) {
+  if (BSTSingletonSDMBase_pinstanceS_CDX->HasCell(cellKey)) {
     BSResource::ID id(unsigned(cellID) & ~127u, 0);
     id.uiDir = unsigned(cellID >> 32);
     CellHandle h;
     // A failed acquisition has its own status even when the cell exists.
     BSResource::ErrorCode status = BSResource::kUnsupported;
-    CellEntry *entry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB(BSTSingletonSDMBase_pinstanceS_61->ECache, id, BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB);
+    CellEntry *entry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB->ECache, id, BSResource_REntryCache_NoOpFunctor_Data);
     if (entry) {
       status = BSResource::EntryDBBaseUtil::RequestUserCreateAction(entry);
       h.pEntry = entry;
@@ -469,7 +469,7 @@ BSResource::ErrorCode RequestPreload(unsigned aFormID, int aCellX, int aCellY, T
         }
         BGSCombinedCellGeometryDB_spPreloadTaskInstance->AddRequest(cellKey, task);
       } else {
-        BSTSingletonSDMBase_pinstanceS_62->BatchRequest(cellKey, aePriority, task);
+        BSTSingletonSDMBase_pinstanceS_CDX->BatchRequest(cellKey, aePriority, task);
         task->QueueMe();
       }
       aTask = task;
@@ -1110,7 +1110,7 @@ public:
   void *pTail;
   void *pLock;
 };
-extern void BSResource_EntryQueue_Push_ModelLoader(EntryQueue<BGSCombinedCellGeometryDB::CellEntry> *self,
+extern void BSResource_EntryQueue_Push_Data(EntryQueue<BGSCombinedCellGeometryDB::CellEntry> *self,
                           BGSCombinedCellGeometryDB::CellEntry *apEntry);
 template <class Traits> class EntryDB {
 public:
@@ -1127,20 +1127,20 @@ public:
   void Push(EntryType *apEntry, unsigned int auiStepDelay) {
     auiStepDelay += uiStep;
     auiStepDelay &= 127;
-    BSResource_EntryQueue_Push_ModelLoader(&Buckets[auiStepDelay], apEntry);
+    BSResource_EntryQueue_Push_Data(&Buckets[auiStepDelay], apEntry);
   }
 };
 } // namespace BSResource
 
-extern BGSCombinedCellGeometryDB::EntryDBType *BSTSingletonSDMBase_pinstanceS_61; // the cell database singleton
+extern BGSCombinedCellGeometryDB::EntryDBType *BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB; // the cell database singleton
 extern BGSCombinedCellGeometryDB::CellEntry *
-BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB(BGSCombinedCellGeometryDB::EntryDBType::Cache *self, const BSResource::ID &arID,
+BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(BGSCombinedCellGeometryDB::EntryDBType::Cache *self, const BSResource::ID &arID,
               void (*arFunctor)(const BGSCombinedCellGeometryDB::CellEntry &)); // REntryCache::Acquire
-extern void BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB(const BGSCombinedCellGeometryDB::CellEntry &arEntry); // the Acquire functor
+extern void BSResource_REntryCache_NoOpFunctor_Data(const BGSCombinedCellGeometryDB::CellEntry &arEntry); // the Acquire functor
 
 template <>
 inline BGSCombinedCellGeometryDB::EntryDBType &BGSCombinedCellGeometryDB::EntryDBType::QInstance() {
-  return *BSTSingletonSDMBase_pinstanceS_61;
+  return *BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 }
 namespace BGSCombinedCellGeometryDB {
 class CDX : public BSTEventSink<BSResource::Archive2::ClearRegistryEvent>,
@@ -1284,7 +1284,7 @@ void CDX::PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TE
       if (HasCell(cellKey)) {
         BSResource::ID id(static_cast<unsigned int>(cellKey.HighBits) & 0xffffff80, 0);
         id.uiDir = static_cast<unsigned int>(cellKey.HighBits >> 32);
-        CellEntry *pEntry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB(&EntryDBType::QInstance().EntryCache, id, BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB);
+        CellEntry *pEntry = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_Data(&EntryDBType::QInstance().EntryCache, id, BSResource_REntryCache_NoOpFunctor_Data);
         if (pEntry) {
           BSResource::ErrorCode eResult = BSResource::EntryDBBaseUtil::RequestUserCreateAction(pEntry);
           CellHandle h(pEntry);
@@ -1324,7 +1324,7 @@ void CDX::PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, TE
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_PreloadGrid
 
 // @f4 0x140363b00
-namespace ns_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB_2 {
+namespace ns_BSResource_Streamer_ctor_ModelDB {
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {
@@ -1446,7 +1446,7 @@ namespace BSResource {
         EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> >::CArgs>,
         EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> > ModelHandle;
 
-    extern char BSResource_Streamer_deadbeef_2[];
+    extern char BSResource_Streamer_deadbeef_ModelDB[];
 
     template<>
     class __declspec(align(128)) Streamer<ModelHandle, 4096> {
@@ -1471,17 +1471,17 @@ namespace BSResource {
     // src: PC_PDB_2019 0x140363b00
     Streamer<ModelHandle, 4096>::Streamer()
         : SchedProtect(), IDGen(), pRoot(0), pLowest(0),
-          pTombstone(reinterpret_cast<StreamRequest*>(BSResource_Streamer_deadbeef_2)), TableActive(0)
+          pTombstone(reinterpret_cast<StreamRequest*>(BSResource_Streamer_deadbeef_ModelDB)), TableActive(0)
     {
         RescheduleSearchRequest.iUnknown00 = 0;
         RescheduleSearchRequest.iUnknown08 = 0;
         memset(pTableA, 0, sizeof(pTableA));
     }
 }
-}   // namespace ns_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BSResource_Streamer_ctor_ModelDB
 
 // @f4 0x140365610
-namespace ns_BSResource_Streamer_dtor_BGSCombinedCellGeometryDB_2 {
+namespace ns_BSResource_Streamer_dtor_ModelDB {
 // addr: 0x140365610
 // src: reasoned
 
@@ -1536,17 +1536,17 @@ struct Streamer
     CArgs entries[0x1000];
 };
 
-void BSResource_Streamer_dtor_BGSCombinedCellGeometryDB_2(Streamer* s)
+void BSResource_Streamer_dtor_ModelDB(Streamer* s)
 {
     s->~Streamer();
 }
-}   // namespace ns_BSResource_Streamer_dtor_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BSResource_Streamer_dtor_ModelDB
 
 // @f4 0x140365760
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_dtor {
 extern void BSTArrayBase_dtor(BSTArrayBase* apBase) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator) throw();
-extern void BSTScatterTableBase_dtor_BGSCombinedCellGeometryDB_2(void* apTable) throw();
+extern void BSTScatterTableBase_dtor_BSFadeNode(void* apTable) throw();
 
 class QueuedFile
 {
@@ -1628,13 +1628,13 @@ public:
 
 struct VisQueue
 {
-    void BSResource_EntryQueue_Push_BGSAIWorldLocation_4(BSResource::EntryBase* apEntry) throw();
+    void BSResource_EntryQueue_Push_BSPrecomputedVisibility(BSResource::EntryBase* apEntry) throw();
     uint8_t pad00[0x18];
 };
 
 struct DataQueue
 {
-    void BSResource_EntryQueue_Push_ModelLoader(BSResource::EntryBase* apEntry) throw();
+    void BSResource_EntryQueue_Push_Data(BSResource::EntryBase* apEntry) throw();
     uint8_t pad00[0x18];
 };
 
@@ -1649,7 +1649,7 @@ struct VisDB
         {
             auiStepDelay += uiStep;
             auiStepDelay &= 31;
-            Buckets[auiStepDelay].BSResource_EntryQueue_Push_BGSAIWorldLocation_4(apEntry);
+            Buckets[auiStepDelay].BSResource_EntryQueue_Push_BSPrecomputedVisibility(apEntry);
         }
     } ReleaseQueueData;
 };
@@ -1667,13 +1667,13 @@ struct DataDB
         {
             auiStepDelay += uiStep;
             auiStepDelay &= 127;
-            Buckets[auiStepDelay].BSResource_EntryQueue_Push_ModelLoader(apEntry);
+            Buckets[auiStepDelay].BSResource_EntryQueue_Push_Data(apEntry);
         }
     } ReleaseQueueData;
 };
 
-extern VisDB* BSTSingletonSDMBase_pinstanceS_64;
-extern DataDB* BSTSingletonSDMBase_pinstanceS_61;
+extern VisDB* BSTSingletonSDMBase_pinstanceS_BSVisDB;
+extern DataDB* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 extern bool bUseCombinedObjects_uValue_str;
 
 struct VisHandle
@@ -1683,7 +1683,7 @@ struct VisHandle
     {
         if (pEntry) {
             BSResource::EntryBase* released = pEntry;
-            VisDB* db = BSTSingletonSDMBase_pinstanceS_64;
+            VisDB* db = BSTSingletonSDMBase_pinstanceS_BSVisDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(released))
                 db->ReleaseQueueData.Push(released, 31);
         }
@@ -1703,7 +1703,7 @@ struct DataHandle
     {
         if (pEntry) {
             BSResource::EntryBase* released = pEntry;
-            DataDB* db = BSTSingletonSDMBase_pinstanceS_61;
+            DataDB* db = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(released))
                 db->ReleaseQueueData.Push(released, 127);
         }
@@ -1729,7 +1729,7 @@ struct CloneMapType
     struct Table
     {
         uint8_t pad00[0x28];
-        ~Table() throw() { BSTScatterTableBase_dtor_BGSCombinedCellGeometryDB_2(this); }
+        ~Table() throw() { BSTScatterTableBase_dtor_BSFadeNode(this); }
     } table;
 };
 
@@ -1764,7 +1764,7 @@ LoadTask::~LoadTask()
                     BSResource::EntryDBBaseUtil::PostDemandEntryAction(hData.pEntry);
                 }
             } else {
-                BSTSingletonSDMBase_pinstanceS_61->BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_Cancel(&hData);
+                BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB->BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_Cancel(&hData);
             }
         }
     }
@@ -1839,14 +1839,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_28;
+extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_28;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_ModelDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -1921,7 +1921,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::M
 }   // namespace ns_BSQueuedResourceCollection_Add_BGSCombinedCellGeometryDB
 
 // @f4 0x140368eb0
-namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_Data {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -1975,8 +1975,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_3(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_Data(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_Data(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -1998,13 +1998,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_3(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSCombinedCellGeometryDB_3(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_Data(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_BGSCombinedCellGeometryDB(this, pReq);
+                BSResource_Streamer_ScheduleRequest_Data(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3);
                 uint32_t slot = 0x4;
                 uint32_t probes = 0x4;
@@ -2035,7 +2035,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_Data
 
 // @f4 0x140369150
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_CreateData {
@@ -2080,7 +2080,7 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& result, unsigned int key, unsigned int initial);
 }
 
-extern "C" unsigned int BSTScatterTableKernel_deadbeef_81;
+extern "C" unsigned int BSTScatterTableKernel_deadbeef_BSFadeNode;
 
 struct BSTScatterTableDefaultKVStorage {};
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
@@ -2110,7 +2110,7 @@ protected:
     const void* sentinel;
     unsigned char pad18[8];
 
-    BSTScatterTableKernel() : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_81) {}
+    BSTScatterTableKernel() : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_BSFadeNode) {}
 
     void Swap(BSTScatterTableKernel& other)
     {
@@ -2476,7 +2476,7 @@ void BSResource::EntryDBBase<CCGTraits>::EmptyLoadQueue() {
 }   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB
 
 // @f4 0x14036a4b0
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB_2 {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ModelDB {
 // Layouts: PC_PDB_2019 class facts (credit mathisto), names and offsets as the PDB gives them.
 
 namespace BSStringPool { class Entry; }
@@ -2711,10 +2711,10 @@ namespace BSResource {
         }
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_ModelDB
 
 // @f4 0x14036aba0
-namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BGSCombinedCellGeometryDB_CDXInfoKey {
+namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell {
 namespace BSBTreeFile {
 template <class Key, class Entry, unsigned PageSize> struct PGFSEDL;
 
@@ -2762,10 +2762,10 @@ bool CDX::GetHasDataForCell(const CDXInfoKey& key) {
     return GetHasDataForCell(key, cursor);
 }
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BGSCombinedCellGeometryDB_CDXInfoKey
+}   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell
 
 // @f4 0x14036ac00
-namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BGSCombinedCellGeometryDB {
+namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BSBTreeFile {
 // Source: disassembly of 0x14036ac00 + PDB class layout (CDX, CDXInfoKey, BPTree<...,3>, Cursor, PageEntry, PagePtr, PGFSEDL LeafNode, MemoryPager, CDX::Pager) + PDB function facts 0x14036ac00 (params aCellKey/aCursor) + map callee names
 
 namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
@@ -2911,10 +2911,10 @@ bool CDX::GetHasDataForCell(const CDXInfoKey& aCellKey, Tree::Cursor& aCursor)
     return Tr.CursorGetAt(aCursor, kEntry) && ((aCellKey.HighBits ^ kEntry.HighBits) & ~(uint64_t)0x7F) == 0;
 }
 }
-}   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BGSCombinedCellGeometryDB
+}   // namespace ns_BGSCombinedCellGeometryDB_CDX_GetHasDataForCell_BSBTreeFile
 
 // @f4 0x14036b780
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSCombinedCellGeometryDB {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_Data {
 class BSFixedString {
 public:
     BSFixedString();
@@ -3122,10 +3122,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSCombinedCellGeometryDB
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_Data
 
 // @f4 0x14036c280
-namespace ns_BSResource_Streamer_PopBestRequest_BGSCombinedCellGeometryDB {
+namespace ns_BSResource_Streamer_PopBestRequest_Data {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -3192,14 +3192,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BGSCombinedCellGeometryDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_Data(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_Data(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_Data(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_Data(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -3225,11 +3225,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
@@ -3256,7 +3256,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSCombinedCellGeometryDB(pReq);
+                BSTIntrusiveRBTree_Remove_Data(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -3266,17 +3266,17 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSCombinedCellGeometryDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_Data(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BGSCombinedCellGeometryDB
+}   // namespace ns_BSResource_Streamer_PopBestRequest_Data
 
 // @f4 0x14036c420
-namespace ns_BSResource_Streamer_PopBestRequest_BGSCombinedCellGeometryDB_2 {
+namespace ns_BSResource_Streamer_PopBestRequest_ModelDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -3348,15 +3348,15 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_ModelLoader(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB_2(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+extern bool BSResource_Streamer_ConsumeToSchedule_ModelDB(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_ModelDB(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_ModelLoader(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_ModelLoader(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern void BSTIntrusiveRBTree_Remove_ModelDB(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_ModelDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 inline BSResource::Sub24& BSResource::Sub24::operator=(const BSResource::Sub24& rhs) {
@@ -3386,11 +3386,11 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelLoader(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB_2(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pDeadHead);
             if (pReq) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -3417,7 +3417,7 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelLoader(pReq);
+                BSTIntrusiveRBTree_Remove_ModelDB(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -3427,14 +3427,14 @@ Entry* Streamer::PopBestRequest(CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelLoader(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelLoader(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ModelDB(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopBestRequest_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BSResource_Streamer_PopBestRequest_ModelDB
 
 // @f4 0x14036c5e0
 namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB {
@@ -3599,7 +3599,7 @@ template bool BSResource::EntryDBBase<
 }   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB
 
 // @f4 0x14036c6d0
-namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB_2 {
+namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ModelDB {
 // Layouts from PC_PDB_2019 (credit mathisto). Only what this function touches is modelled.
 
 // BSFixedString.h is layout only (members not declared yet, Q5 flag-only): private copy with ctor/dtor.
@@ -3756,10 +3756,10 @@ bool EntryDBBase<CCGEntryTraits>::PopIfSameOrBetter(unsigned int aPriority, bool
     return bResult;
 }
 }
-}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_ModelDB
 
 // @f4 0x14036c7e0
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSCombinedCellGeometryDB {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_Data {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -3826,14 +3826,14 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_BGSCombinedCellGeometryDB(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_BGSCombinedCellGeometryDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern bool BSResource_Streamer_ConsumeToSchedule_Data(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_Data(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
+extern void BSTIntrusiveRBTree_Remove_Data(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_Data(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 
@@ -3859,11 +3859,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_Data(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 apArgs->str = aArgs[(uint32_t)(pReq - aRequests)].str;
@@ -3890,7 +3890,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_BGSCombinedCellGeometryDB(pReq);
+                BSTIntrusiveRBTree_Remove_Data(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -3900,17 +3900,17 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_BGSCombinedCellGeometryDB(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_Data(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_BGSCombinedCellGeometryDB(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_Data(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSCombinedCellGeometryDB
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_Data
 
 // @f4 0x14036c9b0
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSCombinedCellGeometryDB_2 {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ModelDB {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -3982,15 +3982,15 @@ struct CArgs {
 
 } // namespace BSResource
 
-extern bool BSResource_Streamer_ConsumeToSchedule_ModelLoader(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB_2(void* streamer, BSResource::StreamRequest** appDeadHead);
-extern void* BSFixedString_operator_assign_BSFixedString(void* dst, const void* src);
+extern bool BSResource_Streamer_ConsumeToSchedule_ModelDB(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern BSResource::StreamRequest* BSResource_Streamer_PruneHeadProcessed_ModelDB(void* streamer, BSResource::StreamRequest** appDeadHead);
+extern void* BSFixedString_operator_assign(void* dst, const void* src);
 extern void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign(void* dst, const void* src);
-extern void BSTIntrusiveRBTree_Remove_ModelLoader(BSResource::StreamRequest* pReq);
-extern void BSResource_Streamer_ReleaseRequestList_ModelLoader(void* streamer, BSResource::StreamRequest*& arpDeadHead);
+extern void BSTIntrusiveRBTree_Remove_ModelDB(BSResource::StreamRequest* pReq);
+extern void BSResource_Streamer_ReleaseRequestList_ModelDB(void* streamer, BSResource::StreamRequest*& arpDeadHead);
 
 inline BSResource::BSFixedString& BSResource::BSFixedString::operator=(const BSResource::BSFixedString& rhs) {
-    BSFixedString_operator_assign_BSFixedString(this, &rhs);
+    BSFixedString_operator_assign(this, &rhs);
     return *this;
 }
 inline BSResource::Sub24& BSResource::Sub24::operator=(const BSResource::Sub24& rhs) {
@@ -4020,11 +4020,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
     Entry* pResult = 0;
     StreamRequest* pDeadHead = 0;
 
-    BSResource_Streamer_ConsumeToSchedule_ModelLoader(this, &pDeadHead);
+    BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead);
     do {
         {
             AutoLightLock guard(kLock);
-            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSCombinedCellGeometryDB_2(this, &pDeadHead);
+            StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_ModelDB(this, &pDeadHead);
             if (pReq && (uint32_t)(pReq->uiKey >> 32) <= auiPriority) {
                 pResult = pReq->pEntry;
                 *apArgs = aArgs[(uint32_t)(pReq - aRequests)];
@@ -4051,7 +4051,7 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                     }
                     pBestNode = next;
                 }
-                BSTIntrusiveRBTree_Remove_ModelLoader(pReq);
+                BSTIntrusiveRBTree_Remove_ModelDB(pReq);
                 StreamRequest** ppSlot = pReq->ppSlot;
                 *ppSlot = pSentinel;
                 StreamRequest* oldHead = pDeadHead;
@@ -4061,14 +4061,14 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs) {
                 pReq->pRight = oldHead;
             }
         }
-    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelLoader(this, &pDeadHead));
+    } while (!pResult && BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pDeadHead));
 
-    BSResource_Streamer_ReleaseRequestList_ModelLoader(this, pDeadHead);
+    BSResource_Streamer_ReleaseRequestList_ModelDB(this, pDeadHead);
     return pResult;
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSCombinedCellGeometryDB_2
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_ModelDB
 
 // @f4 0x14036d950
 namespace ns_BGSCombinedCellGeometryDB_CDX_QueueMaterials {
@@ -4582,7 +4582,7 @@ void CDX::Register(const char* apNameText, unsigned __int64 aTESFileIndex)
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_Register
 
 // @f4 0x14036e6b0
-namespace ns_BSResource_Streamer_ReleaseRequest_BGSCombinedCellGeometryDB {
+namespace ns_BSResource_Streamer_ReleaseRequest_Data {
 class BSFixedString {
 public:
     const char* data;
@@ -4641,14 +4641,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_61;
+extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_61;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -4689,10 +4689,10 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequest(
 {
     ReleaseRequestImpl(apReq);
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequest_BGSCombinedCellGeometryDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequest_Data
 
 // @f4 0x14036e750
-namespace ns_BSResource_Streamer_ReleaseRequestList_BGSCombinedCellGeometryDB {
+namespace ns_BSResource_Streamer_ReleaseRequestList_Data {
 class BSFixedString {
 public:
     const char* data;
@@ -4751,14 +4751,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_61;
+extern "C" BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_61;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -4806,7 +4806,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 2>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BGSCombinedCellGeometryDB
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_Data
 
 // @f4 0x140371380
 namespace ns_BGSCombinedCellGeometryDB_Unpacker_Thread_ThreadProc {

@@ -444,15 +444,15 @@ public:
     typename Traits::EntryType* pTable;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESFaction_CrimeGoldStruct(const TESFaction* const& key, const CrimeGoldStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *, CrimeGoldStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFaction const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *, CrimeGoldStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
-void BSTScatterTableKernel_NoOpFunctor_TESFaction_StolenItemValueStruct(const TESFaction* const& key, const StolenItemValueStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *, StolenItemValueStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFaction const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *, StolenItemValueStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
-void BSTScatterTableKernel_NoOpFunctor_TESFaction_FriendshipFactionsStruct(const TESFaction* const& key, const FriendshipFactionsStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFaction const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
-void BSTScatterTableKernel_NoOpFunctor_u_int_SayOnceTimeStampStruct(const unsigned int& key, const SayOnceTimeStampStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
+void BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct(const TESFaction* const& key, const CrimeGoldStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *, CrimeGoldStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFaction const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *, CrimeGoldStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
+void BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct(const TESFaction* const& key, const StolenItemValueStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *, StolenItemValueStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFaction const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *, StolenItemValueStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
+void BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct(const TESFaction* const& key, const FriendshipFactionsStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<TESFaction const *, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESFaction const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESFaction const *, FriendshipFactionsStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
+void BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct(const unsigned int& key, const SayOnceTimeStampStruct& value); // BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SayOnceTimeStampStruct, BSTScatterTableDefaultKVStorage> >, 8> >::NoOpFunctor
 
-inline void NoOpScatterDestroy(const TESFaction* const& key, const CrimeGoldStruct& value) { BSTScatterTableKernel_NoOpFunctor_TESFaction_CrimeGoldStruct(key, value); }
-inline void NoOpScatterDestroy(const TESFaction* const& key, const StolenItemValueStruct& value) { BSTScatterTableKernel_NoOpFunctor_TESFaction_StolenItemValueStruct(key, value); }
-inline void NoOpScatterDestroy(const TESFaction* const& key, const FriendshipFactionsStruct& value) { BSTScatterTableKernel_NoOpFunctor_TESFaction_FriendshipFactionsStruct(key, value); }
-inline void NoOpScatterDestroy(const unsigned int& key, const SayOnceTimeStampStruct& value) { BSTScatterTableKernel_NoOpFunctor_u_int_SayOnceTimeStampStruct(key, value); }
+inline void NoOpScatterDestroy(const TESFaction* const& key, const CrimeGoldStruct& value) { BSTScatterTableKernel_NoOpFunctor_CrimeGoldStruct(key, value); }
+inline void NoOpScatterDestroy(const TESFaction* const& key, const StolenItemValueStruct& value) { BSTScatterTableKernel_NoOpFunctor_StolenItemValueStruct(key, value); }
+inline void NoOpScatterDestroy(const TESFaction* const& key, const FriendshipFactionsStruct& value) { BSTScatterTableKernel_NoOpFunctor_FriendshipFactionsStruct(key, value); }
+inline void NoOpScatterDestroy(const unsigned int& key, const SayOnceTimeStampStruct& value) { BSTScatterTableKernel_NoOpFunctor_SayOnceTimeStampStruct(key, value); }
 
 template <class Traits, class MapKey, class MapValue>
 inline void DestroyScatterValue(const MapKey& key, MapValue& value)
@@ -571,7 +571,7 @@ public:
     ~ViewCaster();
 };
 
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 
 class SingletonObject
 {
@@ -579,7 +579,7 @@ public:
     virtual ~SingletonObject();
 };
 
-extern SingletonObject* BSTSingletonSDMBase_pinstanceS_6;
+extern SingletonObject* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class UIManager
 {
@@ -589,7 +589,7 @@ public:
     BSTEventSource<MenuModeChangeEvent> unknown070;
 };
 
-extern UIManager* BSTSingletonSDMBase_pinstanceS_26;
+extern UIManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 class BSInputEnableManager
 {
@@ -598,7 +598,7 @@ public:
     void UnregisterForOtherEventEnabled(BSTEventSink<OtherEventEnabledEvent>* sink);
 };
 
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 template <class T, class Manager>
 struct BSPointerHandleManagerInterface
@@ -657,7 +657,7 @@ namespace BSResource
 
 typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs> TextureEntry;
 extern TextureEntry* hPipBoyLightGoboTexture;
-extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 class RefCountedEntry
 {
@@ -1072,25 +1072,25 @@ PlayerCharacter::~PlayerCharacter()
     delete pLastUsedPowerArmorMarkerPath;
     pLastUsedPowerArmorMarkerPath = nullptr;
 
-    if (BSTSingletonSDMBase_pinstanceS_58)
+    if (BSTSingletonSDMBase_pinstanceS_ViewCaster)
     {
-        BSTSingletonSDMBase_pinstanceS_58->~ViewCaster();
-        BSTSingletonSDMBase_pinstanceS_58 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_ViewCaster->~ViewCaster();
+        BSTSingletonSDMBase_pinstanceS_ViewCaster = nullptr;
     }
-    if (BSTSingletonSDMBase_pinstanceS_6)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera)
     {
-        BSTSingletonSDMBase_pinstanceS_6->~SingletonObject();
-        BSTSingletonSDMBase_pinstanceS_6 = nullptr;
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->~SingletonObject();
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera = nullptr;
     }
-    if (BSTSingletonSDMBase_pinstanceS_26)
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26->unknown018.UnregisterSink(static_cast<BSTEventSink<MenuOpenCloseEvent>*>(this));
-        BSTSingletonSDMBase_pinstanceS_26->unknown070.UnregisterSink(static_cast<BSTEventSink<MenuModeChangeEvent>*>(this));
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unknown018.UnregisterSink(static_cast<BSTEventSink<MenuOpenCloseEvent>*>(this));
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->unknown070.UnregisterSink(static_cast<BSTEventSink<MenuModeChangeEvent>*>(this));
     }
-    if (BSTSingletonSDMBase_pinstanceS_20)
+    if (BSTSingletonSDMBase_pinstanceS_BSInputEnableManager)
     {
-        BSTSingletonSDMBase_pinstanceS_20->UnregisterForUserEventEnabled(static_cast<BSTEventSink<UserEventEnabledEvent>*>(this));
-        BSTSingletonSDMBase_pinstanceS_20->UnregisterForOtherEventEnabled(static_cast<BSTEventSink<OtherEventEnabledEvent>*>(this));
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UnregisterForUserEventEnabled(static_cast<BSTEventSink<UserEventEnabledEvent>*>(this));
+        BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UnregisterForOtherEventEnabled(static_cast<BSTEventSink<OtherEventEnabledEvent>*>(this));
     }
     static_cast<BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>&>(*this).UnregisterSink(static_cast<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*>(this));
 
@@ -1110,7 +1110,7 @@ PlayerCharacter::~PlayerCharacter()
 
     if (TextureEntry* entry = hPipBoyLightGoboTexture)
     {
-        BSResource::EntryDB<BSTextureDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_23;
+        BSResource::EntryDB<BSTextureDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         hPipBoyLightGoboTexture = nullptr;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry))
             db->ReleaseQueues.Push(entry, true);

@@ -323,7 +323,7 @@ public:
 };
 
 typedef CallbackBind<Callback<UniquePtr<BeamAuthResult>, HttpResponseInfo>, UserCredentialsAuthenticationFlow> BeamCallback;
-namespace bnet_MakeCallback_2
+namespace bnet_MakeCallback_UserCredentialsAuthenticationFlow
 {
 class SessionCallback : public Callback<SessionAuthResult, HttpResponseInfo>
 {
@@ -335,7 +335,7 @@ public:
     Method m_method;
 };
 }
-using bnet_MakeCallback_2::SessionCallback;
+using bnet_MakeCallback_UserCredentialsAuthenticationFlow::SessionCallback;
 
 
 }

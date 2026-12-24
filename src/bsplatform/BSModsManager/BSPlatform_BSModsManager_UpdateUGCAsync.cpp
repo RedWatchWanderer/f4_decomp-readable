@@ -9,13 +9,13 @@
 #include <functional>
 #include <new>
 
-extern const char string_2[];
-extern const char string_2734[];
+extern const char str_empty[];
+extern const char str_bnet_Ugc_EditContent[];
 
 struct ContentString {
   char *text;
   unsigned short length, capacity;
-  const char *c_str() const { return text ? text : string_2; }
+  const char *c_str() const { return text ? text : str_empty; }
 };
 
 struct CategoryIterator {
@@ -89,14 +89,14 @@ public:
 static_assert(offsetof(bnet::UgcEditInfo, platforms) == 0x1fa8, "platforms");
 static_assert(sizeof(bnet::UgcEditInfo) == 0x2048, "edit size");
 // Both fixed strings pass their storage address before the source text.
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_11(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_5(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_512_1_0(void *, const char *);
 // The platform conversion reads and returns a single 32-bit enumeration.
 namespace BSPlatform { enum BNetPlatform : int; }
 extern bnet::Platform BSPlatform_GetBDKPlatform(BSPlatform::BNetPlatform);
 // Both capacity calls receive the vector header and a 64-bit element count.
-extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve_u_int64(void *, size_t);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(void *, size_t);
+extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(void *, size_t);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(void *, size_t);
 
 namespace bnet_std {
 struct void_t {};
@@ -186,11 +186,11 @@ public:
 struct Operation;
 // The proxy starts with the observer that receives the release and copy calls.
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -285,13 +285,13 @@ static __forceinline void pushPlatform(bnet::Platforms &p,
     // Growing the vector can invalidate a reference to one of its elements.
     size_t offset = &platform - p.first;
     if (p.last == p.end)
-      std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve_u_int64(&p, 1);
+      std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(&p, 1);
     const bnet::Platform &source = p.first[offset];
     new (p.last) bnet::Platform(source);
     ++p.last;
   } else {
     if (p.last == p.end)
-      std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve_u_int64(&p, 1);
+      std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(&p, 1);
     new (p.last) bnet::Platform(platform);
     ++p.last;
   }
@@ -306,7 +306,7 @@ static __forceinline void addPlatform(bnet::UgcEditInfo &edit,
   } else {
     size_t newSize = p.count + 1;
     if (newSize > 10) {
-      bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(&p, newSize);
+      bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(&p, newSize);
       pushPlatform(p, platform);
     } else {
       new (&p.items[newSize - 1]) bnet::Platform(platform);
@@ -327,11 +327,11 @@ uint64_t BSModsManager::UpdateUGCAsync(const BSUserContent &arContent,
     bnet::UgcEditInfo ugcEditInfo;
     const char *text = arContent.sTitle.c_str();
     ugcEditInfo.title.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_11(&ugcEditInfo.title, text);
+    bnet_impl_detail_FixedString_Append_char_128(&ugcEditInfo.title, text);
     ugcEditInfo.hasTitle = true;
     text = arContent.sDescription.c_str();
     ugcEditInfo.description.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_5(&ugcEditInfo.description, text);
+    bnet_impl_detail_FixedString_Append_char_512_1_0(&ugcEditInfo.description, text);
     ugcEditInfo.hasDescription = true;
 
     Categories categories;
@@ -368,7 +368,7 @@ uint64_t BSModsManager::UpdateUGCAsync(const BSUserContent &arContent,
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(asyncProxy, std::move(aCallback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, string_2734);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_EditContent);
     }
   }
   return id;

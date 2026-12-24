@@ -1,4 +1,5 @@
 // Functions of game/ai/custompackages/PatrolPackage in the original source (src: PDB 1.10.155).
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -8,6 +9,8 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <new>
+#include "BSPointerHandle.h"
+#include <float.h>
 #include "Actor.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -15,22 +18,22 @@
 #include "NiPointer.h"
 
 // @f4 0x140f57380
-namespace ns_lambda_3763db3e_ctor_PatrolPackage {
+namespace ns_PatrolPackage_lambda_3763db3e_ctor {
 struct TwoPointers {
     void* first;
     void* second;
 };
 
-TwoPointers* lambda_3763db3e_ctor_PatrolPackage(TwoPointers* ptr, void* first, void* second)
+TwoPointers* PatrolPackage_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
 {
     ptr->first = first;
     ptr->second = second;
     return ptr;
 }
-}   // namespace ns_lambda_3763db3e_ctor_PatrolPackage
+}   // namespace ns_PatrolPackage_lambda_3763db3e_ctor
 
 // @f4 0x140f573a0
-namespace ns_lambda_3763db3e_operator_call_PatrolPackage {
+namespace ns_PatrolPackage_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -40,10 +43,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_PatrolPackage(void **item);
+    bool PatrolPackage_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_PatrolPackage(void **item)
+bool HolderStub::PatrolPackage_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -53,34 +56,34 @@ bool HolderStub::lambda_3763db3e_operator_call_PatrolPackage(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_PatrolPackage
+}   // namespace ns_PatrolPackage_lambda_3763db3e_operator_call
 
 // @f4 0x140f573e0
-namespace ns_lambda_3917b636_ctor_PatrolPackage {
-// lambda_3917b636_ctor_PatrolPackage: copy dword from arg2 to arg1, return arg1.
+namespace ns_PatrolPackage_lambda_3917b636_ctor {
+// PatrolPackage_lambda_3917b636_ctor: copy dword from arg2 to arg1, return arg1.
 // src: reasoned â€” load/store/return-this shape (L42).
 struct Self { int value; };
-Self* lambda_3917b636_ctor_PatrolPackage(Self* self, Self* other) {
+Self* PatrolPackage_lambda_3917b636_ctor(Self* self, Self* other) {
     self->value = other->value;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_PatrolPackage
+}   // namespace ns_PatrolPackage_lambda_3917b636_ctor
 
 // @f4 0x140f573f0
-namespace ns_lambda_3917b636_operator_call_PatrolPackage {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PatrolPackage_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PatrolPackage(unsigned int* apValue, void** appObject)
+bool PatrolPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PatrolPackage
+}   // namespace ns_PatrolPackage_lambda_3917b636_operator_call
 
 // @f4 0x140f57440
-namespace ns_lambda_4b841932_operator_call_PatrolPackage {
+namespace ns_PatrolPackage_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -88,23 +91,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PatrolPackage(void* context, ManagedObject* const& object)
+bool PatrolPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PatrolPackage
+}   // namespace ns_PatrolPackage_lambda_4b841932_operator_call
 
 // @f4 0x140f57490
 namespace ns_PatrolActorPackageData_ctor {
@@ -167,7 +170,7 @@ PatrolActorPackageData::PatrolActorPackageData()
 namespace ns_PatrolActorPackageData_dtor {
 extern uint8_t PatrolActorPackageData_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_17;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void ActorPackageData_dtor(uint64_t);
 extern void PatrolActorPackageData_ClearReservedPatrolRef(void);
 extern void BSTArrayBase_dtor(uint64_t);
@@ -177,7 +180,7 @@ extern void BSTArrayHeapAllocator_dtor(uint64_t);
 void PatrolActorPackageData_dtor(uint64_t *argument1)
 {
   *argument1 = reinterpret_cast<uint64_t>(PatrolActorPackageData_vftable);
-  if (*(char *)(BSTSingletonSDMBase_pinstanceS_17 + 0x100d) == '\0') {
+  if (*(char *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x100d) == '\0') {
     PatrolActorPackageData_ClearReservedPatrolRef();
   }
   if (argument1[3] != 0) {
@@ -1018,59 +1021,225 @@ bool PatrolActorPackageData::BuildReferenceArray(RefHandle ahCurrentReference,
 }
 }   // namespace ns_PatrolActorPackageData_BuildReferenceArray
 
-// @f4 0x140f58640
-namespace ns_lambda_f0dfc6ba_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+// @f4 0x140f582a0
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_PatrolActorPackageData_StartAtNearestPoint {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+class TESForm;
+class ExtraDataList;
+struct HandleBase {
+  virtual ~HandleBase();
+  virtual void deleteThis();
+  long refs;
+  void release() {
+    if (!(_InterlockedDecrement(&refs) & 0x3ff))
+      deleteThis();
+  }
+};
+class TESObjectREFR {
+public:
+  char form[0x20];
+  HandleBase handle;
+  char objectData[0xa0];
+  NiPoint3 position;
+  char referenceData[0x24];
+  ExtraDataList *extra;
+};
+struct ObjectPtr {
+  TESObjectREFR *ptr;
+  ObjectPtr() : ptr(0) {}
+  void release() {
+    if (ptr)
+      ptr->handle.release();
+  }
+  void operator=(const ObjectPtr &rhs) {
+    TESObjectREFR *incoming = rhs.ptr;
+    if (ptr != incoming) {
+      TESObjectREFR *old = ptr;
+      if (incoming)
+        _InterlockedIncrement(&incoming->handle.refs);
+      ptr = rhs.ptr;
+      if (old)
+        old->handle.release();
+    }
+  }
+};
+struct ScopedObjectPtr : ObjectPtr {
+  ~ScopedObjectPtr() { release(); }
+};
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
+extern unsigned BSUntypedPointerHandle_21_5_hNull;
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(unsigned &, ObjectPtr &);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(RefHandle &, ObjectPtr &);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(unsigned &, ObjectPtr &);
+TESForm *TESObjectREFR_GetSpace(TESObjectREFR *);
+bool ExtraDataList_GetPatrolRefCanBeUsedBy(ExtraDataList *, TESObjectREFR *);
+struct PatrolActorPackageData {
+  void StartAtNearestPoint(const NiPoint3 &aActorPos, bool abRepeatable,
+                           bool abWaitForOccupiedPoints);
+  void *vtable;  // ActorPackageData base
+  int eState;
+  float fCurrentTimeAtReference;
+  unsigned hActor;
+  unsigned *References;  // BSTArray data
+  unsigned uiReferencesCapacity;
+  unsigned uiReferencesPad;
+  unsigned uiReferencesSize;
+  unsigned uiReferencesPad2;
+  unsigned iLoopAroundIndex;
+  bool bCircularArray, bPatrolDirection;
+  unsigned iCurrentReference;
+};
+bool PatrolActorPackageData_SetCurrentReference(PatrolActorPackageData *, unsigned, bool);
+// Stand-in for a compiled-out trace condition: the game still reserves and
+// zeroes the flag word of a conditional temporary at function entry.
+static inline bool TraceEnabled() { return false; }
+// src: PC_PDB_2019 0x140f582a0
+void PatrolActorPackageData::StartAtNearestPoint(const NiPoint3 &aActorPos,
+                                                 bool abRepeatable,
+                                                 bool abWaitForOccupiedPoints) {
+  if (TraceEnabled() && ScopedObjectPtr().ptr) {
+  }
+  ObjectPtr spactor;
+  BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spactor);
+  if (!spactor.ptr)
+    return;
+  int iCount = uiReferencesSize;
+  TESForm *pActorSpace = TESObjectREFR_GetSpace(spactor.ptr);
+  unsigned hRef =
+      *(uiReferencesSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
+  ObjectPtr spsegmentEndRef;
+  BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hRef, spsegmentEndRef);
+  if (spsegmentEndRef.ptr) {
+    const NiPoint3 &point = spsegmentEndRef.ptr->position;
+    float nearest = FLT_MAX;
 
-bool lambda_f0dfc6ba_operator_call(unsigned int* apValue, void** appObject)
+    unsigned best = 0;
+    bool bestForward = true, found = false;
+    for (int i = 0; i < iCount; ++i) {
+      unsigned iPrevious = iCurrentReference;
+      bool bPreviousDirection = bPatrolDirection;
+      TESObjectREFR *previous = spsegmentEndRef.ptr;
+      unsigned iNext = iCurrentReference;
+      if (bPatrolDirection) {
+        if (++iNext == uiReferencesSize) {
+          if (abRepeatable) {
+            if (bCircularArray)
+              iNext = iLoopAroundIndex;
+            else {
+              iNext = uiReferencesSize == 1 ? 0 : iNext - 2;
+              bPatrolDirection = false;
+            }
+          } else
+            iNext = iCurrentReference;
+        }
+      } else if (--iNext == ~0u) {
+        if (abRepeatable) {
+          if (!bCircularArray) {
+            iNext = uiReferencesSize == 1 ? 0 : 1;
+            bPatrolDirection = true;
+          }
+        } else
+          iNext = 0;
+      }
+      iCurrentReference = iNext;
+      unsigned nextHandle =
+          *(uiReferencesSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
+      ObjectPtr spnewRef;
+      BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(nextHandle, spnewRef);
+      ExtraDataList *extra = spnewRef.ptr ? spnewRef.ptr->extra : 0;
+      if (!spnewRef.ptr || ExtraDataList_GetPatrolRefCanBeUsedBy(extra, spactor.ptr)) {
+        {
+          unsigned selected =
+              *(uiReferencesSize ? &References[iCurrentReference] : &BSUntypedPointerHandle_21_5_hNull);
+          ObjectPtr replacement;
+          BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(selected, replacement);
+          spsegmentEndRef = replacement;
+          replacement.release();
+        }
+        if (!spsegmentEndRef.ptr) {
+          spnewRef.release();
+          break;
+        }
+        if (pActorSpace == TESObjectREFR_GetSpace(previous)) {
+          float x = point.x - aActorPos.x, y = point.y - aActorPos.y;
+          float distance = x * x + y * y;
+          if (!(distance >= nearest)) {
+            nearest = distance;
+            best = iPrevious;
+            bestForward = bPreviousDirection;
+            found = true;
+          }
+        }
+      }
+      spnewRef.release();
+    }
+    if (found) {
+      PatrolActorPackageData_SetCurrentReference(this, best, abWaitForOccupiedPoints);
+      bPatrolDirection = bestForward;
+    }
+    bPatrolDirection = true;
+    spsegmentEndRef.release();
+  }
+  spactor.ptr->handle.release();
+}
+}   // namespace ns_PatrolActorPackageData_StartAtNearestPoint
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+
+// @f4 0x140f58640
+namespace ns_PatrolPackage_lambda_f0dfc6ba_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
+
+bool PatrolPackage_lambda_f0dfc6ba_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f0dfc6ba_operator_call
+}   // namespace ns_PatrolPackage_lambda_f0dfc6ba_operator_call
 
 // @f4 0x140f586c0
-namespace ns_lambda_84e7187a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PatrolPackage_lambda_84e7187a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_84e7187a_operator_call(unsigned int* apValue, void** appObject)
+bool PatrolPackage_lambda_84e7187a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_84e7187a_operator_call
+}   // namespace ns_PatrolPackage_lambda_84e7187a_operator_call
 
 // @f4 0x140f58750
-namespace ns_lambda_1ed5d831_operator_call {
+namespace ns_PatrolPackage_lambda_1ed5d831_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1ed5d831_operator_call(void*, void** handle)
+bool PatrolPackage_lambda_1ed5d831_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1ed5d831_operator_call
+}   // namespace ns_PatrolPackage_lambda_1ed5d831_operator_call
 
 // @f4 0x140f58770
-namespace ns_lambda_1ed5d831_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_PatrolPackage_lambda_1ed5d831_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_1ed5d831_helper_func_cdecl(void* entry)
+bool PatrolPackage_lambda_1ed5d831_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1ed5d831_helper_func_cdecl
+}   // namespace ns_PatrolPackage_lambda_1ed5d831_helper_func_cdecl
 
 // @f4 0x140f587c0
-namespace ns_lambda_11577cf9_operator_call {
+namespace ns_PatrolPackage_lambda_11577cf9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1082,27 +1251,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_11577cf9_operator_call(void* context, Entry** item)
+bool PatrolPackage_lambda_11577cf9_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_11577cf9_operator_call
+}   // namespace ns_PatrolPackage_lambda_11577cf9_operator_call
 
 // @f4 0x140f58810
-namespace ns_lambda_11577cf9_helper_func_cdecl {
+namespace ns_PatrolPackage_lambda_11577cf9_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1110,23 +1279,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_11577cf9_helper_func_cdecl(ManagedObject* const& object)
+bool PatrolPackage_lambda_11577cf9_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_11577cf9_helper_func_cdecl
+}   // namespace ns_PatrolPackage_lambda_11577cf9_helper_func_cdecl
 
 // @f4 0x140f58870
 namespace ns_PatrolActorPackageData_scalar_deleting_dtor {
@@ -1196,37 +1365,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PatrolPackage
 
 // @f4 0x142ab2100
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage
 
 // @f4 0x142ab2110
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage
 
 // @f4 0x142ab2120
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage
 
 // @f4 0x142ab2130
 namespace ns_init_DEG_15_PatrolPackage {
@@ -1254,11 +1423,11 @@ void init_DEG_1_PatrolPackage()
 // @f4 0x142ab2170
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage {
 extern unsigned char EmptyIdentifierSC_PatrolPackage[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PatrolPackage, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PatrolPackage, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PatrolPackage
 
@@ -1375,28 +1544,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PatrolPackage
 
 // @f4 0x142be6960
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PatrolPackage
 
 // @f4 0x142be6970
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PatrolPackage
 
 // @f4 0x142be6980
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PatrolPackage_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PatrolPackage

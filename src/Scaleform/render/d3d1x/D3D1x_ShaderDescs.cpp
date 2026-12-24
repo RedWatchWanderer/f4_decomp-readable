@@ -982,7 +982,7 @@ bool Scaleform_Render_D3D1x_ShaderDesc_IsShaderVersionSupported(int32_t kind)
 // @f4 0x142343d50
 namespace ns_find_error_text {
 extern const char pcre_error_texts[];
-extern const char string_2567[];
+extern const char str_Error_text_not_found_please_report[];
 
 // src: PC_PDB_2019 0x142343d50
 static inline void Help_1(int8_t& ch, const char*& p)
@@ -990,7 +990,7 @@ static inline void Help_1(int8_t& ch, const char*& p)
     ch = *p++;
 }
 
-const char* find_error_text_2(int errorCode)
+const char* find_error_text(int errorCode)
 {
     const char* p = pcre_error_texts;
     for (; errorCode > 0; --errorCode)
@@ -1006,7 +1006,7 @@ const char* find_error_text_2(int errorCode)
         } while (ch != '\0');
         if (*p == '\0')
         {
-            return string_2567;
+            return str_Error_text_not_found_please_report;
         }
     }
     return p;
@@ -1017,10 +1017,10 @@ const char* find_error_text_2(int errorCode)
 namespace ns_expand_workspace {
 typedef uint64_t vfunc_t(...);
 
-extern uint8_t * pcre_malloc_2;
-extern uint8_t * pcre_free_2;
+extern uint8_t * pcre_malloc;
+extern uint8_t * pcre_free;
 
-uint32_t expand_workspace_2(int64_t a1)
+uint32_t expand_workspace(int64_t a1)
 {
     int v1;
     int64_t v2;
@@ -1032,14 +1032,14 @@ uint32_t expand_workspace_2(int64_t a1)
         w_v3.v = 0x64000;
     }
     if ((v1 < 0x64000) && (100 <= w_v3.v - v1)) {
-        v2 = ((int64_t (*)(int64_t))((vfunc_t *)pcre_malloc_2))((int64_t)w_v3.v);
+        v2 = ((int64_t (*)(int64_t))((vfunc_t *)pcre_malloc))((int64_t)w_v3.v);
         if (v2 == 0) {
             return 0x15;
         }
         memcpy((void *)(v2),(const void *)(*(uint64_t *)(a1 + 0x20)),(int64_t)*(int *)(a1 + 0x60));
         *(int64_t *)(a1 + 0x48) = *(int64_t *)(a1 + 0x48) + (v2 - *(int64_t *)(a1 + 0x20));
         if (0x1000 < *(int *)(a1 + 0x60)) {
-            ((void (*)(int64_t))((vfunc_t *)pcre_free_2))(*(int64_t *)(a1 + 0x20));
+            ((void (*)(int64_t))((vfunc_t *)pcre_free))(*(int64_t *)(a1 + 0x20));
         }
         *(int64_t *)(a1 + 0x20) = v2;
         *(int *)(a1 + 0x60) = w_v3.v;

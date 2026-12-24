@@ -30,11 +30,11 @@ uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *argument1)
 
 // @f4 0x14018b4f0
 namespace ns_BGSDirectionalAmbientLightingColors_Load {
-void TESFile_GetChunkData_void_u_int(void*, void*, int);
+void TESFile_GetChunkData_uint(void*, void*, int);
 
 void BGSDirectionalAmbientLightingColors_Load(void* apArg1, void* apArg2)
 {
-    TESFile_GetChunkData_void_u_int(apArg2, apArg1, 0x20);
+    TESFile_GetChunkData_uint(apArg2, apArg1, 0x20);
 }
 }   // namespace ns_BGSDirectionalAmbientLightingColors_Load
 

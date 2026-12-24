@@ -9,40 +9,40 @@
 // @f4 0x141c257b0
 namespace ns_NiFloatExtraDataController_CreateClone {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* NiFloatExtraDataController_vftable[];
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiExtraDataController_ctor_void(void* mem);
+void NiExtraDataController_ctor(void* mem);
 void NiExtraDataController_CopyMembers(void* self, void* prop, void* arg);
 }
 
-struct _141c257b0_Tls {
+struct Tls {
     uint32_t prev;
-    _141c257b0_Tls(uint32_t v) : prev(etMemContextS_2) {
-        etMemContextS_2 = v;
+    Tls(uint32_t v) : prev(etMemContextS) {
+        etMemContextS = v;
     }
-    ~_141c257b0_Tls() {
-        etMemContextS_2 = prev;
+    ~Tls() {
+        etMemContextS = prev;
     }
 };
 
-struct _141c257b0_Obj {
+struct Obj {
     void* vtbl;
 };
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
 void* CreateGuardedProperty(void* self, void* arg) {
-    _141c257b0_Tls guard(0x74);
+    Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    _141c257b0_Obj* obj = (_141c257b0_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    Obj* obj = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x60, 0, false);
     if (obj) {
-        NiExtraDataController_ctor_void(obj);
+        NiExtraDataController_ctor(obj);
         obj->vtbl = NiFloatExtraDataController_vftable;
     } else {
         obj = 0;
@@ -114,17 +114,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* NiFloatExtraDataController_vftable[];
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiExtraDataController_ctor_void(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" void NiExtraDataController_ctor(void* obj);
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoTag {
     uint32_t prev;
     AutoTag(uint32_t v) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
     ~AutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -146,7 +146,7 @@ void* Create_NiFloatExtraDataController()
     AutoTag guard(0x74);
     CreatedObj* obj = (CreatedObj*)MemoryManager_Allocate(GetMemMgr(), 0x60, 0, false);
     if (obj) {
-        NiExtraDataController_ctor_void(obj);
+        NiExtraDataController_ctor(obj);
         obj->vtbl = NiFloatExtraDataController_vftable;
         return obj;
     }
@@ -387,7 +387,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
-void NiBlendFloatInterpolator_ctor_bool_float_u_char(void* slot, uint8_t flag, float value, uint8_t extra);
+void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
 void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
 {
@@ -396,31 +396,31 @@ void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t i
 
     void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     if (slot != NULL)
-        NiBlendFloatInterpolator_ctor_bool_float_u_char(slot, flag, value, extra);
+        NiBlendFloatInterpolator_ctor_bool(slot, flag, value, extra);
 }
 }   // namespace ns_NiFloatExtraDataController_CreateBlendInterpolator
 
 // @f4 0x141c25ba0
-namespace ns_NiFloatExtraDataController_ctor_void {
+namespace ns_NiFloatExtraDataController_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const NiFloatExtraDataController_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiFloatExtraDataController_ctor_void();
+    CombatInventoryItem* NiFloatExtraDataController_ctor();
 };
 // Base class constructor.
-void NiExtraDataController_ctor_void(CombatInventoryItem* item);
+void NiExtraDataController_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_void()
+CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
 {
-    NiExtraDataController_ctor_void(this);
+    NiExtraDataController_ctor(this);
     vftable = NiFloatExtraDataController_vftable;
     return this;
 }
-}   // namespace ns_NiFloatExtraDataController_ctor_void
+}   // namespace ns_NiFloatExtraDataController_ctor
 
 // @f4 0x141c25bd0
 namespace ns_NiFloatExtraDataController_InterpolatorIsCorrectType {

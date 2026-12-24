@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x14189f7a0
-namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_hkbStateMachine {
+namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray {
 struct TransitionInfo {
     int32_t iFromEventId;
     int32_t iFromEventId2;
@@ -69,7 +69,7 @@ void hkbStateMachine::updateTransitionIntervalsForTime(
         }
     }
 }
-}   // namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_hkbStateMachine
+}   // namespace ns_hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray
 
 // @f4 0x14189fe40
 namespace ns_hkbStateMachine_allowDelayedAbuttedTransition {

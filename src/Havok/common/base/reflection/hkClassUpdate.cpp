@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141943830
-namespace ns_hkClass_updateMetadataInplace_hkClassUpdate {
+namespace ns_hkClass_updateMetadataInplace_hkPointerMap {
 void walkMembers(void*, void*, int, void (*)());
 void updatePointerCharToCString();
 void updateClassVersion1Inplace_hkClassUpdate(void*, void*, int);
@@ -31,17 +31,17 @@ void hkClass_updateMetadataInplace(void* apArg1, void* apArg2, int apArg3)
         walkMembers(apArg1, apArg2, 8, updateEnumSizeAndTypeZero);
     }
 }
-}   // namespace ns_hkClass_updateMetadataInplace_hkClassUpdate
+}   // namespace ns_hkClass_updateMetadataInplace_hkPointerMap
 
 // @f4 0x1419438b0
 namespace ns_walkMembers {
 typedef void (*Callback1V)(uint64_t);
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
-extern uint64_t hkClass_getParent_hkClass_2(uint64_t);
+extern uint64_t hkClass_getParent_2(uint64_t);
 extern uint64_t hkClass_getDeclaredMember(uint64_t, uint32_t);
 extern uint64_t hkClass_getNumDeclaredMembers(uint64_t);
-extern uint64_t hkMapBase_getWithDefault_u_int64_u_int64(uint64_t, uint64_t, uint64_t);
-extern void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(uint64_t, uint64_t, uint64_t, uint64_t);
+extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
+extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 extern uint64_t hkClassMember_getClass(uint64_t);
 
 void walkMembers(uint64_t argument1,uint64_t argument2,uint32_t argument3,Callback1V argument4)
@@ -52,10 +52,10 @@ void walkMembers(uint64_t argument1,uint64_t argument2,uint32_t argument3,Callba
   int64_t value4;
   int value5;
 
-  value1 = (uint32_t)hkMapBase_getWithDefault_u_int64_u_int64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
+  value1 = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
   if ((argument3 & value1) == 0) {
     do {
-      hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64((uint64_t)(argument2), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1), (uint64_t)((int64_t)(int)(value1 | argument3)));
+      hkMapBase_insert_uint64((uint64_t)(argument2), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1), (uint64_t)((int64_t)(int)(value1 | argument3)));
       value5 = 0;
       value2 = (int)hkClass_getNumDeclaredMembers((uint64_t)(argument1));
       if (0 < value2) {
@@ -70,12 +70,12 @@ void walkMembers(uint64_t argument1,uint64_t argument2,uint32_t argument3,Callba
           value2 = (int)hkClass_getNumDeclaredMembers((uint64_t)(argument1));
         } while (value5 < value2);
       }
-      value4 = hkClass_getParent_hkClass_2((uint64_t)(argument1));
+      value4 = hkClass_getParent_2((uint64_t)(argument1));
       if (value4 == 0) {
         return;
       }
-      argument1 = hkClass_getParent_hkClass_2((uint64_t)(argument1));
-      value1 = (uint32_t)hkMapBase_getWithDefault_u_int64_u_int64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
+      argument1 = hkClass_getParent_2((uint64_t)(argument1));
+      value1 = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
     } while ((argument3 & value1) == 0);
   }
   return;
@@ -103,13 +103,13 @@ namespace ns_updateClassVersion1Inplace {
 
 extern "C" char hkContainerHeapAllocator_s_alloc[];             // hkContainerHeapAllocator::s_alloc
 extern const class hkClass hkClassVersion1Class;    // hkClass::staticClass()
-extern "C" const char string_1612[];       // string_1612
-extern "C" const char string_1567[];       // string_1567
+extern "C" const char str_hasVtable[];       // str_hasVtable
+extern "C" const char str_numImplementedInterfaces[];       // str_numImplementedInterfaces
 
-extern "C" hkUint64 hkMapBase_getWithDefault_u_int64_u_int64(const void* map, hkUint64 key, hkUint64 defaultValue);
-extern "C" void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void* map, void* allocator, hkUint64 key, hkUint64 value);
+extern "C" hkUint64 hkMapBase_getWithDefault_uint64(const void* map, hkUint64 key, hkUint64 defaultValue);
+extern "C" void hkMapBase_insert_uint64(void* map, void* allocator, hkUint64 key, hkUint64 value);
 extern "C" const hkClassMember* hkClass_getMemberByName(const hkClass* cls, const char* name);
-extern "C" const hkClass* hkClass_getParent_hkClass_2(const hkClass* cls);
+extern "C" const hkClass* hkClass_getParent_2(const hkClass* cls);
 extern "C" int hkClass_getNumDeclaredMembers(const hkClass* cls);
 extern "C" const hkClassMember& hkClass_getDeclaredMember(const hkClass* cls, int index);
 extern "C" void* hkClassMember_getStructClass(const hkClassMember* member);
@@ -118,26 +118,26 @@ namespace
 {
 void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromClass)
 {
-    int status = (int)hkMapBase_getWithDefault_u_int64_u_int64(updateFlagFromClass, (hkUint64)classInOut, 0);
+    int status = (int)hkMapBase_getWithDefault_uint64(updateFlagFromClass, (hkUint64)classInOut, 0);
     if ((status & 1) != 0)
         return;
 
     do
     {
-        hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(updateFlagFromClass, hkContainerHeapAllocator_s_alloc, (hkUint64)classInOut, (hkUint64)(hkLong)status | 1);
+        hkMapBase_insert_uint64(updateFlagFromClass, hkContainerHeapAllocator_s_alloc, (hkUint64)classInOut, (hkUint64)(hkLong)status | 1);
 
-        int offset = hkClass_getMemberByName(&hkClassVersion1Class, string_1612)->getOffset();
+        int offset = hkClass_getMemberByName(&hkClassVersion1Class, str_hasVtable)->getOffset();
 
         const hkClass* cur = classInOut;
-        while (hkClass_getParent_hkClass_2(cur))
+        while (hkClass_getParent_2(cur))
         {
             *(void**)((char*)cur + offset) = 0;
-            cur = hkClass_getParent_hkClass_2(cur);
+            cur = hkClass_getParent_2(cur);
         }
 
         if (*(const char*)((const char*)cur + offset))
         {
-            int ifaceOffset = hkClass_getMemberByName(&hkClassVersion1Class, string_1567)->getOffset();
+            int ifaceOffset = hkClass_getMemberByName(&hkClassVersion1Class, str_numImplementedInterfaces)->getOffset();
             ++*(int*)((char*)cur + ifaceOffset);
         }
         *(void**)((char*)cur + offset) = 0;
@@ -149,11 +149,11 @@ void updateClassVersion1Inplace(const hkClass* classInOut, void* updateFlagFromC
                 updateClassVersion1Inplace((const hkClass*)hkClassMember_getStructClass(&member), updateFlagFromClass);
         }
 
-        if (hkClass_getParent_hkClass_2(classInOut) == 0)
+        if (hkClass_getParent_2(classInOut) == 0)
             break;
 
-        classInOut = hkClass_getParent_hkClass_2(classInOut);
-        status = (int)hkMapBase_getWithDefault_u_int64_u_int64(updateFlagFromClass, (hkUint64)classInOut, 0);
+        classInOut = hkClass_getParent_2(classInOut);
+        status = (int)hkMapBase_getWithDefault_uint64(updateFlagFromClass, (hkUint64)classInOut, 0);
     } while ((status & 1) == 0);
 }
 }
@@ -164,11 +164,11 @@ namespace ns_updateConstraintInstance300 {
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern uint8_t hkClassMemberClass_2[];
 extern uint64_t hkClass_getName(uint64_t);
-extern uint64_t hkClass_getMember_hkClass(uint64_t, uint64_t);
+extern uint64_t hkClass_getMember(uint64_t, uint64_t);
 extern uint64_t hkClass_getDeclaredMember(uint64_t, uint64_t);
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
-extern uint64_t hkMapBase_getWithDefault_u_int64_u_int64(uint64_t, uint64_t, uint64_t);
-extern void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(uint64_t, uint64_t, uint64_t, uint64_t);
+extern uint64_t hkMapBase_getWithDefault_uint64(uint64_t, uint64_t, uint64_t);
+extern void hkMapBase_insert_uint64(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void updateConstraintInstance300(uint64_t argument1,uint64_t argument2)
 {
@@ -178,14 +178,14 @@ void updateConstraintInstance300(uint64_t argument1,uint64_t argument2)
   uint32_t value4;
   int value5;
 
-  value4 = (uint32_t)hkMapBase_getWithDefault_u_int64_u_int64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
+  value4 = (uint32_t)hkMapBase_getWithDefault_uint64((uint64_t)(argument2), (uint64_t)(argument1), (uint64_t)(0));
   if ((value4 & 4) == 0) {
-    hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64((uint64_t)(argument2), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1), (uint64_t)((int64_t)(int)value4 | 4));
+    hkMapBase_insert_uint64((uint64_t)(argument2), (uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1), (uint64_t)((int64_t)(int)value4 | 4));
     value1 = hkClass_getName((uint64_t)(argument1));
     value5 = (int)hkString_strCmp((uint64_t)(value1), (uint64_t)("hkpConstraintInstance"));
     if (value5 == 0) {
       value2 = hkClass_getDeclaredMember((uint64_t)(argument1), (uint64_t)(2));
-      value3 = hkClass_getMember_hkClass((uint64_t)(hkClassMemberClass_2), (uint64_t)(4));
+      value3 = hkClass_getMember((uint64_t)(hkClassMemberClass_2), (uint64_t)(4));
       *(uint8_t *)((uint64_t)*(uint16_t *)(value3 + 0x1e) + value2) = 0x19;
     }
   }

@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141f94670
-namespace ns_hknpTyremarkPoint_ctor_void {
+namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo {
 // src: PC_PDB_2019 0x141f94670
 //
 // hknpTyremarkPoint::hknpTyremarkPoint: a tyremark point starts at the origin on
@@ -35,7 +35,7 @@ hknpTyremarkPoint::hknpTyremarkPoint()
 	m_pointLeft.m_quad = _mm_setzero_ps();
 	m_pointRight.m_quad = _mm_setzero_ps();
 }
-}   // namespace ns_hknpTyremarkPoint_ctor_void
+}   // namespace ns_hknpTyremarkPoint_ctor_hknpTyremarksInfo
 
 // @f4 0x141f94690
 namespace ns_hknpTyremarkPoint_getTyremarkStrength {
@@ -59,7 +59,7 @@ float MovementParameters::hknpTyremarkPoint_getTyremarkStrength() {
 }   // namespace ns_hknpTyremarkPoint_getTyremarkStrength
 
 // @f4 0x141f946a0
-namespace ns_hknpTyremarksWheel_ctor_void {
+namespace ns_hknpTyremarksWheel_ctor_hknpTyremarksInfo {
 // hknpTyremarksWheel: refcounted tyre-mark container.  src: PC_PDB_2019 0x141f946a0
 struct Wheel {
     void* volatile vptr;             // +0x00
@@ -73,7 +73,7 @@ struct Wheel {
 extern unsigned char hknpTyremarksWheel_vftable[];
 
 // src: PC_PDB_2019 0x141f946a0
-Wheel* hknpTyremarksWheel_ctor_void(Wheel* self)
+Wheel* hknpTyremarksWheel_ctor_hknpTyremarksInfo(Wheel* self)
 {
     self->refCount = 0xffff0001;
     self->vptr = hknpTyremarksWheel_vftable;
@@ -83,7 +83,7 @@ Wheel* hknpTyremarksWheel_ctor_void(Wheel* self)
     self->size = 0;
     return self;
 }
-}   // namespace ns_hknpTyremarksWheel_ctor_void
+}   // namespace ns_hknpTyremarksWheel_ctor_hknpTyremarksInfo
 
 // @f4 0x141f946d0
 namespace ns_hknpTyremarksWheel_setNumPoints {
@@ -113,7 +113,7 @@ public:
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-extern "C" void hknpTyremarkPoint_ctor_void(hknpTyremarkPoint* point);
+extern "C" void hknpTyremarkPoint_ctor_hknpTyremarksInfo(hknpTyremarkPoint* point);
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* array, int elementSize);
 
 void hknpTyremarksWheel::setNumPoints(int num_points)
@@ -128,7 +128,7 @@ void hknpTyremarksWheel::setNumPoints(int num_points)
     do
     {
         hknpTyremarkPoint tyrePoint;
-        hknpTyremarkPoint_ctor_void(&tyrePoint);
+        hknpTyremarkPoint_ctor_hknpTyremarksInfo(&tyrePoint);
 
         if (arr->size == (arr->capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, sizeof(hknpTyremarkPoint));
@@ -460,3 +460,118 @@ struct hknpVehicleInstance:hkReferencedObject {unsigned __int64 field10;hknpBody
 const hknpMotion& hknpVehicleInstance::getChassisMotion() const {return world->getMotion(world->getBody(chassisId).motionId);}
 }   // namespace ns_hknpVehicleInstance_getChassisMotion
 #pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141f95060
+namespace ns_hknpVehicleInstance_getChassisTransform {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x18];
+    int m18; // +0x18
+    uint8_t pad1c[0x4];
+    Object2* m20; // +0x20
+};
+
+struct Object2
+{
+    uint8_t pad0[0x20];
+    void* m20; // +0x20
+    uint8_t pad28[0x668];
+    unsigned char m690; // +0x690
+};
+
+void hknpThreadSafetyCheck_acquireReadAccess(void*);
+void hknpThreadSafetyCheck_releaseReadAccess(void*);
+
+void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
+{
+    Object2* value = apArg1->m20;
+    __int64 value2 = (__int64)apArg1->m18;
+    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m20->m690);
+    void* value3 = (uint8_t*)value->m20 + (value2 * 144);
+    hknpThreadSafetyCheck_releaseReadAccess(&value->m690);
+    return value3;
+}
+}   // namespace ns_hknpVehicleInstance_getChassisTransform
+
+// @f4 0x141f950c0
+namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack {
+// addr: 0x1418a60a0
+// src: reasoned from Havok hkArray pushBack of a 32-byte element
+
+struct Entry
+{
+    __m128 unk00;
+    __m128 unk10;
+};
+
+struct EntryArray
+{
+    Entry* data;
+    int32_t size;
+    uint32_t capacity;
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc[];
+void hkArrayUtil_reserveMore(void*, void*, int);
+
+void hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack(EntryArray* array, const Entry* entry)
+{
+    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
+
+    Entry* slot = array->data + array->size;
+    if (slot != 0)
+    {
+        slot->unk00 = entry->unk00;
+        slot->unk10 = entry->unk10;
+    }
+
+    ++array->size;
+}
+}   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack
+
+// @f4 0x141f95120
+namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_setSize {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+struct LocalAlloc {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+struct Elem {
+    uint8_t unk00[8];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <typename T, typename Alloc>
+class hkArray : public hkArrayBase<T> {
+public:
+    void setSize(int n);
+};
+
+// src: PC_PDB_2019 0x141f95120
+template <>
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    m_size = n;
+}
+}   // namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_setSize

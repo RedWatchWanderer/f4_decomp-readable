@@ -171,7 +171,7 @@ extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);
 extern float BSRandom_Float(float, float);
 extern void TaskQueueInterface_QueueAttackedBy(TaskQueueInterface *, Actor &, Actor &, const void *,
                           void *) throw(); // Q14: nonthrowing engine call
-extern void TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(TESObjectREFR *, MagicItem *, TESObjectREFR *,
+extern void TESObjectREFR_QuickRelease_MagicItem(TESObjectREFR *, MagicItem *, TESObjectREFR *,
                           void *) throw(); // Q14: nonthrowing engine call
 
 static __forceinline Actor *AsActor(TESObjectREFR *ref) throw() {
@@ -218,7 +218,7 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
     if (spshooter && target && pPoison) {
       if (GetTotalDamage() <= 0 && !pSpell && AsActor(spshooter))
         TaskQueueInterface_QueueAttackedBy(TaskQueueInterface_pInstance, *target, *AsActor(spshooter), 0, 0);
-      TESObjectREFR_QuickRelease_MagicItem_TESObjectREFR_TESBoundObject(spshooter, pPoison, arCData.pCollidee, 0);
+      TESObjectREFR_QuickRelease_MagicItem(spshooter, pPoison, arCData.pCollidee, 0);
     }
     if (!impact.eResultOverride && eImpactResult <= 2)
       eImpactResult =

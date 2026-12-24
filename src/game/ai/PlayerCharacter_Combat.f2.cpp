@@ -1,10 +1,412 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <math.h>
 #include <xmmintrin.h>
-#include "Setting.h"
+#include <intrin.h>
 #include "NiPoint3.h"
+#include "Setting.h"
+
+// @f4 0x140efc210
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_PlayerCharacter_UpdateGunBlocked {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+    float w;
+};
+
+class PlayerCharacter;
+class NiCamera;
+
+class HandleRefObject {
+public:
+    virtual void slot0();
+    virtual void DeleteThis();
+    unsigned refCount;
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long *>(&refCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+class TESObjectREFR {
+public:
+    char pad[0x20];
+    HandleRefObject refObj;
+    char pad2[0xd0 - 0x20 - sizeof(HandleRefObject)];
+    NiPoint3 location;
+};
+
+extern void Actor_GetAimVector(PlayerCharacter const *self, class NiPoint3 & arAimVector);
+extern void NiCamera_ViewPointToRay(NiCamera const *self, float fVx, float fVy, class NiPoint3 & kOrigin, class NiPoint3 & kDir);
+extern float CalculatePickHitFraction(class NiPoint3 const & arLocation, class NiPoint3 const & arVector, bool abProjectileLOS);
+extern bool Actor_IsPointInAimCone(PlayerCharacter const *self, class NiPoint3 const & arPoint, float afFOV);
+extern float TESObjectREFR_GetDistanceSqFromReference(PlayerCharacter const *self, TESObjectREFR const * apRef, bool abDisabled, bool abSameSpace, bool abDiffZHeight);
+extern bool Actor_ChangeGunState(PlayerCharacter *self, int aeGunState);
+extern void PlayCoverSound(bool abEnteringCover);
+
+struct SmartPtr;
+__declspec(noalias) bool ResolveHandle(const unsigned *, SmartPtr &);
+struct SmartPtr {
+    TESObjectREFR *p;
+    __forceinline SmartPtr(const unsigned *ahHandle) : p(0) { ResolveHandle(ahHandle, *this); }
+};
+
+struct CamHolder {
+    char pad[0x140];
+    NiCamera *camera;
+};
+extern CamHolder *Main_spWorldRoot;
+struct Flag40 {
+    char pad[0x40];
+    int value;
+};
+extern Flag40 *BSTSingletonSDMBase_pinstanceS_VATS;
+struct DialogueData {
+    char pad[0x14];
+    unsigned handle;
+    char pad2[0x4c - 0x18];
+    bool active;
+};
+extern DialogueData *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern float fPlayerCoverGunBlockedDistance_uValue_str;
+extern float real_3f800000;
+extern float fPlayerDialogueGunDownAimConeAngle_uValue_str;
+extern float DEG_1_PlayerCharacter_Combat;
+extern const float fPlayerDialogueGunDownDistance_uValue_str;
+extern float fPlayerCoverGunDownDelayTime_uValue_str;
+extern float fPlayerCoverGunUpDelayTime_uValue_str;
+
+struct PlayerCoverData {
+    NiPoint3 coverLocation;
+    NiPoint3 peekLocation;
+    float peekTimer;
+    float updateTimer;
+    float blockedTimer;
+    int peekState;
+    bool gunBlocked;
+};
+
+class GraphHolder {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16();
+    virtual bool GetVar(unsigned id, bool *out);
+};
+
+struct ActorStateFlags2 {
+    unsigned int bReanimating : 1;
+    unsigned int nWeaponState : 3;
+    unsigned int bWantBlocking : 1;
+    unsigned int bFlightBlocked : 1;
+    unsigned int nRecoil : 2;
+    unsigned int bAllowFlying : 1;
+    unsigned int bStaggered : 1;
+    unsigned int bInWrongProcessLevel : 1;
+    unsigned int nStance : 3;
+    unsigned int nGunState : 4;
+    unsigned int nInteractingState : 2;
+    unsigned int bHeadTrackRotation : 1;
+    unsigned int bInSyncAnim : 1;
+};
+
+class PlayerCharacter {
+public:
+    virtual void slot000();
+    virtual void slot001();
+    virtual void slot002();
+    virtual void slot003();
+    virtual void slot004();
+    virtual void slot005();
+    virtual void slot006();
+    virtual void slot007();
+    virtual void slot008();
+    virtual void slot009();
+    virtual void slot010();
+    virtual void slot011();
+    virtual void slot012();
+    virtual void slot013();
+    virtual void slot014();
+    virtual void slot015();
+    virtual void slot016();
+    virtual void slot017();
+    virtual void slot018();
+    virtual void slot019();
+    virtual void slot020();
+    virtual void slot021();
+    virtual void slot022();
+    virtual void slot023();
+    virtual void slot024();
+    virtual void slot025();
+    virtual void slot026();
+    virtual void slot027();
+    virtual void slot028();
+    virtual void slot029();
+    virtual void slot030();
+    virtual void slot031();
+    virtual void slot032();
+    virtual void slot033();
+    virtual void slot034();
+    virtual void slot035();
+    virtual void slot036();
+    virtual void slot037();
+    virtual void slot038();
+    virtual void slot039();
+    virtual void slot040();
+    virtual void slot041();
+    virtual void slot042();
+    virtual void slot043();
+    virtual void slot044();
+    virtual void slot045();
+    virtual void slot046();
+    virtual void slot047();
+    virtual void slot048();
+    virtual void slot049();
+    virtual void slot050();
+    virtual void slot051();
+    virtual void slot052();
+    virtual void slot053();
+    virtual void slot054();
+    virtual void slot055();
+    virtual void slot056();
+    virtual void slot057();
+    virtual void slot058();
+    virtual void slot059();
+    virtual void slot060();
+    virtual void slot061();
+    virtual void slot062();
+    virtual void slot063();
+    virtual void slot064();
+    virtual void slot065();
+    virtual void slot066();
+    virtual void slot067();
+    virtual void slot068();
+    virtual void slot069();
+    virtual void slot070();
+    virtual void slot071();
+    virtual void slot072();
+    virtual void slot073();
+    virtual void slot074();
+    virtual void slot075();
+    virtual void slot076();
+    virtual void slot077();
+    virtual void slot078();
+    virtual void slot079();
+    virtual void slot080();
+    virtual void slot081();
+    virtual void slot082();
+    virtual void slot083();
+    virtual void slot084();
+    virtual void slot085();
+    virtual void slot086();
+    virtual void slot087();
+    virtual void slot088();
+    virtual void slot089();
+    virtual void slot090();
+    virtual void slot091();
+    virtual void slot092();
+    virtual void slot093();
+    virtual void slot094();
+    virtual void slot095();
+    virtual void slot096();
+    virtual void slot097();
+    virtual void slot098();
+    virtual void slot099();
+    virtual void slot100();
+    virtual void slot101();
+    virtual void slot102();
+    virtual void slot103();
+    virtual void slot104();
+    virtual void slot105();
+    virtual void slot106();
+    virtual void slot107();
+    virtual void slot108();
+    virtual void slot109();
+    virtual void slot110();
+    virtual void slot111();
+    virtual void slot112();
+    virtual void slot113();
+    virtual void slot114();
+    virtual void slot115();
+    virtual void slot116();
+    virtual void slot117();
+    virtual void slot118();
+    virtual void slot119();
+    virtual void slot120();
+    virtual void slot121();
+    virtual void slot122();
+    virtual void slot123();
+    virtual void slot124();
+    virtual void slot125();
+    virtual void slot126();
+    virtual void slot127();
+    virtual void slot128();
+    virtual void slot129();
+    virtual void slot130();
+    virtual void slot131();
+    virtual void slot132();
+    virtual void slot133();
+    virtual void slot134();
+    virtual void slot135();
+    virtual void slot136();
+    virtual void slot137();
+    virtual void slot138();
+    virtual void slot139();
+    virtual void slot140();
+    virtual void slot141();
+    virtual void slot142();
+    virtual void slot143();
+    virtual void slot144();
+    virtual void slot145();
+    virtual void slot146();
+    virtual void slot147();
+    virtual void slot148();
+    virtual void slot149();
+    virtual void slot150();
+    virtual void slot151();
+    virtual void slot152();
+    virtual void slot153();
+    virtual void slot154();
+    virtual void slot155();
+    virtual void slot156();
+    virtual void slot157();
+    virtual void slot158();
+    virtual void slot159();
+    virtual void slot160();
+    virtual void slot161();
+    virtual void slot162();
+    virtual void slot163();
+    virtual void slot164();
+    virtual void slot165();
+    virtual void slot166();
+    virtual void slot167();
+    virtual void slot168();
+    virtual void slot169();
+    virtual void slot170();
+    virtual void slot171();
+    virtual void slot172();
+    virtual void slot173();
+    virtual void slot174();
+    virtual void slot175();
+    virtual void slot176();
+    virtual void slot177();
+    virtual void slot178();
+    virtual void slot179();
+    virtual void slot180();
+    virtual void slot181();
+    virtual void slot182();
+    virtual void slot183();
+    virtual void slot184();
+    virtual void slot185();
+    virtual void slot186();
+    virtual void slot187();
+    virtual void slot188();
+    virtual void slot189();
+    virtual void slot190();
+    virtual void slot191();
+    virtual void slot192();
+    virtual void slot193();
+    virtual void slot194();
+    virtual void slot195();
+    virtual void slot196();
+    virtual void slot197();
+    virtual void slot198();
+    virtual void slot199();
+    virtual void slot200();
+    virtual void slot201();
+    virtual void slot202();
+    virtual void slot203();
+    virtual void slot204();
+    virtual void slot205();
+    virtual void slot206();
+    virtual void slot207();
+    virtual void slot208();
+    virtual void slot209();
+    virtual void slot210();
+    virtual void slot211();
+    virtual void slot212();
+    virtual void slot213();
+    virtual void slot214();
+    virtual void slot215();
+    virtual void slot216();
+    virtual void slot217();
+    virtual void slot218();
+    virtual void slot219();
+    virtual void slot220();
+    virtual float Slot221();
+    char pad0[0x48 - 8];
+    GraphHolder holder;
+    char pad0b[0xd0 - 0x48 - sizeof(void*)];
+    NiPoint3A location;
+    char pad1[0x134 - 0xe0];
+    ActorStateFlags2 state2;
+    char pad2[0x698 - 0x138];
+    PlayerCoverData CoverData;
+    void UpdateGunBlocked(float afUpdateTime);
+    NiPoint3 GetCoverPos(float z) const;
+};
+extern PlayerCharacter *pPlayer_2;
+inline NiPoint3 PlayerCharacter::GetCoverPos(float z) const {
+        const NiPoint3 &s = CoverData.peekState ? CoverData.peekLocation : CoverData.coverLocation;
+        return NiPoint3(s.x, s.y, z - pPlayer_2->location.z + s.z);
+}
+
+__forceinline bool IsWithin(TESObjectREFR *ref, float r) {
+    return TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, ref, false, false, true) < r * r;
+}
+
+// src: PC_PDB_2019 0x140efc210
+void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
+    NiPoint3 location, vector;
+    float range = fPlayerCoverGunBlockedDistance_uValue_str;
+    if (BSTSingletonSDMBase_pinstanceS_VATS->value) {
+        Actor_GetAimVector(pPlayer_2, vector);
+        location = pPlayer_2->location;
+        location.z += pPlayer_2->Slot221();
+    } else {
+        NiCamera_ViewPointToRay(Main_spWorldRoot->camera, 0.0f, 0.0f, location, vector);
+        PlayerCharacter *pc = pPlayer_2;
+        location.z = pc->Slot221() + pc->location.z;
+    }
+    vector.x *= range;
+    vector.y *= range;
+    vector.z *= range;
+    location = CoverData.peekTimer >= 0.0f ? GetCoverPos(location.z)
+        : location;
+    bool bgunDown = !(CalculatePickHitFraction(location, vector, true) >= real_3f800000);
+    if (!bgunDown && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->active) {
+        unsigned hRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->handle;
+        SmartPtr spdialogueRef(&hRef);
+        TESObjectREFR *ref = spdialogueRef.p;
+        bgunDown = ref && Actor_IsPointInAimCone(pPlayer_2, ref->location, DEG_1_PlayerCharacter_Combat * fPlayerDialogueGunDownAimConeAngle_uValue_str) &&
+                   IsWithin(ref, fPlayerDialogueGunDownDistance_uValue_str);
+        if (ref)
+            ref->refObj.DecRefCount();
+    }
+    float t = bgunDown == CoverData.gunBlocked ? afUpdateTime + CoverData.blockedTimer : 0.0f;
+    CoverData.gunBlocked = bgunDown;
+    CoverData.blockedTimer = t;
+    bool var = false;
+    const ActorStateFlags2 &st = state2;
+    if (st.nGunState != 6 && st.nGunState != 8) {
+        if (holder.GetVar(0x18, &var) && CoverData.gunBlocked != var) {
+            float thresh = CoverData.gunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
+            if (CoverData.blockedTimer >= thresh || afUpdateTime == 0.0f) {
+                Actor_ChangeGunState(this, CoverData.gunBlocked ? 2 : 0);
+                PlayCoverSound(!CoverData.gunBlocked);
+            }
+        }
+    }
+}
+}   // namespace ns_PlayerCharacter_UpdateGunBlocked
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x140efc560
 namespace ns_PlayerCharacter_CanEnterIronSights {
@@ -50,7 +452,7 @@ public:
 };
 
 extern NiPoint3 NiPoint3_UNIT_Z;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern SettingT<GameSettingCollection> fPlayerCoverPeekLOFDistance;
 extern SettingT<GameSettingCollection> fPlayerCoverPeekIntervalDistance;
 extern SettingT<GameSettingCollection> fPlayerCoverPeekBufferDistance;
@@ -61,16 +463,16 @@ extern SettingT<GameSettingCollection> fPlayerCoverMoveHeightCheck;
 class PlayerCharacter;
 extern bool PlayerCharacter_CanUseCover(PlayerCharacter const *self);
 extern void PlayerCharacter_UpdateGunBlocked(PlayerCharacter *self, float afUpdateTime);
-extern void GetLineOfFireData_float_NiPoint3_NiPoint3(float afDistance, class NiPoint3 & arLocation, class NiPoint3 & arVector);
+extern void GetLineOfFireData(float afDistance, class NiPoint3 & arLocation, class NiPoint3 & arVector);
 extern float Actor_GetStanceEyeLevel(PlayerCharacter const *self, class ActorStance const & arStance);
-extern float CalculatePickHitFraction_NiPoint3_NiPoint3_bool(class NiPoint3 const & arLocation, class NiPoint3 const & arVector, bool abProjectileLOS);
+extern float CalculatePickHitFraction(class NiPoint3 const & arLocation, class NiPoint3 const & arVector, bool abProjectileLOS);
 extern bool AIProcess_IsInCombatFurniture(AIProcess const *self);
 
 struct GlobalFlags {
     char pad[0x8a];
     bool flag;
 };
-extern GlobalFlags *BSTSingletonSDMBase_pinstanceS_85;
+extern GlobalFlags *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 struct PlayerCoverData {
     NiPoint3 coverLocation;
@@ -245,13 +647,13 @@ bool PlayerCharacter::CanEnterIronSights() {
         PlayerCharacter_UpdateGunBlocked(this, 0.0f);
         if (CoverData.gunBlocked) {
             NiPoint3 location, vector;
-            GetLineOfFireData_float_NiPoint3_NiPoint3(fPlayerCoverPeekLOFDistance.uValue.f, location, vector);
+            GetLineOfFireData(fPlayerCoverPeekLOFDistance.uValue.f, location, vector);
             NiPoint3 sideways = vector.Cross(NiPoint3_UNIT_Z);
             sideways.Unitize();
             CoverData.peekState = 0;
             if ((stateFlags & 0x3800) == 0x800) {
                 ActorStance stance(false, true, false);
-                if (CalculatePickHitFraction_NiPoint3_NiPoint3_bool(NiPoint3(location.x, location.y, Actor_GetStanceEyeLevel(this, stance) + this->location.z), vector, true) >= 1.0f)
+                if (CalculatePickHitFraction(NiPoint3(location.x, location.y, Actor_GetStanceEyeLevel(this, stance) + this->location.z), vector, true) >= 1.0f)
                     CoverData.peekState = 1;
             }
             unsigned count = CoverData.peekState == 1 ? iPlayerCoverPeekOverIntervalCount.uValue.u : iPlayerCoverPeekIntervalCount.uValue.u;
@@ -260,21 +662,21 @@ bool PlayerCharacter::CanEnterIronSights() {
             NiPoint3 checkMovementLocation(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
             float buffer = fPlayerCoverPeekBufferDistance.uValue.f;
             float total = (float)count * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
-            float leftMax = CalculatePickHitFraction_NiPoint3_NiPoint3_bool(checkMovementLocation, sideways * total, false) * total - buffer;
+            float leftMax = CalculatePickHitFraction(checkMovementLocation, sideways * total, false) * total - buffer;
             float rightBuffer = fPlayerCoverPeekBufferDistance.uValue.f;
-            float rightMax = CalculatePickHitFraction_NiPoint3_NiPoint3_bool(checkMovementLocation, -sideways * total, false) * total - rightBuffer;
-            NiPoint3 far = NiPoint3_ZERO_2;
+            float rightMax = CalculatePickHitFraction(checkMovementLocation, -sideways * total, false) * total - rightBuffer;
+            NiPoint3 far = NiPoint3_ZERO;
             for (unsigned i = 1; i <= count; ++i) {
                 if (CoverData.peekState > 1)
                     break;
                 float dist = (float)i * fPlayerCoverPeekIntervalDistance.uValue.f;
                 NiPoint3 step = sideways * dist;
                 far = sideways * (fPlayerCoverPeekBufferDistance.uValue.f + dist);
-                if (!(dist > leftMax) && CalculatePickHitFraction_NiPoint3_NiPoint3_bool(location + step, vector, true) >= 1.0f &&
-                    CalculatePickHitFraction_NiPoint3_NiPoint3_bool(location + far, vector, true) >= 1.0f) {
+                if (!(dist > leftMax) && CalculatePickHitFraction(location + step, vector, true) >= 1.0f &&
+                    CalculatePickHitFraction(location + far, vector, true) >= 1.0f) {
                     CoverData.peekState = 3;
-                } else if (!(dist > rightMax) && CalculatePickHitFraction_NiPoint3_NiPoint3_bool(location - step, vector, true) >= 1.0f &&
-                           CalculatePickHitFraction_NiPoint3_NiPoint3_bool(location - far, vector, true) >= 1.0f) {
+                } else if (!(dist > rightMax) && CalculatePickHitFraction(location - step, vector, true) >= 1.0f &&
+                           CalculatePickHitFraction(location - far, vector, true) >= 1.0f) {
                     CoverData.peekState = 2;
                 }
             }
@@ -292,11 +694,220 @@ bool PlayerCharacter::CanEnterIronSights() {
         if (Slot142())
             bResult = false;
     }
-    if (BSTSingletonSDMBase_pinstanceS_85->flag)
+    if (BSTSingletonSDMBase_pinstanceS_PlayerControls->flag)
         bResult = false;
     return bResult;
 }
 }   // namespace ns_PlayerCharacter_CanEnterIronSights
+
+// @f4 0x140eff740
+namespace ns_PlayerCharacter_UpdateImageSpaceIronsights {
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            DeleteThis();
+    }
+
+private:
+    volatile long refCount;
+};
+
+class ImageSpaceModifierInstance : public NiRefObject {
+public:
+    void SetPermanent() { flags |= 1; }
+
+private:
+    unsigned char modifierState[0x24 - sizeof(NiRefObject)];
+    unsigned int flags;
+};
+
+class ImageSpaceModifierInstanceDOF : public ImageSpaceModifierInstance {
+public:
+    enum DepthOfFieldMode : int {};
+    static ImageSpaceModifierInstanceDOF* Trigger(float, float, float, float, DepthOfFieldMode, float, float);
+
+    unsigned char depthOfFieldState[0x68 - sizeof(ImageSpaceModifierInstance)];
+    float strength;
+};
+
+template <class T> class NiPointer {
+public:
+    T* operator->() const { return object; }
+    operator bool() const { return object != 0; }
+    NiPointer& operator=(T* replacement)
+    {
+        T* previous = object;
+        if (previous != replacement) {
+            if (replacement)
+                replacement->IncRefCount();
+            object = replacement;
+            if (previous)
+                previous->DecRefCount();
+        }
+        return *this;
+    }
+
+private:
+    T* object;
+};
+
+class Actor {
+protected:
+    enum GunState { kGunRaised = 6, kGunRaisedAlternate = 8 };
+    unsigned char actorData[0x134];
+    unsigned int actorState;
+};
+
+class PlayerCharacter : public Actor {
+public:
+    void UpdateImageSpaceIronsights(float targetStrength);
+
+private:
+    unsigned char playerData[0xa20 - sizeof(Actor)];
+    NiPointer<ImageSpaceModifierInstanceDOF> ironsightsModifier;
+};
+
+extern float fIronSightsDOFStrength_uValue_str;
+extern float fIronSightsDOFRange_uValue_str;
+extern ImageSpaceModifierInstanceDOF::DepthOfFieldMode iIronSightsDOFMode_uValue_str;
+extern float appTimer_fDelta; // Frame time.
+extern float fIronSightsDOFMaxDist_uValue_str; // Maximum strength.
+extern float fIronSightsDOFRateOfChange_uValue_str; // Strength change rate.
+extern float fIronSightsDOFMinMult_uValue_str; // Minimum transition factor.
+
+// src: PC_PDB_2019 0x140eff740
+void PlayerCharacter::UpdateImageSpaceIronsights(float targetStrength)
+{
+    const unsigned int gunState = (actorState >> 14) & 0xf;
+    const unsigned int raisedState = gunState - kGunRaised;
+    if ((raisedState & ~(kGunRaisedAlternate - kGunRaised)) == 0) {
+        if (!ironsightsModifier) {
+            ironsightsModifier = ImageSpaceModifierInstanceDOF::Trigger(0.0f, fIronSightsDOFRange_uValue_str, 0.0f, 0.0f,
+                                                                        iIronSightsDOFMode_uValue_str, fIronSightsDOFStrength_uValue_str, 0.0f);
+            if (ironsightsModifier)
+                ironsightsModifier->SetPermanent();
+        }
+        if (ironsightsModifier) {
+            const float current = ironsightsModifier->strength;
+            float elapsed = appTimer_fDelta;
+            if (!(targetStrength > current))
+                elapsed = -elapsed;
+            const float maximum = fIronSightsDOFMaxDist_uValue_str;
+            elapsed *= fIronSightsDOFRateOfChange_uValue_str;
+            const float scale = maximum > 0.0f ? maximum : 1.0f;
+            const float minimum = fIronSightsDOFMinMult_uValue_str;
+            float fraction = current / scale;
+            if (minimum > fraction)
+                fraction = minimum;
+            fraction *= fraction;
+            float remaining = fabsf(targetStrength - current);
+            const float lower = -remaining;
+            const float step = (fraction + minimum) * elapsed;
+            if (!(step > remaining)) {
+                if (step < lower)
+                    remaining = lower;
+                else
+                    remaining = step;
+            }
+            float strength = remaining + current;
+            if (strength > maximum)
+                strength = maximum;
+            else if (strength < 0.0f)
+                strength = 0.0f;
+            ironsightsModifier->strength = strength;
+        }
+    }
+}
+}   // namespace ns_PlayerCharacter_UpdateImageSpaceIronsights
+
+// @f4 0x140effb60
+namespace ns_ShouldDisplayHUDMarker {
+// src: PC_PDB_2019 0x140effb60
+
+struct HandleRefCount
+{
+    virtual ~HandleRefCount();
+    virtual void DeleteThis();
+    long count;
+
+    void Release()
+    {
+        if (((_InterlockedExchangeAdd(&count, -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+struct Actor
+{
+    template <class T> T& Field(size_t offset) { return *reinterpret_cast<T*>(reinterpret_cast<char*>(this) + offset); }
+
+    void* GetCurrentProcess()
+    {
+        typedef void* (*Query)(Actor*);
+        return Field<Query*>(0)[0x460 / sizeof(Query)](this);
+    }
+    bool IsDead(bool notEssential)
+    {
+        typedef bool (*Query)(Actor*, bool);
+        return Field<Query*>(0)[0x600 / sizeof(Query)](this, notEssential);
+    }
+    uint32_t GetLifeState() { return (Field<uint32_t>(0x130) >> 17) & 15; }
+    HandleRefCount& HandleCount() { return Field<HandleRefCount>(0x20); }
+};
+
+struct ActorHandle
+{
+    ActorHandle(const ActorHandle& other) : bits(other.bits) {}
+    uint32_t bits;
+};
+
+struct ActorPointer
+{
+    ActorPointer() : pActor(0) {}
+    Actor* pActor;
+};
+
+extern Actor* pPlayer_2;
+
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, ActorPointer& actor);
+bool ActorUtils_IsReconScopeTarget(const Actor& actor);
+const NiPoint3& Actor_GetLocationOnActor(Actor* actor);
+bool Actor_IsInCombatWithActor(Actor* actor, Actor* target);
+
+bool ShouldDisplayHUDMarker(ActorHandle ahActor, const NiPoint3& arPlayerPos, float aCompassDistSquare)
+{
+    bool display = false;
+    ActorPointer spActor;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, spActor);
+    Actor* actor = spActor.pActor;
+    if (actor)
+    {
+        if (actor->GetCurrentProcess() && !actor->IsDead(false))
+        {
+            if (ActorUtils_IsReconScopeTarget(*actor))
+            {
+                display = true;
+            }
+            else if (actor->GetLifeState() != 3)
+            {
+                const NiPoint3& location = Actor_GetLocationOnActor(actor);
+                const float dx = location.x - arPlayerPos.x;
+                const float dy = location.y - arPlayerPos.y;
+                const float dz = location.z - arPlayerPos.z;
+                if (dx * dx + dy * dy + dz * dz < aCompassDistSquare && Actor_IsInCombatWithActor(actor, pPlayer_2))
+                    display = true;
+            }
+        }
+        actor->HandleCount().Release();
+    }
+    return display;
+}
+}   // namespace ns_ShouldDisplayHUDMarker
 
 // @f4 0x140f012f0
 namespace ns_PlayerEvaluateCombatFunctor_operator_call_Actor {
@@ -620,67 +1231,3 @@ void PlayerEvaluateCombatFunctor::operator()(Actor* apCombatant)
     }
 }
 }   // namespace ns_PlayerEvaluateCombatFunctor_operator_call_Actor
-
-// @f4 0x140f014f0
-namespace ns_PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism {
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {
-    NiPoint3A() {}
-    NiPoint3A(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }
-    NiPoint3A(__m128 v) { _mm_store_ps(&x, v); }
-    NiPoint3A operator-(const NiPoint3A& p) const {
-        return _mm_sub_ps(_mm_load_ps(&x), _mm_load_ps(&p.x));
-    }
-    float dot(const NiPoint3& p) const { return x*p.x + y*p.y + z*p.z; }
-};
-struct NiMatrix3 {
-    NiPoint3A rows[3];
-    NiPoint3 rotate(const NiPoint3& v) const {
-        NiPoint3 r = {
-            v.x*rows[0].x + v.y*rows[1].x + v.z*rows[2].x,
-            v.x*rows[0].y + v.y*rows[1].y + v.z*rows[2].y,
-            v.x*rows[0].z + v.y*rows[1].z + v.z*rows[2].z
-        };
-        return r;
-    }
-};
-struct Actor { char referenceData[0xd0]; NiPoint3A position; };
-struct DirectionTest {
-    char state[0x10];
-    NiPoint3 origin;
-    NiPoint3 previous;
-    NiPoint3 direction;
-    char directionState[0x14];
-    bool enabled;
-};
-extern float fMagnetismFalloffBorderMinRange_uValue_str, fMagnetismFalloffBorderMaxRange_uValue_str, fMagnetismMinActorWidth_uValue_str, fMagnetismFalloffBorderMaxMult_uValue_str, fMagnetismFalloffBorderMinMult_uValue_str;
-extern float Actor_GetWidth(Actor*);
-extern void NiMatrix3_FromEulerAnglesZXY(NiMatrix3*, float, float, float);
-
-static float clamp(float const& value, float const& low, float const& high) {
-    if (value > high) return high;
-    if (value < low) return low;
-    return value;
-}
-
-void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const DirectionTest& test, float& result, const NiPoint3& angle, Actor* actor, float margin) {
-    result = 1.0f;
-    if (actor && test.enabled) {
-        NiPoint3A delta = actor->position - NiPoint3A(test.origin);
-        float distance = sqrtf(delta.dot(delta));
-        if (distance > fMagnetismFalloffBorderMaxRange_uValue_str) distance = fMagnetismFalloffBorderMaxRange_uValue_str;
-        else if (distance < fMagnetismFalloffBorderMinRange_uValue_str) distance = fMagnetismFalloffBorderMinRange_uValue_str;
-        float fraction = (distance - fMagnetismFalloffBorderMinRange_uValue_str) / (fMagnetismFalloffBorderMaxRange_uValue_str - fMagnetismFalloffBorderMinRange_uValue_str);
-        float scale = fraction * (fMagnetismFalloffBorderMaxMult_uValue_str - fMagnetismFalloffBorderMinMult_uValue_str) + fMagnetismFalloffBorderMinMult_uValue_str;
-        float minimumRadius = fMagnetismMinActorWidth_uValue_str;
-        float radius = Actor_GetWidth(actor);
-        float limit = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + margin) * scale;
-        if (limit > 0.0f) {
-            NiMatrix3 rotation;
-            NiMatrix3_FromEulerAnglesZXY(&rotation, angle.z, angle.x, 0.0f);
-            float projection = delta.dot(rotation.rotate(test.direction));
-            projection = clamp(projection, -limit, limit);
-            result = 1.0f - powf(fabsf(projection) / limit, 0.7f);
-        }
-    }
-}
-}   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism

@@ -65,3 +65,42 @@ void* getVtablehknpTriangleShape()
     return u.m_vtable;
 }
 }   // namespace ns_getVtablehknpTriangleShape
+
+// @f4 0x142b04620
+namespace ns_init_hknpTriangleShapeClass {
+extern unsigned char hknpConvexPolytopeShapeClass[];
+extern unsigned char hknpTriangleShapeClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, uint32_t);
+
+void init_hknpTriangleShapeClass()
+{
+    hkClass_ctor(hknpTriangleShapeClass, "hknpTriangleShape", hknpConvexPolytopeShapeClass, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hknpTriangleShapeClass
+
+// @f4 0x142b04680
+namespace ns_init_hknpTriangleShapeTypeInfo {
+extern const void* hknpTriangleShapeTypeInfo;
+extern const void* hknpTriangleShapeTypeInfo_m_scopedName;
+extern void (*hknpTriangleShapeTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hknpTriangleShapeTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hknpTriangleShapeTypeInfo_m_vtable;
+extern unsigned __int64 hknpTriangleShapeTypeInfo_m_size;
+extern char str_hknpTriangleShape[];
+extern char str_hknpTriangleShape_2[];
+void* getVtablehknpTriangleShape();
+void finishLoadedObjecthknpTriangleShape();
+void cleanupLoadedObjecthknpTriangleShape();
+
+void init_hknpTriangleShapeTypeInfo()
+{
+	void* pResult = getVtablehknpTriangleShape();
+	hknpTriangleShapeTypeInfo = str_hknpTriangleShape;
+	hknpTriangleShapeTypeInfo_m_scopedName = str_hknpTriangleShape_2;
+	hknpTriangleShapeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpTriangleShape;
+	hknpTriangleShapeTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpTriangleShape;
+	hknpTriangleShapeTypeInfo_m_vtable = pResult;
+	hknpTriangleShapeTypeInfo_m_size = 0x50;
+}
+}   // namespace ns_init_hknpTriangleShapeTypeInfo

@@ -142,7 +142,7 @@ class BSTObjectArenaScrapAllocBase {
   public:
     BSTObjectArenaScrapAllocBase();
 };
-class ChunkQueue_140de4380 : private BSTObjectArenaScrapAllocBase {
+class ChunkQueue : private BSTObjectArenaScrapAllocBase {
   public:
     struct Page {
         int entries[32];
@@ -155,8 +155,8 @@ class ChunkQueue_140de4380 : private BSTObjectArenaScrapAllocBase {
     int *endPos;
     int *beginPos;
     unsigned size;
-    ChunkQueue_140de4380() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
-    ~ChunkQueue_140de4380();
+    ChunkQueue() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
+    ~ChunkQueue();
     struct Iterator {
         int *value;
         Page *page;
@@ -213,7 +213,7 @@ struct ActorAccess {
 class BGSDismembermentManager {
   public:
     // The manager receives the address returned by GetActorHandle.
-    void GatherQueuedBodyPartsForDismemberment(const ActorHandle &ahActor, ChunkQueue_140de4380 &arQueuedBodyParts);
+    void GatherQueuedBodyPartsForDismemberment(const ActorHandle &ahActor, ChunkQueue &arQueuedBodyParts);
 };
 
 struct DismemberBodyPart {
@@ -227,11 +227,11 @@ struct DismemberBodyPart {
                       const BGSObjectInstance &deathObject, CAUSE_OF_DEATH &cause)
         : pactorRoot(root), pthis(actor), arData(hit), bsubsegdmg(subsegmentDamage),
           arDeathObject(deathObject), aeCause(cause) {}
-    void lambda_7773402c_operator_call(BGSBodyPart *apBodyPart, bool abDismember, bool abExplode, bool abTorso,
+    void Actor_lambda_7773402c_operator_call(BGSBodyPart *apBodyPart, bool abDismember, bool abExplode, bool abTorso,
                        bool abBloodyMess) const;
 };
 struct ExplodeLimbs {
-    ChunkQueue_140de4380 &queuedBodyParts;
+    ChunkQueue &queuedBodyParts;
     bool &bsubsegdmg;
     bool &bexplode;
     bool &bdismember;
@@ -241,7 +241,7 @@ struct ExplodeLimbs {
     const BGSObjectInstance &arDeathObject;
     bool &bbloodymess;
     DismemberBodyPart &dismemberBodyPart;
-    ExplodeLimbs(ChunkQueue_140de4380 &queue, bool &subsegmentDamage, bool &explode, bool &dismember,
+    ExplodeLimbs(ChunkQueue &queue, bool &subsegmentDamage, bool &explode, bool &dismember,
                  bool &explodeTorso, Actor *actor, const HitData &hit, const BGSObjectInstance &deathObject,
                  bool &bloodyMess, DismemberBodyPart &applyPart)
         : queuedBodyParts(queue), bsubsegdmg(subsegmentDamage), bexplode(explode), bdismember(dismember),
@@ -253,8 +253,8 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 extern BGSBodyPartData *BGSBodyPartData_pPlayerBodyPartData;
 extern BGSBodyPartData *BGSBodyPartData_pDefaultBodyPartData;
 extern bool bDisableAllGore_uValue_str;
-extern BGSDismembermentManager *BSTSingletonSDMBase_pinstanceS_50;
-static inline BGSDismembermentManager &GetDismembermentManager() { return *BSTSingletonSDMBase_pinstanceS_50; }
+extern BGSDismembermentManager *BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
+static inline BGSDismembermentManager &GetDismembermentManager() { return *BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager; }
 
 extern BGSBodyPartData *TESRace_GetBodyPartData(const TESRace *self);
 extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
@@ -264,8 +264,8 @@ static inline const ActorValueInfo &GetBloodyMessValue() {
 }
 // Both limb queries take the same 32-bit ID from the hit record.
 extern bool TESObjectREFR_GetDismembermentAppliedTo3D(TESObjectREFR *self, int aeLimb);
-extern BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(const BGSBodyPartData *self, int aType);
-extern void CheckLimbExplodeOrDismember_Actor_BGSBodyPart_HitData_BGSObjectInstance_bool_bool_bool(Actor *apActor, const BGSBodyPart *apBodyPart, const HitData &arData,
+extern BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData *self, int aType);
+extern void CheckLimbExplodeOrDismember(Actor *apActor, const BGSBodyPart *apBodyPart, const HitData &arData,
                           const BGSObjectInstance &arDismemberObject, bool abBloodyMess, bool &arbDismember,
                           bool &arbExplode);
 // The entry point ID occupies the first 32-bit argument.
@@ -312,7 +312,7 @@ void DismemberLimbs(Actor *self, const HitData &arData, const BGSObjectInstance 
     bool bbloodymess =
         abForceBloodyMess || (spaggressor && spaggressor->GetActorValue(GetBloodyMessValue()) > 0.0f);
     bool bexplosionhit = arData.IsExplosionHit();
-    ChunkQueue_140de4380 queuedBodyParts;
+    ChunkQueue queuedBodyParts;
     ActorHandle handle;
     GetDismembermentManager().GatherQueuedBodyPartsForDismemberment(*reinterpret_cast<ActorAccess *>(self)->Actor_GetActorHandle(handle),
                                             queuedBodyParts);
@@ -321,11 +321,11 @@ void DismemberLimbs(Actor *self, const HitData &arData, const BGSObjectInstance 
     bool bdismember;
     if (bexplosionhit && bbloodymess && !bapplied && arData.limb == 0) {
         bool bqueued = queuedBodyParts.Contains(0);
-        BGSBodyPart *ptorso = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(pbodyPartData, 0);
+        BGSBodyPart *ptorso = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, 0);
         bool bexplodetorso = abForceExplode;
         bool dismember = false;
         if (!bqueued)
-            CheckLimbExplodeOrDismember_Actor_BGSBodyPart_HitData_BGSObjectInstance_bool_bool_bool(self, ptorso, arData, arDeathObject, bbloodymess, dismember, bexplodetorso);
+            CheckLimbExplodeOrDismember(self, ptorso, arData, arDeathObject, bbloodymess, dismember, bexplodetorso);
         const bool bdismembertorso = dismember;
         if (bexplodetorso) {
             BGSBodyPartData_ForEachPart_lambda_bc9255b1(pbodyPartData,
@@ -333,7 +333,7 @@ void DismemberLimbs(Actor *self, const HitData &arData, const BGSObjectInstance 
                                        arData, arDeathObject, bbloodymess, dismemberBodyPart));
             bool bvalid = !bsubsegdmg || (ptorso->flags & 0x10);
             if (!bqueued && bvalid)
-                dismemberBodyPart.lambda_7773402c_operator_call(ptorso, bdismembertorso, bexplodetorso, bexplodetorso,
+                dismemberBodyPart.Actor_lambda_7773402c_operator_call(ptorso, bdismembertorso, bexplodetorso, bexplodetorso,
                                                 bbloodymess);
             if (spaggressor) {
                 SpellItem *pspell = 0;
@@ -348,28 +348,28 @@ void DismemberLimbs(Actor *self, const HitData &arData, const BGSObjectInstance 
     } else if (pexplosion) {
         const ExplodedLimbArray *plimbs = Explosion_GetAffectedLimbArray(pexplosion, self);
         for (const ExplodedLimb &affected : *plimbs) {
-            BGSBodyPart *ppart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(pbodyPartData, affected.limb);
+            BGSBodyPart *ppart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, affected.limb);
             if (ppart) {
                 bool bqueued = queuedBodyParts.Contains(ppart->type);
                 bool bvalid = !bsubsegdmg || (ppart->flags & 0x10);
                 if (ppart->type && !bqueued && bvalid) {
                     bexplode = abForceExplode;
                     bdismember = bexplosionhit;
-                    CheckLimbExplodeOrDismember_Actor_BGSBodyPart_HitData_BGSObjectInstance_bool_bool_bool(self, ppart, arData, arDeathObject, bbloodymess, bdismember, bexplode);
-                    dismemberBodyPart.lambda_7773402c_operator_call(ppart, bdismember, bexplode, false, bbloodymess);
+                    CheckLimbExplodeOrDismember(self, ppart, arData, arDeathObject, bbloodymess, bdismember, bexplode);
+                    dismemberBodyPart.Actor_lambda_7773402c_operator_call(ppart, bdismember, bexplode, false, bbloodymess);
                 }
             }
         }
     } else {
-        BGSBodyPart *ppart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(pbodyPartData, arData.limb);
+        BGSBodyPart *ppart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, arData.limb);
         if (ppart) {
             bool bqueued = queuedBodyParts.Contains(ppart->type);
             bool bvalid = !bsubsegdmg || (ppart->flags & 0x10);
             bexplode = abForceExplode;
             bdismember = abForceDismember;
-            CheckLimbExplodeOrDismember_Actor_BGSBodyPart_HitData_BGSObjectInstance_bool_bool_bool(self, ppart, arData, arDeathObject, bbloodymess, bdismember, bexplode);
+            CheckLimbExplodeOrDismember(self, ppart, arData, arDeathObject, bbloodymess, bdismember, bexplode);
             if ((ppart->type || (bexplode && (ppart->flags & 0x40)) || (bdismember && bvalid)) && !bqueued)
-                dismemberBodyPart.lambda_7773402c_operator_call(ppart, bdismember, bexplode, false, bbloodymess);
+                dismemberBodyPart.Actor_lambda_7773402c_operator_call(ppart, bdismember, bexplode, false, bbloodymess);
         }
     }
 }

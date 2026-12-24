@@ -9,7 +9,7 @@ namespace ns_PipboyLogMenu_UpdateData {
 // (text, value).
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -66,7 +66,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -94,14 +94,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 
@@ -186,7 +186,7 @@ struct StatsData
     ObjectWithValue28* categories;   // 7B8
 };
 
-extern StatsData* BSTSingletonSDMBase_pinstanceS_40;
+extern StatsData* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 struct StatsPage
 {
@@ -205,7 +205,7 @@ void StatsPage::PipboyLogMenu_UpdateData()
         void* movie = list.pObjectInterface->movie;
         if (movie)
             Scaleform_RefCountImpl_AddRef(movie);
-        ObjectWithValue28* categories = BSTSingletonSDMBase_pinstanceS_40->categories;
+        ObjectWithValue28* categories = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->categories;
         for (uint32_t i = 0; i < ReadValue28(categories); ++i) {
             GFxValue entry;
             Scaleform_GFx_Movie_CreateObject(movie, &entry, 0, 0, 0);
@@ -213,7 +213,7 @@ void StatsPage::PipboyLogMenu_UpdateData()
             Scaleform_GFx_Movie_CreateArray(movie, &stats);
             PipboyObject* category = categories->items[i];
             ObjectWithValue28* statList = (ObjectWithValue28*)category->Find(PipboyLogData_StatArrayKeySC);
-            entry.SetMember("text", TextRef_BSFixedStringCS_ctor_BSFixedString_2(FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(category, PipboyLogData_StatTypeNameKeySC)->GetValue()).c_str());
+            entry.SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(category, PipboyLogData_StatTypeNameKeySC)->GetValue()).c_str());
             entry.SetMember("statArray", stats);
             for (uint32_t j = 0; j < ReadValue28(statList); ++j) {
                 PipboyObject* stat = statList->items[j];
@@ -222,7 +222,7 @@ void StatsPage::PipboyLogMenu_UpdateData()
                 if (show || value) {
                     GFxValue statEntry;
                     Scaleform_GFx_Movie_CreateObject(movie, &statEntry, 0, 0, 0);
-                    statEntry.SetMember("text", TextRef_BSFixedStringCS_ctor_BSFixedString_2(FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(stat, PipboyLogData_StatNameKeySC)->GetValue()).c_str());
+                    statEntry.SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(stat, PipboyLogData_StatNameKeySC)->GetValue()).c_str());
                     statEntry.SetMember("value", (int32_t)value);
                     stats.PushBack(statEntry);
                 }

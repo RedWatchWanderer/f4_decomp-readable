@@ -276,7 +276,7 @@ class TESDataHandler {
 public:
     TESFile* GetListFile(const char* apName);
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 namespace UIUtils {
 void CreateManagedString(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value* apValue, const char* apString);
@@ -354,7 +354,7 @@ public:
 }
 
 const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(BSPlatform::BNetResult aResult);
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 namespace CreationClubPluginUtility {
 void GetPluginFilesFromManifest(const BSSystemFileStorage& arFile, BSScrapArray<BSFixedString>& arOut);
@@ -551,7 +551,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             } else if (CreationClub_bAutoAcceptEula) {
                 DoLinkedLogin();
             }
-        } else if ((apRequest->_Result == 107 || apRequest->_Result == 108) && BSTSingletonSDMBase_pinstanceS_256->IsLoggedIn(true)) {
+        } else if ((apRequest->_Result == 107 || apRequest->_Result == 108) && BSTSingletonSDMBase_pinstanceS_BSPlatform->IsLoggedIn(true)) {
             arShouldShowError = false;
             onLoginSuccess();
         }
@@ -624,7 +624,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
     case 10:
         if (apRequest->_Result == 0) {
             GetCreationRequest* req = static_cast<GetCreationRequest*>(apRequest);
-            uint64_t id = BSTSingletonSDMBase_pinstanceS_256->GetCreationAsync(req->_Name.c_str(), &BnetCreationCallbackFn);
+            uint64_t id = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreationAsync(req->_Name.c_str(), &BnetCreationCallbackFn);
             if (id != ~uint64_t(0)) {
                 GetCreationRequest* newReq = static_cast<GetCreationRequest*>(AddAsyncRequest(ASYNC_REQUEST_TYPE(11), id, 0));
                 if (newReq) {
@@ -634,14 +634,14 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             BSPlatform::BSSearchParams params;
             params.uiCategory = CreationClub_DefaultSortOrder;
             params.uiPageSize = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
-            id = BSTSingletonSDMBase_pinstanceS_256->GetPurchasedCreationsListAsync(params, &BnetCreationListCallbackFn);
+            id = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetPurchasedCreationsListAsync(params, &BnetCreationListCallbackFn);
             if (id != ~uint64_t(0)) {
                 CategorySearchRequest* listReq = static_cast<CategorySearchRequest*>(AddAsyncRequest(ASYNC_REQUEST_TYPE(9), id, 0));
                 if (listReq) {
                     listReq->_Category = 2;
                 }
             }
-            id = BSTSingletonSDMBase_pinstanceS_256->GetWalletBalanceAsync(&BnetInt32CallbackFn);
+            id = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(&BnetInt32CallbackFn);
             if (id != ~uint64_t(0)) {
                 AddAsyncRequest(ASYNC_REQUEST_TYPE(8), id, 0);
             }
@@ -698,7 +698,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 }
             }
             if (creation.bBundled) {
-                uint64_t requestId = BSTSingletonSDMBase_pinstanceS_256->GetBundleChildCreationsAsync(creation.strThumbnail.c_str(), &BnetCreationListCallbackFn);
+                uint64_t requestId = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetBundleChildCreationsAsync(creation.strThumbnail.c_str(), &BnetCreationListCallbackFn);
                 if (requestId != ~uint64_t(0)) {
                     BundleChildrenRequest* bundleReq = static_cast<BundleChildrenRequest*>(AddAsyncRequest(ASYNC_REQUEST_TYPE(13), requestId, 0));
                     if (bundleReq) {
@@ -730,7 +730,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                     bcOwned = false;
                     bcDownloaded = false;
                     BSPlatform::BSCreation bundleCreation;
-                    BSTSingletonSDMBase_pinstanceS_256->GetCreation(req->_Children[i].strContentID.c_str(), bundleCreation);
+                    BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreation(req->_Children[i].strContentID.c_str(), bundleCreation);
                     AddCreationInfoToMap(bundleCreation);
                 }
             }
@@ -924,7 +924,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                     BSTArrayBase_ctor(&pluginFiles.kBase);
                     CreationClubPluginUtility::GetPluginFilesFromManifest(manifestFile, pluginFiles);
                     for (BSFixedString& pluginFile : pluginFiles) {
-                        TESFile* plugin = BSTSingletonSDMBase_pinstanceS_17->GetListFile(pluginFile.QString());
+                        TESFile* plugin = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginFile.QString());
                         if (plugin && plugin->GetChecked()) {
                             newModObj.SetMember("installed", Scaleform::GFx::Value(true));
                         }
@@ -1195,8 +1195,8 @@ extern BSTArray<AsyncModRequest*> CreationClub_PendingRequests;
 extern BSTArray<Value*> CreationClub_QueuedDownloads;
 extern Value CreationClub_CreationDataMap;
 extern Value CreationClub_ManagerObj;
-extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_256;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* sCreationsInstallDirectory_uValue_str;
 extern bool CreationClub_bChangedPluginOrder;
 extern int CreationClub_ModDataInitState;
@@ -1248,7 +1248,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                     Value prevProgress;
                     dataObj.GetMember("downloadProgress", &prevProgress);
                     unsigned int progress =
-                        static_cast<unsigned int>(floorf(BSTSingletonSDMBase_pinstanceS_256->GetRequestProgress(request->uiRequestId) * 1.0526316f));
+                        static_cast<unsigned int>(floorf(BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequestProgress(request->uiRequestId) * 1.0526316f));
                     progress = Min(Max(progress, 0u), 100u);
                     if (!prevProgress.IsUInt() || progress > prevProgress.GetUInt()) {
                         Value owner;
@@ -1324,7 +1324,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         dataObj.SetMember("localVersion", Value(version.GetInt()));
                         CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &dataObj, 1);
                         CreationClub_PopulateLibraryPluginList();
-                        BSTSingletonSDMBase_pinstanceS_17->SortAndLoadPluginsFromPluginsFile(true);
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->SortAndLoadPluginsFromPluginsFile(true);
                         CreationClub_bChangedPluginOrder = true;
                     }
                 } else {

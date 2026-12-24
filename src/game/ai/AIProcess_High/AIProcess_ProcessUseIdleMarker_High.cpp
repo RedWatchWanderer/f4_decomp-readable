@@ -112,14 +112,14 @@ extern bool AIProcess_SetTargetForPackage(AIProcess *self, class Actor * apActor
 extern bool Actor_DidPathingFail(Actor const *self);
 extern void AIProcess_AddToProcedureIndexRunning(AIProcess *self, class Actor * apActor, int ainumb);
 extern bool Actor_IsPathing(Actor const *self);
-extern class TESPackage * AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern class TESPackage * AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR const *self, class TESObjectREFR const * apRef, bool abDisabled, bool abSameSpace, bool abDiffZHeight);
 extern float TESPackage_GetPackageRadiusActorToLocation(TESPackage *self, class Actor * apMobileObject, bool abSecondLoc);
 extern int AIProcess_CalculateMoveMode(AIProcess *self, class Actor * apActor, float afDistanceSq, float afShortDistSq, float afLongDistSq, bool balarmcombat, bool abpuretravel);
 extern void AIProcess_SetActorsAnimation(AIProcess *self, class Actor * apActor, int emovemode, bool abCheckAlwaysRun);
-extern bool Actor_RequestRotate_float_float(Actor *self, float afTargetAngle, float afAngleTolerance);
+extern bool Actor_RequestRotate(Actor *self, float afTargetAngle, float afAngleTolerance);
 extern void AIProcess_ClearAllHeadTrackTargets(AIProcess *self, class Actor * apForActor);
-extern bool Actor_SetPathfindingGoalAndAngle_TESObjectREFR_float_float_BSPathingAvoidNodeArray(Actor *self, class TESObjectREFR * apReference, float afTargetRadius, float afAngleTolerance, class BSPathingAvoidNodeArray * apAvoidNodes);
+extern bool Actor_SetPathfindingGoalAndAngle_TESObjectREFR(Actor *self, class TESObjectREFR * apReference, float afTargetRadius, float afAngleTolerance, class BSPathingAvoidNodeArray * apAvoidNodes);
 
 // src: PC_PDB_2019 0x140e5d180
 void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
@@ -141,7 +141,7 @@ void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
     if (Actor_DidPathingFail(apActor)) {
         AIProcess_AddToProcedureIndexRunning(this, apActor, -1);
     } else if (Actor_IsPathing(apActor)) {
-        TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(this);
+        TESPackage *package = AIProcess_GetPackageThatIsRunning_2(this);
         float distanceSq = TESObjectREFR_GetDistanceSqFromReference(apActor, apRef, false, false, true);
         int mode = 65;
         bool moving = distanceSq > 4096.0f;
@@ -154,7 +154,7 @@ void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
     } else {
         NiPoint3 delta = sptarget->location - apActor->location;
         if (delta.x * delta.x + delta.y * delta.y > 100.0f || fabsf(delta.z) > 100.0f) {
-            Actor_SetPathfindingGoalAndAngle_TESObjectREFR_float_float_BSPathingAvoidNodeArray(apActor, sptarget, 10.0f, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str, 0);
+            Actor_SetPathfindingGoalAndAngle_TESObjectREFR(apActor, sptarget, 10.0f, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str, 0);
         } else {
             if (sptarget && !Actor_DidPathingFail(apActor) && !apActor->state.methods->GetState(&apActor->state)) {
                 float heading = sptarget->angle.z;
@@ -164,7 +164,7 @@ void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
                     else if (turn > 3.14159265f) turn = TWOPI_AIProcess_High - turn;
                 }
                 if (fabsf(turn) > 0.1f) {
-                    Actor_RequestRotate_float_float(apActor, heading, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str);
+                    Actor_RequestRotate(apActor, heading, DEG_TO_RAD_AIProcess_High * fIdleMarkerAngleTolerance_uValue_str);
                     goto done;
                 }
             }

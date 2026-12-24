@@ -104,11 +104,11 @@ public:
 using BSCurrent::Action;
 using BSCurrent::ActionArray;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned n) : previous(etMemContextS_2) { etMemContextS_2 = n; }
-  void restore() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned n) : previous(etMemContextS) { etMemContextS = n; }
+  void restore() { etMemContextS = previous; }
 };
 extern void hknpBSWorld_markForWrite(const hknpBSWorld *);
 extern void hknpBSWorld_unmarkForRead(const hknpBSWorld *);
@@ -162,7 +162,7 @@ extern Action *BSCurrent_ActionArray_Add(ActionArray *self, union __m128 const &
 extern void BSCurrent_Velocities_SetVel(union __m128 const &arVel, union __m128 &arDest);
 extern void BGSWaterCollisionManager_BGSWaterUpdateI_SetCurrent(BGSWaterUpdateI *self, ActionArray *apCurrents);
 extern BGSWaterUpdateI *ExtraDataList_GetWater(ExtraDataList const *self);
-extern class NiAVObject *TESObjectREFR_Get3D_void(TESObjectREFR const *self);
+extern class NiAVObject *TESObjectREFR_Get3D(TESObjectREFR const *self);
 extern void *operator_new(unsigned __int64 aSize);
 extern void TESObjectCELL_AddWaterObject(TESObjectCELL *self, BGSWaterUpdateI &arWater);
 extern class BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -254,7 +254,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
     context.restore();
   } else if (!ExtraDataList_GetWater(self->spExtraList.pPtr)) {
     MemoryContext context(0x37);
-    NiAVObject *root = TESObjectREFR_Get3D_void(self);
+    NiAVObject *root = TESObjectREFR_Get3D(self);
     bhkNPCollisionObject *pcolObj = 0;
     BSVisit_TraverseScenegraphNPCollision_lambda_c4262e3a(root, FindCollision(pcolObj));
     if (pcolObj) {

@@ -86,14 +86,14 @@ struct hkTypeInfo
 };
 
 extern hkTypeInfo BSRetargetBodyBlendTypeInfo;
-const void* getVtableBSRetargetBodyBlend_BSRetargetBodyBlendReflection();
+const void* getVtableBSRetargetBodyBlend();
 void finishLoadedObjectBSRetargetBodyBlend(void* object, int finishing);
 void cleanupLoadedObjectBSRetargetBodyBlend(void* object);
 
 // src: string ("BSRetargetBodyBlend" type info registration)
 void InitTypeInfo_BSRetargetBodyBlend()
 {
-    const void* vtable = getVtableBSRetargetBodyBlend_BSRetargetBodyBlendReflection();
+    const void* vtable = getVtableBSRetargetBodyBlend();
     BSRetargetBodyBlendTypeInfo.typeName = "BSRetargetBodyBlend";
     BSRetargetBodyBlendTypeInfo.scopedName = "!BSRetargetBodyBlend";
     BSRetargetBodyBlendTypeInfo.finishLoadedObject = finishLoadedObjectBSRetargetBodyBlend;

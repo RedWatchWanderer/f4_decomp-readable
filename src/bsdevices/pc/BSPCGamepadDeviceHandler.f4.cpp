@@ -12,7 +12,7 @@ public:
     void AddConnectEvent(uint32_t deviceType, int32_t deviceID, bool connected);
 };
 
-extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 struct XINPUT_CAPABILITIES {
     uint8_t Type;
@@ -203,11 +203,11 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
 
     if (!connected) {
         if (wasConnected) {
-            BSTSingletonSDMBase_pinstanceS_120->AddConnectEvent(deviceType, deviceID, false);
+            BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddConnectEvent(deviceType, deviceID, false);
         }
         deviceID = -1;
     } else {
-        BSTSingletonSDMBase_pinstanceS_120->AddConnectEvent(deviceType, deviceID, true);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddConnectEvent(deviceType, deviceID, true);
     }
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_FindConnectedGamepadID

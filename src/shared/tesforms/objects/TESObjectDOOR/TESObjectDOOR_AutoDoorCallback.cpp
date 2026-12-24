@@ -104,19 +104,19 @@ struct RolloverSource {
   char header[16];
   char source;
 };
-extern RolloverSource *BSTSingletonSDMBase_pinstanceS_60;
-extern RolloverSource BSTSingletonSDMOpStaticBuffer_cBuffer_8;
-extern GlobalEvents *BSTSingletonSDMBase_pinstanceS_8;
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern RolloverSource *BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
+extern RolloverSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent;
+extern GlobalEvents *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern PlayerCharacter *pPlayer_2;
 extern const char *sNotAllowedToUseAutoDoorsWhileonHorse_uValue_str;
 extern float fAutoDoorFadeSecs_uValue_str;
 extern bool Actor_IsOnMount(const PlayerCharacter *) throw();
 extern void SendHUDMessage_ShowHUDMessage(const char *, const char *, bool, bool) throw();
 extern int AIProcess_GetFadeState(const AIProcess *) throw();
-extern bool BSInputEnableManager_OtherEventEnabled_u_int(const BSInputEnableManager *, unsigned) throw();
-extern bool BSInputEnableManager_UserEventEnabled_u_int(const BSInputEnableManager *, unsigned) throw();
+extern bool BSInputEnableManager_OtherEventEnabled(const BSInputEnableManager *, unsigned) throw();
+extern bool BSInputEnableManager_UserEventEnabled(const BSInputEnableManager *, unsigned) throw();
 extern DoorTeleportData *TESObjectREFR_GetTeleport(const TESObjectREFR *) throw();
 extern ObjectRefHandle &TESObjectREFR_GetHandle(TESObjectREFR *,
                                       ObjectRefHandle *) throw();
@@ -144,8 +144,8 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
       SendHUDMessage_ShowHUDMessage(sNotAllowedToUseAutoDoorsWhileonHorse_uValue_str, 0, true, true);
     } else if (pPlayer_2->pCurrentProcess &&
                AIProcess_GetFadeState(pPlayer_2->pCurrentProcess) != 4 &&
-               (BSInputEnableManager_OtherEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 2) ||
-                !BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 0x40))) {
+               (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2) ||
+                !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x40))) {
       bool showRollover = false;
       DoorTeleportData *teleport = TESObjectREFR_GetTeleport(door);
       if (!auiThreshold) {
@@ -161,7 +161,7 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
           AutoDoorFadeCallback localcall(href);
           AutoDoorFadeCallback_OnFadeComplete(&localcall);
         } else {
-          UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_26);
+          UI_CloseAllMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
           AutoDoorFadeCallback *callback = static_cast<AutoDoorFadeCallback *>(
               ::operator new(sizeof(AutoDoorFadeCallback)));
           if (callback)
@@ -180,16 +180,16 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
         RolloverData rolloverData = {TESObjectREFR_GetHandle(door, &handle),
                                      teleName.StringData};
         AutoLoadDoorRolloverEvent event(rolloverData);
-        if (!BSTSingletonSDMBase_pinstanceS_60)
-          BSTSingletonSDMBase_pinstanceS_60 =
-              BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_8, &BSTSingletonSDMBase_pinstanceS_8->sources);
-        BSTEventSource_AutoLoadDoorRolloverEvent_Notify(&BSTSingletonSDMBase_pinstanceS_60->source, event);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent)
+          BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent =
+              BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->sources);
+        BSTEventSource_AutoLoadDoorRolloverEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->source, event);
       } else {
         AutoLoadDoorRolloverEvent event;
-        if (!BSTSingletonSDMBase_pinstanceS_60)
-          BSTSingletonSDMBase_pinstanceS_60 =
-              BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_8, &BSTSingletonSDMBase_pinstanceS_8->sources);
-        BSTEventSource_AutoLoadDoorRolloverEvent_Notify(&BSTSingletonSDMBase_pinstanceS_60->source, event);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent)
+          BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent =
+              BSTGlobalEvent_EventSource_AutoLoadDoorRolloverEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_AutoLoadDoorRolloverEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->sources);
+        BSTEventSource_AutoLoadDoorRolloverEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent->source, event);
       }
     }
   }

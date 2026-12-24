@@ -30,7 +30,7 @@ public:
 }
 }
 
-extern const char string_2[];
+extern const char str_empty[];
 
 using namespace BGSCharacterTint;
 BGSCharacterTint::Template::Entry* BGSCharacterTint::Template::Group::AddEntry(
@@ -46,7 +46,7 @@ BGSCharacterTint::Template::Entry* BGSCharacterTint::Template::Group::AddEntry(
             if (dst != nullptr) *dst = e;
         }
         if (name != nullptr) e->Name.SetString(name);
-        else e->Name.SetString(string_2);
+        else e->Name.SetString(str_empty);
     }
     return e;
 }

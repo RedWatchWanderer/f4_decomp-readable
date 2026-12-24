@@ -9,22 +9,24 @@
 #include <float.h>
 #include <stdint.h>
 #include <intrin.h>
+#include <stddef.h>
+#include <xmmintrin.h>
 
 // @f4 0x14123f4d0
-namespace ns_lambda_3917b636_operator_call_CombatAIFormulas_Ranged {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatAIFormulas_Ranged(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Ranged_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatAIFormulas_Ranged
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_3917b636_operator_call
 
 // @f4 0x14123f520
-namespace ns_lambda_4b841932_operator_call_CombatAIFormulas_Ranged {
+namespace ns_CombatAIFormulas_Ranged_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -32,29 +34,29 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CombatAIFormulas_Ranged(void* context, ManagedObject* const& object)
+bool CombatAIFormulas_Ranged_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatAIFormulas_Ranged
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_4b841932_operator_call
 
 // @f4 0x14123f610
 namespace ns_CombatAIFormulas_CalcRangedBowAttackChance {
 float LerpByFactor(float value, float from, float to);
 float CombatAIFormulas_CalcRangedModifiedOffensiveMult(void* actor);
-float CombatAIFormulas_Interpolate_float_float_float_float_float(float value, float fromLow, float fromHigh, float toLow, float toHigh);
+float CombatAIFormulas_Interpolate_2(float value, float fromLow, float fromHigh, float toLow, float toHigh);
 
 extern float fCombatRangedBowAttackChanceMin_uValue_str;
 extern float fCombatRangedBowAttackChanceMax_uValue_str;
@@ -93,7 +95,7 @@ float CombatActor::CombatAIFormulas_CalcRangedBowAttackChance() {
         if (elapsed >= limit) {
             elapsed = limit;
         }
-        return CombatAIFormulas_Interpolate_float_float_float_float_float(elapsed, 0.0f, limit, 0.0f, fCombatRangedBowAttackChanceLastAttackBonus_uValue_str * base) + base;
+        return CombatAIFormulas_Interpolate_2(elapsed, 0.0f, limit, 0.0f, fCombatRangedBowAttackChanceLastAttackBonus_uValue_str * base) + base;
     }
     return base;
 }
@@ -197,10 +199,10 @@ public:
 };
 typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
 extern float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor &);
-extern float CombatAIFormulas_Interpolate_float_float_float(float, float, float);
+extern float CombatAIFormulas_Interpolate(float, float, float);
 extern float BSRandom_Float(float, float);
 extern float CombatAIFormulas_CalcRangedGunRecoil(Actor *, const Weapon &);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float(float, float, float, float, float);
+extern float CombatAIFormulas_Interpolate_2(float, float, float, float, float);
 extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor &);
 extern SettingT<GameSettingCollection> fCombatRangedGunFireWaitTimeMin;
 extern SettingT<GameSettingCollection> fCombatRangedGunFireWaitTimeMax;
@@ -254,11 +256,11 @@ float CombatAIFormulas::CalcRangedGunFireWaitTime(Actor *apActor,
   time = time > 0.0f ? time : 0.0f;
   float offensive = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
   float maxWait =
-      CombatAIFormulas_Interpolate_float_float_float(offensive, fCombatRangedGunFireWaitTimeMax.uValue.f,
+      CombatAIFormulas_Interpolate(offensive, fCombatRangedGunFireWaitTimeMax.uValue.f,
                     fCombatRangedGunFireWaitTimeMin.uValue.f);
   time += BSRandom_Float(0.0f, BSRandom_Float(0.0f, maxWait));
   float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
-  time += CombatAIFormulas_Interpolate_float_float_float_float_float(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
+  time += CombatAIFormulas_Interpolate_2(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
                         fCombatRangedGunSemiAutoRecoilMax.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMin.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMax.uValue.f);
@@ -269,7 +271,7 @@ float CombatAIFormulas::CalcRangedGunFireWaitTime(Actor *apActor,
     float multMin = fCombatRangedGunFireWaitMovementSpeedMultMin.uValue.f;
     speedMult = BSRandom_Float(
         multMin,
-        CombatAIFormulas_Interpolate_float_float_float_float_float(speed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        CombatAIFormulas_Interpolate_2(speed, fCombatRangedGunMovementSpeedMin.uValue.f,
                       fCombatRangedGunMovementSpeedMax.uValue.f, multMin,
                       fCombatRangedGunFireWaitMovementSpeedMultMax.uValue.f));
   }
@@ -361,10 +363,10 @@ public:
 };
 typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
 extern float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor &);
-extern float CombatAIFormulas_Interpolate_float_float_float(float, float, float);
+extern float CombatAIFormulas_Interpolate(float, float, float);
 extern float BSRandom_Float(float, float);
 extern float CombatAIFormulas_CalcRangedGunRecoil(Actor *, const Weapon &);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float(float, float, float, float, float);
+extern float CombatAIFormulas_Interpolate_2(float, float, float, float, float);
 extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor &);
 extern SettingT<GameSettingCollection> fCombatRangedGunSuppressionFireWaitTimeMin;
 extern SettingT<GameSettingCollection> fCombatRangedGunSuppressionFireWaitTimeMax;
@@ -418,11 +420,11 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
   time = time > 0.0f ? time : 0.0f;
   float offensive = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
   float maxWait =
-      CombatAIFormulas_Interpolate_float_float_float(offensive, fCombatRangedGunSuppressionFireWaitTimeMax.uValue.f,
+      CombatAIFormulas_Interpolate(offensive, fCombatRangedGunSuppressionFireWaitTimeMax.uValue.f,
                     fCombatRangedGunSuppressionFireWaitTimeMin.uValue.f);
   time += BSRandom_Float(0.0f, BSRandom_Float(0.0f, maxWait));
   float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
-  time += CombatAIFormulas_Interpolate_float_float_float_float_float(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
+  time += CombatAIFormulas_Interpolate_2(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
                         fCombatRangedGunSemiAutoRecoilMax.uValue.f,
                         fCombatRangedGunSuppressionFireWaitRecoilTimeMin.uValue.f,
                         fCombatRangedGunSuppressionFireWaitRecoilTimeMax.uValue.f);
@@ -433,7 +435,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionFireWaitTime(Actor *apActor,
     float multMin = fCombatRangedGunFireWaitMovementSpeedMultMin.uValue.f;
     speedMult = BSRandom_Float(
         multMin,
-        CombatAIFormulas_Interpolate_float_float_float_float_float(speed, fCombatRangedGunMovementSpeedMin.uValue.f,
+        CombatAIFormulas_Interpolate_2(speed, fCombatRangedGunMovementSpeedMin.uValue.f,
                       fCombatRangedGunMovementSpeedMax.uValue.f, multMin,
                       fCombatRangedGunFireWaitMovementSpeedMultMax.uValue.f));
   }
@@ -1099,10 +1101,10 @@ typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
 extern float CombatAIFormulas_CalcRangedGunRecoil(Actor *, const Weapon &);
 extern BGSProjectile *TESObjectWEAP_GetProjectile(const TESObjectWEAP *, const TESAmmo *,
                                     const TESObjectWEAP::InstanceData *);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(float, float, float, float, float, float, float);
+extern float CombatAIFormulas_Interpolate_4(float, float, float, float, float, float, float);
 extern float BSRandom_Float(float, float);
-extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(const TESObjectREFR *, const TESObjectREFR *);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float(float, float, float, float, float);
+extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR(const TESObjectREFR *, const TESObjectREFR *);
+extern float CombatAIFormulas_Interpolate_2(float, float, float, float, float);
 extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor &);
 extern SettingT<GameSettingCollection> fCombatRangedGunAutomaticRecoilMin;
 extern SettingT<GameSettingCollection> fCombatRangedGunAutomaticRecoilMid;
@@ -1153,7 +1155,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
       TESObjectWEAP_GetProjectile(arWeapon.object, ammo, arWeapon.data);
   float time;
   if (recoil > 0.0f && (!projectile || !projectile->IsContinuous()))
-    time = CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+    time = CombatAIFormulas_Interpolate_4(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
                          fCombatRangedGunAutomaticRecoilMid.uValue.f,
                          fCombatRangedGunAutomaticRecoilMax.uValue.f,
                          fCombatRangedGunSuppressionBurstFireTimeMax.uValue.f,
@@ -1169,7 +1171,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
           ? fCombatRangedGunChargeFireTimeMult.uValue.f * arWeapon.ChargeTime()
           : 0.0f;
   time += charge;
-  float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_TESObjectREFR(apActor, apTarget);
+  float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR(apActor, apTarget);
   float nearRange =
       arWeapon.Range() * fCombatRangedGunBurstFireTimeMinDistanceMult.uValue.f;
   nearRange = nearRange > fCombatRangedGunBurstFireTimeMinDistance.uValue.f
@@ -1180,7 +1182,7 @@ float CombatAIFormulas::CalcRangedGunSuppressionBurstFireTime(
   farRange = farRange >= fCombatRangedGunBurstFireTimeMaxDistance.uValue.f
                  ? fCombatRangedGunBurstFireTimeMaxDistance.uValue.f
                  : farRange;
-  float distanceMult = CombatAIFormulas_Interpolate_float_float_float_float_float(
+  float distanceMult = CombatAIFormulas_Interpolate_2(
       distance, nearRange * nearRange, farRange * farRange,
       fCombatRangedGunSuppressionBurstFireTimeDistanceMult.uValue.f,
       -fCombatRangedGunSuppressionBurstFireTimeDistanceMult.uValue.f);
@@ -1625,7 +1627,7 @@ float CombatAIFormulas::CalcRangedGunRecoil(Actor* actor, const BGSObjectInstanc
 // @f4 0x141240610
 namespace ns_CombatAIFormulas_CalcRangedGunReloadBehindCoverChance {
 extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset();
-extern "C" void CombatAIFormulas_Interpolate_float_float_float_float(float, float, float, float);
+extern "C" void CombatAIFormulas_Interpolate_3(float, float, float, float);
 
 extern float fCombatRangedGunReloadBehindCoverChanceMin_uValue_str;
 extern float fCombatRangedGunReloadBehindCoverChanceMid_uValue_str;
@@ -1633,12 +1635,12 @@ extern float fCombatRangedGunReloadBehindCoverChanceMax_uValue_str;
 
 void CombatAIFormulas_CalcRangedGunReloadBehindCoverChance()
 {
-    CombatAIFormulas_Interpolate_float_float_float_float(CombatAIFormulas_CalcModifiedDefensiveMultOffset(), fCombatRangedGunReloadBehindCoverChanceMin_uValue_str, fCombatRangedGunReloadBehindCoverChanceMid_uValue_str, fCombatRangedGunReloadBehindCoverChanceMax_uValue_str);
+    CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcModifiedDefensiveMultOffset(), fCombatRangedGunReloadBehindCoverChanceMin_uValue_str, fCombatRangedGunReloadBehindCoverChanceMid_uValue_str, fCombatRangedGunReloadBehindCoverChanceMax_uValue_str);
 }
 }   // namespace ns_CombatAIFormulas_CalcRangedGunReloadBehindCoverChance
 
 // @f4 0x141240640
-namespace ns_CombatAIFormulas_CalcTimeUntilReload_Actor {
+namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged {
 class Actor;
 
 // What the visit callback captures: the actor and the running minimum.
@@ -1665,7 +1667,7 @@ public:
 };
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).
-float CombatAIFormulas_CalcTimeUntilReload_Actor(Actor* actor)
+float CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged(Actor* actor)
 {
     float minimum = real_7f7fffff;
     MinimumCaptures captures = { &actor, &minimum };
@@ -1674,10 +1676,10 @@ float CombatAIFormulas_CalcTimeUntilReload_Actor(Actor* actor)
     AIProcess_ForEachEquippedItem_lambda_4a42bf54(manager, 0x2B, &visitor);
     return minimum;
 }
-}   // namespace ns_CombatAIFormulas_CalcTimeUntilReload_Actor
+}   // namespace ns_CombatAIFormulas_CalcTimeUntilReload_CombatAIFormulas_Ranged
 
 // @f4 0x1412406a0
-namespace ns_CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex {
+namespace ns_CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT {
 class Actor;
 class BGSEquipIndex {
 public:
@@ -1730,12 +1732,12 @@ public:
 typedef BGSObjectInstanceT<TESObjectWEAP> Weapon;
 extern unsigned Actor_GetCurrentAmmoCount(const Actor *, BGSEquipIndex);
 extern float CombatAIFormulas_CalcRangedGunRecoil(Actor *, const Weapon &);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(float, float, float, float, float, float, float);
+extern float CombatAIFormulas_Interpolate_4(float, float, float, float, float, float, float);
 extern float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor &);
-extern float CombatAIFormulas_Interpolate_float_float_float(float, float, float);
+extern float CombatAIFormulas_Interpolate(float, float, float);
 extern float TESObjectWEAP_GetShotsPerSecond(const TESObjectWEAP *,
                            const TESObjectWEAP::InstanceData *);
-extern float CombatAIFormulas_Interpolate_float_float_float_float_float(float, float, float, float, float);
+extern float CombatAIFormulas_Interpolate_2(float, float, float, float, float);
 extern SettingT<GameSettingCollection> fCombatRangedGunAutomaticRecoilMax;
 extern SettingT<GameSettingCollection> fCombatRangedGunAutomaticRecoilMid;
 extern SettingT<GameSettingCollection> fCombatRangedGunAutomaticRecoilMin;
@@ -1775,7 +1777,7 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
     float recoil = CombatAIFormulas_CalcRangedGunRecoil(apActor, arWeapon);
     if (arWeapon.HasFlag(15)) {
       float burst =
-          CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+          CombatAIFormulas_Interpolate_4(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
                         fCombatRangedGunAutomaticRecoilMid.uValue.f,
                         fCombatRangedGunAutomaticRecoilMax.uValue.f,
                         fCombatRangedGunBurstFireTimeMax.uValue.f,
@@ -1783,11 +1785,11 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
                         fCombatRangedGunBurstFireTimeMin.uValue.f);
       float offense = CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor);
       float cooldown =
-          CombatAIFormulas_Interpolate_float_float_float(offense, fCombatRangedGunCooldownTimeMax.uValue.f,
+          CombatAIFormulas_Interpolate(offense, fCombatRangedGunCooldownTimeMax.uValue.f,
                         fCombatRangedGunCooldownTimeMin.uValue.f) *
           0.25f;
       float recoilTime =
-          CombatAIFormulas_Interpolate_float_float_float_float_float_float_float(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
+          CombatAIFormulas_Interpolate_4(recoil, fCombatRangedGunAutomaticRecoilMin.uValue.f,
                         fCombatRangedGunAutomaticRecoilMid.uValue.f,
                         fCombatRangedGunAutomaticRecoilMax.uValue.f,
                         fCombatRangedGunCooldownRecoilTimeMax.uValue.f,
@@ -1818,11 +1820,11 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
       shotTime = shotTime > fCombatRangedGunShotTime.uValue.f
                      ? shotTime
                      : fCombatRangedGunShotTime.uValue.f;
-      float wait = CombatAIFormulas_Interpolate_float_float_float(CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor),
+      float wait = CombatAIFormulas_Interpolate(CombatAIFormulas_CalcRangedModifiedOffensiveMult(*apActor),
                                  fCombatRangedGunFireWaitTimeMax.uValue.f,
                                  fCombatRangedGunFireWaitTimeMin.uValue.f);
       float recoilWait =
-          CombatAIFormulas_Interpolate_float_float_float_float_float(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
+          CombatAIFormulas_Interpolate_2(recoil, fCombatRangedGunSemiAutoRecoilMin.uValue.f,
                         fCombatRangedGunSemiAutoRecoilMax.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMin.uValue.f,
                         fCombatRangedGunFireWaitRecoilTimeMax.uValue.f);
@@ -1831,7 +1833,7 @@ float CombatAIFormulas::CalcTimeUntilReload(Actor *apActor,
   }
   return time;
 }
-}   // namespace ns_CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex
+}   // namespace ns_CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT
 
 // @f4 0x1412409d0
 namespace ns_CombatAIFormulas_CalcRangedThrowChance {
@@ -1862,30 +1864,30 @@ float CombatAIFormulas_CalcRangedGrenadeThrowChance()
 }   // namespace ns_CombatAIFormulas_CalcRangedGrenadeThrowChance
 
 // @f4 0x141240a40
-namespace ns_lambda_9030f98b_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_9030f98b_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_9030f98b_operator_call(Target** slot)
+int CombatAIFormulas_Ranged_lambda_9030f98b_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_9030f98b_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_9030f98b_operator_call
 
 // @f4 0x141240a70
-namespace ns_lambda_a298c9eb_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a298c9eb_operator_call(Target** slot)
+int CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a298c9eb_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_a298c9eb_operator_call
 
 // @f4 0x141240a90
 namespace ns_ShouldUseBurstFire {
@@ -1927,7 +1929,7 @@ bool ShouldUseBurstFire(Holder* self, float amount)
 }   // namespace ns_ShouldUseBurstFire
 
 // @f4 0x141240b80
-namespace ns_lambda_8e161735_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_8e161735_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1938,62 +1940,62 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_8e161735_operator_call(HandleOwner* owner, void** handle)
+bool CombatAIFormulas_Ranged_lambda_8e161735_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_8e161735_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_8e161735_operator_call
 
 // @f4 0x141240c00
-namespace ns_lambda_30c6048b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatAIFormulas_Ranged_lambda_30c6048b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_30c6048b_operator_call(unsigned int* apValue, void** appObject)
+bool CombatAIFormulas_Ranged_lambda_30c6048b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_30c6048b_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_30c6048b_operator_call
 
 // @f4 0x141240c90
-namespace ns_lambda_c1c1bb87_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c1c1bb87_operator_call(void*, void** handle)
+bool CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c1c1bb87_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_operator_call
 
 // @f4 0x141240cb0
-namespace ns_lambda_c1c1bb87_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_c1c1bb87_helper_func_cdecl(void* entry)
+bool CombatAIFormulas_Ranged_lambda_c1c1bb87_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_c1c1bb87_helper_func_cdecl
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_c1c1bb87_helper_func_cdecl
 
 // @f4 0x141240d00
-namespace ns_lambda_3f71f6ae_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2005,27 +2007,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_3f71f6ae_operator_call(void* context, Entry** item)
+bool CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_3f71f6ae_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_operator_call
 
 // @f4 0x141240d50
-namespace ns_lambda_3f71f6ae_helper_func_cdecl {
+namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2033,30 +2035,30 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3f71f6ae_helper_func_cdecl(ManagedObject* const& object)
+bool CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3f71f6ae_helper_func_cdecl
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_3f71f6ae_helper_func_cdecl
 
 // @f4 0x141240df0
-namespace ns_lambda_a7112686_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_a7112686_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_a7112686_operator_call(const EntryFilter* self, const void* const* entry)
+int CombatAIFormulas_Ranged_lambda_a7112686_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -2066,22 +2068,22 @@ int lambda_a7112686_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_a7112686_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_a7112686_operator_call
 
 // @f4 0x141240e30
-namespace ns_lambda_89926b15_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_89926b15_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* object);
 
 // Releases the object reached through a double indirection and reports success.
-uint32_t lambda_89926b15_operator_call(void*** handle)
+uint32_t CombatAIFormulas_Ranged_lambda_89926b15_operator_call(void*** handle)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**handle);
     return 1;
 }
-}   // namespace ns_lambda_89926b15_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_89926b15_operator_call
 
 // @f4 0x141240ed0
-namespace ns_lambda_92c3e4f2_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -2111,15 +2113,15 @@ struct Functor
     }
 };
 
-uint32_t lambda_92c3e4f2_operator_call(Functor* self, Form** form)
+uint32_t CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_92c3e4f2_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_92c3e4f2_operator_call
 
 // @f4 0x141240f30
-namespace ns_lambda_0ace15a6_operator_call {
-// src: reasoned name. Per-entry callback: for entries whose form has the wanted form type, computes a value through CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex and
+namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call {
+// src: reasoned name. Per-entry callback: for entries whose form has the wanted form type, computes a value through CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT and
 // keeps the smallest one seen; always continues.
 
 struct TESForm
@@ -2136,7 +2138,7 @@ struct FormEntry
 };
 
 struct Evaluator;
-float CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex(Evaluator* evaluator, FormEntry* entry, uint32_t value);
+float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(Evaluator* evaluator, FormEntry* entry, uint32_t value);
 
 struct MinimumState
 {
@@ -2162,7 +2164,7 @@ ForEachResult FormTypeMinimumFunctor::operator()(FormEntry& entry)
 {
     if (entry.form->formType == *formType) {
         MinimumState* s = *state;
-        float value = CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex(*s->evaluator, &entry, entry.value);
+        float value = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(*s->evaluator, &entry, entry.value);
         float current = *s->minimum;
         if (current >= value)
             current = value;
@@ -2170,7 +2172,20 @@ ForEachResult FormTypeMinimumFunctor::operator()(FormEntry& entry)
     }
     return kContinue;
 }
-}   // namespace ns_lambda_0ace15a6_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_0ace15a6_operator_call
+
+// @f4 0x141241140
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c794d273 {
+// Walks the equipped weapons of the process, calling back for the given list.
+int AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* process, uint8_t listId, const void** callbackSlot);
+
+// Visit the equipped weapons of one list, passing the caller's callback through.
+int AIProcess_ForEachEquippedWeapon_lambda_c794d273(void* process, const void* callback)
+{
+    const void* slot = callback;
+    return AIProcess_ForEachEquippedItem_lambda_4a42bf54(process, 0x2b, &slot);
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c794d273
 
 // @f4 0x142ac22c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged {
@@ -2204,52 +2219,52 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2310
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2330
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged
 
 // @f4 0x142ac2340
 namespace ns_init_DEG_15_CombatAIFormulas_Ranged {
@@ -2277,11 +2292,11 @@ void init_DEG_1_CombatAIFormulas_Ranged()
 // @f4 0x142ac2380
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged {
 extern unsigned char EmptyIdentifierSC_CombatAIFormulas_Ranged[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatAIFormulas_Ranged, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatAIFormulas_Ranged, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged
 
@@ -2384,12 +2399,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2401,37 +2416,37 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged
 
 // @f4 0x142bee380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_Ranged
 
 // @f4 0x142bee390
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_Ranged
 
 // @f4 0x142bee3a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatAIFormulas_Ranged
 
 // @f4 0x142bee3b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatAIFormulas_Ranged_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_Ranged

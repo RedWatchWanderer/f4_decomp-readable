@@ -165,7 +165,7 @@ extern float NiColor_BLACK_b;
 extern float NiPoint2_ZERO;
 extern float NiPoint2_ZERO_y;
 
-void BSFixedString_operator_assign_BSFixedString(void* destination, const void* source);
+void BSFixedString_operator_assign(void* destination, const void* source);
 void BSShaderProperty_SetMaterial(BSLightingShaderPropertyM* property, void* material, bool copy) throw();
 void BSLightingShaderMaterialEye_ctor(MaterialStorage* material);
 void BSLightingShaderMaterialEye_dtor(MaterialStorage* material);
@@ -182,7 +182,7 @@ void BSLightingShaderMaterialMultiLayerParallax_dtor(MaterialStorage* material);
 
 void MaterialDescription::SetupDataLightingShader(BSLightingShaderPropertyM* property)
 {
-    BSFixedString_operator_assign_BSFixedString(property->namec0, name);
+    BSFixedString_operator_assign(property->namec0, name);
     float fadeValue = 0.0f;
     uint64_t f = property->flags;
     if ((f & 0x20000) > 0)
@@ -310,7 +310,7 @@ struct MaterialString {
   const void *entry;
 };
 extern MaterialString *BSFixedString_ctor_char(MaterialString *, const char *);
-extern void BSFixedString_operator_assign_BSFixedString(MaterialString *, const MaterialString *);
+extern void BSFixedString_operator_assign(MaterialString *, const MaterialString *);
 extern void BSFixedString_dtor(MaterialString *);
 struct UVPoint {
   float u, v;
@@ -390,7 +390,7 @@ void BSShaderData_SetupEffectShaderProperty(EffectMaterialSettings *settings, Ef
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           settings->textures->methods->texturePath(settings->textures, 0));
-      BSFixedString_operator_assign_BSFixedString(&property->material->diffuse, text);
+      BSFixedString_operator_assign(&property->material->diffuse, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -398,7 +398,7 @@ void BSShaderData_SetupEffectShaderProperty(EffectMaterialSettings *settings, Ef
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           settings->textures->methods->texturePath(settings->textures, 1));
-      BSFixedString_operator_assign_BSFixedString(&property->material->grayscale, text);
+      BSFixedString_operator_assign(&property->material->grayscale, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -406,7 +406,7 @@ void BSShaderData_SetupEffectShaderProperty(EffectMaterialSettings *settings, Ef
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           settings->textures->methods->texturePath(settings->textures, 2));
-      BSFixedString_operator_assign_BSFixedString(&property->material->environment, text);
+      BSFixedString_operator_assign(&property->material->environment, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -414,7 +414,7 @@ void BSShaderData_SetupEffectShaderProperty(EffectMaterialSettings *settings, Ef
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           settings->textures->methods->texturePath(settings->textures, 3));
-      BSFixedString_operator_assign_BSFixedString(&property->material->normal, text);
+      BSFixedString_operator_assign(&property->material->normal, text);
       BSFixedString_dtor(&path);
     }
     {
@@ -422,7 +422,7 @@ void BSShaderData_SetupEffectShaderProperty(EffectMaterialSettings *settings, Ef
       const MaterialString *text = BSFixedString_ctor_char(
           &path,
           settings->textures->methods->texturePath(settings->textures, 4));
-      BSFixedString_operator_assign_BSFixedString(&property->material->environmentMask, text);
+      BSFixedString_operator_assign(&property->material->environmentMask, text);
       BSFixedString_dtor(&path);
     }
     property->material->clampMode = settings->clampMode;

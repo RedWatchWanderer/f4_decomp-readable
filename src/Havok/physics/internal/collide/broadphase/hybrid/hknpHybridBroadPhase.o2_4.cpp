@@ -15,7 +15,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_14179f0b0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -36,12 +36,12 @@ public:
 
 // src: PC_PDB_2019 0x14179f0b0
 template <>
-hkResult hkArray<Elem, Alloc_14179f0b0>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_14179f0b0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }
@@ -49,17 +49,17 @@ hkResult hkArray<Elem, Alloc_14179f0b0>::reserve(int n) {
 
 // @f4 0x14179f110
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_reserve {
-struct HashSlot_14179a7c0;
-struct HashTable_14179a7c0;
-struct HashSlot_1414e1450;
-struct HashTable_1414e1450;
+struct LocalHashSlot;
+struct LocalHashTable;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_14179f110
+struct HashSlotCopy
 {
     uint32_t value;
 };
 
-struct HashTable_14179f110
+struct HashTableCopy
 {
     int unk00;
     int unk04;
@@ -68,9 +68,9 @@ struct HashTable_14179f110
 };
 
 extern uint32_t hkContainerTempAllocator_s_alloc;
-void hkArrayUtil_reserve(HashSlot_14179a7c0*, void*, HashTable_14179a7c0*, int, int);
+void hkArrayUtil_reserve(LocalHashSlot*, void*, LocalHashTable*, int, int);
 
-HashSlot_14179f110* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTable_14179f110* table, HashSlot_14179f110* slot, int capacity)
+HashSlotCopy* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTableCopy* table, HashSlotCopy* slot, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -78,7 +78,7 @@ HashSlot_14179f110* hkArray_hknpBodyId_hkContainerTempAllocator_reserve(HashTabl
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot_14179a7c0*>((HashSlot_1414e1450*)slot), &hkContainerTempAllocator_s_alloc, reinterpret_cast<HashTable_14179a7c0*>((HashTable_1414e1450*)table), capacity, 4);
+        hkArrayUtil_reserve(reinterpret_cast<LocalHashSlot*>((HashSlot*)slot), &hkContainerTempAllocator_s_alloc, reinterpret_cast<LocalHashTable*>((HashTable*)table), capacity, 4);
     }
     else
     {
@@ -99,7 +99,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_14179f280 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -120,19 +120,19 @@ public:
 
 // src: PC_PDB_2019 0x14179f280
 template <>
-void hkArray<Elem, Alloc_14179f280>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_14179f280::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
 }   // namespace ns_hkArray_int_hkContainerTempAllocator_setSize
 
 // @f4 0x14179f2e0
-namespace ns_hkArray_setSize_hknpHybridBroadPhase {
+namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -142,7 +142,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_14179f2e0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -163,19 +163,19 @@ public:
 
 // src: PC_PDB_2019 0x14179f2e0
 template <>
-void hkArray<Elem, Alloc_14179f2e0>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_14179f2e0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
-}   // namespace ns_hkArray_setSize_hknpHybridBroadPhase
+}   // namespace ns_hkArray_setSize_hknpHybridAabbTree_Node_hkContainerTempAllocator
 
 // @f4 0x14179f340
-namespace ns_hkArray_setSize_hknpHybridBroadPhase_2 {
+namespace ns_hkArray_setSize_TraverseHelper {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -185,7 +185,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-struct Alloc_14179f340 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
 };
 struct Elem {
@@ -206,16 +206,16 @@ public:
 
 // src: PC_PDB_2019 0x14179f340
 template <>
-void hkArray<Elem, Alloc_14179f340>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_14179f340::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
-}   // namespace ns_hkArray_setSize_hknpHybridBroadPhase_2
+}   // namespace ns_hkArray_setSize_TraverseHelper
 
 // @f4 0x14179f3a0
 namespace ns_hkArray_hkRadixSort_SortData32_hkContainerHeapAllocator_setSize {
@@ -228,7 +228,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_14179f3a0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -249,12 +249,12 @@ public:
 
 // src: PC_PDB_2019 0x14179f3a0
 template <>
-void hkArray<Elem, Alloc_14179f3a0>::setSize(int n) {
+void hkArray<Elem, LocalAlloc>::setSize(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(Alloc_14179f3a0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     m_size = n;
 }
@@ -263,7 +263,7 @@ void hkArray<Elem, Alloc_14179f3a0>::setSize(int n) {
 // @f4 0x14179f9d0
 namespace ns_ClosestPointVisitor_visit {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[], string_423[];
+extern const char str_Et[], str_TtGetClosestPoints[];
 struct hkMonitorStream {
     struct Command {
         const char *m_commandAndMonitor;
@@ -439,7 +439,7 @@ public:
         const hknpShapeQueryInfo& queryShapeInfo, const hknpShape& targetShape, const hknpQueryFilterData& targetShapeFilterData,
         const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) {
         hkMonitorStream& monitor = hkMonitorStream::getInstance();
-        monitor.timer(string_423);
+        monitor.timer(str_TtGetClosestPoints);
         hknpShapeQueryInfo queryInfo(queryShapeInfo);
         queryInfo.m_shapeConvexRadius = query.m_shape->m_convexRadius;
         hknpShapeQueryInfo targetInfo(targetShapeInfo);
@@ -450,7 +450,7 @@ public:
         collector->m_earlyOutThreshold.setMin(collector->m_earlyOutThreshold, maxDist);
         context->m_dispatcher->getClosestPoints(context, query, queryInfo, &targetShape,
             targetShapeFilterData, targetInfo, queryToTarget, false, collector);
-        monitor.timer(string_92);
+        monitor.timer(str_Et);
     }
 };
 
@@ -523,7 +523,7 @@ namespace ns_PointQueryVisitor_visit {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -677,7 +677,7 @@ static __forceinline void queryPoint(const hknpShape &shape, hknpCollisionQueryC
                                           hkSimdFloat32::fromFloat(query.m_maxDistance));
     targetShape->vtable->queryPoint(targetShape, &m_queryContext, query, targetShapeFilterData,
                                     info, collector);
-    monitor.timer(string_92);
+    monitor.timer(str_Et);
 }
 class PointQueryVisitor {
     hkSimdFloat32 m_maxDistSquared;

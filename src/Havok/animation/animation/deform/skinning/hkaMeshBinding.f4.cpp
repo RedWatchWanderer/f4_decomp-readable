@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141a69aa0
-namespace ns_hkaMeshBinding_ctor_void {
+namespace ns_hkaMeshBinding_ctor {
 // src: PC_PDB_2019 0x141a69aa0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -77,7 +77,7 @@ hkaMeshBinding::hkaMeshBinding()
     : m_mesh(), m_originalSkeletonName(), m_name(), m_skeleton(), m_mappings(), m_boneFromSkinMeshTransforms()
 {
 }
-}   // namespace ns_hkaMeshBinding_ctor_void
+}   // namespace ns_hkaMeshBinding_ctor
 
 // @f4 0x141a69b10
 namespace ns_hkaMeshBinding_dtor {

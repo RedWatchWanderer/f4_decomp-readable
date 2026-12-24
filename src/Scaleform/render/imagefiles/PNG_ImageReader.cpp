@@ -55,7 +55,7 @@ void* Scaleform_Render_PNG_MemoryBufferImage_ctor(void* pThis, int format, const
 }   // namespace ns_Scaleform_Render_PNG_MemoryBufferImage_ctor
 
 // @f4 0x1424211e0
-namespace ns_Scaleform_MemoryFile_ctor_Scaleform_String_u_char_int {
+namespace ns_Scaleform_MemoryFile_ctor_String {
 struct Object;
 struct Object2;
 struct Object3;
@@ -85,21 +85,21 @@ struct Object3
 
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern bool Scaleform_MemoryFile_vftable[];
-void Scaleform_String_ctor_Scaleform_String(void*, void*, void*, int);
+void Scaleform_String_ctor_SF_String(void*, void*, void*, int);
 
-void* Scaleform_MemoryFile_ctor_Scaleform_String_u_char_int(Object* apArg1, Object2* apArg2, void* apArg3, int32_t apArg4)
+void* Scaleform_MemoryFile_ctor_String(Object* apArg1, Object2* apArg2, void* apArg3, int32_t apArg4)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     (&apArg1->m0)[0] = Scaleform_MemoryFile_vftable;
     (&apArg1->m8)[0] = 1;
-    Scaleform_String_ctor_Scaleform_String(&apArg1->m10, apArg2, apArg3, apArg4);
+    Scaleform_String_ctor_SF_String(&apArg1->m10, apArg2, apArg3, apArg4);
     (&apArg1->m18)[0] = apArg3;
     (&apArg1->m20)[0] = apArg4;
     (&apArg1->m24)[0] = 0;
     apArg1->m28 = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(apArg2->m0))))->m0 & 0x7fffffffffffffff) != 0 && apArg3) && 0 < apArg4 ? 1 : 0);
     return apArg1;
 }
-}   // namespace ns_Scaleform_MemoryFile_ctor_Scaleform_String_u_char_int
+}   // namespace ns_Scaleform_MemoryFile_ctor_String
 
 // @f4 0x142421280
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_ctor {
@@ -131,7 +131,7 @@ Object* Scaleform_Render_PNG_PNGFileImageSource_ctor(Object* apThis, unsigned __
 namespace ns_Scaleform_Render_PNG_LibPNGInput_dtor {
 extern "C" void* Scaleform_Render_PNG_LibPNGInput_vftable;
 extern "C" void* Scaleform_Render_PNG_Input_vftable;
-extern "C" void png_destroy_read_struct_2(void* self, void* ptr, bool flag);
+extern "C" void png_destroy_read_struct(void* self, void* ptr, bool flag);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct Cls {
@@ -145,7 +145,7 @@ extern "C" void Scaleform_Render_PNG_LibPNGInput_dtor(Cls* self)
 {
     self->vtable = &Scaleform_Render_PNG_LibPNGInput_vftable;
     if (self->unk1a0 != 0) {
-        png_destroy_read_struct_2(&self->unk08[0], &self->unk08[8], false);
+        png_destroy_read_struct(&self->unk08[0], &self->unk08[8], false);
     }
     if (self->ptr198 != nullptr) {
         Scaleform_RefCountImpl_Release(self->ptr198);
@@ -243,18 +243,18 @@ void Scaleform_Render_PNG_PNGFileImageSource_dtor(Object* apThis)
 }   // namespace ns_Scaleform_Render_PNG_PNGFileImageSource_dtor
 
 // @f4 0x142421400
-namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_PNG_ImageReader {
+namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_PNG {
 extern void* Scaleform_Render_ImageFileHandler_vftable[];
 void FreeDefaultAlignedAllocation(void* apMemory);
 
-void** Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_PNG_ImageReader(void** apThis, unsigned int auiFlags)
+void** Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_PNG(void** apThis, unsigned int auiFlags)
 {
 	*apThis = Scaleform_Render_ImageFileHandler_vftable;
 	if (auiFlags & 1)
 		FreeDefaultAlignedAllocation(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_PNG_ImageReader
+}   // namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_PNG
 
 // @f4 0x142421430
 namespace ns_Scaleform_Render_ImageFileWriter_Mixin_scalar_deleting_dtor {
@@ -375,7 +375,7 @@ public:
 extern char Scaleform_Render_PNG_LibPNGInput_vftable[];
 extern char Scaleform_Render_PNG_Input_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
-void png_destroy_read_struct_2(void*, void*, unsigned int);
+void png_destroy_read_struct(void*, void*, unsigned int);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 Object* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
@@ -383,7 +383,7 @@ Object* Scaleform_Render_PNG_LibPNGInput_scalar_deleting_dtor(Object* apThis, un
 	apThis->p0 = Scaleform_Render_PNG_LibPNGInput_vftable;
 	if (apThis->u1a0)
 	{
-	png_destroy_read_struct_2(&apThis->k8, &apThis->k10, 0);
+	png_destroy_read_struct(&apThis->k8, &apThis->k10, 0);
 	}
 	unsigned __int64 v0 = apThis->u198;
 	if (v0)
@@ -588,22 +588,22 @@ struct png_info_def;
 void longjmp_2(jmp_buf env, int value);
 
 // libpng (statically linked into Scaleform): the functions this reader calls.
-jmp_buf* png_set_longjmp_fn_2(png_struct_def* png_ptr, void (*longjmp_fn)(jmp_buf, int), size_t jmp_buf_size); // png_set_longjmp_fn
-void png_set_sig_bytes_2(png_struct_def* png_ptr, int num_bytes);                     // png_set_sig_bytes
-void png_read_info_2(png_struct_def* png_ptr, png_info_def* info_ptr);           // png_read_info
-unsigned int png_get_IHDR_2(png_struct_def* png_ptr, png_info_def* info_ptr, unsigned int* width,
+jmp_buf* png_set_longjmp_fn(png_struct_def* png_ptr, void (*longjmp_fn)(jmp_buf, int), size_t jmp_buf_size); // png_set_longjmp_fn
+void png_set_sig_bytes(png_struct_def* png_ptr, int num_bytes);                     // png_set_sig_bytes
+void png_read_info(png_struct_def* png_ptr, png_info_def* info_ptr);           // png_read_info
+unsigned int png_get_IHDR(png_struct_def* png_ptr, png_info_def* info_ptr, unsigned int* width,
                            unsigned int* height, int* bit_depth, int* color_type, int* interlace_method,
                            int* compression_method, int* filter_method);       // png_get_IHDR
-void png_set_strip_16_2(png_struct_def* png_ptr);                                   // png_set_strip_16
-void png_set_palette_to_rgb_2(png_struct_def* png_ptr);                                   // png_set_palette_to_rgb
-void png_set_expand_gray_1_2_4_to_8_2(png_struct_def* png_ptr);                                   // png_set_expand_gray_1_2_4_to_8
-unsigned int png_get_valid_2(png_struct_def* png_ptr, png_info_def* info_ptr, unsigned int flag); // png_get_valid
-void png_set_tRNS_to_alpha_2(png_struct_def* png_ptr);                                   // png_set_tRNS_to_alpha
-void png_set_gray_to_rgb_2(png_struct_def* png_ptr);                                   // png_set_gray_to_rgb
-unsigned int png_get_gAMA_2(png_struct_def* png_ptr, png_info_def* info_ptr, double* file_gamma); // png_get_gAMA
-void png_set_gamma_2(png_struct_def* png_ptr, double screen_gamma, double file_gamma);   // png_set_gamma
-void png_read_update_info_2(png_struct_def* png_ptr, png_info_def* info_ptr);           // png_read_update_info
-size_t png_get_rowbytes_2(png_struct_def* png_ptr, png_info_def* info_ptr);         // png_get_rowbytes
+void png_set_strip_16(png_struct_def* png_ptr);                                   // png_set_strip_16
+void png_set_palette_to_rgb(png_struct_def* png_ptr);                                   // png_set_palette_to_rgb
+void png_set_expand_gray_1_2_4_to_8(png_struct_def* png_ptr);                                   // png_set_expand_gray_1_2_4_to_8
+unsigned int png_get_valid(png_struct_def* png_ptr, png_info_def* info_ptr, unsigned int flag); // png_get_valid
+void png_set_tRNS_to_alpha(png_struct_def* png_ptr);                                   // png_set_tRNS_to_alpha
+void png_set_gray_to_rgb(png_struct_def* png_ptr);                                   // png_set_gray_to_rgb
+unsigned int png_get_gAMA(png_struct_def* png_ptr, png_info_def* info_ptr, double* file_gamma); // png_get_gAMA
+void png_set_gamma(png_struct_def* png_ptr, double screen_gamma, double file_gamma);   // png_set_gamma
+void png_read_update_info(png_struct_def* png_ptr, png_info_def* info_ptr);           // png_read_update_info
+size_t png_get_rowbytes(png_struct_def* png_ptr, png_info_def* info_ptr);         // png_get_rowbytes
 
 // The reader's libpng state.
 struct PNGReadContext {
@@ -621,31 +621,31 @@ struct PNGReadContext {
 
 int PNGReadContext::Scaleform_Render_PNG_GFxPngReadInfo()
 {
-    if (setjmp(*png_set_longjmp_fn_2(pPng, longjmp_2, sizeof(jmp_buf))))
+    if (setjmp(*png_set_longjmp_fn(pPng, longjmp_2, sizeof(jmp_buf))))
         return 0;
 
-    png_set_sig_bytes_2(pPng, 8);
-    png_read_info_2(pPng, pInfo);
-    png_get_IHDR_2(pPng, pInfo, &Width, &Height, &BitDepth, &ColorType, &InterlaceType, 0, 0);
+    png_set_sig_bytes(pPng, 8);
+    png_read_info(pPng, pInfo);
+    png_get_IHDR(pPng, pInfo, &Width, &Height, &BitDepth, &ColorType, &InterlaceType, 0, 0);
 
     if (BitDepth == 16)
-        png_set_strip_16_2(pPng);
+        png_set_strip_16(pPng);
     if (ColorType == 3)
-        png_set_palette_to_rgb_2(pPng);
+        png_set_palette_to_rgb(pPng);
     if (BitDepth < 8)
-        png_set_expand_gray_1_2_4_to_8_2(pPng);
-    if (png_get_valid_2(pPng, pInfo, 0x10))
-        png_set_tRNS_to_alpha_2(pPng);
+        png_set_expand_gray_1_2_4_to_8(pPng);
+    if (png_get_valid(pPng, pInfo, 0x10))
+        png_set_tRNS_to_alpha(pPng);
     if (ColorType == 0 || ColorType == 4)
-        png_set_gray_to_rgb_2(pPng);
+        png_set_gray_to_rgb(pPng);
 
     double fileGamma;
-    if (png_get_gAMA_2(pPng, pInfo, &fileGamma))
-        png_set_gamma_2(pPng, 2.2, fileGamma);
+    if (png_get_gAMA(pPng, pInfo, &fileGamma))
+        png_set_gamma(pPng, 2.2, fileGamma);
 
-    png_read_update_info_2(pPng, pInfo);
-    png_get_IHDR_2(pPng, pInfo, &Width, &Height, &BitDepth, &ColorType, &InterlaceType, 0, 0);
-    RowBytes = (unsigned int)png_get_rowbytes_2(pPng, pInfo);
+    png_read_update_info(pPng, pInfo);
+    png_get_IHDR(pPng, pInfo, &Width, &Height, &BitDepth, &ColorType, &InterlaceType, 0, 0);
+    RowBytes = (unsigned int)png_get_rowbytes(pPng, pInfo);
     return 1;
 }
 }   // namespace ns_Scaleform_Render_PNG_GFxPngReadInfo
@@ -723,17 +723,17 @@ namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadData {
 // Scaleform_Render_PNG_LibPNGInput_ReadData: 23 bytes.
 
 // The callee operates on a stored object at offset +8 of the receiver.
-extern "C" void png_read_image_2(void* object);
+extern "C" void png_read_image(void* object);
 
 struct OwnerHolder {
     void* reserved; // +0x00
     void* object;   // +0x08
 };
 
-// src: reasoned name — passes the held object to png_read_image_2 and reports success.
+// src: reasoned name — passes the held object to png_read_image and reports success.
 int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
 {
-    png_read_image_2(self->object);
+    png_read_image(self->object);
     return true;
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadData
@@ -798,11 +798,11 @@ struct Object
 	unsigned __int64 u8;
 };
 
-void png_read_row_2(unsigned __int64, unsigned __int64, unsigned int);
+void png_read_row(unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned int Scaleform_Render_PNG_LibPNGInput_ReadScanline(Object* apThis, unsigned __int64 auiArg1)
 {
-	png_read_row_2(apThis->u8, auiArg1, 0);
+	png_read_row(apThis->u8, auiArg1, 0);
 	return 1;
 }
 }   // namespace ns_Scaleform_Render_PNG_LibPNGInput_ReadScanline
@@ -846,10 +846,10 @@ struct Object2
 int Scaleform_Render_PNG_GFxPngReadInfo(void*);
 void Scaleform_Render_PNG_png_error_handler();
 void Scaleform_Render_PNG_png_read_data();
-void* png_create_info_struct_2(void*);
+void* png_create_info_struct(void*);
 void* png_create_read_struct(const char*, void*, void (*)(), int);
-void* png_destroy_read_struct_2(void*, void*, int);
-void* png_set_read_fn_2(void*, void*, void (*)());
+void* png_destroy_read_struct(void*, void*, int);
+void* png_set_read_fn(void*, void*, void (*)());
 
 bool Scaleform_Render_PNG_LibPNGInput_StartImage(LibPNGInput* apThis)
 {
@@ -865,18 +865,18 @@ bool Scaleform_Render_PNG_LibPNGInput_StartImage(LibPNGInput* apThis)
     {
         return 0;
     }
-    void* result4 = png_create_info_struct_2(result3);
+    void* result4 = png_create_info_struct(result3);
     apThis->m10 = result4;
     if (result4 == 0)
     {
-        png_destroy_read_struct_2(&apThis->m8, 0, 0);
+        png_destroy_read_struct(&apThis->m8, 0, 0);
         return false;
     }
-    png_set_read_fn_2(apThis->m8, apThis->m198, Scaleform_Render_PNG_png_read_data);
+    png_set_read_fn(apThis->m8, apThis->m198, Scaleform_Render_PNG_png_read_data);
     int result7 = Scaleform_Render_PNG_GFxPngReadInfo(&apThis->m8);
     if (result7 == 0)
     {
-        png_destroy_read_struct_2(&apThis->m8, &apThis->m10, 0);
+        png_destroy_read_struct(&apThis->m8, &apThis->m10, 0);
         return false;
     }
     apThis->m1a0 = 1;
@@ -934,14 +934,14 @@ public:
 };
 
 struct StreamReader;
-DataStream* png_get_io_ptr_2(StreamReader* reader);
-__declspec(noreturn) void png_error_2(StreamReader* reader, const char* message);
+DataStream* png_get_io_ptr(StreamReader* reader);
+__declspec(noreturn) void png_error(StreamReader* reader, const char* message);
 
 // Reads exactly size bytes or fails.
 void Scaleform_Render_PNG_png_read_data(StreamReader* reader, void* buffer, size_t size) {
-    int32_t read = png_get_io_ptr_2(reader)->Read(buffer, static_cast<uint32_t>(size));
+    int32_t read = png_get_io_ptr(reader)->Read(buffer, static_cast<uint32_t>(size));
     if (read < 0 || static_cast<size_t>(read) != size) {
-        png_error_2(reader, "Read Error.");
+        png_error(reader, "Read Error.");
     }
 }
 }   // namespace ns_Scaleform_Render_PNG_png_read_data
@@ -950,18 +950,18 @@ void Scaleform_Render_PNG_png_read_data(StreamReader* reader, void* buffer, size
 namespace ns_Scaleform_Render_PNG_png_write_data {
 // src: PC_PDB_2019 0x142422770
 
-extern const char string_2651[];
-void* png_get_io_ptr_2(void* self);
-__declspec(noreturn) void png_error_2(void* self, const char* message);
+extern const char str_Write_Error[];
+void* png_get_io_ptr(void* self);
+__declspec(noreturn) void png_error(void* self, const char* message);
 
 // Scaleform::Render::PNG::png_write_data
 void Scaleform_Render_PNG_png_write_data(void* self, const void* data, size_t length)
 {
-    void* stream = png_get_io_ptr_2(self);
+    void* stream = png_get_io_ptr(self);
     void** vtbl = *(void***)stream;
     int written = ((int (*)(void*, const void*, int))vtbl[9])(stream, data, (int)length);
     if (written < 0 || (size_t)(long long)written != length) {
-        png_error_2(self, string_2651);
+        png_error(self, str_Write_Error);
     }
 }
 }   // namespace ns_Scaleform_Render_PNG_png_write_data

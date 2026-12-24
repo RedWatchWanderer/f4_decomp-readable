@@ -5,7 +5,7 @@
 #include "NiMatrix3.h"
 #include "TESObjectREFR.h"
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const float fCombatAreaHoldPositionMinimumRadius_uValue_str, fCombatAreaHoldPositionMinimumHeight_uValue_str;
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
 namespace CombatMathUtilities {
@@ -114,7 +114,7 @@ static inline Handle handleFor(TESObjectREFR *ref) {
 struct WorldLocation {
   NiPoint3 position;
   TESForm *space;
-  WorldLocation() : position(NiPoint3_ZERO_2), space(0) {}
+  WorldLocation() : position(NiPoint3_ZERO), space(0) {}
 };
 class IAIWorldLocation {
 public:

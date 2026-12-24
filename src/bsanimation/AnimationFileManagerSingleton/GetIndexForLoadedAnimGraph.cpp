@@ -44,23 +44,23 @@ public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 };
 
-extern BSTArray<LoadedIdleAnimData> LoadedHandleAndBindingA_2;   // LoadedHandleAndBindingA (src: PC_PDB_2019 data name)
-extern BSReadWriteLock LoadedIdleLock_2;                // LoadedIdleLock (src: PC_PDB_2019 data name)
+extern BSTArray<LoadedIdleAnimData> LoadedHandleAndBindingA;   // LoadedHandleAndBindingA (src: PC_PDB_2019 data name)
+extern BSReadWriteLock LoadedIdleLock;                // LoadedIdleLock (src: PC_PDB_2019 data name)
 
 namespace
 {
     unsigned int GetIndexForLoadedAnimGraph(unsigned __int64 auiAnimationGraph, const char* apFilename)
     {
-        LoadedIdleLock_2.LockForRead();
+        LoadedIdleLock.LockForRead();
         unsigned int uiIndex = 0xFFFFFFFF;
-        for (unsigned int i = 0; uiIndex == 0xFFFFFFFF && i < LoadedHandleAndBindingA_2.GetSize(); ++i) {
-            if (LoadedHandleAndBindingA_2[i].uiAnimationGraph == auiAnimationGraph
-                && (!apFilename || LoadedHandleAndBindingA_2[i].strFilename == apFilename)
-                && LoadedHandleAndBindingA_2[i].uiLoadedHandle == 0xFFFFFFFF) {
+        for (unsigned int i = 0; uiIndex == 0xFFFFFFFF && i < LoadedHandleAndBindingA.GetSize(); ++i) {
+            if (LoadedHandleAndBindingA[i].uiAnimationGraph == auiAnimationGraph
+                && (!apFilename || LoadedHandleAndBindingA[i].strFilename == apFilename)
+                && LoadedHandleAndBindingA[i].uiLoadedHandle == 0xFFFFFFFF) {
                 uiIndex = i;
             }
         }
-        LoadedIdleLock_2.UnlockRead();
+        LoadedIdleLock.UnlockRead();
         return uiIndex;
     }
 }

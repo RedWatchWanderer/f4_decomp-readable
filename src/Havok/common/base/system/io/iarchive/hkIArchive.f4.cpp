@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141941160
-namespace ns_hkIArchive_ctor_char_hkBool {
+namespace ns_hkIArchive_ctor_char {
 class hkStreamReader : public hkReferencedObject {
 };
 
@@ -30,7 +30,7 @@ hkIArchive::hkIArchive(const char* filename, hkBool bs) : m_byteSwap(bs)
 {
     m_streamReader = hkSingleton_hkFileSystem_s_instance->openReader(filename);
 }
-}   // namespace ns_hkIArchive_ctor_char_hkBool
+}   // namespace ns_hkIArchive_ctor_char
 
 // @f4 0x1419412e0
 namespace ns_hkIArchive_dtor {

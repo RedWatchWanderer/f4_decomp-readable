@@ -222,7 +222,7 @@ public:
     void RemovePath(const CombatPath* apPath);
 };
 
-extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_112;  // CombatPathManager::pinstanceS
+extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;  // CombatPathManager::pinstanceS
 
 class CombatPathUtilities
 {
@@ -262,7 +262,7 @@ bool CombatSharedPathT<CombatPath>::StartQueuedPath()
     if (spMeetPartnerPath)
     {
         spMeetPartnerPath->Start();
-        BSTSingletonSDMBase_pinstanceS_112->RemovePath(this);
+        BSTSingletonSDMBase_pinstanceS_CombatPathManager->RemovePath(this);
         bStarted = true;
     }
     else if (UpdateCurrentRequest())

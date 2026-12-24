@@ -1,14 +1,1070 @@
 // Functions of game/interface/menus/WorkshopMenu in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "BSTEventSink.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
 #include <intrin.h>
+#include <memory>
+#include <stdlib.h>
+#include <new>
 #include "NiPointer.h"
+#include <xmmintrin.h>
 #include "Setting.h"
 #include "TESForm.h"
 #include <string.h>
 #include "BSFixedString.h"
-#include <new>
+#include "BSScrapArray.h"
+#include <algorithm>
 #include <type_traits>
+
+// @f4 0x140bede90
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_WorkshopMenu_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class Actor;
+class UIMessage;
+class HUDModeType;
+class BSGFxShaderFXTarget;
+class BSInputEnableLayer;
+struct BSTSmartPointerIntrusiveRefCount;
+enum UI_MESSAGE_TYPE { UMT_HIDE = 3 };
+enum HUDColorTypes { HCT_BUTTON_BAR = 2 };
+
+// src: PC_PDB_2019 BSFixedString
+class BSFixedString
+{
+public:
+    BSFixedString(const char* apString);
+    BSFixedString(const BSFixedString& arOther);
+    ~BSFixedString();
+
+    const char* pData;
+};
+
+// An empty path for shader data without a texture.
+inline const BSFixedString& BSShaderDataEmptyPath()
+{
+    static BSFixedString empty("");
+    return empty;
+}
+
+// src: PC_PDB_2019 BSReadWriteLock (bscore/bsreadwritelock.h; the lock word is volatile there)
+class BSReadWriteLock
+{
+public:
+    BSReadWriteLock();
+
+    unsigned int uiWriterThread;     // 0x0
+    volatile unsigned int uiLock;    // 0x4
+};
+
+class BSTAlignedHeapArrayAllocatorBase
+{
+public:
+    BSTAlignedHeapArrayAllocatorBase();
+
+    void* pBuffer;              // 0x0
+    unsigned int iAllocSize;    // 0x8
+};
+
+template <class T, class TAllocator>
+class BSTArray : public TAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() { }
+    explicit BSTArray(uint32_t auiReserve)
+    {
+        InitialReserve(BSTArrayAllocatorFunctor<TAllocator>(this), auiReserve, sizeof(T));
+    }
+
+    template <class A1, class A2, class A3>
+    void Emplace(A1 a1, A2 a2, A3 a3)
+    {
+        BSTArrayAllocatorFunctor<TAllocator> kFunctor(this);
+        uint32_t uiIndex = AddUninitialized(kFunctor, this->capacity, sizeof(T));
+        if (uiIndex != 0xFFFFFFFF)
+            new (static_cast<T*>(this->data) + uiIndex) T(a1, a2, a3);
+    }
+
+    void Add(const T& arItem)
+    {
+        BSTArrayAllocatorFunctor<TAllocator> kFunctor(this);
+        uint32_t uiIndex = AddUninitialized(kFunctor, this->capacity, sizeof(T));
+        if (uiIndex != 0xFFFFFFFF)
+            new (static_cast<T*>(this->data) + uiIndex) T(arItem);
+    }
+};
+
+// Reference counted on the object itself.
+template <class T, class TPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pObject(0) { }
+    BSTSmartPointer& operator=(T* apObject)
+    {
+        T* pOld = pObject;
+        if (apObject != pOld)
+        {
+            if (apObject)
+                _InterlockedIncrement(&apObject->iRefCount);
+            pObject = apObject;
+            if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+                delete pOld;
+        }
+        return *this;
+    }
+
+    T* pObject;
+};
+
+namespace Scaleform
+{
+template <class T>
+class Ptr
+{
+public:
+    T* pObject;
+};
+
+namespace GFx
+{
+class Movie
+{
+public:
+    enum ScaleModeType { SM_ExactFit = 2 };
+};
+
+class Value
+{
+public:
+    class ObjectInterface
+    {
+    public:
+        bool SetMember(void* apData, const char* apName, const Value& arValue, bool abDisplayObject);
+        void ObjectRelease(Value* apValue, void* apData);
+    };
+
+    Value(const char* apString) : pObjectInterface(0), uiType(6) { mValue.pString = apString; }
+    Value(unsigned int auiValue) : pObjectInterface(0), uiType(4) { mValue.uiNumber = auiValue; }
+    ~Value()
+    {
+        if (IsManaged())
+            pObjectInterface->ObjectRelease(this, mValue.pData);
+    }
+
+    bool IsManaged() const { return (static_cast<unsigned char>(uiType >> 6) & 1) != 0; }
+    bool IsDisplayObject() const { return (uiType & 0x8F) == 10; }
+    bool SetMember(const char* apName, const Value& arValue)
+    {
+        return pObjectInterface->SetMember(mValue.pData, apName, arValue, IsDisplayObject());
+    }
+
+    ObjectInterface* pObjectInterface;    // 0x00
+    unsigned int uiType;                  // 0x08
+    union
+    {
+        void* pData;
+        const char* pString;
+        unsigned int uiNumber;
+    } mValue;                             // 0x10
+    void* pDataAux;                       // 0x18
+};
+}
+}
+
+class UserEventEnabledEvent;
+struct PickRefUpdateEvent;
+namespace Workshop
+{
+struct BuildableAreaEvent;
+struct PlacementStatusEvent;
+}
+
+class SWFToCodeFunctionHandler
+{
+public:
+    virtual ~SWFToCodeFunctionHandler();
+
+    void* pCodeObject;
+};
+
+class BSInputEventUser
+{
+public:
+    virtual ~BSInputEventUser();
+
+    void* pEventData;
+};
+
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
+{
+public:
+    void SetMenuCanBeVisible(bool abVisible);
+    void SetFlags(unsigned int auiFlags) { uiMenuFlags |= auiFlags; }
+
+protected:
+    IMenu();
+
+public:
+    Scaleform::GFx::Value MenuObj;                       // 0x20
+    Scaleform::Ptr<Scaleform::GFx::Movie> spMovie;       // 0x40
+    BSFixedString CustomRendererName;                    // 0x48
+    BSFixedString MenuName;                              // 0x50
+    unsigned int uiMenuFlags;                            // 0x58
+    unsigned int uiAdvanceWithoutRenderCount;            // 0x5C
+    bool bPassesTopMenuTest;                             // 0x60
+    bool bMenuCanBeVisible;                              // 0x61
+    bool bHasQuadsForCustomRenderer;                     // 0x62
+    bool bHasDoneFirstAdvanceMovie;                      // 0x63
+    unsigned int uiDepthPriority;                        // 0x64
+    int eInputContext;                                   // 0x68
+};
+
+class GameMenuBase : public IMenu
+{
+protected:
+    GameMenuBase();
+    void SetUpButtonBar(BSGFxShaderFXTarget& arParent, const char* apName, HUDColorTypes aeColor);
+
+    BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjectsA;    // 0x70
+    void* pFilterHolder;                                                       // 0x88
+    void* pButtonHintBar;                                                      // 0x90
+    uint64_t uiCachedColorFXInfosA[3];                                         // 0x98
+    uint64_t uiCachedBackgroundFXInfosA[3];                                    // 0xB0
+    uint64_t uiCachedQuadsLock;                                                // 0xC8
+    uint64_t uiMenuHUDMode[2];                                                 // 0xD0
+};
+
+class BSScaleformManager
+{
+public:
+    bool LoadMovie(IMenu& arMenu, Scaleform::Ptr<Scaleform::GFx::Movie>& arspMovie, const char* apFile, const char* apRoot,
+        Scaleform::GFx::Movie::ScaleModeType aeScaleMode, float afBackgroundAlpha);
+};
+
+class Inventory3DManager
+{
+public:
+    Inventory3DManager();
+    void Begin3D();
+
+    uint64_t uiState[40];
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    void SetTemporary();
+
+    uint64_t uiFormState[3];    // 0x08
+};
+
+class BGSListForm : public TESForm
+{
+public:
+    BGSListForm();
+    void AddScriptAddedForm(TESForm* apForm);
+
+    uint64_t uiList[5];    // 0x20
+};
+
+// Counts references in the low bits of a word it shares with the handle index.
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    volatile long iRefCount;    // 0x08
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
+    unsigned int GetHandleIndex() const { return static_cast<unsigned int>(iRefCount) >> 11; }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) { }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+
+// A value easing from its start to its target.
+struct GlassInterpolator
+{
+    GlassInterpolator() : fElapsed(0.0f), fDuration(0.0f), bFinished(true) { }
+
+    float fStart;        // 0x00
+    float fTarget;       // 0x04
+    float fCurrent;      // 0x08
+    float fElapsed;      // 0x0C
+    float fDuration;     // 0x10
+    bool bFinished;      // 0x14
+};
+
+class WorkshopMenuGeometry
+{
+public:
+    WorkshopMenuGeometry();
+    virtual ~WorkshopMenuGeometry();
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+
+    void* pGeometry;             // 0x08
+    void* pOwner;                // 0x10
+    volatile long iRefCount;     // 0x18
+    uint64_t uiData[2];          // 0x20
+};
+
+struct DisplayItem
+{
+    uint64_t uiData[12];
+};
+
+class WorkshopMenu : public GameMenuBase,
+    public BSTEventSink<UserEventEnabledEvent>,
+    public BSTEventSink<Workshop::BuildableAreaEvent>,
+    public BSTEventSink<PickRefUpdateEvent>,
+    public BSTEventSink<Workshop::PlacementStatusEvent>
+{
+public:
+    class FXWorkshopMenu
+    {
+    public:
+        ~FXWorkshopMenu();
+    };
+
+    WorkshopMenu(const UIMessage& arMessage);
+
+    void CheckAndSetItemForPlacement();
+    void UpdateButtonText();
+    void UpdateDisplayName();
+
+protected:
+    void LoadDisplay3D(bool abReset, bool abForce);
+    void UpdateRequirements(bool abForce);
+
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> Item3DPositions[4];                       // 0x100
+    BSTArray<DisplayItem, BSTArrayHeapAllocator> DisplayItemModelsA;                    // 0x160
+    BSTArray<uint64_t, BSTAlignedHeapArrayAllocatorBase> IconBG_CachedColorFXInfosA;       // 0x178
+    BSTArray<uint64_t, BSTAlignedHeapArrayAllocatorBase> IconBG_CachedBackgroundFXInfosA;  // 0x190
+    BSReadWriteLock IconBG_CachedQuadsLock;                                             // 0x1A8
+    Inventory3DManager _3DModelManager;                                                 // 0x1B0
+    BSTArray<uint64_t, BSTArrayHeapAllocator> spLoadTaskA;                              // 0x2F0
+    GlassInterpolator UpDownGlassAnimationInterpolator;                                 // 0x308
+    GlassInterpolator LeftRightGlassAnimationInterpolator[4];                           // 0x320
+    BSTSmartPointer<WorkshopMenuGeometry, BSTSmartPointerIntrusiveRefCount> spDisplayGeometry;  // 0x380
+    BSFixedString DPadInput;                                                            // 0x388
+    BGSListForm IncludeList;                                                            // 0x390
+    BGSListForm ExcludeList;                                                            // 0x3D8
+    double LastBudget;                                                                  // 0x420
+    unsigned short uiTopMenuCount;                                                      // 0x428
+    bool bInputAdjustMode;                                                              // 0x42A
+    bool bVerticalAdjustment;                                                           // 0x42B
+    bool bDisableAdjustOnThumbEvent;                                                    // 0x42C
+    bool bInitialized;                                                                  // 0x42D
+    bool bInEditMode;                                                                   // 0x42E
+    bool bElectricalDevice;                                                             // 0x42F
+    bool bUseMovementAsDirectional;                                                     // 0x430
+    bool bMotionBlurActive;                                                             // 0x431
+    bool bExitDebounce;                                                                 // 0x432
+    std::unique_ptr<FXWorkshopMenu> pWorkshopMenuBase;                                                  // 0x438
+};
+static_assert(sizeof(WorkshopMenu) == 0x440, "WorkshopMenu");
+
+template <int tiIndexBits, int tiAgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int uiBits;
+};
+
+template <class T, class THandle>
+class BSPointerHandle : public THandle
+{
+};
+
+class HandleManager;
+
+// One slot of the handle table: the age and in-use bits of its handle, and the object.
+struct HandleEntry
+{
+    enum { INDEX_MASK = 0x1FFFFF, AGE_MASK = 0x3E00000, IN_USE = 0x4000000 };
+
+    unsigned int uiBits;             // 0x0
+    BSHandleRefObject* pObject;      // 0x8
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class TManager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject)
+    {
+        const unsigned int uiBits = arHandle.uiBits;
+        if (uiBits != 0)
+        {
+            const unsigned int uiIndex = uiBits & HandleEntry::INDEX_MASK;
+            const unsigned int uiAge = uiBits & HandleEntry::AGE_MASK;
+            const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            arspObject = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiBits & HandleEntry::IN_USE) || (rEntry.uiBits & HandleEntry::AGE_MASK) != uiAge
+                || arspObject.m_pObject->GetHandleIndex() != uiIndex)
+            {
+                arHandle.uiBits = 0;
+                arspObject = 0;
+            }
+        }
+        else
+        {
+            arspObject = 0;
+        }
+        return arspObject.m_pObject != 0;
+    }
+};
+
+template <class TEvent>
+class BSTEventSource
+{
+public:
+    void RegisterSink(BSTEventSink<TEvent>* apSink);
+
+    uint64_t uiState;
+};
+
+class Actor
+{
+public:
+    void SetCommandState(bool abCommanding, bool abSilent);
+};
+
+class PlayerCharacter
+{
+public:
+    Actor* GetActorDoingPlayerCommand();
+
+    uint64_t uiActorState[186];                              // 0x000
+    BSTEventSource<PickRefUpdateEvent> kPickRefEvents;       // 0x5D0
+};
+
+class BSInputEnableManager
+{
+public:
+    void RegisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent>* apSink);
+    bool AllocateNewLayer(BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount>& arspLayer, const char* apName);
+};
+
+class UIMessageQueue
+{
+public:
+    void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
+};
+
+// The image space effect the menu turns off while it is open.
+class MotionBlurEffect
+{
+public:
+    virtual void Reserved0();
+    virtual void Reserved1();
+    virtual void Reserved2();
+    virtual void Reserved3();
+    virtual void Reserved4();
+    virtual void Reserved5();
+    virtual void Reserved6();
+    virtual void Reserved7();
+    virtual bool IsActive();
+
+    bool bActive;    // 0x08
+};
+
+struct ImageSpaceEffects
+{
+    void* pEffects[10];
+    MotionBlurEffect* pMotionBlur;    // 0x50
+};
+
+struct ImageSpaceManager
+{
+    void* pState[3];
+    ImageSpaceEffects* pEffects;    // 0x18
+};
+
+namespace HUDMode { const HUDModeType& QWorkshopMode(); }
+namespace InterfaceStrings { const BSFixedString& QPromptMenu(); }
+namespace UIUtils { void PlayMenuSound(const char* apSound); }
+
+void SendHUDMessage_PushHudMode(const HUDModeType& arMode);
+void Workshop_RegisterForBuildableAreaEvent(BSTEventSink<Workshop::BuildableAreaEvent>* apSink);
+void Workshop_RegisterForPickRefChangeEvent(BSTEventSink<PickRefUpdateEvent>* apSink);
+void Workshop_RegisterForPlacementStatusEvent(BSTEventSink<Workshop::PlacementStatusEvent>* apSink);
+void BSGFxObject_make_unique_ptr_WorkshopMenu(std::unique_ptr<WorkshopMenu::FXWorkshopMenu>& arpObject, Scaleform::GFx::Value& arValue);
+
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
+extern const char* sLanguage_uValue_str;
+extern PlayerCharacter* pPlayer_2;
+extern bool Workshop_bMenuModeFlag;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hCurrentWorkshop;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern bool LastHappinessBarData_firstTime;
+extern BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> nsWorkshopMenu_spInputLayer;
+extern TESForm* MapMarkerRaider_DO_pForm;
+
+// src: PC_PDB_2019 0x140bede90
+WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
+    : DisplayItemModelsA(23)
+    , DPadInput(BSShaderDataEmptyPath())
+    , LastBudget(0.0)
+    , uiTopMenuCount(0)
+    , bInputAdjustMode(false)
+    , bVerticalAdjustment(false)
+    , bDisableAdjustOnThumbEvent(false)
+    , bInitialized(false)
+    , bInEditMode(false)
+    , bElectricalDevice(false)
+    , bUseMovementAsDirectional(false)
+    , bMotionBlurActive(false)
+    , bExitDebounce(false)
+{
+    SetFlags(0x8100);
+    SetMenuCanBeVisible(bInitialized);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, spMovie, "Workshop", "root1.WorkshopBase_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
+    _3DModelManager.Begin3D();
+    eInputContext = 16;
+
+    Item3DPositions[0].Emplace(115.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(285.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(455.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(625.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(795.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(960.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(1125.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(1295.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(1465.0f, 990.0f, 250.0f);
+    Item3DPositions[0].Emplace(1670.0f, 990.0f, 250.0f);
+    Item3DPositions[1].Emplace(115.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(285.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(455.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(625.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(795.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(962.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(1130.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(1295.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(1465.0f, 895.0f, 4000.0f);
+    Item3DPositions[1].Emplace(1630.0f, 895.0f, 4000.0f);
+    Item3DPositions[2].Emplace(115.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(285.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(455.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(625.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(795.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(962.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(1130.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(1295.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(1465.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(1630.0f, 725.0f, 4000.0f);
+    Item3DPositions[2].Emplace(1835.0f, 725.0f, 4000.0f);
+    Item3DPositions[3].Emplace(115.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(285.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(455.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(625.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(795.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(960.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(1125.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(1295.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(1465.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(1630.0f, 480.0f, 4000.0f);
+    Item3DPositions[3].Emplace(1835.0f, 480.0f, 4000.0f);
+
+    BSGFxObject_make_unique_ptr_WorkshopMenu(pWorkshopMenuBase, MenuObj);
+    ShaderFXObjectsA.Add(reinterpret_cast<BSGFxShaderFXTarget*>(pWorkshopMenuBase.get()));
+    SetUpButtonBar(*reinterpret_cast<BSGFxShaderFXTarget*>(pWorkshopMenuBase.get()), "ButtonBackground_mc", HCT_BUTTON_BAR);
+
+    spDisplayGeometry = new WorkshopMenuGeometry;
+
+    LoadDisplay3D(true, true);
+    CheckAndSetItemForPlacement();
+    SendHUDMessage_PushHudMode(HUDMode::QWorkshopMode());
+    UpdateDisplayName();
+    UpdateButtonText();
+    MenuObj.SetMember("language", sLanguage_uValue_str);
+    UpdateRequirements(false);
+
+    Workshop_RegisterForBuildableAreaEvent(this);
+    Workshop_RegisterForPickRefChangeEvent(this);
+    Workshop_RegisterForPlacementStatusEvent(this);
+    pPlayer_2->kPickRefEvents.RegisterSink(this);
+
+    Workshop_bMenuModeFlag = false;
+    UIUtils::PlayMenuSound("UIWorkshopModeEnter");
+    UIMessageQueue* pMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    pMessageQueue->AddMessage(InterfaceStrings::QPromptMenu(), UMT_HIDE);
+
+    bMotionBlurActive = ImageSpaceManager_pInstance->pEffects->pMotionBlur->IsActive();
+    ImageSpaceManager_pInstance->pEffects->pMotionBlur->bActive = false;
+
+    NiPointer<TESObjectREFR> spworkshop;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->RegisterForUserEventEnabled(this);
+
+    if (Actor* pCommanded = pPlayer_2->GetActorDoingPlayerCommand())
+        pCommanded->SetCommandState(false, false);
+
+    LastHappinessBarData_firstTime = true;
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(nsWorkshopMenu_spInputLayer, "Workshop Menu Input Layer");
+
+    IncludeList.SetTemporary();
+    ExcludeList.SetTemporary();
+    IncludeList.AddScriptAddedForm(MapMarkerRaider_DO_pForm);
+    ExcludeList.AddScriptAddedForm(MapMarkerRaider_DO_pForm);
+    MenuObj.SetMember("CClubIndex", 8u);
+}
+}   // namespace ns_WorkshopMenu_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x140bef1e0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_WorkshopMenu_dtor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern "C" long _InterlockedDecrement(long volatile *value);
+extern "C" int atexit(void (*)(void));
+
+class BSFixedString {
+public:
+    BSFixedString(const char *apString);
+    ~BSFixedString();
+    BSFixedString &operator=(const BSFixedString &aRhs);
+    void *pData;
+};
+
+class SWFToCodeFunctionHandler {
+    unsigned refs;
+
+public:
+    virtual ~SWFToCodeFunctionHandler();
+};
+class InputEvent;
+class BSInputEventUser {
+public:
+    bool enabled;
+    virtual bool ShouldHandleEvent(const InputEvent *);
+    virtual ~BSInputEventUser() {}
+};
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
+public:
+    char state[0x20];
+    void *uiMovie;
+    char menuState[0x10];
+    unsigned menuFlags;
+    char inputState[8];
+    unsigned char depthPriority;
+    unsigned menuContext;
+};
+class BSGFxShaderFXTarget;
+class GameMenuBase : public IMenu {
+public:
+    char shaderFXObjects[0x18];
+    BSGFxShaderFXTarget *menuObj;
+    char menuData[0x50];
+
+protected:
+    GameMenuBase();
+    virtual ~GameMenuBase();
+};
+template <class Event> class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual unsigned ProcessEvent(const Event &, void *) = 0;
+};
+template <class Event> class BSTEventSource {
+public:
+    void UnregisterSink(BSTEventSink<Event> *apSink);
+};
+
+class UserEventEnabledEvent;
+struct PickRefUpdateEvent;
+namespace Workshop {
+struct BuildableAreaEvent;
+struct PlacementStatusEvent;
+}
+extern void Workshop_UnregisterForBuildableAreaEvent(BSTEventSink<Workshop::BuildableAreaEvent> *apSink);
+extern void Workshop_UnregisterForPickRefChangeEvent(BSTEventSink<PickRefUpdateEvent> *apSink);
+extern void Workshop_UnregisterForPlacementStatusEvent(BSTEventSink<Workshop::PlacementStatusEvent> *apSink);
+
+// generic BSTArray: inline clear, the base and allocator destructors stay calls
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    ~BSTArray() {
+        T *item = static_cast<T *>(this->data);
+        if (item) {
+            const unsigned int count = this->size;
+            for (unsigned int index = 0; index < count; ++index) {
+                item->~T();
+                ++item;
+            }
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
+};
+
+class BSTAlignedHeapArrayAllocatorBase {
+public:
+    void Deallocate();
+    void *data;
+    unsigned int capacity;
+
+protected:
+    ~BSTAlignedHeapArrayAllocatorBase();
+};
+struct UIShaderFXInfo {
+    unsigned int flags;
+};
+
+class BaseLoadedInventoryModel {
+public:
+    ~BaseLoadedInventoryModel();
+    void *model[11];
+};
+struct DisplayItemModel : BaseLoadedInventoryModel {};
+class TESObjectREFR;
+template <class First, class Second> struct BSTTuple {
+    First first;
+    Second second;
+};
+
+namespace nsInventory3DManager {
+class NewInventoryMenuItemLoadTask {
+public:
+    virtual ~NewInventoryMenuItemLoadTask();
+    long DecRefCount() { return _InterlockedDecrement(&refCount); }
+
+private:
+    unsigned char taskState[0x28];
+    long refCount;
+};
+}
+template <class T> class NiPointer {
+public:
+    ~NiPointer() {
+        T *task = ptr;
+        if (task) {
+            const long newRefCount = task->DecRefCount();
+            if (newRefCount == 0)
+                delete task;
+        }
+    }
+
+private:
+    T *ptr;
+};
+typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadEntry;
+template <> class BSTArray<LoadEntry, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    ~BSTArray();
+};
+
+struct NiPoint2 {
+    float x, y;
+};
+struct NiMatrix3 {
+    float entry[3][4];
+};
+struct NiQuaternion {
+    float w, x, y, z;
+};
+struct LoadedInventoryModel {
+    void *model[12];
+};
+class ExtraDataList;
+class TESForm;
+struct BGSInventoryItem {
+    TESForm *pObject;
+    void *pStackList;
+};
+struct BSTSetOfNames {
+    void *buckets[6];
+};
+
+class Inventory3DManager : public BSInputEventUser {
+public:
+    bool bUseBoundForScale : 1;
+    bool bStartedZoomThisFrame : 1;
+    bool bUseStoredModelPosition : 1;
+    bool bRotating : 1;
+    bool bModelPositionInScreenCoords : 1;
+    bool bCenterOnBoundCenter : 1;
+    NiPoint3 ModelPosition;
+    float ModelScale;
+    NiPoint3 ModelScaleOffset;
+    BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator> LoadedModelsA;
+    NiPoint3 InitialPosition;
+    NiPoint3 StoredPostion;
+    NiMatrix3 InitialRotation;
+    NiQuaternion StoredRotation;
+    NiPoint2 PreviousInput;
+    NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask> spLoadTask;
+    TESObjectREFR *pTempRef;
+    ExtraDataList *spOriginalExtra;
+    BSFixedString str3DRendererName;
+    BGSInventoryItem QueuedDisplayItem;
+    unsigned int uiItemExtraIndex;
+    TESForm *pItemBase;
+    unsigned char DisableInputUserCount;
+    BSTSetOfNames DisableRendererUsers;
+    float fStoredXRotation;
+    float fZoomDirection;
+    float fZoomProgress;
+    float MinZoomModifier;
+    float MaxZoomModifier;
+    unsigned int uiHightlightedPart;
+    bool bQueueShowItem;
+    bool bMouseRotation;
+    bool bPrevUsesCursorFlag;
+    bool bPrevUpdateUsesCursorFlag;
+    bool AddedLightsToScene;
+
+    virtual ~Inventory3DManager();
+    void End3D();
+};
+
+class BGSListForm {
+public:
+    virtual ~BGSListForm();
+    char data[0x40];
+};
+
+class BSInputEnableLayer {
+public:
+    unsigned int DecRef();
+    void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+};
+class BSInputEnableManager {
+public:
+    void UnregisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent> *apSink);
+};
+template <class T> class BSTSmartPointer {
+public:
+    T *pObject;
+    ~BSTSmartPointer() {
+        T *pold = pObject;
+        if (pold && pold->DecRef() == 0)
+            delete pold;
+    }
+    void Reset() {
+        T *pold = pObject;
+        if (pold) {
+            pObject = 0;
+            if (pold->DecRef() == 0)
+                delete pold;
+        }
+    }
+};
+class WorkshopMenuGeometry {
+public:
+    virtual ~WorkshopMenuGeometry();
+    long DecRef() { return _InterlockedDecrement(&refCount); }
+    void *geometryData[2];
+    long refCount;
+};
+class FXWorkshopMenu {
+public:
+    virtual ~FXWorkshopMenu();
+};
+
+namespace Interface3D {
+class Renderer {
+public:
+    static Renderer *GetByName(const BSFixedString &astrName);
+    void Disable();
+    void Release();
+};
+}
+class HUDModeType;
+namespace HUDMode {
+const HUDModeType &QWorkshopMode();
+}
+extern void SendHUDMessage_PopHudMode(const HUDModeType &arHUDMode);
+namespace UIUtils {
+void PlayMenuSound(const char *apSoundNameA);
+}
+class ExamineConfirmMenu {
+public:
+    class ICallback;
+    static void SetConfirmCallback(ICallback *apCallback);
+};
+class Actor {
+public:
+    void SetCommandState(bool abFlag, bool abWorkShopCommandMode);
+};
+class BGSSaveLoadManager {
+public:
+    enum QUEUED_TASK { QUEUED_TASK_NONE };
+    void QueueSaveLoadTask(QUEUED_TASK aeQueuedTask);
+};
+namespace UserEvents {
+enum INPUT_CONTEXT_ID { INPUT_CONTEXT_NONE };
+}
+class ControlMap {
+public:
+    bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
+};
+enum DifficultyLevel { DIFFICULTY_LEVEL_NONE };
+struct MotionBlurState {
+    char pad[8];
+    bool bDisabled;
+};
+struct ImageSpaceEffects {
+    char pad[0x50];
+    MotionBlurState *pMotionBlur;
+};
+struct ImageSpaceManagerData {
+    char pad[0x18];
+    ImageSpaceEffects *pEffects;
+};
+class PlayerCharacter {
+public:
+    char playerData[0x5d0];
+    BSTEventSource<PickRefUpdateEvent> PickRefUpdateEventSource;
+    DifficultyLevel GetDifficultyLevel() const;
+    Actor *GetActorDoingPlayerCommand();
+};
+
+extern BSTSmartPointer<BSInputEnableLayer> nsWorkshopMenu_spInputLayer;
+extern BSFixedString strWorkshopMenu3D;
+extern unsigned int BSFixedString_QEmptyString_local_static_guard;
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern void atexit_BSFixedString_QEmptyString_empty();
+extern PlayerCharacter *pPlayer_2;
+extern bool bWorkshopAutoSaveOnExit_uValue_str;
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern ImageSpaceManagerData *ImageSpaceManager_pInstance;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+
+struct GlassInterpolator {
+    float state[6];
+};
+
+class WorkshopMenu : public GameMenuBase,
+                     public BSTEventSink<UserEventEnabledEvent>,
+                     public BSTEventSink<Workshop::BuildableAreaEvent>,
+                     public BSTEventSink<PickRefUpdateEvent>,
+                     public BSTEventSink<Workshop::PlacementStatusEvent> {
+public:
+    BSTArray<NiPoint3, BSTArrayHeapAllocator> Item3DPositions[4];
+    BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR *>, BSTArrayHeapAllocator> DisplayItemModelsA;
+    BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocatorBase> IconBG_CachedColorFXInfosA;
+    BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocatorBase> IconBG_CachedBackgroundFXInfosA;
+    unsigned __int64 IconBG_CachedQuadsLock;
+    Inventory3DManager _3DModelManager;
+    BSTArray<LoadEntry, BSTArrayHeapAllocator> spLoadTaskA;
+    GlassInterpolator UpDownGlassAnimationInterpolator;
+    GlassInterpolator LeftRightGlassAnimationInterpolator[4];
+    BSTSmartPointer<WorkshopMenuGeometry> spDisplayGeometry;
+    BSFixedString DPadInput;
+    BGSListForm IncludeList;
+    BGSListForm ExcludeList;
+    double LastBudget;
+    unsigned short uiTopMenuCount;
+    bool bInputAdjustMode;
+    bool bVerticalAdjustment;
+    bool bDisableAdjustOnThumbEvent;
+    bool bInitialized;
+    bool bInEditMode;
+    bool bElectricalDevice;
+    bool bUseMovementAsDirectional;
+    bool bMotionBlurActive;
+    bool bExitDebounce;
+    std::unique_ptr<FXWorkshopMenu> pWorkshopMenuBase;
+
+    virtual ~WorkshopMenu();
+    virtual unsigned ProcessEvent(const UserEventEnabledEvent &, void *);
+    virtual unsigned ProcessEvent(const Workshop::BuildableAreaEvent &, void *);
+    virtual unsigned ProcessEvent(const PickRefUpdateEvent &, void *);
+    virtual unsigned ProcessEvent(const Workshop::PlacementStatusEvent &, void *);
+};
+
+// src: PC_PDB_2019 0x140bef1e0
+WorkshopMenu::~WorkshopMenu() {
+    nsWorkshopMenu_spInputLayer.Reset();
+    Interface3D::Renderer *prenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D);
+    if (prenderer) {
+        prenderer->Disable();
+        prenderer->Release();
+    }
+    SendHUDMessage_PopHudMode(HUDMode::QWorkshopMode());
+    _3DModelManager.bUseBoundForScale = false;
+    _3DModelManager.End3D();
+    if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
+        BSFixedString_QEmptyString_local_static_guard |= 1;
+        new (&BSFixedString_QEmptyString_empty) BSFixedString("");
+        atexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+    _3DModelManager.str3DRendererName = BSFixedString_QEmptyString_empty;
+    pPlayer_2->PickRefUpdateEventSource.UnregisterSink(static_cast<BSTEventSink<PickRefUpdateEvent> *>(this));
+    Workshop_UnregisterForBuildableAreaEvent(static_cast<BSTEventSink<Workshop::BuildableAreaEvent> *>(this));
+    Workshop_UnregisterForPickRefChangeEvent(static_cast<BSTEventSink<PickRefUpdateEvent> *>(this));
+    Workshop_UnregisterForPlacementStatusEvent(static_cast<BSTEventSink<Workshop::PlacementStatusEvent> *>(this));
+    if (bWorkshopAutoSaveOnExit_uValue_str && pPlayer_2->GetDifficultyLevel() != 6)
+        pSaveLoadManager->QueueSaveLoadTask(static_cast<BGSSaveLoadManager::QUEUED_TASK>(1));
+    UIUtils::PlayMenuSound("UIWorkshopModeExit");
+    Actor *pactor = pPlayer_2->GetActorDoingPlayerCommand();
+    if (pactor)
+        pactor->SetCommandState(false, false);
+    ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = bMotionBlurActive;
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(0x14));
+    spDisplayGeometry.Reset();
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UnregisterForUserEventEnabled(static_cast<BSTEventSink<UserEventEnabledEvent> *>(this));
+    ExamineConfirmMenu::SetConfirmCallback(0);
+}
+}   // namespace ns_WorkshopMenu_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140bef5e0
 namespace ns_WorkshopMenu_ProcessMessage {
@@ -354,13 +1410,13 @@ class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -486,7 +1542,7 @@ extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
 extern BSPointerHandle<TESObjectREFR> Workshop_hLastWorkshop;
 // The user events the workshop menu reacts to.  src: reasoned
 extern BSFixedString strUpdateButtons;
-extern BSFixedString strItemScrapped_WorkshopMenu;
+extern BSFixedString strItemScrapped;
 extern BSFixedString strPlacementStatusChanged;
 // The name of the workshop's 3D renderer.  src: reasoned
 extern BSFixedString strWorkshopMenu3D;
@@ -644,13 +1700,13 @@ struct lambda_09f6a210ec1ef9c343be8cd7f7cee69a {
     unsigned int* index;
     Workshop::WorkshopMenuNode** node;
     // src: PC_PDB_2019 (bound name)
-    bool lambda_09f6a210_operator_call(DisplayItem item, unsigned short depth) const;
+    bool WorkshopMenu_lambda_09f6a210_operator_call(DisplayItem item, unsigned short depth) const;
 };
 struct lambda_1292e8dece64b31a4fd9c75fac82193e {
     WorkshopMenu* menu;
     int* selected;
     // src: PC_PDB_2019 (bound name)
-    int lambda_1292e8de_operator_call(DisplayItem& item) const;
+    int WorkshopMenu_lambda_1292e8de_operator_call(DisplayItem& item) const;
 };
 
 // The workshop's build menu.  src: PC_PDB_2019 (class name and layout)
@@ -813,7 +1869,7 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
         if (message.QData()) {
             const BSFixedString& event = static_cast<BSUIMessageData*>(message.QData())->fixedString;
             bool placementStatusChanged = event == strPlacementStatusChanged;
-            if (event == strUpdateButtons || event == strItemScrapped_WorkshopMenu || placementStatusChanged) {
+            if (event == strUpdateButtons || event == strItemScrapped || placementStatusChanged) {
                 if (!placementStatusChanged) {
                     unsigned int index = 0;
                     unsigned int childIndex = 0;
@@ -918,14 +1974,14 @@ UI_MESSAGE_RESULTS WorkshopMenu::ProcessMessage(UIMessage& message)
             if (found != -1) {
                 break;
             }
-            if (isSelected.lambda_09f6a210_operator_call(DisplayItemModelsA[i], Workshop_uiCurrentRow)) {
+            if (isSelected.WorkshopMenu_lambda_09f6a210_operator_call(DisplayItemModelsA[i], Workshop_uiCurrentRow)) {
                 found = i;
             }
         }
         int selected = found;
         lambda_1292e8dece64b31a4fd9c75fac82193e update = { this, &selected };
         for (DisplayItem* it = DisplayItemModelsA.begin(), * last = DisplayItemModelsA.end(); it != last; ++it) {
-            int result = update.lambda_1292e8de_operator_call(*it);
+            int result = update.WorkshopMenu_lambda_1292e8de_operator_call(*it);
             if (result != 1) {
                 break;
             }
@@ -963,7 +2019,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -972,12 +2028,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -991,7 +2047,7 @@ public:
 void WorkshopMenu::ShowWorkshopMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QWorkshopMenu(), kShow);
 }
 }   // namespace ns_WorkshopMenu_ShowWorkshopMenu
@@ -1024,15 +2080,15 @@ public:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140befd70
@@ -1052,12 +2108,301 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
         v2 = (uint8_t *)0x0;
         nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }
-    self = BSTSingletonSDMBase_pinstanceS_35;
+    self = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     v3 = ((uint8_t *)&(InterfaceStrings::QWorkshopMenu()));
     ((UIMessageQueue *)(self))->AddMessage(*(BSFixedString const *)(v3), (UI_MESSAGE_TYPE)(3));
     return;
 }
 }   // namespace ns_WorkshopMenu_HideWorkshopMenu
+
+// @f4 0x140bf1b20
+namespace ns_WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl {
+struct BSReadWriteLock {
+    void UnlockWrite();
+    uint32_t threadId;
+    volatile uint32_t lockCount;
+};
+
+extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+
+struct AutoWriteLock {
+    explicit AutoWriteLock(BSReadWriteLock* l) : target(l) {
+        BSReadWriteLock_LockForWrite(target);
+    }
+    ~AutoWriteLock() {
+        if (target) {
+            target->UnlockWrite();
+        }
+    }
+    BSReadWriteLock* target;
+};
+
+struct Arr {
+    void* data;
+    uint64_t cap;
+    uint32_t size;
+    uint32_t unk14;
+};
+
+struct Sub1E0 {
+    virtual void v00();
+    virtual void v08(Arr* a1, Arr* a2);
+};
+
+struct Sub438 {
+    uint8_t unk00[0x1e0];
+    Sub1E0* ptr1e0;
+};
+
+struct Obj {
+    uint8_t unk00[0x178];
+    Arr arr178;
+    Arr arr190;
+    BSReadWriteLock lock1a8;
+    uint8_t unk1b0[0x288];
+    Sub438* ptr438;
+};
+
+extern "C" {
+void BSTAlignedHeapArrayAllocatorBase_Deallocate(Arr* arr);
+void GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(Obj* self);
+}
+
+void WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl(Obj* self) {
+    if (self->ptr438) {
+        AutoWriteLock guard(&self->lock1a8);
+        if (self->arr178.data) {
+            BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->arr178);
+            self->arr178.size = 0;
+        }
+        if (self->arr190.data) {
+            BSTAlignedHeapArrayAllocatorBase_Deallocate(&self->arr190);
+            self->arr190.size = 0;
+        }
+        self->ptr438->ptr1e0->v08(&self->arr178, &self->arr190);
+    }
+    GameMenuBase_CacheShaderFXQuadsForRenderer_Impl(self);
+}
+}   // namespace ns_WorkshopMenu_CacheShaderFXQuadsForRenderer_Impl
+
+// @f4 0x140bf1ee0
+namespace ns_WorkshopMenu_DPadDown {
+namespace Scaleform {
+namespace GFx {
+
+class Value {
+public:
+    enum ValueType {
+        VT_Undefined = 0,
+        VT_Null = 1,
+        VT_Boolean = 2,
+        VT_Int = 3,
+        VT_UInt = 4,
+        VT_Number = 5,
+        VT_String = 6,
+        VT_StringW = 7,
+        VT_Object = 8,
+        VT_Array = 9,
+        VT_DisplayObject = 10,
+        VT_Closure = 11,
+        VTC_ManagedBit = 0x40,
+        VTC_TypeMask = 0x8F
+    };
+
+    union ValueUnion {
+        int32_t IValue;
+        uint32_t UIValue;
+        double NValue;
+        bool BValue;
+        const char* pString;
+        const char** pStringManaged;
+        void* pData;
+    };
+
+    class ObjectInterface {
+    public:
+        void ObjectRelease(Value* val, void* data);
+        bool SetMember(void* data, const char* name, const Value& val, bool isDisplayObj);
+    };
+
+    Value(uint32_t val) : pObjectInterface(0), Type(VT_UInt) {
+        mValue.UIValue = val;
+    }
+
+    ~Value() {
+        if (IsManagedValue()) {
+            ReleaseManagedValue();
+        }
+    }
+
+    bool IsManagedValue() const {
+        return (Type & VTC_ManagedBit) != 0;
+    }
+
+    bool IsDisplayObject() const {
+        return (Type & VTC_TypeMask) == VT_DisplayObject;
+    }
+
+    void ReleaseManagedValue() {
+        pObjectInterface->ObjectRelease(this, mValue.pData);
+    }
+
+    bool SetMember(const char* name, const Value& val) {
+        return pObjectInterface->SetMember(mValue.pData, name, val, IsDisplayObject());
+    }
+
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
+    ValueUnion mValue;
+};
+
+}
+}
+
+class BSFixedString {
+public:
+    BSFixedString(const char* str);
+    ~BSFixedString();
+
+    const char* data;
+};
+
+class Actor;
+
+class IAnimationGraphManagerHolder {
+public:
+    bool SetGraphVariable(const BSFixedString& name, float value);
+};
+
+class WorkshopMenuGeometry : public IAnimationGraphManagerHolder {
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    T* ptr;
+    T* operator->() const { return ptr; }
+};
+
+namespace Workshop {
+
+struct ContextData {
+    ContextData(const Actor& actor);
+    uint8_t contextFields[0x30];
+};
+
+bool CanNavigate();
+bool QNewItemMode();
+void ToggleEditMode(const ContextData& context);
+bool HasActiveEditItem();
+void CancelActiveEdit(const ContextData& context);
+
+}
+
+namespace UIUtils {
+void PlayMenuSound(const char* soundName);
+}
+
+struct EaseOutInterpolator {};
+struct GetCurrentPositionFunctor {};
+
+template <class T, class Interp, class Functor>
+struct BSTInterpolator {
+    uint32_t interpolationState;
+    T start;
+    T end;
+    float duration;
+    float startTime;
+    bool finished;
+
+    void Start(T a_start, T a_end, float a_duration, float a_offset);
+    void StartImmediate(T a_start, T a_end);
+};
+
+extern uint16_t Workshop_uiCurrentRow;
+extern uint64_t appTimer_uiLastTime;
+extern const char* pAnimVarNames[4];
+extern Actor* pPlayer_2;
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;
+extern uint8_t Workshop_bMenuModeFlag;
+extern uint32_t Workshop_hPlacementItem;
+extern SettingT<INISettingCollection> fWorkshopAnimTime;
+
+template <class T, class Interp, class Functor>
+inline void BSTInterpolator<T, Interp, Functor>::Start(T a_start, T a_end, float a_duration, float a_offset) {
+    start = a_start;
+    end = a_end;
+    const float currentTime = static_cast<float>(appTimer_uiLastTime);
+    duration = a_duration;
+    finished = false;
+    // STEERING (not queueable): the natural "currentTime - a_duration * a_offset" keeps 0.0f in xmm7 for the whole
+    // function (55 rows); this intrinsic form only stops that constant sharing.
+    startTime = currentTime - _mm_cvtss_f32(_mm_mul_ss(_mm_set_ss(a_duration), _mm_set_ss(a_offset)));
+}
+
+template <class T, class Interp, class Functor>
+inline void BSTInterpolator<T, Interp, Functor>::StartImmediate(T a_start, T a_end) {
+    start = a_start;
+    end = a_end;
+    startTime = static_cast<float>(appTimer_uiLastTime);
+    duration = 0.0f;
+    finished = false;
+}
+
+class WorkshopMenu {
+protected:
+    void LoadDisplay3D(bool reload, bool preserveSelection);
+    void UpdateRequirements(bool force);
+
+public:
+    void UpdateDisplayName();
+    void DPadDown();  // src: PC_PDB_2019 0x140bf1ee0
+
+    uint8_t menuBase[0x20];
+    Scaleform::GFx::Value menuObj;
+    uint8_t menuData[0x308 - 0x38];
+    BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> UpDownGlassAnimationInterpolator;
+    BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> LeftRightGlassAnimationInterpolator[4];
+    BSTSmartPointer<WorkshopMenuGeometry> spDisplayGeometry;
+    uint8_t pad388[0x42E - 0x388];
+    bool bInEditMode;
+};
+
+void WorkshopMenu::DPadDown() {
+    if (!Workshop::CanNavigate()) {
+        return;
+    }
+
+    if (Workshop_uiCurrentRow != 0) {
+        Workshop_uiCurrentRow--;
+        UpDownGlassAnimationInterpolator.Start(1.0f, 0.0f, fWorkshopAnimTime.uValue.f, 0.0f);
+        menuObj.SetMember("filter", Scaleform::GFx::Value(1u));
+    }
+
+    for (unsigned int i = 0; i < 4; ++i) {
+        LeftRightGlassAnimationInterpolator[i].StartImmediate(1.0f, 0.0f);
+        spDisplayGeometry->SetGraphVariable(BSFixedString(pAnimVarNames[i]), 0.0f);
+    }
+
+    {
+        Workshop::ContextData context(*pPlayer_2);
+        if (Workshop::QNewItemMode()) {
+            Workshop::ToggleEditMode(context);
+        } else if (Workshop::HasActiveEditItem()) {
+            Workshop::CancelActiveEdit(context);
+        }
+    }
+
+    bInEditMode = false;
+    Workshop_bMenuModeFlag = 0;
+    Workshop_hPlacementItem = BSUntypedPointerHandle_21_5_hNull;
+
+    LoadDisplay3D(true, false);
+    UpdateRequirements(false);
+    UpdateDisplayName();
+    UIUtils::PlayMenuSound("UIWorkshopModeMenuVerticalBackward");
+}
+}   // namespace ns_WorkshopMenu_DPadDown
 
 // @f4 0x140bf28f0
 namespace ns_WorkshopMenu_UpdateDisplayName {
@@ -1341,14 +2686,14 @@ void WorkshopMenu::UpdateDisplayName() {
 }   // namespace ns_WorkshopMenu_UpdateDisplayName
 
 // @f4 0x140bf30d0
-namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent_BSTEventSource_UserEventEnabledEvent {
+namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent {
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under one memory context.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -1385,7 +2730,7 @@ public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType);  // src: PC_PDB_2019 0x14204cb90
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace UserEvents {
 // Who changed the enabled user events; the value names are not known.
@@ -1414,31 +2759,31 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const UserEventEnabledEvent& arE
 {
     if (arEvent.eSenderID != UserEvents::SENDER_ID_2 && !(arEvent.iNewUserEventFlag & 1) && (arEvent.iOldUserEventFlag & 1)) {
         Unknown_ContextScope scope(0x42);
-        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshopMenu(), UI_MESSAGE_TYPE_3);
     }
     return BSEventNotify_Continue;
 }
-}   // namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent_BSTEventSource_UserEventEnabledEvent
+}   // namespace ns_WorkshopMenu_ProcessEvent_UserEventEnabledEvent
 
 // @f4 0x140bf31c0
 namespace ns_WorkshopMenu_InitialLoadDisplay3D {
 extern uint8_t Workshop_RootNode[];
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct MemoryManagerAutoContext
 {
     int32_t iPreviousContext;
 
     explicit MemoryManagerAutoContext(int32_t aiContext)
-        : iPreviousContext(etMemContextS_2)
+        : iPreviousContext(etMemContextS)
     {
-        etMemContextS_2 = aiContext;
+        etMemContextS = aiContext;
     }
 
     ~MemoryManagerAutoContext()
     {
-        etMemContextS_2 = iPreviousContext;
+        etMemContextS = iPreviousContext;
     }
 };
 
@@ -1549,6 +2894,1228 @@ void Unknown::WorkshopMenu_UpdateValidDirectionArrows()
     Scaleform_GFx_Value_ObjectInterface_Invoke(movie, target, nullptr, "SetValidDirections", args, 4, IsDisplayObject());
 }
 }   // namespace ns_WorkshopMenu_UpdateValidDirectionArrows
+
+// @f4 0x140bf3d80
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_WorkshopMenu_UpdateRequirements {
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <int tiIndexBits, int tiAgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int uiBits;
+};
+
+template <class T>
+class NiPointer;
+
+template <class T, class THandle>
+class BSPointerHandle : public THandle
+{
+public:
+    NiPointer<T> get() const;
+};
+
+class Component;
+class Keyword;
+class ValueInfo;
+class Inventory;
+class Recipe;
+class TESObjectREFR;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    void SetTemporary();
+    static TESForm* GetFormByNumericID(unsigned int auiFormID);
+
+    void* pSourceFiles;         // 0x08
+    uint32_t uiFormFlags;       // 0x10
+    uint32_t uiFormID;          // 0x14
+    uint16_t uiInGameFlags;     // 0x18
+    uint8_t cFormType;          // 0x1A
+};
+
+// Counts references in the low bits of a word it shares with the handle index.
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    volatile long iRefCount;    // 0x08
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
+    unsigned int GetHandleIndex() const { return static_cast<unsigned int>(iRefCount) >> 11; }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&iRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const Keyword* apKeyword, const void* apInstanceData) const;
+};
+
+class ActorValue;
+
+class ActorValueOwner
+{
+public:
+    inline float QValue(const ValueInfo* ActorValue::* apInfo) const;
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ValueInfo& arInfo) const;
+};
+
+template <int N>
+class ReferenceInterface
+{
+public:
+    virtual ~ReferenceInterface();
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public ReferenceInterface<0>, public ReferenceInterface<1>,
+    public ReferenceInterface<2>, public ReferenceInterface<3>, public IKeywordFormBase
+{
+public:
+    TESObjectREFR();
+    virtual void Reserved1();
+    virtual void Reserved2();
+    virtual void Reserved3();
+    virtual void Reserved4();
+    virtual void Reserved5();
+    virtual void Reserved6();
+    virtual void Reserved7();
+    virtual void Reserved8();
+    virtual void Reserved9();
+    virtual void Reserved10();
+    virtual void Reserved11();
+    virtual void Reserved12();
+    virtual void Reserved13();
+    virtual void Reserved14();
+    virtual void Reserved15();
+    virtual void Reserved16();
+    virtual void Reserved17();
+    virtual void Reserved18();
+    virtual void Reserved19();
+    virtual void Reserved20();
+    virtual void Reserved21();
+    virtual void Reserved22();
+    virtual void Reserved23();
+    virtual void Reserved24();
+    virtual void Reserved25();
+    virtual void Reserved26();
+    virtual void Reserved27();
+    virtual void Reserved28();
+    virtual void Reserved29();
+    virtual void Reserved30();
+    virtual void Reserved31();
+    virtual void Reserved32();
+    virtual void Reserved33();
+    virtual void Reserved34();
+    virtual void Reserved35();
+    virtual void Reserved36();
+    virtual void Reserved37();
+    virtual void Reserved38();
+    virtual void Reserved39();
+    virtual void Reserved40();
+    virtual void Reserved41();
+    virtual void Reserved42();
+    virtual void Reserved43();
+    virtual void Reserved44();
+    virtual void Reserved45();
+    virtual void Reserved46();
+    virtual void Reserved47();
+    virtual void Reserved48();
+    virtual void Reserved49();
+    virtual void Reserved50();
+    virtual void Reserved51();
+    virtual void Reserved52();
+    virtual void Reserved53();
+    virtual void Reserved54();
+    virtual void Reserved55();
+    virtual void Reserved56();
+    virtual void Reserved57();
+    virtual void Reserved58();
+    virtual void Reserved59();
+    virtual void Reserved60();
+    virtual void Reserved61();
+    virtual void Reserved62();
+    virtual void Reserved63();
+    virtual void Reserved64();
+    virtual void Reserved65();
+    virtual void Reserved66();
+    virtual void Reserved67();
+    virtual void Reserved68();
+    virtual void Reserved69();
+    virtual void Reserved70();
+    virtual void Reserved71();
+    virtual void Reserved72();
+    virtual void Reserved73();
+    virtual void Reserved74();
+    virtual void Reserved75();
+    virtual void Reserved76();
+    virtual void Reserved77();
+    virtual void Reserved78();
+    virtual void Reserved79();
+    virtual void Reserved80();
+    virtual void Reserved81();
+    virtual void Reserved82();
+    virtual void Reserved83();
+    virtual void Reserved84();
+    virtual void Reserved85();
+    virtual void Reserved86();
+    virtual void Reserved87();
+    virtual void Reserved88();
+    virtual void Reserved89();
+    virtual void Reserved90();
+    virtual void Reserved91();
+    virtual void Reserved92();
+    virtual void Reserved93();
+    virtual void Reserved94();
+    virtual void Reserved95();
+    virtual void Reserved96();
+    virtual void Reserved97();
+    virtual void Reserved98();
+    virtual void Reserved99();
+    virtual void Reserved100();
+    virtual void Reserved101();
+    virtual void Reserved102();
+    virtual void Reserved103();
+    virtual void Reserved104();
+    virtual void Reserved105();
+    virtual void Reserved106();
+    virtual void Reserved107();
+    virtual void Reserved108();
+    virtual void Reserved109();
+    virtual void Reserved110();
+    virtual void Reserved111();
+    virtual void Reserved112();
+    virtual void Reserved113();
+    virtual void Reserved114();
+    virtual void Reserved115();
+    virtual void Reserved116();
+    virtual void Reserved117();
+    virtual void Reserved118();
+    virtual void Reserved119();
+    virtual void Reserved120();
+    virtual void Reserved121();
+    virtual void Reserved122();
+    virtual void Reserved123();
+    virtual void Reserved124();
+    virtual void Reserved125();
+    virtual void Reserved126();
+    virtual void Reserved127();
+    virtual void Reserved128();
+    virtual void Reserved129();
+    virtual void Reserved130();
+    virtual void Reserved131();
+    virtual void Reserved132();
+    virtual void Reserved133();
+    virtual void Reserved134();
+    virtual void Reserved135();
+    virtual void Reserved136();
+    virtual void Reserved137();
+    virtual void Reserved138();
+    virtual void Reserved139();
+    virtual void Reserved140();
+    virtual void Reserved141();
+    virtual void Reserved142();
+    virtual void Reserved143();
+    virtual void Reserved144();
+    virtual void Reserved145();
+    virtual void Reserved146();
+    virtual void Reserved147();
+    virtual void Reserved148();
+    virtual void Reserved149();
+    virtual void Reserved150();
+    virtual void Reserved151();
+    virtual void Reserved152();
+    virtual void Reserved153();
+    virtual void Reserved154();
+    virtual void Reserved155();
+    virtual void Reserved156();
+    virtual void Reserved157();
+    virtual void Reserved158();
+    virtual void Reserved159();
+    virtual void Reserved160();
+    virtual void Reserved161();
+    virtual void Reserved162();
+    virtual void Reserved163();
+    virtual void Reserved164();
+    virtual void Reserved165();
+    virtual void Reserved166();
+    virtual void Reserved167();
+    virtual void Reserved168();
+    virtual void Reserved169();
+    virtual void SetObjectReference(TESForm* apObject);
+    virtual void Reserved171();
+    virtual void Reserved172();
+    virtual void Reserved173();
+    virtual void Reserved174();
+    virtual void Reserved175();
+    virtual void Reserved176();
+    virtual void Reserved177();
+    virtual void Reserved178();
+    virtual void Reserved179();
+    virtual void Reserved180();
+    virtual void Reserved181();
+    virtual void Reserved182();
+    virtual void Reserved183();
+    virtual void Reserved184();
+    virtual void Reserved185();
+    virtual void Reserved186();
+    virtual void Reserved187();
+    virtual void Reserved188();
+    virtual void Reserved189();
+    virtual void Reserved190();
+    virtual void Reserved191();
+    virtual bool IsDead(bool abEssential) const;
+
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(0x110, 16, true); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, true); }
+
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
+    bool IsSpline() const;
+    unsigned int GetInventoryObjectCount(const Component* apItem) const;
+    unsigned int GetComponentItemCount(Component* apComponent, bool abIncludeItems) const;
+    const char* GetDisplayFullName();
+
+    ActorValueOwner kActorValues;     // 0x58
+    uint64_t uiState[20];             // 0x60
+    Inventory* pExtra;                // 0x100
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) { }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    NiPointer(T* apObject) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    NiPointer& operator=(const NiPointer& arOther) { return Assign(arOther.m_pObject); }
+    NiPointer& operator=(T* apObject) { return Assign(apObject); }
+    NiPointer& Assign(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    T& operator*() const { return *m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class HandleManager;
+
+// One slot of the handle table: the age and in-use bits of its handle, and the object.
+struct HandleEntry
+{
+    enum { INDEX_MASK = 0x1FFFFF, AGE_MASK = 0x3E00000, IN_USE = 0x4000000 };
+
+    unsigned int uiBits;             // 0x0
+    BSHandleRefObject* pObject;      // 0x8
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class TManager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject)
+    {
+        const unsigned int uiBits = arHandle.uiBits;
+        if (uiBits != 0)
+        {
+            const unsigned int uiIndex = uiBits & HandleEntry::INDEX_MASK;
+            const unsigned int uiAge = uiBits & HandleEntry::AGE_MASK;
+            const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            arspObject = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiBits & HandleEntry::IN_USE) || (rEntry.uiBits & HandleEntry::AGE_MASK) != uiAge
+                || arspObject.m_pObject->GetHandleIndex() != uiIndex)
+            {
+                arHandle.uiBits = 0;
+                arspObject = 0;
+            }
+        }
+        else
+        {
+            arspObject = 0;
+        }
+        return arspObject.m_pObject != 0;
+    }
+
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arspObject);
+    static void Destroy(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle);
+};
+
+template <class T, class THandle>
+inline NiPointer<T> BSPointerHandle<T, THandle>::get() const
+{
+    NiPointer<T> spObject;
+    BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(*this, spObject);
+    return spObject;
+}
+
+namespace Scaleform
+{
+namespace GFx
+{
+class Value
+{
+public:
+    enum ValueType { VT_Undefined = 0, VT_Boolean = 2, VT_Int = 3, VT_UInt = 4, VT_Number = 5, VT_String = 6, VT_Array = 9,
+        VT_DisplayObject = 10, VTC_ManagedBit = 0x40, VTC_TypeMask = 0x8F };
+
+    class ObjectInterface
+    {
+    public:
+        bool GetMember(void* apData, const char* apName, Value* apValue, bool abDisplayObject) const;
+        bool SetMember(void* apData, const char* apName, const Value& arValue, bool abDisplayObject);
+        bool Invoke(void* apData, Value* apResult, const char* apName, const Value* apArguments, size_t auiCount, bool abDisplayObject);
+        bool RemoveElements(void* apData, unsigned int auiIndex, int aiCount);
+        bool PushBack(void* apData, const Value& arValue);
+        void ObjectRelease(Value* apValue, void* apData);
+    };
+
+    Value() : pObjectInterface(0), eType(VT_Undefined) { }
+    Value(bool abValue) : pObjectInterface(0), eType(VT_Boolean) { mValue.bValue = abValue; }
+    Value(unsigned int auiValue) : pObjectInterface(0), eType(VT_UInt) { mValue.uiValue = auiValue; }
+    Value(double adValue) : pObjectInterface(0), eType(VT_Number) { mValue.dValue = adValue; }
+    Value(const char* apValue) : pObjectInterface(0), eType(VT_String) { mValue.pString = apValue; }
+    ~Value()
+    {
+        if (IsManaged())
+        {
+            pObjectInterface->ObjectRelease(this, mValue.pData);
+            pObjectInterface = 0;
+        }
+        eType = VT_Undefined;
+    }
+
+    bool IsManaged() const { return (static_cast<unsigned char>(eType >> 6) & 1) != 0; }
+    bool IsArray() const { return (eType & VTC_TypeMask) == VT_Array; }
+    bool IsDisplayObject() const { return (eType & VTC_TypeMask) == VT_DisplayObject; }
+    void ChangeType(ValueType aeType)
+    {
+        if (IsManaged())
+        {
+            pObjectInterface->ObjectRelease(this, mValue.pData);
+            pObjectInterface = 0;
+        }
+        eType = aeType;
+    }
+    void SetString(const char* apValue)
+    {
+        ChangeType(VT_String);
+        mValue.pString = apValue;
+    }
+    bool GetMember(const char* apName, Value* apValue) const { return pObjectInterface->GetMember(mValue.pData, apName, apValue, IsDisplayObject()); }
+    bool SetMember(const char* apName, const Value& arValue) { return pObjectInterface->SetMember(mValue.pData, apName, arValue, IsDisplayObject()); }
+    bool Invoke(const char* apName) { return pObjectInterface->Invoke(mValue.pData, 0, apName, 0, 0, IsDisplayObject()); }
+    bool PushBack(const Value& arValue) { return pObjectInterface->PushBack(mValue.pData, arValue); }
+    bool ClearElements() { return pObjectInterface->RemoveElements(mValue.pData, 0, -1); }
+
+    ObjectInterface* pObjectInterface;    // 0x00
+    unsigned int eType;                   // 0x08
+    union
+    {
+        void* pData;
+        bool bValue;
+        unsigned int uiValue;
+        double dValue;
+        const char* pString;
+    } mValue;                             // 0x10
+    void* pDataAux;                       // 0x18
+};
+
+class Movie
+{
+public:
+    void CreateArray(Value* apValue);
+};
+}
+}
+
+using Scaleform::GFx::Value;
+
+class BGSPerk;
+class TESDescription;
+class Component;
+
+class BSString
+{
+public:
+    BSString() : pString(0), sLen(0), sMaxLen(0) { }
+    ~BSString()
+    {
+        char* pOld = pString;
+        if (pOld)
+        {
+            MemoryManager::Instance().Deallocate(pOld, false);
+            pString = 0;
+        }
+    }
+    const char* QString() const { return pString ? pString : ""; }
+
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
+
+class TESDescription
+{
+public:
+    void Get(BSString* apString, TESForm* apParent);
+
+    uint64_t uiState[3];
+};
+
+template <class T, class TAllocator>
+class BSTArray : public TAllocator, public BSTArrayBase
+{
+public:
+    const T* begin() const { return size == 0 ? 0 : static_cast<const T*>(this->data); }
+    const T* end() const { return size == 0 ? 0 : static_cast<const T*>(this->data) + size; }
+};
+
+// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
+class BSTIteratorBase
+{
+public:
+    ~BSTIteratorBase() { }
+};
+
+template <class T>
+class BSTArrayIterator : public BSTIteratorBase
+{
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) { }
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++()
+    {
+        ++pEntry;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+
+    T* pEntry;
+};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+{
+public:
+    BSScrapArray() { }
+    ~BSScrapArray()
+    {
+        if (QBuffer())
+        {
+            Deallocate();
+            size = 0;
+        }
+    }
+    typedef BSTArrayIterator<T> iterator;
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
+};
+
+struct RequiredItem
+{
+    Component* pComponent;
+    unsigned int uiCount;
+};
+
+class BGSConstructibleObject
+{
+public:
+    uint64_t uiForm[7];                                             // 0x00
+    TESDescription kDescription;                                    // 0x38
+    BSTArray<RequiredItem, BSTArrayHeapAllocator>* pRequiredItems;  // 0x50
+};
+
+class Actor;
+namespace Workshop
+{
+enum AssignmentCategory : signed char { AC_NONE };
+
+class WorkshopMenuNode
+{
+public:
+    Keyword* pFilterKeyword;                                        // 0x00
+    WorkshopMenuNode* pParent;                                      // 0x08
+    BSTArray<WorkshopMenuNode*, BSTArrayHeapAllocator> ChildrenA;   // 0x10
+    BGSConstructibleObject* pRecipe;                                // 0x28
+    void* pEntryData;                                               // 0x30
+    TESForm* pForm;                                                 // 0x38
+};
+
+WorkshopMenuNode* GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int& aruiColumn);
+BGSConstructibleObject* GetRecipe(const TESObjectREFR& arRef);
+bool IsWorkshopItem(const TESObjectREFR& arRef);
+bool IsReferenceWithinBuildableArea(const TESObjectREFR& arWorkshop, const TESObjectREFR& arRef);
+bool WorkshopCanScrapRef(const TESObjectREFR& arRef, bool abSilent);
+bool QNewItemMode();
+bool ItemNeedsRepair(const TESObjectREFR* apRef);
+BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSharedWorkshopContainer();
+const Actor* IsTurret(const TESObjectREFR* apRef);
+bool IsMannequin(const TESObjectREFR* apRef);
+AssignmentCategory GetAssignmentCategoryForActor(TESObjectREFR& arRef);
+bool IsPowered(TESObjectREFR& arRef);
+}
+
+namespace PowerUtils
+{
+bool ItemCanBePowered(const TESObjectREFR& arRef);
+bool ItemInterruptsPower(TESObjectREFR& arRef);
+}
+int PowerUtils_GetLogicOperation(TESObjectREFR* apRef);
+void* ExtraDataList_GetOwnerAsRef(const Inventory* apExtra);
+
+class BSGFxShaderFXTarget
+{
+public:
+    void SetToHUDColor(bool abWarning);
+};
+
+class ActorValue
+{
+public:
+    static ActorValue& QInstance();
+
+    uint64_t uiState[104];
+    const ValueInfo* pPowerGenerated;     // 0x340
+    void* pUnused348;
+    const ValueInfo* pPowerRequired;      // 0x350
+    const ValueInfo* pFood;               // 0x358
+    const ValueInfo* pWater;              // 0x360
+    const ValueInfo* pSafety;             // 0x368
+    uint64_t uiState370[20];
+    const ValueInfo* pLogicValue;         // 0x410
+};
+ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
+
+static_assert(sizeof(TESObjectREFR) == 0x108, "TESObjectREFR");
+
+class WorkshopMenu
+{
+public:
+    struct FXWorkshopMenu
+    {
+        uint64_t uiState[51];
+        BSGFxShaderFXTarget* pSafetyIcon;      // 0x198
+        BSGFxShaderFXTarget* pFirstIcon;       // 0x1A0
+        BSGFxShaderFXTarget* pSecondIcon;      // 0x1A8
+        BSGFxShaderFXTarget* pAssignedIcon;    // 0x1B0
+    };
+
+    void UpdateDisplayName();
+
+protected:
+    void UpdateRequirements(bool abStringingWire);
+
+public:
+    uint64_t uiState[4];                 // 0x000
+    Value MenuObj;                       // 0x020
+    Scaleform::GFx::Movie* pMovie;       // 0x040
+    uint64_t uiState48[126];             // 0x048
+    FXWorkshopMenu* pWorkshopMenuBase;   // 0x438
+};
+
+enum ItemCardType { ICT_BUILD, ICT_REPAIR, ICT_COMPONENTS, ICT_SCRAP, ICT_LOGIC_GATE, ICT_COUNT };
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+namespace SplineUtils
+{
+void GetEndPointsForSpline(const TESObjectREFR& arSpline, ObjectRefHandle& arStart, int& ariStartIndex, ObjectRefHandle& arEnd, int& ariEndIndex);
+}
+namespace UIUtils { void CreateManagedString(Scaleform::GFx::Movie& arMovie, Value* apValue, const char* apString); }
+int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
+void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* apMovie, Value* apValue, const char* apClass, const Value* apArguments, unsigned int auiCount);
+extern const char* sIn_uValue_str;    // "Input"
+extern const char* sOut_uValue_str;    // "Output"
+
+// The reference at the other end of a wire attached to a logic gate.
+inline NiPointer<TESObjectREFR> QWireEnd(const TESObjectREFR& arWire, TESObjectREFR& arGate)
+{
+    ObjectRefHandle hStart, hEnd;
+    hStart.uiBits = 0;
+    hEnd.uiBits = 0;
+    int iStartIndex = 0;
+    int iEndIndex = 0;
+    SplineUtils::GetEndPointsForSpline(arWire, hStart, iStartIndex, hEnd, iEndIndex);
+    NiPointer<TESObjectREFR> spOther;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hStart.uiBits != arGate.GetHandle().uiBits ? hStart : hEnd, spOther);
+    return spOther;
+}
+
+// Adds a card entry for every input wire of the gate.
+struct LogicGateItems
+{
+    int operator()(ObjectRefHandle& arWire, unsigned int auiConnectionType) const;
+
+    NiPointer<TESObjectREFR>* pspRef;
+    WorkshopMenu* pMenu;
+    Value* pEntryList;
+};
+
+// Adds a card entry for every output wire of the gate; the first one shows the gate's output.
+struct LogicGateCosts
+{
+    int operator()(ObjectRefHandle& arWire, unsigned int auiConnectionType) const;
+
+    NiPointer<TESObjectREFR>* pspRef;
+    WorkshopMenu* pMenu;
+    bool* pbEnough;
+    float* pfOutput;
+    Value* pEntryList;
+};
+
+inline int LogicGateItems::operator()(ObjectRefHandle& arWire, unsigned int auiConnectionType) const
+{
+    if (auiConnectionType == 1)
+    {
+        NiPointer<TESObjectREFR> spWire;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arWire, spWire);
+        if (spWire && spWire->IsSpline())
+        {
+            NiPointer<TESObjectREFR> spOther(QWireEnd(*spWire, **pspRef));
+            if (spOther)
+            {
+                char acText[260] = "  ";
+                Value kText;
+                Value kEntry;
+                Scaleform_GFx_Movie_CreateObject(pMenu->pMovie, &kEntry, 0, 0, 0);
+                strcpy_s(acText, sizeof(acText), spOther->GetDisplayFullName());
+                UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                kEntry.SetMember("text", kText);
+                const bool bOn = Workshop::IsPowered(*spOther) && !PowerUtils::ItemInterruptsPower(*spOther);
+                FormatTextBuffer(acText, sizeof(acText), "%s: %s", sIn_uValue_str, bOn ? "1" : "0");
+                UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                kEntry.SetMember("counts", kText);
+                pEntryList->PushBack(kEntry);
+            }
+        }
+    }
+    return 1;
+}
+
+inline int LogicGateCosts::operator()(ObjectRefHandle& arWire, unsigned int auiConnectionType) const
+{
+    if (auiConnectionType == 2)
+    {
+        NiPointer<TESObjectREFR> spWire;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arWire, spWire);
+        if (spWire && spWire->IsSpline())
+        {
+            NiPointer<TESObjectREFR> spOther(QWireEnd(*spWire, **pspRef));
+            if (spOther)
+            {
+                char acText[260] = "  ";
+                Value kText;
+                Value kEntry;
+                Scaleform_GFx_Movie_CreateObject(pMenu->pMovie, &kEntry, 0, 0, 0);
+                strcpy_s(acText, sizeof(acText), spOther->GetDisplayFullName());
+                UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                kEntry.SetMember("text", kText);
+                if (*pbEnough)
+                {
+                    *pbEnough = false;
+                    FormatTextBuffer(acText, sizeof(acText), "%s: %s", sOut_uValue_str, *pfOutput > 0.0f ? "1" : "0");
+                    UIUtils::CreateManagedString(*pMenu->pMovie, &kText, acText);
+                    kEntry.SetMember("counts", kText);
+                }
+                pEntryList->PushBack(kEntry);
+            }
+        }
+    }
+    return 1;
+}
+
+struct RequirementVisitor
+{
+    bool* pbScrappable;
+    WorkshopMenu* pMenu;
+    NiPointer<TESObjectREFR>* pspContainer;
+    bool* pbDestroyed;
+    NiPointer<TESObjectREFR>* pspRef;
+    ItemCardType* peCardType;
+    Value* pEntryList;
+};
+struct PerkVisitor { WorkshopMenu* pMenu; Value* pPerks; };
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    unsigned int uiWriterThread;     // 0x0
+    volatile unsigned int uiLock;    // 0x4
+};
+
+// A wire attached to a reference, and which of its connections it uses.
+struct PowerConnection
+{
+    unsigned int uiWireID;
+    unsigned int uiType;
+};
+
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* pNext;    // 0x08
+    uint64_t uiType;       // 0x10
+};
+
+class ExtraPowerLinks : public BSExtraData
+{
+public:
+    enum { EXTRA_TYPE = 0xD0 };
+
+    BSTArray<PowerConnection, BSTArrayHeapAllocator> LinksA;    // 0x18
+};
+
+class BaseExtraList
+{
+public:
+    BSExtraData* GetExtraData(unsigned char aucType) const;
+
+    uint64_t uiState[3];
+};
+
+extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;    // the null handle
+
+// The extra data of a reference.
+class Inventory
+{
+public:
+    template <class TVisitor>
+    __forceinline void ForEachPowerLink(const TVisitor& arVisitor) const
+    {
+        kLock.LockForRead();
+        const ExtraPowerLinks* pLinks = static_cast<const ExtraPowerLinks*>(kList.GetExtraData(ExtraPowerLinks::EXTRA_TYPE));
+        kLock.UnlockRead();
+        if (pLinks)
+        {
+            for (const PowerConnection *pLink = pLinks->LinksA.begin(), *pEnd = pLinks->LinksA.end(); pLink != pEnd; ++pLink)
+            {
+                TESObjectREFR* pWire = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(pLink->uiWireID));
+                ObjectRefHandle hWire = pWire ? pWire->GetHandle() : BSUntypedPointerHandle_21_5_hNull;
+                if (arVisitor(hWire, pLink->uiType) != 1)
+                    break;
+            }
+        }
+    }
+    void ExtraDataList_ForEachPowerLink_lambda_9946887a(const LogicGateItems& arVisitor) const { ForEachPowerLink(arVisitor); }
+    void ExtraDataList_ForEachPowerLink_lambda_94233652(const LogicGateCosts& arVisitor) const { ForEachPowerLink(arVisitor); }
+
+    uint64_t uiRefCount;               // 0x00
+    BaseExtraList kList;               // 0x08
+    mutable BSReadWriteLock kLock;     // 0x20
+};
+int WorkshopMenu_lambda_2aeb1de8_operator_call(const PerkVisitor* apVisitor, BGSPerk* apPerk);
+// A crafting component, or an item a recipe asks for.
+class Component
+{
+public:
+    virtual ~Component();
+    virtual void ReservedForm1();
+    virtual void ReservedForm2();
+    virtual void ReservedForm3();
+    virtual void ReservedForm4();
+    virtual void ReservedForm5();
+    virtual void ReservedForm6();
+    virtual void ReservedForm7();
+    virtual void ReservedForm8();
+    virtual void ReservedForm9();
+    virtual void ReservedForm10();
+    virtual void ReservedForm11();
+    virtual void ReservedForm12();
+    virtual void ReservedForm13();
+    virtual void ReservedForm14();
+    virtual void ReservedForm15();
+    virtual void ReservedForm16();
+    virtual void ReservedForm17();
+    virtual void ReservedForm18();
+    virtual void ReservedForm19();
+    virtual void ReservedForm20();
+    virtual void ReservedForm21();
+    virtual void ReservedForm22();
+    virtual void ReservedForm23();
+    virtual void ReservedForm24();
+    virtual void ReservedForm25();
+    virtual void ReservedForm26();
+    virtual void ReservedForm27();
+    virtual void ReservedForm28();
+    virtual void ReservedForm29();
+    virtual void ReservedForm30();
+    virtual void ReservedForm31();
+    virtual void ReservedForm32();
+    virtual void ReservedForm33();
+    virtual void ReservedForm34();
+    virtual void ReservedForm35();
+    virtual void ReservedForm36();
+    virtual void ReservedForm37();
+    virtual void ReservedForm38();
+    virtual void ReservedForm39();
+    virtual void ReservedForm40();
+    virtual void ReservedForm41();
+    virtual void ReservedForm42();
+    virtual void ReservedForm43();
+    virtual void ReservedForm44();
+    virtual void ReservedForm45();
+    virtual bool IsInventoryObject() const;
+
+    uint64_t uiForm[2];         // 0x08
+    uint16_t uiInGameFlags;     // 0x18
+    uint8_t cFormType;          // 0x1A
+    uint64_t uiState[15];       // 0x20
+    void* pScrapItem;           // 0x98
+};
+
+namespace Workshop
+{
+bool FreeBuild();
+unsigned int AdjustScrapComponentCount(const TESObjectREFR& arRef, const Component& arComponent, unsigned int auiCount);
+}
+bool PlayerCharacter_IsGodMode();
+unsigned int GetWorkshopComponentCount(bool abRepair, unsigned int auiCount);
+const char* TESFullName_GetFullName_TESForm(const Component* apForm);
+class FavoritesManager
+{
+public:
+    bool IsComponentFavorite(const Component* apComponent) const;
+};
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+extern const char* sWorkshopThousandsAbbreviation_uValue_str;    // the suffix for thousands
+
+// Adds one required (or scrapped) item to the card: its name and how many of it the workshop has.
+inline unsigned int WorkshopMenu_lambda_5eb2d4b7_operator_call(const RequirementVisitor* apVisitor, Component* apComponent, unsigned int auiCount)
+{
+    enum { COLOR_ENOUGH = 0xFFFFFF, COLOR_MISSING = 0x888888, FORM_COMPONENT = 8, MAX_NEEDED = 99999, MAX_OWNED = 999999 };
+
+    if (apComponent && auiCount && !(*apVisitor->pbScrappable && apComponent->cFormType == FORM_COMPONENT && !apComponent->pScrapItem))
+    {
+        Value kEntry;
+        Scaleform_GFx_Movie_CreateObject(apVisitor->pMenu->pMovie, &kEntry, 0, 0, 0);
+
+        unsigned int uiOwned = 0;
+        if (PlayerCharacter_IsGodMode() || Workshop::FreeBuild())
+        {
+            uiOwned = 999;
+        }
+        else if (*apVisitor->pspContainer)
+        {
+            if (apComponent->IsInventoryObject())
+                uiOwned = (*apVisitor->pspContainer)->GetInventoryObjectCount(apComponent);
+            if (apComponent->cFormType == FORM_COMPONENT)
+                uiOwned += (*apVisitor->pspContainer)->GetComponentItemCount(apComponent, true);
+        }
+
+        unsigned int uiNeeded = auiCount;
+        if (*apVisitor->pbDestroyed)
+            uiNeeded = GetWorkshopComponentCount(true, auiCount);
+        else if (*apVisitor->pbScrappable)
+            uiNeeded = Workshop::AdjustScrapComponentCount(**apVisitor->pspRef, *apComponent, auiCount);
+
+        if (*apVisitor->peCardType != ICT_SCRAP)
+        {
+            char acText[260] = "  ";
+            Value kText;
+            const unsigned int uiNameColor = *apVisitor->pbScrappable || uiOwned >= uiNeeded ? COLOR_ENOUGH : COLOR_MISSING;
+            FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%s</font>", uiNameColor, TESFullName_GetFullName_TESForm(apComponent));
+            UIUtils::CreateManagedString(*apVisitor->pMenu->pMovie, &kText, acText);
+            kEntry.SetMember("text", kText);
+            kEntry.SetMember("taggedForSearch", BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(apComponent));
+
+            if (uiNeeded > MAX_NEEDED)
+                uiNeeded = MAX_NEEDED;
+            if (uiOwned > MAX_OWNED)
+                uiOwned = MAX_OWNED;
+            const unsigned int uiCountColor = uiOwned < uiNeeded ? COLOR_MISSING : COLOR_ENOUGH;
+            if (*apVisitor->pbScrappable)
+                FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%u</font>", COLOR_ENOUGH, uiNeeded);
+            else if (uiOwned < 10000)
+                FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%u/%u</font>", uiCountColor, uiOwned, uiNeeded);
+            else
+                FormatTextBuffer(acText, sizeof(acText), "<font color='#%.6X'>%u%s/%u</font>", uiCountColor, uiOwned / 1000, sWorkshopThousandsAbbreviation_uValue_str, uiNeeded);
+            UIUtils::CreateManagedString(*apVisitor->pMenu->pMovie, &kText, acText);
+            kEntry.SetMember("counts", kText);
+            apVisitor->pEntryList->PushBack(kEntry);
+        }
+    }
+    return 1;
+}
+
+namespace nsWorkshopMenu { void CollectPerksFromRecipe(const BGSConstructibleObject& arRecipe, BSScrapArray<BGSPerk*>& arPerks); }
+void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::Movie* apMovie, Value* apValue, const char* apClass, const Value* apArguments, unsigned int auiCount);
+
+struct MessageSetting { void* pVtable; const char* pText; };
+extern MessageSetting* ItemCardTextSettings[ICT_COUNT];
+extern const char* Workshop_ppAssignmentIconFrameNames[];
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hPlacementItem;
+extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hCurrentWorkshop;
+extern unsigned short Workshop_uiCurrentRow;
+extern Workshop::WorkshopMenuNode Workshop_WireNode;
+extern const Keyword* WorkShopObject_DO_pForm;
+extern const ValueInfo* WorkshopBonusHappiness_DO_pForm;
+
+inline TESObjectREFR* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? apRef : 0; }
+inline const char* QCardText(ItemCardType aeType) { return aeType < ICT_COUNT ? ItemCardTextSettings[static_cast<unsigned int>(aeType)]->pText : ""; }
+
+inline const ValueInfo& QInfo(const ValueInfo* ActorValue::* apInfo)
+{
+    return *(BSTSingletonImplicit_ActorValue_QInstance().*apInfo);
+}
+
+inline float ActorValueOwner::QValue(const ValueInfo* ActorValue::* apInfo) const
+{
+    const ValueInfo& rInfo = *(BSTSingletonImplicit_ActorValue_QInstance().*apInfo);
+    return GetActorValue(rInfo);
+}
+
+inline float QActorValue(const TESObjectREFR& arRef, const ValueInfo* ActorValue::* apInfo)
+{
+    const ValueInfo& rInfo = *(BSTSingletonImplicit_ActorValue_QInstance().*apInfo);
+    return arRef.kActorValues.GetActorValue(rInfo);
+}
+
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleManager;
+
+// src: PC_PDB_2019 0x140bf3d80
+inline bool HasAssignedWorker(const TESObjectREFR& arRef)
+{
+    const Inventory* const pextra = arRef.pExtra;
+    return ExtraDataList_GetOwnerAsRef(pextra) != 0;
+}
+
+void WorkshopMenu::UpdateRequirements(bool abStringingWire)
+{
+    ItemCardType cardType = ICT_BUILD;
+    Value entryList;
+    MenuObj.GetMember("requirements", &entryList);
+    if (entryList.IsArray())
+        entryList.ClearElements();
+
+    unsigned int uicolumn = 0;
+    NiPointer<TESObjectREFR> spref;
+    RefHandleManager::GetSmartPointer(Workshop_hPlacementItem, spref);
+    Workshop::WorkshopMenuNode* pNode = abStringingWire ? &Workshop_WireNode : Workshop::GetSelectedWorkshopMenuNode(Workshop_uiCurrentRow, uicolumn);
+    BGSConstructibleObject* pRefRecipe = spref ? Workshop::GetRecipe(*spref) : 0;
+    BGSConstructibleObject* pRecipe = !spref || (pNode->pRecipe && pNode->pRecipe == pRefRecipe) ? pNode->pRecipe : 0;
+
+    NiPointer<TESObjectREFR> spworkshop;
+    RefHandleManager::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
+
+    bool scrappable = false;
+    if (spref && Workshop::IsWorkshopItem(*spref) && PowerUtils_GetLogicOperation(spref))
+    {
+        cardType = ICT_LOGIC_GATE;
+    }
+    else if (!pRecipe && spref)
+    {
+        scrappable = Workshop::IsReferenceWithinBuildableArea(*spworkshop, *spref) && Workshop::WorkshopCanScrapRef(*spref, false)
+            && !Workshop::QNewItemMode();
+        if (scrappable)
+            cardType = ICT_SCRAP;
+    }
+
+    bool bdestroyed = spref && !AsActor(spref) && Workshop::ItemNeedsRepair(spref);
+    if (bdestroyed)
+        cardType = ICT_REPAIR;
+
+    if (cardType == ICT_LOGIC_GATE)
+    {
+        LogicGateItems kItems = { &spref, this, &entryList };
+        spref->pExtra->ExtraDataList_ForEachPowerLink_lambda_9946887a(kItems);
+
+        bool bEnough = true;
+        float output = spref->kActorValues.QValue(&ActorValue::pLogicValue);
+        LogicGateCosts kCosts = { &spref, this, &bEnough, &output, &entryList };
+        spref->pExtra->ExtraDataList_ForEachPowerLink_lambda_94233652(kCosts);
+
+        MenuObj.SetMember("requirements", entryList);
+        MenuObj.SetMember("requirementsText", QCardText(cardType));
+        UpdateDisplayName();
+    }
+    else if (cardType != ICT_SCRAP && (pRecipe || bdestroyed))
+    {
+        if (!pRecipe)
+            pRecipe = Workshop::GetRecipe(*spref);
+
+        if (pRecipe)
+        {
+            NiPointer<TESObjectREFR> spworkshopsharedcont = Workshop::QSharedWorkshopContainer().get();
+            RequirementVisitor kVisitor = { &scrappable, this, &spworkshopsharedcont, &bdestroyed, &spref, &cardType, &entryList };
+            if (pRecipe->pRequiredItems)
+            {
+                const BSTArray<RequiredItem, BSTArrayHeapAllocator>& rItems = *pRecipe->pRequiredItems;
+                for (const RequiredItem *pItem = rItems.begin(), *pEnd = rItems.end(); pItem != pEnd; ++pItem)
+                {
+                    if (!WorkshopMenu_lambda_5eb2d4b7_operator_call(&kVisitor, pItem->pComponent, pItem->uiCount))
+                        break;
+                }
+            }
+        }
+        else
+        {
+            MenuObj.Invoke("HideRequirements");
+        }
+
+        MenuObj.SetMember("requirements", entryList);
+        MenuObj.SetMember("requirementsText", QCardText(cardType));
+        UpdateDisplayName();
+    }
+    else
+    {
+        MenuObj.Invoke("HideRequirements");
+    }
+
+    const bool bPreview = !spref && pNode->ChildrenA.size == 0 && pNode->pForm;
+    NiPointer<TESObjectREFR> spPreview;
+    if (bPreview)
+    {
+        spPreview = new TESObjectREFR;
+        spPreview->SetTemporary();
+        spPreview->SetObjectReference(pNode->pForm);
+        spref = spPreview;
+    }
+
+    if (spref)
+    {
+        Value obj;
+        Scaleform_GFx_Movie_CreateObject(pMovie, &obj, 0, 0, 0);
+
+        bool bAssigned = false;
+        if (AsActor(spref) && !Workshop::IsTurret(spref) && !Workshop::IsMannequin(spref) && !spref->IsDead(true))
+        {
+            const Workshop::AssignmentCategory eCategory = Workshop::GetAssignmentCategoryForActor(*spref);
+            obj.SetMember("assignedTo", Workshop_ppAssignmentIconFrameNames[static_cast<unsigned int>(eCategory)]);
+            pWorkshopMenuBase->pAssignedIcon->SetToHUDColor(eCategory == Workshop::AC_NONE);
+            bAssigned = true;
+        }
+
+        const bool bRequiresWorker = spref->HasKeyword(WorkShopObject_DO_pForm, 0);
+        obj.SetMember("requiresWorker", bRequiresWorker);
+        const float fPowerRequired = QActorValue(*spref, &ActorValue::pPowerRequired);
+        obj.SetMember("powerRequired", static_cast<unsigned int>(fPowerRequired));
+        const bool bPowerRequired = PowerUtils::ItemCanBePowered(*spref);
+        obj.SetMember("bpowerRequired", bPowerRequired);
+        const float fPowerGenerated = QActorValue(*spref, &ActorValue::pPowerGenerated);
+        obj.SetMember("powerGenerated", static_cast<unsigned int>(fPowerGenerated));
+        const float fFood = QActorValue(*spref, &ActorValue::pFood);
+        obj.SetMember("foodCount", static_cast<double>(fFood));
+        const float fWater = QActorValue(*spref, &ActorValue::pWater);
+        obj.SetMember("waterCount", static_cast<unsigned int>(fWater));
+        const float fSafety = spref->kActorValues.QValue(&ActorValue::pSafety);
+        obj.SetMember("safetyCount", static_cast<unsigned int>(!(fSafety >= 0.0f) ? 0.0f : fSafety));
+        obj.SetMember("showSafetyWarning", !(fSafety >= 0.0f));
+
+        float fHappiness = 0.0f;
+        const ValueInfo* const pHappiness = WorkshopBonusHappiness_DO_pForm;
+        if (pHappiness && WorkshopBonusHappiness_DO_pForm)
+        {
+            fHappiness = spref->kActorValues.GetActorValue(*pHappiness);
+            obj.SetMember("happyCount", static_cast<unsigned int>(fHappiness));
+        }
+
+        if (bAssigned || bRequiresWorker || bPowerRequired
+            || fPowerGenerated + fPowerRequired + fFood + fWater + fSafety + fHappiness > 0.0f)
+        {
+            MenuObj.SetMember("showIconCard", obj);
+            const bool bPowerWarning = !Workshop::QNewItemMode() && bPowerRequired && !Workshop::IsPowered(*spref);
+            const bool bWorkerWarning = !bPreview && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
+            if (bPowerRequired)
+            {
+                pWorkshopMenuBase->pFirstIcon->SetToHUDColor(bPowerWarning);
+                if (bRequiresWorker)
+                    pWorkshopMenuBase->pSecondIcon->SetToHUDColor(bWorkerWarning);
+            }
+            else if (bRequiresWorker)
+            {
+                pWorkshopMenuBase->pFirstIcon->SetToHUDColor(bWorkerWarning);
+            }
+        }
+        else
+        {
+            MenuObj.Invoke("HideIconCard");
+        }
+        pWorkshopMenuBase->pSafetyIcon->SetToHUDColor(fSafety < 0.0f);
+    }
+    else
+    {
+        MenuObj.Invoke("HideIconCard");
+    }
+    UpdateDisplayName();
+
+    Value descriptionText;
+    if (pRecipe)
+    {
+        BSScrapArray<BGSPerk*> perksA;
+        nsWorkshopMenu::CollectPerksFromRecipe(*pRecipe, perksA);
+        Value tmpArray;
+        pMovie->CreateArray(&tmpArray);
+        PerkVisitor kVisitor = { this, &tmpArray };
+        for (BSScrapArray<BGSPerk*>::iterator first = perksA.begin(), last = perksA.end(); first != last; ++first)
+        {
+            if (WorkshopMenu_lambda_2aeb1de8_operator_call(&kVisitor, *first) != 1)
+                break;
+        }
+        MenuObj.SetMember("perkData", tmpArray);
+
+        BSString tmpString;
+        pRecipe->kDescription.Get(&tmpString, 0);
+        descriptionText.SetString(tmpString.QString());
+        MenuObj.SetMember("descriptionText", descriptionText);
+    }
+    else
+    {
+        MenuObj.Invoke("HidePerkPanels");
+        descriptionText.SetString("");
+        MenuObj.SetMember("descriptionText", descriptionText);
+    }
+    MenuObj.Invoke("PositionItemCardInformation");
+
+    if (bPreview)
+        RefHandleManager::Destroy(spPreview->GetHandle());
+}
+}   // namespace ns_WorkshopMenu_UpdateRequirements
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140bf5a60
 namespace ns_WorkshopMenu_SetItemCount {
@@ -2363,7 +4930,7 @@ bool Workshop::CanNavigate()
 }   // namespace ns_Workshop_CanNavigate
 
 // @f4 0x140bf9040
-namespace ns_lambda_2aeb1de8_operator_call {
+namespace ns_WorkshopMenu_lambda_2aeb1de8_operator_call {
 namespace BSStringPool { class Entry; }
 
 class BSFixedStringCS
@@ -2566,12 +5133,12 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_2aeb1de8_operator_call
+}   // namespace ns_WorkshopMenu_lambda_2aeb1de8_operator_call
 
 // @f4 0x140bfd0b0
 namespace ns_ExtraDataList_ForEachPowerLink_lambda_94233652 {
 // ExtraDataList_ForEachPowerLink_lambda_94233652: under the owner's read lock, finds the owner's item of kind 0xD0; then hands each of its entries to
-// lambda_94233652_operator_call with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
+// WorkshopMenu_lambda_94233652_operator_call with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
@@ -2646,7 +5213,7 @@ extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
 Item* BaseExtraList_GetExtraData(ItemList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
-uint32_t lambda_94233652_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
+uint32_t WorkshopMenu_lambda_94233652_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
 void ExtraDataList_ForEachPowerLink_lambda_94233652(Owner* owner, Visitor* visitor)
 {
@@ -2662,7 +5229,7 @@ void ExtraDataList_ForEachPowerLink_lambda_94233652(Owner* owner, Visitor* visit
             TESForm* form = TESForm_GetFormByNumericID(entry.formID);
             Handle temporary;
             Handle handle = form ? Handle(*TESObjectREFR_GetHandle(form, &temporary)) : Handle(BSUntypedPointerHandle_21_5_hNull);
-            if (lambda_94233652_operator_call(visitor, &handle, entry.value) != 1)
+            if (WorkshopMenu_lambda_94233652_operator_call(visitor, &handle, entry.value) != 1)
                 break;
         }
     }
@@ -2672,7 +5239,7 @@ void ExtraDataList_ForEachPowerLink_lambda_94233652(Owner* owner, Visitor* visit
 // @f4 0x140bfd180
 namespace ns_ExtraDataList_ForEachPowerLink_lambda_9946887a {
 // ExtraDataList_ForEachPowerLink_lambda_9946887a: under the owner's read lock, finds the owner's item of kind 0xD0; then hands each of its entries to
-// lambda_9946887a_operator_call with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
+// WorkshopMenu_lambda_9946887a_operator_call with the visitor, as the handle of the entry's form (the null handle when the form id is not loaded)
 // and the entry's value, as long as the visitor answers 1. The owner, the item and its entries are private stand-ins
 // in own words; the handle after CommonLibF4 BSPointerHandle (a 32-bit value class).
 
@@ -2747,7 +5314,7 @@ extern Handle BSUntypedPointerHandle_21_5_hNull;   // the null handle
 Item* BaseExtraList_GetExtraData(ItemList* items, uint8_t kind);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);               // the form with an id
 Handle* TESObjectREFR_GetHandle(TESForm* form, Handle* handle);  // the form's handle
-uint32_t lambda_9946887a_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
+uint32_t WorkshopMenu_lambda_9946887a_operator_call(Visitor* visitor, Handle* handle, uint32_t value);
 
 void ExtraDataList_ForEachPowerLink_lambda_9946887a(Owner* owner, Visitor* visitor)
 {
@@ -2763,7 +5330,7 @@ void ExtraDataList_ForEachPowerLink_lambda_9946887a(Owner* owner, Visitor* visit
             TESForm* form = TESForm_GetFormByNumericID(entry.formID);
             Handle temporary;
             Handle handle = form ? Handle(*TESObjectREFR_GetHandle(form, &temporary)) : Handle(BSUntypedPointerHandle_21_5_hNull);
-            if (lambda_9946887a_operator_call(visitor, &handle, entry.value) != 1)
+            if (WorkshopMenu_lambda_9946887a_operator_call(visitor, &handle, entry.value) != 1)
                 break;
         }
     }
@@ -2771,7 +5338,7 @@ void ExtraDataList_ForEachPowerLink_lambda_9946887a(Owner* owner, Visitor* visit
 }   // namespace ns_ExtraDataList_ForEachPowerLink_lambda_9946887a
 
 // @f4 0x140bff920
-namespace ns_BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR {
+namespace ns_BSTArray_Add_DisplayItemModel {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -2829,11 +5396,11 @@ struct Unknown_Tuple {
 class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // BSTArray<BSTTuple<DisplayItemModel, TESObjectREFR*> >::Add  src: PC_PDB_2019 0x140bff920
-    uint32_t BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR(const Unknown_Tuple& aValue);
+    uint32_t BSTArray_Add_DisplayItemModel(const Unknown_Tuple& aValue);
 };
 
 // Appends a copy of aValue; returns its index, or -1 when the array cannot grow.
-uint32_t Unknown_Array::BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR(const Unknown_Tuple& aValue)
+uint32_t Unknown_Array::BSTArray_Add_DisplayItemModel(const Unknown_Tuple& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -2846,7 +5413,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR(con
     return index;
 }
 
-}   // namespace ns_BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR
+}   // namespace ns_BSTArray_Add_DisplayItemModel
 
 // @f4 0x140bffcc0
 namespace ns_TMenuFactory_WorkshopMenu_g_pWorkshopMenuNameA_CreateMenu {
@@ -2881,12 +5448,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

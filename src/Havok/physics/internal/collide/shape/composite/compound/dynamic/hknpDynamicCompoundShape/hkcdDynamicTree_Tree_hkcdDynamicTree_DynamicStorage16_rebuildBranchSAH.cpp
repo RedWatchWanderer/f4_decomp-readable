@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // The function's table of grandchild indices, one row per arrangement: { 2, 1, 3 }, { 3, 1, 2 }.
-extern const int hkcdDynamicTree_Tree_B_lut[2][3];
+extern const int hkcdDynamicTree_Tree_B_lut_DynamicStorage16[2][3];
 
 // src: PDB 1.10.155
 // hkArray<unsigned short>::swap, which has no name in the shared map. Its body stands here because the compiler must
@@ -551,7 +551,7 @@ namespace hkcdDynamicTree
 								const int minIndex = newSahs[0] < newSahs[1] ? 0 : 1;
 								if (newSahs[minIndex] < sahBase)
 								{
-									const int* order = hkcdDynamicTree_Tree_B_lut[minIndex];
+									const int* order = hkcdDynamicTree_Tree_B_lut_DynamicStorage16[minIndex];
 									l->setChild(1, getIndex(nodes[order[0]]));
 									r->setChild(0, getIndex(nodes[order[1]]));
 									r->setChild(1, getIndex(nodes[order[2]]));

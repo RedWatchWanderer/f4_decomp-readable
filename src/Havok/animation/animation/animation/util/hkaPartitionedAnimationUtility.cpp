@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <cstdint>
+#include "havok_base.h"
 
 // @f4 0x141989030
 namespace ns_hkaPartitionedAnimationUtility_createPartitionedAnimation {
@@ -260,23 +261,23 @@ void hkaPartitionedAnimationUtility_getMappedPartitionIndices(short const* aToBP
 }   // namespace ns_hkaPartitionedAnimationUtility_getMappedPartitionIndices
 
 // @f4 0x141989700
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray_hkContainerHeapAllocator_short {
 struct Source {
     void* data;
     uint32_t count;
 };
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility_2(void* target, void* data, uint32_t count, void* arg4, uint32_t arg5, void* arg6);
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(void* target, void* data, uint32_t count, void* arg4, uint32_t arg5, void* arg6);
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility(void** targetPtr, Source* source, void* arg3, uint32_t arg4, void* arg5)
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray(void** targetPtr, Source* source, void* arg3, uint32_t arg4, void* arg5)
 {
     void* target = *targetPtr;
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility_2(target, source->data, source->count, arg3, arg4, arg5);
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose(target, source->data, source->count, arg3, arg4, arg5);
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray_hkContainerHeapAllocator_short
 
 // @f4 0x141989730
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility_2 {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_short {
 typedef int16_t hkInt16;
 
 class hkStringPtr
@@ -381,10 +382,10 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkaSkeleto
         numCopied += partition.m_numBones;
     }
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility_2
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_short
 
 // @f4 0x1419897e0
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility_3 {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray {
 typedef int16_t hkInt16;
 
 class hkStringPtr
@@ -489,26 +490,26 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPose(const hkArray<hk
         numCopied += partition.m_numBones;
     }
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkaPartitionedAnimationUtility_3
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPose_hkArray
 
 // @f4 0x141989880
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_short {
 struct Object {
     void* first;
     uint32_t second;
 };
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_2(void* a, void* b, uint32_t c, void* d, void* e, uint32_t f, void* g, void* h);
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(void* a, void* b, uint32_t c, void* d, void* e, uint32_t f, void* g, void* h);
 
-void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility(void** handle, Object* pair, void* r8, void* r9,
+void hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray(void** handle, Object* pair, void* r8, void* r9,
                    uint32_t stack70, void* stack78, void* stack80)
 {
-    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_2(*handle, pair->first, pair->second, r8, r9, stack70, stack78, stack80);
+    hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights(*handle, pair->first, pair->second, r8, r9, stack70, stack78, stack80);
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_short
 
 // @f4 0x1419898d0
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_2 {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_short_uchar {
 // The byte-copy wrapper forwards to memcpy with a 32-bit byte count.
 extern void hkString_memCpy(void* destination, const void* source, int numBytes);
 
@@ -548,10 +549,10 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(
         transformIndex += partition.m_numBones;
     }
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_2
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_short_uchar
 
 // @f4 0x1419899e0
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_3 {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_float {
 class hkaSkeleton
 {
 public:
@@ -596,10 +597,10 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(
         transformIndex += partition.m_numBones;
     }
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_3
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_float
 
 // @f4 0x141989af0
-namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_4 {
+namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_uchar {
 typedef int16_t hkInt16;
 
 class hkStringPtr
@@ -708,7 +709,7 @@ void hkaPartitionedAnimationUtility::mapPartitionPoseToFullPoseWithWeights(const
         numCopied += partition.m_numBones;
     }
 }
-}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkaPartitionedAnimationUtility_4
+}   // namespace ns_hkaPartitionedAnimationUtility_mapPartitionPoseToFullPoseWithWeights_hkArray_hkContainerHeapAllocator_uchar
 
 // @f4 0x141989be0
 namespace ns_hkaPartitionedAnimationUtility_hasValidPartitions {
@@ -751,7 +752,7 @@ bool hkaPartitionedAnimationUtility_hasValidPartitions(ShortArrayOwner* owner, L
 
 // @f4 0x141989f10
 namespace ns_hkArrayUtil_construct_hkStringPtr {
-extern void hkStringPtr_ctor_void(uint64_t);
+extern void hkStringPtr_ctor(uint64_t);
 
 void hkArrayUtil_construct_hkStringPtr(int64_t argument1,uint32_t argument2)
 {
@@ -761,7 +762,7 @@ void hkArrayUtil_construct_hkStringPtr(int64_t argument1,uint32_t argument2)
     value1 = (uint64_t)argument2;
     do {
       if (argument1 != 0) {
-        hkStringPtr_ctor_void((uint64_t)(argument1));
+        hkStringPtr_ctor((uint64_t)(argument1));
       }
       argument1 = argument1 + 8;
       value1 = value1 - 1;
@@ -830,3 +831,155 @@ void hkDeallocateStack_hkStringPtr(void* ptr, int n) {
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
 }
 }   // namespace ns_hkDeallocateStack_hkStringPtr
+
+// @f4 0x14198a010
+namespace ns_hkAlgorithm_insertionSort_short {
+void hkAlgorithm_insertionSort_short(int64_t argument1,int argument2)
+{
+  short value1;
+  short value2;
+  int64_t value3;
+  int64_t value4;
+  int value5;
+  int value6;
+
+  value6 = 0;
+  value4 = 0;
+  if (0 < argument2) {
+    do {
+      value1 = *(short *)(argument1 + value4 * 2);
+      value5 = value6;
+      for (value3 = value4;
+          (0 < value5 && (value2 = *(short *)(argument1 + -2 + value3 * 2), value1 < value2));
+          value3 = value3 + -1) {
+        value5 = value5 + -1;
+        *(short *)(argument1 + value3 * 2) = value2;
+      }
+      value6 = value6 + 1;
+      value4 = value4 + 1;
+      *(short *)(argument1 + value3 * 2) = value1;
+    } while (value6 < argument2);
+  }
+  return;
+}
+}   // namespace ns_hkAlgorithm_insertionSort_short
+
+// @f4 0x14198a080
+namespace ns_hkAlgorithm_insertionSort_short_hkAlgorithm_less_short {
+void hkAlgorithm_insertionSort_short_hkAlgorithm_less_short(int64_t argument1,int argument2)
+{
+  short value1;
+  short value2;
+  int64_t value3;
+  int64_t value4;
+  int value5;
+  int value6;
+
+  value6 = 0;
+  value4 = 0;
+  if (0 < argument2) {
+    do {
+      value1 = *(short *)(argument1 + value4 * 2);
+      value5 = value6;
+      for (value3 = value4;
+          (0 < value5 && (value2 = *(short *)(argument1 + -2 + value3 * 2), value1 < value2));
+          value3 = value3 + -1) {
+        value5 = value5 + -1;
+        *(short *)(argument1 + value3 * 2) = value2;
+      }
+      value6 = value6 + 1;
+      value4 = value4 + 1;
+      *(short *)(argument1 + value3 * 2) = value1;
+    } while (value6 < argument2);
+  }
+  return;
+}
+}   // namespace ns_hkAlgorithm_insertionSort_short_hkAlgorithm_less_short
+
+// @f4 0x14198a350
+namespace ns_hkaSkeleton_getPartitionIndexFromName {
+typedef int16_t hkInt16;
+
+namespace hkString
+{
+    int strCmp(const char* string1, const char* string2);
+}
+
+class hkStringPtr
+{
+public:
+    enum { OWNED_FLAG = 0x1 };
+
+    const char* cString() const
+    {
+        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~uintptr_t(OWNED_FLAG));
+    }
+
+    operator const char*() const { return cString(); }
+
+    const char* m_stringAndFlag;
+};
+
+struct hkContainerHeapAllocator;
+
+template<typename T, typename Allocator>
+class hkArray
+{
+public:
+    int getSize() const { return m_size; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    T*  m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+    uint32_t m_memSizeAndRefCount;
+};
+
+struct hkaBone;
+struct hkQsTransformf;
+
+class hkaSkeleton : public hkReferencedObject
+{
+public:
+    struct LocalFrameOnBone;
+
+    struct Partition
+    {
+        hkStringPtr m_name;
+        hkInt16     m_startBoneIndex;
+        hkInt16     m_numBones;
+    };
+
+    hkInt16 getPartitionIndexFromName(const char* partitionName) const;
+
+    hkStringPtr                                         m_name;
+    hkArray<hkInt16, hkContainerHeapAllocator>          m_parentIndices;
+    hkArray<hkaBone, hkContainerHeapAllocator>          m_bones;
+    hkArray<hkQsTransformf, hkContainerHeapAllocator>   m_referencePose;
+    hkArray<float, hkContainerHeapAllocator>            m_referenceFloats;
+    hkArray<hkStringPtr, hkContainerHeapAllocator>      m_floatSlots;
+    hkArray<LocalFrameOnBone, hkContainerHeapAllocator> m_localFrames;
+    hkArray<Partition, hkContainerHeapAllocator>        m_partitions;
+};
+
+// src: PC_PDB_2019 0x14198a350
+hkInt16 hkaSkeleton::getPartitionIndexFromName(const char* partitionName) const
+{
+    const int numPartitions = m_partitions.getSize();
+    for (hkInt16 i = 0; i < numPartitions; i++)
+    {
+        if (hkString::strCmp(partitionName, m_partitions[i].m_name) == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+}   // namespace ns_hkaSkeleton_getPartitionIndexFromName

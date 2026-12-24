@@ -69,7 +69,7 @@ public:
 namespace BShkbUtils {
     void CopyVariablesToMembersToNode(hkbNode& arNode, hkbContext const& arContext);
 }
-extern "C" hkbNode* FindClipInStateMachine_hkbStateMachine_hkbContext_bool_int(hkbNode& arNode, const hkbContext& arContext, bool abInitiallyInactive, int a);
+extern "C" hkbNode* FindClipInStateMachine(hkbNode& arNode, const hkbContext& arContext, bool abInitiallyInactive, int a);
 
 // src: Havok 2014.1 hkLocalArray.h (Source/Common/Base/Container/LocalArray), lines 21-64
 // Note: __forceinline only where the Havok 2014 SDK declares HK_FORCE_INLINE: hkLocalArray(int) hkLocalArray.h:33, wasReallocated hkLocalArray.h:47, ~hkLocalArray hkLocalArray.h:53 (HK_FORCE_INLINE = __forceinline, hkBaseDefs.h:464).
@@ -109,7 +109,7 @@ hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arN
     } else if (type == 6) {
         result = static_cast<hkbNodeWithGenerator&>(arNode).m_generator;
     } else if (type == 8) {
-        result = FindClipInStateMachine_hkbStateMachine_hkbContext_bool_int(arNode, arContext, abInitiallyInactive, -1);
+        result = FindClipInStateMachine(arNode, arContext, abInitiallyInactive, -1);
     } else if (type == 5) {
         if (!abInitiallyInactive) BShkbUtils::CopyVariablesToMembersToNode(arNode, arContext);
         hkbNodeWithList& l = static_cast<hkbNodeWithList&>(arNode);

@@ -28,7 +28,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -38,7 +38,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
+FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -53,7 +53,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<BShkNonTransformController>* creator = this;
-        BSTSingletonImplicit_QInstance_BGShkPhonemeController()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(key, creator);
+        BSTSingletonImplicit_QInstance_BShkNonTransformController()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(key, creator);
     }
 };
 
@@ -99,7 +99,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(BSFixedString& key, IBSTCreator<BShkNonTransformController>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -109,7 +109,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_BGShkPhonemeController();
+FactoryManager* BSTSingletonImplicit_QInstance_BShkNonTransformController();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -123,7 +123,7 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController >, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<BShkNonTransformController>* creator = this;
-    BSTSingletonImplicit_QInstance_BGShkPhonemeController()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BShkNonTransformController(key, creator);
+    BSTSingletonImplicit_QInstance_BShkNonTransformController()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_BGShkMatFadeController
 

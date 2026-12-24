@@ -26,7 +26,7 @@ public:
   }
 };
 
-extern void bhkPickData_ctor_CFilter_NiPoint3_NiPoint3(void *, CFilter, const NiPoint3 &, const NiPoint3 &);
+extern void bhkPickData_ctor_NiPoint3(void *, CFilter, const NiPoint3 &, const NiPoint3 &);
 class bhkPickData {
 public:
   char npCastQuery[0x60];
@@ -38,7 +38,7 @@ public:
   unsigned __int64 CustomCollideLayers;
   char pad2[0xe0 - 0xd0];
   bhkPickData(CFilter aiFilter, const NiPoint3 &arFrom, const NiPoint3 &arTo) {
-    bhkPickData_ctor_CFilter_NiPoint3_NiPoint3(this, aiFilter, arFrom, arTo);
+    bhkPickData_ctor_NiPoint3(this, aiFilter, arFrom, arTo);
   }
   __forceinline ~bhkPickData() {
     reinterpret_cast<hkRefPtr<const hknpBSWorld> *>(spCastWorld)->~hkRefPtr();
@@ -153,7 +153,7 @@ public:
   BSPathingLocation MakePathingLocation(const TESObjectREFR *);
 };
 class TES;
-extern void *TES_Pick_bhkPickData(TES *, bhkPickData &);
+extern void *TES_Pick(TES *, bhkPickData &);
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 location, direction;
@@ -181,8 +181,8 @@ public:
   ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA &);
 };
 extern TES *tes_2;
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESBoundObject *pAshPile1, *pAshPile2;
 extern float fHk2BSScaleSC_TESScriptFunctions;
 static __forceinline TESObjectREFR *GetSmartPointer(const ObjectRefHandle &h) {
@@ -234,15 +234,15 @@ bool Script::AttachAshPileFunction(const SCRIPT_PARAMETER *apParameters,
   bool bHit = false;
   bhkPickData pd(CFilter(0u, 6), from, to);
   pd.CustomCollideLayers = 0x802280a;
-  TES_Pick_bhkPickData(tes_2, pd);
+  TES_Pick(tes_2, pd);
   if (bhkPickData_HasHit(&pd)) {
     unsigned mat =
         bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->shape,
                       pd.shapeKey);
     NiPoint3 hitNormal;
     if (bhkUtilFunctions_GetMaterialIsStairs(mat)) {
-      BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apRefObject);
-      BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_3, &location, hitNormal);
+      BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apRefObject);
+      BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, &location, hitNormal);
     } else {
       hitNormal.x = ScaledComponent(fHk2BSScaleSC_TESScriptFunctions, pd.normal.getComponent(0));
       hitNormal.y = ScaledComponent(fHk2BSScaleSC_TESScriptFunctions, pd.normal.getComponent(1));
@@ -280,7 +280,7 @@ bool Script::AttachAshPileFunction(const SCRIPT_PARAMETER *apParameters,
   refData.clearStillLoadingFlag = true;
   refData.initializeScripts = true;
   refData.initiallyDisabled = false;
-  RefPtr spashpile(GetSmartPointer(BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData)));
+  RefPtr spashpile(GetSmartPointer(BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData)));
   TESObjectREFR_SetDroppedRef(spashpile, !bHit);
   spashpile->formFlags |= 0x8000000;
   TESObjectREFR_SetRefPersists(spashpile, true);

@@ -122,12 +122,12 @@ namespace bnet
     };
 }
 
-void bnet_impl_JsonBuilder_ObjectBegin_void(bnet::JsonText* apJson);                                          // open object
+void bnet_impl_JsonBuilder_ObjectBegin(bnet::JsonText* apJson);                                          // open object
 void bnet_impl_JsonBuilder_AddKeyValue_char(bnet::JsonText* apJson, const char* apKey, const char* apValue);  // write string member
 void bnet_impl_JsonBuilder_ObjectEnd(bnet::JsonText* apJson);                                          // close object
 
 extern const char* bnet_ENDPOINT_12;   // url path of the user credentials login
-void bnet_BaseHttpRequest_AddPlatform_void(bnet::BeamAuthenticationRequest* apRequest);   // add the platform header
+void bnet_BaseHttpRequest_AddPlatform(bnet::BeamAuthenticationRequest* apRequest);   // add the platform header
 
 namespace bnet
 {
@@ -146,8 +146,8 @@ namespace bnet
         : BeamAuthenticationRequest(apSession, (void*)MakeRequestWithPathSegment(bnet_ENDPOINT_12, apUserName).c_str(),
                                     apCallback)
     {
-        bnet_BaseHttpRequest_AddPlatform_void(this);
-        bnet_impl_JsonBuilder_ObjectBegin_void(&json);
+        bnet_BaseHttpRequest_AddPlatform(this);
+        bnet_impl_JsonBuilder_ObjectBegin(&json);
         bnet_impl_JsonBuilder_AddKeyValue_char(&json, "password", apPassword);
         bnet_impl_JsonBuilder_AddKeyValue_char(&json, "language", bnet_LanguageEnumToString(RemapCodes8And11(bnet_GlobalInfo_GetLanguage(apSession))));
         if (bnet_GlobalInfo_HasDefaultLegalDocumentFormat(apSession))

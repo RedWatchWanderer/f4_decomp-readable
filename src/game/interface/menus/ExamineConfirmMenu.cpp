@@ -121,15 +121,15 @@ public:
 };
 
 extern const char* const sCannotRepairMessage_uValue_str;
-extern const char string_624[];
-extern const char BSTScatterTableKernel_deadbeef_183;         // the empty table's sentinel object
+extern const char str_OK[];
+extern const char BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_TESBoundObject_uint;         // the empty table's sentinel object
 
 // The map that records which components a repair needs, in its empty state.
 template <class Key, class Value, class Hash>
 class BSTHashMap {
 public:
     BSTHashMap()
-        : uiSize(0), uiMask(0), uiFree(0), pSentinel(&BSTScatterTableKernel_deadbeef_183), pAllocator(0)
+        : uiSize(0), uiMask(0), uiFree(0), pSentinel(&BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_TESBoundObject_uint), pAllocator(0)
     {
     }
 
@@ -175,7 +175,7 @@ public:
 
 // src: PC_PDB_2019 0x140b14d40
 ExamineConfirmMenu::InitDataRepairFailure::InitDataRepairFailure(RequiredItemArray const& arRequiredItemsA)
-    : InitData(sCannotRepairMessage_uValue_str, string_624)
+    : InitData(sCannotRepairMessage_uValue_str, str_OK)
     , rRequiredItemsA(arRequiredItemsA)
     , AvailableComponents()
 {
@@ -185,8 +185,8 @@ ExamineConfirmMenu::InitDataRepairFailure::InitDataRepairFailure(RequiredItemArr
 
 // @f4 0x140b14e60
 namespace ns_ExamineConfirmMenu_dtor {
-extern "C" void* ExamineConfirmMenu_vftable;
-extern "C" void* ExamineConfirmMenu_vftable_2;
+extern "C" void* ExamineConfirmMenu_vftable_SWFToCodeFunctionHandler;
+extern "C" void* ExamineConfirmMenu_vftable_BSInputEventUser;
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* a, void* b, void* c);
 extern "C" void GameMenuBase_dtor(void* self);
 
@@ -203,8 +203,8 @@ struct ExamineConfirmMenu {
 
 extern "C" void ExamineConfirmMenu_dtor(ExamineConfirmMenu* self)
 {
-    self->vtable = &ExamineConfirmMenu_vftable;
-    self->vtable10 = &ExamineConfirmMenu_vftable_2;
+    self->vtable = &ExamineConfirmMenu_vftable_SWFToCodeFunctionHandler;
+    self->vtable10 = &ExamineConfirmMenu_vftable_BSInputEventUser;
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0xe0;
     uint32_t eax = *reinterpret_cast<uint32_t*>(rbx + 8);
     eax >>= 6;
@@ -281,10 +281,10 @@ struct MenuEvent {
 extern "C" uint8_t nsExamineConfirmMenu_LastResult;
 
 // The string the cancel menu is registered under.  src: a string in the executable
-extern "C" char string_588[];
+extern "C" char str_UIMenuCancel[];
 
 // The menu manager global.  src: reasoned name
-extern "C" BSFixedString* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" BSFixedString* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // Raises the cancel menu.  src: reasoned name
 extern "C" void UIUtils_PlayMenuSound_char(const char* name);
@@ -302,7 +302,7 @@ void ExamineConfirmMenu_Call(void* unused, MenuEvent* event)
     switch (event->state)
     {
     case 1:
-        UIUtils_PlayMenuSound_char(string_588);
+        UIUtils_PlayMenuSound_char(str_UIMenuCancel);
         nsExamineConfirmMenu_LastResult = 0;
         break;
 
@@ -311,7 +311,7 @@ void ExamineConfirmMenu_Call(void* unused, MenuEvent* event)
         break;
     }
 
-    BSFixedString* manager = BSTSingletonSDMBase_pinstanceS_35;
+    BSFixedString* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     BSFixedString* name = InterfaceStrings_QExamineConfirmMenu();
     UIMessageQueue_AddMessage(manager, name, 3);
 }
@@ -669,7 +669,7 @@ struct ExamineConfirmMenu::InitData
     ElementArray* arrayPtr;
     ElementArray inlineArray;
 };
-typedef ExamineConfirmMenu::InitData InitData_140b15390;
+typedef ExamineConfirmMenu::InitData LocalInitData;
 
 struct Menu
 {
@@ -682,7 +682,7 @@ struct Menu
 
 struct Context
 {
-    InitData_140b15390* initData;
+    LocalInitData* initData;
 };
 
 struct Holder
@@ -709,8 +709,8 @@ const char* BSFixedStringCS_QString(void* string);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* iface, void* object, const char* name, const Value& value, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* iface, Value* value, const char* text);
 bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* iface, void* object, void* result, const char* name, const Value* args, uint64_t count, bool flag);
-int lambda_fb438109_operator_call(void* holder, void* pointer, uint32_t value);
-int lambda_739269c8_operator_call(void* holder, const ArrayElement* element);
+int ExamineConfirmMenu_lambda_fb438109_operator_call(void* holder, void* pointer, uint32_t value);
+int ExamineConfirmMenu_lambda_739269c8_operator_call(void* holder, const ArrayElement* element);
 void BGSTypedFormValuePair_ForEachPair_lambda_880ec738(const Holder& holder, ElementArray* array);
 
 // src: PC_PDB_2019 0x140b15390
@@ -766,7 +766,7 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
             ArrayElement temp;
             temp.pointer = element->pointer;
             temp.value = element->value;
-            if (lambda_739269c8_operator_call(&holder, &temp) != 1)
+            if (ExamineConfirmMenu_lambda_739269c8_operator_call(&holder, &temp) != 1)
                 break;
         }
         break;
@@ -783,7 +783,7 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
         {
             for (ArrayElement* element = pArray->begin(), *end = pArray->end(); element != end; ++element)
             {
-                if (lambda_fb438109_operator_call(&holder, element->pointer, element->value) == 0)
+                if (ExamineConfirmMenu_lambda_fb438109_operator_call(&holder, element->pointer, element->value) == 0)
                     break;
             }
         }
@@ -813,7 +813,7 @@ void ExamineConfirmMenu::Initialize(InitData* initData)
 }   // namespace ns_ExamineConfirmMenu_Initialize
 
 // @f4 0x140b15680
-namespace ns_lambda_880ec738_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_880ec738_operator_call {
 struct WorkItem {
     void* form;
     char pad[8];
@@ -841,9 +841,9 @@ struct SearchContext {
     int* count;
 };
 
-extern "C" int lambda_bf116c57_operator_call(SearchContext* ctx, WorkItem* item);
+extern "C" int ExamineConfirmMenu_lambda_bf116c57_operator_call(SearchContext* ctx, WorkItem* item);
 
-extern "C" __int64 lambda_880ec738_operator_call(ExamineForm* apForm, void* aNeeded, int a3)
+extern "C" __int64 ExamineConfirmMenu_lambda_880ec738_operator_call(ExamineForm* apForm, void* aNeeded, int a3)
 {
     WorkItem* end = nullptr;
     SearchContext ctx;
@@ -878,7 +878,7 @@ extern "C" __int64 lambda_880ec738_operator_call(ExamineForm* apForm, void* aNee
         WorkItem*& t3 = cur;
         WorkItem*& t4 = t7;
         WorkItem*& t2 = t4;
-        if (lambda_bf116c57_operator_call(&ctx, t2) != 1)
+        if (ExamineConfirmMenu_lambda_bf116c57_operator_call(&ctx, t2) != 1)
             break;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -886,10 +886,10 @@ extern "C" __int64 lambda_880ec738_operator_call(ExamineForm* apForm, void* aNee
     }
     return 1;
 }
-}   // namespace ns_lambda_880ec738_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_880ec738_operator_call
 
 // @f4 0x140b15df0
-namespace ns_lambda_bf116c57_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_bf116c57_operator_call {
 struct MovieValue;
 struct ObjectInterface;
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, MovieValue*, void*);
@@ -952,7 +952,7 @@ struct CraftingMenu { unsigned char menuState[0xe0]; MovieValue componentList; }
 struct ComponentVisitor { BaseForm** component; CraftingMenu** menu; int32_t* remaining; };
 const char* TESFullName_GetFullName_TESForm(BaseForm*);
 int32_t BGSTypedFormValuePair_GetFormValue(ComponentArray*, BaseForm*);
-int32_t lambda_bf116c57_operator_call(ComponentVisitor* visitor, InventoryItem* entry) {
+int32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(ComponentVisitor* visitor, InventoryItem* entry) {
     BaseForm* requested = *visitor->component;
     BaseForm* object = entry->object;
     if (object == requested) {
@@ -982,50 +982,50 @@ int32_t lambda_bf116c57_operator_call(ComponentVisitor* visitor, InventoryItem* 
     }
     return *visitor->remaining != 0;
 }
-}   // namespace ns_lambda_bf116c57_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_bf116c57_operator_call
 
 // @f4 0x140b16420
-namespace ns_lambda_e58296b9_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_e58296b9_operator_call(uint32_t* key, uint64_t* value) {
+bool ExamineConfirmMenu_lambda_e58296b9_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_e58296b9_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_e58296b9_operator_call
 
 // @f4 0x140b164a0
-namespace ns_lambda_c56ecb9e_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_c56ecb9e_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_c56ecb9e_operator_call(uint32_t* key, uint64_t* value) {
+bool ExamineConfirmMenu_lambda_c56ecb9e_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_c56ecb9e_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_c56ecb9e_operator_call
 
 // @f4 0x140b16530
-namespace ns_lambda_d9a41000_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1037,27 +1037,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d9a41000_operator_call(void* context, Entry** item)
+bool ExamineConfirmMenu_lambda_d9a41000_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d9a41000_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_d9a41000_operator_call
 
 // @f4 0x140b16580
-namespace ns_lambda_d9a41000_helper_func_cdecl {
+namespace ns_ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1065,52 +1065,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d9a41000_helper_func_cdecl(ManagedObject* const& object)
+bool ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d9a41000_helper_func_cdecl
+}   // namespace ns_ExamineConfirmMenu_lambda_d9a41000_helper_func_cdecl
 
 // @f4 0x140b16600
-namespace ns_lambda_84e8574b_operator_call {
+namespace ns_ExamineConfirmMenu_lambda_84e8574b_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_84e8574b_operator_call(void*, void** handle)
+bool ExamineConfirmMenu_lambda_84e8574b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_84e8574b_operator_call
+}   // namespace ns_ExamineConfirmMenu_lambda_84e8574b_operator_call
 
 // @f4 0x140b16620
-namespace ns_lambda_84e8574b_helper_func_cdecl {
+namespace ns_ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_84e8574b_helper_func_cdecl(EventSink* sink)
+bool ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_84e8574b_helper_func_cdecl
+}   // namespace ns_ExamineConfirmMenu_lambda_84e8574b_helper_func_cdecl
 
 // @f4 0x140b16650
 namespace ns_BSTArray_CopyTo_ExamineConfirmMenu {
@@ -1184,7 +1184,7 @@ public:
     Unknown_Item* Data() const { return static_cast<Unknown_Item*>(allocator.data); }
     Unknown_Item& operator[](uint32_t index) const { return Data()[index]; }
 
-    void BSTArray_SetSize_Workshop(uint32_t count);
+    void BSTArray_SetSize_BSTTuple_TESBoundObject(uint32_t count);
 
     void Push(const Unknown_Item& item)
     {
@@ -1211,7 +1211,7 @@ bool BSTArray_CopyTo_ExamineConfirmMenu(const Unknown& source, Unknown& dest)
         for (auto& item : source) {
             dest[i++] = item;
         }
-        dest.BSTArray_SetSize_Workshop(source.base.size);
+        dest.BSTArray_SetSize_BSTTuple_TESBoundObject(source.base.size);
         return true;
     }
     if (dest.allocator.capacity < source.base.size) {
@@ -1247,7 +1247,7 @@ struct FormEntry {
 };
 
 struct EntryVisitor;
-uint32_t lambda_739269c8_operator_call(EntryVisitor* visitor, FormEntry entry);
+uint32_t ExamineConfirmMenu_lambda_739269c8_operator_call(EntryVisitor* visitor, FormEntry entry);
 
 struct FormEntryArray {
     FormEntry* begin() { return size == 0 ? 0 : data; }
@@ -1264,7 +1264,7 @@ struct FormEntryArray {
 uint32_t FormEntryArray::BSTArray_ForEach_lambda_739269c8(EntryVisitor* visitor) {
     uint32_t result = 1;
     for (FormEntry* it = begin(), *last = end(); it != last; ++it) {
-        result = lambda_739269c8_operator_call(visitor, *it);
+        result = ExamineConfirmMenu_lambda_739269c8_operator_call(visitor, *it);
         if (result != 1) {
             break;
         }
@@ -1290,14 +1290,14 @@ struct EntryArray {
     Entry* end() const { return base.size == 0 ? 0 : static_cast<Entry*>(allocator.data) + base.size; }
 };
 
-uint32_t lambda_bf116c57_operator_call(void* context, Entry* entry);
+uint32_t ExamineConfirmMenu_lambda_bf116c57_operator_call(void* context, Entry* entry);
 
 // Calls the check for each entry in order and stops at the first result other than 1.
 uint32_t BSTArray_ForEach_lambda_bf116c57(EntryArray* entries, void* context)
 {
     uint32_t result = 1;
     for (Entry& entry : *entries) {
-        result = lambda_bf116c57_operator_call(context, &entry);
+        result = ExamineConfirmMenu_lambda_bf116c57_operator_call(context, &entry);
         if (result != 1)
             break;
     }
@@ -1362,7 +1362,7 @@ struct InnerFunctor
     FormValue* pValue;            // 0x10
 };
 
-int lambda_bf116c57_operator_call(InnerFunctor* apFunc, const FormValuePair* apPair);
+int ExamineConfirmMenu_lambda_bf116c57_operator_call(InnerFunctor* apFunc, const FormValuePair* apPair);
 
 struct OuterFunctor
 {
@@ -1375,7 +1375,7 @@ struct OuterFunctor
         const PairArray& arPairs = pHolder->pOwner->kPairs;
         for (PairIterator iter = arPairs.begin(), last = arPairs.end(); iter != last; ++iter)
         {
-            if (lambda_bf116c57_operator_call(&kInner, &*iter) != 1)
+            if (ExamineConfirmMenu_lambda_bf116c57_operator_call(&kInner, &*iter) != 1)
                 break;
         }
     }
@@ -1399,7 +1399,7 @@ void BGSTypedFormValuePair::BGSTypedFormValuePair_ForEachPair_lambda_880ec738(co
 
 // @f4 0x140b169e0
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109 {
-extern "C" int lambda_fb438109_operator_call(void* self, void* a, uint32_t b);
+extern "C" int ExamineConfirmMenu_lambda_fb438109_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
     void* first;
     uint32_t second;
@@ -1420,7 +1420,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* self, Arr* arr) {
         end = begin + n;
     }
     for (Pair* it = begin; it != end; ++it) {
-        if (!lambda_fb438109_operator_call(self, it->first, it->second)) break;
+        if (!ExamineConfirmMenu_lambda_fb438109_operator_call(self, it->first, it->second)) break;
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109
@@ -1518,18 +1518,18 @@ void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*r
 }   // namespace ns_BSTScatterTableBase_KillTable_ExamineConfirmMenu
 
 // @f4 0x140b16b80
-namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_ExamineConfirmMenu {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_ExamineConfirmMenu(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_ExamineConfirmMenu
 
 // @f4 0x140b16c70
 namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor {
@@ -1539,7 +1539,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu(Argument* argument);
@@ -1548,9 +1548,9 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the ExamineConfirmMenu creator with the UI, creating the UI on first use.  src: STRING "ExamineConfirmMenu"
 Registration* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "ExamineConfirmMenu", TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ExamineConfirmMenu", TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor
@@ -1772,26 +1772,26 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu(OwnedObject* 
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ExamineConfirmMenu
 
 // @f4 0x140b16fa0
-#pragma push_macro("GameMenuBase_140b16fa0")
-#pragma push_macro("ObjectInterface_140b16fa0")
-#pragma push_macro("Value_140b16fa0")
+#pragma push_macro("LocalGameMenuBase")
+#pragma push_macro("LocalObjectInterface")
+#pragma push_macro("LocalValue")
 namespace ns_ExamineConfirmMenu_scalar_deleting_dtor {
 // addr: 0x140b16fa0
 // src: RTTI, PC_PDB_2019 0x140b16fa0
 
-#define Value_140b16fa0 Value
-#define ObjectInterface_140b16fa0 ObjectInterface
-#define GameMenuBase_140b16fa0 GameMenuBase
+#define LocalValue Value
+#define LocalObjectInterface ObjectInterface
+#define LocalGameMenuBase GameMenuBase
 
 // ExamineConfirmMenu scalar deleting destructor: restores vtables, releases the confirm value,
 // runs the base destructor, then optionally frees the object.
 
 namespace Scaleform { namespace GFx {
-class Value_140b16fa0 {
+class LocalValue {
 public:
-    class ObjectInterface_140b16fa0 {
+    class LocalObjectInterface {
     public:
-        void ObjectRelease(Value_140b16fa0* apVal, void* apData);
+        void ObjectRelease(LocalValue* apVal, void* apData);
     };
     bool IsManagedValue() const { return (Type >> 6) & 1; }
     void Clear()
@@ -1802,7 +1802,7 @@ public:
         }
         Type = 0;
     }
-    ObjectInterface_140b16fa0* pObjectInterface;
+    LocalObjectInterface* pObjectInterface;
     uint32_t Type;
     uint32_t pad;
     void* mValue;
@@ -1818,19 +1818,19 @@ public:
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
-extern void* ExamineConfirmMenu_vftable[];
-extern void* ExamineConfirmMenu_vftable_2[];
+extern void* ExamineConfirmMenu_vftable_SWFToCodeFunctionHandler[];
+extern void* ExamineConfirmMenu_vftable_BSInputEventUser[];
 
-class GameMenuBase_140b16fa0 {
+class LocalGameMenuBase {
 public:
     uint8_t unk08[0xe0 - 0x08];
 protected:
-    virtual ~GameMenuBase_140b16fa0();
+    virtual ~LocalGameMenuBase();
 };
 
-class ExamineConfirmMenu : public GameMenuBase_140b16fa0 {
+class ExamineConfirmMenu : public LocalGameMenuBase {
 public:
-    Scaleform::GFx::Value_140b16fa0 ConfirmObj;
+    Scaleform::GFx::LocalValue ConfirmObj;
     uint8_t unk100[0x20];
     void* ExamineConfirmMenu_scalar_deleting_dtor(uint32_t flags);
     ~ExamineConfirmMenu();
@@ -1838,18 +1838,18 @@ public:
 
 void* ExamineConfirmMenu::ExamineConfirmMenu_scalar_deleting_dtor(uint32_t flags)
 {
-    *(void***)this = ExamineConfirmMenu_vftable;
-    *(void***)((uint8_t*)this + 0x10) = ExamineConfirmMenu_vftable_2;
+    *(void***)this = ExamineConfirmMenu_vftable_SWFToCodeFunctionHandler;
+    *(void***)((uint8_t*)this + 0x10) = ExamineConfirmMenu_vftable_BSInputEventUser;
     ConfirmObj.Clear();
-    this->GameMenuBase::~GameMenuBase_140b16fa0();
+    this->GameMenuBase::~LocalGameMenuBase();
     if (flags & 1)
         Scaleform_Memory_pGlobalHeap->Free(this);
     return this;
 }
 }   // namespace ns_ExamineConfirmMenu_scalar_deleting_dtor
-#pragma pop_macro("GameMenuBase_140b16fa0")
-#pragma pop_macro("ObjectInterface_140b16fa0")
-#pragma pop_macro("Value_140b16fa0")
+#pragma pop_macro("LocalGameMenuBase")
+#pragma pop_macro("LocalObjectInterface")
+#pragma pop_macro("LocalValue")
 
 // @f4 0x140b17030
 namespace ns_ExamineConfirmMenu_InitData_scalar_deleting_dtor {
@@ -2055,12 +2055,12 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEnt
 // @f4 0x140b17360
 namespace ns_BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
 bool BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *keyPtr, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     uint8_t* found = nullptr;
     if (table != nullptr) {
@@ -2181,41 +2181,41 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ExamineConfirmMenu
 
 // @f4 0x142a83640
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu
 
 // @f4 0x142a83650
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu
 
 // @f4 0x142a83660
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu {
 extern unsigned char EmptyIdentifierSC_ExamineConfirmMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ExamineConfirmMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExamineConfirmMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExamineConfirmMenu
 
 // @f4 0x142a83670
 namespace ns_init_g_ExamineConfirmMenuFactory {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_26;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 extern "C" void* UI_ctor(void* p);
 extern "C" void UI_RegisterMenu(void* p, const char* name, void (*fn)(), int flags);
@@ -2223,10 +2223,10 @@ extern "C" void TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_Creat
 
 void init_g_ExamineConfirmMenuFactory()
 {
-    void* p = BSTSingletonSDMBase_pinstanceS_26;
+    void* p = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!p) {
         p = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = p;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = p;
     }
     UI_RegisterMenu(p, "ExamineConfirmMenu", TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_CreateMenu, 0);
 }
@@ -2268,22 +2268,22 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exa
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExamineConfirmMenu
 
 // @f4 0x142bcbf70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu
 
 // @f4 0x142bcbf80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExamineConfirmMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu
 
 // @f4 0x142bcbf90
 namespace ns_atexit_UserEvents_QAccept_AcceptStr {

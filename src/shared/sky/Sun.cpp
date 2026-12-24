@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x140659840
-namespace ns_lambda_b4f61d57_operator_call_Sun {
+namespace ns_Sun_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -16,7 +16,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_Sun(FlagHolder14b5* self, void* unused, void* arg)
+int Sun_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -27,10 +27,10 @@ int lambda_b4f61d57_operator_call_Sun(FlagHolder14b5* self, void* unused, void* 
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_Sun
+}   // namespace ns_Sun_lambda_b4f61d57_operator_call
 
 // @f4 0x1406598a0
-namespace ns_lambda_8070c6ed_operator_call_Sun {
+namespace ns_Sun_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -49,13 +49,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_Sun(CheckAll* state, Unused* unused, Item* item)
+int Sun_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_Sun
+}   // namespace ns_Sun_lambda_8070c6ed_operator_call
 
 // @f4 0x1406598e0
 namespace ns_Sun_GetSunOcclusionPercent {
@@ -74,19 +74,19 @@ struct Object2
     float m60; // +0x60
 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 float Sun_GetSunOcclusionPercent(Object* apArg1)
 {
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x5a;
+    int value = etMemContextS;
+    etMemContextS = 0x5a;
     if (apArg1->m50 != 0)
     {
         float value3 = apArg1->m50->m60;
-        etMemContextS_2 = value;
+        etMemContextS = value;
         return value3;
     }
-    etMemContextS_2 = value;
+    etMemContextS = value;
     return 0.0f;
 }
 }   // namespace ns_Sun_GetSunOcclusionPercent
@@ -422,15 +422,15 @@ struct FixedString {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(FixedString* destination, const char* text);
 void atexit_atonexit(void* target);
-void BSFixedString_operator_assign_BSFixedString(void* destination, const FixedString* string);
+void BSFixedString_operator_assign(void* destination, const FixedString* string);
 
 struct RefObject {
-    virtual void unk00_14065b9d0() = 0;
+    virtual void LocalUnk00() = 0;
     virtual void release() = 0;
     long refCount;
 
@@ -443,7 +443,7 @@ struct RefObject {
 };
 
 struct Holder {
-    virtual void unk00_14065b9d0() = 0;
+    virtual void LocalUnk00() = 0;
     virtual void unk08() = 0;
     virtual TypeNode* unk10() = 0;
     uint8_t unk08Data[0x78];
@@ -479,7 +479,7 @@ static __forceinline void EnsureMarkerString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 }
@@ -495,7 +495,7 @@ static __forceinline void ProcessHolder(Holder* holder)
                 ref->DecRef();
             }
             EnsureMarkerString();
-            BSFixedString_operator_assign_BSFixedString((FixedString*)&selected->unk98, &BSFixedString_QEmptyString_empty);
+            BSFixedString_operator_assign((FixedString*)&selected->unk98, &BSFixedString_QEmptyString_empty);
         }
     }
 }
@@ -539,53 +539,53 @@ void Holder::Sun_SetAccumulator(RefObject* other)
 }   // namespace ns_Sun_SetAccumulator
 
 // @f4 0x14065bbb0
-namespace ns_lambda_0588c63f_ctor {
+namespace ns_Sun_lambda_0588c63f_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_0588c63f_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* Sun_lambda_0588c63f_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_0588c63f_ctor
+}   // namespace ns_Sun_lambda_0588c63f_ctor
 
 // @f4 0x14065bbc0
-namespace ns_lambda_0588c63f_operator_call {
+namespace ns_Sun_lambda_0588c63f_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_0588c63f_operator_call(uint32_t* key, uint64_t* value) {
+bool Sun_lambda_0588c63f_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_0588c63f_operator_call
+}   // namespace ns_Sun_lambda_0588c63f_operator_call
 
 // @f4 0x14065bc40
-namespace ns_lambda_03a2ea4f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Sun_lambda_03a2ea4f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_03a2ea4f_operator_call(const uint32_t& key, void* const& item)
+bool Sun_lambda_03a2ea4f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_03a2ea4f_operator_call
+}   // namespace ns_Sun_lambda_03a2ea4f_operator_call
 
 // @f4 0x14065bcd0
-namespace ns_lambda_43c268cf_operator_call {
+namespace ns_Sun_lambda_43c268cf_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -605,24 +605,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_43c268cf_operator_call(void* unused, Record** recordSlot) {
+bool Sun_lambda_43c268cf_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_43c268cf_operator_call
+}   // namespace ns_Sun_lambda_43c268cf_operator_call
 
 // @f4 0x14065bd20
-namespace ns_lambda_43c268cf_helper_func_cdecl {
+namespace ns_Sun_lambda_43c268cf_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -630,49 +630,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_43c268cf_helper_func_cdecl(ManagedObject* const& object)
+bool Sun_lambda_43c268cf_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_43c268cf_helper_func_cdecl
+}   // namespace ns_Sun_lambda_43c268cf_helper_func_cdecl
 
 // @f4 0x14065bda0
-namespace ns_lambda_109c0dd0_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Sun_lambda_109c0dd0_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_109c0dd0_operator_call(void*, void* entry)
+bool Sun_lambda_109c0dd0_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_109c0dd0_operator_call
+}   // namespace ns_Sun_lambda_109c0dd0_operator_call
 
 // @f4 0x14065bdc0
-namespace ns_lambda_109c0dd0_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Sun_lambda_109c0dd0_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_109c0dd0_helper_func_cdecl(void* const& item)
+bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_109c0dd0_helper_func_cdecl
+}   // namespace ns_Sun_lambda_109c0dd0_helper_func_cdecl
 
 // @f4 0x14065bea0
 namespace ns_NiPointer_NiDirectionalLight_operator_assign {
@@ -736,13 +736,13 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_Sun_scalar_deleting_dtor
 
 // @f4 0x1429dbaf0
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun {
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2 {
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
-void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun();
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2();
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun() {
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -751,65 +751,65 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun() 
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2
 
 // @f4 0x1429dbb20
-namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sun {
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2 {
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sun(void) {
+void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
-}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sun
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2
 
 // @f4 0x1429dbb30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Sun;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Sun(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Sun);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun
 
 // @f4 0x1429dbb40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Sun_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun
 
 // @f4 0x1429dbb50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Sun_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun
 
 // @f4 0x1429dbb60
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Sun_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Sun_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun
 
 // @f4 0x1429dbb70
 namespace ns_init_Sun_fSunAlphaTransTime {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -824,11 +824,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunAlphaTransTime;
@@ -847,7 +847,7 @@ void InitGameSetting_fSunAlphaTransTime()
 namespace ns_init_Sun_fSunBaseSize {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -862,11 +862,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunBaseSize;
@@ -885,7 +885,7 @@ void InitINISetting_fSunBaseSize_Weather()
 namespace ns_init_Sun_fSunGlareSize {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -900,11 +900,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunGlareSize;
@@ -923,7 +923,7 @@ void InitINISetting_fSunGlareSize_Weather()
 namespace ns_init_Sun_fSunMinimumGlareScale {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -938,11 +938,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunMinimumGlareScale;
@@ -961,7 +961,7 @@ void InitGameSetting_fSunMinimumGlareScale()
 namespace ns_init_Sun_fSunReduceGlareSpeed {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -976,11 +976,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunReduceGlareSpeed;
@@ -999,7 +999,7 @@ void InitGameSetting_fSunReduceGlareSpeed()
 namespace ns_init_Sun_fSunShadowMinAngle {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1014,11 +1014,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunShadowMinAngle;
@@ -1037,7 +1037,7 @@ void InitGameSetting_fSunShadowMinAngle()
 namespace ns_init_Sun_fSunShadowScale {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1052,11 +1052,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunShadowScale;
@@ -1075,7 +1075,7 @@ void InitGameSetting_fSunShadowScale()
 namespace ns_init_Sun_fSunXExtreme {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1090,11 +1090,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunXExtreme;
@@ -1113,7 +1113,7 @@ void InitGameSetting_fSunXExtreme()
 namespace ns_init_Sun_fSunYExtreme {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1128,11 +1128,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunYExtreme;
@@ -1151,7 +1151,7 @@ void InitGameSetting_fSunYExtreme()
 namespace ns_init_Sun_fSunZExtreme {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1166,11 +1166,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Sun_fSunZExtreme;
@@ -1188,16 +1188,16 @@ void InitGameSetting_fSunZExtreme()
 // @f4 0x1429dbfd0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Sun {
 extern unsigned char EmptyIdentifierSC_Sun[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Sun()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Sun, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Sun, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Sun
 
 // @f4 0x142b71730
-namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun {
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2 {
 struct ObjectReference
 {
     virtual ~ObjectReference();
@@ -1214,7 +1214,7 @@ struct HandleEntry
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun()
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2()
 {
     int32_t index = 0x1fffff;
     HandleEntry* cursor = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + (index + 1);
@@ -1230,43 +1230,43 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun
     }
     while (--index >= 0);
 }
-}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sun
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2
 
 // @f4 0x142b71790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Sun()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun
 
 // @f4 0x142b717a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun
 
 // @f4 0x142b717b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun
 
 // @f4 0x142b717c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Sun_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun
 
 // @f4 0x142b717d0
 namespace ns_atexit_Sun_fSunAlphaTransTime {

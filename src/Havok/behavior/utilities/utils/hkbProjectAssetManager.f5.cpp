@@ -33,10 +33,10 @@ private:
     char _pad[80];
 };
 
-extern "C" const hkClass hkbProjectDataClass_2;
-extern "C" const hkClass hkRootLevelContainerClass_2;
-extern "C" const hkClass hkaAnimationContainerClass_2;
-extern "C" const hkClass hkaSkeletonMapperClass_2;
+extern "C" const hkClass hkbProjectDataClass;
+extern "C" const hkClass hkRootLevelContainerClass;
+extern "C" const hkClass hkaAnimationContainerClass;
+extern "C" const hkClass hkaSkeletonMapperClass;
 extern "C" const hkClass hkbCharacterDataClass;
 
 extern "C" int __cdecl hkError_messageWarning(int id, const char* description, const char* file, int line);
@@ -427,7 +427,7 @@ hkBool hkbProjectAssetManager::loadProject(const char* filename)
     hkbProjectData* projectData;
     {
         projectData = static_cast<hkbProjectData*>(
-            m_behaviorAssetLoader->loadAsset(rootPath, projectName, hkbProjectDataClass_2));
+            m_behaviorAssetLoader->loadAsset(rootPath, projectName, hkbProjectDataClass));
 
         if (!projectData || projectData->m_stringData->m_characterFilenames.getSize() == 0)
         {
@@ -560,7 +560,7 @@ hkBool hkbProjectAssetManager::loadProject(const char* filename)
             getFullNormalizedPath(characterPath, rigName, fullRigPath);
 
             hkRootLevelContainer* rigContainer = static_cast<hkRootLevelContainer*>(
-                m_behaviorAssetLoader->loadAsset(characterPath, rigName, hkRootLevelContainerClass_2));
+                m_behaviorAssetLoader->loadAsset(characterPath, rigName, hkRootLevelContainerClass));
 
             if (!rigContainer)
             {
@@ -577,7 +577,7 @@ hkBool hkbProjectAssetManager::loadProject(const char* filename)
             deps->m_dependentFiles.pushBack(fullRigPath.cString());
 
             hkaAnimationContainer* animContainer = static_cast<hkaAnimationContainer*>(
-                rigContainer->findObjectByType(hkaAnimationContainerClass_2.getName()));
+                rigContainer->findObjectByType(hkaAnimationContainerClass.getName()));
             charSetup->m_animationSkeleton = animContainer->m_skeletons[0];
         }
 
@@ -589,12 +589,12 @@ hkBool hkbProjectAssetManager::loadProject(const char* filename)
                 if (charData->m_scale == 1.0f)
                 {
                     ragdollContainer = static_cast<hkRootLevelContainer*>(
-                        m_behaviorAssetLoader->loadAsset(characterPath, ragdollName, hkRootLevelContainerClass_2));
+                        m_behaviorAssetLoader->loadAsset(characterPath, ragdollName, hkRootLevelContainerClass));
                 }
                 else
                 {
                     ragdollContainer = static_cast<hkRootLevelContainer*>(
-                        m_behaviorAssetLoader->loadUniqueAsset(characterPath, ragdollName, hkRootLevelContainerClass_2));
+                        m_behaviorAssetLoader->loadUniqueAsset(characterPath, ragdollName, hkRootLevelContainerClass));
                 }
 
                 hkStringBuf fullRagdollPath;
@@ -607,9 +607,9 @@ hkBool hkbProjectAssetManager::loadProject(const char* filename)
                     if (ragdoll != 0)
                     {
                         hkaSkeletonMapper* mapper1 = static_cast<hkaSkeletonMapper*>(
-                            ragdollContainer->findObjectByType(hkaSkeletonMapperClass_2.getName()));
+                            ragdollContainer->findObjectByType(hkaSkeletonMapperClass.getName()));
                         hkaSkeletonMapper* mapper2 = static_cast<hkaSkeletonMapper*>(
-                            ragdollContainer->findObjectByType(hkaSkeletonMapperClass_2.getName(), mapper1));
+                            ragdollContainer->findObjectByType(hkaSkeletonMapperClass.getName(), mapper1));
 
                         if (mapper1->m_mapping.m_skeletonA == ragdoll->getSkeleton())
                         {

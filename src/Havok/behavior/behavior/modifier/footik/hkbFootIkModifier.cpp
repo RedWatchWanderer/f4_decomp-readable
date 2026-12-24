@@ -187,7 +187,7 @@ float cos(float r) {
 }   // namespace ns_hkMath_cos_hkbFootIkModifier
 
 // @f4 0x141ed8980
-namespace ns_hkbFootIkModifier_ctor_void {
+namespace ns_hkbFootIkModifier_ctor {
 // src: PC_PDB_2019 0x141ed8980 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -328,7 +328,7 @@ hkbFootIkModifier::hkbFootIkModifier()
     : hkbModifier((hkbNodeType)0x67), m_gains(), m_legs(), m_raycastDistanceUp(0.5f), m_raycastDistanceDown(0.8f), m_originalGroundHeightMS(0.0f), m_errorOut(0.0f), m_verticalOffset(0.0f), m_collisionFilterInfo((unsigned int)0x3), m_forwardAlignFraction(1.0f), m_sidewaysAlignFraction(0.0f), m_sidewaysSampleWidth(0.2f), m_useTrackData(), m_lockFeetWhenPlanted(), m_useCharacterUpVector(), m_keepSourceFootEndAboveGround(), m_alignMode(), m_internalLegData(), m_prevIsFootIkEnabled(0.0f), m_isSetUp(), m_isGroundPositionValid()
 {
 }
-}   // namespace ns_hkbFootIkModifier_ctor_void
+}   // namespace ns_hkbFootIkModifier_ctor
 
 // @f4 0x141ed8ec0
 #pragma push_macro("g_vectorfConstants")
@@ -385,6 +385,1086 @@ void hkbFootIkModifier::activate(const hkbContext &context) {
 }
 }   // namespace ns_hkbFootIkModifier_activate
 #pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141ed9080
+namespace ns_hkbFootIkModifier_update {
+class hkbNode;
+class hkbBehaviorGraph
+{
+public:
+    hkbNode* getNodeTemplate(const hkbNode* node) const;
+    char pad00[0xf0];
+    void* pad;
+};
+
+struct hkbEventQueue;
+
+struct hkbEvent
+{
+    int m_id;                   // 0x00
+    void* m_payload;            // 0x08
+    hkbNode* m_sender;          // 0x10
+};
+
+void hkQueue_hkbEvent_enqueue(hkbEventQueue* queue, const hkbEvent* event);
+
+class hkbCharacterOwner
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual int mapEventId(int id);     // 0x20
+};
+
+struct hkbBehaviorHolder
+{
+    char pad00[0xf0];
+    hkbCharacterOwner* m_owner;         // 0xf0
+};
+
+struct hkbCharacter
+{
+    char pad00[0x80];
+    hkbBehaviorGraph* m_behavior;       // 0x80
+    char pad88[0xb8 - 0x88];
+    hkbEventQueue* m_eventQueue;        // 0xb8
+};
+
+struct hkbContext
+{
+    hkbCharacter* m_character;          // 0x00
+    hkbBehaviorGraph* m_rootBehavior;   // 0x08
+    hkbBehaviorHolder* m_behavior;      // 0x10
+    char pad18[8];
+    hkbEventQueue* m_eventQueue;        // 0x20
+};
+
+struct hkbFootIkLeg
+{
+    char pad00[0x50];
+    int m_footIkEventId;                // 0x50
+    char pad54[4];
+    void* m_payload;                    // 0x58
+    char pad60[0x82 - 0x60];
+    bool m_isTrackingOff;               // 0x82
+    bool m_isTrackingOn;                // 0x83
+    char pad84[0x90 - 0x84];
+};
+
+class hkbModifier
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void update(const hkbContext& context, float timestep);
+    char pad08[0x88 - 0x08];
+};
+
+class hkbFootIkModifier : public hkbModifier
+{
+public:
+    virtual void update(const hkbContext& context, float timestep);
+
+    hkbFootIkLeg* m_legsData;           // 0x88
+    int m_legsSize;                     // 0x90
+};
+
+// src: PC_PDB_2019 0x141ed9080
+void hkbFootIkModifier::update(const hkbContext& context, float timestep)
+{
+    hkbEventQueue* queue = context.m_eventQueue;
+    if (!queue)
+        queue = context.m_character->m_eventQueue;
+    const int numLegs = m_legsSize;
+    for (int i = 0; i < numLegs; i++)
+    {
+        hkbFootIkLeg& leg = m_legsData[i];
+        if (leg.m_isTrackingOn && !leg.m_isTrackingOff && leg.m_footIkEventId != -1)
+        {
+            hkbBehaviorHolder* holder = context.m_behavior;
+            hkbCharacterOwner* owner = holder->m_owner;
+            hkbBehaviorGraph* root = context.m_rootBehavior;
+            if (!root)
+                root = context.m_character->m_behavior;
+            hkbEvent event;
+            hkbNode* sender = root->getNodeTemplate((const hkbNode*)this);
+            event.m_id = leg.m_footIkEventId;
+            event.m_payload = leg.m_payload;
+            event.m_sender = sender;
+            if (owner)
+                event.m_id = owner->mapEventId(event.m_id);
+            hkQueue_hkbEvent_enqueue(queue, &event);
+        }
+    }
+}
+}   // namespace ns_hkbFootIkModifier_update
+
+// @f4 0x141ed9190
+namespace ns_hkbFootIkModifier_deactivate {
+// src: PC_PDB_2019 0x141ed9190
+class hkaFootPlacementIkSolver : public hkReferencedObject
+{
+public:
+    virtual ~hkaFootPlacementIkSolver();
+};
+
+class hkbContext;
+
+class hkbModifier
+{
+public:
+    virtual ~hkbModifier();
+    char pad08[0x50];
+};
+
+class hkbFootIkModifier : public hkbModifier
+{
+public:
+    struct InternalLegData
+    {
+        hkVector4 m_groundPosition;                // +0x00
+        hkaFootPlacementIkSolver* m_footIkSolver;  // +0x10
+    };
+    virtual void deactivate(const hkbContext& context);
+    char pad58[0x70];
+    hkArray<InternalLegData, hkContainerHeapAllocator> m_internalLegData;    // +0xc8
+    float m_prevIsFootIkEnabled;                   // +0xd8
+    hkBool m_isSetUp;                                // +0xdc
+    hkBool m_isGroundPositionValid;                  // +0xdd
+};
+
+void hkbFootIkModifier::deactivate(const hkbContext& context)
+{
+    for (int i = 0; i < m_internalLegData.getSize(); i++)
+    {
+        if (m_internalLegData[i].m_footIkSolver)
+            delete m_internalLegData[i].m_footIkSolver;
+        m_internalLegData[i].m_footIkSolver = 0;
+        m_internalLegData[i].m_groundPosition.setZero();
+    }
+    m_isSetUp = false;
+    m_prevIsFootIkEnabled = 0.0f;
+}
+}   // namespace ns_hkbFootIkModifier_deactivate
+
+// @f4 0x141ed9250
+#pragma push_macro("g_vectorfConstants")
+namespace ns_hkbFootIkModifier_isValid {
+// src: PC_PDB_2019 0x141ed9250
+// hkbFootIkModifier::isValid
+#define g_vectorfConstants g_vectorfConstants_2
+
+extern const char str_You_must_specify_unique_bone_indices_for[];
+extern const char str_The_maxKneeAngleDegrees_must_be_greater[];
+extern const char str_The_footPlantedAnkleHeightMS_must_be_bet[];
+extern const char str_The_footRaisedAnkleHeightMS_must_be_betw[];
+extern const char str_The_footPlantedAnkleHeightMS_cannot_be_g[];
+
+class hkbCharacter;
+
+class hkbVariableBindingSet
+{
+public:
+	struct Binding;
+
+	const Binding* findBindingByMemberPath(const char* memberPath) const;
+};
+
+class hkbModifier
+{
+public:
+	virtual ~hkbModifier();
+
+	hkUint16 m_memSizeAndFlags;
+	hkInt16 m_referenceCount;
+	hkbVariableBindingSet* m_variableBindingSet;
+	hkArray<void*> m_cachedBindables;
+	hkBool m_areBindablesCached;
+	hkBool m_hasEnableChanged;
+	hkUlong m_userData;
+	hkStringPtr m_name;
+	hkInt16 m_id;
+	hkInt8 m_cloneState;
+	hkInt8 m_type;
+	void* m_nodeInfo;
+	hkBool m_enable;
+	hkBool m_padModifier[3];
+};
+
+struct hkbEventProperty
+{
+	int m_id;
+	void* m_payload;
+};
+
+class hkbFootIkModifier : public hkbModifier
+{
+public:
+	struct Leg
+	{
+		hkQsTransformf m_originalAnkleTransformMS;
+		hkVector4f m_kneeAxisLS;
+		hkVector4f m_footEndLS;
+		hkbEventProperty m_ungroundedEvent;
+		float m_footPlantedAnkleHeightMS;
+		float m_footRaisedAnkleHeightMS;
+		float m_maxAnkleHeightMS;
+		float m_minAnkleHeightMS;
+		float m_maxKneeAngleDegrees;
+		float m_minKneeAngleDegrees;
+		float m_verticalError;
+		hkInt16 m_hipIndex;
+		hkInt16 m_kneeIndex;
+		hkInt16 m_ankleIndex;
+		hkBool m_hitSomething;
+		hkBool m_isPlantedMS;
+		hkBool m_isOriginalAnkleTransformMSSet;
+	};
+
+	struct hkbFootIkGains
+	{
+		float m_onOffGain;
+		float m_groundAscendingGain;
+		float m_groundDescendingGain;
+		float m_footPlantedGain;
+		float m_footRaisedGain;
+		float m_footLockingGain;
+		float m_ankleRotationGain;
+		float m_worldFromModelFeedbackGain;
+		float m_errorUpDownBias;
+		float m_alignWorldFromModelGain;
+		float m_hipOrientationGain;
+		float m_maxKneeAngleDifference;
+	};
+
+	virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
+
+	hkbFootIkGains m_gains;
+	hkArray<Leg> m_legs;
+};
+
+bool hkbFootIkModifier::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
+{
+	const hkbVariableBindingSet* bindings = m_variableBindingSet;
+
+	for (int i = 0; i < m_legs.getSize(); i++)
+	{
+		const Leg& leg = m_legs[i];
+
+		char ankleMemberPath[32];
+		char kneeMemberPath[32];
+		char hipMemberPath[32];
+		hkString::sprintf(ankleMemberPath, "legs:%d/ankleIndex", i);
+		hkString::sprintf(kneeMemberPath, "legs:%d/kneeIndex", i);
+		hkString::sprintf(hipMemberPath, "legs:%d/hipIndex", i);
+
+		const bool ankleSet = leg.m_ankleIndex >= 0 || (bindings && bindings->findBindingByMemberPath(ankleMemberPath));
+		const bool kneeSet = leg.m_kneeIndex >= 0 || (bindings && bindings->findBindingByMemberPath(kneeMemberPath));
+		const bool hipSet = leg.m_hipIndex >= 0 || (bindings && bindings->findBindingByMemberPath(hipMemberPath));
+
+		if (!ankleSet || !kneeSet || !hipSet)
+		{
+			errorString = "You must specify the three bones for each leg.";
+			return false;
+		}
+
+		if (leg.m_ankleIndex >= 0 && leg.m_kneeIndex >= 0 && leg.m_hipIndex >= 0)
+		{
+			if (leg.m_ankleIndex == leg.m_kneeIndex || leg.m_kneeIndex == leg.m_hipIndex || leg.m_hipIndex == leg.m_ankleIndex)
+			{
+				errorString = str_You_must_specify_unique_bone_indices_for;
+				return false;
+			}
+		}
+
+		if (!leg.m_kneeAxisLS.isNormalized<3>())
+		{
+			errorString = "The kneeAxisLS must be normalized.";
+			return false;
+		}
+
+		if (leg.m_minKneeAngleDegrees >= leg.m_maxKneeAngleDegrees)
+		{
+			errorString = str_The_maxKneeAngleDegrees_must_be_greater;
+			return false;
+		}
+
+		if (!(leg.m_footPlantedAnkleHeightMS >= leg.m_minAnkleHeightMS) || leg.m_footPlantedAnkleHeightMS > leg.m_maxAnkleHeightMS)
+		{
+			errorString = str_The_footPlantedAnkleHeightMS_must_be_bet;
+			return false;
+		}
+
+		if (!(leg.m_footRaisedAnkleHeightMS >= leg.m_minAnkleHeightMS) || leg.m_footRaisedAnkleHeightMS > leg.m_maxAnkleHeightMS)
+		{
+			errorString = str_The_footRaisedAnkleHeightMS_must_be_betw;
+			return false;
+		}
+
+		if (leg.m_footPlantedAnkleHeightMS > leg.m_footRaisedAnkleHeightMS)
+		{
+			errorString = str_The_footPlantedAnkleHeightMS_cannot_be_g;
+			return false;
+		}
+	}
+
+	return true;
+}
+}   // namespace ns_hkbFootIkModifier_isValid
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141ed9520
+namespace ns_hkbFootIkModifier_cloneNode {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern void hkbFootIkModifier_ctor(uint64_t, uint64_t);
+
+void hkbFootIkModifier_cloneNode(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xe0));
+  if (value1 == 0) {
+    return;
+  }
+  hkbFootIkModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
+  return;
+}
+}   // namespace ns_hkbFootIkModifier_cloneNode
+
+// @f4 0x141edac00
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hkbFootIkModifier_alignWorldFromModelUpWithGroundNormal {
+#define g_vectorfConstants g_vectorfConstants_2
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+
+class hkbCharacterData {
+public:
+  char m_pad[0x40];
+  hkVector4f m_modelUpMS;
+};
+
+class hkbCharacterSetup {
+public:
+  char m_pad[0x40];
+  hkbCharacterData *m_data;
+};
+
+class hkbCharacter {
+public:
+  char m_pad[0x78];
+  hkbCharacterSetup *m_setup;
+};
+
+class hkbContext {
+public:
+  hkbCharacter *m_character;
+};
+
+class hkbGeneratorOutput {
+public:
+  struct TrackHeader {
+    short m_capacity, m_numData, m_dataOffset, m_elementSizeBytes;
+    float m_onFraction;
+    signed char m_flags, m_type;
+  };
+  struct Tracks {
+    int m_numBytes, m_numTracks;
+    char masterAlignment[8];
+    TrackHeader m_trackHeaders[1];
+  } *m_tracks;
+  enum StandardTracks { TRACK_WORLD_FROM_MODEL = 0 };
+  __forceinline const hkQsTransformf *getTrackDataQsTransform(int trackId) const {
+    const hkQsTransformf *p = reinterpret_cast<const hkQsTransformf *>(reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[trackId].m_dataOffset);
+    return p;
+  }
+  __forceinline hkQsTransformf *accessTrackDataQsTransform(int trackId) {
+    hkQsTransformf *p = reinterpret_cast<hkQsTransformf *>(reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[trackId].m_dataOffset);
+    return p;
+  }
+  __forceinline const hkQsTransformf &getWorldFromModel() const { return *(getTrackDataQsTransform(TRACK_WORLD_FROM_MODEL)); }
+  __forceinline hkQsTransformf &accessWorldFromModel() { return *(accessTrackDataQsTransform(TRACK_WORLD_FROM_MODEL)); }
+};
+
+class hkbFootIkModifier {
+private:
+  void computeGroundNormal(const hkbContext &context, const hkQsTransformf &worldFromModel,
+                           const hkVector4f &raycastUp, hkVector4f &groundNormal) throw();
+public:
+  void alignWorldFromModelUpWithGroundNormal(const hkbContext &context, const hkVector4f &raycastUp,
+                                             hkbGeneratorOutput &inOut, float alignWorldFromModelGain);
+};
+
+// src: PC_PDB_2019 0x141edac00
+void hkbFootIkModifier::alignWorldFromModelUpWithGroundNormal(const hkbContext &context,
+                                                              const hkVector4f &raycastUp,
+                                                              hkbGeneratorOutput &inOut,
+                                                              float alignWorldFromModelGain)
+{
+  if (alignWorldFromModelGain > 0.0f) {
+    const hkQsTransformf &worldFromModel = inOut.getWorldFromModel();
+    hkVector4f groundNormal = hkVector4f::getConstant<HK_QUADREAL_0>();
+    computeGroundNormal(context, worldFromModel, raycastUp, groundNormal);
+
+    hkVector4f modelUp;
+    modelUp.setRotatedDir(worldFromModel.m_rotation, context.m_character->m_setup->m_data->m_modelUpMS);
+    modelUp.normalize<3>();
+
+    hkSimdFloat32 eps(0.001f);
+    if (!groundNormal.allEqual<3>(modelUp, eps)) {
+      hkQuaternionf rot;
+      hkQuaternionUtil::_computeShortestRotation(modelUp, groundNormal, rot);
+      if (rot.getAngleSr().getReal() > 0.0f) {
+        hkVector4f axis;
+        rot.getAxis(axis);
+        rot.setAxisAngle(axis, rot.getAngleSr().getReal() * alignWorldFromModelGain);
+        inOut.accessWorldFromModel().m_rotation.setMul(rot, inOut.getWorldFromModel().m_rotation);
+      }
+    }
+  }
+}
+}   // namespace ns_hkbFootIkModifier_alignWorldFromModelUpWithGroundNormal
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x141edc6e0
+namespace ns_hkbFootIkModifier_ctor_hkFinishLoadedObjectFlag {
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_finishing;
+};
+
+class hkbNode_ctor_hkFinishLoadedObjectFlag_
+{
+public:
+    hkbNode_ctor_hkFinishLoadedObjectFlag_(hkFinishLoadedObjectFlag flag) throw();
+    virtual void Update();
+protected:
+    unsigned char nodeState[0x50 - 8];
+};
+
+// src: RTTI.
+class hkbModifier : public hkbNode_ctor_hkFinishLoadedObjectFlag_
+{
+public:
+    hkbModifier(hkFinishLoadedObjectFlag flag) throw() : hkbNode_ctor_hkFinishLoadedObjectFlag_(flag) {}
+    virtual void Update();
+protected:
+    unsigned char modifierData[0x58 - 0x50];
+};
+
+struct hkArrayInternal
+{
+    hkArrayInternal() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// src: RTTI.
+class hkbFootIkModifier : public hkbModifier
+{
+public:
+    hkbFootIkModifier(hkFinishLoadedObjectFlag flag) throw();
+    virtual void Update();
+protected:
+    unsigned char fields[0xc8 - 0x58];
+    hkArrayInternal m_internalLegData;      // 0xc8
+    char tail[0xe0 - 0xd8];
+};
+
+// src: PC_PDB_2019 0x141edc6e0
+hkbFootIkModifier::hkbFootIkModifier(hkFinishLoadedObjectFlag flag) throw()
+    : hkbModifier(flag)
+{
+    if (flag.m_finishing)
+        nodeState[0x3b] = 0x67;
+}
+}   // namespace ns_hkbFootIkModifier_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141edc950
+namespace ns_hkArrayUtil_destruct_hkbFootIkModifier_Leg {
+// src: PC_PDB_2019 0x141edc950
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
+
+namespace hkTrait
+{
+	template <int N>
+	struct TraitBool
+	{
+	};
+}
+
+class hkArrayUtil
+{
+public:
+	template <typename T>
+	static void destruct(T* p, int n, hkTrait::TraitBool<0> aTrait);
+};
+
+// src: PC_PDB_2019 0x141edc950
+template <typename T>
+void hkArrayUtil::destruct(T* p, int n, hkTrait::TraitBool<0>)
+{
+	for (int i = n - 1; i >= 0; --i)
+		p[i].~T();
+}
+
+class RefHolder
+{
+public:
+	hkReferencedObject* m_p;
+
+	~RefHolder()
+	{
+		if (m_p != 0)
+			m_p->removeReference();
+		m_p = 0;
+	}
+};
+
+struct Elem
+{
+	char m_pad[0x58];
+	RefHolder m_ref;
+	char m_tail[0x30];
+};
+
+template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> aTrait);
+}   // namespace ns_hkArrayUtil_destruct_hkbFootIkModifier_Leg
+
+// @f4 0x141edcad0
+namespace ns_hkbFootIkModifier_Leg_ctor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    __m128 m0; // +0x0
+    __m128 m10; // +0x10
+    __m128 m20; // +0x20
+    __m128 m30; // +0x30
+    __m128 m40; // +0x40
+    int m50; // +0x50
+    uint8_t pad54[0x4];
+    void* m58; // +0x58
+    int m60; // +0x60
+    int m64; // +0x64
+    int m68; // +0x68
+    int m6c; // +0x6c
+    int m70; // +0x70
+    int m74; // +0x74
+    int m78; // +0x78
+    unsigned short m7c; // +0x7c
+    unsigned short m7e; // +0x7e
+    unsigned short m80; // +0x80
+    unsigned char m82; // +0x82
+    unsigned char m83; // +0x83
+    unsigned char m84; // +0x84
+};
+
+struct Object2
+{
+    __m128 m0; // +0x0
+    __m128 m10; // +0x10
+    __m128 m20; // +0x20
+    __m128 m30; // +0x30
+    __m128 m40; // +0x40
+    int m50; // +0x50
+    uint8_t pad54[0x4];
+    void* m58; // +0x58
+    int m60; // +0x60
+    int m64; // +0x64
+    int m68; // +0x68
+    int m6c; // +0x6c
+    int m70; // +0x70
+    int m74; // +0x74
+    int m78; // +0x78
+    unsigned short m7c; // +0x7c
+    unsigned short m7e; // +0x7e
+    unsigned short m80; // +0x80
+    unsigned char m82; // +0x82
+    unsigned char m83; // +0x83
+    unsigned char m84; // +0x84
+};
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void* hkbFootIkModifier_Leg_ctor(Object2* apArg1, Object* apArg2)
+{
+    apArg1->m0 = apArg2->m0;
+    apArg1->m10 = apArg2->m10;
+    apArg1->m20 = apArg2->m20;
+    apArg1->m30 = apArg2->m30;
+    apArg1->m40 = apArg2->m40;
+    int value6 = apArg2->m50;
+    apArg1->m58 = 0;
+    apArg1->m50 = value6;
+    void* value8 = apArg2->m58;
+    if (apArg2->m58 != 0)
+    {
+        void* value7 = apArg2->m58;
+        HkAddReference(apArg2->m58);
+        value8 = value7;
+    }
+    if (apArg1->m58 != 0)
+    {
+        HkRemoveReference(apArg1->m58);
+    }
+    apArg1->m58 = value8;
+    apArg1->m60 = apArg2->m60;
+    apArg1->m64 = apArg2->m64;
+    apArg1->m68 = apArg2->m68;
+    apArg1->m6c = apArg2->m6c;
+    apArg1->m70 = apArg2->m70;
+    apArg1->m74 = apArg2->m74;
+    apArg1->m78 = apArg2->m78;
+    apArg1->m7c = apArg2->m7c;
+    apArg1->m7e = apArg2->m7e;
+    apArg1->m80 = apArg2->m80;
+    apArg1->m82 = apArg2->m82;
+    apArg1->m83 = apArg2->m83;
+    apArg1->m84 = apArg2->m84;
+    return apArg1;
+}
+}   // namespace ns_hkbFootIkModifier_Leg_ctor
+
+// @f4 0x141edcc10
+namespace ns_hkArray_hkbFootIkModifier_InternalLegData_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x140060630 (twin 0x141edcc10)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[4];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void clearAndDeallocate() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_hkbFootIkModifier_InternalLegData_hkContainerHeapAllocator_dtor
+
+// @f4 0x141edcc70
+namespace ns_hkArray_hkbFootIkModifier_Leg_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x141edcc70
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
+
+struct Elem
+{
+	char m_head[88];
+	hkReferencedObject* m_ref;
+	char m_tail[48];
+
+	~Elem()
+	{
+		if (m_ref != 0)
+			m_ref->removeReference();
+		m_ref = 0;
+	}
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x141edcc70
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_hkbFootIkModifier_Leg_hkContainerHeapAllocator_dtor
+
+// @f4 0x141edcd60
+namespace ns_hkbFootIkModifier_operator_new {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkbFootIkModifier_operator_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace ns_hkbFootIkModifier_operator_new
+
+// @f4 0x141edcd90
+namespace ns_hkbFootIkModifier_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbFootIkModifier_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkbFootIkModifier_operator_delete
+
+// @f4 0x141edcf50
+namespace ns_hkbFootIkModifier_Leg_operator_assign {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    __m128 m0; // +0x0
+    __m128 m10; // +0x10
+    __m128 m20; // +0x20
+    __m128 m30; // +0x30
+    __m128 m40; // +0x40
+    int m50; // +0x50
+    uint8_t pad54[0x4];
+    void* m58; // +0x58
+    int m60; // +0x60
+    int m64; // +0x64
+    int m68; // +0x68
+    int m6c; // +0x6c
+    int m70; // +0x70
+    int m74; // +0x74
+    int m78; // +0x78
+    unsigned short m7c; // +0x7c
+    unsigned short m7e; // +0x7e
+    unsigned short m80; // +0x80
+    unsigned char m82; // +0x82
+    unsigned char m83; // +0x83
+    unsigned char m84; // +0x84
+};
+
+struct Object2
+{
+    __m128 m0; // +0x0
+    __m128 m10; // +0x10
+    __m128 m20; // +0x20
+    __m128 m30; // +0x30
+    __m128 m40; // +0x40
+    int m50; // +0x50
+    uint8_t pad54[0x4];
+    void* m58; // +0x58
+    int m60; // +0x60
+    int m64; // +0x64
+    int m68; // +0x68
+    int m6c; // +0x6c
+    int m70; // +0x70
+    int m74; // +0x74
+    int m78; // +0x78
+    unsigned short m7c; // +0x7c
+    unsigned short m7e; // +0x7e
+    unsigned short m80; // +0x80
+    unsigned char m82; // +0x82
+    unsigned char m83; // +0x83
+    unsigned char m84; // +0x84
+};
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void* hkbFootIkModifier_Leg_operator_assign(Object2* apArg1, Object* apArg2)
+{
+    apArg1->m0 = apArg2->m0;
+    apArg1->m10 = apArg2->m10;
+    apArg1->m20 = apArg2->m20;
+    apArg1->m30 = apArg2->m30;
+    apArg1->m40 = apArg2->m40;
+    apArg1->m50 = apArg2->m50;
+    void* value8 = apArg2->m58;
+    if (apArg2->m58 != 0)
+    {
+        void* value7 = apArg2->m58;
+        HkAddReference(apArg2->m58);
+        value8 = value7;
+    }
+    if (apArg1->m58 != 0)
+    {
+        HkRemoveReference(apArg1->m58);
+    }
+    apArg1->m58 = value8;
+    apArg1->m60 = apArg2->m60;
+    apArg1->m64 = apArg2->m64;
+    apArg1->m68 = apArg2->m68;
+    apArg1->m6c = apArg2->m6c;
+    apArg1->m70 = apArg2->m70;
+    apArg1->m74 = apArg2->m74;
+    apArg1->m78 = apArg2->m78;
+    apArg1->m7c = apArg2->m7c;
+    apArg1->m7e = apArg2->m7e;
+    apArg1->m80 = apArg2->m80;
+    apArg1->m82 = apArg2->m82;
+    apArg1->m83 = apArg2->m83;
+    apArg1->m84 = apArg2->m84;
+    return apArg1;
+}
+}   // namespace ns_hkbFootIkModifier_Leg_operator_assign
 
 // @f4 0x141edd0d0
 namespace ns_hkbFootIkModifier_scalar_deleting_dtor {
@@ -643,24 +1723,24 @@ template void hkArrayBase<hkbFootIkModifier::Leg>::_clearAndDeallocate(hkMemoryA
 
 // @f4 0x141edd270
 namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_reserve {
-struct HashSlot_141ed2640;
-struct HashTable_141ed2640;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141edd270
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141edd270
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141ed2640*,void*,HashTable_141ed2640*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141edd270* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(HashTable_141edd270* table, HashSlot_141edd270* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -668,7 +1748,7 @@ HashSlot_141edd270* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(HashTa
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141ed2640*)slot, key, (HashTable_141ed2640*)table, capacity, 0x20);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x20);
     }
     else
     {
@@ -680,24 +1760,24 @@ HashSlot_141edd270* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(HashTa
 
 // @f4 0x141edd2c0
 namespace ns_hkArrayBase_hkbFootIkModifier_Leg_reserve {
-struct HashSlot_141ed2640;
-struct HashTable_141ed2640;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141edd2c0
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141edd2c0
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141ed2640*, void*, HashTable_141ed2640*, int, int);
+void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-HashSlot_141edd2c0* hkArrayBase_hkbFootIkModifier_Leg_reserve(HashTable_141edd2c0* table, HashSlot_141edd2c0* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkbFootIkModifier_Leg_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -705,7 +1785,7 @@ HashSlot_141edd2c0* hkArrayBase_hkbFootIkModifier_Leg_reserve(HashTable_141edd2c
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot_141ed2640*>(slot), key, reinterpret_cast<HashTable_141ed2640*>(table), capacity, 0x90);
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x90);
     }
     else
     {
@@ -1071,7 +2151,7 @@ template void hkArrayBase<hkbFootIkModifier::Leg>::clear();
 }   // namespace ns_hkArrayBase_hkbFootIkModifier_Leg_clear
 
 // @f4 0x141edd460
-namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier {
+namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_InternalLegData {
 // src: PC_PDB_2019 0x140060630 (twin 0x141edd460)
 
 struct hkMemoryAllocator {
@@ -1106,10 +2186,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier
+}   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_InternalLegData
 
 // @f4 0x141edd4c0
-namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_2 {
+namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_Leg {
 // src: PC_PDB_2019 0x141edd4c0
 class hkContainerHeapAllocator
 {
@@ -1201,7 +2281,7 @@ hkArray<T, A>::~hkArray()
 	m_capacityAndFlags = 0x80000000;
 }
 template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
-}   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_2
+}   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_Leg
 
 // @f4 0x141edd590
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

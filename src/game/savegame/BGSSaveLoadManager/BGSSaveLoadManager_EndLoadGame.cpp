@@ -565,7 +565,7 @@ struct BSTSetEntry {
     BSTSetEntry* next;
 };
 
-extern BSTSetEntry BSTScatterTableKernel_deadbeef_221;   // the scatter tables' end-of-chain sentinel
+extern BSTSetEntry BSTScatterTableKernel_deadbeef_BGSLocation_BSTSetKeyValuePolicy;   // the scatter tables' end-of-chain sentinel
 
 template <class Traits>
 class BSTScatterTableBase {
@@ -594,7 +594,7 @@ public:
         uiCapacity = 0;
         uiFree = 0;
         uiGood = 0;
-        pSentinel = &BSTScatterTableKernel_deadbeef_221;
+        pSentinel = &BSTScatterTableKernel_deadbeef_BGSLocation_BSTSetKeyValuePolicy;
         pEntries = 0;
     }
 
@@ -758,42 +758,42 @@ public:
 extern TES* tes;
 extern NiPointer<PlayerCharacter> pPlayer;
 
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_29;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern CameraHolder* Main_spWorldRoot;
 extern IOManager* pIOManager_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern LoadFlagsHolder* pSaveLoadGame_2;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern LoadFlagsHolder* pSaveLoadGame;
 extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_55;
-extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_41;
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;
+extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern ShadowSceneNode* BSShaderManager_St;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern CombatObjectSharedSaveLoadManager* BSTSingletonSDMBase_pinstanceS_269;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern CombatObjectSharedSaveLoadManager* BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
 extern bool TaskQueueInterface_bActive;
-extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_50;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern BSTGlobalEvent::EventSource<EndLoadGameEvent>* BSTSingletonSDMBase_pinstanceS_133;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_34[];
-extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_173;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_72[];
+extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern BSTGlobalEvent::EventSource<EndLoadGameEvent>* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent[];
+extern BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent[];
 
 void PlayerCharacter_OnLoadGameCompleted(PlayerCharacter* apPlayer);
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* apRef);
 BGSLocation* TESObjectREFR_GetCurrentLocation(const TESObjectREFR* apRef);
-void LoadGameCleanUp_void();
+void LoadGameCleanUp();
 BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>* TES_QTransitionCellA();
 
 struct CollectLocationsFunctor;
-BSContainer::ForEachResult lambda_79152dff_operator_call(const CollectLocationsFunctor* apFunctor, TESObjectCELL* apCell);
+BSContainer::ForEachResult BGSSaveLoadManager_lambda_79152dff_operator_call(const CollectLocationsFunctor* apFunctor, TESObjectCELL* apCell);
 
 struct CollectLocationsFunctor {
     LocationSet* pLocations;
-    BSContainer::ForEachResult operator()(TESObjectCELL* apCell) const { return lambda_79152dff_operator_call(this, apCell); }
+    BSContainer::ForEachResult operator()(TESObjectCELL* apCell) const { return BGSSaveLoadManager_lambda_79152dff_operator_call(this, apCell); }
 };
 
 struct ReferenceVisitor {
@@ -807,15 +807,15 @@ struct VisitCellReferences {
 };
 
 inline BSTGlobalEvent::EventSource<EndLoadGameEvent>* GetEndLoadGameEventSource() {
-    if (!BSTSingletonSDMBase_pinstanceS_133)
-        BSTSingletonSDMBase_pinstanceS_133 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_34) BSTGlobalEvent::EventSource<EndLoadGameEvent>(&BSTSingletonSDMBase_pinstanceS_8->EventSources);
-    return BSTSingletonSDMBase_pinstanceS_133;
+    if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent)
+        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent) BSTGlobalEvent::EventSource<EndLoadGameEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSources);
+    return BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
 }
 
 inline BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>* GetSaveLoadMessageTypeEventSource() {
-    if (!BSTSingletonSDMBase_pinstanceS_173)
-        BSTSingletonSDMBase_pinstanceS_173 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_72) BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>(&BSTSingletonSDMBase_pinstanceS_8->EventSources);
-    return BSTSingletonSDMBase_pinstanceS_173;
+    if (!BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent)
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent) BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSources);
+    return BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 }
 
 class BGSSaveLoadManager {
@@ -831,13 +831,13 @@ void BGSSaveLoadManager::EndLoadGame()
     SendHUDMessage::ShowHUD();
     TESQuest::PostLoadGame();
     tes->ResumeMasterFileLoads();
-    BSTSingletonSDMBase_pinstanceS_14->ClearUnusedModels(true);
-    BSTSingletonSDMBase_pinstanceS_29->ProcessAttachQueue();
+    BSTSingletonSDMBase_pinstanceS_ModelLoader->ClearUnusedModels(true);
+    BSTSingletonSDMBase_pinstanceS_BGSGrassManager->ProcessAttachQueue();
     TESObjectCELL::PerformQueuedChildAttaches();
     tes->UpdateFadeNodesForAttachedCells();
     Main::ForceUpdateTextures();
     tes->pGridCells->UpdateDistantLandBlending();
-    BSTSingletonSDMBase_pinstanceS_57->ClearCommandList();
+    BSTSingletonSDMBase_pinstanceS_VATS->ClearCommandList();
 
     LocationSet loadlocations;
     TES* pTES = tes;
@@ -862,8 +862,8 @@ void BGSSaveLoadManager::EndLoadGame()
     }
     pIOManager_2->LoadQueuedPriority(IO_PRIORITY_LOADGAME);
     tes->HideLoadingMenu(TESObjectREFR_GetCurrentLocation(pPlayer), false, -1.0f, false);
-    BSTSingletonSDMBase_pinstanceS_15->RebuildActorsCloseToPlayer();
-    pSaveLoadGame_2->uiFlags &= ~0x40u;
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RebuildActorsCloseToPlayer();
+    pSaveLoadGame->uiFlags &= ~0x40u;
 
     bhkWorld* pHavokWorld;
     TESObjectCELL* pParentCell = pPlayer->pParentCell;
@@ -911,14 +911,14 @@ void BGSSaveLoadManager::EndLoadGame()
         }
     }
 
-    BSTSingletonSDMBase_pinstanceS_55->ForceUpdate();
-    BSTSingletonSDMBase_pinstanceS_41->ForceUpdateAllObstacles();
+    BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->ForceUpdate();
+    BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->ForceUpdateAllObstacles();
     BSPathManager::QInstance()->Resume();
-    BSTSingletonSDMBase_pinstanceS_75->EndLoadGame();
+    BSTSingletonSDMBase_pinstanceS_CombatManager->EndLoadGame();
     DeferredDeleter::DeleteAll();
     BSShaderManager_St->ProcessQueuedLights(0);
     NiObjectGarbage::ClearAll(false);
-    BSTSingletonSDMBase_pinstanceS_15->FixupCollisionForLandedFlyingActors();
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->FixupCollisionForLandedFlyingActors();
 
     TESTrapListener* pTrapListener = TESTrapListener::GetListener(pPlayer);
     if (pTrapListener) {
@@ -926,22 +926,22 @@ void BGSSaveLoadManager::EndLoadGame()
         pTrapListener->Update(0.0f);
     }
 
-    BSTSingletonSDMBase_pinstanceS_19->MakeSureStartUpQuestsRunning();
-    BSTSingletonSDMBase_pinstanceS_45->EndSaveLoad();
-    BSTSingletonSDMBase_pinstanceS_20->EndSaveLoad();
-    LoadGameCleanUp_void();
+    BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->MakeSureStartUpQuestsRunning();
+    BSTSingletonSDMBase_pinstanceS_GameVM->EndSaveLoad();
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EndSaveLoad();
+    LoadGameCleanUp();
     TESObjectREFR_Events::SendLoadGame();
 
-    BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_19;
+    BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     for (uint32_t i = 0; i < pStoryTeller->QuestsA.size; ++i) {
         static_cast<TESQuest**>(pStoryTeller->QuestsA.data)[i]->CalcKeepInstance();
     }
 
     BGSWaterCollisionManager::BGSWaterUpdateI::UpdateCameraInWater();
 
-    if (BSTSingletonSDMBase_pinstanceS_269) {
-        BSTSingletonSDMBase_pinstanceS_269->~CombatObjectSharedSaveLoadManager();
-        BSTSingletonSDMBase_pinstanceS_269 = 0;
+    if (BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager) {
+        BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager->~CombatObjectSharedSaveLoadManager();
+        BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager = 0;
     }
 
     BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>* pPreloaded = TES_QTransitionCellA();
@@ -955,12 +955,12 @@ void BGSSaveLoadManager::EndLoadGame()
 
     TaskQueueInterface_bActive = true;
     nsPipboyMenu::ResetPipboyState(false);
-    while (BSTSingletonSDMBase_pinstanceS_50->HasQueuedDismemberments()) {
+    while (BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->HasQueuedDismemberments()) {
         BSGraphics_Renderer_Lock(&BSGraphics::gRenderer);
         BSGraphics::gRenderer.UpdatePendingBufferStatus();
         BSGraphics_Renderer_Unlock(&BSGraphics::gRenderer);
-        BSTSingletonSDMBase_pinstanceS_50->ProcessQueuedPostDismemberments();
-        BSTSingletonSDMBase_pinstanceS_50->ProcessQueuedDismemberments();
+        BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->ProcessQueuedPostDismemberments();
+        BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->ProcessQueuedDismemberments();
     }
 
     GetEndLoadGameEventSource()->Source.Notify(EndLoadGameEvent());

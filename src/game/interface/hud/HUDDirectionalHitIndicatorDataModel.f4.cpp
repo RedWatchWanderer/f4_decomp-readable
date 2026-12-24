@@ -82,7 +82,7 @@ struct HUDModeEvent;
 class TESHitEvent;
 class DirectionalHitIndicatorResultEvent;
 
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_148;   // BSTGlobalEvent::EventSource<HUDModeEvent>::pinstanceS
+extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;   // BSTGlobalEvent::EventSource<HUDModeEvent>::pinstanceS
 
 // src: PC_PDB_2019 (TESObjectREFR_Events::UnregisterForHit)
 void TESObjectREFR_Events_UnregisterForHit(BSTEventSink<TESHitEvent>* apSink);
@@ -131,8 +131,8 @@ public:
 
 HUDDirectionalHitIndicatorDataModel::~HUDDirectionalHitIndicatorDataModel()
 {
-    if (BSTSingletonSDMBase_pinstanceS_148)
-        BSTSingletonSDMBase_pinstanceS_148->Source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent)
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent->Source.UnregisterSink(this);
     TESObjectREFR_Events_UnregisterForHit(this);
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_dtor
@@ -162,7 +162,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_148;
+extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -204,7 +204,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_148 = static_cast<BSTGlobalEvent::EventSource<HUDModeEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_HUDModeEvent = static_cast<BSTGlobalEvent::EventSource<HUDModeEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -214,7 +214,7 @@ BSTGlobalEvent::EventSource<HUDModeEvent>::EventSource(void* manager) {
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_ctor
 
 // @f4 0x140a28e20
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel {
+namespace ns_BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -239,7 +239,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >* BSTSingletonSDMBase_pinstanceS_149;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -281,14 +281,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_149 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDDirectionalHitIndicatorDataModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_DirectionalHitIndicatorResultEvent
 
 // @f4 0x140a28ed0
 namespace ns_BSTGlobalEvent_EventSource_DirectionalHitIndicatorResultEvent_ctor {
@@ -315,7 +315,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_150;
+extern BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -357,7 +357,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_150 = static_cast<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = static_cast<BSTGlobalEvent::EventSource<DirectionalHitIndicatorResultEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -433,9 +433,9 @@ struct HitIndicatorRequestOwner
     ValueRequestSource requests;
 };
 
-extern HitIndicatorRequestOwner* BSTSingletonSDMBase_pinstanceS_149;
+extern HitIndicatorRequestOwner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent;
 
-void BSTEventSource_UnregisterSink_HUDDirectionalHitIndicatorDataModel(ValueRequestSource* source, void* sink);
+void BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent(ValueRequestSource* source, void* sink);
 void BSTValueEventSource_DirectionalHitIndicatorResultEvent_ClearValue(void* valueSource);
 
 // src: RTTI (vtable ??_7?$BSTValueEventSource@VDirectionalHitIndicatorResultEvent@@@@6B@)
@@ -454,8 +454,8 @@ public:
 template <>
 BSTValueEventSource<DirectionalHitIndicatorResultEvent>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_149)
-        BSTEventSource_UnregisterSink_HUDDirectionalHitIndicatorDataModel(&BSTSingletonSDMBase_pinstanceS_149->requests, this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent)
+        BSTEventSource_UnregisterSink_DirectionalHitIndicatorResultEvent(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent->requests, this);
     BSTValueEventSource_DirectionalHitIndicatorResultEvent_ClearValue(this);
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor
@@ -537,25 +537,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 

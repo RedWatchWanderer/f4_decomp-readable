@@ -79,7 +79,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClas
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits
 
 // @f4 0x142400710
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_Object {
 struct RefObject
 {
     uint64_t unk00;
@@ -124,10 +124,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_730;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_216;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -138,7 +138,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Object(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -149,7 +149,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All(void* unused, Contex
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_730(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_216, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -157,17 +157,17 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All(void* unused, Contex
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_Object
 
 // @f4 0x142400900
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_External_All {
-extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_part_110;
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_198)(uint64_t, uint64_t, uint32_t, uint64_t);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_2 {
+extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2_at_8;
+extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2)(uint64_t, uint64_t, uint32_t, uint64_t);
 
 struct Object
 {
@@ -175,22 +175,22 @@ struct Object
     uint64_t unknown010;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_External_All(uint64_t first, uint64_t second, Object* object, uint64_t third, uint32_t fourth, uint64_t fifth)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_ExtensionContext(uint64_t first, uint64_t second, Object* object, uint64_t third, uint32_t fourth, uint64_t fifth)
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_198(Scaleform_GFx_AS3_ThunkFunc2_Method_part_110 + object->unknown010, third, fourth, fifth);
+    Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2(Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2_at_8 + object->unknown010, third, fourth, fifth);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_2
 
 // @f4 0x142400920
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_2 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_217;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_731)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_3 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_2(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_731(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_217, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_3
 
 // @f4 0x142400bb0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_MakeClassTraits {
@@ -295,7 +295,7 @@ Pickable<ClassTraits::fl_external::ExternalInterface> ClassTraits::fl_external::
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_MakeClassTraits
 
 // @f4 0x142400ca0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_external_ExternalInterface {
 // Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
 struct NativeBaseA
 {
@@ -311,7 +311,7 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_727)(bool& result);
+extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)(bool& result);
 
 struct CallState
 {
@@ -370,10 +370,10 @@ struct CallContext
     bool result;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_3(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_727)(context.result);
+    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -382,10 +382,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_3(void* self, CallSt
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_external_ExternalInterface
 
 // @f4 0x142400d10
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_4 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1 {
 // Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_external::ExternalInterface,1,bool>::Func
 // Unboxes no arguments, calls the native method at its thunk offset and
 // stores the returned bool into the result value. // src: PDB 1.10.155
@@ -440,18 +440,18 @@ struct UnboxArgV0
     R r;           // +0x10
 };
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_728)(char* instance, bool* result);
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_214;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1)(char* instance, bool* result);
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_4(const void* formal, VM* vm, const Value* obj, Value* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1(const void* formal, VM* vm, const Value* obj, Value* result)
 {
     UnboxArgV0<bool> args;
 
     args.Vm = vm;
-    char* instance = (char*)obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_part_214;
+    char* instance = (char*)obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
     args.Result = result;
     args.r = false;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_728(instance, &args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1(instance, &args.r);
     if (!args.Vm->HandleException)
     {
         bool bValue = args.r;
@@ -462,10 +462,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_4(const void* formal
         pResult->value = returned;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_4
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1
 
 // @f4 0x142400d80
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_External_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface {
 struct Entry {
     char pad[0x10];
     char* data;
@@ -479,25 +479,25 @@ struct Source {
 struct Unknown;
 
 bool Scaleform_GFx_AS3_Value_Convert2Boolean(Unknown* arg);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_177;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_507)(char* destination, char* text, bool flag);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface)(char* destination, char* text, bool flag);
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_External_All_2(void* unused, Source* source, Entry* entry, char* text, unsigned int count, Unknown* arg) {
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface(void* unused, Source* source, Entry* entry, char* text, unsigned int count, Unknown* arg) {
     char* data = entry->data;
     bool flag = false;
     if (count > 0)
         flag = Scaleform_GFx_AS3_Value_Convert2Boolean(arg);
     if (!source->locked)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_507(data + Scaleform_GFx_AS3_ThunkFunc1_Method_part_177, text, flag);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface(data + Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8, text, flag);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_External_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface
 
 // @f4 0x142400de0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_5 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_729)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_215;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3 {
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3)(void* target, void* slot);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* target, void* slot);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct RefObject {
@@ -538,24 +538,24 @@ struct Frame {
     RefObject* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_5(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3(void* owner, SceneObject* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
     ++frame.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_729(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_part_215, &frame.ref);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3_at_8, &frame.ref);
     if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(frame.target, &frame.ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
     frame.ref->Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_External_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3
 
 // @f4 0x142401040
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_External_All_4 {
-extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_part_109;
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_197)(uint64_t, uint64_t, uint32_t, uint64_t);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_5 {
+extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5_at_8;
+extern "C" void (*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5)(uint64_t, uint64_t, uint32_t, uint64_t);
 
 struct Object
 {
@@ -563,31 +563,31 @@ struct Object
     uint64_t unknown010;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_External_All_2(uint64_t first, uint64_t second, Object* object, uint64_t third, uint32_t fourth, uint64_t fifth)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_ExternalInterface(uint64_t first, uint64_t second, Object* object, uint64_t third, uint32_t fourth, uint64_t fifth)
 {
-    Scaleform_GFx_AS3_ThunkFunc2_Method_197(Scaleform_GFx_AS3_ThunkFunc2_Method_part_109 + object->unknown010, third, fourth, fifth);
+    Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5(Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5_at_8 + object->unknown010, third, fourth, fifth);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_External_All_4
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_5
 
 // @f4 0x142401060
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_external {
 struct RefCountedPtr;
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(RefCountedPtr* self, void* src);
+void Scaleform_GFx_AS3_Value_Pick_Object(RefCountedPtr* self, void* src);
 
 // Stand-in for the pointer-like object whose assignment this forwards.
 struct RefCountedPtr {
     void set(void* src);
 };
 
-RefCountedPtr* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_External_All(RefCountedPtr* self, void* src) {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(self, src);
+RefCountedPtr* Scaleform_GFx_AS3_Value_operator_assign_fl_external(RefCountedPtr* self, void* src) {
+    Scaleform_GFx_AS3_Value_Pick_Object(self, src);
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_external
 
 // @f4 0x1424010b0
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_external {
 // A garbage-collected script object: the low 22 bits of the word at 0x20 count its references.
 struct CollectedObject {
     void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal() throw();
@@ -633,20 +633,20 @@ struct CollectedPointer {
 };
 
 struct ScriptInstance {
-    void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(CollectedObject* object) throw();
-    void Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_External_All(const CollectedPointer& reference);
+    void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(CollectedObject* object) throw();
+    void Scaleform_GFx_AS3_ConvertUnsafe_fl_external(const CollectedPointer& reference);
 };
 
 // Passes the referenced object on, holding an extra reference to it for the duration of the call.
-void ScriptInstance::Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_External_All(const CollectedPointer& reference)
+void ScriptInstance::Scaleform_GFx_AS3_ConvertUnsafe_fl_external(const CollectedPointer& reference)
 {
     CollectedPointer held(reference);
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(held.object);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(held.object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_external
 
 // @f4 0x142401170
-namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExtensionContext {
 struct Entry {
     uint32_t flags;
     uint32_t field_04;
@@ -660,7 +660,7 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Entry* entry);
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Entry* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All(Entry* object) {
+Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExtensionContext(Entry* object) {
     const Entry* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->field_08;
     uint32_t flags = source->flags;
@@ -678,10 +678,10 @@ Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All(Entry* object
     }
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExtensionContext
 
 // @f4 0x1424011e0
-namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All_2 {
+namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface {
 struct Entry {
     uint32_t flags;
     uint32_t field_04;
@@ -695,7 +695,7 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Entry* entry);
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Entry* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All_2(Entry* object) {
+Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface(Entry* object) {
     const Entry* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->field_08;
     uint32_t flags = source->flags;
@@ -713,27 +713,27 @@ Entry* Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All_2(Entry* obje
     }
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_External_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface
 
 // @f4 0x142401260
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_External_All {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_External_All: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_external {
+// Scaleform_GFx_AS3_Value_Pick_fl_external: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_External_All(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_fl_external(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_external
 
 // @f4 0x142401270
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
 struct HandleEntry
@@ -745,7 +745,7 @@ struct HandleEntry
     unsigned int refCount;
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, HandleEntry* entry) throw();
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, HandleEntry* entry) throw();
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleEntry* entry);
 
 struct TaggedHandle
@@ -773,18 +773,18 @@ struct TaggedHandle
 
 struct HandleSink
 {
-    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_External_All(void* target, TaggedHandle handle);
+    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external(void* target, TaggedHandle handle);
 };
 
-HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_External_All(void* target, TaggedHandle handle)
+HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external(void* target, TaggedHandle handle)
 {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, handle.entry);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, handle.entry);
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_external
 
 // @f4 0x142401350
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_external {
 struct ASStringNode;
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -859,10 +859,10 @@ StringConverter::StringConverter(void* a, void* b, int convert, const Value& val
             value.Convert2String(str);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_external
 
 // @f4 0x142401400
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_external {
 // src: PC_PDB_2019 0x142401400
 
 namespace Scaleform {
@@ -992,7 +992,7 @@ Scaleform::GFx::AS3::UnboxArgV2<
     if (!vm.HandleException && argc > 1)
         a1 = argv[1];
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_external
 
 // @f4 0x142401530
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_ctor {
@@ -1161,7 +1161,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor
 
 // @f4 0x1424016b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_external {
 struct Context
 {
     char field_00[0xa8];
@@ -1181,7 +1181,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -1201,7 +1201,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_External_All(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_external(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -1209,7 +1209,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_External_All(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -1225,10 +1225,10 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_External_All(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_fl_external
 
 // @f4 0x142401750
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_external {
 struct RefCounted {
     uint64_t field_00;
     uint64_t field_08;
@@ -1257,10 +1257,10 @@ struct TargetObject {
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(SharedCounter* counter);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(uint64_t arg1, RefCounted* refObject);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t arg1, RefCounted* refObject);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted* refObject);
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All(TargetObject* target) {
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_external(TargetObject* target) {
     SharedCounter* counter = target->counter;
     counter->count -= 1;
     if (counter->count == 0) {
@@ -1274,7 +1274,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All(TargetObject* target
         if (refObject) {
             refObject->refCountAndFlags = (refObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(arg1, refObject);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(arg1, refObject);
         if (refObject) {
             if (!(reinterpret_cast<uintptr_t>(refObject) & 1)) {
                 uint32_t count = refObject->refCountAndFlags;
@@ -1299,37 +1299,37 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All(TargetObject* target
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_external
 
 // @f4 0x142401800
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All {
-struct Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Shared
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_fl_external {
+struct Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Shared
 {
     uint8_t  unk00[0x18];
     int32_t  refCount; // 0x18
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Shared* shared);
-struct Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Object;
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All(Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Object* object);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Shared* shared);
+struct Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Object;
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_external(Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Object* object);
 
 // Reasoned: releases the shared data (0x20), then the rest.
-struct Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Object
+struct Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Object
 {
-    void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All();
+    void Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr();
 
     uint8_t               unk00[0x20];
-    Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Shared* shared; // 0x20
+    Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Shared* shared; // 0x20
 };
 
-void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Object::Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All()
+void Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Object::Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr()
 {
-    Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All_Shared* s = shared;
+    Scaleform_GFx_AS3_UnboxArgV2_dtor_SPtr_Shared* s = shared;
     if (--s->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(s);
-    Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_External_All(this);
+    Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_external(this);
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_External_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_fl_external
 
 // @f4 0x142401830
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_dtor {
@@ -2094,7 +2094,7 @@ struct Type8_0
 	Member18_Type8_0 k18;
 };
 
-extern char string_2626[];
+extern char str_ExternalInterface_marshallExceptions_is[];
 Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
@@ -2112,7 +2112,7 @@ void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsG
 	}
 	if (v1)
 	{
-	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, string_2626);
+	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, str_ExternalInterface_marshallExceptions_is);
 	}
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet
@@ -2184,7 +2184,7 @@ struct Type7_0
 	Member18_Type7_0 k18;
 };
 
-extern char string_2626[];
+extern char str_ExternalInterface_marshallExceptions_is[];
 Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
@@ -2201,7 +2201,7 @@ void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsS
 	}
 	if (v1)
 	{
-	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, string_2626);
+	Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(&v1->k18, str_ExternalInterface_marshallExceptions_is);
 	}
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet
@@ -2326,7 +2326,7 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_External_All
 
 // @f4 0x142b36670
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2337,17 +2337,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_731)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_731 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3
 
 // @f4 0x142b366a0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2358,17 +2358,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_730)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_730 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object
 
 // @f4 0x142b366d0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2379,17 +2379,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_728)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_728 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1
 
 // @f4 0x142b36700
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2400,17 +2400,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_objectIDGet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_729)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_729 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_objectIDGet;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_objectIDGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3
 
 // @f4 0x142b36730
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2421,17 +2421,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_727)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_727 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_External_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface
 
 // @f4 0x142b36760
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2442,17 +2442,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_509)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_509 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_Classes_fl_external_ExtensionContext
 
 // @f4 0x142b36790
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_external_ExtensionContext_1 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2463,17 +2463,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_508)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_external_ExtensionContext_1)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_external_ExtensionContext_1()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_508 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_fl_external_ExtensionContext_1 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_external_ExtensionContext_1
 
 // @f4 0x142b367c0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2484,17 +2484,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_507)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_507 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_External_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface
 
 // @f4 0x142b367f0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2505,17 +2505,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_199)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_0)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_0()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_199 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_0 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_0
 
 // @f4 0x142b36820
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2526,17 +2526,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_198)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_198 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExtensionContext_2
 
 // @f4 0x142b36850
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2547,17 +2547,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_196)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_196 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_4
 
 // @f4 0x142b36880
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -2568,11 +2568,11 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_call();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_197)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5()
 {
-	Scaleform_GFx_AS3_ThunkFunc2_Method_197 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_call;
+	Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_call;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_AS3_Obj_External_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_external_ExternalInterface_5

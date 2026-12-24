@@ -7,7 +7,7 @@
 
 // @f4 0x1409d5f00
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_5211d430_operator_call {
+namespace ns_PowerArmor_lambda_5211d430_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class BSTSmallArrayHeapAllocatorCore {
@@ -148,5 +148,5 @@ BSContainer::ForEachResult lambda_5211d43015a6aeaf6b12b8eacc684276::operator()(T
     }
     return rbFound ? BSContainer::kStop : BSContainer::kContinue;
 }
-}   // namespace ns_lambda_5211d430_operator_call
+}   // namespace ns_PowerArmor_lambda_5211d430_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

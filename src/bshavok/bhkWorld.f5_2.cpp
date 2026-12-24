@@ -18,12 +18,12 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 // The thread's current memory context id and the "physics world already locked by this thread" flag
 // (thread-local, +0x9c0 and +0x1539 in the TLS block; no symbols in the map).
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
 struct BSMemoryContextScope {
-    explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~BSMemoryContextScope() { etMemContextS = uiPrevious; }
     unsigned uiPrevious;
 };
 
@@ -128,7 +128,7 @@ struct BSTArrayIterator : BSTArrayIteratorBase {
 };
 
 // BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>>>::DestructItems (kept out of line by the game)
-extern void BSTArray_DestructItems_bhkWorld_5(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+extern void BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
 // bscore/bstarray.h: the kit declares the allocator and BSTArrayBase; the array template itself is written here.
 template <class T>
@@ -171,7 +171,7 @@ public:
                     return false;
                 ConstructRange(size, auiNewSize - size);
             } else if (auiNewSize < size) {
-                BSTArray_DestructItems_bhkWorld_5(this, auiNewSize, size - auiNewSize);
+                BSTArray_DestructItems_NiPointer_bhkNPCollisionObject(this, auiNewSize, size - auiNewSize);
             } else {
                 ConstructRange(size, auiNewSize - size);
             }
@@ -378,15 +378,15 @@ extern void bhkCharRigidBodyManager_UnregisterAllCharRigidBodyControllers(bhkCha
 extern void bhkCharProxyManager_UnregisterAllCharProxyControllers(bhkCharProxyManager* self);      // UnregisterAllCharProxyControllers
 extern float BSRandom_Float(float aMin, float aMax);        // BSRandom::Float
 
-extern bhkMultithreadedSystem* BSTSingletonSDMBase_pinstanceS_90;
-extern BSTArray<CollisionObjectArray> TheadLocalColObjDeferredReleaseA_2;
+extern bhkMultithreadedSystem* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
+extern BSTArray<CollisionObjectArray> TheadLocalColObjDeferredReleaseA;
 extern float bhkWorld_fCurrentPickTime;
 extern unsigned bhkWorld_iCurrentPickCount;
 extern float bhkWorld_fStepTimeS;
 extern float bhkWorld_fPhysicsUpdateRemainderS;
 extern float bhkWorld_fPhysicsUpdateTimeS;
 extern unsigned bhkWorld_uiNumPhysicsStepsS;
-extern void* pStepLocalAlloc_2;
+extern void* pStepLocalAlloc;
 extern float fMaxRandomDelay_uValue_str;
 extern bool bhkWorld_bWorldUpdatedLastFrame;
 
@@ -409,7 +409,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
     if (bEnabled && bhkWorld_fStepTimeS > 0.0f) {
         bhkWorldLock worldLock(this);
         hknpBSWorld* pworld = spWorldNP;
-        bhkMultithreadedSystem* pMTSystem = BSTSingletonSDMBase_pinstanceS_90;
+        bhkMultithreadedSystem* pMTSystem = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
         bhkMultithreadedSystem_AcquireMTResources(pMTSystem, bhkVisualDebugger_QIsActive());
         unsigned uiSteps = bhkWorld_uiNumPhysicsStepsS;
         float fDelta = bhkWorld_fStepTimeS;
@@ -417,19 +417,19 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         float fStepped = static_cast<float>(uiSteps) * fDelta;
         bhkWorld_fPhysicsUpdateRemainderS += fTotal - fStepped;
         bhkWorld_ScaleSolverInfo(this);
-        unsigned uiThreads = bhkMultithreadedSystem_QMaxNumHavokJobThreads(BSTSingletonSDMBase_pinstanceS_90);
+        unsigned uiThreads = bhkMultithreadedSystem_QMaxNumHavokJobThreads(BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem);
         unsigned uiJobThreads = BSJobs_GetNumJobThreads();
         if (uiJobThreads < uiThreads)
             uiThreads = uiJobThreads;
-        TheadLocalColObjDeferredReleaseA_2.SetSize(uiThreads + 1);
+        TheadLocalColObjDeferredReleaseA.SetSize(uiThreads + 1);
 
         StepInput stepInput;
         stepInput.fDeltaTime = fDelta;
-        stepInput.pStepAllocator = pStepLocalAlloc_2;
+        stepInput.pStepAllocator = pStepLocalAlloc;
         stepInput.uiFlags = 0;
         stepInput.uiNumThreads = uiThreads + 1;
         hkTaskGraph taskGraph;
-        BSJobs::JobList* pJobList = BSTSingletonSDMBase_pinstanceS_90->pJobList;
+        BSJobs::JobList* pJobList = BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem->pJobList;
         {
             hkMonitorStream& stream = hkMonitorStream::getInstance();
             stream.timer("TtPhysicsStepListeners-BeforeWholePhysicsUpdate");
@@ -437,7 +437,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
                 BSAutoReadLock listenerLock(StepListenerALock);
                 for (unsigned i = 0; i < StepListenerA.size; ++i) {
                     bhkIWorldStepListener* pListener = StepListenerA[i];
-                    pListener->pCollisionObjectArrays = &TheadLocalColObjDeferredReleaseA_2;
+                    pListener->pCollisionObjectArrays = &TheadLocalColObjDeferredReleaseA;
                     pListener->BeforeWholePhysicsUpdateTasks(uiThreads, taskGraph);
                     StepHelper_lambda_9506c988(taskGraph, pJobList, uiThreads, true, BeforeWholeUpdateStep());
                     StepListenerA[i]->BeforeWholePhysicsUpdate();
@@ -542,7 +542,7 @@ bool bhkWorld::Update(unsigned auiUpdateFlags)
         }
         if (spBehaviorInterface)
             spBehaviorInterface->PostStep();
-        for (CollisionObjectArray& rarray : TheadLocalColObjDeferredReleaseA_2)
+        for (CollisionObjectArray& rarray : TheadLocalColObjDeferredReleaseA)
             rarray.Clear();
         bUpdated = true;
     }

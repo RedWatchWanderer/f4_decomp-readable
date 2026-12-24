@@ -408,7 +408,7 @@ public:
     BSGeometry* spBoxShape;
 };
 extern BSShader* BSShaderManager_GetShader(int);
-extern void* NiPointer_BSGeometry_operator_assign_BSGeometry(void*, BSGeometry*);
+extern void* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(void*, BSGeometry*);
 extern bool BSGraphics_Renderer_TryLock(void*);
 extern void BSGraphics_Renderer_Unlock(void*);
 extern BSGeometry* BSShaderUtil_GenerateCone(float, float, float, unsigned short, NiColorA, bool);
@@ -440,14 +440,14 @@ void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afPa
     BSDFLightShader* shader = reinterpret_cast<BSDFLightShader*>(BSShaderManager_GetShader(5));
     if (!shader) return;
     switch (kShape) {
-    case Screen: NiPointer_BSGeometry_operator_assign_BSGeometry(&spGeometry, shader->spScreenShape); break;
-    case Sphere: NiPointer_BSGeometry_operator_assign_BSGeometry(&spGeometry, shader->spSphereShape); break;
+    case Screen: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spScreenShape); break;
+    case Sphere: NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spSphereShape); break;
     case Hemisphere:
-        NiPointer_BSGeometry_operator_assign_BSGeometry(&spGeometry, shader->spHemisphereShape);
+        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spHemisphereShape);
         bStencilVolume = true;
         break;
     case Box:
-        NiPointer_BSGeometry_operator_assign_BSGeometry(&spGeometry, shader->spBoxShape);
+        NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, shader->spBoxShape);
         fCenterAndHalfExtents[0] = afParamX;
         fCenterAndHalfExtents[1] = afParamY;
         fCenterAndHalfExtents[2] = afParamZ;
@@ -458,7 +458,7 @@ void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afPa
         break;
     case Cone:
         if (BSGraphics_Renderer_TryLock(BSGraphics_gRenderer)) {
-            NiPointer_BSGeometry_operator_assign_BSGeometry(&spGeometry, BSShaderUtil_GenerateCone(afParamX, afParamY, afParamZ, 18, NiColorA_WHITE, false));
+            NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(&spGeometry, BSShaderUtil_GenerateCone(afParamX, afParamY, afParamZ, 18, NiColorA_WHITE, false));
             spLight->SetModelBound(spGeometry->kModelBound);
             BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
         }

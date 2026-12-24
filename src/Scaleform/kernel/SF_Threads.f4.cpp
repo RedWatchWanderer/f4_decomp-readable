@@ -3953,10 +3953,10 @@ public:
     Mutex StateMutex; // +0x28
     WaitCondition StateWaitCondition; // +0x50
 
-    bool Wait_14203e320(unsigned int delay);
+    bool LocalWait(unsigned int delay);
 };
 
-bool Event::Wait_14203e320(unsigned int delay) {
+bool Event::LocalWait(unsigned int delay) {
     Mutex::Locker lock(&StateMutex);
     if (delay != 0) {
         if (delay != 0xFFFFFFFFu) {

@@ -4,7 +4,7 @@
 #include <new>
 
 // @f4 0x1422761c0
-namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_ctor_Scaleform_Render_Text_StyledText_int {
+namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_ctor_int {
 namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
@@ -340,7 +340,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_ctor_Scaleform_Render_Text_StyledText_int
+}   // namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_ctor_int
 
 // @f4 0x142276630
 namespace ns_Scaleform_Render_Text_Paragraph_ctor_Text_StyledText {
@@ -634,7 +634,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_Paragraph_ctor_Text_StyledText
 
 // @f4 0x142276890
-namespace ns_Scaleform_Render_Text_StyledText_ctor_Scaleform_Render_Text_Allocator {
+namespace ns_Scaleform_Render_Text_StyledText_ctor_Allocator {
 // src: PC_PDB_2019 0x142276890 — Scaleform::Render::Text::StyledText::StyledText
 
 namespace Scaleform {
@@ -757,10 +757,10 @@ StyledText::StyledText(Allocator* pallocator)
 } // namespace Text
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Text_StyledText_ctor_Scaleform_Render_Text_Allocator
+}   // namespace ns_Scaleform_Render_Text_StyledText_ctor_Allocator
 
 // @f4 0x1422769a0
-namespace ns_Scaleform_Render_Text_StyledText_ctor_void {
+namespace ns_Scaleform_Render_Text_StyledText_ctor {
 // src: PC_PDB_2019 0x1422769a0 (declaration types; members are read and written at byte offsets)
 // Scaleform::Render::Text::StyledText::StyledText(void) (symbols file)
 
@@ -800,16 +800,16 @@ namespace Render {
 namespace Text {
 
 // RefCountNTSImplCore: the reference count starts at 1.
-struct RefCountNTSImplCore1422769a0
+struct LocalRefCountNTSImplCore
 {
     const void* vt;
     int RefCount;
 
-    RefCountNTSImplCore1422769a0() : RefCount(1) {}
+    LocalRefCountNTSImplCore() : RefCount(1) {}
 };
 
 // RefCountBaseNTS<StyledText, StatRender_Text_Mem>
-struct RefCountBase : RefCountNTSImplCore1422769a0
+struct RefCountBase : LocalRefCountNTSImplCore
 {
     RefCountBase() { vt = Scaleform_Render_Text_StyledText_vftable; }
 };
@@ -903,7 +903,7 @@ StyledText::StyledText() : unk40(false)
 } // namespace Text
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Text_StyledText_ctor_void
+}   // namespace ns_Scaleform_Render_Text_StyledText_ctor
 
 // @f4 0x142277b20
 namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_operator_inc {
@@ -1288,7 +1288,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_StyledText_CharactersIterator_operator_inc
 
 // @f4 0x142278150
-namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Scaleform_Render_Text_Paragraph {
+namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 namespace Scaleform {
@@ -1331,7 +1331,7 @@ public:
 }
 }
 
-Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Scaleform_Render_Text_Paragraph(Scaleform::Render::Text::Allocator* allocator, const Scaleform::Render::Text::Paragraph& source)
+Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph(Scaleform::Render::Text::Allocator* allocator, const Scaleform::Render::Text::Paragraph& source)
 {
     Scaleform::Render::Text::Heap* heap = allocator->heap;
     void* memory = heap->unknown050(0x48, 0);
@@ -1339,7 +1339,7 @@ Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_Allocator_AllocatePara
         return new (memory) Scaleform::Render::Text::Paragraph(source, allocator);
     return NULL;
 }
-}   // namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Scaleform_Render_Text_Paragraph
+}   // namespace ns_Scaleform_Render_Text_Allocator_AllocateParagraph_Paragraph
 
 // @f4 0x1422782c0
 namespace ns_Scaleform_Render_Text_StyledText_AppendCopyOfParagraph {
@@ -1596,7 +1596,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Text_StyledText_AppendCopyOfParagraph
 
 // @f4 0x1422791f0
-namespace ns_Scaleform_RangeDataArray_ClearRange_Text_StyledText {
+namespace ns_Scaleform_RangeDataArray_ClearRange_Ptr {
 // src: PC_PDB_2019 0x1422791f0 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -2106,7 +2106,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_RangeDataArray_ClearRange_Text_StyledText
+}   // namespace ns_Scaleform_RangeDataArray_ClearRange_Ptr
 
 // @f4 0x142279520
 namespace ns_Scaleform_Render_Text_Paragraph_ClearTextFormat {
@@ -2733,10 +2733,10 @@ public:
     const TypedRangeData& operator[](UPInt position) const { return Ranges[position]; }
     UPInt Count() const { return Ranges.GetSize(); }
 
-    void Scaleform_RangeDataArray_ExpandRange_Text_StyledText(SPInt index, UPInt length);
+    void Scaleform_RangeDataArray_ExpandRange_Ptr(SPInt index, UPInt length);
     void Scaleform_RangeDataArray_RemoveRange(SPInt index, UPInt length);
     void Scaleform_RangeDataArray_SetRange_Text_StyledText(const RangeData<T>& rd);
-    void ExpandRange(SPInt index, UPInt length) { Scaleform_RangeDataArray_ExpandRange_Text_StyledText(index, length); }
+    void ExpandRange(SPInt index, UPInt length) { Scaleform_RangeDataArray_ExpandRange_Ptr(index, length); }
     void RemoveRange(SPInt index, UPInt length) { Scaleform_RangeDataArray_RemoveRange(index, length); }
     void SetRange(const RangeData<T>& rd) { Scaleform_RangeDataArray_SetRange_Text_StyledText(rd); }
     void SetRange(SPInt index, UPInt length, const T& data)
@@ -2969,7 +2969,7 @@ void Paragraph::Copy(TextAllocator* pallocator, const Paragraph& psrcPara,
 }   // namespace ns_Scaleform_Render_Text_Paragraph_Copy
 
 // @f4 0x14227a500
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper {
 namespace Scaleform
 {
 	class MemoryHeap
@@ -3089,7 +3089,7 @@ namespace Scaleform
 			p->~ParagraphPtrWrapper();
 	}
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Text_StyledText_ParagraphPtrWrapper_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_ParagraphPtrWrapper
 
 // @f4 0x14227a8c0
 namespace ns_Scaleform_Render_Text_StyledText_GetAllocator {
@@ -3170,7 +3170,7 @@ Allocator* StyledText::GetAllocator() const {
 }   // namespace ns_Scaleform_Render_Text_StyledText_GetAllocator
 
 // @f4 0x14227d000
-namespace ns_Scaleform_Render_Text_StyledText_GetTextAndParagraphFormat_Text_StyledText {
+namespace ns_Scaleform_Render_Text_StyledText_GetTextAndParagraphFormat {
 namespace Scaleform {
 class MemoryHeap {
 public:
@@ -3328,7 +3328,7 @@ void StyledText::GetTextAndParagraphFormat(TextFormat *pdestTextFmt,
 } // namespace Text
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_Text_StyledText_GetTextAndParagraphFormat_Text_StyledText
+}   // namespace ns_Scaleform_Render_Text_StyledText_GetTextAndParagraphFormat
 
 // @f4 0x14227d490
 namespace ns_Scaleform_Render_Text_Paragraph_GetTextFormat {
@@ -5853,7 +5853,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_RangeDataArray_RemoveRange
 
 // @f4 0x142280090
-namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText {
+namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat {
 // src: PC_PDB_2019 0x142280090 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -6027,10 +6027,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText
+}   // namespace ns_Scaleform_Render_Text_StyledText_SetDefaultTextFormat
 
 // @f4 0x142280220
-namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Text_StyledText {
+namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Allocator {
 namespace Scaleform {
 class MemoryHeap {
 public:
@@ -6091,7 +6091,7 @@ void Paragraph::SetFormat(Allocator* pallocator, const ParagraphFormat& fmt) {
     pFormat = pfmt;
     ++ModCounter;
 }
-}   // namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Text_StyledText
+}   // namespace ns_Scaleform_Render_Text_Paragraph_SetFormat_Allocator
 
 // @f4 0x1422804d0
 namespace ns_Scaleform_RangeDataArray_SetRange_Text_StyledText {

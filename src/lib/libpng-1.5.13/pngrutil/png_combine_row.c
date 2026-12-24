@@ -285,7 +285,7 @@ typedef const png_uint_32 *png_const_uint_32p;
 typedef const png_uint_16 *png_const_uint_16p;
 extern const png_uint_32 png_combine_row_data[2][3][6]; /* row_mask */
 extern const png_uint_32 png_combine_row_data_2[2][3][3]; /* display_mask */
-__declspec(noreturn) void png_error_2(png_structp, const char *); /* png_error */
+__declspec(noreturn) void png_error(png_structp, const char *); /* png_error */
 #define PNG_PASS_START_COL(pass) (((1& (pass))<<(3-(((pass)+1)>>1)))&7)
 #define PNG_PASS_COL_OFFSET(pass) (1<<((7-(pass))>>1))
 #define PNG_INTERLACE           0x0002
@@ -311,7 +311,7 @@ png_combine_row(png_structp png_ptr, png_bytep dp, int display)
     * least one row has been read from the PNG data and transformed.
     */
    if (pixel_depth == 0)
-      png_error_2(png_ptr, "internal row logic error");
+      png_error(png_ptr, "internal row logic error");
 
    /* Added in 1.5.4: the pixel depth should match the information returned by
     * any call to png_read_update_info at this point.  Do not continue if we got
@@ -319,11 +319,11 @@ png_combine_row(png_structp png_ptr, png_bytep dp, int display)
     */
    if (png_ptr->info_rowbytes != 0 && png_ptr->info_rowbytes !=
           PNG_ROWBYTES(pixel_depth, row_width))
-      png_error_2(png_ptr, "internal row size calculation error");
+      png_error(png_ptr, "internal row size calculation error");
 
    /* Don't expect this to ever happen: */
    if (row_width == 0)
-      png_error_2(png_ptr, "internal row width error");
+      png_error(png_ptr, "internal row width error");
 
    /* Preserve the last byte in cases where only part of it will be overwritten,
     * the multiply below may overflow, we don't care because ANSI-C guarantees
@@ -453,7 +453,7 @@ png_combine_row(png_structp png_ptr, png_bytep dp, int display)
 
          /* Validate the depth - it must be a multiple of 8 */
          if (pixel_depth & 7)
-            png_error_2(png_ptr, "invalid user transform pixel depth");
+            png_error(png_ptr, "invalid user transform pixel depth");
 
          pixel_depth >>= 3; /* now in bytes */
          row_width *= pixel_depth;

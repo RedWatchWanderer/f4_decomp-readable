@@ -215,14 +215,14 @@ extern RefHandle *AIProcess_GetCurrentFurniture(const AIProcess *, RefHandle *);
 // The mount accessor uses the same indirect return convention.
 extern ActorHandle *Actor_GetMountHandle(const Actor *, ActorHandle *);
 extern PlayerCharacter *pPlayer_2;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
-extern BGSStoryTeller *BSTSingletonSDMBase_pinstanceS_19;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern BGSStoryTeller *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern const float fAICommentWaitingForPlayerInput_uValue_str, fAIInDialogueModewithPlayerTimer_uValue_str;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x72; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x72; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 // Actor::SetDialoguewithPlayer receives the actor first. The shared class omits this virtual slot.
@@ -236,7 +236,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
                 self->pCurrentProcess->CurrentPackage.pPackage->cPackType == 21;
   if (abFlag && self->pCurrentProcess)
     AIProcess_ClearQueueofGreetings(self->pCurrentProcess);
-  if (!self->pCurrentProcess || (abForceGreet && MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_7) && !arrest))
+  if (!self->pCurrentProcess || (abForceGreet && MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) && !arrest))
     return false;
   bool handled;
   {
@@ -266,13 +266,13 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           greeting = apTopicInfo;
           if (!greeting)
             greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
-          started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_7, self, true, greeting, false);
+          started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, true, greeting, false);
           Actor_DispelAlteredStates(self, -1);
         } else {
           TESTopicInfo *last = AIProcess_GetLastGreeting(self->pCurrentProcess);
           greeting = TESObjectREFR_GetTopicInfoForPlayerGreeting(self);
           AIProcess_SetAwarePlayerTimer(pPlayer_2->pCurrentProcess, fAICommentWaitingForPlayerInput_uValue_str);
-          started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_7, self, false, last, true);
+          started = MenuTopicManager_Initialize(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, self, false, last, true);
         }
       }
       if (abFlag && started) {
@@ -311,11 +311,11 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
           DialogueMenuUtils_CloseMenu();
           if (!greeting) {
             TESTopicInfo *candidate =
-                BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 7, 118, self, pPlayer_2, 0, 0, 0);
-            greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 7, 88, self, pPlayer_2, 0, 0, 0);
+                BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 118, self, pPlayer_2, 0, 0, 0);
+            greeting = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 88, self, pPlayer_2, 0, 0, 0);
             if (candidate) {
               TESTopicInfo *response =
-                  BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 7, 118, pPlayer_2, self, 0, 0, 0);
+                  BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 118, pPlayer_2, self, 0, 0, 0);
               if (!response || response->pParentTopic->pOwnerQuest->ucPriority <=
                                    candidate->pParentTopic->pOwnerQuest->ucPriority)
                 greeting = candidate;

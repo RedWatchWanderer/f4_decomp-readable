@@ -16,13 +16,13 @@ class ProcessLists {
   public:
     void StopCombatandAlarmonActor(Actor *apActor, bool bNotAlarm);
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 struct PrisonGuardOwner {
     char dialogueState[0x14];
     RefHandle hRef;
 };
-extern PrisonGuardOwner *BSTSingletonSDMBase_pinstanceS_7;
+extern PrisonGuardOwner *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 class PlayerCharacter : public Actor {
   public:
@@ -188,7 +188,7 @@ void PlayerCharacter::GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool
     if (Actor_IsOnMount(this))
         Actor_Dismount(this, INTERACTION_EXIT_2);
     Actor_StopInteractingQuick(this, true, true, true);
-    BSTSingletonSDMBase_pinstanceS_15->StopCombatandAlarmonActor(pPlayer_2, false);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->StopCombatandAlarmonActor(pPlayer_2, false);
 
     pCurrentPrisonFaction = apFaction;
     const bool removeTrespassPackage = HasActorFlag(12);
@@ -204,7 +204,7 @@ void PlayerCharacter::GoToPrison(TESFaction *apFaction, bool abRemoveItems, bool
     JailStoryEvent jailevent;
     {
         NiPointer<TESObjectREFR> guard;
-        RefHandle speaker = BSTSingletonSDMBase_pinstanceS_7->hRef;
+        RefHandle speaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hRef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(speaker, guard);
         unsigned bounty = GetCrimeGoldValue(apFaction);
         TESObjectREFR *speakerRef = guard;

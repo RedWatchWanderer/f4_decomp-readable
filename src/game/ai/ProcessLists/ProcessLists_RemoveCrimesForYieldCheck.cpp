@@ -250,7 +250,7 @@ public:
     BSSimpleList<Crime*>* GlobalCrimeListArray[7];
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
@@ -273,7 +273,7 @@ BSSimpleList<Crime*>* ProcessLists::RemoveCrimesForYieldCheck(float afTime)
             if (pVictim)
             {
                 TESFaction* pFaction = pCrime->pFaction;
-                if (pFaction && !BSTSingletonSDMBase_pinstanceS_15->IsEnemyFactionofOtherCrime(pFaction, pCrime))
+                if (pFaction && !BSTSingletonSDMBase_pinstanceS_ProcessLists->IsEnemyFactionofOtherCrime(pFaction, pCrime))
                     pFaction->SetPCAnEnemy(false, false);
                 BSSimpleList<Crime*>* pPlayerCrimes = pVictim->spExtraList.pPtr->GetPlayerCrimeList();
                 if (pPlayerCrimes)

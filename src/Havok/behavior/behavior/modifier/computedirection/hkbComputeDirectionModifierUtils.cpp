@@ -25,10 +25,10 @@ extern const __m128 coeff0_hkbComputeDirectionModifierUtils;   // coeff0
 
 namespace hkMath
 {
-    __m128 quadAsin_141fca4a0(__m128 xx);
+    __m128 LocalQuadAsin(__m128 xx);
 }
 
-__m128 hkMath::quadAsin_141fca4a0(__m128 xx)
+__m128 hkMath::LocalQuadAsin(__m128 xx)
 {
     __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, xx);
     const __m128 sign = _mm_and_ps(xx, hkMath_hkSse_signMask);

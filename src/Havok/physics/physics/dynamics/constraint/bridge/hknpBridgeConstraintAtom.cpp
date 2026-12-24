@@ -71,35 +71,35 @@ void hknpBridgeConstraintAtom_init(Holder* holder, Target* target, uint8_t flag)
 }   // namespace ns_hknpBridgeConstraintAtom_init
 
 // @f4 0x141f933d0
-namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData_bool {
+namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData {
 struct Holder;
 struct Target;
 
 extern uint64_t hknpMalleableConstraintData_vftable[];
 
-struct ConstraintSub_141f933d0
+struct ConstraintSub
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-struct MalleableConstraint_141f933d0
+struct MalleableConstraint
 {
     uint64_t* vtable;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    ConstraintSub_141f933d0 sub;
+    ConstraintSub sub;
     uint8_t flag;
     float value;
 };
 
 void hkpWrappedConstraintData_ctor_hkpConstraintData(void* self, void* arg2);
-void hknpBridgeConstraintAtom_ctor(ConstraintSub_141f933d0* sub);
+void hknpBridgeConstraintAtom_ctor(ConstraintSub* sub);
 void hknpBridgeConstraintAtom_init(Holder*, Target*, uint8_t);
 
-MalleableConstraint_141f933d0* hknpMalleableConstraintData_ctor_hkpConstraintData_bool(MalleableConstraint_141f933d0* self, void* arg2, bool flag)
+MalleableConstraint* hknpMalleableConstraintData_ctor_hkpConstraintData(MalleableConstraint* self, void* arg2, bool flag)
 {
     bool savedFlag = flag;
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, arg2);
@@ -110,7 +110,7 @@ MalleableConstraint_141f933d0* hknpMalleableConstraintData_ctor_hkpConstraintDat
     hknpBridgeConstraintAtom_init(reinterpret_cast<Holder*>(&self->sub), reinterpret_cast<Target*>(self), savedFlag);
     return self;
 }
-}   // namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData_bool
+}   // namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData
 
 // @f4 0x141f93490
 namespace ns_hknpMalleableConstraintData_dtor {

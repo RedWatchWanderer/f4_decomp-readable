@@ -30,7 +30,7 @@ Obj* hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(Obj* s
 }   // namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141f730e0
-namespace ns_hkpLinearClearanceConstraintData_ctor_void {
+namespace ns_hkpLinearClearanceConstraintData_ctor {
 // Havok 2013/2014 constraint atom layouts.
 struct hkVector4f
 {
@@ -174,11 +174,11 @@ struct hkpLinearClearanceConstraintData : hkpConstraintData
 
     Atoms m_atoms;
 
-    hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData_ctor_void();
+    hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData_ctor();
 };
 
 // hkpLinearClearanceConstraintData::hkpLinearClearanceConstraintData  // src: PDB 1.10.155
-hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData::hkpLinearClearanceConstraintData_ctor_void()
+hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData::hkpLinearClearanceConstraintData_ctor()
 {
     m_memSizeAndRefCount = 0xffff0001;
     __vftable = hkpLinearClearanceConstraintData_vftable;
@@ -236,7 +236,7 @@ hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData::hkpLinearCle
 
     return this;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_ctor_void
+}   // namespace ns_hkpLinearClearanceConstraintData_ctor
 
 // @f4 0x141f73260
 namespace ns_hkpLinearClearanceConstraintData_dtor {
@@ -638,7 +638,7 @@ void hkpLinearClearanceConstraintData_getRuntimeInfo(void* apArg1, void* apArg2,
 }   // namespace ns_hkpLinearClearanceConstraintData_getRuntimeInfo
 
 // @f4 0x141f73900
-namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_void {
+namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor {
 // The numbers registered on the object: a kind word and a table of small
 // 0x10-byte parameter slots.  The slots are volatile: each one is published as
 // it is written and read back without further synchronisation.
@@ -671,7 +671,7 @@ struct InitTarget {
 };
 
 // Initialises the object's parameter table and returns it.  src: reasoned name
-InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor_void(InitTarget* self)
+InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor(InitTarget* self)
 {
     self->kind = 2;
     self->rangeValue = 0xb;
@@ -692,7 +692,7 @@ InitTarget* hkpLinearClearanceConstraintData_Atoms_ctor_void(InitTarget* self)
     self->slot108Value = 9;
     return self;
 }
-}   // namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor_void
+}   // namespace ns_hkpLinearClearanceConstraintData_Atoms_ctor
 
 // @f4 0x141f73990
 namespace ns_hkpLinearClearanceConstraintData_Atoms_getAtoms {

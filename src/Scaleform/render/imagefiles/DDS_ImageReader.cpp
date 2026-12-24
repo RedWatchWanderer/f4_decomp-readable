@@ -1,6 +1,8 @@
 // Functions of Scaleform/render/imagefiles/DDS_ImageReader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <windows.h>
+#include <intrin.h>
+#include "BSTArray.h"
 
 // @f4 0x1424204e0
 namespace ns_Scaleform_Render_FileHeaderReader_4_ctor {
@@ -86,8 +88,8 @@ State* Scaleform_Render_DDS_DDSFileImageSource_ctor(State* object, void* arg1, v
 }   // namespace ns_Scaleform_Render_DDS_DDSFileImageSource_ctor
 
 // @f4 0x142420650
-namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_DDS_ImageReader {
-void operator_delete_void(void *object);
+namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_DDS {
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_ImageFileHandler_vftable;
 
@@ -96,14 +98,14 @@ struct UnkObject {
 };
 
 // Releases the object when the delete flag is set.
-UnkObject *Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_DDS_ImageReader(UnkObject *object, unsigned char flags)
+UnkObject *Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_DDS(UnkObject *object, unsigned char flags)
 {
     object->vftable = &Scaleform_Render_ImageFileHandler_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
-}   // namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_DDS_ImageReader
+}   // namespace ns_Scaleform_Render_ImageFileReader_Mixin_scalar_deleting_dtor_DDS
 
 // @f4 0x142420680
 namespace ns_Scaleform_Render_DDS_DDSFileImageSource_scalar_deleting_dtor {
@@ -478,3 +480,28 @@ Scaleform::Render::ImageSource* Scaleform::Render::DDS::FileReader::ReadImageSou
     return source;
 }
 }   // namespace ns_Scaleform_Render_DDS_FileReader_ReadImageSource
+
+// @f4 0x142b37e10
+namespace ns_init_Scaleform_Render_DDS_FileReader_Instance {
+void atexit_Scaleform_Render_DDS_FileReader_Instance();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_Scaleform_Render_DDS_FileReader_Instance()
+{
+    atexit_atonexit(atexit_Scaleform_Render_DDS_FileReader_Instance);
+}
+}   // namespace ns_init_Scaleform_Render_DDS_FileReader_Instance
+
+// @f4 0x142c01ba0
+namespace ns_atexit_Scaleform_Render_DDS_FileReader_Instance {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char Scaleform_Render_ImageFileHandler_vftable;
+extern void* Scaleform_Render_DDS_FileReader_Instance;
+
+void atexit_Scaleform_Render_DDS_FileReader_Instance()
+{
+    Scaleform_Render_DDS_FileReader_Instance = &Scaleform_Render_ImageFileHandler_vftable;
+}
+}   // namespace ns_atexit_Scaleform_Render_DDS_FileReader_Instance

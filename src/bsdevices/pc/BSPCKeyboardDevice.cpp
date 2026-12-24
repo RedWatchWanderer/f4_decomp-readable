@@ -195,11 +195,11 @@ done:
 
 // @f4 0x141b2f360
 namespace ns_BSPCKeyboardDevice_ProcessWinPCCharInput {
-extern void* BSTSingletonSDMBase_pinstanceS_120;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 void BSInputEventQueue_AddCharEvent(void*);
 
 void BSPCKeyboardDevice_ProcessWinPCCharInput()
 {
-    BSInputEventQueue_AddCharEvent(BSTSingletonSDMBase_pinstanceS_120);
+    BSInputEventQueue_AddCharEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue);
 }
 }   // namespace ns_BSPCKeyboardDevice_ProcessWinPCCharInput

@@ -17,10 +17,10 @@ struct IFadeDoneCallback
 };
 
 extern char FaderData_vftable[];
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 extern "C" Object2* MemoryManager_Allocate(void*, int, int, int);
-void UIMessage_ctor_void(void*);
+void UIMessage_ctor(void*);
 const BSFixedString& InterfaceStrings_QFaderMenu();
 
 struct FaderData
@@ -42,7 +42,7 @@ struct FaderData
 
     __forceinline FaderData* Initialize()
     {
-        UIMessage_ctor_void(this);
+        UIMessage_ctor(this);
         auto t1 = (void**)this;
         (t1)[0] = (void*)&FaderData_vftable;
         callback = 0;
@@ -129,7 +129,7 @@ void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
         (&data->useMinSeconds)[0] = true;
     }
 
-    UIMessageQueue* __restrict queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* __restrict queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& menu = InterfaceStrings_QFaderMenu();
     UIMessageQueue_AddMessage_FaderData(queue, menu, 1, pdata);
 }

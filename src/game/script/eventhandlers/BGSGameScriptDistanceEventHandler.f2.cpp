@@ -50,7 +50,7 @@ private:
 }
 
 extern float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR const* aSelf, TESObjectREFR const* aRef, bool aAllowDisabled, bool aIgnoreSpace, bool aUse3D);
-extern void std_Func_class_operator_call_BGSGameScriptDistanceEventHandler(BSTThreadScrapFunction<void (BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const&, TESObjectREFR*, TESObjectREFR*, float, GameScript::Internal::DistanceEventData::EventType)> const* aFunctor, BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const& aObject, TESObjectREFR* aObj1, TESObjectREFR* aObj2, float aDistance, GameScript::Internal::DistanceEventData::EventType aEventType);
+extern void std_Func_class_operator_call_DistanceEventData(BSTThreadScrapFunction<void (BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const&, TESObjectREFR*, TESObjectREFR*, float, GameScript::Internal::DistanceEventData::EventType)> const* aFunctor, BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const& aObject, TESObjectREFR* aObj1, TESObjectREFR* aObj2, float aDistance, GameScript::Internal::DistanceEventData::EventType aEventType);
 
 // src: PC_PDB_2019 0x14147b410
 bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePolicy const& aHandlePolicy, BSTThreadScrapFunction<void (BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount> const&, TESObjectREFR*, TESObjectREFR*, float, EventType)> const& aSendEventFunctor) const
@@ -72,7 +72,7 @@ bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePoli
 
     if ((eEventType == kEventType_LessThan && fCurDistanceSq != FLT_MAX && fCurDistanceSq <= fDistanceSq) ||
         (eEventType == kEventType_GreaterThan && (fCurDistanceSq == FLT_MAX || fCurDistanceSq >= fDistanceSq))) {
-        std_Func_class_operator_call_BGSGameScriptDistanceEventHandler(&aSendEventFunctor, pObject, pobj1Refr, pobj2Refr, sqrtf(fCurDistanceSq), eEventType);
+        std_Func_class_operator_call_DistanceEventData(&aSendEventFunctor, pObject, pobj1Refr, pobj2Refr, sqrtf(fCurDistanceSq), eEventType);
         return true;
     }
     return false;
@@ -81,11 +81,11 @@ bool GameScript::Internal::DistanceEventData::Update(BSScript::IObjectHandlePoli
 
 // @f4 0x14147b960
 namespace ns_GameScript_Internal_DistanceEventData_ConvertToLogMessage {
-extern const unsigned char string_2[];
-extern const char string_1077[];
-extern const char string_1338[];
-extern const char string_1339[];
-extern const char string_1340[];
+extern const unsigned char str_empty[];
+extern const char str_nullptr[];
+extern const char str_less_than[];
+extern const char str_greater_than[];
+extern const char str_s_Source_s_Target_s_Distance_s_f_units[];
 
 class BSFixedString {  // src: PDB 1.10.155
 public:
@@ -161,7 +161,7 @@ void GameScript::Internal::DistanceEventData::ConvertToLogMessage(
     if (pPtr != nullptr)
         BSScript_Object_CastToString(pPtr, sobjectName, 0x400, false);
     else
-        strcpy_s(sobjectName, 0x400, string_1077);
+        strcpy_s(sobjectName, 0x400, str_nullptr);
 
     BSFixedString sobjString1;
     BSFixedString sobjString2;
@@ -177,12 +177,12 @@ void GameScript::Internal::DistanceEventData::ConvertToLogMessage(
 
     const char* v8 = sobjString2.QString();
     const char* v9 = sobjString1.QString();
-    const char* v10 = (this->eEventType == 0) ? string_1338 : string_1339;
+    const char* v10 = (this->eEventType == 0) ? str_less_than : str_greater_than;
 
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&smessageBuffer, string_1340, sobjectName, v9, v8, v10,
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&smessageBuffer, str_s_Source_s_Target_s_Distance_s_f_units, sobjectName, v9, v8, v10,
                   (double)fDistV);
 
-    arsMessage = (smessageBuffer.pString != nullptr) ? smessageBuffer.pString : (const char*)string_2;
+    arsMessage = (smessageBuffer.pString != nullptr) ? smessageBuffer.pString : (const char*)str_empty;
     smessageBuffer.pString = nullptr;
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_ConvertToLogMessage

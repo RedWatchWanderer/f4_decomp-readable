@@ -42,7 +42,7 @@ struct TargetStruct
     void* unk100;
 };
 
-extern "C" TargetStruct* png_set_longjmp_fn_2(TargetStruct* self, void* val, uint64_t r8)
+extern "C" TargetStruct* png_set_longjmp_fn(TargetStruct* self, void* val, uint64_t r8)
 {
     if (self != nullptr)
     {
@@ -61,20 +61,20 @@ extern "C" TargetStruct* png_set_longjmp_fn_2(TargetStruct* self, void* val, uin
 namespace ns_png_default_warning {
 extern "C" void* iob_func();
 extern "C" int fprintf_2(void* stream, const char* format, ...);
-extern "C" char string_35;
+extern "C" char str_empty_12;
 
-extern "C" int png_default_warning_2(const char* msg)
+extern "C" int png_default_warning(const char* msg)
 {
     void* stream = iob_func();
     fprintf_2(static_cast<char*>(stream) + 0x60, "libpng warning: %s", msg);
     void* stream2 = iob_func();
-    return fprintf_2(static_cast<char*>(stream2) + 0x60, &string_35);
+    return fprintf_2(static_cast<char*>(stream2) + 0x60, &str_empty_12);
 }
 }   // namespace ns_png_default_warning
 
 // @f4 0x14245f8b0
 namespace ns_png_set_error_fn {
-void png_set_error_fn_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void png_set_error_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg1 == 0)) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x118) = arg2;
@@ -106,7 +106,7 @@ namespace ns_png_warning {
 extern "C" void* __iob_func(void);
 extern "C" int fprintf(void* stream, const char* format, ...);
 
-extern const char string_35[];
+extern const char str_empty_12[];
 
 struct WarningContext
 {
@@ -114,7 +114,7 @@ struct WarningContext
     void (*unk110)(WarningContext*, const char*);
 };
 
-void png_warning_2(WarningContext* context, const char* message)
+void png_warning(WarningContext* context, const char* message)
 {
     int offset = 0;
     const char* original = message;
@@ -143,7 +143,7 @@ void png_warning_2(WarningContext* context, const char* message)
 
     const char* adjusted = original + offset;
     fprintf((uint8_t*)__iob_func() + 0x60, "libpng warning: %s", adjusted);
-    fprintf((uint8_t*)__iob_func() + 0x60, string_35);
+    fprintf((uint8_t*)__iob_func() + 0x60, str_empty_12);
 }
 }   // namespace ns_png_warning
 
@@ -163,10 +163,10 @@ struct png_struct
     void (*longjmp_fn)(png_struct*, int);   // 0x100
 };
 
-extern const char string_2661[];   // libpng error format string (the literal does not bind by content)
+extern const char str_libpng_error_s[];   // libpng error format string (the literal does not bind by content)
 void png_default_error(png_struct* png_ptr, const char* error_message)
 {
-    fprintf(&__iob_func()[2], string_2661, error_message ? error_message : "undefined");
+    fprintf(&__iob_func()[2], str_libpng_error_s, error_message ? error_message : "undefined");
     fprintf(&__iob_func()[2], "\n");
     if (png_ptr && png_ptr->longjmp_fn)
         png_ptr->longjmp_fn(png_ptr, 1);
@@ -181,18 +181,18 @@ struct Object {
     uint32_t flags;
 };
 
-void png_warning_2(Object*);
-__declspec(noreturn) void png_error_2(Object*);
+void png_warning(Object*);
+__declspec(noreturn) void png_error(Object*);
 
 void png_benign_error_2(Object* obj)
 {
     if ((obj->flags & 0x800000) != 0)
     {
-        png_warning_2(obj);
+        png_warning(obj);
     }
     else
     {
-        png_error_2(obj);
+        png_error(obj);
     }
 }
 }   // namespace ns_png_benign_error
@@ -200,8 +200,8 @@ void png_benign_error_2(Object* obj)
 // @f4 0x14245fd30
 namespace ns_png_chunk_benign_error {
 struct png_chunk_benign_error_2_Object;
-void png_chunk_warning_2(png_chunk_benign_error_2_Object* object);
-__declspec(noreturn) void png_chunk_error_2();
+void png_chunk_warning(png_chunk_benign_error_2_Object* object);
+__declspec(noreturn) void png_chunk_error();
 
 // Reasoned: proceeds when flag 0x800000 (0x158) is set; otherwise a fatal error.
 struct png_chunk_benign_error_2_Object
@@ -215,8 +215,8 @@ struct png_chunk_benign_error_2_Object
 void png_chunk_benign_error_2_Object::png_chunk_benign_error_2()
 {
     if (flags & 0x800000)
-        png_chunk_warning_2(this);
+        png_chunk_warning(this);
     else
-        png_chunk_error_2();
+        png_chunk_error();
 }
 }   // namespace ns_png_chunk_benign_error

@@ -218,7 +218,7 @@ bool BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMu
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_IsEqual
 
 // @f4 0x141ce5460
-namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char_BSMasterParticleSystem_u_short {
+namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char {
 struct Object;
 
 struct Object
@@ -232,7 +232,7 @@ struct Object
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 void NiPSysEmitterCtlr_ctor_char();
 
-Object* BSPSysMultiTargetEmitterCtlr_ctor_char_BSMasterParticleSystem_u_short(Object* apThis, void*, unsigned __int64 auiArg2, unsigned short auiArg3)
+Object* BSPSysMultiTargetEmitterCtlr_ctor_char(Object* apThis, void*, unsigned __int64 auiArg2, unsigned short auiArg3)
 {
 	NiPSysEmitterCtlr_ctor_char();
 	apThis->u80 = auiArg2;
@@ -240,7 +240,7 @@ Object* BSPSysMultiTargetEmitterCtlr_ctor_char_BSMasterParticleSystem_u_short(Ob
 	apThis->u88 = (unsigned short)((unsigned short)auiArg3);
 	return apThis;
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char_BSMasterParticleSystem_u_short
+}   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char
 
 // @f4 0x141ce54b0
 namespace ns_BSPSysMultiTargetEmitterCtlr_dtor {
@@ -480,7 +480,7 @@ void BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess& kCloning)
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ProcessClone
 
 // @f4 0x141ce5800
-namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_void {
+namespace ns_BSPSysMultiTargetEmitterCtlr_ctor {
 struct Object
 {
 	void** pVtable;
@@ -489,17 +489,17 @@ struct Object
 	unsigned short u88;
 };
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
-void NiPSysEmitterCtlr_ctor_void(Object* apThis);
+void NiPSysEmitterCtlr_ctor(Object* apThis);
 
-Object* BSPSysMultiTargetEmitterCtlr_ctor_void(Object* apThis)
+Object* BSPSysMultiTargetEmitterCtlr_ctor(Object* apThis)
 {
-	NiPSysEmitterCtlr_ctor_void(apThis);
+	NiPSysEmitterCtlr_ctor(apThis);
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
 	apThis->u80 = 0;
 	apThis->u88 = 0;
 	return apThis;
 }
-}   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_void
+}   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor
 
 // @f4 0x141ce5af0
 namespace ns_CreateNS_BSPSysMultiTargetEmitterCtlr_Create {

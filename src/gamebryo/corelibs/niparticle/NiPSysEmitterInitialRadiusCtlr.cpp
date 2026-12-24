@@ -7,11 +7,11 @@ namespace ns_NiPSysEmitterInitialRadiusCtlr_CreateClone {
 // NiPSysEmitterInitialRadiusCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -23,8 +23,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysEmitterInitialRadiusCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysEmitterInitialRadiusCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysEmitterInitialRadiusCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -42,7 +42,7 @@ NiObject* NiPSysEmitterInitialRadiusCtlr_CreateClone(NiPSysEmitterInitialRadiusC
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterInitialRadiusCtlr), 0, false);
 	NiPSysEmitterInitialRadiusCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysEmitterInitialRadiusCtlr*)memory;
 		clone->vtbl = &NiPSysEmitterInitialRadiusCtlr_vftable;
 	} else
@@ -123,18 +123,18 @@ DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self)
 }   // namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor_char
 
 // @f4 0x141c70bf0
-namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor_void {
+namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_void(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor(DispatchObject* self)
 {
-    NiPSysModifierFloatCtlr_ctor_void(self);
+    NiPSysModifierFloatCtlr_ctor(self);
     self->dispatch = NiPSysEmitterInitialRadiusCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor_void
+}   // namespace ns_NiPSysEmitterInitialRadiusCtlr_ctor
 
 // @f4 0x141c70c20
 namespace ns_NiPSysEmitterInitialRadiusCtlr_InterpTargetIsCorrectType {

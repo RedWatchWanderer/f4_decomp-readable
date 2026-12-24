@@ -6,7 +6,7 @@
 #include <emmintrin.h>
 
 // @f4 0x14192d150
-namespace ns_hkpStiffSpringConstraintData_ctor_void {
+namespace ns_hkpStiffSpringConstraintData_ctor {
 // addr: 0x14192d150
 // src: RTTI hkpStiffSpringConstraintData, constructor; atom layout reasoned from the stored atom type ids
 
@@ -94,9 +94,9 @@ struct hkpStiffSpringConstraintBase : public hkpConstraintData
     hkpStiffSpringConstraintBase() { vftable = hkpStiffSpringConstraintData_vftable; }
 };
 
-struct hkpStiffSpringConstraintData_14192d150 : public hkpStiffSpringConstraintBase
+struct LocalHkpStiffSpringConstraintData : public hkpStiffSpringConstraintBase
 {
-    hkpStiffSpringConstraintData_14192d150()
+    LocalHkpStiffSpringConstraintData()
     {
         m_atoms.m_pivots.m_translationA.setZero();
         m_atoms.m_pivots.m_translationB.setZero();
@@ -105,17 +105,17 @@ struct hkpStiffSpringConstraintData_14192d150 : public hkpStiffSpringConstraintB
         m_atoms.m_spring.m_maxLength = 0.0f;
     }
 
-    hkpStiffSpringConstraintData_14192d150* hkpStiffSpringConstraintData_ctor_void();
+    LocalHkpStiffSpringConstraintData* hkpStiffSpringConstraintData_ctor();
 
     Atoms m_atoms;       // 20
 };
 
-hkpStiffSpringConstraintData_14192d150* hkpStiffSpringConstraintData_14192d150::hkpStiffSpringConstraintData_ctor_void()
+LocalHkpStiffSpringConstraintData* LocalHkpStiffSpringConstraintData::hkpStiffSpringConstraintData_ctor()
 {
-    this->hkpStiffSpringConstraintData_14192d150::hkpStiffSpringConstraintData_14192d150();
+    this->LocalHkpStiffSpringConstraintData::LocalHkpStiffSpringConstraintData();
     return this;
 }
-}   // namespace ns_hkpStiffSpringConstraintData_ctor_void
+}   // namespace ns_hkpStiffSpringConstraintData_ctor
 
 // @f4 0x14192d1f0
 namespace ns_hkpStiffSpringConstraintData_getType {

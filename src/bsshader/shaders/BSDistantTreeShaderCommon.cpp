@@ -4,7 +4,7 @@
 
 // @f4 0x1428df9d0
 namespace ns_BSDistantTreeShaderTechniques_GetString {
-extern const char string_3591[];
+extern const char str_Add_your_constant_to_BSDistantTreeShader[];
 
 // The name of slot index (0 "DistantTreeBlock", 1 "Depth").
 const char* BSDistantTreeShaderTechniques_GetString(uint32_t index)
@@ -15,13 +15,13 @@ const char* BSDistantTreeShaderTechniques_GetString(uint32_t index)
     case 1:
         return "Depth";
     }
-    return string_3591;
+    return str_Add_your_constant_to_BSDistantTreeShader;
 }
 }   // namespace ns_BSDistantTreeShaderTechniques_GetString
 
 // @f4 0x1428dfa00
 namespace ns_BSDistantTreeShaderVertexConstants_GetString {
-extern const char string_3592[];
+extern const char str_Add_your_constant_to_BSDistantTreeShader_2[];
 
 const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t index)
 {
@@ -35,7 +35,7 @@ const char* BSDistantTreeShaderVertexConstants_GetString(uint32_t index)
     case 5: return "DiffuseDir";
     case 6: return "IndexScale";
     }
-    return string_3592;
+    return str_Add_your_constant_to_BSDistantTreeShader_2;
 }
 }   // namespace ns_BSDistantTreeShaderVertexConstants_GetString
 
@@ -64,7 +64,7 @@ int BSDistantTreeShaderVertexConstants_GetSize(uint32_t type)
 
 // @f4 0x1428dfad0
 namespace ns_BSDistantTreeShaderPixelConstants_GetString {
-extern const char string_3593[];
+extern const char str_Add_your_constant_to_BSDistantTreeShader_3[];
 
 // The name of constant index (0 "DiffuseColor", 1 "AmbientColor").
 const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t index)
@@ -75,7 +75,7 @@ const char* BSDistantTreeShaderPixelConstants_GetString(uint32_t index)
     case 1:
         return "AmbientColor";
     }
-    return string_3593;
+    return str_Add_your_constant_to_BSDistantTreeShader_3;
 }
 }   // namespace ns_BSDistantTreeShaderPixelConstants_GetString
 

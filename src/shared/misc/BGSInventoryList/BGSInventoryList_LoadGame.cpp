@@ -217,7 +217,7 @@ static inline BGSInventoryItem& ItemAt(ItemArray& items, unsigned int i)
 }
 
 // Array insertion passes a copy of the stack by value.
-extern unsigned int BSTArray_Add_TESBoundObject_BGSInventoryItem_Stack_BGSInventoryList(ItemArray* self, TESBoundObject* object, BGSInventoryItem::Stack stack);
+extern unsigned int BSTArray_Add_BGSInventoryList(ItemArray* self, TESBoundObject* object, BGSInventoryItem::Stack stack);
 
 extern ObjectRefHandle hPlayer_2;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
@@ -297,7 +297,7 @@ __forceinline void BGSInventoryList::AddItem_PostLock(TESBoundObject* apObject, 
     }
     if (!bDone) {
         BSCriticalSectionLock lock(BGSInventoryItem_InventoryCS);
-        const unsigned int uiIndex = BSTArray_Add_TESBoundObject_BGSInventoryItem_Stack_BGSInventoryList(&DataA, apObject, arStack);
+        const unsigned int uiIndex = BSTArray_Add_BGSInventoryList(&DataA, apObject, arStack);
         if (apNewCount && uiIndex < DataA.size) {
             *apNewCount = ItemAt(DataA, uiIndex).SumStackCounts();
         }

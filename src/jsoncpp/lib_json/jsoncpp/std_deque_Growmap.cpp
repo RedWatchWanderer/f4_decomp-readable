@@ -3,7 +3,7 @@
 #include <deque>
 
 void* operator_new(size_t size);
-void operator_delete_void(void* memory);
+void operator_delete_BGSAIWorldLocation(void* memory);
 
 struct DequeElement {
     uint64_t field_00;
@@ -23,7 +23,7 @@ inline void* operator new(size_t size)
 
 inline void operator delete(void* memory)
 {
-    operator_delete_void(memory);
+    operator_delete_BGSAIWorldLocation(memory);
 }
 
 // src: string in the executable ("deque<T> too long")

@@ -142,8 +142,8 @@ struct CollisionGroups {
     }
 };
 
-extern CollisionGroups* BSTSingletonSDMBase_pinstanceS_53;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern CollisionGroups* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern float real_3f800000;
 extern float fMineAgeMax_uValue_str;
@@ -161,7 +161,7 @@ void Projectile_UpdateInInventory(GrenadeProjectile*);
 void TESObjectREFR_SetLocationOnReference(GrenadeProjectile*, const NiPoint3&);
 Explosion* Projectile_CheckExplosion(GrenadeProjectile*, float);
 MagicCaster* Projectile_DetermineMagicCaster(const GrenadeProjectile*);
-void MagicCaster_FindTargets_Explosion_Projectile(MagicCaster*, Explosion*, GrenadeProjectile*);
+void MagicCaster_FindTargets_Explosion(MagicCaster*, Explosion*, GrenadeProjectile*);
 
 struct WorldLock {
     enum Mode { kRead, kWrite, kSkipped };
@@ -203,7 +203,7 @@ void GrenadeProjectile::UpdateImpl(float delta)
         bhkWorld* world = parentCell ? TESObjectCELL_GetbhkWorld(parentCell) : 0;
         WorldLock lock;
         lock.Enter(world, WorldLock::kWrite);
-        unsigned group = BSTSingletonSDMBase_pinstanceS_53->NextGroup();
+        unsigned group = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->NextGroup();
         NiAVObject* root = dispatch->Get3D(this);
         bhkWorld_SetCollisionGroup(root, group, true, false);
         collisionGroupReset = true;
@@ -213,7 +213,7 @@ void GrenadeProjectile::UpdateImpl(float delta)
     float lifetime = Projectile_GetProjectileBase(this)->temporaryLifetime != 0.0f
         ? Projectile_GetProjectileBase(this)->temporaryLifetime
         : dispatch->IsPersistent(this) ? fMineAgeMax_uValue_str : fGrenadeAgeMax_uValue_str;
-    if (lifetime != 0.0f && lifetime < elapsedTime && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, formId))
+    if (lifetime != 0.0f && lifetime < elapsedTime && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, formId))
         Projectile_Kill(this);
 
     if (FollowsTarget() && target.IsSet()) {
@@ -230,7 +230,7 @@ void GrenadeProjectile::UpdateImpl(float delta)
     if (explosion) {
         MagicCaster* caster = Projectile_DetermineMagicCaster(this);
         if (caster)
-            MagicCaster_FindTargets_Explosion_Projectile(caster, explosion, this);
+            MagicCaster_FindTargets_Explosion(caster, explosion, this);
     }
 }
 }   // namespace ns_GrenadeProjectile_UpdateImpl

@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x1407a6390
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderOptimalLocation {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation {
 class PathingRequestOptimalLocation;
 class PathBuilderOptimalLocation
 {
@@ -15,10 +15,10 @@ public:
     class PathBuilderOptimalLocationPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestOptimalLocation, PathBuilderOptimalLocation::PathBuilderOptimalLocationPath>)
 template <class Request, class Builder>
@@ -37,22 +37,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestOptimalLocation, PathBuilderOptimalLocation::PathBuilderOptimalLocationPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderOptimalLocation
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation
 
 // @f4 0x1407a64c0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderOptimalLocation {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestOptimalLocation {
 // Deleting destructor of the auto-registering path builder factory for optimal-location pathing requests: resets the
 // object to the base factory and frees it when asked to.
 
@@ -97,7 +97,7 @@ public:
 template AutoRegisterPathBuilderFactory<PathingRequestOptimalLocation,
                                        PathBuilderOptimalLocation::PathBuilderOptimalLocationPath>::
 	AutoRegisterPathBuilderFactory();
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderOptimalLocation
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestOptimalLocation
 
 // @f4 0x142a66ef0
 namespace ns_init_DEG_15_PathBuilderOptimalLocation {
@@ -126,13 +126,13 @@ void init_DEG_1_PathBuilderOptimalLocation()
 namespace ns_init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath {
 extern char PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath;
 int PathingRequestOptimalLocation_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderOptimalLocation(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation(void* apThis, int aiValue);
 void atexit_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderOptimalLocation(&PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath, PathingRequestOptimalLocation_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation(&PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath, PathingRequestOptimalLocation_GetClassType());
 	atexit_atonexit(atexit_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath);
 }
 }   // namespace ns_init_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath

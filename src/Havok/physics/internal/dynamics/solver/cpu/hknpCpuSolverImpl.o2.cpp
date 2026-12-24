@@ -15,7 +15,7 @@ namespace ns_hknpStepConstraintJacobianProcess {
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 class hkMonitorStream {
   public:
     struct Command {
@@ -251,8 +251,8 @@ void hknpStepConstraintJacobianProcess(const hknpSimulationThreadContext &tl, in
         } while (range);
     }
     tl.endCommands(linkIndex);
-    limit = stream.timer(string_92);
-    stream.timer(string_92, limit);
+    limit = stream.timer(str_Et);
+    stream.timer(str_Et, limit);
 }
 }   // namespace ns_hknpStepConstraintJacobianProcess
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

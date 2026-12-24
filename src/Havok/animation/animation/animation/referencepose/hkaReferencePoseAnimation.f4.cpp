@@ -6,7 +6,7 @@
 
 // @f4 0x1419ae420
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkaReferencePoseAnimation_ctor_hkaSkeleton_int_int {
+namespace ns_hkaReferencePoseAnimation_ctor_hkaSkeleton {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -549,7 +549,7 @@ hkaReferencePoseAnimation::hkaReferencePoseAnimation(const hkaSkeleton& skeleton
         m_numberOfFloatTracks = hkMath::min2(skeleton.m_referenceFloats.getSize(), numFloatTracks);
     }
 }
-}   // namespace ns_hkaReferencePoseAnimation_ctor_hkaSkeleton_int_int
+}   // namespace ns_hkaReferencePoseAnimation_ctor_hkaSkeleton
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1419aec80

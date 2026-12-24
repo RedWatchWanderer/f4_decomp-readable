@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x140d20090
-namespace ns_lambda_3917b636_operator_call_ChainExplosion {
+namespace ns_ChainExplosion_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -20,24 +20,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_ChainExplosion(HandleOwner* owner, void** handle)
+bool ChainExplosion_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ChainExplosion
+}   // namespace ns_ChainExplosion_lambda_3917b636_operator_call
 
 // @f4 0x140d200e0
-namespace ns_lambda_4b841932_operator_call_ChainExplosion {
+namespace ns_ChainExplosion_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -45,32 +45,32 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ChainExplosion(void* context, ManagedObject* const& object)
+bool ChainExplosion_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ChainExplosion
+}   // namespace ns_ChainExplosion_lambda_4b841932_operator_call
 
 // @f4 0x140d204a0
 namespace ns_ChainExplosion_Initialize {
-extern void* BSTSingletonSDMBase_pinstanceS_262;
+extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 void Explosion_Manager_Add(void*, void*);
 
 void ChainExplosion_Initialize(void* apArg1)
 {
-    Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_262, apArg1);
+    Explosion_Manager_Add(BSTSingletonSDMBase_pinstanceS_Explosion, apArg1);
 }
 }   // namespace ns_ChainExplosion_Initialize
 
@@ -113,13 +113,13 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context (form type) of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
 // Saves the thread's form type and sets a new one.  src: reasoned name
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -240,7 +240,7 @@ extern unsigned tls_index;  // _tls_index  // src: PDB 1.10.155
 extern unsigned BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle<21,5>::hNull.iBits  // src: PDB 1.10.155
 
 // Thread-local marker at .tls + 0x9c0: the load state of the form being reverted.  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class BGSLoadFormBuffer;
 
@@ -275,7 +275,7 @@ struct RevertState
 {
     int saved;
 
-    RevertState(int aState) : saved(etMemContextS_2) { etMemContextS_2 = aState; }
+    RevertState(int aState) : saved(etMemContextS) { etMemContextS = aState; }
 };
 
 void Explosion_Revert(ChainExplosion* apThis, BGSLoadFormBuffer* apLoadGameBuffer);  // Explosion::Revert  // src: PDB 1.10.155
@@ -303,7 +303,7 @@ void ChainExplosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     fProjectilePower = 1.0f;
     bWaiting = false;
 
-    etMemContextS_2 = state.saved;
+    etMemContextS = state.saved;
 }
 }   // namespace ns_ChainExplosion_Revert
 
@@ -373,33 +373,33 @@ void ChainExplosion_SetCurrentTarget(ReferenceTracker* tracker, ObjectReference*
 }   // namespace ns_ChainExplosion_SetCurrentTarget
 
 // @f4 0x140d21240
-namespace ns_lambda_c94c8a41_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ChainExplosion_lambda_c94c8a41_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c94c8a41_operator_call(unsigned int* apValue, void** appObject)
+bool ChainExplosion_lambda_c94c8a41_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c94c8a41_operator_call
+}   // namespace ns_ChainExplosion_lambda_c94c8a41_operator_call
 
 // @f4 0x140d212c0
-namespace ns_lambda_41d2a338_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ChainExplosion_lambda_41d2a338_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_41d2a338_operator_call(unsigned int* apValue, void** appObject)
+bool ChainExplosion_lambda_41d2a338_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_41d2a338_operator_call
+}   // namespace ns_ChainExplosion_lambda_41d2a338_operator_call
 
 // @f4 0x140d21350
-namespace ns_lambda_96ff5686_operator_call {
+namespace ns_ChainExplosion_lambda_96ff5686_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -411,27 +411,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_96ff5686_operator_call(void* context, Entry** item)
+bool ChainExplosion_lambda_96ff5686_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_96ff5686_operator_call
+}   // namespace ns_ChainExplosion_lambda_96ff5686_operator_call
 
 // @f4 0x140d213a0
-namespace ns_lambda_96ff5686_helper_func_cdecl {
+namespace ns_ChainExplosion_lambda_96ff5686_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -439,57 +439,57 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96ff5686_helper_func_cdecl(ManagedObject* const& object)
+bool ChainExplosion_lambda_96ff5686_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96ff5686_helper_func_cdecl
+}   // namespace ns_ChainExplosion_lambda_96ff5686_helper_func_cdecl
 
 // @f4 0x140d21420
-namespace ns_lambda_98aadadc_operator_call {
+namespace ns_ChainExplosion_lambda_98aadadc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_98aadadc_operator_call(void*, void** handle)
+bool ChainExplosion_lambda_98aadadc_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_98aadadc_operator_call
+}   // namespace ns_ChainExplosion_lambda_98aadadc_operator_call
 
 // @f4 0x140d21440
-namespace ns_lambda_98aadadc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ChainExplosion_lambda_98aadadc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_98aadadc_helper_func_cdecl(void* apArg)
+bool ChainExplosion_lambda_98aadadc_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_98aadadc_helper_func_cdecl
+}   // namespace ns_ChainExplosion_lambda_98aadadc_helper_func_cdecl
 
 // @f4 0x140d214a0
-namespace ns_Find_ChainExplosion {
+namespace ns_Find_BeamProjectileImpactEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_ChainExplosion(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BeamProjectileImpactEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -498,17 +498,17 @@ int32_t Find_ChainExplosion(BSTPointerArray* array, void* const* key, uint32_t s
     }
     return index;
 }
-}   // namespace ns_Find_ChainExplosion
+}   // namespace ns_Find_BeamProjectileImpactEvent_ArrayEqualFunctor
 
 // @f4 0x140d214f0
-namespace ns_Find_ChainExplosion_2 {
+namespace ns_Find_BSTEventSink_BeamProjectileImpactEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_ChainExplosion_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BeamProjectileImpactEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -518,10 +518,10 @@ int32_t Find_ChainExplosion_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_ChainExplosion_2
+}   // namespace ns_Find_BSTEventSink_BeamProjectileImpactEvent
 
 // @f4 0x140d21540
-namespace ns_IsInArray_ChainExplosion {
+namespace ns_IsInArray_BeamProjectileImpactEvent_ArrayEqualFunctor {
 struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
 
 // BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
@@ -545,10 +545,10 @@ bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& array, BSTEventSin
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_ChainExplosion
+}   // namespace ns_IsInArray_BeamProjectileImpactEvent_ArrayEqualFunctor
 
 // @f4 0x140d215a0
-namespace ns_IsInArray_ChainExplosion_2 {
+namespace ns_IsInArray_BSTEventSink_BeamProjectileImpactEvent {
 struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
 
 // BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
@@ -567,7 +567,7 @@ bool IsInArray(BSTEventSinkBeamProjectileImpactEventPtrArray& array, BSTEventSin
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_ChainExplosion_2
+}   // namespace ns_IsInArray_BSTEventSink_BeamProjectileImpactEvent
 
 // @f4 0x140d21600
 namespace ns_BGSLoadGameBuffer_LoadFormID_Projectile {
@@ -636,30 +636,30 @@ namespace ns_BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5
 // addr: 0x140c5e2b0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
-struct BSHandleRefObject_140c5e2b0 {
+struct LocalBSHandleRefObject {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
     long m_uiRefCount;                          // 0x08
 };
 
-struct Hazard_140c5e2b0 {
+struct LocalHazard {
     char pad00[0x20];
-    BSHandleRefObject_140c5e2b0 handleRefObject; // 0x20
+    LocalBSHandleRefObject handleRefObject; // 0x20
 };
 
-struct BGSSaveGameBuffer_140c5e2b0;
+struct LocalBGSSaveGameBuffer;
 
-__declspec(noalias) bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(uint32_t* handle, Hazard_140c5e2b0** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer_140c5e2b0* buffer, const Hazard_140c5e2b0* form, uint32_t flags) throw();
+__declspec(noalias) bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(uint32_t* handle, LocalHazard** smartPointer) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer_140c5e2b0* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Projectile_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
 {
-    Hazard_140c5e2b0* hazard = 0;
+    LocalHazard* hazard = 0;
     BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_MagicCaster(handle, &hazard);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, hazard, flags);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, hazard, flags);
     if (hazard)
     {
-        BSHandleRefObject_140c5e2b0* ref = &hazard->handleRefObject;
+        LocalBSHandleRefObject* ref = &hazard->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -837,7 +837,7 @@ void* IExplosionFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_IExplosionFactory_scalar_deleting_dtor
 
 // @f4 0x140d21ad0
-namespace ns_BSTArray_Add_BSTEventSink_BeamProjectileImpactEvent {
+namespace ns_BSTArray_Add_BeamProjectileImpactEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -845,7 +845,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BeamProjectileImpactEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BeamProjectileImpactEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -857,10 +857,10 @@ uint32_t BSTArray_Add_BSTEventSink_BeamProjectileImpactEvent(PointerArray* array
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BeamProjectileImpactEvent
+}   // namespace ns_BSTArray_Add_BeamProjectileImpactEvent
 
 // @f4 0x140d21b30
-namespace ns_BSTArray_AddUninitialized_ChainExplosion {
+namespace ns_BSTArray_AddUninitialized_BeamProjectileImpactEvent {
 struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
 
 // BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
@@ -875,7 +875,7 @@ uint32_t BSTEventSinkBeamProjectileImpactEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBeamProjectileImpactEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ChainExplosion
+}   // namespace ns_BSTArray_AddUninitialized_BeamProjectileImpactEvent
 
 // @f4 0x140d21b70
 namespace ns_ConcreteExplosionFactory_ChainExplosion_1_Create {
@@ -1027,7 +1027,7 @@ extern "C" uint32_t* BSPointerHandleManagerInterface_Projectile_HandleManager_Ge
 }   // namespace ns_BSPointerHandleManagerInterface_Projectile_HandleManager_GetHandle
 
 // @f4 0x140d22040
-namespace ns_BSTArray_MoveItems_ChainExplosion {
+namespace ns_BSTArray_MoveItems_BeamProjectileImpactEvent {
 struct BSTEventSinkBeamProjectileImpactEvent;  // BSTEventSink<BeamProjectileImpactEvent>
 
 // BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>
@@ -1040,7 +1040,7 @@ void BSTEventSinkBeamProjectileImpactEventPtrArray::MoveItems(uint32_t destIndex
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBeamProjectileImpactEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_ChainExplosion
+}   // namespace ns_BSTArray_MoveItems_BeamProjectileImpactEvent
 
 // @f4 0x140d220b0
 namespace ns_BSTEventSource_BeamProjectileImpactEvent_RegisterSink {
@@ -1123,8 +1123,8 @@ void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(EventSinkLists* sourc
 }   // namespace ns_BSTEventSource_BeamProjectileImpactEvent_RegisterSink
 
 // @f4 0x140d22260
-namespace ns_BSTArray_RemoveFast_ChainExplosion {
-void BSTArray_RemoveFast_ChainExplosion(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BeamProjectileImpactEvent {
+void BSTArray_RemoveFast_BeamProjectileImpactEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1137,13 +1137,13 @@ void BSTArray_RemoveFast_ChainExplosion(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_ChainExplosion
+}   // namespace ns_BSTArray_RemoveFast_BeamProjectileImpactEvent
 
 // @f4 0x140d22300
 namespace ns_BSTEventSource_BeamProjectileImpactEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_ChainExplosion(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BeamProjectileImpactEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -1228,7 +1228,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ChainExplosion(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BeamProjectileImpactEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -1267,11 +1267,11 @@ void init_DEG_1_ChainExplosion()
 // @f4 0x142a9ec50
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ChainExplosion {
 extern unsigned char EmptyIdentifierSC_ChainExplosion[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ChainExplosion()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ChainExplosion, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ChainExplosion, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ChainExplosion
 
@@ -1383,12 +1383,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

@@ -3,7 +3,7 @@
 #include <string.h>
 
 // @f4 0x142360430
-namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Render_TreeCacheNode {
+namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix3x4 {
 namespace Scaleform {
 namespace Render {
 
@@ -197,7 +197,7 @@ void TreeCacheNode::CalcViewMatrix(Matrix3x4<float>* const model, Matrix4x4<floa
 
 }
 }
-}   // namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Render_TreeCacheNode
+}   // namespace ns_Scaleform_Render_TreeCacheNode_CalcViewMatrix_Matrix3x4
 
 // @f4 0x1423612b0
 namespace ns_Scaleform_Render_TreeCacheNode_GetViewProj {
@@ -1779,7 +1779,7 @@ inline void  TreeCacheNode::addParentToDepthPatternUpdate()
         pRoot->AddToDepthUpdate(GetParent(), Update_Pattern);
 }
 }}
-extern unsigned BundlePatternFrameId_2;   // BundlePatternFrameId
+extern unsigned BundlePatternFrameId;   // BundlePatternFrameId
 namespace Scaleform { namespace Render {
 extern const Matrix2F Scaleform_Render_Matrix2x4_float_Identity;   // Matrix2F::Identity
 extern const Matrix3F Scaleform_Render_Matrix3x4_float_Identity;   // Matrix3F::Identity
@@ -1957,7 +1957,7 @@ void TreeCacheRoot::UpdateTreeData()
         ibundles->UpdateBundleEntry(this, pRenderer2D, ibundles);
         ibundles++;
     }
-    BundlePatternFrameId_2++;
+    BundlePatternFrameId++;
 }
 }}
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_UpdateTreeData
@@ -2024,8 +2024,8 @@ template<class T> class Matrix2x4
 {
 public:
     T M[2][4];
-    void Scaleform_Render_Matrix2x4_float_EncloseTransform_Scaleform_Render_Rect_float_Scaleform_Render_Rect_float(Rect<T>* pr, const Rect<T>& r) const;
-    inline void EncloseTransform(Rect<T>* pr, const Rect<T>& r) const { Scaleform_Render_Matrix2x4_float_EncloseTransform_Scaleform_Render_Rect_float_Scaleform_Render_Rect_float(pr, r); }
+    void Scaleform_Render_Matrix2x4_float_EncloseTransform(Rect<T>* pr, const Rect<T>& r) const;
+    inline void EncloseTransform(Rect<T>* pr, const Rect<T>& r) const { Scaleform_Render_Matrix2x4_float_EncloseTransform(pr, r); }
     inline void SetMatrix(const Matrix3x4<T>& m)
     {
         M[0][0] = m.M[0][0]; M[0][1] = m.M[0][1]; M[0][2] = m.M[0][2]; M[0][3] = m.M[0][3];
@@ -2043,9 +2043,9 @@ template<class T> class Matrix4x4
 {
 public:
     T M[4][4];
-    void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_2(const Matrix4x4& m1, const Matrix3x4<T>& m2);
+    void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4(const Matrix4x4& m1, const Matrix3x4<T>& m2);
     void Scaleform_Render_Matrix4x4_float_EncloseTransformHomogeneous(Rect<T>* pr, const Rect<T>& r) const;
-    inline Matrix4x4(const Matrix4x4& m1, const Matrix3x4<T>& m2) { Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_2(m1, m2); }
+    inline Matrix4x4(const Matrix4x4& m1, const Matrix3x4<T>& m2) { Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix3x4(m1, m2); }
     inline void EncloseTransformHomogeneous(Rect<T>* pr, const Rect<T>& r) const { Scaleform_Render_Matrix4x4_float_EncloseTransformHomogeneous(pr, r); }
 };
 typedef Matrix4x4<float> Matrix4F;

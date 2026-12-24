@@ -73,7 +73,7 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void __fastcall bnet_HttpRequest_SetResponseInfo_11(BNetHandler* self, BNetHttpResponse* resp);
+void __fastcall bnet_HttpRequest_SetResponseInfo_SessionValidateResult(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t __fastcall bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t __fastcall bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool __fastcall bnet_HttpResponse_HasError(BNetHttpResponse* resp);
@@ -99,7 +99,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_11(this, resp);
+    bnet_HttpRequest_SetResponseInfo_SessionValidateResult(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);

@@ -60,8 +60,8 @@ void BSSpinLock::Lock(const char*)
 // src: PC_PDB_2019 0x142735d50 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-extern __declspec(thread) unsigned int etMemContextS_2;
-extern unsigned int BSTScatterTableKernel_deadbeef_413;
+extern __declspec(thread) unsigned int etMemContextS;
+extern unsigned int BSTScatterTableKernel_deadbeef_TargetList;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerator the code passes)
 enum MEM_CONTEXT
@@ -80,11 +80,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (unsigned int)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (unsigned int)memContext;
     }
 
-    void Leave() { etMemContextS_2 = (unsigned int)iOldMemContext; }
+    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
 
     ~AutoMemContext() { Leave(); }
 
@@ -238,7 +238,7 @@ public:
     static void NoOpFunctor(const KeyType& aKey, const ValueType& aValue);
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_413))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_TargetList))
     {
     }
 

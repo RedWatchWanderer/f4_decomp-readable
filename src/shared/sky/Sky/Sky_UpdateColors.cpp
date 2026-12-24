@@ -142,7 +142,7 @@ extern void TESObjectCELL_GetDataFogNearColor(TESObjectCELL *self, NiColor &acol
 extern void TESObjectCELL_GetDataFogFarColor(TESObjectCELL *self, NiColor &acolColor);
 extern void TESObjectCELL_GetDataFogHighNearColor(TESObjectCELL *self, NiColor &acolColor);
 extern void TESObjectCELL_GetDataFogHighFarColor(TESObjectCELL *self, NiColor &acolColor);
-extern void TESObjectCELL_GetDataDirectionalAmbientColors_NiColor_2_NiColor_float(const TESObjectCELL *self, NiColor (*aDAColors)[2], NiColor &arAmbSpecTint,
+extern void TESObjectCELL_GetDataDirectionalAmbientColors_NiColor(const TESObjectCELL *self, NiColor (*aDAColors)[2], NiColor &arAmbSpecTint,
                           float &arFresnel);
 extern void Sky_GetColorsFromTemplate(Sky *self, BGSLightingTemplate *apTemplate, NiColor &arDirColor,
                           NiColor &arAmbientColor, NiColor &arFogColorNear, NiColor &arFogColorFar,
@@ -226,7 +226,7 @@ void Sky::UpdateColors() {
             TESObjectCELL_GetDataFogFarColor(TES::GetSingleton()->GetInteriorCell(), SkyColor[12]);
             TESObjectCELL_GetDataFogHighNearColor(TES::GetSingleton()->GetInteriorCell(), SkyColor[17]);
             TESObjectCELL_GetDataFogHighFarColor(TES::GetSingleton()->GetInteriorCell(), SkyColor[18]);
-            TESObjectCELL_GetDataDirectionalAmbientColors_NiColor_2_NiColor_float(TES::GetSingleton()->GetInteriorCell(), directionalambient, ambientspecular, ffresnel);
+            TESObjectCELL_GetDataDirectionalAmbientColors_NiColor(TES::GetSingleton()->GetInteriorCell(), directionalambient, ambientspecular, ffresnel);
             BSShaderManager_SetDirectionalAmbientColors(directionalambient, ambientspecular, ffresnel);
         } else if (pExtLightingOverride) {
             Sky_GetColorsFromTemplate(this, pExtLightingOverride, SkyColor[4], SkyColor[3], SkyColor[1], SkyColor[12],
@@ -367,7 +367,7 @@ void Sky::UpdateColors() {
                 TESObjectCELL_GetDataFogFarColor(TES::GetSingleton()->GetInteriorCell(), SkyColor[12]);
                 TESObjectCELL_GetDataFogHighNearColor(TES::GetSingleton()->GetInteriorCell(), SkyColor[17]);
                 TESObjectCELL_GetDataFogHighFarColor(TES::GetSingleton()->GetInteriorCell(), SkyColor[18]);
-                TESObjectCELL_GetDataDirectionalAmbientColors_NiColor_2_NiColor_float(TES::GetSingleton()->GetInteriorCell(), directionalambient, ambientspecular,
+                TESObjectCELL_GetDataDirectionalAmbientColors_NiColor(TES::GetSingleton()->GetInteriorCell(), directionalambient, ambientspecular,
                               ffresnel);
             }
             SkyColor[9] = SkyColor[4];

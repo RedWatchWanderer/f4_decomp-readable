@@ -8,14 +8,14 @@
 
 // @f4 0x141bb7450
 namespace ns_BSPointerAllocator_Allocate {
-uint64_t BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_NiTPointerAllocator(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(uint64_t, uint64_t, uint64_t, uint64_t);
 
-extern uint64_t pAlloc_2;
+extern uint64_t pAlloc;
 
 uint64_t BSPointerAllocator_Allocate(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = pAlloc_2;
-    const uint64_t value2 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_NiTPointerAllocator(value1, arg2, arg3, arg4);
+    const uint64_t value1 = pAlloc;
+    const uint64_t value2 = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator(value1, arg2, arg3, arg4);
     *reinterpret_cast<uint64_t*>(value2) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(value2 + 0x10) = static_cast<uint64_t>(0);
@@ -25,13 +25,13 @@ uint64_t BSPointerAllocator_Allocate(uint64_t arg1, uint64_t arg2, uint64_t arg3
 
 // @f4 0x141bb7480
 namespace ns_BSPointerAllocator_Deallocate {
-extern void* pAlloc_2;
+extern void* pAlloc;
 
-void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_NiTPointerAllocator(void* arg);
+void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator(void* arg);
 
 void BSPointerAllocator_Deallocate()
 {
-    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_NiTPointerAllocator(pAlloc_2);
+    BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator(pAlloc);
 }
 }   // namespace ns_BSPointerAllocator_Deallocate
 
@@ -39,10 +39,10 @@ void BSPointerAllocator_Deallocate()
 namespace ns_BSPointerAllocator_SDMInit {
 extern int MemoryManager_Instance_uiinitFence;
 extern int allocInstance_56;
-extern unsigned char BSSmallBlockAllocatorUtil_TLockingUserPool_vftable[];
+extern unsigned char BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* cbuffer_1072;
-extern void* pAlloc_2;
+extern void* pAlloc;
 extern void* allocInstance;
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(void*, void*, int, int);
@@ -55,9 +55,9 @@ void* BSPointerAllocator_SDMInit()
     }
     BSSmallBlockAllocatorUtil_UserPoolBase_ctor(&allocInstance, cbuffer_1072, 0 + 0x18, 0);
     allocInstance_56 = 0;
-    allocInstance = BSSmallBlockAllocatorUtil_TLockingUserPool_vftable;
-    pAlloc_2 = &allocInstance;
-    return BSSmallBlockAllocatorUtil_TLockingUserPool_vftable;
+    allocInstance = BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
+    pAlloc = &allocInstance;
+    return BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
 }
 }   // namespace ns_BSPointerAllocator_SDMInit
 
@@ -69,22 +69,22 @@ public:
     virtual uint64_t Invoke(uint32_t, uint64_t, uint64_t) = 0;
 };
 
-extern uint64_t pAlloc_2;
+extern uint64_t pAlloc;
 
 uint64_t BSPointerAllocator_SDMShutdown(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = pAlloc_2;
+    const uint64_t value1 = pAlloc;
     const uint64_t value2 = reinterpret_cast<DispatchSlots141bb7510*>(value1)->Invoke(0, arg3, arg4);
-    pAlloc_2 = 0;
+    pAlloc = 0;
     return value2;
 }
 }   // namespace ns_BSPointerAllocator_SDMShutdown
 
 // @f4 0x141bb7540
-namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_NiTPointerAllocator {
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator {
 // src: RTTI (??_7?$TLockingUserPool@$0BI@UBSPointerAllocatorPageAllocator@?A0x79735cb7@@VBSNonReentrantSpinLock@@@BSSmallBlockAllocatorUtil@@6B@
-// at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable, the vtable installed here).
-extern const void* const BSSmallBlockAllocatorUtil_TLockingUserPool_vftable;
+// at BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator, the vtable installed here).
+extern const void* const BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
 
 // BSSmallBlockAllocatorUtil::UserPoolBase: the untyped part of a small-block pool, built by BSSmallBlockAllocatorUtil_UserPoolBase_ctor.
 struct SmallBlockUserPoolBase
@@ -114,28 +114,28 @@ struct LockingUserPool_141bb7540 : SmallBlockUserPoolBase
 {
 	NonReentrantSpinLockWord m_lock;  // 38
 
-	LockingUserPool_141bb7540* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_NiTPointerAllocator(void* a_owner, uint32_t a_flags);
+	LockingUserPool_141bb7540* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator(void* a_owner, uint32_t a_flags);
 };
 
 // The constructor: builds the base for 0x18-byte elements, installs this class's vtable and clears the lock.
-LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_NiTPointerAllocator(void* a_owner, uint32_t a_flags)
+LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator(void* a_owner, uint32_t a_flags)
 {
 	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, a_owner, 0x18, a_flags);
-	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable;
+	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
 	m_lock = 0;
 	return this;
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_NiTPointerAllocator
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb7590
-namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_NiTPointerAllocator {
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerAllocatorPageAllocator {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_dtor(void*, int);
 
-void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_NiTPointerAllocator(void* apArg1, int apArg2)
+void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerAllocatorPageAllocator(void* apArg1, int apArg2)
 {
     BSSmallBlockAllocatorUtil_UserPoolBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -148,10 +148,10 @@ void* BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_NiTPointer
     }
     return apArg1;
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_NiTPointerAllocator
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_scalar_deleting_dtor_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb75f0
-namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_NiTPointerAllocator {
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 namespace BSSmallBlockAllocatorUtil
@@ -183,7 +183,7 @@ namespace BSSmallBlockAllocatorUtil
 }
 
 extern "C" void* BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate(void* pool);
-extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAllocator(void* lock, void* storage);
+extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator(void* lock, void* storage);
 
 struct SpinGuard
 {
@@ -217,12 +217,12 @@ void* BSSmallBlockAllocatorUtil::TLockingUserPool<24, BSSmallBlockAllocatorUtil:
     SpinGuard guard(lock);
     if (*(void**)((uint8_t*)this + 0x28))
         return BSSmallBlockAllocatorUtil_UserPoolBase_BaseAllocate(this);
-    return BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAllocator(lock, (uint8_t*)this + 8);
+    return BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator(lock, (uint8_t*)this + 8);
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_NiTPointerAllocator
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb76a0
-namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_NiTPointerAllocator {
+namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct SpinGuardedQueue {
@@ -234,7 +234,7 @@ struct SpinGuardedQueue {
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(SpinGuardedQueue* queue, void* item) throw();
-void BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_NiTPointerAllocator(long* lock, void* item, void* pending) throw();
+void BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator(long* lock, void* item, void* pending) throw();
 
 struct SpinGuard {
     SpinGuard(long* lock) : lock(lock)
@@ -268,12 +268,12 @@ void AddQueuedItem(SpinGuardedQueue* queue, void* item)
     if (queue->activeList)
         BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(queue, item);
     else
-        BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_NiTPointerAllocator(lock, item, queue->pending);
+        BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator(lock, item, queue->pending);
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_NiTPointerAllocator
+}   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb7750
-namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAllocator {
+namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator {
 struct Entry
 {
     uint8_t unknown000[0x1a];
@@ -293,11 +293,11 @@ struct Buffer
     Entry unknown1fe0;
 };
 
-Buffer* NiMalloc_u_int64(uint32_t size);
+Buffer* NiMalloc_uint64(uint32_t size);
 void* BSSmallBlockAllocatorUtil_Pool_AddPageExternal(void* object, void* buffer);
 int BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* object, void* target);
 
-int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAllocator(Object* object, Object* source)
+int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator(Object* object, Object* source)
 {
     Entry* target;
     if (source->unknown010 != 0)
@@ -308,7 +308,7 @@ int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAlloca
     }
     else
     {
-        Buffer* buffer = NiMalloc_u_int64(0x2000);
+        Buffer* buffer = NiMalloc_uint64(0x2000);
         target = &buffer->unknown1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(source, target);
     }
@@ -316,10 +316,10 @@ int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAlloca
         return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(source, target);
     return 0;
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_NiTPointerAllocator
+}   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb77c0
-namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_NiTPointerAllocator {
+namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator {
 // BSSmallBlockAllocatorUtil::ExternalAllocHelper<`anonymous namespace'::BSPointerAllocatorPageAllocator>::ExternalDealloc
 // src: PC_PDB_2019 0x141bb77c0
 void NiFree(void* apMem);
@@ -378,7 +378,7 @@ bool BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAlloca
     }
     return false;
 }
-}   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_NiTPointerAllocator
+}   // namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator
 
 // @f4 0x142aef3a0
 namespace ns_init_NiTAbstractPoolAllocator_unsigned_int64_ms_kSpinLock {

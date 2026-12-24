@@ -9,7 +9,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x141b1a1d0
-namespace ns_MemoryHeap_ctor_u_int64_u_int64_char_bool_bool {
+namespace ns_MemoryHeap_ctor_bool {
 struct Object;
 
 struct Object
@@ -23,7 +23,7 @@ extern void* MemoryHeap_vftable[];
 void AbstractHeap_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 void AbstractHeap_InitHeap(Object*);
 
-Object* MemoryHeap_ctor_u_int64_u_int64_char_bool_bool(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
+Object* MemoryHeap_ctor_bool(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
 	apThis->u2a8 = 0;
@@ -31,10 +31,10 @@ Object* MemoryHeap_ctor_u_int64_u_int64_char_bool_bool(Object* apThis, unsigned 
 	AbstractHeap_InitHeap(apThis);
 	return apThis;
 }
-}   // namespace ns_MemoryHeap_ctor_u_int64_u_int64_char_bool_bool
+}   // namespace ns_MemoryHeap_ctor_bool
 
 // @f4 0x141b1a220
-namespace ns_MemoryHeap_ctor_u_int64_u_int64_char_u_int {
+namespace ns_MemoryHeap_ctor_uint {
 struct Object;
 
 struct Object
@@ -47,14 +47,14 @@ struct Object
 extern void* MemoryHeap_vftable[];
 void AbstractHeap_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 
-Object* MemoryHeap_ctor_u_int64_u_int64_char_u_int(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+Object* MemoryHeap_ctor_uint(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, 0, 1);
 	apThis->pVtable = MemoryHeap_vftable;
 	apThis->u2a8 = 0;
 	return apThis;
 }
-}   // namespace ns_MemoryHeap_ctor_u_int64_u_int64_char_u_int
+}   // namespace ns_MemoryHeap_ctor_uint
 
 // @f4 0x141b1a260
 namespace ns_MemoryHeap_dtor {

@@ -8,8 +8,8 @@
 namespace BSStringPool { class Entry; }
 
 class BSFixedStringCS;
-extern const char string_2[]; // empty string literal
-extern const char string_46[]; // "%s%s"
+extern const char str_empty[]; // empty string literal
+extern const char str_s_s[]; // "%s%s"
 
 class BSFixedStringCS {
 public:
@@ -102,7 +102,7 @@ class BSStringT {
 public:
     BSStringT() { pString = 0; sLen = 0; sMaxLen = 0; }
     ~BSStringT() { pString = 0; }
-    operator const CharType*() const { return pString ? pString : string_2; }
+    operator const CharType*() const { return pString ? pString : str_empty; }
     bool Set(const CharType* apString, uint64_t auiLength);
     int SPrintF(const CharType* apFormat, ...);
 
@@ -199,7 +199,7 @@ BTar::Result ExtractFile(const BSStorage& aBTarFile, const BSFixedString& aFolde
                     if (apFileManifest)
                         apFileManifest->WriteString(outputFilename, true);
 
-                    outputFilename.SPrintF(string_46, aFolder.QString(), static_cast<const char*>(outputFilename));
+                    outputFilename.SPrintF(str_s_s, aFolder.QString(), static_cast<const char*>(outputFilename));
                     result = BSSystemDir::MakeEntireDirPath(outputFilename) ? BTar::kSuccess : BTar::kMakeDirFailed;
                     if (result == BTar::kSuccess) {
                         BSSystemFileStorage outputFile(outputFilename, BSSystemFile::kAccessWrite, BSSystemFile::kOpenCreate);

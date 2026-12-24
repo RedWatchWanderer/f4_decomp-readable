@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include <intrin.h>
 
 // @f4 0x141699630
 namespace ns_hkMath_quadReciprocal_hkQuaternionf {
@@ -608,3 +609,303 @@ __m128 hkMath_cos_hkQuaternionf(float angle)
     return _mm_xor_ps(result, _mm_castsi128_ps(sign));
 }
 }   // namespace ns_hkMath_cos_hkQuaternionf
+
+// @f4 0x14169a0a0
+namespace ns_hkQuaternionf_setAxisAngle_float {
+struct hkVector4f
+{
+    __m128 quad;
+};
+
+struct hkSimdFloat32
+{
+    __m128 real;
+};
+
+struct hkQuaternionf
+{
+    hkVector4f vec;
+
+    void setAxisAngle(const hkVector4f& axis, const hkSimdFloat32& angle);
+    void setAxisAngle(const hkVector4f& axis, float angle);
+};
+
+// Sets the rotation from an axis and a scalar angle by splatting the angle into all four lanes.
+void hkQuaternionf::setAxisAngle(const hkVector4f& axis, float angle)
+{
+    hkSimdFloat32 splat;
+    splat.real = _mm_load_ss(&angle);
+    splat.real = _mm_shuffle_ps(splat.real, splat.real, 0);
+    setAxisAngle(axis, splat);
+}
+}   // namespace ns_hkQuaternionf_setAxisAngle_float
+
+// @f4 0x14169a270
+namespace ns_hkQuaternionf_setAxisAngle_Approximate {
+// src: PC_PDB_2019 0x14169a270 (declaration types; members are read and written at byte offsets)
+
+extern __m128 hkMath_hkSse_pi;
+extern __m128 hkMath_hkSse_twoPi;
+extern __m128 hkMath_hkSse_fourOverPi;
+extern __m128 C_hkQuaternionf;
+extern __m128 P_hkQuaternionf;
+extern __m128 offset_hkQuaternionf;
+extern __m128 g_vectorfConstants_18_m128_f32_0;
+
+void hkQuaternionf_setAxisAngle_Approximate(uint8_t* self, uint8_t* a1, uint8_t* a2)
+{
+    *(__m128*)(self) = _mm_shuffle_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 1), 1)), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), P_hkQuaternionf), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 1), 1)), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), P_hkQuaternionf), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 0x0), *(__m128*)(a1)), _mm_unpackhi_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 1), 1)), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), P_hkQuaternionf), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 1), 1)), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), P_hkQuaternionf), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 0x0), *(__m128*)(a1)), _mm_shuffle_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 1), 1)), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), P_hkQuaternionf), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 1), 1)), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), P_hkQuaternionf), _mm_add_ps(_mm_mul_ps(_mm_mul_ps(_mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), 1), 1)), _mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi))), C_hkQuaternionf), _mm_mul_ps(_mm_sub_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), _mm_and_ps(_mm_cmpnlt_ps(_mm_add_ps(_mm_mul_ps(*(__m128*)(a2), g_vectorfConstants_18_m128_f32_0), offset_hkQuaternionf), hkMath_hkSse_pi), hkMath_hkSse_twoPi)), hkMath_hkSse_fourOverPi))), 0x55)), 0xc4);
+}
+}   // namespace ns_hkQuaternionf_setAxisAngle_Approximate
+
+// @f4 0x14169a300
+namespace ns_hkQuaternionf_setFromEulerAngles_float {
+// src: PC_PDB_2019 0x14169a300
+struct hkQuaternionf
+{
+    __m128 m_vec;
+
+    void setFromEulerAngles(float roll, float pitch, float yaw);
+};
+
+void hkQuaternionf_setFromEulerAngles(hkQuaternionf* self, const __m128* rollVec, const __m128* pitchVec, const __m128* yawVec);
+
+// src: PC_PDB_2019 0x14169a300
+void hkQuaternionf::setFromEulerAngles(float roll, float pitch, float yaw)
+{
+    __m128 yawVec = _mm_shuffle_ps(_mm_load_ss(&yaw), _mm_load_ss(&yaw), 0);
+    __m128 pitchVec = _mm_shuffle_ps(_mm_load_ss(&pitch), _mm_load_ss(&pitch), 0);
+    __m128 rollVec = _mm_shuffle_ps(_mm_load_ss(&roll), _mm_load_ss(&roll), 0);
+    hkQuaternionf_setFromEulerAngles(this, &rollVec, &pitchVec, &yawVec);
+}
+}   // namespace ns_hkQuaternionf_setFromEulerAngles_float
+
+// @f4 0x14169aa80
+namespace ns_hkQuaternionf_set {
+struct hkVector4f {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+// src: Havok 2014.1.0 SDK
+struct hkRotationf {
+    hkVector4f column0;
+    hkVector4f column1;
+    hkVector4f column2;
+
+    float operator()(int row, int col) const
+    {
+        return (&column0.x)[col * 4 + row];
+    }
+};
+
+__declspec(align(16)) struct hkQuaternionf {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+// src: Havok 2014.1.0 SDK (hkMath::sqrt)
+static float hkSqrt(const float r)
+{
+    const __m128 s = _mm_sqrt_ss(_mm_load_ss(&r));
+    return _mm_cvtss_f32(s);
+}
+
+// Sets the quaternion from an orthonormal rotation matrix.
+// src: Havok 2014.1.0 SDK (hkQuaternion_setFromRotationFpu)
+void hkQuaternionf_set(hkQuaternionf* quaternion, const hkRotationf* r)
+{
+    const float trace = (*r)(0, 0) + (*r)(1, 1) + (*r)(2, 2);
+    const float half = 0.5f;
+
+    __declspec(align(16)) float v[4];
+    if (trace > 0.0f) {
+        float s = hkSqrt(trace + 1.0f);
+        float t = half / s;
+        v[0] = ((*r)(2, 1) - (*r)(1, 2)) * t;
+        v[1] = ((*r)(0, 2) - (*r)(2, 0)) * t;
+        v[2] = ((*r)(1, 0) - (*r)(0, 1)) * t;
+        v[3] = half * s;
+    } else {
+        const int next[] = {1, 2, 0};
+        int i = 0;
+
+        if ((*r)(1, 1) > (*r)(0, 0))
+            i = 1;
+        if ((*r)(2, 2) > (*r)(i, i))
+            i = 2;
+
+        int j = next[i];
+        int k = next[j];
+
+        float s = hkSqrt((*r)(i, i) - ((*r)(j, j) + (*r)(k, k)) + 1.0f);
+        float t = half / s;
+
+        v[i] = half * s;
+        v[3] = ((*r)(k, j) - (*r)(j, k)) * t;
+        v[j] = ((*r)(j, i) + (*r)(i, j)) * t;
+        v[k] = ((*r)(k, i) + (*r)(i, k)) * t;
+    }
+
+    _mm_store_ps(&quaternion->x, _mm_load_ps(v));
+}
+}   // namespace ns_hkQuaternionf_set
+
+// @f4 0x14169ba60
+namespace ns_hkQuaternionf_isOk {
+typedef uint32_t hkUint32;
+typedef hkUint32 hkBool32;
+
+// (1, 1, 1, 1).
+extern const __m128 g_vectorfConstants_3_m128_f32_0;
+
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+class hkQuaternionf
+{
+public:
+    hkBool32 isOk(float epsilon) const;
+
+    hkVector4f m_vec;
+};
+
+// True when the quaternion has no NaN and its squared length is within epsilon of 1.
+// src: PC_PDB_2019 0x14169ba60
+hkBool32 hkQuaternionf::isOk(float epsilon) const
+{
+    __m128 eps = _mm_load_ss(&epsilon);
+    eps = _mm_shuffle_ps(eps, eps, 0);
+    const __m128 v = m_vec.m_quad;
+    const __m128 x2 = _mm_mul_ps(v, v);
+    const __m128 sum1 = _mm_add_ps(_mm_shuffle_ps(x2, x2, _MM_SHUFFLE(1, 0, 3, 2)), x2);
+    const __m128 lengthSquared = _mm_add_ps(_mm_shuffle_ps(sum1, sum1, _MM_SHUFFLE(2, 3, 0, 1)), sum1);
+    __m128 diff = _mm_sub_ps(lengthSquared, g_vectorfConstants_3_m128_f32_0);
+    diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
+    return (_mm_movemask_ps(_mm_cmpord_ps(v, v)) == 0xf) && _mm_ucomilt_ss(diff, eps);
+}
+}   // namespace ns_hkQuaternionf_isOk
+
+// @f4 0x14169bac0
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hkQuaternionf_setFlippedRotation {
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+
+// src: PC_PDB_2019 0x14169bac0
+void setQuaternionfFlippedRotation(hkQuaternionf& rotation, hkVector4fParameter axis)
+{
+    hkVector4f perpendicular;
+    hkVector4fUtil::calculatePerpendicularVector(axis, perpendicular);
+    perpendicular.normalize<3>();
+    rotation.m_vec.setXYZ_0(perpendicular);
+}
+}   // namespace ns_hkQuaternionf_setFlippedRotation
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x14169bfa0
+namespace ns_hkVector4UtilImpl_float_sinCos_hkSimdFloat32 {
+extern "C" const __m128 hkMath_hkSse_sinCoeff0;
+extern "C" const __m128 hkMath_hkSse_sinCoeff1;
+extern "C" const __m128 hkMath_hkSse_sinCoeff2;
+extern "C" const __m128 hkMath_hkSse_cosCoeff0;
+extern "C" const __m128 hkMath_hkSse_cosCoeff1;
+extern "C" const __m128 hkMath_hkSse_cosCoeff2;
+extern "C" const __m128 hkMath_hkSse_signMask;
+extern "C" const __m128 hkMath_hkSse_fourOverPi;
+extern "C" const __m128 hkMath_hkSse_DP1;
+extern "C" const __m128 hkMath_hkSse_DP2;
+extern "C" const __m128 hkMath_hkSse_DP3;
+extern "C" const __m128 hkMath_hkSse_floatOne;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+extern "C" const __m128i hkMath_hkSse_intOne;
+
+namespace hkMath {
+
+// src: PC_PDB_2019 0x14169bfa0
+void quadSinCos(__m128 inX, __m128& s, __m128& c) {
+    __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
+    __m128 sign_bit_sin = _mm_and_ps(inX, hkMath_hkSse_signMask);
+
+    __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
+
+    __m128i one = hkMath_hkSse_intOne;
+    __m128i two = _mm_add_epi32(one, one);
+    __m128i four = _mm_add_epi32(two, two);
+
+    __m128i emm2 = _mm_cvttps_epi32(y);
+    emm2 = _mm_add_epi32(emm2, one);
+    emm2 = _mm_andnot_si128(one, emm2);
+    y = _mm_cvtepi32_ps(emm2);
+
+    __m128i emm4 = emm2;
+
+    __m128i poly_i = _mm_and_si128(emm2, two);
+
+    __m128i swap_sign_sin = _mm_and_si128(emm2, four);
+    swap_sign_sin = _mm_slli_epi32(swap_sign_sin, 29);
+
+    emm4 = _mm_sub_epi32(emm4, two);
+    emm4 = _mm_andnot_si128(emm4, four);
+    emm4 = _mm_slli_epi32(emm4, 29);
+
+    sign_bit_sin = _mm_xor_ps(_mm_castsi128_ps(swap_sign_sin), sign_bit_sin);
+    __m128 sign_bit_cos = _mm_castsi128_ps(emm4);
+
+    __m128 xmm1 = _mm_mul_ps(y, hkMath_hkSse_DP1);
+    __m128 xmm2 = _mm_mul_ps(y, hkMath_hkSse_DP2);
+    __m128 xmm3 = _mm_mul_ps(y, hkMath_hkSse_DP3);
+    x = _mm_add_ps(xmm1, x);
+    x = _mm_add_ps(x, xmm2);
+    x = _mm_add_ps(x, xmm3);
+
+    __m128 z = _mm_mul_ps(x, x);
+    __m128 y1 = hkMath_hkSse_cosCoeff0;
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_cosCoeff1);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_cosCoeff2);
+    y1 = _mm_mul_ps(y1, z);
+    y1 = _mm_mul_ps(y1, z);
+    __m128 tmp = hkMath_hkSse_floatHalf;
+    tmp = _mm_mul_ps(tmp, z);
+    y1 = _mm_sub_ps(y1, tmp);
+    y1 = _mm_add_ps(y1, hkMath_hkSse_floatOne);
+
+    __m128 y2 = hkMath_hkSse_sinCoeff0;
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff1);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff2);
+    y2 = _mm_mul_ps(y2, z);
+    y2 = _mm_mul_ps(y2, x);
+    y2 = _mm_add_ps(y2, x);
+
+    poly_i = _mm_cmpeq_epi32(poly_i, _mm_setzero_si128());
+    __m128 poly_mask = _mm_castsi128_ps(poly_i);
+    __m128 ysin2 = _mm_and_ps(poly_mask, y2);
+    __m128 ysin1 = _mm_andnot_ps(poly_mask, y1);
+    y2 = _mm_sub_ps(y2, ysin2);
+    y1 = _mm_sub_ps(y1, ysin1);
+
+    __m128 yc = _mm_add_ps(y2, y1);
+    __m128 ys = _mm_add_ps(ysin1, ysin2);
+
+    yc = _mm_min_ps(yc, hkMath_hkSse_floatOne);
+    ys = _mm_min_ps(ys, hkMath_hkSse_floatOne);
+
+    s = _mm_xor_ps(sign_bit_sin, ys);
+    c = _mm_xor_ps(sign_bit_cos, yc);
+}
+
+}  // namespace hkMath
+}   // namespace ns_hkVector4UtilImpl_float_sinCos_hkSimdFloat32

@@ -217,11 +217,11 @@ struct RequestPtr {
 class TaskQueueInterface;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern const float real_38d1b717, fConstraintTargetDynamicMassScaleInv;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const BSFixedString FixedStrings_strConstraintOffset;
 extern bool Actor_GetCurrentPathingRequest(Actor const *self, void *aspRetPathingSolution);
 extern unsigned int PathingRequestFlyAction_GetClassType();
-extern class NiAVObject *TESObjectREFR_Get3D_void(TESObjectREFR const *self);
+extern class NiAVObject *TESObjectREFR_Get3D(TESObjectREFR const *self);
 extern class bhkNPCollisionObject *bhkNPCollisionObject_GetbhkNPCollisionObject(class NiAVObject *apObj);
 extern class bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self);
 extern class NiNode *Actor_GetNodeFromBodyPart(Actor *self, int aeLimb);
@@ -230,7 +230,7 @@ extern bool Actor_IsDeferredKill(Actor *self);
 extern void Actor_EndDeferredKill(Actor *self, bool abFromScript);
 extern void Actor_Kill(Actor *self, class Actor *apAttacker, float afDamage,
                           bool abSendEvent, bool abRagdollInstant);
-extern bool IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString_NiPoint3(IAnimationGraphManagerHolder const *self,
+extern bool IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(IAnimationGraphManagerHolder const *self,
                           class BSFixedString const &arVariable,
                           class NiPoint3 &arOut);
 extern void TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface *self, int aiConstraintType,
@@ -258,8 +258,8 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
     BSPointerHandleSmartPointer<RefManager> sptarget(request->hTarget);
     TESObjectREFR *target = sptarget;
     if (target) {
-      NiAVObject *rootA = TESObjectREFR_Get3D_void(&arActor);
-      NiAVObject *rootB = TESObjectREFR_Get3D_void(target);
+      NiAVObject *rootA = TESObjectREFR_Get3D(&arActor);
+      NiAVObject *rootB = TESObjectREFR_Get3D(target);
       NiAVObject *attachA =
           rootA ? rootA->GetObjectByName(BSFixedString(arPayload)) : 0;
       bhkNPCollisionObject *collisionA = attachA ? bhkNPCollisionObject_GetbhkNPCollisionObject(attachA) : 0;
@@ -279,11 +279,11 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
             Actor_EndDeferredKill(actorB, false);
           Actor_Kill(actorB, &arActor, 0.f, true, true);
         }
-        NiPoint3 constraintOffsetA(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y,
-                                   NiPoint3_ZERO_2.z);
-        NiPoint3 constraintOffsetB(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y,
-                                   NiPoint3_ZERO_2.z);
-        IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString_NiPoint3(&arActor.graphManager, FixedStrings_strConstraintOffset, constraintOffsetA);
+        NiPoint3 constraintOffsetA(NiPoint3_ZERO.x, NiPoint3_ZERO.y,
+                                   NiPoint3_ZERO.z);
+        NiPoint3 constraintOffsetB(NiPoint3_ZERO.x, NiPoint3_ZERO.y,
+                                   NiPoint3_ZERO.z);
+        IAnimationGraphManagerHolder_GetGraphVariable_BSFixedString(&arActor.graphManager, FixedStrings_strConstraintOffset, constraintOffsetA);
         TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, &arActor, target, attachA, attachB,
                       constraintOffsetA, constraintOffsetB,
                       request->uiTargetCollisionGroup,

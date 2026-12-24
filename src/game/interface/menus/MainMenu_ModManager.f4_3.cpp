@@ -33,7 +33,7 @@ void Scaleform_GFx_Movie_CreateObject(__int64, __int64, int, int, int);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void*, uint64_t, const char*, void*, bool) throw();
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void UIUtils_CreateManagedString(void*, void*, const char*);
-void BSFixedString_ctor_void(void*);
+void BSFixedString_ctor(void*);
 void* BSFixedString_QString(void*);
 void BSSystemFileStorage_ctor(SomeObj*, const char*, int, int) throw();
 bool BSSystemFileStorage_IsGood(SomeObj*) throw();
@@ -50,8 +50,8 @@ void ModManagerPluginUtility_GetManifestFilepath(Value*, FixedString*);
 void ModManagerPluginUtility_GetPluginFilesFromManifest(const SomeObj*, ScrapArray*);
 bool TESFile_GetChecked(void*);
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
-extern unsigned char string_2[];
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern unsigned char str_empty[];
 extern MovieInterface* ModManager_ModsDataMap;
 extern uint32_t ModManager_ModsDataMap_Type;
 extern uint64_t ModManager_ModsDataMap_mValue_IValue;
@@ -124,7 +124,7 @@ static inline bool MemberFound(void* result)
 
 static inline const char* StringOrEmpty(const char* const& value)
 {
-    return value ? value : reinterpret_cast<const char*>(string_2);
+    return value ? value : reinterpret_cast<const char*>(str_empty);
 }
 
 namespace BSPlatform
@@ -261,12 +261,12 @@ void ModManager::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
         const char* contentId = arModInfo.contentId;
         if (ModManager_IsModBlacklisted(StringOrEmpty(contentId))) {
             Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_BlacklistedMods, ModManager_BlacklistedMods_mValue_IValue,
-                          (&contentId)[0] ? (&contentId)[0] : reinterpret_cast<const char*>(string_2),
+                          (&contentId)[0] ? (&contentId)[0] : reinterpret_cast<const char*>(str_empty),
                           &newObject, (ModManager_BlacklistedMods_Type & 0x8f) == 10);
             newObject.SetMember("blacklisted", Value(true));
         } else {
             Scaleform_GFx_Value_ObjectInterface_SetMember(ModManager_ModsDataMap, ModManager_ModsDataMap_mValue_IValue,
-                          (&contentId)[0] ? (&contentId)[0] : reinterpret_cast<const char*>(string_2),
+                          (&contentId)[0] ? (&contentId)[0] : reinterpret_cast<const char*>(str_empty),
                           &newObject, (ModManager_ModsDataMap_Type & 0x8f) == 10);
         }
 
@@ -301,7 +301,7 @@ void ModManager::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
         newObject.SetMember("thumbnailSize", Value(arModInfo.thumbnailSize));
 
         FixedString strmanifestName;
-        BSFixedString_ctor_void(&strmanifestName);
+        BSFixedString_ctor(&strmanifestName);
         ModManagerPluginUtility_GetManifestFilepath(&newObject, &strmanifestName);
 
         SomeObj manifestFile;
@@ -314,7 +314,7 @@ void ModManager::AddModInfoToMap(const BSPlatform::BSUserContent& arModInfo)
 
             for (FixedString& plugin : pluginFiles) {
                 const char* name = static_cast<const char*>(BSFixedString_QString(&plugin));
-                void* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_17, name);
+                void* file = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, name);
                 if (file && TESFile_GetChecked(file))
                     SetTrue(newObject, "installed");
             }

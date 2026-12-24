@@ -10,14 +10,14 @@
 
 // @f4 0x1407e62e0
 namespace ns_BGSKillActorEvent_ctor {
-struct Reference_1407e6380;
+struct LocalReference;
 
-struct Reference_1407e62e0;
+struct Reference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,LocalReference*);
 
-struct Reference_1407e62e0
+struct Reference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
@@ -32,8 +32,8 @@ struct HandlePair
     uint32_t unk14;
 };
 
-HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference_1407e62e0* first,
-                                    Reference_1407e62e0* second, void* context,
+HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference* first,
+                                    Reference* second, void* context,
                                     uint32_t value1, uint32_t value2)
 {
     out->first = 0;
@@ -44,7 +44,7 @@ HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference_1407e62e0* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -53,7 +53,7 @@ HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference_1407e62e0* first,
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)second);
         handle = resolved;
     }
     out->second = handle;
@@ -66,13 +66,13 @@ HandlePair* BGSKillActorEvent_ctor(HandlePair* out, Reference_1407e62e0* first,
 
 // @f4 0x1407e6380
 namespace ns_BGSAssualtActorEvent_ctor {
-struct Reference_1407e6380;
+struct LocalReference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, Reference_1407e6380* reference);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, LocalReference* reference);
 
 // A reference object; only its handle bits are read here.
-struct Reference_1407e6380
+struct LocalReference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;  // 0x28
@@ -87,8 +87,8 @@ struct HandlePair
     uint8_t flag;         // 0x10
 };
 
-HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, Reference_1407e6380* first,
-                                    Reference_1407e6380* second, void* context, uint8_t flag)
+HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, LocalReference* first,
+                                    LocalReference* second, void* context, uint8_t flag)
 {
     out->first = 0;
     out->second = 0;
@@ -119,14 +119,14 @@ HandlePair* BGSAssualtActorEvent_ctor(HandlePair* out, Reference_1407e6380* firs
 
 // @f4 0x1407e6420
 namespace ns_BGSTriggerMineExplosionEvent_ctor {
-struct Reference_1407e6380;
+struct LocalReference;
 
-struct Reference_1407e6420;
+struct Reference;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference_1407e6380*);
+void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,LocalReference*);
 
-struct Reference_1407e6420
+struct Reference
 {
     uint8_t unk00[0x28];
     uint32_t handleBits;
@@ -138,8 +138,8 @@ struct HandlePair
     uint32_t second;
 };
 
-HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference_1407e6420* first,
-                                    Reference_1407e6420* second)
+HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference* first,
+                                    Reference* second)
 {
     out->first = 0;
     out->second = 0;
@@ -149,7 +149,7 @@ HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference_1407e64
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)first);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)first);
         handle = resolved;
     }
     out->first = handle;
@@ -158,7 +158,7 @@ HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference_1407e64
     else
     {
         uint32_t resolved;
-        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (Reference_1407e6380*)second);
+        BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&resolved, (LocalReference*)second);
         out->second = resolved;
     }
     return out;
@@ -166,47 +166,47 @@ HandlePair* BGSTriggerMineExplosionEvent_ctor(HandlePair* out, Reference_1407e64
 }   // namespace ns_BGSTriggerMineExplosionEvent_ctor
 
 // @f4 0x1407e64c0
-namespace ns_lambda_5ee54a06_operator_call {
+namespace ns_BGSCombatEvents_lambda_5ee54a06_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_5ee54a06_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSCombatEvents_lambda_5ee54a06_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_5ee54a06_operator_call
+}   // namespace ns_BGSCombatEvents_lambda_5ee54a06_operator_call
 
 // @f4 0x1407e6540
-namespace ns_lambda_7af5899f_operator_call {
+namespace ns_BGSCombatEvents_lambda_7af5899f_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_7af5899f_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSCombatEvents_lambda_7af5899f_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_7af5899f_operator_call
+}   // namespace ns_BGSCombatEvents_lambda_7af5899f_operator_call
 
 // @f4 0x1407e65d0
-namespace ns_lambda_8c45fc2a_operator_call {
+namespace ns_BGSCombatEvents_lambda_8c45fc2a_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -214,26 +214,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8c45fc2a_operator_call(void* context, ManagedObject* const& object)
+bool BGSCombatEvents_lambda_8c45fc2a_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8c45fc2a_operator_call
+}   // namespace ns_BGSCombatEvents_lambda_8c45fc2a_operator_call
 
 // @f4 0x1407e6620
-namespace ns_lambda_8c45fc2a_helper_func_cdecl {
+namespace ns_BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -241,53 +241,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8c45fc2a_helper_func_cdecl(ManagedObject* const& object)
+bool BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8c45fc2a_helper_func_cdecl
+}   // namespace ns_BGSCombatEvents_lambda_8c45fc2a_helper_func_cdecl
 
 // @f4 0x1407e66a0
-namespace ns_lambda_8e8cd4c2_operator_call {
+namespace ns_BGSCombatEvents_lambda_8e8cd4c2_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8e8cd4c2_operator_call(void*, void** handle)
+bool BGSCombatEvents_lambda_8e8cd4c2_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8e8cd4c2_operator_call
+}   // namespace ns_BGSCombatEvents_lambda_8e8cd4c2_operator_call
 
 // @f4 0x1407e66c0
-namespace ns_lambda_8e8cd4c2_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_8e8cd4c2_helper_func_cdecl(void* const& item)
+bool BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_8e8cd4c2_helper_func_cdecl
+}   // namespace ns_BGSCombatEvents_lambda_8e8cd4c2_helper_func_cdecl
 
 // @f4 0x1407e66f0
-namespace ns_BSTArray_Add_BGSStoryEventMember_DATA_TYPE_char_char {
+namespace ns_BSTArray_Add_BGSStoryEventMember {
 struct Functor {
     void* vftable;
     void* alloc;
@@ -305,7 +305,7 @@ extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t BSTArrayBase_AddUninitialized(void* arr, void* functor, uint32_t cap, uint32_t elemSize);
 extern void BGSStoryEventMember_ctor(void* slot, uint32_t a2, void* a3, void* a4);
 
-uint32_t BSTArray_Add_BGSStoryEventMember_DATA_TYPE_char_char(Obj* self, uint32_t a2, void* a3, void* a4) {
+uint32_t BSTArray_Add_BGSStoryEventMember(Obj* self, uint32_t a2, void* a3, void* a4) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.alloc = self;
@@ -319,10 +319,10 @@ uint32_t BSTArray_Add_BGSStoryEventMember_DATA_TYPE_char_char(Obj* self, uint32_
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_BGSStoryEventMember_DATA_TYPE_char_char
+}   // namespace ns_BSTArray_Add_BGSStoryEventMember
 
 // @f4 0x1407e6790
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSStoryEventMember_DATA_TYPE_char_char {
+namespace ns_BSTArray_ConstructItems_BGSStoryEventMember {
 struct BSString {
     char* data;
     unsigned short length, capacity;
@@ -359,11 +359,11 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCo
 
 template void BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator>::ConstructItems(
     unsigned, unsigned, BGSStoryEventMember::DATA_TYPE, const char*, const char*);
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSStoryEventMember_DATA_TYPE_char_char
+}   // namespace ns_BSTArray_ConstructItems_BGSStoryEventMember
 
 // @f4 0x1407e6810
 namespace ns_BGSStoryEventAutoRegister_BGSAssualtActorEvent_ctor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern int BGSAssualtActorEvent_uiIndex;
 extern char BGSAssualtActorEvent_MemberArray[];
@@ -374,18 +374,18 @@ int BGSStoryEventManager_RegisterEvent(void* manager, void* first, void* second,
 // src: reasoned name (registers an entry with the manager under thread context 0x6c and keeps its handle)
 void* RegisterManagedEntry(void* result, void* first, void* second, bool flag)
 {
-    uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x6c;
     BGSAssualtActorEvent_CreateMembers();
     BGSAssualtActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, BGSAssualtActorEvent_MemberArray, flag);
-    etMemContextS_2 = savedContext;
+    etMemContextS = savedContext;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSAssualtActorEvent_ctor
 
 // @f4 0x1407e68b0
 namespace ns_BGSStoryEventAutoRegister_BGSKillActorEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSKillActorEvent_uiIndex;
 extern char BGSKillActorEvent_MemberArray;
 
@@ -396,18 +396,18 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSKillActorEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSKillActorEvent_CreateMembers();
     BGSKillActorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSKillActorEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSKillActorEvent_ctor
 
 // @f4 0x1407e6950
 namespace ns_BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int BGSTriggerMineExplosionEvent_uiIndex;
 extern char BGSTriggerMineExplosionEvent_MemberArray;
 
@@ -418,11 +418,11 @@ int BGSStoryEventManager_RegisterEvent(void* context, void* first, void* second,
 // Runs a registration step with the thread-local setting temporarily changed and stores its result.
 void* BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor(void* result, void* first, void* second, bool flag)
 {
-    int previous = etMemContextS_2;
-    etMemContextS_2 = 0x6c;
+    int previous = etMemContextS;
+    etMemContextS = 0x6c;
     BGSTriggerMineExplosionEvent_CreateMembers();
     BGSTriggerMineExplosionEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), first, second, &BGSTriggerMineExplosionEvent_MemberArray, flag);
-    etMemContextS_2 = previous;
+    etMemContextS = previous;
     return result;
 }
 }   // namespace ns_BGSStoryEventAutoRegister_BGSTriggerMineExplosionEvent_ctor
@@ -596,10 +596,10 @@ struct Unknown_Entry {
 
 void BGSStoryEventMember_ctor(Unknown_Entry* entry, uint32_t type, const char* name, const void* value);
 
-extern const char string_494[];
-extern const char string_495[];
-extern const char string_496[];
-extern const char string_497[];
+extern const char str_R1[];
+extern const char str_R2[];
+extern const char str_L1[];
+extern const char str_V1[];
 
 // A BSTArray of entries on the heap allocator.
 struct Unknown_Array {
@@ -627,10 +627,10 @@ extern Unknown_Array BGSAssualtActorEvent_MemberArray;
 // Fills the table with the Victim, Attacker, Location and Crime entries.
 void BGSAssualtActorEvent_CreateMembers()
 {
-    BGSAssualtActorEvent_MemberArray.Add(0, "Victim", string_494);
-    BGSAssualtActorEvent_MemberArray.Add(0, "Attacker", string_495);
-    BGSAssualtActorEvent_MemberArray.Add(2, "Location", string_496);
-    BGSAssualtActorEvent_MemberArray.Add(3, "Crime", string_497);
+    BGSAssualtActorEvent_MemberArray.Add(0, "Victim", str_R1);
+    BGSAssualtActorEvent_MemberArray.Add(0, "Attacker", str_R2);
+    BGSAssualtActorEvent_MemberArray.Add(2, "Location", str_L1);
+    BGSAssualtActorEvent_MemberArray.Add(3, "Crime", str_V1);
 }
 }   // namespace ns_BGSAssualtActorEvent_CreateMembers
 
@@ -720,24 +720,24 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSCombatEvents
 
 // @f4 0x142a69660
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents
 
 // @f4 0x142a69670
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents
 
 // @f4 0x142a69680
 namespace ns_init_BGSAssualtActorEvent_MemberArray {
@@ -793,21 +793,21 @@ void init_BGSTriggerMineExplosionEvent_MemberArray()
 // @f4 0x142a69710
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombatEvents {
 extern unsigned char EmptyIdentifierSC_BGSCombatEvents[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombatEvents()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSCombatEvents, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSCombatEvents, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSCombatEvents
 
 // @f4 0x142a69720
 namespace ns_init_RegisterBGSAssualtActorEvent {
-extern const char string_499[];  // "ASSU"
-extern const char string_500[];  // "Assualt Actor Event"
+extern const char str_ASSU[];  // "ASSU"
+extern const char str_Assualt_Actor_Event[];  // "Assualt Actor Event"
 extern unsigned int BGSAssualtActorEvent_uiIndex;
 extern unsigned char BGSAssualtActorEvent_MemberArray[];
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 void BGSAssualtActorEvent_CreateMembers(); // BGSAssualtActorEvent::CreateMembers  // src: PDB 1.10.155
 void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(); // BSTSingletonImplicit<BGSStoryEventManager>::QInstance  // src: PDB 1.10.155
@@ -816,14 +816,14 @@ unsigned int BGSStoryEventManager_RegisterEvent(void* manager, const char* event
 // dynamic initializer for 'RegisterBGSAssualtActorEvent'  // src: PDB 1.10.155
 unsigned int init_RegisterBGSAssualtActorEvent()
 {
-    int savedGuard = etMemContextS_2;
-    etMemContextS_2 = 108;
+    int savedGuard = etMemContextS;
+    etMemContextS = 108;
 
     BGSAssualtActorEvent_CreateMembers();
     void* manager = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-    unsigned int result = BGSStoryEventManager_RegisterEvent(manager, string_500, string_499, BGSAssualtActorEvent_MemberArray, false);
+    unsigned int result = BGSStoryEventManager_RegisterEvent(manager, str_Assualt_Actor_Event, str_ASSU, BGSAssualtActorEvent_MemberArray, false);
 
-    etMemContextS_2 = savedGuard;
+    etMemContextS = savedGuard;
     BGSAssualtActorEvent_uiIndex = result;
     return result;
 }
@@ -832,13 +832,13 @@ unsigned int init_RegisterBGSAssualtActorEvent()
 // @f4 0x142a69790
 namespace ns_init_RegisterBGSKillActorEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -867,13 +867,13 @@ void RegisterKillActorEvent()
 // @f4 0x142a69800
 namespace ns_init_RegisterBGSTriggerMineExplosionEvent {
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -935,22 +935,22 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSCombatEvents
 
 // @f4 0x142bc0120
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents
 
 // @f4 0x142bc0130
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombatEvents_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents
 
 // @f4 0x142bc0140
 namespace ns_atexit_BGSAssualtActorEvent_MemberArray {

@@ -57,8 +57,8 @@ public:
 };
 
 // BSPathingLocation members (the shared header gives the layout only)
-void BSPathingLocation_ctor_void(BSPathingLocation* apThis);                                         // BSPathingLocation::BSPathingLocation()
-void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* apThis, const BSPathingLocation& arOther);       // BSPathingLocation::BSPathingLocation(const BSPathingLocation&)
+void BSPathingLocation_ctor(BSPathingLocation* apThis);                                         // BSPathingLocation::BSPathingLocation()
+void BSPathingLocation_ctor_2(BSPathingLocation* apThis, const BSPathingLocation& arOther);       // BSPathingLocation::BSPathingLocation(const BSPathingLocation&)
 void BSPathingLocation_dtor(BSPathingLocation* apThis);                                         // BSPathingLocation::~BSPathingLocation
 BSPathingLocation* BSPathingLocation_operator_assign(BSPathingLocation* apThis, const BSPathingLocation& arOther);   // BSPathingLocation::operator=
 const BSPathingCellPtr& BSPathingLocation_GetCell(const BSPathingLocation* apThis);               // BSPathingLocation::GetCell
@@ -152,12 +152,12 @@ struct MovementStateQueries
     virtual float DoGetMovementRadius();   // slot 11
 };
 
-float Actor_ComputeOffsetForFollowers_void(Actor* apActor);            // Actor::ComputeOffsetForFollowers
+float Actor_ComputeOffsetForFollowers(Actor* apActor);            // Actor::ComputeOffsetForFollowers
 unsigned char Actor_GetTraversalFlags(const Actor* apActor);   // Actor::GetTraversalFlags
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;        // Pathing singleton instance
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;        // Pathing singleton instance
 extern BSFixedString IMovementQueryPathingState_TypeString;   // IMovementQueryPathingState::TypeString
-extern NiPoint3 NiPoint3_ZERO_2;        // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;        // NiPoint3::ZERO
 
 struct ActorFollowers : Actor
 {
@@ -167,7 +167,7 @@ struct ActorFollowers : Actor
 // src: PC_PDB_2019 0x140d85f40
 bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, TESWorldSpace* apWorld, float afHeading, NiPoint3& arInOutLocation)
 {
-    float fOffset = Actor_ComputeOffsetForFollowers_void(this);
+    float fOffset = Actor_ComputeOffsetForFollowers(this);
     bool bResult = fOffset > 0.0f;
     if (bResult)
     {
@@ -186,15 +186,15 @@ bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, T
                 bResult = pPathingState->GetCurrentPath(sppath);
                 if (bResult)
                 {
-                    BSPathingLocation startingPathingLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(arInOutLocation, apCell, apWorld);
+                    BSPathingLocation startingPathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(arInOutLocation, apCell, apWorld);
                     BSPathingLocation ignoreLoc;
-                    BSPathingLocation_ctor_void(&ignoreLoc);
+                    BSPathingLocation_ctor(&ignoreLoc);
                     float fclosestPathLocParameter = 0.0f;
                     bResult = sppath.pPtr->FindClosestPointOnVirtualPath(startingPathingLoc, ignoreLoc, fclosestPathLocParameter);
                     if (bResult)
                     {
                         BSPathingLocation teleportPathLoc;
-                        BSPathingLocation_ctor_void(&teleportPathLoc);
+                        BSPathingLocation_ctor(&teleportPathLoc);
                         float fignore;
                         bResult = sppath.pPtr->FindPointOnVirtualPath(fclosestPathLocParameter, fOffset, true, fignore, teleportPathLoc);
                         if (bResult && BSPathingLocation_GetCell(&teleportPathLoc).pPtr && BSPathingLocation_GetCell(&startingPathingLoc).pPtr
@@ -216,10 +216,10 @@ bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, T
         if (!bResult)
         {
             float fRadius = reinterpret_cast<MovementStateQueries*>(static_cast<ActorState*>(this))->DoGetMovementRadius();
-            NiPoint3 directionVector = NiPoint3_ZERO_2;
+            NiPoint3 directionVector = NiPoint3_ZERO;
             MovementUtils::ComputeDirectionFromEulerAngles(NiPoint3(0.0f, 0.0f, afHeading), directionVector);
 
-            BSPathingLocation teleportLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(arInOutLocation, apCell, apWorld);
+            BSPathingLocation teleportLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(arInOutLocation, apCell, apWorld);
             PathingLocationScope teleportLocScope = { &teleportLoc };
             FindTriangleForLocationTraversableFilter filter(Actor_GetTraversalFlags(this), 0.0f, 64.0f);
             if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&teleportLoc, filter) && BSPathingLocation_HasNavMeshData(&teleportLoc))
@@ -228,11 +228,11 @@ bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, T
                 targetPoint += directionVector * fOffset;
                 NiPoint3 checkRayCastPoint = targetPoint + directionVector * fRadius;
                 BSPathingLocation targetLoc;
-                BSPathingLocation_ctor_BSPathingLocation(&targetLoc, teleportLoc);
+                BSPathingLocation_ctor_2(&targetLoc, teleportLoc);
                 BSPathingLocation intersectionLoc;
-                BSPathingLocation_ctor_void(&intersectionLoc);
-                if (BSTSingletonSDMBase_pinstanceS_3->CheckLineOfSight(teleportLoc, targetPoint, &intersectionLoc, 0)
-                    && (BSPathingLocation_operator_assign(&targetLoc, intersectionLoc), BSTSingletonSDMBase_pinstanceS_3->CheckLineOfSight(targetLoc, checkRayCastPoint, &intersectionLoc, 0)))
+                BSPathingLocation_ctor(&intersectionLoc);
+                if (BSTSingletonSDMBase_pinstanceS_Pathing->CheckLineOfSight(teleportLoc, targetPoint, &intersectionLoc, 0)
+                    && (BSPathingLocation_operator_assign(&targetLoc, intersectionLoc), BSTSingletonSDMBase_pinstanceS_Pathing->CheckLineOfSight(targetLoc, checkRayCastPoint, &intersectionLoc, 0)))
                 {
                     arInOutLocation = targetLoc.Location;
                 }
@@ -244,7 +244,7 @@ bool ActorFollowers::AdjustTeleportLocationForFollowers(TESObjectCELL* apCell, T
                         arInOutLocation.x = (directionVector.x * fRadius - intersectionLoc.Location.x) * -1.0f;
                         arInOutLocation.y = (directionVector.y * fRadius - intersectionLoc.Location.y) * -1.0f;
                         arInOutLocation.z = (directionVector.z * fRadius - intersectionLoc.Location.z) * -1.0f;
-                        BSTSingletonSDMBase_pinstanceS_3->GetNavMeshZForLocation(arInOutLocation, apCell, apWorld, arInOutLocation.z);
+                        BSTSingletonSDMBase_pinstanceS_Pathing->GetNavMeshZForLocation(arInOutLocation, apCell, apWorld, arInOutLocation.z);
                     }
                 }
                 BSPathingLocation_dtor(&intersectionLoc);

@@ -72,7 +72,7 @@ inline int FastFloor(float afValue)
     return static_cast<int>(fWhole);
 }
 
-class BGSWorldLocation_140390c70
+class LocalBGSWorldLocation
 {
 public:
     NiPoint3 Point;   // +0x00
@@ -81,7 +81,7 @@ public:
     TESObjectCELL* BGSWorldLocation_GetCell() const;
 };
 
-TESObjectCELL* BGSWorldLocation_140390c70::BGSWorldLocation_GetCell() const
+TESObjectCELL* LocalBGSWorldLocation::BGSWorldLocation_GetCell() const
 {
     if (pSpace != nullptr)
     {
@@ -238,7 +238,7 @@ struct Vec3Holder {
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(Buffer*, uint32_t);
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(Buffer*, void*, int);
+void BGSSaveGameBuffer_SaveFormID_TESForm(Buffer*, void*, int);
 
 void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
 {
@@ -254,7 +254,7 @@ void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
     dst[1] = y;
     dst[2] = z;
     buf->size = newSize;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buf, src->next, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buf, src->next, 0);
 }
 }   // namespace ns_BGSWorldLocation_SaveGame
 
@@ -312,50 +312,50 @@ void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
 }   // namespace ns_BGSWorldLocation_LoadGame
 
 // @f4 0x140391070
-namespace ns_lambda_af3b3b26_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSWorldLocation_lambda_af3b3b26_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_af3b3b26_operator_call(const uint32_t& key, void* const& item)
+bool BGSWorldLocation_lambda_af3b3b26_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_af3b3b26_operator_call
+}   // namespace ns_BGSWorldLocation_lambda_af3b3b26_operator_call
 
 // @f4 0x140391140
-namespace ns_lambda_255b5994_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSWorldLocation_lambda_255b5994_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_255b5994_operator_call(void*, void* entry)
+bool BGSWorldLocation_lambda_255b5994_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_255b5994_operator_call
+}   // namespace ns_BGSWorldLocation_lambda_255b5994_operator_call
 
 // @f4 0x140391160
-namespace ns_lambda_255b5994_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSWorldLocation_lambda_255b5994_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_255b5994_helper_func_cdecl(void* const& item)
+bool BGSWorldLocation_lambda_255b5994_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_255b5994_helper_func_cdecl
+}   // namespace ns_BGSWorldLocation_lambda_255b5994_helper_func_cdecl
 
 // @f4 0x1429cb100
 namespace ns_init_BGSWorldLocation_INVALID {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float BGSWorldLocation_INVALID;
@@ -364,71 +364,71 @@ extern float BGSWorldLocation_INVALID_Point_z;
 
 void init_BGSWorldLocation_INVALID()
 {
-    BGSWorldLocation_INVALID = NiPoint3_ZERO_2;
+    BGSWorldLocation_INVALID = NiPoint3_ZERO;
     BGSWorldLocation_INVALID_Point_y = NiPoint3_ZERO_y;
     BGSWorldLocation_INVALID_Point_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_init_BGSWorldLocation_INVALID
 
 // @f4 0x1429cb140
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation
 
 // @f4 0x1429cb150
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation
 
 // @f4 0x1429cb160
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation
 
 // @f4 0x142b68670
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation
 
 // @f4 0x142b68680
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation
 
 // @f4 0x142b68690
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSWorldLocation_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation

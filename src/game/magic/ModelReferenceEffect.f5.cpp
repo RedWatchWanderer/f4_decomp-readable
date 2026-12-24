@@ -314,7 +314,7 @@ protected:
     bool HasAnimationLoadingTask() const;
     bool IsAnimationLoadingComplete() const;
     bool CreateBackgroundSimpleManager(NiAVObject& arObject, IO_TASK_PRIORITY aePriority);
-    bool IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool(NiAVObject& arObject, bool abUnknown);   // SetAnimationGraphTargets   // IAnimationGraphManagerHolder member; guess: parameter name
+    bool IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(NiAVObject& arObject, bool abUnknown);   // SetAnimationGraphTargets   // IAnimationGraphManagerHolder member; guess: parameter name
 
     unsigned char ucUnknown08[0x10];   // meaning unknown
 };
@@ -407,7 +407,7 @@ bool ModelReferenceEffect::CheckArtReady()
         {
             if (spArtObject3D)
             {
-                IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject_bool(*spArtObject3D, true);
+                IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(*spArtObject3D, true);
                 bReady = true;
             }
             spCloneTask = 0;

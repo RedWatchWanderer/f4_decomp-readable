@@ -49,13 +49,13 @@ inline void* operator new(size_t size) { return MemoryManager::GetSingleton().Al
 inline void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size,0,false); }
 
 enum MEM_CONTEXT : int {};
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PC_PDB_2019 AutoMemContext; body reconstructed from the scoped TLS accesses.
 class AutoMemContext
 {
 public:
-    AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS_2) { etMemContextS_2=context; }
-    ~AutoMemContext() { etMemContextS_2=iOldMemContext; }
+    AutoMemContext(MEM_CONTEXT context) : iOldMemContext(etMemContextS) { etMemContextS=context; }
+    ~AutoMemContext() { etMemContextS=iOldMemContext; }
     MEM_CONTEXT iOldMemContext;
 };
 

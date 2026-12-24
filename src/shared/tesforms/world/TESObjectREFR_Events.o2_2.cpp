@@ -150,9 +150,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140446f50 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140446f50();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -161,7 +161,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140446f50::BSTEventSource_140446f50() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESFurnitureEvent_ctor
@@ -346,9 +346,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140447180 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140447180();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -357,7 +357,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140447180::BSTEventSource_140447180() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESLocationClearedEvent_ctor
@@ -585,9 +585,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140447420 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140447420();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -596,7 +596,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140447420::BSTEventSource_140447420() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESOnPCDialogueTargetEvent_ctor
@@ -744,9 +744,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1404475e0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1404475e0();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -755,7 +755,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_1404475e0::BSTEventSource_1404475e0() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESPickNewIdleEvent_ctor
@@ -962,9 +962,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140447810 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140447810();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -973,7 +973,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140447810::BSTEventSource_140447810() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESQuestStartStopEvent_ctor
@@ -1969,9 +1969,9 @@ uint64_t HolotapeChatterEvent_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, 
 }   // namespace ns_HolotapeChatterEvent_ctor
 
 // @f4 0x1404488b0
-namespace ns_TESHitEvent_ctor_TESObjectREFR_Events {
-void HitData_ctor_void();
-void BSFixedString_ctor_BSFixedString(uint64_t, uint64_t);
+namespace ns_TESHitEvent_ctor_NiPointer {
+void HitData_ctor();
+void BSFixedString_ctor_2(uint64_t, uint64_t);
 
 int64_t TESHitEvent_ctor(int64_t argument1,int64_t *argument2,int64_t *argument3,uint32_t argument4,
                       uint32_t argument5,uint64_t argument6)
@@ -1979,7 +1979,7 @@ int64_t TESHitEvent_ctor(int64_t argument1,int64_t *argument2,int64_t *argument3
 {
   int64_t value1;
 
-  HitData_ctor_void();
+  HitData_ctor();
   *(int64_t *)(argument1 + 0xe0) = *argument2;
   value1 = *argument2;
   if (value1 != 0) {
@@ -1992,25 +1992,25 @@ int64_t TESHitEvent_ctor(int64_t argument1,int64_t *argument2,int64_t *argument3
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
   *(int64_t *)(argument1 + 0xe8) = value1;
-  BSFixedString_ctor_BSFixedString((uint64_t)(argument1 + 0xf0),(uint64_t)(argument6));
+  BSFixedString_ctor_2((uint64_t)(argument1 + 0xf0),(uint64_t)(argument6));
   *(uint32_t *)(argument1 + 0xfc) = argument5;
   *(uint32_t *)(argument1 + 0xf8) = argument4;
   *(uint8_t *)(argument1 + 0x100) = 0;
   return argument1;
 }
-}   // namespace ns_TESHitEvent_ctor_TESObjectREFR_Events
+}   // namespace ns_TESHitEvent_ctor_NiPointer
 
 // @f4 0x140448950
 namespace ns_TESHitEvent_ctor_HitData {
 // addr: 0x140448950
 // src: public symbol (TESHitEvent::TESHitEvent)
 
-extern "C" void* HitData_ctor_HitData(void* self, const void* other);
-extern "C" void* BSFixedString_ctor_void(void* self);
+extern "C" void* HitData_ctor_2(void* self, const void* other);
+extern "C" void* BSFixedString_ctor(void* self);
 
 struct HitData
 {
-    HitData(const HitData& other) { HitData_ctor_HitData(this, &other); }
+    HitData(const HitData& other) { HitData_ctor_2(this, &other); }
     uint8_t pad[0xe0];
 };
 
@@ -2023,11 +2023,11 @@ struct NiPointer
 
 struct BSFixedString
 {
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     const char* data;
 };
 
-struct TESHitEvent_140448950 : HitData
+struct LocalTESHitEvent : HitData
 {
     NiPointer<void> target;
     NiPointer<void> cause;
@@ -2036,10 +2036,10 @@ struct TESHitEvent_140448950 : HitData
     uint32_t projectileFormID;
     bool usesHitData;
 
-    TESHitEvent_140448950(const HitData& hitData);
+    LocalTESHitEvent(const HitData& hitData);
 };
 
-TESHitEvent_140448950::TESHitEvent_140448950(const HitData& hitData)
+LocalTESHitEvent::LocalTESHitEvent(const HitData& hitData)
     : HitData(hitData)
     , target(0)
     , cause(0)
@@ -2211,7 +2211,7 @@ void BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_BSTEventSink_BGSLocati
 }   // namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1404490e0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events {
+namespace ns_BSTArray_dtor_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2220,11 +2220,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerCompanionDismiss();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_dtor_TESObjectREFR_Events()
+void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_dtor_BGSOnPlayerCompanionDismiss()
 {
     if (data) {
         Deallocate();
@@ -2233,10 +2233,10 @@ void BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_dtor_TESObjectREF
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerCompanionDismiss
 
 // @f4 0x140449120
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_2 {
+namespace ns_BSTArray_dtor_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2245,11 +2245,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerCreateRobotEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_2()
+void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_dtor_BGSOnPlayerCreateRobotEvent()
 {
     if (data) {
         Deallocate();
@@ -2258,10 +2258,10 @@ void BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_dtor_TESObjectREF
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_2
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x140449160
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_3 {
+namespace ns_BSTArray_dtor_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2270,11 +2270,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerEnterVertibirdEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_3()
+void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_dtor_BGSOnPlayerEnterVertibirdEvent()
 {
     if (data) {
         Deallocate();
@@ -2283,10 +2283,10 @@ void BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_dtor_TESObject
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_3
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x1404491a0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_4 {
+namespace ns_BSTArray_dtor_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2295,11 +2295,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_4();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerFallLongDistances();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_dtor_TESObjectREFR_Events_4()
+void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_dtor_BGSOnPlayerFallLongDistances()
 {
     if (data) {
         Deallocate();
@@ -2308,10 +2308,10 @@ void BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_dtor_TESObjectRE
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_4
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerFallLongDistances
 
 // @f4 0x1404491e0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_5 {
+namespace ns_BSTArray_dtor_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2320,11 +2320,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_5();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerFireWeaponEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_5()
+void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_dtor_BGSOnPlayerFireWeaponEvent()
 {
     if (data) {
         Deallocate();
@@ -2333,10 +2333,10 @@ void BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_dtor_TESObjectREFR
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_5
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x140449220
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_6 {
+namespace ns_BSTArray_dtor_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2345,11 +2345,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_6();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerHealTeammateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_6()
+void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_dtor_BGSOnPlayerHealTeammateEvent()
 {
     if (data) {
         Deallocate();
@@ -2358,10 +2358,10 @@ void BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_dtor_TESObjectRE
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_6
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x140449260
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_7 {
+namespace ns_BSTArray_dtor_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2370,11 +2370,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_7();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerModArmorWeaponEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_7()
+void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_dtor_BGSOnPlayerModArmorWeaponEvent()
 {
     if (data) {
         Deallocate();
@@ -2383,10 +2383,10 @@ void BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_dtor_TESObject
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_7
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x1404492a0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_8 {
+namespace ns_BSTArray_dtor_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2395,11 +2395,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerModRobotEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_8();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerModRobotEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_8()
+void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_dtor_BGSOnPlayerModRobotEvent()
 {
     if (data) {
         Deallocate();
@@ -2408,10 +2408,10 @@ void BSTEventSinkBGSOnPlayerModRobotEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_8
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerModRobotEvent
 
 // @f4 0x1404492e0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_9 {
+namespace ns_BSTArray_dtor_BGSOnPlayerSwimmingEvent {
 struct Arena
 {
     void* storage;
@@ -2423,7 +2423,7 @@ void BSTArrayHeapAllocator_Deallocate(Arena* arena);
 void BSTArrayBase_dtor(uint32_t* state);
 void BSTArrayHeapAllocator_dtor(Arena* arena);
 
-void BSTArray_dtor_TESObjectREFR_Events_9(Arena* arena)
+void BSTArray_dtor_BGSOnPlayerSwimmingEvent(Arena* arena)
 {
     if (arena->storage)
     {
@@ -2433,10 +2433,10 @@ void BSTArray_dtor_TESObjectREFR_Events_9(Arena* arena)
     BSTArrayBase_dtor(&arena->state);
     return BSTArrayHeapAllocator_dtor(arena);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_9
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerSwimmingEvent
 
 // @f4 0x140449320
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_10 {
+namespace ns_BSTArray_dtor_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2445,11 +2445,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_10();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnPlayerUseWorkBenchEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_10()
+void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_dtor_BGSOnPlayerUseWorkBenchEvent()
 {
     if (data) {
         Deallocate();
@@ -2458,10 +2458,10 @@ void BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_dtor_TESObjectRE
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_10
+}   // namespace ns_BSTArray_dtor_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x140449360
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_11 {
+namespace ns_BSTArray_dtor_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2470,11 +2470,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_11();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BGSOnSpeechChallengeAvailable();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_dtor_TESObjectREFR_Events_11()
+void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_dtor_BGSOnSpeechChallengeAvailable()
 {
     if (data) {
         Deallocate();
@@ -2483,7 +2483,7 @@ void BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_dtor_TESObjectR
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_11
+}   // namespace ns_BSTArray_dtor_BGSOnSpeechChallengeAvailable
 
 // @f4 0x1404493a0
 namespace ns_BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_dtor {
@@ -2586,7 +2586,7 @@ void BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivateEven
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1404494a0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_12 {
+namespace ns_BSTArray_dtor_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2595,11 +2595,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_12();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESActiveEffectApplyRemoveEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_12()
+void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_dtor_TESActiveEffectApplyRemoveEvent()
 {
     if (data) {
         Deallocate();
@@ -2608,10 +2608,10 @@ void BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_dtor_TESObjec
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_12
+}   // namespace ns_BSTArray_dtor_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x1404494e0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_13 {
+namespace ns_BSTArray_dtor_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2620,11 +2620,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_13();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESActorLocationChangeEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_13()
+void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_dtor_TESActorLocationChangeEvent()
 {
     if (data) {
         Deallocate();
@@ -2633,7 +2633,7 @@ void BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_dtor_TESObjectREF
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_13
+}   // namespace ns_BSTArray_dtor_TESActorLocationChangeEvent
 
 // @f4 0x140449520
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_dtor {
@@ -2661,7 +2661,7 @@ void BSTEventSinkTESBookReadEventPtrArray::BSTArray_BSTEventSink_TESBookReadEven
 }   // namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449560
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_14 {
+namespace ns_BSTArray_dtor_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2670,11 +2670,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCellAttachDetachEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_14();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESCellAttachDetachEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_14()
+void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_dtor_TESCellAttachDetachEvent()
 {
     if (data) {
         Deallocate();
@@ -2683,7 +2683,7 @@ void BSTEventSinkTESCellAttachDetachEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_14
+}   // namespace ns_BSTArray_dtor_TESCellAttachDetachEvent
 
 // @f4 0x1404495a0
 namespace ns_BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_dtor {
@@ -2711,7 +2711,7 @@ void BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_BSTEventSink_TESCellF
 }   // namespace ns_BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1404495e0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_15 {
+namespace ns_BSTArray_dtor_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2720,11 +2720,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_15();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESCellReadyToApplyDecalsEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_15()
+void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_dtor_TESCellReadyToApplyDecalsEvent()
 {
     if (data) {
         Deallocate();
@@ -2733,7 +2733,7 @@ void BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_dtor_TESObject
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_15
+}   // namespace ns_BSTArray_dtor_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x140449620
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_dtor {
@@ -2761,7 +2761,7 @@ void BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEvent_BS
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449660
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_16 {
+namespace ns_BSTArray_dtor_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2770,11 +2770,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_16();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESCommandModeCompleteCommandEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_16()
+void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_dtor_TESCommandModeCompleteCommandEvent()
 {
     if (data) {
         Deallocate();
@@ -2783,10 +2783,10 @@ void BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_dtor_TESOb
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_16
+}   // namespace ns_BSTArray_dtor_TESCommandModeCompleteCommandEvent
 
 // @f4 0x1404496a0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_17 {
+namespace ns_BSTArray_dtor_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2795,11 +2795,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeEnterEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_17();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESCommandModeEnterEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_17()
+void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_dtor_TESCommandModeEnterEvent()
 {
     if (data) {
         Deallocate();
@@ -2808,7 +2808,7 @@ void BSTEventSinkTESCommandModeEnterEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_17
+}   // namespace ns_BSTArray_dtor_TESCommandModeEnterEvent
 
 // @f4 0x1404496e0
 namespace ns_BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_dtor {
@@ -2836,7 +2836,7 @@ void BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_BSTEventSink_TESComma
 }   // namespace ns_BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449720
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_18 {
+namespace ns_BSTArray_dtor_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2845,11 +2845,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_18();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESCommandModeGiveCommandEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_18()
+void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_dtor_TESCommandModeGiveCommandEvent()
 {
     if (data) {
         Deallocate();
@@ -2858,7 +2858,7 @@ void BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_dtor_TESObject
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_18
+}   // namespace ns_BSTArray_dtor_TESCommandModeGiveCommandEvent
 
 // @f4 0x140449760
 namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_dtor {
@@ -2886,7 +2886,7 @@ void BSTEventSinkTESConsciousnessEventPtrArray::BSTArray_BSTEventSink_TESConscio
 }   // namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1404497a0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_19 {
+namespace ns_BSTArray_dtor_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2895,11 +2895,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESContainerChangedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESContainerChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_19();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESContainerChangedEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_19()
+void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_dtor_TESContainerChangedEvent()
 {
     if (data) {
         Deallocate();
@@ -2908,7 +2908,7 @@ void BSTEventSinkTESContainerChangedEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_19
+}   // namespace ns_BSTArray_dtor_TESContainerChangedEvent
 
 // @f4 0x1404497e0
 namespace ns_BSTArray_BSTEventSink_TESDeathEvent_BSTArrayHeapAllocator_dtor {
@@ -2961,7 +2961,7 @@ void BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_BSTEventSink_TESDeferred
 }   // namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449860
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_20 {
+namespace ns_BSTArray_dtor_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2970,11 +2970,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_20();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESDestructionStageChangedEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_20()
+void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_dtor_TESDestructionStageChangedEvent()
 {
     if (data) {
         Deallocate();
@@ -2983,7 +2983,7 @@ void BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_dtor_TESObjec
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_20
+}   // namespace ns_BSTArray_dtor_TESDestructionStageChangedEvent
 
 // @f4 0x1404498a0
 namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_dtor {
@@ -3361,7 +3361,7 @@ void BSTEventSinkTESLockChangedEventPtrArray::BSTArray_BSTEventSink_TESLockChang
 }   // namespace ns_BSTArray_BSTEventSink_TESLockChangedEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449c60
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_21 {
+namespace ns_BSTArray_dtor_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3370,11 +3370,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESMagicEffectApplyEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_21();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESMagicEffectApplyEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_21()
+void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_dtor_TESMagicEffectApplyEvent()
 {
     if (data) {
         Deallocate();
@@ -3383,7 +3383,7 @@ void BSTEventSinkTESMagicEffectApplyEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_21
+}   // namespace ns_BSTArray_dtor_TESMagicEffectApplyEvent
 
 // @f4 0x140449ca0
 namespace ns_BSTArray_BSTEventSink_TESMagicWardHitEvent_BSTArrayHeapAllocator_dtor {
@@ -3436,7 +3436,7 @@ void BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_BSTEventSink_TESObjectLo
 }   // namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449d20
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_22 {
+namespace ns_BSTArray_dtor_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3445,11 +3445,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_22();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESObjectREFRTranslationEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_22()
+void BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_dtor_TESObjectREFRTranslationEvent()
 {
     if (data) {
         Deallocate();
@@ -3458,10 +3458,10 @@ void BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_dtor_TESObjectR
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_22
+}   // namespace ns_BSTArray_dtor_TESObjectREFRTranslationEvent
 
 // @f4 0x140449d60
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_23 {
+namespace ns_BSTArray_dtor_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3470,11 +3470,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_23();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESOnPCDialogueTargetEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_23()
+void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_dtor_TESOnPCDialogueTargetEvent()
 {
     if (data) {
         Deallocate();
@@ -3483,7 +3483,7 @@ void BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_dtor_TESObjectREFR
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_23
+}   // namespace ns_BSTArray_dtor_TESOnPCDialogueTargetEvent
 
 // @f4 0x140449da0
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_dtor {
@@ -3586,7 +3586,7 @@ void BSTEventSinkTESPickNewIdleEventPtrArray::BSTArray_BSTEventSink_TESPickNewId
 }   // namespace ns_BSTArray_BSTEventSink_TESPickNewIdleEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449ea0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_24 {
+namespace ns_BSTArray_dtor_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3595,11 +3595,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESPickpocketFailedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_24();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESPickpocketFailedEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_24()
+void BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_dtor_TESPickpocketFailedEvent()
 {
     if (data) {
         Deallocate();
@@ -3608,7 +3608,7 @@ void BSTEventSinkTESPickpocketFailedEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_24
+}   // namespace ns_BSTArray_dtor_TESPickpocketFailedEvent
 
 // @f4 0x140449ee0
 namespace ns_BSTArray_BSTEventSink_TESQuestInitEvent_BSTArrayHeapAllocator_dtor {
@@ -3661,7 +3661,7 @@ void BSTEventSinkTESQuestStageEventPtrArray::BSTArray_BSTEventSink_TESQuestStage
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140449f60
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_25 {
+namespace ns_BSTArray_dtor_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3670,11 +3670,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_25();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESQuestStageItemDoneEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_25()
+void BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_dtor_TESQuestStageItemDoneEvent()
 {
     if (data) {
         Deallocate();
@@ -3683,7 +3683,7 @@ void BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_dtor_TESObjectREFR
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_25
+}   // namespace ns_BSTArray_dtor_TESQuestStageItemDoneEvent
 
 // @f4 0x140449fa0
 namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_dtor {
@@ -3736,7 +3736,7 @@ void BSTEventSinkTESResetEventPtrArray::BSTArray_BSTEventSink_TESResetEvent_BSTA
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14044a020
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_26 {
+namespace ns_BSTArray_dtor_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3745,11 +3745,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_26();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESResolveNPCTemplatesEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_26()
+void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_dtor_TESResolveNPCTemplatesEvent()
 {
     if (data) {
         Deallocate();
@@ -3758,7 +3758,7 @@ void BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_dtor_TESObjectREF
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_26
+}   // namespace ns_BSTArray_dtor_TESResolveNPCTemplatesEvent
 
 // @f4 0x14044a060
 namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_dtor {
@@ -3936,7 +3936,7 @@ void BSTEventSinkTESSpellCastEventPtrArray::BSTArray_BSTEventSink_TESSpellCastEv
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14044a220
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_27 {
+namespace ns_BSTArray_dtor_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3945,11 +3945,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_27();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TESSwitchRaceCompleteEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_27()
+void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_dtor_TESSwitchRaceCompleteEvent()
 {
     if (data) {
         Deallocate();
@@ -3958,7 +3958,7 @@ void BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_dtor_TESObjectREFR
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_27
+}   // namespace ns_BSTArray_dtor_TESSwitchRaceCompleteEvent
 
 // @f4 0x14044a260
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_dtor {
@@ -4186,7 +4186,7 @@ void BSTEventSinkTESWaitStopEventPtrArray::BSTArray_BSTEventSink_TESWaitStopEven
 }   // namespace ns_BSTArray_BSTEventSink_TESWaitStopEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14044a4a0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_28 {
+namespace ns_BSTArray_dtor_TerminalMenuItemRunEvent {
 struct BSTEventSinkTerminalMenuItemRunEvent;  // BSTEventSink<TerminalMenuItemRunEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4195,11 +4195,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<TerminalMenuItemRunEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTerminalMenuItemRunEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_28();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_TerminalMenuItemRunEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_28()
+void BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_dtor_TerminalMenuItemRunEvent()
 {
     if (data) {
         Deallocate();
@@ -4208,10 +4208,10 @@ void BSTEventSinkTerminalMenuItemRunEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_28
+}   // namespace ns_BSTArray_dtor_TerminalMenuItemRunEvent
 
 // @f4 0x14044a4e0
-namespace ns_BSTArray_dtor_TESObjectREFR_Events_29 {
+namespace ns_BSTArray_dtor_WorkshopNPCTransferEvent {
 struct BSTEventSinkWorkshopNPCTransferEvent;  // BSTEventSink<WorkshopNPCTransferEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4220,11 +4220,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<WorkshopNPCTransferEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkWorkshopNPCTransferEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_TESObjectREFR_Events_29();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_WorkshopNPCTransferEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_dtor_TESObjectREFR_Events_29()
+void BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_dtor_WorkshopNPCTransferEvent()
 {
     if (data) {
         Deallocate();
@@ -4233,7 +4233,7 @@ void BSTEventSinkWorkshopNPCTransferEventPtrArray::BSTArray_dtor_TESObjectREFR_E
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_TESObjectREFR_Events_29
+}   // namespace ns_BSTArray_dtor_WorkshopNPCTransferEvent
 
 // @f4 0x14044a520
 namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_dtor {
@@ -10104,7 +10104,7 @@ void TESTriggerLeaveEvent_dtor(Pair* p) {
 }   // namespace ns_TESTriggerLeaveEvent_dtor
 
 // @f4 0x14044f400
-namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks_IEventCallback {
+namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -10115,11 +10115,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks_IEventCallback(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks_IEventCallback(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -10131,7 +10131,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_REFREventCallbacks_IEventCallbac
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks_IEventCallback
+}   // namespace ns_BSTSmartPointer_operator_assign_REFREventCallbacks
 
 // @f4 0x140450ee0
 namespace ns_REFREventCallbacks_IEventCallback_scalar_deleting_dtor {
@@ -10271,16 +10271,16 @@ uint32_t BSTEventSinkBGSLocationLoadedEventPtrArray::BSTArray_BSTEventSink_BGSLo
 }   // namespace ns_BSTArray_BSTEventSink_BGSLocationLoadedEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140451050
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerCompanionDismiss {
+namespace ns_BSTArray_Add_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerCompanionDismissPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& item)
+uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_Add_BGSOnPlayerCompanionDismiss(BSTEventSinkBGSOnPlayerCompanionDismiss* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
@@ -10289,19 +10289,19 @@ uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::BSTArray_Add_BSTEventS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerCompanionDismiss
+}   // namespace ns_BSTArray_Add_BGSOnPlayerCompanionDismiss
 
 // @f4 0x1404510b0
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerCreateRobotEvent {
+namespace ns_BSTArray_Add_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_Add_BGSOnPlayerCreateRobotEvent(BSTEventSinkBGSOnPlayerCreateRobotEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
@@ -10310,19 +10310,19 @@ uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::BSTArray_Add_BSTEventS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerCreateRobotEvent
+}   // namespace ns_BSTArray_Add_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x140451110
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerEnterVertibirdEvent {
+namespace ns_BSTArray_Add_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_Add_BGSOnPlayerEnterVertibirdEvent(BSTEventSinkBGSOnPlayerEnterVertibirdEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
@@ -10331,19 +10331,19 @@ uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::BSTArray_Add_BSTEve
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerEnterVertibirdEvent
+}   // namespace ns_BSTArray_Add_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x140451170
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerFallLongDistances {
+namespace ns_BSTArray_Add_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& item)
+uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_Add_BGSOnPlayerFallLongDistances(BSTEventSinkBGSOnPlayerFallLongDistances* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
@@ -10352,19 +10352,19 @@ uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::BSTArray_Add_BSTEvent
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerFallLongDistances
+}   // namespace ns_BSTArray_Add_BGSOnPlayerFallLongDistances
 
 // @f4 0x1404511d0
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerFireWeaponEvent {
+namespace ns_BSTArray_Add_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerFireWeaponEvent(BSTEventSinkBGSOnPlayerFireWeaponEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
@@ -10373,19 +10373,19 @@ uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::BSTArray_Add_BSTEventSi
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerFireWeaponEvent
+}   // namespace ns_BSTArray_Add_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x140451230
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerHealTeammateEvent {
+namespace ns_BSTArray_Add_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_Add_BGSOnPlayerHealTeammateEvent(BSTEventSinkBGSOnPlayerHealTeammateEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
@@ -10394,19 +10394,19 @@ uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::BSTArray_Add_BSTEvent
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerHealTeammateEvent
+}   // namespace ns_BSTArray_Add_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x140451290
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerModArmorWeaponEvent {
+namespace ns_BSTArray_Add_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_Add_BGSOnPlayerModArmorWeaponEvent(BSTEventSinkBGSOnPlayerModArmorWeaponEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
@@ -10415,7 +10415,7 @@ uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::BSTArray_Add_BSTEve
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerModArmorWeaponEvent
+}   // namespace ns_BSTArray_Add_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x1404512f0
 namespace ns_BSTArray_BSTEventSink_BGSOnPlayerModRobotEvent_BSTArrayHeapAllocator_Add {
@@ -10460,16 +10460,16 @@ uint32_t BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::BSTArray_BSTEventSink_BGS
 }   // namespace ns_BSTArray_BSTEventSink_BGSOnPlayerSwimmingEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404513b0
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerUseWorkBenchEvent {
+namespace ns_BSTArray_Add_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_Add_BSTEventSink_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& item)
+uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_Add_BGSOnPlayerUseWorkBenchEvent(BSTEventSinkBGSOnPlayerUseWorkBenchEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
@@ -10478,19 +10478,19 @@ uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::BSTArray_Add_BSTEvent
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnPlayerUseWorkBenchEvent
+}   // namespace ns_BSTArray_Add_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x140451410
-namespace ns_BSTArray_Add_BSTEventSink_BGSOnSpeechChallengeAvailable {
+namespace ns_BSTArray_Add_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_Add_BSTEventSink_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& item)
+uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_Add_BGSOnSpeechChallengeAvailable(BSTEventSinkBGSOnSpeechChallengeAvailable* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
@@ -10499,7 +10499,7 @@ uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::BSTArray_Add_BSTEven
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BGSOnSpeechChallengeAvailable
+}   // namespace ns_BSTArray_Add_BGSOnSpeechChallengeAvailable
 
 // @f4 0x140451470
 namespace ns_BSTArray_BSTEventSink_BGSRadiationDamageEvent_BSTArrayHeapAllocator_Add {
@@ -10586,16 +10586,16 @@ uint32_t BSTEventSinkTESActivateEventPtrArray::BSTArray_BSTEventSink_TESActivate
 }   // namespace ns_BSTArray_BSTEventSink_TESActivateEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404515f0
-namespace ns_BSTArray_Add_BSTEventSink_TESActiveEffectApplyRemoveEvent {
+namespace ns_BSTArray_Add_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_Add_BSTEventSink_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& item)
+uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_Add_TESActiveEffectApplyRemoveEvent(BSTEventSinkTESActiveEffectApplyRemoveEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
@@ -10604,19 +10604,19 @@ uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::BSTArray_Add_BSTEv
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESActiveEffectApplyRemoveEvent
+}   // namespace ns_BSTArray_Add_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x140451650
-namespace ns_BSTArray_Add_BSTEventSink_TESActorLocationChangeEvent {
+namespace ns_BSTArray_Add_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESActorLocationChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_Add_BSTEventSink_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& item)
+uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_Add_TESActorLocationChangeEvent(BSTEventSinkTESActorLocationChangeEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
@@ -10625,7 +10625,7 @@ uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::BSTArray_Add_BSTEventS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESActorLocationChangeEvent
+}   // namespace ns_BSTArray_Add_TESActorLocationChangeEvent
 
 // @f4 0x1404516b0
 namespace ns_BSTArray_BSTEventSink_TESBookReadEvent_BSTArrayHeapAllocator_Add {
@@ -10691,16 +10691,16 @@ uint32_t BSTEventSinkTESCellFullyLoadedEventPtrArray::BSTArray_BSTEventSink_TESC
 }   // namespace ns_BSTArray_BSTEventSink_TESCellFullyLoadedEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404517d0
-namespace ns_BSTArray_Add_BSTEventSink_TESCellReadyToApplyDecalsEvent {
+namespace ns_BSTArray_Add_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_Add_BSTEventSink_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& item)
+uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_Add_TESCellReadyToApplyDecalsEvent(BSTEventSinkTESCellReadyToApplyDecalsEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
@@ -10709,7 +10709,7 @@ uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::BSTArray_Add_BSTEve
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESCellReadyToApplyDecalsEvent
+}   // namespace ns_BSTArray_Add_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x140451830
 namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Add {
@@ -10733,16 +10733,16 @@ uint32_t BSTEventSinkTESCombatEventPtrArray::BSTArray_BSTEventSink_TESCombatEven
 }   // namespace ns_BSTArray_BSTEventSink_TESCombatEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140451890
-namespace ns_BSTArray_Add_BSTEventSink_TESCommandModeCompleteCommandEvent {
+namespace ns_BSTArray_Add_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeCompleteCommandEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_Add_BSTEventSink_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& item)
+uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_Add_TESCommandModeCompleteCommandEvent(BSTEventSinkTESCommandModeCompleteCommandEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
@@ -10751,7 +10751,7 @@ uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::BSTArray_Add_BS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESCommandModeCompleteCommandEvent
+}   // namespace ns_BSTArray_Add_TESCommandModeCompleteCommandEvent
 
 // @f4 0x1404518f0
 namespace ns_BSTArray_BSTEventSink_TESCommandModeEnterEvent_BSTArrayHeapAllocator_Add {
@@ -10796,16 +10796,16 @@ uint32_t BSTEventSinkTESCommandModeExitEventPtrArray::BSTArray_BSTEventSink_TESC
 }   // namespace ns_BSTArray_BSTEventSink_TESCommandModeExitEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404519b0
-namespace ns_BSTArray_Add_BSTEventSink_TESCommandModeGiveCommandEvent {
+namespace ns_BSTArray_Add_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESCommandModeGiveCommandEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_Add_BSTEventSink_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& item)
+uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_Add_TESCommandModeGiveCommandEvent(BSTEventSinkTESCommandModeGiveCommandEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
@@ -10814,7 +10814,7 @@ uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::BSTArray_Add_BSTEve
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESCommandModeGiveCommandEvent
+}   // namespace ns_BSTArray_Add_TESCommandModeGiveCommandEvent
 
 // @f4 0x140451a10
 namespace ns_BSTArray_BSTEventSink_TESConsciousnessEvent_BSTArrayHeapAllocator_Add {
@@ -10901,16 +10901,16 @@ uint32_t BSTEventSinkTESDeferredKillEventPtrArray::BSTArray_BSTEventSink_TESDefe
 }   // namespace ns_BSTArray_BSTEventSink_TESDeferredKillEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140451b90
-namespace ns_BSTArray_Add_BSTEventSink_TESDestructionStageChangedEvent {
+namespace ns_BSTArray_Add_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESDestructionStageChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_Add_BSTEventSink_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& item)
+uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_Add_TESDestructionStageChangedEvent(BSTEventSinkTESDestructionStageChangedEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
@@ -10919,7 +10919,7 @@ uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::BSTArray_Add_BSTEv
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESDestructionStageChangedEvent
+}   // namespace ns_BSTArray_Add_TESDestructionStageChangedEvent
 
 // @f4 0x140451bf0
 namespace ns_BSTArray_BSTEventSink_TESEnterBleedoutEvent_BSTArrayHeapAllocator_Add {
@@ -11300,16 +11300,16 @@ uint32_t BSTEventSinkTESObjectLoadedEventPtrArray::BSTArray_BSTEventSink_TESObje
 }   // namespace ns_BSTArray_BSTEventSink_TESObjectLoadedEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1404522b0
-namespace ns_BSTArray_Add_BSTEventSink_TESObjectREFRTranslationEvent {
+namespace ns_BSTArray_Add_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESObjectREFRTranslationEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_Add_BSTEventSink_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& item)
+uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_Add_TESObjectREFRTranslationEvent(BSTEventSinkTESObjectREFRTranslationEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
@@ -11318,19 +11318,19 @@ uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::BSTArray_Add_BSTEven
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESObjectREFRTranslationEvent
+}   // namespace ns_BSTArray_Add_TESObjectREFRTranslationEvent
 
 // @f4 0x140452310
-namespace ns_BSTArray_Add_BSTEventSink_TESOnPCDialogueTargetEvent {
+namespace ns_BSTArray_Add_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESOnPCDialogueTargetEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_Add_BSTEventSink_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& item)
+uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_Add_TESOnPCDialogueTargetEvent(BSTEventSinkTESOnPCDialogueTargetEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
@@ -11339,7 +11339,7 @@ uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::BSTArray_Add_BSTEventSi
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESOnPCDialogueTargetEvent
+}   // namespace ns_BSTArray_Add_TESOnPCDialogueTargetEvent
 
 // @f4 0x140452370
 namespace ns_BSTArray_BSTEventSink_TESOpenCloseEvent_BSTArrayHeapAllocator_Add {
@@ -11489,16 +11489,16 @@ uint32_t BSTEventSinkTESQuestStageEventPtrArray::BSTArray_BSTEventSink_TESQuestS
 }   // namespace ns_BSTArray_BSTEventSink_TESQuestStageEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140452610
-namespace ns_BSTArray_Add_BSTEventSink_TESQuestStageItemDoneEvent {
+namespace ns_BSTArray_Add_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESQuestStageItemDoneEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_Add_BSTEventSink_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& item)
+uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_Add_TESQuestStageItemDoneEvent(BSTEventSinkTESQuestStageItemDoneEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
@@ -11507,7 +11507,7 @@ uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::BSTArray_Add_BSTEventSi
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESQuestStageItemDoneEvent
+}   // namespace ns_BSTArray_Add_TESQuestStageItemDoneEvent
 
 // @f4 0x140452670
 namespace ns_BSTArray_BSTEventSink_TESQuestStartStopEvent_BSTArrayHeapAllocator_Add {
@@ -11552,16 +11552,16 @@ uint32_t BSTEventSinkTESResetEventPtrArray::BSTArray_BSTEventSink_TESResetEvent_
 }   // namespace ns_BSTArray_BSTEventSink_TESResetEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140452730
-namespace ns_BSTArray_Add_BSTEventSink_TESResolveNPCTemplatesEvent {
+namespace ns_BSTArray_Add_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESResolveNPCTemplatesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_Add_BSTEventSink_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& item)
+uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_Add_TESResolveNPCTemplatesEvent(BSTEventSinkTESResolveNPCTemplatesEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
@@ -11570,7 +11570,7 @@ uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::BSTArray_Add_BSTEventS
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESResolveNPCTemplatesEvent
+}   // namespace ns_BSTArray_Add_TESResolveNPCTemplatesEvent
 
 // @f4 0x140452790
 namespace ns_BSTArray_BSTEventSink_TESSceneActionEvent_BSTArrayHeapAllocator_Add {
@@ -11720,16 +11720,16 @@ uint32_t BSTEventSinkTESSpellCastEventPtrArray::BSTArray_BSTEventSink_TESSpellCa
 }   // namespace ns_BSTArray_BSTEventSink_TESSpellCastEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140452a30
-namespace ns_BSTArray_Add_BSTEventSink_TESSwitchRaceCompleteEvent {
+namespace ns_BSTArray_Add_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkTESSwitchRaceCompleteEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_Add_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+    uint32_t BSTArray_Add_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_Add_BSTEventSink_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& item)
+uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_Add_TESSwitchRaceCompleteEvent(BSTEventSinkTESSwitchRaceCompleteEvent* const& item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     uint32_t index = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
@@ -11738,7 +11738,7 @@ uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::BSTArray_Add_BSTEventSi
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_TESSwitchRaceCompleteEvent
+}   // namespace ns_BSTArray_Add_TESSwitchRaceCompleteEvent
 
 // @f4 0x140452a90
 namespace ns_BSTArray_BSTEventSink_TESTopicInfoEvent_BSTArrayHeapAllocator_Add {
@@ -11993,7 +11993,7 @@ uint32_t BSTEventSinkTESHitEventPtrArray::BSTArray_BSTEventSink_TESHitEvent_BSTA
 }   // namespace ns_BSTArray_BSTEventSink_TESHitEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140452f10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events {
+namespace ns_BSTArray_AddUninitialized_BGSEventProcessedEvent {
 struct BSTEventSinkBGSEventProcessedEvent;  // BSTEventSink<BGSEventProcessedEvent>
 
 // BSTArray<BSTEventSink<BGSEventProcessedEvent>*, BSTArrayHeapAllocator>
@@ -12008,10 +12008,10 @@ uint32_t BSTEventSinkBGSEventProcessedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSEventProcessedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events
+}   // namespace ns_BSTArray_AddUninitialized_BGSEventProcessedEvent
 
 // @f4 0x140452f50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_2 {
+namespace ns_BSTArray_AddUninitialized_BGSLocationLoadedEvent {
 struct BSTEventSinkBGSLocationLoadedEvent;  // BSTEventSink<BGSLocationLoadedEvent>
 
 // BSTArray<BSTEventSink<BGSLocationLoadedEvent>*, BSTArrayHeapAllocator>
@@ -12026,10 +12026,10 @@ uint32_t BSTEventSinkBGSLocationLoadedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSLocationLoadedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_2
+}   // namespace ns_BSTArray_AddUninitialized_BGSLocationLoadedEvent
 
 // @f4 0x140452f90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_3 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerCompanionDismiss {
 struct BSTEventSinkBGSOnPlayerCompanionDismiss;  // BSTEventSink<BGSOnPlayerCompanionDismiss>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCompanionDismiss>*, BSTArrayHeapAllocator>
@@ -12044,10 +12044,10 @@ uint32_t BSTEventSinkBGSOnPlayerCompanionDismissPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerCompanionDismiss*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_3
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerCompanionDismiss
 
 // @f4 0x140452fd0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_4 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerCreateRobotEvent {
 struct BSTEventSinkBGSOnPlayerCreateRobotEvent;  // BSTEventSink<BGSOnPlayerCreateRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerCreateRobotEvent>*, BSTArrayHeapAllocator>
@@ -12062,10 +12062,10 @@ uint32_t BSTEventSinkBGSOnPlayerCreateRobotEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerCreateRobotEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_4
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerCreateRobotEvent
 
 // @f4 0x140453010
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_5 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerEnterVertibirdEvent {
 struct BSTEventSinkBGSOnPlayerEnterVertibirdEvent;  // BSTEventSink<BGSOnPlayerEnterVertibirdEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerEnterVertibirdEvent>*, BSTArrayHeapAllocator>
@@ -12080,10 +12080,10 @@ uint32_t BSTEventSinkBGSOnPlayerEnterVertibirdEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerEnterVertibirdEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_5
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerEnterVertibirdEvent
 
 // @f4 0x140453050
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_6 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerFallLongDistances {
 struct BSTEventSinkBGSOnPlayerFallLongDistances;  // BSTEventSink<BGSOnPlayerFallLongDistances>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFallLongDistances>*, BSTArrayHeapAllocator>
@@ -12098,10 +12098,10 @@ uint32_t BSTEventSinkBGSOnPlayerFallLongDistancesPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerFallLongDistances*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_6
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerFallLongDistances
 
 // @f4 0x140453090
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_7 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerFireWeaponEvent {
 struct BSTEventSinkBGSOnPlayerFireWeaponEvent;  // BSTEventSink<BGSOnPlayerFireWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerFireWeaponEvent>*, BSTArrayHeapAllocator>
@@ -12116,10 +12116,10 @@ uint32_t BSTEventSinkBGSOnPlayerFireWeaponEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerFireWeaponEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_7
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerFireWeaponEvent
 
 // @f4 0x1404530d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_8 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerHealTeammateEvent {
 struct BSTEventSinkBGSOnPlayerHealTeammateEvent;  // BSTEventSink<BGSOnPlayerHealTeammateEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerHealTeammateEvent>*, BSTArrayHeapAllocator>
@@ -12134,10 +12134,10 @@ uint32_t BSTEventSinkBGSOnPlayerHealTeammateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerHealTeammateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_8
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerHealTeammateEvent
 
 // @f4 0x140453110
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_9 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerModArmorWeaponEvent {
 struct BSTEventSinkBGSOnPlayerModArmorWeaponEvent;  // BSTEventSink<BGSOnPlayerModArmorWeaponEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModArmorWeaponEvent>*, BSTArrayHeapAllocator>
@@ -12152,10 +12152,10 @@ uint32_t BSTEventSinkBGSOnPlayerModArmorWeaponEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerModArmorWeaponEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_9
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerModArmorWeaponEvent
 
 // @f4 0x140453150
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_10 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerModRobotEvent {
 struct BSTEventSinkBGSOnPlayerModRobotEvent;  // BSTEventSink<BGSOnPlayerModRobotEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerModRobotEvent>*, BSTArrayHeapAllocator>
@@ -12170,10 +12170,10 @@ uint32_t BSTEventSinkBGSOnPlayerModRobotEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerModRobotEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_10
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerModRobotEvent
 
 // @f4 0x140453190
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_11 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerSwimmingEvent {
 struct BSTEventSinkBGSOnPlayerSwimmingEvent;  // BSTEventSink<BGSOnPlayerSwimmingEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerSwimmingEvent>*, BSTArrayHeapAllocator>
@@ -12188,10 +12188,10 @@ uint32_t BSTEventSinkBGSOnPlayerSwimmingEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerSwimmingEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_11
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerSwimmingEvent
 
 // @f4 0x1404531d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_12 {
+namespace ns_BSTArray_AddUninitialized_BGSOnPlayerUseWorkBenchEvent {
 struct BSTEventSinkBGSOnPlayerUseWorkBenchEvent;  // BSTEventSink<BGSOnPlayerUseWorkBenchEvent>
 
 // BSTArray<BSTEventSink<BGSOnPlayerUseWorkBenchEvent>*, BSTArrayHeapAllocator>
@@ -12206,10 +12206,10 @@ uint32_t BSTEventSinkBGSOnPlayerUseWorkBenchEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnPlayerUseWorkBenchEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_12
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnPlayerUseWorkBenchEvent
 
 // @f4 0x140453210
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_13 {
+namespace ns_BSTArray_AddUninitialized_BGSOnSpeechChallengeAvailable {
 struct BSTEventSinkBGSOnSpeechChallengeAvailable;  // BSTEventSink<BGSOnSpeechChallengeAvailable>
 
 // BSTArray<BSTEventSink<BGSOnSpeechChallengeAvailable>*, BSTArrayHeapAllocator>
@@ -12224,10 +12224,10 @@ uint32_t BSTEventSinkBGSOnSpeechChallengeAvailablePtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSOnSpeechChallengeAvailable*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_13
+}   // namespace ns_BSTArray_AddUninitialized_BGSOnSpeechChallengeAvailable
 
 // @f4 0x140453250
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_14 {
+namespace ns_BSTArray_AddUninitialized_BGSRadiationDamageEvent {
 struct BSTEventSinkBGSRadiationDamageEvent;  // BSTEventSink<BGSRadiationDamageEvent>
 
 // BSTArray<BSTEventSink<BGSRadiationDamageEvent>*, BSTArrayHeapAllocator>
@@ -12242,10 +12242,10 @@ uint32_t BSTEventSinkBGSRadiationDamageEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSRadiationDamageEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_14
+}   // namespace ns_BSTArray_AddUninitialized_BGSRadiationDamageEvent
 
 // @f4 0x140453290
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_15 {
+namespace ns_BSTArray_AddUninitialized_HolotapeChatterEvent {
 struct BSTEventSinkHolotapeChatterEvent;  // BSTEventSink<HolotapeChatterEvent>
 
 // BSTArray<BSTEventSink<HolotapeChatterEvent>*, BSTArrayHeapAllocator>
@@ -12260,10 +12260,10 @@ uint32_t BSTEventSinkHolotapeChatterEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHolotapeChatterEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_15
+}   // namespace ns_BSTArray_AddUninitialized_HolotapeChatterEvent
 
 // @f4 0x1404532d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_16 {
+namespace ns_BSTArray_AddUninitialized_HolotapePlayEvent {
 struct BSTEventSinkHolotapePlayEvent;  // BSTEventSink<HolotapePlayEvent>
 
 // BSTArray<BSTEventSink<HolotapePlayEvent>*, BSTArrayHeapAllocator>
@@ -12278,10 +12278,10 @@ uint32_t BSTEventSinkHolotapePlayEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkHolotapePlayEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_16
+}   // namespace ns_BSTArray_AddUninitialized_HolotapePlayEvent
 
 // @f4 0x140453310
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_17 {
+namespace ns_BSTArray_AddUninitialized_TESActivateEvent {
 struct BSTEventSinkTESActivateEvent;  // BSTEventSink<TESActivateEvent>
 
 // BSTArray<BSTEventSink<TESActivateEvent>*, BSTArrayHeapAllocator>
@@ -12296,10 +12296,10 @@ uint32_t BSTEventSinkTESActivateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESActivateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_17
+}   // namespace ns_BSTArray_AddUninitialized_TESActivateEvent
 
 // @f4 0x140453350
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_18 {
+namespace ns_BSTArray_AddUninitialized_TESActiveEffectApplyRemoveEvent {
 struct BSTEventSinkTESActiveEffectApplyRemoveEvent;  // BSTEventSink<TESActiveEffectApplyRemoveEvent>
 
 // BSTArray<BSTEventSink<TESActiveEffectApplyRemoveEvent>*, BSTArrayHeapAllocator>
@@ -12314,10 +12314,10 @@ uint32_t BSTEventSinkTESActiveEffectApplyRemoveEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESActiveEffectApplyRemoveEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_18
+}   // namespace ns_BSTArray_AddUninitialized_TESActiveEffectApplyRemoveEvent
 
 // @f4 0x140453390
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_19 {
+namespace ns_BSTArray_AddUninitialized_TESActorLocationChangeEvent {
 struct BSTEventSinkTESActorLocationChangeEvent;  // BSTEventSink<TESActorLocationChangeEvent>
 
 // BSTArray<BSTEventSink<TESActorLocationChangeEvent>*, BSTArrayHeapAllocator>
@@ -12332,10 +12332,10 @@ uint32_t BSTEventSinkTESActorLocationChangeEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESActorLocationChangeEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_19
+}   // namespace ns_BSTArray_AddUninitialized_TESActorLocationChangeEvent
 
 // @f4 0x1404533d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_20 {
+namespace ns_BSTArray_AddUninitialized_TESBookReadEvent {
 struct BSTEventSinkTESBookReadEvent;  // BSTEventSink<TESBookReadEvent>
 
 // BSTArray<BSTEventSink<TESBookReadEvent>*, BSTArrayHeapAllocator>
@@ -12350,10 +12350,10 @@ uint32_t BSTEventSinkTESBookReadEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESBookReadEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_20
+}   // namespace ns_BSTArray_AddUninitialized_TESBookReadEvent
 
 // @f4 0x140453410
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_21 {
+namespace ns_BSTArray_AddUninitialized_TESCellAttachDetachEvent {
 struct BSTEventSinkTESCellAttachDetachEvent;  // BSTEventSink<TESCellAttachDetachEvent>
 
 // BSTArray<BSTEventSink<TESCellAttachDetachEvent>*, BSTArrayHeapAllocator>
@@ -12368,10 +12368,10 @@ uint32_t BSTEventSinkTESCellAttachDetachEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCellAttachDetachEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_21
+}   // namespace ns_BSTArray_AddUninitialized_TESCellAttachDetachEvent
 
 // @f4 0x140453450
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_22 {
+namespace ns_BSTArray_AddUninitialized_TESCellFullyLoadedEvent {
 struct BSTEventSinkTESCellFullyLoadedEvent;  // BSTEventSink<TESCellFullyLoadedEvent>
 
 // BSTArray<BSTEventSink<TESCellFullyLoadedEvent>*, BSTArrayHeapAllocator>
@@ -12386,10 +12386,10 @@ uint32_t BSTEventSinkTESCellFullyLoadedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCellFullyLoadedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_22
+}   // namespace ns_BSTArray_AddUninitialized_TESCellFullyLoadedEvent
 
 // @f4 0x140453490
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_23 {
+namespace ns_BSTArray_AddUninitialized_TESCellReadyToApplyDecalsEvent {
 struct BSTEventSinkTESCellReadyToApplyDecalsEvent;  // BSTEventSink<TESCellReadyToApplyDecalsEvent>
 
 // BSTArray<BSTEventSink<TESCellReadyToApplyDecalsEvent>*, BSTArrayHeapAllocator>
@@ -12404,10 +12404,10 @@ uint32_t BSTEventSinkTESCellReadyToApplyDecalsEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCellReadyToApplyDecalsEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_23
+}   // namespace ns_BSTArray_AddUninitialized_TESCellReadyToApplyDecalsEvent
 
 // @f4 0x1404534d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_24 {
+namespace ns_BSTArray_AddUninitialized_TESCombatEvent {
 struct BSTEventSinkTESCombatEvent;  // BSTEventSink<TESCombatEvent>
 
 // BSTArray<BSTEventSink<TESCombatEvent>*, BSTArrayHeapAllocator>
@@ -12422,10 +12422,10 @@ uint32_t BSTEventSinkTESCombatEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCombatEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_24
+}   // namespace ns_BSTArray_AddUninitialized_TESCombatEvent
 
 // @f4 0x140453510
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_25 {
+namespace ns_BSTArray_AddUninitialized_TESCommandModeCompleteCommandEvent {
 struct BSTEventSinkTESCommandModeCompleteCommandEvent;  // BSTEventSink<TESCommandModeCompleteCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeCompleteCommandEvent>*, BSTArrayHeapAllocator>
@@ -12440,10 +12440,10 @@ uint32_t BSTEventSinkTESCommandModeCompleteCommandEventPtrArray::AddUninitialize
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCommandModeCompleteCommandEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_25
+}   // namespace ns_BSTArray_AddUninitialized_TESCommandModeCompleteCommandEvent
 
 // @f4 0x140453550
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_26 {
+namespace ns_BSTArray_AddUninitialized_TESCommandModeEnterEvent {
 struct BSTEventSinkTESCommandModeEnterEvent;  // BSTEventSink<TESCommandModeEnterEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeEnterEvent>*, BSTArrayHeapAllocator>
@@ -12458,10 +12458,10 @@ uint32_t BSTEventSinkTESCommandModeEnterEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCommandModeEnterEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_26
+}   // namespace ns_BSTArray_AddUninitialized_TESCommandModeEnterEvent
 
 // @f4 0x140453590
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_27 {
+namespace ns_BSTArray_AddUninitialized_TESCommandModeExitEvent {
 struct BSTEventSinkTESCommandModeExitEvent;  // BSTEventSink<TESCommandModeExitEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeExitEvent>*, BSTArrayHeapAllocator>
@@ -12476,10 +12476,10 @@ uint32_t BSTEventSinkTESCommandModeExitEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCommandModeExitEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_27
+}   // namespace ns_BSTArray_AddUninitialized_TESCommandModeExitEvent
 
 // @f4 0x1404535d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_28 {
+namespace ns_BSTArray_AddUninitialized_TESCommandModeGiveCommandEvent {
 struct BSTEventSinkTESCommandModeGiveCommandEvent;  // BSTEventSink<TESCommandModeGiveCommandEvent>
 
 // BSTArray<BSTEventSink<TESCommandModeGiveCommandEvent>*, BSTArrayHeapAllocator>
@@ -12494,10 +12494,10 @@ uint32_t BSTEventSinkTESCommandModeGiveCommandEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESCommandModeGiveCommandEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_28
+}   // namespace ns_BSTArray_AddUninitialized_TESCommandModeGiveCommandEvent
 
 // @f4 0x140453610
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_29 {
+namespace ns_BSTArray_AddUninitialized_TESConsciousnessEvent {
 struct BSTEventSinkTESConsciousnessEvent;  // BSTEventSink<TESConsciousnessEvent>
 
 // BSTArray<BSTEventSink<TESConsciousnessEvent>*, BSTArrayHeapAllocator>
@@ -12512,10 +12512,10 @@ uint32_t BSTEventSinkTESConsciousnessEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESConsciousnessEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_29
+}   // namespace ns_BSTArray_AddUninitialized_TESConsciousnessEvent
 
 // @f4 0x140453650
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_30 {
+namespace ns_BSTArray_AddUninitialized_TESContainerChangedEvent {
 struct BSTEventSinkTESContainerChangedEvent;  // BSTEventSink<TESContainerChangedEvent>
 
 // BSTArray<BSTEventSink<TESContainerChangedEvent>*, BSTArrayHeapAllocator>
@@ -12530,10 +12530,10 @@ uint32_t BSTEventSinkTESContainerChangedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESContainerChangedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_30
+}   // namespace ns_BSTArray_AddUninitialized_TESContainerChangedEvent
 
 // @f4 0x140453690
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_31 {
+namespace ns_BSTArray_AddUninitialized_TESDeathEvent {
 struct BSTEventSinkTESDeathEvent;  // BSTEventSink<TESDeathEvent>
 
 // BSTArray<BSTEventSink<TESDeathEvent>*, BSTArrayHeapAllocator>
@@ -12548,10 +12548,10 @@ uint32_t BSTEventSinkTESDeathEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESDeathEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_31
+}   // namespace ns_BSTArray_AddUninitialized_TESDeathEvent
 
 // @f4 0x1404536d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_32 {
+namespace ns_BSTArray_AddUninitialized_TESDeferredKillEvent {
 struct BSTEventSinkTESDeferredKillEvent;  // BSTEventSink<TESDeferredKillEvent>
 
 // BSTArray<BSTEventSink<TESDeferredKillEvent>*, BSTArrayHeapAllocator>
@@ -12566,10 +12566,10 @@ uint32_t BSTEventSinkTESDeferredKillEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESDeferredKillEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_32
+}   // namespace ns_BSTArray_AddUninitialized_TESDeferredKillEvent
 
 // @f4 0x140453710
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_33 {
+namespace ns_BSTArray_AddUninitialized_TESDestructionStageChangedEvent {
 struct BSTEventSinkTESDestructionStageChangedEvent;  // BSTEventSink<TESDestructionStageChangedEvent>
 
 // BSTArray<BSTEventSink<TESDestructionStageChangedEvent>*, BSTArrayHeapAllocator>
@@ -12584,10 +12584,10 @@ uint32_t BSTEventSinkTESDestructionStageChangedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESDestructionStageChangedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_33
+}   // namespace ns_BSTArray_AddUninitialized_TESDestructionStageChangedEvent
 
 // @f4 0x140453750
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_34 {
+namespace ns_BSTArray_AddUninitialized_TESEnterBleedoutEvent {
 struct BSTEventSinkTESEnterBleedoutEvent;  // BSTEventSink<TESEnterBleedoutEvent>
 
 // BSTArray<BSTEventSink<TESEnterBleedoutEvent>*, BSTArrayHeapAllocator>
@@ -12602,10 +12602,10 @@ uint32_t BSTEventSinkTESEnterBleedoutEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESEnterBleedoutEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_34
+}   // namespace ns_BSTArray_AddUninitialized_TESEnterBleedoutEvent
 
 // @f4 0x140453790
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_35 {
+namespace ns_BSTArray_AddUninitialized_TESEnterSneakingEvent {
 struct BSTEventSinkTESEnterSneakingEvent;  // BSTEventSink<TESEnterSneakingEvent>
 
 // BSTArray<BSTEventSink<TESEnterSneakingEvent>*, BSTArrayHeapAllocator>
@@ -12620,10 +12620,10 @@ uint32_t BSTEventSinkTESEnterSneakingEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESEnterSneakingEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_35
+}   // namespace ns_BSTArray_AddUninitialized_TESEnterSneakingEvent
 
 // @f4 0x1404537d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_36 {
+namespace ns_BSTArray_AddUninitialized_TESEquipEvent {
 struct BSTEventSinkTESEquipEvent;  // BSTEventSink<TESEquipEvent>
 
 // BSTArray<BSTEventSink<TESEquipEvent>*, BSTArrayHeapAllocator>
@@ -12638,10 +12638,10 @@ uint32_t BSTEventSinkTESEquipEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESEquipEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_36
+}   // namespace ns_BSTArray_AddUninitialized_TESEquipEvent
 
 // @f4 0x140453810
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_37 {
+namespace ns_BSTArray_AddUninitialized_TESEscortWaitStartEvent {
 struct BSTEventSinkTESEscortWaitStartEvent;  // BSTEventSink<TESEscortWaitStartEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStartEvent>*, BSTArrayHeapAllocator>
@@ -12656,10 +12656,10 @@ uint32_t BSTEventSinkTESEscortWaitStartEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESEscortWaitStartEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_37
+}   // namespace ns_BSTArray_AddUninitialized_TESEscortWaitStartEvent
 
 // @f4 0x140453850
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_38 {
+namespace ns_BSTArray_AddUninitialized_TESEscortWaitStopEvent {
 struct BSTEventSinkTESEscortWaitStopEvent;  // BSTEventSink<TESEscortWaitStopEvent>
 
 // BSTArray<BSTEventSink<TESEscortWaitStopEvent>*, BSTArrayHeapAllocator>
@@ -12674,10 +12674,10 @@ uint32_t BSTEventSinkTESEscortWaitStopEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESEscortWaitStopEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_38
+}   // namespace ns_BSTArray_AddUninitialized_TESEscortWaitStopEvent
 
 // @f4 0x140453890
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_39 {
+namespace ns_BSTArray_AddUninitialized_TESExitFurnitureEvent {
 struct BSTEventSinkTESExitFurnitureEvent;  // BSTEventSink<TESExitFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESExitFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -12692,10 +12692,10 @@ uint32_t BSTEventSinkTESExitFurnitureEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESExitFurnitureEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_39
+}   // namespace ns_BSTArray_AddUninitialized_TESExitFurnitureEvent
 
 // @f4 0x1404538d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_40 {
+namespace ns_BSTArray_AddUninitialized_TESFormDeleteEvent {
 struct BSTEventSinkTESFormDeleteEvent;  // BSTEventSink<TESFormDeleteEvent>
 
 // BSTArray<BSTEventSink<TESFormDeleteEvent>*, BSTArrayHeapAllocator>
@@ -12710,10 +12710,10 @@ uint32_t BSTEventSinkTESFormDeleteEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESFormDeleteEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_40
+}   // namespace ns_BSTArray_AddUninitialized_TESFormDeleteEvent
 
 // @f4 0x140453910
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_41 {
+namespace ns_BSTArray_AddUninitialized_TESFormIDRemapEvent {
 struct BSTEventSinkTESFormIDRemapEvent;  // BSTEventSink<TESFormIDRemapEvent>
 
 // BSTArray<BSTEventSink<TESFormIDRemapEvent>*, BSTArrayHeapAllocator>
@@ -12728,10 +12728,10 @@ uint32_t BSTEventSinkTESFormIDRemapEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESFormIDRemapEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_41
+}   // namespace ns_BSTArray_AddUninitialized_TESFormIDRemapEvent
 
 // @f4 0x140453950
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_42 {
+namespace ns_BSTArray_AddUninitialized_TESFurnitureEvent {
 struct BSTEventSinkTESFurnitureEvent;  // BSTEventSink<TESFurnitureEvent>
 
 // BSTArray<BSTEventSink<TESFurnitureEvent>*, BSTArrayHeapAllocator>
@@ -12746,10 +12746,10 @@ uint32_t BSTEventSinkTESFurnitureEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESFurnitureEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_42
+}   // namespace ns_BSTArray_AddUninitialized_TESFurnitureEvent
 
 // @f4 0x140453990
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_43 {
+namespace ns_BSTArray_AddUninitialized_TESGrabReleaseEvent {
 struct BSTEventSinkTESGrabReleaseEvent;  // BSTEventSink<TESGrabReleaseEvent>
 
 // BSTArray<BSTEventSink<TESGrabReleaseEvent>*, BSTArrayHeapAllocator>
@@ -12764,10 +12764,10 @@ uint32_t BSTEventSinkTESGrabReleaseEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESGrabReleaseEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_43
+}   // namespace ns_BSTArray_AddUninitialized_TESGrabReleaseEvent
 
 // @f4 0x1404539d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_44 {
+namespace ns_BSTArray_AddUninitialized_TESInitScriptEvent {
 struct BSTEventSinkTESInitScriptEvent;  // BSTEventSink<TESInitScriptEvent>
 
 // BSTArray<BSTEventSink<TESInitScriptEvent>*, BSTArrayHeapAllocator>
@@ -12782,10 +12782,10 @@ uint32_t BSTEventSinkTESInitScriptEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESInitScriptEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_44
+}   // namespace ns_BSTArray_AddUninitialized_TESInitScriptEvent
 
 // @f4 0x140453a10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_45 {
+namespace ns_BSTArray_AddUninitialized_TESLimbCrippleEvent {
 struct BSTEventSinkTESLimbCrippleEvent;  // BSTEventSink<TESLimbCrippleEvent>
 
 // BSTArray<BSTEventSink<TESLimbCrippleEvent>*, BSTArrayHeapAllocator>
@@ -12800,10 +12800,10 @@ uint32_t BSTEventSinkTESLimbCrippleEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESLimbCrippleEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_45
+}   // namespace ns_BSTArray_AddUninitialized_TESLimbCrippleEvent
 
 // @f4 0x140453a50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_46 {
+namespace ns_BSTArray_AddUninitialized_TESLoadGameEvent {
 struct BSTEventSinkTESLoadGameEvent;  // BSTEventSink<TESLoadGameEvent>
 
 // BSTArray<BSTEventSink<TESLoadGameEvent>*, BSTArrayHeapAllocator>
@@ -12818,10 +12818,10 @@ uint32_t BSTEventSinkTESLoadGameEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESLoadGameEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_46
+}   // namespace ns_BSTArray_AddUninitialized_TESLoadGameEvent
 
 // @f4 0x140453a90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_47 {
+namespace ns_BSTArray_AddUninitialized_TESLocationClearedEvent {
 struct BSTEventSinkTESLocationClearedEvent;  // BSTEventSink<TESLocationClearedEvent>
 
 // BSTArray<BSTEventSink<TESLocationClearedEvent>*, BSTArrayHeapAllocator>
@@ -12836,10 +12836,10 @@ uint32_t BSTEventSinkTESLocationClearedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESLocationClearedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_47
+}   // namespace ns_BSTArray_AddUninitialized_TESLocationClearedEvent
 
 // @f4 0x140453ad0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_48 {
+namespace ns_BSTArray_AddUninitialized_TESLockChangedEvent {
 struct BSTEventSinkTESLockChangedEvent;  // BSTEventSink<TESLockChangedEvent>
 
 // BSTArray<BSTEventSink<TESLockChangedEvent>*, BSTArrayHeapAllocator>
@@ -12854,10 +12854,10 @@ uint32_t BSTEventSinkTESLockChangedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESLockChangedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_48
+}   // namespace ns_BSTArray_AddUninitialized_TESLockChangedEvent
 
 // @f4 0x140453b10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_49 {
+namespace ns_BSTArray_AddUninitialized_TESMagicEffectApplyEvent {
 struct BSTEventSinkTESMagicEffectApplyEvent;  // BSTEventSink<TESMagicEffectApplyEvent>
 
 // BSTArray<BSTEventSink<TESMagicEffectApplyEvent>*, BSTArrayHeapAllocator>
@@ -12872,10 +12872,10 @@ uint32_t BSTEventSinkTESMagicEffectApplyEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESMagicEffectApplyEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_49
+}   // namespace ns_BSTArray_AddUninitialized_TESMagicEffectApplyEvent
 
 // @f4 0x140453b50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_50 {
+namespace ns_BSTArray_AddUninitialized_TESMagicWardHitEvent {
 struct BSTEventSinkTESMagicWardHitEvent;  // BSTEventSink<TESMagicWardHitEvent>
 
 // BSTArray<BSTEventSink<TESMagicWardHitEvent>*, BSTArrayHeapAllocator>
@@ -12890,10 +12890,10 @@ uint32_t BSTEventSinkTESMagicWardHitEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESMagicWardHitEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_50
+}   // namespace ns_BSTArray_AddUninitialized_TESMagicWardHitEvent
 
 // @f4 0x140453b90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_51 {
+namespace ns_BSTArray_AddUninitialized_TESObjectLoadedEvent {
 struct BSTEventSinkTESObjectLoadedEvent;  // BSTEventSink<TESObjectLoadedEvent>
 
 // BSTArray<BSTEventSink<TESObjectLoadedEvent>*, BSTArrayHeapAllocator>
@@ -12908,10 +12908,10 @@ uint32_t BSTEventSinkTESObjectLoadedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESObjectLoadedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_51
+}   // namespace ns_BSTArray_AddUninitialized_TESObjectLoadedEvent
 
 // @f4 0x140453bd0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_52 {
+namespace ns_BSTArray_AddUninitialized_TESObjectREFRTranslationEvent {
 struct BSTEventSinkTESObjectREFRTranslationEvent;  // BSTEventSink<TESObjectREFRTranslationEvent>
 
 // BSTArray<BSTEventSink<TESObjectREFRTranslationEvent>*, BSTArrayHeapAllocator>
@@ -12926,10 +12926,10 @@ uint32_t BSTEventSinkTESObjectREFRTranslationEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESObjectREFRTranslationEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_52
+}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFRTranslationEvent
 
 // @f4 0x140453c10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_53 {
+namespace ns_BSTArray_AddUninitialized_TESOnPCDialogueTargetEvent {
 struct BSTEventSinkTESOnPCDialogueTargetEvent;  // BSTEventSink<TESOnPCDialogueTargetEvent>
 
 // BSTArray<BSTEventSink<TESOnPCDialogueTargetEvent>*, BSTArrayHeapAllocator>
@@ -12944,10 +12944,10 @@ uint32_t BSTEventSinkTESOnPCDialogueTargetEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESOnPCDialogueTargetEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_53
+}   // namespace ns_BSTArray_AddUninitialized_TESOnPCDialogueTargetEvent
 
 // @f4 0x140453c50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_54 {
+namespace ns_BSTArray_AddUninitialized_TESOpenCloseEvent {
 struct BSTEventSinkTESOpenCloseEvent;  // BSTEventSink<TESOpenCloseEvent>
 
 // BSTArray<BSTEventSink<TESOpenCloseEvent>*, BSTArrayHeapAllocator>
@@ -12962,10 +12962,10 @@ uint32_t BSTEventSinkTESOpenCloseEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESOpenCloseEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_54
+}   // namespace ns_BSTArray_AddUninitialized_TESOpenCloseEvent
 
 // @f4 0x140453c90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_55 {
+namespace ns_BSTArray_AddUninitialized_TESPackageEvent {
 struct BSTEventSinkTESPackageEvent;  // BSTEventSink<TESPackageEvent>
 
 // BSTArray<BSTEventSink<TESPackageEvent>*, BSTArrayHeapAllocator>
@@ -12980,10 +12980,10 @@ uint32_t BSTEventSinkTESPackageEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESPackageEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_55
+}   // namespace ns_BSTArray_AddUninitialized_TESPackageEvent
 
 // @f4 0x140453cd0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_56 {
+namespace ns_BSTArray_AddUninitialized_TESPerkEntryRunEvent {
 struct BSTEventSinkTESPerkEntryRunEvent;  // BSTEventSink<TESPerkEntryRunEvent>
 
 // BSTArray<BSTEventSink<TESPerkEntryRunEvent>*, BSTArrayHeapAllocator>
@@ -12998,10 +12998,10 @@ uint32_t BSTEventSinkTESPerkEntryRunEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESPerkEntryRunEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_56
+}   // namespace ns_BSTArray_AddUninitialized_TESPerkEntryRunEvent
 
 // @f4 0x140453d10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_57 {
+namespace ns_BSTArray_AddUninitialized_TESPickNewIdleEvent {
 struct BSTEventSinkTESPickNewIdleEvent;  // BSTEventSink<TESPickNewIdleEvent>
 
 // BSTArray<BSTEventSink<TESPickNewIdleEvent>*, BSTArrayHeapAllocator>
@@ -13016,10 +13016,10 @@ uint32_t BSTEventSinkTESPickNewIdleEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESPickNewIdleEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_57
+}   // namespace ns_BSTArray_AddUninitialized_TESPickNewIdleEvent
 
 // @f4 0x140453d50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_58 {
+namespace ns_BSTArray_AddUninitialized_TESPickpocketFailedEvent {
 struct BSTEventSinkTESPickpocketFailedEvent;  // BSTEventSink<TESPickpocketFailedEvent>
 
 // BSTArray<BSTEventSink<TESPickpocketFailedEvent>*, BSTArrayHeapAllocator>
@@ -13034,10 +13034,10 @@ uint32_t BSTEventSinkTESPickpocketFailedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESPickpocketFailedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_58
+}   // namespace ns_BSTArray_AddUninitialized_TESPickpocketFailedEvent
 
 // @f4 0x140453d90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_59 {
+namespace ns_BSTArray_AddUninitialized_TESQuestInitEvent {
 struct BSTEventSinkTESQuestInitEvent;  // BSTEventSink<TESQuestInitEvent>
 
 // BSTArray<BSTEventSink<TESQuestInitEvent>*, BSTArrayHeapAllocator>
@@ -13052,10 +13052,10 @@ uint32_t BSTEventSinkTESQuestInitEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESQuestInitEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_59
+}   // namespace ns_BSTArray_AddUninitialized_TESQuestInitEvent
 
 // @f4 0x140453dd0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_60 {
+namespace ns_BSTArray_AddUninitialized_TESQuestStageEvent {
 struct BSTEventSinkTESQuestStageEvent;  // BSTEventSink<TESQuestStageEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageEvent>*, BSTArrayHeapAllocator>
@@ -13070,10 +13070,10 @@ uint32_t BSTEventSinkTESQuestStageEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESQuestStageEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_60
+}   // namespace ns_BSTArray_AddUninitialized_TESQuestStageEvent
 
 // @f4 0x140453e10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_61 {
+namespace ns_BSTArray_AddUninitialized_TESQuestStageItemDoneEvent {
 struct BSTEventSinkTESQuestStageItemDoneEvent;  // BSTEventSink<TESQuestStageItemDoneEvent>
 
 // BSTArray<BSTEventSink<TESQuestStageItemDoneEvent>*, BSTArrayHeapAllocator>
@@ -13088,10 +13088,10 @@ uint32_t BSTEventSinkTESQuestStageItemDoneEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESQuestStageItemDoneEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_61
+}   // namespace ns_BSTArray_AddUninitialized_TESQuestStageItemDoneEvent
 
 // @f4 0x140453e50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_62 {
+namespace ns_BSTArray_AddUninitialized_TESQuestStartStopEvent {
 struct BSTEventSinkTESQuestStartStopEvent;  // BSTEventSink<TESQuestStartStopEvent>
 
 // BSTArray<BSTEventSink<TESQuestStartStopEvent>*, BSTArrayHeapAllocator>
@@ -13106,10 +13106,10 @@ uint32_t BSTEventSinkTESQuestStartStopEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESQuestStartStopEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_62
+}   // namespace ns_BSTArray_AddUninitialized_TESQuestStartStopEvent
 
 // @f4 0x140453e90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_63 {
+namespace ns_BSTArray_AddUninitialized_TESResetEvent {
 struct BSTEventSinkTESResetEvent;  // BSTEventSink<TESResetEvent>
 
 // BSTArray<BSTEventSink<TESResetEvent>*, BSTArrayHeapAllocator>
@@ -13124,10 +13124,10 @@ uint32_t BSTEventSinkTESResetEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESResetEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_63
+}   // namespace ns_BSTArray_AddUninitialized_TESResetEvent
 
 // @f4 0x140453ed0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_64 {
+namespace ns_BSTArray_AddUninitialized_TESResolveNPCTemplatesEvent {
 struct BSTEventSinkTESResolveNPCTemplatesEvent;  // BSTEventSink<TESResolveNPCTemplatesEvent>
 
 // BSTArray<BSTEventSink<TESResolveNPCTemplatesEvent>*, BSTArrayHeapAllocator>
@@ -13142,10 +13142,10 @@ uint32_t BSTEventSinkTESResolveNPCTemplatesEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESResolveNPCTemplatesEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_64
+}   // namespace ns_BSTArray_AddUninitialized_TESResolveNPCTemplatesEvent
 
 // @f4 0x140453f10
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_65 {
+namespace ns_BSTArray_AddUninitialized_TESSceneActionEvent {
 struct BSTEventSinkTESSceneActionEvent;  // BSTEventSink<TESSceneActionEvent>
 
 // BSTArray<BSTEventSink<TESSceneActionEvent>*, BSTArrayHeapAllocator>
@@ -13160,10 +13160,10 @@ uint32_t BSTEventSinkTESSceneActionEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSceneActionEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_65
+}   // namespace ns_BSTArray_AddUninitialized_TESSceneActionEvent
 
 // @f4 0x140453f50
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_66 {
+namespace ns_BSTArray_AddUninitialized_TESSceneEvent {
 struct BSTEventSinkTESSceneEvent;  // BSTEventSink<TESSceneEvent>
 
 // BSTArray<BSTEventSink<TESSceneEvent>*, BSTArrayHeapAllocator>
@@ -13178,10 +13178,10 @@ uint32_t BSTEventSinkTESSceneEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSceneEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_66
+}   // namespace ns_BSTArray_AddUninitialized_TESSceneEvent
 
 // @f4 0x140453f90
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_67 {
+namespace ns_BSTArray_AddUninitialized_TESScenePhaseEvent {
 struct BSTEventSinkTESScenePhaseEvent;  // BSTEventSink<TESScenePhaseEvent>
 
 // BSTArray<BSTEventSink<TESScenePhaseEvent>*, BSTArrayHeapAllocator>
@@ -13196,10 +13196,10 @@ uint32_t BSTEventSinkTESScenePhaseEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESScenePhaseEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_67
+}   // namespace ns_BSTArray_AddUninitialized_TESScenePhaseEvent
 
 // @f4 0x140453fd0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_68 {
+namespace ns_BSTArray_AddUninitialized_TESSellEvent {
 struct BSTEventSinkTESSellEvent;  // BSTEventSink<TESSellEvent>
 
 // BSTArray<BSTEventSink<TESSellEvent>*, BSTArrayHeapAllocator>
@@ -13214,10 +13214,10 @@ uint32_t BSTEventSinkTESSellEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSellEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_68
+}   // namespace ns_BSTArray_AddUninitialized_TESSellEvent
 
 // @f4 0x140454010
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_69 {
+namespace ns_BSTArray_AddUninitialized_TESSleepStartEvent {
 struct BSTEventSinkTESSleepStartEvent;  // BSTEventSink<TESSleepStartEvent>
 
 // BSTArray<BSTEventSink<TESSleepStartEvent>*, BSTArrayHeapAllocator>
@@ -13232,10 +13232,10 @@ uint32_t BSTEventSinkTESSleepStartEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSleepStartEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_69
+}   // namespace ns_BSTArray_AddUninitialized_TESSleepStartEvent
 
 // @f4 0x140454050
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_70 {
+namespace ns_BSTArray_AddUninitialized_TESSleepStopEvent {
 struct BSTEventSinkTESSleepStopEvent;  // BSTEventSink<TESSleepStopEvent>
 
 // BSTArray<BSTEventSink<TESSleepStopEvent>*, BSTArrayHeapAllocator>
@@ -13250,10 +13250,10 @@ uint32_t BSTEventSinkTESSleepStopEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSleepStopEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_70
+}   // namespace ns_BSTArray_AddUninitialized_TESSleepStopEvent
 
 // @f4 0x140454090
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_71 {
+namespace ns_BSTArray_AddUninitialized_TESSpellCastEvent {
 struct BSTEventSinkTESSpellCastEvent;  // BSTEventSink<TESSpellCastEvent>
 
 // BSTArray<BSTEventSink<TESSpellCastEvent>*, BSTArrayHeapAllocator>
@@ -13268,10 +13268,10 @@ uint32_t BSTEventSinkTESSpellCastEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSpellCastEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_71
+}   // namespace ns_BSTArray_AddUninitialized_TESSpellCastEvent
 
 // @f4 0x1404540d0
-namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_72 {
+namespace ns_BSTArray_AddUninitialized_TESSwitchRaceCompleteEvent {
 struct BSTEventSinkTESSwitchRaceCompleteEvent;  // BSTEventSink<TESSwitchRaceCompleteEvent>
 
 // BSTArray<BSTEventSink<TESSwitchRaceCompleteEvent>*, BSTArrayHeapAllocator>
@@ -13286,4 +13286,4 @@ uint32_t BSTEventSinkTESSwitchRaceCompleteEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkTESSwitchRaceCompleteEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESObjectREFR_Events_72
+}   // namespace ns_BSTArray_AddUninitialized_TESSwitchRaceCompleteEvent

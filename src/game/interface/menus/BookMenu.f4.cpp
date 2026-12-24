@@ -93,7 +93,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // The light setups of the menus' 3D scenes.  src: PC_PDB_2019 (enum name); value src: reasoned
 enum INTERFACE_LIGHT_SCHEME {
@@ -106,7 +106,7 @@ public:
     void PushLightScheme(INTERFACE_LIGHT_SCHEME scheme);
 };
 // The 3D scene manager singleton.  src: PC_PDB_2019 (UI3DSceneManager* pinstanceS)
-extern UI3DSceneManager* BSTSingletonSDMBase_pinstanceS_291;
+extern UI3DSceneManager* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -122,7 +122,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // A mode of the HUD.  src: PC_PDB_2019 (class name)
 class HUDModeType;
@@ -222,7 +222,7 @@ class BSGeometry;
 
 class BookMenu;
 // The open book menu.  src: PC_PDB_2019 (BookMenu* pBookMenu)
-extern BookMenu* pBookMenu_2;
+extern BookMenu* pBookMenu;
 
 // The menu that shows a book or a note.  src: PC_PDB_2019 (class name, bases and field names)
 class BookMenu : public GameMenuBase, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent> {
@@ -248,17 +248,17 @@ public:
 BookMenu::BookMenu(const UIMessage&)
     : uiStartAnimating(0), bCloseMenu(false), bNote(true), bBookInitialized(false)
 {
-    pBookMenu_2 = this;
+    pBookMenu = this;
     menuName = InterfaceStrings::QBookMenu();
     menuFlags |= 0x8608129;
     depthPriority = 9;
     inputContext = 8;
-    BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, "Book", "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
-    BSTSingletonSDMBase_pinstanceS_291->PushLightScheme(kLightScheme_Book);
+    BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "Book", "root1", Scaleform::GFx::Movie::kExactFit, 0.0f);
+    BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->PushLightScheme(kLightScheme_Book);
     BSGFxObject::make_unique_ptr(buttonHintBar, menuObj);
     SetUpButtonBar(*buttonHintBar, "ButtonHintBar_mc", kGameplayHUDColor);
     SendHUDMessage_PushHudMode(HUDMode::QBookMode());
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     ImageSpaceEffectFullScreenBlur_bDisable = false;
     queue->AddMessage(InterfaceStrings::QVignetteMenu(), kMessage_Show);
 }
@@ -505,9 +505,9 @@ extern unsigned *ExtraDataList_GetOriginalReferenceHandle(ExtraDataList const *s
 extern void TESObjectREFR_Events_SendBookRead(NiPointer<TESObjectREFR> const &ahRef, unsigned short ausUniqueID, unsigned int auiBaseID);
 extern bool TESObjectBOOK_Read(TESObjectBOOK *self, TESObjectREFR *apActionRef);
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern char BookMenu_strBookText[];
-extern char string_2[];
+extern char str_empty[];
 extern ExtraTextDisplayData *BookMenu_pTextExtra;
 extern const ExtraDataList *BookMenu_pBookExtraDataList;
 extern TESObjectBOOK *BookMenu_pBookObject;
@@ -516,8 +516,8 @@ extern NiPointer<TESObjectREFR> BookMenu_spBookREFR;
 extern NiPoint3 BookMenu_BookLoc;
 extern NiMatrix3 BookMenu_BookRot;
 extern float BookMenu_fScale;
-extern PipboyManager *BSTSingletonSDMBase_pinstanceS_76;
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
+extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern float real_c1b80000;
 extern float real_43fa8000;
 extern float real_42700000;
@@ -525,8 +525,8 @@ extern TESObjectREFR *pPlayer_2;
 
 struct MemoryContext {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x42; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 0x42; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 class BookMenu {
@@ -543,7 +543,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
                             TESObjectBOOK *apBookObject, NiPoint3 aLocation,
                             const NiMatrix3 &aRotation, float afScale, bool abInWorld) {
     MemoryContext context;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(BookMenu_strBookText, astrBookText.pString ? astrBookText.pString : string_2, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(BookMenu_strBookText, astrBookText.pString ? astrBookText.pString : str_empty, 0);
     BookMenu_pTextExtra = apExtraDataList ? ExtraDataList_GetTextData(apExtraDataList) : 0;
     BookMenu_pBookExtraDataList = apExtraDataList;
     BookMenu_pBookObject = apBookObject;
@@ -557,11 +557,11 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
     BookMenu_BookRot = aRotation;
     BookMenu_bFromInventory = !abInWorld;
     BookMenu_fScale = afScale;
-    if (PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_76)) {
+    if (PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager)) {
         BookMenu_BookLoc = aLocation;
-        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_76, 1);
+        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 1);
     } else {
-        UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         BookMenu_BookLoc.x = real_c1b80000;
         BookMenu_BookLoc.y = real_43fa8000;
         BookMenu_BookLoc.z = real_42700000;
@@ -750,13 +750,13 @@ public:
 }  // namespace Scaleform
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -784,7 +784,7 @@ protected:
 };
 
 // The empty string.  src: reasoned
-extern const char string_2[];
+extern const char str_empty[];
 
 class DynamicMemoryManagementPol;
 
@@ -792,7 +792,7 @@ class DynamicMemoryManagementPol;
 template <class C, int N, class Policy>
 class BSStringT {
 public:
-    const C* c_str() const { return pString ? pString : string_2; }
+    const C* c_str() const { return pString ? pString : str_empty; }
     __forceinline unsigned int GetLength() const { return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen; }
 
     C* pString;
@@ -812,7 +812,7 @@ extern ExtraTextDisplayData* BookMenu_pTextExtra;
 extern BSStringT<char, -1, DynamicMemoryManagementPol> BookMenu_strBookText;
 
 // The movie's function that shows the text ("SetBookText").  src: reasoned
-extern const char string_1000[];
+extern const char str_SetBookText[];
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -857,7 +857,7 @@ void BookMenu::SetBookText()
     PrepareBookText(text, length);
     if (uiMovie) {
         Scaleform::GFx::Value params[2] = { Scaleform::GFx::Value(text), Scaleform::GFx::Value(bNote) };
-        menuObj.Invoke(string_1000, 0, params, 2);
+        menuObj.Invoke(str_SetBookText, 0, params, 2);
         bBookInitialized = true;
     }
     MemoryManager::GetSingleton().Deallocate(text, false);
@@ -1073,9 +1073,9 @@ public:
 
 // The graph variable that is set while the page turns (strPageFlipping), and the events that turn it (strNext,
 // strPrevious).  src: PC_PDB_2019 (names)
-extern BSFixedString strPageFlipping_BookMenu;
-extern BSFixedString strNext_BookMenu;
-extern BSFixedString strPrevious_BookMenu;
+extern BSFixedString strPageFlipping;
+extern BSFixedString strNext;
+extern BSFixedString strPrevious;
 
 // A menu.  src: PC_PDB_2019 (class name and layout)
 class IMenu {
@@ -1101,7 +1101,7 @@ protected:
 void BookMenu::AnimatePageFlip(bool abNextPage)
 {
     bool banimating = false;
-    GetGraphVariableImplBool(strPageFlipping_BookMenu, banimating);
+    GetGraphVariableImplBool(strPageFlipping, banimating);
     if (!banimating) {
         Scaleform::GFx::Value bshouldAnimate;
         Scaleform::GFx::Value pageTurn[1];
@@ -1112,7 +1112,7 @@ void BookMenu::AnimatePageFlip(bool abNextPage)
         pageTurn[0].SetNumber(fpages);
         menuObj.Invoke("TurnPage", &bshouldAnimate, pageTurn, 1);
         if (bshouldAnimate.GetBool()) {
-            NotifyAnimationGraphImpl(abNextPage ? strNext_BookMenu : strPrevious_BookMenu);
+            NotifyAnimationGraphImpl(abNextPage ? strNext : strPrevious);
             if (bNote) {
                 UIUtils::PlayMenuSound("ITMNotePageTurn");
             }
@@ -1464,7 +1464,7 @@ extern NiMatrix3 BookMenu_BookRot;
 extern float BookMenu_fScale;
 extern bool bSetBookOffsetOverride;
 extern unsigned uiBookOffsetX,uiBookOffsetY;
-extern class UI3DSceneManager *BSTSingletonSDMBase_pinstanceS_291;
+extern class UI3DSceneManager *BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 struct TextureManager { char state[0x1b0]; unsigned loads; };
 extern TextureManager *ImageSpaceManager_pInstance;
 class NiUpdateData {
@@ -1480,12 +1480,12 @@ struct Rect { float left,top,right,bottom; };
 extern float fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2;
 extern float fBookMenuLightPosX_uValue_str,fBookMenuLightPosY_uValue_str,fBookMenuLightPosZ_uValue_str,fBookMenuLightDiffuseX_uValue_str,fBookMenuLightDiffuseY_uValue_str,fBookMenuLightDiffuseZ_uValue_str,fBookMenuLightSpecularX_uValue_str,fBookMenuLightDimmerVal_uValue_str;
 extern void NiTexture_SetAllowDegrade(bool aAllowDegrade);
-extern int BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(char const * apNameText, void * arResult, void * arArgs);
-extern class NiObject * NiObject_Clone_void(NiObject *self);
-extern bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY(SimpleAnimationGraphManagerHolder *self, class NiAVObject & ar3DForInfo, int aePriority);
+extern int BSModelDB_Demand(char const * apNameText, void * arResult, void * arArgs);
+extern class NiObject * NiObject_Clone(NiObject *self);
+extern bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(SimpleAnimationGraphManagerHolder *self, class NiAVObject & ar3DForInfo, int aePriority);
 extern void BGSModelMaterialSwap_Apply(class NiAVObject * ap3D, class BGSMaterialSwap const * apSwap, float afBaseColorRemappingIndex, float afColorRemappingIndexOverride, void * apRequestOnlyTask);
 extern void NiAVObject_Update(NiAVObject *self, class NiUpdateData & arData);
-extern void UI3DSceneManager_AttachChild_NiAVObject_INTERFACE_LIGHT_SCHEME(UI3DSceneManager *self, class NiAVObject * apNewChild, int aeLightScheme);
+extern void UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(UI3DSceneManager *self, class NiAVObject * apNewChild, int aeLightScheme);
 extern void * Interface3D_Renderer_Create(class BSFixedString const & astrName, int aeDepth, float aFOV, bool aAlwaysRenderWhenEnabled);
 extern void Interface3D_Renderer_Enable(void *self, bool aUnhideGeometries);
 extern void Interface3D_Renderer_MainScreen_SetBackgroundMode(void *self, int aeMode);
@@ -1533,12 +1533,12 @@ void BookMenu::LoadBook() {
     NiPointer<NiAVObject> spdbBook;
     InventoryArt *art = BookMenu_pBookObject ? BookMenu_pBookObject->art : 0;
     if (art)
-        BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType(art->model->GetPath(&art->model), &spdbBook, &dbArgs);
+        BSModelDB_Demand(art->model->GetPath(&art->model), &spdbBook, &dbArgs);
     else
-        BSModelDB_Demand_char_NiPointer_NiNode_BSModelDB_DBTraits_ArgsType("Note01/Note01.nif", &spdbBook, &dbArgs);
-    spBookModel.Set(static_cast<NiAVObject *>(NiObject_Clone_void(spdbBook.p)));
+        BSModelDB_Demand("Note01/Note01.nif", &spdbBook, &dbArgs);
+    spBookModel.Set(static_cast<NiAVObject *>(NiObject_Clone(spdbBook.p)));
     if (spBookModel.p && BookMenu_pBookObject) {
-        SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY(&graphHolder,*spBookModel.p,0);
+        SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graphHolder,*spBookModel.p,0);
         InventoryArt *currentArt = BookMenu_pBookObject->art;
         if (currentArt) BGSModelMaterialSwap_Apply(spBookModel.p,currentArt->swap,FLT_MAX,FLT_MAX,0);
     }
@@ -1547,7 +1547,7 @@ void BookMenu::LoadBook() {
     spBookModel.p->rotation = BookMenu_BookRot;
     NiUpdateData update;
     NiAVObject_Update(spBookModel.p, update);
-    UI3DSceneManager_AttachChild_NiAVObject_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_291,spBookModel.p,3);
+    UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager,spBookModel.p,3);
     Renderer *render = static_cast<Renderer *>(Interface3D_Renderer_Create(name,2,0.0f,false));
     if (render && spBookModel.p) {
         Interface3D_Renderer_Enable(render,false);
@@ -1655,12 +1655,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

@@ -128,7 +128,7 @@ class TESDataHandler {
 public:
     bool IsFormIDCreated(unsigned);
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class IProcedureTreeExecState;
 class ActorPackageData {
 public:
@@ -159,7 +159,7 @@ void ActorPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     apSaveGameBuffer->SaveFormID(pPackage, 0);
     if (!pPackage)
         return;
-    if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(pPackage->iFormID)) {
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(pPackage->iFormID)) {
         char cpackType = pPackage->PackData.cPackType;
         if (!pPackage->IsPackageOwner(actor))
             cpackType = -1;

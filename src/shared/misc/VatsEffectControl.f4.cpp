@@ -1,4 +1,5 @@
 // Functions of shared/misc/VatsEffectControl in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -31,8 +32,8 @@ protected:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -150,7 +151,7 @@ public:
     T* m_pObject;
 };
 
-extern NiPointer<BSShaderAccumulator> spAccumulator_2; // spAccumulator
+extern NiPointer<BSShaderAccumulator> spAccumulator; // spAccumulator
 
 class VatsEffectControl
 {
@@ -163,9 +164,9 @@ void VatsEffectControl::InitSDM()
 {
     MemoryContextScope kContext(0x57);
     BSShaderAccumulator* pNew = new BSShaderAccumulator(static_cast<BATCHRENDERER_CREATION_MODE>(0x63));
-    spAccumulator_2 = pNew;
-    spAccumulator_2->bUnknownC4 = false;
-    spAccumulator_2->bUnknown418 = false;
+    spAccumulator = pNew;
+    spAccumulator->bUnknownC4 = false;
+    spAccumulator->bUnknown418 = false;
 }
 }   // namespace ns_VatsEffectControl_InitSDM
 
@@ -422,10 +423,10 @@ extern void BSCullingProcess_SetAccumulator(BSCullingProcess *self, NiAccumulato
 extern bool BSShaderProperty_SetFlagRecurse(NiAVObject *apObject, int aeFlag, bool abEnable, bool abLightingShaderOnly, int aDontSetFlag);
 extern unsigned int VatsEffectControl_EnableVatsSegments(VatsEffectTarget &arTarget, NiAVObject &arCurrentObject);
 extern unsigned int VatsEffectControl_RestoreOriginalSegments(VatsEffectTarget &arTarget);
-extern void AccumulateVatsTarget_NiCamera_VatsEffectTarget_BSCullingProcess(NiCamera *apCamera, VatsEffectTarget &arTarget, BSCullingProcess &arCuller);
+extern void AccumulateVatsTarget(NiCamera *apCamera, VatsEffectTarget &arTarget, BSCullingProcess &arCuller);
 extern void BSShaderUtil_RenderScene(NiCamera *apCamera, BSShaderAccumulator *apAccumulator, bool abAddTemporalAAJitter);
-extern bool BSTArray_AppendTo_VatsEffectControl(const TargetArray *self, TargetArray &arDestArray);
-extern void BSTArray_ConditionalRemove_lambda_c1c30ea8_bool(TargetArray *self, const FinishedQueryPredicate &aFunctor, bool abRemoveFast);
+extern bool BSTArray_AppendTo_VatsEffectTarget(const TargetArray *self, TargetArray &arDestArray);
+extern void BSTArray_ConditionalRemove_VatsEffectTarget(TargetArray *self, const FinishedQueryPredicate &aFunctor, bool abRemoveFast);
 extern void BSShaderManager_SetRenderMode(unsigned int auiRenderMode);
 extern void VatsEffectControl_RenderMask(NiCamera *apCamera);
 
@@ -433,7 +434,7 @@ extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 extern BSSpinLock TargetArrayLock;
 extern NiPointer<NiCamera> spCustomCamera;
-extern NiPointer<BSShaderAccumulator> spAccumulator_2;
+extern NiPointer<BSShaderAccumulator> spAccumulator;
 extern TargetArray VatsEffectControl_OcclusionQueryTargets;
 extern TargetArray VatsEffectControl_RenderedOcclusionTargets;
 extern ShadowSceneNode *BSShaderManager_St;
@@ -470,12 +471,12 @@ static __forceinline void ClearVatsFlags(VatsEffectTarget &arTarget) {
 
 static __forceinline void RenderQuery(NiCamera *apCamera, VatsEffectTarget &arTarget, BSCullingProcess &arCuller, BSGraphics::OcclusionQuery *apQuery) {
     SetVatsFlags(arTarget);
-    AccumulateVatsTarget_NiCamera_VatsEffectTarget_BSCullingProcess(apCamera, arTarget, arCuller);
-    BSShaderUtil_RenderScene(apCamera, spAccumulator_2, true);
+    AccumulateVatsTarget(apCamera, arTarget, arCuller);
+    BSShaderUtil_RenderScene(apCamera, spAccumulator, true);
     CurrentRenderState().SetDepthMode(1);
-    AccumulateVatsTarget_NiCamera_VatsEffectTarget_BSCullingProcess(apCamera, arTarget, arCuller);
+    AccumulateVatsTarget(apCamera, arTarget, arCuller);
     BSGraphics_Renderer_BeginOcclusionQuery(&BSGraphics_gRenderer, apQuery);
-    BSShaderUtil_RenderScene(apCamera, spAccumulator_2, true);
+    BSShaderUtil_RenderScene(apCamera, spAccumulator, true);
     BSGraphics_Renderer_EndOcclusionQuery(&BSGraphics_gRenderer, apQuery);
     ClearVatsFlags(arTarget);
 }
@@ -504,14 +505,14 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
         }
     }
     FinishedQueryPredicate finished;
-    BSTArray_ConditionalRemove_lambda_c1c30ea8_bool(&VatsEffectControl_RenderedOcclusionTargets, finished, true);
+    BSTArray_ConditionalRemove_VatsEffectTarget(&VatsEffectControl_RenderedOcclusionTargets, finished, true);
 
     if (VatsEffectControl_OcclusionQueryTargets.size > 0) {
         BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 1.0f);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0xf, 3);
         BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
-        spAccumulator_2->eRenderMode = 0x24;
-        spAccumulator_2->pActiveShadowSceneNode = BSShaderManager_St;
+        spAccumulator->eRenderMode = 0x24;
+        spAccumulator->pActiveShadowSceneNode = BSShaderManager_St;
 
         bool bDepthSet = false;
         for (unsigned i = 0; i < VatsEffectControl_OcclusionQueryTargets.size; ++i) {
@@ -523,7 +524,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
                     bDepthSet = true;
                 }
                 BSCullingProcess culler(0);
-                BSCullingProcess_SetAccumulator(&culler, spAccumulator_2);
+                BSCullingProcess_SetAccumulator(&culler, spAccumulator);
                 CurrentRenderState().SetCullMode(1);
                 CurrentRenderState().SetDepthMode(3);
                 RenderQuery(pCamera, *target, culler, query);
@@ -538,7 +539,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
             if (query) {
                 BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 4, 0, 0, false);
                 BSCullingProcess culler(0);
-                BSCullingProcess_SetAccumulator(&culler, spAccumulator_2);
+                BSCullingProcess_SetAccumulator(&culler, spAccumulator);
                 CurrentRenderState().SetDepthMode(3);
                 RenderQuery(pCamera, *target, culler, query);
                 CurrentRenderState().SetDepthMode(3);
@@ -546,7 +547,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
             }
         }
 
-        BSTArray_AppendTo_VatsEffectControl(&VatsEffectControl_OcclusionQueryTargets, VatsEffectControl_RenderedOcclusionTargets);
+        BSTArray_AppendTo_VatsEffectTarget(&VatsEffectControl_OcclusionQueryTargets, VatsEffectControl_RenderedOcclusionTargets);
         VatsEffectControl_OcclusionQueryTargets.Clear();
         BSShaderManager_SetRenderMode(0);
     }
@@ -663,7 +664,7 @@ public:
 };
 extern BSSpinLock TargetArrayLock;
 extern NiCamera* spCustomCamera;
-extern BSShaderAccumulator* spAccumulator_2;
+extern BSShaderAccumulator* spAccumulator;
 extern BSGraphics::GlobalContext* BSGraphics_pDefaultContext;
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
 extern BSGraphics::Renderer BSGraphics_gRenderer;
@@ -676,16 +677,16 @@ extern TargetArray VatsEffectControl_Targets;
 extern TargetArray VatsEffectControl_EffectOccluders;
 extern void* BSShaderManager_St;
 extern __declspec(thread) BSGraphics::GlobalContext* BSGraphics_pCurContext;
-extern int lambda_ea9a6ab5_operator_call(void*, VatsEffectTarget**);
-extern int lambda_e2eb1bd2_operator_call(void*, VatsEffectTarget**);
+extern int VatsEffectControl_lambda_ea9a6ab5_operator_call(void*, VatsEffectTarget**);
+extern int VatsEffectControl_lambda_e2eb1bd2_operator_call(void*, VatsEffectTarget**);
 extern void AccumulateSceneWithoutSkinnedDecals(NiCamera*, VatsEffectTarget*, BSCullingProcess*);
 struct Lambda1 {
-    int operator()(VatsEffectTarget*& apTarget) const { return lambda_ea9a6ab5_operator_call((void*)this, &apTarget); }
+    int operator()(VatsEffectTarget*& apTarget) const { return VatsEffectControl_lambda_ea9a6ab5_operator_call((void*)this, &apTarget); }
     NiCamera** camera;
     BSCullingProcess* culling;
 };
 struct Lambda2 {
-    int operator()(VatsEffectTarget*& apTarget) const { return lambda_e2eb1bd2_operator_call((void*)this, &apTarget); }
+    int operator()(VatsEffectTarget*& apTarget) const { return VatsEffectControl_lambda_e2eb1bd2_operator_call((void*)this, &apTarget); }
     NiCamera** camera;
     BSCullingProcess* culling;
 };
@@ -729,10 +730,10 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
             BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
             BSGraphics_gRenderer.Flush();
             BSCullingProcess culler(0);
-            culler.SetAccumulator((NiAccumulator*)spAccumulator_2);
-            spAccumulator_2->pShadowSceneNode = BSShaderManager_St;
+            culler.SetAccumulator((NiAccumulator*)spAccumulator);
+            spAccumulator->pShadowSceneNode = BSShaderManager_St;
             BSShaderManager::SetRenderMode(0x23);
-            spAccumulator_2->uiRenderMode = 0x23;
+            spAccumulator->uiRenderMode = 0x23;
             rs = GetState();
             if (rs->f_c0 != 1) {
                 rs->dirty |= 8;
@@ -742,12 +743,12 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
             VatsEffectControl_Targets.ForEach(la);
             for (uint32_t i = 0; i < VatsEffectControl_EffectOccluders.base.size; ++i)
                 AccumulateSceneWithoutSkinnedDecals(pcamera, ((VatsEffectTarget**)VatsEffectControl_EffectOccluders.alloc.data)[i], &culler);
-            BSShaderUtil::RenderScene(pcamera, spAccumulator_2, true);
+            BSShaderUtil::RenderScene(pcamera, spAccumulator, true);
             BSShaderManager::SetRenderMode(0x21);
-            spAccumulator_2->uiRenderMode = 0x21;
+            spAccumulator->uiRenderMode = 0x21;
             Lambda2 lb = { &pcamera, &culler };
             VatsEffectControl_Targets.ForEach(lb);
-            BSShaderUtil::RenderScene(pcamera, spAccumulator_2, true);
+            BSShaderUtil::RenderScene(pcamera, spAccumulator, true);
             {
                 for (VatsEffectTarget* target : VatsEffectControl_Targets) {
                     for (uint32_t j = 0; j < target->count; ++j) {
@@ -778,196 +779,8 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
 }
 }   // namespace ns_VatsEffectControl_RenderMask
 
-// @f4 0x1401e9a50
-namespace ns_VatsEffectControl_EnableVatsSegments {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-    long refCount;
-
-    long DecRefCount() {
-        long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0)
-            DeleteThis();
-        return remaining;
-    }
-};
-
-template <class T>
-struct NiPointer {
-    T* ptr;
-    ~NiPointer() throw() {
-        if (ptr)
-            ptr->DecRefCount();
-    }
-};
-
-class NiAVObject : public NiRefObject {
-};
-
-class BSFixedString;
-extern void BSFixedString_dtor(BSFixedString*) throw();
-class BSFixedString {
-    const char* entry;
-public:
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
-
-class SegmentMap;
-extern void BSTScatterTableBase_dtor_VatsEffectControl(SegmentMap*) throw();
-class SegmentMap {
-    unsigned char tableState[40];
-public:
-    ~SegmentMap() { BSTScatterTableBase_dtor_VatsEffectControl(this); }
-};
-
-struct NamedSegment {
-    unsigned char state[8];
-    SegmentMap segment;
-    BSFixedString name;
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, unsigned int, unsigned int) throw();
-extern bool BSTArrayBase_SetAllocSize(BSTArrayBase*, void*, unsigned int, unsigned int, unsigned int) throw();
-extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-struct ArrayFunctor {
-    const void** vtable;
-    void* allocator;
-};
-
-struct BSTArrayIteratorBase {
-    ~BSTArrayIteratorBase() {}
-};
-
-template <class T>
-struct BSTArrayIterator : BSTArrayIteratorBase {
-    BSTArrayIterator(T* apItem) : pItem(apItem) {}
-    T& operator*() const { return *pItem; }
-    bool operator!=(T* apOther) const { return pItem != apOther; }
-    BSTArrayIterator& operator++() {
-        ++pItem;
-        return *this;
-    }
-    T* pItem;
-};
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    BSScrapArray(unsigned int auiReserve) {
-        heap = 0;
-        data = 0;
-        capacity = 0;
-        BSTArrayBase_ctor(this);
-        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, static_cast<BSScrapArrayAllocator*>(this)};
-        BSTArrayBase_InitialReserve(this, &functor, auiReserve, sizeof(T));
-    }
-    ~BSScrapArray() {
-        if (data) {
-            T* p = static_cast<T*>(data);
-            if (size) {
-                unsigned __int64 n = size;
-                do {
-                    p->~T();
-                    ++p;
-                } while (--n);
-            }
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    BSTArrayIterator<T> begin() const {
-        T* p = static_cast<T*>(data);
-        if (!size)
-            p = 0;
-        return p;
-    }
-    T* end() const {
-        if (!size)
-            return 0;
-        return static_cast<T*>(data) + size;
-    }
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    __forceinline void clear() {
-        if (data) {
-            unsigned int n = size;
-            T* p = static_cast<T*>(data);
-            for (unsigned int i = 0; i < n; ++i, ++p)
-                p->~T();
-            size = 0;
-        }
-    }
-    void SetAllocSize(unsigned int auiNewAllocSize) {
-        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, static_cast<BSTArrayHeapAllocator*>(this)};
-        BSTArrayBase_SetAllocSize(this, &functor, capacity, auiNewAllocSize, sizeof(T));
-    }
-};
-
-class VatsEffectTarget {
-public:
-    struct GeometrySegmentState {
-        NiPointer<NiRefObject> spGeometry;
-        NamedSegment segment;
-    };
-
-    volatile long refCount;
-    char pad008[0x70 - 8];
-    BSTArray<GeometrySegmentState> GeometrySegments;
-    char pad088[0xa0 - 0x88];
-    bool bHighlighted;
-};
-
-typedef BSScrapArray<NiPointer<NiAVObject> > SegmentArray;
-
-struct CollectSegmentsFunctor {
-    SegmentArray* pTargetSegmentData;
-};
-extern int BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(NiAVObject* apObject, CollectSegmentsFunctor& arFunctor);
-
-struct EnableSegmentFunctor {
-    VatsEffectTarget* pTarget;
-    BSTArray<VatsEffectTarget::GeometrySegmentState>* pSegments;
-    unsigned int* puidrawCount;
-};
-extern int lambda_8cc7e57c_operator_call(EnableSegmentFunctor* apThis, NiPointer<NiAVObject>& arObject);
-
-class VatsEffectControl {
-    static unsigned int EnableVatsSegments(VatsEffectTarget& arTarget, NiAVObject& arCurrentObject);
-};
-
-// src: PC_PDB_2019 0x1401e9a50
-unsigned int VatsEffectControl::EnableVatsSegments(VatsEffectTarget& arTarget, NiAVObject& arCurrentObject) {
-    unsigned int uidrawCount = 0;
-    SegmentArray targetSegmentData(4);
-    CollectSegmentsFunctor collect = {&targetSegmentData};
-    BSVisit_TraverseScenegraphGeometries_lambda_5eba1d33(&arCurrentObject, collect);
-    BSTArray<VatsEffectTarget::GeometrySegmentState>& segments = arTarget.GeometrySegments;
-    segments.clear();
-    if (arTarget.bHighlighted)
-        segments.SetAllocSize(targetSegmentData.size);
-    EnableSegmentFunctor enable = {&arTarget, &segments, &uidrawCount};
-    BSTArrayIterator<NiPointer<NiAVObject> > it = targetSegmentData.begin();
-    NiPointer<NiAVObject>* end = targetSegmentData.end();
-    for (; it != end; ++it) {
-        if (lambda_8cc7e57c_operator_call(&enable, *it) != 1)
-            break;
-    }
-    return uidrawCount;
-}
-}   // namespace ns_VatsEffectControl_EnableVatsSegments
-
 // @f4 0x1401ea820
-namespace ns_lambda_f4b82b16_operator_call {
+namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call {
 class NiAVObject;
 class NiCamera;
 class BSCullingProcess;
@@ -987,12 +800,12 @@ public:
 };
 
 extern "C" {
-extern uint8_t BSTScatterTableKernel_deadbeef_45;
+extern uint8_t BSTScatterTableKernel_deadbeef_uint_BSFixedString;
 extern BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
 extern BSFixedString BSGeometrySegmentFlagData_SegmentBoneDefaultC;
-extern BSShaderAccumulator* spAccumulator_2;
+extern BSShaderAccumulator* spAccumulator;
 
-void AccumulateVatsTarget_NiCamera_VatsEffectTarget_BSCullingProcess(NiCamera* apCamera, VatsEffectTarget& arTarget, BSCullingProcess& arCulling);
+void AccumulateVatsTarget(NiCamera* apCamera, VatsEffectTarget& arTarget, BSCullingProcess& arCulling);
 }
 
 struct BSTScatterTableDefaultKVStorage {};
@@ -1016,7 +829,7 @@ public:
         : uiSize(0)
         , uiFree(0)
         , uiLastFree(0)
-        , pSentinel(&BSTScatterTableKernel_deadbeef_45)
+        , pSentinel(&BSTScatterTableKernel_deadbeef_uint_BSFixedString)
         , pEntries(NULL) {}
 
 protected:
@@ -1195,8 +1008,8 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
     }
 
     if (uiEnabledCount != 0) {
-        AccumulateVatsTarget_NiCamera_VatsEffectTarget_BSCullingProcess(*ppCamera, *pTarget, *pCullingProcess);
-        BSShaderUtil::RenderScene(*ppCamera, spAccumulator_2, true);
+        AccumulateVatsTarget(*ppCamera, *pTarget, *pCullingProcess);
+        BSShaderUtil::RenderScene(*ppCamera, spAccumulator, true);
     }
 
     VatsEffectTarget* pTgt2 = pTarget;
@@ -1223,10 +1036,110 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
     pTarget->SegData = prevVisData;
     pTarget->bUseSegmentVisibility = bPrevUse;
 }
-}   // namespace ns_lambda_f4b82b16_operator_call
+}   // namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call
+
+// @f4 0x1401eb000
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_VatsEffectTarget {
+// src: PC_PDB_2019 0x1401eb000
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class VatsEffectTarget {
+public:
+    volatile long iRefCount;
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefManager>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(const BSTSmartPointer& arSource) : pObject(arSource.pObject)
+    {
+        if (arSource.pObject)
+            _InterlockedIncrement(&arSource.pObject->iRefCount);
+    }
+
+    T* pObject;
+};
+
+typedef BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> TargetPointer;
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data);
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data) + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<TargetPointer, BSTArrayHeapAllocator>::AppendTo<TargetPointer, BSTArrayHeapAllocator>(
+    BSTArray<TargetPointer, BSTArrayHeapAllocator>&) const;
+}   // namespace ns_BSTArray_AppendTo_VatsEffectTarget
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1401eb110
-namespace ns_BSTArray_ConditionalRemove_lambda_c1c30ea8_bool {
+namespace ns_BSTArray_ConditionalRemove_VatsEffectTarget {
 // src: PC_PDB_2019 0x1401eb110
 
 class VatsEffectTarget
@@ -1239,7 +1152,7 @@ public:
 };
 
 extern void VatsEffectTarget_dtor(VatsEffectTarget* apTarget);
-extern void BSTArray_Remove_VatsEffectControl(void* apArray, uint32_t auiIndex, uint32_t auiCount);
+extern void BSTArray_Remove_VatsEffectTarget(void* apArray, uint32_t auiIndex, uint32_t auiCount);
 
 namespace BSContainer
 {
@@ -1361,7 +1274,7 @@ public:
     iterator Remove(const_iterator aIter)
     {
         uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - QData());
-        BSTArray_Remove_VatsEffectControl(this, uiIndex, 1);
+        BSTArray_Remove_VatsEffectTarget(this, uiIndex, 1);
         return GetIterator(uiIndex);
     }
 
@@ -1403,7 +1316,7 @@ void BSTArray<VatsEffectTargetPtr, BSTArrayHeapAllocator>::ConditionalRemove(con
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_c1c30ea8_bool
+}   // namespace ns_BSTArray_ConditionalRemove_VatsEffectTarget
 
 // @f4 0x1401eca60
 namespace ns_BSTArray_VatsEffectTarget_GeometrySegmentState_BSTArrayHeapAllocator_Add {
@@ -1429,7 +1342,7 @@ class Unknown_Entry;
 class Unknown_Segment;
 
 // The end-of-chain marker shared by the hash tables.
-extern Unknown_Entry BSTScatterTableKernel_deadbeef_45;
+extern Unknown_Entry BSTScatterTableKernel_deadbeef_uint_BSFixedString;
 
 // The default base bone name.  src: PC_PDB_2019 BSGeometrySegmentFlagData::SegmentBoneDefaultC (static member)
 extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
@@ -1437,7 +1350,7 @@ extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
 // A hash table from segment index to bone name.  src: PC_PDB_2019 BSTHashMap<unsigned int,BSFixedString,BSTDefaultScatterTable>
 class Unknown_Map {
 public:
-    Unknown_Map() : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_45), entries(nullptr) {}
+    Unknown_Map() : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_uint_BSFixedString), entries(nullptr) {}
 
     uint64_t unk00;
     uint32_t unk08;

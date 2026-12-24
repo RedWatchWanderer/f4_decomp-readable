@@ -17,13 +17,13 @@ struct Less
 {
 };
 
-extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMap(SubTask* arr, int low, int high, Less comp);
+extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(SubTask* arr, int low, int high, Less comp);
 
 void hknpSparseCompactMapUtil_sort(SubTask* arr, int size)
 {
     Less comp = {};
     if (size > 1)
-        hkAlgorithm_quickSortRecursive_hknpSparseCompactMap(arr, 0, size - 1, comp);
+        hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(arr, 0, size - 1, comp);
 }
 }   // namespace ns_hknpSparseCompactMapUtil_sort
 
@@ -40,18 +40,18 @@ struct Less
 {
 };
 
-extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMap(SubTask* arr, int low, int high, Less comp);
+extern "C" void hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(SubTask* arr, int low, int high, Less comp);
 
 void hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry(SubTask* arr, int size)
 {
     Less comp = {};
     if (size > 1)
-        hkAlgorithm_quickSortRecursive_hknpSparseCompactMap(arr, 0, size - 1, comp);
+        hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil(arr, 0, size - 1, comp);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil_Entry
 
 // @f4 0x1417c2510
-namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMap {
+namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil {
 // src: PC_PDB_2019 0x1417c2510
 
 namespace hknpSparseCompactMapUtil
@@ -85,10 +85,10 @@ template void quickSort<hknpSparseCompactMapUtil::Entry, less<hknpSparseCompactM
     hknpSparseCompactMapUtil::Entry *pArr, int iSize, less<hknpSparseCompactMapUtil::Entry> cmpLess);
 
 }   // namespace hkAlgorithm
-}   // namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMap
+}   // namespace ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil
 
 // @f4 0x1417c2530
-namespace ns_hkAlgorithm_quickSortRecursive_hknpSparseCompactMap {
+namespace ns_hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil {
 class hknpSparseCompactMapUtil
 {
 public:
@@ -165,4 +165,4 @@ namespace hkAlgorithm
     typedef hknpSparseCompactMapUtil::Entry Entry;
     template void quickSortRecursive<Entry, less<Entry> >(Entry* pArr, int d, int h, less<Entry> cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_hknpSparseCompactMap
+}   // namespace ns_hkAlgorithm_quickSortRecursive_hknpSparseCompactMapUtil

@@ -10,10 +10,10 @@
 
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 // The private logger entry receives the cached message by reference.
-extern void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::ErrorLogger*, const BSScript::ICachedErrorMessage&,
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger*, const BSScript::ICachedErrorMessage&,
                           BSScript::ErrorLogger::Severity);
 extern const void *BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_vftable[], *BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_vftable[], *BSScript_Internal_CachedErrorMessageImpl_lambda_22821478_vftable[], *BSScript_Internal_CachedErrorMessageImpl_lambda_d95749bd_vftable[];
 extern BSFixedString sEmptyStateNameC_BSScriptLinkerProcessor;
@@ -22,7 +22,7 @@ static __forceinline const BSFixedString& EmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -108,7 +108,7 @@ struct Property
     unsigned uiUserFlags;
 };
 }
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned&, unsigned __int64, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned&, unsigned __int64, unsigned);
 template <class T> struct Lookup
 {
     struct Entry
@@ -126,7 +126,7 @@ template <class T> struct Lookup
     static __forceinline unsigned Hash(const BSFixedString& key)
     {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
         return hash;
     }
     __forceinline bool GetAt(const BSFixedString& key, T& out) const
@@ -196,7 +196,7 @@ struct PropertyVisitor
         ErrorLogger* logger = linker->rErrorHandler;
         {
             PropertyError<Table> error(&context);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, error, ErrorLogger::ERR_ERROR);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, error, ErrorLogger::ERR_ERROR);
         }
         *success = false;
     }
@@ -206,7 +206,7 @@ struct PropertyVisitor
         ErrorLogger* logger = linker->rErrorHandler;
         {
             PropertyError<Table> error(&context);
-            BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, error, ErrorLogger::ERR_ERROR);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, error, ErrorLogger::ERR_ERROR);
         }
         *success = false;
     }
@@ -242,9 +242,9 @@ struct NoOpPreviousValueFunctor
 {
 };
 // The table calls use the kernel subobject and the current entry buffer.
-extern bool BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_4(OutputTable*, void*, unsigned, const BSFixedString&, const PropertyTypeInfo&,
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptLinkerProcessor(OutputTable*, void*, unsigned, const BSFixedString&, const PropertyTypeInfo&,
                           NoOpPreviousValueFunctor&);
-extern void BSTScatterTableBase_Rehash_BSScriptLinkerProcessor_4(OutputTable*);
+extern void BSTScatterTableBase_Rehash_PropertyTypeInfo(OutputTable*);
 
 static __forceinline void Insert(PropertyVisitor* visitor, const BSFixedString& name,
                                  const PropertyTypeInfo& info)
@@ -253,16 +253,16 @@ static __forceinline void Insert(PropertyVisitor* visitor, const BSFixedString& 
     unsigned hash = Lookup<unsigned>::Hash(name);
     NoOpPreviousValueFunctor ignore;
     void* entries = properties.entries;
-    while (!BSTScatterTableKernel_SetAt_BSScriptLinkerProcessor_4(&properties, entries, hash, name, info, ignore))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptLinkerProcessor(&properties, entries, hash, name, info, ignore))
     {
-        BSTScatterTableBase_Rehash_BSScriptLinkerProcessor_4(&properties);
+        BSTScatterTableBase_Rehash_PropertyTypeInfo(&properties);
         entries = properties.entries;
     }
 }
 
 // The callback receives its captures first, then the name and property.
 // src: PC_PDB_2019 0x14279cd10
-int lambda_7271a864_operator_call(PropertyVisitor* visitor, const BSFixedString& asName, UnlinkedTypes::Property* apProp)
+int BSScriptLinkerProcessor_lambda_7271a864_operator_call(PropertyVisitor* visitor, const BSFixedString& asName, UnlinkedTypes::Property* apProp)
 {
     if (apProp)
     {

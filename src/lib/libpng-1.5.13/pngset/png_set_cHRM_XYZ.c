@@ -36,8 +36,8 @@ PNG_FIXED_EXPORT(233, void, png_set_cHRM_XYZ_fixed, (png_structp png_ptr,
 // src: libpng 1.5.13 pngpriv.h
 #  define PNG_EXTERN extern
 
-// png_fixed (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed_2: the shared symbol map does not name it
-PNG_EXTERN png_fixed_point png_fixed_2 PNGARG((png_structp png_ptr, double fp,
+// png_fixed (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_fixed: the shared symbol map does not name it
+PNG_EXTERN png_fixed_point png_fixed PNGARG((png_structp png_ptr, double fp,
    png_const_charp text));
 
 // src: f4decomp symbol map
@@ -47,13 +47,13 @@ png_set_cHRM_XYZ(png_structp png_ptr, png_infop info_ptr, double red_X,
     double blue_X, double blue_Y, double blue_Z)
 {
    png_set_cHRM_XYZ_fixed(png_ptr, info_ptr,
-      png_fixed_2(png_ptr, red_X, "cHRM Red X"),
-      png_fixed_2(png_ptr, red_Y, "cHRM Red Y"),
-      png_fixed_2(png_ptr, red_Z, "cHRM Red Z"),
-      png_fixed_2(png_ptr, green_X, "cHRM Red X"),
-      png_fixed_2(png_ptr, green_Y, "cHRM Red Y"),
-      png_fixed_2(png_ptr, green_Z, "cHRM Red Z"),
-      png_fixed_2(png_ptr, blue_X, "cHRM Red X"),
-      png_fixed_2(png_ptr, blue_Y, "cHRM Red Y"),
-      png_fixed_2(png_ptr, blue_Z, "cHRM Red Z"));
+      png_fixed(png_ptr, red_X, "cHRM Red X"),
+      png_fixed(png_ptr, red_Y, "cHRM Red Y"),
+      png_fixed(png_ptr, red_Z, "cHRM Red Z"),
+      png_fixed(png_ptr, green_X, "cHRM Red X"),
+      png_fixed(png_ptr, green_Y, "cHRM Red Y"),
+      png_fixed(png_ptr, green_Z, "cHRM Red Z"),
+      png_fixed(png_ptr, blue_X, "cHRM Red X"),
+      png_fixed(png_ptr, blue_Y, "cHRM Red Y"),
+      png_fixed(png_ptr, blue_Z, "cHRM Red Z"));
 }

@@ -124,7 +124,7 @@ public:
     virtual void unknown2a0();   // slot 84 (+0x2a0): no map name
     virtual void unknown2a8();   // slot 85 (+0x2a8): no map name
     virtual void unknown2b0();   // slot 86 (+0x2b0): no map name
-    virtual void unknown2b8();   // slot 87 (+0x2b8): map name Reference1403f3ff0::GetExtraValue
+    virtual void unknown2b8();   // slot 87 (+0x2b8): map name Reference::GetExtraValue
     virtual void unknown2c0();   // slot 88 (+0x2c0): no map name
     virtual void unknown2c8();   // slot 89 (+0x2c8): no map name
     virtual void unknown2d0();   // slot 90 (+0x2d0): no map name

@@ -1,13 +1,402 @@
 // Functions of game/ai/combat/CombatPositionMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "Actor.h"
+#include "BSReadWriteLock.h"
+#include "BSTSingletonSDM.h"
+#include "NiPointer.h"
+#include "Setting.h"
+#include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "NiPoint3.h"
 #include <new>
-#include "Setting.h"
+
+// @f4 0x1408bfa20
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_CombatPositionMap_CheckPosition {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// Both actor calls pass the receiver first.
+extern float Actor_GetRadius(const Actor *);
+extern bool Actor_IsInCombatWithActor(const Actor *, Actor *);
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+extern float fCombatPositionRadiusBuffer_uValue_str;
+
+struct HandleEntry {
+  unsigned iHandleEntryBits;
+  NiPointer<BSHandleRefObject> spPointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// @f4-second-body 0x140023740
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerOut) {
+  const unsigned bits = aHandle.iBits;
+  if (bits) {
+    const unsigned index = bits & 0x1fffff;
+    const unsigned age = bits & 0x3e00000;
+    HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+    BSHandleRefObject *object = entry.spPointer;
+    spSmartPointerOut = static_cast<Actor *>(object);
+    if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
+        (spSmartPointerOut->m_uiRefCount >> 11) != index) {
+      aHandle.iBits = 0;
+      spSmartPointerOut = nullptr;
+    }
+  } else {
+    spSmartPointerOut = nullptr;
+  }
+  return spSmartPointerOut != nullptr;
+}
+
+class CombatActorPtr {
+public:
+  explicit CombatActorPtr(ActorHandle hActor) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hActor, spHeld);
+    pActor = spHeld;
+  }
+  Actor *Get() const { return pActor; }
+
+private:
+  NiPointer<Actor> spHeld;
+  Actor *pActor;
+};
+
+struct CombatPosition {
+  NiPoint3 location;
+  float radius;
+  void Copy(const CombatPosition &o) {
+    location.x = o.location.x;
+    location.y = o.location.y;
+    location.z = o.location.z;
+    radius = o.radius;
+  }
+};
+struct PositionKey {
+  ActorHandle actor;
+  unsigned position;
+  PositionKey() : actor(BSUntypedPointerHandle_21_5_hNull), position(0) {}
+};
+struct PositionEntry {
+  PositionKey key;
+  CombatPosition value;
+  PositionEntry *next;
+};
+struct PositionIterator {
+  PositionEntry *current, *limit;
+  PositionIterator(PositionEntry *first, PositionEntry *end) : current(first), limit(end) {}
+  ~PositionIterator() {}
+  bool IsEmpty() const { return current < limit && !current->next; }
+  void SkipEmpty() {
+    while (IsEmpty())
+      ++current;
+  }
+  void Get(PositionKey &key, CombatPosition &value) const {
+    if (current) {
+      if (&current->key.actor != &key.actor)
+        key.actor = current->key.actor;
+      value.Copy(current->value);
+    }
+  }
+  void Advance() {
+    do {
+      ++current;
+    } while (current < limit && !current->next);
+  }
+  bool operator!=(const PositionIterator &other) const { return current != other.current; }
+};
+struct PositionTable {
+  char allocatorAndPolicy[12];
+  unsigned capacity;
+  char allocationState[24];
+  PositionEntry *entries;
+  PositionIterator begin() const {
+    PositionIterator it(0, 0);
+    if (entries) {
+      it.current = entries;
+      it.limit = entries + capacity;
+      it.SkipEmpty();
+    }
+    return it;
+  }
+  PositionIterator end() const {
+    PositionEntry *finish = entries ? entries + capacity : 0;
+    return PositionIterator(finish, finish);
+  }
+};
+struct ReadGuard {
+  BSReadWriteLock *lock;
+  ReadGuard(BSReadWriteLock &l) : lock(&l) { l.LockForRead(); }
+  ~ReadGuard() {
+    if (lock)
+      lock->UnlockRead();
+  }
+};
+class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer> {
+  PositionTable Map;
+  mutable BSReadWriteLock Lock;
+
+  __forceinline void ScanPositions(bool &available, PositionEntry *first, PositionEntry *limit,
+                                   Actor *queryingActor, const CombatPosition &position) const {
+    PositionIterator it(first, limit);
+    while (available && it != Map.end()) {
+      PositionKey positionKey;
+      CombatPosition reservedPosition;
+      it.Get(positionKey, reservedPosition);
+      it.Advance();
+      CombatActorPtr spreservedActor(positionKey.actor);
+      Actor *other = spreservedActor.Get();
+      if (other && other != queryingActor && !Actor_IsInCombatWithActor(queryingActor, other)) {
+        struct SphereOverlap {
+          float distanceSquared;
+          float combinedRadius;
+        } overlap;
+        float dx = reservedPosition.location.x - position.location.x;
+        float dy = reservedPosition.location.y - position.location.y;
+        float dz = reservedPosition.location.z - position.location.z;
+        overlap.distanceSquared = dx * dx + dy * dy + dz * dz;
+        overlap.combinedRadius = reservedPosition.radius + position.radius;
+        if (overlap.distanceSquared < overlap.combinedRadius * overlap.combinedRadius)
+          available = false;
+      }
+    }
+  }
+
+public:
+  bool CheckPosition(Actor *, const NiPoint3 &) const;
+};
+// src: PC_PDB_2019 0x1408bfa20
+bool CombatPositionMap::CheckPosition(Actor *apActor, const NiPoint3 &arLocation) const {
+  bool available = true;
+  CombatPosition position;
+  float actorRadius = Actor_GetRadius(apActor);
+  position.location = arLocation;
+  position.radius = actorRadius + fCombatPositionRadiusBuffer_uValue_str;
+  ReadGuard guard(Lock);
+  PositionIterator it = Map.begin();
+  ScanPositions(available, it.current, it.limit, apActor, position);
+  return available;
+}
+}   // namespace ns_CombatPositionMap_CheckPosition
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// @f4 0x1408bfe00
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CombatPositionMap_CheckLOF {
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+struct HandleEntry {
+  unsigned iHandleEntryBits;
+  BSHandleRefObject *pObject;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// The static lookup takes the handle and the output pointer by reference.
+// @f4-second-body 0x140023740
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &aHandle, NiPointer<Actor> &spSmartPointerOut) {
+  const unsigned iBits = aHandle.iBits;
+  if (iBits) {
+    const unsigned iIndex = iBits & 0x1fffff;
+    const unsigned iAge = iBits & 0x3e00000;
+    HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<Actor *>(entry.pObject);
+    if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
+      aHandle.iBits = 0;
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut != 0;
+}
+
+class ResolvedActor {
+public:
+  NiPointer<Actor> owner;
+  Actor *actor;
+  explicit ResolvedActor(ActorHandle handle) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, owner);
+    actor = owner;
+  }
+};
+
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+extern SettingT<GameSettingCollection> fCombatPositionRadiusBuffer;
+// GetRadius and IsInCombatWithActor both take the actor as their first argument.
+extern float Actor_GetRadius(const Actor *self);
+extern bool Actor_IsInCombatWithActor(const Actor *self, Actor *apActor);
+
+struct CombatPosition {
+  NiPoint3 Location;
+  float fRadius;
+  void Copy(const CombatPosition &arOther) {
+    Location.x = arOther.Location.x;
+    Location.y = arOther.Location.y;
+    Location.z = arOther.Location.z;
+    fRadius = arOther.fRadius;
+  }
+};
+struct PositionKey {
+  ActorHandle hActor;
+  unsigned int ePosition;
+  PositionKey() : hActor(BSUntypedPointerHandle_21_5_hNull), ePosition(0) {}
+  PositionKey &operator=(const PositionKey &other) {
+    if (&other != this)
+      hActor = other.hActor;
+    ePosition = other.ePosition;
+    return *this;
+  }
+};
+struct PositionEntry {
+  PositionKey key;
+  CombatPosition value;
+  PositionEntry *pNext;
+};
+struct PositionIterator {
+  PositionEntry *pCurrent, *pLimit;
+  PositionIterator(PositionEntry *apFirst, PositionEntry *apEnd) : pCurrent(apFirst), pLimit(apEnd) {}
+  ~PositionIterator() {}
+  bool IsEmpty() const { return pCurrent < pLimit && !pCurrent->pNext; }
+  void SkipEmpty() {
+    while (IsEmpty())
+      ++pCurrent;
+  }
+  void Get(PositionKey &arKey, CombatPosition &arValue) const {
+    if (pCurrent) {
+      arKey = pCurrent->key;
+      arValue.Copy(pCurrent->value);
+    }
+  }
+  void Advance() {
+    do {
+      ++pCurrent;
+    } while (pCurrent < pLimit && !pCurrent->pNext);
+  }
+  bool operator!=(const PositionIterator &arOther) const { return pCurrent != arOther.pCurrent; }
+};
+struct PositionTable {
+  char allocatorAndPolicy[12];
+  unsigned int uiCapacity;
+  char allocationState[24];
+  PositionEntry *pEntries;
+  PositionIterator begin() const {
+    PositionIterator it(0, 0);
+    if (pEntries) {
+      it.pCurrent = pEntries;
+      it.pLimit = pEntries + uiCapacity;
+      it.SkipEmpty();
+    }
+    return PositionIterator(it.pCurrent, it.pLimit);
+  }
+  PositionIterator end() const {
+    PositionEntry *pFinish = pEntries ? pEntries + uiCapacity : 0;
+    return PositionIterator(pFinish, pFinish);
+  }
+};
+struct BSAutoReadLock {
+  BSReadWriteLock *pLock;
+  BSAutoReadLock(BSReadWriteLock &arLock);
+  ~BSAutoReadLock();
+};
+inline BSAutoReadLock::BSAutoReadLock(BSReadWriteLock &arLock) : pLock(&arLock) {
+  arLock.LockForRead();
+}
+inline BSAutoReadLock::~BSAutoReadLock() {
+  if (pLock)
+    pLock->UnlockRead();
+}
+
+extern unsigned CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+namespace CombatMathUtilities {
+class Capsule {
+public:
+  unsigned short type;
+  unsigned char category, flags;
+  NiPoint3 origin, direction;
+  float lengthSquared, radius;
+  Capsule()
+      : type(0), category(static_cast<unsigned char>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType)), flags(0),
+        lengthSquared(0), radius(0) {
+    origin = NiPoint3::ZERO;
+    direction = NiPoint3::ZERO;
+  }
+};
+void CreateCapsule(Actor *, const NiPoint3 &, Capsule &, float);
+} // namespace CombatMathUtilities
+// CheckIntersection receives the two capsules by reference.
+extern bool CombatMathUtilities_CheckIntersection_Capsule(const CombatMathUtilities::Capsule &,
+                          const CombatMathUtilities::Capsule &);
+class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer> {
+  PositionTable Map;
+  mutable BSReadWriteLock Lock;
+
+protected:
+  bool CreateLOF(Actor *, const NiPoint3 &,
+                 CombatMathUtilities::Capsule &) const;
+
+public:
+  bool CheckLOF(Actor *, const NiPoint3 &) const;
+};
+
+// src: PC_PDB_2019 0x1408bfe00
+bool CombatPositionMap::CheckLOF(Actor *apActor,
+                                     const NiPoint3 &arLocation) const {
+  bool available = true;
+  CombatPosition position;
+  float actorRadius = Actor_GetRadius(apActor);
+  position.Location = arLocation;
+  position.fRadius = actorRadius + fCombatPositionRadiusBuffer.Float();
+  CombatMathUtilities::Capsule actorCapsule, actorLOF;
+  CombatMathUtilities::CreateCapsule(apActor, arLocation, actorCapsule, 0.0f);
+  bool hasLOF = CreateLOF(apActor, arLocation, actorLOF);
+  BSAutoReadLock guard(Lock);
+  PositionIterator it = Map.begin();
+  while (available && it != Map.end()) {
+    PositionKey positionKey;
+    CombatPosition reservedPosition;
+    it.Get(positionKey, reservedPosition);
+    it.Advance();
+    ResolvedActor spreservedActor(positionKey.hActor);
+    Actor *other = spreservedActor.actor;
+    if (other && other != apActor && !Actor_IsInCombatWithActor(apActor, other)) {
+      struct SphereOverlap {
+        float distanceSquared;
+        float combinedRadius;
+      } overlap;
+      float dx = reservedPosition.Location.x - position.Location.x;
+      float dy = reservedPosition.Location.y - position.Location.y;
+      float dz = reservedPosition.Location.z - position.Location.z;
+      overlap.distanceSquared = dx * dx + dy * dy + dz * dz;
+      overlap.combinedRadius = reservedPosition.fRadius + position.fRadius;
+      if (!(overlap.distanceSquared >= overlap.combinedRadius * overlap.combinedRadius))
+        available = false;
+      else {
+        CombatMathUtilities::Capsule reservedActorCapsule;
+        CombatMathUtilities::CreateCapsule(other, reservedPosition.Location, reservedActorCapsule, 0.0f);
+        if (hasLOF && CombatMathUtilities_CheckIntersection_Capsule(actorLOF, reservedActorCapsule))
+          available = false;
+        else {
+          CombatMathUtilities::Capsule reservedActorLOF;
+          if (CreateLOF(other, reservedPosition.Location, reservedActorLOF) &&
+              CombatMathUtilities_CheckIntersection_Capsule(reservedActorLOF, actorCapsule))
+            available = false;
+        }
+      }
+    }
+  }
+  return available;
+}
+}   // namespace ns_CombatPositionMap_CheckLOF
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1408c04f0
 namespace ns_CombatPositionMap_HasReservedPosition {
@@ -145,8 +534,165 @@ bool CombatPositionMap::HasReservedPosition(Actor* apActor, POSITION aePosition)
 }
 }   // namespace ns_CombatPositionMap_HasReservedPosition
 
+// @f4 0x1408c0660
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_CombatPositionMap_GetReservedPosition {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+// Copies a point component by component.
+inline void CopyPoint(NiPoint3& arTo, const NiPoint3& arFrom)
+{
+    arTo = NiPoint3(arFrom.x, arFrom.y, arFrom.z);
+}
+
+// src: PC_PDB_2019 (BSReadWriteLock)
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    unsigned int uiWriterThread;
+    long iLock;
+};
+
+// Holds a read lock for its scope.  src: PC_PDB_2019 (BSAutoReadLock)
+class BSAutoReadLock
+{
+public:
+    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock)
+            pLock->UnlockRead();
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
+}
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int uiBits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle kHandle;
+};
+
+// src: PC_PDB_2019 (Actor)
+class Actor
+{
+public:
+    BSPointerHandle<Actor> GetActorHandle();
+};
+
+// src: PC_PDB_2019 (CombatPositionMap: the reserved positions by actor and slot at 0x08, their lock at 0x38)
+class CombatPositionMap
+{
+public:
+    enum POSITION
+    {
+    };
+
+    bool GetReservedPosition(Actor* apActor, NiPoint3& arLocation, POSITION aePosition) const;
+
+private:
+    // An actor's reservation of one position slot (the table's key).
+    struct ReservationKey
+    {
+        ReservationKey(const BSPointerHandle<Actor>& ahActor, POSITION aePosition) : uiActorHandle(ahActor.kHandle.uiBits), ePosition(aePosition) {}
+
+        bool operator==(const ReservationKey& arOther) const { return uiActorHandle == arOther.uiActorHandle && ePosition == arOther.ePosition; }
+
+        unsigned int uiActorHandle;   // 0x00
+        POSITION ePosition;           // 0x04
+    };
+
+    // src: PC_PDB_2019 (BSTHashMap<ReservationKey, NiPoint3>: its capacity at 0x0c, the end marker at 0x18, the entries at 0x28)
+    class ReservationMap
+    {
+    public:
+        struct Entry
+        {
+            ReservationKey kKey;   // 0x00
+            NiPoint3 kValue;       // 0x08
+            Entry* pNext;          // 0x18
+        };
+
+        // Copies the key's value out; false when the key has none.
+        bool GetAt(const ReservationKey& arKey, NiPoint3& arValue) const
+        {
+            unsigned int uiHash;
+            BSCRC32::GenerateCRC(uiHash, *reinterpret_cast<const unsigned __int64*>(&arKey), 0);
+            const Entry* pEntry = Find(arKey, uiHash);
+            const bool bFound = pEntry != 0;
+            if (bFound)
+                CopyPoint(arValue, pEntry->kValue);
+            return bFound;
+        }
+
+    private:
+        const Entry* Find(const ReservationKey& arKey, unsigned int auiHash) const
+        {
+            const Entry* pFound = 0;
+            if (pEntries)
+            {
+                const Entry* pEntry = &pEntries[auiHash & (uiCapacity - 1)];
+                if (pEntry && pEntry->pNext)
+                {
+                    do
+                    {
+                        if (pEntry->kKey == arKey)
+                        {
+                            pFound = pEntry;
+                            break;
+                        }
+                        pEntry = pEntry->pNext;
+                    } while (pEntry && pEntry != pEndMarker);
+                }
+            }
+            return pFound;
+        }
+
+        char cData00[0x0c];
+        unsigned int uiCapacity;   // 0x0c
+        char cData10[0x18 - 0x10];
+        Entry* pEndMarker;         // 0x18
+        char cData20[0x28 - 0x20];
+        Entry* pEntries;           // 0x28
+    };
+
+    char cData00[0x08];
+    ReservationMap kReservedPositions;   // 0x08
+    mutable BSReadWriteLock kLock;       // 0x38
+};
+
+// The position the actor reserved in the slot; false when it has none.
+// src: PC_PDB_2019 0x1408c0660
+bool CombatPositionMap::GetReservedPosition(Actor* apActor, NiPoint3& arLocation, POSITION aePosition) const
+{
+    bool bFound = false;
+    BSAutoReadLock kAutoLock(&kLock);
+    if (kReservedPositions.GetAt(ReservationKey(apActor->GetActorHandle(), aePosition), arLocation))
+        bFound = true;
+    return bFound;
+}
+}   // namespace ns_CombatPositionMap_GetReservedPosition
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x1408c08d0
-namespace ns_CombatPositionMap_UnreservePosition_CombatPositionMap {
+namespace ns_CombatPositionMap_UnreservePosition_BSPointerHandle {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -277,7 +823,7 @@ void CombatPositionMap::UnreservePosition(BSPointerHandle<Actor> ahActor, POSITI
             Map.Remove(Key(ahActor, static_cast<POSITION>(i)));
     }
 }
-}   // namespace ns_CombatPositionMap_UnreservePosition_CombatPositionMap
+}   // namespace ns_CombatPositionMap_UnreservePosition_BSPointerHandle
 
 // @f4 0x1408c1650
 namespace ns_CombatPositionMap_SaveGame {
@@ -714,13 +1260,13 @@ public:
     void ReservePosition(Actor* apActor, const NiPoint3& arPosition, POSITION aePosition);
 };
 
-extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_114;   // the combat position map
+extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;   // the combat position map
 
 // src: PC_PDB_2019 (CombatPtr, reduced)
 class CombatPtr
 {
 public:
-    CombatPtr* CombatPtr_ctor_void(void* apObject);
+    CombatPtr* CombatPtr_ctor(void* apObject);
 
     void* pThread;   // 00
     void* pObject;   // 08
@@ -793,19 +1339,19 @@ public:
 CombatPositionTracker::CombatPositionTracker(CombatController* apController) : hActor(apController->hActor)
 {
     CombatDelegate<const CombatPathStateChangeEvent> pathDelegate;
-    pathDelegate.Ptr.CombatPtr_ctor_void(this);
+    pathDelegate.Ptr.CombatPtr_ctor(this);
     pathDelegate.pFunction = &CombatDelegateUtilities::CombatDelegateFactory1<
         CombatPositionTracker, void, const CombatPathStateChangeEvent&>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>;
     apController->Register(CombatEventT_CombatPathStateChangeEvent_uiEventID, pathDelegate);
 
     CombatDelegate<const CombatMovementEvent> movementDelegate;
-    movementDelegate.Ptr.CombatPtr_ctor_void(this);
+    movementDelegate.Ptr.CombatPtr_ctor(this);
     movementDelegate.pFunction = &CombatDelegateUtilities::CombatDelegateFactory1<
         CombatPositionTracker, void, const CombatMovementEvent&>::EvaluateFunction<&CombatPositionTracker::ProcessEvent>;
     apController->Register(CombatEventT_CombatMovementEvent_uiEventID, movementDelegate);
 
     ActorReferenceLock actorLock(hActor);
-    BSTSingletonSDMBase_pinstanceS_114->ReservePosition(actorLock.pActor, actorLock.pActor->location, CombatPositionMap::POSITION_CURRENT);
+    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(actorLock.pActor, actorLock.pActor->location, CombatPositionMap::POSITION_CURRENT);
 }
 }   // namespace ns_CombatPositionTracker_ctor
 
@@ -978,14 +1524,14 @@ public:
 class CombatPtr;
 
 // src: PC_PDB_2019 0x1409b3be0 (CombatPtr's constructor from a combat object)
-void CombatPtr_ctor_void(CombatPtr* apPtr, CombatObject* apObject);
+void CombatPtr_ctor(CombatPtr* apPtr, CombatObject* apObject);
 
 // src: PC_PDB_2019 (CombatPtr: the reference to a combat object that combat events are registered with)
 // src: reasoned layout (two words, 0x10 bytes)
 class CombatPtr
 {
 public:
-    CombatPtr(CombatObject* apObject) { CombatPtr_ctor_void(this, apObject); }
+    CombatPtr(CombatObject* apObject) { CombatPtr_ctor(this, apObject); }
 
     void* pObject;                      // 00
     void* pManager;                     // 08
@@ -1022,7 +1568,7 @@ public:
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 extern uint32_t CombatEventT_CombatMovementEvent_uiEventID;
 // src: PC_PDB_2019 (CombatPositionMap* pinstanceS)
-extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_114;
+extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
 // src: PC_PDB_2019 (CombatObjectBase)
 // src: reasoned layout (the virtual table, then a reference count)
@@ -1063,7 +1609,7 @@ CombatPositionTracker::~CombatPositionTracker()
         spactor->pCombatEventSource->Unregister(CombatEventT_CombatMovementEvent_uiEventID, CombatPtr(this));
     }
     // Give up any position the actor still holds reserved.
-    BSTSingletonSDMBase_pinstanceS_114->UnreservePosition(hActor, CombatPositionMap::POSITION_ANY);
+    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->UnreservePosition(hActor, CombatPositionMap::POSITION_ANY);
 }
 }   // namespace ns_CombatPositionTracker_dtor
 
@@ -1189,7 +1735,7 @@ struct CombatPositionMap // src: PDB 1.10.155
     void UnreservePosition(Actor* pAttacker, POSITION position);
 };
 
-extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_114; // src: PDB 1.10.155 (pinstanceS)
+extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap; // src: PDB 1.10.155 (pinstanceS)
 
 class CombatPositionTracker // src: PC_PDB_2019 0x1408c1f10
 {
@@ -1217,7 +1763,7 @@ void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEve
     primary:
         position = CombatPositionMap::PRIMARY;
     havePosition:
-        BSTSingletonSDMBase_pinstanceS_114->ReservePosition(arEvent.pAttacker, destination.Location, position);
+        BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(arEvent.pAttacker, destination.Location, position);
         unsigned int pathFlags = pPath->Flags.Flags;
         if (((unsigned char)(pathFlags >> 1) & 1) == 0)
             goto done;
@@ -1241,14 +1787,14 @@ void CombatPositionTracker::ProcessEvent(const CombatPathStateChangeEvent& arEve
             {
                 bSecondary = false;
             }
-            BSTSingletonSDMBase_pinstanceS_114->ReservePosition(arEvent.pAttacker, arEvent.pAttacker->data.Location,
+            BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(arEvent.pAttacker, arEvent.pAttacker->data.Location,
                 bSecondary ? CombatPositionMap::SECONDARY : CombatPositionMap::PRIMARY);
         }
     }
     goto done;
 
 unreserve:
-    BSTSingletonSDMBase_pinstanceS_114->UnreservePosition(arEvent.pAttacker, CombatPositionMap::SECONDARY);
+    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->UnreservePosition(arEvent.pAttacker, CombatPositionMap::SECONDARY);
 
 done:
     ;
@@ -1256,7 +1802,7 @@ done:
 }   // namespace ns_CombatPositionTracker_ProcessEvent
 
 // @f4 0x1408c2b90
-namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap {
+namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor {
 struct Key
 {
     int a;
@@ -1298,7 +1844,7 @@ struct Entry
 
 struct Table;
 extern Entry* BSTScatterTableKernel_GetNewEntry_CombatPositionMap(Table*, Entry*);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 extern "C" __declspec(dllimport) errno_t __stdcall memcpy_s(void*, size_t, const void*, size_t);
 
 struct Table
@@ -1344,7 +1890,7 @@ bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const Value& va
                 if (freeEntry)
                 {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, *(uint64_t*)&entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, *(uint64_t*)&entry->key, 0);
                     Entry* home = (Entry*)((uint8_t*)entries + (((uint64_t)(capacity - 1) & (uint64_t)existingHash) << 5));
                     if (entry == home)
                     {
@@ -1368,7 +1914,7 @@ bool Table::SetAt(Entry* entries, uint32_t hash, const Key& key, const Value& va
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap
+}   // namespace ns_BSTScatterTableKernel_SetAt_CombatPositionMap_Key_CombatPosition_NoOpPreviousValueFunctor
 
 // @f4 0x142a72950
 namespace ns_init_bDebugCombatPositionReservations {

@@ -10,7 +10,7 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 // @f4 0x14184f5a0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkcdSimdTreeOutOfLine {
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery {
 // src: // src: PC_PDB_2019 0x14184f5a0
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -170,6 +170,6 @@ namespace hkcdSimdTreeUtils {
 	}
 	template void aabbOverlaps_Trampoline<false, LeafCollectorQuery>(const hkcdSimdTree*, const hkcdSimdTree::TransposedAabb&, LeafCollectorQuery&, unsigned int);
 }
-}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkcdSimdTreeOutOfLine
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_LeafCollectorQuery
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

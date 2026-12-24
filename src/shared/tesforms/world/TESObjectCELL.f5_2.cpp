@@ -242,9 +242,9 @@ public:
   NiPoint2 GetMinMaxLandHeight();
 };
 
-extern Setting uDefaultCombinedObjectLevelsXY_2;
-extern Setting uDefaultCombinedObjectLevelsZ_2;
-extern Setting fSmallObjectSize_2;
+extern Setting uDefaultCombinedObjectLevelsXY;
+extern Setting uDefaultCombinedObjectLevelsZ;
+extern Setting fSmallObjectSize;
 
 class TESObjectCELL : public TESForm {
 public:
@@ -270,7 +270,7 @@ public:
   unsigned int GetCombinedObjectLevelsXY() const {
     unsigned int uilevels = 0;
     if (!IsInterior()) {
-      uilevels = uDefaultCombinedObjectLevelsXY_2.uValue.u;
+      uilevels = uDefaultCombinedObjectLevelsXY.uValue.u;
       if (uilevels > 5)
         uilevels = 5;
       else if (uilevels < 1)
@@ -281,7 +281,7 @@ public:
   unsigned int GetCombinedObjectLevelsZ() const {
     unsigned int uilevels = 0;
     if (!IsInterior()) {
-      uilevels = uDefaultCombinedObjectLevelsZ_2.uValue.u;
+      uilevels = uDefaultCombinedObjectLevelsZ.uValue.u;
       if (uilevels > 5)
         uilevels = 5;
       else if (uilevels < 1)
@@ -331,7 +331,7 @@ unsigned int TESObjectCELL::CalcCollectedObjectKeyForRef(
     BSCRC32::GenerateCRC(uikey, ktempquad, sizeof(ktempquad), 0);
     uikey >>= 2;
     NiNode *pparent = arRef.Get3D()->m_pkParent;
-    if (pparent == GetNode(9) || fSmallObjectSize_2.uValue.f > arRef.Get3D()->m_kWorldBound.m_fRadius)
+    if (pparent == GetNode(9) || fSmallObjectSize.uValue.f > arRef.Get3D()->m_kWorldBound.m_fRadius)
       uikey |= 0x40000000;
   } else {
     uikey = 0xffffffff;

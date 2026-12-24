@@ -107,7 +107,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14081d410
-extern bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(IAnimationGraphManagerHolder* apThis, const BSFixedString& arName, float afValue);
+extern bool IAnimationGraphManagerHolder_SetGraphVariable_float(IAnimationGraphManagerHolder* apThis, const BSFixedString& arName, float afValue);
 
 // src: PC_PDB_2019 0x141b41d40
 extern void BSFixedString_ctor_char(BSFixedString* apThis, const char* apString);
@@ -120,7 +120,7 @@ const BSFixedString& QfHUD_RadsDial();
 extern "C" int atexit(void (*)());
 
 // Q14: the function-local static "fHUD_RadsDial" and its guard are not in the symbol map
-extern BSFixedString fHUD_RadsDialStr_HUDMenu;
+extern BSFixedString fHUD_RadsDialStr;
 extern unsigned int S23_HUDMenu;
 extern void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr();
 
@@ -180,15 +180,15 @@ void PowerArmorGeometry::UpdateRadsMeter()
         if (!(uiGuard & 1)) {
             uiGuard |= 1;
             S23_HUDMenu = uiGuard;
-            BSFixedString_ctor_char(&fHUD_RadsDialStr_HUDMenu, "fHUD_RadsDial");
+            BSFixedString_ctor_char(&fHUD_RadsDialStr, "fHUD_RadsDial");
             atexit(atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr);
         }
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(this, fHUD_RadsDialStr_HUDMenu, fRadiationSmoother);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(this, fHUD_RadsDialStr, fRadiationSmoother);
     } else if (uiSourceCount == 0 && fRadiationSmoother > 0.0f) {
         fRadiationSmoother = fRadiationSmoother * 9.0f * 0.1f;
         if (!(fabsf(fRadiationSmoother) > 0.001f))
             fRadiationSmoother = 0.0f;
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(this, QfHUD_RadsDial(), fRadiationSmoother);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(this, QfHUD_RadsDial(), fRadiationSmoother);
     }
 }
 }   // namespace ns_PowerArmorGeometry_UpdateRadsMeter

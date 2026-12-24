@@ -15,7 +15,7 @@
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_246 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<Point>, AABB>: GJK test of a swept point against a box.
 // src: PC_PDB_2019 0x140968cd0 (names, parameters, locals and the shape layouts from the pack's pdb types)
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -159,7 +159,7 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
 template bool CheckIntersection<SweptShape<Point>, AABB>(const SweptShape<Point>& arShape1, const AABB& arShape2);
 
 }   // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_246
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_6
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -172,7 +172,7 @@ template bool CheckIntersection<SweptShape<Point>, AABB>(const SweptShape<Point>
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_248 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6 {
 // CombatMathUtilities::CheckIntersection<SweptShape<Point>, Capsule>: GJK test of a swept point against a capsule.
 // src: PC_PDB_2019 0x140969470 (names, parameters, locals and the shape layouts from the pack's pdb types)
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -328,7 +328,7 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
 template bool CheckIntersection<SweptShape<Point>, Capsule>(const SweptShape<Point>& arShape1, const Capsule& arShape2);
 
 }   // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_248
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -341,7 +341,7 @@ template bool CheckIntersection<SweptShape<Point>, Capsule>(const SweptShape<Poi
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_293 {
+namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Sphere_2 {
 // CombatMathUtilities::CheckIntersection<Capsule, Sphere>: GJK test of a capsule against a sphere.
 // src: PC_PDB_2019 0x1409748a0 (names, parameters, locals and the shape layouts from the pack's pdb types)
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -485,7 +485,7 @@ bool CheckIntersection(const SHAPE1& arShape1, const SHAPE2& arShape2) {
 template bool CheckIntersection<Capsule, Sphere>(const Capsule& arShape1, const Sphere& arShape2);
 
 }   // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_293
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Sphere_2
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")

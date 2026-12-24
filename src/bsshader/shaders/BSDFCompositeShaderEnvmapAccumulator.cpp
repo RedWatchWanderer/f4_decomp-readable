@@ -13,7 +13,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 extern char BSGraphics_gRenderer[];
-void BSGraphics_Renderer_DecRef_BSGraphics_Texture(void*, unsigned __int64);
+void BSGraphics_Renderer_DecRef_Texture(void*, unsigned __int64);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void BSDFCompositeShaderEnvmapAccumulator_Kill()
@@ -21,7 +21,7 @@ void BSDFCompositeShaderEnvmapAccumulator_Kill()
 	unsigned __int64 v0 = BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 	if (v0)
 	{
-	BSGraphics_Renderer_DecRef_BSGraphics_Texture(BSGraphics_gRenderer, v0);
+	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, v0);
 	BSDFCompositeShaderEnvmapAccumulator_pTextureArray = 0;
 	}
 	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
@@ -378,7 +378,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame;   // INISetting "iMaxNumberOfCubemapsPerFrame:Display"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -389,11 +389,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iMaxNumberOfCubemapsPerFrame:Display" (the key of the setting at BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame)
 void InitINISetting_iMaxNumberOfCubemapsPerFrame_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame);
 }
 }   // namespace ns_init_BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame

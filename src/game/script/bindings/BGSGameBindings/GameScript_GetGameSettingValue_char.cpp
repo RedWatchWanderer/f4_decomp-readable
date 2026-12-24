@@ -40,7 +40,7 @@ struct SettingTreeProxy {
 
 }
 
-bool BSTBTreePolicy_Search_BGSProcedureRange(const void* apNode, const BSFixedString& arKey, ExtractValueFunctor& arFunctor);
+bool BSTBTreePolicy_Search_Setting(const void* apNode, const BSFixedString& arKey, ExtractValueFunctor& arFunctor);
 
 namespace {
 
@@ -56,7 +56,7 @@ static bool SearchSettingTree(SettingTreeProxy* apTree, const BSFixedString& arK
     ExtractValueFunctor functor;
     functor.pValue = &arpSetting;
     if (apTree->pRoot) {
-        return BSTBTreePolicy_Search_BGSProcedureRange(apTree->pRoot, arKey, functor);
+        return BSTBTreePolicy_Search_Setting(apTree->pRoot, arKey, functor);
     }
     return false;
 }

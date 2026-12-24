@@ -125,7 +125,7 @@ bool Object::BSPathingFaceTarget_HasFaceTarget() const
 }   // namespace ns_BSPathingFaceTarget_HasFaceTarget
 
 // @f4 0x1425346d0
-namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState_NiPoint3 {
+namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState {
 struct Source {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
@@ -167,9 +167,9 @@ struct OpaqueData {
     uint64_t unk08;
 };
 
-void BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A_NiPoint3A_NiPoint3A_NiPoint3A_NiPoint3_bool(void* result, void* out1, void* out2, void* out3, void* out4, void* tag, bool valid);
+void BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(void* result, void* out1, void* out2, void* out3, void* out4, void* tag, bool valid);
 
-void BSPathingFaceTarget_ComputeTargetAngle_IMovementState_NiPoint3(void* result, Source* source, void* tag)
+void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, Source* source, void* tag)
 {
     FloatData first;
     OpaqueData second;
@@ -182,9 +182,9 @@ void BSPathingFaceTarget_ComputeTargetAngle_IMovementState_NiPoint3(void* result
     source->unkd0(&fourth, &third);
     bool valid = source->unkd8();
 
-    BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A_NiPoint3A_NiPoint3A_NiPoint3A_NiPoint3_bool(result, &fourth, &third, &first, &second, tag, valid);
+    BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(result, &fourth, &third, &first, &second, tag, valid);
 }
-}   // namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState_NiPoint3
+}   // namespace ns_BSPathingFaceTarget_ComputeTargetAngle_IMovementState
 
 // @f4 0x142b3c2b0
 namespace ns_init_DEG_15_BSPathingFaceTarget {

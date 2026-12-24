@@ -135,8 +135,8 @@ public:
 #include <stddef.h>
 typedef BSTArray<const BSNavmeshInfo*, BSTArrayHeapAllocator> BSNavmeshInfoArray;
 // src: PC_PDB_2019 BSPathingLocation::SetupData and array CopyTo
-extern "C" void BSPathingLocation_SetupData_BSPathingLocation(BSPathingLocation*, const NiPoint3&, const BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>&);
-extern "C" void* BSTArray_CopyTo_BSPathingLocation(const BSNavmeshInfoArray* apSource, BSScrapArray<const BSNavmeshInfo*>& arDest);
+extern "C" void BSPathingLocation_SetupData_NiPoint3(BSPathingLocation*, const NiPoint3&, const BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>&);
+extern "C" void* BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(const BSNavmeshInfoArray* apSource, BSScrapArray<const BSNavmeshInfo*>& arDest);
 
 static_assert(sizeof(BSPathingLocation) == 0x30, "path location");
 static_assert(offsetof(BSPathingLocation, pNavMesh) == 0x10, "navmesh");
@@ -156,7 +156,7 @@ static const float fZDistBelowScale = 10.0f;
 // src: PC_PDB_2019 0x142489fb0
 bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation* path, FindTriangleForLocationFilter& arFilter)
 {
-    BSPathingLocation_SetupData_BSPathingLocation(path, path->Location, path->spCell);
+    BSPathingLocation_SetupData_NiPoint3(path, path->Location, path->spCell);
     bool bRet = false;
     if (path->pNavMesh || path->pNavMeshes)
     {
@@ -171,7 +171,7 @@ bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocatio
             if (path->pNavMesh)
                 meshesToSearch.PushBack(path->pNavMesh);
             else
-                BSTArray_CopyTo_BSPathingLocation(path->pNavMeshes, meshesToSearch);
+                BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(path->pNavMeshes, meshesToSearch);
 
             {
               float fClosestDist = 3.402823466e+38f;

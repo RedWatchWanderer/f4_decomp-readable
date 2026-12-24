@@ -6,29 +6,33 @@
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "NiPoint3.h"
+#include <xmmintrin.h>
+#include <stddef.h>
+#include <stdint.h>
 
 // @f4 0x1406832e0
-namespace ns_lambda_3917b636_operator_call_BSFaceGenMorphData {
+namespace ns_BSFaceGenMorphData_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BSFaceGenMorphData(uint32_t* key, uint64_t* value) {
+bool BSFaceGenMorphData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BSFaceGenMorphData
+}   // namespace ns_BSFaceGenMorphData_lambda_3917b636_operator_call
 
 // @f4 0x140683330
-namespace ns_lambda_4b841932_operator_call_BSFaceGenMorphData {
+namespace ns_BSFaceGenMorphData_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -48,21 +52,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BSFaceGenMorphData(void* unused, Record** recordSlot) {
+bool BSFaceGenMorphData_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BSFaceGenMorphData
+}   // namespace ns_BSFaceGenMorphData_lambda_4b841932_operator_call
 
 // @f4 0x1406835c0
 namespace ns_BSFaceGenMorphDataHead_dtor {
@@ -178,13 +182,13 @@ struct BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch
 struct BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner;
 struct BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph;
 
-BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* CompactingStore_Accessor_ctor_void(BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch) throw();
+BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* CompactingStore_Accessor_ctor(BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch) throw();
 void CompactingStore_Accessor_dtor(BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch) throw();
 BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch* scratch, const void* name) throw();
 void BSFaceGenMorph_ApplyMorphsToBase(int count, BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph** morphs, float* values, void* target) throw();
 void BSFaceGenMorph_ApplyMorphs(int count, BSFaceGenMorphDataHead_ApplyDynamicMorph_Morph** morphs, float* weights, float* values, void* target) throw();
 
-inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_ctor_void(this); }
+inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_ctor(this); }
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::~BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_dtor(this); }
 
 bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, const void* name, void* target, float value, bool absolute)
@@ -388,11 +392,11 @@ struct TableLock
     uint8_t data[0x10];
 };
 
-void        CompactingStore_Accessor_ctor_void(TableLock* lock) throw(); // locks
+void        CompactingStore_Accessor_ctor(TableLock* lock) throw(); // locks
 void        CompactingStore_Accessor_dtor(TableLock* lock) throw(); // unlocks
 const void* FffTriFileDataS_GetDiffMorph(void* table, TableLock* lock, uint32_t index) throw(); // the name at the index
 void*       BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(void* list) throw();                                            // adds an empty slot
-void        BSFixedString_ctor_BSFixedString(void* dest, const void* source) throw();                        // copies a name
+void        BSFixedString_ctor_2(void* dest, const void* source) throw();                        // copies a name
 
 // src: reasoned (the name table: count at 0x10)
 struct NameTable
@@ -414,7 +418,7 @@ struct Owner
 void Owner::BSFaceGenMorphDataHead_GetDiffMorphNames(void* list)
 {
     TableLock lock;
-    CompactingStore_Accessor_ctor_void(&lock);
+    CompactingStore_Accessor_ctor(&lock);
     uint32_t count = table->count;
     if (count > 0xB0)
         count = 0xB0;
@@ -425,7 +429,7 @@ void Owner::BSFaceGenMorphDataHead_GetDiffMorphNames(void* list)
         {
             void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(list);
             if (slot)
-                BSFixedString_ctor_BSFixedString(slot, name);
+                BSFixedString_ctor_2(slot, name);
         }
     }
     CompactingStore_Accessor_dtor(&lock);
@@ -555,29 +559,29 @@ void BSFaceGenMorphDataHair_dtor(Obj* self) { self->m_vt = &NiRefObject_vftable;
 }   // namespace ns_BSFaceGenMorphDataHair_dtor
 
 // @f4 0x1406841f0
-#pragma push_macro("MemoryManager_1406841f0")
+#pragma push_macro("LocalMemoryManager")
 namespace ns_BSFaceGenBaseMorphExtraData_AllocateBaseVerts {
 // addr: 0x1406841f0
 // src: Fallout BSFaceGenBaseMorphExtraData::AllocateBaseVerts (PC_PDB_2019 0x1406841f0)
 
-#define MemoryManager_1406841f0 MemoryManager
-class MemoryManager_1406841f0
+#define LocalMemoryManager MemoryManager
+class LocalMemoryManager
 {
 protected:
     static void UpdateInitState(char* a, unsigned int* b);
 public:
     void* Allocate(unsigned __int64 size, unsigned int align, bool aligned);
-    static MemoryManager_1406841f0* GetSingleton();
+    static LocalMemoryManager* GetSingleton();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-inline MemoryManager_1406841f0* MemoryManager_1406841f0::GetSingleton()
+inline LocalMemoryManager* LocalMemoryManager::GetSingleton()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return (MemoryManager_1406841f0*)&MemoryManager_Instance_cbuffer;
+    return (LocalMemoryManager*)&MemoryManager_Instance_cbuffer;
 }
 
 struct NiPoint3
@@ -585,11 +589,11 @@ struct NiPoint3
     float x, y, z;
     static void* operator new[](unsigned __int64 size)
     {
-        return MemoryManager_1406841f0::GetSingleton()->Allocate(size, 0, false);
+        return LocalMemoryManager::GetSingleton()->Allocate(size, 0, false);
     }
 };
 
-struct BSFaceGenBaseMorphExtraData_1406841f0
+struct LocalBSFaceGenBaseMorphExtraData
 {
     char pad[24];
     NiPoint3* pBaseVerts;
@@ -597,7 +601,7 @@ struct BSFaceGenBaseMorphExtraData_1406841f0
     unsigned int iVertsModelCount;
 };
 
-void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(BSFaceGenBaseMorphExtraData_1406841f0* self)
+void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(LocalBSFaceGenBaseMorphExtraData* self)
 {
     if (self->iVertsCount)
         self->pBaseVerts = new NiPoint3[self->iVertsCount];
@@ -605,7 +609,7 @@ void BSFaceGenBaseMorphExtraData_AllocateBaseVerts(BSFaceGenBaseMorphExtraData_1
         self->pBaseVerts = 0;
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_AllocateBaseVerts
-#pragma pop_macro("MemoryManager_1406841f0")
+#pragma pop_macro("LocalMemoryManager")
 
 // @f4 0x140684280
 namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts {
@@ -627,19 +631,19 @@ extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(void* self)
 }   // namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts
 
 // @f4 0x140684440
-namespace ns_BSFaceGenBaseMorphExtraData_ctor_BSGeometry {
+namespace ns_BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData {
 // src: PC_PDB_2019 0x140684440
 // BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry* apMesh) (Shared/FaceGen/BSFaceGenMorphData.cpp):
 // copies the base vertex positions of a dynamic face mesh (half floats) into the extra data.
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -753,7 +757,7 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry* apMesh) thr
         iVertsModelCount = 0;
     }
 }
-}   // namespace ns_BSFaceGenBaseMorphExtraData_ctor_BSGeometry
+}   // namespace ns_BSFaceGenBaseMorphExtraData_ctor_BSFaceGenMorphData
 
 // @f4 0x140684540
 namespace ns_BSFaceGenBaseMorphExtraData_dtor {
@@ -806,7 +810,7 @@ void* BSFaceGenBaseMorphExtraData_AccessBaseVerts(UnkObject* self) {
 namespace ns_BSFaceGenBaseMorphExtraData_ResetAllBaseVertices {
 extern "C" void* BSDynamicTriShape_LockDynamicDataForRead(void* self);
 extern "C" void BSDynamicTriShape_UnlockDynamicData(void* self);
-extern "C" void CompactingStore_Accessor_ctor_void(void* self);
+extern "C" void CompactingStore_Accessor_ctor(void* self);
 extern "C" void CompactingStore_Accessor_dtor(void* self);
 extern "C" void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(void* self, void* a, uint32_t b, uint32_t c);
 
@@ -831,7 +835,7 @@ extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(Cls* self, Cls_
     uint64_t ebx = other->unk150;
     uint8_t local[0x10];
     ebx = (ebx >> 2) & 0x3c;
-    CompactingStore_Accessor_ctor_void(local);
+    CompactingStore_Accessor_ctor(local);
     BSGraphics_Utility_ConvertHALFToNiPoint3Stream(rdi, self->unk18, self->unk24, static_cast<uint32_t>(ebx));
     BSDynamicTriShape_UnlockDynamicData(other);
     CompactingStore_Accessor_dtor(local);
@@ -842,15 +846,15 @@ extern "C" void BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(Cls* self, Cls_
 namespace ns_BSFaceGenBaseMorphExtraData_InitSDM {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSFixedString_operator_assign_BSFixedString_2(void* self, void* str);
-extern "C" char string_462;
+extern "C" void BSFixedString_operator_assign_2(void* self, void* str);
+extern "C" char str_FOD;
 extern "C" char BSFaceGenBaseMorphExtraData_sTag;
 
 extern "C" void BSFaceGenBaseMorphExtraData_InitSDM()
 {
     char buffer[8];
-    void* str = BSFixedString_ctor_char(buffer, &string_462);
-    BSFixedString_operator_assign_BSFixedString_2(&BSFaceGenBaseMorphExtraData_sTag, str);
+    void* str = BSFixedString_ctor_char(buffer, &str_FOD);
+    BSFixedString_operator_assign_2(&BSFaceGenBaseMorphExtraData_sTag, str);
     BSFixedString_dtor(buffer);
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_InitSDM
@@ -869,12 +873,12 @@ public:
 extern "C" BSFixedString BSFaceGenBaseMorphExtraData_sTag;
 
 // Swaps the two fixed strings.  src: traced callee
-extern "C" void BSFixedString_operator_assign_BSFixedString_2(BSFixedString* pFirst, BSFixedString* pSecond);
+extern "C" void BSFixedString_operator_assign_2(BSFixedString* pFirst, BSFixedString* pSecond);
 
 // Swaps the global string with an empty one.  src: reasoned name
 void BSFaceGenBaseMorphExtraData_KillSDM()
 {
-    BSFixedString_operator_assign_BSFixedString_2(&BSFaceGenBaseMorphExtraData_sTag, &BSFixedString(NULL));
+    BSFixedString_operator_assign_2(&BSFaceGenBaseMorphExtraData_sTag, &BSFixedString(NULL));
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_KillSDM
 
@@ -1446,6 +1450,195 @@ int BSFaceGenMorphData_IsGeometry(const BSFaceGenMorphData*)
 }
 }   // namespace ns_BSFaceGenMorphData_IsGeometry
 
+// @f4 0x140685000
+namespace ns_BSFaceGenMorphData_IsLight {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsLight(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsLight
+
+// @f4 0x140685010
+namespace ns_BSFaceGenMorphData_IsLinesGeom {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsLinesGeom(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsLinesGeom
+
+// @f4 0x140685020
+namespace ns_BSFaceGenMorphData_IsMultiBoundNode {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsMultiBoundNode(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsMultiBoundNode
+
+// @f4 0x140685030
+namespace ns_BSFaceGenMorphData_IsNiGeometry {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsNiGeometry(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsNiGeometry
+
+// @f4 0x140685040
+namespace ns_BSFaceGenMorphData_IsNiTriBasedGeom {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsNiTriBasedGeom(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsNiTriBasedGeom
+
+// @f4 0x140685050
+namespace ns_BSFaceGenMorphData_IsNiTriShape {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsNiTriShape(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsNiTriShape
+
+// @f4 0x140685060
+namespace ns_BSFaceGenMorphData_IsNode {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsNode(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsNode
+
+// @f4 0x140685070
+namespace ns_BSFaceGenMorphData_IsNode_2 {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsNode_2(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsNode_2
+
+// @f4 0x140685080
+namespace ns_BSFaceGenMorphData_IsParticleSystem {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsParticleSystem(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsParticleSystem
+
+// @f4 0x140685090
+namespace ns_BSFaceGenMorphData_IsParticlesGeom {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsParticlesGeom(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsParticlesGeom
+
+// @f4 0x1406850a0
+namespace ns_BSFaceGenMorphData_IsSegmentedTriShape {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsSegmentedTriShape(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsSegmentedTriShape
+
+// @f4 0x1406850b0
+namespace ns_BSFaceGenMorphData_IsSubIndexTriShape {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsSubIndexTriShape(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsSubIndexTriShape
+
+// @f4 0x1406850c0
+namespace ns_BSFaceGenMorphData_IsSwitchNode {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsSwitchNode(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsSwitchNode
+
+// @f4 0x1406850d0
+namespace ns_BSFaceGenMorphData_IsTriShape {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsTriShape(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsTriShape
+
+// @f4 0x1406850e0
+namespace ns_BSFaceGenMorphData_IsTriStrips {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsTriStrips(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsTriStrips
+
+// @f4 0x1406850f0
+namespace ns_BSFaceGenMorphData_IsbhkNPCollisionObject {
+class BSFaceGenMorphData;
+
+int BSFaceGenMorphData_IsbhkNPCollisionObject(const BSFaceGenMorphData*)
+{
+    return 0;
+}
+}   // namespace ns_BSFaceGenMorphData_IsbhkNPCollisionObject
+
+// @f4 0x140685100
+namespace ns_FffTriFileDataS_NumAdditionalVerts {
+// Stand-in for the pointed-to type until include/ defines it.
+struct Owner_140685100 {
+    uint8_t unknown0[64];
+    int value;
+};
+
+// Reads the value through argument 1.
+int FffTriFileDataS_NumAdditionalVerts(Owner_140685100* p) { return p->value; }
+}   // namespace ns_FffTriFileDataS_NumAdditionalVerts
+
+// @f4 0x140685110
+namespace ns_FffTriMorphS_QName {
+// Returns the object itself.
+void* FffTriMorphS_QName(void* self) { return self; }
+}   // namespace ns_FffTriMorphS_QName
+
+// @f4 0x140685120
+namespace ns_BSResource_ID_Set {
+void BSResource_ID_GenerateFromPath(void* apThis);
+
+void* BSResource_ID_Set(void* apThis)
+{
+	BSResource_ID_GenerateFromPath(apThis);
+	return apThis;
+}
+}   // namespace ns_BSResource_ID_Set
+
 // @f4 0x142a53b20
 namespace ns_init_BSFaceGenMorphData_Morphs {
 struct FacialControl {
@@ -1577,7 +1770,7 @@ void init_BSFaceGenMorphDataHead_ms_RTTI()
 
 // @f4 0x142a54130
 namespace ns_init_BSFaceGenBaseMorphExtraData_sTag {
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void atexit_atonexit(void (*callback)());
 void atexit_BSFaceGenBaseMorphExtraData_sTag();
 extern uint64_t BSFaceGenBaseMorphExtraData_sTag;
@@ -1585,7 +1778,7 @@ extern uint64_t BSFaceGenBaseMorphExtraData_sTag;
 // Runs the setup routine on the static object, then hands the completion
 // callback to the registrar.
 void init_BSFaceGenBaseMorphExtraData_sTag() {
-    BSFixedString_ctor_void(&BSFaceGenBaseMorphExtraData_sTag);
+    BSFixedString_ctor(&BSFaceGenBaseMorphExtraData_sTag);
     atexit_atonexit(atexit_BSFaceGenBaseMorphExtraData_sTag);
 }
 }   // namespace ns_init_BSFaceGenBaseMorphExtraData_sTag

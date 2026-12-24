@@ -1,9 +1,9 @@
 #include "BSFixedString.h"
 class GameVM;
-void BSFixedString_ctor_void(BSFixedString *) throw();
+void BSFixedString_ctor(BSFixedString *) throw();
 void BSFixedString_dtor(BSFixedString *) throw();
 struct CachedString : BSFixedString {
-  CachedString() throw() { BSFixedString_ctor_void(this); }
+  CachedString() throw() { BSFixedString_ctor(this); }
   ~CachedString() throw() { BSFixedString_dtor(this); }
 };
 namespace BSScript {
@@ -101,11 +101,11 @@ public:
   }
 };
 }
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned context) throw() : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContext() throw() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned context) throw() : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContext() throw() { etMemContextS = previous; }
 };
 class GameVM {
   char vmState[0xb8];
@@ -137,50 +137,50 @@ class PathingCallbackMgr { public: bool SaveGame(BSStorage &) const throw(); };
 class QuestCallbackMgr { public: bool SaveGame(BSStorage &) const throw(); };
 class SoundCallbackMgr { public: bool SaveGame(BSStorage &) const throw(); };
 }
-extern GameScript::TimerEventHandler *BSTSingletonSDMBase_pinstanceS_88;
-extern GameScript::LOSEventHandler *BSTSingletonSDMBase_pinstanceS_87;
-extern GameScript::SleepEventHandler *BSTSingletonSDMBase_pinstanceS_318;
-extern GameScript::TrackedStatsEventHandler *BSTSingletonSDMBase_pinstanceS_322;
-extern GameScript::InventoryEventHandler *BSTSingletonSDMBase_pinstanceS_314;
-extern GameScript::CustomEventHandler *BSTSingletonSDMBase_pinstanceS_313;
-extern GameScript::CombatEventHandler *BSTSingletonSDMBase_pinstanceS_311;
-extern GameScript::DistanceEventHandler *BSTSingletonSDMBase_pinstanceS_86;
-extern GameScript::MenuEventHandler *BSTSingletonSDMBase_pinstanceS_315;
-extern GameScript::WaitEventHandler *BSTSingletonSDMBase_pinstanceS_323;
-extern GameScript::TeleportEventHandler *BSTSingletonSDMBase_pinstanceS_321;
-extern GameScript::AnimCallbackMgr *BSTSingletonSDMBase_pinstanceS_310;
-extern GameScript::PathingCallbackMgr *BSTSingletonSDMBase_pinstanceS_316;
-extern GameScript::QuestCallbackMgr *BSTSingletonSDMBase_pinstanceS_317;
-extern GameScript::SoundCallbackMgr *BSTSingletonSDMBase_pinstanceS_319;
-extern const char string_1106[], string_1107[];
+extern GameScript::TimerEventHandler *BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
+extern GameScript::LOSEventHandler *BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
+extern GameScript::SleepEventHandler *BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
+extern GameScript::TrackedStatsEventHandler *BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
+extern GameScript::InventoryEventHandler *BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
+extern GameScript::CustomEventHandler *BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
+extern GameScript::CombatEventHandler *BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
+extern GameScript::DistanceEventHandler *BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
+extern GameScript::MenuEventHandler *BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
+extern GameScript::WaitEventHandler *BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
+extern GameScript::TeleportEventHandler *BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
+extern GameScript::AnimCallbackMgr *BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
+extern GameScript::PathingCallbackMgr *BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
+extern GameScript::QuestCallbackMgr *BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
+extern GameScript::SoundCallbackMgr *BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr;
+extern const char str_Calculating_save_size[], str_Saving_game[];
 
 // src: PC_PDB_2019 0x1413765e0
 bool GameVM::SaveGameImpl(BSStorage &arStorage, bool abCalculatingFileSize) throw() {
   typedef BSScript::Internal::CachedErrorMessageImpl<const char *> Message;
   if (abCalculatingFileSize)
-    kLogger.PostCachedError(Message(string_1106), BSScript::ErrorLogger::kInfo);
+    kLogger.PostCachedError(Message(str_Calculating_save_size), BSScript::ErrorLogger::kInfo);
   else
-    kLogger.PostCachedError(Message(string_1107), BSScript::ErrorLogger::kInfo);
+    kLogger.PostCachedError(Message(str_Saving_game), BSScript::ErrorLogger::kInfo);
   SaveFileHandleReaderWriter handleReaderWriter(kHandlePolicy);
   bool saved = pSaveLoadInterface->Save(arStorage, handleReaderWriter, abCalculatingFileSize);
   MemoryContext context(0x12);
   return saved && arStorage.put<unsigned short>(17) == Written
-      && BSTSingletonSDMBase_pinstanceS_88->SaveGame(*pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_TimerEventHandler->SaveGame(*pSaveLoadInterface, arStorage)
       && SaveUserLogs(arStorage)
       && SaveDelayedFunctors(arStorage)
-      && BSTSingletonSDMBase_pinstanceS_87->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_318->SaveGame(pSaveLoadInterface, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_322->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_314->SaveGame(*pSaveLoadInterface, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_313->SaveGame(*pSaveLoadInterface, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_311->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_86->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_315->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_323->SaveGame(pSaveLoadInterface, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_321->SaveGame(pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_LOSEventHandler->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_SleepEventHandler->SaveGame(pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->SaveGame(*pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_CustomEventHandler->SaveGame(*pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_CombatEventHandler->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_DistanceEventHandler->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_MenuEventHandler->SaveGame(*pSaveLoadInterface, handleReaderWriter, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_WaitEventHandler->SaveGame(pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_TeleportEventHandler->SaveGame(pSaveLoadInterface, arStorage)
       && GameScript::SaveAllBindingData(arStorage)
-      && BSTSingletonSDMBase_pinstanceS_310->SaveGame(*pSaveLoadInterface, arStorage)
-      && BSTSingletonSDMBase_pinstanceS_316->SaveGame(arStorage)
-      && BSTSingletonSDMBase_pinstanceS_317->SaveGame(arStorage)
-      && BSTSingletonSDMBase_pinstanceS_319->SaveGame(arStorage);
+      && BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr->SaveGame(*pSaveLoadInterface, arStorage)
+      && BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr->SaveGame(arStorage)
+      && BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->SaveGame(arStorage)
+      && BSTSingletonSDMBase_pinstanceS_SoundCallbackMgr->SaveGame(arStorage);
 }

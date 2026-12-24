@@ -1,13 +1,13 @@
 #include "f4_common.h"
 
 class ExtraDataList;
-int lambda_8d3d776e_operator_call(uint64_t *a1,int64_t a2);
+int BGSActorBindings_lambda_8d3d776e_operator_call(uint64_t *a1,int64_t a2);
 class ExtraDataList {
 public:
     char GetQuickkeyIndex() const;
 };
 
-int lambda_8d3d776e_operator_call(uint64_t *a1,int64_t a2)
+int BGSActorBindings_lambda_8d3d776e_operator_call(uint64_t *a1,int64_t a2)
 {
     struct { char *v; } w_v1;
     char v2;

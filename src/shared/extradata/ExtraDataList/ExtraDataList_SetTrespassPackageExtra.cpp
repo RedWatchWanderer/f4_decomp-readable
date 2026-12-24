@@ -47,7 +47,7 @@ public:
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 inline MemoryManager& MemoryManager::Instance()
 {
@@ -67,14 +67,14 @@ class MemoryContext
 {
 public:
     explicit MemoryContext(uint32_t auiContext)
-        : m_uiPrevContext(etMemContextS_2)
+        : m_uiPrevContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~MemoryContext()
     {
-        etMemContextS_2 = m_uiPrevContext;
+        etMemContextS = m_uiPrevContext;
     }
 
 private:

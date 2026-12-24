@@ -1,167 +1,248 @@
 // Functions of game/ai/combat/CombatPathBuilder in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
-#define NIPOINT3_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSPathingLocation.h"
+#include "Setting.h"
 #include <intrin.h>
 
-// @f4 0x1411e5170
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_CombatPathBuilderStandard_ctor {
-#define NIPOINT3_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
-inline NiPoint3 CopyPosition(const NiPoint3& from) {
-    NiPoint3 position;
-    position.x = from.x;
-    position.y = from.y;
-    position.z = from.z;
-    return position;
-}
-inline NiPoint3& AssignPosition(NiPoint3& dst, const NiPoint3& src) {
-    dst.x = src.x;
-    dst.y = src.y;
-    dst.z = src.z;
-    return dst;
-}
-struct FindTriangleForLocationFilter {};
-struct FindTriangleForLocationWaterFilter : FindTriangleForLocationFilter {
-    char filterParameters[32];
-    FindTriangleForLocationWaterFilter(float, unsigned char, float, float) throw();
+// @f4 0x1411e6530
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_CombatPathBuilderOpen_BuildDetailedPath {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x1411e6530 (CombatPathBuilderOpen::BuildDetailedPath)
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static T* Acquire(T* apPtr)
+    {
+        if (apPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&static_cast<BSIntrusiveRefCounted*>(apPtr)->uiRefCount));
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && _InterlockedDecrement(reinterpret_cast<long*>(&static_cast<BSIntrusiveRefCounted*>(apPtr)->uiRefCount)) == 0)
+            delete apPtr;
+    }
 };
-class BSNavmesh {
+
+template <class T, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
 public:
-    bool ComputeTriangleZForLocation(unsigned short, const NiPoint3&, float&) const throw();
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* apPtr) : pPtr(apPtr) { RefCountPolicy<T>::Acquire(apPtr); }
+    BSTSmartPointer(const BSTSmartPointer& arspOther) : pPtr(arspOther.pPtr) { RefCountPolicy<T>::Acquire(arspOther.pPtr); }
+    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
+
+    T* operator->() const { return pPtr; }
+    T* GetPtr() const { return pPtr; }
+
+    T* pPtr;
 };
-struct BSNavmeshInfo {
-    char navigationData[64];
-    BSNavmesh* pNavMesh;
-    BSNavmesh* GetNavMesh() const { return pNavMesh; }
-};
-class BSPathingLocation {
+
+class CombatNavmeshSearch;
+class CombatPathingRequest;
+class BSPathingSolution;
+struct BSFastNavmeshEdgeHandle;
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
 public:
-    NiPoint3 Location;
-    const BSNavmeshInfo* pNavMesh;
-    const void* pNavMeshes;
-    class BSPathingCell* spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
-    BSPathingLocation() throw();
-    BSPathingLocation& operator=(const BSPathingLocation&) throw();
-    bool ResolveNavMeshInfo(FindTriangleForLocationFilter&) throw();
-    bool HasNavMeshData() const throw();
-    void ClearTriangleData() throw();
+    T* QData() { return static_cast<T*>(this->QBuffer()); }
+    const T* QData() const { return static_cast<const T*>(this->QBuffer()); }
+
+    unsigned int QSize() const { return size; }
+    bool QEmpty() const { return size == 0; }
+
+    T& QFront() { return (*this)[0]; }
+    const T& QFront() const { return (*this)[0]; }
+    T& QBack() { return (*this)[size - 1]; }
+    const T& QBack() const { return (*this)[size - 1]; }
+
+    T& operator[](unsigned int auiIndex) { return QData()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return QData()[auiIndex]; }
 };
-class CombatPathingRequest {
+
+struct BSPathingSearchParameters
+{
+    enum FLAGS
+    {
+        ALLOW_INCOMPLETE_PATH = 1,
+        REQUIRES_HAVOK = 0x10
+    };
+
+    unsigned short QFlags() const { return uiFlags; }
+
+    float fPreferredCostFactor;
+    float fTangentSmoothingFactor;
+    unsigned short uiRetryCount;
+    unsigned short uiFlags;
+};
+
+class BSPathingRequest : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~BSPathingRequest();
+
+    bool QRequiresHavok() const { return ((SearchParameters.QFlags() >> 4) & 1) != 0; }
+    bool GetAllowIncompletePath() const { return (SearchParameters.QFlags() & BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH) != 0; }
+
+    uint8_t unk0C[0xA4];
+    BSPathingSearchParameters SearchParameters;
+};
+
+class CombatPathingRequest : public BSPathingRequest
+{
 public:
     virtual ~CombatPathingRequest();
-    long refCount;
-    char startAndGoal[0x4c];
-    BSPathingLocation goalLocation;
-    char pathAttributes[0x3c];
-    float fHeight;
-    char traversalData[0x14];
-    unsigned char ucTraversalFlags;
-    unsigned char GetTraversalFlags() const { return ucTraversalFlags; }
-    BSPathingLocation& GetGoalLocation() { return goalLocation; }
-    char movementData[0x6b];
-    float goalHeight;
 };
-class BSPathingSolution {
+
+struct ExpiredNavmeshesReadLock
+{
+    bool bLocked;
+    void Lock();
+    void Unlock();
+};
+
+class IPathBuilder
+{
 public:
-    char pathData[0xad];
-    bool bRequestGoalUnused;
+    virtual ~IPathBuilder();
+    virtual bool BuildPath() = 0;
+    virtual bool CheckSearchFinished() const = 0;
 };
-struct BSTSmartPointerIntrusiveRefCount;
-template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+
+class CombatPathBuilder : public IPathBuilder
+{
 public:
-    T* pObject;
-    BSTSmartPointer() : pObject(0) {}
-    BSTSmartPointer& operator=(const BSTSmartPointer& other) {
-        T* next = other.pObject;
-        T* old = pObject;
-        if (next != old) {
-            if (next) _InterlockedIncrement(&next->refCount);
-            pObject = next;
-            if (old && !_InterlockedDecrement(&old->refCount)) delete old;
-        }
-        return *this;
-    }
-};
-struct PathNodeArray : BSTArrayHeapAllocator, BSTArrayBase {};
-struct CombatRayCastPath {
-    BSTSmartPointer<CombatPathingRequest> spRequest;
-    BSPathingLocation StartLocation, EndLocation;
-    unsigned eResult;
-    PathNodeArray PathNodeArrayData;
-    CombatRayCastPath() throw() : eResult(1) {}
-};
-class CombatPathBuilder {
-public:
+    enum STATE
+    {
+        NORMAL = 0,
+        RESUMING = 1,
+        RETRYING = 2,
+        WAITING = 3,
+        SUCCESS = 4,
+        FAILURE = 5
+    };
+
     virtual ~CombatPathBuilder();
-    virtual void Update();
-    virtual void Build();
     virtual float GetGoalRadius() const;
-    float QueryGoalRadius() const { return GetGoalRadius(); }
-    BSTSmartPointer<CombatPathingRequest> spRequest;
-    BSTSmartPointer<BSPathingSolution> spSolution;
-    char builderState[0x68];
-    CombatPathBuilder(const BSTSmartPointer<CombatPathingRequest>&, const BSTSmartPointer<BSPathingSolution>&) throw();
-};
-class CombatPathBuilderStandard : public CombatPathBuilder {
+    virtual void BuildPathStep() = 0;
+
+protected:
+    virtual void FinishPath();
+    bool CreateSearch();
+
 public:
-    BSPathingLocation GoalLocation;
-    NiPoint3 GoalRadiusLocation;
-    float fGoalRadiusOverride;
-    CombatRayCastPath RayCastPathArray[2];
-    CombatPathBuilderStandard(const BSTSmartPointer<CombatPathingRequest>& arspRequest, const BSTSmartPointer<BSPathingSolution>& arspSolution) throw();
+    virtual CombatNavmeshSearch* CreateNavmeshSearch() = 0;
+
+    BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spSolution;
+    BSPathingLocation StartLocation;
+    STATE eState;
+    unsigned int uiStage;
+    BSTSmartPointer<CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount> spSearch;
+    ExpiredNavmeshesReadLock NavmeshLock;
+    uint8_t unk59[7];
+    BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> BadLinkArray;
+    unsigned int uiRetryCount;
+    uint8_t unk7C[4];
 };
-class WaterQuery {
+
+struct CombatNavmeshSearchNode
+{
+    uint8_t unk00[0x10];
+    NiPoint3 Location;
+    uint8_t unk1C[0x0C];
+};
+
+class CombatNavmeshSearch
+{
 public:
-    virtual void PathingSlot0();
-    virtual void PathingSlot1();
-    virtual void PathingSlot2();
-    virtual void PathingSlot3();
-    virtual void PathingSlot4();
-    virtual void PathingSlot5();
-    virtual void PathingSlot6();
-    virtual void PathingSlot7();
-    virtual void PathingSlot8();
-    virtual float GetWaterHeight(const BSPathingLocation&) const;
+    enum STATE
+    {
+        NONE = 0,
+        FINISHED = 1,
+        FAILED = 2
+    };
+
+    virtual ~CombatNavmeshSearch();
+    virtual void unk08() = 0;
+    virtual void unk10() = 0;
+    virtual void unk18() = 0;
+    virtual void unk20() = 0;
+    virtual void unk28() = 0;
+    virtual void unk30() = 0;
+    virtual STATE Search() = 0;
+
+    uint8_t unk08Data[0x170];
+    BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> NodeArray;
+    uint8_t unk190[0x38];
+    STATE eState;
 };
-struct PathingSystem {
-    char state[0x38];
-    WaterQuery water;
-};
-extern PathingSystem* BSTSingletonSDMBase_pinstanceS_3;
-extern const float real_42800000, real_41200000;
-extern NiPoint3 NiPoint3_ZERO_2;
-class CombatUtilities {
+
+class CombatPathBuilderOpen : public CombatPathBuilder
+{
 public:
-    static float CalculatePathingDistanceSquared(const NiPoint3&, const NiPoint3&, float, float) throw();
+    virtual void BuildPathStep();
+
+protected:
+    void BuildDetailedPath();
 };
-// src: PC_PDB_2019 0x1411e5170
-CombatPathBuilderStandard::CombatPathBuilderStandard(const BSTSmartPointer<CombatPathingRequest>& arspRequest, const BSTSmartPointer<BSPathingSolution>& arspSolution) throw()
-    : CombatPathBuilder(arspRequest, arspSolution), GoalRadiusLocation(CopyPosition(NiPoint3_ZERO_2)), fGoalRadiusOverride(-1.0f) {
-    RayCastPathArray[0].spRequest = spRequest;
-    RayCastPathArray[1].spRequest = spRequest;
-    BSPathingLocation& goal = spRequest.pObject->GetGoalLocation();
-    WaterQuery& water = BSTSingletonSDMBase_pinstanceS_3->water;
-    FindTriangleForLocationWaterFilter filter(water.GetWaterHeight(goal), spRequest.pObject->GetTraversalFlags(), 0, real_42800000);
-    goal.ResolveNavMeshInfo(filter);
-    GoalLocation = spRequest.pObject->goalLocation;
-    AssignPosition(GoalRadiusLocation, GoalLocation.Location);
-    NiPoint3 goalNavmeshLocation = CopyPosition(GoalRadiusLocation);
-    if (GoalLocation.HasNavMeshData() && GoalLocation.pNavMesh->GetNavMesh()->ComputeTriangleZForLocation(GoalLocation.usTriangle, goalNavmeshLocation, goalNavmeshLocation.z)) {
-        float radius = QueryGoalRadius();
-        float height = spSolution.pObject->bRequestGoalUnused ? real_41200000 : spRequest.pObject->goalHeight;
-        if (CombatUtilities::CalculatePathingDistanceSquared(goalNavmeshLocation, GoalRadiusLocation, spRequest.pObject->fHeight, height) >= radius * radius) {
-            spRequest.pObject->goalLocation.ClearTriangleData();
-            GoalLocation.ClearTriangleData();
+
+class BSPathManager
+{
+public:
+    static BSPathManager* QInstance();
+    bool QueueHavokPathRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& arspRequest);
+};
+
+namespace BSPathManagerUtils
+{
+    bool QIsTaskletThread();
+}
+
+extern SettingT<GameSettingCollection> fCombatPathingIncompletePathMinDistance;
+
+// src: PC_PDB_2019 0x1411e6530
+void CombatPathBuilderOpen::BuildDetailedPath()
+{
+    if (spRequest->QRequiresHavok() && BSPathManagerUtils::QIsTaskletThread())
+    {
+        eState = eState == NORMAL && BSPathManager::QInstance()->QueueHavokPathRequest(spRequest.GetPtr())
+            ? WAITING
+            : spSearch.GetPtr() && spSearch->eState == CombatNavmeshSearch::FINISHED ? NORMAL : FAILURE;
+        return;
+    }
+
+    CombatNavmeshSearch::STATE eSearchState = CombatNavmeshSearch::FAILED;
+    NavmeshLock.Lock();
+    if (CreateSearch())
+    {
+        eSearchState = spSearch->Search();
+        if (eSearchState == CombatNavmeshSearch::FAILED && !spSearch->NodeArray.QEmpty() && spRequest->GetAllowIncompletePath())
+        {
+            NiPoint3 ptDelta = spSearch->NodeArray.QFront().Location - spSearch->NodeArray.QBack().Location;
+            if (ptDelta.Dot(ptDelta) > fCombatPathingIncompletePathMinDistance.uValue.f * fCombatPathingIncompletePathMinDistance.uValue.f)
+            {
+                eSearchState = CombatNavmeshSearch::FINISHED;
+                spSearch->eState = eSearchState;
+            }
         }
     }
+    eState = eState == RESUMING ? WAITING : eSearchState != CombatNavmeshSearch::FAILED ? NORMAL : FAILURE;
 }
-}   // namespace ns_CombatPathBuilderStandard_ctor
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+}   // namespace ns_CombatPathBuilderOpen_BuildDetailedPath
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

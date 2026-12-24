@@ -1,14 +1,14 @@
 #include "f4_common.h"
 #include <new>
 
-class BSFixedString_ctor_BSFixedString_
+class BSFixedString_ctor_2_
 {
 public:
-    BSFixedString_ctor_BSFixedString_(const BSFixedString_ctor_BSFixedString_& other) throw();
+    BSFixedString_ctor_2_(const BSFixedString_ctor_2_& other) throw();
     const char* pData;
 };
 
-struct ScatterEntry_141324f00;
+struct ScatterEntry;
 
 namespace BSScript {
 
@@ -21,7 +21,7 @@ public:
         type.low = 0;
         uiValue = 0;
     }
-    friend struct ::ScatterEntry_141324f00;
+    friend struct ::ScatterEntry;
 private:
     void Assign(const Variable& other) throw();
 public:
@@ -36,13 +36,13 @@ public:
 
 }
 
-struct ScatterEntry_141324f00
+struct ScatterEntry
 {
-    BSFixedString_ctor_BSFixedString_ key;    // 0x00
+    BSFixedString_ctor_2_ key;    // 0x00
     BSScript::Variable value;           // 0x08
-    ScatterEntry_141324f00* pNext;      // 0x18
+    ScatterEntry* pNext;      // 0x18
 
-    ScatterEntry_141324f00(const BSFixedString_ctor_BSFixedString_& k, const BSScript::Variable& v, ScatterEntry_141324f00* next) throw()
+    ScatterEntry(const BSFixedString_ctor_2_& k, const BSScript::Variable& v, ScatterEntry* next) throw()
         : key(k)
     {
         value.Assign(v);
@@ -50,7 +50,7 @@ struct ScatterEntry_141324f00
     }
 };
 
-void BSTScatterTableKernel_ConstructEntry_BGSGameScriptObjectBindPolicy(ScatterEntry_141324f00* entry, ScatterEntry_141324f00* next, const BSFixedString_ctor_BSFixedString_& key, const BSScript::Variable& value)
+void BSTScatterTableKernel_ConstructEntry_Variable(ScatterEntry* entry, ScatterEntry* next, const BSFixedString_ctor_2_& key, const BSScript::Variable& value)
 {
-    new (entry) ScatterEntry_141324f00(key, value, next);
+    new (entry) ScatterEntry(key, value, next);
 }

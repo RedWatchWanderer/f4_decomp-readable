@@ -593,29 +593,29 @@ bool ExtraCellGodRays::CompareImpl(const BSExtraData& other) const
 }   // namespace ns_ExtraCellGodRays_CompareImpl
 
 // @f4 0x14007f500
-namespace ns_NiPointer_CellHfCollision_ctor_CellHfCollision {
+namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell {
 struct RefObject
 {
     void* m_vtable;
     long m_refCount;
 };
 
-RefObject** NiPointer_CellHfCollision_ctor_CellHfCollision(RefObject** slot, RefObject* object)
+RefObject** NiPointer_CellHfCollision_ctor_ExtraDataCell(RefObject** slot, RefObject* object)
 {
     *slot = object;
     if (object)
         _InterlockedIncrement(&object->m_refCount);
     return slot;
 }
-}   // namespace ns_NiPointer_CellHfCollision_ctor_CellHfCollision
+}   // namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell
 
 // @f4 0x14007f520
-namespace ns_NiPointer_CellHfCollision_ctor_void {
-void* NiPointer_CellHfCollision_ctor_void(void** self) { *self = NULL; return self; }
-}   // namespace ns_NiPointer_CellHfCollision_ctor_void
+namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell_2 {
+void* NiPointer_CellHfCollision_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
+}   // namespace ns_NiPointer_CellHfCollision_ctor_ExtraDataCell_2
 
 // @f4 0x14007f530
-namespace ns_NiPointer_bhkWorld_ctor_bhkWorld {
+namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell {
 struct RefObj {
     char pad08[8];
     long ref;
@@ -625,19 +625,19 @@ struct RefPtr {
     RefObj* ptr;
 };
 
-RefPtr* NiPointer_bhkWorld_ctor_bhkWorld(RefPtr* self, RefObj* p)
+RefPtr* NiPointer_bhkWorld_ctor_ExtraDataCell(RefPtr* self, RefObj* p)
 {
     self->ptr = p;
     if (p)
         _InterlockedIncrement(&p->ref);
     return self;
 }
-}   // namespace ns_NiPointer_bhkWorld_ctor_bhkWorld
+}   // namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell
 
 // @f4 0x14007f550
-namespace ns_NiPointer_bhkWorld_ctor_void {
-void* NiPointer_bhkWorld_ctor_void(void** self) { *self = NULL; return self; }
-}   // namespace ns_NiPointer_bhkWorld_ctor_void
+namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell_2 {
+void* NiPointer_bhkWorld_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
+}   // namespace ns_NiPointer_bhkWorld_ctor_ExtraDataCell_2
 
 // @f4 0x14007f560
 namespace ns_NiPointer_CellHfCollision_dtor {

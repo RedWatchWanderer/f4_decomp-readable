@@ -41,8 +41,8 @@ class ImageSpaceModifierInstanceForm;
 
 // Restore the previous thread memory context on exit.
 struct MemoryContextScope {
-  static unsigned GetContext() { return etMemContextS_2; }
-  static void SetContext(unsigned context) { etMemContextS_2 = context; }
+  static unsigned GetContext() { return etMemContextS; }
+  static void SetContext(unsigned context) { etMemContextS = context; }
   explicit MemoryContextScope(unsigned auiContext) : uiPrevious(GetContext()) { SetContext(auiContext); }
   ~MemoryContextScope() { SetContext(uiPrevious); }
   unsigned uiPrevious;
@@ -165,7 +165,7 @@ public:
   BGSObjectInstanceT<TESObjectWEAP> Actor_GetCurrentWeapon(BGSEquipIndex aEquipIndex) const; // Actor::GetCurrentWeapon
 };
 extern TESAmmo* Actor_GetCurrentAmmo(const Actor* self, BGSEquipIndex aEquipIndex); // Actor::GetCurrentAmmo
-extern bool Actor_PerformAction_u_int_TESObjectREFR(Actor* self, unsigned int auiAction, TESObjectREFR* apTarget); // Actor::PerformAction
+extern bool Actor_PerformAction_uint(Actor* self, unsigned int auiAction, TESObjectREFR* apTarget); // Actor::PerformAction
 
 struct PlayerCoverData {
   NiPoint3 CoverLocation;
@@ -185,7 +185,7 @@ public:
   const NiPoint3& GetPosition() const { return data.Location; }
   unsigned GetGunState() const { return nGunState; }
   TESAmmo* GetCurrentAmmo(BGSEquipIndex index) const { return Actor_GetCurrentAmmo(this, index); }
-  bool PerformAction(unsigned action, TESObjectREFR* target) { return Actor_PerformAction_u_int_TESObjectREFR(this, action, target); }
+  bool PerformAction(unsigned action, TESObjectREFR* target) { return Actor_PerformAction_uint(this, action, target); }
   const ActorCalls* Calls() const { return reinterpret_cast<const ActorCalls*>(this); }
   char pad490[0x698 - 0x490];
   const PlayerCoverData& GetCoverData() const { return CoverData; }
@@ -193,10 +193,10 @@ public:
 };
 
 class PlayerCamera;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 class PlayerCamera {
 public:
-  static PlayerCamera* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_6; }
+  static PlayerCamera* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
   virtual ~PlayerCamera();
   virtual void SetCameraRoot(NiNode* apCameraRoot);
   virtual void SetEnabled(bool abEnabled);
@@ -220,10 +220,10 @@ public:
 
 enum UI_MESSAGE_TYPE { UI_MESSAGE_SHOW = 1, UI_MESSAGE_HIDE = 3 };
 class UIMessageQueue;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 class UIMessageQueue : public BSTSingletonSDM<UIMessageQueue, BSTSingletonSDMOpStaticBuffer> {
 public:
-  static UIMessageQueue* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_35; }
+  static UIMessageQueue* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
   void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
 };
 namespace InterfaceStrings {
@@ -241,16 +241,16 @@ namespace UserEvents {
 enum INPUT_CONTEXT_ID { kVATS = 0xd, kVATSPlayback = 0xe };
 }
 class ControlMap;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 class ControlMap {
 public:
-  static ControlMap* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_84; }
+  static ControlMap* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ControlMap; }
   bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
   void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeNewActiveContext);
 };
 
 class BSInputEnableManager;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 // EnableUserEvent takes the manager first and the layer index second.
 extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, unsigned int auiLayer, unsigned int auiUserEventFlags,
                           bool abEnable, int aeSenderID);
@@ -289,10 +289,10 @@ template <> struct BSTSmartPointerIntrusiveRefCount<VATSCommand> {
 typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> VATSCommandPtr;
 
 class VATS;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 class VATS {
 public:
-  static VATS* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_57; }
+  static VATS* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_VATS; }
   enum VATS_MODE_ENUM { VATS_MODE_PLAYBACK = 1 };
   void ClearCommandList();
   void QueueAction(VATSCommand& arCommand);
@@ -317,10 +317,10 @@ public:
   bool bHasPercent;
 };
 class BSTGlobalEvent;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 class BSTGlobalEvent {
 public:
-  static BSTGlobalEvent* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_8; }
+  static BSTGlobalEvent* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer; }
   class KillSDMEventSource {};
   template <class T> class EventSource {
   public:
@@ -334,23 +334,23 @@ public:
   KillSDMEventSource KillSDM;
 };
 
-extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_179;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_78[];
+extern BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent[];
 // The two event sources initialize in place before the notification calls.
 __forceinline BSTGlobalEvent::EventSource<VATSCommandTargetEvent>* GetVATSCommandTargetEventSource() {
-  if (!BSTSingletonSDMBase_pinstanceS_179)
-    BSTSingletonSDMBase_pinstanceS_179 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_78) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(
+  if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent)
+    BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSCommandTargetEvent) BSTGlobalEvent::EventSource<VATSCommandTargetEvent>(
         BSTGlobalEvent::GetSingleton()->GetKillSDMEventSource());
-  return BSTSingletonSDMBase_pinstanceS_179;
+  return BSTSingletonSDMBase_pinstanceS_EventSource_VATSCommandTargetEvent;
 }
-extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_184;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_83[];
+extern BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent[];
 __forceinline BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>*
 GetVATSForcedEnemyHealthPercentEventSource() {
-  if (!BSTSingletonSDMBase_pinstanceS_184)
-    BSTSingletonSDMBase_pinstanceS_184 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_83) BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>(
+  if (!BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent)
+    BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_VATSForcedEnemyHealthPercentEvent) BSTGlobalEvent::EventSource<VATSForcedEnemyHealthPercentEvent>(
         BSTGlobalEvent::GetSingleton()->GetKillSDMEventSource());
-  return BSTSingletonSDMBase_pinstanceS_184;
+  return BSTSingletonSDMBase_pinstanceS_EventSource_VATSForcedEnemyHealthPercentEvent;
 }
 extern void BSTEventSource_VATSCommandTargetEvent_Notify(void* self, const VATSCommandTargetEvent& arEvent); // BSTEventSource::Notify
 extern void BSTEventSource_VATSForcedEnemyHealthPercentEvent_Notify(void* self,
@@ -411,7 +411,7 @@ public:
   unsigned QSize() const { return size; }
   __forceinline void Clear() {
     if (QData()) {
-      BSTArray_DestructItems_VATSMenu_3(this, 0, QSize());
+      BSTArray_DestructItems_3_2944(this, 0, QSize());
       BSTSmallArrayHeapAllocatorCore_Deallocate(this);
       size = 0;
     }
@@ -462,7 +462,7 @@ class BSGFxShaderFXTarget : public BSGFxDisplayObject {
 public:
   char pad28[0xb0 - 0x28];
 };
-extern void BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(void* arMovieClips,
+extern void BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(void* arMovieClips,
                           float alpha); // BSGFxDisplayObjectScopedUpdate::SetAlpha<FXPartsA>
 
 namespace VATSCamera {
@@ -623,15 +623,15 @@ struct ActionListFunctor {
 };
 } // namespace VATSMenuPrivate
 // The comparison receives the closure followed by two target indices.
-extern int lambda_3cc52c5b_operator_call(const VATSMenuPrivate::TargetPriorityClosure* self, unsigned auiA, unsigned auiB);
+extern int VATSMenu_lambda_3cc52c5b_operator_call(const VATSMenuPrivate::TargetPriorityClosure* self, unsigned auiA, unsigned auiB);
 inline int VATSMenuPrivate::TargetPriorityClosure::operator()(unsigned a, unsigned b) const {
-  return lambda_3cc52c5b_operator_call(this, a, b);
+  return VATSMenu_lambda_3cc52c5b_operator_call(this, a, b);
 }
-extern void ArrayQuickSortRecursive_VATSMenu(BSScrapArray<unsigned>* self, const VATSMenuPrivate::TargetPriorityClosure& arFunc,
+extern void ArrayQuickSortRecursive_lambda_3cc52c5b(BSScrapArray<unsigned>* self, const VATSMenuPrivate::TargetPriorityClosure& arFunc,
                           unsigned auiLow, unsigned auiHigh);
 extern int BSTArray_ForEach_lambda_0aaf944f(VATSMenuPrivate::ActionListArray* self,
                          const VATSMenuPrivate::ActionListFunctor& arFunctor);
-extern void BSTArray_DestructItems_VATSMenu_3(VATSMenuPrivate::ActionListArray* self, unsigned aiStartIndex, unsigned aiCount);
+extern void BSTArray_DestructItems_3_2944(VATSMenuPrivate::ActionListArray* self, unsigned aiStartIndex, unsigned aiCount);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(VATSMenuPrivate::ActionListArray* self); // BSTSmallArrayHeapAllocatorCore::Deallocate
 
 template <class T, class Compare>
@@ -663,9 +663,9 @@ __forceinline void SortTargets(BSScrapArray<unsigned>& arArray,
   if (auiLow < auiHigh) {
     unsigned j = ArrayPartitionRecursive(arArray, arFunc, auiLow, auiHigh);
     if (j > auiLow)
-      ArrayQuickSortRecursive_VATSMenu(&arArray, arFunc, auiLow, j - 1);
+      ArrayQuickSortRecursive_lambda_3cc52c5b(&arArray, arFunc, auiLow, j - 1);
     if (j < arArray.QSize() - 1)
-      ArrayQuickSortRecursive_VATSMenu(&arArray, arFunc, j + 1, auiHigh);
+      ArrayQuickSortRecursive_lambda_3cc52c5b(&arArray, arFunc, j + 1, auiHigh);
   }
 }
 
@@ -751,7 +751,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
   case MS_TARGET_SELECT:
     bWantFreeLook = false;
     if (aeState != MS_TARGET_SELECT && aeState != MS_FREE_LOOK) {
-      BSGFxDisplayObjectScopedUpdate_SetAlpha_VATSMenu(FXPartsA, 0.0f);
+      BSGFxDisplayObjectScopedUpdate_SetAlpha_BSTSmallArray(FXPartsA, 0.0f);
       TaskQueueInterface::GetSingleton()->QueueSetTimeSlowdown(0.0f, 0.0f);
       ImageSpaceModifierInstance::Stop(spMenuImagespace);
       ImageSpaceModifierInstanceForm::StopCrossFade(GetTransitionDuration());
@@ -886,7 +886,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     TaskQueueInterface::GetSingleton()->QueueVATSEffectDisable();
     GetCamera().bUnknownA0 = false;
     PlayerCamera::GetSingleton()->SetEnabled(true);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, GetInputLayer()->GetLayerIndex(), 2, false, 2);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, GetInputLayer()->GetLayerIndex(), 2, false, 2);
     if (!IsPlayerCoverPeeking())
       PlayerCamera::GetSingleton()->StartVATSMode();
     break;

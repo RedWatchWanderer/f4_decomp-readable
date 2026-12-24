@@ -6,6 +6,9 @@
 #include <type_traits>
 #include <stddef.h>
 #include <string.h>
+#include <atomic>
+#include <new>
+#include <xmmintrin.h>
 
 // @f4 0x142355a60
 namespace ns_generate_hash_secret_salt {
@@ -13,7 +16,7 @@ extern "C" int64_t _time64(int64_t* timer);
 extern "C" void srand(uint32_t seed);
 extern "C" int rand();
 
-int generate_hash_secret_salt_2()
+int generate_hash_secret_salt()
 {
     int64_t now = _time64(nullptr);
     uint32_t divisor = 0xffffffffu;
@@ -56,7 +59,7 @@ struct TargetStruct
     void* unk08;
 };
 
-extern "C" void XML_SetUserData_2(TargetStruct* self, void* val)
+extern "C" void XML_SetUserData(TargetStruct* self, void* val)
 {
     void* old_val = self->unk00;
     self->unk00 = val;
@@ -75,7 +78,7 @@ struct Obj {
     void* m_value;
 };
 
-void* XML_GetBase_2(Obj* self) { return self->m_value; }
+void* XML_GetBase(Obj* self) { return self->m_value; }
 }   // namespace ns_XML_GetBase
 
 // @f4 0x142355ba0
@@ -85,7 +88,7 @@ struct Obj {
     int m_value;
 };
 
-int XML_GetSpecifiedAttributeCount_2(Obj* self) { return self->m_value; }
+int XML_GetSpecifiedAttributeCount(Obj* self) { return self->m_value; }
 }   // namespace ns_XML_GetSpecifiedAttributeCount
 
 // @f4 0x142355bb0
@@ -95,7 +98,7 @@ struct Obj {
     int m_value;
 };
 
-int XML_GetIdAttributeIndex_2(Obj* self) { return self->m_value; }
+int XML_GetIdAttributeIndex(Obj* self) { return self->m_value; }
 }   // namespace ns_XML_GetIdAttributeIndex
 
 // @f4 0x142355bc0
@@ -135,7 +138,7 @@ struct HandleHolder {
     void*    handle; // 0x68
 };
 
-void XML_SetStartElementHandler_2(HandleHolder* object, void* handle)
+void XML_SetStartElementHandler(HandleHolder* object, void* handle)
 {
     object->handle = handle;
 }
@@ -161,7 +164,7 @@ struct Setter {
     void* value70;
 };
 
-void XML_SetEndElementHandler_2(Setter* self, void* value) {
+void XML_SetEndElementHandler(Setter* self, void* value) {
     self->value70 = value;
 }
 }   // namespace ns_XML_SetEndElementHandler
@@ -187,7 +190,7 @@ struct Setter {
     void* value78;
 };
 
-void XML_SetCharacterDataHandler_2(Setter* self, void* value) {
+void XML_SetCharacterDataHandler(Setter* self, void* value) {
     self->value78 = value;
 }
 }   // namespace ns_XML_SetCharacterDataHandler
@@ -199,7 +202,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetProcessingInstructionHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetProcessingInstructionHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetProcessingInstructionHandler
 
 // @f4 0x142355c10
@@ -209,7 +212,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetCommentHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetCommentHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetCommentHandler
 
 // @f4 0x142355c20
@@ -223,7 +226,7 @@ struct Object
 	unsigned __int64 u98;
 };
 
-void XML_SetCdataSectionHandler_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void XML_SetCdataSectionHandler(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->u90 = auiArg1;
 	apThis->u98 = auiArg2;
@@ -234,7 +237,7 @@ void XML_SetCdataSectionHandler_2(Object* apThis, unsigned __int64 auiArg1, unsi
 namespace ns_XML_SetStartCdataSectionHandler {
 // mov qword ptr [rcx + 0x90], rdx. // src: reasoned name
 
-void XML_SetStartCdataSectionHandler_2(void* self, void* a2, void* a3, void* a4)
+void XML_SetStartCdataSectionHandler(void* self, void* a2, void* a3, void* a4)
 {
     *(void**)((char*)self + 0x90) = a2;
 }
@@ -247,7 +250,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetEndCdataSectionHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetEndCdataSectionHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetEndCdataSectionHandler
 
 // @f4 0x142355c50
@@ -260,7 +263,7 @@ struct Object
 	unsigned char uiValue;
 };
 
-void XML_SetDefaultHandler_2(Object* apThis, void* apValue)
+void XML_SetDefaultHandler(Object* apThis, void* apValue)
 {
 	apThis->pValue = apValue;
 	apThis->uiValue = 0;
@@ -277,7 +280,7 @@ struct Object
 	unsigned char uiValue;
 };
 
-void XML_SetDefaultHandlerExpand_2(Object* apThis, void* apValue)
+void XML_SetDefaultHandlerExpand(Object* apThis, void* apValue)
 {
 	apThis->pValue = apValue;
 	apThis->uiValue = 1;
@@ -295,7 +298,7 @@ struct Object
 	unsigned __int64 ub0;
 };
 
-void XML_SetDoctypeDeclHandler_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void XML_SetDoctypeDeclHandler(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->ua8 = auiArg1;
 	apThis->ub0 = auiArg2;
@@ -309,7 +312,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetStartDoctypeDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetStartDoctypeDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetStartDoctypeDeclHandler
 
 // @f4 0x142355c90
@@ -319,7 +322,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetEndDoctypeDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetEndDoctypeDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetEndDoctypeDeclHandler
 
 // @f4 0x142355ca0
@@ -329,7 +332,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetUnparsedEntityDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetUnparsedEntityDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetUnparsedEntityDeclHandler
 
 // @f4 0x142355cb0
@@ -339,7 +342,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetNotationDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetNotationDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetNotationDeclHandler
 
 // @f4 0x142355cc0
@@ -353,7 +356,7 @@ struct Object
 	unsigned __int64 ud0;
 };
 
-void XML_SetNamespaceDeclHandler_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void XML_SetNamespaceDeclHandler(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->uc8 = auiArg1;
 	apThis->ud0 = auiArg2;
@@ -367,7 +370,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetStartNamespaceDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetStartNamespaceDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetStartNamespaceDeclHandler
 
 // @f4 0x142355ce0
@@ -377,7 +380,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetEndNamespaceDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetEndNamespaceDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetEndNamespaceDeclHandler
 
 // @f4 0x142355cf0
@@ -387,7 +390,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetNotStandaloneHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetNotStandaloneHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetNotStandaloneHandler
 
 // @f4 0x142355d00
@@ -397,21 +400,21 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetExternalEntityRefHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetExternalEntityRefHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetExternalEntityRefHandler
 
 // @f4 0x142355d10
 namespace ns_XML_SetExternalEntityRefHandlerArg {
 // Reasoned: sets the owner at 0xe8 (itself when none is given).
-struct XML_SetExternalEntityRefHandlerArg_2_Object
+struct XML_SetExternalEntityRefHandlerArg_Object
 {
-    void XML_SetExternalEntityRefHandlerArg_2(XML_SetExternalEntityRefHandlerArg_2_Object* owner);
+    void XML_SetExternalEntityRefHandlerArg(XML_SetExternalEntityRefHandlerArg_Object* owner);
 
     uint8_t               unk00[0xe8];
-    XML_SetExternalEntityRefHandlerArg_2_Object* owner; // 0xe8
+    XML_SetExternalEntityRefHandlerArg_Object* owner; // 0xe8
 };
 
-void XML_SetExternalEntityRefHandlerArg_2_Object::XML_SetExternalEntityRefHandlerArg_2(XML_SetExternalEntityRefHandlerArg_2_Object* o)
+void XML_SetExternalEntityRefHandlerArg_Object::XML_SetExternalEntityRefHandlerArg(XML_SetExternalEntityRefHandlerArg_Object* o)
 {
     owner = o ? o : this;
 }
@@ -424,7 +427,7 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetSkippedEntityHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetSkippedEntityHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetSkippedEntityHandler
 
 // @f4 0x142355d40
@@ -439,7 +442,7 @@ struct Object
 	unsigned __int64 u1e8;
 };
 
-void XML_SetUnknownEncodingHandler_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+void XML_SetUnknownEncodingHandler(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	apThis->uf8 = auiArg1;
 	apThis->u1e8 = auiArg2;
@@ -453,13 +456,13 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetElementDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetElementDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetElementDeclHandler
 
 // @f4 0x142355d60
 namespace ns_XML_SetAttlistDeclHandler {
 struct Owner {
-    void XML_SetAttlistDeclHandler_2(void* value);
+    void XML_SetAttlistDeclHandler(void* value);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -498,7 +501,7 @@ struct Owner {
 };
 
 // Stores the pointer at 0x108.
-void Owner::XML_SetAttlistDeclHandler_2(void* value)
+void Owner::XML_SetAttlistDeclHandler(void* value)
 {
     unk108 = value;
 }
@@ -511,11 +514,11 @@ struct Owner
     uint8_t unk000[0x110];
     void* target;  // 0x110
 
-    void XML_SetEntityDeclHandler_2(void* newTarget);
+    void XML_SetEntityDeclHandler(void* newTarget);
 };
 
 // Sets the target pointer.
-void Owner::XML_SetEntityDeclHandler_2(void* newTarget)
+void Owner::XML_SetEntityDeclHandler(void* newTarget)
 {
     target = newTarget;
 }
@@ -528,12 +531,12 @@ struct Obj {
     void* m_value;
 };
 
-void XML_SetXmlDeclHandler_2(Obj* self, void* v) { self->m_value = v; }
+void XML_SetXmlDeclHandler(Obj* self, void* v) { self->m_value = v; }
 }   // namespace ns_XML_SetXmlDeclHandler
 
 // @f4 0x142355d90
 namespace ns_XML_SetParamEntityParsing {
-uint32_t XML_SetParamEntityParsing_2(uint64_t arg1, uint64_t arg2)
+uint32_t XML_SetParamEntityParsing(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x380);
     if (!(value1 == 1)) {
@@ -549,7 +552,7 @@ uint32_t XML_SetParamEntityParsing_2(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x142355db0
 namespace ns_XML_SetHashSalt {
-uint32_t XML_SetHashSalt_2(uint64_t arg1, uint64_t arg2)
+uint32_t XML_SetHashSalt(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x380);
     if (!(value1 == 1)) {
@@ -575,7 +578,7 @@ struct Actor
     uint8_t flag388;
 };
 
-int XML_StopParser_2(Actor* actor, bool enable)
+int XML_StopParser(Actor* actor, bool enable)
 {
     switch (actor->state380)
     {
@@ -623,7 +626,7 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-void XML_GetParsingStatus_2(Object* apThis, Arg1* apArg1)
+void XML_GetParsingStatus(Object* apThis, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apThis->u380;
 	apArg1->u0 = v0;
@@ -637,15 +640,15 @@ struct Obj {
     int m_value;
 };
 
-int XML_GetErrorCode_2(Obj* self) { return self->m_value; }
+int XML_GetErrorCode(Obj* self) { return self->m_value; }
 }   // namespace ns_XML_GetErrorCode
 
 // @f4 0x142356000
 namespace ns_XML_GetCurrentByteIndex {
 // Reasoned: the current read address (base at 0x228 plus the consumed bytes, truncated), or -1 without a base.
-struct XML_GetCurrentByteIndex_2_Reader
+struct XML_GetCurrentByteIndex_Reader
 {
-    int32_t XML_GetCurrentByteIndex_2() const;
+    int32_t XML_GetCurrentByteIndex() const;
 
     uint8_t  unk000[0x48];
     uint32_t end;   // 0x48
@@ -655,7 +658,7 @@ struct XML_GetCurrentByteIndex_2_Reader
     uint8_t* base;  // 0x228
 };
 
-int32_t XML_GetCurrentByteIndex_2_Reader::XML_GetCurrentByteIndex_2() const
+int32_t XML_GetCurrentByteIndex_Reader::XML_GetCurrentByteIndex() const
 {
     if (base)
         return (int32_t)(uintptr_t)(base + (uint32_t)(end - left));
@@ -672,7 +675,7 @@ struct TargetStruct
     uint64_t sub_230;
 };
 
-extern "C" int64_t XML_GetCurrentByteCount_2(TargetStruct* self)
+extern "C" int64_t XML_GetCurrentByteCount(TargetStruct* self)
 {
     if (self->sub_230 != 0)
     {
@@ -688,7 +691,7 @@ extern "C" int64_t XML_GetCurrentByteCount_2(TargetStruct* self)
 
 // @f4 0x142356040
 namespace ns_XML_GetInputContext {
-uint64_t XML_GetInputContext_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t XML_GetInputContext(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x228);
     if (!(value1 == 0)) {
@@ -711,16 +714,16 @@ uint64_t XML_GetInputContext_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x1423562b0
 namespace ns_externalEntityContentProcessor {
-char storeRawNames_2(int64_t);
-int doContent_2(int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, bool);
+char storeRawNames(int64_t);
+int doContent(int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, bool);
 
-int externalEntityContentProcessor_2(int64_t a1,uint64_t a2,uint64_t a3,uint64_t a4)
+int externalEntityContentProcessor(int64_t a1,uint64_t a2,uint64_t a3,uint64_t a4)
 {
     char v1;
     struct { int v; } w_v2;
 
-    w_v2.v = doContent_2(a1,1,*(uint64_t *)(a1 + 0x120),a2,a3,a4, *(char *)(a1 + 900) == '\0');
-    if ((w_v2.v == 0) && (v1 = storeRawNames_2(a1), v1 == '\0')) {
+    w_v2.v = doContent(a1,1,*(uint64_t *)(a1 + 0x120),a2,a3,a4, *(char *)(a1 + 900) == '\0');
+    if ((w_v2.v == 0) && (v1 = storeRawNames(a1), v1 == '\0')) {
         return 1;
     }
     return w_v2.v;
@@ -735,13 +738,13 @@ struct Obj {
     int m_value;
 };
 
-int errorProcessor_2(Obj* self) { return self->m_value; }
+int errorProcessor(Obj* self) { return self->m_value; }
 }   // namespace ns_errorProcessor
 
 // @f4 0x1423568b0
 namespace ns_normalizeLines {
-// normalizeLines_2: normalizes CRLF and lone CR line endings to LF in place.
-void normalizeLines_2(char* text)
+// normalizeLines: normalizes CRLF and lone CR line endings to LF in place.
+void normalizeLines(char* text)
 {
     char* read = text;
     for (;;) {
@@ -769,7 +772,7 @@ void normalizeLines_2(char* text)
 
 // @f4 0x142356b80
 namespace ns_keyeq {
-bool keyeq_2(const char* left, const char* right)
+bool keyeq(const char* left, const char* right)
 {
     while (*left == *right)
     {
@@ -792,7 +795,7 @@ struct Cls {
     void** vtable;
 };
 
-extern "C" void hashTableDestroy_2(Cls* self)
+extern "C" void hashTableDestroy(Cls* self)
 {
     uint64_t i = 0;
     if (self->count > 0) {
@@ -821,9 +824,9 @@ struct TargetStruct {
     uint64_t field_0x08;
 };
 
-extern "C" void hashTableIterInit_2(TargetStruct* a, SourceStruct* b);
+extern "C" void hashTableIterInit(TargetStruct* a, SourceStruct* b);
 
-void hashTableIterInit_2(TargetStruct* a, SourceStruct* b) {
+void hashTableIterInit(TargetStruct* a, SourceStruct* b) {
     uint64_t r8 = b->unk_field_0x00;
     a->field_0x00 = r8;
     uint64_t rax = b->unk_field_0x10;
@@ -841,7 +844,7 @@ struct Stack
     void** volatile end;      // 0x08
 };
 
-void* hashTableIterNext_2(Stack* self)
+void* hashTableIterNext(Stack* self)
 {
     while (self->sp != self->end)
     {
@@ -880,7 +883,7 @@ static inline void Help_1(Object*& apArg1)
     apArg1->m20 = 0;
 }
 
-int poolClear_2(Object* apArg1)
+int poolClear(Object* apArg1)
 {
     if (!apArg1->m8)
     {
@@ -927,7 +930,7 @@ struct Cls {
     void* vtable;
 };
 
-extern "C" void poolDestroy_2(Cls* self)
+extern "C" void poolDestroy(Cls* self)
 {
     void* node = self->head;
     if (node != nullptr) {
@@ -965,7 +968,7 @@ struct Inner {
 
 struct Builder;
 
-extern "C" void build_node_2(Builder* self, uint32_t zero, void* mem, void** cur, void** extra);
+extern "C" void build_node(Builder* self, uint32_t zero, void* mem, void** cur, void** extra);
 
 struct Builder {
     uint64_t pad0;
@@ -974,10 +977,10 @@ struct Builder {
     void* (*alloc)(int64_t size);
     uint8_t pad18[0x288];
     Inner* inner;
-    void* build_model_2();
+    void* build_model();
 };
 
-void* Builder::build_model_2()
+void* Builder::build_model()
 {
     Inner* in = inner;
     void* mem = alloc((int32_t)((in->count << 5) + in->offset));
@@ -985,7 +988,7 @@ void* Builder::build_model_2()
         return nullptr;
     void* endp = (uint8_t*)mem + ((uint64_t)in->count << 5);
     void* cur = (uint8_t*)mem + 0x20;
-    build_node_2(this, 0, mem, &cur, &endp);
+    build_node(this, 0, mem, &cur, &endp);
     return mem;
 }
 }   // namespace ns_build_model
@@ -993,21 +996,21 @@ void* Builder::build_model_2()
 // @f4 0x142357b40
 namespace ns_initializeEncoding {
 typedef uint64_t (*HelperCallback_37)(uint64_t, uint64_t, uint64_t);
-uint64_t handleUnknownEncoding_2(uint64_t, uint64_t);
+uint64_t handleUnknownEncoding(uint64_t, uint64_t);
 
-extern unsigned char XmlInitEncodingNS_2[];
-extern unsigned char XmlInitEncoding_2[];
+extern unsigned char XmlInitEncodingNS[];
+extern unsigned char XmlInitEncoding[];
 
-uint64_t initializeEncoding_2(uint64_t arg1)
+uint64_t initializeEncoding(uint64_t arg1)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1d0);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8);
-    const uint64_t callResult1 = reinterpret_cast<HelperCallback_37>((value1 != 0) ? reinterpret_cast<uintptr_t>(XmlInitEncodingNS_2) : reinterpret_cast<uintptr_t>(XmlInitEncoding_2))((arg1 + 0x128), arg1 + 0x120, value2);
+    const uint64_t callResult1 = reinterpret_cast<HelperCallback_37>((value1 != 0) ? reinterpret_cast<uintptr_t>(XmlInitEncodingNS) : reinterpret_cast<uintptr_t>(XmlInitEncoding))((arg1 + 0x128), arg1 + 0x120, value2);
     if (!(static_cast<uint32_t>(callResult1) == 0)) {
         return static_cast<uint64_t>(0);
     }
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8);
-    return handleUnknownEncoding_2(arg1, value4);
+    return handleUnknownEncoding(arg1, value4);
 }
 }   // namespace ns_initializeEncoding
 
@@ -1042,21 +1045,21 @@ struct Walker
 
 extern "C" {
 // Reports whether the walk may be advanced one more step.
-bool poolGrow_2(WalkOwner *owner);
+bool poolGrow(WalkOwner *owner);
 }
 
 // Advances the walk until the cursor reaches the entry we are looking for, and hands back the
 // owner's result. A walk that runs out of steps before that has no result.
-void *poolAppend_2(WalkOwner *owner, Walker *walker, void *cursor, void *wanted)
+void *poolAppend(WalkOwner *owner, Walker *walker, void *cursor, void *wanted)
 {
-    if (owner->position == 0 && !poolGrow_2(owner)) {
+    if (owner->position == 0 && !poolGrow(owner)) {
         return 0;
     }
 
     walker->step(walker, &cursor, wanted, &owner->position, owner->context);
 
     while (cursor != wanted) {
-        if (!poolGrow_2(owner)) {
+        if (!poolGrow(owner)) {
             return 0;
         }
 
@@ -1069,9 +1072,9 @@ void *poolAppend_2(WalkOwner *owner, Walker *walker, void *cursor, void *wanted)
 
 // @f4 0x1423583c0
 namespace ns_poolCopyString {
-uint64_t poolGrow_2(uint64_t);
+uint64_t poolGrow(uint64_t);
 
-uint64_t poolCopyString_2(int64_t argument1,char *argument2)
+uint64_t poolCopyString(int64_t argument1,char *argument2)
 
 {
   uint64_t value1;
@@ -1079,7 +1082,7 @@ uint64_t poolCopyString_2(int64_t argument1,char *argument2)
 
   do {
     if (*(int64_t *)(argument1 + 0x18) == *(int64_t *)(argument1 + 0x10)) {
-      value2 = (char)(poolGrow_2((uint64_t)(argument1)));
+      value2 = (char)(poolGrow((uint64_t)(argument1)));
       if (value2 == '\0') {
         return 0;
       }
@@ -1104,16 +1107,16 @@ struct Writer {
     uint8_t* unk20;
 };
 
-bool poolGrow_2(Writer* writer);
+bool poolGrow(Writer* writer);
 
-void* poolCopyStringN_2(Writer* writer, const uint8_t* src, int count)
+void* poolCopyStringN(Writer* writer, const uint8_t* src, int count)
 {
-    if (writer->end == 0 && !poolGrow_2(writer))
+    if (writer->end == 0 && !poolGrow(writer))
         return 0;
 
     while (count > 0)
     {
-        if (writer->end == writer->cur && !poolGrow_2(writer))
+        if (writer->end == writer->cur && !poolGrow(writer))
             return 0;
 
         *writer->end = *src;
@@ -1131,7 +1134,7 @@ void* poolCopyStringN_2(Writer* writer, const uint8_t* src, int count)
 
 // @f4 0x1423584c0
 namespace ns_poolAppendString {
-extern "C" bool poolGrow_2(void* self);
+extern "C" bool poolGrow(void* self);
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -1140,12 +1143,12 @@ struct Cls {
     void* result;
 };
 
-extern "C" void* poolAppendString_2(Cls* self, const char* str)
+extern "C" void* poolAppendString(Cls* self, const char* str)
 {
     if (*str != 0) {
         do {
             if (self->end == self->begin) {
-                if (!poolGrow_2(self)) {
+                if (!poolGrow(self)) {
                     return nullptr;
                 }
             }
@@ -1173,15 +1176,15 @@ struct ChunkedReadBuffer {
 };
 
 extern "C" {
-    bool poolGrow_2(void* buffer);
-    void* poolAppend_2(void* buffer, void* a, void* b, void* c);
+    bool poolGrow(void* buffer);
+    void* poolAppend(void* buffer, void* a, void* b, void* c);
 }
 
-// poolStoreString_2: consume one byte from the chunked read buffer.
-void* poolStoreString_2(ChunkedReadBuffer* buffer, void* a, void* b, void* c) {
-    if (!poolAppend_2(buffer, a, b, c))
+// poolStoreString: consume one byte from the chunked read buffer.
+void* poolStoreString(ChunkedReadBuffer* buffer, void* a, void* b, void* c) {
+    if (!poolAppend(buffer, a, b, c))
         return nullptr;
-    if (buffer->readPos == buffer->blockEnd && !poolGrow_2(buffer))
+    if (buffer->readPos == buffer->blockEnd && !poolGrow(buffer))
         return nullptr;
     *buffer->readPos = '\0';
     ++buffer->readPos;
@@ -1240,17 +1243,17 @@ struct ELEMENT_TYPE {
     DEFAULT_ATTRIBUTE* defaultAttributes;
 };
 
-extern "C" const char* poolStoreString_2(STRING_POOL* pool, const ENCODING* encoding,
+extern "C" const char* poolStoreString(STRING_POOL* pool, const ENCODING* encoding,
                                      const char* start, const char* end);
 extern "C" ELEMENT_TYPE* lookup_2(XML_ParserStruct* parser, HASH_TABLE* table, const char* name,
                                     size_t createSize);
-extern "C" int setElementTypePrefix_2(XML_ParserStruct* parser, ELEMENT_TYPE* elementType);
+extern "C" int setElementTypePrefix(XML_ParserStruct* parser, ELEMENT_TYPE* elementType);
 
 // src: reasoned from the element type lookup and initialization.
 ELEMENT_TYPE* getElementType(XML_ParserStruct* parser, const ENCODING* encoding, const char* start,
                              const char* end) {
     DTD* dtd = parser->dtd;
-    const char* name = poolStoreString_2(&dtd->pool, encoding, start, end);
+    const char* name = poolStoreString(&dtd->pool, encoding, start, end);
     if (!name) {
         return nullptr;
     }
@@ -1264,7 +1267,7 @@ ELEMENT_TYPE* getElementType(XML_ParserStruct* parser, const ENCODING* encoding,
         dtd->pool.ptr = dtd->pool.start;
     } else {
         dtd->pool.start = dtd->pool.ptr;
-        if (!setElementTypePrefix_2(parser, elementType)) {
+        if (!setElementTypePrefix(parser, elementType)) {
             return nullptr;
         }
     }
@@ -1274,7 +1277,7 @@ ELEMENT_TYPE* getElementType(XML_ParserStruct* parser, const ENCODING* encoding,
 
 // @f4 0x1423587e0
 namespace ns_XML_SetBase {
-extern "C" void* poolCopyString_2(void* self);
+extern "C" void* poolCopyString(void* self);
 
 struct Cls {
     uint8_t unk00[0x2a8];
@@ -1282,10 +1285,10 @@ struct Cls {
     void* ptr2b0;
 };
 
-extern "C" int XML_SetBase_2(Cls* self, void* arg)
+extern "C" int XML_SetBase(Cls* self, void* arg)
 {
     if (arg != nullptr) {
-        void* result = poolCopyString_2(static_cast<uint8_t*>(self->ptr2a8) + 0xa0);
+        void* result = poolCopyString(static_cast<uint8_t*>(self->ptr2a8) + 0xa0);
         if (result == nullptr) {
             return 0;
         }
@@ -1299,17 +1302,17 @@ extern "C" int XML_SetBase_2(Cls* self, void* arg)
 
 // @f4 0x142359d30
 namespace ns_startParsing {
-extern "C" int generate_hash_secret_salt_2(void* self);
-extern "C" bool setContext_2(void* self, const char* name);
+extern "C" int generate_hash_secret_salt(void* self);
+extern "C" bool setContext(void* self, const char* name);
 
-extern "C" bool startParsing_2(void* self)
+extern "C" bool startParsing(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (*reinterpret_cast<int*>(p + 0x390) == 0) {
-        *reinterpret_cast<int*>(p + 0x390) = generate_hash_secret_salt_2(self);
+        *reinterpret_cast<int*>(p + 0x390) = generate_hash_secret_salt(self);
     }
     if (p[0x1D0] != 0) {
-        return setContext_2(self, "xml=http://www.w3.org/XML/1998/namespace");
+        return setContext(self, "xml=http://www.w3.org/XML/1998/namespace");
     }
     return true;
 }
@@ -1338,9 +1341,9 @@ struct ResolveHost {
     uint8_t locked;            // +0x384
 };
 
-extern int externalEntityInitProcessor3_2(ResolveHost* host, uint64_t key, uint64_t expected, uint64_t* out);
+extern int externalEntityInitProcessor3(ResolveHost* host, uint64_t key, uint64_t expected, uint64_t* out);
 
-int externalEntityInitProcessor2_2(ResolveHost* self, uint64_t key, uint64_t expected, uint64_t* out)
+int externalEntityInitProcessor2(ResolveHost* self, uint64_t key, uint64_t expected, uint64_t* out)
 {
     uint64_t value = key;
     int status = self->ops->resolve(self->ops, key, expected, &value);
@@ -1369,42 +1372,42 @@ int externalEntityInitProcessor2_2(ResolveHost* self, uint64_t key, uint64_t exp
         self->lastKey = key;
         return 6;
     }
-    self->handler = externalEntityInitProcessor3_2;
-    return externalEntityInitProcessor3_2(self, key, expected, out);
+    self->handler = externalEntityInitProcessor3;
+    return externalEntityInitProcessor3(self, key, expected, out);
 }
 }   // namespace ns_externalEntityInitProcessor2
 
 // @f4 0x14235b4b0
 namespace ns_externalEntityInitProcessor {
-extern "C" int initializeEncoding_2(void* self, void* a, void* b, void* c);
-extern "C" void externalEntityInitProcessor2_2(void* self, void* a, void* b, void* c);
+extern "C" int initializeEncoding(void* self, void* a, void* b, void* c);
+extern "C" void externalEntityInitProcessor2(void* self, void* a, void* b, void* c);
 
 struct Cls {
     uint8_t unk00[0x218];
     void* fn218;
 };
 
-extern "C" void externalEntityInitProcessor_2(Cls* self, void* a, void* b, void* c)
+extern "C" void externalEntityInitProcessor(Cls* self, void* a, void* b, void* c)
 {
-    if (initializeEncoding_2(self, a, b, c) == 0) {
-        self->fn218 = reinterpret_cast<void*>(&externalEntityInitProcessor2_2);
-        externalEntityInitProcessor2_2(self, a, b, c);
+    if (initializeEncoding(self, a, b, c) == 0) {
+        self->fn218 = reinterpret_cast<void*>(&externalEntityInitProcessor2);
+        externalEntityInitProcessor2(self, a, b, c);
     }
 }
 }   // namespace ns_externalEntityInitProcessor
 
 // @f4 0x14235c0c0
 namespace ns_contentProcessor {
-char storeRawNames_2(int64_t);
-int doContent_2(int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, bool);
+char storeRawNames(int64_t);
+int doContent(int64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, bool);
 
-int contentProcessor_2(int64_t a1,uint64_t a2,uint64_t a3,uint64_t a4)
+int contentProcessor(int64_t a1,uint64_t a2,uint64_t a3,uint64_t a4)
 {
     char v1;
     struct { int v; } w_v2;
 
-    w_v2.v = doContent_2(a1,0,*(uint64_t *)(a1 + 0x120),a2,a3,a4, *(char *)(a1 + 900) == '\0');
-    if ((w_v2.v == 0) && (v1 = storeRawNames_2(a1), v1 == '\0')) {
+    w_v2.v = doContent(a1,0,*(uint64_t *)(a1 + 0x120),a2,a3,a4, *(char *)(a1 + 900) == '\0');
+    if ((w_v2.v == 0) && (v1 = storeRawNames(a1), v1 == '\0')) {
         return 1;
     }
     return w_v2.v;
@@ -1424,13 +1427,13 @@ struct Obj {
     bool bFlag;
 };
 
-uint64_t doProlog_2(Obj* self, Impl* pImpl, uint64_t a, uint64_t b, int r, uint64_t tmp, uint64_t c, bool flag);
+uint64_t doProlog(Obj* self, Impl* pImpl, uint64_t a, uint64_t b, int r, uint64_t tmp, uint64_t c, bool flag);
 
 // src: reasoned
-uint64_t prologProcessor_2(Obj* self, uint64_t a, uint64_t b, uint64_t c) {
+uint64_t prologProcessor(Obj* self, uint64_t a, uint64_t b, uint64_t c) {
     uint64_t tmp = a;
     int r = self->pImpl->pfnSlot0(self->pImpl, a, b, &tmp);
-    return doProlog_2(self, self->pImpl, a, b, r, tmp, c, !self->bFlag);
+    return doProlog(self, self->pImpl, a, b, r, tmp, c, !self->bFlag);
 }
 }   // namespace ns_prologProcessor
 
@@ -1445,18 +1448,18 @@ struct Object
     char pad000[0x218];
     Callback callback;    // 0x218
 
-    void prologInitProcessor_2(void* a, void* b, void* c);
+    void prologInitProcessor(void* a, void* b, void* c);
 };
 
-int initializeEncoding_2(Object* object);
-void prologProcessor_2(Object* object, void* a, void* b, void* c);
+int initializeEncoding(Object* object);
+void prologProcessor(Object* object, void* a, void* b, void* c);
 
-void Object::prologInitProcessor_2(void* a, void* b, void* c)
+void Object::prologInitProcessor(void* a, void* b, void* c)
 {
-    if (!initializeEncoding_2(this))
+    if (!initializeEncoding(this))
     {
-        callback = prologProcessor_2;
-        prologProcessor_2(this, a, b, c);
+        callback = prologProcessor;
+        prologProcessor(this, a, b, c);
     }
 }
 }   // namespace ns_prologInitProcessor
@@ -1833,8 +1836,8 @@ typedef struct {
   ENCODING initEnc;
   const ENCODING **encPtr;
 } INIT_ENCODING;
-// XmlInitEncoding (src: expat 2.1.0 xmltok.h), declared and called through its placeholder XmlInitEncoding_2: the shared symbol map does not name it
-int XmlInitEncoding_2(INIT_ENCODING *, const ENCODING **, const char *name);
+// XmlInitEncoding (src: expat 2.1.0 xmltok.h), declared and called through its placeholder XmlInitEncoding: the shared symbol map does not name it
+int XmlInitEncoding(INIT_ENCODING *, const ENCODING **, const char *name);
 
 // src: expat 2.1.0 xmlrole.h
 typedef struct prolog_state {
@@ -1849,8 +1852,8 @@ typedef struct prolog_state {
   int documentEntity;
   int inEntityValue;
 } PROLOG_STATE;
-// XmlPrologStateInit (src: expat 2.1.0 xmlrole.h), declared and called through its placeholder XmlPrologStateInit_2: the shared symbol map does not name it
-void XmlPrologStateInit_2(PROLOG_STATE *);
+// XmlPrologStateInit (src: expat 2.1.0 xmlrole.h), declared and called through its placeholder XmlPrologStateInit: the shared symbol map does not name it
+void XmlPrologStateInit(PROLOG_STATE *);
 
 // src: expat 2.1.0 xmlparse.c
 typedef const XML_Char *KEY;
@@ -2009,13 +2012,13 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char *end,
                                          const char **endPtr);
 /* expat declares prologInitProcessor static (file-local); the game keeps it as a function of its own, so it is declared here without static, because C cannot declare a static function without its body. */
-// prologInitProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder prologInitProcessor_2: the shared symbol map does not name it
-Processor prologInitProcessor_2;
+// prologInitProcessor (src: expat 2.1.0 xmlparse.c), declared and used through its placeholder prologInitProcessor: the shared symbol map does not name it
+Processor prologInitProcessor;
 
 /* expat declares poolCopyString static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString_2: the shared symbol map does not name it
+// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString: the shared symbol map does not name it
 const XML_Char * FASTCALL
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s);
+poolCopyString(STRING_POOL *pool, const XML_Char *s);
 
 struct XML_ParserStruct {
   /* The first member must be userData so that the XML_GetUserData
@@ -2187,13 +2190,13 @@ struct XML_ParserStruct {
 void
 parserInit(XML_Parser parser, const XML_Char *encodingName)
 {
-  processor = prologInitProcessor_2;
-  XmlPrologStateInit_2(&prologState);
+  processor = prologInitProcessor;
+  XmlPrologStateInit(&prologState);
   protocolEncodingName = (encodingName != NULL
-                          ? poolCopyString_2(&tempPool, encodingName)
+                          ? poolCopyString(&tempPool, encodingName)
                           : NULL);
   curBase = NULL;
-  XmlInitEncoding_2(&initEncoding, &encoding, 0);
+  XmlInitEncoding(&initEncoding, &encoding, 0);
   userData = NULL;
   handlerArg = NULL;
   startElementHandler = NULL;
@@ -2333,3 +2336,82 @@ parserInit(XML_Parser parser, const XML_Char *encodingName)
 #pragma pop_macro("useForeignDTD")
 #pragma pop_macro("userData")
 #pragma pop_macro("xmlDeclHandler")
+
+// @f4 0x14235e0f0
+namespace ns_externalParEntInitProcessor {
+struct Object;
+
+extern void entityValueInitProcessor(Object* object, void* arg2, void* arg3, void* arg4);
+extern void externalParEntProcessor(Object* object, void* arg2, void* arg3, void* arg4);
+
+struct Sub {
+    uint8_t unk000[0x103];
+    uint8_t flag103;
+};
+
+struct Object {
+    uint8_t unk000[0x210];
+    uint32_t mode210;
+    uint8_t unk214[0x4];
+    void* handler218;
+    uint8_t unk220[0x88];
+    Sub* sub2a8;
+};
+
+int initializeEncoding(Object* object);
+
+void externalParEntInitProcessor(Object* object, void* arg2, void* arg3, void* arg4)
+{
+    if (initializeEncoding(object) != 0)
+        return;
+
+    object->sub2a8->flag103 = 1;
+
+    if (object->mode210 != 0)
+    {
+        object->handler218 = (void*)entityValueInitProcessor;
+        entityValueInitProcessor(object, arg2, arg3, arg4);
+    }
+    else
+    {
+        object->handler218 = (void*)externalParEntProcessor;
+        externalParEntProcessor(object, arg2, arg3, arg4);
+    }
+}
+}   // namespace ns_externalParEntInitProcessor
+
+// @f4 0x14235e750
+namespace ns_XML_ParserCreate_MM {
+void parserCreate(void*, void*, void*, int);
+
+void XML_ParserCreate_MM(void* apArg1, void* apArg2, void* apArg3)
+{
+    parserCreate(apArg1, apArg2, apArg3, 0);
+}
+}   // namespace ns_XML_ParserCreate_MM
+
+// @f4 0x14235e760
+namespace ns_XML_ParserCreate {
+void XML_ParserCreate_MM(void*, int, int);
+
+void XML_ParserCreate(void* apArg1)
+{
+    XML_ParserCreate_MM(apArg1, 0, 0);
+}
+}   // namespace ns_XML_ParserCreate
+
+// @f4 0x14235e770
+namespace ns_XML_ParserCreateNS {
+// Reasoned: XML_ParserCreate_MM with no first value and the byte passed by address.
+struct XML_ParserCreateNS_Object
+{
+    void* XML_ParserCreate_MM(void* first, const uint8_t* value);
+    void* XML_ParserCreateNS(uint8_t value);
+};
+
+void* XML_ParserCreateNS_Object::XML_ParserCreateNS(uint8_t value)
+{
+    uint8_t copy = value;
+    return XML_ParserCreate_MM(NULL, &copy);
+}
+}   // namespace ns_XML_ParserCreateNS

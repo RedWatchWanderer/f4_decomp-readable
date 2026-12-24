@@ -11,27 +11,27 @@
 #include "TESForm.h"
 
 // @f4 0x1406a3670
-namespace ns_lambda_3917b636_operator_call_BGSAttackData {
+namespace ns_BGSAttackData_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSAttackData(uint32_t* key, uint64_t* value) {
+bool BGSAttackData_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSAttackData
+}   // namespace ns_BGSAttackData_lambda_3917b636_operator_call
 
 // @f4 0x1406a36c0
-namespace ns_lambda_4b841932_operator_call_BGSAttackData {
+namespace ns_BGSAttackData_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -51,21 +51,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSAttackData(void* unused, Record** recordSlot) {
+bool BGSAttackData_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSAttackData
+}   // namespace ns_BGSAttackData_lambda_4b841932_operator_call
 
 // @f4 0x1406a3750
 namespace ns_AttackData_LoadFrom {
@@ -134,9 +134,9 @@ public:
     unsigned refCount;
 };
 
-struct Member_BSFixedString_ctor_void
+struct Member_BSFixedString_ctor
 {
-    Member_BSFixedString_ctor_void() throw();
+    Member_BSFixedString_ctor() throw();
     void* data;
 };
 
@@ -147,7 +147,7 @@ class BGSAttackData : public NiRefObject
 public:
     BGSAttackData() throw();
     virtual ~BGSAttackData() throw() {}
-    Member_BSFixedString_ctor_void member;
+    Member_BSFixedString_ctor member;
     float f18;
     float f1c;
     void* p20;
@@ -173,7 +173,7 @@ struct FixedString
     const char* text;
 };
 
-void BSFixedString_operator_assign_BSFixedString(FixedString* destination, const FixedString* source);
+void BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
 
 struct Record
 {
@@ -189,7 +189,7 @@ struct Record
 
 void Record::BGSAttackData_Copy(const Record& source)
 {
-    BSFixedString_operator_assign_BSFixedString(&name, &source.name);
+    BSFixedString_operator_assign(&name, &source.name);
     memcpy_s(properties, sizeof(properties), source.properties, sizeof(source.properties));
     parent = source.parent;
     metadata = source.metadata;
@@ -246,14 +246,14 @@ bool BGSAttackData::BGSAttackData_Compare(BGSAttackData* apCompare)
 }   // namespace ns_BGSAttackData_Compare
 
 // @f4 0x1406a3b90
-namespace ns_BGSAttackData_GetAttackClipData_char_BSFixedString_float_NiPoint3_NiPoint3 {
+namespace ns_BGSAttackData_GetAttackClipData_char {
 class AnimationClipDataSingleton;
 class BSFixedString;
 class BoundAnimationData;
 class NiPoint3;
 struct SubgraphIdentifier;
 namespace BSSubBehaviorUtils { bool CreateID(char const *, SubgraphIdentifier &); }
-bool BGSAttackData_GetAttackClipData_char_BSFixedString_float_NiPoint3_NiPoint3(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5);
+bool BGSAttackData_GetAttackClipData_char(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5);
 class AnimationClipDataSingleton {
 public:
     class AnimationClipData;
@@ -269,13 +269,13 @@ public:
     void GetTranslationAtTime(float, NiPoint3 &) const;
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_18;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 extern uint8_t FixedStrings_strHitFrame;
-uint8_t SubgraphIdentifier_ctor_void(uint8_t *);
+uint8_t SubgraphIdentifier_ctor_BSSubGraphDataTypes(uint8_t *);
 
 uint64_t BSTInterpolatorData_NiPoint3_GetZeroItem(uint8_t *);
 
-bool BGSAttackData_GetAttackClipData_char_BSFixedString_float_NiPoint3_NiPoint3(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5)
+bool BGSAttackData_GetAttackClipData_char(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5)
 {
     bool v1;
     uint32_t *v2;
@@ -285,9 +285,9 @@ bool BGSAttackData_GetAttackClipData_char_BSFixedString_float_NiPoint3_NiPoint3(
 
     m_s18.f0 = 0;
     m_s18.f1 = (uint8_t *)0x0;
-    SubgraphIdentifier_ctor_void(s20);
+    SubgraphIdentifier_ctor_BSSubGraphDataTypes(s20);
     v1 = BSSubBehaviorUtils::CreateID((char const *)(a1), *(SubgraphIdentifier *)(s20));
-    if ((v1) && (v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_18))->GetClipInformation(*(SubgraphIdentifier const *)(s20), *(BSFixedString const *)(a2), *(AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&m_s18.f0)), v1)) {
+    if ((v1) && (v1 = ((AnimationClipDataSingleton *)(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton))->GetClipInformation(*(SubgraphIdentifier const *)(s20), *(BSFixedString const *)(a2), *(AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&m_s18.f0)), v1)) {
         s28[0] = 0.0f;
         v1 = ((AnimationClipDataSingleton::AnimationClipData *)((uint8_t *)&m_s18.f0))->GetEventTime(*(BSFixedString const *)((uint8_t *)&FixedStrings_strHitFrame), *(float *)(s28));
         if (v1) {
@@ -307,10 +307,10 @@ bool BGSAttackData_GetAttackClipData_char_BSFixedString_float_NiPoint3_NiPoint3(
     }
     return false;
 }
-}   // namespace ns_BGSAttackData_GetAttackClipData_char_BSFixedString_float_NiPoint3_NiPoint3
+}   // namespace ns_BGSAttackData_GetAttackClipData_char
 
 // @f4 0x1406a3cd0
-namespace ns_BGSAttackData_GetAttackClipData_BGSAttackData {
+namespace ns_BGSAttackData_GetAttackClipData_InteractionUtils {
 template <class T>
 class BSTInterpolatorData {
 public:
@@ -392,14 +392,14 @@ bool BGSAttackData::GetAttackClipData(const InteractionUtils::InteractionCombatD
     }
     return bResult;
 }
-}   // namespace ns_BGSAttackData_GetAttackClipData_BGSAttackData
+}   // namespace ns_BGSAttackData_GetAttackClipData_InteractionUtils
 
 // @f4 0x1406a3dd0
 namespace ns_BGSAttackDataMap_ctor {
 extern void*         NiRefObject_vftable[]; // ??_7NiRefObject@@6B@
 extern void*         BGSAttackDataMap_vftable[]; // ??_7BGSAttackDataMap@@6B@
 extern volatile long NiRefObject_ms_uiObjects;   // NiRefObject's live object count
-extern uint8_t       BSTScatterTableKernel_deadbeef_145[];
+extern uint8_t       BSTScatterTableKernel_deadbeef_BGSAttackData[];
 
 #pragma pack(push, 4)
 // The attack-data hash map (same layout as the other maps in this family).
@@ -408,7 +408,7 @@ struct Map_1406a3dd0
     void Init()
     {
         unk0C = 0;
-        unk18 = BSTScatterTableKernel_deadbeef_145;
+        unk18 = BSTScatterTableKernel_deadbeef_BGSAttackData;
         unk14 = 0;
         unk28 = 0;
     }
@@ -502,7 +502,7 @@ struct Object3
     unsigned int m8;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BGSAttackData(void*, void*);
+void BSTScatterTableKernel_NoOpFunctor_BGSAttackData(void*, void*);
 void BSFixedString_dtor(void*);
 
 void BGSAttackDataMap::BGSAttackDataMap_Clear()
@@ -523,7 +523,7 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
             --cur2;
             if (cur->m10)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BGSAttackData(cur, 8u + ((uint8_t*)cur));
+                BSTScatterTableKernel_NoOpFunctor_BGSAttackData(cur, 8u + ((uint8_t*)cur));
                 value6 = (&cur->m8)[0];
                 cur->m10 = 0;
                 if (value6)
@@ -575,7 +575,7 @@ enum CHUNK_ID {
 class BSFixedString {
 public:
     BSFixedString* BSFixedString_ctor_char(const char* apString);              // constructor
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& arString);     // operator=
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& arString);     // operator=
     void BSFixedString_dtor();                                            // destructor
 
     const char* pData;
@@ -627,7 +627,7 @@ class TESFile {
 public:
     CHUNK_ID GetTESChunk();
     bool NextChunk();
-    bool TESFile_GetChunkData_void_u_int(void* apData, uint32_t auiSize);              // GetChunkData
+    bool TESFile_GetChunkData_uint(void* apData, uint32_t auiSize);              // GetChunkData
     bool TESFile_GetChunkData_char(char* apData);                                // GetChunkData (string)
     bool TESFile_GetChunkDataStructStream_AttackData(AttackData& arData);                          // GetChunkDataStructStream<AttackData>
 };
@@ -644,7 +644,7 @@ struct NoOpPreviousValueFunctor {
 
 // src: PC_PDB_2019 (BSTHashMap<BSFixedString, NiPointer<BGSAttackData>, BSTDefaultScatterTable>)
 struct AttackDataTable {
-    bool BSTScatterTableKernel_SetAt_BGSAttackData(void* apEntries, uint32_t auiHash, const BSFixedString& arKey,
+    bool BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(void* apEntries, uint32_t auiHash, const BSFixedString& arKey,
                        const NiPointer<BGSAttackData>& arValue, NoOpPreviousValueFunctor& arFunctor);   // SetAt
     void BSTScatterTableBase_Rehash_BGSAttackData();                                                                                // Rehash
 
@@ -659,7 +659,7 @@ struct AttackDataTable {
     {
         const uint32_t uiHash = CalcHash(arKey);
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_BGSAttackData(pEntries, uiHash, arKey, arValue, functor))
+        while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(pEntries, uiHash, arKey, arValue, functor))
             BSTScatterTableBase_Rehash_BGSAttackData();
     }
 
@@ -667,7 +667,7 @@ struct AttackDataTable {
     void* pEntries;     // 20
 };
 
-extern BGSAttackData* plastAttackData_BGSAttackData;    // plastAttackData
+extern BGSAttackData* plastAttackData;    // plastAttackData
 
 // src: PC_PDB_2019 (layout)
 class BGSAttackDataMap : public NiRefObject {
@@ -687,14 +687,14 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
         void* pMemory = GetMemoryManager().Allocate(sizeof(BGSAttackData), 0, false);
         BGSAttackData* pData = pMemory ? ((BGSAttackData*)pMemory)->BGSAttackData_ctor() : 0;
         NiPointer<BGSAttackData> spattackData(pData);
-        plastAttackData_BGSAttackData = pData;
+        plastAttackData = pData;
         apFile->TESFile_GetChunkDataStructStream_AttackData(pData->Data);
         apFile->NextChunk();
         apFile->GetTESChunk();
         char pstring[1000];
         apFile->TESFile_GetChunkData_char(pstring);
         BSFixedString tmp;
-        pData->strEventName.BSFixedString_operator_assign_BSFixedString(*tmp.BSFixedString_ctor_char(pstring));
+        pData->strEventName.BSFixedString_operator_assign(*tmp.BSFixedString_ctor_char(pstring));
         tmp.BSFixedString_dtor();
         AttackDataMap.Insert(pData->strEventName, spattackData);
         if (_InterlockedDecrement(&pData->m_uiRefCount) == 0)
@@ -703,21 +703,21 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
     }
     case CHUNK_ATKW: {
         uint32_t uiweaponEquipSlot = 0;
-        apFile->TESFile_GetChunkData_void_u_int(&uiweaponEquipSlot, sizeof(uiweaponEquipSlot));
-        if (plastAttackData_BGSAttackData)
-            plastAttackData_BGSAttackData->pWeaponEquipSlot = (BGSEquipSlot*)(uintptr_t)uiweaponEquipSlot;
+        apFile->TESFile_GetChunkData_uint(&uiweaponEquipSlot, sizeof(uiweaponEquipSlot));
+        if (plastAttackData)
+            plastAttackData->pWeaponEquipSlot = (BGSEquipSlot*)(uintptr_t)uiweaponEquipSlot;
         break;
     }
     case CHUNK_ATKS: {
         uint32_t uirequiredEquipSlot = 0;
-        apFile->TESFile_GetChunkData_void_u_int(&uirequiredEquipSlot, sizeof(uirequiredEquipSlot));
-        if (plastAttackData_BGSAttackData)
-            plastAttackData_BGSAttackData->pRequiredEquipSlot = (BGSEquipSlot*)(uintptr_t)uirequiredEquipSlot;
+        apFile->TESFile_GetChunkData_uint(&uirequiredEquipSlot, sizeof(uirequiredEquipSlot));
+        if (plastAttackData)
+            plastAttackData->pRequiredEquipSlot = (BGSEquipSlot*)(uintptr_t)uirequiredEquipSlot;
         break;
     }
     case CHUNK_ATKR: {
         uint32_t uidefaultDataRaceID = 0;
-        apFile->TESFile_GetChunkData_void_u_int(&uidefaultDataRaceID, sizeof(uidefaultDataRaceID));
+        apFile->TESFile_GetChunkData_uint(&uidefaultDataRaceID, sizeof(uidefaultDataRaceID));
         if (apOwner && apOwner->cFormType != 0x11)
             pDefaultDataRace = (TESRace*)(uintptr_t)uidefaultDataRaceID;
         break;
@@ -728,8 +728,8 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
 
 // @f4 0x1406a4a30
 namespace ns_BGSAttackDataMap_FindAttackData {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(void* out, void* data, uint32_t seed);
-extern "C" void BSTScatterTableKernel_GetAt_BGSAttackData(void* self, void* a, uint32_t hash, void* b, void* c);
+extern "C" void BSCRC32_GenerateCRC_uint64(void* out, void* data, uint32_t seed);
+extern "C" void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(void* self, void* a, uint32_t hash, void* b, void* c);
 
 struct Cls {
     uint8_t unk00[0x18];
@@ -741,8 +741,8 @@ extern "C" void BGSAttackDataMap_FindAttackData(Cls* self, void** key, void* val
 {
     uint32_t hash;
     void* p = reinterpret_cast<uint8_t*>(self) + 0x18;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
-    BSTScatterTableKernel_GetAt_BGSAttackData(p, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20), hash, key, value);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(p, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20), hash, key, value);
 }
 }   // namespace ns_BGSAttackDataMap_FindAttackData
 
@@ -776,94 +776,94 @@ bool BGSAttackDataUtils_IsCombatEvent(const char* name)
 }   // namespace ns_BGSAttackDataUtils_IsCombatEvent
 
 // @f4 0x1406a4d10
-namespace ns_lambda_64ac9ec6_operator_call {
+namespace ns_BGSAttackData_lambda_64ac9ec6_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_64ac9ec6_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAttackData_lambda_64ac9ec6_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_64ac9ec6_operator_call
+}   // namespace ns_BGSAttackData_lambda_64ac9ec6_operator_call
 
 // @f4 0x1406a4d90
-namespace ns_lambda_4a1b6a17_operator_call {
+namespace ns_BGSAttackData_lambda_4a1b6a17_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_4a1b6a17_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAttackData_lambda_4a1b6a17_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_4a1b6a17_operator_call
+}   // namespace ns_BGSAttackData_lambda_4a1b6a17_operator_call
 
 // @f4 0x1406a4e10
-namespace ns_lambda_a5ef8a5d_operator_call {
+namespace ns_BGSAttackData_lambda_a5ef8a5d_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a5ef8a5d_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAttackData_lambda_a5ef8a5d_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_a5ef8a5d_operator_call
+}   // namespace ns_BGSAttackData_lambda_a5ef8a5d_operator_call
 
 // @f4 0x1406a4ea0
-namespace ns_lambda_c9ef81e3_operator_call {
+namespace ns_BGSAttackData_lambda_c9ef81e3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c9ef81e3_operator_call(void*, void** handle)
+bool BGSAttackData_lambda_c9ef81e3_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c9ef81e3_operator_call
+}   // namespace ns_BGSAttackData_lambda_c9ef81e3_operator_call
 
 // @f4 0x1406a4ec0
-namespace ns_lambda_c9ef81e3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSAttackData_lambda_c9ef81e3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_c9ef81e3_helper_func_cdecl(void* const& item)
+bool BGSAttackData_lambda_c9ef81e3_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_c9ef81e3_helper_func_cdecl
+}   // namespace ns_BGSAttackData_lambda_c9ef81e3_helper_func_cdecl
 
 // @f4 0x1406a4ef0
-namespace ns_lambda_884d6b3a_operator_call {
+namespace ns_BGSAttackData_lambda_884d6b3a_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -883,24 +883,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_884d6b3a_operator_call(void* unused, Record** recordSlot) {
+bool BGSAttackData_lambda_884d6b3a_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_884d6b3a_operator_call
+}   // namespace ns_BGSAttackData_lambda_884d6b3a_operator_call
 
 // @f4 0x1406a4f40
-namespace ns_lambda_884d6b3a_helper_func_cdecl {
+namespace ns_BGSAttackData_lambda_884d6b3a_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -908,26 +908,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_884d6b3a_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAttackData_lambda_884d6b3a_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_884d6b3a_helper_func_cdecl
+}   // namespace ns_BGSAttackData_lambda_884d6b3a_helper_func_cdecl
 
 // @f4 0x1406a4fc0
-namespace ns_lambda_4b7d1679_operator_call {
+namespace ns_BGSAttackData_lambda_4b7d1679_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -947,24 +947,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b7d1679_operator_call(void* unused, Record** recordSlot) {
+bool BGSAttackData_lambda_4b7d1679_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b7d1679_operator_call
+}   // namespace ns_BGSAttackData_lambda_4b7d1679_operator_call
 
 // @f4 0x1406a5010
-namespace ns_lambda_4b7d1679_helper_func_cdecl {
+namespace ns_BGSAttackData_lambda_4b7d1679_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -972,23 +972,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b7d1679_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAttackData_lambda_4b7d1679_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b7d1679_helper_func_cdecl
+}   // namespace ns_BGSAttackData_lambda_4b7d1679_helper_func_cdecl
 
 // @f4 0x1406a5110
 namespace ns_BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_a5e123ce {
@@ -1065,7 +1065,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d(ItemList* 
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_631a9d5b_lambda_3f56885d
 
 // @f4 0x1406a5260
-namespace ns_BSTScatterTableKernel_GetAt_BGSAttackData {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData {
 struct NiRefObject
 {
     virtual ~NiRefObject();
@@ -1134,7 +1134,7 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
         out = found->value;
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSAttackData
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData
 
 // @f4 0x1406a5300
 namespace ns_TESFile_GetChunkDataStructStream_AttackData {
@@ -1173,7 +1173,7 @@ struct SaveRecord
     }
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveRecord* record, uint8_t* data, uint32_t size);
+bool TESFile_GetChunkData_uint(SaveRecord* record, uint8_t* data, uint32_t size);
 void AttackData_LoadFrom(void* destination, SaveReadBuffer* buffer);
 
 bool SaveRecord::TESFile_GetChunkDataStructStream_AttackData(void* destination)
@@ -1182,7 +1182,7 @@ bool SaveRecord::TESFile_GetChunkDataStructStream_AttackData(void* destination)
     buffer.Allocate(DataSize());
     buffer.cursor = buffer.data;
     buffer.version = Version();
-    const bool read = TESFile_GetChunkData_void_u_int(this, buffer.data, buffer.size);
+    const bool read = TESFile_GetChunkData_uint(this, buffer.data, buffer.size);
     if (read)
     {
         AttackData_LoadFrom(destination, &buffer);
@@ -1193,7 +1193,7 @@ bool SaveRecord::TESFile_GetChunkDataStructStream_AttackData(void* destination)
 }   // namespace ns_TESFile_GetChunkDataStructStream_AttackData
 
 // @f4 0x1406a5390
-namespace ns_TESForm_InitItemTT_BGSEquipSlot_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSEquipSlot {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1202,7 +1202,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSEquipSlot_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-bool TESForm_InitItemTT_BGSEquipSlot_u_int_TESForm(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+bool TESForm_InitItemTT_BGSEquipSlot(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     bool result;
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arg1);
@@ -1224,16 +1224,16 @@ bool TESForm_InitItemTT_BGSEquipSlot_u_int_TESForm(uint64_t arg1, uint64_t arg2,
     }
     return result;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSEquipSlot_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSEquipSlot
 
 // @f4 0x1406a54f0
-namespace ns_BSTScatterTableKernel_SetAt_BGSAttackData {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor {
 struct FixedStr;
-extern "C" void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
+extern "C" void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 
 struct FixedStr {
     void* pData;
-    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_BSFixedString(this, &o); }
+    __forceinline FixedStr(const FixedStr& o) { BSFixedString_ctor_2(this, &o); }
 };
 
 struct NiObj {
@@ -1283,7 +1283,7 @@ struct ScatterEntry {
 
 struct ScatterTable;
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSAttackData(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -1317,7 +1317,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAttackData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         BSTScatterTableKernel_ConstructEntry_BGSAttackData(freeEntry, entry->next, key, value);
@@ -1337,41 +1337,41 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSAttackData
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor
 
 // @f4 0x1406a56a0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttackData {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableKernel {
 // Header of a scatter (open hash) table: only the slot array pointer is used here.
 struct ScatterTableHeader20 {
     uint8_t pad00[0x20];  // 00
     void* entries;      // 20  slot array
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
-bool BSTScatterTableKernel_SetAt_BGSAttackData(ScatterTableHeader20* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
+bool BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(ScatterTableHeader20* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
 void BSTScatterTableBase_Rehash_BGSAttackData(ScatterTableHeader20* table);  // grows the table
 
 // The table's hash of a key.
 inline uint32_t HashKey(uint64_t key)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, key, 0);
+    BSCRC32_GenerateCRC_uint64(&result, key, 0);
     return result;
 }
 
 // src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_BGSAttackData(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableKernel(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
 {
     const uint32_t hash = HashKey(*key);
-    while (!BSTScatterTableKernel_SetAt_BGSAttackData(table, table->entries, hash, key, arg1, arg2)) {
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(table, table->entries, hash, key, arg1, arg2)) {
         BSTScatterTableBase_Rehash_BGSAttackData(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAttackData
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableKernel
 
 // @f4 0x1406a57d0
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BGSAttackData {
-extern "C" void BSFixedString_ctor_BSFixedString(void* self);
+namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSAttackData {
+extern "C" void BSFixedString_ctor_2(void* self);
 
 struct Cls {
     void* unk00;
@@ -1383,9 +1383,9 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BGSAttackData(Cls* self, void* a2, RefCounted** src)
+extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_BGSAttackData(Cls* self, void* a2, RefCounted** src)
 {
-    BSFixedString_ctor_BSFixedString(self);
+    BSFixedString_ctor_2(self);
     RefCounted* p = *src;
     self->unk08 = p;
     p = *src;
@@ -1395,7 +1395,7 @@ extern "C" Cls* BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BGS
     self->unk08 = p;
     return self;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSFixedString_NiPointer_BGSAttackData
+}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSAttackData
 
 // @f4 0x1406a5810
 namespace ns_BSTScatterTableEntry_ctor_BGSAttackData {
@@ -1545,12 +1545,12 @@ public:
 
 	T* m_object;
 };
-// The base part (one pointer-sized field); BSFixedString_operator_assign_BSFixedString copies it from another.
+// The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
 struct CopiedBasea5aa0
 {
 	void* unk00;  // 00
 
-	void BSFixedString_operator_assign_BSFixedString(const CopiedBasea5aa0& a_source);
+	void BSFixedString_operator_assign(const CopiedBasea5aa0& a_source);
 };
 
 // A record over that base: a reference-counted pointer at +8 and a pointer-sized value at +0x10. BSTScatterTableEntry_operator_assign_BGSAttackData is its
@@ -1565,7 +1565,7 @@ struct PointerRecorda5aa0 : CopiedBasea5aa0
 
 PointerRecorda5aa0& PointerRecorda5aa0::BSTScatterTableEntry_operator_assign_BGSAttackData(const PointerRecorda5aa0& a_source)
 {
-	CopiedBasea5aa0::BSFixedString_operator_assign_BSFixedString(a_source);
+	CopiedBasea5aa0::BSFixedString_operator_assign(a_source);
 	NiRefObject* old = m_object.m_object;
 	NiRefObject* object = a_source.m_object.m_object;
 	if (old != object) {
@@ -1583,7 +1583,7 @@ PointerRecorda5aa0& PointerRecorda5aa0::BSTScatterTableEntry_operator_assign_BGS
 }   // namespace ns_BSTScatterTableEntry_operator_assign_BGSAttackData
 
 // @f4 0x1406a5b00
-namespace ns_NiPointer_BGSAttackData_operator_assign_NiPointer_BGSAttackData {
+namespace ns_NiPointer_BGSAttackData_operator_assign {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -1592,7 +1592,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BGSAttackData_operator_assign_NiPointer_BGSAttackData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -1606,10 +1606,10 @@ OwnedRef** NiPointer_BGSAttackData_operator_assign_NiPointer_BGSAttackData(Owned
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BGSAttackData_operator_assign_NiPointer_BGSAttackData
+}   // namespace ns_NiPointer_BGSAttackData_operator_assign
 
 // @f4 0x1406a5b40
-namespace ns_NiPointer_BGSAttackData_operator_assign_BGSAttackData {
+namespace ns_NiPointer_BGSAttackData_operator_assign_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1625,7 +1625,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackData_operator_assign_BGSAttackData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1643,7 +1643,7 @@ RefCell42a* NiPointer_BGSAttackData_operator_assign_BGSAttackData(RefCell42a* se
 
     return self;
 }
-}   // namespace ns_NiPointer_BGSAttackData_operator_assign_BGSAttackData
+}   // namespace ns_NiPointer_BGSAttackData_operator_assign_2
 
 // @f4 0x1406a5c10
 namespace ns_TESForm_DefaultFormIDResolver_BGSEquipSlot_operator_call {
@@ -1812,7 +1812,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSAttackData(ArrayAllocator*, uint3
 
 // @f4 0x1406a5f70
 namespace ns_BSTScatterTableKernel_ConstructEntry_BGSAttackData {
-extern "C" void BSFixedString_ctor_BSFixedString(void* dst, void* src);
+extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
 struct Ref {
     uint64_t unk00;
@@ -1839,7 +1839,7 @@ void target(Obj* self, void* a1, void* a2, Ref** a3) {
     if (!self) {
         return;
     }
-    BSFixedString_ctor_BSFixedString(self, a2);
+    BSFixedString_ctor_2(self, a2);
     SetRef(&self->ref, a3);
     self->unk10 = a1;
 }
@@ -1891,19 +1891,19 @@ extern "C" void BSTScatterTableKernel_DestructEntry_BGSAttackData(BSTScatterTabl
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BGSAttackData
 
 // @f4 0x1406a6140
-namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiPointer_BGSAttackData {
+namespace ns_BSTHashMapBase_GetAt_BGSAttackData {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BGSAttackData(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
 {
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BGSAttackData(this, entries, hash, key, value);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
+        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(this, entries, hash, key, value);
     }
 
     uint8_t unknown000[0x20];
@@ -1917,14 +1917,14 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_BSFixedString_NiPointer_BGSAttackData(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_BGSAttackData(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiPointer_BGSAttackData
+}   // namespace ns_BSTHashMapBase_GetAt_BGSAttackData
 
 // @f4 0x1406a61a0
-namespace ns_BSTScatterTableKernel_GetAt_BGSAttackData_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1948,7 +1948,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSAttackData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -1965,14 +1965,14 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSAttackData_2(ScatterTable24* tabl
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSAttackData_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData_2
 
 // @f4 0x1406a6200
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BGSAttackData {
-// BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BGSAttackData: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttackData {
+// BSTScatterTableBase_GetAtImpl_BGSAttackData: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -1982,18 +1982,18 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_BGSAttackData(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BGSAttackData(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_BGSAttackData(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BGSAttackData(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_BGSAttackData(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_BGSAttackData(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BGSAttackData(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiPointer_BGSAttackData
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSAttackData
 
 // @f4 0x1406a62b0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAttackData {
@@ -2085,12 +2085,12 @@ void BGSAttackDataMap_GetNextAttackData(void* object, Iterator* iterator, RefSlo
 }   // namespace ns_BGSAttackDataMap_GetNextAttackData
 
 // @f4 0x1406a64a0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BGSAttackData {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BGSAttackData()
+void BSTScatterTableKernel_NoOpFunctor_BGSAttackData()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPointer_BGSAttackData
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSAttackData
 
 // @f4 0x1406a64b0
 namespace ns_BGSAttackDataMap_QAttackDataCount {
@@ -2285,12 +2285,12 @@ float ClipGeneratorData_QSpeed(Self* self)
 
 // @f4 0x1406a65a0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttackData {
-extern void* BSTScatterTableKernel_deadbeef_145;
+extern void* BSTScatterTableKernel_deadbeef_BGSAttackData;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143734dc4.
 void* BSTScatterTableKernel_QTerminatorAddr_BGSAttackData()
 {
-    return &BSTScatterTableKernel_deadbeef_145;
+    return &BSTScatterTableKernel_deadbeef_BGSAttackData;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSAttackData
 
@@ -2362,7 +2362,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2389,7 +2389,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSAttackData_2(
+extern "C" void BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -2440,8 +2440,8 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSAttackData() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSAttackData_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
@@ -2496,7 +2496,7 @@ struct ScatterIterator {
     ScatterEntry* end;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, const char* data, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, const char* data, unsigned int seed);
 void BSTScatterTableEntry_operator_assign_BGSAttackData(ScatterEntry* dest, ScatterEntry* source);
 void BSFixedString_dtor(StringKey* key);
 
@@ -2511,7 +2511,7 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_BGSAttackData(ScatterTable* ta
         if (next) {
             if (next == table->sentinel) {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key.data, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key.data, 0);
                 ScatterEntry* bucket = &table->entries[hash & (table->capacity - 1)];
                 if (bucket != entry) {
                     while (bucket->next != entry) {
@@ -2553,7 +2553,7 @@ ScatterIterator* BSTScatterTableBase_RemoveAtImpl_BGSAttackData(ScatterTable* ta
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSAttackData
 
 // @f4 0x1406a6820
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BGSAttackData {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -2586,26 +2586,26 @@ public:
 
 	T* m_object;
 };
-// The base part (one pointer-sized field); BSFixedString_operator_assign_BSFixedString copies it from another.
+// The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
 struct CopiedBasea6820
 {
 	void* unk00;  // 00
 
-	void BSFixedString_operator_assign_BSFixedString(const CopiedBasea6820& a_source);
+	void BSFixedString_operator_assign(const CopiedBasea6820& a_source);
 };
 
-// A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BGSAttackData copies the base part, then the pointer
+// A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData copies the base part, then the pointer
 // as a counted assignment written out.
 struct PointerRecorda6820 : CopiedBasea6820
 {
 	NiPointer<NiRefObject> m_object;  // 08
 
-	void BSTScatterTableDefaultKVStorage_Set_BGSAttackData(const PointerRecorda6820& a_source);
+	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData(const PointerRecorda6820& a_source);
 };
 
-void PointerRecorda6820::BSTScatterTableDefaultKVStorage_Set_BGSAttackData(const PointerRecorda6820& a_source)
+void PointerRecorda6820::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData(const PointerRecorda6820& a_source)
 {
-	CopiedBasea6820::BSFixedString_operator_assign_BSFixedString(a_source);
+	CopiedBasea6820::BSFixedString_operator_assign(a_source);
 	NiRefObject* old = m_object.m_object;
 	NiRefObject* object = a_source.m_object.m_object;
 	if (old != object) {
@@ -2618,10 +2618,10 @@ void PointerRecorda6820::BSTScatterTableDefaultKVStorage_Set_BGSAttackData(const
 		}
 	}
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BGSAttackData
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData
 
 // @f4 0x1406a6870
-namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData {
+namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2 {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -2654,26 +2654,26 @@ public:
 
 	T* m_object;
 };
-// The base part (one pointer-sized field); BSFixedString_operator_assign_BSFixedString copies it from another.
+// The base part (one pointer-sized field); BSFixedString_operator_assign copies it from another.
 struct CopiedBasea6870
 {
 	void* unk00;  // 00
 
-	void BSFixedString_operator_assign_BSFixedString(const CopiedBasea6870& a_source);
+	void BSFixedString_operator_assign(const CopiedBasea6870& a_source);
 };
 
-// A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData copies the base part from one source
+// A record over that base with a reference-counted pointer at +8. BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2 copies the base part from one source
 // and takes the pointer from another (a counted assignment written out).
 struct PointerRecorda6870 : CopiedBasea6870
 {
 	NiPointer<NiRefObject> m_object;  // 08
 
-	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData(const CopiedBasea6870& a_base, const NiPointer<NiRefObject>& a_object);
+	void BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2(const CopiedBasea6870& a_base, const NiPointer<NiRefObject>& a_object);
 };
 
-void PointerRecorda6870::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData(const CopiedBasea6870& a_base, const NiPointer<NiRefObject>& a_object)
+void PointerRecorda6870::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2(const CopiedBasea6870& a_base, const NiPointer<NiRefObject>& a_object)
 {
-	CopiedBasea6870::BSFixedString_operator_assign_BSFixedString(a_base);
+	CopiedBasea6870::BSFixedString_operator_assign(a_base);
 	NiRefObject* old = m_object.m_object;
 	NiRefObject* object = a_object.m_object;
 	if (old != object) {
@@ -2686,10 +2686,10 @@ void PointerRecorda6870::BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPoi
 		}
 	}
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData
+}   // namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_NiPointer_BGSAttackData_BGSAttackData_2
 
 // @f4 0x1406a68d0
-namespace ns_BSTScatterTableKernel_SetAt_BGSAttackData_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
 public:
@@ -2707,17 +2707,17 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSAttackData_2(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
 };
 
 extern "C" {
 // src: reasoned
 BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSAttackData(BSTScatterTable* table, BSTScatterTable::Entry* entries);
 // src: reasoned
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttackData_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry) {
     bool result = false;
     if (entries) {
         Entry* bucket = &entries[hash & (capacity - 1)];
@@ -2728,7 +2728,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttackData_2(Entry* entries
         } else {
             Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSAttackData(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
@@ -2748,10 +2748,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAttackData_2(Entry* entries
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSAttackData_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator
 
 // @f4 0x1406a6a20
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2761,50 +2761,50 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSAttackData(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSAttackData(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSAttackData(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_NiPointer_BGSAttackData_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSAttackData(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BGSAttackData_BSTScatterTableHeapAllocator
 
 // @f4 0x142a55fb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData
 
 // @f4 0x142a55fc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData
 
 // @f4 0x142a55fd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData
 
 // @f4 0x142a55fe0
 namespace ns_init_BGSAttackData_spNull {
@@ -2842,11 +2842,11 @@ void init_DEG_1_BGSAttackData()
 // @f4 0x142a56030
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackData {
 extern unsigned char EmptyIdentifierSC_BGSAttackData[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackData()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSAttackData, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAttackData, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAttackData
 
@@ -2884,31 +2884,31 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSAttackData()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSAttackData
 
 // @f4 0x142bb83d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAttackData
 
 // @f4 0x142bb83e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAttackData
 
 // @f4 0x142bb83f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAttackData_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAttackData
 
 // @f4 0x142bb8400
 namespace ns_atexit_BGSAttackData_spNull {

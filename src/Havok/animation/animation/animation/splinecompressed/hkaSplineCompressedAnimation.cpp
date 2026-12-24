@@ -1,13 +1,84 @@
 // Functions of Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimation in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
-#include <intrin.h>
-#include <xmmintrin.h>
-#include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <intrin.h>
+#include <atomic>
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+
+// @f4 0x141ec3ce0
+namespace ns_hkMath_quadReciprocal_hkaSplineCompressedAnimation {
+// One Newton-Raphson step refining an approximate reciprocal of four floats.
+__m128 hkMath_quadReciprocal_hkaSplineCompressedAnimation(const __m128* values)
+{
+    const __m128 estimate = _mm_rcp_ps(*values);
+    const __m128 product = _mm_mul_ps(*values, estimate);
+    return _mm_mul_ps(_mm_sub_ps(_mm_set1_ps(2.0f), product), estimate);
+}
+}   // namespace ns_hkMath_quadReciprocal_hkaSplineCompressedAnimation
+
+// @f4 0x141ec3d00
+namespace ns_hkMath_quadFloor_hkaSplineCompressedAnimation {
+extern "C" __m128 two23_hkaSplineCompressedAnimation;
+
+extern "C" __m128 hkMath_quadFloor_hkaSplineCompressedAnimation(__m128* self)
+{
+    __m128 xmm3 = two23_hkaSplineCompressedAnimation;
+    __m128 xmm4 = *self;
+    __m128 xmm2 = _mm_sub_ps(xmm4, xmm3);
+    __m128i xmm0i = _mm_slli_epi32(_mm_castps_si128(xmm4), 1);
+    xmm0i = _mm_srli_epi32(xmm0i, 1);
+    xmm2 = _mm_add_ps(xmm2, xmm3);
+    xmm2 = _mm_add_ps(xmm2, xmm3);
+    xmm2 = _mm_sub_ps(xmm2, xmm3);
+    __m128 xmm0 = _mm_castsi128_ps(xmm0i);
+    xmm3 = _mm_cmplt_ps(xmm3, xmm0);
+    xmm0 = xmm4;
+    xmm4 = _mm_and_ps(xmm4, xmm3);
+    xmm0 = _mm_cmplt_ps(xmm0, xmm2);
+    __m128 xmm1 = _mm_cvtepi32_ps(_mm_castps_si128(xmm0));
+    xmm0 = xmm3;
+    xmm1 = _mm_add_ps(xmm1, xmm2);
+    xmm0 = _mm_andnot_ps(xmm0, xmm1);
+    xmm0 = _mm_or_ps(xmm0, xmm4);
+    return xmm0;
+}
+}   // namespace ns_hkMath_quadFloor_hkaSplineCompressedAnimation
+
+// @f4 0x141ec3d50
+namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization {
+struct Bool {
+    char value;
+    Bool(bool b) : value(b) {}
+};
+
+// Answers (as a one-byte boolean returned by value) whether the kind is at most 5.
+Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization(uint32_t kind)
+{
+    return Bool(kind <= 5);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_RotationQuantization
+
+// @f4 0x141ec3d70
+namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization {
+struct Bool {
+    char value;
+    Bool(bool b) : value(b) {}
+};
+
+// Answers (as a one-byte boolean returned by value) whether the kind is 0 or 1.
+Bool hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization(uint32_t kind)
+{
+    return Bool(kind <= 1);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_validQuantization_ScalarQuantization
 
 // @f4 0x141ec4010
-namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_hkaSplineCompressedAnimation {
+namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization {
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion32();
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion48();
 float hkaSignedQuaternion_getApproximateAccuracySignedQuaternion16();
@@ -52,15 +123,15 @@ float hkaSplineCompressedAnimation::TrackCompressionParams::approximateQuantizat
     }
     return 0.0f;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_hkaSplineCompressedAnimation
+}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_RotationQuantization
 
 // @f4 0x141ec4070
-namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_hkaSplineCompressedAnimation_2 {
+namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization {
 extern const float real_3c000000;  // the value for kind 0
 extern const float real_38000000;  // the value for kind 1
 
 // Returns the constant for kind 0 or 1, and 0 for every other kind.
-float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_hkaSplineCompressedAnimation_2(int kind)
+float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization(int kind)
 {
     switch (kind) {
     case 0:
@@ -70,7 +141,7 @@ float hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizatio
     }
     return 0.0f;
 }
-}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_hkaSplineCompressedAnimation_2
+}   // namespace ns_hkaSplineCompressedAnimation_TrackCompressionParams_approximateQuantizationAccuracy_ScalarQuantization
 
 // @f4 0x141ec40a0
 namespace ns_hkaSplineCompressedAnimation_PerTrackCompressionParams_isOk {
@@ -520,6 +591,188 @@ void hkaSplineCompressedAnimation::samplePartialTracks(hkReal time, hkUint32 max
 }
 }   // namespace ns_hkaSplineCompressedAnimation_samplePartialTracks
 
+// @f4 0x141ec4740
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaSplineCompressedAnimation_sampleIndividualTransformTracks {
+// src: rebuilt from the listing and PDB layouts (PC_PDB_2019 0x141ec4740); hkl_getFrameAndDelta ported from Havok 2014.1 hkaAnimation.inl:22-49 (HK_FORCE_INLINE at :22, free helper), hkl_getBlockAndTime from hkaSplineCompressedAnimation.inl:193-209 (HK_FORCE_INLINE at :193, free helper); PDB-named virtual declarations (hkaAnimation slots 4-9) added to the layout class for the getNumOriginalFrames call: HELD
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkaAnimatedReferenceFrame;
+class hkaAnimation;
+class hkaAnnotationTrack;
+class hkaCompression;
+class hkaSplineCompressedAnimation;
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    enum AnimationType {};   // enumerators are not in the PDB facts
+    virtual void sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const = 0;
+    virtual void samplePartialTracks(float time, unsigned int maxNumTransformTracks, hkQsTransformf* transformTracksOut, unsigned int maxNumFloatTracks, float* floatTracksOut) const;
+    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformOut) const = 0;
+    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int numTracks, float* out) const = 0;
+    virtual int getSizeInBytes() const = 0;
+    virtual int getNumOriginalFrames() const = 0;
+    hkEnum<hkaAnimation::AnimationType,int> m_type;   // 0x10
+    float m_duration;   // 0x14
+    int m_numberOfTransformTracks;   // 0x18
+    int m_numberOfFloatTracks;   // 0x1c
+    hkRefPtr<hkaAnimatedReferenceFrame const > m_extractedMotion;   // 0x20
+    hkArray<hkaAnnotationTrack,hkContainerHeapAllocator> m_annotationTracks;   // 0x28
+};
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+public:
+    virtual void sampleIndividualTransformTracks(float time, short const * tracks, unsigned int numTracks, hkQsTransformf * transformTracksOut) const;   // the target
+private:
+    template<int V0> void sampleTranslation(float, unsigned char, unsigned char, unsigned char const * __restrict &, hkVector4f &) const;   // callee 0x141ec7620 (member template declaration)
+    template<int V0> void sampleRotation(float, unsigned char, unsigned char, unsigned char const * __restrict &, hkQuaternionf &) const;   // callee 0x141ec7510 (member template declaration)
+    template<int V0> void sampleScale(float, unsigned char, unsigned char, unsigned char const * __restrict &, hkVector4f &) const;   // callee 0x141ec7560 (member template declaration)
+public:
+    int m_numFrames;   // 0x38
+    int m_numBlocks;   // 0x3c
+    int m_maxFramesPerBlock;   // 0x40
+    int m_maskAndQuantizationSize;   // 0x44
+    float m_blockDuration;   // 0x48
+    float m_blockInverseDuration;   // 0x4c
+    float m_frameDuration;   // 0x50
+    hkArray<unsigned int,hkContainerHeapAllocator> m_blockOffsets;   // 0x58
+    hkArray<unsigned int,hkContainerHeapAllocator> m_floatBlockOffsets;   // 0x68
+    hkArray<unsigned int,hkContainerHeapAllocator> m_transformOffsets;   // 0x78
+    hkArray<unsigned int,hkContainerHeapAllocator> m_floatOffsets;   // 0x88
+    hkArray<unsigned char,hkContainerHeapAllocator> m_data;   // 0x98
+    int m_endian;   // 0xa8
+};
+class hkaAnimatedReferenceFrame : public hkReferencedObject
+{
+public:
+    enum hkaReferenceFrameTypeEnum {};   // enumerators are not in the PDB facts
+    hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum,signed char> m_frameType;   // 0x10
+};
+class hkaAnnotationTrack
+{
+public:
+    struct Annotation;
+    struct Annotation
+    {
+        float m_time;   // 0x0
+        hkStringPtr m_text;   // 0x8
+    };
+    hkStringPtr m_trackName;   // 0x0
+    hkArray<hkaAnnotationTrack::Annotation,hkContainerHeapAllocator> m_annotations;   // 0x8
+};
+class hkaCompression
+{
+public:
+    static unsigned char const * computePackedNurbsOffsets(unsigned char const * base, unsigned int const * m_blockOffsets, unsigned int block, unsigned int maskAndQuantizationSize);   // callee 0x141fbeb60
+};
+
+
+// ported from Havok 2014.1 hkaAnimation.inl:22-49 (hkaAnimation::getFrameAndDelta, HK_FORCE_INLINE at :22), as a free helper
+static __forceinline void hkl_getFrameAndDelta(const hkaAnimation* anim, hkReal time, hkUint32& frameOut, hkReal& deltaOut)
+{
+    const hkUint32 maxFrameIndex = anim->getNumOriginalFrames() - 1;
+    const hkSimdReal t = hkSimdReal::fromFloat(time);
+    hkSimdReal frameFloat;
+    hkSimdReal d; d.load<1>(&anim->m_duration);
+    frameFloat.setFromInt32((hkInt32)maxFrameIndex);
+    frameFloat.mul(t / d);
+    frameFloat.zeroIfFalse(d.greaterZero());
+    hkSimdReal floorFrame;
+    floorFrame.setFloor(frameFloat);
+    floorFrame.storeSaturateInt32((hkInt32*)&frameOut);
+    if (frameOut > maxFrameIndex - 1)
+    {
+        frameOut = maxFrameIndex - 1;
+        deltaOut = hkReal(1);
+        return;
+    }
+    hkSimdReal clampedDelta;
+    clampedDelta.setClampedZeroOne(frameFloat - floorFrame);
+    deltaOut = clampedDelta.getReal();
+}
+
+// ported from Havok 2014.1 hkaSplineCompressedAnimation.inl:193-209 (getBlockAndTime, HK_FORCE_INLINE at :193), as a free helper
+static __forceinline void hkl_getBlockAndTime(const hkaSplineCompressedAnimation* anim, hkUint32 frame, hkReal delta, int& blockOut, hkReal& blockTimeOut, hkUint8& quantizedTimeOut)
+{
+    blockOut = frame / (anim->m_maxFramesPerBlock - 1);
+    blockOut = hkMath::max2(blockOut, 0);
+    blockOut = hkMath::min2(blockOut, anim->m_numBlocks - 1);
+    const hkUint32 firstFrameOfBlock = blockOut * (anim->m_maxFramesPerBlock - 1);
+    const hkReal realFrame = hkReal(frame - firstFrameOfBlock) + delta;
+    blockTimeOut = realFrame * anim->m_frameDuration;
+    quantizedTimeOut = static_cast<hkUint8>((blockTimeOut * anim->m_blockInverseDuration) * (anim->m_maxFramesPerBlock - 1));
+}
+
+void hkaSplineCompressedAnimation::sampleIndividualTransformTracks(float time, const short* tracks, unsigned int numTracks, hkQsTransformf* transformTracksOut) const
+{
+    hkUint32 frame;
+    hkReal delta;
+    hkl_getFrameAndDelta(this, time, frame, delta);
+    int block;
+    hkReal blockTime;
+    hkUint8 quantizedTime;
+    hkl_getBlockAndTime(this, frame, delta, block, blockTime, quantizedTime);
+
+    for (hkUint32 i = 0; i < numTracks; i++)
+    {
+        const short track = tracks[i];
+        if (track < 0 || track >= m_numberOfTransformTracks)
+        {
+            transformTracksOut[i].setZero();
+            continue;
+        }
+        const hkUint8* data = hkaCompression::computePackedNurbsOffsets(m_data.begin(), m_blockOffsets.begin(), block, m_transformOffsets[block * m_numberOfTransformTracks + track]);
+        const hkUint8* masks = hkaCompression::computePackedNurbsOffsets(m_data.begin(), m_blockOffsets.begin(), block, track * 4);
+        const hkUint8 packed = masks[0];
+        int translationQ = (packed >> 0) & 0x03;
+        int rotationQ = (packed >> 2) & 0x0F;
+        int scaleQ = (packed >> 6) & 0x03;
+        switch (translationQ)
+        {
+        case 0:
+            sampleTranslation<0>(blockTime, quantizedTime, masks[1], data, transformTracksOut[i].m_translation);
+            break;
+        case 1:
+            sampleTranslation<1>(blockTime, quantizedTime, masks[1], data, transformTracksOut[i].m_translation);
+            break;
+        }
+        switch (rotationQ)
+        {
+        case 0:
+            sampleRotation<0>(blockTime, quantizedTime, masks[2], data, transformTracksOut[i].m_rotation);
+            break;
+        case 1:
+            sampleRotation<1>(blockTime, quantizedTime, masks[2], data, transformTracksOut[i].m_rotation);
+            break;
+        case 2:
+            sampleRotation<2>(blockTime, quantizedTime, masks[2], data, transformTracksOut[i].m_rotation);
+            break;
+        case 3:
+            sampleRotation<3>(blockTime, quantizedTime, masks[2], data, transformTracksOut[i].m_rotation);
+            break;
+        case 4:
+            sampleRotation<4>(blockTime, quantizedTime, masks[2], data, transformTracksOut[i].m_rotation);
+            break;
+        case 5:
+            sampleRotation<5>(blockTime, quantizedTime, masks[2], data, transformTracksOut[i].m_rotation);
+            break;
+        }
+        switch (scaleQ)
+        {
+        case 0:
+            sampleScale<0>(blockTime, quantizedTime, masks[3], data, transformTracksOut[i].m_scale);
+            break;
+        case 1:
+            sampleScale<1>(blockTime, quantizedTime, masks[3], data, transformTracksOut[i].m_scale);
+            break;
+        }
+    }
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleIndividualTransformTracks
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x141ec4c20
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
@@ -843,7 +1096,7 @@ int hkaSplineCompressedAnimation::getMaxSizeOfCombinedDataChunks() const
 // @f4 0x141ec4fb0
 namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -1009,6 +1262,1303 @@ void hkaSplineCompressedAnimation::samplePartialWithDataChunks(
   masks = dataChunks[1].m_data + anim->m_numberOfTransformTracks * 4;
   anim->sampleFloats(time, quantizedTime, maxNumFloatTracks, floatTracksOut,
                      masks, floatData);
-  stream.timer(string_92);
+  stream.timer(str_Et);
 }
 }   // namespace ns_hkaSplineCompressedAnimation_samplePartialWithDataChunks
+
+// @f4 0x141ec5450
+namespace ns_hkaSplineCompressedAnimation_getSizeInBytes {
+int64_t hkaSplineCompressedAnimation_getSizeInBytes(int64_t argument1)
+{
+  return (uint64_t)*(uint32_t *)(argument1 + 0xa0) +
+         (uint64_t)
+         (uint32_t)(*(int *)(argument1 + 0x90) + *(int *)(argument1 + 0x80) + *(int *)(argument1 + 0x60)) * 4
+         + 0xb0;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_getSizeInBytes
+
+// @f4 0x141ec55f0
+namespace ns_hkaSplineCompressedAnimation_readKnots {
+class hkaSplineCompressedAnimation
+{
+private:
+	static inline hkUint8 read8(const hkUint8* __restrict & dataInOut)
+	{
+		hkUint8 v = *dataInOut;
+		dataInOut += 1;
+		return v;
+	}
+
+	static inline hkUint16 read16(const hkUint8* __restrict & dataInOut)
+	{
+		hkUint16 v = *reinterpret_cast<const hkUint16*>(dataInOut);
+		dataInOut += 2;
+		return v;
+	}
+
+	// Binary search for the knot span containing u in the quantized knot vector U[0..n+p+1].
+	static inline int findSpan(int n, int p, hkUint8 u, const hkUint8* U)
+	{
+		if (u >= U[n + 1]) return n;
+		if (u <= U[0]) return p;
+
+		int low = p;
+		int high = n + 1;
+		int mid = (low + high) / 2;
+		while (u < U[mid] || u >= U[mid + 1])
+		{
+			if (u < U[mid]) high = mid;
+			else low = mid;
+			mid = (low + high) / 2;
+		}
+		return mid;
+	}
+
+	static int readKnots(const hkUint8* __restrict & dataInOut, int* __restrict _n, int* __restrict _p, hkUint8 quantizedTime, hkReal frameDuration, hkReal* __restrict U);
+};
+
+// src: PC_PDB_2019 0x141ec55f0
+int hkaSplineCompressedAnimation::readKnots(const hkUint8* __restrict & dataInOut, int* __restrict _n, int* __restrict _p, hkUint8 quantizedTime, hkReal frameDuration, hkReal* __restrict U)
+{
+	int n = read16(dataInOut);
+	int p = read8(dataInOut);
+	int m = n + p + 1;
+
+	int span = findSpan(n, p, quantizedTime, dataInOut);
+
+	hkSimdFloat32 d;
+	d.setFromFloat(frameDuration);
+
+	int i = 0;
+	for (; i < 2 * p - 3; i += 4)
+	{
+		hkIntVector v;
+		v.loadNotAligned<1>(reinterpret_cast<const hkUint32*>(&dataInOut[span - p + 1 + i]));
+		v.setSplit8To32(v);
+		hkVector4f vf;
+		v.convertS32ToF32(vf);
+		vf.mul(d);
+		vf.store<4>(&U[i]);
+	}
+	for (; i < 2 * p; ++i)
+	{
+		hkSimdFloat32 f;
+		f.setFromUint8(dataInOut[span - p + 1 + i]);
+		f.mul(d);
+		f.store<1>(&U[i]);
+	}
+
+	*_p = p;
+	*_n = n;
+	dataInOut += m + 1;
+	return span;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readKnots
+
+// @f4 0x141ec5780
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaSplineCompressedAnimation_evaluateSimple {
+// hkaSplineCompressedAnimation::evaluateSimple  // src: PC_PDB_2019 0x141ec5780
+// Written after the Havok 2014.1.0 SDK (Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h).
+// Evaluates a B-spline of degree p (at most 3) at uR from its knots U and the p+1 control points P: the basis functions
+// are built degree by degree from the knot differences left and right of uR, then blended with the control points.
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+
+// src: Havok 2014.1.0 SDK, Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h (the member
+// this file defines); a private stand-in until include/ has the class
+class hkaSplineCompressedAnimation
+{
+private:
+    static void evaluateSimple(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+};
+
+void hkaSplineCompressedAnimation::evaluateSimple(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out)
+{
+    const hkSimdReal u = hkSimdReal::fromFloat(uR);
+    const int i = p - 1;
+
+    hkSimdReal N[4];
+    hkSimdReal left[4];
+    hkSimdReal right[4];
+
+    N[0] = hkSimdReal::getConstant<HK_QUADREAL_1>();
+    for (int j = 1; j <= p; j++)
+    {
+        hkSimdReal U0; U0.load<1>(&U[i + 1 - j]);
+        hkSimdReal U1; U1.load<1>(&U[i + j]);
+
+        left[j] = u - U0;
+        right[j] = U1 - u;
+
+        hkSimdReal saved; saved.setZero();
+        for (int r = 0; r < j; r++)
+        {
+            hkSimdReal temp; temp.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(N[r], right[r + 1] + left[j - r]);
+            N[r] = saved + right[r + 1] * temp;
+            saved = left[j - r] * temp;
+        }
+        N[j] = saved;
+    }
+
+    hkVector4f tempOut;
+    tempOut.setZero();
+    for (int k = 0; k <= p; k++)
+    {
+        tempOut.addMul(N[k], P[k]);
+    }
+    out = tempOut;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141ec5930
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_hkaSplineCompressedAnimation_evaluateSimple1 {
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+// The shared reciprocal helper reads the float-two vector at this address.
+class hkaSplineCompressedAnimation {static void evaluateSimple1(float,int,float const*,hkVector4f const*,hkVector4f&);};
+// src: PC_PDB_2019 0x141ec5930
+void hkaSplineCompressedAnimation::evaluateSimple1(float uR,int,float const* U,hkVector4f const* P,hkVector4f& out){hkVector4f knots;knots.load<2,HK_IO_NATIVE_ALIGNED>(U);hkSimdFloat32 u=hkSimdFloat32::fromFloat(uR);hkSimdFloat32 left=u-knots.getComponent<0>();hkSimdFloat32 right=knots.getComponent<1>()-u;hkSimdFloat32 width=right+left;hkSimdFloat32 alpha;alpha.setDiv(left,width);out.setInterpolate(P[0],P[1],alpha);}
+}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple1
+#pragma pop_macro("hkSse_floatTwo")
+
+// @f4 0x141ec59a0
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaSplineCompressedAnimation_evaluateSimple2 {
+// hkaSplineCompressedAnimation::evaluateSimple2  // src: PC_PDB_2019 0x141ec59a0
+// Written after the Havok 2014.1.0 SDK (Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h).
+// Evaluates a degree-2 B-spline at uR from its four knots U and three control points P: the basis functions are built
+// degree by degree from the knot differences left and right, then the control points are blended with them.
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION   // kit 2026-12-06.6 opt-in
+
+// src: Havok 2014.1.0 SDK, Animation/Animation/Animation/SplineCompressed/hkaSplineCompressedAnimation.h (the member
+// this file defines); a private stand-in until include/ has the class
+class hkaSplineCompressedAnimation
+{
+private:
+    static void evaluateSimple2(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+};
+
+void hkaSplineCompressedAnimation::evaluateSimple2(hkReal uR, int p, const hkReal* __restrict U, const hkVector4f* __restrict P, hkVector4f& out)
+{
+    // p is the degree, always 2 here (the SDK asserts it in debug builds)
+    const hkSimdReal u = hkSimdReal::fromFloat(uR);
+
+    hkSimdReal left[3];
+    hkSimdReal right[3];
+    hkSimdReal N0, N1, N2;
+
+    hkVector4f U0123; U0123.load<4>(&U[0]);
+
+    // degree 1
+    {
+        const hkSimdReal U0 = U0123.getComponent<1>();
+        const hkSimdReal U1 = U0123.getComponent<2>();
+        left[1] = u - U0;
+        right[1] = U1 - u;
+
+        hkSimdReal temp; temp.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(right[1] + left[1]);
+        N0 = right[1] * temp;
+        N1 = left[1] * temp;
+    }
+
+    // degree 2
+    {
+        const hkSimdReal U0 = U0123.getComponent<0>();
+        const hkSimdReal U1 = U0123.getComponent<3>();
+        left[2] = u - U0;
+        right[2] = U1 - u;
+
+        hkSimdReal saved;
+        {
+            hkSimdReal temp; temp.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(N0, right[1] + left[2]);
+            N0 = right[1] * temp;
+            saved = left[2] * temp;
+        }
+        {
+            hkSimdReal temp; temp.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(N1, right[2] + left[1]);
+            N1 = saved + right[2] * temp;
+            N2 = left[1] * temp;
+        }
+    }
+
+    hkVector4f tmpOut;
+    tmpOut.setMul(N0, P[0]);
+    tmpOut.addMul(N1, P[1]);
+    tmpOut.addMul(N2, P[2]);
+    out = tmpOut;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple2
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141ec5ad0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkaSplineCompressedAnimation_evaluateSimple3 {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+class hkaSplineCompressedAnimation {
+    static void evaluateSimple3(float uR, int p, const float* __restrict U, const hkVector4f* __restrict P,
+                                hkVector4f& out);
+};
+
+// src: PC_PDB_2019 0x141ec5ad0
+void hkaSplineCompressedAnimation::evaluateSimple3(float uR, int p, const float* __restrict U,
+                                                   const hkVector4f* __restrict P, hkVector4f& out) {
+    hkSimdFloat32 u;
+    u.setFromFloat(uR);
+    hkVector4f first, last;
+    first.load<4, HK_IO_SIMD_ALIGNED>(U);
+    last.load<2, HK_IO_SIMD_ALIGNED>(U + 4);
+
+    hkSimdFloat32 left[3], right[3];
+    left[0] = u - first.getComponent<2>();
+    right[0] = first.getComponent<3>() - u;
+    hkSimdFloat32 temp, saved;
+    hkSimdFloat32 basis[3];
+    temp.setReciprocal(right[0] + left[0]);
+    basis[0].setMul(right[0], temp);
+    basis[1].setMul(left[0], temp);
+
+    left[1] = u - first.getComponent<1>();
+    right[1] = last.getComponent<0>() - u;
+    temp.setDiv(basis[0], left[1] + right[0]);
+    basis[0].setMul(right[0], temp);
+    saved.setMul(left[1], temp);
+    temp.setDiv(basis[1], left[0] + right[1]);
+    basis[1].setAddMul(saved, right[1], temp);
+    basis[2].setMul(left[0], temp);
+
+    // Expand the quadratic basis into the four cubic weights.
+    hkSimdFloat32 n0, n1, n2, n3;
+    left[2] = u - first.getComponent<0>();
+    right[2] = last.getComponent<1>() - u;
+    temp.setDiv(basis[0], left[2] + right[0]);
+    n0.setMul(right[0], temp);
+    saved.setMul(left[2], temp);
+    temp.setDiv(basis[1], left[1] + right[1]);
+    n1.setAddMul(saved, right[1], temp);
+    saved.setMul(left[1], temp);
+    temp.setDiv(basis[2], left[0] + right[2]);
+    n2.setAddMul(saved, right[2], temp);
+    n3.setMul(left[0], temp);
+
+    out.setMul(P[0], n0);
+    out.addMul(P[1], n1);
+    out.addMul(P[2], n2);
+    out.addMul(P[3], n3);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_evaluateSimple3
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141ec6620
+namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_1 {
+class hkaSignedQuaternion {
+public:
+    static void unpackSignedQuaternion40(const hkUint8* __restrict in, hkQuaternionf* __restrict out);
+};
+
+class hkaSplineCompressedAnimation {
+private:
+    static int readKnots(const hkUint8* __restrict& dataInOut, int* __restrict nOut, int* __restrict pOut, hkUint8 mask, float u, float* __restrict U);
+    template <int N>
+    void readPackedQuaternions(const hkUint8* __restrict& dataInOut, int n, int p, int span, hkQuaternionf* __restrict P) const;
+    static void evaluateSimple1(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple2(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+
+public:
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+};
+
+void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
+    if (flags & 0xf0) {
+        int n;
+        int p;
+        __declspec(align(16)) float U[6];
+        hkQuaternionf P[4];
+        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int deg = p;
+        readPackedQuaternions<1>(dataInOut, n, deg, span, P);
+        switch (deg) {
+        case 1:
+            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 2:
+            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 3:
+            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        }
+    } else if (flags & 0x0f) {
+        hkaSignedQuaternion::unpackSignedQuaternion40(dataInOut, &out);
+        dataInOut += 5;
+    } else {
+        out.setIdentity();
+    }
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_1
+
+// @f4 0x141ec6790
+namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_2 {
+class hkaSignedQuaternion {
+public:
+    static void unpackSignedQuaternion48(const hkUint8* in, hkQuaternionf* out);
+};
+
+class hkaSplineCompressedAnimation {
+private:
+    static int readKnots(const hkUint8* __restrict& dataInOut, int* __restrict nOut, int* __restrict pOut, hkUint8 mask, float u, float* __restrict U);
+    template <int N>
+    void readPackedQuaternions(const hkUint8* __restrict& dataInOut, int n, int p, int span, hkQuaternionf* __restrict P) const;
+    static void evaluateSimple1(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple2(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+
+public:
+    void sampleRotation(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+};
+
+void hkaSplineCompressedAnimation::sampleRotation(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
+    if (flags & 0xf0) {
+        int n;
+        int p;
+        __declspec(align(16)) float U[6];
+        hkQuaternionf P[4];
+        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int deg = p;
+        readPackedQuaternions<2>(dataInOut, n, deg, span, P);
+        switch (deg) {
+        case 1:
+            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 2:
+            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 3:
+            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        }
+    } else if (flags & 0x0f) {
+        dataInOut = reinterpret_cast<const hkUint8*>((reinterpret_cast<hkUlong>(dataInOut) + 1) & ~(hkUlong)1);
+        hkaSignedQuaternion::unpackSignedQuaternion48(dataInOut, &out);
+        dataInOut += 6;
+    } else {
+        out.setIdentity();
+    }
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_2
+
+// @f4 0x141ec6900
+namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_3 {
+class hkaSignedQuaternion {
+public:
+    static void unpackSignedQuaternion24(const hkUint8* in, hkQuaternionf* out);
+};
+
+class hkaSplineCompressedAnimation {
+private:
+    static int readKnots(const hkUint8* __restrict& dataInOut, int* __restrict nOut, int* __restrict pOut, hkUint8 mask, float u, float* __restrict U);
+    template <int N>
+    void readPackedQuaternions(const hkUint8* __restrict& dataInOut, int n, int p, int span, hkQuaternionf* __restrict P) const;
+    static void evaluateSimple1(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple2(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+
+public:
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+};
+
+void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
+    if (flags & 0xf0) {
+        int n;
+        int p;
+        __declspec(align(16)) float U[6];
+        hkQuaternionf P[4];
+        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int deg = p;
+        readPackedQuaternions<3>(dataInOut, n, deg, span, P);
+        switch (deg) {
+        case 1:
+            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 2:
+            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 3:
+            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        }
+    } else if (flags & 0x0f) {
+        hkaSignedQuaternion::unpackSignedQuaternion24(dataInOut, &out);
+        dataInOut += 3;
+    } else {
+        out.setIdentity();
+    }
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_3
+
+// @f4 0x141ec6a70
+namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_4 {
+class hkaSignedQuaternion {
+public:
+    static void unpackSignedQuaternion16(const hkUint8* in, hkQuaternionf* out);
+};
+
+class hkaSplineCompressedAnimation {
+private:
+    static int readKnots(const hkUint8* __restrict& dataInOut, int* __restrict nOut, int* __restrict pOut, hkUint8 mask, float u, float* __restrict U);
+    template <int N>
+    void readPackedQuaternions(const hkUint8* __restrict& dataInOut, int n, int p, int span, hkQuaternionf* __restrict P) const;
+    static void evaluateSimple1(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple2(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void evaluateSimple3(float u, int p, const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+
+public:
+    void readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const;
+};
+
+void hkaSplineCompressedAnimation::readNURBSQuaternion(const hkUint8* __restrict& dataInOut, hkUint8 mask, float u, float u2, hkUint8 flags, hkQuaternionf& out) const {
+    if (flags & 0xf0) {
+        int n;
+        int p;
+        __declspec(align(16)) float U[6];
+        hkQuaternionf P[4];
+        int span = readKnots(dataInOut, &n, &p, mask, u, U);
+        int deg = p;
+        readPackedQuaternions<4>(dataInOut, n, deg, span, P);
+        switch (deg) {
+        case 1:
+            evaluateSimple1(u2, 1, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 2:
+            evaluateSimple2(u2, 2, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 3:
+            evaluateSimple3(u2, 3, U, reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        }
+    } else if (flags & 0x0f) {
+        dataInOut = reinterpret_cast<const hkUint8*>((reinterpret_cast<hkUlong>(dataInOut) + 1) & ~(hkUlong)1);
+        hkaSignedQuaternion::unpackSignedQuaternion16(dataInOut, &out);
+        dataInOut += 2;
+    } else {
+        out.setIdentity();
+    }
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_4
+
+// @f4 0x141ec6be0
+namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_5 {
+// src: PC_PDB_2019 0x141ec6be0
+
+extern "C" const __m128 g_vectorfConstants_32_m128_f32_0;   // identity quaternion {0,0,0,1}
+
+class hkaSignedQuaternion
+{
+public:
+    static void __cdecl unpackSignedQuaternion128(const unsigned char* data, hkQuaternionf* out);
+};
+
+class hkaSplineCompressedAnimation
+{
+private:
+    template <int N>
+    void __cdecl readNURBSQuaternion(const unsigned char* __restrict& dataInOut,
+        unsigned char quantizedTime, float frameDuration, float u,
+        unsigned char mask, hkQuaternionf& out) const;
+
+    static int __cdecl readKnots(const unsigned char* __restrict& dataInOut,
+        int* __restrict n, int* __restrict numKnots, unsigned char quantizedTime,
+        float frameDuration, float* __restrict U);
+
+    template <int N>
+    void __cdecl readPackedQuaternions(const unsigned char* __restrict& dataInOut,
+        int n, int numKnots, int packed, hkQuaternionf* __restrict P) const;
+
+    static void __cdecl evaluateSimple1(float u, int numKnots,
+        const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void __cdecl evaluateSimple2(float u, int numKnots,
+        const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+    static void __cdecl evaluateSimple3(float u, int numKnots,
+        const float* __restrict U, const hkVector4f* __restrict P, hkVector4f& out);
+};
+
+template <>
+void hkaSplineCompressedAnimation::readNURBSQuaternion<5>(const unsigned char* __restrict& dataInOut,
+    unsigned char quantizedTime, float frameDuration, float u,
+    unsigned char mask, hkQuaternionf& out) const
+{
+    if ((mask & 0xf0) != 0)
+    {
+        hkVector4f U[2];
+        int n;
+        int numKnots;
+        hkQuaternionf P[3 + 1];
+
+        int packed = readKnots(dataInOut, &n, &numKnots, quantizedTime, frameDuration, reinterpret_cast<float*>(U));
+        int k = numKnots;
+        readPackedQuaternions<5>(dataInOut, n, numKnots, packed, P);
+
+        switch (k)
+        {
+        case 1:
+            evaluateSimple1(u, k, reinterpret_cast<const float*>(U), reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 2:
+            evaluateSimple2(u, k, reinterpret_cast<const float*>(U), reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        case 3:
+            evaluateSimple3(u, k, reinterpret_cast<const float*>(U), reinterpret_cast<const hkVector4f*>(P), out.m_vec);
+            break;
+        }
+    }
+    else if ((mask & 0x0f) != 0)
+    {
+        dataInOut = reinterpret_cast<const unsigned char*>((reinterpret_cast<unsigned long long>(dataInOut) + 3) & ~3ULL);
+        hkaSignedQuaternion::unpackSignedQuaternion128(dataInOut, &out);
+        dataInOut += 16;
+    }
+    else
+    {
+        out.m_vec.m_quad = g_vectorfConstants_32_m128_f32_0;
+    }
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readNURBSQuaternion_5
+
+// @f4 0x141ec6ec0
+namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_1 {
+struct SourceElement
+{
+    uint64_t unk00;
+    uint64_t unk08;
+};
+
+struct BufferState
+{
+    uint8_t* data;
+};
+
+void hkaSignedQuaternion_unpackSignedQuaternion40(uint8_t* destination, SourceElement* source);
+
+void hkaSplineCompressedAnimation_readPackedQuaternions_1(void* unused, BufferState* state, int32_t index, int32_t count, int32_t offset, SourceElement* source)
+{
+    if (count >= 0)
+    {
+        SourceElement* current = source;
+        int64_t byteOffset = (offset - count) * 5;
+        uint64_t remaining = (uint32_t)count + 1;
+        do
+        {
+            hkaSignedQuaternion_unpackSignedQuaternion40(state->data + byteOffset, current);
+            byteOffset += 5;
+            ++current;
+        } while (--remaining != 0);
+    }
+    ++index;
+    state->data += index * 5;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_1
+
+// @f4 0x141ec6f50
+namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_2 {
+class hkQuaternionf
+{
+public:
+    float m_vec[4];
+};
+
+class hkaSignedQuaternion
+{
+public:
+    static void unpackSignedQuaternion48(const unsigned char* in, hkQuaternionf* out);
+};
+
+class hkaAnimation
+{
+public:
+    char pad[56];
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+public:
+    template <int N>
+    void readPackedQuaternions(const unsigned char*& dataInOut, int n, int p, int span, hkQuaternionf* P) const;
+};
+
+// src: PC_PDB_2019 0x141ec6f50
+template <>
+void hkaSplineCompressedAnimation::readPackedQuaternions<2>(const unsigned char*& dataInOut, int n, int p, int span, hkQuaternionf* P) const
+{
+    dataInOut = (const unsigned char*)(((uintptr_t)dataInOut + 1) & ~(uintptr_t)1);
+    if (p >= 0)
+    {
+        for (int i = 0; i <= p; i++)
+            hkaSignedQuaternion::unpackSignedQuaternion48(dataInOut + (span - p + i) * 6, &P[i]);
+    }
+    dataInOut += (n + 1) * 6;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_2
+
+// @f4 0x141ec6ff0
+namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_3 {
+class hkQuaternionf
+{
+public:
+    float m_vec[4];
+};
+
+class hkaSignedQuaternion
+{
+public:
+    static void unpackSignedQuaternion24(const unsigned char* in, hkQuaternionf* out);
+};
+
+class hkaAnimation
+{
+public:
+    char pad[56];
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+public:
+    template <int N>
+    void readPackedQuaternions(const unsigned char*& dataInOut, int n, int p, int span, hkQuaternionf* P) const;
+};
+
+// src: PC_PDB_2019 0x141ec6ff0
+template <>
+void hkaSplineCompressedAnimation::readPackedQuaternions<3>(const unsigned char*& dataInOut, int n, int p, int span, hkQuaternionf* P) const
+{
+    if (p >= 0)
+    {
+        for (int i = 0; i <= p; i++)
+            hkaSignedQuaternion::unpackSignedQuaternion24(dataInOut + (span - p + i) * 3, &P[i]);
+    }
+    dataInOut += (n + 1) * 3;
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_3
+
+// @f4 0x141ec7080
+namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_4 {
+typedef unsigned char hkUint8;
+
+// src: Havok SDK (hkVector4f: one SSE quad)
+class hkVector4f
+{
+public:
+    __m128 m_vec;
+};
+
+// src: PC_PDB_2019 (hkQuaternionf)
+class hkQuaternionf
+{
+public:
+    hkVector4f m_vec;
+};
+
+// src: PC_PDB_2019 (hkaSignedQuaternion)
+class hkaSignedQuaternion
+{
+public:
+    static void unpackSignedQuaternion16(const hkUint8* data, hkQuaternionf* out);
+};
+
+// src: PC_PDB_2019 (hkaSplineCompressedAnimation, reduced)
+class hkaSplineCompressedAnimation
+{
+public:
+    template <int N>
+    void readPackedQuaternions(const hkUint8*& dataInOut, int n, int p, int span, hkQuaternionf* P) const;
+};
+
+// src: PC_PDB_2019 0x141ec7080
+template <int N>
+void hkaSplineCompressedAnimation::readPackedQuaternions(const hkUint8*& dataInOut, int n, int p, int span, hkQuaternionf* P) const
+{
+    const int size = 2;
+
+    // 16-bit quaternions are 2-byte aligned
+    dataInOut = (const hkUint8*)(((size_t)dataInOut + 1) & ~(size_t)1);
+
+    for (int i = 0; i <= p; i++)
+        hkaSignedQuaternion::unpackSignedQuaternion16(dataInOut + (span - p + i) * size, &P[i]);
+
+    dataInOut += size * (n + 1);
+}
+
+template void hkaSplineCompressedAnimation::readPackedQuaternions<4>(const hkUint8*&, int, int, int, hkQuaternionf*) const;
+}   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_4
+
+// @f4 0x141ec7120
+namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_5 {
+// src: PC_PDB_2019 0x141ec7120
+class hkQuaternionf { public: float m_vec[4]; };
+
+class hkaSignedQuaternion
+{
+public:
+    static void unpackSignedQuaternion128(const unsigned char* data, hkQuaternionf* out);
+};
+
+class hkaAnimation
+{
+public:
+    virtual ~hkaAnimation();
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+    template <int TYPE> void readPackedQuaternions(const unsigned char* __restrict& dataInOut, int n, int p, int span, hkQuaternionf* __restrict P) const;
+};
+
+template <>
+void hkaSplineCompressedAnimation::readPackedQuaternions<5>(const unsigned char* __restrict& dataInOut, int n, int p, int span, hkQuaternionf* __restrict P) const
+{
+    const int size = 16;
+    dataInOut = (const unsigned char*)(((unsigned __int64)dataInOut + 3) & ~(unsigned __int64)3);
+    for (int i = 0; i <= p; i++)
+        hkaSignedQuaternion::unpackSignedQuaternion128(dataInOut + (span - p + i) * size, &P[i]);
+    dataInOut += size * (n + 1);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_readPackedQuaternions_5
+
+// @f4 0x141ec7260
+namespace ns_hkaSplineCompressedAnimation_sampleFloat_1 {
+typedef float hkReal;
+typedef unsigned char hkUint8;
+
+// src: Havok SDK (hkVector4f: one SSE quad)
+class hkVector4f
+{
+public:
+    void setZero() { m_quad = _mm_setzero_ps(); }
+    hkReal getComponent0() const { return _mm_cvtss_f32(m_quad); }
+
+    __m128 m_quad;
+};
+
+// src: PC_PDB_2019 (hkaSplineCompressedAnimation, reduced to what sampleFloat needs)
+class hkaSplineCompressedAnimation
+{
+public:
+    template <int N>
+    void sampleFloat(hkReal time, hkUint8 quantizedTime, hkUint8 mask, const hkUint8*& dataInOut, hkReal& out) const;
+
+private:
+    template <int N>
+    void readNURBSCurve(const hkUint8* __restrict& dataInOut, hkUint8 quantizedTime, hkReal frameDuration, hkReal u,
+                        hkUint8 mask, const hkVector4f& I, hkVector4f& valOut) const;
+
+    char m_animationData[0x50];
+    hkReal m_frameDuration;   // 50
+};
+
+// src: PC_PDB_2019 0x141ec7260
+template <int N>
+void hkaSplineCompressedAnimation::sampleFloat(hkReal time, hkUint8 quantizedTime, hkUint8 mask, const hkUint8*& dataInOut, hkReal& out) const
+{
+    if (mask == 0)
+    {
+        out = 0.0f;
+    }
+    else
+    {
+        hkVector4f I;
+        I.setZero();
+        hkVector4f value;
+        value.setZero();
+        readNURBSCurve<N>(dataInOut, quantizedTime, m_frameDuration, time, mask, I, value);
+        out = value.getComponent0();
+    }
+
+    // float tracks are 4-byte aligned
+    dataInOut = (const hkUint8*)(((size_t)dataInOut + 3) & ~(size_t)3);
+}
+
+template void hkaSplineCompressedAnimation::sampleFloat<1>(hkReal, hkUint8, hkUint8, const hkUint8*&, hkReal&) const;
+}   // namespace ns_hkaSplineCompressedAnimation_sampleFloat_1
+
+// @f4 0x141ec7380
+namespace ns_hkaSplineCompressedAnimation_sampleRotation_1 {
+class hkQuaternionf;
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
+class hkContainerHeapAllocator;
+
+template <class Element, class Allocator>
+class hkArray
+{
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+private:
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkaAnimation : public hkReferencedObject
+{
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
+    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+    template <int Degree>
+    void sampleRotation(float time, unsigned char quantizedTime, unsigned char mask,
+                        const unsigned char* __restrict& dataInOut, hkQuaternionf& out) const;
+
+    template <int Degree>
+    void readNURBSQuaternion(const unsigned char* __restrict& dataInOut, unsigned char quantizedTime,
+                             float frameDuration, float time, unsigned char mask, hkQuaternionf& out) const;
+
+    int m_numFrames;
+    int m_numBlocks;
+    int m_maxFramesPerBlock;
+    int m_maskAndQuantizationSize;
+    float m_blockDuration;
+    float m_blockInverseDuration;
+    float m_frameDuration;
+};
+
+// src: PC_PDB_2019 0x141ec7380
+template <>
+void hkaSplineCompressedAnimation::sampleRotation<1>(float time, unsigned char quantizedTime,
+                                                      unsigned char mask,
+                                                      const unsigned char* __restrict& dataInOut,
+                                                      hkQuaternionf& out) const
+{
+    readNURBSQuaternion<1>(dataInOut, quantizedTime, m_frameDuration, time, mask, out);
+    const uintptr_t alignmentMask = 3;
+    const uintptr_t address = reinterpret_cast<uintptr_t>(dataInOut);
+    dataInOut = reinterpret_cast<const unsigned char*>((address + alignmentMask) & ~alignmentMask);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_1
+
+// @f4 0x141ec73d0
+namespace ns_hkaSplineCompressedAnimation_sampleRotation_2 {
+class hkQuaternionf;
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
+class hkContainerHeapAllocator;
+
+template <class Element, class Allocator>
+class hkArray
+{
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+private:
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkaAnimation : public hkReferencedObject
+{
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
+    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+    template <int Degree>
+    void sampleRotation(float time, unsigned char quantizedTime, unsigned char mask,
+                        const unsigned char* __restrict& dataInOut, hkQuaternionf& out) const;
+
+    template <int Degree>
+    void readNURBSQuaternion(const unsigned char* __restrict& dataInOut, unsigned char quantizedTime,
+                             float frameDuration, float time, unsigned char mask, hkQuaternionf& out) const;
+
+    int m_numFrames;
+    int m_numBlocks;
+    int m_maxFramesPerBlock;
+    int m_maskAndQuantizationSize;
+    float m_blockDuration;
+    float m_blockInverseDuration;
+    float m_frameDuration;
+};
+
+// src: PC_PDB_2019 0x141ec73d0
+template <>
+void hkaSplineCompressedAnimation::sampleRotation<2>(float time, unsigned char quantizedTime,
+                                                      unsigned char mask,
+                                                      const unsigned char* __restrict& dataInOut,
+                                                      hkQuaternionf& out) const
+{
+    readNURBSQuaternion<2>(dataInOut, quantizedTime, m_frameDuration, time, mask, out);
+    const uintptr_t alignmentMask = 3;
+    const uintptr_t address = reinterpret_cast<uintptr_t>(dataInOut);
+    dataInOut = reinterpret_cast<const unsigned char*>((address + alignmentMask) & ~alignmentMask);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_2
+
+// @f4 0x141ec7420
+namespace ns_hkaSplineCompressedAnimation_sampleRotation_3 {
+class hkQuaternionf;
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
+class hkContainerHeapAllocator;
+
+template <class Element, class Allocator>
+class hkArray
+{
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+private:
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkaAnimation : public hkReferencedObject
+{
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
+    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+    template <int Degree>
+    void sampleRotation(float time, unsigned char quantizedTime, unsigned char mask,
+                        const unsigned char* __restrict& dataInOut, hkQuaternionf& out) const;
+
+    template <int Degree>
+    void readNURBSQuaternion(const unsigned char* __restrict& dataInOut, unsigned char quantizedTime,
+                             float frameDuration, float time, unsigned char mask, hkQuaternionf& out) const;
+
+    int m_numFrames;
+    int m_numBlocks;
+    int m_maxFramesPerBlock;
+    int m_maskAndQuantizationSize;
+    float m_blockDuration;
+    float m_blockInverseDuration;
+    float m_frameDuration;
+};
+
+// src: PC_PDB_2019 0x141ec7420
+template <>
+void hkaSplineCompressedAnimation::sampleRotation<3>(float time, unsigned char quantizedTime,
+                                                      unsigned char mask,
+                                                      const unsigned char* __restrict& dataInOut,
+                                                      hkQuaternionf& out) const
+{
+    readNURBSQuaternion<3>(dataInOut, quantizedTime, m_frameDuration, time, mask, out);
+    const uintptr_t alignmentMask = 3;
+    const uintptr_t address = reinterpret_cast<uintptr_t>(dataInOut);
+    dataInOut = reinterpret_cast<const unsigned char*>((address + alignmentMask) & ~alignmentMask);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_3
+
+// @f4 0x141ec7470
+namespace ns_hkaSplineCompressedAnimation_sampleRotation_4 {
+class hkQuaternionf;
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
+class hkContainerHeapAllocator;
+
+template <class Element, class Allocator>
+class hkArray
+{
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+private:
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkaAnimation : public hkReferencedObject
+{
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
+    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+    template <int Degree>
+    void sampleRotation(float time, unsigned char quantizedTime, unsigned char mask,
+                        const unsigned char* __restrict& dataInOut, hkQuaternionf& out) const;
+
+    template <int Degree>
+    void readNURBSQuaternion(const unsigned char* __restrict& dataInOut, unsigned char quantizedTime,
+                             float frameDuration, float time, unsigned char mask, hkQuaternionf& out) const;
+
+    int m_numFrames;
+    int m_numBlocks;
+    int m_maxFramesPerBlock;
+    int m_maskAndQuantizationSize;
+    float m_blockDuration;
+    float m_blockInverseDuration;
+    float m_frameDuration;
+};
+
+// src: PC_PDB_2019 0x141ec7470
+template <>
+void hkaSplineCompressedAnimation::sampleRotation<4>(float time, unsigned char quantizedTime,
+                                                      unsigned char mask,
+                                                      const unsigned char* __restrict& dataInOut,
+                                                      hkQuaternionf& out) const
+{
+    readNURBSQuaternion<4>(dataInOut, quantizedTime, m_frameDuration, time, mask, out);
+    const uintptr_t alignmentMask = 3;
+    const uintptr_t address = reinterpret_cast<uintptr_t>(dataInOut);
+    dataInOut = reinterpret_cast<const unsigned char*>((address + alignmentMask) & ~alignmentMask);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_4
+
+// @f4 0x141ec74c0
+namespace ns_hkaSplineCompressedAnimation_sampleRotation_5 {
+class hkQuaternionf;
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
+class hkContainerHeapAllocator;
+
+template <class Element, class Allocator>
+class hkArray
+{
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+private:
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkaAnimation : public hkReferencedObject
+{
+    int m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
+    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
+};
+
+class hkaSplineCompressedAnimation : public hkaAnimation
+{
+    template <int Degree>
+    void sampleRotation(float time, unsigned char quantizedTime, unsigned char mask,
+                        const unsigned char* __restrict& dataInOut, hkQuaternionf& out) const;
+
+    template <int Degree>
+    void readNURBSQuaternion(const unsigned char* __restrict& dataInOut, unsigned char quantizedTime,
+                             float frameDuration, float time, unsigned char mask, hkQuaternionf& out) const;
+
+    int m_numFrames;
+    int m_numBlocks;
+    int m_maxFramesPerBlock;
+    int m_maskAndQuantizationSize;
+    float m_blockDuration;
+    float m_blockInverseDuration;
+    float m_frameDuration;
+};
+
+// src: PC_PDB_2019 0x141ec74c0
+template <>
+void hkaSplineCompressedAnimation::sampleRotation<5>(float time, unsigned char quantizedTime,
+                                                      unsigned char mask,
+                                                      const unsigned char* __restrict& dataInOut,
+                                                      hkQuaternionf& out) const
+{
+    readNURBSQuaternion<5>(dataInOut, quantizedTime, m_frameDuration, time, mask, out);
+    const uintptr_t alignmentMask = 3;
+    const uintptr_t address = reinterpret_cast<uintptr_t>(dataInOut);
+    dataInOut = reinterpret_cast<const unsigned char*>((address + alignmentMask) & ~alignmentMask);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleRotation_5
+
+// @f4 0x141ec7560
+namespace ns_hkaSplineCompressedAnimation_sampleScale_1 {
+// src: PC_PDB_2019 0x141ec7560
+// Samples a compressed scale track using readNURBSCurve<1> or defaults to (1,1,1,1), then aligns dataInOut to 4 bytes.
+
+class hkVector4f
+{
+public:
+    __m128 m_quad;
+};
+
+extern const hkVector4f g_vectorfConstants_3_m128_f32_0;
+
+class hkaSplineCompressedAnimation
+{
+public:
+    uint8_t pad00[0x50];
+    float m_frameDuration;
+
+private:
+    template <int N>
+    void readNURBSCurve(
+        const unsigned char* __restrict& dataInOut,
+        unsigned char quantizedTime,
+        float frameDuration,
+        float time,
+        unsigned char mask,
+        const hkVector4f& defaultVal,
+        hkVector4f& out) const;
+
+    template <int N>
+    void sampleScale(
+        float time,
+        unsigned char quantizedTime,
+        unsigned char mask,
+        const unsigned char* __restrict& dataInOut,
+        hkVector4f& out) const;
+};
+
+template <>
+void hkaSplineCompressedAnimation::sampleScale<1>(
+    float time,
+    unsigned char quantizedTime,
+    unsigned char mask,
+    const unsigned char* __restrict& dataInOut,
+    hkVector4f& out) const
+{
+    if (mask == 0)
+    {
+        out.m_quad = g_vectorfConstants_3_m128_f32_0.m_quad;
+    }
+    else
+    {
+        readNURBSCurve<1>(dataInOut, quantizedTime, m_frameDuration, time, mask, g_vectorfConstants_3_m128_f32_0, out);
+    }
+    dataInOut = reinterpret_cast<const unsigned char*>((reinterpret_cast<uintptr_t>(dataInOut) + 3) & ~static_cast<uintptr_t>(3));
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleScale_1
+
+// @f4 0x141ec7620
+namespace ns_hkaSplineCompressedAnimation_sampleTranslation_1 {
+// src: PC_PDB_2019 0x141ec7620 (declaration types; members are read and written at byte offsets)
+
+void hkaSplineCompressedAnimation_readNURBSCurve_1(uint8_t*, uint8_t*, uint8_t, float, float, uint8_t, uint8_t*, uint8_t*);
+
+void hkaSplineCompressedAnimation_sampleTranslation_1(uint8_t* self, float a1, uint8_t a2, uint8_t a3, uint8_t* a4, uint8_t* a5)
+{
+    __m128 l18;
+    float t0;
+    if ((a3 == (uint8_t)0x0)) {
+        *(__m128*)((uint8_t*)(uint8_t*)a5) = _mm_setzero_ps();
+    } else {
+        t0 = *(float*)(self + 0x50);
+        l18 = _mm_setzero_ps();
+        hkaSplineCompressedAnimation_readNURBSCurve_1(self, (uint8_t*)a4, a2, t0, a1, a3, (uint8_t*)(uint8_t*)&l18, (uint8_t*)a5);
+    }
+    *(uint64_t*)((uint8_t*)(uint8_t*)a4) = ((*(uint64_t*)((uint8_t*)(uint8_t*)a4) + (uint64_t)3) & 0xfffffffffffffffcull);
+}
+}   // namespace ns_hkaSplineCompressedAnimation_sampleTranslation_1
+
+// @f4 0x141ec78e0
+namespace ns_hkaAnimation_getFrameAndDelta {
+class hkaAnimatedReferenceFrame;
+class hkaAnnotationTrack;
+
+// src: PC_PDB_2019 0x141ec78e0
+class hkaAnimation : public hkReferencedObject
+{
+public:
+    virtual ~hkaAnimation();
+    virtual void sampleTracks(float time, hkQsTransformf* transforms, float* floats) const = 0;
+    virtual void samplePartialTracks(float time, unsigned int transformCount, hkQsTransformf* transforms,
+                                     unsigned int floatCount, float* floats) const;
+    virtual void sampleIndividualTransformTracks(float time, const short* tracks, unsigned int trackCount,
+                                                 hkQsTransformf* transforms) const = 0;
+    virtual void sampleIndividualFloatTracks(float time, const short* tracks, unsigned int trackCount,
+                                             float* floats) const = 0;
+    virtual int getSizeInBytes() const = 0;
+    virtual int getNumOriginalFrames() const = 0;
+
+    void getFrameAndDelta(float time, unsigned int& frameOut, float& deltaOut) const;
+
+protected:
+    enum AnimationType : int;
+
+    hkEnum<AnimationType, int> m_type;
+    float m_duration;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
+    hkRefPtr<const hkaAnimatedReferenceFrame> m_extractedMotion;
+    hkArray<hkaAnnotationTrack, hkContainerHeapAllocator> m_annotationTracks;
+};
+
+// src: PC_PDB_2019 0x141ec78e0
+void hkaAnimation::getFrameAndDelta(float time, unsigned int& frameOut, float& deltaOut) const
+{
+    const int lastFrame = getNumOriginalFrames() - 1;
+
+    const hkSimdFloat32 sampleTime = hkSimdFloat32::fromFloat(time);
+    const hkSimdFloat32 duration = hkSimdFloat32::fromFloat(m_duration);
+    hkSimdFloat32 frame;
+    frame.setFromInt32(lastFrame);
+    frame.mul(sampleTime / duration);
+    frame.zeroIfFalse(duration.greaterZero());
+
+    hkSimdFloat32 wholeFrame = frame;
+    wholeFrame.setFloor(wholeFrame);
+    wholeFrame.storeSaturateInt32(reinterpret_cast<int*>(&frameOut));
+
+    const unsigned int lastInterval = lastFrame - 1;
+    if (frameOut > lastInterval) {
+        frameOut = lastInterval;
+        deltaOut = 1.0f;
+    } else {
+        hkSimdFloat32 delta;
+        delta.setClampedZeroOne(frame - wholeFrame);
+        deltaOut = delta.getReal();
+    }
+}
+}   // namespace ns_hkaAnimation_getFrameAndDelta

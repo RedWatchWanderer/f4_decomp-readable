@@ -101,7 +101,7 @@ public:
 };
 
 // SetNumData (0x141627e00): sizes arOutput for auiNumData tracks of the skeleton.
-void SetNumData_hkbGeneratorOutput_u_int_hkaSkeleton(hkbGeneratorOutput& arOutput, unsigned int auiNumData, const hkaSkeleton& arSkeleton);
+void SetNumData(hkbGeneratorOutput& arOutput, unsigned int auiNumData, const hkaSkeleton& arSkeleton);
 
 namespace
 {
@@ -109,7 +109,7 @@ namespace
     void CopyCharacterPoseToGenerator(hkbGeneratorOutput& arOutput, hkbCharacter& arCharacter)
     {
         hkaSkeleton* skeleton = arCharacter.m_setup->m_skeleton;
-        SetNumData_hkbGeneratorOutput_u_int_hkaSkeleton(arOutput, arCharacter.m_generatorOutput->m_tracks->getNumTracksInLod(), *skeleton);
+        SetNumData(arOutput, arCharacter.m_generatorOutput->m_tracks->getNumTracksInLod(), *skeleton);
 
         // The character's pose: the track data, then one weight per track (and one more) set to 1.
         hkbGeneratorOutput* srcOutput = arCharacter.m_generatorOutput;

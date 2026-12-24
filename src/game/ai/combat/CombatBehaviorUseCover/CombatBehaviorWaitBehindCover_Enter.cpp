@@ -180,7 +180,7 @@ public:
 	virtual void Start();
 };
 
-NiPointer<CombatPath>& NiPointer_CombatPath_operator_assign_CombatPath(NiPointer<CombatPath>& arPointer, CombatPath* apObject);   // NiPointer<CombatPath>::operator= (shared copy)
+NiPointer<CombatPath>& NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>& arPointer, CombatPath* apObject);   // NiPointer<CombatPath>::operator= (shared copy)
 
 template <class T>
 class CombatFlagsT
@@ -290,7 +290,7 @@ void CombatBehaviorWaitBehindCover::Enter()
 				aimLocation -= pContext->pCoverLocation->GetDirection() * fCombatCoverWaitLookOffsetDistance_uValue_str;
 				aimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetTree()->GetController(), (CombatAimController::PRIORITY)3);
 				aimController->SetAim(aimLocation);
-				NiPointer_CombatPath_operator_assign_CombatPath(spPath, CombatPathUtilities::CreatePath(spattacker, pContext->pCoverLocation->GetLocation(), CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(2)));
+				NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(spPath, CombatPathUtilities::CreatePath(spattacker, pContext->pCoverLocation->GetLocation(), CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(2)));
 				spPath->Start();
 				// Refresh the cached actor only on the path that started movement.
 				pAttacker = spattacker;

@@ -132,7 +132,7 @@ public:
 
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI, BSGrassShaderProperty_ms_RTTI, BSEffectShaderProperty_ms_RTTI, BSSkyShaderProperty_ms_RTTI, BSWaterShaderProperty_ms_RTTI;
 extern const NiPoint2 NiPoint2_ZERO;
-extern void NiObjectNET_SetName_NiObjectNET(NiObjectNET *, BSFixedString &&);
+extern void NiObjectNET_SetName(NiObjectNET *, BSFixedString &&);
 
 inline void BSGrassShaderProperty::SetTextureFile(const BSFixedString &aFilename) {
   TextureFilename = aFilename;
@@ -167,7 +167,7 @@ void BSShaderData::AddShaderProperty(NiAVObject *apTarget, bool abLoadTextures) 
   prop->SetMaterial(prop->pMaterial, true);
   SetupShaderFlags(prop, apTarget, true, false);
   if (materialPath.QLength())
-    NiObjectNET_SetName_NiObjectNET(prop, static_cast<BSFixedString &&>(materialPath));
+    NiObjectNET_SetName(prop, static_cast<BSFixedString &&>(materialPath));
 
   BSLightingShaderProperty *lighting =
       (prop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || prop->GetRTTI() == &BSGrassShaderProperty_ms_RTTI)

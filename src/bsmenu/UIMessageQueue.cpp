@@ -12,7 +12,7 @@ namespace ns_UIMessageQueue_ctor {
 // The function installs the object as the current one, seeds its state word and
 // constructs the trailing array, then clears the lock state that follows it.
 
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 void BSTArrayBase_ctor(void* object);
 
 union LockState {
@@ -35,7 +35,7 @@ struct TrackedObject {
 
 TrackedObject* UIMessageQueue_ctor(TrackedObject* self)
 {
-    BSTSingletonSDMBase_pinstanceS_35 = self;
+    BSTSingletonSDMBase_pinstanceS_UIMessageQueue = self;
     self->state = 0x80000000;
     BSTArrayBase_ctor(&self->items);
     self->lockState.lock.owningThread = 0;
@@ -47,22 +47,22 @@ TrackedObject* UIMessageQueue_ctor(TrackedObject* self)
 
 // @f4 0x14204cb60
 namespace ns_UIMessageQueue_dtor {
-extern "C" void BSTArray_dtor_UI_2(void* arg1);
+extern "C" void BSTArray_dtor_UIMessage(void* arg1);
 
 extern "C" {
-    extern uint64_t BSTSingletonSDMBase_pinstanceS_35;
+    extern uint64_t BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 }
 
 extern "C" void UIMessageQueue_dtor(void* self)
 {
 
-    BSTArray_dtor_UI_2((uint8_t*)self + 8);
-    BSTSingletonSDMBase_pinstanceS_35 = 0;
+    BSTArray_dtor_UIMessage((uint8_t*)self + 8);
+    BSTSingletonSDMBase_pinstanceS_UIMessageQueue = 0;
 }
 }   // namespace ns_UIMessageQueue_dtor
 
 // @f4 0x14204cc90
-namespace ns_UIMessageQueue_HasMessage_BSFixedString_UI_MESSAGE_TYPE {
+namespace ns_UIMessageQueue_HasMessage {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
 // Holds the spin lock for its scope.
@@ -100,7 +100,7 @@ struct Request
 
 struct Queue
 {
-    void BSTArray_ForEach_FindUIMessageFunc(Request* request) throw();
+    void BSTArray_ForEach_UIMessage(Request* request) throw();
 };
 
 struct Owner
@@ -110,10 +110,10 @@ struct Owner
     char pad09[0x218 - 9];
     BSSpinLock lock;            // 0x218
 
-    bool UIMessageQueue_HasMessage_BSFixedString_UI_MESSAGE_TYPE(void* source, uint32_t value);
+    bool UIMessageQueue_HasMessage(void* source, uint32_t value);
 };
 
-bool Owner::UIMessageQueue_HasMessage_BSFixedString_UI_MESSAGE_TYPE(void* source, uint32_t value)
+bool Owner::UIMessageQueue_HasMessage(void* source, uint32_t value)
 {
     Request request;
     {
@@ -121,15 +121,15 @@ bool Owner::UIMessageQueue_HasMessage_BSFixedString_UI_MESSAGE_TYPE(void* source
         request.source = source;
         request.value = value;
         request.result = false;
-        queue.BSTArray_ForEach_FindUIMessageFunc(&request);
+        queue.BSTArray_ForEach_UIMessage(&request);
     }
     return request.result;
 }
-}   // namespace ns_UIMessageQueue_HasMessage_BSFixedString_UI_MESSAGE_TYPE
+}   // namespace ns_UIMessageQueue_HasMessage
 
 // @f4 0x14204cfb0
-namespace ns_lambda_87a3a50d_operator_call {
-extern "C" void BSTArray_ForEach_FindUIMessageFunc(void* self, void* key);
+namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call {
+extern "C" void BSTArray_ForEach_UIMessage(void* self, void* key);
 
 struct Key {
     void* ptr;
@@ -137,21 +137,21 @@ struct Key {
     uint8_t flag;
 };
 
-extern "C" bool lambda_87a3a50d_operator_call(uint8_t** self, void* arg)
+extern "C" bool UIMessageQueue_lambda_87a3a50d_operator_call(uint8_t** self, void* arg)
 {
     uint32_t* src = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     Key key;
     key.ptr = arg;
     key.value = *src;
     key.flag = 0;
-    BSTArray_ForEach_FindUIMessageFunc(reinterpret_cast<uint8_t*>(self[3]) + 8, &key);
+    BSTArray_ForEach_UIMessage(reinterpret_cast<uint8_t*>(self[3]) + 8, &key);
     *self[0] = key.flag;
     return *self[0] == 0;
 }
-}   // namespace ns_lambda_87a3a50d_operator_call
+}   // namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call
 
 // @f4 0x14204d000
-namespace ns_BSTArray_Add_UIMessage {
+namespace ns_BSTArray_Add_UIMessageQueue {
 // The block of a BSTSmallArray: up to N bytes stored inline, else on the heap.  src: RTTI (class key)
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
@@ -173,7 +173,7 @@ struct EntryArray : public BSTSmallArrayHeapAllocator<0x200>
     BSTArrayBase base;          // 0x208
 };
 
-uint32_t BSTArray_Add_UIMessage(EntryArray* array, void* object)
+uint32_t BSTArray_Add_UIMessageQueue(EntryArray* array, void* object)
 {
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(array);
     uint32_t index = array->base.AddUninitialized(functor, array->GetCapacity(), sizeof(void*));
@@ -185,7 +185,7 @@ uint32_t BSTArray_Add_UIMessage(EntryArray* array, void* object)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_UIMessage
+}   // namespace ns_BSTArray_Add_UIMessageQueue
 
 // @f4 0x14204d0d0
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d {
@@ -312,7 +312,7 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d
 
 // @f4 0x14204d1f0
-namespace ns_BSTArray_ForEach_FindUIMessageFunc {
+namespace ns_BSTArray_ForEach_UIMessage {
 namespace BSContainer {
 enum ForEachResult {
     kStop = 0,
@@ -412,7 +412,7 @@ BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_FindUIMessageFunc
+}   // namespace ns_BSTArray_ForEach_UIMessage
 
 // @f4 0x14204d350
 namespace ns_FindUIMessageFunc_operator_call {

@@ -1,10 +1,6 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <new>
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned alignment, bool aligned);
-    void Deallocate(void* pointer, bool aligned);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*);

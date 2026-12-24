@@ -102,8 +102,8 @@ struct ScatterTable
 
 extern ScatterTable PerkUtilities_HighlightedObjectMap_at_8;
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& aruiOutCRC, uint32_t auiKey, uint32_t auiSeed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_PlayerCharacter_3(ScatterTable* apMap, ScatterEntry* apTable, uint32_t auiHash, const uint32_t& aruiKey, const AlwaysMatchFunctor& arMatch);
+void BSCRC32_GenerateCRC_2(uint32_t& aruiOutCRC, uint32_t auiKey, uint32_t auiSeed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(ScatterTable* apMap, ScatterEntry* apTable, uint32_t auiHash, const uint32_t& aruiKey, const AlwaysMatchFunctor& arMatch);
 void VatsEffectControl_RemoveTarget(const BSTSmartPointer<VatsEffectTarget>& arTarget);
 
 void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* apFunctor) const
@@ -115,9 +115,9 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* a
     {
         uint32_t uiKey = it.pEntry->key;
         uint32_t uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(uiHash, uiKey, 0);
+        BSCRC32_GenerateCRC_2(uiHash, uiKey, 0);
         AlwaysMatchFunctor match;
-        BSTScatterTableKernel_ConditionalRemoveAt_PlayerCharacter_3(&PerkUtilities_HighlightedObjectMap_at_8, PerkUtilities_HighlightedObjectMap_at_8.pTable, uiHash, uiKey, match);
+        BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(&PerkUtilities_HighlightedObjectMap_at_8, PerkUtilities_HighlightedObjectMap_at_8.pTable, uiHash, uiKey, match);
         VatsEffectControl_RemoveTarget(it.pEntry->value);
         ++it;
     }
@@ -207,9 +207,9 @@ public:
 // _lambda_4ea82291a2181d5a203713a4308bb5a7_: the work done on each entry (its type has no name in C++).
 struct Work4ea82291 {
     // _lambda_4ea82291a2181d5a203713a4308bb5a7_::operator()  // src: modding community (Buffout 4 PDB)
-    BSContainer::ForEachResult lambda_4ea82291_operator_call(uint32_t& key, SayOnceTimeStampStruct& value);
+    BSContainer::ForEachResult PlayerCharacter_lambda_4ea82291_operator_call(uint32_t& key, SayOnceTimeStampStruct& value);
 
-    BSContainer::ForEachResult operator()(uint32_t& key, SayOnceTimeStampStruct& value) { return lambda_4ea82291_operator_call(key, value); }
+    BSContainer::ForEachResult operator()(uint32_t& key, SayOnceTimeStampStruct& value) { return PlayerCharacter_lambda_4ea82291_operator_call(key, value); }
 };
 
 // Calls the functor on each used entry until it says to stop.
@@ -242,7 +242,7 @@ void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4ea82291
 
 // @f4 0x140ed0180
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5584a889 {
+namespace ns_BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct {
 struct BGSSaveGameBuffer {
     uint64_t unk00;
     uint8_t* data;
@@ -250,7 +250,7 @@ struct BGSSaveGameBuffer {
     uint32_t size;
 };
 
-extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer* buffer, const void* form, unsigned int flags);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const void* form, unsigned int flags);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, unsigned int minSize);
 
 struct SaveFunctor {
@@ -275,7 +275,7 @@ struct ScatterTable {
 static bool IsEmpty(const ScatterEntry* cur, const ScatterEntry* end) { return cur < end && cur->occupied == 0; }
 
 // src: PC_PDB_2019 0x140ed0180
-void BSTScatterTableBase_ForEachImpl_lambda_5584a889(const ScatterTable* table, const SaveFunctor* functor)
+void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable* table, const SaveFunctor* functor)
 {
     ScatterEntry* it = 0;
     ScatterEntry* scanEnd = 0;
@@ -306,7 +306,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5584a889(const ScatterTable* table, 
     {
         BGSSaveGameBuffer* buffer = *functor->bufferSlot;
         uint16_t* value = it->values;
-        BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, it->key, 0);
+        BGSSaveGameBuffer_SaveFormID_TESForm(buffer, it->key, 0);
 
         uint64_t count = 4;
         do
@@ -334,10 +334,10 @@ void BSTScatterTableBase_ForEachImpl_lambda_5584a889(const ScatterTable* table, 
         }
     } while (it != end);
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5584a889
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct
 
 // @f4 0x140ed02a0
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6b9492dc {
+namespace ns_BSTScatterTableBase_ForEachImpl_CrimeGoldStruct {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -411,7 +411,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_6b9492dc7005263e9b5b90d83ef81fbc_>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_lambda_6b9492dc(F& functor);
+    void BSTScatterTableBase_ForEachImpl_CrimeGoldStruct(F& functor);
 
     uint32_t pad00;
     uint32_t capacity;
@@ -422,14 +422,14 @@ public:
 // _lambda_6b9492dc7005263e9b5b90d83ef81fbc_: the work done on each faction (its type has no name in C++).
 struct Work6b9492dc {
     // _lambda_6b9492dc7005263e9b5b90d83ef81fbc_::operator()  // src: modding community (Buffout 4 PDB)
-    BSContainer::ForEachResult lambda_6b9492dc_operator_call(TESFaction*& key, CrimeGoldStruct& value);
+    BSContainer::ForEachResult PlayerCharacter_lambda_6b9492dc_operator_call(TESFaction*& key, CrimeGoldStruct& value);
 
-    BSContainer::ForEachResult operator()(TESFaction*& key, CrimeGoldStruct& value) { return lambda_6b9492dc_operator_call(key, value); }
+    BSContainer::ForEachResult operator()(TESFaction*& key, CrimeGoldStruct& value) { return PlayerCharacter_lambda_6b9492dc_operator_call(key, value); }
 };
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void CrimeGoldTable::BSTScatterTableBase_ForEachImpl_lambda_6b9492dc<Work6b9492dc>(Work6b9492dc& functor)
+void CrimeGoldTable::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b9492dc>(Work6b9492dc& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -454,12 +454,12 @@ void CrimeGoldTable::BSTScatterTableBase_ForEachImpl_lambda_6b9492dc<Work6b9492d
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6b9492dc
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_CrimeGoldStruct
 
 // @f4 0x140ed0340
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_81a98a73 {
 // BSTScatterTableBase_ForEachImpl_lambda_81a98a73: hands every entry of a scatter table (a 32-bit key and a reference handle) to the visitor
-// (lambda_81a98a73_operator_call), stopping early when it answers anything but 1 (go on). The handle goes by value, so the call gets
+// (PlayerCharacter_lambda_81a98a73_operator_call), stopping early when it answers anything but 1 (go on). The handle goes by value, so the call gets
 // a copy. The table, its iterator and the handle are private stand-ins in own words (BSTScatterTable in CommonLibF4
 // BSTHashMap.h, the handle after CommonLibF4 BSPointerHandle.h) until include/ has them.
 
@@ -482,7 +482,7 @@ inline bool IsEmptySlot(const Entry* entry, const Entry* end)
 class EntryVisitor
 {
 public:
-    uint32_t lambda_81a98a73_operator_call(uint32_t key, ReferenceHandle value) const;
+    uint32_t PlayerCharacter_lambda_81a98a73_operator_call(uint32_t key, ReferenceHandle value) const;
 };
 
 class ScatterTable
@@ -547,13 +547,13 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_81a98a73(const EntryVi
     Iterator last = end();
     uint32_t result = 1;
     for (; it.entry != last.entry && result == 1; ++it)
-        result = visitor.lambda_81a98a73_operator_call(it.entry->key, it.entry->value);
+        result = visitor.PlayerCharacter_lambda_81a98a73_operator_call(it.entry->key, it.entry->value);
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_81a98a73
 
 // @f4 0x140ed04e0
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_b978f028 {
-int lambda_b978f028_operator_call(void* context, void* key, void* value);
+namespace ns_BSTScatterTableBase_ForEachImpl_StolenItemValueStruct {
+int PlayerCharacter_lambda_b978f028_operator_call(void* context, void* key, void* value);
 
 struct Entry {
     uint64_t field_00;
@@ -579,7 +579,7 @@ struct Table {
 };
 
 // Calls a function on each occupied entry until it returns something other than one.
-void BSTScatterTableBase_ForEachImpl_lambda_b978f028(Table* table, void* context)
+void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* context)
 {
     Entry* current = 0;
     Entry* limit = 0;
@@ -592,13 +592,13 @@ void BSTScatterTableBase_ForEachImpl_lambda_b978f028(Table* table, void* context
     Entry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = lambda_b978f028_operator_call(context, current, &current->field_08);
+        result = PlayerCharacter_lambda_b978f028_operator_call(context, current, &current->field_08);
         do {
             ++current;
         } while (current < limit && current->field_10 == 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_b978f028
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_StolenItemValueStruct
 
 // @f4 0x140ed0580
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_be787e3e {
@@ -873,8 +873,8 @@ struct Context
 
 extern "C" float real_3f800000;
 
-BSContainer::ForEachResult lambda_50357a28_operator_call(const void*, void*);
-BSContainer::ForEachResult lambda_09d1b657_operator_call(const Context*, CellForm*);
+BSContainer::ForEachResult PlayerCharacter_lambda_50357a28_operator_call(const void*, void*);
+BSContainer::ForEachResult PlayerCharacter_lambda_09d1b657_operator_call(const Context*, CellForm*);
 
 // src: PC_PDB_2019 0x140ed0a20
 BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const NiPoint3& arLocation, float afDistance) const
@@ -883,7 +883,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
     const void* savedFunctor = arFunctor;
     void* interiorCell = a_this->pInteriorCell;
     if (interiorCell != 0)
-        return lambda_50357a28_operator_call(savedFunctor, interiorCell);
+        return PlayerCharacter_lambda_50357a28_operator_call(savedFunctor, interiorCell);
 
     float y = arLocation.y;
     float* roundingAddress = &real_3f800000;
@@ -944,7 +944,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
                     CellForm* cell = cells->Get(static_cast<unsigned int>(row), column)->pCell;
                     if (cell != 0)
                         if (cell->formType == 8)
-                            result = lambda_09d1b657_operator_call(&context, cell);
+                            result = PlayerCharacter_lambda_09d1b657_operator_call(&context, cell);
                     ++column;
                 } while (column < cells->iDimension);
             }
@@ -1256,7 +1256,7 @@ template void PlayerCharacter::ForEachRune<FindReplacementSlotFunctor>(FindRepla
 }   // namespace ns_PlayerCharacter_ForEachRune_FindReplacementSlotFunctor
 
 // @f4 0x140ed0fb0
-namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -1275,7 +1275,7 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
 {
     HashEntry* found = 0;
     if (buckets != 0) {
@@ -1296,4 +1296,4 @@ bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashTable* table, HashEntry* bu
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_PlayerCharacter
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter

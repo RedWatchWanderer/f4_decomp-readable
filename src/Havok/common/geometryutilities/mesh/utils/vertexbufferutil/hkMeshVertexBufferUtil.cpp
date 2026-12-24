@@ -1,12 +1,16 @@
 // Functions of Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include <cstdint>
+#include <xmmintrin.h>
+#include "havok_base.h"
+#include <windows.h>
 
 // @f4 0x142000110
-namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int {
+namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_Buffer {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern __m128 g_vectorfConstants_3_m128_f32_0;
 extern __m128 g_vectorfConstants_28_m128_f32_0;
@@ -109,7 +113,7 @@ hkResult hkMeshVertexBufferUtil::getElementVectorArray(const hkMeshVertexBuffer:
 
     return HK_SUCCESS;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int
+}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_Buffer
 
 // @f4 0x1420002c0
 namespace ns_hkMeshVertexBufferUtil_getIndexedElementVectorArray {
@@ -245,19 +249,19 @@ hkResult hkMeshVertexBufferUtil::getIndexedElementVectorArray(
 }   // namespace ns_hkMeshVertexBufferUtil_getIndexedElementVectorArray
 
 // @f4 0x142000820
-namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_float {
-extern void hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int(uint64_t, uint64_t, uint64_t, uint32_t);
+namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_LockedVertices_float {
+extern void hkMeshVertexBufferUtil_getElementVectorArray_Buffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_float(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
+uint64_t hkMeshVertexBufferUtil_getElementVectorArray(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
 {
-  hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int((uint64_t)(argument1), (uint64_t)(argument2 + (int64_t)argument3 * 0x18), (uint64_t)(argument4), (uint32_t)(*(uint32_t *)(argument2 + 0x304)))
+  hkMeshVertexBufferUtil_getElementVectorArray_Buffer((uint64_t)(argument1), (uint64_t)(argument2 + (int64_t)argument3 * 0x18), (uint64_t)(argument4), (uint32_t)(*(uint32_t *)(argument2 + 0x304)))
   ;
   return argument1;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_float
+}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_LockedVertices_float
 
 // @f4 0x142000860
-namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_hkBitField_float {
+namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkBitField {
 // Havok 2014.1: hkMeshVertexBuffer.h
 struct hkVertexFormat
 {
@@ -349,17 +353,17 @@ hkResult __cdecl hkMeshVertexBufferUtil::getElementVectorArray(const LockedVerti
 	}
 	return HK_SUCCESS;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_hkBitField_float
+}   // namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_hkBitField
 
 // @f4 0x142000950
-namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int {
+namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_Buffer {
 void hkMeshVertexBufferUtil_stridedZero(void*, int, int, int);
 void hkMeshVertexBufferUtil_stridedCopy(void const*, int, void*, int, int, int);
 
 extern __m128 g_vectorfConstants_13_m128_f32_0;
 extern __m128 hkIntVector_setConvertF32toS32_two31;
 
-__int64 hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int(__int64 obj, __int64 obj2, __int64 obj3, int value)
+__int64 hkMeshVertexBufferUtil_setElementVectorArray_Buffer(__int64 obj, __int64 obj2, __int64 obj3, int value)
 {
     unsigned int value2 = *(unsigned char*)((char*)obj2 + 0xc);
     __int64 cursor = obj3;
@@ -399,22 +403,22 @@ __int64 hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVe
     *(int*)obj = 0;
     return obj;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int
+}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_Buffer
 
 // @f4 0x142000aa0
-namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_float {
-extern void hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int(uint64_t, uint64_t, uint64_t, uint32_t);
+namespace ns_hkMeshVertexBufferUtil_setElementVectorArray {
+extern void hkMeshVertexBufferUtil_setElementVectorArray_Buffer(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_float(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
+uint64_t hkMeshVertexBufferUtil_setElementVectorArray(uint64_t argument1,int64_t argument2,int argument3,uint64_t argument4)
 {
-  hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_Buffer_float_int((uint64_t)(argument1), (uint64_t)(argument2 + (int64_t)argument3 * 0x18), (uint64_t)(argument4), (uint32_t)(*(uint32_t *)(argument2 + 0x304)))
+  hkMeshVertexBufferUtil_setElementVectorArray_Buffer((uint64_t)(argument1), (uint64_t)(argument2 + (int64_t)argument3 * 0x18), (uint64_t)(argument4), (uint32_t)(*(uint32_t *)(argument2 + 0x304)))
   ;
   return argument1;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_float
+}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray
 
 // @f4 0x142000ae0
-namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_int_float_int {
+namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_2 {
 enum hkResultEnum
 {
     HK_SUCCESS = 0,
@@ -463,10 +467,10 @@ hkResult hkMeshVertexBufferUtil::setElementVectorArray(const hkMeshVertexBuffer:
     buffer.m_start = static_cast<char*>(buffer.m_start) + buffer.m_stride * dstStartVertex;
     return setElementVectorArray(buffer, src, numVertices);
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_hkMeshVertexBuffer_LockedVertices_int_int_float_int
+}   // namespace ns_hkMeshVertexBufferUtil_setElementVectorArray_2
 
 // @f4 0x142000b40
-namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int {
+namespace ns_hkMeshVertexBufferUtil_getElementIntArray {
 struct hkVertexFormat
 {
     enum ComponentType
@@ -600,10 +604,10 @@ hkResult hkMeshVertexBufferUtil::getElementIntArray(const hkMeshVertexBuffer::Lo
     }
     return HK_SUCCESS;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int
+}   // namespace ns_hkMeshVertexBufferUtil_getElementIntArray
 
 // @f4 0x142000f80
-namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_hkBitField_int_int {
+namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkBitField {
 struct Element
 {
     void* ptr;
@@ -634,9 +638,9 @@ struct Status
     int32_t code;
 };
 
-Status* hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int(Status* statusOut, Object* buffer, int32_t index, int32_t* output);
+Status* hkMeshVertexBufferUtil_getElementIntArray(Status* statusOut, Object* buffer, int32_t index, int32_t* output);
 
-int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_hkBitField_int_int(int32_t* result, const Object* source, int32_t index,
+int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkBitField(int32_t* result, const Object* source, int32_t index,
                        const Bitmap* bitmap, int32_t* outputArray)
 {
     Object local;
@@ -653,7 +657,7 @@ int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVert
         {
             element->ptr = static_cast<char*>(base) + (element->multiplier * i);
             Status statusLocal;
-            Status* status = hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int(&statusLocal, &local, index, &outputArray[accumulated]);
+            Status* status = hkMeshVertexBufferUtil_getElementIntArray(&statusLocal, &local, index, &outputArray[accumulated]);
             if (status->code != 0)
             {
                 *result = 1;
@@ -665,10 +669,10 @@ int32_t* hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVert
     *result = 0;
     return result;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkMeshVertexBuffer_LockedVertices_int_hkBitField_int_int
+}   // namespace ns_hkMeshVertexBufferUtil_getElementIntArray_hkBitField
 
 // @f4 0x142001120
-namespace ns_hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int {
+namespace ns_hkMeshVertexBufferUtil_setElementIntArray {
 struct hkVertexFormat
 {
     enum ComponentType
@@ -807,10 +811,10 @@ hkResult hkMeshVertexBufferUtil::setElementIntArray(const hkMeshVertexBuffer::Lo
     }
     return HK_SUCCESS;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int
+}   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray
 
 // @f4 0x142001590
-namespace ns_hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int_int_int {
+namespace ns_hkMeshVertexBufferUtil_setElementIntArray_2 {
 struct ArgumentSlot
 {
     int64_t value;
@@ -826,17 +830,17 @@ struct CallFrame
     uint64_t unk308;
 };
 
-void hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int(void* object, CallFrame* frame, int index, uint64_t arg);
+void hkMeshVertexBufferUtil_setElementIntArray(void* object, CallFrame* frame, int index, uint64_t arg);
 
-void* hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int_int_int(void* object, const CallFrame* source, int index, int scale, uint64_t arg6, uint32_t arg7)
+void* hkMeshVertexBufferUtil_setElementIntArray_2(void* object, const CallFrame* source, int index, int scale, uint64_t arg6, uint32_t arg7)
 {
     CallFrame frame = *source;
     frame.finalArg = arg7;
     frame.slots[index].value += (int64_t)(frame.slots[index].size * scale);
-    hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int(object, &frame, index, arg6);
+    hkMeshVertexBufferUtil_setElementIntArray(object, &frame, index, arg6);
     return object;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray_hkMeshVertexBuffer_LockedVertices_int_int_int_int
+}   // namespace ns_hkMeshVertexBufferUtil_setElementIntArray_2
 
 // @f4 0x1420016a0
 namespace ns_hkMeshVertexBufferUtil_stridedCopy {
@@ -1018,7 +1022,7 @@ void hkMeshVertexBufferUtil::stridedZero(void* dstIn, int dstStride, int element
 }   // namespace ns_hkMeshVertexBufferUtil_stridedZero
 
 // @f4 0x1420019d0
-namespace ns_hkMeshVertexBufferUtil_copy_hkMeshVertexBufferUtil {
+namespace ns_hkMeshVertexBufferUtil_copy {
 class hkMeshVertexBuffer {
 public:
     struct LockedVertices {
@@ -1065,10 +1069,10 @@ void hkMeshVertexBufferUtil::copy(
         }
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_copy_hkMeshVertexBufferUtil
+}   // namespace ns_hkMeshVertexBufferUtil_copy
 
 // @f4 0x142001a50
-namespace ns_hkMeshVertexBufferUtil_copy_hkMeshVertexBufferUtil_2 {
+namespace ns_hkMeshVertexBufferUtil_copy_Buffer {
 extern uint8_t hkVertexFormat_s_dataTypeToSize[];
 
 struct FormatDesc {
@@ -1098,10 +1102,10 @@ void hkMeshVertexBufferUtil_copy(FormatDesc* src, DestDesc* dst, uint32_t count)
 
     hkMeshVertexBufferUtil_stridedCopy(src->data, src->unk08, dst->data, dst->size, alignedSize, count);
 }
-}   // namespace ns_hkMeshVertexBufferUtil_copy_hkMeshVertexBufferUtil_2
+}   // namespace ns_hkMeshVertexBufferUtil_copy_Buffer
 
 // @f4 0x142001ab0
-namespace ns_hkMeshVertexBufferUtil_convert_hkMeshVertexBufferUtil {
+namespace ns_hkMeshVertexBufferUtil_convert_LockedVertices {
 // src: PC_PDB_2019 0x142001ab0
 
 struct hkMeshVertexBuffer {
@@ -1140,10 +1144,10 @@ void hkMeshVertexBufferUtil::convert(const hkMeshVertexBuffer::LockedVertices& s
         convert(src[i], dst[i], numVertices);
     }
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convert_hkMeshVertexBufferUtil
+}   // namespace ns_hkMeshVertexBufferUtil_convert_LockedVertices
 
 // @f4 0x142001b30
-namespace ns_hkMeshVertexBufferUtil_convert_hkMeshVertexBuffer_hkMeshVertexBuffer {
+namespace ns_hkMeshVertexBufferUtil_convert {
 // src: PC_PDB_2019 0x142001b30
 // static void hkMeshVertexBufferUtil::convert(hkMeshVertexBuffer* src, hkMeshVertexBuffer* dst)
 // (Havok/Common/GeometryUtilities/Mesh/Utils/VertexBufferUtil/hkMeshVertexBufferUtil.cpp): copies every vertex element
@@ -1295,7 +1299,7 @@ void hkMeshVertexBufferUtil::convert(hkMeshVertexBuffer* src, hkMeshVertexBuffer
     src->unlock(srcLocked);
     dst->unlock(dstLocked);
 }
-}   // namespace ns_hkMeshVertexBufferUtil_convert_hkMeshVertexBuffer_hkMeshVertexBuffer
+}   // namespace ns_hkMeshVertexBufferUtil_convert
 
 // @f4 0x1420023e0
 namespace ns_hkMeshVertexBufferUtil_partitionVertexFormat {
@@ -1338,7 +1342,7 @@ void hkMeshVertexBufferUtil_partitionVertexFormat(const hkVertexFormat& object, 
 }   // namespace ns_hkMeshVertexBufferUtil_partitionVertexFormat
 
 // @f4 0x142002910
-namespace ns_hkMeshVertexBufferUtil_transform_hkMeshVertexBuffer_hkMatrix4f_int {
+namespace ns_hkMeshVertexBufferUtil_transform {
 // src: PC_PDB_2019 (class name). Lock/unlock as in the Havok 2014.1 SDK.
 class hkMeshVertexBuffer {
 public:
@@ -1422,7 +1426,185 @@ hkResult hkMeshVertexBufferUtil::transform(hkMeshVertexBuffer* buffer, const hkM
     buffer->unlock(lockedVertices);
     return HK_SUCCESS;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_transform_hkMeshVertexBuffer_hkMatrix4f_int
+}   // namespace ns_hkMeshVertexBufferUtil_transform
+
+// @f4 0x142002d60
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_hkSimdFloat32 {
+// src: hkMeshVertexBufferUtil::isBufferDataEqual(Buffer, Buffer, hkSimdRealParameter): shape per Havok 2014.1 SDK Common/GeometryUtilities/Mesh/hkMeshVertexBuffer.h (enums) and PDB layouts (PC_PDB_2019 0x142002d60)
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#endif
+
+struct hkVertexFormat
+{
+    enum ComponentType
+    {
+        TYPE_NONE = 0,
+        TYPE_INT8,
+        TYPE_UINT8,
+        TYPE_INT16,
+        TYPE_UINT16,
+        TYPE_INT32,
+        TYPE_UINT32,
+        TYPE_UINT8_DWORD,
+        TYPE_ARGB32,
+        TYPE_FLOAT16,
+        TYPE_FLOAT32,
+        TYPE_VECTOR4,
+        TYPE_LAST
+    };
+    enum ComponentUsage { USAGE_NONE = 0 };
+    enum HintFlags { FLAG_READ = 1 };
+    struct Element
+    {
+        hkEnum<ComponentType, hkUint8> m_dataType;   // 0x0
+        hkUint8 m_numValues;                         // 0x1
+        hkEnum<ComponentUsage, hkUint8> m_usage;     // 0x2
+        hkUint8 m_subUsage;                          // 0x3
+        hkFlags<HintFlags, hkUint8> m_flags;         // 0x4
+        hkUint8 m_pad[3];                            // 0x5
+    };
+};
+
+struct hkMeshVertexBuffer
+{
+    struct LockedVertices
+    {
+        struct Buffer
+        {
+            void* m_start;                           // 0x0
+            int m_stride;                            // 0x8
+            hkVertexFormat::Element m_element;       // 0xc
+        };
+    };
+};
+
+typedef hkMeshVertexBuffer::LockedVertices::Buffer Buffer;
+
+extern const hkSimdFloat32 g_vectorfConstants_13_m128_f32_0;   // hkSimdReal_255
+
+hkBool32 hkMeshVertexBufferUtil_isBufferDataEqual(const Buffer& bufferA, const Buffer& bufferB, const hkSimdFloat32& threshold)
+{
+    const hkVertexFormat::Element& eleA = bufferA.m_element;
+    const hkVertexFormat::Element& eleB = bufferB.m_element;
+
+    if (eleA.m_dataType != eleB.m_dataType ||
+        eleA.m_numValues != eleB.m_numValues)
+    {
+        return hkFalse32;
+    }
+
+    const int numValues = eleA.m_numValues;
+    switch (eleA.m_dataType)
+    {
+        case hkVertexFormat::TYPE_FLOAT32:
+        {
+            const hkFloat32* va = (const hkFloat32*)(bufferA.m_start);
+            const hkFloat32* vb = (const hkFloat32*)(bufferB.m_start);
+            for (int j = 0; j < numValues; j++)
+            {
+                hkSimdReal vas; vas.load<1>(&va[j]);
+                hkSimdReal vbs; vbs.load<1>(&vb[j]);
+                hkSimdReal err; err.setAbs(vas - vbs);
+                if (err.isGreaterEqual(threshold))
+                {
+                    return hkFalse32;
+                }
+            }
+            break;
+        }
+        case hkVertexFormat::TYPE_ARGB32:
+        {
+            const hkUint32* va = (const hkUint32*)(bufferA.m_start);
+            const hkUint32* vb = (const hkUint32*)(bufferB.m_start);
+            hkInt32 intThreshold; (threshold * g_vectorfConstants_13_m128_f32_0).storeSaturateInt32(&intThreshold);
+
+            for (int j = 0; j < numValues; j++)
+            {
+                hkUint32 a = va[j];
+                hkUint32 b = vb[j];
+
+                if (a != b)
+                {
+                    if (threshold.isEqualZero())
+                    {
+                        return hkFalse32;
+                    }
+
+                    for (int i = 0; i < 4; i++)
+                    {
+                        hkInt32 diff = hkInt32(a & 0xff) - hkInt32(b & 0xff);
+                        const hkInt32 mask = diff >> 31;
+                        diff = (diff + mask) ^ mask;
+                        if (diff > intThreshold)
+                        {
+                            return hkFalse32;
+                        }
+                        a = a >> 8;
+                        b = b >> 8;
+                    }
+                }
+            }
+            break;
+        }
+        case hkVertexFormat::TYPE_INT32:
+        case hkVertexFormat::TYPE_UINT32:
+        case hkVertexFormat::TYPE_UINT8_DWORD:
+        {
+            const hkUint32* va = (const hkUint32*)(bufferA.m_start);
+            const hkUint32* vb = (const hkUint32*)(bufferB.m_start);
+            for (int j = 0; j < numValues; j++)
+            {
+                if (va[j] != vb[j])
+                {
+                    return hkFalse32;
+                }
+            }
+            break;
+        }
+        case hkVertexFormat::TYPE_INT8:
+        case hkVertexFormat::TYPE_UINT8:
+        {
+            const hkUint8* va = (const hkUint8*)(bufferA.m_start);
+            const hkUint8* vb = (const hkUint8*)(bufferB.m_start);
+            for (int j = 0; j < numValues; j++)
+            {
+                if (va[j] != vb[j])
+                {
+                    return hkFalse32;
+                }
+            }
+            break;
+        }
+        case hkVertexFormat::TYPE_INT16:
+        case hkVertexFormat::TYPE_UINT16:
+        {
+            const hkUint16* va = (const hkUint16*)(bufferA.m_start);
+            const hkUint16* vb = (const hkUint16*)(bufferB.m_start);
+            for (int j = 0; j < numValues; j++)
+            {
+                if (va[j] != vb[j])
+                {
+                    return hkFalse32;
+                }
+            }
+            break;
+        }
+        case hkVertexFormat::TYPE_FLOAT16:
+        {
+            return hkFalse32;
+        }
+        default:
+        {
+            return hkFalse32;
+        }
+    }
+
+    return 1;
+}
+}   // namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_hkSimdFloat32
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x142002f90
 namespace ns_hkMeshVertexBufferUtil_isBufferNormalDataEqual {
@@ -1480,7 +1662,7 @@ unsigned int hkMeshVertexBufferUtil::isBufferNormalDataEqual(
 }   // namespace ns_hkMeshVertexBufferUtil_isBufferNormalDataEqual
 
 // @f4 0x142003020
-namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_hkMeshVertexBufferUtil_2 {
+namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_int {
 class hkVertexFormat
 {
 public:
@@ -1623,18 +1805,18 @@ hkBool32 hkMeshVertexBufferUtil::isBufferDataEqual(const Buffer* buffersA, const
     }
     return true;
 }
-}   // namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_hkMeshVertexBufferUtil_2
+}   // namespace ns_hkMeshVertexBufferUtil_isBufferDataEqual_int
 
 // @f4 0x1420031f0
 namespace ns_hkMeshVertexBufferUtil_bufferIsSkinnable {
 // src: PC_PDB_2019 0x1420031f0
-extern "C" void hkVertexFormat_ctor_void(void* self);
+extern "C" void hkVertexFormat_ctor_hkMeshVertexBuffer(void* self);
 extern "C" int hkVertexFormat_findElementIndex(void* self, int usage, int start);
 struct Buffer { void* vtable; };
 bool hkMeshVertexBufferUtil_bufferIsSkinnable(Buffer* self)
 {
     uint8_t fmt[0x110];
-    hkVertexFormat_ctor_void(fmt);
+    hkVertexFormat_ctor_hkMeshVertexBuffer(fmt);
     void** vt = *(void***)(void*)self;
     ((void(__cdecl*)(void*, void*))vt[6])(self, fmt);
     if (hkVertexFormat_findElementIndex(fmt, 1, 0) >= 0) goto yes;
@@ -1663,13 +1845,13 @@ struct State {
     uint8_t data[0x110];
 };
 
-void hkVertexFormat_ctor_void(State* state);
+void hkVertexFormat_ctor_hkMeshVertexBuffer(State* state);
 int hkVertexFormat_findElementIndex(State* state, int index, int unused);
 
 bool hkMeshVertexBufferUtil_bufferHasWeights(Object* object)
 {
     State state;
-    hkVertexFormat_ctor_void(&state);
+    hkVertexFormat_ctor_hkMeshVertexBuffer(&state);
     object->unk30(&state);
     int a = hkVertexFormat_findElementIndex(&state, 7, 0);
     int b = hkVertexFormat_findElementIndex(&state, 6, 0);
@@ -1824,8 +2006,8 @@ namespace ns_hkMeshVertexBufferUtil_cloneBuffer {
 typedef uint64_t (*Callback1R)(uint64_t);
 typedef void (*Callback2V)(uint64_t, uint64_t);
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
-extern void hkVertexFormat_ctor_void(uint64_t);
-extern void hkMeshVertexBufferUtil_convert_hkMeshVertexBuffer_hkMeshVertexBuffer(uint64_t, uint64_t);
+extern void hkVertexFormat_ctor_hkMeshVertexBuffer(uint64_t);
+extern void hkMeshVertexBufferUtil_convert(uint64_t, uint64_t);
 
 uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *argument1,int64_t *argument2)
 {
@@ -1833,11 +2015,11 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *argument1,int64_t *argument
   uint64_t value2;
   uint8_t buffer118 [272];
 
-  hkVertexFormat_ctor_void((uint64_t)(buffer118));
+  hkVertexFormat_ctor_hkMeshVertexBuffer((uint64_t)(buffer118));
   ((Callback2V)(*(uint64_t *)(*argument2 + 0x30)))((uint64_t)(argument2), (uint64_t)(buffer118));
   value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*argument2 + 0x38)))((uint64_t)(argument2)));
   value2 = ((Callback3R)(*(uint64_t *)(*argument1 + 0x50)))((uint64_t)(argument1), (uint64_t)(buffer118), (uint64_t)(value1));
-  hkMeshVertexBufferUtil_convert_hkMeshVertexBuffer_hkMeshVertexBuffer((uint64_t)(argument2), (uint64_t)(value2));
+  hkMeshVertexBufferUtil_convert((uint64_t)(argument2), (uint64_t)(value2));
   return value2;
 }
 }   // namespace ns_hkMeshVertexBufferUtil_cloneBuffer
@@ -2029,7 +2211,7 @@ void ConvertVertex(const VertexBuf* src, VertexBuf* dst, int count) {
 // @f4 0x1420037d0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 namespace ns_hkMeshVertexBufferUtil_convertUint8DwordToArgb32 {
-// hkMeshVertexBufferUtil_convertUint8DwordToArgb32_hkMeshVertexBufferUtil: hkMeshVertexBufferUtil_convertUint8DwordToArgb32  // src: Havok 2014.1.0 SDK, hkGeometryUtilities.lib
+// hkMeshVertexBufferUtil_convertUint8DwordToArgb32: hkMeshVertexBufferUtil_convertUint8DwordToArgb32  // src: Havok 2014.1.0 SDK, hkGeometryUtilities.lib
 // (hkMeshVertexBufferUtil.obj; its symbol and variable records). File-static in the original unit; the shared map does
 // not name it, so it goes under its placeholder with external linkage.
 // Written after the Havok 2014.1.0 SDK (Common/GeometryUtilities/Mesh/hkMeshVertexBuffer.h).
@@ -2081,7 +2263,7 @@ public:
 
 // src: Havok 2014.1.0 SDK, hkGeometryUtilities.lib (hkMeshVertexBufferUtil.obj): hkMeshVertexBufferUtil.cpp is not
 // shipped; the body follows its debug build (statement order, calls and variable names)
-void hkMeshVertexBufferUtil_convertUint8DwordToArgb32_hkMeshVertexBufferUtil( const hkMeshVertexBuffer::LockedVertices::Buffer& srcBuffer, const hkMeshVertexBuffer::LockedVertices::Buffer& dstBuffer, int numVertices )
+void hkMeshVertexBufferUtil_convertUint8DwordToArgb32( const hkMeshVertexBuffer::LockedVertices::Buffer& srcBuffer, const hkMeshVertexBuffer::LockedVertices::Buffer& dstBuffer, int numVertices )
 {
 	const hkVertexFormat::Element& srcElement = srcBuffer.m_element;
 	const hkVertexFormat::Element& dstElement = dstBuffer.m_element;
@@ -2510,3 +2692,1024 @@ void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* d
     } while (--row != 0);
 }
 }   // namespace ns_hkMeshVertexBufferUtil_convertUint8ToUint16
+
+// @f4 0x142003ee0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkMeshVertexBufferUtil_convertFloat32ToUint8 {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: Havok 2014.1.0 SDK, Common/GeometryUtilities/Mesh/hkMeshVertexBuffer.h (the members this file uses); private
+// stand-ins until include/ has the types
+struct hkVertexFormat
+{
+	enum ComponentType
+	{
+		TYPE_NONE = 0,
+		TYPE_INT8,
+		TYPE_UINT8,
+		TYPE_INT16,
+		TYPE_UINT16,
+		TYPE_INT32,
+		TYPE_UINT32,
+		TYPE_UINT8_DWORD,
+		TYPE_ARGB32,
+		TYPE_FLOAT16,
+		TYPE_FLOAT32,
+		TYPE_VECTOR4,
+		TYPE_LAST
+	};
+
+	enum ComponentUsage
+	{
+		USAGE_NONE = 0,
+		USAGE_POSITION,
+		USAGE_NORMAL,
+		USAGE_COLOR,
+		USAGE_TANGENT,
+		USAGE_BINORMAL,
+		USAGE_BLEND_MATRIX_INDEX,
+		USAGE_BLEND_WEIGHTS,
+		USAGE_BLEND_WEIGHTS_LAST_IMPLIED,
+		USAGE_TEX_COORD,
+		USAGE_POINT_SIZE,
+		USAGE_USER,
+		USAGE_LAST
+	};
+
+	enum HintFlags
+	{
+		FLAG_READ = 1,
+		FLAG_WRITE = 2,
+		FLAG_DYNAMIC = 4,
+		FLAG_NOT_SHARED = 8
+	};
+
+	struct Element
+	{
+		hkEnum<ComponentType, hkUint8> m_dataType;
+		hkUint8 m_numValues;
+		hkEnum<ComponentUsage, hkUint8> m_usage;
+		hkUint8 m_subUsage;
+		hkFlags<HintFlags, hkUint8> m_flags;
+		hkUint8 m_pad[3];
+	};
+};
+
+class hkMeshVertexBuffer
+{
+public:
+	struct LockedVertices
+	{
+		struct Buffer
+		{
+			void* m_start;
+			int m_stride;
+			struct hkVertexFormat::Element m_element;
+		};
+	};
+};
+
+// src: Havok 2013.2.0 SDK, hkMeshVertexBufferUtil.cpp
+// src: PDB 1.10.155 0x142003ee0 (the function's name and its parameters)
+void hkMeshVertexBufferUtil_convertFloat32ToUint8(const hkMeshVertexBuffer::LockedVertices::Buffer& srcBuffer, const hkMeshVertexBuffer::LockedVertices::Buffer& dstBuffer, int numVertices)
+{
+	const hkVertexFormat::Element& srcElement = srcBuffer.m_element;
+	const hkVertexFormat::Element& dstElement = dstBuffer.m_element;
+
+	const int srcStride = srcBuffer.m_stride;
+	const int dstStride = dstBuffer.m_stride;
+
+	const hkUint8* srcV = (const hkUint8*)srcBuffer.m_start;
+	hkUint8* dstV = (hkUint8*)dstBuffer.m_start;
+
+	if (srcElement.m_numValues == dstElement.m_numValues)
+	{
+		const int numValues = srcElement.m_numValues;
+		for (int i = 0; i < numVertices; i++, dstV += dstStride, srcV += srcStride)
+		{
+			const hkFloat32* src = (const hkFloat32*)srcV;
+			for (int j = 0; j < numValues; j++)
+			{
+				hkSimdReal v;
+				v.load<1>(&src[j]);
+				v.mul(hkSimdReal::getConstant<HK_QUADREAL_255>());
+				hkInt32 dstI32;
+				v.storeSaturateInt32(&dstI32);
+				dstV[j] = hkUint8(dstI32);
+			}
+		}
+		return;
+	}
+
+	if (srcElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS && dstElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS_LAST_IMPLIED)
+	{
+		if (srcElement.m_numValues != dstElement.m_numValues - 1)
+		{
+			return;
+		}
+		const int numValues = dstElement.m_numValues;
+		for (int i = 0; i < numVertices; i++, dstV += dstStride, srcV += srcStride)
+		{
+			const hkFloat32* src = (const hkFloat32*)srcV;
+			for (int j = 0; j < numValues; j++)
+			{
+				hkSimdReal v;
+				v.load<1>(&src[j]);
+				v.mul(hkSimdReal::getConstant<HK_QUADREAL_255>());
+				hkInt32 dstI32;
+				v.storeSaturateInt32(&dstI32);
+				dstV[j] = hkUint8(dstI32);
+			}
+		}
+		return;
+	}
+
+	if (srcElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS_LAST_IMPLIED || dstElement.m_usage == hkVertexFormat::USAGE_BLEND_WEIGHTS)
+	{
+		if (dstElement.m_numValues != srcElement.m_numValues - 1)
+		{
+			return;
+		}
+		const int numValues = dstElement.m_numValues;
+		for (int i = 0; i < numVertices; i++, dstV += dstStride, srcV += srcStride)
+		{
+			hkSimdReal sum;
+			sum.setZero();
+			const hkFloat32* src = (const hkFloat32*)srcV;
+			hkInt32 dstI32;
+			for (int j = 0; j < numValues; j++)
+			{
+				hkSimdReal v;
+				v.load<1>(&src[j]);
+				v.mul(hkSimdReal::getConstant<HK_QUADREAL_255>());
+				sum.add(v);
+				v.storeSaturateInt32(&dstI32);
+				dstV[j] = hkUint8(dstI32);
+			}
+			(hkSimdReal::getConstant<HK_QUADREAL_255>() - sum).storeSaturateInt32(&dstI32);
+			dstV[numValues] = hkUint8(dstI32);
+		}
+		return;
+	}
+}
+}   // namespace ns_hkMeshVertexBufferUtil_convertFloat32ToUint8
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x142004090
+namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8 {
+struct hkVertexFormatElement
+{
+    uint8_t m_dataType;
+    uint8_t m_numValues;
+    uint8_t m_usage;
+    uint8_t m_subUsage;
+};
+
+struct hkMeshVertexBufferUtilBuffer
+{
+    void* m_start;
+    int32_t m_stride;
+    hkVertexFormatElement m_element;
+};
+
+// src: PC_PDB_2019 0x142004090
+void hkMeshVertexBufferUtil_convertInt16ToUint8(const hkMeshVertexBufferUtilBuffer& srcBuffer, const hkMeshVertexBufferUtilBuffer& dstBuffer, int numVertices)
+{
+    const int srcStride = srcBuffer.m_stride;
+    const int dstStride = dstBuffer.m_stride;
+    const char* src = static_cast<const char*>(srcBuffer.m_start);
+    char* dst = static_cast<char*>(dstBuffer.m_start);
+
+    if (srcBuffer.m_element.m_numValues != dstBuffer.m_element.m_numValues)
+    {
+        return;
+    }
+    const int numValues = srcBuffer.m_element.m_numValues;
+
+    for (int i = 0; i < numVertices; i++)
+    {
+        const int16_t* srcValues = reinterpret_cast<const int16_t*>(src);
+        uint8_t* dstValues = reinterpret_cast<uint8_t*>(dst);
+        for (int j = 0; j < numValues; j++)
+        {
+            dstValues[j] = static_cast<uint8_t>(srcValues[j]);
+        }
+        dst += dstStride;
+        src += srcStride;
+    }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_convertInt16ToUint8
+
+// @f4 0x142004100
+namespace ns_hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats {
+struct FloatBuffer
+{
+    float* data;
+    int32_t stride;
+    uint8_t channelType;
+    uint8_t componentCount;
+};
+
+// src: PC_PDB_2019 0x142004100
+void hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats(FloatBuffer* srcBuffer, FloatBuffer* dstBuffer, int32_t numVertices)
+{
+    int32_t srcCount = srcBuffer->componentCount;
+    int32_t dstCount = dstBuffer->componentCount;
+    if (srcCount > dstCount)
+        return;
+    if (srcBuffer->channelType != 0xa || dstBuffer->channelType != 0xa)
+        return;
+
+    float* srcData = srcBuffer->data;
+    float* dstData = dstBuffer->data;
+    int32_t srcStep = (int32_t)((size_t)srcBuffer->stride / 4);
+    int32_t dstStep = (int32_t)((size_t)dstBuffer->stride / 4);
+    int64_t srcComponents = srcCount;
+    int64_t dstComponents = dstCount;
+
+    for (int32_t vertex = 0; vertex < numVertices; ++vertex)
+    {
+        for (int64_t component = 0; component < srcComponents; ++component)
+            dstData[component] = srcData[component];
+        for (int64_t component = srcComponents; component < dstComponents; ++component)
+            dstData[component] = 0.0f;
+        srcData += srcStep;
+        dstData += dstStep;
+    }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_convertFloat323FloatsToFloat324Floats
+
+// @f4 0x142004230
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hkMeshVertexBufferUtil_convertFloat32ToVector4 {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+// src: Havok 2014.1.0 SDK, Common/GeometryUtilities/Mesh/hkMeshVertexBuffer.h (the members this file uses); private
+// stand-ins until include/ has the types
+struct hkVertexFormat
+{
+	enum ComponentType
+	{
+		TYPE_NONE = 0,
+		TYPE_INT8,
+		TYPE_UINT8,
+		TYPE_INT16,
+		TYPE_UINT16,
+		TYPE_INT32,
+		TYPE_UINT32,
+		TYPE_UINT8_DWORD,
+		TYPE_ARGB32,
+		TYPE_FLOAT16,
+		TYPE_FLOAT32,
+		TYPE_VECTOR4,
+		TYPE_LAST
+	};
+
+	enum ComponentUsage
+	{
+		USAGE_NONE = 0,
+		USAGE_POSITION,
+		USAGE_NORMAL,
+		USAGE_COLOR,
+		USAGE_TANGENT,
+		USAGE_BINORMAL,
+		USAGE_BLEND_MATRIX_INDEX,
+		USAGE_BLEND_WEIGHTS,
+		USAGE_BLEND_WEIGHTS_LAST_IMPLIED,
+		USAGE_TEX_COORD,
+		USAGE_POINT_SIZE,
+		USAGE_USER,
+		USAGE_LAST
+	};
+
+	enum HintFlags
+	{
+		FLAG_READ = 1,
+		FLAG_WRITE = 2,
+		FLAG_DYNAMIC = 4,
+		FLAG_NOT_SHARED = 8
+	};
+
+	struct Element
+	{
+		hkEnum<ComponentType, hkUint8> m_dataType;
+		hkUint8 m_numValues;
+		hkEnum<ComponentUsage, hkUint8> m_usage;
+		hkUint8 m_subUsage;
+		hkFlags<HintFlags, hkUint8> m_flags;
+		hkUint8 m_pad[3];
+	};
+};
+
+class hkMeshVertexBuffer
+{
+public:
+	struct LockedVertices
+	{
+		struct Buffer
+		{
+			void* m_start;
+			int m_stride;
+			struct hkVertexFormat::Element m_element;
+		};
+	};
+};
+
+// src: Havok 2013.2.0 SDK, hkMeshVertexBufferUtil.cpp
+// src: PDB 1.10.155 0x142004230 (the function's name and its parameters)
+void hkMeshVertexBufferUtil_convertFloat32ToVector4(const hkMeshVertexBuffer::LockedVertices::Buffer& srcBuffer, const hkMeshVertexBuffer::LockedVertices::Buffer& dstBuffer, int numVertices)
+{
+	const hkVertexFormat::Element& srcElement = srcBuffer.m_element;
+	const hkVertexFormat::Element& dstElement = dstBuffer.m_element;
+
+	if (srcElement.m_numValues != 3 ||
+		dstElement.m_numValues != 1 ||
+		srcElement.m_dataType != hkVertexFormat::TYPE_FLOAT32 ||
+		dstElement.m_dataType != hkVertexFormat::TYPE_VECTOR4)
+	{
+		return;
+	}
+
+	hkFloat32* dstV = (hkFloat32*)dstBuffer.m_start;
+	const hkFloat32* srcV = (const hkFloat32*)srcBuffer.m_start;
+
+	const int srcStride = srcBuffer.m_stride / sizeof(hkFloat32);
+	const int dstStride = dstBuffer.m_stride / sizeof(hkFloat32);
+
+	for (int i = 0; i < numVertices; i++)
+	{
+		dstV[0] = srcV[0];
+		dstV[1] = srcV[1];
+		dstV[2] = srcV[2];
+		dstV[3] = 0;
+
+		srcV += srcStride;
+		dstV += dstStride;
+	}
+}
+}   // namespace ns_hkMeshVertexBufferUtil_convertFloat32ToVector4
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x142004380
+namespace ns_hkMeshVertexBufferUtil_convertVector4ToFloat32Floats {
+// src: PC_PDB_2019 0x142004380
+
+struct VertexDesc {
+    void* data;
+    int32_t stride;
+    uint8_t dataType;
+    uint8_t subType;
+};
+
+void target(const VertexDesc* src, VertexDesc* dst, int numElems, int numVerts) {
+    if (src->subType != 1 || dst->subType != numElems || src->dataType != 11 || dst->dataType != 10) {
+        return;
+    }
+    const float* s = static_cast<const float*>(src->data);
+    float* d = static_cast<float*>(dst->data);
+    int srcStride = src->stride / sizeof(float);
+    int dstStride = dst->stride / sizeof(float);
+    for (int v = 0; v < numVerts; ++v) {
+        for (int i = 0; i < numElems; ++i) {
+            d[i] = s[i];
+        }
+        s += srcStride;
+        d += dstStride;
+    }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_convertVector4ToFloat32Floats
+
+// @f4 0x1420044a0
+namespace ns_hkMeshVertexBufferUtil_convertFloat32ToArgb32 {
+// src: PC_PDB_2019 0x1420044a0
+
+// src: Havok (hkVertexFormat)
+struct hkVertexFormat
+{
+    enum ComponentType
+    {
+        TYPE_ARGB32 = 8,
+        TYPE_FLOAT32 = 10,
+    };
+
+    struct Element
+    {
+        uint8_t m_dataType;     // 00 (hkEnum<ComponentType, hkUint8>)
+        uint8_t m_numValues;    // 01
+    };
+};
+
+// src: Havok (hkMeshVertexBuffer)
+class hkMeshVertexBuffer
+{
+public:
+    struct LockedVertices
+    {
+        struct Buffer
+        {
+            void* m_start;                      // 00
+            int m_stride;                       // 08
+            hkVertexFormat::Element m_element;  // 0c
+        };
+    };
+};
+
+extern const __m128 xmm_4b0000004b0000004b0000004b000000;   // 8388608.0f in each lane (float to int bits)
+extern __m128 g_vectorfConstants_13_m128_f32_0;         // 255.0f in each lane
+
+void hkMeshVertexBufferUtil_convertFloat32ToArgb32(const hkMeshVertexBuffer::LockedVertices::Buffer& srcBuffer,
+    const hkMeshVertexBuffer::LockedVertices::Buffer& dstBuffer, int numVertices)
+{
+    if (srcBuffer.m_element.m_numValues != 4 || dstBuffer.m_element.m_numValues != 1 ||
+        srcBuffer.m_element.m_dataType != hkVertexFormat::TYPE_FLOAT32 ||
+        dstBuffer.m_element.m_dataType != hkVertexFormat::TYPE_ARGB32) {
+        return;
+    }
+
+    uint32_t* dst = (uint32_t*)dstBuffer.m_start;
+    const float* src = (const float*)srcBuffer.m_start;
+    const int srcStride = srcBuffer.m_stride / sizeof(float);
+    const int dstStride = dstBuffer.m_stride / sizeof(uint32_t);
+
+    const __m128 zero = _mm_setzero_ps();
+    const __m128 magic = xmm_4b0000004b0000004b0000004b000000;
+    const __m128 scale = g_vectorfConstants_13_m128_f32_0;
+
+    for (int i = 0; i < numVertices; i++) {
+        __m128 v = _mm_loadu_ps(src);
+        v = _mm_mul_ps(v, scale);
+        v = _mm_max_ps(zero, v);
+        v = _mm_min_ps(scale, v);
+        v = _mm_add_ps(v, magic);
+
+        const __m128i iv = _mm_castps_si128(v);
+        const int r = _mm_cvtsi128_si32(iv);
+        const int g = _mm_cvtsi128_si32(_mm_shuffle_epi32(iv, 0x55));
+        const int b = _mm_cvtsi128_si32(_mm_shuffle_epi32(iv, 0xaa));
+        const int a = _mm_cvtsi128_si32(_mm_shuffle_epi32(iv, 0xff));
+
+        *dst = (((((a << 8) | (b & 0xff)) << 8) | (g & 0xff)) << 8) | (r & 0xff);
+
+        src += srcStride;
+        dst += dstStride;
+    }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_convertFloat32ToArgb32
+
+// @f4 0x142004580
+namespace ns_hkMeshVertexBufferUtil_interpolateCopy {
+struct VertexElement
+{
+    unsigned char m_type;
+    unsigned char m_numValues;
+};
+
+struct hkVector4
+{
+    __m128 m_quad;
+};
+
+extern const unsigned char hkVertexFormat_s_dataTypeToSize[];
+extern const __m128 g_vectorfConstants_18_m128_f32_0;    // g_vectorConstants[HK_QUADREAL_INV_2]
+void hkString_memCpy(void* dst, const void* src, int numBytes);
+
+// src: PC_PDB_2019 0x142004580
+void hkMeshVertexBufferUtil_interpolateCopy(const VertexElement* element, const char* a, const char* b,
+                                            const hkVector4& interp, char* dst)
+{
+    int elementSize;
+    if (element->m_type == 8)
+        elementSize = 4;
+    else
+        elementSize = hkVertexFormat_s_dataTypeToSize[element->m_type] * element->m_numValues;
+    __m128 t = interp.m_quad;
+    int aligned = (elementSize + 3) & ~3;
+    if (_mm_ucomilt_ss(t, g_vectorfConstants_18_m128_f32_0)) {
+        const int* src = (const int*)a;
+        int* out = (int*)dst;
+        for (int i = 0; i < aligned / 4; i++)
+            *out++ = *src++;
+    } else {
+        hkString_memCpy(dst, b, aligned / 4);
+    }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_interpolateCopy
+
+// @f4 0x142004610
+namespace ns_hkMeshVertexBufferUtil_interpolate {
+struct VertexElement
+{
+    uint8_t m_dataType;
+    uint8_t m_numValues;
+};
+
+enum
+{
+    TYPE_ARGB32 = 8,
+    TYPE_FLOAT32 = 10,
+    TYPE_VECTOR4 = 11
+};
+
+extern const __m128 xmm_4b0000004b0000004b0000004b000000;
+
+// hkMeshVertexBufferUtil_interpolateCopy (the map binds it with the 1.10.155 struct hkVector4 parameter)
+void hkMeshVertexBufferUtil_interpolateCopy_2(const VertexElement* element, const char* aIn, const char* bIn, const hkVector4& interp, char* dstIn);
+
+// src: PC_PDB_2019 0x142004610
+void hkMeshVertexBufferUtil_interpolate(const VertexElement* element, const char* aIn, const char* bIn,
+                                        const hkVector4& interp, char* dstIn)
+{
+    const int numValues = element->m_numValues;
+    switch (element->m_dataType)
+    {
+        case TYPE_ARGB32:
+        {
+            const __m128 magic = xmm_4b0000004b0000004b0000004b000000;
+            const uint32_t* a = (const uint32_t*)aIn;
+            const uint32_t* b = (const uint32_t*)bIn;
+            uint32_t* dst = (uint32_t*)dstIn;
+            for (int i = 0; i < numValues; i++)
+            {
+                const uint32_t va = a[i];
+                const uint32_t vb = b[i];
+                const __m128 fa = _mm_cvtepi32_ps(_mm_setr_epi32(va >> 24, (va >> 16) & 0xff, (va >> 8) & 0xff, va & 0xff));
+                const __m128 fb = _mm_cvtepi32_ps(_mm_setr_epi32(vb >> 24, (vb >> 16) & 0xff, (vb >> 8) & 0xff, vb & 0xff));
+                const __m128 r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(fb, fa), interp.m_quad), fa), magic);
+                const __m128i ri = _mm_castps_si128(r);
+                const uint32_t x = _mm_cvtsi128_si32(ri);
+                const uint32_t y = _mm_cvtsi128_si32(_mm_shuffle_epi32(ri, 0x55));
+                const uint32_t z = _mm_cvtsi128_si32(_mm_shuffle_epi32(ri, 0xaa));
+                const uint32_t w = _mm_cvtsi128_si32(_mm_shuffle_epi32(ri, 0xff));
+                dst[i] = (x << 24) | ((y & 0xff) << 16) | ((z & 0xff) << 8) | (w & 0xff);
+            }
+            break;
+        }
+        case TYPE_FLOAT32:
+        {
+            for (int i = 0; i < numValues; i++)
+            {
+                const __m128 fa = _mm_set1_ps(*(const float*)aIn);
+                const __m128 fb = _mm_set1_ps(*(const float*)bIn);
+                _mm_store_ss((float*)dstIn, _mm_add_ps(_mm_mul_ps(_mm_sub_ps(fb, fa), interp.m_quad), fa));
+                aIn += sizeof(float);
+                bIn += sizeof(float);
+                dstIn += sizeof(float);
+            }
+            break;
+        }
+        case TYPE_VECTOR4:
+        {
+            for (int i = 0; i < numValues; i++)
+            {
+                hkVector4 a;
+                a.load<4, HK_IO_NATIVE_ALIGNED>((const hkFloat32*)aIn);
+                hkVector4 b;
+                b.load<4, HK_IO_NATIVE_ALIGNED>((const hkFloat32*)bIn);
+                hkVector4 d;
+                d.setSub(b, a);
+                d.mul(interp);
+                d.add(a);
+                d.store<4, HK_IO_NATIVE_ALIGNED>((hkFloat32*)dstIn);
+                aIn += sizeof(hkVector4);
+                bIn += sizeof(hkVector4);
+                dstIn += sizeof(hkVector4);
+            }
+            break;
+        }
+        default:
+            hkMeshVertexBufferUtil_interpolateCopy_2(element, aIn, bIn, interp, dstIn);
+            break;
+    }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_interpolate
+
+// @f4 0x142004820
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hkMeshVertexBufferUtil_interpolateNormalize {
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define g_vectorfConstants g_vectorfConstants_2
+class hkVertexFormat {
+public:
+  struct Element {
+    unsigned char m_dataType, m_numValues, m_usage, m_subUsage, m_flags,
+        m_pad[3];
+  };
+};
+extern void hkMeshVertexBufferUtil_interpolate_2(const hkVertexFormat::Element &, const void *,
+                          const void *, const hkSimdFloat32 &, void *);
+extern const hkQuadReal xmm_4b0000004b0000004b0000004b000000;
+static inline hkVector4f unpackColor(unsigned value) {
+  hkIntVector v;
+  v.set(value & 255, (value >> 8) & 255, (value >> 16) & 255, value >> 24);
+  hkVector4f result;
+  v.convertS32ToF32(result);
+  return result;
+}
+static inline unsigned packColor(hkVector4f v, const hkQuadReal &bias) {
+  v.m_quad = _mm_add_ps(v.m_quad, bias);
+  hkIntVector bits;
+  bits.loadAsFloat32BitRepresentation(v);
+  return (bits.getComponent<3>() << 24) |
+         ((bits.getComponent<2>() & 255) << 16) |
+         ((bits.getComponent<1>() & 255) << 8) | (bits.getComponent<0>() & 255);
+}
+// src: PC_PDB_2019 0x142004820
+void hkMeshVertexBufferUtil_interpolateNormalize(
+    const hkVertexFormat::Element &element, const void *aIn, const void *bIn,
+    const hkSimdFloat32 &interp, void *dstIn) {
+  const int n = element.m_numValues;
+  const float *a = static_cast<const float *>(aIn),
+              *b = static_cast<const float *>(bIn);
+  float *dst = static_cast<float *>(dstIn);
+  switch (element.m_dataType) {
+  case 8: {
+    const unsigned *left = static_cast<const unsigned *>(aIn),
+                   *right = static_cast<const unsigned *>(bIn);
+    unsigned *out = static_cast<unsigned *>(dstIn);
+    const hkQuadReal bias = xmm_4b0000004b0000004b0000004b000000;
+    for (int i = 0; i < n; i++) {
+      hkVector4f v;
+      const unsigned leftValue = left[i], rightValue = right[i];
+      v.setInterpolate(unpackColor(leftValue), unpackColor(rightValue), interp);
+      hkIntVector packed;
+      packed.loadAsFloat32BitRepresentation(v);
+      hkSimdFloat32 len = v.lengthSquared<3>();
+      if (len.isGreater(hkSimdFloat32::fromFloat(1.0e-12f))) {
+        hkSimdFloat32 scale;
+        scale = len.sqrtInverse();
+        scale.mul(hkSimdFloat32::getConstant<HK_QUADREAL_255>());
+        hkVector4f normalized;
+        normalized.setMul(scale, v);
+        packed.loadAsFloat32BitRepresentation(normalized);
+      }
+      hkVector4f result;
+      packed.storeAsFloat32BitRepresentation(result);
+      result.setW(v);
+      out[i] = packColor(result, bias);
+    }
+    break;
+  }
+  case 10: {
+    hkVector4f va, vb, v;
+    switch (n) {
+    case 3: {
+      va.load<3, HK_IO_NATIVE_ALIGNED>(a);
+      vb.load<3, HK_IO_NATIVE_ALIGNED>(b);
+      v.setInterpolate(va, vb, interp);
+      v.normalize<3>();
+      v.store<3, HK_IO_NATIVE_ALIGNED>(dst);
+      return;
+    }
+    case 4: {
+      va.load<4, HK_IO_NATIVE_ALIGNED>(a);
+      vb.load<4, HK_IO_NATIVE_ALIGNED>(b);
+      v.setInterpolate(va, vb, interp);
+      v.normalize<4>();
+      v.store<4, HK_IO_NATIVE_ALIGNED>(dst);
+    }
+    }
+    hkMeshVertexBufferUtil_interpolate_2(element, aIn, bIn, interp, dstIn);
+    break;
+  }
+  default:
+    hkMeshVertexBufferUtil_interpolate_2(element, aIn, bIn, interp, dstIn);
+    break;
+  case 11:
+    for (int i = 0; i < n; i++) {
+      hkVector4f va, vb, v;
+      va.load<4, HK_IO_NATIVE_ALIGNED>(a + i * 4);
+      vb.load<4, HK_IO_NATIVE_ALIGNED>(b + i * 4);
+      v.setInterpolate(va, vb, interp);
+      v.normalizeIfNotZero<3>();
+      v.store<4, HK_IO_NATIVE_ALIGNED>(dst + i * 4);
+    }
+    break;
+  }
+}
+}   // namespace ns_hkMeshVertexBufferUtil_interpolateNormalize
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x142004c50
+namespace ns_hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer {
+// Havok's per-thread LIFO (stack) allocator, the first member of the memory router.  src: reasoned
+struct hkLifoAllocator {
+    void* vtable;      // src: reasoned
+    void* m_impl;      // src: reasoned
+    int m_slabSize;    // src: reasoned
+    char* m_cur;       // src: reasoned
+    char* m_end;       // src: reasoned
+
+    void* hkLifoAllocator_allocateFromNewSlab(int numBytes);  // slowBlockAlloc  src: reasoned
+
+    void* fastBlockAlloc(int numBytesIn) {
+        int numBytes = (numBytesIn + 127) & ~127;
+        void* result = m_cur;
+        char* nextPtr = m_cur + numBytes;
+        if (numBytes <= m_slabSize && nextPtr <= m_end) {
+            m_cur = nextPtr;
+            return result;
+        }
+        return hkLifoAllocator_allocateFromNewSlab(numBytes);
+    }
+};
+
+extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  src: reasoned
+
+void* hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer(int count)
+{
+    hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    return stack->fastBlockAlloc(count * 24);
+}
+}   // namespace ns_hkAllocateStack_hkMeshVertexBuffer_LockedVertices_Buffer
+
+// @f4 0x142004ca0
+namespace ns_hkDeallocateStack_hkMeshVertexBuffer_LockedVertices_Buffer {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
+class hkLifoAllocator {
+public:
+    virtual ~hkLifoAllocator();
+    void fastBlockFree(void* p, int numBytesIn) {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && (static_cast<char*>(p) + numBytes == m_cur) && (m_firstNonLifoEnd != p))
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+protected:
+    void slowBlockFree(void* p, int numBytes);
+public:
+    void* m_impl;              // 08
+    int m_slabSize;            // 10
+    void* m_cur;               // 18
+    void* m_end;               // 20
+    void* m_firstNonLifoEnd;   // 28
+};
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+    hkLifoAllocator m_stack;
+};
+template <class T>
+void hkDeallocateStack(T* ptr, int n) {
+    hkMemoryRouter::getInstance().stack().fastBlockFree(ptr, (n * static_cast<int>(sizeof(T)) + 127) & ~127);
+}
+class hkMeshVertexBuffer { public: struct LockedVertices { struct Buffer { void* m_start; int m_stride; int m_pad; uint64_t m_element; }; }; };
+
+// src: PC_PDB_2019 0x142004ca0
+template void hkDeallocateStack<hkMeshVertexBuffer::LockedVertices::Buffer>(hkMeshVertexBuffer::LockedVertices::Buffer* ptr, int n);
+}   // namespace ns_hkDeallocateStack_hkMeshVertexBuffer_LockedVertices_Buffer
+
+// @f4 0x142004d30
+namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer {
+// src: PDB 1.10.155
+
+struct Buf { uint64_t a; uint64_t b; uint64_t c; };
+
+template <class T>
+static __forceinline void hkSwapB(T& a, T& b) {
+    __declspec(align(16)) T t = b;
+    b = a;
+    a = t;
+}
+
+void quickSortRecursive(
+    Buf* pArr,
+    int d,
+    int h,
+    bool (*cmpLess)(const Buf&, const Buf&))
+{
+    int i, j;
+    __declspec(align(16)) Buf str;
+
+begin:
+    i = h;
+    j = d;
+    str = pArr[(d + h) >> 1];
+
+    do {
+        while (cmpLess(pArr[j], str)) j++;
+        while (cmpLess(str, pArr[i])) i--;
+
+        if (i >= j) {
+            if (i != j) {
+                Buf& a = pArr[i];
+                Buf& b = pArr[j];
+                __declspec(align(16)) Buf t = a;
+                a = b;
+                b = t;
+            }
+            i--;
+            j++;
+        }
+    } while (j <= i);
+
+    if (d < i) {
+        quickSortRecursive(pArr, d, i, cmpLess);
+    }
+    if (j < h) {
+        d = j;
+        goto begin;
+    }
+}
+}   // namespace ns_hkAlgorithm_quickSortRecursive_hkMeshVertexBuffer
+
+// @f4 0x142004f80
+namespace ns_hkLocalArray_hkMeshVertexBuffer_LockedVertices_Buffer_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter TLS slot
+class hkLifoAllocator {
+public:
+    virtual ~hkLifoAllocator();
+    void fastBlockFree(void* p, int numBytesIn) {
+        int numBytes = (numBytesIn + 15) & ~15;
+        if (numBytesIn <= m_slabSize && (static_cast<char*>(p) + numBytes == m_cur) && (m_firstNonLifoEnd != p))
+            m_cur = p;
+        else
+            slowBlockFree(p, numBytes);
+    }
+    void* fastBlockAlloc(int numBytesIn) {
+        int numBytes = (numBytesIn + 15) & ~15;
+        void* cur = m_cur;
+        void* next = static_cast<char*>(cur) + numBytes;
+        if (numBytes <= m_slabSize && next <= m_end) {
+            m_cur = next;
+            return cur;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+protected:
+    void slowBlockFree(void* p, int numBytes);
+    void* allocateFromNewSlab(int nbytes);
+public:
+    void* m_impl;              // 08
+    int m_slabSize;            // 10
+    void* m_cur;               // 18
+    void* m_end;               // 20
+    void* m_firstNonLifoEnd;   // 28
+};
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkLifoAllocator& stack() { return m_stack; }
+    hkLifoAllocator m_stack;
+};
+template <typename T>
+T* hkAllocateStack(int n, const char* what = 0) {
+    (void)what;
+    hkLifoAllocator& a = hkMemoryRouter::getInstance().stack();
+    return static_cast<T*>(a.fastBlockAlloc((n * static_cast<int>(sizeof(T)) + 127) & ~127));
+}
+template <class T>
+class hkArrayBase {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+template <class T>
+class hkLocalArray : public hkArrayBase<T> {
+public:
+    hkLocalArray(int capacity) : m_initialCapacity(capacity) {
+        this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+        m_localMemory = this->m_data;
+        this->m_capacityAndFlags = capacity | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+    T* m_localMemory;        // 10
+    int m_initialCapacity;   // 18
+};
+
+// src: PC_PDB_2019 0x142004f80
+class hkMeshVertexBuffer { public: struct LockedVertices { struct Buffer { void* m_start; int m_stride; int m_pad; uint64_t m_element; }; }; };
+template hkLocalArray<hkMeshVertexBuffer::LockedVertices::Buffer>::hkLocalArray(int capacity);
+}   // namespace ns_hkLocalArray_hkMeshVertexBuffer_LockedVertices_Buffer_ctor
+
+// @f4 0x142005010
+namespace ns_hkArray_dtor_hkMeshVertexBuffer {
+// src: PC_PDB_2019 0x1400653a0 (twin 0x142005010)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[3];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_dtor_hkMeshVertexBuffer
+
+// @f4 0x142005150
+namespace ns_hkVertexFormat_operator_ne {
+unsigned char hkVertexFormat_operator_eq();
+
+bool hkVertexFormat_operator_ne()
+{
+    return (hkVertexFormat_operator_eq() == 0);
+}
+}   // namespace ns_hkVertexFormat_operator_ne
+
+// @f4 0x142005180
+namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate {
+// src: PC_PDB_2019 0x142005180
+
+struct hkMemoryAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void blockFree(void* p, int32_t numBytes);
+};
+
+struct hkArrayBase {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
+    self->m_size = 0;
+    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
+        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+    }
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
+}
+}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate
+
+// @f4 0x142005240
+namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer {
+// src: PC_PDB_2019 0x1400653a0 (twin 0x142005240)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[3];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer
+
+// @f4 0x1420052b0
+namespace ns_hkMeshVertexBufferUtil_orderBuffers {
+bool hkMeshVertexBufferUtil_orderBuffers(const uint64_t* left, const uint64_t* right)
+{
+    return *left < *right;
+}
+}   // namespace ns_hkMeshVertexBufferUtil_orderBuffers

@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 
 // @f4 0x1401a33e0
-namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface {
+namespace ns_InventoryInterface_Handle_ctor_TESBoundObject {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
 public:
@@ -175,7 +175,7 @@ InventoryInterface::Handle::Handle(BSPointerHandle<TESObjectREFR, BSUntypedPoint
     }
     ConstructHandle(ahItemOwner, uiItemIndex);
 }
-}   // namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface
+}   // namespace ns_InventoryInterface_Handle_ctor_TESBoundObject
 
 // @f4 0x1401a3560
 namespace ns_InventoryInterface_Handle_ConstructHandle {
@@ -279,7 +279,7 @@ namespace InventoryInterface
 }
 
 extern BSCriticalSection AgentLock_cs;
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;   // BGSInventoryInterface::pinstanceS
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // BGSInventoryInterface::pinstanceS
 extern unsigned int InventoryInterface_Handle_uiNextHandleID;             // the next handle id
 
 // src: PC_PDB_2019 0x1401a3560
@@ -288,7 +288,7 @@ void InventoryInterface::Handle::ConstructHandle(BSPointerHandle<TESObjectREFR> 
 	uiID = 0xFFFFFFFF;
 	if (auiInventoryIndex < 0xFFFFFFFF) {
 		BSAutoLock<BSCriticalSection> kLocker(AgentLock_cs);
-		BGSInventoryInterface* pInterface = BSTSingletonSDMBase_pinstanceS_49;
+		BGSInventoryInterface* pInterface = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 		BSPointerHandle<TESObjectREFR> hOwner(ahItemOwner);
 		unsigned int uiFoundID = 0xFFFFFFFF;
 		BSTArray<BGSInventoryInterface::Agent>::iterator pIter = pInterface->AgentsA.begin();
@@ -305,7 +305,7 @@ void InventoryInterface::Handle::ConstructHandle(BSPointerHandle<TESObjectREFR> 
 		} else {
 			unsigned int uiNewID = InventoryInterface_Handle_uiNextHandleID++;
 			uiID = uiNewID;
-			BSTSingletonSDMBase_pinstanceS_49->AgentsA.Add(uiNewID, ahItemOwner, auiInventoryIndex);
+			BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->AgentsA.Add(uiNewID, ahItemOwner, auiInventoryIndex);
 		}
 	}
 }

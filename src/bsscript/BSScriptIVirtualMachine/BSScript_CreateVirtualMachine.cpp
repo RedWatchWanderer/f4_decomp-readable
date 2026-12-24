@@ -3,13 +3,13 @@
 #include <intrin.h>
 
 enum MEM_CONTEXT { MEM_CONTEXT_SCRIPT = 0x12 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 class AutoMemContext {
 public:
-  AutoMemContext(MEM_CONTEXT context, bool, const char *, int) : iOldMemContext(etMemContextS_2) {
-    etMemContextS_2 = context;
+  AutoMemContext(MEM_CONTEXT context, bool, const char *, int) : iOldMemContext(etMemContextS) {
+    etMemContextS = context;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
 private:
   MEM_CONTEXT iOldMemContext;

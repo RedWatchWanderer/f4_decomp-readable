@@ -97,30 +97,30 @@ void CryptLibrary_Hasher_224_dtor_Wrapper::CryptLibrary_Hasher_224_dtor()
 
 // @f4 0x1425e6dd0
 namespace ns_CryptLibrary_Hasher_256_AddData {
-void sha256_process_2(void*);
+void sha256_process(void*);
 
 void CryptLibrary_Hasher_256_AddData(void* apArg1)
 {
-    sha256_process_2(*(void**)apArg1);
+    sha256_process(*(void**)apArg1);
 }
 }   // namespace ns_CryptLibrary_Hasher_256_AddData
 
 // @f4 0x1425e6de0
 namespace ns_CryptLibrary_Hasher_160_AddData {
-void sha1_process_2(void*);
+void sha1_process(void*);
 
 void CryptLibrary_Hasher_160_AddData(void* apArg1)
 {
-    sha1_process_2(*(void**)apArg1);
+    sha1_process(*(void**)apArg1);
 }
 }   // namespace ns_CryptLibrary_Hasher_160_AddData
 
 // @f4 0x1425e6df0
 namespace ns_CryptLibrary_Hasher_224_AddData {
-void sha256_process_2(void*);
+void sha256_process(void*);
 
 void CryptLibrary_Hasher_224_AddData(void* apArg1)
 {
-    sha256_process_2(*(void**)apArg1);
+    sha256_process(*(void**)apArg1);
 }
 }   // namespace ns_CryptLibrary_Hasher_224_AddData

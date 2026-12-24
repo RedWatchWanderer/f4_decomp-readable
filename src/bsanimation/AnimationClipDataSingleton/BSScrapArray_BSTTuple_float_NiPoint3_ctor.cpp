@@ -12,7 +12,7 @@ struct PointerListB {
 };
 void BSTArrayBase_ctor(BSTArrayBase*);
 
-PointerListB* BSScrapArray_BSTTuple_float_NiPoint3_ctor_void(PointerListB* self)
+PointerListB* BSScrapArray_BSTTuple_float_NiPoint3_ctor_AnimationClipDataSingleton(PointerListB* self)
 {
     self->unk00 = 0;
     self->allocator.data = 0;

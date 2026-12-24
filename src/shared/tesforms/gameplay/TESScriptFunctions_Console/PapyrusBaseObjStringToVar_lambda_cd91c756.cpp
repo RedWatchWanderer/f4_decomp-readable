@@ -46,7 +46,7 @@ public:
     void PrintLine(const char* apFormat, ...);
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54; // src: PC_PDB_2019 ConsoleLog* pinstanceS
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog; // src: PC_PDB_2019 ConsoleLog* pinstanceS
 
 // src: PC_PDB_2019 0x14042e5f0
 class FixedLengthMemoryManagementPol;
@@ -99,7 +99,7 @@ namespace
         {
             const BSFixedString& funcName = spFunction->GetName();
             const char* pFuncName = funcName.QString();
-            BSTSingletonSDMBase_pinstanceS_54->PrintLine("Function %s parameter %u failed conversion - %s",
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Function %s parameter %u failed conversion - %s",
                 pFuncName, uiParamIndex + 1, apMessage);
         }
     };

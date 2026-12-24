@@ -105,14 +105,14 @@ bool BSPointerHandleManagerInterface<T,Manager>::GetSmartPointer(BSPointerHandle
 class HandleManager;
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> ReferenceHandles;
 extern TESForm* TESForm_GetFormByNumericID(unsigned);
-extern const char string_776[]; // Missing bound object warning.
-extern const char string_777[]; // Invalid reference type warning.
+extern const char str_Bound_object_08X_no_longer_exists_Refere[]; // Missing bound object warning.
+extern const char str_Invalid_created_reference_type_u_for_for[]; // Invalid reference type warning.
 extern void SaveGameWarning(const char*, ...);
 class BGSSaveLoadGame {
 public:
     void ClearForm(TESForm*);
 };
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern void TESForm_SetInGameFormFlags(TESForm*, unsigned short, bool);
 struct ReferenceInitialData {
     unsigned locationID;
@@ -131,14 +131,14 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
     TESForm* form = apPreExistingForm ? apPreExistingForm : TESForm_GetFormByNumericID(aiFormID);
     TESBoundObject* bound = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(apReferenceInitialData->baseID));
     if (!bound) {
-        SaveGameWarning(string_776, apReferenceInitialData->baseID, aiFormID);
+        SaveGameWarning(str_Bound_object_08X_no_longer_exists_Refere, apReferenceInitialData->baseID, aiFormID);
         return 0;
     }
     if (form) {
         const TESObjectREFR* ref = form->IsReference();
         if (!ref || (ref->data.pObjectReference != bound &&
             (!ref->AsActor() || ref->spExtraList->GetLevCreaOriginalBase() != bound))) {
-            pSaveLoadGame_2->ClearForm(form);
+            pSaveLoadGame->ClearForm(form);
             form = 0;
         }
     }
@@ -165,7 +165,7 @@ TESForm* BGSSaveLoadInitialData::CreateReference(unsigned aiFormID, ReferenceIni
             spref.ptr->SetFormID(aiFormID, true);
             form = spref.ptr;
         } else {
-            SaveGameWarning(string_777,
+            SaveGameWarning(str_Invalid_created_reference_type_u_for_for,
                             flags, aiFormID, apReferenceInitialData->baseID, apReferenceInitialData->locationID);
         }
     }

@@ -58,7 +58,7 @@ struct TextureHandle {
 };
 
 // The output parameter receives the address of the selected texture handle.
-extern int BSTextureDB_Request_BSTextureDB(char const *apNameText, TextureHandle &aResult,
+extern int BSTextureDB_Request_char(char const *apNameText, TextureHandle &aResult,
                          bool abAllowSearch, bool abIsCubeMap,
                          unsigned int auiLoadLevel, unsigned int auiPriority,
                          bool abReplicateCubeMap, bool abIsSRGB,
@@ -144,13 +144,13 @@ void TESWaterNormals::Update() {
     return;
   if (w->bResetNoiseTextures) {
     if (TESWaterForm_GetNoiseTextureNameLength(w, 0))
-      BSTextureDB_Request_BSTextureDB(TESWaterForm_GetNoiseTextureName(w, 0), hNormalMap01, false, false, 0, 0,
+      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(w, 0), hNormalMap01, false, false, 0, 0,
                     false, false, true);
     if (TESWaterForm_GetNoiseTextureNameLength(w, 1))
-      BSTextureDB_Request_BSTextureDB(TESWaterForm_GetNoiseTextureName(w, 1), hNormalMap02, false, false, 0, 0,
+      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(w, 1), hNormalMap02, false, false, 0, 0,
                     false, false, true);
     if (TESWaterForm_GetNoiseTextureNameLength(w, 2))
-      BSTextureDB_Request_BSTextureDB(TESWaterForm_GetNoiseTextureName(w, 2), hNormalMap03, false, false, 0, 0,
+      BSTextureDB_Request_char(TESWaterForm_GetNoiseTextureName(w, 2), hNormalMap03, false, false, 0, 0,
                     false, false, true);
     w->bResetNoiseTextures = false;
   }

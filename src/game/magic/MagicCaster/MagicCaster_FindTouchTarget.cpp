@@ -108,7 +108,7 @@ public:
   char processState[0x40];
   BSTArray<ActorHandle> highActorHandles;
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
 extern const float real_7f7fffff;
 class CombatUtilities {
@@ -193,10 +193,10 @@ MagicTarget *MagicCaster::FindTouchTarget() throw() {
     Actor *pclosestTarget = 0;
     float fclosestDelta = real_7f7fffff;
     CheckPotentialTouchTarget(pPlayer_2, &pclosestTarget, &fclosestDelta);
-    for (unsigned i = 0; i < BSTSingletonSDMBase_pinstanceS_15->highActorHandles.size; ++i) {
+    for (unsigned i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i) {
       NiPointer<Actor> sptargetActor;
       BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-          BSTSingletonSDMBase_pinstanceS_15->highActorHandles[i], sptargetActor);
+          BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles[i], sptargetActor);
       Actor *actor = sptargetActor.ptr;
       if (actor && actor != caster && !actor->IsDead(false) && actor->Has3D())
         CheckPotentialTouchTarget(actor, &pclosestTarget, &fclosestDelta);

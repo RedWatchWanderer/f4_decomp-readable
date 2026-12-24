@@ -39,17 +39,17 @@ void RegistrarContext::GameScript_BindBGSNoteTypeToScript()
 }   // namespace ns_GameScript_BindBGSNoteTypeToScript
 
 // @f4 0x1413b1770
-namespace ns_lambda_82ecf6d7_ctor {
+namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_82ecf6d7_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSBGSNoteBindings_lambda_82ecf6d7_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_82ecf6d7_ctor
+}   // namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_ctor
 
 // @f4 0x1413b1780
-namespace ns_lambda_82ecf6d7_operator_call {
+namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -60,46 +60,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_82ecf6d7_operator_call(HandleOwner* owner, void** handle)
+bool BGSBGSNoteBindings_lambda_82ecf6d7_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_82ecf6d7_operator_call
+}   // namespace ns_BGSBGSNoteBindings_lambda_82ecf6d7_operator_call
 
 // @f4 0x1413b1810
-namespace ns_lambda_bc90249a_operator_call {
+namespace ns_BGSBGSNoteBindings_lambda_bc90249a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_bc90249a_operator_call(void*, void** handle)
+bool BGSBGSNoteBindings_lambda_bc90249a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_bc90249a_operator_call
+}   // namespace ns_BGSBGSNoteBindings_lambda_bc90249a_operator_call
 
 // @f4 0x1413b1830
-namespace ns_lambda_bc90249a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_bc90249a_helper_func_cdecl(void* apArg)
+bool BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_bc90249a_helper_func_cdecl
+}   // namespace ns_BGSBGSNoteBindings_lambda_bc90249a_helper_func_cdecl
 
 // @f4 0x142ad7600
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSNoteBindings {
@@ -119,7 +119,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSNoteBindings()
 
 // @f4 0x142ad7630
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSNoteBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -127,7 +127,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSNoteBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSNoteBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSNoteBindings
@@ -166,7 +166,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSNoteBindings()
 
 // @f4 0x142ad76c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSNoteBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -174,7 +174,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings()
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSNoteBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSNoteBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSNoteBindings

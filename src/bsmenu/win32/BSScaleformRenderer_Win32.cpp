@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <atomic>
 #include "BSSpinLock.h"
+#include <xmmintrin.h>
 
 // @f4 0x14204d5b0
 namespace ns_BSScaleformRenderer_dtor {
@@ -625,13 +626,13 @@ void BSScaleformRenderer_LostDevice(Owner* self) {
 }   // namespace ns_BSScaleformRenderer_LostDevice
 
 // @f4 0x14204dce0
-namespace ns_Find_BSScaleformRenderer_Win32 {
+namespace ns_Find_SFRendererInitializedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_BSScaleformRenderer_Win32(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_SFRendererInitializedEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -640,10 +641,10 @@ int32_t Find_BSScaleformRenderer_Win32(BSTPointerArray* array, void* const* key,
     }
     return index;
 }
-}   // namespace ns_Find_BSScaleformRenderer_Win32
+}   // namespace ns_Find_SFRendererInitializedEvent_ArrayEqualFunctor
 
 // @f4 0x14204dd30
-namespace ns_Find_BSScaleformRenderer_Win32_2 {
+namespace ns_Find_BSTEventSink_SFRendererInitializedEvent {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 
 // BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>
@@ -662,10 +663,10 @@ uint32_t Find(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSin
     }
     return index;
 }
-}   // namespace ns_Find_BSScaleformRenderer_Win32_2
+}   // namespace ns_Find_BSTEventSink_SFRendererInitializedEvent
 
 // @f4 0x14204dd80
-namespace ns_IsInArray_BSScaleformRenderer_Win32 {
+namespace ns_IsInArray_SFRendererInitializedEvent_ArrayEqualFunctor {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 
 // BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>
@@ -689,10 +690,10 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSi
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSScaleformRenderer_Win32
+}   // namespace ns_IsInArray_SFRendererInitializedEvent_ArrayEqualFunctor
 
 // @f4 0x14204dde0
-namespace ns_IsInArray_BSScaleformRenderer_Win32_2 {
+namespace ns_IsInArray_BSTEventSink_SFRendererInitializedEvent {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 
 // BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>
@@ -711,23 +712,23 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& array, BSTEventSi
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_BSScaleformRenderer_Win32_2
+}   // namespace ns_IsInArray_BSTEventSink_SFRendererInitializedEvent
 
 // @f4 0x14204de40
-namespace ns_BSTArray_ctor_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_ctor_SFRendererInitializedEvent {
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_BSScaleformRenderer_Win32: construct the array allocator and base, then return it.
-void* BSTArray_ctor_BSScaleformRenderer_Win32(void* array)
+// BSTArray_ctor_SFRendererInitializedEvent: construct the array allocator and base, then return it.
+void* BSTArray_ctor_SFRendererInitializedEvent(void* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_ctor_SFRendererInitializedEvent
 
 // @f4 0x14204de80
 namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor {
@@ -849,15 +850,15 @@ struct Object
 	void** pVtable10;
 };
 
-extern void* BSScaleformTextureManager_vftable[];
-extern void* BSScaleformTextureManager_vftable_2[];
+extern void* BSScaleformTextureManager_vftable_RefCountBase[];
+extern void* BSScaleformTextureManager_vftable_ImageUpdateSync[];
 void Scaleform_Render_D3D1x_TextureManager_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
 Object* BSScaleformTextureManager_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Scaleform_Render_D3D1x_TextureManager_ctor(apThis, auiArg1, auiArg2, auiArg3, auiArg4, 0);
-	apThis->pVtable = BSScaleformTextureManager_vftable;
-	apThis->pVtable10 = BSScaleformTextureManager_vftable_2;
+	apThis->pVtable = BSScaleformTextureManager_vftable_RefCountBase;
+	apThis->pVtable10 = BSScaleformTextureManager_vftable_ImageUpdateSync;
 	return apThis;
 }
 }   // namespace ns_BSScaleformTextureManager_ctor
@@ -1168,7 +1169,7 @@ RenderBuffer::RenderTargetData::RenderTargetData(RenderBuffer* buffer, DepthSten
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_ctor
 
 // @f4 0x14204e3a0
-namespace ns_BSTArray_dtor_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_dtor_SFRendererInitializedEvent {
 struct BSTEventSinkSFRendererInitializedEvent;  // BSTEventSink<SFRendererInitializedEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1177,11 +1178,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkSFRendererInitializedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSScaleformRenderer_Win32();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_SFRendererInitializedEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkSFRendererInitializedEventPtrArray::BSTArray_dtor_BSScaleformRenderer_Win32()
+void BSTEventSinkSFRendererInitializedEventPtrArray::BSTArray_dtor_SFRendererInitializedEvent()
 {
     if (data) {
         Deallocate();
@@ -1190,7 +1191,7 @@ void BSTEventSinkSFRendererInitializedEventPtrArray::BSTArray_dtor_BSScaleformRe
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_dtor_SFRendererInitializedEvent
 
 // @f4 0x14204e400
 namespace ns_BSTEventSource_SFRendererInitializedEvent_dtor {
@@ -1356,7 +1357,7 @@ struct Mapping
 };
 
 // src: RTTI (Scaleform::Render::MappedTextureBase)
-struct MappedTextureBase_14204e5d0
+struct LocalMappedTextureBase
 {
     void Scaleform_Render_D3D1x_MappedTexture_dtor(); // destructor
 
@@ -1365,7 +1366,7 @@ struct MappedTextureBase_14204e5d0
     Mapping   mapping; // 0x18
 };
 
-void MappedTextureBase_14204e5d0::Scaleform_Render_D3D1x_MappedTexture_dtor()
+void LocalMappedTextureBase::Scaleform_Render_D3D1x_MappedTexture_dtor()
 {
     vtable = Scaleform_Render_MappedTextureBase_vftable;
     Mapping* m = &mapping;
@@ -1417,7 +1418,7 @@ struct Mapping
 };
 
 // src: RTTI (Scaleform::Render::MappedTextureBase)
-struct MappedTextureBase_14204e620
+struct LocalMappedTextureBase
 {
     void Scaleform_Render_MappedTextureBase_dtor(); // destructor
 
@@ -1426,7 +1427,7 @@ struct MappedTextureBase_14204e620
     Mapping   mapping; // 0x18
 };
 
-void MappedTextureBase_14204e620::Scaleform_Render_MappedTextureBase_dtor()
+void LocalMappedTextureBase::Scaleform_Render_MappedTextureBase_dtor()
 {
     vtable = Scaleform_Render_MappedTextureBase_vftable;
     Mapping* m = &mapping;
@@ -1970,7 +1971,7 @@ void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Object
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor
 
 // @f4 0x14204ebf0
-namespace ns_BSTArray_Add_BSTEventSink_SFRendererInitializedEvent {
+namespace ns_BSTArray_Add_SFRendererInitializedEvent {
 // src: PC_PDB_2019 0x14204ebf0
 
 struct SFRendererInitializedEvent;
@@ -2004,10 +2005,10 @@ unsigned int BSTArray<T, Alloc>::Add(const T& aValue)
 }
 
 template class BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_Add_BSTEventSink_SFRendererInitializedEvent
+}   // namespace ns_BSTArray_Add_SFRendererInitializedEvent
 
 // @f4 0x14204ec50
-namespace ns_BSTArray_AddUninitialized_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_AddUninitialized_SFRendererInitializedEvent {
 // Element type of the array; only its pointer is ever stored.
 struct BhkNPCollisionObject;
 
@@ -2018,13 +2019,13 @@ struct BhkNPCollisionObjectPtrArray {
 };
 
 // Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSScaleformRenderer_Win32(BhkNPCollisionObjectPtrArray* array)
+uint32_t BSTArray_AddUninitialized_SFRendererInitializedEvent(BhkNPCollisionObjectPtrArray* array)
 {
     uint32_t currentCapacity = array->heap.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
     return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_AddUninitialized_SFRendererInitializedEvent
 
 // @f4 0x14204ecb0
 namespace ns_Scaleform_Render_TextureManager_CanCreateTextureCurrentThread {
@@ -2045,14 +2046,14 @@ uint8_t Scaleform_Render_TextureManager_CanCreateTextureCurrentThread(int64_t ar
 }   // namespace ns_Scaleform_Render_TextureManager_CanCreateTextureCurrentThread
 
 // @f4 0x14204ece0
-namespace ns_BSTArray_Clear_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_Clear_SFRendererInitializedEvent {
 // BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
 struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Empties the array; the element pointers need no destructor, so only the
 // block is released, and only when freeMemory is set.
-void BSTArray_Clear_BSScaleformRenderer_Win32(BGSKeywordPtrArray* array, bool freeMemory)
+void BSTArray_Clear_SFRendererInitializedEvent(BGSKeywordPtrArray* array, bool freeMemory)
 {
     if (array->data) {
         if (freeMemory) {
@@ -2061,7 +2062,7 @@ void BSTArray_Clear_BSScaleformRenderer_Win32(BGSKeywordPtrArray* array, bool fr
         array->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_Clear_SFRendererInitializedEvent
 
 // @f4 0x14204ed10
 namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer {
@@ -2077,26 +2078,26 @@ int BGSActionData::Scaleform_Render_TextureManager_CreateDSBuffer() {
 }   // namespace ns_Scaleform_Render_TextureManager_CreateDSBuffer
 
 // @f4 0x14204ed20
-namespace ns_BSTArray_DestructItems_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_DestructItems_SFRendererInitializedEvent {
 // Empty stub: returns immediately without touching any state.
-void BSTArray_DestructItems_BSScaleformRenderer_Win32() {
+void BSTArray_DestructItems_SFRendererInitializedEvent() {
 }
-}   // namespace ns_BSTArray_DestructItems_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_DestructItems_SFRendererInitializedEvent
 
 // @f4 0x14204ed30
-namespace ns_Scaleform_Render_Renderer2D_Display_BSScaleformRenderer_Win32 {
+namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl {
 extern uint64_t Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(uint64_t);
-extern void Scaleform_Render_Renderer2D_Display_Scaleform_Render_TreeRoot(uint64_t, uint64_t);
+extern void Scaleform_Render_Renderer2D_Display(uint64_t, uint64_t);
 
-void Scaleform_Render_Renderer2D_Display_BSScaleformRenderer_Win32(uint64_t argument1,uint64_t argument2)
+void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t argument1,uint64_t argument2)
 {
   uint64_t value1;
 
   value1 = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry((uint64_t)(argument2));
-  Scaleform_Render_Renderer2D_Display_Scaleform_Render_TreeRoot((uint64_t)(argument1), (uint64_t)(value1));
+  Scaleform_Render_Renderer2D_Display((uint64_t)(argument1), (uint64_t)(value1));
   return;
 }
-}   // namespace ns_Scaleform_Render_Renderer2D_Display_BSScaleformRenderer_Win32
+}   // namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl
 
 // @f4 0x14204ed60
 namespace ns_Scaleform_Render_TextureManager_EndScene {
@@ -2284,17 +2285,17 @@ bool Scaleform_Render_TextureManager_IsNonPow2Supported()
 }   // namespace ns_Scaleform_Render_TextureManager_IsNonPow2Supported
 
 // @f4 0x14204ee10
-namespace ns_BSTArray_MoveItems_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent {
 // BSTArray<char*, BSTArrayHeapAllocator>
 struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_MoveItems_BSScaleformRenderer_Win32(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_SFRendererInitializedEvent(CharPtrArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(char*));
 }
-}   // namespace ns_BSTArray_MoveItems_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_MoveItems_SFRendererInitializedEvent
 
 // @f4 0x14204ee40
 namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify {
@@ -2496,7 +2497,7 @@ template Matrix2x4<float>& Matrix2x4<float>::Prepend(const Matrix2x4<float>& m);
 }   // namespace ns_Scaleform_Render_Matrix2x4_float_Prepend
 
 // @f4 0x14204f220
-namespace ns_BSTArray_RemoveFast_BSScaleformRenderer_Win32 {
+namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent {
 struct SFRendererInitializedEvent;
 
 template <class T>
@@ -2518,7 +2519,7 @@ void BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>:
     MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSink<SFRendererInitializedEvent>*));
     size -= aiHowMany;
 }
-}   // namespace ns_BSTArray_RemoveFast_BSScaleformRenderer_Win32
+}   // namespace ns_BSTArray_RemoveFast_SFRendererInitializedEvent
 
 // @f4 0x14204f2c0
 namespace ns_Scaleform_Render_D3D1x_HALInitParams_SetTextureManager {
@@ -2611,21 +2612,21 @@ namespace ns_BSScaleformTextureManager_mapTexture {
 extern uint8_t BSGraphics_gRenderer[];
 extern void BSGraphics_Renderer_Lock(uint64_t);
 extern void BSGraphics_Renderer_Unlock(uint64_t);
-extern uint64_t Scaleform_Render_TextureManager_mapTexture_Scaleform_Render_Texture_u_int_u_int(uint64_t, uint64_t, uint64_t, uint64_t);
+extern uint64_t Scaleform_Render_TextureManager_mapTexture_uint(uint64_t, uint64_t, uint64_t, uint64_t);
 
 uint64_t BSScaleformTextureManager_mapTexture(uint64_t argument1,uint64_t argument2,uint32_t argument3,uint32_t argument4)
 {
   uint64_t value1;
 
   BSGraphics_Renderer_Lock((uint64_t)(BSGraphics_gRenderer));
-  value1 = Scaleform_Render_TextureManager_mapTexture_Scaleform_Render_Texture_u_int_u_int((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
+  value1 = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument3), (uint64_t)(argument4));
   BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
   return value1;
 }
 }   // namespace ns_BSScaleformTextureManager_mapTexture
 
 // @f4 0x14204f520
-namespace ns_Scaleform_Render_TextureManager_mapTexture_Scaleform_Render_Texture {
+namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32 {
 struct Object;
 struct Object2;
 
@@ -2662,11 +2663,11 @@ struct Object2
 };
 
 
-void Scaleform_Render_TextureManager_mapTexture_Scaleform_Render_Texture(Object* apArg1, Object2* apArg2)
+void Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32(Object* apArg1, Object2* apArg2)
 {
     apArg1->vf21(apArg2, 0, apArg2->m3c);
 }
-}   // namespace ns_Scaleform_Render_TextureManager_mapTexture_Scaleform_Render_Texture
+}   // namespace ns_Scaleform_Render_TextureManager_mapTexture_BSScaleformRenderer_Win32
 
 // @f4 0x14204f540
 namespace ns_BSScaleformTextureManager_unmapTexture {
@@ -2686,3 +2687,19 @@ void BSScaleformTextureManager_unmapTexture(void* self, void* arg, uint8_t flag)
     BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
 }
 }   // namespace ns_BSScaleformTextureManager_unmapTexture
+
+// @f4 0x142b14f60
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSScaleformRenderer_Win32 {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_BSScaleformRenderer_Win32

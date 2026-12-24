@@ -79,14 +79,14 @@ namespace ns_init_hkbTwistModifierClass {
 extern const char hkbTwistModifier_Default[];
 extern unsigned char hkbTwistModifierEnums[];
 extern unsigned char hkbTwistModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbTwistModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, const char*, int64_t, int, uint32_t);
 
 void init_hkbTwistModifierClass()
 {
-    hkClass_ctor(hkbTwistModifierClass, "hkbTwistModifier", hkbModifierClass_2, 160, 0, 0, hkbTwistModifierEnums, 2, hkbTwistModifier_Members, 9, hkbTwistModifier_Default, 0, 0, 1);
+    hkClass_ctor(hkbTwistModifierClass, "hkbTwistModifier", hkbModifierClass, 160, 0, 0, hkbTwistModifierEnums, 2, hkbTwistModifier_Members, 9, hkbTwistModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_hkbTwistModifierClass
 
@@ -98,8 +98,8 @@ extern void (*hkbTwistModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbTwistModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbTwistModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbTwistModifierTypeInfo_m_size;
-extern char string_2064[];
-extern char string_2065[];
+extern char str_hkbTwistModifier[];
+extern char str_hkbTwistModifier_2[];
 void* getVtablehkbTwistModifier();
 void finishLoadedObjecthkbTwistModifier();
 void cleanupLoadedObjecthkbTwistModifier();
@@ -107,8 +107,8 @@ void cleanupLoadedObjecthkbTwistModifier();
 void init_hkbTwistModifierTypeInfo()
 {
 	void* pResult = getVtablehkbTwistModifier();
-	hkbTwistModifierTypeInfo = string_2064;
-	hkbTwistModifierTypeInfo_m_scopedName = string_2065;
+	hkbTwistModifierTypeInfo = str_hkbTwistModifier;
+	hkbTwistModifierTypeInfo_m_scopedName = str_hkbTwistModifier_2;
 	hkbTwistModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTwistModifier;
 	hkbTwistModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTwistModifier;
 	hkbTwistModifierTypeInfo_m_vtable = pResult;

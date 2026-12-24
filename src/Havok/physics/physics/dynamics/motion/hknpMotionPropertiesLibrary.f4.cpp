@@ -310,7 +310,7 @@ void hknpMotionPropertiesLibrary::removeUnusedEntries(const hknpWorld* worlds, i
 }   // namespace ns_hknpMotionPropertiesLibrary_removeUnusedEntries
 
 // @f4 0x1416e78c0
-namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_int_hkBitFieldValue_Initialized {
+namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Initialized {
 struct hkBitFieldValue
 {
     enum Initialized
@@ -375,7 +375,7 @@ hkLocalBitField::hkBitFieldBase(int numBits, hkBitFieldValue::Initialized initia
 {
     assignAll(initialValue);
 }
-}   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_int_hkBitFieldValue_Initialized
+}   // namespace ns_hkBitFieldBase_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor_Initialized
 
 // @f4 0x1416e79b0
 namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor {
@@ -424,7 +424,7 @@ hkBitFieldStorage<hkLocalArray<unsigned int> >::hkBitFieldStorage(int startBit, 
 }   // namespace ns_hkBitFieldStorage_hkLocalArray_unsigned_int_ctor
 
 // @f4 0x1416e83c0
-namespace ns_hkFreeListArray_grow_hknpMotionPropertiesLibrary {
+namespace ns_hkFreeListArray_grow_hknpMotionProperties {
 // Havok: free-list array of body motion properties; grow() enlarges the storage and threads the new slots onto the free list.
 
 // src: Havok (class name)
@@ -570,10 +570,10 @@ void hkFreeListArray<ELEMENT, INDEX, GROWTH, OPERATIONS>::grow(int growth)
 }
 
 template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::grow(int);
-}   // namespace ns_hkFreeListArray_grow_hknpMotionPropertiesLibrary
+}   // namespace ns_hkFreeListArray_grow_hknpMotionProperties
 
 // @f4 0x1416e8620
-namespace ns_hkFreeListArray_release_hknpMotionPropertiesId {
+namespace ns_hkFreeListArray_release_hknpMotionProperties {
 struct MotionPropertiesIdTag;
 struct hknpMotionPropertiesId:hkHandle<unsigned short,0xffff,MotionPropertiesIdTag>{enum Preset { PRESET_DYNAMIC=1 };};
 class hknpMotionProperties {public:
@@ -599,4 +599,4 @@ template<> void hkFreeListArray<hknpMotionProperties,hknpMotionPropertiesId,8,hk
  hknpMotionProperties::FreeListArrayOperations::setEmpty(m_elements[index.value()],m_firstFree);
  m_firstFree=index.value();
 }
-}   // namespace ns_hkFreeListArray_release_hknpMotionPropertiesId
+}   // namespace ns_hkFreeListArray_release_hknpMotionProperties

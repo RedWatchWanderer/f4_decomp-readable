@@ -6,8 +6,8 @@
 
 // @f4 0x141ba71e0
 namespace ns_NiSwitchNode_CreateClone {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Array{char fields[0x12];unsigned short count;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
@@ -40,12 +40,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -72,7 +72,7 @@ NiObject* NiSwitchNode::CreateObject()
 }   // namespace ns_NiSwitchNode_CreateObject
 
 // @f4 0x141ba76c0
-namespace ns_NiSwitchNode_DetachChild_NiAVObject_NiPointer_NiAVObject {
+namespace ns_NiSwitchNode_DetachChild_NiPointer {
 class NiAVObject;
 template <class T> class NiPointer;
 
@@ -143,7 +143,7 @@ private:
     unsigned short revUsed;
 };
 
-void NiNode_DetachChild_NiAVObject_NiPointer_NiAVObject(NiSwitchNode* node, NiAVObject* child, NiPointer<NiAVObject>* result);
+void NiNode_DetachChild_NiPointer(NiSwitchNode* node, NiAVObject* child, NiPointer<NiAVObject>* result);
 
 // src: PC_PDB_2019 0x141ba76c0
 void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
@@ -174,7 +174,7 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
         } while (++index < count);
     }
     spObject.object = 0;
-    NiNode_DetachChild_NiAVObject_NiPointer_NiAVObject(this, child, &spObject);
+    NiNode_DetachChild_NiPointer(this, child, &spObject);
 
     const unsigned int active = static_cast<unsigned int>(activeIndex);
     if (static_cast<int>(active) > -1)
@@ -185,4 +185,4 @@ void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
 
     result = spObject;
 }
-}   // namespace ns_NiSwitchNode_DetachChild_NiAVObject_NiPointer_NiAVObject
+}   // namespace ns_NiSwitchNode_DetachChild_NiPointer

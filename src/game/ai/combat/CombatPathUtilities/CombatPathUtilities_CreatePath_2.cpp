@@ -205,14 +205,14 @@ public:
     T Flags;   // 0x0
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;   // src: reasoned (the default world location point)
+extern const NiPoint3 NiPoint3_ZERO;   // src: reasoned (the default world location point)
 extern const float CombatPath_DEFAULT_RADIUS;      // src: reasoned (the default destination radius)
 
 // src: PC_PDB_2019 BGSWorldLocation (shared/tesforms/world/bgsworldlocation.h:33, 24 bytes)
 class BGSWorldLocation
 {
 public:
-    BGSWorldLocation() : Point(NiPoint3_ZERO_2), pSpace(0) {}
+    BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
     NiPoint3 Point;   // 0x0
     TESForm* pSpace;   // 0x10
 };

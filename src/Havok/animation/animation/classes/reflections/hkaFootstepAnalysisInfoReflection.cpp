@@ -639,7 +639,7 @@ void hkArrayBase::clear() {
 }   // namespace ns_hkArrayBase_hkRefPtr_hkaFootstepAnalysisInfo_clear
 
 // @f4 0x141e130d0
-namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfoReflection {
+namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfo {
 class hkMemoryAllocator {
 public:
     virtual ~hkMemoryAllocator();
@@ -722,7 +722,35 @@ void hkArray<hkRefPtr<hkaFootstepAnalysisInfo>, hkContainerHeapAllocator>::clear
     m_size = 0;
     releaseMemory();
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfoReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hkaFootstepAnalysisInfo
+
+// @f4 0x142b13f80
+namespace ns_init_hkaFootstepAnalysisInfoClass {
+extern unsigned char hkaFootstepAnalysisInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkaFootstepAnalysisInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkaFootstepAnalysisInfoClass()
+{
+    hkClass_ctor(hkaFootstepAnalysisInfoClass, "hkaFootstepAnalysisInfo", hkReferencedObjectClass_2, 208, 0, 0, 0, 0, hkaFootstepAnalysisInfoClass_Members, 14, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkaFootstepAnalysisInfoClass
+
+// @f4 0x142b13ff0
+namespace ns_init_hkaFootstepAnalysisInfoContainerClass {
+extern unsigned char hkaFootstepAnalysisInfoContainerClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkaFootstepAnalysisInfoContainerClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkaFootstepAnalysisInfoContainerClass()
+{
+    hkClass_ctor(hkaFootstepAnalysisInfoContainerClass, "hkaFootstepAnalysisInfoContainer", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkaFootstepAnalysisInfoContainerClass_Members, 1, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkaFootstepAnalysisInfoContainerClass
 
 // @f4 0x142b14060
 namespace ns_init_hkaFootstepAnalysisInfoContainerTypeInfo {
@@ -756,17 +784,17 @@ extern void (*hkaFootstepAnalysisInfoTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkaFootstepAnalysisInfoTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkaFootstepAnalysisInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkaFootstepAnalysisInfoTypeInfo_m_size;
-extern char string_2281[];
-extern char string_2282[];
-void* getVtablehkaFootstepAnalysisInfo_hkaFootstepAnalysisInfoReflection();
+extern char str_hkaFootstepAnalysisInfo[];
+extern char str_hkaFootstepAnalysisInfo_2[];
+void* getVtablehkaFootstepAnalysisInfo();
 void finishLoadedObjecthkaFootstepAnalysisInfo();
 void cleanupLoadedObjecthkaFootstepAnalysisInfo();
 
 void init_hkaFootstepAnalysisInfoTypeInfo()
 {
-	void* pResult = getVtablehkaFootstepAnalysisInfo_hkaFootstepAnalysisInfoReflection();
-	hkaFootstepAnalysisInfoTypeInfo = string_2281;
-	hkaFootstepAnalysisInfoTypeInfo_m_scopedName = string_2282;
+	void* pResult = getVtablehkaFootstepAnalysisInfo();
+	hkaFootstepAnalysisInfoTypeInfo = str_hkaFootstepAnalysisInfo;
+	hkaFootstepAnalysisInfoTypeInfo_m_scopedName = str_hkaFootstepAnalysisInfo_2;
 	hkaFootstepAnalysisInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaFootstepAnalysisInfo;
 	hkaFootstepAnalysisInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaFootstepAnalysisInfo;
 	hkaFootstepAnalysisInfoTypeInfo_m_vtable = pResult;

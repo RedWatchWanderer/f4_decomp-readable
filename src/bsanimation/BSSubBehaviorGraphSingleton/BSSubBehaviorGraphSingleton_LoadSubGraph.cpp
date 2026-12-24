@@ -13,7 +13,7 @@ template <class T> inline T PassValue(T value) { return value; }
 
 
 // The thread's memory-context id (.tls + 0x9c0).
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 // src: PC_PDB_2019 IO_TASK_PRIORITY
 enum IO_TASK_PRIORITY
@@ -135,7 +135,7 @@ namespace BSBehaviorGraphSwapUtils
 }
 
 // SubgraphIdentifier::SubgraphIdentifier()
-void SubgraphIdentifier_ctor_void(SubgraphIdentifier* apIdentifier);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apIdentifier);
 
 // BSTHashMap<SubgraphHandle,NiPointer<BSSubBehaviorGraphSingletonData>,BSTDefaultScatterTable>
 struct SubgraphMapEntry
@@ -160,11 +160,11 @@ struct NoOpPreviousValueFunctor
 struct SubgraphMapKernel : public SubgraphMapTraits, public SubgraphMapHashPolicy
 {
     // BSTScatterTableKernel::SetAt<NoOpPreviousValueFunctor>
-    bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(SubgraphMapEntry* apTable, unsigned int auiHash, const SubgraphHandle& arKey,
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(SubgraphMapEntry* apTable, unsigned int auiHash, const SubgraphHandle& arKey,
                        const NiPointer<BSSubBehaviorGraphSingletonData>& arValue, NoOpPreviousValueFunctor& arFunctor);
 
     // BSTScatterTableKernel::GetNewEntry
-    SubgraphMapEntry* BSTScatterTableKernel_GetNewEntry_BSSubBehaviorGraphSingleton(SubgraphMapEntry* apTable);
+    SubgraphMapEntry* BSTScatterTableKernel_GetNewEntry_SubgraphHandle(SubgraphMapEntry* apTable);
 
     unsigned int uiSize;            // 0x04
     unsigned int uiFree;            // 0x08
@@ -179,7 +179,7 @@ struct SubgraphMapAllocator
 struct SubgraphScatterTable : public SubgraphMapKernel, public SubgraphMapAllocator
 {
     // BSTScatterTableBase::Rehash
-    void BSTScatterTableBase_Rehash_BSSubBehaviorGraphSingleton();
+    void BSTScatterTableBase_Rehash_SubgraphHandle();
 
     static unsigned int Hash(const SubgraphHandle& arKey)
     {
@@ -224,8 +224,8 @@ struct SubgraphScatterTable : public SubgraphMapKernel, public SubgraphMapAlloca
     {
         unsigned int uiHash = Hash(arKey);
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(pTable, uiHash, arKey, arValue, functor))
-            BSTScatterTableBase_Rehash_BSSubBehaviorGraphSingleton();
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(pTable, uiHash, arKey, arValue, functor))
+            BSTScatterTableBase_Rehash_SubgraphHandle();
     }
 
     SubgraphMapEntry* pTable;       // 0x20
@@ -242,7 +242,7 @@ struct SubgraphMap : public SubgraphHashMapTraits, public SubgraphScatterTable
 // @f4-second-body 0x141712540
 // BSTScatterTableKernel::SetAt<NoOpPreviousValueFunctor>: puts the key's value in its slot, moving a squatter
 // from another chain out of the way. False when there is no table or no free entry, so the caller grows it.
-bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(SubgraphMapEntry* apTable, unsigned int auiHash, const SubgraphHandle& arKey,
+bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton(SubgraphMapEntry* apTable, unsigned int auiHash, const SubgraphHandle& arKey,
                                       const NiPointer<BSSubBehaviorGraphSingletonData>& arValue, NoOpPreviousValueFunctor& arFunctor)
 {
     if (!apTable)
@@ -267,7 +267,7 @@ bool SubgraphMapKernel::BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(
         }
     }
 
-    SubgraphMapEntry* pFree = BSTScatterTableKernel_GetNewEntry_BSSubBehaviorGraphSingleton(apTable);
+    SubgraphMapEntry* pFree = BSTScatterTableKernel_GetNewEntry_SubgraphHandle(apTable);
     if (!pFree)
         return false;
 
@@ -304,8 +304,8 @@ inline T& LastItem(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 // Saves the thread's memory context, sets a new one and puts the old one back at scope exit.
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    explicit MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     unsigned int uiSaved;
 };
@@ -331,7 +331,7 @@ bool BSSubBehaviorGraphSingleton::LoadSubGraph(const BSFixedString& arGraphFilen
     MemoryContextScope context(0x73);
     bool bResult = false;
     SubgraphIdentifier identifier;
-    SubgraphIdentifier_ctor_void(&identifier);
+    SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
     if (arAnimationPathAC.Size != 0
         && BSSubBehaviorUtils::CreateID(PassValue(arGraphFilenameC.QString()), arAnimationPathAC, identifier)
         && BSBehaviorGraphSwapUtils::ConvertFromSubGraphIDToHandle(identifier, arHandle))

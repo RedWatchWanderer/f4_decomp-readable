@@ -184,17 +184,17 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* BSPSysSubTexModifier_vftable[];
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
-extern "C" void NiPSysModifier_ctor_void(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" void NiPSysModifier_ctor(void* obj);
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoTag {
     uint32_t prev;
     AutoTag(uint32_t v) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
     ~AutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -216,7 +216,7 @@ void* Create_BSPSysSubTexModifier()
     AutoTag guard(0x3b);
     CreatedObj* obj = (CreatedObj*)MemoryManager_Allocate(GetMemMgr(), 0x50, 0, false);
     if (obj) {
-        NiPSysModifier_ctor_void(obj);
+        NiPSysModifier_ctor(obj);
         obj->vtbl = BSPSysSubTexModifier_vftable;
         return obj;
     }
@@ -225,10 +225,10 @@ void* Create_BSPSysSubTexModifier()
 }   // namespace ns_BSPSysSubTexModifier_CreateObject
 
 // @f4 0x141cfdef0
-namespace ns_BSPSysSubTexModifier_ctor_char_float_float_float_float_float_float_float {
+namespace ns_BSPSysSubTexModifier_ctor_char {
 extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void NiPSysModifier_ctor_BSFixedString_u_int(void* self, void* name, uint32_t flags);
+extern "C" void NiPSysModifier_ctor_BSFixedString(void* self, void* name, uint32_t flags);
 extern "C" uint8_t BSPSysSubTexModifier_vftable[];
 
 struct Cls {
@@ -243,12 +243,12 @@ struct Cls {
     float unk48;
 };
 
-extern "C" Cls* BSPSysSubTexModifier_ctor_char_float_float_float_float_float_float_float(Cls* self, const char* name, float a, float b,
+extern "C" Cls* BSPSysSubTexModifier_ctor_char(Cls* self, const char* name, float a, float b,
                                         float c, float d, float e, float f, float g)
 {
     uint8_t buf[8];
     void* str = BSFixedString_ctor_char(buf, name);
-    NiPSysModifier_ctor_BSFixedString_u_int(self, str, 0xbb8);
+    NiPSysModifier_ctor_BSFixedString(self, str, 0xbb8);
     BSFixedString_dtor(buf);
     self->vftable = BSPSysSubTexModifier_vftable;
     self->unk30 = a;
@@ -260,29 +260,29 @@ extern "C" Cls* BSPSysSubTexModifier_ctor_char_float_float_float_float_float_flo
     self->unk48 = g;
     return self;
 }
-}   // namespace ns_BSPSysSubTexModifier_ctor_char_float_float_float_float_float_float_float
+}   // namespace ns_BSPSysSubTexModifier_ctor_char
 
 // @f4 0x141cfe0d0
-namespace ns_BSPSysSubTexModifier_ctor_void {
+namespace ns_BSPSysSubTexModifier_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const BSPSysSubTexModifier_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* BSPSysSubTexModifier_ctor_void();
+    CombatInventoryItem* BSPSysSubTexModifier_ctor();
 };
 // Base class constructor.
-void NiPSysModifier_ctor_void(CombatInventoryItem* item);
+void NiPSysModifier_ctor(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor_void()
+CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor()
 {
-    NiPSysModifier_ctor_void(this);
+    NiPSysModifier_ctor(this);
     vftable = BSPSysSubTexModifier_vftable;
     return this;
 }
-}   // namespace ns_BSPSysSubTexModifier_ctor_void
+}   // namespace ns_BSPSysSubTexModifier_ctor
 
 // @f4 0x141cfe100
 namespace ns_CreateNS_BSPSysSubTexModifier_Create {

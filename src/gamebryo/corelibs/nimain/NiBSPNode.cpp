@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "Setting.h"
+#include <xmmintrin.h>
 
 // @f4 0x141bd05b0
 namespace ns_NiBSPNode_CreateClone {
@@ -15,8 +16,8 @@ extern const void* NiBSPNode_vftable[];
 void MemoryManager_UpdateInitState(void* manager, unsigned* state);
 void* MemoryManager_Allocate(void* manager, uint64_t size, unsigned alignment, bool inPlace);
 void NiNode_ctor(void* node, int value);
-void NiPlane_ctor_void(void* plane);
-void NiTArray_SetSize_TESObjectCELL(void* array, unsigned size);
+void NiPlane_ctor(void* plane);
+void NiTArray_SetSize_NiAVObject_NiTNewInterface(void* array, unsigned size);
 void NiNode_CopyMembers(void* source, void* node, void* cloning);
 
 struct NiPlane_141bd05b0 {
@@ -48,15 +49,15 @@ struct NiBSPNode_141bd05b0 {
 struct SavedContext {
     uint32_t value;
 
-    void restore() const { etMemContextS_2 = value; }
+    void restore() const { etMemContextS = value; }
 };
 
 // NiBSPNode::CreateClone  // src: PC_PDB_2019 0x141bd05b0
 NiBSPNode_141bd05b0* NiBSPNode_CreateClone(NiBSPNode_141bd05b0* source, void* cloning)
 {
     const bool initNeeded = MemoryManager_Instance_uiinitFence != 2;
-    const SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 59;
+    const SavedContext saved = { etMemContextS };
+    etMemContextS = 59;
 
     if (initNeeded)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -66,9 +67,9 @@ NiBSPNode_141bd05b0* NiBSPNode_CreateClone(NiBSPNode_141bd05b0* source, void* cl
     if (allocated) {
         NiNode_ctor(clone, 0);
         clone->vtbl = NiBSPNode_vftable;
-        NiPlane_ctor_void(&clone->modelPlane);
-        NiPlane_ctor_void(&clone->worldPlane);
-        NiTArray_SetSize_TESObjectCELL(&clone->children, 2);
+        NiPlane_ctor(&clone->modelPlane);
+        NiPlane_ctor(&clone->worldPlane);
+        NiTArray_SetSize_NiAVObject_NiTNewInterface(&clone->children, 2);
         clone->growBy = 0;
     } else {
         clone = 0;
@@ -290,8 +291,8 @@ void Plane::NiBSPNode_UpdateWorldPlane(){Vector normal=rotation*model.normal;flo
 namespace ns_NiBSPNode_ctor {
 extern "C" void* NiBSPNode_vftable;
 extern "C" void NiNode_ctor(void* self, uint32_t flags);
-extern "C" void NiPlane_ctor_void(void* self);
-extern "C" void NiTArray_SetSize_TESObjectCELL(void* self, uint32_t value);
+extern "C" void NiPlane_ctor(void* self);
+extern "C" void NiTArray_SetSize_NiAVObject_NiTNewInterface(void* self, uint32_t value);
 
 struct NiBSPNode_141bd0bc0 {
     void* vtable;
@@ -307,9 +308,9 @@ extern "C" NiBSPNode_141bd0bc0* NiBSPNode_ctor(NiBSPNode_141bd0bc0* self)
 {
     NiNode_ctor(self, 0);
     self->vtable = &NiBSPNode_vftable;
-    NiPlane_ctor_void(&self->unk140);
-    NiPlane_ctor_void(&self->unk150);
-    NiTArray_SetSize_TESObjectCELL(&self->unk120, 2);
+    NiPlane_ctor(&self->unk140);
+    NiPlane_ctor(&self->unk150);
+    NiTArray_SetSize_NiAVObject_NiTNewInterface(&self->unk120, 2);
     self->unk136 = 0;
     return self;
 }
@@ -364,3 +365,18 @@ void CopyDword0To0And4To4And8To8_141bd0d10(uint32_t* dest, const uint32_t* src) 
     dest[2] = src[2];
 }
 }   // namespace ns_NiPlane_SetNormal
+
+// @f4 0x142aefe70
+namespace ns_init_NiBSPNode_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiBSPNode_ms_RTTI;
+extern TypeInfo NiNode_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiBSPNode type by name.  src: STRING "NiBSPNode"
+void init_NiBSPNode_ms_RTTI()
+{
+    NiRTTI_ctor(&NiBSPNode_ms_RTTI, "NiBSPNode", &NiNode_ms_RTTI);
+}
+}   // namespace ns_init_NiBSPNode_ms_RTTI

@@ -1,6 +1,12 @@
 // Functions of game/ai/combat/CombatThreatMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "TESObjectREFR.h"
+#include "AITimeStamp.h"
+#include "AITimer.h"
+#include "BSPointerHandle.h"
 #include <intrin.h>
 #include <float.h>
 #include "BSSpinLock.h"
@@ -9,24 +15,25 @@
 #include "BSScrapArray.h"
 #include <string.h>
 #include <stdint.h>
+#include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
 
 // @f4 0x1410a6260
-namespace ns_lambda_3917b636_operator_call_CombatThreatMap {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatThreatMap(unsigned int* apValue, void** appObject)
+bool CombatThreatMap_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatThreatMap
+}   // namespace ns_CombatThreatMap_lambda_3917b636_operator_call
 
 // @f4 0x1410a62b0
-namespace ns_lambda_4b841932_operator_call_CombatThreatMap {
+namespace ns_CombatThreatMap_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -38,27 +45,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CombatThreatMap(void* context, Entry** item)
+bool CombatThreatMap_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatThreatMap
+}   // namespace ns_CombatThreatMap_lambda_4b841932_operator_call
 
 // @f4 0x1410a6400
-namespace ns_CombatThreat_CheckCollision_CombatMathUtilities_Shape_float_float {
+namespace ns_CombatThreat_CheckCollision_CombatMathUtilities {
 namespace CombatMathUtilities {
 class GenericShape
 {
@@ -89,13 +96,13 @@ bool CombatThreat::CheckCollision(const CombatMathUtilities::GenericShape& arSha
         return CombatMathUtilities_pCheckIntersectionFunctionArray[shape.eType][arShape.eType](shape, arShape);
     return false;
 }
-}   // namespace ns_CombatThreat_CheckCollision_CombatMathUtilities_Shape_float_float
+}   // namespace ns_CombatThreat_CheckCollision_CombatMathUtilities
 
 // @f4 0x1410a6460
-namespace ns_CombatThreat_CheckCollision_Actor_NiPoint3_float_float {
+namespace ns_CombatThreat_CheckCollision_Actor {
 class Actor;
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
 
 namespace CombatMathUtilities
@@ -121,8 +128,8 @@ namespace CombatMathUtilities
             flags = 0;
             shapeType = CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
             pad03 = 0;
-            pointA = NiPoint3_ZERO_2;
-            pointB = NiPoint3_ZERO_2;
+            pointA = NiPoint3_ZERO;
+            pointB = NiPoint3_ZERO;
             radius = 0.0f;
             height = 0.0f;
         }
@@ -167,7 +174,140 @@ bool CombatThreat::CheckCollision(Actor* apActor, NiPoint3 const& arLocation, fl
 
     return false;
 }
-}   // namespace ns_CombatThreat_CheckCollision_Actor_NiPoint3_float_float
+}   // namespace ns_CombatThreat_CheckCollision_Actor
+
+// @f4 0x1410a6610
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_CombatThreat_SaveGame {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+
+class BGSSaveGameBuffer;
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(0) {}
+    void Release() {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    T* m_pObject;
+};
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPointer);
+};
+
+void AITimeStamp_SaveGame(const AITimeStamp* apTimeStamp, BGSSaveGameBuffer* apBuffer);
+
+template <class T>
+class CombatFlagsT {
+public:
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
+    T iFlags;
+};
+
+class BGSSaveLoadBuffer {
+public:
+    unsigned char* pBuffer;
+};
+
+class BGSSaveGameBuffer {
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(unsigned int auiFormID, unsigned int auiFlags);
+    void SaveFormID(const TESForm* apForm, unsigned int auiFlags);
+
+    template <class T>
+    __forceinline void SaveData(T aValue) {
+        unsigned int uiEnd = iBufferPosition + sizeof(T);
+        if (uiEnd > iBufferSize)
+            ExpandBuffer(uiEnd);
+        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aValue;
+        iBufferPosition = uiEnd;
+    }
+
+    __forceinline static TESObjectREFR* ResolveHandle(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle) {
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > kCopy = arHandle;
+        NiPointer<TESObjectREFR> spRef;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(kCopy, spRef);
+        return spRef.m_pObject;
+    }
+
+    __forceinline void SaveHandle(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle) {
+        NiPointer<TESObjectREFR> spOwned;
+        spOwned.m_pObject = ResolveHandle(arHandle);
+        SaveFormID(spOwned.m_pObject, 0);
+        spOwned.Release();
+    }
+
+protected:
+    void ExpandBuffer(unsigned int auiSize);
+
+public:
+    BGSSaveLoadBuffer Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
+};
+
+class CombatObject : public NiRefObject {
+public:
+    virtual unsigned int GetObjectID() const;
+    virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
+};
+
+class CombatThreat : public CombatObject {
+public:
+    virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
+
+    unsigned int iThreatID;                                                         // +0x10
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hThreatRef;      // +0x14
+    NiPoint3 ThreatLocation;                                                        // +0x18
+    NiPoint3 ThreatAngle;                                                           // +0x24
+    float fRadius;                                                                  // +0x30
+    float fDamage;                                                                  // +0x34
+    float fLength;                                                                  // +0x38
+    float fHeight;                                                                  // +0x3c
+    float fAngle;                                                                   // +0x40
+    float fGravity;                                                                 // +0x44
+    AITimeStamp fStartTimeStamp;                                                    // +0x48
+    AITimeStamp fEndTimeStamp;                                                      // +0x4c
+    CombatFlagsT<int> Flags;                                                        // +0x50
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;          // +0x54
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;         // +0x58
+    NiPoint3 CachedLinearVelocity;                                                  // +0x5c
+    AITimer CachedLinearVelocityTimer;                                              // +0x68
+};
+
+// src: PC_PDB_2019 0x1410a6610
+void CombatThreat::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveFormID(iThreatID, 0);
+    apSaveGameBuffer->SaveHandle(hThreatRef);
+    unsigned int uiPad;
+    if (&uiPad == 0) return;
+    apSaveGameBuffer->SaveData(fRadius);
+    AITimeStamp_SaveGame(&fStartTimeStamp, apSaveGameBuffer);
+    AITimeStamp_SaveGame(&fEndTimeStamp, apSaveGameBuffer);
+    apSaveGameBuffer->SaveData(fDamage);
+    apSaveGameBuffer->SaveData(ThreatLocation);
+    apSaveGameBuffer->SaveData(ThreatAngle);
+    apSaveGameBuffer->SaveData(fLength);
+    apSaveGameBuffer->SaveData(fHeight);
+    apSaveGameBuffer->SaveData(fAngle);
+    apSaveGameBuffer->SaveData(fGravity);
+    apSaveGameBuffer->SaveData(CachedLinearVelocity);
+    apSaveGameBuffer->SaveHandle(hOwner);
+    apSaveGameBuffer->SaveHandle(hTarget);
+    Flags.SaveGame(apSaveGameBuffer);
+}
+}   // namespace ns_CombatThreat_SaveGame
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x1410a6950
 namespace ns_CombatThreat_LoadGame {
@@ -180,7 +320,7 @@ void Object::CombatThreat_LoadGame(Buffer* b){b->BGSLoadGameBuffer_LoadFormID(&f
 // @f4 0x1410a73e0
 namespace ns_CombatThreat_UpdateCachedLinearVelocity {
 extern float AITimer_fTimer;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float fCombatThreatProjectileCacheVelocityTime_uValue_str;
@@ -203,7 +343,7 @@ struct Obj {
 void CombatThreat_UpdateCachedLinearVelocity(Obj* self, Target* target)
 {
     if (AITimer_fTimer - self->f68 >= self->f6c) {
-        self->f5c = NiPoint3_ZERO_2;
+        self->f5c = NiPoint3_ZERO;
         self->f60 = NiPoint3_ZERO_y;
         self->f64 = NiPoint3_ZERO_z;
         ((void (*)(Obj*))self->vtable[10])(self);
@@ -281,7 +421,7 @@ protected:
 };
 
 extern "C" float AITimer_fTimer;
-extern "C" float NiPoint3_ZERO_2;
+extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
@@ -301,7 +441,7 @@ void CombatThreat::Initialize(const CombatThreatData& arThreatData)
     float t1 = AITimer_fTimer + arThreatData.fEndTime;
     fEndTimeStamp = *(unsigned int*)&t1;
     Flags = arThreatData.uiFlags & ~2u;
-    CachedLinearVelocity[0] = NiPoint3_ZERO_2;
+    CachedLinearVelocity[0] = NiPoint3_ZERO;
     CachedLinearVelocity[1] = NiPoint3_ZERO_y;
     float* p64 = &CachedLinearVelocity[2];
     *p64 = NiPoint3_ZERO_z;
@@ -573,7 +713,7 @@ struct Object
 
 extern float fCombatThreatExplosionExpireTime_uValue_str;
 extern float AITimer_fTimer;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -590,7 +730,7 @@ char CombatThreatExplosion_CheckExpired(Object* apArg1)
     {
         tmp = AITimer_fTimer + fCombatThreatExplosionExpireTime_uValue_str;
         (&apArg1->m4c)[0] = (*(int*)&tmp);
-        apArg1->m5c = NiPoint3_ZERO_2;
+        apArg1->m5c = NiPoint3_ZERO;
         Help_1(apArg1);
         apArg1->m50 |= 2;
     }
@@ -967,8 +1107,8 @@ void CombatThreatMelee::Initialize(const CombatThreatData& arThreatData)
 
 // @f4 0x1410a7a60
 namespace ns_CombatThreatMap_ctor {
-extern void* BSTSingletonSDMBase_pinstanceS_46;
-extern char BSTScatterTableKernel_deadbeef_263[];
+extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
+extern char BSTScatterTableKernel_deadbeef_CombatThreat[];
 
 // BSSpinLock constructed out of line (BSReadWriteLock_ctor).
 struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock
@@ -994,10 +1134,10 @@ struct Obj
 
 Obj* Obj::CombatThreatMap_ctor()
 {
-    BSTSingletonSDMBase_pinstanceS_46 = this;
+    BSTSingletonSDMBase_pinstanceS_CombatThreatMap = this;
     a14 = 0;
     a1c = 0;
-    table = BSTScatterTableKernel_deadbeef_263;
+    table = BSTScatterTableKernel_deadbeef_CombatThreat;
     a30 = 0;
     lock.BSSpinLock_BSReadWriteLock_ctor::BSSpinLock_BSReadWriteLock_ctor();
     limit = -FLT_MAX;
@@ -1020,17 +1160,17 @@ struct Object
 	Member10_Object k10;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_46;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 unsigned __int64 CombatThreatMap_RemoveAllThreats();
-unsigned __int64 BSTScatterTableBase_dtor_CombatThreatMap(void*);
+unsigned __int64 BSTScatterTableBase_dtor_CombatThreat(void*);
 
 void CombatThreatMap_dtor(Object* apThis)
 {
 	unsigned __int64 r0 = CombatThreatMap_RemoveAllThreats();
 	unsigned __int64 v0 = r0;
-	unsigned __int64 r1 = BSTScatterTableBase_dtor_CombatThreatMap(&apThis->k10);
+	unsigned __int64 r1 = BSTScatterTableBase_dtor_CombatThreat(&apThis->k10);
 	unsigned __int64 v1 = r1;
-	BSTSingletonSDMBase_pinstanceS_46 = 0;
+	BSTSingletonSDMBase_pinstanceS_CombatThreatMap = 0;
 }
 }   // namespace ns_CombatThreatMap_dtor
 
@@ -1042,7 +1182,7 @@ public:
     void RemoveAllThreats();
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat(uint32_t *, uint8_t *);
+void BSTScatterTableKernel_NoOpFunctor_CombatThreat(uint32_t *, uint8_t *);
 
 inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 {
@@ -1068,7 +1208,7 @@ void CombatThreatMap::RemoveAllThreats()
         while (v4 != 0) {
             v4 = v4 + -1;
             if (*(int64_t *)(v3 + 4) != 0) {
-                BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat(v3,(uint8_t *)(v3 + 2));
+                BSTScatterTableKernel_NoOpFunctor_CombatThreat(v3,(uint8_t *)(v3 + 2));
                 v2 = *(int64_t **)(v3 + 2);
                 v3[4] = 0;
                 v3[5] = 0;
@@ -1090,7 +1230,7 @@ void CombatThreatMap::RemoveAllThreats()
 }   // namespace ns_CombatThreatMap_RemoveAllThreats
 
 // @f4 0x1410a82a0
-namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_BGSExplosion_float {
+namespace ns_CombatThreatMap_AddThreat_BGSExplosion {
 class TESObjectREFR;
 struct BGSExplosion {
   char formState[0x120];
@@ -1138,10 +1278,10 @@ void CombatThreatMap::AddThreat(TESObjectREFR *apRef, BGSExplosion *apExplosion,
     }
   }
 }
-}   // namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_BGSExplosion_float
+}   // namespace ns_CombatThreatMap_AddThreat_BGSExplosion
 
 // @f4 0x1410a83e0
-namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_float_float_float {
+namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_float {
 class TESObjectREFR;
 
 // src: PDB 1.10.155
@@ -1181,7 +1321,7 @@ protected:
 extern float fCombatThreatBufferRadius_uValue_str;
 extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;
-extern const char string_945[];
+extern const char str_CombatThreatExplosion[];
 extern const float real_3f800000;
 
 // src: PC_PDB_2019 0x1410a83e0
@@ -1194,7 +1334,7 @@ void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDa
     if ((CombatThreatExplosion_GetClassType_local_static_guard & 1) == 0)
     {
         CombatThreatExplosion_GetClassType_local_static_guard |= 1;
-        uiThreatClassType = CombatObjectBase::GenerateClassType(string_945);
+        uiThreatClassType = CombatObjectBase::GenerateClassType(str_CombatThreatExplosion);
         CombatThreatExplosion_GetClassType_uiclassType = uiThreatClassType;
     }
     else
@@ -1216,17 +1356,17 @@ void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDa
 
     AddThreat(threatData);
 }
-}   // namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_float_float_float
+}   // namespace ns_CombatThreatMap_AddThreat_TESObjectREFR_float
 
 // @f4 0x1410a84d0
-namespace ns_CombatThreatMap_AddThreat_CombatThreatMap {
+namespace ns_CombatThreatMap_AddThreat_Actor {
 // src: PC_PDB_2019 0x1410a84d0
 
 extern float real_3f800000;
 extern float fCombatThreatMeleeExpireTime_uValue_str;
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard;
 extern uint32_t CombatThreatMelee_GetClassType_uiclassType;
-extern const char string_948[];
+extern const char str_CombatThreatMelee[];
 
 struct ThreatInfo
 {
@@ -1280,14 +1420,14 @@ struct Context
     ContextData* unk00;
 };
 
-float CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_float_float(void* actor, void* target, float arg2, float arg3);
+float CombatFormulas_CalcWeaponDamage(void* actor, void* target, float arg2, float arg3);
 float Actor_GetAttackReach(void* actor, Controller* controller);
 float Actor_GetForwardLength(void* actor);
 float Actor_GetHeight(void* actor);
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void CombatThreatMap_AddThreat_CombatThreatData(void* manager, const ThreatInfo* info);
 
-void CombatThreatMap_AddThreat_CombatThreatMap(void* manager, void* actor, Controller* controller,
+void CombatThreatMap_AddThreat_Actor(void* manager, void* actor, Controller* controller,
                    Context* context)
 {
     float radius = context->unk00->unk18;
@@ -1301,7 +1441,7 @@ void CombatThreatMap_AddThreat_CombatThreatMap(void* manager, void* actor, Contr
             target = 0;
     }
 
-    float value10 = CombatFormulas_CalcWeaponDamage_TESForm_TESObjectWEAP_InstanceData_float_float(actor, target, real_3f800000, radius);
+    float value10 = CombatFormulas_CalcWeaponDamage(actor, target, real_3f800000, radius);
     float value20 = Actor_GetAttackReach(actor, controller) + Actor_GetForwardLength(actor);
     float half = fCombatThreatMeleeExpireTime_uValue_str;
     float value28 = context->unk00->unk30;
@@ -1311,7 +1451,7 @@ void CombatThreatMap_AddThreat_CombatThreatMap(void* manager, void* actor, Contr
     if ((flags & 1) == 0)
     {
         CombatThreatMelee_GetClassType_local_static_guard = flags | 1;
-        typeId = CombatObjectBase_GenerateClassType(string_948);
+        typeId = CombatObjectBase_GenerateClassType(str_CombatThreatMelee);
         CombatThreatMelee_GetClassType_uiclassType = typeId;
     }
     else
@@ -1336,7 +1476,7 @@ void CombatThreatMap_AddThreat_CombatThreatMap(void* manager, void* actor, Contr
 
     CombatThreatMap_AddThreat_CombatThreatData(manager, &info);
 }
-}   // namespace ns_CombatThreatMap_AddThreat_CombatThreatMap
+}   // namespace ns_CombatThreatMap_AddThreat_Actor
 
 // @f4 0x1410a8630
 namespace ns_CombatThreatMap_GetThreat {
@@ -1556,9 +1696,9 @@ CombatThreat* CombatThreatMap::GetThreat(unsigned int aiThreatID)
 }   // namespace ns_CombatThreatMap_GetThreat
 
 // @f4 0x1410a8980
-namespace ns_CombatThreatMap_FindThreats_CombatThreatMap {
+namespace ns_CombatThreatMap_FindThreats_NiPoint3 {
 // NiPoint3 zero vector (symbol not bound in the map).
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
@@ -1689,7 +1829,7 @@ namespace CombatMathUtilities
     class LineSegment
     {
     public:
-        LineSegment() : Start(NiPoint3_ZERO_2), Vector(NiPoint3_ZERO_2), fSquaredLength(0.0f) {}
+        LineSegment() : Start(NiPoint3_ZERO), Vector(NiPoint3_ZERO), fSquaredLength(0.0f) {}
 
         NiPoint3 Start;
         NiPoint3 Vector;
@@ -1741,10 +1881,10 @@ float CombatThreatMap::FindThreats(Actor* apActor, const NiPoint3& arLocation, f
     }
     return fResult;
 }
-}   // namespace ns_CombatThreatMap_FindThreats_CombatThreatMap
+}   // namespace ns_CombatThreatMap_FindThreats_NiPoint3
 
 // @f4 0x1410a8b00
-namespace ns_CombatThreatMap_FindThreats_CombatThreatMap_2 {
+namespace ns_CombatThreatMap_FindThreats_CombatMathUtilities_Shape {
 class CombatThreat : public NiRefObject
 {
 };
@@ -1879,10 +2019,10 @@ float CombatThreatMap::FindThreats(
     }
     return 0.0f;
 }
-}   // namespace ns_CombatThreatMap_FindThreats_CombatThreatMap_2
+}   // namespace ns_CombatThreatMap_FindThreats_CombatMathUtilities_Shape
 
 // @f4 0x1410a8c00
-namespace ns_CombatThreatMap_FindThreats_CombatThreatMap_3 {
+namespace ns_CombatThreatMap_FindThreats_BSPointerHandle {
 class Actor;
 
 template <uint32_t IDBits, uint32_t AgeBits>
@@ -2043,7 +2183,7 @@ struct FindThreatsLambda {
     BSScrapArray<NiPointer<CombatThreat> >* pThreatArray;
 };
 
-int32_t lambda_d01f0cae_operator_call(FindThreatsLambda* pLambda, uint32_t uiKey, const NiPointer<CombatThreat>* pValue);
+int32_t CombatThreatMap_lambda_d01f0cae_operator_call(FindThreatsLambda* pLambda, uint32_t uiKey, const NiPointer<CombatThreat>* pValue);
 
 class CombatThreatMap {
 public:
@@ -2098,7 +2238,7 @@ float CombatThreatMap::FindThreats(
         }
         int32_t eResult = 1;
         for (; it.pCur != pEnd && eResult == 1; ++it) {
-            eResult = lambda_d01f0cae_operator_call(&kFunctor, it.pCur->key, &it.pCur->value);
+            eResult = CombatThreatMap_lambda_d01f0cae_operator_call(&kFunctor, it.pCur->key, &it.pCur->value);
         }
 
         kLock.Leave();
@@ -2117,10 +2257,10 @@ float CombatThreatMap::FindThreats(
 
     return fTotalDamage;
 }
-}   // namespace ns_CombatThreatMap_FindThreats_CombatThreatMap_3
+}   // namespace ns_CombatThreatMap_FindThreats_BSPointerHandle
 
 // @f4 0x1410a8db0
-namespace ns_CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat {
+namespace ns_CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat {
 // A reference-counted engine object: a vtable, then the count at +0x08.
 // src: reasoned name
 struct NiRefObject
@@ -2168,7 +2308,7 @@ struct BSTArray
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* apBase);
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* apBase);
 extern "C" void BSScrapArrayAllocator_Deallocate(BSTArray* apArray);
-extern "C" float CombatThreatMap_FindThreats_CombatThreatMap(void* a1, void* a2, void* a3, float a4, float a5, BSTArray* apList, void* a6);
+extern "C" float CombatThreatMap_FindThreats_NiPoint3(void* a1, void* a2, void* a3, float a4, float a5, BSTArray* apList, void* a6);
 
 // Default-constructs the array.  src: reasoned name
 inline void ArrayInit(BSTArray* apArray)
@@ -2209,18 +2349,18 @@ struct LocalRecord
 
 // Builds a temporary list, queries the scene, and releases the list.
 // src: reasoned name
-float CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat(void* a1, void* a2, void* a3, float a4, float a5, void* a6)
+float CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat(void* a1, void* a2, void* a3, float a4, float a5, void* a6)
 {
     LocalRecord record;
     ArrayInit(&record.m_list);
-    float result = CombatThreatMap_FindThreats_CombatThreatMap(a1, a2, a3, a4, a5, &record.m_list, a6);
+    float result = CombatThreatMap_FindThreats_NiPoint3(a1, a2, a3, a4, a5, &record.m_list, a6);
     ArrayFini(&record.m_list);
     return result;
 }
-}   // namespace ns_CombatThreatMap_CalculateThreatScore_Actor_NiPoint3_float_float_CombatThreat
+}   // namespace ns_CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat
 
 // @f4 0x1410a8ea0
-namespace ns_CombatThreatMap_CalculateThreatScore_Actor_CombatMathUtilities_Shape_float_float_CombatThreat {
+namespace ns_CombatThreatMap_CalculateThreatScore_CombatMathUtilities {
 struct Actor;
 struct Shape;
 struct CombatThreat;
@@ -2262,7 +2402,7 @@ struct CombatThreat
 };
 
 // src: PC_PDB_2019 0x1410a8ea0
-float CombatThreatMap_CalculateThreatScore_Actor_CombatMathUtilities_Shape_float_float_CombatThreat(CombatThreatMap* self, Actor* actor, const Shape& shape, float a3, float a4, const CombatThreat* threat)
+float CombatThreatMap_CalculateThreatScore_CombatMathUtilities(CombatThreatMap* self, Actor* actor, const Shape& shape, float a3, float a4, const CombatThreat* threat)
 {
     Wrapper w;
     ScrapArray* threats = &w.threats;
@@ -2293,10 +2433,10 @@ float CombatThreatMap_CalculateThreatScore_Actor_CombatMathUtilities_Shape_float
     BSTArrayBase_dtor(&threats->base);
     return score;
 }
-}   // namespace ns_CombatThreatMap_CalculateThreatScore_Actor_CombatMathUtilities_Shape_float_float_CombatThreat
+}   // namespace ns_CombatThreatMap_CalculateThreatScore_CombatMathUtilities
 
 // @f4 0x1410a8f90
-namespace ns_CombatThreatMap_CalculateThreatScore_CombatThreatMap {
+namespace ns_CombatThreatMap_CalculateThreatScore_BSPointerHandle {
 // src: PC_PDB_2019 0x1410a8f90
 
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
@@ -2346,14 +2486,14 @@ struct BSScrapArrayAllocator {
     uint32_t uiCapacity;
 };
 
-struct BSScrapArray_1410a8f90 : BSScrapArrayAllocator, BSTArrayBase {
-    BSScrapArray_1410a8f90() {
+struct LocalBSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
+    LocalBSScrapArray() {
         pScrapHeap = 0;
         pData = 0;
         uiCapacity = 0;
         BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this));
     }
-    ~BSScrapArray_1410a8f90() {
+    ~LocalBSScrapArray() {
         NiPointer<CombatThreat>* p = pData;
         if (p) {
             uint32_t n = size;
@@ -2386,18 +2526,18 @@ public:
                                float afStartTime, float afEndTime) const;
 };
 
-float CombatThreatMap_FindThreats_CombatThreatMap_3(const CombatThreatMap* self,
+float CombatThreatMap_FindThreats_BSPointerHandle(const CombatThreatMap* self,
                     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor,
                     const Shape& shape,
                     float afHealth, float afStartTime, float afEndTime,
-                    BSScrapArray_1410a8f90& threatArray,
+                    LocalBSScrapArray& threatArray,
                     const CombatThreat* zero) throw();
 
 float CombatThreatMap::CalculateThreatScore(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor,
                                             const NiPoint3& arLocation, float afRadius, float afHealth,
                                             float afStartTime, float afEndTime) const
 {
-    BSScrapArray_1410a8f90 threatArray;
+    LocalBSScrapArray threatArray;
 
     Shape shape;
     shape.flag = CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
@@ -2408,9 +2548,9 @@ float CombatThreatMap::CalculateThreatScore(BSPointerHandle<Actor, BSUntypedPoin
     shape.unk00 = 0;
     shape.unk03 = 0;
 
-    return CombatThreatMap_FindThreats_CombatThreatMap_3(this, ahActor, shape, afHealth, afStartTime, afEndTime, threatArray, 0);
+    return CombatThreatMap_FindThreats_BSPointerHandle(this, ahActor, shape, afHealth, afStartTime, afEndTime, threatArray, 0);
 }
-}   // namespace ns_CombatThreatMap_CalculateThreatScore_CombatThreatMap
+}   // namespace ns_CombatThreatMap_CalculateThreatScore_BSPointerHandle
 
 // @f4 0x1410a90d0
 namespace ns_CombatThreatMap_CheckLocationForThreats {
@@ -2559,7 +2699,7 @@ bool CombatThreatMap_CheckLocationForThreats(ThreatMap &map, const ActorHandle &
 namespace ns_CombatThreatMap_SaveGame {
 struct SaveStream;
 
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(SaveStream* stream, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue(SaveStream* stream, uint32_t count);
 
 // Writes each table entry to the stream it captures.
 struct WriteEntryFunctor
@@ -2595,7 +2735,7 @@ struct SavedTables
 
 void SavedTables::CombatThreatMap_SaveGame(SaveStream* stream)
 {
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(stream, entries.size());
+    BGSSaveGameBuffer_SaveVariableSizedValue(stream, entries.size());
     WriteEntryFunctor functor = { &stream };
     entries.BSTScatterTableBase_ForEachImpl_lambda_382bbbf8(functor);
     trailing.AITimeStamp_SaveGame(stream);
@@ -2908,7 +3048,7 @@ float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t arg1, uint64_t arg
 }   // namespace ns_CombatThreatMap_CalculateExplosionThreatRadius
 
 // @f4 0x1410a9860
-namespace ns_lambda_1556aa87_operator_call {
+namespace ns_CombatThreatMap_lambda_1556aa87_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -2926,7 +3066,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_1556aa87_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatThreatMap_lambda_1556aa87_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -2935,10 +3075,10 @@ uint32_t lambda_1556aa87_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_1556aa87_operator_call
+}   // namespace ns_CombatThreatMap_lambda_1556aa87_operator_call
 
 // @f4 0x1410a98d0
-namespace ns_lambda_f38caf01_operator_call {
+namespace ns_CombatThreatMap_lambda_f38caf01_operator_call {
 struct Node
 {
     uint8_t unk00;
@@ -2956,7 +3096,7 @@ struct NodeRef
     Node* node;
 };
 
-uint32_t lambda_f38caf01_operator_call(NodeRef* a_this, Node* a_node)
+uint32_t CombatThreatMap_lambda_f38caf01_operator_call(NodeRef* a_this, Node* a_node)
 {
     if ((a_node->flags & 0x80) ||
         CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
@@ -2965,10 +3105,10 @@ uint32_t lambda_f38caf01_operator_call(NodeRef* a_this, Node* a_node)
     }
     return 0;
 }
-}   // namespace ns_lambda_f38caf01_operator_call
+}   // namespace ns_CombatThreatMap_lambda_f38caf01_operator_call
 
 // @f4 0x1410a9940
-namespace ns_lambda_37c0ec26_operator_call {
+namespace ns_CombatThreatMap_lambda_37c0ec26_operator_call {
 struct Node {
     uint8_t unk00;
     uint8_t unk01;
@@ -2980,7 +3120,7 @@ typedef bool (*PredFn)(Node*, Node*);
 extern PredFn** CombatMathUtilities_pCheckIntersectionFunctionArray;
 
 // src: reasoned name (evaluate node predicate via 2D dispatch table)
-int lambda_37c0ec26_operator_call(Node** a, Node* b) {
+int CombatThreatMap_lambda_37c0ec26_operator_call(Node** a, Node* b) {
     if ((b->flags & 0x80) != 0) {
         Node* n = *a;
         if (CombatMathUtilities_pCheckIntersectionFunctionArray[b->type][n->type](b, n) != ((b->flags & 1) != 0)) {
@@ -2989,10 +3129,10 @@ int lambda_37c0ec26_operator_call(Node** a, Node* b) {
     }
     return true;
 }
-}   // namespace ns_lambda_37c0ec26_operator_call
+}   // namespace ns_CombatThreatMap_lambda_37c0ec26_operator_call
 
 // @f4 0x1410a99e0
-namespace ns_lambda_9c04280e_operator_call {
+namespace ns_CombatThreatMap_lambda_9c04280e_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -3193,10 +3333,10 @@ BSContainer::ForEachResult lambda_9c04280e47993e33d810220192b6c744::operator()(u
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_9c04280e_operator_call
+}   // namespace ns_CombatThreatMap_lambda_9c04280e_operator_call
 
 // @f4 0x1410a9b90
-namespace ns_lambda_d01f0cae_operator_call {
+namespace ns_CombatThreatMap_lambda_d01f0cae_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -3369,10 +3509,10 @@ BSContainer::ForEachResult lambda_d01f0cae6567f8c47dea01d1ea997392::operator()(u
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_d01f0cae_operator_call
+}   // namespace ns_CombatThreatMap_lambda_d01f0cae_operator_call
 
 // @f4 0x1410a9d10
-namespace ns_lambda_42492db2_operator_call {
+namespace ns_CombatThreatMap_lambda_42492db2_operator_call {
 namespace CombatMathUtilities
 {
     class Shape
@@ -3490,63 +3630,238 @@ BSContainer::ForEachResult lambda_42492db2c56243c15d783fe48a92317a::operator()(
 
     return found ? BSContainer::Stop : BSContainer::Continue;
 }
-}   // namespace ns_lambda_42492db2_operator_call
+}   // namespace ns_CombatThreatMap_lambda_42492db2_operator_call
+
+// @f4 0x1410a9df0
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_CombatThreatMap_lambda_6945c082_operator_call {
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+    };
+}
+
+namespace CombatMathUtilities
+{
+    class Shape;
+}
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>: the handle bits; copied member-wise)
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : iBits(arOther.iBits) {}
+
+    unsigned int iBits;   // 0x0
+};
+
+// src: PC_PDB_2019 (BSPointerHandle: a typed handle)
+template <class T, class Untyped>
+class BSPointerHandle : public Untyped
+{
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arOther) : Untyped(arOther) {}
+};
+
+class Actor;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+template <class T, class U>
+inline bool operator==(const BSPointerHandle<T, U>& arLhs, const BSPointerHandle<T, U>& arRhs)
+{
+    return arLhs.iBits == arRhs.iBits;
+}
+
+template <class T, class U>
+inline bool operator!=(const BSPointerHandle<T, U>& arLhs, const BSPointerHandle<T, U>& arRhs)
+{
+    return arLhs.iBits != arRhs.iBits;
+}
+
+// src: PC_PDB_2019 (CombatObjectBase: the class type in slot 2)
+class CombatObjectBase
+{
+public:
+    virtual ~CombatObjectBase();
+    virtual void unresolved_vfunc_1();
+    virtual unsigned int GetObjectType() const;   // slot 2 (+0x10)
+
+    static unsigned int GenerateClassType(const char* apName);
+};
+
+// src: PC_PDB_2019 (CombatThreat: position 0x18, radius 0x30, time window 0x48/0x4c, attacker/target 0x54/0x58, velocity 0x5c)
+class CombatThreat : public CombatObjectBase
+{
+public:
+    // Whether the threat comes from someone else and is aimed at the actor (or at no one in particular).
+    bool ThreatensActor(ActorHandle arhActor) const
+    {
+        return hAttacker != arhActor && (!hTarget.iBits || hTarget == arhActor);
+    }
+
+    char cData08[0x18 - 0x8];
+    NiPoint3 kPosition;    // 0x18
+    char cData24[0x30 - 0x24];
+    float fRadius;         // 0x30
+    char cData34[0x48 - 0x34];
+    float fStartTime;      // 0x48
+    float fEndTime;        // 0x4c
+    char cData50[0x54 - 0x50];
+    ActorHandle hAttacker; // 0x54
+    ActorHandle hTarget;   // 0x58
+    NiPoint3 kVelocity;    // 0x5c
+};
+
+extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;   // first-use guard of the class type below
+extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;   // CombatThreatExplosion's class type
+
+// src: PC_PDB_2019 (CombatThreatExplosion: a threat from an explosion)
+class CombatThreatExplosion : public CombatThreat
+{
+public:
+    static unsigned int GetClassType()
+    {
+        if (!(CombatThreatExplosion_GetClassType_local_static_guard & 1))
+        {
+            CombatThreatExplosion_GetClassType_local_static_guard |= 1;
+            CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase::GenerateClassType("CombatThreatExplosion");
+        }
+        return CombatThreatExplosion_GetClassType_uiclassType;
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* get() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPathingAvoidNode: a sphere to keep away from)
+struct BSPathingAvoidNode
+{
+    NiPoint3 kCenter;   // 0x00
+    char cData0C[0x18 - 0xc];
+    float fRadius;      // 0x18
+    float fCost;        // 0x1c
+    int eType;          // 0x20
+
+    void SetSphere(const NiPoint3& arCenter, float afRadius) { eType = 4; fRadius = afRadius; kCenter = arCenter; }
+};
+
+// src: PC_PDB_2019 (CombatPathingRequest: the actor's handle at 0x140)
+class CombatPathingRequest
+{
+public:
+    void AddAvoidNode(const BSPathingAvoidNode& arNode);   // AddAvoidNode
+
+    char cData00[0x140];
+    ActorHandle hActor;   // 0x140
+};
+
+extern float AITimer_fTimer;   // the current combat time
+extern SettingT<GameSettingCollection> fCombatThreatSetupPathStartTime;
+extern SettingT<GameSettingCollection> fCombatThreatSetupPathEndTime;
+extern SettingT<GameSettingCollection> fCombatThreatSetupPathAnticipateTime;
+extern SettingT<GameSettingCollection> fCombatThreatSetupPathAvoidNodeCost;
+
+// The lambda in the combat threat map that adds an avoid node for each explosion threatening the pathing actor.
+class lambda_6945c082a0351eb8eb2746ffe9620434
+{
+public:
+    BSContainer::ForEachResult operator()(unsigned int, const NiPointer<CombatThreat>& arspThreat) const;
+
+    CombatPathingRequest* const& rpRequest;
+};
+
+// src: PC_PDB_2019 0x1410a9df0
+BSContainer::ForEachResult lambda_6945c082a0351eb8eb2746ffe9620434::operator()(unsigned int, const NiPointer<CombatThreat>& arspThreat) const
+{
+    if (arspThreat->GetObjectType() == CombatThreatExplosion::GetClassType())
+    {
+        CombatPathingRequest* pRequest = rpRequest;
+        CombatThreat* pThreat = arspThreat.get();
+        if (pThreat->ThreatensActor(pRequest->hActor)
+            && !(pThreat->fStartTime - AITimer_fTimer > fCombatThreatSetupPathEndTime.uValue.f)
+            && pThreat->fEndTime - AITimer_fTimer >= fCombatThreatSetupPathStartTime.uValue.f)
+        {
+            BSPathingAvoidNode kNode;
+            kNode.SetSphere(fCombatThreatSetupPathAnticipateTime.uValue.f * pThreat->kVelocity + pThreat->kPosition, arspThreat->fRadius);
+            kNode.fCost = fCombatThreatSetupPathAvoidNodeCost.uValue.f;
+            pRequest->AddAvoidNode(kNode);
+        }
+    }
+    return BSContainer::Continue;
+}
+}   // namespace ns_CombatThreatMap_lambda_6945c082_operator_call
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410a9f40
-namespace ns_lambda_382bbbf8_operator_call {
-extern "C" void BGSSaveGameBuffer_SaveFormID_u_int_u_int(void* self, uint32_t value, uint32_t flags);
-extern "C" void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(void* self, void* value);
+namespace ns_CombatThreatMap_lambda_382bbbf8_operator_call {
+extern "C" void BGSSaveGameBuffer_SaveFormID(void* self, uint32_t value, uint32_t flags);
+extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
-extern "C" int lambda_382bbbf8_operator_call(void** self, uint32_t* a, void** b)
+extern "C" int CombatThreatMap_lambda_382bbbf8_operator_call(void** self, uint32_t* a, void** b)
 {
     void* inner = *self;
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(*static_cast<void**>(inner), *a, 0);
-    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(*static_cast<void**>(*self), *b);
+    BGSSaveGameBuffer_SaveFormID(*static_cast<void**>(inner), *a, 0);
+    CombatObjectT_Save_CombatObject(*static_cast<void**>(*self), *b);
     return 1;
 }
-}   // namespace ns_lambda_382bbbf8_operator_call
+}   // namespace ns_CombatThreatMap_lambda_382bbbf8_operator_call
 
 // @f4 0x1410a9fa0
-namespace ns_lambda_29587eb7_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatThreatMap_lambda_29587eb7_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_29587eb7_operator_call(unsigned int* apValue, void** appObject)
+bool CombatThreatMap_lambda_29587eb7_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_29587eb7_operator_call
+}   // namespace ns_CombatThreatMap_lambda_29587eb7_operator_call
 
 // @f4 0x1410aa020
-namespace ns_lambda_cf2bf8c2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatThreatMap_lambda_cf2bf8c2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_cf2bf8c2_operator_call(unsigned int* apValue, void** appObject)
+bool CombatThreatMap_lambda_cf2bf8c2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_cf2bf8c2_operator_call
+}   // namespace ns_CombatThreatMap_lambda_cf2bf8c2_operator_call
 
 // @f4 0x1410aa0a0
-namespace ns_lambda_2f8655f8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatThreatMap_lambda_2f8655f8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_2f8655f8_operator_call(unsigned int* apValue, void** appObject)
+bool CombatThreatMap_lambda_2f8655f8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_2f8655f8_operator_call
+}   // namespace ns_CombatThreatMap_lambda_2f8655f8_operator_call
 
 // @f4 0x1410aa130
-namespace ns_lambda_367007b3_operator_call {
+namespace ns_CombatThreatMap_lambda_367007b3_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -3558,27 +3873,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_367007b3_operator_call(void* context, Entry** item)
+bool CombatThreatMap_lambda_367007b3_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_367007b3_operator_call
+}   // namespace ns_CombatThreatMap_lambda_367007b3_operator_call
 
 // @f4 0x1410aa180
-namespace ns_lambda_367007b3_helper_func_cdecl {
+namespace ns_CombatThreatMap_lambda_367007b3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3586,51 +3901,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_367007b3_helper_func_cdecl(ManagedObject* const& object)
+bool CombatThreatMap_lambda_367007b3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_367007b3_helper_func_cdecl
+}   // namespace ns_CombatThreatMap_lambda_367007b3_helper_func_cdecl
 
 // @f4 0x1410aa200
-namespace ns_lambda_50354582_operator_call {
+namespace ns_CombatThreatMap_lambda_50354582_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_50354582_operator_call(void*, void** handle)
+bool CombatThreatMap_lambda_50354582_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_50354582_operator_call
+}   // namespace ns_CombatThreatMap_lambda_50354582_operator_call
 
 // @f4 0x1410aa220
-namespace ns_lambda_50354582_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatThreatMap_lambda_50354582_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_50354582_helper_func_cdecl(void* entry)
+bool CombatThreatMap_lambda_50354582_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_50354582_helper_func_cdecl
+}   // namespace ns_CombatThreatMap_lambda_50354582_helper_func_cdecl
 
 // @f4 0x1410aa250
-namespace ns_lambda_2d00aead_operator_call {
+namespace ns_CombatThreatMap_lambda_2d00aead_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3638,26 +3953,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2d00aead_operator_call(void* context, ManagedObject* const& object)
+bool CombatThreatMap_lambda_2d00aead_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2d00aead_operator_call
+}   // namespace ns_CombatThreatMap_lambda_2d00aead_operator_call
 
 // @f4 0x1410aa2a0
-namespace ns_lambda_2d00aead_helper_func_cdecl {
+namespace ns_CombatThreatMap_lambda_2d00aead_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -3665,45 +3980,45 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2d00aead_helper_func_cdecl(ManagedObject* const& object)
+bool CombatThreatMap_lambda_2d00aead_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2d00aead_helper_func_cdecl
+}   // namespace ns_CombatThreatMap_lambda_2d00aead_helper_func_cdecl
 
 // @f4 0x1410aa340
-namespace ns_CombatMathUtilities_GenericShape_ctor_CombatThreatMap {
+namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap {
 struct Rec { char b[0xa0]; };
 
-Rec* CombatMathUtilities_GenericShape_ctor_CombatThreatMap(Rec* dst, const Rec* src) {
+Rec* CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap(Rec* dst, const Rec* src) {
     memcpy_s(dst, 0xa0, src, 0x44);
     return dst;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_CombatThreatMap
+}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Capsule_CombatThreatMap
 
 // @f4 0x1410aa370
-namespace ns_CombatMathUtilities_GenericShape_ctor_CombatThreatMap_2 {
-uint64_t CombatMathUtilities_GenericShape_ctor_CombatThreatMap_2(uint64_t arg1, uint64_t arg2)
+namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap {
+uint64_t CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap(uint64_t arg1, uint64_t arg2)
 {
     static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x48) + 0x58)), reinterpret_cast<const void*>(arg2), static_cast<size_t>(0x48)));
     return arg1;
 }
-}   // namespace ns_CombatMathUtilities_GenericShape_ctor_CombatThreatMap_2
+}   // namespace ns_CombatMathUtilities_GenericShape_ctor_SweptShape_Cone_CombatThreatMap
 
 // @f4 0x1410aa3a0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat {
 struct RefObj {
     virtual ~RefObj();
     virtual void DeleteThis();
@@ -3798,11 +4113,11 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat
 
 // @f4 0x1410aa530
-namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatThreatMap {
-extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_11;
+namespace ns_CombatMathUtilities_CreateGenericMovingShape_Capsule {
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
 
 class NiPoint3 {
 public:
@@ -3873,7 +4188,7 @@ public:
     NiPoint3 Translation;
 
     SweptShape(const T& arShape, const NiPoint3& arTrans, bool abMoved)
-        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_11), mShape(arShape), Translation(arTrans) {
+        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_Capsule_2), mShape(arShape), Translation(arTrans) {
         this->bMoved = abMoved;
     }
 };
@@ -3902,11 +4217,11 @@ GenericShape CreateGenericMovingShape<SweptShape<Capsule>>(
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatThreatMap
+}   // namespace ns_CombatMathUtilities_CreateGenericMovingShape_Capsule
 
 // @f4 0x1410aa710
-namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatThreatMap_2 {
-extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_12;
+namespace ns_CombatMathUtilities_CreateGenericMovingShape_Cone {
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
 
 class NiPoint3 {
 public:
@@ -3977,7 +4292,7 @@ public:
     NiPoint3 Translation;
 
     SweptShape(const T& arShape, const NiPoint3& arTrans, bool abMoved)
-        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_12), mShape(arShape), Translation(arTrans) {
+        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_Cone_2), mShape(arShape), Translation(arTrans) {
         this->bMoved = abMoved;
     }
 };
@@ -4006,11 +4321,11 @@ GenericShape CreateGenericMovingShape<SweptShape<Cone>>(
 }
 
 }  // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatThreatMap_2
+}   // namespace ns_CombatMathUtilities_CreateGenericMovingShape_Cone
 
 // @f4 0x1410aa900
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Capsule {
-extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_5;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 
 class NiPoint3 {
 public:
@@ -4081,7 +4396,7 @@ public:
     NiPoint3 Translation;
 
     SweptShape(const T& arShape, const NiPoint3& arTrans, bool abMoved)
-        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_5), mShape(arShape), Translation(arTrans) {
+        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_Capsule), mShape(arShape), Translation(arTrans) {
         this->bMoved = abMoved;
     }
 };
@@ -4114,7 +4429,7 @@ GenericShape CreateGenericMovingShape<Capsule>(
 
 // @f4 0x1410aaac0
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Cone {
-extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_2;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
 class NiPoint3 {
 public:
@@ -4185,7 +4500,7 @@ public:
     NiPoint3 Translation;
 
     SweptShape(const T& arShape, const NiPoint3& arTrans, bool abMoved)
-        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_2), mShape(arShape), Translation(arTrans) {
+        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_Cone), mShape(arShape), Translation(arTrans) {
         this->bMoved = abMoved;
     }
 };
@@ -4218,7 +4533,7 @@ GenericShape CreateGenericMovingShape<Cone>(
 
 // @f4 0x1410aac80
 namespace ns_CombatMathUtilities_CreateGenericMovingShape_CombatMathUtilities_Sphere {
-extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType;
+extern "C" uint32_t CombatMathUtilities_ShapeT_uiShapeType_Sphere;
 
 class NiPoint3 {
 public:
@@ -4289,7 +4604,7 @@ public:
     NiPoint3 Translation;
 
     SweptShape(const T& arShape, const NiPoint3& arTrans, bool abMoved)
-        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType), mShape(arShape), Translation(arTrans) {
+        : ShapeT<SweptShape<T> >(CombatMathUtilities_ShapeT_uiShapeType_Sphere), mShape(arShape), Translation(arTrans) {
         this->bMoved = abMoved;
     }
 };
@@ -4322,12 +4637,12 @@ GenericShape CreateGenericMovingShape<Sphere>(
 
 // @f4 0x1410aae10
 namespace ns_FindFirstGreaterEqualSorted_CombatThreatMap {
-void FindFirstGreaterEqualSorted_CombatThreatMap_2(void* apA, void* apB, void* apC, void* apOut);
+void FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(void* apA, void* apB, void* apC, void* apOut);
 
 void FindFirstGreaterEqualSorted_CombatThreatMap(void* apA, void* apB, void* apC)
 {
 	char acBuffer[8];
-	FindFirstGreaterEqualSorted_CombatThreatMap_2(apA, apB, apC, acBuffer);
+	FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(apA, apB, apC, acBuffer);
 }
 }   // namespace ns_FindFirstGreaterEqualSorted_CombatThreatMap
 
@@ -4413,7 +4728,7 @@ class CombatThreat : public CombatObject {
 // The save and load of combat objects.  src: modding community (Buffout 4 PDB, name)
 struct CombatObjectSaver {
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
-    static void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
+    static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
 // A hash table: ids to combat threats.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
@@ -4443,7 +4758,7 @@ struct SaveThreats {
     BSContainer::ForEachResult operator()(uint32_t& id, NiPointer<CombatThreat>& threat)
     {
         buffer->SaveFormID(id, 0);
-        CombatObjectSaver::CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(buffer, threat);
+        CombatObjectSaver::CombatObjectT_Save_CombatObject(buffer, threat);
         return BSContainer::kContinue;
     }
 };
@@ -4500,7 +4815,7 @@ struct ScatterTable {
 };
 
 // Forward declaration of the lambda's operator()
-int lambda_42492db2_operator_call(__int64 pFunctor, uint32_t key, __int64* pValue);
+int CombatThreatMap_lambda_42492db2_operator_call(__int64 pFunctor, uint32_t key, __int64* pValue);
 
 void BSTScatterTableBase_ForEachImpl_lambda_42492db2(ScatterTable* pTableBase, __int64 pFunctor)
 {
@@ -4522,7 +4837,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_42492db2(ScatterTable* pTableBase, _
     while (pCurrent != pEnd) {
         if (result != 1)
             break;
-        result = lambda_42492db2_operator_call(pFunctor, pCurrent->Key, &pCurrent->Value);
+        result = CombatThreatMap_lambda_42492db2_operator_call(pFunctor, pCurrent->Key, &pCurrent->Value);
         do
             ++pCurrent;
         while (pCurrent < pScanEnd && pCurrent->pNext == nullptr);
@@ -4532,7 +4847,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_42492db2(ScatterTable* pTableBase, _
 
 // @f4 0x1410ab0a0
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6945c082 {
-int lambda_6945c082_operator_call(void* context, uint32_t id, void* value);
+int CombatThreatMap_lambda_6945c082_operator_call(void* context, uint32_t id, void* value);
 struct ListEntry { uint32_t id; uint32_t hint; void* value; void* owner; };
 class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
@@ -4554,7 +4869,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* con
     while (it != stop) {
         if (result != 1)
             break;
-        result = lambda_6945c082_operator_call(context, it->id, &it->value);
+        result = CombatThreatMap_lambda_6945c082_operator_call(context, it->id, &it->value);
         do {
             ++it;
         } while (it < end && it->owner == 0);
@@ -4565,7 +4880,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_6945c082(EntryTable* table, void* con
 
 // @f4 0x1410ab140
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_9c04280e {
-int lambda_9c04280e_operator_call(void* context, uint32_t id, void* value);
+int CombatThreatMap_lambda_9c04280e_operator_call(void* context, uint32_t id, void* value);
 struct ListEntry { uint32_t id; uint32_t hint; void* value; void* owner; };
 class EntryTable { public:
     uint32_t flag; uint32_t count; uint64_t reserved08; uint64_t reserved10; uint64_t reserved18; ListEntry* entries; };
@@ -4587,7 +4902,7 @@ int BSTScatterTableBase_ForEachImpl_lambda_9c04280e(EntryTable* table, void* con
     while (it != stop) {
         if (result != 1)
             break;
-        result = lambda_9c04280e_operator_call(context, it->id, &it->value);
+        result = CombatThreatMap_lambda_9c04280e_operator_call(context, it->id, &it->value);
         do {
             ++it;
         } while (it < end && it->owner == 0);
@@ -4617,7 +4932,7 @@ struct CombatThreatTable {
 };
 
 // Invokes the caller's functor on one populated slot.
-int lambda_d01f0cae_operator_call(void* functor, uint32_t key, void* value);
+int CombatThreatMap_lambda_d01f0cae_operator_call(void* functor, uint32_t key, void* value);
 
 void BSTScatterTableBase_ForEachImpl_lambda_d01f0cae(CombatThreatTable* table, void* aFunctor) {
     ThreatTableEntry* pTable = table->pTable;
@@ -4636,7 +4951,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_d01f0cae(CombatThreatTable* table, v
     while (current != last) {
         if (keepGoing != 1)
             break;
-        keepGoing = lambda_d01f0cae_operator_call(aFunctor, current->key, &current->value);
+        keepGoing = CombatThreatMap_lambda_d01f0cae_operator_call(aFunctor, current->key, &current->value);
         do
             ++current;
         while (current < end && current->pNext == nullptr);
@@ -4874,7 +5189,7 @@ void LockedTable::CombatThreatMap_ForEachThreat_lambda_d01f0cae(void* item)
 }   // namespace ns_CombatThreatMap_ForEachThreat_lambda_d01f0cae
 
 // @f4 0x1410ab3c0
-namespace ns_BSTScatterTableKernel_GetAt_CombatThreatMap {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap {
 struct RefCountedObject {
     virtual void unk00();
     virtual void Destroy();
@@ -4898,7 +5213,7 @@ struct HashTable {
     HashEntry* buckets;
 };
 
-bool BSTScatterTableKernel_GetAt_CombatThreatMap(HashTable* table, HashEntry* buckets, uint32_t hash, const uint32_t* key, RefCountedObject** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap(HashTable* table, HashEntry* buckets, uint32_t hash, const uint32_t* key, RefCountedObject** out)
 {
     HashEntry* found = 0;
     if (buckets) {
@@ -4931,10 +5246,10 @@ bool BSTScatterTableKernel_GetAt_CombatThreatMap(HashTable* table, HashEntry* bu
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap
 
 // @f4 0x1410ab460
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_NiPointer_CombatThreat_bool {
+namespace ns_BSTScatterTableBase_KillTable_CombatThreat {
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
 extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
@@ -4996,12 +5311,12 @@ struct HashMap
 	void* m_allocator;                  // 18
 	HashMapEntry* m_entries;  // 20
 
-	void BSTScatterTableBase_KillTable_void_u_int_NiPointer_CombatThreat_bool(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries);
+	void BSTScatterTableBase_KillTable_CombatThreat(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries);
 };
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap::BSTScatterTableBase_KillTable_void_u_int_NiPointer_CombatThreat_bool(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries)
+void HashMap::BSTScatterTableBase_KillTable_CombatThreat(void (*a_visit)(HashMapEntry*, RefPointer*), bool a_freeEntries)
 {
 	if (m_entries)
 	{
@@ -5031,10 +5346,10 @@ void HashMap::BSTScatterTableBase_KillTable_void_u_int_NiPointer_CombatThreat_bo
 	m_free = m_capacity;
 	m_good = m_capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_NiPointer_CombatThreat_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_CombatThreat
 
 // @f4 0x1410ab530
-namespace ns_CombatObjectT_Load_BGSLoadGameBuffer_NiPointer_CombatThreat {
+namespace ns_CombatObjectT_Load_CombatThreat {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -5042,11 +5357,11 @@ struct RefCounted
 	long iRefCount;
 };
 
-RefCounted* CombatObjectT_Load_CombatObject(void* apThis);
+RefCounted* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* apThis);
 
-void CombatObjectT_Load_BGSLoadGameBuffer_NiPointer_CombatThreat(void* apThis, RefCounted** apOut)
+void CombatObjectT_Load_CombatThreat(void* apThis, RefCounted** apOut)
 {
-	RefCounted* pNew = CombatObjectT_Load_CombatObject(apThis);
+	RefCounted* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apThis);
 	RefCounted* pOld = *apOut;
 	if (pOld != pNew)
 	{
@@ -5057,10 +5372,10 @@ void CombatObjectT_Load_BGSLoadGameBuffer_NiPointer_CombatThreat(void* apThis, R
 			pOld->DeleteThis();
 	}
 }
-}   // namespace ns_CombatObjectT_Load_BGSLoadGameBuffer_NiPointer_CombatThreat
+}   // namespace ns_CombatObjectT_Load_CombatThreat
 
 // @f4 0x1410ab570
-namespace ns_BSTScatterTableKernel_SetAt_CombatThreatMap {
+namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor {
 struct NiRefObj {
     virtual ~NiRefObj();
     virtual void DeleteThis();
@@ -5104,8 +5419,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatThreatMap(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatThreat(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -5138,10 +5453,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreatMap(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreat(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -5161,10 +5476,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor
 
 // @f4 0x1410ab740
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatThreatMap {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableKernel {
 struct Key {
     uint32_t value;
 };
@@ -5174,36 +5489,36 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_CombatThreatMap(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_CombatThreatMap(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_CombatThreat(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_CombatThreatMap(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableKernel(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_CombatThreatMap(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_CombatThreatMap(object);
+    while (!BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_CombatThreat(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatThreatMap
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableKernel
 
 // @f4 0x1410ab7d0
-namespace ns_SortedInsert_CombatThreatMap {
-extern "C" int32_t FindFirstGreaterEqualSorted_CombatThreatMap_2(void* self, void* param_rdx, void* param_r8, void** out);
+namespace ns_SortedInsert_CombatThreat {
+extern "C" int32_t FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(void* self, void* param_rdx, void* param_r8, void** out);
 extern "C" void BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(void* self, uint32_t index, void* value);
 
-extern "C" int32_t SortedInsert_CombatThreatMap(void* self, void* param_rdx, void* param_r8)
+extern "C" int32_t SortedInsert_CombatThreat(void* self, void* param_rdx, void* param_r8)
 {
     void* local;
-    int32_t index = FindFirstGreaterEqualSorted_CombatThreatMap_2(self, param_rdx, param_r8, &local);
+    int32_t index = FindFirstGreaterEqualSorted_NiPointer_CombatThreat_SortThreatFunctor_BSScrapArrayAllocator_bool(self, param_rdx, param_r8, &local);
     if (index != -1) {
         BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert(self, (uint32_t)index, param_rdx);
     }
     return index;
 }
-}   // namespace ns_SortedInsert_CombatThreatMap
+}   // namespace ns_SortedInsert_CombatThreat
 
 // @f4 0x1410ab820
 namespace ns_AutoRegisterCombatObject_CombatThreatExplosion_ctor {
@@ -5221,16 +5536,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_392;
+extern char AutoRegisterFactory_vftable_CombatThreatExplosion;
 extern char AutoRegisterCombatObject_CombatThreatExplosion_vftable;
 extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatThreatExplosion_ctor(Registrant* object)
@@ -5244,12 +5559,12 @@ Registrant* AutoRegisterCombatObject_CombatThreatExplosion_ctor(Registrant* obje
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_392;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatThreatExplosion;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatThreatExplosion_vftable;
     return object;
@@ -5272,16 +5587,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_394;
+extern char AutoRegisterFactory_vftable_CombatThreatLOF;
 extern char AutoRegisterCombatObject_CombatThreatLOF_vftable;
 extern unsigned int CombatThreatLOF_GetClassType_uiclassType;
 extern unsigned int CombatThreatLOF_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatThreatLOF_ctor(Registrant* object)
@@ -5295,12 +5610,12 @@ Registrant* AutoRegisterCombatObject_CombatThreatLOF_ctor(Registrant* object)
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_394;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatThreatLOF;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatThreatLOF_vftable;
     return object;
@@ -5323,16 +5638,16 @@ struct Registrant {
     void* vtable;
 };
 
-extern char AutoRegisterFactory_vftable_395;
+extern char AutoRegisterFactory_vftable_CombatThreatMelee;
 extern char AutoRegisterCombatObject_CombatThreatMelee_vftable;
 extern unsigned int CombatThreatMelee_GetClassType_uiclassType;
 extern unsigned int CombatThreatMelee_GetClassType_local_static_guard;
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);
-Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+Holder* BSTSingletonImplicit_QInstance_CombatObjectBase();
+void BSCRC32_GenerateCRC_2(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(Manager* manager);
 
 // Registers the object with the factory manager, retrying until it is accepted.
 Registrant* AutoRegisterCombatObject_CombatThreatMelee_ctor(Registrant* object)
@@ -5346,12 +5661,12 @@ Registrant* AutoRegisterCombatObject_CombatThreatMelee_ctor(Registrant* object)
     unsigned int key = id;
     char extra;
     Registrant* target = object;
-    object->vtable = &AutoRegisterFactory_vftable_395;
-    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    object->vtable = &AutoRegisterFactory_vftable_CombatThreatMelee;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
+    BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatThreatMelee_vftable;
     return object;
@@ -5364,15 +5679,15 @@ namespace ns_AutoRegisterCombatObject_CombatThreatProjectile_ctor {
 // type with the combat object factory. The registration object becomes the
 // creator of its own type, keyed by the type's class type.  src: PDB 1.10.155
 
-extern const char string_946[];  // "CombatThreatProjectile"
-extern void* AutoRegisterFactory_vftable_393;         // vtable of the registration base class  src: PDB 1.10.155
+extern const char str_CombatThreatProjectile[];  // "CombatThreatProjectile"
+extern void* AutoRegisterFactory_vftable_CombatThreatProjectile;         // vtable of the registration base class  src: PDB 1.10.155
 extern void* AutoRegisterCombatObject_CombatThreatProjectile_vftable;         // vtable of the registered creator  src: PDB 1.10.155
 extern unsigned int CombatThreatProjectile_GetClassType_uiclassType;  // cached class type of CombatThreatProjectile  src: PDB 1.10.155
 extern unsigned int CombatThreatProjectile_GetClassType_local_static_guard;  // guard of the cached class type  src: PDB 1.10.155
 
 unsigned int CombatObjectBase_GenerateClassType(const char* name);  // CombatObjectBase::GenerateClassType
-void* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();                         // BSTSingletonImplicit<BSTFactoryManager<...> >::QInstance
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* crc, unsigned int key, unsigned int seed);  // BSCRC32::GenerateCRC
+void* BSTSingletonImplicit_QInstance_CombatObjectBase();                         // BSTSingletonImplicit<BSTFactoryManager<...> >::QInstance
+void BSCRC32_GenerateCRC_2(unsigned int* crc, unsigned int key, unsigned int seed);  // BSCRC32::GenerateCRC
 
 // One entry of the factory's scatter table: key, creator, chain link.  src: PDB 1.10.155
 struct FactoryScatterEntry
@@ -5405,10 +5720,10 @@ struct NoOpPreviousValueFunctor
 {
 };
 
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryScatterTable* table, FactoryScatterEntry* entries, unsigned int crc,
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(FactoryScatterTable* table, FactoryScatterEntry* entries, unsigned int crc,
                    const unsigned int* key, const void* const* value,
                    NoOpPreviousValueFunctor* keepPreviousValue);  // SetAt
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryScatterTable* table);                  // Rehash
+void BSTScatterTableBase_Rehash_CombatObjectBase_512(FactoryScatterTable* table);                  // Rehash
 
 void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
 {
@@ -5426,7 +5741,7 @@ void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
     if ((CombatThreatProjectile_GetClassType_local_static_guard & 1) == 0)
     {
         CombatThreatProjectile_GetClassType_local_static_guard |= 1;
-        classType = CombatObjectBase_GenerateClassType(string_946);
+        classType = CombatObjectBase_GenerateClassType(str_CombatThreatProjectile);
         CombatThreatProjectile_GetClassType_uiclassType = classType;
     }
     else
@@ -5436,18 +5751,18 @@ void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
 
     key = classType;
     value = self;
-    *(void**)self = &AutoRegisterFactory_vftable_393;
+    *(void**)self = &AutoRegisterFactory_vftable_CombatThreatProjectile;
 
-    manager = (FactoryManager*)BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    manager = (FactoryManager*)BSTSingletonImplicit_QInstance_CombatObjectBase();
     table = &manager->factories;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&crc, classType, 0);
+    BSCRC32_GenerateCRC_2(&crc, classType, 0);
     hash = crc;
 
     entries = table->entries;
     // Insert the pair, growing the table until a free bucket takes it.
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(table, entries, hash, &key, &value, &keepPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(table, entries, hash, &key, &value, &keepPreviousValue))
     {
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(table);
+        BSTScatterTableBase_Rehash_CombatObjectBase_512(table);
         entries = table->entries;
     }
 
@@ -5457,11 +5772,11 @@ void* AutoRegisterCombatObject_CombatThreatProjectile_ctor(void* self)
 }   // namespace ns_AutoRegisterCombatObject_CombatThreatProjectile_ctor
 
 // @f4 0x1410abbe0
-namespace ns_AutoRegisterCreator_ctor_CombatThreatMap {
+namespace ns_AutoRegisterCreator_ctor_CombatThreatExplosion {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_392[];
-extern const void* const AutoRegisterCreator_vftable_222[];
+extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
+extern const void* const AutoRegisterCreator_vftable_CombatThreatExplosion[];
 
 struct FixedString {
     const char* data;
@@ -5472,30 +5787,30 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1410abbe0 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1410abbe0* AutoRegisterCreator_ctor_CombatThreatMap(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_CombatThreatExplosion(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1410abbe0* AutoRegisterCreator1410abbe0::AutoRegisterCreator_ctor_CombatThreatMap(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_CombatThreatExplosion(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_392;
+    vftable = AutoRegisterFactory_vftable_CombatThreatExplosion;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_222;
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_CombatThreatExplosion;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatMap
+}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatExplosion
 
 // @f4 0x1410abc30
-namespace ns_AutoRegisterCreator_ctor_CombatThreatMap_2 {
+namespace ns_AutoRegisterCreator_ctor_CombatThreatLOF {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5518,7 +5833,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5528,7 +5843,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5543,7 +5858,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -5562,10 +5877,10 @@ AutoRegisterCreator<CombatThreatLOF, BSTCreateFactoryManager<uint32_t, CombatObj
     : AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatMap_2
+}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatLOF
 
 // @f4 0x1410abc80
-namespace ns_AutoRegisterCreator_ctor_CombatThreatMap_3 {
+namespace ns_AutoRegisterCreator_ctor_CombatThreatMelee {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5588,7 +5903,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5598,7 +5913,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5613,7 +5928,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -5632,10 +5947,10 @@ AutoRegisterCreator<CombatThreatMelee, BSTCreateFactoryManager<uint32_t, CombatO
     : AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatMap_3
+}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatMelee
 
 // @f4 0x1410abcd0
-namespace ns_AutoRegisterCreator_ctor_CombatThreatMap_4 {
+namespace ns_AutoRegisterCreator_ctor_CombatThreatProjectile {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5658,7 +5973,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5668,7 +5983,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5683,7 +5998,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<CombatObjectBase>* creator = this;
-        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+        BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
     }
 };
 
@@ -5702,12 +6017,12 @@ AutoRegisterCreator<CombatThreatProjectile, BSTCreateFactoryManager<uint32_t, Co
     : AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatMap_4
+}   // namespace ns_AutoRegisterCreator_ctor_CombatThreatProjectile
 
 // @f4 0x1410abd20
-namespace ns_AutoRegisterFactory_ctor_CombatThreatMap {
+namespace ns_AutoRegisterFactory_ctor_CombatThreatExplosion {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_392[];
+extern const void* const AutoRegisterFactory_vftable_CombatThreatExplosion[];
 
 struct Key {
     const void* data;
@@ -5718,29 +6033,29 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory1410abd20 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory1410abd20* AutoRegisterFactory_ctor_CombatThreatMap(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_CombatThreatExplosion(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory1410abd20* AutoRegisterFactory1410abd20::AutoRegisterFactory_ctor_CombatThreatMap(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_CombatThreatExplosion(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_392;
+    vftable = AutoRegisterFactory_vftable_CombatThreatExplosion;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(BSTSingletonImplicit_QInstance_CombatObjectBase()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatMap
+}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatExplosion
 
 // @f4 0x1410abd70
-namespace ns_AutoRegisterFactory_ctor_CombatThreatMap_2 {
+namespace ns_AutoRegisterFactory_ctor_CombatThreatLOF {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5763,7 +6078,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5773,7 +6088,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5787,12 +6102,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatThreatLOF, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatMap_2
+}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatLOF
 
 // @f4 0x1410abdc0
-namespace ns_AutoRegisterFactory_ctor_CombatThreatMap_3 {
+namespace ns_AutoRegisterFactory_ctor_CombatThreatMelee {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5815,7 +6130,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5825,7 +6140,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5839,12 +6154,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatThreatMelee, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatMap_3
+}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatMelee
 
 // @f4 0x1410abe10
-namespace ns_AutoRegisterFactory_ctor_CombatThreatMap_4 {
+namespace ns_AutoRegisterFactory_ctor_CombatThreatProjectile {
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
 class CombatObjectBase;
@@ -5867,7 +6182,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -5877,7 +6192,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+FactoryManager* BSTSingletonImplicit_QInstance_CombatObjectBase();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -5891,12 +6206,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<CombatThreatProjectile, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<CombatObjectBase>* creator = this;
-    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    BSTSingletonImplicit_QInstance_CombatObjectBase()->creators.BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatMap_4
+}   // namespace ns_AutoRegisterFactory_ctor_CombatThreatProjectile
 
 // @f4 0x1410ac400
-namespace ns_BSTScatterTableBase_dtor_CombatThreatMap {
+namespace ns_BSTScatterTableBase_dtor_CombatThreat {
 // addr: 0x140364e60
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
@@ -5931,12 +6246,12 @@ struct Table
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_CombatThreat(Entry* apEntry, RefObj** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-void BSTScatterTableBase_dtor_CombatThreatMap(Table* apThis)
+void BSTScatterTableBase_dtor_CombatThreat(Table* apThis)
 {
     if (apThis->pTable)
     {
@@ -5946,7 +6261,7 @@ void BSTScatterTableBase_dtor_CombatThreatMap(Table* apThis)
             --i;
             if (pEntry->pNext)
             {
-                BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat(pEntry, &pEntry->value);
+                BSTScatterTableKernel_NoOpFunctor_CombatThreat(pEntry, &pEntry->value);
                 RefObj* pObj = pEntry->value;
                 pEntry->pNext = 0;
                 if (pObj)
@@ -5974,10 +6289,10 @@ void BSTScatterTableBase_dtor_CombatThreatMap(Table* apThis)
         apThis->uiLastFree = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_CombatThreatMap
+}   // namespace ns_BSTScatterTableBase_dtor_CombatThreat
 
 // @f4 0x1410ac5d0
-namespace ns_BSTScatterTableEntry_operator_assign_CombatThreatMap {
+namespace ns_BSTScatterTableEntry_operator_assign_CombatThreat {
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -6010,7 +6325,7 @@ public:
 
 	T* m_object;
 };
-// A 32-bit value, a reference-counted pointer at +8 and a pointer-sized value at +0x10; BSTScatterTableEntry_operator_assign_CombatThreatMap is its copy
+// A 32-bit value, a reference-counted pointer at +8 and a pointer-sized value at +0x10; BSTScatterTableEntry_operator_assign_CombatThreat is its copy
 // assignment: the first value, the pointer as a counted assignment written out (new reference taken before the old
 // one is dropped), then the last value; returns *this.
 struct ValuePointerValueac5d0
@@ -6019,10 +6334,10 @@ struct ValuePointerValueac5d0
 	NiPointer<NiRefObject> m_object;  // 08
 	void*                  m_last;    // 10
 
-	ValuePointerValueac5d0& BSTScatterTableEntry_operator_assign_CombatThreatMap(const ValuePointerValueac5d0& a_source);
+	ValuePointerValueac5d0& BSTScatterTableEntry_operator_assign_CombatThreat(const ValuePointerValueac5d0& a_source);
 };
 
-ValuePointerValueac5d0& ValuePointerValueac5d0::BSTScatterTableEntry_operator_assign_CombatThreatMap(const ValuePointerValueac5d0& a_source)
+ValuePointerValueac5d0& ValuePointerValueac5d0::BSTScatterTableEntry_operator_assign_CombatThreat(const ValuePointerValueac5d0& a_source)
 {
 	m_first = a_source.m_first;
 	NiRefObject* old = m_object.m_object;
@@ -6039,10 +6354,10 @@ ValuePointerValueac5d0& ValuePointerValueac5d0::BSTScatterTableEntry_operator_as
 	m_last = a_source.m_last;
 	return *this;
 }
-}   // namespace ns_BSTScatterTableEntry_operator_assign_CombatThreatMap
+}   // namespace ns_BSTScatterTableEntry_operator_assign_CombatThreat
 
 // @f4 0x1410ac6d0
-namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_NiPointer_CombatThreat {
+namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat {
 struct RefCountedObject {
     virtual void unk00();
     virtual void unk08();
@@ -6054,7 +6369,7 @@ struct RefHandle {
     RefCountedObject* object;
 };
 
-bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_NiPointer_CombatThreat(RefHandle** handle, void* unused, RefCountedObject** source)
+bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat(RefHandle** handle, void* unused, RefCountedObject** source)
 {
     RefHandle* holder = *handle;
     RefCountedObject* incoming = *source;
@@ -6073,7 +6388,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_Ni
     }
     return true;
 }
-}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CombatThreat
 
 // @f4 0x1410ac730
 namespace ns_AutoRegisterCombatObject_CombatThreatExplosion_scalar_deleting_dtor {
@@ -6368,7 +6683,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatThreatProjectile>*
 }   // namespace ns_AutoRegisterCombatObject_CombatThreatProjectile_scalar_deleting_dtor
 
 // @f4 0x1410ac870
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatExplosion {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6429,10 +6744,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatExplosion, BSTCre
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatExplosion
 
 // @f4 0x1410ac8c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatLOF {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6493,10 +6808,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatLOF, BSTCreateFac
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatLOF
 
 // @f4 0x1410ac910
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMelee {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6557,10 +6872,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatMelee, BSTCreateF
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMelee
 
 // @f4 0x1410ac960
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatProjectile {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6621,10 +6936,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatThreatProjectile, BSTCr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatMap_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatThreatProjectile
 
 // @f4 0x1410ac9b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatExplosion {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6676,10 +6991,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatExplosion
 
 // @f4 0x1410aca00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatLOF {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6731,10 +7046,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatLOF
 
 // @f4 0x1410aca50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMelee {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6786,10 +7101,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMelee
 
 // @f4 0x1410acaa0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatProjectile {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6841,10 +7156,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatThrea
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatMap_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatThreatProjectile
 
 // @f4 0x1410acaf0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMap {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatExplosion {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6885,7 +7200,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatExplosion, CombatOb
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMap
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatExplosion
 
 // @f4 0x1410acb40
 namespace ns_BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_scalar_deleting_dtor {
@@ -6932,7 +7247,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatLOF, CombatObjectBa
 }   // namespace ns_BSTDerivedCreator_CombatThreatLOF_CombatObjectBase_scalar_deleting_dtor
 
 // @f4 0x1410acb90
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMap_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMelee {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6973,10 +7288,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatMelee, CombatObject
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMap_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMelee
 
 // @f4 0x1410acbe0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMap_3 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatProjectile {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7017,10 +7332,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatThreatProjectile, CombatO
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatMap_3
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatThreatProjectile
 
 // @f4 0x1410acc30
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatThreatMap {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -7035,7 +7350,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreatMap(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat(void** self, uint32_t flags) {
     self[2] = nullptr;
     void** ref = static_cast<void**>(self[1]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
@@ -7047,7 +7362,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatThreatMap(void** self, uin
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatThreatMap
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatThreat
 
 // @f4 0x1410acca0
 namespace ns_CombatThreat_scalar_deleting_dtor {
@@ -7180,7 +7495,7 @@ void* ScalarDeletingDestructor(CombatThreatProjectile* object, unsigned int flag
 }   // namespace ns_CombatThreatProjectile_scalar_deleting_dtor
 
 // @f4 0x1410ace80
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatThreatMap {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatThreat {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -7190,7 +7505,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_CombatThreatMap(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_CombatThreat(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7198,7 +7513,7 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatThreatMap(ArrayAllocator*, uin
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatThreatMap
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatThreat
 
 // @f4 0x1410ad040
 namespace ns_BSTDerivedCreator_CombatThreatExplosion_CombatObjectBase_Create {
@@ -7485,7 +7800,7 @@ CombatThreatProjectile* BSTDerivedCreator_CombatThreatProjectile_CombatObjectBas
 }   // namespace ns_BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Create
 
 // @f4 0x1410ad280
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatThreatMap {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatThreat {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -7494,14 +7809,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_CombatThreatMap(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_CombatThreat(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatThreatMap
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatThreat
 
 // @f4 0x1410ad2c0
 #pragma push_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
@@ -7584,7 +7899,7 @@ void BSTDerivedCreator_CombatThreatProjectile_CombatObjectBase_Destroy(void*, Co
 #pragma pop_macro("CombatObjectBase_DESTRUCTOR_DECLARED")
 
 // @f4 0x1410ad340
-namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreatMap {
+namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreat {
 // An intrusively reference-counted object.  src: reasoned name
 class RefCounted
 {
@@ -7621,7 +7936,7 @@ struct Obj2
 
 // Releases the held object.
 // src: reasoned name
-void BSTScatterTableKernel_DestructEntry_CombatThreatMap(Self* self)
+void BSTScatterTableKernel_DestructEntry_CombatThreat(Self* self)
 {
     self->m_p10 = NULL;
     RefCounted* p = self->m_p8;
@@ -7646,10 +7961,10 @@ Iter* GetIter(Obj2* self, Iter* out)
     }
     return out;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_CombatThreat
 
 // @f4 0x1410ad360
-namespace ns_BSTHashMapBase_End_CombatThreatMap {
+namespace ns_BSTHashMapBase_End_CombatThreat {
 struct Item
 {
     uint8_t unknown000[0x18];
@@ -7669,7 +7984,7 @@ struct OutputRange
     void* end;
 };
 
-OutputRange* BSTHashMapBase_End_CombatThreatMap(Object* object, OutputRange* result)
+OutputRange* BSTHashMapBase_End_CombatThreat(Object* object, OutputRange* result)
 {
     if (object->unknown028 != nullptr)
     {
@@ -7682,10 +7997,10 @@ OutputRange* BSTHashMapBase_End_CombatThreatMap(Object* object, OutputRange* res
     result->end = nullptr;
     return result;
 }
-}   // namespace ns_BSTHashMapBase_End_CombatThreatMap
+}   // namespace ns_BSTHashMapBase_End_CombatThreat
 
 // @f4 0x1410ad390
-namespace ns_BSTScatterTableBase_EndImpl_CombatThreatMap {
+namespace ns_BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap {
 struct TargetObject {
     uint32_t unk_field_1;
     uint32_t field_0x04;
@@ -7695,7 +8010,7 @@ struct TargetObject {
     void* field_0x20;
 };
 
-extern "C" void* BSTScatterTableBase_EndImpl_CombatThreatMap(TargetObject* this_ptr, void** out_ptr_pair) {
+extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap(TargetObject* this_ptr, void** out_ptr_pair) {
     void* base_ptr = this_ptr->field_0x20;
 
     if (base_ptr != nullptr) {
@@ -7713,10 +8028,10 @@ extern "C" void* BSTScatterTableBase_EndImpl_CombatThreatMap(TargetObject* this_
     out_ptr_pair[1] = nullptr;
     return out_ptr_pair;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_CombatThreatMap
+}   // namespace ns_BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap
 
 // @f4 0x1410ad3c0
-namespace ns_BSTScatterTableBase_EndImpl_CombatThreatMap_2 {
+namespace ns_BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap_2 {
 struct TargetObject {
     uint32_t unk_field_1;
     uint32_t field_0x04;
@@ -7726,7 +8041,7 @@ struct TargetObject {
     void* field_0x20;
 };
 
-extern "C" void* BSTScatterTableBase_EndImpl_CombatThreatMap_2(TargetObject* this_ptr, void** out_ptr_pair) {
+extern "C" void* BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap_2(TargetObject* this_ptr, void** out_ptr_pair) {
     void* base_ptr = this_ptr->field_0x20;
 
     if (base_ptr != nullptr) {
@@ -7744,14 +8059,14 @@ extern "C" void* BSTScatterTableBase_EndImpl_CombatThreatMap_2(TargetObject* thi
     out_ptr_pair[1] = nullptr;
     return out_ptr_pair;
 }
-}   // namespace ns_BSTScatterTableBase_EndImpl_CombatThreatMap_2
+}   // namespace ns_BSTScatterTableBase_EndImpl_uint_NiPointer_CombatThreat_CombatThreatMap_2
 
 // @f4 0x1410ad3f0
-namespace ns_BSTHashMapBase_GetAt_u_int_NiPointer_CombatThreat {
-// BSTHashMapBase_GetAt_u_int_NiPointer_CombatThreat: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_GetAt_CombatThreat {
+// BSTHashMapBase_GetAt_CombatThreat: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
 
 struct Table
 {
@@ -7761,7 +8076,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_GetAt_CombatThreatMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
+	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* a_value);
 };
 
 struct Owner
@@ -7769,19 +8084,19 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_GetAt_u_int_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_GetAt_CombatThreat(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_GetAt_u_int_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_GetAt_CombatThreat(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
-	t->BSTScatterTableKernel_GetAt_CombatThreatMap(t->entries, hash, a_key, a_value);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
+	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTHashMapBase_GetAt_CombatThreat
 
 // @f4 0x1410ad450
-namespace ns_BSTScatterTableKernel_GetAt_CombatThreatMap_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2 {
 struct TableEntry {
     uint32_t key;
     uint32_t pad04;
@@ -7795,10 +8110,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_CombatThreatMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatThreatMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2(TableEntry* table, uint32_t hash, const uint32_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -7815,13 +8130,13 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatThreatMap_2(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatThreatMap_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap_2
 
 // @f4 0x1410ad4b0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NiPointer_CombatThreat {
+namespace ns_BSTScatterTableBase_GetAtImpl_CombatThreat {
 struct MapEntries;
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Hash map keyed by 32-bit values.
 struct HashMap32
@@ -7829,31 +8144,31 @@ struct HashMap32
     uint8_t pad00[0x20];
     MapEntries* entries;  // 0x20
 
-    bool BSTScatterTableBase_GetAtImpl_u_int_NiPointer_CombatThreat(const uint32_t& key, void* value);
+    bool BSTScatterTableBase_GetAtImpl_CombatThreat(const uint32_t& key, void* value);
 };
 
-bool BSTScatterTableKernel_GetAt_CombatThreatMap(HashMap32* map, MapEntries* entries, uint32_t hash, const uint32_t& key, void* value);
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap(HashMap32* map, MapEntries* entries, uint32_t hash, const uint32_t& key, void* value);
 
 // Hashes the key and runs the table operation with it.
-bool HashMap32::BSTScatterTableBase_GetAtImpl_u_int_NiPointer_CombatThreat(const uint32_t& key, void* value)
+bool HashMap32::BSTScatterTableBase_GetAtImpl_CombatThreat(const uint32_t& key, void* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
-    return BSTScatterTableKernel_GetAt_CombatThreatMap(this, entries, hash, key, value);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_CombatThreat_CombatThreatMap(this, entries, hash, key, value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatThreat
 
 // @f4 0x1410ad500
 namespace ns_CombatThreatExplosion_GetClassType {
 extern uint32_t CombatThreatExplosion_GetClassType_local_static_guard, CombatThreatExplosion_GetClassType_uiclassType;
-extern const char string_945[];
+extern const char str_CombatThreatExplosion[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatExplosion; caches the registered type ID.
 uint32_t CombatThreatExplosion_GetClassType() {
     if (!(CombatThreatExplosion_GetClassType_local_static_guard & 1)) {
         CombatThreatExplosion_GetClassType_local_static_guard |= 1;
-        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_945);
+        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatExplosion);
     }
     return CombatThreatExplosion_GetClassType_uiclassType;
 }
@@ -7862,14 +8177,14 @@ uint32_t CombatThreatExplosion_GetClassType() {
 // @f4 0x1410ad540
 namespace ns_CombatThreatLOF_GetClassType {
 extern uint32_t CombatThreatLOF_GetClassType_local_static_guard, CombatThreatLOF_GetClassType_uiclassType;
-extern const char string_947[];
+extern const char str_CombatThreatLOF[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatLOF; caches the registered type ID.
 uint32_t CombatThreatLOF_GetClassType() {
     if (!(CombatThreatLOF_GetClassType_local_static_guard & 1)) {
         CombatThreatLOF_GetClassType_local_static_guard |= 1;
-        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_947);
+        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatLOF);
     }
     return CombatThreatLOF_GetClassType_uiclassType;
 }
@@ -7878,14 +8193,14 @@ uint32_t CombatThreatLOF_GetClassType() {
 // @f4 0x1410ad580
 namespace ns_CombatThreatMelee_GetClassType {
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard, CombatThreatMelee_GetClassType_uiclassType;
-extern const char string_948[];
+extern const char str_CombatThreatMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatMelee; caches the registered type ID.
 uint32_t CombatThreatMelee_GetClassType() {
     if (!(CombatThreatMelee_GetClassType_local_static_guard & 1)) {
         CombatThreatMelee_GetClassType_local_static_guard |= 1;
-        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_948);
+        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatMelee);
     }
     return CombatThreatMelee_GetClassType_uiclassType;
 }
@@ -7894,21 +8209,21 @@ uint32_t CombatThreatMelee_GetClassType() {
 // @f4 0x1410ad5c0
 namespace ns_CombatThreatProjectile_GetClassType {
 extern uint32_t CombatThreatProjectile_GetClassType_local_static_guard, CombatThreatProjectile_GetClassType_uiclassType;
-extern const char string_946[];
+extern const char str_CombatThreatProjectile[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatProjectile; caches the registered type ID.
 uint32_t CombatThreatProjectile_GetClassType() {
     if (!(CombatThreatProjectile_GetClassType_local_static_guard & 1)) {
         CombatThreatProjectile_GetClassType_local_static_guard |= 1;
-        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_946);
+        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatProjectile);
     }
     return CombatThreatProjectile_GetClassType_uiclassType;
 }
 }   // namespace ns_CombatThreatProjectile_GetClassType
 
 // @f4 0x1410ad600
-namespace ns_BSTScatterTableKernel_GetNewEntry_CombatThreatMap {
+namespace ns_BSTScatterTableKernel_GetNewEntry_CombatThreat {
 // BSTScatterTableEntry<uint, NiPointer<CombatThreat>>: one slot of the hash table.
 struct UintNiPointerCombatThreatEntry {
     uint32_t key;
@@ -7943,19 +8258,19 @@ UintNiPointerCombatThreatEntry* UintNiPointerCombatThreatEntryKernel::GetNewEntr
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_CombatThreat
 
 // @f4 0x1410ad660
 namespace ns_CombatThreatExplosion_GetObjectType {
 extern uint32_t CombatThreatExplosion_GetClassType_local_static_guard, CombatThreatExplosion_GetClassType_uiclassType;
-extern const char string_945[];
+extern const char str_CombatThreatExplosion[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatExplosion; caches the registered type ID.
 uint32_t CombatThreatExplosion_GetObjectType() {
     if (!(CombatThreatExplosion_GetClassType_local_static_guard & 1)) {
         CombatThreatExplosion_GetClassType_local_static_guard |= 1;
-        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_945);
+        return CombatThreatExplosion_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatExplosion);
     }
     return CombatThreatExplosion_GetClassType_uiclassType;
 }
@@ -7964,14 +8279,14 @@ uint32_t CombatThreatExplosion_GetObjectType() {
 // @f4 0x1410ad6a0
 namespace ns_CombatThreatLOF_GetObjectType {
 extern uint32_t CombatThreatLOF_GetClassType_local_static_guard, CombatThreatLOF_GetClassType_uiclassType;
-extern const char string_947[];
+extern const char str_CombatThreatLOF[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatLOF; caches the registered type ID.
 uint32_t CombatThreatLOF_GetObjectType() {
     if (!(CombatThreatLOF_GetClassType_local_static_guard & 1)) {
         CombatThreatLOF_GetClassType_local_static_guard |= 1;
-        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_947);
+        return CombatThreatLOF_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatLOF);
     }
     return CombatThreatLOF_GetClassType_uiclassType;
 }
@@ -7980,14 +8295,14 @@ uint32_t CombatThreatLOF_GetObjectType() {
 // @f4 0x1410ad6e0
 namespace ns_CombatThreatMelee_GetObjectType {
 extern uint32_t CombatThreatMelee_GetClassType_local_static_guard, CombatThreatMelee_GetClassType_uiclassType;
-extern const char string_948[];
+extern const char str_CombatThreatMelee[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatMelee; caches the registered type ID.
 uint32_t CombatThreatMelee_GetObjectType() {
     if (!(CombatThreatMelee_GetClassType_local_static_guard & 1)) {
         CombatThreatMelee_GetClassType_local_static_guard |= 1;
-        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_948);
+        return CombatThreatMelee_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatMelee);
     }
     return CombatThreatMelee_GetClassType_uiclassType;
 }
@@ -7996,14 +8311,14 @@ uint32_t CombatThreatMelee_GetObjectType() {
 // @f4 0x1410ad720
 namespace ns_CombatThreatProjectile_GetObjectType {
 extern uint32_t CombatThreatProjectile_GetClassType_local_static_guard, CombatThreatProjectile_GetClassType_uiclassType;
-extern const char string_946[];
+extern const char str_CombatThreatProjectile[];
 uint32_t CombatObjectBase_GenerateClassType(const char* typeName);
 
 // src: string CombatThreatProjectile; caches the registered type ID.
 uint32_t CombatThreatProjectile_GetObjectType() {
     if (!(CombatThreatProjectile_GetClassType_local_static_guard & 1)) {
         CombatThreatProjectile_GetClassType_local_static_guard |= 1;
-        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(string_946);
+        return CombatThreatProjectile_GetClassType_uiclassType = CombatObjectBase_GenerateClassType(str_CombatThreatProjectile);
     }
     return CombatThreatProjectile_GetClassType_uiclassType;
 }
@@ -8075,12 +8390,12 @@ bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Insert(
 }   // namespace ns_BSTArray_NiPointer_CombatThreat_BSScrapArrayAllocator_Insert
 
 // @f4 0x1410ad930
-namespace ns_BSTArray_InsertUninitialized_CombatThreatMap {
+namespace ns_BSTArray_InsertUninitialized_CombatThreat {
 uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_CombatThreatMap(char* arg0, uint32_t arg1)
+uint32_t BSTArray_InsertUninitialized_CombatThreat(char* arg0, uint32_t arg1)
 {
     struct Local30 {
         char* f0;
@@ -8094,15 +8409,15 @@ uint32_t BSTArray_InsertUninitialized_CombatThreatMap(char* arg0, uint32_t arg1)
     uint32_t result3 = BSTArrayBase_InsertUninitialized((arg0 + 0x18), &out1, value2, value1, arg1, 0x8);
     return result3;
 }
-}   // namespace ns_BSTArray_InsertUninitialized_CombatThreatMap
+}   // namespace ns_BSTArray_InsertUninitialized_CombatThreat
 
 // @f4 0x1410ad970
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatThreat {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat()
+void BSTScatterTableKernel_NoOpFunctor_CombatThreat()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatThreat
 
 // @f4 0x1410ad980
 namespace ns_CombatThreat_QDamage {
@@ -8150,12 +8465,12 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_NiPointer_CombatThreat_QKey(v
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_NiPointer_CombatThreat_QKey
 
 // @f4 0x1410ad9b0
-namespace ns_BSTScatterTableEntry_QKey_CombatThreatMap {
-void* BSTScatterTableEntry_QKey_CombatThreatMap(void* value)
+namespace ns_BSTScatterTableEntry_QKey_CombatThreat {
+void* BSTScatterTableEntry_QKey_CombatThreat(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_CombatThreatMap
+}   // namespace ns_BSTScatterTableEntry_QKey_CombatThreat
 
 // @f4 0x1410ad9c0
 namespace ns_CombatThreat_QRadius {
@@ -8197,20 +8512,20 @@ float BGSAttackData_QStrikeAngle(FloatAt30* self)
 }   // namespace ns_BGSAttackData_QStrikeAngle
 
 // @f4 0x1410ad9e0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreatMap {
-extern char BSTScatterTableKernel_deadbeef_263;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreat {
+extern char BSTScatterTableKernel_deadbeef_CombatThreat;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_CombatThreatMap() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_CombatThreat() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatThreatMap() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_CombatThreat() const
 {
-    return &BSTScatterTableKernel_deadbeef_263;
+    return &BSTScatterTableKernel_deadbeef_CombatThreat;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_CombatThreat
 
 // @f4 0x1410ad9f0
 namespace ns_CombatThreat_QThreatLinearVelocity {
@@ -8250,31 +8565,31 @@ void* CombatThreat_QThreatLocation(UnkObject* self) {
 }   // namespace ns_CombatThreat_QThreatLocation
 
 // @f4 0x1410ada10
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatThreatMap {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatThreat {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_CombatThreatMap(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_CombatThreat(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatThreatMap
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatThreat
 
 // @f4 0x1410ada20
-namespace ns_BSTScatterTableEntry_QValue_CombatThreatMap {
+namespace ns_BSTScatterTableEntry_QValue_CombatThreat {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_CombatThreatMap(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_CombatThreat(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_CombatThreatMap
+}   // namespace ns_BSTScatterTableEntry_QValue_CombatThreat
 
 // @f4 0x1410ada30
-namespace ns_BSTScatterTableBase_Rehash_CombatThreatMap {
+namespace ns_BSTScatterTableBase_Rehash_CombatThreat {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -8284,7 +8599,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -8311,7 +8626,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_CombatThreatMap_2(
+extern "C" void BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -8328,10 +8643,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_CombatThreatMap();
+    void BSTScatterTableBase_Rehash_CombatThreat();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreatMap() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreat() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -8362,33 +8677,33 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatThreatMap() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_CombatThreatMap_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_CombatThreatMap
+}   // namespace ns_BSTScatterTableBase_Rehash_CombatThreat
 
 // @f4 0x1410adb40
-namespace ns_BSTHashMapBase_RemoveAt_CombatThreatMap {
-void BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(void*, void*);
+namespace ns_BSTHashMapBase_RemoveAt_NiPointer_CombatThreat_BSTScatterTableBase {
+void BSTScatterTableBase_RemoveAtImpl_NiPointer_CombatThreat_Iterator(void*, void*);
 
-void* BSTHashMapBase_RemoveAt_CombatThreatMap(void* apArg1, void* apArg2)
+void* BSTHashMapBase_RemoveAt_NiPointer_CombatThreat_BSTScatterTableBase(void* apArg1, void* apArg2)
 {
-    BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
+    BSTScatterTableBase_RemoveAtImpl_NiPointer_CombatThreat_Iterator(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8), apArg2);
     return apArg2;
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_CombatThreatMap
+}   // namespace ns_BSTHashMapBase_RemoveAt_NiPointer_CombatThreat_BSTScatterTableBase
 
 // @f4 0x1410adb60
-namespace ns_BSTHashMapBase_RemoveAt_u_int_NiPointer_CombatThreat {
-// BSTHashMapBase_RemoveAt_u_int_NiPointer_CombatThreat: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat {
+// BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
 
 struct Table
 {
@@ -8398,7 +8713,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -8406,20 +8721,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat(const uint32_t& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTHashMapBase_RemoveAt_uint_NiPointer_CombatThreat
 
 // @f4 0x1410adbc0
-namespace ns_BSTScatterTableKernel_RemoveAt_CombatThreatMap {
+namespace ns_BSTScatterTableKernel_RemoveAt_CombatThreat {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -8427,20 +8742,20 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_CombatThreatMap(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_CombatThreat(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatThreatMap
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatThreat
 
 // @f4 0x1410adbf0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatThreatMap {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& result, uint32_t key, uint32_t start);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat_Iterator {
+void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t key, uint32_t start);
 
 class NiRefObject
 {
@@ -8457,7 +8772,7 @@ struct ScatterEntry
     NiRefObject* value;         // 08
     ScatterEntry* next;         // 10
 
-    ScatterEntry& BSTScatterTableEntry_operator_assign_CombatThreatMap(const ScatterEntry& other);
+    ScatterEntry& BSTScatterTableEntry_operator_assign_CombatThreat(const ScatterEntry& other);
 };
 
 struct ScatterIterator
@@ -8478,10 +8793,10 @@ struct ScatterTable
     uint64_t unk18;             // 18
     ScatterEntry* entries;      // 20
 
-    ScatterIterator BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(const ScatterIterator& where);
+    ScatterIterator BSTScatterTableBase_RemoveAtImpl_NiPointer_CombatThreat_Iterator(const ScatterIterator& where);
 };
 
-ScatterIterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(const ScatterIterator& where)
+ScatterIterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_NiPointer_CombatThreat_Iterator(const ScatterIterator& where)
 {
     ScatterEntry* entry = where.entry;
     if (entry)
@@ -8493,7 +8808,7 @@ ScatterIterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(c
             if (next == sentinel)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, entry->key, 0);
+                BSCRC32_GenerateCRC_2(hash, entry->key, 0);
                 ScatterEntry* previous = &entries[hash & (capacity - 1)];
                 if (previous != entry)
                 {
@@ -8506,7 +8821,7 @@ ScatterIterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(c
             }
             else
             {
-                entry->BSTScatterTableEntry_operator_assign_CombatThreatMap(*next);
+                entry->BSTScatterTableEntry_operator_assign_CombatThreat(*next);
                 removed = next;
                 if (removed < entry)
                     ++entry;
@@ -8528,21 +8843,21 @@ ScatterIterator ScatterTable::BSTScatterTableBase_RemoveAtImpl_CombatThreatMap(c
     }
     return ScatterIterator(entry, where.end);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatThreatMap
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat_Iterator
 
 // @f4 0x1410adcf0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_NiPointer_CombatThreat {
+namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator {
 struct Table { uint64_t a,b,c,d; void* entries; };
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t*, uint32_t, uint32_t);
-void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(Table*, void*, uint32_t, uint32_t*, void**);
-void BSTScatterTableBase_RemoveAtImpl_u_int_NiPointer_CombatThreat(Table* table, uint32_t* key, void* value) {
- uint32_t hash; BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
- void* copy = value; BSTScatterTableKernel_ConditionalRemoveAt_CombatThreatMap(table, table->entries, hash, key, &copy);
+void BSCRC32_GenerateCRC_2(uint32_t*, uint32_t, uint32_t);
+void BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(Table*, void*, uint32_t, uint32_t*, void**);
+void BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat(Table* table, uint32_t* key, void* value) {
+ uint32_t hash; BSCRC32_GenerateCRC_2(&hash, *key, 0);
+ void* copy = value; BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(table, table->entries, hash, key, &copy);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator
 
 // @f4 0x1410adde0
-namespace ns_BSTScatterTableKernel_SetAt_CombatThreatMap_2 {
+namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint32_t key;
@@ -8559,11 +8874,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatThreatMap(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_CombatThreat(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_CombatThreatMap_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -8574,9 +8889,9 @@ bool BSTScatterTableKernel_SetAt_CombatThreatMap_2(ScatterTable* table, ScatterE
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreatMap(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_CombatThreat(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -8596,10 +8911,10 @@ bool BSTScatterTableKernel_SetAt_CombatThreatMap_2(ScatterTable* table, ScatterE
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatThreatMap_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_BSTScatterTableHeapAllocator
 
 // @f4 0x1410adf30
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NiPointer_CombatThreat {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -8610,27 +8925,27 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatThreatMap(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_CombatThreatMap(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_CombatThreat(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_NiPointer_CombatThreat(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_CombatThreatMap(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_NiPointer_CombatThreat_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_CombatThreatMap(map);
+        BSTScatterTableBase_Rehash_CombatThreat(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_NiPointer_CombatThreat
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_CombatThreat_BSTScatterTableHeapAllocator
 
 // @f4 0x142abb000
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap {
@@ -8664,56 +8979,56 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatThreatMap
 
 // @f4 0x142abb040
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap
 
 // @f4 0x142abb050
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2 {
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap {
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap;
 void atexit_atonexit(void *object);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2); }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap); }
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap
 
 // @f4 0x142abb060
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap
 
 // @f4 0x142abb070
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap
 
 // @f4 0x142abb080
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap
 
 // @f4 0x142abb090
 namespace ns_init_DEG_15_CombatThreatMap {
@@ -8741,11 +9056,11 @@ void init_DEG_1_CombatThreatMap()
 // @f4 0x142abb0d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatThreatMap {
 extern unsigned char EmptyIdentifierSC_CombatThreatMap[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatThreatMap()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatThreatMap, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatThreatMap, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatThreatMap
 
@@ -8924,49 +9239,49 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatThreatMap
 
 // @f4 0x142beaf60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatThreatMap
 
 // @f4 0x142beaf70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatThreatMap
 
 // @f4 0x142beaf80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatThreatMap
 
 // @f4 0x142beaf90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatThreatMap
 
 // @f4 0x142beafa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatThreatMap_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatThreatMap
 
 // @f4 0x142beaff0
 namespace ns_atexit_registerCombatThreatExplosion {

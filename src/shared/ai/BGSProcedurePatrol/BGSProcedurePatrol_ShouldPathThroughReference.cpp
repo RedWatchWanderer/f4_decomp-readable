@@ -90,7 +90,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the static X marker)
-extern TESBoundObject* pXMarker_2;
+extern TESBoundObject* pXMarker;
 
 // src: PDB 1.10.155 (size 0x10)
 class TESFullName : public BaseFormComponent
@@ -250,9 +250,9 @@ protected:
 };
 
 // BGSProcedureBase::ParameterArray::GetParam
-void* PackageDataArray_GetAt_1406c09e0(void* apParameters, unsigned int auiIndex, void* apPackageData);
+void* PackageDataArray_GetAt(void* apParameters, unsigned int auiIndex, void* apPackageData);
 // AIProcess::GetPackageThatIsRunning
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);
 // TESObjectREFR::IsMarker (const member in the map; the shared TESObjectREFR.h does not declare it)
 bool TESObjectREFR_IsMarker(const TESObjectREFR* apReference);
 // TESObjectREFR::GetWorldSpace (const member in the map; the shared TESObjectREFR.h does not declare it)
@@ -268,7 +268,7 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
     bool bPathThrough = pObjectReference != nullptr
         && (pObjectReference->cFormType == 49
             || pObjectReference->IsHeadingMarker()
-            || pObjectReference == pXMarker_2);
+            || pObjectReference == pXMarker);
 
     if (pActor->nFlyState != FLY_STATE_NONE && pActor->nFlyState != FLY_STATE_PERCHING)
     {
@@ -285,7 +285,7 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
         {
             BGSPackageDataList* packageDataForParam = arContext.rParams->PackageData;
             BGSNamedPackageData* pParam = static_cast<BGSNamedPackageData*>(
-                PackageDataArray_GetAt_1406c09e0(&const_cast<BGSProcedurePatrol*>(this)->Parameters, 2, packageDataForParam));
+                PackageDataArray_GetAt(&const_cast<BGSProcedurePatrol*>(this)->Parameters, 2, packageDataForParam));
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sponeRefAhead(
                 pExecState->pPatrolData->GetFutureReference(1, pParam ? pParam->GetLoop() : false));
             bPathThrough = sponeRefAhead != 0;
@@ -296,7 +296,7 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
             AIProcess* pCurrentProcess = pActor->pCurrentProcess;
             if (pCurrentProcess != nullptr)
             {
-                TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(pCurrentProcess);
+                TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
                 if (pPackage != nullptr)
                 {
                     BGSIdleCollection* pIdleCollection = pPackage->pIdleCollection;

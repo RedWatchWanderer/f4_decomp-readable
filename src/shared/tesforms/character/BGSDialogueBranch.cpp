@@ -164,18 +164,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -333,7 +333,7 @@ bool BGSDialogueBranch::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -766,7 +766,7 @@ void BGSDialogueBranch_SetStartingTopic(UnkObject* self, void* value) {
 }   // namespace ns_BGSDialogueBranch_SetStartingTopic
 
 // @f4 0x140560880
-namespace ns_lambda_782ae04c_operator_call {
+namespace ns_BGSDialogueBranch_lambda_782ae04c_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -779,17 +779,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_782ae04c_operator_call(void* self, Closable21e* target)
+int BGSDialogueBranch_lambda_782ae04c_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_782ae04c_operator_call
+}   // namespace ns_BGSDialogueBranch_lambda_782ae04c_operator_call
 
 // @f4 0x1405608b0
-namespace ns_lambda_782ae04c_helper_func_cdecl {
+namespace ns_BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -802,56 +802,56 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_782ae04c_helper_func_cdecl(Closable221* self)
+int BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_782ae04c_helper_func_cdecl
+}   // namespace ns_BGSDialogueBranch_lambda_782ae04c_helper_func_cdecl
 
 // @f4 0x1405608f0
-namespace ns_lambda_45003154_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDialogueBranch_lambda_45003154_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_45003154_operator_call(const uint32_t& key, void* const& item)
+bool BGSDialogueBranch_lambda_45003154_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_45003154_operator_call
+}   // namespace ns_BGSDialogueBranch_lambda_45003154_operator_call
 
 // @f4 0x140560980
-namespace ns_lambda_48daa3ab_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDialogueBranch_lambda_48daa3ab_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_48daa3ab_operator_call(void*, void* entry)
+bool BGSDialogueBranch_lambda_48daa3ab_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_48daa3ab_operator_call
+}   // namespace ns_BGSDialogueBranch_lambda_48daa3ab_operator_call
 
 // @f4 0x1405609a0
-namespace ns_lambda_48daa3ab_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_48daa3ab_helper_func_cdecl(void* const& item)
+bool BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_48daa3ab_helper_func_cdecl
+}   // namespace ns_BGSDialogueBranch_lambda_48daa3ab_helper_func_cdecl
 
 // @f4 0x1405609d0
 namespace ns_ConcreteFormFactory_BGSDialogueBranch_119_ctor {

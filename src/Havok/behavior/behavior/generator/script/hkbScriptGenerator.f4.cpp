@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ef2b70
-namespace ns_hkbScriptGenerator_ctor_hkbScriptGenerator {
+namespace ns_hkbScriptGenerator_ctor_2 {
 // src: PC_PDB_2019 (class name)
 class hkBaseObject {
 public:
@@ -129,7 +129,7 @@ hkbScriptGenerator::hkbScriptGenerator(const hkbScriptGenerator& other)
       m_state4(0)
 {
 }
-}   // namespace ns_hkbScriptGenerator_ctor_hkbScriptGenerator
+}   // namespace ns_hkbScriptGenerator_ctor_2
 
 // @f4 0x141ef2ca0
 namespace ns_hkbScriptGenerator_ctor_hkFinishLoadedObjectFlag {

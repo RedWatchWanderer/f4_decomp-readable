@@ -11,13 +11,13 @@
 
 // @f4 0x14282cdd0
 namespace ns_BSShaderAccumulator_dtor {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char BSGraphics_gRenderer[];                         // BSGraphics::Renderer instance
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -988,7 +988,7 @@ public:
     uint32_t lastRenderPassState;  // 60
 };
 
-RenderPassArray* NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator(NiObject* geometry, uint32_t renderMode, ShaderAccumulator* accumulator);
+RenderPassArray* NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(NiObject* geometry, uint32_t renderMode, ShaderAccumulator* accumulator);
 RenderPassArray* BSInstanceGroup_GetRenderPasses(NiObject* geometry, uint32_t renderMode, ShaderAccumulator* accumulator);
 
 // Batch renderer the passes are queued on.
@@ -1012,7 +1012,7 @@ bool ShaderAccumulator::BSShaderAccumulator_RegisterObject_ShadowMapOrMask(NiObj
         return true;
     RenderPassArray* passes;
     if (geometry && geometry->GetRTTI() == &NVFlex_DebrisInstanceGroup_ms_RTTI)
-        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator(geometry, renderMode, this);
+        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(geometry, renderMode, this);
     else if (geometry && geometry->GetRTTI() == &BSInstanceGroup_ms_RTTI)
         passes = BSInstanceGroup_GetRenderPasses(geometry, renderMode, this);
     else
@@ -1366,7 +1366,7 @@ extern const unsigned char NVFlex_DebrisInstanceGroup_ms_RTTI;
 extern const unsigned char BSInstanceGroup_ms_RTTI;
 extern uint32_t BSShaderManager_St_uiFrameCount;
 
-RenderPassArray* NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator(void* self, uint32_t pass, BSShaderAccumulator* accumulator);
+RenderPassArray* NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(void* self, uint32_t pass, BSShaderAccumulator* accumulator);
 RenderPassArray* BSInstanceGroup_GetRenderPasses(void* self, uint32_t pass, BSShaderAccumulator* accumulator);
 void BSBatchRenderer_RegisterPassGeometryGroup(void* self, RenderPass* pass, GEOMETRY_GROUP_ENUM group, bool b);
 
@@ -1386,7 +1386,7 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
 
     RenderPassArray* passes;
     if (apGeometry && apGeometry->GetType() == &NVFlex_DebrisInstanceGroup_ms_RTTI) {
-        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_u_int_BSShaderAccumulator(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
+        passes = NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     } else if (apGeometry && apGeometry->GetType() == &BSInstanceGroup_ms_RTTI) {
         passes = BSInstanceGroup_GetRenderPasses(apGeometry, apAccumulator->uicurrentPass, apAccumulator);
     } else {
@@ -3282,47 +3282,47 @@ void RenderDebugGeo_Recursive(Target* object, Accumulator* accumulator)
 }   // namespace ns_RenderDebugGeo_Recursive
 
 // @f4 0x14282f790
-namespace ns_lambda_d0967536_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShaderAccumulator_lambda_d0967536_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d0967536_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderAccumulator_lambda_d0967536_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d0967536_operator_call
+}   // namespace ns_BSShaderAccumulator_lambda_d0967536_operator_call
 
 // @f4 0x14282f820
-namespace ns_lambda_84e2b824_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderAccumulator_lambda_84e2b824_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_84e2b824_operator_call(void* context, void* const& item)
+bool BSShaderAccumulator_lambda_84e2b824_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, item);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, item);
     return true;
 }
-}   // namespace ns_lambda_84e2b824_operator_call
+}   // namespace ns_BSShaderAccumulator_lambda_84e2b824_operator_call
 
 // @f4 0x14282f840
-namespace ns_lambda_84e2b824_helper_func_cdecl {
+namespace ns_BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceEntry;
 
-extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_23;
+extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(ResourceRegistry* registry, ResourceEntry* const& entry);
 
-bool lambda_84e2b824_helper_func_cdecl(ResourceEntry* const& entry)
+bool BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl(ResourceEntry* const& entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_84e2b824_helper_func_cdecl
+}   // namespace ns_BSShaderAccumulator_lambda_84e2b824_helper_func_cdecl
 
 // @f4 0x14282f8a0
 namespace ns_BSShaderAccumulator_scalar_deleting_dtor {

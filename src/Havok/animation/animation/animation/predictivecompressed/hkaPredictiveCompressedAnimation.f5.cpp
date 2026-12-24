@@ -10,7 +10,7 @@
 #pragma push_macro("HK_TIMER_INTERN")
 #pragma push_macro("HK_TIMER_INTERN_LIST")
 #pragma push_macro("HK_TIMER_SPLIT_LIST")
-namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose_hkaPredictiveCompressedAnimation {
+namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose_uint {
 // The game's Havok build has no math constructors.
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
@@ -863,7 +863,7 @@ void hkaPredictiveCompressedAnimation::sampleFullPose(hkUint32 frameIndex, hkRea
 
 	HK_TIMER_END_LIST();
 }
-}   // namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose_hkaPredictiveCompressedAnimation
+}   // namespace ns_hkaPredictiveCompressedAnimation_sampleFullPose_uint
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_TIMER_BEGIN_LIST")
 #pragma pop_macro("HK_TIMER_END_LIST")

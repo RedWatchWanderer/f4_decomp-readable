@@ -102,7 +102,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiColorA
 {
 	float r, g, b, a;
@@ -125,7 +125,7 @@ struct NiPSysEmitter
 };
 
 void NiPSysModifier_LoadBinary(NiPSysEmitter* self, NiStream* stream);
-void NiColorA_LoadBinary_NiStream(NiColorA* color, NiStream* stream);
+void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
 void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream* stream)
 {
@@ -136,7 +136,7 @@ void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream* stream)
 	StreamRead(stream, &self->declinationVar, 4);
 	StreamRead(stream, &self->planarAngle, 4);
 	StreamRead(stream, &self->planarAngleVar, 4);
-	NiColorA_LoadBinary_NiStream(&self->initialColor, stream);
+	NiColorA_LoadBinary(&self->initialColor, stream);
 	StreamRead(stream, &self->initialRadius, 4);
 	if (stream->fileVersion >= 0x0A030002)
 		StreamRead(stream, &self->radiusVar, 4);
@@ -230,7 +230,7 @@ public:
     virtual void ReservedSlot5() = 0;
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
-uint64_t NiColorA_SaveBinary_NiStream(uint64_t, uint64_t);
+uint64_t NiColorA_SaveBinary(uint64_t, uint64_t);
 class DispatchInterface_f1 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -293,7 +293,7 @@ uint64_t NiPSysEmitter_SaveBinary(uint64_t arg1, uint64_t arg2)
     const uint64_t value22 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult7 = reinterpret_cast<DispatchInterface_c7*>(value22)->Invoke(arg1 + 0x48, 4);
     *reinterpret_cast<uint64_t*>(value22 + 0x8) = (*reinterpret_cast<const uint64_t*>(value22 + 0x8) + callResult7);
-    NiColorA_SaveBinary_NiStream(arg1 + 0x4c, arg2);
+    NiColorA_SaveBinary(arg1 + 0x4c, arg2);
     const uint64_t value27 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult9 = reinterpret_cast<DispatchInterface_f1*>(value27)->Invoke(arg1 + 0x5c, 4);
     *reinterpret_cast<uint64_t*>(value27 + 0x8) = (*reinterpret_cast<const uint64_t*>(value27 + 0x8) + callResult9);
@@ -366,7 +366,7 @@ bool NiPSysEmitter_Update(void* source, void* target, NiPSysEmitter_Update_Objec
 }   // namespace ns_NiPSysEmitter_Update
 
 // @f4 0x141c63540
-namespace ns_NiPSysEmitter_ctor_NiPSysEmitter {
+namespace ns_NiPSysEmitter_ctor_char {
 struct Object;
 struct Object2;
 
@@ -408,12 +408,12 @@ struct StackObj40
 extern "C" int8_t NiPSysEmitter_vftable[];
 extern "C" void* BSFixedString_ctor_char(void*, const char*);
 extern "C" void BSFixedString_dtor(void* object);
-extern "C" void* NiPSysModifier_ctor_BSFixedString_u_int(void* __restrict self, void* name, uint32_t order);
+extern "C" void* NiPSysModifier_ctor_BSFixedString(void* __restrict self, void* name, uint32_t order);
 
-void* NiPSysEmitter_ctor_NiPSysEmitter(Object* apArg1, const char* apArg2, uint32_t apArg3, float apArg4, float apArg5, float apArg6, float apArg7, float apArg8, float apArg9, Object2* apArg10, float apArg11, float apArg12, float apArg13, float apArg14)
+void* NiPSysEmitter_ctor_char(Object* apArg1, const char* apArg2, uint32_t apArg3, float apArg4, float apArg5, float apArg6, float apArg7, float apArg8, float apArg9, Object2* apArg10, float apArg11, float apArg12, float apArg13, float apArg14)
 {
     StackObj40 tmp;
-    NiPSysModifier_ctor_BSFixedString_u_int(apArg1, (BSFixedString_ctor_char(&tmp, apArg2)), apArg3);
+    NiPSysModifier_ctor_BSFixedString(apArg1, (BSFixedString_ctor_char(&tmp, apArg2)), apArg3);
     BSFixedString_dtor(&tmp);
     (&apArg1->m34)[0] = apArg4;
     apArg1->m30 = 1056964608;
@@ -436,25 +436,25 @@ void* NiPSysEmitter_ctor_NiPSysEmitter(Object* apArg1, const char* apArg2, uint3
     apArg1->m68 = apArg13;
     return apArg1;
 }
-}   // namespace ns_NiPSysEmitter_ctor_NiPSysEmitter
+}   // namespace ns_NiPSysEmitter_ctor_char
 
 // @f4 0x141c63650
-namespace ns_NiPSysEmitter_ctor_void {
+namespace ns_NiPSysEmitter_ctor {
 extern uint32_t NiColorA_WHITE;
 extern uint32_t NiColorA_WHITE_g;
 extern uint32_t NiColorA_WHITE_b;
 extern uint32_t NiColorA_WHITE_a;
 
-class ModifierBase_NiPSysModifier_ctor_void
+class ModifierBase_NiPSysModifier_ctor
 {
 public:
-    ModifierBase_NiPSysModifier_ctor_void() throw();
-    virtual ~ModifierBase_NiPSysModifier_ctor_void();
+    ModifierBase_NiPSysModifier_ctor() throw();
+    virtual ~ModifierBase_NiPSysModifier_ctor();
     char pad08[0x30 - 0x8];
 };
 
 #pragma pack(push, 4)
-class EmitterMid : public ModifierBase_NiPSysModifier_ctor_void
+class EmitterMid : public ModifierBase_NiPSysModifier_ctor
 {
 public:
     EmitterMid() throw() : a(0.5f), b(0.0f), c(0), d(0), e(0) {}
@@ -492,7 +492,7 @@ NiPSysEmitter::NiPSysEmitter() throw() :
     g0(1.0f), g1(0.0f), h0(0), h1(0), i(1.0f)
 {
 }
-}   // namespace ns_NiPSysEmitter_ctor_void
+}   // namespace ns_NiPSysEmitter_ctor
 
 // @f4 0x141c636c0
 namespace ns_NiPSysEmitter_scalar_deleting_dtor {

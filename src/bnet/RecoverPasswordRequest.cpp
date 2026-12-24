@@ -4,7 +4,7 @@
 
 // @f4 0x14265ea50
 namespace ns_bnet_RecoverPasswordRequest_ctor {
-namespace bnet_HttpRequest_ctor {
+namespace bnet_HttpRequest_ctor_bnet_std {
 
 struct JsonWriter {
     uint8_t ucPad00[0x08];
@@ -25,18 +25,18 @@ public:
     virtual ~HttpRequestBase();
 };
 
-}  // namespace bnet_HttpRequest_ctor
+}  // namespace bnet_HttpRequest_ctor_bnet_std
 
-void bnet_BaseHttpRequest_AddBNETorBEAMKey(bnet_HttpRequest_ctor::HttpRequestBase* apThis);
-void bnet_BaseHttpRequest_AddContentType(bnet_HttpRequest_ctor::HttpRequestBase* apThis, const char* apContentType);
-void bnet_impl_JsonBuilder_ObjectBegin_void(bnet_HttpRequest_ctor::JsonWriter* apWriter);
-void bnet_impl_JsonBuilder_AddKeyValue_char(bnet_HttpRequest_ctor::JsonWriter* apWriter, const char* apKey, const char* apValue);
-void bnet_impl_JsonBuilder_ObjectEnd(bnet_HttpRequest_ctor::JsonWriter* apWriter);
+void bnet_BaseHttpRequest_AddBNETorBEAMKey(bnet_HttpRequest_ctor_bnet_std::HttpRequestBase* apThis);
+void bnet_BaseHttpRequest_AddContentType(bnet_HttpRequest_ctor_bnet_std::HttpRequestBase* apThis, const char* apContentType);
+void bnet_impl_JsonBuilder_ObjectBegin(bnet_HttpRequest_ctor_bnet_std::JsonWriter* apWriter);
+void bnet_impl_JsonBuilder_AddKeyValue_char(bnet_HttpRequest_ctor_bnet_std::JsonWriter* apWriter, const char* apKey, const char* apValue);
+void bnet_impl_JsonBuilder_ObjectEnd(bnet_HttpRequest_ctor_bnet_std::JsonWriter* apWriter);
 
 namespace bnet {
 
 // src: RTTI ??_7RecoverPasswordRequest@bnet@@6B@
-class RecoverPasswordRequest : public bnet_HttpRequest_ctor::HttpRequestBase {
+class RecoverPasswordRequest : public bnet_HttpRequest_ctor_bnet_std::HttpRequestBase {
 public:
     RecoverPasswordRequest(const char* apHost, const char* apUsername, const char* apToken);
     virtual ~RecoverPasswordRequest();
@@ -49,7 +49,7 @@ RecoverPasswordRequest::RecoverPasswordRequest(
     : HttpRequestBase(1, apHost, "/accounts/recover/password", 1, apToken, false) {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
-    bnet_impl_JsonBuilder_ObjectBegin_void(&kWriter);
+    bnet_impl_JsonBuilder_ObjectBegin(&kWriter);
     bnet_impl_JsonBuilder_AddKeyValue_char(&kWriter, "username", apUsername);
     bnet_impl_JsonBuilder_ObjectEnd(&kWriter);
 }
@@ -118,7 +118,7 @@ public:
     bnet_RecoverPasswordResponse* owner;
 };
 
-void bnet_HttpRequest_SetResponseInfo(bnet_RecoverPasswordRequest* self, bnet_RecoverPasswordSource* source,
+void bnet_HttpRequest_SetResponseInfo_bnet_std(bnet_RecoverPasswordRequest* self, bnet_RecoverPasswordSource* source,
                    bnet_RecoverPasswordSource* source2, void* context, int flags);
 uint32_t bnet_HttpResponse_GetCode(bnet_RecoverPasswordSource* source);
 uint64_t bnet_StatusCodeToUslError(uint32_t first, uint32_t second);
@@ -129,7 +129,7 @@ bnet_RecoverPasswordResult* bnet_RecoverPasswordRequest_ApplyResponse(bnet_Recov
                                           bnet_RecoverPasswordSource* source,
                                           void* context)
 {
-    bnet_HttpRequest_SetResponseInfo(self, source, source, context, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(self, source, source, context, 0);
 
     uint32_t id = source->field04;
     uint32_t value = bnet_HttpResponse_GetCode(source);

@@ -546,7 +546,7 @@ extern "C"
 {
     void BSGraphics_RenderTargetManager_SyncRenderTarget(BSGraphics::RenderTargetManager* apMgr, int aiTarget, unsigned int auiSlot);
     void BSGraphics_RenderTargetManager_SyncDepthTarget(BSGraphics::RenderTargetManager* apMgr, int aiTarget);
-    BSLight* ShadowSceneNode_GetLight_u_int(const ShadowSceneNode* apSSN, unsigned int auiIndex);
+    BSLight* ShadowSceneNode_GetLight_uint(const ShadowSceneNode* apSSN, unsigned int auiIndex);
     BSShadowLight* ShadowSceneNode_GetShadowLight(const ShadowSceneNode* apSSN, unsigned int auiIndex);
 }
 
@@ -771,7 +771,7 @@ void BSShaderUtil::RenderSceneDeferred(
 
     for (unsigned int i = 0; i < apSSN->GetLightCount(); ++i)
     {
-        BSLight* plight = ShadowSceneNode_GetLight_u_int(apSSN, i);
+        BSLight* plight = ShadowSceneNode_GetLight_uint(apSSN, i);
         plight->TestFrustumCull(aCuller);
         if (plight->usFrustumCull != 0xFF)
         {

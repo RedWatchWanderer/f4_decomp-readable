@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include <stdint.h>
 
 // @f4 0x141de2750
 namespace ns_finishLoadedObjecthkbEventDrivenModifierInternalState {
@@ -83,7 +84,7 @@ void* hkbEventDrivenModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbEventDrivenModifierInternalState_dtor
 
 // @f4 0x141de27b0
-namespace ns_hkbEventDrivenModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbEventDrivenModifierInternalState_operator_new_hkbEventDrivenModifierInternalStateRefle {
 class hkbEventDrivenModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +94,7 @@ void * hkbEventDrivenModifierInternalState::operator new(unsigned __int64, void 
 {
     return arg1;
 }
-}   // namespace ns_hkbEventDrivenModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbEventDrivenModifierInternalState_operator_new_hkbEventDrivenModifierInternalStateRefle
 
 // @f4 0x141de27c0
 namespace ns_hkbEventDrivenModifierInternalState_operator_delete {
@@ -167,3 +168,41 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkbEventDrivenModifierInternalState_scalar_deleting_dtor
+
+// @f4 0x142afbba0
+namespace ns_init_hkbEventDrivenModifierInternalStateClass {
+extern unsigned char hkbEventDrivenModifierInternalStateClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbEventDrivenModifierInternalStateClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbEventDrivenModifierInternalStateClass()
+{
+    hkClass_ctor(hkbEventDrivenModifierInternalStateClass, "hkbEventDrivenModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbEventDrivenModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbEventDrivenModifierInternalStateClass
+
+// @f4 0x142afbc10
+namespace ns_init_hkbEventDrivenModifierInternalStateTypeInfo {
+extern const char* hkbEventDrivenModifierInternalStateTypeInfo;
+extern const char* hkbEventDrivenModifierInternalStateTypeInfo_m_scopedName;
+extern void* hkbEventDrivenModifierInternalStateTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbEventDrivenModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbEventDrivenModifierInternalStateTypeInfo_m_vtable;
+extern unsigned __int64 hkbEventDrivenModifierInternalStateTypeInfo_m_size;
+void* getVtablehkbEventDrivenModifierInternalState();
+void finishLoadedObjecthkbEventDrivenModifierInternalState(void* apObject);
+void cleanupLoadedObjecthkbEventDrivenModifierInternalState(void* apObject);
+
+void init_hkbEventDrivenModifierInternalStateTypeInfo()
+{
+	void* pType = getVtablehkbEventDrivenModifierInternalState();
+	hkbEventDrivenModifierInternalStateTypeInfo = "hkbEventDrivenModifierInternalState";
+	hkbEventDrivenModifierInternalStateTypeInfo_m_scopedName = "!hkbEventDrivenModifierInternalState";
+	hkbEventDrivenModifierInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbEventDrivenModifierInternalState;
+	hkbEventDrivenModifierInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbEventDrivenModifierInternalState;
+	hkbEventDrivenModifierInternalStateTypeInfo_m_vtable = pType;
+	hkbEventDrivenModifierInternalStateTypeInfo_m_size = 0x18;
+}
+}   // namespace ns_init_hkbEventDrivenModifierInternalStateTypeInfo

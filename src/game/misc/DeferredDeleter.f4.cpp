@@ -1,4 +1,6 @@
 // Functions of game/misc/DeferredDeleter in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -7,9 +9,9 @@
 #include <new>
 #include "NiObject.h"
 #include "NiRefObject.h"
+#include "BSPointerHandle.h"
 #include <stdint.h>
 #include "Setting.h"
-#include "BSPointerHandle.h"
 #include "TESForm.h"
 
 // @f4 0x140d24b50
@@ -59,15 +61,15 @@ public:
     uint64_t queueState[4];
 };
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct AutoMemContext {
     uint32_t savedContext;
-    AutoMemContext(uint32_t aNewContext) : savedContext(etMemContextS_2) {
-        etMemContextS_2 = aNewContext;
+    AutoMemContext(uint32_t aNewContext) : savedContext(etMemContextS) {
+        etMemContextS = aNewContext;
     }
     ~AutoMemContext() {
-        etMemContextS_2 = savedContext;
+        etMemContextS = savedContext;
     }
 };
 
@@ -76,7 +78,7 @@ struct MuzzleFlashCleanupQueue {
     QueueWithOverflow<MuzzleFlash const*, 32> queue;
 };
 
-extern MuzzleFlashCleanupQueue* BSTSingletonSDMBase_pinstanceS_281;
+extern MuzzleFlashCleanupQueue* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
 
 struct PositionPlayerEvent;
 
@@ -102,7 +104,7 @@ void DDQueueCollection::Add(MuzzleFlash const* apFlash) {
     if (!apFlash) {
         return;
     }
-    MuzzleFlashCleanupQueue* pQueue = BSTSingletonSDMBase_pinstanceS_281;
+    MuzzleFlashCleanupQueue* pQueue = BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;
     MuzzleFlash* pFlash = const_cast<MuzzleFlash*>(apFlash);
     if (ShouldQueue()) {
         AutoMemContext memCtx(0x56);
@@ -203,15 +205,15 @@ void DDQueueCollection::SendQueueUpdates()
 }   // namespace ns_DDQueueCollection_SendQueueUpdates
 
 // @f4 0x140d255b0
-namespace ns_IDDQueueCollection_AddToQueue_DeferredDeleter_7 {
+namespace ns_IDDQueueCollection_AddToQueue_BSCloneReserver {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -236,10 +238,10 @@ class Owner
 {
 public:
     virtual bool Check();
-    void IDDQueueCollection_AddToQueue_DeferredDeleter_7(RefObject** p, Target* target);
+    void IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target);
 };
 
-void Owner::IDDQueueCollection_AddToQueue_DeferredDeleter_7(RefObject** p, Target* target)
+void Owner::IDDQueueCollection_AddToQueue_BSCloneReserver(RefObject** p, Target* target)
 {
     if (Check())
     {
@@ -258,16 +260,16 @@ void Owner::IDDQueueCollection_AddToQueue_DeferredDeleter_7(RefObject** p, Targe
         }
     }
 }
-}   // namespace ns_IDDQueueCollection_AddToQueue_DeferredDeleter_7
+}   // namespace ns_IDDQueueCollection_AddToQueue_BSCloneReserver
 
 // @f4 0x140d256e0
-namespace ns_IDDQueueCollection_AddToQueue_DeferredDeleter_9 {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+namespace ns_IDDQueueCollection_AddToQueue_NiAVObject {
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -346,18 +348,18 @@ void IDDQueueCollection::AddToQueue<Actor3DQueue>(const NiPointer<NiAVObject>& a
         NiPointer<NiAVObject> tmp(aObject);
     }
 }
-}   // namespace ns_IDDQueueCollection_AddToQueue_DeferredDeleter_9
+}   // namespace ns_IDDQueueCollection_AddToQueue_NiAVObject
 
 // @f4 0x140d25780
-namespace ns_IDDQueueCollection_AddToQueue_DeferredDeleter_10 {
+namespace ns_IDDQueueCollection_AddToQueue_QueuedFile {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -382,10 +384,10 @@ class Owner
 {
 public:
     virtual bool Check();
-    void IDDQueueCollection_AddToQueue_DeferredDeleter_10(RefObject** p, Target* target);
+    void IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target);
 };
 
-void Owner::IDDQueueCollection_AddToQueue_DeferredDeleter_10(RefObject** p, Target* target)
+void Owner::IDDQueueCollection_AddToQueue_QueuedFile(RefObject** p, Target* target)
 {
     if (Check())
     {
@@ -404,10 +406,10 @@ void Owner::IDDQueueCollection_AddToQueue_DeferredDeleter_10(RefObject** p, Targ
         }
     }
 }
-}   // namespace ns_IDDQueueCollection_AddToQueue_DeferredDeleter_10
+}   // namespace ns_IDDQueueCollection_AddToQueue_QueuedFile
 
 // @f4 0x140d29ce0
-namespace ns_CleanupQueue_dtor_DeferredDeleter_2 {
+namespace ns_CleanupQueue_dtor_AnimationQueuePolicy {
 class BSAnimationGraphManager {
 public:
     // Slot 0: destroys the manager and frees its memory when the low flag bit is set.
@@ -445,7 +447,7 @@ public:
     }
 };
 
-extern void BSTObjectArena_dtor_DeferredDeleter(void* apArena);
+extern void BSTObjectArena_dtor_BSAnimationGraphManager(void* apArena);
 
 template <class T, int PageSize>
 class BSTObjectArena {
@@ -453,7 +455,7 @@ public:
     uint64_t m_ullHead;
 
     ~BSTObjectArena() {
-        BSTObjectArena_dtor_DeferredDeleter(this);
+        BSTObjectArena_dtor_BSAnimationGraphManager(this);
     }
 };
 
@@ -467,7 +469,7 @@ public:
     BSTObjectArena<T, 256> m_Overflow;
 };
 
-extern const void* const CleanupQueue_vftable[];
+extern const void* const CleanupQueue_vftable_AnimationQueuePolicy[];
 extern const void* const IGCQueue_vftable[];
 
 class IGCQueue {
@@ -485,13 +487,13 @@ public:
 };
 
 extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
-extern void* BSTSingletonSDMBase_pinstanceS_273;
+extern void* BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy;
 
 template <class T>
 class BSTSingletonSDM {
 public:
     ~BSTSingletonSDM() {
-        BSTSingletonSDMBase_pinstanceS_273 = 0;
+        BSTSingletonSDMBase_pinstanceS_AnimationQueuePolicy = 0;
     }
 };
 
@@ -515,7 +517,7 @@ public:
 // src: PC_PDB_2019 0x140d29ce0
 template <>
 CleanupQueue<AnimationQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolicy, DoNothingPostCleanupPolicy>::~CleanupQueue() {
-    m_pVtable = CleanupQueue_vftable;
+    m_pVtable = CleanupQueue_vftable_AnimationQueuePolicy;
     // Drain the queue, releasing each animation graph manager that was still waiting.
     bool bPopped;
     do {
@@ -528,10 +530,10 @@ CleanupQueue<AnimationQueuePolicy, DoNothingCleanupPolicy, DoNothingProcessPolic
         BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS->UnregisterQueue(*this);
     }
 }
-}   // namespace ns_CleanupQueue_dtor_DeferredDeleter_2
+}   // namespace ns_CleanupQueue_dtor_AnimationQueuePolicy
 
 // @f4 0x140d29dc0
-namespace ns_CleanupQueue_dtor_DeferredDeleter_3 {
+namespace ns_CleanupQueue_dtor_BaseObjectQueuePolicy {
 // CleanupQueue<BaseObjectQueuePolicy, FormPointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
@@ -553,8 +555,8 @@ public:
     void ReleaseForm(TESForm* form);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;             // TESDataHandler pinstanceS
-extern void* BSTSingletonSDMBase_pinstanceS_274;                       // BSTSingletonSDM<CleanupQueue<BaseObject...>>::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;             // TESDataHandler pinstanceS
+extern void* BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<BaseObject...>>::pinstanceS
 
 class IDDQueueCollection
 {
@@ -664,8 +666,8 @@ struct BSTSingletonSDMOpStaticBuffer
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_274 = static_cast<T*>(this); }
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_274 = 0; }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = static_cast<T*>(this); }
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = 0; }
 };
 
 namespace
@@ -681,7 +683,7 @@ namespace
     public:
         void CleanupItem(typename POLICY::ItemType item)
         {
-            BSTSingletonSDMBase_pinstanceS_17->ReleaseForm(item);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ReleaseForm(item);
             delete item;
         }
     };
@@ -732,10 +734,10 @@ CleanupQueue<BaseObjectQueuePolicy, FormPointerCleanupPolicy, DoNothingProcessPo
     if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS)
         BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS->UnregisterQueue(*this);
 }
-}   // namespace ns_CleanupQueue_dtor_DeferredDeleter_3
+}   // namespace ns_CleanupQueue_dtor_BaseObjectQueuePolicy
 
 // @f4 0x140d2a020
-namespace ns_CleanupQueue_dtor_DeferredDeleter_6 {
+namespace ns_CleanupQueue_dtor_MovieResourceQueuePolicy {
 // CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProcessPolicy,
 // QueuePostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
@@ -757,7 +759,7 @@ struct MovieResource
 };
 
 extern uint32_t Main_iFrameCounter;                    // current render frame
-extern void* BSTSingletonSDMBase_pinstanceS_282;                       // BSTSingletonSDM<CleanupQueue<MovieResource...>>::pinstanceS
+extern void* BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<MovieResource...>>::pinstanceS
 
 class IDDQueueCollection
 {
@@ -869,8 +871,8 @@ struct BSTSingletonSDMOpStaticBuffer
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_282 = static_cast<T*>(this); }
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_282 = 0; }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = static_cast<T*>(this); }
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = 0; }
 };
 
 namespace
@@ -944,10 +946,10 @@ CleanupQueue<MovieResourceQueuePolicy, MovieResourceCleanupPolicy, DoNothingProc
     if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS)
         BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS->UnregisterQueue(*this);
 }
-}   // namespace ns_CleanupQueue_dtor_DeferredDeleter_6
+}   // namespace ns_CleanupQueue_dtor_MovieResourceQueuePolicy
 
 // @f4 0x140d2a170
-namespace ns_CleanupQueue_dtor_DeferredDeleter_7 {
+namespace ns_CleanupQueue_dtor_MuzzleFlashQueuePolicy {
 
 // CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
@@ -956,7 +958,7 @@ class IGCQueue;
 
 extern char MemoryManager_Instance_cbuffer[];                      // MemoryManager singleton buffer (cbuffer)
 extern uint32_t MemoryManager_Instance_uiinitFence;                    // MemoryManager singleton init fence
-extern void* BSTSingletonSDMBase_pinstanceS_281;                       // BSTSingletonSDM<CleanupQueue<MuzzleFlash...>>::pinstanceS
+extern void* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<MuzzleFlash...>>::pinstanceS
 
 void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);   // MemoryManager::UpdateInitState
 
@@ -1081,8 +1083,8 @@ struct BSTSingletonSDMOpStaticBuffer
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_281 = static_cast<T*>(this); }
-    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_281 = 0; }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = static_cast<T*>(this); }
+    ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = 0; }
 };
 
 namespace
@@ -1144,10 +1146,297 @@ CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolic
     if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS)
         BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS->UnregisterQueue(*this);
 }
-}   // namespace ns_CleanupQueue_dtor_DeferredDeleter_7
+}   // namespace ns_CleanupQueue_dtor_MuzzleFlashQueuePolicy
+
+// @f4 0x140d2a300
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_CleanupQueue_dtor_ReferenceQueuePolicy {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+typedef volatile long VolatileLong;
+
+struct BSTObjectArenaHeapAlloc {};
+
+template <class T, class Alloc = BSTObjectArenaHeapAlloc, uint32_t PageSize = 256>
+class BSTObjectArena
+{
+public:
+    ~BSTObjectArena();
+
+    void Push(const T& item)
+    {
+        void* pMem = Reserve();
+        if (pMem) {
+            *static_cast<T*>(pMem) = item;
+        }
+    }
+
+private:
+    void* Reserve();
+
+    void* pHead;      // 0x00
+    void** ppTail;    // 0x08
+    void* pCurPage;   // 0x10
+    void* pFreeList;  // 0x18
+    T* pNext;         // 0x20
+    T* pFirst;        // 0x28
+    uint32_t uiCount; // 0x30
+};
+
+namespace BSTLocklessQueue
+{
+    template <class T, uint32_t Size, uint32_t Unknown = 0>
+    class PtrMultiProdCons
+    {
+    public:
+        void Add(T* pItem);
+        T* Next();
+
+    private:
+        T* data[Size];
+        __declspec(align(128)) uint32_t start;
+        __declspec(align(128)) uint32_t fetched;
+        __declspec(align(128)) uint32_t end;
+        __declspec(align(128)) uint32_t allocated;
+    };
+
+    template <class QueueType, class T, uint32_t Size, uint32_t Unknown = 0>
+    class ObjQueueBase
+    {
+    public:
+        __declspec(align(128)) T data[Size];
+        __declspec(align(128)) QueueType queued;
+        __declspec(align(128)) QueueType free;
+    };
+}
+
+// Back-off counter used by BSSpinLock::Lock (0x1400244d0).
+struct BSSafeSleep
+{
+    uint32_t uiCount;
+
+    BSSafeSleep() : uiCount(0) {}
+
+    void DoSleep()
+    {
+        if (uiCount < 10000) {
+            ++uiCount;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+
+// Q14: BSSpinLock::Lock (0x1400244d0) was inlined into this loop in the game binary;
+// BSSpinLock.h declares it out-of-line, so a local helper reproduces the inlined lock body.
+inline void LockSpinLockInline(BSSpinLock& lock)
+{
+    uint32_t uiThreadID = GetCurrentThreadId();
+    if (lock.owningThread == uiThreadID) {
+        _InterlockedIncrement(reinterpret_cast<VolatileLong*>(&lock.lockCount));
+    } else {
+        BSSafeSleep safeSleep;
+        while (_InterlockedCompareExchange(reinterpret_cast<VolatileLong*>(&lock.lockCount), 1, 0) != 0) {
+            safeSleep.DoSleep();
+        }
+        lock.owningThread = uiThreadID;
+        _mm_mfence();
+    }
+}
+
+template <class T, uint32_t Size>
+class __declspec(align(128)) QueueWithOverflow
+    : public BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<T, Size * 2, 0>, T, Size, 0>
+{
+public:
+    bool Pop(T& outItem);
+
+    void Push(const T& item)
+    {
+        T* pSlot = this->free.Next();
+        if (pSlot) {
+            *pSlot = item;
+            this->queued.Add(pSlot);
+        } else {
+            LockSpinLockInline(overflowLock);
+            overflow.Push(item);
+            overflowLock.Unlock();
+        }
+    }
+
+private:
+    __declspec(align(128)) BSSpinLock overflowLock;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> overflow;
+};
+
+class IGCQueue
+{
+public:
+    virtual ~IGCQueue() {}
+    virtual bool PumpQueue() = 0;
+    virtual const char* GetName() const = 0;
+    virtual bool HasItems() const = 0;
+    virtual uint32_t ItemCount() const = 0;
+    virtual void Reset() = 0;
+    virtual void PostCleanup() = 0;
+};
+
+class IDDQueueCollection
+{
+public:
+    void UnregisterQueue(IGCQueue& queue);
+};
+
+extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy;
+
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer
+{
+};
+
+template <class T, class Alloc>
+struct BSTSDMTraits
+{
+};
+
+template <class Traits>
+struct BSTSingletonSDMBase;
+
+template <class T, class Alloc>
+struct BSTSingletonSDMBase<BSTSDMTraits<T, Alloc> > : public BSTSDMTraits<T, Alloc>, public Alloc
+{
+    ~BSTSingletonSDMBase()
+    {
+        BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy = 0;
+    }
+};
+
+template <class T, template <class> class Alloc>
+struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Alloc<T> > >
+{
+};
+
+enum ProcessResult
+{
+    PROCESS_RESULT_READY = 0,
+    PROCESS_RESULT_RETRY = 1,
+    PROCESS_RESULT_EMPTY = 2
+};
+
+namespace
+{
+    struct ReferenceQueuePolicy
+    {
+        typedef ObjectRefHandle ItemType;
+        static const uint32_t kQueueSize = 64;
+        static const uint32_t kProcessQueueSize = 2048;
+    };
+
+    template <class Policy>
+    class ReferenceHandleCleanupPolicy
+    {
+    };
+
+    template <class Policy>
+    class __declspec(align(128)) ProcessQueuePolicyBase
+    {
+    public:
+        ProcessResult PopProcessedItem(typename Policy::ItemType& outItem)
+        {
+            typename Policy::ItemType item;
+            if (processQueue.Pop(item)) {
+                return ProcessItemImpl(item, outItem) ? PROCESS_RESULT_READY : PROCESS_RESULT_RETRY;
+            }
+            return PROCESS_RESULT_EMPTY;
+        }
+
+    protected:
+        ~ProcessQueuePolicyBase() {}
+        virtual bool ProcessItemImpl(const typename Policy::ItemType& inItem, typename Policy::ItemType& outItem) const = 0;
+
+    private:
+        __declspec(align(128)) QueueWithOverflow<typename Policy::ItemType, Policy::kProcessQueueSize> processQueue;
+    };
+
+    template <class Policy>
+    class ReferenceHandleProcessPolicy : public ProcessQueuePolicyBase<Policy>
+    {
+    protected:
+        virtual bool ProcessItemImpl(const typename Policy::ItemType& inItem, typename Policy::ItemType& outItem) const;
+    };
+
+    template <class Policy>
+    class QueuePostCleanupPolicy
+    {
+    private:
+        QueueWithOverflow<typename Policy::ItemType, Policy::kQueueSize> postCleanupQueue;
+    };
+}
+
+template <
+    class QueuePolicy,
+    template <class> class CleanupPolicy,
+    template <class> class ProcessPolicy,
+    template <class> class PostCleanupPolicy>
+class CleanupQueue
+    : public IGCQueue
+    , public BSTSingletonSDM<CleanupQueue<QueuePolicy, CleanupPolicy, ProcessPolicy, PostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    virtual ~CleanupQueue();
+
+private:
+    virtual bool PumpQueue();
+    virtual const char* GetName() const;
+    virtual bool HasItems() const;
+    virtual uint32_t ItemCount() const;
+    virtual void Reset();
+    virtual void PostCleanup();
+
+    bool CleanNextItem();
+
+    bool ProcessNextItem()
+    {
+        typename QueuePolicy::ItemType item;
+        ProcessResult res = ItemProcessPolicy.PopProcessedItem(item);
+        if (res == PROCESS_RESULT_READY) {
+            ItemQueue.Push(item);
+        }
+        return res != PROCESS_RESULT_EMPTY;
+    }
+
+    __declspec(align(128)) QueueWithOverflow<typename QueuePolicy::ItemType, QueuePolicy::kQueueSize> ItemQueue;
+    CleanupPolicy<QueuePolicy> ItemCleanupPolicy;
+    ProcessPolicy<QueuePolicy> ItemProcessPolicy;
+    PostCleanupPolicy<QueuePolicy> ItemPostCleanupPolicy;
+};
+
+// src: PC_PDB_2019 0x140d2a300
+template <>
+CleanupQueue<
+    ReferenceQueuePolicy,
+    ReferenceHandleCleanupPolicy,
+    ReferenceHandleProcessPolicy,
+    QueuePostCleanupPolicy>::~CleanupQueue()
+{
+    while (ProcessNextItem()) {}
+    while (CleanNextItem()) {}
+    if (BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS) {
+        BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS->UnregisterQueue(*this);
+    }
+}
+}   // namespace ns_CleanupQueue_dtor_ReferenceQueuePolicy
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 
 // @f4 0x140d2a4d0
-namespace ns_CleanupQueue_dtor_DeferredDeleter_10 {
+namespace ns_CleanupQueue_dtor_TempEffectQueuePolicy {
 // src: PDB 1.10.155 0x140d2a4d0 (function name; the shared map does not name this address)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
 
@@ -1529,12 +1818,12 @@ typedef CleanupQueue<TempEffectQueuePolicy, DoNothingCleanupPolicy, TempEffectPr
     TempEffectCleanupQueue;
 
 // QInstancePtr's function-local static for this queue (src: PDB 1.10.155); the shared map does not name it
-extern TempEffectCleanupQueue* BSTSingletonSDMBase_pinstanceS_278;
+extern TempEffectCleanupQueue* BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 
 template <>
 inline TempEffectCleanupQueue*& BSTSingletonSDMBase<BSTSDMTraits<TempEffectCleanupQueue, BSTSingletonSDMOpStaticBuffer<TempEffectCleanupQueue> > >::QInstancePtr()
 {
-    return BSTSingletonSDMBase_pinstanceS_278;
+    return BSTSingletonSDMBase_pinstanceS_TempEffectQueuePolicy;
 }
 
 // Processes every waiting item, pops and releases every queued item, takes the queue out of the collection, then the
@@ -1553,7 +1842,7 @@ TempEffectCleanupQueue::~CleanupQueue()
     if (IDDQueueCollection::QInitialized())
         IDDQueueCollection::QInstance().UnregisterQueue(*this);
 }
-}   // namespace ns_CleanupQueue_dtor_DeferredDeleter_10
+}   // namespace ns_CleanupQueue_dtor_TempEffectQueuePolicy
 
 // @f4 0x140d2abf0
 namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_dtor {
@@ -1795,8 +2084,130 @@ QueueWithOverflow<T, SIZE>::~QueueWithOverflow()
 template class QueueWithOverflow<NiPointer<NiAVObject>, 64>;
 }   // namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_dtor
 
+// @f4 0x140d2ae40
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_DDQueueCollection_dtor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+struct PositionPlayerEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink() {}
+};
+
+namespace DeferredDeleter
+{
+    class QueueStatusEvent;
+}
+
+template <class Event>
+class BSTEventSource
+{
+public:
+    ~BSTEventSource();
+
+    unsigned long long unk00;
+    unsigned long long unk08;
+    unsigned long long unk10;
+    unsigned long long unk18;
+    unsigned long long unk20;
+    unsigned long long unk28;
+    unsigned long long unk30;
+    unsigned long long unk38;
+    unsigned long long unk40;
+    unsigned long long unk48;
+    unsigned long long unk50;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Clear()
+    {
+        if (data)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+    ~BSTArray()
+    {
+        if (data)
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+};
+
+class IDDQueueCollection;
+extern IDDQueueCollection* BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS;
+
+template <class T>
+class BSTSingletonExplicit
+{
+public:
+    ~BSTSingletonExplicit()
+    {
+        BSTSingletonExplicit_IDDQueueCollection_QinstancePtr_pInstanceS = 0;
+    }
+};
+
+class IDDQueueCollection : public BSTSingletonExplicit<IDDQueueCollection>
+{
+public:
+    virtual ~IDDQueueCollection()
+    {
+        aQueues.Clear();
+    }
+
+    BSTArray<void*> aQueues;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
+
+template <class T>
+class BSTSingletonSDM
+{
+public:
+    ~BSTSingletonSDM()
+    {
+        BSTSingletonSDMBase_pinstanceS_DDQueueCollection = 0;
+    }
+
+    static void KillSDM(T* apInstance)
+    {
+        apInstance->T::~T();
+    }
+
+    unsigned char unk00;
+};
+
+namespace
+{
+    // src: PC_PDB_2019 0x140d2ae40
+    class DDQueueCollection
+        : public BSTSingletonSDM<DDQueueCollection>
+        , public BSTEventSink<PositionPlayerEvent>
+        , public BSTEventSource<DeferredDeleter::QueueStatusEvent>
+        , public IDDQueueCollection
+    {
+    public:
+        bool bEnabled;
+    };
+}
+
+template void BSTSingletonSDM<DDQueueCollection>::KillSDM(DDQueueCollection* apInstance);
+}   // namespace ns_DDQueueCollection_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140d2cbf0
-namespace ns_CleanupQueue_CleanNextItem_DeferredDeleter {
+namespace ns_CleanupQueue_CleanNextItem_Actor3DQueuePolicy {
 // The base of Gamebryo's reference-counted objects.  src: modding community (Buffout 4 PDB)
 class NiRefObject {
 public:
@@ -1852,10 +2263,10 @@ bool Actor3DCleanupQueue::CleanNextItem()
     NiPointer<NiAVObject> item;
     return queue.QueueWithOverflow_NiPointer_NiAVObject_64_Pop(item);
 }
-}   // namespace ns_CleanupQueue_CleanNextItem_DeferredDeleter
+}   // namespace ns_CleanupQueue_CleanNextItem_Actor3DQueuePolicy
 
 // @f4 0x140d2cd70
-namespace ns_CleanupQueue_CleanNextItem_DeferredDeleter_5 {
+namespace ns_CleanupQueue_CleanNextItem_CloneReserverQueuePolicy {
 // The base of Gamebryo's reference-counted objects.  src: modding community (Buffout 4 PDB)
 class NiRefObject {
 public:
@@ -1911,10 +2322,10 @@ bool CloneReserverCleanupQueue::CleanNextItem()
     NiPointer<BSCloneReserver> item;
     return queue.Pop(item);
 }
-}   // namespace ns_CleanupQueue_CleanNextItem_DeferredDeleter_5
+}   // namespace ns_CleanupQueue_CleanNextItem_CloneReserverQueuePolicy
 
 // @f4 0x140d2cff0
-namespace ns_CleanupQueue_CleanNextItem_DeferredDeleter_10 {
+namespace ns_CleanupQueue_CleanNextItem_TempEffectQueuePolicy {
 // The base of Gamebryo's reference-counted objects.  src: modding community (Buffout 4 PDB)
 class NiRefObject {
 public:
@@ -1970,15 +2381,15 @@ bool TempEffectCleanupQueue::CleanNextItem()
     NiPointer<BSTempEffect> item;
     return queue.Pop(item);
 }
-}   // namespace ns_CleanupQueue_CleanNextItem_DeferredDeleter_10
+}   // namespace ns_CleanupQueue_CleanNextItem_TempEffectQueuePolicy
 
 // @f4 0x140d2d210
-namespace ns_CleanupQueue_CleanupNow_NiPointer_NiAVObject {
+namespace ns_CleanupQueue_CleanupNow_Actor3DQueuePolicy {
 // src: PC_PDB_2019 0x140d2d210
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     int32_t saved;
 };
 class NiAVObject {
@@ -1990,29 +2401,29 @@ public:
     void DecRef() { if (_InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
 struct Queue { uint8_t pad[8]; };
-void CleanupQueue_CleanupNow_NiPointer_NiAVObject(Queue* self, NiAVObject* const* aItem)
+void CleanupQueue_CleanupNow_Actor3DQueuePolicy(Queue* self, NiAVObject* const* aItem)
 {
     MemoryContextScope scope(0x56);
     NiAVObject* p = *aItem;
     if (p) p->IncRef();
     if (p) p->DecRef();
 }
-}   // namespace ns_CleanupQueue_CleanupNow_NiPointer_NiAVObject
+}   // namespace ns_CleanupQueue_CleanupNow_Actor3DQueuePolicy
 
 // @f4 0x140d2d270
-namespace ns_CleanupQueue_CleanupNow_DeferredDeleter {
+namespace ns_CleanupQueue_CleanupNow_AnimationQueuePolicy {
 typedef uint64_t vfunc_t(...);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_DeferredDeleter(uint64_t a1,int64_t *a2)
+void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t a1,int64_t *a2)
 {
     int *v1;
     uint64_t *v3;
@@ -2028,15 +2439,15 @@ void CleanupQueue_CleanupNow_DeferredDeleter(uint64_t a1,int64_t *a2)
     }
     return;
 }
-}   // namespace ns_CleanupQueue_CleanupNow_DeferredDeleter
+}   // namespace ns_CleanupQueue_CleanupNow_AnimationQueuePolicy
 
 // @f4 0x140d2d3d0
-namespace ns_CleanupQueue_CleanupNow_NiPointer_BSCloneReserver {
+namespace ns_CleanupQueue_CleanupNow_CloneReserverQueuePolicy {
 // src: PC_PDB_2019 0x140d2d3d0
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     int32_t saved;
 };
 class BSCloneReserver {
@@ -2048,29 +2459,29 @@ public:
     void DecRef() { if (_InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
 struct Queue { uint8_t pad[8]; };
-void CleanupQueue_CleanupNow_NiPointer_BSCloneReserver(Queue* self, BSCloneReserver* const* aItem)
+void CleanupQueue_CleanupNow_CloneReserverQueuePolicy(Queue* self, BSCloneReserver* const* aItem)
 {
     MemoryContextScope scope(0x56);
     BSCloneReserver* p = *aItem;
     if (p) p->IncRef();
     if (p) p->DecRef();
 }
-}   // namespace ns_CleanupQueue_CleanupNow_NiPointer_BSCloneReserver
+}   // namespace ns_CleanupQueue_CleanupNow_CloneReserverQueuePolicy
 
 // @f4 0x140d2d540
-namespace ns_CleanupQueue_CleanupNow_NiPointer_QueuedFile {
+namespace ns_CleanupQueue_CleanupNow_QueuedFileQueuePolicy {
 typedef uint64_t vfunc_t(...);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_NiPointer_QueuedFile(uint64_t a1,int64_t *a2)
+void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t a1,int64_t *a2)
 {
     int *v1;
     uint64_t *v3;
@@ -2086,24 +2497,24 @@ void CleanupQueue_CleanupNow_NiPointer_QueuedFile(uint64_t a1,int64_t *a2)
     }
     return;
 }
-}   // namespace ns_CleanupQueue_CleanupNow_NiPointer_QueuedFile
+}   // namespace ns_CleanupQueue_CleanupNow_QueuedFileQueuePolicy
 
 // @f4 0x140d2d5a0
-namespace ns_CleanupQueue_CleanupNow_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5 {
+namespace ns_CleanupQueue_CleanupNow_ReferenceQueuePolicy {
 typedef uint64_t vfunc_t(...);
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 char ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(int64_t, uint32_t *);
-void QueueWithOverflow_Push_DeferredDeleter(uint8_t *, uint8_t *);
+void QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR(uint8_t *, uint8_t *);
 
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(int64_t a1,uint64_t a2)
+void CleanupQueue_CleanupNow_ReferenceQueuePolicy(int64_t a1,uint64_t a2)
 {
     char v2;
     uint32_t home_8 [2];
@@ -2114,15 +2525,15 @@ void CleanupQueue_CleanupNow_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandl
     if (v2 != '\0') {
         v2 = ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(a1 + 0xe00,home_8);
         if (v2 == '\0') {
-            QueueWithOverflow_Push_DeferredDeleter((uint8_t *)(a1 + 0x80), (uint8_t *)home_8);
+            QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR((uint8_t *)(a1 + 0x80), (uint8_t *)home_8);
         }
     }
     return;
 }
-}   // namespace ns_CleanupQueue_CleanupNow_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5
+}   // namespace ns_CleanupQueue_CleanupNow_ReferenceQueuePolicy
 
 // @f4 0x140d2d630
-namespace ns_CleanupQueue_CleanupNow_NiPointer_BSTempEffect {
+namespace ns_CleanupQueue_CleanupNow_TempEffectQueuePolicy {
 class RefObject {
 public:
     virtual ~RefObject();
@@ -2152,8 +2563,8 @@ public:
 };
 
 struct ContextGuard {
-    ContextGuard(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ContextGuard() { etMemContextS_2 = uiPrevious; }
+    ContextGuard(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ContextGuard() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -2163,13 +2574,13 @@ struct Owner {
 };
 
 // src: PC_PDB_2019 0x140d2d630
-void CleanupQueue_CleanupNow_NiPointer_BSTempEffect(Owner* apOwner, void* apArg)
+void CleanupQueue_CleanupNow_TempEffectQueuePolicy(Owner* apOwner, void* apArg)
 {
     ContextGuard guard(0x56);
     NiPointer<RefObject> spResult;
     apOwner->source.Get(apArg, spResult);
 }
-}   // namespace ns_CleanupQueue_CleanupNow_NiPointer_BSTempEffect
+}   // namespace ns_CleanupQueue_CleanupNow_TempEffectQueuePolicy
 
 // @f4 0x140d31480
 namespace ns_QueueWithOverflow_TESBoundObject_64_Pop {
@@ -2746,7 +3157,7 @@ bool TargetQueue::Pop(MovieResource& arOut)
 }   // namespace ns_QueueWithOverflow_MovieResource_4_Pop
 
 // @f4 0x140d317d0
-namespace ns_QueueWithOverflow_Pop_DeferredDeleter {
+namespace ns_QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR {
 class MemoryManager {
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
@@ -2867,10 +3278,10 @@ bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 
     }
     return bPopped;
 }
-}   // namespace ns_QueueWithOverflow_Pop_DeferredDeleter
+}   // namespace ns_QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR
 
 // @f4 0x140d318e0
-namespace ns_QueueWithOverflow_Pop_DeferredDeleter_2 {
+namespace ns_QueueWithOverflow_Pop_BSPointerHandle_2048 {
 class MemoryManager {
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
@@ -2991,10 +3402,10 @@ bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 
     }
     return bPopped;
 }
-}   // namespace ns_QueueWithOverflow_Pop_DeferredDeleter_2
+}   // namespace ns_QueueWithOverflow_Pop_BSPointerHandle_2048
 
 // @f4 0x140d319f0
-namespace ns_QueueWithOverflow_Pop_DeferredDeleter_3 {
+namespace ns_QueueWithOverflow_Pop_BSAnimationGraphManager {
 class MemoryManager {
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
@@ -3154,10 +3565,10 @@ bool TargetQueue::Pop(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIn
     }
     return bPopped;
 }
-}   // namespace ns_QueueWithOverflow_Pop_DeferredDeleter_3
+}   // namespace ns_QueueWithOverflow_Pop_BSAnimationGraphManager
 
 // @f4 0x140d31b90
-namespace ns_QueueWithOverflow_Pop_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount {
+namespace ns_QueueWithOverflow_Pop_BipedAnim {
 class MemoryManager {
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
@@ -3300,7 +3711,7 @@ bool TargetQueue::Pop(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCoun
     }
     return bPopped;
 }
-}   // namespace ns_QueueWithOverflow_Pop_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount
+}   // namespace ns_QueueWithOverflow_Pop_BipedAnim
 
 // @f4 0x140d31d40
 namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop {
@@ -4143,8 +4554,8 @@ bool TargetQueue::Pop(NiPointer<QueuedFile>& arOut)
 }   // namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_Pop
 
 // @f4 0x140d32730
-namespace ns_CleanupQueue_PostCleanup_DeferredDeleter_6 {
-extern __declspec(thread) int etMemContextS_2;
+namespace ns_CleanupQueue_PostCleanup_MovieResourceQueuePolicy {
+extern __declspec(thread) int etMemContextS;
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
@@ -4166,13 +4577,13 @@ struct Object
 struct ContextScope
 {
     int saved;
-    ContextScope(int c) : saved(etMemContextS_2)
+    ContextScope(int c) : saved(etMemContextS)
     {
-        etMemContextS_2 = c;
+        etMemContextS = c;
     }
     ~ContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 
@@ -4181,7 +4592,7 @@ MovieResource* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(void*);
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(void*, MovieResource*);
 Object* BSTObjectArenaHeapAlloc_Allocate(Container*, uint32_t);
 
-void CleanupQueue_PostCleanup_DeferredDeleter_6(int64_t a0)
+void CleanupQueue_PostCleanup_MovieResourceQueuePolicy(int64_t a0)
 {
     ContextScope scope(0x46);
     MovieResource item;
@@ -4271,11 +4682,11 @@ void CleanupQueue_PostCleanup_DeferredDeleter_6(int64_t a0)
         } while (QueueWithOverflow_MovieResource_4_Pop(a0 + 0x700, &item) != 0);
     }
 }
-}   // namespace ns_CleanupQueue_PostCleanup_DeferredDeleter_6
+}   // namespace ns_CleanupQueue_PostCleanup_MovieResourceQueuePolicy
 
 // @f4 0x140d32980
-namespace ns_CleanupQueue_PostCleanup_DeferredDeleter_9 {
-extern __declspec(thread) int etMemContextS_2;
+namespace ns_CleanupQueue_PostCleanup_ReferenceQueuePolicy {
+extern __declspec(thread) int etMemContextS;
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
@@ -4286,19 +4697,19 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Reference
 struct ContextScope
 {
     int saved;
-    ContextScope(int c) : saved(etMemContextS_2)
+    ContextScope(int c) : saved(etMemContextS)
     {
-        etMemContextS_2 = c;
+        etMemContextS = c;
     }
     ~ContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 
-uint8_t QueueWithOverflow_Pop_DeferredDeleter(int64_t, ReferenceHandle*);
-ReferenceHandle* BSTLocklessQueue_PtrMultiProdCons_Next_DeferredDeleter_2(void*);
-void BSTLocklessQueue_PtrMultiProdCons_Add_DeferredDeleter_2(void*, ReferenceHandle*);
+uint8_t QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR(int64_t, ReferenceHandle*);
+ReferenceHandle* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(void*, ReferenceHandle*);
 void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t);
 
 // src: PC_PDB_2019 0x140d32980
@@ -4310,15 +4721,15 @@ void ReferenceCleanupQueue::PostCleanup()
     ReferenceHandle item;
     item.iBits = 0;
 
-    if (QueueWithOverflow_Pop_DeferredDeleter(a0 + 0x13380, &item) != 0)
+    if (QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR(a0 + 0x13380, &item) != 0)
     {
         do
         {
-            ReferenceHandle* slot = BSTLocklessQueue_PtrMultiProdCons_Next_DeferredDeleter_2((uint8_t*)a0 + 0x780);
+            ReferenceHandle* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128((uint8_t*)a0 + 0x780);
             if (slot != 0)
             {
                 *slot = item;
-                BSTLocklessQueue_PtrMultiProdCons_Add_DeferredDeleter_2((uint8_t*)a0 + 0x180, slot);
+                BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128((uint8_t*)a0 + 0x180, slot);
             }
             else
             {
@@ -4390,10 +4801,10 @@ void ReferenceCleanupQueue::PostCleanup()
 
                 lock->Unlock();
             }
-        } while (QueueWithOverflow_Pop_DeferredDeleter(a0 + 0x13380, &item) != 0);
+        } while (QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR(a0 + 0x13380, &item) != 0);
     }
 }
-}   // namespace ns_CleanupQueue_PostCleanup_DeferredDeleter_9
+}   // namespace ns_CleanupQueue_PostCleanup_ReferenceQueuePolicy
 
 // @f4 0x140d32b90
 namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ProcessItemImpl {
@@ -4751,9 +5162,9 @@ public:
     void CancelReference(TESObjectREFR* apRef);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler::pinstanceS
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;   // ModelLoader::pinstanceS
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;     // ProcessLists::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstanceS
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;   // ModelLoader::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;     // ProcessLists::pinstanceS
 
 namespace
 {
@@ -4781,7 +5192,7 @@ namespace
         NiPointer<TESObjectREFR> spRef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aItem, spRef);
         arProcessedItem = aItem;
-        if (!spRef || (TESObjectREFR_GetRefPersists(spRef) && BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->bStateFlag))
+        if (!spRef || (TESObjectREFR_GetRefPersists(spRef) && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bStateFlag))
         {
             bProcessed = false;
         }
@@ -4795,12 +5206,12 @@ namespace
             if (spRef->Get3D())
                 spRef->Set3D(0, true);
             else if (spRef->eModelState == 1)
-                BSTSingletonSDMBase_pinstanceS_14->CancelReference(spRef);
+                BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(spRef);
             Actor* pActor = spRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spRef)) : 0;
             if (pActor)
             {
                 pActor->StopCombat();
-                BSTSingletonSDMBase_pinstanceS_15->RemoveActorFromTempChangeList(pActor);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveActorFromTempChangeList(pActor);
             }
             spRef->RemoveInventoryChanges();
             if (spRef->pExtraList->HasType(EXTRA_REFR_INTERACTION))
@@ -4819,14 +5230,14 @@ namespace
 }   // namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ProcessItemImpl
 
 // @f4 0x140d33280
-namespace ns_CleanupQueue_PumpQueue_DeferredDeleter {
+namespace ns_CleanupQueue_PumpQueue_Actor3DQueuePolicy {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -4893,16 +5304,16 @@ bool Actor3DCleanupQueue::PumpQueue()
     MemoryContextScope context(86);
     return CleanNextItem() ? true : false;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_DeferredDeleter
+}   // namespace ns_CleanupQueue_PumpQueue_Actor3DQueuePolicy
 
 // @f4 0x140d33300
-namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_2 {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+namespace ns_CleanupQueue_PumpQueue_AnimationQueuePolicy {
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -4931,41 +5342,41 @@ public:
 
 struct ItemQueue
 {
-	bool QueueWithOverflow_Pop_DeferredDeleter_3(BSTSmartPointer<QueuedItem>& a_out);  // try pop
+	bool QueueWithOverflow_Pop_BSAnimationGraphManager(BSTSmartPointer<QueuedItem>& a_out);  // try pop
 };
 
 // src: RTTI owner (CleanupQueue<AnimationQueuePolicy, ...>, virtual function slot 1) - pops and drops one item
 class AnimationCleanupQueue
 {
 public:
-	bool CleanupQueue_PumpQueue_DeferredDeleter();
+	bool CleanupQueue_PumpQueue_AnimationQueuePolicy();
 
 	uint8_t   unk00[0x80];
 	ItemQueue queue;  // 80
 };
 
-bool AnimationCleanupQueue::CleanupQueue_PumpQueue_DeferredDeleter()
+bool AnimationCleanupQueue::CleanupQueue_PumpQueue_AnimationQueuePolicy()
 {
 	AllocContext context(115);
 	bool popped;
 	{
 		BSTSmartPointer<QueuedItem> item;
-		popped = queue.QueueWithOverflow_Pop_DeferredDeleter_3(item);
+		popped = queue.QueueWithOverflow_Pop_BSAnimationGraphManager(item);
 	}
 	context.Restore();
 	return popped ? true : false;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_2
+}   // namespace ns_CleanupQueue_PumpQueue_AnimationQueuePolicy
 
 // @f4 0x140d33470
-namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_5 {
+namespace ns_CleanupQueue_PumpQueue_CloneReserverQueuePolicy {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5032,17 +5443,17 @@ bool CloneReserverCleanupQueue::PumpQueue()
     MemoryContextScope context(86);
     return CleanNextItem() ? true : false;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_5
+}   // namespace ns_CleanupQueue_PumpQueue_CloneReserverQueuePolicy
 
 // @f4 0x140d33540
-namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_7 {
+namespace ns_CleanupQueue_PumpQueue_MuzzleFlashQueuePolicy {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -5053,7 +5464,7 @@ public:
     bool PumpQueue();
 
     // CleanupQueue::CleanNextItem  // src: modding community (Buffout 4 PDB)
-    bool CleanupQueue_CleanNextItem_DeferredDeleter_4();
+    bool CleanupQueue_CleanNextItem_MuzzleFlashQueuePolicy();
 };
 
 // Releases the next queued item in memory context 86; returns whether there was one.  src: modding community
@@ -5061,22 +5472,22 @@ public:
 bool MuzzleFlashCleanupQueue::PumpQueue()
 {
     MemoryContextScope context(86);
-    return CleanupQueue_CleanNextItem_DeferredDeleter_4() ? true : false;
+    return CleanupQueue_CleanNextItem_MuzzleFlashQueuePolicy() ? true : false;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_7
+}   // namespace ns_CleanupQueue_PumpQueue_MuzzleFlashQueuePolicy
 
 // @f4 0x140d33590
-namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_8 {
+namespace ns_CleanupQueue_PumpQueue_QueuedFileQueuePolicy {
 // addr: 0x140d33590
 // src: public symbols, PC_PDB_2019 0x140d33590
 // CleanupQueue<QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PumpQueue
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext_140d33590
 {
-    explicit ScopedMemoryContext_140d33590(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_140d33590() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_140d33590(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_140d33590() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -5119,26 +5530,26 @@ struct CleanupQueue_140d33590
         return QueueWithOverflow_NiPointer_QueuedFile_64_Pop(&ItemQueue, item);
     }
 
-    bool CleanupQueue_PumpQueue_DeferredDeleter_5();
+    bool CleanupQueue_PumpQueue_QueuedFileQueuePolicy();
 };
 
-bool CleanupQueue_140d33590::CleanupQueue_PumpQueue_DeferredDeleter_5()
+bool CleanupQueue_140d33590::CleanupQueue_PumpQueue_QueuedFileQueuePolicy()
 {
     ScopedMemoryContext_140d33590 scope(0x56);
     if (PopItem())
         return true;
     return false;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_8
+}   // namespace ns_CleanupQueue_PumpQueue_QueuedFileQueuePolicy
 
 // @f4 0x140d33690
-namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_10 {
+namespace ns_CleanupQueue_PumpQueue_TempEffectQueuePolicy {
 // src: PC_PDB_2019 0x140d33690
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -5174,17 +5585,17 @@ public:
 // The deferred-deletion queue of temporary effects.
 class TempEffectCleanupQueue {
 public:
-    virtual bool CleanupQueue_PumpQueue_DeferredDeleter_7();
-    bool CleanupQueue_ProcessNextItem_DeferredDeleter_2();
+    virtual bool CleanupQueue_PumpQueue_TempEffectQueuePolicy();
+    bool CleanupQueue_ProcessNextItem_TempEffectQueuePolicy();
 
     unsigned char unknown8[0x78];
     QueueWithOverflow<NiPointer<BSTempEffect>, 16> ItemQueue;   // 0x80
 };
 
-bool TempEffectCleanupQueue::CleanupQueue_PumpQueue_DeferredDeleter_7()
+bool TempEffectCleanupQueue::CleanupQueue_PumpQueue_TempEffectQueuePolicy()
 {
     MemoryContextScope Context(0x56);
-    bool bProcessed = CleanupQueue_ProcessNextItem_DeferredDeleter_2();
+    bool bProcessed = CleanupQueue_ProcessNextItem_TempEffectQueuePolicy();
     bool bPopped;
     {
         NiPointer<BSTempEffect> spEffect;
@@ -5192,7 +5603,7 @@ bool TempEffectCleanupQueue::CleanupQueue_PumpQueue_DeferredDeleter_7()
     }
     return bPopped || bProcessed;
 }
-}   // namespace ns_CleanupQueue_PumpQueue_DeferredDeleter_10
+}   // namespace ns_CleanupQueue_PumpQueue_TempEffectQueuePolicy
 
 // @f4 0x140d33950
 namespace ns_QueueWithOverflow_MuzzleFlash_32_Push {
@@ -5291,10 +5702,10 @@ void QueueWithOverflow_MovieResource_4_Push(S140d33a00* a1, const S140d33a00Node
 }   // namespace ns_QueueWithOverflow_MovieResource_4_Push
 
 // @f4 0x140d33b70
-namespace ns_QueueWithOverflow_Push_DeferredDeleter_2 {
-extern uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_DeferredDeleter(void* a_ptr);
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_DeferredDeleter(void* a_ptr, uint32_t* a_val);
-extern uint32_t* BSTObjectArena_Reserve_DeferredDeleter(void* a_ptr);
+namespace ns_QueueWithOverflow_Push_BSPointerHandle_2048 {
+extern uint32_t* BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr);
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(void* a_ptr, uint32_t* a_val);
+extern uint32_t* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(void* a_ptr);
 
 struct LockGuard_140d33b70 {
     BSSpinLock* target;
@@ -5309,25 +5720,25 @@ struct LockGuard_140d33b70 {
 };
 
 struct Obj_140d33b70 {
-    void QueueWithOverflow_Push_DeferredDeleter_2(const uint32_t* a_val);
+    void QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* a_val);
 };
 
-void Obj_140d33b70::QueueWithOverflow_Push_DeferredDeleter_2(const uint32_t* a_val) {
+void Obj_140d33b70::QueueWithOverflow_Push_BSPointerHandle_2048(const uint32_t* a_val) {
     char* self = reinterpret_cast<char*>(this);
-    uint32_t* slot = BSTLocklessQueue_PtrMultiProdCons_Next_DeferredDeleter(self + 0xa200);
+    uint32_t* slot = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0xa200);
     if (slot) {
         *slot = *a_val;
-        BSTLocklessQueue_PtrMultiProdCons_Add_DeferredDeleter(self + 0x2000, slot);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096(self + 0x2000, slot);
         return;
     }
 
     LockGuard_140d33b70 lock(reinterpret_cast<BSSpinLock*>(self + 0x12400));
-    uint32_t* fallback = BSTObjectArena_Reserve_DeferredDeleter(self + 0x12408);
+    uint32_t* fallback = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaHeapAlloc(self + 0x12408);
     if (fallback) {
         *fallback = *a_val;
     }
 }
-}   // namespace ns_QueueWithOverflow_Push_DeferredDeleter_2
+}   // namespace ns_QueueWithOverflow_Push_BSPointerHandle_2048
 
 // @f4 0x142bd9670
 namespace ns_atexit_fDDUpdateBudgetMS {

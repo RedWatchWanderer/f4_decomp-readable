@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -30,27 +31,27 @@
 #include <type_traits>
 
 // @f4 0x1405d3f40
-namespace ns_lambda_3917b636_operator_call_TESQuest {
+namespace ns_TESQuest_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_TESQuest(uint32_t* key, uint64_t* value) {
+bool TESQuest_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESQuest
+}   // namespace ns_TESQuest_lambda_3917b636_operator_call
 
 // @f4 0x1405d3f90
-namespace ns_lambda_4b841932_operator_call_TESQuest {
+namespace ns_TESQuest_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -70,24 +71,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_TESQuest(void* unused, Record** recordSlot) {
+bool TESQuest_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESQuest
+}   // namespace ns_TESQuest_lambda_4b841932_operator_call
 
 // @f4 0x1405d4000
-namespace ns_lambda_b4f61d57_operator_call_TESQuest {
+namespace ns_TESQuest_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -100,7 +101,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_TESQuest(FlagHolder14b5* self, void* unused, void* arg)
+int TESQuest_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -111,11 +112,11 @@ int lambda_b4f61d57_operator_call_TESQuest(FlagHolder14b5* self, void* unused, v
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_TESQuest
+}   // namespace ns_TESQuest_lambda_b4f61d57_operator_call
 
 // @f4 0x1405d4060
-namespace ns_lambda_8070c6ed_operator_call_TESQuest {
-// lambda_8070c6ed_operator_call_TESQuest: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_TESQuest_lambda_8070c6ed_operator_call {
+// TESQuest_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -134,20 +135,20 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_TESQuest(void* a_key, Item* a_item);
+    uint32_t TESQuest_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_TESQuest(void* a_key, Item* a_item)
+uint32_t Callback::TESQuest_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_TESQuest
+}   // namespace ns_TESQuest_lambda_8070c6ed_operator_call
 
 // @f4 0x1405d40a0
-namespace ns_lambda_b4f449ec_operator_call {
+namespace ns_TESQuest_lambda_b4f449ec_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -160,17 +161,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_b4f449ec_operator_call(void* self, Closable21e* target)
+int TESQuest_lambda_b4f449ec_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_b4f449ec_operator_call
+}   // namespace ns_TESQuest_lambda_b4f449ec_operator_call
 
 // @f4 0x1405d40d0
-namespace ns_lambda_b4f449ec_helper_func_cdecl {
+namespace ns_TESQuest_lambda_b4f449ec_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -183,14 +184,14 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_b4f449ec_helper_func_cdecl(Closable221* self)
+int TESQuest_lambda_b4f449ec_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_b4f449ec_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_b4f449ec_helper_func_cdecl
 
 // @f4 0x1405d4100
 namespace ns_QuestStatus_RegisterSink {
@@ -317,10 +318,10 @@ public:
 };
 
 struct BGSLocalizedString;
-void BGSLocalizedString_ctor_void(BGSLocalizedString *) throw();
+void BGSLocalizedString_ctor(BGSLocalizedString *) throw();
 struct BGSLocalizedString {
   const char *text;
-  BGSLocalizedString() { BGSLocalizedString_ctor_void(this); }
+  BGSLocalizedString() { BGSLocalizedString_ctor(this); }
 };
 class TESFullName {
 public:
@@ -341,7 +342,7 @@ public:
   }
 };
 
-extern char BSTScatterTableKernel_deadbeef_102, BSTScatterTableKernel_deadbeef_129;
+extern char BSTScatterTableKernel_deadbeef_uint_BGSLocation, BSTScatterTableKernel_deadbeef_BGSDialogueBranch;
 extern unsigned BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 template <class K, class V> struct BSTHashMapTraits {
   unsigned char policy;
@@ -373,10 +374,10 @@ struct BSReadWriteLock {
   BSReadWriteLock() {}
 };
 struct BSFixedString;
-void BSFixedString_ctor_void(BSFixedString *) throw();
+void BSFixedString_ctor(BSFixedString *) throw();
 struct BSFixedString {
   const void *pData;
-  BSFixedString() { BSFixedString_ctor_void(this); }
+  BSFixedString() { BSFixedString_ctor(this); }
 };
 struct QUEST_DATA {
   float delay;
@@ -434,7 +435,7 @@ typedef BSTSmallArray<RefHandle, 1> QuestAliasHandles;
 typedef BSTHashMap<BGSDialogueBranch *, BSTArray<TESTopic *> *>
     QuestDialogueMap;
 struct QuestBranchMap : QuestDialogueMap {
-  QuestBranchMap() : QuestDialogueMap(&BSTScatterTableKernel_deadbeef_129) {}
+  QuestBranchMap() : QuestDialogueMap(&BSTScatterTableKernel_deadbeef_BGSDialogueBranch) {}
 };
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
@@ -472,7 +473,7 @@ public:
 
 // src: PC_PDB_2019 0x1405d4250
 TESQuest::TESQuest()
-    : pAliasedLocMap(&BSTScatterTableKernel_deadbeef_102), AliasAccessLock(BSReadWriteLock_ctor()),
+    : pAliasedLocMap(&BSTScatterTableKernel_deadbeef_uint_BGSLocation), AliasAccessLock(BSReadWriteLock_ctor()),
       pTextGlobalA(0), uiTotalRefsAliased(0) {
   pNonDormantLocation = 0;
   pQuestCompleteXPGlobal = 0;
@@ -663,7 +664,7 @@ struct Object2
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -679,7 +680,7 @@ void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 void* BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(void*, int);
 void* BSFixedString_ctor_char(void*, void*);
-void* BSFixedString_operator_assign_BSFixedString(void*, void*);
+void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -727,10 +728,10 @@ void TESQuest_ClearData(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&apArg1->me8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->me8, BSFixedString_QEmptyString_empty);
     void* value22 = apArg1->m2c8;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -761,11 +762,11 @@ public:
 	const char* data;
 };
 
-// Stand-in for a stored BSFixedString; its assignment is BSFixedString_operator_assign_BSFixedString.
-class StoredName_BSFixedString_operator_assign_BSFixedString
+// Stand-in for a stored BSFixedString; its assignment is BSFixedString_operator_assign.
+class StoredName_BSFixedString_operator_assign
 {
 public:
-	StoredName_BSFixedString_operator_assign_BSFixedString& operator=(const BSFixedString& other) throw();
+	StoredName_BSFixedString_operator_assign& operator=(const BSFixedString& other) throw();
 
 	const char* data;
 };
@@ -773,13 +774,13 @@ public:
 struct PlayerDefault
 {
 	char pad00[8];
-	StoredName_BSFixedString_operator_assign_BSFixedString name;      // 0x08
+	StoredName_BSFixedString_operator_assign name;      // 0x08
 	char pad10[0x48 - 0x10];
 };
 
 extern PlayerDefault* TESQuest_pPlayerDefaultAlias;
 
-PlayerDefault* BGSRefAlias_ctor_TESQuest_u_int(PlayerDefault* self, int a, uint32_t b) throw();
+PlayerDefault* BGSRefAlias_ctor_TESQuest_uint(PlayerDefault* self, int a, uint32_t b) throw();
 
 void TESQuest_InitSDM()
 {
@@ -787,7 +788,7 @@ void TESQuest_InitSDM()
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
 	if (memory)
-		TESQuest_pPlayerDefaultAlias = BGSRefAlias_ctor_TESQuest_u_int((PlayerDefault*)memory, 0, 0xfffffffe);
+		TESQuest_pPlayerDefaultAlias = BGSRefAlias_ctor_TESQuest_uint((PlayerDefault*)memory, 0, 0xfffffffe);
 	else
 		TESQuest_pPlayerDefaultAlias = 0;
 	char buffer[260];
@@ -826,7 +827,7 @@ struct QuestFileEntry
 // src: PC_PDB_2019 (BSTScatterTableBase of a BSTHashMap<const TESQuest*, TESFile*>; layout from the code)
 struct QuestFileMap
 {
-    void BSTScatterTableBase_Rehash_TESQuest_3();           // Rehash (grows the table)
+    void BSTScatterTableBase_Rehash_TESQuest_TESFile();           // Rehash (grows the table)
 
     // BSTScatterTableDefaultHashPolicy for pointers.  src: reasoned name
     static uint32_t CalcHash(const TESQuest* apKey)
@@ -917,7 +918,7 @@ struct QuestFileMap
                     return;
                 }
             }
-            BSTScatterTableBase_Rehash_TESQuest_3();
+            BSTScatterTableBase_Rehash_TESQuest_TESFile();
         }
     }
 
@@ -1681,11 +1682,11 @@ public:
     void Notify(const T& arEvent);
 };
 
-class BSTEventSource_1405e2fd0 : public BSTEventSource<TESQuestEvent::Event> {
+class LocalBSTEventSource : public BSTEventSource<TESQuestEvent::Event> {
 };
 
 BSTEventSource<QuestStatus::Event>* QuestStatus_QEventSource();
-BSTEventSource_1405e2fd0* GetEventSource();
+LocalBSTEventSource* GetEventSource();
 
 namespace SendHUDMessage {
 void DisplayQuestStarted(TESQuest& akQuest);
@@ -2100,17 +2101,17 @@ struct Object
 	Member290_Object k290;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void AddUnique_BGSScene_BSTArrayHeapAllocator(void*, void*);
 
 void TESQuest_AddScene(Object* apThis, Arg1* apArg1)
 {
-	unsigned int v0 = etMemContextS_2;
-	etMemContextS_2 = 0x6c;
+	unsigned int v0 = etMemContextS;
+	etMemContextS = 0x6c;
 	apArg1->pa8 = apThis;
 	AddUnique_BGSScene_BSTArrayHeapAllocator(&apThis->k290, &apArg1);
 	apThis->uf4 = apThis->uf4 | 0x8000;
-	etMemContextS_2 = v0;
+	etMemContextS = v0;
 }
 }   // namespace ns_TESQuest_AddScene
 
@@ -2203,7 +2204,7 @@ uint64_t TESQuest_LoadAllChildData(uint64_t);
 uint64_t BGSStoryTeller_AddQuestToTopicArrays(uint64_t, uint64_t);
 uint64_t BGSStoryTeller_HandleGoDormant(uint64_t, uint64_t);
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_19;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 void TESQuest_SetWantDormant(uint64_t arg1, uint64_t arg2)
 {
@@ -2211,13 +2212,13 @@ void TESQuest_SetWantDormant(uint64_t arg1, uint64_t arg2)
     if (!(static_cast<uint8_t>(arg2) == (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value91)))) >> 14)) & 1))) {
         if (!(static_cast<uint8_t>(arg2) == 0)) {
             *reinterpret_cast<uint16_t*>(arg1 + 0xf4) = (static_cast<uint16_t>(static_cast<uint32_t>(value91)) | static_cast<uint16_t>(0x4000));
-            const uint64_t value511 = BSTSingletonSDMBase_pinstanceS_19;
+            const uint64_t value511 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
             BGSStoryTeller_HandleGoDormant(value511, arg1);
         } else {
             const uint8_t value651 = *reinterpret_cast<const uint8_t*>(arg1 + 0xf4);
             if (!((value651 & 1) == 0)) {
                 TESQuest_LoadAllChildData(arg1);
-                const uint64_t value821 = BSTSingletonSDMBase_pinstanceS_19;
+                const uint64_t value821 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
                 BGSStoryTeller_AddQuestToTopicArrays(value821, arg1);
             }
             *reinterpret_cast<uint16_t*>(arg1 + 0xf4) = (*reinterpret_cast<const uint16_t*>(arg1 + 0xf4) & static_cast<uint16_t>(0xbfff));
@@ -2230,9 +2231,9 @@ void TESQuest_SetWantDormant(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x1405d6690
 namespace ns_TESQuest_SetFailed {
-class BSTEventSource_1405e2fd0;
-BSTEventSource_1405e2fd0* GetEventSource();
-void BSTEventSource_TESQuestEvent_Event_Notify(BSTEventSource_1405e2fd0* source, void* event);
+class LocalBSTEventSource;
+LocalBSTEventSource* GetEventSource();
+void BSTEventSource_TESQuestEvent_Event_Notify(LocalBSTEventSource* source, void* event);
 void SendHUDMessage_DisplayQuestFailed(void* obj);
 
 struct StateEvent {
@@ -2925,7 +2926,7 @@ public:
     void BeginStartUpQuest(TESQuest* quest);
 };
 
-extern "C" BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern "C" BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 class TESQuest {
 public:
@@ -2954,7 +2955,7 @@ bool TESQuest::EnsureQuestStarted(bool& abOutStartDelayed, bool abImmediate)
         const bool canStart = CanStart();
         if (abImmediate) {
             if (canStart && FillAliases(0, 0, 0)) {
-                BSTSingletonSDMBase_pinstanceS_19->BeginStartUpQuest(this);
+                BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BeginStartUpQuest(this);
                 abOutStartDelayed = true;
                 return true;
             }
@@ -3149,7 +3150,7 @@ class TESQuestStageItem{public:unsigned char unknown00[0x16];bool displayed;TESQ
 struct Player{unsigned char unknown00[0x7c8];List questLog;};extern Player*pPlayer_2;
 struct Arena{void*data;void BSTObjectArenaScrapAllocBase_ctor();Arena(){BSTObjectArenaScrapAllocBase_ctor();}void*BSTObjectArenaScrapAlloc_Allocate(unsigned);};
 struct TreeNode{unsigned char unknown00[0x30];void*child;unsigned char unknown38[0x68-0x38];unsigned count;};
-struct FoundList{Arena arena;unsigned count,degree;TreeNode*root;void*last;FoundList():count(0),degree(6),root(0),last(0){TreeNode*n=(TreeNode*)arena.BSTObjectArenaScrapAlloc_Allocate(128);n->count=0;n->child=0;root=n;}void BSTBTreePolicy_dtor_TESQuest();bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_TESQuest(TESQuest**,TESQuest**);};
+struct FoundList{Arena arena;unsigned count,degree;TreeNode*root;void*last;FoundList():count(0),degree(6),root(0),last(0){TreeNode*n=(TreeNode*)arena.BSTObjectArenaScrapAlloc_Allocate(128);n->count=0;n->child=0;root=n;}void BSTBTreePolicy_dtor_TESQuest();bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_BSTScrapSet(TESQuest**,TESQuest**);};
 struct Node:List{Node(TESQuestStageItem*p){m_item=p;m_pkNext=0;}static void*operator new(size_t n){return Allocate(n);}};
 void BSSimpleList_TESQuestStageItem_RemoveAll(List*,bool,bool);
 // src: PC_PDB_2019 0x1405d7420
@@ -3158,7 +3159,7 @@ void TESQuest::GetQuestLog(List*out,TESQuest*quest,bool completed,bool newest,bo
  FoundList found;List*it=&pPlayer_2->questLog;
  while(it){TESQuestStageItem*item=it->m_item;if(!item)break;TESQuest*owner=item->owner;it=it->m_pkNext;
  if(!owner)continue;
- bool include = !quest ? ((completed==((owner->flags>>1)&1)||all) && !found.BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_TESQuest(&owner,&owner)) : owner==quest; if(!include)continue;
+ bool include = !quest ? ((completed==((owner->flags>>1)&1)||all) && !found.BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_BSTScrapSet(&owner,&owner)) : owner==quest; if(!include)continue;
  if(!item->displayed)continue;
  if(newest){List*last=out;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item)last->m_pkNext=new Node(item);else last->m_item=item;}
  else{if(out->m_item){List*node=new Node(out->m_item);node->m_pkNext=out->m_pkNext;out->m_pkNext=node;}out->m_item=item;}
@@ -3379,26 +3380,26 @@ void TESQuest_AddQuestUpdateJob(void* apArg1, void* apArg2)
 
 // @f4 0x1405d7b40
 namespace ns_TESQuest_HasHellos {
-void TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor(void* apThis, bool** appResult);
+void TESQuest_ForEachTopicArray_HasHellosFunctor(void* apThis, bool** appResult);
 
 bool TESQuest_HasHellos(void* apThis)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
-	TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor(apThis, &pResult);
+	TESQuest_ForEachTopicArray_HasHellosFunctor(apThis, &pResult);
 	return bResult;
 }
 }   // namespace ns_TESQuest_HasHellos
 
 // @f4 0x1405d7b70
 namespace ns_TESQuest_HasGreetings {
-void TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor(void* apThis, bool** appResult);
+void TESQuest_ForEachTopicArray_HasGreetingsFunctor(void* apThis, bool** appResult);
 
 bool TESQuest_HasGreetings(void* apThis)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
-	TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor(apThis, &pResult);
+	TESQuest_ForEachTopicArray_HasGreetingsFunctor(apThis, &pResult);
 	return bResult;
 }
 }   // namespace ns_TESQuest_HasGreetings
@@ -3470,7 +3471,7 @@ struct Settings
 
 struct Owner;
 
-extern Settings* BSTSingletonSDMBase_pinstanceS_26;
+extern Settings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 bool TESAudio_QRadioCategoryPaused(Owner* self, Form* form);
 void BGSScene_RunScene(Form* form);
@@ -3479,7 +3480,7 @@ int TESQuest_RunActiveSceneFunctor_operator_call(Owner* self, Form* form)
 {
     if (form && (form->flags & 1))
     {
-        if (!(BSTSingletonSDMBase_pinstanceS_26->count > 0) || (form->IsBit8() && !TESAudio_QRadioCategoryPaused(self, form)))
+        if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->count > 0) || (form->IsBit8() && !TESAudio_QRadioCategoryPaused(self, form)))
             BGSScene_RunScene(form);
     }
     return 1;
@@ -3559,7 +3560,7 @@ struct SceneManager {
 };
 
 // The scene manager.  src: reasoned
-extern SceneManager* BSTSingletonSDMBase_pinstanceS_26;
+extern SceneManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // A quest.  src: RTTI
 class TESQuest {
@@ -3575,7 +3576,7 @@ public:
 void TESQuest::StartOrEndScenes()
 {
     for (BGSScene* scene : scenes) {
-        if (scene && scene->IsRunning() && (!BSTSingletonSDMBase_pinstanceS_26->HasActive() || scene->RunsDuringActive())) {
+        if (scene && scene->IsRunning() && (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->HasActive() || scene->RunsDuringActive())) {
             scene->StartOrEndScene();
         }
     }
@@ -3617,7 +3618,7 @@ struct SceneManager {
 };
 
 // The scene manager.  src: reasoned
-extern SceneManager* BSTSingletonSDMBase_pinstanceS_26;
+extern SceneManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // The game's sound.  src: modding community (Buffout 4 PDB)
 namespace TESAudio {
@@ -3640,7 +3641,7 @@ void TESQuest::RunActiveScenes()
 {
     for (BGSScene* scene : scenes) {
         if (scene && scene->IsRunning() &&
-            (!BSTSingletonSDMBase_pinstanceS_26->HasActive() || (scene->RunsDuringActive() && !TESAudio::TESAudio_QRadioCategoryPaused()))) {
+            (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->HasActive() || (scene->RunsDuringActive() && !TESAudio::TESAudio_QRadioCategoryPaused()))) {
             scene->BGSScene_RunScene();
         }
     }
@@ -3684,7 +3685,7 @@ int32_t TESQuest::AcceptVisitor(BGSStoryManagerTreeVisitor& visitor)
 }   // namespace ns_TESQuest_AcceptVisitor
 
 // @f4 0x1405d7e60
-namespace ns_TESQuest_UpdateCurrentTargets_TESQuest {
+namespace ns_TESQuest_UpdateCurrentTargets_QuestTargetArray {
 struct Object;
 
 struct Member118_Object
@@ -3700,14 +3701,14 @@ struct Object
 
 void UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(unsigned __int64, unsigned __int64, void*, Object*, unsigned char);
 
-void TESQuest_UpdateCurrentTargets_TESQuest(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void TESQuest_UpdateCurrentTargets_QuestTargetArray(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
 {
 	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(auiArg1, auiArg2, &apThis->k118, apThis, (unsigned char)auiArg3);
 }
-}   // namespace ns_TESQuest_UpdateCurrentTargets_TESQuest
+}   // namespace ns_TESQuest_UpdateCurrentTargets_QuestTargetArray
 
 // @f4 0x1405d7e90
-namespace ns_TESQuest_UpdateCurrentTargets_TESQuest_2 {
+namespace ns_TESQuest_UpdateCurrentTargets_BSScrapArray {
 struct Object;
 
 struct Member118_Object
@@ -3723,11 +3724,11 @@ struct Object
 
 void UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(unsigned __int64, unsigned __int64, void*, Object*, unsigned char);
 
-void TESQuest_UpdateCurrentTargets_TESQuest_2(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void TESQuest_UpdateCurrentTargets_BSScrapArray(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
 {
 	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(auiArg1, auiArg2, &apThis->k118, apThis, (unsigned char)auiArg3);
 }
-}   // namespace ns_TESQuest_UpdateCurrentTargets_TESQuest_2
+}   // namespace ns_TESQuest_UpdateCurrentTargets_BSScrapArray
 
 // @f4 0x1405d7ec0
 namespace ns_TESQuest_SetFormEditorID {
@@ -3744,7 +3745,7 @@ template <class T, int N, class P> struct BSStringT {
     char* pString;
     bool Set(const char* str, unsigned __int64 len) throw();
 };
-extern char string_2[];
+extern char str_empty[];
 
 struct TESQuest {
     char pad[0x2b0];
@@ -3759,7 +3760,7 @@ bool TESQuest::SetFormEditorID(const char* apEditorID)
     MemoryManager::AutoScrapBuffer kbuf(size, 8);
     char* text = kbuf.buffer;
     strcpy_s(text, size, apEditorID);
-    const char* current = cFormEditorID.pString ? cFormEditorID.pString : string_2;
+    const char* current = cFormEditorID.pString ? cFormEditorID.pString : str_empty;
     bool result = false;
     if (text) {
         if (_stricmp(current, text) != 0)
@@ -3977,7 +3978,7 @@ public:
     void AddQuestToTopicArrays(TESQuest& arQuest);
 };
 
-extern "C" BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern "C" BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 class TESQuest : public TESForm
 {
@@ -4007,7 +4008,7 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (GetRestartFlag() && (!pNonDormantLocation || pNonDormantLocation->iLoadedCount > 0) && GetRestartFlag()) {
         if (bStartGameEnabled) {
             LoadAllChildData();
-            BSTSingletonSDMBase_pinstanceS_19->AddQuestToTopicArrays(*this);
+            BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->AddQuestToTopicArrays(*this);
         }
         usFlags &= ~0x4000;
         AddChange(2);
@@ -4059,15 +4060,15 @@ public:
     Actor** end() const { return size == 0 ? 0 : data + size; }
 };
 
-extern FormList* BSTSingletonSDMBase_pinstanceS_17;
-extern void* BSTSingletonSDMBase_pinstanceS_19;
+extern FormList* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 uint8_t BGSStoryTeller_GetIsQuestStarted(void* owner, Actor* actor);
 void TESQuest_FreeAllChildData(Actor* actor, int value);
 
 void TESQuest_ClearUnneededChildData()
 {
-    FormList* list = BSTSingletonSDMBase_pinstanceS_17;
+    FormList* list = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     Actor** it = list->begin();
     Actor** last = list->end();
     for (; it != last; ++it) {
@@ -4076,7 +4077,7 @@ void TESQuest_ClearUnneededChildData()
             uint16_t f = actor->flags;
             if (((uint8_t)(f >> 15) & 1)) {
                 if (!(((uint8_t)(f >> 14) & 1))) {
-                    if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_19, actor)) {
+                    if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, actor)) {
                         continue;
                     }
                 }
@@ -4099,14 +4100,14 @@ struct Local10
 extern unsigned int TESQuest_ReservedFormMap_uiSize;
 extern unsigned int TESQuest_ReservedFormMap_uiFree;
 extern char TESQuest_ReservedFormMap_at_8[];
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(unsigned __int64, unsigned int);
+void BGSSaveGameBuffer_SaveVariableSizedValue(unsigned __int64, unsigned int);
 void BSTScatterTableBase_ForEachImpl_lambda_cfce8604(void*, void*);
 void BGSScene_SaveGameStaticData(unsigned __int64);
 
 void TESQuest_SaveGameStaticData(unsigned __int64 auiArg0)
 {
 	Local10 kLocal10;
-	BGSSaveGameBuffer_SaveVariableSizedValue_u_int(auiArg0, TESQuest_ReservedFormMap_uiSize - TESQuest_ReservedFormMap_uiFree);
+	BGSSaveGameBuffer_SaveVariableSizedValue(auiArg0, TESQuest_ReservedFormMap_uiSize - TESQuest_ReservedFormMap_uiFree);
 	kLocal10.p0 = &auiArg0;
 	BSTScatterTableBase_ForEachImpl_lambda_cfce8604(TESQuest_ReservedFormMap_at_8, &kLocal10);
 	BGSScene_SaveGameStaticData(auiArg0);
@@ -4287,7 +4288,7 @@ void TESQuest_RevertStaticData(void* apArg1)
 // @f4 0x1405d9650
 namespace ns_TESQuest_ClearPartialQuestData {
 extern "C" void TESQuest_ClearPartialAliasFill(void* self);
-extern "C" void BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache(void* self, void* out);
+extern "C" void BSTArray_ForEach_SharedConditionCache(void* self, void* out);
 extern "C" void TESQuest_ClearConditionalAliasStateData();
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
 extern "C" void* TESQuest_pCurrPartialQuest;
@@ -4302,7 +4303,7 @@ extern "C" void TESQuest_ClearPartialQuestData()
         TESQuest_ClearPartialAliasFill(ptr);
         void* out;
         TESQuest_pCurrPartialQuest = nullptr;
-        BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache(&ConditionCacheA, &out);
+        BSTArray_ForEach_SharedConditionCache(&ConditionCacheA, &out);
         if (ConditionCacheA != nullptr) {
             BSTArrayHeapAllocator_Deallocate(&ConditionCacheA);
             ConditionCacheA_iSize = 0;
@@ -4588,23 +4589,23 @@ void Holder::TESQuest_ClearCachedTextDataOnAliases() throw()
 }   // namespace ns_TESQuest_ClearCachedTextDataOnAliases
 
 // @f4 0x1405d98e0
-namespace ns_TESQuest_GetAlias_u_int {
+namespace ns_TESQuest_GetAlias_uint {
 extern "C" void* TESQuest_pPlayerDefaultAlias;
-extern "C" uint32_t TESQuest_GetAliasIndex_u_int(void* self, int id);
+extern "C" uint32_t TESQuest_GetAliasIndex_uint(void* self, int id);
 
-extern "C" void* TESQuest_GetAlias_u_int(void* self, int id)
+extern "C" void* TESQuest_GetAlias_uint(void* self, int id)
 {
     if (id == -2) {
         return TESQuest_pPlayerDefaultAlias;
     }
-    uint32_t idx = TESQuest_GetAliasIndex_u_int(self, id);
+    uint32_t idx = TESQuest_GetAliasIndex_uint(self, id);
     if (idx != 0xFFFFFFFF) {
         void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x70);
         return table[idx];
     }
     return nullptr;
 }
-}   // namespace ns_TESQuest_GetAlias_u_int
+}   // namespace ns_TESQuest_GetAlias_uint
 
 // @f4 0x1405d9930
 namespace ns_TESQuest_GetAlias_BSFixedString {
@@ -4732,7 +4733,7 @@ namespace ns_TESQuest_GetLocAlias {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t BGSLocAlias_Type;
 extern uint64_t TESQuest_pPlayerDefaultAlias;
-extern uint64_t TESQuest_GetAliasIndex_u_int(void);
+extern uint64_t TESQuest_GetAliasIndex_uint(void);
 
 int64_t * TESQuest_GetLocAlias(int64_t argument1,int argument2)
 {
@@ -4746,7 +4747,7 @@ int64_t * TESQuest_GetLocAlias(int64_t argument1,int argument2)
     value3 = (int64_t *)TESQuest_pPlayerDefaultAlias;
   }
   else {
-    value1 = (uint32_t)TESQuest_GetAliasIndex_u_int();
+    value1 = (uint32_t)TESQuest_GetAliasIndex_uint();
     if (value1 != 0xffffffff) {
       value3 = *(int64_t **)(*(int64_t *)(argument1 + 0x70) + (uint64_t)value1 * 8);
     }
@@ -5032,13 +5033,13 @@ struct Context
 
 extern void* BGSRefAlias_CollType;
 
-uint32_t TESQuest_GetAliasIndex_u_int(Context* context, void* arg2, uint32_t* value);
+uint32_t TESQuest_GetAliasIndex_uint(Context* context, void* arg2, uint32_t* value);
 void TESQuest_AddUniqueAliasedRefAt(Context* context, uint32_t index, uint32_t* local);
-void BSTArray_Add_TESQuest(Object* entry, uint32_t* local);
+void BSTArray_Add_BSPointerHandle_4(Object* entry, uint32_t* local);
 
 void TESQuest_StoreRefHandleInAlias(Context* context, void* arg2, uint32_t* value)
 {
-    uint32_t index = TESQuest_GetAliasIndex_u_int(context, arg2, value);
+    uint32_t index = TESQuest_GetAliasIndex_uint(context, arg2, value);
     if (index == -1)
         return;
 
@@ -5059,7 +5060,7 @@ void TESQuest_StoreRefHandleInAlias(Context* context, void* arg2, uint32_t* valu
         *slot = toStore;
     } else {
         uint32_t local = *value;
-        BSTArray_Add_TESQuest(&entry, &local);
+        BSTArray_Add_BSPointerHandle_4(&entry, &local);
         ++context->count;
     }
 }
@@ -5114,7 +5115,7 @@ void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void*);
 void* BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void*);
 void* TESObjectREFR_GetHandle(void*, void*);
 void* TESQuest_AddAliasToRef(void*, Object2*, void*);
-int TESQuest_GetAliasIndex_u_int(void*, void*);
+int TESQuest_GetAliasIndex_uint(void*, void*);
 void* TESQuest_AddAliasedRefAt(void*, int, void*);
 void* TESQuest_ClearAliasAtIndex(void*, int);
 void* BGSBaseAlias_UpdateLinkedAliases(Object2*);
@@ -5144,7 +5145,7 @@ void TESQuest_ForceRefIntoAlias(TESQuest* apThis, void* auiAliasID, void* apRef)
     void* result11;
     void* result12;
     void* result13;
-    result = TESQuest_GetAliasIndex_u_int(apThis, auiAliasID);
+    result = TESQuest_GetAliasIndex_uint(apThis, auiAliasID);
     if (result != -1)
     {
         value18 = (Object2*)(((void**)apThis->m70)[(unsigned int)result]);
@@ -5231,7 +5232,7 @@ extern "C" void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 extern "C" int32_t TESQuest_GetAliasIndex_BGSBaseAlias(MainObject* object, void* source);
 extern "C" void TESQuest_ClearAliasFromRef(MainObject* object, void* source, void* context);
 extern "C" void* TESObjectREFR_GetHandle(void* context, void* output);
-extern "C" bool RemoveFirstEqual_TESQuest_2(ArrayItem* item, void* value);
+extern "C" bool RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator(ArrayItem* item, void* value);
 extern "C" void BGSBaseAlias_UpdateLinkedAliases(void* source);
 
 // src: PC_PDB_2019 0x1405db480
@@ -5251,7 +5252,7 @@ void TESQuest_RemoveRefFromCollectionAlias(MainObject* object, void* source, voi
         void* value = TESObjectREFR_GetHandle(context, &output);
         ArrayItem* base = object->items;
         uint64_t scaled = (uint64_t)index * 3;
-        bool changed = RemoveFirstEqual_TESQuest_2((ArrayItem*)((uint8_t*)base + scaled * 8), value);
+        bool changed = RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator((ArrayItem*)((uint8_t*)base + scaled * 8), value);
         object->counter -= changed;
     }
 
@@ -5418,7 +5419,7 @@ struct B770Owner {
     B770Lock lock;             // D0
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed) throw();   // hashes a key
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed) throw();   // hashes a key
 void TESQuest_OnLocAliasRemoved(B770Owner* owner, void* value, B770Item* item) throw(); // handles the removed value
 
 // src: reasoned name (removes an item's entry; the real name is not known yet).
@@ -5433,7 +5434,7 @@ void TESQuest_ClearLocAlias(B770Owner* owner, B770Item* item)
     const uint32_t id = item->id;
     void* value = NULL;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    BSCRC32_GenerateCRC_2(&hash, id, 0);
     B770Entry* entries = owner->entries;
     if (entries) {
         B770Entry* entry = &entries[hash & (owner->capacity - 1)];
@@ -5482,7 +5483,7 @@ struct Loc
     uint32_t formID;
 };
 
-extern Cal* BSTSingletonSDMBase_pinstanceS_34;
+extern Cal* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" bool TESQuest_IsFormReserved(uint32_t id);
 extern "C" uint32_t Calendar_GetHoursPassed(Cal* cal);
 extern "C" bool BGSLocation_CheckLocationCleared(Loc* loc, uint32_t hours, bool force);
@@ -5490,7 +5491,7 @@ extern "C" bool BGSLocation_CheckLocationCleared(Loc* loc, uint32_t hours, bool 
 bool TESQuest_CanLocBeAlias(Loc* apLoc, bool abAllowReserved, bool abAllowCleared)
 {
     if (apLoc) {
-        if ((!abAllowReserved && TESQuest_IsFormReserved(apLoc->formID)) || (!abAllowCleared && BGSLocation_CheckLocationCleared(apLoc, Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_34), false)))
+        if ((!abAllowReserved && TESQuest_IsFormReserved(apLoc->formID)) || (!abAllowCleared && BGSLocation_CheckLocationCleared(apLoc, Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar), false)))
             return false;
     }
     return true;
@@ -5498,7 +5499,7 @@ bool TESQuest_CanLocBeAlias(Loc* apLoc, bool abAllowReserved, bool abAllowCleare
 }   // namespace ns_TESQuest_CanLocBeAlias
 
 // @f4 0x1405dbc10
-namespace ns_TESQuest_CanRefBeAlias_TESObjectREFR_bool_bool_bool_bool {
+namespace ns_TESQuest_CanRefBeAlias_TESObjectREFR {
 // TESQuest::CanRefBeAlias. TESObjectREFR and Actor carry the virtual list and members the shared headers do not declare.
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -5659,7 +5660,7 @@ class Calendar {
 public:
     unsigned int GetHoursPassed() const;
 };
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 class TESQuest {
 public:
     static bool IsFormReserved(unsigned int auiFormID);   // src: reasoned parameter name
@@ -5677,7 +5678,7 @@ bool TESQuest::CanRefBeAlias(TESObjectREFR* apRef, bool abAllowDead, bool abAllo
         if (!abAllowDead) {
             Actor* pActor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;   // src: reasoned (form type 0x41, actor)
             if (pActor && pActor->IsDead(false)) {
-                if (!pActor->GetRefRespawns() || !pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false))
+                if (!pActor->GetRefRespawns() || !pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false))
                     bResult = false;
             }
         }
@@ -5688,16 +5689,16 @@ bool TESQuest::CanRefBeAlias(TESObjectREFR* apRef, bool abAllowDead, bool abAllo
     }
     return bResult;
 }
-}   // namespace ns_TESQuest_CanRefBeAlias_TESObjectREFR_bool_bool_bool_bool
+}   // namespace ns_TESQuest_CanRefBeAlias_TESObjectREFR
 
 // @f4 0x1405dbcf0
-namespace ns_TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool {
+namespace ns_TESQuest_CanRefBeAlias_SpecialRefData {
 extern uint32_t BGSLocation_IsRefDisabled(uint64_t);
 extern uint32_t BGSLocation_IsRefDead(uint64_t);
 extern uint32_t BGSLocation_IsRefDestroyed(uint64_t);
 extern uint32_t TESQuest_IsFormReserved(uint64_t);
 
-bool TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(int64_t argument1,char argument2,char argument3,char argument4,char argument5)
+bool TESQuest_CanRefBeAlias_SpecialRefData(int64_t argument1,char argument2,char argument3,char argument4,char argument5)
 {
   char value1;
   bool value2;
@@ -5722,7 +5723,7 @@ bool TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(int64_t argument1
   }
   return value2;
 }
-}   // namespace ns_TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool
+}   // namespace ns_TESQuest_CanRefBeAlias_SpecialRefData
 
 // @f4 0x1405dbd90
 namespace ns_TESQuest_IsFormReserved {
@@ -5744,21 +5745,21 @@ struct Key
     uint32_t hash;
 };
 
-extern Settings* BSTSingletonSDMBase_pinstanceS_19;
+extern Settings* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern __declspec(thread) bool TESDataHandler_bHotLoading;
 extern Entry* TESQuest_ReservedFormMap_pTable;
 extern uint32_t TESQuest_ReservedFormMap_uiSize;
 extern Entry* TESQuest_ReservedFormMap_pTerminator;
 
-Key* BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* out, uint32_t id, int flag) throw();
+Key* BSCRC32_GenerateCRC_2(Key* out, uint32_t id, int flag) throw();
 
 bool TESQuest_IsFormReserved(uint32_t id)
 {
     bool result = false;
-    if (BSTSingletonSDMBase_pinstanceS_19->enabled != 0 && !TESDataHandler_bHotLoading && id != 0x14)
+    if (BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->enabled != 0 && !TESDataHandler_bHotLoading && id != 0x14)
     {
         Key key;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, id, 0);
+        BSCRC32_GenerateCRC_2(&key, id, 0);
         uint32_t hash = key.hash;
         Entry* found = 0;
         Entry* entries = TESQuest_ReservedFormMap_pTable;
@@ -5895,7 +5896,7 @@ struct HandleList {
 };
 
 struct HandleTable;
-uint32_t TESQuest_GetAliasIndex_u_int(HandleTable* table, uint32_t key) throw();
+uint32_t TESQuest_GetAliasIndex_uint(HandleTable* table, uint32_t key) throw();
 
 struct HandleTable {
     ReferenceHandle TESQuest_GetAliasCollectionRef(uint32_t key, uint32_t index) throw();
@@ -5929,7 +5930,7 @@ struct HandleTable {
 // The handle at the given position of the key's list; the null handle when the key or the position is not there.
 ReferenceHandle HandleTable::TESQuest_GetAliasCollectionRef(uint32_t key, uint32_t index) throw()
 {
-    uint32_t slot = TESQuest_GetAliasIndex_u_int(this, key);
+    uint32_t slot = TESQuest_GetAliasIndex_uint(this, key);
     ReferenceHandle result = BSUntypedPointerHandle_21_5_hNull;
     if (slot != 0xFFFFFFFF) {
         result = lists[slot].Get(index);
@@ -5968,7 +5969,7 @@ namespace ns_TESQuest_IsAliasedRef {
 extern "C" {
 void BSReadWriteLock_LockForRead(void*);
 void BSReadWriteLock_UnlockRead(void*);
-uint32_t TESQuest_GetAliasIndex_u_int(const void*, uint32_t);
+uint32_t TESQuest_GetAliasIndex_uint(const void*, uint32_t);
 }
 
 struct BSReadWriteLock {
@@ -6007,9 +6008,9 @@ struct TESQuest {
 };
 
 // src: PC_PDB_2019 0x1405dcfd0
-bool fn_1405dcfd0(const TESQuest* self, uint32_t aliasID, const uint32_t* pFormID) {
+bool LocalFn(const TESQuest* self, uint32_t aliasID, const uint32_t* pFormID) {
     BSAutoReadLock guard((BSReadWriteLock*)&self->lockD0);
-    uint32_t idx = TESQuest_GetAliasIndex_u_int(self, aliasID);
+    uint32_t idx = TESQuest_GetAliasIndex_uint(self, aliasID);
     if (idx != 0xFFFFFFFFu) {
         SmallFormArray& arr = self->aliasesB8[idx];
         int32_t found = -1;
@@ -6036,7 +6037,7 @@ struct BSReadWriteLock
     void BSReadWriteLock_UnlockRead() throw();   // UnlockRead
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& result, uint32_t data, uint32_t start) throw();   // BSCRC32::GenerateCRC
+void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t data, uint32_t start) throw();   // BSCRC32::GenerateCRC
 
 struct BSReadLocker
 {
@@ -6060,7 +6061,7 @@ struct LocMap
     __forceinline LocEntry* FindEntry(uint32_t key) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+        BSCRC32_GenerateCRC_2(hash, key, 0);
         if (!entries) return 0;
         LocEntry* entry = &entries[hash & (capacity - 1)];
         if (!entry || !entry->next) return 0;
@@ -6079,7 +6080,7 @@ struct LocMap
 };
 
 
-class TESQuest_1405dd0a0
+class LocalTESQuest
 {
 public:
     char pad0[0x88];
@@ -6092,7 +6093,7 @@ public:
 
 // addr: 0x1405dd0a0
 // src: reasoned from PC_PDB_2019 0x1405dd0a0 (TESQuest::GetAliasedLoc)
-BGSLocation* TESQuest_1405dd0a0::TESQuest_GetAliasedLoc(unsigned int aiAliasID) const
+BGSLocation* LocalTESQuest::TESQuest_GetAliasedLoc(unsigned int aiAliasID) const
 {
     BSReadLocker guard(const_cast<BSReadWriteLock*>(&AliasAccessLock));
     BGSLocation* result = 0;
@@ -6138,7 +6139,7 @@ extern "C" uint32_t TESQuest_GetFormIDAliasID(Cls* self, uint32_t id)
 namespace ns_TESQuest_GetAliasTestCharacter {
 class TESObjectREFR;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern TESObjectREFR* TESQuest_pAliasTestCharacter;
@@ -6156,13 +6157,13 @@ struct MemoryContextScope
 
     void Enter(int32_t contextId)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = contextId;
+        previous = etMemContextS;
+        etMemContextS = contextId;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -6352,15 +6353,15 @@ void TESQuest_ClearConditionalAliasStateData()
 }   // namespace ns_TESQuest_ClearConditionalAliasStateData
 
 // @f4 0x1405dd5a0
-namespace ns_TESQuest_GetInstanceData_TESQuest {
-struct TESQuest_GetInstanceData_TESQuest_Struct {
+namespace ns_TESQuest_GetInstanceData {
+struct TESQuest_GetInstanceData_Struct {
     uint64_t unk00[7];
     void** unk38;
     uint64_t unk40;
     uint32_t unk48;
 };
 
-extern "C" void* TESQuest_GetInstanceData_TESQuest(TESQuest_GetInstanceData_TESQuest_Struct* self, uint32_t id)
+extern "C" void* TESQuest_GetInstanceData(TESQuest_GetInstanceData_Struct* self, uint32_t id)
 {
     void* result = nullptr;
     uint32_t count = self->unk48;
@@ -6379,10 +6380,10 @@ extern "C" void* TESQuest_GetInstanceData_TESQuest(TESQuest_GetInstanceData_TESQ
     }
     return result;
 }
-}   // namespace ns_TESQuest_GetInstanceData_TESQuest
+}   // namespace ns_TESQuest_GetInstanceData
 
 // @f4 0x1405dd5f0
-namespace ns_TESQuest_GetInstanceData_TESQuest_2 {
+namespace ns_TESQuest_GetInstanceData_2 {
 struct IdentifiedEntry
 {
     uint32_t id;
@@ -6404,7 +6405,7 @@ struct EntryTable
 };
 
 // Returns the first entry in the table whose id equals the given one, or null.
-IdentifiedEntry* TESQuest_GetInstanceData_TESQuest_2(EntryTable* table, uint32_t id)
+IdentifiedEntry* TESQuest_GetInstanceData_2(EntryTable* table, uint32_t id)
 {
     IdentifiedEntry* found = 0;
     for (uint32_t index = 0; index < table->count; ++index)
@@ -6421,7 +6422,7 @@ IdentifiedEntry* TESQuest_GetInstanceData_TESQuest_2(EntryTable* table, uint32_t
     }
     return found;
 }
-}   // namespace ns_TESQuest_GetInstanceData_TESQuest_2
+}   // namespace ns_TESQuest_GetInstanceData_2
 
 // @f4 0x1405dd640
 namespace ns_TESQuest_HasJournalEntry {
@@ -6431,17 +6432,17 @@ namespace ns_TESQuest_HasJournalEntry {
 struct ObjectArray;
 bool ObjectArray_AnyFlagged(ObjectArray* a);
 
-struct Q1405dd640;
+struct LocalQ;
 struct Iter
 {
     ObjectArray** p;
     Iter(ObjectArray** q) : p(q) {}
-    Iter(Q1405dd640* q);
+    Iter(LocalQ* q);
     ~Iter() {}
     bool operator!=(const Iter& o) const { return p != o.p; }
 };
 
-struct Q1405dd640
+struct LocalQ
 {
     char pad[0x100];
     ObjectArray** data;   // +0x100
@@ -6449,9 +6450,9 @@ struct Q1405dd640
     uint32_t count;       // +0x110
 };
 
-inline Iter::Iter(Q1405dd640* q) : p(q->count == 0 ? 0 : q->data + q->count) {}
+inline Iter::Iter(LocalQ* q) : p(q->count == 0 ? 0 : q->data + q->count) {}
 
-bool TESQuest_HasJournalEntry(Q1405dd640* self)
+bool TESQuest_HasJournalEntry(LocalQ* self)
 {
     bool found = false;
     for (Iter it(self->count == 0 ? 0 : self->data);
@@ -6709,7 +6710,7 @@ uint32_t MatchContext::TESQuest_GetAllMatchingInfosFunctor_operator_call(ObjectR
 }   // namespace ns_TESQuest_GetAllMatchingInfosFunctor_operator_call
 
 // @f4 0x1405dda80
-namespace ns_TESQuest_GetAllMatchingInfos_TESQuest {
+namespace ns_TESQuest_GetAllMatchingInfos_DIALOGUE_TYPE {
 class BGSKeyword;
 class BGSDialogueBranch;
 class TESTopic;
@@ -6808,10 +6809,10 @@ bool TESQuest::GetAllMatchingInfos(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubt
     }
     return GetAllMatchingInfos(filter);
 }
-}   // namespace ns_TESQuest_GetAllMatchingInfos_TESQuest
+}   // namespace ns_TESQuest_GetAllMatchingInfos_DIALOGUE_TYPE
 
 // @f4 0x1405ddba0
-namespace ns_TESQuest_GetAllMatchingInfos_TESQuest_GetAllMatchingInfosFunctor {
+namespace ns_TESQuest_GetAllMatchingInfos_GetAllMatchingInfosFunctor {
 // src: PC_PDB_2019 0x1405ddba0
 
 namespace BSContainer
@@ -7024,7 +7025,7 @@ bool TESQuest::GetAllMatchingInfos(GetAllMatchingInfosFunctor& arMatcher)
     }
     return arMatcher.bDone;
 }
-}   // namespace ns_TESQuest_GetAllMatchingInfos_TESQuest_GetAllMatchingInfosFunctor
+}   // namespace ns_TESQuest_GetAllMatchingInfos_GetAllMatchingInfosFunctor
 
 // @f4 0x1405de450
 namespace ns_TESQuest_LoadAllChildDataFromFile {
@@ -7037,7 +7038,7 @@ template <class T> class BSScrapArray;
 extern unsigned int TESFileArray_IndexInArray(const TESFileArray* self, TESFile* apFile) throw();
 extern TESFile* TESFile_GetThreadSafeFile(TESFile* self, unsigned int auiBufferSize) throw();
 extern bool TESFile_IsOpen(TESFile* self) throw();
-extern bool TESFile_OpenTES_NiFile_OpenMode_bool(TESFile* self, int accessmode, bool lock) throw();
+extern bool TESFile_OpenTES(TESFile* self, int accessmode, bool lock) throw();
 extern bool TESFile_FindForm(TESFile* self, TESForm* apForm) throw();
 extern bool TESFile_NextForm(TESFile* self, bool abSkipIgnored) throw();
 extern bool TESFile_GetOptimizedFile(const TESFile* self) throw();
@@ -7054,7 +7055,7 @@ extern unsigned formEnumString_79_iFormString;
 extern unsigned formEnumString_89_iFormString;
 extern unsigned formEnumString_119_iFormString;
 extern unsigned formEnumString_126_iFormString;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class TESFileArray {
 public:
@@ -7067,7 +7068,7 @@ class TESFile {
 public:
     TESFile* GetThreadSafeFile(unsigned auiBufferSize) throw() { return TESFile_GetThreadSafeFile(this, auiBufferSize); }
     bool IsOpen() throw() { return TESFile_IsOpen(this); }
-    bool OpenTES(int accessmode, bool lock) throw() { return TESFile_OpenTES_NiFile_OpenMode_bool(this, accessmode, lock); }
+    bool OpenTES(int accessmode, bool lock) throw() { return TESFile_OpenTES(this, accessmode, lock); }
     bool FindForm(TESForm* apForm) throw() { return TESFile_FindForm(this, apForm); }
     bool NextForm(bool abSkipIgnored) throw() { return TESFile_NextForm(this, abSkipIgnored); }
     bool GetOptimizedFile() const throw() { return TESFile_GetOptimizedFile(this); }
@@ -7116,7 +7117,7 @@ void TESQuest::LoadAllChildDataFromFile(TESFile* apFile, BSScrapArray<TESForm*>&
         unsigned type = file->uiFormType;
         if (type == formEnumString_79_iFormString || type == formEnumString_78_iFormString || type == formEnumString_119_iFormString || type == formEnumString_126_iFormString) {
             if (TESFile_GetTempIDCanLoadFromFile(file->uiFormID, file) || file->uiFormType == formEnumString_78_iFormString) {
-                if (TESDataHandler_ConstructObject(BSTSingletonSDMBase_pinstanceS_17, file, false, 0, false)) {
+                if (TESDataHandler_ConstructObject(BSTSingletonSDMBase_pinstanceS_TESDataHandler, file, false, 0, false)) {
                     TESForm* plastloaded = TESForm_GetFormByNumericID(file->uiFormID);
                     if (plastloaded && plastloaded->formType != 0x4f)
                         AddUnique_TESForm_BSScrapArrayAllocator(arLoadedFormsA, plastloaded);
@@ -7318,13 +7319,13 @@ public:
 class TESTopic;
 class TESQuest;
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context (form type) of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context (form type) of this thread
 
 // Saves the thread's form type and sets a new one.  src: reasoned name
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -8032,7 +8033,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 void BSTArrayHeapAllocator_Deallocate(void* allocator) throw();   // frees an array's heap buffer
 void BSTArrayBase_dtor(uint32_t* size) throw();    // the array base's destructor
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();   // the heap allocator's destructor
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
 
 // A list filed in a map.
 struct DFD10List {
@@ -8087,7 +8088,7 @@ void TESQuest_RemoveBranch(DFD10Owner* owner, int32_t kind, const void* key)
     }
     DFD10Map* map = &owner->maps[kind];
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     DFD10Entry* entries = map->entries;
     if (!entries) {
         return;
@@ -8392,12 +8393,12 @@ struct FormLookupCapture {
   void *context;
   uint32_t index;
 };
-extern void TESQuest_ForEachTopicArray_TESQuest_2(void *owner, FormLookupCapture *const *capture);
+extern void TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(void *owner, FormLookupCapture *const *capture);
 // src: reasoned — returns a lookup result collected through an indexed context.
 void *FindFormWithIndexedContext(void *owner, uint32_t index, void *context) {
   FormLookupCapture capture = {0, context, index};
   FormLookupCapture *argument = &capture;
-  TESQuest_ForEachTopicArray_TESQuest_2(owner, &argument);
+  TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor(owner, &argument);
   return capture.result;
 }
 }   // namespace ns_TESQuest_GetContainsDialogueOfSubtype
@@ -8419,7 +8420,7 @@ struct FindVisitor {
     FindContext* context;
 };
 
-void TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor(ItemContainer* container, FindVisitor& visitor);
+void TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(ItemContainer* container, FindVisitor& visitor);
 
 // Walks container for the item matching key and filter; null when none does.
 FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, void* key, void* filter) {
@@ -8428,7 +8429,7 @@ FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, void* k
     context.key = key;
     context.filter = filter;
     FindVisitor visitor = { &context };
-    TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor(container, visitor);
+    TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(container, visitor);
     return context.result;
 }
 }   // namespace ns_TESQuest_GetContainsKeywordDialogue
@@ -8524,7 +8525,7 @@ public:
 protected:
   void ClearAliasFromRef(const BGSRefAlias &, TESObjectREFR &);
 };
-extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS;
+extern BGSDynamicPersistenceManager *BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 struct AliasCountMap {
   struct Entry {
     unsigned key, value;
@@ -8553,7 +8554,7 @@ struct AliasCountMap {
   }
 };
 extern AliasCountMap TESQuest_ReservedFormMap_at_8;
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 extern bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(AliasCountMap *, AliasCountMap::Entry *, unsigned,
                           const unsigned &, const unsigned &, void *);
 extern void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(AliasCountMap *);
@@ -8578,7 +8579,7 @@ void TESQuest::ClearAliasFromRef(const BGSRefAlias &arAlias,
     AliasCountMap::Entry *entry;
     {
       unsigned key = arRef.iFormID, hash;
-      BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+      BSCRC32_GenerateCRC_2(hash, key, 0);
       entry = map.Lookup(hash, key);
     }
     bool found = entry != 0;
@@ -8588,7 +8589,7 @@ void TESQuest::ClearAliasFromRef(const BGSRefAlias &arAlias,
     if (found && uicount) {
       if (--uicount) {
         unsigned insertKey = arRef.iFormID, insertHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(insertHash, insertKey, 0);
+        BSCRC32_GenerateCRC_2(insertHash, insertKey, 0);
         unsigned hashValue = insertHash;
         struct NoOpPreviousValueFunctor {
         } previous;
@@ -8597,7 +8598,7 @@ void TESQuest::ClearAliasFromRef(const BGSRefAlias &arAlias,
           BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(&map);
       } else {
         unsigned removeKey = arRef.iFormID, removeHash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(removeHash, removeKey, 0);
+        BSCRC32_GenerateCRC_2(removeHash, removeKey, 0);
         if (map.entries) {
           AliasCountMap::Entry *current =
               &map.entries[(map.capacity - 1) & removeHash];
@@ -8633,7 +8634,7 @@ void TESQuest::ClearAliasFromRef(const BGSRefAlias &arAlias,
     unsigned index = PromotedRefsArray.Find(href);
     if (index != ~0u)
       BSTArray_Remove_BGSProcedureStayAway(&PromotedRefsArray, index, 1);
-    BSTSingletonExplicit_pInstanceS->DemoteReference(&arRef, this, false);
+    BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(&arRef, this, false);
   }
 }
 }   // namespace ns_TESQuest_ClearAliasFromRef
@@ -8952,7 +8953,7 @@ public:
     bool PromoteReference(TESObjectREFR* apRef, TESForm* apOwner);
 };
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 class BGSBaseAlias
 {
@@ -9044,7 +9045,7 @@ void TESQuest::AddAliasToRef(const BGSRefAlias& arAlias, TESObjectREFR& arRef)
     if (PromotedRefsArray.Find(href) == 0xFFFFFFFFu)
     {
         PromotedRefsArray.Add(href);
-        BSTSingletonExplicit_pInstanceS->PromoteReference(&arRef, this);
+        BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->PromoteReference(&arRef, this);
     }
 
     arAlias.ApplyToRef(href, true);
@@ -9310,10 +9311,10 @@ void TESQuest::CollectInstanceData()
 
 // @f4 0x1405e07d0
 namespace ns_TESQuest_InitSearchTables {
-void BSTSmallIndexScatterTable_InitFrom_BSTArray_TESQuestStage_BSTArrayHeapAllocator_u_short(void* dest, void* source, uint16_t count);
-void BSTSmallIndexScatterTable_InitFrom_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_u_short(void* dest, void* source, uint16_t count);
-void BSTSmallIndexScatterTable_InitFrom_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_u_short(void* dest, void* source, uint16_t count);
-void BSTArray_SetSize_TESQuest(void* dest, uint32_t count);
+void BSTSmallIndexScatterTable_InitFrom_TESQuestStage(void* dest, void* source, uint16_t count);
+void BSTSmallIndexScatterTable_InitFrom_BGSQuestObjective(void* dest, void* source, uint16_t count);
+void BSTSmallIndexScatterTable_InitFrom_BGSBaseAlias(void* dest, void* source, uint16_t count);
+void BSTArray_SetSize_BSTSmallArray(void* dest, uint32_t count);
 
 // src: reasoned
 struct Data
@@ -9339,10 +9340,10 @@ struct Data
 // Rebuilds the derived tables from the three source lists.
 void Data::TESQuest_InitSearchTables()
 {
-    BSTSmallIndexScatterTable_InitFrom_BSTArray_TESQuestStage_BSTArrayHeapAllocator_u_short(out130, list100, (uint16_t)count110);
-    BSTSmallIndexScatterTable_InitFrom_BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_u_short(out150, list118, (uint16_t)count128);
-    BSTSmallIndexScatterTable_InitFrom_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_u_short(out170, list070, (uint16_t)count080);
-    BSTArray_SetSize_TESQuest(buffer0B8, count080);
+    BSTSmallIndexScatterTable_InitFrom_TESQuestStage(out130, list100, (uint16_t)count110);
+    BSTSmallIndexScatterTable_InitFrom_BGSQuestObjective(out150, list118, (uint16_t)count128);
+    BSTSmallIndexScatterTable_InitFrom_BGSBaseAlias(out170, list070, (uint16_t)count080);
+    BSTArray_SetSize_BSTSmallArray(buffer0B8, count080);
 }
 }   // namespace ns_TESQuest_InitSearchTables
 
@@ -9536,7 +9537,7 @@ bool TESQuest::CheckIsLocAlreadyAliased(BGSLocation* apLocation) const
 }   // namespace ns_TESQuest_CheckIsLocAlreadyAliased
 
 // @f4 0x1405e2ba0
-namespace ns_TESQuest_GetAliasIndex_u_int {
+namespace ns_TESQuest_GetAliasIndex_uint {
 // src: PC_PDB_2019 (BGSBaseAlias: its id at 0x18)
 class BGSBaseAlias
 {
@@ -9604,7 +9605,7 @@ unsigned int TESQuest::GetAliasIndex(unsigned int auiAliasID) const
     }
     return uiIndex;
 }
-}   // namespace ns_TESQuest_GetAliasIndex_u_int
+}   // namespace ns_TESQuest_GetAliasIndex_uint
 
 // @f4 0x1405e2c50
 namespace ns_TESQuest_GetAliasIndex_BGSBaseAlias {
@@ -9857,7 +9858,7 @@ struct E2D30List {
     }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;  // the manager that unregisters items
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // the manager that unregisters items
 
 void TESDataHandler_ReleaseForm(void* manager, void* item);  // unregisters an item
 
@@ -9872,7 +9873,7 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, E2D30Holder* ho
         for (; it != end; ++it) {
             E2D30Item* item = *it;
             if (item) {
-                TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17, item);
+                TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, item);
                 item->owner = NULL;
                 delete item;
             }
@@ -9883,7 +9884,7 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, E2D30Holder* ho
         }
     }
     if (holder && holder->state < 2) {
-        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17, holder);
+        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, holder);
         holder->owner = NULL;
         delete holder;
         if (list) {
@@ -9899,30 +9900,30 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, E2D30Holder* ho
 }   // namespace ns_TESQuest_ClearArraysFunctor_operator_call
 
 // @f4 0x1405e2ee0
-namespace ns_lambda_6cb16139_operator_call {
+namespace ns_TESQuest_lambda_6cb16139_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_6cb16139_operator_call(Target** slot)
+int TESQuest_lambda_6cb16139_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_6cb16139_operator_call
+}   // namespace ns_TESQuest_lambda_6cb16139_operator_call
 
 // @f4 0x1405e2f10
-namespace ns_lambda_8a185714_operator_call {
+namespace ns_TESQuest_lambda_8a185714_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_8a185714_operator_call(Target** slot)
+int TESQuest_lambda_8a185714_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_8a185714_operator_call
+}   // namespace ns_TESQuest_lambda_8a185714_operator_call
 
 // @f4 0x1405e2f30
 namespace ns_QuestStatus_QEventSource {
@@ -10023,9 +10024,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1405e2fd0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1405e2fd0() : notifying(false) {}
+    LocalBSTEventSource() : notifying(false) {}
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -10034,15 +10035,15 @@ public:
 };
 
 extern uint32_t S4_TESQuest;
-extern BSTEventSource_1405e2fd0 evtSource_TESQuest_2;
+extern LocalBSTEventSource evtSource_TESQuest_2;
 void atexit_TESQuestEvent_anonymous_namespace_QEventSource_evtSource();
 
 // src: reasoned name (function-local static BSTEventSource<Event> singleton: guarded construction, atexit destructor)
-BSTEventSource_1405e2fd0* GetEventSource()
+LocalBSTEventSource* GetEventSource()
 {
     if (!(S4_TESQuest & 1)) {
         S4_TESQuest |= 1;
-        evtSource_TESQuest_2.BSTEventSource_1405e2fd0::BSTEventSource_1405e2fd0();
+        evtSource_TESQuest_2.LocalBSTEventSource::LocalBSTEventSource();
         atexit_atonexit(atexit_TESQuestEvent_anonymous_namespace_QEventSource_evtSource);
     }
     return &evtSource_TESQuest_2;
@@ -10067,11 +10068,11 @@ void UpdateQuestJob(void* object)
 namespace ns_ClearConditionsCache {
 struct Array { BSTArrayHeapAllocator allocator; BSTArrayBase base; };
 extern Array ConditionCacheA;
-void BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache(Array*, void**);
+void BSTArray_ForEach_SharedConditionCache(Array*, void**);
 void ClearConditionsCache()
 {
     void* input;
-    BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache(&ConditionCacheA, &input);
+    BSTArray_ForEach_SharedConditionCache(&ConditionCacheA, &input);
     if (ConditionCacheA.allocator.data) {
         ConditionCacheA.allocator.Deallocate();
         ConditionCacheA.base.size = 0;
@@ -10080,7 +10081,7 @@ void ClearConditionsCache()
 }   // namespace ns_ClearConditionsCache
 
 // @f4 0x1405e30e0
-namespace ns_lambda_cb75554c_operator_call {
+namespace ns_TESQuest_lambda_cb75554c_operator_call {
 class Arg1;
 
 class Arg1
@@ -10102,7 +10103,7 @@ public:
 void BGSBaseAlias_DetachFromAlias(Arg1*, unsigned __int64);
 void BGSBaseAlias_UpdateLinkedAliases(Arg1*);
 
-unsigned int lambda_cb75554c_operator_call(void*, Arg1* apArg1)
+unsigned int TESQuest_lambda_cb75554c_operator_call(void*, Arg1* apArg1)
 {
 	if (apArg1)
 	{
@@ -10119,10 +10120,10 @@ unsigned int lambda_cb75554c_operator_call(void*, Arg1* apArg1)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_cb75554c_operator_call
+}   // namespace ns_TESQuest_lambda_cb75554c_operator_call
 
 // @f4 0x1405e3130
-namespace ns_lambda_cb75554c_helper_func_cdecl {
+namespace ns_TESQuest_lambda_cb75554c_helper_func_cdecl {
 class Object;
 
 class Object
@@ -10144,7 +10145,7 @@ public:
 void BGSBaseAlias_DetachFromAlias(Object*, unsigned __int64);
 void BGSBaseAlias_UpdateLinkedAliases(Object*);
 
-unsigned int lambda_cb75554c_helper_func_cdecl(Object* apThis)
+unsigned int TESQuest_lambda_cb75554c_helper_func_cdecl(Object* apThis)
 {
 	if (apThis)
 	{
@@ -10161,14 +10162,14 @@ unsigned int lambda_cb75554c_helper_func_cdecl(Object* apThis)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_cb75554c_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_cb75554c_helper_func_cdecl
 
 // @f4 0x1405e3190
-namespace ns_lambda_70f841fb_operator_call {
+namespace ns_TESQuest_lambda_70f841fb_operator_call {
 // Resolves the object referenced by a3.  src: reasoned name
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* source, void** out);
 // Applies the queued id to the object.  src: reasoned name
-extern "C" void TESObjectCELL_RemoveReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(void* owner, uint32_t* id);
+extern "C" void TESObjectCELL_RemoveReference_BSPointerHandle(void* owner, uint32_t* id);
 // Runs the flush/notify work.  src: reasoned name
 extern "C" void TESObjectREFR_SetLinkedRef(void* object, int a, int b);
 // Finishes the operation on a3.  src: reasoned name
@@ -10189,7 +10190,7 @@ struct Obj {
 };
 
 // Flushes the queued reference and releases it.  src: reasoned name
-int lambda_70f841fb_operator_call(void* a1, void* a2, void* a3)
+int TESQuest_lambda_70f841fb_operator_call(void* a1, void* a2, void* a3)
 {
     void* object = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a3, &object);
@@ -10201,7 +10202,7 @@ int lambda_70f841fb_operator_call(void* a1, void* a2, void* a3)
     if (bit != 0) {
         if (obj->fieldb8) {
             uint32_t id = *(uint32_t*)a3;
-            TESObjectCELL_RemoveReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(obj->fieldb8, &id);
+            TESObjectCELL_RemoveReference_BSPointerHandle(obj->fieldb8, &id);
         }
         TESObjectREFR_SetLinkedRef(obj, 0, 0);
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(a3);
@@ -10214,26 +10215,26 @@ int lambda_70f841fb_operator_call(void* a1, void* a2, void* a3)
     }
     return 1;
 }
-}   // namespace ns_lambda_70f841fb_operator_call
+}   // namespace ns_TESQuest_lambda_70f841fb_operator_call
 
 // @f4 0x1405e3230
-namespace ns_lambda_70f841fb_helper_func_cdecl {
+namespace ns_TESQuest_lambda_70f841fb_helper_func_cdecl {
 extern "C" {
-    void lambda_70f841fb_operator_call(void* param_rcx, uint32_t param_rdx, void* param_r8);
+    void TESQuest_lambda_70f841fb_operator_call(void* param_rcx, uint32_t param_rdx, void* param_r8);
 }
 
-void lambda_70f841fb_helper_func_cdecl(uint32_t param_rcx, uint32_t* param_rdx)
+void TESQuest_lambda_70f841fb_helper_func_cdecl(uint32_t param_rcx, uint32_t* param_rdx)
 {
     uint32_t param_eax = *param_rdx;
     uint32_t param_ecx_zero = 0;
     uint32_t param_r8_val = param_eax;
 
-    lambda_70f841fb_operator_call((void*)(uintptr_t)param_ecx_zero, param_rcx, &param_r8_val);
+    TESQuest_lambda_70f841fb_operator_call((void*)(uintptr_t)param_ecx_zero, param_rcx, &param_r8_val);
 }
-}   // namespace ns_lambda_70f841fb_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_70f841fb_helper_func_cdecl
 
 // @f4 0x1405e32d0
-namespace ns_lambda_eee2d8e3_operator_call {
+namespace ns_TESQuest_lambda_eee2d8e3_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
@@ -10338,11 +10339,11 @@ extern ReserveTable TESQuest_ReservedFormMap_at_8;
 
 struct ReserveLambda {
     bool* pbAdd;
-    void lambda_eee2d8e3_operator_call(unsigned int auiReserveID);
+    void TESQuest_lambda_eee2d8e3_operator_call(unsigned int auiReserveID);
 };
 
 // src: PC_PDB_2019 0x1405e32d0
-void ReserveLambda::lambda_eee2d8e3_operator_call(unsigned int auiReserveID)
+void ReserveLambda::TESQuest_lambda_eee2d8e3_operator_call(unsigned int auiReserveID)
 {
     if (auiReserveID) {
         if (*pbAdd) {
@@ -10359,12 +10360,12 @@ void ReserveLambda::lambda_eee2d8e3_operator_call(unsigned int auiReserveID)
         }
     }
 }
-}   // namespace ns_lambda_eee2d8e3_operator_call
+}   // namespace ns_TESQuest_lambda_eee2d8e3_operator_call
 
 // @f4 0x1405e35c0
-namespace ns_lambda_efb4f767_operator_call {
+namespace ns_TESQuest_lambda_efb4f767_operator_call {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
-extern "C" void lambda_eee2d8e3_operator_call(void* self, uint32_t id);
+extern "C" void TESQuest_lambda_eee2d8e3_operator_call(void* self, uint32_t id);
 
 struct Cls {
     void* unk00;
@@ -10375,14 +10376,14 @@ struct RefCountBase {
     volatile long refCount;
 };
 
-extern "C" int lambda_efb4f767_operator_call(Cls* self, void* a)
+extern "C" int TESQuest_lambda_efb4f767_operator_call(Cls* self, void* a)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a, &result);
     void* ptr = result;
     if (ptr != nullptr) {
         uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x14);
-        lambda_eee2d8e3_operator_call(self->unk00, id);
+        TESQuest_lambda_eee2d8e3_operator_call(self->unk00, id);
         RefCountBase* rc = reinterpret_cast<RefCountBase*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
@@ -10393,7 +10394,7 @@ extern "C" int lambda_efb4f767_operator_call(Cls* self, void* a)
     }
     return 1;
 }
-}   // namespace ns_lambda_efb4f767_operator_call
+}   // namespace ns_TESQuest_lambda_efb4f767_operator_call
 
 // @f4 0x1405e36d0
 namespace ns_FindCacheForConditions {
@@ -10407,7 +10408,7 @@ extern uint32_t ConditionCacheA_iSize;
 
 extern bool TESCondition_Compare(void* object, void* value);
 
-Object* FindCacheForConditions_TESCondition(void* object)
+Object* FindCacheForConditions(void* object)
 {
     Object* result = 0;
     if (object != 0) {
@@ -10473,7 +10474,7 @@ class TESObjectREFR;
 class ObjectRefHandleSmallArray;
 
 // AllocateSufficient<ObjectRefHandle, BSTSmallArrayHeapAllocator<4> >
-void AllocateSufficient_TESQuest(ObjectRefHandleSmallArray& arArray, unsigned int auiCount);
+void AllocateSufficient_TESObjectREFR(ObjectRefHandleSmallArray& arArray, unsigned int auiCount);
 
 namespace
 {
@@ -10488,7 +10489,7 @@ namespace
                 uiMaxInitial = static_cast<BGSRefCollectionAlias*>(apAlias)->ucMaxInitialFillCount;
                 if (!uiMaxInitial)
                     uiMaxInitial = auiValidCount;
-                AllocateSufficient_TESQuest(*apOutRefA, uiMaxInitial < auiValidCount ? uiMaxInitial : auiValidCount);
+                AllocateSufficient_TESObjectREFR(*apOutRefA, uiMaxInitial < auiValidCount ? uiMaxInitial : auiValidCount);
             }
         }
         return uiMaxInitial;
@@ -10497,7 +10498,7 @@ namespace
 }   // namespace ns_MaxInitialHelper
 
 // @f4 0x1405e3930
-namespace ns_lambda_41724be0_operator_call {
+namespace ns_TESQuest_lambda_41724be0_operator_call {
 struct HandleArray : BSScrapArrayAllocator, BSTArrayBase {
     void push_back(const uint32_t& item)
     {
@@ -10531,7 +10532,7 @@ struct FilterContext {
     uint32_t unk60;
     uint8_t unk64;
 
-    FilterContext* ConditionCheckParams_ctor_void();
+    FilterContext* ConditionCheckParams_ctor_TESCondition();
     void ConditionCheckParams_InitFromForm(TESForm* form);
 };
 
@@ -10558,16 +10559,16 @@ struct CollectHandlesFunctor {
     TESForm* form;
     HandleArray* handles;
 
-    int lambda_41724be0_operator_call(const uint32_t& handle);
+    int TESQuest_lambda_41724be0_operator_call(const uint32_t& handle);
 };
 
-int CollectHandlesFunctor::lambda_41724be0_operator_call(const uint32_t& handle)
+int CollectHandlesFunctor::TESQuest_lambda_41724be0_operator_call(const uint32_t& handle)
 {
     bool add = true;
     FilterList* filters = (*owner)->filters;
     if (filters && filters->first) {
         FilterContext context;
-        context.ConditionCheckParams_ctor_void();
+        context.ConditionCheckParams_ctor_TESCondition();
         RefPointer ref = { 0 };
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
         context.ref = ref.object;
@@ -10582,19 +10583,19 @@ int CollectHandlesFunctor::lambda_41724be0_operator_call(const uint32_t& handle)
         handles->push_back(handle);
     return 1;
 }
-}   // namespace ns_lambda_41724be0_operator_call
+}   // namespace ns_TESQuest_lambda_41724be0_operator_call
 
 // @f4 0x1405e3ee0
-namespace ns_lambda_cfce8604_operator_call {
-uint64_t BGSSaveGameBuffer_SaveFormID_u_int_u_int(uint64_t, uint32_t, uint32_t);
+namespace ns_TESQuest_lambda_cfce8604_operator_call {
+uint64_t BGSSaveGameBuffer_SaveFormID(uint64_t, uint32_t, uint32_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint32_t lambda_cfce8604_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t TESQuest_lambda_cfce8604_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint32_t value151 = *reinterpret_cast<const uint32_t*>(arg2);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value201);
-    BGSSaveGameBuffer_SaveFormID_u_int_u_int(value231, value151, 0);
+    BGSSaveGameBuffer_SaveFormID(value231, value151, 0);
     const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arg3);
     const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value391);
@@ -10609,10 +10610,10 @@ uint32_t lambda_cfce8604_operator_call(uint64_t arg1, uint64_t arg2, uint64_t ar
     *reinterpret_cast<uint32_t*>(value421 + 0x14) = (value451 + 4);
     return 1;
 }
-}   // namespace ns_lambda_cfce8604_operator_call
+}   // namespace ns_TESQuest_lambda_cfce8604_operator_call
 
 // @f4 0x1405e40d0
-namespace ns_lambda_5b4d7653_operator_call {
+namespace ns_TESQuest_lambda_5b4d7653_operator_call {
 class TESForm;
 
 // src: PC_PDB_2019 (BGSLocation, a form)
@@ -10671,16 +10672,16 @@ struct SaveIDLocationClosure
 
 // Saves one entry: its id, then the location's form id (the lambda's body; the closure is its first parameter).
 // src: PC_PDB_2019 0x1405e40d0
-BSContainer::ForEachResult lambda_5b4d7653_operator_call(const SaveIDLocationClosure* apClosure, unsigned int auiID, BGSLocation* apLoc)
+BSContainer::ForEachResult TESQuest_lambda_5b4d7653_operator_call(const SaveIDLocationClosure* apClosure, unsigned int auiID, BGSLocation* apLoc)
 {
     apClosure->pSaveGameBuffer->SaveData(auiID);
     apClosure->pSaveGameBuffer->SaveFormID(reinterpret_cast<const TESForm*>(apLoc), 0);
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_5b4d7653_operator_call
+}   // namespace ns_TESQuest_lambda_5b4d7653_operator_call
 
 // @f4 0x1405e4150
-namespace ns_lambda_8ecbb0c9_operator_call {
+namespace ns_TESQuest_lambda_8ecbb0c9_operator_call {
 class DispatchInterface_1e {
 public:
     virtual void ReservedSlot0() = 0;
@@ -10694,7 +10695,7 @@ public:
 };
 uint64_t BGSBaseAlias_LinkToAlias(uint64_t, uint64_t);
 
-uint32_t lambda_8ecbb0c9_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESQuest_lambda_8ecbb0c9_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (arg2 == 0) {
         return 1;
@@ -10710,10 +10711,10 @@ uint32_t lambda_8ecbb0c9_operator_call(uint64_t arg1, uint64_t arg2)
     BGSBaseAlias_LinkToAlias(arg2, callResult1);
     return 1;
 }
-}   // namespace ns_lambda_8ecbb0c9_operator_call
+}   // namespace ns_TESQuest_lambda_8ecbb0c9_operator_call
 
 // @f4 0x1405e41a0
-namespace ns_lambda_8ecbb0c9_helper_func_cdecl {
+namespace ns_TESQuest_lambda_8ecbb0c9_helper_func_cdecl {
 class DispatchInterface_1b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -10727,7 +10728,7 @@ public:
 };
 uint64_t BGSBaseAlias_LinkToAlias(uint64_t, uint64_t);
 
-uint32_t lambda_8ecbb0c9_helper_func_cdecl(uint64_t arg1)
+uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t arg1)
 {
     if (arg1 == 0) {
         return 1;
@@ -10743,16 +10744,16 @@ uint32_t lambda_8ecbb0c9_helper_func_cdecl(uint64_t arg1)
     BGSBaseAlias_LinkToAlias(arg1, callResult1);
     return 1;
 }
-}   // namespace ns_lambda_8ecbb0c9_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_8ecbb0c9_helper_func_cdecl
 
 // @f4 0x1405e41f0
-namespace ns_lambda_2c04837f_operator_call {
+namespace ns_TESQuest_lambda_2c04837f_operator_call {
 uint64_t TESQuest_FreeAllChildData(uint64_t, uint32_t);
 uint64_t BGSStoryTeller_GetIsQuestStarted(uint64_t);
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_19;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
-uint32_t lambda_2c04837f_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESQuest_lambda_2c04837f_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(arg2 + 0xf4);
     if ((static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value1)))) >> 15)) & 1) == 0) {
@@ -10762,7 +10763,7 @@ uint32_t lambda_2c04837f_operator_call(uint64_t arg1, uint64_t arg2)
         const uint64_t callResult1 = TESQuest_FreeAllChildData(arg2, 0);
         return 1;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_19;
+    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     const uint64_t callResult1 = BGSStoryTeller_GetIsQuestStarted(value2);
     if (static_cast<uint8_t>(callResult1) != 0) {
         return 1;
@@ -10770,11 +10771,11 @@ uint32_t lambda_2c04837f_operator_call(uint64_t arg1, uint64_t arg2)
     TESQuest_FreeAllChildData(arg2, 0);
     return 1;
 }
-}   // namespace ns_lambda_2c04837f_operator_call
+}   // namespace ns_TESQuest_lambda_2c04837f_operator_call
 
 // @f4 0x1405e4240
-namespace ns_lambda_2c04837f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_19;
+namespace ns_TESQuest_lambda_2c04837f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 bool BGSStoryTeller_GetIsQuestStarted(void* manager, void* object);
 void TESQuest_FreeAllChildData(void* object, int flag);
@@ -10784,23 +10785,23 @@ struct FlaggedObject {
     uint16_t flags;
 };
 
-int lambda_2c04837f_helper_func_cdecl(FlaggedObject* object)
+int TESQuest_lambda_2c04837f_helper_func_cdecl(FlaggedObject* object)
 {
     uint16_t flags = object->flags;
 
     if ((uint8_t)(flags >> 15) & 1) {
         if (!((uint8_t)(flags >> 14) & 1)) {
-            if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_19, object))
+            if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, object))
                 return 1;
         }
         TESQuest_FreeAllChildData(object, 0);
     }
     return 1;
 }
-}   // namespace ns_lambda_2c04837f_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_2c04837f_helper_func_cdecl
 
 // @f4 0x1405e42c0
-namespace ns_lambda_9b9616e6_operator_call {
+namespace ns_TESQuest_lambda_9b9616e6_operator_call {
 struct TESForm
 {
     uint8_t unk00[0x1a];
@@ -10819,7 +10820,7 @@ struct FormScrapArray : BSScrapArrayAllocator, BSTArrayBase
 
 struct FormFilter;
 
-extern FormFilter* BSTSingletonSDMBase_pinstanceS_19;
+extern FormFilter* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 bool BGSStoryTeller_GetIsQuestStarted(FormFilter* filter, TESForm* form);
 
@@ -10828,13 +10829,13 @@ struct FormCollector
 {
     FormScrapArray* forms;
 
-    uint32_t lambda_9b9616e6_operator_call(TESForm* form);
+    uint32_t TESQuest_lambda_9b9616e6_operator_call(TESForm* form);
 };
 
 // Collects forms of type 0x50 that pass the filter and are not excluded; always continues the walk.
-uint32_t FormCollector::lambda_9b9616e6_operator_call(TESForm* form)
+uint32_t FormCollector::TESQuest_lambda_9b9616e6_operator_call(TESForm* form)
 {
-    if (form && form->formType == 0x50 && BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_19, form) && !form->IsExcluded())
+    if (form && form->formType == 0x50 && BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, form) && !form->IsExcluded())
     {
         FormScrapArray* array = forms;
         uint32_t capacity = array->capacity;
@@ -10845,10 +10846,10 @@ uint32_t FormCollector::lambda_9b9616e6_operator_call(TESForm* form)
     }
     return 1;
 }
-}   // namespace ns_lambda_9b9616e6_operator_call
+}   // namespace ns_TESQuest_lambda_9b9616e6_operator_call
 
 // @f4 0x1405e4390
-namespace ns_lambda_f9d9086a_operator_call {
+namespace ns_TESQuest_lambda_f9d9086a_operator_call {
 // 120 B: flagged iteration over a header-indirect pointer array: the header and
 // its count/items are re-read every iteration (the callee may modify them).
 struct E {
@@ -10871,7 +10872,7 @@ struct S {
 extern void TESQuest_LoadAllChildDataFromFile(E* e, void* arg2, void* field8);
 
 // src: reasoned name (flagged per-element dispatch)
-int lambda_f9d9086a_operator_call(S* self, void* arg2)
+int TESQuest_lambda_f9d9086a_operator_call(S* self, void* arg2)
 {
     for (unsigned i = 0; i < self->hdr->count18; ++i) {
         E* e = self->hdr->items[i];
@@ -10880,10 +10881,10 @@ int lambda_f9d9086a_operator_call(S* self, void* arg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_f9d9086a_operator_call
+}   // namespace ns_TESQuest_lambda_f9d9086a_operator_call
 
 // @f4 0x1405e4410
-namespace ns_lambda_7d47fbdd_operator_call {
+namespace ns_TESQuest_lambda_7d47fbdd_operator_call {
 struct Arg1;
 
 struct Arg1
@@ -10892,19 +10893,19 @@ struct Arg1
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64);
 
-unsigned int lambda_7d47fbdd_operator_call(void*, Arg1* apArg1)
+unsigned int TESQuest_lambda_7d47fbdd_operator_call(void*, Arg1* apArg1)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apArg1->u10 = apArg1->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_7d47fbdd_operator_call
+}   // namespace ns_TESQuest_lambda_7d47fbdd_operator_call
 
 // @f4 0x1405e4440
-namespace ns_lambda_7d47fbdd_helper_func_cdecl {
+namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl {
 struct Object;
 
 struct Object
@@ -10913,19 +10914,19 @@ struct Object
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64, Object*);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64, Object*);
 
-unsigned int lambda_7d47fbdd_helper_func_cdecl(Object* apThis)
+unsigned int TESQuest_lambda_7d47fbdd_helper_func_cdecl(Object* apThis)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, apThis);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apThis);
 	apThis->u10 = apThis->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_7d47fbdd_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl
 
 // @f4 0x1405e4480
-namespace ns_lambda_47d8dd0d_operator_call {
+namespace ns_TESQuest_lambda_47d8dd0d_operator_call {
 struct Arg1;
 
 struct Arg1
@@ -10934,19 +10935,19 @@ struct Arg1
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64);
 
-unsigned int lambda_47d8dd0d_operator_call(void*, Arg1* apArg1)
+unsigned int TESQuest_lambda_47d8dd0d_operator_call(void*, Arg1* apArg1)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apArg1->u10 = apArg1->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_47d8dd0d_operator_call
+}   // namespace ns_TESQuest_lambda_47d8dd0d_operator_call
 
 // @f4 0x1405e44b0
-namespace ns_lambda_47d8dd0d_helper_func_cdecl {
+namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl {
 struct Object;
 
 struct Object
@@ -10955,19 +10956,19 @@ struct Object
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64, Object*);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64, Object*);
 
-unsigned int lambda_47d8dd0d_helper_func_cdecl(Object* apThis)
+unsigned int TESQuest_lambda_47d8dd0d_helper_func_cdecl(Object* apThis)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, apThis);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apThis);
 	apThis->u10 = apThis->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_47d8dd0d_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl
 
 // @f4 0x1405e44f0
-namespace ns_lambda_58211eaf_operator_call {
+namespace ns_TESQuest_lambda_58211eaf_operator_call {
 struct Arg1;
 
 struct Arg1
@@ -10976,19 +10977,19 @@ struct Arg1
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64);
 
-unsigned int lambda_58211eaf_operator_call(void*, Arg1* apArg1)
+unsigned int TESQuest_lambda_58211eaf_operator_call(void*, Arg1* apArg1)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apArg1->u10 = apArg1->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_58211eaf_operator_call
+}   // namespace ns_TESQuest_lambda_58211eaf_operator_call
 
 // @f4 0x1405e4520
-namespace ns_lambda_58211eaf_helper_func_cdecl {
+namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl {
 struct Object;
 
 struct Object
@@ -10997,19 +10998,19 @@ struct Object
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64, Object*);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64, Object*);
 
-unsigned int lambda_58211eaf_helper_func_cdecl(Object* apThis)
+unsigned int TESQuest_lambda_58211eaf_helper_func_cdecl(Object* apThis)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, apThis);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apThis);
 	apThis->u10 = apThis->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_58211eaf_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl
 
 // @f4 0x1405e4560
-namespace ns_lambda_64fa20a5_operator_call {
+namespace ns_TESQuest_lambda_64fa20a5_operator_call {
 struct Arg1;
 
 struct Arg1
@@ -11018,19 +11019,19 @@ struct Arg1
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64);
 
-unsigned int lambda_64fa20a5_operator_call(void*, Arg1* apArg1)
+unsigned int TESQuest_lambda_64fa20a5_operator_call(void*, Arg1* apArg1)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
 	apArg1->u10 = apArg1->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_64fa20a5_operator_call
+}   // namespace ns_TESQuest_lambda_64fa20a5_operator_call
 
 // @f4 0x1405e4590
-namespace ns_lambda_64fa20a5_helper_func_cdecl {
+namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl {
 struct Object;
 
 struct Object
@@ -11039,70 +11040,70 @@ struct Object
 	unsigned int u10;
 };
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64, Object*);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64, Object*);
 
-unsigned int lambda_64fa20a5_helper_func_cdecl(Object* apThis)
+unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(Object* apThis)
 {
-	BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, apThis);
+	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apThis);
 	apThis->u10 = apThis->u10 & 0xffdfffff;
 	return 1;
 }
-}   // namespace ns_lambda_64fa20a5_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl
 
 // @f4 0x1405e45d0
-namespace ns_lambda_b1cbd501_operator_call {
-extern void* pSaveLoadGame_2;
+namespace ns_TESQuest_lambda_b1cbd501_operator_call {
+extern void* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
-int lambda_b1cbd501_operator_call(void* apArg1, void* apArg2)
+int TESQuest_lambda_b1cbd501_operator_call(void* apArg1, void* apArg2)
 {
-    BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, apArg2, 0);
+    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apArg2, 0);
     return 1;
 }
-}   // namespace ns_lambda_b1cbd501_operator_call
+}   // namespace ns_TESQuest_lambda_b1cbd501_operator_call
 
 // @f4 0x1405e4600
-namespace ns_lambda_b1cbd501_helper_func_cdecl {
-extern void* pSaveLoadGame_2;
+namespace ns_TESQuest_lambda_b1cbd501_helper_func_cdecl {
+extern void* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
-int lambda_b1cbd501_helper_func_cdecl(void* apArg1)
+int TESQuest_lambda_b1cbd501_helper_func_cdecl(void* apArg1)
 {
-    BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, apArg1, 0);
+    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apArg1, 0);
     return 1;
 }
-}   // namespace ns_lambda_b1cbd501_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_b1cbd501_helper_func_cdecl
 
 // @f4 0x1405e4640
-namespace ns_lambda_4b461259_operator_call {
-extern void* pSaveLoadGame_2;
+namespace ns_TESQuest_lambda_4b461259_operator_call {
+extern void* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
-int lambda_4b461259_operator_call(void* apArg1, void* apArg2)
+int TESQuest_lambda_4b461259_operator_call(void* apArg1, void* apArg2)
 {
-    BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, apArg2, 0);
+    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, apArg2, 0);
     return 1;
 }
-}   // namespace ns_lambda_4b461259_operator_call
+}   // namespace ns_TESQuest_lambda_4b461259_operator_call
 
 // @f4 0x1405e4670
-namespace ns_lambda_4b461259_helper_func_cdecl {
-extern void* pSaveLoadGame_2;
+namespace ns_TESQuest_lambda_4b461259_helper_func_cdecl {
+extern void* pSaveLoadGame;
 
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
-uint32_t lambda_4b461259_helper_func_cdecl(void* object)
+uint32_t TESQuest_lambda_4b461259_helper_func_cdecl(void* object)
 {
-    BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, object, 0);
+    BGSSaveLoadGame_UnloadForm(pSaveLoadGame, object, 0);
     return 1;
 }
-}   // namespace ns_lambda_4b461259_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_4b461259_helper_func_cdecl
 
 // @f4 0x1405e46c0
-namespace ns_lambda_d90fba81_operator_call {
+namespace ns_TESQuest_lambda_d90fba81_operator_call {
 extern "C" void TESDataHandler_ReleaseForm(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void* pPlayer_2;
 
 struct Cls {
@@ -11112,10 +11113,10 @@ struct Cls {
     void* unk_b0;
 };
 
-extern "C" int lambda_d90fba81_operator_call(void* self, Cls* obj, uint8_t* out)
+extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* obj, uint8_t* out)
 {
     if (obj != nullptr && obj->unk_b0 != nullptr) {
-        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17);
+        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
         obj->unk_a8 = nullptr;
         void* rax = pPlayer_2;
         if (rax != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) == obj) {
@@ -11127,10 +11128,10 @@ extern "C" int lambda_d90fba81_operator_call(void* self, Cls* obj, uint8_t* out)
     }
     return 1;
 }
-}   // namespace ns_lambda_d90fba81_operator_call
+}   // namespace ns_TESQuest_lambda_d90fba81_operator_call
 
 // @f4 0x1405e4780
-namespace ns_lambda_b4b4c465_operator_call {
+namespace ns_TESQuest_lambda_b4b4c465_operator_call {
 class Arg1;
 
 class Arg1
@@ -11152,7 +11153,7 @@ public:
 void BGSBaseAlias_LinkToAlias(Arg1*, unsigned __int64);
 void BGSBaseAlias_UpdateLinkedAliases(Arg1*);
 
-unsigned int lambda_b4b4c465_operator_call(void*, Arg1* apArg1)
+unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, Arg1* apArg1)
 {
 	if (apArg1)
 	{
@@ -11169,10 +11170,10 @@ unsigned int lambda_b4b4c465_operator_call(void*, Arg1* apArg1)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_b4b4c465_operator_call
+}   // namespace ns_TESQuest_lambda_b4b4c465_operator_call
 
 // @f4 0x1405e47d0
-namespace ns_lambda_b4b4c465_helper_func_cdecl {
+namespace ns_TESQuest_lambda_b4b4c465_helper_func_cdecl {
 class Object;
 
 class Object
@@ -11194,7 +11195,7 @@ public:
 void BGSBaseAlias_LinkToAlias(Object*, unsigned __int64);
 void BGSBaseAlias_UpdateLinkedAliases(Object*);
 
-unsigned int lambda_b4b4c465_helper_func_cdecl(Object* apThis)
+unsigned int TESQuest_lambda_b4b4c465_helper_func_cdecl(Object* apThis)
 {
 	if (apThis)
 	{
@@ -11211,15 +11212,15 @@ unsigned int lambda_b4b4c465_helper_func_cdecl(Object* apThis)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_b4b4c465_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_b4b4c465_helper_func_cdecl
 
 // @f4 0x1405e4830
-namespace ns_lambda_f52152e5_operator_call {
+namespace ns_TESQuest_lambda_f52152e5_operator_call {
 uint64_t BGSScene_StartOrEndScene(uint64_t);
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_26;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-uint32_t lambda_f52152e5_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t arg1, uint64_t arg2)
 {
     if (arg2 == 0) {
         return 1;
@@ -11228,7 +11229,7 @@ uint32_t lambda_f52152e5_operator_call(uint64_t arg1, uint64_t arg2)
     if ((value1 & 1) == 0) {
         return 1;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_26;
+    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1e0);
     if (value3 <= 0) {
         const uint64_t callResult1 = BGSScene_StartOrEndScene(arg2);
@@ -11241,15 +11242,15 @@ uint32_t lambda_f52152e5_operator_call(uint64_t arg1, uint64_t arg2)
     const uint64_t callResult1 = BGSScene_StartOrEndScene(arg2);
     return 1;
 }
-}   // namespace ns_lambda_f52152e5_operator_call
+}   // namespace ns_TESQuest_lambda_f52152e5_operator_call
 
 // @f4 0x1405e4880
-namespace ns_lambda_f52152e5_helper_func_cdecl {
+namespace ns_TESQuest_lambda_f52152e5_helper_func_cdecl {
 uint64_t BGSScene_StartOrEndScene();
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_26;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-uint32_t lambda_f52152e5_helper_func_cdecl(uint64_t arg1)
+uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(uint64_t arg1)
 {
     if (arg1 == 0) {
         return 1;
@@ -11258,7 +11259,7 @@ uint32_t lambda_f52152e5_helper_func_cdecl(uint64_t arg1)
     if ((value1 & 1) == 0) {
         return 1;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_26;
+    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x1e0);
     if (value3 <= 0) {
         const uint64_t callResult1 = BGSScene_StartOrEndScene();
@@ -11271,12 +11272,12 @@ uint32_t lambda_f52152e5_helper_func_cdecl(uint64_t arg1)
     const uint64_t callResult1 = BGSScene_StartOrEndScene();
     return 1;
 }
-}   // namespace ns_lambda_f52152e5_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_f52152e5_helper_func_cdecl
 
 // @f4 0x1405e48e0
-namespace ns_lambda_fc6c46d6_operator_call {
+namespace ns_TESQuest_lambda_fc6c46d6_operator_call {
 // The manager pointer.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_17;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The object handler.  src: traced callee
 extern "C" void TESDataHandler_ReleaseForm(void* pManager, void* pObject);
@@ -11294,10 +11295,10 @@ struct Object {
 };
 
 // Notifies the manager and releases the object.  src: reasoned name
-uint32_t lambda_fc6c46d6_operator_call(void* self, Object* pObject)
+uint32_t TESQuest_lambda_fc6c46d6_operator_call(void* self, Object* pObject)
 {
     if (pObject) {
-        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17, pObject);
+        TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pObject);
 
         void** pField40 = &pObject->m_pField40;
         *pField40 = 0;
@@ -11307,10 +11308,10 @@ uint32_t lambda_fc6c46d6_operator_call(void* self, Object* pObject)
 
     return 1;
 }
-}   // namespace ns_lambda_fc6c46d6_operator_call
+}   // namespace ns_TESQuest_lambda_fc6c46d6_operator_call
 
 // @f4 0x1405e4930
-namespace ns_lambda_fc6c46d6_helper_func_cdecl {
+namespace ns_TESQuest_lambda_fc6c46d6_helper_func_cdecl {
 struct TESForm
 {
   virtual ~TESForm();
@@ -11319,84 +11320,84 @@ struct TESForm
   uint64_t unk40;
 };
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_17;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void TESDataHandler_ReleaseForm(uint64_t, uint64_t);
 
-uint64_t lambda_fc6c46d6_helper_func_cdecl(TESForm *form)
+uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESForm *form)
 {
   if (form) {
-    TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17, (uint64_t)(form));
+    TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, (uint64_t)(form));
     form->unk40 = 0;
     delete form;
   }
   return 1;
 }
-}   // namespace ns_lambda_fc6c46d6_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_fc6c46d6_helper_func_cdecl
 
 // @f4 0x1405e49a0
-namespace ns_lambda_aeacf5cd_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESQuest_lambda_aeacf5cd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_aeacf5cd_operator_call(const uint32_t& key, void* const& item)
+bool TESQuest_lambda_aeacf5cd_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_aeacf5cd_operator_call
+}   // namespace ns_TESQuest_lambda_aeacf5cd_operator_call
 
 // @f4 0x1405e4a20
-namespace ns_lambda_2969ffcb_operator_call {
+namespace ns_TESQuest_lambda_2969ffcb_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2969ffcb_operator_call(uint32_t* key, uint64_t* value) {
+bool TESQuest_lambda_2969ffcb_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_2969ffcb_operator_call
+}   // namespace ns_TESQuest_lambda_2969ffcb_operator_call
 
 // @f4 0x1405e4ab0
-namespace ns_lambda_a43c9fcf_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESQuest_lambda_a43c9fcf_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_a43c9fcf_operator_call(void*, void* entry)
+bool TESQuest_lambda_a43c9fcf_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_a43c9fcf_operator_call
+}   // namespace ns_TESQuest_lambda_a43c9fcf_operator_call
 
 // @f4 0x1405e4ad0
-namespace ns_lambda_a43c9fcf_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESQuest_lambda_a43c9fcf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a43c9fcf_helper_func_cdecl(void* const& item)
+bool TESQuest_lambda_a43c9fcf_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a43c9fcf_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_a43c9fcf_helper_func_cdecl
 
 // @f4 0x1405e4b20
-namespace ns_lambda_24378ab7_operator_call {
+namespace ns_TESQuest_lambda_24378ab7_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -11416,24 +11417,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_24378ab7_operator_call(void* unused, Record** recordSlot) {
+bool TESQuest_lambda_24378ab7_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_24378ab7_operator_call
+}   // namespace ns_TESQuest_lambda_24378ab7_operator_call
 
 // @f4 0x1405e4b70
-namespace ns_lambda_24378ab7_helper_func_cdecl {
+namespace ns_TESQuest_lambda_24378ab7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -11441,26 +11442,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_24378ab7_helper_func_cdecl(ManagedObject* const& object)
+bool TESQuest_lambda_24378ab7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_24378ab7_helper_func_cdecl
+}   // namespace ns_TESQuest_lambda_24378ab7_helper_func_cdecl
 
 // @f4 0x1405e4c50
-namespace ns_lambda_d04e885f_operator_call {
+namespace ns_TESQuest_lambda_d04e885f_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -11485,26 +11486,26 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_d04e885f_operator_call
+}   // namespace ns_TESQuest_lambda_d04e885f_operator_call
 
 // @f4 0x1405e4c90
-namespace ns_lambda_43fb9fa4_operator_call {
+namespace ns_TESQuest_lambda_43fb9fa4_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_43fb9fa4_operator_call(void* apArg1)
+int TESQuest_lambda_43fb9fa4_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_43fb9fa4_operator_call
+}   // namespace ns_TESQuest_lambda_43fb9fa4_operator_call
 
 // @f4 0x1405e4d50
-namespace ns_lambda_2b5bf754_operator_call {
-uint64_t TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(uint64_t, uint32_t, uint32_t, uint32_t, uint8_t);
+namespace ns_TESQuest_lambda_2b5bf754_operator_call {
+uint64_t TESQuest_CanRefBeAlias_SpecialRefData(uint64_t, uint32_t, uint32_t, uint32_t, uint8_t);
 uint64_t BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(uint64_t, uint64_t);
 
-uint32_t lambda_2b5bf754_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESQuest_lambda_2b5bf754_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -11521,7 +11522,7 @@ uint32_t lambda_2b5bf754_operator_call(uint64_t arg1, uint64_t arg2)
         const uint8_t value571 = *reinterpret_cast<const uint8_t*>(value371 + 0x1a);
         const uint8_t value621 = *reinterpret_cast<const uint8_t*>(value371 + 0x19);
         const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value371 + 0x18);
-        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(value411, static_cast<uint32_t>(value671), static_cast<uint32_t>(value621), static_cast<uint32_t>(value571), static_cast<uint8_t>(static_cast<uint32_t>(value531)));
+        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(value671), static_cast<uint32_t>(value621), static_cast<uint32_t>(value571), static_cast<uint8_t>(static_cast<uint32_t>(value531)));
         if (!(static_cast<uint8_t>(callResult781) == 0)) {
             const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value371);
             BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value871, value411);
@@ -11533,10 +11534,10 @@ uint32_t lambda_2b5bf754_operator_call(uint64_t arg1, uint64_t arg2)
     const uint32_t value1221 = *reinterpret_cast<const uint32_t*>(value1131);
     return value1221;
 }
-}   // namespace ns_lambda_2b5bf754_operator_call
+}   // namespace ns_TESQuest_lambda_2b5bf754_operator_call
 
 // @f4 0x1405e4e00
-namespace ns_lambda_bc51f26d_operator_call {
+namespace ns_TESQuest_lambda_bc51f26d_operator_call {
 struct Node
 {
     uint32_t* value;
@@ -11545,7 +11546,7 @@ struct Node
 
 void BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0(void* visitor, Node* node);
 
-uint32_t lambda_bc51f26d_operator_call(Node* object, void* context, void* visitor)
+uint32_t TESQuest_lambda_bc51f26d_operator_call(Node* object, void* context, void* visitor)
 {
     if (visitor != NULL)
     {
@@ -11556,10 +11557,10 @@ uint32_t lambda_bc51f26d_operator_call(Node* object, void* context, void* visito
     }
     return *object->value;
 }
-}   // namespace ns_lambda_bc51f26d_operator_call
+}   // namespace ns_TESQuest_lambda_bc51f26d_operator_call
 
 // @f4 0x1405e4e60
-namespace ns_lambda_f5e8f026_operator_call {
+namespace ns_TESQuest_lambda_f5e8f026_operator_call {
 class TESForm
 {
 public:
@@ -11573,7 +11574,7 @@ public:
     bool LoadForm(TESForm* apForm);
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 struct Topic
 {
@@ -11588,11 +11589,11 @@ struct Lambda
 {
     int& result;
 
-    int lambda_f5e8f026_operator_call(Topic* apTopic);
+    int TESQuest_lambda_f5e8f026_operator_call(Topic* apTopic);
 };
 
 // src: PC_PDB_2019 0x1405e50e0
-int Lambda::lambda_f5e8f026_operator_call(Topic* apTopic)
+int Lambda::TESQuest_lambda_f5e8f026_operator_call(Topic* apTopic)
 {
     uint32_t i = 0;
     bool done = false;
@@ -11601,7 +11602,7 @@ int Lambda::lambda_f5e8f026_operator_call(Topic* apTopic)
             done = true;
         } else {
             TESForm* form = apTopic->forms[i];
-            pSaveLoadGame_2->LoadForm(form);
+            pSaveLoadGame->LoadForm(form);
             form->iFormFlags &= ~0x200000u;
             i++;
         }
@@ -11609,10 +11610,10 @@ int Lambda::lambda_f5e8f026_operator_call(Topic* apTopic)
     result = 1;
     return result;
 }
-}   // namespace ns_lambda_f5e8f026_operator_call
+}   // namespace ns_TESQuest_lambda_f5e8f026_operator_call
 
 // @f4 0x1405e4f00
-namespace ns_lambda_2506c8c6_operator_call {
+namespace ns_TESQuest_lambda_2506c8c6_operator_call {
 struct Node
 {
     uint32_t* value;
@@ -11621,7 +11622,7 @@ struct Node
 
 void BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0(void* visitor, Node* node);
 
-uint32_t lambda_2506c8c6_operator_call(Node* object, void* context, void* visitor)
+uint32_t TESQuest_lambda_2506c8c6_operator_call(Node* object, void* context, void* visitor)
 {
     if (visitor != NULL)
     {
@@ -11632,10 +11633,10 @@ uint32_t lambda_2506c8c6_operator_call(Node* object, void* context, void* visito
     }
     return *object->value;
 }
-}   // namespace ns_lambda_2506c8c6_operator_call
+}   // namespace ns_TESQuest_lambda_2506c8c6_operator_call
 
 // @f4 0x1405e4f60
-namespace ns_lambda_fe8e86d2_operator_call {
+namespace ns_TESQuest_lambda_fe8e86d2_operator_call {
 class TESForm
 {
 public:
@@ -11649,7 +11650,7 @@ public:
     bool LoadForm(TESForm* apForm);
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 struct Topic
 {
@@ -11664,11 +11665,11 @@ struct Lambda
 {
     int& result;
 
-    int lambda_fe8e86d2_operator_call(Topic* apTopic);
+    int TESQuest_lambda_fe8e86d2_operator_call(Topic* apTopic);
 };
 
 // src: PC_PDB_2019 0x1405e50e0
-int Lambda::lambda_fe8e86d2_operator_call(Topic* apTopic)
+int Lambda::TESQuest_lambda_fe8e86d2_operator_call(Topic* apTopic)
 {
     uint32_t i = 0;
     bool done = false;
@@ -11677,7 +11678,7 @@ int Lambda::lambda_fe8e86d2_operator_call(Topic* apTopic)
             done = true;
         } else {
             TESForm* form = apTopic->forms[i];
-            pSaveLoadGame_2->LoadForm(form);
+            pSaveLoadGame->LoadForm(form);
             form->iFormFlags &= ~0x200000u;
             i++;
         }
@@ -11685,10 +11686,10 @@ int Lambda::lambda_fe8e86d2_operator_call(Topic* apTopic)
     result = 1;
     return result;
 }
-}   // namespace ns_lambda_fe8e86d2_operator_call
+}   // namespace ns_TESQuest_lambda_fe8e86d2_operator_call
 
 // @f4 0x1405e5000
-namespace ns_lambda_58603c1d_operator_call {
+namespace ns_TESQuest_lambda_58603c1d_operator_call {
 struct Node
 {
     uint32_t* value;
@@ -11697,7 +11698,7 @@ struct Node
 
 void BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_32645187(void* visitor, Node* node);
 
-uint32_t lambda_58603c1d_operator_call(Node* object, void* context, void* visitor)
+uint32_t TESQuest_lambda_58603c1d_operator_call(Node* object, void* context, void* visitor)
 {
     if (visitor != NULL)
     {
@@ -11708,11 +11709,11 @@ uint32_t lambda_58603c1d_operator_call(Node* object, void* context, void* visito
     }
     return *object->value;
 }
-}   // namespace ns_lambda_58603c1d_operator_call
+}   // namespace ns_TESQuest_lambda_58603c1d_operator_call
 
 // @f4 0x1405e5060
-namespace ns_lambda_c61225d1_operator_call {
-extern void* pSaveLoadGame_2;
+namespace ns_TESQuest_lambda_c61225d1_operator_call {
+extern void* pSaveLoadGame;
 extern void BGSSaveLoadGame_UnloadForm(void* manager, void* item, uint32_t flags);
 
 struct ItemContainer {
@@ -11730,12 +11731,12 @@ struct ItemContainer {
     BSTArrayBase items;
 };
 
-uint32_t lambda_c61225d1_operator_call(uint32_t** resultPtr, ItemContainer* container) {
+uint32_t TESQuest_lambda_c61225d1_operator_call(uint32_t** resultPtr, ItemContainer* container) {
     uint32_t i = 0;
     bool done = false;
     while (!done) {
         if (i < container->items.size) {
-            BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, static_cast<void**>(container->itemsAlloc.data)[i], 0);
+            BGSSaveLoadGame_UnloadForm(pSaveLoadGame, static_cast<void**>(container->itemsAlloc.data)[i], 0);
             ++i;
         } else {
             done = true;
@@ -11744,10 +11745,10 @@ uint32_t lambda_c61225d1_operator_call(uint32_t** resultPtr, ItemContainer* cont
     **resultPtr = 1;
     return **resultPtr;
 }
-}   // namespace ns_lambda_c61225d1_operator_call
+}   // namespace ns_TESQuest_lambda_c61225d1_operator_call
 
 // @f4 0x1405e50e0
-namespace ns_lambda_2c8a76c0_operator_call {
+namespace ns_TESQuest_lambda_2c8a76c0_operator_call {
 class TESForm
 {
 public:
@@ -11761,7 +11762,7 @@ public:
     bool LoadForm(TESForm* apForm);
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 struct Topic
 {
@@ -11776,11 +11777,11 @@ struct Lambda
 {
     int& result;
 
-    int lambda_2c8a76c0_operator_call(Topic* apTopic);
+    int TESQuest_lambda_2c8a76c0_operator_call(Topic* apTopic);
 };
 
 // src: PC_PDB_2019 0x1405e50e0
-int Lambda::lambda_2c8a76c0_operator_call(Topic* apTopic)
+int Lambda::TESQuest_lambda_2c8a76c0_operator_call(Topic* apTopic)
 {
     uint32_t i = 0;
     bool done = false;
@@ -11789,7 +11790,7 @@ int Lambda::lambda_2c8a76c0_operator_call(Topic* apTopic)
             done = true;
         } else {
             TESForm* form = apTopic->forms[i];
-            pSaveLoadGame_2->LoadForm(form);
+            pSaveLoadGame->LoadForm(form);
             form->iFormFlags &= ~0x200000u;
             i++;
         }
@@ -11797,10 +11798,10 @@ int Lambda::lambda_2c8a76c0_operator_call(Topic* apTopic)
     result = 1;
     return result;
 }
-}   // namespace ns_lambda_2c8a76c0_operator_call
+}   // namespace ns_TESQuest_lambda_2c8a76c0_operator_call
 
 // @f4 0x1405e5180
-namespace ns_lambda_72ddcbe0_operator_call {
+namespace ns_TESQuest_lambda_72ddcbe0_operator_call {
 struct Item
 {
     char pad00[0x10];
@@ -11820,17 +11821,17 @@ struct State
     volatile int value;
 };
 
-extern void* pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(void* manager, Item* item) throw();
+extern void* pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(void* manager, Item* item) throw();
 
 struct Owner
 {
     State* state;     // 0x00
 
-    int lambda_72ddcbe0_operator_call(Group* group);
+    int TESQuest_lambda_72ddcbe0_operator_call(Group* group);
 };
 
-int Owner::lambda_72ddcbe0_operator_call(Group* group)
+int Owner::TESQuest_lambda_72ddcbe0_operator_call(Group* group)
 {
     uint32_t i = 0;
     bool done = false;
@@ -11841,7 +11842,7 @@ int Owner::lambda_72ddcbe0_operator_call(Group* group)
         else
         {
             Item* item = group->items[i];
-            BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, item);
+            BGSSaveLoadGame_LoadForm(pSaveLoadGame, item);
             item->flags &= 0xffdfffff;
             ++i;
         }
@@ -11849,10 +11850,10 @@ int Owner::lambda_72ddcbe0_operator_call(Group* group)
     state->value = 1;
     return state->value;
 }
-}   // namespace ns_lambda_72ddcbe0_operator_call
+}   // namespace ns_TESQuest_lambda_72ddcbe0_operator_call
 
 // @f4 0x1405e5220
-namespace ns_lambda_32645187_operator_call {
+namespace ns_TESQuest_lambda_32645187_operator_call {
 struct Item;
 
 struct Source
@@ -11869,7 +11870,7 @@ struct Result
 };
 
 struct Context;
-extern Context* pSaveLoadGame_2;
+extern Context* pSaveLoadGame;
 
 void BGSSaveLoadGame_UnloadForm(Context* ctx, Item* item, int flag);
 
@@ -11877,10 +11878,10 @@ struct Owner
 {
     Result* result;       // 0x00
 
-    int lambda_32645187_operator_call(Source* source);
+    int TESQuest_lambda_32645187_operator_call(Source* source);
 };
 
-int Owner::lambda_32645187_operator_call(Source* source)
+int Owner::TESQuest_lambda_32645187_operator_call(Source* source)
 {
     uint32_t i = 0;
     bool done = false;
@@ -11890,17 +11891,17 @@ int Owner::lambda_32645187_operator_call(Source* source)
             done = true;
         else
         {
-            BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, source->items[i], 0);
+            BGSSaveLoadGame_UnloadForm(pSaveLoadGame, source->items[i], 0);
             ++i;
         }
     }
     result->value = 1;
     return result->value;
 }
-}   // namespace ns_lambda_32645187_operator_call
+}   // namespace ns_TESQuest_lambda_32645187_operator_call
 
 // @f4 0x1405e52a0
-namespace ns_lambda_47dff08e_operator_call {
+namespace ns_TESQuest_lambda_47dff08e_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -11918,20 +11919,20 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_47dff08e_operator_call(TypeMatcher* matcher, Form** slot)
+int TESQuest_lambda_47dff08e_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_47dff08e_operator_call
+}   // namespace ns_TESQuest_lambda_47dff08e_operator_call
 
 // @f4 0x1405e5300
-namespace ns_lambda_662347f5_operator_call {
+namespace ns_TESQuest_lambda_662347f5_operator_call {
 uint64_t ExtraLinkedRef_GetReferenceFromData(uint64_t, uint64_t, uint32_t);
 typedef uint64_t (*HelperCallback_48)(uint64_t, uint64_t, uint64_t);
 
-void lambda_662347f5_operator_call(uint64_t arg1, uint64_t arg2)
+void TESQuest_lambda_662347f5_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
@@ -11945,7 +11946,7 @@ void lambda_662347f5_operator_call(uint64_t arg1, uint64_t arg2)
     reinterpret_cast<HelperCallback_48>(value9)(value8, value7, callResult1);
     return;
 }
-}   // namespace ns_lambda_662347f5_operator_call
+}   // namespace ns_TESQuest_lambda_662347f5_operator_call
 
 // @f4 0x1405e5380
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias {
@@ -12035,7 +12036,7 @@ uint32_t BSTArray_TESCondition_BSScrapArrayAllocator_Add_TESCondition(ScrapArray
 }   // namespace ns_BSTArray_TESCondition_BSScrapArrayAllocator_Add_TESCondition
 
 // @f4 0x1405e5500
-namespace ns_BSTArray_Add_TESFile_u_int {
+namespace ns_BSTArray_Add_TESFile_uint {
 struct Entry {
     void* field_00;
     uint32_t field_08;
@@ -12046,7 +12047,7 @@ struct ArrayWrapper {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_TESFile_u_int(ArrayWrapper* array, void* a, uint32_t b)
+uint32_t BSTArray_Add_TESFile_uint(ArrayWrapper* array, void* a, uint32_t b)
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
@@ -12060,7 +12061,7 @@ uint32_t BSTArray_Add_TESFile_u_int(ArrayWrapper* array, void* a, uint32_t b)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_TESFile_u_int
+}   // namespace ns_BSTArray_Add_TESFile_uint
 
 // @f4 0x1405e5580
 namespace ns_AddUnique_BGSBaseAlias_BSTArrayHeapAllocator {
@@ -12168,7 +12169,7 @@ uint32_t AddUnique_TESTopic_BSTArrayHeapAllocator(ElementArray* array, Element* 
 }   // namespace ns_AddUnique_TESTopic_BSTArrayHeapAllocator
 
 // @f4 0x1405e5790
-namespace ns_AllocateSufficient_TESQuest {
+namespace ns_AllocateSufficient_TESObjectREFR {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
@@ -12188,7 +12189,7 @@ struct SmallArray : public BSTSmallArrayHeapAllocator<4>
     BSTArrayBase base;          // 0x10
 };
 
-void AllocateSufficient_TESQuest(SmallArray* self, uint32_t count)
+void AllocateSufficient_TESObjectREFR(SmallArray* self, uint32_t count)
 {
     uint32_t newSize = self->base.size + count;
     uint32_t capacity = self->capacity & ~0x80000000;
@@ -12198,10 +12199,10 @@ void AllocateSufficient_TESQuest(SmallArray* self, uint32_t count)
         BSTArrayBase_SetAllocSize(&self->base, functor, capacity, newSize, 4);
     }
 }
-}   // namespace ns_AllocateSufficient_TESQuest
+}   // namespace ns_AllocateSufficient_TESObjectREFR
 
 // @f4 0x1405e57e0
-namespace ns_ArrayPartitionRecursive_TESQuest {
+namespace ns_ArrayPartitionRecursive_BGSLocation {
 class BGSLocation;
 class BSScrapArrayAllocator : public BSTArrayBase {
 public:
@@ -12214,7 +12215,7 @@ namespace {
 struct ItemEntrySorter {};
 }
 
-extern int lambda_650bd8fc_operator_call(const void* self, BGSLocation* apP0, BGSLocation* apP1);
+extern int TESQuest_lambda_650bd8fc_operator_call(const void* self, BGSLocation* apP0, BGSLocation* apP1);
 
 template <class T, class A>
 class BSTArray : public A {
@@ -12239,9 +12240,9 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSScrapArrayAllocator>(
     const ItemPtr& pivot = arArray[aiLowIndex];
     unsigned last = aiHighIndex;
     while (left < last) {
-        while (left < last && lambda_650bd8fc_operator_call(&arFunctor, arArray[last], pivot) > 0)
+        while (left < last && TESQuest_lambda_650bd8fc_operator_call(&arFunctor, arArray[last], pivot) > 0)
             --last;
-        while (left < last && lambda_650bd8fc_operator_call(&arFunctor, arArray[left], pivot) <= 0)
+        while (left < last && TESQuest_lambda_650bd8fc_operator_call(&arFunctor, arArray[left], pivot) <= 0)
             ++left;
         if (left < last) {
             ItemPtr* buffer = arArray.QBuffer();
@@ -12259,7 +12260,7 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSScrapArrayAllocator>(
     end = temp;
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_TESQuest
+}   // namespace ns_ArrayPartitionRecursive_BGSLocation
 
 // @f4 0x1405e58d0
 namespace ns_ArrayPartitionRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator {
@@ -12330,7 +12331,7 @@ template uint32_t ArrayPartitionRecursive<TESQuest*, QuestSorter, BSScrapArrayAl
 }   // namespace ns_ArrayPartitionRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator
 
 // @f4 0x1405e59a0
-namespace ns_ArrayPartitionRecursive_TESQuest_2 {
+namespace ns_ArrayPartitionRecursive_lambda_f1dca098 {
 // src: PC_PDB_2019 0x1405e59a0 (ArrayPartitionRecursive on a BSTArray of pointer handles)
 //
 // Partition of the handle array between the two indices around the element at the low
@@ -12350,7 +12351,7 @@ struct HandleArray {
     Handle* data;
 };
 
-int lambda_f1dca098_operator_call(void* context, Handle a, Handle b);
+int TESQuest_lambda_f1dca098_operator_call(void* context, Handle a, Handle b);
 
 void SwapHandles(Handle& left, Handle& right)
 {
@@ -12359,7 +12360,7 @@ void SwapHandles(Handle& left, Handle& right)
     left.value = tmp;
 }
 
-unsigned int ArrayPartitionRecursive_TESQuest_2(HandleArray* array, void* context, unsigned int aiLowIndex, unsigned int aiHighIndex)
+unsigned int ArrayPartitionRecursive_lambda_f1dca098(HandleArray* array, void* context, unsigned int aiLowIndex, unsigned int aiHighIndex)
 {
     unsigned int i = aiLowIndex;
     Handle& pivot = array->data[aiLowIndex];
@@ -12368,7 +12369,7 @@ unsigned int ArrayPartitionRecursive_TESQuest_2(HandleArray* array, void* contex
             while (i < aiHighIndex) {
                 Handle high(array->data[aiHighIndex]);
                 Handle low(pivot);
-                if (lambda_f1dca098_operator_call(context, high, low) <= 0) {
+                if (TESQuest_lambda_f1dca098_operator_call(context, high, low) <= 0) {
                     break;
                 }
                 --aiHighIndex;
@@ -12376,7 +12377,7 @@ unsigned int ArrayPartitionRecursive_TESQuest_2(HandleArray* array, void* contex
             while (i < aiHighIndex) {
                 Handle element(array->data[i]);
                 Handle low(pivot);
-                if (lambda_f1dca098_operator_call(context, element, low) > 0) {
+                if (TESQuest_lambda_f1dca098_operator_call(context, element, low) > 0) {
                     break;
                 }
                 ++i;
@@ -12390,32 +12391,32 @@ unsigned int ArrayPartitionRecursive_TESQuest_2(HandleArray* array, void* contex
     SwapHandles(array->data[aiHighIndex], array->data[aiLowIndex]);
     return aiHighIndex;
 }
-}   // namespace ns_ArrayPartitionRecursive_TESQuest_2
+}   // namespace ns_ArrayPartitionRecursive_lambda_f1dca098
 
 // @f4 0x1405e5aa0
-namespace ns_ArrayQuickSortRecursive_TESQuest {
+namespace ns_ArrayQuickSortRecursive_BGSLocation {
 struct Sorter {
     uint32_t field_00[6];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_TESQuest(Sorter* sorter, void* data, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_BGSLocation(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_TESQuest(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_BGSLocation(Sorter* sorter, void* data, uint32_t low, uint32_t high)
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_TESQuest(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_BGSLocation(sorter, data, low, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_TESQuest(sorter, data, low, pivot - 1);
+                ArrayQuickSortRecursive_BGSLocation(sorter, data, low, pivot - 1);
             if (pivot >= sorter->count - 1)
                 break;
             low = pivot + 1;
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_TESQuest
+}   // namespace ns_ArrayQuickSortRecursive_BGSLocation
 
 // @f4 0x1405e5b30
 namespace ns_ArrayQuickSortRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator {
@@ -12443,20 +12444,20 @@ void ArrayQuickSortRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator(Sorter* 
 }   // namespace ns_ArrayQuickSortRecursive_TESQuest_QuestSorter_BSScrapArrayAllocator
 
 // @f4 0x1405e5bc0
-namespace ns_ArrayQuickSortRecursive_TESQuest_2 {
+namespace ns_ArrayQuickSortRecursive_lambda_f1dca098 {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_TESQuest_2(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_f1dca098(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_TESQuest_2(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_f1dca098(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_TESQuest_2(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_lambda_f1dca098(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_TESQuest_2(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_f1dca098(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -12464,34 +12465,34 @@ void ArrayQuickSortRecursive_TESQuest_2(SortedRange* range, void* items, unsigne
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_TESQuest_2
+}   // namespace ns_ArrayQuickSortRecursive_lambda_f1dca098
 
 // @f4 0x1405e5c50
-namespace ns_BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int {
+namespace ns_BSCRC32_CRC_BGSDialogueBranch_TESQuest {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_BGSDialogueBranch_TESQuest: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BGSDialogueBranch_TESQuest(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int
+}   // namespace ns_BSCRC32_CRC_BGSDialogueBranch_TESQuest
 
 // @f4 0x1405e5c70
-namespace ns_BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_BGSDialogueBranch_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_BGSDialogueBranch_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSDialogueBranch_BGSDialogueBranch_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_BGSDialogueBranch_BSIntToType
 
 // @f4 0x1405e5c90
 namespace ns_ClearArray_SharedConditionCache_BSTArrayHeapAllocator {
@@ -12512,14 +12513,14 @@ class ArrayElementDeleter {
 struct SharedConditionCache;
 
 // BSTArray<SharedConditionCache *,BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<SharedConditionCache>>  // src: PDB 1.10.155
-void BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache(BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>* arArray,
+void BSTArray_ForEach_SharedConditionCache(BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>* arArray,
                    BSContainer::ArrayElementDeleter<SharedConditionCache>* deleter);
 
 // ClearArray<SharedConditionCache,BSTArrayHeapAllocator>  // src: PDB 1.10.155
 void ClearArray_SharedConditionCache_BSTArrayHeapAllocator(BSTArray<SharedConditionCache*, BSTArrayHeapAllocator>* arArray, bool abFreeMemory)
 {
     BSContainer::ArrayElementDeleter<SharedConditionCache> deleter;
-    BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache(arArray, &deleter);
+    BSTArray_ForEach_SharedConditionCache(arArray, &deleter);
     if (arArray->data != nullptr) {
         if (abFreeMemory) {
             arArray->Deallocate();
@@ -12746,7 +12747,7 @@ void BSTBTreePolicy_ClearNode_TESQuest(TreeOwner* owner, TreeNode** slot, void* 
 }   // namespace ns_BSTBTreePolicy_ClearNode_TESQuest
 
 // @f4 0x1405e6080
-namespace ns_BSTArray_ConditionalRemove_lambda_d90fba81_bool {
+namespace ns_BSTArray_ConditionalRemove_BGSScene {
 struct Form {
     virtual void DeleteThis(uint32_t flags);
     uint8_t pad08[0xa0];
@@ -12760,7 +12761,7 @@ struct GlobalObj {
 };
 
 extern "C" {
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern GlobalObj* pPlayer_2;
 void TESDataHandler_ReleaseForm(void* handler, Form* form);
 }
@@ -12821,7 +12822,7 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
     while (it != EndIter(this).ptr && result == 1) {
         Form* p = *it;
         if (p && p->pFieldB0) {
-            TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17, p);
+            TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, p);
             p->pFieldA8 = 0;
             GlobalObj* g = pPlayer_2;
             if (g && g->pFieldD70 == p) {
@@ -12839,10 +12840,10 @@ void Array::ForEachRemovable(void* ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_d90fba81_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BGSScene
 
 // @f4 0x1405e6210
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor {
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -12891,10 +12892,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor
 
 // @f4 0x1405e62e0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_2 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch {
 struct ScatterTableEntry
 {
     uint64_t key;
@@ -12943,10 +12944,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_2
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch
 
 // @f4 0x1405e63c0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_3 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage_AlwaysMatchFunctor {
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -12993,10 +12994,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_3
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage_AlwaysMatchFunctor
 
 // @f4 0x1405e6480
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_4 {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESFile {
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -13045,12 +13046,12 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESQuest_4
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESFile
 
 // @f4 0x1405e6760
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSLocationReferenceIDArray {
+namespace ns_BSTArray_ConstructItems_BGSLocationReferenceIDArray {
 // Copy constructor of the 24-byte tail member (placeholder, callee of this function).
-void BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BSTArray_u_int_BSTArrayHeapAllocator(void* dst, const void* src);
+void BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(void* dst, const void* src);
 
 // Stand-in for the 24-byte tail object (layout not modelled yet).
 struct FillTail24 {
@@ -13069,7 +13070,7 @@ struct FillOwner {
 };
 
 // Fills `count` consecutive elements starting at `index` with copies of `*value`.
-void BSTArray_ConstructItems_u_int_u_int_BGSLocationReferenceIDArray(FillOwner* self, uint32_t index, uint32_t count, const FillElem32* value)
+void BSTArray_ConstructItems_BGSLocationReferenceIDArray(FillOwner* self, uint32_t index, uint32_t count, const FillElem32* value)
 {
     FillElem32* p = self->data + index;
     if (count == 0) {
@@ -13079,15 +13080,15 @@ void BSTArray_ConstructItems_u_int_u_int_BGSLocationReferenceIDArray(FillOwner* 
     do {
         if (p != NULL) {
             p->head = value->head;
-            BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BSTArray_u_int_BSTArrayHeapAllocator(&p->tail, &value->tail);
+            BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(&p->tail, &value->tail);
         }
         ++p;
     } while (--n != 0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSLocationReferenceIDArray
+}   // namespace ns_BSTArray_ConstructItems_BGSLocationReferenceIDArray
 
 // @f4 0x1405e6930
-namespace ns_BSTArray_CopyTo_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_UNLOADED_NPC_DATA {
 namespace {
 struct UNLOADED_NPC_DATA
 {
@@ -13177,16 +13178,16 @@ bool BSTArray<UNLOADED_NPC_DATA, BSTArrayHeapAllocator>::CopyTo<UNLOADED_NPC_DAT
     }
     return bResult;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_UNLOADED_NPC_DATA
 
 // @f4 0x1405e6aa0
-namespace ns_Find_TESQuest {
+namespace ns_Find_QuestStatus_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuest(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_QuestStatus_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -13195,17 +13196,17 @@ int32_t Find_TESQuest(BSTPointerArray* array, void* const* key, uint32_t startIn
     }
     return index;
 }
-}   // namespace ns_Find_TESQuest
+}   // namespace ns_Find_QuestStatus_Event_ArrayEqualFunctor
 
 // @f4 0x1405e6af0
-namespace ns_Find_TESQuest_2 {
+namespace ns_Find_BSTEventSink_QuestStatus_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_TESQuest_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_QuestStatus_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -13215,16 +13216,16 @@ int32_t Find_TESQuest_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_TESQuest_2
+}   // namespace ns_Find_BSTEventSink_QuestStatus_Event
 
 // @f4 0x1405e6b40
-namespace ns_Find_TESQuest_3 {
+namespace ns_Find_TESQuestEvent_Event_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuest_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESQuestEvent_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -13233,17 +13234,17 @@ int32_t Find_TESQuest_3(BSTPointerArray* array, void* const* key, uint32_t start
     }
     return index;
 }
-}   // namespace ns_Find_TESQuest_3
+}   // namespace ns_Find_TESQuestEvent_Event_ArrayEqualFunctor
 
 // @f4 0x1405e6b90
-namespace ns_Find_TESQuest_4 {
+namespace ns_Find_BSTEventSink_TESQuestEvent_Event {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_TESQuest_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_TESQuestEvent_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -13253,7 +13254,7 @@ int32_t Find_TESQuest_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_TESQuest_4
+}   // namespace ns_Find_BSTEventSink_TESQuestEvent_Event
 
 // @f4 0x1405e6be0
 namespace ns_Find_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias {
@@ -13276,7 +13277,7 @@ int32_t Find_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias(PointerArray* array
 }   // namespace ns_Find_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias
 
 // @f4 0x1405e6c30
-namespace ns_Find_TESQuest_5 {
+namespace ns_Find_BGSScene {
 struct CollectionEntry;
 
 struct EntryArray
@@ -13285,10 +13286,10 @@ struct EntryArray
     size_t capacity;
     uint32_t count;
 
-    uint32_t Find_TESQuest_5(CollectionEntry* const& entry, uint32_t start) const;
+    uint32_t Find_BGSScene(CollectionEntry* const& entry, uint32_t start) const;
 };
 
-uint32_t EntryArray::Find_TESQuest_5(CollectionEntry* const& entry, uint32_t start) const
+uint32_t EntryArray::Find_BGSScene(CollectionEntry* const& entry, uint32_t start) const
 {
     const uint32_t missing = uint32_t(-1);
     uint32_t found = missing;
@@ -13299,7 +13300,7 @@ uint32_t EntryArray::Find_TESQuest_5(CollectionEntry* const& entry, uint32_t sta
     }
     return found;
 }
-}   // namespace ns_Find_TESQuest_5
+}   // namespace ns_Find_BGSScene
 
 // @f4 0x1405e6c80
 namespace ns_Find_BGSScene_BSTArrayHeapAllocator_BGSScene {
@@ -13322,13 +13323,13 @@ int32_t Find_BGSScene_BSTArrayHeapAllocator_BGSScene(PointerArray* array, void* 
 }   // namespace ns_Find_BGSScene_BSTArrayHeapAllocator_BGSScene
 
 // @f4 0x1405e6cd0
-namespace ns_Find_TESQuest_6 {
+namespace ns_Find_TESGlobal {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuest_6(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESGlobal(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -13337,10 +13338,10 @@ int32_t Find_TESQuest_6(BSTPointerArray* array, void* const* key, uint32_t start
     }
     return index;
 }
-}   // namespace ns_Find_TESQuest_6
+}   // namespace ns_Find_TESGlobal
 
 // @f4 0x1405e6d20
-namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_BSTArray_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget {
+namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget {
 struct LookupKey {
     const void* object;
 };
@@ -13352,7 +13353,7 @@ struct PointerArray {
     uint32_t size;
 };
 
-int Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_BSTArray_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget(PointerArray* array, LookupKey* key)
+int Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget(PointerArray* array, LookupKey* key)
 {
     int found = -1;
     for (unsigned int index = 0; index < array->size; ++index)
@@ -13365,17 +13366,17 @@ int Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_BSTArray_TESQuestTa
     }
     return found;
 }
-}   // namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget_BSTArray_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget
+}   // namespace ns_Find_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget
 
 // @f4 0x1405e6d70
-namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget {
+namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget(PointerArray* array, void* const& item)
+int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -13385,16 +13386,16 @@ int32_t Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_BSTArray_TESQue
     }
     return index;
 }
-}   // namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget
+}   // namespace ns_Find_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget
 
 // @f4 0x1405e6dc0
-namespace ns_Find_TESQuest_7 {
+namespace ns_Find_TESTopic {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuest_7(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESTopic(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -13403,7 +13404,7 @@ int32_t Find_TESQuest_7(BSTPointerArray* array, void* const* key, uint32_t start
     }
     return index;
 }
-}   // namespace ns_Find_TESQuest_7
+}   // namespace ns_Find_TESTopic
 
 // @f4 0x1405e6e10
 namespace ns_Find_TESTopic_BSTArrayHeapAllocator_TESTopic {
@@ -13426,7 +13427,7 @@ int32_t Find_TESTopic_BSTArrayHeapAllocator_TESTopic(PointerArray* array, void* 
 }   // namespace ns_Find_TESTopic_BSTArrayHeapAllocator_TESTopic
 
 // @f4 0x1405e6e60
-namespace ns_Find_TESQuest_8 {
+namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_4 {
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
 uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, const uint32_t* key, uint32_t start) {
     uint32_t result = UINT32_MAX;
@@ -13438,10 +13439,10 @@ uint32_t FindDwordKeyAt0Stride4InlineOrHeapFromIndex(const uint32_t* fields, con
     }
     return result;
 }
-}   // namespace ns_Find_TESQuest_8
+}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_4
 
 // @f4 0x1405e6ec0
-namespace ns_Find_TESQuest_9 {
+namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator_4 {
 struct SearchArray
 {
     uint32_t flags;
@@ -13454,7 +13455,7 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_TESQuest_8(SearchArray* object, const uint32_t& target)
+int Find_BSPointerHandle_4(SearchArray* object, const uint32_t& target)
 {
     uint32_t count = object->count;
     int found = -1;
@@ -13470,10 +13471,10 @@ int Find_TESQuest_8(SearchArray* object, const uint32_t& target)
     }
     return found;
 }
-}   // namespace ns_Find_TESQuest_9
+}   // namespace ns_Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator_4
 
 // @f4 0x1405e6f20
-namespace ns_Find_TESQuest_10 {
+namespace ns_Find_BGSInstancedQuestObjective_ArrayEqualFunctor {
 extern "C" bool BGSInstancedQuestObjective_operator_eq(void* self, void* key);
 
 struct Cls {
@@ -13482,7 +13483,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_TESQuest_9(Cls* self, void* key, uint32_t start)
+extern "C" uint32_t Find_BGSInstancedQuestObjective_ArrayEqualFunctor(Cls* self, void* key, uint32_t start)
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -13495,10 +13496,10 @@ extern "C" uint32_t Find_TESQuest_9(Cls* self, void* key, uint32_t start)
     }
     return idx;
 }
-}   // namespace ns_Find_TESQuest_10
+}   // namespace ns_Find_BGSInstancedQuestObjective_ArrayEqualFunctor
 
 // @f4 0x1405e6f90
-namespace ns_Find_TESQuest_11 {
+namespace ns_Find_BGSInstancedQuestObjective_BSTArray {
 struct Elem {
 	uint64_t a;
 	uint64_t b;
@@ -13512,10 +13513,10 @@ struct Array {
 	uint32_t padc;
 	uint32_t size;
 
-	int Find_TESQuest_10(void* key);
+	int Find_BGSInstancedQuestObjective_BSTArray(void* key);
 };
 
-int Array::Find_TESQuest_10(void* key)
+int Array::Find_BGSInstancedQuestObjective_BSTArray(void* key)
 {
 	int found = -1;
 	uint32_t n = size;
@@ -13525,10 +13526,10 @@ int Array::Find_TESQuest_10(void* key)
 	}
 	return found;
 }
-}   // namespace ns_Find_TESQuest_11
+}   // namespace ns_Find_BGSInstancedQuestObjective_BSTArray
 
 // @f4 0x1405e7000
-namespace ns_FindFirstGreaterEqualSorted_TESQuest {
+namespace ns_FindFirstGreaterEqualSorted_BGSQuestObjective {
 // BGSQuestObjective  // src: PDB 1.10.155
 struct QuestObjective
 {
@@ -13590,10 +13591,10 @@ int QuestObjectiveArray::FindFirstGreaterEqual(const QuestObjective* const* valu
 return_low:
     return low;
 }
-}   // namespace ns_FindFirstGreaterEqualSorted_TESQuest
+}   // namespace ns_FindFirstGreaterEqualSorted_BGSQuestObjective
 
 // @f4 0x1405e70a0
-namespace ns_FindFirstGreaterEqualSorted_TESQuest_2 {
+namespace ns_FindFirstGreaterEqualSorted_BGSQuestObjective_lambda_c44eb92c_bool {
 // src: PC_PDB_2019 0x1405e70a0
 // FindFirstGreaterEqualSorted<BGSQuestObjective*, lambda, BSTArrayHeapAllocator, BGSQuestObjective*>
 // (Shared/TESForms/Character/TESQuest.cpp): binary search of a quest's objectives sorted by index; returns the index
@@ -13676,10 +13677,10 @@ unsigned int FindFirstGreaterEqualSorted(const BSTArray<T, Allocator>& arArray, 
 template unsigned int FindFirstGreaterEqualSorted<BGSQuestObjective*, QuestObjectiveIndexCompare, BSTArrayHeapAllocator,
     BGSQuestObjective*>(const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>& arArray,
     BGSQuestObjective* const& arValue, const QuestObjectiveIndexCompare& arFunctor, bool& arbFoundExact);
-}   // namespace ns_FindFirstGreaterEqualSorted_TESQuest_2
+}   // namespace ns_FindFirstGreaterEqualSorted_BGSQuestObjective_lambda_c44eb92c_bool
 
 // @f4 0x1405e7280
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache {
+namespace ns_BSTArray_ForEach_SharedConditionCache {
 class MemoryManager {
 public:
     void Deallocate(void* memory, bool aligned);
@@ -13776,11 +13777,11 @@ BSContainer::ForEachResult BSTArray<SharedConditionCache*, BSTArrayHeapAllocator
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_SharedConditionCache
+}   // namespace ns_BSTArray_ForEach_SharedConditionCache
 
 // @f4 0x1405e7380
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestInstanceText {
-// BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestInstanceText: destroys every item an array points to with BGSQuestInstanceText_dtor and returns its memory to the heap;
+namespace ns_BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter {
+// BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter: destroys every item an array points to with BGSQuestInstanceText_dtor and returns its memory to the heap;
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
@@ -13810,7 +13811,7 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestInstanceText(ItemArray* items)
+uint32_t BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter(ItemArray* items)
 {
     for (Item* item : *items)
     {
@@ -13822,10 +13823,10 @@ uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestInstanceText(I
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestInstanceText
+}   // namespace ns_BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter
 
 // @f4 0x1405e7410
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestObjective {
+namespace ns_BSTArray_ForEach_BGSQuestObjective {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -13858,7 +13859,7 @@ struct List
     Element_BGSQuestObjective_dtor** end() { return size == 0 ? 0 : data + size; }
 };
 
-int BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestObjective(List* list)
+int BSTArray_ForEach_BGSQuestObjective(List* list)
 {
     Element_BGSQuestObjective_dtor** it = list->begin();
     Element_BGSQuestObjective_dtor** last = list->end();
@@ -13870,11 +13871,11 @@ int BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestObjective(List* lis
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_BGSQuestObjective
+}   // namespace ns_BSTArray_ForEach_BGSQuestObjective
 
 // @f4 0x1405e74a0
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStage {
-// BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStage: destroys every item an array points to with TESQuestStage_dtor and returns its memory to the heap;
+namespace ns_BSTArray_ForEach_TESQuestStage {
+// BSTArray_ForEach_TESQuestStage: destroys every item an array points to with TESQuestStage_dtor and returns its memory to the heap;
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
@@ -13904,7 +13905,7 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStage(ItemArray* items)
+uint32_t BSTArray_ForEach_TESQuestStage(ItemArray* items)
 {
     for (Item* item : *items)
     {
@@ -13916,7 +13917,7 @@ uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStage(ItemArra
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStage
+}   // namespace ns_BSTArray_ForEach_TESQuestStage
 
 // @f4 0x1405e7530
 namespace ns_BSTArray_ForEach_ActorDialogueChecker {
@@ -14104,7 +14105,7 @@ public:
     unsigned int uiFlags;     // +0x1c
 };
 
-struct FindForceIntoFunc_1405e76a0
+struct LocalFindForceIntoFunc
 {
     bool bFound;
     unsigned int uiAliasID;
@@ -14121,7 +14122,7 @@ struct AliasArray
     BGSBaseAlias* const* begin() const { return uiSize == 0 ? NULL : pData; }
     BGSBaseAlias* const* end() const { return uiSize == 0 ? NULL : pData + uiSize; }
 
-    BSContainer::ForEachResult BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc(FindForceIntoFunc_1405e76a0& functor); // ForEach<FindForceIntoFunc>
+    BSContainer::ForEachResult BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc(LocalFindForceIntoFunc& functor); // ForEach<FindForceIntoFunc>
 };
 
 struct Quest
@@ -14130,12 +14131,12 @@ struct Quest
     AliasArray kAliases; // +0x70
 };
 
-struct SetForcedIntoFunc_1405e76a0
+struct LocalSetForcedIntoFunc
 {
     Quest* pQuest;
     BSContainer::ForEachResult operator()(BGSBaseAlias* apAlias)
     {
-        FindForceIntoFunc_1405e76a0 kFind = { false, apAlias->uiAliasID };
+        LocalFindForceIntoFunc kFind = { false, apAlias->uiAliasID };
         pQuest->kAliases.BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc(kFind);
         if (kFind.bFound)
             apAlias->uiFlags |= 0x800;
@@ -14156,10 +14157,10 @@ struct AliasArrayOwner : AliasArray
     };
     iterator begin() { iterator r; r.p = uiSize == 0 ? 0 : pData; return r; }
     BGSBaseAlias** end() { return uiSize == 0 ? 0 : pData + uiSize; }
-    BSContainer::ForEachResult BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFunc(SetForcedIntoFunc_1405e76a0& functor);
+    BSContainer::ForEachResult BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFunc(LocalSetForcedIntoFunc& functor);
 };
 
-BSContainer::ForEachResult AliasArrayOwner::BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFunc(SetForcedIntoFunc_1405e76a0& functor)
+BSContainer::ForEachResult AliasArrayOwner::BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_SetForcedIntoFunc(LocalSetForcedIntoFunc& functor)
 {
     iterator it = begin();
     BGSBaseAlias** itEnd = end();
@@ -14217,11 +14218,11 @@ struct TESTopicInfo
 };
 
 // BGSSaveLoadGame::LoadForm
-bool BGSSaveLoadGame_LoadForm_TESForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
+bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
-struct TESTopic_1405e77c0
+struct LocalTESTopic
 {
     char pad00[0x50];
     TESTopicInfo** ppTopicInfos;     // 0x50
@@ -14243,11 +14244,11 @@ struct ReloadInfosLambda
     // reloads one info and clears its changed flag; always asks to continue
     static ForEachResult Reload(TESTopicInfo* pInfo)
     {
-        BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, pInfo);
+        BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
         return kContinue;
     }
-    ForEachResult operator()(TESTopic_1405e77c0* apTopic) const
+    ForEachResult operator()(LocalTESTopic* apTopic) const
     {
         ForEachResult e = kContinue;
         for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
@@ -14264,13 +14265,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     struct iterator
     {
-        TESTopic_1405e77c0** p;
-        TESTopic_1405e77c0*& operator*() const { return *p; }
+        LocalTESTopic** p;
+        LocalTESTopic*& operator*() const { return *p; }
         iterator& operator++() { ++p; return *this; }
-        bool operator!=(TESTopic_1405e77c0** o) const { return p != o; }
+        bool operator!=(LocalTESTopic** o) const { return p != o; }
     };
-    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data); return r; }
-    TESTopic_1405e77c0** end() { return size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data) + size; }
+    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<LocalTESTopic**>(data); return r; }
+    LocalTESTopic** end() { return size == 0 ? 0 : static_cast<LocalTESTopic**>(data) + size; }
 
     ForEachResult BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0(ReloadInfosLambda& arFunctor);
 };
@@ -14279,7 +14280,7 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 {
     ForEachResult eResult = kContinue;
     iterator it = begin();
-    TESTopic_1405e77c0** itEnd = end();
+    LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         eResult = arFunctor(*it);
@@ -14300,10 +14301,10 @@ struct FlaggedItem5e7940
 	uint32_t  m_flags;  // 10
 };
 
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 
-// Hands one element to the manager held in pSaveLoadGame_2.
-void BGSSaveLoadGame_LoadForm_TESForm(void* a_manager, FlaggedItem5e7940* a_item);
+// Hands one element to the manager held in pSaveLoadGame.
+void BGSSaveLoadGame_LoadForm(void* a_manager, FlaggedItem5e7940* a_item);
 
 // An array of element pointers (data +0, capacity +8, count +0x10).
 struct FlaggedList5e7940
@@ -14336,7 +14337,7 @@ struct FlaggedList5e7940
 int FlaggedList5e7940::BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_47d8dd0d()
 {
 	for (FlaggedItem5e7940* item : *this) {
-		BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, item);
+		BGSSaveLoadGame_LoadForm(pSaveLoadGame, item);
 		item->m_flags &= ~0x200000u;
 	}
 	return 1;
@@ -14429,7 +14430,7 @@ int EntryArray::BSTArray_ForEach_lambda_4914e3c5(FindVisitor& visitor)
 namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259 {
 extern "C" void BGSSaveLoadGame_UnloadForm(void* object, void* element, uint32_t flags);
 
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 
 class ItemArray
 {
@@ -14444,7 +14445,7 @@ uint32_t BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259(ItemArr
     void** current = array->count == 0 ? 0 : array->items;
     void** end = array->count == 0 ? 0 : array->items + array->count;
     for (; current != end; ++current)
-        BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, *current, 0);
+        BGSSaveLoadGame_UnloadForm(pSaveLoadGame, *current, 0);
     return 1;
 }
 }   // namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259
@@ -14459,10 +14460,10 @@ struct FlaggedItem5e7ad0
 	uint32_t  m_flags;  // 10
 };
 
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 
-// Hands one element to the manager held in pSaveLoadGame_2.
-void BGSSaveLoadGame_LoadForm_TESForm(void* a_manager, FlaggedItem5e7ad0* a_item);
+// Hands one element to the manager held in pSaveLoadGame.
+void BGSSaveLoadGame_LoadForm(void* a_manager, FlaggedItem5e7ad0* a_item);
 
 // An array of element pointers (data +0, capacity +8, count +0x10).
 struct FlaggedList5e7ad0
@@ -14495,7 +14496,7 @@ struct FlaggedList5e7ad0
 int FlaggedList5e7ad0::BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_64fa20a5()
 {
 	for (FlaggedItem5e7ad0* item : *this) {
-		BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, item);
+		BGSSaveLoadGame_LoadForm(pSaveLoadGame, item);
 		item->m_flags &= ~0x200000u;
 	}
 	return 1;
@@ -14518,11 +14519,11 @@ struct TESTopicInfo
 };
 
 // BGSSaveLoadGame::LoadForm
-bool BGSSaveLoadGame_LoadForm_TESForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
+bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
-struct TESTopic_1405e77c0
+struct LocalTESTopic
 {
     char pad00[0x50];
     TESTopicInfo** ppTopicInfos;     // 0x50
@@ -14544,11 +14545,11 @@ struct ReloadInfosLambda
     // reloads one info and clears its changed flag; always asks to continue
     static ForEachResult Reload(TESTopicInfo* pInfo)
     {
-        BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, pInfo);
+        BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
         return kContinue;
     }
-    ForEachResult operator()(TESTopic_1405e77c0* apTopic) const
+    ForEachResult operator()(LocalTESTopic* apTopic) const
     {
         ForEachResult e = kContinue;
         for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
@@ -14565,13 +14566,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     struct iterator
     {
-        TESTopic_1405e77c0** p;
-        TESTopic_1405e77c0*& operator*() const { return *p; }
+        LocalTESTopic** p;
+        LocalTESTopic*& operator*() const { return *p; }
         iterator& operator++() { ++p; return *this; }
-        bool operator!=(TESTopic_1405e77c0** o) const { return p != o; }
+        bool operator!=(LocalTESTopic** o) const { return p != o; }
     };
-    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data); return r; }
-    TESTopic_1405e77c0** end() { return size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data) + size; }
+    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<LocalTESTopic**>(data); return r; }
+    LocalTESTopic** end() { return size == 0 ? 0 : static_cast<LocalTESTopic**>(data) + size; }
 
     ForEachResult BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0(ReloadInfosLambda& arFunctor);
 };
@@ -14580,7 +14581,7 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 {
     ForEachResult eResult = kContinue;
     iterator it = begin();
-    TESTopic_1405e77c0** itEnd = end();
+    LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         eResult = arFunctor(*it);
@@ -14593,7 +14594,7 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 
 // @f4 0x1405e7c00
 namespace ns_BSTArray_ForEach_lambda_7f5663dd {
-// BSTArray_ForEach_lambda_7f5663dd: hands each 32-bit value of a small array to lambda_7f5663dd_operator_call with the visitor, in order, and stops at
+// BSTArray_ForEach_lambda_7f5663dd: hands each 32-bit value of a small array to TESQuest_lambda_7f5663dd_operator_call with the visitor, in order, and stops at
 // the first answer other than 1 (go on), returning it; returns 1 when all are visited. The array keeps up to two
 // values in place (the local flag in the top bit of its capacity) and more on the heap. The array uses include/
 // BSTArray.h for its size; the allocator follows CommonLibF4's BSTSmallArrayHeapAllocator (BSTArray.h) and is a private
@@ -14601,7 +14602,7 @@ namespace ns_BSTArray_ForEach_lambda_7f5663dd {
 
 class IdVisitor;
 
-uint32_t lambda_7f5663dd_operator_call(IdVisitor& visitor, const uint32_t& id);
+uint32_t TESQuest_lambda_7f5663dd_operator_call(IdVisitor& visitor, const uint32_t& id);
 
 // src: CommonLibF4 BSTArray.h (BSTSmallArrayHeapAllocator)
 class BSTSmallArrayHeapAllocator
@@ -14635,7 +14636,7 @@ uint32_t SmallIdArray::BSTArray_ForEach_lambda_7f5663dd(IdVisitor& visitor)
     uint32_t result = 1;
     for (uint32_t id : *this)
     {
-        result = lambda_7f5663dd_operator_call(visitor, id);
+        result = TESQuest_lambda_7f5663dd_operator_call(visitor, id);
         if (result != 1)
             break;
     }
@@ -14944,7 +14945,7 @@ struct Visitor
     Filter* filter;   // 0x10
 };
 
-bool TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(SpecialRefData* data, uint8_t a, uint8_t b, uint8_t c, uint8_t d);
+bool TESQuest_CanRefBeAlias_SpecialRefData(SpecialRefData* data, uint8_t a, uint8_t b, uint8_t c, uint8_t d);
 
 struct ElemArray
 {
@@ -14967,7 +14968,7 @@ int BSTArray_ForEach_lambda_2b5bf754(ElemArray* list, Visitor* v)
         v->current->value = it->value;
         Filter* f = v->filter;
         SpecialRefData* cur = v->current;
-        if (cur->key == f->key && TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(cur, f->b0, f->b1, f->b2, f->b3))
+        if (cur->key == f->key && TESQuest_CanRefBeAlias_SpecialRefData(cur, f->b0, f->b1, f->b2, f->b3))
             f->array->Add(*cur);
         *v->result = 1;
         result = *v->result;
@@ -15123,7 +15124,7 @@ struct Object6
 };
 
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
-void* lambda_eee2d8e3_operator_call(void*, int);
+void* TESQuest_lambda_eee2d8e3_operator_call(void*, int);
 
 int BSTArray_ForEach_lambda_efb4f767(Object* apArg1, Object4* apArg2)
 {
@@ -15177,7 +15178,7 @@ int BSTArray_ForEach_lambda_efb4f767(Object* apArg1, Object4* apArg2)
             if (tmp != 0)
             {
                 Object5* value9 = (Object5*)tmp;
-                lambda_eee2d8e3_operator_call(apArg2->m0, tmp->m14);
+                TESQuest_lambda_eee2d8e3_operator_call(apArg2->m0, tmp->m14);
                 Object6* sub = (Object6*)&value9->m20;
                 long result3 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
                 if (((result3 - 1) & 0x3ff) == 0)
@@ -15215,7 +15216,7 @@ struct Group {
     uint32_t count;
 };
 
-extern Context* BSTSingletonSDMBase_pinstanceS_26;
+extern Context* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void BGSScene_StartOrEndScene(Item* item);
 
@@ -15232,7 +15233,7 @@ int BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_f52152e5(Group* self)
     for (; it != end; ++it) {
         Item* item = *it;
         if (item && (item->flags & 1)) {
-            Context* ctx = BSTSingletonSDMBase_pinstanceS_26;
+            Context* ctx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (ctx->count <= 0 || ((uint8_t)(item->value >> 8) & 1)) {
                 BGSScene_StartOrEndScene(item);
             }
@@ -15258,11 +15259,11 @@ struct TESTopicInfo
 };
 
 // BGSSaveLoadGame::LoadForm
-bool BGSSaveLoadGame_LoadForm_TESForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
+bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
-struct TESTopic_1405e77c0
+struct LocalTESTopic
 {
     char pad00[0x50];
     TESTopicInfo** ppTopicInfos;     // 0x50
@@ -15284,11 +15285,11 @@ struct ReloadInfosLambda
     // reloads one info and clears its changed flag; always asks to continue
     static ForEachResult Reload(TESTopicInfo* pInfo)
     {
-        BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, pInfo);
+        BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
         return kContinue;
     }
-    ForEachResult operator()(TESTopic_1405e77c0* apTopic) const
+    ForEachResult operator()(LocalTESTopic* apTopic) const
     {
         ForEachResult e = kContinue;
         for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
@@ -15305,13 +15306,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     struct iterator
     {
-        TESTopic_1405e77c0** p;
-        TESTopic_1405e77c0*& operator*() const { return *p; }
+        LocalTESTopic** p;
+        LocalTESTopic*& operator*() const { return *p; }
         iterator& operator++() { ++p; return *this; }
-        bool operator!=(TESTopic_1405e77c0** o) const { return p != o; }
+        bool operator!=(LocalTESTopic** o) const { return p != o; }
     };
-    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data); return r; }
-    TESTopic_1405e77c0** end() { return size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data) + size; }
+    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<LocalTESTopic**>(data); return r; }
+    LocalTESTopic** end() { return size == 0 ? 0 : static_cast<LocalTESTopic**>(data) + size; }
 
     ForEachResult BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026(ReloadInfosLambda& arFunctor);
 };
@@ -15320,7 +15321,7 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 {
     ForEachResult eResult = kContinue;
     iterator it = begin();
-    TESTopic_1405e77c0** itEnd = end();
+    LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         eResult = arFunctor(*it);
@@ -15371,7 +15372,7 @@ public:
     void* unk40;          // 0x40
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct Releaser
 {
@@ -15379,7 +15380,7 @@ struct Releaser
     {
         if (pTopic)
         {
-            BSTSingletonSDMBase_pinstanceS_17->ReleaseForm(pTopic);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->ReleaseForm(pTopic);
             pTopic->unk40 = 0;
             delete pTopic;
         }
@@ -15427,11 +15428,11 @@ struct TESTopicInfo
 };
 
 // BGSSaveLoadGame::LoadForm
-bool BGSSaveLoadGame_LoadForm_TESForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
+bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* apSaveLoad, TESTopicInfo* apForm);
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
-struct TESTopic_1405e77c0
+struct LocalTESTopic
 {
     char pad00[0x50];
     TESTopicInfo** ppTopicInfos;     // 0x50
@@ -15453,11 +15454,11 @@ struct ReloadInfosLambda
     // reloads one info and clears its changed flag; always asks to continue
     static ForEachResult Reload(TESTopicInfo* pInfo)
     {
-        BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, pInfo);
+        BGSSaveLoadGame_LoadForm(pSaveLoadGame, pInfo);
         pInfo->iFormFlags &= 0xffdfffff;
         return kContinue;
     }
-    ForEachResult operator()(TESTopic_1405e77c0* apTopic) const
+    ForEachResult operator()(LocalTESTopic* apTopic) const
     {
         ForEachResult e = kContinue;
         for (uint32_t i = 0; e == kContinue && i < apTopic->uiInfoCount; ++i)
@@ -15474,13 +15475,13 @@ struct TopicArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     struct iterator
     {
-        TESTopic_1405e77c0** p;
-        TESTopic_1405e77c0*& operator*() const { return *p; }
+        LocalTESTopic** p;
+        LocalTESTopic*& operator*() const { return *p; }
         iterator& operator++() { ++p; return *this; }
-        bool operator!=(TESTopic_1405e77c0** o) const { return p != o; }
+        bool operator!=(LocalTESTopic** o) const { return p != o; }
     };
-    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data); return r; }
-    TESTopic_1405e77c0** end() { return size == 0 ? 0 : static_cast<TESTopic_1405e77c0**>(data) + size; }
+    iterator begin() { iterator r; r.p = size == 0 ? 0 : static_cast<LocalTESTopic**>(data); return r; }
+    LocalTESTopic** end() { return size == 0 ? 0 : static_cast<LocalTESTopic**>(data) + size; }
 
     ForEachResult BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2(ReloadInfosLambda& arFunctor);
 };
@@ -15489,7 +15490,7 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 {
     ForEachResult eResult = kContinue;
     iterator it = begin();
-    TESTopic_1405e77c0** itEnd = end();
+    LocalTESTopic** itEnd = end();
     for (; it != itEnd; ++it)
     {
         eResult = arFunctor(*it);
@@ -15501,11 +15502,11 @@ ForEachResult TopicArray::BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda
 }   // namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2
 
 // @f4 0x1405e8670
-namespace ns_BSTArray_ForEach_TESQuest_2 {
+namespace ns_BSTArray_ForEach_TESObjectREFR_CheckRefAgainstConditionsFunc {
 struct Item;
 struct Context;
 
-uint32_t CheckRefAgainstConditionsFunc_operator_call_TESObjectREFR(Context* context, Item* item);
+uint32_t CheckRefAgainstConditionsFunc_operator_call_TESQuest(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -15517,36 +15518,36 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_TESQuest_2(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_TESObjectREFR_CheckRefAgainstConditionsFunc(ItemArray* items, Context* context)
 {
     Item** it = items->begin();
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = CheckRefAgainstConditionsFunc_operator_call_TESObjectREFR(context, *it);
+        result = CheckRefAgainstConditionsFunc_operator_call_TESQuest(context, *it);
         if (result != 1)
             break;
         ++it;
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_TESQuest_2
+}   // namespace ns_BSTArray_ForEach_TESObjectREFR_CheckRefAgainstConditionsFunc
 
 // @f4 0x1405e86e0
-namespace ns_BSTArray_ForEach_TESQuest_ClearAllSaidOnceInfosFunctor {
+namespace ns_BSTArray_ForEach_ClearAllSaidOnceInfosFunctor {
 extern "C" void TESTopic_ClearSaidOnceInfos(void* item);
 
 class ItemArray
 {
 public:
-    uint32_t BSTArray_ForEach_TESQuest_ClearAllSaidOnceInfosFunctor();
+    uint32_t BSTArray_ForEach_ClearAllSaidOnceInfosFunctor();
 
     void** items;
     uint8_t unknown010[0x8];
     uint32_t count;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_TESQuest_ClearAllSaidOnceInfosFunctor()
+uint32_t ItemArray::BSTArray_ForEach_ClearAllSaidOnceInfosFunctor()
 {
     void** begin = count == 0 ? 0 : items;
     void** end = count == 0 ? 0 : items + count;
@@ -15554,10 +15555,10 @@ uint32_t ItemArray::BSTArray_ForEach_TESQuest_ClearAllSaidOnceInfosFunctor()
         TESTopic_ClearSaidOnceInfos(*element);
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_TESQuest_ClearAllSaidOnceInfosFunctor
+}   // namespace ns_BSTArray_ForEach_ClearAllSaidOnceInfosFunctor
 
 // @f4 0x1405e8740
-namespace ns_BSTArray_ForEach_TESQuest_CompleteREFSceneActionFunctor {
+namespace ns_BSTArray_ForEach_CompleteREFSceneActionFunctor {
 struct ListedItem
 {
     uint8_t unk00[0x28];
@@ -15589,10 +15590,10 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
         return last;
     }
 
-    int BSTArray_ForEach_TESQuest_CompleteREFSceneActionFunctor(const ItemVisitor& visitor);
+    int BSTArray_ForEach_CompleteREFSceneActionFunctor(const ItemVisitor& visitor);
 };
 
-int ItemArray::BSTArray_ForEach_TESQuest_CompleteREFSceneActionFunctor(const ItemVisitor& visitor)
+int ItemArray::BSTArray_ForEach_CompleteREFSceneActionFunctor(const ItemVisitor& visitor)
 {
     for (ListedItem* item : *this)
     {
@@ -15601,10 +15602,10 @@ int ItemArray::BSTArray_ForEach_TESQuest_CompleteREFSceneActionFunctor(const Ite
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_TESQuest_CompleteREFSceneActionFunctor
+}   // namespace ns_BSTArray_ForEach_CompleteREFSceneActionFunctor
 
 // @f4 0x1405e87b0
-namespace ns_BSTArray_ForEach_TESQuest_ContainsDialogueOfSubtypeFunctor {
+namespace ns_BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor {
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
@@ -15676,7 +15677,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 }
 
 template BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::ForEach(TESQuest::ContainsDialogueOfSubtypeFunctor&);
-}   // namespace ns_BSTArray_ForEach_TESQuest_ContainsDialogueOfSubtypeFunctor
+}   // namespace ns_BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor
 
 // @f4 0x1405e8820
 namespace ns_BSTArray_ForEach_ContainsKeywordDialogueFunctor {
@@ -15766,7 +15767,7 @@ ForEachResult TESTopicArray::BSTArray_ForEach_ContainsKeywordDialogueFunctor(Con
 }   // namespace ns_BSTArray_ForEach_ContainsKeywordDialogueFunctor
 
 // @f4 0x1405e88a0
-namespace ns_BSTArray_ForEach_TESQuest_GetAllMatchingInfosFunctor {
+namespace ns_BSTArray_ForEach_GetAllMatchingInfosFunctor {
 struct Item;
 struct Context;
 
@@ -15782,7 +15783,7 @@ struct ItemArray {
 };
 
 // Calls a function on each element until one returns something other than 1.
-uint32_t BSTArray_ForEach_TESQuest_GetAllMatchingInfosFunctor(ItemArray* items, Context* context)
+uint32_t BSTArray_ForEach_GetAllMatchingInfosFunctor(ItemArray* items, Context* context)
 {
     Item** it = items->begin();
     Item** end = items->end();
@@ -15795,10 +15796,10 @@ uint32_t BSTArray_ForEach_TESQuest_GetAllMatchingInfosFunctor(ItemArray* items, 
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_TESQuest_GetAllMatchingInfosFunctor
+}   // namespace ns_BSTArray_ForEach_GetAllMatchingInfosFunctor
 
 // @f4 0x1405e8990
-namespace ns_BSTArray_ForEach_TESQuest_OnStartUpShutDownFunctor {
+namespace ns_BSTArray_ForEach_OnStartUpShutDownFunctor {
 struct Item {
     uint8_t pad[0xb8];
     uint8_t flags;
@@ -15827,7 +15828,7 @@ struct List {
 
 void BGSScene_SetSceneActive(Item* item, uint8_t flag);
 
-int BSTArray_ForEach_TESQuest_OnStartUpShutDownFunctor(List* list, const uint8_t* flag)
+int BSTArray_ForEach_OnStartUpShutDownFunctor(List* list, const uint8_t* flag)
 {
     Item** it = list->begin();
     Item** last = list->end();
@@ -15841,10 +15842,10 @@ int BSTArray_ForEach_TESQuest_OnStartUpShutDownFunctor(List* list, const uint8_t
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_TESQuest_OnStartUpShutDownFunctor
+}   // namespace ns_BSTArray_ForEach_OnStartUpShutDownFunctor
 
 // @f4 0x1405e8a00
-namespace ns_BSTArray_ForEach_TESQuest_ResetAllSpeechChallengesFunctor {
+namespace ns_BSTArray_ForEach_ResetAllSpeechChallengesFunctor {
 struct Node {
     uint8_t unk00[0xb0];
     Node* parent;    // +0xb0
@@ -15875,20 +15876,20 @@ struct NodeArray : BSTArrayHeapAllocator, BSTArrayBase {
         return last;
     }
 
-    int BSTArray_ForEach_TESQuest_ResetAllSpeechChallengesFunctor();
+    int BSTArray_ForEach_ResetAllSpeechChallengesFunctor();
 };
 
-int NodeArray::BSTArray_ForEach_TESQuest_ResetAllSpeechChallengesFunctor() {
+int NodeArray::BSTArray_ForEach_ResetAllSpeechChallengesFunctor() {
     for (Node* node : *this) {
         if (node && node->IsFlagSet())
             node->BGSScene_ResetSpeechChallengeInfos();
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_TESQuest_ResetAllSpeechChallengesFunctor
+}   // namespace ns_BSTArray_ForEach_ResetAllSpeechChallengesFunctor
 
 // @f4 0x1405e8a80
-namespace ns_BSTArray_ForEach_TESQuest_RestartSceneActionsOnForcedAliasRefFunctor {
+namespace ns_BSTArray_ForEach_RestartSceneActionsOnForcedAliasRefFunctor {
 namespace BSContainer
 {
     enum ForEachResult : int
@@ -15951,10 +15952,10 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(Functor& functor)
 template BSContainer::ForEachResult
 BSTArray<BGSScene*, BSTArrayHeapAllocator>::ForEach<TESQuest::RestartSceneActionsOnForcedAliasRefFunctor>(
     TESQuest::RestartSceneActionsOnForcedAliasRefFunctor& functor);
-}   // namespace ns_BSTArray_ForEach_TESQuest_RestartSceneActionsOnForcedAliasRefFunctor
+}   // namespace ns_BSTArray_ForEach_RestartSceneActionsOnForcedAliasRefFunctor
 
 // @f4 0x1405e8af0
-namespace ns_BSTArray_ForEach_TESQuest_RunActiveSceneFunctor {
+namespace ns_BSTArray_ForEach_RunActiveSceneFunctor {
 namespace BSContainer {
     enum ForEachResult {
         Stop,
@@ -16000,7 +16001,7 @@ public:
     unsigned int uiMenuModeCounter;
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;   // UI::pinstanceS
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;   // UI::pinstanceS
 
 namespace TESAudio {
     bool QRadioCategoryPaused();
@@ -16032,7 +16033,7 @@ public:
         BSContainer::ForEachResult operator()(BGSScene* apScene)
         {
             if (apScene && apScene->IsActive()) {
-                if (!BSTSingletonSDMBase_pinstanceS_26->GameIsPaused() ||
+                if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GameIsPaused() ||
                     (apScene->RunsInMenuMode() && !TESAudio::QRadioCategoryPaused())) {
                     apScene->RunScene();
                 }
@@ -16062,7 +16063,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 }
 
 template BSContainer::ForEachResult BSTArray<BGSScene*, BSTArrayHeapAllocator>::ForEach(TESQuest::RunActiveSceneFunctor&);
-}   // namespace ns_BSTArray_ForEach_TESQuest_RunActiveSceneFunctor
+}   // namespace ns_BSTArray_ForEach_RunActiveSceneFunctor
 
 // @f4 0x1405e8be0
 namespace ns_TESQuest_ForEachAliasedRef_lambda_2c176e51 {
@@ -16437,7 +16438,7 @@ struct UnkOwner
 
 struct UnkVisitor;
 
-BSContainer::ForEachResult lambda_aef0cb91_operator_call(UnkVisitor* visitor, uint32_t id, uint32_t* handle);
+BSContainer::ForEachResult TESQuest_lambda_aef0cb91_operator_call(UnkVisitor* visitor, uint32_t id, uint32_t* handle);
 
 void TESQuest_ForEachAliasedRef_lambda_aef0cb91(UnkOwner* owner, UnkVisitor* visitor)
 {
@@ -16447,7 +16448,7 @@ void TESQuest_ForEachAliasedRef_lambda_aef0cb91(UnkOwner* owner, UnkVisitor* vis
         BSTSmallArray<uint32_t, 2>& handles = static_cast<BSTSmallArray<uint32_t, 2>*>(owner->handleLists.data)[i];
         for (uint32_t j = 0; j < handles.size && result == BSContainer::kContinue; ++j) {
             uint32_t handle = handles[j];
-            result = lambda_aef0cb91_operator_call(visitor, id, &handle);
+            result = TESQuest_lambda_aef0cb91_operator_call(visitor, id, &handle);
         }
     }
 }
@@ -16628,7 +16629,7 @@ template void TESQuest::ForEachAliasedRef<lambda_cd9b20f196e5f2c63879ee1fb0f985d
 }   // namespace ns_TESQuest_ForEachAliasedRef_lambda_cd9b20f1
 
 // @f4 0x1405e9070
-namespace ns_GridCellArray_ForEachAttachedCell_TESQuest {
+namespace ns_GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc {
 struct GridEntry
 {
     void* vtable_00;
@@ -16653,7 +16654,7 @@ struct Grid
 GridEntry** GridCellArray_Get(Grid* grid, unsigned int x, unsigned int y);
 int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(GridEntry* entry, void* target);
 
-int GridCellArray_ForEachAttachedCell_TESQuest(Grid* grid, void** target, GridEntry* only)
+int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(Grid* grid, void** target, GridEntry* only)
 {
     int ok = 1;
     for (unsigned int x = 0; x < grid->size_10 && ok == 1; ++x)
@@ -16675,7 +16676,7 @@ int GridCellArray_ForEachAttachedCell_TESQuest(Grid* grid, void** target, GridEn
     }
     return ok;
 }
-}   // namespace ns_GridCellArray_ForEachAttachedCell_TESQuest
+}   // namespace ns_GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc
 
 // @f4 0x1405e9120
 namespace ns_TESDataHandler_ForEachCompiledFileInLoadOrder_lambda_f9d9086a {
@@ -16720,10 +16721,10 @@ struct QuestChildLoadFunctor {
     BSScrapArray<TESForm*>* forms;
 };
 
-extern "C" int lambda_f9d9086a_operator_call(QuestChildLoadFunctor* apFunctor, TESFile* apFile);
+extern "C" int TESQuest_lambda_f9d9086a_operator_call(QuestChildLoadFunctor* apFunctor, TESFile* apFile);
 
 // Iterate compiled files in TESDataHandler, loading quest child data for each non-active compiled file,
-// then dispatch the active file through lambda_f9d9086a_operator_call if present.
+// then dispatch the active file through TESQuest_lambda_f9d9086a_operator_call if present.
 // src: reasoned name
 int LoadQuestChildDataFromCompiledFiles(TESDataHandler* apDataHandler, QuestChildLoadFunctor* apFunctor)
 {
@@ -16747,7 +16748,7 @@ int LoadQuestChildDataFromCompiledFiles(TESDataHandler* apDataHandler, QuestChil
 
     if (apDataHandler->activeFile)
     {
-        iResult = lambda_f9d9086a_operator_call(apFunctor, apDataHandler->activeFile);
+        iResult = TESQuest_lambda_f9d9086a_operator_call(apFunctor, apDataHandler->activeFile);
     }
     return iResult;
 }
@@ -16781,7 +16782,7 @@ struct RefArray : BSTArrayHeapAllocator, BSTArrayBase {
     return BSTArrayIterator<TESObjectREFR *>(*this, size);
   }
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 struct PersistentRefMap {
   struct Entry {
     unsigned key;
@@ -16795,7 +16796,7 @@ struct PersistentRefMap {
   Entry *entries;
   bool Get(unsigned key, RefArray *&out) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, key, 0);
     Entry *found = 0;
     if (entries) {
       Entry *slot = entries + (size_t(hash) & (capacity - 1));
@@ -16821,7 +16822,7 @@ enum ForEachResult { Stop, Continue };
 namespace {
 class CheckRefAgainstConditionsFunc {
 public:
-  BSContainer::ForEachResult CheckRefAgainstConditionsFunc_operator_call_TESObjectREFR(TESObjectREFR *);
+  BSContainer::ForEachResult CheckRefAgainstConditionsFunc_operator_call_TESQuest(TESObjectREFR *);
 };
 } // namespace
 class TESWorldSpace {
@@ -16862,7 +16863,7 @@ TESWorldSpace::ForEachFixedPersistentRef(CheckRefAgainstConditionsFunc &aFunc,
         auto end = refs->end();
         if (it != end) {
           do {
-            result = aFunc.CheckRefAgainstConditionsFunc_operator_call_TESObjectREFR(*it);
+            result = aFunc.CheckRefAgainstConditionsFunc_operator_call_TESQuest(*it);
             if (result != Continue)
               goto nextCell;
           } while (++it != end);
@@ -16878,7 +16879,7 @@ TESWorldSpace::ForEachFixedPersistentRef(CheckRefAgainstConditionsFunc &aFunc,
 }   // namespace ns_TESWorldSpace_ForEachFixedPersistentRef_CheckRefAgainstConditionsFunc
 
 // @f4 0x1405e9440
-namespace ns_TESDataHandler_ForEachFormOfType_TESQuest {
+namespace ns_TESDataHandler_ForEachFormOfType_ForEachWorldSpaceFunctor {
 namespace BSContainer {enum ForEachResult { Stop,Continue };}
 enum ENUM_FORM_ID { FORM_NONE=0 };
 namespace {class CheckRefAgainstConditionsFunc;}
@@ -16954,7 +16955,7 @@ template<>void TESDataHandler::ForEachFormOfType<ForEachWorldSpaceFunctor<CheckR
   if(*it && arFunc(*it)==BSContainer::Stop)break;
  }
 }
-}   // namespace ns_TESDataHandler_ForEachFormOfType_TESQuest
+}   // namespace ns_TESDataHandler_ForEachFormOfType_ForEachWorldSpaceFunctor
 
 // @f4 0x1405e9500
 namespace ns_TESDataHandler_ForEachFormOfType_CheckUnloadedRefsFunctor {
@@ -17137,7 +17138,7 @@ public:
 };
 
 // The story manager.  src: reasoned
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 // _lambda_2c04837f51d7f4466d1e8aeddc1a2de5_: frees the child data of the quests that are not running (its type has no
 // name in C++).
@@ -17145,7 +17146,7 @@ struct FreeQuestData2c04837f {
     BSContainer::ForEachResult operator()(TESForm* form)
     {
         TESQuest* quest = static_cast<TESQuest*>(form);
-        if (quest->IsFlag8000() && (quest->IsFlag4000() || !BSTSingletonSDMBase_pinstanceS_19->GetIsQuestStarted(quest))) {
+        if (quest->IsFlag8000() && (quest->IsFlag4000() || !BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetIsQuestStarted(quest))) {
             quest->FreeAllChildData(false);
         }
         return BSContainer::kContinue;
@@ -17188,12 +17189,12 @@ struct ListOwner {
     PointerArray lists[1];
 };
 
-int lambda_9b9616e6_operator_call(void* context, void* item);
+int TESQuest_lambda_9b9616e6_operator_call(void* context, void* item);
 
 void TESDataHandler_ForEachFormOfType_lambda_9b9616e6(ListOwner* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
-        if (item != nullptr && lambda_9b9616e6_operator_call(context, item) == 0) {
+        if (item != nullptr && TESQuest_lambda_9b9616e6_operator_call(context, item) == 0) {
             break;
         }
     }
@@ -17238,7 +17239,7 @@ public:
 };
 
 // src: reasoned name for the save/load manager singleton.
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 namespace BSContainer {
     // src: PC_PDB_2019 for the enum, reasoned name for the continue value.
@@ -17309,7 +17310,7 @@ void DialogueBranchTable::ForEachImpl(const UnloadTopicInfos& aFunctor) const
                 // Q14: Preserve the bounds check at the start of each iteration.
                 while (index < infoCount ? index != infoCount : false) {
                     TESTopicInfo* info = topic->GetTopicInfo(index);
-                    pSaveLoadGame_2->UnloadForm(info, false);
+                    pSaveLoadGame->UnloadForm(info, false);
                     ++index;
                 }
                 topicResult = BSContainer::kContinue;
@@ -17515,7 +17516,7 @@ public:
     // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
     void SaveFormID(uint32_t formID, uint32_t flags);
     // BGSSaveGameBuffer::SaveFormID  // src: modding community (Buffout 4 PDB)
-    void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(TESForm* form, uint32_t flags);
+    void BGSSaveGameBuffer_SaveFormID_TESForm(TESForm* form, uint32_t flags);
     // BGSSaveGameBuffer::ExpandBuffer  // src: modding community (Buffout 4 PDB)
     void ExpandBuffer(uint32_t size);
 
@@ -17599,7 +17600,7 @@ void CountTable::BSTScatterTableBase_ForEachImpl_lambda_cfce8604<SaveCounts>(Sav
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfce8604
 
 // @f4 0x1405e9d10
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest {
+namespace ns_BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor {
 class BGSDialogueBranch;
 
 class TESTopic
@@ -17786,10 +17787,10 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
         aFunctor(*it);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor
 
 // @f4 0x1405e9df0
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_2 {
+namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor {
 class BGSDialogueBranch;  // src: RTTI
 
 // src: RTTI
@@ -17968,10 +17969,10 @@ void BSTScatterTableBase<BranchTopicTraits>::ForEachImpl(
     for (; current != last; ++current)
         aFunctor(current->key, current->value);
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_2
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor
 
 // @f4 0x1405e9ee0
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_ContainsKeywordDialogueFunctor {
 namespace BSContainer
 {
     enum ForEachResult
@@ -18174,10 +18175,10 @@ void BSTScatterTableBase<BSTScatterTableTraits<Key, Value, Storage, HashPolicy, 
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch*, BSTArray<TESTopic*>*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDialogueBranch*>,
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch*, BSTArray<TESTopic*>*, BSTScatterTableDefaultKVStorage> >, 8> >::ForEachImpl<TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor> >(
     const TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>& aFunctor) const;
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_ContainsKeywordDialogueFunctor
 
 // @f4 0x1405e9fe0
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_3 {
+namespace ns_BSTScatterTableBase_ForEachImpl_GetAllMatchingInfosFunctor {
 // BSTScatterTableBase<..BGSDialogueBranch*, BSTArray<TESTopic*>*..>::ForEachImpl<TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>>
 // src: PC_PDB_2019 0x1405e9fe0
 
@@ -18338,10 +18339,10 @@ void BSTScatterTableBase<TopicTraits>::ForEachImpl<TESQuest::ForEachTopicFunctor
 		} while (pCurrent < pEnd && !pCurrent->pNext);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_3
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_GetAllMatchingInfosFunctor
 
 // @f4 0x1405ea0e0
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor {
 // addr: 0x1405ea1a0
 // src: public symbol PC_PDB_2019 0x1405ea1a0
 
@@ -18477,10 +18478,10 @@ struct BranchTopicTable
         return pTable ? pTable + uiSize : 0;
     }
 
-    void BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor(const ForEachTopicFunctor& aFunctor) const;
+    void BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor(const ForEachTopicFunctor& aFunctor) const;
 };
 
-void BranchTopicTable::BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor(const ForEachTopicFunctor& aFunctor) const
+void BranchTopicTable::BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor(const ForEachTopicFunctor& aFunctor) const
 {
     BranchTopicIterator it = begin();
     const BranchTopicEntry* pLast = end();
@@ -18490,10 +18491,10 @@ void BranchTopicTable::BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunc
         ++it;
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_HasGreetingsFunctor
 
 // @f4 0x1405ea1a0
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_HasHellosFunctor {
 // addr: 0x1405ea1a0
 // src: public symbol PC_PDB_2019 0x1405ea1a0
 
@@ -18629,10 +18630,10 @@ struct BranchTopicTable
         return pTable ? pTable + uiSize : 0;
     }
 
-    void BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor(const ForEachTopicFunctor& aFunctor) const;
+    void BSTScatterTableBase_ForEachImpl_HasHellosFunctor(const ForEachTopicFunctor& aFunctor) const;
 };
 
-void BranchTopicTable::BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor(const ForEachTopicFunctor& aFunctor) const
+void BranchTopicTable::BSTScatterTableBase_ForEachImpl_HasHellosFunctor(const ForEachTopicFunctor& aFunctor) const
 {
     BranchTopicIterator it = begin();
     const BranchTopicEntry* pLast = end();
@@ -18642,23 +18643,23 @@ void BranchTopicTable::BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunc
         ++it;
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_HasHellosFunctor
 
 // @f4 0x1405ea260
-namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ClearArraysFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_ClearArraysFunctor {
 extern "C" uint32_t TESQuest_ClearArraysFunctor_operator_call(void* visitor, uint64_t key, uint64_t val);
 
-struct _1405ea260_Entry {
+struct Entry {
     uint64_t key;
     uint64_t val;
-    _1405ea260_Entry* next;
+    Entry* next;
 };
 
-struct _1405ea260_Iter {
-    _1405ea260_Entry* cur;
-    _1405ea260_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _1405ea260_Iter(_1405ea260_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -18680,36 +18681,36 @@ struct _1405ea260_Iter {
     }
 };
 
-struct _1405ea260_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x18];
-    _1405ea260_Entry* entries;
+    Entry* entries;
 
-    _1405ea260_Iter Begin() const {
-        return _1405ea260_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _1405ea260_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied key/value hash-table entries until visitor returns 0.
 // src: reasoned name
-void _1405ea260_TraverseEntries(_1405ea260_Table* table, void* visitor) {
-    _1405ea260_Iter it = table->Begin();
-    _1405ea260_Entry* end = table->End();
+void TraverseEntries(Table* table, void* visitor) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
         cont = TESQuest_ClearArraysFunctor_operator_call(visitor, it.cur->key, it.cur->val);
         it.Advance();
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_TESQuest_ClearArraysFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_ClearArraysFunctor
 
 // @f4 0x1405ea310
-namespace ns_TESDataHandler_ForEachInteriorCell_TESQuest {
+namespace ns_TESDataHandler_ForEachInteriorCell_CheckRefAgainstConditionsFunc {
 // TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<`anonymous namespace'::CheckRefAgainstConditionsFunc> >
 // src: PC_PDB_2019 0x1405ea310
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
@@ -18763,7 +18764,7 @@ template <class F> BSContainer::ForEachResult TESDataHandler::ForEachInteriorCel
 }
 
 template BSContainer::ForEachResult TESDataHandler::ForEachInteriorCell<ForEachReferenceFunc<CheckRefAgainstConditionsFunc> >(const ForEachReferenceFunc<CheckRefAgainstConditionsFunc>&, TESObjectCELL*);
-}   // namespace ns_TESDataHandler_ForEachInteriorCell_TESQuest
+}   // namespace ns_TESDataHandler_ForEachInteriorCell_CheckRefAgainstConditionsFunc
 
 // @f4 0x1405ea3c0
 namespace ns_ExtraDataList_ForEachLinkedRef_CheckRefAgainstConditionsFunc {
@@ -18820,23 +18821,23 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-struct TES_14053fd70 {
+struct LocalTES {
     char pad[0x18];
     void* pGridCells;
 };
 
 extern "C" void* tes_2;
-extern "C" int GridCellArray_ForEachAttachedCell_TESQuest(void* apGrid, ForEachReferenceFunc& arFunc);
-extern "C" TESObjectCELL* TES_GetSkyCell(const TES_14053fd70* apTES);
+extern "C" int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstConditionsFunc(TES_14053fd70* self, ForEachReferenceFunc& arFunc) {
+int TES_ForEachLoadedCell_ForEachReferenceFunc_CheckRefAgainstConditionsFunc(LocalTES* self, ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
         iResult = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pInterior, arFunc);
     } else {
-        iResult = GridCellArray_ForEachAttachedCell_TESQuest(self->pGridCells, arFunc);
+        iResult = GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(self->pGridCells, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(self);
             if (pSky && pSky->cCellState == 8)
@@ -18864,7 +18865,7 @@ template<class F> struct ForEachReferenceFunc {
 class TESObjectCELL;
 class GridCellArray {
 public:
-    ForEachResult GridCellArray_ForEachAttachedCell_TESQuest(const ForEachReferenceFunc<LoadedRefFunc>& func);
+    ForEachResult GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
 struct TESFullName {
@@ -18916,7 +18917,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)
             goto visitInterior;
-        result = pGridCellA->GridCellArray_ForEachAttachedCell_TESQuest(func);
+        result = pGridCellA->GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(func);
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
@@ -18938,7 +18939,7 @@ extern BSSpinLock TESWorldSpace_PersistentDataLock;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseAttempts);
 
 struct Part {};
-uint32_t BSTArray_ForEach_TESQuest_2(Part* part, void* argument);
+uint32_t BSTArray_ForEach_TESObjectREFR_CheckRefAgainstConditionsFunc(Part* part, void* argument);
 
 struct Owner
 {
@@ -18950,7 +18951,7 @@ struct Owner
 uint32_t TESWorldSpace_ForEachMobilePersistentRef_CheckRefAgainstConditionsFunc(Owner* owner, void* argument)
 {
     BSSpinLock_Lock(&TESWorldSpace_PersistentDataLock, 0);
-    uint32_t result = BSTArray_ForEach_TESQuest_2(&owner->part, argument);
+    uint32_t result = BSTArray_ForEach_TESObjectREFR_CheckRefAgainstConditionsFunc(&owner->part, argument);
     uint32_t lockCount = TESWorldSpace_PersistentDataLock.lockCount;
     if (lockCount - 1 == 0)
     {
@@ -19043,13 +19044,13 @@ struct TESDataHandler : HotloadEventSource {
     int ForEachFormOfType(unsigned int, ForEachWorldSpaceFunctor&);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* apCell, CheckRefAgainstConditionsFunc& arFunc);
 
 int ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(CheckRefAgainstConditionsFunc& arFunc, TESObjectCELL* apStartCell, TESWorldSpace* apStartWorld, unsigned int auiStartKey)
 {
-    TESDataHandler* dh = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler* dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     int result;
     if (!apStartWorld) {
         result = 1;
@@ -19068,7 +19069,7 @@ int ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(CheckRefAgainst
             if (c)
                 result = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(c, arFunc);
         }
-        dh = BSTSingletonSDMBase_pinstanceS_17;
+        dh = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     } else {
         result = 1;
     }
@@ -19090,7 +19091,7 @@ int ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(CheckRefAgainst
 // @f4 0x1405ea740
 namespace ns_BGSStoryEvent_ForEachRefMember_lambda_41724be0 {
 bool BGSStoryEvent_CheckMemberType(void* object, int index, int unused);
-int lambda_41724be0_operator_call(void* target, int* value);
+int TESQuest_lambda_41724be0_operator_call(void* target, int* value);
 
 struct SlotHolder
 {
@@ -19109,7 +19110,7 @@ void BGSStoryEvent_ForEachRefMember_lambda_41724be0(SlotHolder* holder, void* ta
         if (holder->slots[i] != 0 && BGSStoryEvent_CheckMemberType(holder, i, 0))
         {
             int value = (int)(uintptr_t)holder->slots[i];
-            result = lambda_41724be0_operator_call(target, &value);
+            result = TESQuest_lambda_41724be0_operator_call(target, &value);
         }
     }
 }
@@ -19119,7 +19120,7 @@ void BGSStoryEvent_ForEachRefMember_lambda_41724be0(SlotHolder* holder, void* ta
 namespace ns_TESQuest_ForEachScene_lambda_4b461259 {
 extern "C" void BGSSaveLoadGame_UnloadForm(void* manager, void* item, uint8_t flags);
 
-extern void* pSaveLoadGame_2;
+extern void* pSaveLoadGame;
 
 class ObjectList
 {
@@ -19135,7 +19136,7 @@ void TESQuest_ForEachScene_lambda_4b461259(ObjectList* object)
     void** begin = object->count == 0 ? 0 : object->items;
     void** end = object->count == 0 ? 0 : object->items + object->count;
     for (void** item = begin; item != end; ++item)
-        BGSSaveLoadGame_UnloadForm(pSaveLoadGame_2, *item, 0);
+        BGSSaveLoadGame_UnloadForm(pSaveLoadGame, *item, 0);
 }
 }   // namespace ns_TESQuest_ForEachScene_lambda_4b461259
 
@@ -19320,7 +19321,7 @@ struct StackObj30
 };
 
 void BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(void*, Object3*);
-unsigned char TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(Object3*, int, int, int32_t, unsigned char);
+unsigned char TESQuest_CanRefBeAlias_SpecialRefData(Object3*, int, int, int32_t, unsigned char);
 void BSTArray_ForEach_lambda_2b5bf754(void*, void*);
 
 int BGSLocation_ForEachSpecialRef_FindUnloadedSpecialRefsForRefTypeVisitor(Object* aVisitor, Object2* apArg1)
@@ -19342,7 +19343,7 @@ int BGSLocation_ForEachSpecialRef_FindUnloadedSpecialRefsForRefTypeVisitor(Objec
             sub = (Object3*)(t2 + cur2);
             if ((void*)sub->m0 == (void*)apArg1->m8)
             {
-                if ((TESQuest_CanRefBeAlias_SpecialRefData_bool_bool_bool_bool(sub, apArg1->m18, apArg1->m19, apArg1->m1a, apArg1->m1b)) != 0)
+                if ((TESQuest_CanRefBeAlias_SpecialRefData(sub, apArg1->m18, apArg1->m19, apArg1->m1a, apArg1->m1b)) != 0)
                 {
                     auto t1 = apArg1->m0;
                     BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(t1, sub);
@@ -19365,11 +19366,11 @@ int BGSLocation_ForEachSpecialRef_FindUnloadedSpecialRefsForRefTypeVisitor(Objec
 }   // namespace ns_BGSLocation_ForEachSpecialRef_FindUnloadedSpecialRefsForRefTypeVisitor
 
 // @f4 0x1405eac00
-namespace ns_TESQuest_ForEachTopicArray_TESQuest {
+namespace ns_TESQuest_ForEachTopicArray_ClearAllSaidOnceInfosFunctor {
 struct Item { char pad[0x30]; };
 struct Target;
 
-void BSTScatterTableBase_ForEachImpl_TESQuest(Item* item, void* arg);
+void BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor(Item* item, void* arg);
 void TESTopic_ClearSaidOnceInfos(void* p);
 
 struct PtrArray
@@ -19397,10 +19398,10 @@ struct Owner
     };
 };
 
-void TESQuest_ForEachTopicArray_TESQuest(Owner* self, void* arg)
+void TESQuest_ForEachTopicArray_ClearAllSaidOnceInfosFunctor(Owner* self, void* arg)
 {
     for (int i = 0; i < 2; ++i)
-        BSTScatterTableBase_ForEachImpl_TESQuest(&self->items[i], arg);
+        BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor(&self->items[i], arg);
     for (int i = 0; i < 6; ++i)
     {
         PtrArray* a = &self->tail.arrays[i];
@@ -19413,10 +19414,10 @@ void TESQuest_ForEachTopicArray_TESQuest(Owner* self, void* arg)
         }
     }
 }
-}   // namespace ns_TESQuest_ForEachTopicArray_TESQuest
+}   // namespace ns_TESQuest_ForEachTopicArray_ClearAllSaidOnceInfosFunctor
 
 // @f4 0x1405eacb0
-namespace ns_TESQuest_ForEachTopicArray_TESQuest_2 {
+namespace ns_TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor {
 class BGSDialogueBranch;
 class BGSQuestInstanceText;
 class BGSBaseAlias;
@@ -19664,10 +19665,10 @@ void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest::Contain
     for (int i = 0; i < 6; ++i)
         functor(&TopicsA[i]);
 }
-}   // namespace ns_TESQuest_ForEachTopicArray_TESQuest_2
+}   // namespace ns_TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor
 
 // @f4 0x1405ead80
-namespace ns_TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor {
+namespace ns_TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor {
 struct TESTopic {
     uint8_t pad00[0x32];
     uint16_t subtype;
@@ -19757,7 +19758,7 @@ public:
     void ForEachTopicArray(const T& functor);
 };
 
-void BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor(ScatterTableView* table, const TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>* functor);
+void BSTScatterTableBase_ForEachImpl_ContainsKeywordDialogueFunctor(ScatterTableView* table, const TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>* functor);
 
 // src: PC_PDB_2019 0x1405ead80
 template <>
@@ -19765,16 +19766,16 @@ void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<ContainsKeywordDi
     const TESQuest::ForEachTopicFunctor<ContainsKeywordDialogueFunctor>& functor)
 {
     for (int i = 0; i < 2; ++i) {
-        BSTScatterTableBase_ForEachImpl_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor(&BranchedDialogueA[i].table, &functor);
+        BSTScatterTableBase_ForEachImpl_ContainsKeywordDialogueFunctor(&BranchedDialogueA[i].table, &functor);
     }
     for (int i = 0; i < 6; ++i) {
         functor(&TopicsA[i]);
     }
 }
-}   // namespace ns_TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_ContainsKeywordDialogueFunctor
+}   // namespace ns_TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor
 
 // @f4 0x1405eae60
-namespace ns_TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor {
+namespace ns_TESQuest_ForEachTopicArray_HasGreetingsFunctor {
 // src: PC_PDB_2019 0x1405eae60
 
 namespace BSContainer
@@ -19905,10 +19906,10 @@ void TESQuest::ForEachTopicArray(const F& functor)
 }
 
 template void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest::HasGreetingsFunctor> >(const TESQuest::ForEachTopicFunctor<TESQuest::HasGreetingsFunctor>&);
-}   // namespace ns_TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasGreetingsFunctor
+}   // namespace ns_TESQuest_ForEachTopicArray_HasGreetingsFunctor
 
 // @f4 0x1405eaf20
-namespace ns_TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor {
+namespace ns_TESQuest_ForEachTopicArray_HasHellosFunctor {
 // src: PC_PDB_2019 0x1405eaf20
 
 namespace BSContainer
@@ -20039,12 +20040,12 @@ void TESQuest::ForEachTopicArray(const F& functor)
 }
 
 template void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest::HasHellosFunctor> >(const TESQuest::ForEachTopicFunctor<TESQuest::HasHellosFunctor>&);
-}   // namespace ns_TESQuest_ForEachTopicArray_TESQuest_ForEachTopicFunctor_TESQuest_HasHellosFunctor
+}   // namespace ns_TESQuest_ForEachTopicArray_HasHellosFunctor
 
 // @f4 0x1405eafe0
 namespace ns_TESQuest_ForEachTopicArray_TESQuest_ClearArraysFunctor {
-struct _1405ea260_Table;
-void _1405ea260_TraverseEntries(_1405ea260_Table* table, void* context);
+struct Table;
+void TraverseEntries(Table* table, void* context);
 
 struct Tab
 {
@@ -20059,7 +20060,7 @@ public:
     void* field40;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_17;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void TESDataHandler_ReleaseForm(void* manager, Object* object);
 
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -20088,7 +20089,7 @@ public:
 void Owner::TESQuest_ForEachTopicArray_TESQuest_ClearArraysFunctor(void* context)
 {
     for (int i = 0; i < 2; ++i)
-        _1405ea260_TraverseEntries((_1405ea260_Table*)&tabs[i], context);
+        TraverseEntries((Table*)&tabs[i], context);
     Array* array = arrays;
     for (int64_t n = 6; n != 0; --n, ++array)
     {
@@ -20101,7 +20102,7 @@ void Owner::TESQuest_ForEachTopicArray_TESQuest_ClearArraysFunctor(void* context
                 Object* object = *it;
                 if (object)
                 {
-                    TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_17, object);
+                    TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, object);
                     object->field40 = 0;
                     delete object;
                 }
@@ -20212,7 +20213,7 @@ bool BSTScatterTableKernel_GetAt_TESQuest(Table* t, Entry* entries, uint32_t has
 }   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest
 
 // @f4 0x1405eb580
-namespace ns_BSTScatterTableKernel_GetAt_TESQuest_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest {
 // Hash lookup: walks one bucket chain of 24-byte entries and hands back the
 // value of the entry whose key matches.
 // src: reasoned name (hash bucket lookup)
@@ -20231,7 +20232,7 @@ struct HashTable {
     HashEntry* end;       // 0x10
 };
 
-bool BSTScatterTableKernel_GetAt_TESQuest_2(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
 {
     HashEntry* found = 0;
     if (buckets != 0) {
@@ -20252,29 +20253,29 @@ bool BSTScatterTableKernel_GetAt_TESQuest_2(HashTable* table, HashEntry* buckets
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest
 
 // @f4 0x1405eb5f0
-namespace ns_BSTScatterTableKernel_GetAt_TESQuest_3 {
-struct BSTScatterTableKernel_GetAt_TESQuest_3_Entry {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest {
+struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry {
     uint64_t key;
     uint64_t value;
-    BSTScatterTableKernel_GetAt_TESQuest_3_Entry* next;
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* next;
 };
 
-struct BSTScatterTableKernel_GetAt_TESQuest_3_Table {
+struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Table {
     uint32_t reserved;
     uint32_t capacity;
     uint64_t pad;
-    BSTScatterTableKernel_GetAt_TESQuest_3_Entry* sentinel;
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* sentinel;
 };
 
 // Looks the key up in its hash chain and copies the found value to the output; false when absent.
-bool BSTScatterTableKernel_GetAt_TESQuest_3(BSTScatterTableKernel_GetAt_TESQuest_3_Table* table, BSTScatterTableKernel_GetAt_TESQuest_3_Entry* entries, uint32_t hash, const uint64_t* key, uint64_t* value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest(BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Table* table, BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* entries, uint32_t hash, const uint64_t* key, uint64_t* value)
 {
-    BSTScatterTableKernel_GetAt_TESQuest_3_Entry* result = 0;
+    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* result = 0;
     if (entries) {
-        BSTScatterTableKernel_GetAt_TESQuest_3_Entry* entry = &entries[(table->capacity - 1) & hash];
+        BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* entry = &entries[(table->capacity - 1) & hash];
         if (entry && entry->next) {
             do {
                 if (entry->key == *key) {
@@ -20291,10 +20292,10 @@ bool BSTScatterTableKernel_GetAt_TESQuest_3(BSTScatterTableKernel_GetAt_TESQuest
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest_3
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest
 
 // @f4 0x1405eb660
-namespace ns_BSTScatterTableKernel_GetAt_TESQuest_4 {
+namespace ns_BSTScatterTableKernel_GetAt_TESQuest_TESFile_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     unsigned long long key;     // 00
@@ -20310,7 +20311,7 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_GetAt_TESQuest_4(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_GetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
 {
     HashEntry* found = 0;
     if (entries) {
@@ -20330,10 +20331,10 @@ bool BSTScatterTableKernel_GetAt_TESQuest_4(HashTableHeader* table, HashEntry* e
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest_4
+}   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest_TESFile_NoOpPreviousValueFunctor
 
 // @f4 0x1405eb6f0
-namespace ns_BSTBTreePolicy_InsertEntry_TESQuest {
+namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect {
 struct TESQuest;
 namespace QuestScrapSet {
 typedef const TESQuest *Key;
@@ -20362,10 +20363,10 @@ struct ExistingValue {
 };
 struct ScrapTree {
   TreeNode *BSTBTreePolicy_NewNode_TESQuest();
-  bool BSTBTreePolicy_InsertEntry_TESQuest(TreeNode *, unsigned &, Promotion &, const Entry &, void *,
+  bool BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(TreeNode *, unsigned &, Promotion &, const Entry &, void *,
                      ExistingValue &, bool);
 };
-bool ScrapTree::BSTBTreePolicy_InsertEntry_TESQuest(TreeNode *node, unsigned &split,
+bool ScrapTree::BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(TreeNode *node, unsigned &split,
                               Promotion &result, const Entry &key, void *value,
                               ExistingValue &existing, bool unique) {
   unsigned size = node->size;
@@ -20390,7 +20391,7 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESQuest(TreeNode *node, unsigned &sp
   TreeNode *child = node->children[hi];
   if (child) {
     bool ok =
-        BSTBTreePolicy_InsertEntry_TESQuest(child, split, incoming, key, value, existing, unique);
+        BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(child, split, incoming, key, value, existing, unique);
     if (!split)
       return ok;
   } else {
@@ -20445,10 +20446,10 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESQuest(TreeNode *node, unsigned &sp
 }
 
 } // namespace QuestScrapSet
-}   // namespace ns_BSTBTreePolicy_InsertEntry_TESQuest
+}   // namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect
 
 // @f4 0x1405eb9d0
-namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_2 {
+namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
 struct Node {
     void* f00;            // +0x00
@@ -20467,29 +20468,29 @@ struct Cls {
     Node* f18;   // +0x18
 };
 
-struct A1405eb9d0 {
+struct LocalA {
     void* f0;
     void* f8;
 };
 
-struct S1405eb9d0 {
+struct LocalS {
     uint64_t f0;
     int f8;
 };
 
-extern bool BSTBTreePolicy_InsertEntry_TESQuest(Cls*, Node*, int*, A1405eb9d0*, void*, void*, S1405eb9d0*, bool);
+extern bool BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(Cls*, Node*, int*, LocalA*, void*, void*, LocalS*, bool);
 extern void* BSTObjectArenaScrapAlloc_Allocate(Cls*, int);
 
-bool BSTBTreePolicy_InsertEntry_TESQuest_2(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
+bool BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet(Cls* self, Node** pp, void* p3, void* p4, uint64_t p5, bool p6)
 {
     Node* cur = *pp;
-    A1405eb9d0 a;
+    LocalA a;
     a.f8 = 0;
     int status = 0;
-    S1405eb9d0 s;
+    LocalS s;
     s.f0 = p5;
     s.f8 = 1;
-    bool ok = BSTBTreePolicy_InsertEntry_TESQuest(self, cur, &status, &a, p3, p4, &s, p6);
+    bool ok = BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect(self, cur, &status, &a, p3, p4, &s, p6);
     if (status != 0) {
         Node* n = self->f18;
         if (n != 0) {
@@ -20507,7 +20508,7 @@ bool BSTBTreePolicy_InsertEntry_TESQuest_2(Cls* self, Node** pp, void* p3, void*
     self->f8 += s.f8;
     return ok;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_2
+}   // namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet
 
 // @f4 0x1405ebab0
 namespace ns_BSTBTreePolicy_InsertEntryAtRoot_TESQuest {
@@ -20526,7 +20527,7 @@ struct Pool {
 };
 
 Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_TESQuest_2(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
+bool BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
 bool BSTBTreePolicy_InsertEntryAtRoot_TESQuest(Pool* pool, void* first, void* second, void* third, bool flag)
@@ -20543,12 +20544,12 @@ bool BSTBTreePolicy_InsertEntryAtRoot_TESQuest(Pool* pool, void* first, void* se
         pool->root = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_TESQuest_2(pool, &pool->root, first, second, third, flag);
+    return BSTBTreePolicy_InsertEntry_TESQuest_BSTScrapSet(pool, &pool->root, first, second, third, flag);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_TESQuest
 
 // @f4 0x1405ebb50
-namespace ns_IsInArray_TESQuest {
+namespace ns_IsInArray_QuestStatus_Event_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -20556,7 +20557,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest(PointerArray* array, void** key) {
+bool IsInArray_QuestStatus_Event_ArrayEqualFunctor(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -20565,10 +20566,10 @@ bool IsInArray_TESQuest(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest
+}   // namespace ns_IsInArray_QuestStatus_Event_ArrayEqualFunctor
 
 // @f4 0x1405ebbb0
-namespace ns_IsInArray_TESQuest_2 {
+namespace ns_IsInArray_BSTEventSink_QuestStatus_Event {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -20576,7 +20577,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest_2(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_QuestStatus_Event(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -20585,10 +20586,10 @@ bool IsInArray_TESQuest_2(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_2
+}   // namespace ns_IsInArray_BSTEventSink_QuestStatus_Event
 
 // @f4 0x1405ebc10
-namespace ns_IsInArray_TESQuest_3 {
+namespace ns_IsInArray_TESQuestEvent_Event_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -20596,7 +20597,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest_3(PointerArray* array, void** key) {
+bool IsInArray_TESQuestEvent_Event_ArrayEqualFunctor(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -20605,10 +20606,10 @@ bool IsInArray_TESQuest_3(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_3
+}   // namespace ns_IsInArray_TESQuestEvent_Event_ArrayEqualFunctor
 
 // @f4 0x1405ebc70
-namespace ns_IsInArray_TESQuest_4 {
+namespace ns_IsInArray_BSTEventSink_TESQuestEvent_Event {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -20616,7 +20617,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest_4(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_TESQuestEvent_Event(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -20625,10 +20626,10 @@ bool IsInArray_TESQuest_4(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_4
+}   // namespace ns_IsInArray_BSTEventSink_TESQuestEvent_Event
 
 // @f4 0x1405ebcd0
-namespace ns_IsInArray_TESQuest_5 {
+namespace ns_IsInArray_TESGlobal {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -20636,7 +20637,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest_5(PointerArray* array, void** key) {
+bool IsInArray_TESGlobal(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -20645,7 +20646,7 @@ bool IsInArray_TESQuest_5(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_5
+}   // namespace ns_IsInArray_TESGlobal
 
 // @f4 0x1405ebd30
 namespace ns_IsInArray_TESGlobal_BSTArrayHeapAllocator_TESGlobal {
@@ -20668,18 +20669,18 @@ bool IsInArray_TESGlobal_BSTArrayHeapAllocator_TESGlobal(PointerArray* array, vo
 }   // namespace ns_IsInArray_TESGlobal_BSTArrayHeapAllocator_TESGlobal
 
 // @f4 0x1405ebd90
-namespace ns_IsInArray_TESQuest_6 {
+namespace ns_IsInArray_TESQuestTarget_BSScrapArrayAllocator {
 // A holder with a pointer array at +0x08 (BSTArray<T*> layout).
 struct PointerArrayHolder {
     void* header;
     BSTArrayHeapAllocator items;
     BSTArrayBase count;
 
-    bool IsInArray_TESQuest_6(void* const& item);
+    bool IsInArray_TESQuestTarget_BSScrapArrayAllocator(void* const& item);
 };
 
 // src: reasoned name (linear search of the pointer array, true when found)
-bool PointerArrayHolder::IsInArray_TESQuest_6(void* const& item)
+bool PointerArrayHolder::IsInArray_TESQuestTarget_BSScrapArrayAllocator(void* const& item)
 {
     uint32_t size = count.size;
     int32_t index = -1;
@@ -20690,10 +20691,10 @@ bool PointerArrayHolder::IsInArray_TESQuest_6(void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_6
+}   // namespace ns_IsInArray_TESQuestTarget_BSScrapArrayAllocator
 
 // @f4 0x1405ebdf0
-namespace ns_IsInArray_TESQuest_7 {
+namespace ns_IsInArray_TESQuestTarget_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -20701,7 +20702,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESQuest_7(PointerArray* array, void** key) {
+bool IsInArray_TESQuestTarget_ArrayEqualFunctor(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -20710,7 +20711,7 @@ bool IsInArray_TESQuest_7(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_7
+}   // namespace ns_IsInArray_TESQuestTarget_ArrayEqualFunctor
 
 // @f4 0x1405ebe50
 namespace ns_IsInArray_TESQuestTarget_BSScrapArrayAllocator_TESQuestTarget {
@@ -20758,7 +20759,7 @@ bool IsInArray_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget(PointerArray*
 }   // namespace ns_IsInArray_TESQuestTarget_BSTArrayHeapAllocator_TESQuestTarget
 
 // @f4 0x1405ebf10
-namespace ns_IsInArray_TESQuest_8 {
+namespace ns_IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor {
 struct EntryKey
 {
     uint64_t objectId;
@@ -20774,10 +20775,10 @@ struct EntryArray
     uint32_t growth;
     uint32_t count;
 
-    bool IsInArray_TESQuest_8(const EntryKey& key) const;
+    bool IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor(const EntryKey& key) const;
 };
 
-bool EntryArray::IsInArray_TESQuest_8(const EntryKey& key) const
+bool EntryArray::IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor(const EntryKey& key) const
 {
     const uint32_t end = count;
     const uint32_t missing = uint32_t(-1);
@@ -20789,10 +20790,10 @@ bool EntryArray::IsInArray_TESQuest_8(const EntryKey& key) const
     }
     return found != missing;
 }
-}   // namespace ns_IsInArray_TESQuest_8
+}   // namespace ns_IsInArray_BGSInstancedQuestObjective_ArrayEqualFunctor
 
 // @f4 0x1405ebf90
-namespace ns_IsInArray_TESQuest_9 {
+namespace ns_IsInArray_BGSInstancedQuestObjective {
 struct Entry
 {
     uint8_t unknown000[0x10];
@@ -20807,7 +20808,7 @@ struct SearchArray
 
 bool BGSInstancedQuestObjective_operator_eq(const Entry* entry, const void* target);
 
-bool IsInArray_TESQuest_9(SearchArray* array, const void* target)
+bool IsInArray_BGSInstancedQuestObjective(SearchArray* array, const void* target)
 {
     uint32_t count = array->count;
     int found = -1;
@@ -20818,10 +20819,10 @@ bool IsInArray_TESQuest_9(SearchArray* array, const void* target)
     }
     return found != -1;
 }
-}   // namespace ns_IsInArray_TESQuest_9
+}   // namespace ns_IsInArray_BGSInstancedQuestObjective
 
 // @f4 0x1405ec010
-namespace ns_BSTScatterTableBase_KillTable_TESQuest {
+namespace ns_BSTScatterTableBase_KillTable_BGSDialogueBranch {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -20845,7 +20846,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_TESQuest(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_BGSDialogueBranch(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -20873,10 +20874,10 @@ void BSTScatterTableBase_KillTable_TESQuest(PoolOwner* owner, void (*release)(Po
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_TESQuest
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSDialogueBranch
 
 // @f4 0x1405ec0d0
-namespace ns_BSTScatterTableBase_KillTable_void_TESQuest_TESFile_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESQuest_TESFile {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -20900,7 +20901,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_TESQuest_TESFile_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_TESQuest_TESFile(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -20928,7 +20929,7 @@ void BSTScatterTableBase_KillTable_void_TESQuest_TESFile_bool(PoolOwner* owner, 
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESQuest_TESFile_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESQuest_TESFile
 
 // @f4 0x1405ec190
 namespace ns_QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator {
@@ -20941,8 +20942,8 @@ public:
     uint32_t size;              // 0x18
 };
 
-uint32_t ArrayPartitionRecursive_TESQuest(Sorter* array, void* compare, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_TESQuest(Sorter* array, void* compare, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_BGSLocation(Sorter* array, void* compare, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_BGSLocation(Sorter* array, void* compare, uint32_t low, uint32_t high);
 
 void Sorter::QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator(void* compare)
 {
@@ -20951,11 +20952,11 @@ void Sorter::QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator(void* c
         uint32_t high = size - 1;
         if (high != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_TESQuest(this, compare, 0, high);
+            uint32_t pivot = ArrayPartitionRecursive_BGSLocation(this, compare, 0, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_TESQuest(this, compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_BGSLocation(this, compare, 0, pivot - 1);
             if (pivot < size - 1)
-                ArrayQuickSortRecursive_TESQuest(this, compare, pivot + 1, high);
+                ArrayQuickSortRecursive_BGSLocation(this, compare, pivot + 1, high);
         }
     }
 }
@@ -20992,7 +20993,7 @@ void QuickSort_TESQuest_QuestSorter_BSScrapArrayAllocator(QuestArray* arArray, c
 }   // namespace ns_QuickSort_TESQuest_QuestSorter_BSScrapArrayAllocator
 
 // @f4 0x1405ec290
-namespace ns_QuickSort_TESQuest {
+namespace ns_QuickSort_lambda_f1dca098 {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -21000,41 +21001,41 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_TESQuest_2(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_TESQuest_2(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_lambda_f1dca098(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_lambda_f1dca098(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_TESQuest(CountedList* list, void* key) {
+void QuickSort_lambda_f1dca098(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_TESQuest_2(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_f1dca098(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_TESQuest_2(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_f1dca098(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_TESQuest_2(list, key, found + 1, last);
+                ArrayQuickSortRecursive_lambda_f1dca098(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_TESQuest
+}   // namespace ns_QuickSort_lambda_f1dca098
 
 // @f4 0x1405ec310
 namespace ns_RandomElement {
-uint64_t BSRandom_UnsignedInt_u_int(uint32_t);
+uint64_t BSRandom_UnsignedInt_uint(uint32_t);
 
 uint64_t RandomElement(uint64_t arg1)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    const uint64_t callResult1 = BSRandom_UnsignedInt_u_int(value1);
+    const uint64_t callResult1 = BSRandom_UnsignedInt_uint(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
     return value3 + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
 }
 }   // namespace ns_RandomElement
 
 // @f4 0x1405ec330
-namespace ns_RemoveFirstEqual_TESQuest {
+namespace ns_RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator {
 struct Array {
     uint32_t m_o00;
     uint32_t m_o04;
@@ -21045,9 +21046,9 @@ struct Array {
     uint32_t m_o10;
 };
 
-extern void BSTArray_Remove_TESQuest(Array* arr, uint32_t index, uint32_t count);
+extern void BSTArray_Remove_BSPointerHandle_4(Array* arr, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_TESQuest(Array* arr, const uint32_t* val) {
+bool RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator(Array* arr, const uint32_t* val) {
     int32_t idx = -1;
     uint32_t count = arr->m_o10;
     for (uint32_t i = 0; i < count && idx == -1; ++i) {
@@ -21057,14 +21058,14 @@ bool RemoveFirstEqual_TESQuest(Array* arr, const uint32_t* val) {
         }
     }
     if (idx != -1) {
-        BSTArray_Remove_TESQuest(arr, static_cast<uint32_t>(idx), 1);
+        BSTArray_Remove_BSPointerHandle_4(arr, static_cast<uint32_t>(idx), 1);
     }
     return idx != -1;
 }
-}   // namespace ns_RemoveFirstEqual_TESQuest
+}   // namespace ns_RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSTSmallArrayHeapAllocator
 
 // @f4 0x1405ec3a0
-namespace ns_RemoveFirstEqual_TESQuest_2 {
+namespace ns_RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator {
 struct Array {
     uint32_t m_o00;
     uint32_t m_o04;
@@ -21075,9 +21076,9 @@ struct Array {
     uint32_t m_o10;
 };
 
-extern void BSTArray_Remove_TESQuest(Array* arr, uint32_t index, uint32_t count);
+extern void BSTArray_Remove_BSPointerHandle_4(Array* arr, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_TESQuest_2(Array* arr, const uint32_t* val) {
+bool RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator(Array* arr, const uint32_t* val) {
     int32_t idx = -1;
     uint32_t count = arr->m_o10;
     for (uint32_t i = 0; i < count && idx == -1; ++i) {
@@ -21087,14 +21088,14 @@ bool RemoveFirstEqual_TESQuest_2(Array* arr, const uint32_t* val) {
         }
     }
     if (idx != -1) {
-        BSTArray_Remove_TESQuest(arr, static_cast<uint32_t>(idx), 1);
+        BSTArray_Remove_BSPointerHandle_4(arr, static_cast<uint32_t>(idx), 1);
     }
     return idx != -1;
 }
-}   // namespace ns_RemoveFirstEqual_TESQuest_2
+}   // namespace ns_RemoveFirstEqual_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTSmallArrayHeapAllocator
 
 // @f4 0x1405ec410
-namespace ns_BSTScatterTableKernel_SetAt_TESQuest {
+namespace ns_BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -21110,8 +21111,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESQuest(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSDialogueBranch(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -21121,14 +21122,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESQuest(
+    bool BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -21152,10 +21153,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESQuest(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSDialogueBranch(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -21179,10 +21180,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor
 
 // @f4 0x1405ec580
-namespace ns_BSTScatterTableKernel_SetAt_TESQuest_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -21198,8 +21199,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_2(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -21209,14 +21210,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESQuest_2(
+    bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest_2(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -21240,10 +21241,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest_2(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESQuest_2(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -21267,10 +21268,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESQuest_2(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor
 
 // @f4 0x1405ec6f0
-namespace ns_BSTScatterTableKernel_SetAt_TESQuest_3 {
+namespace ns_BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     uint64_t key;
@@ -21287,7 +21288,7 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_3(HashTable* table, HashEntry* entries);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile(HashTable* table, HashEntry* entries);
 
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uintptr_t* value)
@@ -21297,7 +21298,7 @@ inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const u
     entry->next = next;
 }
 
-bool BSTScatterTableKernel_SetAt_TESQuest_3(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uintptr_t* value)
+bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uintptr_t* value)
 {
     bool inserted = false;
     if (entries) {
@@ -21319,7 +21320,7 @@ bool BSTScatterTableKernel_SetAt_TESQuest_3(HashTable* table, HashEntry* entries
                 }
             } while (!found && entry != table->chainEnd);
             if (!found) {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESQuest_3(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile(table, entries);
                 if (freeEntry) {
                     uint32_t homeIndex = uint32_t(bucket->key >> 3) & (table->capacity - 1);
                     HashEntry* home = &entries[homeIndex];
@@ -21341,31 +21342,31 @@ bool BSTScatterTableKernel_SetAt_TESQuest_3(HashTable* table, HashEntry* entries
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor
 
 // @f4 0x1405ec870
-namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest {
+namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor {
 void BSTBTreePolicy_InsertEntryAtRoot_TESQuest(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest(void* first, void* second, void* third, void* fourth)
+void BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor(void* first, void* second, void* third, void* fourth)
 {
     BSTBTreePolicy_InsertEntryAtRoot_TESQuest(first, second, third, fourth, 1);
 }
-}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest
+}   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor
 
 // @f4 0x1405ec890
-namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel {
 // Scatter table insert: hashes the key with CRC32, then keeps growing the table until the insert at that hash
 // succeeds.
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& a_hash, uint64_t a_key, uint32_t a_seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t& a_hash, uint64_t a_key, uint32_t a_seed);
 
 struct KeyHash
 {
 	uint32_t operator()(uint64_t a_key) const
 	{
 		uint32_t hash;
-		BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, a_key, 0);
+		BSCRC32_GenerateCRC_uint64(hash, a_key, 0);
 		return hash;
 	}
 };
@@ -21377,10 +21378,10 @@ struct HashTableEntry
 
 struct HashTable
 {
-	bool BSTScatterTableKernel_SetAt_TESQuest(HashTableEntry* a_entries, uint32_t a_hash, const uint64_t& a_key,
+	bool BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor(HashTableEntry* a_entries, uint32_t a_hash, const uint64_t& a_key,
 		const void* a_value, const void* a_extra);
-	void BSTScatterTableBase_Rehash_TESQuest();
-	void BSTScatterTableBase_SetAtImpl_TESQuest(const uint64_t& a_key, const void* a_value, const void* a_extra);
+	void BSTScatterTableBase_Rehash_BGSDialogueBranch();
+	void BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel(const uint64_t& a_key, const void* a_value, const void* a_extra);
 
 	uint64_t unk00;                     // 00
 	uint32_t capacity;                  // 08
@@ -21391,16 +21392,16 @@ struct HashTable
 	HashTableEntry* entries;   // 20
 };
 
-void HashTable::BSTScatterTableBase_SetAtImpl_TESQuest(const uint64_t& a_key, const void* a_value, const void* a_extra)
+void HashTable::BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel(const uint64_t& a_key, const void* a_value, const void* a_extra)
 {
 	uint32_t hash = KeyHash()(a_key);
-	while (!BSTScatterTableKernel_SetAt_TESQuest(entries, hash, a_key, a_value, a_extra))
-		BSTScatterTableBase_Rehash_TESQuest();
+	while (!BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor(entries, hash, a_key, a_value, a_extra))
+		BSTScatterTableBase_Rehash_BGSDialogueBranch();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel
 
 // @f4 0x1405ec920
-namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_BSTArray_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -21409,56 +21410,308 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_TESQuest_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESQuest_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BGSBaseAlias_BSTArray(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESQuest_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_BSTArray_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESQuest_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_TESQuest_2(table);
+    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BGSBaseAlias_BSTArray(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_BSTArray_BSTScatterTableKernel
 
 // @f4 0x1405ec9b0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_3 {
-extern bool BSTScatterTableKernel_SetAt_TESQuest_3(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
-extern void BSTScatterTableBase_Rehash_TESQuest_3(void* table);
+namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableKernel {
+extern bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
+extern void BSTScatterTableBase_Rehash_TESQuest_TESFile(void* table);
 
-void BSTScatterTableBase_SetAtImpl_TESQuest_3(void* table, const uint64_t* key, void* v1, void* v2)
+void BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableKernel(void* table, const uint64_t* key, void* v1, void* v2)
 {
     uint8_t* base = static_cast<uint8_t*>(table);
     uint32_t hash = static_cast<uint32_t>(*key >> 3);
-    while (!BSTScatterTableKernel_SetAt_TESQuest_3(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
-        BSTScatterTableBase_Rehash_TESQuest_3(table);
+    while (!BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, key, v1, v2)) {
+        BSTScatterTableBase_Rehash_TESQuest_TESFile(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_3
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableKernel
 
 // @f4 0x1405eca50
 namespace ns_SortedInsert_BGSQuestObjective_lambda_c44eb92c_BSTArrayHeapAllocator {
 class SortedArray;
 class SortedObject;
 
-extern int32_t FindFirstGreaterEqualSorted_TESQuest(const SortedArray* entries, SortedObject* const& entry);
+extern int32_t FindFirstGreaterEqualSorted_BGSQuestObjective(const SortedArray* entries, SortedObject* const& entry);
 extern void BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, SortedObject* const& entry);
 
 int32_t SortedInsert_BGSQuestObjective_lambda_c44eb92c_BSTArrayHeapAllocator(SortedArray* entries, SortedObject* const& entry)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_TESQuest(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_BGSQuestObjective(entries, entry);
     if (index != -1)
         BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_Insert(entries, index, entry);
     return index;
 }
 }   // namespace ns_SortedInsert_BGSQuestObjective_lambda_c44eb92c_BSTArrayHeapAllocator
 
+// @f4 0x1405eca90
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class TESQuestTarget;
+class BGSQuestObjective;
+
+// One objective as the player has it: the objective and the quest instance (16 bytes, layout from the 2019 PC symbols).
+class BGSInstancedQuestObjective
+{
+public:
+    BGSInstancedQuestObjective(BGSQuestObjective* apObjective, unsigned int auiInstanceID);
+    bool operator==(const BGSInstancedQuestObjective& arRhs) const;
+
+    BGSQuestObjective* pObjective;     // 0x0
+    unsigned int       uiInstanceID;   // 0x8
+};
+
+// Only the members used here are modelled (offsets from the 2019 PC symbols; the flag's name is reasoned).
+class TESQuest
+{
+public:
+    bool QCompleted() const { return bCompleted; }
+
+    char          unk000[0x50];
+    unsigned int  uiCurrentInstanceID;   // 0x50
+    char          unk054[0xA0];
+    unsigned short bEnabled : 1;         // 0xF4 (QUEST_DATA flags; the names are reasoned)
+    unsigned short bCompleted : 1;
+    unsigned short usOtherFlags : 14;
+};
+
+namespace
+{
+// Adds the targets of one objective to the target array (the visitor VisitTargets calls).
+template <class T, class A>
+struct TargetsUpdater
+{
+    BSTArray<T, A>*    pTargetArray;   // 0x00
+    TESQuest*          pQuest;         // 0x08
+    BGSQuestObjective* pObjective;     // 0x10
+    bool               bRepath;        // 0x18
+};
+}
+
+class BGSQuestObjective
+{
+public:
+    // BGSQuestObjective::VisitTargets<TargetsUpdater<TESQuestTarget*, BSScrapArrayAllocator> >
+    void VisitTargets(TargetsUpdater<TESQuestTarget*, BSScrapArrayAllocator>& arUpdater);
+};
+
+// The array's inline const iterator (a pointer; null for an empty array), with the free begin and end a range-based
+// for finds.
+template <class T>
+class ArrayConstIterator
+{
+public:
+    explicit ArrayConstIterator(const T* apItem) : pItem(apItem) {}
+    bool operator!=(const ArrayConstIterator& arRhs) const { return pItem != arRhs.pItem; }
+    ArrayConstIterator& operator++()
+    {
+        ++pItem;
+        return *this;
+    }
+    const T& operator*() const { return *pItem; }
+
+    const T* pItem;
+};
+
+template <class T, class A>
+inline ArrayConstIterator<T> begin(const BSTArray<T, A>& arArray)
+{
+    return ArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.QBuffer()));
+}
+
+template <class T, class A>
+inline ArrayConstIterator<T> end(const BSTArray<T, A>& arArray)
+{
+    return ArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.QBuffer()) + arArray.size);
+}
+
+// Index of the first item equal to the given one, or -1 (the array's inline search).
+template <class T, class A>
+inline unsigned int FindIndexOf(const BSTArray<T, A>& arArray, const T& arItem)
+{
+    unsigned int uiIndex = 0xFFFFFFFF;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+    {
+        if (static_cast<const T*>(arArray.QBuffer())[i] == arItem)
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+namespace
+{
+// Rebuilds the current targets of the objectives the player has in the quest, or clears them once it is completed.
+// src: PC_PDB_2019 0x1405eca90
+template <class T, class A>
+void UpdateCurrentTargetsUtil(BSTArray<T, A>& arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>& arPlayerObjectives, const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>& arQuestObjectives, TESQuest* apQuest, bool abRepath)
+{
+    if (apQuest->QCompleted())
+    {
+        if (arTargetArray.QBuffer())
+            arTargetArray.size = 0;
+        return;
+    }
+    for (BGSQuestObjective* pObjective : arQuestObjectives)
+    {
+        BGSInstancedQuestObjective matchItem(pObjective, apQuest->uiCurrentInstanceID);
+        if (FindIndexOf(arPlayerObjectives, matchItem) != 0xFFFFFFFF)
+        {
+            TargetsUpdater<T, A> updater = { &arTargetArray, apQuest, pObjective, abRepath };
+            pObjective->VisitTargets(updater);
+        }
+    }
+}
+
+template void UpdateCurrentTargetsUtil<TESQuestTarget*, BSScrapArrayAllocator>(BSTArray<TESQuestTarget*, BSScrapArrayAllocator>&, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>&, const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>&, TESQuest*, bool);
+}
+}   // namespace ns_UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x1405ecbe0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class TESQuestTarget;
+class BGSQuestObjective;
+
+// One objective as the player has it: the objective and the quest instance (16 bytes, layout from the 2019 PC symbols).
+class BGSInstancedQuestObjective
+{
+public:
+    BGSInstancedQuestObjective(BGSQuestObjective* apObjective, unsigned int auiInstanceID);
+    bool operator==(const BGSInstancedQuestObjective& arRhs) const;
+
+    BGSQuestObjective* pObjective;     // 0x0
+    unsigned int       uiInstanceID;   // 0x8
+};
+
+// Only the members used here are modelled (offsets from the 2019 PC symbols; the flag's name is reasoned).
+class TESQuest
+{
+public:
+    bool QCompleted() const { return bCompleted; }
+
+    char          unk000[0x50];
+    unsigned int  uiCurrentInstanceID;   // 0x50
+    char          unk054[0xA0];
+    unsigned short bEnabled : 1;         // 0xF4 (QUEST_DATA flags; the names are reasoned)
+    unsigned short bCompleted : 1;
+    unsigned short usOtherFlags : 14;
+};
+
+namespace
+{
+// Adds the targets of one objective to the target array (the visitor VisitTargets calls).
+template <class T, class A>
+struct TargetsUpdater
+{
+    BSTArray<T, A>*    pTargetArray;   // 0x00
+    TESQuest*          pQuest;         // 0x08
+    BGSQuestObjective* pObjective;     // 0x10
+    bool               bRepath;        // 0x18
+};
+}
+
+class BGSQuestObjective
+{
+public:
+    // BGSQuestObjective::VisitTargets<TargetsUpdater<TESQuestTarget*, BSTArrayHeapAllocator> >
+    void VisitTargets(TargetsUpdater<TESQuestTarget*, BSTArrayHeapAllocator>& arUpdater);
+};
+
+// The array's inline const iterator (a pointer; null for an empty array), with the free begin and end a range-based
+// for finds.
+template <class T>
+class ArrayConstIterator
+{
+public:
+    explicit ArrayConstIterator(const T* apItem) : pItem(apItem) {}
+    bool operator!=(const ArrayConstIterator& arRhs) const { return pItem != arRhs.pItem; }
+    ArrayConstIterator& operator++()
+    {
+        ++pItem;
+        return *this;
+    }
+    const T& operator*() const { return *pItem; }
+
+    const T* pItem;
+};
+
+template <class T, class A>
+inline ArrayConstIterator<T> begin(const BSTArray<T, A>& arArray)
+{
+    return ArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.QBuffer()));
+}
+
+template <class T, class A>
+inline ArrayConstIterator<T> end(const BSTArray<T, A>& arArray)
+{
+    return ArrayConstIterator<T>(arArray.size == 0 ? 0 : static_cast<const T*>(arArray.QBuffer()) + arArray.size);
+}
+
+// Index of the first item equal to the given one, or -1 (the array's inline search).
+template <class T, class A>
+inline unsigned int FindIndexOf(const BSTArray<T, A>& arArray, const T& arItem)
+{
+    unsigned int uiIndex = 0xFFFFFFFF;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+    {
+        if (static_cast<const T*>(arArray.QBuffer())[i] == arItem)
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+namespace
+{
+// Rebuilds the current targets of the objectives the player has in the quest, or clears them once it is completed.
+// src: PC_PDB_2019 0x1405ecbe0
+template <class T, class A>
+void UpdateCurrentTargetsUtil(BSTArray<T, A>& arTargetArray, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>& arPlayerObjectives, const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>& arQuestObjectives, TESQuest* apQuest, bool abRepath)
+{
+    if (apQuest->QCompleted())
+    {
+        if (arTargetArray.QBuffer())
+            arTargetArray.size = 0;
+        return;
+    }
+    for (BGSQuestObjective* pObjective : arQuestObjectives)
+    {
+        BGSInstancedQuestObjective matchItem(pObjective, apQuest->uiCurrentInstanceID);
+        if (FindIndexOf(arPlayerObjectives, matchItem) != 0xFFFFFFFF)
+        {
+            TargetsUpdater<T, A> updater = { &arTargetArray, apQuest, pObjective, abRepath };
+            pObjective->VisitTargets(updater);
+        }
+    }
+}
+
+template void UpdateCurrentTargetsUtil<TESQuestTarget*, BSTArrayHeapAllocator>(BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>&, const BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>&, const BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator>&, TESQuest*, bool);
+}
+}   // namespace ns_UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x1405ecd30
-namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_TESQuestTarget_BSScrapArrayAllocator {
+namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_BSScrapArrayAllocator {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -21486,11 +21739,11 @@ class TESQuest : public TESForm {
 class TESObjectREFR;
 
 // Sets every field of a ConditionCheckParams to its default.  src: f4decomp_symbols.json
-uint8_t* ConditionCheckParams_ctor_void(uint8_t* fields) throw();
+uint8_t* ConditionCheckParams_ctor_TESCondition(uint8_t* fields) throw();
 
 // What a condition is checked against.  src: PC_PDB_2019 ConditionCheckParams
 struct ConditionCheckParams {
-    ConditionCheckParams() { ConditionCheckParams_ctor_void(reinterpret_cast<uint8_t*>(this)); }
+    ConditionCheckParams() { ConditionCheckParams_ctor_TESCondition(reinterpret_cast<uint8_t*>(this)); }
 
     void InitFromForm(const TESForm* form);
 
@@ -21622,10 +21875,10 @@ void BGSQuestObjective::VisitTargets(Unknown_Updater& arFunc)
         }
     }
 }
-}   // namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_TESQuestTarget_BSScrapArrayAllocator
+}   // namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_BSScrapArrayAllocator
 
 // @f4 0x1405ecf10
-namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_TESQuestTarget_BSTArrayHeapAllocator {
+namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_TESQuestTarget {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -21786,7 +22039,7 @@ void BGSQuestObjective::VisitTargets(TargetsUpdater& arFunc)
         }
     }
 }
-}   // namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_TESQuestTarget_BSTArrayHeapAllocator
+}   // namespace ns_BGSQuestObjective_VisitTargets_TargetsUpdater_TESQuestTarget
 
 // @f4 0x1405ed0e0
 namespace ns_TESTopic_VisitTopicInfos_lambda_58211eaf {
@@ -21854,15 +22107,15 @@ enum ForEachResult
 };
 }
 
-extern unsigned __int64 pSaveLoadGame_2;
-void BGSSaveLoadGame_LoadForm_TESForm(unsigned __int64 saveLoadGame, TESTopicInfo* info);
+extern unsigned __int64 pSaveLoadGame;
+void BGSSaveLoadGame_LoadForm(unsigned __int64 saveLoadGame, TESTopicInfo* info);
 
 // The visitor used by TESQuest::LoadAllChildData.
 struct LoadTopicInfoVisitor
 {
     BSContainer::ForEachResult operator()(TESTopicInfo* info) const
     {
-        BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, info);
+        BGSSaveLoadGame_LoadForm(pSaveLoadGame, info);
         info->iFormFlags &= ~0x200000u;
         return BSContainer::kContinue;
     }
@@ -21899,8 +22152,8 @@ struct LoadableForm
     uint32_t flags;
 };
 
-extern FormLoadManager* pSaveLoadGame_2;
-bool BGSSaveLoadGame_LoadForm_TESForm(FormLoadManager* manager, LoadableForm* form);
+extern FormLoadManager* pSaveLoadGame;
+bool BGSSaveLoadGame_LoadForm(FormLoadManager* manager, LoadableForm* form);
 
 struct FormCollection
 {
@@ -21933,7 +22186,7 @@ int32_t FormGroup::TESTopic_VisitTopicInfos_lambda_7d47fbdd()
     LoadableForm* form;
     while (forms.Get(index, form))
     {
-        BGSSaveLoadGame_LoadForm_TESForm(pSaveLoadGame_2, form);
+        BGSSaveLoadGame_LoadForm(pSaveLoadGame, form);
         form->flags &= ~pendingLoad;
         ++index;
     }
@@ -21951,7 +22204,7 @@ public:
     void UnloadForm(TESForm* form, bool flag);
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 namespace BSContainer {
 enum ForEachResult {
@@ -21970,7 +22223,7 @@ struct TESTopic {
 struct UnloadTopicInfoFunctor {
     BSContainer::ForEachResult operator()(TESForm* form) const
     {
-        pSaveLoadGame_2->UnloadForm(form, false);
+        pSaveLoadGame->UnloadForm(form, false);
         return BSContainer::kContinue;
     }
 };
@@ -21987,7 +22240,7 @@ BSContainer::ForEachResult TESTopic_VisitTopicInfos_lambda_b1cbd501(const TESTop
 }   // namespace ns_TESTopic_VisitTopicInfos_lambda_b1cbd501
 
 // @f4 0x1405ed210
-namespace ns_BSScrapArray_BGSLocation_ctor_u_int {
+namespace ns_BSScrapArray_BGSLocation_ctor_uint {
 class BGSLocation;
 class ScrapHeap;
 
@@ -22014,10 +22267,10 @@ BGSLocationPtrScrapArray* BGSLocationPtrScrapArray::BSScrapArray(uint32_t count)
     BSTArrayBase_InitialReserve(this, functor, count, sizeof(BGSLocation*));
     return this;
 }
-}   // namespace ns_BSScrapArray_BGSLocation_ctor_u_int
+}   // namespace ns_BSScrapArray_BGSLocation_ctor_uint
 
 // @f4 0x1405ed280
-namespace ns_BSScrapArray_TESQuest_ctor_void {
+namespace ns_BSScrapArray_TESQuest_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -22040,7 +22293,7 @@ Cls* Cls::BSScrapArray_TESQuest_ctor()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSScrapArray_TESQuest_ctor_void
+}   // namespace ns_BSScrapArray_TESQuest_ctor
 
 // @f4 0x1405ed2b0
 namespace ns_BSScrapArray_TESCondition_ctor {
@@ -22125,7 +22378,7 @@ Obj* BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1405ed380
-namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_uint {
 // The scrap heap a scratch array takes its blocks from.
 class ScrapHeap;
 
@@ -22139,7 +22392,7 @@ class PointerScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 };
 
 // Builds an empty array with room for the requested number of items and returns it.
-PointerScrapArray* BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_u_int(PointerScrapArray* array, uint32_t capacity)
+PointerScrapArray* BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_uint(PointerScrapArray* array, uint32_t capacity)
 {
     array->heap = nullptr;
     array->data = nullptr;
@@ -22149,7 +22402,7 @@ PointerScrapArray* BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_u_int(Pointer
     BSTArrayBase_InitialReserve(&array->size, &functor, capacity, 0x8);
     return array;
 }
-}   // namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_ctor_uint
 
 // @f4 0x1405ed3f0
 namespace ns_BSTArray_BGSQuestInstanceText_BSTArrayHeapAllocator_ctor {
@@ -22208,7 +22461,7 @@ Obj* BSTArray_TESGlobal_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_TESGlobal_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1405ed470
-namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_ctor_void {
+namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
@@ -22231,7 +22484,7 @@ Cls* Cls::BSTArray_TESQuest_BSScrapArrayAllocator_ctor()
     BSTArrayBase_ctor(&f18);
     return this;
 }
-}   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_ctor_void
+}   // namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_ctor
 
 // @f4 0x1405ed4a0
 namespace ns_BSTArray_TESQuestStage_BSTArrayHeapAllocator_ctor {
@@ -22330,33 +22583,33 @@ Obj* BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_UNLOADED_NPC_DATA_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1405ed570
-namespace ns_BSTArray_ctor_TESQuest {
+namespace ns_BSTArray_ctor_TESObjectREFR_4 {
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_ctor_TESQuest(void* apArg1)
+void* BSTArray_ctor_TESObjectREFR_4(void* apArg1)
 {
     *(int*)apArg1 = 0x80000000;
     BSTArrayBase_ctor((char*)apArg1 + 0x10);
     return apArg1;
 }
-}   // namespace ns_BSTArray_ctor_TESQuest
+}   // namespace ns_BSTArray_ctor_TESObjectREFR_4
 
 // @f4 0x1405ed5a0
-namespace ns_BSTArray_ctor_TESQuest_2 {
+namespace ns_BSTArray_ctor_BSTSmallArray_1 {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_TESQuest_2(Obj* self)
+Obj* BSTArray_ctor_BSTSmallArray_1(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_TESQuest_2
+}   // namespace ns_BSTArray_ctor_BSTSmallArray_1
 
 // @f4 0x1405ed770
-namespace ns_BSTBTree_ctor_void_TESQuest {
+namespace ns_BSTBTree_ctor_TESQuest {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -22378,7 +22631,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTree_ctor_void_TESQuest(BlockTree* tree)
+BlockTree* BSTBTree_ctor_TESQuest(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -22391,10 +22644,10 @@ BlockTree* BSTBTree_ctor_void_TESQuest(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTBTree_ctor_void_TESQuest
+}   // namespace ns_BSTBTree_ctor_TESQuest
 
 // @f4 0x1405ed7c0
-namespace ns_BSTBTree_ctor_u_int_TESQuest {
+namespace ns_BSTBTree_ctor_BSPointerHandle_TESQuest {
 struct BlockAllocatorBase;
 
 void BSTObjectArenaScrapAllocBase_ctor(BlockAllocatorBase* allocator);
@@ -22435,19 +22688,19 @@ struct NodeList : BlockAllocatorBase
         head = node;
     }
 
-    NodeList* BSTBTree_ctor_u_int_TESQuest();
+    NodeList* BSTBTree_ctor_BSPointerHandle_TESQuest();
 };
 
 // Constructor.
-NodeList* NodeList::BSTBTree_ctor_u_int_TESQuest()
+NodeList* NodeList::BSTBTree_ctor_BSPointerHandle_TESQuest()
 {
     this->NodeList::NodeList();
     return this;
 }
-}   // namespace ns_BSTBTree_ctor_u_int_TESQuest
+}   // namespace ns_BSTBTree_ctor_BSPointerHandle_TESQuest
 
 // @f4 0x1405ed810
-namespace ns_BSTBTreePolicy_ctor_void_TESQuest {
+namespace ns_BSTBTreePolicy_ctor_TESQuest {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -22469,7 +22722,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTBTreePolicy_ctor_void_TESQuest(BlockTree* tree)
+BlockTree* BSTBTreePolicy_ctor_TESQuest(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -22482,10 +22735,10 @@ BlockTree* BSTBTreePolicy_ctor_void_TESQuest(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTBTreePolicy_ctor_void_TESQuest
+}   // namespace ns_BSTBTreePolicy_ctor_TESQuest
 
 // @f4 0x1405ed860
-namespace ns_BSTBTreePolicy_ctor_u_int_TESQuest {
+namespace ns_BSTBTreePolicy_ctor_BSPointerHandle_TESQuest {
 struct Result
 {
     uint8_t unknown000[0x20];
@@ -22506,7 +22759,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTBTreePolicy_ctor_u_int_TESQuest(Object* object)
+Object* BSTBTreePolicy_ctor_BSPointerHandle(Object* object)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -22519,7 +22772,7 @@ Object* BSTBTreePolicy_ctor_u_int_TESQuest(Object* object)
     object->unknown010 = result;
     return object;
 }
-}   // namespace ns_BSTBTreePolicy_ctor_u_int_TESQuest
+}   // namespace ns_BSTBTreePolicy_ctor_BSPointerHandle_TESQuest
 
 // @f4 0x1405ed8f0
 namespace ns_BSTEventSource_QuestStatus_Event_ctor {
@@ -22584,9 +22837,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1405ed960 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1405ed960();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -22595,13 +22848,13 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_1405ed960::BSTEventSource_1405ed960() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESQuestEvent_Event_ctor
 
 // @f4 0x1405eda50
-namespace ns_BSTHashMapBase_ctor_void_TESQuest {
+namespace ns_BSTHashMapBase_ctor_TESQuest {
 struct TreeBlock
 {
 	uint8_t unk00[0x30];
@@ -22623,7 +22876,7 @@ void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
 TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
 
 // Sets up an empty tree with one root block.
-BlockTree* BSTHashMapBase_ctor_void_TESQuest(BlockTree* tree)
+BlockTree* BSTHashMapBase_ctor_TESQuest(BlockTree* tree)
 {
 	BSTObjectArenaScrapAllocBase_ctor(tree);
 	tree->depth = 6;
@@ -22636,10 +22889,10 @@ BlockTree* BSTHashMapBase_ctor_void_TESQuest(BlockTree* tree)
 	tree->root = root;
 	return tree;
 }
-}   // namespace ns_BSTHashMapBase_ctor_void_TESQuest
+}   // namespace ns_BSTHashMapBase_ctor_TESQuest
 
 // @f4 0x1405edaa0
-namespace ns_BSTHashMapBase_ctor_u_int_TESQuest {
+namespace ns_BSTHashMapBase_ctor_BSPointerHandle_TESQuest {
 struct ScratchHeap;
 
 struct PoolBlock {
@@ -22662,10 +22915,10 @@ struct BlockPool : PoolAllocator {
     PoolBlock* first;
     PoolBlock* freeBlocks;
 
-    BlockPool* BSTHashMapBase_ctor_u_int_TESQuest();
+    BlockPool* BSTHashMapBase_ctor_BSPointerHandle_TESQuest();
 };
 
-BlockPool* BlockPool::BSTHashMapBase_ctor_u_int_TESQuest() {
+BlockPool* BlockPool::BSTHashMapBase_ctor_BSPointerHandle_TESQuest() {
     BSTObjectArenaScrapAllocBase_ctor();
     blockCapacity = 8;
     count = 0;
@@ -22677,7 +22930,7 @@ BlockPool* BlockPool::BSTHashMapBase_ctor_u_int_TESQuest() {
     first = block;
     return this;
 }
-}   // namespace ns_BSTHashMapBase_ctor_u_int_TESQuest
+}   // namespace ns_BSTHashMapBase_ctor_BSPointerHandle_TESQuest
 
 // @f4 0x1405edaf0
 namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor {
@@ -22709,78 +22962,3 @@ void* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor(void* apArg1)
     return apArg1;
 }
 }   // namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor
-
-// @f4 0x1405edcf0
-namespace ns_BSTScrapSet_TESQuest_ctor {
-struct TreeBlock
-{
-	uint8_t unk00[0x30];
-	TreeBlock* parent;
-	uint8_t unk38[0x30];
-	uint32_t count;
-};
-
-struct BlockTree
-{
-	void* allocator;
-	uint32_t size;
-	uint32_t depth;
-	TreeBlock* root;
-	TreeBlock* cursor;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(BlockTree* tree);
-TreeBlock* BSTObjectArenaScrapAlloc_Allocate(BlockTree* tree, uint32_t blockSize);
-
-// Sets up an empty tree with one root block.
-BlockTree* BSTScrapSet_TESQuest_ctor(BlockTree* tree)
-{
-	BSTObjectArenaScrapAllocBase_ctor(tree);
-	tree->depth = 6;
-	tree->size = 0;
-	tree->root = NULL;
-	tree->cursor = NULL;
-	TreeBlock* root = BSTObjectArenaScrapAlloc_Allocate(tree, 0x80);
-	root->count = 0;
-	root->parent = NULL;
-	tree->root = root;
-	return tree;
-}
-}   // namespace ns_BSTScrapSet_TESQuest_ctor
-
-// @f4 0x1405edd40
-namespace ns_BSTScrapSet_ctor_u_int {
-struct Result
-{
-    uint8_t unknown000[0x20];
-    void* unknown020;
-    uint8_t unknown028[0x40];
-    uint32_t unknown068;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
-
-Object* BSTScrapSet_ctor_u_int(Object* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 8;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
-    result->unknown020 = nullptr;
-    object->unknown010 = result;
-    return object;
-}
-}   // namespace ns_BSTScrapSet_ctor_u_int

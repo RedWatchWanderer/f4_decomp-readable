@@ -14,7 +14,7 @@
 #include <stdio.h>
 
 // @f4 0x140a0e4d0
-namespace ns_lambda_3763db3e_ctor_HUDAmmoCounter {
+namespace ns_HUDAmmoCounter_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -22,16 +22,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_HUDAmmoCounter(PairB220* self, void* first, void* second)
+PairB220* HUDAmmoCounter_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_HUDAmmoCounter
+}   // namespace ns_HUDAmmoCounter_lambda_3763db3e_ctor
 
 // @f4 0x140a0e4f0
-namespace ns_lambda_3763db3e_operator_call_HUDAmmoCounter {
+namespace ns_HUDAmmoCounter_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -41,10 +41,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_HUDAmmoCounter(void **item);
+    bool HUDAmmoCounter_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_HUDAmmoCounter(void **item)
+bool HolderStub::HUDAmmoCounter_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -54,7 +54,7 @@ bool HolderStub::lambda_3763db3e_operator_call_HUDAmmoCounter(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_HUDAmmoCounter
+}   // namespace ns_HUDAmmoCounter_lambda_3763db3e_operator_call
 
 // @f4 0x140a0e6a0
 namespace ns_HUDAmmoCounter_UpdateDisplayObject {
@@ -111,14 +111,14 @@ protected:
 };
 extern void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase *);
 extern SettingT<INISettingCollection> uAmmoCounterFadeTimeMS;
-extern const char string_2[];
+extern const char str_empty[];
 
 struct FixedText {
   char buffer[64];
   char *data;
   unsigned short length, capacity;
   FixedText() : data(0), length(0), capacity(0) {}
-  const char *c_str() const { return data ? data : string_2; }
+  const char *c_str() const { return data ? data : str_empty; }
 };
 extern int BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(FixedText *, const char *, ...);
 
@@ -212,7 +212,7 @@ struct ClipCountChangedInputs {
   LimitedClipAmmo &limitedClipAmmo;
 };
 typedef LazyValue<bool, ClipCountChangedInputs> ClipCountChanged;
-extern bool lambda_464fb854_operator_call(ClipCountChangedInputs *);
+extern bool HUDAmmoCounter_lambda_464fb854_operator_call(ClipCountChangedInputs *);
 
 struct TotalCountChangedInputs {
   HasAmmoValue &hasAmmoValue;
@@ -220,7 +220,7 @@ struct TotalCountChangedInputs {
   LimitedReserveAmmo &limitedReserveAmmo;
 };
 typedef LazyValue<bool, TotalCountChangedInputs> TotalCountChanged;
-extern bool lambda_2a04e074_operator_call(TotalCountChangedInputs *);
+extern bool HUDAmmoCounter_lambda_2a04e074_operator_call(TotalCountChangedInputs *);
 
 struct WeaponStateChangedInputs {
   HasWeaponState &hasWeaponState;
@@ -228,7 +228,7 @@ struct WeaponStateChangedInputs {
   WeaponState &weaponState;
 };
 typedef LazyValue<bool, WeaponStateChangedInputs> WeaponStateChanged;
-extern bool lambda_f729c8d8_operator_call(WeaponStateChangedInputs *);
+extern bool HUDAmmoCounter_lambda_f729c8d8_operator_call(WeaponStateChangedInputs *);
 
 struct CrosshairModeChangedInputs {
   HasCrosshairMode &hasCrosshairMode;
@@ -236,7 +236,7 @@ struct CrosshairModeChangedInputs {
   NextCrosshairMode &nextCrosshairMode;
 };
 typedef LazyValue<bool, CrosshairModeChangedInputs> CrosshairModeChanged;
-extern bool lambda_6c63619a_operator_call(CrosshairModeChangedInputs *);
+extern bool HUDAmmoCounter_lambda_6c63619a_operator_call(CrosshairModeChangedInputs *);
 
 struct HasWeaponReticleInputs {
   HUDAmmoCounter *counter;
@@ -265,7 +265,7 @@ struct SuppressAmmoCounterInputs {
   HUDAmmoCounter *counter;
 };
 typedef LazyValue<bool, SuppressAmmoCounterInputs> SuppressAmmoCounter;
-extern bool lambda_d6ba5849_operator_call(SuppressAmmoCounterInputs *);
+extern bool HUDAmmoCounter_lambda_d6ba5849_operator_call(SuppressAmmoCounterInputs *);
 
 struct DisplayAndWeaponEvents {
   SuppressAmmoCounter &suppressAmmoCounter;
@@ -289,7 +289,7 @@ struct RefreshTimerInputs {
       : display(other.display), changes(other.changes) {}
 };
 typedef LazyValue<bool, RefreshTimerInputs> RefreshTimer;
-extern bool lambda_6f50c1c6_operator_call(RefreshTimerInputs *);
+extern bool HUDAmmoCounter_lambda_6f50c1c6_operator_call(RefreshTimerInputs *);
 
 // src: PC_PDB_2019 0x140a0e6a0
 void HUDAmmoCounter::UpdateDisplayObject() {
@@ -329,19 +329,19 @@ void HUDAmmoCounter::UpdateDisplayObject() {
   ClipCountChangedInputs clipCountChangedInputs = {hasAmmoValue, this,
                                                    limitedClipAmmo};
   ClipCountChanged clipCountChanged(clipCountChangedInputs);
-  clipCountChanged.cached.set(lambda_464fb854_operator_call(&clipCountChanged.inputs));
+  clipCountChanged.cached.set(HUDAmmoCounter_lambda_464fb854_operator_call(&clipCountChanged.inputs));
   TotalCountChangedInputs totalCountChangedInputs = {hasAmmoValue, this,
                                                      limitedReserveAmmo};
   TotalCountChanged totalCountChanged(totalCountChangedInputs);
-  totalCountChanged.cached.set(lambda_2a04e074_operator_call(&totalCountChanged.inputs));
+  totalCountChanged.cached.set(HUDAmmoCounter_lambda_2a04e074_operator_call(&totalCountChanged.inputs));
   WeaponStateChangedInputs weaponStateChangedInputs = {hasWeaponState, this,
                                                        weaponState};
   WeaponStateChanged weaponStateChanged(weaponStateChangedInputs);
-  weaponStateChanged.cached.set(lambda_f729c8d8_operator_call(&weaponStateChanged.inputs));
+  weaponStateChanged.cached.set(HUDAmmoCounter_lambda_f729c8d8_operator_call(&weaponStateChanged.inputs));
   CrosshairModeChangedInputs crosshairModeChangedInputs = {
       hasCrosshairMode, this, nextCrosshairMode};
   CrosshairModeChanged crosshairModeChanged(crosshairModeChangedInputs);
-  crosshairModeChanged.cached.set(lambda_6c63619a_operator_call(&crosshairModeChanged.inputs));
+  crosshairModeChanged.cached.set(HUDAmmoCounter_lambda_6c63619a_operator_call(&crosshairModeChanged.inputs));
   {
     HasWeaponReticleInputs hasWeaponReticleInputs = {this};
     HasWeaponReticle hasWeaponReticle(hasWeaponReticleInputs);
@@ -360,21 +360,21 @@ void HUDAmmoCounter::UpdateDisplayObject() {
                                    clipCountChanged, totalCountChanged};
     RefreshTimerInputs refreshTimerInputs(display, changes);
     RefreshTimer refreshTimer(refreshTimerInputs);
-    suppressAmmoCounter.cached.set(lambda_d6ba5849_operator_call(&suppressAmmoCounter.inputs));
+    suppressAmmoCounter.cached.set(HUDAmmoCounter_lambda_d6ba5849_operator_call(&suppressAmmoCounter.inputs));
     if (suppressAmmoCounter.cached.value && IsWidgetDisplayEnabled())
       HUDComponentBase_DisableWidgetDisplay(this);
-    if (lambda_6f50c1c6_operator_call(&refreshTimer.inputs))
+    if (HUDAmmoCounter_lambda_6f50c1c6_operator_call(&refreshTimer.inputs))
       EnableWidgetDisplayMS(uAmmoCounterFadeTimeMS.uValue.u);
   }
   if (!clipCountChanged.cached.engaged)
-    clipCountChanged.cached.set(lambda_464fb854_operator_call(&clipCountChanged.inputs));
+    clipCountChanged.cached.set(HUDAmmoCounter_lambda_464fb854_operator_call(&clipCountChanged.inputs));
   if (clipCountChanged.cached.value) {
     FixedText clipText;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&clipText, "%03u", CurrentClipCount.value);
     ClipCount_tf.SetText(clipText.c_str());
   }
   if (!totalCountChanged.cached.engaged)
-    totalCountChanged.cached.set(lambda_2a04e074_operator_call(&totalCountChanged.inputs));
+    totalCountChanged.cached.set(HUDAmmoCounter_lambda_2a04e074_operator_call(&totalCountChanged.inputs));
   if (totalCountChanged.cached.value) {
     FixedText reserveText;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&reserveText, "%03u", CurrentReserveCount.value);
@@ -399,10 +399,10 @@ struct HudEventRegistry
     HudEventSource source;
 };
 
-extern HudEventRegistry* BSTSingletonSDMBase_pinstanceS_134;
+extern HudEventRegistry* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
+extern const void* const HUDExplosiveAmmoCounter_vftable_BSGFxDisplayObject[];
+extern const void* const HUDExplosiveAmmoCounter_vftable_BSTEventSink[];
 extern const void* const HUDExplosiveAmmoCounter_vftable[];
-extern const void* const HUDExplosiveAmmoCounter_vftable_2[];
-extern const void* const HUDExplosiveAmmoCounter_vftable_3[];
 extern const void* const BSTEventSink_HUDExplosiveAmmoCounterData_vftable[];
 
 struct HudFlashValue
@@ -431,11 +431,11 @@ void HUDComponentBase_dtor(HUDExplosiveAmmoCounter* counter);
 
 void HUDExplosiveAmmoCounter::HUDExplosiveAmmoCounter_dtor()
 {
-    dispatch = HUDExplosiveAmmoCounter_vftable;
-    menuEvents.dispatch = HUDExplosiveAmmoCounter_vftable_2;
-    dataEvents.dispatch = HUDExplosiveAmmoCounter_vftable_3;
+    dispatch = HUDExplosiveAmmoCounter_vftable_BSGFxDisplayObject;
+    menuEvents.dispatch = HUDExplosiveAmmoCounter_vftable_BSTEventSink;
+    dataEvents.dispatch = HUDExplosiveAmmoCounter_vftable;
 
-    HudEventRegistry* registry = BSTSingletonSDMBase_pinstanceS_134;
+    HudEventRegistry* registry = BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
     if (registry)
         BSTEventSource_HUDExplosiveAmmoCounterData_UnregisterSink(&registry->source, &dataEvents);
 
@@ -458,11 +458,11 @@ struct LocalString {
     uint32_t length;
 };
 
-extern const char string_6[];
-extern const char string_2[];
+extern const char str_u[];
+extern const char str_empty[];
 
 inline const char* LocalString::c_str() const {
-    return data ? data : string_2;
+    return data ? data : str_empty;
 }
 extern uint32_t uAmmoCounterFadeTimeMS_uValue_str;
 void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(LocalString* string, const char* format, uint32_t value);
@@ -489,7 +489,7 @@ struct CountWidget {
 void CountWidget::HUDExplosiveAmmoCounter_UpdateDisplayObject() {
     if (dirty) {
         LocalString text;
-        BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&text, string_6, count > 99 ? 99 : count);
+        BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&text, str_u, count > 99 ? 99 : count);
         BSGFxDisplayObject_SetText(reinterpret_cast<LabelText*>(label), text.c_str());
         BSGFxDisplayObject_GotoAndStopI(reinterpret_cast<Counter*>(counter), total);
         HUDComponentBase_EnableWidgetDisplayMS(uAmmoCounterFadeTimeMS_uValue_str);
@@ -529,12 +529,12 @@ unsigned int HUDExplosiveAmmoCounter_ProcessEvent(Object* apThis, Arg1* apArg1)
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
 
 // @f4 0x140a0ed80
-namespace ns_lambda_31be82fb_ctor {
-void* lambda_31be82fb_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_31be82fb_ctor
+namespace ns_HUDAmmoCounter_lambda_31be82fb_ctor {
+void* HUDAmmoCounter_lambda_31be82fb_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_HUDAmmoCounter_lambda_31be82fb_ctor
 
 // @f4 0x140a0ed90
-namespace ns_lambda_31be82fb_operator_call {
+namespace ns_HUDAmmoCounter_lambda_31be82fb_operator_call {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name); // lock
 
 // Holds a spin lock until released.
@@ -584,13 +584,13 @@ struct State
 
 struct Owner
 {
-    Result* lambda_31be82fb_operator_call(Result* result);
+    Result* HUDAmmoCounter_lambda_31be82fb_operator_call(Result* result);
 
     State* state; // 0x00
 };
 
 // Takes, under the lock, a copy of the state's value and its changed flag, clearing the flag.
-Result* Owner::lambda_31be82fb_operator_call(Result* result)
+Result* Owner::HUDAmmoCounter_lambda_31be82fb_operator_call(Result* result)
 {
     State* source = state;
     Locker locker(&source->lock);
@@ -605,10 +605,10 @@ Result* Owner::lambda_31be82fb_operator_call(Result* result)
     locker.Release();
     return result;
 }
-}   // namespace ns_lambda_31be82fb_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_31be82fb_operator_call
 
 // @f4 0x140a0ee40
-namespace ns_lambda_ce88a556_operator_call {
+namespace ns_HUDAmmoCounter_lambda_ce88a556_operator_call {
 class ByteLookupKey;
 
 // src: reasoned name. The record the lookup returns; the test reads its byte at +0xc.
@@ -620,14 +620,14 @@ struct ByteLookupRecord {
 ByteLookupRecord* BSTCachedCalculation_lambda_31be82fb_operator_call(ByteLookupKey* key);  // finds the record for the key
 
 // src: reasoned name (one instance of a getter template). Looks the held key up and returns the record's flag.
-bool lambda_ce88a556_operator_call(ByteLookupKey** holder)
+bool HUDAmmoCounter_lambda_ce88a556_operator_call(ByteLookupKey** holder)
 {
     return BSTCachedCalculation_lambda_31be82fb_operator_call(*holder)->value;
 }
-}   // namespace ns_lambda_ce88a556_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_ce88a556_operator_call
 
 // @f4 0x140a0ee70
-namespace ns_lambda_6ea7338b_operator_call {
+namespace ns_HUDAmmoCounter_lambda_6ea7338b_operator_call {
 class LookupKey;
 
 // src: reasoned name. The record the lookup returns; the walk reads its byte at +0x8.
@@ -645,14 +645,14 @@ struct LookupHolder {
 
 // src: reasoned name (one instance of a field getter template). Returns the byte at +0x8 of the record found for
 // the held key.
-uint8_t lambda_6ea7338b_operator_call(const LookupHolder* holder)
+uint8_t HUDAmmoCounter_lambda_6ea7338b_operator_call(const LookupHolder* holder)
 {
     return BSTCachedCalculation_lambda_31be82fb_operator_call(holder->key)->value;
 }
-}   // namespace ns_lambda_6ea7338b_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_6ea7338b_operator_call
 
 // @f4 0x140a0eea0
-namespace ns_lambda_1450c01c_operator_call {
+namespace ns_HUDAmmoCounter_lambda_1450c01c_operator_call {
 struct Object;
 struct Result0;
 struct Arg1;
@@ -674,19 +674,19 @@ struct Arg1
 
 Result0* BSTCachedCalculation_lambda_31be82fb_operator_call(unsigned __int64);
 
-Arg1* lambda_1450c01c_operator_call(Object* apThis, Arg1* apArg1)
+Arg1* HUDAmmoCounter_lambda_1450c01c_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Result0* r0 = BSTCachedCalculation_lambda_31be82fb_operator_call(apThis->u0);
 	apArg1->u0 = r0->u0;
 	return apArg1;
 }
-}   // namespace ns_lambda_1450c01c_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_1450c01c_operator_call
 
 // @f4 0x140a0eee0
-namespace ns_lambda_ffbf4f07_operator_call {
+namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call {
 uint64_t BSTCachedCalculation_lambda_31be82fb_operator_call(uint64_t);
 
-uint64_t lambda_ffbf4f07_operator_call(uint64_t *argument1)
+uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *argument1)
 
 {
 
@@ -725,10 +725,10 @@ uint64_t lambda_ffbf4f07_operator_call(uint64_t *argument1)
   return value3;
 
 }
-}   // namespace ns_lambda_ffbf4f07_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call
 
 // @f4 0x140a0ef30
-namespace ns_lambda_03cacf6b_operator_call {
+namespace ns_HUDAmmoCounter_lambda_03cacf6b_operator_call {
 // src: reasoned name. Two 32-bit halves read together.
 struct TwoHalves {
     uint32_t low;   // 00
@@ -750,7 +750,7 @@ struct LazyHalvesHolder {
 };
 
 // src: reasoned name (one instance of a template). Reads the halves the first time; returns the high one.
-uint32_t lambda_03cacf6b_operator_call(LazyHalvesHolder* holder)
+uint32_t HUDAmmoCounter_lambda_03cacf6b_operator_call(LazyHalvesHolder* holder)
 {
     LazyHalves* halves = holder->halves;
     if (!halves->isSet) {
@@ -761,10 +761,10 @@ uint32_t lambda_03cacf6b_operator_call(LazyHalvesHolder* holder)
     }
     return halves->value.high;
 }
-}   // namespace ns_lambda_03cacf6b_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_03cacf6b_operator_call
 
 // @f4 0x140a0ef90
-namespace ns_lambda_1a1f376f_operator_call {
+namespace ns_HUDAmmoCounter_lambda_1a1f376f_operator_call {
 struct AmmoCounterCache
 {
     uint64_t ammoInfo;
@@ -806,7 +806,7 @@ extern "C" const int& BSTCachedCalculation_lambda_ffbf4f07_operator_call(AmmoCou
 extern "C" const int& BSTCachedCalculation_lambda_03cacf6b_operator_call(AmmoCountCalculation* source);
 
 // src: PC_PDB_2019 0x140a0ef90
-bool lambda_1a1f376f_operator_call(AmmoCounterHandle* handle)
+bool HUDAmmoCounter_lambda_1a1f376f_operator_call(AmmoCounterHandle* handle)
 {
     AmmoCounterState* state = handle->state;
     if (!state->initialized)
@@ -819,10 +819,10 @@ bool lambda_1a1f376f_operator_call(AmmoCounterHandle* handle)
 
     return false;
 }
-}   // namespace ns_lambda_1a1f376f_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_1a1f376f_operator_call
 
 // @f4 0x140a0f010
-namespace ns_lambda_e0edfe61_operator_call {
+namespace ns_HUDAmmoCounter_lambda_e0edfe61_operator_call {
 template <class T>
 struct Optional
 {
@@ -875,18 +875,18 @@ struct CountQuery
 {
     LazyCount* count;
 
-    uint32_t lambda_e0edfe61_operator_call();
+    uint32_t HUDAmmoCounter_lambda_e0edfe61_operator_call();
 };
 
-uint32_t CountQuery::lambda_e0edfe61_operator_call()
+uint32_t CountQuery::HUDAmmoCounter_lambda_e0edfe61_operator_call()
 {
     uint32_t value = count->Get();
     return value > 999 ? 999 : value;
 }
-}   // namespace ns_lambda_e0edfe61_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_e0edfe61_operator_call
 
 // @f4 0x140a0f090
-namespace ns_lambda_8a64afcb_operator_call {
+namespace ns_HUDAmmoCounter_lambda_8a64afcb_operator_call {
 // src: PC_PDB_2019 0x140a0f090
 
 template <class T>
@@ -950,20 +950,20 @@ struct Outer {
     Inner* inner;
 };
 
-uint32_t lambda_8a64afcb_operator_call(Outer** a0)
+uint32_t HUDAmmoCounter_lambda_8a64afcb_operator_call(Outer** a0)
 {
     uint32_t count = (*a0)->GetCount();
     return count > 999 ? 999 : count;
 }
-}   // namespace ns_lambda_8a64afcb_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_8a64afcb_operator_call
 
 // @f4 0x140a0f110
-namespace ns_lambda_e2dcf18f_operator_call {
+namespace ns_HUDAmmoCounter_lambda_e2dcf18f_operator_call {
 // addr: 0x140a0f110
 // src: public symbol name, PC_PDB_2019 0x140a0f110
 // HUDAmmoCounter lambda: takes and clears the pending flag under the data lock.
 
-struct HUDAmmoCounter_140a0f110
+struct LocalHUDAmmoCounter
 {
     char base[0x1e2];
     bool pendingUpdate;
@@ -973,24 +973,24 @@ struct HUDAmmoCounter_140a0f110
 
 struct Lambda
 {
-    bool lambda_e2dcf18f_operator_call();
+    bool HUDAmmoCounter_lambda_e2dcf18f_operator_call();
 
-    HUDAmmoCounter_140a0f110* self;
+    LocalHUDAmmoCounter* self;
 };
 
-bool Lambda::lambda_e2dcf18f_operator_call()
+bool Lambda::HUDAmmoCounter_lambda_e2dcf18f_operator_call()
 {
-    HUDAmmoCounter_140a0f110* owner = self;
+    LocalHUDAmmoCounter* owner = self;
     BSAutoLock<BSSpinLock> locker(owner->dataLock);
     bool result[3];
     result[2] = owner->pendingUpdate;
     owner->pendingUpdate = false;
     return result[2];
 }
-}   // namespace ns_lambda_e2dcf18f_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_e2dcf18f_operator_call
 
 // @f4 0x140a0f1a0
-namespace ns_lambda_4010ab3c_operator_call {
+namespace ns_HUDAmmoCounter_lambda_4010ab3c_operator_call {
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -1005,7 +1005,7 @@ struct OutputRecord {
 };
 
 
-uint32_t * lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
+uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
 {
   OutputRecord *out;
   uint32_t *value1;
@@ -1027,10 +1027,10 @@ uint32_t * lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
 
   return argument2;
 }
-}   // namespace ns_lambda_4010ab3c_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_4010ab3c_operator_call
 
 // @f4 0x140a0f250
-namespace ns_lambda_1c90b0f7_operator_call {
+namespace ns_HUDAmmoCounter_lambda_1c90b0f7_operator_call {
 class LookupKey;
 
 // src: reasoned name. The record the lookup returns; the walk reads its byte at +0x4.
@@ -1048,26 +1048,26 @@ struct LookupHolder {
 
 // src: reasoned name (one instance of a field getter template). Returns the byte at +0x4 of the record found for
 // the held key.
-uint8_t lambda_1c90b0f7_operator_call(const LookupHolder* holder)
+uint8_t HUDAmmoCounter_lambda_1c90b0f7_operator_call(const LookupHolder* holder)
 {
     return BSTCachedCalculation_lambda_4010ab3c_operator_call(holder->key)->value;
 }
-}   // namespace ns_lambda_1c90b0f7_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_1c90b0f7_operator_call
 
 // @f4 0x140a0f280
-namespace ns_lambda_789b706f_operator_call {
+namespace ns_HUDAmmoCounter_lambda_789b706f_operator_call {
 class LookupKeyF280;
 uint32_t* BSTCachedCalculation_lambda_4010ab3c_operator_call(LookupKeyF280* key);  // finds the value for the key
 
 // src: reasoned name. Looks the held key up and returns the 32-bit value found.
-uint32_t lambda_789b706f_operator_call(LookupKeyF280* const* holder)
+uint32_t HUDAmmoCounter_lambda_789b706f_operator_call(LookupKeyF280* const* holder)
 {
     return *BSTCachedCalculation_lambda_4010ab3c_operator_call(*holder);
 }
-}   // namespace ns_lambda_789b706f_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_789b706f_operator_call
 
 // @f4 0x140a0f2b0
-namespace ns_lambda_2e96cedd_operator_call {
+namespace ns_HUDAmmoCounter_lambda_2e96cedd_operator_call {
 struct OptionalValue
 {
     OptionalValue() throw() : hasValue(false) {}
@@ -1114,10 +1114,10 @@ struct Handle
 {
     SharedData* data;
 
-    Result lambda_2e96cedd_operator_call();
+    Result HUDAmmoCounter_lambda_2e96cedd_operator_call();
 };
 
-Result Handle::lambda_2e96cedd_operator_call()
+Result Handle::HUDAmmoCounter_lambda_2e96cedd_operator_call()
 {
     SharedData* d = data;
     BSAutoLock guard(&d->lock);
@@ -1126,10 +1126,10 @@ Result Handle::lambda_2e96cedd_operator_call()
     d->flag = false;
     return result;
 }
-}   // namespace ns_lambda_2e96cedd_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_2e96cedd_operator_call
 
 // @f4 0x140a0f360
-namespace ns_lambda_452f7903_operator_call {
+namespace ns_HUDAmmoCounter_lambda_452f7903_operator_call {
 class LookupKey;
 
 // src: reasoned name. The record the lookup returns; the walk reads its byte at +0x4.
@@ -1147,26 +1147,26 @@ struct LookupHolder {
 
 // src: reasoned name (one instance of a field getter template). Returns the byte at +0x4 of the record found for
 // the held key.
-uint8_t lambda_452f7903_operator_call(const LookupHolder* holder)
+uint8_t HUDAmmoCounter_lambda_452f7903_operator_call(const LookupHolder* holder)
 {
     return BSTCachedCalculation_lambda_2e96cedd_operator_call(holder->key)->value;
 }
-}   // namespace ns_lambda_452f7903_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_452f7903_operator_call
 
 // @f4 0x140a0f390
-namespace ns_lambda_863e09c6_operator_call {
+namespace ns_HUDAmmoCounter_lambda_863e09c6_operator_call {
 class LookupKeyF390;
 uint32_t* BSTCachedCalculation_lambda_2e96cedd_operator_call(LookupKeyF390* key);  // finds the value for the key
 
 // src: reasoned name. Looks the held key up and returns the 32-bit value found.
-uint32_t lambda_863e09c6_operator_call(LookupKeyF390* const* holder)
+uint32_t HUDAmmoCounter_lambda_863e09c6_operator_call(LookupKeyF390* const* holder)
 {
     return *BSTCachedCalculation_lambda_2e96cedd_operator_call(*holder);
 }
-}   // namespace ns_lambda_863e09c6_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_863e09c6_operator_call
 
 // @f4 0x140a0f3d0
-namespace ns_lambda_464fb854_operator_call {
+namespace ns_HUDAmmoCounter_lambda_464fb854_operator_call {
 // Template matching BSTOptional<T> layout in HUDAmmoCounter (0x140a0e530 / 0x140a13e60).
 template <class T>
 class BSTOptional {
@@ -1252,14 +1252,14 @@ struct ShowAmmoCalculation {
     }
 };
 
-extern "C" uint32_t lambda_e0edfe61_operator_call(const void* apCalculation);
+extern "C" uint32_t HUDAmmoCounter_lambda_e0edfe61_operator_call(const void* apCalculation);
 
 struct AmmoCountCalculation {
     typedef uint32_t ResultType;
     void* pSource;
 
     uint32_t operator()() const {
-        return lambda_e0edfe61_operator_call(this);
+        return HUDAmmoCounter_lambda_e0edfe61_operator_call(this);
     }
 };
 
@@ -1292,14 +1292,14 @@ struct AmmoDisplayCheckFunctor {
 };
 
 // src: PC_PDB_2019 0x140a0f3d0
-extern "C" bool lambda_464fb854_operator_call(const AmmoDisplayCheckFunctor* apContext) {
+extern "C" bool HUDAmmoCounter_lambda_464fb854_operator_call(const AmmoDisplayCheckFunctor* apContext) {
     return (*apContext->pbShowAmmo)() &&
            apContext->pCounter->cachedClipCount.SetValueIfDifferent((*apContext->puAmmoCount)());
 }
-}   // namespace ns_lambda_464fb854_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_464fb854_operator_call
 
 // @f4 0x140a0f4c0
-namespace ns_lambda_2a04e074_operator_call {
+namespace ns_HUDAmmoCounter_lambda_2a04e074_operator_call {
 template <class T>
 class BSTOptional
 {
@@ -1364,8 +1364,8 @@ PlayerAmmoCountEventValueData& BSTCachedCalculation_lambda_31be82fb_operator_cal
 // Stand-in for <lambda_8a64afcbe7eaa393d672becf32ca09da> (0x140a0f090).
 struct AmmoCountLambda
 {
-    uint32_t lambda_8a64afcb_operator_call() const;
-    uint32_t operator()() const { return lambda_8a64afcb_operator_call(); }
+    uint32_t HUDAmmoCounter_lambda_8a64afcb_operator_call() const;
+    uint32_t operator()() const { return HUDAmmoCounter_lambda_8a64afcb_operator_call(); }
 
     void* pCapture;
 };
@@ -1387,7 +1387,7 @@ struct HUDAmmoCounterData
 // Stand-in for <lambda_2a04e074e365a5cb3761d51edc823ce2> (HUDAmmoCounter.cpp): captures by reference.
 struct UpdateAmmoCountLambda
 {
-    bool lambda_2a04e074_operator_call() const;
+    bool HUDAmmoCounter_lambda_2a04e074_operator_call() const;
 
     BSTCachedCalculation<bool, ShownLambda>&         rShown;
     HUDAmmoCounterData&                              rData;
@@ -1395,14 +1395,14 @@ struct UpdateAmmoCountLambda
 };
 
 // src: PC_PDB_2019 0x140a0f4c0 (<lambda_2a04e074e365a5cb3761d51edc823ce2>::operator())
-bool UpdateAmmoCountLambda::lambda_2a04e074_operator_call() const
+bool UpdateAmmoCountLambda::HUDAmmoCounter_lambda_2a04e074_operator_call() const
 {
     return rShown() && rData.optAmmoCount.SetValueIfDifferent(rAmmoCount());
 }
-}   // namespace ns_lambda_2a04e074_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_2a04e074_operator_call
 
 // @f4 0x140a0f5b0
-namespace ns_lambda_f729c8d8_operator_call {
+namespace ns_HUDAmmoCounter_lambda_f729c8d8_operator_call {
 template <class T>
 class BSTOptional
 {
@@ -1482,7 +1482,7 @@ struct HUDAmmoCounterData
 // Stand-in for <lambda_f729c8d81003cfa60821a82fa9c49dc2> (HUDAmmoCounter.cpp): captures by reference.
 struct UpdateAmmoCountLambda
 {
-    bool lambda_f729c8d8_operator_call() const;
+    bool HUDAmmoCounter_lambda_f729c8d8_operator_call() const;
 
     BSTCachedCalculation<bool, HasCountLambda>&      rShown;
     HUDAmmoCounterData&                              rData;
@@ -1490,14 +1490,14 @@ struct UpdateAmmoCountLambda
 };
 
 // src: PC_PDB_2019 0x140a0f5b0 (<lambda_f729c8d81003cfa60821a82fa9c49dc2>::operator())
-bool UpdateAmmoCountLambda::lambda_f729c8d8_operator_call() const
+bool UpdateAmmoCountLambda::HUDAmmoCounter_lambda_f729c8d8_operator_call() const
 {
     return rShown() && rData.optAmmoCount.SetValueIfDifferent(rAmmoCount());
 }
-}   // namespace ns_lambda_f729c8d8_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_f729c8d8_operator_call
 
 // @f4 0x140a0f6a0
-namespace ns_lambda_6c63619a_operator_call {
+namespace ns_HUDAmmoCounter_lambda_6c63619a_operator_call {
 // Template matching BSTOptional<T> layout in HUDAmmoCounter (0x140a0e530 / 0x140a13e60).
 template <class T>
 class BSTOptional {
@@ -1542,11 +1542,11 @@ struct EventData {
 };
 
 template <class T>
-struct BSTOptional_140a144c0 : public T {};
+struct LocalBSTOptional : public T {};
 
 class EventSink {
 public:
-    const BSTOptional_140a144c0<EventData>& GetEventData();
+    const LocalBSTOptional<EventData>& GetEventData();
 };
 
 template <class Func>
@@ -1615,14 +1615,14 @@ struct AmmoReserveCheckFunctor {
 };
 
 // src: PC_PDB_2019 0x140a0f6a0
-extern "C" bool lambda_6c63619a_operator_call(const AmmoReserveCheckFunctor* apContext) {
+extern "C" bool HUDAmmoCounter_lambda_6c63619a_operator_call(const AmmoReserveCheckFunctor* apContext) {
     return (*apContext->pbShouldShow)() &&
            apContext->pCounter->cachedAmmoDisplay.SetValueIfDifferent((*apContext->puValue)());
 }
-}   // namespace ns_lambda_6c63619a_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_6c63619a_operator_call
 
 // @f4 0x140a0f7c0
-namespace ns_lambda_75014462_operator_call {
+namespace ns_HUDAmmoCounter_lambda_75014462_operator_call {
 struct Object;
 struct Type1_0;
 struct Result0;
@@ -1647,7 +1647,7 @@ struct Result0
 
 Result0* BSTCachedCalculation_lambda_2e96cedd_operator_call(unsigned __int64);
 
-unsigned char lambda_75014462_operator_call(Object* apThis)
+unsigned char HUDAmmoCounter_lambda_75014462_operator_call(Object* apThis)
 {
 	Type1_0* v0 = apThis->p0;
 	if (!v0->u4)
@@ -1661,10 +1661,10 @@ unsigned char lambda_75014462_operator_call(Object* apThis)
 	}
 	return (v0->u0 - 1) <= 5;
 }
-}   // namespace ns_lambda_75014462_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_75014462_operator_call
 
 // @f4 0x140a0f820
-namespace ns_lambda_ba15a9ef_operator_call {
+namespace ns_HUDAmmoCounter_lambda_ba15a9ef_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1732,10 +1732,10 @@ struct Object8
     int m0;
 };
 
-extern "C" unsigned char lambda_6c63619a_operator_call(void*);
+extern "C" unsigned char HUDAmmoCounter_lambda_6c63619a_operator_call(void*);
 extern "C" Object8* BSTCachedCalculation_lambda_2e96cedd_operator_call(void*);
 
-bool lambda_ba15a9ef_operator_call(Object* apArg1)
+bool HUDAmmoCounter_lambda_ba15a9ef_operator_call(Object* apArg1)
 {
     Object3* value3;
     Object3* value2;
@@ -1774,7 +1774,7 @@ bool lambda_ba15a9ef_operator_call(Object* apArg1)
     if (apArg1->m10->m1 == 0)
     {
         value4 = apArg1->m10;
-        value4->m0 = lambda_6c63619a_operator_call(&apArg1->m10->m8);
+        value4->m0 = HUDAmmoCounter_lambda_6c63619a_operator_call(&apArg1->m10->m8);
         if (value4->m1 == 0)
         {
             value4->m1 = 1;
@@ -1816,10 +1816,10 @@ bool lambda_ba15a9ef_operator_call(Object* apArg1)
     L_c5: ;
     return false;
 }
-}   // namespace ns_lambda_ba15a9ef_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_ba15a9ef_operator_call
 
 // @f4 0x140a0f930
-namespace ns_lambda_d6ba5849_operator_call {
+namespace ns_HUDAmmoCounter_lambda_d6ba5849_operator_call {
 struct CachedResult4 {
     int32_t value0;
     bool flag4;
@@ -1865,7 +1865,7 @@ struct AmmoCounterLambda {
 };
 
 // src: PC_PDB_2019 0x140a0f930
-bool lambda_d6ba5849_operator_call(AmmoCounterLambda* self) {
+bool HUDAmmoCounter_lambda_d6ba5849_operator_call(AmmoCounterLambda* self) {
     CachedValue<bool>* c1 = self->check1;
     if (!c1->valid) {
         c1->set(BSTCachedCalculation_lambda_31be82fb_operator_call(c1->ctx)->flag8);
@@ -1905,10 +1905,10 @@ bool lambda_d6ba5849_operator_call(AmmoCounterLambda* self) {
 
     return false;
 }
-}   // namespace ns_lambda_d6ba5849_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_d6ba5849_operator_call
 
 // @f4 0x140a0fa70
-namespace ns_lambda_6f50c1c6_operator_call {
+namespace ns_HUDAmmoCounter_lambda_6f50c1c6_operator_call {
 // generated by the f4d team's rule-based decompiler (v46), checked by kylechoidev; no PDB entry for this address, so the placeholder name stays
 
 struct Object;
@@ -2004,22 +2004,22 @@ struct Object10
     unsigned char m8; // +0x8
 };
 
-unsigned char lambda_1a1f376f_operator_call(void*);
-unsigned char lambda_e2dcf18f_operator_call(void*);
-unsigned char lambda_464fb854_operator_call(void*);
-unsigned char lambda_2a04e074_operator_call(void*);
-unsigned char lambda_f729c8d8_operator_call(void*);
-unsigned char lambda_ba15a9ef_operator_call(void*);
-unsigned char lambda_d6ba5849_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_1a1f376f_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_e2dcf18f_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_464fb854_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_2a04e074_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_f729c8d8_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_ba15a9ef_operator_call(void*);
+unsigned char HUDAmmoCounter_lambda_d6ba5849_operator_call(void*);
 Object4* BSTCachedCalculation_lambda_31be82fb_operator_call(void*);
 
-bool lambda_6f50c1c6_operator_call(Object* apArg1)
+bool HUDAmmoCounter_lambda_6f50c1c6_operator_call(Object* apArg1)
 {
     Object2* value3 = apArg1->m0;
     if (apArg1->m0->m1 == 0)
     {
         Object2* value = apArg1->m0;
-        unsigned char result = lambda_d6ba5849_operator_call(&apArg1->m0->m8);
+        unsigned char result = HUDAmmoCounter_lambda_d6ba5849_operator_call(&apArg1->m0->m8);
         value->m0 = result;
         if (value->m1 == 0)
         {
@@ -2048,7 +2048,7 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
             if (apArg1->m10->m1 == 0)
             {
                 Object5* value8 = apArg1->m10;
-                unsigned char result3 = lambda_e2dcf18f_operator_call(&apArg1->m10->m8);
+                unsigned char result3 = HUDAmmoCounter_lambda_e2dcf18f_operator_call(&apArg1->m10->m8);
                 value8->m0 = result3;
                 if (value8->m1 == 0)
                 {
@@ -2063,7 +2063,7 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
                 if (apArg1->m18->m1 == 0)
                 {
                     Object6* value11 = apArg1->m18;
-                    unsigned char result4 = lambda_f729c8d8_operator_call(&apArg1->m18->m8);
+                    unsigned char result4 = HUDAmmoCounter_lambda_f729c8d8_operator_call(&apArg1->m18->m8);
                     value11->m0 = result4;
                     if (value11->m1 == 0)
                     {
@@ -2078,7 +2078,7 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
                     if (apArg1->m20->m1 == 0)
                     {
                         Object7* value14 = apArg1->m20;
-                        unsigned char result5 = lambda_ba15a9ef_operator_call(&apArg1->m20->m8);
+                        unsigned char result5 = HUDAmmoCounter_lambda_ba15a9ef_operator_call(&apArg1->m20->m8);
                         value14->m0 = result5;
                         if (value14->m1 == 0)
                         {
@@ -2093,7 +2093,7 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
                         if (apArg1->m28->m1 == 0)
                         {
                             Object8* value17 = apArg1->m28;
-                            unsigned char result6 = lambda_1a1f376f_operator_call(&apArg1->m28->m8);
+                            unsigned char result6 = HUDAmmoCounter_lambda_1a1f376f_operator_call(&apArg1->m28->m8);
                             value17->m0 = result6;
                             if (value17->m1 == 0)
                             {
@@ -2108,7 +2108,7 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
                             if (apArg1->m30->m1 == 0)
                             {
                                 Object9* value20 = apArg1->m30;
-                                unsigned char result7 = lambda_464fb854_operator_call(&apArg1->m30->m8);
+                                unsigned char result7 = HUDAmmoCounter_lambda_464fb854_operator_call(&apArg1->m30->m8);
                                 value20->m0 = result7;
                                 if (value20->m1 == 0)
                                 {
@@ -2123,7 +2123,7 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
                                 if (apArg1->m38->m1 == 0)
                                 {
                                     Object10* value23 = apArg1->m38;
-                                    unsigned char result8 = lambda_2a04e074_operator_call(&apArg1->m38->m8);
+                                    unsigned char result8 = HUDAmmoCounter_lambda_2a04e074_operator_call(&apArg1->m38->m8);
                                     value23->m0 = result8;
                                     if (value23->m1 == 0)
                                     {
@@ -2151,11 +2151,11 @@ bool lambda_6f50c1c6_operator_call(Object* apArg1)
     }
     return false;
 }
-}   // namespace ns_lambda_6f50c1c6_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_6f50c1c6_operator_call
 
 // @f4 0x140a0fbf0
-namespace ns_lambda_a675ec88_operator_call {
-// lambda_a675ec88_operator_call: computes a cached flag once (on first use) and returns it combined with a second check.
+namespace ns_HUDAmmoCounter_lambda_a675ec88_operator_call {
+// HUDAmmoCounter_lambda_a675ec88_operator_call: computes a cached flag once (on first use) and returns it combined with a second check.
 // src: reasoned (name unknown)
 
 struct Source
@@ -2164,7 +2164,7 @@ struct Source
 };
 struct Target;
 
-bool lambda_d6ba5849_operator_call(Source* a_source);
+bool HUDAmmoCounter_lambda_d6ba5849_operator_call(Source* a_source);
 bool HUDComponentBase_IsWidgetDisplayEnabled(Target* a_target);
 
 struct CachedFlag
@@ -2181,24 +2181,24 @@ struct Check
 	CachedFlag* cache;   // 00
 	Target*     target;  // 08
 
-	bool lambda_a675ec88_operator_call();
+	bool HUDAmmoCounter_lambda_a675ec88_operator_call();
 };
 
-bool Check::lambda_a675ec88_operator_call()
+bool Check::HUDAmmoCounter_lambda_a675ec88_operator_call()
 {
 	CachedFlag* c = cache;
 	if (!c->computed) {
-		c->value = lambda_d6ba5849_operator_call(&c->source);
+		c->value = HUDAmmoCounter_lambda_d6ba5849_operator_call(&c->source);
 		if (!c->computed) {
 			c->computed = true;
 		}
 	}
 	return c->value && HUDComponentBase_IsWidgetDisplayEnabled(target);
 }
-}   // namespace ns_lambda_a675ec88_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_a675ec88_operator_call
 
 // @f4 0x140a0fc60
-namespace ns_lambda_83e1562e_operator_call {
+namespace ns_HUDAmmoCounter_lambda_83e1562e_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -2212,24 +2212,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_83e1562e_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCounter_lambda_83e1562e_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_83e1562e_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_83e1562e_operator_call
 
 // @f4 0x140a0fce0
-namespace ns_lambda_eb9a17ac_operator_call {
+namespace ns_HUDAmmoCounter_lambda_eb9a17ac_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -2243,24 +2243,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_eb9a17ac_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool HUDAmmoCounter_lambda_eb9a17ac_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_eb9a17ac_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_eb9a17ac_operator_call
 
 // @f4 0x140a0fd70
-namespace ns_lambda_94639596_operator_call {
+namespace ns_HUDAmmoCounter_lambda_94639596_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -2272,27 +2272,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_94639596_operator_call(void* context, Entry** item)
+bool HUDAmmoCounter_lambda_94639596_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_94639596_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_94639596_operator_call
 
 // @f4 0x140a0fdc0
-namespace ns_lambda_94639596_helper_func_cdecl {
+namespace ns_HUDAmmoCounter_lambda_94639596_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2300,58 +2300,58 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_94639596_helper_func_cdecl(ManagedObject* const& object)
+bool HUDAmmoCounter_lambda_94639596_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_94639596_helper_func_cdecl
+}   // namespace ns_HUDAmmoCounter_lambda_94639596_helper_func_cdecl
 
 // @f4 0x140a0fe40
-namespace ns_lambda_80f60251_operator_call {
+namespace ns_HUDAmmoCounter_lambda_80f60251_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_80f60251_operator_call(void*, void** handle)
+bool HUDAmmoCounter_lambda_80f60251_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_80f60251_operator_call
+}   // namespace ns_HUDAmmoCounter_lambda_80f60251_operator_call
 
 // @f4 0x140a0fe60
-namespace ns_lambda_80f60251_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDAmmoCounter_lambda_80f60251_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_80f60251_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDAmmoCounter_lambda_80f60251_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_80f60251_helper_func_cdecl
+}   // namespace ns_HUDAmmoCounter_lambda_80f60251_helper_func_cdecl
 
 // @f4 0x140a10350
-namespace ns_Find_HUDAmmoCounter {
+namespace ns_Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2361,17 +2361,17 @@ int32_t Find_HUDAmmoCounter(const PointerArray* array, void* const& item, uint32
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter
+}   // namespace ns_Find_HUDExplosiveAmmoCounterData_ArrayEqualFunctor
 
 // @f4 0x140a103a0
-namespace ns_Find_HUDAmmoCounter_2 {
+namespace ns_Find_BSTEventSink_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_2(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_HUDExplosiveAmmoCounterData(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2381,17 +2381,17 @@ int32_t Find_HUDAmmoCounter_2(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_2
+}   // namespace ns_Find_BSTEventSink_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a103f0
-namespace ns_Find_HUDAmmoCounter_3 {
+namespace ns_Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_3(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2401,17 +2401,17 @@ int32_t Find_HUDAmmoCounter_3(const PointerArray* array, void* const& item, uint
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_3
+}   // namespace ns_Find_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor
 
 // @f4 0x140a10440
-namespace ns_Find_HUDAmmoCounter_4 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_4(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2421,17 +2421,17 @@ int32_t Find_HUDAmmoCounter_4(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_4
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a10490
-namespace ns_Find_HUDAmmoCounter_5 {
+namespace ns_Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_5(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2441,17 +2441,17 @@ int32_t Find_HUDAmmoCounter_5(const PointerArray* array, void* const& item, uint
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_5
+}   // namespace ns_Find_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
 // @f4 0x140a104e0
-namespace ns_Find_HUDAmmoCounter_6 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_6(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2461,17 +2461,17 @@ int32_t Find_HUDAmmoCounter_6(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_6
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a10530
-namespace ns_Find_HUDAmmoCounter_7 {
+namespace ns_Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_7(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2481,17 +2481,17 @@ int32_t Find_HUDAmmoCounter_7(const PointerArray* array, void* const& item, uint
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_7
+}   // namespace ns_Find_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a10580
-namespace ns_Find_HUDAmmoCounter_8 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_8(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2501,17 +2501,17 @@ int32_t Find_HUDAmmoCounter_8(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_8
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a105d0
-namespace ns_Find_HUDAmmoCounter_9 {
+namespace ns_Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_9(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2521,17 +2521,17 @@ int32_t Find_HUDAmmoCounter_9(const PointerArray* array, void* const& item, uint
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_9
+}   // namespace ns_Find_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
 // @f4 0x140a10620
-namespace ns_Find_HUDAmmoCounter_10 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_10(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2541,17 +2541,17 @@ int32_t Find_HUDAmmoCounter_10(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_10
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a10670
-namespace ns_Find_HUDAmmoCounter_11 {
+namespace ns_Find_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_11(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2561,17 +2561,17 @@ int32_t Find_HUDAmmoCounter_11(const PointerArray* array, void* const& item, uin
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_11
+}   // namespace ns_Find_PlayerAmmoCountEvent_ArrayEqualFunctor
 
 // @f4 0x140a106c0
-namespace ns_Find_HUDAmmoCounter_12 {
+namespace ns_Find_BSTEventSink_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_12(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerAmmoCountEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2581,17 +2581,17 @@ int32_t Find_HUDAmmoCounter_12(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_12
+}   // namespace ns_Find_BSTEventSink_PlayerAmmoCountEvent
 
 // @f4 0x140a10710
-namespace ns_Find_HUDAmmoCounter_13 {
+namespace ns_Find_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_13(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2601,17 +2601,17 @@ int32_t Find_HUDAmmoCounter_13(const PointerArray* array, void* const& item, uin
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_13
+}   // namespace ns_Find_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
 // @f4 0x140a10760
-namespace ns_Find_HUDAmmoCounter_14 {
+namespace ns_Find_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_14(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerCrosshairModeEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2621,17 +2621,17 @@ int32_t Find_HUDAmmoCounter_14(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_14
+}   // namespace ns_Find_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a107b0
-namespace ns_Find_HUDAmmoCounter_15 {
+namespace ns_Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_15(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2641,17 +2641,17 @@ int32_t Find_HUDAmmoCounter_15(const PointerArray* array, void* const& item, uin
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_15
+}   // namespace ns_Find_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a10800
-namespace ns_Find_HUDAmmoCounter_16 {
+namespace ns_Find_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_16(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerSetWeaponStateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2661,17 +2661,17 @@ int32_t Find_HUDAmmoCounter_16(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_16
+}   // namespace ns_Find_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a10850
-namespace ns_Find_HUDAmmoCounter_17 {
+namespace ns_Find_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_HUDAmmoCounter_17(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -2681,17 +2681,17 @@ int32_t Find_HUDAmmoCounter_17(const PointerArray* array, void* const& item, uin
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_17
+}   // namespace ns_Find_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
 // @f4 0x140a108a0
-namespace ns_Find_HUDAmmoCounter_18 {
+namespace ns_Find_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_HUDAmmoCounter_18(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_PlayerWeaponReloadEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -2701,394 +2701,394 @@ int32_t Find_HUDAmmoCounter_18(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDAmmoCounter_18
+}   // namespace ns_Find_BSTEventSink_PlayerWeaponReloadEvent
 
 // @f4 0x140a108f0
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter {
+namespace ns_BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_35;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_134;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_134) {
-        BSTSingletonSDMBase_pinstanceS_134 = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_35, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter
+}   // namespace ns_BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a10920
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_2 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_37;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_136;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_2(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_136) {
-        BSTSingletonSDMBase_pinstanceS_136 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(&BSTSingletonSDMOpStaticBuffer_cBuffer_37, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a10950
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_3 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_41;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_140;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_3(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(&BSTSingletonSDMOpStaticBuffer_cBuffer_41, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_3
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a10980
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_4 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_43;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_142;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_4(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_142) {
-        BSTSingletonSDMBase_pinstanceS_142 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(&BSTSingletonSDMOpStaticBuffer_cBuffer_43, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_4
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a109b0
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_5 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_39;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_138;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_5(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_138) {
-        BSTSingletonSDMBase_pinstanceS_138 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(&BSTSingletonSDMOpStaticBuffer_cBuffer_39, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_5
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a109e0
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_6 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_36;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_135;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_6(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_135) {
-        BSTSingletonSDMBase_pinstanceS_135 = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_36, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_6
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a10a10
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_7 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_40;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_139;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_7(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_139) {
-        BSTSingletonSDMBase_pinstanceS_139 = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_40, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_7
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a10a40
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_8 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_42;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_141;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_8(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_141) {
-        BSTSingletonSDMBase_pinstanceS_141 = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_42, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_8
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a10a70
-namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_9 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_38;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_137;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDAmmoCounter_9(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_137) {
-        BSTSingletonSDMBase_pinstanceS_137 = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_38, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDAmmoCounter_9
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a10aa0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter {
+namespace ns_BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_35;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_134;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_134) {
-        BSTSingletonSDMBase_pinstanceS_134 = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_35, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a10ad0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_2 {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_37;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_136;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_2(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_136) {
-        BSTSingletonSDMBase_pinstanceS_136 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(&BSTSingletonSDMOpStaticBuffer_cBuffer_37, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a10b00
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_3 {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_41;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_140;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_3(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(&BSTSingletonSDMOpStaticBuffer_cBuffer_41, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_3
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a10b30
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_4 {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_43;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_142;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_4(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_142) {
-        BSTSingletonSDMBase_pinstanceS_142 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(&BSTSingletonSDMOpStaticBuffer_cBuffer_43, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_4
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a10b60
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_5 {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_39;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_138;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_5(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_138) {
-        BSTSingletonSDMBase_pinstanceS_138 = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(&BSTSingletonSDMOpStaticBuffer_cBuffer_39, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_5
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a10b90
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_6 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_36;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_135;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_6(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_135) {
-        BSTSingletonSDMBase_pinstanceS_135 = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_36, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_6
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent
 
 // @f4 0x140a10bc0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_7 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_40;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_139;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_7(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_139) {
-        BSTSingletonSDMBase_pinstanceS_139 = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_40, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_7
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent
 
 // @f4 0x140a10bf0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_8 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_42;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_141;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_8(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_141) {
-        BSTSingletonSDMBase_pinstanceS_141 = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_42, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_8
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent
 
 // @f4 0x140a10c20
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_9 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_38;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_137;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_9(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_137) {
-        BSTSingletonSDMBase_pinstanceS_137 = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_38, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDAmmoCounter_9
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent
 
 // @f4 0x140a10c50
-namespace ns_IsInArray_HUDAmmoCounter {
+namespace ns_IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter(const PointerArray* array, void* const& item)
+bool IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3098,16 +3098,16 @@ bool IsInArray_HUDAmmoCounter(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter
+}   // namespace ns_IsInArray_HUDExplosiveAmmoCounterData_ArrayEqualFunctor
 
 // @f4 0x140a10cb0
-namespace ns_IsInArray_HUDAmmoCounter_2 {
+namespace ns_IsInArray_BSTEventSink_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_2(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_HUDExplosiveAmmoCounterData(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3117,16 +3117,16 @@ bool IsInArray_HUDAmmoCounter_2(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_2
+}   // namespace ns_IsInArray_BSTEventSink_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a10d10
-namespace ns_IsInArray_HUDAmmoCounter_3 {
+namespace ns_IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_3(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3136,16 +3136,16 @@ bool IsInArray_HUDAmmoCounter_3(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_3
+}   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerAmmoCountEvent_ArrayEqualFunctor
 
 // @f4 0x140a10d70
-namespace ns_IsInArray_HUDAmmoCounter_4 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_4(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3155,16 +3155,16 @@ bool IsInArray_HUDAmmoCounter_4(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_4
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a10dd0
-namespace ns_IsInArray_HUDAmmoCounter_5 {
+namespace ns_IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_5(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3174,16 +3174,16 @@ bool IsInArray_HUDAmmoCounter_5(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_5
+}   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
 // @f4 0x140a10e30
-namespace ns_IsInArray_HUDAmmoCounter_6 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_6(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3193,16 +3193,16 @@ bool IsInArray_HUDAmmoCounter_6(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_6
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a10e90
-namespace ns_IsInArray_HUDAmmoCounter_7 {
+namespace ns_IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_7(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3212,16 +3212,16 @@ bool IsInArray_HUDAmmoCounter_7(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_7
+}   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a10ef0
-namespace ns_IsInArray_HUDAmmoCounter_8 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_8(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3231,16 +3231,16 @@ bool IsInArray_HUDAmmoCounter_8(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_8
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a10f50
-namespace ns_IsInArray_HUDAmmoCounter_9 {
+namespace ns_IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_9(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3250,16 +3250,16 @@ bool IsInArray_HUDAmmoCounter_9(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_9
+}   // namespace ns_IsInArray_BSTValueRequestEvent_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
 // @f4 0x140a10fb0
-namespace ns_IsInArray_HUDAmmoCounter_10 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_10(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3269,16 +3269,16 @@ bool IsInArray_HUDAmmoCounter_10(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_10
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a11010
-namespace ns_IsInArray_HUDAmmoCounter_11 {
+namespace ns_IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_11(const PointerArray* array, void* const& item)
+bool IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3288,10 +3288,10 @@ bool IsInArray_HUDAmmoCounter_11(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_11
+}   // namespace ns_IsInArray_PlayerAmmoCountEvent_ArrayEqualFunctor
 
 // @f4 0x140a11070
-namespace ns_IsInArray_HUDAmmoCounter_12 {
+namespace ns_IsInArray_BSTEventSink_PlayerAmmoCountEvent {
 struct PointerArray
 {
     void** entries;
@@ -3313,23 +3313,23 @@ struct PointerArray
         return position;
     }
 
-    bool IsInArray_HUDAmmoCounter_12(void* const& key) const;
+    bool IsInArray_BSTEventSink_PlayerAmmoCountEvent(void* const& key) const;
 };
 
-bool PointerArray::IsInArray_HUDAmmoCounter_12(void* const& key) const
+bool PointerArray::IsInArray_BSTEventSink_PlayerAmmoCountEvent(void* const& key) const
 {
     return Find(key) != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_12
+}   // namespace ns_IsInArray_BSTEventSink_PlayerAmmoCountEvent
 
 // @f4 0x140a110d0
-namespace ns_IsInArray_HUDAmmoCounter_13 {
+namespace ns_IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_13(const PointerArray* array, void* const& item)
+bool IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3339,16 +3339,16 @@ bool IsInArray_HUDAmmoCounter_13(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_13
+}   // namespace ns_IsInArray_PlayerCrosshairModeEvent_ArrayEqualFunctor
 
 // @f4 0x140a11130
-namespace ns_IsInArray_HUDAmmoCounter_14 {
+namespace ns_IsInArray_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_14(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_PlayerCrosshairModeEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3358,16 +3358,16 @@ bool IsInArray_HUDAmmoCounter_14(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_14
+}   // namespace ns_IsInArray_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a11190
-namespace ns_IsInArray_HUDAmmoCounter_15 {
+namespace ns_IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_15(const PointerArray* array, void* const& item)
+bool IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3377,16 +3377,16 @@ bool IsInArray_HUDAmmoCounter_15(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_15
+}   // namespace ns_IsInArray_PlayerSetWeaponStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a111f0
-namespace ns_IsInArray_HUDAmmoCounter_16 {
+namespace ns_IsInArray_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_16(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_PlayerSetWeaponStateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3396,10 +3396,10 @@ bool IsInArray_HUDAmmoCounter_16(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_16
+}   // namespace ns_IsInArray_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a11250
-namespace ns_IsInArray_HUDAmmoCounter_17 {
+namespace ns_IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor {
 struct Form;
 
 struct FormArray
@@ -3408,10 +3408,10 @@ struct FormArray
     uint64_t capacity;
     uint32_t count;
 
-    bool IsInArray_HUDAmmoCounter_17(Form* const& form) const;
+    bool IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const& form) const;
 };
 
-bool FormArray::IsInArray_HUDAmmoCounter_17(Form* const& form) const
+bool FormArray::IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor(Form* const& form) const
 {
     uint32_t found = UINT32_MAX;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
@@ -3421,16 +3421,16 @@ bool FormArray::IsInArray_HUDAmmoCounter_17(Form* const& form) const
     }
     return found != UINT32_MAX;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_17
+}   // namespace ns_IsInArray_PlayerWeaponReloadEvent_ArrayEqualFunctor
 
 // @f4 0x140a112b0
-namespace ns_IsInArray_HUDAmmoCounter_18 {
+namespace ns_IsInArray_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_HUDAmmoCounter_18(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_PlayerWeaponReloadEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -3440,22 +3440,22 @@ bool IsInArray_HUDAmmoCounter_18(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDAmmoCounter_18
+}   // namespace ns_IsInArray_BSTEventSink_PlayerWeaponReloadEvent
 
 // @f4 0x140a11310
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // 0x140a11310: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
-extern "C" void* BSTSingletonSDMBase_pinstanceS_136;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_37;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" void* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(void*, void*);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(void*, void*);
 extern "C" void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify(void*, void*);
 
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAmmoCountEvent(void* self) {
-    void* p = BSTSingletonSDMBase_pinstanceS_136;
+    void* p = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
     if (!p) {
-        p = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(&BSTSingletonSDMOpStaticBuffer_cBuffer_37, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_136 = p;
+        p = BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = p;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify((char*)p + 0x10, self);
 }
@@ -3464,17 +3464,17 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerAmmoCountEvent(void* self)
 // @f4 0x140a11360
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // 0x140a11360: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
-extern "C" void* BSTSingletonSDMBase_pinstanceS_140;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_41;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" void* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(void*, void*);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(void*, void*);
 extern "C" void BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notify(void*, void*);
 
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* self) {
-    void* p = BSTSingletonSDMBase_pinstanceS_140;
+    void* p = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
     if (!p) {
-        p = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(&BSTSingletonSDMOpStaticBuffer_cBuffer_41, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_140 = p;
+        p = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = p;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notify((char*)p + 0x10, self);
 }
@@ -3493,20 +3493,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_142;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_43[];
-Manager* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(void* storage, void* source);
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent[];
+Manager* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(void* storage, void* source);
 void BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_142;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(BSTSingletonSDMOpStaticBuffer_cBuffer_43, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_142 = manager;
+        manager = BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = manager;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Notify(manager->items, item);
 }
@@ -3515,91 +3515,91 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* 
 // @f4 0x140a11400
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // 0x140a11400: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
-extern "C" void* BSTSingletonSDMBase_pinstanceS_138;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_39;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" void* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(void*, void*);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(void*, void*);
 extern "C" void BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify(void*, void*);
 
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* self) {
-    void* p = BSTSingletonSDMBase_pinstanceS_138;
+    void* p = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
     if (!p) {
-        p = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(&BSTSingletonSDMOpStaticBuffer_cBuffer_39, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_138 = p;
+        p = BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = p;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify((char*)p + 0x10, self);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a116d0
-namespace ns_BSTArray_ctor_HUDAmmoCounter {
+namespace ns_BSTArray_ctor_HUDExplosiveAmmoCounterData {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter(Obj* self)
+Obj* BSTArray_ctor_HUDExplosiveAmmoCounterData(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter
+}   // namespace ns_BSTArray_ctor_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a116f0
-namespace ns_BSTArray_ctor_HUDAmmoCounter_2 {
+namespace ns_BSTArray_ctor_PlayerAmmoCountEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter_2(Obj* self)
+Obj* BSTArray_ctor_PlayerAmmoCountEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter_2
+}   // namespace ns_BSTArray_ctor_PlayerAmmoCountEvent
 
 // @f4 0x140a11710
-namespace ns_BSTArray_ctor_HUDAmmoCounter_3 {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter_3(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_PlayerCrosshairModeEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter_3
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a11730
-namespace ns_BSTArray_ctor_HUDAmmoCounter_4 {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter_4(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_PlayerSetWeaponStateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter_4
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a11750
-namespace ns_BSTArray_ctor_HUDAmmoCounter_5 {
+namespace ns_BSTArray_ctor_PlayerWeaponReloadEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter_5(Obj* self)
+Obj* BSTArray_ctor_PlayerWeaponReloadEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter_5
+}   // namespace ns_BSTArray_ctor_PlayerWeaponReloadEvent
 
 // @f4 0x140a11770
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_ctor {
@@ -3616,32 +3616,32 @@ Obj* BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_ctor(Obj* 
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140a11790
-namespace ns_BSTArray_ctor_HUDAmmoCounter_6 {
+namespace ns_BSTArray_ctor_BSTEventSink_PlayerCrosshairModeEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter_6(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_PlayerCrosshairModeEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter_6
+}   // namespace ns_BSTArray_ctor_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a117b0
-namespace ns_BSTArray_ctor_HUDAmmoCounter_7 {
+namespace ns_BSTArray_ctor_BSTEventSink_PlayerSetWeaponStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDAmmoCounter_7(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_PlayerSetWeaponStateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDAmmoCounter_7
+}   // namespace ns_BSTArray_ctor_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a117d0
 namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_ctor {
@@ -3880,9 +3880,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140a11d00 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_140a11d00();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -3891,7 +3891,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_140a11d00::BSTEventSource_140a11d00() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_ctor
@@ -4107,13 +4107,13 @@ public: // members
 };
 
 // the value event source and the value request source this sink registers with, created on first use
-extern char* BSTSingletonSDMBase_pinstanceS_135;
-extern char* BSTSingletonSDMBase_pinstanceS_136;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_36[];
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_37[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent[];
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 char* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(void* storage, void* heap);
-char* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(void* storage, void* heap);
+char* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(void* storage, void* heap);
 // register the sink with the event source; queue the sink for the current value
 void BSTEventSource_PlayerAmmoCountEvent_RegisterSink(void* source, BSTValueEventSink_PlayerAmmoCountEvent* sink);
 void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify(void* source, BSTValueEventSink_PlayerAmmoCountEvent** sink);
@@ -4121,17 +4121,17 @@ void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify(void* sourc
 // src: RTTI: constructor of BSTValueEventSink<PlayerAmmoCountEvent> (registers with the value event source)
 BSTValueEventSink_PlayerAmmoCountEvent::BSTValueEventSink_PlayerAmmoCountEvent()
 {
-    char* source = BSTSingletonSDMBase_pinstanceS_135;
+    char* source = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
     if (!source) {
-        source = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_36, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_135 = source;
+        source = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = source;
     }
     BSTEventSource_PlayerAmmoCountEvent_RegisterSink(source + 0x10, this);
     BSTValueEventSink_PlayerAmmoCountEvent* self = this;
-    char* requests = BSTSingletonSDMBase_pinstanceS_136;
+    char* requests = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
     if (!requests) {
-        requests = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter(BSTSingletonSDMOpStaticBuffer_cBuffer_37, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_136 = requests;
+        requests = BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = requests;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify(requests + 0x10, &self);
 }
@@ -4197,33 +4197,33 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_139;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_140;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_40[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_41[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(void* buffer, void* manager);
 void BSTEventSource_PlayerCrosshairModeEvent_RegisterSink(void* source, BSTEventSink<PlayerCrosshairModeEvent>* sink);
 void BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notify(void* source, BSTValueRequestEvent<PlayerCrosshairModeEvent>* event);
 
 template <>
 BSTValueEventSink<PlayerCrosshairModeEvent>::BSTValueEventSink() : requested(false)
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_139;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_40, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_139 = holder;
+        holder = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = holder;
     }
     BSTEventSource_PlayerCrosshairModeEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<PlayerCrosshairModeEvent> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_140;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_2(BSTSingletonSDMOpStaticBuffer_cBuffer_41, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_140 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_Notify(requestHolder->source, &request);
 }
@@ -4289,33 +4289,33 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_141;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_142;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_42[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_43[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(void* buffer, void* manager);
 void BSTEventSource_PlayerSetWeaponStateEvent_RegisterSink(void* source, BSTEventSink<PlayerSetWeaponStateEvent>* sink);
 void BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Notify(void* source, BSTValueRequestEvent<PlayerSetWeaponStateEvent>* event);
 
 template <>
 BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTValueEventSink() : requested(false)
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_141;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_42, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_141 = holder;
+        holder = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = holder;
     }
     BSTEventSource_PlayerSetWeaponStateEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<PlayerSetWeaponStateEvent> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_142;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_3(BSTSingletonSDMOpStaticBuffer_cBuffer_43, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_142 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_Notify(requestHolder->source, &request);
 }
@@ -4381,40 +4381,40 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_137;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_138;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_38[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_39[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(void* buffer, void* manager);
 void BSTEventSource_PlayerWeaponReloadEvent_RegisterSink(void* source, BSTEventSink<PlayerWeaponReloadEvent>* sink);
 void BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify(void* source, BSTValueRequestEvent<PlayerWeaponReloadEvent>* event);
 
 template <>
 BSTValueEventSink<PlayerWeaponReloadEvent>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_137;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_38, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_137 = holder;
+        holder = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = holder;
     }
     BSTEventSource_PlayerWeaponReloadEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<PlayerWeaponReloadEvent> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_138;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDAmmoCounter_4(BSTSingletonSDMOpStaticBuffer_cBuffer_39, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_138 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_Notify(requestHolder->source, &request);
 }
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_ctor
 
 // @f4 0x140a12e50
-namespace ns_BSTArray_dtor_HUDAmmoCounter {
+namespace ns_BSTArray_dtor_HUDExplosiveAmmoCounterData {
 struct BSTEventSinkHUDExplosiveAmmoCounterData;  // BSTEventSink<HUDExplosiveAmmoCounterData>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4423,11 +4423,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData>*, BSTArrayHeapAllocator>
 struct BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_HUDExplosiveAmmoCounterData();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray::BSTArray_dtor_HUDAmmoCounter()
+void BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray::BSTArray_dtor_HUDExplosiveAmmoCounterData()
 {
     if (data) {
         Deallocate();
@@ -4436,10 +4436,10 @@ void BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray::BSTArray_dtor_HUDAmmoCount
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter
+}   // namespace ns_BSTArray_dtor_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a12e90
-namespace ns_BSTArray_dtor_HUDAmmoCounter_2 {
+namespace ns_BSTArray_dtor_PlayerAmmoCountEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerAmmoCountEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4448,11 +4448,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_PlayerAmmoCountEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray::BSTArray_dtor_HUDAmmoCounter_2()
+void BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray::BSTArray_dtor_PlayerAmmoCountEvent()
 {
     if (data) {
         Deallocate();
@@ -4461,10 +4461,10 @@ void BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray::BSTArray_dtor
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter_2
+}   // namespace ns_BSTArray_dtor_PlayerAmmoCountEvent
 
 // @f4 0x140a12ed0
-namespace ns_BSTArray_dtor_HUDAmmoCounter_3 {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4473,11 +4473,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_PlayerCrosshairModeEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray::BSTArray_dtor_HUDAmmoCounter_3()
+void BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_PlayerCrosshairModeEvent()
 {
     if (data) {
         Deallocate();
@@ -4486,10 +4486,10 @@ void BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray::BSTArray_
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter_3
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a12f10
-namespace ns_BSTArray_dtor_HUDAmmoCounter_4 {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4498,11 +4498,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter_4();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray::BSTArray_dtor_HUDAmmoCounter_4()
+void BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent()
 {
     if (data) {
         Deallocate();
@@ -4511,10 +4511,10 @@ void BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray::BSTArray
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter_4
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a12f50
-namespace ns_BSTArray_dtor_HUDAmmoCounter_5 {
+namespace ns_BSTArray_dtor_PlayerWeaponReloadEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4523,11 +4523,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter_5();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_PlayerWeaponReloadEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray::BSTArray_dtor_HUDAmmoCounter_5()
+void BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray::BSTArray_dtor_PlayerWeaponReloadEvent()
 {
     if (data) {
         Deallocate();
@@ -4536,7 +4536,7 @@ void BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray::BSTArray_d
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter_5
+}   // namespace ns_BSTArray_dtor_PlayerWeaponReloadEvent
 
 // @f4 0x140a12f90
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_dtor {
@@ -4564,7 +4564,7 @@ void BSTEventSinkPlayerAmmoCountEventPtrArray::BSTArray_BSTEventSink_PlayerAmmoC
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140a12fd0
-namespace ns_BSTArray_dtor_HUDAmmoCounter_6 {
+namespace ns_BSTArray_dtor_BSTEventSink_PlayerCrosshairModeEvent {
 struct BSTEventSinkPlayerCrosshairModeEvent;  // BSTEventSink<PlayerCrosshairModeEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4573,11 +4573,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<PlayerCrosshairModeEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkPlayerCrosshairModeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter_6();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_PlayerCrosshairModeEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerCrosshairModeEventPtrArray::BSTArray_dtor_HUDAmmoCounter_6()
+void BSTEventSinkPlayerCrosshairModeEventPtrArray::BSTArray_dtor_BSTEventSink_PlayerCrosshairModeEvent()
 {
     if (data) {
         Deallocate();
@@ -4586,10 +4586,10 @@ void BSTEventSinkPlayerCrosshairModeEventPtrArray::BSTArray_dtor_HUDAmmoCounter_
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter_6
+}   // namespace ns_BSTArray_dtor_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a13010
-namespace ns_BSTArray_dtor_HUDAmmoCounter_7 {
+namespace ns_BSTArray_dtor_BSTEventSink_PlayerSetWeaponStateEvent {
 struct BSTEventSinkPlayerSetWeaponStateEvent;  // BSTEventSink<PlayerSetWeaponStateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4598,11 +4598,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<PlayerSetWeaponStateEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkPlayerSetWeaponStateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDAmmoCounter_7();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_PlayerSetWeaponStateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkPlayerSetWeaponStateEventPtrArray::BSTArray_dtor_HUDAmmoCounter_7()
+void BSTEventSinkPlayerSetWeaponStateEventPtrArray::BSTArray_dtor_BSTEventSink_PlayerSetWeaponStateEvent()
 {
     if (data) {
         Deallocate();
@@ -4611,7 +4611,7 @@ void BSTEventSinkPlayerSetWeaponStateEventPtrArray::BSTArray_dtor_HUDAmmoCounter
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDAmmoCounter_7
+}   // namespace ns_BSTArray_dtor_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a13050
 namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_dtor {
@@ -5046,7 +5046,7 @@ public:
 };
 
 struct LazyResult;
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_135;  // the event's value source (declared as elsewhere in this unit)
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the event's value source (declared as elsewhere in this unit)
 
 void BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -5067,8 +5067,8 @@ template <>
 inline BSTValueEventSink<PlayerAmmoCountEvent>::~BSTValueEventSink()
 {
     KeptValueForget forget = { &hasValue };
-    if (BSTSingletonSDMBase_pinstanceS_135) {
-        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<PlayerAmmoCountEvent>*>(BSTSingletonSDMBase_pinstanceS_135)->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
+        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<PlayerAmmoCountEvent>*>(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent)->eventSource, this);
     }
 }
 
@@ -5092,7 +5092,7 @@ struct BSTValueEventSink_PlayerCrosshairModeEvent {
 extern const void* const BSTValueEventSink_PlayerCrosshairModeEvent_vftable[];
 extern const void* const BSTEventSink_PlayerCrosshairModeEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_139;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
 // BSTEventSource<PlayerCrosshairModeEvent>::UnregisterSink
 void BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(void* source, void* sink);
 
@@ -5100,8 +5100,8 @@ void BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(void* source, void* 
 void DestroyBSTValueEventSink_PlayerCrosshairModeEvent(BSTValueEventSink_PlayerCrosshairModeEvent* sink)
 {
     sink->vtable = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_139) {
-        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_139 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -5124,7 +5124,7 @@ struct BSTValueEventSink_PlayerSetWeaponStateEvent {
 extern const void* const BSTValueEventSink_PlayerSetWeaponStateEvent_vftable[];
 extern const void* const BSTEventSink_PlayerSetWeaponStateEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_141;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
 // BSTEventSource<PlayerSetWeaponStateEvent>::UnregisterSink
 void BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(void* source, void* sink);
 
@@ -5132,8 +5132,8 @@ void BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(void* source, void*
 void DestroyBSTValueEventSink_PlayerSetWeaponStateEvent(BSTValueEventSink_PlayerSetWeaponStateEvent* sink)
 {
     sink->vtable = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_141) {
-        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_141 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -5156,7 +5156,7 @@ struct BSTValueEventSink_PlayerWeaponReloadEvent {
 extern const void* const BSTValueEventSink_PlayerWeaponReloadEvent_vftable[];
 extern const void* const BSTEventSink_PlayerWeaponReloadEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_137;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
 // BSTEventSource<PlayerWeaponReloadEvent>::UnregisterSink
 void BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(void* source, void* sink);
 
@@ -5164,8 +5164,8 @@ void BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(void* source, void* s
 void DestroyBSTValueEventSink_PlayerWeaponReloadEvent(BSTValueEventSink_PlayerWeaponReloadEvent* sink)
 {
     sink->vtable = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_137) {
-        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_137 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -5180,9 +5180,9 @@ namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_134;
+extern void* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
 
-struct EventSource140a13c60 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -5193,108 +5193,108 @@ struct EventSource140a13c60 {
 void BSTEventSource_HUDExplosiveAmmoCounterData_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a13c60::BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_dtor()
 {
     BSTEventSource_HUDExplosiveAmmoCounterData_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_134 = NULL;
+    BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_dtor
 
 // @f4 0x140a13c90
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter {
+namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerAmmoCountEvent {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_136;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
 
-void BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter(RegisteredObject* self)
+void BSTGlobalEvent_EventSource_dtor_PlayerAmmoCountEvent(RegisteredObject* self)
 {
     BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_136 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerAmmoCountEvent
 
 // @f4 0x140a13cc0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_2 {
+namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerCrosshairModeEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_140;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
 
-struct EventSource140a13cc0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
 
-    void BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_2();
+    void BSTGlobalEvent_EventSource_dtor_PlayerCrosshairModeEvent();
 };
 // BSTEventSource destructor.
 void BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a13cc0::BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_2()
+void LocalEventSource::BSTGlobalEvent_EventSource_dtor_PlayerCrosshairModeEvent()
 {
     BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_140 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = NULL;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_2
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerCrosshairModeEvent
 
 // @f4 0x140a13cf0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_3 {
+namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerSetWeaponStateEvent {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_142;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
 
-void BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_3(RegisteredObject* self)
+void BSTGlobalEvent_EventSource_dtor_PlayerSetWeaponStateEvent(RegisteredObject* self)
 {
     BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_142 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_3
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerSetWeaponStateEvent
 
 // @f4 0x140a13d20
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_4 {
+namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerWeaponReloadEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_138;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;
 
-struct EventSource140a13d20 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
 
-    void BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_4();
+    void BSTGlobalEvent_EventSource_dtor_PlayerWeaponReloadEvent();
 };
 // BSTEventSource destructor.
 void BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a13d20::BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_4()
+void LocalEventSource::BSTGlobalEvent_EventSource_dtor_PlayerWeaponReloadEvent()
 {
     BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_138 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = NULL;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDAmmoCounter_4
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerWeaponReloadEvent
 
 // @f4 0x140a13d50
 namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_PlayerAmmoCountEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_135;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
 
 void BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_PlayerAmmoCountEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_135 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_dtor
 
@@ -5303,9 +5303,9 @@ namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_139;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
 
-struct EventSource140a13d80 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -5316,11 +5316,11 @@ struct EventSource140a13d80 {
 void BSTEventSource_PlayerCrosshairModeEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a13d80::BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_dtor()
 {
     BSTEventSource_PlayerCrosshairModeEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_139 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_dtor
 
@@ -5329,9 +5329,9 @@ namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_141;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
 
-struct EventSource140a13db0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -5342,11 +5342,11 @@ struct EventSource140a13db0 {
 void BSTEventSource_PlayerSetWeaponStateEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a13db0::BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_dtor()
 {
     BSTEventSource_PlayerSetWeaponStateEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_141 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_dtor
 
@@ -5355,9 +5355,9 @@ namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_137;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
 
-struct EventSource140a13de0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -5368,11 +5368,11 @@ struct EventSource140a13de0 {
 void BSTEventSource_PlayerWeaponReloadEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource140a13de0::BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_dtor()
 {
     BSTEventSource_PlayerWeaponReloadEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_137 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_dtor
 
@@ -5448,10 +5448,10 @@ struct Object5
     unsigned char m10;
 };
 
-extern Object2* BSTSingletonSDMBase_pinstanceS_141;
-extern Object3* BSTSingletonSDMBase_pinstanceS_139;
-extern Object4* BSTSingletonSDMBase_pinstanceS_137;
-extern Object5* BSTSingletonSDMBase_pinstanceS_135;
+extern Object2* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
+extern Object3* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
+extern Object4* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
+extern Object5* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
 extern unsigned char BSTEventSink_PlayerAmmoCountEvent_vftable[];
 extern unsigned char BSTValueEventSink_PlayerAmmoCountEvent_vftable[];
 extern unsigned char BSTEventSink_PlayerWeaponReloadEvent_vftable[];
@@ -5470,9 +5470,9 @@ void* BSGFxDisplayObject_dtor(void*);
 void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
 {
     apThis->m210 = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_141 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent != 0)
     {
-        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_141->m10, &apThis->m210);
+        BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->m10, &apThis->m210);
     }
     if (apThis->m21c != 0)
     {
@@ -5480,9 +5480,9 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     }
     apThis->m210 = BSTEventSink_PlayerSetWeaponStateEvent_vftable;
     apThis->m1f0 = BSTValueEventSink_PlayerCrosshairModeEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_139 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent != 0)
     {
-        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_139->m10, &apThis->m1f0);
+        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->m10, &apThis->m1f0);
     }
     if (apThis->m1fc != 0)
     {
@@ -5490,9 +5490,9 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     }
     apThis->m1f0 = BSTEventSink_PlayerCrosshairModeEvent_vftable;
     apThis->m1d8 = BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_137 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent != 0)
     {
-        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_137->m10, &apThis->m1d8);
+        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->m10, &apThis->m1d8);
     }
     if (apThis->m1e1 != 0)
     {
@@ -5500,9 +5500,9 @@ void HUDAmmoCounter_dtor(HUDAmmoCounter* apThis)
     }
     apThis->m1d8 = BSTEventSink_PlayerWeaponReloadEvent_vftable;
     apThis->m1b8 = BSTValueEventSink_PlayerAmmoCountEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_135 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent != 0)
     {
-        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_135->m10, &apThis->m1b8);
+        BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->m10, &apThis->m1b8);
     }
     if (apThis->m1c8 != 0)
     {
@@ -5623,7 +5623,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_1a1f376f_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_1a1f376f_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -5649,7 +5649,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_1a1f376f_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_1a1f376f_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_1a1f376f_operator_call(&cache->key));
     }
     return cache;
 }
@@ -5704,7 +5704,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_2a04e074_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_2a04e074_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -5730,7 +5730,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_2a04e074_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_2a04e074_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_2a04e074_operator_call(&cache->key));
     }
     return cache;
 }
@@ -5785,7 +5785,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_464fb854_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_464fb854_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -5811,7 +5811,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_464fb854_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_464fb854_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_464fb854_operator_call(&cache->key));
     }
     return cache;
 }
@@ -5824,7 +5824,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_6c63619a_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_6c63619a_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -5850,7 +5850,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_6c63619a_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_6c63619a_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_6c63619a_operator_call(&cache->key));
     }
     return cache;
 }
@@ -5905,7 +5905,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_6f50c1c6_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_6f50c1c6_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -5931,7 +5931,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_6f50c1c6_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_6f50c1c6_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_6f50c1c6_operator_call(&cache->key));
     }
     return cache;
 }
@@ -6081,7 +6081,7 @@ struct CacheKey {
     void* data;
 };
 
-uint32_t lambda_8a64afcb_operator_call(CacheKey* key);  // computes the value for the key
+uint32_t HUDAmmoCounter_lambda_8a64afcb_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedWord {
@@ -6107,7 +6107,7 @@ inline void AssignCached(CachedWord* cache, uint32_t value)
 CachedWord* BSTCachedCalculation_lambda_8a64afcb_operator_call(CachedWord* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_8a64afcb_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_8a64afcb_operator_call(&cache->key));
     }
     return cache;
 }
@@ -6121,12 +6121,12 @@ public:
 };
 
 struct InnerLambda;
-extern "C" bool lambda_d6ba5849_operator_call(InnerLambda* self);
+extern "C" bool HUDAmmoCounter_lambda_d6ba5849_operator_call(InnerLambda* self);
 
 struct InnerLambda {
     void* capture;
     bool operator()() {
-        return lambda_d6ba5849_operator_call(this);
+        return HUDAmmoCounter_lambda_d6ba5849_operator_call(this);
     }
 };
 
@@ -6171,7 +6171,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_ba15a9ef_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_ba15a9ef_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -6197,7 +6197,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_ba15a9ef_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_ba15a9ef_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_ba15a9ef_operator_call(&cache->key));
     }
     return cache;
 }
@@ -6252,7 +6252,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_d6ba5849_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_d6ba5849_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -6278,7 +6278,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_d6ba5849_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_d6ba5849_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_d6ba5849_operator_call(&cache->key));
     }
     return cache;
 }
@@ -6291,7 +6291,7 @@ struct CacheKey {
     void* data;
 };
 
-uint32_t lambda_e0edfe61_operator_call(CacheKey* key);  // computes the value for the key
+uint32_t HUDAmmoCounter_lambda_e0edfe61_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedWord {
@@ -6317,7 +6317,7 @@ inline void AssignCached(CachedWord* cache, uint32_t value)
 CachedWord* BSTCachedCalculation_lambda_e0edfe61_operator_call(CachedWord* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_e0edfe61_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_e0edfe61_operator_call(&cache->key));
     }
     return cache;
 }
@@ -6330,7 +6330,7 @@ struct CacheKey {
     void* data;
 };
 
-uint8_t lambda_e2dcf18f_operator_call(CacheKey* key);  // computes the value for the key
+uint8_t HUDAmmoCounter_lambda_e2dcf18f_operator_call(CacheKey* key);  // computes the value for the key
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedByte {
@@ -6356,7 +6356,7 @@ inline void AssignCached(CachedByte* cache, uint8_t value)
 CachedByte* BSTCachedCalculation_lambda_e2dcf18f_operator_call(CachedByte* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, lambda_e2dcf18f_operator_call(&cache->key));
+        AssignCached(cache, HUDAmmoCounter_lambda_e2dcf18f_operator_call(&cache->key));
     }
     return cache;
 }
@@ -6382,13 +6382,13 @@ struct CachedCondition
     ConditionEvaluator evaluator;
 };
 
-bool lambda_f729c8d8_operator_call(ConditionEvaluator* evaluator);
+bool HUDAmmoCounter_lambda_f729c8d8_operator_call(ConditionEvaluator* evaluator);
 
 CachedCondition* BSTCachedCalculation_lambda_f729c8d8_operator_call(CachedCondition* condition)
 {
     if (!condition->evaluated)
     {
-        condition->value = lambda_f729c8d8_operator_call(&condition->evaluator);
+        condition->value = HUDAmmoCounter_lambda_f729c8d8_operator_call(&condition->evaluator);
         if (!condition->evaluated)
             condition->evaluated = true;
     }
@@ -6613,7 +6613,7 @@ void* BSTEventSink<PlayerWeaponReloadEvent>::BSTEventSink_PlayerWeaponReloadEven
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_scalar_deleting_dtor {
 extern "C" void* BSTValueEventSink_PlayerAmmoCountEvent_vftable;
 extern "C" void* BSTEventSink_PlayerAmmoCountEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_135;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(void* self, void* sink);
@@ -6632,7 +6632,7 @@ struct BSTValueEventSink {
 extern "C" BSTValueEventSink* BSTValueEventSink_PlayerAmmoCountEvent_scalar_deleting_dtor(BSTValueEventSink* self, uint32_t flags)
 {
     self->vtable = &BSTValueEventSink_PlayerAmmoCountEvent_vftable;
-    void* reg = BSTSingletonSDMBase_pinstanceS_135;
+    void* reg = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
     if (reg != nullptr) {
         BSTEventSource_PlayerAmmoCountEvent_UnregisterSink(reinterpret_cast<uint8_t*>(reg) + 0x10, self);
     }
@@ -6693,7 +6693,7 @@ public:
     uint32_t value;
 };
 
-extern BSTValueEventSourceSingleton<PlayerCrosshairModeEvent>* BSTSingletonSDMBase_pinstanceS_139;  // the event's value source
+extern BSTValueEventSourceSingleton<PlayerCrosshairModeEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the event's value source
 
 void BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -6701,8 +6701,8 @@ void BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(void* eventSource, v
 template <>
 inline BSTValueEventSink<PlayerCrosshairModeEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_139) {
-        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_139->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -6753,13 +6753,13 @@ struct WeaponStateEventSource
     }
 };
 
-extern WeaponStateEventSource* BSTSingletonSDMBase_pinstanceS_141;
+extern WeaponStateEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
 void BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(WeaponStateListeners* listeners, WeaponStateSink* sink);
 
 WeaponStateSink* BSTValueEventSink_PlayerSetWeaponStateEvent_scalar_deleting_dtor(WeaponStateSink* sink, uint32_t flags)
 {
     sink->dispatch = BSTValueEventSink_PlayerSetWeaponStateEvent_vftable;
-    WeaponStateEventSource* source = BSTSingletonSDMBase_pinstanceS_141;
+    WeaponStateEventSource* source = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
     if (source)
         BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink(&source->GetListeners(), sink);
     if (sink->hasValue)
@@ -6819,7 +6819,7 @@ public:
     uint8_t value;
 };
 
-extern BSTValueEventSourceSingleton<PlayerWeaponReloadEvent>* BSTSingletonSDMBase_pinstanceS_137;  // the event's value source
+extern BSTValueEventSourceSingleton<PlayerWeaponReloadEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the event's value source
 
 void BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -6827,8 +6827,8 @@ void BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(void* eventSource, vo
 template <>
 inline BSTValueEventSink<PlayerWeaponReloadEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_137) {
-        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_137->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -6851,8 +6851,8 @@ BSTValueEventSink<PlayerWeaponReloadEvent>* BSTValueEventSink_PlayerWeaponReload
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_scalar_deleting_dtor
 
 // @f4 0x140a150c0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter {
-extern void* BSTSingletonSDMBase_pinstanceS_134;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExplosiveAmmoCounterData {
+extern void* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_HUDExplosiveAmmoCounterData_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -6864,7 +6864,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfHUDExplosiveAmmoCounterData(void* object, uint32_t flags) {
     BSTEventSource_HUDExplosiveAmmoCounterData_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_134 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6873,11 +6873,11 @@ void* DeleteEventSourceOfHUDExplosiveAmmoCounterData(void* object, uint32_t flag
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a15130
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_136;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerAmmoCountEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -6889,7 +6889,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerAmmoCountEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_136 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6898,11 +6898,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerAmmoCountEvent(vo
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerAmmoCountEvent
 
 // @f4 0x140a151a0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_140;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerCrosshairModeEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -6914,7 +6914,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerCrosshairModeEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_PlayerCrosshairModeEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_140 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6923,11 +6923,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerCrosshairModeEven
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_3
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerCrosshairModeEvent
 
 // @f4 0x140a15210
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_4 {
-extern void* BSTSingletonSDMBase_pinstanceS_142;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -6939,7 +6939,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerSetWeaponStateEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_PlayerSetWeaponStateEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_142 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6948,16 +6948,16 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventPlayerSetWeaponStateEve
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_4
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a15280
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_5 {
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerWeaponReloadEvent {
 // Virtual slot 0 of the player weapon reload value-event source: tears the event source down and,
 // when asked to, frees the instance through the memory manager.
 // src: RTTI
 
 extern void* BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];          // vtable of the sink base
-extern void* BSTSingletonSDMBase_pinstanceS_138;            // the singleton slot holding this instance
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;            // the singleton slot holding this instance
 extern unsigned char MemoryManager_Instance_cbuffer[];  // memory manager initialization buffer
 extern unsigned MemoryManager_Instance_uiinitFence;         // memory manager initialization fence
 
@@ -6979,11 +6979,11 @@ struct BSTGlobalEventSource
     BSTValueRequestSource source;
 };
 
-void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter(BSTGlobalEventSource* self, int flags)
+void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerWeaponReloadEvent(BSTGlobalEventSource* self, int flags)
 {
     BSTEventSource_BSTValueRequestEvent_PlayerWeaponReloadEvent_dtor(&self->source);
     self->__vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_138 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = nullptr;
 
     if (flags & 1)
     {
@@ -6993,11 +6993,11 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter(BSTGlobalEv
     }
     return self;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_5
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerWeaponReloadEvent
 
 // @f4 0x140a152f0
 namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_135;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_PlayerAmmoCountEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -7009,7 +7009,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfPlayerAmmoCountEvent(void* object, uint32_t flags) {
     BSTEventSource_PlayerAmmoCountEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_135 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7022,7 +7022,7 @@ void* DeleteEventSourceOfPlayerAmmoCountEvent(void* object, uint32_t flags) {
 
 // @f4 0x140a15360
 namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_139;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_PlayerCrosshairModeEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -7034,7 +7034,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfPlayerCrosshairModeEvent(void* object, uint32_t flags) {
     BSTEventSource_PlayerCrosshairModeEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_139 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7046,7 +7046,7 @@ void* DeleteEventSourceOfPlayerCrosshairModeEvent(void* object, uint32_t flags) 
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_scalar_deleting_dtor
 
 // @f4 0x140a153d0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_6 {
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerSetWeaponStateEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
@@ -7057,25 +7057,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_141;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
 
-struct EventSource140a153d0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource140a153d0* BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_2(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerSetWeaponStateEvent(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_PlayerSetWeaponStateEvent_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource140a153d0* EventSource140a153d0::BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_2(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerSetWeaponStateEvent(uint32_t flags)
 {
     BSTEventSource_PlayerSetWeaponStateEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_141 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7086,11 +7086,11 @@ EventSource140a153d0* EventSource140a153d0::BSTGlobalEvent_EventSource_scalar_de
     }
     return this;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDAmmoCounter_6
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_PlayerSetWeaponStateEvent
 
 // @f4 0x140a15440
 namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_137;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_PlayerWeaponReloadEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -7102,7 +7102,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfPlayerWeaponReloadEvent(void* object, uint32_t flags) {
     BSTEventSource_PlayerWeaponReloadEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_137 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7114,7 +7114,7 @@ void* DeleteEventSourceOfPlayerWeaponReloadEvent(void* object, uint32_t flags) {
 }   // namespace ns_BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_scalar_deleting_dtor
 
 // @f4 0x140a154b0
-namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter {
+namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAmmoCountEvent {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7128,7 +7128,7 @@ struct OptionalHolderF8 {
 
 // src: reasoned name (the scalar deleting destructor of such an object, written out). Clears the optional's flag
 // and returns the memory to the engine heap when bit 0 of flags is set.
-OptionalHolderF8* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter(OptionalHolderF8* holder, uint32_t flags)
+OptionalHolderF8* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAmmoCountEvent(OptionalHolderF8* holder, uint32_t flags)
 {
     if (holder->present) {
         holder->present = false;
@@ -7141,10 +7141,10 @@ OptionalHolderF8* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAm
     }
     return holder;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAmmoCountEvent
 
 // @f4 0x140a15500
-namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_2 {
+namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerCrosshairModeEvent {
 extern "C" {
 void MemoryManager_UpdateInitState(void* a, uint32_t* b);
 void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
@@ -7157,8 +7157,8 @@ struct Sink {
     uint8_t initialized;
 };
 
-// BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_2: clear the init flag and optionally register the sink.
-void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_2(Sink* self, uint8_t flags)
+// BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerCrosshairModeEvent: clear the init flag and optionally register the sink.
+void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerCrosshairModeEvent(Sink* self, uint8_t flags)
 {
     if (self->initialized) self->initialized = 0;
     if (flags & 1) {
@@ -7168,10 +7168,10 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_2(
     }
     return self;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_2
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerCrosshairModeEvent
 
 // @f4 0x140a15550
-namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_3 {
+namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerSetWeaponStateEvent {
 extern "C" {
 void MemoryManager_UpdateInitState(void* a, uint32_t* b);
 void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
@@ -7184,8 +7184,8 @@ struct Sink {
     uint8_t initialized;
 };
 
-// BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_3: clear the init flag and optionally register the sink.
-void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_3(Sink* self, uint8_t flags)
+// BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerSetWeaponStateEvent: clear the init flag and optionally register the sink.
+void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerSetWeaponStateEvent(Sink* self, uint8_t flags)
 {
     if (self->initialized) self->initialized = 0;
     if (flags & 1) {
@@ -7195,7 +7195,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_3(
     }
     return self;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_HUDAmmoCounter_3
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerSetWeaponStateEvent
 
 // @f4 0x140a155a0
 namespace ns_HUDAmmoCounter_scalar_deleting_dtor {
@@ -7244,7 +7244,7 @@ void* HUDExplosiveAmmoCounter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDExplosiveAmmoCounter_scalar_deleting_dtor
 
 // @f4 0x140a15660
-namespace ns_BSTArray_Add_BSTEventSink_HUDExplosiveAmmoCounterData {
+namespace ns_BSTArray_Add_HUDExplosiveAmmoCounterData {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7252,7 +7252,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_HUDExplosiveAmmoCounterData(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_HUDExplosiveAmmoCounterData(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -7264,10 +7264,10 @@ uint32_t BSTArray_Add_BSTEventSink_HUDExplosiveAmmoCounterData(PointerArray* arr
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_HUDExplosiveAmmoCounterData
+}   // namespace ns_BSTArray_Add_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a156c0
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent {
+namespace ns_BSTArray_Add_PlayerAmmoCountEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7275,7 +7275,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PlayerAmmoCountEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -7287,10 +7287,10 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent(Poi
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerAmmoCountEvent
+}   // namespace ns_BSTArray_Add_PlayerAmmoCountEvent
 
 // @f4 0x140a15720
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent {
+namespace ns_BSTArray_Add_PlayerCrosshairModeEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7298,7 +7298,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PlayerCrosshairModeEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -7310,10 +7310,10 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerCrosshairModeEvent
+}   // namespace ns_BSTArray_Add_PlayerCrosshairModeEvent
 
 // @f4 0x140a15780
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
+namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7321,7 +7321,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_PlayerSetWeaponStateEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -7333,10 +7333,10 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEven
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerSetWeaponStateEvent
+}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a157e0
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent {
+namespace ns_BSTArray_Add_PlayerWeaponReloadEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -7344,7 +7344,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_PlayerWeaponReloadEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -7356,7 +7356,7 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent(
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_PlayerWeaponReloadEvent
+}   // namespace ns_BSTArray_Add_PlayerWeaponReloadEvent
 
 // @f4 0x140a15840
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Add {
@@ -7451,151 +7451,151 @@ uint32_t BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_Add
 }   // namespace ns_BSTArray_BSTEventSink_PlayerWeaponReloadEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a159c0
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter {
+namespace ns_BSTArray_AddUninitialized_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_HUDExplosiveAmmoCounterData(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter
+}   // namespace ns_BSTArray_AddUninitialized_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a15a00
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_2 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_2(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerAmmoCountEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a15a40
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_3 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_3(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerCrosshairModeEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_3
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a15a80
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_4 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_4(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerSetWeaponStateEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_4
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a15ac0
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_5 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_5(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerWeaponReloadEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_5
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a15b00
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_6 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_6(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerAmmoCountEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_6
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerAmmoCountEvent
 
 // @f4 0x140a15b40
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_7 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_7(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerCrosshairModeEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_7
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a15b80
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_8 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_8(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerSetWeaponStateEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_8
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a15bc0
-namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_9 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_HUDAmmoCounter_9(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTEventSink_PlayerWeaponReloadEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDAmmoCounter_9
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_PlayerWeaponReloadEvent
 
 // @f4 0x140a15c10
-namespace ns_BSTArray_Clear_HUDAmmoCounter {
+namespace ns_BSTArray_Clear_HUDExplosiveAmmoCounterData {
 struct BSTEventSinkHUDExplosiveAmmoCounterData;  // BSTEventSink<HUDExplosiveAmmoCounterData>
 
 // BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData>*, BSTArrayHeapAllocator>
@@ -7613,10 +7613,10 @@ void BSTEventSinkHUDExplosiveAmmoCounterDataPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter
+}   // namespace ns_BSTArray_Clear_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a15c40
-namespace ns_BSTArray_Clear_HUDAmmoCounter_2 {
+namespace ns_BSTArray_Clear_PlayerAmmoCountEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerAmmoCountEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>*, BSTArrayHeapAllocator>
@@ -7634,10 +7634,10 @@ void BSTEventSinkBSTValueRequestEventPlayerAmmoCountEventPtrArray::Clear(bool fr
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_2
+}   // namespace ns_BSTArray_Clear_PlayerAmmoCountEvent
 
 // @f4 0x140a15c70
-namespace ns_BSTArray_Clear_HUDAmmoCounter_3 {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>*, BSTArrayHeapAllocator>
@@ -7655,10 +7655,10 @@ void BSTEventSinkBSTValueRequestEventPlayerCrosshairModeEventPtrArray::Clear(boo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_3
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a15ca0
-namespace ns_BSTArray_Clear_HUDAmmoCounter_4 {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>*, BSTArrayHeapAllocator>
@@ -7676,10 +7676,10 @@ void BSTEventSinkBSTValueRequestEventPlayerSetWeaponStateEventPtrArray::Clear(bo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_4
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a15cd0
-namespace ns_BSTArray_Clear_HUDAmmoCounter_5 {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEvent;  // BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>*, BSTArrayHeapAllocator>
@@ -7697,7 +7697,7 @@ void BSTEventSinkBSTValueRequestEventPlayerWeaponReloadEventPtrArray::Clear(bool
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_5
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a15d00
 namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Clear {
@@ -7721,7 +7721,7 @@ void BSTEventSinkPlayerAmmoCountEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_PlayerAmmoCountEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a15d30
-namespace ns_BSTArray_Clear_HUDAmmoCounter_6 {
+namespace ns_BSTArray_Clear_BSTEventSink_PlayerCrosshairModeEvent {
 struct BSTEventSinkPlayerCrosshairModeEvent;  // BSTEventSink<PlayerCrosshairModeEvent>
 
 // BSTArray<BSTEventSink<PlayerCrosshairModeEvent>*, BSTArrayHeapAllocator>
@@ -7739,10 +7739,10 @@ void BSTEventSinkPlayerCrosshairModeEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_6
+}   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a15d60
-namespace ns_BSTArray_Clear_HUDAmmoCounter_7 {
+namespace ns_BSTArray_Clear_BSTEventSink_PlayerSetWeaponStateEvent {
 struct BSTEventSinkPlayerSetWeaponStateEvent;  // BSTEventSink<PlayerSetWeaponStateEvent>
 
 // BSTArray<BSTEventSink<PlayerSetWeaponStateEvent>*, BSTArrayHeapAllocator>
@@ -7760,10 +7760,10 @@ void BSTEventSinkPlayerSetWeaponStateEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_7
+}   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a15d90
-namespace ns_BSTArray_Clear_HUDAmmoCounter_8 {
+namespace ns_BSTArray_Clear_BSTEventSink_PlayerWeaponReloadEvent {
 struct BSTEventSinkPlayerWeaponReloadEvent;  // BSTEventSink<PlayerWeaponReloadEvent>
 
 // BSTArray<BSTEventSink<PlayerWeaponReloadEvent>*, BSTArrayHeapAllocator>
@@ -7781,7 +7781,7 @@ void BSTEventSinkPlayerWeaponReloadEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDAmmoCounter_8
+}   // namespace ns_BSTArray_Clear_BSTEventSink_PlayerWeaponReloadEvent
 
 // @f4 0x140a15e60
 namespace ns_BSTValueEventSink_PlayerAmmoCountEvent_CopyEventData {
@@ -8101,7 +8101,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }   // namespace ns_BSTValueEventSink_PlayerWeaponReloadEvent_CopyEventData
 
 // @f4 0x140a16420
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter {
+namespace ns_BSTSingletonSDM_KillSDM_HUDExplosiveAmmoCounterData {
 struct ManagedObject;
 
 struct ManagedObjectDispatch
@@ -8114,28 +8114,28 @@ struct ManagedObject
     const ManagedObjectDispatch* dispatch;
 };
 
-extern ManagedObject* BSTSingletonSDMBase_pinstanceS_134;
+extern ManagedObject* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
 
-void BSTSingletonSDM_KillSDM_HUDAmmoCounter()
+void BSTSingletonSDM_KillSDM_HUDExplosiveAmmoCounterData()
 {
-    ManagedObject* object = BSTSingletonSDMBase_pinstanceS_134;
+    ManagedObject* object = BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
     if (object)
     {
         object->dispatch->destroy(object, 0);
-        BSTSingletonSDMBase_pinstanceS_134 = 0;
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter
+}   // namespace ns_BSTSingletonSDM_KillSDM_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a16450
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent* BSTSingletonSDMBase_pinstanceS_136;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSingleton {
@@ -8146,22 +8146,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSinglet
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_136) {
-        BSTSingletonSDMBase_pinstanceS_136->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent();
-        BSTSingletonSDMBase_pinstanceS_136 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a16480
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_3 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_140;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSingleton {
@@ -8172,22 +8172,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSin
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent();
-        BSTSingletonSDMBase_pinstanceS_140 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_3
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a164b0
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_4 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_142;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSingleton {
@@ -8198,22 +8198,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSi
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_142) {
-        BSTSingletonSDMBase_pinstanceS_142->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent();
-        BSTSingletonSDMBase_pinstanceS_142 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_4
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a164e0
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_5 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_138;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSingleton {
@@ -8224,15 +8224,15 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSing
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_138) {
-        BSTSingletonSDMBase_pinstanceS_138->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent();
-        BSTSingletonSDMBase_pinstanceS_138 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_5
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a16510
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_6 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAmmoCountEvent {
 struct ManagedObject;
 struct ManagedObjectDispatch
 {
@@ -8244,27 +8244,27 @@ struct ManagedObject
     const ManagedObjectDispatch* dispatch;
 };
 
-extern ManagedObject* BSTSingletonSDMBase_pinstanceS_135;
+extern ManagedObject* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
 
-void BSTSingletonSDM_KillSDM_HUDAmmoCounter_2()
+void BSTSingletonSDM_KillSDM_PlayerAmmoCountEvent()
 {
-    if (BSTSingletonSDMBase_pinstanceS_135)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_135->dispatch->destroy(BSTSingletonSDMBase_pinstanceS_135, 0);
-        BSTSingletonSDMBase_pinstanceS_135 = 0;
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->dispatch->destroy(BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent, 0);
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = 0;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_6
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a16540
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_7 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_139;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSingleton {
@@ -8275,22 +8275,22 @@ struct BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_139) {
-        BSTSingletonSDMBase_pinstanceS_139->~BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent();
-        BSTSingletonSDMBase_pinstanceS_139 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->~BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_7
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a16570
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_8 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_141;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSingleton {
@@ -8301,22 +8301,22 @@ struct BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_141) {
-        BSTSingletonSDMBase_pinstanceS_141->~BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent();
-        BSTSingletonSDMBase_pinstanceS_141 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->~BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_8
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a165a0
-namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_9 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_137;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSingleton {
@@ -8327,22 +8327,22 @@ struct BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_137) {
-        BSTSingletonSDMBase_pinstanceS_137->~BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent();
-        BSTSingletonSDMBase_pinstanceS_137 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->~BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDAmmoCounter_9
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a165d0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter {
+namespace ns_BSTSingletonSDMBase_KillSDM_HUDExplosiveAmmoCounterData {
 // BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData {
 public:
     virtual ~BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData();
 };
 
-extern BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData* BSTSingletonSDMBase_pinstanceS_134_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>>>>
 struct BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterDataSingleton {
@@ -8353,22 +8353,22 @@ struct BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterDataSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterDataSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_134_global) {
-        BSTSingletonSDMBase_pinstanceS_134_global->~BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData();
-        BSTSingletonSDMBase_pinstanceS_134_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData_global) {
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData_global->~BSTGlobalEvent_EventSourceHUDExplosiveAmmoCounterData();
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a16600
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent* BSTSingletonSDMBase_pinstanceS_136;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSDMBase {
@@ -8379,22 +8379,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSDMBase
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_136) {
-        BSTSingletonSDMBase_pinstanceS_136->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent();
-        BSTSingletonSDMBase_pinstanceS_136 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerAmmoCountEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a16630
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_140;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSDMBase {
@@ -8405,22 +8405,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSDM
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent();
-        BSTSingletonSDMBase_pinstanceS_140 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerCrosshairModeEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a16660
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_4 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_142;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSDMBase {
@@ -8431,22 +8431,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSD
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_142) {
-        BSTSingletonSDMBase_pinstanceS_142->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent();
-        BSTSingletonSDMBase_pinstanceS_142 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerSetWeaponStateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_4
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a16690
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_5 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_138;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSDMBase {
@@ -8457,22 +8457,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSDMB
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_138) {
-        BSTSingletonSDMBase_pinstanceS_138->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent();
-        BSTSingletonSDMBase_pinstanceS_138 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventPlayerWeaponReloadEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_5
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a166c0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_6 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAmmoCountEvent {
 // BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerAmmoCountEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerAmmoCountEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerAmmoCountEvent* BSTSingletonSDMBase_pinstanceS_135_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerAmmoCountEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerAmmoCountEvent>>>>
 struct BSTGlobalEvent_EventSourcePlayerAmmoCountEventSingleton {
@@ -8483,22 +8483,22 @@ struct BSTGlobalEvent_EventSourcePlayerAmmoCountEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerAmmoCountEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_135_global) {
-        BSTSingletonSDMBase_pinstanceS_135_global->~BSTGlobalEvent_EventSourcePlayerAmmoCountEvent();
-        BSTSingletonSDMBase_pinstanceS_135_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent_global->~BSTGlobalEvent_EventSourcePlayerAmmoCountEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_6
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerAmmoCountEvent
 
 // @f4 0x140a166f0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_7 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerCrosshairModeEvent {
 // BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_139;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent>>>>
 struct BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSDMBase {
@@ -8509,22 +8509,22 @@ struct BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerCrosshairModeEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_139) {
-        BSTSingletonSDMBase_pinstanceS_139->~BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent();
-        BSTSingletonSDMBase_pinstanceS_139 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->~BSTGlobalEvent_EventSourcePlayerCrosshairModeEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_7
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerCrosshairModeEvent
 
 // @f4 0x140a16720
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_8 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerSetWeaponStateEvent {
 // BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_141;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent>>>>
 struct BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSDMBase {
@@ -8535,22 +8535,22 @@ struct BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerSetWeaponStateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_141) {
-        BSTSingletonSDMBase_pinstanceS_141->~BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent();
-        BSTSingletonSDMBase_pinstanceS_141 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->~BSTGlobalEvent_EventSourcePlayerSetWeaponStateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_8
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerSetWeaponStateEvent
 
 // @f4 0x140a16750
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_9 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerWeaponReloadEvent {
 // BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent();
 };
 
-extern BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_137;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent>>>>
 struct BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSDMBase {
@@ -8561,138 +8561,138 @@ struct BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourcePlayerWeaponReloadEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_137) {
-        BSTSingletonSDMBase_pinstanceS_137->~BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent();
-        BSTSingletonSDMBase_pinstanceS_137 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->~BSTGlobalEvent_EventSourcePlayerWeaponReloadEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDAmmoCounter_9
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_PlayerWeaponReloadEvent
 
 // @f4 0x140a16780
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter {
+namespace ns_BSTArray_MoveItems_HUDExplosiveAmmoCounterData {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_HUDExplosiveAmmoCounterData(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter
+}   // namespace ns_BSTArray_MoveItems_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a167b0
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_2 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_2(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_PlayerAmmoCountEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_2
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a167e0
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_3 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_3(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_PlayerCrosshairModeEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_3
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a16810
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_4 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_4(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_PlayerSetWeaponStateEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_4
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a16840
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_5 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_5(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_PlayerWeaponReloadEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_5
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a16870
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_6 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAmmoCountEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_6(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_PlayerAmmoCountEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_6
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerAmmoCountEvent
 
 // @f4 0x140a168a0
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_7 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerCrosshairModeEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_7(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_PlayerCrosshairModeEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_7
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a168d0
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_8 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerSetWeaponStateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_8(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_PlayerSetWeaponStateEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_8
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a16900
-namespace ns_BSTArray_MoveItems_HUDAmmoCounter_9 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerWeaponReloadEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_HUDAmmoCounter_9(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_PlayerWeaponReloadEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDAmmoCounter_9
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_PlayerWeaponReloadEvent
 
 // @f4 0x140a16930
 namespace ns_BSTEventSource_BSTValueRequestEvent_PlayerAmmoCountEvent_Notify {
@@ -9645,22 +9645,22 @@ class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_134;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
 int BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent(void* source, void*, void* target) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
-    if (BSTSingletonSDMBase_pinstanceS_134) {
-        BSTSingletonSDMBase_pinstanceS_134->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_134 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = nullptr;
     }
     return 0;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ProcessEvent
 
 // @f4 0x140a17910
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAmmoCountEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -9705,7 +9705,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent > >* BSTSingletonSDMBase_pinstanceS_136;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9713,16 +9713,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmo
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_136) {
-        BSTSingletonSDMBase_pinstanceS_136->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_136 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a17950
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter_2 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCrosshairModeEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -9767,7 +9767,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTSingletonSDMBase_pinstanceS_140;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9775,16 +9775,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCros
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_140) {
-        BSTSingletonSDMBase_pinstanceS_140->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_140 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a17990
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter_3 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerSetWeaponStateEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -9829,7 +9829,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent > >* BSTSingletonSDMBase_pinstanceS_142;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetWeaponStateEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9837,16 +9837,16 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerSetW
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_142) {
-        BSTSingletonSDMBase_pinstanceS_142->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_142 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a179d0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter_4 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerWeaponReloadEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -9891,7 +9891,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent > >* BSTSingletonSDMBase_pinstanceS_138;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeaponReloadEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9899,13 +9899,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerWeap
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_138) {
-        BSTSingletonSDMBase_pinstanceS_138->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_138 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDAmmoCounter_4
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a17a10
 namespace ns_BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ProcessEvent {
@@ -9951,7 +9951,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >* BSTSingletonSDMBase_pinstanceS_135;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -9959,9 +9959,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerAmmoCountEvent >::Process
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_135) {
-        BSTSingletonSDMBase_pinstanceS_135->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_135 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -10011,7 +10011,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >* BSTSingletonSDMBase_pinstanceS_139;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -10019,9 +10019,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_139) {
-        BSTSingletonSDMBase_pinstanceS_139->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_139 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -10071,7 +10071,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >* BSTSingletonSDMBase_pinstanceS_141;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -10079,9 +10079,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerSetWeaponStateEvent >::Pr
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_141) {
-        BSTSingletonSDMBase_pinstanceS_141->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_141 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -10131,7 +10131,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >* BSTSingletonSDMBase_pinstanceS_137;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -10139,9 +10139,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_137) {
-        BSTSingletonSDMBase_pinstanceS_137->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_137 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -10548,8 +10548,8 @@ void BSTEventSource_PlayerWeaponReloadEvent_RegisterSink(EventSinkLists* source,
 }   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_RegisterSink
 
 // @f4 0x140a18900
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter {
-void BSTArray_RemoveFast_HUDAmmoCounter(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_HUDExplosiveAmmoCounterData {
+void BSTArray_RemoveFast_HUDExplosiveAmmoCounterData(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10562,11 +10562,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter(void* storage, uint32_t first, uint32_t 
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter
+}   // namespace ns_BSTArray_RemoveFast_HUDExplosiveAmmoCounterData
 
 // @f4 0x140a18960
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_2 {
-void BSTArray_RemoveFast_HUDAmmoCounter_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10579,11 +10579,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_2(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_2
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerAmmoCountEvent
 
 // @f4 0x140a189c0
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_3 {
-void BSTArray_RemoveFast_HUDAmmoCounter_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10596,11 +10596,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_3(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_3
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerCrosshairModeEvent
 
 // @f4 0x140a18a20
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_4 {
-void BSTArray_RemoveFast_HUDAmmoCounter_4(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10613,11 +10613,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_4(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_4
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerSetWeaponStateEvent
 
 // @f4 0x140a18a80
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_5 {
-void BSTArray_RemoveFast_HUDAmmoCounter_5(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10630,11 +10630,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_5(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_5
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_PlayerWeaponReloadEvent
 
 // @f4 0x140a18ae0
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_6 {
-void BSTArray_RemoveFast_HUDAmmoCounter_6(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent {
+void BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10647,11 +10647,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_6(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_6
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent
 
 // @f4 0x140a18b40
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_7 {
-void BSTArray_RemoveFast_HUDAmmoCounter_7(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent {
+void BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10664,11 +10664,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_7(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_7
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent
 
 // @f4 0x140a18ba0
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_8 {
-void BSTArray_RemoveFast_HUDAmmoCounter_8(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent {
+void BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10681,11 +10681,11 @@ void BSTArray_RemoveFast_HUDAmmoCounter_8(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_8
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent
 
 // @f4 0x140a18c00
-namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_9 {
-void BSTArray_RemoveFast_HUDAmmoCounter_9(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent {
+void BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -10698,7 +10698,7 @@ void BSTArray_RemoveFast_HUDAmmoCounter_9(void* storage, uint32_t first, uint32_
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDAmmoCounter_9
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent
 
 // @f4 0x140a18c60
 namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF {
@@ -10716,7 +10716,7 @@ void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 
 // @f4 0x140a18c90
 namespace ns_BSStringT_char_64_FixedLengthMemoryManagementPol_Set {
-struct _140a18c90_StaticString {
+struct StaticString {
     char buf[0x40];
     char* data;
     uint16_t len;
@@ -10728,7 +10728,7 @@ struct _140a18c90_StaticString {
 };
 
 
-bool _140a18c90_StaticString::Set(const char* src, size_t maxLen) {
+bool StaticString::Set(const char* src, size_t maxLen) {
     size_t slen = src ? strlen(src) : 0;
     if (!maxLen) {
         maxLen = slen + 1;
@@ -10776,7 +10776,7 @@ bool _140a18c90_StaticString::Set(const char* src, size_t maxLen) {
 namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDAmmoCounter(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_HUDExplosiveAmmoCounterData(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -10860,7 +10860,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDAmmoCounter(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_HUDExplosiveAmmoCounterData(&sinks, sinkIdx, 1);
         }
     }
 
@@ -10877,7 +10877,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PlayerAmmoCountEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDAmmoCounter_6(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -10961,7 +10961,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDAmmoCounter_6(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerAmmoCountEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -10978,7 +10978,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PlayerCrosshairModeEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDAmmoCounter_7(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -11062,7 +11062,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDAmmoCounter_7(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerCrosshairModeEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -11079,7 +11079,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDAmmoCounter_8(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -11163,7 +11163,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDAmmoCounter_8(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerSetWeaponStateEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -11180,7 +11180,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
 namespace ns_BSTEventSource_PlayerWeaponReloadEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDAmmoCounter_9(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -11264,7 +11264,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDAmmoCounter_9(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_PlayerWeaponReloadEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -11384,35 +11384,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDAmmoCounter
 
 // @f4 0x142a78530
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter
 
 // @f4 0x142a78540
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter
 
 // @f4 0x142a78550
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter {
 extern unsigned char EmptyIdentifierSC_HUDAmmoCounter[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDAmmoCounter, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDAmmoCounter, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter
 
@@ -11429,12 +11429,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -11446,19 +11446,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDAmmoCounter
 
 // @f4 0x142bc8090
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter
 
 // @f4 0x142bc80a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDAmmoCounter_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter

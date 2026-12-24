@@ -127,7 +127,7 @@ struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
 extern void *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc const *self, unsigned int auiSize);
 extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 // Both key and value refer to the same reference in the set.
-extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(RefSet *self, class TESObjectREFR *const &arKey,
+extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(RefSet *self, class TESObjectREFR *const &arKey,
                           class TESObjectREFR *const &arValue);
 struct Node {
   TESObjectREFR *keys[6];
@@ -136,7 +136,7 @@ struct Node {
 };
 
 // The two trees call the same policy destructor on their headers.
-extern void BSTBTreePolicy_dtor_HeightFieldCaster(RefSet *);
+extern void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(RefSet *);
 struct RefSet : BSTObjectArenaScrapAlloc {
   unsigned uiActiveEntry, uiAllocatedSize;
   Node *root, *freeNodes;
@@ -150,19 +150,19 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     node->children[0] = 0;
     root = node;
   }
-  ~RefSet() { BSTBTreePolicy_dtor_HeightFieldCaster(this); }
+  ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
-extern void BSTScatterTableBase_ForEachImpl_Workshop_6(PowerUtils::ConnectionSet::Table *, ConnectionArray **const &);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
+extern void BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4(PowerUtils::ConnectionSet::Table *, ConnectionArray **const &);
 // The second argument points to the powered set header.
 extern bool PowerUtils_PowerGrid_GatherPowered(PowerGrid *, RefSet &, TESObjectREFR const *, bool);
-extern void BSTBTreePolicy_IterateNode_Workshop_8(Node *, PowerUtils::PowerGrid **const &);
+extern void BSTBTreePolicy_IterateNode_lambda_e509066e(Node *, PowerUtils::PowerGrid **const &);
 struct Difference {
   RefSet *set;
   TESObjectREFR **changed;
 };
-extern void BSTBTreePolicy_IterateNode_Workshop_6(Node *, Difference *const &);
-extern void BSTBTreePolicy_IterateNode_Workshop_3(Node *, Difference *const &);
+extern void BSTBTreePolicy_IterateNode_lambda_da5f5823(Node *, Difference *const &);
+extern void BSTBTreePolicy_IterateNode_lambda_7d192be0(Node *, Difference *const &);
 extern void TerminalUtils_EstablishTerminalLinks(TESObjectREFR &);
 #include <functional>
 struct Callback;
@@ -173,7 +173,7 @@ struct CallbackTable {
   void (*destroy)(Callback *, bool);
 };
 // The adjacency visitor stores its callable in the local buffer.
-extern CallbackTable std_Func_impl_vftable_5;
+extern CallbackTable std_Func_impl_vftable_lambda_e0e04721;
 struct Callback {
   CallbackTable *table;
   void *storage[2];
@@ -192,7 +192,7 @@ static inline bool findNode(PowerUtils::PowerGrid *grid, unsigned id,
                             PowerUtils::ConnectionSet *&out) {
   using namespace PowerUtils;
   unsigned hash;
-  BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, id, 0);
+  BSCRC32_GenerateCRC_2(hash, id, 0);
   Slot *found = 0;
   if (grid->AdjacencyMap.slots) {
     Slot *slot = grid->AdjacencyMap.slots + (hash & (grid->AdjacencyMap.capacity - 1));
@@ -224,7 +224,7 @@ void Workshop::ExtraData::RemoveItem(TESObjectREFR &arRefr) {
     for (unsigned id : grid->CurrentlyPoweredA) {
       TESObjectREFR *ref = static_cast<TESObjectREFR *>(TESForm_GetFormByNumericID(id));
       if (ref)
-        BSTBTreePolicy_SetAtImpl_TESObjectREFR_TESObjectREFR(&poweredSetBefore, ref, ref);
+        BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&poweredSetBefore, ref, ref);
     }
   }
   if (containing) {
@@ -233,7 +233,7 @@ void Workshop::ExtraData::RemoveItem(TESObjectREFR &arRefr) {
     if (findNode(containing, arRefr.GetFormID(), found) && found) {
       ConnectionArray *output = &adjacentAndConnectionA;
       ConnectionArray **visitor = &output;
-      BSTScatterTableBase_ForEachImpl_Workshop_6(&found->table, visitor);
+      BSTScatterTableBase_ForEachImpl_lambda_b5d9fab4(&found->table, visitor);
     }
     for (const GridConnection &connection : adjacentAndConnectionA) {
       TESObjectREFR *wire = static_cast<TESObjectREFR *>(TESForm_GetFormByNumericID(connection.uiConnector));
@@ -247,7 +247,7 @@ void Workshop::ExtraData::RemoveItem(TESObjectREFR &arRefr) {
       continue;
     {
       Callback callback;
-      callback.table = &std_Func_impl_vftable_5;
+      callback.table = &std_Func_impl_vftable_lambda_e0e04721;
       callback.active = &callback;
       Slot *first = 0, *limit = 0;
       if (grid->AdjacencyMap.slots) {
@@ -276,7 +276,7 @@ void Workshop::ExtraData::RemoveItem(TESObjectREFR &arRefr) {
     PowerGrid *visited = grid;
     PowerGrid **visitor = &visited;
     if (poweredSetAfter.root)
-      BSTBTreePolicy_IterateNode_Workshop_8(poweredSetAfter.root, visitor);
+      BSTBTreePolicy_IterateNode_lambda_e509066e(poweredSetAfter.root, visitor);
   }
   {
     TESObjectREFR *changed = 0;
@@ -284,13 +284,13 @@ void Workshop::ExtraData::RemoveItem(TESObjectREFR &arRefr) {
       Difference compare = {&poweredSetAfter, &changed};
       Difference *visitor = &compare;
       if (poweredSetBefore.root)
-        BSTBTreePolicy_IterateNode_Workshop_6(poweredSetBefore.root, visitor);
+        BSTBTreePolicy_IterateNode_lambda_da5f5823(poweredSetBefore.root, visitor);
     }
     {
       Difference compare = {&poweredSetBefore, &changed};
       Difference *visitor = &compare;
       if (poweredSetAfter.root)
-        BSTBTreePolicy_IterateNode_Workshop_3(poweredSetAfter.root, visitor);
+        BSTBTreePolicy_IterateNode_lambda_7d192be0(poweredSetAfter.root, visitor);
     }
   }
   TerminalUtils_EstablishTerminalLinks(arRefr);

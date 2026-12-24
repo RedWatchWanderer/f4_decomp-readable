@@ -20,7 +20,7 @@ struct hkStringMapOperations
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void*, hkStringMapOperations);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void*);
-hkSingletonInitNode* hkCachedHashMap_getWithDefault_hkStringMap(void*, const char*, uint64_t);
+hkSingletonInitNode* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, const char*, uint64_t);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, const char*, const hkSingletonInitNode*);
 
 struct hkCachedHashMap
@@ -80,7 +80,7 @@ void hkSingletonInitNode_populate(hkSingletonInitNode* dstBase, const hkSingleto
     {
         do
         {
-            hkSingletonInitNode* s = hkCachedHashMap_getWithDefault_hkStringMap(&srcNodeFromName, dstBase->m_name, 0);
+            hkSingletonInitNode* s = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&srcNodeFromName, dstBase->m_name, 0);
             if (s != 0)
             {
                 *dstBase->m_value = *s->m_value;

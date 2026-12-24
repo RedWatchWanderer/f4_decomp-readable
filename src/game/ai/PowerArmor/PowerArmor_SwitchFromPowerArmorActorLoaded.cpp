@@ -9,13 +9,13 @@ class AIProcess;
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  src: modding community (MemoryContextTracker)
 struct MemoryContextTracker
 {
-    explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextTracker() { etMemContextS_2 = uiSavedContext; }
+    explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextTracker() { etMemContextS = uiSavedContext; }
 
     uint32_t uiSavedContext;
 };
@@ -326,9 +326,9 @@ public:
 PROCESS_TYPE Actor_GetProcessLevel(const Actor* apActor);
 void Actor_DisableCollision(const Actor* apActor);
 void Actor_DeleteModifiers(Actor* apActor, const ActorValueInfo& arInfo);
-void RedoUndoLimbCrippledEffects_Actor_bool(Actor& arActor, bool abRedo);
+void RedoUndoLimbCrippledEffects(Actor& arActor, bool abRedo);
 
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 extern float fAPRestoredOnPowerArmorExit_uValue_str;
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -372,7 +372,7 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
         {
             Actor_DisableCollision(&arWearer);
             NiPointer<Actor> spcameraTarget;
-            static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_6)->GetCameraTarget(spcameraTarget);
+            static_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->GetCameraTarget(spcameraTarget);
             if (spcameraTarget == &arWearer)
             {
                 ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;
@@ -420,7 +420,7 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
             pExtraList->kExtraData.RemoveExtra(0xce);
         }
 
-        RedoUndoLimbCrippledEffects_Actor_bool(arWearer, true);
+        RedoUndoLimbCrippledEffects(arWearer, true);
     }
 }
 }

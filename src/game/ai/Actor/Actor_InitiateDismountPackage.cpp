@@ -30,7 +30,7 @@ public:
 
 // thread-local physics state: whether this thread already holds the physics world, and the current memory context
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // hknpBSWorld access marks, named as in the shared map
 void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);   // hknpBSWorld::markForWrite
@@ -73,8 +73,8 @@ public:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(unsigned int auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiOldContext; }
+    MemoryContextScope(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiOldContext; }
 
     unsigned int uiOldContext;
 };

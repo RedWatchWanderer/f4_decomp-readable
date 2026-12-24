@@ -37,11 +37,11 @@ namespace ns_bhkCharProxyController_processConstraintsCallback {
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
 
 // Thread-local memory context id (.tls + 0x9c0).
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct MemoryContext {
     unsigned int previous;
-    explicit MemoryContext(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 extern const hkVector4f bhkCharacterController_UpVecSC;   // default support normal
@@ -608,7 +608,7 @@ public:
     virtual ~bhkCharacterBumpListener();
     virtual void OnCharacterBumped(bhkCharacterController* apController, bhkCharacterController* apOther);
 };
-extern bhkCharacterBumpListener* BSTSingletonExplicit_pInstanceS_27;
+extern bhkCharacterBumpListener* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 
 class bhkCharProxyManager {
 public:
@@ -1006,8 +1006,8 @@ void bhkCharProxyController::processConstraintsCallback(const hknpCharacterProxy
                             BSTArray_Add_bhkCharProxyManager_HandleBumpedCharacterCmd(&pDeferredCommands->HandleBumpedCharacterCmdA, cmd);
                         } else {
                             HandleBumpedCharacter(*pOther, tempContact);
-                            if (BSTSingletonExplicit_pInstanceS_27)
-                                BSTSingletonExplicit_pInstanceS_27->OnCharacterBumped(this, pOther);
+                            if (BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler)
+                                BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler->OnCharacterBumped(this, pOther);
                         }
 
                         hkVector4f velocity = InitialVelocity;

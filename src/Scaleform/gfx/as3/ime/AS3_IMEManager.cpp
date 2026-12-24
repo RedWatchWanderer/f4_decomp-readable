@@ -1,5 +1,6 @@
 // Functions of Scaleform/gfx/as3/ime/AS3_IMEManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include "NiObject.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -304,7 +305,7 @@ uint64_t Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor(uint64_t arg1)
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_dtor
 
 // @f4 0x142419c60
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AS3_IMEManager {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASIMEManager {
 class MemoryHeap
 {
 public:
@@ -326,17 +327,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_AS3_IMEManager(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_ASIMEManager(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AS3_IMEManager
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ASIMEManager
 
 // @f4 0x142419ca0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AS3_IMEManager_2 {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_NotifyLoadInitC {
 class MemoryHeap
 {
 public:
@@ -358,17 +359,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_AS3_IMEManager_2(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_NotifyLoadInitC(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_AS3_IMEManager_2
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_NotifyLoadInitC
 
 // @f4 0x142419ce0
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_AS3_IMEManager {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_513 {
 class MemoryHeap
 {
 public:
@@ -390,14 +391,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_AS3_IMEManager(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_513(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_AS3_IMEManager
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_513
 
 // @f4 0x142419d20
 namespace ns_Scaleform_GFx_ASIMEManager_scalar_deleting_dtor {
@@ -606,7 +607,7 @@ void ReleaseOptionalObject(const void*, void* const* object)
 
 // @f4 0x142419ec0
 namespace ns_Scaleform_GFx_AS3_IMEManager_ASRootMovieCreated {
-extern const char string_2636[];
+extern const char str_SendLangBarMessage[];
 
 struct GFxValue
 {
@@ -671,7 +672,7 @@ struct Entry
   unsigned __int64 primary;
 };
 
-struct VM_142419ec0
+struct LocalVM
 {
   char reserved0[0xa8];
   unsigned char HandleException;
@@ -682,7 +683,7 @@ struct VM_142419ec0
 struct MovieRoot
 {
   char reserved0[0x48];
-  VM_142419ec0* vm;
+  LocalVM* vm;
   char reserved1[0x318];
   void* strings;
 };
@@ -736,15 +737,15 @@ extern "C"
 void Scaleform_GFx_Movie_CreateFunction(Movie*, GFxValue*, FunctionHandler*, void*);
 void Scaleform_GFx_AS3_MovieRoot_GFxValue2ASValue(MovieRoot*, GFxValue*, ASValue*);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, GFxValue*, char*);
-void Scaleform_GFx_AS3_VM_OutputAndIgnoreException(VM_142419ec0*);
+void Scaleform_GFx_AS3_VM_OutputAndIgnoreException(LocalVM*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Namespace*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ASValue*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ASValue*);
 void Scaleform_RefCountNTSImpl_Release(void*);
 ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char(void*, const char*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode*);
-void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_ASString(ASValue*, ASString*);
-void Scaleform_GFx_AS3_Multiname_ctor_AS3_All(Multiname*, Namespace*, ASValue*);
+void Scaleform_GFx_AS3_Value_ctor_ASString(ASValue*, ASString*);
+void Scaleform_GFx_AS3_Multiname_ctor_Instances(Multiname*, Namespace*, ASValue*);
 }
 
 // src: PC_PDB_2019 0x142419ec0
@@ -758,7 +759,7 @@ void Scaleform::GFx::AS3::IMEManager::ASRootMovieCreated(Scaleform::Ptr<Scalefor
   Multiname multiname;
   Scaleform::GFx::AS3::IMEManager* thisa;
   MovieRoot* movieRoot;
-  VM_142419ec0* vm;
+  LocalVM* vm;
 
   function.pObjectInterface = nullptr;
   function.Type = 0;
@@ -772,10 +773,10 @@ void Scaleform::GFx::AS3::IMEManager::ASRootMovieCreated(Scaleform::Ptr<Scalefor
   char* callbackData = reinterpret_cast<char*>(&reinterpret_cast<SpriteLayout*>(spr.pObject)->table[reinterpret_cast<SpriteLayout*>(spr.pObject)->entryIndex]);
   if (callbackData != nullptr)
   {
-    thisa = reinterpret_cast<Scaleform::GFx::AS3::IMEManager*>(Scaleform_GFx_ASStringManager_CreateStringNode_char(movieRoot->strings, string_2636));
+    thisa = reinterpret_cast<Scaleform::GFx::AS3::IMEManager*>(Scaleform_GFx_ASStringManager_CreateStringNode_char(movieRoot->strings, str_SendLangBarMessage));
     ++reinterpret_cast<ASStringNode*>(thisa)->refCount;
-    Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_ASString(&name, reinterpret_cast<ASString*>(&thisa));
-    Scaleform_GFx_AS3_Multiname_ctor_AS3_All(&multiname, movieRoot->vm->globalNamespace, &name);
+    Scaleform_GFx_AS3_Value_ctor_ASString(&name, reinterpret_cast<ASString*>(&thisa));
+    Scaleform_GFx_AS3_Multiname_ctor_Instances(&multiname, movieRoot->vm->globalNamespace, &name);
 
     int nameFlags = name.Flags;
     if ((nameFlags & 0x1f) > 9)
@@ -1064,11 +1065,11 @@ void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_ErrorEventCallback()
 namespace ns_Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath {
 uint64_t Scaleform_String_operator_assign_char(uint64_t, uint64_t);
 
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 bool Scaleform_GFx_AS3_IMEManager_GetIMEMoviePath(uint64_t arg1, uint64_t arg2)
 {
-    Scaleform_String_operator_assign_char(arg2, reinterpret_cast<uintptr_t>(string_2));
+    Scaleform_String_operator_assign_char(arg2, reinterpret_cast<uintptr_t>(str_empty));
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value2 & 0xfffffffffffffffcULL));
     return (value3 & 0x7fffffffffffffffULL) != 0;
@@ -1318,10 +1319,10 @@ public:
     TextField* pTextField;       // +0x80
 
     Sprite* GetCandidateListSprite();
-    void SetCandidateListFont_14241bcf0();
+    void LocalSetCandidateListFont();
 };
 
-void IMEManager::SetCandidateListFont_14241bcf0() {
+void IMEManager::LocalSetCandidateListFont() {
     if (!pMovie) {
         return;
     }
@@ -1367,7 +1368,7 @@ void Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback()
 }   // namespace ns_Scaleform_GFx_AS3_NotifyLoadInitCandidateList_OpenEventCallback
 
 // @f4 0x14241be00
-namespace ns_Scaleform_GFx_AS3_SPtr_Release_AS3_IMEManager {
+namespace ns_Scaleform_GFx_AS3_SPtr_Release_IMEEventEx {
 uint64_t Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_SPtr_Release(uint64_t arg1)
@@ -1388,7 +1389,7 @@ void Scaleform_GFx_AS3_SPtr_Release(uint64_t arg1)
     }
     return;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Release_AS3_IMEManager
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_Release_IMEEventEx
 
 // @f4 0x14241be30
 namespace ns_Scaleform_GFx_AS3_IMEManager_Reset {

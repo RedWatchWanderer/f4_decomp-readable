@@ -74,14 +74,14 @@ bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEq
 }   // namespace ns_NiBSplineCompTransformInterpolator_IsEqual
 
 // @f4 0x141c38120
-namespace ns_NiBSplineCompTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform {
+namespace ns_NiBSplineCompTransformInterpolator_Update_NiQuatTransform {
 // Source: FNV nibsplinetransforminterpolator.cpp; target handle layout and compressed spline parameters.
 struct Vector {float x,y,z;Vector(float a,float b,float c):x(a),y(b),z(c){}};
 struct Quaternion {float w,x,y,z;Quaternion(float a,float b,float c,float d):w(a),x(b),y(c),z(d){}void NiQuaternion_FastNormalize();};
 struct Transform {Vector translation;Quaternion rotation;float scale;void SetRotation(const Quaternion& q){rotation.w=q.w;rotation.x=q.x;rotation.y=q.y;rotation.z=q.z;}bool Valid() const {return scale!=-3.4028234663852886e+38f||rotation.x!=-3.4028234663852886e+38f||translation.x!=-3.4028234663852886e+38f;}};
 struct Spline {void NiBSplineData_GetCompactedValueDegree3(float,float*,unsigned int,void*,unsigned int,float,float);};
-struct Interpolator {virtual void slot0();void* field08;float lastTime;int field14;float startTime,endTime;Spline* data;void* basis;Transform transform;unsigned int translationHandle,rotationHandle,scaleHandle;int field5c;float translationBias,translationMultiplier,rotationBias,rotationMultiplier,scaleBias,scaleMultiplier;bool NiBSplineCompTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform(float,void*,Transform&);};
-bool Interpolator::NiBSplineCompTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform(float time,void*,Transform& output){
+struct Interpolator {virtual void slot0();void* field08;float lastTime;int field14;float startTime,endTime;Spline* data;void* basis;Transform transform;unsigned int translationHandle,rotationHandle,scaleHandle;int field5c;float translationBias,translationMultiplier,rotationBias,rotationMultiplier,scaleBias,scaleMultiplier;bool NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float,void*,Transform&);};
+bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float time,void*,Transform& output){
  if(lastTime==time){output=transform;if(!transform.Valid())return false;return true;}
  float ratio=(time-startTime)/(endTime-startTime);float values[4];
  if(translationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,values,3,basis,translationHandle,translationBias,translationMultiplier);transform.translation.x=values[0];transform.translation.y=values[1];transform.translation.z=values[2];}
@@ -89,7 +89,7 @@ bool Interpolator::NiBSplineCompTransformInterpolator_Update_float_NiObjectNET_N
  if(scaleHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,values,1,basis,scaleHandle,scaleBias,scaleMultiplier);transform.scale=values[0];}
  output=transform;if(!transform.Valid())return false;lastTime=time;return true;
 }
-}   // namespace ns_NiBSplineCompTransformInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBSplineCompTransformInterpolator_Update_NiQuatTransform
 
 // @f4 0x142af16b0
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiBSplineCompTransformInterpolator {

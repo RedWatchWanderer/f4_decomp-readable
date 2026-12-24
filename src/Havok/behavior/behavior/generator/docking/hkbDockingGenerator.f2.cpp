@@ -3,13 +3,13 @@
 
 // @f4 0x141ecfa50
 namespace ns_hkbDockingGenerator_update {
-extern float HK_INTERVAL_UNINITALIZED_2;
+extern float HK_INTERVAL_UNINITALIZED;
 extern void hkbDockingGenerator_intializeDockingInterval(void);
 
 void hkbDockingGenerator_update(int64_t argument1,uint64_t argument2,float argument3)
 {
   if ((*(char *)(argument1 + 0xb0) == '\0') &&
-     ((HK_INTERVAL_UNINITALIZED_2 == *(float *)(argument1 + 0xd0) || (HK_INTERVAL_UNINITALIZED_2 == *(float *)(argument1 + 0xd4)))
+     ((HK_INTERVAL_UNINITALIZED == *(float *)(argument1 + 0xd0) || (HK_INTERVAL_UNINITALIZED == *(float *)(argument1 + 0xd4)))
      )) {
     hkbDockingGenerator_intializeDockingInterval();
   }

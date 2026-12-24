@@ -10,20 +10,20 @@
 #include "BSScrapArray.h"
 
 // @f4 0x14108c3d0
-namespace ns_lambda_3917b636_operator_call_CombatState {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatState_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatState(unsigned int* apValue, void** appObject)
+bool CombatState_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatState
+}   // namespace ns_CombatState_lambda_3917b636_operator_call
 
 // @f4 0x14108c420
-namespace ns_lambda_4b841932_operator_call_CombatState {
+namespace ns_CombatState_lambda_4b841932_operator_call {
 // A resource record held by pointer in the database.
 struct ResEntry {
     unsigned int unk00;
@@ -32,25 +32,25 @@ struct ResEntry {
     volatile unsigned int flags0c;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* database, ResEntry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* database, ResEntry* entry);
 
 // When the record's 3-bit kind (bits 28-30 of flags0c) is 1 or 2, notify the
 // database section at offset 0x100. Always reports success.
-bool lambda_4b841932_operator_call_CombatState(void* unused, ResEntry** entryPtr)
+bool CombatState_lambda_4b841932_operator_call(void* unused, ResEntry** entryPtr)
 {
     ResEntry* entry = *entryPtr;
-    void* database = BSTSingletonSDMBase_pinstanceS_4;
+    void* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
     unsigned int kind = entry->flags0c & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((char*)database + 0x100, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB((char*)database + 0x100, entry);
         (void)entry->flags0c;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatState
+}   // namespace ns_CombatState_lambda_4b841932_operator_call
 
 // @f4 0x14108c4e0
 namespace ns_UnreachableLocation_SaveGame {
@@ -137,7 +137,7 @@ public:
     NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
     float x, y, z;
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern float AITimer_fTimer;
 
 class AITimeStamp {
@@ -165,7 +165,7 @@ class CombatDialogueManager {
 public:
     void SetDialogueTimer(CombatController* apCombatController, int aiDialogueType, int aiDialogueTopic, bool abResult, float afTime) const;
 };
-extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_113;
+extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 
 extern SettingT<GameSettingCollection> fCombatConfidenceModifierMin;
 extern SettingT<GameSettingCollection> fCombatConfidenceModifierMax;
@@ -229,8 +229,8 @@ CombatState::CombatState(CombatController* apCombatController)
       bTarget360LOS(false),
       bTargetObstructed(true),
       eTargetLOSLocation(ACTOR_LOS_LOCATION_NONE),
-      TargetLastSeenLocation(NiPoint3_ZERO_2),
-      TargetLastVisibleLocation(NiPoint3_ZERO_2),
+      TargetLastSeenLocation(NiPoint3_ZERO),
+      TargetLastVisibleLocation(NiPoint3_ZERO),
       fTargetVisibility(1.0f),
       bInitializing(false),
       bFleeing(false),
@@ -243,7 +243,7 @@ CombatState::CombatState(CombatController* apCombatController)
 {
     fConfidenceModifier = BSRandom::Float(fCombatConfidenceModifierMin.uValue.f, fCombatConfidenceModifierMax.uValue.f);
     ThreatUpdateTimer.Start(0.1f);
-    BSTSingletonSDMBase_pinstanceS_113->SetDialogueTimer(apCombatController, 3, 34, false, -1.0f);
+    BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->SetDialogueTimer(apCombatController, 3, 34, false, -1.0f);
 }
 }   // namespace ns_CombatState_ctor
 
@@ -333,8 +333,8 @@ struct CombatTarget;
 bool CombatController_IsSearching(CombatTarget* target);
 
 struct CombatManager;
-extern CombatManager* BSTSingletonSDMBase_pinstanceS_113;
-void CombatDialogueManager_StartDialogue_CombatController_int_int_bool_float(CombatManager* manager, CombatTarget* target, uint32_t type, uint32_t flags, bool force, float delay);
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
+void CombatDialogueManager_StartDialogue_CombatController(CombatManager* manager, CombatTarget* target, uint32_t type, uint32_t flags, bool force, float delay);
 
 struct CombatAlarm {
     void CombatState_StartedRangedAttack();
@@ -350,7 +350,7 @@ void CombatAlarm::CombatState_StartedRangedAttack() {
     float now = AITimer_fTimer;
     lastTime = *reinterpret_cast<uint32_t*>(&now);
     if (CombatController_IsSearching(target)) {
-        CombatDialogueManager_StartDialogue_CombatController_int_int_bool_float(BSTSingletonSDMBase_pinstanceS_113, target, 5, 0x40, false, fCombatDetectionDialogueLostAttackMinElapsedTime_uValue_str);
+        CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, target, 5, 0x40, false, fCombatDetectionDialogueLostAttackMinElapsedTime_uValue_str);
     }
 }
 }   // namespace ns_CombatState_StartedRangedAttack
@@ -1219,7 +1219,7 @@ struct TargetHandles
 };
 
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(__int64 aHandle, __int64 aOut);
-extern "C" float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(const Actor* aActor, const NiPoint3* aLocation);
+extern "C" float CombatUtilities_CalculateDistanceSquared_NiPoint3(const Actor* aActor, const NiPoint3* aLocation);
 
 bool CombatState::CheckTargetEngaged() const
 {
@@ -1266,7 +1266,7 @@ bool CombatState::CheckTargetEngaged() const
     else if (bTargetKnown && !(elapsed >= fCombatTargetEngagedLastSeenTimeMax_uValue_str))
     {
         float maxDistance = fCombatTargetEngagedLastSeenDistance_uValue_str;
-        float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(targets.pObject, &TargetLastSeenLocation);
+        float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3(targets.pObject, &TargetLastSeenLocation);
         if (distance < maxDistance * maxDistance)
             engaged = true;
     }
@@ -1336,7 +1336,7 @@ struct Owner {
     CalcBlock subObject;
 };
 
-extern void BSTArray_Add_CombatState(void* subObject, CalcBlock* block, float factor);
+extern void BSTArray_Add_UnreachableLocation(void* subObject, CalcBlock* block, float factor);
 
 void CombatState_AddUnreachableLocation(Owner* self, const InputBlock* input) {
     CalcBlock block;
@@ -1344,13 +1344,13 @@ void CombatState_AddUnreachableLocation(Owner* self, const InputBlock* input) {
     block.f4 = input->f4;
     block.f8 = input->f8;
     block.ptr = input->ptr;
-    BSTArray_Add_CombatState(&self->subObject, &block, AITimer_fTimer);
+    BSTArray_Add_UnreachableLocation(&self->subObject, &block, AITimer_fTimer);
 }
 }   // namespace ns_CombatState_AddUnreachableLocation
 
 // @f4 0x14108e1f0
 namespace ns_CombatState_BoostConfidence {
-float TESAIForm_GetConfidenceLevel_u_char(uint8_t);
+float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 extern float real_42c80000;
 
@@ -1358,7 +1358,7 @@ uint8_t CombatState_BoostConfidence(uint64_t arg1)
 {
     const uint8_t value91 = *reinterpret_cast<const uint8_t*>(arg1 + 0x6f);
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
-        const float callResult181 = TESAIForm_GetConfidenceLevel_u_char(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
+        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
         const float value231 = real_42c80000;
         if (!(callResult181 >= value231)) {
             *reinterpret_cast<uint8_t*>(arg1 + 0x6f) = (*reinterpret_cast<const uint8_t*>(arg1 + 0x6f) + 1);
@@ -1989,8 +1989,8 @@ struct State {
 struct Writer;
 void BGSSaveGameBuffer_ExpandBuffer(Writer*, unsigned);
 void BGSSaveGameBuffer_SaveDataEndian(Writer*, const void*, unsigned, unsigned, unsigned);
-void BGSSaveGameBuffer_SaveFormID_u_int_u_int(Writer*, unsigned, bool);
-void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(Writer*, unsigned);
+void BGSSaveGameBuffer_SaveFormID(Writer*, unsigned, bool);
+void BGSSaveGameBuffer_SaveVariableSizedValue(Writer*, unsigned);
 void BGSWorldLocation_SaveGame(Position*, Writer*);
 void AITimeStamp_SaveGame(float*, Writer*);
 void AITimer_SaveGame(State::Interval*, Writer*);
@@ -2047,12 +2047,12 @@ void CombatState_SaveGame(State* state, Writer* writer)
     AITimeStamp_SaveGame(&state->timers[3], writer);
     AITimeStamp_SaveGame(&state->timers[4], writer);
     unsigned count = state->observations.base.size;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(writer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
     for (unsigned i = 0; i < count; ++i)
         CombatUnreachableTarget_SaveGame(static_cast<Observation*>(state->observations.heap.data) + i, writer);
     Array* positions = &state->positions;
     count = positions ? state->positions.base.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(writer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
     for (unsigned i = 0; i < count; ++i) {
         TimedPosition& item = static_cast<TimedPosition*>(state->positions.heap.data)[i];
         BGSWorldLocation_SaveGame(&item.position, writer);
@@ -2060,9 +2060,9 @@ void CombatState_SaveGame(State* state, Writer* writer)
     }
     Array* targets = &state->targets;
     count = targets ? state->targets.base.size : 0;
-    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(writer, count);
+    BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
     for (unsigned i = 0; i < count; ++i)
-        BGSSaveGameBuffer_SaveFormID_u_int_u_int(writer, static_cast<Target**>(state->targets.heap.data)[i]->id, false);
+        BGSSaveGameBuffer_SaveFormID(writer, static_cast<Target**>(state->targets.heap.data)[i]->id, false);
     writer->Write(state->enabled);
     AITimer_SaveGame(&state->intervals[0], writer);
     AITimer_SaveGame(&state->intervals[1], writer);
@@ -2170,7 +2170,7 @@ class CombatThreatMap {
 public:
   CombatThreat *GetThreat(unsigned);
 };
-extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_46;
+extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer *, ActorHandle &);
 extern bool BSTArray_CombatUnreachableTarget_BSTArrayHeapAllocator_SetSize(void *, unsigned);
 extern bool BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize(void *, unsigned);
@@ -2272,7 +2272,7 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     NiPointer<CombatThreat> &threat = AnticipatedThreatArray[i];
     unsigned ithreatID = 0;
     apLoadGameBuffer->LoadFormID(ithreatID);
-    threat = BSTSingletonSDMBase_pinstanceS_46->GetThreat(ithreatID);
+    threat = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->GetThreat(ithreatID);
   }
   for (unsigned i = 0, count = AnticipatedThreatArray.size; i < count; ++i) {
     if (!AnticipatedThreatArray[i].object) {
@@ -2288,7 +2288,7 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 }   // namespace ns_CombatState_LoadGame
 
 // @f4 0x14108f6f0
-namespace ns_lambda_2306ea0c_operator_call {
+namespace ns_CombatState_lambda_2306ea0c_operator_call {
 struct Interface
 {
     virtual void unknown000();
@@ -2296,14 +2296,14 @@ struct Interface
     virtual uint32_t unknown010();
 };
 
-bool lambda_2306ea0c_operator_call(void* context, Interface* object, uint32_t expected)
+bool CombatState_lambda_2306ea0c_operator_call(void* context, Interface* object, uint32_t expected)
 {
     return object->unknown010() == expected;
 }
-}   // namespace ns_lambda_2306ea0c_operator_call
+}   // namespace ns_CombatState_lambda_2306ea0c_operator_call
 
 // @f4 0x14108f720
-namespace ns_lambda_2306ea0c_helper_func_cdecl {
+namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl {
 struct Interface
 {
     virtual void unknown000();
@@ -2311,68 +2311,68 @@ struct Interface
     virtual uint32_t unknown010();
 };
 
-bool lambda_2306ea0c_helper_func_cdecl(Interface* object, uint32_t value)
+bool CombatState_lambda_2306ea0c_helper_func_cdecl(Interface* object, uint32_t value)
 {
     return object->unknown010() == value;
 }
-}   // namespace ns_lambda_2306ea0c_helper_func_cdecl
+}   // namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl
 
 // @f4 0x14108f760
-namespace ns_lambda_81bbb64f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatState_lambda_81bbb64f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_81bbb64f_operator_call(unsigned int* apValue, void** appObject)
+bool CombatState_lambda_81bbb64f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_81bbb64f_operator_call
+}   // namespace ns_CombatState_lambda_81bbb64f_operator_call
 
 // @f4 0x14108f7e0
-namespace ns_lambda_9ff09ac4_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatState_lambda_9ff09ac4_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9ff09ac4_operator_call(unsigned int* apValue, void** appObject)
+bool CombatState_lambda_9ff09ac4_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9ff09ac4_operator_call
+}   // namespace ns_CombatState_lambda_9ff09ac4_operator_call
 
 // @f4 0x14108f870
-namespace ns_lambda_05602a3a_operator_call {
+namespace ns_CombatState_lambda_05602a3a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_05602a3a_operator_call(void*, void** handle)
+bool CombatState_lambda_05602a3a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_05602a3a_operator_call
+}   // namespace ns_CombatState_lambda_05602a3a_operator_call
 
 // @f4 0x14108f890
-namespace ns_lambda_05602a3a_helper_func_cdecl {
+namespace ns_CombatState_lambda_05602a3a_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_05602a3a_helper_func_cdecl(void* item)
+bool CombatState_lambda_05602a3a_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_05602a3a_helper_func_cdecl
+}   // namespace ns_CombatState_lambda_05602a3a_helper_func_cdecl
 
 // @f4 0x14108f8e0
-namespace ns_lambda_1f5af60d_operator_call {
+namespace ns_CombatState_lambda_1f5af60d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2380,26 +2380,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1f5af60d_operator_call(void* context, ManagedObject* const& object)
+bool CombatState_lambda_1f5af60d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1f5af60d_operator_call
+}   // namespace ns_CombatState_lambda_1f5af60d_operator_call
 
 // @f4 0x14108f930
-namespace ns_lambda_1f5af60d_helper_func_cdecl {
+namespace ns_CombatState_lambda_1f5af60d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2407,26 +2407,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1f5af60d_helper_func_cdecl(ManagedObject* const& object)
+bool CombatState_lambda_1f5af60d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1f5af60d_helper_func_cdecl
+}   // namespace ns_CombatState_lambda_1f5af60d_helper_func_cdecl
 
 // @f4 0x14108f990
-namespace ns_BSTArray_Add_CombatState {
+namespace ns_BSTArray_Add_CombatUnreachableTarget {
 // src: PC_PDB_2019 0x14108f990
 // Game/AI/Combat/CombatState.cpp
 
@@ -2512,10 +2512,10 @@ typedef BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator> CombatUnreachab
 
 template unsigned int CombatUnreachableTargetArray::Add<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float>(
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > aP0, BGSWorldLocation aP1, float aP2);
-}   // namespace ns_BSTArray_Add_CombatState
+}   // namespace ns_BSTArray_Add_CombatUnreachableTarget
 
 // @f4 0x14108fa50
-namespace ns_BSTArray_Add_BGSWorldLocation_float_CombatState {
+namespace ns_BSTArray_Add_UnreachableLocation {
 // The element appended to the array.  src: reasoned name
 struct Element
 {
@@ -2555,7 +2555,7 @@ struct ElementArray
 extern "C" char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 // Appends an element built from the source and the weight.  src: reasoned name
-uint32_t BSTArray_Add_CombatState(ElementArray* self, const Source* pSource, float fW)
+uint32_t BSTArray_Add_UnreachableLocation(ElementArray* self, const Source* pSource, float fW)
 {
     uint32_t capacity = self->allocator.capacity;
 
@@ -2585,10 +2585,10 @@ uint32_t BSTArray_Add_CombatState(ElementArray* self, const Source* pSource, flo
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSWorldLocation_float_CombatState
+}   // namespace ns_BSTArray_Add_UnreachableLocation
 
 // @f4 0x14108fb20
-namespace ns_BSTArray_ConstructItems_CombatState {
+namespace ns_BSTArray_ConstructItems_CombatUnreachableTarget {
 // src: PC_PDB_2019 0x14108fb20
 // BSTArray<CombatUnreachableTarget,BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BGSWorldLocation,float>
 // (Game/AI/Combat/CombatState.cpp)
@@ -2660,10 +2660,10 @@ void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned 
 }
 
 template void BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::ConstructItems<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float>(unsigned int, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BGSWorldLocation, float);
-}   // namespace ns_BSTArray_ConstructItems_CombatState
+}   // namespace ns_BSTArray_ConstructItems_CombatUnreachableTarget
 
 // @f4 0x14108fcd0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSWorldLocation_float_CombatState {
+namespace ns_BSTArray_ConstructItems_UnreachableLocation {
 class NiPoint3 {
 public:
     float x, y, z;
@@ -2699,10 +2699,10 @@ void BSTArray<UnreachableLocation, BSTArrayHeapAllocator>::ConstructItems<BGSWor
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) UnreachableLocation(aP0, aP1);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSWorldLocation_float_CombatState
+}   // namespace ns_BSTArray_ConstructItems_UnreachableLocation
 
 // @f4 0x14108fe10
-namespace ns_BSTArray_CopyTo_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator {
+namespace ns_BSTArray_CopyTo_CombatThreat {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -2851,10 +2851,10 @@ public:
     }
 
     // Copies every reference of this array into other; false when other cannot grow.
-    bool BSTArray_CopyTo_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator(Unknown_Array& other);
+    bool BSTArray_CopyTo_CombatThreat(Unknown_Array& other);
 };
 
-bool Unknown_ScrapArray::BSTArray_CopyTo_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator(Unknown_Array& other)
+bool Unknown_ScrapArray::BSTArray_CopyTo_CombatThreat(Unknown_Array& other)
 {
     if (other.size >= size) {
         uint32_t index = 0;
@@ -2891,16 +2891,16 @@ bool Unknown_ScrapArray::BSTArray_CopyTo_BSTArray_NiPointer_CombatThreat_BSTArra
     }
     return true;
 }
-}   // namespace ns_BSTArray_CopyTo_BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator
+}   // namespace ns_BSTArray_CopyTo_CombatThreat
 
 // @f4 0x14108fff0
-namespace ns_Find_CombatState {
+namespace ns_Find_NiPointer_CombatThreat {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_CombatState(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_NiPointer_CombatThreat(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2909,10 +2909,10 @@ int32_t Find_CombatState(BSTPointerArray* array, void* const* key, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_CombatState
+}   // namespace ns_Find_NiPointer_CombatThreat
 
 // @f4 0x141090040
-namespace ns_Find_CombatState_2 {
+namespace ns_Find_lambda_2306ea0c {
 struct VirtualItem
 {
     virtual void unk00() = 0;
@@ -2933,7 +2933,7 @@ struct SearchContainer
     uint32_t count;
 };
 
-int Find_CombatState_2(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
+int Find_lambda_2306ea0c(SearchContainer* container, const KeyTarget* target, uint32_t startIndex)
 {
     uint32_t count = container->count;
     int found = -1;
@@ -2949,10 +2949,10 @@ int Find_CombatState_2(SearchContainer* container, const KeyTarget* target, uint
     }
     return found;
 }
-}   // namespace ns_Find_CombatState_2
+}   // namespace ns_Find_lambda_2306ea0c
 
 // @f4 0x1410900d0
-namespace ns_Find_CombatState_3 {
+namespace ns_Find_lambda_8579c4c0 {
 struct SearchEntry
 {
     uint32_t value;
@@ -2971,7 +2971,7 @@ struct SearchValue
     uint32_t value;
 };
 
-int Find_CombatState_3(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_lambda_8579c4c0(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -2984,10 +2984,10 @@ int Find_CombatState_3(SearchArray* object, SearchValue* target, uint32_t startI
     }
     return result;
 }
-}   // namespace ns_Find_CombatState_3
+}   // namespace ns_Find_lambda_8579c4c0
 
 // @f4 0x141090120
-namespace ns_Find_CombatState_4 {
+namespace ns_Find_lambda_f9c15db3 {
 struct SearchEntry
 {
     uint32_t value;
@@ -3006,7 +3006,7 @@ struct SearchValue
     uint32_t value;
 };
 
-int Find_CombatState_4(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_lambda_f9c15db3(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -3019,14 +3019,14 @@ int Find_CombatState_4(SearchArray* object, SearchValue* target, uint32_t startI
     }
     return result;
 }
-}   // namespace ns_Find_CombatState_4
+}   // namespace ns_Find_lambda_f9c15db3
 
 // @f4 0x141090170
 namespace ns_BSTArray_ForEach_lambda_821059b4 {
 struct VisitedItem90170;
 
 // The visitor call for one element; it returns 1 to go on.
-int lambda_821059b4_operator_call(void* a_visitor, VisitedItem90170** a_item);
+int CombatState_lambda_821059b4_operator_call(void* a_visitor, VisitedItem90170** a_item);
 
 // An object holding an array of pointers at +8 (data +8, capacity +0x10, count +0x18).
 struct VisitedArray90170
@@ -3051,7 +3051,7 @@ int VisitedArray90170::BSTArray_ForEach_lambda_821059b4(void* a_visitor)
 {
 	int result = 1;
 	for (VisitedItem90170*& item : *this) {
-		result = lambda_821059b4_operator_call(a_visitor, &item);
+		result = CombatState_lambda_821059b4_operator_call(a_visitor, &item);
 		if (result != 1) {
 			break;
 		}
@@ -3061,8 +3061,8 @@ int VisitedArray90170::BSTArray_ForEach_lambda_821059b4(void* a_visitor)
 }   // namespace ns_BSTArray_ForEach_lambda_821059b4
 
 // @f4 0x141090250
-namespace ns_IsInArray_CombatState {
-// Private type for IsInArray_CombatState (shared headers do not define it yet — Q5 debt).
+namespace ns_IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor {
+// Private type for IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
 struct PointerArray {
     void** items;              // 0x000
     char pad0008[8];
@@ -3071,7 +3071,7 @@ struct PointerArray {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_CombatState(PointerArray* self, void* const* candidate)
+bool IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor(PointerArray* self, void* const* candidate)
 {
     int found = -1;
 
@@ -3086,10 +3086,10 @@ bool IsInArray_CombatState(PointerArray* self, void* const* candidate)
 
     return found != -1;
 }
-}   // namespace ns_IsInArray_CombatState
+}   // namespace ns_IsInArray_NiPointer_CombatThreat_ArrayEqualFunctor
 
 // @f4 0x1410902b0
-namespace ns_IsInArray_CombatState_2 {
+namespace ns_IsInArray_NiPointer_CombatThreat {
 // The same machine code as IsInArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&,ArrayEqualFunctor<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTEventSink<MovementMessageUpdateRequestImmediate>*>&) (0x14001d910); the declarations below are named after that copy's types.
 
 struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
@@ -3105,7 +3105,7 @@ struct BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor {
 
 // IsInArray<T, Functor, Allocator, Key>  // src: modding community (Buffout 4 PDB)
 // Tells whether equal() matches any item with key.
-bool IsInArray_CombatState_2(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
+bool IsInArray_NiPointer_CombatThreat(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key, BSTEventSinkMovementMessageUpdateRequestImmediateEqualFunctor& equal)
 {
     uint32_t index = (uint32_t)-1;
     for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
@@ -3115,7 +3115,7 @@ bool IsInArray_CombatState_2(BSTEventSinkMovementMessageUpdateRequestImmediatePt
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_CombatState_2
+}   // namespace ns_IsInArray_NiPointer_CombatThreat
 
 // @f4 0x141090ae0
 namespace ns_BSScrapArray_NiPointer_CombatThreat_ctor {
@@ -3368,7 +3368,7 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141090e40
-namespace ns_NiPointer_CombatThreat_operator_assign_NiPointer_CombatThreat {
+namespace ns_NiPointer_CombatThreat_operator_assign_CombatState {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -3377,7 +3377,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatThreat_operator_assign_NiPointer_CombatThreat(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -3391,10 +3391,10 @@ OwnedRef** NiPointer_CombatThreat_operator_assign_NiPointer_CombatThreat(OwnedRe
     }
     return destination;
 }
-}   // namespace ns_NiPointer_CombatThreat_operator_assign_NiPointer_CombatThreat
+}   // namespace ns_NiPointer_CombatThreat_operator_assign_CombatState
 
 // @f4 0x141090e80
-namespace ns_NiPointer_CombatThreat_operator_assign_CombatThreat {
+namespace ns_NiPointer_CombatThreat_operator_assign_CombatState_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3410,7 +3410,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatThreat_operator_assign_CombatThreat(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -3428,7 +3428,7 @@ RefCell42a* NiPointer_CombatThreat_operator_assign_CombatThreat(RefCell42a* self
 
     return self;
 }
-}   // namespace ns_NiPointer_CombatThreat_operator_assign_CombatThreat
+}   // namespace ns_NiPointer_CombatThreat_operator_assign_CombatState_2
 
 // @f4 0x141090fc0
 namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor {
@@ -3720,7 +3720,7 @@ void UnreachableLocationArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141091350
-namespace ns_BSTArray_ConstructDefaultItems_CombatState {
+namespace ns_BSTArray_ConstructDefaultItems_CombatUnreachableTarget {
 struct Position3 {
     float x, y, z;
     Position3(const Position3 &src) : x(src.x), y(src.y), z(src.z) {}
@@ -3748,12 +3748,12 @@ struct PositionEntry {
     PositionEntry() : handle(BSUntypedPointerHandle_21_5_hNull), placement(BGSWorldLocation_INVALID), initialValue(0.0f), amount(AITimer_fTimer) {}
 };
 
-void BSTArray_ConstructDefaultItems_CombatState(PositionEntry **storage, unsigned first, unsigned count) {
+void BSTArray_ConstructDefaultItems_CombatUnreachableTarget(PositionEntry **storage, unsigned first, unsigned count) {
     PositionEntry *next = *storage + first;
     for (unsigned i = 0; i < count; ++i, ++next)
         new (next) PositionEntry;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatState
+}   // namespace ns_BSTArray_ConstructDefaultItems_CombatUnreachableTarget
 
 // @f4 0x141091560
 namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -3762,12 +3762,12 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct Location {
     NiPoint3 point;
     void* cell;
-    Location() : point(NiPoint3_ZERO_2), cell(0) {}
+    Location() : point(NiPoint3_ZERO), cell(0) {}
 };
 
 class UnreachableLocation {
@@ -4139,7 +4139,7 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 struct CombatUnreachableTargetArray : BSTArrayHeapAllocator, BSTArrayBase {
     bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
     // BSTArray::ConstructItems  // src: modding community (Buffout 4 PDB)
-    void BSTArray_ConstructDefaultItems_CombatState(uint32_t start, uint32_t count);
+    void BSTArray_ConstructDefaultItems_CombatUnreachableTarget(uint32_t start, uint32_t count);
 };
 
 // Sets the item count, growing the block when needed and constructing the new items (the items need no
@@ -4160,10 +4160,10 @@ bool CombatUnreachableTargetArray::SetSize(uint32_t newSize)
             result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 40  /* sizeof(CombatUnreachableTarget) */);
         }
         if (result) {
-            BSTArray_ConstructDefaultItems_CombatState(size, newSize - size);
+            BSTArray_ConstructDefaultItems_CombatUnreachableTarget(size, newSize - size);
         }
     } else if (newSize >= size) {
-        BSTArray_ConstructDefaultItems_CombatState(size, newSize - size);
+        BSTArray_ConstructDefaultItems_CombatUnreachableTarget(size, newSize - size);
     }
     if (result) {
         size = newSize;

@@ -470,15 +470,15 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char **endPtr);
 
 /* expat declares reportProcessingInstruction static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// reportProcessingInstruction (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder reportProcessingInstruction_2: the shared symbol map does not name it
+// reportProcessingInstruction (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder reportProcessingInstruction: the shared symbol map does not name it
 int
-reportProcessingInstruction_2(XML_Parser parser, const ENCODING *enc,
+reportProcessingInstruction(XML_Parser parser, const ENCODING *enc,
                             const char *start, const char *end);
 
 /* expat declares reportComment static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// reportComment (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder reportComment_2: the shared symbol map does not name it
+// reportComment (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder reportComment: the shared symbol map does not name it
 int
-reportComment_2(XML_Parser parser, const ENCODING *enc, const char *start,
+reportComment(XML_Parser parser, const ENCODING *enc, const char *start,
               const char *end);
 
 /* expat declares reportDefault static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
@@ -623,11 +623,11 @@ epilogProcessor(XML_Parser parser,
         reportDefault(parser, encoding, s, next);
       break;
     case XML_TOK_PI:
-      if (!reportProcessingInstruction_2(parser, encoding, s, next))
+      if (!reportProcessingInstruction(parser, encoding, s, next))
         return XML_ERROR_NO_MEMORY;
       break;
     case XML_TOK_COMMENT:
-      if (!reportComment_2(parser, encoding, s, next))
+      if (!reportComment(parser, encoding, s, next))
         return XML_ERROR_NO_MEMORY;
       break;
     case XML_TOK_INVALID:

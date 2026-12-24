@@ -60,7 +60,7 @@ public:
 class BSInputEventQueue;
 
 // pinstanceS (src: PDB 1.10.155), QInstancePtr's local: the queue singleton; the shared map does not name it
-extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 // src: PDB 1.10.155 (the singleton templates, QInstancePtr and the constructor); the template has one instance here,
 // so QInstancePtr's zero-initialized local is read through its placeholder
@@ -84,7 +84,7 @@ struct BSTSingletonSDMBase<BSTSDMTraits<T, Op> > : public BSTSDMTraits<T, Op>, p
 
     // The function-local static of QInstancePtr, which the game inlines here, read through its placeholder because the
     // checker binds only placeholders; it is zero-initialized, so there is no guard or registration to write.
-    static T*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_120; }
+    static T*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_BSInputEventQueue; }
 };
 
 template <class T, template <class> class Op>

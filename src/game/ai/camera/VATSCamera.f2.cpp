@@ -84,12 +84,12 @@ struct CameraNode { char object[0x30]; Matrix rotation; Point translation; };
 struct UpdateData { float time; void* camera; void* context; unsigned flags; };
 struct CameraSettings { char settings[0x168]; float fov; };
 
-extern CameraSettings* BSTSingletonSDMBase_pinstanceS_6;
+extern CameraSettings* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* Main_spWorldRoot;
 void VATSCamera_BaseState_Update(CameraState*, View*);
 void NiMatrix3_FromEulerAnglesZXY(Matrix*, float heading, float pitch, float roll);
 void NiAVObject_Update(CameraNode*, UpdateData*);
-void BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(void*, float fov, unsigned, unsigned, bool apply);
+void BSShaderUtil_SetCameraFOV_BSSceneGraph(void*, float fov, unsigned, unsigned, bool apply);
 void BSShaderManager_SetFOV(float fov);
 float MovementUtils_ComputeHeadingFromVector(const Point*);
 float MovementUtils_ComputePitchFromVector(const Point*);
@@ -164,8 +164,8 @@ void Camera::VATSCamera_BaseCamera_Update(float delta) {
         update.context = 0;
         update.flags = 0;
         NiAVObject_Update(node, &update);
-        BSTSingletonSDMBase_pinstanceS_6->fov = view.fov;
-        BSShaderUtil_SetCameraFOV_BSSceneGraph_float_bool_NiCamera_bool(Main_spWorldRoot, view.fov, 0, 0, true);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = view.fov;
+        BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, view.fov, 0, 0, true);
         BSShaderManager_SetFOV(view.fov);
     }
 

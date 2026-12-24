@@ -327,7 +327,7 @@ public:
 }
 
 extern uint8_t Scaleform_Render_TreeShape_NodeData_vftable;
-uint8_t Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(uint8_t *, uint32_t);
+uint8_t Scaleform_Render_TreeNode_NodeData_ctor_EntryData(uint8_t *, uint32_t);
 
 uint8_t * Scaleform_Render_ContextImpl_Context_createEntryHelper(uint8_t *, uint8_t *);
 void Scaleform_Render_ContextImpl_Entry_destroyHelper(uint8_t *);
@@ -347,7 +347,7 @@ uint8_t * Scaleform_GFx_ShapeBaseCharacterDef_CreateTreeShape(uint8_t *self,uint
 
     this_00 = (uint8_t *)(*(uint64_t (**)(int64_t *, uint64_t, uint64_t))(**(int64_t **)a2 + 0x50))(*(int64_t **)a2,0xa0,0);
     if (this_00 != (uint8_t *)0x0) {
-        Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(this_00,3);
+        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(this_00,3);
         *(uint8_t ***)this_00 = (uint8_t **)(&Scaleform_Render_TreeShape_NodeData_vftable);
         *(uint64_t *)(this_00 + 0x90) = 0;
         *(uint32_t *)(this_00 + 0x98) = 0;

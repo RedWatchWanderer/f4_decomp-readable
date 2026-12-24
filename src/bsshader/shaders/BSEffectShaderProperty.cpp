@@ -9,7 +9,7 @@
 
 // @f4 0x1427ca350
 namespace ns_BSEffectShaderProperty_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -23,8 +23,8 @@ public:
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -53,7 +53,7 @@ Property* BSEffectShaderProperty_CreateClone(Property* self, void* arg)
 namespace ns_BSEffectShaderProperty_CopyMembers {
 struct SceneObject;
 struct CloneContext;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void BSShaderProperty_CopyMembers(const SceneObject* source, SceneObject* destination, CloneContext* context);
 
@@ -63,13 +63,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -148,18 +148,18 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern Object2 BSFixedString_QEmptyString_empty;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
 
 Object* MemoryManager_GetThreadScrapHeap(uint64_t* manager);
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-void* ScrapHeap_Allocate_u_int64_u_int64(Object* heap, uint64_t size, uint64_t alignment);
+void* ScrapHeap_Allocate(Object* heap, uint64_t size, uint64_t alignment);
 Material* BSEffectShaderMaterial_ctor(void* memory);
 void BSShaderProperty_SetMaterial(Property* property, void* material, bool flag);
-void BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(Property* property, Object4* stream, Material* material);
+void BSShaderProperty_LoadBinary_BSShaderMaterial(Property* property, Object4* stream, Material* material);
 void NiStream_LoadCStringAsFixedString(Object4* stream, Object2* str);
-void NiColorA_LoadBinary_NiStream(Object3* color, Object4* stream);
-Object2& BSFixedString_operator_assign_BSFixedString(Object2* dest, const Object2& src);
+void NiColorA_LoadBinary(Object3* color, Object4* stream);
+Object2& BSFixedString_operator_assign(Object2* dest, const Object2& src);
 void BSFixedString_ctor_char(Object2* self, const char* text);
 void atexit_atonexit(void* target);
 }
@@ -169,7 +169,7 @@ static inline void EnsureEmptyString()
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 }
@@ -180,12 +180,12 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     Object* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* memory = ScrapHeap_Allocate_u_int64_u_int64(heap, 0xb8, 8);
+    void* memory = ScrapHeap_Allocate(heap, 0xb8, 8);
     Material* material = memory ? BSEffectShaderMaterial_ctor(memory) : 0;
 
     BSShaderProperty_SetMaterial(property, 0, false);
     property->material = material;
-    BSShaderProperty_LoadBinary_NiStream_BSShaderMaterial(property, &stream, material);
+    BSShaderProperty_LoadBinary_BSShaderMaterial(property, &stream, material);
 
     NiStream_LoadCStringAsFixedString(&stream, &material->unk88);
 
@@ -198,7 +198,7 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
     material->unkB6 = static_cast<uint8_t>(colorBits >> 16);
 
     stream.Read(&material->unk38, 0x10);
-    NiColorA_LoadBinary_NiStream(&material->color, &stream);
+    NiColorA_LoadBinary(&material->color, &stream);
 
     stream.Read(&material->unk84, 4);
     stream.Read(&material->unk80, 4);
@@ -212,9 +212,9 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
     else
     {
         EnsureEmptyString();
-        BSFixedString_operator_assign_BSFixedString(&material->unk98, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(&material->unk98, BSFixedString_QEmptyString_empty);
         EnsureEmptyString();
-        BSFixedString_operator_assign_BSFixedString(&material->unkA8, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(&material->unkA8, BSFixedString_QEmptyString_empty);
     }
 
     if (stream.version >= 0x6e)
@@ -225,7 +225,7 @@ void BSEffectShaderProperty_LoadBinary(Property* property, Object4& stream)
     else
     {
         EnsureEmptyString();
-        BSFixedString_operator_assign_BSFixedString(&material->unkA0, BSFixedString_QEmptyString_empty);
+        BSFixedString_operator_assign(&material->unkA0, BSFixedString_QEmptyString_empty);
         material->unkB0 = 1.0f;
     }
 }
@@ -380,7 +380,7 @@ struct EffectShader
 void BSShaderProperty_SaveBinary(EffectShader* self, Stream* stream);
 const char* BSFixedString_QString(const Object* text);
 void NiStream_SaveCString(Stream* stream, const char* text);
-void NiColorA_SaveBinary_NiStream(Color* color, Stream* stream);
+void NiColorA_SaveBinary(Color* color, Stream* stream);
 
 static inline void SaveString(Object* text, Stream* stream)
 {
@@ -410,7 +410,7 @@ void BSEffectShaderProperty_SaveBinary(EffectShader* self, Stream* stream)
 
     WriteRaw(stream->writer, &self->data->unk38, 0x10);
 
-    NiColorA_SaveBinary_NiStream(&self->data->unk48, stream);
+    NiColorA_SaveBinary(&self->data->unk48, stream);
 
     WriteFloat(stream->writer, self->data->unk84);
     WriteFloat(stream->writer, self->data->unk80);
@@ -441,7 +441,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* BSEffectShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -449,13 +449,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -485,15 +485,15 @@ namespace ns_BSEffectShaderProperty_PostLinkObject {
 struct BSEffectShaderProperty;
 struct NiStream;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void BSShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* stream) throw();
 
 void BSEffectShaderProperty_PostLinkObject(BSEffectShaderProperty* property, NiStream* stream) {
     const unsigned int kShaderPropertyContext = 0x1C;
-    const unsigned int previousContext = etMemContextS_2;
-    etMemContextS_2 = kShaderPropertyContext;
+    const unsigned int previousContext = etMemContextS;
+    etMemContextS = kShaderPropertyContext;
     BSShaderProperty_PostLinkObject(property, stream);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 }
 }   // namespace ns_BSEffectShaderProperty_PostLinkObject
 
@@ -537,12 +537,12 @@ int BSEffectShaderProperty_QShader(const BSEffectShaderProperty*)
 
 // @f4 0x1427cab60
 namespace ns_BSEffectShaderProperty_SetupGeometry {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned category) : previous(etMemContextS_2) { etMemContextS_2 = category; }
-    void restore() const { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned category) : previous(etMemContextS) { etMemContextS = category; }
+    void restore() const { etMemContextS = previous; }
 };
 
 struct Texture;
@@ -708,7 +708,7 @@ extern void* BSUtilityShader_pInstance;
 
 extern "C" uint32_t BSFixedString_QLength(BSFixedString* str);
 extern "C" void* BSRenderPass_operator_new(uint64_t size);
-extern "C" void* BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(void* pass, void* shader, void* property, void* geometry, uint32_t flags, uint8_t param, void** lights);
+extern "C" void* BSRenderPass_ctor_BSShader(void* pass, void* shader, void* property, void* geometry, uint32_t flags, uint8_t param, void** lights);
 
 class BSEffectShaderProperty
 {
@@ -752,7 +752,7 @@ BSRenderPass* BSEffectShaderProperty::CreateVatsMaskRenderPass(BSGeometry* geome
     void* result;
     if (allocated != 0)
     {
-        result = BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(allocated, BSUtilityShader_pInstance, property, geometry, flags | 8, 0, 0);
+        result = BSRenderPass_ctor_BSShader(allocated, BSUtilityShader_pInstance, property, geometry, flags | 8, 0, 0);
     }
     else
     {

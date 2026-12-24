@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x141ce21a0
-namespace ns_BSGeometryConstructor_AddCone_float_float_NiPoint3_NiPoint3_NiColorA {
+namespace ns_BSGeometryConstructor_AddCone {
 class NiPoint3 {
 public:
     float x;
@@ -74,7 +74,7 @@ void BSGeometryConstructor::AddCone(float afRadius2, float afRadius1, const NiPo
     BSCylinderConstructor coneConstructor(afRadius1, afRadius2, (arPoint1 - arPoint2).Length());
     AddShape(coneConstructor, (arPoint1 + arPoint2) * 0.5f, arColor, orientation);
 }
-}   // namespace ns_BSGeometryConstructor_AddCone_float_float_NiPoint3_NiPoint3_NiColorA
+}   // namespace ns_BSGeometryConstructor_AddCone
 
 // @f4 0x141ce2330
 namespace ns_BSGeometryConstructor_AddWireCone {
@@ -151,7 +151,7 @@ void BSGeometryConstructor::AddWireCone(float afRadius1, float afRadius2, const 
 }   // namespace ns_BSGeometryConstructor_AddWireCone
 
 // @f4 0x141ce2580
-namespace ns_BSGeometryConstructor_AddCapsule_float_NiPoint3_NiPoint3_NiColorA {
+namespace ns_BSGeometryConstructor_AddCapsule {
 class NiPoint3 {
 public:
     float x;
@@ -223,4 +223,4 @@ void BSGeometryConstructor::AddCapsule(float afRadius, const NiPoint3& arPoint1,
     BSCapsuleConstructor capsuleConstructor(afRadius, (arPoint1 - arPoint2).Length() + afRadius * 2.0f);
     AddShape(capsuleConstructor, (arPoint1 + arPoint2) * 0.5f, arColor, orientation);
 }
-}   // namespace ns_BSGeometryConstructor_AddCapsule_float_NiPoint3_NiPoint3_NiColorA
+}   // namespace ns_BSGeometryConstructor_AddCapsule

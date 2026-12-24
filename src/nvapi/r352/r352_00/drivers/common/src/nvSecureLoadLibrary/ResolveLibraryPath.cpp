@@ -1,30 +1,30 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296d220;
+struct HINSTANCE;
 
-typedef long (__stdcall* LdrLockLoaderLock_14296d220)(unsigned long Flags, unsigned long* Disposition, unsigned __int64* Cookie);
-typedef long (__stdcall* LdrUnlockLoaderLock_14296d220)(unsigned long Flags, unsigned __int64 Cookie);
+typedef long (__stdcall* LocalLdrLockLoaderLock)(unsigned long Flags, unsigned long* Disposition, unsigned __int64* Cookie);
+typedef long (__stdcall* LocalLdrUnlockLoaderLock)(unsigned long Flags, unsigned __int64 Cookie);
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern "C" __declspec(dllimport) void* __stdcall LocalAlloc(unsigned int uFlags, size_t uBytes);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
-extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(HINSTANCE_14296d220* hModule, const char* lpProcName);
-extern "C" __declspec(dllimport) HINSTANCE_14296d220* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
-extern "C" __declspec(dllimport) int __stdcall FreeLibrary(HINSTANCE_14296d220* hLibModule);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameW(HINSTANCE_14296d220* hModule, wchar_t* lpFilename, unsigned long nSize);
-extern "C" HINSTANCE_14296d220* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags);
+extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(HINSTANCE* hModule, const char* lpProcName);
+extern "C" __declspec(dllimport) HINSTANCE* __stdcall LoadLibraryExW(const wchar_t* lpLibFileName, void* hFile, unsigned long dwFlags);
+extern "C" __declspec(dllimport) int __stdcall FreeLibrary(HINSTANCE* hLibModule);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameW(HINSTANCE* hModule, wchar_t* lpFilename, unsigned long nSize);
+extern "C" HINSTANCE* __cdecl nvLoadSystemLibraryExW(const wchar_t* pszFileName, unsigned long dwFlags);
 
 extern const wchar_t ResolveLibraryPath_data[];                        // L"ntdll.dll"
-extern HINSTANCE_14296d220* hModNtDll;                   // ntdll, loaded on first use
-extern LdrLockLoaderLock_14296d220 pfnLdrLockLoaderLock;            // its LdrLockLoaderLock
-extern LdrUnlockLoaderLock_14296d220 pfnLdrUnlockLoaderLock;          // its LdrUnlockLoaderLock
+extern HINSTANCE* hModNtDll;                   // ntdll, loaded on first use
+extern LocalLdrLockLoaderLock pfnLdrLockLoaderLock;            // its LdrLockLoaderLock
+extern LocalLdrUnlockLoaderLock pfnLdrUnlockLoaderLock;          // its LdrUnlockLoaderLock
 
 // src: reasoned name (nvapi secure-load helpers: the LocalAlloc'd full path LoadLibraryEx would load for a module name)
 wchar_t* ResolveLibraryPath(const wchar_t* pszFileName, unsigned long dwFlags)
 {
     unsigned __int64 ulCookie = 0;
-    HINSTANCE_14296d220* hModule = 0;
+    HINSTANCE* hModule = 0;
     wchar_t* pszPath = 0;
     long status;
 
@@ -33,8 +33,8 @@ wchar_t* ResolveLibraryPath(const wchar_t* pszFileName, unsigned long dwFlags)
         hModNtDll = nvLoadSystemLibraryExW(ResolveLibraryPath_data, 0);
         if (hModNtDll != 0)
         {
-            pfnLdrLockLoaderLock = (LdrLockLoaderLock_14296d220)GetProcAddress(hModNtDll, "LdrLockLoaderLock");
-            pfnLdrUnlockLoaderLock = (LdrUnlockLoaderLock_14296d220)GetProcAddress(hModNtDll, "LdrUnlockLoaderLock");
+            pfnLdrLockLoaderLock = (LocalLdrLockLoaderLock)GetProcAddress(hModNtDll, "LdrLockLoaderLock");
+            pfnLdrUnlockLoaderLock = (LocalLdrUnlockLoaderLock)GetProcAddress(hModNtDll, "LdrUnlockLoaderLock");
         }
     }
 

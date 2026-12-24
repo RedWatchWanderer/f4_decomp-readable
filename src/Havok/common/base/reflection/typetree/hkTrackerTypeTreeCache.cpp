@@ -118,7 +118,7 @@ hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::newNode(hkTrackerTypeTreeNode::Ty
 }   // namespace ns_hkTrackerTypeTreeCache_newNode
 
 // @f4 0x141abc7a0
-namespace ns_hkTrackerTypeTreeCache_newNamedNode_hkTrackerTypeTreeNode_Type_char_hkBool {
+namespace ns_hkTrackerTypeTreeCache_newNamedNode_char {
 struct hkBool
 {
     char m_bool;
@@ -230,7 +230,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeCache::newNamedNode(hkTrackerTypeT
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m_namedTypeMap, name, node);
     return node;
 }
-}   // namespace ns_hkTrackerTypeTreeCache_newNamedNode_hkTrackerTypeTreeNode_Type_char_hkBool
+}   // namespace ns_hkTrackerTypeTreeCache_newNamedNode_char
 
 // @f4 0x141abc8a0
 namespace ns_hkTrackerTypeTreeCache_getNamedNode {
@@ -242,11 +242,11 @@ struct Object
     unsigned char m140; // +0x140
 };
 
-void hkCachedHashMap_getWithDefault_hkStringMap(void*, void*, int);
+void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
 void hkTrackerTypeTreeCache_getNamedNode(Object* apArg1, void* apArg2)
 {
-    hkCachedHashMap_getWithDefault_hkStringMap(&apArg1->m140, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m140, apArg2, 0);
 }
 }   // namespace ns_hkTrackerTypeTreeCache_getNamedNode
 

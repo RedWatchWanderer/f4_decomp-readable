@@ -4,7 +4,7 @@
 
 // @f4 0x141f621d0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_BSBoneSwitchGeneratorBoneData_ctor_BSBoneSwitchGeneratorBoneData {
+namespace ns_BSBoneSwitchGeneratorBoneData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -181,5 +181,5 @@ BSBoneSwitchGeneratorBoneData::BSBoneSwitchGeneratorBoneData(const BSBoneSwitchG
             m_spBoneWeight.setAndDontIncrementRefCount(new hkbBoneWeightArray(*arToCopy.m_spBoneWeight));
     }
 }
-}   // namespace ns_BSBoneSwitchGeneratorBoneData_ctor_BSBoneSwitchGeneratorBoneData
+}   // namespace ns_BSBoneSwitchGeneratorBoneData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")

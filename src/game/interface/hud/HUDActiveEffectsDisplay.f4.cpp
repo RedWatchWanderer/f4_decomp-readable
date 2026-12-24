@@ -1,14 +1,242 @@
 // Functions of game/interface/hud/HUDActiveEffectsDisplay in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <memory>
+#include "MemoryManager.h"
 #include <new>
-#include "BSSpinLock.h"
 #include <intrin.h>
+#include <memory>
+#include "BSSpinLock.h"
 #include <emmintrin.h>
 
+// @f4 0x140a06c00
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_HUDActiveEffectsDisplay_ctor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace Scaleform {
+namespace GFx {
+class Value {
+public:
+  class ObjectInterface {
+  public:
+    void ObjectRelease(Value *, void *);
+  };
+  ObjectInterface *pObjectInterface;
+  unsigned Type;
+  void *mValue;
+  unsigned __int64 DataAux;
+  bool IsManaged() const { return ((Type >> 6) & 1) != 0; }
+  ~Value() {
+    if (IsManaged()) {
+      pObjectInterface->ObjectRelease(this, mValue);
+      pObjectInterface = 0;
+    }
+    Type = 0;
+  }
+};
+} // namespace GFx
+} // namespace Scaleform
+typedef Scaleform::GFx::Value FlashValue;
+
+extern FlashValue *BSGFxObject_GetMember(FlashValue *apParent, const FlashValue &arResult, const char *apName);
+
+class BSFixedStringCS {
+public:
+  void *pData;
+  BSFixedStringCS(const char *);
+  BSFixedStringCS &operator=(const BSFixedStringCS &);
+  ~BSFixedStringCS();
+};
+
+class BSGFxObject {
+public:
+  FlashValue value;
+  char functionHandler[24];
+  const char *GetMemberString(const char *) const;
+  unsigned int GetMemberUInt(const char *) const;
+  float GetMemberFloat(const char *) const;
+};
+
+struct ValueTemp : FlashValue {
+  ValueTemp() {}
+};
+
+class ScaleformHeap {
+public:
+  virtual void reserved0() = 0; virtual void reserved1() = 0; virtual void reserved2() = 0;
+  virtual void reserved3() = 0; virtual void reserved4() = 0; virtual void reserved5() = 0;
+  virtual void reserved6() = 0; virtual void reserved7() = 0; virtual void reserved8() = 0;
+  virtual void reserved9() = 0; virtual void reserved10() = 0; virtual void reserved11() = 0;
+  virtual void Free(void *) = 0;
+};
+extern ScaleformHeap *Scaleform_Memory_pGlobalHeap;
+static inline void HeapFree(void *p) throw() { Scaleform_Memory_pGlobalHeap->Free(p); }
+
+struct StringNodeRef {
+  unsigned __int64 node;
+  ~StringNodeRef() throw() {
+    void *object = reinterpret_cast<void *>(node & ~3ull);
+    if (_InterlockedDecrement(reinterpret_cast<long *>(static_cast<char *>(object) + 8)) == 0)
+      HeapFree(object);
+  }
+};
+struct DisplayObjectMember {
+  StringNodeRef name;
+  FlashValue value;
+};
+
+struct __declspec(align(16)) DisplayInfo {
+  double X, Y, Rotation, XScale, YScale, Alpha;
+  char otherState[0xd4 - 0x30];
+  unsigned short VarsSet;
+  bool Visible;
+  void SetX(double aX) { X = aX; VarsSet |= 1; }
+  void SetY(double aY) { Y = aY; VarsSet |= 2; }
+  void SetAlpha(double aAlpha) { Alpha = aAlpha; VarsSet |= 0x20; }
+  void SetVisible(bool abVisible) { Visible = abVisible; VarsSet |= 0x40; }
+};
+
+class BSGFxDisplayObject : public BSGFxObject {
+public:
+  BSGFxDisplayObject *pParentDisplayObject;
+  unsigned __int64 InitialState;
+  struct DisplayObjectInit {
+    DisplayInfo InitDisplayInfo;
+    BSFixedStringCS symbolName, instanceName;
+    int depth;
+    DisplayObjectMember *data;
+    size_t size, capacity;
+    DisplayObjectInit();
+    __forceinline ~DisplayObjectInit() throw() {
+      DisplayObjectMember *member = data + size - 1;
+      for (size_t i = size; i; --i, --member)
+        member->~DisplayObjectMember();
+      if (data)
+        HeapFree(data);
+    }
+  };
+  virtual ~BSGFxDisplayObject();
+};
+
+class BSGFxDisplayObjectScopedUpdate {
+public:
+  __declspec(align(16)) char displayInfo[464];
+  BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObject &);
+  ~BSGFxDisplayObjectScopedUpdate();
+  void ScaleToHeight(float);
+};
+
+struct ApplyColorUpdateEvent;
+template <class T> class BSTEventSink {
+public:
+  virtual ~BSTEventSink();
+};
+
+extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
+extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+struct HeapFunctor {
+  const void *const *vtable;
+  BSTArrayHeapAllocator *allocator;
+};
+
+struct HeapArrayBase : BSTArrayHeapAllocator, BSTArrayBase {};
+
+class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
+public:
+  char ShaderFX[56];
+  struct Targets : HeapArrayBase {
+    void AddTarget(BSGFxShaderFXTarget *target) {
+      HeapFunctor allocator = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this};
+      unsigned index = AddUninitialized(reinterpret_cast<IAllocatorFunctor &>(allocator), capacity, sizeof(target));
+      allocator.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+      new (static_cast<BSGFxShaderFXTarget **>(data) + index) BSGFxShaderFXTarget *(target);
+    }
+  } targets;
+  unsigned colors[2];
+  BSGFxShaderFXTarget(const FlashValue &);
+  BSGFxShaderFXTarget(BSGFxDisplayObject &, const DisplayObjectInit &);
+  static void *operator new(size_t aSize) throw() {
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
+  }
+};
+
+struct HUDModeInitParams;
+namespace nsHUDModes {
+const HUDModeInitParams &QActiveEffectsWidgetModesA();
+}
+
+class HUDComponentBase : public BSGFxShaderFXTarget {
+public:
+  char timerAndModes[56];
+  float fFadePerSecond;
+  char fadeState[12];
+  HUDComponentBase(const FlashValue &, const char *, const HUDModeInitParams &);
+};
+
+class BSTValueEventSink_PlayerActiveEffectIconsEvent {
+public:
+  char state[0x40];
+  BSTValueEventSink_PlayerActiveEffectIconsEvent();
+};
+
+struct ClipArray : HeapArrayBase {
+  BSGFxShaderFXTarget **ptrs() { return static_cast<BSGFxShaderFXTarget **>(data); }
+  void push_back(BSGFxShaderFXTarget *apClip) {
+    HeapFunctor allocator = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this};
+    unsigned index = AddUninitialized(reinterpret_cast<IAllocatorFunctor &>(allocator), capacity, sizeof(apClip));
+    allocator.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (index != 0xFFFFFFFF)
+      new (ptrs() + index) BSGFxShaderFXTarget *(apClip);
+  }
+  BSGFxShaderFXTarget *back() { return ptrs()[size - 1]; }
+};
+
+class HUDActiveEffectsDisplay : public HUDComponentBase {
+public:
+  BSTValueEventSink_PlayerActiveEffectIconsEvent CurrentActiveEffectIcons;
+  BSGFxShaderFXTarget ClipHolderInternal_mc;
+  ClipArray ActiveEffectClipsA;
+  const BSFixedStringCS ClipFlashClass;
+  const unsigned int MaxNumClips;
+  const float ClipHeight;
+  const float ClipSpacer;
+  bool bInPowerArmorMode;
+  HUDActiveEffectsDisplay(const FlashValue &, const char *);
+  virtual ~HUDActiveEffectsDisplay();
+};
+
+// src: PC_PDB_2019 0x140a06c00
+HUDActiveEffectsDisplay::HUDActiveEffectsDisplay(const FlashValue &arFlashObject, const char *apMemberName)
+    : HUDComponentBase(arFlashObject, apMemberName, nsHUDModes::QActiveEffectsWidgetModesA()),
+      ClipHolderInternal_mc(*BSGFxObject_GetMember(&value, ValueTemp(), "ClipHolderInternal")),
+      ClipFlashClass(GetMemberString("CLIP_FLASH_CLASS")),
+      MaxNumClips(GetMemberUInt("MAX_NUM_CLIPS")),
+      ClipHeight(GetMemberFloat("CLIP_HEIGHT")),
+      ClipSpacer(GetMemberFloat("CLIP_SPACER")),
+      bInPowerArmorMode(false) {
+  BSGFxDisplayObject::DisplayObjectInit SubObjectsInit;
+  SubObjectsInit.symbolName = ClipFlashClass;
+  SubObjectsInit.InitDisplayInfo.SetAlpha(100.0);
+  SubObjectsInit.InitDisplayInfo.SetVisible(false);
+  SubObjectsInit.InitDisplayInfo.SetX(0.0);
+  SubObjectsInit.InitDisplayInfo.SetY(0.0);
+  float y = 0.0f;
+  for (unsigned int i = 0; i < MaxNumClips; ++i) {
+    y -= ClipHeight;
+    SubObjectsInit.InitDisplayInfo.SetX(y);
+    ActiveEffectClipsA.push_back(new BSGFxShaderFXTarget(ClipHolderInternal_mc, SubObjectsInit));
+    BSGFxShaderFXTarget *pClip = ActiveEffectClipsA.back();
+    BSGFxDisplayObjectScopedUpdate(*pClip).ScaleToHeight(ClipHeight);
+    targets.AddTarget(pClip);
+    y -= ClipSpacer;
+  }
+}
+}   // namespace ns_HUDActiveEffectsDisplay_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140a074f0
-namespace ns_BSGFxDisplayObject_AddChild_HUDActiveEffectsDisplay {
+namespace ns_BSGFxDisplayObject_AddChild_BSGFxShaderFXTarget {
 // Creates a shader-effect child for a display object and appends it to the given array of children.
 
 // The engine heap.  src: PC_PDB_2019 (MemoryManager)
@@ -109,160 +337,7 @@ BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(Container& children, const Ini
 }
 
 template BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(BSTArray<std::unique_ptr<BSGFxShaderFXTarget>, BSTArrayHeapAllocator>& children, const BSGFxDisplayObject::DisplayObjectInit& init);
-}   // namespace ns_BSGFxDisplayObject_AddChild_HUDActiveEffectsDisplay
-
-// @f4 0x140a07e50
-namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
-
-namespace BSTGlobalEvent {
-    struct KillSDMEvent;
-    template <class T> class EventSource;
-}
-struct PlayerActiveEffectIconsEvent;
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
-
-struct EventSourceSingleton {
-    EventSourceSingleton();
-
-    uint8_t unk08;
-};
-
-extern BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>* BSTSingletonSDMBase_pinstanceS_132;
-
-struct EventSinkArray {
-    EventSinkArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct EventSourceLock {
-    EventSourceLock() {
-        lock.owningThread = 0;
-        lock.lockCount = 0;
-    }
-
-    volatile BSSpinLock lock;
-};
-
-template <class Event>
-struct BSTEventSource {
-    BSTEventSource() : notifying(false) {}
-
-    EventSourceLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-namespace BSTGlobalEvent {
-    template <>
-    class EventSource<PlayerActiveEffectIconsEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<PlayerActiveEffectIconsEvent> {
-    public:
-        EventSource(void* manager);
-        virtual ~EventSource();
-    };
-}
-
-inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_132 = static_cast<BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>*>(this);
-}
-
-// src: RTTI (vtable)
-BSTGlobalEvent::EventSource<PlayerActiveEffectIconsEvent>::EventSource(void* manager) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
-}
-}   // namespace ns_BSTGlobalEvent_EventSource_PlayerActiveEffectIconsEvent_ctor
-
-// @f4 0x140a07f00
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDActiveEffectsDisplay {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
-
-namespace BSTGlobalEvent {
-    struct KillSDMEvent;
-    template <class T> class EventSource;
-}
-struct PlayerActiveEffectIconsEvent;
-template <class T> class BSTValueRequestEvent;
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
-
-struct EventSourceSingleton {
-    EventSourceSingleton();
-
-    uint8_t unk08;
-};
-
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent> >* BSTSingletonSDMBase_pinstanceS_131;
-
-struct EventSinkArray {
-    EventSinkArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct EventSourceLock {
-    EventSourceLock() {
-        lock.owningThread = 0;
-        lock.lockCount = 0;
-    }
-
-    volatile BSSpinLock lock;
-};
-
-template <class Event>
-struct BSTEventSource {
-    BSTEventSource() : notifying(false) {}
-
-    EventSourceLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-namespace BSTGlobalEvent {
-    template <>
-    class EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent> > : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent> > {
-    public:
-        EventSource(void* manager);
-        virtual ~EventSource();
-    };
-}
-
-inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_131 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent> >*>(this);
-}
-
-// src: RTTI (vtable)
-BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerActiveEffectIconsEvent> >::EventSource(void* manager) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
-}
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDActiveEffectsDisplay
+}   // namespace ns_BSGFxDisplayObject_AddChild_BSGFxShaderFXTarget
 
 // @f4 0x140a08460
 namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_dtor {
@@ -314,15 +389,15 @@ struct ValueEventSourceStandIn
     uint64_t sinks;
 };
 
-extern ValueEventSourceStandIn* BSTSingletonSDMBase_pinstanceS_132;
+extern ValueEventSourceStandIn* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 void BSTEventSource_PlayerActiveEffectIconsEvent_UnregisterSink(void* sinks, void* sink);
 
 // src: RTTI (vtable of BSTValueEventSink<PlayerActiveEffectIconsEvent>)
 template <>
 BSTValueEventSink<PlayerActiveEffectIconsEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_132)
-        BSTEventSource_PlayerActiveEffectIconsEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_132->sinks, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent)
+        BSTEventSource_PlayerActiveEffectIconsEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent->sinks, this);
 }
 }   // namespace ns_BSTValueEventSink_PlayerActiveEffectIconsEvent_dtor
 
@@ -370,14 +445,14 @@ struct GlobalPlayerActiveEffectIconsEventSource {
     BSTEventSource<PlayerActiveEffectIconsEvent> source;
 };
 
-extern GlobalPlayerActiveEffectIconsEventSource* BSTSingletonSDMBase_pinstanceS_132;
+extern GlobalPlayerActiveEffectIconsEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent;
 
 template <class EventT>
 class BSTValueEventSink : public BSTEventSink<EventT> {
 public:
     virtual ~BSTValueEventSink() {
-        if (BSTSingletonSDMBase_pinstanceS_132) {
-            BSTSingletonSDMBase_pinstanceS_132->source.UnregisterSink(this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent) {
+            BSTSingletonSDMBase_pinstanceS_EventSource_PlayerActiveEffectIconsEvent->source.UnregisterSink(this);
         }
         if (bValid) {
             bValid = false;

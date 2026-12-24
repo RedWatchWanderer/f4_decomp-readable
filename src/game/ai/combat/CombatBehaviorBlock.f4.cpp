@@ -2889,7 +2889,7 @@ public:
     bool StartDialogue(CombatController* apController, int aiType, int aiTopic, bool abInterrupt, float afTimer) const;
 };
 
-extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_113;  // the combat dialogue manager
+extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;  // the combat dialogue manager
 extern const float real_bf800000;
 
 class CombatBehaviorBash
@@ -2905,7 +2905,7 @@ void CombatBehaviorBash::Enter()
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
     if (spattacker->CanBash() && CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bAllowBash
         && CombatBehaviorController_pCurrentThread->ContextPtr.QObject<CombatBehaviorContextMelee>()->StartAttack(*spattacker, *sptarget)) {
-        BSTSingletonSDMBase_pinstanceS_113->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 27, false, real_bf800000);
+        BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 27, false, real_bf800000);
     } else {
         CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
         pThread->SetFailed(true);
@@ -3715,7 +3715,7 @@ void CombatBehaviorParry::Update()
 }   // namespace ns_CombatBehaviorParry_Update
 
 // @f4 0x1410f45c0
-namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorBlock {
+namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2 {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
 class BSFixedString
@@ -3726,8 +3726,8 @@ public:
 
 	BSFixedString() {}
 	~BSFixedString();
-	BSFixedString* BSFixedString_ctor_BSFixedString_2(BSFixedString* a_other);
-	BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString&& a_other);
+	BSFixedString* BSFixedString_ctor_3(BSFixedString* a_other);
+	BSFixedString& BSFixedString_operator_assign_2(BSFixedString&& a_other);
 
 	const char* m_data;
 };
@@ -3742,8 +3742,8 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBe
 // haviorExpression@V?$CombatBehaviorFunc2@P6AMPEAVActor@@0@ZVCombatBehaviorAttacker@CombatBehaviorTree@@VCombatB
 // ehaviorTarget@3@@@@@@@@@@@6B@
-// at CombatBehaviorTreeConditionalNode_vftable_15, the vtable installed here).
-extern const void* const CombatBehaviorTreeConditionalNode_vftable_15;
+// at CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc2_CombatBehaviorTarget, the vtable installed here).
+extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc2_CombatBehaviorTarget;
 
 class Actor;
 
@@ -3771,7 +3771,7 @@ struct AttackerTargetFunctionRandomCondition
 	AttackerTargetFunctionChanceExpression m_argument;  // 08
 };
 
-bool RandomBoolChance_float(float a_chance);
+bool RandomBoolChance(float a_chance);
 
 // A behaviour-tree node: vtable, name, the rest of the base part (built by CombatBehaviorTreeNode_ctor).
 struct CombatBehaviorTreeNode
@@ -3808,10 +3808,10 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorBlock(const char* a_name, const AttackerTargetFunctionChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2(const char* a_name, const AttackerTargetFunctionChanceExpression* a_chance, TreeBuilder* a_builder)
 {
 	AttackerTargetFunctionRandomCondition condition;
-	condition.m_function = RandomBoolChance_float;
+	condition.m_function = RandomBoolChance;
 	condition.m_argument = *a_chance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -3821,7 +3821,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorBlock(const char* 
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
-		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_15;
+		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorFunc2_CombatBehaviorTarget;
 		node->m_condition = condition;
 		node->m_flag40 = true;
 	}
@@ -3832,11 +3832,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorBlock(const char* 
 
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
 	CombatBehaviorTreeNode_AddChild(node, a_builder);
 	return CombatBehaviorTree_AddNode(a_name, a_builder);
 }
-}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorBlock
+}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc2
 
 // @f4 0x1410f4990
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextBlock {
@@ -3881,7 +3881,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -3926,17 +3926,17 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextMelee...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorBlock();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorBlock(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(); }
 };
 
 // The context CombatBehaviorContextBlock behaviors run in.  src: RTTI (name); layout src: reasoned (112 bytes)
 class CombatBehaviorContextBlock {
 public:
-    CombatBehaviorContextBlock() { CombatBehaviorContextMelee_ctor_void(); }
+    CombatBehaviorContextBlock() { CombatBehaviorContextMelee_ctor_CombatBehaviorMelee(); }
 
     // CombatBehaviorContextMelee::CombatBehaviorContextMelee(void)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorContextBlock* CombatBehaviorContextMelee_ctor_void();
+    CombatBehaviorContextBlock* CombatBehaviorContextMelee_ctor_CombatBehaviorMelee();
 
     // CombatBehaviorContextBlock::Enter(void)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorContextBlock_Enter();
@@ -4002,7 +4002,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -4047,17 +4047,17 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextMelee...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorBlock();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorBlock(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextMelee(); }
 };
 
 // The context CombatBehaviorContextBlock behaviors run in.  src: RTTI (name); layout src: reasoned (112 bytes)
 class CombatBehaviorContextBlock {
 public:
-    CombatBehaviorContextBlock() { CombatBehaviorContextMelee_ctor_void(); }
+    CombatBehaviorContextBlock() { CombatBehaviorContextMelee_ctor_CombatBehaviorMelee(); }
 
     // CombatBehaviorContextMelee::CombatBehaviorContextMelee(void)  // src: modding community (Buffout 4 PDB)
-    CombatBehaviorContextBlock* CombatBehaviorContextMelee_ctor_void();
+    CombatBehaviorContextBlock* CombatBehaviorContextMelee_ctor_CombatBehaviorMelee();
 
     // CombatBehaviorContextBlock::Enter(void)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorContextBlock_Enter();
@@ -4088,7 +4088,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }

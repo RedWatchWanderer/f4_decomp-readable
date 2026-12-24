@@ -113,24 +113,24 @@ class HUDNotificationDisplayEvent;
 class ShowingExperienceEvent;
 class ExperienceMeterDisplayEvent;
 
-extern "C" EventSourceHolder<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_148;
-template <> struct GlobalSource<HUDModeEvent > { static EventSourceHolder<HUDModeEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_148; } };
-extern "C" EventSourceHolder<HUDNotificationEvent>* BSTSingletonSDMBase_pinstanceS_193;
-template <> struct GlobalSource<HUDNotificationEvent > { static EventSourceHolder<HUDNotificationEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_193; } };
-extern "C" EventSourceHolder<HUDExperienceUpdateEvent>* BSTSingletonSDMBase_pinstanceS_192;
-template <> struct GlobalSource<HUDExperienceUpdateEvent > { static EventSourceHolder<HUDExperienceUpdateEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_192; } };
-extern "C" EventSourceHolder<ShowingFeaturedItemVaultBoyEvent>* BSTSingletonSDMBase_pinstanceS_166;
-template <> struct GlobalSource<ShowingFeaturedItemVaultBoyEvent > { static EventSourceHolder<ShowingFeaturedItemVaultBoyEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_166; } };
-extern "C" EventSourceHolder<HasHUDMessagesEvent>* BSTSingletonSDMBase_pinstanceS_169;
-template <> struct GlobalSource<HasHUDMessagesEvent > { static EventSourceHolder<HasHUDMessagesEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_169; } };
-extern "C" EventSourceHolder<CanDisplayNextHUDObjective>* BSTSingletonSDMBase_pinstanceS_198;
-template <> struct GlobalSource<CanDisplayNextHUDObjective > { static EventSourceHolder<CanDisplayNextHUDObjective >* Get() { return BSTSingletonSDMBase_pinstanceS_198; } };
-extern "C" EventSourceHolder<BSTValueRequestEvent<HUDQuestVaultBoySwfName>>* BSTSingletonSDMBase_pinstanceS_163;
-template <> struct GlobalSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> > { static EventSourceHolder<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* Get() { return BSTSingletonSDMBase_pinstanceS_163; } };
-extern "C" EventSourceHolder<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>* BSTSingletonSDMBase_pinstanceS_195;
-template <> struct GlobalSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> > { static EventSourceHolder<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* Get() { return BSTSingletonSDMBase_pinstanceS_195; } };
-extern "C" EventSourceHolder<BSTValueRequestEvent<HUDTutorialTextEvent>>* BSTSingletonSDMBase_pinstanceS_194;
-template <> struct GlobalSource<BSTValueRequestEvent<HUDTutorialTextEvent> > { static EventSourceHolder<BSTValueRequestEvent<HUDTutorialTextEvent> >* Get() { return BSTSingletonSDMBase_pinstanceS_194; } };
+extern "C" EventSourceHolder<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
+template <> struct GlobalSource<HUDModeEvent > { static EventSourceHolder<HUDModeEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_HUDModeEvent; } };
+extern "C" EventSourceHolder<HUDNotificationEvent>* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
+template <> struct GlobalSource<HUDNotificationEvent > { static EventSourceHolder<HUDNotificationEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent; } };
+extern "C" EventSourceHolder<HUDExperienceUpdateEvent>* BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent;
+template <> struct GlobalSource<HUDExperienceUpdateEvent > { static EventSourceHolder<HUDExperienceUpdateEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent; } };
+extern "C" EventSourceHolder<ShowingFeaturedItemVaultBoyEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent;
+template <> struct GlobalSource<ShowingFeaturedItemVaultBoyEvent > { static EventSourceHolder<ShowingFeaturedItemVaultBoyEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent; } };
+extern "C" EventSourceHolder<HasHUDMessagesEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent;
+template <> struct GlobalSource<HasHUDMessagesEvent > { static EventSourceHolder<HasHUDMessagesEvent >* Get() { return BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent; } };
+extern "C" EventSourceHolder<CanDisplayNextHUDObjective>* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
+template <> struct GlobalSource<CanDisplayNextHUDObjective > { static EventSourceHolder<CanDisplayNextHUDObjective >* Get() { return BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective; } };
+extern "C" EventSourceHolder<BSTValueRequestEvent<HUDQuestVaultBoySwfName>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;
+template <> struct GlobalSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> > { static EventSourceHolder<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* Get() { return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName; } };
+extern "C" EventSourceHolder<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
+template <> struct GlobalSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> > { static EventSourceHolder<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* Get() { return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent; } };
+extern "C" EventSourceHolder<BSTValueRequestEvent<HUDTutorialTextEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
+template <> struct GlobalSource<BSTValueRequestEvent<HUDTutorialTextEvent> > { static EventSourceHolder<BSTValueRequestEvent<HUDTutorialTextEvent> >* Get() { return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent; } };
 
 template <class Event>
 class BSTValueEventSink : public BSTEventSink<Event>

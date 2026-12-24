@@ -23,7 +23,7 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Pla
 #include "BSPathingLocation.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 
-extern const NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
@@ -106,7 +106,7 @@ extern float Actor_GetRadius(Actor const *self);
 extern unsigned char Actor_GetTraversalFlags(Actor const *self);
 extern class BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *self, class BSPathingLocation const &arLoc);
 // The process receives two 32-bit dialogue codes and the speaker and target pointers.
-extern bool AIProcess_ProcessGreet_AIProcess_High(AIProcess *self, class Actor *apActor, int aeType, int aeSubtype,
+extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor *apActor, int aeType, int aeSubtype,
                           class TESObjectREFR *apTarget, class BGSDialogueBranch *apBranch, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
 extern void AIProcess_SetDoingCommand(AIProcess *self, bool abLineFired);
@@ -161,7 +161,7 @@ public:
   // The offset call also passes true as the third argument.
   void Get3rdPersonShoulderOffset(NiPoint3 &arOffset, bool abFlag);
 };
-extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class BSSceneGraph {
 public:
@@ -292,7 +292,7 @@ public:
                                TESWorldSpace *apWorldSpace);
   bool FindClosePointViaNavMesh(const PathingRequestClosePointPtr &aspRequest, NiPoint3 *apRetPt);
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 class BSPathing {
 public:
   bool CheckSphere(BSPathingLocation &arLocation, float afRadius,
@@ -356,7 +356,7 @@ class TESDataHandler {
 public:
   ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA &arData);
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class TESBoundObject : public TESForm {};
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -365,10 +365,10 @@ public:
   TESForm *pObjectArray[394];
 };
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-extern TESBoundObject *pXMarker_2;
+extern TESBoundObject *pXMarker;
 
-extern SettingT<INISettingCollection> bValidateTravelCommand_2;
-extern SettingT<INISettingCollection> fMaxCommandTravelShiftMult_2;
+extern SettingT<INISettingCollection> bValidateTravelCommand;
+extern SettingT<INISettingCollection> fMaxCommandTravelShiftMult;
 extern float fHk2BSScaleSC_PlayerCharacter;
 
 class PlayerCharacter : public Actor {
@@ -416,17 +416,17 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
   BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(hCommandWaitMarker);
   Actor *pActor = ResolveActor(pPlayer_2->hActorDoingPlayerCommand);
   if (pActor) {
-    NiPoint3 origin(NiPoint3_ZERO_2);
+    NiPoint3 origin(NiPoint3_ZERO);
     NiPoint3 dir;
     GetWorldDirection(*Main_spWorldRoot->spCamera, dir);
-    if (Actor_GetActorHandle() == BSTSingletonSDMBase_pinstanceS_6->hCameraTarget && BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(0)) {
-      BSTSingletonSDMBase_pinstanceS_6->GetCameraPosition(origin, true);
+    if (Actor_GetActorHandle() == BSTSingletonSDMBase_pinstanceS_PlayerCamera->hCameraTarget && BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0)) {
+      BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraPosition(origin, true);
     } else {
-      BSTSingletonSDMBase_pinstanceS_6->Get1stPersonCameraPosition(origin);
+      BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get1stPersonCameraPosition(origin);
       origin += data.Location;
-      if (BSTSingletonSDMBase_pinstanceS_6->UsesShoulderOffset()) {
+      if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->UsesShoulderOffset()) {
         NiPoint3 shoulderOffset;
-        BSTSingletonSDMBase_pinstanceS_6->Get3rdPersonShoulderOffset(shoulderOffset, true);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->Get3rdPersonShoulderOffset(shoulderOffset, true);
         origin += shoulderOffset;
       }
     }
@@ -436,7 +436,7 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
     TESObjectCELL *pParent = pPlayer_2->pParentCell;
     NiAVObject *pHit = pParent->Pick(pickData);
     if (pHit) {
-      NiPoint3 targetLocation(NiPoint3_ZERO_2);
+      NiPoint3 targetLocation(NiPoint3_ZERO);
       TESObjectREFR *pRef = TESObjectREFR_FindReferenceFor3D(pHit);
       NiPointer<TESObjectREFR> spRef(pRef);
 
@@ -457,13 +457,13 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
       NiPoint3 navmeshLocation(targetLocation);
       ScopedPathingCell spcell;
       FindTriangleForLocationFilterCheckDeltaZ triFilter(180.0f, 64.0f);
-      if (BSTSingletonSDMBase_pinstanceS_3->GetPathingCell(pCell, spcell) &&
-          BSTSingletonSDMBase_pinstanceS_3->FindClosestPointOnNavmesh(spcell, targetLocation, triFilter, navmeshLocation))
+      if (BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(pCell, spcell) &&
+          BSTSingletonSDMBase_pinstanceS_Pathing->FindClosestPointOnNavmesh(spcell, targetLocation, triFilter, navmeshLocation))
         targetLocation = navmeshLocation;
       bool bValid = true;
-      if (bValidateTravelCommand_2.uValue.b) {
+      if (bValidateTravelCommand.uValue.b) {
         float fRadius = Actor_GetRadius(pActor);
-        ScopedLocation destination = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(targetLocation, pCell, pWorldSpace);
+        ScopedLocation destination = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetLocation, pCell, pWorldSpace);
         BSPathing *pPathing = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
         if (!pPathing->CheckSphere(destination, fRadius, Actor_GetTraversalFlags(pActor))) {
           BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
@@ -472,12 +472,12 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
           closePointRequest.fMinDistance = 0.01f;
           BSPathingLocation_operator_assign(&closePointRequest.MinDistLoc, destination);
           closePointRequest.ActorAttributes.fRadius = fRadius;
-          closePointRequest.fMaxDistance = fMaxCommandTravelShiftMult_2.uValue.f * fRadius;
+          closePointRequest.fMaxDistance = fMaxCommandTravelShiftMult.uValue.f * fRadius;
           closePointRequest.bPreferredTrisOnly = false;
           closePointRequest.bStochastic = true;
-          NiPoint3 dest(NiPoint3_ZERO_2);
-          if (BSTSingletonSDMBase_pinstanceS_3->FindClosePointViaNavMesh(PathingRequestClosePointPtr(&closePointRequest), &dest) &&
-              dest != NiPoint3_ZERO_2)
+          NiPoint3 dest(NiPoint3_ZERO);
+          if (BSTSingletonSDMBase_pinstanceS_Pathing->FindClosePointViaNavMesh(PathingRequestClosePointPtr(&closePointRequest), &dest) &&
+              dest != NiPoint3_ZERO)
             targetLocation = dest;
           else
             bValid = false;
@@ -487,15 +487,15 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
         TESBoundObject *pMarker = static_cast<TESBoundObject *>(
             BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[BGSDefaultObjectManager::kCommandMarker]);
         if (!pMarker) {
-          NEW_REFR_DATA refData(pXMarker_2, targetLocation, data.Angle, pCell, pWorldSpace);
-          hCommandWaitMarker = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+          NEW_REFR_DATA refData(pXMarker, targetLocation, data.Angle, pCell, pWorldSpace);
+          hCommandWaitMarker = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         } else {
           NEW_REFR_DATA refData(pMarker, targetLocation, data.Angle, pCell, pWorldSpace);
-          hCommandWaitMarker = BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+          hCommandWaitMarker = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
         }
       }
       if (hCommandWaitMarker == BSUntypedPointerHandle_21_5_hNull && pActor->pCurrentProcess) {
-        AIProcess_ProcessGreet_AIProcess_High(pActor->pCurrentProcess, pActor, 4, 0x14, this, 0, false, false, true, false);
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, 4, 0x14, this, 0, false, false, true, false);
         AIProcess_SetDoingCommand(pActor->pCurrentProcess, false);
       }
     }

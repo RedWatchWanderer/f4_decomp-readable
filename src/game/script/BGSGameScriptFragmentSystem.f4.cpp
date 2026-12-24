@@ -11,12 +11,12 @@
 
 // @f4 0x1412d4b40
 namespace ns_GameScript_FragmentSystem_SetQuestFragment {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -110,7 +110,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-extern char BSTScatterTableKernel_deadbeef_275[];
+extern char BSTScatterTableKernel_deadbeef_Fragment[];
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -277,7 +277,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_275)) { this->entries = 0; }
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_Fragment)) { this->entries = 0; }
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
     {
         unsigned int hash = Traits::Hasher::Hash(key);
@@ -331,8 +331,8 @@ private:
 };
 }
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments>& value);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
+void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments>& value);
 
 class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
@@ -348,7 +348,7 @@ public:
 class GameScript::FragmentSystem::QuestStageFragments : public BSIntrusiveRefCounted {
 public:
     QuestStageFragments() {}
-    ~QuestStageFragments() { kFragments.table.Destroy(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2); }
+    ~QuestStageFragments() { kFragments.table.Destroy(BSTScatterTableKernel_NoOpFunctor_Fragment); }
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
@@ -361,7 +361,7 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    ~QuestFragments() { kStageFragments.table.Destroy(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3); }
+    ~QuestFragments() { kStageFragments.table.Destroy(BSTScatterTableKernel_NoOpFunctor_QuestStageFragments); }
 
     BSTHashMap<unsigned int, BSTSmartPointer<QuestStageFragments>, BSTDefaultScatterTable> kStageFragments;
 };
@@ -420,11 +420,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -510,11 +510,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1105,11 +1105,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1195,11 +1195,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1260,12 +1260,12 @@ void FragmentSystem::SetSceneEndFragment(uint32_t auiSceneFormID, const BSFixedS
 
 // @f4 0x1412d5be0
 namespace ns_GameScript_FragmentSystem_SetSceneActionFragment {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -1357,8 +1357,8 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-extern char BSTScatterTableKernel_deadbeef_275[];
-extern char BSTScatterTableKernel_deadbeef_277[];
+extern char BSTScatterTableKernel_deadbeef_Fragment[];
+extern char BSTScatterTableKernel_deadbeef_BeginEndFragments[];
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -1604,7 +1604,7 @@ public:
 
 class GameScript::FragmentSystem::SceneFragments : public BSIntrusiveRefCounted {
 public:
-    SceneFragments() : kFragments(BSTScatterTableKernel_deadbeef_275), kPhaseFragments(BSTScatterTableKernel_deadbeef_277) {}
+    SceneFragments() : kFragments(BSTScatterTableKernel_deadbeef_Fragment), kPhaseFragments(BSTScatterTableKernel_deadbeef_BeginEndFragments) {}
     ~SceneFragments();
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -1639,12 +1639,12 @@ void GameScript::FragmentSystem::SetSceneActionFragment(unsigned int auiSceneFor
 
 // @f4 0x1412d5e40
 namespace ns_GameScript_FragmentSystem_SetScenePhaseBeginFragment {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -1738,8 +1738,8 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-extern char BSTScatterTableKernel_deadbeef_275[];
-extern char BSTScatterTableKernel_deadbeef_277[];
+extern char BSTScatterTableKernel_deadbeef_Fragment[];
+extern char BSTScatterTableKernel_deadbeef_BeginEndFragments[];
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -1971,7 +1971,7 @@ private:
 };
 }
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
 
 class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
@@ -1997,7 +1997,7 @@ public:
 
 class GameScript::FragmentSystem::SceneFragments : public BSIntrusiveRefCounted {
 public:
-    SceneFragments() : kFragments(BSTScatterTableKernel_deadbeef_275), kPhaseFragments(BSTScatterTableKernel_deadbeef_277) {}
+    SceneFragments() : kFragments(BSTScatterTableKernel_deadbeef_Fragment), kPhaseFragments(BSTScatterTableKernel_deadbeef_BeginEndFragments) {}
     ~SceneFragments();
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
@@ -2045,13 +2045,13 @@ public:
 class MemoryManager;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(void *);
-extern void *BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment(void *, void *);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
+extern void BSTScatterTableBase_Rehash_BeginEndFragments(void *);
+extern void *BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2(void *, void *);
 
 inline MemoryManager *GetMemoryManager() {
   if (MemoryManager_Instance_uiinitFence != 2)
@@ -2122,7 +2122,7 @@ struct BSTScatterTableTraits {
   typedef K Key;
   typedef V Value;
 };
-extern void *BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem(void *, void *);
+extern void *BSTScatterTableKernel_GetNewEntry_BeginEndFragments(void *, void *);
 template <class Traits> class BSTScatterTableKernel {
 public:
   typedef typename Traits::Entry Entry;
@@ -2151,11 +2151,11 @@ public:
         return true;
       }
     }
-    Entry *free = static_cast<Entry *>(BSTScatterTableKernel_GetNewEntry_BGSGameScriptFragmentSystem(this, table));
+    Entry *free = static_cast<Entry *>(BSTScatterTableKernel_GetNewEntry_BeginEndFragments(this, table));
     if (!free)
       return false;
     unsigned homeHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(homeHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(homeHash, bucket->key, 0);
     Entry *home = table + (homeHash & (size - 1));
     if (bucket == home) {
       free->create(key, v, bucket->next);
@@ -2187,7 +2187,7 @@ public:
   }
   bool GetAt(const Key &key, Value &out) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, key, 0);
     const Entry *found = Find(entries, hash, key);
     const bool exists = found != 0;
     if (exists)
@@ -2246,8 +2246,8 @@ public:
 extern void GameScript_FragmentSystem_GetOrCreateSceneFragments(void *, unsigned, void *);
 struct FragmentMemoryContext {
   unsigned previous;
-  FragmentMemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 22; }
-  ~FragmentMemoryContext() { etMemContextS_2 = previous; }
+  FragmentMemoryContext() : previous(etMemContextS) { etMemContextS = 22; }
+  ~FragmentMemoryContext() { etMemContextS = previous; }
 };
 // src: PC_PDB_2019 0x1412d6160
 void FragmentSystem::SetScenePhaseEndFragment(
@@ -2264,14 +2264,14 @@ void FragmentSystem::SetScenePhaseEndFragment(
     if (!found || !pbeginEndFragments.ptr) {
       pbeginEndFragments.reset(new BeginEndFragments);
       unsigned insertHash;
-      BSCRC32_GenerateCRC_u_int_u_int_u_int(insertHash, auiPhaseIndex, 0);
+      BSCRC32_GenerateCRC_2(insertHash, auiPhaseIndex, 0);
       const unsigned probe = insertHash;
       PhaseMap::NoOpPreviousValueFunctor previous;
       while (!phases.SetAt(phases.entries, probe, auiPhaseIndex,
                            pbeginEndFragments, previous))
-        BSTScatterTableBase_Rehash_BGSGameScriptFragmentSystem(&phases);
+        BSTScatterTableBase_Rehash_BeginEndFragments(&phases);
     }
-    BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment(&pbeginEndFragments.ptr->end,
+    BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGameScriptFragmentSystem_2(&pbeginEndFragments.ptr->end,
                   new Fragment(asObjectName, asFunctionName));
   }
 }
@@ -2815,11 +2815,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -2906,11 +2906,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -2997,11 +2997,11 @@ public:
     T* ptr;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -3840,12 +3840,12 @@ bool GameScript::FragmentSystem::GetPackageChangeFragment(unsigned int auiPackag
 
 // @f4 0x1412d79c0
 namespace ns_GameScript_FragmentSystem_SetPerkEntryFragment {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -3937,7 +3937,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-extern char BSTScatterTableKernel_deadbeef_275[];
+extern char BSTScatterTableKernel_deadbeef_Fragment[];
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -4102,8 +4102,8 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_275)) { this->entries = 0; }
-    ~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true); }
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_Fragment)) { this->entries = 0; }
+    ~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true); }
 
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
     {
@@ -4182,7 +4182,7 @@ private:
 };
 }
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
 
 class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
@@ -4226,12 +4226,12 @@ void GameScript::FragmentSystem::SetPerkEntryFragment(unsigned int auiPerkFormID
 
 // @f4 0x1412d7ec0
 namespace ns_GameScript_FragmentSystem_SetTerminalMenuItemFragment {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -4323,7 +4323,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-extern char BSTScatterTableKernel_deadbeef_275[];
+extern char BSTScatterTableKernel_deadbeef_Fragment[];
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -4488,8 +4488,8 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_275)) { this->entries = 0; }
-    ~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true); }
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_Fragment)) { this->entries = 0; }
+    ~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true); }
 
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
     {
@@ -4575,7 +4575,7 @@ private:
 };
 }
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
+void BSTScatterTableKernel_NoOpFunctor_Fragment(const unsigned int& key, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>& value);
 
 class GameScript::FragmentSystem::Fragment : public BSIntrusiveRefCounted {
 public:
@@ -4653,7 +4653,7 @@ struct BSTScatterTableEntry {
         Storage::Construct(*this, key, value);
         next = nextEntry;
     }
-    void BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2();
+    void BSTScatterTableEntry_dtor_BSScript_BoundScript();
     void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
 
     K first;
@@ -4808,9 +4808,9 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned i
                         if (next == sentinel) {
                             if (previous)
                                 previous->SetNext(sentinel);
-                            entry->BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2();
+                            entry->BSTScatterTableEntry_dtor_BSScript_BoundScript();
                         } else {
-                            entry->BSTScatterTableEntry_dtor_BGSGameScriptFragmentSystem_2();
+                            entry->BSTScatterTableEntry_dtor_BSScript_BoundScript();
                             entry->Relocate(*next);
                             next->SetNext(0);
                         }
@@ -4950,10 +4950,10 @@ void GameScript::FragmentSystem::SetFragmentBoundInfo(unsigned int auiFormID, BS
 namespace ns_GameScript_FragmentSystem_GetOrCreateQuestFragments {
 // src: PC_PDB_2019 0x1412d8830
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t BSTScatterTableKernel_deadbeef_276[1];
+extern "C" uint8_t BSTScatterTableKernel_deadbeef_QuestStageFragments[1];
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiVal, uint32_t auiSeed);
@@ -5040,8 +5040,8 @@ public:
 typedef BSTScatterTableTraits<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments>, BSTScatterTableDefaultKVStorage> >, 8> StageMapTraits;
 typedef BSTScatterTableTraits<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::QuestFragments>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::QuestFragments>, BSTScatterTableDefaultKVStorage> >, 8> QuestMapTraits;
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3(const uint32_t&, const BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments>&);
-extern "C" bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6(void* apTable, void* apEntries, uint32_t auiHash, const uint32_t* apKey, const void* apVal, bool* apOut);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_QuestStageFragments(const uint32_t&, const BSTSmartPointer<GameScript::FragmentSystem::QuestStageFragments>&);
+extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(void* apTable, void* apEntries, uint32_t auiHash, const uint32_t* apKey, const void* apVal, bool* apOut);
 
 namespace GameScript {
 class FragmentSystem::QuestFragments {
@@ -5052,14 +5052,14 @@ public:
     BSTScatterTableBase<StageMapTraits> kStages;
 
     __forceinline QuestFragments() : iRefCount(0) {
-        (&kStages.pSentinel)[0] = BSTScatterTableKernel_deadbeef_276;
+        (&kStages.pSentinel)[0] = BSTScatterTableKernel_deadbeef_QuestStageFragments;
         kStages.uiSize = 0;
         kStages.uiFreeCount = 0;
         kStages.uiLastFree = 0;
         kStages.pEntries = 0;
     }
     __forceinline void Destroy() {
-        kStages.ClearTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_3, true);
+        kStages.ClearTable(BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
         MemoryManager::GetSingleton()->Deallocate(this, false);
     }
     static __forceinline void* operator new(size_t auiSize) {
@@ -5070,8 +5070,8 @@ public:
 
 struct BSAutoMemContext {
     uint32_t uiOld;
-    __forceinline BSAutoMemContext(uint32_t uiNew) : uiOld(etMemContextS_2) { etMemContextS_2 = uiNew; }
-    __forceinline ~BSAutoMemContext() { etMemContextS_2 = uiOld; }
+    __forceinline BSAutoMemContext(uint32_t uiNew) : uiOld(etMemContextS) { etMemContextS = uiNew; }
+    __forceinline ~BSAutoMemContext() { etMemContextS = uiOld; }
 };
 
 void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestFormID, BSTSmartPointer<QuestFragments>& arspFragments) {
@@ -5083,7 +5083,7 @@ void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestForm
         BSCRC32::GenerateCRC(uiHash, auiQuestFormID, 0);
         uint32_t uiH = uiHash;
         bool bOut;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_6(pMap, pMap->pEntries, uiH, &auiQuestFormID, &arspFragments, &bOut)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_5(pMap, pMap->pEntries, uiH, &auiQuestFormID, &arspFragments, &bOut)) {
             pMap->DoRehash();
         }
     }
@@ -5094,10 +5094,10 @@ void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestForm
 namespace ns_GameScript_FragmentSystem_GetOrCreatePerkFragments {
 // src: PC_PDB_2019 0x1412d8ed0
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t BSTScatterTableKernel_deadbeef_275[1];
+extern "C" uint8_t BSTScatterTableKernel_deadbeef_Fragment[1];
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiVal, uint32_t auiSeed);
@@ -5184,8 +5184,8 @@ public:
 typedef BSTScatterTableTraits<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::Fragment>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::Fragment>, BSTScatterTableDefaultKVStorage> >, 8> InnerMapTraits;
 typedef BSTScatterTableTraits<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::PerkFragments>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::PerkFragments>, BSTScatterTableDefaultKVStorage> >, 8> OuterMapTraits;
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const uint32_t&, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>&);
-extern "C" bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5(void* apTable, void* apEntries, uint32_t auiHash, const uint32_t* apKey, const void* apVal, bool* apOut);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_Fragment(const uint32_t&, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>&);
+extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(void* apTable, void* apEntries, uint32_t auiHash, const uint32_t* apKey, const void* apVal, bool* apOut);
 
 namespace GameScript {
 class FragmentSystem::PerkFragments {
@@ -5196,14 +5196,14 @@ public:
     BSTScatterTableBase<InnerMapTraits> kInner;
 
     __forceinline PerkFragments() : iRefCount(0) {
-        (&kInner.pSentinel)[0] = BSTScatterTableKernel_deadbeef_275;
+        (&kInner.pSentinel)[0] = BSTScatterTableKernel_deadbeef_Fragment;
         kInner.uiSize = 0;
         kInner.uiFreeCount = 0;
         kInner.uiLastFree = 0;
         kInner.pEntries = 0;
     }
     __forceinline void Destroy() {
-        kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         MemoryManager::GetSingleton()->Deallocate(this, false);
     }
     static __forceinline void* operator new(size_t auiSize) {
@@ -5214,8 +5214,8 @@ public:
 
 struct BSAutoMemContext {
     uint32_t uiOld;
-    __forceinline BSAutoMemContext(uint32_t uiNew) : uiOld(etMemContextS_2) { etMemContextS_2 = uiNew; }
-    __forceinline ~BSAutoMemContext() { etMemContextS_2 = uiOld; }
+    __forceinline BSAutoMemContext(uint32_t uiNew) : uiOld(etMemContextS) { etMemContextS = uiNew; }
+    __forceinline ~BSAutoMemContext() { etMemContextS = uiOld; }
 };
 
 void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiFormID, BSTSmartPointer<PerkFragments>& arspFragments) {
@@ -5227,7 +5227,7 @@ void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiFormID, BS
         BSCRC32::GenerateCRC(uiHash, auiFormID, 0);
         uint32_t uiH = uiHash;
         bool bOut;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_5(pMap, pMap->pEntries, uiH, &auiFormID, &arspFragments, &bOut)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_4(pMap, pMap->pEntries, uiH, &auiFormID, &arspFragments, &bOut)) {
             pMap->DoRehash();
         }
     }
@@ -5238,10 +5238,10 @@ void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiFormID, BS
 namespace ns_GameScript_FragmentSystem_GetOrCreateTerminalFragments {
 // src: PC_PDB_2019 0x1412d9080
 
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t BSTScatterTableKernel_deadbeef_275[1];
+extern "C" uint8_t BSTScatterTableKernel_deadbeef_Fragment[1];
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, uint32_t auiVal, uint32_t auiSeed);
@@ -5328,8 +5328,8 @@ public:
 typedef BSTScatterTableTraits<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::Fragment>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::Fragment>, BSTScatterTableDefaultKVStorage> >, 8> InnerMapTraits;
 typedef BSTScatterTableTraits<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::TerminalFragments>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<uint32_t>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint32_t, BSTSmartPointer<GameScript::FragmentSystem::TerminalFragments>, BSTScatterTableDefaultKVStorage> >, 8> OuterMapTraits;
 
-extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2(const uint32_t&, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>&);
-extern "C" bool BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9(void* apTable, void* apEntries, uint32_t auiHash, const uint32_t* apKey, const void* apVal, bool* apOut);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_Fragment(const uint32_t&, const BSTSmartPointer<GameScript::FragmentSystem::Fragment>&);
+extern "C" bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(void* apTable, void* apEntries, uint32_t auiHash, const uint32_t* apKey, const void* apVal, bool* apOut);
 
 namespace GameScript {
 class FragmentSystem::TerminalFragments {
@@ -5340,14 +5340,14 @@ public:
     BSTScatterTableBase<InnerMapTraits> kInner;
 
     __forceinline TerminalFragments() : iRefCount(0) {
-        (&kInner.pSentinel)[0] = BSTScatterTableKernel_deadbeef_275;
+        (&kInner.pSentinel)[0] = BSTScatterTableKernel_deadbeef_Fragment;
         kInner.uiSize = 0;
         kInner.uiFreeCount = 0;
         kInner.uiLastFree = 0;
         kInner.pEntries = 0;
     }
     __forceinline void Destroy() {
-        kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptFragmentSystem_2, true);
+        kInner.ClearTable(BSTScatterTableKernel_NoOpFunctor_Fragment, true);
         MemoryManager::GetSingleton()->Deallocate(this, false);
     }
     static __forceinline void* operator new(size_t auiSize) {
@@ -5358,8 +5358,8 @@ public:
 
 struct BSAutoMemContext {
     uint32_t uiOld;
-    __forceinline BSAutoMemContext(uint32_t uiNew) : uiOld(etMemContextS_2) { etMemContextS_2 = uiNew; }
-    __forceinline ~BSAutoMemContext() { etMemContextS_2 = uiOld; }
+    __forceinline BSAutoMemContext(uint32_t uiNew) : uiOld(etMemContextS) { etMemContextS = uiNew; }
+    __forceinline ~BSAutoMemContext() { etMemContextS = uiOld; }
 };
 
 void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiFormID, BSTSmartPointer<TerminalFragments>& arspFragments) {
@@ -5371,7 +5371,7 @@ void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiFormID
         BSCRC32::GenerateCRC(uiHash, auiFormID, 0);
         uint32_t uiH = uiHash;
         bool bOut;
-        while (!BSTScatterTableKernel_SetAt_BGSGameScriptFragmentSystem_9(pMap, pMap->pEntries, uiH, &auiFormID, &arspFragments, &bOut)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScript_BGSGameScriptFragmentSystem_8(pMap, pMap->pEntries, uiH, &auiFormID, &arspFragments, &bOut)) {
             pMap->DoRehash();
         }
     }
@@ -5379,7 +5379,7 @@ void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiFormID
 }   // namespace ns_GameScript_FragmentSystem_GetOrCreateTerminalFragments
 
 // @f4 0x1412e0170
-namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_Fragment {
+namespace ns_BSTSmartPointerIntrusiveRefCount_Release_Fragment {
 // An interned engine string: only its destruction is needed here.
 // src: RTTI (??1BSFixedString@@QEAA@XZ)
 class BSFixedString {
@@ -5423,4 +5423,4 @@ void RefObject::Release()
         MemoryManager_Instance_cbuffer.Deallocate(this, false);
     }
 }
-}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_GameScript_FragmentSystem_Fragment
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_Fragment

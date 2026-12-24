@@ -126,8 +126,8 @@ struct ModelEntryQueue {
 struct LipSynchEntryQueue {
     char data[0x18];
 };
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ModelEntryQueue* self, BSResource::EntryBase* apEntry);
-extern void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(LipSynchEntryQueue* self, BSResource::EntryBase* apEntry);
+extern void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue* self, BSResource::EntryBase* apEntry);
+extern void BSResource_EntryQueue_Push_LipSynchAnim(LipSynchEntryQueue* self, BSResource::EntryBase* apEntry);
 
 struct ModelEntryDB {
     char pad[0x88700];
@@ -138,7 +138,7 @@ struct ModelEntryDB {
         {
             auiStepDelay += uiStep;
             auiStepDelay &= 511;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_NiNode(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
     static void Release(BSResource::EntryBase* apEntry);
@@ -152,22 +152,22 @@ struct LipSynchEntryDB {
         {
             auiStepDelay += uiStep;
             auiStepDelay &= 1;
-            BSResource_EntryQueue_Push_BGSProcedureHeadtrack(&Buckets[auiStepDelay], apEntry);
+            BSResource_EntryQueue_Push_LipSynchAnim(&Buckets[auiStepDelay], apEntry);
         }
     } ReleaseQueueData;
     static void Release(BSResource::EntryBase* apEntry);
 };
-extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
-extern LipSynchEntryDB* BSTSingletonSDMBase_pinstanceS_22;
+extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern LipSynchEntryDB* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 inline void ModelEntryDB::Release(BSResource::EntryBase* apEntry)
 {
-    ModelEntryDB* db = BSTSingletonSDMBase_pinstanceS_4;
+    ModelEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
         db->ReleaseQueueData.Push(apEntry, 511);
 }
 inline void LipSynchEntryDB::Release(BSResource::EntryBase* apEntry)
 {
-    LipSynchEntryDB* db = BSTSingletonSDMBase_pinstanceS_22;
+    LipSynchEntryDB* db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
     if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
         db->ReleaseQueueData.Push(apEntry, 1);
 }

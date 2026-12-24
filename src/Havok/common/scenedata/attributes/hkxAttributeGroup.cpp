@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <intrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141a99350
 namespace ns_hkxAttributeGroup_getBoolValue {
@@ -24,7 +25,7 @@ struct IntegerAttribute {
 BoolAttribute* hkxAttributeGroup_findBoolAttributeByName(AttributeGroup* group, const char* name);
 IntegerAttribute* hkxAttributeGroup_findIntAttributeByName(AttributeGroup* group, const char* name);
 void hkErrStream_ctor(MessageBuilder*, char*, uint32_t);
-void* hkOstream_operator_shl_hkOStream_2(void*, const char*);
+void* hkOstream_operator_shl_char_2(void*, const char*);
 MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder*, void*);
 void hkError_messageWarning(uint32_t, const char*, const char*, uint32_t);
 void hkErrStream_dtor(MessageBuilder*);
@@ -54,11 +55,11 @@ int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const ch
         char message[0x20];
         char textBuffer[0x200];
         hkErrStream_ctor(reinterpret_cast<MessageBuilder*>(message), textBuffer, 0x200);
-        char* text = reinterpret_cast<char*>(hkOstream_operator_shl_hkOStream_2(message, "Bool attribute "));
-        text = reinterpret_cast<char*>(hkOstream_operator_shl_hkOStream_2(text, name));
-        text = reinterpret_cast<char*>(hkOstream_operator_shl_hkOStream_2(text, " not found in "));
+        char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(message, "Bool attribute "));
+        text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, name));
+        text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, " not found in "));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_hkStringPtr(reinterpret_cast<MessageBuilder*>(text), group));
-        text = reinterpret_cast<char*>(hkOstream_operator_shl_hkOStream_2(text, " attribute group"));
+        text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, " attribute group"));
         hkError_messageWarning(0xabbaab81, reinterpret_cast<const char*>(textBuffer), "Attributes\\hkxAttributeGroup.cpp", 47);
         hkErrStream_dtor(reinterpret_cast<MessageBuilder*>(message));
     }
@@ -69,7 +70,7 @@ int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const ch
 }   // namespace ns_hkxAttributeGroup_getBoolValue
 
 // @f4 0x141a995c0
-namespace ns_hkxAttributeGroup_getIntValue_char_bool_u_int {
+namespace ns_hkxAttributeGroup_getIntValue_uint {
 struct hkResult {
   int m_enum;
 };
@@ -90,7 +91,7 @@ hkResult hkxAttributeGroup::getIntValue(char const* name, bool warnIfNotFound, u
   hkxAttributeGroup_getIntValue(this, &result, name, warnIfNotFound, intOut);
   return result;
 }
-}   // namespace ns_hkxAttributeGroup_getIntValue_char_bool_u_int
+}   // namespace ns_hkxAttributeGroup_getIntValue_uint
 
 // @f4 0x141a99a30
 namespace ns_hkxAttributeGroup_getMatrixValue {
@@ -115,15 +116,15 @@ struct LocalFrame
     char buffer[0x200];
 };
 
-extern const char string_1885[];
-extern const char string_1882[];
-extern const char string_1883[];
-extern const char string_1884[];
+extern const char str_Matrix_attribute[];
+extern const char str_not_found_in[];
+extern const char str_attribute_group[];
+extern const char str_Attributes_hkxAttributeGroup_cpp[];
 
 FoundAttribute* hkxAttributeGroup_findMatrixAttributeByName(void* group, const char* name);
 void hkMatrix4f_set4x4ColumnMajor(void* context, void* value);
 void hkErrStream_ctor(MessageBuilder* builder, char* buffer, uint32_t size);
-void* hkOstream_operator_shl_hkOStream_2(void*, const char*);
+void* hkOstream_operator_shl_char_2(void*, const char*);
 MessageBuilder* hkOstream_operator_shl_hkStringPtr(MessageBuilder* builder, void* group);
 void hkError_messageWarning(uint32_t code, const char* message, const char* file, uint32_t line);
 void hkErrStream_dtor(MessageBuilder* builder);
@@ -143,13 +144,13 @@ int* hkxAttributeGroup_getMatrixValue(void* group, int* result, const char* name
             LocalFrame frame;
             hkErrStream_ctor(&frame.message, frame.buffer, 0x200);
 
-            MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_hkOStream_2(&frame.message, string_1885));
-            builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_hkOStream_2(builder, name));
-            builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_hkOStream_2(builder, string_1882));
+            MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&frame.message, str_Matrix_attribute));
+            builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, name));
+            builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, str_not_found_in));
             builder = hkOstream_operator_shl_hkStringPtr(builder, group);
-            reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_hkOStream_2(builder, string_1883));
+            reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, str_attribute_group));
 
-            hkError_messageWarning(0xabbaab81, frame.buffer, string_1884, 0xc1);
+            hkError_messageWarning(0xabbaab81, frame.buffer, str_Attributes_hkxAttributeGroup_cpp, 0xc1);
             hkErrStream_dtor(&frame.message);
         }
         *result = 1;
@@ -182,12 +183,12 @@ void hkxAttributeGroup_findIntAttributeByName(void* apArg1, void* apArg2)
 
 // @f4 0x141a99b70
 namespace ns_hkxAttributeGroup_findEnumAttributeByName {
-extern unsigned char hkxSparselyAnimatedEnumClass_2[];
+extern unsigned char hkxSparselyAnimatedEnumClass[];
 void hkxAttributeGroup_findAttributeObjectByName(void*, void*, void*);
 
 void hkxAttributeGroup_findEnumAttributeByName(void* apArg1, void* apArg2)
 {
-    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedEnumClass_2);
+    hkxAttributeGroup_findAttributeObjectByName(apArg1, apArg2, hkxSparselyAnimatedEnumClass);
 }
 }   // namespace ns_hkxAttributeGroup_findEnumAttributeByName
 
@@ -279,7 +280,7 @@ struct Item16
     uint8_t unk00[0x10];
 };
 
-void hkxAttribute_ctor_void(Item16* item);
+void hkxAttribute_ctor(Item16* item);
 
 void hkArrayUtil_construct_hkxAttribute(Item16* items, int count)
 {
@@ -291,7 +292,7 @@ void hkArrayUtil_construct_hkxAttribute(Item16* items, int count)
     do
     {
         if (current != 0)
-            hkxAttribute_ctor_void(current);
+            hkxAttribute_ctor(current);
         current = (Item16*)((uint8_t*)current + 0x10);
         --remaining;
     } while (remaining != 0);
@@ -299,7 +300,7 @@ void hkArrayUtil_construct_hkxAttribute(Item16* items, int count)
 }   // namespace ns_hkArrayUtil_construct_hkxAttribute
 
 // @f4 0x141a99fc0
-namespace ns_hkxAttribute_ctor_hkxAttribute {
+namespace ns_hkxAttribute_ctor_hkxAttributeGroup {
 struct RefTarget
 {
     uint32_t unk00;
@@ -329,11 +330,11 @@ struct Result
     RefTarget* target;
 };
 
-void hkStringPtr_ctor_hkStringPtr(Result* result);
+void hkStringPtr_ctor_2(Result* result);
 
-Result* hkxAttribute_ctor_hkxAttribute(Result* result, Source* source)
+Result* hkxAttribute_ctor_hkxAttributeGroup(Result* result, Source* source)
 {
-    hkStringPtr_ctor_hkStringPtr(result);
+    hkStringPtr_ctor_2(result);
 
     RefTarget* target = source->target;
     if (target != 0 && target->flag != 0)
@@ -352,4 +353,115 @@ Result* hkxAttribute_ctor_hkxAttribute(Result* result, Source* source)
     result->target = source->target;
     return result;
 }
-}   // namespace ns_hkxAttribute_ctor_hkxAttribute
+}   // namespace ns_hkxAttribute_ctor_hkxAttributeGroup
+
+// @f4 0x141a9a040
+namespace ns_hkArrayBase_hkxAttribute_insertAt {
+// src: PC_PDB_2019 0x141a9a040
+// hkArrayBase<hkxAttribute>::_insertAt
+// Inserts count elements at the given index through the splice path.
+
+class hkMemoryAllocator
+{
+};
+
+struct hkxAttribute
+{
+};
+
+template <class T>
+class hkArrayBase
+{
+public:
+	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
+	void _spliceInto(hkMemoryAllocator& alloc, int i, int front, T const* t, int count);
+};
+
+template <class T>
+void hkArrayBase<T>::_insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count)
+{
+	_spliceInto(alloc, i, 0, t, count);
+}
+
+template void hkArrayBase<hkxAttribute>::_insertAt(hkMemoryAllocator& alloc, int i, hkxAttribute const* t, int count);
+}   // namespace ns_hkArrayBase_hkxAttribute_insertAt
+
+// @f4 0x141a9a060
+namespace ns_hkArrayBase_hkxAttribute_reserve {
+class hkMemoryAllocator {};
+struct hkResult {
+    int m_enum;
+    hkResult(int e = 0) : m_enum(e) {}
+};
+struct hkArrayUtil {
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+};
+struct Elem {
+    uint8_t unk00[16];
+};
+template <typename T>
+class hkArrayBase {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    hkResult _reserve(hkMemoryAllocator& alloc, int n);
+};
+
+// src: PC_PDB_2019 0x141a9a060
+template <>
+hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < n) {
+        int cap2 = 2 * cap;
+        int newCap = (n < cap2) ? cap2 : n;
+        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
+    }
+    return hkResult(0);
+}
+}   // namespace ns_hkArrayBase_hkxAttribute_reserve
+
+// @f4 0x141a9a390
+namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_insertAt {
+// src: PC_PDB_2019 0x141a9a390
+// hkArray<hkxAttribute, hkContainerHeapAllocator>::insertAt
+// Inserts count elements at the given index through the array base's splice path.
+
+class hkMemoryAllocator
+{
+};
+
+struct hkContainerHeapAllocator
+{
+};
+
+struct hkxAttribute
+{
+};
+
+// The engine's allocator instances.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+template <class T>
+class hkArrayBase
+{
+public:
+	void _insertAt(hkMemoryAllocator& alloc, int i, T const* t, int count);
+};
+
+template <class T, class ALLOC>
+class hkArray : public hkArrayBase<T>
+{
+public:
+	void insertAt(int i, T const* t, int count);
+};
+
+template <class T, class ALLOC>
+void hkArray<T, ALLOC>::insertAt(int i, T const* t, int count)
+{
+	_insertAt(hkContainerHeapAllocator_s_alloc, i, t, count);
+}
+
+template void hkArray<hkxAttribute, hkContainerHeapAllocator>::insertAt(int i, hkxAttribute const* t, int count);
+}   // namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_insertAt

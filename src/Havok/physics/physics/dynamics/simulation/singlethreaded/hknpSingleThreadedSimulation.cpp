@@ -3,10 +3,13 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <windows.h>
+#include <xmmintrin.h>
+#include <new>
+#include <emmintrin.h>
 
 // @f4 0x141776bf0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hknpGrid_addRange_hknpCsAtomJacWriter_int_hknpCsAtomJacRange {
+namespace ns_hknpGrid_addRange_hknpCsAtomJacRange {
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter,hknpCsAtomJacRange> (0x141776bf0, 198 bytes). Inline this text into the source; keep the shared include.
 //
@@ -182,7 +185,7 @@ void hknpGrid<hknpCsAtomJacRange>::addRange<hknpCsAtomJacWriter, hknpCsAtomJacRa
         slot->m_next = oldNext;
     }
 }
-}   // namespace ns_hknpGrid_addRange_hknpCsAtomJacWriter_int_hknpCsAtomJacRange
+}   // namespace ns_hknpGrid_addRange_hknpCsAtomJacRange
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141776e90
@@ -300,3 +303,54 @@ void hkBlockStream_hknpCollisionCache_clearAndSteal(void* apArg1, void* apArg2, 
     hkBlockStreamBase_Stream_append(apArg1, apArg2, apArg3);
 }
 }   // namespace ns_hkBlockStream_hknpCollisionCache_clearAndSteal
+
+// @f4 0x141777020
+namespace ns_hknpWorld_getNumConstraints {
+class hknpThreadSafetyCheck
+{
+public:
+    void acquireReadAccess();
+    void releaseReadAccess();
+
+    unsigned char m_pad_0000[8];
+};
+
+class hknpConstraintManager
+{
+public:
+    unsigned char m_pad_0000[0x20];         // +0x00
+    unsigned int m_numConstraints;          // +0x20
+};
+
+class hknpWorld
+{
+public:
+    unsigned int getNumConstraints() const;
+
+    unsigned char m_pad_0000[0x120];                        // +0x000
+    hknpConstraintManager m_constraintManager;              // +0x120
+    unsigned char m_pad_0150[0x690 - 0x144];                // +0x144
+    mutable hknpThreadSafetyCheck m_threadSafetyCheck;      // +0x690
+};
+
+// src: PC_PDB_2019 0x141777020
+namespace
+{
+class ReadAccess
+{
+public:
+    ReadAccess(hknpThreadSafetyCheck& rCheck) : m_rCheck(rCheck) { m_rCheck.acquireReadAccess(); }
+    ~ReadAccess() { m_rCheck.releaseReadAccess(); }
+
+private:
+    hknpThreadSafetyCheck& m_rCheck;
+};
+}
+
+unsigned int hknpWorld::getNumConstraints() const
+{
+    ReadAccess kAccess(m_threadSafetyCheck);
+
+    return m_constraintManager.m_numConstraints;
+}
+}   // namespace ns_hknpWorld_getNumConstraints

@@ -31,8 +31,8 @@ extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskX;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskY;
 extern const hkIntVector hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskZ;
-extern __declspec(align(16)) const hkFloat32 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2[4];
-extern __declspec(align(16)) const hkFloat32 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3[4];
+extern __declspec(align(16)) const hkFloat32 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint[4];
+extern __declspec(align(16)) const hkFloat32 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort[4];
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 struct hkcdStaticMeshTreeBase
@@ -669,7 +669,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					hkcdStaticMeshTreeBase::VertexDecoder params;
 					params.m_offset = aabb.m_min;
 					params.m_scale.setSub(aabb.m_max, aabb.m_min);
-					hkVector4f invBitScales; invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2);
+					hkVector4f invBitScales; invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint);
 					params.m_scale.mul(invBitScales);
 					const hkUint32* data = reinterpret_cast<const hkUint32*>(&m_sharedVertices[dataOffset]);
 					decompressCustomPrimitiveVertices<Codec32>(params, numVertices, data, verticesOut);
@@ -681,7 +681,7 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 					hkcdStaticMeshTreeBase::VertexDecoder params;
 					params.m_offset = aabb.m_min;
 					params.m_scale.setSub(aabb.m_max, aabb.m_min);
-					hkVector4f invBitScales; invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3);
+					hkVector4f invBitScales; invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort);
 					params.m_scale.mul(invBitScales);
 					const hkUint16* data = reinterpret_cast<const hkUint16*>(&m_sharedVertices[dataOffset]);
 					decompressCustomPrimitiveVertices<Codec16>(params, numVertices, data, verticesOut);

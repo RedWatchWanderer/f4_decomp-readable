@@ -13,7 +13,7 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char string_15[];
+extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -51,7 +51,7 @@ struct NumberText
             bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit == first ? local : first; }
-    NumberText& bnet_impl_detail_FixedString_format_3(const char* format, ...);
+    NumberText& bnet_impl_detail_FixedString_format_32_1(const char* format, ...);
 };
 
 namespace bnet
@@ -65,7 +65,7 @@ namespace ProductEntitlementsFile
 Url BuildUrl(int productId)
 {
     Url url("/entitlements/products/");
-    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_3(string_15, productId).Data());
+    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_32_1(str_d, productId).Data());
     bnet_Url_AppendPath(&url, "entitlements");
     return url;
 }
@@ -82,7 +82,7 @@ typedef bnet_Url_dtor Url;
 
 void bnet_Url_ctor_char(Url* url, const char* text);
 void bnet_Url_AppendPath(Url* url, const char* segment);
-extern const char string_15[];
+extern const char str_d[];
 
 class bnet_Url_dtor
 {
@@ -120,7 +120,7 @@ struct NumberText
             bnet_impl_detail_ToValue_ctor_helper(first);
     }
     const char* Data() const { return limit == first ? local : first; }
-    NumberText& bnet_impl_detail_FixedString_format_3(const char* format, ...);
+    NumberText& bnet_impl_detail_FixedString_format_32_1(const char* format, ...);
 };
 
 namespace bnet
@@ -134,7 +134,7 @@ namespace ConsumeMappingFile
 Url BuildUrl(int mappingId)
 {
     Url url("/entitlements/entitlement-mappings");
-    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_3(string_15, mappingId).Data());
+    bnet_Url_AppendPath(&url, NumberText().bnet_impl_detail_FixedString_format_32_1(str_d, mappingId).Data());
     bnet_Url_AppendPath(&url, "consume");
     return url;
 }
@@ -148,7 +148,7 @@ namespace ns_bnet_Entitlements_AppendSearchParams {
 namespace bnet {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 class Url;
-extern void bnet_Url_AppendQuery_char_char(Url *, const char *, const char *);
+extern void bnet_Url_AppendQuery(Url *, const char *, const char *);
 class SmallString {
 public:
   SmallString() {
@@ -179,7 +179,7 @@ public:
   char m_acBuffer[16];
 };
 
-SmallString &bnet_impl_detail_FixedString_format_9(SmallString &arString, const char *apFormat, ...);
+SmallString &bnet_impl_detail_FixedString_format_16_1(SmallString &arString, const char *apFormat, ...);
 
 namespace Entitlements {
 template <class T> struct OptionalStorage {
@@ -234,7 +234,7 @@ void AppendSearchParams(Url &url, const SearchParameters &params) {
   auto addOptional = [&url](const char *key, const OptionalInt &opt) {
     if (opt.present) {
       SmallString value;
-      bnet_Url_AppendQuery_char_char(&url, key, bnet_impl_detail_FixedString_format_9(value, "%d", opt.get()).c_str());
+      bnet_Url_AppendQuery(&url, key, bnet_impl_detail_FixedString_format_16_1(value, "%d", opt.get()).c_str());
     }
   };
 
@@ -245,22 +245,22 @@ void AppendSearchParams(Url &url, const SearchParameters &params) {
   {
     const char *text = params.m_productName.data();
     if (strlen(text))
-      bnet_Url_AppendQuery_char_char(&url, "productName", text);
+      bnet_Url_AppendQuery(&url, "productName", text);
   }
   {
     const char *text = params.m_categoryName.data();
     if (strlen(text))
-      bnet_Url_AppendQuery_char_char(&url, "categoryName", text);
+      bnet_Url_AppendQuery(&url, "categoryName", text);
   }
   {
     const char *text = params.m_franchiseName.data();
     if (strlen(text))
-      bnet_Url_AppendQuery_char_char(&url, "franchiseName", text);
+      bnet_Url_AppendQuery(&url, "franchiseName", text);
   }
   {
     const char *text = params.m_ingameId.text;
     if (strlen(text))
-      bnet_Url_AppendQuery_char_char(&url, "inGameId", text);
+      bnet_Url_AppendQuery(&url, "inGameId", text);
   }
   addOptional("page", params.GetPage());
   addOptional("size", params.GetPageSize());

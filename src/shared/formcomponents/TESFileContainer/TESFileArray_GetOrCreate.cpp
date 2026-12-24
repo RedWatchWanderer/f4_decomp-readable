@@ -66,14 +66,14 @@ public:
     }
 };
 
-extern BSTArray<const TESFileArray*, BSTArrayHeapAllocator> ArrayA_2; // ArrayA
+extern BSTArray<const TESFileArray*, BSTArrayHeapAllocator> ArrayA; // ArrayA
 
 // src: PC_PDB_2019 0x140151180
 const TESFileArray* TESFileArray::GetOrCreate(TESFile* const* appFileA, unsigned auiSize)
 {
     const TESFileArray* result = 0;
-    for (unsigned i = 0; !result && i < ArrayA_2.size; ++i) {
-        const TESFileArray* entry = static_cast<const TESFileArray**>(ArrayA_2.data)[i];
+    for (unsigned i = 0; !result && i < ArrayA.size; ++i) {
+        const TESFileArray* entry = static_cast<const TESFileArray**>(ArrayA.data)[i];
         bool equal = entry->size == auiSize;
         for (unsigned j = 0; equal && j < auiSize; ++j)
             equal = entry->elements[j] == appFileA[j];
@@ -82,7 +82,7 @@ const TESFileArray* TESFileArray::GetOrCreate(TESFile* const* appFileA, unsigned
     }
     if (!result) {
         result = new TESFileArray(appFileA, auiSize);
-        ArrayA_2.Add(result);
+        ArrayA.Add(result);
     }
     return result;
 }

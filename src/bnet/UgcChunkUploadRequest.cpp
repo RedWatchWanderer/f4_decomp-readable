@@ -71,25 +71,25 @@ public:
 
 } // namespace bnet
 
-extern "C" void bnet_HttpRequest_SetResponseInfo_21(bnet::UgcChunkedUploadInitiationRequest* request, bnet::HttpResponse* response, bnet::HttpResponse* source, uint64_t context, int flags);
+extern "C" void bnet_HttpRequest_SetResponseInfo_uint64(bnet::UgcChunkedUploadInitiationRequest* request, bnet::HttpResponse* response, bnet::HttpResponse* source, uint64_t context, int flags);
 extern "C" int bnet_HttpResponse_GetCode(bnet::HttpResponse* response);
 extern "C" uint64_t bnet_StatusCodeToUslError(uint32_t status, int code);
 extern "C" char bnet_HttpResponse_HasError(bnet::HttpResponse* response);
 extern "C" bnet::JsonValue* bnet_HttpResponse_GetData(bnet::HttpResponse* response);
 extern "C" int bnet_ElementNode_GetNode(bnet::JsonValue* json, const char* name, bnet::JsonValue** out);
 extern "C" int bnet_ElementNode_GetUnsignedLongLong(bnet::JsonValue* json, const char* name, uint64_t* out);
-extern "C" void bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_u_int64_bnet_HttpResponseInfo(bnet::ResultCode* result, bnet::UploadState** slot);
+extern "C" void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_uint64(bnet::ResultCode* result, bnet::UploadState** slot);
 
-extern const char string_2822[];
-extern const char string_2823[];
-extern const char string_2974[];
-extern const char string_2975[];
+extern const char str_platform_response[];
+extern const char str_platform_response_not_found_in_Json[];
+extern const char str_upload_id[];
+extern const char str_upload_id_not_found_in_Json[];
 
 // src: PDB 1.10.155
 bnet::ResultCode* bnet::UgcChunkedUploadInitiationRequest::bnet_UgcChunkUploadRequest_ApplyResponse(ResultCode* result, HttpResponse* response, uint64_t extra)
 {
     uint64_t context = extra;
-    bnet_HttpRequest_SetResponseInfo_21(this, response, response, context, 0);
+    bnet_HttpRequest_SetResponseInfo_uint64(this, response, response, context, 0);
     uint32_t status = response->statusCode;
     uint64_t handle = bnet_StatusCodeToUslError(status, bnet_HttpResponse_GetCode(response));
     if (bnet_HttpResponse_HasError(response)) {
@@ -97,14 +97,14 @@ bnet::ResultCode* bnet::UgcChunkedUploadInitiationRequest::bnet_UgcChunkUploadRe
         return result;
     }
     JsonValue* platform;
-    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(response), string_2822, &platform)) {
-        SetError(string_2823);
+    if (bnet_ElementNode_GetNode(bnet_HttpResponse_GetData(response), str_platform_response, &platform)) {
+        SetError(str_platform_response_not_found_in_Json);
         SetResult(result, 0x2000000000005ULL);
         return result;
     }
     uint64_t outValue;
-    if (bnet_ElementNode_GetUnsignedLongLong(platform, string_2974, &outValue)) {
-        SetError(string_2975);
+    if (bnet_ElementNode_GetUnsignedLongLong(platform, str_upload_id, &outValue)) {
+        SetError(str_upload_id_not_found_in_Json);
         SetResult(result, 0x2000000000005ULL);
         return result;
     }
@@ -113,7 +113,7 @@ bnet::ResultCode* bnet::UgcChunkedUploadInitiationRequest::bnet_UgcChunkUploadRe
     UploadState* current = *slot;
     current->started = true;
     current->uploadId = outValue;
-    bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_u_int64_bnet_HttpResponseInfo(result, slot);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_uint64(result, slot);
     return result;
 }
 }   // namespace ns_bnet_UgcChunkUploadRequest_ApplyResponse

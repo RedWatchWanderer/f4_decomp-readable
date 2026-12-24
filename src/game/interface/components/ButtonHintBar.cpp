@@ -6,7 +6,7 @@
 #include "BSFixedString.h"
 
 // @f4 0x140a013e0
-namespace ns_ButtonHintBar_ctor_Scaleform_GFx_Value {
+namespace ns_ButtonHintBar_ctor {
 struct Object
 {
 	void** pVtable;
@@ -18,21 +18,21 @@ struct Object
 	char padbc[0x14];
 	unsigned short ud0;
 };
-extern void* ButtonHintBar_vftable[];
-void BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value(Object* apThis);
-extern void* ButtonHintBar_vftable_2[];
+extern void* ButtonHintBar_vftable_BSGFxDisplayObject[];
+void BSGFxShaderFXTarget_ctor_Scaleform_Value(Object* apThis);
+extern void* ButtonHintBar_vftable_BSTEventSink[];
 
 Object* ButtonHintBar_ctor(Object* apThis)
 {
-	BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value(apThis);
-	apThis->pVtable = ButtonHintBar_vftable;
-	apThis->pVtable50 = ButtonHintBar_vftable_2;
+	BSGFxShaderFXTarget_ctor_Scaleform_Value(apThis);
+	apThis->pVtable = ButtonHintBar_vftable_BSGFxDisplayObject;
+	apThis->pVtable50 = ButtonHintBar_vftable_BSTEventSink;
 	apThis->ub0 = 0;
 	apThis->ub8 = 0;
 	apThis->ud0 = 0;
 	return apThis;
 }
-}   // namespace ns_ButtonHintBar_ctor_Scaleform_GFx_Value
+}   // namespace ns_ButtonHintBar_ctor
 
 // @f4 0x140a01510
 namespace ns_ButtonHintBar_SetIsTopButtonBar {
@@ -94,7 +94,7 @@ void ButtonHintBar_Redirect_SetButtonHintData(TwoWayUpdater* updater, const Arri
 }   // namespace ns_ButtonHintBar_Redirect_SetButtonHintData
 
 // @f4 0x140a01590
-namespace ns_lambda_bb21bc51_operator_call {
+namespace ns_ButtonHintBar_lambda_bb21bc51_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -108,24 +108,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_bb21bc51_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ButtonHintBar_lambda_bb21bc51_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_bb21bc51_operator_call
+}   // namespace ns_ButtonHintBar_lambda_bb21bc51_operator_call
 
 // @f4 0x140a01610
-namespace ns_lambda_ef3cb788_operator_call {
+namespace ns_ButtonHintBar_lambda_ef3cb788_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -139,24 +139,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_ef3cb788_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ButtonHintBar_lambda_ef3cb788_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_ef3cb788_operator_call
+}   // namespace ns_ButtonHintBar_lambda_ef3cb788_operator_call
 
 // @f4 0x140a016a0
-namespace ns_lambda_288d2e18_operator_call {
+namespace ns_ButtonHintBar_lambda_288d2e18_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -168,27 +168,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_288d2e18_operator_call(void* context, Entry** item)
+bool ButtonHintBar_lambda_288d2e18_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_288d2e18_operator_call
+}   // namespace ns_ButtonHintBar_lambda_288d2e18_operator_call
 
 // @f4 0x140a016f0
-namespace ns_lambda_288d2e18_helper_func_cdecl {
+namespace ns_ButtonHintBar_lambda_288d2e18_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -196,51 +196,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_288d2e18_helper_func_cdecl(ManagedObject* const& object)
+bool ButtonHintBar_lambda_288d2e18_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_288d2e18_helper_func_cdecl
+}   // namespace ns_ButtonHintBar_lambda_288d2e18_helper_func_cdecl
 
 // @f4 0x140a01770
-namespace ns_lambda_14eecfb3_operator_call {
+namespace ns_ButtonHintBar_lambda_14eecfb3_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_14eecfb3_operator_call(void*, void** handle)
+bool ButtonHintBar_lambda_14eecfb3_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_14eecfb3_operator_call
+}   // namespace ns_ButtonHintBar_lambda_14eecfb3_operator_call
 
 // @f4 0x140a01790
-namespace ns_lambda_14eecfb3_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ButtonHintBar_lambda_14eecfb3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_14eecfb3_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool ButtonHintBar_lambda_14eecfb3_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_14eecfb3_helper_func_cdecl
+}   // namespace ns_ButtonHintBar_lambda_14eecfb3_helper_func_cdecl
 
 // @f4 0x140a017c0
-namespace ns_BSTArray_Add_BSTFunction_ButtonHintBar {
+namespace ns_BSTArray_Add_ButtonHintBar {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -249,7 +249,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_BSTFunction_ButtonHintBar(PointerArray* array, void* value)
+uint32_t BSTArray_Add_ButtonHintBar(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -258,7 +258,7 @@ uint32_t BSTArray_Add_BSTFunction_ButtonHintBar(PointerArray* array, void* value
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTFunction_ButtonHintBar
+}   // namespace ns_BSTArray_Add_ButtonHintBar
 
 // @f4 0x140a01950
 namespace ns_BSTFunction_ButtonHintBar_ctor {
@@ -501,7 +501,7 @@ void* DeleteBSTFunctionOfButtonHintBar(void* object, uint32_t flags) {
 
 // @f4 0x140a01b90
 namespace ns_ButtonHintBar_scalar_deleting_dtor {
-struct Object_140a04fa0;
+struct LocalObject;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -514,7 +514,7 @@ struct SubObject
     void* unk10;
 };
 
-struct Object_140a01b90
+struct Object
 {
     uint64_t unk000;
     uint64_t unk008;
@@ -542,11 +542,11 @@ struct Object_140a01b90
 };
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, Object_140a01b90* object, int mode);
+void MemoryManager_Deallocate(uint64_t* heap, Object* object, int mode);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, SubObject* sub, void* context);
-void BSGFxShaderFXTarget_dtor(Object_140a04fa0*);
+void BSGFxShaderFXTarget_dtor(LocalObject*);
 
-void* ButtonHintBar_scalar_deleting_dtor(Object_140a01b90* object, uint32_t flags)
+void* ButtonHintBar_scalar_deleting_dtor(Object* object, uint32_t flags)
 {
     SubObject* sub = &object->subobject;
     uint32_t state = sub->flags;
@@ -558,7 +558,7 @@ void* ButtonHintBar_scalar_deleting_dtor(Object_140a01b90* object, uint32_t flag
     }
 
     sub->flags = 0;
-    BSGFxShaderFXTarget_dtor((Object_140a04fa0*)object);
+    BSGFxShaderFXTarget_dtor((LocalObject*)object);
 
     if ((flags & 1) != 0)
     {
@@ -572,20 +572,20 @@ void* ButtonHintBar_scalar_deleting_dtor(Object_140a01b90* object, uint32_t flag
 }   // namespace ns_ButtonHintBar_scalar_deleting_dtor
 
 // @f4 0x140a01c50
-namespace ns_BSTArray_AddUninitialized_ButtonHintBar {
+namespace ns_BSTArray_AddUninitialized_BSGFxFunctionBase {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ButtonHintBar(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSGFxFunctionBase(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ButtonHintBar
+}   // namespace ns_BSTArray_AddUninitialized_BSGFxFunctionBase
 
 // @f4 0x140a01ca0
 namespace ns_BSTFunction_ButtonHintBar_CallFlashFunction {
@@ -705,35 +705,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ButtonHintBar
 
 // @f4 0x142a77820
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar
 
 // @f4 0x142a77830
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar
 
 // @f4 0x142a77840
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar {
 extern unsigned char EmptyIdentifierSC_ButtonHintBar[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ButtonHintBar, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ButtonHintBar, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ButtonHintBar
 
@@ -750,12 +750,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -767,19 +767,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ButtonHintBar
 
 // @f4 0x142bc7b50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ButtonHintBar
 
 // @f4 0x142bc7b60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ButtonHintBar_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ButtonHintBar

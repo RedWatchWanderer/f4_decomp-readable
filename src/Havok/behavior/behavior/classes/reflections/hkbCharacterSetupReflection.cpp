@@ -74,17 +74,17 @@ extern void (*hkbCharacterSetupTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbCharacterSetupTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCharacterSetupTypeInfo_m_vtable;
 extern unsigned __int64 hkbCharacterSetupTypeInfo_m_size;
-extern char string_2007[];
-extern char string_2008[];
-void* getVtablehkbCharacterSetup_hkbCharacterSetupReflection();
+extern char str_hkbCharacterSetup[];
+extern char str_hkbCharacterSetup_2[];
+void* getVtablehkbCharacterSetup();
 void finishLoadedObjecthkbCharacterSetup();
 void cleanupLoadedObjecthkbCharacterSetup();
 
 void init_hkbCharacterSetupTypeInfo()
 {
-	void* pResult = getVtablehkbCharacterSetup_hkbCharacterSetupReflection();
-	hkbCharacterSetupTypeInfo = string_2007;
-	hkbCharacterSetupTypeInfo_m_scopedName = string_2008;
+	void* pResult = getVtablehkbCharacterSetup();
+	hkbCharacterSetupTypeInfo = str_hkbCharacterSetup;
+	hkbCharacterSetupTypeInfo_m_scopedName = str_hkbCharacterSetup_2;
 	hkbCharacterSetupTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterSetup;
 	hkbCharacterSetupTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterSetup;
 	hkbCharacterSetupTypeInfo_m_vtable = pResult;

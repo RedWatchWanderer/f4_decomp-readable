@@ -1,66 +1,81 @@
 // Functions of bshavok/bhkQuadOrientationController in the original source (src: PDB 1.10.155).
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkQuadOrientationController
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+extern "C"
+{
+    extern const __declspec(align(16)) int hkVector4fComparison_maskToComparison_bhkQuadOrientationController[16 * 4];   // comparison masks
+    extern const float real_00800000;                               // smallest positive float
+}
 
-// @f4 0x141e16eb0
-namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl {
-// bhkQuadOrientationController::CalculatePitchAndRollImpl  // src: PC_PDB_2019 0x141e16eb0
+// @f4 0x141e169a0
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_bhkQuadOrientationController_AddToClosestSupportImpl {
+// Mask table of this unit's Havok build: 16 entries of four lanes, indexed by
+// the comparison mask in hkVector4fComparison::set().
 
-extern "C" const float real_42200000;
-extern "C" const float real_41400000;
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkQuadOrientationController
 
-class bhkCharacterController
+
+// src: PDB 1.10.155
+class bhkCharacterController;
+
+// The base only contributes the vtable pointer and the reference count, so the
+// support arrays of the derived controller start at offset 0x10.
+// src: PDB 1.10.155
+class bhkICharOrientationController : public hkReferencedObject
 {
 public:
-    char pad0[0x300];
-    unsigned int uiFlags;      // 0x300
-    char pad1[0x30];
-    float fPitchAngle;         // 0x334
-    float fRollAngle;          // 0x338
-    float fPitchMult;          // 0x33c
+    virtual void UpdateSupportQueryLocationsImpl(bhkCharacterController* character);
+    virtual void AddToClosestSupportImpl(const hkVector4f& arPosC);
 };
 
-class bhkQuadOrientationController
+// src: PDB 1.10.155
+class bhkQuadOrientationController : public bhkICharOrientationController
 {
-    // ComputeTiltUsingSupport  // src: PC_PDB_2019
-    float ComputeTiltUsingSupport(bhkCharacterController& arCharCon, int indexA, int indexB,
-                                  float angle, float mult, float maxAngle);
-    // CalculatePitchAndRollImpl  // src: PC_PDB_2019 0x141e16eb0
-    virtual void CalculatePitchAndRollImpl(bhkCharacterController& arCharCon);
+public:
+    hkVector4f SupportQueryPosA_WS[4];      // 0x10
+    hkVector4f SupportQueryPosA_BS[4];      // 0x50
+    hkVector4f SupportHeight[4];            // 0x90
+    unsigned int SupportHeightCount[4];     // 0xd0
+
+    // src: PC_PDB_2019 0x141e169a0
+    virtual void AddToClosestSupportImpl(const hkVector4f& arPosC);
 };
 
-void bhkQuadOrientationController::CalculatePitchAndRollImpl(bhkCharacterController& arCharCon)
+// Adds the world position to the support height of the closest of the four
+// support query positions, in the horizontal plane.
+void bhkQuadOrientationController::AddToClosestSupportImpl(const hkVector4f& arPosC)
 {
-    unsigned int flags = arCharCon.uiFlags;
-    unsigned char pitchFlag = (unsigned char)(flags >> 25);
-    bool bCharConStatic = ((flags >> 17) & 1) != 0;
+    hkSimdFloat32 closestLenSqr;
+    hkUint32 closest = 0;
 
-    if ((pitchFlag & 1) != 0)
+    for (hkUint32 i = 0; i < 4; ++i)
     {
-        float fMult = arCharCon.fPitchMult;
-        float fAngle = arCharCon.fPitchAngle;
-        float fMaxAngle = real_42200000;
-        arCharCon.fPitchAngle = ComputeTiltUsingSupport(arCharCon, 0, 1, fAngle, fMult, fMaxAngle);
-    }
-    else if (!bCharConStatic)
-    {
-        float fPitchAngle = arCharCon.fPitchAngle;
-        if (fPitchAngle != 0.0f)
-            arCharCon.fPitchAngle = fPitchAngle - fPitchAngle * arCharCon.fPitchMult;
+        hkVector4f delta;
+        delta.setSub(arPosC, SupportQueryPosA_WS[i]);
+
+        const hkSimdFloat32 lenSqr = delta.dot<2>(delta);
+        if ( i == 0 )
+        {
+            closestLenSqr = lenSqr;
+        }
+        else if ( closestLenSqr.isGreater(lenSqr) )
+        {
+            closest = i;
+            closestLenSqr = lenSqr;
+        }
     }
 
-    unsigned char rollFlag = (unsigned char)(arCharCon.uiFlags >> 26);
-    if ((rollFlag & 1) != 0)
-    {
-        float fMult = arCharCon.fPitchMult;
-        float fAngle = arCharCon.fRollAngle;
-        float fMaxAngle = real_41400000;
-        arCharCon.fRollAngle = ComputeTiltUsingSupport(arCharCon, 2, 3, fAngle, fMult, fMaxAngle);
-    }
-    else if (!bCharConStatic)
-    {
-        float fRollAngle = arCharCon.fRollAngle;
-        if (fRollAngle != 0.0f)
-            arCharCon.fRollAngle = fRollAngle - fRollAngle * arCharCon.fPitchMult;
-    }
+    // A support height that still holds the reset value has not been
+    // accumulated yet.
+    if ( SupportHeight[closest].getComponent(2).getReal() == real_00800000 )
+        SupportHeight[closest] = arPosC;
+    else
+        SupportHeight[closest].add(arPosC);
+
+    ++SupportHeightCount[closest];
 }
-}   // namespace ns_bhkQuadOrientationController_CalculatePitchAndRollImpl
+}   // namespace ns_bhkQuadOrientationController_AddToClosestSupportImpl
+#pragma pop_macro("HK_MASKTOCMP_F")

@@ -4,12 +4,12 @@
 
 // @f4 0x1428a41e0
 namespace ns_Umbra_LeafTileMatchData_getMatchTreeCount {
-struct S1428a41e0 { int v00; };
-int Umbra_LeafTileMatchData_getMatchTreeCount(S1428a41e0* self) { return self->v00 & 7; }
+struct LocalS { int v00; };
+int Umbra_LeafTileMatchData_getMatchTreeCount(LocalS* self) { return self->v00 & 7; }
 }   // namespace ns_Umbra_LeafTileMatchData_getMatchTreeCount
 
 // @f4 0x1428a41f0
 namespace ns_Umbra_LeafTileMatchData_getMatchTreeOfs {
-struct S1428a41f0 { int v00; };
-int Umbra_LeafTileMatchData_getMatchTreeOfs(S1428a41f0* self) { return self->v00 >> 3; }
+struct LocalS { int v00; };
+int Umbra_LeafTileMatchData_getMatchTreeOfs(LocalS* self) { return self->v00 >> 3; }
 }   // namespace ns_Umbra_LeafTileMatchData_getMatchTreeOfs

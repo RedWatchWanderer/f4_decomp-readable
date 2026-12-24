@@ -28,7 +28,7 @@ enum MEM_CONTEXT
 };
 
 // src: PDB 1.10.155 (global etMemContextS): the thread's memory context.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // src: PC_PDB_2019 0x1400078e0 (the constructor, with its parameters); src: PDB 1.10.155 (class, size 0x4, the member)
 class AutoMemContext
@@ -42,10 +42,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;

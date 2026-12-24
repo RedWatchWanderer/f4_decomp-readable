@@ -260,22 +260,22 @@ class Pathing
 public:
     BSPathingLocation MakePathingLocation(const Actor* apActor);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class TESDataHandler
 {
 public:
     ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA& arData);
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& arHandle, NiPointer<Actor>& arspOut);
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& arHandle, NiPointer<TESObjectREFR>& arspOut);
 static __forceinline void ResolveRef(const ObjectRefHandle& arHandle, NiPointer<TESObjectREFR>& arspOut) { arspOut.m_pObject = 0; BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arHandle, arspOut); }
 ObjectRefHandle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ObjectRefHandle* apOut, TESObjectREFR* apRef);
 ExtraDismemberedLimbs* ExtraDataList_GetDismembermentExtra(const ExtraDataList* apExtraList);
-void bhkPickData_ctor_CFilter_NiPoint3_NiPoint3(bhkPickData* apPickData, uint32_t aFilter, const NiPoint3& arFrom, const NiPoint3& arTo);
-void* TES_Pick_bhkPickData(void* apTES, bhkPickData& arPickData);
+void bhkPickData_ctor_NiPoint3(bhkPickData* apPickData, uint32_t aFilter, const NiPoint3& arFrom, const NiPoint3& arTo);
+void* TES_Pick(void* apTES, bhkPickData& arPickData);
 bool bhkPickData_HasHit(const bhkPickData* apPickData);
 const hknpBody* bhkPickData_GetBody(const bhkPickData* apPickData);
 uint32_t bhkUtilFunctions_GetMaterialForShape(const void* apShape, uint32_t auiShapeKey);
@@ -288,12 +288,12 @@ void TESObjectREFR_SetDroppedRef(TESObjectREFR* apRef, bool abDropped);
 void TESObjectREFR_SetRefPersists(TESObjectREFR* apRef, bool abPersists);
 void TESForm_SetInGameFormFlags(TESForm* apForm, uint16_t ausFlags, bool abSet);
 ObjectRefHandle* TESObjectREFR_GetHandle(TESObjectREFR* apRef, ObjectRefHandle* apOut);
-void GameScript_LogFormError_BGSGameScriptUtils(const TESForm* apForm, const char* apMsg, BSScript::IVirtualMachine* apVM, uint32_t auiStackID, uint32_t aeSeverity);
+void GameScript_LogFormError_TESForm(const TESForm* apForm, const char* apMsg, BSScript::IVirtualMachine* apVM, uint32_t auiStackID, uint32_t aeSeverity);
 void atexit_atonexit(void (__cdecl *apFunc)());
 
 inline bhkPickData::bhkPickData(uint32_t aFilter, const NiPoint3& arFrom, const NiPoint3& arTo)
 {
-    bhkPickData_ctor_CFilter_NiPoint3_NiPoint3(this, aFilter, arFrom, arTo);
+    bhkPickData_ctor_NiPoint3(this, aFilter, arFrom, arTo);
 }
 
 static __forceinline float ExtractScaledLane(const __m128& v, const __m128& mask)
@@ -331,7 +331,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
     }
     else if (!pAshPile)
     {
-        GameScript_LogFormError_BGSGameScriptUtils(ptargetActor, "Cannot replace the actor with a None ash pile", pVM, uiStackID, 2);
+        GameScript_LogFormError_TESForm(ptargetActor, "Cannot replace the actor with a None ash pile", pVM, uiStackID, 2);
     }
     else
     {
@@ -360,7 +360,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
             bool bHit = false;
             bhkPickData kpickData(0x60000, kfrom, kto);
             kpickData.ulFlags = 0x802280a;
-            TES_Pick_bhkPickData(tes_2, kpickData);
+            TES_Pick(tes_2, kpickData);
 
             if (bhkPickData_HasHit(&kpickData))
             {
@@ -369,8 +369,8 @@ BSScript::Variable AttachAshPileFunctor::operator()()
                 NiPoint3 khitNormal;
                 if (bhkUtilFunctions_GetMaterialIsStairs(uiMat))
                 {
-                    BSPathingLocation loc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(ptargetActor);
-                    BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_3, loc, khitNormal);
+                    BSPathingLocation loc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ptargetActor);
+                    BSPathing_GetNavmeshNormalForLocation(BSTSingletonSDMBase_pinstanceS_Pathing, loc, khitNormal);
                     BSPathingLocation_dtor(&loc);
                 }
                 else
@@ -398,7 +398,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
                 NEW_REFR_DATA refData(kloc, krotation, pAshPile, pCell, pWorld);
 
                 NiPointer<TESObjectREFR> spashpile((NoInitTag()));
-                ResolveRef(BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData), spashpile);
+                ResolveRef(BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData), spashpile);
 
                 TESObjectREFR_SetDroppedRef(spashpile, !bHit);
                 spashpile->iFormFlags |= 0x8000000;

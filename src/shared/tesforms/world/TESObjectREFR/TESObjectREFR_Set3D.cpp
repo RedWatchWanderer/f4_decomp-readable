@@ -349,8 +349,8 @@ public:
 // IAnimationGraphManagerHolder::ClearAnimationGraphManager (protected in the PDB)
 extern void IAnimationGraphManagerHolder_ClearAnimationGraphManager(AnimationGraphHolder* self);
 // DeferredDeleter::Add for the graph manager and for the 3D (the PDB names both after the NiPointer<NiAVObject> form)
-extern void DeferredDeleter_Add_DeferredDeleter(const BSTSmartPointer<BSAnimationGraphManager>& aspManager);
-extern void DeferredDeleter_Add_NiPointer_NiAVObject(const NiPointer<NiAVObject>& aspActor3D);
+extern void DeferredDeleter_Add_BSAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager>& aspManager);
+extern void DeferredDeleter_Add_NiAVObject(const NiPointer<NiAVObject>& aspActor3D);
 class RefrInteraction {
 public:
     static void Desync(const TESObjectREFR& arRef, bool aDeleting);
@@ -364,11 +364,11 @@ public:
 
 extern __declspec(thread) TESObjectREFR* TESObjectREFR_pBackgroundLoadingRef;  // the reference whose 3D this thread is setting
 extern __declspec(thread) NiAVObject* TESObjectREFR_pBackgroundLoading3D;     // and that 3D
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern ShadowSceneNode* BSShaderManager_St;
 extern TES* tes_2;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern Actor* pPlayer_2;   // the player
 extern BSFixedString FixedStrings_strGraphDeleting;
 
@@ -452,12 +452,12 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
     if (!apObject)
         eModelState = 0;
     if (Loaded3D() == apObject) {
-        if (!apObject && BSTSingletonSDMBase_pinstanceS_14 && eOldModelState)
-            BSTSingletonSDMBase_pinstanceS_14->CancelReference(this);
+        if (!apObject && BSTSingletonSDMBase_pinstanceS_ModelLoader && eOldModelState)
+            BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
         return;
     }
     if (Loaded3D() && (!Loaded3D()->m_pkParent || (!apObject && eOldModelState == 1)) && eOldModelState != 2)
-        BSTSingletonSDMBase_pinstanceS_14->CancelReference(this);
+        BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
 
     if (pLoadedData && pLoadedData->m_spData3D && !apObject) {
         // the listing tests the cast and then works on this itself
@@ -533,11 +533,11 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
             if (sp3D->QFlag(49))
                 RemoveSounds(sp3D->IsNode());
             if (!QFormFlag(5)) {
-                if (!pSaveLoadGame_2->QSaving())
+                if (!pSaveLoadGame->QSaving())
                     GeneratePhysicsSaveExtra();
-                if (pSaveLoadGame_2->GetChange(this, 0x10000000)) {
+                if (pSaveLoadGame->GetChange(this, 0x10000000)) {
                     bool bSaved = false;
-                    if (!pSaveLoadGame_2->QSaving() && ShouldSaveAnimationOnUnloading()) {
+                    if (!pSaveLoadGame->QSaving() && ShouldSaveAnimationOnUnloading()) {
                         BGSLoadGameSubBuffer savedAnimation;
                         savedAnimation.SaveAnimation(this);
                         if (savedAnimation.Buffer.pBuffer) {
@@ -549,9 +549,9 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
                         RemoveChange(0x10000000);
                 }
             } else {
-                if (pSaveLoadGame_2->GetChange(this, 0x10000000))
+                if (pSaveLoadGame->GetChange(this, 0x10000000))
                     RemoveChange(0x10000000);
-                if (pSaveLoadGame_2->GetChange(this, 4))
+                if (pSaveLoadGame->GetChange(this, 4))
                     RemoveChange(4);
             }
             RefrInteraction::Desync(*this, false);
@@ -574,7 +574,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
                 }
                 IAnimationGraphManagerHolder_ClearAnimationGraphManager(&AnimGraphHolder);
                 if (spgraphManager)
-                    DeferredDeleter_Add_DeferredDeleter(spgraphManager);
+                    DeferredDeleter_Add_BSAnimationGraphManager(spgraphManager);
             }
             SetBiped(BSTSmartPointer<BipedAnim>());
             BSXFlags* pXFlags = BSXFlags::Find(reinterpret_cast<NiObjectNET*>(sp3D->IsNode()));
@@ -602,7 +602,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
             if (pActor->pCurrentProcess)
                 pActor->pCurrentProcess->SetLightingShaderProperty(0);
             RemoveAddonNodes(sp3D->IsNode());
-            DeferredDeleter_Add_NiPointer_NiAVObject(sp3D);
+            DeferredDeleter_Add_NiAVObject(sp3D);
         }
         if (QInGameFormFlag(2))
             DetachAllChildRef3D();
@@ -616,12 +616,12 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
                 if (!bKeepClone)
                     data.pObjectReference->UnClone3D(this);
             } else {
-                BSTSingletonSDMBase_pinstanceS_14->CancelReference(this);
+                BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
             }
         }
     } else if (!apObject) {
         Set3DSimple(0, abQueue3DTasks);
-        BSTSingletonSDMBase_pinstanceS_14->CancelReference(this);
+        BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
     } else {
         translation = data.Location;
         GetOrientation(rotation);

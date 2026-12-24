@@ -4,6 +4,10 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include "hkPlanarPrelude.h"
 
 // @f4 0x141721220
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -218,7 +222,7 @@ void BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(int64_t 
 }   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float
 
 // @f4 0x141721780
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_u_int_bool {
+namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_bool {
 // src: PC_PDB_2019 0x141721780
 
 // One cached animation graph variable and its current value.
@@ -249,10 +253,10 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int index, bool& o
     }
     return false;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_u_int_bool
+}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_bool
 
 // @f4 0x1417217b0
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_u_int_int {
+namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_int {
 struct hkbVariableValue
 {
     int m_value;
@@ -288,10 +292,10 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(unsigned int aGraphVarId, f
     }
     return false;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_u_int_int
+}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_int
 
 // @f4 0x1417217d0
-namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_u_int_float {
+namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_float {
 struct BSAnimationGraphVariableCache;
 
 struct BSAnimationGraphVariableCache
@@ -315,7 +319,7 @@ bool BSAnimationGraphVariableCache::GetGraphVariable(uint32_t graphVarId, uint32
     }
     return false;
 }
-}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_u_int_float
+}   // namespace ns_BSAnimationGraphVariableCache_GetGraphVariable_uint_float
 
 // @f4 0x1417217f0
 namespace ns_GetVariableSlotFromGraph {
@@ -339,23 +343,23 @@ void* GetVariableSlotFromGraph(void* target, void* object)
 }   // namespace ns_GetVariableSlotFromGraph
 
 // @f4 0x141721850
-namespace ns_lambda_2f5b28fd_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BSAnimationGraphVariableCache_lambda_2f5b28fd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2f5b28fd_operator_call(const uint32_t& key, void* const& item)
+bool BSAnimationGraphVariableCache_lambda_2f5b28fd_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_2f5b28fd_operator_call
+}   // namespace ns_BSAnimationGraphVariableCache_lambda_2f5b28fd_operator_call
 
 // @f4 0x1417218e0
-namespace ns_lambda_4fdb9952_operator_call {
+namespace ns_BSAnimationGraphVariableCache_lambda_4fdb9952_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -363,26 +367,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4fdb9952_operator_call(void* context, ManagedObject* const& object)
+bool BSAnimationGraphVariableCache_lambda_4fdb9952_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4fdb9952_operator_call
+}   // namespace ns_BSAnimationGraphVariableCache_lambda_4fdb9952_operator_call
 
 // @f4 0x141721930
-namespace ns_lambda_4fdb9952_helper_func_cdecl {
+namespace ns_BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
@@ -392,33 +396,33 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 // <lambda_4fdb9952d3dc7bf7dbe0d94d1ae437a8>::<helper_func_cdecl> in the 2019 PC symbols; placeholder name kept (unspellable name (lambda/anonymous/operator): <lambda_4fdb9952d3dc7bf7dbe0d94d1ae437a8>::<helper_func_cdecl>)
-bool lambda_4fdb9952_helper_func_cdecl(ManagedObject* const& object)
+bool BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4fdb9952_helper_func_cdecl
+}   // namespace ns_BSAnimationGraphVariableCache_lambda_4fdb9952_helper_func_cdecl
 
 // @f4 0x141721990
-namespace ns_BSTArray_Add_BSFixedString_hkbVariableValue {
+namespace ns_BSTArray_Add_AnimVariableCacheInfo {
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t);
-uint8_t BSFixedString_ctor_BSFixedString(uint8_t *, uint8_t *);
+uint8_t BSFixedString_ctor_2(uint8_t *, uint8_t *);
 
-uint32_t BSTArray_Add_BSFixedString_hkbVariableValue(uint8_t *self,uint8_t *a1, uint8_t *a2)
+uint32_t BSTArray_Add_AnimVariableCacheInfo(uint8_t *self,uint8_t *a1, uint8_t *a2)
 {
     uint32_t v1;
     uint8_t *this_00;
@@ -429,22 +433,22 @@ uint32_t BSTArray_Add_BSFixedString_hkbVariableValue(uint8_t *self,uint8_t *a1, 
     v1 = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s18.f0, *(uint32_t *)(self + 8),0x10);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
     if ((v1 != 0xffffffff) && (this_00 = (uint8_t *)((uint64_t)v1 * 0x10 + *(int64_t *)self), this_00 != (uint8_t *)0x0)) {
-        BSFixedString_ctor_BSFixedString(this_00,a1);
+        BSFixedString_ctor_2(this_00,a1);
         *(uint8_t **)(this_00 + 8) = a2;
     }
     return v1;
 }
-}   // namespace ns_BSTArray_Add_BSFixedString_hkbVariableValue
+}   // namespace ns_BSTArray_Add_AnimVariableCacheInfo
 
 // @f4 0x141721a30
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFixedString_hkbVariableValue {
+namespace ns_BSTArray_ConstructItems_AnimVariableCacheInfo {
 struct Object
 {
     void* data;
     void* unk08;
 };
 
-void BSFixedString_ctor_BSFixedString(void* destination, const Object* source);
+void BSFixedString_ctor_2(void* destination, const Object* source);
 
 struct Slot
 {
@@ -457,23 +461,23 @@ struct Owner
     Slot* slots;
 };
 
-void BSTArray_ConstructItems_u_int_u_int_BSFixedString_hkbVariableValue(Owner* owner, uint32_t index, uint32_t count, const Object* source, void* value)
+void BSTArray_ConstructItems_AnimVariableCacheInfo(Owner* owner, uint32_t index, uint32_t count, const Object* source, void* value)
 {
     Slot* slot = &owner->slots[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (slot != 0)
         {
-            BSFixedString_ctor_BSFixedString(slot, source);
+            BSFixedString_ctor_2(slot, source);
             slot->unk08 = value;
         }
         ++slot;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSFixedString_hkbVariableValue
+}   // namespace ns_BSTArray_ConstructItems_AnimVariableCacheInfo
 
 // @f4 0x141721aa0
-namespace ns_Find_BSAnimationGraphVariableCache {
+namespace ns_Find_AnimVariableCacheInfo {
 struct hkbVariableValue;
 
 struct AnimVariableCacheInfo {
@@ -488,7 +492,7 @@ struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-unsigned int Find_BSAnimationGraphVariableCache(
+unsigned int Find_AnimVariableCacheInfo(
     const BSTArray<AnimVariableCacheInfo, BSTArrayHeapAllocator>& arArray,
     const char* const& arValue,
     unsigned int aiStartIndex,
@@ -505,7 +509,7 @@ unsigned int Find_BSAnimationGraphVariableCache(
     }
     return found;
 }
-}   // namespace ns_Find_BSAnimationGraphVariableCache
+}   // namespace ns_Find_AnimVariableCacheInfo
 
 // @f4 0x1417220e0
 namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_ctor {
@@ -576,11 +580,11 @@ struct Object
     void* m8; // +0x8
 };
 
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+void BSFixedString_ctor_2(void*, void*, void*);
 
 void* AnimVariableCacheInfo_ctor(Object* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     apArg1->m8 = apArg3;
     return apArg1;
 }
@@ -987,3 +991,75 @@ bool BSTArray<hkbVariableValue*, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewS
     return CommitSize(aiNewSize, success);
 }
 }   // namespace ns_BSTArray_hkbVariableValue_BSTArrayHeapAllocator_SetSize
+
+// @f4 0x142ae1320
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache {
+extern unsigned char EmptyIdentifierSC_BSAnimationGraphVariableCache[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSAnimationGraphVariableCache, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphVariableCache
+
+// @f4 0x142ae1330
+namespace ns_init_bUseVariableCacheS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bUseVariableCacheS;   // INISetting "bUseVariableCache:Animation"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bUseVariableCacheS();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bUseVariableCache:Animation": registers it with the INISettingCollection.
+// src: STRING "bUseVariableCache:Animation" (the key of the setting at bUseVariableCacheS)
+void InitINISetting_bUseVariableCache_Animation()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bUseVariableCacheS);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bUseVariableCacheS);
+}
+}   // namespace ns_init_bUseVariableCacheS
+
+// @f4 0x142bfc9e0
+namespace ns_atexit_bUseVariableCacheS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bUseVariableCacheS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bUseVariableCache:Animation" (the key of the setting at bUseVariableCacheS)
+void DestroyINISetting_bUseVariableCache_Animation()
+{
+	bUseVariableCacheS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseVariableCacheS));
+	Setting_dtor(&bUseVariableCacheS);
+}
+}   // namespace ns_atexit_bUseVariableCacheS

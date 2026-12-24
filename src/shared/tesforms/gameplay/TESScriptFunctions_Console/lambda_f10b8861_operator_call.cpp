@@ -194,7 +194,7 @@ class ConsoleLog {
 public:
   void PrintLine(const char *apFormat, ...);
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The closure stores a reference to the counter. Its call operator returns a full integer.
 struct QuestTargetPrinter {
@@ -228,7 +228,7 @@ int QuestTargetPrinter::operator()(TESQuestTarget::REF_DATA *apData) const {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&cDoorName, apData->_TeleportPath.Doors.size || apData->_TeleportPath.Spaces.size
                               ? "Same cell/exterior" : "UNREACHABLE", 0);
   }
-  BSTSingletonSDMBase_pinstanceS_54->PrintLine("Target %d:  Reference: %s, load door: %s", index,
+  BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Target %d:  Reference: %s, load door: %s", index,
                             cRefName.c_str(), cDoorName.c_str());
   ++index;
   return 1;

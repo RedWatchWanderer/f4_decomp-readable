@@ -66,13 +66,13 @@ namespace BSScript
 // The engine's set of unsigned __int64 on a scatter table (BSTSet<unsigned __int64, BSTScatterTableDefaultHashPolicy>
 // in the game, not in the shared headers yet). An entry is the key, then the next entry of its chain; the last entry of
 // a chain points at the sentinel, one past the end of the table. Only what this unit reads is named.
-struct ScatterEntry_140076460
+struct ScatterEntry
 {
     // A set keeps the key only: the value that goes with it is dropped
-    ScatterEntry_140076460(ScatterEntry_140076460* apNext, const unsigned __int64& arKey, const unsigned __int64&) : key(arKey), next(apNext) {}
+    ScatterEntry(ScatterEntry* apNext, const unsigned __int64& arKey, const unsigned __int64&) : key(arKey), next(apNext) {}
 
     unsigned __int64 key;
-    ScatterEntry_140076460* next;
+    ScatterEntry* next;
 };
 
 // The kernel's SetAt hands the value an entry held back to this functor; a set has none to hand back
@@ -81,25 +81,25 @@ struct ScatterTableNoOpPreviousValueFunctor
     void operator()(const unsigned __int64&) {}
 };
 
-struct ScatterTableBase_140077260
+struct ScatterTableBase
 {
-    static void ConstructEntry(ScatterEntry_140076460* apEntry, ScatterEntry_140076460* apNext, const unsigned __int64& arKey,
+    static void ConstructEntry(ScatterEntry* apEntry, ScatterEntry* apNext, const unsigned __int64& arKey,
         const unsigned __int64& arValue)
     {
-        new (apEntry) ScatterEntry_140076460(apNext, arKey, arValue);
+        new (apEntry) ScatterEntry(apNext, arKey, arValue);
     }
 
     // The first entry of the table's circular free list, or null when the table is full
-    static ScatterEntry_140076460* GetNewEntry(ScatterEntry_140076460* apEntries, unsigned int& aruiFreeCount,
+    static ScatterEntry* GetNewEntry(ScatterEntry* apEntries, unsigned int& aruiFreeCount,
         unsigned int& aruiFreeCursor, unsigned int auiCapacity)
     {
-        ScatterEntry_140076460* pFree = 0;
+        ScatterEntry* pFree = 0;
         if (aruiFreeCount)
         {
             do
             {
                 aruiFreeCursor = (aruiFreeCursor - 1) & (auiCapacity - 1);
-                ScatterEntry_140076460* pCandidate = &apEntries[aruiFreeCursor];
+                ScatterEntry* pCandidate = &apEntries[aruiFreeCursor];
                 if (!pCandidate->next)
                     pFree = pCandidate;
             } while (!pFree);
@@ -112,13 +112,13 @@ struct ScatterTableBase_140077260
     // entries[hash & (uiCapacity - 1)], taking an entry from the free list when the chain holds another key; false when
     // the table is full (the caller rehashes and tries again). The body is the game's, written out: its caller relies on
     // seeing that the key is only read.
-    bool BSTScatterTableKernel_SetAt_IngredientItem(ScatterEntry_140076460* apEntries, unsigned int auiHash, const unsigned __int64& arKey,
+    bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey,
         const unsigned __int64& arValue, ScatterTableNoOpPreviousValueFunctor& aPreviousValueFunctor)
     {
         if (!apEntries)
             return false;
 
-        ScatterEntry_140076460* pBucket = &apEntries[auiHash & (uiCapacity - 1)];
+        ScatterEntry* pBucket = &apEntries[auiHash & (uiCapacity - 1)];
         if (!pBucket->next)
         {
             ConstructEntry(pBucket, pSentinel, arKey, arValue);
@@ -126,7 +126,7 @@ struct ScatterTableBase_140077260
             return true;
         }
 
-        ScatterEntry_140076460* pEntry = pBucket;
+        ScatterEntry* pEntry = pBucket;
         do
         {
             if (pEntry->key == arKey)
@@ -138,12 +138,12 @@ struct ScatterTableBase_140077260
             pEntry = pEntry->next;
         } while (pEntry != pSentinel);
 
-        ScatterEntry_140076460* pFree = GetNewEntry(apEntries, uiFreeCount, uiFreeCursor, uiCapacity);
+        ScatterEntry* pFree = GetNewEntry(apEntries, uiFreeCount, uiFreeCursor, uiCapacity);
         if (!pFree)
             return false;
 
         const unsigned int uiHomeHash = BSCRC32::CRC(pBucket->key);
-        ScatterEntry_140076460* pHome = &apEntries[uiHomeHash & (uiCapacity - 1)];
+        ScatterEntry* pHome = &apEntries[uiHomeHash & (uiCapacity - 1)];
         if (pBucket == pHome)
         {
             ConstructEntry(pFree, pBucket->next, arKey, arValue);
@@ -151,10 +151,10 @@ struct ScatterTableBase_140077260
         }
         else
         {
-            ScatterEntry_140076460* pPrevious = pHome;
+            ScatterEntry* pPrevious = pHome;
             while (pPrevious->next != pBucket)
                 pPrevious = pPrevious->next;
-            memcpy(pFree, pBucket, sizeof(ScatterEntry_140076460));
+            memcpy(pFree, pBucket, sizeof(ScatterEntry));
             pPrevious->next = pFree;
             ConstructEntry(pBucket, pSentinel, arKey, arValue);
         }
@@ -162,34 +162,34 @@ struct ScatterTableBase_140077260
     }
 
     // BSTScatterTableBase::Rehash: doubles the table and moves the entries into it
-    void BSTScatterTableBase_Rehash_IngredientItem();
+    void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy();
 
     // The game inlines this where it is called. Q14: the keyword keeps the compiler from leaving the call
     __forceinline void Insert(const unsigned __int64& arKey)
     {
         ScatterTableNoOpPreviousValueFunctor previousValueFunctor;
         const unsigned int uiHash = BSCRC32::CRC(arKey);
-        while (!BSTScatterTableKernel_SetAt_IngredientItem(pEntries, uiHash, arKey, arKey, previousValueFunctor))
-            BSTScatterTableBase_Rehash_IngredientItem();
+        while (!BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(pEntries, uiHash, arKey, arKey, previousValueFunctor))
+            BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy();
     }
 
     unsigned int unk00;                   // +0x00
     unsigned int uiCapacity;              // +0x04: entries in the table, a power of two (0: no table yet)
     unsigned int uiFreeCount;             // +0x08
     unsigned int uiFreeCursor;            // +0x0C
-    ScatterEntry_140076460* pSentinel;    // +0x10
+    ScatterEntry* pSentinel;    // +0x10
     unsigned __int64 unk18;               // +0x18
-    ScatterEntry_140076460* pEntries;     // +0x20
+    ScatterEntry* pEntries;     // +0x20
 };
 
 // BSTSetBase: its empty hash and key/value policies, then the table. GetIsElement's body is the game's, written out.
-struct ScatterSet_140076fb0
+struct ScatterSet
 {
-    bool BSTSetBase_GetIsElement_u_int64(const unsigned __int64& arKey) const
+    bool BSTSetBase_GetIsElement_uint64(const unsigned __int64& arKey) const
     {
         const unsigned int uiHash = BSCRC32::CRC(arKey);
-        const ScatterEntry_140076460* pFound = 0;
-        ScatterEntry_140076460* pEntry = table.pEntries;
+        const ScatterEntry* pFound = 0;
+        ScatterEntry* pEntry = table.pEntries;
         if (pEntry)
         {
             pEntry = &pEntry[uiHash & (table.uiCapacity - 1)];
@@ -209,7 +209,7 @@ struct ScatterSet_140076fb0
     }
 
     unsigned __int64 unk00;                        // +0x00
-    ScatterTableBase_140077260 table;              // +0x08
+    ScatterTableBase table;              // +0x08
 };
 
 namespace GameScript
@@ -231,15 +231,15 @@ namespace GameScript
         uint8_t unk5B[5];              // +0x5B
         uint8_t kQueuedObjects[0x30];  // +0x60: BSTHashMap<unsigned __int64, BSTSmallSharedArray<QueuedObject>, BSTDefaultScatterTable>
         uint8_t kQueuedAliases[0x18];  // +0x90: BSTArray<unsigned __int64, BSTArrayHeapAllocator>
-        ScatterSet_140076fb0 kInitiallyLoadedObjects;   // +0xA8
+        ScatterSet kInitiallyLoadedObjects;   // +0xA8
     };
 }
 
 // Files the allocations made inside a scope under the unit's memory context, then restores the thread's own
 struct ScopedMemoryContext
 {
-    ScopedMemoryContext(uint32_t auiContext) : previousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previousContext; }
+    ScopedMemoryContext(uint32_t auiContext) : previousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = previousContext; }
     uint32_t previousContext;
 };
 
@@ -250,7 +250,7 @@ void GameScript::ObjectBindPolicy::AddBoundInfoImpl(unsigned __int64 auiCObjHand
     if (auiCObjHandle == handlePolicy.EmptyHandle() || handlePolicy.IsReferenceHandle(auiCObjHandle))
     {
         BSAutoLock<BSSpinLock> lock(kQueueLock);
-        if (!bInitialLoadDone && !kInitiallyLoadedObjects.BSTSetBase_GetIsElement_u_int64(auiCObjHandle))
+        if (!bInitialLoadDone && !kInitiallyLoadedObjects.BSTSetBase_GetIsElement_uint64(auiCObjHandle))
         {
             // The table may allocate: the allocation is filed under the unit's memory context
             ScopedMemoryContext memoryContext(22);

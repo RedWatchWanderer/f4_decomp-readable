@@ -44,7 +44,7 @@ struct Record {void* table;int x,y,z;float value;Record* NiSphereBV_ctor(float s
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*,int*);
-extern const Point NiPoint3_ZERO_2;
+extern const Point NiPoint3_ZERO;
 Record* NiCollisionConvert_ConvertToSphereBV_Safe(float value,const int* coordinates)
 {
     if(MemoryManager_Instance_uiinitFence!=2)
@@ -52,7 +52,7 @@ Record* NiCollisionConvert_ConvertToSphereBV_Safe(float value,const int* coordin
     void* memory=MemoryManager_Instance_cbuffer.Allocate(24,0,false);
     Record* record;
     if(memory)
-        record=static_cast<Record*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO_2);
+        record=static_cast<Record*>(memory)->NiSphereBV_ctor(1.0f,&NiPoint3_ZERO);
     else record=0;
     record->value=value;
     record->x=coordinates[0];record->y=coordinates[1];record->z=coordinates[2];
@@ -62,7 +62,7 @@ Record* NiCollisionConvert_ConvertToSphereBV_Safe(float value,const int* coordin
 
 // @f4 0x142af0740
 namespace ns_init_NiCollisionConvert_ms_kSphereABV {
-extern unsigned char NiPoint3_ZERO_2[];
+extern unsigned char NiPoint3_ZERO[];
 extern unsigned char NiCollisionConvert_ms_kSphereABV[];
 void NiSphereBV_ctor(void*, float, void*);
 void atexit_atonexit(void (*)());
@@ -70,7 +70,7 @@ void atexit_NiCollisionConvert_ms_kSphereABV();
 
 void init_NiCollisionConvert_ms_kSphereABV()
 {
-    NiSphereBV_ctor(NiCollisionConvert_ms_kSphereABV, 1.0f, NiPoint3_ZERO_2);
+    NiSphereBV_ctor(NiCollisionConvert_ms_kSphereABV, 1.0f, NiPoint3_ZERO);
     atexit_atonexit(atexit_NiCollisionConvert_ms_kSphereABV);
 }
 }   // namespace ns_init_NiCollisionConvert_ms_kSphereABV

@@ -1,10 +1,43 @@
 // Functions of Havok/behavior/behavior/modifier/timer/hkbTimerModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <intrin.h>
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-#include <intrin.h>
 #include <new>
-#include <xmmintrin.h>
+
+// @f4 0x141ef5fb0
+namespace ns_hkbTimerModifier_ctor {
+struct Object;
+
+struct Object
+{
+    void* __restrict m0;
+    uint8_t pad8[0x48];
+    unsigned char m50;
+    uint8_t pad51[0x7];
+    int m58;
+    uint8_t pad5c[0x4];
+    unsigned int m60;
+    uint8_t pad64[0x4];
+    void* m68;
+    int32_t m70;
+};
+
+extern unsigned char hkbTimerModifier_vftable[];
+void hkbNode_ctor_hkbNodeType(void*, int) throw();
+void* hkbTimerModifier_ctor(Object* apArg1)
+{
+    hkbNode_ctor_hkbNodeType(apArg1, 0x59);
+    apArg1->m50 = 1;
+    (&apArg1->m0)[0] = hkbTimerModifier_vftable;
+    (&apArg1->m58)[0] = 0;
+    apArg1->m68 = 0;
+    (&apArg1->m60)[0] = 0xffffffff;
+    apArg1->m70 = 0;
+    return apArg1;
+}
+}   // namespace ns_hkbTimerModifier_ctor
 
 // @f4 0x141ef60e0
 namespace ns_hkbTimerModifier_activate {
@@ -112,7 +145,7 @@ namespace ns_hkbTimerModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbTimerModifier_ctor_hkbTimerModifier(uint64_t, uint64_t);
+extern void hkbTimerModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbTimerModifier_cloneNode(uint64_t argument1)
 {
@@ -123,7 +156,7 @@ void hkbTimerModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbTimerModifier_ctor_hkbTimerModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbTimerModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbTimerModifier_cloneNode

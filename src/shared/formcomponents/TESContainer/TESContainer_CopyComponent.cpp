@@ -26,28 +26,28 @@ inline void* operator new(size_t size, void* heap)
     return MemoryManager_Allocate(heap, size, 0, false);
 }
 
-struct Output_14014e590 {
+struct LocalOutput {
     uint64_t unk00;
     void** items;
     uint32_t count;
 };
 
-struct Source_14014e590 {
+struct LocalSource {
     uint64_t unk00;
     void** sourceItems;
     uint32_t count;
 };
 
-struct Item_14014e590 {
+struct LocalItem {
     uint32_t flags;
     uint32_t unk04;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-void TESContainer_CopyComponent(Output_14014e590* output, void* source)
+void TESContainer_CopyComponent(LocalOutput* output, void* source)
 {
-    Source_14014e590* container = (Source_14014e590*)RTDynamicCast(
+    LocalSource* container = (LocalSource*)RTDynamicCast(
         source, 0, &BaseFormComponent_RTTI_Type_Descriptor, &TESContainer_RTTI_Type_Descriptor, 0);
 
     if (container == 0)
@@ -64,8 +64,8 @@ void TESContainer_CopyComponent(Output_14014e590* output, void* source)
     uint32_t destIndex = count - 1;
     for (uint32_t i = 0; i < count; ++i)
     {
-        Item_14014e590* raw = new ((void*)&MemoryManager_Instance_cbuffer) Item_14014e590;
-        Item_14014e590* item;
+        LocalItem* raw = new ((void*)&MemoryManager_Instance_cbuffer) LocalItem;
+        LocalItem* item;
         if (raw != 0)
         {
             raw->flags = 1;

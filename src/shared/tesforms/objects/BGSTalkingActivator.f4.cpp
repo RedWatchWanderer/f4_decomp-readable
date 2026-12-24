@@ -86,13 +86,13 @@ extern float AIProcess_GetGreetingTimer(AIProcess const *self);
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void * aHandle, void * spSmartPointerOut);
 extern class TESTopicInfo * BGSStoryTeller_GetRunningQuestTopicInfo(BGSStoryTeller *self, int aeType, int aeSubtype, class TESObjectREFR * apActor, class TESObjectREFR * apTarget, class TESTopic * apPrevTopic, class BGSDialogueBranch * apBranch, class BGSKeyword * apKeyword);
 extern void AIProcess_SetGreetingTimer(AIProcess* self, float greetingTimer);
-extern bool AIProcess_ProcessGreet_AIProcess_High(AIProcess *self, class Actor * apActor, int aeType, int aeSubtype, class TESObjectREFR * apTarget, class BGSDialogueBranch * apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
+extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor * apActor, int aeType, int aeSubtype, class TESObjectREFR * apTarget, class BGSDialogueBranch * apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);
 
 extern void AIProcess_SetTarget(AIProcess* self, Actor* apActor, RefHandle ahRef);
 extern PlayerCharacter* pPlayer_2;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 
 class BGSTalkingActivator {
@@ -113,10 +113,10 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spactor);
         int subtype = 0x58;
-        TESTopicInfo* playerInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 7, 0x76, pPlayer_2, apItemActivated, 0, 0, 0);
+        TESTopicInfo* playerInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 0x76, pPlayer_2, apItemActivated, 0, 0, 0);
         if (playerInfo) {
             subtype = 0x76;
-            TESTopicInfo* itemInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_19, 7, 0x76, apItemActivated, pPlayer_2, 0, 0, 0);
+            TESTopicInfo* itemInfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, 7, 0x76, apItemActivated, pPlayer_2, 0, 0, 0);
             if (itemInfo && itemInfo->pParentTopic->pOwnerQuest->priority > playerInfo->pParentTopic->pOwnerQuest->priority)
                 subtype = 0x58;
         }
@@ -124,8 +124,8 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         PlayerCharacter* player = pPlayer_2;
         AIProcess_SetTarget(process, player, apItemActivated->GetHandle());
         AIProcess_SetGreetingTimer(pPlayer_2->GetCurrentProcess(), 2.0f);
-        BSTSingletonSDMBase_pinstanceS_7->b3rdPersonCameraReady = true;
-        if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_AIProcess_High(pPlayer_2->GetCurrentProcess(), pPlayer_2, 7, subtype, apItemActivated, 0, false, false, false, false)) {
+        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady = true;
+        if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_DIALOGUE_TYPE(pPlayer_2->GetCurrentProcess(), pPlayer_2, 7, subtype, apItemActivated, 0, false, false, false, false)) {
             apItemActivated->ops->SetDialogueWithPlayer(apItemActivated, true, false, 0);
             activated = true;
         } else {
@@ -147,21 +147,21 @@ namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_ctor {
 class BGSTalkingActivator;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1403068c0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1403068c0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1403068c0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1403068c0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1403068c0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1403068c0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 
@@ -256,11 +256,11 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
 }
 
 // The global factory for BGSTalkingActivator (form type 28).
-extern ConcreteFormFactory<BGSTalkingActivator, 28> sTalkingActivatorFactory_BGSTalkingActivator;
+extern ConcreteFormFactory<BGSTalkingActivator, 28> sTalkingActivatorFactory;
 
 // Destroys the global factory at shutdown.
 void atexit_sTalkingActivatorFactory()
 {
-    sTalkingActivatorFactory_BGSTalkingActivator.ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory();
+    sTalkingActivatorFactory.ConcreteFormFactory<BGSTalkingActivator, 28>::~ConcreteFormFactory();
 }
 }   // namespace ns_atexit_sTalkingActivatorFactory

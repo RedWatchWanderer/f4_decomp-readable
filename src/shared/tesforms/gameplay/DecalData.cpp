@@ -72,13 +72,13 @@ void DecalData_Copy(uint64_t arg1, uint64_t arg2)
 namespace ns_DecalData_Load {
 class DecalData;
 class TESFile;
-bool TESFile_GetChunkData_void_u_int(TESFile* file, void* destination, uint32_t maxSize);
+bool TESFile_GetChunkData_uint(TESFile* file, void* destination, uint32_t maxSize);
 
 // src: BGSImpactData and BGSTextureSet load their DecalData from a 36-byte chunk.
 bool LoadDecalData(DecalData& decal, TESFile* file)
 {
     const uint32_t decalDataSize = 36;
-    return TESFile_GetChunkData_void_u_int(file, &decal, decalDataSize);
+    return TESFile_GetChunkData_uint(file, &decal, decalDataSize);
 }
 }   // namespace ns_DecalData_Load
 

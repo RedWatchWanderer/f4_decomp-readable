@@ -117,10 +117,10 @@ struct BShkbAutoScrapTracks
     hkbGeneratorOutput::Tracks* pTracks;  // 0x0
     bool bInWorkingMemory;                // 0x8
 };
-void SetNumData_hkbGeneratorOutput_u_int_hkaSkeleton(hkbGeneratorOutput& arOutput, unsigned int auiNumData, const hkaSkeleton& arSkeleton);  // SetNumData
+void SetNumData(hkbGeneratorOutput& arOutput, unsigned int auiNumData, const hkaSkeleton& arSkeleton);  // SetNumData
 void hkbGeneratorOutputUtils_copyGeneratorOutput(const hkbGeneratorOutput& arFrom, hkbGeneratorOutput& arTo);   // hkbGeneratorOutputUtils::copyGeneratorOutput
 void hkbGeneratorOutputUtils_initOffsets(hkbGeneratorOutput::Tracks* apTracks);                          // hkbGeneratorOutputUtils::initOffsets
-void hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(hkbContext* apThis, hkbCharacter* apCharacter, hkbPhysicsInterface* apPhysics, hkbAttachmentManager* apAttachments);
+void hkbContext_ctor_hkbCharacter(hkbContext* apThis, hkbCharacter* apCharacter, hkbPhysicsInterface* apPhysics, hkbAttachmentManager* apAttachments);
 void hkbContext_dtor(hkbContext* apThis);
 void hkbRagdollDriver_postPhysics(hkbRagdollDriver* apThis, const hkbContext& arContext, float afTimestep, hkbGeneratorOutput& arOutput);  // postPhysics
 void hkString_memCpy(void* apDest, const void* apSrc, int aiBytes);  // hkString
@@ -177,7 +177,7 @@ void BShkbAnimationGraph::AfterWholePhysicsUpdate(void* apWorkingMemory, Deferre
             hkbGeneratorOutput kOutput;
             kOutput.m_tracks = kTracks.pTracks;
             kOutput.m_deleteTracks = false;
-            SetNumData_hkbGeneratorOutput_u_int_hkaSkeleton(kOutput, usNumBones, *CharacterInstance.m_setup->m_animationSkeleton);
+            SetNumData(kOutput, usNumBones, *CharacterInstance.m_setup->m_animationSkeleton);
 
             if (pLastGeneratorOutput && IsTrackOn(*pLastGeneratorOutput, TRACK_POSE))
             {
@@ -195,7 +195,7 @@ void BShkbAnimationGraph::AfterWholePhysicsUpdate(void* apWorkingMemory, Deferre
             }
 
             hkbContext kContext;
-            hkbContext_ctor_hkbCharacter_hkbPhysicsInterface_hkbAttachmentManager(&kContext, &CharacterInstance, pPhysicsWorld->spBehaviorInterface, 0);
+            hkbContext_ctor_hkbCharacter(&kContext, &CharacterInstance, pPhysicsWorld->spBehaviorInterface, 0);
             AccessTrackTransform(kOutput, TRACK_WORLD_FROM_MODEL).m_scale = AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_WORLD_FROM_MODEL).m_scale;
             hkbRagdollDriver_postPhysics(CharacterInstance.m_ragdollDriver, kContext, bhkWorld_fPhysicsUpdateRemainderS, kOutput);
             hkString_memCpy(&AccessTrackTransform(*CharacterInstance.m_generatorOutput, TRACK_POSE), &AccessTrackTransform(kOutput, TRACK_POSE), usNumBones * sizeof(hkQsTransformf));

@@ -1,4 +1,5 @@
 // Functions of game/ai/movement/ActorMover in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -7,35 +8,39 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "NiPoint3.h"
+#include "BSPathingLocation.h"
+#include "Actor.h"
 #include <new>
 #include <stdlib.h>
 #include <atomic>
+#include <windows.h>
 
 // @f4 0x140f1ebd0
-namespace ns_lambda_3917b636_operator_call_ActorMover {
-struct lambda_3917b636_operator_call_ActorMover_Target;
+namespace ns_ActorMover_lambda_3917b636_operator_call {
+struct ActorMover_lambda_3917b636_operator_call_Target;
 
-struct lambda_3917b636_operator_call_ActorMover_Registry {
+struct ActorMover_lambda_3917b636_operator_call_Registry {
     uint8_t base[0x200];
     uint8_t table[1];
 };
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, lambda_3917b636_operator_call_ActorMover_Target* target, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, ActorMover_lambda_3917b636_operator_call_Target* target, uint32_t id);
 
-extern lambda_3917b636_operator_call_ActorMover_Registry* BSTSingletonSDMBase_pinstanceS_4;
+extern ActorMover_lambda_3917b636_operator_call_Registry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // Registers the target under the given id when one is supplied; always reports false.
-bool lambda_3917b636_operator_call_ActorMover(const uint32_t* id, lambda_3917b636_operator_call_ActorMover_Target** target)
+bool ActorMover_lambda_3917b636_operator_call(const uint32_t* id, ActorMover_lambda_3917b636_operator_call_Target** target)
 {
     if (*target) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, *target, *id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, *target, *id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ActorMover
+}   // namespace ns_ActorMover_lambda_3917b636_operator_call
 
 // @f4 0x140f1ec20
-namespace ns_lambda_4b841932_operator_call_ActorMover {
+namespace ns_ActorMover_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -43,26 +48,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ActorMover(void* context, ManagedObject* const& object)
+bool ActorMover_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ActorMover
+}   // namespace ns_ActorMover_lambda_4b841932_operator_call
 
 // @f4 0x140f1ec90
-namespace ns_lambda_b4f61d57_operator_call_ActorMover {
+namespace ns_ActorMover_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -75,7 +80,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_ActorMover(FlagHolder14b5* self, void* unused, void* arg)
+int ActorMover_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -86,10 +91,10 @@ int lambda_b4f61d57_operator_call_ActorMover(FlagHolder14b5* self, void* unused,
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_ActorMover
+}   // namespace ns_ActorMover_lambda_b4f61d57_operator_call
 
 // @f4 0x140f1ecf0
-namespace ns_lambda_8070c6ed_operator_call_ActorMover {
+namespace ns_ActorMover_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -108,13 +113,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_ActorMover(CheckAll* state, Unused* unused, Item* item)
+int ActorMover_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_ActorMover
+}   // namespace ns_ActorMover_lambda_8070c6ed_operator_call
 
 // @f4 0x140f1ed30
 namespace ns_ActorMover_ctor {
@@ -147,7 +152,7 @@ void ActorMover::ActorMover_dtor()
 }   // namespace ns_ActorMover_dtor
 
 // @f4 0x140f1ed70
-namespace ns_ActorMover_SetGoal_ActorMover {
+namespace ns_ActorMover_SetGoal_BSTSmartPointer {
 struct Object;
 struct Object2;
 struct Object3;
@@ -157,7 +162,7 @@ struct Object
 {
     uint8_t pad0[0x8];
     void* m8;
-    uint8_t ActorMover_SetGoal_ActorMover(void* apArg2);
+    uint8_t ActorMover_SetGoal_BSTSmartPointer(void* apArg2);
 };
 
 struct Object2
@@ -183,7 +188,7 @@ struct Object4
 extern uint8_t IMovementSetGoal_TypeString[];
 extern "C" Object2* Actor_QMovementControllerNPC(void*);
 
-uint8_t Object::ActorMover_SetGoal_ActorMover(void* apArg2)
+uint8_t Object::ActorMover_SetGoal_BSTSmartPointer(void* apArg2)
 {
     uint8_t value8 = 0;
     Object2* result = Actor_QMovementControllerNPC(this->m8);
@@ -208,10 +213,10 @@ uint8_t Object::ActorMover_SetGoal_ActorMover(void* apArg2)
     }
     return value8;
 }
-}   // namespace ns_ActorMover_SetGoal_ActorMover
+}   // namespace ns_ActorMover_SetGoal_BSTSmartPointer
 
 // @f4 0x140f1f050
-namespace ns_ActorMover_SetGoal_TESObjectREFR_float_BSPathingAvoidNodeArray {
+namespace ns_ActorMover_SetGoal_TESObjectREFR {
 struct Object;
 
 struct Object
@@ -223,9 +228,9 @@ struct Object
 };
 
 void* TESObjectREFR_GetWorldSpace(Object*);  // TESObjectREFR::GetWorldspace (src: f4decomp symbol map)
-bool ActorMover_SetGoal_ActorMover_2(void*, uint8_t*, void*, void*, float, void*);  // ActorMover::SetGoal (src: PDB 1.10.155)
+bool ActorMover_SetGoal_NiPoint3(void*, uint8_t*, void*, void*, float, void*);  // ActorMover::SetGoal (src: PDB 1.10.155)
 
-bool ActorMover_SetGoal_TESObjectREFR_float_BSPathingAvoidNodeArray(void* object, Object* object2, float amount, void* entry)
+bool ActorMover_SetGoal_TESObjectREFR(void* object, Object* object2, float amount, void* entry)
 {
     void* node;
     bool flag;
@@ -233,13 +238,13 @@ bool ActorMover_SetGoal_TESObjectREFR_float_BSPathingAvoidNodeArray(void* object
 
     node = object2->unknown0b8;
     item = TESObjectREFR_GetWorldSpace(object2);
-    flag = ActorMover_SetGoal_ActorMover_2(object, object2->unknown0d0, node, item, amount, entry);
+    flag = ActorMover_SetGoal_NiPoint3(object, object2->unknown0d0, node, item, amount, entry);
     return flag;
 }
-}   // namespace ns_ActorMover_SetGoal_TESObjectREFR_float_BSPathingAvoidNodeArray
+}   // namespace ns_ActorMover_SetGoal_TESObjectREFR
 
 // @f4 0x140f1f270
-namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR_float_float_BSPathingAvoidNodeArray {
+namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR {
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -258,15 +263,15 @@ public:
 
 struct Owner;
 
-void ActorMover_SetGoalAndAngle_ActorMover(Owner* self, const float* pos, TESObjectCELL* cell, TESWorldSpace* world,
+void ActorMover_SetGoalAndAngle_NiPoint3(Owner* self, const float* pos, TESObjectCELL* cell, TESWorldSpace* world,
                    float rot, float a, float b, void* extra);
 
-void ActorMover_SetGoalAndAngle_TESObjectREFR_float_float_BSPathingAvoidNodeArray(Owner* self, TESObjectREFR* refr, float a, float b, void* extra)
+void ActorMover_SetGoalAndAngle_TESObjectREFR(Owner* self, TESObjectREFR* refr, float a, float b, void* extra)
 {
     TESObjectCELL* cell = refr->parentCell;
-    ActorMover_SetGoalAndAngle_ActorMover(self, refr->pos, cell, refr->GetWorldspace(), refr->rotZ, a, b, extra);
+    ActorMover_SetGoalAndAngle_NiPoint3(self, refr->pos, cell, refr->GetWorldspace(), refr->rotZ, a, b, extra);
 }
-}   // namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR_float_float_BSPathingAvoidNodeArray
+}   // namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR
 
 // @f4 0x140f1f3c0
 namespace ns_ActorMover_SetRequestAndPath {
@@ -332,6 +337,271 @@ uint8_t ActorMover_SetRequestAndPath(ActorMover* mover, void* request, void* pat
 }
 }   // namespace ns_ActorMover_SetRequestAndPath
 
+// @f4 0x140f1f460
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_ActorMover_StopMoving {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+// ActorMover::StopMoving  // src: PC_PDB_2019 0x140f1f460
+
+struct Pathing; // src: PDB 1.10.155
+
+struct IMovementParameters
+{
+    void** __vftable;                   // 0x0
+    long uiRefCount;                    // 0x8
+    unsigned int uiUnknown0c;           // 0xc
+    NiPoint3 DefaultRotationSpeedMult;  // 0x10
+    float fUnknown1c;                   // 0x1c
+    float fNormalizedAcceleration;      // 0x20
+    float fNormalizedDeceleration;      // 0x24
+    float fNormalizedAngleAcceleration; // 0x28
+};
+
+struct BSPathingStart
+{
+    BSPathingLocation Location; // 0x0
+    float Tangent;              // 0x30
+};
+
+struct BSPathingGoal
+{
+    NiPoint3 TargetPoint;          // 0x0
+    float fTargetAngleTolerance;   // 0xc
+    BSPathingLocation Location;    // 0x10
+    float fZDelta;                 // 0x40
+    float fGoalRadius;             // 0x44
+    float fNormalizedSpeedAtGoal;  // 0x48
+};
+
+struct BSPathingActorAttributes
+{
+    float fRadius;                   // 0x0
+    float fHeight;                   // 0x4
+    float fFloatHeight;              // 0x8
+    void* spLockData;                // 0x10
+    unsigned int uiData;             // 0x18
+    unsigned char ucTraversalFlags;  // 0x1c
+};
+
+class BSPathingRequest
+{
+public:
+    virtual void DeletingDestructor(int aFlags); // 0x0
+    virtual unsigned int GetType();              // 0x8
+
+    long uiRefCount;                          // 0x8
+    BSPathingStart Start;                     // 0x10
+    BSPathingGoal Goal;                       // 0x48
+    unsigned char padRestrictions[0x28];      // 0x98
+    BSPathingActorAttributes ActorAttributes; // 0xc0
+    unsigned char padAvoidance[0x20];         // 0xe0
+    IMovementParameters* spDefaultParameters; // 0x100
+};
+
+struct PathingRequestStopMoving : BSPathingRequest
+{
+};
+
+// BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
+struct BSPathingRequestPtr
+{
+    BSPathingRequest* pPtr; // 0x0
+};
+
+class MovementControllerNPC
+{
+public:
+    virtual void DeletingDestructor(int aFlags) = 0;                      // 0x0
+    virtual bool RegisterInterface(const void* apName, void* apIface) = 0; // 0x8
+    virtual const void* GetInterface(const void* apName) = 0;              // 0x10
+    virtual void* GetInterface_2(const void* apName) = 0;                  // 0x18
+    virtual void UnregisterInterface(const void* apName) = 0;              // 0x20
+
+    volatile long uiRefCount; // 0x8
+};
+
+struct IMovementSetGoal
+{
+    virtual void DestroyInterface() = 0;                                     // 0x0
+    virtual bool SetGoal(const BSPathingRequestPtr* apRequest) = 0;          // 0x8
+    virtual void SetRequestRestrictions(const void* apRequest) = 0;          // 0x10
+    virtual void SetPath(const void* apSolution, const void* apRequest) = 0; // 0x18
+    virtual void ClearGoal() = 0;                                            // 0x20
+};
+
+struct IMovementQueryPathingState
+{
+    virtual void DestroyInterface() = 0;                    // 0x0
+    virtual bool GetCurrentRequest(BSPathingRequestPtr* apRequest) = 0; // 0x8
+    virtual bool GetCurrentPath(void* apPath) = 0;          // 0x10
+    virtual int DidRequestComplete(const void* apRequest) = 0; // 0x18
+    virtual int DidRequestFail(const void* apRequest) = 0;  // 0x20
+    virtual int IsRequestProcessing(const void* apRequest) = 0; // 0x28
+    virtual int IsRequestBuilding(const void* apRequest) = 0; // 0x30
+    virtual int GetCurrentPathingState() = 0;               // 0x38
+    virtual int GetRequestState(const void* apRequest) = 0; // 0x40
+    virtual bool DidPathingFail() = 0;                      // 0x48
+    virtual bool IsPathingComplete() = 0;                   // 0x50
+    virtual bool IsPathing() = 0;                           // 0x58
+};
+
+// The ActorState subobject of Actor, reached by name at its layout offset.
+struct ActorStateView
+{
+    unsigned char pad[0x128];
+    IMovementState State; // 0x128
+};
+
+class ActorMover
+{
+public:
+    virtual void Move(); // 0x0 (the class's table keeps pActor at 0x8)
+
+    Actor* pActor; // 0x8
+
+    void StopMoving(float afDecelerationMult);
+};
+
+extern "C" {
+extern unsigned char IMovementSetGoal_TypeString[]; // IMovementSetGoal::TypeString // src: PDB 1.10.155
+extern unsigned char IMovementQueryPathingState_TypeString[]; // IMovementQueryPathingState::TypeString // src: PDB 1.10.155
+extern NiPoint3 DefaultRotationSpeedMultS_ActorMover;       // DefaultRotationSpeedMultS // src: PDB 1.10.155
+extern void* MovementParameters_vftable;           // MovementParameters vftable
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;        // Pathing::pinstanceS // src: PDB 1.10.155
+
+struct MovementControllerHolder
+{
+    MovementControllerNPC* pPtr; // 0x0
+};
+
+MovementControllerHolder* Actor_QMovementControllerNPC(Actor* apActor);                 // Actor::QMovementControllerNPC // src: PDB 1.10.155
+BSPathingLocation* Pathing_MakePathingLocation_Actor(Pathing* apPathing, BSPathingLocation* apResult, Actor* apActor); // Pathing::MakePathingLocation // src: PDB 1.10.155
+PathingRequestStopMoving* PathingRequestStopMoving_ctor(PathingRequestStopMoving* apRequest); // PathingRequestStopMoving::PathingRequestStopMoving // src: PDB 1.10.155
+unsigned int PathingRequestStopMoving_GetClassType();                                             // PathingRequestStopMoving::GetClassType // src: PDB 1.10.155
+unsigned char Actor_GetTraversalFlags(Actor* apActor);                              // Actor::GetTraversalFlags // src: PDB 1.10.155
+float Actor_GetNormalizedAcceleration(Actor* apActor);                                      // Actor::GetNormalizedAcceleration // src: PDB 1.10.155
+float Actor_GetNormalizedDeceleration(Actor* apActor);                                      // Actor::GetNormalizedDeceleration // src: PDB 1.10.155
+float Actor_GetNormalizedAngleAcceleration(Actor* apActor);                                      // Actor::GetNormalizedAngleAcceleration // src: PDB 1.10.155
+bool IMovementState_RequestedMoving(IMovementState& arState);                              // IMovementState::RequestedMoving // src: PDB 1.10.155
+void BSPathingLocation_dtor(BSPathingLocation* apLocation);                        // BSPathingLocation::~BSPathingLocation // src: PDB 1.10.155
+BSPathingLocation* BSPathingLocation_operator_assign(BSPathingLocation* apDestination, const BSPathingLocation* apSource); // BSPathingLocation::operator= // src: PDB 1.10.155
+void BSPathingRequest_SetActorAvoidanceParametersNoActor(BSPathingRequest* apRequest);                          // BSPathingRequest::SetActorAvoidanceParametersNoActor // src: PDB 1.10.155
+}
+
+void ActorMover::StopMoving(float afDecelerationMult)
+{
+    MovementControllerHolder* __restrict pHolder = Actor_QMovementControllerNPC(pActor);
+    MovementControllerNPC* pController = pHolder->pPtr;
+    if (pController)
+        _InterlockedIncrement(&pController->uiRefCount);
+    MovementControllerNPC* pControllerRef = pHolder->pPtr;
+    if (pControllerRef)
+    {
+        bool bSkip;
+        IMovementQueryPathingState* pQueryState = (IMovementQueryPathingState*)pControllerRef->GetInterface_2(IMovementQueryPathingState_TypeString);
+        if (pQueryState)
+        {
+            BSPathingRequestPtr sprequest;
+            sprequest.pPtr = nullptr;
+            if (((pQueryState->GetCurrentRequest(&sprequest) && pQueryState->IsPathing())
+                 || IMovementState_RequestedMoving(((ActorStateView*)pActor)->State))
+                && (sprequest.pPtr == nullptr || sprequest.pPtr->GetType() != PathingRequestStopMoving_GetClassType()))
+                bSkip = false;
+            else
+                bSkip = true;
+            BSPathingRequest* pRelease = sprequest.pPtr;
+            if (pRelease)
+            {
+                if (_InterlockedDecrement(&pRelease->uiRefCount) == 0)
+                    pRelease->DeletingDestructor(1);
+            }
+            if (bSkip)
+                goto releaseController;
+        }
+
+        IMovementSetGoal* pGoal = (IMovementSetGoal*)pControllerRef->GetInterface_2(IMovementSetGoal_TypeString);
+        if (pGoal)
+        {
+            PathingRequestStopMoving* pRequest;
+            if (PathingRequestStopMoving* pRawRequest = (PathingRequestStopMoving*)MemoryManager::Instance().Allocate(0x140, 0, false))
+            {
+                pRequest = PathingRequestStopMoving_ctor(pRawRequest);
+                if (pRequest)
+                    _InterlockedIncrement(&pRequest->uiRefCount);
+            }
+            else
+                pRequest = nullptr;
+            pRequest->ActorAttributes.ucTraversalFlags = Actor_GetTraversalFlags(pActor);
+
+            BSPathingLocation result;
+            BSPathingLocation* pPathingLocation = Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &result, pActor);
+            unsigned char uiStartClientData = pRequest->Start.Location.uiClientData;
+            BSPathingLocation_operator_assign(&pRequest->Start.Location, pPathingLocation);
+            pRequest->Start.Location.uiClientData = uiStartClientData;
+            BSPathingLocation_dtor(&result);
+
+            unsigned char uiGoalClientData = pRequest->Goal.Location.uiClientData;
+            BSPathingLocation_operator_assign(&pRequest->Goal.Location, &pRequest->Start.Location);
+            pRequest->Goal.Location.uiClientData = uiGoalClientData;
+
+            IMovementParameters* pParameters = (IMovementParameters*)MemoryManager::Instance().Allocate(0x30, 0, false);
+            if (pParameters)
+            {
+                float fAngleAcceleration = Actor_GetNormalizedAngleAcceleration(pActor);
+                float fDeceleration = Actor_GetNormalizedDeceleration(pActor) * afDecelerationMult;
+                float fAcceleration = Actor_GetNormalizedAcceleration(pActor);
+                pParameters->uiRefCount = 0;
+                pParameters->__vftable = (void**)&MovementParameters_vftable;
+                pParameters->DefaultRotationSpeedMult = DefaultRotationSpeedMultS_ActorMover;
+                pParameters->fNormalizedAcceleration = fAcceleration;
+                pParameters->fNormalizedDeceleration = fDeceleration;
+                pParameters->fUnknown1c = 2.0f;
+                pParameters->fNormalizedAngleAcceleration = fAngleAcceleration;
+                _InterlockedIncrement(&pParameters->uiRefCount);
+                _InterlockedIncrement(&pParameters->uiRefCount);
+            }
+            else
+                pParameters = nullptr;
+
+            IMovementParameters* pOldParameters = pRequest->spDefaultParameters;
+            if (pParameters != pOldParameters)
+            {
+                if (pParameters)
+                    _InterlockedIncrement(&pParameters->uiRefCount);
+                pRequest->spDefaultParameters = pParameters;
+                if (pOldParameters && _InterlockedDecrement(&pOldParameters->uiRefCount) == 0)
+                    ((void (__fastcall*)(IMovementParameters*, int))pOldParameters->__vftable[0])(pOldParameters, 1);
+            }
+            if (pParameters && _InterlockedDecrement(&pParameters->uiRefCount) == 0)
+                ((void (__fastcall*)(IMovementParameters*, int))pParameters->__vftable[0])(pParameters, 1);
+
+            BSPathingRequest_SetActorAvoidanceParametersNoActor(pRequest);
+            BSPathingRequestPtr spGoalRequest;
+            spGoalRequest.pPtr = pRequest;
+            _InterlockedIncrement(&spGoalRequest.pPtr->uiRefCount);
+            pGoal->SetGoal(&spGoalRequest);
+            BSPathingRequest* pGoalRelease = spGoalRequest.pPtr;
+            if (pGoalRelease)
+            {
+                if (_InterlockedDecrement(&pGoalRelease->uiRefCount) == 0)
+                    pGoalRelease->DeletingDestructor(1);
+            }
+
+            if (pParameters && _InterlockedDecrement(&pParameters->uiRefCount) == 0)
+                ((void (__fastcall*)(IMovementParameters*, int))pParameters->__vftable[0])(pParameters, 1);
+            if (_InterlockedDecrement(&pRequest->uiRefCount) == 0)
+                pRequest->DeletingDestructor(1);
+        }
+
+releaseController:
+        if (_InterlockedDecrement(&pControllerRef->uiRefCount) == 0)
+            pControllerRef->DeletingDestructor(1);
+    }
+}
+}   // namespace ns_ActorMover_StopMoving
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
 // @f4 0x140f1f820
 namespace ns_ActorMover_ClearPath {
 // ActorMover_ClearPath: ActorMover::ClearPath  // src: PDB 1.10.155
@@ -394,7 +664,7 @@ void ActorMover::ClearPath()
 }   // namespace ns_ActorMover_ClearPath
 
 // @f4 0x140f1f920
-namespace ns_ActorMover_SetLookAtTarget_NiPoint3_float_float_float_float {
+namespace ns_ActorMover_SetLookAtTarget_NiPoint3_2 {
 class ActorMover;
 class NiPoint3;
 class ActorMover {
@@ -441,7 +711,7 @@ void ActorMover::SetLookAtTarget(NiPoint3 const & arPoint, float afToleranceCCW,
     }
     return;
 }
-}   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3_float_float_float_float
+}   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3_2
 
 // @f4 0x140f1fb40
 namespace ns_ActorMover_HasLookAtTarget {
@@ -1268,17 +1538,17 @@ bool ActorMover::GetCurrentSolution(BSTSmartPointer<BSPathingSolution>& arspRetP
 
 // @f4 0x140f21660
 namespace ns_ActorMover_SetFlee {
-struct LookupResult_140f21710;
-struct RefObject_140f21710;
+struct LocalLookupResult;
+struct LocalRefObject;
 
 extern "C" char IMovementSetGoal_TypeString;
 
-struct RefObject_140f21660
+struct RefObject
 {
     virtual void unk00(int flags) = 0;
-    virtual bool unk08(RefObject_140f21660** arg) = 0;
+    virtual bool unk08(RefObject** arg) = 0;
     virtual void unk10() = 0;
-    virtual RefObject_140f21660* unk18(void* arg) = 0;
+    virtual RefObject* unk18(void* arg) = 0;
 
     long refCount;
 };
@@ -1289,35 +1559,35 @@ struct SearchContext
     void* resolver;
 };
 
-struct LookupResult_140f21660
+struct LookupResult
 {
-    RefObject_140f21660* current;
+    RefObject* current;
 };
 
-static inline void ReleaseRef(RefObject_140f21660* object)
+static inline void ReleaseRef(RefObject* object)
 {
     if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
         object->unk00(1);
 }
-LookupResult_140f21710* Actor_QMovementControllerNPC(void*, RefObject_140f21710**);
+LocalLookupResult* Actor_QMovementControllerNPC(void*, LocalRefObject**);
 
-bool ActorMover_SetFlee(SearchContext* context, RefObject_140f21660** source)
+bool ActorMover_SetFlee(SearchContext* context, RefObject** source)
 {
-    RefObject_140f21660* held = *source;
+    RefObject* held = *source;
     if (held != 0)
         _InterlockedIncrement(&held->refCount);
 
     bool found = false;
 
-    LookupResult_140f21660* result = reinterpret_cast<LookupResult_140f21660*>(Actor_QMovementControllerNPC(context->resolver, reinterpret_cast<RefObject_140f21710**>(source)));
-    RefObject_140f21660* current = result->current;
+    LookupResult* result = reinterpret_cast<LookupResult*>(Actor_QMovementControllerNPC(context->resolver, reinterpret_cast<LocalRefObject**>(source)));
+    RefObject* current = result->current;
 
     if (result->current != 0)
         _InterlockedIncrement(&current->refCount);
 
     if (current != 0)
     {
-        RefObject_140f21660* other = current->unk18(&IMovementSetGoal_TypeString);
+        RefObject* other = current->unk18(&IMovementSetGoal_TypeString);
         if (other != 0)
             found = other->unk08(&held);
 
@@ -1334,12 +1604,12 @@ bool ActorMover_SetFlee(SearchContext* context, RefObject_140f21660** source)
 namespace ns_ActorMover_SetHide {
 extern "C" char IMovementSetGoal_TypeString;
 
-struct RefObject_140f21710
+struct LocalRefObject
 {
     virtual void unk00(int flags) = 0;
-    virtual bool unk08(RefObject_140f21710** arg) = 0;
+    virtual bool unk08(LocalRefObject** arg) = 0;
     virtual void unk10() = 0;
-    virtual RefObject_140f21710* unk18(void* arg) = 0;
+    virtual LocalRefObject* unk18(void* arg) = 0;
 
     long refCount;
 };
@@ -1350,36 +1620,36 @@ struct SearchContext
     void* resolver;
 };
 
-struct LookupResult_140f21710
+struct LocalLookupResult
 {
-    RefObject_140f21710* current;
+    LocalRefObject* current;
 };
 
-static inline void ReleaseRef(RefObject_140f21710* object)
+static inline void ReleaseRef(LocalRefObject* object)
 {
     if (object != 0 && _InterlockedDecrement(&object->refCount) == 0)
         object->unk00(1);
 }
 
-LookupResult_140f21710* Actor_QMovementControllerNPC(void* resolver, RefObject_140f21710** source);
+LocalLookupResult* Actor_QMovementControllerNPC(void* resolver, LocalRefObject** source);
 
-bool ActorMover_SetHide(SearchContext* context, RefObject_140f21710** source)
+bool ActorMover_SetHide(SearchContext* context, LocalRefObject** source)
 {
-    RefObject_140f21710* held = *source;
+    LocalRefObject* held = *source;
     if (held != 0)
         _InterlockedIncrement(&held->refCount);
 
     bool found = false;
 
-    LookupResult_140f21710* result = Actor_QMovementControllerNPC(context->resolver, source);
-    RefObject_140f21710* current = result->current;
+    LocalLookupResult* result = Actor_QMovementControllerNPC(context->resolver, source);
+    LocalRefObject* current = result->current;
 
     if (result->current != 0)
         _InterlockedIncrement(&current->refCount);
 
     if (current != 0)
     {
-        RefObject_140f21710* other = current->unk18(&IMovementSetGoal_TypeString);
+        LocalRefObject* other = current->unk18(&IMovementSetGoal_TypeString);
         if (other != 0)
             found = other->unk08(&held);
 
@@ -1511,7 +1781,7 @@ bool ActorMover::SetSafeStraightLine(const BSTSmartPointer<PathingRequestSafeStr
 }   // namespace ns_ActorMover_SetSafeStraightLine
 
 // @f4 0x140f21920
-namespace ns_ActorMover_BuildRequest_ActorMover {
+namespace ns_ActorMover_BuildRequest_NiPoint3 {
 struct Localm38;
 
 struct Localm38
@@ -1519,45 +1789,45 @@ struct Localm38
 	char pad00[0x30];
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_3;
-void Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(unsigned __int64, void*, unsigned __int64, unsigned __int64, unsigned __int64);
-void ActorMover_BuildRequest_ActorMover_2(unsigned __int64, unsigned __int64, void*, float, unsigned __int64, unsigned char);
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
+void Pathing_MakePathingLocation_TESWorldSpace(unsigned __int64, void*, unsigned __int64, unsigned __int64, unsigned __int64);
+void ActorMover_BuildRequest_BSPathingLocation(unsigned __int64, unsigned __int64, void*, float, unsigned __int64, unsigned char);
 void BSPathingLocation_dtor(void*);
 
-void ActorMover_BuildRequest_ActorMover(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, float afArg5, unsigned __int64 auiArg6)
+void ActorMover_BuildRequest_NiPoint3(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, float afArg5, unsigned __int64 auiArg6)
 {
 	Localm38 kLocalm38;
-	Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_3, &kLocalm38, auiArg2, auiArg3, auiArg4);
-	ActorMover_BuildRequest_ActorMover_2(auiArg0, auiArg1, &kLocalm38, afArg5, auiArg6, 0);
+	Pathing_MakePathingLocation_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, &kLocalm38, auiArg2, auiArg3, auiArg4);
+	ActorMover_BuildRequest_BSPathingLocation(auiArg0, auiArg1, &kLocalm38, afArg5, auiArg6, 0);
 	BSPathingLocation_dtor(&kLocalm38);
 }
-}   // namespace ns_ActorMover_BuildRequest_ActorMover
+}   // namespace ns_ActorMover_BuildRequest_NiPoint3
 
 // @f4 0x140f22c70
-namespace ns_lambda_f44117b8_operator_call {
+namespace ns_ActorMover_lambda_f44117b8_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void *object);
 
-int lambda_f44117b8_operator_call(void *object) {
+int ActorMover_lambda_f44117b8_operator_call(void *object) {
   BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*reinterpret_cast<void **>(object));
   return 1;
 }
-}   // namespace ns_lambda_f44117b8_operator_call
+}   // namespace ns_ActorMover_lambda_f44117b8_operator_call
 
 // @f4 0x140f22ca0
-namespace ns_lambda_406d4f93_operator_call {
+namespace ns_ActorMover_lambda_406d4f93_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_406d4f93_operator_call(Target** slot)
+int ActorMover_lambda_406d4f93_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_406d4f93_operator_call
+}   // namespace ns_ActorMover_lambda_406d4f93_operator_call
 
 // @f4 0x140f22cd0
-namespace ns_lambda_d42345d7_operator_call {
+namespace ns_ActorMover_lambda_d42345d7_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1568,79 +1838,79 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_d42345d7_operator_call(HandleOwner* owner, void** handle)
+bool ActorMover_lambda_d42345d7_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_d42345d7_operator_call
+}   // namespace ns_ActorMover_lambda_d42345d7_operator_call
 
 // @f4 0x140f22d50
-namespace ns_lambda_88cab728_operator_call {
+namespace ns_ActorMover_lambda_88cab728_operator_call {
 struct Manager {
     char pad000[0x200];
     char handles[8];  // 200
 };
-extern Manager* BSTSingletonSDMBase_pinstanceS;
+extern Manager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Register (id, object) in the manager's handle table.
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* handles, void* object, uint32_t id);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* handles, void* object, uint32_t id);
 
 // Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
-struct Visitor140f22d50 {
+struct LocalVisitor {
     uint32_t id;
 
-    bool lambda_88cab728_operator_call(void* const* object);
+    bool ActorMover_lambda_88cab728_operator_call(void* const* object);
 };
 
-bool Visitor140f22d50::lambda_88cab728_operator_call(void* const* object)
+bool LocalVisitor::ActorMover_lambda_88cab728_operator_call(void* const* object)
 {
     if (*object != NULL)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->handles, *object, id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->handles, *object, id);
     }
     return false;
 }
-}   // namespace ns_lambda_88cab728_operator_call
+}   // namespace ns_ActorMover_lambda_88cab728_operator_call
 
 // @f4 0x140f22de0
-namespace ns_lambda_24e49ca5_operator_call {
+namespace ns_ActorMover_lambda_24e49ca5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_24e49ca5_operator_call(void*, void** handle)
+bool ActorMover_lambda_24e49ca5_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_24e49ca5_operator_call
+}   // namespace ns_ActorMover_lambda_24e49ca5_operator_call
 
 // @f4 0x140f22e00
-namespace ns_lambda_24e49ca5_helper_func_cdecl {
+namespace ns_ActorMover_lambda_24e49ca5_helper_func_cdecl {
 // Callee declarations
 extern void __fastcall BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* a1, void* a2);
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // Lambda helper: forces the handle through the global singleton, always succeeds // src: PDB 1.10.155
-char __cdecl lambda_24e49ca5_helper_func_cdecl(void* aHandle) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, aHandle);
+char __cdecl ActorMover_lambda_24e49ca5_helper_func_cdecl(void* aHandle) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return 1;
 }
-}   // namespace ns_lambda_24e49ca5_helper_func_cdecl
+}   // namespace ns_ActorMover_lambda_24e49ca5_helper_func_cdecl
 
 // @f4 0x140f22e50
-namespace ns_lambda_d7ad0377_operator_call {
+namespace ns_ActorMover_lambda_d7ad0377_operator_call {
 // Singleton holding the animation entry database; the entry database base is at +0x100.
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 // Ctrl is a volatile atomic word in the resource entry.
 struct AnimationDBCtrl
@@ -1655,27 +1925,27 @@ struct AnimationDBEntry
 };
 
 // BSResource::EntryDBBase<BShkbHkxDB::DBTraits>::ForceLoadEntry // src: PDB 1.10.155
-extern void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void *aDBBase, AnimationDBEntry *aEntry);
+extern void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *aDBBase, AnimationDBEntry *aEntry);
 
 // <lambda_d7ad0377756a91a7a8c24900977bf5a2>::operator() // src: PDB 1.10.155
-bool lambda_d7ad0377_operator_call(void *aHandle, AnimationDBEntry **aEntries)
+bool ActorMover_lambda_d7ad0377_operator_call(void *aHandle, AnimationDBEntry **aEntries)
 {
 	AnimationDBEntry *entry = *aEntries;
-	unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS;
+	unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 	unsigned int state = entry->Ctrl.Value & 0x70000000u;
 	state += 0xF0000000u;
 	if ((state & 0xEFFFFFFFu) == 0)
 	{
-		BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation((void *)(instance + 0x100), entry);
+		BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB((void *)(instance + 0x100), entry);
 		(void)entry->Ctrl.Value;
 	}
 	return true;
 }
-}   // namespace ns_lambda_d7ad0377_operator_call
+}   // namespace ns_ActorMover_lambda_d7ad0377_operator_call
 
 // @f4 0x140f22ea0
-namespace ns_lambda_d7ad0377_helper_func_cdecl {
+namespace ns_ActorMover_lambda_d7ad0377_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1683,30 +1953,30 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d7ad0377_helper_func_cdecl(ManagedObject* const& object)
+bool ActorMover_lambda_d7ad0377_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d7ad0377_helper_func_cdecl
+}   // namespace ns_ActorMover_lambda_d7ad0377_helper_func_cdecl
 
 // @f4 0x140f22f40
-namespace ns_lambda_a9ee9c3b_operator_call {
+namespace ns_ActorMover_lambda_a9ee9c3b_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void* const* entry)
+int ActorMover_lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -1716,22 +1986,22 @@ int lambda_a9ee9c3b_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_a9ee9c3b_operator_call
+}   // namespace ns_ActorMover_lambda_a9ee9c3b_operator_call
 
 // @f4 0x140f22f80
-namespace ns_lambda_c46ea825_operator_call {
+namespace ns_ActorMover_lambda_c46ea825_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_c46ea825_operator_call(void* apArg1)
+int ActorMover_lambda_c46ea825_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_c46ea825_operator_call
+}   // namespace ns_ActorMover_lambda_c46ea825_operator_call
 
 // @f4 0x140f22fc0
-namespace ns_lambda_d5ae8381_operator_call {
+namespace ns_ActorMover_lambda_d5ae8381_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1761,21 +2031,21 @@ struct Functor
     }
 };
 
-uint32_t lambda_d5ae8381_operator_call(Functor* self, Form** form)
+uint32_t ActorMover_lambda_d5ae8381_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_d5ae8381_operator_call
+}   // namespace ns_ActorMover_lambda_d5ae8381_operator_call
 
 // @f4 0x140f23070
-namespace ns_BSTSmartPointer_operator_assign_ActorMover {
+namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_ActorMover(RefCounted** apThis, RefCounted* const* apOther)
+RefCounted** BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly(RefCounted** apThis, RefCounted* const* apOther)
 {
 	RefCounted* pNew = *apOther;
 	RefCounted* pOld = *apThis;
@@ -1786,13 +2056,13 @@ RefCounted** BSTSmartPointer_operator_assign_ActorMover(RefCounted** apThis, Ref
 		pOld->Dtor(1);
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_ActorMover
+}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest_PathingRequestFly
 
 // @f4 0x140f230b0
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_IMovementParameters_bool {
+namespace ns_BSTScatterTableBase_KillTable_IMovementParameters {
 typedef void (*VisitFn)(void* key, void* val);
 
-void BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_IMovementParameters_bool(void* self, VisitFn fn, bool resetCount)
+void BSTScatterTableBase_KillTable_IMovementParameters(void* self, VisitFn fn, bool resetCount)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint8_t* entries = *reinterpret_cast<uint8_t**>(base + 0x618);
@@ -1817,7 +2087,7 @@ void BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_IMovementParameters_bo
     *reinterpret_cast<uint32_t*>(base + 0x8) = cap;
     *reinterpret_cast<uint32_t*>(base + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_IMovementParameters_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_IMovementParameters
 
 // @f4 0x140f23140
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover {
@@ -1837,8 +2107,8 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_ActorMover(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_IMovementParameters(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
 {
@@ -1875,10 +2145,10 @@ bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries
                 found->value = *value;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ActorMover(table, entries);
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
                     HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
                     if (bucket == home) {
                         Fill(freeEntry, bucket->next, key, value);
@@ -1901,27 +2171,27 @@ bool BSTScatterTableKernel_SetAt_ActorMover(HashTable* table, HashEntry* entries
 }   // namespace ns_BSTScatterTableKernel_SetAt_ActorMover
 
 // @f4 0x140f232b0
-namespace ns_BSTScatterTableBase_SetAtImpl_ActorMover {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover {
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* map, void* entries, unsigned int hash, unsigned int* key, void* value, bool* inserted);
-void BSTScatterTableBase_Rehash_ActorMover(char* map);
+void BSTScatterTableBase_Rehash_IMovementParameters(char* map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_ActorMover(char* map, unsigned int* key, void* value, bool* inserted)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover(char* map, unsigned int* key, void* value, bool* inserted)
 {
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, *key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, *key, 0);
     const unsigned int hash = hashOut;
     while (!BSTScatterTableKernel_SetAt_ActorMover(map, *(void**)(map + 0x618), hash, key, value, inserted))
     {
-        BSTScatterTableBase_Rehash_ActorMover(map);
+        BSTScatterTableBase_Rehash_IMovementParameters(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ActorMover
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover
 
 // @f4 0x140f23350
-namespace ns_AutoRegisterCreator_ctor_ActorMover {
+namespace ns_AutoRegisterCreator_ctor_MovementParameters {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class IMovementParameters;
@@ -1944,7 +2214,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -1954,7 +2224,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorMover();
+FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -1969,7 +2239,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<IMovementParameters>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorMover()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(key, creator);
+        BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
     }
 };
 
@@ -1988,10 +2258,10 @@ AutoRegisterCreator<MovementParameters, BSTSmartPointerPathingFactoryManager<IMo
     : AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_ActorMover
+}   // namespace ns_AutoRegisterCreator_ctor_MovementParameters
 
 // @f4 0x140f233a0
-namespace ns_AutoRegisterCreator_ctor_ActorMover_2 {
+namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class IMovementParameters;
@@ -2014,7 +2284,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2024,7 +2294,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorMover();
+FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2039,7 +2309,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<IMovementParameters>* creator = this;
-        BSTSingletonImplicit_QInstance_ActorMover()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(key, creator);
+        BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
     }
 };
 
@@ -2058,10 +2328,10 @@ AutoRegisterCreator<MovementParametersFixed, BSTSmartPointerPathingFactoryManage
     : AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_ActorMover_2
+}   // namespace ns_AutoRegisterCreator_ctor_MovementParametersFixed
 
 // @f4 0x140f233f0
-namespace ns_AutoRegisterFactory_ctor_ActorMover {
+namespace ns_AutoRegisterFactory_ctor_MovementParameters {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class IMovementParameters;
@@ -2084,7 +2354,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2094,7 +2364,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorMover();
+FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2108,12 +2378,12 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementParameters, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<IMovementParameters>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorMover()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(key, creator);
+    BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_ActorMover
+}   // namespace ns_AutoRegisterFactory_ctor_MovementParameters
 
 // @f4 0x140f23440
-namespace ns_AutoRegisterFactory_ctor_ActorMover_2 {
+namespace ns_AutoRegisterFactory_ctor_MovementParametersFixed {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class IMovementParameters;
@@ -2136,7 +2406,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(uint32_t& key, IBSTCreator<IMovementParameters>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -2146,7 +2416,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_ActorMover();
+FactoryManager* BSTSingletonImplicit_QInstance_IMovementParameters();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -2160,14 +2430,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementParametersFixed, IMovementParameters >, BSTSmartPointerPathingFactoryManager<IMovementParameters, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<IMovementParameters>* creator = this;
-    BSTSingletonImplicit_QInstance_ActorMover()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(key, creator);
+    BSTSingletonImplicit_QInstance_IMovementParameters()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_ActorMover_2
+}   // namespace ns_AutoRegisterFactory_ctor_MovementParametersFixed
 
 // @f4 0x140f23490
-namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover {
-extern const uint8_t AutoRegisterFactory_vftable_146;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_22;
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters {
+extern const uint8_t AutoRegisterFactory_vftable_MovementParameters;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParameters;
 
 struct Factory {
     const void* vtable;
@@ -2183,14 +2453,14 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_ActorMover();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_IMovementParameters();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_ActorMover(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_ActorMover(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_IMovementParameters(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(Factory* factory, uint32_t id)
 {
     bool inserted;
     uint32_t hash;
@@ -2198,22 +2468,22 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover(Factory* factory
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_146;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_ActorMover()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementParameters;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_IMovementParameters()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_ActorMover(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_ActorMover(manager);
+        BSTScatterTableBase_Rehash_IMovementParameters(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_22;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParameters;
     return factory;
 }
-}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters
 
 // @f4 0x140f23550
-namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover_2 {
-extern const uint8_t AutoRegisterFactory_vftable_147;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_23;
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed {
+extern const uint8_t AutoRegisterFactory_vftable_MovementParametersFixed;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParametersFixed;
 
 struct Factory {
     const void* vtable;
@@ -2229,14 +2499,14 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_ActorMover();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_IMovementParameters();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_ActorMover(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_ActorMover(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_IMovementParameters(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover_2(Factory* factory, uint32_t id)
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(Factory* factory, uint32_t id)
 {
     bool inserted;
     uint32_t hash;
@@ -2244,26 +2514,26 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover_2(Factory* facto
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_147;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_ActorMover()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementParametersFixed;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_IMovementParameters()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_ActorMover(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_ActorMover(manager);
+        BSTScatterTableBase_Rehash_IMovementParameters(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_23;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_MovementParametersFixed;
     return factory;
 }
-}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover_2
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed
 
 // @f4 0x140f23850
-namespace ns_BSTScatterTableBase_dtor_ActorMover {
+namespace ns_BSTScatterTableBase_dtor_IMovementParameters {
 struct HashEntry {
     uint64_t key;      // 00
     uint64_t value;    // 08
     HashEntry* next;   // 10
 
-    void BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_IMovementParameters(uint64_t* item);
+    void BSTScatterTableKernel_NoOpFunctor_IMovementParameters(uint64_t* item);
 };
 
 struct StaticHashTable {
@@ -2275,11 +2545,11 @@ struct StaticHashTable {
     HashEntry buffer[64];  // 18
     HashEntry* entries;    // 618
 
-    void BSTScatterTableBase_dtor_ActorMover();
+    void BSTScatterTableBase_dtor_IMovementParameters();
 };
 
 // Destroys every occupied entry, releases the entry block and resets the counters.
-void StaticHashTable::BSTScatterTableBase_dtor_ActorMover()
+void StaticHashTable::BSTScatterTableBase_dtor_IMovementParameters()
 {
     HashEntry* entry = entries;
     if (entry) {
@@ -2287,7 +2557,7 @@ void StaticHashTable::BSTScatterTableBase_dtor_ActorMover()
         while (remaining) {
             --remaining;
             if (entry->next) {
-                entry->BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_IMovementParameters(&entry->value);
+                entry->BSTScatterTableKernel_NoOpFunctor_IMovementParameters(&entry->value);
                 entry->next = 0;
             }
             ++entry;
@@ -2301,10 +2571,10 @@ void StaticHashTable::BSTScatterTableBase_dtor_ActorMover()
     }
     good = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_ActorMover
+}   // namespace ns_BSTScatterTableBase_dtor_IMovementParameters
 
 // @f4 0x140f23990
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActorMover {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementParameters {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2365,10 +2635,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParameters, BSTSmartP
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActorMover
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementParameters
 
 // @f4 0x140f239e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActorMover_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementParametersFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2429,10 +2699,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementParametersFixed, BSTS
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_ActorMover_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementParametersFixed
 
 // @f4 0x140f23a30
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ActorMover {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementParameters {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2484,10 +2754,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ActorMover
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementParameters
 
 // @f4 0x140f23a80
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ActorMover_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementParametersFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2539,10 +2809,10 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPar
     }
     return object;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_ActorMover_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementParametersFixed
 
 // @f4 0x140f23ad0
-namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_ActorMover {
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_MovementParameters {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2612,10 +2882,10 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_ActorMover
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_MovementParameters
 
 // @f4 0x140f23b20
-namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_ActorMover_2 {
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_MovementParametersFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2685,10 +2955,10 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<MovementPa
     }
     return object;
 }
-}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_ActorMover_2
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_MovementParametersFixed
 
 // @f4 0x140f23b70
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActorMover {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParameters {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2729,10 +2999,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParameters, IMovementPa
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActorMover
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParameters
 
 // @f4 0x140f23bc0
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActorMover_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParametersFixed {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -2773,10 +3043,10 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementParametersFixed, IMovem
     }
     return object;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_ActorMover_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementParametersFixed
 
 // @f4 0x140f23c10
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActorMover {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2791,14 +3061,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_ActorMover(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActorMover
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IMovementParameters
 
 // @f4 0x140f23c60
 namespace ns_IBSTCreator_IMovementParameters_scalar_deleting_dtor {
@@ -2958,7 +3228,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern MovementParametersFixed* MovementParametersFixed_ctor_void(void* storage);
+extern MovementParametersFixed* MovementParametersFixed_ctor(void* storage);
 
 template <class Derived, class Base>
 class BSTDerivedCreator;
@@ -2981,7 +3251,7 @@ MovementParametersFixed* BSTDerivedCreator<MovementParametersFixed, IMovementPar
     const size_t objectSize = 0x30;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return MovementParametersFixed_ctor_void(storage);
+        return MovementParametersFixed_ctor(storage);
     }
     return nullptr;
 }
@@ -3050,21 +3320,21 @@ void Destroy(BSTDerivedCreator<MovementParametersFixed, IMovementParameters>* cr
 }   // namespace ns_BSTDerivedCreator_MovementParametersFixed_IMovementParameters_Destroy
 
 // @f4 0x140f23e60
-namespace ns_BSTScatterTableKernel_DestructEntry_ActorMover {
+namespace ns_BSTScatterTableKernel_DestructEntry_IMovementParameters {
 struct Self {
     void* f0;
     void* f1;
     void* value;
 };
 
-void BSTScatterTableKernel_DestructEntry_ActorMover(Self* self)
+void BSTScatterTableKernel_DestructEntry_IMovementParameters(Self* self)
 {
     self->value = nullptr;
 }
-}   // namespace ns_BSTScatterTableKernel_DestructEntry_ActorMover
+}   // namespace ns_BSTScatterTableKernel_DestructEntry_IMovementParameters
 
 // @f4 0x140f23e70
-namespace ns_BSTScatterTableKernel_GetNewEntry_ActorMover {
+namespace ns_BSTScatterTableKernel_GetNewEntry_IMovementParameters {
 // BSTScatterTableEntry<uint, IBSTCreator<IMovementParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorIMovementParametersEntry {
     uint32_t key;
@@ -3099,18 +3369,18 @@ UintIBSTCreatorIMovementParametersEntry* UintIBSTCreatorIMovementParametersEntry
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ActorMover
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_IMovementParameters
 
 // @f4 0x140f23f30
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_IMovementParameters {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_IMovementParameters {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_IMovementParameters()
+void BSTScatterTableKernel_NoOpFunctor_IMovementParameters()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_IMovementParameters
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_IMovementParameters
 
 // @f4 0x140f23f40
-namespace ns_BSTSingletonImplicit_QInstance_ActorMover {
+namespace ns_BSTSingletonImplicit_QInstance_IMovementParameters {
 // src: PC_PDB_2019 0x140f23f40
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<IMovementParameters>,64,BSTSingletonImplicit> >::QInstance
 // (Game/AI/Movement/ActorMover.cpp): waits on the init barrier, constructs the movement-parameters factory map once and
@@ -3138,7 +3408,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_246;
+extern char BSTScatterTableKernel_deadbeef_IMovementParameters;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -3147,7 +3417,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_246), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_IMovementParameters), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -3169,19 +3439,19 @@ public:
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<IMovementParameters>, 64, BSTSingletonImplicit> MovementParametersFactory;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_25;
-extern uint32_t BSTSingletonImplicit_local_static_guard_31;
-extern MovementParametersFactory BSTSingletonImplicit_instance_25;
-void atexit_BSTSingletonImplicit_instance_ActorMover();
+extern unsigned int BSTSingletonImplicit_initBarrier_IMovementParameters;
+extern uint32_t BSTSingletonImplicit_local_static_guard_IMovementParameters;
+extern MovementParametersFactory BSTSingletonImplicit_instance_IMovementParameters;
+void atexit_BSTSingletonImplicit_instance_IMovementParameters();
 
 template <>
 MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_25;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_IMovementParameters;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_25, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_IMovementParameters, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -3196,29 +3466,29 @@ MovementParametersFactory& BSTSingletonImplicit<MovementParametersFactory>::QIns
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_25;
+                uiBarrier = BSTSingletonImplicit_initBarrier_IMovementParameters;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_31 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_IMovementParameters & 1))
     {
-        BSTSingletonImplicit_local_static_guard_31 |= 1;
-        new (&BSTSingletonImplicit_instance_25) MovementParametersFactory;
-        atexit(atexit_BSTSingletonImplicit_instance_ActorMover);
+        BSTSingletonImplicit_local_static_guard_IMovementParameters |= 1;
+        new (&BSTSingletonImplicit_instance_IMovementParameters) MovementParametersFactory;
+        atexit(atexit_BSTSingletonImplicit_instance_IMovementParameters);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_25 = 2;
+        BSTSingletonImplicit_initBarrier_IMovementParameters = 2;
     }
-    return BSTSingletonImplicit_instance_25;
+    return BSTSingletonImplicit_instance_IMovementParameters;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_ActorMover
+}   // namespace ns_BSTSingletonImplicit_QInstance_IMovementParameters
 
 // @f4 0x140f24070
-namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_IMovementParameters {
+namespace ns_BSTFactoryManager_RegisterFactory_IMovementParameters {
 struct Arg;
 
 // An object with a member at +0x08.  src: reasoned name
@@ -3230,25 +3500,25 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_IMovementParameters(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_IMovementParameters(Arg* first, Arg* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(Member* member, Arg* first, Arg** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_IMovementParameters(Arg* first, Arg* second)
+bool Holder::BSTFactoryManager_RegisterFactory_IMovementParameters(Arg* first, Arg* second)
 {
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(&member, first, &second);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(&member, first, &second);
     return true;
 }
-}   // namespace ns_BSTFactoryManager_RegisterFactory_u_int_IBSTCreator_IMovementParameters
+}   // namespace ns_BSTFactoryManager_RegisterFactory_IMovementParameters
 
 // @f4 0x140f24090
-namespace ns_BSTScatterTableBase_Rehash_ActorMover {
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_Rehash_IMovementParameters {
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 extern void BSTScatterTableKernel_SetAt_ActorMover_2(void* table, void* entries, uint32_t hash, void* entry);
 
-void BSTScatterTableBase_Rehash_ActorMover(void* self)
+void BSTScatterTableBase_Rehash_IMovementParameters(void* self)
 {
     uint8_t* base = static_cast<uint8_t*>(self);
     uint32_t oldCap = *reinterpret_cast<uint32_t*>(base + 0x4);
@@ -3274,14 +3544,14 @@ void BSTScatterTableBase_Rehash_ActorMover(void* self)
             --n;
             if (*reinterpret_cast<void**>(oldEntries + 0x10) != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
+                BSCRC32_GenerateCRC_2(&hash, *reinterpret_cast<uint32_t*>(oldEntries), 0);
                 BSTScatterTableKernel_SetAt_ActorMover_2(self, *reinterpret_cast<void**>(base + 0x618), hash, oldEntries);
             }
             oldEntries += 0x18;
         } while (n != 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_ActorMover
+}   // namespace ns_BSTScatterTableBase_Rehash_IMovementParameters
 
 // @f4 0x140f24170
 namespace ns_BSTScatterTableKernel_SetAt_ActorMover_2 {
@@ -3301,8 +3571,8 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ActorMover(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IMovementParameters(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
 bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
@@ -3316,9 +3586,9 @@ bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry*
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ActorMover(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IMovementParameters(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -3341,24 +3611,44 @@ bool BSTScatterTableKernel_SetAt_ActorMover_2(ScatterTable* table, ScatterEntry*
 }   // namespace ns_BSTScatterTableKernel_SetAt_ActorMover_2
 
 // @f4 0x140f242c0
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2 {
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_value, uint32_t a_seed);
 bool BSTScatterTableKernel_SetAt_ActorMover(char* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, void* a_value, bool* a_inserted);
-void BSTScatterTableBase_Rehash_ActorMover(char* a_map);
+void BSTScatterTableBase_Rehash_IMovementParameters(char* a_map);
 
 // Inserts a key/value pair into the hash map, growing the table until the
 // insert succeeds.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters(char* a_map, const uint32_t* a_key, void* a_value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2(char* a_map, const uint32_t* a_key, void* a_value)
 {
 	uint32_t hashOut;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, *a_key, 0);
+	BSCRC32_GenerateCRC_2(&hashOut, *a_key, 0);
 	const uint32_t hash = hashOut;
 	bool inserted;
 	while (!BSTScatterTableKernel_SetAt_ActorMover(a_map, *reinterpret_cast<void**>(a_map + 0x618), hash, a_key, a_value, &inserted)) {
-		BSTScatterTableBase_Rehash_ActorMover(a_map);
+		BSTScatterTableBase_Rehash_IMovementParameters(a_map);
 	}
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_IMovementParameters
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_ActorMover_2
+
+// @f4 0x142aadff0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover
 
 // @f4 0x142aae020
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorMover {
@@ -3372,48 +3662,48 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorMover
 
 // @f4 0x142aae030
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMover()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover
 
 // @f4 0x142aae040
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover
 
 // @f4 0x142aae050
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover
 
 // @f4 0x142aae060
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover
 
 // @f4 0x142aae070
 namespace ns_init_DEG_15_ActorMover {
@@ -3441,11 +3731,11 @@ void init_DEG_1_ActorMover()
 // @f4 0x142aae0b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover {
 extern unsigned char EmptyIdentifierSC_ActorMover[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ActorMover, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMover, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover
 
@@ -3453,8 +3743,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMover()
 namespace ns_init_autoRegisterMovementParameters {
 extern int MovementParameters_GetClassType_icrc;
 extern unsigned char autoRegisterMovementParameters[];
-void AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(void*, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementParameters();
 
@@ -3462,9 +3752,9 @@ void init_autoRegisterMovementParameters()
 {
     if (MovementParameters_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementParameters_GetClassType_icrc, "MovementParameters", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParameters_GetClassType_icrc, "MovementParameters", 0, 0);
     }
-    AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover(autoRegisterMovementParameters, MovementParameters_GetClassType_icrc);
+    AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParameters(autoRegisterMovementParameters, MovementParameters_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementParameters);
 }
 }   // namespace ns_init_autoRegisterMovementParameters
@@ -3473,8 +3763,8 @@ void init_autoRegisterMovementParameters()
 namespace ns_init_autoRegisterMovementParametersFixed {
 extern int MovementParametersFixed_GetClassType_icrc;
 extern unsigned char autoRegisterMovementParametersFixed[];
-void AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover_2(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(void*, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementParametersFixed();
 
@@ -3482,9 +3772,9 @@ void init_autoRegisterMovementParametersFixed()
 {
     if (MovementParametersFixed_GetClassType_icrc == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
     }
-    AutoRegisterSmartPtrDerivedPathingType_ctor_ActorMover_2(autoRegisterMovementParametersFixed, MovementParametersFixed_GetClassType_icrc);
+    AutoRegisterSmartPtrDerivedPathingType_ctor_MovementParametersFixed(autoRegisterMovementParametersFixed, MovementParametersFixed_GetClassType_icrc);
     atexit_atonexit(atexit_autoRegisterMovementParametersFixed);
 }
 }   // namespace ns_init_autoRegisterMovementParametersFixed
@@ -3588,12 +3878,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3605,40 +3895,40 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorMover
 
 // @f4 0x142be4dc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMover
 
 // @f4 0x142be4dd0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMover
 
 // @f4 0x142be4de0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorMover
 
 // @f4 0x142be4df0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMover_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMover
 
 // @f4 0x142be4e00
 namespace ns_atexit_autoRegisterMovementParameters {
@@ -3667,11 +3957,11 @@ void atexit_autoRegisterMovementParametersFixed()
 }   // namespace ns_atexit_autoRegisterMovementParametersFixed
 
 // @f4 0x142be4f20
-namespace ns_atexit_BSTSingletonImplicit_instance_ActorMover {
+namespace ns_atexit_BSTSingletonImplicit_instance_IMovementParameters {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_ActorMover;
-void BSTScatterTableBase_dtor_ActorMover(void *object);
+void BSTScatterTableBase_dtor_IMovementParameters(void *object);
 
-void atexit_BSTSingletonImplicit_instance_ActorMover() { BSTScatterTableBase_dtor_ActorMover(&instance_at_8_ActorMover); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_ActorMover
+void atexit_BSTSingletonImplicit_instance_IMovementParameters() { BSTScatterTableBase_dtor_IMovementParameters(&instance_at_8_ActorMover); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_IMovementParameters

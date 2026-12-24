@@ -6,11 +6,11 @@ namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
 // NiPSysInitialRotSpeedCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -22,8 +22,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -41,7 +41,7 @@ NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self,
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysInitialRotSpeedCtlr), 0, false);
 	NiPSysInitialRotSpeedCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysInitialRotSpeedCtlr*)memory;
 		clone->vtbl = &NiPSysInitialRotSpeedCtlr_vftable;
 	} else
@@ -138,20 +138,20 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
 
 struct NiPSysInitialRotSpeedCtlr;
 
-void NiPSysModifierFloatCtlr_ctor_void(NiPSysInitialRotSpeedCtlr* controller) throw(); // base class constructor
+void NiPSysModifierFloatCtlr_ctor(NiPSysInitialRotSpeedCtlr* controller) throw(); // base class constructor
 
 // src: RTTI
 struct NiPSysInitialRotSpeedCtlr
@@ -171,7 +171,7 @@ NiPSysInitialRotSpeedCtlr* NiPSysInitialRotSpeedCtlr_CreateObject()
         static_cast<NiPSysInitialRotSpeedCtlr*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(NiPSysInitialRotSpeedCtlr), 0, false));
     if (controller)
     {
-        NiPSysModifierFloatCtlr_ctor_void(controller);
+        NiPSysModifierFloatCtlr_ctor(controller);
         controller->NiPSysInitialRotSpeedCtlr::NiPSysInitialRotSpeedCtlr();
         return controller;
     }
@@ -202,18 +202,18 @@ CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedCtlr_ctor_char()
 }   // namespace ns_NiPSysInitialRotSpeedCtlr_ctor_char
 
 // @f4 0x141c748b0
-namespace ns_NiPSysInitialRotSpeedCtlr_ctor_void {
+namespace ns_NiPSysInitialRotSpeedCtlr_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysInitialRotSpeedCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_void(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysInitialRotSpeedCtlr_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysInitialRotSpeedCtlr_ctor(DispatchObject* self)
 {
-    NiPSysModifierFloatCtlr_ctor_void(self);
+    NiPSysModifierFloatCtlr_ctor(self);
     self->dispatch = NiPSysInitialRotSpeedCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysInitialRotSpeedCtlr_ctor_void
+}   // namespace ns_NiPSysInitialRotSpeedCtlr_ctor
 
 // @f4 0x141c748e0
 namespace ns_NiPSysInitialRotSpeedCtlr_InterpTargetIsCorrectType {

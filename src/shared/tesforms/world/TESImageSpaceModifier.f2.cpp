@@ -46,8 +46,8 @@ struct Effects {
     Point center; float focusStrength; Point focus; float focusDistance, focusRange, flags, focusRadius;
 };
 extern const float TESImageSpaceModifier_fOpDefault[2];
-extern float NiPoint3_ZERO_2, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* ImageSpaceManager_pInstance;
 bool PlayerCamera_QCameraEquals(void*, unsigned);
 void ImageSpaceManager_GetRadialBlurCenterFromWorldBound(Projection*, Point*);
@@ -139,8 +139,8 @@ void TESImageSpaceModifier_Apply(Modifier* modifier, float elapsed, float weight
     if (modifier->useFocusTarget && camera) {
         camera->methods->Update(camera);
         Projection& p = camera->projection;
-        if ((p.position[0] != NiPoint3_ZERO_2 || p.position[1] != NiPoint3_ZERO_y || p.position[2] != NiPoint3_ZERO_z)
-            && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &center);
+        if ((p.position[0] != NiPoint3_ZERO || p.position[1] != NiPoint3_ZERO_y || p.position[2] != NiPoint3_ZERO_z)
+            && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &center);
         else ImageSpaceManager_GetDepthOfFieldParamsFromPoint(&camera->view, &center);
     } else if (modifier->useFocusTarget) {
         Point bottom = {0.0f, 1.0f};

@@ -3,7 +3,7 @@
 
 // @f4 0x142a9af00
 namespace ns_init_fVertibirdAvoidNodeSizeS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -22,18 +22,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fVertibirdAvoidNodeSizeS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fVertibirdAvoidNodeSizeS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fVertibirdAvoidNodeSize);
 }
 }   // namespace ns_init_fVertibirdAvoidNodeSizeS
 
 // @f4 0x142a9af70
 namespace ns_init_fVertibirdAvoidNodeSpacingS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fVertibirdAvoidNodeSpacingS();
@@ -43,11 +43,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fVertibirdAvoidNodeSpacingS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fVertibirdAvoidNodeSpacingS);
 }
 }   // namespace ns_init_fVertibirdAvoidNodeSpacingS

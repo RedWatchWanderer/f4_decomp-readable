@@ -11,7 +11,7 @@
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_6e1e0665_operator_call {
+namespace ns_HUDQuickContainerDataModel_lambda_6e1e0665_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -35,9 +35,9 @@ namespace InventoryInterface {
 class Handle {
 public:
     Handle(ObjectRefHandle ahItemOwner, TESBoundObject* apObject);
-    Handle(const Handle& arOther) { InventoryInterface_Handle_ctor_InventoryInterface_Handle(arOther); }
+    Handle(const Handle& arOther) { InventoryInterface_Handle_ctor_BGSInventoryInterface(arOther); }
     ~Handle() { InventoryInterface_Handle_dtor(); }
-    void InventoryInterface_Handle_ctor_InventoryInterface_Handle(const Handle& arOther);
+    void InventoryInterface_Handle_ctor_BGSInventoryInterface(const Handle& arOther);
     void InventoryInterface_Handle_dtor();
     unsigned int uiID;
 };
@@ -69,7 +69,7 @@ public:
 class StackIndexArray : public BSTSmallArrayHeapAllocator, public BSTArrayBase {
 public:
     StackIndexArray() {}
-    StackIndexArray(const StackIndexArray& arOther) { arOther.BSTArray_CopyTo_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(*this); }
+    StackIndexArray(const StackIndexArray& arOther) { arOther.BSTArray_CopyTo_ushort_8(*this); }
     ~StackIndexArray()
     {
         if (QBuffer()) {
@@ -77,7 +77,7 @@ public:
             size = 0;
         }
     }
-    bool BSTArray_CopyTo_BSTArray_u_short_BSTSmallArrayHeapAllocator_8(StackIndexArray& arDest) const;
+    bool BSTArray_CopyTo_ushort_8(StackIndexArray& arDest) const;
     unsigned short& operator[](unsigned int auiIndex) { return QBuffer()[auiIndex]; }
 };
 
@@ -215,7 +215,7 @@ __forceinline unsigned int SortedInsert(BSTArray<T>& arArray, const T& arValue, 
 }
 
 // src: PC_PDB_2019 0x140a96230
-int lambda_6e1e0665_operator_call(const lambda_6e1e06659427c058fd2796349d0fbc26* apThis, const BGSInventoryItem& arItem)
+int HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(const lambda_6e1e06659427c058fd2796349d0fbc26* apThis, const BGSInventoryItem& arItem)
 {
     BSTArray<ProcessedStack, BSScrapArrayAllocator> processedStacksA;
     unsigned short uistackID = 0;
@@ -237,7 +237,7 @@ int lambda_6e1e0665_operator_call(const lambda_6e1e06659427c058fd2796349d0fbc26*
     }
     return 1;
 }
-}   // namespace ns_lambda_6e1e0665_operator_call
+}   // namespace ns_HUDQuickContainerDataModel_lambda_6e1e0665_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

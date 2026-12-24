@@ -25,7 +25,7 @@ struct KeyIterator {
   KeyIterator(const KeyIterator &it) : key(it.key), block(it.block) {}
   CurveKey *operator->() const { return key; }
 };
-extern CurveKey *BSTObjectArena_Reserve_BGSSoundOutput(KeyList *);
+extern CurveKey *BSTObjectArena_Reserve_BSISoundOutputModel(KeyList *);
 struct KeyList {
   void *allocator;
   KeyBlock *first, **link, *last, *spare;
@@ -79,14 +79,14 @@ struct Envelope {
 };
 extern float fAbsoluteMaxDistC;
 void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Envelope &shape, KeyList &keys) {
-  if (CurveKey *key = BSTObjectArena_Reserve_BGSSoundOutput(&keys))
+  if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
     key->set(0.0f, 1.0f);
   if (shape.attackEnd != 0.0f) {
     float initial = shape.attack[0] * 0.01f;
     keys.begin()->value = initial;
     float start = shape.attackStart;
     if (start != 0.0f) {
-      if (CurveKey *key = BSTObjectArena_Reserve_BGSSoundOutput(&keys))
+      if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
         key->set(start, initial);
     }
     float step = (shape.attackEnd - shape.attackStart) * 0.25f;
@@ -94,17 +94,17 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Envelo
     const unsigned char *value = shape.attack + 1;
     for (int i = 0; i < 3; ++i, time += step) {
       float level = *value * 0.01f;
-      if (CurveKey *key = BSTObjectArena_Reserve_BGSSoundOutput(&keys))
+      if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
         key->set(time, level);
       ++value;
     }
     float end = shape.attackEnd;
-    if (CurveKey *key = BSTObjectArena_Reserve_BGSSoundOutput(&keys))
+    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
       key->set(end, 1.0f);
   }
   float release = shape.releaseStart;
   if (release != shape.attackEnd) {
-    if (CurveKey *key = BSTObjectArena_Reserve_BGSSoundOutput(&keys))
+    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
       key->set(release, 1.0f);
   }
   float step = (shape.releaseEnd - shape.releaseStart) * 0.25f;
@@ -122,7 +122,7 @@ void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const Envelo
     key->set(end, finalValue);
   if (finalValue > 0.0f && fAbsoluteMaxDistC > shape.releaseEnd) {
     float endTime = fAbsoluteMaxDistC;
-    if (CurveKey *key = BSTObjectArena_Reserve_BGSSoundOutput(&keys))
+    if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&keys))
       key->set(endTime, finalValue);
   }
 }
@@ -160,7 +160,7 @@ struct CurveKeyQueue {
   CurveKey *front;
   unsigned size;
   void BSTObjectArenaScrapAllocBase_ctor();
-  void BSTObjectArena_dtor_BGSSoundOutput();
+  void BSTObjectArena_dtor_BSISoundOutputModel();
   CurveKeyQueue() {
     BSTObjectArenaScrapAllocBase_ctor();
     head = 0;
@@ -212,7 +212,7 @@ float AttenuationCurve::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolu
       found = true;
     }
   }
-  keys.BSTObjectArena_dtor_BGSSoundOutput();
+  keys.BSTObjectArena_dtor_BSISoundOutputModel();
   return result;
 }
 }   // namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance

@@ -25,7 +25,7 @@ struct BSFixedString
     BSStringPoolEntry* pData;
 };
 
-void BSFixedString_ctor_void(BSFixedString* self);  // BSFixedString::BSFixedString  // src: PDB 1.10.155
+void BSFixedString_ctor(BSFixedString* self);  // BSFixedString::BSFixedString  // src: PDB 1.10.155
 
 // DestructibleObjectStage layout.  // src: PDB 1.10.155
 struct DestructibleObjectStage
@@ -65,7 +65,7 @@ DestructibleObjectStage** BGSDestructibleObjectForm_AllocateStages(BGSDestructib
             stage->pDebris = nullptr;
             stage->iDebrisCount = 0;
             stage->pReplacementModel = nullptr;
-            BSFixedString_ctor_void(&stage->cSequenceName);
+            BSFixedString_ctor(&stage->cSequenceName);
         }
         else
         {

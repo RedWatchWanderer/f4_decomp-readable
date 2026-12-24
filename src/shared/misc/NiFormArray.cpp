@@ -189,12 +189,12 @@ uint64_t NiFormArray_GetFormAt(Array* array, uint32_t index)
 
 // @f4 0x1401e2200
 namespace ns_NiTMallocInterface_TESForm_Allocate {
-extern void* NiMalloc_u_int64(unsigned __int64 size);
+extern void* NiMalloc_uint64(unsigned __int64 size);
 
 // src: reasoned - allocates storage for a count of eight-byte elements.
 void* AllocateEightByteElements(unsigned int count)
 {
-    return NiMalloc_u_int64(static_cast<unsigned __int64>(count) * 8);
+    return NiMalloc_uint64(static_cast<unsigned __int64>(count) * 8);
 }
 }   // namespace ns_NiTMallocInterface_TESForm_Allocate
 
@@ -203,8 +203,8 @@ namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact {
 // Gamebryo large array Compact: moves the non-null pointers to the front, then reallocates the storage to exactly
 // the number of filled slots (or frees it when there are none).
 
-void* NiMalloc_u_int64(size_t a_size);
-void NiFree_void(void* a_memory);
+void* NiMalloc_uint64(size_t a_size);
+void NiFree_NiMemoryDefines(void* a_memory);
 
 struct LargePtrArray
 {
@@ -238,14 +238,14 @@ void LargePtrArray::NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact()
 	size = usedSize;
 	maxSize = size;
 	if (maxSize > 0) {
-		base = static_cast<void**>(NiMalloc_u_int64(sizeof(void*) * maxSize));
+		base = static_cast<void**>(NiMalloc_uint64(sizeof(void*) * maxSize));
 		for (uint32_t i = 0; i < size; i++)
 			base[i] = saveBase[i];
 	} else {
 		base = 0;
 	}
 
-	NiFree_void(saveBase);
+	NiFree_NiMemoryDefines(saveBase);
 }
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact
 
@@ -314,8 +314,8 @@ struct Object
     int m18;
 };
 
-void* NiMalloc_u_int64(unsigned __int64, int);
-void NiFree_void(void*);
+void* NiMalloc_uint64(unsigned __int64, int);
+void NiFree_NiMemoryDefines(void*);
 
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize, int apArg1)
 {
@@ -346,7 +346,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
         uiMaxSize->m10 = apArg1;
         if (apArg1 != 0)
         {
-            uiMaxSize->m8 = (NiMalloc_u_int64(((unsigned __int64)(unsigned int)apArg1) << 3, apArg1));
+            uiMaxSize->m8 = (NiMalloc_uint64(((unsigned __int64)(unsigned int)apArg1) << 3, apArg1));
             cur2 = 0;
             if (uiMaxSize->m14 > 0)
             {
@@ -373,7 +373,7 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
             uiMaxSize->m8 = 0;
         }
         L_b7: ;
-        NiFree_void(value3);
+        NiFree_NiMemoryDefines(value3);
     }
 }
 }   // namespace ns_NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize

@@ -306,7 +306,7 @@ public:
   static BGSPrimitiveBox *CreateBox(const NiPoint3 &, const NiColorA &);
 };
 extern TESForm *WorkshopAcousticSpaceKeyword_DO_pForm, *WorkshopAcousticSpace_DO_pForm;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 namespace SoundUtils {
 void EnableAcousticSpaceForRef(TESObjectREFR &);
 void PlaceAcousticSpaceAtRef(TESObjectREFR &);
@@ -334,7 +334,7 @@ void SoundUtils::PlaceAcousticSpaceAtRef(TESObjectREFR &arRef) {
                           arRef.GetWorldSpace(), box);
 
     ObjectRefHandle spaceRefHndl =
-        BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
     NiPointer<TESObjectREFR> spspaceRef;
     BSPointerHandleManagerInterface<
         TESObjectREFR, HandleManager>::GetSmartPointer(spaceRefHndl,

@@ -354,7 +354,7 @@ class ForEachRecipeClosure
 {
 public:
     // src: PDB 1.10.155 (the lambda's call operator; the shared map does not name it)
-    BSContainer::ForEachResult lambda_86f9aa59_operator_call(TESForm* apForm) const;
+    BSContainer::ForEachResult ExamineMenu_lambda_86f9aa59_operator_call(TESForm* apForm) const;
 
     const BGSKeyword** pkeyword;
     TESBoundObject** apObj;
@@ -377,7 +377,7 @@ class ForEachFormClosure
 {
 public:
     // src: PDB 1.10.155 (the lambda's call operator; the shared map does not name it)
-    BSContainer::ForEachResult lambda_b6ecc8c1_operator_call(TESForm* apForm) const;
+    BSContainer::ForEachResult ExamineMenu_lambda_b6ecc8c1_operator_call(TESForm* apForm) const;
 
     BGSInventoryItem* pItem;
     const BGSKeyword** ppKeyword;
@@ -429,9 +429,9 @@ public:
 };
 
 // src: PDB 1.10.155 (the singleton's static instance pointer; the shared map does not name it)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 // src: PDB 1.10.155 (the inventory interface's static instance pointer; the shared map does not name it)
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 // src: PDB 1.10.155 (InventoryUserUIInterface::INVALID_ENTRY; the shared map does not name it)
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
 
@@ -473,7 +473,7 @@ void ExamineMenu::BuildPossibleModList(TESBoundObject* apObj)
     else
         pentry = &InventoryUserUIInterface_INVALID_ENTRY;
 
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(pentry->hInvHandle.iBits);
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(pentry->hInvHandle.iBits);
 
     const BGSInventoryItem::Stack* pstack = pitem ? pitem->GetStackAt(pentry->usStackIndexA[0]) : 0;
 
@@ -490,9 +490,9 @@ void ExamineMenu::BuildPossibleModList(TESBoundObject* apObj)
             SortModChoiceArray();
             return;
         }
-        for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[143])
+        for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[143])
         {
-            if (pForm && forEachRecipe.lambda_86f9aa59_operator_call(pForm) == BSContainer::Stop)
+            if (pForm && forEachRecipe.ExamineMenu_lambda_86f9aa59_operator_call(pForm) == BSContainer::Stop)
                 break;
         }
     }
@@ -505,9 +505,9 @@ void ExamineMenu::BuildPossibleModList(TESBoundObject* apObj)
             if (arItem.pObject && arItem.pObject->cFormType == 0x23)
             {
                 ForEachFormClosure forEachForm(&arItem, forEachInvItem.pkeyword, forEachInvItem.apObj, forEachInvItem.pstack, &forEachInvItem.__this);
-                for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[144])
+                for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[144])
                 {
-                    if (pForm && forEachForm.lambda_b6ecc8c1_operator_call(pForm) == BSContainer::Stop)
+                    if (pForm && forEachForm.ExamineMenu_lambda_b6ecc8c1_operator_call(pForm) == BSContainer::Stop)
                         break;
                 }
             }

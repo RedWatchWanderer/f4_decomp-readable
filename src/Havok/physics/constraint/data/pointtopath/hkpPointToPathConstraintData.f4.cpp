@@ -7,7 +7,7 @@
 #pragma push_macro("HK_FORCE_INLINE")
 #pragma push_macro("HK_REAL_HIGH")
 #pragma push_macro("HK_REAL_MAX")
-namespace ns_hkpPointToPathConstraintData_ctor_void {
+namespace ns_hkpPointToPathConstraintData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -202,7 +202,7 @@ hkpPointToPathConstraintData::hkpPointToPathConstraintData()
     m_transform_OS_KS[1].setIdentity();
     m_atoms.m_bridgeAtom.init(this);
 }
-}   // namespace ns_hkpPointToPathConstraintData_ctor_void
+}   // namespace ns_hkpPointToPathConstraintData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 #pragma pop_macro("HK_REAL_HIGH")
 #pragma pop_macro("HK_REAL_MAX")

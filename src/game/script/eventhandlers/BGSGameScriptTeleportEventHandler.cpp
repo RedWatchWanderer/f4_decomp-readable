@@ -6,6 +6,7 @@
 #include <functional>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x14146c010
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -39,7 +40,7 @@ public:
 
 // Global script owner; only its shared object pointer at +0xb0 is read here.
 struct ScriptOwner;
-extern ScriptOwner* BSTSingletonSDMBase_pinstanceS_45;
+extern ScriptOwner* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // Lock plus handler array, built by its own out-of-line constructor.
 struct LockedHandlerArray {
@@ -50,13 +51,13 @@ struct LockedHandlerArray {
 namespace GameScript {
 class TeleportEventHandler;
 }
-extern GameScript::TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_321;
+extern GameScript::TeleportEventHandler* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 
 // Static singleton base: registers the derived object as the instance.
 template <class T>
 struct TeleportSingleton {
     uint8_t unk08;
-    TeleportSingleton() { BSTSingletonSDMBase_pinstanceS_321 = static_cast<T*>(this); }
+    TeleportSingleton() { BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = static_cast<T*>(this); }
 };
 
 namespace GameScript {
@@ -72,7 +73,7 @@ public:
 
 // src: RTTI (stores the vtable of GameScript::TeleportEventHandler)
 TeleportEventHandler::TeleportEventHandler() {
-    const uint8_t* owner = reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_45);
+    const uint8_t* owner = reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_GameVM);
     unk10 = *reinterpret_cast<const RefPointer<RefCountedObject>*>(owner + 0xb0);
 }
 }
@@ -80,7 +81,7 @@ TeleportEventHandler::TeleportEventHandler() {
 
 // @f4 0x14146c0a0
 namespace ns_GameScript_TeleportEventHandler_dtor {
-uint64_t BSTArray_Clear_BGSGameScriptBroadcastEventMgr(uint64_t, uint8_t);
+uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
 class DispatchInterface_4b {
@@ -90,26 +91,26 @@ public:
 };
 
 extern unsigned char GameScript_TeleportEventHandler_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_321;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 
 uint64_t GameScript_TeleportEventHandler_dtor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(GameScript_TeleportEventHandler_vftable);
-    BSTArray_Clear_BGSGameScriptBroadcastEventMgr((arg1 + 0x20), 1);
+    BSTArray_Clear_BSScript_Object((arg1 + 0x20), 1);
     BSTArrayBase_dtor(arg1 + 0x30);
     const uint64_t callResult3 = BSTArrayHeapAllocator_dtor(arg1 + 0x20);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
     if (value5 == 0) {
-        BSTSingletonSDMBase_pinstanceS_321 = 0;
+        BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
     const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value5 + 0x8)->fetch_sub(1) - 1);
     if (atomicValue6 != 0) {
-        BSTSingletonSDMBase_pinstanceS_321 = 0;
+        BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4b*>(value5)->Invoke(1);
-    BSTSingletonSDMBase_pinstanceS_321 = 0;
+    BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     return callResult4;
 }
 }   // namespace ns_GameScript_TeleportEventHandler_dtor
@@ -166,12 +167,12 @@ struct Object
 	Member18_Object k18;
 };
 
-extern char string_1320[];
+extern char str_wait[];
 void GameScript_Internal_BroadcastEventManager_LoadGame(void*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
 void GameScript_TeleportEventHandler_LoadGame(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k18, auiArg1, auiArg2, auiArg3, string_1320, apThis->u10);
+	GameScript_Internal_BroadcastEventManager_LoadGame(&apThis->k18, auiArg1, auiArg2, auiArg3, str_wait, apThis->u10);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_LoadGame
 
@@ -335,17 +336,17 @@ namespace GameScript
 namespace ns_GameScript_TeleportEventHandler_DumpEventInformationToLog {
 // src: PC_PDB_2019 0x14146c220 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t string_2[];
-extern uint8_t string_1048[];
-extern uint8_t string_1321[];
+extern uint8_t str_empty[];
+extern uint8_t str_s_7[];
+extern uint8_t str_teleport[];
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable[];
 void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(uint8_t*, uint8_t*, uint8_t*);
 void GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog(uint8_t*, uint8_t*, uint8_t*, uint64_t, uint8_t*, uint8_t*);
-void BSFixedString_ctor_void(uint8_t*);
+void BSFixedString_ctor(uint8_t*);
 void BSFixedString_dtor(uint8_t*);
 void BSScript_ICachedErrorMessage_ctor(uint8_t*);
 void BSScript_ICachedErrorMessage_dtor(uint8_t*);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(uint8_t*, uint8_t*, int32_t);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(uint8_t*, uint8_t*, int32_t);
 
 void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_t* a1, uint64_t a2, uint8_t* a3, uint8_t* a4)
 {
@@ -355,21 +356,21 @@ void GameScript_TeleportEventHandler_DumpEventInformationToLog(uint8_t* self, ui
     uint64_t h8;
     *(uint64_t*)((uint8_t*)l58 + 0x40) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l58 + 0x48) = 0;
-    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), string_1048, a1);
+    BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(((uint8_t*)l58), str_s_7, a1);
     h8 = (uint64_t)a1;
     BSScript_ICachedErrorMessage_ctor(((uint8_t*)l78));
     *(uint64_t*)((uint8_t*)l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
-    BSFixedString_ctor_void(((uint8_t*)l68));
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity((uint8_t*)a4, ((uint8_t*)l78), 0);
+    BSFixedString_ctor(((uint8_t*)l68));
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t*)a4, ((uint8_t*)l78), 0);
     BSFixedString_dtor(((uint8_t*)l68));
     BSScript_ICachedErrorMessage_dtor(((uint8_t*)l78));
-    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x18), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)string_2), string_1321, a2, (uint8_t*)a3, (uint8_t*)a4);
+    GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x18), (uint8_t*)((*(uint64_t*)((uint8_t*)l58 + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)l58 + 0x40) : (uint64_t)str_empty), str_teleport, a2, (uint8_t*)a3, (uint8_t*)a4);
 }
 }   // namespace ns_GameScript_TeleportEventHandler_DumpEventInformationToLog
 
 // @f4 0x14146c330
-namespace ns_lambda_4a19ab8e_operator_call {
+namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call {
 class BSFixedString
 {
 public:
@@ -389,13 +390,13 @@ struct FormatBuffer
 void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
-void lambda_4a19ab8e_operator_call(const char** a_prefix, BSFixedString* a_out)
+void BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call(const char** a_prefix, BSFixedString* a_out)
 {
     FormatBuffer buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sTeleport Events:", *a_prefix);
     *a_out = buffer.result ? buffer.result : "";
 }
-}   // namespace ns_lambda_4a19ab8e_operator_call
+}   // namespace ns_BGSGameScriptTeleportEventHandler_lambda_4a19ab8e_operator_call
 
 // @f4 0x14146c390
 namespace ns_BSScript_ErrorLogger_PostError_lambda_4a19ab8e {
@@ -403,9 +404,9 @@ extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
 void BSScript_ICachedErrorMessage_dtor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 void BSFixedString_dtor(void* object);
-void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(void* logger, void* message, uint32_t severity);
+void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void* logger, void* message, uint32_t severity);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -419,8 +420,8 @@ void BSScript_ErrorLogger_PostError_lambda_4a19ab8e(void* logger, void* lambda, 
     BSScript_ICachedErrorMessage_ctor(&message);
     message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
     message.lambda = lambda;
-    BSFixedString_ctor_void(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(logger, &message, severity);
+    BSFixedString_ctor(&message.cachedMessage);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &message, severity);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 }
@@ -431,7 +432,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_ctor {
 extern char BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
 
 void BSScript_ICachedErrorMessage_ctor(void* object);
-void BSFixedString_ctor_void(void* object);
+void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
@@ -444,7 +445,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_ctor(CachedErrorM
     BSScript_ICachedErrorMessage_ctor(object);
     object->lambda = lambda;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_vftable;
-    BSFixedString_ctor_void(&object->cachedMessage);
+    BSFixedString_ctor(&object->cachedMessage);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_ctor
@@ -475,7 +476,7 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_dtor()
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_dtor
 
 // @f4 0x14146c510
-namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptTeleportEventHandler {
+namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_4a19ab8e {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -507,7 +508,7 @@ CachedErrorMessageImpl_4a19ab8e* CachedErrorMessageImpl_4a19ab8e::ScalarDeleting
     }
     return this;
 }
-}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_BGSGameScriptTeleportEventHandler
+}   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_4a19ab8e
 
 // @f4 0x14146c580
 namespace ns_GameScript_TeleportEventHandler_scalar_deleting_dtor {
@@ -535,8 +536,8 @@ struct Object2
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char GameScript_TeleportEventHandler_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_321;
-void* BSTArray_Clear_BGSGameScriptBroadcastEventMgr(void*, unsigned char);
+extern void* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
+void* BSTArray_Clear_BSScript_Object(void*, unsigned char);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
@@ -545,7 +546,7 @@ void* BSTArrayHeapAllocator_dtor(void*);
 void* GameScript_TeleportEventHandler_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = GameScript_TeleportEventHandler_vftable;
-    BSTArray_Clear_BGSGameScriptBroadcastEventMgr(&apArg1->m20, 1);
+    BSTArray_Clear_BSScript_Object(&apArg1->m20, 1);
     BSTArrayBase_dtor(&apArg1->m30);
     BSTArrayHeapAllocator_dtor(&apArg1->m20);
     if (apArg1->m10 != 0)
@@ -556,7 +557,7 @@ void* GameScript_TeleportEventHandler_scalar_deleting_dtor(Object* apArg1, int a
             value4->vf0(1);
         }
     }
-    BSTSingletonSDMBase_pinstanceS_321 = 0;
+    BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -579,14 +580,14 @@ struct BSFixedString {
 extern "C" {
     extern uint32_t BSFixedString_QEmptyString_local_static_guard;
     extern BSFixedString BSFixedString_QEmptyString_empty;
-    extern const char string_2[];
-    extern const char string_1322[];
+    extern const char str_empty[];
+    extern const char str_sTeleport_Events[];
     void atexit_BSFixedString_QEmptyString_empty();
     int atexit(void (*fn)());
     BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* s);
     void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(void* buf, const char* fmt, const char* arg);
     BSFixedString* BSFixedString_operator_shl(BSFixedString* self, const char* s);
-    BSFixedString* BSFixedString_operator_assign_BSFixedString(BSFixedString* self, const BSFixedString& rhs);
+    BSFixedString* BSFixedString_operator_assign(BSFixedString* self, const BSFixedString& rhs);
 }
 
 struct BSStringT {
@@ -594,7 +595,7 @@ struct BSStringT {
     const char* pData;
     uint32_t size;
     BSStringT() : pData(0), size(0) {}
-    const char* CStr() const { return pData ? pData : string_2; }
+    const char* CStr() const { return pData ? pData : str_empty; }
 };
 
 struct CachedErrorMessageImpl {
@@ -610,19 +611,19 @@ struct CachedErrorMessageImpl {
 void CachedErrorMessageImpl::GetErrorMsg(BSFixedString* arMessage) const {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cachedMsg == BSFixedString_QEmptyString_empty) {
         const char* s = *pStr;
         {
             BSStringT b;
-            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, string_1322, s);
+            BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&b, str_sTeleport_Events, s);
             const char* c = b.CStr();
             BSFixedString_operator_shl(const_cast<BSFixedString*>(&cachedMsg), c);
         }
     }
-    BSFixedString_operator_assign_BSFixedString(arMessage, cachedMsg);
+    BSFixedString_operator_assign(arMessage, cachedMsg);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_GetErrorMsg
 
@@ -644,7 +645,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler(
 
 // @f4 0x142ade990
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptTeleportEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -652,7 +653,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandle
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptTeleportEventHandler, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptTeleportEventHandler, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler
@@ -708,7 +709,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler()
 
 // @f4 0x142adea50
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -716,7 +717,67 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTelepor
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler
+
+// @f4 0x142bfba00
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSGameScriptTeleportEventHandler;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sBaseObjectNameC_BGSGameScriptTeleportEventHandler); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptTeleportEventHandler
+
+// @f4 0x142bfba10
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSGameScriptTeleportEventHandler;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sEmptyStateNameC_BGSGameScriptTeleportEventHandler); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptTeleportEventHandler
+
+// @f4 0x142bfba20
+namespace ns_atexit_sOnPlayerTeleportEventC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sOnPlayerTeleportEventC;
+void BSFixedString_dtor(void *object);
+
+void atexit_sOnPlayerTeleportEventC() { BSFixedString_dtor(&sOnPlayerTeleportEventC); }
+}   // namespace ns_atexit_sOnPlayerTeleportEventC
+
+// @f4 0x142bfba30
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSGameScriptTeleportEventHandler;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sSelfVarNameC_BGSGameScriptTeleportEventHandler); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptTeleportEventHandler
+
+// @f4 0x142bfba40
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSGameScriptTeleportEventHandler;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sStateVarNameC_BGSGameScriptTeleportEventHandler); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptTeleportEventHandler
+
+// @f4 0x142bfba50
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptTeleportEventHandler

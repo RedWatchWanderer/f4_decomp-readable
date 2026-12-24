@@ -271,7 +271,7 @@ extern int32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*imp_TlsGetValue)(unsigned long);
 
 int64_t hclClothInstance_ctor(int64_t, int64_t, uint32_t, void*);
-void hkVector4f_setTransformedPos_hkTransformf_hkVector4f(float*, float*, float*);
+void hkVector4f_setTransformedPos_hkTransformf(float*, float*, float*);
 void hclSimClothInstance_updateAabbs(int64_t);
 
 struct Router
@@ -306,8 +306,8 @@ void hclClothData_createInstance(int64_t aThis, uint32_t* options)
                         do
                         {
                             int64_t o = (int64_t)j * 0x10;
-                            hkVector4f_setTransformedPos_hkTransformf_hkVector4f((float*)(*(int64_t*)(sim + 0x18) + o), (float*)((uint8_t*)options + 0x10), (float*)(*(int64_t*)(table + 0x18) + o));
-                            hkVector4f_setTransformedPos_hkTransformf_hkVector4f((float*)(*(int64_t*)(sim + 0x28) + o), (float*)((uint8_t*)options + 0x10), (float*)(*(int64_t*)(table + 0x18) + o));
+                            hkVector4f_setTransformedPos_hkTransformf((float*)(*(int64_t*)(sim + 0x18) + o), (float*)((uint8_t*)options + 0x10), (float*)(*(int64_t*)(table + 0x18) + o));
+                            hkVector4f_setTransformedPos_hkTransformf((float*)(*(int64_t*)(sim + 0x28) + o), (float*)((uint8_t*)options + 0x10), (float*)(*(int64_t*)(table + 0x18) + o));
                             j++;
                         } while ((uint32_t)j < n);
                     }

@@ -18,8 +18,8 @@ struct Vector {
 };
 extern const Vector g_vectorfConstants_2_m128_f32_0;   // zero vector
 
-void hclCheckKeycode_hclSimulateOperatorCpu();
-void hclProcessFlyingColors_hclSimulateOperatorCpu(bool* enabled);
+void hclCheckKeycode();
+void hclProcessFlyingColors(bool* enabled);
 
 struct TimerEvent {
     const char* label;
@@ -226,8 +226,8 @@ const __m128* hclSimClothInstance_getSimulationInfo(ClothInstance* instance);
 void hclSimulateOperator_integrateTaskCpu(void* job, void* context, ClothInstance* instance, float timeStep)
 {
     if (!HK_flyingcolors_cloth_hclIntegrateTaskCpu) {
-        hclCheckKeycode_hclSimulateOperatorCpu();
-        hclProcessFlyingColors_hclSimulateOperatorCpu(&HK_flyingcolors_cloth_hclIntegrateTaskCpu);
+        hclCheckKeycode();
+        hclProcessFlyingColors(&HK_flyingcolors_cloth_hclIntegrateTaskCpu);
     }
     if (!HK_flyingcolors_cloth_hclIntegrateTaskCpu)
         return;

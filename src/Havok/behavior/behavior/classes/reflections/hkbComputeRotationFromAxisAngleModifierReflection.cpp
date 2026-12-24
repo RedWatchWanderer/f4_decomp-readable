@@ -67,14 +67,14 @@ void* getVtablehkbComputeRotationFromAxisAngleModifier()
 namespace ns_init_hkbComputeRotationFromAxisAngleModifierClass {
 extern unsigned char hkbComputeRotationFromAxisAngleModifierClass_Members[];
 extern unsigned char hkbComputeRotationFromAxisAngleModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbComputeRotationFromAxisAngleModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hkbComputeRotationFromAxisAngleModifierClass()
 {
-    hkClass_ctor(hkbComputeRotationFromAxisAngleModifierClass, "hkbComputeRotationFromAxisAngleModifier", hkbModifierClass_2, 144, 0, 0, 0, 0, hkbComputeRotationFromAxisAngleModifierClass_Members, 3, hkbComputeRotationFromAxisAngleModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbComputeRotationFromAxisAngleModifierClass, "hkbComputeRotationFromAxisAngleModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbComputeRotationFromAxisAngleModifierClass_Members, 3, hkbComputeRotationFromAxisAngleModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbComputeRotationFromAxisAngleModifierClass
 
@@ -86,17 +86,17 @@ extern void (*hkbComputeRotationFromAxisAngleModifierTypeInfo_m_finishLoadedObje
 extern void (*hkbComputeRotationFromAxisAngleModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbComputeRotationFromAxisAngleModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbComputeRotationFromAxisAngleModifierTypeInfo_m_size;
-extern char string_2016[];
-extern char string_2017[];
-void* getVtablehkbComputeRotationFromAxisAngleModifier_hkbComputeRotationFromAxisAngleModifierR();
+extern char str_hkbComputeRotationFromAxisAngleModifier[];
+extern char str_hkbComputeRotationFromAxisAngleModifier_2[];
+void* getVtablehkbComputeRotationFromAxisAngleModifier();
 void finishLoadedObjecthkbComputeRotationFromAxisAngleModifier();
 void cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier();
 
 void init_hkbComputeRotationFromAxisAngleModifierTypeInfo()
 {
-	void* pResult = getVtablehkbComputeRotationFromAxisAngleModifier_hkbComputeRotationFromAxisAngleModifierR();
-	hkbComputeRotationFromAxisAngleModifierTypeInfo = string_2016;
-	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_scopedName = string_2017;
+	void* pResult = getVtablehkbComputeRotationFromAxisAngleModifier();
+	hkbComputeRotationFromAxisAngleModifierTypeInfo = str_hkbComputeRotationFromAxisAngleModifier;
+	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_scopedName = str_hkbComputeRotationFromAxisAngleModifier_2;
 	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbComputeRotationFromAxisAngleModifier;
 	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbComputeRotationFromAxisAngleModifier;
 	hkbComputeRotationFromAxisAngleModifierTypeInfo_m_vtable = pResult;

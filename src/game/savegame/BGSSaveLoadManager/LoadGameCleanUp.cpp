@@ -259,11 +259,11 @@ struct VMRefPtr {
     BSScript::IVirtualMachine* operator->() const { return pPtr; }
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern FormTable* TESForm_pAllForms;
 extern BSReadWriteLock TESForm_AllFormsMapLock;
 extern BGSKeyword* WorkshopStackedItemParentObject_pForm;
-extern void* BSTSingletonExplicit_pInstanceS;
+extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 bool TESForm_IsCreated(const TESForm* apForm);
 bool Workshop_IsWorkshopItem(const TESObjectREFR* apRef);
@@ -318,7 +318,7 @@ void TESContainer_ForEachContainerObject_lambda_18238e6a(TESContainer* apContain
 void BSScript_MergedBoundScript_dtor(BSScript::MergedBoundScript* apScript);
 void TESObjectREFR_SetRefPersists(TESObjectREFR* apRef, bool abPersists);
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* TESObjectREFR_GetHandle(TESObjectREFR* apRef, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* apOut);
-void DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle);
+void DeferredDeleter_Add_BSPointerHandle(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle);
 void BGSDynamicPersistenceManager_DemoteReference(void* apMgr, TESObjectREFR* apRef, TESForm* apForm, bool abUnk);
 void TESObjectREFR_SetWantsDelete(TESObjectREFR* apRef, bool abWantsDelete);
 
@@ -347,7 +347,7 @@ namespace {
 // src: PC_PDB_2019 0x140cf3b20
 void LoadGameCleanUp()
 {
-    VMRefPtr spVM(BSTSingletonSDMBase_pinstanceS_45->vm);
+    VMRefPtr spVM(BSTSingletonSDMBase_pinstanceS_GameVM->vm);
     BSScrapArray<NiPointer<TESObjectREFR> > deletedrefsA;
     BSScrapArray<NiPointer<TESObjectREFR> > demoteRefsA;
 
@@ -447,12 +447,12 @@ void LoadGameCleanUp()
             TESObjectREFR_SetRefPersists(static_cast<NiPointer<TESObjectREFR>*>(deletedrefsA.data)[i], false);
         }
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > h;
-        DeferredDeleter_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(*TESObjectREFR_GetHandle(static_cast<NiPointer<TESObjectREFR>*>(deletedrefsA.data)[i], &h));
+        DeferredDeleter_Add_BSPointerHandle(*TESObjectREFR_GetHandle(static_cast<NiPointer<TESObjectREFR>*>(deletedrefsA.data)[i], &h));
     }
 
     for (NiPointer<TESObjectREFR>& r : demoteRefsA) {
         if (r) {
-            BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS, r, r, false);
+            BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, r, r, false);
         }
     }
 }

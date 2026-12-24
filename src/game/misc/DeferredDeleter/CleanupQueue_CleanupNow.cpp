@@ -3,27 +3,27 @@ typedef uint64_t vfunc_t(...);
 
 class TESDataHandler;
 class TESForm;
-void CleanupQueue_CleanupNow_TESBoundObject(uint64_t a1,uint64_t *a2);
+void CleanupQueue_CleanupNow_BaseObjectQueuePolicy(uint64_t a1,uint64_t *a2);
 class TESDataHandler {
 public:
     void ReleaseForm(::TESForm *);
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_17;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-void CleanupQueue_CleanupNow_TESBoundObject(uint64_t a1,uint64_t *a2)
+void CleanupQueue_CleanupNow_BaseObjectQueuePolicy(uint64_t a1,uint64_t *a2)
 {
     uint8_t *v2;
     uint8_t *self;
 
-    self = BSTSingletonSDMBase_pinstanceS_17;
+    self = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     MemoryContextScope ctx0(0x56);
     v2 = (uint8_t *)*a2;
     ((::TESDataHandler *)(self))->ReleaseForm((::TESForm *)(v2));

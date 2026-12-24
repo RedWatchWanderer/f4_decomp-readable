@@ -37,7 +37,7 @@ private:
 // AIProcess::ClearObjectFromAcquireList - drops everything the process wanted to pick up that
 // belongs to the supplied form ID, including matching references in the generic location list.
 // src: PC_PDB_2019 0x140e2b010
-void AIProcess_ClearObjectFromAcquireList_u_int(AIProcess* process, unsigned int aID)
+void AIProcess_ClearObjectFromAcquireList_uint(AIProcess* process, unsigned int aID)
 {
     ObjectstoAcquire* pAcquire = process->pAcquireObject;
     if (pAcquire != nullptr)

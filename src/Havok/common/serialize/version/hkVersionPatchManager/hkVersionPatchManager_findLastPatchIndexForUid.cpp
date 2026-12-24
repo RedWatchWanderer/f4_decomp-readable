@@ -13,7 +13,7 @@ public:
     int findLastPatchIndexForUid(unsigned __int64 uid, unsigned int allowRenames) const;
 };
 
-uint64_t hkMapBase_getWithDefault_u_int64_u_int64(uint8_t *, uint64_t, uint64_t);
+uint64_t hkMapBase_getWithDefault_uint64(uint8_t *, uint64_t, uint64_t);
 
 // src: PC_PDB_2019 0x1417f5fc0
 int hkVersionPatchManager::findLastPatchIndexForUid(unsigned __int64 uid, unsigned int allowRenames) const
@@ -24,7 +24,7 @@ int hkVersionPatchManager::findLastPatchIndexForUid(unsigned __int64 uid, unsign
     int v3;
     uint64_t _Var4;
 
-    _Var4 = hkMapBase_getWithDefault_u_int64_u_int64((uint8_t *)(self + 0x28),uid,0xffffffffffffffff);
+    _Var4 = hkMapBase_getWithDefault_uint64((uint8_t *)(self + 0x28),uid,0xffffffffffffffff);
     v2 = (int)_Var4;
     while(true) {
         if (v2 == -1) {
@@ -37,7 +37,7 @@ int hkVersionPatchManager::findLastPatchIndexForUid(unsigned __int64 uid, unsign
             return v2;
         }
         _Var4 = ((::hkVersionPatchManager::UidFromClassVersion *)(*(uint8_t **)(self + 0x10)))->get((char const *)((char *)v1[1]), *(int *)((int64_t)v1 + 0x14));
-        _Var4 = hkMapBase_getWithDefault_u_int64_u_int64((uint8_t *)(self + 0x28),_Var4,0xffffffffffffffff);
+        _Var4 = hkMapBase_getWithDefault_uint64((uint8_t *)(self + 0x28),_Var4,0xffffffffffffffff);
         v2 = (int)_Var4;
         _Var4 = _Var4 & 0xffffffff;
     }

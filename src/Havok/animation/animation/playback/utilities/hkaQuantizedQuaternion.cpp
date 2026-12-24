@@ -5,8 +5,8 @@
 // @f4 0x14201eb70
 namespace ns_hkaQuantizedQuaternion_unpackQuaternions48 {
 
-extern const __m128 SMALLEST_MIN_hkaQuantizedQuaternion;   // src: PC_PDB_2019 SMALLEST_MIN, -sqrt(1/2)
-extern const __m128 SMALLEST_RNG_INV_hkaQuantizedQuaternion;   // src: PC_PDB_2019 SMALLEST_RNG_INV, sqrt(2)/32766
+extern const __m128 SMALLEST_MIN;   // src: PC_PDB_2019 SMALLEST_MIN, -sqrt(1/2)
+extern const __m128 SMALLEST_RNG_INV;   // src: PC_PDB_2019 SMALLEST_RNG_INV, sqrt(2)/32766
 extern const hkIntVector g_intVectorConstants_1_0;  // src: reasoned name, lanes equal to zero
 extern const hkIntVector g_intVectorConstants_2_0;  // src: reasoned name, lanes equal to one
 extern const hkIntVector g_intVectorConstants_3_0;  // src: reasoned name, lanes equal to two
@@ -71,7 +71,7 @@ void hkaQuantizedQuaternion::unpackQuaternions48(hkVector4f& dst0, hkVector4f& d
     packedFirst.setMergeHead32(pairLow, rotationLow);
     hkIntVector packedThird;
     packedThird.setMergeHead32(pairHigh, rotationHigh);
-    hkVector4f step; step = SMALLEST_RNG_INV_hkaQuantizedQuaternion;
+    hkVector4f step; step = SMALLEST_RNG_INV;
     hkIntVector packedSecond;
     packedSecond.setMergeTail32(pairLow, rotationLow);
 
@@ -83,7 +83,7 @@ void hkaQuantizedQuaternion::unpackQuaternions48(hkVector4f& dst0, hkVector4f& d
     firstBits.setShiftRight16<1>(firstBits);
     hkVector4f first;
     firstBits.convertS32ToF32(first);
-    hkVector4f bias; bias = SMALLEST_MIN_hkaQuantizedQuaternion;
+    hkVector4f bias; bias = SMALLEST_MIN;
     first.mul(step); first.add(bias);
     hkIntVector secondBits;
     secondBits.setShiftLeft16<1>(packedSecond);

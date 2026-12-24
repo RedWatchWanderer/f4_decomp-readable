@@ -7,7 +7,7 @@
 
 typedef int COMMAND_TYPE;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern TESPackage* CommandModeTravelPackageDO_SC_pForm;
 extern unsigned char IMovementSetWarp_TypeString[];
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -56,8 +56,8 @@ public:
 
 struct MemoryContext {
     unsigned int saved;
-    MemoryContext(unsigned int c) throw() : saved(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContext() throw() { etMemContextS_2 = saved; }
+    MemoryContext(unsigned int c) throw() : saved(etMemContextS) { etMemContextS = c; }
+    ~MemoryContext() throw() { etMemContextS = saved; }
 };
 
 struct ActorValueSingleton {

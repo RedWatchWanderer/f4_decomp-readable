@@ -153,23 +153,23 @@ extern BSFixedString HUDCRC32_HDT_QUEST_ADDED;   // quest started
 extern BSFixedString HUDCRC32_HDT_QUEST_COMPLETED;   // quest completed
 extern BSFixedString HUDCRC32_HDT_QUEST_FAILED;   // quest failed
 
-extern BSFixedString strNewQuestSound_HUDTypes;   // strNewQuestSound
-extern BSFixedString strCompleteQuestSound_HUDTypes;   // strCompleteQuestSound
-extern BSFixedString strUpdateQuestSound_HUDTypes;   // strUpdateQuestSound
-extern BSFixedString strMarkerSoundTown_HUDTypes;   // strMarkerSoundTown
-extern BSFixedString strMarkerSoundCity_HUDTypes;   // strMarkerSoundCity
-extern BSFixedString strMarkerSoundDungeon_HUDTypes;   // strMarkerSoundDungeon
-extern BSFixedString strMarkerSoundSanctuary_HUDTypes;   // strMarkerSoundSanctuary
-extern BSFixedString strMarkerSoundBoS_HUDTypes;   // strMarkerSoundBoS
-extern BSFixedString strMarkerSoundInstitute_HUDTypes;   // strMarkerSoundInstitute
-extern BSFixedString strMarkerSoundMinutemen_HUDTypes;   // strMarkerSoundMinutemen
-extern BSFixedString strMarkerSoundRailroad_HUDTypes;   // strMarkerSoundRailroad
-extern BSFixedString strMarkerSoundGeneric_HUDTypes;   // strMarkerSoundGeneric
-extern BSFixedString strMUSQuestComplete_BoS_HUDTypes;   // strMUSQuestComplete_BoS
-extern BSFixedString strMUSQuestComplete_Inst_HUDTypes;   // strMUSQuestComplete_Inst
-extern BSFixedString strMUSQuestComplete_MQ_HUDTypes;   // strMUSQuestComplete_MQ
-extern BSFixedString strMUSQuestComplete_MM_HUDTypes;   // strMUSQuestComplete_MM
-extern BSFixedString strMUSQuestComplete_RR_HUDTypes;   // strMUSQuestComplete_RR
+extern BSFixedString strNewQuestSound;   // strNewQuestSound
+extern BSFixedString strCompleteQuestSound;   // strCompleteQuestSound
+extern BSFixedString strUpdateQuestSound;   // strUpdateQuestSound
+extern BSFixedString strMarkerSoundTown;   // strMarkerSoundTown
+extern BSFixedString strMarkerSoundCity;   // strMarkerSoundCity
+extern BSFixedString strMarkerSoundDungeon;   // strMarkerSoundDungeon
+extern BSFixedString strMarkerSoundSanctuary;   // strMarkerSoundSanctuary
+extern BSFixedString strMarkerSoundBoS;   // strMarkerSoundBoS
+extern BSFixedString strMarkerSoundInstitute;   // strMarkerSoundInstitute
+extern BSFixedString strMarkerSoundMinutemen;   // strMarkerSoundMinutemen
+extern BSFixedString strMarkerSoundRailroad;   // strMarkerSoundRailroad
+extern BSFixedString strMarkerSoundGeneric;   // strMarkerSoundGeneric
+extern BSFixedString strMUSQuestComplete_BoS;   // strMUSQuestComplete_BoS
+extern BSFixedString strMUSQuestComplete_Inst;   // strMUSQuestComplete_Inst
+extern BSFixedString strMUSQuestComplete_MQ;   // strMUSQuestComplete_MQ
+extern BSFixedString strMUSQuestComplete_MM;   // strMUSQuestComplete_MM
+extern BSFixedString strMUSQuestComplete_RR;   // strMUSQuestComplete_RR
 
 namespace nsHUDTypes {
 
@@ -199,32 +199,32 @@ NotificationInfo::NotificationInfo(const HUDNotificationEvent& arEvent)
 {
     if (MessageType == HUDCRC32_HDT_QUEST_ADDED) {
         Prefix << sHUDStarted.uValue.str;
-        strSoundName = strNewQuestSound_HUDTypes;
+        strSoundName = strNewQuestSound;
     } else if (MessageType == HUDCRC32_HDT_QUEST_COMPLETED) {
         Prefix << sHUDCompleted.uValue.str;
         switch (arEvent.pQuest->data.ucQuestType) {
         case 1:
-            strSoundName = strMUSQuestComplete_MQ_HUDTypes;
+            strSoundName = strMUSQuestComplete_MQ;
             break;
         case 2:
-            strSoundName = strMUSQuestComplete_BoS_HUDTypes;
+            strSoundName = strMUSQuestComplete_BoS;
             break;
         case 3:
-            strSoundName = strMUSQuestComplete_Inst_HUDTypes;
+            strSoundName = strMUSQuestComplete_Inst;
             break;
         case 4:
-            strSoundName = strMUSQuestComplete_MM_HUDTypes;
+            strSoundName = strMUSQuestComplete_MM;
             break;
         case 5:
-            strSoundName = strMUSQuestComplete_RR_HUDTypes;
+            strSoundName = strMUSQuestComplete_RR;
             break;
         default:
-            strSoundName = strCompleteQuestSound_HUDTypes;
+            strSoundName = strCompleteQuestSound;
             break;
         }
     } else if (MessageType == HUDCRC32_HDT_QUEST_FAILED) {
         Prefix << sHUDFailed.uValue.str;
-        strSoundName = strUpdateQuestSound_HUDTypes;
+        strSoundName = strUpdateQuestSound;
     } else if (nsHUDNotifications_IsObjectiveNotification(MessageType)) {
         ObjectivesA.Add(arEvent);
     } else {
@@ -233,11 +233,11 @@ NotificationInfo::NotificationInfo(const HUDNotificationEvent& arEvent)
         case 0:
         case 6:
         case 14:
-            strSoundName = strMarkerSoundDungeon_HUDTypes;
+            strSoundName = strMarkerSoundDungeon;
             break;
         case 1:
         case 2:
-            strSoundName = strMarkerSoundCity_HUDTypes;
+            strSoundName = strMarkerSoundCity;
             break;
         case 10:
         case 13:
@@ -245,29 +245,29 @@ NotificationInfo::NotificationInfo(const HUDNotificationEvent& arEvent)
         case 49:
         case 66: case 67: case 68: case 69: case 70: case 71: case 72: case 73:
         case 74: case 75: case 76: case 77: case 78: case 79: case 80:
-            strSoundName = strMarkerSoundTown_HUDTypes;
+            strSoundName = strMarkerSoundTown;
             break;
         case 12:
-            strSoundName = strMarkerSoundSanctuary_HUDTypes;
+            strSoundName = strMarkerSoundSanctuary;
             break;
         case 16:
         case 50:
         case 59:
-            strSoundName = strMarkerSoundBoS_HUDTypes;
+            strSoundName = strMarkerSoundBoS;
             break;
         case 34:
         case 48:
-            strSoundName = strMarkerSoundInstitute_HUDTypes;
+            strSoundName = strMarkerSoundInstitute;
             break;
         case 53:
         case 57:
-            strSoundName = strMarkerSoundMinutemen_HUDTypes;
+            strSoundName = strMarkerSoundMinutemen;
             break;
         case 60:
-            strSoundName = strMarkerSoundRailroad_HUDTypes;
+            strSoundName = strMarkerSoundRailroad;
             break;
         default:
-            strSoundName = strMarkerSoundGeneric_HUDTypes;
+            strSoundName = strMarkerSoundGeneric;
             break;
         }
     }

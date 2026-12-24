@@ -44,8 +44,8 @@ public:
 
 struct AutoMemContext {
     uint32_t oldContext;
-    explicit AutoMemContext(uint32_t ctx) : oldContext(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~AutoMemContext() { etMemContextS_2 = oldContext; }
+    explicit AutoMemContext(uint32_t ctx) : oldContext(etMemContextS) { etMemContextS = ctx; }
+    ~AutoMemContext() { etMemContextS = oldContext; }
 };
 
 class BSClonePools {
@@ -111,7 +111,7 @@ public:
     };
 
     struct UpdateFunctor {
-        uint32_t lambda_0c6397cb_operator_call(uint64_t key, ClonePool*& pool);
+        uint32_t BSClonePool_lambda_0c6397cb_operator_call(uint64_t key, ClonePool*& pool);
     };
 
     void Update();
@@ -131,7 +131,7 @@ void BSClonePools::Update()
     uint32_t res = 1;
     for (PoolMap::Iterator it = pools.Begin(), end = pools.End(); it != end && res == 1; ++it)
     {
-        res = fn.lambda_0c6397cb_operator_call(it.cur->key, it.cur->value);
+        res = fn.BSClonePool_lambda_0c6397cb_operator_call(it.cur->key, it.cur->value);
     }
 }
 }   // namespace ns_BSClonePools_Update
@@ -177,16 +177,16 @@ struct QueueGuard {
   }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned value) : previous(etMemContextS_2) {
-    etMemContextS_2 = value;
+  MemoryContext(unsigned value) : previous(etMemContextS) {
+    etMemContextS = value;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 class MemoryManager;
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData,
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData,
                           unsigned int aInitialValue);
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static void Release(T *);
@@ -279,7 +279,7 @@ public:
   Entry *entries;
   static unsigned Hash(size_t key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     return hash;
   }
   Entry *GetNewEntry(Entry *);
@@ -409,7 +409,7 @@ void BSClonePools::MakeClones(NiAVObject *apKey, unsigned auiCloneCount) {
 }   // namespace ns_BSClonePools_MakeClones
 
 // @f4 0x1401caaa0
-namespace ns_lambda_0c6397cb_operator_call {
+namespace ns_BSClonePool_lambda_0c6397cb_operator_call {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -463,8 +463,8 @@ public:
 };
 
 // The empty-chain markers of the two cloning tables.
-extern const uint32_t BSTScatterTableKernel_deadbeef_38;
-extern const uint32_t BSTScatterTableKernel_deadbeef_39;
+extern const uint32_t BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern const uint32_t BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 
 // The default copy type and name suffix of a clone.  src: PC_PDB_2019 NiObjectNET
 extern int32_t NiObjectNET_ms_eCopyType;
@@ -484,13 +484,13 @@ struct Unknown_Table {
 };
 
 // src: f4decomp_symbols.json (~BSTScatterTableBase<NiObject*,NiObject*> and ~BSTScatterTableBase<NiObject*,bool>)
-void BSTScatterTableBase_dtor_BGSGrassManager(Unknown_Table* apTable) throw();
-void BSTScatterTableBase_dtor_BGSGrassManager_2(Unknown_Table* apTable) throw();
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Unknown_Table* apTable) throw();
+void BSTScatterTableBase_dtor_NiObject_bool_256(Unknown_Table* apTable) throw();
 
 // src: PC_PDB_2019 BSTHashMap<NiObject*,NiObject*,NiCloningProcess::TableType>
 struct Unknown_CloneMap {
-    Unknown_CloneMap() : kTable(&BSTScatterTableKernel_deadbeef_38) {}
-    ~Unknown_CloneMap() { BSTScatterTableBase_dtor_BGSGrassManager(&kTable); }
+    Unknown_CloneMap() : kTable(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256) {}
+    ~Unknown_CloneMap() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&kTable); }
 
     uint64_t unk00;
     Unknown_Table kTable;
@@ -498,8 +498,8 @@ struct Unknown_CloneMap {
 
 // src: PC_PDB_2019 BSTHashMap<NiObject*,bool,NiCloningProcess::TableType>
 struct Unknown_ProcessMap {
-    Unknown_ProcessMap() : kTable(&BSTScatterTableKernel_deadbeef_39) {}
-    ~Unknown_ProcessMap() { BSTScatterTableBase_dtor_BGSGrassManager_2(&kTable); }
+    Unknown_ProcessMap() : kTable(&BSTScatterTableKernel_deadbeef_NiObject_bool_256) {}
+    ~Unknown_ProcessMap() { BSTScatterTableBase_dtor_NiObject_bool_256(&kTable); }
 
     uint64_t unk00;
     Unknown_Table kTable;
@@ -538,10 +538,10 @@ class Unknown_Key;
 
 // The lambda that fills a clone pool up to its size.  src: PC_PDB_2019 0x1401caaa0 (a lambda's operator())
 struct Unknown_Lambda {
-    uint32_t lambda_0c6397cb_operator_call(const Unknown_Key& akKey, const Unknown_PoolPtr& aspPool) const;
+    uint32_t BSClonePool_lambda_0c6397cb_operator_call(const Unknown_Key& akKey, const Unknown_PoolPtr& aspPool) const;
 };
 
-uint32_t Unknown_Lambda::lambda_0c6397cb_operator_call(const Unknown_Key&, const Unknown_PoolPtr& aspPool) const
+uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown_Key&, const Unknown_PoolPtr& aspPool) const
 {
     uint32_t uiCount = aspPool->kInUse.size + aspPool->kAvailable.size;
     while (uiCount < aspPool->uiPoolSize) {
@@ -552,10 +552,10 @@ uint32_t Unknown_Lambda::lambda_0c6397cb_operator_call(const Unknown_Key&, const
     }
     return 1;
 }
-}   // namespace ns_lambda_0c6397cb_operator_call
+}   // namespace ns_BSClonePool_lambda_0c6397cb_operator_call
 
 // @f4 0x1401cafe0
-namespace ns_BSTScatterTableBase_KillTable_BSClonePool {
+namespace ns_BSTScatterTableBase_KillTable_BSClonePools {
 extern void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* p);
 extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
 extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
@@ -662,4 +662,66 @@ void ScatterTableBase::KillTable(Callback fn, bool freeMem) {
     freeCount = capacity;
     lastFreeIndex = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSClonePool
+}   // namespace ns_BSTScatterTableBase_KillTable_BSClonePools
+
+// @f4 0x1401cb9d0
+namespace ns_BSCloneReserver_scalar_deleting_dtor {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
+extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;           // clone pool
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
+void BSClonePools_KillClones(void* pool, void* object, uint32_t count) throw();
+
+// src: RTTI (vtable ??_7NiRefObject@@6B@)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject() { _InterlockedDecrement(&NiRefObject_ms_uiObjects); }
+    virtual void DeleteThis() throw();
+
+    static void operator delete(void* memory)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    }
+
+    volatile long refCount;   // 0x08
+};
+
+struct NiPointer
+{
+    NiRefObject* object;
+};
+
+// src: RTTI (BSCloneReserver, virtual slot 0: deleting destructor)
+class BSCloneReserver : public NiRefObject
+{
+public:
+    virtual ~BSCloneReserver()
+    {
+        if (object.object && count && BSTSingletonSDMBase_pinstanceS_BSClonePools)
+            BSClonePools_KillClones(BSTSingletonSDMBase_pinstanceS_BSClonePools, object.object, count);
+        NiRefObject* held = object.object;
+        if (held && _InterlockedDecrement(&held->refCount) == 0)
+            held->DeleteThis();
+    }
+
+    void* BSCloneReserver_scalar_deleting_dtor(uint32_t flags);
+
+    NiPointer object;   // 0x10
+    uint32_t count;               // 0x18
+};
+
+// Destroys the reserver (returning its reserved clones to the pool) and frees it when bit 0 is set.
+void* BSCloneReserver::BSCloneReserver_scalar_deleting_dtor(uint32_t flags)
+{
+    this->BSCloneReserver::~BSCloneReserver();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace ns_BSCloneReserver_scalar_deleting_dtor

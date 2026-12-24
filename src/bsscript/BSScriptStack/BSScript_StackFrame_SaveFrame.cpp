@@ -268,7 +268,7 @@ namespace BSScript
     bool BuildUnlinkedFunction(const BSTSmartPointer<IFunction, ::BSTSmartPointerIntrusiveRefCount>& arFunction, const BSTSmartPointer<ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>& arType, const IVirtualMachine& arVM, UnlinkedTypes::Function& arUnlinked);
 }
 
-extern const char string_3179[];
+extern const char str_Failed_to_write_stack_frame_u_in_stack_u[];
 
 // src: PC_PDB_2019 0x142702290
 bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInterface& akSaveLoadInterface, const IVirtualMachine& akVM, unsigned int auiStackID, unsigned int auiFrameIndex) const
@@ -315,7 +315,7 @@ bool BSScript::StackFrame::SaveFrame(BSStorage& arkStorage, const IVMSaveLoadInt
 
     if (!bResult)
     {
-        FormatTextBuffer(serrorText, sizeof(serrorText), string_3179, auiFrameIndex, auiStackID);
+        FormatTextBuffer(serrorText, sizeof(serrorText), str_Failed_to_write_stack_frame_u_in_stack_u, auiFrameIndex, auiStackID);
         akVM.PostCachedErrorToLogger(Internal::CachedErrorMessageImpl<char*>(serrorText), ErrorLogger::ERR_ERROR);
     }
     return bResult;

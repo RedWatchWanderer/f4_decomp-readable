@@ -1,9 +1,10 @@
 // Functions of Scaleform/gfx/GFx_FontResource in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <xmmintrin.h>
 #include <string.h>
 
 // @f4 0x142304dd0
-namespace ns_Scaleform_Alg_QuickSortSliced_GFx_FontResource {
+namespace ns_Scaleform_Alg_QuickSortSliced_Array {
 namespace {
 struct Range {
     uint16_t Index;
@@ -30,7 +31,7 @@ inline void Swap(Range& a, Range& b)
 }
 }
 
-void Scaleform_Alg_QuickSortSliced_GFx_FontResource(Array<Range>& arr, uint64_t start, uint64_t end, RangeLess less)
+void Scaleform_Alg_QuickSortSliced_Array(Array<Range>& arr, uint64_t start, uint64_t end, RangeLess less)
 {
     const int64_t Threshold = 9;
     if (end - start < 2)
@@ -97,12 +98,157 @@ void Scaleform_Alg_QuickSortSliced_GFx_FontResource(Array<Range>& arr, uint64_t 
         }
     }
 }
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_GFx_FontResource
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_Array
+
+// @f4 0x14230abd0
+namespace ns_Scaleform_GFx_FontData_GetGlyphBounds {
+namespace Scaleform
+{
+    typedef unsigned __int64 UPInt;
+
+    namespace Render
+    {
+        // src: Scaleform SDK (RectData<T>: the four edges)
+        template <class T>
+        struct RectData
+        {
+            T x1, y1, x2, y2;
+        };
+
+        // src: Scaleform SDK (Rect<T>)
+        template <class T>
+        class Rect : public RectData<T>
+        {
+        public:
+            Rect() {}
+            explicit Rect(T val) { SetRect(val, val, val, val); }
+
+            void SetRect(T l, T t, T r, T b)
+            {
+                this->x1 = l;
+                this->y1 = t;
+                this->x2 = r;
+                this->y2 = b;
+            }
+            void SetRectWH(T x, T y, T w, T h)
+            {
+                this->x1 = x;
+                this->y1 = y;
+                this->x2 = x + w;
+                this->y2 = y + h;
+            }
+            void SetWidth(T w) { this->x2 = this->x1 + w; }
+            void SetHeight(T h) { this->y2 = this->y1 + h; }
+            T Width() const { return this->x2 - this->x1; }
+            T Height() const { return this->y2 - this->y1; }
+            bool IsNormal() const { return this->x2 >= this->x1 && this->y2 >= this->y1; }
+        };
+
+        // src: Scaleform SDK (Render::Font; only the virtuals used here)
+        class Font
+        {
+        public:
+            virtual ~Font();
+            virtual void VirtualSlot01();
+            virtual void VirtualSlot02();
+            virtual void VirtualSlot03();
+            virtual void VirtualSlot04();
+            virtual float GetGlyphWidth(unsigned glyphIndex) const = 0;
+            virtual float GetGlyphHeight(unsigned glyphIndex) const = 0;
+            virtual Rect<float>& GetGlyphBounds(unsigned glyphIndex, Rect<float>* prect) const = 0;
+        };
+    }
+
+    namespace GFx
+    {
+        // src: Scaleform SDK (ShapeDataBase)
+        class ShapeDataBase
+        {
+        public:
+            void ComputeBound(Render::Rect<float>* pbound) const;
+        };
+
+        // src: Scaleform SDK (FontData; only the parts used here)
+        class FontData : public Render::Font
+        {
+        public:
+            // src: Scaleform SDK (FontData::AdvanceEntry: advance plus the glyph box in twips)
+            struct AdvanceEntry
+            {
+                float Advance;           // 00
+                short Left;              // 04
+                short Top;               // 06
+                unsigned short Width;    // 08
+                unsigned short Height;   // 0a
+            };
+
+            virtual float GetGlyphWidth(unsigned glyphIndex) const;
+            virtual float GetGlyphHeight(unsigned glyphIndex) const;
+            virtual Render::Rect<float>& GetGlyphBounds(unsigned glyphIndex, Render::Rect<float>* prect) const;
+
+            char pad08[0x48 - 0x08];
+            ShapeDataBase** pGlyphs;             // 48 ArrayLH<Ptr<ShapeDataBase>> data
+            UPInt GlyphsSize;                    // 50
+            char pad58[0x68 - 0x58];
+            AdvanceEntry* pAdvanceTable;         // 68 ArrayLH<AdvanceEntry> data
+            UPInt AdvanceTableSize;              // 70
+        };
+    }
+}
+
+using namespace Scaleform;
+
+// Twips per pixel (20.0f).
+extern const float real_41a00000;
+
+// src: PC_PDB_2019 0x14230abd0 (Scaleform/GFx/GFx_FontResource.cpp)
+// The glyph's bounds: from the advance table when present (in twips), else from its shape.
+Render::Rect<float>& GFx::FontData::GetGlyphBounds(unsigned glyphIndex, Render::Rect<float>* prect) const
+{
+    if ((glyphIndex & 0xFFFF) == 0xFFFF)
+    {
+        prect->x1 = prect->y1 = 0;
+        prect->SetWidth(GetGlyphWidth(glyphIndex));
+        prect->SetHeight(GetGlyphHeight(glyphIndex));
+    }
+    else if (glyphIndex < AdvanceTableSize)
+    {
+        const float fTwips = real_41a00000;
+        const AdvanceEntry& e = pAdvanceTable[glyphIndex];
+        float w = float(e.Width) / fTwips;
+        if (w == 0)
+            w = e.Advance;
+        float h = float(e.Height) / fTwips;
+        prect->x1 = float(e.Left) / fTwips;
+        prect->y1 = float(e.Top) / fTwips;
+        prect->SetWidth(w);
+        prect->SetHeight(h);
+    }
+    else
+    {
+        prect->SetRectWH(0, 0, 0, 0);
+        if (glyphIndex < GlyphsSize)
+        {
+            ShapeDataBase* pshape = pGlyphs[glyphIndex];
+            if (pshape)
+            {
+                // The game zeroes the 16-byte bounds with one aligned SSE store.
+                __declspec(align(16)) Render::Rect<float> bounds;
+                _mm_store_ps(&bounds.x1, _mm_setzero_ps());
+                pshape->ComputeBound(&bounds);
+                if (bounds.IsNormal())
+                    prect->SetRectWH(bounds.x1, bounds.y1, bounds.Width(), bounds.Height());
+            }
+        }
+    }
+    return *prect;
+}
+}   // namespace ns_Scaleform_GFx_FontData_GetGlyphBounds
 
 // @f4 0x14230efa0
-namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_GFx_FontResource {
+namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayPagedLH_POD {
 extern "C" {
-extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes[16];
+extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[16];
 }
 
 struct PathData {
@@ -116,7 +262,7 @@ struct PathDataDecoder {
 
     uint32_t ReadRawEdge(uint32_t pos, uint8_t* data) const {
         *data++ = pData->ValueAt(pos++);
-        uint32_t nb = Scaleform_GFx_PathDataDecoder_Sizes[data[-1] & 0xf];
+        uint32_t nb = Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[data[-1] & 0xf];
         for (uint32_t i = 0; i < nb; ++i) {
             *data++ = pData->ValueAt(pos++);
         }
@@ -227,12 +373,12 @@ uint32_t PathDataDecoder::ReadEdge(uint32_t idx, int32_t* edge) const {
     }
     return nb;
 }
-}   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_GFx_FontResource
+}   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayPagedLH_POD
 
 // @f4 0x14230f5f0
-namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_GFx_FontResource_2 {
+namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayUnsafeLH_POD {
 extern "C" {
-extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes_2[16];
+extern const uint8_t Scaleform_GFx_PathDataDecoder_Sizes_ArrayUnsafeLH_POD[16];
 }
 
 struct PathData {
@@ -245,7 +391,7 @@ struct PathDataDecoder {
 
     uint32_t ReadRawEdge(uint32_t pos, uint8_t* data) const {
         *data++ = pData->ValueAt(pos++);
-        uint32_t nb = Scaleform_GFx_PathDataDecoder_Sizes_2[data[-1] & 0xf];
+        uint32_t nb = Scaleform_GFx_PathDataDecoder_Sizes_ArrayUnsafeLH_POD[data[-1] & 0xf];
         for (uint32_t i = 0; i < nb; ++i) {
             *data++ = pData->ValueAt(pos++);
         }
@@ -356,11 +502,11 @@ uint32_t PathDataDecoder::ReadEdge(uint32_t idx, int32_t* edge) const {
     }
     return nb;
 }
-}   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_GFx_FontResource_2
+}   // namespace ns_Scaleform_GFx_PathDataDecoder_ReadEdge_ArrayUnsafeLH_POD
 
 // @f4 0x142313670
 namespace ns_Scaleform_GFx_FontResource_calcLowerUpperTop {
-extern const char string_2565[];
+extern const char str_Font_s_s_s_has_no_hinting_chars_any_of_H[];
 
 namespace Scaleform {
 
@@ -451,7 +597,7 @@ void FontResource::calcLowerUpperTop(Log* log)
 
     if (log) {
         log->LogWarning(
-            string_2565,
+            str_Font_s_s_s_has_no_hinting_chars_any_of_H,
             pFont->GetName(),
             pFont->IsBold() ? " Bold" : "",
             pFont->IsItalic() ? " Italic" : "");

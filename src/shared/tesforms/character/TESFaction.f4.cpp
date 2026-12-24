@@ -187,7 +187,7 @@ inline void* AllocateFromHeap(size_t size)
 }
 
 struct EntryName {
-    void BGSLocalizedString_ctor_void();
+    void BGSLocalizedString_ctor();
 
     void* text;
 };
@@ -206,8 +206,8 @@ struct Entry {
 
     Entry()
     {
-        name.BGSLocalizedString_ctor_void();
-        label.BGSLocalizedString_ctor_void();
+        name.BGSLocalizedString_ctor();
+        label.BGSLocalizedString_ctor();
         data.TESTexture_ctor();
     }
 
@@ -401,7 +401,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void GROUP_REACTION_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_GROUP_REACTION(SaveSource* a_source, void* a_target)
@@ -409,7 +409,7 @@ bool TESFile_GetChunkDataStructStream_GROUP_REACTION(SaveSource* a_source, void*
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         GROUP_REACTION_LoadFrom(a_target, &buffer);
     }
@@ -425,21 +425,21 @@ namespace ns_ConcreteObjectFormFactory_TESFaction_14_53_5_ctor {
 class TESFaction;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1405a7050 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1405a7050(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1405a7050();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1405a7050* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1405a7050 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1405a7050(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

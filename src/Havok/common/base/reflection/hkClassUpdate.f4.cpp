@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x1419437b0
-namespace ns_hkClass_updateMetadataInplace_hkClass_int {
+namespace ns_hkClass_updateMetadataInplace_hkClassUpdate {
 class hkMemoryAllocator
 {
 public:
@@ -58,4 +58,4 @@ void hkClass::updateMetadataInplace(hkClass** c, int sourceVersion)
     for (int i = 0; c[i] != 0; ++i)
         updateMetadataInplace(c[i], updated, sourceVersion);
 }
-}   // namespace ns_hkClass_updateMetadataInplace_hkClass_int
+}   // namespace ns_hkClass_updateMetadataInplace_hkClassUpdate

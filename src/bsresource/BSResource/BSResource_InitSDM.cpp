@@ -2,7 +2,7 @@
 #include "BSSpinLock.h"
 #include <emmintrin.h>
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 namespace BSResource {
     namespace Private { void RegisterDefaultLocations(bool abClearCacheDrives); }
@@ -13,7 +13,7 @@ namespace BSResource {
 }
 
 extern "C" const void* const BSResource_GlobalLocations_vftable[];
-void BSTSingletonSDMBase_InitSDM_BSResource_3();
+void BSTSingletonSDMBase_InitSDM_ExtensionToDB();
 void* BSResource_GlobalPaths_ctor(void* apBuffer);
 void* BSResource_EventSources_ctor(void* apBuffer);
 void* BSResource_DevNull_ctor(void* apBuffer);
@@ -28,13 +28,13 @@ namespace {
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
 struct GlobalLocations;
-extern GlobalLocations* BSTSingletonSDMBase_pinstanceS_337;
+extern GlobalLocations* BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 
 struct GlobalLocationsSDM {
     GlobalLocationsSDM();
@@ -52,13 +52,13 @@ struct GlobalLocations : GlobalLocationsSDM {
     uint64_t uiLast;
 };
 
-inline GlobalLocationsSDM::GlobalLocationsSDM() : bInitialized(false) { BSTSingletonSDMBase_pinstanceS_337 = static_cast<GlobalLocations*>(this); }
+inline GlobalLocationsSDM::GlobalLocationsSDM() : bInitialized(false) { BSTSingletonSDMBase_pinstanceS_GlobalLocations = static_cast<GlobalLocations*>(this); }
 
 extern GlobalLocations BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer_cBuffer;
 struct GlobalPaths { uint8_t pad00[0x30]; GlobalLocations* pLocations; };
-extern GlobalPaths* BSTSingletonSDMBase_pinstanceS_338;
-extern BSResource::DevNull* BSTSingletonSDMBase_pinstanceS_339;
-extern void* BSTSingletonSDMBase_pinstanceS_341;
+extern GlobalPaths* BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+extern BSResource::DevNull* BSTSingletonSDMBase_pinstanceS_DevNull;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSources;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer_cBuffer[0x40];
 extern BSResource::DevNull BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer_cBuffer;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer_cBuffer[0x10];
@@ -70,21 +70,21 @@ inline void operator delete(void*, void*) {}
 void BSResource::InitSDM(bool abClearCacheDrives)
 {
     MemoryContextScope context(9);
-    if (!BSTSingletonSDMBase_pinstanceS_337) {
+    if (!BSTSingletonSDMBase_pinstanceS_GlobalLocations) {
         GlobalLocations* p = new (&BSTSingletonSDMOpStaticBuffer_BSResource_GlobalLocations_QBuffer_cBuffer) GlobalLocations;
         p->bInitialized = true;
-        BSTSingletonSDMBase_pinstanceS_337 = p;
+        BSTSingletonSDMBase_pinstanceS_GlobalLocations = p;
     }
-    BSTSingletonSDMBase_InitSDM_BSResource_3();
+    BSTSingletonSDMBase_InitSDM_ExtensionToDB();
     Private::RegisterDefaultLocations(abClearCacheDrives);
     ReadBuffer::InitSDM();
-    if (!BSTSingletonSDMBase_pinstanceS_338)
-        BSTSingletonSDMBase_pinstanceS_338 = (GlobalPaths*)BSResource_GlobalPaths_ctor(BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer_cBuffer);
-    BSTSingletonSDMBase_pinstanceS_338->pLocations = BSTSingletonSDMBase_pinstanceS_337;
-    if (!BSTSingletonSDMBase_pinstanceS_339)
-        BSTSingletonSDMBase_pinstanceS_339 = (BSResource::DevNull*)BSResource_DevNull_ctor(&BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer_cBuffer);
-    if (!BSTSingletonSDMBase_pinstanceS_341)
-        BSTSingletonSDMBase_pinstanceS_341 = BSResource_EventSources_ctor(BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_GlobalPaths)
+        BSTSingletonSDMBase_pinstanceS_GlobalPaths = (GlobalPaths*)BSResource_GlobalPaths_ctor(BSTSingletonSDMOpStaticBuffer_BSResource_GlobalPaths_QBuffer_cBuffer);
+    BSTSingletonSDMBase_pinstanceS_GlobalPaths->pLocations = BSTSingletonSDMBase_pinstanceS_GlobalLocations;
+    if (!BSTSingletonSDMBase_pinstanceS_DevNull)
+        BSTSingletonSDMBase_pinstanceS_DevNull = (BSResource::DevNull*)BSResource_DevNull_ctor(&BSTSingletonSDMOpStaticBuffer_BSResource_DevNull_QBuffer_cBuffer);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSources)
+        BSTSingletonSDMBase_pinstanceS_EventSources = BSResource_EventSources_ctor(BSTSingletonSDMOpStaticBuffer_BSResource_EventSources_QBuffer_cBuffer);
     Archive2::InitSDM();
     SDirectory2::InitSDM();
 }

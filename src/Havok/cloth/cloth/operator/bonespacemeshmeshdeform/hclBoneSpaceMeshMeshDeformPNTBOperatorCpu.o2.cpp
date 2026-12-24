@@ -7,46 +7,46 @@
 #include <intrin.h>
 
 // @f4 0x141eb6980
-namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_void {
+namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hclBoneSpaceMeshMeshDeformPNTBOperatorCp {
 extern "C" {
     extern void* hclBoneSpaceMeshMeshDeformPNTBOperator_vftable[];
     void __fastcall hclBoneSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
     void __fastcall hkStringPtr_operator_assign_char(void* dst, const char* s);
 }
 
-struct _141eb6980_Arr {
+struct Arr {
     void* data;
     uint32_t size;
     uint32_t cap;
-    _141eb6980_Arr() : data(0), size(0), cap(0x80000000u) {}
+    Arr() : data(0), size(0), cap(0x80000000u) {}
 };
 
-struct _141eb6980_Base {
+struct Base {
     void* vtbl;
     uint8_t pad08[8];
     uint8_t nameSlot[0x88];
-    _141eb6980_Base(uint32_t id) { hclBoneSpaceMeshMeshDeformOperator_ctor(this, id); }
+    Base(uint32_t id) { hclBoneSpaceMeshMeshDeformOperator_ctor(this, id); }
 };
 
-struct _141eb6980_Mid : public _141eb6980_Base {
-    _141eb6980_Mid(uint32_t id) : _141eb6980_Base(id) {
+struct Mid : public Base {
+    Mid(uint32_t id) : Base(id) {
         vtbl = hclBoneSpaceMeshMeshDeformPNTBOperator_vftable;
     }
 };
 
-struct _141eb6980_Op : public _141eb6980_Mid {
-    _141eb6980_Arr a1;
-    _141eb6980_Arr a2;
+struct LocalOp : public Mid {
+    Arr a1;
+    Arr a2;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
-    _141eb6980_Op();
+    LocalOp();
 };
 
-_141eb6980_Op::_141eb6980_Op() : _141eb6980_Mid(0x1d) {
+LocalOp::LocalOp() : Mid(0x1d) {
     hkStringPtr_operator_assign_char(nameSlot, "Bone-Space Mesh Mesh Deform Operator (PNTB)");
 }
-}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_void
+}   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_ctor_hclBoneSpaceMeshMeshDeformPNTBOperatorCp
 
 // @f4 0x141eb69f0
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_dtor {
@@ -181,7 +181,7 @@ void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsig
 // @f4 0x141eb6b80
 namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu {
 extern "C" DWORD hkMonitorStream_m_instance;
-extern "C" const char string_92[];
+extern "C" const char str_Et[];
 
 struct TimerEntry
 {
@@ -378,6 +378,6 @@ void hclBoneSpaceMeshMeshDeformPNTBOperator::executeCpu(hclBuffer const& inputMe
         }
     }
 
-    timer_begin(tls, string_92);
+    timer_begin(tls, str_Et);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu

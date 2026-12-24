@@ -7,7 +7,7 @@
 #include "BSFixedString.h"
 
 // @f4 0x140265bd0
-namespace ns_NVFlex_DebrisNode_ctor_void {
+namespace ns_NVFlex_DebrisNode_ctor {
 struct Object;
 struct Type;
 
@@ -33,26 +33,26 @@ struct Type
 	volatile long u8;
 };
 
-extern Type* BSTSingletonSDMBase_pinstanceS_56;
-extern char string_110[];
+extern Type* BSTSingletonSDMBase_pinstanceS_NVFlex;
+extern char str_FLEX[];
 extern void* NVFlex_DebrisNode_vftable[];
-void BSNiNode_ctor_void();
-void NiObjectNET_SetName_NiObjectNET_2(Object*, const BSFixedString&);
+void BSNiNode_ctor();
+void NiObjectNET_SetName_2(Object*, const BSFixedString&);
 
 Object* NVFlex_DebrisNode_ctor(Object* apThis)
 {
-	BSNiNode_ctor_void();
+	BSNiNode_ctor();
 	apThis->pVtable = NVFlex_DebrisNode_vftable;
-	Type* v0 = (Type*)BSTSingletonSDMBase_pinstanceS_56;
+	Type* v0 = (Type*)BSTSingletonSDMBase_pinstanceS_NVFlex;
 	apThis->p140 = v0;
 	if (v0)
 	{
 	_InterlockedIncrement(&v0->u8);
 	}
-	NiObjectNET_SetName_NiObjectNET_2(apThis, BSFixedString((const char*)string_110));
+	NiObjectNET_SetName_2(apThis, BSFixedString((const char*)str_FLEX));
 	return apThis;
 }
-}   // namespace ns_NVFlex_DebrisNode_ctor_void
+}   // namespace ns_NVFlex_DebrisNode_ctor
 
 // @f4 0x140265cb0
 namespace ns_NVFlex_DebrisNode_dtor {

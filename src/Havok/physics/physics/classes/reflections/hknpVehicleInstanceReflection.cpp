@@ -279,7 +279,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }   // namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_clearAndDeallocate
 
 // @f4 0x141e09af0
-namespace ns_hkArray_clearAndDeallocate_hknpVehicleInstanceReflection {
+namespace ns_hkArray_clearAndDeallocate_hknpVehicleInstance {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x141e09af0)
 
 struct hkMemoryAllocator {
@@ -314,7 +314,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleInstanceReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleInstance
 
 // @f4 0x142b12b90
 namespace ns_init_hknpVehicleInstanceClass {
@@ -338,8 +338,8 @@ extern void (*hknpVehicleInstanceTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hknpVehicleInstanceTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hknpVehicleInstanceTypeInfo_m_vtable;
 extern unsigned __int64 hknpVehicleInstanceTypeInfo_m_size;
-extern char string_2272[];
-extern char string_2273[];
+extern char str_hknpVehicleInstance[];
+extern char str_hknpVehicleInstance_2[];
 void* getVtablehknpVehicleInstance();
 void finishLoadedObjecthknpVehicleInstance();
 void cleanupLoadedObjecthknpVehicleInstance();
@@ -347,8 +347,8 @@ void cleanupLoadedObjecthknpVehicleInstance();
 void init_hknpVehicleInstanceTypeInfo()
 {
 	void* pResult = getVtablehknpVehicleInstance();
-	hknpVehicleInstanceTypeInfo = string_2272;
-	hknpVehicleInstanceTypeInfo_m_scopedName = string_2273;
+	hknpVehicleInstanceTypeInfo = str_hknpVehicleInstance;
+	hknpVehicleInstanceTypeInfo_m_scopedName = str_hknpVehicleInstance_2;
 	hknpVehicleInstanceTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpVehicleInstance;
 	hknpVehicleInstanceTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpVehicleInstance;
 	hknpVehicleInstanceTypeInfo_m_vtable = pResult;

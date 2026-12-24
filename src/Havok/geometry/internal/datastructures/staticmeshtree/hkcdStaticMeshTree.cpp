@@ -2,6 +2,10 @@
 #include "f4_common.h"
 #include <cstdint>
 #include "hkPlanarPrelude.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <intrin.h>
 
 // @f4 0x14186f230
 namespace ns_hkcdStaticMeshTreeBase_Connectivity_reset {
@@ -667,7 +671,7 @@ bool hkcdStaticMeshTreeBase::getSectionFilter(const hkArray& filter, int section
 }   // namespace ns_hkcdStaticMeshTreeBase_getSectionFilter
 
 // @f4 0x14186faa0
-namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_hkcdStaticMeshTree {
+namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_Tree {
 // hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(const hkcdStaticMeshTreeBase&, const NodeContext&, unsigned int*)
 // src: PC_PDB_2019 0x14186faa0 (function and parameter names)
 // src: PDB 1.10.155 (hkcdStaticTree::Tree, DynamicStorage5, Codec3Axis, Codec3Axis5, Slot, NodeContext, Filtering and hkcdStaticMeshTreeBase: their members and
@@ -811,4 +815,17 @@ bool hkcdStaticTree::Filtering<1>::computeFilter<hkcdStaticMeshTreeBase>(const h
     }
     return get(clusters, node.m_index);
 }
-}   // namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_hkcdStaticMeshTree
+}   // namespace ns_hkcdStaticTree_Filtering_1_computeFilter_hkcdStaticMeshTreeBase_Tree
+
+// @f4 0x142ae1f30
+namespace ns_init_hkcdStaticMeshTreeBase_s_zeroDistance {
+extern __m128 hkcdStaticMeshTreeBase_s_zeroDistance;
+
+// Static initializer: all four lanes of the vector constant hold 0.0001f.
+void init_hkcdStaticMeshTreeBase_s_zeroDistance()
+{
+    float value = 0.0001f;
+    __m128 v = _mm_load_ss(&value);
+    hkcdStaticMeshTreeBase_s_zeroDistance = _mm_shuffle_ps(v, v, 0);
+}
+}   // namespace ns_init_hkcdStaticMeshTreeBase_s_zeroDistance

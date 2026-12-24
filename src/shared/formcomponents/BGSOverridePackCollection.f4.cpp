@@ -9,7 +9,7 @@
 // @f4 0x140145b20
 namespace ns_BGSOverridePackCollection_LoadOverridePack {
 // src: PC_PDB_2019 0x140145b20
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class TESFile {};
 
@@ -26,12 +26,12 @@ public:
 };
 
 int TESFile_GetTESChunk(TESFile* apFile);
-bool TESFile_GetChunkData_void_u_int(TESFile* apFile, void* apOut, unsigned int aSize);
+bool TESFile_GetChunkData_uint(TESFile* apFile, void* apOut, unsigned int aSize);
 
 // src: PC_PDB_2019 0x140145b20
 struct ScopedTag {
-    ScopedTag() : saved(etMemContextS_2) { etMemContextS_2 = 0x62; }
-    ~ScopedTag() { etMemContextS_2 = saved; }
+    ScopedTag() : saved(etMemContextS) { etMemContextS = 0x62; }
+    ~ScopedTag() { etMemContextS = saved; }
     unsigned int saved;
 };
 
@@ -42,12 +42,12 @@ void BGSOverridePackCollection::LoadOverridePack(TESFile* apFile)
         return;
     unsigned int uitempint;
     switch (TESFile_GetTESChunk(apFile)) {
-    case 0x524f434f: uitempint = 0; TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4); f10 = uitempint; break;
-    case 0x524f4345: uitempint = 0; TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4); f20 = uitempint; break;
-    case 0x4c504346: uitempint = 0; TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4); f28 = uitempint; break;
-    case 0x524c4352: uitempint = 0; TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4); f30 = uitempint; break;
-    case 0x524f5053: uitempint = 0; TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4); f08 = uitempint; break;
-    case 0x524f5747: uitempint = 0; TESFile_GetChunkData_void_u_int(apFile, &uitempint, 4); f18 = uitempint; break;
+    case 0x524f434f: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f10 = uitempint; break;
+    case 0x524f4345: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f20 = uitempint; break;
+    case 0x4c504346: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f28 = uitempint; break;
+    case 0x524c4352: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f30 = uitempint; break;
+    case 0x524f5053: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f08 = uitempint; break;
+    case 0x524f5747: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); f18 = uitempint; break;
     }
 }
 }   // namespace ns_BGSOverridePackCollection_LoadOverridePack

@@ -92,7 +92,7 @@ typedef struct {
   void (*free_fcn)(void *ptr);
 } XML_Memory_Handling_Suite;
 XML_Bool __cdecl
-XML_ParserReset_2(XML_Parser parser, const XML_Char *encoding);
+XML_ParserReset(XML_Parser parser, const XML_Char *encoding);
 typedef void (__cdecl *XML_StartElementHandler) (void *userData,
                                                  const XML_Char *name,
                                                  const XML_Char **atts);
@@ -392,10 +392,10 @@ typedef enum XML_Error  Processor(XML_Parser parser,
                                          const char *start,
                                          const char *end,
                                          const char **endPtr);
-void dtdReset_2(DTD *p, const XML_Memory_Handling_Suite *ms);
+void dtdReset(DTD *p, const XML_Memory_Handling_Suite *ms);
 static void  poolClear(STRING_POOL *);
 void
-parserInit_XML_ParserStruct_char(XML_Parser parser, const XML_Char *encodingName);
+parserInit(XML_Parser parser, const XML_Char *encodingName);
 struct XML_ParserStruct {
   void *m_userData;
   void *m_handlerArg;
@@ -489,7 +489,7 @@ struct XML_ParserStruct {
   unsigned long m_hash_secret_salt;
 };
 void
-parserInit_XML_ParserStruct_char(XML_Parser parser, const XML_Char *encodingName)
+parserInit(XML_Parser parser, const XML_Char *encodingName)
 ;
 static void 
 moveToFreeBindingList(XML_Parser parser, BINDING *bindings)
@@ -502,7 +502,7 @@ moveToFreeBindingList(XML_Parser parser, BINDING *bindings)
   }
 }
 void
-dtdReset_2(DTD *p, const XML_Memory_Handling_Suite *ms)
+dtdReset(DTD *p, const XML_Memory_Handling_Suite *ms)
 ;
 static void 
 poolClear(STRING_POOL *pool)
@@ -526,7 +526,7 @@ poolClear(STRING_POOL *pool)
 
 /* src: expat 2.1.0, the library's own source (name bound in the shared map) */
 XML_Bool __cdecl
-XML_ParserReset_2(XML_Parser parser, const XML_Char *encodingName)
+XML_ParserReset(XML_Parser parser, const XML_Char *encodingName)
 {
   TAG *tStk;
   OPEN_INTERNAL_ENTITY *openEntityList;
@@ -554,7 +554,7 @@ XML_ParserReset_2(XML_Parser parser, const XML_Char *encodingName)
     (parser->m_unknownEncodingRelease)((parser->m_unknownEncodingData));
   poolClear(&(parser->m_tempPool));
   poolClear(&(parser->m_temp2Pool));
-  parserInit_XML_ParserStruct_char(parser, encodingName);
-  dtdReset_2((parser->m_dtd), &parser->m_mem);
+  parserInit(parser, encodingName);
+  dtdReset((parser->m_dtd), &parser->m_mem);
   return ((XML_Bool) 1);
 }

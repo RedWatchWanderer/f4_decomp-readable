@@ -1001,8 +1001,8 @@ class IMovementPlannerDirectControl;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;              // BSUntypedPointerHandle<21,5>::hNull
 extern NiPointer<PlayerCharacter> pPlayer_2;                  // the player
 extern Actor* TESObjectREFR_pPlayerRefr;                             // the actor the player controls while he uses furniture
-extern TESForm* pXMarker_2;                           // the marker object without a heading
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;                          // Calendar::pinstanceS
+extern TESForm* pXMarker;                           // the marker object without a heading
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;                          // Calendar::pinstanceS
 extern const uint64_t IMovementSetState_TypeString;                     // interface id of IMovementPlannerDirectControl
 extern const float DEG_TO_RAD_AIProcess_High;                        // DEG_TO_RAD
 extern const NiPoint3 DefaultRotationSpeedMultS_AIProcess_High;                     // DefaultRotationSpeedMultS
@@ -1499,7 +1499,7 @@ class ActorEquipManager
 public:
     void UnequipItems(Actor* apActor, const BSScrapArray<EquippedItem>& arItems, bool abQueue);
 };
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;                 // ActorEquipManager::pinstanceS
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;                 // ActorEquipManager::pinstanceS
 
 // Adds the visited equipped item to an array.
 struct CollectEquippedItem
@@ -1598,9 +1598,9 @@ extern "C"
     void AIProcess_ForEachEquippedItem_lambda_953a2414(AIProcess* apProcess, unsigned char aucSlot, const CollectEquippedItem& arFunctor);   // AIProcess::ForEachEquippedItem
     void BSVisit_TraverseScenegraphNPCollision_lambda_f0f7eb1d(NiAVObject* apObject, const DisableNodeCollision& arFunctor);  // BSVisit::TraverseScenegraphNPCollision
     const MovementControllerNPCPtr& Actor_QMovementControllerNPC(const Actor* apActor);             // Actor::QMovementControllerNPC
-    void Actor_BuildRequest_Actor_2(Actor* apActor, const BSPathingRequestPtr& aspRequest, const NiPoint3& arGoal, TESObjectCELL* apCell,
+    void Actor_BuildRequest_TESObjectCELL(Actor* apActor, const BSPathingRequestPtr& aspRequest, const NiPoint3& arGoal, TESObjectCELL* apCell,
         TESWorldSpace* apWorld, float afRadius, BSPathingAvoidNodeArray* apAvoidNodes, bool abIgnoreLocks);   // Actor::BuildRequest
-    bool Actor_SetPathfindingGoal_Actor(Actor* apActor, const BSPathingRequestPtr& aspRequest);       // Actor::SetPathfindingGoal
+    bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* apActor, const BSPathingRequestPtr& aspRequest);       // Actor::SetPathfindingGoal
     bool Actor_GetCurrentPathingRequest(Actor* apActor, BSPathingRequestPtr& aspRequest);             // Actor::GetCurrentPathingSolution
     void Actor_MakeMovementParametersRun(Actor* apActor, IMovementParametersPtr& aspParameters);       // Actor::MakeMovementParametersRun
 }
@@ -1784,7 +1784,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                         {
                                             const float fSpeed = fNormalizedSpeedForPlayerToPathToFurnitureS_uValue_str;
                                             PathingRequestPtr spRequest(new PathingRequest());
-                                            Actor_BuildRequest_Actor_2(apActor, spRequest, pMiddleHigh->FurnitureEntryPoint, spcurrentFurniture->GetParentCell(),
+                                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurnitureEntryPoint, spcurrentFurniture->GetParentCell(),
                                                 spcurrentFurniture->GetWorldSpace(), fAIMarkerDestinationRadius_uValue_str, 0, false);
                                             const float fAngleTolerance = DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str;
                                             spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, fAngleTolerance);
@@ -1824,7 +1824,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                                 }
                                             }
                                             spRequest->SetGoalExact();
-                                            if (!Actor_SetPathfindingGoal_Actor(apActor, spRequest))
+                                            if (!Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest))
                                             {
                                                 bDone = true;
                                             }
@@ -1867,10 +1867,10 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 else if (spcurrentFurniture && spcurrentFurniture->GetDistanceSqFromReference(apActor, false, false, true) > 40000.0f)
                                 {
                                     PathingRequestPtr spRequest(new PathingRequest());
-                                    Actor_BuildRequest_Actor_2(apActor, spRequest, spcurrentFurniture->data.Location, spcurrentFurniture->GetParentCell(),
+                                    Actor_BuildRequest_TESObjectCELL(apActor, spRequest, spcurrentFurniture->data.Location, spcurrentFurniture->GetParentCell(),
                                         spcurrentFurniture->GetWorldSpace(), 200.0f, 0, false);
                                     spRequest->SetGoalLoose();
-                                    if (!Actor_SetPathfindingGoal_Actor(apActor, spRequest))
+                                    if (!Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest))
                                         return;
                                     if (spcurrentFurniture->Get3D())
                                     {
@@ -1923,13 +1923,13 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         if (apActor != GetPlayer() && kToMount.XYLength() > fAIMarkerDestinationRadius_uValue_str && !apActor->DidPathingFail())
                         {
                             PathingRequestPtr spRequest(new PathingRequest());
-                            Actor_BuildRequest_Actor_2(apActor, spRequest, pMiddleHigh->MountPosition, pRefActor->GetParentCell(), pRefActor->GetWorldSpace(),
+                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->MountPosition, pRefActor->GetParentCell(), pRefActor->GetWorldSpace(),
                                 fAIMarkerDestinationRadius_uValue_str, 0, false);
                             spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str);
                             spRequest->ClearAllowPartialPath();
                             bNotPathing = false;
                             spRequest->SetGoalExact();
-                            Actor_SetPathfindingGoal_Actor(apActor, spRequest);
+                            Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest);
                         }
                         else
                         {
@@ -2064,7 +2064,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     if (pPackage->GetOncePerDay() && (!pPackage->GetSchedule() || pPackage->GetSchedule()->iDuration == 0) &&
                         pPackage->GetPackageType() == PACKAGE_TRAVEL)
                     {
-                        apActor->SetRunOnceExtraPackage(pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                        apActor->SetRunOnceExtraPackage(pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     }
 
                     ActorPackage* pActorPackage = CurrentPackage.pPackage ? &CurrentPackage : 0;
@@ -2074,7 +2074,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         BSScrapArray<EquippedItem> itemArray;
                         AIProcess_ForEachEquippedItem_lambda_953a2414(apActor->pCurrentProcess, 0x2b, CollectEquippedItem(itemArray));
                         AIProcess_ForEachEquippedItem_lambda_953a2414(apActor->pCurrentProcess, 0x2c, CollectEquippedItem(itemArray));
-                        BSTSingletonSDMBase_pinstanceS_71->UnequipItems(apActor, itemArray, false);
+                        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipItems(apActor, itemArray, false);
                     }
                 }
                 // Q14: separate returns, as above
@@ -2110,22 +2110,22 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     if (spcurrentFurniture && !spcurrentFurniture->Get3D())
                     {
                         PathingRequestPtr spRequest(new PathingRequest());
-                        Actor_BuildRequest_Actor_2(apActor, spRequest, spcurrentFurniture->data.Location, TESPackage_GetLocationCell(pPackage, apActor),
+                        Actor_BuildRequest_TESObjectCELL(apActor, spRequest, spcurrentFurniture->data.Location, TESPackage_GetLocationCell(pPackage, apActor),
                             pPackage->GetLocationWorld(apActor), fAIFurnitureDestinationRadius_uValue_str, 0, false);
                         spRequest->SetGoalExact();
-                        if (!Actor_SetPathfindingGoal_Actor(apActor, spRequest))
+                        if (!Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest))
                             return;
                     }
                     else if (spcurrentFurniture && spcurrentFurniture->Get3D() && CalculateFurnitureEntryPointandAnimation(*apActor, false))
                     {
                         pMiddleHigh->hCurrentFurniture = GetReferenceHandle(pRef);
                         PathingRequestPtr spRequest(new PathingRequest());
-                        Actor_BuildRequest_Actor_2(apActor, spRequest, pMiddleHigh->FurnitureEntryPoint, TESPackage_GetLocationCell(pPackage, apActor),
+                        Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurnitureEntryPoint, TESPackage_GetLocationCell(pPackage, apActor),
                             pPackage->GetLocationWorld(apActor), fAIMarkerDestinationRadius_uValue_str, 0, false);
                         spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str);
                         spRequest->ClearAllowPartialPath();
                         spRequest->SetGoalExact();
-                        if (!Actor_SetPathfindingGoal_Actor(apActor, spRequest))
+                        if (!Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest))
                             return;
                     }
                     else
@@ -2153,7 +2153,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 return;
                             PathingRequestFlyLandPtr spLandRequest(new PathingRequestFlyLand());
                             spLandRequest->hRef = apActor->GetHandle();
-                            if (pRef && pRef->GetBaseForm() != pXMarker_2)
+                            if (pRef && pRef->GetBaseForm() != pXMarker)
                                 spLandRequest->SetGoalAngleToFace(pRef->data.Angle.z, 0.0f);
                             const PathingRequestFlyLand::LAND_TYPE eLandType = pRef && TESObjectREFR_IsDragonCrashMarker(pRef) ? PathingRequestFlyLand::LAND_CRASH : PathingRequestFlyLand::LAND_NORMAL;
                             spLandRequest->eLandType = eLandType;
@@ -2176,7 +2176,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     {
                         if (TESPackage_GetLocationCell(pPackage, apActor) || pPackage->GetLocationWorld(apActor))
                         {
-                            Actor_BuildRequest_Actor_2(apActor, spRequest, goalLocation, pPackage->GetSecondLocationCell(apActor),
+                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, goalLocation, pPackage->GetSecondLocationCell(apActor),
                                 pPackage->GetSecondLocationWorld(apActor), fRadius, 0, false);
                         }
                     }
@@ -2184,7 +2184,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     {
                         if (TESPackage_GetLocationCell(pPackage, apActor) || pPackage->GetLocationWorld(apActor))
                         {
-                            Actor_BuildRequest_Actor_2(apActor, spRequest, goalLocation, TESPackage_GetLocationCell(pPackage, apActor),
+                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, goalLocation, TESPackage_GetLocationCell(pPackage, apActor),
                                 pPackage->GetLocationWorld(apActor), fRadius, 0, false);
                         }
                     }
@@ -2206,7 +2206,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         Actor_MakeMovementParametersRun(apActor, spparameters);
                         spRequest->spMovementParameters = spparameters;
                     }
-                    if (!Actor_SetPathfindingGoal_Actor(apActor, spRequest))
+                    if (!Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest))
                         return;
                 }
             }
@@ -2249,9 +2249,9 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             (fDistanceSq > fRadius * fRadius && bNotPathing))
                         {
                             PathingRequestPtr spRequest(new PathingRequest());
-                            Actor_BuildRequest_Actor_2(apActor, spRequest, rTargetLocation, splocactor->GetParentCell(), splocactor->GetWorldSpace(), fRadius, 0, false);
+                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, rTargetLocation, splocactor->GetParentCell(), splocactor->GetWorldSpace(), fRadius, 0, false);
                             spRequest->SetGoalLoose();
-                            bNotPathing = !Actor_SetPathfindingGoal_Actor(apActor, spRequest);
+                            bNotPathing = !Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest);
                             if (bNotPathing)
                                 return;
                             pMiddleHigh->LastFollowPosition = rTargetLocation;

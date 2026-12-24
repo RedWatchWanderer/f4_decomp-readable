@@ -6,12 +6,12 @@ namespace ns_Scaleform_Render_Font_calcLowerUpperTop {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_Font.cpp, Font::calcLowerUpperTop
 // src: PC_PDB_2019 0x1424686a0
 
-extern const unsigned char string_2561[10];
-extern const unsigned char string_2562[6];
-extern const char string_2[];
-extern const char string_2563[];
-extern const char string_2564[];
-extern const char string_2665[];
+extern const unsigned char str_HEFTUVWXZ[10];
+extern const unsigned char str_zxvwy[6];
+extern const char str_empty[];
+extern const char str_Italic[];
+extern const char str_Bold[];
+extern const char str_Font_s_s_s_No_hinting_chars_any_of_HEFTU[];
 
 namespace Scaleform {
 
@@ -91,8 +91,8 @@ void Font::calcLowerUpperTop(GlyphCache* log)
     {
         UByte upperCaseCandidates[10];
         UByte lowerCaseCandidates[6];
-        memcpy(upperCaseCandidates, string_2561, sizeof(upperCaseCandidates));
-        memcpy(lowerCaseCandidates, string_2562, sizeof(lowerCaseCandidates));
+        memcpy(upperCaseCandidates, str_HEFTUVWXZ, sizeof(upperCaseCandidates));
+        memcpy(lowerCaseCandidates, str_zxvwy, sizeof(lowerCaseCandidates));
 
         const UByte* p;
         for (p = upperCaseCandidates; *p; ++p)
@@ -128,10 +128,10 @@ void Font::calcLowerUpperTop(GlyphCache* log)
     else
     {
         if (log)
-            Scaleform_Render_GlyphCache_LogWarning(log, string_2665,
+            Scaleform_Render_GlyphCache_LogWarning(log, str_Font_s_s_s_No_hinting_chars_any_of_HEFTU,
                             GetName(),
-                            IsBold() ? string_2564 : string_2,
-                            IsItalic() ? string_2563 : string_2);
+                            IsBold() ? str_Bold : str_empty,
+                            IsItalic() ? str_Italic : str_empty);
         LowerCaseTop = -1;
         UpperCaseTop = -1;
     }

@@ -5,13 +5,13 @@
 // @f4 0x141f901a0
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclTransitionConstraintSetCpu_3 {
+namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor_EmptyFunctor {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
-    extern const char string_92[];
+    extern const char str_Et[];
 }
 
 class ClothMonitorStream {
@@ -47,7 +47,7 @@ public:
         char* end = m_stream->m_end;
         if (end < m_stream->m_capacityMinus16) {
             ClothMonitorTimerCmd* h = reinterpret_cast<ClothMonitorTimerCmd*>(end);
-            h->m_commandAndMonitor = string_92;
+            h->m_commandAndMonitor = str_Et;
             h->m_time0 = static_cast<uint32_t>(__rdtsc());
             m_stream->m_end = end + 16;
         }
@@ -260,20 +260,20 @@ void hclTransitionConstraintSet::applyConstraintSetGeneric<hclSimdVectorAccessor
 
     timer.finish();
 }
-}   // namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclTransitionConstraintSetCpu_3
+}   // namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor_EmptyFunctor
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141f90610
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclTransitionConstraintSetCpu_4 {
+namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor_PreserveVelocityFunctor {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 
 extern "C" {
     extern uint32_t hkMonitorStream_m_instance;
-    extern const char string_92[];
+    extern const char str_Et[];
 }
 
 class ClothMonitorStream {
@@ -309,7 +309,7 @@ public:
         char* end = m_stream->m_end;
         if (end < m_stream->m_capacityMinus16) {
             ClothMonitorTimerCmd* h = reinterpret_cast<ClothMonitorTimerCmd*>(end);
-            h->m_commandAndMonitor = string_92;
+            h->m_commandAndMonitor = str_Et;
             h->m_time0 = static_cast<uint32_t>(__rdtsc());
             m_stream->m_end = end + 16;
         }
@@ -530,6 +530,6 @@ void hclTransitionConstraintSet::applyConstraintSetGeneric<hclSimdVectorAccessor
 
     timer.finish();
 }
-}   // namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclTransitionConstraintSetCpu_4
+}   // namespace ns_hclTransitionConstraintSet_applyConstraintSetGeneric_hclSimdVectorAccessor_PreserveVelocityFunctor
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")

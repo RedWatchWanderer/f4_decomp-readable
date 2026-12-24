@@ -86,10 +86,10 @@ public:
 };
 
 class BSScaleformManager;
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 class BSScaleformManager {
 public:
-    static BSScaleformManager* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_52; }
+    static BSScaleformManager* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_BSScaleformManager; }
     bool LoadMovie(IMenu&, Scaleform::Ptr<Scaleform::GFx::Movie>&, const char*, const char*,
                    Scaleform::GFx::Movie::ScaleModeType, float);
 };
@@ -687,7 +687,7 @@ namespace InterfaceStrings {
 const BSFixedString& QWorkshop_CaravanMenu();
 }
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class Workshop_CaravanMenu;
 struct lambda_830a8caa0c7b4d97ea59150812389743 {
@@ -753,14 +753,14 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
         if (pVM) {
           pVM->ReturnLatentValue(CurrData.uiStackID, ToVariable(pLocation, pVM));
         }
-        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshop_CaravanMenu(), UIMSG_HIDE);
       }
       break;
     case 2: {
       if (CurrData.pVM)
         CurrData.pVM->ReturnLatentValue(CurrData.uiStackID, BSScript::Variable::QNoneValue());
-      UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+      UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshop_CaravanMenu(), UIMSG_HIDE);
       break;
     }
@@ -792,7 +792,7 @@ inline GFxValue::~GFxValue() throw() {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
 }
 
-GFxValue* BSGFxObject_GetMember_char(GFxValue*, GFxValue&, const char*) throw();
+GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
 
 class __declspec(novtable) BSGFxDisplayObject {
 public:
@@ -810,28 +810,28 @@ public:
     virtual void ProcessEvent() = 0;
 };
 
-class BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_;
+class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
 
 struct DisplayChildren {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase entries;
 
-    void Add(BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_* display) {
+    void Add(BSGFxShaderFXTarget_ctor_Scaleform_Value_* display) {
         const uint32_t capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocate(&allocator);
         const uint32_t index = entries.AddUninitialized(allocate, capacity, sizeof(display));
-        BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_** data =
-            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_**>(allocator.data);
-        BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_** slot = data + index;
+        BSGFxShaderFXTarget_ctor_Scaleform_Value_** data =
+            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_Value_**>(allocator.data);
+        BSGFxShaderFXTarget_ctor_Scaleform_Value_** slot = data + index;
         if (slot)
             *slot = display;
     }
 };
 
-class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_
+class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_Value_
     : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_(const GFxValue&) throw();
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue&) throw();
 
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
@@ -843,32 +843,32 @@ protected:
 };
 
 
-void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_*, unsigned, float);
+void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(BSGFxShaderFXTarget_ctor_Scaleform_Value_*, unsigned, float);
 extern const float real_3f800000;
 
-extern const char string_744[], string_745[], string_746[], string_747[];
+extern const char str_BracketContainer_mc[], str_CaravanList_mc[], str_ConfirmMessage_tf[], str_Header_tf[];
 
 namespace Workshop_CaravanMenu {
-class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ { // src: named vtables
+class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ { // src: named vtables
 public:
     FXWorkshopCaravanMenu(const GFxValue& parent);
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
 
 private:
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ firstDisplay;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ secondDisplay;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ thirdDisplay;
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ fourthDisplay;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ firstDisplay;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ secondDisplay;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ thirdDisplay;
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_ fourthDisplay;
 };
 
 FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& parent)
-    : BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_(parent),
-      firstDisplay(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_744)),
-      secondDisplay(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_745)),
-      thirdDisplay(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_746)),
-      fourthDisplay(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_747)) {
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes_float(&firstDisplay, 1, real_3f800000);
+    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(parent),
+      firstDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_BracketContainer_mc)),
+      secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_CaravanList_mc)),
+      thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_ConfirmMessage_tf)),
+      fourthDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_Header_tf)) {
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, 1, real_3f800000);
     children.Add(&firstDisplay);
     children.Add(&secondDisplay);
     children.Add(&thirdDisplay);
@@ -894,7 +894,7 @@ class DynamicMemoryManagementPol
 {
 };
 
-extern const char string_2[];   // the empty string
+extern const char str_empty[];   // the empty string
 
 template <class T, int N, template <class, int> class P>
 class BSStringT : public P<T, N>
@@ -903,7 +903,7 @@ public:
 	BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 
 	bool Set(const char* apString, uint64_t auiLength);
-	const char* c_str() const { return pString ? pString : string_2; }
+	const char* c_str() const { return pString ? pString : str_empty; }
 	BSStringT& operator=(const BSStringT& arOther)
 	{
 		Set(arOther.c_str(), 0);
@@ -1052,17 +1052,17 @@ namespace InterfaceStrings
 }
 
 extern NiPointer<Actor> pPlayer_2;   // the player
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern __declspec(thread) int etMemContextS_2;   // this thread's memory context
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern __declspec(thread) int etMemContextS;   // this thread's memory context
 
 enum { MC_UI_MESSAGE = 0x42 };
 
 // Switches the memory context until the end of the scope.
 struct AutoMemContext
 {
-	explicit AutoMemContext(int aiContext) : iOldContext(etMemContextS_2) { etMemContextS_2 = aiContext; }
-	~AutoMemContext() { etMemContextS_2 = iOldContext; }
+	explicit AutoMemContext(int aiContext) : iOldContext(etMemContextS) { etMemContextS = aiContext; }
+	~AutoMemContext() { etMemContextS = iOldContext; }
 
 	int iOldContext;
 };
@@ -1081,9 +1081,9 @@ bool nsWS_Caravan::ShowMenu(const BSPointerHandle<TESObjectREFR, BSUntypedPointe
 {
 	AutoMemContext context(MC_UI_MESSAGE);
 	bool bShown = false;
-	if (!IsPlayerDead() && BSTSingletonSDMBase_pinstanceS_35)
+	if (!IsPlayerDead() && BSTSingletonSDMBase_pinstanceS_UIMessageQueue)
 	{
-		UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+		UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 		if (pUI && !pUI->GetMenuOpen(InterfaceStrings::QWorkshop_CaravanMenu()))
 		{
 			std::unique_ptr<MessageData> pdata = UIMessageDataFactory::CreateT<MessageData>();
@@ -1101,7 +1101,7 @@ bool nsWS_Caravan::ShowMenu(const BSPointerHandle<TESObjectREFR, BSUntypedPointe
 			pdata->bOnlyPotentialVassalSettlements = abOnlyPotentialVassalSettlements;
 			pdata->bDisableReservedByQuests = abDisableReservedByQuests;
 
-			UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_35;
+			UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 			pQueue->AddMessage(InterfaceStrings::QWorkshop_CaravanMenu(), UI_MESSAGE_SHOW, pdata);
 			bShown = true;
 		}
@@ -1152,7 +1152,7 @@ class BSPointerHandle : public H
 {
 };
 
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 
 extern char MemoryManager_Instance_cbuffer[];          // MemoryManager buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
@@ -1187,7 +1187,7 @@ public:
 		}
 	}
 	bool Set(const char* apString, unsigned __int64 auiLength);
-	const char* c_str() const { return pString ? pString : string_2; }
+	const char* c_str() const { return pString ? pString : str_empty; }
 	BSStringT& operator=(const BSStringT& arOther) { Set(arOther.c_str(), 0); return *this; }
 	BSStringT& operator=(const char* apString) { Set(apString, 0); return *this; }
 
@@ -1270,7 +1270,7 @@ namespace nsWS_Caravan
 		}
 		void Clear()
 		{
-			strConfirmMessage = string_2;
+			strConfirmMessage = str_empty;
 			spVM.Release();
 			uiScriptStackID = 0;
 			pHighlightLoc = 0;
@@ -1502,7 +1502,7 @@ struct lambda_48aeedab92ba05d92af2b3787a010dd6
 };
 
 // src: PC_PDB_2019 0x140c02750 (<lambda_48aeedab92ba05d92af2b3787a010dd6>::operator())
-int lambda_48aeedab_operator_call(const lambda_48aeedab92ba05d92af2b3787a010dd6* apLambda,
+int Workshop_CaravanMenu_lambda_48aeedab_operator_call(const lambda_48aeedab92ba05d92af2b3787a010dd6* apLambda,
     const BSPointerHandle<TESObjectREFR>* aphWorkshop);
 
 // Hands every workshop that is valid for the caravan message to the function, until it asks to stop.
@@ -1538,7 +1538,7 @@ void nsWS_Caravan::ForEachValidWorkshop<lambda_830a8caa0c7b4d97ea59150812389743>
     const BSPointerHandle<TESObjectREFR>* itEnd = rWorkshops.size == 0 ? 0
         : static_cast<const BSPointerHandle<TESObjectREFR>*>(rWorkshops.data) + rWorkshops.size;
     while (it != itEnd) {
-        if (lambda_48aeedab_operator_call(&lambda, it) != BSContainer::kContinue)
+        if (Workshop_CaravanMenu_lambda_48aeedab_operator_call(&lambda, it) != BSContainer::kContinue)
             break;
         ++it;
     }
@@ -1578,12 +1578,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

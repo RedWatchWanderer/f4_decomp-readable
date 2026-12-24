@@ -62,15 +62,15 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_148;   // the HUD-mode global event source, made on first use
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_48[];                                        // its storage
+extern BSTGlobalEvent::EventSource<HUDModeEvent>* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;   // the HUD-mode global event source, made on first use
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent[];                                        // its storage
 // the singleton that owns the global events' kill source (only what this function needs)
 struct GlobalEventKillOwner
 {
     char acUnknown00[0x10];
     BSTGlobalEvent::KillSDMEventSource kKillSource;   // 0x10
 };
-extern GlobalEventKillOwner* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventKillOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 void BSTEventSource_HUDModeEvent_RegisterSink(BSTEventSource<HUDModeEvent>* apSource, BSTEventSink<HUDModeEvent>* apSink);   // BSTEventSource<HUDModeEvent>::RegisterSink
 void TESObjectREFR_Events_RegisterForHit(BSTEventSink<TESHitEvent>* apSink);                                            // TESObjectREFR_Events hit-sink registration
@@ -90,9 +90,9 @@ public:
 HUDDirectionalHitIndicatorDataModel::HUDDirectionalHitIndicatorDataModel()
     : ValidHUDModes(nsHUDModes_QDirectionalHitIndicatorsModesA())
 {
-    if (!BSTSingletonSDMBase_pinstanceS_148)
-        BSTSingletonSDMBase_pinstanceS_148 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_48) BSTGlobalEvent::EventSource<HUDModeEvent>(&BSTSingletonSDMBase_pinstanceS_8->kKillSource);
-    BSTEventSource_HUDModeEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_148->kSource, this);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDModeEvent)
+        BSTSingletonSDMBase_pinstanceS_HUDModeEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent) BSTGlobalEvent::EventSource<HUDModeEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->kKillSource);
+    BSTEventSource_HUDModeEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_HUDModeEvent->kSource, this);
     TESObjectREFR_Events_RegisterForHit(this);
 }
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_ctor

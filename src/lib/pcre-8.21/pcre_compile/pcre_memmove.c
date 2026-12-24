@@ -1,6 +1,6 @@
 #include <stddef.h>
 
-void *pcre_memmove_2(void *d, const void *s, size_t n)
+void *pcre_memmove(void *d, const void *s, size_t n)
 {
   size_t i;
   unsigned char *dest = (unsigned char *)d;

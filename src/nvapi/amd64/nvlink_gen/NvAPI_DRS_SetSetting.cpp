@@ -14,7 +14,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_DRS_SetSetting_nvlink_gen(unsigned long* pExpertDetailLevel, unsigned long* pExpertReportMask, unsigned long* pExpertOutputMask)
+_NvAPI_Status NvAPI_DRS_SetSetting(unsigned long* pExpertDetailLevel, unsigned long* pExpertReportMask, unsigned long* pExpertOutputMask)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;

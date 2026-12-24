@@ -14,20 +14,20 @@
 #include "NiPointer.h"
 
 // @f4 0x140f4fea0
-namespace ns_lambda_3917b636_operator_call_AlarmPackage {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AlarmPackage_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_AlarmPackage(unsigned int* apValue, void** appObject)
+bool AlarmPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_AlarmPackage
+}   // namespace ns_AlarmPackage_lambda_3917b636_operator_call
 
 // @f4 0x140f4fef0
-namespace ns_lambda_4b841932_operator_call_AlarmPackage {
+namespace ns_AlarmPackage_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -39,27 +39,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_AlarmPackage(void* context, Entry** item)
+bool AlarmPackage_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_AlarmPackage
+}   // namespace ns_AlarmPackage_lambda_4b841932_operator_call
 
 // @f4 0x140f4ff40
-namespace ns_Crime_ctor_void {
+namespace ns_Crime_ctor_AlarmPackage {
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 struct ConstructedHeapAllocator : BSTArrayHeapAllocator { ConstructedHeapAllocator() { BSTArrayHeapAllocator_ctor(this); } };
@@ -83,7 +83,7 @@ struct AITimeStamp
     AITimeStamp() : m_time(-FLT_MAX) {}
 };
 class Calendar { public: unsigned int GetDaysPassed() const; };
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 class Crime
 {
 public:
@@ -131,12 +131,12 @@ Crime::Crime() : Lock(BSReadWriteLock())
     iValue = 1;
     fWeight = 0.0f;
     bProcessed = false;
-    iCrimeDay = BSTSingletonSDMBase_pinstanceS_34->GetDaysPassed();
+    iCrimeDay = BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
 }
-}   // namespace ns_Crime_ctor_void
+}   // namespace ns_Crime_ctor_AlarmPackage
 
 // @f4 0x140f4fff0
-namespace ns_Crime_ctor_AlarmPackage {
+namespace ns_Crime_ctor_PackageNS {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<T,BSUntypedPointerHandle<21,5> >, 4 bytes)
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle {
@@ -226,7 +226,7 @@ public:
 enum CALENDAR_MONTH : int;
 class Calendar {
 public:
-    static Calendar* pinstanceS;   // BSTSingletonSDMBase_pinstanceS_34
+    static Calendar* pinstanceS;   // BSTSingletonSDMBase_pinstanceS_Calendar
 
     unsigned int GetYear() const;
     CALENDAR_MONTH GetMonth() const;
@@ -234,7 +234,7 @@ public:
 };
 // The day of the month (reasoned: not in the symbols; reads the day global, 17 by default).
 char Calendar_GetDay(const Calendar* apCalendar);
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;   // Calendar::pinstanceS
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;   // Calendar::pinstanceS
 
 // src: PC_PDB_2019 (name only); the field is reasoned: the next crime number.
 class ProcessLists {
@@ -246,7 +246,7 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
     unsigned int iCrimeNumber;   // name is a guess
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 // The current game time (placeholder name).
 extern float AITimer_fTimer;
@@ -337,12 +337,12 @@ Crime::Crime(PackageNS::CRIME_TYPE aeCrime, BSPointerHandle<TESObjectREFR> ahTar
     }
     iNumberstolen = ainumb;
     pOwnership = apownership;
-    unsigned int uiNumber = BSTSingletonSDMBase_pinstanceS_15->iCrimeNumber++;
+    unsigned int uiNumber = BSTSingletonSDMBase_pinstanceS_ProcessLists->iCrimeNumber++;
     iCrimeNumber = uiNumber;
     bguardrespond = false;
     iCrimeGoldAdded = 0;
     pCrimeFaction = 0;
-    Calendar* pCalendar = BSTSingletonSDMBase_pinstanceS_34;
+    Calendar* pCalendar = BSTSingletonSDMBase_pinstanceS_Calendar;
     unsigned int uiYear = pCalendar->GetYear();
     char cDay = Calendar_GetDay(pCalendar);
     iCrimeStamp = ((uiYear << 4 | pCalendar->GetMonth()) << 9) | cDay;
@@ -366,9 +366,9 @@ Crime::Crime(PackageNS::CRIME_TYPE aeCrime, BSPointerHandle<TESObjectREFR> ahTar
         fWeight = 0.0f;
     }
     bProcessed = false;
-    iCrimeDay = BSTSingletonSDMBase_pinstanceS_34->GetDaysPassed();
+    iCrimeDay = BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
 }
-}   // namespace ns_Crime_ctor_AlarmPackage
+}   // namespace ns_Crime_ctor_PackageNS
 
 // @f4 0x140f501a0
 namespace ns_Crime_dtor {
@@ -404,8 +404,8 @@ struct TESDataHandler {
     char pad[0x100d];
     bool bClearingData;
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 struct PlayerCharacter {
     char pad[0xcf8];
@@ -489,12 +489,12 @@ public:
 
 // src: PC_PDB_2019 0x140f501a0
 Crime::~Crime() {
-    if (BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->bClearingData) {
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
         StopActorsRespondingToCrimeVisitor StopActors(this);
-        ProcessLists_ForAllProcessArrays_StopActorsRespondingToCrimeVisitor(BSTSingletonSDMBase_pinstanceS_15, StopActors);
+        ProcessLists_ForAllProcessArrays_StopActorsRespondingToCrimeVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, StopActors);
         ClearActorKnowList();
-        ProcessLists_RemoveCrimeGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_15, this);
-        if (pCrimeFaction && !ProcessLists_IsEnemyFactionofOtherCrime(BSTSingletonSDMBase_pinstanceS_15, pCrimeFaction, this)) {
+        ProcessLists_RemoveCrimeGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
+        if (pCrimeFaction && !ProcessLists_IsEnemyFactionofOtherCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, pCrimeFaction, this)) {
             TESFaction_SetPCAnEnemy(pCrimeFaction, false, false);
             TESFaction_RemoveResistArrestTimeStamp(pCrimeFaction);
         }
@@ -889,7 +889,7 @@ struct Record
 };
 
 void AITimeStamp_LoadGame(uint32_t* field, Reader* reader);
-void BSTArray_SetSize_BGSProcedureRange(FormIDArray* array, uint32_t count);
+void BSTArray_SetSize_Actor(FormIDArray* array, uint32_t count);
 
 void Crime_LoadGame(Record* record, Reader* reader)
 {
@@ -907,7 +907,7 @@ void Crime_LoadGame(Record* record, Reader* reader)
     record->form = ReadForm(reader);
 
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(reader);
-    BSTArray_SetSize_BGSProcedureRange(&record->formIDs, count);
+    BSTArray_SetSize_Actor(&record->formIDs, count);
     for (uint32_t i = 0; i < count; ++i)
         BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &((uint32_t*)record->formIDs.heap.data)[i]);
 
@@ -962,7 +962,7 @@ int Crime_CalculateValueofStolenItem(const UnknownRecord* record)
 }   // namespace ns_Crime_CalculateValueofStolenItem
 
 // @f4 0x140f51030
-namespace ns_AlarmPackage_ctor_void {
+namespace ns_AlarmPackage_ctor {
 extern const void* const AlarmPackage_vftable[];
 extern uint8_t* TESPackage_ctor(uint8_t*);
 
@@ -974,7 +974,7 @@ uint8_t* InitializeAlarmPackage(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0xd0) = 0;
     return fields;
 }
-}   // namespace ns_AlarmPackage_ctor_void
+}   // namespace ns_AlarmPackage_ctor
 
 // @f4 0x140f51070
 namespace ns_AlarmPackage_ctor_Crime {
@@ -1316,7 +1316,7 @@ public:
     uint16_t GetCrimeIndex(PackageNS::CRIME_TYPE aeType, Crime* apCrime);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;     // the process lists singleton
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;     // the process lists singleton
 
 // src: PC_PDB_2019
 class TESPackage
@@ -1348,7 +1348,7 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         Crime* pCrime = pNode->m_item;
         if (pCrime) {
             const char ccrimeType = pCrime->cCrimeType;
-            const uint16_t icrimeIndex = BSTSingletonSDMBase_pinstanceS_15->GetCrimeIndex((PackageNS::CRIME_TYPE)ccrimeType, pCrime);
+            const uint16_t icrimeIndex = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeIndex((PackageNS::CRIME_TYPE)ccrimeType, pCrime);
             apSaveGameBuffer->Write(ccrimeType);
             apSaveGameBuffer->Write(icrimeIndex);
             ++uiCount;
@@ -1403,7 +1403,7 @@ public:
     Crime* GetCrimeByIndex(PackageNS::CRIME_TYPE aeType, uint16_t auiIndex);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;     // the process lists singleton
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;     // the process lists singleton
 
 // src: PC_PDB_2019
 class TESPackage
@@ -1460,7 +1460,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         uint16_t icrimeIndex = 0;
         apLoadGameBuffer->LoadDataEndian(&ccrimeType, sizeof(ccrimeType), sizeof(ccrimeType));
         apLoadGameBuffer->LoadDataEndian(&icrimeIndex, sizeof(icrimeIndex), sizeof(icrimeIndex));
-        Crime* pCrime = BSTSingletonSDMBase_pinstanceS_15->GetCrimeByIndex((PackageNS::CRIME_TYPE)ccrimeType, icrimeIndex);
+        Crime* pCrime = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetCrimeByIndex((PackageNS::CRIME_TYPE)ccrimeType, icrimeIndex);
         if (pCrime)
             AddHead(Crimes, pCrime);
     }
@@ -1480,38 +1480,38 @@ void AlarmPackage_InitLoadGame(void)
 }   // namespace ns_AlarmPackage_InitLoadGame
 
 // @f4 0x140f516e0
-namespace ns_lambda_b807a286_ctor {
-void* lambda_b807a286_ctor(void** self, void* value) { *self = value; return self; }
-}   // namespace ns_lambda_b807a286_ctor
+namespace ns_AlarmPackage_lambda_b807a286_ctor {
+void* AlarmPackage_lambda_b807a286_ctor(void** self, void* value) { *self = value; return self; }
+}   // namespace ns_AlarmPackage_lambda_b807a286_ctor
 
 // @f4 0x140f516f0
-namespace ns_lambda_b807a286_operator_call {
+namespace ns_AlarmPackage_lambda_b807a286_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_b807a286_operator_call(Target** slot)
+int AlarmPackage_lambda_b807a286_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_b807a286_operator_call
+}   // namespace ns_AlarmPackage_lambda_b807a286_operator_call
 
 // @f4 0x140f51720
-namespace ns_lambda_cff21b62_operator_call {
+namespace ns_AlarmPackage_lambda_cff21b62_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_cff21b62_operator_call(Target** slot)
+int AlarmPackage_lambda_cff21b62_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_cff21b62_operator_call
+}   // namespace ns_AlarmPackage_lambda_cff21b62_operator_call
 
 // @f4 0x140f51750
-namespace ns_lambda_5bd19d54_operator_call {
+namespace ns_AlarmPackage_lambda_5bd19d54_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1522,62 +1522,62 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_5bd19d54_operator_call(HandleOwner* owner, void** handle)
+bool AlarmPackage_lambda_5bd19d54_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_5bd19d54_operator_call
+}   // namespace ns_AlarmPackage_lambda_5bd19d54_operator_call
 
 // @f4 0x140f517d0
-namespace ns_lambda_f73ad0f8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f73ad0f8_operator_call(unsigned int* apValue, void** appObject)
+bool AlarmPackage_lambda_f73ad0f8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f73ad0f8_operator_call
+}   // namespace ns_AlarmPackage_lambda_f73ad0f8_operator_call
 
 // @f4 0x140f51880
-namespace ns_lambda_45567118_operator_call {
+namespace ns_AlarmPackage_lambda_45567118_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_45567118_operator_call(void*, void** handle)
+bool AlarmPackage_lambda_45567118_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_45567118_operator_call
+}   // namespace ns_AlarmPackage_lambda_45567118_operator_call
 
 // @f4 0x140f518a0
-namespace ns_lambda_45567118_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_AlarmPackage_lambda_45567118_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_45567118_helper_func_cdecl(void* entry)
+bool AlarmPackage_lambda_45567118_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_45567118_helper_func_cdecl
+}   // namespace ns_AlarmPackage_lambda_45567118_helper_func_cdecl
 
 // @f4 0x140f518f0
-namespace ns_lambda_470832f2_operator_call {
+namespace ns_AlarmPackage_lambda_470832f2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1585,26 +1585,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_470832f2_operator_call(void* context, ManagedObject* const& object)
+bool AlarmPackage_lambda_470832f2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_470832f2_operator_call
+}   // namespace ns_AlarmPackage_lambda_470832f2_operator_call
 
 // @f4 0x140f51940
-namespace ns_lambda_470832f2_helper_func_cdecl {
+namespace ns_AlarmPackage_lambda_470832f2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1612,26 +1612,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_470832f2_helper_func_cdecl(ManagedObject* const& object)
+bool AlarmPackage_lambda_470832f2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_470832f2_helper_func_cdecl
+}   // namespace ns_AlarmPackage_lambda_470832f2_helper_func_cdecl
 
 // @f4 0x140f519c0
-namespace ns_lambda_3e5c5e4e_operator_call {
+namespace ns_AlarmPackage_lambda_3e5c5e4e_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -1649,28 +1649,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_3e5c5e4e_operator_call(TypeMatcher* matcher, Form** slot)
+int AlarmPackage_lambda_3e5c5e4e_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_3e5c5e4e_operator_call
+}   // namespace ns_AlarmPackage_lambda_3e5c5e4e_operator_call
 
 // @f4 0x140f51a00
-namespace ns_lambda_f94c3867_operator_call {
+namespace ns_AlarmPackage_lambda_f94c3867_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_f94c3867_operator_call(void* apArg1)
+int AlarmPackage_lambda_f94c3867_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_f94c3867_operator_call
+}   // namespace ns_AlarmPackage_lambda_f94c3867_operator_call
 
 // @f4 0x140f51a40
-namespace ns_lambda_085aacb3_operator_call {
+namespace ns_AlarmPackage_lambda_085aacb3_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1700,11 +1700,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_085aacb3_operator_call(Functor* self, Form** form)
+uint32_t AlarmPackage_lambda_085aacb3_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_085aacb3_operator_call
+}   // namespace ns_AlarmPackage_lambda_085aacb3_operator_call
 
 // @f4 0x140f51a80
 namespace ns_ProcessLists_ForAllProcessArrays_StopActorsRespondingToCrimeVisitor {
@@ -1950,11 +1950,11 @@ void init_DEG_1_AlarmPackage()
 // @f4 0x142ab1810
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage {
 extern unsigned char EmptyIdentifierSC_AlarmPackage[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_AlarmPackage, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_AlarmPackage, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_AlarmPackage
 

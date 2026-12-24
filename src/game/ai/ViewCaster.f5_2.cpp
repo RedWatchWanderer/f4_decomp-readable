@@ -582,9 +582,9 @@ struct CellManager {
     void* interior;
 };
 extern Reference* pPlayer_2;
-extern Camera* BSTSingletonSDMBase_pinstanceS_6;
-extern CameraTarget* BSTSingletonSDMBase_pinstanceS_7;
-extern FocusManager* BSTSingletonSDMBase_pinstanceS_57;
+extern Camera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern CameraTarget* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+extern FocusManager* BSTSingletonSDMBase_pinstanceS_VATS;
 extern CellManager* tes_2;
 extern void* WorkShopObject_DO_pForm;
 extern ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
@@ -597,7 +597,7 @@ extern const float fHk2BSScaleSC_ViewCaster;                        // fHk2BSSca
 static const float fBS2HkScaleSC_ViewCaster = 1.0f / fHk2BSScaleSC_ViewCaster; // fBS2HkScaleSC
 extern const float real_3a83126f;
 extern __m128 xmm_3f8000003f8000003f8000003f800000, g_vectorfConstants_29_m128_f32_0;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 struct HitBody {
     hknpBodyId id;
@@ -798,7 +798,7 @@ struct CollisionShape {
         void (*CastRay)(CollisionShape*, QuerySpace*, Ray*, FilterData*, ShapeInfo*, hknpClosestHitCollector*);
     }* methods;
 };
-extern char string_92[];
+extern char str_Et[];
 struct TraceRecord {
     const char* text;
     unsigned ticks;
@@ -822,15 +822,15 @@ void hknpBSWorld_markForRead(World*);
 void hknpBSWorld_unmarkForRead(World*);
 void hknpBSWorld_unmarkForWrite(World*);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-void* PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(Reference*);
+void* PlayerCharacter_GetActorDoingPlayerCommand(Reference*);
 CameraNode* PlayerCamera_GetCameraNode(Camera*);
 void hknpWorld_castShape(World*, ShapeCast*, const void*, hknpAllHitsCollector*, void*);
 Reference* TESObjectREFR_FindReferenceFor3D(Node*);
 bool ViewCaster_IsCameraLookingAtTeammate(PickData*, Reference*);
-void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance*, Reference*, Instance*);
+void BGSObjectInstance_ctor_TESForm(ObjectInstance*, Reference*, Instance*);
 bool BGSEntryPoint_HandleEntryPoint(int, Reference*, ...);
 void* InteractionUtils_GetPassengerMountKeyword();
-void hkVector4f_setTransformedInversePos_hkTransformf_hkVector4f(__m128*, Body*, const __m128*);
+void hkVector4f_setTransformedInversePos_hkTransformf(__m128*, Body*, const __m128*);
 void* bhkNPCollisionObject_Getbhk_hknpBody(Body*);
 bool bhkNPCollisionObject_IsTrigger(void*);
 struct QueryTriangle {
@@ -852,7 +852,7 @@ struct ProcessInfo {
     int state;
 };
 ProcessInfo* Actor_GetCharController(Reference*);
-void bhkPickData_ctor_CFilter_hkVector4f_hkVector4f(Query*, CFilter, const hkVector4f&, const hkVector4f&);
+void bhkPickData_ctor_hkVector4f(Query*, CFilter, const hkVector4f&, const hkVector4f&);
 void bhkWorld_PickObject(bhkWorld*, Query*);
 Node* bhkPickData_GetNiAVObject_hknpRayCastQueryResult(Query*, const Hit*);
 void bhkPickData_dtor(Query*);
@@ -877,7 +877,7 @@ bool TESObjectCELL_GetWaterHeight(void*, Point*, float*, ReferenceHandle*);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ReferenceHandle*, Reference**);
 bool Actor_IsOnMount(Reference*);
 bool TESObjectREFR_GetInteraction(Reference*, Instance**);
-bool RefrInteraction_IsInteractionTarget_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(Instance*, ReferenceHandle*);
+bool RefrInteraction_IsInteractionTarget_BSPointerHandle(Instance*, ReferenceHandle*);
 PublishedResult* ViewCasterUpdateData_ctor(PublishedResult*, const PickResult*);
 bool BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent(PickData*, PublishedResult*);
 struct Handle : ReferenceHandle {
@@ -989,8 +989,8 @@ struct WriteLockGuard {
 
 // src: matched 0x141d96830 (scoped thread-local memory context); our name
 struct MemoryContext {
-    explicit MemoryContext(int value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(int value) : previous(etMemContextS) { etMemContextS = value; }
+    ~MemoryContext() { etMemContextS = previous; }
 
   private:
     int previous;
@@ -1035,7 +1035,7 @@ static __forceinline void CheckDialogue(PickResult& nextViewCasterData, const Ni
     if (nextViewCasterData.locked == BSUntypedPointerHandle_21_5_hNull && spfarRef) {
         ReferenceHandle handle;
         ReferenceHandle* value = TESObjectREFR_GetHandle(spfarRef, &handle);
-        if (BSTSingletonSDMBase_pinstanceS_7->IsTarget(*value)) {
+        if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsTarget(*value)) {
             ReferenceHandle copy;
             nextViewCasterData.locked = *TESObjectREFR_GetHandle(spfarRef, &copy);
         }
@@ -1085,7 +1085,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
         float cameraOffset = 0;
         float range;
         // Q14: Name the radii and range bounds before setting the sphere and choosing the larger range.
-        void* cmd = PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2);
+        void* cmd = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
         if (cmd) {
             range = fCommandRequestPickDistance_uValue_str;
             const float commandRadius = fBS2HkScaleSC_ViewCaster * fCommandActivatePickRadius_G_uValue_str;
@@ -1096,19 +1096,19 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             const float playerRange = pPlayer_2->activationRange;
             const float maxRange = fActivatePickLength_G_uValue_str;
             range = maxRange > playerRange ? maxRange : playerRange;
-            if (BSTSingletonSDMBase_pinstanceS_6->state && BSTSingletonSDMBase_pinstanceS_6->state->id >= 8) {
+            if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->state && BSTSingletonSDMBase_pinstanceS_PlayerCamera->state->id >= 8) {
                 // Q14: the state is read through a temporary smart pointer
-                CameraState* state = CameraStatePtr(BSTSingletonSDMBase_pinstanceS_6->state).get();
+                CameraState* state = CameraStatePtr(BSTSingletonSDMBase_pinstanceS_PlayerCamera->state).get();
                 float heightAdjustment = 0;
-                if (PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_6)) {
-                    NiPoint3 cameraPosition = PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_6)->localTranslate;
+                if (PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)) {
+                    NiPoint3 cameraPosition = PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->localTranslate;
                     cameraPosition.z -= pPlayer_2->cameraHeight;
 
                     heightAdjustment = cameraPosition.x - cameraPosition.y +
                                        cameraPosition.z * (cameraPosition.z > 0 ? f3rdPersonCameraBoneHeightMult_G_uValue_str : real_3f800000) +
                                        f3rdPersonCameraPickBoost_G_uValue_str;
                 }
-                Camera* camera = BSTSingletonSDMBase_pinstanceS_6;
+                Camera* camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
                 // Q14: Compute zoom in both arms. Subtract the height adjustment in the first arm.
                 if (!bApplyCameraNodeAnimations_G_uValue_str) {
                     float zoomDist = (fVanityModeMaxDist_G_uValue_str - fVanityModeMinDist_G_uValue_str) * state->zoom + fVanityModeMinDist_G_uValue_str;
@@ -1172,7 +1172,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                     NiPointer<Reference> nodeRef(TESObjectREFR_FindReferenceFor3D(node));
                     if (nodeRef == pPlayer_2)
                         continue;
-                    if (!BSTSingletonSDMBase_pinstanceS_57->current && nodeRef) {
+                    if (!BSTSingletonSDMBase_pinstanceS_VATS->current && nodeRef) {
                         if (nodeRef == rejected)
                             continue;
                         Reference* teammate = ActorCast(nodeRef);
@@ -1186,7 +1186,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 Reference* actor = current ? ActorCast(current) : 0;
                 ObjectInstance instance;
                 float factivate = 0;
-                BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, current, 0);
+                BGSObjectInstance_ctor_TESForm(&instance, current, 0);
                 BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, &instance, &factivate);
                 if (!blockingGroup && (!current || factivate != 0.0f))
                     continue;
@@ -1215,8 +1215,8 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                     previousBody = bodyId;
                     if (bodyRays < iMaxViewCasterPicksHavok_uValue_str) {
                         hkVector4f fromInShapeSpace, toInShapeSpace;
-                        hkVector4f_setTransformedInversePos_hkTransformf_hkVector4f(&fromInShapeSpace.m_quad, body, &hkfrom.m_quad);
-                        hkVector4f_setTransformedInversePos_hkTransformf_hkVector4f(&toInShapeSpace.m_quad, body, &hkto.m_quad);
+                        hkVector4f_setTransformedInversePos_hkTransformf(&fromInShapeSpace.m_quad, body, &hkfrom.m_quad);
+                        hkVector4f_setTransformedInversePos_hkTransformf(&toInShapeSpace.m_quad, body, &hkto.m_quad);
                         // Q14: Count the ray after transforming both endpoints and cache the body layer after character lookup.
                         ++bodyRays;
                         Ray shapeRayQuery(fromInShapeSpace, toInShapeSpace);
@@ -1239,7 +1239,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                             Monitor* stream = static_cast<Monitor*>(TlsGetValue(hkMonitorStream_m_instance));
                             stream->Mark("TtCastRay");
                             CastAgainstShape(shape, body, shapeRayQuery, collector);
-                            stream->Mark(string_92);
+                            stream->Mark(str_Et);
                         }
                         bool replace = (previousLayer == 11 || (previousLayer >= 26 && previousLayer <= 28)) &&
                                        filterInfo.GetCollisionLayer() != 1 && filterInfo.GetCollisionLayer() != 17;
@@ -1325,7 +1325,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                         } else {
                             ++sightRays;
                             Query pd;
-                            bhkPickData_ctor_CFilter_hkVector4f_hkVector4f(&pd, castFilter, hkfrom, hit.position);
+                            bhkPickData_ctor_hkVector4f(&pd, castFilter, hkfrom, hit.position);
                             hknpAllHitsCollector hresult;
                             pd.collector = &hresult;
                             pd.mode = 0;
@@ -1410,9 +1410,9 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 target = 0;
             else if (!actor && distance - cameraOffset <= pPlayer_2->activationRange && MagicUtilities_IsValidTelekinesisRef(target))
                 nextViewCasterData.grab = targetHandle;
-            else if (BSTSingletonSDMBase_pinstanceS_7->IsTarget(targetHandle))
+            else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsTarget(targetHandle))
                 nextViewCasterData.locked = targetHandle;
-            float maxReach = (PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2) || (actor && Actor_GetCanDoFavor(actor, false))) ? fCommandRequestPickDistance_uValue_str
+            float maxReach = (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) || (actor && Actor_GetCanDoFavor(actor, false))) ? fCommandRequestPickDistance_uValue_str
                                                                                                       : fActivatePickLength_G_uValue_str;
             if (distance - cameraOffset > maxReach &&
                 !(actor && actor->race && actor->race->unk1ac == 3 && distance - cameraOffset <= fLargeActivatePickLength_G_uValue_str))
@@ -1440,7 +1440,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
         } else if (blocked || rejectedTarget)
             nextViewCasterData.actor = nextViewCasterData.target;
         hitPoint = arOrigin + arDirection * distance;
-        if (!target && !TESObjectREFR_GetInterior(pPlayer_2) && !PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2) &&
+        if (!target && !TESObjectREFR_GetInterior(pPlayer_2) && !PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) &&
             !pPlayer_2->HasUnk43cTopBit()) {
             NiPoint3 pickpoint;
             if (distance != FLT_MAX)
@@ -1461,7 +1461,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
     }
     if (Actor_IsOnMount(pPlayer_2)) {
         Instance* spinteraction = 0;
-        if (TESObjectREFR_GetInteraction(pPlayer_2, &spinteraction) && RefrInteraction_IsInteractionTarget_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(spinteraction, &nextViewCasterData.actor))
+        if (TESObjectREFR_GetInteraction(pPlayer_2, &spinteraction) && RefrInteraction_IsInteractionTarget_BSPointerHandle(spinteraction, &nextViewCasterData.actor))
             nextViewCasterData.actor = BSUntypedPointerHandle_21_5_hNull;
         Instance* p = spinteraction;
         if (p && !p->DecRef())

@@ -183,12 +183,12 @@ template <class T, class Alloc>
 unsigned int AddUnique(BSTArray<T, Alloc>& arArray, const T& arItem);
 
 template <class T, class K>
-struct DeferredEntry_1409ea050 {
+struct DeferredEntry {
     uint64_t unk00;
     void* object;
 };
 
-extern void BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BGSMod_Attachment_Mod(void* apA, void* apB);
+extern void BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(void* apA, void* apB);
 
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BuildABot_hBuildRobot;
 extern uint8_t BuildABot_QueueRevertMod;
@@ -237,18 +237,18 @@ void PreviewMod(const BGSMod::Attachment::Mod* apNewMod);
 
 extern BuildABot::ModTreeNode* BuildABot_pCurrentModNode;
 
-static inline void ClearScatter_1409ea050(void* pEntries, uint32_t& uiCapacity, uint32_t& uiFreeCount, uint32_t& uiFreeOffset)
+static inline void ClearScatter(void* pEntries, uint32_t& uiCapacity, uint32_t& uiFreeCount, uint32_t& uiFreeOffset)
 {
     uint32_t n;
     if (pEntries) {
         n = uiCapacity;
         if (n) {
-            DeferredEntry_1409ea050<void*, void*>* entry = reinterpret_cast<DeferredEntry_1409ea050<void*, void*>*>(pEntries);
+            DeferredEntry<void*, void*>* entry = reinterpret_cast<DeferredEntry<void*, void*>*>(pEntries);
             uint32_t rem = n;
             do {
                 --rem;
                 if (entry->object) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BGSMod_Attachment_Mod(entry, entry);
+                    BSTScatterTableKernel_NoOpFunctor_BGSMod_Attachment_Mod_BSTSetKeyValuePolicy(entry, entry);
                     entry->object = 0;
                 }
                 ++entry;
@@ -263,7 +263,7 @@ static inline void ClearScatter_1409ea050(void* pEntries, uint32_t& uiCapacity, 
     uiFreeOffset = n;
 }
 
-static inline NiAVObject* GetRef3D_1409ea050(TESObjectREFR* apRef)
+static inline NiAVObject* GetRef3D(TESObjectREFR* apRef)
 {
     typedef NiAVObject* (*Fn)(TESObjectREFR*);
     return (*reinterpret_cast<Fn**>(apRef))[0x460 / 8](apRef);
@@ -288,8 +288,8 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
         if (BuildABot_pCurrentModNode && BuildABot_PreviousModSet)
             BuildABot_pCurrentModNode->SetSelectedMod(BuildABot_pPreviousMod);
         AttemptRemovedModsAttach(0);
-        ClearScatter_1409ea050(BuildABot_SelectionExcludedMods_pTable, BuildABot_SelectionExcludedMods_uiSize, BuildABot_SelectionExcludedMods_uiFree, BuildABot_SelectionExcludedMods_uiLastFree);
-        ClearScatter_1409ea050(BuildABot_SelectionDirectionalExcludedMods_pTable, BuildABot_SelectionDirectionalExcludedMods_uiSize, BuildABot_SelectionDirectionalExcludedMods_uiFree, BuildABot_SelectionDirectionalExcludedMods_uiLastFree);
+        ClearScatter(BuildABot_SelectionExcludedMods_pTable, BuildABot_SelectionExcludedMods_uiSize, BuildABot_SelectionExcludedMods_uiFree, BuildABot_SelectionExcludedMods_uiLastFree);
+        ClearScatter(BuildABot_SelectionDirectionalExcludedMods_pTable, BuildABot_SelectionDirectionalExcludedMods_uiSize, BuildABot_SelectionDirectionalExcludedMods_uiFree, BuildABot_SelectionDirectionalExcludedMods_uiLastFree);
         if (BuildABot_ModAndIdxRemovedFromCurrentNodeA.data) {
             BuildABot_ModAndIdxRemovedFromCurrentNodeA.Deallocate();
             BuildABot_ModAndIdxRemovedFromCurrentNodeA.size = 0;
@@ -334,7 +334,7 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
             for (; it != end; ++it) {
                 if (BGSConstructibleObject::FindRecipe(it->first)) {
                     AddUnique<ModAndIdx, BSTArrayHeapAllocator>(BuildABot_ModAndIdxRemovedFromCurrentNodeA, *it);
-                    DetachMod3d(GetRef3D_1409ea050(sprobot.m_pObject), pModExtra, *it);
+                    DetachMod3d(GetRef3D(sprobot.m_pObject), pModExtra, *it);
                     if (it->first)
                         pModExtra->RemoveMod(it->first, it->second);
                 }

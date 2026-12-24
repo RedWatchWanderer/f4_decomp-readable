@@ -1,7 +1,7 @@
 // Functions of bspathfinding/BSNavmeshObstacleData in the original source (src: PDB 1.10.155).
 #define HKMASKALIGN_SPECIAL_MEMBERS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BSNavmeshObstacleData
 #define NIPOINT3A_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_BSNavmeshObstacleData
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray_inst.h"
@@ -81,7 +81,7 @@ private:
 
 extern const float fHk2BSScaleSC_BSNavmeshObstacleData; // src: PC_PDB_2019 fHk2BSScaleSC
 extern const float real_41c80000; // src: squared translation threshold in CheckMoved
-extern const float OBSTACLE_MIN_ANGLE_DELTA_BSNavmeshObstacleData; // src: PC_PDB_2019 OBSTACLE_MIN_ANGLE_DELTA
+extern const float OBSTACLE_MIN_ANGLE_DELTA; // src: PC_PDB_2019 OBSTACLE_MIN_ANGLE_DELTA
 
 // src: PC_PDB_2019 0x1424faf60
 bool BSNavmeshObstacleData::CheckMoved() const
@@ -110,7 +110,7 @@ bool BSNavmeshObstacleData::CheckMoved() const
             hkQuaternionf bodyQuat(transform.getRotation());
             hkQuaternionf hkdiffQuat;
             hkdiffQuat.setMulInverse(bodyQuat, hkRot);
-            moved = hkdiffQuat.getAngle() > OBSTACLE_MIN_ANGLE_DELTA_BSNavmeshObstacleData;
+            moved = hkdiffQuat.getAngle() > OBSTACLE_MIN_ANGLE_DELTA;
         }
     }
 

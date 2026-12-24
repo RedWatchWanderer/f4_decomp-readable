@@ -15,14 +15,14 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
 class ShadowSceneNode;
 
 extern float fDefaultFOV_uValue_str;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class NiMemObject {
@@ -185,7 +185,7 @@ void UI3DSceneManager::CreateUICamera() {
 }   // namespace ns_UI3DSceneManager_CreateUICamera
 
 // @f4 0x1412b6710
-namespace ns_UI3DSceneManager_AttachChild_NiAVObject_INTERFACE_LIGHT_SCHEME {
+namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME {
 class NiAVObject;
 
 enum INTERFACE_LIGHT_SCHEME {};
@@ -272,7 +272,7 @@ void UI3DSceneManager::AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEM
         sceneRoots[aeLightScheme]->AttachChild(apNewChild, true);
     }
 }
-}   // namespace ns_UI3DSceneManager_AttachChild_NiAVObject_INTERFACE_LIGHT_SCHEME
+}   // namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME
 
 // @f4 0x1412b7170
 namespace ns_UI3DSceneManager_SetVatsEffectCamera {

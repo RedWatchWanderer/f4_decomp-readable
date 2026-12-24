@@ -37,7 +37,7 @@ uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t argument1,int64_t
 }   // namespace ns_hkxAttributeHolder_findAttributeGroupByName
 
 // @f4 0x141a87cc0
-namespace ns_hkxAttributeGroup_ctor_hkxAttributeGroup {
+namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder {
 struct Object;
 
 struct Object
@@ -48,19 +48,19 @@ struct Object
     unsigned int m14; // +0x14
 };
 
-void hkStringPtr_ctor_void(void*, void*);
+void hkStringPtr_ctor(void*, void*);
 void hkxAttributeGroup_operator_assign(void*, void*);
 
-void* hkxAttributeGroup_ctor_hkxAttributeGroup(Object* apArg1, void* apArg2)
+void* hkxAttributeGroup_ctor_hkxAttributeHolder(Object* apArg1, void* apArg2)
 {
-    hkStringPtr_ctor_void(apArg1, apArg2);
+    hkStringPtr_ctor(apArg1, apArg2);
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     apArg1->m14 = 0x80000000;
     hkxAttributeGroup_operator_assign(apArg1, apArg2);
     return apArg1;
 }
-}   // namespace ns_hkxAttributeGroup_ctor_hkxAttributeGroup
+}   // namespace ns_hkxAttributeGroup_ctor_hkxAttributeHolder
 
 // @f4 0x141a87d00
 namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign {
@@ -68,7 +68,7 @@ namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign 
 // Havok array copy assignment for one attribute group per element.
 
 extern "C" {
-void hkStringPtr_ctor_void(void* apStringPtr);
+void hkStringPtr_ctor(void* apStringPtr);
 void hkxAttributeGroup_dtor(void* apGroup);
 void hkxAttributeGroup_operator_assign(void* apDest, const void* apSource);
 }
@@ -83,7 +83,7 @@ public:
 
     hkxAttributeGroup(const hkxAttributeGroup& a)
     {
-        hkStringPtr_ctor_void(this);
+        hkStringPtr_ctor(this);
         mAttributes = 0;
         mCount = 0;
         mFlags = 0x80000000u;
@@ -116,12 +116,12 @@ namespace ns_hkArrayBase_hkxAttributeGroup_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct HashSlot_141a87e50
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141a87e50
+struct LocalHashTable
 {
     int unk00;
     int unk04;
@@ -130,7 +130,7 @@ struct HashTable_141a87e50
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-HashSlot_141a87e50* hkArrayBase_hkxAttributeGroup_reserve(HashTable_141a87e50* table, HashSlot_141a87e50* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)

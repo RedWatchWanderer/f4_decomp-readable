@@ -79,7 +79,7 @@ Container *BSNiTriShapeConstructor_ctor(Container *self, RefCounted *owner)
 }   // namespace ns_BSNiTriShapeConstructor_ctor
 
 // @f4 0x141d03010
-namespace ns_BSNiTriShapeConstructor_AddTriangles_u_int_NiPoint3_NiColorA {
+namespace ns_BSNiTriShapeConstructor_AddTriangles_uint {
 struct Entry
 {
     uint32_t unk00;
@@ -116,7 +116,7 @@ struct Builder
 
 void BSNiTriShapeConstructor_Flush(Builder* builder);
 
-void BSNiTriShapeConstructor_AddTriangles_u_int_NiPoint3_NiColorA(Builder* builder, uint32_t count, const Source* source, const Vertex* vertex)
+void BSNiTriShapeConstructor_AddTriangles(Builder* builder, uint32_t count, const Source* source, const Vertex* vertex)
 {
     if (builder->vertexCount + count > 0xffff || builder->indexCount + count > 0x2fffd)
         BSNiTriShapeConstructor_Flush(builder);
@@ -137,10 +137,10 @@ void BSNiTriShapeConstructor_AddTriangles_u_int_NiPoint3_NiColorA(Builder* build
     builder->vertexCount += count;
     builder->indexCount += count;
 }
-}   // namespace ns_BSNiTriShapeConstructor_AddTriangles_u_int_NiPoint3_NiColorA
+}   // namespace ns_BSNiTriShapeConstructor_AddTriangles_uint
 
 // @f4 0x141d03100
-namespace ns_BSNiTriShapeConstructor_AddTriangles_u_int_u_int_NiPoint3_NiColorA_u_short {
+namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort {
 struct MeshData {
     uint64_t unk00;
     void* vertices;
@@ -152,7 +152,7 @@ struct MeshData {
 
 void BSNiTriShapeConstructor_Flush(MeshData* self);
 
-void BSNiTriShapeConstructor_AddTriangles_u_int_u_int_NiPoint3_NiColorA_u_short(MeshData* self, uint32_t vertexCount, uint32_t indexCount,
+void BSNiTriShapeConstructor_AddTriangles_ushort(MeshData* self, uint32_t vertexCount, uint32_t indexCount,
                    const void* vertexData, const void* unkData, const uint16_t* indexData)
 {
     if (self->vertexCount + vertexCount > 0xffff || self->indexCount + indexCount > 0x2fffd)
@@ -168,10 +168,10 @@ void BSNiTriShapeConstructor_AddTriangles_u_int_u_int_NiPoint3_NiColorA_u_short(
     self->vertexCount += vertexCount;
     self->indexCount += indexCount;
 }
-}   // namespace ns_BSNiTriShapeConstructor_AddTriangles_u_int_u_int_NiPoint3_NiColorA_u_short
+}   // namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort
 
 // @f4 0x141d03200
-namespace ns_BSNiTriShapeConstructor_AddTriangles_BSNiTriShapeConstructor {
+namespace ns_BSNiTriShapeConstructor_AddTriangles_BSScrapArray {
 // src: PC_PDB_2019 0x141d03200
 class NiPoint3 {
 public:
@@ -231,7 +231,7 @@ void BSNiTriShapeConstructor::AddTriangles(BSScrapArray<NiPoint3> const& arVerte
         ++i;
     }
 }
-}   // namespace ns_BSNiTriShapeConstructor_AddTriangles_BSNiTriShapeConstructor
+}   // namespace ns_BSNiTriShapeConstructor_AddTriangles_BSScrapArray
 
 // @f4 0x141d03310
 namespace ns_BSNiTriShapeConstructor_Flush {
@@ -371,7 +371,7 @@ extern void* IRendererResourceManager_pInstance;
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_GetThreadScrapHeap(void*);
 void ScrapHeap_Deallocate(void*, void*);
-void* ScrapHeap_Allocate_u_int64_u_int64(void*, unsigned __int64, unsigned __int64);
+void* ScrapHeap_Allocate(void*, unsigned __int64, unsigned __int64);
 void* memcpy_2(void*, const void*, unsigned __int64);
 void BSGeometry_AttachProperty_NiShadeProperty(void*, void*);
 
@@ -384,9 +384,9 @@ void BSNiTriShapeConstructor_Flush(Ctor* a1)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* scrap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        void* positions = ScrapHeap_Allocate_u_int64_u_int64(scrap, (unsigned __int64)a1->uiVertexCount * 12, 8);
-        void* colors = ScrapHeap_Allocate_u_int64_u_int64(scrap, (unsigned __int64)a1->uiVertexCount * 16, 8);
-        void* indices = ScrapHeap_Allocate_u_int64_u_int64(scrap, (unsigned __int64)a1->uiIndicesCount * 2, 8);
+        void* positions = ScrapHeap_Allocate(scrap, (unsigned __int64)a1->uiVertexCount * 12, 8);
+        void* colors = ScrapHeap_Allocate(scrap, (unsigned __int64)a1->uiVertexCount * 16, 8);
+        void* indices = ScrapHeap_Allocate(scrap, (unsigned __int64)a1->uiIndicesCount * 2, 8);
         memcpy_2(positions, a1->pVertexArray, (unsigned __int64)a1->uiVertexCount * 12);
         memcpy_2(colors, a1->pColorArray, (unsigned __int64)a1->uiVertexCount * 16);
         memcpy_2(indices, a1->pIndicesArray, (unsigned __int64)a1->uiIndicesCount * 2);

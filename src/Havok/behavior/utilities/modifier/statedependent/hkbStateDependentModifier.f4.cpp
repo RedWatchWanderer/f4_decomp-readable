@@ -6,7 +6,7 @@
 
 // @f4 0x141f547d0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbStateDependentModifier_ctor_hkbStateDependentModifier {
+namespace ns_hkbStateDependentModifier_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -307,7 +307,7 @@ hkbStateDependentModifier::hkbStateDependentModifier(const hkbStateDependentModi
 {
     m_stateIds = mod.m_stateIds;
 }
-}   // namespace ns_hkbStateDependentModifier_ctor_hkbStateDependentModifier
+}   // namespace ns_hkbStateDependentModifier_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141f54cc0

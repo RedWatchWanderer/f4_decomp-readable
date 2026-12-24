@@ -51,7 +51,7 @@ template<> class BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > : public 
 public:
   BSPointerHandle(const BSPointerHandle& arHandle) { iBits = arHandle.iBits; }
 };
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern NiPoint3A NiTransform_PlayerAdjust;   // NiTransform::PlayerAdjust
 extern SettingT<GameSettingCollection> fMagicUnitsPerFoot;
 // the engine's scale from Havok to game units
@@ -522,13 +522,13 @@ public:
 class ViewCaster : public ViewCasterBase
 {
 };
-extern ViewCaster* BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCaster* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 class TESWorldSpace
 {
 public:
   TESObjectCELL* GetCellFromWorldCoord(const NiPoint3& arPoint) const;
 };
-NiPoint3& HK2NI_NiPoint3_hkVector4f(NiPoint3& arNiP, const hkVector4f& arhkV);
+NiPoint3& HK2NI_NiPoint3(NiPoint3& arNiP, const hkVector4f& arhkV);
 class BGSObjectInstance
 {
 public:
@@ -1118,8 +1118,8 @@ public:
     TInterface::GetSmartPointer(ahHandle, *this);
   }
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 struct hknpQueryFilterData
 {
   hknpQueryFilterData() : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
@@ -1241,8 +1241,8 @@ public:
 class ScopedCollisionLayer
 {
 public:
-  ScopedCollisionLayer(unsigned int auiLayer) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiLayer; }
-  ~ScopedCollisionLayer() { etMemContextS_2 = uiPrevious; }
+  ScopedCollisionLayer(unsigned int auiLayer) : uiPrevious(etMemContextS) { etMemContextS = auiLayer; }
+  ~ScopedCollisionLayer() { etMemContextS = uiPrevious; }
   unsigned int uiPrevious;
 };
 class MagicCaster
@@ -1467,16 +1467,16 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
       bool blargeActor = dc.bLargeActor;
       float factorRadius = blargeActor ? fMagicTargetLocationExtraLargeActorRadius_uValue_str : fMagicTargetLocationNormalActorRadius_uValue_str;
       NiPoint3 navmeshLocation = explosionLocation;
-      BSPathingLocation explosionPathingLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(explosionLocation, pexplosionCell);
+      BSPathingLocation explosionPathingLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(explosionLocation, pexplosionCell);
       BSTSmartPointer<BSPathingCell> spexplosionCell(explosionPathingLoc.GetCell());
       FindTriangleForLocationFilterCheckDeltaZ filter;
-      if (spexplosionCell && BSTSingletonSDMBase_pinstanceS_3->FindClosestPointOnNavmesh(spexplosionCell, explosionLocation, filter, navmeshLocation))
+      if (spexplosionCell && BSTSingletonSDMBase_pinstanceS_Pathing->FindClosestPointOnNavmesh(spexplosionCell, explosionLocation, filter, navmeshLocation))
       {
         BSPathingLocation navmeshPathingLoc(navmeshLocation, spexplosionCell);
         BSPathingAvoidNodeArray avoidNodeArray;
         float fsearchRadius = 512.0f;
         Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, *pcasterActor, fsearchRadius);
-        ProcessLists* pprocessLists = BSTSingletonSDMBase_pinstanceS_15;
+        ProcessLists* pprocessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         bool bcontinue = true;
         for (unsigned int i = 0; i < pprocessLists->uiHighActorCount && bcontinue; ++i)
           bcontinue = addAvoidNodes(pprocessLists->pHighActorHandles[i]);
@@ -1512,7 +1512,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
           if (farea != 0.0f)
           {
             farea *= fMagicUnitsPerFoot_uValue_str;
-            BSTSingletonSDMBase_pinstanceS_15->GetActorsWithinRangeOfPointFilter(explosionLocation, farea, SecondaryTargetsA, ActorTargetCheck(explosionLocation, GetCasterAsActor(), bignoreLOS));
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorsWithinRangeOfPointFilter(explosionLocation, farea, SecondaryTargetsA, ActorTargetCheck(explosionLocation, GetCasterAsActor(), bignoreLOS));
           }
         }
         DoExplosion(explosionLocation, pexplosionCell, pspell, dc.pExplosionEffect, SecondaryTargetsA);
@@ -1790,7 +1790,7 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
       Actor* pactor = 0;
       if (pspell && pspell->GetDelivery() == MagicSystem::TARGET_ACTOR)
       {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sppickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
         if (sppickRef)
           pactor = sppickRef->IsActor() ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sppickRef)) : 0;
       }
@@ -1840,13 +1840,13 @@ MagicTarget* MagicCaster::FindPickTarget(NiPoint3& atargetLocation, TESObjectCEL
             }
             else
             {
-              HK2NI_NiPoint3_hkVector4f(atargetLocation, arPickData.GetHitPosition());
+              HK2NI_NiPoint3(atargetLocation, arPickData.GetHitPosition());
               *apTargetCell = pref->GetParentCell();
             }
           }
           else
           {
-            HK2NI_NiPoint3_hkVector4f(atargetLocation, arPickData.GetHitPosition());
+            HK2NI_NiPoint3(atargetLocation, arPickData.GetHitPosition());
             if (pPlayer->GetInterior())
             {
               *apTargetCell = pPlayer->GetParentCell();

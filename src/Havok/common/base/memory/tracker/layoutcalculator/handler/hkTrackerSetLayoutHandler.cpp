@@ -55,7 +55,7 @@ struct hkTrackerTypeTreeNodeLayout
     const hkTrackerTypeTreeNodeLayout* m_next;
 };
 
-extern const char string_1481[];
+extern const char str_hkArray[];
 
 extern "C" hkTrackerTypeTreeNodeLayout* hkTrackerTypeTreeCache_newNode(hkTrackerTypeTreeCache* cache, int type);
 extern "C" const char* hkTrackerTypeTreeCache_newText(hkTrackerTypeTreeCache* cache, const char* text);
@@ -76,7 +76,7 @@ void hkTrackerSetLayoutHandler::getReferences(hkTrackerLayoutBlock* curBlock, co
     const hkTrackerTypeTreeNodeLayout* contains = ((const hkTrackerTypeTreeNodeLayout*)curType)->m_contains;
     hkTrackerTypeTreeNodeLayout* node = hkTrackerTypeTreeCache_newNode(cache, 3);
     node->m_contains = contains;
-    hkSubString_operator_assign(&node->m_name, hkTrackerTypeTreeCache_newText(cache, string_1481));
+    hkSubString_operator_assign(&node->m_name, hkTrackerTypeTreeCache_newText(cache, str_hkArray));
     hkTrackerLayoutCalculator_getReferencesRecursive(layoutCalc, curBlock, curData, (const hkTrackerTypeTreeNode*)node, newBlocks);
 }
 }   // namespace ns_hkTrackerSetLayoutHandler_getReferences

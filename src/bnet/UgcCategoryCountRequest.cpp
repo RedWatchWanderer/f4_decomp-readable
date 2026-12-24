@@ -143,7 +143,7 @@ struct StringRef {
     StringRef() : pText(0), uiLength(0) {}
 
     // Copies into a short string.
-    void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(_impl::HeapString<0x40>* apText) const;
+    void bnet_JsonSubString_CopyTo_64_1(_impl::HeapString<0x40>* apText) const;
 
     const char* pText;
     size_t uiLength;
@@ -221,9 +221,9 @@ public:
 
 // A unique pointer built by the SDK's out-of-line constructor.
 template <class T>
-class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_20 : public UniquePtr<T> {
+class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Count : public UniquePtr<T> {
 public:
-    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_20(T* apObject);
+    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Count(T* apObject);
 };
 
 // The SDK's error codes.
@@ -284,15 +284,15 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_23(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_Count(Unknown_Callback** appCallback);
 
 // "platform.response.categories", "count", "name" and their "not found" messages.
-extern const char string_2825[];
-extern const char string_2826[];
-extern const char string_610[];
-extern const char string_2827[];
-extern const char string_681[];
-extern const char string_2828[];
+extern const char str_platform_response_categories[];
+extern const char str_platform_response_categories_not_found_i[];
+extern const char str_count[];
+extern const char str_count_not_found_in_Json[];
+extern const char str_name[];
+extern const char str_name_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -325,30 +325,30 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_UgcCategoryCountRequest_App
         return MakeResult(uiResult);
     }
     Unknown_Nodes kNodes;
-    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(string_2825, kNodes) != bnet::ElementNode::kOK) {
-        SetError(string_2826);
+    if (apResp->bnet_HttpResponse_GetData()->GetElementNodeArray(str_platform_response_categories, kNodes) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_categories_not_found_i);
         return MakeResult(0x0002000000000005ull);
     }
-    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_20<Unknown_Categories> spCategories(
+    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_Count<Unknown_Categories> spCategories(
         new (bnet_impl_Memory_s_allocator(sizeof(Unknown_Categories))) Unknown_Categories);
     Unknown_Categories* pCategories = spCategories.m_pObject;
     for (const bnet::ElementNode* const* pNode = kNodes.begin(), * const* pEnd = kNodes.end(); pNode != pEnd; ++pNode) {
         pCategories->push_back(Unknown_Category());
         int iCount = 0;
-        if ((*pNode)->GetInteger(string_610, &iCount) != bnet::ElementNode::kOK) {
-            SetError(string_2827);
+        if ((*pNode)->GetInteger(str_count, &iCount) != bnet::ElementNode::kOK) {
+            SetError(str_count_not_found_in_Json);
             return MakeResult(0x0002000000000005ull);
         }
         pCategories->back().iCount = iCount;
         bnet::StringRef kName;
-        if ((*pNode)->GetString(string_681, &kName) != bnet::ElementNode::kOK) {
-            SetError(string_2828);
+        if ((*pNode)->GetString(str_name, &kName) != bnet::ElementNode::kOK) {
+            SetError(str_name_not_found_in_Json);
             return MakeResult(0x0002000000000005ull);
         }
-        kName.bnet_JsonSubString_CopyTo_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(&pCategories->back().kName);
+        kName.bnet_JsonSubString_CopyTo_64_1(&pCategories->back().kName);
     }
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<Unknown_Categories>&&>(spCategories);
-    return bnet_impl_UniquePtrFactory_StaticCast_23(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_Count(&m_pCallback);
 }
 }   // namespace ns_bnet_UgcCategoryCountRequest_ApplyResponse

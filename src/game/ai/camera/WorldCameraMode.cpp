@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x140840b60
-namespace ns_lambda_3917b636_operator_call_WorldCameraMode {
+namespace ns_WorldCameraMode_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -21,24 +21,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_WorldCameraMode(const RegistryKey* key, RegistryItem* const& item)
+bool WorldCameraMode_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_WorldCameraMode
+}   // namespace ns_WorldCameraMode_lambda_3917b636_operator_call
 
 // @f4 0x140840bb0
-namespace ns_lambda_4b841932_operator_call_WorldCameraMode {
+namespace ns_WorldCameraMode_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -50,31 +50,31 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_WorldCameraMode(void* context, Entry** item)
+bool WorldCameraMode_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_WorldCameraMode
+}   // namespace ns_WorldCameraMode_lambda_4b841932_operator_call
 
 // @f4 0x140840c00
 namespace ns_WorldCameraMode_ReturnAllToNormal {
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
 extern "C" void* Main_GetCameraPortalGraphEntry(void* self);
-extern "C" void* appMain_2;
+extern "C" void* appMain;
 extern "C" uint8_t WorldCameraMode_bSwitchLODImmediately;
 extern "C" uint8_t WorldCameraMode_bUndidCameraMoveTransition;
 extern "C" uint8_t WorldCameraMode_bInMapMode;
@@ -91,7 +91,7 @@ extern "C" void WorldCameraMode_ReturnAllToNormal()
             WorldCameraMode_UndoCameraMoveTransition();
         }
         BGSTerrainManager_bLockedUpdates = 0;
-        void* obj = Main_GetCameraPortalGraphEntry(appMain_2);
+        void* obj = Main_GetCameraPortalGraphEntry(appMain);
         *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
         WorldCameraMode_bInMapMode = 0;
     }
@@ -109,9 +109,9 @@ extern uint8_t WorldCameraMode_bUndidCameraMoveTransition;
 extern uint8_t BGSTerrainManager_bEnablePrecompVis;
 extern uint8_t WorldCameraMode_bLODCulled;
 extern void* Main_spWorldRoot;
-extern void* appMain_2;
+extern void* appMain;
 extern uint8_t BGSTerrainManager_bLockedUpdates;
-extern void* BSTSingletonSDMBase_pinstanceS_32;
+extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern uint8_t WorldCameraMode_bPreviousUnderwater;
 extern uint8_t BSShaderAccumulator_bSimpleWaterMode;
 extern uint8_t WorldCameraMode_bSwitchLODImmediately;
@@ -217,17 +217,17 @@ void WorldCameraMode_DoImmediateTransition()
     }
 
     BGSTerrainManager_bLockedUpdates = 1;
-    Main_GetCameraPortalGraphEntry(appMain_2)->unk139 = 0;
+    Main_GetCameraPortalGraphEntry(appMain)->unk139 = 0;
 
-    PlayerState* player = (PlayerState*)BSTSingletonSDMBase_pinstanceS_32;
+    PlayerState* player = (PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
     WorldCameraMode_bPreviousUnderwater = player->unkB0;
     Effect* effect = TESWaterSystem_FindWaterReflectionCubeMap(player, 0);
     if (effect)
         effect->flags10 |= 0x1000;
 
     BSShaderAccumulator_bSimpleWaterMode = 1;
-    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_32)->currentActor = actor;
-    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_32)->unkB0 = 0;
+    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->currentActor = actor;
+    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->unkB0 = 0;
     WorldCameraMode_Update();
 
     if (WorldCameraMode_bSwitchLODImmediately)
@@ -244,7 +244,7 @@ extern "C" char WorldCameraMode_bInMapMode;
 extern "C" char WorldCameraMode_bSwitchLODImmediately;
 extern "C" char WorldCameraMode_bUndidCameraMoveTransition;
 extern "C" char BGSTerrainManager_bLockedUpdates;
-extern "C" void* appMain_2;
+extern "C" void* appMain;
 
 extern "C" void WorldCameraMode_UndoImmediateTransition()
 {
@@ -257,7 +257,7 @@ extern "C" void WorldCameraMode_UndoImmediateTransition()
     if (WorldCameraMode_bUndidCameraMoveTransition == 0) {
         WorldCameraMode_UndoCameraMoveTransition();
     }
-    void* self = appMain_2;
+    void* self = appMain;
     BGSTerrainManager_bLockedUpdates = 0;
     void* obj = Main_GetCameraPortalGraphEntry(self);
     *reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
@@ -267,8 +267,8 @@ extern "C" void WorldCameraMode_UndoImmediateTransition()
 
 // @f4 0x140840e60
 namespace ns_WorldCameraMode_DoCameraMoveTransition {
-struct Type_145aa4288;
-struct Type_1458d3300;
+struct LocalType;
+struct Type;
 struct Result4;
 struct Result6;
 struct Type4_98;
@@ -276,13 +276,13 @@ struct Type5_80;
 class Type6_10;
 class Type7_18;
 
-struct Type_145aa4288
+struct LocalType
 {
 	char pad00[0x98];
 	Type4_98* p98;
 };
 
-struct Type_1458d3300
+struct Type
 {
 	char pad00[0x48];
 	unsigned __int64 u48;
@@ -421,11 +421,11 @@ public:
 
 extern unsigned char WorldCameraMode_bSwitchLODImmediately;
 extern unsigned char BGSTerrainManager_bLockedUpdates;
-extern Type_145aa4288* tes_2;
+extern LocalType* tes_2;
 extern unsigned char BSSegmentedTriShape_bDisableSegmentedTriShapes;
-extern Type_1458d3300* BSTSingletonSDMBase_pinstanceS_44;
+extern Type* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern unsigned __int64 WorldCameraMode_pPreviousRegion;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_32;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern unsigned __int64 WorldCameraMode_pPreviousLightingTemplate;
 extern unsigned __int64 ImageSpaceManager_pInstance;
 extern char TESWeather_kImageSpaceBaseData[];
@@ -451,12 +451,12 @@ void WorldCameraMode_DoCameraMoveTransition()
 	{
 	WorldCameraMode_SwitchWorldToLOD();
 	}
-	Type_145aa4288* v0 = tes_2;
+	LocalType* v0 = tes_2;
 	BSSegmentedTriShape_bDisableSegmentedTriShapes = 1;
 	Type4_98* v1 = v0->p98;
 	if (v1)
 	{
-	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_44->u48;
+	WorldCameraMode_pPreviousRegion = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48;
 	Sky_StoreCloudTextures(v1);
 	Sky_PerformWeatherStateOp(v1, 0);
 	Sky_SetMode(v1, 3);
@@ -466,7 +466,7 @@ void WorldCameraMode_DoCameraMoveTransition()
 	{
 	Sky_ForceWeather(v1, v2, 1);
 	}
-	Result6* r6 = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_32, 0);
+	Result6* r6 = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
 	if (r6)
 	{
 	r6->u10 = r6->u10 | 0x1000;
@@ -531,8 +531,8 @@ private:
 };
 
 extern uint8_t BGSTerrainManager_bEnablePrecompVis;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_32;
-extern int64_t BSTSingletonSDMBase_pinstanceS_44;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+extern int64_t BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern uint8_t BGSTerrainManager_bLockedUpdates;
 extern char WorldCameraMode_bLODCulled;
 extern char WorldCameraMode_bSwitchLODImmediately;
@@ -568,11 +568,11 @@ void WorldCameraMode::UndoCameraMoveTransition()
             ((Sky *)(self))->PerformWeatherStateOp((Sky::WeatherStateOperation)(1));
             {
                 uint64_t saved = WorldCameraMode_pPreviousRegion;
-                *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_44 + 0x48) = saved;
+                *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_PlayerRegionState + 0x48) = saved;
             }
             {
                 uint8_t mode = WorldCameraMode_bPreviousUnderwater;
-                BSTSingletonSDMBase_pinstanceS_32[0xb0] = mode;
+                BSTSingletonSDMBase_pinstanceS_TESWaterSystem[0xb0] = mode;
             }
             ((ImageSpaceManager *)(ImageSpaceManager_pInstance))->SetOverrideBaseData((ImageSpaceBaseData const *)((uint8_t *)0x0));
             ((ImageSpaceManager *)(ImageSpaceManager_pInstance))->ResetToBaseData();
@@ -583,11 +583,11 @@ void WorldCameraMode::UndoCameraMoveTransition()
             ((Sky *)(self))->ClearStoredCloudTextures();
         }
         WorldCameraMode_pPreviousRegion = 0;
-        v1 = ((uint8_t *)(((TESWaterSystem *)(BSTSingletonSDMBase_pinstanceS_32))->FindWaterReflectionCubeMap(false)));
+        v1 = ((uint8_t *)(((TESWaterSystem *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem))->FindWaterReflectionCubeMap(false)));
         if (v1 != (uint8_t *)0x0) {
             *(uint16_t *)(v1 + 0x10) = *(uint16_t *)(v1 + 0x10) & 0xefff;
         }
-        *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_32 + 0xa0) = 0;
+        *(uint64_t *)(BSTSingletonSDMBase_pinstanceS_TESWaterSystem + 0xa0) = 0;
         WorldCameraMode_bUndidCameraMoveTransition = 1;
     }
     return;
@@ -600,7 +600,7 @@ namespace ns_WorldCameraMode_Update {
 extern "C" uint64_t BSTimer_GetHighPrecisionTime(void* timer);
 
 // Updates the frame timer with the elapsed time.  src: reasoned name
-extern "C" void BSTimer_Update_u_int(void* timer, uint64_t elapsed);
+extern "C" void BSTimer_Update_uint(void* timer, uint64_t elapsed);
 
 // The per-frame parameters handed to the renderer.  src: reasoned name
 struct FrameParams {
@@ -633,7 +633,7 @@ void UpdateFrameTimer()
 {
     uint64_t now = BSTimer_GetHighPrecisionTime(&WorldCameraMode_MapTimer);
     uint64_t elapsed = (now - WorldCameraMode_MapTimer) * 1000 / BSTimer_uiFrequency;
-    BSTimer_Update_u_int(&WorldCameraMode_MapTimer, elapsed);
+    BSTimer_Update_uint(&WorldCameraMode_MapTimer, elapsed);
 
     if (WorldCameraMode_spCloudLayer != NULL && WorldCameraMode_MapTimer_uiDisableCounter == 0)
     {
@@ -1269,7 +1269,7 @@ void WorldCameraMode_ReturnWorldToNormal()
 }   // namespace ns_WorldCameraMode_ReturnWorldToNormal
 
 // @f4 0x140841850
-namespace ns_lambda_70ccfebf_operator_call {
+namespace ns_WorldCameraMode_lambda_70ccfebf_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -1283,24 +1283,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_70ccfebf_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WorldCameraMode_lambda_70ccfebf_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_70ccfebf_operator_call
+}   // namespace ns_WorldCameraMode_lambda_70ccfebf_operator_call
 
 // @f4 0x1408418d0
-namespace ns_lambda_9fe1b1a3_operator_call {
+namespace ns_WorldCameraMode_lambda_9fe1b1a3_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -1314,50 +1314,50 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_9fe1b1a3_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool WorldCameraMode_lambda_9fe1b1a3_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_9fe1b1a3_operator_call
+}   // namespace ns_WorldCameraMode_lambda_9fe1b1a3_operator_call
 
 // @f4 0x140841960
-namespace ns_lambda_f148fc29_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_WorldCameraMode_lambda_f148fc29_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_f148fc29_operator_call(void*, void* entry)
+bool WorldCameraMode_lambda_f148fc29_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f148fc29_operator_call
+}   // namespace ns_WorldCameraMode_lambda_f148fc29_operator_call
 
 // @f4 0x140841980
-namespace ns_lambda_f148fc29_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_WorldCameraMode_lambda_f148fc29_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_f148fc29_helper_func_cdecl(void* const& item)
+bool WorldCameraMode_lambda_f148fc29_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_f148fc29_helper_func_cdecl
+}   // namespace ns_WorldCameraMode_lambda_f148fc29_helper_func_cdecl
 
 // @f4 0x1408419d0
-namespace ns_lambda_14fd76e7_operator_call {
+namespace ns_WorldCameraMode_lambda_14fd76e7_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1365,26 +1365,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_14fd76e7_operator_call(void* context, ManagedObject* const& object)
+bool WorldCameraMode_lambda_14fd76e7_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_14fd76e7_operator_call
+}   // namespace ns_WorldCameraMode_lambda_14fd76e7_operator_call
 
 // @f4 0x140841a20
-namespace ns_lambda_14fd76e7_helper_func_cdecl {
+namespace ns_WorldCameraMode_lambda_14fd76e7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1392,23 +1392,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_14fd76e7_helper_func_cdecl(ManagedObject* const& object)
+bool WorldCameraMode_lambda_14fd76e7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_14fd76e7_helper_func_cdecl
+}   // namespace ns_WorldCameraMode_lambda_14fd76e7_helper_func_cdecl
 
 // @f4 0x140841b20
 namespace ns_GridCellArray_ForEachAttachedCell_CullCellNodeFunctor {
@@ -1480,26 +1480,26 @@ public:
     bool IsAttached() const { return cCellState == 8; }
 };
 
-class GridCellArray_140cf5760;
-BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray_140cf5760* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
+class LocalGridCellArray;
+BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult CullCellNodeFunctor_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class TES_140cf5760
+class LocalTES
 {
 public:
     BSContainer::ForEachResult TES_ForEachLoadedCell_CullCellNodeFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
 
     char pad00[0x18];
-    GridCellArray_140cf5760* pGridCellA;
+    LocalGridCellArray* pGridCellA;
     char pad20[0x58 - 0x20];
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES_140cf5760* tes_2;
-TESObjectCELL* TES_GetSkyCell(const TES_140cf5760* apTES);   // TES::GetSkyCell
+extern LocalTES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult TES_140cf5760::TES_ForEachLoadedCell_CullCellNodeFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_CullCellNodeFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -1750,7 +1750,7 @@ uint64_t TickTimer::BSTimer_GetHighPrecisionTickCount()
 }   // namespace ns_BSTimer_GetHighPrecisionTickCount
 
 // @f4 0x140841f50
-namespace ns_BSTimer_Update_void {
+namespace ns_BSTimer_Update_WorldCameraMode {
 extern uint64_t BSTimer_uiFrequency; // the timer frequency (ticks per second)
 
 uint64_t BSTimer_GetHighPrecisionTime(); // the current tick count
@@ -1758,18 +1758,18 @@ uint64_t BSTimer_GetHighPrecisionTime(); // the current tick count
 // src: reasoned
 struct Timer
 {
-    void BSTimer_Update_void();
-    void BSTimer_Update_u_int(uint64_t milliseconds);
+    void BSTimer_Update_WorldCameraMode();
+    void BSTimer_Update_uint(uint64_t milliseconds);
 
     uint64_t start; // 0x00
 };
 
 // Reports the milliseconds elapsed since the start.
-void Timer::BSTimer_Update_void()
+void Timer::BSTimer_Update_WorldCameraMode()
 {
-    BSTimer_Update_u_int((BSTimer_GetHighPrecisionTime() - start) * 1000 / BSTimer_uiFrequency);
+    BSTimer_Update_uint((BSTimer_GetHighPrecisionTime() - start) * 1000 / BSTimer_uiFrequency);
 }
-}   // namespace ns_BSTimer_Update_void
+}   // namespace ns_BSTimer_Update_WorldCameraMode
 
 // @f4 0x142a6fb90
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode {
@@ -1814,100 +1814,100 @@ void init_WorldCameraMode_MapTimer()
 }   // namespace ns_init_WorldCameraMode_MapTimer
 
 // @f4 0x142a6fbe0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode
 
 // @f4 0x142a6fbf0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode
 
 // @f4 0x142a6fc00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode
 
 // @f4 0x142a6fc10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode
 
 // @f4 0x142a6fc20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode
 
 // @f4 0x142a6fc30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode
 
 // @f4 0x142a6fc40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode
 
 // @f4 0x142a6fc50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode
 
 // @f4 0x142a6fc60
 namespace ns_init_WorldCameraMode_spCloudLayer {
@@ -1943,9 +1943,9 @@ void init_DEG_1_WorldCameraMode()
 // @f4 0x142a6fcb0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode {
 extern char EmptyIdentifierSC_WorldCameraMode;
-void SubgraphIdentifier_ctor_u_int64(void *object, int value);
+void SubgraphIdentifier_ctor_uint64(void *object, int value);
 
-void init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode() { SubgraphIdentifier_ctor_u_int64(&EmptyIdentifierSC_WorldCameraMode, 0); }
+void init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_WorldCameraMode, 0); }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_WorldCameraMode
 
 // @f4 0x142a6fcc0
@@ -2042,12 +2042,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2059,76 +2059,76 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_WorldCameraMode
 
 // @f4 0x142bc4310
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WorldCameraMode
 
 // @f4 0x142bc4320
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_WorldCameraMode
 
 // @f4 0x142bc4330
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_WorldCameraMode
 
 // @f4 0x142bc4340
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_WorldCameraMode
 
 // @f4 0x142bc4350
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_WorldCameraMode
 
 // @f4 0x142bc4360
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WorldCameraMode
 
 // @f4 0x142bc4370
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_7
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_WorldCameraMode
 
 // @f4 0x142bc4380
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_WorldCameraMode_8
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_WorldCameraMode
 
 // @f4 0x142bc4390
 namespace ns_atexit_WorldCameraMode_spCloudLayer {

@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x1423e35b0
-namespace ns_Scaleform_ConstructorMov_ConstructArray_Text_HTMLParser {
+namespace ns_Scaleform_ConstructorMov_ConstructArray_Text {
 // src: PC_PDB_2019 0x1423e35b0 (declaration types; members are read and written at byte offsets)
 // Scaleform::ConstructorMov<Scaleform::Render::Text::SGMLStackElemDesc<wchar_t>>::ConstructArray(void*, unsigned __int64) (symbols file)
 
@@ -42,7 +42,7 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;    // Scaleform::Mem
 namespace Scaleform {
 
 // Scaleform::Memory
-class Memory1423e35b0
+class LocalMemory
 {
 public:
     static MemoryHeap* GetHeapByAddress(const void* p) { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
@@ -85,7 +85,7 @@ struct SGMLStackElemDesc
     TextFormat      TextFmt;
     ParagraphFormat ParaFmt;
 
-    SGMLStackElemDesc() : pElemName(0), ElemNameSize(0), StartPos(0), TextFmt(Memory1423e35b0::GetHeapByAddress(this)) {}
+    SGMLStackElemDesc() : pElemName(0), ElemNameSize(0), StartPos(0), TextFmt(LocalMemory::GetHeapByAddress(this)) {}
 };
 
 } // namespace Text
@@ -109,10 +109,10 @@ void ConstructorMov<T>::ConstructArray(void* p, UPInt count)
 template void ConstructorMov<Render::Text::SGMLStackElemDesc<wchar_t> >::ConstructArray(void*, UPInt);
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_ConstructorMov_ConstructArray_Text_HTMLParser
+}   // namespace ns_Scaleform_ConstructorMov_ConstructArray_Text
 
 // @f4 0x1423e3aa0
-namespace ns_Scaleform_ConstructorMov_Destruct_Scaleform_Render_Text_StyledText_HTMLImageTagInfo {
+namespace ns_Scaleform_ConstructorMov_Destruct_HTMLImageTagInfo {
 namespace Scaleform {
 
 class MemoryHeap
@@ -178,13 +178,13 @@ public:
 
 struct ImageTagDestructor
 {
-    static void Scaleform_ConstructorMov_Destruct_Scaleform_Render_Text_StyledText_HTMLImageTagInfo(Render::Text::StyledText::HTMLImageTagInfo* p);
+    static void Scaleform_ConstructorMov_Destruct_HTMLImageTagInfo(Render::Text::StyledText::HTMLImageTagInfo* p);
 };
 
-void ImageTagDestructor::Scaleform_ConstructorMov_Destruct_Scaleform_Render_Text_StyledText_HTMLImageTagInfo(Render::Text::StyledText::HTMLImageTagInfo* p)
+void ImageTagDestructor::Scaleform_ConstructorMov_Destruct_HTMLImageTagInfo(Render::Text::StyledText::HTMLImageTagInfo* p)
 {
     p->~HTMLImageTagInfo();
 }
 
 }
-}   // namespace ns_Scaleform_ConstructorMov_Destruct_Scaleform_Render_Text_StyledText_HTMLImageTagInfo
+}   // namespace ns_Scaleform_ConstructorMov_Destruct_HTMLImageTagInfo

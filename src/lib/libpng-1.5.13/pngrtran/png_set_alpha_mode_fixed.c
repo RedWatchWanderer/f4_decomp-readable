@@ -179,8 +179,8 @@ typedef PNG_CALLBACK(void, *png_free_ptr, (png_structp, png_voidp));
 #  define PNG_BACKGROUND_GAMMA_FILE    2
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -702,9 +702,9 @@ translate_gamma_flags(png_structp png_ptr, png_fixed_point output_gamma,
    return output_gamma;
 }
 
-// png_set_alpha_mode_fixed (src: libpng 1.5.13 pngrtran.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_alpha_mode_fixed_2
+// png_set_alpha_mode_fixed (src: libpng 1.5.13 pngrtran.c): the shared symbol map does not name this function, so it is written under its placeholder png_set_alpha_mode_fixed
 void PNGFAPI
-png_set_alpha_mode_fixed_2(png_structp png_ptr, int mode,
+png_set_alpha_mode_fixed(png_structp png_ptr, int mode,
    png_fixed_point output_gamma)
 {
    int compose = 0;
@@ -724,7 +724,7 @@ png_set_alpha_mode_fixed_2(png_structp png_ptr, int mode,
     * values are reasonable this may have to be changed.
     */
    if (output_gamma < 70000 || output_gamma > 300000)
-      png_error_2(png_ptr, "output gamma out of expected range");
+      png_error(png_ptr, "output gamma out of expected range");
 
    /* The default file gamma is the inverse of the output gamma; the output
     * gamma may be changed below so get the file value first:
@@ -777,7 +777,7 @@ png_set_alpha_mode_fixed_2(png_structp png_ptr, int mode,
          break;
 
       default:
-         png_error_2(png_ptr, "invalid alpha mode");
+         png_error(png_ptr, "invalid alpha mode");
    }
 
    /* Only set the default gamma if the file gamma has not been set (this has
@@ -802,7 +802,7 @@ png_set_alpha_mode_fixed_2(png_structp png_ptr, int mode,
       png_ptr->transformations &= ~PNG_BACKGROUND_EXPAND;
 
       if (png_ptr->transformations & PNG_COMPOSE)
-         png_error_2(png_ptr,
+         png_error(png_ptr,
             "conflicting calls to set alpha mode and background");
 
       png_ptr->transformations |= PNG_COMPOSE;

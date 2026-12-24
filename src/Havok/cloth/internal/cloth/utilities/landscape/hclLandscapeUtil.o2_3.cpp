@@ -1,154 +1,105 @@
 // Functions of Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil in the original source (src: PDB 1.10.155).
+#define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclLandscapeUtil
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "hkAabb16.h"
 
-// @f4 0x141fb8810
+// @f4 0x141fb8f90
+#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-#pragma push_macro("NDEBUG")
-namespace ns_hclLandscapeUtil_releaseStuckParticles_hclLandscapeUtil_2 {
-#define NDEBUG
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_sortTriangleAabbs {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
-#define HK_DISABLE_OLD_VECTOR4_INTERFACE
+#define HKMASKALIGN_SPECIAL_MEMBERS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclLandscapeUtil
 
-class hclSimClothData;
-class hclSimClothInstance : public hkReferencedObject
+// src: PC_PDB_2019, triangle vertex layout
+class hclCollisionTriangles
 {
 public:
-    const hclSimClothData* m_simClothData;
-    hkArray<hkVector4f> m_particlePositions;
-    hkArray<hkVector4f> m_particlePositionsPrevious;
-    hkArray<hkVector4f> m_particleNormals;
-};
-
-class hclConstraintSet : public hkReferencedObject
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_constraintId;
-    hkUint8 m_type;
-};
-
-class hclStandardLinkConstraintSetMx : public hclConstraintSet
-{
-public:
-    struct Batch
+    struct Triangle
     {
-        hkReal m_restLengths[16];
-        hkReal m_stiffnessesA[16];
-        hkReal m_stiffnessesB[16];
-        hkUint16 m_particlesA[16];
-        hkUint16 m_particlesB[16];
+        hkVector4f m_vertices[3];
     };
-    struct Single
-    {
-        hkReal m_restLength;
-        hkReal m_stiffnessA;
-        hkReal m_stiffnessB;
-        hkUint16 m_particleA;
-        hkUint16 m_particleB;
-    };
-    hkArray<Batch> m_batches;
-    hkArray<Single> m_singles;
 };
 
-class hclLandscapeUtil
+// src: PC_PDB_2019 0x141fbe170
+class hclAabb16Sorter
 {
 public:
-    static void releaseStuckParticles(const hclSimClothInstance* __restrict simClothInstance,
-        const hclStandardLinkConstraintSetMx* constraintSet, hkSimdFloat32Parameter stretchFactorSquared,
-        hkVector4f* __restrict contactPlanes);
+    static void sort(int numAabbs, hkAabb16* __restrict aabbs);
 };
 
-extern const hkVector4f zeroVector_hclLandscapeUtil;
+extern "C" const __m128 xmm_46fffc0046fffc0046fffc0046fffc00; // quantization scale factor for 16-bit AABB bounds
 
-// Q14: four links of a batch, as the Mx solvers process them; the parameter order (particlesA, positions,
-// particlesB) decides the scheduling and spill slots of the batch loop
-inline void findStretchedLinks(const hkUint16* particlesA, const hkVector4f* positions, const hkUint16* particlesB, const hkReal* restLengths, hkSimdFloat32Parameter stretchFactorSquared, hkVector4fComparison& stretchedOut)
+// src: PC_PDB_2019 0x141fb8f90
+void sortTriangleAabbs(const hkAabb& aabb_cloth,
+                       const hclCollisionTriangles::Triangle* __restrict triangles,
+                       int numTriangles, hkAabb16* __restrict triangleAabbs)
 {
-    const hkVector4f& positionA0 = positions[particlesA[0]]; const hkVector4f& positionB0 = positions[particlesB[0]];
-    const hkVector4f& positionA1 = positions[particlesA[1]]; const hkVector4f& positionB1 = positions[particlesB[1]];
-    const hkVector4f& positionA2 = positions[particlesA[2]]; const hkVector4f& positionB2 = positions[particlesB[2]];
-    const hkVector4f& positionA3 = positions[particlesA[3]]; const hkVector4f& positionB3 = positions[particlesB[3]];
-    hkVector4f delta0; delta0.setSub(positionB0, positionA0);
-    hkVector4f delta1; delta1.setSub(positionB1, positionA1);
-    hkVector4f delta2; delta2.setSub(positionB2, positionA2);
-    hkVector4f delta3; delta3.setSub(positionB3, positionA3);
-    hkVector4f lengthsSquared;
-    hkVector4fUtil::dot3_4vs4(delta0, delta0, delta1, delta1, delta2, delta2, delta3, delta3, lengthsSquared);
-    hkVector4f maxLengthsSquared;
-    maxLengthsSquared.load<4,HK_IO_NATIVE_ALIGNED>(restLengths);
-    maxLengthsSquared.mul(maxLengthsSquared);
-    maxLengthsSquared.mul(stretchFactorSquared);
-    stretchedOut = lengthsSquared.greater(maxLengthsSquared);
-}
+    const hkVector4f clothMin = aabb_cloth.m_min;
+    const hkVector4f clothMax = aabb_cloth.m_max;
 
-// Q14: clears the contact planes of the stretched links among four
-inline void releaseLinks(const hkUint16* particlesA, const hkUint16* particlesB,
-    hkVector4fComparisonParameter stretched, hkVector4f* contactPlanes)
-{
-    const int mask = stretched.getMask();
-    if (mask)
+    unsigned short triangleIndex = 0;
+    hkVector4f extents;
+    aabb_cloth.getExtents(extents);
+    hkVector4f halfExtents;
+    aabb_cloth.getHalfExtents(halfExtents);
+    const ptrdiff_t primaryAxis = halfExtents.getIndexOfMaxAbsComponent<3>();
+
+    hkVector4f inverseExtents;
+    inverseExtents.setReciprocal3(extents);
+    hkVector4f quantizationScale;
+    quantizationScale.m_quad = _mm_mul_ps(inverseExtents.m_quad, xmm_46fffc0046fffc0046fffc0046fffc00);
+
+    if (numTriangles > 0)
     {
-        if (mask & 1) { contactPlanes[particlesA[0]].setZero(); contactPlanes[particlesB[0]].setZero(); }
-        if (mask & 2) { contactPlanes[particlesA[1]].setZero(); contactPlanes[particlesB[1]].setZero(); }
-        if (mask & 4) { contactPlanes[particlesA[2]].setZero(); contactPlanes[particlesB[2]].setZero(); }
-        if (mask & 8) { contactPlanes[particlesA[3]].setZero(); contactPlanes[particlesB[3]].setZero(); }
-    }
-}
-
-// src: PC_PDB_2019 0x141fb8810
-void hclLandscapeUtil::releaseStuckParticles(const hclSimClothInstance* __restrict simClothInstance,
-    const hclStandardLinkConstraintSetMx* constraintSet, hkSimdFloat32Parameter stretchFactorSquared,
-    hkVector4f* __restrict contactPlanes)
-{
-    const hkVector4f* positions = simClothInstance->m_particlePositions.begin();
-
-    const int numBatches = constraintSet->m_batches.getSize();
-    const hclStandardLinkConstraintSetMx::Batch* batch = constraintSet->m_batches.begin();
-    for (int b = 0; b < numBatches; b++, batch++)
-    {
-        const hkUint16* particlesB = batch->m_particlesB;
-        const hkUint16* particlesA = batch->m_particlesA;
-        const hkReal* restLengths = batch->m_restLengths;
-        hkVector4fComparison stretched0; findStretchedLinks(particlesA + 0, positions, particlesB + 0, restLengths + 0, stretchFactorSquared, stretched0);
-        hkVector4fComparison stretched1; findStretchedLinks(particlesA + 4, positions, particlesB + 4, restLengths + 4, stretchFactorSquared, stretched1);
-        hkVector4fComparison stretched2; findStretchedLinks(particlesA + 8, positions, particlesB + 8, restLengths + 8, stretchFactorSquared, stretched2);
-        hkVector4fComparison stretched3; findStretchedLinks(particlesA + 12, positions, particlesB + 12, restLengths + 12, stretchFactorSquared, stretched3);
-        hkVector4fComparison stretched01; stretched01.setOr(stretched1, stretched0);
-        hkVector4fComparison stretched23; stretched23.setOr(stretched3, stretched2);
-        hkVector4fComparison anyStretched; anyStretched.setOr(stretched23, stretched01);
-        if (anyStretched.anyIsSet())
+        const ptrdiff_t secondaryAxis = (static_cast<int>(primaryAxis) + 1) % 3;
+        const ptrdiff_t tertiaryAxis = (static_cast<int>(primaryAxis) + 2) % 3;
+        do
         {
-            releaseLinks(particlesA + 0, particlesB + 0, stretched0, contactPlanes);
-            releaseLinks(particlesA + 4, particlesB + 4, stretched1, contactPlanes);
-            releaseLinks(particlesA + 8, particlesB + 8, stretched2, contactPlanes);
-            releaseLinks(particlesA + 12, particlesB + 12, stretched3, contactPlanes);
+            const ptrdiff_t index = triangleIndex;
+            hkAabb bounds;
+            bounds.setFromTriangle(triangles[index].m_vertices[0],
+                                   triangles[index].m_vertices[1],
+                                   triangles[index].m_vertices[2]);
+            hkAabb16& quantized = triangleAabbs[index];
+
+            bounds.m_max.setMax(bounds.m_max, clothMin);
+            bounds.m_min.setMax(bounds.m_min, clothMin);
+            bounds.m_max.setMin(bounds.m_max, clothMax);
+            bounds.m_min.setMin(bounds.m_min, clothMax);
+            bounds.m_max.sub(clothMin);
+            bounds.m_min.sub(clothMin);
+            bounds.m_max.mul(quantizationScale);
+            bounds.m_min.mul(quantizationScale);
+
+            quantized.m_min[primaryAxis] = static_cast<unsigned short>(bounds.m_min.getComponent<0>().getReal());
+            quantized.m_min[secondaryAxis] = static_cast<unsigned short>(bounds.m_min.getComponent<1>().getReal());
+            quantized.m_min[tertiaryAxis] = static_cast<unsigned short>(bounds.m_min.getComponent<2>().getReal());
+            quantized.m_max[primaryAxis] = static_cast<unsigned short>(static_cast<unsigned short>(bounds.m_max.getComponent<0>().getReal()) + 1);
+            quantized.m_max[secondaryAxis] = static_cast<unsigned short>(static_cast<unsigned short>(bounds.m_max.getComponent<1>().getReal()) + 1);
+            quantized.m_max[tertiaryAxis] = static_cast<unsigned short>(static_cast<unsigned short>(bounds.m_max.getComponent<2>().getReal()) + 1);
+            triangleAabbs[index].m_key = triangleIndex;
+            ++triangleIndex;
         }
+        while (triangleIndex < numTriangles);
     }
 
-    const int numSingles = constraintSet->m_singles.getSize();
-    const hclStandardLinkConstraintSetMx::Single* single = constraintSet->m_singles.begin();
-    for (int s = 0; s < numSingles; s++, single++)
-    {
-        // Q14: copy then in-place sub (not setSub) gives the original's vector registers
-        hkVector4f delta = positions[single->m_particleB]; delta.sub(positions[single->m_particleA]);
-        hkVector4f lengthSquared; lengthSquared.setAll(delta.lengthSquared<3>());
-        hkVector4f maxLengthSquared; maxLengthSquared.setAll(single->m_restLength * single->m_restLength);
-        maxLengthSquared.mul(stretchFactorSquared);
-        const hkVector4fComparison stretched = lengthSquared.greater(maxLengthSquared);
-        hkVector4f& planeA = contactPlanes[single->m_particleA];
-        hkVector4f& planeB = contactPlanes[single->m_particleB];
-        planeA.setSelect(stretched, zeroVector_hclLandscapeUtil, planeA);
-        planeB.setSelect(stretched, zeroVector_hclLandscapeUtil, planeB);
-    }
+    const ptrdiff_t endIndex = numTriangles;
+    triangleAabbs[endIndex].m_min[0] = 0xffff;
+    (triangleAabbs + endIndex)[1].m_min[0] = 0xffff;
+    triangleAabbs[endIndex + 2].m_min[0] = 0xffff;
+    triangleAabbs[endIndex + 3].m_min[0] = 0xffff;
+    return hclAabb16Sorter::sort(numTriangles, triangleAabbs);
 }
-}   // namespace ns_hclLandscapeUtil_releaseStuckParticles_hclLandscapeUtil_2
+}   // namespace ns_sortTriangleAabbs
+#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
-#pragma pop_macro("NDEBUG")
+#pragma pop_macro("HK_MASKTOCMP_F")

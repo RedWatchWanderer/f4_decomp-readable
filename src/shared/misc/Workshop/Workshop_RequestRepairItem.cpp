@@ -53,8 +53,8 @@ class Actor;
 class TESBoundObject;
 class IMessageBoxCallback;
 
-extern const char string_2[];
-extern const char string_102[];
+extern const char str_empty[];
+extern const char str_s_u[];
 extern const char* Workshop_sWorkshopRepairItemPrompt_uValue_str;
 extern const char* Workshop_sWorkshopCannotRepairItemPrompt_uValue_str;
 extern float Workshop_fWorkshopRepairComponentMult_uValue_str;
@@ -239,7 +239,7 @@ public:
     void CreateYesNoMessage(const char* apTitle, const char* apBody, IMessageBoxCallback* apCallback, WARNING_TYPES aeType, bool abNoPause, bool abDefaultNo);
 };
 
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 // The checked lambda of RequestRepairItem: whether the shared container holds enough of a component.
 struct lambda_0c7c8bb89cd00506b9e868a4b338ae87 {
@@ -256,11 +256,11 @@ struct RepairMessageFunctor {
     NiPointer<TESObjectREFR>& spContainer;
     char* pMessage;
 };
-unsigned int lambda_6ce5cb09_operator_call(const RepairMessageFunctor* apFunctor, TESForm* apForm, unsigned int auiCount);
+unsigned int Workshop_lambda_6ce5cb09_operator_call(const RepairMessageFunctor* apFunctor, TESForm* apForm, unsigned int auiCount);
 
 struct RepairMessageCall {
     RepairMessageFunctor& rFunctor;
-    unsigned int operator()(TESForm* apForm, unsigned int auiCount) const { return lambda_6ce5cb09_operator_call(&rFunctor, apForm, auiCount); }
+    unsigned int operator()(TESForm* apForm, unsigned int auiCount) const { return Workshop_lambda_6ce5cb09_operator_call(&rFunctor, apForm, auiCount); }
 };
 
 // The cost lambda of RequestRepairItem: appends each component and its repair cost to the message.
@@ -279,7 +279,7 @@ struct RepairCostFunctor {
                 uiCount = static_cast<unsigned int>(fCount);
             }
             char cbuffer[256];
-            FormatTextBuffer(cbuffer, 256, string_102, TESFullName::GetFullName(apForm), uiCount);
+            FormatTextBuffer(cbuffer, 256, str_s_u, TESFullName::GetFullName(apForm), uiCount);
             strcat_s(cmessage, 1024, cbuffer);
         }
         return 1;
@@ -345,7 +345,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
                 RepairCostFunctor kCost = {freeBuild, cmessage};
                 pRecipe->ForEachComponent(kCost);
                 IMessageBoxCallback* pCallback = new RequestRepairCallback(*pRef, pRecipe);
-                BSTSingletonSDMBase_pinstanceS_39->CreateYesNoMessage(string_2, cmessage, pCallback, WARNING_TYPES_DEFAULT, false, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage(str_empty, cmessage, pCallback, WARNING_TYPES_DEFAULT, false, false);
             } else {
                 char cmessage[1024];
                 const char* pFormat = Workshop_sWorkshopCannotRepairItemPrompt_uValue_str;
@@ -353,7 +353,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
                 RepairMessageFunctor kFunctor = {spworkshopsharedcont, cmessage};
                 RepairMessageCall kCall = {kFunctor};
                 pRecipe->ForEachComponent(kCall);
-                BSTSingletonSDMBase_pinstanceS_39->CreateOKMessage(string_2, cmessage, 0, WARNING_TYPES_DEFAULT, false);
+                BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, cmessage, 0, WARNING_TYPES_DEFAULT, false);
             }
             CancelActiveEdit(arContext);
             bResult = true;

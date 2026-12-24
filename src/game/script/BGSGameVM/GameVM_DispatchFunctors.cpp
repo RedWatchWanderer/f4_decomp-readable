@@ -4,13 +4,13 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct MemoryContext {
   unsigned int previous;
-  explicit MemoryContext(unsigned int current) : previous(etMemContextS_2) {
-    etMemContextS_2 = current;
+  explicit MemoryContext(unsigned int current) : previous(etMemContextS) {
+    etMemContextS = current;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 extern float BSPrecisionTimer_fFrequencyMS;
 class BSPrecisionTimer {

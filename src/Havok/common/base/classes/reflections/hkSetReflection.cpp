@@ -325,7 +325,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkIntRealPair_hkContainerHeapAllocator_dtor
 
 // @f4 0x141de7ec0
-namespace ns_hkSet_dtor_hkSetReflection {
+namespace ns_hkSet_dtor_uint {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7ec0)
 
 struct hkMemoryAllocator {
@@ -360,10 +360,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkSet_dtor_hkSetReflection
+}   // namespace ns_hkSet_dtor_uint
 
 // @f4 0x141de7f20
-namespace ns_hkSet_dtor_hkSetReflection_2 {
+namespace ns_hkSet_dtor_hkIntRealPair {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7f20)
 
 struct hkMemoryAllocator {
@@ -398,10 +398,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkSet_dtor_hkSetReflection_2
+}   // namespace ns_hkSet_dtor_hkIntRealPair
 
 // @f4 0x141de7f80
-namespace ns_hkSet_dtor_hkSetReflection_3 {
+namespace ns_hkSet_dtor_uint64 {
 // src: PC_PDB_2019 0x140060630 (twin 0x141de7f80)
 
 struct hkMemoryAllocator {
@@ -436,7 +436,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkSet_dtor_hkSetReflection_3
+}   // namespace ns_hkSet_dtor_uint64
 
 // @f4 0x141de7fe0
 namespace ns_hkSetIntFloatPair_dtor {
@@ -579,6 +579,106 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkSetUint64_dtor
 
 // @f4 0x141de8170
+namespace ns_hkSet_operator_delete_uint {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    uint32_t m_refObjLocalStore;
+};
+
+void hkSet_operator_delete_uint(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter& router = hkMemoryRouter::getInstance();
+        router.heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace ns_hkSet_operator_delete_uint
+
+// @f4 0x141de81b0
+namespace ns_hkSet_operator_delete_hkIntRealPair {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    uint32_t m_refObjLocalStore;
+};
+
+void hkSet_operator_delete_hkIntRealPair(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter& router = hkMemoryRouter::getInstance();
+        router.heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace ns_hkSet_operator_delete_hkIntRealPair
+
+// @f4 0x141de81f0
 namespace ns_hkSet_operator_delete_hkSetReflection {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
@@ -627,106 +727,6 @@ void hkSet_operator_delete_hkSetReflection(void* p)
     }
 }
 }   // namespace ns_hkSet_operator_delete_hkSetReflection
-
-// @f4 0x141de81b0
-namespace ns_hkSet_operator_delete_hkSetReflection_2 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
-
-void hkSet_operator_delete_hkSetReflection_2(void* p)
-{
-    if (p)
-    {
-        hkMemoryRouter& router = hkMemoryRouter::getInstance();
-        router.heap().blockFree(p, 0x18);
-    }
-}
-}   // namespace ns_hkSet_operator_delete_hkSetReflection_2
-
-// @f4 0x141de81f0
-namespace ns_hkSet_operator_delete_hkSetReflection_3 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-template<typename T>
-class hkThreadLocalData
-{
-public:
-    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
-    unsigned long m_slotID;
-};
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-};
-
-template<typename T> class hkThreadLocalData;
-class hkMemoryRouter;
-extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryRouter
-{
-public:
-    typedef hkMemoryAllocator Allocator;
-    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
-    Allocator& heap() { return *m_heap; }
-protected:
-    char m_stack[0x50];
-    Allocator* m_temp;
-    Allocator* m_heap;
-    Allocator* m_debug;
-    Allocator* m_solver;
-    void* m_userData;
-    uint32_t m_refObjLocalStore;
-};
-
-void hkSet_operator_delete_hkSetReflection_3(void* p)
-{
-    if (p)
-    {
-        hkMemoryRouter& router = hkMemoryRouter::getInstance();
-        router.heap().blockFree(p, 0x18);
-    }
-}
-}   // namespace ns_hkSet_operator_delete_hkSetReflection_3
 
 // @f4 0x141de8230
 namespace ns_hkSetIntFloatPair_operator_delete {
@@ -927,7 +927,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
 }   // namespace ns_hkSet_scalar_deleting_dtor_hkSetReflection
 
 // @f4 0x141de8370
-namespace ns_hkSet_scalar_deleting_dtor_hkSetReflection_2 {
+namespace ns_hkSet_scalar_deleting_dtor_hkIntRealPair {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -972,10 +972,10 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkSet_scalar_deleting_dtor_hkSetReflection_2
+}   // namespace ns_hkSet_scalar_deleting_dtor_hkIntRealPair
 
 // @f4 0x141de83f0
-namespace ns_hkSet_scalar_deleting_dtor_hkSetReflection_3 {
+namespace ns_hkSet_scalar_deleting_dtor_uint64 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
@@ -1020,7 +1020,7 @@ hkArr* target(hkArr* self, uint32_t flags) {
     }
     return self;
 }
-}   // namespace ns_hkSet_scalar_deleting_dtor_hkSetReflection_3
+}   // namespace ns_hkSet_scalar_deleting_dtor_uint64
 
 // @f4 0x141de8470
 namespace ns_hkSetIntFloatPair_scalar_deleting_dtor {
@@ -1333,39 +1333,39 @@ void init_hkSetUint64Class()
 
 // @f4 0x142b00190
 namespace ns_init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass {
-extern unsigned char hkSet_Members_2[];
+extern unsigned char hkSet_Members_hkIntRealPair[];
 extern unsigned char hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass()
 {
-    hkClass_ctor(hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass, "hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair", 0, 24, 0, 0, 0, 0, hkSet_Members_2, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass, "hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPair", 0, 24, 0, 0, 0, 0, hkSet_Members_hkIntRealPair, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkSethkIntRealPairhkContainerHeapAllocatorhkMapOperationshkIntRealPairClass
 
 // @f4 0x142b001f0
 namespace ns_init_hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass {
-extern unsigned char hkSet_Members_3[];
+extern unsigned char hkSet_Members_uint[];
 extern unsigned char hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass()
 {
-    hkClass_ctor(hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass, "hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint", 0, 24, 0, 0, 0, 0, hkSet_Members_3, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass, "hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedint", 0, 24, 0, 0, 0, 0, hkSet_Members_uint, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkSetunsignedinthkContainerHeapAllocatorhkMapOperationsunsignedintClass
 
 // @f4 0x142b00250
 namespace ns_init_hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass {
-extern unsigned char hkSet_Members[];
+extern unsigned char hkSet_Members_uint64[];
 extern unsigned char hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass()
 {
-    hkClass_ctor(hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass, "hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong", 0, 24, 0, 0, 0, 0, hkSet_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass, "hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglong", 0, 24, 0, 0, 0, 0, hkSet_Members_uint64, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkSetunsignedlonglonghkContainerHeapAllocatorhkMapOperationsunsignedlonglongClass

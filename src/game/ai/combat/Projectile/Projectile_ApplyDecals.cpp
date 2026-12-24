@@ -330,7 +330,7 @@ struct LOADED_REF_DATA {
 };
 
 extern TESObjectREFR *TESObjectREFR_FindReferenceFor3D(NiAVObject *apAVObjectIn); // TESObjectREFR::FindReferenceFor3D
-extern bool NodeHasGeometry_NiAVObject(NiAVObject *apObject);               // anonymous NodeHasGeometry
+extern bool NodeHasGeometry(NiAVObject *apObject);               // anonymous NodeHasGeometry
 
 class TES {
   public:
@@ -462,7 +462,7 @@ class BGSDecalManager {
     static bool IsValidDecalImpact(TESObjectREFR *apCollidee);
     void AddDecal(DECAL_CREATION_DATA &arDecalData, bool abForceAdd, BGSDecalGroup *apDecalGroup);
 };
-extern BGSDecalManager *BSTSingletonSDMBase_pinstanceS_48;
+extern BGSDecalManager *BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
 // Our capture struct matching the anonymous lambda passed to BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a.
 struct TraverseCapture {
@@ -664,12 +664,12 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                     bhkNPCollisionObject *pcol = bhkNPCollisionObject::GetbhkNPCollisionObject(pavobj);
                     bool avObjectHasGeometry = false;
                     if (pcol) {
-                        avObjectHasGeometry = NodeHasGeometry_NiAVObject(pavobj);
+                        avObjectHasGeometry = NodeHasGeometry(pavobj);
                         bool bDyn = !pcol->IsBodyStatic() || battachRef;
                         if (avObjectHasGeometry && bDyn) {
                             data.spAVObj = pavobj;
                             data.bDynamic = true;
-                            BSTSingletonSDMBase_pinstanceS_48->AddDecal(data, abForceAdd, apDecalGroup);
+                            BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);
                             dynamicApplied = true;
                         }
                     }
@@ -679,7 +679,7 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                     if (!bstaticapplied && !dynamicApplied) {
                         data.spAVObj = battachRef ? pFadeNode : 0;
                         data.bDynamic = battachRef;
-                        BSTSingletonSDMBase_pinstanceS_48->AddDecal(data, abForceAdd, apDecalGroup);
+                        BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);
                     }
                 } else {
                     if (battachRef) {
@@ -691,12 +691,12 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                         data.spAVObj = bSkinned ? pavobj : 0;
                         data.bDynamic = false;
                     }
-                    BSTSingletonSDMBase_pinstanceS_48->AddDecal(data, abForceAdd, apDecalGroup);
+                    BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);
                 }
             } else {
                 unsigned short usLayer = reinterpret_cast<const unsigned short *>(&rBody.m_collisionFilterInfo)[1];
                 if (usLayer == 1 || usLayer == 7) {
-                    BSTSingletonSDMBase_pinstanceS_48->AddDecal(data, abForceAdd, apDecalGroup);
+                    BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(data, abForceAdd, apDecalGroup);
                 }
             }
         }

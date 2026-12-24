@@ -157,9 +157,9 @@ struct GameSettingsFlags
     unsigned uiFlags;
     bool StoreAttachPos() const { return ((uiFlags >> 1) & 1) != 0; }
 };
-extern GameSettingsFlags* pSaveLoadGame_2;
-extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_41;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern GameSettingsFlags* pSaveLoadGame;
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern TES* tes_2;
 extern BSFixedString BGSOpenCloseForm_OpenStringSC, BGSOpenCloseForm_CloseStringSC;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
@@ -225,7 +225,7 @@ static inline bool TestFlag(const TESForm* form, unsigned bit)
 extern bool TESForm_IsCreated(TESForm const* self); // TESForm::IsCreated
 extern bool TESObjectREFR_GetOriginalOpenByDefaultState(TESObjectREFR* self); // TESObjectREFR::GetOriginalOpenByDefaultState
 extern void TESObjectREFR_ClearAction(TESObjectREFR* self, OBJECT_ACTION type); // TESObjectREFR::ClearAction
-extern class NiAVObject* TESObjectREFR_Get3D_void(TESObjectREFR const* self);  // TESObjectREFR::Get3D
+extern class NiAVObject* TESObjectREFR_Get3D(TESObjectREFR const* self);  // TESObjectREFR::Get3D
 extern bool TESObjectREFR_SetSequencePosition(TESObjectREFR* self, class NiControllerManager* apManager, char const* apSequence,
                           float afPosition);                             // TESObjectREFR::SetSequencePosition
 extern void TESObjectREFR_SetAction(TESObjectREFR* self, OBJECT_ACTION type);      // TESObjectREFR::SetAction
@@ -242,7 +242,7 @@ extern IO_TASK_PRIORITY TES_GetCellPriority(TES* self, class TESObjectCELL const
 extern bool IAnimationGraphManagerHolder_HasAnimationGraphManager(
     IAnimationGraphManagerHolder const* self); // IAnimationGraphManagerHolder::HasAnimationGraphManager
 extern void TESForm_ForceChange(TESForm* self, int aiChangeFlags); // TESForm::ForceChange
-extern bool IAnimationGraphManagerHolder_RevertAnimationGraphManager_bool(
+extern bool IAnimationGraphManagerHolder_RevertAnimationGraphManager(
     IAnimationGraphManagerHolder* self,
     bool abPerformModifyInitialAnimationStateC); // IAnimationGraphManagerHolder::RevertAnimationGraphManager
 extern bool TESObjectREFR_IsFurniture(TESObjectREFR const* self); // TESObjectREFR::IsFurniture
@@ -277,12 +277,12 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
                 TESObjectREFR_ClearAction(self, OpenAction);
                 self->spExtraList.pPtr->SetLastFinishedSequence(BGSOpenCloseForm_CloseStringSC.QString());
                 if (NiControllerManager* manager =
-                        NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D_void(self)))
+                        NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D(self)))
                     TESObjectREFR_SetSequencePosition(self, manager, BGSOpenCloseForm_OpenStringSC.QString(), -FLT_MAX);
                 BGSOpenCloseForm::SnapHavokTo3D(self);
                 if (self->data.pObjectReference && self->data.pObjectReference->cFormType == 0x20)
                 {
-                    BSTSingletonSDMBase_pinstanceS_41->OnDoorClose(self);
+                    BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorClose(self);
                     BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(self->GetFormID(), false);
                 }
             }
@@ -291,12 +291,12 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
                 TESObjectREFR_SetAction(self, OpenAction);
                 self->spExtraList.pPtr->SetLastFinishedSequence(BGSOpenCloseForm_OpenStringSC.QString());
                 if (NiControllerManager* manager =
-                        NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D_void(self)))
+                        NiControllerManager::GetNiControllerManager(TESObjectREFR_Get3D(self)))
                     TESObjectREFR_SetSequencePosition(self, manager, BGSOpenCloseForm_CloseStringSC.QString(), -FLT_MAX);
                 BGSOpenCloseForm::SnapHavokTo3D(self);
                 if (self->data.pObjectReference && self->data.pObjectReference->cFormType == 0x20)
                 {
-                    BSTSingletonSDMBase_pinstanceS_41->OnDoorOpen(self);
+                    BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorOpen(self);
                     BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(self->GetFormID(), true);
                 }
             }
@@ -348,21 +348,21 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
         TESObjectCELL_AddActivatingRef(self->pParentCell, handle);
     }
 
-    if (!pSaveLoadGame_2->StoreAttachPos())
+    if (!pSaveLoadGame->StoreAttachPos())
     {
         if (TestFlag(self, 11) || TestFlag(self, 5))
             Methods(self).Set3D(self, 0, true);
         else if (!Methods(self).Get3D(self) && self->pParentCell && self->pParentCell->cCellState == 8)
         {
-            ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_14;
+            ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
             loader->QueueReference(self, TES_GetCellPriority(tes_2, self->pParentCell, 0), true);
         }
     }
-    if (pSaveLoadGame_2->StoreAttachPos() && IAnimationGraphManagerHolder_HasAnimationGraphManager(self) && !apLoadGameBuffer->HasChange(28))
+    if (pSaveLoadGame->StoreAttachPos() && IAnimationGraphManagerHolder_HasAnimationGraphManager(self) && !apLoadGameBuffer->HasChange(28))
     {
         TESForm_ForceChange(self, 0x10000000);
         if (Methods(self).CanRevertAnimation(self))
-            IAnimationGraphManagerHolder_RevertAnimationGraphManager_bool(self, true);
+            IAnimationGraphManagerHolder_RevertAnimationGraphManager(self, true);
     }
 
     if (self->spExtraList.pPtr->HasExtra(0xc1))

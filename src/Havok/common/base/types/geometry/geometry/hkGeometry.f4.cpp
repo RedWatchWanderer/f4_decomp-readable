@@ -6,7 +6,7 @@
 
 // @f4 0x14182ef90
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkGeometry_ctor_hkGeometry {
+namespace ns_hkGeometry_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -309,5 +309,5 @@ hkGeometry::hkGeometry(const hkGeometry& other) : hkReferencedObject(other)
     m_vertices = other.m_vertices;
     m_triangles = other.m_triangles;
 }
-}   // namespace ns_hkGeometry_ctor_hkGeometry
+}   // namespace ns_hkGeometry_ctor
 #pragma pop_macro("HK_FORCE_INLINE")

@@ -195,7 +195,7 @@ public:
     unsigned capacity;
     unsigned size;
     bool bPointerMode;
-    IPackageData *BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(unsigned, BGSPackageDataList &) const;
+    IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(unsigned, BGSPackageDataList &) const;
   };
   virtual ~BGSProcedureBase();
   ParameterArray Parameters;
@@ -210,7 +210,7 @@ protected:
 void BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext &arContext) const {
   BGSProcedureFlightGrabExecState *pState = arContext.state;
   if (!RefrHandles::IsValid(pState->hTarget)) {
-    TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(0, arContext.Data()));
+    TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, arContext.Data()));
     if (pTarget) {
       TargetContext targContext(*arContext.package->actor, arContext.package->package);
       pState->hTarget = pTarget->GetTarget(targContext);
@@ -235,13 +235,13 @@ class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class HandleManager;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -439,7 +439,7 @@ public:
     void LogPathing();
 };
 
-extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_92;
+extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
 enum FLY_STATE
 {
@@ -788,8 +788,8 @@ public:
     class ParameterArray
     {
     public:
-        ProcedureParam* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(uint32_t auiIndex, void* apPackageData) const;
-        ProcedureParam* GetParam(uint32_t auiIndex, void* apPackageData) const { return BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(auiIndex, apPackageData); }
+        ProcedureParam* BGSProcedureBase_ParameterArray_GetParam_2(uint32_t auiIndex, void* apPackageData) const;
+        ProcedureParam* GetParam(uint32_t auiIndex, void* apPackageData) const { return BGSProcedureBase_ParameterArray_GetParam_2(auiIndex, apPackageData); }
 
         void* data[6];
     };
@@ -858,7 +858,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
             actor->StopFlying();
         } else if (NeedsNewRequest(actor, state)) {
             MemoryContextScope context(0x4a);
-            BSTSingletonSDMBase_pinstanceS_92->LogPathing();
+            BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
             BSTSmartPointer<PathingRequestFlyAction> sprequest(new PathingRequestFlyAction());
             actor->BuildRequest(sprequest, actor->location, actor->GetParentCell(), actor->GetWorldspace(), real_bf800000, 0, false);
             sprequest->hActor = actor->GetHandle();
@@ -1199,11 +1199,11 @@ public:
 };
 
 // BGSAIOperationsMeter::pinstanceS
-extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_92;
+extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 
 struct BSAutoMemoryContext {
-    BSAutoMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSAutoMemoryContext() { etMemContextS_2 = uiOldContext; }
+    BSAutoMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~BSAutoMemoryContext() { etMemContextS = uiOldContext; }
     unsigned int uiOldContext;
 };
 
@@ -1287,7 +1287,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
                 BSTSmartPointer<PathingRequestFly> sprequest(new PathingRequestFly);
                 sprequest->hActor = pActor->GetHandle();
                 rExec.spRequest = sprequest;
-                BSTSingletonSDMBase_pinstanceS_92->LogPathing();
+                BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
                 pActor->BuildRequest(rExec.spRequest, sptarget->location, sptarget->GetParentCell(), sptarget->GetWorldspace(), real_7f7fffff, 0, false);
                 rExec.spRequest->SetFlightFlags();
                 pActor->SetPathfindingGoal(rExec.spRequest);

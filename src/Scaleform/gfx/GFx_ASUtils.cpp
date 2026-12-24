@@ -129,7 +129,7 @@ void Scaleform::GFx::ASUtils::AS3::Formatter::EscapeWithMask(const char* psrc, u
 }   // namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_EscapeWithMask
 
 // @f4 0x1421ae600
-namespace ns_Scaleform_GFx_NumberUtil_IntToString_long_char_u_int64 {
+namespace ns_Scaleform_GFx_NumberUtil_IntToString_GFx_ASUtils {
 // src: PC_PDB_2019 0x1421ae600
 char const* Scaleform_GFx_NumberUtil_IntToString(long value, char* destStr, unsigned __int64 destStrSize)
 {
@@ -154,15 +154,15 @@ char const* Scaleform_GFx_NumberUtil_IntToString(long value, char* destStr, unsi
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_IntToString_long_char_u_int64
+}   // namespace ns_Scaleform_GFx_NumberUtil_IntToString_GFx_ASUtils
 
 // @f4 0x1421ae690
-namespace ns_Scaleform_GFx_NumberUtil_IntToString_long_char_u_int64_int {
+namespace ns_Scaleform_GFx_NumberUtil_IntToString_int {
 // src: PC_PDB_2019 0x1421ae690
 
 extern char* Scaleform_GFx_NumberUtil_IntToString(unsigned int val, char* buf, unsigned long long size, int radix);
 
-char* fn_1421ae690(unsigned int val, char* buf, unsigned long long size, int radix) {
+char* LocalFn(unsigned int val, char* buf, unsigned long long size, int radix) {
     unsigned long long max_digits = size - 1;
     char* p = buf + max_digits;
     *p = 0;
@@ -229,7 +229,7 @@ char* fn_1421ae690(unsigned int val, char* buf, unsigned long long size, int rad
         return Scaleform_GFx_NumberUtil_IntToString(val, buf, size, radix);
     }
 }
-}   // namespace ns_Scaleform_GFx_NumberUtil_IntToString_long_char_u_int64_int
+}   // namespace ns_Scaleform_GFx_NumberUtil_IntToString_int
 
 // @f4 0x1421ae800
 namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_ZERO {
@@ -239,11 +239,11 @@ namespace Scaleform { namespace GFx { namespace NumberUtil {
 bool IsNEGATIVE_ZERO(double v);
 }}}
 
-extern const unsigned __int64 GFxNEGATIVE_ZERO_Bytes_GFx_ASUtils;
+extern const unsigned __int64 GFxNEGATIVE_ZERO_Bytes;
 
 bool Scaleform::GFx::NumberUtil::IsNEGATIVE_ZERO(double v)
 {
-    return memcmp(&v, &GFxNEGATIVE_ZERO_Bytes_GFx_ASUtils, 8) == 0;
+    return memcmp(&v, &GFxNEGATIVE_ZERO_Bytes, 8) == 0;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_IsNEGATIVE_ZERO
 
@@ -356,7 +356,7 @@ namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_ZERO {
 
 // The stored bit pattern of negative zero; going through the global keeps the sign bit from being
 // folded away by the compiler.
-extern unsigned __int64 GFxNEGATIVE_ZERO_Bytes_GFx_ASUtils;
+extern unsigned __int64 GFxNEGATIVE_ZERO_Bytes;
 
 namespace Scaleform
 {
@@ -375,7 +375,7 @@ public:
 double Scaleform::GFx::NumberUtil::NEGATIVE_ZERO()
 {
     double v;
-    memcpy(&v, &GFxNEGATIVE_ZERO_Bytes_GFx_ASUtils, sizeof(v));
+    memcpy(&v, &GFxNEGATIVE_ZERO_Bytes, sizeof(v));
     return v;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NEGATIVE_ZERO
@@ -383,7 +383,7 @@ double Scaleform::GFx::NumberUtil::NEGATIVE_ZERO()
 // @f4 0x1421ae900
 namespace ns_Scaleform_GFx_NumberUtil_NaN {
 // The 8-byte word that holds positive infinity.
-extern unsigned __int64 GFxNaN_Bytes_GFx_ASUtils;
+extern unsigned __int64 GFxNaN_Bytes;
 
 namespace Scaleform {
 namespace GFx {
@@ -398,7 +398,7 @@ double POSITIVE_INFINITY();
 // src: PC_PDB_2019 0x1421ae900
 double Scaleform::GFx::NumberUtil::POSITIVE_INFINITY()
 {
-    unsigned __int64 bits = GFxNaN_Bytes_GFx_ASUtils;
+    unsigned __int64 bits = GFxNaN_Bytes;
     return *(double*)&bits;
 }
 }   // namespace ns_Scaleform_GFx_NumberUtil_NaN
@@ -540,7 +540,7 @@ int SFtoupper(int c)
 }   // namespace ns_Scaleform_SFtoupper
 
 // @f4 0x1421aea60
-namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_Scaleform_String {
+namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_String {
 namespace Scaleform {
 
 class String
@@ -583,10 +583,10 @@ unsigned long SkipWhiteSpace(String const& str)
 } // namespace ASUtils
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_Scaleform_String
+}   // namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_String
 
 // @f4 0x1421aeb00
-namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_char_u_int64 {
+namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_char {
 // ?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z
 extern "C" unsigned long Scaleform_UTF8Util_DecodeNextChar_Advance0(char const** p);
 
@@ -617,7 +617,7 @@ char const* SkipWhiteSpace(char const* str, unsigned __int64 len)
 } // namespace ASUtils
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_char_u_int64
+}   // namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_char
 
 // @f4 0x1421af570
 namespace ns_Scaleform_GFx_ASUtils_AS3_Formatter_Unescape {

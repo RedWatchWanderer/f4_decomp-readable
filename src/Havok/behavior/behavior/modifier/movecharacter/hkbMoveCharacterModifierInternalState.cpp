@@ -52,7 +52,7 @@ void hkbMoveCharacterModifier::setInternalState(const hkReferencedObject& intern
 }   // namespace ns_hkbMoveCharacterModifier_setInternalState
 
 // @f4 0x141fd34e0
-namespace ns_hkbMoveCharacterModifierInternalState_ctor_void {
+namespace ns_hkbMoveCharacterModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -63,16 +63,16 @@ struct Object
 
 extern unsigned char hkbMoveCharacterModifierInternalState_vftable[];
 
-Object* hkbMoveCharacterModifierInternalState_ctor_void(Object* apArg1)
+Object* hkbMoveCharacterModifierInternalState_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbMoveCharacterModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbMoveCharacterModifierInternalState_ctor_void
+}   // namespace ns_hkbMoveCharacterModifierInternalState_ctor
 
 // @f4 0x141fd3500
-namespace ns_hkbMoveCharacterModifierInternalState_operator_new_u_int64 {
+namespace ns_hkbMoveCharacterModifierInternalState_operator_new {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -99,4 +99,4 @@ void hkbMoveCharacterModifierInternalState_operator_new(unsigned long long value
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbMoveCharacterModifierInternalState_operator_new_u_int64
+}   // namespace ns_hkbMoveCharacterModifierInternalState_operator_new

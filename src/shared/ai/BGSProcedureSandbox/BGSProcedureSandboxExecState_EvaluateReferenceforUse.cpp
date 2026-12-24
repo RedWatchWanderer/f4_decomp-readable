@@ -99,7 +99,7 @@ extern void TESObjectREFR_SetTargeted(TESObjectREFR* self, bool abVal);         
 inline void SetBypassHavokSettleOnLoad(TESObjectREFR* self, bool abVal) { TESObjectREFR_SetTargeted(self, abVal); }
 extern int Actor_GetAnimationSex(const Actor* self);                                      // Actor::GetAnimationSex (enum SEX)
 extern bool TESObjectACTI_GetCanInteract(TESObjectREFR& arActorRef, TESObjectREFR& arActivatorRef);   // TESObjectACTI::GetCanInteract
-extern bool IsTargetRefAllowed_TESObjectREFR_TESForm_bool(TESObjectREFR* apRef, TESForm* apAllowedTargetDefinition,
+extern bool IsTargetRefAllowed(TESObjectREFR* apRef, TESForm* apAllowedTargetDefinition,
                           bool abRecurseIntoLists);                               // anonymous IsTargetRefAllowed
 extern bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, int aeType);               // TESPackage::FormMatchesPackageObjectType
 
@@ -194,10 +194,10 @@ struct EVENT_COLLECT_FILTER {
 
 class SubgraphIdentifier;
 // The out-of-line constructor takes the address of the embedded identifier.
-extern SubgraphIdentifier* SubgraphIdentifier_ctor_void(SubgraphIdentifier* self);
+extern SubgraphIdentifier* SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* self);
 class SubgraphIdentifier {
 public:
-    SubgraphIdentifier() { SubgraphIdentifier_ctor_void(this); }
+    SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
     unsigned __int64 ulIdentifier;
 };
 
@@ -504,7 +504,7 @@ bool BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* apRef,
         case 1: {
             TESForm* pform = pallowed->GetTargObject();
             if (pform)
-                ballowed = IsTargetRefAllowed_TESObjectREFR_TESForm_bool(apRef, pform, true);
+                ballowed = IsTargetRefAllowed(apRef, pform, true);
             break;
         }
         case 2: {

@@ -62,16 +62,16 @@ void BSWin32GameDataSystemUtility_FindAndRegisterDLC(Object* object, bool releas
 }   // namespace ns_BSWin32GameDataSystemUtility_FindAndRegisterDLC
 
 // @f4 0x14292ccc0
-namespace ns_lambda_c2bc3470_operator_call {
+namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call {
 // Strings in the game image.
-extern const char string_1343[];   // "Data\\%s"
-extern const char string_3634[];   // "%s*.ba2"
-extern const char string_2[];   // empty default
+extern const char str_Data_s[];   // "Data\\%s"
+extern const char str_s_ba2[];   // "%s*.ba2"
+extern const char str_empty[];   // empty default
 
 extern "C" {
 char* BSFixedString_QString(const void* fixedString);   // BSFixedString::QString
 void FilePathUtilities_SplitExt(const char* path, void* rootName, void* extension);  // FilePathUtilities::SplitExt
-void BSsprintf_char_u_int64_char(char* dest, unsigned int destLen, const char* format, const char* text);  // BSsprintf
+void BSsprintf_char_uint64(char* dest, unsigned int destLen, const char* format, const char* text);  // BSsprintf
 void* BSFixedString_ctor_char(void* fixedString, const char* text);  // BSFixedString::BSFixedString
 void BSFixedString_dtor(void* fixedString);                     // BSFixedString::~BSFixedString
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSPluginsFile(void* array, const void* item);         // BSTArray<BSFixedString,BSTArrayHeapAllocator>::Add
@@ -123,7 +123,7 @@ struct ArchiveSearchContext {
 
 // Adds every archive in the game data folder to the utility's registered list.
 // <lambda_c2bc34709639fb47a42d508d7cb786f6>::operator()  // src: PC_PDB_2019 0x14292ccc0
-int lambda_c2bc3470_operator_call(ArchiveSearchContext* context, const BSFixedString* arRegisteredESM)
+int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(ArchiveSearchContext* context, const BSFixedString* arRegisteredESM)
 {
     BSStaticString rootName;
     BSStaticString extension;
@@ -133,14 +133,14 @@ int lambda_c2bc3470_operator_call(ArchiveSearchContext* context, const BSFixedSt
     extension.sLen = 0;
     FilePathUtilities_SplitExt(BSFixedString_QString(arRegisteredESM), &rootName, &extension);
 
-    const char* root = rootName.pString != nullptr ? rootName.pString : string_2;
-    BSsprintf_char_u_int64_char(context->searchPath, 0x104, string_3634, root);
+    const char* root = rootName.pString != nullptr ? rootName.pString : str_empty;
+    BSsprintf_char_uint64(context->searchPath, 0x104, str_s_ba2, root);
 
     void* handle = FindFirstFileA(context->searchPath, context->findData);
     if (handle != (void*)-1) {
         do {
             if (BSGameDataSystemUtility_ShouldRegisterArchive(context->findData->cFileName)) {
-                BSsprintf_char_u_int64_char(context->archivePath, 0x104, string_1343, context->findData->cFileName);
+                BSsprintf_char_uint64(context->archivePath, 0x104, str_Data_s, context->findData->cFileName);
 
                 BSFixedString archiveName;
                 const BSFixedString* pArchiveName = (const BSFixedString*)BSFixedString_ctor_char(&archiveName, context->archivePath);
@@ -160,7 +160,7 @@ int lambda_c2bc3470_operator_call(ArchiveSearchContext* context, const BSFixedSt
     FindClose(handle);
     return 1;
 }
-}   // namespace ns_lambda_c2bc3470_operator_call
+}   // namespace ns_BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call
 
 // @f4 0x14292ce40
 namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_c2bc3470 {
@@ -172,14 +172,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_c2bc3470_operator_call(void* context, void** element);
+int BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_c2bc3470(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_c2bc3470_operator_call(context, &element);
+        result = BSGameDataSystemUtility_Win32_lambda_c2bc3470_operator_call(context, &element);
         if (result != 1)
             break;
     }

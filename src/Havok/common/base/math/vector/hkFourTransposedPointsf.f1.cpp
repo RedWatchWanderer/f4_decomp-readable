@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141802530
-namespace ns_hkFourTransposedPointsf_setRotatedDir_hkFourTransposedPointsf {
+namespace ns_hkFourTransposedPointsf_setRotatedDir {
 class hkFourTransposedPointsf
 {
 public:
@@ -42,10 +42,10 @@ void hkFourTransposedPointsf::setRotatedDir(const hkMatrix3f& m, const hkFourTra
     m_vertices[1] = resultY;
     m_vertices[2] = resultZ;
 }
-}   // namespace ns_hkFourTransposedPointsf_setRotatedDir_hkFourTransposedPointsf
+}   // namespace ns_hkFourTransposedPointsf_setRotatedDir
 
 // @f4 0x1418029a0
-namespace ns_hkFourTransposedPointsf_setRotatedDir_hkFourTransposedPointsf_2 {
+namespace ns_hkFourTransposedPointsf_setRotatedDir_2 {
 class hkFourTransposedPointsf
 {
 public:
@@ -76,4 +76,4 @@ void hkFourTransposedPointsf::_setRotatedDir(hkMatrix3f const& m, hkFourTranspos
     m_vertices[1] = r1;
     m_vertices[2] = r2;
 }
-}   // namespace ns_hkFourTransposedPointsf_setRotatedDir_hkFourTransposedPointsf_2
+}   // namespace ns_hkFourTransposedPointsf_setRotatedDir_2

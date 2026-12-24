@@ -8,35 +8,35 @@
 namespace ns_hclVolumeConstraint_calculateFramePosition {
 // void hclVolumeConstraint::_calculateFramePosition(hkTransformf& instanceTransform, hkVector4f const* positionsIn) const
 // src: PC_PDB_2019 0x142011020
-struct hkVector4f_142011020
+struct LocalHkVector4f
 {
     __m128 m_quad;
 };
 
 struct FrameData
 {
-    hkVector4f_142011020 m_frameVector;
+    LocalHkVector4f m_frameVector;
     unsigned short m_particleIndex;
     float m_weight;
     char pad[8];
 };
 
-struct hkTransformf_142011020
+struct LocalHkTransformf
 {
-    hkVector4f_142011020 m_rotation[3];
-    hkVector4f_142011020 m_translation;
+    LocalHkVector4f m_rotation[3];
+    LocalHkVector4f m_translation;
 };
 
-struct hclVolumeConstraint_142011020
+struct LocalHclVolumeConstraint
 {
     char pad[0x20];
     FrameData* m_frameDatas;
     int m_frameDatasSize;
     int m_frameDatasCapacity;
-    void hclVolumeConstraint_calculateFramePosition(hkTransformf_142011020& instanceTransform, const hkVector4f_142011020* positionsIn) const;
+    void hclVolumeConstraint_calculateFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const;
 };
 
-void hclVolumeConstraint_142011020::hclVolumeConstraint_calculateFramePosition(hkTransformf_142011020& instanceTransform, const hkVector4f_142011020* positionsIn) const
+void LocalHclVolumeConstraint::hclVolumeConstraint_calculateFramePosition(LocalHkTransformf& instanceTransform, const LocalHkVector4f* positionsIn) const
 {
     const int numFrames = m_frameDatasSize;
     const FrameData* fd = m_frameDatas;

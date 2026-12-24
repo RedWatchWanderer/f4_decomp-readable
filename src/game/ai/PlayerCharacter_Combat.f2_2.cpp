@@ -1,214 +1,69 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
-#include <math.h>
 #include "NiPoint3.h"
+#include <math.h>
+#include <xmmintrin.h>
 
-// @f4 0x140eff740
-namespace ns_PlayerCharacter_UpdateImageSpaceIronsights {
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&refCount) == 0)
-            DeleteThis();
+// @f4 0x140f014f0
+namespace ns_PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism {
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {
+    NiPoint3A() {}
+    NiPoint3A(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; }
+    NiPoint3A(__m128 v) { _mm_store_ps(&x, v); }
+    NiPoint3A operator-(const NiPoint3A& p) const {
+        return _mm_sub_ps(_mm_load_ps(&x), _mm_load_ps(&p.x));
     }
-
-private:
-    volatile long refCount;
+    float dot(const NiPoint3& p) const { return x*p.x + y*p.y + z*p.z; }
 };
-
-class ImageSpaceModifierInstance : public NiRefObject {
-public:
-    void SetPermanent() { flags |= 1; }
-
-private:
-    unsigned char modifierState[0x24 - sizeof(NiRefObject)];
-    unsigned int flags;
-};
-
-class ImageSpaceModifierInstanceDOF : public ImageSpaceModifierInstance {
-public:
-    enum DepthOfFieldMode : int {};
-    static ImageSpaceModifierInstanceDOF* Trigger(float, float, float, float, DepthOfFieldMode, float, float);
-
-    unsigned char depthOfFieldState[0x68 - sizeof(ImageSpaceModifierInstance)];
-    float strength;
-};
-
-template <class T> class NiPointer {
-public:
-    T* operator->() const { return object; }
-    operator bool() const { return object != 0; }
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement) {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
+struct NiMatrix3 {
+    NiPoint3A rows[3];
+    NiPoint3 rotate(const NiPoint3& v) const {
+        NiPoint3 r = {
+            v.x*rows[0].x + v.y*rows[1].x + v.z*rows[2].x,
+            v.x*rows[0].y + v.y*rows[1].y + v.z*rows[2].y,
+            v.x*rows[0].z + v.y*rows[1].z + v.z*rows[2].z
+        };
+        return r;
     }
-
-private:
-    T* object;
 };
-
-class Actor {
-protected:
-    enum GunState { kGunRaised = 6, kGunRaisedAlternate = 8 };
-    unsigned char actorData[0x134];
-    unsigned int actorState;
+struct Actor { char referenceData[0xd0]; NiPoint3A position; };
+struct DirectionTest {
+    char state[0x10];
+    NiPoint3 origin;
+    NiPoint3 previous;
+    NiPoint3 direction;
+    char directionState[0x14];
+    bool enabled;
 };
+extern float fMagnetismFalloffBorderMinRange_uValue_str, fMagnetismFalloffBorderMaxRange_uValue_str, fMagnetismMinActorWidth_uValue_str, fMagnetismFalloffBorderMaxMult_uValue_str, fMagnetismFalloffBorderMinMult_uValue_str;
+extern float Actor_GetWidth(Actor*);
+extern void NiMatrix3_FromEulerAnglesZXY(NiMatrix3*, float, float, float);
 
-class PlayerCharacter : public Actor {
-public:
-    void UpdateImageSpaceIronsights(float targetStrength);
+static float clamp(float const& value, float const& low, float const& high) {
+    if (value > high) return high;
+    if (value < low) return low;
+    return value;
+}
 
-private:
-    unsigned char playerData[0xa20 - sizeof(Actor)];
-    NiPointer<ImageSpaceModifierInstanceDOF> ironsightsModifier;
-};
-
-extern float fIronSightsDOFStrength_uValue_str;
-extern float fIronSightsDOFRange_uValue_str;
-extern ImageSpaceModifierInstanceDOF::DepthOfFieldMode iIronSightsDOFMode_uValue_str;
-extern float appTimer_fDelta; // Frame time.
-extern float fIronSightsDOFMaxDist_uValue_str; // Maximum strength.
-extern float fIronSightsDOFRateOfChange_uValue_str; // Strength change rate.
-extern float fIronSightsDOFMinMult_uValue_str; // Minimum transition factor.
-
-// src: PC_PDB_2019 0x140eff740
-void PlayerCharacter::UpdateImageSpaceIronsights(float targetStrength)
-{
-    const unsigned int gunState = (actorState >> 14) & 0xf;
-    const unsigned int raisedState = gunState - kGunRaised;
-    if ((raisedState & ~(kGunRaisedAlternate - kGunRaised)) == 0) {
-        if (!ironsightsModifier) {
-            ironsightsModifier = ImageSpaceModifierInstanceDOF::Trigger(0.0f, fIronSightsDOFRange_uValue_str, 0.0f, 0.0f,
-                                                                        iIronSightsDOFMode_uValue_str, fIronSightsDOFStrength_uValue_str, 0.0f);
-            if (ironsightsModifier)
-                ironsightsModifier->SetPermanent();
-        }
-        if (ironsightsModifier) {
-            const float current = ironsightsModifier->strength;
-            float elapsed = appTimer_fDelta;
-            if (!(targetStrength > current))
-                elapsed = -elapsed;
-            const float maximum = fIronSightsDOFMaxDist_uValue_str;
-            elapsed *= fIronSightsDOFRateOfChange_uValue_str;
-            const float scale = maximum > 0.0f ? maximum : 1.0f;
-            const float minimum = fIronSightsDOFMinMult_uValue_str;
-            float fraction = current / scale;
-            if (minimum > fraction)
-                fraction = minimum;
-            fraction *= fraction;
-            float remaining = fabsf(targetStrength - current);
-            const float lower = -remaining;
-            const float step = (fraction + minimum) * elapsed;
-            if (!(step > remaining)) {
-                if (step < lower)
-                    remaining = lower;
-                else
-                    remaining = step;
-            }
-            float strength = remaining + current;
-            if (strength > maximum)
-                strength = maximum;
-            else if (strength < 0.0f)
-                strength = 0.0f;
-            ironsightsModifier->strength = strength;
+void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const DirectionTest& test, float& result, const NiPoint3& angle, Actor* actor, float margin) {
+    result = 1.0f;
+    if (actor && test.enabled) {
+        NiPoint3A delta = actor->position - NiPoint3A(test.origin);
+        float distance = sqrtf(delta.dot(delta));
+        if (distance > fMagnetismFalloffBorderMaxRange_uValue_str) distance = fMagnetismFalloffBorderMaxRange_uValue_str;
+        else if (distance < fMagnetismFalloffBorderMinRange_uValue_str) distance = fMagnetismFalloffBorderMinRange_uValue_str;
+        float fraction = (distance - fMagnetismFalloffBorderMinRange_uValue_str) / (fMagnetismFalloffBorderMaxRange_uValue_str - fMagnetismFalloffBorderMinRange_uValue_str);
+        float scale = fraction * (fMagnetismFalloffBorderMaxMult_uValue_str - fMagnetismFalloffBorderMinMult_uValue_str) + fMagnetismFalloffBorderMinMult_uValue_str;
+        float minimumRadius = fMagnetismMinActorWidth_uValue_str;
+        float radius = Actor_GetWidth(actor);
+        float limit = ((minimumRadius > radius ? minimumRadius : radius) * 0.5f + margin) * scale;
+        if (limit > 0.0f) {
+            NiMatrix3 rotation;
+            NiMatrix3_FromEulerAnglesZXY(&rotation, angle.z, angle.x, 0.0f);
+            float projection = delta.dot(rotation.rotate(test.direction));
+            projection = clamp(projection, -limit, limit);
+            result = 1.0f - powf(fabsf(projection) / limit, 0.7f);
         }
     }
 }
-}   // namespace ns_PlayerCharacter_UpdateImageSpaceIronsights
-
-// @f4 0x140effb60
-namespace ns_ShouldDisplayHUDMarker {
-// src: PC_PDB_2019 0x140effb60
-
-struct HandleRefCount
-{
-    virtual ~HandleRefCount();
-    virtual void DeleteThis();
-    long count;
-
-    void Release()
-    {
-        if (((_InterlockedExchangeAdd(&count, -1) - 1) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-struct Actor
-{
-    template <class T> T& Field(size_t offset) { return *reinterpret_cast<T*>(reinterpret_cast<char*>(this) + offset); }
-
-    void* GetCurrentProcess()
-    {
-        typedef void* (*Query)(Actor*);
-        return Field<Query*>(0)[0x460 / sizeof(Query)](this);
-    }
-    bool IsDead(bool notEssential)
-    {
-        typedef bool (*Query)(Actor*, bool);
-        return Field<Query*>(0)[0x600 / sizeof(Query)](this, notEssential);
-    }
-    uint32_t GetLifeState() { return (Field<uint32_t>(0x130) >> 17) & 15; }
-    HandleRefCount& HandleCount() { return Field<HandleRefCount>(0x20); }
-};
-
-struct ActorHandle
-{
-    ActorHandle(const ActorHandle& other) : bits(other.bits) {}
-    uint32_t bits;
-};
-
-struct ActorPointer
-{
-    ActorPointer() : pActor(0) {}
-    Actor* pActor;
-};
-
-extern Actor* pPlayer_2;
-
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle& handle, ActorPointer& actor);
-bool ActorUtils_IsReconScopeTarget(const Actor& actor);
-const NiPoint3& Actor_GetLocationOnActor(Actor* actor);
-bool Actor_IsInCombatWithActor(Actor* actor, Actor* target);
-
-bool ShouldDisplayHUDMarker_PlayerCharacter_Combat(ActorHandle ahActor, const NiPoint3& arPlayerPos, float aCompassDistSquare)
-{
-    bool display = false;
-    ActorPointer spActor;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, spActor);
-    Actor* actor = spActor.pActor;
-    if (actor)
-    {
-        if (actor->GetCurrentProcess() && !actor->IsDead(false))
-        {
-            if (ActorUtils_IsReconScopeTarget(*actor))
-            {
-                display = true;
-            }
-            else if (actor->GetLifeState() != 3)
-            {
-                const NiPoint3& location = Actor_GetLocationOnActor(actor);
-                const float dx = location.x - arPlayerPos.x;
-                const float dy = location.y - arPlayerPos.y;
-                const float dz = location.z - arPlayerPos.z;
-                if (dx * dx + dy * dy + dz * dz < aCompassDistSquare && Actor_IsInCombatWithActor(actor, pPlayer_2))
-                    display = true;
-            }
-        }
-        actor->HandleCount().Release();
-    }
-    return display;
-}
-}   // namespace ns_ShouldDisplayHUDMarker
+}   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism

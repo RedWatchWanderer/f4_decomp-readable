@@ -97,7 +97,7 @@ void TESRegionObject_AddToSaveArray(uint8_t* self, uint8_t* a1, int32_t a2)
 }   // namespace ns_TESRegionObject_AddToSaveArray
 
 // @f4 0x140294c00
-namespace ns_TESRegionObject_ctor_TESRegionObject {
+namespace ns_TESRegionObject_ctor {
 struct Object;
 struct Arg1;
 
@@ -156,7 +156,7 @@ struct Arg1
 extern void* TESRegionObject_vftable[];
 unsigned __int64 TESRegionObjectList_Copy(unsigned __int64, unsigned int);
 
-Object* TESRegionObject_ctor_TESRegionObject(Object* apThis, Arg1* apArg1)
+Object* TESRegionObject_ctor(Object* apThis, Arg1* apArg1)
 {
 	apThis->pVtable = TESRegionObject_vftable;
 	apThis->u8 = apArg1->u8;
@@ -182,7 +182,7 @@ Object* TESRegionObject_ctor_TESRegionObject(Object* apThis, Arg1* apArg1)
 	apThis->u48 = apArg1->u48;
 	return apThis;
 }
-}   // namespace ns_TESRegionObject_ctor_TESRegionObject
+}   // namespace ns_TESRegionObject_ctor
 
 // @f4 0x140294cc0
 namespace ns_TESRegionObject_dtor {
@@ -572,7 +572,7 @@ public:
     bool Set(const CharT* str, size_t maxLen);
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicMemoryManagementPol>& out) {
     switch (mode) {
@@ -593,61 +593,61 @@ bool TESRegionObject_GetTextForWaterState(int mode, BSStringT<char, -1, DynamicM
     case 7:
         return out.Set("Either - At Most Below", 0);
     default:
-        return out.Set(string_2, 0);
+        return out.Set(str_empty, 0);
     }
 }
 }   // namespace ns_TESRegionObject_GetTextForWaterState
 
 // @f4 0x140295780
-namespace ns_lambda_336fdb56_ctor {
+namespace ns_TESRegionObject_lambda_336fdb56_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_336fdb56_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* TESRegionObject_lambda_336fdb56_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_336fdb56_ctor
+}   // namespace ns_TESRegionObject_lambda_336fdb56_ctor
 
 // @f4 0x140295790
-namespace ns_lambda_336fdb56_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionObject_lambda_336fdb56_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_336fdb56_operator_call(const uint32_t& key, void* const& item)
+bool TESRegionObject_lambda_336fdb56_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_336fdb56_operator_call
+}   // namespace ns_TESRegionObject_lambda_336fdb56_operator_call
 
 // @f4 0x140295820
-namespace ns_lambda_b9dde23c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESRegionObject_lambda_b9dde23c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_b9dde23c_operator_call(void*, void* entry)
+bool TESRegionObject_lambda_b9dde23c_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_b9dde23c_operator_call
+}   // namespace ns_TESRegionObject_lambda_b9dde23c_operator_call
 
 // @f4 0x140295840
-namespace ns_lambda_b9dde23c_helper_func_cdecl {
+namespace ns_TESRegionObject_lambda_b9dde23c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b9dde23c_helper_func_cdecl(void** handle)
+bool TESRegionObject_lambda_b9dde23c_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b9dde23c_helper_func_cdecl
+}   // namespace ns_TESRegionObject_lambda_b9dde23c_helper_func_cdecl
 
 // @f4 0x140295870
 namespace ns_TESRegionObject_scalar_deleting_dtor {

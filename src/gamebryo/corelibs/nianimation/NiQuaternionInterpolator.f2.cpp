@@ -83,7 +83,7 @@ bool IsEqual(NiQuaternionInterpolator* interpolator, NiQuaternionInterpolator* o
 }   // namespace ns_NiQuaternionInterpolator_IsEqual
 
 // @f4 0x141c438b0
-namespace ns_NiQuaternionInterpolator_Update_float_NiObjectNET_NiQuaternion {
+namespace ns_NiQuaternionInterpolator_Update_NiQuaternion {
 class NiQuaternion
 {
 public:
@@ -207,7 +207,7 @@ bool NiQuaternionInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, 
     m_fLastTime = fTime;
     return true;
 }
-}   // namespace ns_NiQuaternionInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiQuaternionInterpolator_Update_NiQuaternion
 
 // @f4 0x141c43b20
 namespace ns_NiQuaternionInterpolator_GetChannelPosed {

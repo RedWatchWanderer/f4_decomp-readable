@@ -92,14 +92,14 @@ extern const void* const hkbTestIdSelector_vftable[];
 
 extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self, hkFinishLoadedObjectFlag flag);
 
-struct hkxVertexAnimation_141a98a50
+struct LocalHkxVertexAnimation
 {
     const void* m_vtable;
     uint8_t m_pad[0x10];
     uint8_t m_vertData[0x88];
 };
 
-void* hkbTestIdSelector_ctor(hkxVertexAnimation_141a98a50* self, hkFinishLoadedObjectFlag flag)
+void* hkbTestIdSelector_ctor(LocalHkxVertexAnimation* self, hkFinishLoadedObjectFlag flag)
 {
     self->m_vtable = hkbTestIdSelector_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&self->m_vertData, flag);
@@ -219,3 +219,41 @@ int BGSActionData::hkbTestIdSelector_selectCustomId() {
     return 0;
 }
 }   // namespace ns_hkbTestIdSelector_selectCustomId
+
+// @f4 0x142b05380
+namespace ns_init_hkbTestIdSelectorClass {
+extern unsigned char hkbTestIdSelectorClass_Members[];
+extern unsigned char hkbCustomIdSelectorClass[];
+extern unsigned char hkbTestIdSelectorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbTestIdSelectorClass()
+{
+    hkClass_ctor(hkbTestIdSelectorClass, "hkbTestIdSelector", hkbCustomIdSelectorClass, 32, 0, 0, 0, 0, hkbTestIdSelectorClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbTestIdSelectorClass
+
+// @f4 0x142b053f0
+namespace ns_init_hkbTestIdSelectorTypeInfo {
+extern const char* hkbTestIdSelectorTypeInfo;
+extern const char* hkbTestIdSelectorTypeInfo_m_scopedName;
+extern void* hkbTestIdSelectorTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbTestIdSelectorTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbTestIdSelectorTypeInfo_m_vtable;
+extern unsigned __int64 hkbTestIdSelectorTypeInfo_m_size;
+void* getVtablehkbTestIdSelector();
+void finishLoadedObjecthkbTestIdSelector(void* apObject);
+void cleanupLoadedObjecthkbTestIdSelector(void* apObject);
+
+void init_hkbTestIdSelectorTypeInfo()
+{
+	void* pType = getVtablehkbTestIdSelector();
+	hkbTestIdSelectorTypeInfo = "hkbTestIdSelector";
+	hkbTestIdSelectorTypeInfo_m_scopedName = "!hkbTestIdSelector";
+	hkbTestIdSelectorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbTestIdSelector;
+	hkbTestIdSelectorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbTestIdSelector;
+	hkbTestIdSelectorTypeInfo_m_vtable = pType;
+	hkbTestIdSelectorTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbTestIdSelectorTypeInfo

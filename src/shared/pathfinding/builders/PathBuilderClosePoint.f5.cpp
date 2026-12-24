@@ -88,18 +88,18 @@ public:
     char avoidanceAndClosePointSettings[0xa5];
     bool bStochastic;
 };
-extern BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation*, const BSPathingLocation&);
+extern BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation&);
 class VirtualPathingNodes {
 public:
     // The copy constructor returns the owned location in the argument register.
-    unsigned BSTArray_Add_QuestPathingRequest(BSPathingLocation*);
+    unsigned BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(BSPathingLocation*);
 private:
     char storage[0x80];
 };
 class CurrentPathingNodes : public BSTArray<class BSPathingNode, BSTArrayHeapAllocator> {
 public:
     // The caller supplies the constructed location and a point by value.
-    unsigned BSTArray_Add_PathBuilderClosePoint(BSPathingLocation*, NiPoint3);
+    unsigned BSTArray_Add_BSPathingNode(BSPathingLocation*, NiPoint3);
 };
 class BSPathingSolution {
 public:
@@ -109,30 +109,30 @@ public:
     class CurrentPathingNodes CurrentPathingNodes;
     void AddVirtualPathingNode(const BSPathingLocation& location) {
         BSPathingLocation copy;
-        VirtualPathingNodes.BSTArray_Add_QuestPathingRequest(BSPathingLocation_ctor_BSPathingLocation(&copy, location));
+        VirtualPathingNodes.BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(BSPathingLocation_ctor_2(&copy, location));
     }
     void AddPathingNode(const BSPathingLocation& location, const NiPoint3& offset) {
         BSPathingLocation copy;
-        CurrentPathingNodes.BSTArray_Add_PathBuilderClosePoint(BSPathingLocation_ctor_BSPathingLocation(&copy, location), offset);
+        CurrentPathingNodes.BSTArray_Add_BSPathingNode(BSPathingLocation_ctor_2(&copy, location), offset);
     }
 };
 typedef BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> MeshPointer;
 typedef BSTSmartPointer<PathingRequestClosePoint,BSTSmartPointerIntrusiveRefCount> RequestPointer;
 typedef BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount> SolutionPointer;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
 extern const float real_42800000;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraversableFilter*, unsigned char, float, float);
 extern bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(BSPathingLocation*, FindTriangleForLocationFilter&);
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation*, MeshPointer&, unsigned short&);
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation*, MeshPointer&, unsigned short&);
 // The initializer receives the search object as its storage and returns that address.
 extern NavMeshSearchClosePoint* NavMeshSearchClosePoint_ctor(NavMeshSearchClosePoint*);
 extern void NavMeshSearchClosePoint_dtor(NavMeshSearchClosePoint*);
@@ -159,7 +159,7 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&aspRequest.pPtr->Start, filter)) {
         MeshPointer spNavMesh;
         unsigned short stri = 0xffff;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&aspRequest.pPtr->Start, spNavMesh, stri)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aspRequest.pPtr->Start, spNavMesh, stri)) {
             BSFastNavmeshTriLocation startNode(spNavMesh.pPtr, stri);
             NavMeshSearchClosePoint closePointSearch;
             {
@@ -192,8 +192,8 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
                     aspRetSolution.pPtr->AddVirtualPathingNode(start);
                     aspRetSolution.pPtr->AddVirtualPathingNode(start);
                     BSPathingSolution_SetLoadedVirtualNodeIndices(aspRetSolution.pPtr, 0, 1);
-                    aspRetSolution.pPtr->AddPathingNode(start, NiPoint3_ZERO_2);
-                    aspRetSolution.pPtr->AddPathingNode(start, NiPoint3_ZERO_2);
+                    aspRetSolution.pPtr->AddPathingNode(start, NiPoint3_ZERO);
+                    aspRetSolution.pPtr->AddPathingNode(start, NiPoint3_ZERO);
                     result = true;
                 }
             }

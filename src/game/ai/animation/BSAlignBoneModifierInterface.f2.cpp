@@ -5,7 +5,7 @@
 #include <math.h>
 
 // @f4 0x140834280
-namespace ns_HK2NINS_NiTransform_hkQsTransformf {
+namespace ns_HK2NINS_NiTransform {
 struct Quaternion
 {
     float w, x, y, z;
@@ -27,7 +27,7 @@ extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
 void NiQuaternion_ToRotation(const Quaternion* rotation, AlignedTransform* output);
 
-AlignedTransform* HK2NINS_NiTransform_hkQsTransformf(AlignedTransform* output, const PackedTransform* input)
+AlignedTransform* HK2NINS_NiTransform(AlignedTransform* output, const PackedTransform* input)
 {
     Quaternion rotation;
     rotation.x = input->x;
@@ -45,4 +45,4 @@ AlignedTransform* HK2NINS_NiTransform_hkQsTransformf(AlignedTransform* output, c
     output->translationAndScale = _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(scale), _mm_castps_si128(translation)));
     return output;
 }
-}   // namespace ns_HK2NINS_NiTransform_hkQsTransformf
+}   // namespace ns_HK2NINS_NiTransform

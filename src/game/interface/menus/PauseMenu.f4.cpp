@@ -286,7 +286,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -302,7 +302,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -361,12 +361,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -392,7 +392,7 @@ public:
     void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // The menu helpers.  src: PC_PDB_2019 (namespace name)
 namespace UIUtils {
@@ -407,7 +407,7 @@ public:
     void Show(bool show, bool immediate);
 };
 // The background screen model singleton.  src: PC_PDB_2019 (BackgroundScreenModel* pinstanceS)
-extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_119;
+extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 
 // The saves and characters the menus show.  src: PC_PDB_2019 (class name); layout src: reasoned (a flag at +5A)
 class UISaveLoadManager {
@@ -416,7 +416,7 @@ public:
     bool listLoaded;   // +5A
 };
 // The save and load manager singleton.  src: PC_PDB_2019 (UISaveLoadManager* pinstanceS)
-extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_83;
+extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // The 3D models of a menu's items.  src: PC_PDB_2019 (class name)
 class Inventory3DManager {
@@ -525,14 +525,14 @@ PauseMenu::PauseMenu(const UIMessage&)
     uiMenuFlags |= 0x400418;
     InitializeMovie();
     ucDepthPriority = 11;
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_PauseMenu);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_PauseMenu);
     SendHUDMessage_PushHudMode(HUDMode::QPauseMode());
     MenuObj.SetMember("pauseMode", Scaleform::GFx::Value(true));
     UIUtils::PlayMenuSound("UIMenuPauseEnter");
     MenuObj.SetMember("allowQuitToDesktop", Scaleform::GFx::Value(true));
     MenuObj.Invoke("SetToMenu", 0, 0, 0);
-    BSTSingletonSDMBase_pinstanceS_119->Show(true, false);
-    BSTSingletonSDMBase_pinstanceS_83->listLoaded = false;
+    BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->Show(true, false);
+    BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->listLoaded = false;
     Inventory3DManager::SetAllRenderingDisabled(true);
     if (VatsEffectControl_bEffectEnabled) {
         VatsEffectControl::Disable(false);
@@ -719,7 +719,7 @@ extern BSSystemUtility &BSSystemUtility_QInstance();
 extern void BGSSaveLoadManager_QueueBuildSaveGameList(BGSSaveLoadManager *self, void *apTaskFinishedCB);
 extern void Workshop_ForceCloseWorkshop();
 extern void PauseMenu_QuitToMainMenu(void *self);
-extern const BSFixedString &QQuitToDesktop_void();
+extern const BSFixedString &QQuitToDesktop();
 extern void BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager *self, int aeQueuedTask);
 extern bool StartMenuBase_ShouldUpdateModManager(void *self);
 extern void StartMenuBase_AttemptCloseModManager(void *self);
@@ -735,27 +735,27 @@ extern const BSFixedString &InterfaceStrings_QRefreshMenu();
 extern const BSFixedString &InterfaceStrings_QPauseMenuBackOutFromLoadGame();
 extern void PauseMenu_OnBackOutFromLoadGame(void *self, bool aToMainState);
 
-extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_35;
-extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_39;
-extern BGSSaveLoadManager *pSaveLoadManager_2;
-extern BackgroundScreenModel *BSTSingletonSDMBase_pinstanceS_119;
+extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern BackgroundScreenModel *BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 extern PlayerCharacter *pPlayer_2;
-extern BSFixedString TogglePauseFS_PauseMenu;
+extern BSFixedString TogglePauseFS;
 extern bool bSaveGameOnQuitToMainMenu_uValue_str;
 extern bool bQuitConfirmed;
 extern int BSGraphics_gState_TaaDisableCounter;
-extern const char string_2[];
+extern const char str_empty[];
 extern const void *NoExitSaveQuitConfirmCallBack_vftable[];
 extern const void *NoExitSaveQuitToDesktopConfirmCallBack_vftable[];
 extern const void *nsPauseMenu_UserDisengagedCallback_vftable[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct PauseCallback {
@@ -827,8 +827,8 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
     break;
   case kHide:
     BookMenu_SetBookVisibility(true);
-    if (HideScreen3D && BSTSingletonSDMBase_pinstanceS_119)
-      BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_119);
+    if (HideScreen3D && BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel)
+      BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
     if (pPlayer_2)
       PlayerCharacter_TogglePlayingTimeFreezing(pPlayer_2, false);
     break;
@@ -845,36 +845,36 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
   case kMessage: {
     UIMessageData *data = arMessage.GetData();
     if (data) {
-      if (data->str == TogglePauseFS_PauseMenu) {
+      if (data->str == TogglePauseFS) {
         Value params[2];
         Value result;
         params[0].SetString(UserEvents_QCancel().QString());
         params[1].SetBoolean(false);
         menuObj.Invoke("ProcessUserEvent", &result, params, 2);
         if (result.IsBool() && !result.GetBool()) {
-          UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_35;
+          UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
           queue->AddMessage(InterfaceStrings_QPauseMenu(), 3);
         }
       } else if (data->str == InterfaceStrings_QMainMenu()) {
-        if (!QuitToMainMenuQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager_2 &&
-            !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager_2) && !bQuitConfirmed) {
+        if (!QuitToMainMenuQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager &&
+            !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) && !bQuitConfirmed) {
           if (!NoProfileSelected) {
             void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitConfirmCallBack_vftable) : 0;
-            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_39, string_2, "$sNoExitSaveQuitConfirm",
+            MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$sNoExitSaveQuitConfirm",
                           (IMessageBoxCallback *)cb, 0x14, false, false);
           } else {
             void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitConfirmCallBack_vftable) : 0;
-            MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_39, string_2, "$sNoExitSaveQuit",
+            MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$sNoExitSaveQuit",
                           (IMessageBoxCallback *)cb, 0x14, false);
           }
           menuObj.Invoke("ReturnToMainState", 0, 0, 0);
         } else if (!QuitToMainMenuQueued) {
           if (*((char *)&BSSystemUtility_QInstance() + 0xe4))
-            BGSSaveLoadManager_QueueBuildSaveGameList(pSaveLoadManager_2, 0);
+            BGSSaveLoadManager_QueueBuildSaveGameList(pSaveLoadManager, 0);
           QuitToMainMenuQueued = true;
-          if (bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager_2 && BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager_2))
+          if (bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager && BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager))
             menuObj.Invoke("SetSavingText", 0, 0, 0);
         } else {
           QuitToMainMenuQueued = false;
@@ -882,22 +882,22 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
           PauseMenu_QuitToMainMenu(this);
         }
         bQuitConfirmed = false;
-      } else if (data->str == QQuitToDesktop_void()) {
-        if (!QuitToDesktopQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager_2 &&
-            !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager_2) && !bQuitConfirmed) {
+      } else if (data->str == QQuitToDesktop()) {
+        if (!QuitToDesktopQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager &&
+            !BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) && !bQuitConfirmed) {
           void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, NoExitSaveQuitToDesktopConfirmCallBack_vftable) : 0;
-          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_39, string_2,
+          MessageMenuManager_CreateYesNoMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty,
                         "$sNoExitSaveQuitToDesktopConfirm",
                         (IMessageBoxCallback *)cb, 0x14, false, false);
           menuObj.Invoke("ReturnToMainState", 0, 0, 0);
         } else if (!QuitToDesktopQueued) {
           QuitToDesktopQueued = true;
-          if (bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager_2 && BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager_2))
+          if (bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager && BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager))
             menuObj.Invoke("SetSavingText", 0, 0, 0);
         } else {
           QuitToDesktopQueued = false;
-          BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager_2, 0x10000);
+          BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x10000);
         }
       } else if (data->str.QLength() == 0 && !data->flag) {
         if (StartMenuBase_ShouldUpdateModManager(this))
@@ -905,7 +905,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
         NoProfileSelected = true;
         void *storage = operator_new(16);
  PauseCallback *cb = storage ? MakeCallback(storage, nsPauseMenu_UserDisengagedCallback_vftable) : 0;
-        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_39, string_2, "$NoProfileSelected",
+        MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, "$NoProfileSelected",
                       (IMessageBoxCallback *)cb, 6, false);
       }
     }
@@ -931,15 +931,15 @@ private:
 
 enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3, kUserEvent = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -1012,31 +1012,31 @@ const BSFixedString& QPauseMenu();
 const BSFixedString& QFavoritesMenu();
 }
 
-extern "C" UI* BSTSingletonSDMBase_pinstanceS_26;
-extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern "C" UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" PlayerCharacter* pPlayer_2;
-extern "C" const BSFixedString TogglePauseFS_PauseMenu;
+extern "C" const BSFixedString TogglePauseFS;
 
 // src: PC_PDB_2019 0x140b7f980
 void PauseMenu::TogglePauseMenu()
 {
     AutoMemContext context(kUIContext);
-    if (QIsInRemapMode() || BSTSingletonSDMBase_pinstanceS_26->IsPauseMenuDisabled() ||
+    if (QIsInRemapMode() || BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsPauseMenuDisabled() ||
         pPlayer_2->QIsBusyActivatingTeleportDoor())
         return;
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const BSFixedString& pauseMenu = InterfaceStrings::QPauseMenu();
     if (ui->GetMenuOpen(pauseMenu)) {
         std::unique_ptr<BSUIMessageData> message = UIMessageDataFactory::CreateT<BSUIMessageData>();
-        message->text = TogglePauseFS_PauseMenu;
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        message->text = TogglePauseFS;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& menu = InterfaceStrings::QPauseMenu();
         queue->AddMessage(menu, kUserEvent, message);
     } else {
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& favorites = InterfaceStrings::QFavoritesMenu();
         queue->AddMessage(favorites, kHide);
-        queue = BSTSingletonSDMBase_pinstanceS_35;
+        queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const BSFixedString& menu = InterfaceStrings::QPauseMenu();
         queue->AddMessage(menu, kShow);
     }
@@ -1196,12 +1196,12 @@ public:
 }  // namespace Scaleform
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1213,7 +1213,7 @@ public:
     bool IsLoadingAllowed() const;
 };
 // The save/load manager singleton.  src: reasoned
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 // A game difficulty.  src: PC_PDB_2019 (enum name)
 enum DifficultyLevel {
@@ -1249,9 +1249,9 @@ void PauseMenu::InitMainList()
     args[1].SetBoolean(false);
     args[2].SetBoolean(false);
     args[3].SetBoolean(false);
-    args[4].SetBoolean(pSaveLoadManager_2 && pSaveLoadManager_2->IsSavingAllowed()
+    args[4].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsSavingAllowed()
         && pPlayer_2->GetDifficultyLevel() != kDifficultySurvival);
-    args[5].SetBoolean(pSaveLoadManager_2 && pSaveLoadManager_2->IsLoadingAllowed());
+    args[5].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsLoadingAllowed());
     args[6].SetBoolean(true);
     if (!menuObj.IsUndefined()) {
         menuObj.Invoke("InitList", 0, args, 7);
@@ -1262,7 +1262,7 @@ void PauseMenu::InitMainList()
 
 // @f4 0x140b80020
 namespace ns_PauseMenu_OnBackOutFromLoadGame {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern float fLoadGameFadeSecs_uValue_str;
 void SendUIMessage_StartLoadingScreenFade(bool, float, void*, float);
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, void*, const char*, void*, int64_t, uint8_t);
@@ -1271,8 +1271,8 @@ extern "C" void* IMenu_SetMenuCanBeVisible(void*, unsigned char);
 struct TlsScope
 {
     uint32_t prev;
-    TlsScope(uint32_t value) { prev = etMemContextS_2; etMemContextS_2 = value; }
-    ~TlsScope() { etMemContextS_2 = prev; }
+    TlsScope(uint32_t value) { prev = etMemContextS; etMemContextS = value; }
+    ~TlsScope() { etMemContextS = prev; }
 };
 
 void PauseMenu_OnBackOutFromLoadGame(void* self, bool aToMainState)
@@ -1366,28 +1366,28 @@ static inline void* HeapAllocate(uint64_t size)
     return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
 }
 
-class UIMessageBase_UIMessage_ctor_void {
+class UIMessageBase_UIMessage_ctor {
 public:
-    UIMessageBase_UIMessage_ctor_void();
-    virtual ~UIMessageBase_UIMessage_ctor_void();
+    UIMessageBase_UIMessage_ctor();
+    virtual ~UIMessageBase_UIMessage_ctor();
     uint64_t unk08;
     uint64_t unk10;
 };
 
-class FixedString_BSFixedString_ctor_void {
+class FixedString_BSFixedString_ctor {
 public:
-    FixedString_BSFixedString_ctor_void();
+    FixedString_BSFixedString_ctor();
     const char* data;
 };
 
-class BSUIMessageData : public UIMessageBase_UIMessage_ctor_void {
+class BSUIMessageData : public UIMessageBase_UIMessage_ctor {
 public:
     BSUIMessageData() : unk18(0), unk28(0) {}
     void* operator new(size_t, void* where) { return where; }
     void operator delete(void*, void*) {}
     virtual ~BSUIMessageData();
     uint64_t unk18;
-    FixedString_BSFixedString_ctor_void name;
+    FixedString_BSFixedString_ctor name;
     uint32_t unk28;
 };
 
@@ -1439,12 +1439,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

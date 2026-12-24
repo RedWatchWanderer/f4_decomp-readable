@@ -48,7 +48,7 @@ CodedEntry* CodedEntry::BGSStoryEventMember_ctor(int32_t entryId, SourceBuffer* 
 
 // @f4 0x1407ee2f0
 namespace ns_BGSStoryEventMember_QName {
-extern const char string_2[]; // ""
+extern const char str_empty[]; // ""
 
 // Reasoned: the name at 0x8, or "".
 struct BGSStoryEventMember_QName_Object
@@ -61,7 +61,7 @@ struct BGSStoryEventMember_QName_Object
 
 const char* BGSStoryEventMember_QName_Object::BGSStoryEventMember_QName() const
 {
-    return name ? name : string_2;
+    return name ? name : str_empty;
 }
 }   // namespace ns_BGSStoryEventMember_QName
 

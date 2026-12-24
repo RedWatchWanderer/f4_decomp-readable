@@ -8,7 +8,7 @@
 
 // @f4 0x141ef66a0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbTwistModifier_ctor_void {
+namespace ns_hkbTwistModifier_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -319,11 +319,11 @@ hkbTwistModifier::hkbTwistModifier() :
 {
     m_userData |= 1;
 }
-}   // namespace ns_hkbTwistModifier_ctor_void
+}   // namespace ns_hkbTwistModifier_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141ef6730
-namespace ns_hkbTwistModifier_ctor_hkbTwistModifier {
+namespace ns_hkbTwistModifier_ctor_2 {
 struct Object;
 struct Object2;
 
@@ -356,11 +356,11 @@ struct Object2
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbTwistModifier_vftable[];
 void hkString_memCpy(void*, void*, int);
-void hkbNode_ctor_hkbNode(void*, void*);
+void hkbNode_ctor(void*, void*);
 
-void* hkbTwistModifier_ctor_hkbTwistModifier(Object2* apArg1, Object* apArg2)
+void* hkbTwistModifier_ctor(Object2* apArg1, Object* apArg2)
 {
-    hkbNode_ctor_hkbNode(apArg1, apArg2);
+    hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
     apArg1->m50 = apArg2->m50;
     apArg1->m0 = hkbTwistModifier_vftable;
@@ -374,7 +374,7 @@ void* hkbTwistModifier_ctor_hkbTwistModifier(Object2* apArg1, Object* apArg2)
     apArg1->m30 |= 1;
     return apArg1;
 }
-}   // namespace ns_hkbTwistModifier_ctor_hkbTwistModifier
+}   // namespace ns_hkbTwistModifier_ctor_2
 
 // @f4 0x141ef67c0
 namespace ns_hkbTwistModifier_activate {
@@ -465,7 +465,7 @@ namespace ns_hkbTwistModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbTwistModifier_ctor_hkbTwistModifier(uint64_t, uint64_t);
+extern void hkbTwistModifier_ctor(uint64_t, uint64_t);
 
 void hkbTwistModifier_cloneNode(uint64_t argument1)
 {
@@ -476,7 +476,7 @@ void hkbTwistModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbTwistModifier_ctor_hkbTwistModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbTwistModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbTwistModifier_cloneNode

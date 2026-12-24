@@ -10,10 +10,10 @@
 namespace ns_PlayerCharacter_DrawWeaponMagicHands {
 class BGSAction;
 
-struct BSFixedString_ctor_void_ : public BSFixedString
+struct BSFixedString_ctor_ : public BSFixedString
 {
-    __declspec(noalias) BSFixedString_ctor_void_();
-    ~BSFixedString_ctor_void_() { BSFixedString_dtor(); }
+    __declspec(noalias) BSFixedString_ctor_();
+    ~BSFixedString_ctor_() { BSFixedString_dtor(); }
     void BSFixedString_dtor();
     bool operator==(const BSFixedString& arRHS) const { return pData == arRHS.pData; }
 };
@@ -47,8 +47,8 @@ class ActionOutput
 public:
     ActionOutput() : uiResult(0), pSequence(0), pAnimSequence(0), iSequenceIndex(0), uiUnk30(0) {}
 
-    BSFixedString_ctor_void_ strAnimEvent;   // 0x00
-    BSFixedString_ctor_void_ strTargetEvent; // 0x08
+    BSFixedString_ctor_ strAnimEvent;   // 0x00
+    BSFixedString_ctor_ strTargetEvent; // 0x08
     unsigned int uiResult;                      // 0x10
     void* pSequence;                            // 0x18
     void* pAnimSequence;                        // 0x20
@@ -247,9 +247,9 @@ struct ContextBlock256
 
 struct FindHUDActorsFunctor;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern Actor* pPlayer_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void BSTArray_ForEach_lambda_33a1f69a(void* apArray, FindHUDActorsFunctor&& arLambda);
 
 struct MemoryContextGuard
@@ -257,14 +257,14 @@ struct MemoryContextGuard
     uint32_t uiPreviousContext;
 
     explicit MemoryContextGuard(uint32_t auiContext)
-        : uiPreviousContext(etMemContextS_2)
+        : uiPreviousContext(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~MemoryContextGuard()
     {
-        etMemContextS_2 = uiPreviousContext;
+        etMemContextS = uiPreviousContext;
     }
 };
 
@@ -317,7 +317,7 @@ void PlayerCharacter::FindActorsToDisplayOnTheHUD()
     float fcompassDistSquare = HUDMarkerUtils::GetHostileEnemyMaxDistance();
     fcompassDistSquare *= fcompassDistSquare;
 
-    ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+    ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     BSTArray_ForEach_lambda_33a1f69a(pLists->highActorHandles, FindHUDActorsFunctor(&PlayerPos, &fcompassDistSquare, this));
 }
 }   // namespace ns_PlayerCharacter_FindActorsToDisplayOnTheHUD
@@ -486,7 +486,7 @@ struct VATS {
   char state[0x40];
   unsigned mode;
 };
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta, fHomingTargetExpireSec_uValue_str;
 extern void UIUtils_PlayMenuSound_char(const char *);
 class PlayerCharacter : public Actor {
@@ -518,7 +518,7 @@ void PlayerCharacter::UpdateHomingTargetActor() {
   NiPointer<Actor> spautoAimActor;
   ActorManager::GetSmartPointer(static_cast<const ActorHandle &>(hAutoAimActor),
                                 spautoAimActor);
-  if (homing && !BSTSingletonSDMBase_pinstanceS_57->mode) {
+  if (homing && !BSTSingletonSDMBase_pinstanceS_VATS->mode) {
 
     if (spautoAimActor.ptr &&
         hHomingTarget.value != spautoAimActor.ptr->GetHandle().value &&

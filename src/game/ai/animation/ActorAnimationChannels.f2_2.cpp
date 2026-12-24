@@ -51,7 +51,7 @@ struct PlayerControlsView
     float LookInputX;
 };
 
-extern PlayerControlsView* BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControlsView* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // PlayerControllerXSmoothedChannel_Actor_float_GetCurrentMovementDelta // src: PDB 1.10.155 PlayerControllerXSmoothedChannel<Actor,float>::GetCurrentMovementDelta
 float PlayerControllerXSmoothedChannel::GetCurrentMovementDelta(const Actor* actor)
@@ -61,7 +61,7 @@ float PlayerControllerXSmoothedChannel::GetCurrentMovementDelta(const Actor* act
         &actor->animationGraphManagerHolder, 15u, &acceptInput);
     if (acceptInput)
     {
-        float delta = BSTSingletonSDMBase_pinstanceS_85->LookInputX * 180.0f;
+        float delta = BSTSingletonSDMBase_pinstanceS_PlayerControls->LookInputX * 180.0f;
         if (fabsf(delta) <= 1.0f)
             return 0.0f;
 

@@ -82,7 +82,7 @@ bool IsEqual(NiPoint3Interpolator* interpolator, NiPoint3Interpolator* other)
 }   // namespace ns_NiPoint3Interpolator_IsEqual
 
 // @f4 0x141c42db0
-namespace ns_NiPoint3Interpolator_Update_float_NiObjectNET_NiPoint3 {
+namespace ns_NiPoint3Interpolator_Update_NiPoint3 {
 class NiPoint3 {
 public:
     NiPoint3& operator=(const NiPoint3& pt)
@@ -181,7 +181,7 @@ bool NiPoint3Interpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiPo
     m_fLastTime = fTime;
     return true;
 }
-}   // namespace ns_NiPoint3Interpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiPoint3Interpolator_Update_NiPoint3
 
 // @f4 0x141c42fd0
 namespace ns_NiPoint3Interpolator_GetChannelPosed {

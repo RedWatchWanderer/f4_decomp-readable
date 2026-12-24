@@ -1,9 +1,58 @@
 // Functions of Havok/physics/physics/collide/shape/composite/hknpCompositeShape in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <new>
+#include <xmmintrin.h>
+#include "BSTArray.h"
+#include <algorithm>
+#include <intrin.h>
 #include <windows.h>
 #include <cstdint>
-#include <intrin.h>
 #include "hkPlanarPrelude.h"
+
+// @f4 0x1414e2d40
+namespace ns_hknpCompositeShape_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0;
+    unsigned int m8;
+    uint8_t padc[0x4];
+    __int64 m10;
+    void* m18;
+    void* m20;
+    uint8_t pad28[0x8];
+    unsigned char m30;
+    uint8_t pad31[0x27];
+    unsigned int m58;
+};
+
+extern unsigned char hknpCompositeShape_vftable[];
+void hknpSparseCompactMap_unsigned_short_ctor(void*);
+
+void* hknpCompositeShape_ctor(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m20 = 0;
+    apArg1->m18 = 0;
+    apArg1->m10 = 0x2000000;
+    apArg1->m0 = hknpCompositeShape_vftable;
+    hknpSparseCompactMap_unsigned_short_ctor(&apArg1->m30);
+    (&apArg1->m58)[0] = 0xffffffff;
+    (*(unsigned short*)&apArg1->m10) |= 4;
+    return apArg1;
+}
+}   // namespace ns_hknpCompositeShape_ctor
+
+// @f4 0x1414e2d90
+namespace ns_hknpCompositeShape_getClassType {
+extern unsigned char hknpCompositeShapeClass[];
+
+void* hknpCompositeShape_getClassType()
+{
+    return hknpCompositeShapeClass;
+}
+}   // namespace ns_hknpCompositeShape_getClassType
 
 // @f4 0x1414e3020
 namespace ns_hknpSparseCompactMap_unsigned_short_ctor {
@@ -42,7 +91,7 @@ hknpSparseCompactMap<unsigned short>::hknpSparseCompactMap()
 }   // namespace ns_hknpSparseCompactMap_unsigned_short_ctor
 
 // @f4 0x1414e3050
-namespace ns_hkStringBuf_ctor_void {
+namespace ns_hkStringBuf_ctor_hknpCompositeShape {
 // src: PC_PDB_2019 0x1414e3050
 
 // The Havok in-place array and the string built on it are not part of the shared headers, so
@@ -88,7 +137,7 @@ hkStringBuf::hkStringBuf()
     : m_string(1, 0)
 {
 }
-}   // namespace ns_hkStringBuf_ctor_void
+}   // namespace ns_hkStringBuf_ctor_hknpCompositeShape
 
 // @f4 0x1414e3070
 namespace ns_hkArray_char_hkContainerTempAllocator_dtor_hknpCompositeShape {
@@ -418,24 +467,24 @@ template hknpSparseCompactMapUtil::Entry& hkArrayBase<hknpSparseCompactMapUtil::
 
 // @f4 0x1414e3390
 namespace ns_hkArrayBase_unsigned_short_reserve {
-struct HashSlot_1414e1450;
-struct HashTable_1414e1450;
+struct LocalHashSlot;
+struct LocalHashTable;
 
-struct HashSlot_1414e3390
+struct HashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_1414e3390
+struct HashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_1414e1450*,void*,HashTable_1414e1450*,int,int);
+void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot_1414e3390* hkArrayBase_unsigned_short_reserve(HashTable_1414e3390* table, HashSlot_1414e3390* slot, void* key, int capacity)
+HashSlot* hkArrayBase_unsigned_short_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -443,7 +492,7 @@ HashSlot_1414e3390* hkArrayBase_unsigned_short_reserve(HashTable_1414e3390* tabl
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1414e1450*)slot, key, (HashTable_1414e1450*)table, capacity, 2);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 2);
     }
     else
     {
@@ -455,24 +504,24 @@ HashSlot_1414e3390* hkArrayBase_unsigned_short_reserve(HashTable_1414e3390* tabl
 
 // @f4 0x1414e33e0
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve {
-struct HashSlot_1414e1450;
-struct HashTable_1414e1450;
+struct LocalHashSlot;
+struct LocalHashTable;
 
-struct HashSlot_1414e33e0
+struct HashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_1414e33e0
+struct HashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_1414e1450*,void*,HashTable_1414e1450*,int,int);
+void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot_1414e33e0* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(HashTable_1414e33e0* table, HashSlot_1414e33e0* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -480,7 +529,7 @@ HashSlot_1414e33e0* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(HashTable
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1414e1450*)slot, key, (HashTable_1414e1450*)table, capacity, 8);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 8);
     }
     else
     {
@@ -491,7 +540,7 @@ HashSlot_1414e33e0* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(HashTable
 }   // namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve
 
 // @f4 0x1414e3430
-namespace ns_hkArrayBase_char_setSize_hkMemoryAllocator_int {
+namespace ns_hkArrayBase_char_setSize_hknpCompositeShape {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -523,7 +572,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
     }
     m_size = n;
 }
-}   // namespace ns_hkArrayBase_char_setSize_hkMemoryAllocator_int
+}   // namespace ns_hkArrayBase_char_setSize_hknpCompositeShape
 
 // @f4 0x1414e3700
 namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hknpCompositeShape {
@@ -563,7 +612,7 @@ void hkArray_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffer* buffer
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_clearAndDeallocate_hknpCompositeShape
 
 // @f4 0x1414e3760
-namespace ns_hkArray_clearAndDeallocate_hknpCompositeShape {
+namespace ns_hkArray_clearAndDeallocate_hknpSparseCompactMapUtil {
 // src: PC_PDB_2019 0x140060630 (twin 0x1414e3760)
 
 struct hkMemoryAllocator {
@@ -598,10 +647,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCompositeShape
+}   // namespace ns_hkArray_clearAndDeallocate_hknpSparseCompactMapUtil
 
 // @f4 0x1414e37c0
-namespace ns_hkArray_expandOne_hknpCompositeShape {
+namespace ns_hkArray_expandOne_hknpSparseCompactMapUtil {
 struct QwordArray {
     uint64_t* data;
     int32_t size;
@@ -612,7 +661,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, QwordArray* array, uint32_t itemSize);
 
-uint64_t* hkArray_expandOne_hknpCompositeShape(QwordArray* array)
+uint64_t* hkArray_expandOne_hknpSparseCompactMapUtil(QwordArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
@@ -621,7 +670,7 @@ uint64_t* hkArray_expandOne_hknpCompositeShape(QwordArray* array)
     array->size++;
     return slot;
 }
-}   // namespace ns_hkArray_expandOne_hknpCompositeShape
+}   // namespace ns_hkArray_expandOne_hknpSparseCompactMapUtil
 
 // @f4 0x1414e3840
 namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_reserve {
@@ -634,7 +683,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_1414e3840 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -655,12 +704,12 @@ public:
 
 // src: PC_PDB_2019 0x1414e3840
 template <>
-hkResult hkArray<Elem, Alloc_1414e3840>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_1414e3840::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }
@@ -668,8 +717,8 @@ hkResult hkArray<Elem, Alloc_1414e3840>::reserve(int n) {
 
 // @f4 0x1414e38a0
 namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve {
-struct HashSlot_1414e1450;
-struct HashTable_1414e1450;
+struct LocalHashSlot;
+struct LocalHashTable;
 
 struct HashSlot
 {
@@ -684,7 +733,7 @@ struct HashTable
     uint32_t count;
 };
 extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(HashSlot_1414e1450*,void*,HashTable_1414e1450*,int,int);
+void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
 HashSlot* hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int capacity)
 {
@@ -694,7 +743,7 @@ HashSlot* hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserv
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_1414e1450*)slot, &hkContainerHeapAllocator_s_alloc, (HashTable_1414e1450*)table, capacity, 8);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, capacity, 8);
     }
     else
     {

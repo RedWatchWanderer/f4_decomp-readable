@@ -70,14 +70,14 @@ public:
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:

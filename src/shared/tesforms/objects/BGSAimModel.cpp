@@ -12,7 +12,7 @@
 #include <type_traits>
 
 // @f4 0x1402e4940
-namespace ns_BGSAimModel_ctor_void {
+namespace ns_BGSAimModel_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
 class TESForm {
@@ -161,10 +161,10 @@ BGSAimModel::BGSAimModel()
 {
     formType = 0x8d;
 }
-}   // namespace ns_BGSAimModel_ctor_void
+}   // namespace ns_BGSAimModel_ctor
 
 // @f4 0x1402e49e0
-namespace ns_BGSAimModel_ctor_BGSAimModel {
+namespace ns_BGSAimModel_ctor_2 {
 // Table of the form's virtual functions.
 extern const void* BGSAimModel_vftable[];
 
@@ -216,7 +216,7 @@ BGSAimModel::BGSAimModel(const BGSAimModel* arCopy)
     AimModelData = arCopy->AimModelData;
     cFormType = 0x92;
 }
-}   // namespace ns_BGSAimModel_ctor_BGSAimModel
+}   // namespace ns_BGSAimModel_ctor_2
 
 // @f4 0x1402e4a80
 namespace ns_BGSAimModel_InitializeData {
@@ -385,7 +385,7 @@ public:
     ChunkID TESFile_GetTESChunk();                                      // type of the current chunk
     bool NextChunk();
     void TESFile_GetChunkData_char(char* buffer);                             // reads the chunk as a string
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);             // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
     uint16_t m_formVersion; // 2b0
@@ -401,18 +401,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -535,9 +535,9 @@ bool BGSAimModel::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_void_u_int(editorID, file->m_chunkSize);
+            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -547,7 +547,7 @@ bool BGSAimModel::Load(TESFile* file)
             TESForm_LoadVMData(file);
             break;
         case CHUNK_DNAM:
-            file->TESFile_GetChunkData_void_u_int(&AimModelData, sizeof(AimModelData));
+            file->TESFile_GetChunkData_uint(&AimModelData, sizeof(AimModelData));
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
@@ -616,7 +616,7 @@ void BGSAimModel::BGSAimModel_Copy(TESForm* a_source)
 }   // namespace ns_BGSAimModel_Copy
 
 // @f4 0x1402e4dd0
-namespace ns_BGSAimModel_Data_ctor_void {
+namespace ns_BGSAimModel_Data_ctor {
 struct TuningParameters_1402e4dd0 {
     float unk00;
     float unk04;
@@ -636,7 +636,7 @@ struct TuningParameters_1402e4dd0 {
     float unk3c;
 };
 
-TuningParameters_1402e4dd0* BGSAimModel_Data_ctor_void(TuningParameters_1402e4dd0* params)
+TuningParameters_1402e4dd0* BGSAimModel_Data_ctor(TuningParameters_1402e4dd0* params)
 {
     params->unk00 = 2.0f;
     params->unk04 = 8.0f;
@@ -656,10 +656,10 @@ TuningParameters_1402e4dd0* BGSAimModel_Data_ctor_void(TuningParameters_1402e4dd
     params->unk3c = 1.0f;
     return params;
 }
-}   // namespace ns_BGSAimModel_Data_ctor_void
+}   // namespace ns_BGSAimModel_Data_ctor
 
 // @f4 0x1402e4e50
-namespace ns_BGSAimModel_Data_ctor_BGSAimModel_Data {
+namespace ns_BGSAimModel_Data_ctor_2 {
 struct Copy64
 {
     int unk00;
@@ -680,12 +680,12 @@ struct Copy64
     int unk3c;
 };
 
-Copy64* BGSAimModel_Data_ctor_BGSAimModel_Data(Copy64* dst, const Copy64* src)
+Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* src)
 {
     *dst = *src;
     return dst;
 }
-}   // namespace ns_BGSAimModel_Data_ctor_BGSAimModel_Data
+}   // namespace ns_BGSAimModel_Data_ctor_2
 
 // @f4 0x1402e4ec0
 namespace ns_BGSAimModel_Data_operator_assign {
@@ -724,11 +724,11 @@ Matrix4* Matrix4::BGSAimModel_Data_operator_assign(const Matrix4& other)
 
 // @f4 0x1402e4f30
 namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data {
-void TESFile_GetChunkData_void_u_int(void*, void*, int);
+void TESFile_GetChunkData_uint(void*, void*, int);
 
 void TESFile_GetChunkDataStruct_BGSAimModel_Data(void* apArg1, void* apArg2)
 {
-    TESFile_GetChunkData_void_u_int(apArg1, apArg2, 0x40);
+    TESFile_GetChunkData_uint(apArg1, apArg2, 0x40);
 }
 }   // namespace ns_TESFile_GetChunkDataStruct_BGSAimModel_Data
 
@@ -930,7 +930,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern BGSAimModel* BGSAimModel_ctor_void(void* storage);
+extern BGSAimModel* BGSAimModel_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
 class ConcreteFormFactory;
@@ -953,7 +953,7 @@ BGSAimModel* ConcreteFormFactory<BGSAimModel, static_cast<ENUM_FORM_ID>(141)>::D
     const size_t objectSize = 0x60;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return BGSAimModel_ctor_void(storage);
+        return BGSAimModel_ctor(storage);
     }
     return nullptr;
 }

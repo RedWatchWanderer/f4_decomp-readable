@@ -434,9 +434,9 @@ public:
     NodeMapEntry* pTable;       // 0x20
 };
 
-bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_3(NodeMapTable* apTable, NodeMapEntry* apEntries, unsigned int auiHash, const unsigned int& arKey,
+bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor(NodeMapTable* apTable, NodeMapEntry* apEntries, unsigned int auiHash, const unsigned int& arKey,
                    const NodeMapValue& arValue, NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_3(NodeMapTable* apTable);
+void BSTScatterTableBase_Rehash_BSTTuple_uchar(NodeMapTable* apTable);
 
 class NodeMapType
 {
@@ -467,8 +467,8 @@ inline bool NodeMapTable::Contains(unsigned int auiKey) const
 inline void NodeMapTable::SetAt(const unsigned int& arKey, const NodeMapValue& arValue, unsigned int hash)
 {
     NoOpPreviousValueFunctor noPreviousValue;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_3(this, pTable, hash, arKey, arValue, noPreviousValue))
-        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_3(this);
+    while (!BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor(this, pTable, hash, arKey, arValue, noPreviousValue))
+        BSTScatterTableBase_Rehash_BSTTuple_uchar(this);
 }
 
 class CombatPathingSearchPolicy

@@ -1,224 +1,89 @@
 // Functions of shared/nvflex/utility in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <emmintrin.h>
-#include <xmmintrin.h>
-#include <stdio.h>
 #include "hkPlanarPrelude.h"
+#include <intrin.h>
 
-// @f4 0x14027a0a0
-namespace ns_NVFlex_isEmpty_hkAabb16 {
-struct QuantizedBounds
-{
-    uint16_t minimum[4];
-    uint16_t maximum[4];
-};
-
-bool NVFlex_isEmpty_hkAabb16(const QuantizedBounds& bounds)
-{
-    return bounds.maximum[0] < bounds.minimum[0] ||
-           bounds.maximum[1] < bounds.minimum[1] ||
-           bounds.maximum[2] < bounds.minimum[2];
-}
-}   // namespace ns_NVFlex_isEmpty_hkAabb16
-
-// @f4 0x14027a0d0
-namespace ns_NVFlex_isEmpty_hkAabb {
-struct Object
-{
-    __m128 unknown000;
-    __m128 unknown010;
-};
-
-bool NVFlex_isEmpty_hkAabb(const Object* object)
-{
-    __m128 second = object->unknown010;
-    __m128 first = object->unknown000;
-    return _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0), _mm_shuffle_ps(first, first, 0))
-        || _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0x55), _mm_shuffle_ps(first, first, 0x55))
-        || _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0xaa), _mm_shuffle_ps(first, first, 0xaa));
-}
-}   // namespace ns_NVFlex_isEmpty_hkAabb
-
-// @f4 0x14027a330
-namespace ns_NVFlex_printInt {
-struct BoundsBox {
-    uint16_t minX;
-    uint16_t minY;
-    uint16_t minZ;
-    uint16_t unk06;
-    uint16_t maxX;
-    uint16_t maxY;
-    uint16_t maxZ;
-};
-
-int NVFlex_printInt(const BoundsBox* box)
-{
-    return printf("[(%i, %i, %i), (%i, %i, %i)]",
-                  box->minX, box->minY, box->minZ,
-                  box->maxX, box->maxY, box->maxZ);
-}
-}   // namespace ns_NVFlex_printInt
-
-// @f4 0x14027a380
-#pragma push_macro("g_vectorfConstants")
-namespace ns_NVFlex_printHknpShapeInfo {
-#define g_vectorfConstants g_vectorfConstants_2
-
-
+// @f4 0x140280010
+namespace ns_hknpConvexShape_calcAabbNoRadius {
+class hkcdVertex : public hkVector4f {};
 class hkRefCountedProperties;
-class hkcdVertex;
-class hknpShapeSignals;
 
-// src: PC_PDB_2019, shape type and dispatch names from the shape declarations.
-struct hknpShapeType
-{
-    enum Enum { CONVEX };
-};
-
-struct hknpCollisionDispatchType
-{
-    enum Enum : unsigned char;
-};
-
-// src: PC_PDB_2019 0x14027a380
-class __declspec(align(16)) hknpShape : public hkReferencedObject
-{
-public:
-    virtual hknpShapeType::Enum getType() const;
-    virtual int calcSize() const;
-    virtual void calcAabb(const hkTransformf& transform, hkAabb& aabb) const;
-    virtual hknpShapeSignals* getMutationSignals();
-    virtual int getNumberOfSupportVertices() const;
-    virtual const hkcdVertex* getSupportVertices(hkcdVertex* vertices, int capacity) const;
-    virtual void getSupportingVertex(const hkVector4f& direction, hkcdVertex* vertex) const;
-    virtual void convertVertexIdsToVertices(const unsigned char* ids, int count, hkcdVertex* vertices) const;
-    virtual int getNumberOfFaces() const;
-
-    enum FlagsEnum : unsigned short;
-    hkFlags<FlagsEnum, unsigned short> m_flags;
-    unsigned char m_numShapeKeyBits;
-    hkEnum<hknpCollisionDispatchType::Enum, unsigned char> m_dispatchType;
-    float m_convexRadius;
-    unsigned __int64 m_userData;
-    hkRefCountedProperties* m_properties;
-};
-
-// src: reasoned name for the relative array of convex support vertices.
-template <class T>
+template <typename T>
 class hkRelArray
 {
 public:
-    int getSize() const { return m_size; }
     const T* begin() const
     {
         return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
     }
 
+    hkUint16 getSize() const { return m_size; }
+
 private:
-    unsigned short m_size;
-    unsigned short m_offset;
+    hkUint16 m_size;
+    hkUint16 m_offset;
 };
 
-// src: PC_PDB_2019, convex shape class named in the shape utilities.
+class hknpShape : public hkReferencedObject
+{
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    hkReal m_convexRadius;
+    hkUint64 m_userData;
+    hkRefCountedProperties* m_properties;
+};
+
 class hknpConvexShape : public hknpShape
 {
 public:
-    __declspec(align(16)) hkRelArray<hkVector4f> m_vertices;
+    void calcAabbNoRadius(const hkTransformf& transform, hkAabb& aabbOut) const;
+
+private:
+    __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
 };
 
-extern const char string_121[];
-extern const char string_122[];
-extern const char string_123[];
-extern const char string_124[];
-extern const char string_125[];
-extern const char string_126[];
-extern const char string_127[];
-extern const char string_128[];
-extern const char string_129[];
-
-namespace NVFlex
+// src: PC_PDB_2019 0x140280010
+void hknpConvexShape::calcAabbNoRadius(const hkTransformf& transform, hkAabb& aabbOut) const
 {
-// src: PC_PDB_2019 0x14027a380
-void printHknpShapeInfo(const hknpShape& s)
-{
-    printf(string_121, s.getNumberOfFaces());
-    printf(string_122, s.m_convexRadius);
-
-    hkAabb aabb;
-    s.calcAabb(hkTransformf::getIdentity(), aabb);
-
-    const float minX = aabb.m_min.getComponent<0>().getReal();
-    const float minY = aabb.m_min.getComponent<1>().getReal();
-    const float maxX = aabb.m_max.getComponent<0>().getReal();
-    const float maxY = aabb.m_max.getComponent<1>().getReal();
-    const float maxZ = aabb.m_max.getComponent<2>().getReal();
-    const float minZ = aabb.m_min.getComponent<2>().getReal();
-    const float x = maxX - minX;
-    const float y = maxY - minY;
-    const float minXY = !(x >= y) ? x : y;
-    const float z = maxZ - minZ;
-    float minExtent = !(z >= minXY) ? z : (!(x >= y) ? x : y);
-    float maxExtent = z > (x > y ? x : y) ? z : (x > y ? x : y);
-    const float diameter = 2.0f * s.m_convexRadius;
-    minExtent -= diameter;
-    maxExtent -= diameter;
-    printf(string_123, minExtent);
-    printf(string_124, maxExtent);
-    printf(string_125, maxExtent / minExtent);
-
-    if (s.getType() == hknpShapeType::CONVEX)
+    hkAabb bounds;
+    bounds.setEmpty();
+    const hkcdVertex* vertices = m_vertices.begin();
+    const int count = m_vertices.getSize();
+    for (int i = 0; i < count; i += 4)
     {
-        const hknpConvexShape& convex = static_cast<const hknpConvexShape&>(s);
-        const hkTransformf& transform = hkTransformf::getIdentity();
-        hkAabb coreAabb;
-        coreAabb.setEmpty();
-        const int count = convex.m_vertices.getSize();
-        const hkVector4f* vertices = convex.m_vertices.begin();
+        const hkVector4f col0 = transform.getRotation().getColumn<0>();
+        const hkVector4f col1 = transform.getRotation().getColumn<1>();
+        const hkVector4f col2 = transform.getRotation().getColumn<2>();
+        const hkVector4f p0 = vertices[0];
+        const hkVector4f p1 = vertices[1];
+        const hkVector4f p2 = vertices[2];
+        const hkVector4f p3 = vertices[3];
+        vertices += 4;
 
-        for (int i = 0; i < count; i += 4, vertices += 4)
-        {
-            const hkMatrix3f rotation = transform.getRotation();
-            const hkVector4f vertex0 = vertices[0];
-            const hkVector4f vertex1 = vertices[1];
-            const hkVector4f vertex2 = vertices[2];
-            const hkVector4f vertex3 = vertices[3];
-            hkVector4f point0, point1, point2, point3;
-            point0._setRotatedDir(rotation, vertex0);
-            point1._setRotatedDir(rotation, vertex1);
-            point2._setRotatedDir(rotation, vertex2);
-            point3._setRotatedDir(rotation, vertex3);
-            coreAabb.includePoint(point0);
-            coreAabb.includePoint(point1);
-            coreAabb.includePoint(point2);
-            coreAabb.includePoint(point3);
-        }
-
-        coreAabb.m_min.add(transform.getTranslation());
-        coreAabb.m_max.add(transform.getTranslation());
-
-        printf(string_126, count);
-
-        hkVector4f extent;
-        coreAabb.getExtents(extent);
-        const hkSimdFloat32 minVertexExtent =
-            extent.getComponent<0>().isLess(extent.getComponent<1>().isLess(extent.getComponent<2>())
-                                                ? extent.getComponent<1>()
-                                                : extent.getComponent<2>())
-                ? extent.getComponent<0>()
-                : (extent.getComponent<1>().isLess(extent.getComponent<2>()) ? extent.getComponent<1>()
-                                                                          : extent.getComponent<2>());
-        const hkSimdFloat32 maxVertexExtent =
-            extent.getComponent<0>().isGreater(extent.getComponent<1>().isGreater(extent.getComponent<2>())
-                                                   ? extent.getComponent<1>()
-                                                   : extent.getComponent<2>())
-                ? extent.getComponent<0>()
-                : (extent.getComponent<1>().isGreater(extent.getComponent<2>()) ? extent.getComponent<1>()
-                                                                             : extent.getComponent<2>());
-        printf(string_127, minVertexExtent.getReal());
-        printf(string_128, maxVertexExtent.getReal());
-        printf(string_129, maxVertexExtent.getReal() / minVertexExtent.getReal());
+        hkVector4f v0;
+        v0.setMul(p0.getComponent<0>(), col0);
+        v0.addMul(p0.getComponent<1>(), col1);
+        v0.addMul(p0.getComponent<2>(), col2);
+        hkVector4f v1;
+        v1.setMul(p1.getComponent<0>(), col0);
+        v1.addMul(p1.getComponent<1>(), col1);
+        v1.addMul(p1.getComponent<2>(), col2);
+        hkVector4f v2;
+        v2.setMul(p2.getComponent<0>(), col0);
+        v2.addMul(p2.getComponent<1>(), col1);
+        v2.addMul(p2.getComponent<2>(), col2);
+        hkVector4f v3;
+        v3.setMul(p3.getComponent<0>(), col0);
+        v3.addMul(p3.getComponent<1>(), col1);
+        v3.addMul(p3.getComponent<2>(), col2);
+        bounds.includePoint(v0);
+        bounds.includePoint(v1);
+        bounds.includePoint(v2);
+        bounds.includePoint(v3);
     }
+    const hkVector4f translation = transform.getTranslation();
+    aabbOut.m_min.setAdd(bounds.m_min, translation);
+    aabbOut.m_max.setAdd(bounds.m_max, translation);
 }
-}
-}   // namespace ns_NVFlex_printHknpShapeInfo
-#pragma pop_macro("g_vectorfConstants")
+}   // namespace ns_hknpConvexShape_calcAabbNoRadius

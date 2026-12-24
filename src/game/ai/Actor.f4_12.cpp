@@ -183,27 +183,27 @@ struct AdditionFlags { uint8_t m_storage; AdditionFlags(uint8_t x = 0) : m_stora
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
-extern void* BSTSingletonSDMBase_pinstanceS_34;
+extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint32_t iCombatUnloadedActorLastSeenTimeLimit_uValue_str;
 extern Actor* pPlayer_2;
-extern SaveLoadManager* pSaveLoadGame_2;
+extern SaveLoadManager* pSaveLoadGame;
 extern const float real_3f000000;
 extern const float real_40a00000;
 extern const float real_42960000;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint8_t FixedStrings_strLimbNodeName;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern void* hkContainerHeapAllocator_s_alloc;
 extern void* TaskQueueInterface_pInstance;
-extern void* BSTSingletonSDMBase_pinstanceS_73;
-extern uint8_t ManualGraphChange_Actor;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+extern uint8_t ManualGraphChange;
 
 void TESObjectREFR_FinishLoadGame(Actor* a, BGSLoadFormBuffer* ld);
 void AIProcess_FinishLoadGame(AIProcess* p, BGSLoadFormBuffer* ld);
 void CombatController_FinishLoadGame(void* p, BGSLoadFormBuffer* ld);
 uint32_t Calendar_GetHoursPassed(void* p);
-void* TESObjectREFR_Get3D_void(Actor* a);
+void* TESObjectREFR_Get3D(Actor* a);
 int Actor_GetDesiredProcessLevel(Actor* a);
 void Actor_MovetoMiddleLow(Actor* a);
 void Actor_MovetoLow(Actor* a, int v);
@@ -232,13 +232,13 @@ void* BaseExtraList_GetExtraData(void* list, uint8_t type);
 bool BaseExtraList_HasExtra(void* list, uint8_t type);
 void ExtraAttachedArrows3D_FinishLoadGame(void* x, void* obj);
 bool Actor_ShouldBeRagdolled(Actor* a);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(RefObj* m, bool* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor(RefObj* m, struct Ev2* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(RefObj* m, bool* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(RefObj* m, struct Ev2* v);
 void NiAVObject_Update(void* obj, void* s);
-void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor(RefObj* m, uint8_t* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(RefObj* m, uint8_t* v);
 void Actor_ForEachAttackState_lambda_86b9eb0a(Actor* a, Actor** fn);
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* p);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* p);
 void hknpBSWorld_markForWrite(void* w);
 void hknpBSWorld_unmarkForRead(void* w);
 void hknpBSWorld_unmarkForWrite(void* w);
@@ -249,18 +249,18 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_9e0ce77e(void* obj, const Empt
 bool Actor_IsOnMount(Actor* a);
 void bhkUtilFunctions_SetLayerAndGroup(void* obj, int layer, uint32_t group);
 void bhkWorld_SetMotion(void* obj, int mode, bool x, bool y, bool z);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollInWorldCacheValue(RefObj* m, struct Ev2* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(RefObj* m, struct Ev2* v);
 uint8_t* hkLifoAllocator_allocateFromNewSlab(void* heap, int n);
 void hkLifoAllocator_slowBlockFree(void* heap, void* p, int n);
 bool AIProcess_GetShouldWeaponsBeCulled(AIProcess* p);
 void BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(void* obj, void* fn);
 void hknpWorld_addBodies(void* w, void* data, int n, int mode, AdditionFlags x = 0);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments(RefObj* m, struct EvInt* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor(RefObj* m, uint8_t* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints(RefObj* m, uint8_t* v);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(RefObj* m, struct EvInt* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(RefObj* m, uint8_t* v);
 void bhkWorld_RemoveObjects(void* obj, bool x, int y);
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveRagdollFromWorldFunctor(RefObj* m, uint8_t* v);
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(RefObj* m, uint8_t* v);
 void bhkWorld_AddObjects(bhkWorld* w, void* obj, bool x, bool y, int z, bool q, void* r);
 void bhkUtilFunctions_SetLayerAndSync(void* obj, int layer, bool x);
 void AIProcess_CloseEyesInstantly(AIProcess* p, Actor* a);
@@ -289,7 +289,7 @@ uint8_t AIProcess_GetArchetypeChangeType(AIProcess* p);
 void* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor();
 void* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
 void* AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState();
-bool BGSAnimationSystemUtils_RunActionOnActor_Actor_TESActionData_bool(Actor* a, void* data, bool x);
+bool BGSAnimationSystemUtils_RunActionOnActor_bool(Actor* a, void* data, bool x);
 void AIProcess_SetArchetypeChangeType(AIProcess* p, uint8_t* v);
 uint8_t AIProcess_IsItemEquipQueued(AIProcess* p);
 void Actor_PollItemEquip(Actor* a, uint8_t v);
@@ -383,7 +383,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             CombatController_FinishLoadGame(a->pCombatController, ld);
             if (a->iLastSeenTime != 0) {
                 uint32_t wait = iCombatUnloadedActorLastSeenTimeLimit_uValue_str;
-                if (Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_34) > a->iLastSeenTime + wait)
+                if (Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar) > a->iLastSeenTime + wait)
                     VF(void (*)(Actor*), a, 0x800)(a);
             }
         }
@@ -393,24 +393,24 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             uint32_t h;
             if ((a->uiHandleRefCount & 0x3ff) == 0) h = BSUntypedPointerHandle_21_5_hNull;
             else BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&h, a);
-            ProcessLists_RemoveReference(BSTSingletonSDMBase_pinstanceS_15, &h, lvl);
+            ProcessLists_RemoveReference(BSTSingletonSDMBase_pinstanceS_ProcessLists, &h, lvl);
             AIProcess* p = a->pCurrentProcess;
             if (p) {
                 AIProcess_dtor(p);
                 MemoryManager::Instance().Deallocate(p, false);
             }
             a->pCurrentProcess = 0;
-        } else if (!TESObjectREFR_Get3D_void(a) && a != pPlayer_2) {
+        } else if (!TESObjectREFR_Get3D(a) && a != pPlayer_2) {
             if (Level(a) == 0 || Level(a) == 1) {
                 int r = Actor_GetDesiredProcessLevel(a);
                 if ((uint32_t)(r - 2) <= 1) {
-                    if ((bool)((pSaveLoadGame_2->uiFlags >> 1) & 1)) {
+                    if ((bool)((pSaveLoadGame->uiFlags >> 1) & 1)) {
                         if (r == 2) Actor_MovetoMiddleLow(a);
                         else Actor_MovetoLow(a, 0);
-                        AIProcess_SetLastTimeProcessed(a->pCurrentProcess, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - real_3f000000, 0);
-                        ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_15, a);
+                        AIProcess_SetLastTimeProcessed(a->pCurrentProcess, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - real_3f000000, 0);
+                        ProcessLists_RemoveActorFromTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
                     } else {
-                        ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_15, a);
+                        ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
                     }
                 }
             }
@@ -441,11 +441,11 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             }
         }
     }
-    if ((bool)((pSaveLoadGame_2->uiFlags >> 1) & 1)) {
+    if ((bool)((pSaveLoadGame->uiFlags >> 1) & 1)) {
         uint32_t fl = a->uiFormFlags;
         if (!(bool)((fl >> 11) & 1) && !(bool)((fl >> 5) & 1))
             Actor_ChangeProcessLevel_PROCESS_TYPE(a, Actor_GetDesiredProcessLevel(a));
-    } else if (BSTSingletonSDMBase_pinstanceS_15->bFlag217 != 0) {
+    } else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->bFlag217 != 0) {
         a->uiFlags |= 0x10000000;
     }
     if (IsDead(a, true)) {
@@ -465,7 +465,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         TESObjectREFR_MoveToEditorLocation(a, 0, 0);
     }
     VF(void (*)(Actor*), a, 0x950)(a);
-    void* obj = TESObjectREFR_Get3D_void(a);
+    void* obj = TESObjectREFR_Get3D(a);
     float zero = 0.0f;
     if (obj) {
         if (full) {
@@ -483,17 +483,17 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         bool pc = Actor_ShouldBeRagdolled(a);
         if (pc) {
             bool v = false;
-            Visit<bool, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor>(&a->animGraphHolder, &v);
+            Visit<bool, BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor>(&a->animGraphHolder, &v);
         }
         Ev2 e; e.b = pc; e.a = 0;
-        Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor>(&a->animGraphHolder, &e);
+        Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor>(&a->animGraphHolder, &e);
         NiUpdateData s;
         NiAVObject_Update(obj, &s);
         if (full) {
             uint8_t v1 = 0;
-            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor>(&a->animGraphHolder, &v1);
+            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor>(&a->animGraphHolder, &v1);
             uint8_t v2 = 0;
-            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor>(&a->animGraphHolder, &v2);
+            Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor>(&a->animGraphHolder, &v2);
         }
         Actor* self = a;
         Actor_ForEachAttackState_lambda_86b9eb0a(a, &self);
@@ -503,7 +503,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (a->pParentCell && (world = a->pParentCell->GetHavokWorld()) != 0) {
         bool rag = a->pRace ? (bool)((a->pRace->uiFlags >> 18) & 1) : false;
         bool pc = Actor_ShouldBeRagdolled(a);
-        TESPackage* q = a->pCurrentProcess ? AIProcess_GetPackageThatIsRunning_AIProcess_2(a->pCurrentProcess) : 0;
+        TESPackage* q = a->pCurrentProcess ? AIProcess_GetPackageThatIsRunning_2(a->pCurrentProcess) : 0;
         bool big = (q && (bool)((q->usPackFlags >> 13) & 1)) ? true : false;
         bool keyed = false;
         bool attach = true;
@@ -544,7 +544,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             bhkWorld_SetMotion(obj, motion, true, false, true);
             if (keyed) {
                 Ev2 k; k.b = 0; k.a = moving == 0;
-                Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollInWorldCacheValue>(&a->animGraphHolder, &k);
+                Visit<Ev2, BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue>(&a->animGraphHolder, &k);
                 LocalArr arr;
                 arr.data = 0; arr.size = 0; arr.cap = 0x80000000; arr.n = 0x14;
                 LifoHeap* heap = (LifoHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -562,14 +562,14 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (pc) {
                     if (!IsDead(a, true)) {
                         EvInt ei; ei.b = 0; ei.a = 2;
-                        Visit<EvInt, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments>(&a->animGraphHolder, &ei);
+                        Visit<EvInt, BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments>(&a->animGraphHolder, &ei);
                         uint8_t v3 = 0;
-                        Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor>(&a->animGraphHolder, &v3);
+                        Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor>(&a->animGraphHolder, &v3);
                     }
                     uint8_t v4 = 0;
-                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints>(&a->animGraphHolder, &v4);
+                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints>(&a->animGraphHolder, &v4);
                     uint8_t v5 = 0;
-                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor>(&a->animGraphHolder, &v5);
+                    Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor>(&a->animGraphHolder, &v5);
                 }
                 uint8_t* loc = arr.local;
                 arr.size = loc == arr.data ? 0 : arr.size;
@@ -584,7 +584,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             } else {
                 bhkWorld_RemoveObjects(obj, true, 0);
                 uint8_t v6 = 0;
-                Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveRagdollFromWorldFunctor>(&a->animGraphHolder, &v6);
+                Visit<uint8_t, BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor>(&a->animGraphHolder, &v6);
             }
             if (extra) {
                 bhkWorld_AddObjects(a->pParentCell->GetHavokWorld(), extra, true, false, 0, true, 0);
@@ -624,7 +624,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (avo->GetValue(av->pAV_108) > zero)
         a->magicTargetFlags |= 2;
     ActorUtils_CalculateDamageTypeResistances(a);
-    if (!(bool)((pSaveLoadGame_2->uiFlags >> 1) & 1) && !obj)
+    if (!(bool)((pSaveLoadGame->uiFlags >> 1) & 1) && !obj)
         Actor_ClearAnimationStates(a);
     if (ExtraHas(a->spExtraList, 0x92)) a->m_uFlags.Set(8);
     else a->m_uFlags.Clear(8);
@@ -652,18 +652,18 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 bool flag = false;
                 uint32_t f = a->actorState.uiState2;
                 if (!((int)((f >> 1) & 7) >= 3) && !(f & 0xc0000) && !Actor_ShouldBeRagdolled(a)) {
-                    void* g = BSTSingletonSDMBase_pinstanceS_73;
+                    void* g = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                     uint32_t hh;
                     if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(g, TESObjectREFR_GetHandle(a, &hh))) {
                         SubObj* gh = &a->animGraphHolder;
-                        if (!VF(bool (*)(SubObj*, uint8_t*, bool*), gh, 0xa8)(gh, &ManualGraphChange_Actor, &flag) || !flag) {
+                        if (!VF(bool (*)(SubObj*, uint8_t*, bool*), gh, 0xa8)(gh, &ManualGraphChange, &flag) || !flag) {
                             uint8_t st = AIProcess_GetArchetypeChangeType(a->pCurrentProcess);
                             if (st) {
                                 void* act = st == 1 ? AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor() : AnimationSystemUtils_GetDefaultObjectForActionChangeAnimArchetype();
                                 bool failed;
                                 {
                                     TESActionData d(2, a, act);
-                                    failed = !BGSAnimationSystemUtils_RunActionOnActor_Actor_TESActionData_bool(a, &d, true);
+                                    failed = !BGSAnimationSystemUtils_RunActionOnActor_bool(a, &d, true);
                                 }
                                 if (failed) {
                                     TESActionData d2(2, a, AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState());
@@ -680,7 +680,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         }
         BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(a);
     }
-    if ((bool)((a->m_uFlags.v >> 9) & 1)) ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_15, a);
+    if ((bool)((a->m_uFlags.v >> 9) & 1)) ProcessLists_AddActorToTempChangeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, a);
     Actor_CalculateEssentialProtected(a);
     BGSAnimationSystemUtils_ReleaseUnrecoverableSubgraphsForLoadedActor(a);
     if (a->spMovementController) MovementControllerNPC_FinishLoadGame(a->spMovementController);

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x14176a8b0
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
@@ -201,7 +202,7 @@ struct Object
 	Arg1* p30;
 };
 
-extern char string_1455[];
+extern char str_hknpConstraintCollisionFilter[];
 void hknpConstraintCollisionFilter_unsubscribeFromWorld();
 void hknpConstraintCollisionFilter_onConstraintEnabledSignal();
 unsigned __int64 hkSignal2_subscribe_hknpConstraintCollisionFilter(void*, Object*, void*, void*);
@@ -210,9 +211,9 @@ void hknpConstraintCollisionFilter_onConstraintDisabledSignal();
 void hknpConstraintCollisionFilter_subscribeToWorld(Object* apThis, Arg1* apArg1)
 {
 	hknpConstraintCollisionFilter_unsubscribeFromWorld();
-	unsigned __int64 r1 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k560, apThis, hknpConstraintCollisionFilter_onConstraintEnabledSignal, string_1455);
+	unsigned __int64 r1 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k560, apThis, hknpConstraintCollisionFilter_onConstraintEnabledSignal, str_hknpConstraintCollisionFilter);
 	unsigned __int64 v0 = r1;
-	unsigned __int64 r2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k568, apThis, hknpConstraintCollisionFilter_onConstraintDisabledSignal, string_1455);
+	unsigned __int64 r2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&apArg1->k568, apThis, hknpConstraintCollisionFilter_onConstraintDisabledSignal, str_hknpConstraintCollisionFilter);
 	unsigned __int64 v1 = r2;
 	apThis->p30 = apArg1;
 }
@@ -378,17 +379,17 @@ template SignalType::Slot* SignalType::hkSignal2_subscribe_hknpConstraintCollisi
 }   // namespace ns_hkSignal2_subscribe_hknpConstraintCollisionFilter
 
 // @f4 0x14176ad40
-namespace ns_hkMap_dtor_hknpConstraintCollisionFilter {
+namespace ns_hkMap_dtor_hknpPairCollisionFilter {
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_dtor_hknpPairCollisionFilter(void*);
 void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(void*, void*);
 
-void hkMap_dtor_hknpConstraintCollisionFilter(void* apArg1)
+void hkMap_dtor_hknpPairCollisionFilter(void* apArg1)
 {
     hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(apArg1, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_hknpPairCollisionFilter(apArg1);
 }
-}   // namespace ns_hkMap_dtor_hknpConstraintCollisionFilter
+}   // namespace ns_hkMap_dtor_hknpPairCollisionFilter
 
 // @f4 0x14176ad70
 namespace ns_hkRefPtr_hknpCollisionFilter_dtor_hknpConstraintCollisionFilter {
@@ -675,7 +676,7 @@ void hkSignal2_MemberSlot_operator_delete_hknpConstraintCollisionFilter(void* p)
 }   // namespace ns_hkSignal2_MemberSlot_operator_delete_hknpConstraintCollisionFilter
 
 // @f4 0x14176aed0
-namespace ns_hkSignal2_Slot_operator_delete_hknpConstraintCollisionFilter {
+namespace ns_hkSignal2_Slot_operator_delete_hkHandle {
 // Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
 // hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
 // code needs; offsets as in the x64 build.
@@ -754,14 +755,14 @@ public:
 };
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
-void hkSignal2_Slot_operator_delete_hknpConstraintCollisionFilter(void* p)
+void hkSignal2_Slot_operator_delete_hkHandle(void* p)
 {
     if (p)
     {
         hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
     }
 }
-}   // namespace ns_hkSignal2_Slot_operator_delete_hknpConstraintCollisionFilter
+}   // namespace ns_hkSignal2_Slot_operator_delete_hkHandle
 
 // @f4 0x14176af10
 namespace ns_hknpConstraintCollisionFilter_operator_delete {
@@ -871,7 +872,7 @@ void* DeleteMemberSlotOfhknpConstraintCollisionFilter(void* object, uint32_t fla
 }   // namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_hknpConstraintCollisionFilter
 
 // @f4 0x14176afb0
-namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hknpConstraintCollisionFilter {
+namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hkHandle {
 extern const void* const hkSlot_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
@@ -889,7 +890,7 @@ void* DeleteHkSignal2HknpWorldHkHandleUnsignedInt2_HknpConstraintIdDiscriminantS
     }
     return object;
 }
-}   // namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hknpConstraintCollisionFilter
+}   // namespace ns_hkSignal2_Slot_scalar_deleting_dtor_hkHandle
 
 // @f4 0x14176aff0
 namespace ns_hknpConstraintCollisionFilter_scalar_deleting_dtor {
@@ -925,3 +926,91 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hknpConstraintCollisionFilter_scalar_deleting_dtor
+
+// @f4 0x14176b050
+namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter {
+// call: a Havok signal's member slot passes the fired arguments on to its subscriber: it calls the subscribed
+// method on the subscribed object (the slot's call, vtable slot 2, named by its placeholder here).
+// Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h); private stand-ins of
+// those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
+// this slot's vtable.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkPtrAndInt.h
+template <class PTYPE, class ITYPE = unsigned, ITYPE MASK = 0x3>
+class hkPtrAndInt
+{
+public:
+    uintptr_t m_ptrAndInt;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.h
+struct hkSlot
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    virtual ~hkSlot() {}
+    virtual uint32_t matchMethod(const void* methodData, int methodLength) const = 0;
+
+    mutable SlotList m_next;
+    void* m_object;
+};
+
+struct hkSignal
+{
+    typedef hkPtrAndInt<hkSlot> SlotList;
+
+    mutable SlotList m_slots;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
+template <typename P0, typename P1>
+struct hkSignal2 : hkSignal
+{
+    struct Slot : hkSlot
+    {
+        virtual ~Slot() {}
+    };
+
+    template <typename TYPE, typename METHOD>
+    struct MemberSlot : Slot
+    {
+        // call: calls the subscribed method on the subscribed object.
+        void call(P0 p0, P1 p1) { (reinterpret_cast<TYPE*>(Slot::m_object)->*m_method)(p0, p1); }
+
+        METHOD m_method;
+    };
+};
+
+// src: RTTI (type names, from the slot vtable of this signal)
+class hknpWorld;  // src: RTTI
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkHandle.h
+template <typename TYPE, TYPE INVALID_VALUE, typename DISCRIMINANT>
+struct hkHandle
+{
+    TYPE m_value;
+};
+
+struct hknpConstraintIdDiscriminant;  // src: RTTI
+typedef hkHandle<unsigned int, 0x7FFFFFFF, hknpConstraintIdDiscriminant> hknpConstraintId;
+
+class __single_inheritance hknpConstraintCollisionFilter;  // src: RTTI
+
+template void hkSignal2<hknpWorld*, hknpConstraintId>::MemberSlot<hknpConstraintCollisionFilter, void (hknpConstraintCollisionFilter::*)(hknpWorld*, hknpConstraintId)>::call(hknpWorld* p0, hknpConstraintId p1);
+}   // namespace ns_hkSignal2_MemberSlot_call_hknpConstraintCollisionFilter
+
+// @f4 0x14176b070
+namespace ns_hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter {
+int hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter(void* a, void* b, int c)
+{
+    if (c == 8)
+    {
+        void* value = *(void**)((uint8_t*)a + 0x18);
+        if (*(void**)b == value)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+}   // namespace ns_hkSignal2_MemberSlot_matchMethod_hknpConstraintCollisionFilter

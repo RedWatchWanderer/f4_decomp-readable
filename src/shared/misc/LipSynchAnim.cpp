@@ -9,6 +9,10 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <cstdint>
+#include <xmmintrin.h>
+#include "NiObject.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
 
 // @f4 0x1401d5180
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -107,14 +111,14 @@ struct Iter {
     char pad11[0x0f];
 };
 
-void* BSIStream_ctor_char_BSResource_Location_bool(Iter* it, void* key, void* a, void* b);
+void* BSIStream_ctor_char(Iter* it, void* key, void* a, void* b);
 void* LipSynchAnim_LoadFromStream(Iter* it);
 void BSIStream_dtor(Iter* it);
 
 void* LipSynchAnim_LoadFromFile(void* key)
 {
     Iter it;
-    BSIStream_ctor_char_BSResource_Location_bool(&it, key, 0, 0);
+    BSIStream_ctor_char(&it, key, 0, 0);
     void* result = 0;
     if (it.valid)
         result = LipSynchAnim_LoadFromStream(&it);
@@ -124,7 +128,7 @@ void* LipSynchAnim_LoadFromFile(void* key)
 }   // namespace ns_LipSynchAnim_LoadFromFile
 
 // @f4 0x1401d5ab0
-namespace ns_LipSynchAnim_SaveToFile_char_u_int_bool_bool {
+namespace ns_LipSynchAnim_SaveToFile_char {
 // Resource locator; slot 8 prepares a path for reading.
 class ResourceLocator
 {
@@ -169,13 +173,13 @@ struct ScopedResourceStream : ResourceStream
 
 struct SoundLoader
 {
-    bool LipSynchAnim_SaveToFile_char_u_int_bool_bool(const char* name, uint32_t options, bool streaming, bool looping);
+    bool LipSynchAnim_SaveToFile_char(const char* name, uint32_t options, bool streaming, bool looping);
 };
 
-bool LipSynchAnim_SaveToFile_BSOStream_bool_u_int_bool(SoundLoader* loader, ResourceStream& stream, bool streaming, uint32_t options, bool looping) throw();
+bool LipSynchAnim_SaveToFile_BSOStream(SoundLoader* loader, ResourceStream& stream, bool streaming, uint32_t options, bool looping) throw();
 
 // Opens the named file under the sound folder and loads it; returns false when it cannot be read.
-bool SoundLoader::LipSynchAnim_SaveToFile_char_u_int_bool_bool(const char* name, uint32_t options, bool streaming, bool looping)
+bool SoundLoader::LipSynchAnim_SaveToFile_char(const char* name, uint32_t options, bool streaming, bool looping)
 {
     bool loaded = false;
     PathBuffer buffer;
@@ -185,10 +189,10 @@ bool SoundLoader::LipSynchAnim_SaveToFile_char_u_int_bool_bool(const char* name,
     locator->Prepare(buffer.path);
     ScopedResourceStream stream(buffer.path, locator);
     if (stream.good)
-        loaded = LipSynchAnim_SaveToFile_BSOStream_bool_u_int_bool(this, stream, streaming, options, looping);
+        loaded = LipSynchAnim_SaveToFile_BSOStream(this, stream, streaming, options, looping);
     return loaded;
 }
-}   // namespace ns_LipSynchAnim_SaveToFile_char_u_int_bool_bool
+}   // namespace ns_LipSynchAnim_SaveToFile_char
 
 // @f4 0x1401d5b80
 namespace ns_LipSynchAnim_IsOldVersion {
@@ -462,14 +466,14 @@ struct Arg3
 	unsigned __int64 u0;
 };
 
-void BSIStream_ctor_BSIOStream(void*, unsigned __int64, unsigned char);
+void BSIStream_ctor_BSTSmartPointer(void*, unsigned __int64, unsigned char);
 unsigned __int64 LipSynchAnim_LoadFromStream(void*);
 void BSIStream_dtor(void*);
 
 void LipSynchAnimDB_DBTraits_Create(unsigned __int64 auiArg0, void*, void*, Arg3* apArg3)
 {
 	Localm28 kLocalm28;
-	BSIStream_ctor_BSIOStream(&kLocalm28, auiArg0, 1);
+	BSIStream_ctor_BSTSmartPointer(&kLocalm28, auiArg0, 1);
 	unsigned __int64 r1 = LipSynchAnim_LoadFromStream(&kLocalm28);
 	apArg3->u0 = r1;
 	BSIStream_dtor(&kLocalm28);
@@ -551,8 +555,8 @@ struct HandleResult
     void* unk00;
 };
 
-extern TaskManager* BSTSingletonSDMBase_pinstanceS_22;
-extern uint32_t LipSynchAnimDB_LipID_part;
+extern TaskManager* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
+extern uint32_t LipSynchAnimDB_LipID_at_4;
 extern uint32_t LipSynchAnimDB_LipVoiceID_uiExt;
 
 void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(TaskQueue* queue, ProcessContext* context);
@@ -560,25 +564,25 @@ void BSResource_UnregisterDBExtension(uint32_t id, HandleResult* result);
 
 void LipSynchAnimDB_KillSDM()
 {
-    BSTSingletonSDMBase_pinstanceS_22->Flush();
-    QueueOwner* owner = reinterpret_cast<QueueOwner*>(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_22) + 0x100);
+    BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Flush();
+    QueueOwner* owner = reinterpret_cast<QueueOwner*>(reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB) + 0x100);
     ProcessContext context = { owner };
     TaskQueue* queue = owner->GetQueue();
     for (int i = 0; i < 2; ++i)
         BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(queue, &context);
     HandleResult result;
-    BSResource_UnregisterDBExtension(LipSynchAnimDB_LipID_part, &result);
+    BSResource_UnregisterDBExtension(LipSynchAnimDB_LipID_at_4, &result);
     BSResource_UnregisterDBExtension(LipSynchAnimDB_LipVoiceID_uiExt, &result);
-    if (BSTSingletonSDMBase_pinstanceS_22)
+    if (BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB)
     {
-        BSTSingletonSDMBase_pinstanceS_22->~TaskManager();
-        BSTSingletonSDMBase_pinstanceS_22 = 0;
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->~TaskManager();
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = 0;
     }
 }
 }   // namespace ns_LipSynchAnimDB_KillSDM
 
 // @f4 0x1401d6c40
-namespace ns_LipSynchAnimDB_Request_LipSynchAnim {
+namespace ns_LipSynchAnimDB_Request_ID {
 class LipSynchAnim;
 namespace LipSynchAnimDB {
 struct DBTraits {};
@@ -651,19 +655,19 @@ struct LipDBRoot {
 };
 }
 using namespace BSResource;
-extern LipDBRoot *BSTSingletonSDMBase_pinstanceS_22;
-extern unsigned LipSynchAnimDB_LipID_part, LipSynchAnimDB_LipVoiceID_uiExt;
+extern LipDBRoot *BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
+extern unsigned LipSynchAnimDB_LipID_at_4, LipSynchAnimDB_LipVoiceID_uiExt;
 extern bool bEnableLipLookup_uValue_str;
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 extern LipEntry *BSResource_REntryCache_AcquireIfExist_LipSynchAnim(LipCache *, const ID &) throw();
-extern LipEntry *BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(LipCache *, const ID &, const CursorInitializer &) throw();
+extern LipEntry *BSResource_REntryCache_Acquire_lambda_a586cead(LipCache *, const ID &, const CursorInitializer &) throw();
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(const LipEntryDatabase *, LipEntry *, unsigned &, unsigned) throw();
 extern bool BSResource_Streamer_Request_LipSynchAnim(LipStreamer *, LipEntry *, unsigned, const Args &) throw();
-extern bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(LipEntryDatabase *, unsigned, bool) throw();
-extern bool BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(LipEntryDatabase *, LipEntry *, const Args &, bool) throw();
+extern bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(LipEntryDatabase *, unsigned, bool) throw();
+extern bool BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(LipEntryDatabase *, LipEntry *, const Args &, bool) throw();
 extern bool LipSynchAnimDB_WavEquivExists(const ID &) throw();
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *) throw();
-extern void BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString &) throw();
+extern void BSFixedString_ctor_2(BSFixedString *, const BSFixedString &) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 
 namespace LipSynchAnimDB {
@@ -674,12 +678,12 @@ static __forceinline ErrorCode RequestEntry(LipEntryDatabase &db, LipEntry *entr
     if (action == 1) {
         Args args;
         BSFixedString empty;
-        BSFixedString_ctor_BSFixedString(&args.name, *BSFixedString_ctor_char(&empty, 0));
+        BSFixedString_ctor_2(&args.name, *BSFixedString_ctor_char(&empty, 0));
         BSFixedString_dtor(&empty);
         result = Pending;
         while (!BSResource_Streamer_Request_LipSynchAnim(&db.streamer, entry, 1, args)) {
-            if (!BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(&db, 0, true)) {
-                BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(&db, entry, args, false);
+            if (!BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(&db, 0, true)) {
+                BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(&db, entry, args, false);
                 result = (entry->Ctrl & 0x70000000) == 0x30000000 ? OK : NotFound;
                 break;
             }
@@ -690,13 +694,13 @@ static __forceinline ErrorCode RequestEntry(LipEntryDatabase &db, LipEntry *entr
 }
 static __forceinline ErrorCode RequestID(const ID &id, LipHandle &arResult) {
     ErrorCode result = NotFound;
-    LipEntryDatabase &db = BSTSingletonSDMBase_pinstanceS_22->base;
+    LipEntryDatabase &db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->base;
     LipEntry *entry = BSResource_REntryCache_AcquireIfExist_LipSynchAnim(&db.cache, id);
     if (!entry) {
         SDirectory2::Reader reader = SDirectory2::GetReader();
         if (SDirectory2::Exists(*reader.pPtr, id)) {
             CursorInitializer init = {reader};
-            entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(&db.cache, id, init);
+            entry = BSResource_REntryCache_Acquire_lambda_a586cead(&db.cache, id, init);
         }
     }
     if (entry) {
@@ -713,7 +717,7 @@ static __forceinline ErrorCode RequestID(const ID &id, LipHandle &arResult) {
 ErrorCode Request(const ID &arNameID, LipHandle &arResult) {
     ErrorCode result = NotFound;
     if (bEnableLipLookup_uValue_str) {
-        ID lipID(arNameID.file, LipSynchAnimDB_LipID_part, arNameID.dir);
+        ID lipID(arNameID.file, LipSynchAnimDB_LipID_at_4, arNameID.dir);
         result = RequestID(lipID, arResult);
     }
     bool tryLv = false;
@@ -726,10 +730,10 @@ ErrorCode Request(const ID &arNameID, LipHandle &arResult) {
     return result;
 }
 }
-}   // namespace ns_LipSynchAnimDB_Request_LipSynchAnim
+}   // namespace ns_LipSynchAnimDB_Request_ID
 
 // @f4 0x1401d6fb0
-namespace ns_LipSynchAnimDB_Request_LipSynchAnim_2 {
+namespace ns_LipSynchAnimDB_Request_char {
 struct SoundResource;
 
 struct ResourceId
@@ -746,21 +750,21 @@ struct RelativeSoundPath
 };
 
 const char* BSResource_PrepareName(char* buffer, uint32_t capacity, const char* path, const char* prefix);
-ResourceId* BSResource_ID_ctor_char(ResourceId* id, const char* path);
-uint32_t LipSynchAnimDB_Request_LipSynchAnim(const ResourceId* id, SoundResource* resource);
+ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
+uint32_t LipSynchAnimDB_Request_ID(const ResourceId* id, SoundResource* resource);
 
-uint32_t LipSynchAnimDB_Request_LipSynchAnim_2(const char* filename, SoundResource* resource)
+uint32_t LipSynchAnimDB_Request_char(const char* filename, SoundResource* resource)
 {
     RelativeSoundPath relative;
     relative.path = BSResource_PrepareName(relative.buffer, sizeof(relative.buffer), filename, "sound\\");
     ResourceId id;
-    BSResource_ID_ctor_char(&id, relative.path);
-    return LipSynchAnimDB_Request_LipSynchAnim(&id, resource);
+    BSResource_ID_ctor_char_BSResourceID(&id, relative.path);
+    return LipSynchAnimDB_Request_ID(&id, resource);
 }
-}   // namespace ns_LipSynchAnimDB_Request_LipSynchAnim_2
+}   // namespace ns_LipSynchAnimDB_Request_char
 
 // @f4 0x1401d7210
-namespace ns_LipSynchAnimDB_Demand_LipSynchAnim_2 {
+namespace ns_LipSynchAnimDB_Demand_char {
 struct SoundResource;
 
 struct ResourceId
@@ -777,18 +781,18 @@ struct RelativeSoundPath
 };
 
 const char* BSResource_PrepareName(char* buffer, uint32_t capacity, const char* path, const char* prefix);
-ResourceId* BSResource_ID_ctor_char(ResourceId* id, const char* path);
-uint32_t LipSynchAnimDB_Demand_LipSynchAnim(const ResourceId* id, SoundResource* resource);
+ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
+uint32_t LipSynchAnimDB_Demand_ID(const ResourceId* id, SoundResource* resource);
 
-uint32_t LipSynchAnimDB_Demand_LipSynchAnim_2(const char* filename, SoundResource* resource)
+uint32_t LipSynchAnimDB_Demand_char(const char* filename, SoundResource* resource)
 {
     RelativeSoundPath relative;
     relative.path = BSResource_PrepareName(relative.buffer, sizeof(relative.buffer), filename, "sound\\");
     ResourceId id;
-    BSResource_ID_ctor_char(&id, relative.path);
-    return LipSynchAnimDB_Demand_LipSynchAnim(&id, resource);
+    BSResource_ID_ctor_char_BSResourceID(&id, relative.path);
+    return LipSynchAnimDB_Demand_ID(&id, resource);
 }
-}   // namespace ns_LipSynchAnimDB_Demand_LipSynchAnim_2
+}   // namespace ns_LipSynchAnimDB_Demand_char
 
 // @f4 0x1401d7330
 namespace ns_LipSynchAnimDB_QLipAudioInterface {
@@ -863,7 +867,7 @@ enum SEX
 	SEX_FEMALE = 1
 };
 
-extern const float pOldModifierTranslationTable_2[2][17][54];
+extern const float pOldModifierTranslationTable[2][17][54];
 
 struct LipSynchUtility
 {
@@ -886,7 +890,7 @@ void LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(
 		float modifier = apSourceModifiers[i];
 		if (modifier > 0.0f)
 		{
-			float const* weights = pOldModifierTranslationTable_2[aeSex][i];
+			float const* weights = pOldModifierTranslationTable[aeSex][i];
 			for (unsigned int j = 0; j < auiTargetCount; ++j)
 			{
 				apDestMorphs[j] += modifier * weights[j];
@@ -898,7 +902,7 @@ void LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(
 
 // @f4 0x1401d7620
 namespace ns_LipSynchAnimDB_WavEquivExists {
-extern unsigned LipSynchAnimDB_WavID_part;
+extern unsigned LipSynchAnimDB_WavID_at_4;
 
 // Resource name used to build the WAV stream ID.
 struct WavNameID {
@@ -924,7 +928,7 @@ struct StreamHandle {
     Stream* pPtr;  // 0x00
 };
 
-void BSResource_FileID_ctor_u_int_u_int(WavNameID* out, unsigned int file, unsigned int ext);
+void BSResource_FileID_ctor_uint(WavNameID* out, unsigned int file, unsigned int ext);
 unsigned int BSResource_GetStream(const WavNameID* id, StreamHandle* out);
 
 // Returns whether the equivalent WAV stream opened successfully.
@@ -933,7 +937,7 @@ bool LipSynchAnimDB_WavEquivExists(const WavNameID* arNameID)
 {
     unsigned int uiDir = arNameID->uiDir;
     WavNameID wavID;
-    BSResource_FileID_ctor_u_int_u_int(&wavID, arNameID->uiFile, LipSynchAnimDB_WavID_part);
+    BSResource_FileID_ctor_uint(&wavID, arNameID->uiFile, LipSynchAnimDB_WavID_at_4);
     wavID.uiDir = uiDir;
 
     StreamHandle handle;
@@ -962,7 +966,7 @@ bool LipSynchAnimDB_WavEquivExists(const WavNameID* arNameID)
 }   // namespace ns_LipSynchAnimDB_WavEquivExists
 
 // @f4 0x1401d76f0
-namespace ns_BSResource_REntryCache_Acquire_LipSynchAnim {
+namespace ns_BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB {
 namespace BSResource {
 
 struct FileID {
@@ -970,12 +974,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct ID_1401d76f0 : public FileID {
+struct LocalID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    ID_1401d76f0 id;
+    LocalID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -995,16 +999,16 @@ extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
-extern uint32_t BSResource_REntryCache_deadbeef_5;
+extern uint32_t BSResource_REntryCache_deadbeef_LipSynchAnim;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_LipSynchAnim(void* self, const BSResource::ID_1401d76f0& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_LipSynchAnim(void* self, const BSResource::LocalID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_LipSynchAnim(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_LipSynchAnim(void* self, const BSResource::ID_1401d76f0& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_LipSynchAnim(void* self, const BSResource::LocalID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResource_ID(void* entry, const BSResource::ID_1401d76f0& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -1081,21 +1085,21 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const ID_1401d76f0& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x1401d76f0
-Entry* REntryCache::Acquire(const ID_1401d76f0& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
         LockRead(uiSpins.n);
-        Entry** ppSlot = BSResource_REntryCache_Search_LipSynchAnim(this, arID, &BSResource_REntryCache_deadbeef_5);
+        Entry** ppSlot = BSResource_REntryCache_Search_LipSynchAnim(this, arID, &BSResource_REntryCache_deadbeef_LipSynchAnim);
         if (ppSlot) {
             Entry* pFound = *ppSlot;
-            uint32_t bTombstone = (pFound == (Entry*)&BSResource_REntryCache_deadbeef_5);
+            uint32_t bTombstone = (pFound == (Entry*)&BSResource_REntryCache_deadbeef_LipSynchAnim);
             if (!bTombstone && pFound) {
                 _InterlockedIncrement(&pFound->refCount);
                 pEntry = pFound;
@@ -1131,7 +1135,7 @@ Entry* REntryCache::Acquire(const ID_1401d76f0& arID, void (&arFunctor)(const En
             memset(newTable, 0, (size_t)newCap * 8);
             for (uint32_t i = 0; i < uiCapacity; ++i) {
                 Entry* e = pTable[i];
-                if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_5) {
+                if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_LipSynchAnim) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
@@ -1140,7 +1144,7 @@ Entry* REntryCache::Acquire(const ID_1401d76f0& arID, void (&arFunctor)(const En
             }
             Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
             if (e) {
-                BSResource_EntryBase_ctor_BSResource_ID(e, arID);
+                BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
                 e->pData20 = 0;
                 e->uiFlags28 = 0;
@@ -1169,15 +1173,11 @@ Entry* REntryCache::Acquire(const ID_1401d76f0& arID, void (&arFunctor)(const En
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_REntryCache_Acquire_LipSynchAnim
+}   // namespace ns_BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB
 
 // @f4 0x1401d7a80
-namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead {
+namespace ns_BSResource_REntryCache_Acquire_lambda_a586cead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -1224,9 +1224,9 @@ class Cursor;
 bool Retrieve(Cursor &, StreamPtr &);
 } // namespace SDirectory2
 struct EntryBase;
-void BSResource_EntryBase_ctor_BSResource_ID(EntryBase *, const ID &);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase *, const ID &);
 struct EntryBase {
-  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResource_ID(this, arID); }
+  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID); }
 
   ID NameID;
   BSTAtomicValue<volatile unsigned> Ctrl;
@@ -1320,7 +1320,7 @@ template <class E> struct CursorInitializer {
     SDirectory2::Retrieve(*cursor, entry.pStream);
   }
 };
-extern ResourceEntry BSResource_REntryCache_deadbeef_5;
+extern ResourceEntry BSResource_REntryCache_deadbeef_LipSynchAnim;
 ResourceEntry **BSResource_REntryCache_Search_LipSynchAnim(Cache *, const ID &, ResourceEntry *);
 ResourceEntry *BSResource_REntryCache_Create_LipSynchAnim(Cache *, const ID &);
 void BSResource_REntryCache_RemoveTombstones_LipSynchAnim(Cache *);
@@ -1334,12 +1334,12 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
   BSSafeSleep spins;
   do {
     AcquireReadCtrl(spins);
-    ResourceEntry **slot = BSResource_REntryCache_Search_LipSynchAnim(this, arID, &BSResource_REntryCache_deadbeef_5);
+    ResourceEntry **slot = BSResource_REntryCache_Search_LipSynchAnim(this, arID, &BSResource_REntryCache_deadbeef_LipSynchAnim);
     ResourceEntry *old = 0;
     unsigned reused = 0;
     if (slot) {
       old = *slot;
-      reused = old == &BSResource_REntryCache_deadbeef_5;
+      reused = old == &BSResource_REntryCache_deadbeef_LipSynchAnim;
     }
     if (!reused && old) {
       old->Ctrl.increment();
@@ -1373,7 +1373,7 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
       memset(slots, 0, size_t(count) * sizeof(*slots));
       for (unsigned i = 0; i < TableSize; ++i) {
         ResourceEntry *const &old = ppTable[i];
-        if (old && old != &BSResource_REntryCache_deadbeef_5)
+        if (old && old != &BSResource_REntryCache_deadbeef_LipSynchAnim)
           insert(slots, count, old);
       }
       result = new ResourceEntry(arID);
@@ -1393,7 +1393,7 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
   return result;
 }
 } // namespace BSResource
-}   // namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead
+}   // namespace ns_BSResource_REntryCache_Acquire_lambda_a586cead
 
 // @f4 0x1401d7e40
 namespace ns_BSTIntrusiveRBTree_Iterate_LipSynchAnim {
@@ -1517,7 +1517,7 @@ struct DoubleBufferedQueue
 
 struct WorkConsumer;
 
-void BSResource_EntryDBBase_ReleaseEntry_BGSProcedureHeadtrack(WorkConsumer* consumer, WorkItem* item, uint32_t bufferIndex);
+void BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(WorkConsumer* consumer, WorkItem* item, uint32_t bufferIndex);
 
 void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(DoubleBufferedQueue* queue, WorkConsumer** consumer)
 {
@@ -1531,12 +1531,12 @@ void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(DoubleBufferedQueue* qu
     WorkQueue& previous = queue->buffers[current];
     WorkItem* item = 0;
     while (previous.TryPop(item))
-        BSResource_EntryDBBase_ReleaseEntry_BGSProcedureHeadtrack(*consumer, item, current);
+        BSResource_EntryDBBase_ReleaseEntry_LipSynchAnimDB(*consumer, item, current);
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c
 
 // @f4 0x1401d7fc0
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
 struct TreeNode {
     void* field_00;
     void* field_08;
@@ -1558,8 +1558,8 @@ struct TreeNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(TreeNode** root, TreeNode* node);
 
 inline void RotateLeft(TreeNode** root, TreeNode* node)
 {
@@ -1581,7 +1581,7 @@ inline void RotateLeft(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight(TreeNode** root, TreeNode** node, TreeNode** parent)
 {
     bool done = false;
     TreeNode* sibling = (*parent)->right;
@@ -1601,22 +1601,22 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim(TreeNode** root, TreeN
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(root, sibling);
+            BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(root, sibling);
             sibling = (*parent)->right;
         }
         sibling->SetColor((*parent)->IsBlack());
         (*parent)->SetBlack();
         if (sibling->right)
             sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_LipSynchAnim(root, *parent);
+        BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(root, *parent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight
 
 // @f4 0x1401d8100
-namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_2 {
+namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
 struct TreeNode {
     void* field_00;
     void* field_08;
@@ -1638,8 +1638,8 @@ struct TreeNode {
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(TreeNode** root, TreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode** root, TreeNode* node);
 
 inline void RotateRight(TreeNode** root, TreeNode* node)
 {
@@ -1661,7 +1661,7 @@ inline void RotateRight(TreeNode** root, TreeNode* node)
 }
 
 // Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_2(TreeNode** root, TreeNode** node, TreeNode** parent)
+bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode** root, TreeNode** node, TreeNode** parent)
 {
     bool done = false;
     TreeNode* sibling = (*parent)->left;
@@ -1681,22 +1681,22 @@ bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_2(TreeNode** root, Tre
         if (!outer || outer->IsBlack()) {
             inner->SetBlack();
             sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_LipSynchAnim(root, sibling);
+            BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight(root, sibling);
             sibling = (*parent)->left;
         }
         sibling->SetColor((*parent)->IsBlack());
         (*parent)->SetBlack();
         if (sibling->left)
             sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(root, *parent);
+        BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(root, *parent);
         done = true;
     }
     return done;
 }
-}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_2
+}   // namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft
 
 // @f4 0x1401d8240
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim {
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
 struct RbNode {
     void* m_key;            // 0x00
     void* m_value;          // 0x08
@@ -1717,7 +1717,7 @@ struct RbTree {
     RbNode* m_root;         // 0x00
 };
 
-bool BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
+bool BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight(RbTree* self, RbNode** a, RbNode** b, RbNode* node) {
     RbNode* uncle = node->m_right;
     if (uncle != 0 && (unsigned char)(uncle->m_colorByte ^ 1) & 1) {
         (*b)->m_parentColor |= 1;
@@ -1785,10 +1785,10 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim(RbTree* self, RbNode**
     l->m_parentColor |= (unsigned __int64)(RbNode*)parent2;
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_LeftRight
 
 // @f4 0x1401d8390
-namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_2 {
+namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
 struct TreeNode
 {
     uintptr_t key;
@@ -1815,7 +1815,7 @@ struct OrderedTree
     TreeNode* root;
 };
 
-uint8_t BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_2(OrderedTree* tree, TreeNode*& node, TreeNode*& parent, TreeNode* grandparent)
+uint8_t BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_RightLeft(OrderedTree* tree, TreeNode*& node, TreeNode*& parent, TreeNode* grandparent)
 {
     TreeNode* uncle = grandparent->left;
     if (uncle && uncle->IsRed())
@@ -1878,10 +1878,10 @@ uint8_t BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_2(OrderedTree* tree
     child->SetParent(ancestor);
     return true;
 }
-}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_2
+}   // namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_LipSynchAnim_LipSynchAnimDB_64_RightLeft
 
 // @f4 0x1401d84e0
-namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim {
+namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight {
 struct TaggedTreeNode {
     uintptr_t unknown00;
     uintptr_t unknown08;
@@ -1919,10 +1919,10 @@ void RotateTaggedTreeLeft(TaggedTreeNode*& root, TaggedTreeNode* node)
     pivot->parentAndColor &= colorMask;
     pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_LeftRight
 
 // @f4 0x1401d8550
-namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_2 {
+namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft {
 // Right rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
 struct TreeNode
 {
@@ -1945,10 +1945,10 @@ struct Tree
 {
 	TreeNode* root;
 
-	void BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(TreeNode* a_node);
+	void BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode* a_node);
 };
 
-void Tree::BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(TreeNode* a_node)
+void Tree::BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft(TreeNode* a_node)
 {
 	TreeNode* pivot = a_node->left;
 	TreeNode* parent = a_node->GetParent();
@@ -1966,7 +1966,7 @@ void Tree::BSTIntrusiveRBTree_Rotate_LipSynchAnim_2(TreeNode* a_node)
 		parent->left = pivot;
 	pivot->SetParent(parent);
 }
-}   // namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_2
+}   // namespace ns_BSTIntrusiveRBTree_Rotate_LipSynchAnim_LipSynchAnimDB_64_RightLeft
 
 // @f4 0x1401d85c0
 namespace ns_BSResource_StreamRequestGetStreamKey_LipSynchAnim {
@@ -2058,7 +2058,7 @@ void* BSTObjectArena_ctor_LipSynchAnim(void* apArg1)
 
 // @f4 0x1401d86c0
 namespace ns_BSResource_Entry_ctor_LipSynchAnim {
-void BSResource_EntryBase_ctor_BSResource_ID(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
 
 struct Object
 {
@@ -2070,7 +2070,7 @@ struct Object
 
 void* BSResource_Entry_ctor_LipSynchAnim(void* apArg1)
 {
-    BSResource_EntryBase_ctor_BSResource_ID(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -2082,41 +2082,41 @@ void* BSResource_Entry_ctor_LipSynchAnim(void* apArg1)
 // @f4 0x1401d8720
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor {
 extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
-extern "C" void __fastcall BSResource_EntryDBBase_ctor_LipSynchAnim(void* p);
+extern "C" void __fastcall BSResource_EntryDBBase_ctor_LipSynchAnimDB(void* p);
 extern "C" uint8_t BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable[];
 
-struct _1401d8720_Derived;
-extern "C" _1401d8720_Derived* BSTSingletonSDMBase_pinstanceS_22;
+struct Derived;
+extern "C" Derived* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
-struct _1401d8720_Base0 {
+struct Base0 {
     void* vtbl;
     uint8_t pad[0xf8];
-    _1401d8720_Base0() { BSResource_IEntryDB_ctor(this); }
+    Base0() { BSResource_IEntryDB_ctor(this); }
 };
 
-struct _1401d8720_Base1 {
+struct Base1 {
     uint8_t pad[0x2680];
-    _1401d8720_Base1() { BSResource_EntryDBBase_ctor_LipSynchAnim(this); }
+    Base1() { BSResource_EntryDBBase_ctor_LipSynchAnimDB(this); }
 };
 
-struct _1401d8720_Base2 {
+struct Base2 {
     uint64_t val;
 };
 
-struct _1401d8720_Derived : public _1401d8720_Base0, public _1401d8720_Base1, public _1401d8720_Base2 {
+struct Derived : public Base0, public Base1, public Base2 {
     // src: reasoned name
-    _1401d8720_Derived();
+    Derived();
 };
 
-_1401d8720_Derived::_1401d8720_Derived() {
-    _1401d8720_Base2* b = (_1401d8720_Base2*)((char*)this + 0x2780);
-    BSTSingletonSDMBase_pinstanceS_22 = b ? (_1401d8720_Derived*)((char*)b - 0x2780) : 0;
+Derived::Derived() {
+    Base2* b = (Base2*)((char*)this + 0x2780);
+    BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = b ? (Derived*)((char*)b - 0x2780) : 0;
     vtbl = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor
 
 // @f4 0x1401d8790
-namespace ns_BSResource_EntryDBBase_ctor_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_ctor_LipSynchAnimDB {
 // addr: 0x1401d8790
 // src: public symbol name, PC_PDB_2019 0x1401d8790
 
@@ -2157,14 +2157,14 @@ struct EntryCache
 };
 
 // BSResource::Streamer
-struct Streamer_1401d8790
+struct LocalStreamer
 {
-    Streamer_1401d8790* BSResource_Streamer_ctor_LipSynchAnim();
+    LocalStreamer* BSResource_Streamer_ctor_LipSynchAnim();
     uint8_t pad[0x2500];
 };
 
 // BSResource::EntryQueue
-struct EntryQueue_1401d8790
+struct LocalEntryQueue
 {
     void Init() { uiLock = 0; ppTail = &pHead; pHead = 0; }
 
@@ -2174,9 +2174,9 @@ struct EntryQueue_1401d8790
 };
 
 // BSResource::EntryDBBase
-struct EntryDBBase_1401d8790
+struct LocalEntryDBBase
 {
-    EntryDBBase_1401d8790* BSResource_EntryDBBase_ctor_LipSynchAnim();
+    LocalEntryDBBase* BSResource_EntryDBBase_ctor_LipSynchAnimDB();
 
     void* pHead;                        // 0x00
     uint32_t uiSize;                    // 0x08
@@ -2184,12 +2184,12 @@ struct EntryDBBase_1401d8790
     uint8_t pad0d[0x80 - 0x0d];
     EntryCache cache;         // 0x80
     uint8_t pada8[0x100 - 0xa8];
-    Streamer_1401d8790 streamer;        // 0x100
-    EntryQueue_1401d8790 queues[2];     // 0x2600
+    LocalStreamer streamer;        // 0x100
+    LocalEntryQueue queues[2];     // 0x2600
     uint32_t uiQueueIndex;              // 0x2630
 };
 
-EntryDBBase_1401d8790* EntryDBBase_1401d8790::BSResource_EntryDBBase_ctor_LipSynchAnim()
+LocalEntryDBBase* LocalEntryDBBase::BSResource_EntryDBBase_ctor_LipSynchAnimDB()
 {
     uiSize = 8;
     pHead = 0;
@@ -2201,7 +2201,7 @@ EntryDBBase_1401d8790* EntryDBBase_1401d8790::BSResource_EntryDBBase_ctor_LipSyn
     uiQueueIndex = 0;
     return this;
 }
-}   // namespace ns_BSResource_EntryDBBase_ctor_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_ctor_LipSynchAnimDB
 
 // @f4 0x1401d8870
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_LipSynchAnim {
@@ -2373,7 +2373,7 @@ public:
     LipSynchAnimObjQueueBase();
 };
 
-extern "C" uint8_t BSResource_Streamer_deadbeef[];
+extern "C" uint8_t BSResource_Streamer_deadbeef_LipSynchAnim[];
 
 struct BSNonReentrantSpinLock {
     uint32_t uiLock;
@@ -2442,7 +2442,7 @@ BSResource::Streamer<BSResource::TargetHandle, 64>::Streamer()
     : IDGen(0)
     , pRoot(0)
     , pLowest(0)
-    , pTombstone(reinterpret_cast<ReqT*>(BSResource_Streamer_deadbeef))
+    , pTombstone(reinterpret_cast<ReqT*>(BSResource_Streamer_deadbeef_LipSynchAnim))
     , TableActive(0)
 {
     RescheduleSearchRequest.KeyHigh = 0;
@@ -2452,41 +2452,41 @@ BSResource::Streamer<BSResource::TargetHandle, 64>::Streamer()
 }   // namespace ns_BSResource_Streamer_ctor_LipSynchAnim
 
 // @f4 0x1401d8c50
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_LipSynchAnimDB_DBTraits_ArgsType {
-void BSFixedString_ctor_BSFixedString(void*);
+namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType {
+void BSFixedString_ctor_2(void*);
 
-void* BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_LipSynchAnimDB_DBTraits_ArgsType(void* apArg1)
+void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSFixedString_ctor_BSFixedString(ptr);
+    BSFixedString_ctor_2(ptr);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_LipSynchAnimDB_DBTraits_ArgsType
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_ArgsType
 
 // @f4 0x1401d8c70
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnim {
-void BSFixedString_ctor_BSFixedString(void*, void*);
+namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim {
+void BSFixedString_ctor_2(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnim(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim(void* apArg1, void* apArg2)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
     void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
-    BSFixedString_ctor_BSFixedString(ptr1, ptr2);
+    BSFixedString_ctor_2(ptr1, ptr2);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim
 
 // @f4 0x1401d8c90
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_void_LipSynchAnim {
-void BSFixedString_ctor_void(void*);
+namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim_2 {
+void BSFixedString_ctor(void*);
 
-void* BSResource_EntryDBTraits_CArgs_ctor_void_LipSynchAnim(void* apArg1)
+void* BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim_2(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSFixedString_ctor_void(ptr);
+    BSFixedString_ctor(ptr);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_void_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_LipSynchAnimDB_LipSynchAnim_2
 
 // @f4 0x1401d8d40
 namespace ns_LipSynchAnimDB_NameContext_ctor {
@@ -2610,11 +2610,11 @@ struct Object4
     void* m8;
 };
 
-extern __int64 BSTSingletonSDMBase_pinstanceS_22;
+extern __int64 BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 extern unsigned char BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable[];
 void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(void*, void*);
 void BSResource_REntryCache_Clear_LipSynchAnim(void*);
-void BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnim(void*);
+void BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB(void*);
 void BSFixedString_dtor(void*);
 void BSResource_IEntryDB_dtor(Object*);
 void BSResource_DAP_Deallocate(void*);
@@ -2622,7 +2622,7 @@ void BSResource_DAP_Deallocate(void*);
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
 {
     apArg1->m0 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
-    BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnim(&apArg1->m100);
+    BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB(&apArg1->m100);
     Object3* sub2 = (Object3*)&apArg1->m100;
     __int64 cur;
     {
@@ -2636,7 +2636,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
             cur = cur - 1;
         } while ((cur) != 0);
     }
-    BSTSingletonSDMBase_pinstanceS_22 = cur;
+    BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = cur;
     int cur3 = (int)cur + 0x3f;
     Object4* cur2 = (Object4*)&sub2->m2508;
     do
@@ -2652,7 +2652,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor
 
 // @f4 0x1401d8fd0
-namespace ns_BSResource_EntryDBBase_dtor_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_dtor_LipSynchAnimDB {
 class BSFixedString_dtor_
 {
 public:
@@ -2678,7 +2678,7 @@ void BSResource_DAP_Deallocate(void* memory) throw();
 class Owner
 {
 public:
-    void BSResource_EntryDBBase_dtor_LipSynchAnim();
+    void BSResource_EntryDBBase_dtor_LipSynchAnimDB();
 
     char pad00[0x80];
     Member_BSResource_REntryCache_Clear_LipSynchAnim member;        // 0x80
@@ -2687,7 +2687,7 @@ public:
     Entry entries[64];        // 0x2108
 };
 
-void Owner::BSResource_EntryDBBase_dtor_LipSynchAnim()
+void Owner::BSResource_EntryDBBase_dtor_LipSynchAnimDB()
 {
     int i = 63;
     Entry* p = entries + 64;
@@ -2699,7 +2699,7 @@ void Owner::BSResource_EntryDBBase_dtor_LipSynchAnim()
     member.~Member_BSResource_REntryCache_Clear_LipSynchAnim();
     BSResource_DAP_Deallocate(buffer);
 }
-}   // namespace ns_BSResource_EntryDBBase_dtor_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_dtor_LipSynchAnimDB
 
 // @f4 0x1401d9060
 namespace ns_BSResource_REntryCache_dtor_LipSynchAnim {
@@ -2826,7 +2826,7 @@ public:
 
 } // namespace BSResource
 
-extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern "C" BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource {
 
@@ -2843,7 +2843,7 @@ RHandleType<
     if (apRhs != old) {
         pEntry = apRhs;
         if (old) {
-            EntryDB<LipSynchAnimDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_22;
+            EntryDB<LipSynchAnimDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(old)) {
                 db->ReleaseQueue.Push(old);
             }
@@ -2856,17 +2856,17 @@ RHandleType<
 }   // namespace ns_BSResource_RHandleType_operator_assign_LipSynchAnim
 
 // @f4 0x1401d91a0
-namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnim {
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB {
+void BSFixedString_operator_assign(void*, void*);
 
-void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnim(void* apArg1, void* apArg2)
+void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1, void* apArg2)
 {
     void* ptr1 = reinterpret_cast<uint8_t*>(apArg1) + 8;
     void* ptr2 = reinterpret_cast<uint8_t*>(apArg2) + 8;
-    BSFixedString_operator_assign_BSFixedString(ptr1, ptr2);
+    BSFixedString_operator_assign(ptr1, ptr2);
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB
 
 // @f4 0x1401d9360
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor {
@@ -2893,14 +2893,14 @@ void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* obje
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor
 
 // @f4 0x1401d93c0
-namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnim {
+namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnim(void* apArg1, int apArg2)
+void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* apArg1, int apArg2)
 {
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
@@ -2913,7 +2913,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnim(void* apA
     }
     return apArg1;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB
 
 // @f4 0x1401d9420
 namespace ns_BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor {
@@ -3030,12 +3030,12 @@ struct Heap
     uint8_t unknown008;
 };
 
-extern "C" void* BSFixedString_operator_assign_BSFixedString(void* destination, void* source, Heap* heap);
+extern "C" void* BSFixedString_operator_assign(void* destination, void* source, Heap* heap);
 
 void* BSResource_Streamer_AcquireEntry_LipSynchAnim(uint8_t* begin, uint8_t* node, Heap* heap)
 {
     void* target = ((Node*)node)->target;
-    BSFixedString_operator_assign_BSFixedString(&heap->unknown008, &((Storage*)begin)->entries[(uint32_t)((node - begin - 0x400) >> 6)], heap);
+    BSFixedString_operator_assign(&heap->unknown008, &((Storage*)begin)->entries[(uint32_t)((node - begin - 0x400) >> 6)], heap);
     ((Node*)node)->target = nullptr;
     return target;
 }
@@ -3043,33 +3043,33 @@ void* BSResource_Streamer_AcquireEntry_LipSynchAnim(uint8_t* begin, uint8_t* nod
 
 // @f4 0x1401d9580
 namespace ns_BSResource_REntryCache_AcquireIfExist_LipSynchAnim {
-struct _1401d9580_VolInt {
+struct VolInt {
     volatile long v;
-    _1401d9580_VolInt() {}
-    explicit _1401d9580_VolInt(long x) : v(x) {}
+    VolInt() {}
+    explicit VolInt(long x) : v(x) {}
 };
 
-static __forceinline long _1401d9580_Cas(volatile long* p, volatile long d, volatile long e) {
+static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
 
-struct _1401d9580_Lock;
+struct Lock;
 
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(_1401d9580_Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(Lock* self, void* arg);
 }
 
 
-struct _1401d9580_Lock {
-    _1401d9580_VolInt lock;
+struct Lock {
+    VolInt lock;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = _1401d9580_Cas(&lock.v, cur + 1, cur);
+        long prev = Cas(&lock.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3082,7 +3082,7 @@ struct _1401d9580_Lock {
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = _1401d9580_Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&lock.v, cur + 1, cur);
         }
     }
 
@@ -3092,7 +3092,7 @@ struct _1401d9580_Lock {
 };
 
 
-void _1401d9580_Lock::WithReadLock(void* arg) {
+void Lock::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(this, arg);
     _InterlockedDecrement(&lock.v);
@@ -3117,17 +3117,17 @@ struct Entry
     volatile long refCount; // 0C
 };
 
-extern Entry BSResource_REntryCache_deadbeef_5;
+extern Entry BSResource_REntryCache_deadbeef_LipSynchAnim;
 
 Entry** BSResource_REntryCache_Search_LipSynchAnim(void* a_map, const Key* a_key, Entry* a_sentinel);
 
 Entry* BSResource_REntryCache_AcquireIfExistImpl_LipSynchAnim(void* a_map, const Key* a_key)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_LipSynchAnim(a_map, a_key, &BSResource_REntryCache_deadbeef_5);
+    Entry** slot = BSResource_REntryCache_Search_LipSynchAnim(a_map, a_key, &BSResource_REntryCache_deadbeef_LipSynchAnim);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_5 && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_LipSynchAnim && entry->key == *a_key) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -3353,12 +3353,12 @@ EventIterator EventQueue::BSTObjectArena_Begin_LipSynchAnim() const
 }   // namespace ns_BSTObjectArena_Begin_LipSynchAnim
 
 // @f4 0x1401d9970
-namespace ns_BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB {
 struct Source;
 
 struct Reader
 {
-    void  BSIStream_ctor_BSIOStream(Source* source, bool flag); // constructor
+    void  BSIStream_ctor_BSTSmartPointer(Source* source, bool flag); // constructor
     void* LipSynchAnim_LoadFromStream();
     void  BSIStream_dtor();                                     // destructor
 
@@ -3372,23 +3372,23 @@ struct Result
 };
 
 // Reads a value from the source and stores it in the result.
-void BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnim(void* unk1, Source* source, void* unk3, void* unk4, Result* result)
+void BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB(void* unk1, Source* source, void* unk3, void* unk4, Result* result)
 {
     Reader reader;
-    reader.BSIStream_ctor_BSIOStream(source, true);
+    reader.BSIStream_ctor_BSTSmartPointer(source, true);
     result->value = reader.LipSynchAnim_LoadFromStream();
     reader.BSIStream_dtor();
 }
-}   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_CallFactoryCreate_LipSynchAnimDB
 
 // @f4 0x1401d99c0
-namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnimDB {
 struct EntryNode {
     uint64_t fields[4];
 };
 
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
-extern "C" void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(void* apQueue, EntryNode* apEntry);
+extern "C" void BSResource_EntryQueue_Push_LipSynchAnim(void* apQueue, EntryNode* apEntry);
 
 struct QueueSlot {
     EntryNode* pHead;
@@ -3396,7 +3396,7 @@ struct QueueSlot {
     uint64_t uiLock;
 
     void Push(EntryNode* apEntry) {
-        BSResource_EntryQueue_Push_BGSProcedureHeadtrack(this, apEntry);
+        BSResource_EntryQueue_Push_LipSynchAnim(this, apEntry);
     }
 };
 
@@ -3423,7 +3423,7 @@ void EntryDBBase::CancelEntry(EntryNode* apEntry) {
         Queue.Push(apEntry);
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_CancelEntry_LipSynchAnimDB
 
 // @f4 0x1401d9a10
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_CancelLoads {
@@ -3435,11 +3435,11 @@ struct Object
     unsigned char m100; // +0x100
 };
 
-void BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnim(void*);
+void BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB(void*);
 
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_CancelLoads(Object* apArg1)
 {
-    BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnim(&apArg1->m100);
+    BSResource_EntryDBBase_EmptyLoadQueue_LipSynchAnimDB(&apArg1->m100);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_CancelLoads
 
@@ -3682,7 +3682,7 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* heap, int* state);
 void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
-void BSResource_EntryBase_ctor_BSResource_ID(HeapObject* object, void* argument);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_LipSynchAnim(void* owner, void* argument)
@@ -3691,7 +3691,7 @@ HeapObject* BSResource_REntryCache_Create_LipSynchAnim(void* owner, void* argume
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
-        BSResource_EntryBase_ctor_BSResource_ID(object, argument);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(object, argument);
         object->field_18 = 0;
         object->field_20 = 0;
         object->field_28 = 0;
@@ -3703,40 +3703,40 @@ HeapObject* BSResource_REntryCache_Create_LipSynchAnim(void* owner, void* argume
 
 // @f4 0x1401d9f20
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand {
-void BSResource_EntryDBBase_Demand_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
+void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnim(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_Demand
 
 // @f4 0x1401d9f50
-namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnim {
-struct BSResource_EntryDBBase_Demand_LipSynchAnim_Owner
+namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim {
+struct BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim_Owner
 {
     char  pad00[0x80];
     void* table;
 };
 
-void* BSResource_REntryCache_Acquire_LipSynchAnim(void* table, void* key, void* create);
+void* BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB(void* table, void* key, void* create);
 void* BSResource_REntryCache_AcquireIfExist_LipSynchAnim(void* table, void* key);
-void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(void* table, void* key, void* args);
+void* BSResource_REntryCache_Acquire_lambda_a586cead(void* table, void* key, void* args);
 void  BSResource_REntryCache_NoOpFunctor_LipSynchAnim();
 void  BSResource_SDirectory2_GetReader(void** name);
 bool  BSResource_SDirectory2_Exists(void* name, void* key);
 void  BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* name);
 void  BSResource_RHandleType_operator_assign_LipSynchAnim(void** slot, void* value);
-int   BSResource_EntryDBBase_DemandEntry_LipSynchAnim(BSResource_EntryDBBase_Demand_LipSynchAnim_Owner* owner, void* context, void* entry, void** slot, void* extra, bool create);
+int   BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB(BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim_Owner* owner, void* context, void* entry, void** slot, void* extra, bool create);
 
 // Finds (or creates) the entry for key, clears the slot if it already holds it,
 // then hands the entry on to the next step.
-int BSResource_EntryDBBase_Demand_LipSynchAnim(BSResource_EntryDBBase_Demand_LipSynchAnim_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
+int BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
 {
     void* entry;
     if (create)
     {
-        entry = BSResource_REntryCache_Acquire_LipSynchAnim(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_LipSynchAnim);
+        entry = BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_LipSynchAnim);
     }
     else
     {
@@ -3748,7 +3748,7 @@ int BSResource_EntryDBBase_Demand_LipSynchAnim(BSResource_EntryDBBase_Demand_Lip
         if (BSResource_SDirectory2_Exists(name, key))
         {
             void* args = &name;
-            entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(&owner->table, key, &args);
+            entry = BSResource_REntryCache_Acquire_lambda_a586cead(&owner->table, key, &args);
         }
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
@@ -3757,22 +3757,22 @@ int BSResource_EntryDBBase_Demand_LipSynchAnim(BSResource_EntryDBBase_Demand_Lip
 found:
     if (*slot == entry)
         BSResource_RHandleType_operator_assign_LipSynchAnim(slot, 0);
-    return BSResource_EntryDBBase_DemandEntry_LipSynchAnim(owner, context, entry, slot, extra, create);
+    return BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB(owner, context, entry, slot, extra, create);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim
 
 // @f4 0x1401da060
-namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnim_2 {
-void BSResource_EntryDBBase_Demand_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
+namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType {
+void BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDBBase_Demand_LipSynchAnim_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
-	BSResource_EntryDBBase_Demand_LipSynchAnim(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnim_2
+}   // namespace ns_BSResource_EntryDBBase_Demand_LipSynchAnimDB_ID_LipSynchAnim_ArgsType
 
 // @f4 0x1401da090
-namespace ns_BSResource_EntryDBBase_DemandEntry_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB {
 namespace bs_de {
 
 struct BSFixedString {
@@ -3808,22 +3808,22 @@ struct StreamReader {
 
 } // namespace bs_de
 
-extern "C" void BSFixedString_ctor_void(bs_de::BSFixedString* s);
+extern "C" void BSFixedString_ctor(bs_de::BSFixedString* s);
 extern "C" void BSFixedString_dtor(bs_de::BSFixedString* s);
 extern "C" const char* BSFixedString_QString(const bs_de::BSFixedString* s);
 extern "C" uint32_t BSResource_EntryDBBaseUtil_DemandEntryAction(void* self, const char* name, bs_de::Entry* entry, bs_de::Stream** outStream, uint32_t* outState, bool flag);
 extern "C" void BSResource_RHandleType_operator_assign_LipSynchAnim(void* outHandle, bs_de::Entry* entry);
-extern "C" void BSIStream_ctor_BSIOStream(bs_de::StreamReader* r, bs_de::Stream** s, bool flag);
+extern "C" void BSIStream_ctor_BSTSmartPointer(bs_de::StreamReader* r, bs_de::Stream** s, bool flag);
 extern "C" uint64_t LipSynchAnim_LoadFromStream(bs_de::StreamReader* r);
 extern "C" void BSIStream_dtor(bs_de::StreamReader* r);
 extern "C" void BSResource_EntryDBBaseUtil_PostDemandEntryAction(bs_de::Entry* entry);
 
 namespace bs_de {
 
-inline BSFixedString::BSFixedString() { BSFixedString_ctor_void(this); }
+inline BSFixedString::BSFixedString() { BSFixedString_ctor(this); }
 inline BSFixedString::~BSFixedString() { BSFixedString_dtor(this); }
 inline const char* BSFixedString::c_str() const { return BSFixedString_QString(this); }
-inline StreamReader::StreamReader(Stream** s, bool flag) { BSIStream_ctor_BSIOStream(this, s, flag); }
+inline StreamReader::StreamReader(Stream** s, bool flag) { BSIStream_ctor_BSTSmartPointer(this, s, flag); }
 inline StreamReader::~StreamReader() { BSIStream_dtor(this); }
 inline uint64_t StreamReader::Read() { return LipSynchAnim_LoadFromStream(this); }
 
@@ -3845,7 +3845,7 @@ inline void ReleaseStream(Stream* s) {
 
 } // namespace bs_de
 
-extern "C" uint32_t BSResource_EntryDBBase_DemandEntry_LipSynchAnim(void* self, const char* name, bs_de::Entry* entry, void* outHandle, void*, bool flag) {
+extern "C" uint32_t BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB(void* self, const char* name, bs_de::Entry* entry, void* outHandle, void*, bool flag) {
     using namespace bs_de;
     Stream* stream = 0;
     uint32_t state = 0;
@@ -3867,7 +3867,7 @@ extern "C" uint32_t BSResource_EntryDBBase_DemandEntry_LipSynchAnim(void* self, 
     ReleaseStream(stream);
     return err;
 }
-}   // namespace ns_BSResource_EntryDBBase_DemandEntry_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_DemandEntry_LipSynchAnimDB
 
 // @f4 0x1401da1c0
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_DoLoadIfSameOrBetter {
@@ -3877,11 +3877,11 @@ struct Object
     uint8_t unknown100;
 };
 
-void BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(uint8_t* object, void* context, bool flag);
+void BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(uint8_t* object, void* context, bool flag);
 
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_DoLoadIfSameOrBetter(Object* object, void* context)
 {
-    BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(&object->unknown100, context, true);
+    BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(&object->unknown100, context, true);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_DoLoadIfSameOrBetter
 
@@ -3904,41 +3904,41 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_DoMergeLoadsFromTo(Object* apArg
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_DoMergeLoadsFromTo
 
 // @f4 0x1401da2d0
-namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnimDB {
 void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(void* owner, void* value);
 
-void BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnim(void* owner)
+void BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnimDB(void* owner)
 {
     void* saved = owner;
     BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c((char*)owner + 0x2600, &saved);
 }
-}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnimDB
 
 // @f4 0x1401da2f0
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(void* target, void** pptr);
 
-struct _1401da2f0_Inner {
+struct Inner {
     uint8_t arr[0x2600];
     uint64_t target;
 };
 
-struct _1401da2f0_Obj {
+struct Obj {
     uint8_t pad00[0x100];
-    _1401da2f0_Inner inner;
+    Inner inner;
 };
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
-void FlushRange(_1401da2f0_Obj* self, bool all) {
+void FlushRange(Obj* self, bool all) {
     if (all) {
-        _1401da2f0_Inner* p = &self->inner;
+        Inner* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x2; ++i) {
             BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(&p->target, &ptr);
         }
     } else {
-        _1401da2f0_Inner* p = &self->inner;
+        Inner* p = &self->inner;
         void* ptr = p->arr;
         BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(&p->target, &ptr);
     }
@@ -3946,7 +3946,7 @@ void FlushRange(_1401da2f0_Obj* self, bool all) {
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases_bool
 
 // @f4 0x1401da370
-namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases_void {
+namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases {
 void BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c(void* arg0, void* arg1);
 
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases(void* base)
@@ -3955,10 +3955,10 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases(void* base)
     void* local = p;
     BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c((char*)p + 0x2600, &local);
 }
-}   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases_void
+}   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_FlushReleases
 
 // @f4 0x1401da3b0
-namespace ns_BSResource_EntryDBBase_GetEntry_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_GetEntry_LipSynchAnimDB {
 struct Handle {
     void* value;
 };
@@ -3968,20 +3968,20 @@ struct Owner {
     char table;
 };
 
-extern void* BSResource_REntryCache_Acquire_LipSynchAnim(char* table, void* key, void (*callback)());
+extern void* BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB(char* table, void* key, void (*callback)());
 extern void BSResource_REntryCache_NoOpFunctor_LipSynchAnim();
 extern void* BSResource_REntryCache_AcquireIfExist_LipSynchAnim(char* table, void* key);
 extern void BSResource_SDirectory2_GetReader(Handle* handle);
 extern bool BSResource_SDirectory2_Exists(void* value, void* key);
-extern void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(char* table, void* key, Handle** handle);
+extern void* BSResource_REntryCache_Acquire_lambda_a586cead(char* table, void* key, Handle** handle);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_LipSynchAnim(Owner* owner, void* key, void** output, bool create)
+bool BSResource_EntryDBBase_GetEntry_LipSynchAnimDB(Owner* owner, void* key, void** output, bool create)
 {
     void* entry;
     if (create) {
-        entry = BSResource_REntryCache_Acquire_LipSynchAnim(&owner->table, key, BSResource_REntryCache_NoOpFunctor_LipSynchAnim);
+        entry = BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_LipSynchAnim);
     } else {
         entry = BSResource_REntryCache_AcquireIfExist_LipSynchAnim(&owner->table, key);
         if (!entry) {
@@ -3989,7 +3989,7 @@ bool BSResource_EntryDBBase_GetEntry_LipSynchAnim(Owner* owner, void* key, void*
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, key)) {
                 Handle* pointer = &handle;
-                entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(&owner->table, key, &pointer);
+                entry = BSResource_REntryCache_Acquire_lambda_a586cead(&owner->table, key, &pointer);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
@@ -3997,39 +3997,39 @@ bool BSResource_EntryDBBase_GetEntry_LipSynchAnim(Owner* owner, void* key, void*
     *output = entry;
     return entry != 0;
 }
-}   // namespace ns_BSResource_EntryDBBase_GetEntry_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_GetEntry_LipSynchAnimDB
 
 // @f4 0x1401da4b0
-namespace ns_BSTSingletonSDM_InitSDM_LipSynchAnim {
+namespace ns_BSTSingletonSDM_InitSDM_LipSynchAnimDB {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_22;
-extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_6;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB;
 Singleton* BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_LipSynchAnim()
+void BSTSingletonSDM_InitSDM_LipSynchAnimDB()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_22)
-        BSTSingletonSDMBase_pinstanceS_22 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_6);
+    if (!BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB)
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB);
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_LipSynchAnim
+}   // namespace ns_BSTSingletonSDM_InitSDM_LipSynchAnimDB
 
 // @f4 0x1401da4e0
-namespace ns_BSTSingletonSDMBase_InitSDM_LipSynchAnim {
+namespace ns_BSTSingletonSDMBase_InitSDM_LipSynchAnimDB {
 struct Singleton;
 struct SingletonSource;
-extern Singleton* BSTSingletonSDMBase_pinstanceS_22;
-extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_6;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB;
 Singleton* BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(SingletonSource* source);
 
 // Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_LipSynchAnim()
+void BSTSingletonSDMBase_InitSDM_LipSynchAnimDB()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_22)
-        BSTSingletonSDMBase_pinstanceS_22 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_6);
+    if (!BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB)
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB = BSResource_EntryDB_LipSynchAnimDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_LipSynchAnimDB);
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_LipSynchAnim
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_LipSynchAnimDB
 
 // @f4 0x1401da510
 namespace ns_BSTIntrusiveRBTree_Insert_LipSynchAnim {
@@ -4093,11 +4093,11 @@ typedef BSResource::StreamerTraits<
         BSResource::EntryDB<LipSynchAnimDB::DBTraits> >,
     64> TraitsTarget;
 
-extern "C" const TraitsTarget::StreamRequest BSResource_StreamerTraits_MaxKeyValue_6;
+extern "C" const TraitsTarget::StreamRequest BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim;
 
 template <>
 inline TraitsTarget::StreamRequestKey TraitsTarget::RBTNodeAccess::GetKey(const TraitsTarget::StreamRequest* n) {
-    return n ? StreamRequestKey(n) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_6);
+    return n ? StreamRequestKey(n) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
 }
 
 template <class Node, class Key, class Access>
@@ -4179,14 +4179,14 @@ void BSTIntrusiveRBTree<
 }   // namespace ns_BSTIntrusiveRBTree_Insert_LipSynchAnim
 
 // @f4 0x1401da720
-namespace ns_BSTSingletonSDM_KillSDM_LipSynchAnim {
+namespace ns_BSTSingletonSDM_KillSDM_LipSynchAnimDB {
 // BSResource::EntryDB<LipSynchAnimDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBLipSynchAnimDB_DBTraits {
 public:
     virtual ~BSResource_EntryDBLipSynchAnimDB_DBTraits();
 };
 
-extern BSResource_EntryDBLipSynchAnimDB_DBTraits* BSTSingletonSDMBase_pinstanceS_22_global;  // the singleton, constructed in a static buffer
+extern BSResource_EntryDBLipSynchAnimDB_DBTraits* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::EntryDB<LipSynchAnimDB::DBTraits>,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_EntryDBLipSynchAnimDB_DBTraitsSDM {
@@ -4197,22 +4197,22 @@ struct BSResource_EntryDBLipSynchAnimDB_DBTraitsSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSResource_EntryDBLipSynchAnimDB_DBTraitsSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_22_global) {
-        BSTSingletonSDMBase_pinstanceS_22_global->~BSResource_EntryDBLipSynchAnimDB_DBTraits();
-        BSTSingletonSDMBase_pinstanceS_22_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global) {
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global->~BSResource_EntryDBLipSynchAnimDB_DBTraits();
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_LipSynchAnim
+}   // namespace ns_BSTSingletonSDM_KillSDM_LipSynchAnimDB
 
 // @f4 0x1401da750
-namespace ns_BSTSingletonSDMBase_KillSDM_LipSynchAnim {
+namespace ns_BSTSingletonSDMBase_KillSDM_LipSynchAnimDB {
 // BSResource::EntryDB<LipSynchAnimDB::DBTraits>: the singleton object (destroyed through its virtual destructor).
 class BSResource_EntryDBLipSynchAnimDB_DBTraits {
 public:
     virtual ~BSResource_EntryDBLipSynchAnimDB_DBTraits();
 };
 
-extern BSResource_EntryDBLipSynchAnimDB_DBTraits* BSTSingletonSDMBase_pinstanceS_22_global;  // the singleton, constructed in a static buffer
+extern BSResource_EntryDBLipSynchAnimDB_DBTraits* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<LipSynchAnimDB::DBTraits>,BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<LipSynchAnimDB::DBTraits>>>>
 struct BSResource_EntryDBLipSynchAnimDB_DBTraitsSingleton {
@@ -4223,12 +4223,12 @@ struct BSResource_EntryDBLipSynchAnimDB_DBTraitsSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSResource_EntryDBLipSynchAnimDB_DBTraitsSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_22_global) {
-        BSTSingletonSDMBase_pinstanceS_22_global->~BSResource_EntryDBLipSynchAnimDB_DBTraits();
-        BSTSingletonSDMBase_pinstanceS_22_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global) {
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global->~BSResource_EntryDBLipSynchAnimDB_DBTraits();
+        BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_LipSynchAnim
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_LipSynchAnimDB
 
 // @f4 0x1401da920
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Next_LipSynchAnim {
@@ -4347,7 +4347,7 @@ bool BSResource_EntryQueue_Pop_LipSynchAnim(LockedQueue* queue, QueueNode** out)
 }   // namespace ns_BSResource_EntryQueue_Pop_LipSynchAnim
 
 // @f4 0x1401dac50
-namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB {
 struct FixedString
 {
     const char* text;
@@ -4369,25 +4369,25 @@ struct JobInfo
     FixedString name;
 };
 
-void BSFixedString_ctor_void(FixedString* name);
+void BSFixedString_ctor(FixedString* name);
 void BSFixedString_dtor(FixedString* name);
 Job* BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim(JobQueue* queue, uint32_t priorityLimit, JobInfo* info);
-bool BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(JobRunner* runner, Job* job, JobInfo* info, bool waitForCompletion);
+bool BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(JobRunner* runner, Job* job, JobInfo* info, bool waitForCompletion);
 
-bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(JobRunner* runner, uint32_t priorityLimit, bool waitForCompletion)
+bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(JobRunner* runner, uint32_t priorityLimit, bool waitForCompletion)
 {
     JobInfo info;
-    BSFixedString_ctor_void(&info.name);
+    BSFixedString_ctor(&info.name);
     Job* job = BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim(&runner->Queue(), priorityLimit, &info);
     const bool found = job != 0;
-    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(runner, job, &info, waitForCompletion))
+    if (found && !BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(runner, job, &info, waitForCompletion))
     {
         job = BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim(&runner->Queue(), priorityLimit, &info);
         if (job)
         {
             do
             {
-                if (BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnim(runner, job, &info, waitForCompletion))
+                if (BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(runner, job, &info, waitForCompletion))
                     break;
                 job = BSResource_Streamer_PopRequestIfSameOrBetter_LipSynchAnim(&runner->Queue(), priorityLimit, &info);
             } while (job);
@@ -4396,7 +4396,7 @@ bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim(JobRunner* runner, ui
     BSFixedString_dtor(&info.name);
     return found;
 }
-}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB
 
 // @f4 0x1401daf10
 namespace ns_BSResource_Streamer_PruneHeadProcessed_LipSynchAnim {
@@ -4472,30 +4472,30 @@ StreamRequest* LipSynchStreamer::PruneHeadProcessed(StreamRequest** ppOut) {
 
 // @f4 0x1401db4d0
 namespace ns_BSTIntrusiveRBTree_Remove_LipSynchAnim {
-struct _1401db4d0_Node;
-extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim(_1401db4d0_Node** root, _1401db4d0_Node** fixNode, _1401db4d0_Node** fixParent);
-extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_2(_1401db4d0_Node** root, _1401db4d0_Node** fixNode, _1401db4d0_Node** fixParent);
+struct Node;
+extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight(Node** root, Node** fixNode, Node** fixParent);
+extern "C" bool BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft(Node** root, Node** fixNode, Node** fixParent);
 
-struct _1401db4d0_Node {
+struct Node {
     uint8_t pad_0[0x10];
-    _1401db4d0_Node* left;
-    _1401db4d0_Node* right;
-    _1401db4d0_Node** root;
+    Node* left;
+    Node* right;
+    Node** root;
     uintptr_t parentColor;
 };
 
 // Unlinks and rebalances a red-black tree node.
 // src: reasoned name
-void UnlinkRBNode(_1401db4d0_Node* z) {
+void UnlinkRBNode(Node* z) {
     bool isBlack = (z->parentColor & 1) != 0;
-    _1401db4d0_Node** rootPtr = z->root;
-    _1401db4d0_Node* leftNode = z->left;
-    _1401db4d0_Node* y = z;
-    _1401db4d0_Node* fixNode;
-    _1401db4d0_Node* fixParent;
-    _1401db4d0_Node* fn;
-    _1401db4d0_Node* fp;
-    _1401db4d0_Node* nRight;
+    Node** rootPtr = z->root;
+    Node* leftNode = z->left;
+    Node* y = z;
+    Node* fixNode;
+    Node* fixParent;
+    Node* fn;
+    Node* fp;
+    Node* nRight;
 
     if (!leftNode) {
         fn = z->right;
@@ -4516,7 +4516,7 @@ void UnlinkRBNode(_1401db4d0_Node* z) {
     }
 
     if (y == z) {
-        fp = (_1401db4d0_Node*)(z->parentColor & ~(uintptr_t)1);
+        fp = (Node*)(z->parentColor & ~(uintptr_t)1);
         fixParent = fp;
         if (fn) {
             fn->parentColor &= 1;
@@ -4539,7 +4539,7 @@ void UnlinkRBNode(_1401db4d0_Node* z) {
             fp = y;
             fixParent = fp;
         } else {
-            fp = (_1401db4d0_Node*)(y->parentColor & ~(uintptr_t)1);
+            fp = (Node*)(y->parentColor & ~(uintptr_t)1);
             fixParent = fp;
             if (fn) {
                 fn->parentColor &= 1;
@@ -4550,7 +4550,7 @@ void UnlinkRBNode(_1401db4d0_Node* z) {
             nRight->parentColor &= 1;
             nRight->parentColor |= (uintptr_t)y;
         }
-        _1401db4d0_Node* zParent = (_1401db4d0_Node*)(z->parentColor & ~(uintptr_t)1);
+        Node* zParent = (Node*)(z->parentColor & ~(uintptr_t)1);
         if (zParent) {
             if (z == zParent->left) {
                 zParent->left = y;
@@ -4574,8 +4574,8 @@ void UnlinkRBNode(_1401db4d0_Node* z) {
             if (fn == *rootPtr) break;
             if (fn && (fn->parentColor & 1) == 0) break;
             if ((fn == fp->left)
-                ? BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim(rootPtr, &fixNode, &fixParent)
-                : BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_2(rootPtr, &fixNode, &fixParent)) {
+                ? BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_LeftRight(rootPtr, &fixNode, &fixParent)
+                : BSTIntrusiveRBTree_RebalanceAfterRemove_LipSynchAnim_LipSynchAnimDB_64_RightLeft(rootPtr, &fixNode, &fixParent)) {
                 fn = fixNode;
                 break;
             }
@@ -4647,15 +4647,15 @@ namespace ns_BSResource_REntryCache_RemoveTombstones_LipSynchAnim {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
 extern "C" void BSTObjectArena_dtor_LipSynchAnim(void* q);
-extern "C" uint8_t BSResource_REntryCache_deadbeef_5;
+extern "C" uint8_t BSResource_REntryCache_deadbeef_LipSynchAnim;
 
-struct _1401db6f0_Entry {
+struct Entry {
     uint32_t hash;
 };
 
 struct BSTScatterTable {
     uint64_t f00;
-    _1401db6f0_Entry** buckets;
+    Entry** buckets;
     uint32_t bucketCount;
     uint32_t freeSlots;
     uint32_t count;
@@ -4663,17 +4663,17 @@ struct BSTScatterTable {
     void RehashClearTombstones();
 };
 
-struct _1401db6f0_Page {
-    _1401db6f0_Entry* items[128];
-    _1401db6f0_Page* next;
+struct Page {
+    Entry* items[128];
+    Page* next;
 };
 
-struct _1401db6f0_Iter {
-    _1401db6f0_Entry** cur;
-    _1401db6f0_Page* page;
+struct Iter {
+    Entry** cur;
+    Page* page;
 
-    _1401db6f0_Iter(_1401db6f0_Entry** c, _1401db6f0_Page* p) : cur(c), page(p) {}
-    bool operator!=(const _1401db6f0_Iter& o) const { return cur != o.cur; }
+    Iter(Entry** c, Page* p) : cur(c), page(p) {}
+    bool operator!=(const Iter& o) const { return cur != o.cur; }
     void operator++() {
         ++cur;
         if (cur >= page->items + 128) {
@@ -4685,22 +4685,22 @@ struct _1401db6f0_Iter {
     }
 };
 
-struct _1401db6f0_Alloc {
+struct Alloc {
     uint64_t unk00;
-    _1401db6f0_Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
+    Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
-struct _1401db6f0_ChunkQueue {
-    _1401db6f0_Alloc alloc;
-    _1401db6f0_Page* head;
-    _1401db6f0_Page** tailNext;
-    _1401db6f0_Page* tail;
-    _1401db6f0_Page* freeList;
-    _1401db6f0_Entry** tailEnd;
-    _1401db6f0_Entry** headPtr;
+struct ChunkQueue {
+    Alloc alloc;
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    Entry** tailEnd;
+    Entry** headPtr;
     uint32_t count;
 
-    _1401db6f0_ChunkQueue()
+    ChunkQueue()
         : alloc()
         , head(NULL)
         , tailNext(&head)
@@ -4711,17 +4711,17 @@ struct _1401db6f0_ChunkQueue {
         , count(0) {
     }
 
-    ~_1401db6f0_ChunkQueue() {
+    ~ChunkQueue() {
         BSTObjectArena_dtor_LipSynchAnim(this);
     }
 
-    _1401db6f0_Entry** AllocSlot() {
+    Entry** AllocSlot() {
         if (!tail || tailEnd == tail->items + 128) {
-            _1401db6f0_Page* page = freeList;
+            Page* page = freeList;
             if (page) {
                 freeList = page->next;
             } else {
-                page = (_1401db6f0_Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(_1401db6f0_Page));
+                page = (Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(Page));
             }
             if (page) {
                 page->next = NULL;
@@ -4732,7 +4732,7 @@ struct _1401db6f0_ChunkQueue {
                 tail = NULL;
             }
             if (!headPtr) {
-                headPtr = (_1401db6f0_Entry**)tail;
+                headPtr = (Entry**)tail;
             }
             tailEnd = tail->items;
         }
@@ -4740,22 +4740,22 @@ struct _1401db6f0_ChunkQueue {
         return tailEnd++;
     }
 
-    _1401db6f0_Entry** EndPtr() const {
-        _1401db6f0_Entry** e = tailEnd;
+    Entry** EndPtr() const {
+        Entry** e = tailEnd;
         if (tail && e >= tail->items + 128 && tail->next) {
             e = tail->next->items;
         }
         return e;
     }
 
-    _1401db6f0_Iter Begin() const {
+    Iter Begin() const {
         return (headPtr == tailEnd)
-            ? _1401db6f0_Iter(EndPtr(), NULL)
-            : _1401db6f0_Iter(head ? headPtr : NULL, head);
+            ? Iter(EndPtr(), NULL)
+            : Iter(head ? headPtr : NULL, head);
     }
 
-    _1401db6f0_Iter End() const {
-        return _1401db6f0_Iter(EndPtr(), NULL);
+    Iter End() const {
+        return Iter(EndPtr(), NULL);
     }
 };
 
@@ -4763,12 +4763,12 @@ struct _1401db6f0_ChunkQueue {
 // src: reasoned name
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        _1401db6f0_ChunkQueue queue;
+        ChunkQueue queue;
         for (uint32_t i = 0; i < bucketCount; ++i) {
-            _1401db6f0_Entry* const* slot = &buckets[i];
-            _1401db6f0_Entry* e = *slot;
-            if (e && e != (_1401db6f0_Entry*)&BSResource_REntryCache_deadbeef_5) {
-                _1401db6f0_Entry** dst = queue.AllocSlot();
+            Entry* const* slot = &buckets[i];
+            Entry* e = *slot;
+            if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_LipSynchAnim) {
+                Entry** dst = queue.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -4778,12 +4778,12 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        _1401db6f0_Iter it = queue.Begin();
-        _1401db6f0_Iter end = queue.End();
+        Iter it = queue.Begin();
+        Iter end = queue.End();
         while (it != end) {
-            _1401db6f0_Entry* e = *it.cur;
+            Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
-            _1401db6f0_Entry** b = buckets;
+            Entry** b = buckets;
             uint32_t idx = e->hash & mask;
             uint32_t probes = mask;
             do {
@@ -4813,11 +4813,11 @@ struct Object
 
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
-uint32_t BSResource_EntryDBBase_Request_LipSynchAnim(uint8_t* object, int mode, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value);
+uint32_t BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(uint8_t* object, int mode, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value);
 
 uint32_t BSResource_EntryDB_LipSynchAnimDB_DBTraits_Request(Object* object, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_LipSynchAnim(&object->unknown100, 0, source, context, flags, count, value);
+    uint32_t result = BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(&object->unknown100, 0, source, context, flags, count, value);
     if (result == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -4827,8 +4827,8 @@ uint32_t BSResource_EntryDB_LipSynchAnimDB_DBTraits_Request(Object* object, uint
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_Request
 
 // @f4 0x1401db9c0
-namespace ns_BSResource_EntryDBBase_Request_LipSynchAnim {
-// Finds (or makes) the node for a key in the table at +0x80, then hands it to BSResource_EntryDBBase_RequestEntry_LipSynchAnim.
+namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim {
+// Finds (or makes) the node for a key in the table at +0x80, then hands it to BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB.
 struct Node;
 
 struct Finder
@@ -4854,9 +4854,9 @@ struct NodeSlot
 
 struct Table
 {
-	Node* BSResource_REntryCache_Acquire_LipSynchAnim(void* key, void (*fn)());
+	Node* BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB(void* key, void (*fn)());
 	Node* BSResource_REntryCache_AcquireIfExist_LipSynchAnim(void* key);
-	Node* BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(void* key, FinderRef* ref);
+	Node* BSResource_REntryCache_Acquire_lambda_a586cead(void* key, FinderRef* ref);
 };
 
 struct Owner
@@ -4879,16 +4879,16 @@ struct Owner
 	void* unk78;
 	Table table;
 
-	int BSResource_EntryDBBase_RequestEntry_LipSynchAnim(void* a2, Node* node, NodeSlot* slot, int a6, void* a7);
-	int BSResource_EntryDBBase_Request_LipSynchAnim(void* a2, void* key, NodeSlot* slot, bool create, int a6, void* a7);
+	int BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(void* a2, Node* node, NodeSlot* slot, int a6, void* a7);
+	int BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(void* a2, void* key, NodeSlot* slot, bool create, int a6, void* a7);
 };
 
-int Owner::BSResource_EntryDBBase_Request_LipSynchAnim(void* a2, void* key, NodeSlot* slot, bool create, int a6, void* a7)
+int Owner::BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(void* a2, void* key, NodeSlot* slot, bool create, int a6, void* a7)
 {
 	Node* node;
 	if (create)
 	{
-		node = table.BSResource_REntryCache_Acquire_LipSynchAnim(key, BSResource_REntryCache_NoOpFunctor_LipSynchAnim);
+		node = table.BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB(key, BSResource_REntryCache_NoOpFunctor_LipSynchAnim);
 	}
 	else
 	{
@@ -4901,7 +4901,7 @@ int Owner::BSResource_EntryDBBase_Request_LipSynchAnim(void* a2, void* key, Node
 			{
 				FinderRef ref;
 				ref.finder = &finder;
-				node = table.BSResource_REntryCache_Acquire_BSResource_ID_lambda_a586cead(key, &ref);
+				node = table.BSResource_REntryCache_Acquire_lambda_a586cead(key, &ref);
 			}
 			BSResource_SDirectory2_HandlePolicy_ReleaseReader(finder.p);
 		}
@@ -4910,19 +4910,19 @@ int Owner::BSResource_EntryDBBase_Request_LipSynchAnim(void* a2, void* key, Node
 		return 1;
 	if (slot->node == node)
 		slot->BSResource_RHandleType_operator_assign_LipSynchAnim(0);
-	return BSResource_EntryDBBase_RequestEntry_LipSynchAnim(a2, node, slot, a6, a7);
+	return BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(a2, node, slot, a6, a7);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim
 
 // @f4 0x1401dbac0
-namespace ns_BSResource_EntryDBBase_Request_LipSynchAnim_2 {
-void BSResource_EntryDBBase_Request_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned __int64);
+namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType {
+void BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned __int64);
 
-void BSResource_EntryDBBase_Request_LipSynchAnim_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+void BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	BSResource_EntryDBBase_Request_LipSynchAnim(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, (unsigned int)auiArg4, auiArg5);
+	BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, (unsigned int)auiArg4, auiArg5);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnim_2
+}   // namespace ns_BSResource_EntryDBBase_Request_LipSynchAnimDB_ID_LipSynchAnim_ArgsType
 
 // @f4 0x1401dbaf0
 namespace ns_BSResource_Streamer_Request_LipSynchAnim {
@@ -4984,7 +4984,7 @@ struct Registry {
 
 Entry* BSTLocklessQueue_PtrMultiProdCons_Next_LipSynchAnim(void* pool);
 void BSTLocklessQueue_PtrMultiProdCons_Add_LipSynchAnim(Table* table, Entry* entry);
-void BSFixedString_ctor_BSFixedString(BSFixedString* destination, const BSFixedString* source);
+void BSFixedString_ctor_2(BSFixedString* destination, const BSFixedString* source);
 
 bool BSResource_Streamer_Request_LipSynchAnim(Registry* registry, Binding* binding, uint32_t kind, NameSource* name)
 {
@@ -4994,7 +4994,7 @@ bool BSResource_Streamer_Request_LipSynchAnim(Registry* registry, Binding* bindi
     }
     Element* element = &registry->elements[static_cast<uint32_t>(entry - registry->entries)];
     if (element != nullptr) {
-        BSFixedString_ctor_BSFixedString(&element->name, &name->name);
+        BSFixedString_ctor_2(&element->name, &name->name);
     }
     uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&registry->counter), 1)) + 1;
     uint64_t result = binding->provider != nullptr ? binding->provider->Query() : 0;
@@ -5010,23 +5010,23 @@ bool BSResource_Streamer_Request_LipSynchAnim(Registry* registry, Binding* bindi
 }   // namespace ns_BSResource_Streamer_Request_LipSynchAnim
 
 // @f4 0x1401dbbe0
-namespace ns_BSResource_EntryDBBase_RequestEntry_LipSynchAnim {
+namespace ns_BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB {
 uint32_t BSResource_EntryDBBaseUtil_RequestEntryAction(void* first, void* third, uint32_t* status, uint32_t flags);
 void BSResource_RHandleType_operator_assign_LipSynchAnim(void* fourth, void* third);
-uint32_t BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim(void* first, void* second, void* third, uint32_t flags, void* extra);
+uint32_t BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(void* first, void* second, void* third, uint32_t flags, void* extra);
 
 // Evaluates the request; when the status reports 1 it forwards everything to the full handler, otherwise returns the first result.
-uint32_t BSResource_EntryDBBase_RequestEntry_LipSynchAnim(void* first, void* second, void* third, void* fourth, uint32_t flags, void* extra)
+uint32_t BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB(void* first, void* second, void* third, void* fourth, uint32_t flags, void* extra)
 {
     uint32_t status = 0;
     uint32_t result = BSResource_EntryDBBaseUtil_RequestEntryAction(first, third, &status, flags);
     BSResource_RHandleType_operator_assign_LipSynchAnim(fourth, third);
     if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_LipSynchAnim(first, second, third, flags, extra);
+        return BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(first, second, third, flags, extra);
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_RequestEntry_LipSynchAnim
+}   // namespace ns_BSResource_EntryDBBase_RequestEntry_LipSynchAnimDB
 
 // @f4 0x1401dbc70
 namespace ns_BSResource_Streamer_Reschedule_LipSynchAnim {
@@ -5148,7 +5148,7 @@ struct StreamRequestKey {
     }
 };
 struct Streamer;
-extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_6;
+extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim;
 extern StreamRequest* BSTIntrusiveRBTree_Search_LipSynchAnim(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_LipSynchAnim(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_LipSynchAnim(StreamRequest**, StreamRequest*, StreamRequest**);
@@ -5167,7 +5167,7 @@ struct Streamer {
     unsigned count;
 
     static StreamRequestKey keyFor(const StreamRequest* node) {
-        return node ? StreamRequestKey(node) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_6);
+        return node ? StreamRequestKey(node) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
     }
     void insert(StreamRequest* item) {
         if (keyFor(item) < keyFor(first)) {
@@ -5261,6 +5261,348 @@ void BSResource_Streamer_Reschedule_LipSynchAnim(Streamer* queue, unsigned fromP
 } // namespace LipSynchStreaming
 }   // namespace ns_BSResource_Streamer_Reschedule_LipSynchAnim
 
+// @f4 0x1401dc060
+namespace ns_BSTObjectArena_Reserve_LipSynchAnim {
+struct SlotBlock {
+    void* slots[128];
+    SlotBlock* next;
+};
+
+struct SlotQueue {
+    char pad[0x10];
+    SlotBlock** linkTail;
+    SlotBlock* current;
+    SlotBlock* spare;
+    void** cursor;
+    SlotBlock* first;
+    unsigned int count;
+};
+
+void* BSTObjectArenaScrapAlloc_Allocate(SlotQueue* queue, unsigned long long size);
+
+void** BSTObjectArena_Reserve_LipSynchAnim(SlotQueue* queue)
+{
+    if (queue->current == 0 || queue->cursor == queue->current->slots + 128) {
+        SlotBlock* block = queue->spare;
+        if (block != 0) {
+            queue->spare = block->next;
+        } else {
+            block = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(queue, sizeof(SlotBlock)));
+        }
+        if (block != 0) {
+            block->next = 0;
+            *queue->linkTail = block;
+            queue->linkTail = &block->next;
+        }
+        queue->current = block;
+        queue->cursor = block->slots;
+        if (queue->first == 0) {
+            queue->first = block;
+        }
+    }
+    void** slot = queue->cursor;
+    ++queue->count;
+    queue->cursor = slot + 1;
+    return slot;
+}
+}   // namespace ns_BSTObjectArena_Reserve_LipSynchAnim
+
+// @f4 0x1401dc0f0
+namespace ns_BSResource_Streamer_ScheduleRequest_LipSynchAnim {
+struct TreeKey
+{
+	uint64_t high;
+	uint64_t low;
+};
+
+struct TreeNode
+{
+	TreeKey key;
+	TreeNode* left;
+	TreeNode* right;
+	TreeNode* parent;
+	uint64_t color;
+};
+
+// Shared sentinel node that stands in for null children.
+extern TreeNode BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim;
+
+void BSTIntrusiveRBTree_Insert_LipSynchAnim(TreeNode** root, TreeNode* node, TreeNode** inserted);
+
+struct NodePtr
+{
+	TreeNode* node;
+
+	NodePtr(TreeNode* n) : node(n) {}
+};
+
+inline bool KeyLess(const NodePtr& lhs, const NodePtr& rhs)
+{
+	bool sameHigh = lhs.node->key.high == rhs.node->key.high;
+	bool lowLess = lhs.node->key.low < rhs.node->key.low;
+	bool highLess = lhs.node->key.high < rhs.node->key.high;
+	return (lowLess & sameHigh) | highLess;
+}
+
+inline NodePtr NilIfNull(TreeNode* n)
+{
+	return n ? NodePtr(n) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
+}
+
+// Inserts a node into the owner's tree and keeps the cached smallest node current.
+void BSResource_Streamer_ScheduleRequest_LipSynchAnim(char* owner, TreeNode* node)
+{
+	TreeNode** first = reinterpret_cast<TreeNode**>(owner + 0x2490);
+	if (KeyLess(NilIfNull(node), NilIfNull(*first)))
+		*first = node;
+	TreeNode* inserted;
+	BSTIntrusiveRBTree_Insert_LipSynchAnim(reinterpret_cast<TreeNode**>(owner + 0x2488), node, &inserted);
+}
+}   // namespace ns_BSResource_Streamer_ScheduleRequest_LipSynchAnim
+
+// @f4 0x1401dc180
+namespace ns_BSResource_Streamer_ScheduleRequestList_LipSynchAnim {
+struct TreeNode {
+    uint64_t keyHi;
+    uint64_t keyLo;
+    void* parent;
+    TreeNode* next;
+};
+
+struct NodePtr {
+    TreeNode* p;
+    NodePtr(TreeNode* x) : p(x) {}
+    NodePtr(const NodePtr& o) : p(o.p) {}
+};
+
+extern TreeNode BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim;
+extern "C" void BSTIntrusiveRBTree_Insert_LipSynchAnim(void* tree, TreeNode* node, TreeNode** outInserted);
+
+struct Owner {
+    uint8_t headerBlock[0x2488];
+    void* treeRoot;
+    TreeNode* minNode;
+};
+
+static inline bool KeyLess(const TreeNode* a, const TreeNode* b) {
+    return static_cast<bool>((a->keyHi < b->keyHi) | ((a->keyHi == b->keyHi) & (a->keyLo < b->keyLo)));
+}
+
+// src: reasoned name (splice singly-linked node list into intrusive 128-bit key-ordered tree at offset 0x2488)
+void SpliceListToTree(Owner* owner, TreeNode** listHead) {
+    TreeNode* node = *listHead;
+    while (node != 0) {
+        TreeNode* next = node->next;
+        NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
+        if (KeyLess(node, curMin.p)) {
+            owner->minNode = node;
+        }
+        TreeNode* inserted;
+        BSTIntrusiveRBTree_Insert_LipSynchAnim(&owner->treeRoot, node, &inserted);
+        node = next;
+    }
+    *listHead = 0;
+}
+}   // namespace ns_BSResource_Streamer_ScheduleRequestList_LipSynchAnim
+
+// @f4 0x1401dc240
+namespace ns_BSTIntrusiveRBTree_Search_LipSynchAnim {
+struct TreeKey {
+    uint64_t high;
+    uint64_t low;
+};
+
+inline bool operator<(const TreeKey& x, const TreeKey& y)
+{
+    bool sameHigh = x.high == y.high;
+    bool lowLess = x.low < y.low;
+    bool highLess = x.high < y.high;
+    return sameHigh & lowLess | highLess;
+}
+
+inline bool operator>(const TreeKey& x, const TreeKey& y)
+{
+    bool sameHigh = x.high == y.high;
+    bool lowMore = x.low > y.low;
+    bool highMore = x.high > y.high;
+    return sameHigh & lowMore | highMore;
+}
+
+struct TreeNode {
+    TreeKey key;      // +0x00
+    TreeNode* left;   // +0x10
+    TreeNode* right;  // +0x18
+};
+
+extern TreeKey BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim;
+
+struct KeyRef {
+    KeyRef(const TreeKey* key) : key(key) {}
+    const TreeKey* key;
+};
+
+TreeNode* BSTIntrusiveRBTree_Search_LipSynchAnim(TreeNode* node, const TreeKey* const& keyRef)
+{
+    TreeNode* result = 0;
+    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
+    while (node) {
+        const TreeKey& key = *keyRef;
+        bool sameHigh = best.key->high == key.high;
+        bool sameLow = best.key->low == key.low;
+        if (sameHigh & sameLow)
+            break;
+        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim);
+        if (!(*ref.key < key) && *ref.key < *best.key) {
+            result = node;
+            best = ref;
+        }
+        if (key < *ref.key)
+            node = node->left;
+        else if (key > *ref.key)
+            node = node->right;
+    }
+    return result;
+}
+}   // namespace ns_BSTIntrusiveRBTree_Search_LipSynchAnim
+
+// @f4 0x1401dc370
+namespace ns_BSResource_REntryCache_Search_LipSynchAnim {
+struct HashKey
+{
+    unsigned int low;    // 00
+    unsigned int high;   // 04
+    unsigned int extra;  // 08
+};
+
+struct HashTable
+{
+    void* unk00;            // 00
+    HashKey** entries;      // 08
+    unsigned int capacity;  // 10
+};
+
+static unsigned long long CombineKey(const HashKey* key)
+{
+    return ((unsigned long long)key->high << 32) | key->low;
+}
+
+HashKey** BSResource_REntryCache_Search_LipSynchAnim(HashTable* table, const HashKey* key, HashKey* removed)
+{
+    unsigned int probes = table->capacity;
+    unsigned int mask = probes - 1;
+    HashKey** result = 0;
+    unsigned int index = key->low & mask;
+    do {
+        HashKey** slot = &table->entries[index];
+        HashKey* entry = *slot;
+        if (entry == 0) {
+            if (result == 0) {
+                result = slot;
+            }
+            probes = 1;
+        } else if (entry == removed) {
+            if (result == 0) {
+                result = slot;
+            }
+            index = (index * 5 + 1) & mask;
+        } else {
+            bool sameId = CombineKey(entry) == CombineKey(key);
+            bool sameExtra = entry->extra == key->extra;
+            if (sameId & sameExtra) {
+                result = slot;
+                probes = 1;
+            } else {
+                index = (index * 5 + 1) & mask;
+            }
+        }
+    } while (--probes != 0);
+    return result;
+}
+}   // namespace ns_BSResource_REntryCache_Search_LipSynchAnim
+
+// @f4 0x1401dc5e0
+namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_LipSynchAnim {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+struct AtomicValue
+{
+    volatile uint32_t value;
+
+    AtomicValue(uint32_t v) : value(v) {}
+};
+
+struct UpgradeLock
+{
+    uint32_t value;
+
+    uint32_t CompareExchange(uint32_t newValue, uint32_t expected)
+    {
+        AtomicValue exchange(newValue);
+        AtomicValue comparand(expected);
+        return _InterlockedCompareExchange(reinterpret_cast<long*>(&value), exchange.value, comparand.value);
+    }
+
+    bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_LipSynchAnim(uint32_t& spinCount);
+};
+
+bool UpgradeLock::BSResource_REntryCache_TryAcquireWriteOrResetCtrl_LipSynchAnim(uint32_t& spinCount)
+{
+    bool acquired = CompareExchange(0x80000000, 1) == 1;
+    if (!acquired)
+    {
+        _InterlockedDecrement(reinterpret_cast<long*>(&value));
+        if (spinCount < 10000)
+        {
+            ++spinCount;
+            Sleep(0);
+        }
+        else
+            Sleep(1);
+    }
+    else
+        _mm_mfence();
+    return acquired;
+}
+}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_LipSynchAnim
+
+// @f4 0x1401dc6a0
+namespace ns_BSResource_Streamer_UnscheduleRequest_LipSynchAnim {
+class CachedObject;
+
+class Container
+{
+public:
+    void BSResource_Streamer_UnscheduleRequest_LipSynchAnim(CachedObject* object);
+
+    uint8_t unknown000[0x2490];
+    CachedObject* unknown2490;
+};
+
+CachedObject* BSTIntrusiveRBTree_Iterate_LipSynchAnim(CachedObject* object);
+void BSTIntrusiveRBTree_Remove_LipSynchAnim(CachedObject* object);
+
+void Container::BSResource_Streamer_UnscheduleRequest_LipSynchAnim(CachedObject* object)
+{
+    if (object == unknown2490)
+        unknown2490 = BSTIntrusiveRBTree_Iterate_LipSynchAnim(object);
+    BSTIntrusiveRBTree_Remove_LipSynchAnim(object);
+}
+}   // namespace ns_BSResource_Streamer_UnscheduleRequest_LipSynchAnim
+
+// @f4 0x1401dc710
+namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush {
+class LipSynchAnimEntryDB
+{
+public:
+    int BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush() const;
+};
+
+int LipSynchAnimEntryDB::BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush() const
+{
+    return 0;
+}
+}   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_UserFlush
+
 // @f4 0x1429b27d0
 namespace ns_init_LipSynchAnimDB_AudioInterface {
 void atexit_LipSynchAnimDB_AudioInterface();
@@ -5278,11 +5620,11 @@ int RegisterExitDestructor_LipSynchAnimDB_LipAudioInterface()
 namespace ns_init_LipSynchAnimDB_LipID {
 extern unsigned char LipSynchAnimDB_LipID[];
 extern void* LipFileExt;
-void BSResource_ID_ctor_char(void*, void*);
+void BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void init_LipSynchAnimDB_LipID()
 {
-    BSResource_ID_ctor_char(LipSynchAnimDB_LipID, LipFileExt);
+    BSResource_ID_ctor_char_BSResourceID(LipSynchAnimDB_LipID, LipFileExt);
 }
 }   // namespace ns_init_LipSynchAnimDB_LipID
 
@@ -5290,11 +5632,11 @@ void init_LipSynchAnimDB_LipID()
 namespace ns_init_LipSynchAnimDB_LipVoiceID {
 extern unsigned char LipSynchAnimDB_LipVoiceID[];
 extern void* LipVoiceFileExt;
-void BSResource_ID_ctor_char(void*, void*);
+void BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void init_LipSynchAnimDB_LipVoiceID()
 {
-    BSResource_ID_ctor_char(LipSynchAnimDB_LipVoiceID, LipVoiceFileExt);
+    BSResource_ID_ctor_char_BSResourceID(LipSynchAnimDB_LipVoiceID, LipVoiceFileExt);
 }
 }   // namespace ns_init_LipSynchAnimDB_LipVoiceID
 
@@ -5302,11 +5644,11 @@ void init_LipSynchAnimDB_LipVoiceID()
 namespace ns_init_LipSynchAnimDB_WavID {
 extern unsigned char LipSynchAnimDB_WavID[];
 extern void* WavFileExt;
-void BSResource_ID_ctor_char(void*, void*);
+void BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void init_LipSynchAnimDB_WavID()
 {
-    BSResource_ID_ctor_char(LipSynchAnimDB_WavID, WavFileExt);
+    BSResource_ID_ctor_char_BSResourceID(LipSynchAnimDB_WavID, WavFileExt);
 }
 }   // namespace ns_init_LipSynchAnimDB_WavID
 
@@ -5322,22 +5664,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bEnableLipLookup_2;   // INISetting "bEnableLipLookup"
+extern Setting bEnableLipLookup;   // INISetting "bEnableLipLookup"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bEnableLipLookup();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bEnableLipLookup": registers it with the INISettingCollection.
-// src: STRING "bEnableLipLookup" (the key of the setting at bEnableLipLookup_2)
+// src: STRING "bEnableLipLookup" (the key of the setting at bEnableLipLookup)
 void InitINISetting_bEnableLipLookup()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bEnableLipLookup_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bEnableLipLookup);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bEnableLipLookup);
 }
 }   // namespace ns_init_bEnableLipLookup
@@ -5346,7 +5688,7 @@ void InitINISetting_bEnableLipLookup()
 namespace ns_init_fDialogueHeadPitchExaggeration {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -5361,21 +5703,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fDialogueHeadPitchExaggeration_2;
+extern Setting fDialogueHeadPitchExaggeration;
 void DestroyINISetting_fDialogueHeadPitchExaggeration_Audio();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fDialogueHeadPitchExaggeration:Audio"
 void InitINISetting_fDialogueHeadPitchExaggeration_Audio()
 {
-    INISettingCollection::Register(&fDialogueHeadPitchExaggeration_2, 2.0f);
+    INISettingCollection::Register(&fDialogueHeadPitchExaggeration, 2.0f);
     atexit_atonexit(DestroyINISetting_fDialogueHeadPitchExaggeration_Audio);
 }
 }   // namespace ns_init_fDialogueHeadPitchExaggeration
@@ -5384,7 +5726,7 @@ void InitINISetting_fDialogueHeadPitchExaggeration_Audio()
 namespace ns_init_fDialogueHeadYawExaggeration {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -5399,21 +5741,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fDialogueHeadYawExaggeration_2;
+extern Setting fDialogueHeadYawExaggeration;
 void DestroyINISetting_fDialogueHeadYawExaggeration_Audio();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fDialogueHeadYawExaggeration:Audio"
 void InitINISetting_fDialogueHeadYawExaggeration_Audio()
 {
-    INISettingCollection::Register(&fDialogueHeadYawExaggeration_2, 2.0f);
+    INISettingCollection::Register(&fDialogueHeadYawExaggeration, 2.0f);
     atexit_atonexit(DestroyINISetting_fDialogueHeadYawExaggeration_Audio);
 }
 }   // namespace ns_init_fDialogueHeadYawExaggeration
@@ -5422,7 +5764,7 @@ void InitINISetting_fDialogueHeadYawExaggeration_Audio()
 namespace ns_init_fDialogueLookingExaggeration {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -5437,21 +5779,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fDialogueLookingExaggeration_2;
+extern Setting fDialogueLookingExaggeration;
 void DestroyINISetting_fDialogueLookingExaggeration_Audio();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fDialogueLookingExaggeration:Audio"
 void InitINISetting_fDialogueLookingExaggeration_Audio()
 {
-    INISettingCollection::Register(&fDialogueLookingExaggeration_2, 0.0f);
+    INISettingCollection::Register(&fDialogueLookingExaggeration, 0.0f);
     atexit_atonexit(DestroyINISetting_fDialogueLookingExaggeration_Audio);
 }
 }   // namespace ns_init_fDialogueLookingExaggeration
@@ -5508,12 +5850,12 @@ public:
 };
 
 // The INI setting "bEnableLipLookup".
-extern SettingT<INISettingCollection> bEnableLipLookup_2;
+extern SettingT<INISettingCollection> bEnableLipLookup;
 
 // Exit-time destructor of the INI setting "bEnableLipLookup".  src: STRING "bEnableLipLookup" (the setting's key)
 void DestroyINISetting_bEnableLipLookup()
 {
-    bEnableLipLookup_2.~SettingT();
+    bEnableLipLookup.~SettingT();
 }
 }   // namespace ns_atexit_bEnableLipLookup
 
@@ -5556,12 +5898,12 @@ public:
 };
 
 // The INI setting "fDialogueHeadPitchExaggeration:Audio".
-extern SettingT<INISettingCollection> fDialogueHeadPitchExaggeration_2;
+extern SettingT<INISettingCollection> fDialogueHeadPitchExaggeration;
 
 // Exit-time destructor of the INI setting "fDialogueHeadPitchExaggeration:Audio".  src: STRING "fDialogueHeadPitchExaggeration:Audio" (the setting's key)
 void DestroyINISetting_fDialogueHeadPitchExaggeration_Audio()
 {
-    fDialogueHeadPitchExaggeration_2.~SettingT();
+    fDialogueHeadPitchExaggeration.~SettingT();
 }
 }   // namespace ns_atexit_fDialogueHeadPitchExaggeration
 
@@ -5659,12 +6001,12 @@ public:
 };
 
 // The INI setting "fDialogueHeadYawExaggeration:Audio".
-extern SettingT<INISettingCollection> fDialogueHeadYawExaggeration_2;
+extern SettingT<INISettingCollection> fDialogueHeadYawExaggeration;
 
 // Exit-time destructor of the INI setting "fDialogueHeadYawExaggeration:Audio".  src: STRING "fDialogueHeadYawExaggeration:Audio" (the setting's key)
 void DestroyINISetting_fDialogueHeadYawExaggeration_Audio()
 {
-    fDialogueHeadYawExaggeration_2.~SettingT();
+    fDialogueHeadYawExaggeration.~SettingT();
 }
 }   // namespace ns_atexit_fDialogueHeadYawExaggeration
 
@@ -5707,11 +6049,11 @@ public:
 };
 
 // The INI setting "fDialogueLookingExaggeration:Audio".
-extern SettingT<INISettingCollection> fDialogueLookingExaggeration_2;
+extern SettingT<INISettingCollection> fDialogueLookingExaggeration;
 
 // Exit-time destructor of the INI setting "fDialogueLookingExaggeration:Audio".  src: STRING "fDialogueLookingExaggeration:Audio" (the setting's key)
 void DestroyINISetting_fDialogueLookingExaggeration_Audio()
 {
-    fDialogueLookingExaggeration_2.~SettingT();
+    fDialogueLookingExaggeration.~SettingT();
 }
 }   // namespace ns_atexit_fDialogueLookingExaggeration

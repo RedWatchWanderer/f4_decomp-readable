@@ -65,7 +65,7 @@ extern void *AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddN
 extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(void *self);
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore *self);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
-extern void BSTArray_dtor_NavMeshSearchClosePoint_3(void *self);
+extern void BSTArray_dtor_BSNavmesh_256(void *self);
 
 class BSPathingLockData {
 public:
@@ -88,7 +88,7 @@ struct NavmeshSearchHighLevelSolutionFilter {
   const BSScrapArray<const BSNavmeshInfo *> &rHighLevelSolution;
   struct NavmeshArray {
     char storage[272];
-    ~NavmeshArray() { BSTArray_dtor_NavMeshSearchClosePoint_3(this); }
+    ~NavmeshArray() { BSTArray_dtor_BSNavmesh_256(this); }
   } LockMeshes;
 };
 struct NavmeshSearchLedgeFilter {
@@ -188,10 +188,10 @@ struct PathNode {
   NiPoint3 position;
 };
 extern bool BSPathManagerUtils_QIsTaskletThread();
-extern void AStarSearch_BuildPathStart_NavMeshSearchClosePoint(void *);
+extern void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(void *);
 extern __int64 BSPrecisionTimer_GetTimer();
-extern bool AStarSearch_BuildPathStep_NavMeshSearchClosePoint(void *);
-extern void AStarSearch_GetPathToNode_NavMeshSearchLOS(void *, const PathNode *,
+extern bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(void *);
+extern void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(void *, const PathNode *,
                           PathArray<BSFastNavmeshTriLocation> *,
                           PathArray<BSFastNavmeshEdgeHandle> *);
 class NavMeshSearchMaxCost {
@@ -258,15 +258,15 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
                                         rBadNodes, fMaxDist);
   pFilters = &filters;
   bIsRunningInTasklet = BSPathManagerUtils_QIsTaskletThread();
-  AStarSearch_BuildPathStart_NavMeshSearchClosePoint(this);
+  AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(this);
   do {
     if (!pLastSearchedNode ||
         (timeLimit && BSPrecisionTimer_GetTimer() - startTime > timeLimit))
       goto noPath;
-  } while (!AStarSearch_BuildPathStep_NavMeshSearchClosePoint(this));
+  } while (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(this));
   if (pBestNodeSoFar) {
     if (!pLastSearchedNode)
-      AStarSearch_GetPathToNode_NavMeshSearchLOS(this, pBestNodeSoFar, &nodes, &links);
+      AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(this, pBestNodeSoFar, &nodes, &links);
   } else {
   noPath:
     result = pBestNodeSoFar->position;

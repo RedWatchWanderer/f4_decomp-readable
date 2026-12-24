@@ -189,7 +189,7 @@ public:
 };
 extern float CombatPath_GetNormalizedSpeed(int);
 extern bool CombatUtilities_CheckStraightPathNavmesh(TESObjectREFR *, const NiPoint3 &, NiPoint3 &, float);
-extern CombatBehaviorContextChargingMovement *CombatBehaviorContextChild_GetContext_CombatBehaviorChargingMovement(void *);
+extern CombatBehaviorContextChargingMovement *CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement(void *);
 extern float NiPoint3_ZERO_z;
 extern const float fCombatChargingSprintAwayDistance_uValue_str;
 extern float fCombatChargingSprintGoalRadiusMult_uValue_str;
@@ -242,7 +242,7 @@ void CombatBehaviorSprintAway::Enter() {
       parameters->fNormalizedSpeed = speed;
       currentPath->Begin();
       spAimController.Set(new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, 6, CommandFlag(0)));
-      CombatBehaviorContextChargingMovement *ctx = CombatBehaviorContextChild_GetContext_CombatBehaviorChargingMovement(this);
+      CombatBehaviorContextChargingMovement *ctx = CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement(this);
       ctx->hMoveTarget = GetHandle(sptarget.actor);
       return;
     }

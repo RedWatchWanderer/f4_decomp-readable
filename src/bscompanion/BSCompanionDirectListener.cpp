@@ -8,7 +8,7 @@
 
 // @f4 0x141b0cb80
 namespace ns_BSCompanionDirectListener_dtor {
-uint64_t BSSocket_Disconnect_void(uint64_t);
+uint64_t BSSocket_Disconnect(uint64_t);
 uint64_t BSSocket_Close(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t BSCompanionIListener_dtor(uint64_t);
@@ -18,7 +18,7 @@ extern unsigned char BSCompanionDirectListener_vftable[];
 uint64_t BSCompanionDirectListener_dtor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BSCompanionDirectListener_vftable);
-    BSSocket_Disconnect_void((arg1 + 8));
+    BSSocket_Disconnect((arg1 + 8));
     BSSocket_Close(arg1 + 0x8);
     BSFixedString_dtor(arg1 + 0x18);
     return BSCompanionIListener_dtor(arg1);
@@ -117,13 +117,13 @@ void* BSCompanionIListener_dtor(void*);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
-void* BSSocket_Disconnect_void(void*, int);
+void* BSSocket_Disconnect(void*, int);
 void* BSSocket_Close(void*);
 
 void* BSCompanionDirectListener_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m0 = BSCompanionDirectListener_vftable;
-    BSSocket_Disconnect_void(&apArg1->m8, apArg2);
+    BSSocket_Disconnect(&apArg1->m8, apArg2);
     BSSocket_Close(&apArg1->m8);
     BSFixedString_dtor(&apArg1->m18);
     BSCompanionIListener_dtor(apArg1);

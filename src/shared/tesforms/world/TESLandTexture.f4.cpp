@@ -44,7 +44,7 @@ public:
 class MemoryManager;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern TESFile *TESForm_GetFile(const TESForm *, int);
 extern void TESForm_AddCompileIndex(unsigned &, TESFile *);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -60,8 +60,8 @@ static MemoryManager *GetMemoryManager() {
 }
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 98; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 98; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 // src: PC_PDB_2019 0x1403ab150
 void TESLandTexture::InitItemImpl() {
@@ -158,21 +158,21 @@ namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_ctor {
 class TESLandTexture;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1403ab8e0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1403ab8e0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1403ab8e0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1403ab8e0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1403ab8e0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1403ab8e0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

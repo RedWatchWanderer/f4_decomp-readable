@@ -191,8 +191,8 @@ typedef PNG_CALLBACK(void, *png_free_ptr, (png_structp, png_voidp));
 #  define PNG_BACKGROUND_GAMMA_UNIQUE  3
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -1348,7 +1348,7 @@ png_init_read_transformations(png_structp png_ptr)
                   break;
 
                default:
-                  png_error_2(png_ptr, "invalid background gamma type");
+                  png_error(png_ptr, "invalid background gamma type");
             }
 
             g_sig = png_gamma_significant(g);

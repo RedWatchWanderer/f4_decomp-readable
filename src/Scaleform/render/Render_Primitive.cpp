@@ -11,48 +11,48 @@
 #include <string.h>
 
 // @f4 0x142329510
-namespace ns_Scaleform_HashSet_Add_Scaleform_Render_GradientImage {
+namespace ns_Scaleform_HashSet_Add_Render {
 uint64_t Scaleform_Render_GradientData_GetHashValue(uint64_t, float);
-uint64_t Scaleform_HashSetBase_add_void_Scaleform_Render_GradientImage_u_int64(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t Scaleform_HashSetBase_add_GradientImage(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_HashSet_Add_Scaleform_Render_GradientImage(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_HashSet_Add_Render(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
     const float value3 = *reinterpret_cast<const float*>(value1 + 0x40);
     const uint64_t callResult1 = Scaleform_Render_GradientData_GetHashValue(value2, value3);
-    return Scaleform_HashSetBase_add_void_Scaleform_Render_GradientImage_u_int64(arg1, arg1, arg2, callResult1);
+    return Scaleform_HashSetBase_add_GradientImage(arg1, arg1, arg2, callResult1);
 }
-}   // namespace ns_Scaleform_HashSet_Add_Scaleform_Render_GradientImage
+}   // namespace ns_Scaleform_HashSet_Add_Render
 
 // @f4 0x142329550
-namespace ns_Scaleform_HashSetBase_Add_void_Scaleform_Render_GradientImage {
+namespace ns_Scaleform_HashSetBase_Add_GradientImage {
 uint64_t Scaleform_Render_GradientData_GetHashValue(uint64_t, float);
-uint64_t Scaleform_HashSetBase_add_void_Scaleform_Render_GradientImage_u_int64(uint64_t, uint64_t, uint64_t, uint64_t);
+uint64_t Scaleform_HashSetBase_add_GradientImage(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t Scaleform_HashSetBase_Add_void_Scaleform_Render_GradientImage(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_HashSetBase_Add_GradientImage(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x30);
     const float value3 = *reinterpret_cast<const float*>(value1 + 0x40);
     const uint64_t callResult1 = Scaleform_Render_GradientData_GetHashValue(value2, value3);
-    return Scaleform_HashSetBase_add_void_Scaleform_Render_GradientImage_u_int64(arg1, arg2, arg3, callResult1);
+    return Scaleform_HashSetBase_add_GradientImage(arg1, arg2, arg3, callResult1);
 }
-}   // namespace ns_Scaleform_HashSetBase_Add_void_Scaleform_Render_GradientImage
+}   // namespace ns_Scaleform_HashSetBase_Add_GradientImage
 
 // @f4 0x142329650
-namespace ns_Scaleform_HashSetBase_GetAlt_Scaleform_Render_GradientKey_Scaleform_Render_GradientImage {
+namespace ns_Scaleform_HashSetBase_GetAlt_GradientImage {
 struct Key { void* value; float weight; };
 struct Entry { void* value; void* field08; void* field10; };
 struct Storage { void* field00; uint64_t mask; void* field10; void* field18; Entry entries[1]; };
 struct Table { Storage* storage; };
 uint64_t Scaleform_Render_GradientData_GetHashValue(void*, float);
-int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_Render_GradientKey_u_int64(Table*, Key*, uint64_t);
-bool Scaleform_HashSetBase_GetAlt_Scaleform_Render_GradientKey_Scaleform_Render_GradientImage(Table* table, Key* key, void** value)
+int64_t Scaleform_HashSetBase_findIndexCore_GradientImage(Table*, Key*, uint64_t);
+bool Scaleform_HashSetBase_GetAlt_GradientImage(Table* table, Key* key, void** value)
 {
     if (table->storage) {
         uint64_t hash = Scaleform_Render_GradientData_GetHashValue(key->value, key->weight);
-        int64_t index = Scaleform_HashSetBase_findIndexCore_Scaleform_Render_GradientKey_u_int64(table, key, table->storage->mask & hash);
+        int64_t index = Scaleform_HashSetBase_findIndexCore_GradientImage(table, key, table->storage->mask & hash);
         if (index >= 0) {
             if (value)
                 *value = table->storage->entries[index].value;
@@ -61,11 +61,11 @@ bool Scaleform_HashSetBase_GetAlt_Scaleform_Render_GradientKey_Scaleform_Render_
     }
     return false;
 }
-}   // namespace ns_Scaleform_HashSetBase_GetAlt_Scaleform_Render_GradientKey_Scaleform_Render_GradientImage
+}   // namespace ns_Scaleform_HashSetBase_GetAlt_GradientImage
 
 // @f4 0x1423296d0
-namespace ns_Scaleform_HashSetBase_GetAlt_Render_Primitive {
-struct Scaleform_HashSetBase_GetAlt_Render_Primitive_Key {
+namespace ns_Scaleform_HashSetBase_GetAlt_PrimitiveFill {
+struct Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key {
     uint32_t first;
     uint32_t second;
     uint8_t lowByte;
@@ -82,31 +82,31 @@ struct Scaleform_HashSetBase_GetAlt_Render_Primitive_Key {
     }
 };
 
-struct Scaleform_HashSetBase_GetAlt_Render_Primitive_Entry {
+struct Scaleform_HashSetBase_GetAlt_PrimitiveFill_Entry {
     char unknown0[0x10];
     void* value;
 };
 
-struct Scaleform_HashSetBase_GetAlt_Render_Primitive_TableData {
+struct Scaleform_HashSetBase_GetAlt_PrimitiveFill_TableData {
     char unknown0[8];
     uint64_t sizeMask;
-    Scaleform_HashSetBase_GetAlt_Render_Primitive_Entry entries[1];
+    Scaleform_HashSetBase_GetAlt_PrimitiveFill_Entry entries[1];
 };
 
-struct Scaleform_HashSetBase_GetAlt_Render_Primitive_Set {
-    Scaleform_HashSetBase_GetAlt_Render_Primitive_TableData* table;
+struct Scaleform_HashSetBase_GetAlt_PrimitiveFill_Set {
+    Scaleform_HashSetBase_GetAlt_PrimitiveFill_TableData* table;
 
-    int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_Render_PrimitiveFillData_u_int64(const Scaleform_HashSetBase_GetAlt_Render_Primitive_Key& key, uint64_t hash);
-    bool Scaleform_HashSetBase_GetAlt_Render_Primitive(const Scaleform_HashSetBase_GetAlt_Render_Primitive_Key& key, void** out);
+    int64_t Scaleform_HashSetBase_findIndexCore_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, uint64_t hash);
+    bool Scaleform_HashSetBase_GetAlt_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, void** out);
 };
 
 // Looks the key up in the hash table and stores the entry's value in the output when it is present.
-bool Scaleform_HashSetBase_GetAlt_Render_Primitive_Set::Scaleform_HashSetBase_GetAlt_Render_Primitive(const Scaleform_HashSetBase_GetAlt_Render_Primitive_Key& key, void** out)
+bool Scaleform_HashSetBase_GetAlt_PrimitiveFill_Set::Scaleform_HashSetBase_GetAlt_PrimitiveFill(const Scaleform_HashSetBase_GetAlt_PrimitiveFill_Key& key, void** out)
 {
     if (table) {
         uint64_t hash = key.Hash();
         hash &= table->sizeMask;
-        int64_t index = Scaleform_HashSetBase_findIndexCore_Scaleform_Render_PrimitiveFillData_u_int64(key, hash);
+        int64_t index = Scaleform_HashSetBase_findIndexCore_PrimitiveFill(key, hash);
         if (index >= 0) {
             if (out) {
                 *out = table->entries[index].value;
@@ -116,10 +116,10 @@ bool Scaleform_HashSetBase_GetAlt_Render_Primitive_Set::Scaleform_HashSetBase_Ge
     }
     return false;
 }
-}   // namespace ns_Scaleform_HashSetBase_GetAlt_Render_Primitive
+}   // namespace ns_Scaleform_HashSetBase_GetAlt_PrimitiveFill
 
 // @f4 0x142329780
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage {
+namespace ns_Scaleform_HashSetBase_RemoveAlt_GradientImage {
 struct Key
 {
 	char pad00[0x30];
@@ -144,14 +144,14 @@ struct Table
 
 struct Map
 {
-	void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage(Key** key);
+	void Scaleform_HashSetBase_RemoveAlt_GradientImage(Key** key);
 
 	Table* table;
 };
 
 uint64_t Scaleform_Render_GradientData_GetHashValue(void* source, float scale) throw();
 
-void Map::Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage(Key** key)
+void Map::Scaleform_HashSetBase_RemoveAlt_GradientImage(Key** key)
 {
 	if (table)
 	{
@@ -200,10 +200,10 @@ void Map::Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage(Key** k
 		}
 	}
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage
+}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_GradientImage
 
 // @f4 0x142329870
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_PrimitiveFill {
+namespace ns_Scaleform_HashSetBase_RemoveAlt_PrimitiveFill {
 // src: PC_PDB_2019 0x142329870 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
 namespace Scaleform
@@ -379,11 +379,11 @@ namespace Scaleform
         pTable->EntryCount--;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_PrimitiveFill
+}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_PrimitiveFill
 
 // @f4 0x142329980
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Render_GradientImage_u_int64 {
-extern void Scaleform_HashSetBase_setRawCapacity_Render_Primitive(void* self, void* pmemAddr, size_t newSize);
+namespace ns_Scaleform_HashSetBase_add_GradientImage {
+extern void Scaleform_HashSetBase_setRawCapacity_GradientImage(void* self, void* pmemAddr, size_t newSize);
 
 namespace Scaleform {
 
@@ -410,9 +410,9 @@ struct HashSetBase {
 // src: PC_PDB_2019 0x142329980
 void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
     if (pTable == 0) {
-        Scaleform_HashSetBase_setRawCapacity_Render_Primitive(this, pmemAddr, 8);
+        Scaleform_HashSetBase_setRawCapacity_GradientImage(this, pmemAddr, 8);
     } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
-        Scaleform_HashSetBase_setRawCapacity_Render_Primitive(this, pmemAddr, (pTable->SizeMask + 1) * 2);
+        Scaleform_HashSetBase_setRawCapacity_GradientImage(this, pmemAddr, (pTable->SizeMask + 1) * 2);
     }
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
@@ -446,11 +446,11 @@ void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
 }
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Render_GradientImage_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_GradientImage
 
 // @f4 0x142329ad0
-namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Render_PrimitiveFill_u_int64 {
-extern void Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2(void* self, void* pmemAddr, size_t newSize);
+namespace ns_Scaleform_HashSetBase_add_PrimitiveFill {
+extern void Scaleform_HashSetBase_setRawCapacity_PrimitiveFill(void* self, void* pmemAddr, size_t newSize);
 
 namespace Scaleform {
 
@@ -477,9 +477,9 @@ struct HashSetBase {
 // src: PC_PDB_2019 0x142329ad0
 void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
     if (pTable == 0) {
-        Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2(this, pmemAddr, 8);
+        Scaleform_HashSetBase_setRawCapacity_PrimitiveFill(this, pmemAddr, 8);
     } else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4) {
-        Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2(this, pmemAddr, (pTable->SizeMask + 1) * 2);
+        Scaleform_HashSetBase_setRawCapacity_PrimitiveFill(this, pmemAddr, (pTable->SizeMask + 1) * 2);
     }
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
@@ -513,10 +513,10 @@ void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
 }
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_HashSetBase_add_void_Scaleform_Render_PrimitiveFill_u_int64
+}   // namespace ns_Scaleform_HashSetBase_add_PrimitiveFill
 
 // @f4 0x142329c20
-namespace ns_Scaleform_HashSetBase_findIndexAlt_Scaleform_Render_GradientKey {
+namespace ns_Scaleform_HashSetBase_findIndexAlt_GradientImage {
 // A lookup key: an object to identify and a float value.  src: reasoned name
 struct LookupKey {
     void* object;   // +0x00
@@ -524,22 +524,22 @@ struct LookupKey {
 };
 
 uint64_t Scaleform_Render_GradientData_GetHashValue(void* object, float value);
-int64_t Scaleform_HashSetBase_findIndexCore_Scaleform_Render_GradientKey_u_int64(void** table, LookupKey* key, uint64_t filter);
+int64_t Scaleform_HashSetBase_findIndexCore_GradientImage(void** table, LookupKey* key, uint64_t filter);
 
 // Looks a key up in the table's hash chain.  src: reasoned name
-int64_t Scaleform_HashSetBase_findIndexAlt_Scaleform_Render_GradientKey(void** table, LookupKey* key)
+int64_t Scaleform_HashSetBase_findIndexAlt_GradientImage(void** table, LookupKey* key)
 {
     if (*table == NULL)
         return -1;
 
     uint64_t hash = Scaleform_Render_GradientData_GetHashValue(key->object, key->value);
     uint64_t filter = ((uint64_t*)*table)[1];
-    return Scaleform_HashSetBase_findIndexCore_Scaleform_Render_GradientKey_u_int64(table, key, filter & hash);
+    return Scaleform_HashSetBase_findIndexCore_GradientImage(table, key, filter & hash);
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_Scaleform_Render_GradientKey
+}   // namespace ns_Scaleform_HashSetBase_findIndexAlt_GradientImage
 
 // @f4 0x142329ce0
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_Render_GradientKey_u_int64 {
+namespace ns_Scaleform_HashSetBase_findIndexCore_GradientImage {
 // src: PC_PDB_2019 0x142329ce0 (function name, parameter names)
 // src: PDB 1.10.155 (class, struct and member names, template arguments and layouts of the stand-in types; the gaps are named by offset)
 namespace Scaleform
@@ -655,10 +655,10 @@ namespace Scaleform
         return -1;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_Render_GradientKey_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_GradientImage
 
 // @f4 0x142329da0
-namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_Render_PrimitiveFillData_u_int64 {
+namespace ns_Scaleform_HashSetBase_findIndexCore_PrimitiveFill {
 // Scaleform::HashSetBase<PrimitiveFill*, ...>::findIndexCore<PrimitiveFillData>
 // Original source: Scaleform/Render/Render_Primitive.cpp (template in Kernel/SF_Hash.h).
 
@@ -807,10 +807,10 @@ SPInt HashSetBase<C, HashF, AltHashF, Allocator, Entry>::findIndexCore(const K& 
 typedef HashSetBase<Render::PrimitiveFill*, Render::PrimitiveFill::PtrHashFunctor> PrimitiveFillSet;
 template SPInt PrimitiveFillSet::findIndexCore<Render::PrimitiveFillData>(const Render::PrimitiveFillData& key, UPInt hashValue) const;
 } // namespace Scaleform
-}   // namespace ns_Scaleform_HashSetBase_findIndexCore_Scaleform_Render_PrimitiveFillData_u_int64
+}   // namespace ns_Scaleform_HashSetBase_findIndexCore_PrimitiveFill
 
 // @f4 0x14232a180
-namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Ptr_Scaleform_Render_Mesh {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -818,21 +818,21 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Ptr_Scaleform_Render_Mesh(const ObjectPtr& other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive(const ObjectPtr& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Ptr_Scaleform_Render_Mesh(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive(const ObjectPtr& other)
 {
     if (other.object)
         Scaleform_RefCountImpl_AddRef(other.object);
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Ptr_Scaleform_Render_Mesh
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive
 
 // @f4 0x14232a1c0
-namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Render_Mesh {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -840,18 +840,18 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Render_Mesh(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive_2(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Render_Mesh(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive_2(Object* other)
 {
     if (other)
         Scaleform_RefCountImpl_AddRef(other);
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Scaleform_Render_Mesh
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_ctor_Render_Primitive_2
 
 // @f4 0x14232a210
 namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_ctor {
@@ -878,8 +878,8 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_MeshProvider_ctor(ObjectSlot* slot, O
 // @f4 0x14232a330
 namespace ns_Scaleform_Render_CacheablePrimitive_ctor {
 extern const unsigned char Scaleform_RefCountImplCore_vftable[];
-extern const unsigned char Scaleform_Render_CacheablePrimitive_vftable[];
-extern const unsigned char Scaleform_Render_CacheablePrimitive_vftable_2[];
+extern const unsigned char Scaleform_Render_CacheablePrimitive_vftable_RefCountBase[];
+extern const unsigned char Scaleform_Render_CacheablePrimitive_vftable_RenderQueueItem[];
 
 namespace Scaleform {
 
@@ -940,8 +940,8 @@ Scaleform::Render::CacheablePrimitive::CacheablePrimitive(bool masksPresent)
     RefCountImplCore* core = (RefCountImplCore*)this;
     core->vftable = (void**)Scaleform_RefCountImplCore_vftable;
     core->RefCount = 1;
-    core->vftable = (void**)Scaleform_Render_CacheablePrimitive_vftable;
-    ((RenderQueueItem::Interface*)this)->vftable = (void**)Scaleform_Render_CacheablePrimitive_vftable_2;
+    core->vftable = (void**)Scaleform_Render_CacheablePrimitive_vftable_RefCountBase;
+    ((RenderQueueItem::Interface*)this)->vftable = (void**)Scaleform_Render_CacheablePrimitive_vftable_RenderQueueItem;
 
     Ptr_32a330<RenderTarget>* pres = CacheResults;
     pres[0].pObject = nullptr;
@@ -985,8 +985,8 @@ public:
 };
 }}
 
-extern const void* const Scaleform_Render_ComplexMesh_vftable;
-extern const void* const Scaleform_Render_ComplexMesh_vftable_2;
+extern const void* const Scaleform_Render_ComplexMesh_vftable_RefCountBase;
+extern const void* const Scaleform_Render_ComplexMesh_vftable_MeshStagingNode;
 
 struct Matrix2x4f {
     float M[2][4];
@@ -1031,8 +1031,8 @@ Scaleform::Render::ComplexMesh_32a3d0::ComplexMesh_32a3d0(
     : MeshBase(renderer, meshProvider, viewMatrix, morphRatio, layer, meshGenFlags)
 {
     ComplexMeshLayout* self = (ComplexMeshLayout*)this;
-    self->vtable = &Scaleform_Render_ComplexMesh_vftable;
-    self->unk10 = &Scaleform_Render_ComplexMesh_vftable_2;
+    self->vtable = &Scaleform_Render_ComplexMesh_vftable_RefCountBase;
+    self->unk10 = &Scaleform_Render_ComplexMesh_vftable_MeshStagingNode;
     (&self->unkA0)[0] = 0;
     self->unkA8 = 0;
     self->unkB0 = fillManager;
@@ -1052,7 +1052,7 @@ Scaleform::Render::ComplexMesh_32a3d0::ComplexMesh_32a3d0(
 }   // namespace ns_Scaleform_Render_ComplexMesh_ctor
 
 // @f4 0x14232a4f0
-namespace ns_Scaleform_Render_FillData_ctor_Scaleform_Render_GradientData {
+namespace ns_Scaleform_Render_FillData_ctor_GradientData {
 namespace Scaleform { namespace Render {
 
 class GradientData;
@@ -1097,10 +1097,10 @@ FillData::FillData(GradientData* p)
 }
 
 }}
-}   // namespace ns_Scaleform_Render_FillData_ctor_Scaleform_Render_GradientData
+}   // namespace ns_Scaleform_Render_FillData_ctor_GradientData
 
 // @f4 0x14232a520
-namespace ns_Scaleform_Render_FillData_ctor_Scaleform_Render_Image_Scaleform_Render_ImageFillMode {
+namespace ns_Scaleform_Render_FillData_ctor_Image {
 struct Object;
 struct Arg2;
 
@@ -1122,7 +1122,7 @@ struct Arg2
 
 extern char Scaleform_Render_VertexXY16iCF32_Format[];
 
-Object* Scaleform_Render_FillData_ctor_Scaleform_Render_Image_Scaleform_Render_ImageFillMode(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
+Object* Scaleform_Render_FillData_ctor_Image(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
 	apThis->u0 = 4;
 	apThis->u8 = auiArg1;
@@ -1131,10 +1131,10 @@ Object* Scaleform_Render_FillData_ctor_Scaleform_Render_Image_Scaleform_Render_I
 	apThis->p18 = Scaleform_Render_VertexXY16iCF32_Format;
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_FillData_ctor_Scaleform_Render_Image_Scaleform_Render_ImageFillMode
+}   // namespace ns_Scaleform_Render_FillData_ctor_Image
 
 // @f4 0x14232a550
-namespace ns_Scaleform_Render_FillData_ctor_Scaleform_Render_FillType {
+namespace ns_Scaleform_Render_FillData_ctor_FillType {
 extern uint8_t Scaleform_Render_VertexXY16iCF32_Format;
 extern uint8_t Scaleform_Render_VertexXY16i_Format;
 
@@ -1149,7 +1149,7 @@ struct Object {
     void* table;
 };
 
-Object* Scaleform_Render_FillData_ctor_Scaleform_Render_FillType(Object* self, uint32_t mode)
+Object* Scaleform_Render_FillData_ctor_FillType(Object* self, uint32_t mode)
 {
     self->mode = mode;
     self->unk08 = 0;
@@ -1164,11 +1164,11 @@ Object* Scaleform_Render_FillData_ctor_Scaleform_Render_FillType(Object* self, u
 
     return self;
 }
-}   // namespace ns_Scaleform_Render_FillData_ctor_Scaleform_Render_FillType
+}   // namespace ns_Scaleform_Render_FillData_ctor_FillType
 
 // @f4 0x14232a590
-namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Scaleform_Render_ComplexMesh_FillRecord {
-int64_t * Scaleform_Render_ComplexMesh_FillRecord_ctor_Scaleform_Render_ComplexMesh_FillRecord(int64_t *argument1,int64_t *argument2)
+namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive {
+int64_t * Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive(int64_t *argument1,int64_t *argument2)
 
 {
 
@@ -1203,20 +1203,20 @@ int64_t * Scaleform_Render_ComplexMesh_FillRecord_ctor_Scaleform_Render_ComplexM
   return argument1;
 
 }
-}   // namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Scaleform_Render_ComplexMesh_FillRecord
+}   // namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive
 
 // @f4 0x14232a5e0
-namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_void {
+namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive_2 {
 struct Pointer {
     void* ptr;
 };
 
-Pointer* Scaleform_Render_ComplexMesh_FillRecord_ctor_void(Pointer* ptr)
+Pointer* Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive_2(Pointer* ptr)
 {
     ptr->ptr = nullptr;
     return ptr;
 }
-}   // namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_void
+}   // namespace ns_Scaleform_Render_ComplexMesh_FillRecord_ctor_Render_Primitive_2
 
 // @f4 0x14232a5f0
 namespace ns_Scaleform_Render_GradientKey_ctor {
@@ -1237,10 +1237,10 @@ Object* Scaleform_Render_GradientKey_ctor(Object* apThis, unsigned __int64 auiAr
 }   // namespace ns_Scaleform_Render_GradientKey_ctor
 
 // @f4 0x14232a600
-namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Scaleform_Render_MatrixPoolImpl_HMatrix {
+namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive {
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-uint64_t Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Scaleform_Render_MatrixPoolImpl_HMatrix(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     *reinterpret_cast<uint64_t*>(arg1) = value1;
@@ -1251,17 +1251,17 @@ uint64_t Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Scaleform_Render_MatrixPoo
     *reinterpret_cast<uint32_t*>(value3 + 0x8) = (*reinterpret_cast<const uint32_t*>(value3 + 0x8) + 1);
     return arg1;
 }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Scaleform_Render_MatrixPoolImpl_HMatrix
+}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive
 
 // @f4 0x14232a620
-namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_void {
+namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive_2 {
 struct Obj {
     void* m_value;
 };
 
 extern "C" char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
-Obj* Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_void(Obj* self) { self->m_value = &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle; return self; }
-}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_void
+Obj* Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive_2(Obj* self) { self->m_value = &Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle; return self; }
+}   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_ctor_Render_Primitive_2
 
 // @f4 0x14232a630
 namespace ns_Scaleform_Render_RenderQueueItem_Interface_ctor {
@@ -1277,8 +1277,8 @@ Obj* Scaleform_Render_RenderQueueItem_Interface_ctor(Obj* self) { self->m_value 
 namespace ns_Scaleform_Render_Mesh_ctor {
 // src: PC_PDB_2019 0x14232a640
 
-extern const void* const Scaleform_Render_Mesh_vftable[];
-extern const void* const Scaleform_Render_Mesh_vftable_2[];
+extern const void* const Scaleform_Render_Mesh_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_Mesh_vftable_MeshStagingNode[];
 
 namespace Scaleform {
 namespace Render {
@@ -1341,8 +1341,8 @@ Mesh::Mesh(Renderer2DImpl* prenderer, MeshProvider* provider,
            unsigned layer, unsigned meshGenFlags)
     : MeshBase(prenderer, provider, viewMatrix, morphRatio, layer, meshGenFlags)
 {
-    objectDispatch = Scaleform_Render_Mesh_vftable;
-    renderDispatch = Scaleform_Render_Mesh_vftable_2;
+    objectDispatch = Scaleform_Render_Mesh_vftable_RefCountBase;
+    renderDispatch = Scaleform_Render_Mesh_vftable_MeshStagingNode;
     cacheItems.pData = 0;
     vertexMatrix.SetIdentity();
     largeMesh = false;
@@ -1355,8 +1355,8 @@ Mesh::Mesh(Renderer2DImpl* prenderer, MeshProvider* provider,
 // @f4 0x14232a6d0
 namespace ns_Scaleform_Render_MeshBase_ctor {
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
-extern unsigned char Scaleform_Render_MeshBase_vftable[];
-extern unsigned char Scaleform_Render_MeshBase_vftable_2[];
+extern unsigned char Scaleform_Render_MeshBase_vftable_RefCountBase[];
+extern unsigned char Scaleform_Render_MeshBase_vftable_MeshStagingNode[];
 
 struct PrimitiveHead
 {
@@ -1384,9 +1384,9 @@ __int64 Scaleform_Render_MeshBase_ctor(__int64 a0, __int64 a1, __int64 a2, __int
     *(__int64*)((char*)(a0) + 0x38) = zero;
     *(__int64*)((char*)(a0) + 0x40) = zero;
     *(int*)((char*)(a0) + 0x48) = (int)zero;
-    ((PrimitiveHead*)a0)->vptr = (void*)Scaleform_Render_MeshBase_vftable;
+    ((PrimitiveHead*)a0)->vptr = (void*)Scaleform_Render_MeshBase_vftable_RefCountBase;
     (&*(void**)((char*)(a0) + 0x50))[0] = (void*)a1;
-    (&*(void**)((char*)(a0) + 0x10))[0] = (void*)Scaleform_Render_MeshBase_vftable_2;
+    (&*(void**)((char*)(a0) + 0x10))[0] = (void*)Scaleform_Render_MeshBase_vftable_MeshStagingNode;
     if (a2 != 0) {
         ((void (*)(__int64))(*(void***)a2)[1])(a2);
     }
@@ -1478,8 +1478,8 @@ HandleAndObject::HandleAndObject(const HandleAndObject& other) : handle(other.ha
 // @f4 0x14232a860
 namespace ns_Scaleform_Render_Primitive_ctor {
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
-extern unsigned char Scaleform_Render_Primitive_vftable[];
-extern unsigned char Scaleform_Render_Primitive_vftable_2[];
+extern unsigned char Scaleform_Render_Primitive_vftable_RefCountBase[];
+extern unsigned char Scaleform_Render_Primitive_vftable_RenderQueueItem[];
 extern unsigned char Primitive_CreateCount[];
 extern unsigned char Primitive_Total[];
 
@@ -1506,10 +1506,10 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 a0, __int64 a1, __int64 a2)
     v1001 = (__int64)((__int64)Scaleform_RefCountImplCore_vftable);
     ((PrimitiveHead*)a0)->vptr = (void*)Scaleform_RefCountImplCore_vftable;
     *(__int64*)((char*)((__int64)(a0)) + 24) = (__int64)((__int64)(a1));
-    v1002 = (__int64)((__int64)Scaleform_Render_Primitive_vftable);
+    v1002 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_RefCountBase);
     ((PrimitiveHead*)a0)->refCount = 1;
-    ((PrimitiveHead*)a0)->vptr = (void*)Scaleform_Render_Primitive_vftable;
-    v1003 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_2);
+    ((PrimitiveHead*)a0)->vptr = (void*)Scaleform_Render_Primitive_vftable_RefCountBase;
+    v1003 = (__int64)((__int64)Scaleform_Render_Primitive_vftable_RenderQueueItem);
     *(__int64*)((char*)((__int64)(a0)) + 16) = (__int64)(v1003);
     if ((__int64)(a2) != (__int64)0) {
         *(int*)((char*)((__int64)(a2)) + 8) += (int)1;
@@ -1542,8 +1542,8 @@ __int64 Scaleform_Render_Primitive_ctor(__int64 a0, __int64 a1, __int64 a2)
 }   // namespace ns_Scaleform_Render_Primitive_ctor
 
 // @f4 0x14232a8f0
-namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive {
-uint32_t * Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive(uint32_t *argument1,uint32_t argument2,uint64_t argument3)
+namespace ns_Scaleform_Render_PrimitiveFillData_ctor_PrimitiveFillType_VertexFormat {
+uint32_t * Scaleform_Render_PrimitiveFillData_ctor_PrimitiveFillType_VertexFormat(uint32_t *argument1,uint32_t argument2,uint64_t argument3)
 
 {
 
@@ -1562,10 +1562,10 @@ uint32_t * Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive(uint32_t *ar
   return argument1;
 
 }
-}   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive
+}   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_PrimitiveFillType_VertexFormat
 
 // @f4 0x14232a910
-namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2 {
+namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Texture {
 struct RefObj;
 void Scaleform_RefCountImpl_AddRef(RefObj* p);   // add ref
 void Scaleform_RefCountImpl_Release(RefObj* p);   // release
@@ -1599,9 +1599,9 @@ struct Header
     int32_t zero;
 };
 
-struct Record_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2
+struct Record_Scaleform_Render_PrimitiveFillData_ctor_Texture
 {
-    Record_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2(int32_t id, uint64_t extra, RefObj* a,
+    Record_Scaleform_Render_PrimitiveFillData_ctor_Texture(int32_t id, uint64_t extra, RefObj* a,
                          const uint8_t& firstSrc, RefObj* b, const uint8_t& secondSrc);
     Header header;
     Flags flags;
@@ -1610,7 +1610,7 @@ struct Record_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2
     uint64_t extra;
 };
 
-Record_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2::Record_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2(int32_t id, uint64_t extra, RefObj* a,
+Record_Scaleform_Render_PrimitiveFillData_ctor_Texture::Record_Scaleform_Render_PrimitiveFillData_ctor_Texture(int32_t id, uint64_t extra, RefObj* a,
                                            const uint8_t& firstSrc, RefObj* b, const uint8_t& secondSrc)
 : header(id), extra(extra)
 {
@@ -1619,10 +1619,10 @@ Record_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2::Record_Scalef
     refA = a;
     refB = b;
 }
-}   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_Primitive_2
+}   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Texture
 
 // @f4 0x14232aa10
-namespace ns_Scaleform_ArrayBase_dtor_Render_Primitive {
+namespace ns_Scaleform_ArrayBase_dtor_Image {
 struct GMemoryHeap {
     virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
     virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
@@ -1637,7 +1637,7 @@ struct GArray {
     uint64_t m_size;
 };
 
-void Scaleform_ArrayBase_dtor_Render_Primitive(GArray* self) {
+void Scaleform_ArrayBase_dtor_Image(GArray* self) {
     uint64_t n = self->m_size;
     GArray::Item** p = &self->m_data[n - 1];
     while (n) {
@@ -1649,10 +1649,10 @@ void Scaleform_ArrayBase_dtor_Render_Primitive(GArray* self) {
     }
     Scaleform_Memory_pGlobalHeap->Free(self->m_data);
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_Render_Primitive
+}   // namespace ns_Scaleform_ArrayBase_dtor_Image
 
 // @f4 0x14232aac0
-namespace ns_Scaleform_ArrayData_dtor_Render_Primitive {
+namespace ns_Scaleform_ArrayData_dtor_Image {
 // Element: third slot (+0x10) invoked per element.
 class Elem114 {
 public:
@@ -1686,10 +1686,10 @@ public:
     Elem114** f00;          // +0x00 element array
     uint64_t f08;           // +0x08 count
 
-    void Scaleform_ArrayData_dtor_Render_Primitive();
+    void Scaleform_ArrayData_dtor_Image();
 };
 
-void Cls::Scaleform_ArrayData_dtor_Render_Primitive()
+void Cls::Scaleform_ArrayData_dtor_Image()
 {
     uint64_t n = f08;
     Elem114** p = f00 + n - 1;
@@ -1701,10 +1701,10 @@ void Cls::Scaleform_ArrayData_dtor_Render_Primitive()
     }
     Scaleform_Memory_pGlobalHeap->Slot12(f00);
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_Render_Primitive
+}   // namespace ns_Scaleform_ArrayData_dtor_Image
 
 // @f4 0x14232ab30
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive {
+namespace ns_Scaleform_ArrayDataBase_dtor_ComplexMesh {
 // src: PC_PDB_2019 0x14232ab30
 // Scaleform::ArrayDataBase<ComplexMesh::FillRecord,AllocatorLH<...,2>,ArrayDefaultPolicy>::~ArrayDataBase
 
@@ -1714,9 +1714,9 @@ public:
     void Scaleform_RefCountNTSImpl_Release() const throw();     // Release
 };
 
-struct FillRecord_14232ab30
+struct LocalFillRecord
 {
-    ~FillRecord_14232ab30() throw()
+    ~LocalFillRecord() throw()
     {
         if (texture)
             texture->Scaleform_RefCountNTSImpl_Release();
@@ -1739,17 +1739,17 @@ extern Heap* Scaleform_Memory_pGlobalHeap;
 
 struct ArrayData
 {
-    FillRecord_14232ab30* data;     // 0x00
+    LocalFillRecord* data;     // 0x00
     uint64_t size;                  // 0x08
 
     ~ArrayData() throw();
 };
 
-inline void DestructArray(FillRecord_14232ab30* elements, uint64_t count)
+inline void DestructArray(LocalFillRecord* elements, uint64_t count)
 {
     elements += count - 1;
     for (uint64_t i = 0; i < count; ++i, --elements)
-        elements->~FillRecord_14232ab30();
+        elements->~LocalFillRecord();
 }
 
 ArrayData::~ArrayData() throw()
@@ -1757,10 +1757,10 @@ ArrayData::~ArrayData() throw()
     DestructArray(data, size);
     Scaleform_Memory_pGlobalHeap->Free(data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_ComplexMesh
 
 // @f4 0x14232aba0
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive_2 {
+namespace ns_Scaleform_ArrayDataBase_dtor_Primitive {
 struct Allocator;
 
 struct Sentinel {
@@ -1799,7 +1799,7 @@ extern Allocator* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* ptr);
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void* ptr);
 
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_2(Holder* holder)
+void Scaleform_ArrayDataBase_dtor_Primitive(Holder* holder)
 {
     uint64_t count = holder->count;
     Element* element = holder->data + count - 1;
@@ -1815,10 +1815,10 @@ void Scaleform_ArrayDataBase_dtor_Render_Primitive_2(Holder* holder)
 
     (*reinterpret_cast<Manager**>(&Scaleform_Memory_pGlobalHeap))->unk60(holder->data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive_2
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_Primitive
 
 // @f4 0x14232ac50
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive_3 {
+namespace ns_Scaleform_ArrayDataBase_dtor_Image {
 struct GMemoryHeap {
     virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
     virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
@@ -1833,7 +1833,7 @@ struct GArray {
     uint64_t m_size;
 };
 
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_3(GArray* self) {
+void Scaleform_ArrayDataBase_dtor_Image(GArray* self) {
     uint64_t n = self->m_size;
     GArray::Item** p = &self->m_data[n - 1];
     while (n) {
@@ -1845,11 +1845,11 @@ void Scaleform_ArrayDataBase_dtor_Render_Primitive_3(GArray* self) {
     }
     Scaleform_Memory_pGlobalHeap->Free(self->m_data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive_3
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_Image
 
 // @f4 0x14232acb0
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive_4 {
-// Scaleform_ArrayDataBase_dtor_Render_Primitive_4: releases every live element of a pointer array, then returns the
+namespace ns_Scaleform_ArrayDataBase_dtor_MatrixPoolImpl {
+// Scaleform_ArrayDataBase_dtor_MatrixPoolImpl: releases every live element of a pointer array, then returns the
 // array's backing block to the global allocator through a virtual deallocate.
 
 // An element is a reference-counted polymorphic object; slot 0 of its vtable is
@@ -1887,7 +1887,7 @@ struct PointerArray {
     uint64_t count;        // +0x08
 };
 
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_4(PointerArray* array)
+void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(PointerArray* array)
 {
     uint64_t count = array->count;
     ArrayElement** data = array->data;
@@ -1906,10 +1906,10 @@ void Scaleform_ArrayDataBase_dtor_Render_Primitive_4(PointerArray* array)
 
     Scaleform_Memory_pGlobalHeap->deallocate(array->data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_Primitive_4
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_MatrixPoolImpl
 
 // @f4 0x14232ad60
-namespace ns_Scaleform_ArrayLH_dtor_Render_Primitive {
+namespace ns_Scaleform_ArrayLH_dtor_Image {
 struct GMemoryHeap {
     virtual void fn00(); virtual void fn08(); virtual void fn10(); virtual void fn18();
     virtual void fn20(); virtual void fn28(); virtual void fn30(); virtual void fn38();
@@ -1924,7 +1924,7 @@ struct GArray {
     uint64_t m_size;
 };
 
-void Scaleform_ArrayLH_dtor_Render_Primitive(GArray* self) {
+void Scaleform_ArrayLH_dtor_Image(GArray* self) {
     uint64_t n = self->m_size;
     GArray::Item** p = &self->m_data[n - 1];
     while (n) {
@@ -1936,7 +1936,7 @@ void Scaleform_ArrayLH_dtor_Render_Primitive(GArray* self) {
     }
     Scaleform_Memory_pGlobalHeap->Free(self->m_data);
 }
-}   // namespace ns_Scaleform_ArrayLH_dtor_Render_Primitive
+}   // namespace ns_Scaleform_ArrayLH_dtor_Image
 
 // @f4 0x14232ae90
 namespace ns_Scaleform_Render_CacheablePrimitive_dtor {
@@ -2021,15 +2021,15 @@ struct ResourceOwner
     StringArray names;
 };
 
-extern const void* Scaleform_Render_CacheablePrimitive_vftable;
-extern const void* Scaleform_Render_CacheablePrimitive_vftable_2;
+extern const void* Scaleform_Render_CacheablePrimitive_vftable_RefCountBase;
+extern const void* Scaleform_Render_CacheablePrimitive_vftable_RenderQueueItem;
 extern const void* Scaleform_Render_RenderQueueItem_Interface_vftable;
 void Scaleform_RefCountImplCore_dtor(ResourceOwner* owner);
 
 void Scaleform_Render_CacheablePrimitive_dtor(ResourceOwner* owner)
 {
-    owner->vtable = &Scaleform_Render_CacheablePrimitive_vftable;
-    owner->providerVtable = &Scaleform_Render_CacheablePrimitive_vftable_2;
+    owner->vtable = &Scaleform_Render_CacheablePrimitive_vftable_RefCountBase;
+    owner->providerVtable = &Scaleform_Render_CacheablePrimitive_vftable_RenderQueueItem;
 
     ResourceReference* resource = owner->resources;
     size_t remaining = 2;
@@ -2137,18 +2137,18 @@ struct Object7
 
 extern Object6* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_MeshStagingNode_vftable[];
-extern unsigned char Scaleform_Render_ComplexMesh_vftable[];
-extern unsigned char Scaleform_Render_ComplexMesh_vftable_2[];
+extern unsigned char Scaleform_Render_ComplexMesh_vftable_RefCountBase[];
+extern unsigned char Scaleform_Render_ComplexMesh_vftable_MeshStagingNode[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void* Scaleform_RefCountImpl_Release(void*);
-void* Scaleform_ArrayDataBase_dtor_Render_Primitive(void*);
+void* Scaleform_ArrayDataBase_dtor_ComplexMesh(void*);
 void* Scaleform_Render_MeshCacheItem_NotifyMeshRelease(void*, void*);
 
 // src: PC_PDB_2019 0x14232af80
 ComplexMesh::~ComplexMesh()
 {
-    this->m0 = Scaleform_Render_ComplexMesh_vftable;
-    this->m10 = Scaleform_Render_ComplexMesh_vftable_2;
+    this->m0 = Scaleform_Render_ComplexMesh_vftable_RefCountBase;
+    this->m10 = Scaleform_Render_ComplexMesh_vftable_MeshStagingNode;
     if (this->ma0 != 0)
     {
         this->ma0->m8 = this->ma8;
@@ -2175,7 +2175,7 @@ ComplexMesh::~ComplexMesh()
     }
     Scaleform_Memory_pGlobalHeap->vf12(this->m120);
     Scaleform_Memory_pGlobalHeap->vf12(this->m108);
-    Scaleform_ArrayDataBase_dtor_Render_Primitive(&this->mf0);
+    Scaleform_ArrayDataBase_dtor_ComplexMesh(&this->mf0);
     if (this->m60 != 0)
     {
         Scaleform_RefCountImpl_Release(this->m60);
@@ -2243,8 +2243,8 @@ struct Mesh
 };
 
 extern unsigned char Scaleform_Render_MeshStagingNode_vftable[];
-extern unsigned char Scaleform_Render_Mesh_vftable[];
-extern unsigned char Scaleform_Render_Mesh_vftable_2[];
+extern unsigned char Scaleform_Render_Mesh_vftable_RefCountBase[];
+extern unsigned char Scaleform_Render_Mesh_vftable_MeshStagingNode[];
 extern Deallocator* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_Render_MeshCacheItem_NotifyMeshRelease(MeshCacheItem* item, Mesh* mesh);
@@ -2258,8 +2258,8 @@ void Scaleform_Render_Mesh_dtor(Mesh* obj)
     uint64_t count = obj->count;
     Mesh* self = obj;
 
-    obj->unk00 = Scaleform_Render_Mesh_vftable;
-    obj->unk10 = Scaleform_Render_Mesh_vftable_2;
+    obj->unk00 = Scaleform_Render_Mesh_vftable_RefCountBase;
+    obj->unk10 = Scaleform_Render_Mesh_vftable_MeshStagingNode;
 
     if (count > 2)
         items = obj->first;
@@ -2393,12 +2393,12 @@ struct EntryOwner
 };
 
 extern int Primitive_Total;
-extern const void* const Scaleform_Render_Primitive_vftable[];
-extern const void* const Scaleform_Render_Primitive_vftable_2[];
+extern const void* const Scaleform_Render_Primitive_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_Primitive_vftable_RenderQueueItem[];
 extern const void* const Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern EntryAllocator* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_2(void* storage);
+void Scaleform_ArrayDataBase_dtor_Primitive(void* storage);
 void Scaleform_RefCountNTSImpl_Release(void* object);
 void Scaleform_RefCountImplCore_dtor(EntryOwner* owner);
 
@@ -2406,9 +2406,9 @@ void Scaleform_RefCountImplCore_dtor(EntryOwner* owner);
 void DestroyLinkedEntryOwner(EntryOwner* owner)
 {
     --Primitive_Total;
-    owner->primaryVtable = Scaleform_Render_Primitive_vftable;
+    owner->primaryVtable = Scaleform_Render_Primitive_vftable_RefCountBase;
     EntryLinks* root = &owner->entries;
-    owner->secondaryVtable = Scaleform_Render_Primitive_vftable_2;
+    owner->secondaryVtable = Scaleform_Render_Primitive_vftable_RenderQueueItem;
 
     while (root->next != root)
     {
@@ -2431,7 +2431,7 @@ void DestroyLinkedEntryOwner(EntryOwner* owner)
         Scaleform_Memory_pGlobalHeap->Free(entry);
     }
 
-    Scaleform_ArrayDataBase_dtor_Render_Primitive_2(&owner->memberStorage);
+    Scaleform_ArrayDataBase_dtor_Primitive(&owner->memberStorage);
     if (owner->retainedObject)
         Scaleform_RefCountNTSImpl_Release(owner->retainedObject);
 
@@ -2444,7 +2444,7 @@ void DestroyLinkedEntryOwner(EntryOwner* owner)
 namespace ns_Scaleform_Render_PrimitiveFill_dtor {
 extern uint8_t Scaleform_Render_PrimitiveFill_vftable;
 
-void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_PrimitiveFill(void* target, void** context);
+void Scaleform_HashSetBase_RemoveAlt_PrimitiveFill(void* target, void** context);
 void Scaleform_RefCountImpl_Release(void* item);
 void Scaleform_RefCountNTSImplCore_dtor(void* obj);
 
@@ -2467,7 +2467,7 @@ void Scaleform_Render_PrimitiveFill_dtor(Object* object)
     if (owner != 0)
     {
         void* self = object;
-        Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_PrimitiveFill((char*)owner + 0x18, &self);
+        Scaleform_HashSetBase_RemoveAlt_PrimitiveFill((char*)owner + 0x18, &self);
     }
 
     void** item = &object->unk30;
@@ -2529,7 +2529,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Mesh_operator_assign_Render_Primitive
 
 // @f4 0x14232b4b0
-namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_Primitive {
+namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign {
 struct Object;
 void Scaleform_RefCountNTSImpl_Release(Object* object);
 
@@ -2537,21 +2537,21 @@ void Scaleform_RefCountNTSImpl_Release(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_Primitive(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_Primitive(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign(Object* other)
 {
     if (object)
         Scaleform_RefCountNTSImpl_Release(object);
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Render_Primitive
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign
 
 // @f4 0x14232b4f0
-namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Scaleform_Ptr_Scaleform_Render_PrimitiveFill {
+namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_2 {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* self);
 
 struct RefCounted {
@@ -2560,7 +2560,7 @@ struct RefCounted {
     uint32_t refCount;
 };
 
-extern "C" RefCounted* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Scaleform_Ptr_Scaleform_Render_PrimitiveFill(RefCounted** self, RefCounted** other)
+extern "C" RefCounted* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_2(RefCounted** self, RefCounted** other)
 {
     RefCounted* incoming = *other;
     if (incoming != nullptr) {
@@ -2573,7 +2573,7 @@ extern "C" RefCounted* Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_ass
     *self = *other;
     return reinterpret_cast<RefCounted*>(self);
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_Scaleform_Ptr_Scaleform_Render_PrimitiveFill
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_PrimitiveFill_operator_assign_2
 
 // @f4 0x14232b560
 namespace ns_Scaleform_Render_PrimitiveFillData_operator_eq {
@@ -2636,7 +2636,7 @@ bool Scaleform_Render_PrimitiveFillData_operator_eq(const KeyedPairOwner* lhs, c
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_operator_eq
 
 // @f4 0x14232b5c0
-namespace ns_Scaleform_Render_operator_eq_Scaleform_Render_GradientImage_Scaleform_Render_GradientKey {
+namespace ns_Scaleform_Render_operator_eq_GradientImage {
 struct Arg1;
 struct Type1_0;
 struct Object;
@@ -2663,7 +2663,7 @@ struct Object
 
 unsigned char Scaleform_Render_GradientData_operator_eq(unsigned __int64, Type1_0*);
 
-unsigned char Scaleform_Render_operator_eq_Scaleform_Render_GradientImage_Scaleform_Render_GradientKey(Object* apThis, Arg1* apArg1)
+unsigned char Scaleform_Render_operator_eq_GradientImage(Object* apThis, Arg1* apArg1)
 {
 	unsigned char r0 = Scaleform_Render_GradientData_operator_eq(apThis->u30, apArg1->p0);
 	Type1_0* v2;
@@ -2680,10 +2680,10 @@ unsigned char Scaleform_Render_operator_eq_Scaleform_Render_GradientImage_Scalef
 	}
 	return 0;
 }
-}   // namespace ns_Scaleform_Render_operator_eq_Scaleform_Render_GradientImage_Scaleform_Render_GradientKey
+}   // namespace ns_Scaleform_Render_operator_eq_GradientImage
 
 // @f4 0x14232b620
-namespace ns_Scaleform_Render_operator_eq_Render_Primitive {
+namespace ns_Scaleform_Render_operator_eq_PrimitiveFill {
 extern bool Scaleform_Render_VertexFormat_operator_eq(void* object, void* other);
 
 struct Target
@@ -2711,7 +2711,7 @@ struct Source
     void* seventh;
 };
 
-bool Scaleform_Render_operator_eq_Render_Primitive(Target* object, Source* source)
+bool Scaleform_Render_operator_eq_PrimitiveFill(Target* object, Source* source)
 {
     if (object->first != source->first ||
         object->second != source->second ||
@@ -2728,7 +2728,7 @@ bool Scaleform_Render_operator_eq_Render_Primitive(Target* object, Source* sourc
     }
     return true;
 }
-}   // namespace ns_Scaleform_Render_operator_eq_Render_Primitive
+}   // namespace ns_Scaleform_Render_operator_eq_PrimitiveFill
 
 // @f4 0x14232b6a0
 namespace ns_Scaleform_Render_VertexFormat_operator_eq {
@@ -2820,19 +2820,19 @@ bool Scaleform_Render_VertexElement_operator_ne_Pair::Scaleform_Render_VertexEle
 }   // namespace ns_Scaleform_Render_VertexElement_operator_ne
 
 // @f4 0x14232b750
-namespace ns_Scaleform_ArrayBase_operator_index_Render_Primitive {
+namespace ns_Scaleform_ArrayBase_operator_index_ComplexMesh {
 struct Elem { char data[0x38]; };
 
 struct Arr {
     Elem* items;
-    Elem* Scaleform_ArrayBase_operator_index_Render_Primitive(uint64_t index);
+    Elem* Scaleform_ArrayBase_operator_index_ComplexMesh(uint64_t index);
 };
 
-Elem* Arr::Scaleform_ArrayBase_operator_index_Render_Primitive(uint64_t index) { return &items[index]; }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_Render_Primitive
+Elem* Arr::Scaleform_ArrayBase_operator_index_ComplexMesh(uint64_t index) { return &items[index]; }
+}   // namespace ns_Scaleform_ArrayBase_operator_index_ComplexMesh
 
 // @f4 0x14232b760
-namespace ns_Scaleform_ArrayBase_operator_index_Render_Primitive_2 {
+namespace ns_Scaleform_ArrayBase_operator_index_Matrix2x4 {
 struct Item
 {
     uint8_t unk00[0x20];
@@ -2840,25 +2840,25 @@ struct Item
 
 struct Object
 {
-    Item* Scaleform_ArrayBase_operator_index_Render_Primitive_2(uint64_t index) const;
+    Item* Scaleform_ArrayBase_operator_index_Matrix2x4(uint64_t index) const;
 
     Item* items; // 0x00
 };
 
 // The address of the item at the index.
-Item* Object::Scaleform_ArrayBase_operator_index_Render_Primitive_2(uint64_t index) const
+Item* Object::Scaleform_ArrayBase_operator_index_Matrix2x4(uint64_t index) const
 {
     return &items[index];
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_Render_Primitive_2
+}   // namespace ns_Scaleform_ArrayBase_operator_index_Matrix2x4
 
 // @f4 0x14232b770
-namespace ns_Scaleform_ArrayBase_operator_index_Render_Primitive_3 {
+namespace ns_Scaleform_ArrayBase_operator_index_MatrixPoolImpl {
 // src: REASONED returns the indexed address within the referenced array of pointer-sized words.
 const uintptr_t* AddressOfIndirectWordSlot(const uintptr_t* const* values, ptrdiff_t index) {
     return *values + index;
 }
-}   // namespace ns_Scaleform_ArrayBase_operator_index_Render_Primitive_3
+}   // namespace ns_Scaleform_ArrayBase_operator_index_MatrixPoolImpl
 
 // @f4 0x14232b780
 namespace ns_Scaleform_Ptr_operator_Scaleform_Render_UserDataState_Data_ptr64 {
@@ -2906,7 +2906,7 @@ __int64 Scaleform_Ptr_Scaleform_Render_MeshProvider_operator_arrow(const __int64
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_MeshProvider_operator_arrow
 
 // @f4 0x14232b7c0
-namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Scaleform_Render_GradientKey {
+namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_GradientKey {
 struct Arg1;
 
 struct Arg1
@@ -2917,14 +2917,14 @@ struct Arg1
 
 void Scaleform_Render_GradientData_GetHashValue(unsigned __int64, float);
 
-void Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Scaleform_Render_GradientKey(void*, Arg1* apArg1)
+void Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_GradientKey(void*, Arg1* apArg1)
 {
 	Scaleform_Render_GradientData_GetHashValue(apArg1->u0, apArg1->f8);
 }
-}   // namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Scaleform_Render_GradientKey
+}   // namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_GradientKey
 
 // @f4 0x14232b7d0
-namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Scaleform_Render_GradientImage {
+namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Render_Primitive {
 struct Arg1;
 
 struct Arg1
@@ -2937,15 +2937,15 @@ struct Arg1
 
 void Scaleform_Render_GradientData_GetHashValue(unsigned __int64, float);
 
-void Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Scaleform_Render_GradientImage(void*, Arg1* apArg1)
+void Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Render_Primitive(void*, Arg1* apArg1)
 {
 	Scaleform_Render_GradientData_GetHashValue(apArg1->u30, apArg1->f40);
 }
-}   // namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Scaleform_Render_GradientImage
+}   // namespace ns_Scaleform_Render_GradientImage_PtrHashFunctor_operator_call_Render_Primitive
 
 // @f4 0x14232b7e0
-namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFillData {
-// Layout of the data hashed by Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFillData.
+namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData {
+// Layout of the data hashed by Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData.
 struct HashInput {
     uint32_t field0;   // +0x00
     uint32_t field4;   // +0x04
@@ -2956,9 +2956,9 @@ struct HashInput {
     uint32_t* field20; // +0x20
 };
 
-// Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFillData: combines several fields of the input into a 64-bit hash.
+// Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData: combines several fields of the input into a 64-bit hash.
 // The first argument is unused; the input lives in the second argument.
-uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFillData(uint64_t /*unused*/, const HashInput* p)
+uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData(uint64_t /*unused*/, const HashInput* p)
 {
     uint32_t t = ((uint32_t)p->field8 ^ ((uint32_t)p->field9 << 2)) << 2;
     uint64_t r = t;
@@ -2969,10 +2969,10 @@ uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_R
     r ^= (uint64_t)p->field0;
     return r;
 }
-}   // namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFillData
+}   // namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_PrimitiveFillData
 
 // @f4 0x14232b820
-namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFill {
+namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call {
 struct HashState
 {
     uint64_t unk00;
@@ -2986,7 +2986,7 @@ struct HashState
     uint32_t* unk30;
 };
 
-uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFill(void* unused, const HashState* state)
+uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call(void* unused, const HashState* state)
 {
     uint32_t mixed = (state->unk19 << 2) ^ state->unk18;
     uint64_t hash = (uint64_t)(mixed << 2);
@@ -2997,7 +2997,7 @@ uint64_t Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_R
     hash ^= (&state->unk28)[0];
     return hash ^ (&field10)[0];
 }
-}   // namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call_Scaleform_Render_PrimitiveFill
+}   // namespace ns_Scaleform_Render_PrimitiveFill_PtrHashFunctor_operator_call
 
 // @f4 0x14232b8a0
 namespace ns_Scaleform_Render_FillData_default_ctor_closure {
@@ -3026,7 +3026,7 @@ void Scaleform_Render_FillData_default_ctor_closure(Object* apThis)
 
 // @f4 0x14232b8d0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Image_scalar_deleting_dtor {
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     void* ptr;
@@ -3040,14 +3040,14 @@ extern "C" Cls* Scaleform_Ptr_Scaleform_Render_Image_scalar_deleting_dtor(Cls* s
         reinterpret_cast<void(*)(void*)>(vtbl[2])(p);
     }
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Image_scalar_deleting_dtor
 
 // @f4 0x14232b910
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_Primitive {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_CacheablePrimitive {
 class MemoryHeap
 {
 public:
@@ -3069,14 +3069,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_Primitive(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_CacheablePrimitive(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_Primitive
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_CacheablePrimitive
 
 // @f4 0x14232b950
 namespace ns_Scaleform_RefCountBase_Scaleform_Render_MeshBase_68_scalar_deleting_dtor {
@@ -3111,7 +3111,7 @@ void* Scaleform_RefCountBase_Scaleform_Render_MeshBase_68_scalar_deleting_dtor(v
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_MeshBase_68_scalar_deleting_dtor
 
 // @f4 0x14232b990
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_Primitive_2 {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Primitive {
 class MemoryHeap
 {
 public:
@@ -3133,17 +3133,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_Primitive_2(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_Primitive(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_Primitive_2
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Primitive
 
 // @f4 0x14232b9d0
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_Primitive {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_67 {
 class MemoryHeap
 {
 public:
@@ -3165,17 +3165,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_Primitive(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_67(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_Primitive
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_67
 
 // @f4 0x14232ba10
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_Primitive_2 {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_68 {
 class MemoryHeap
 {
 public:
@@ -3197,14 +3197,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_Primitive_2(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_68(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_Primitive_2
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_68
 
 // @f4 0x14232ba50
 namespace ns_Scaleform_Render_CacheablePrimitive_scalar_deleting_dtor {
@@ -3273,7 +3273,7 @@ void* Scaleform_Render_ComplexMesh_scalar_deleting_dtor(void* apThis, unsigned i
 // @f4 0x14232bad0
 namespace ns_Scaleform_Render_ComplexMesh_FillRecord_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* ptr);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     void* unk00;
@@ -3285,7 +3285,7 @@ extern "C" Cls* Scaleform_Render_ComplexMesh_FillRecord_scalar_deleting_dtor(Cls
         Scaleform_RefCountNTSImpl_Release(self->unk00);
     }
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -3294,7 +3294,7 @@ extern "C" Cls* Scaleform_Render_ComplexMesh_FillRecord_scalar_deleting_dtor(Cls
 // @f4 0x14232bb10
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_scalar_deleting_dtor {
 extern "C" void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void* self);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern "C" void* Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 
 extern "C" void* Scaleform_Render_MatrixPoolImpl_HMatrix_scalar_deleting_dtor(void* self, uint32_t flags)
@@ -3305,7 +3305,7 @@ extern "C" void* Scaleform_Render_MatrixPoolImpl_HMatrix_scalar_deleting_dtor(vo
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(*reinterpret_cast<void**>(inner));
     }
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -3431,7 +3431,7 @@ Object* Scaleform_Render_MeshBase_scalar_deleting_dtor(Object* apThis, unsigned 
 namespace ns_Scaleform_Render_Primitive_MeshEntry_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 extern "C" void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void* p);
-extern "C" void operator_delete_void(void* p);
+extern "C" void operator_delete_BGSAIWorldLocation(void* p);
 extern "C" void* Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 
 struct Cls {
@@ -3450,7 +3450,7 @@ extern "C" Cls* Scaleform_Render_Primitive_MeshEntry_scalar_deleting_dtor(Cls* s
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(vt[0]);
     }
     if (flags & 1) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -3676,7 +3676,7 @@ found:
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_CheckVertexFormat
 
 // @f4 0x14232bfd0
-namespace ns_Scaleform_HashSetBase_Clear_Render_Primitive {
+namespace ns_Scaleform_HashSetBase_Clear_GradientImage {
 class HeapAllocator
 {
 public:
@@ -3716,7 +3716,7 @@ struct TableOwner
     TableData* data;
 };
 
-void Scaleform_HashSetBase_Clear_Render_Primitive(TableOwner* owner)
+void Scaleform_HashSetBase_Clear_GradientImage(TableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -3732,10 +3732,10 @@ void Scaleform_HashSetBase_Clear_Render_Primitive(TableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_Render_Primitive
+}   // namespace ns_Scaleform_HashSetBase_Clear_GradientImage
 
 // @f4 0x14232c030
-namespace ns_Scaleform_HashSetBase_Clear_Render_Primitive_2 {
+namespace ns_Scaleform_HashSetBase_Clear_PrimitiveFill {
 class HeapAllocator
 {
 public:
@@ -3775,7 +3775,7 @@ struct TableOwner
     TableData* data;
 };
 
-void Scaleform_HashSetBase_Clear_Render_Primitive_2(TableOwner* owner)
+void Scaleform_HashSetBase_Clear_PrimitiveFill(TableOwner* owner)
 {
     if (owner->data != 0)
     {
@@ -3791,7 +3791,7 @@ void Scaleform_HashSetBase_Clear_Render_Primitive_2(TableOwner* owner)
         owner->data = 0;
     }
 }
-}   // namespace ns_Scaleform_HashSetBase_Clear_Render_Primitive_2
+}   // namespace ns_Scaleform_HashSetBase_Clear_PrimitiveFill
 
 // @f4 0x14232c090
 namespace ns_Scaleform_Render_PrimitiveBatch_ClearCacheItem {
@@ -3848,17 +3848,17 @@ void Scaleform_Render_MeshCacheItemUseNode_ClearMeshItem(ListHead* list)
 }   // namespace ns_Scaleform_Render_MeshCacheItemUseNode_ClearMeshItem
 
 // @f4 0x14232c110
-namespace ns_Scaleform_ConstructorMov_Construct_void {
+namespace ns_Scaleform_ConstructorMov_Construct_Render_ComplexMesh_FillRecord_Render_Primitive {
 // Reasoned: clears a pointer slot (the slot may be NULL).
-void Scaleform_ConstructorMov_Construct_void(void** slot)
+void Scaleform_ConstructorMov_Construct_Render_ComplexMesh_FillRecord_Render_Primitive(void** slot)
 {
     if (slot)
         *slot = NULL;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Construct_void
+}   // namespace ns_Scaleform_ConstructorMov_Construct_Render_ComplexMesh_FillRecord_Render_Primitive
 
 // @f4 0x14232c120
-namespace ns_Scaleform_ConstructorMov_Construct_void_Scaleform_Render_ComplexMesh_FillRecord {
+namespace ns_Scaleform_ConstructorMov_Construct_Render_ComplexMesh_FillRecord_Render_Primitive_2 {
 // Non-thread-safe reference-counted object: count at +8.
 struct RefCountNTS
 {
@@ -3901,14 +3901,14 @@ struct Entry
 };
 
 // Copy-constructs an entry in place.
-void Scaleform_ConstructorMov_Construct_void_Scaleform_Render_ComplexMesh_FillRecord(void* memory, const Entry& source)
+void Scaleform_ConstructorMov_Construct_Render_ComplexMesh_FillRecord_Render_Primitive_2(void* memory, const Entry& source)
 {
     ::new (memory) Entry(source);
 }
-}   // namespace ns_Scaleform_ConstructorMov_Construct_void_Scaleform_Render_ComplexMesh_FillRecord
+}   // namespace ns_Scaleform_ConstructorMov_Construct_Render_ComplexMesh_FillRecord_Render_Primitive_2
 
 // @f4 0x14232c170
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_void {
+namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct {
 extern uint8_t Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 
 void Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct(uint64_t* p)
@@ -3919,7 +3919,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct(uin
         p[1] = 0;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct_void
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Construct
 
 // @f4 0x14232c250
 namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Image_Construct {
@@ -4010,7 +4010,7 @@ PrimitiveBatch* PrimitiveBatch::Create(Primitive* p, BatchType type, unsigned in
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_Create
 
 // @f4 0x14232c440
-namespace ns_Scaleform_Render_PrimitiveFillManager_CreateFill_Scaleform_Render_PrimitiveFillData {
+namespace ns_Scaleform_Render_PrimitiveFillManager_CreateFill_PrimitiveFillData {
 // src: PC_PDB_2019 0x14232c440 (function name, class names)
 // src: PDB 1.10.155 (member, parameter, local and helper names, layouts, base classes, template arguments, virtual slots)
 namespace Scaleform
@@ -4365,7 +4365,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_PrimitiveFillManager_CreateFill_Scaleform_Render_PrimitiveFillData
+}   // namespace ns_Scaleform_Render_PrimitiveFillManager_CreateFill_PrimitiveFillData
 
 // @f4 0x14232cba0
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Destruct {
@@ -4392,7 +4392,7 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_De
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_Destruct
 
 // @f4 0x14232cc30
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_ComplexMesh_FillRecord_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_ComplexMesh {
 namespace Scaleform {
 
 struct RefCountNTSImpl {
@@ -4441,10 +4441,10 @@ void ConstructorMov<Render::ComplexMesh::FillRecord>::DestructArray(
 }
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_ComplexMesh_FillRecord_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_ComplexMesh
 
 // @f4 0x14232cc80
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_Primitive {
 // An array of 16-byte entries destroyed from the last to the first: each entry releases its object at +8 (when
 // set) and then its shared data block at +0 unless it is the global empty block.
 struct SharedData
@@ -4471,16 +4471,16 @@ struct Entry
 	}
 };
 
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64(Entry* a_entries, unsigned long long a_count)
+void Scaleform_ConstructorMov_DestructArray_Primitive(Entry* a_entries, unsigned long long a_count)
 {
 	a_entries += a_count - 1;
 	for (unsigned long long i = 0; i < a_count; ++i, --a_entries)
 		a_entries->~Entry();
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Primitive
 
 // @f4 0x14232cd00
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Image_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_Image {
 class Releasable {
 public:
     virtual void v00();
@@ -4489,7 +4489,7 @@ public:
 };
 
 // Releases count objects, last to first.
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Image_u_int64(Releasable** objects, size_t count) {
+void Scaleform_ConstructorMov_DestructArray_Image(Releasable** objects, size_t count) {
     Releasable** current = objects + count - 1;
     while (count) {
         if (*current) {
@@ -4499,10 +4499,10 @@ void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Image
         --count;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Image_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Image
 
 // @f4 0x14232cd50
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_MatrixPoolImpl_HMatrix_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_MatrixPoolImpl {
 namespace Scaleform {
 namespace Render {
 namespace MatrixPoolImpl {
@@ -4529,7 +4529,7 @@ extern EntryHandle Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(DataHeader* p);
 
 // src: PC_PDB_2019 0x14232cd50
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Render_MatrixPoolImpl_HMatrix_u_int64(HMatrix* p, unsigned __int64 count)
+void Scaleform_ConstructorMov_DestructArray_MatrixPoolImpl(HMatrix* p, unsigned __int64 count)
 {
     HMatrix* it = p + count - 1;
     if (count == 0)
@@ -4542,7 +4542,7 @@ void Scaleform_ConstructorMov_DestructArray_Scaleform_Render_MatrixPoolImpl_HMat
         --it;
     } while (--n != 0);
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_MatrixPoolImpl_HMatrix_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_MatrixPoolImpl
 
 // @f4 0x14232cdc0
 namespace ns_Scaleform_Render_BlendPrimitive_EmitToHAL {
@@ -4933,7 +4933,7 @@ void Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL(Scaleform_Render_ViewMatri
 }   // namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_EmitToHAL
 
 // @f4 0x14232cef0
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive {
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive {
 struct SmallArray
 {
     uint64_t count;     // 0x00
@@ -4944,14 +4944,14 @@ struct SmallArray
     };
 };
 
-void* Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive(SmallArray* array)
+void* Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive(SmallArray* array)
 {
     return array->count > 2 ? array->heap : (void*)array->inlineData;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive
 
 // @f4 0x14232cf00
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive_2 {
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive_2 {
 // A buffer of pointers kept in place while it holds up to two, on the heap beyond that.
 struct SmallPointerBuffer
 {
@@ -4959,15 +4959,15 @@ struct SmallPointerBuffer
 	void** m_heap;                // 08 (the first in-place slot when the capacity is two or less)
 	void* m_second;               // 10
 
-	void** Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive_2();
+	void** Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive_2();
 };
 
 // The start of the storage: the heap block when the capacity exceeds two, else the in-place slots.
-void** SmallPointerBuffer::Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive_2()
+void** SmallPointerBuffer::Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive_2()
 {
 	return m_capacity > 2 ? m_heap : reinterpret_cast<void**>(&m_heap);
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_Primitive_2
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_MeshCacheItem_Render_Primitive_2
 
 // @f4 0x14232cf10
 namespace ns_Scaleform_Render_CacheablePrimitive_GetCacheResults {
@@ -4995,34 +4995,34 @@ void Scaleform_Render_CacheablePrimitive_GetCacheResults(const Source* source, u
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_GetCacheResults
 
 // @f4 0x14232cf40
-namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive {
+namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage {
 // Owner of an 8-byte pointer at 0x08; the class is not identified yet.
 class Unknown {
 public:
     void* unk00;
     void* unk08;
 
-    void* Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive();
+    void* Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage();
 };
 
 // Returns the pointer stored at 0x08.
-void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive()
+void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage()
 {
     return unk08;
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive
+}   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage
 
 // @f4 0x14232cf50
-namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive_2 {
-// Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive_2: returns the 64-bit value stored at offset 8 of its argument.
-int64_t Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive_2(int64_t* a)
+namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill {
+// Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill: returns the 64-bit value stored at offset 8 of its argument.
+int64_t Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill(int64_t* a)
 {
     return a[1];
 }
-}   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_Render_Primitive_2
+}   // namespace ns_Scaleform_HashsetCachedEntry_GetCachedHash_PrimitiveFill
 
 // @f4 0x14232cf60
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_ComplexMesh {
 // The object's full layout is not known yet; only the field this accessor
 // reads has been identified.
 struct Unk {
@@ -5034,26 +5034,26 @@ struct Unk {
 static_assert(offsetof(Unk, unk10) == 0x10, "field offset");
 
 // Returns the pointer stored at offset 0x10 of the object.
-void* Scaleform_ArrayDataBase_GetCapacity_Render_Primitive(Unk* obj) { return obj->unk10; }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive
+void* Scaleform_ArrayDataBase_GetCapacity_ComplexMesh(Unk* obj) { return obj->unk10; }
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ComplexMesh
 
 // @f4 0x14232cf70
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_2 {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_Primitive {
 // Stand-in for the object this getter reads; only the field it uses is known.
 struct Unk {
     void* unk00;
     void* unk08;
     void* unk10;
 
-    void* Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_2();
+    void* Scaleform_ArrayDataBase_GetCapacity_Primitive();
 };
 
 // Returns the pointer stored at offset 0x10.
-void* Unk::Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_2() { return unk10; }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_2
+void* Unk::Scaleform_ArrayDataBase_GetCapacity_Primitive() { return unk10; }
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Primitive
 
 // @f4 0x14232cf80
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_3 {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_Matrix2x4 {
 // Object whose layout is not yet recovered; only the field at offset 0x10 is read here.
 struct UnkObject
 {
@@ -5063,14 +5063,14 @@ struct UnkObject
 };
 
 // Returns the pointer stored at offset 0x10 of the object.
-void* Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_3(struct UnkObject* pObject)
+void* Scaleform_ArrayDataBase_GetCapacity_Matrix2x4(struct UnkObject* pObject)
 {
     return pObject->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_3
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Matrix2x4
 
 // @f4 0x14232cf90
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_4 {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_Image {
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNode
 {
@@ -5079,14 +5079,14 @@ struct LinkedNode
     void* unk10;  // 0x10
 };
 
-void* Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_4(LinkedNode* node)
+void* Scaleform_ArrayDataBase_GetCapacity_Image(LinkedNode* node)
 {
     return node->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_4
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Image
 
 // @f4 0x14232cfa0
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_5 {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_MatrixPoolImpl {
 // A node of a linked structure; only the leading links are modelled here.
 struct LinkedNodeB
 {
@@ -5095,11 +5095,11 @@ struct LinkedNodeB
     void* unk10;  // 0x10
 };
 
-void* Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_5(LinkedNodeB* node)
+void* Scaleform_ArrayDataBase_GetCapacity_MatrixPoolImpl(LinkedNodeB* node)
 {
     return node->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Primitive_5
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_MatrixPoolImpl
 
 // @f4 0x14232cfb0
 namespace ns_Scaleform_Render_PrimitiveFill_GetData {
@@ -5288,12 +5288,12 @@ extern "C" uint64_t Scaleform_Render_PrimitiveFillData_GetHashValue(Scaleform_Re
 }   // namespace ns_Scaleform_Render_PrimitiveFillData_GetHashValue
 
 // @f4 0x14232d0b0
-namespace ns_Scaleform_List_GetLast_Render_Primitive {
-__int64 Scaleform_List_GetLast_Render_Primitive(const __int64* value)
+namespace ns_Scaleform_List_GetLast_PrimitiveBatch {
+__int64 Scaleform_List_GetLast_PrimitiveBatch(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_List_GetLast_Render_Primitive
+}   // namespace ns_Scaleform_List_GetLast_PrimitiveBatch
 
 // @f4 0x14232d0c0
 namespace ns_Scaleform_Render_GetMergedFillType {
@@ -5305,12 +5305,12 @@ struct ByteLookupEntry {
     uint8_t result;
 };
 
-extern ByteLookupEntry FillTypeMergeTable_Render_Primitive[];
+extern ByteLookupEntry FillTypeMergeTable[];
 
 // src: reasoned name (finds the row matching key and flags, the subkey only counting when flag 2 is set)
 uint8_t Scaleform_Render_GetMergedFillType(unsigned int key, unsigned int subKey, unsigned int flags)
 {
-    ByteLookupEntry* entry = FillTypeMergeTable_Render_Primitive;
+    ByteLookupEntry* entry = FillTypeMergeTable;
     do {
         if (entry->key == key && flags == entry->flags && (entry->subKey == subKey || !(flags & 2)))
             break;
@@ -5446,24 +5446,24 @@ int Scaleform_Render_RenderQueueProcessor_GetQueueEmitFilter(const Record* recor
 }   // namespace ns_Scaleform_Render_RenderQueueProcessor_GetQueueEmitFilter
 
 // @f4 0x14232d190
-namespace ns_Scaleform_ArrayBase_GetSize_Render_Primitive {
+namespace ns_Scaleform_ArrayBase_GetSize_Matrix2x4 {
 struct Getter {
     void* f00;
     void* value08;
 };
 
-void* Scaleform_ArrayBase_GetSize_Render_Primitive(Getter* self) {
+void* Scaleform_ArrayBase_GetSize_Matrix2x4(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_Primitive
+}   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix2x4
 
 // @f4 0x14232d1a0
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Render_Primitive {
-__int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_Render_Primitive(const __int64* value)
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_MeshCacheItem {
+__int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_MeshCacheItem(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Render_Primitive
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_MeshCacheItem
 
 // @f4 0x14232d1b0
 namespace ns_Scaleform_Render_Mesh_GetUseStatus {
@@ -5604,11 +5604,11 @@ struct Object
     unsigned char m30; // +0x30
 };
 
-void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix(void*);
+void Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(void*);
 
 void Scaleform_Render_CacheablePrimitive_Insert(Object* apArg1)
 {
-    Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix(&apArg1->m30);
+    Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(&apArg1->m30);
 }
 }   // namespace ns_Scaleform_Render_CacheablePrimitive_Insert
 
@@ -5622,11 +5622,11 @@ struct Object
     unsigned char m18; // +0x18
 };
 
-void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix(void*);
+void Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(void*);
 
 void Scaleform_Render_MaskPrimitive_Insert(Object* apArg1)
 {
-    Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix(&apArg1->m18);
+    Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(&apArg1->m18);
 }
 }   // namespace ns_Scaleform_Render_MaskPrimitive_Insert
 
@@ -5728,7 +5728,7 @@ extern unsigned char Scaleform_Memory_pGlobalHeap[];
 extern unsigned char Primitive_Insert[];
 void Scaleform_RefCountImpl_AddRef(__int64);
 unsigned char Scaleform_RefCountImpl_Release(__int64);
-unsigned char Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Primitive_MeshEntry(__int64, __int64, __int64);
+unsigned char Scaleform_ArrayBase_InsertAt_Primitive(__int64, __int64, __int64);
 unsigned char Scaleform_Render_MatrixPoolImpl_DataHeader_Release(__int64);
 
 unsigned char Scaleform_Render_Primitive_Insert(__int64 a0, int a1, __int64 a2, __int64 a3)
@@ -5797,14 +5797,14 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 a0, int a1, __int64 a2, 
     v1031 = (__int64)(*(__int64*)((char*)(v1021) + 8));
     v1036 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1031) + 16)))((__int64)(v1030));
     v1045 = (__int64)(v1036);
-    L14232d7c0:;
+    LocalL:;
     if (v1016 == (unsigned int)(v1014)) {
         if (v1015 != (__int64)0) {
-            if ((int)*(int*)((char*)(v1015) + 40) == (int)3) goto L14232d803;
+            if ((int)*(int*)((char*)(v1015) + 40) == (int)3) goto LCopy;
         }
         v1046 = (__int64)(v1009 + (__int64)40);
-        if (v1008 == v1046) goto L14232d80b;
-        if ((int)*(int*)((char*)(v1008) + 40) != (int)3) goto L14232d80b;
+        if (v1008 == v1046) goto LType;
+        if ((int)*(int*)((char*)(v1008) + 40) != (int)3) goto LType;
     }
     v1047 = (__int64)(v1009 + (__int64)40);
     if (v1008 == v1047) goto L14232d8c7;
@@ -5815,11 +5815,11 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 a0, int a1, __int64 a2, 
     v1015 = (__int64)(v1008);
     v1008 = (__int64)(*(__int64*)((char*)(v1008) + 8));
     v1016 = (unsigned int)(v1016 + v1048);
-    goto L14232d7c0;
-    L14232d803:;
+    goto LocalL;
+    LCopy:;
     *(int*)((char*)(v1015) + 72) += (int)1;
     goto L14232d8c7;
-    L14232d80b:;
+    LType:;
     v1051 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
     v1052 = (unsigned int)((unsigned int)0);
     v1053 = (__int64)(v1009);
@@ -5882,7 +5882,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 a0, int a1, __int64 a2, 
     v1099 = (__int64)((__int64)&lframe);
     v1100 = (__int64)(v1014);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1013);
-    v1105 = (unsigned char)Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_Primitive_MeshEntry((__int64)(v1098), (__int64)(v1100), (__int64)(v1099));
+    v1105 = (unsigned char)Scaleform_ArrayBase_InsertAt_Primitive((__int64)(v1098), (__int64)(v1100), (__int64)(v1099));
     if ((unsigned int)(v1014) < (unsigned int)*(int*)((char*)(v1009) + 88)) {
         *(int*)((char*)(v1009) + 88) = (int)((unsigned int)(v1014));
     }
@@ -5902,7 +5902,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 a0, int a1, __int64 a2, 
 }   // namespace ns_Scaleform_Render_Primitive_Insert
 
 // @f4 0x14232da40
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix {
+namespace ns_Scaleform_ArrayBase_InsertAt_MatrixPoolImpl {
 struct Counted
 {
     char pad00[8];
@@ -5929,17 +5929,17 @@ struct HandleArray
     Handle* data;     // 0x00
     size_t size;                // 0x08
 
-    void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix(size_t index, const Handle* value);
+    void Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(size_t index, const Handle* value);
 };
 
 void* memmove_2(void* dst, const void* src, size_t n);
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5(HandleArray* self, HandleArray* same, size_t newSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl(HandleArray* self, HandleArray* same, size_t newSize);
 
 // Inserts a copy of the handle at index, growing the array by one.
-void HandleArray::Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix(size_t index, const Handle* value)
+void HandleArray::Scaleform_ArrayBase_InsertAt_MatrixPoolImpl(size_t index, const Handle* value)
 {
     size_t oldSize = size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5(this, this, oldSize + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl(this, this, oldSize + 1);
     size_t newSize = oldSize + 1;
     if (newSize > oldSize)
     {
@@ -5952,7 +5952,7 @@ void HandleArray::Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPo
         memmove_2(&data[index + 1], &data[index], (size - index) * sizeof(Handle) - sizeof(Handle));
     new (&data[index]) Handle(*value);
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_MatrixPoolImpl_HMatrix
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_MatrixPoolImpl
 
 // @f4 0x14232db60
 namespace ns_Scaleform_Render_ComplexMesh_IsEvicted {
@@ -6022,13 +6022,13 @@ bool Scaleform_Render_PrimitiveBatch_IsInstanced(const void* self)
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_IsInstanced
 
 // @f4 0x14232dbc0
-namespace ns_Scaleform_ConstructorMov_IsMovable_Render_Primitive {
+namespace ns_Scaleform_ConstructorMov_IsMovable_ComplexMesh {
 // Always true (a trivial override).
-bool Scaleform_ConstructorMov_IsMovable_Render_Primitive()
+bool Scaleform_ConstructorMov_IsMovable_ComplexMesh()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_Render_Primitive
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_ComplexMesh
 
 // @f4 0x14232dbd0
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_Primitive_MeshEntry_IsMovable {
@@ -6058,21 +6058,21 @@ bool Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Image_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Image_IsMovable
 
 // @f4 0x14232dc00
-namespace ns_Scaleform_ConstructorMov_IsMovable_Render_Primitive_2 {
+namespace ns_Scaleform_ConstructorMov_IsMovable_MatrixPoolImpl {
 // Always true (a trivial override).
-bool Scaleform_ConstructorMov_IsMovable_Render_Primitive_2()
+bool Scaleform_ConstructorMov_IsMovable_MatrixPoolImpl()
 {
     return true;
 }
-}   // namespace ns_Scaleform_ConstructorMov_IsMovable_Render_Primitive_2
+}   // namespace ns_Scaleform_ConstructorMov_IsMovable_MatrixPoolImpl
 
 // @f4 0x14232dc10
-namespace ns_Scaleform_List_IsNull_Scaleform_Render_PrimitiveBatch {
-bool Scaleform_List_IsNull_Scaleform_Render_PrimitiveBatch(const void* left, const void* right)
+namespace ns_Scaleform_List_IsNull_PrimitiveBatch {
+bool Scaleform_List_IsNull_PrimitiveBatch(const void* left, const void* right)
 {
     return right == left;
 }
-}   // namespace ns_Scaleform_List_IsNull_Scaleform_Render_PrimitiveBatch
+}   // namespace ns_Scaleform_List_IsNull_PrimitiveBatch
 
 // @f4 0x14232dc20
 namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_IsNull {
@@ -6318,18 +6318,18 @@ int Scaleform_Render_RenderQueueItem_Interface_Prepare() { return 0; }
 }   // namespace ns_Scaleform_Render_RenderQueueItem_Interface_Prepare
 
 // @f4 0x14232dd70
-namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Image {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_4(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayBase_PushBack_Image {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Image(void* self, void* a, uint64_t count);
 
 struct Cls {
     void** data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Image(Cls* self, void** item)
+extern "C" void Scaleform_ArrayBase_PushBack_Image(Cls* self, void** item)
 {
     uint64_t count = self->size + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_4(self, self, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Image(self, self, count);
     void** slot = self->data + (self->size - 1);
     if (slot != nullptr) {
         void* p = *item;
@@ -6340,21 +6340,21 @@ extern "C" void Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Imag
         *slot = *item;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Image
+}   // namespace ns_Scaleform_ArrayBase_PushBack_Image
 
 // @f4 0x14232ddd0
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Image {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_4(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayData_PushBack_Image {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Image(void* self, void* a, uint64_t count);
 
 struct Cls {
     void** data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Image(Cls* self, void** item)
+extern "C" void Scaleform_ArrayData_PushBack_Image(Cls* self, void** item)
 {
     uint64_t count = self->size + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_4(self, self, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Image(self, self, count);
     void** slot = self->data + (self->size - 1);
     if (slot != nullptr) {
         void* p = *item;
@@ -6365,7 +6365,7 @@ extern "C" void Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Imag
         *slot = *item;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Image
+}   // namespace ns_Scaleform_ArrayData_PushBack_Image
 
 // @f4 0x14232de40
 namespace ns_Scaleform_Render_CacheablePrimitive_Remove {
@@ -6481,11 +6481,11 @@ struct Object
     unsigned char m18; // +0x18
 };
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive_2(void*);
+void Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl(void*);
 
 void Scaleform_Render_MaskPrimitive_Remove(Object* apArg1)
 {
-    Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive_2(&apArg1->m18);
+    Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl(&apArg1->m18);
 }
 }   // namespace ns_Scaleform_Render_MaskPrimitive_Remove
 
@@ -6534,7 +6534,7 @@ struct SFHeap {
 
 extern SFHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive(void* meshes, uint64_t index, uint64_t count);
+void Scaleform_ArrayBase_RemoveMultipleAt_Primitive(void* meshes, uint64_t index, uint64_t count);
 
 struct SFPrimitive {
     uint8_t pad00[0x28];
@@ -6592,7 +6592,7 @@ void SFPrimitive::Remove(uint32_t index, uint32_t count)
         }
     } while (remaining != 0 && b != (SFBatch*)&pPrev);
 
-    Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive(Meshes, index, count);
+    Scaleform_ArrayBase_RemoveMultipleAt_Primitive(Meshes, index, count);
     if (index < ModifyIndex) {
         ModifyIndex = index;
     }
@@ -6660,26 +6660,26 @@ void Scaleform_Render_PrimitiveBatch_RemoveAndFree(ManagedObject* object)
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_RemoveAndFree
 
 // @f4 0x14232e150
-namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive {
+namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Primitive {
 extern "C" void *memmove(void *dst, const void *src, size_t count);
-extern void Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64(uint64_t, uint64_t);
-extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2(uint64_t, uint64_t, uint64_t);
+extern void Scaleform_ConstructorMov_DestructArray_Primitive(uint64_t, uint64_t);
+extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive(int64_t *argument1,int64_t argument2,int64_t argument3)
+void Scaleform_ArrayBase_RemoveMultipleAt_Primitive(int64_t *argument1,int64_t argument2,int64_t argument3)
 {
   if (argument1[1] == argument3) {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(0));
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(0));
     return;
   }
-  Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64((uint64_t)(*argument1 + argument2 * 0x10), (uint64_t)(argument3));
+  Scaleform_ConstructorMov_DestructArray_Primitive((uint64_t)(*argument1 + argument2 * 0x10), (uint64_t)(argument3));
   memmove((void *)(*argument1 + argument2 * 0x10), (const void *)((argument2 + argument3) * 0x10 + *argument1), (size_t)(((argument1[1] - argument2) - argument3) * 0x10));
   argument1[1] -= argument3;
   return;
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive
+}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Primitive
 
 // @f4 0x14232e1f0
-namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive_2 {
+namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl {
 extern "C" void* memmove_2(void* dst, const void* src, size_t size);
 extern uint64_t Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 
@@ -6734,7 +6734,7 @@ struct ArrayDataBase
     uint64_t Capacity;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5(void* self, const void* pheapAddr, uint64_t newSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl(void* self, const void* pheapAddr, uint64_t newSize);
 
 template <class T, class Allocator, class SizePolicy>
 struct ArrayData : public ArrayDataBase<T, Allocator, SizePolicy>
@@ -6756,7 +6756,7 @@ void ArrayBase<ArrayData<Render::MatrixPoolImpl::HMatrix, AllocatorLH<Render::Ma
 {
     if (Data.Size == num)
     {
-        Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5(&Data, &Data, 0);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl(&Data, &Data, 0);
         return;
     }
 
@@ -6771,10 +6771,10 @@ void ArrayBase<ArrayData<Render::MatrixPoolImpl::HMatrix, AllocatorLH<Render::Ma
 }
 
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_Primitive_2
+}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_MatrixPoolImpl
 
 // @f4 0x14232e370
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive {
+namespace ns_Scaleform_ArrayDataBase_Reserve_ComplexMesh {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -6908,10 +6908,10 @@ void ArrayDataBase<Scaleform::Render::ComplexMesh::FillRecord, AllocatorLH<Scale
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_ComplexMesh
 
 // @f4 0x14232e410
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Primitive {
 namespace Scaleform {
 
 typedef unsigned __int64 UPInt;
@@ -7057,10 +7057,10 @@ namespace Scaleform {
 template void ArrayDataBase<Render::Primitive::MeshEntry, AllocatorLH<Render::Primitive::MeshEntry, 2>, ArrayDefaultPolicy>::Reserve(const void* pheapAddr, UPInt newCapacity);
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Primitive
 
 // @f4 0x14232e4b0
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_3 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix2x4 {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -7158,10 +7158,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_3
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix2x4
 
 // @f4 0x14232e550
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_4 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Image {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -7271,10 +7271,10 @@ void ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Image>, AllocatorLH<Scalefo
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_4
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Image
 
 // @f4 0x14232e5f0
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_5 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_MatrixPoolImpl {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -7385,21 +7385,21 @@ void ArrayDataBase<Scaleform::Render::MatrixPoolImpl::HMatrix, AllocatorLH<Scale
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Primitive_5
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_MatrixPoolImpl
 
 // @f4 0x14232e690
-namespace ns_Scaleform_ArrayBase_Resize_Render_Primitive {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayBase_Resize_ComplexMesh {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexMesh(void* self, void* a, uint64_t count);
 
 struct Cls {
     uint8_t* data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_Resize_Render_Primitive(Cls* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayBase_Resize_ComplexMesh(Cls* self, uint64_t newSize)
 {
     uint64_t oldSize = self->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive(self, self, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexMesh(self, self, newSize);
     if (newSize > oldSize) {
         uint8_t* p = self->data + oldSize * 0x38;
         uint64_t count = newSize - oldSize;
@@ -7413,21 +7413,21 @@ extern "C" void Scaleform_ArrayBase_Resize_Render_Primitive(Cls* self, uint64_t 
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_Resize_Render_Primitive
+}   // namespace ns_Scaleform_ArrayBase_Resize_ComplexMesh
 
 // @f4 0x14232e710
-namespace ns_Scaleform_ArrayData_Resize_Render_Primitive {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayData_Resize_ComplexMesh {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexMesh(void* self, void* a, uint64_t count);
 
 struct Cls {
     uint8_t* data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Render_Primitive(Cls* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_ComplexMesh(Cls* self, uint64_t newSize)
 {
     uint64_t oldSize = self->size;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive(self, self, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexMesh(self, self, newSize);
     if (newSize > oldSize) {
         uint8_t* p = self->data + oldSize * 0x38;
         uint64_t count = newSize - oldSize;
@@ -7441,10 +7441,10 @@ extern "C" void Scaleform_ArrayData_Resize_Render_Primitive(Cls* self, uint64_t 
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Primitive
+}   // namespace ns_Scaleform_ArrayData_Resize_ComplexMesh
 
 // @f4 0x14232e780
-namespace ns_Scaleform_ArrayData_Resize_Render_Primitive_2 {
+namespace ns_Scaleform_ArrayData_Resize_Primitive {
 struct Entry
 {
     void* unknown000;
@@ -7459,12 +7459,12 @@ struct Object
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Render_Primitive_2(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_Primitive(Object* object, uint64_t count)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2(object, object, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(object, object, count);
     if (count > oldCount)
     {
         Entry* entry = object->entries + oldCount;
@@ -7481,10 +7481,10 @@ void Scaleform_ArrayData_Resize_Render_Primitive_2(Object* object, uint64_t coun
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Primitive_2
+}   // namespace ns_Scaleform_ArrayData_Resize_Primitive
 
 // @f4 0x14232e7f0
-namespace ns_Scaleform_ArrayData_Resize_Render_Primitive_3 {
+namespace ns_Scaleform_ArrayData_Resize_Matrix2x4 {
 namespace Scaleform {
 namespace Render {
 
@@ -7533,7 +7533,7 @@ inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
 // src: PDB 1.10.155
-void Scaleform_ArrayData_Resize_Render_Primitive_3(Scaleform::ArrayDataBase<
+void Scaleform_ArrayData_Resize_Matrix2x4(Scaleform::ArrayDataBase<
                        Scaleform::Render::Matrix2x4<float>,
                        Scaleform::AllocatorLH<Scaleform::Render::Matrix2x4<float>, 2>,
                        Scaleform::ArrayDefaultPolicy>* self,
@@ -7562,10 +7562,10 @@ void Scaleform_ArrayData_Resize_Render_Primitive_3(Scaleform::ArrayDataBase<
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Primitive_3
+}   // namespace ns_Scaleform_ArrayData_Resize_Matrix2x4
 
 // @f4 0x14232e890
-namespace ns_Scaleform_ArrayData_Resize_Render_Primitive_4 {
+namespace ns_Scaleform_ArrayData_Resize_MatrixPoolImpl {
 struct ScriptValue;
 extern ScriptValue Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 
@@ -7575,15 +7575,15 @@ struct ScriptValueArray
     size_t count;
     size_t capacity;
 
-    void Scaleform_ArrayData_Resize_Render_Primitive_4(size_t newCount);
+    void Scaleform_ArrayData_Resize_MatrixPoolImpl(size_t newCount);
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5(ScriptValueArray* array, ScriptValueArray* storage, size_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl(ScriptValueArray* array, ScriptValueArray* storage, size_t count);
 
-void ScriptValueArray::Scaleform_ArrayData_Resize_Render_Primitive_4(size_t newCount)
+void ScriptValueArray::Scaleform_ArrayData_Resize_MatrixPoolImpl(size_t newCount)
 {
     size_t oldCount = count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5(this, this, newCount);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl(this, this, newCount);
     if (newCount > oldCount)
     {
         ScriptValue** slot = values + oldCount;
@@ -7593,22 +7593,22 @@ void ScriptValueArray::Scaleform_ArrayData_Resize_Render_Primitive_4(size_t newC
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Primitive_4
+}   // namespace ns_Scaleform_ArrayData_Resize_MatrixPoolImpl
 
 // @f4 0x14232e9c0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2 {
-uint64_t Scaleform_ArrayDataBase_Reserve_Render_Primitive_2(uint64_t, uint64_t, uint64_t);
-uint64_t Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64(uint64_t, uint64_t);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive {
+uint64_t Scaleform_ArrayDataBase_Reserve_Primitive(uint64_t, uint64_t, uint64_t);
+uint64_t Scaleform_ConstructorMov_DestructArray_Primitive(uint64_t, uint64_t);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     if (!(arg3 >= value1)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Primitive_MeshEntry_u_int64(((arg3 << 4) + value2), (value1 - arg3));
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Primitive(((arg3 << 4) + value2), (value1 - arg3));
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
         if (!(arg3 >= (value4 >> 1))) {
-            Scaleform_ArrayDataBase_Reserve_Render_Primitive_2(arg1, arg2, arg3);
+            Scaleform_ArrayDataBase_Reserve_Primitive(arg1, arg2, arg3);
             *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
             return;
         }
@@ -7617,21 +7617,21 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2(uint64_t arg1,
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
     if (!(arg3 <= value2)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Render_Primitive_2(arg1, arg2, ((arg3 >> 2) + arg3));
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Primitive(arg1, arg2, ((arg3 >> 2) + arg3));
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
         return;
     }
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg3;
     return;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_2
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Primitive
 
 // @f4 0x14232ea60
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_3 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix2x4 {
 // The storage of a growable array: its elements, their count and the capacity.
 struct ArrayData {
-    void Scaleform_ArrayDataBase_Reserve_Render_Primitive_3(const void* heapAddress, size_t newCapacity);
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_3(const void* heapAddress, size_t newSize);
+    void Scaleform_ArrayDataBase_Reserve_Matrix2x4(const void* heapAddress, size_t newCapacity);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix2x4(const void* heapAddress, size_t newSize);
 
     void* data;
     size_t size;
@@ -7640,21 +7640,21 @@ struct ArrayData {
 
 // Changes the element count without building or destroying elements. Shrinking below half the capacity gives the
 // spare storage back; growing past the capacity reserves a quarter more than asked for.
-void ArrayData::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_3(const void* heapAddress, size_t newSize)
+void ArrayData::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix2x4(const void* heapAddress, size_t newSize)
 {
     if (newSize < size) {
         if (newSize < (capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Render_Primitive_3(heapAddress, newSize);
+            Scaleform_ArrayDataBase_Reserve_Matrix2x4(heapAddress, newSize);
         }
     } else if (newSize > capacity) {
-        Scaleform_ArrayDataBase_Reserve_Render_Primitive_3(heapAddress, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Matrix2x4(heapAddress, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_3
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix2x4
 
 // @f4 0x14232eac0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_4 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Image {
 // Scaleform array storage (SF_Array.h): resizing an array without constructing new elements; shrinking destroys
 // the dropped elements (last first) and may release memory, growing reserves 25% extra.
 
@@ -7864,10 +7864,10 @@ public:
 template void ArrayDataBase<Ptr<Render::Image>, AllocatorLH<Ptr<Render::Image>, 2>, ArrayDefaultPolicy>::ResizeNoConstruct(const void* pheapAddr, UPInt newSize);
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_4
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Image
 
 // @f4 0x14232eb70
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5 {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl {
 namespace Scaleform {
 
 template<class T, int N> struct AllocatorLH {};
@@ -7943,7 +7943,7 @@ void ArrayDataBase<Render::MatrixPoolImpl::HMatrix, AllocatorLH<Render::MatrixPo
 }
 
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Primitive_5
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MatrixPoolImpl
 
 // @f4 0x14232ec40
 namespace ns_Scaleform_Render_CacheablePrimitive_SetCacheResults {
@@ -8376,11 +8376,11 @@ struct Owner {
     uint8_t pad00[0x18];
     Member member;   // 0x18
 };
-void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_PrimitiveFill(Member* member, void* const* item);
+void Scaleform_HashSetBase_RemoveAlt_PrimitiveFill(Member* member, void* const* item);
 
 void Scaleform_Render_PrimitiveFillManager_removeFill(Owner* owner, void* item)
 {
-    Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_PrimitiveFill(&owner->member, &item);
+    Scaleform_HashSetBase_RemoveAlt_PrimitiveFill(&owner->member, &item);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillManager_removeFill
 
@@ -8393,16 +8393,16 @@ struct Owner {
     uint8_t pad00[0x20];
     Member member;   // 0x20
 };
-void Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage(Member* member, void* const* item);
+void Scaleform_HashSetBase_RemoveAlt_GradientImage(Member* member, void* const* item);
 
 void Scaleform_Render_PrimitiveFillManager_removeGradient(Owner* owner, void* item)
 {
-    Scaleform_HashSetBase_RemoveAlt_Scaleform_Render_GradientImage(&owner->member, &item);
+    Scaleform_HashSetBase_RemoveAlt_GradientImage(&owner->member, &item);
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFillManager_removeGradient
 
 // @f4 0x14232efe0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_Render_Primitive {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_GradientImage {
 // Scaleform-style open hash set resize: allocates a table of the next power of two
 // on the UI heap, marks every slot empty, moves the used slots across, frees the old table.
 
@@ -8452,17 +8452,17 @@ struct HashSet
 {
 	HashTable* pTable;
 
-	void Scaleform_HashSetBase_setRawCapacity_Render_Primitive(const void* a_heapAddr, size_t a_newSize);
+	void Scaleform_HashSetBase_setRawCapacity_GradientImage(const void* a_heapAddr, size_t a_newSize);
 };
 
 int Scaleform_Alg_UpperBit(size_t a_value);
-void Scaleform_HashSetBase_Clear_Render_Primitive(HashSet* a_set);
-void Scaleform_HashSetBase_Add_void_Scaleform_Render_GradientImage(HashSet* a_set, const void* a_heapAddr, void** a_value);
+void Scaleform_HashSetBase_Clear_GradientImage(HashSet* a_set);
+void Scaleform_HashSetBase_Add_GradientImage(HashSet* a_set, const void* a_heapAddr, void** a_value);
 
-void HashSet::Scaleform_HashSetBase_setRawCapacity_Render_Primitive(const void* a_heapAddr, size_t a_newSize)
+void HashSet::Scaleform_HashSetBase_setRawCapacity_GradientImage(const void* a_heapAddr, size_t a_newSize)
 {
 	if (a_newSize == 0) {
-		Scaleform_HashSetBase_Clear_Render_Primitive(this);
+		Scaleform_HashSetBase_Clear_GradientImage(this);
 		return;
 	}
 
@@ -8486,7 +8486,7 @@ void HashSet::Scaleform_HashSetBase_setRawCapacity_Render_Primitive(const void* 
 		for (size_t i = 0; i <= mask; ++i) {
 			HashEntry* e = &pTable->entries[i];
 			if (e->next != -2) {
-				Scaleform_HashSetBase_Add_void_Scaleform_Render_GradientImage(&newSet, a_heapAddr, &e->value);
+				Scaleform_HashSetBase_Add_GradientImage(&newSet, a_heapAddr, &e->value);
 				e->next = -2;
 			}
 		}
@@ -8494,10 +8494,10 @@ void HashSet::Scaleform_HashSetBase_setRawCapacity_Render_Primitive(const void* 
 	}
 	pTable = newSet.pTable;
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Render_Primitive
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GradientImage
 
 // @f4 0x14232f110
-namespace ns_Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2 {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_PrimitiveFill {
 // src: PC_PDB_2019 0x14232f110
 // Scaleform::HashSetBase<PrimitiveFill*, PtrHashFunctor, PtrHashFunctor, AllocatorLH<PrimitiveFill*, 2>,
 //                        HashsetCachedEntry<PrimitiveFill*, PtrHashFunctor> >::setRawCapacity
@@ -8573,7 +8573,7 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 unsigned char Scaleform_Alg_UpperBit(uint64_t value);
 size_t Scaleform_Render_PrimitiveFillData_GetHashValue(const Scaleform::PrimitiveFillData* data);
-void Scaleform_HashSetBase_Clear_Render_Primitive_2(void* set);
+void Scaleform_HashSetBase_Clear_PrimitiveFill(void* set);
 
 struct PrimitiveFillHashSet
 {
@@ -8584,15 +8584,15 @@ struct PrimitiveFillHashSet
         return reinterpret_cast<Scaleform::FillEntry*>(pTable + 1)[index];
     }
 
-    void Scaleform_HashSetBase_add_void_Scaleform_Render_PrimitiveFill_u_int64(void* pheapAddr, Scaleform::PrimitiveFill* const& key, size_t hashValue);
-    void Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2(void* pheapAddr, size_t newSize);
+    void Scaleform_HashSetBase_add_PrimitiveFill(void* pheapAddr, Scaleform::PrimitiveFill* const& key, size_t hashValue);
+    void Scaleform_HashSetBase_setRawCapacity_PrimitiveFill(void* pheapAddr, size_t newSize);
 };
 
-void PrimitiveFillHashSet::Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2(void* pheapAddr, size_t newSize)
+void PrimitiveFillHashSet::Scaleform_HashSetBase_setRawCapacity_PrimitiveFill(void* pheapAddr, size_t newSize)
 {
     if (newSize == 0)
     {
-        Scaleform_HashSetBase_Clear_Render_Primitive_2(this);
+        Scaleform_HashSetBase_Clear_PrimitiveFill(this);
         return;
     }
 
@@ -8624,7 +8624,7 @@ void PrimitiveFillHashSet::Scaleform_HashSetBase_setRawCapacity_Render_Primitive
             Scaleform::FillEntry* e = &E(i);
             if (e->IsEmpty() == false)
             {
-                newHash.Scaleform_HashSetBase_add_void_Scaleform_Render_PrimitiveFill_u_int64(pheapAddr, e->Value, Scaleform_Render_PrimitiveFillData_GetHashValue(&e->Value->Data));
+                newHash.Scaleform_HashSetBase_add_PrimitiveFill(pheapAddr, e->Value, Scaleform_Render_PrimitiveFillData_GetHashValue(&e->Value->Data));
                 e->Clear();
             }
         }
@@ -8633,7 +8633,7 @@ void PrimitiveFillHashSet::Scaleform_HashSetBase_setRawCapacity_Render_Primitive
 
     pTable = newHash.pTable;
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_Render_Primitive_2
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_PrimitiveFill
 
 // @f4 0x14232f260
 namespace ns_Scaleform_Render_CacheablePrimitive_uncachePrimitive {

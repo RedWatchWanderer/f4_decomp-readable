@@ -16,7 +16,7 @@ int64_t Scaleform_Alg_Lerp_unsigned_char_float(uint8_t base, uint8_t offset, flo
 }   // namespace ns_Scaleform_Alg_Lerp_unsigned_char_float
 
 // @f4 0x1423fb450
-namespace ns_Scaleform_Array_ctor_void {
+namespace ns_Scaleform_Array_ctor_Render {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -24,7 +24,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_Array_ctor_void(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_Array_ctor_Render(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -32,10 +32,10 @@ extern "C" TargetStruct* Scaleform_Array_ctor_void(TargetStruct* self)
 
     return self;
 }
-}   // namespace ns_Scaleform_Array_ctor_void
+}   // namespace ns_Scaleform_Array_ctor_Render
 
 // @f4 0x1423fb470
-namespace ns_Scaleform_ArrayBase_ctor_Render_DrawableImage_SW {
+namespace ns_Scaleform_ArrayBase_ctor_Point {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -43,7 +43,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Render_DrawableImage_SW(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -51,10 +51,10 @@ extern "C" TargetStruct* Scaleform_ArrayBase_ctor_Render_DrawableImage_SW(Target
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_ArrayBase_ctor_Point
 
 // @f4 0x1423fb490
-namespace ns_Scaleform_ArrayData_ctor_Render_DrawableImage_SW {
+namespace ns_Scaleform_ArrayData_ctor_Point {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -62,7 +62,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayData_ctor_Render_DrawableImage_SW(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayData_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -70,10 +70,10 @@ extern "C" TargetStruct* Scaleform_ArrayData_ctor_Render_DrawableImage_SW(Target
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_ArrayData_ctor_Point
 
 // @f4 0x1423fb4b0
-namespace ns_Scaleform_ArrayDataBase_ctor_Render_DrawableImage_SW {
+namespace ns_Scaleform_ArrayDataBase_ctor_Point {
 struct TargetStruct
 {
     uint64_t unk00;
@@ -81,7 +81,7 @@ struct TargetStruct
     uint64_t unk10;
 };
 
-extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Render_DrawableImage_SW(TargetStruct* self)
+extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Point(TargetStruct* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -89,7 +89,7 @@ extern "C" TargetStruct* Scaleform_ArrayDataBase_ctor_Render_DrawableImage_SW(Ta
 
     return self;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_ArrayDataBase_ctor_Point
 
 // @f4 0x1423fb4d0
 namespace ns_Scaleform_Render_Rect_long_ctor {
@@ -3272,10 +3272,10 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_PerlinGenerator_InterpolatedNoise
 
 // @f4 0x1423ff430
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Point_long {
+namespace ns_Scaleform_ArrayData_PushBack_Point_long {
 // src: Scaleform SDK (ArrayData<T>::PushBack with ResizeNoConstruct inlined) for an 8-byte element of two 32-bit
 // values: grows the size by one (reserving size + size/4 when over capacity, or shrinking to the new size when it
-// falls under half the capacity, via Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW = Reserve), then copy-constructs the value at the end.
+// falls under half the capacity, via Scaleform_ArrayDataBase_Reserve_Point_long = Reserve), then copy-constructs the value at the end.
 
 namespace Scaleform {
 
@@ -3296,8 +3296,8 @@ struct Pair
 // src: Scaleform SDK (ArrayDataBase<T, Allocator, SizePolicy>)
 struct PairArrayData
 {
-    void Reserve(const void* pheapAddr, size_t newCapacity) { Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(pheapAddr, newCapacity); }
-    void Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(const void* pheapAddr, size_t newCapacity);
+    void Reserve(const void* pheapAddr, size_t newCapacity) { Scaleform_ArrayDataBase_Reserve_Point_long(pheapAddr, newCapacity); }
+    void Scaleform_ArrayDataBase_Reserve_Point_long(const void* pheapAddr, size_t newCapacity);
 
     void ResizeNoConstruct(size_t newSize)
     {
@@ -3331,10 +3331,10 @@ void PairArrayData::PushBack(const Pair& val)
 }
 
 }   // Scaleform
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Point_long
+}   // namespace ns_Scaleform_ArrayData_PushBack_Point_long
 
 // @f4 0x1423ff4b0
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Point_long {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -3442,66 +3442,66 @@ void ArrayDataBase<Scaleform::Render::Point<long>, AllocatorGH<Scaleform::Render
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Point_long
 
 // @f4 0x1423ff550
-namespace ns_Scaleform_ArrayData_Resize_Render_DrawableImage_SW {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(void* self, void* param_rdx, uint64_t param_r8);
+namespace ns_Scaleform_ArrayData_Resize_Point_long {
+extern "C" void Scaleform_ArrayDataBase_Reserve_Point_long(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_Render_HAL_Struct
+struct Scaleform_ArrayData_Resize_UserDataState_Struct
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Render_DrawableImage_SW(Scaleform_ArrayData_Resize_Render_HAL_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_Point(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
 {
     if (newSize < self->unk08)
     {
         if (newSize < (self->unk10 >> 1))
         {
-            Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(self, self, newSize);
+            Scaleform_ArrayDataBase_Reserve_Point_long(self, self, newSize);
             self->unk08 = newSize;
             return;
         }
     }
     else if (newSize > self->unk10)
     {
-        Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(self, self, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Point_long(self, self, newSize + (newSize >> 2));
         self->unk08 = newSize;
         return;
     }
     self->unk08 = newSize;
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_ArrayData_Resize_Point_long
 
 // @f4 0x1423ff5d0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_DrawableImage_SW {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(void* self, void* alloc, size_t cap);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long {
+extern "C" void Scaleform_ArrayDataBase_Reserve_Point_long(void* self, void* alloc, size_t cap);
 struct GArr {
     void* data;
     size_t size;
     size_t cap;
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_DrawableImage_SW(void* alloc, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_DrawableImage_SW(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Point(void* alloc, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_Point_long(this, alloc, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_DrawableImage_SW(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Point_long(this, alloc, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_DrawableImage_SW
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Point_long
 
 // @f4 0x1423ff670
 namespace ns_Scaleform_Render_PerlinGenerator_SmoothNoise {

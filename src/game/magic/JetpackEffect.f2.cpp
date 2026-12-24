@@ -1,7 +1,10 @@
 // Functions of game/magic/JetpackEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTEventSink.h"
+#include "NiPoint3.h"
+#include <math.h>
 
 // @f4 0x140c60970
 namespace ns_JetpackEffect_HandleEvent {
@@ -352,7 +355,7 @@ struct JetpackEffectUpdateView {
     bool unkD8;             // D8
 };
 
-extern JetpackSinkSource* BSTSingletonSDMBase_pinstanceS_120;                              // the event source
+extern JetpackSinkSource* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;                              // the event source
 JetpackTargetActor* ValueModifierEffect_GetTarget(JetpackEffectUpdateView* effect);   // the effect's target actor
 JetpackControllerView* Actor_GetCharController(JetpackTargetActor* actor);      // the actor's character controller
 void BSInputEventQueue_StartInputProcessing(JetpackSinkSource* source, void* sink);            // registers the effect's sink
@@ -365,7 +368,7 @@ void JetpackEffect_JetpackStop(JetpackEffectUpdateView* effect);                
 void JetpackEffect_Update(JetpackEffectUpdateView* effect, float time)
 {
     JetpackControllerView* controller = ValueModifierEffect_GetTarget(effect) ? Actor_GetCharController(ValueModifierEffect_GetTarget(effect)) : 0;
-    BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, effect ? effect->sinkA8 : 0);
+    BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, effect ? effect->sinkA8 : 0);
     if (!controller) {
         return;
     }
@@ -381,3 +384,133 @@ void JetpackEffect_Update(JetpackEffectUpdateView* effect, float time)
     }
 }
 }   // namespace ns_JetpackEffect_Update
+
+// @f4 0x140c61110
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_JetpackEffect_UpdateJetpack {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class ActorValueInfo;
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo&) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
+    virtual float GetBaseActorValue(const ActorValueInfo&) const;
+    virtual void SetBaseActorValue(const ActorValueInfo&, float);
+    virtual void ModBaseActorValue(const ActorValueInfo&, float);
+    virtual void ModActorValue(unsigned, const ActorValueInfo&, float);
+};
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
+class bhkCharacterController {
+public:
+    void SetVelocityModifier(const NiPoint3A&, float);
+    float GetFallDistance() const;
+    void GetPosition(NiPoint3&) const;
+    char controllerState[0x328];
+    float fFallStartHeight;
+};
+class Actor {
+public:
+    char referenceState[0x58];
+    ActorValueOwner actorValues;
+    bhkCharacterController* GetCharController() const;
+};
+class ActorValue {
+public:
+    ActorValueInfo* pABSORB_CHANCE;
+    ActorValueInfo* pACTION_POINTS;
+    ActorValueInfo* actorValues[48];
+    ActorValueInfo* pPOWER_ARMOR_BATTERY;
+};
+template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
+namespace PowerArmor {
+    bool QActorInPowerArmor(const Actor&);
+    ActorValueInfo* GetBatteryDamageRateValue();
+}
+extern Actor* pPlayer_2;
+extern const NiPoint3 NiPoint3_ZERO;
+extern SettingT<GameSettingCollection> fJetpackTimeToSustained, fJetpackThrustInital, fJetpackThrustSustained;
+extern SettingT<GameSettingCollection> fJetpackDrainIntial, fJetpackDrainSustained, fPowerArmorPowerDrainPerActionPoint;
+class ActiveEffect {
+public:
+    float GetMagnitude() const;
+    virtual ~ActiveEffect();
+    char effectState[0x78];
+    float fMagnitude;
+    unsigned uiFlags, eConditionStatus;
+    unsigned short usUniqueID;
+    unsigned eCastingSource;
+};
+class ValueModifierEffect : public ActiveEffect {
+protected:
+    Actor* GetTarget();
+    virtual void Update(float);
+public:
+    const ActorValueInfo* pWhichActorValue;
+    float fLastAVDelta;
+};
+class JetpackEffect : public ValueModifierEffect {
+    char inputAndMenuState[0x28];
+    float fVelocityModAccumulated, fJetpackActiveTime;
+    bool bJetpackThrustActive;
+    void UpdateJetpack(float&);
+public:
+    void JetpackStop();
+};
+
+// src: PC_PDB_2019 0x140c61110
+void JetpackEffect::UpdateJetpack(float& afTimeDelta) {
+    Actor* actor = GetTarget();
+    const ActorValueInfo& value = *pWhichActorValue;
+    float current = actor->actorValues.GetActorValue(value);
+    float percent = (current / actor->actorValues.GetPermanentActorValue(value)) * 100.0f;
+    if (actor->actorValues.GetActorValue(*pWhichActorValue) < 0.0f)
+        percent = 0.0f;
+
+    float thrust = 0.0f, factor = 1.0f;
+    if (bJetpackThrustActive) {
+        if (fJetpackActiveTime < fJetpackTimeToSustained.uValue.f) {
+            factor = (fJetpackTimeToSustained.uValue.f - fJetpackActiveTime) / fJetpackTimeToSustained.uValue.f;
+            thrust = fJetpackThrustInital.uValue.f * factor + (1.0f - factor) * fJetpackThrustSustained.uValue.f;
+        } else
+            thrust = fJetpackThrustSustained.uValue.f;
+        fJetpackActiveTime += afTimeDelta;
+    }
+    float drain = fJetpackActiveTime < fJetpackTimeToSustained.uValue.f
+        ? fJetpackDrainIntial.uValue.f * factor + (1.0f-factor)*fJetpackDrainSustained.uValue.f
+        : fJetpackDrainSustained.uValue.f;
+    float baseDrain = drain;
+    drain *= (actor->actorValues.GetPermanentActorValue(*pWhichActorValue) * 0.01f);
+    if (PowerArmor::QActorInPowerArmor(*actor) && pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) {
+        float damage = (drain-baseDrain)*fPowerArmorPowerDrainPerActionPoint.uValue.f*afTimeDelta;
+        if (ActorValueInfo* rate = PowerArmor::GetBatteryDamageRateValue())
+            damage *= pPlayer_2->actorValues.GetActorValue(*rate);
+        Actor* player = pPlayer_2;
+        const ActorValueInfo& battery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
+        player->actorValues.ModActorValue(2, battery, damage);
+    }
+    fMagnitude = -drain;
+    ValueModifierEffect::Update(afTimeDelta);
+    if (percent > 0.0f && actor->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
+        thrust *= fabsf(percent / (GetMagnitude() * afTimeDelta));
+
+    bhkCharacterController* controller = actor->GetCharController();
+    if (controller) {
+        NiPoint3A vconPos;
+        vconPos.x = NiPoint3_ZERO.x;
+        vconPos.y = NiPoint3_ZERO.y;
+        fVelocityModAccumulated += (thrust - 100.0f) * 6.8693333f * afTimeDelta;
+        vconPos.z = fVelocityModAccumulated;
+        controller->SetVelocityModifier(vconPos, afTimeDelta);
+        if (fVelocityModAccumulated < 0.0f && controller->GetFallDistance() <= 0.0f) {
+            vconPos.z = NiPoint3_ZERO.z;
+            controller->GetPosition(vconPos);
+            controller->fFallStartHeight = vconPos.z;
+        }
+    }
+    if (actor->actorValues.GetActorValue(*pWhichActorValue) <= 0.0f)
+        JetpackStop();
+}
+}   // namespace ns_JetpackEffect_UpdateJetpack
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

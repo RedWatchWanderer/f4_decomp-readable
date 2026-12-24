@@ -103,12 +103,12 @@ public:
 };
 
 class DynamicNavmesh;
-extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_55;   // the singleton's instance pointer (pinstanceS)
+extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;   // the singleton's instance pointer (pinstanceS)
 
 class DynamicNavmesh
 {
 public:
-    static DynamicNavmesh& QInstance() { return *BSTSingletonSDMBase_pinstanceS_55; }
+    static DynamicNavmesh& QInstance() { return *BSTSingletonSDMBase_pinstanceS_DynamicNavmesh; }
 
     void UpdateNavmeshTransformsForObject(const TESObjectREFR* const apRef, const NiTransform& arTransform, unsigned char aucLayer);
 };

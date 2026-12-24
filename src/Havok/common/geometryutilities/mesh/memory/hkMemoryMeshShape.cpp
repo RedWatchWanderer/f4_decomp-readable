@@ -404,7 +404,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 }   // namespace ns_hkRefPtr_hkMeshMaterial_operator_assign
 
 // @f4 0x141f5c870
-namespace ns_hkRefPtr_hkMeshVertexBuffer_operator_assign_hkMeshVertexBuffer {
+namespace ns_hkRefPtr_hkMeshVertexBuffer_operator_assign_hkMemoryMeshShape {
 class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
@@ -468,7 +468,7 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
     }
     m_pntr = e;
 }
-}   // namespace ns_hkRefPtr_hkMeshVertexBuffer_operator_assign_hkMeshVertexBuffer
+}   // namespace ns_hkRefPtr_hkMeshVertexBuffer_operator_assign_hkMemoryMeshShape
 
 // @f4 0x141f5c960
 namespace ns_hkMemoryMeshShape_scalar_deleting_dtor {
@@ -636,24 +636,24 @@ void hkArrayBase<hkMemoryMeshShape::Section>::_clearAndDeallocate(hkMemoryAlloca
 
 // @f4 0x141f5cab0
 namespace ns_hkArrayBase_hkMemoryMeshShape_Section_reserve {
-struct HashSlot_141f544f0;
-struct HashTable_141f544f0;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141f5cab0
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141f5cab0
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141f544f0*,void*,HashTable_141f544f0*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141f5cab0* hkArrayBase_hkMemoryMeshShape_Section_reserve(HashTable_141f5cab0* table, HashSlot_141f5cab0* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkMemoryMeshShape_Section_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -661,7 +661,7 @@ HashSlot_141f5cab0* hkArrayBase_hkMemoryMeshShape_Section_reserve(HashTable_141f
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141f544f0*)slot, key, (HashTable_141f544f0*)table, capacity, 0x38);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 0x38);
     }
     else
     {

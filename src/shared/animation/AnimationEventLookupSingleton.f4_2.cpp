@@ -1,211 +1,149 @@
 // Functions of shared/animation/AnimationEventLookupSingleton in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "BSSpinLock.h"
+#include <new>
 
-// @f4 0x14002b110
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BehaviorGraphSpecificDataLookupSingleton_dtor {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x14002d460
+namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor {
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
 
-
-namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->data)
-        {
-            DestructItems(0, size);
-            this->Deallocate();
-            size = 0;
-        }
-    }
-
-private:
-    void DestructItems(uint32_t auiIndex, uint32_t auiCount);
-};
-
-template <class T> class BSTEventSource;
-
-enum BSEventNotifyControl
-{
-    BSEventNotifyControl_Continue = 0,   // names are guesses
-    BSEventNotifyControl_Stop = 1
-};
-
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const T& arEvent, BSTEventSource<T>* apSource) = 0;
-};
-
-template <class T>
-class BSTEventSource
-{
-public:
-    void UnregisterSink(BSTEventSink<T>* apSink);
-
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
-
-template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
-template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
-template <class T, template <class> class Storage = BSTSingletonSDMOpStaticBuffer>
-struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > >
-{
-    ~BSTSingletonSDM();
-};
-
-class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent>
-{
-public:
-    virtual ~BSTGlobalEvent();
+namespace BSTGlobalEvent {
     struct KillSDMEvent;
-
-    template <class T>
-    class EventSource : public BSTEventSink<KillSDMEvent>, public BSTSingletonSDM<EventSource<T> >
-    {
-    public:
-        BSTEventSource<T> source;
-    };
-};
-
-struct AnimationDataSetupEvent;
+    template <class T> class EventSource;
+}
 struct AnimationDataCleanupEvent;
-struct ImportantEventData;
 
-extern BSTGlobalEvent::EventSource<AnimationDataSetupEvent>* BSTSingletonSDMBase_pinstanceS_10;     // EventSource<AnimationDataSetupEvent>::pinstanceS
-extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_11;   // EventSource<AnimationDataCleanupEvent>::pinstanceS
-
-template <class Key, class Value>
-struct BSTScatterTableDefaultKVStorage
-{
-    Key key;
-    Value value;
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+    virtual int ProcessEvent(const Event& event, void* source);
 };
 
-template <class Key, class Value>
-struct BSTScatterTableEntry : BSTScatterTableDefaultKVStorage<Key, Value>
-{
-    BSTScatterTableEntry* pNext;
+struct EventSourceSingleton {
+    EventSourceSingleton();
+
+    uint8_t unk08;
 };
 
-void BSTScatterTableBase_dtor_AnimationEventLookupSingleton(void* pTable);   // BSTScatterTableBase<...BehaviorGraphSpecificData*...>::~BSTScatterTableBase (PC_PDB_2019)
+extern BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 
-template <class Key, class Value> struct BSTScatterTableTraits {};
-template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
-
-// Scatter table field names are guesses from their use here; offsets are the real ones.
-template <class Key, class Value>
-struct BSTScatterTableKernel : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key>
-{
-    typedef BSTScatterTableEntry<Key, Value> Entry;
-    unsigned uiSize;
-    unsigned uiFree;
-    unsigned uiLastFree;
-    Entry* pTerminator;
-};
-
-template <class Key, class Value>
-struct BSTScatterTableBase : BSTScatterTableKernel<Key, Value>
-{
-    ~BSTScatterTableBase() { BSTScatterTableBase_dtor_AnimationEventLookupSingleton(this); }
-    // Q14: __forceinline, so the table's own this pointer stays live as in the game's inlined member
-    // (it clears the table and deletes the pointed-to values; only used for pointer-valued tables)
-    __forceinline void ClearAndDeleteValues()
-    {
-        Entry* pEntry = this->pTable;
-        if (pEntry)
-        {
-            for (unsigned remaining = this->uiSize; remaining--; ++pEntry)
-            {
-                if (pEntry->pNext)
-                {
-                    delete pEntry->value;
-                    pEntry->pNext = 0;
-                    pEntry->~BSTScatterTableEntry();
-                }
-            }
-        }
-        else
-            this->uiSize = 0;
-        this->uiLastFree = this->uiFree = this->uiSize;
+struct EventSinkArray {
+    EventSinkArray() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
     }
 
-    BSTScatterTableHeapAllocator<Entry> allocator;
-    Entry* pTable;
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
 };
 
-template <class Key, class Value> struct BSTHashMapTraits {};
+struct EventSourceLock {
+    EventSourceLock() {
+        lock.owningThread = 0;
+        lock.lockCount = 0;
+    }
 
-template <class Key, class Value>
-class BSTHashMap : public BSTHashMapTraits<Key, Value>, public BSTScatterTableBase<Key, Value>
-{
+    volatile BSSpinLock lock;
 };
 
-namespace
-{
-    // Field names are guesses.
-    struct BehaviorGraphSpecificData
-    {
-        BSTArray<ImportantEventData> ImportantEvents;
-        BSFixedString GraphName;
+template <class Event>
+struct BSTEventSource {
+    BSTEventSource() : notifying(false) {}
 
-        static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
-    };
+    EventSourceLock lock;
+    EventSinkArray sinks;
+    EventSinkArray pendingRegisters;
+    EventSinkArray pendingUnregisters;
+    bool notifying;
+};
 
-    class BehaviorGraphSpecificDataLookupSingleton :
-        public BSTSingletonSDM<BehaviorGraphSpecificDataLookupSingleton>,
-        public BSTEventSink<AnimationDataSetupEvent>,
-        public BSTEventSink<AnimationDataCleanupEvent>
-    {
+namespace BSTGlobalEvent {
+    template <>
+    class EventSource<AnimationDataCleanupEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<AnimationDataCleanupEvent> {
     public:
-        virtual ~BehaviorGraphSpecificDataLookupSingleton();
-        virtual BSEventNotifyControl ProcessEvent(const AnimationDataSetupEvent& arEvent, BSTEventSource<AnimationDataSetupEvent>* apSource);
-        virtual BSEventNotifyControl ProcessEvent(const AnimationDataCleanupEvent& arEvent, BSTEventSource<AnimationDataCleanupEvent>* apSource);
-
-        BSTHashMap<BSFixedString, BehaviorGraphSpecificData*> DataMap;   // name is a guess
+        EventSource(void* manager);
+        virtual ~EventSource();
     };
 }
 
-extern BehaviorGraphSpecificDataLookupSingleton* BSTSingletonSDMBase_pinstanceS_9;   // BehaviorGraphSpecificDataLookupSingleton::pinstanceS
-
-template <>
-inline BSTSingletonSDM<BehaviorGraphSpecificDataLookupSingleton>::~BSTSingletonSDM()
-{
-    BSTSingletonSDMBase_pinstanceS_9 = 0;
+inline EventSourceSingleton::EventSourceSingleton() {
+    BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent = static_cast<BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>*>(this);
 }
 
-// src: PC_PDB_2019 0x14002b110
-BehaviorGraphSpecificDataLookupSingleton::~BehaviorGraphSpecificDataLookupSingleton()
-{
-    if (BSTSingletonSDMBase_pinstanceS_10)
-        BSTSingletonSDMBase_pinstanceS_10->source.UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_11)
-        BSTSingletonSDMBase_pinstanceS_11->source.UnregisterSink(this);
-
-    DataMap.ClearAndDeleteValues();
+// src: RTTI (vtable)
+BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::EventSource(void* manager) {
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BehaviorGraphSpecificDataLookupSingleton_dtor
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BSTGlobalEvent_EventSource_AnimationDataCleanupEvent_ctor
+
+// @f4 0x14002e8e0
+namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems {
+class BSFixedString;
+extern void BSFixedString_dtor(BSFixedString*);
+extern void BSTArrayBase_dtor(BSTArrayBase*);
+class BSTSmallArrayHeapAllocatorCore;
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
+
+class BSFixedString {
+    const char* data;
+public:
+    ~BSFixedString() { BSFixedString_dtor(this); }
+};
+class BSTSmallArrayHeapAllocatorCore {
+protected:
+    unsigned capacity;
+};
+template<class T, unsigned Count>
+class BSTSmallArray : public BSTSmallArrayHeapAllocatorCore {
+    union {
+        T* heap;
+        unsigned char local[sizeof(T) * Count];
+    };
+    BSTArrayBase elements;
+    T* GetData() { return capacity >> 31 ? reinterpret_cast<T*>(local) : heap; }
+public:
+    ~BSTSmallArray() {
+        if (GetData()) {
+            unsigned size = elements.size;
+            T* item = GetData();
+            if (size) {
+                size_t remaining = size;
+                do {
+                    item->~T();
+                    ++item;
+                } while (--remaining);
+            }
+            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+            elements.size = 0;
+        }
+        BSTArrayBase_dtor(&elements);
+    }
+};
+struct ImportantEventData {
+    BSFixedString EventName;
+    BSTSmallArray<BSFixedString, 1> ClipGeneratorNameA;
+    bool bMotionDriven;
+};
+
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+};
+
+template<>
+// src: PC_PDB_2019 0x14002e8e0
+void BSTArray<ImportantEventData, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+{
+    ImportantEventData* item = static_cast<ImportantEventData*>(data) + aiStartIndex;
+    if (aiCount) {
+        size_t remaining = aiCount;
+        do {
+            item->~ImportantEventData();
+            ++item;
+        } while (--remaining);
+    }
+}
+}   // namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems

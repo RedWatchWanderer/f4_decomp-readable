@@ -106,21 +106,21 @@ public:
   } DataLock;
   BSTValueEventSource();
 };
-extern char *BSTSingletonSDMBase_pinstanceS_8;
-extern char *BSTSingletonSDMBase_pinstanceS_145, *BSTSingletonSDMBase_pinstanceS_130;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_45[], BSTSingletonSDMOpStaticBuffer_cBuffer_31[];
-extern char *BSTGlobalEvent_EventSource_ctor_HUDCompass(void *, void *);
-extern char *BSTGlobalEvent_EventSource_ctor_HUDActionPointMeter(void *, void *);
-extern void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_ShowingLongSubtitleEvent(void *, void *), BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(void *);
-extern void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(void *, void *), BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(void *);
+extern char *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char *BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent, *BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent[], BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent[];
+extern char *BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(void *, void *);
+extern char *BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(void *, void *);
+extern void BSTEventSource_RegisterSink_ShowingLongSubtitleEvent(void *, void *), BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(void *);
+extern void BSTEventSource_RegisterSink_ShowingWideSubtitleEvent(void *, void *), BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(void *);
 template <>
 __forceinline BSTValueEventSource<
     ShowingLongSubtitleEvent>::BSTValueEventSource()
     : value(false), engaged(true) {
 
-  if (!BSTSingletonSDMBase_pinstanceS_145)
-    BSTSingletonSDMBase_pinstanceS_145 = BSTGlobalEvent_EventSource_ctor_HUDCompass(BSTSingletonSDMOpStaticBuffer_cBuffer_45, BSTSingletonSDMBase_pinstanceS_8 + 16);
-  BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_ShowingLongSubtitleEvent(BSTSingletonSDMBase_pinstanceS_145 + 16, this);
+  if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent)
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingLongSubtitleEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingLongSubtitleEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+  BSTEventSource_RegisterSink_ShowingLongSubtitleEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent + 16, this);
   BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(this);
 }
 template <>
@@ -128,9 +128,9 @@ __forceinline BSTValueEventSource<
     ShowingWideSubtitleEvent>::BSTValueEventSource()
     : value(false), engaged(true) {
 
-  if (!BSTSingletonSDMBase_pinstanceS_130)
-    BSTSingletonSDMBase_pinstanceS_130 = BSTGlobalEvent_EventSource_ctor_HUDActionPointMeter(BSTSingletonSDMOpStaticBuffer_cBuffer_31, BSTSingletonSDMBase_pinstanceS_8 + 16);
-  BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent(BSTSingletonSDMBase_pinstanceS_130 + 16, this);
+  if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent)
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 16);
+  BSTEventSource_RegisterSink_ShowingWideSubtitleEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent + 16, this);
   BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(this);
 }
 
@@ -576,7 +576,7 @@ void BSGFxObject::InvokeT<Scaleform::GFx::Value>(const char* apMemberName, Scale
 }   // namespace ns_BSGFxObject_InvokeT_Scaleform_GFx_Value
 
 // @f4 0x140ad6a70
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDSubtitleText {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDSubtitleDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -601,7 +601,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_251;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -643,14 +643,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_251 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDSubtitleText
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDSubtitleDisplayEvent
 
 // @f4 0x140ad6b20
 namespace ns_BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_ctor {
@@ -677,7 +677,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTSingletonSDMBase_pinstanceS_252;
+extern BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -719,7 +719,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_252 = static_cast<BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent = static_cast<BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -800,25 +800,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -866,7 +866,7 @@ public:
 }
 
 // The global source of HUDSubtitleDisplayEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTSingletonSDMBase_pinstanceS_252;
+extern BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent;
 
 // Receives a value event and keeps the latest value.  src: RTTI
 template <class Event>
@@ -888,8 +888,8 @@ public:
 template <>
 BSTValueEventSink<HUDSubtitleDisplayEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_252) {
-        BSTSingletonSDMBase_pinstanceS_252->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent->source.UnregisterSink(this);
     }
 }
 }   // namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_dtor
@@ -912,7 +912,7 @@ struct SubtitleEventHub {
     uint64_t sourceState[2];
     BSTEventSource<HUDSubtitleDisplayEvent> source;
 };
-extern SubtitleEventHub* BSTSingletonSDMBase_pinstanceS_252;
+extern SubtitleEventHub* BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent;
 template<class T> struct __declspec(align(8)) OptionalSubtitleValue {
     unsigned char storage[sizeof(T)];
     bool initialized;
@@ -926,7 +926,7 @@ template<class T> struct __declspec(align(8)) OptionalSubtitleValue {
 template<class T> class BSTValueEventSink : public BSTEventSink<T> {
 public:
     virtual ~BSTValueEventSink() {
-        if(BSTSingletonSDMBase_pinstanceS_252) BSTSingletonSDMBase_pinstanceS_252->source.UnregisterSink(this);
+        if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent) BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent->source.UnregisterSink(this);
     }
     struct BSTEventValueData {
         OptionalSubtitleValue<HUDSubtitleDisplayData> OptionalValue;
@@ -1092,12 +1092,12 @@ public:
 };
 
 // BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>'s singleton pointer
-extern BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTSingletonSDMBase_pinstanceS_252;
+extern BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>* BSTGlobalEvent::EventSource<HUDSubtitleDisplayEvent>::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_252;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent;
 }
 
 template <class Event>

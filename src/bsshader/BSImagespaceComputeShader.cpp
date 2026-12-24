@@ -17,18 +17,18 @@ struct Object
 	char pad120[0x98];
 	unsigned char u1b8;
 };
-extern void* BSImagespaceComputeShader_vftable[];
+extern void* BSImagespaceComputeShader_vftable_NiRefObject[];
 void BSImagespaceShader_ctor(Object* apThis);
-extern void* BSImagespaceComputeShader_vftable_2[];
-extern void* BSImagespaceComputeShader_vftable_3[];
+extern void* BSImagespaceComputeShader_vftable_BSReloadShaderI[];
+extern void* BSImagespaceComputeShader_vftable[];
 
 Object* BSImagespaceComputeShader_ctor(Object* apThis)
 {
 	BSImagespaceShader_ctor(apThis);
-	apThis->pVtable = BSImagespaceComputeShader_vftable;
+	apThis->pVtable = BSImagespaceComputeShader_vftable_NiRefObject;
 	apThis->u1b8 = 1;
-	apThis->pVtable10 = BSImagespaceComputeShader_vftable_2;
-	apThis->pVtable118 = BSImagespaceComputeShader_vftable_3;
+	apThis->pVtable10 = BSImagespaceComputeShader_vftable_BSReloadShaderI;
+	apThis->pVtable118 = BSImagespaceComputeShader_vftable;
 	return apThis;
 }
 }   // namespace ns_BSImagespaceComputeShader_ctor
@@ -43,16 +43,16 @@ struct Object
 	char pad18[0x100];
 	void** pVtable118;
 };
+extern void* BSImagespaceComputeShader_vftable_NiRefObject[];
+extern void* BSImagespaceComputeShader_vftable_BSReloadShaderI[];
 extern void* BSImagespaceComputeShader_vftable[];
-extern void* BSImagespaceComputeShader_vftable_2[];
-extern void* BSImagespaceComputeShader_vftable_3[];
 void BSImagespaceShader_dtor(Object* apThis);
 
 void BSImagespaceComputeShader_dtor(Object* apThis)
 {
-	apThis->pVtable = BSImagespaceComputeShader_vftable;
-	apThis->pVtable10 = BSImagespaceComputeShader_vftable_2;
-	apThis->pVtable118 = BSImagespaceComputeShader_vftable_3;
+	apThis->pVtable = BSImagespaceComputeShader_vftable_NiRefObject;
+	apThis->pVtable10 = BSImagespaceComputeShader_vftable_BSReloadShaderI;
+	apThis->pVtable118 = BSImagespaceComputeShader_vftable;
 	BSImagespaceShader_dtor(apThis);
 }
 }   // namespace ns_BSImagespaceComputeShader_dtor
@@ -74,19 +74,19 @@ struct BSImagespaceComputeShader {
 };
 
 // src: RTTI vtable ??_7BSImagespaceComputeShader@@6B@
-extern const void* const BSImagespaceComputeShader_vftable[];
+extern const void* const BSImagespaceComputeShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSImagespaceComputeShader@@6BBSReloadShaderI@@@
-extern const void* const BSImagespaceComputeShader_vftable_2[];
+extern const void* const BSImagespaceComputeShader_vftable_BSReloadShaderI[];
 // src: RTTI vtable ??_7BSImagespaceComputeShader@@6BImageSpaceEffect@@@
-extern const void* const BSImagespaceComputeShader_vftable_3[];
+extern const void* const BSImagespaceComputeShader_vftable[];
 void BSImagespaceShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSImagespaceComputeShader vtable)
 BSImagespaceComputeShader* BSImagespaceComputeShader_ScalarDeletingDestructor(BSImagespaceComputeShader* object, uint32_t flags)
 {
-    object->vtable = BSImagespaceComputeShader_vftable;
-    object->vtableBSReloadShaderI = BSImagespaceComputeShader_vftable_2;
-    object->vtableImageSpaceEffect = BSImagespaceComputeShader_vftable_3;
+    object->vtable = BSImagespaceComputeShader_vftable_NiRefObject;
+    object->vtableBSReloadShaderI = BSImagespaceComputeShader_vftable_BSReloadShaderI;
+    object->vtableImageSpaceEffect = BSImagespaceComputeShader_vftable;
     BSImagespaceShader_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

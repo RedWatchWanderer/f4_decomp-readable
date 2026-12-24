@@ -48,7 +48,7 @@ struct FanFgFileDataS {
 extern bool writeCoordData(FutBinaryFileC *, unsigned, unsigned, unsigned, unsigned,
                            const FR2MatrixVTC<float> *, const FR2MatrixVTC<float> *,
                            const FR2MatrixVTC<float> *, const FR2MatrixVTC<float> *);
-extern void fr2Assert_char_int(const char *file, int line);
+extern void fr2Assert(const char *file, int line);
 // This call consumes the samples after quantization and the JPEG bytes in the output file.
 extern bool FutBinaryFileC_write(FutBinaryFileC *, const void *, unsigned, unsigned);
 enum FutErrorCodeE { FutInvalidData = 6 };
@@ -80,7 +80,7 @@ bool fanWriteFgFile(const std::string &fname, const FanFgFileDataS &fgData) {
                 for (int col = 0; col < 2; ++col) {
                     unsigned count = fgData.residualCtrls[i].resMode[row][col].ncols;
                     if (count != fgData.coord[row][col].nrows)
-                        fr2Assert_char_int("FanFgFile.cpp", 679);
+                        fr2Assert("FanFgFile.cpp", 679);
                     if (count != fgData.coord[row][col].nrows) {
                         futSetLastError(FutInvalidData, fname);
                         return false;

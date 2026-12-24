@@ -6,23 +6,23 @@
 #include <new>
 
 // @f4 0x140305d60
-namespace ns_lambda_3917b636_operator_call_BGSTalkingActivator {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSTalkingActivator(const uint32_t& key, void* const& item)
+bool BGSTalkingActivator_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSTalkingActivator
+}   // namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call
 
 // @f4 0x140305db0
-namespace ns_lambda_4b841932_operator_call_BGSTalkingActivator {
+namespace ns_BGSTalkingActivator_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -30,36 +30,36 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSTalkingActivator(void* context, ManagedObject* const& object)
+bool BGSTalkingActivator_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSTalkingActivator
+}   // namespace ns_BGSTalkingActivator_lambda_4b841932_operator_call
 
 // @f4 0x140305e00
 namespace ns_BGSTalkingActivator_ctor {
-extern const void* BGSTalkingActivator_vftable;
-extern const void* BGSTalkingActivator_vftable_2;
-extern const void* BGSTalkingActivator_vftable_3;
-extern const void* BGSTalkingActivator_vftable_4;
-extern const void* BGSTalkingActivator_vftable_5;
-extern const void* BGSTalkingActivator_vftable_6;
-extern const void* BGSTalkingActivator_vftable_7;
-extern const void* BGSTalkingActivator_vftable_8;
-extern const void* BGSTalkingActivator_vftable_9;
-extern const void* BGSTalkingActivator_vftable_10;
+extern const void* BGSTalkingActivator_vftable_TESBoundAnimObject;
+extern const void* BGSTalkingActivator_vftable_TESFullName;
+extern const void* BGSTalkingActivator_vftable_BGSModelMaterialSwap;
+extern const void* BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+extern const void* BGSTalkingActivator_vftable_BGSOpenCloseForm;
+extern const void* BGSTalkingActivator_vftable_BaseFormComponent;
+extern const void* BGSTalkingActivator_vftable_IKeywordFormBase;
+extern const void* BGSTalkingActivator_vftable_BGSPropertySheet;
+extern const void* BGSTalkingActivator_vftable_BGSForcedLocRefType;
+extern const void* BGSTalkingActivator_vftable_BGSNativeTerminalForm;
 
 struct TalkingActivator
 {
@@ -117,18 +117,18 @@ void TESObjectACTI_InitializeData(TalkingActivator* activator);
 TalkingActivator* BGSTalkingActivator_ctor(TalkingActivator* activator)
 {
     TESObjectACTI_ctor(activator);
-    activator->formVtable = &BGSTalkingActivator_vftable;
-    activator->nameVtable = &BGSTalkingActivator_vftable_2;
+    activator->formVtable = &BGSTalkingActivator_vftable_TESBoundAnimObject;
+    activator->nameVtable = &BGSTalkingActivator_vftable_TESFullName;
     activator->formType = 0x1c;
-    activator->modelVtable = &BGSTalkingActivator_vftable_3;
+    activator->modelVtable = &BGSTalkingActivator_vftable_BGSModelMaterialSwap;
     activator->voiceType = 0;
-    activator->destructionVtable = &BGSTalkingActivator_vftable_4;
-    activator->openCloseVtable = &BGSTalkingActivator_vftable_5;
-    activator->keywordVtable = &BGSTalkingActivator_vftable_6;
-    activator->propertyVtable = &BGSTalkingActivator_vftable_7;
-    activator->soundVtable = &BGSTalkingActivator_vftable_8;
-    activator->activationVtable = &BGSTalkingActivator_vftable_9;
-    activator->interactionVtable = &BGSTalkingActivator_vftable_10;
+    activator->destructionVtable = &BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+    activator->openCloseVtable = &BGSTalkingActivator_vftable_BGSOpenCloseForm;
+    activator->keywordVtable = &BGSTalkingActivator_vftable_BaseFormComponent;
+    activator->propertyVtable = &BGSTalkingActivator_vftable_IKeywordFormBase;
+    activator->soundVtable = &BGSTalkingActivator_vftable_BGSPropertySheet;
+    activator->activationVtable = &BGSTalkingActivator_vftable_BGSForcedLocRefType;
+    activator->interactionVtable = &BGSTalkingActivator_vftable_BGSNativeTerminalForm;
     TESObjectACTI_InitializeData(activator);
     return activator;
 }
@@ -138,16 +138,16 @@ TalkingActivator* BGSTalkingActivator_ctor(TalkingActivator* activator)
 namespace ns_BGSTalkingActivator_dtor {
 // Reference: saved FNV teskey.cpp destructor ordering; ABI storage-view approach from own task0988.
 // src: original RTTI vtable groups identify BGSTalkingActivator and component offsets.
-extern const unsigned char BGSTalkingActivator_vftable[];
-extern const unsigned char BGSTalkingActivator_vftable_2[];
-extern const unsigned char BGSTalkingActivator_vftable_3[];
-extern const unsigned char BGSTalkingActivator_vftable_4[];
-extern const unsigned char BGSTalkingActivator_vftable_5[];
-extern const unsigned char BGSTalkingActivator_vftable_6[];
-extern const unsigned char BGSTalkingActivator_vftable_7[];
-extern const unsigned char BGSTalkingActivator_vftable_8[];
-extern const unsigned char BGSTalkingActivator_vftable_9[];
-extern const unsigned char BGSTalkingActivator_vftable_10[];
+extern const unsigned char BGSTalkingActivator_vftable_TESBoundAnimObject[];
+extern const unsigned char BGSTalkingActivator_vftable_TESFullName[];
+extern const unsigned char BGSTalkingActivator_vftable_BGSModelMaterialSwap[];
+extern const unsigned char BGSTalkingActivator_vftable_BGSDestructibleObjectForm[];
+extern const unsigned char BGSTalkingActivator_vftable_BGSOpenCloseForm[];
+extern const unsigned char BGSTalkingActivator_vftable_BaseFormComponent[];
+extern const unsigned char BGSTalkingActivator_vftable_IKeywordFormBase[];
+extern const unsigned char BGSTalkingActivator_vftable_BGSPropertySheet[];
+extern const unsigned char BGSTalkingActivator_vftable_BGSForcedLocRefType[];
+extern const unsigned char BGSTalkingActivator_vftable_BGSNativeTerminalForm[];
 struct BGSTalkingActivator;void TESObjectACTI_dtor(BGSTalkingActivator*);
 struct BGSTalkingActivator {
 const void* vtable0;
@@ -187,16 +187,16 @@ unsigned __int64 field108;
 const void* vtable110;
 void TESObjectACTI_ClearData();~BGSTalkingActivator();};
 BGSTalkingActivator::~BGSTalkingActivator(){
-vtable0=BGSTalkingActivator_vftable;
-vtable68=BGSTalkingActivator_vftable_2;
-vtable78=BGSTalkingActivator_vftable_3;
-vtableb8=BGSTalkingActivator_vftable_4;
-vtablec8=BGSTalkingActivator_vftable_5;
-vtabled0=BGSTalkingActivator_vftable_6;
-vtabled8=BGSTalkingActivator_vftable_7;
-vtablef0=BGSTalkingActivator_vftable_8;
-vtable100=BGSTalkingActivator_vftable_9;
-vtable110=BGSTalkingActivator_vftable_10;
+vtable0=BGSTalkingActivator_vftable_TESBoundAnimObject;
+vtable68=BGSTalkingActivator_vftable_TESFullName;
+vtable78=BGSTalkingActivator_vftable_BGSModelMaterialSwap;
+vtableb8=BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
+vtablec8=BGSTalkingActivator_vftable_BGSOpenCloseForm;
+vtabled0=BGSTalkingActivator_vftable_BaseFormComponent;
+vtabled8=BGSTalkingActivator_vftable_IKeywordFormBase;
+vtablef0=BGSTalkingActivator_vftable_BGSPropertySheet;
+vtable100=BGSTalkingActivator_vftable_BGSForcedLocRefType;
+vtable110=BGSTalkingActivator_vftable_BGSNativeTerminalForm;
 TESObjectACTI_ClearData();TESObjectACTI_dtor(this);}
 }   // namespace ns_BGSTalkingActivator_dtor
 
@@ -230,7 +230,7 @@ void TESForm_LoadForm(BGSTalkingActivator* form, TESFile* file);    // base clas
 void TESForm_SetInitialized(BGSTalkingActivator* form, int flags);
 uint32_t TESFile_GetTESChunk(TESFile* file);                           // current chunk id
 bool TESFile_NextChunk(TESFile* file);                               // advances to the next chunk
-void TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);  // reads the chunk data
+void TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);  // reads the chunk data
 void TESObjectACTI_LoadActivatorData(BGSTalkingActivator* form, TESFile* file);    // activator chunk handler
 
 // src: RTTI (BGSTalkingActivator vtable slot 9, TESForm::Load)
@@ -242,7 +242,7 @@ bool BGSTalkingActivator_Load(BGSTalkingActivator* form, TESFile* file)
         switch (chunk) {
         case 0x4D414E56: {   // 'VNAM'
             uint32_t voiceTypeID = 0;
-            TESFile_GetChunkData_void_u_int(file, &voiceTypeID, 4);
+            TESFile_GetChunkData_uint(file, &voiceTypeID, 4);
             form->voiceType = (BGSVoiceType*)(uintptr_t)voiceTypeID;
             break;
         }
@@ -348,7 +348,7 @@ void* BGSTalkingActivator_GetTempRef(Obj* self) { return self->m_value; }
 // @f4 0x140306390
 namespace ns_BGSTalkingActivator_SaveGame {
 uint64_t TESObjectACTI_SaveGame();
-uint64_t BGSSaveGameBuffer_SaveFormID_TESForm_u_int(uint64_t, uint64_t, uint32_t);
+uint64_t BGSSaveGameBuffer_SaveFormID_TESForm(uint64_t, uint64_t, uint32_t);
 
 void BGSTalkingActivator_SaveGame(uint64_t arg1, uint64_t arg2)
 {
@@ -358,7 +358,7 @@ void BGSTalkingActivator_SaveGame(uint64_t arg1, uint64_t arg2)
         return;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x148);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(arg2, value3, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(arg2, value3, 0);
     return;
 }
 }   // namespace ns_BGSTalkingActivator_SaveGame
@@ -417,7 +417,7 @@ extern "C" void BGSTalkingActivator_Revert(Obj* self, Param* param)
 }   // namespace ns_BGSTalkingActivator_Revert
 
 // @f4 0x1403064a0
-namespace ns_lambda_f1fb2522_operator_call {
+namespace ns_BGSTalkingActivator_lambda_f1fb2522_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -430,17 +430,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_f1fb2522_operator_call(void* self, Closable21e* target)
+int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_f1fb2522_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_f1fb2522_operator_call
 
 // @f4 0x1403064d0
-namespace ns_lambda_f1fb2522_helper_func_cdecl {
+namespace ns_BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -453,100 +453,100 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_f1fb2522_helper_func_cdecl(Closable221* self)
+int BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_f1fb2522_helper_func_cdecl
+}   // namespace ns_BGSTalkingActivator_lambda_f1fb2522_helper_func_cdecl
 
 // @f4 0x140306510
-namespace ns_lambda_d2c7115f_operator_call {
+namespace ns_BGSTalkingActivator_lambda_d2c7115f_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_d2c7115f_operator_call(Target** slot)
+int BGSTalkingActivator_lambda_d2c7115f_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_d2c7115f_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_d2c7115f_operator_call
 
 // @f4 0x140306540
-namespace ns_lambda_7e6eeaeb_operator_call {
+namespace ns_BGSTalkingActivator_lambda_7e6eeaeb_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_7e6eeaeb_operator_call(Target** slot)
+int BGSTalkingActivator_lambda_7e6eeaeb_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_7e6eeaeb_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_7e6eeaeb_operator_call
 
 // @f4 0x140306570
-namespace ns_lambda_7f3217cc_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTalkingActivator_lambda_7f3217cc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_7f3217cc_operator_call(const uint32_t& key, void* const& item)
+bool BGSTalkingActivator_lambda_7f3217cc_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_7f3217cc_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_7f3217cc_operator_call
 
 // @f4 0x1403065f0
-namespace ns_lambda_d0f9c740_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSTalkingActivator_lambda_d0f9c740_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d0f9c740_operator_call(const uint32_t& key, void* const& item)
+bool BGSTalkingActivator_lambda_d0f9c740_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_d0f9c740_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_d0f9c740_operator_call
 
 // @f4 0x140306680
-namespace ns_lambda_8d73318d_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSTalkingActivator_lambda_8d73318d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_8d73318d_operator_call(void*, void* entry)
+bool BGSTalkingActivator_lambda_8d73318d_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_8d73318d_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_8d73318d_operator_call
 
 // @f4 0x1403066a0
-namespace ns_lambda_8d73318d_helper_func_cdecl {
+namespace ns_BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_8d73318d_helper_func_cdecl(void** handle)
+bool BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_8d73318d_helper_func_cdecl
+}   // namespace ns_BGSTalkingActivator_lambda_8d73318d_helper_func_cdecl
 
 // @f4 0x1403066f0
-namespace ns_lambda_23243045_operator_call {
+namespace ns_BGSTalkingActivator_lambda_23243045_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -554,26 +554,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_23243045_operator_call(void* context, ManagedObject* const& object)
+bool BGSTalkingActivator_lambda_23243045_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_23243045_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_23243045_operator_call
 
 // @f4 0x140306740
-namespace ns_lambda_23243045_helper_func_cdecl {
+namespace ns_BGSTalkingActivator_lambda_23243045_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -581,26 +581,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_23243045_helper_func_cdecl(ManagedObject* const& object)
+bool BGSTalkingActivator_lambda_23243045_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_23243045_helper_func_cdecl
+}   // namespace ns_BGSTalkingActivator_lambda_23243045_helper_func_cdecl
 
 // @f4 0x1403067e0
-namespace ns_lambda_4adb17b1_operator_call {
+namespace ns_BGSTalkingActivator_lambda_4adb17b1_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -625,22 +625,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_4adb17b1_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_4adb17b1_operator_call
 
 // @f4 0x140306820
-namespace ns_lambda_ce6a7617_operator_call {
+namespace ns_BGSTalkingActivator_lambda_ce6a7617_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_ce6a7617_operator_call(void* apArg1)
+int BGSTalkingActivator_lambda_ce6a7617_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_ce6a7617_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_ce6a7617_operator_call
 
 // @f4 0x140306860
-namespace ns_lambda_a16b0356_operator_call {
+namespace ns_BGSTalkingActivator_lambda_a16b0356_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -658,13 +658,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_a16b0356_operator_call(TypeMatcher* matcher, Form** slot)
+int BGSTalkingActivator_lambda_a16b0356_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_a16b0356_operator_call
+}   // namespace ns_BGSTalkingActivator_lambda_a16b0356_operator_call
 
 // @f4 0x140306890
 namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_ctor {
@@ -1237,44 +1237,44 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSTalkingActivator
 
 // @f4 0x1429c2920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator
 
 // @f4 0x1429c2930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator
 
 // @f4 0x1429c2940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator
 
 // @f4 0x1429c2950
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator
 
 // @f4 0x1429c2960
 namespace ns_init_DEG_15_BGSTalkingActivator {
@@ -1302,11 +1302,11 @@ void init_DEG_1_BGSTalkingActivator()
 // @f4 0x1429c29a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator {
 extern unsigned char EmptyIdentifierSC_BGSTalkingActivator[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSTalkingActivator, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSTalkingActivator, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSTalkingActivator
 
@@ -1369,7 +1369,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSTalkingActivator()
 // @f4 0x1429c2a50
 namespace ns_init_sTalkingActivatorFactory {
 extern const unsigned char ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_vftable[]; // src: PDB 1.10.155 (ConcreteObjectFormFactory<BGSTalkingActivator,28,33,0>::vftable)
-extern unsigned __int64 sTalkingActivatorFactory_BGSTalkingActivator; // src: PDB 1.10.155 (sTalkingActivatorFactory)
+extern unsigned __int64 sTalkingActivatorFactory; // src: PDB 1.10.155 (sTalkingActivatorFactory)
 
 void IFormFactory_RegisterFormFactory(unsigned char formType, void* factory); // src: PDB 1.10.155 (IFormFactory::RegisterFormFactory)
 __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
@@ -1378,8 +1378,8 @@ void atexit_sTalkingActivatorFactory(void); // src: PDB 1.10.155 (dynamic atexit
 // src: PDB 1.10.155 (anonymous namespace dynamic initializer for sTalkingActivatorFactory)
 __int64 init_sTalkingActivatorFactory()
 {
-    IFormFactory_RegisterFormFactory(0x1Cu, &sTalkingActivatorFactory_BGSTalkingActivator);
-    sTalkingActivatorFactory_BGSTalkingActivator = (unsigned __int64)ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_vftable;
+    IFormFactory_RegisterFormFactory(0x1Cu, &sTalkingActivatorFactory);
+    sTalkingActivatorFactory = (unsigned __int64)ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_vftable;
     return atexit_atonexit((__int64)atexit_sTalkingActivatorFactory);
 }
 }   // namespace ns_init_sTalkingActivatorFactory
@@ -1431,12 +1431,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1448,37 +1448,37 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSTalkingActivator
 
 // @f4 0x142b63790
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSTalkingActivator
 
 // @f4 0x142b637a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSTalkingActivator
 
 // @f4 0x142b637b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSTalkingActivator
 
 // @f4 0x142b637c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTalkingActivator_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSTalkingActivator

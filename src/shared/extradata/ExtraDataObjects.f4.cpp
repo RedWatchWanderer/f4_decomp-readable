@@ -1,4 +1,8 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,13 +14,17 @@
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
+#include "BSHandleRefObject.h"
+#include "BSUntypedPointerHandle_21_5.h"
+#include <string.h>
+#include "Actor.h"
+#include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
-#include <string.h>
-#include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
+#include "hkPlanarPrelude.h"
 
 // @f4 0x1400b71e0
 namespace ns_ExtraAnimGraphManager_dtor {
@@ -31,309 +39,6 @@ struct ExtraAnimGraphManager : BSExtraData { Ptr ptr; virtual ~ExtraAnimGraphMan
 // src: RTTI
 ExtraAnimGraphManager::~ExtraAnimGraphManager() { ptr.Reset(); }
 }   // namespace ns_ExtraAnimGraphManager_dtor
-
-// @f4 0x1400b72e0
-namespace ns_ExtraDismemberedLimbs_ctor {
-// One piece of extra data on a reference.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class BSExtraData {
-public:
-    BSExtraData(uint8_t type) : next(0), flags(0), type(type) {}
-    virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
-};
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The limbs cut off an actor.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class ExtraDismemberedLimbs : public BSExtraData {
-public:
-    ExtraDismemberedLimbs();
-    ~ExtraDismemberedLimbs();
-
-    uint32_t limbs;
-    bool processed;
-    BSTArray data;
-    void* weapon;
-    int64_t formID;
-};
-
-// src: modding community (Buffout 4 PDB)
-ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), processed(false), weapon(0), formID(-1)
-{
-}
-}   // namespace ns_ExtraDismemberedLimbs_ctor
-
-// @f4 0x1400b7350
-namespace ns_ExtraDismemberedLimbs_dtor {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-extern void BSTArrayBase_dtor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-    char extraData[16];
-};
-
-class LimbObject {
-public:
-    virtual ~LimbObject();
-    long refCount;
-};
-struct LimbEntry {
-    void* part;
-    LimbObject* object;
-    ~LimbEntry() {
-        LimbObject* retained = object;
-        if (retained && _InterlockedDecrement(&retained->refCount) == 0)
-            delete retained;
-    }
-};
-template<class T>
-class LimbArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    ~LimbArray() {
-        T* item = static_cast<T*>(data);
-        if (item) {
-            for (unsigned int count = size; count; --count, ++item)
-                item->~T();
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-struct DismemberedLimb {
-    struct Entries : BSTArrayHeapAllocator, BSTArrayBase {} entries;
-    const char* name;
-    static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), memory, false);
-    }
-};
-class ExtraDismemberedLimbs : public BSExtraData {
-public:
-    unsigned short sLimbs, AppliedTo3D;
-    bool bEaten;
-    LimbArray<DismemberedLimb*> DismemberedLimbs;
-    void* pDeathObject;
-    int eCauseofDeath, eLastHitLimb;
-    virtual ~ExtraDismemberedLimbs();
-};
-
-extern void BSFixedString_dtor(const char**);
-
-// src: PC_PDB_2019 0x1400b7350
-ExtraDismemberedLimbs::~ExtraDismemberedLimbs()
-{
-    for (unsigned int i = 0; i < DismemberedLimbs.size; ++i) {
-        DismemberedLimb* limb = static_cast<DismemberedLimb**>(DismemberedLimbs.data)[i];
-        if (limb) {
-            BSFixedString_dtor(&limb->name);
-            LimbEntry* item = static_cast<LimbEntry*>(limb->entries.data);
-            if (item) {
-                const unsigned int size = limb->entries.size;
-                for (unsigned int index = 0; index < size; ++index) {
-                    item->~LimbEntry();
-                    ++item;
-                }
-                limb->entries.Deallocate();
-                limb->entries.size = 0;
-            }
-            BSTArrayBase_dtor(&limb->entries);
-            BSTArrayHeapAllocator_dtor(&limb->entries);
-            DismemberedLimb::operator delete(limb);
-        }
-    }
-}
-}   // namespace ns_ExtraDismemberedLimbs_dtor
-
-// @f4 0x1400b7490
-namespace ns_ExtraDismemberedLimbs_Dismember {
-extern __declspec(thread) unsigned etMemContextS_2;
-struct MemoryContextScope {
-  unsigned previous;
-  explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
-  }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
-};
-
-class MemoryManager;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment,
-                           bool abAlignmentRequired) throw();
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self) throw();
-extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
-
-class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString *self) throw();
-extern BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *self,
-                                    const BSFixedString &aRhs) throw();
-
-class BSFixedString {
-public:
-  const char *pString;
-  BSFixedString() { BSFixedString_ctor_void(this); }
-  BSFixedString &operator=(const BSFixedString &aRhs) {
-    return BSFixedString_operator_assign_BSFixedString(this, aRhs);
-  }
-};
-
-template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
-  BSTArray() {
-    BSTArrayHeapAllocator_ctor(this);
-    BSTArrayBase_ctor(this);
-  }
-  T &operator[](unsigned index) { return static_cast<T *>(data)[index]; }
-  unsigned Add(const T &value) {
-    uint32_t uiCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    unsigned index = AddUninitialized(functor, uiCapacity, sizeof(T));
-    if (index != unsigned(-1))
-      new (static_cast<T *>(data) + index) T(value);
-    return index;
-  }
-};
-
-class BGSObjectInstance;
-extern bool CompareArrays_ExtraDataObjects_3(const BSTArray<BGSObjectInstance> &arArray,
-                          const BSTArray<BGSObjectInstance> &arOtherArray) throw();
-extern void BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(BSTArray<BGSObjectInstance> *self,
-                          bool abFreeMemory) throw();
-
-struct DismemberedLimb {
-  BSTArray<BGSObjectInstance> Objects;
-  BSFixedString SeverRoot;
-  float fOffset;
-  unsigned char eLimb;
-  bool bExploded;
-  bool bHidden;
-  bool bUnused;
-  bool bApplied;
-
-  DismemberedLimb()
-      : fOffset(0), eLimb(0), bExploded(false), bHidden(false), bUnused(false),
-        bApplied(false) {}
-
-  static void *operator new(size_t bytes) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                         bytes, 0, false);
-  }
-};
-
-class BipedAnim;
-extern void BipedAnim_BuildObjectArray(BipedAnim *self,
-                          BSTArray<BGSObjectInstance> &arObjectArray) throw();
-
-class TESObjectREFR {
-public:
-  struct Methods {
-    void *baseMethods[162];
-    BipedAnim **(*GetBiped)(TESObjectREFR *);
-  } *methods;
-  char formState[0x12];
-  unsigned char formType;
-};
-class Actor : public TESObjectREFR {
-public:
-  BipedAnim **GetBiped() throw() { return methods->GetBiped(this); }
-};
-class PlayerCharacter;
-extern PlayerCharacter *pPlayer_2;
-
-class BSExtraData {
-public:
-  virtual ~BSExtraData();
-  char extraData[0x10];
-};
-
-namespace BGSBodyPartDefs {
-enum LIMB_ENUM {};
-}
-
-class ExtraDismemberedLimbs : public BSExtraData {
-public:
-  unsigned short sLimbs;
-  unsigned short AppliedTo3D;
-  bool bEaten;
-  BSTArray<DismemberedLimb *> DismemberedLimbs;
-  void *pDeathObject;
-  int eCauseofDeath;
-  int eLastHitLimb;
-
-  void Dismember(TESObjectREFR *apRef, BGSBodyPartDefs::LIMB_ENUM aeLimb,
-                 bool abExplodedLimb, const BSFixedString &arSeverRoot,
-                 float afOffset);
-};
-
-// src: PC_PDB_2019 0x1400b7490
-void ExtraDismemberedLimbs::Dismember(TESObjectREFR *apRef,
-                                      BGSBodyPartDefs::LIMB_ENUM aeLimb,
-                                      bool abExplodedLimb,
-                                      const BSFixedString &arSeverRoot,
-                                      float afOffset) {
-  MemoryContextScope context(0x5e);
-  if (!(sLimbs & (1 << aeLimb))) {
-    sLimbs |= 1 << aeLimb;
-    DismemberedLimb *plimb = new DismemberedLimb;
-    unsigned index = DismemberedLimbs.Add(plimb);
-    plimb->SeverRoot = arSeverRoot;
-    plimb->eLimb = static_cast<unsigned char>(aeLimb);
-    plimb->bExploded = abExplodedLimb;
-    plimb->fOffset = afOffset;
-    plimb->bHidden = false;
-    if (abExplodedLimb) {
-      plimb->bHidden = true;
-    } else if (apRef) {
-      Actor *pactor =
-          apRef->formType == 0x41 ? static_cast<Actor *>(apRef) : 0;
-      if (pactor && apRef != reinterpret_cast<TESObjectREFR *>(pPlayer_2)) {
-        BipedAnim_BuildObjectArray(*pactor->GetBiped(), plimb->Objects);
-        if (index) {
-          for (int i = index - 1; i >= 0; --i) {
-            DismemberedLimb *pother = DismemberedLimbs[i];
-            if (!pother->bHidden) {
-              if (CompareArrays_ExtraDataObjects_3(pother->Objects, plimb->Objects)) {
-                plimb->bHidden = true;
-                BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_Clear(&plimb->Objects, true);
-              }
-              break;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-}   // namespace ns_ExtraDismemberedLimbs_Dismember
 
 // @f4 0x1400b8170
 namespace ns_ExtraTeleport_dtor {
@@ -452,24 +157,11 @@ ExtraRagDollData::~ExtraRagDollData()
 }
 }   // namespace ns_ExtraRagDollData_dtor
 
-// @f4 0x1400b9110
-namespace ns_ExtraUsedMarkers_ctor {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraUsedMarkers : BSExtraData { Arr arr; ExtraUsedMarkers(); virtual ~ExtraUsedMarkers(); };
-ExtraUsedMarkers::ExtraUsedMarkers() : BSExtraData(0x12) {}
-}   // namespace ns_ExtraUsedMarkers_ctor
-
 // @f4 0x1400b91c0
 namespace ns_ExtraUsedMarkers_SetMarkerUsed {
 // Marks or clears an actor's use of one furniture marker of the owning reference.
 
-extern __declspec(thread) uint32_t etMemContextS_2; // current allocation context of this thread
+extern __declspec(thread) uint32_t etMemContextS; // current allocation context of this thread
 
 // src: PC_PDB_2019 (class name)
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -538,8 +230,8 @@ private:
 
 // Sets the thread's allocation context for the lifetime of the scope.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t uiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = uiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(uint32_t uiContext) : uiSaved(etMemContextS) { etMemContextS = uiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -583,19 +275,6 @@ void ExtraUsedMarkers::SetMarkerUsed(unsigned int auiMarkerIndex, Actor& arActor
 }
 }   // namespace ns_ExtraUsedMarkers_SetMarkerUsed
 
-// @f4 0x1400b93b0
-namespace ns_ExtraReservedMarkers_ctor {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraReservedMarkers : BSExtraData { Arr arr; ExtraReservedMarkers(); virtual ~ExtraReservedMarkers(); };
-ExtraReservedMarkers::ExtraReservedMarkers() : BSExtraData(0x7e) {}
-}   // namespace ns_ExtraReservedMarkers_ctor
-
 // @f4 0x1400b9450
 namespace ns_ExtraReservedMarkers_SetMarkerReserved {
 // The handle value types.  src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 4 bytes)
@@ -636,8 +315,8 @@ extern float fReservationExpirationSeconds_uValue_str;
 // Files the allocations made while it lives under one memory context (reasoned name: the type is not in the symbols).
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -734,7 +413,7 @@ namespace ns_ExtraRunOncePacks_AddRunOncePack {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool zeroed);
@@ -767,10 +446,10 @@ struct AllocationTagScope {
     int previous;
     AllocationTagScope(int tag)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 static void* AllocateNode()
@@ -970,356 +649,293 @@ ExtraLinkedRefChildren::ExtraLinkedRefChildren() : BSExtraData(0x51)
 }
 }   // namespace ns_ExtraLinkedRefChildren_ctor
 
-// @f4 0x1400ba550
-namespace ns_ExtraLinkedRefChildren_dtor {
-// The block of a BSTSmallArray while its elements are stored in the object itself.
-const uint32_t kBlockIsInline = 0x80000000;
+// @f4 0x1400bad50
+#pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+namespace ns_ExtraActivateRef_CompareImpl {
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 
-// The destructor of BSTArrayBase is not declared in the image, so it is called by placeholder
-// as a free function taking the object pointer.
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);
+// src: PC_PDB_2019 0x1400bad50 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types below)
 
-// The heap block of a BSTSmallArray.  The elements live in the object while uiFlags has the
-// inline bit, and on the heap otherwise.
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    void Deallocate();
-
-    uint32_t uiFlags;
-    union {
-        void* data;
-        uint64_t inlineBlock[2];
-    };
-};
-
-template <class T, uint32_t N>
-struct BSTSmallArray {
-    BSTSmallArrayHeapAllocatorCore allocator;
-    BSTArrayBase base;
-
-    ~BSTSmallArray()
-    {
-        void* block = (allocator.uiFlags & kBlockIsInline) ? (void*)allocator.inlineBlock : allocator.data;
-        if (block) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-    uint32_t type;
-};
-
-class ExtraLinkedRefChildren : public BSExtraData {
-public:
-    struct LinkedRefChild {
-        void* object;
-        void* reference;
-    };
-
-    virtual ~ExtraLinkedRefChildren();
-
-    BSTSmallArray<LinkedRefChild, 1> LinkedChildrenA;
-};
-
-// src: PC_PDB_2019 0x1400ba550
-ExtraLinkedRefChildren::~ExtraLinkedRefChildren()
+// src: PDB 1.10.155 (class template NiPointer: member, constructors, destructor, assignments, dereference,
+// conversion, getPtr, comparisons, Acquire and Release); the bodies as the game's own copies of the reference instance have them
+template <class TObject>
+class NiPointer
 {
-}
-}   // namespace ns_ExtraLinkedRefChildren_dtor
-
-// @f4 0x1400ba710
-namespace ns_ExtraPowerLinks_LoadGame {
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-// BSTArrayHeapAllocator and BSTArrayBase constructors and destructors, and the allocator's growth.
-// src: f4decomp_symbols.json
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
-class BGSLoadGameBuffer {
 public:
-    virtual void Unk_00();
-    virtual uint8_t GetVersion();
-
-    uint32_t LoadVariableSizedValue();
-    bool LoadFormID(uint32_t& arFormID);
-    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
+    NiPointer() : m_pObject(0) {}
+    NiPointer(TObject* apObject) : m_pObject(apObject) { m_pObject = Acquire(apObject); }
+    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
+    ~NiPointer() { Release(m_pObject); }
+    NiPointer& operator=(TObject* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            TObject* pOldObject = m_pObject;
+            m_pObject = Acquire(apObject);
+            Release(pOldObject);
+        }
+        return *this;
+    }
+    NiPointer& operator=(const NiPointer& arPtr)
+    {
+        if (m_pObject != arPtr.m_pObject)
+        {
+            TObject* pOldObject = m_pObject;
+            m_pObject = Acquire(arPtr.m_pObject);
+            Release(pOldObject);
+        }
+        return *this;
+    }
+    operator TObject*() const { return m_pObject; }
+    TObject* operator->() const { return m_pObject; }
+    TObject& operator*() const { return *m_pObject; }
+    TObject* getPtr() const { return m_pObject; }
+    bool operator==(TObject* apObject) const { return m_pObject == apObject; }
+    bool operator!=(TObject* apObject) const { return m_pObject != apObject; }
+    bool operator==(const NiPointer& arPtr) const { return m_pObject == arPtr.m_pObject; }
+    bool operator!=(const NiPointer& arPtr) const { return m_pObject != arPtr.m_pObject; }
+protected:
+    TObject* Acquire(TObject* apObject)
+    {
+        if (apObject)
+            apObject->IncRefCount();
+        return apObject;
+    }
+    void Release(TObject* apObject)
+    {
+        if (apObject)
+            apObject->DecRefCount();
+    }
+    TObject* m_pObject;
 };
 
-// The save game buffer of one form.  src: PC_PDB_2019 0x1400ba710 (parameter type)
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {
-};
+class HandleManager;
 
-// The base of every extra data entry.  src: PC_PDB_2019 BSExtraData (layout)
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
 
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
-
-// A BSTArray<ExtraPowerLinks::Element>.  src: f4decomp_symbols.json (Array::Resize)
-template <class T>
-class Unknown_Array {
-public:
-    T* Data() { return static_cast<T*>(allocator.data); }
-
-    T* begin()
-    {
-        T* first = nullptr;
-        if (base.size) {
-            first = Data();
-        }
-        return first;
-    }
-    T* end()
-    {
-        T* last;
-        if (base.size == 0) {
-            last = nullptr;
-        } else {
-            last = Data() + base.size;
-        }
-        return last;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (&Data()[index]) T(item);
-        }
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-class ExtraPowerLinks : public BSExtraData {
-public:
-    // src: PC_PDB_2019 ExtraPowerLinks::Element
-    struct Element {
-        Element(uint32_t auiFormID, uint32_t auiLinkType) : FormID(auiFormID), LinkType(auiLinkType) {}
-        Element(const Element& arElement) : FormID(arElement.FormID), LinkType(arElement.LinkType) {}
-
-        uint32_t FormID;
-        uint32_t LinkType;
-    };
-
-    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-
-    Unknown_Array<Element> PowerLinksA;
-};
-
-// The element array of ExtraPowerLinks.  src: f4decomp_symbols.json (Array::Resize)
-class Array : public Unknown_Array<ExtraPowerLinks::Element> {
-public:
-    bool Resize(uint32_t auiSize);
-};
-
-// A BSTArray<unsigned int> on the stack.
-class Unknown_FormIDArray {
-public:
-    Unknown_FormIDArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    ~Unknown_FormIDArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    uint32_t* Data() { return static_cast<uint32_t*>(allocator.data); }
-    uint32_t& operator[](uint32_t index) { return Data()[index]; }
-
-    uint32_t* begin()
-    {
-        uint32_t* first;
-        if (base.size == 0) {
-            first = nullptr;
-        } else {
-            first = Data();
-        }
-        return first;
-    }
-    uint32_t* end()
-    {
-        uint32_t* last;
-        if (base.size == 0) {
-            last = nullptr;
-        } else {
-            last = Data() + base.size;
-        }
-        return last;
-    }
-
-    bool SetSize(uint32_t auiSize)
-    {
-        if (auiSize && auiSize != base.size && auiSize > allocator.capacity) {
-            bool bResult;
-            if (allocator.capacity == 0) {
-                bResult = BSTArrayHeapAllocator_Allocate(&allocator, auiSize, sizeof(uint32_t));
-            } else {
-                bResult = BSTArrayHeapAllocator_Reallocate(&allocator, auiSize, base.size, 0, 0, sizeof(uint32_t));
-            }
-            if (!bResult) {
-                return false;
-            }
-        }
-        base.size = auiSize;
-        return true;
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Reads the power links from a save game; saves older than version 63 hold only form IDs.  src: PC_PDB_2019 0x1400ba710
-void ExtraPowerLinks::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+// src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
+template <class TUntyped>
+class BSPointerHandleManager
 {
-    if (apLoadGameBuffer->GetVersion() >= 63) {
-        uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-        static_cast<Array&>(PowerLinksA).Resize(uiCount);
-        for (uint32_t i = 0; i < uiCount; ++i) {
-            Element& element = PowerLinksA.Data()[i];
-            apLoadGameBuffer->LoadFormID(element.FormID);
-            apLoadGameBuffer->LoadDataEndian(&element.LinkType, 4, 4);
+public:
+    class Entry
+    {
+    public:
+        bool IsValid(unsigned int aiAge) const { return IsInUse() && QAge() == aiAge; }
+        unsigned int QAge() const { return iHandleEntryBits & 0x3e00000; }
+        unsigned int IsInUse() const { return iHandleEntryBits & 0x4000000; }
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries (src: PDB 1.10.155), the handle table: one
+// instance of a class-template static the shared map does not name, read through its placeholder
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// src: PDB 1.10.155 (the interface: GetSmartPointer, its parameters, the const overload this function calls)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+    {
+        if (aHandle.iBits != 0)
+        {
+            const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
+            const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
+            const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
+            spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
+                spSmartPointerOut = 0;
         }
-    } else {
-        Unknown_FormIDArray formIDA;
-        uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-        formIDA.SetSize(uiCount);
-        for (uint32_t i = 0; i < uiCount; ++i) {
-            apLoadGameBuffer->LoadFormID(formIDA[i]);
+        else
+        {
+            spSmartPointerOut = 0;
         }
-        for (auto& formID : formIDA) {
-            if (formID) {
-                PowerLinksA.Add(Element(formID, 0));
-            }
-        }
-    }
-}
-}   // namespace ns_ExtraPowerLinks_LoadGame
-
-// @f4 0x1400baaf0
-namespace ns_ExtraActivateRef_Copy {
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-class TESObjectREFR;
-
-struct AutoMemContext {
-    uint32_t uiOldContext;
-
-    AutoMemContext(uint32_t auiContext) : uiOldContext(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
-    }
-
-    ~AutoMemContext() {
-        etMemContextS_2 = uiOldContext;
+        return spSmartPointerOut != 0;
     }
 };
 
-struct REF_ACTIVATE_DATA {
+// src: PDB 1.10.155 (base, the constructor from a handle and its parameter)
+template <class Manager>
+class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
+{
+public:
+    BSPointerHandleSmartPointer(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahHandle)
+    {
+        Manager::GetSmartPointer(ahHandle, *this);
+    }
+};
+
+// src: PDB 1.10.155 (class TESObjectREFR: bases, GetHandle); layout from the PDB records of its bases
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
+};
+
+// src: PDB 1.10.155 (struct REF_ACTIVATE_DATA: members at their offsets, the size 0x8)
+struct REF_ACTIVATE_DATA
+{
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActivateRef;
     float fActivateDelay;
-
-    REF_ACTIVATE_DATA() : fActivateDelay(0.0f) {
-        hActivateRef.iBits = 0;
-    }
-
-    void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
-void FreeActivateList(BSSimpleList<REF_ACTIVATE_DATA*>* apList);
-
-static inline bool IsActivateListEmpty(const BSSimpleList<REF_ACTIVATE_DATA*>* apList) {
-    return !apList->m_pkNext && !apList->m_item;
-}
-
-static inline void AddHeadActivateList(BSSimpleList<REF_ACTIVATE_DATA*>& arList, REF_ACTIVATE_DATA* const& arItem) {
-    // Q14: Pointer order check against null preserves the post-assignment null test emitted by the game.
-    if (arItem > static_cast<REF_ACTIVATE_DATA*>(0)) {
-        if (!arList.m_item) {
-            arList.m_item = arItem;
-        } else {
-            BSSimpleList<REF_ACTIVATE_DATA*>* pNew = static_cast<BSSimpleList<REF_ACTIVATE_DATA*>*>(
-                MemoryManager::Instance().Allocate(sizeof(BSSimpleList<REF_ACTIVATE_DATA*>), 0, false));
-            if (pNew) {
-                pNew->m_item = arList.m_item;
-                pNew->m_pkNext = 0;
-            } else {
-                pNew = 0;
-            }
-            pNew->m_pkNext = arList.m_pkNext;
-            arList.m_pkNext = pNew;
-            arList.m_item = arItem;
-        }
+template <class T>
+unsigned int CountSimpleListItems(const BSSimpleList<T>& arList)
+{
+    unsigned int uiCount = 0;
+    for (const BSSimpleList<T>* pNode = &arList; pNode; pNode = pNode->m_pkNext)
+    {
+        if (pNode->m_item)
+            ++uiCount;
     }
+    return uiCount;
 }
 
-class ExtraActivateRef : public BSExtraData {
+// src: PDB 1.10.155 (class ExtraActivateRef: base, CompareImpl and its parameter, members at their offsets, the size 0x30)
+class ExtraActivateRef : public BSExtraData
+{
+private:
+    virtual bool CompareImpl(const BSExtraData& arCompare) const;
 public:
-    void Copy(BSExtraData* apCopy);
+    const REF_ACTIVATE_DATA* GetData(TESObjectREFR* apRef) const;
 
     unsigned char cActivateFlags;
     BSSimpleList<REF_ACTIVATE_DATA*> ParentList;
 };
 
-// src: PC_PDB_2019 0x1400baaf0
-void ExtraActivateRef::Copy(BSExtraData* apCopy) {
-    AutoMemContext kMemContext(0x5e);
 
-    if (cEtype == apCopy->cEtype) {
-        ExtraActivateRef* pCopy = static_cast<ExtraActivateRef*>(apCopy);
-        FreeActivateList(&ParentList);
-
-        BSSimpleList<REF_ACTIVATE_DATA*>* pNode = &pCopy->ParentList;
-        while (pNode && !IsActivateListEmpty(pNode)) {
-            REF_ACTIVATE_DATA* pSrc = pNode->m_item;
-            pNode = pNode->m_pkNext;
-            REF_ACTIVATE_DATA* pNew = new REF_ACTIVATE_DATA();
-            *pNew = *pSrc;
-            AddHeadActivateList(ParentList, pNew);
+const REF_ACTIVATE_DATA* ExtraActivateRef::GetData(TESObjectREFR* apRef) const
+{
+    const REF_ACTIVATE_DATA* pFoundData = 0;
+    if (apRef)
+    {
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hHandle = apRef->GetHandle();
+        for (const BSSimpleList<REF_ACTIVATE_DATA*>* pNode = &ParentList; pNode && (pNode->m_pkNext || pNode->m_item); pNode = pNode->m_pkNext)
+        {
+            REF_ACTIVATE_DATA* pData = pNode->m_item;
+            if (pData->hActivateRef == hHandle)
+            {
+                pFoundData = pData;
+                break;
+            }
         }
+    }
+    return pFoundData;
+}
 
-        cActivateFlags = pCopy->cActivateFlags;
+bool ExtraActivateRef::CompareImpl(const BSExtraData& arCompare) const
+{
+    const ExtraActivateRef& rCompare = static_cast<const ExtraActivateRef&>(arCompare);
+    bool bDifferent; // Q14: the single result flag, kept for the bytes (the PDB lists no such local)
+    if (cActivateFlags != rCompare.cActivateFlags || CountSimpleListItems(ParentList) != CountSimpleListItems(rCompare.ParentList))
+        bDifferent = true;
+    else
+    {
+        bDifferent = false;
+        const BSSimpleList<REF_ACTIVATE_DATA*>* pNode = &ParentList; // Q14: the current list node, kept for the bytes (the PDB lists no such local)
+        while (pNode && (pNode->m_pkNext || pNode->m_item) && !bDifferent)
+        {
+            REF_ACTIVATE_DATA* pData = pNode->m_item; // Q14: the current entry, kept for the bytes (the PDB lists no such local)
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spdataref(pData->hActivateRef);
+            const REF_ACTIVATE_DATA* pFound = rCompare.GetData(spdataref); // Q14: the found entry, kept for the bytes (the PDB lists no such local)
+            if (pFound && !memcmp(pFound, pData, sizeof(REF_ACTIVATE_DATA)))
+                pNode = pNode->m_pkNext;
+            else
+                bDifferent = true;
+        }
+    }
+    return bDifferent;
+}
+}   // namespace ns_ExtraActivateRef_CompareImpl
+#pragma pop_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
+
+// @f4 0x1400baf60
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ExtraReflectedRefs_Copy {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+template <class T, class HandleType>
+class BSPointerHandle {
+public:
+    uint32_t handle;
+};
+
+template <int N, int M>
+class BSUntypedPointerHandle {};
+
+class TESObjectREFR;
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    void SetCapacity(uint32_t auiCap)
+    {
+        SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), auiCap, sizeof(T));
+    }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
+        if (index != 0xffffffff)
+            new (static_cast<T*>(this->QBuffer()) + index) T(item);
+        return index;
+    }
+};
+
+class ExtraReflectedRefs : public BSExtraData {
+public:
+    void ClearReferenceData();
+    void Copy(BSExtraData* apCopy);
+
+    BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> RefList;
+};
+
+// src: PC_PDB_2019 0x1400baf60
+void ExtraReflectedRefs::Copy(BSExtraData* apCopy)
+{
+    AutoMemContext memContext(0x5e);
+    if (cEtype != apCopy->cEtype)
+        return;
+
+    ClearReferenceData();
+    ExtraReflectedRefs* pSrc = static_cast<ExtraReflectedRefs*>(apCopy);
+    uint32_t uiNeeded = RefList.size + pSrc->RefList.size;
+    uint32_t uiCap = RefList.QAllocSize();
+    RefList.SetCapacity(uiCap > uiNeeded ? uiCap : uiNeeded);
+    for (uint32_t i = 0; i < pSrc->RefList.size; ++i) {
+        const ObjectRefHandle* pData = static_cast<const ObjectRefHandle*>(pSrc->RefList.QBuffer());
+        RefList.Add(pData[i]);
     }
 }
-}   // namespace ns_ExtraActivateRef_Copy
+}   // namespace ns_ExtraReflectedRefs_Copy
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400bb300
 namespace ns_ExtraReflectorRefs_InitItem {
@@ -1333,11 +949,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -1496,19 +1112,104 @@ void ExtraReflectorRefs::InitItem(TESForm* apOwner)
 }
 }   // namespace ns_ExtraReflectorRefs_InitItem
 
+// @f4 0x1400bb460
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ExtraReflectorRefs_Copy {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+template <class T, class HandleType>
+class BSPointerHandle {
+public:
+    uint32_t handle;
+};
+
+template <int N, int M>
+class BSUntypedPointerHandle {};
+
+class TESObjectREFR;
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+class BSExtraData {
+public:
+    virtual ~BSExtraData();
+
+    BSExtraData* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    void SetCapacity(uint32_t auiCap)
+    {
+        SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), auiCap, sizeof(T));
+    }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), sizeof(T));
+        if (index != 0xffffffff)
+            new (static_cast<T*>(this->QBuffer()) + index) T(item);
+        return index;
+    }
+};
+
+class ExtraReflectorRefs : public BSExtraData {
+public:
+    void ClearReferenceData();
+    void Copy(BSExtraData* apCopy);
+
+    BSTArray<ObjectRefHandle, BSTArrayHeapAllocator> RefList;
+};
+
+// src: PC_PDB_2019 0x1400bb460
+void ExtraReflectorRefs::Copy(BSExtraData* apCopy)
+{
+    AutoMemContext memContext(0x5e);
+    if (cEtype != apCopy->cEtype)
+        return;
+
+    ClearReferenceData();
+    ExtraReflectorRefs* pSrc = static_cast<ExtraReflectorRefs*>(apCopy);
+    uint32_t uiNeeded = RefList.size + pSrc->RefList.size;
+    uint32_t uiCap = RefList.QAllocSize();
+    RefList.SetCapacity(uiCap > uiNeeded ? uiCap : uiNeeded);
+    for (uint32_t i = 0; i < pSrc->RefList.size; ++i) {
+        const ObjectRefHandle* pData = static_cast<const ObjectRefHandle*>(pSrc->RefList.QBuffer());
+        RefList.Add(pData[i]);
+    }
+}
+}   // namespace ns_ExtraReflectorRefs_Copy
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1400bb700
 namespace ns_ExtraReflectorRefs_AddReference {
 // src: PC_PDB_2019 0x1400bb700
 // ExtraReflectorRefs::AddReference: adds the reference's handle to the reflector list unless it is already there
 // (allocations made meanwhile are tagged with memory context 0x5e).
 
-extern __declspec(thread) int etMemContextS_2;  // the thread's current memory context
+extern __declspec(thread) int etMemContextS;  // the thread's current memory context
 
 class BSAutoMemContext
 {
 public:
-    explicit BSAutoMemContext(int aiContext) : iOldContext(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~BSAutoMemContext() { etMemContextS_2 = iOldContext; }
+    explicit BSAutoMemContext(int aiContext) : iOldContext(etMemContextS) { etMemContextS = aiContext; }
+    ~BSAutoMemContext() { etMemContextS = iOldContext; }
 
     int iOldContext;
 };
@@ -1603,31 +1304,18 @@ struct ExtraSavedHavokData : BSExtraData { Holder data; virtual ~ExtraSavedHavok
 ExtraSavedHavokData::~ExtraSavedHavokData() {}
 }   // namespace ns_ExtraSavedHavokData_dtor
 
-// @f4 0x1400bccb0
-namespace ns_ExtraFriendHits_ctor {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraFriendHits : BSExtraData { Arr arr; ExtraFriendHits(); virtual ~ExtraFriendHits(); };
-ExtraFriendHits::ExtraFriendHits() : BSExtraData(0x44) {}
-}   // namespace ns_ExtraFriendHits_ctor
-
 // @f4 0x1400bcd00
 namespace ns_ExtraFriendHits_AddHit {
 // The memory context of the current thread; scopes set it while they run.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Current game time stamp (bss, runtime-initialized).
 extern float AITimer_fTimer;
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -1687,55 +1375,14 @@ void ExtraFriendHits::AddHit() {
 }
 }   // namespace ns_ExtraFriendHits_AddHit
 
-// @f4 0x1400bd490
-namespace ns_ExtraFactionChanges_dtor {
-// BSTArrayBase::~BSTArrayBase  // src: PC_PDB_2019 0x141b10fc0
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: PC_PDB_2019 0x141b11250
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// A BSTArray of plain items on the game heap: the destructor frees the block, then runs the base destructors.
-// src: PC_PDB_2019 (class name BSTArray)
-struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {
-    ~HeapArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-// src: RTTI (class name; its destructor is inline and empty)
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-    uint8_t pad08[0x18];
-};
-
-// src: PC_PDB_2019 (class name); layout src: reasoned (the destructor's code)
-class ExtraFactionChanges : public BSExtraData {
-public:
-    ~ExtraFactionChanges();
-    HeapArray unk20;  // BSTArray  src: reasoned (offset)
-};
-
-// Destroys the members in reverse order.  src: PC_PDB_2019 0x1400bd490
-ExtraFactionChanges::~ExtraFactionChanges()
-{
-}
-}   // namespace ns_ExtraFactionChanges_dtor
-
 // @f4 0x1400bd540
 namespace ns_ExtraFactionChanges_AddToFaction {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -1808,11 +1455,11 @@ void ExtraFactionChanges::AddToFaction(TESFaction* apFaction, int aiRank)
 
 // @f4 0x1400bd740
 namespace ns_ExtraFactionChanges_ExpelFromAllFactions {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -1915,18 +1562,207 @@ void ExtraFactionChanges::ExpelFromAllFactions(TESActorBase* apActorBase)
 }
 }   // namespace ns_ExtraFactionChanges_ExpelFromAllFactions
 
-// @f4 0x1400be100
-namespace ns_ExtraGuardedRefData_ctor {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraGuardedRefData : BSExtraData { Arr arr; ExtraGuardedRefData(); virtual ~ExtraGuardedRefData(); };
-ExtraGuardedRefData::ExtraGuardedRefData() : BSExtraData(0x78) {}
-}   // namespace ns_ExtraGuardedRefData_ctor
+// @f4 0x1400be1b0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_ExtraGuardedRefData_AddGuard {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
+extern __declspec(thread) uint32_t etMemContextS;
+
+// Files the allocations of its scope under a memory context and restores the previous one at scope exit (the
+// game wraps these context switches in a scope object; the name is reasoned).
+class MemoryContextScope
+{
+public:
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
+
+private:
+    uint32_t uiPreviousContext;
+};
+
+struct BSExtraData
+{
+    virtual ~BSExtraData();
+
+    BSExtraData*   pNext;     // 0x08
+    unsigned short usFlags;   // 0x10
+    unsigned char  eType;     // 0x12
+};
+
+// The guards watching a reference (layout from the 2019 PC symbols; GuardInfo's field names are reasoned from
+// AddGuard's parameter names).
+class ExtraGuardedRefData : public BSExtraData
+{
+public:
+    // One guard (0x18 bytes).
+    struct GuardInfo
+    {
+        unsigned int     uiGuardFormID;           // 0x00
+        unsigned __int64 iGuardActiveTimeStamp;   // 0x08
+        bool             bOldStyleGuardPackage;   // 0x10
+    };
+
+    void AddGuard(Actor* apActor, unsigned __int64 aiTimestamp, bool abOldStyleGuardPackage);
+
+protected:
+    // FindGuardByFormIDFunc (see its definition below).
+    static bool FindGuardByFormIDFunc(const GuardInfo& arGuard, const unsigned int& auiFormID);
+
+public:
+    BSTArray<GuardInfo, BSTArrayHeapAllocator> Guards;   // 0x18
+};
+
+// Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
+// the helper's own copy of the pointer.
+template <class T, class A, class K>
+inline unsigned int FindIndexInArray(BSTArray<T, A>& arArray, bool (*apFunc)(const T&, const K&), const K& arKey)
+{
+    bool (*pFunc)(const T&, const K&) = apFunc;
+    unsigned int uiIndex = 0xFFFFFFFF;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+    {
+        if (pFunc(static_cast<T*>(arArray.QBuffer())[i], arKey))
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+// Adds one uninitialised item at the end and gives its index (the array's inline helper).
+template <class T, class A>
+inline unsigned int AddOneUninitialized(BSTArray<T, A>& arArray)
+{
+    BSTArrayAllocatorFunctor<A> allocator(&arArray);
+    return arArray.AddUninitialized(allocator, arArray.QAllocSize(), sizeof(T));
+}
+
+// ExtraGuardedRefData::FindGuardByFormIDFunc: tells whether this guard is the actor with the given form ID.
+// AddGuard's code shows that its body is known where AddGuard is compiled (the form ID stays in a register across
+// the calls), so its body is carried here under its address (the shared file placement is reasoned).
+bool ExtraGuardedRefData::FindGuardByFormIDFunc(const GuardInfo& arGuard, const unsigned int& auiFormID)
+{
+    return arGuard.uiGuardFormID == auiFormID;
+}
+
+// src: PC_PDB_2019 0x1400be1b0
+void ExtraGuardedRefData::AddGuard(Actor* apActor, unsigned __int64 aiTimestamp, bool abOldStyleGuardPackage)
+{
+    MemoryContextScope memoryContext(0x5E);
+    unsigned int inumID = apActor->iFormID;
+    unsigned int uiIndex = FindIndexInArray(Guards, &FindGuardByFormIDFunc, inumID);
+    if (uiIndex == 0xFFFFFFFF)
+        uiIndex = AddOneUninitialized(Guards);
+    GuardInfo& rGuard = static_cast<GuardInfo*>(Guards.QBuffer())[uiIndex];
+    rGuard.uiGuardFormID = inumID;
+    rGuard.iGuardActiveTimeStamp = aiTimestamp;
+    rGuard.bOldStyleGuardPackage = abOldStyleGuardPackage;
+}
+}   // namespace ns_ExtraGuardedRefData_AddGuard
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x1400be2b0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_ExtraGuardedRefData_RemoveGuard {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
+extern __declspec(thread) uint32_t etMemContextS;
+
+// Files the allocations of its scope under a memory context and restores the previous one at scope exit (the
+// game wraps these context switches in a scope object; the name is reasoned).
+class MemoryContextScope
+{
+public:
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
+
+private:
+    uint32_t uiPreviousContext;
+};
+
+struct BSExtraData
+{
+    virtual ~BSExtraData();
+
+    BSExtraData*   pNext;     // 0x08
+    unsigned short usFlags;   // 0x10
+    unsigned char  eType;     // 0x12
+};
+
+// The guards watching a reference (layout from the 2019 PC symbols).
+class ExtraGuardedRefData : public BSExtraData
+{
+public:
+    // One guard (0x18 bytes); only the form ID is modelled here.
+    struct GuardInfo
+    {
+        unsigned int uiFormID;   // 0x00: the guard actor's form ID
+        unsigned int unk04;
+        void*        unk08;
+        void*        unk10;
+    };
+
+    void RemoveGuard(Actor* apActor);
+
+protected:
+    // FindGuardByFormIDFunc (see its definition below).
+    static bool FindGuardByFormIDFunc(const GuardInfo& arGuard, const unsigned int& auiFormID);
+
+public:
+    BSTArray<GuardInfo, BSTArrayHeapAllocator> Guards;   // 0x18
+};
+
+
+// Index of the first item the predicate accepts, or -1 (the array's inline search). The predicate is called through
+// the helper's own copy of the pointer.
+template <class T, class A, class K>
+inline int FindIndexInArray(BSTArray<T, A>& arArray, bool (*apFunc)(const T&, const K&), const K& arKey)
+{
+    bool (*pFunc)(const T&, const K&) = apFunc;
+    int iIndex = -1;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = 0; i < uiSize && iIndex == -1; ++i)
+    {
+        if (pFunc(static_cast<T*>(arArray.QBuffer())[i], arKey))
+            iIndex = i;
+    }
+    return iIndex;
+}
+
+// Removes auiCount items at auiIndex by moving the last items into the gap (the array's inline fast removal).
+template <class T, class A>
+inline void RemoveFastFromArray(BSTArray<T, A>& arArray, unsigned int auiIndex, unsigned int auiCount)
+{
+    const unsigned int uiTail = arArray.size - auiIndex - auiCount;
+    const unsigned int uiMove = uiTail < auiCount ? uiTail : auiCount;
+    arArray.MoveItems(arArray.QBuffer(), auiIndex, arArray.size - uiMove, uiMove, sizeof(T));
+    arArray.size -= auiCount;
+}
+
+// ExtraGuardedRefData::FindGuardByFormIDFunc: tells whether this guard is the actor with the given form ID.
+// RemoveGuard's code shows that its body is known where RemoveGuard is compiled (the array's size stays in a register
+// across the calls), so its body is carried here under its address (the shared file placement is reasoned).
+bool ExtraGuardedRefData::FindGuardByFormIDFunc(const GuardInfo& arGuard, const unsigned int& auiFormID)
+{
+    return arGuard.uiFormID == auiFormID;
+}
+
+// src: PC_PDB_2019 0x1400be2b0
+void ExtraGuardedRefData::RemoveGuard(Actor* apActor)
+{
+    MemoryContextScope memoryContext(0x5E);
+    if (apActor)
+    {
+        const unsigned int inumID = apActor->iFormID;
+        const int iIndex = FindIndexInArray(Guards, &FindGuardByFormIDFunc, inumID);
+        if (iIndex != -1)
+            RemoveFastFromArray(Guards, iIndex, 1);
+    }
+}
+}   // namespace ns_ExtraGuardedRefData_RemoveGuard
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1400be7d0
 namespace ns_ExtraSayTopicInfoOnceADay_dtor {
@@ -2124,14 +1960,14 @@ namespace BSResource
 }
 
 // BSResource::EntryDB<LipSynchAnimDB::DBTraits>::pinstanceS
-extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource
 {
     template <class T_DBTraits>
     EntryDB<T_DBTraits>* EntryDB<T_DBTraits>::QInstance()
     {
-        return BSTSingletonSDMBase_pinstanceS_22;
+        return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
     }
 
     // Handle that keeps an entry of a resource database alive. // src: PC_PDB_2019
@@ -2209,12 +2045,12 @@ ExtraSayToTopicInfo::~ExtraSayToTopicInfo()
 
 // @f4 0x1400beef0
 namespace ns_BGSRefAliasInstanceData_LoadGame {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's allocation context for the lifetime of the scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -2294,41 +2130,6 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 }
 }   // namespace ns_BGSRefAliasInstanceData_LoadGame
-
-// @f4 0x1400bf040
-namespace ns_ExtraAliasInstanceArray_ctor {
-class BSExtraData
-{
-public:
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cEtype;
-    BSExtraData(unsigned char type) : pNext(0), usFlags(0), cEtype(type) {}
-    virtual ~BSExtraData();
-};
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-struct ConstructedHeapAllocator : BSTArrayHeapAllocator { ConstructedHeapAllocator() { BSTArrayHeapAllocator_ctor(this); } };
-struct ConstructedArrayBase : BSTArrayBase { ConstructedArrayBase() { BSTArrayBase_ctor(this); } };
-struct AliasInstanceArray : ConstructedHeapAllocator, ConstructedArrayBase {};
-class BSReadWriteLock
-{
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-public:
-    BSReadWriteLock();
-};
-class ExtraAliasInstanceArray : public BSExtraData
-{
-    AliasInstanceArray pAliasArrayA;
-    BSReadWriteLock AliasArrayLock;
-public:
-    ExtraAliasInstanceArray();
-    virtual ~ExtraAliasInstanceArray();
-};
-// src: PC_PDB_2019 0x1400bf040
-ExtraAliasInstanceArray::ExtraAliasInstanceArray() : BSExtraData(0x88), AliasArrayLock(BSReadWriteLock()) {}
-}   // namespace ns_ExtraAliasInstanceArray_ctor
 
 // @f4 0x1400bf120
 namespace ns_ExtraAliasInstanceArray_AddAlias {
@@ -2425,8 +2226,8 @@ struct BSWriteLockPolicy
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -2839,9 +2640,9 @@ public:
     BSReadWriteLock AliasArrayLock;                          // 30
 };
 
-// string_32 and string_33.
-extern const char string_32[];
-extern const char string_33[];
+// str_Quest_s_Alias_s_Package_List and str_Pack_s.
+extern const char str_Quest_s_Alias_s_Package_List[];
+extern const char str_Pack_s[];
 
 // src: PC_PDB_2019 0x1400bfb40 (Shared/ExtraData/ExtraDataObjects.cpp)
 // Prints each alias of the reference with the packages it adds.
@@ -2851,14 +2652,14 @@ void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText* apDebugText
     for (BGSRefAliasInstanceData* pData = pAliasArrayA.begin(), *pEnd = pAliasArrayA.end(); pData != pEnd; ++pData)
     {
         const char* pAliasName = pData->pAlias->aliasName.QString();
-        apDebugText->Print(0, 1, string_32, pData->pQuest->GetFormEditorID(), pAliasName);
+        apDebugText->Print(0, 1, str_Quest_s_Alias_s_Package_List, pData->pQuest->GetFormEditorID(), pAliasName);
         if (pData->pInstancedPackages)
         {
             for (uint32_t i = 0; i < pData->pInstancedPackages->size; ++i)
             {
                 TESPackage* pPackage = (*pData->pInstancedPackages)[i];
                 if (pPackage)
-                    apDebugText->Print(0, 1, string_33, pPackage->GetFormEditorID());
+                    apDebugText->Print(0, 1, str_Pack_s, pPackage->GetFormEditorID());
             }
         }
     }
@@ -3260,7 +3061,7 @@ public:
 };
 
 // BGSStoryTeller::pinstanceS
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 namespace RadioManager {
 void RegisterRadioTransmitter(TESObjectREFR& arRef, uint32_t auiQuestID, TESObjectREFR* apSource);
@@ -3288,7 +3089,7 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
         for (uint32_t i = 0; i < pAliasArrayA.size; ++i) {
             BGSRefAliasInstanceData data = pAliasArrayA[i];
             if ((data.pAlias->QApplyToNonAliasedRefs() || data.pQuest->IsAliasedRef(data.pAlias->GetID(), apRef->GetHandle()))
-                && ((data.pQuest->data.usFlags & TESQuest::QUEST_FLAG_ENABLED) || BSTSingletonSDMBase_pinstanceS_19->GetIsQuestStarted(data.pQuest))) {
+                && ((data.pQuest->data.usFlags & TESQuest::QUEST_FLAG_ENABLED) || BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetIsQuestStarted(data.pQuest))) {
                 if (apRef->spExtraList->HasExtra(100)) {
                     RadioManager::RegisterRadioTransmitter(*apRef, data.pQuest->iFormID, 0);
                 }
@@ -3504,28 +3305,15 @@ bool ExtraAliasInstanceArray::HasKeyWord(const BGSKeyword* apKeyword) const
 }
 }   // namespace ns_ExtraAliasInstanceArray_HasKeyWord
 
-// @f4 0x1400c0470
-namespace ns_ExtraPromotedRef_ctor {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraPromotedRef : BSExtraData { Arr arr; ExtraPromotedRef(); virtual ~ExtraPromotedRef(); };
-ExtraPromotedRef::ExtraPromotedRef() : BSExtraData(0x8c) {}
-}   // namespace ns_ExtraPromotedRef_ctor
-
 // @f4 0x1400c04c0
 namespace ns_ExtraPromotedRef_IsOwner {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern BSSpinLock ExtraPromotedRef_Lock;
 class TESForm;
 struct AllocationScope {
     int32_t previous;
-    AllocationScope(int32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocationScope() { etMemContextS_2 = previous; }
+    AllocationScope(int32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AllocationScope() { etMemContextS = previous; }
 };
 struct OwnerArray : BSTArrayHeapAllocator, BSTArrayBase {
     int find(TESForm* owner) const {
@@ -3552,7 +3340,7 @@ bool ExtraPromotedRef::IsOwner(TESForm* owner) const {
 
 // @f4 0x1400c0640
 namespace ns_ExtraPromotedRef_RemoveOwner {
-extern __declspec(thread) uint32_t etMemContextS_2; // the calling thread's current memory context
+extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 extern BSSpinLock ExtraPromotedRef_Lock;                  // guards the shared table
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw(); // lock
@@ -3560,8 +3348,8 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw(); // lock
 // Switches the thread's memory context for the scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -3657,110 +3445,6 @@ ExtraAnimationSequencer::~ExtraAnimationSequencer()
     }
 }
 }   // namespace ns_ExtraAnimationSequencer_dtor
-
-// @f4 0x1400c0cd0
-namespace ns_ExtraTextDisplayData_SetTextPair {
-class MemoryManager {
-public:
-    void* Allocate(size_t, unsigned, bool);
-    void MemoryManager_UpdateInitState(unsigned*);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    const char* data;
-};
-
-class TESForm;
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct TextPairFunctor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-struct TextPair {
-    BSFixedString first;
-    TESForm* second;
-};
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-extern void BSTArrayBase_ctor(BSTArrayBase* self);
-
-class TextPairArray {
-public:
-    TextPairArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-    static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-class ExtraTextDisplayData {
-public:
-    void SetTextPair(const BSFixedString& arString, TESForm* apForm);
-
-    char pad00[0x38];
-    TextPairArray* pTextPairA;
-};
-
-// src: PC_PDB_2019 0x1400c0cd0
-void ExtraTextDisplayData::SetTextPair(const BSFixedString& arString, TESForm* apForm)
-{
-    TextPairArray* array = pTextPairA;
-    if (!array) {
-        pTextPairA = new TextPairArray;
-    } else {
-        TextPair* end = 0;
-        TextPair* begin = 0;
-        if (array->base.size) {
-            begin = static_cast<TextPair*>(array->allocator.data);
-            end = begin + array->base.size;
-        }
-        for (TextPair* it = begin; it != end; ++it) {
-            if (it->first.data == arString.data) {
-                it->second = apForm;
-                return;
-            }
-        }
-    }
-    TextPair pair;
-    pair.first = arString;
-    pair.second = apForm;
-    array = pTextPairA;
-    uint32_t capacity = array->allocator.capacity;
-    BSTArrayBase* base = &array->base;
-    TextPairFunctor functor;
-    functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.allocator = &array->allocator;
-    uint32_t index = base->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, 16);
-    functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-    if (index != 0xffffffff) {
-        TextPair* slot = &static_cast<TextPair*>(array->allocator.data)[index];
-        if (slot) {
-            new (&slot->first) BSFixedString(pair.first);
-            slot->second = pair.second;
-        }
-    }
-}
-}   // namespace ns_ExtraTextDisplayData_SetTextPair
 
 // @f4 0x1400c0e80
 namespace ns_ExtraTextDisplayData_LoadGame {
@@ -3988,20 +3672,6 @@ ExtraDecalGroup::~ExtraDecalGroup()
     }
 }
 }   // namespace ns_ExtraDecalGroup_dtor
-
-// @f4 0x1400c3bc0
-namespace ns_ExtraCellGrassData_ctor {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
-struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
-struct Arr : A1, B1 {};
-
-struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
-  BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraCellGrassData : BSExtraData { Arr arr; void* extra; ExtraCellGrassData(); virtual ~ExtraCellGrassData(); };
-ExtraCellGrassData::ExtraCellGrassData() : BSExtraData(0xa7), extra(0) {}
-}   // namespace ns_ExtraCellGrassData_ctor
 
 // @f4 0x1400c4640
 namespace ns_ExtraScriptedAnimDependence_SaveGame {
@@ -4326,7 +3996,7 @@ typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
 // `anonymous namespace'::KeywordComparator and KeywordComparatorTuple in ExtraDataObjects.cpp (bodies kept: the caller's
 // code depends on them being known in this unit)
 // @f4-second-body 0x1400c99c0
-int KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(const BGSKeyword* apKeyword, const KeywordOverride& arOverride)
+int KeywordComparator(const BGSKeyword* apKeyword, const KeywordOverride& arOverride)
 {
     int iResult = 0;
     if (arOverride.first && apKeyword) {
@@ -4343,7 +4013,7 @@ int KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(const BGSKeyword* apKe
 }
 
 // @f4-second-body 0x1400c9980
-int KeywordComparatorTuple_BSTTuple_BGSKeyword_bool_BSTTuple_BGSKeyword_bool(const KeywordOverride& arLeft, const KeywordOverride& arRight)
+int KeywordComparatorTuple(const KeywordOverride& arLeft, const KeywordOverride& arRight)
 {
     int iResult = 0;
     if (arRight.first && arLeft.first) {
@@ -4459,10 +4129,10 @@ void ExtraKeywords::AddOverride(const BGSKeyword& arKeyword, bool aKeywordAdded)
     BSAutoWriteLock kLock(&KeywordLock);
 
     bool bFound;
-    const uint32_t uiLow = FindFirstGreaterEqualSorted(Overrides, &arKeyword, KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool, bFound);
+    const uint32_t uiLow = FindFirstGreaterEqualSorted(Overrides, &arKeyword, KeywordComparator, bFound);
     const uint32_t uiIndex = bFound ? uiLow : 0xFFFFFFFF;
     if (uiIndex == 0xFFFFFFFF) {
-        SortedInsert(Overrides, KeywordOverride(&arKeyword, !aKeywordAdded), KeywordComparatorTuple_BSTTuple_BGSKeyword_bool_BSTTuple_BGSKeyword_bool);
+        SortedInsert(Overrides, KeywordOverride(&arKeyword, !aKeywordAdded), KeywordComparatorTuple);
     } else {
         static_cast<KeywordOverride*>(Overrides.data)[uiIndex].second = !aKeywordAdded;
     }
@@ -4513,7 +4183,7 @@ public:
 typedef BSTTuple<const BGSKeyword*, bool> KeywordOverride;
 
 // `anonymous namespace'::KeywordComparator in ExtraDataObjects.cpp
-int KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(const BGSKeyword* apKeyword, const KeywordOverride& arOverride);
+int KeywordComparator(const BGSKeyword* apKeyword, const KeywordOverride& arOverride);
 
 class ExtraKeywords : public BSExtraData {
 public:
@@ -4557,7 +4227,7 @@ bool ExtraKeywords::GetOverride(const BGSKeyword& arKeyword, bool& arKeywordAdde
     BSAutoReadLock kLock(&KeywordLock);
 
     bool bFound;
-    const uint32_t uiLow = SortedSearch(Overrides, &arKeyword, KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool, bFound);
+    const uint32_t uiLow = SortedSearch(Overrides, &arKeyword, KeywordComparator, bFound);
     // The index of the entry, or 0xFFFFFFFF. The test below is on the expression itself, not on uiIndex.
     const uint32_t uiIndex = (bFound ? uiLow : 0xFFFFFFFF);
     if ((bFound ? uiLow : 0xFFFFFFFF) != 0xFFFFFFFF) {
@@ -4569,7 +4239,7 @@ bool ExtraKeywords::GetOverride(const BGSKeyword& arKeyword, bool& arKeywordAdde
 }   // namespace ns_ExtraKeywords_GetOverride
 
 // @f4 0x1400c5350
-namespace ns_ExtraKeywords_ApplyOverrides_BGSKeyword_bool {
+namespace ns_ExtraKeywords_ApplyOverrides_bool {
 struct Object
 {
     uint64_t unk00;
@@ -4600,7 +4270,7 @@ struct ExtraKeywordsState
 
 void BSReadWriteLock_LockForRead(Object* lock);
 void BSReadWriteLock_UnlockRead(Object* lock);
-int KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(void* keyword, const OverrideEntry* entry);
+int KeywordComparator(void* keyword, const OverrideEntry* entry);
 
 struct ReadLockGuard
 {
@@ -4636,7 +4306,7 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywordsState* self, void* arKeyword, boo
             while (low <= high && index == -1)
             {
                 int mid = low + ((high - low) >> 1);
-                int compare = KeywordComparator_BGSKeyword_BSTTuple_BGSKeyword_bool(arKeyword, &self->overrides.data[(uint32_t)mid]);
+                int compare = KeywordComparator(arKeyword, &self->overrides.data[(uint32_t)mid]);
                 if (compare > 0)
                     low = mid + 1;
                 else if (compare < 0)
@@ -4664,10 +4334,10 @@ bool ExtraKeywords_ApplyOverrides(ExtraKeywordsState* self, void* arKeyword, boo
     }
     return false;
 }
-}   // namespace ns_ExtraKeywords_ApplyOverrides_BGSKeyword_bool
+}   // namespace ns_ExtraKeywords_ApplyOverrides_bool
 
 // @f4 0x1400c5450
-namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray_BGSKeyword {
+namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray {
 class BSReadWriteLock {
 public:
     void LockForRead();
@@ -4763,190 +4433,7 @@ void ExtraKeywords::ApplyOverrides(BSScrapArray<const BGSKeyword*>& arOutKeyword
         }
     }
 }
-}   // namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray_BGSKeyword
-
-// @f4 0x1400c58a0
-namespace ns_ExtraKeywords_SaveGame {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-class BGSKeyword : public TESForm {
-};
-
-class ScrapHeap;
-
-// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
-class BSScrapArrayAllocator {
-public:
-    void Deallocate();
-
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSScrapArrayAllocator* allocator;
-};
-
-// BSTArrayBase constructor, InitialReserve and destructor.  src: f4decomp_symbols.json
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize) throw();
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-
-// A BSScrapArray<T> reserved for a number of items.  src: PC_PDB_2019 (BSScrapArray layout)
-template <class T>
-struct Unknown_ScrapArray {
-    explicit Unknown_ScrapArray(uint32_t count)
-    {
-        allocator.pScrapHeap = nullptr;
-        allocator.pBuffer = nullptr;
-        allocator.uiAllocSize = 0;
-        BSTArrayBase_ctor(&base);
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &allocator;
-        BSTArrayBase_InitialReserve(&base, functor, count, sizeof(T));
-    }
-    ~Unknown_ScrapArray()
-    {
-        if (allocator.pBuffer) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
-
-    T* Data() const { return static_cast<T*>(allocator.pBuffer); }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.uiAllocSize, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = Data() + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
-};
-
-// Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)
-template <class T>
-struct BSAutoLockReadLockPolicy {
-    static void Lock(T& lock) { lock.LockForRead(); }
-    static void Unlock(T& lock) { lock.UnlockRead(); }
-};
-
-// The block a save buffer writes into.  src: PC_PDB_2019 BGSSaveLoadBuffer
-struct BGSSaveLoadBuffer {
-    uint8_t* pBuffer;
-};
-
-// The buffer one form's save data is written to.  src: PC_PDB_2019 BGSSaveGameBuffer
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    void SaveVariableSizedValue(uint32_t auiValue);
-    void SaveFormID(const TESForm* apForm, uint32_t auiFlags);
-
-    void SaveByte(uint8_t value)
-    {
-        uint32_t newPosition = iBufferPosition + 1;
-        if (newPosition > iBufferSize) {
-            ExpandBuffer(newPosition);
-        }
-        Buffer.pBuffer[iBufferPosition] = value;
-        iBufferPosition = newPosition;
-    }
-
-    BGSSaveLoadBuffer Buffer;
-    uint32_t iBufferSize;
-    uint32_t iBufferPosition;
-
-protected:
-    void ExpandBuffer(uint32_t auiSize);
-};
-
-// A pair.  src: PC_PDB_2019 BSTTuple
-template <class T1, class T2>
-struct BSTTuple {
-    T1 first;
-    T2 second;
-};
-
-// The keywords of a heap BSTArray.  src: PC_PDB_2019 (BSTArray layout)
-struct Unknown_KeywordArray {
-    BSTTuple<const BGSKeyword*, bool>* Data() const { return static_cast<BSTTuple<const BGSKeyword*, bool>*>(allocator.data); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint64_t unk10;
-};
-
-// src: PC_PDB_2019 ExtraKeywords
-class ExtraKeywords : public BSExtraData {
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
-
-    Unknown_KeywordArray Overrides;
-    mutable BSReadWriteLock KeywordLock;
-};
-
-// Saves the overridden keywords: their count and form ids, then the count and the value of each.
-// src: PC_PDB_2019 0x1400c58a0
-void ExtraKeywords::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
-{
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(KeywordLock);
-    Unknown_ScrapArray<const BGSKeyword*> overrideKeywords(Overrides.base.size);
-    Unknown_ScrapArray<bool> overrideValues(Overrides.base.size);
-    for (uint32_t i = 0; i < Overrides.base.size; ++i) {
-        if (Overrides.Data()[i].first) {
-            overrideKeywords.Add(Overrides.Data()[i].first);
-            overrideValues.Add(Overrides.Data()[i].second);
-        }
-    }
-    uint32_t keywordCount = overrideKeywords.base.size;
-    apSaveGameBuffer->SaveVariableSizedValue(keywordCount);
-    for (uint32_t i = 0; i < keywordCount; ++i) {
-        apSaveGameBuffer->SaveFormID(overrideKeywords.Data()[i], 0);
-    }
-    uint32_t valueCount = overrideValues.base.size;
-    apSaveGameBuffer->SaveVariableSizedValue(valueCount);
-    for (uint32_t i = 0; i < valueCount; ++i) {
-        apSaveGameBuffer->SaveByte(overrideValues.Data()[i]);
-    }
-}
-}   // namespace ns_ExtraKeywords_SaveGame
+}   // namespace ns_ExtraKeywords_ApplyOverrides_BSScrapArray
 
 // @f4 0x1400c5d10
 namespace ns_ExtraPowerArmor_SaveGame {
@@ -5687,8 +5174,8 @@ protected:
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -6023,871 +5510,626 @@ void ExtraObjectBreakable::InitializeBreakableData(TESObjectREFR& arRef)
 }
 }   // namespace ns_ExtraObjectBreakable_InitializeBreakableData
 
-// @f4 0x1400c86e0
-namespace ns_ExtraAnimGraphPreload_LoadAnimGraphs {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-// Files the allocations of its scope under one memory context.
-class Unknown_ContextScope {
-public:
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
-
-    uint32_t saved;
-};
-
-// The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
-class BSScrapArrayAllocator {
-public:
-    BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
-    void Deallocate();
-
-    void* pAllocator;
-    void* data;
-    uint32_t capacity;
-};
-
-// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSScrapArrayAllocator* allocator;
-};
-
-// The BSTArrayBase constructor, destructor and InitialReserve.  src: f4decomp_symbols.json
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
-
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* pData;
-};
-
-// The in-place buffer of a fixed-length string.  src: PC_PDB_2019 FixedLengthMemoryManagementPol<char,260>
-struct Unknown_Buffer {
-    char Buffer[260];
-};
-
-// A string kept in a 260-character buffer.  src: PC_PDB_2019 BSStringT<char,260,FixedLengthMemoryManagementPol>
-class Unknown_String : public Unknown_Buffer {
-public:
-    explicit Unknown_String(const char* apString) : pString(nullptr), sLen(0), sMaxLen(0) { BSStringT_char_260_FixedLengthMemoryManagementPol_Set(apString, 0); }
-    ~Unknown_String()
-    {
-        if (pString) {
-            pString = nullptr;
-        }
-    }
-
-    // BSStringT<char,260,FixedLengthMemoryManagementPol>::Set  src: f4decomp_symbols.json
-    bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(const char* apString, uint64_t auiMaxLen);
-
-    char* pString;
-    uint16_t sLen;
-    uint16_t sMaxLen;
-};
-
-// A fixed-size string.  src: PC_PDB_2019 BSStaticStringT<260>
-template <int N>
-class BSStaticStringT : public Unknown_String {
-public:
-    explicit BSStaticStringT(const char* apString) : Unknown_String(apString) {}
-    explicit BSStaticStringT(const BSFixedString& aString) : Unknown_String(aString.QString()) {}
-};
-
-// A BSTArray on the scrap heap.  src: PC_PDB_2019 0x1400c86e0 (callee parameter type)
-template <class T>
-class BSScrapArray {
-public:
-    BSScrapArray() { BSTArrayBase_ctor(&base); }
-    ~BSScrapArray()
-    {
-        if (allocator.data) {
-            T* item = static_cast<T*>(allocator.data);
-            uint32_t count = base.size;
-            for (uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-    }
-
-    void InitialReserve(uint32_t count)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &allocator;
-        BSTArrayBase_InitialReserve(&base, functor, count, sizeof(T));
-    }
-
-    template <class A0>
-    void Add(A0 aP0)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            new (static_cast<T*>(allocator.data) + index) T(aP0);
-        }
-    }
-
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// src: PC_PDB_2019 (BSUntypedPointerHandle)
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
-
-// A handle to a reference.  src: PC_PDB_2019 BSPointerHandle
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {
-public:
-    BSPointerHandle() { this->iHandle = 0; }
-    BSPointerHandle(const BSPointerHandle& other) { this->iHandle = other.iHandle; }
-    BSPointerHandle& operator=(const BSPointerHandle& other)
-    {
-        this->iHandle = other.iHandle;
-        return *this;
-    }
-};
-
-// src: PC_PDB_2019 (Actor::GetAnimationSex)
-enum SEX {
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
-
-// src: PC_PDB_2019 (CreateBackgroundSimpleManager parameter)
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_MID = 3
-};
-
-// src: f4decomp_symbols.json (TESObjectREFR::GetHandle)
-class TESObjectREFR {
-public:
-    BSPointerHandle<TESObjectREFR> GetHandle();
-};
-
-// src: f4decomp_symbols.json (Actor members)
-class Actor : public TESObjectREFR {
-public:
-    SEX GetAnimationSex() const;
-    BSPointerHandle<Actor> GetActorHandle();
-};
-
-class PlayerCharacter : public Actor {
-};
-
-// The player.
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
-
-// The behaviour graph of a race for one sex.  src: PC_PDB_2019 BGSBehaviorGraphModel (TESModel)
-class BGSBehaviorGraphModel {
-public:
-    virtual ~BGSBehaviorGraphModel();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual const char* GetModel() const;
-
-    BSFixedString cModel;
-    void* pTexturesA;
-    void* pMaterialsA;
-    uint32_t* pAddonsA;
-    uint8_t uiNumTextures;
-    uint8_t uiNumTexturesSRGB;
-    uint8_t uiNumAddons;
-    uint8_t NumMaterials;
-    uint8_t cFlags;
-};
-
-// src: PC_PDB_2019 TESRace (pBehaviorGraph at 0x2e8)
-class TESRace {
-public:
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
-    uint64_t unk188;
-    uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
-    uint64_t unk1c0;
-    uint64_t unk1c8;
-    uint64_t unk1d0;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    uint64_t unk1e8;
-    uint64_t unk1f0;
-    uint64_t unk1f8;
-    uint64_t unk200;
-    uint64_t unk208;
-    uint64_t unk210;
-    uint64_t unk218;
-    uint64_t unk220;
-    uint64_t unk228;
-    uint64_t unk230;
-    uint64_t unk238;
-    uint64_t unk240;
-    uint64_t unk248;
-    uint64_t unk250;
-    uint64_t unk258;
-    uint64_t unk260;
-    uint64_t unk268;
-    uint64_t unk270;
-    uint64_t unk278;
-    uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
-    uint64_t unk2a0;
-    uint64_t unk2a8;
-    uint64_t unk2b0;
-    uint64_t unk2b8;
-    uint64_t unk2c0;
-    uint64_t unk2c8;
-    uint64_t unk2d0;
-    uint64_t unk2d8;
-    uint64_t unk2e0;
-    BGSBehaviorGraphModel pBehaviorGraph[2];
-
-    const char* GetBehaviorGraphProject(SEX aeSex) const { return pBehaviorGraph[aeSex].GetModel(); }
-};
-
-// src: f4decomp_symbols.json (AnimationSystemUtils::GetPotentialFirstPersonProject)
-namespace AnimationSystemUtils {
-bool GetPotentialFirstPersonProject(const char* apProjectName, BSFixedString& arFirstPersonProject);
-}
-
-// The empty string.
-extern const char string_2[];
-
-// src: PC_PDB_2019 BSExtraData
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-
-    BSExtraData* pNext;
-    uint16_t usFlags;
-    uint8_t cEtype;
-};
-
-// src: PC_PDB_2019 IAnimationGraphManagerHolder
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-// src: PC_PDB_2019 SimpleAnimationGraphManagerHolder
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
-protected:
-    bool CreateBackgroundSimpleManager(const BSScrapArray<BSStaticStringT<260> >& arFiles, IO_TASK_PRIORITY aePriority);
-
-public:
-    void* spAnimationGraphManager;
-    void* spLoadingTask;
-};
-
-// src: PC_PDB_2019 ExtraAnimGraphPreload
-class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder {
-public:
-    bool LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurniture);
-
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t unk080;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t unk0b8;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t unk0e0;
-    uint64_t unk0e8;
-    uint64_t unk0f0;
-    uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    BSPointerHandle<TESObjectREFR> hFurniture;
-    bool bInitialGraphsSet;
-    bool bFurnitureGraphSet;
-    bool bUse;
-    TESRace* pRace;
-    BSPointerHandle<Actor> hActor;
-    bool bTaskCompleted;
-};
-
-// Starts loading the race's behaviour graph for the actor's sex (and the first-person one for the player).
-// src: PC_PDB_2019 0x1400c86e0
-bool ExtraAnimGraphPreload::LoadAnimGraphs(Actor& arActor, TESObjectREFR* apFurniture)
+// @f4 0x1400c7a00
+namespace ns_ExtraObjectBreakable_BreakOffBody {
+// The memory-context guard: entering saves the thread's current context and
+// installs the given one, leaving restores the saved one.
+// src: PDB 1.10.155 (the enumerator)
+enum MEM_CONTEXT
 {
-    Unknown_ContextScope scope(0x73);
-    BSScrapArray<BSStaticStringT<260> > FilesA;
-    FilesA.InitialReserve(2);
-    const char* pProjectName;
-    if (pRace) {
-        pProjectName = pRace->GetBehaviorGraphProject(arActor.GetAnimationSex());
-        if (pProjectName && *pProjectName) {
-            FilesA.Add(pProjectName);
-        }
-    } else {
-        pProjectName = string_2;
-    }
-    if (&arActor == TESObjectREFR_pPlayerRefr) {
-        BSFixedString firstPersonProject;
-        AnimationSystemUtils::GetPotentialFirstPersonProject(pProjectName, firstPersonProject);
-        FilesA.Add<const BSFixedString&>(firstPersonProject);
-    }
-    hActor = arActor.GetActorHandle();
-    if (apFurniture) {
-        hFurniture = apFurniture->GetHandle();
-    }
-    return CreateBackgroundSimpleManager(FilesA, IO_TASK_PRIORITY_MID);
+	MC_GAME_EXTRADATA = 0x5e
+};
+
+// src: PDB 1.10.155 (the member and the four methods)
+class AutoMemContext
+{
+public:
+	AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+	{
+		Enter(memContext, overridable, apFile, aiLine);
+	}
+
+	~AutoMemContext()
+	{
+		Leave();
+	}
+
+	void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+	{
+		iOldMemContext = (MEM_CONTEXT)etMemContextS;
+		etMemContextS = (uint32_t)memContext;
+	}
+
+	void Leave()
+	{
+		etMemContextS = iOldMemContext;
+	}
+
+	MEM_CONTEXT iOldMemContext;
+};
+
+// A Havok local array: storage from the memory router's stack allocator for
+// the initial capacity, falling back to the heap allocator when it grows.
+// src: PDB 1.10.155 (the two members, the constructor, wasReallocated and the destructor)
+template <typename T>
+class hkLocalArray : public hkArray<T>
+{
+public:
+	hkLocalArray(int capacity) : m_initialCapacity(capacity)
+	{
+		this->m_data = (capacity ? hkAllocateStack<T>(capacity) : (T*)0);
+		this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+		m_localMemory = this->m_data;
+	}
+
+	~hkLocalArray()
+	{
+		if (!wasReallocated())
+		{
+			hkArray<T>::clear();
+		}
+		hkDeallocateStack<T>(m_localMemory, m_initialCapacity);
+	}
+
+	hkBool wasReallocated() const
+	{
+		return m_localMemory != this->m_data;
+	}
+
+	T* m_localMemory;
+	int m_initialCapacity;
+};
+
+class NiRTTI;
+class NiNode;
+
+// src: PDB 1.10.155 (the virtual slots up to IsNode, by their names)
+class NiObject
+{
+public:
+	virtual ~NiObject();
+	virtual void DeleteThis();
+	virtual const NiRTTI* GetRTTI() const;
+	virtual NiNode* IsNode();
+	virtual const NiNode* IsNode() const;
+};
+
+// src: PDB 1.10.155 (the base chain only)
+class NiObjectNET : public NiObject
+{
+};
+
+// src: PDB 1.10.155 (the base chain only)
+class NiAVObject : public NiObjectNET
+{
+};
+
+// src: PDB 1.10.155 (the base chain only)
+class NiNode : public NiAVObject
+{
+};
+
+// src: PDB 1.10.155 (the base and the scene-object member)
+class NiCollisionObject : public NiObject
+{
+public:
+	uint8_t unknown008[8];
+	NiAVObject* m_pkSceneObject; // +0x10
+};
+
+class hknpBody;
+class hknpMotion;
+class hknpShape;
+class hknpBSWorld;
+class hknpWorld;
+class hknpMotionManager;
+
+// src: PDB 1.10.155 (the discriminant type names of the three id handles)
+struct hknpBodyIdBaseDiscriminant {};
+struct hknpMotionIdBaseDiscriminant {};
+struct hknpMotionPropertiesIdBaseDiscriminant {};
+
+// src: PDB 1.10.155 (the handle base and the two constructors)
+struct hknpBodyId : public hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>
+{
+	hknpBodyId() {}
+	explicit hknpBodyId(int i) : hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>(i) {}
+};
+
+// src: PDB 1.10.155 (the handle base and the two constructors)
+struct hknpMotionId : public hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>
+{
+	hknpMotionId() {}
+	explicit hknpMotionId(int i) : hkHandle<unsigned int, 2147483647, hknpMotionIdBaseDiscriminant>(i) {}
+};
+
+// src: PDB 1.10.155 (the handle base and the enumerators)
+struct hknpMotionPropertiesId : public hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>
+{
+	enum Preset
+	{
+		INVALID = 0xffff,
+		PRESET_STATIC = 0,
+		PRESET_DYNAMIC = 1,
+		PRESET_KEYFRAMED = 2,
+		PRESET_FROZEN = 3,
+		PRESET_DEBRIS = 4,
+		NUM_PRESETS = 5
+	};
+};
+
+// src: PDB 1.10.155 (the members used and the size, 0x90)
+class hknpBody
+{
+public:
+	uint8_t unknown000[0x40];
+	unsigned int m_flags; // +0x40 (hknpCollisionFlags)
+	const hknpShape* m_shape; // +0x48
+	uint8_t unknown050[0x10];
+	hknpBodyId m_id; // +0x60
+	hknpBodyId m_nextAttachedBodyId; // +0x64
+	hknpMotionId m_motionId; // +0x68
+	uint8_t unknown06c[0x90 - 0x6c];
+};
+
+// src: PDB 1.10.155 (the member used and the size, 0x80)
+class hknpMotion
+{
+public:
+	uint8_t unknown000[0x38];
+	hknpMotionPropertiesId m_motionPropertiesId; // +0x38
+	uint8_t unknown03a[0x80 - 0x3a];
+};
+
+// src: PDB 1.10.155 (the two access methods and the size, 0x38)
+class hknpThreadSafetyCheck
+{
+public:
+	void acquireReadAccess();
+	void releaseReadAccess();
+
+	// src: PDB 1.10.155 (the scoped accessor and its reference member; access 0 is the read access)
+	template <int ACCESS>
+	struct Accessor
+	{
+		Accessor(hknpThreadSafetyCheck& owner) : m_owner(owner) { m_owner.acquireReadAccess(); }
+		~Accessor() { m_owner.releaseReadAccess(); }
+
+		hknpThreadSafetyCheck& m_owner;
+	};
+
+	uint8_t unknown000[0x38];
+};
+
+// src: PDB 1.10.155 (the body array, the getter and the size, 0xc8)
+class hknpBodyManager
+{
+public:
+	hknpWorld* m_world; // +0x00
+	hknpMotionManager* m_motionManager; // +0x08
+	hkArray<hknpBody> m_bodies;
+	uint8_t unknown020[0xc8 - 0x20];
+
+	const hknpBody& getBody(hknpBodyId bodyId) const
+	{
+		return m_bodies[(int)bodyId.m_value];
+	}
+};
+
+// src: PDB 1.10.155 (the body-manager pointer, the motion array and the size, 0x48)
+class hknpMotionManager
+{
+public:
+	hknpBodyManager* m_bodyManager; // +0x00
+	hkArray<hknpMotion> m_motions; // +0x08
+	uint8_t unknown018[0x48 - 0x18];
+};
+
+// src: PDB 1.10.155 (the managers and the thread-safety check at their offsets, the enumerators, getBodyUnchecked and getMotion, the size, 0x6d0)
+class hknpWorld : public hkReferencedObject
+{
+public:
+	enum UpdateMassPropertiesMode
+	{
+		REBUILD_MASS_PROPERTIES = 0,
+		UPDATE_MASS_PROPERTIES = 1,
+		KEEP_MASS_PROPERTIES = 2
+	};
+
+	enum RebuildMassPropertiesMode
+	{
+		REBUILD_NOW = 0,
+		REBUILD_DELAYED = 1
+	};
+
+	void rebuildMotionMassProperties(hknpMotionId motionId, RebuildMassPropertiesMode mode);
+
+	const hknpBody& getBodyUnchecked(hknpBodyId bodyId) const
+	{
+		hknpThreadSafetyCheck::Accessor<0> accessor(m_threadSafetyCheck);
+		return m_bodyManager.getBody(bodyId);
+	}
+
+	const hknpMotion& getMotion(hknpMotionId motionId) const
+	{
+		hknpThreadSafetyCheck::Accessor<0> accessor(m_threadSafetyCheck);
+		return m_motionManager.m_motions[(int)motionId.m_value];
+	}
+
+	hknpBodyManager m_bodyManager; // +0x10
+	hknpMotionManager m_motionManager; // +0xd8
+	uint8_t unknown120[0x690 - 0x120];
+	mutable hknpThreadSafetyCheck m_threadSafetyCheck; // +0x690
+	uint8_t unknown6c8[8];
+};
+
+// src: PDB 1.10.155 (the derived class and the methods used here, by their names)
+class hknpBSWorld : public hknpWorld
+{
+public:
+	void hknpBSWorld_markForRead(); // hknpBSWorld::markForRead
+	void markForWrite(); // hknpBSWorld::markForWrite
+	void unmarkForWrite(); // hknpBSWorld::unmarkForWrite
+	void unmarkForRead(); // hknpBSWorld::unmarkForRead
+	void detachBodies(const hknpBodyId* bodies, int size, hknpWorld::UpdateMassPropertiesMode mode); // hknpBSWorld::detachBodies
+
+	void setBodyMass(hknpBodyId bodyId, float mass);
+	void rebuildBodyCollisionCaches(hknpBodyId bodyId);
+	hknpMotion& accessMotion(hknpMotionId motionId);
+};
+
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+// The scoped world access lock: marks the world for read or write access
+// unless deferred commands are active, in which case it stays out of the way.
+// Our stand-in: the PDB has no class for the inlined mark and unmark calls.
+class bhkWorldLock
+{
+public:
+	enum LockType
+	{
+		kRead = 0,
+		kWrite = 1,
+		kNone = 2
+	};
+
+	void Lock()
+	{
+		if (eType == kRead)
+			pWorld->hknpBSWorld_markForRead();
+		else
+			pWorld->markForWrite();
+	}
+
+	bhkWorldLock(hknpBSWorld* apWorld, LockType aeType) : pWorld(apWorld), eType(aeType)
+	{
+		if (!bhkAutoWorldMark_UseEmptyMarks)
+		{
+			if (pWorld)
+				Lock();
+		}
+		else
+		{
+			pWorld = 0;
+			eType = kNone;
+		}
+	}
+
+	~bhkWorldLock()
+	{
+		if (pWorld)
+		{
+			if (eType == kRead)
+				pWorld->unmarkForRead();
+			else
+				pWorld->unmarkForWrite();
+		}
+	}
+
+	hknpBSWorld* pWorld;
+	LockType eType;
+};
+
+// src: PDB 1.10.155 (the flag word at 0x18, as a gap)
+class bhkNPCollisionObjectBase : public NiCollisionObject
+{
+public:
+	uint8_t unknown018[8]; // m_uFlags (+0x18)
+};
+
+// src: PDB 1.10.155 (the methods used, the system index and the size, 0x30)
+class bhkNPCollisionObject : public bhkNPCollisionObjectBase
+{
+public:
+	hknpBSWorld* AccessWorld() const; // bhkNPCollisionObject::AccessWorld
+	const hknpBody* GetBody() const;
+	static bhkNPCollisionObject* Getbhk(const hknpBody& body);
+	float GetMassFromSystemData() const;
+	bool SetMass(float mass);
+	void SetMotionType(hknpMotionPropertiesId::Preset preset) const;
+
+	uint8_t unknown020[8]; // spSystem (+0x20)
+	unsigned int uiSystemBodyIdx; // +0x28
+};
+
+// src: PDB 1.10.155 (the queue method used)
+class TaskQueueInterface
+{
+public:
+	void QueueBreakableParticleFX(unsigned int materialId, NiNode& node);
+};
+
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
+
+namespace bhkUtilFunctions
+{
+	void AttachBodies(hknpBSWorld& world, hknpBodyId bodyId, const hkLocalArray<hknpBodyId>& bodies);
+	float ComputeAttachedBodySystemMass(const hknpBSWorld& world, hknpBodyId bodyId);
+	unsigned int GetMaterialForShape(const hknpShape* shape, unsigned int materialId);
 }
-}   // namespace ns_ExtraAnimGraphPreload_LoadAnimGraphs
 
-// @f4 0x1400c8a50
-namespace ns_ExtraAnimGraphPreload_ReloadWeaponGraph {
-// Preloaded animation graphs: releases the weapon sub-graphs and requests them again for the actor's current weapons.
+namespace BSVisit
+{
+	enum BSVisitControl
+	{
+	};
+}
 
-// The out-of-line constructor, destructor and first reservation of the array base (see BSTArray.h).
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
+// The lambda of this function, written out as the closure the compiler
+// generates (its two captures), because only placeholder names bind for the
+// traversal call.
+// src: PDB 1.10.155 (the two reference members; the closure's own name is the compiler's)
+struct BreakOffBodyLambda
+{
+	hkLocalArray<hknpBodyId>& attachedBodiesA;
+	hkLocalArray<hknpBodyId>& attachedChildBodyA;
+};
 
-// src: PC_PDB_2019 (class name)
-class BSScrapArrayAllocator {
+BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(NiAVObject* object, const BreakOffBodyLambda& lambda); // BSVisit::TraverseScenegraphNPCollision
+
+// src: PDB 1.10.155 (the method and the health array at 0x18, the size, 0x30)
+class ExtraObjectBreakable : public BSExtraData
+{
 public:
-    BSScrapArrayAllocator() : allocator(0), data(0), capacity(0) {}
+	void BreakOffBody(bhkNPCollisionObject& arColObj) const;
 
-    // src: PC_PDB_2019 0x141b114b0
-    void Deallocate();
-
-    void* allocator;  // src: reasoned name
-    void* data;
-    uint32_t capacity;
+	BSTArray<float, BSTArrayHeapAllocator> BodyHealthA; // +0x18
 };
 
-// src: PC_PDB_2019 (class name)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-};
+// src: PC_PDB_2019 0x1400c7a00
+void ExtraObjectBreakable::BreakOffBody(bhkNPCollisionObject& arColObj) const
+{
+	AutoMemContext autoMemContext(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
 
-// src: PC_PDB_2019 (class name)
-template <uint32_t LOCAL_SIZE>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
-public:
-    union {
-        void* heapData;
-        char localData[LOCAL_SIZE];
-    };
-};
+	NiAVObject* pSceneObject = arColObj.m_pkSceneObject;
+	hknpBSWorld* pWorld = arColObj.AccessWorld();
+	bhkWorldLock worldLock(pWorld, bhkWorldLock::kWrite);
 
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    explicit BSTArray(uint32_t reserveCount)
-    {
-        BSTArrayBase_ctor(this);
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        BSTArrayBase_InitialReserve(this, functor, reserveCount, sizeof(T));
-    }
+	hkLocalArray<hknpBodyId> attachedBodiesA(BodyHealthA.size);
 
-    ~BSTArray()
-    {
-        if (this->data) {
-            Allocator::Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
+	const hknpBody* pBody = arColObj.GetBody();
+	if (pBody)
+	{
+		const hknpBody* pCurrentBody = pBody;
+		while (pCurrentBody->m_nextAttachedBodyId != pBody->m_id)
+		{
+			attachedBodiesA.pushBack(pCurrentBody->m_nextAttachedBodyId);
+			pCurrentBody = &pWorld->getBodyUnchecked(pCurrentBody->m_nextAttachedBodyId);
+		}
+	}
 
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-};
+	bool bChanged = false;
+	bool bStaticOrKeyframed = pBody ? (pBody->m_flags & 5) != 0 : false;
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
-public:
-    explicit BSScrapArray(uint32_t reserveCount) : BSTArray<T, BSScrapArrayAllocator>(reserveCount) {}
-};
+	if (attachedBodiesA.getSize() != 0)
+	{
+		hkLocalArray<hknpBodyId> attachedChildBodyA(BodyHealthA.size);
 
-// src: PC_PDB_2019 (class name)
-template <class T, uint32_t LOCAL_COUNT>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * LOCAL_COUNT> > {
-};
+		BreakOffBodyLambda lambda = { attachedBodiesA, attachedChildBodyA };
+		BSVisit_TraverseScenegraphNPCollision_lambda_eee3c07a(pSceneObject, lambda);
 
-// src: PC_PDB_2019 (class key)
-struct BSIntrusiveRefCounted {
-    uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+		attachedChildBodyA.pushBack(pBody->m_id);
 
-    long refCount;
-};
+		for (hknpBodyId* pAttachedBody = attachedBodiesA.begin(); pAttachedBody != attachedBodiesA.end(); ++pAttachedBody)
+		{
+			hknpBodyId bodyId = *pAttachedBody; // kept for the bytes; 1682 B with it (exact), 1681 B without
+			if (attachedChildBodyA.indexOf(bodyId) == -1)
+			{
+				bChanged = true;
+				pWorld->detachBodies(attachedChildBodyA.begin(), attachedChildBodyA.getSize(), attachedChildBodyA.getSize() > 1 ? hknpWorld::KEEP_MASS_PROPERTIES : hknpWorld::REBUILD_MASS_PROPERTIES);
+				attachedChildBodyA.popBack();
 
-// The reference-count policy of BSTSmartPointer.  src: PC_PDB_2019 (class key)
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Release(T* object)
-    {
-        if (object->DecRef() == 0) {
-            object->DeleteThis(1);
-        }
-    }
-};
+				if (attachedChildBodyA.getSize() != 0)
+				{
+					bhkUtilFunctions::AttachBodies(*pWorld, pBody->m_id, attachedChildBodyA);
+				}
+				else
+				{
+					bhkNPCollisionObject* pBhkObject = bhkNPCollisionObject::Getbhk(*pBody);
+					if (pBhkObject)
+						pBhkObject->SetMass(pBhkObject->GetMassFromSystemData());
+				}
 
-// src: PC_PDB_2019 (class key)
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer() : pObject(0) {}
+				for (hknpBodyId* pAttachedBody2 = attachedBodiesA.begin(); pAttachedBody2 != attachedBodiesA.end(); ++pAttachedBody2)
+				{
+					hknpBodyId bodyId = *pAttachedBody2;
+					if (attachedChildBodyA.indexOf(bodyId) == -1)
+					{
+						if (bodyId == pBody->m_id)
+							continue;
+						if (bodyId == hknpBodyId(0x7fffffff))
+							break;
 
-    ~BSTSmartPointer()
-    {
-        if (pObject) {
-            RefManager::Release(pObject);
-        }
-    }
+						const hknpBody& body = pWorld->getBodyUnchecked(bodyId);
+						if ((body.m_flags & 5) == 0)
+						{
+							pWorld->rebuildMotionMassProperties(body.m_motionId, hknpWorld::REBUILD_NOW);
+							pWorld->setBodyMass(bodyId, bhkUtilFunctions::ComputeAttachedBodySystemMass(*pWorld, bodyId));
+						}
+						break;
+					}
+				}
+				break;
+			}
+		}
+	}
 
-    T* pObject;
-};
+	if (pBody && bStaticOrKeyframed)
+	{
+		arColObj.SetMotionType(hknpMotionPropertiesId::PRESET_DYNAMIC);
 
-struct BSAnimationGraphEvent;
+		if (!bChanged && attachedBodiesA.getSize() != 0)
+		{
+			pWorld->detachBodies(attachedBodiesA.begin(), attachedBodiesA.getSize(), hknpWorld::KEEP_MASS_PROPERTIES);
+			bhkUtilFunctions::AttachBodies(*pWorld, pBody->m_id, attachedBodiesA);
+		}
+		else
+		{
+			pWorld->rebuildMotionMassProperties(pBody->m_motionId, hknpWorld::REBUILD_NOW);
+			pWorld->setBodyMass(pBody->m_id, bhkUtilFunctions::ComputeAttachedBodySystemMass(*pWorld, pBody->m_id));
+		}
 
-// src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    // Slot 0, the deleting destructor; called with 1 to destroy and free.  src: reasoned name
-    virtual void DeleteThis(uint32_t flags);
-};
+		if (NiNode* pNode = pSceneObject->IsNode())
+		{
+			TaskQueueInterface* pTaskQueue = TaskQueueInterface_pInstance; // kept for the bytes: the global is read before the material call; 1682 B with it (exact), 1679 B without
+			pTaskQueue->QueueBreakableParticleFX(bhkUtilFunctions::GetMaterialForShape(pBody->m_shape, -1), *pNode);
+		}
 
-// src: PC_PDB_2019 (class name)
-class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
-};
+		if (pWorld)
+		{
+			pWorld->rebuildBodyCollisionCaches(pBody->m_id);
 
-// src: PC_PDB_2019 (class name)
-struct SubgraphHandle {
-    uint64_t unk00;
-};
+			const hknpMotion& motion = pWorld->getMotion(pBody->m_motionId);
+			if (motion.m_motionPropertiesId.m_value == hknpMotionPropertiesId::PRESET_KEYFRAMED)
+				pWorld->accessMotion(pBody->m_motionId).m_motionPropertiesId.m_value = hknpMotionPropertiesId::PRESET_DYNAMIC;
+		}
+	}
+}
+}   // namespace ns_ExtraObjectBreakable_BreakOffBody
 
-// src: PC_PDB_2019 (class name)
-struct SubgraphIdentifier {
-    uint64_t unk00;
-};
+// @f4 0x1400c91c0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_ExtraFurnitureEntryData_ctor {
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 
-class Actor;
-class TESRace;
 class IKeywordFormBase;
-class BSFixedString;
-
-// src: PC_PDB_2019 (class name)
-template <class A, class B>
-struct BSTTuple;
-
-// src: PC_PDB_2019 (class name)
-struct BSTObjectArenaHeapAlloc;
-
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t PAGE_COUNT>
-class BSTObjectArena {
+enum IO_TASK_PRIORITY : int;
+struct SubgraphIdentifier { uint64_t ulIdentifier; };
+class QueuedFile {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    virtual ~QueuedFile();
+    uint64_t iKey;
+    QueuedFile *pLeft, *pRight, **ppRoot;
+    uint64_t uiParentAndBlack;
+    volatile long iRefCount;
+    void QueueMe();
 };
-
-// src: PC_PDB_2019 (enum name)
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_3 = 3
-};
-
-// src: PC_PDB_2019 (class name)
-class BGSAnimationSubGraphDataSingleton {
-public:
-    // src: PC_PDB_2019 (enum name)
-    enum Role {
-        ROLE_1 = 1
+namespace BShkbHkxDB {
+    class QueuedHandles : public QueuedFile {
+    public:
+        QueuedHandles(IO_TASK_PRIORITY, QueuedFile*);
     };
+}
+
+template<class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    explicit BSScrapArray(unsigned reserve) {
+        InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this), reserve, sizeof(T));
+    }
+    void Push(const T& value) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        unsigned index = AddUninitialized(functor, capacity, sizeof(T));
+        new (static_cast<T*>(data) + index) T(value);
+    }
+    ~BSScrapArray() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+    bool empty() const { return size == 0; }
+    T* begin() {
+        T* it = static_cast<T*>(data);
+        if (empty())
+            it = 0;
+        return it;
+    }
+    T* end() {
+        T* it = 0;
+        if (!empty())
+            it = static_cast<T*>(data) + size;
+        return it;
+    }
 };
-
-typedef BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> IdleManagerRootArena;
-
-namespace AnimationSystemUtils {
-    // src: PC_PDB_2019 0x140803be0
-    void ReleaseSubGraph(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspGraphManager, BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandleA);
-}
-
-namespace MiddleHighUtil {
-    // src: PC_PDB_2019 0x140e85020
-    void AddActorWeaponsToTargetKeywords(const Actor& arActor, BSScrapArray<const IKeywordFormBase*>& arTargetA);
-}
-
-namespace BGSAnimationSystemUtils {
-    // src: PC_PDB_2019 0x140f91c10
-    bool RequestAnimationSubGraph(const Actor& arActorC, const TESRace& arRaceC, const BSAnimationGraphManager& arAnimationGraphManager,
-                                  const BGSAnimationSubGraphDataSingleton::Role& areRole, const BSScrapArray<const IKeywordFormBase*>& arTargetA,
-                                  const IO_TASK_PRIORITY& arePriorityC, BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandleA,
-                                  BSTSmallArray<SubgraphIdentifier, 2>& arSubGraphIDA, IdleManagerRootArena* apIdleManagerRootsA);
-}
-
-// src: PC_PDB_2019 (class name)
+struct FurnitureQuery {
+    BSScrapArray<const IKeywordFormBase*>& targets;
+    BSScrapArray<SubgraphIdentifier>& identifiers;
+};
+class AnimationClipDataSingleton {
+public:
+    bool QueueSubgraphAndOffsetData(const SubgraphIdentifier&, BShkbHkxDB::QueuedHandles&);
+};
+extern AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern void TESDataHandler_ForEachFormOfType_lambda_a9e2bb6b(void*, int, FurnitureQuery&);
 class BSExtraData {
 public:
     virtual ~BSExtraData();
-
-    BSExtraData* next;
-    uint16_t unk10;
-    uint8_t type;
+    BSExtraData(unsigned char type) : pNext(0), usFlags(0), cEtype(type) {}
+    BSExtraData* pNext;
+    unsigned short usFlags;
+    unsigned char cEtype;
 };
-
-// src: PC_PDB_2019 (class name)
-class IAnimationGraphManagerHolder {
+struct BSTSmartPointerGamebryoRefCount;
+template<class T, class RefCountPolicy> class BSTSmartPointer {
 public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    // src: modding community
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arspManager) const;
-};
-
-// src: PC_PDB_2019 (class name)
-class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
-public:
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-// src: PC_PDB_2019 (class name)
-class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder {
-public:
-    void ReloadWeaponGraph(Actor& arActor);
-
-    BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator> subgraphHandles;  // 30
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    IdleManagerRootArena idleManagerRoots;  // 80
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    BSTSmallArray<SubgraphIdentifier, 2> subgraphIDs;  // 110
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
-    TESRace* race;  // 158
-    uint32_t unk160;
-    bool weaponGraphLoaded;  // 164
-};
-
-// src: PC_PDB_2019 0x1400c8a50
-void ExtraAnimGraphPreload::ReloadWeaponGraph(Actor& arActor)
-{
-    if (weaponGraphLoaded) {
-        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spManager;
-        if (GetAnimationGraphManagerImpl(spManager)) {
-            AnimationSystemUtils::ReleaseSubGraph(spManager, subgraphHandles[2]);
-            BSScrapArray<const IKeywordFormBase*> targetKeywords(2);
-            MiddleHighUtil::AddActorWeaponsToTargetKeywords(arActor, targetKeywords);
-            IO_TASK_PRIORITY priority = IO_TASK_PRIORITY_3;
-            BGSAnimationSubGraphDataSingleton::Role role = BGSAnimationSubGraphDataSingleton::ROLE_1;
-            BGSAnimationSystemUtils::RequestAnimationSubGraph(arActor, *race, *spManager.pObject, role, targetKeywords, priority,
-                                                              subgraphHandles[2], subgraphIDs, &idleManagerRoots);
-        }
-    }
-}
-}   // namespace ns_ExtraAnimGraphPreload_ReloadWeaponGraph
-
-// @f4 0x1400c9ff0
-namespace ns_lambda_41d616da_operator_call {
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    const char* data;
-};
-
-class BGSMaterialType {
-public:
-    char pad[0x50];
-    BGSMaterialType* pParent;
-};
-
-template <unsigned Bytes> class BSTSmallArrayHeapAllocator {
-public:
-    unsigned capacity;
-    union {
-        void* heap;
-        unsigned char local[Bytes];
-    };
-};
-
-class BSMagicShaderParticles;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern const BSFixedString& BGSMaterialType_GetModelForBreakableFX(const BGSMaterialType* self);
-extern unsigned BSFixedString_QLength(const BSFixedString* self);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern void BSTArrayBase_ctor(BSTArrayBase* self);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& arFunctor, unsigned auiReserveSize, unsigned auiElemSize);
-extern BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* self, const BSFixedString& aRhs);
-extern const char* BSFixedString_QString(const BSFixedString* self);
-extern BSMagicShaderParticles* BSMagicShaderParticles_ctor(void* self);
-extern void BSMagicShaderParticles_Load(BSMagicShaderParticles* self, const char* apSourceNIF, bool abForce);
-void* AllocateDefaultAlignedBytes(unsigned __int64 size);
-
-static inline void* AllocateValue(unsigned __int64 size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-}
-
-class BSTSmallArrayParticles : public BSTSmallArrayHeapAllocator<40>, public BSTArrayBase {
-public:
-    __forceinline BSTSmallArrayParticles()
-    {
-        capacity = 0x80000000;
-        BSTArrayBase_ctor(this);
-        {
-            size = 0;
-            BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<40> > functor(this);
-            if (BSTArrayBase_InitialReserve(this, functor, 5, 8))
-                size = 5;
-        }
-    }
-    BSMagicShaderParticles*& At(size_t offset)
-    {
-        char* buffer = (capacity & 0x80000000u) ? reinterpret_cast<char*>(local) : reinterpret_cast<char*>(heap);
-        return *reinterpret_cast<BSMagicShaderParticles**>(buffer + offset);
-    }
-};
-
-// Q14: null-preserving form of the walk's start; the plain copy stores the parameter register instead of the walk register
-static __forceinline const BGSMaterialType* GetWalkStart(const BGSMaterialType* apMaterialType)
-{
-    if (!apMaterialType)
-        return 0;
-    return apMaterialType;
-}
-
-struct Entry {
-    const BGSMaterialType* key;
-    BSTSmallArrayParticles* value;
-    Entry* next;
-};
-struct NoOpPreviousValueFunctor {};
-struct Kernel;
-extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects(Kernel* self, Entry* apTable, unsigned auiHashValue, const BGSMaterialType* const& aKey, BSTSmallArrayParticles* const& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_ExtraDataObjects(Kernel* self);
-
-struct Kernel {
-    unsigned flags, capacity, freeCount, lastFree;
-    Entry* sentinel;
-    void* allocator;
-    Entry* entries;
-    __forceinline Entry* Find(const BGSMaterialType* key)
-    {
-        unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, (unsigned __int64)key, 0);
-        Entry* match = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) {
-                        match = e;
-                        break;
-                    }
-                    e = e->next;
-                } while (e && e != sentinel);
+    T* ptr;
+    BSTSmartPointer() : ptr(0) {}
+    operator T*() const { return ptr; }
+    T* operator->() const { return ptr; }
+    void operator=(T* handles) {
+        T* old = ptr;
+        if (handles != old) {
+            if (handles)
+                _InterlockedIncrement(&handles->iRefCount);
+            ptr = handles;
+            if (old) {
+                long remaining = _InterlockedDecrement(&old->iRefCount);
+                if (remaining == 0) delete old;
             }
         }
-        return match;
-    }
-    __forceinline bool Lookup(const BGSMaterialType* key, BSTSmallArrayParticles*& out)
-    {
-        Entry* e = Find(key);
-        bool hit = e != 0;
-        if (hit)
-            out = e->value;
-        return hit;
-    }
-    __forceinline void SetAt(const BGSMaterialType* hashKey, const BGSMaterialType* const& key, BSTSmallArrayParticles* const& value)
-    {
-        unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, (unsigned __int64)hashKey, 0);
-        unsigned hashValue = hash;
-        NoOpPreviousValueFunctor handler;
-        while (!BSTScatterTableKernel_SetAt_ExtraDataObjects(this, entries, hashValue, key, value, handler))
-            BSTScatterTableBase_Rehash_ExtraDataObjects(this);
     }
 };
-
-extern Kernel BreakableFXManager_LoadedBreakableFXMap_at_8;
-
-struct lambda_41d616da5f1e99a5fc907ff0b36b7749 {
-    int operator()(const BGSMaterialType* apForm) const;
+class ExtraFurnitureEntryData : public BSExtraData {
+public:
+    ExtraFurnitureEntryData(IO_TASK_PRIORITY, const IKeywordFormBase&, QueuedFile*);
+    virtual ~ExtraFurnitureEntryData();
+    BSTSmartPointer<BShkbHkxDB::QueuedHandles, BSTSmartPointerGamebryoRefCount> spFurnitureTextData;
 };
 
-// src: PC_PDB_2019 0x1400c9ff0
-int lambda_41d616da5f1e99a5fc907ff0b36b7749::operator()(const BGSMaterialType* apForm) const
-{
-    BSTSmallArrayParticles* pnewMaterialTypeFXA = 0;
-    const BGSMaterialType* pmaterialType = apForm;
-    BSFixedString breakableFXFilePath(BGSMaterialType_GetModelForBreakableFX(apForm));
-    BSTSmallArrayParticles* pparentMaterialTypeFXA;
-    if (BSFixedString_QLength(&breakableFXFilePath) && !BreakableFXManager_LoadedBreakableFXMap_at_8.Find(apForm)) {
-        void* mem = AllocateValue(0x38);
-        pnewMaterialTypeFXA = mem ? new (mem) BSTSmallArrayParticles() : 0;
-        pparentMaterialTypeFXA = pnewMaterialTypeFXA;
-        BreakableFXManager_LoadedBreakableFXMap_at_8.SetAt(apForm, pmaterialType, pparentMaterialTypeFXA);
-    } else {
-        const BGSMaterialType* pcurrentMaterial = GetWalkStart(apForm);
-        const BGSMaterialType* pparentMaterial = pcurrentMaterial;
-        while (pcurrentMaterial && !BSFixedString_QLength(&BGSMaterialType_GetModelForBreakableFX(pcurrentMaterial))) {
-            pcurrentMaterial = pcurrentMaterial->pParent;
-            pparentMaterial = pcurrentMaterial;
-        }
-        if (pcurrentMaterial && BSFixedString_QLength(&BGSMaterialType_GetModelForBreakableFX(pcurrentMaterial))) {
-            BSFixedString_operator_assign_BSFixedString(&breakableFXFilePath, BGSMaterialType_GetModelForBreakableFX(pcurrentMaterial));
-            if (!BreakableFXManager_LoadedBreakableFXMap_at_8.Lookup(pcurrentMaterial, pparentMaterialTypeFXA)) {
-                void* mem = AllocateDefaultAlignedBytes(0x38);
-                pnewMaterialTypeFXA = mem ? new (mem) BSTSmallArrayParticles() : 0;
-                pparentMaterialTypeFXA = pnewMaterialTypeFXA;
-                BreakableFXManager_LoadedBreakableFXMap_at_8.SetAt(pcurrentMaterial, pparentMaterial, pparentMaterialTypeFXA);
-                pparentMaterialTypeFXA = pnewMaterialTypeFXA;
-            }
-            BreakableFXManager_LoadedBreakableFXMap_at_8.SetAt(apForm, pmaterialType, pparentMaterialTypeFXA);
-        }
+// src: PC_PDB_2019 0x1400c91c0
+ExtraFurnitureEntryData::ExtraFurnitureEntryData(IO_TASK_PRIORITY aePriority, const IKeywordFormBase& arRefrC, QueuedFile* apParent)
+    : BSExtraData(0xd4) {
+    BSScrapArray<const IKeywordFormBase*> targetA(1);
+    targetA.Push(&arRefrC);
+    BSScrapArray<SubgraphIdentifier> identifierA(32);
+    FurnitureQuery query = {targetA, identifierA};
+    TESDataHandler_ForEachFormOfType_lambda_a9e2bb6b(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 17, query);
+    if (identifierA.size) {
+        void* memory = MemoryManager::Instance().Allocate(0xe0, 0, false);
+        BShkbHkxDB::QueuedHandles* handles = new (memory) BShkbHkxDB::QueuedHandles(aePriority, apParent);
+        spFurnitureTextData = handles;
+        for (auto& id : identifierA)
+            BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->QueueSubgraphAndOffsetData(id, *spFurnitureTextData);
+        spFurnitureTextData->QueueMe();
     }
-    if (pnewMaterialTypeFXA) {
-        size_t offset = 0;
-        for (unsigned i = 0; i < 5; ++i, offset += sizeof(void*)) {
-            void* mem = AllocateValue(0x20);
-            pnewMaterialTypeFXA->At(offset) = mem ? BSMagicShaderParticles_ctor(mem) : 0;
-            const char* path = BSFixedString_QString(&breakableFXFilePath);
-            BSMagicShaderParticles_Load(pnewMaterialTypeFXA->At(offset), path, false);
-        }
-    }
-    return 1;
 }
-}   // namespace ns_lambda_41d616da_operator_call
+}   // namespace ns_ExtraFurnitureEntryData_ctor
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400cb240
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_BSFixedString {
@@ -6970,7 +6212,7 @@ template uint32_t Unknown_Array<BSStaticStringT260>::BSTArray_BSStaticStringT_26
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_BSFixedString
 
 // @f4 0x1400cb300
-namespace ns_BSTArray_Add_BSFixedString_BSFixedString {
+namespace ns_BSTArray_Add_BSTTuple_BSFixedString {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
 public:
@@ -7004,10 +6246,10 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // BSTArray<BSTTuple<BSFixedString,BSFixedString>, BSTArrayHeapAllocator>::Add<const BSFixedString&, const BSFixedString&>.
     // src: PC_PDB_2019 0x1400cb300
-    uint32_t BSTArray_Add_BSFixedString_BSFixedString(const BSFixedString& aP0, const BSFixedString& aP1);
+    uint32_t BSTArray_Add_BSTTuple_BSFixedString(const BSFixedString& aP0, const BSFixedString& aP1);
 };
 
-uint32_t Unknown_Array::BSTArray_Add_BSFixedString_BSFixedString(const BSFixedString& aP0, const BSFixedString& aP1)
+uint32_t Unknown_Array::BSTArray_Add_BSTTuple_BSFixedString(const BSFixedString& aP0, const BSFixedString& aP1)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -7019,7 +6261,7 @@ uint32_t Unknown_Array::BSTArray_Add_BSFixedString_BSFixedString(const BSFixedSt
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSFixedString_BSFixedString
+}   // namespace ns_BSTArray_Add_BSTTuple_BSFixedString
 
 // @f4 0x1400cb5b0
 namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char {
@@ -7080,7 +6322,7 @@ uint32_t Unknown_Array::BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_c
 }   // namespace ns_BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add_char
 
 // @f4 0x1400cc220
-namespace ns_BSTArray_ConditionalRemove_lambda_72dbd5e1_bool {
+namespace ns_BSTArray_ConditionalRemove_ExtraLinkedRef {
 class TESObjectREFR;
 class BGSKeyword;
 
@@ -7097,7 +6339,7 @@ enum VisitResult
 };
 
 struct RemoveLinkedReference;
-VisitResult lambda_72dbd5e1_operator_call(const RemoveLinkedReference* predicate, LinkedReference& item, bool& remove);
+VisitResult ExtraDataObjects_lambda_72dbd5e1_operator_call(const RemoveLinkedReference* predicate, LinkedReference& item, bool& remove);
 
 struct LinkedReferenceStorage
 {
@@ -7188,7 +6430,7 @@ void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& predic
     while (it != end() && status == kContinue)
     {
         remove = false;
-        status = lambda_72dbd5e1_operator_call(&predicate, *it, remove);
+        status = ExtraDataObjects_lambda_72dbd5e1_operator_call(&predicate, *it, remove);
         if (remove)
         {
             if (abRemoveFast)
@@ -7202,10 +6444,10 @@ void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& predic
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_72dbd5e1_bool
+}   // namespace ns_BSTArray_ConditionalRemove_ExtraLinkedRef
 
 // @f4 0x1400cc400
-namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75 {
 struct BGSRefAliasInstanceData
 {
     void* pQuest;
@@ -7308,10 +6550,10 @@ void BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::ConditionalRemove
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75
 
 // @f4 0x1400cc730
-namespace ns_BSTArray_ConditionalRemove_lambda_dcce5b1a_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_dcce5b1a {
 // ForEachResult, iterator and the Remove helpers below are reasoned names (only ConditionalRemove and Remove are from the symbols).
 namespace BSContainer
 {
@@ -7432,10 +6674,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 }
 
 template void BSTArray<BSTTuple<BSFixedString, BSFixedString>, BSTArrayHeapAllocator>::ConditionalRemove<RemovePairsWithValue>(const RemovePairsWithValue& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_dcce5b1a_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_dcce5b1a
 
 // @f4 0x1400cc8a0
-namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c {
 class BGSRefAlias;
 class TESQuest;
 
@@ -7565,10 +6807,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 }
 
 template void BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::ConditionalRemove<RemoveAliasFunctor>(const RemoveAliasFunctor& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_dd78897c
 
 // @f4 0x1400cca70
-namespace ns_BSTArray_ConditionalRemove_lambda_ffaf301c_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_ffaf301c {
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -7785,10 +7027,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 }
 
 template void BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::ConditionalRemove(const RemoveNotFollowingFunctor& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_ffaf301c_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_ffaf301c
 
 // @f4 0x1400cd040
-namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int_Actor_float {
+namespace ns_BSTArray_ConstructItems_MarkerUsedData {
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern float AITimer_fTimer;
 
@@ -7836,7 +7078,149 @@ void BSTArray<MarkerUsedData, BSTArrayHeapAllocator>::ConstructItems<unsigned, A
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) MarkerUsedData(aP0, aP1, aP2);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int_Actor_float
+}   // namespace ns_BSTArray_ConstructItems_MarkerUsedData
+
+// @f4 0x1400ce7f0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTScatterTableBase_ForEachImpl_BGSMaterialType {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (8 bytes: pData); members bound in the shared symbol map
+class BSFixedString
+{
+public:
+    unsigned int QLength() const;
+
+    void* pData;
+};
+
+class BSMagicShaderParticles;
+
+class BGSMaterialType
+{
+public:
+    const BSFixedString& GetModelForBreakableFX() const;
+};
+
+// src: PC_PDB_2019 BSTSmallArrayHeapAllocatorCore (capacity with the local-buffer flag in the top bit)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity;
+};
+
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? kData.cLocalBuffer : kData.pHeapBuffer; }
+
+    union Data
+    {
+        void* pHeapBuffer;
+        char cLocalBuffer[N];
+    } kData;
+};
+
+// the captureless lambda handed to the particle array's ForEach
+struct ReleaseParticlesFunctor
+{
+};
+
+// src: PC_PDB_2019 BSTSmallArray<BSMagicShaderParticles*,5> (BSTArray over a 40-byte small-array allocator)
+class MagicShaderParticlesArray : public BSTSmallArrayHeapAllocator<40>, public BSTArrayBase
+{
+public:
+    ~MagicShaderParticlesArray()
+    {
+        if (QBuffer()) {
+            BSTSmallArrayHeapAllocatorCore::Deallocate();
+            size = 0;
+        }
+    }
+
+    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
+
+    // BSTArray<BSMagicShaderParticles*,BSTSmallArrayHeapAllocator<40>>::ForEach<lambda> (lambda names cannot be bound)
+    void BSTArray_ForEach_BSMagicShaderParticles(ReleaseParticlesFunctor& arFunctor);
+};
+
+struct MaterialParticlesEntry
+{
+    const BGSMaterialType* pKey;
+    MagicShaderParticlesArray* pValue;
+    MaterialParticlesEntry* pNext;
+};
+
+
+// the captureless lambda this ForEachImpl instance calls (inlined)
+struct CleanupMaterialParticlesFunctor
+{
+    void operator()(MaterialParticlesEntry& arEntry) const
+    {
+        const BGSMaterialType* pMaterial = arEntry.pKey;
+        MagicShaderParticlesArray* pParticles = arEntry.pValue;
+        if (pMaterial && pParticles && pMaterial->GetModelForBreakableFX().QLength()) {
+            ReleaseParticlesFunctor release;
+            pParticles->BSTArray_ForEach_BSMagicShaderParticles(release);
+            delete pParticles;
+        }
+    }
+};
+
+// an empty slot below the end of the entries
+inline bool IsEmptySlot(const MaterialParticlesEntry* apEntry, const MaterialParticlesEntry* apEnd)
+{
+    return apEntry < apEnd && !apEntry->pNext;
+}
+
+// src: reasoned layout of BSTScatterTableBase<...BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*,5>*...>
+class MaterialParticlesTable
+{
+public:
+    MaterialParticlesEntry* end() const
+    {
+        if (pEntries)
+            return pEntries + uiCapacity;
+        return 0;
+    }
+
+    void BSTScatterTableBase_ForEachImpl_BGSMaterialType(CleanupMaterialParticlesFunctor& aFunctor);
+
+    unsigned int uiPad00;
+    unsigned int uiCapacity;   // 0x04
+    unsigned int uiFree;       // 0x08
+    unsigned int uiLastFree;   // 0x0c
+    MaterialParticlesEntry* pSentinel;   // 0x10
+    void* pAllocatorPad;                 // 0x18
+    MaterialParticlesEntry* pEntries;    // 0x20
+};
+
+// src: PC_PDB_2019 0x1400ce7f0 BSTScatterTableBase<...>::ForEachImpl<lambda> (lambda type cannot be named)
+void MaterialParticlesTable::BSTScatterTableBase_ForEachImpl_BGSMaterialType(CleanupMaterialParticlesFunctor& aFunctor)
+{
+    MaterialParticlesEntry* pEntry = 0;
+    MaterialParticlesEntry* pLimit = 0;
+    if (pEntries) {
+        pEntry = pEntries;
+        pLimit = pEntries + uiCapacity;
+        while (IsEmptySlot(pEntry, pLimit))
+            ++pEntry;
+    }
+    MaterialParticlesEntry* pEnd = end();
+    if (pEntry == pEnd)
+        return;
+    do {
+        aFunctor(*pEntry);
+        do
+            ++pEntry;
+        while (IsEmptySlot(pEntry, pLimit));
+    } while (pEntry != pEnd);
+}
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSMaterialType
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400d38e0
 namespace ns_hkLocalArray_hknpBodyId_dtor {
@@ -7976,91 +7360,6 @@ hkLocalArray<hknpBodyId>::~hkLocalArray()
 }
 }   // namespace ns_hkLocalArray_hknpBodyId_dtor
 
-// @f4 0x1400d3dc0
-namespace ns_ExtraLinkedRef_dtor {
-// addr: 0x1400d3dc0
-// src: RTTI
-
-
-extern void* BSExtraData_vftable[];
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void BSTSmallArrayHeapAllocatorCore_Deallocate();
-
-    uint32_t uiCapacity : 31;
-    uint32_t bLocal : 1;
-};
-
-template <uint32_t N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    union
-    {
-        void* pHeap;
-        char Local[N];
-    };
-};
-
-template <class T, class Allocator>
-class BSTArray_1400d3dc0 : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray_1400d3dc0()
-    {
-        void* buffer = this->bLocal ? (void*)this->Local : this->pHeap;
-        if (buffer)
-        {
-            uint32_t count = this->size;
-            T* items = (T*)buffer;
-            for (uint32_t i = 0; i < count; ++i)
-                items[i].~T();
-            this->BSTSmallArrayHeapAllocatorCore_Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-template <class T, uint32_t N>
-class BSTSmallArray : public BSTArray_1400d3dc0<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
-{
-};
-
-struct BSExtraData
-{
-    void* vftable;
-    BSExtraData* pNext;
-    uint16_t flags;
-    uint8_t type;
-
-    ~BSExtraData()
-    {
-        vftable = BSExtraData_vftable;
-    }
-};
-
-struct LinkedRef
-{
-    void* pKeyword;
-    void* pRef;
-};
-
-struct ExtraLinkedRef : BSExtraData
-{
-    BSTSmallArray<LinkedRef, 1> LinkedRefsA;
-    bool bTransientRefs;
-};
-
-void ExtraLinkedRef_dtor(ExtraLinkedRef* self)
-{
-    self->~ExtraLinkedRef();
-}
-}   // namespace ns_ExtraLinkedRef_dtor
-
 // @f4 0x1400d51f0
 namespace ns_TextPairParserFunc_operator_call {
 struct FixedString;
@@ -8070,7 +7369,7 @@ extern "C" void atexit_anonymous_namespace_TextPairParserFunc_operator_TokenTag(
 extern "C" int atexit(void (*)(void));
 
 FixedString* BSFixedString_ctor_char(void*, const char*);
-void* BSFixedString_ctor_BSFixedString(void*, const void*);
+void* BSFixedString_ctor_2(void*, const void*);
 void BSFixedString_dtor(void*);
 
 struct FixedString {
@@ -8081,7 +7380,7 @@ struct FixedString {
         BSFixedString_ctor_char(this, str);
     }
     FixedString(const FixedString& other) {
-        BSFixedString_ctor_BSFixedString(this, &other);
+        BSFixedString_ctor_2(this, &other);
     }
     ~FixedString() {
         BSFixedString_dtor(this);
@@ -8155,108 +7454,6 @@ const char* TextPairParserFunc::TextPairParserFunc_operator_call(const char* apT
 }
 }   // namespace ns_TextPairParserFunc_operator_call
 
-// @f4 0x1400d6aa0
-namespace ns_ExtraLinkedRefChildren_scalar_deleting_dtor {
-// src: PC_PDB_2019 0x1400d6aa0
-// Shared/ExtraData/ExtraDataObjects.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-// BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
-void BSTArrayBase_dtor(BSTArrayBase* pBase);
-
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacityAndLocalFlag;
-};
-
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? static_cast<void*>(acLocal) : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char acLocal[N];
-    };
-};
-
-template <class T, unsigned int N>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public BSTArrayBase
-{
-public:
-    ~BSTSmallArray()
-    {
-        if (this->GetBuffer())
-        {
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-class TESObjectREFR;
-class BGSKeyword;
-
-// src: modding community (CommonLibF4 field names)
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* pNext;
-    unsigned short usFlags;
-    unsigned char cType;
-};
-
-class ExtraLinkedRefChildren : public BSExtraData
-{
-public:
-    struct LinkedRefChild
-    {
-        unsigned int hChild;     // ObjectRefHandle
-        BGSKeyword* pKeyword;
-    };
-
-    virtual ~ExtraLinkedRefChildren() {}
-
-    BSTSmallArray<LinkedRefChild, 1> LinkedChildrenA;
-};
-
-// ExtraLinkedRefChildren::`scalar deleting destructor'
-void* ExtraLinkedRefChildren_scalar_deleting_dtor(ExtraLinkedRefChildren* p, unsigned int uiFlags)
-{
-    p->ExtraLinkedRefChildren::~ExtraLinkedRefChildren();
-    if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
-    return p;
-}
-}   // namespace ns_ExtraLinkedRefChildren_scalar_deleting_dtor
-
 // @f4 0x1400d7f40
 namespace ns_BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllocator_Add {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
@@ -8309,7 +7506,7 @@ uint32_t Unknown_Array::BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllo
 }   // namespace ns_BSTArray_BSTTuple_BSFixedString_TESForm_BSTArrayHeapAllocator_Add
 
 // @f4 0x1400db700
-namespace ns_BSTArray_Remove_ExtraDataObjects {
+namespace ns_BSTArray_Remove_BSTTuple_BSFixedString {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -8323,11 +7520,11 @@ struct NamePair {
 };
 
 struct NamePairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_Remove_ExtraDataObjects(uint32_t index, uint32_t count);
+    void BSTArray_Remove_BSTTuple_BSFixedString(uint32_t index, uint32_t count);
 };
 
 // Destroys count entries starting at index and closes the gap.
-void NamePairArray::BSTArray_Remove_ExtraDataObjects(uint32_t index, uint32_t count)
+void NamePairArray::BSTArray_Remove_BSTTuple_BSFixedString(uint32_t index, uint32_t count)
 {
     if (count == size) {
         NamePair* items = static_cast<NamePair*>(data);
@@ -8349,16 +7546,16 @@ void NamePairArray::BSTArray_Remove_ExtraDataObjects(uint32_t index, uint32_t co
         size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_ExtraDataObjects
+}   // namespace ns_BSTArray_Remove_BSTTuple_BSFixedString
 
 // @f4 0x1400dc560
 namespace ns_ExtraAttachedArrows3D_DataItem_ReplaceWithNULL {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };

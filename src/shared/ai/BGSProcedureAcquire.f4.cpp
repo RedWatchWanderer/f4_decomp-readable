@@ -160,8 +160,8 @@ public:
     class ParameterArray
     {
     public:
-        IPackageData* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(uint32_t auiIndex, void* apParams) const;
-        IPackageData* GetParam(uint32_t auiIndex, void* apParams) const { return BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(auiIndex, apParams); }
+        IPackageData* BGSProcedureBase_ParameterArray_GetParam_2(uint32_t auiIndex, void* apParams) const;
+        IPackageData* GetParam(uint32_t auiIndex, void* apParams) const { return BGSProcedureBase_ParameterArray_GetParam_2(auiIndex, apParams); }
 
         uint64_t uiData[5];
     };
@@ -351,7 +351,7 @@ public:
     bool EnterCombat(Actor* apActor, Actor* apTarget, Actor* apCombatTarget);
 };
 
-void* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);
+void* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);
 void* PackageDataArray_GetAt_1406c09e0(void* apArray, unsigned int auiIndex, void* apPackageData);
 
 class BGSProcessParams
@@ -428,7 +428,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
     }
 
     AIProcess* pProcess = pActor->pCurrentProcess;
-    if (!pProcess || !AIProcess_GetPackageThatIsRunning_AIProcess_2(pProcess))
+    if (!pProcess || !AIProcess_GetPackageThatIsRunning_2(pProcess))
     {
         return;
     }
@@ -497,7 +497,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
 
 // @f4 0x1406c2130
 namespace ns_BGSProcedureAcquire_SubProcessActivate {
-extern BSFixedString BGSTypedItem_TypeName_13;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureActivateExecState;
 
 class TESBoundObject;
 class PackageTarget;
@@ -669,7 +669,7 @@ public:
     virtual T* Create() throw();
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& arCRC, BSFixedString aKey, uint32_t aInit) throw();
+void BSCRC32_GenerateCRC_uint64(uint32_t& arCRC, BSFixedString aKey, uint32_t aInit) throw();
 
 template <class Key, class Value, int Size>
 class BSTFactoryManager
@@ -739,7 +739,7 @@ public:
     virtual int GetType() throw();
 };
 
-BGSPackageDataBase2* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const void* apParams, uint32_t aIndex, void* apExtra) throw();
+BGSPackageDataBase2* BGSProcedureBase_ParameterArray_GetParam_2(const void* apParams, uint32_t aIndex, void* apExtra) throw();
 
 class BGSProcedureBase
 {
@@ -754,7 +754,7 @@ public:
 
 inline void* BGSProcedureBase::ParameterArray::GetParam(uint32_t aIndex, void* apExtra) const throw()
 {
-    return BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(this, aIndex, apExtra);
+    return BGSProcedureBase_ParameterArray_GetParam_2(this, aIndex, apExtra);
 }
 
 class BGSProcedureAcquire : public BGSProcedureBase
@@ -764,7 +764,7 @@ protected:
     void SubProcedureComplete(BGSProcessContext& arContext, bool abSucceeded) const;
 };
 
-FactoryManager_ExecState& BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM() throw();
+FactoryManager_ExecState& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
 // src: PC_PDB_2019 0x1406c2130
 void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
@@ -784,10 +784,10 @@ void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
         const IAIWorldLocation* pLocation = activateContext->target.ResolveLocation(locContext);
 
         BGSProcedureActivateExecState* pNewState = 0;
-        FactoryManager_ExecState& manager = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();
+        FactoryManager_ExecState& manager = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         uint32_t crc;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, BGSTypedItem_TypeName_13, 0);
-        FactoryManager_ExecState::Entry* found = manager.FindEntry(crc, BGSTypedItem_TypeName_13);
+        BSCRC32_GenerateCRC_uint64(crc, BGSTypedItem_TypeName_BGSProcedureActivateExecState, 0);
+        FactoryManager_ExecState::Entry* found = manager.FindEntry(crc, BGSTypedItem_TypeName_BGSProcedureActivateExecState);
         if (found && found->creator)
             pNewState = static_cast<BGSProcedureActivateExecState*>(found->creator->Create());
         activateContext->pActivateState = pNewState;

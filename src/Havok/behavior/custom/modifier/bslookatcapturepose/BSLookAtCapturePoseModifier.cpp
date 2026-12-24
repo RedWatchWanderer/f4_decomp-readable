@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141f6c190
-namespace ns_BSLookAtCapturePoseModifier_ctor_void {
+namespace ns_BSLookAtCapturePoseModifier_ctor {
 enum hkbNodeType { HKB_NODE_TYPE_BS_LOOK_AT_CAPTURE_POSE = 0x80 };
 
 struct hkBool
@@ -46,7 +46,7 @@ BSLookAtCapturePoseModifier::BSLookAtCapturePoseModifier()
     : hkbModifier(HKB_NODE_TYPE_BS_LOOK_AT_CAPTURE_POSE), m_capturePoseEventId(-1), m_capturePoseOnActivate(false), m_capturePose(false)
 {
 }
-}   // namespace ns_BSLookAtCapturePoseModifier_ctor_void
+}   // namespace ns_BSLookAtCapturePoseModifier_ctor
 
 // @f4 0x141f6c1d0
 namespace ns_BSLookAtCapturePoseModifier_ctor_hkFinishLoadedObjectFlag {
@@ -76,7 +76,7 @@ __fastcall BSLookAtCapturePoseModifier::BSLookAtCapturePoseModifier(hkFinishLoad
 namespace ns_BSLookAtCapturePoseModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSLookAtCapturePoseModifier_ctor_BSLookAtCapturePoseModifier(void* mem, void* arg);
+extern "C" void* BSLookAtCapturePoseModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -93,7 +93,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x60);
-    return mem ? BSLookAtCapturePoseModifier_ctor_BSLookAtCapturePoseModifier(mem, arg) : 0;
+    return mem ? BSLookAtCapturePoseModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_cloneNode
 
@@ -124,15 +124,15 @@ class BSLookAtCapturePoseModifier;
 
 extern char hkContainerHeapAllocator_s_alloc;  // the bone set
 
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void* context, void* set, int64_t bone, int count);
+void hkMapBase_insert_uint64(void* context, void* set, int64_t bone, int count);
 
 // src: RTTI (slot 21 of BSLookAtCapturePoseModifier's vtable); the function's name is not known. Registers the
-// modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64.
+// modifier's bone (+0x58, when valid) in the context with hkMapBase_insert_uint64.
 void BSLookAtCapturePoseModifier_getActiveEvents(BSLookAtCapturePoseModifier* object, void* context)
 {
     int bone = *reinterpret_cast<int*>(reinterpret_cast<char*>(object) + 0x58);
     if (bone >= 0) {
-        hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
+        hkMapBase_insert_uint64(context, &hkContainerHeapAllocator_s_alloc, bone, 1);
     }
 }
 }   // namespace ns_BSLookAtCapturePoseModifier_getActiveEvents
@@ -157,7 +157,7 @@ void BSLookAtCapturePoseModifier_handleEvent(BSLookAtCapturePoseModifier* object
 }   // namespace ns_BSLookAtCapturePoseModifier_handleEvent
 
 // @f4 0x141f6c940
-namespace ns_BSLookAtCapturePoseModifier_ctor_BSLookAtCapturePoseModifier {
+namespace ns_BSLookAtCapturePoseModifier_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -184,11 +184,11 @@ struct Arg1
 
 extern void* hkbModifier_vftable[];
 extern void* BSLookAtCapturePoseModifier_vftable[];
-void hkbNode_ctor_hkbNode();
+void hkbNode_ctor();
 
-Object* BSLookAtCapturePoseModifier_ctor_BSLookAtCapturePoseModifier(Object* apThis, Arg1* apArg1)
+Object* BSLookAtCapturePoseModifier_ctor(Object* apThis, Arg1* apArg1)
 {
-	hkbNode_ctor_hkbNode();
+	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSLookAtCapturePoseModifier_vftable;
@@ -197,7 +197,7 @@ Object* BSLookAtCapturePoseModifier_ctor_BSLookAtCapturePoseModifier(Object* apT
 	apThis->u5d = (unsigned char)apArg1->u5d;
 	return apThis;
 }
-}   // namespace ns_BSLookAtCapturePoseModifier_ctor_BSLookAtCapturePoseModifier
+}   // namespace ns_BSLookAtCapturePoseModifier_ctor_2
 
 // @f4 0x141f6c9b0
 namespace ns_BSLookAtCapturePoseModifier_operator_new {

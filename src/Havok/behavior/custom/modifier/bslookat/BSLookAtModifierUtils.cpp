@@ -1,8 +1,181 @@
 // Functions of Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
-#include <intrin.h>
+
+// @f4 0x142008fe0
+namespace ns_hkMath_quadAsin_BSLookAtModifierUtils {
+// src: hkMath_quadAsin_BSLookAtModifierUtils (248 B, weak-key family 6068755f4a10a7ec, 5 open members; members differ only in the
+// six polynomial constants, which sit in one 96-byte table per function).
+//
+// A four-lane evaluation: clamp the input against a shared limit, pick between the delta and the squared
+// term with two comparison masks, evaluate a degree-six polynomial in Horner form, blend against sqrt, and
+// put the sign lanes back.
+
+extern "C"
+{
+    extern const __m128 hkMath_hkSse_signMask;   // sign mask
+    extern const __m128 hkMath_hkSse_piOver2;   // offset added after the polynomial
+    extern const __m128 hkMath_hkSse_floatOne;   // clamp limit
+    extern const __m128 hkMath_hkSse_floatHalf;   // delta scale
+
+    extern const __m128 linearLimit_BSLookAtModifierUtils;   // c0, the first threshold
+    extern const __m128 coeff4_BSLookAtModifierUtils;   // c1
+    extern const __m128 coeff3_BSLookAtModifierUtils;   // c2
+    extern const __m128 coeff2_BSLookAtModifierUtils;   // c3
+    extern const __m128 coeff1_BSLookAtModifierUtils;   // c4
+    extern const __m128 coeff0_BSLookAtModifierUtils;   // c5
+}
+
+extern "C" __m128 hkMath_quadAsin_BSLookAtModifierUtils(const __m128* apIn)
+{
+    const __m128 vSign = _mm_and_ps(*apIn, hkMath_hkSse_signMask);
+    const __m128 vClamped = _mm_min_ps(hkMath_hkSse_floatOne, _mm_andnot_ps(hkMath_hkSse_signMask, *apIn));
+    const __m128 vBelow = _mm_cmplt_ps(vClamped, linearLimit_BSLookAtModifierUtils);
+    const __m128 vDelta = _mm_mul_ps(_mm_sub_ps(hkMath_hkSse_floatOne, vClamped), hkMath_hkSse_floatHalf);
+    const __m128 vOver = _mm_cmplt_ps(hkMath_hkSse_floatHalf, vClamped);
+    const __m128 vRoot = _mm_or_ps(_mm_and_ps(_mm_sqrt_ps(vDelta), vOver),
+                                   _mm_andnot_ps(vOver, vClamped));
+    const __m128 vTerm = _mm_or_ps(_mm_and_ps(vOver, vDelta),
+                                   _mm_andnot_ps(vOver, _mm_mul_ps(vClamped, vClamped)));
+
+    __m128 vPoly = _mm_mul_ps(coeff4_BSLookAtModifierUtils, vTerm);
+    vPoly = _mm_add_ps(vPoly, coeff3_BSLookAtModifierUtils);
+    vPoly = _mm_mul_ps(vPoly, vTerm);
+    vPoly = _mm_add_ps(vPoly, coeff2_BSLookAtModifierUtils);
+    vPoly = _mm_mul_ps(vPoly, vTerm);
+    vPoly = _mm_add_ps(vPoly, coeff1_BSLookAtModifierUtils);
+    vPoly = _mm_mul_ps(vPoly, vTerm);
+    vPoly = _mm_add_ps(vPoly, coeff0_BSLookAtModifierUtils);
+    vPoly = _mm_mul_ps(vPoly, vTerm);
+
+    vPoly = _mm_mul_ps(vPoly, vRoot);
+    vPoly = _mm_add_ps(vPoly, vRoot);
+
+    const __m128 vBlended = _mm_or_ps(_mm_and_ps(vOver, _mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(vPoly, vPoly))),
+                                      _mm_andnot_ps(vOver, vPoly));
+    const __m128 vResult = _mm_or_ps(_mm_and_ps(vBelow, vClamped),
+                                     _mm_andnot_ps(vBelow, vBlended));
+
+    return _mm_xor_ps(vResult, vSign);
+}
+}   // namespace ns_hkMath_quadAsin_BSLookAtModifierUtils
+
+// @f4 0x1420090e0
+namespace ns_hkMath_quadAcos_BSLookAtModifierUtils {
+extern "C" const __m128 hkMath_hkSse_signMask;
+extern "C" const __m128 hkMath_hkSse_piOver2;
+extern "C" const __m128 hkMath_hkSse_floatOne;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+extern "C" const __m128 linearLimit_BSLookAtModifierUtils;
+extern "C" const __m128 coeff4_BSLookAtModifierUtils;
+extern "C" const __m128 coeff3_BSLookAtModifierUtils;
+extern "C" const __m128 coeff2_BSLookAtModifierUtils;
+extern "C" const __m128 coeff1_BSLookAtModifierUtils;
+extern "C" const __m128 coeff0_BSLookAtModifierUtils;
+
+namespace hkMath {
+
+// src: PC_PDB_2019 0x1420090e0
+__m128 quadAcos(__m128 xx) {
+    __m128 absx = _mm_andnot_ps(hkMath_hkSse_signMask, xx);
+    __m128 sign = _mm_and_ps(xx, hkMath_hkSse_signMask);
+    __m128 one = hkMath_hkSse_floatOne;
+    absx = _mm_min_ps(one, absx);
+
+    __m128 smallMask = _mm_cmplt_ps(absx, linearLimit_BSLookAtModifierUtils);
+    __m128 half = hkMath_hkSse_floatHalf;
+    __m128 t = _mm_mul_ps(_mm_sub_ps(one, absx), half);
+    __m128 largeMask = _mm_cmplt_ps(half, absx);
+    __m128 s = _mm_sqrt_ps(t);
+
+    __m128 u = _mm_or_ps(_mm_and_ps(s, largeMask), _mm_andnot_ps(largeMask, absx));
+    __m128 z = _mm_or_ps(_mm_andnot_ps(largeMask, _mm_mul_ps(absx, absx)), _mm_and_ps(largeMask, t));
+
+    __m128 p = _mm_mul_ps(z, coeff4_BSLookAtModifierUtils);
+    p = _mm_add_ps(p, coeff3_BSLookAtModifierUtils);
+    p = _mm_mul_ps(p, z);
+    p = _mm_add_ps(p, coeff2_BSLookAtModifierUtils);
+    p = _mm_mul_ps(p, z);
+    p = _mm_add_ps(p, coeff1_BSLookAtModifierUtils);
+    p = _mm_mul_ps(p, z);
+    p = _mm_add_ps(p, coeff0_BSLookAtModifierUtils);
+    p = _mm_mul_ps(p, z);
+    p = _mm_add_ps(_mm_mul_ps(p, u), u);
+
+    __m128 halfPi = hkMath_hkSse_piOver2;
+    __m128 resLarge = _mm_sub_ps(halfPi, _mm_add_ps(p, p));
+    __m128 asinAbs = _mm_or_ps(_mm_and_ps(resLarge, largeMask), _mm_andnot_ps(largeMask, p));
+    asinAbs = _mm_or_ps(_mm_andnot_ps(smallMask, asinAbs), _mm_and_ps(smallMask, absx));
+    __m128 asinVal = _mm_xor_ps(asinAbs, sign);
+    return _mm_sub_ps(halfPi, asinVal);
+}
+
+}  // namespace hkMath
+}   // namespace ns_hkMath_quadAcos_BSLookAtModifierUtils
+
+// @f4 0x142009200
+namespace ns_hkMath_acos_BSLookAtModifierUtils {
+// src: PC_PDB_2019 0x14187a520
+
+extern "C" {
+extern const __m128 hkMath_hkSse_signMask;   // 0x80000000 in every lane (sign mask)
+extern const __m128 hkMath_hkSse_piOver2;   // pi/2 in every lane
+extern const __m128 hkMath_hkSse_floatOne;   // 1.0f in every lane
+extern const __m128 hkMath_hkSse_floatHalf;   // 0.5f in every lane
+extern const __m128 linearLimit_BSLookAtModifierUtils;   // linearLimit: below it acos(x) == pi/2 - x
+extern const __m128 coeff4_BSLookAtModifierUtils;   // coeff4
+extern const __m128 coeff3_BSLookAtModifierUtils;   // coeff3
+extern const __m128 coeff2_BSLookAtModifierUtils;   // coeff2
+extern const __m128 coeff1_BSLookAtModifierUtils;   // coeff1
+extern const __m128 coeff0_BSLookAtModifierUtils;   // coeff0
+}
+
+namespace hkMath {
+__m128 acos(float r)
+{
+    __m128 v = _mm_load_ss(&r);                             // the unit homes the float
+    __m128 mag = _mm_andnot_ps(hkMath_hkSse_signMask, v);              // |r|
+    __m128 sign = _mm_and_ps(hkMath_hkSse_signMask, v);                // sign bits kept for the end
+    __m128 x = _mm_min_ps(hkMath_hkSse_floatOne, mag);                 // clamp magnitude to 1
+
+    __m128 oneMinusX = _mm_sub_ps(hkMath_hkSse_floatOne, x);
+    __m128 linear = _mm_cmplt_ps(x, linearLimit_BSLookAtModifierUtils);            // x inside the linear region
+    __m128 t = _mm_mul_ps(oneMinusX, hkMath_hkSse_floatHalf);           // (1 - x) / 2
+    __m128 big = _mm_cmplt_ps(hkMath_hkSse_floatHalf, x);               // x > 0.5: halve the angle
+
+    __m128 root = _mm_sqrt_ps(t);
+    __m128 arg = _mm_or_ps(_mm_and_ps(root, big), _mm_andnot_ps(big, x));
+    __m128 red = _mm_or_ps(_mm_andnot_ps(big, _mm_mul_ps(x, x)), _mm_and_ps(t, big));
+
+    auto poly5 = [](__m128 v, const __m128* c) {                // by value: the callee copies v
+        __m128 p = _mm_mul_ps(v, c[0]);
+        p = _mm_add_ps(p, c[1]);
+        p = _mm_mul_ps(p, v);
+        p = _mm_add_ps(p, c[2]);
+        p = _mm_mul_ps(p, v);
+        p = _mm_add_ps(p, c[3]);
+        p = _mm_mul_ps(p, v);
+        p = _mm_add_ps(p, c[4]);
+        return _mm_mul_ps(p, v);
+    };
+    __m128 p = poly5(red, &coeff4_BSLookAtModifierUtils);
+
+    __m128 s = _mm_add_ps(_mm_mul_ps(p, arg), arg);            // arg * (1 + p)
+    __m128 wide = _mm_sub_ps(hkMath_hkSse_piOver2, _mm_add_ps(s, s)); // pi/2 - 2s
+
+    __m128 asin = _mm_or_ps(_mm_and_ps(wide, big), _mm_andnot_ps(big, s));
+    asin = _mm_or_ps(_mm_andnot_ps(linear, asin), _mm_and_ps(x, linear));
+    asin = _mm_xor_ps(asin, sign);
+
+    return _mm_sub_ps(hkMath_hkSse_piOver2, asin);                    // acos = pi/2 - asin
+}
+} // namespace hkMath
+}   // namespace ns_hkMath_acos_BSLookAtModifierUtils
 
 // @f4 0x14200b020
 namespace ns_BSLookAtModifierUtils_DrawDebugTargetLocation {
@@ -137,6 +310,55 @@ void BSLookAtModifierUtils::DrawDebugBoneLimitCone(const hkQsTransformf& arChara
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
+// @f4 0x14200b560
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatOne")
+#pragma push_macro("hkSse_floatThree")
+#pragma push_macro("hkSse_piOver2")
+#pragma push_macro("hkSse_signMask")
+namespace ns_GetFwdPlaneAngleToTarget {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+// src: Havok SDK constant names, with addresses from this build.
+#define hkSse_signMask hkMath_hkSse_signMask
+#define hkSse_piOver2 hkMath_hkSse_piOver2
+#define hkSse_floatOne hkMath_hkSse_floatOne
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#undef hkSse_floatHalf
+#undef hkSse_floatThree
+#undef hkSse_floatOne
+#undef hkSse_piOver2
+#undef hkSse_signMask
+
+namespace
+{
+
+// src: PC_PDB_2019 0x14200b560
+float GetFwdPlaneAngleToTarget(const hkVector4f& arBoneFwdMSC,
+    const hkVector4f& arBoneUpMSC, const hkVector4f& arBoneSideMSC,
+    const hkVector4f& arVecToTargetMSC)
+{
+    // Project the target direction onto the plane perpendicular to the bone's up axis.
+    hkVector4f planarTarget;
+    planarTarget.setSubMul(arVecToTargetMSC, arBoneUpMSC, arVecToTargetMSC.dot<3>(arBoneUpMSC));
+    planarTarget.normalize<3>();
+
+    float angle = hkMath::acos(arBoneFwdMSC.dot<3>(planarTarget).getReal());
+    if (arBoneSideMSC.dot<3>(planarTarget).getReal() > 0.0f)
+        angle = -angle;
+    return angle;
+}
+
+}
+}   // namespace ns_GetFwdPlaneAngleToTarget
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatOne")
+#pragma pop_macro("hkSse_floatThree")
+#pragma pop_macro("hkSse_piOver2")
+#pragma pop_macro("hkSse_signMask")
+
 // @f4 0x14200b750
 namespace ns_GetVerticalPlaneAngleToTarget {
 extern const __m128 hkMath_hkSse_signMask; // sign mask, 0x80000000 in every lane
@@ -223,7 +445,7 @@ float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVecto
 
 // @f4 0x14200b890
 namespace ns_GetBoneParent {
-int64_t GetBoneParent_BSLookAtModifier_BSLookAtModifierBoneData(int64_t argument1,short *argument2)
+int64_t GetBoneParent(int64_t argument1,short *argument2)
 {
   int value1;
   int value2;
@@ -291,15 +513,15 @@ struct LimitAngles
 	float VertPos;
 };
 
-void GetBoneLimitsFwd_BSLookAtModifierUtils(const BSLookAtModifier& arModifier, const hkaPose& arPose, int aiBoneCount, const BSLookAtModifierBoneData& arBone, float& arPositive, float& arNegative);
-void GetBoneLimitsVert_BSLookAtModifierUtils(const BSLookAtModifier& arModifier, const hkaPose& arPose, int aiBoneCount, const BSLookAtModifierBoneData& arBone, float& arPositive, float& arNegative);
+void GetBoneLimitsFwd(const BSLookAtModifier& arModifier, const hkaPose& arPose, int aiBoneCount, const BSLookAtModifierBoneData& arBone, float& arPositive, float& arNegative);
+void GetBoneLimitsVert(const BSLookAtModifier& arModifier, const hkaPose& arPose, int aiBoneCount, const BSLookAtModifierBoneData& arBone, float& arPositive, float& arNegative);
 
-void GetBoneLimits_BSLookAtModifierUtils(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, int aiBoneCountC, const BSLookAtModifierBoneData& arBoneC, LimitAngles& arBoneLimits)
+void GetBoneLimits(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, int aiBoneCountC, const BSLookAtModifierBoneData& arBoneC, LimitAngles& arBoneLimits)
 {
 	if (arModifierC.m_useIndividualLimitAngles)
 	{
-		GetBoneLimitsFwd_BSLookAtModifierUtils(arModifierC, arPoseC, aiBoneCountC, arBoneC, arBoneLimits.FwdPos, arBoneLimits.FwdNeg);
-		GetBoneLimitsVert_BSLookAtModifierUtils(arModifierC, arPoseC, aiBoneCountC, arBoneC, arBoneLimits.VertPos, arBoneLimits.VertNeg);
+		GetBoneLimitsFwd(arModifierC, arPoseC, aiBoneCountC, arBoneC, arBoneLimits.FwdPos, arBoneLimits.FwdNeg);
+		GetBoneLimitsVert(arModifierC, arPoseC, aiBoneCountC, arBoneC, arBoneLimits.VertPos, arBoneLimits.VertNeg);
 	}
 	else
 	{
@@ -400,10 +622,10 @@ struct BSLookAtModifier : public hkbModifierStandIn {
 	hkBool m_useIndividualLimitAngles;
 };
 
-void GetBoneLimits_BSLookAtModifierUtils(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, int aiBoneCountC,
+void GetBoneLimits(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, int aiBoneCountC,
                    const BSLookAtModifierBoneData& arBoneData, BSLookAtModifierUtils::LimitAngles& arBoneLimits);
 
-void GetTotalBoneLimits_BSLookAtModifierUtils(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, int aiBoneCountC,
+void GetTotalBoneLimits(const BSLookAtModifier& arModifierC, const hkaPose& arPoseC, int aiBoneCountC,
                    BSLookAtModifierUtils::LimitAngles& arBoneLimits, int aiBoneStartIndex)
 {
 	arBoneLimits.Total = 0.0f;
@@ -415,7 +637,7 @@ void GetTotalBoneLimits_BSLookAtModifierUtils(const BSLookAtModifier& arModifier
 		const BSLookAtModifierBoneData& bone = arModifierC.m_bones[i];
 		if (bone.m_enabled) {
 			BSLookAtModifierUtils::LimitAngles boneLimits = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
-			GetBoneLimits_BSLookAtModifierUtils(arModifierC, arPoseC, aiBoneCountC, bone, boneLimits);
+			GetBoneLimits(arModifierC, arPoseC, aiBoneCountC, bone, boneLimits);
 			if (arModifierC.m_useIndividualLimitAngles) {
 				arBoneLimits.FwdPos += boneLimits.FwdPos;
 				arBoneLimits.FwdNeg += boneLimits.FwdNeg;
@@ -462,8 +684,8 @@ extern __m128 coeff0_BSLookAtModifierUtils;
 void BSLookAtModifierBoneData_GetFwdAxisMS(void*, void*, void*);
 void BSLookAtModifierBoneData_GetUpAxisMS(void*, void*, void*);
 void BSLookAtModifierBoneData_GetSideAxisMS(void*, void*, void*);
-float GetFwdPlaneAngleToTarget_hkVector4f_hkVector4f_hkVector4f_hkVector4f(void*, void*, void*, void*);
-float GetVerticalPlaneAngleToTarget_hkVector4f_hkVector4f(void*, void*);
+float GetFwdPlaneAngleToTarget_hkVector4f(void*, void*, void*, void*);
+float GetVerticalPlaneAngleToTarget_hkVector4f(void*, void*);
 
 static __forceinline float acosApprox(float r)
 {
@@ -498,7 +720,7 @@ static __forceinline float acosApprox(float r)
     return _mm_cvtss_f32(_mm_sub_ps(hkMath_hkSse_piOver2, zz));
 }
 
-void GetTargetAngles_BSLookAtModifierUtils(Object* apArg1, void* apArg2, void* apArg3, Object2* apArg4, TargetAngles* apArg5)
+void GetTargetAngles(Object* apArg1, void* apArg2, void* apArg3, Object2* apArg4, TargetAngles* apArg5)
 {
     __m128 sourceBoneFwdMS;
     __m128 sourceBoneUpMS;
@@ -509,9 +731,9 @@ void GetTargetAngles_BSLookAtModifierUtils(Object* apArg1, void* apArg2, void* a
     {
         BSLookAtModifierBoneData_GetUpAxisMS(apArg2, apArg3, &sourceBoneUpMS);
         BSLookAtModifierBoneData_GetSideAxisMS(apArg2, apArg3, &sourceBoneSideMS);
-        float first = GetFwdPlaneAngleToTarget_hkVector4f_hkVector4f_hkVector4f_hkVector4f(&sourceBoneFwdMS, &sourceBoneUpMS, &sourceBoneSideMS, apArg4);
+        float first = GetFwdPlaneAngleToTarget_hkVector4f(&sourceBoneFwdMS, &sourceBoneUpMS, &sourceBoneSideMS, apArg4);
         apArg5->m0 = first;
-        apArg5->m4 = GetVerticalPlaneAngleToTarget_hkVector4f_hkVector4f(&sourceBoneUpMS, apArg4);
+        apArg5->m4 = GetVerticalPlaneAngleToTarget_hkVector4f(&sourceBoneUpMS, apArg4);
     }
     else
     {
@@ -525,3 +747,99 @@ void GetTargetAngles_BSLookAtModifierUtils(Object* apArg1, void* apArg2, void* a
     }
 }
 }   // namespace ns_GetTargetAngles
+
+// @f4 0x14200c5f0
+namespace ns_GetEyeTargetAngles {
+namespace BSLookAtModifierUtils
+{
+struct TargetAngles
+{
+    float ForwardPlane;
+    float VerticalPlane;
+};
+}
+
+struct BoneData // src: PDB 1.10.155
+{
+    unsigned char padding00[0x34];
+    float m_limitAngleDegrees;
+    float m_limitAngleDegreesLeft;
+    float m_limitAngleDegreesRight;
+    float m_limitAngleDegreesUp;
+    float m_limitAngleDegreesDown;
+    unsigned char padding48[0x11];
+    bool m_enabled;
+    unsigned char padding5a[0x1b6];
+};
+
+class BSLookAtModifier // src: PDB 1.10.155
+{
+public:
+    unsigned char padding00[0x280];
+    hkArray<BoneData> m_eyeBones;
+    bool m_useIndividualLimitAngles;
+    unsigned char padding291[0x19f];
+};
+
+namespace
+{
+// src: PC_PDB_2019 0x14200c5f0
+void GetEyeTargetAngles(BSLookAtModifier const& arModifierC,
+                        BSLookAtModifierUtils::TargetAngles arTargetAnglesTotalC,
+                        BSLookAtModifierUtils::TargetAngles* arTargetAnglesA)
+{
+    int index = 0;
+    if (arModifierC.m_eyeBones.getSize() > 0)
+    {
+        float const verticalTotal = arTargetAnglesTotalC.VerticalPlane;
+        float const forwardTotal = arTargetAnglesTotalC.ForwardPlane;
+        float const degreesToRadians = 0.017453292f;
+        do
+        {
+            BoneData const& bone = arModifierC.m_eyeBones[index];
+            if (bone.m_enabled)
+            {
+                if (arModifierC.m_useIndividualLimitAngles)
+                {
+                    float const forwardPlane = forwardTotal > 0.0f
+                        ? bone.m_limitAngleDegreesRight : bone.m_limitAngleDegreesLeft;
+                    arTargetAnglesA->ForwardPlane = forwardPlane * degreesToRadians;
+                    float const verticalPlane = verticalTotal > 0.0f
+                        ? bone.m_limitAngleDegreesDown : bone.m_limitAngleDegreesUp;
+                    arTargetAnglesA->VerticalPlane = verticalPlane * degreesToRadians;
+                }
+                else
+                {
+                    float const limit = bone.m_limitAngleDegrees;
+                    arTargetAnglesA->ForwardPlane = limit * degreesToRadians;
+                }
+            }
+            ++index;
+            ++arTargetAnglesA;
+        }
+        while (index < arModifierC.m_eyeBones.getSize());
+    }
+}
+}
+}   // namespace ns_GetEyeTargetAngles
+
+// @f4 0x14200c6b0
+namespace ns_ValidateBoneTargetRotationAngle {
+namespace hkMath
+{
+    inline float max2(float x, float y) { return _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&x), _mm_load_ss(&y))); }
+    inline float min2(float x, float y) { return _mm_cvtss_f32(_mm_min_ss(_mm_load_ss(&x), _mm_load_ss(&y))); }
+    inline float clamp(float x, float mi, float ma)
+    {
+        return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&x), _mm_load_ss(&mi)), _mm_load_ss(&ma)));
+    }
+}
+
+// src: PC_PDB_2019 0x14200c6b0 (`anonymous namespace'::ValidateBoneTargetRotationAngle)
+void ValidateBoneTargetRotationAngle(float aTargetAngle, float& arActualAngle)
+{
+    const float upper = hkMath::max2(aTargetAngle, 0.0f);
+    const float lower = hkMath::min2(aTargetAngle, 0.0f);
+    arActualAngle = hkMath::clamp(arActualAngle, lower, upper);
+}
+}   // namespace ns_ValidateBoneTargetRotationAngle

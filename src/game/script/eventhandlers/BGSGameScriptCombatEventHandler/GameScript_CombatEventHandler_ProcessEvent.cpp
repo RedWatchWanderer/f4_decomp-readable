@@ -8,7 +8,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "MemoryManager.h"
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 class IAliasFunctor;
 extern TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
@@ -20,7 +20,7 @@ class ScrapHeap {
 public:
   void *Allocate(unsigned __int64 size, unsigned __int64 alignment);
 };
-extern char std_Func_impl_vftable_63[];
+extern char std_Func_impl_vftable_HitRegistrationList[];
 
 namespace BSScript {
 struct IObjectHandlePolicy {
@@ -73,10 +73,10 @@ struct HitEntry {
   GameScript::Internal::HitRegistrationList *value;
   HitEntry *next;
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &aiCRC, uint64_t auiData, unsigned aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, uint64_t auiData, unsigned aInitialValue);
 struct HitTable;
 struct AlwaysMatchFunctor {};
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_4(HitTable *self, HitEntry *apTable, unsigned auiHashValue,
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(HitTable *self, HitEntry *apTable, unsigned auiHashValue,
                           const uint64_t &arKey, AlwaysMatchFunctor &arFunctor);
 struct HitTable {
   unsigned policy, capacity, freeCount, lastFree;
@@ -85,7 +85,7 @@ struct HitTable {
   HitEntry *entries;
   __forceinline HitEntry *Find(const uint64_t &key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     HitEntry *found = 0;
     if (entries) {
       HitEntry *entry = entries + (hash & (capacity - 1));
@@ -103,9 +103,9 @@ struct HitTable {
   }
   void Remove(const uint64_t &key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(hash, key, 0);
     AlwaysMatchFunctor always;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler_4(this, entries, hash, key, always);
+    BSTScatterTableKernel_ConditionalRemoveAt_HitRegistrationList(this, entries, hash, key, always);
   }
 };
 struct RegistrationMap {
@@ -141,7 +141,7 @@ public:
 };
 struct FuncImplBase {
   char *vtable;
-  FuncImplBase() { vtable = std_Func_impl_vftable_63; }
+  FuncImplBase() { vtable = std_Func_impl_vftable_HitRegistrationList; }
 };
 struct FuncImpl : FuncImplBase {
   DispatchFunctor functor;
@@ -182,8 +182,8 @@ struct FilterTable {
 };
 struct ObjectPtr;
 struct FilterSetPtr;
-extern void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2(const ObjectPtr &, const FilterSetPtr &);
-extern void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(FilterTable *self,
+extern void BSTScatterTableKernel_NoOpFunctor_HitFilterSet(const ObjectPtr &, const FilterSetPtr &);
+extern void BSTScatterTableBase_KillTable_HitFilterSet(FilterTable *self,
                           void (&aFunctor)(const ObjectPtr &, const FilterSetPtr &),
                           bool abFreeMemory);
 namespace GameScript {
@@ -204,7 +204,7 @@ struct RegistrationPtr {
   ~RegistrationPtr() {
     if (ptr && !_InterlockedDecrement(&ptr->references)) {
       GameScript::Internal::HitRegistrationList *list = ptr;
-      BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler_2(&list->registrations, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler_2, true);
+      BSTScatterTableBase_KillTable_HitFilterSet(&list->registrations, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
       MemoryManager::Instance().Deallocate(list, false);
     }
   }
@@ -212,8 +212,8 @@ struct RegistrationPtr {
 
 struct MemoryContextScope {
   unsigned previous;
-  MemoryContextScope(unsigned category) : previous(etMemContextS_2) { etMemContextS_2 = category; }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  MemoryContextScope(unsigned category) : previous(etMemContextS) { etMemContextS = category; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 namespace GameScript {
@@ -260,7 +260,7 @@ static inline void DispatchHits(FilterTable &table, BSScript::IVirtualMachine *v
 
 // The callback receives its capture first and the list handle second.
 // @f4-second-body 0x1412f0af0
-void lambda_7afa60fa_operator_call(const GameScript::DispatchFunctor *self, const RegistrationPtr &apHitList) {
+void BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call(const GameScript::DispatchFunctor *self, const RegistrationPtr &apHitList) {
   GameScript::Internal::HitRegistrationList *list = apHitList.ptr;
   BSScript::IVirtualMachine *vm = self->handler->pVM;
   DispatchHits(list->registrations, vm, self->target, self->cause, self->source, self->projectile,
@@ -270,7 +270,7 @@ void lambda_7afa60fa_operator_call(const GameScript::DispatchFunctor *self, cons
 
 // The registration lookup takes the hit map, key and callback by reference.
 // @f4-second-body 0x1412f8a00
-void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_4(RegistrationMap &arMap, const uint64_t &arKeyToFind,
+void GameScript_GetFromMapCallAndClear_lambda_7afa60fa(RegistrationMap &arMap, const uint64_t &arKeyToFind,
                    const GameScript::DispatchFunctor &aFunctor) {
   RegistrationPtr pvalue;
   HitTable &table = arMap.table;
@@ -287,7 +287,7 @@ void GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_4(Registr
   if (valid) {
     bool remove = pvalue.ptr == 0;
     if (!remove) {
-      lambda_7afa60fa_operator_call(&aFunctor, pvalue);
+      BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call(&aFunctor, pvalue);
       remove = pvalue.ptr->registrations.empty();
     }
     if (remove)
@@ -331,7 +331,7 @@ CombatEventHandler::ProcessEvent(const TESHitEvent &arEvt,
   DispatchFunctor dispatchFunctor = {this,      target,    pcause,   psource,     pprojectile,
                                      bpowerHit, bsneakHit, bbashHit, bhitBlocked, arEvt};
   BSAutoLock<BSSpinLock> lock(HitLock);
-  GameScript_GetFromMapCallAndClear_BGSGameScriptCombatEventHandler_4(HitEvents, htargetHandle, dispatchFunctor);
+  GameScript_GetFromMapCallAndClear_lambda_7afa60fa(HitEvents, htargetHandle, dispatchFunctor);
   if (TESObjectREFR_HasAlias(target)) {
     DispatchAndClean<Internal::HitRegistrationList> aliasFunctor(policy, HitEvents,
                                                                  dispatchFunctor);

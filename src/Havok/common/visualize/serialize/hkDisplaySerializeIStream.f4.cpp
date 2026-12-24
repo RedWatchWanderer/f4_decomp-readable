@@ -52,7 +52,7 @@ hkObjectResource* loadOnHeap(const void* buffer, int size, ErrorDetails* error, 
 // src: PC_PDB_2019 hkSphere
 class hkSphere {
 public:
-    void set_141a95130(const hkVector4f& center, float radius) {
+    void LocalSet(const hkVector4f& center, float radius) {
         m_pos = center;
         m_pos.m_quad.m128_f32[3] = radius;
     }
@@ -219,7 +219,7 @@ void hkDisplaySerializeIStream::readDisplayGeometry(hkDisplayGeometry*& dg)
         hkVector4f position;
         readQuadVector4(position);
         hkSphere sphere;
-        sphere.set_141a95130(position, radius);
+        sphere.LocalSet(position, radius);
         const int resolution = read32();
         read32();
         dg = new hkDisplaySphere(sphere, resolution);

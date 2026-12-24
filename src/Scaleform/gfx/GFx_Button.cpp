@@ -3,7 +3,7 @@
 #include <string.h>
 
 // @f4 0x142273400
-namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_GFx_Button {
+namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button {
 struct Object
 {
     uint8_t pad0[0x6a];
@@ -14,7 +14,7 @@ struct Object
 
 int Scaleform_GFx_InteractiveObject_AddToOptimizedPlayList(void*);
 
-void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_GFx_Button(Object* apArg1)
+void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button(Object* apArg1)
 {
     unsigned int flags = apArg1->mFlags;
     unsigned char isOptimized;
@@ -55,10 +55,10 @@ void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_GFx_Button(Obj
         apArg1->mFlags = apArg1->mFlags | 0x400000u;
     }
 }
-}   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_GFx_Button
+}   // namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button
 
 // @f4 0x142273460
-namespace ns_Scaleform_ArrayBase_ctor_GFx_Button {
+namespace ns_Scaleform_ArrayBase_ctor_Button {
 struct Object;
 
 struct Object
@@ -69,17 +69,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayBase_ctor_GFx_Button(Object* apArg1)
+Object* Scaleform_ArrayBase_ctor_Button(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayBase_ctor_GFx_Button
+}   // namespace ns_Scaleform_ArrayBase_ctor_Button
 
 // @f4 0x142273480
-namespace ns_Scaleform_ArrayData_ctor_GFx_Button {
+namespace ns_Scaleform_ArrayData_ctor_Button {
 struct Object;
 
 struct Object
@@ -90,17 +90,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayData_ctor_GFx_Button(Object* apArg1)
+Object* Scaleform_ArrayData_ctor_Button(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayData_ctor_GFx_Button
+}   // namespace ns_Scaleform_ArrayData_ctor_Button
 
 // @f4 0x1422734a0
-namespace ns_Scaleform_ArrayDataBase_ctor_GFx_Button {
+namespace ns_Scaleform_ArrayDataBase_ctor_Button {
 struct Object;
 
 struct Object
@@ -111,17 +111,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayDataBase_ctor_GFx_Button(Object* apArg1)
+Object* Scaleform_ArrayDataBase_ctor_Button(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ctor_GFx_Button
+}   // namespace ns_Scaleform_ArrayDataBase_ctor_Button
 
 // @f4 0x1422734c0
-namespace ns_Scaleform_ArrayLH_ctor_GFx_Button {
+namespace ns_Scaleform_ArrayLH_ctor_Button {
 struct Object;
 
 struct Object
@@ -132,17 +132,17 @@ struct Object
 };
 
 
-Object* Scaleform_ArrayLH_ctor_GFx_Button(Object* apArg1)
+Object* Scaleform_ArrayLH_ctor_Button(Object* apArg1)
 {
     apArg1->m0 = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
-}   // namespace ns_Scaleform_ArrayLH_ctor_GFx_Button
+}   // namespace ns_Scaleform_ArrayLH_ctor_Button
 
 // @f4 0x1422736c0
-namespace ns_Scaleform_ArrayDataBase_dtor_GFx_Button {
+namespace ns_Scaleform_ArrayDataBase_dtor_Button {
 // src: PC_PDB_2019 0x1422736c0
 class MemMgr
 {
@@ -212,7 +212,7 @@ Array::~Array()
 	MemMgr& mgr = *Scaleform_Memory_pGlobalHeap;
 	mgr.Free(m_pData);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_GFx_Button
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_Button
 
 // @f4 0x142273840
 namespace ns_Scaleform_GFx_Button_scalar_deleting_dtor {
@@ -370,14 +370,14 @@ int Scaleform_GFx_Button_CheckAdvanceStatus(Object* object, uint8_t arg)
 }   // namespace ns_Scaleform_GFx_Button_CheckAdvanceStatus
 
 // @f4 0x142273900
-namespace ns_Scaleform_ArrayBase_Clear_GFx_Button {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All(void*, void*, int);
+namespace ns_Scaleform_ArrayBase_Clear_Button {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(void*, void*, int);
 
-void Scaleform_ArrayBase_Clear_GFx_Button(void* apArg1)
+void Scaleform_ArrayBase_Clear_Button(void* apArg1)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All(apArg1, apArg1, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Button(apArg1, apArg1, 0);
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_GFx_Button
+}   // namespace ns_Scaleform_ArrayBase_Clear_Button
 
 // @f4 0x142273910
 namespace ns_Scaleform_GFx_Button_ClearRenderTreeForState {
@@ -1281,7 +1281,7 @@ namespace Scaleform {
 extern "C" Scaleform::Render::ContextImpl::Context* Scaleform_GFx_DisplayObjectBase_GetRenderContext(Scaleform::GFx::DisplayObjectBase* displayObj);
 extern "C" void* Scaleform_Render_ContextImpl_Context_createEntryHelper(Scaleform::Render::ContextImpl::Context* context, void* nodeData);
 extern "C" void Scaleform_Render_ContextImpl_Entry_destroyHelper(Scaleform::Render::ContextImpl::Entry* entry);
-extern "C" void Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(Scaleform::Render::TreeNode::NodeData* nodeData, int type);
+extern "C" void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(Scaleform::Render::TreeNode::NodeData* nodeData, int type);
 extern "C" const unsigned char Scaleform_Render_TreeContainer_NodeData_vftable[];
 
 Scaleform::Ptr<Scaleform::Render::TreeContainer> Scaleform::GFx::Button::CreateStateRenderContainer(ButtonState buttonState)
@@ -1289,7 +1289,7 @@ Scaleform::Ptr<Scaleform::Render::TreeContainer> Scaleform::GFx::Button::CreateS
     Scaleform::Render::ContextImpl::Context* renderContext = Scaleform_GFx_DisplayObjectBase_GetRenderContext(this);
     Scaleform::Render::TreeContainer::NodeData* nodeData = (Scaleform::Render::TreeContainer::NodeData*)renderContext->pHeap->Alloc(160, nullptr);
     if (nodeData) {
-        Scaleform_Render_TreeNode_NodeData_ctor_Scaleform_Render_ContextImpl_EntryData_EntryType(nodeData, 2);
+        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(nodeData, 2);
         nodeData->virtualTable = reinterpret_cast<const unsigned char*>(&Scaleform_Render_TreeContainer_NodeData_vftable);
         nodeData->Children.pData[1] = 0;
         nodeData->Children.pData[0] = 0;
@@ -1715,7 +1715,7 @@ void* Scaleform_GFx_Button_GetCharacterDef(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_Button_GetCharacterDef
 
 // @f4 0x142273f30
-namespace ns_Scaleform_GFx_Button_GetCharacters_Scaleform_GFx_ButtonRecord_MouseState {
+namespace ns_Scaleform_GFx_Button_GetCharacters_ButtonRecord {
 struct Element
 {
     uint64_t unk00;
@@ -1757,7 +1757,7 @@ struct Container
     Element elements[3];
 };
 
-Element* Scaleform_GFx_Button_GetCharacters_Scaleform_GFx_ButtonRecord_MouseState(Container* container, int index)
+Element* Scaleform_GFx_Button_GetCharacters_ButtonRecord(Container* container, int index)
 {
     int slot = 0;
     if (index != 0)
@@ -1774,10 +1774,10 @@ Element* Scaleform_GFx_Button_GetCharacters_Scaleform_GFx_ButtonRecord_MouseStat
     }
     return &container->elements[slot];
 }
-}   // namespace ns_Scaleform_GFx_Button_GetCharacters_Scaleform_GFx_ButtonRecord_MouseState
+}   // namespace ns_Scaleform_GFx_Button_GetCharacters_ButtonRecord
 
 // @f4 0x1422742c0
-namespace ns_Scaleform_GFx_Button_GetRectBounds_Scaleform_Render_Matrix2x4_float {
+namespace ns_Scaleform_GFx_Button_GetRectBounds {
 namespace Scaleform {
 namespace Render {
 
@@ -1954,7 +1954,7 @@ Scaleform::Render::Rect<float> Button::GetRectBounds(
 
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_Button_GetRectBounds_Scaleform_Render_Matrix2x4_float
+}   // namespace ns_Scaleform_GFx_Button_GetRectBounds
 
 // @f4 0x142274480
 namespace ns_Scaleform_GFx_Button_GetTopMostMouseEntity {
@@ -3927,7 +3927,7 @@ void Scaleform_GFx_Button_SwitchState(Holder *holder)
 // @f4 0x1422753f0
 namespace ns_Scaleform_GFx_Button_UnloadCharactersForState {
 extern "C" {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All(void* self, void* array, unsigned __int64 newSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Button(void* self, void* array, unsigned __int64 newSize);
 void Scaleform_RefCountNTSImpl_Release(void* pObject);
 void Scaleform_Render_TreeContainer_Remove(void* container, int index, unsigned __int64 count);
 }
@@ -4026,7 +4026,7 @@ void Button::UnloadCharactersForState(ButtonState state)  // src: PC_PDB_2019 0x
         } while (count < characters->Size);
     }
 
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All(characters, characters, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Button(characters, characters, 0);
 
     TreeNode* node = this->States[state].field0;
     if (node != nullptr)

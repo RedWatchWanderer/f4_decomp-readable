@@ -2,7 +2,7 @@
 #include "hkPlanarPrelude.h"
 
 extern "C" char hkContainerHeapAllocator_s_alloc[64];
-struct HkHeapAlloc_14382a4d0 { hkMemoryAllocator& get(const void*) { return *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc; } };
+struct HkHeapAlloc { hkMemoryAllocator& get(const void*) { return *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc; } };
 
 namespace hkcdPlanarGeometryPrimitives
 {
@@ -144,7 +144,7 @@ namespace hkcdPlanarGeometryPrimitives
 
 		protected:
 
-			hkArray<int, HkHeapAlloc_14382a4d0> m_storage;	///< The memory buffer
+			hkArray<int, HkHeapAlloc> m_storage;	///< The memory buffer
 
 			/// Primary free blocks bit-field. If the I-th bit is set, we have available
 			/// free blocks with sizes in [2^(I + L), 2^(I + L + 1) - 1]

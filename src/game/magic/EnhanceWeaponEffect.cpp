@@ -11,20 +11,20 @@
 #include "TESForm.h"
 
 // @f4 0x140d22510
-namespace ns_lambda_3917b636_operator_call_EnhanceWeaponEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_EnhanceWeaponEffect(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_EnhanceWeaponEffect
+}   // namespace ns_EnhanceWeaponEffect_lambda_3917b636_operator_call
 
 // @f4 0x140d22560
-namespace ns_lambda_4b841932_operator_call_EnhanceWeaponEffect {
+namespace ns_EnhanceWeaponEffect_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -32,61 +32,61 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_EnhanceWeaponEffect(void* context, ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_EnhanceWeaponEffect
+}   // namespace ns_EnhanceWeaponEffect_lambda_4b841932_operator_call
 
 // @f4 0x140d225c0
-namespace ns_lambda_a06376a7_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_a06376a7_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_a06376a7_operator_call(Target** slot)
+int EnhanceWeaponEffect_lambda_a06376a7_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_a06376a7_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_a06376a7_operator_call
 
 // @f4 0x140d225f0
-namespace ns_lambda_15025c6c_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_15025c6c_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_15025c6c_operator_call(Target** slot)
+int EnhanceWeaponEffect_lambda_15025c6c_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_15025c6c_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_15025c6c_operator_call
 
 // @f4 0x140d22630
-namespace ns_lambda_af7db0ed_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_af7db0ed_operator_call {
 extern "C" void* Actor_GetCurrentWeaponEnchantment(void* self, uint32_t id);
 
-struct lambda_af7db0ed_operator_call_Struct {
+struct EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct {
     uint8_t* unk00;
     uint64_t* unk08;
     uint8_t* unk10;
 };
 
-extern "C" bool lambda_af7db0ed_operator_call(lambda_af7db0ed_operator_call_Struct* self, void* param)
+extern "C" bool EnhanceWeaponEffect_lambda_af7db0ed_operator_call(EnhanceWeaponEffect_lambda_af7db0ed_operator_call_Struct* self, void* param)
 {
     uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param) + 0x18);
     void* result = Actor_GetCurrentWeaponEnchantment(*reinterpret_cast<void**>(self->unk08), id);
@@ -94,16 +94,16 @@ extern "C" bool lambda_af7db0ed_operator_call(lambda_af7db0ed_operator_call_Stru
     *self->unk10 = 1;
     return *self->unk00 != 0;
 }
-}   // namespace ns_lambda_af7db0ed_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_af7db0ed_operator_call
 
 // @f4 0x140d22690
-namespace ns_lambda_1214fe9e_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_1214fe9e_operator_call {
 // addr: 0x140d22690
 // src: PC_PDB_2019 0x140d22690
 // src: public symbol name, PC_PDB_2019 0x140d22690
 
 // BGSEquipIndex
-struct BGSEquipIndex_140d22690
+struct LocalBGSEquipIndex
 {
     uint32_t uiIndex;
 };
@@ -112,27 +112,27 @@ struct EnchantmentItem;
 struct MagicItem;
 
 // Actor
-struct Actor_140d22690
+struct LocalActor
 {
     // GetCurrentWeaponEnchantment
-    EnchantmentItem* Actor_GetCurrentWeaponEnchantment(BGSEquipIndex_140d22690 aIndex) const throw();
+    EnchantmentItem* Actor_GetCurrentWeaponEnchantment(LocalBGSEquipIndex aIndex) const throw();
     // SetCurrentWeaponEnchantment
-    void Actor_SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, BGSEquipIndex_140d22690 aIndex) throw();
+    void Actor_SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, LocalBGSEquipIndex aIndex) throw();
     // SetSelectedSpell
     void Actor_SetSelectedSpell(int aeSource, MagicItem* apSpell) throw();
 };
 
-int Actor_GetMagicCastingSource_BGSEquipIndex(Actor_140d22690* apActor, BGSEquipIndex_140d22690 aIndex) throw();
+int Actor_GetMagicCastingSource_BGSEquipIndex(LocalActor* apActor, LocalBGSEquipIndex aIndex) throw();
 
 // BGSObjectInstanceT<TESObjectWEAP> equip data
 struct EquippedWeapon
 {
     uint8_t pad00[0x18];
-    BGSEquipIndex_140d22690 equipIndex;
+    LocalBGSEquipIndex equipIndex;
 };
 
 // BSContainer::ForEachResult
-enum ForEachResult_140d22690
+enum LocalForEachResult
 {
     kStop = 0,
     kContinue = 1
@@ -141,12 +141,12 @@ enum ForEachResult_140d22690
 // captured lambda state
 struct Lambda
 {
-    Actor_140d22690** ppActor;
+    LocalActor** ppActor;
     EnchantmentItem** ppEnchantment;
     uint32_t* puiMask;
 };
 
-ForEachResult_140d22690 lambda_1214fe9e_operator_call(Lambda* self, const EquippedWeapon& arEquippedWeapon) throw()
+LocalForEachResult EnhanceWeaponEffect_lambda_1214fe9e_operator_call(Lambda* self, const EquippedWeapon& arEquippedWeapon) throw()
 {
     if (!(*self->ppActor)->Actor_GetCurrentWeaponEnchantment(arEquippedWeapon.equipIndex))
     {
@@ -157,30 +157,30 @@ ForEachResult_140d22690 lambda_1214fe9e_operator_call(Lambda* self, const Equipp
     *self->puiMask |= 1 << arEquippedWeapon.equipIndex.uiIndex;
     return kContinue;
 }
-}   // namespace ns_lambda_1214fe9e_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_1214fe9e_operator_call
 
 // @f4 0x140d22740
-namespace ns_lambda_83504d80_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_83504d80_operator_call {
 extern "C" uint64_t Actor_GetCurrentWeaponEnchantment(void* self, uint32_t index);
 extern "C" void Actor_SetCurrentWeaponEnchantment(void* self, uint32_t a, uint32_t b);
 extern "C" uint32_t Actor_GetMagicCastingSource_BGSEquipIndex(void* self, uint32_t index);
 extern "C" void Actor_SetSelectedSpell(void* self, uint32_t a, uint32_t b);
 
-struct lambda_83504d80_operator_call_Inner {
+struct EnhanceWeaponEffect_lambda_83504d80_operator_call_Inner {
     uint64_t unk00;
 };
 
-struct lambda_83504d80_operator_call_Arg {
+struct EnhanceWeaponEffect_lambda_83504d80_operator_call_Arg {
     uint8_t unk00[0x18];
     uint32_t unk18;
 };
 
-struct lambda_83504d80_operator_call_Self {
-    lambda_83504d80_operator_call_Inner** unk00;
+struct EnhanceWeaponEffect_lambda_83504d80_operator_call_Self {
+    EnhanceWeaponEffect_lambda_83504d80_operator_call_Inner** unk00;
     uint64_t* unk08;
 };
 
-extern "C" uint32_t lambda_83504d80_operator_call(lambda_83504d80_operator_call_Self* self, lambda_83504d80_operator_call_Arg* arg)
+extern "C" uint32_t EnhanceWeaponEffect_lambda_83504d80_operator_call(EnhanceWeaponEffect_lambda_83504d80_operator_call_Self* self, EnhanceWeaponEffect_lambda_83504d80_operator_call_Arg* arg)
 {
     uint64_t result = Actor_GetCurrentWeaponEnchantment(self->unk00[0], arg->unk18);
     uint64_t* ptr = reinterpret_cast<uint64_t*>(self->unk08);
@@ -191,7 +191,7 @@ extern "C" uint32_t lambda_83504d80_operator_call(lambda_83504d80_operator_call_
     }
     return 1;
 }
-}   // namespace ns_lambda_83504d80_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_83504d80_operator_call
 
 // @f4 0x140d227b0
 namespace ns_CheckEnhanceWeaponTarget {
@@ -276,7 +276,7 @@ struct lambda_76cad91b02cd94bdcb604ac7f6bb98ce {
 void AIProcess_ForEachEquippedWeapon_lambda_76cad91b(void* process, lambda_76cad91b02cd94bdcb604ac7f6bb98ce& lam);
 
 // `anonymous namespace'::CheckEnhanceWeaponTarget
-bool CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs(ActiveEffectFactory::CheckTargetArgs& arArgs) {
+bool CheckEnhanceWeaponTarget(ActiveEffectFactory::CheckTargetArgs& arArgs) {
     bool bresult = false;
     MagicTarget* ptarget = arArgs.target;
     if (ptarget) {
@@ -293,7 +293,7 @@ bool CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs(ActiveEffectFa
 }   // namespace ns_CheckEnhanceWeaponTarget
 
 // @f4 0x140d22860
-namespace ns_lambda_76cad91b_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_76cad91b_operator_call {
 extern "C" void* Actor_GetCurrentWeaponEnchantment(void* self, uint32_t id);
 
 struct Param {
@@ -303,60 +303,60 @@ struct Param {
     uint32_t unk18;
 };
 
-struct lambda_76cad91b_operator_call_Struct {
+struct EnhanceWeaponEffect_lambda_76cad91b_operator_call_Struct {
     uint8_t* flag;
     void** container;
 };
 
-extern "C" bool lambda_76cad91b_operator_call(lambda_76cad91b_operator_call_Struct* self, Param* param)
+extern "C" bool EnhanceWeaponEffect_lambda_76cad91b_operator_call(EnhanceWeaponEffect_lambda_76cad91b_operator_call_Struct* self, Param* param)
 {
     void* result = Actor_GetCurrentWeaponEnchantment(*self->container, param->unk18);
     *self->flag = (result == nullptr);
     return *self->flag == 0;
 }
-}   // namespace ns_lambda_76cad91b_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_76cad91b_operator_call
 
 // @f4 0x140d228b0
-namespace ns_lambda_2b6dd718_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_2b6dd718_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_2b6dd718_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_2b6dd718_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_2b6dd718_operator_call
 
 // @f4 0x140d22930
-namespace ns_lambda_4e7d4917_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_4e7d4917_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_4e7d4917_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_4e7d4917_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_4e7d4917_operator_call
 
 // @f4 0x140d229b0
-namespace ns_lambda_8e444168_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_8e444168_operator_call(unsigned int* apValue, void** appObject)
+bool EnhanceWeaponEffect_lambda_8e444168_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_8e444168_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_8e444168_operator_call
 
 // @f4 0x140d22a40
-namespace ns_lambda_82fab050_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_82fab050_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -364,26 +364,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_82fab050_operator_call(void* context, ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_82fab050_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_82fab050_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_82fab050_operator_call
 
 // @f4 0x140d22a90
-namespace ns_lambda_82fab050_helper_func_cdecl {
+namespace ns_EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl {
 struct QueuedEntry {
     char pad0[0xc];
     volatile uint32_t flags;
@@ -398,51 +398,51 @@ struct EntryQueueOwner {
     PendingEntryQueue pendingQueue;
 };
 
-extern EntryQueueOwner* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(PendingEntryQueue* queue, QueuedEntry* entry);
+extern EntryQueueOwner* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(PendingEntryQueue* queue, QueuedEntry* entry);
 
 // Queues the entry when its state bits read 1 or 2
 // src: reasoned name
-bool lambda_82fab050_helper_func_cdecl(QueuedEntry** entryRef)
+bool EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl(QueuedEntry** entryRef)
 {
-    EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS;
+    EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     QueuedEntry* entry = *entryRef;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&owner->pendingQueue, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&owner->pendingQueue, entry);
         state = entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_82fab050_helper_func_cdecl
+}   // namespace ns_EnhanceWeaponEffect_lambda_82fab050_helper_func_cdecl
 
 // @f4 0x140d22b10
-namespace ns_lambda_2f74f30a_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2f74f30a_operator_call(void*, void** handle)
+bool EnhanceWeaponEffect_lambda_2f74f30a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2f74f30a_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_operator_call
 
 // @f4 0x140d22b30
-namespace ns_lambda_2f74f30a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_2f74f30a_helper_func_cdecl(void* apArg)
+bool EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_2f74f30a_helper_func_cdecl
+}   // namespace ns_EnhanceWeaponEffect_lambda_2f74f30a_helper_func_cdecl
 
 // @f4 0x140d22b80
-namespace ns_lambda_863d5447_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_863d5447_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -450,26 +450,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_863d5447_operator_call(void* context, ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_863d5447_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_863d5447_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_863d5447_operator_call
 
 // @f4 0x140d22bd0
-namespace ns_lambda_863d5447_helper_func_cdecl {
+namespace ns_EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -477,26 +477,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_863d5447_helper_func_cdecl(ManagedObject* const& object)
+bool EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_863d5447_helper_func_cdecl
+}   // namespace ns_EnhanceWeaponEffect_lambda_863d5447_helper_func_cdecl
 
 // @f4 0x140d22c50
-namespace ns_lambda_c05d4c9a_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -514,28 +514,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form** slot)
+int EnhanceWeaponEffect_lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_c05d4c9a_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_c05d4c9a_operator_call
 
 // @f4 0x140d22c90
-namespace ns_lambda_7064ed5d_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_7064ed5d_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_7064ed5d_operator_call(void* apArg1)
+int EnhanceWeaponEffect_lambda_7064ed5d_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_7064ed5d_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_7064ed5d_operator_call
 
 // @f4 0x140d22cc0
-namespace ns_lambda_b872efcb_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_b872efcb_operator_call {
 struct ResultFlagsRef
 {
     uint8_t* found;
@@ -567,7 +567,7 @@ struct ResultState
     ResultFlagsRef* refs;
 };
 
-bool lambda_b872efcb_operator_call(ResultState* state, LookupRequest* request)
+bool EnhanceWeaponEffect_lambda_b872efcb_operator_call(ResultState* state, LookupRequest* request)
 {
     ResultFlagsRef* refs = state->refs;
     uint8_t** tableSlot = (uint8_t**)refs->unk08;
@@ -576,16 +576,16 @@ bool lambda_b872efcb_operator_call(ResultState* state, LookupRequest* request)
     *refs->done = 1;
     return *refs->found != 0;
 }
-}   // namespace ns_lambda_b872efcb_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_b872efcb_operator_call
 
 // @f4 0x140d22d30
-namespace ns_lambda_b87a6658_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_b87a6658_operator_call {
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 void Actor_SetCurrentWeaponEnchantment(uint64_t, uint64_t, uint64_t);
 uint64_t Actor_GetMagicCastingSource_BGSEquipIndex(uint64_t, uint64_t);
 void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 
-uint64_t lambda_b87a6658_operator_call(int64_t *argument1,int64_t argument2)
+uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(int64_t *argument1,int64_t argument2)
 
 {
   uint64_t *value1;
@@ -601,13 +601,13 @@ uint64_t lambda_b87a6658_operator_call(int64_t *argument1,int64_t argument2)
   }
   return 1;
 }
-}   // namespace ns_lambda_b87a6658_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_b87a6658_operator_call
 
 // @f4 0x140d22db0
-namespace ns_lambda_24ea6ca6_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call {
 uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
 
-bool lambda_24ea6ca6_operator_call(uint64_t *argument1,int64_t argument2)
+bool EnhanceWeaponEffect_lambda_24ea6ca6_operator_call(uint64_t *argument1,int64_t argument2)
 
 {
 
@@ -622,10 +622,10 @@ bool lambda_24ea6ca6_operator_call(uint64_t *argument1,int64_t argument2)
   return *(char *)*argument1 == '\0';
 
 }
-}   // namespace ns_lambda_24ea6ca6_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_24ea6ca6_operator_call
 
 // @f4 0x140d22e10
-namespace ns_lambda_fe513496_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_fe513496_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -655,17 +655,17 @@ struct Functor
     }
 };
 
-uint32_t lambda_fe513496_operator_call(Functor* self, Form** form)
+uint32_t EnhanceWeaponEffect_lambda_fe513496_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_fe513496_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_fe513496_operator_call
 
 // @f4 0x140d22e70
-namespace ns_lambda_56082231_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_56082231_operator_call {
 extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
 
-int lambda_56082231_operator_call(uint64_t *argument1,int64_t *argument2)
+int EnhanceWeaponEffect_lambda_56082231_operator_call(uint64_t *argument1,int64_t *argument2)
 {
   uint64_t *value1;
   int64_t value2;
@@ -679,10 +679,10 @@ int lambda_56082231_operator_call(uint64_t *argument1,int64_t *argument2)
   }
   return true;
 }
-}   // namespace ns_lambda_56082231_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_56082231_operator_call
 
 // @f4 0x140d22fa0
-namespace ns_lambda_50f60f70_operator_call {
+namespace ns_EnhanceWeaponEffect_lambda_50f60f70_operator_call {
 struct Key22 {
     uint64_t unk00;
     uint64_t unk08;
@@ -714,7 +714,7 @@ struct Rec22 {
 
 void *Actor_GetCurrentWeaponEnchantment(void *p, uint32_t v);
 
-int lambda_50f60f70_operator_call(Slot22 *a, Rec22 *b)
+int EnhanceWeaponEffect_lambda_50f60f70_operator_call(Slot22 *a, Rec22 *b)
 {
     uint8_t tag = *a->tag00;
     if (b->key00->kind1a == tag) {
@@ -725,7 +725,7 @@ int lambda_50f60f70_operator_call(Slot22 *a, Rec22 *b)
     }
     return 1;
 }
-}   // namespace ns_lambda_50f60f70_operator_call
+}   // namespace ns_EnhanceWeaponEffect_lambda_50f60f70_operator_call
 
 // @f4 0x140d23000
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231 {
@@ -811,7 +811,7 @@ enum CastingSource
     kLeftHand = 0
 };
 
-class Actor_140d230d0
+class LocalActor
 {
 public:
     // GetCurrentWeaponEnchantment
@@ -822,7 +822,7 @@ public:
     void Actor_SetSelectedSpell(CastingSource aeSource, MagicItem* apSpell);
 };
 
-CastingSource Actor_GetMagicCastingSource_BGSEquipIndex(Actor_140d230d0* apActor, BGSEquipIndex aIndex);
+CastingSource Actor_GetMagicCastingSource_BGSEquipIndex(LocalActor* apActor, BGSEquipIndex aIndex);
 
 struct TESForm
 {
@@ -830,7 +830,7 @@ struct TESForm
     uint8_t ucFormType;
 };
 
-struct EquippedItem_140d230d0
+struct LocalEquippedItem
 {
     TESForm* pObject;     // 0x00
     char pad08[0x10];
@@ -847,10 +847,10 @@ enum ForEachResult
 // captures of the inner lambda: the actor and the enchantment to remove
 struct ClearEnchantLambda
 {
-    Actor_140d230d0** ppActor;
+    LocalActor** ppActor;
     EnchantmentItem** ppEnchantment;
 
-    ForEachResult operator()(EquippedItem_140d230d0& arItem) const
+    ForEachResult operator()(LocalEquippedItem& arItem) const
     {
         if ((*ppActor)->Actor_GetCurrentWeaponEnchantment(arItem.equipIndex) == *ppEnchantment)
         {
@@ -867,7 +867,7 @@ struct FormTypeLambda
     uint8_t* peFormType;
     ClearEnchantLambda** ppFunctor;
 
-    ForEachResult operator()(EquippedItem_140d230d0& arItem) const
+    ForEachResult operator()(LocalEquippedItem& arItem) const
     {
         if (arItem.pObject->ucFormType == *peFormType)
             return (**ppFunctor)(arItem);
@@ -877,20 +877,20 @@ struct FormTypeLambda
 
 struct EquippedItemArray
 {
-    EquippedItem_140d230d0* pData;
+    LocalEquippedItem* pData;
     uint32_t uiCapacity;
     uint32_t pad0c;
     uint32_t uiSize;
 
-    EquippedItem_140d230d0* begin() { EquippedItem_140d230d0* r = 0; if (uiSize) r = pData; return r; }
-    EquippedItem_140d230d0* end() { EquippedItem_140d230d0* r = 0; if (uiSize) r = pData + uiSize; return r; }
+    LocalEquippedItem* begin() { LocalEquippedItem* r = 0; if (uiSize) r = pData; return r; }
+    LocalEquippedItem* end() { LocalEquippedItem* r = 0; if (uiSize) r = pData + uiSize; return r; }
     ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& arFunctor);
 };
 
 ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& arFunctor)
 {
-    EquippedItem_140d230d0* it = begin();
-    EquippedItem_140d230d0* itEnd = end();
+    LocalEquippedItem* it = begin();
+    LocalEquippedItem* itEnd = end();
     for (; it != itEnd; ++it)
     {
         if (arFunctor(*it) == kStop)
@@ -902,7 +902,7 @@ ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_For
 
 // @f4 0x140d231a0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400 {
-// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400: hands each item of an array whose object has the filter's type to lambda_1214fe9e_operator_call with the filter's
+// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400: hands each item of an array whose object has the filter's type to EnhanceWeaponEffect_lambda_1214fe9e_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
@@ -920,13 +920,13 @@ struct Item
 
 class Target;
 
-uint32_t lambda_1214fe9e_operator_call(Target* target, Item* item);
+uint32_t EnhanceWeaponEffect_lambda_1214fe9e_operator_call(Target* target, Item* item);
 
 struct TypeFilter
 {
     uint32_t operator()(Item& item) const
     {
-        return item.object->type == *type ? lambda_1214fe9e_operator_call(*target, &item) : 1;
+        return item.object->type == *type ? EnhanceWeaponEffect_lambda_1214fe9e_operator_call(*target, &item) : 1;
     }
 
     const uint8_t* type;
@@ -1034,7 +1034,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct AIProcess_140d23300;
+struct LocalAIProcess;
 
 struct TESForm {
 	__int64 pad0;
@@ -1066,15 +1066,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess_140d23300* thisPtr);
-EquippedItemArray* __fastcall AIProcess_GetEquippedItemArray(AIProcess_140d23300* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
+EquippedItemArray* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
 
-BSContainer::ForEachResult __fastcall lambda_1214fe9e_operator_call(
+BSContainer::ForEachResult __fastcall EnhanceWeaponEffect_lambda_1214fe9e_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95da9(
-	AIProcess_140d23300* thisPtr,
+	LocalAIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -1095,7 +1095,7 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95
 		EquippedItem* pEnd = pItems->uiSize == 0 ? nullptr : pItems->pData + pItems->uiSize;
 		for (; pIter != pEnd; ++pIter) {
 			if (pIter->pObject->ucFormType == aeFormType) {
-				result = lambda_1214fe9e_operator_call(arFunctor.arFunctor, pIter);
+				result = EnhanceWeaponEffect_lambda_1214fe9e_operator_call(arFunctor.arFunctor, pIter);
 			} else {
 				result = BSContainer::Continue;
 			}
@@ -1406,16 +1406,16 @@ struct Object
 	void** pVtableb8;
 	unsigned __int64 uc0;
 };
-extern void* EnhanceWeaponEffect_vftable[];
+extern void* EnhanceWeaponEffect_vftable_DualValueModifierEffect[];
 void DualValueModifierEffect_ctor(Object* apThis);
-extern void* EnhanceWeaponEffect_vftable_2[];
+extern void* EnhanceWeaponEffect_vftable_BSTEventSink[];
 
 Object* EnhanceWeaponEffect_ctor(Object* apThis)
 {
 	DualValueModifierEffect_ctor(apThis);
-	apThis->pVtable = EnhanceWeaponEffect_vftable;
+	apThis->pVtable = EnhanceWeaponEffect_vftable_DualValueModifierEffect;
 	apThis->uc0 = 0;
-	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_2;
+	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_BSTEventSink;
 	return apThis;
 }
 }   // namespace ns_EnhanceWeaponEffect_ctor
@@ -1489,7 +1489,7 @@ namespace ns_EnhanceWeaponEffect_CheckCast {
 
 unsigned int AppendPointerAndGetId(void* apPointer);
 
-struct Actor_140d23940;
+struct LocalActor;
 struct MagicCaster
 {
     virtual void v00();
@@ -1505,20 +1505,20 @@ struct MagicCaster
     virtual void v0a();
     virtual void v0b();
     virtual void v0c();
-    virtual Actor_140d23940* GetCasterAsActor();
+    virtual LocalActor* GetCasterAsActor();
 };
 
 struct EnchantFunctor
 {
     bool* pAllEnchanted;
-    Actor_140d23940** ppActor;
+    LocalActor** ppActor;
     bool* pFound;
 };
 
 struct InventoryList;
 void AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(InventoryList* apList, EnchantFunctor* apFunctor);
 
-struct Actor_140d23940
+struct LocalActor
 {
     char pad0[0x134];
     unsigned int bFlag0 : 1;
@@ -1537,7 +1537,7 @@ bool EnhanceWeaponEffect_CheckCast(MagicCaster* apCaster, void* apItem, void* ap
 {
     if (apCaster)
     {
-        Actor_140d23940* pcasterActor = apCaster->GetCasterAsActor();
+        LocalActor* pcasterActor = apCaster->GetCasterAsActor();
         if (pcasterActor && pcasterActor->pInventory)
         {
             bool bfound = false;
@@ -2305,52 +2305,52 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EnhanceWeaponEffect
 
 // @f4 0x142a9ee10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect
 
 // @f4 0x142a9ee20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect
 
 // @f4 0x142a9ee30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect
 
 // @f4 0x142a9ee40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect
 
 // @f4 0x142a9ee50
 namespace ns_init_DEG_15_EnhanceWeaponEffect {
@@ -2378,11 +2378,11 @@ void init_DEG_1_EnhanceWeaponEffect()
 // @f4 0x142a9ee90
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect {
 extern unsigned char EmptyIdentifierSC_EnhanceWeaponEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_EnhanceWeaponEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_EnhanceWeaponEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect
 
@@ -2391,13 +2391,13 @@ namespace ns_init_enhanceWeaponRegistrar {
 extern unsigned char enhanceWeaponRegistrar[];
 
 void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), void (*)(), void (*)());
-void CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs();
+void CheckEnhanceWeaponTarget();
 void EnhanceWeaponEffect_CheckCast();
 void EnhanceWeaponEffect_Instantiate();
 
 void init_enhanceWeaponRegistrar()
 {
-    ActiveEffectFactory_AutoAERegistrar_ctor(enhanceWeaponRegistrar, 39, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs);
+    ActiveEffectFactory_AutoAERegistrar_ctor(enhanceWeaponRegistrar, 39, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget);
 }
 }   // namespace ns_init_enhanceWeaponRegistrar
 
@@ -2500,12 +2500,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2517,37 +2517,37 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect
 
 // @f4 0x142bd9570
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EnhanceWeaponEffect
 
 // @f4 0x142bd9580
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EnhanceWeaponEffect
 
 // @f4 0x142bd9590
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_EnhanceWeaponEffect
 
 // @f4 0x142bd95a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EnhanceWeaponEffect

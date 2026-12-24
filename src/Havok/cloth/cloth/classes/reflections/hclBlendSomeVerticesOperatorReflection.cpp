@@ -118,7 +118,7 @@ Object* hclOperator_ctor_hkFinishLoadedObjectFlag(Object* apThis)
 }   // namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141df5760
-namespace ns_hkArray_dtor_hclBlendSomeVerticesOperatorReflection {
+namespace ns_hkArray_dtor_hclBlendSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -128,7 +128,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_dtor_hclBlendSomeVerticesOperatorReflection(PhysicsArrayStorage* array) {
+void hkArray_dtor_hclBlendSomeVerticesOperator(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -137,7 +137,7 @@ void hkArray_dtor_hclBlendSomeVerticesOperatorReflection(PhysicsArrayStorage* ar
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclBlendSomeVerticesOperatorReflection
+}   // namespace ns_hkArray_dtor_hclBlendSomeVerticesOperator
 
 // @f4 0x141df57d0
 namespace ns_hclBlendSomeVerticesOperator_dtor {
@@ -497,7 +497,7 @@ void Array::hkArrayBase_hclBlendSomeVerticesOperator_BlendEntry_clearAndDealloca
 }   // namespace ns_hkArrayBase_hclBlendSomeVerticesOperator_BlendEntry_clearAndDeallocate
 
 // @f4 0x141df5a90
-namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperatorReflection {
+namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator {
 struct PhysicsArrayStorage {
     void* data;
     int32_t size;
@@ -507,7 +507,7 @@ typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclBlendSomeVerticesOperatorReflection(PhysicsArrayStorage* array) {
+void hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator(PhysicsArrayStorage* array) {
     const int32_t capacityAndFlags = array->capacityAndFlags;
     array->size = 0;
     if (capacityAndFlags >= 0) {
@@ -516,7 +516,7 @@ void hkArray_clearAndDeallocate_hclBlendSomeVerticesOperatorReflection(PhysicsAr
     array->data = nullptr;
     array->capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperatorReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclBlendSomeVerticesOperator
 
 // @f4 0x142b0b180
 namespace ns_init_hclBlendSomeVerticesOperatorBlendEntryClass {

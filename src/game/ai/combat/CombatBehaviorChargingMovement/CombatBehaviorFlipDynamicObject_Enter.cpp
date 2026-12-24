@@ -650,7 +650,7 @@ public:
                                           TESObjectREFR* apReference);  // 0x140768700
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 // src: PC_PDB_2019 BSPathingGoal  (bspathfinding/bspathinggoal.h)
 class BSPathingGoal
@@ -755,7 +755,7 @@ template <>
 NiPointer<CombatAimController>&
 NiPointer<CombatAimController>::operator=(CombatAimController* apObject);
 
-void NiPointer_CombatPath_operator_assign_CombatPath(NiPointer<CombatPath>* apPointer, CombatPath* apObject);
+void NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>* apPointer, CombatPath* apObject);
 
 // src: PC_PDB_2019 ActionInput  (shared/misc/bgsactiondata.h)
 class ActionInput
@@ -1389,7 +1389,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
             if (!bAngleOk)
                 continue;
 
-            BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(candidatePoint, pRefToFlip);
+            BSPathingLocation location = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(candidatePoint, pRefToFlip);
             FindTriangleForLocationTraversableFilter filter(pattacker->GetTraversalFlags(),
                                                            0.0f, fMaxZ);
             if (location.ResolveToClosestNavmeshAndTriangle(filter))
@@ -1406,7 +1406,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
                                       BGSWorldLocation(pRefToFlip->GetSpace(), location.Location),
                                       fGoalRadius,
                                       kFlags);
-                    NiPointer_CombatPath_operator_assign_CombatPath(&spPath, pPath);
+                    NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, pPath);
                     spPath->QPathingRequest()->kGoal.SetPointToFace(rTargetLocation,
                                                                     DEG_1_CombatBehaviorChargingMovement * fCombatAngleTolerance_uValue_str);
                     spPath->Search();

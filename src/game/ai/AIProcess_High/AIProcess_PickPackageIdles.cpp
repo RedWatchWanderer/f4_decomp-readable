@@ -129,13 +129,13 @@ public:
 };
 
 template<class T> inline T GetArg(const T& r) { return r; }
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);                                                                                // AIProcess::GetPackageThatIsRunning  // src: PDB 1.10.155
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);                                                                                // AIProcess::GetPackageThatIsRunning  // src: PDB 1.10.155
 void AIProcess_SetPackageIdleDone(AIProcess* apProcess, bool abDone);                                                                          // AIProcess::SetPackageIdleDone  // src: PDB 1.10.155
 bool AIProcess_SetupSpecialIdle(AIProcess* apProcess, Actor& arActor, int aeObject, TESIdleForm* apIdle, bool abCheckTarget, TESObjectREFR* apTarget);   // AIProcess::SetupSpecialIdle  // src: PDB 1.10.155
 
 void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
 {
-    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(this_);
+    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this_);
     if (pPackage && pPackage->cPackType == 28)
         pPackage = apActor->spExtraList.pPtr->GetPackageExtra();
 

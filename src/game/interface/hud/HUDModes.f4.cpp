@@ -348,7 +348,7 @@ public:
 };
 
 extern unsigned int S9_HUDModes;    // $S9: the first-use flags of DialogueCameraModeMode
-extern BSFixedString DialogueCameraModeMode_HUDModes;   // DialogueCameraModeMode ("DialogueCameraMode"); src: PC_PDB_2019 data names
+extern BSFixedString DialogueCameraModeMode;   // DialogueCameraModeMode ("DialogueCameraMode"); src: PC_PDB_2019 data names
 void __cdecl atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode();         // destroys it at exit
 
 // The name of the dialogue camera HUD mode, made on first use.
@@ -357,10 +357,10 @@ inline const BSFixedString& GetDialogueCameraModeName()
     if (!(S9_HUDModes & 1))
     {
         S9_HUDModes |= 1;
-        new (&DialogueCameraModeMode_HUDModes) BSFixedString("DialogueCameraMode");
+        new (&DialogueCameraModeMode) BSFixedString("DialogueCameraMode");
         atexit(atexit_HUDMode_QDialogueCameraMode_DialogueCameraModeMode);
     }
-    return DialogueCameraModeMode_HUDModes;
+    return DialogueCameraModeMode;
 }
 
 // src: PC_PDB_2019 (HUDModes layout)
@@ -424,8 +424,8 @@ public:
 };
 
 extern unsigned int S3_HUDModes;   // $S3: the first-use flags of AllMode
-extern HUDModeType AllMode_HUDModes;    // AllMode, used when no mode is set; src: PC_PDB_2019 data names
-extern const char string_578[];   // "All"
+extern HUDModeType AllMode;    // AllMode, used when no mode is set; src: PC_PDB_2019 data names
+extern const char str_All[];   // "All"
 void __cdecl atexit_HUDMode_QAll_AllMode();        // destroys it at exit
 
 // The mode that applies when the mode stack is empty, made on first use.
@@ -434,10 +434,10 @@ inline const HUDModeType& GetAllMode()
     if (!(S3_HUDModes & 1))
     {
         S3_HUDModes |= 1;
-        new (&AllMode_HUDModes.kName) BSFixedString(string_578);
+        new (&AllMode.kName) BSFixedString(str_All);
         atexit(atexit_HUDMode_QAll_AllMode);
     }
-    return AllMode_HUDModes;
+    return AllMode;
 }
 
 // src: PC_PDB_2019 (the enum type); the enumerator names are assumed from how the rules are used
@@ -546,10 +546,10 @@ public:
 
 int atexit_atonexit(void (*function)());   // atexit
 
-extern const char string_578[];       // the first name's text
+extern const char str_All[];       // the first name's text
 
 extern uint32_t S3_HUDModes;           // guard bits and objects of the static names
-extern BSFixedString AllMode_HUDModes;
+extern BSFixedString AllMode;
 extern uint32_t S2_HUDModes;
 extern BSFixedString ActivateTypeModeMode;
 extern uint32_t S10_HUDModes;
@@ -587,7 +587,7 @@ void atexit_pActionPointsMeterModesA();                     // its destructor, r
 
 void init_pActionPointsMeterModesA()
 {
-    new (&pActionPointsMeterModesA[0]) BSFixedString(StaticName(S3_HUDModes, AllMode_HUDModes, string_578, atexit_HUDMode_QAll_AllMode));
+    new (&pActionPointsMeterModesA[0]) BSFixedString(StaticName(S3_HUDModes, AllMode, str_All, atexit_HUDMode_QAll_AllMode));
     new (&pActionPointsMeterModesA[1]) BSFixedString(StaticName(S2_HUDModes, ActivateTypeModeMode, "ActivateTypeMode", atexit_HUDMode_QActivateTypeMode_ActivateTypeModeMode));
     new (&pActionPointsMeterModesA[2]) BSFixedString(StaticName(S10_HUDModes, DialogueModeMode, "DialogueMode", atexit_HUDMode_QDialogueMode_DialogueModeMode));
     new (&pActionPointsMeterModesA[3]) BSFixedString(StaticName(S31_HUDModes, VATSMode, "VATS", atexit_HUDMode_QVATS_VATSMode));

@@ -134,7 +134,7 @@ struct AsyncOperationProxy
 typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> LogCallback;
 
 extern bnet::InternalBNet* bnet_g_bnet;
-bnet::AsyncOperationProxy bnet_AsyncOperationProxy_ctor_void();   // src: PDB 1.10.155 bnet::AsyncOperationProxy::AsyncOperationProxy(void)
+bnet::AsyncOperationProxy bnet_AsyncOperationProxy_ctor_2();   // src: PDB 1.10.155 bnet::AsyncOperationProxy::AsyncOperationProxy(void)
 bnet::AsyncOperationProxy bnet_EventLog_DoCollectErrorData(char* pszError, LogCallback& kCallback);   // src: PDB 1.10.155 bnet::EventLog::anonymous_namespace::DoCollectErrorData
 
 namespace bnet
@@ -156,7 +156,7 @@ AsyncOperationProxy CollectErrorData(char* pszError, LogCallback& kCallback)
             else
                 pPosted->Call();
         }
-        return bnet_AsyncOperationProxy_ctor_void();
+        return bnet_AsyncOperationProxy_ctor_2();
     }
     return bnet_EventLog_DoCollectErrorData(pszError, kCallback);
 }

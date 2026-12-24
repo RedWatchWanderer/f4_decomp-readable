@@ -388,7 +388,7 @@ struct ProcessEventVisit
 };
 
 // src: PDB 1.10.155 (GameScript::GetFromMapCallAndClear<BSFixedString, GameScript::Internal::StatsEventList, <lambda_a46d6316c232e61a5baa923f7276f6a7> >)
-void GameScript_GetFromMapCallAndClear_BGSGameScriptTrackedStatsEventHandler(BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
+void GameScript_GetFromMapCallAndClear_lambda_a46d6316(BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::StatsEventList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable>& arMap,
                    const BSFixedString& arKeyToFind,
                    const ProcessEventVisit& aFunctor)
 {

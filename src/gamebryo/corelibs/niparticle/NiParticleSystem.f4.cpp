@@ -70,7 +70,7 @@ public:
 };
 
 struct NiPoint3 { float x, y, z; NiPoint3 &operator=(const NiPoint3 &o) throw() { x = o.x; y = o.y; z = o.z; return *this; } };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiBound {
     NiPoint3 m_kCenter;
@@ -81,7 +81,7 @@ struct NiBound {
 };
 
 // The game zeroes the radius as a 32-bit integer store and reloads it as a float.
-inline NiBound::NiBound() throw() { m_kCenter = NiPoint3_ZERO_2; *reinterpret_cast<unsigned *>(&m_fRadius) = 0; }
+inline NiBound::NiBound() throw() { m_kCenter = NiPoint3_ZERO; *reinterpret_cast<unsigned *>(&m_fRadius) = 0; }
 
 class NiParticles {
 public:
@@ -295,12 +295,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -309,7 +309,7 @@ struct MemoryContextScope {
 class NiParticleSystem : public NiObject {
 public:
     // NiParticleSystem::NiParticleSystem  // src: modding community (Buffout 4 PDB)
-    NiParticleSystem* NiParticleSystem_ctor_void();
+    NiParticleSystem* NiParticleSystem_ctor();
 
     static NiObject* CreateObject();
 };
@@ -320,14 +320,14 @@ NiObject* NiParticleSystem::CreateObject()
     MemoryContextScope context(62);
     void* memory = GetMemoryManager().Allocate(0x1A0, 0x10, true);  // sizeof(NiParticleSystem)
     if (memory) {
-        return static_cast<NiParticleSystem*>(memory)->NiParticleSystem_ctor_void();
+        return static_cast<NiParticleSystem*>(memory)->NiParticleSystem_ctor();
     }
     return 0;
 }
 }   // namespace ns_NiParticleSystem_CreateObject
 
 // @f4 0x141c576a0
-namespace ns_NiParticleSystem_ctor_u_short_bool_bool_bool {
+namespace ns_NiParticleSystem_ctor_ushort {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned MemoryManager_Instance_uiinitFence;
 
@@ -416,7 +416,7 @@ NiParticleSystem::NiParticleSystem(unsigned short usMaxNumParticles, bool bHasCo
     m_bResetSystem = false;
     m_bDynamicBounds = false;
 }
-}   // namespace ns_NiParticleSystem_ctor_u_short_bool_bool_bool
+}   // namespace ns_NiParticleSystem_ctor_ushort
 
 // @f4 0x141c579f0
 namespace ns_NiParticleSystem_AddModifier {

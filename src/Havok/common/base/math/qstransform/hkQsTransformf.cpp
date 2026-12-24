@@ -288,7 +288,7 @@ bool hkQsTransformf::isApproximatelyEqual(const hkQsTransformf& other, float eps
 }   // namespace ns_hkQsTransformf_isApproximatelyEqual
 
 // @f4 0x141871570
-namespace ns_hkQsTransformf_fastRenormalizeBatch_hkQsTransformf_2 {
+namespace ns_hkQsTransformf_fastRenormalizeBatch_2 {
 // src: PC_PDB_2019 0x141871570
 
 extern "C" const __m128 hkMath_hkSse_floatTwo;
@@ -343,7 +343,7 @@ void hkQsTransformf::fastRenormalizeBatch(hkQsTransformf* poseOut, float weight,
 
     fastRenormalizeQuaternionBatch(poseOut, numTransforms);
 }
-}   // namespace ns_hkQsTransformf_fastRenormalizeBatch_hkQsTransformf_2
+}   // namespace ns_hkQsTransformf_fastRenormalizeBatch_2
 
 // @f4 0x1418717b0
 namespace ns_hkMatrixDecompositionImpl_float_decompose4x4ColTransform {

@@ -238,7 +238,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t arg1, uint64_t ar
 
 // @f4 0x1425b2480
 namespace ns_BSPlatform_BSBNetEnvironment_ApplyINIOverrides {
-extern const char string_2[];
+extern const char str_empty[];
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -326,14 +326,14 @@ public:
         Set(rhs.c_str());
         return *this;
     }
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
 
-extern SettingT<INISettingCollection> sBethesdaBeamKey_2, sBethesdaOAuthId_2, iBethesdaEntitlementsProductId_2, iBethesdaMotdProductId;
-extern SettingT<INISettingCollection> sBethesdaLoggingKey_2, iBethesdaLoggingProductId_2, iEnableLogging_2, iMinHttpResonseStatusToLog_2;
-extern SettingT<INISettingCollection> iEnableEventLogging, iIsLiveEventLogging_2, sAccountsURL_2, sModsURL_2;
+extern SettingT<INISettingCollection> sBethesdaBeamKey, sBethesdaOAuthId, iBethesdaEntitlementsProductId, iBethesdaMotdProductId;
+extern SettingT<INISettingCollection> sBethesdaLoggingKey, iBethesdaLoggingProductId, iEnableLogging, iMinHttpResonseStatusToLog_2;
+extern SettingT<INISettingCollection> iEnableEventLogging, iIsLiveEventLogging, sAccountsURL_2, sModsURL_2;
 
 namespace BSPlatform {
 enum EnvironmentType : int;
@@ -357,33 +357,33 @@ class BSBNetEnvironment {
 
 // src: PC_PDB_2019 0x1425b2480
 void BSBNetEnvironment::ApplyINIOverrides() {
-    BSString sbethesdaBeamKey(sBethesdaBeamKey_2.uValue.str);
+    BSString sbethesdaBeamKey(sBethesdaBeamKey.uValue.str);
     if (sbethesdaBeamKey.sLen)
         sBeamKey = sbethesdaBeamKey;
 
-    BSString sbethesdaOAuthId(sBethesdaOAuthId_2.uValue.str);
+    BSString sbethesdaOAuthId(sBethesdaOAuthId.uValue.str);
     if (sbethesdaOAuthId.sLen)
         sOAuthId = sbethesdaOAuthId;
 
-    if (iBethesdaEntitlementsProductId_2.uValue.i > 0)
-        iEntitlementsProductId = iBethesdaEntitlementsProductId_2.uValue.i;
+    if (iBethesdaEntitlementsProductId.uValue.i > 0)
+        iEntitlementsProductId = iBethesdaEntitlementsProductId.uValue.i;
     if (iBethesdaMotdProductId.uValue.i > 0)
         iMotdProductId = iBethesdaMotdProductId.uValue.i;
 
-    BSString sbethesdaLoggingKey(sBethesdaLoggingKey_2.uValue.str);
+    BSString sbethesdaLoggingKey(sBethesdaLoggingKey.uValue.str);
     if (sbethesdaLoggingKey.sLen)
         sLoggingKey = sbethesdaLoggingKey;
 
-    if (iBethesdaLoggingProductId_2.uValue.i > 0)
-        iLoggingProductId = iBethesdaLoggingProductId_2.uValue.i;
-    if (iEnableLogging_2.uValue.i >= 0)
-        bEnableLogging = iEnableLogging_2.uValue.i != 0;
+    if (iBethesdaLoggingProductId.uValue.i > 0)
+        iLoggingProductId = iBethesdaLoggingProductId.uValue.i;
+    if (iEnableLogging.uValue.i >= 0)
+        bEnableLogging = iEnableLogging.uValue.i != 0;
     if (iMinHttpResonseStatusToLog_2.uValue.i != 0)
         iMinHttpResonseStatusToLog = iMinHttpResonseStatusToLog_2.uValue.i;
     if (iEnableEventLogging.uValue.i >= 0)
         bEnableEventLogging = iEnableEventLogging.uValue.i != 0;
-    if (iIsLiveEventLogging_2.uValue.i >= 0)
-        bIsLiveEventLogging = iIsLiveEventLogging_2.uValue.i != 0;
+    if (iIsLiveEventLogging.uValue.i >= 0)
+        bIsLiveEventLogging = iIsLiveEventLogging.uValue.i != 0;
 
     BSString saccountsURL(sAccountsURL_2.uValue.str);
     if (saccountsURL.sLen)

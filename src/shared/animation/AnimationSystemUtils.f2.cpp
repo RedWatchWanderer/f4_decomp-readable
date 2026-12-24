@@ -1,10 +1,12 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <float.h>
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
+#include "BSFixedString.h"
 
 // @f4 0x1407fff40
 namespace ns_AnimationSystemUtils_GetTimesForClipDataFromEvent {
@@ -206,7 +208,7 @@ struct WeightedClipData {
   char otherData[20];
 };
 struct ClipArena : ChunkQueue<WeightedClipData> {
-  void BSTObjectArena_dtor_AnimationSystemUtils();
+  void BSTObjectArena_dtor_AnimationGraphData();
 };
 class BSAnimationGraphManager {
 public:
@@ -238,10 +240,10 @@ struct AnimationClipData {
   AnimationData *animation;
 };
 class AnimationClipDataSingleton;
-extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_18;
+extern AnimationClipDataSingleton *BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 extern bool BSAnimationGraphManager_QueryAnimations(BSAnimationGraphManager const *, float, ClipArena &,
                           int);
-extern bool AnimationClipDataSingleton_GetClipInformation_AnimationClipDataSingleton(AnimationClipDataSingleton const *,
+extern bool AnimationClipDataSingleton_GetClipInformation(AnimationClipDataSingleton const *,
                           const unsigned __int64 &, void *const &,
                           AnimationClipData &);
 namespace AnimationSystemUtils {
@@ -257,7 +259,7 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
         AnimationClipData clipData;
         clipData.clip = 0;
         clipData.animation = 0;
-        if (AnimationClipDataSingleton_GetClipInformation_AnimationClipDataSingleton(BSTSingletonSDMBase_pinstanceS_18, entry.subgraph, entry.clipName,
+        if (AnimationClipDataSingleton_GetClipInformation(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, entry.subgraph, entry.clipName,
                           clipData) &&
             clipData.animation && clipData.clip) {
           float length =
@@ -270,7 +272,7 @@ float GetAnimationMaxDuration(const TESObjectREFR &arObjectToCheck) {
         }
       }
     }
-    clipsA.BSTObjectArena_dtor_AnimationSystemUtils();
+    clipsA.BSTObjectArena_dtor_AnimationGraphData();
   }
   BSAnimationGraphManager *held = spgraphManager;
   if (held && !_InterlockedDecrement(&held->references))
@@ -476,7 +478,7 @@ struct Item
     float   value; // 0x48
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_VisithkbGraphFunctor_GetSyncInfoFunctor(Object* object, Item*** item); // updates the item through the object
+void BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor(Object* object, Item*** item); // updates the item through the object
 
 // src: reasoned (a source with an object query in slot 4)
 class Source
@@ -500,7 +502,7 @@ bool Source::AnimationSystemUtils_GetActiveSyncInfo(Item* item)
     {
         Item* current = item;
         Item** pointer = &current;
-        BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_VisithkbGraphFunctor_GetSyncInfoFunctor(object, &pointer);
+        BSAnimationGraphManager_VisitActiveGraph_GetSyncInfoFunctor(object, &pointer);
         positive = current->value > 0.0f;
     }
     Object* held = object;
@@ -511,6 +513,135 @@ bool Source::AnimationSystemUtils_GetActiveSyncInfo(Item* item)
     return positive;
 }
 }   // namespace ns_AnimationSystemUtils_GetActiveSyncInfo
+
+// @f4 0x140801dc0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// The index check rejects out-of-range values with an unsigned comparison.
+enum SyncPointTypes : unsigned;
+
+struct BSTObjectArenaScrapAllocBase {
+    void *pScrapHeap;
+};
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {};
+
+template <class T, class A, unsigned N> class BSTObjectArena : public A {
+  public:
+    struct Page {
+        T Data[N];
+        Page *pNext;
+    };
+    struct Iterator {
+        T *pEntry;
+        Page *pPage;
+        Iterator(T *apEntry, Page *apPage) : pEntry(apEntry), pPage(apPage) {}
+        T &operator*() const { return *pEntry; }
+        bool operator!=(const Iterator &arOther) const { return pEntry != arOther.pEntry; }
+        Iterator &operator++() {
+            ++pEntry;
+            if (pEntry >= pPage->Data + N) {
+                pPage = pPage->pNext;
+                if (pPage)
+                    pEntry = pPage->Data;
+            }
+            return *this;
+        }
+    };
+    Page *pHead;
+    Page **ppTail;
+    Page *pCurr;
+    Page *pAvail;
+    T *pCurrAddPos;
+    T *pCurrHeadPos;
+    unsigned int Size;
+
+    Iterator end() const {
+        T *value = pCurrAddPos;
+        Page *page = pCurr;
+        if (page && value >= page->Data + N) {
+            page = page->pNext;
+            if (page)
+                value = page->Data;
+        }
+        return Iterator(value, 0);
+    }
+    Iterator begin() const {
+        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
+    }
+};
+
+namespace AnimationSystemUtils {
+struct SyncPoint {
+    BSFixedString name;
+    float time;
+    unsigned eventData;
+};
+typedef BSTObjectArena<SyncPoint, BSTObjectArenaScrapAlloc, 32> SyncPointArena;
+struct ActiveSyncInfo {
+    SyncPointArena SyncPointA;
+    float fCurrentTime, fTimeMultiplier, fDuration;
+};
+extern const float real_34000000; // Speed threshold (float epsilon).
+extern const float real_7f7fffff; // Largest finite float indicates no matching event.
+extern bool bApplyFootSyncVelocityChangeS_uValue_str;
+extern float fMaxVelocityChangePercentS_uValue_str;
+struct EventNames {
+    unsigned capacity;
+    union {
+        BSFixedString *heap;
+        unsigned char local[4 * sizeof(BSFixedString)];
+    } names;
+    const BSFixedString &operator[](unsigned i) const {
+        return (capacity >> 31 ? reinterpret_cast<const BSFixedString *>(names.local) : names.heap)[i];
+    }
+};
+extern EventNames SyncPointEventNames;
+// src: PC_PDB_2019 0x140801dc0
+bool CalculateSpeedAdjustToSyncAnimationCycles(float afRequestedSpeedC, float afCurrentDistToAnimC,
+                                               const ActiveSyncInfo &arCurrentSyncInfoC,
+                                               float afTimeBeforeTargetFootfallC,
+                                               const SyncPointTypes &arClosestSyncC,
+                                               float &arfReturnedSpeedDelta) {
+    arfReturnedSpeedDelta = 0.0f;
+    bool success = false;
+    if (afRequestedSpeedC > real_34000000 && arClosestSyncC < 4 && bApplyFootSyncVelocityChangeS_uValue_str) {
+        float travel = afCurrentDistToAnimC / afRequestedSpeedC;
+        float phase = fmodf(travel / arCurrentSyncInfoC.fTimeMultiplier + arCurrentSyncInfoC.fCurrentTime,
+                            arCurrentSyncInfoC.fDuration);
+        const BSFixedString eventToCheckForC(SyncPointEventNames[arClosestSyncC]);
+        float closest = real_7f7fffff;
+        for (SyncPointArena::Iterator it = arCurrentSyncInfoC.SyncPointA.begin();
+             it != arCurrentSyncInfoC.SyncPointA.end(); ++it) {
+            if ((*it).name.pData == eventToCheckForC.pData) {
+                float delta = (*it).time - afTimeBeforeTargetFootfallC;
+                if (delta < 0.0f)
+                    delta += arCurrentSyncInfoC.fDuration;
+                delta -= phase;
+                if (fabsf(delta) > arCurrentSyncInfoC.fDuration * 0.5f)
+                    delta -= delta / fabsf(delta) * arCurrentSyncInfoC.fDuration;
+                if (fabsf(delta) < fabsf(closest))
+                    closest = delta;
+            }
+        }
+        if (closest != real_7f7fffff) {
+            arfReturnedSpeedDelta = afCurrentDistToAnimC / (travel + closest) - afRequestedSpeedC;
+            float required = arfReturnedSpeedDelta;
+            float limit = fMaxVelocityChangePercentS_uValue_str * afRequestedSpeedC;
+            float low = -fMaxVelocityChangePercentS_uValue_str * afRequestedSpeedC;
+            if (required > limit)
+                arfReturnedSpeedDelta = limit;
+            else if (required < low)
+                arfReturnedSpeedDelta = low;
+            success = required == arfReturnedSpeedDelta;
+        }
+    }
+    return success;
+}
+}
+}   // namespace ns_AnimationSystemUtils_CalculateSpeedAdjustToSyncAnimationCycles
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x140803da0
 namespace ns_GetAnimationDataAtTime {
@@ -586,16 +717,16 @@ public:
     return static_cast<const T *>(data)[index];
   }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiQuaternion NiQuaternion_IDENTITY;
 // src: PC_PDB_2019 0x140803da0
 bool GetAnimationDataAtTime(
     const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData,
     float afTime, NiPoint3 &arTranslate, NiQuaternion &arRotation) {
   bool translated = false;
-  arTranslate.x = NiPoint3_ZERO_2.x;
-  arTranslate.y = NiPoint3_ZERO_2.y;
-  arTranslate.z = NiPoint3_ZERO_2.z;
+  arTranslate.x = NiPoint3_ZERO.x;
+  arTranslate.y = NiPoint3_ZERO.y;
+  arTranslate.z = NiPoint3_ZERO.z;
   arRotation = NiQuaternion_IDENTITY;
   bool rotated = false;
   for (unsigned i = 0; i < arClipData.size; ++i) {

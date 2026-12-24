@@ -21,8 +21,8 @@ struct Allocator {
     uint8_t unk00[0x10];
     Allocator() {}
 };
-Allocator* bnet_Allocator_ctor_void_u_int64_void_void(Allocator* dst, void* a1, void* a2);
-void bnet_Allocator_ctor_bnet_Allocator(Allocator* dst, const Allocator* src);
+Allocator* bnet_Allocator_ctor_uint64(Allocator* dst, void* a1, void* a2);
+void bnet_Allocator_ctor(Allocator* dst, const Allocator* src);
 
 namespace bnet {
 namespace _impl {
@@ -41,7 +41,7 @@ public:
 
     __forceinline FixedPool(const Allocator& a)
     {
-        bnet_Allocator_ctor_bnet_Allocator(&alloc, &a);
+        bnet_Allocator_ctor(&alloc, &a);
         usedCount = 0;
         freeCount = 0;
         void** dst = freePtrs;
@@ -70,7 +70,7 @@ public:
 
 template <>
 bnet::ConfigurationEntryPool<bnet::ConfigurationEntryBoolean, bool>::ConfigurationEntryPool()
-    : pool(*bnet_Allocator_ctor_void_u_int64_void_void(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
+    : pool(*bnet_Allocator_ctor_uint64(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
 {
 }
 }   // namespace ns_bnet_ConfigurationEntryPool_bnet_ConfigurationEntryBoolean_bool_ctor
@@ -86,8 +86,8 @@ struct Allocator {
     uint8_t unk00[0x10];
     Allocator() {}
 };
-Allocator* bnet_Allocator_ctor_void_u_int64_void_void(Allocator* dst, void* a1, void* a2);
-void bnet_Allocator_ctor_bnet_Allocator(Allocator* dst, const Allocator* src);
+Allocator* bnet_Allocator_ctor_uint64(Allocator* dst, void* a1, void* a2);
+void bnet_Allocator_ctor(Allocator* dst, const Allocator* src);
 
 namespace bnet {
 namespace _impl {
@@ -106,7 +106,7 @@ public:
 
     __forceinline FixedPool(const Allocator& a)
     {
-        bnet_Allocator_ctor_bnet_Allocator(&alloc, &a);
+        bnet_Allocator_ctor(&alloc, &a);
         usedCount = 0;
         freeCount = 0;
         void** dst = freePtrs;
@@ -135,7 +135,7 @@ public:
 
 template <>
 bnet::ConfigurationEntryPool<bnet::ConfigurationEntryFloat, float>::ConfigurationEntryPool()
-    : pool(*bnet_Allocator_ctor_void_u_int64_void_void(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
+    : pool(*bnet_Allocator_ctor_uint64(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
 {
 }
 }   // namespace ns_bnet_ConfigurationEntryPool_bnet_ConfigurationEntryFloat_float_ctor
@@ -151,8 +151,8 @@ struct Allocator {
     uint8_t unk00[0x10];
     Allocator() {}
 };
-Allocator* bnet_Allocator_ctor_void_u_int64_void_void(Allocator* dst, void* a1, void* a2);
-void bnet_Allocator_ctor_bnet_Allocator(Allocator* dst, const Allocator* src);
+Allocator* bnet_Allocator_ctor_uint64(Allocator* dst, void* a1, void* a2);
+void bnet_Allocator_ctor(Allocator* dst, const Allocator* src);
 
 namespace bnet {
 namespace _impl {
@@ -171,7 +171,7 @@ public:
 
     __forceinline FixedPool(const Allocator& a)
     {
-        bnet_Allocator_ctor_bnet_Allocator(&alloc, &a);
+        bnet_Allocator_ctor(&alloc, &a);
         usedCount = 0;
         freeCount = 0;
         void** dst = freePtrs;
@@ -200,7 +200,7 @@ public:
 
 template <>
 bnet::ConfigurationEntryPool<bnet::ConfigurationEntryInteger, int>::ConfigurationEntryPool()
-    : pool(*bnet_Allocator_ctor_void_u_int64_void_void(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
+    : pool(*bnet_Allocator_ctor_uint64(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
 {
 }
 }   // namespace ns_bnet_ConfigurationEntryPool_bnet_ConfigurationEntryInteger_int_ctor
@@ -216,8 +216,8 @@ struct Allocator {
     uint8_t unk00[0x10];
     Allocator() {}
 };
-Allocator* bnet_Allocator_ctor_void_u_int64_void_void(Allocator* dst, void* a1, void* a2);
-void bnet_Allocator_ctor_bnet_Allocator(Allocator* dst, const Allocator* src);
+Allocator* bnet_Allocator_ctor_uint64(Allocator* dst, void* a1, void* a2);
+void bnet_Allocator_ctor(Allocator* dst, const Allocator* src);
 
 namespace bnet {
 namespace _impl {
@@ -236,7 +236,7 @@ public:
 
     __forceinline FixedPool(const Allocator& a)
     {
-        bnet_Allocator_ctor_bnet_Allocator(&alloc, &a);
+        bnet_Allocator_ctor(&alloc, &a);
         usedCount = 0;
         freeCount = 0;
         void** dst = freePtrs;
@@ -265,7 +265,7 @@ public:
 
 template <>
 bnet::ConfigurationEntryPool<bnet::ConfigurationEntryLong, long long>::ConfigurationEntryPool()
-    : pool(*bnet_Allocator_ctor_void_u_int64_void_void(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
+    : pool(*bnet_Allocator_ctor_uint64(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
 {
 }
 }   // namespace ns_bnet_ConfigurationEntryPool_bnet_ConfigurationEntryLong_int64_ctor
@@ -281,8 +281,8 @@ struct Allocator {
     uint8_t unk00[0x10];
     Allocator() {}
 };
-Allocator* bnet_Allocator_ctor_void_u_int64_void_void(Allocator* dst, void* a1, void* a2);
-void bnet_Allocator_ctor_bnet_Allocator(Allocator* dst, const Allocator* src);
+Allocator* bnet_Allocator_ctor_uint64(Allocator* dst, void* a1, void* a2);
+void bnet_Allocator_ctor(Allocator* dst, const Allocator* src);
 
 namespace bnet {
 namespace _impl {
@@ -301,7 +301,7 @@ public:
 
     __forceinline FixedPool(const Allocator& a)
     {
-        bnet_Allocator_ctor_bnet_Allocator(&alloc, &a);
+        bnet_Allocator_ctor(&alloc, &a);
         usedCount = 0;
         freeCount = 0;
         void** dst = freePtrs;
@@ -330,7 +330,7 @@ public:
 
 template <>
 bnet::ConfigurationEntryPool<bnet::ConfigurationEntryString, const char*>::ConfigurationEntryPool()
-    : pool(*bnet_Allocator_ctor_void_u_int64_void_void(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
+    : pool(*bnet_Allocator_ctor_uint64(&Allocator(), &bnet_impl_Memory_Allocate, &bnet_impl_Memory_Deallocate))
 {
 }
 }   // namespace ns_bnet_ConfigurationEntryPool_bnet_ConfigurationEntryString_char_ctor

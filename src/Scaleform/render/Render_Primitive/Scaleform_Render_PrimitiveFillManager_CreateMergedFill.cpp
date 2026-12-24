@@ -106,7 +106,7 @@ public:
 struct MergeRule {
   unsigned char first, second, flags, type;
 };
-extern const MergeRule FillTypeMergeTable_Render_Primitive[];
+extern const MergeRule FillTypeMergeTable[];
 
 // src: PC_PDB_2019 0x14232c8f0
 PrimitiveFill *PrimitiveFillManager::CreateMergedFill(
@@ -130,7 +130,7 @@ PrimitiveFill *PrimitiveFillManager::CreateMergedFill(
     first = FillPrimitive;
   if (second == FillPrimitiveColor)
     second = FillPrimitive;
-  const MergeRule *rule = FillTypeMergeTable_Render_Primitive;
+  const MergeRule *rule = FillTypeMergeTable;
   do {
     if (rule->first == first && mergeFlags == rule->flags &&
         (rule->second == second || !(mergeFlags & 2)))

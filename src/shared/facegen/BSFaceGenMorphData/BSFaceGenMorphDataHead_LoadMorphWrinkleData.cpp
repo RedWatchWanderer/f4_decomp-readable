@@ -210,8 +210,8 @@ public:
     uint8_t unknown144[0x18];
 };
 
-extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_4;   // the entry database singleton pointer
-extern const char string_2;              // the empty fallback directory string
+extern BSResource::IEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;   // the entry database singleton pointer
+extern const char str_empty;              // the empty fallback directory string
 extern MorphNameEntry BSFaceGenMorphData_Morphs[0x36];    // the morph name table
 
 inline void* WrinkleWeight::operator new[](size_t bytes) {
@@ -251,14 +251,14 @@ void BSFaceGenMorphDataHead::LoadMorphWrinkleData(const char* apPath, const char
 
         char strWrinkleFilename[0x1000];
         if (BSstrempty(apWrinkleMapPath)) {
-            BSsprintf(strWrinkleFilename, 0x1000, "%s/Morphs/%s.nif", strDir.pString ? strDir.pString : &string_2, diff->name.QString());
+            BSsprintf(strWrinkleFilename, 0x1000, "%s/Morphs/%s.nif", strDir.pString ? strDir.pString : &str_empty, diff->name.QString());
         } else {
             BSsprintf(strWrinkleFilename, 0x1000, "%s/%s.nif", apWrinkleMapPath, diff->name.QString());
         }
 
         BSResource::ID id(strWrinkleFilename);
 
-        if (BSTSingletonSDMBase_pinstanceS_4->ExistsIn(id)) {
+        if (BSTSingletonSDMBase_pinstanceS_BSModelDB->ExistsIn(id)) {
             NiPointer<NiNode> pn;
             BSModelDB::DBTraits::ArgsType args;
             args.eLODFadeMult = 0;

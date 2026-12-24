@@ -191,18 +191,18 @@ namespace GameScript
         {
             NoOpPreviousValueFunctor kFunctor;
             unsigned int uiHash = GetHash(aHashKey);
-            bool bInserted = BSTScatterTableKernel_SetAt_TESDataHandler(pTable, uiHash, arKey, arValue, kFunctor);
+            bool bInserted = BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(pTable, uiHash, arKey, arValue, kFunctor);
             while (!bInserted)
             {
-                BSTScatterTableBase_Rehash_TESDataHandler();
-                bInserted = BSTScatterTableKernel_SetAt_TESDataHandler(pTable, uiHash, arKey, arValue, kFunctor);
+                BSTScatterTableBase_Rehash_uint_bool();
+                bInserted = BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(pTable, uiHash, arKey, arValue, kFunctor);
             }
             return bInserted;
         }
 
     private:
-        bool BSTScatterTableKernel_SetAt_TESDataHandler(QuestWaitItemEntry* apTable, unsigned int auiHashValue, const unsigned int& arKey, const bool& arValue, NoOpPreviousValueFunctor& arFunctor);
-        void BSTScatterTableBase_Rehash_TESDataHandler();
+        bool BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(QuestWaitItemEntry* apTable, unsigned int auiHashValue, const unsigned int& arKey, const bool& arValue, NoOpPreviousValueFunctor& arFunctor);
+        void BSTScatterTableBase_Rehash_uint_bool();
 
     public:
         unsigned int unk00;               // empty traits/hash-policy bases of BSTScatterTableKernel

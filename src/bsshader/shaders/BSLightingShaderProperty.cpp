@@ -77,7 +77,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* BSLightingShaderProperty_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -85,13 +85,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -319,12 +319,12 @@ void BSLightingShaderProperty::LoadBinary(NiStream& stream)
 
 // @f4 0x1427cc4b0
 namespace ns_BSLightingShaderProperty_LinkObject {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -697,15 +697,15 @@ namespace ns_BSLightingShaderProperty_PostLinkObject {
 struct BSLightingShaderProperty;
 struct NiStream;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void BSShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) throw();
 
 void BSLightingShaderProperty_PostLinkObject(BSLightingShaderProperty* property, NiStream* stream) {
     const unsigned int kShaderPropertyContext = 0x1C;
-    const unsigned int previousContext = etMemContextS_2;
-    etMemContextS_2 = kShaderPropertyContext;
+    const unsigned int previousContext = etMemContextS;
+    etMemContextS = kShaderPropertyContext;
     BSShaderProperty_PostLinkObject(property, stream);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 }
 }   // namespace ns_BSLightingShaderProperty_PostLinkObject
 
@@ -757,7 +757,7 @@ extern int NiColor_BLACK_b;
 extern void* BSLightingShaderMaterialBase_pLightingDefault;
 Object2* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void* BSFixedString_ctor_void(void*);
+void* BSFixedString_ctor(void*);
 void BSShaderProperty_ctor(void*);
 void BSShaderProperty_SetFlag(void*, int, unsigned char);
 void BSShaderProperty_SetMaterial(void*, void*, int);
@@ -778,7 +778,7 @@ void* BSLightingShaderProperty_ctor(Object* apArg1)
     apArg1->m8c = 0x3f800000;
     apArg1->ma8 = 0;
     apArg1->mb0 = 0;
-    BSFixedString_ctor_void(&apArg1->mc0);
+    BSFixedString_ctor(&apArg1->mc0);
     apArg1->mc8 = 0x3f800000;
     apArg1->md0 = 0x3f800000;
     apArg1->md4 = 0x3f800000;
@@ -1624,7 +1624,7 @@ struct FlagsObject {
 
 extern "C" {
 extern FlagsObject* NiAlphaProperty_ms_spDefault;
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(void*, const void*, uint32_t, uint32_t);
+void BSCRC32_GenerateCRC(void*, const void*, uint32_t, uint32_t);
 }
 
 struct VirtualObject {
@@ -1723,7 +1723,7 @@ unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProp
     db.unk4c = effective->flags.unk00;
 
     uint32_t result;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&result, &db, 0x50, seed);
+    BSCRC32_GenerateCRC(&result, &db, 0x50, seed);
     return result;
 }
 }   // namespace ns_BSLightingShaderProperty_ComputeCRC32
@@ -1761,42 +1761,42 @@ uint64_t BSLightingShaderProperty_DoClearRenderPasses(uint64_t arg1)
 }   // namespace ns_BSLightingShaderProperty_DoClearRenderPasses
 
 // @f4 0x1427cfbd0
-namespace ns_lambda_f7a9a51f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSLightingShaderProperty_lambda_f7a9a51f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f7a9a51f_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderProperty_lambda_f7a9a51f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f7a9a51f_operator_call
+}   // namespace ns_BSLightingShaderProperty_lambda_f7a9a51f_operator_call
 
 // @f4 0x1427cfc60
-namespace ns_lambda_a8c97048_operator_call {
+namespace ns_BSLightingShaderProperty_lambda_a8c97048_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a8c97048_operator_call(void*, void** handle)
+bool BSLightingShaderProperty_lambda_a8c97048_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a8c97048_operator_call
+}   // namespace ns_BSLightingShaderProperty_lambda_a8c97048_operator_call
 
 // @f4 0x1427cfc80
-namespace ns_lambda_a8c97048_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_a8c97048_helper_func_cdecl(void* apArg)
+bool BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_a8c97048_helper_func_cdecl
+}   // namespace ns_BSLightingShaderProperty_lambda_a8c97048_helper_func_cdecl
 
 // @f4 0x1427cfcb0
 namespace ns_BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer {
@@ -1806,26 +1806,26 @@ struct Handle {
 };
 
 struct Object;
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(Handle* handle, Object* object, int kind, uint32_t value);
+void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-80 handle for the object and value.
 uint32_t BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&handle, object, 80, value);
+    BSCRC32_GenerateCRC(&handle, object, 80, value);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderProperty_ComputeCRC32_2_Databuffer
 
 // @f4 0x1427cfce0
 namespace ns_BSCRC32_CRC_BSLightingShaderProperty {
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
+void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
 
 // Returns the checksum of the 0x50-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSLightingShaderProperty(const void* object, uint32_t seed, void* unused)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&result, object, 0x50, seed);
+    BSCRC32_GenerateCRC(&result, object, 0x50, seed);
     return result;
 }
 }   // namespace ns_BSCRC32_CRC_BSLightingShaderProperty

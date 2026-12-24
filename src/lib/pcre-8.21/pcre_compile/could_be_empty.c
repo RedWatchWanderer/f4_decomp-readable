@@ -16,7 +16,6 @@
 #define MAX_NAME_SIZE 32
 #define MAX_NAME_COUNT 10000
 #define POSIX_MALLOC_THRESHOLD 10
-#define could_be_empty_branch could_be_empty_branch_2
 
 #ifdef HAVE_CONFIG_H
 #include "config.h"

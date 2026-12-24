@@ -107,7 +107,7 @@ extern "C" void* NiUnionBV_vftable;
 extern "C" void* NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;
 extern "C" void* NiBoundingVolume_vftable;
 extern "C" void NiUnionBV_RemoveAllBoundingVolumes(void* self);
-extern "C" void NiFree_void(void* self);
+extern "C" void NiFree_NiMemoryDefines(void* self);
 
 struct NiUnionBV {
     void* vtable;
@@ -121,7 +121,7 @@ extern "C" void NiUnionBV_dtor(NiUnionBV* self)
     NiUnionBV_RemoveAllBoundingVolumes(self);
     void* p = self->field10;
     self->vtable08 = &NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;
-    NiFree_void(p);
+    NiFree_NiMemoryDefines(p);
     self->vtable = &NiBoundingVolume_vftable;
 }
 }   // namespace ns_NiUnionBV_dtor
@@ -605,7 +605,7 @@ struct NiTArray_NiBoundingVolume {
 // vtable of NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*>> (src: RTTI)
 extern const void* const NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
 // NiTMallocInterface allocation
-void* NiMalloc_u_int64(size_t bytes);
+void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<NiBoundingVolume*, NiTMallocInterface<NiBoundingVolume*>>(maxSize, growBy)
 NiTArray_NiBoundingVolume* ConstructNiTArray_NiBoundingVolume(NiTArray_NiBoundingVolume* array, uint16_t maxSize, uint16_t growBy)
@@ -616,7 +616,7 @@ NiTArray_NiBoundingVolume* ConstructNiTArray_NiBoundingVolume(NiTArray_NiBoundin
     array->m_usSize = 0;
     array->m_usESize = 0;
     if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_u_int64(sizeof(void*) * maxSize);
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -641,7 +641,7 @@ struct NiTPrimitiveArray_NiBoundingVolume {
 extern const void* const NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
 extern const void* const NiTPrimitiveArray_NiBoundingVolume_vftable[];
 // NiTMallocInterface allocation
-void* NiMalloc_u_int64(size_t bytes);
+void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<NiBoundingVolume*>(maxSize, growBy) (base constructor inlined)
 NiTPrimitiveArray_NiBoundingVolume* ConstructNiTPrimitiveArray_NiBoundingVolume(NiTPrimitiveArray_NiBoundingVolume* array, uint16_t maxSize, uint16_t growBy)
@@ -652,7 +652,7 @@ NiTPrimitiveArray_NiBoundingVolume* ConstructNiTPrimitiveArray_NiBoundingVolume(
     array->m_usSize = 0;
     array->m_usESize = 0;
     if (maxSize) {
-        array->m_pBase = (void**)NiMalloc_u_int64(sizeof(void*) * maxSize);
+        array->m_pBase = (void**)NiMalloc_uint64(sizeof(void*) * maxSize);
     } else {
         array->m_pBase = nullptr;
     }
@@ -662,12 +662,12 @@ NiTPrimitiveArray_NiBoundingVolume* ConstructNiTPrimitiveArray_NiBoundingVolume(
 }   // namespace ns_NiTPrimitiveArray_NiBoundingVolume_ctor
 
 // @f4 0x141bf2dd0
-namespace ns_NiTArray_scalar_deleting_dtor_NiUnionBV {
+namespace ns_NiTArray_scalar_deleting_dtor_NiBoundingVolume {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
-void NiFree_void(void* ptr);
+void NiFree_NiMemoryDefines(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -679,15 +679,15 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* NiTArray_scalar_deleting_dtor_NiUnionBV(void** self, uint32_t flags) {
+void* NiTArray_scalar_deleting_dtor_NiBoundingVolume(void** self, uint32_t flags) {
     self[0] = NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;
-    NiFree_void(self[1]);
+    NiFree_NiMemoryDefines(self[1]);
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_NiTArray_scalar_deleting_dtor_NiUnionBV
+}   // namespace ns_NiTArray_scalar_deleting_dtor_NiBoundingVolume
 
 // @f4 0x141bf2e40
 namespace ns_NiTPrimitiveArray_NiBoundingVolume_scalar_deleting_dtor {
@@ -696,7 +696,7 @@ class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void NiFree_void(void* allocation) throw();
+void NiFree_NiMemoryDefines(void* allocation) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
@@ -709,7 +709,7 @@ class NiTArray
     T* elements;
 
 public:
-    virtual ~NiTArray() throw() { NiFree_void(elements); }
+    virtual ~NiTArray() throw() { NiFree_NiMemoryDefines(elements); }
     NiTArray* NiTPrimitiveArray_NiBoundingVolume_scalar_deleting_dtor(uint32_t flags);
 };
 
@@ -734,9 +734,9 @@ namespace ns_NiUnionBV_scalar_deleting_dtor {
 extern const unsigned char NiUnionBV_vftable[];
 extern const unsigned char NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable[];
 extern const unsigned char NiBoundingVolume_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);void NiFree_void(void*);
+extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);void NiFree_NiMemoryDefines(void*);
 struct HashView{const void* vptr;const void* secondary;void* table;void NiUnionBV_RemoveAllBoundingVolumes();HashView* NiUnionBV_scalar_deleting_dtor(unsigned);};
-HashView* HashView::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=table;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_void(data);vptr=NiBoundingVolume_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+HashView* HashView::NiUnionBV_scalar_deleting_dtor(unsigned flags){vptr=NiUnionBV_vftable;NiUnionBV_RemoveAllBoundingVolumes();void* data=table;secondary=NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_vftable;NiFree_NiMemoryDefines(data);vptr=NiBoundingVolume_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }   // namespace ns_NiUnionBV_scalar_deleting_dtor
 
 // @f4 0x141bf2f30
@@ -791,8 +791,8 @@ struct PointerArray
     uint16_t count;
 };
 
-void* NiMalloc_u_int64(size_t size);
-void NiFree_void(void* memory);
+void* NiMalloc_uint64(size_t size);
+void NiFree_NiMemoryDefines(void* memory);
 
 void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(PointerArray* array, uint16_t newSize)
 {
@@ -817,7 +817,7 @@ void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(Point
 
     if (newSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_u_int64(static_cast<size_t>(newSize) * 8));
+        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(newSize) * 8));
         for (uint16_t i = 0; i < array->size; ++i)
             array->data[i] = oldData[i];
         for (uint16_t j = array->size; j < array->capacity; ++j)
@@ -828,7 +828,7 @@ void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(Point
         array->data = 0;
     }
 
-    NiFree_void(oldData);
+    NiFree_NiMemoryDefines(oldData);
 }
 }   // namespace ns_NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize
 

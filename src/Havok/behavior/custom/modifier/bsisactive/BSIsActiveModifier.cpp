@@ -5,7 +5,7 @@
 #include "havok_base.h"
 
 // @f4 0x141f68ab0
-namespace ns_BSIsActiveModifier_ctor_void {
+namespace ns_BSIsActiveModifier_ctor {
 struct BSIsActiveModifier;
 
 struct BSIsActiveModifier
@@ -34,7 +34,7 @@ BSIsActiveModifier::BSIsActiveModifier()
     this->m60 = 0x0; this->m60_hi = 0x0;
     (&this->m30)[0] |= 2;
 }
-}   // namespace ns_BSIsActiveModifier_ctor_void
+}   // namespace ns_BSIsActiveModifier_ctor
 
 // @f4 0x141f68b00
 namespace ns_BSIsActiveModifier_ctor_hkFinishLoadedObjectFlag {
@@ -153,7 +153,7 @@ void BSIsActiveModifier_deactivate(BSIsActiveModifier* object)
 namespace ns_BSIsActiveModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSIsActiveModifier_ctor_BSIsActiveModifier(void* mem, void* arg);
+extern "C" void* BSIsActiveModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -170,7 +170,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x68);
-    return mem ? BSIsActiveModifier_ctor_BSIsActiveModifier(mem, arg) : 0;
+    return mem ? BSIsActiveModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSIsActiveModifier_cloneNode
 
@@ -185,7 +185,7 @@ bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
 }   // namespace ns_BSIsActiveModifier_isValid
 
 // @f4 0x141f68c60
-namespace ns_BSIsActiveModifier_ctor_BSIsActiveModifier {
+namespace ns_BSIsActiveModifier_ctor_2 {
 struct Object;
 struct Arg1;
 
@@ -228,11 +228,11 @@ struct Arg1
 
 extern void* hkbModifier_vftable[];
 extern void* BSIsActiveModifier_vftable[];
-void hkbNode_ctor_hkbNode();
+void hkbNode_ctor();
 
-Object* BSIsActiveModifier_ctor_BSIsActiveModifier(Object* apThis, Arg1* apArg1)
+Object* BSIsActiveModifier_ctor(Object* apThis, Arg1* apArg1)
 {
-	hkbNode_ctor_hkbNode();
+	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
 	apThis->u50 = (unsigned char)apArg1->u50;
 	apThis->pVtable = BSIsActiveModifier_vftable;
@@ -250,7 +250,7 @@ Object* BSIsActiveModifier_ctor_BSIsActiveModifier(Object* apThis, Arg1* apArg1)
 	apThis->u61 = (unsigned char)v0;
 	return apThis;
 }
-}   // namespace ns_BSIsActiveModifier_ctor_BSIsActiveModifier
+}   // namespace ns_BSIsActiveModifier_ctor_2
 
 // @f4 0x141f68d00
 namespace ns_BSIsActiveModifier_operator_new {

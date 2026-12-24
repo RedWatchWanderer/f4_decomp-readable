@@ -1,504 +1,393 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include "Setting.h"
-#include "BSTSmallArrayHeapAllocator_48.h"
 #include "MemoryManager.h"
-#include "NiPointer.h"
-#include "NiRefObject.h"
+#include "Setting.h"
 #include <intrin.h>
-#include <stddef.h>
+#include "BSTArray.h"
 
-// @f4 0x1400fc380
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TES_SaveGame {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1400f4cc0
+namespace ns_TES_dtor {
+// TES::~TES: shuts down the world state (cells, sky, water, loaded areas) and frees the members.
 
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+extern __declspec(thread) uint32_t etMemContextS;
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
+void BSTArrayBase_dtor(void* base);
+void BSTArrayHeapAllocator_dtor(void* allocator);
+
+static inline void HeapFree(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+}
+
+namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
+struct PositionPlayerEvent;
+
+template <class Event> class BSTEventSource;
+template <class Event>
+class BSTEventSink {
 public:
-    ~BSTArray() {
+    virtual ~BSTEventSink() {}
+    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
+};
+
+// Reference count at +0x30, deleting destructor in slot 0.
+struct SharedObject_TES_dtor {
+    virtual void DeleteSelf(uint32_t flags);
+    void* unk08[5];
+    uint32_t refCount;
+    void DecRef()
+    {
+        if (_InterlockedDecrement((long*)&refCount) == 0)
+            DeleteSelf(1);
+    }
+};
+
+struct SharedPtr_TES_dtor {
+    SharedObject_TES_dtor* ptr;
+    ~SharedPtr_TES_dtor()
+    {
+        SharedObject_TES_dtor* p = ptr;
+        if (p)
+            p->DecRef();
+    }
+    void Reset()
+    {
+        SharedObject_TES_dtor* p = ptr;
+        if (p) {
+            ptr = 0;
+            p->DecRef();
+        }
+    }
+};
+
+struct NiRefObject {
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    uint32_t DecRefCount()
+    {
+        uint32_t count = _InterlockedDecrement((long*)&refCount);
+        if (count == 0)
+            DeleteThis();
+        return count;
+    }
+    uint32_t refCount;
+};
+
+struct NiPtr_TES_dtor {
+    NiRefObject* ptr;
+    NiPtr_TES_dtor() : ptr(0) {}
+    NiPtr_TES_dtor& operator=(const NiPtr_TES_dtor& other)
+    {
+        if (ptr != other.ptr) {
+            NiRefObject* old = ptr;
+            ptr = other.ptr;
+            if (old)
+                old->DecRefCount();
+        }
+        return *this;
+    }
+    ~NiPtr_TES_dtor()
+    {
+        NiRefObject* p = ptr;
+        if (p)
+            p->DecRefCount();
+    }
+    void Reset()
+    {
+        NiRefObject* p = ptr;
+        if (p) {
+            ptr = 0;
+            p->DecRefCount();
+        }
+    }
+};
+
+struct List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor {
+    ~List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor();
+    NiPtr_TES_dtor item;
+    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* next;
+};
+
+static inline void FreeNode(List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor*& node)
+{
+    if (node) {
+        node->~List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor();
+        HeapFree(node);
+    }
+}
+
+struct Array_TES_dtor : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear()
+    {
         if (data) {
             Deallocate();
             size = 0;
         }
     }
-
-    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
+    ~Array_TES_dtor()
+    {
+        Clear();
+        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
+    }
 };
 
-extern SettingT<INIPrefSettingCollection> uGridsToLoad;
+struct Owned_TES_dtor {
+    virtual void DeleteSelf(uint32_t flags);
+    virtual void Detach();
+};
 
-class TESForm {
+struct Renderer_pPlayer_2 {
+    struct VTable {
+        void* unk[0x88];
+        void (*SetState)(Renderer_pPlayer_2* self, int a, bool b);
+    }* vtbl;
+};
+
+struct Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler {
+    uint8_t unk0000[0x100d];
+    bool resetPending;
+};
+
+class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
-    char unknown00[0x14];
-    uint32_t formID;
+    virtual ~TES();
+    virtual int ProcessEvent(const BSResource::Archive2::StreamOpenedEvent& event, BSTEventSource<BSResource::Archive2::StreamOpenedEvent>* source);
+    virtual int ProcessEvent(const PositionPlayerEvent& event, BSTEventSource<PositionPlayerEvent>* source);
+
+    void* pGridDistantA;                    // 010
+    Owned_TES_dtor* pGridCellA;        // 018
+    void* pObjRoot;                         // 020
+    void* pLODLandRoot;                     // 028
+    void* pObjLODWaterRoot;                 // 030
+    void* pObjLight;                        // 038
+    void* pObjFog;                          // 040
+    int32_t iCurrentGridX;                  // 048
+    int32_t iCurrentGridY;                  // 04C
+    int32_t iCurrentQueuedX;                // 050
+    int32_t iCurrentQueuedY;                // 054
+    void* pInteriorCell;                    // 058
+    void** pInteriorBuffer;                 // 060
+    void** pExteriorBuffer;                 // 068
+    uint32_t iTempInteriorBufferSize;       // 070
+    uint32_t iTempExteriorBufferSize;       // 074
+    int32_t iSaveGridX;                     // 078
+    int32_t iSaveGridY;                     // 07C
+    void* pfnTACCallbackFunc;               // 080
+    void* pTACCallbackData;                 // 088
+    void* pTACRegionFilter;                 // 090
+    void* pSky;                             // 098
+    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor listActiveImageSpaceModifiers;   // 0A0
+    uint32_t iTotalToLoad;                  // 0B0
+    uint32_t iLoaded;                       // 0B4
+    uint64_t CellCaptureStartTime;          // 0B8
+    bool bDisablePercentageUpdate;          // 0C0
+    bool bShowLANDborders;                  // 0C1
+    bool bFadeWhenLoading;                  // 0C2
+    bool bForceUpdateMultiBoundExterior;    // 0C3
+    bool bCollisionBoxes;                   // 0C4
+    bool bRunningCellTests;                 // 0C5
+    bool bRunningCellTests2;                // 0C6
+    bool bRunningGraphicsTests;             // 0C7
+    bool bRunningCellListGraphicsTests;     // 0C8
+    bool bRunningSubmergedObjectTest;       // 0C9
+    bool bAllowUnusedPurge;                 // 0CA
+    float fCell_delta_x;                    // 0CC
+    float fCell_delta_y;                    // 0D0
+    void* pWorldSpace;                      // 0D8
+    Array_TES_dtor DeadCount;          // 0E0
+    SharedPtr_TES_dtor spPreloadedAddonNodes;      // 0F8
+    NiPtr_TES_dtor BloodDecalPreload1;             // 100
+    SharedPtr_TES_dtor spPreloadedForms;           // 108
+    SharedPtr_TES_dtor spPreloadedDefaultModels;   // 110
+    void* pParticleCacheHead;               // 118
+    uint32_t iPlaceableWaterCount;          // 120
+    void* pNavMeshInfoMap;                  // 128
+    NiPtr_TES_dtor spLoadedAreaBound;  // 130
 };
 
-class TESObjectCELL : public TESForm {
-public:
-    char unknown18[0x2c];
-    uint8_t cellState;
+extern Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern void* BSRangeNode_pVisibilityChangedCB;
+extern Renderer_pPlayer_2* pPlayer_2;
+extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern uint32_t iInteriorBufferSize_uValue_str;
+extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTreeManager;
+extern void* BSShaderManager_St[5];
+extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
+extern Owned_TES_dtor* pIOManager_2;
+extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern Array_TES_dtor* BGSDefaultObject_pAllObjectsA;
+
+void ResetParticleUpdates();
+void ExteriorCellLoader_Release();
+void ProcessLists_UnloadAllActorPermanentMagic(void* a);
+void BGSWaterCollisionManager_SetAllEnabled(void* a);
+void TESWorldSpace_ClearPortalGraph(void* a);
+void GridCellArray_EnableQueuedCellAttachDetach(Owned_TES_dtor* a, bool b);
+void TESObjectLAND_ClearLandShaderBuffers();
+void TES_FreeExteriorBuffer(TES* tes, void* a, void* b);
+bool TES_IsInteriorBuffered(TES* tes, void* cell);
+void TESDataHandler_UnloadCell_TESObjectCELL(Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* m, void* cell);
+bool TESObjectCELL_IsRefListLocked(void* cell);
+void BSFaceGenManager_ClearModelCache(void* a);
+void BSTreeManager_RemoveAllTrees(void* a);
+void TES_CleanupTemporaryParticleCache(TES* tes);
+void ShadowSceneNode_RemoveAllLights(void* a);
+void ShadowSceneNode_ProcessQueuedLights(void* a, void* b);
+void TESWaterSystem_DisableWaterSystem(void* a, bool b, bool c);
+void DeferredDeleter_EnableDeferredDeleter(void* a);
+void DeferredDeleter_DeleteAll();
+void NiObjectGarbage_ClearAll(void* a);
+void TESDataHandler_ClearData(Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* m);
+void TESWaterSystem_dtor(void* a);
+void BGSAutoWater_dtor(void* a);
+void IOManager_Pause(void* a);
+void ModelLoader_dtor(void* a);
+void BGSSaveLoadGame_Destroy();
+void BGSSaveLoadManager_Destroy();
+void TESObjectCELL_KillSDM();
+void TESQuest_KillSDM();
+void TESDataHandler_dtor(Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler* m);
+void TESNPC_ClearThreadLocalStorage();
+void BSResource_UnregisterArchiveStreamOpenedEventSink(BSTEventSink<BSResource::Archive2::StreamOpenedEvent>* sink);
+
+// Switches the thread's memory context and remembers the previous one.
+struct ContextSave_TES_dtor {
+    uint32_t old;
+    explicit ContextSave_TES_dtor(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
 };
 
-class TESWorldSpace {
-public:
-    TESObjectCELL* GetSkyCell();
-};
 
-struct GridCell {
-    TESObjectCELL* cell;
-};
-
-class GridCellArray {
-public:
-    GridCell* Get(uint32_t x, uint32_t y) const;
-
-    char unknown00[0x10];
-    uint32_t dimension;
-};
-
-class TESDataHandler {
-public:
-    bool IsFormIDCreated(uint32_t formID);
-};
-
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-
-class BGSSaveGameBuffer {
-public:
-    void SaveVariableSizedValue(uint32_t value);
-    void SaveFormID(const TESForm* form, uint32_t flags);
-    void SaveFormID(uint32_t formID, uint32_t flags);
-
-    void SaveDataEndian(const void* data, uint32_t size, uint32_t count, uint32_t flags);
-
-    template <class T>
-    void SaveData(const T* data, uint32_t count, uint32_t flags) {
-        if (count == 1) {
-            T value = *data;
-            uint32_t newPosition = position + sizeof(T);
-            if (newPosition > capacity) {
-                ExpandBuffer(newPosition);
-            }
-            *reinterpret_cast<T*>(buffer + position) = value;
-            position = newPosition;
-        } else {
-            SaveDataEndian(data, sizeof(T), count, flags);
+// src: PC_PDB_2019 0x1400f4cc0
+TES::~TES()
+{
+    uint32_t i;
+    {
+    ContextSave_TES_dtor outer(0x56);
+    ResetParticleUpdates();
+    BSRangeNode_pVisibilityChangedCB = 0;
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->resetPending = true;
+    {
+        ContextSave_TES_dtor saved(0xe);
+        ExteriorCellLoader_Release();
+        saved.Restore();
+    }
+    pPlayer_2->vtbl->SetState(pPlayer_2, 0, true);
+    pObjFog = 0;
+    pObjLight = 0;
+    pSky = 0;
+    ProcessLists_UnloadAllActorPermanentMagic(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    BGSWaterCollisionManager_SetAllEnabled(0);
+    if (pWorldSpace)
+        TESWorldSpace_ClearPortalGraph(pWorldSpace);
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
+        Owned_TES_dtor* cells = pGridCellA;
+        GridCellArray_EnableQueuedCellAttachDetach(cells, false);
+        pGridCellA->Detach();
+        TESObjectLAND_ClearLandShaderBuffers();
+        GridCellArray_EnableQueuedCellAttachDetach(cells, true);
+    }
+    TES_FreeExteriorBuffer(this, 0, 0);
+    void* cell = pInteriorCell;
+    if (cell && !TES_IsInteriorBuffered(this, cell))
+        TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, cell);
+    for (i = 0; i < iInteriorBufferSize_uValue_str; ++i) {
+        if (pInteriorBuffer[i] && !TESObjectCELL_IsRefListLocked(pInteriorBuffer[i])) {
+            TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pInteriorBuffer[i]);
+            pInteriorBuffer[i] = 0;
         }
     }
-
-protected:
-    void ExpandBuffer(uint32_t size);
-
-    uint64_t unknown00;
-    char* buffer;
-    uint32_t capacity;
-    uint32_t position;
-};
-
-struct TESInteriorState {
-    char unknown00[0x58];
-    TESObjectCELL* interiorCell;
-};
-
-extern TESInteriorState* tes_2;
-
-class TESObjectREFR;
-
-namespace {
-// Collects the references of the loaded cells for the save.
-struct GatherQueuedRefFunctor {
-    BSTArray<TESObjectREFR*> refs;  // src: reasoned
-};
-}
-
-namespace BSContainer {
-enum ForEachResult {
-    Stop = 0,      // src: reasoned
-    Continue = 1,  // src: reasoned
-};
-}
-
-struct BSTTupleActorCount {
-    TESForm* first;
-    uint16_t second;
-};
-
-class TES {
-public:
-    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
-
-    char unknown00[0x18];
-    GridCellArray* pGridCellA;
-    char unknown20[0xb8];
-    TESWorldSpace* pWorldSpace;
-    BSTArray<BSTTupleActorCount> DeadCount;
-};
-
-BSContainer::ForEachResult TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(TESObjectCELL* cell, const GatherQueuedRefFunctor& functor);
-
-// src: PC_PDB_2019 0x1400fc380
-void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
-{
-    const BSTArray<BSTTupleActorCount>* deadCount = &DeadCount;
-    uint32_t deadCountSize = deadCount ? DeadCount.size : 0;
-    apSaveGameBuffer->SaveVariableSizedValue(deadCountSize);
-    for (uint32_t i = 0; i < deadCountSize; ++i) {
-        const BSTTupleActorCount& entry = (*deadCount)[i];
-        apSaveGameBuffer->SaveFormID(entry.first, 0);
-        apSaveGameBuffer->SaveData(&entry.second, 1, 0);
+    pInteriorCell = 0;
+    bFadeWhenLoading = true;
+    {
+        ContextSave_TES_dtor saved(0x57);
+        DeadCount.Clear();
+        saved.Restore();
     }
-    uint32_t igridSize = uGridsToLoad.uValue.u;
-    apSaveGameBuffer->SaveData(&igridSize, 1, 0);
-    for (uint32_t x = 0; x < igridSize; ++x) {
-        for (uint32_t y = 0; y < igridSize; ++y) {
-            GridCellArray* grid = pGridCellA;
-            TESObjectCELL* cell = grid->Get(x, y)->cell;
-            apSaveGameBuffer->SaveFormID((cell && BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(cell->formID)) ? cell->formID : 0, 0);
+    BSFaceGenManager_ClearModelCache(BSTSingletonSDMBase_pinstanceS_BSFaceGenManager);
+    BSTreeManager_RemoveAllTrees(BSTSingletonSDMBase_pinstanceS_BSTreeManager);
+    TES_CleanupTemporaryParticleCache(this);
+    spPreloadedDefaultModels.Reset();
+    BloodDecalPreload1.Reset();
+    spPreloadedAddonNodes.Reset();
+    spPreloadedForms.Reset();
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->resetPending = true;
+    void** entry = BSShaderManager_St;
+    for (size_t n = 5; n; --n) {
+        if (*entry) {
+            ShadowSceneNode_RemoveAllLights(*entry);
+            ShadowSceneNode_ProcessQueuedLights(*entry, 0);
         }
+        ++entry;
     }
-    GatherQueuedRefFunctor functor;
-    if (tes_2->interiorCell) {
-        TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(tes_2->interiorCell, functor);
-    } else {
-        GridCellArray* grid = pGridCellA;
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (uint32_t x = 0; x < grid->dimension && result == BSContainer::Continue; ++x) {
-            for (uint32_t y = 0; y < grid->dimension && result == BSContainer::Continue; ++y) {
-                TESObjectCELL* cell = grid->Get(x, y)->cell;
-                if (cell && cell->cellState == 8) {
-                    result = TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(cell, functor);
-                }
-            }
+    TESWaterSystem_DisableWaterSystem(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, true, true);
+    DeferredDeleter_EnableDeferredDeleter(0);
+    DeferredDeleter_DeleteAll();
+    NiObjectGarbage_ClearAll(0);
+    TESDataHandler_ClearData(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
+    {
+        ContextSave_TES_dtor saved(0x22);
+        if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem) {
+            TESWaterSystem_dtor(BSTSingletonSDMBase_pinstanceS_TESWaterSystem);
+            BSTSingletonSDMBase_pinstanceS_TESWaterSystem = 0;
         }
-        if (result == BSContainer::Continue && pWorldSpace) {
-            TESObjectCELL* skyCell = pWorldSpace->GetSkyCell();
-            if (skyCell && skyCell->cellState == 8) {
-                TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(skyCell, functor);
-            }
+        if (BSTSingletonSDMBase_pinstanceS_BGSAutoWater) {
+            BGSAutoWater_dtor(BSTSingletonSDMBase_pinstanceS_BGSAutoWater);
+            BSTSingletonSDMBase_pinstanceS_BGSAutoWater = 0;
         }
+        saved.Restore();
     }
-    uint32_t refCount = functor.refs.size;
-    apSaveGameBuffer->SaveVariableSizedValue(refCount);
-    for (uint32_t i = 0; i < refCount; ++i) {
-        apSaveGameBuffer->SaveFormID(reinterpret_cast<TESForm*>(functor.refs[i]), 0);
-    }
-}
-}   // namespace ns_TES_SaveGame
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1400fd390
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TES_PreloadDefaultModels {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-enum IO_TASK_PRIORITY {};
-enum MEM_CONTEXT {};
-
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context
-
-// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+    IOManager_Pause(pIOManager_2);
     {
-        etMemContextS_2 = eContext;
-    }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
-
-    MEM_CONTEXT eOldContext;
-};
-
-class QueuedChildren;
-
-class IOTask
-{
-public:
-    virtual ~IOTask();
-
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
-
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount()
-    {
-        long iCount = _InterlockedDecrement(&iRefCount);
-        if (iCount == 0)
-            delete this;
-    }
-
-    uint64_t iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    uint64_t uiParentAndBlack;
-    long iRefCount;
-    unsigned int eState;
-    bool bPausable;
-};
-
-class QueuedFile : public IOTask
-{
-public:
-    QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable);
-    void QueueMe();
-
-    MEM_CONTEXT eContext;
-    NiPointer<QueuedFile> spParent;
-    QueuedChildren* pChildren;
-    volatile unsigned int uiState;
-};
-
-namespace BSResource
-{
-    enum ErrorCode {};
-
-    class IEntryDB
-    {
-    public:
-        class PostFlushNotify
-        {
-        public:
-            virtual ~PostFlushNotify();
-            unsigned int uiUnknown08;      // meaning unknown
-            PostFlushNotify* pUnknown10;   // meaning unknown
-        };
-    };
-
-    template <class Traits>
-    class EntryDB;
-}
-
-class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify
-{
-public:
-    BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable);
-
-    unsigned int uiUnknown78;   // meaning unknown
-    unsigned int uiUnknown7C;   // meaning unknown
-    bool bUnknown80;            // meaning unknown
-};
-
-template <class DB, int N>
-class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
-{
-public:
-
-        struct SmallAlloc : public BSTSmallArrayHeapAllocator<48>
-    {
-        SmallAlloc() { *reinterpret_cast<unsigned int*>(ExtendedBuffer) = 0x80000000; }
-    };
-    struct SmallArray : public SmallAlloc, public BSTArrayBase {};
-    BSQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable)
-        : BSQueuedResourceCollectionBase(aePriority, apParent, abPausable)
-    {
-    }
-    virtual ~BSQueuedResourceCollection();
-    SmallArray kArray;
-};
-
-namespace BSModelDB
-{
-    struct DBTraits
-    {
-        struct ArgsType
-        {
-            ArgsType() : lodMult(0), loadGroup(0)
-            {
-                useLOD = true;
-                loadCollision = false;
-                loadAnimation = true;
-                allowInstancing = true;
-                useMaterialSwaps = false;
-                keepModelHandle = true;
-            }
-
-            unsigned int lodMult;
-            unsigned int loadGroup;
-            unsigned char useLOD : 1;
-            unsigned char loadCollision : 1;
-            unsigned char loadAnimation : 1;
-            unsigned char allowInstancing : 1;
-            unsigned char useMaterialSwaps : 1;
-            unsigned char keepModelHandle : 1;
-        };
-    };
-
-    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
-    {
-    public:
-        QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable)
-            : BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>(aePriority, apParent, abPausable)
-        {
+        ContextSave_TES_dtor saved(0xe);
+        if (BSTSingletonSDMBase_pinstanceS_ModelLoader) {
+            ModelLoader_dtor(BSTSingletonSDMBase_pinstanceS_ModelLoader);
+            BSTSingletonSDMBase_pinstanceS_ModelLoader = 0;
         }
-        BSResource::ErrorCode AddRequest(const char* apName, const DBTraits::ArgsType& arArgs);
-    };
-}
-
-namespace TESModelDB
-{
-    class TESQueuedHandles : public BSModelDB::QueuedHandles
-    {
-    public:
-        TESQueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable)
-            : BSModelDB::QueuedHandles(aePriority, apParent, abPausable), iUnknownC8(~0u)
-        {
-        }
-        virtual ~TESQueuedHandles();
-
-        unsigned int iUnknownC8;   // meaning unknown
-    };
-}
-
-template <class T>
-class BSAutoQueuedResourceCollection
-{
-public:
-    BSAutoQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
-        : ePriority(aePriority), pParent(apParent), bPausable(true)
-    {
+        if (pIOManager_2)
+            pIOManager_2->DeleteSelf(1);
+        pIOManager_2 = 0;
+        saved.Restore();
     }
-    T* operator->()
-    {
-        if (!spHandles)
-            spHandles = new T(ePriority, pParent, bPausable);
-        return spHandles;
+    if (pGridCellA)
+        pGridCellA->DeleteSelf(1);
+    BGSSaveLoadGame_Destroy();
+    BGSSaveLoadManager_Destroy();
+    spLoadedAreaBound.Reset();
+    Array_TES_dtor* worldArray = BGSDefaultObject_pAllObjectsA;
+    if (worldArray) {
+        worldArray->~Array_TES_dtor();
+        HeapFree(worldArray);
+        BGSDefaultObject_pAllObjectsA = 0;
     }
-    ~BSAutoQueuedResourceCollection()
-    {
-        if (spHandles)
-            spHandles->QueueMe();
+    TESObjectCELL_KillSDM();
+    TESQuest_KillSDM();
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
+        TESDataHandler_dtor(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler = 0;
     }
-    IO_TASK_PRIORITY ePriority;
-    NiPointer<T> spHandles;
-    QueuedFile* pParent;
-    bool bPausable;
-};
-
-class NiTexture : public NiRefObject
-{
-public:
-    virtual ~NiTexture();
-};
-
-namespace BSTextureDB
-{
-    BSResource::ErrorCode Demand(const char* apName, NiPointer<NiTexture>& arspTexture, bool abUnknown1, bool abUnknown2,
-                                 unsigned int auiUnknown, bool abUnknown3, bool abUnknown4, bool abUnknown5);
-}
-
-int FormatTextBuffer(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
-
-extern const char* sBloodParticleDefault_uValue_str;   // a default model path
-extern const char* sSplashParticles_uValue_str;   // a default model path
-extern const char* sBloodTextureDefault_uValue_str;   // the blood decal texture path
-extern const char* pnamesA_TES[2];   // pnamesA: the default model paths, filled on first use
-extern unsigned int S33_TES;     // pnamesA's first-use guard
-
-class GridDistantArray;
-class GridCellArray;
-class NiNode;
-class NiDirectionalLight;
-class NiFogProperty;
-class TESObjectCELL;
-class TESRegion;
-class Sky;
-class TESWorldSpace;
-
-class TES
-{
-public:
-    void PreloadDefaultModels();
-
-    void* pSinkVtables[2];   // the two event sink bases
-    GridDistantArray* pGridDistantA;
-    GridCellArray* pGridCellA;
-    NiNode* pObjRoot;
-    NiNode* pLODLandRoot;
-    NiNode* pObjLODWaterRoot;
-    NiDirectionalLight* pObjLight;
-    NiFogProperty* pObjFog;
-    int iCurrentGridX;
-    int iCurrentGridY;
-    int iCurrentQueuedX;
-    int iCurrentQueuedY;
-    TESObjectCELL* pInteriorCell;
-    TESObjectCELL** pInteriorBuffer;
-    TESObjectCELL** pExteriorBuffer;
-    unsigned int iTempInteriorBufferSize;
-    unsigned int iTempExteriorBufferSize;
-    int iSaveGridX;
-    int iSaveGridY;
-    void* pfnTACCallbackFunc;
-    void* pTACCallbackData;
-    TESRegion* pTACRegionFilter;
-    Sky* pSky;
-    void* listActiveImageSpaceModifiers[2];   // BSSimpleList<NiPointer<ImageSpaceModifierInstance> >
-    unsigned int iTotalToLoad;
-    unsigned int iLoaded;
-    unsigned __int64 CellCaptureStartTime;
-    bool bDisablePercentageUpdate;
-    bool bShowLANDborders;
-    bool bFadeWhenLoading;
-    bool bForceUpdateMultiBoundExterior;
-    bool bCollisionBoxes;
-    bool bRunningCellTests;
-    bool bRunningCellTests2;
-    bool bRunningGraphicsTests;
-    bool bRunningCellListGraphicsTests;
-    bool bRunningSubmergedObjectTest;
-    bool bAllowUnusedPurge;
-    float fCell_delta_x;
-    float fCell_delta_y;
-    TESWorldSpace* pWorldSpace;
-    void* DeadCount[3];   // BSTArray<BSTTuple<TESActorBase*, unsigned short>, BSTArrayHeapAllocator>
-    NiPointer<QueuedFile> spPreloadedAddonNodes;
-    NiPointer<NiTexture> BloodDecalPreload1;
-    NiPointer<QueuedFile> spPreloadedForms;
-    NiPointer<QueuedFile> spPreloadedDefaultModels;
-};
-
-// src: PC_PDB_2019 0x1400fd390
-static_assert(sizeof(QueuedFile)==0x60 && sizeof(TESModelDB::TESQueuedHandles)==0xd0,"allocation sizes");
-static_assert(offsetof(TES, spPreloadedDefaultModels) == 0x110, "spPreloadedDefaultModels");
-static_assert(offsetof(TES, BloodDecalPreload1) == 0x100, "BloodDecalPreload1");
-static_assert(offsetof(IOTask, iRefCount) == 0x30, "iRefCount");
-
-static_assert(offsetof(TESModelDB::TESQueuedHandles, iUnknownC8) == 0xc8, "iUnknownC8");
-void TES::PreloadDefaultModels()
-{
-    if (!spPreloadedDefaultModels)
-    {
-        AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(92), false, 0, 0);
-        if (!(S33_TES & 1))
-        {
-            S33_TES |= 1;
-            pnamesA_TES[0] = sBloodParticleDefault_uValue_str;
-            pnamesA_TES[1] = sSplashParticles_uValue_str;
-        }
-        spPreloadedDefaultModels = new QueuedFile(static_cast<IO_TASK_PRIORITY>(5), 0, true);
-        BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(static_cast<IO_TASK_PRIORITY>(5),
-                                                                            spPreloadedDefaultModels);
-        for (unsigned int i = 0; i < 2; ++i)
-        {
-            BSModelDB::DBTraits::ArgsType args;
-            queued->AddRequest(pnamesA_TES[i], args);
-        }
-
-        if (*sBloodTextureDefault_uValue_str)
-        {
-            char texname[260];
-            FormatTextBuffer(texname, 260, "%s\\%s\\%s", "Data", "Textures", sBloodTextureDefault_uValue_str);
-            BloodDecalPreload1 = 0;
-            NiPointer<NiTexture> spTexture;
-            if (!BSTextureDB::Demand(texname, spTexture, true, false, 0, false, false, true))
-                BloodDecalPreload1 = static_cast<NiTexture*>(spTexture);
-        }
+    HeapFree(pInteriorBuffer);
+    HeapFree(pExteriorBuffer);
+    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* head = &listActiveImageSpaceModifiers;
+    while (head->next) {
+        List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* next = head->next->next;
+        head->next->next = 0;
+        List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* node = head->next;
+        FreeNode(node);
+        head->next = next;
+    }
+    head->item.Reset();
+    TESNPC_ClearThreadLocalStorage();
+    BSResource_UnregisterArchiveStreamOpenedEventSink(this);
+    outer.Restore();
     }
 }
-}   // namespace ns_TES_PreloadDefaultModels
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_TES_dtor

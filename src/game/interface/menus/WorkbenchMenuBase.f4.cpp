@@ -1,433 +1,14 @@
 // Functions of game/interface/menus/WorkbenchMenuBase in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
 #include "BSScrapArray.h"
 #include "TESForm.h"
+#include "BSHandleRefObject.h"
 #include "Setting.h"
-
-// @f4 0x140bea0e0
-namespace ns_WorkbenchMenuBase_ctor {
-namespace Scaleform {
-// A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
-template <class T>
-class Ptr {
-public:
-    T* pObject;
-};
-namespace GFx {
-// A Scaleform movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // How a movie fills its view.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-    enum ScaleModeType {
-        kNoScale = 0,
-        kShowAll = 1,
-        kExactFit = 2,
-        kNoBorder = 3,
-    };
-};
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    void* pObjectInterface;
-    uint32_t Type;
-    void* pData;
-    uint64_t DataAux;
-};
-}  // namespace GFx
-}  // namespace Scaleform
-
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound names)
-    const char* QString() const;
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
-};
-
-// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum HUDColorTypes {
-    kNoColorMultiplier = 0,
-    kMenuNoColorBackground = 1,
-    kGameplayHUDColor = 2,
-    kHUDColor3 = 3,
-};
-// The colours of a shaded background.  src: PC_PDB_2019 (enum name); values src: reasoned
-enum BackgroundColorTypes {
-    kBackgroundColor_Normal = 0,
-    kBackgroundColor_HUD = 1,
-};
-// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class NiColor {
-public:
-    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
-    float r;
-    float g;
-    float b;
-};
-
-// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
-class BSGFxShaderFXTarget {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
-    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
-    void EnableShadedBackground(const NiColor& color, float alpha);
-};
-
-// A movie object the game holds.  src: PC_PDB_2019 (class name)
-class BSGFxObject {
-public:
-    // Makes a T from the arguments and gives it to the pointer.  src: PC_PDB_2019 (bound names)
-    template <class T, class A>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument);
-    template <class T, class A, class B>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument1, B& argument2);
-    // Makes a T, held through its base.  src: PC_PDB_2019 (bound name)
-    template <class T, class Base, class A>
-    static void make_unique_ptr(std::unique_ptr<Base>& pointer, A& argument);
-};
-
-// A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)
-template <class T>
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void push_back(T item)
-    {
-        uint32_t currentCapacity = capacity;
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-        uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
-    }
-    // Adds an item when there is room.  src: reasoned
-    uint32_t Add(T item)
-    {
-        uint32_t currentCapacity = capacity;
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-        uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
-        }
-        return index;
-    }
-};
-
-// A rectangle.  src: PC_PDB_2019 (struct name); layout src: modding community (CommonLibF4)
-template <class T>
-struct NiRect {
-    T left;
-    T right;
-    T top;
-    T bottom;
-};
-
-class UIMessage;
-class IMenu;
-class HUDModeType;
-
-// Loads the menus' movies.  src: PC_PDB_2019 (class name)
-class BSScaleformManager {
-public:
-    // src: PC_PDB_2019 (bound name)
-    bool LoadMovie(IMenu& menu, Scaleform::Ptr<Scaleform::GFx::Movie>& movie, const char* name, const char* rootPath,
-        Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
-};
-// The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
-
-// What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
-enum UI_MESSAGE_TYPE {
-    kMessage_Update = 0,
-    kMessage_Show = 1,
-    kMessage_Reshow = 2,
-    kMessage_Hide = 3,
-};
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
-// The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-
-// The alpha of the shaded objects.  src: reasoned
-extern float real_3f800000;
-
-// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
-class SWFToCodeFunctionHandler {
-public:
-    virtual ~SWFToCodeFunctionHandler();
-    uint8_t pad08[8];
-};
-// An object that takes input events.  src: PC_PDB_2019 (class name)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser();
-    bool inputEventHandlingEnabled;
-};
-// A menu.  src: PC_PDB_2019 (class name, bases and field names)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetMenuCanBeVisible(bool canBeVisible);
-
-    Scaleform::GFx::Value MenuObj;                         // +20
-    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;        // +40
-    BSFixedString CustomRendererName;                      // +48
-    BSFixedString MenuName;                                // +50
-    unsigned int uiMenuFlags;                              // +58
-    uint8_t pad5C[8];
-    unsigned char ucDepthPriority;                         // +64
-    uint8_t pad65[3];
-    unsigned int eInputContext;                            // +68
-    uint8_t pad6C[4];
-};
-// A menu with shader-effect objects and a button bar.  src: PC_PDB_2019 (class name)
-class GameMenuBase : public IMenu {
-protected:
-    // src: PC_PDB_2019 (bound names)
-    GameMenuBase();
-    void SetUpButtonBar(BSGFxShaderFXTarget& buttonBar, const char* name, HUDColorTypes colorType);
-    void SetMenuHUDMode(const HUDModeType& mode);
-
-public:
-    // src: PC_PDB_2019 (bound name)
-    void SetViewportRect(const NiRect<float>& rect);
-
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;    // +70
-    std::unique_ptr<BSGFxShaderFXTarget> filterHolder;     // +88  src: modding community (CommonLibF4)
-    uint8_t pad90[0x50];
-};
-
-// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
-// The handle of a game object, without its type.  src: PC_PDB_2019 (class name)
-template <unsigned int IndexBits, unsigned int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iHandle(other.iHandle) {}
-    unsigned int iHandle;
-};
-// A handle to one kind of object.  src: PC_PDB_2019 (class name)
-template <class T, class Untyped = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Untyped {
-};
-class TESObjectREFR;
-// The empty handle.  src: reasoned
-extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
-
-// A counted pointer of the engine's scene objects.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* object = 0) : object(object) {}
-    T* object;
-};
-class NiNode;
-
-// The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
-struct BSTSmartPointerIntrusiveRefCount {
-};
-// A counted pointer.  src: PC_PDB_2019 (class name)
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer() : ptr(0) {}
-    // src: PC_PDB_2019 (bound name)
-    const BSTSmartPointer& operator=(T* object);
-    T* ptr;
-};
-
-// The extra data of a form or reference.  src: PC_PDB_2019 (class name)
-class ExtraDataList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ExtraDataList();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    uint8_t pad00[0x28];
-};
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-// The engine's dynamic array.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray {
-public:
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    Allocator allocator;
-    BSTArrayBase base;
-};
-
-// The 3D models of a menu's items.  src: PC_PDB_2019 (class name); alignment src: reasoned (its offset +110)
-class __declspec(align(16)) Inventory3DManager {
-public:
-    // src: PC_PDB_2019 (bound name)
-    Inventory3DManager();
-    uint8_t pad000[0x140];
-};
-class TESContainer;
-// A list of the items in a container.  src: PC_PDB_2019 (class name)
-class BGSInventoryList {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSInventoryList(const TESContainer* container, BSPointerHandle<TESObjectREFR> owner);
-    uint8_t pad00[0x80];
-};
-class TESForm;
-
-// The controller rumble.  src: PC_PDB_2019 (namespace name)
-namespace Rumble {
-    // Pauses the rumble while it lives.  src: PC_PDB_2019 (class name)
-    class AutoRumblePause {
-    public:
-        // src: PC_PDB_2019 (bound name)
-        AutoRumblePause();
-        uint8_t pad00;
-    };
-}
-
-// The events the player's input sends.  src: PC_PDB_2019 (namespace name)
-namespace UserEvents {
-    // The input contexts.  src: PC_PDB_2019 (enum name); values src: reasoned
-    enum INPUT_CONTEXT_ID {
-        kContext_Gameplay = 1,
-        kContext_Console = 2,
-        kContext_Menu = 3,
-    };
-}
-// The map of the game's controls.  src: PC_PDB_2019 (class name)
-class ControlMap {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void PushInputContext(UserEvents::INPUT_CONTEXT_ID context);
-};
-// The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
-
-// The menu helpers.  src: PC_PDB_2019 (namespace name)
-namespace UIUtils {
-    // src: PC_PDB_2019 (bound name)
-    void PlayMenuSound(const char* soundName);
-}
-// A mode of the HUD.  src: PC_PDB_2019 (class name)
-namespace HUDMode {
-    // src: PC_PDB_2019 (bound name)
-    const HUDModeType& QInspectMode();
-}
-// The messages to the HUD.  src: PC_PDB_2019 (namespace name)
-namespace SendHUDMessage {
-    // src: PC_PDB_2019 (bound name)
-    void ClearMessages();
-}
-// SendHUDMessage::PopHudMode  // src: PC_PDB_2019 0x140ae1ff0 (the Buffout 4 PDB calls it PushHudMode)
-void SendHUDMessage_PushHudMode(const HUDModeType& mode);
-
-// The VATS screen effect.  src: PC_PDB_2019 (class name)
-class VatsEffectControl {
-public:
-    // src: PC_PDB_2019 (bound name)
-    static void Disable(bool immediate);
-};
-// Whether the VATS screen effect is on.  src: reasoned
-extern bool VatsEffectControl_bEffectEnabled;
-// Whether the crafting menus sort in reverse.  src: PC_PDB_2019 (bool bReverseSort)
-extern bool bReverseSort_2;
-// A flag the crafting menus clear when one opens.  src: reasoned
-extern bool TextureManagerDoDetachedDegrades;
-
-// The base of the crafting menus.  src: PC_PDB_2019 (class name and field names)
-class WorkbenchMenuBase : public GameMenuBase {
-public:
-    // What the menu highlights.  src: PC_PDB_2019 (enum name)
-    enum HighlightMode {
-    };
-    // One mod choice.  src: PC_PDB_2019 (class name)
-    class ModChoiceData;
-
-    // src: PC_PDB_2019 (bound name)
-    WorkbenchMenuBase(HighlightMode aeHighlightMode);
-    virtual ~WorkbenchMenuBase();
-
-    NiPointer<TESObjectREFR> spSharedContainerRef;                                // +E0
-    NiPointer<TESObjectREFR> spWorkbenchContainerRef;                             // +E8
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> SharedContainersA;  // +F0
-    Inventory3DManager _3DModelManager;                                           // +110
-    BGSInventoryList OptimizedAutoBuildInv;                                       // +250
-    BSTArray<ModChoiceData, BSTArrayHeapAllocator> ModChoiceArray;                // +2D0
-    unsigned int uiModChoiceIndex;                                                // +2E8
-    unsigned int uiLastModChoiceIndex;                                            // +2EC
-    bool bRepairing;                                                              // +2F0
-    bool bQueueHide;                                                              // +2F1
-    bool bHiding;                                                                 // +2F2
-    bool VATSWasEnabled;                                                          // +2F3
-    NiPointer<TESObjectREFR> spWorkbenchRef;                                      // +2F8
-    BSTSmartPointer<ExtraDataList> spRecipeExtraDataList;                         // +300
-    NiPointer<NiNode> spdbItem3DGeometry;                                         // +308
-    BSTArray<TESForm*, BSTArrayHeapAllocator> QueuedCraftingComponentsA;          // +310
-    uint64_t uiSoundTimer;                                                        // +328
-    HighlightMode eHighlightMode;                                                 // +330
-    Rumble::AutoRumblePause AutoRumblePause;                                      // +334
-    bool bInitialized;                                                            // +335
-    bool bSoundsQueued;                                                           // +336
-};
-
-// Builds the base of a crafting menu: a new extra data list for the recipes, the menu hidden at first, the input
-// contexts, the opening sound, the inspect HUD mode with no messages, and the VATS effect switched off when it was on.
-// src: PC_PDB_2019 0x140bea0e0
-WorkbenchMenuBase::WorkbenchMenuBase(HighlightMode aeHighlightMode)
-    : OptimizedAutoBuildInv(0, BSUntypedPointerHandle_21_5_hNull), uiModChoiceIndex(0), uiLastModChoiceIndex(0), bRepairing(false),
-      bQueueHide(false), bHiding(false), VATSWasEnabled(false), uiSoundTimer(0), eHighlightMode(aeHighlightMode),
-      bInitialized(false), bSoundsQueued(false)
-{
-    spRecipeExtraDataList = new ExtraDataList();
-    SetMenuCanBeVisible(false);
-    bReverseSort_2 = false;
-    uiMenuFlags |= 0x8040000;
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_Gameplay);
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_Console);
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kContext_Menu);
-    UIUtils::PlayMenuSound("UIModsMenuEnter");
-    SendHUDMessage_PushHudMode(HUDMode::QInspectMode());
-    SendHUDMessage::ClearMessages();
-    if (VatsEffectControl_bEffectEnabled) {
-        VatsEffectControl::Disable(false);
-        VATSWasEnabled = true;
-    }
-    TextureManagerDoDetachedDegrades = false;
-}
-}   // namespace ns_WorkbenchMenuBase_ctor
 
 // @f4 0x140bea5a0
 #pragma push_macro("SF_INLINE")
@@ -634,7 +215,7 @@ public:
     BSTEventSource<TutorialEvent> tutorialEventSource;   // +120
 };
 // The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // The tutorial events the crafting menus send, by index.  src: reasoned
 extern const char* WorkbenchMenuPageTutorialEvents_pEventsA[4];
@@ -726,7 +307,7 @@ void WorkbenchMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& para
     case 7:
         if (params.ArgCount == 1 && params.pArgs[0].IsUInt()) {
             if (params.pArgs[0].GetUInt() < 4 && WorkbenchMenuPageTutorialEvents_pEventsA[params.pArgs[0].GetUInt()]) {
-                BSTSingletonSDMBase_pinstanceS_26->tutorialEventSource.Notify(TutorialEvent(BSFixedString(WorkbenchMenuPageTutorialEvents_pEventsA[params.pArgs[0].GetUInt()]), 0));
+                BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialEventSource.Notify(TutorialEvent(BSFixedString(WorkbenchMenuPageTutorialEvents_pEventsA[params.pArgs[0].GetUInt()]), 0));
             }
         }
         break;
@@ -750,7 +331,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (the
@@ -766,10 +347,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -1031,7 +612,7 @@ class UI : public BSTSingletonSDM<UI, BSTSingletonSDMOpStaticBuffer>,
 
 // The UI's instance: the pinstanceS of BSTSingletonSDMBase<BSTSDMTraits<UI,BSTSingletonSDMOpStaticBuffer<UI> > >
 // ::QInstancePtr (src: PDB 1.10.155), not named in the shared map
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 // src: PDB 1.10.155 (AddMessage, called out of line)
 class UIMessageQueue
@@ -1042,7 +623,7 @@ public:
 
 // The message queue's instance: the pinstanceS of BSTSingletonSDMBase<BSTSDMTraits<UIMessageQueue,
 // BSTSingletonSDMOpStaticBuffer<UIMessageQueue> > >::QInstancePtr (src: PDB 1.10.155), not named in the shared map
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class NiAVObject;
 
@@ -1142,7 +723,7 @@ namespace BSGraphics
 extern BSGraphics::State BSGraphics_gState;
 
 // (anonymous namespace)::bMotionBlurActive (src: PDB 1.10.155), a file-static of this unit the shared map does not name
-extern bool bMotionBlurActive_2;
+extern bool bMotionBlurActive;
 
 namespace Scaleform
 {
@@ -1294,31 +875,31 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
                 {
                 case WorkbenchData::SMITHING_WEAPON:
                     eHighlightMode = Highlight_ModMenu;
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("WeaponsWorkbenchEntered"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("WeaponsWorkbenchEntered"), 0));
                     break;
                 case WorkbenchData::ALCHEMY:
                     SendAlchemyTutorialEvent(true);
                     break;
                 case WorkbenchData::SMITHING_ARMOR:
                     eHighlightMode = Highlight_All;
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("ArmorWorkbenchEntered"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("ArmorWorkbenchEntered"), 0));
                     break;
                 case WorkbenchData::POWER_ARMOR_MOD:
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("PowerArmorWorkbenchEntered"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("PowerArmorWorkbenchEntered"), 0));
                     break;
                 case WorkbenchData::ROBOT_MOD:
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("RobotWorkbenchEntered"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("RobotWorkbenchEntered"), 0));
                     break;
                 }
             }
 
-            UIMessageQueue* pMessageQueue = BSTSingletonSDMBase_pinstanceS_35;
+            UIMessageQueue* pMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
             pMessageQueue->AddMessage(InterfaceStrings::QVignetteMenu(), UIMT_SHOW);
             if (MenuName != InterfaceStrings::QRobotModMenu())
                 ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetInspectIMod(MenuName.QString()), 1.0f, 0);
 
             // motion blur and temporal AA stay off while the menu is open
-            bMotionBlurActive_2 = ImageSpaceManager_pInstance->GetEffect(ImageSpaceManager::EFFECT_MOTIONBLUR)->IsActive();
+            bMotionBlurActive = ImageSpaceManager_pInstance->GetEffect(ImageSpaceManager::EFFECT_MOTIONBLUR)->IsActive();
             ImageSpaceManager_pInstance->GetEffect(ImageSpaceManager::EFFECT_MOTIONBLUR)->bIsActive = false;
             ++ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
             ++BSGraphics_gState.TaaDisableCounter;
@@ -1331,16 +912,16 @@ UI_MESSAGE_RESULTS WorkbenchMenuBase::ProcessMessage(UIMessage& arMessage)
                 switch (static_cast<TESFurniture*>(spWorkbenchRef->GetObjectReference())->WBData.cType)
                 {
                 case WorkbenchData::SMITHING_WEAPON:
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("WeaponsWorkbenchExited"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("WeaponsWorkbenchExited"), 0));
                     break;
                 case WorkbenchData::ALCHEMY:
                     SendAlchemyTutorialEvent(false);
                     break;
                 case WorkbenchData::SMITHING_ARMOR:
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("ArmorWorkbenchExited"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("ArmorWorkbenchExited"), 0));
                     break;
                 case WorkbenchData::POWER_ARMOR_MOD:
-                    BSTSingletonSDMBase_pinstanceS_26->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("PowerArmorWorkbenchExited"), 0));
+                    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BSTEventSource<TutorialEvent>::Notify(TutorialEvent(BSFixedString("PowerArmorWorkbenchExited"), 0));
                     break;
                 }
             }
@@ -1509,17 +1090,17 @@ public:
 struct _lambda_1285365fa7318c83fd116141101a06a3_ {
 };
 // The ordering lambda.  src: PC_PDB_2019 (`anonymous-namespace'::ItemPriorityFunc)
-extern _lambda_1285365fa7318c83fd116141101a06a3_ ItemPriorityFunc_2;
+extern _lambda_1285365fa7318c83fd116141101a06a3_ ItemPriorityFunc;
 // Whether the ordering is reversed.  src: PC_PDB_2019 (bool bReverseSort)
-extern bool bReverseSort_2;
+extern bool bReverseSort;
 
 // ArrayPartitionRecursive<BGSInventoryItem,_lambda_1285365fa7318c83fd116141101a06a3_,BSTArrayHeapAllocator>
 // src: PC_PDB_2019 0x140bece00
-unsigned int ArrayPartitionRecursive_WorkbenchMenuBase(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>& array,
+unsigned int ArrayPartitionRecursive_lambda_1285365f(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>& array,
     _lambda_1285365fa7318c83fd116141101a06a3_& compare, unsigned int low, unsigned int high);
 // ArrayQuickSortRecursive<BGSInventoryItem,_lambda_1285365fa7318c83fd116141101a06a3_,BSTArrayHeapAllocator>
 // src: PC_PDB_2019 0x140bed340
-void ArrayQuickSortRecursive_WorkbenchMenuBase(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>& array,
+void ArrayQuickSortRecursive_lambda_1285365f(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>& array,
     _lambda_1285365fa7318c83fd116141101a06a3_& compare, unsigned int low, unsigned int high);
 
 // Sorts an array with a comparison.  src: reasoned (the game inlines the first level of the quick sort)
@@ -1529,12 +1110,12 @@ inline void ArrayQuickSort(BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>& ar
     if (array.size > 1) {
         unsigned int high = array.size - 1;
         if (high > 0) {
-            unsigned int pivot = ArrayPartitionRecursive_WorkbenchMenuBase(array, compare, 0, high);
+            unsigned int pivot = ArrayPartitionRecursive_lambda_1285365f(array, compare, 0, high);
             if (pivot > 0) {
-                ArrayQuickSortRecursive_WorkbenchMenuBase(array, compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_lambda_1285365f(array, compare, 0, pivot - 1);
             }
             if (pivot < array.size - 1) {
-                ArrayQuickSortRecursive_WorkbenchMenuBase(array, compare, pivot + 1, high);
+                ArrayQuickSortRecursive_lambda_1285365f(array, compare, pivot + 1, high);
             }
         }
     }
@@ -1571,8 +1152,8 @@ bool WorkbenchMenuBase::GenerateBestRecipe(RecipeComponentArray* apRequiredItemA
         for (; it != last; ++it) {
             temp.AddItem(it->first, static_cast<unsigned short>(it->second), spRecipeExtraDataList, 0);
         }
-        bReverseSort_2 = true;
-        ArrayQuickSort(temp.DataA, ItemPriorityFunc_2);
+        bReverseSort = true;
+        ArrayQuickSort(temp.DataA, ItemPriorityFunc);
         if (arOutItemA.data) {
             arOutItemA.Deallocate();
             arOutItemA.size = 0;
@@ -1639,7 +1220,7 @@ public:
 
 extern TESForm* WorkbenchCookingKeyword_DO_pForm;
 extern TESForm* WorkbenchChemlabKeyword_DO_pForm;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 class GameMenuBase {
 public:
@@ -1657,7 +1238,7 @@ protected:
 static void SendTutorialEvent(const BSFixedString& arName)
 {
     TutorialEvent event(arName, nullptr);
-    BSTSingletonSDMBase_pinstanceS_26->tutorialEvents.Notify(event);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialEvents.Notify(event);
 }
 
 static bool HasWorkbenchKeyword(WorkbenchMenuBase* apMenu, TESForm* apForm)
@@ -1683,191 +1264,460 @@ void WorkbenchMenuBase::SendAlchemyTutorialEvent(bool abEntering)
 }
 }   // namespace ns_WorkbenchMenuBase_SendAlchemyTutorialEvent
 
-// @f4 0x140bebaa0
-namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment_Mod_u_char_u_char {
-void BSTArrayHeapAllocator_ctor(void*);
-void BSTArrayBase_ctor(void*);
-void BGSConstructibleObject_CalcRequiredItemListForTier(void*, void*, uint32_t) throw();
-void WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo(void*);
+// @f4 0x140beb980
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment {
+// The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
+// game's code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
 
-struct RequiredPerksArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    RequiredPerksArray()
-    {
-        BSTArrayHeapAllocator_ctor(this);
-        BSTArrayBase_ctor((uint8_t*)this + 0x10);
-    }
-    ~RequiredPerksArray();
-};
-
-struct ModChoiceData
-{
-    ModChoiceData(void* recipe, void* mod, uint8_t rank, uint8_t index);
-
-    void* pMod; // +0x0
-    void* pRecipe; // +0x8
-    void* pRequiredItems; // +0x10
-    RequiredPerksArray requiredPerksA; // +0x18
-    uint8_t cRank; // +0x30
-    uint8_t index; // +0x31
-};
-
-ModChoiceData::ModChoiceData(void* recipe, void* mod, uint8_t rank, uint8_t aIndex)
-    : pMod(mod), pRecipe(recipe), pRequiredItems(nullptr)
-{
-    cRank = rank;
-    index = aIndex;
-    if (pRecipe != nullptr)
-    {
-        BGSConstructibleObject_CalcRequiredItemListForTier(pRecipe, &pRequiredItems, cRank);
-    }
-    WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo(this);
-}
-}   // namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment_Mod_u_char_u_char
-
-// @f4 0x140bebc50
-namespace ns_WorkbenchMenuBase_ModChoiceData_dtor {
-// src: PC_PDB_2019 0x140bebc50
-// WorkbenchMenuBase::ModChoiceData::~ModChoiceData() (Game/Interface/Menus/WorkbenchMenuBase.cpp): releases the
-// required item list, then the required perks array.
-
-// BSTArrayBase / BSTArrayHeapAllocator destructors (not declared by the shared header yet).
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char Local[N];
-    };                               // 08
-};
-
-// Storage access and allocator teardown for each allocator kind.
-inline void* GetArrayBuffer(const BSTArrayHeapAllocator& arAllocator)
-{
-    return arAllocator.data;
-}
-
-template <unsigned int N>
-inline void* GetArrayBuffer(const BSTSmallArrayHeapAllocator<N>& arAllocator)
-{
-    return arAllocator.GetBuffer();
-}
-
-inline void DestroyAllocator(BSTArrayHeapAllocator* apAllocator)
-{
-    BSTArrayHeapAllocator_dtor(apAllocator);
-}
-
-template <unsigned int N>
-inline void DestroyAllocator(BSTSmallArrayHeapAllocator<N>*)
-{
-}
-
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (GetArrayBuffer(*this)) {
-            unsigned int count = this->size;
-            T* items = (T*)GetArrayBuffer(*this);
-            for (unsigned int i = 0; i < count; ++i) {
-                items->~T();
-                ++items;
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        DestroyAllocator(this);
-    }
-};
-
-// src: PC_PDB_2019 (BSTSmallArray<T, N>)
-template <class T, unsigned int N>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
-{
-};
+// src: PC_PDB_2019 0x140beb980 (function name, parameter names)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
 class TESForm;
 class BGSPerk;
-class TESBoundObject;
-class BGSConstructibleObject;
 
-// src: PC_PDB_2019 (BSTTuple<T1, T2>)
-template <class T1, class T2>
-struct BSTTuple
+namespace BGSMod
 {
-    T1 first;
-    T2 second;
-};
-
-namespace BGSTypedFormValuePair {
-
-// src: PC_PDB_2019 (BGSTypedFormValuePair::SharedVal)
-union SharedVal
+namespace Attachment
 {
-    unsigned int i;
-    float f;
-};
-
-void Clear(BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>*& arpList);
-
-}   // namespace BGSTypedFormValuePair
-
-namespace BGSMod {
-namespace Attachment {
 class Mod;
 }
 }
 
-// src: PC_PDB_2019 (WorkbenchMenuBase)
+// src: PDB 1.10.155 (members)
+template <class FirstType, class SecondType>
+struct BSTTuple
+{
+    FirstType first;
+    SecondType second;
+};
+
+// src: PDB 1.10.155 (the shared value's union; its members are not used here)
+class BGSTypedFormValuePair
+{
+public:
+    union SharedVal;
+};
+
+union BGSTypedFormValuePair::SharedVal
+{
+    uint8_t unknown000[0x4];
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+};
+
+// src: PDB 1.10.155 (CalcRequiredItemListForTier and its parameters)
+class BGSConstructibleObject
+{
+public:
+    void CalcRequiredItemListForTier(
+        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>*& arpRequiredItemA,
+        unsigned int auiTier) const;
+};
+
+// src: PDB 1.10.155 (the nested choice type); a private stand-in until include/ has it
 class WorkbenchMenuBase
 {
 public:
-    // src: PC_PDB_2019 (WorkbenchMenuBase::ModChoiceData)
+    struct ModChoiceData;
+};
+
+// src: PDB 1.10.155 (members, the constructor, FillPerkRankInfo); a private stand-in until include/ has it
+struct WorkbenchMenuBase::ModChoiceData
+{
+    ModChoiceData(BGSConstructibleObject* apRecipe, BGSMod::Attachment::Mod* apMod, unsigned char acRank);
+
+    void FillPerkRankInfo();
+
+    union
+    {
+        BGSMod::Attachment::Mod* pMod;
+        uint8_t unknown000[0x8];
+    };
+    const BGSConstructibleObject* pRecipe;
+    BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pRequiredItems;
+    BSTArray<BSTTuple<BGSPerk*, unsigned int>, BSTArrayHeapAllocator> RequiredPerksA;
+    unsigned char cRank;
+    unsigned char Index;
+};
+
+// A choice of a mod at a rank, with no index yet: the recipe's required items for that rank are built when there is a
+// recipe, then the perks the mod's ranks need are filled in.
+WorkbenchMenuBase::ModChoiceData::ModChoiceData(BGSConstructibleObject* apRecipe, BGSMod::Attachment::Mod* apMod,
+                                                unsigned char acRank)
+    : pMod(apMod), pRecipe(apRecipe), pRequiredItems(0), cRank(acRank), Index(0xFF)
+{
+    if (pRecipe)
+        pRecipe->CalcRequiredItemListForTier(pRequiredItems, cRank);
+    FillPerkRankInfo();
+}
+}   // namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_BGSMod_Attachment
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140bebb30
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_uchar_2 {
+// The shared header's own switch: it declares the array base's and the heap allocator's constructors, which the
+// game's code calls.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140bebb30 (function name, parameter names)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
+
+class TESForm;
+class BGSPerk;
+
+class TESBoundObject;
+
+// src: PDB 1.10.155 (members)
+template <class FirstType, class SecondType>
+struct BSTTuple
+{
+    FirstType first;
+    SecondType second;
+};
+
+// src: PDB 1.10.155 (the shared value's union; its members are not used here)
+class BGSTypedFormValuePair
+{
+public:
+    union SharedVal;
+};
+
+union BGSTypedFormValuePair::SharedVal
+{
+    uint8_t unknown000[0x4];
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types and its default constructor)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+};
+
+// src: PDB 1.10.155 (CalcRequiredItemListForTier and its parameters)
+class BGSConstructibleObject
+{
+public:
+    void CalcRequiredItemListForTier(
+        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>*& arpRequiredItemA,
+        unsigned int auiTier) const;
+};
+
+// src: PDB 1.10.155 (the nested choice type); a private stand-in until include/ has it
+class WorkbenchMenuBase
+{
+public:
+    struct ModChoiceData;
+};
+
+// src: PDB 1.10.155 (members, the constructor, FillPerkRankInfo); a private stand-in until include/ has it
+struct WorkbenchMenuBase::ModChoiceData
+{
+    ModChoiceData(BGSConstructibleObject* apRecipe, TESBoundObject* apObj, unsigned char acRank, unsigned char aIndex);
+
+    void FillPerkRankInfo();
+
+    union
+    {
+        TESBoundObject* pObj;
+        uint8_t unknown000[0x8];
+    };
+    const BGSConstructibleObject* pRecipe;
+    BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pRequiredItems;
+    BSTArray<BSTTuple<BGSPerk*, unsigned int>, BSTArrayHeapAllocator> RequiredPerksA;
+    unsigned char cRank;
+    unsigned char Index;
+};
+
+// A choice of an object at a rank and an index: the recipe's required items for that rank are built when there is a
+// recipe, then the perks its ranks need are filled in.
+WorkbenchMenuBase::ModChoiceData::ModChoiceData(BGSConstructibleObject* apRecipe, TESBoundObject* apObj,
+                                                unsigned char acRank, unsigned char aIndex)
+    : pObj(apObj), pRecipe(apRecipe), pRequiredItems(0), cRank(acRank), Index(aIndex)
+{
+    if (pRecipe)
+        pRecipe->CalcRequiredItemListForTier(pRequiredItems, cRank);
+    FillPerkRankInfo();
+}
+}   // namespace ns_WorkbenchMenuBase_ModChoiceData_ctor_BGSConstructibleObject_TESBoundObject_uchar_2
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140bebd00
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: modding community, typed view of the array allocator
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    // constructs the new item in place
+    template <class A1, class A2>
+    void Emplace(A1 aArg1, A2 aArg2)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), QAllocSize(), sizeof(T));
+        T* pItem = static_cast<T*>(QBuffer()) + uiIndex;
+        if (pItem)
+            new (pItem) T(aArg1, aArg2);
+    }
+};
+
+template <class T1, class T2>
+struct BSTTuple
+{
+    BSTTuple(T1 aFirst, T2 aSecond) : first(aFirst), second(aSecond) {}
+
+    T1 first;
+    T2 second;
+};
+
+class TESForm;
+class TESBoundObject;
+
+namespace BGSMod
+{
+    namespace Attachment
+    {
+        class Mod;
+    }
+}
+
+namespace BGSTypedFormValuePair
+{
+    union SharedVal
+    {
+        uint32_t i;
+        float f;
+    };
+}
+
+// the condition functions' opcodes start at 0x1000
+enum SCRIPT_OUTPUT
+{
+    kScriptOutput_HasPerk = 0x11c0
+};
+
+// one condition (layout only up to the function data)
+class TESConditionItem
+{
+public:
+    SCRIPT_OUTPUT GetFunction() const { return static_cast<SCRIPT_OUTPUT>(usFunction + 0x1000); }
+
+    TESConditionItem* pNext;    // +0x00
+    uint64_t uiUnk08;           // +0x08 (CONDITION_ITEM_DATA)
+    uint64_t uiUnk10;           // +0x10
+    uint16_t usFunction;        // +0x18 FUNCTION_DATA::function
+    void* pParam1;              // +0x20 FUNCTION_DATA::param[0]
+};
+
+class TESCondition
+{
+public:
+    TESConditionItem* pHead;    // +0x00
+};
+
+// a perk (layout only)
+class BGSPerk
+{
+public:
+    uint64_t uiUnk00, uiUnk08, uiUnk10, uiUnk18, uiUnk20, uiUnk28, uiUnk30, uiUnk38, uiUnk40, uiUnk48, uiUnk50;
+    bool bTrait;            // +0x58
+    char cLevel;            // +0x59
+    uint8_t ucNumRanks;     // +0x5a
+    bool bPlayable;         // +0x5b
+    bool bHidden;           // +0x5c
+    uint64_t uiUnk60, uiUnk68, uiUnk70, uiUnk78;
+    BGSPerk* pNextPerk;     // +0x80
+};
+
+// a recipe (layout only)
+class BGSConstructibleObject
+{
+public:
+    uint64_t uiUnk00, uiUnk08, uiUnk10, uiUnk18, uiUnk20, uiUnk28, uiUnk30, uiUnk38, uiUnk40, uiUnk48, uiUnk50;
+    TESCondition conditions;    // +0x58
+};
+
+class WorkbenchMenuBase
+{
+public:
     struct ModChoiceData
     {
-        ~ModChoiceData();
+        void FillPerkRankInfo();
 
         union
         {
             BGSMod::Attachment::Mod* pMod;
             TESBoundObject* pObj;
-        };                                                                                                    // 00
-        const BGSConstructibleObject* pRecipe;                                                                // 08
-        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pRequiredItems; // 10
-        BSTArray<BSTTuple<BGSPerk*, unsigned int>, BSTArrayHeapAllocator> RequiredPerksA;                      // 18
-        unsigned char cRank;                                                                                  // 30
-        unsigned char Index;                                                                                  // 31
+        };                                                                                              // +0x00
+        const BGSConstructibleObject* pRecipe;                                                          // +0x08
+        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pRequiredItems;  // +0x10
+        BSTArray<BSTTuple<BGSPerk*, uint32_t>, BSTArrayHeapAllocator> RequiredPerksA;                   // +0x18
+        uint8_t cRank;                                                                                  // +0x30
+        uint8_t Index;                                                                                  // +0x31
     };
 };
 
-WorkbenchMenuBase::ModChoiceData::~ModChoiceData()
+// src: reasoned (the walk to the first rank goes on while there is a next rank and none was found)
+// Q14: the compound condition in an inline call keeps the game's top-tested loop
+inline bool KeepSearchingFirstRank(const BGSPerk* apCurrent, const BGSPerk* apFirstRank)
 {
-    BGSTypedFormValuePair::Clear(pRequiredItems);
+    return apCurrent->pNextPerk && !apFirstRank;
 }
-}   // namespace ns_WorkbenchMenuBase_ModChoiceData_dtor
+
+// src: PC_PDB_2019 0x140bebd00
+void WorkbenchMenuBase::ModChoiceData::FillPerkRankInfo()
+{
+    // Q14: the head read into a local first (written inside the for, the null-recipe jump is threaded past the loop test)
+    TESConditionItem* pHead = pRecipe ? pRecipe->conditions.pHead : 0;
+    for (TESConditionItem* pItem = pHead; pItem; pItem = pItem->pNext)
+    {
+        if (pItem->GetFunction() == kScriptOutput_HasPerk)
+        {
+            BGSPerk* pPerk = static_cast<BGSPerk*>(pItem->pParam1);
+            if (pPerk)
+            {
+                BGSPerk* pFirstRank = 0;
+                BGSPerk* pCurrent = pPerk;
+                while (KeepSearchingFirstRank(pCurrent, pFirstRank))
+                {
+                    const char cLevel = pCurrent->cLevel;
+                    pCurrent = pCurrent->pNextPerk;
+                    if (cLevel > pCurrent->cLevel)
+                        pFirstRank = pCurrent;
+                }
+                if (!pFirstRank)
+                    pFirstRank = pPerk;
+                // Q14: the walk pointer set before the rank count (the other order moves the count's register load)
+                BGSPerk* pRankPerk = pFirstRank;
+                uint32_t uiRank = 1;
+                while (pRankPerk && pRankPerk->pNextPerk && pRankPerk != pPerk)
+                {
+                    ++uiRank;
+                    pRankPerk = pRankPerk->pNextPerk;
+                }
+                RequiredPerksA.Emplace(pFirstRank, uiRank);
+            }
+        }
+    }
+}
+}   // namespace ns_WorkbenchMenuBase_ModChoiceData_FillPerkRankInfo
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140beccf0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_TESObjectREFR {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (TESObjectREFR: TESForm, then BSHandleRefObject at 0x20; the rest is not used here)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<T>)
+template <class T>
+class NiPointer
+{
+public:
+    // Copies the pointer and counts the new reference. The game's copy writes the member twice, once before and once
+    // after the count (the form verified for 0x14075fae0 and in AppendTo<NiPointer<BSNavmeshObstacleData>> 0x1424e17d0).
+    // Q14: the initializer's store is repeated after the count.
+    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
+    {
+        T* pObject = arOther.m_pObject;
+        if (pObject)
+            pObject->IncRefCount();
+        m_pObject = pObject;
+    }
+
+    T* m_pObject;
+};
+
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayConstIterator<T> const_iterator;
+
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data) + size); }
+
+    // Grows the buffer to hold auiCount items.
+    bool Reserve(uint32_t auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    uint32_t Add(const T& arItem)
+    {
+        const uint32_t uiIndex = AddUninitialized();
+        if (uiIndex != 0xFFFFFFFF)
+            new (static_cast<T*>(this->data) + uiIndex) T(arItem);
+        return uiIndex;
+    }
+
+private:
+    // src: PC_PDB_2019 (BSTArray::AddUninitialized(), private, no arguments)
+    uint32_t AddUninitialized()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return BSTArrayBase::AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+public:
+
+    // Adds copies of the items to the end of arDestArray.
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const
+    {
+        bool bResult = false;
+        if (arDestArray.Reserve(size + arDestArray.size))
+        {
+            bResult = true;
+            for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
+                arDestArray.Add(*it);
+        }
+        return bResult;
+    }
+};
+
+// src: PC_PDB_2019 0x140beccf0
+template bool BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>::AppendTo<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>(
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>& arDestArray) const;
+}   // namespace ns_BSTArray_AppendTo_TESObjectREFR
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x142a8dad0
 namespace ns_init_uModConsumptionSoundTime {

@@ -5,7 +5,7 @@
 //   Memory\hkcdPlanarGeometryPrimitivesCollection.inl getNextAllocatedAddress.
 // Devices: __declspec(novtable) on Collection<28> and VPolygonCollectionBase (so the inline VPolygonCollectionBase() wrapper stores no vptr; the game's
 //   0x141fdd950 constructor does its own stores); Collection<28> is written here with its own vptr/refcount fields instead of the hkReferencedObject base
-//   (same layout) so no hkReferencedObject constructor stores precede that call; hkcdVertexGeometry_VPolygonCollectionBase_ctor_void / hkcdVertexGeometryImpl_VertexLinePair_less (VertexLinePair::less) / hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap
+//   (same layout) so no hkReferencedObject constructor stores precede that call; hkcdVertexGeometry_VPolygonCollectionBase_ctor / hkcdVertexGeometryImpl_VertexLinePair_less (VertexLinePair::less) / hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap
 //   (hkArray<Edge>::swap, folded with the Line instance) are declared extern for names the symbol map lacks.
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkcdVertexGeometry::repairTJunctions (0x141fe11a0, 2110 bytes). Inline this text into the source; keep the shared include.
@@ -20,7 +20,7 @@
 // callee:     0x141fe5740 hkAlgorithm::quickSortRecursive<hkcdVertexGeometryImpl::VertexLinePair,bool (__cdecl*)(hkcdVertexGeometryImpl::VertexLinePair const & __ptr64,hkcdVertexGeometryImpl::VertexLinePair const & __ptr64)>
 // callee:     0x1414d7140 hkArrayUtil::_reserve
 // callee:     0x141fe3f10 hkcdVertexGeometryImpl::sortColinearVertices  (by address: hkcdVertexGeometryImpl_sortColinearVertices)
-// callee:     0x141fdd950 hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase  (by address: hkcdVertexGeometry_VPolygonCollectionBase_ctor_void)
+// callee:     0x141fdd950 hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase  (by address: hkcdVertexGeometry_VPolygonCollectionBase_ctor)
 // callee:     0x1414d7200 hkArrayUtil::_reserveMore
 // callee:     0x141f18920 hkcdPlanarGeometryPrimitives::Collection<28>::blockAlloc
 // callee:     0x141fe96b0 hkArray<hkcdVertexGeometry::Line,hkContainerHeapAllocator>::swap  (by address: hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap)
@@ -68,7 +68,7 @@
 //   +0x169..+0x16d hkcdvertexgeometry.cpp:810  1 ins
 //   +0x16e..+0x176 hkcdvertexgeometry.cpp:812  2 ins
 //   +0x177..+0x179 hkcdvertexgeometry.cpp:810  1 ins
-//   +0x17a..+0x192 hkcdvertexgeometry.cpp:812  7 ins  calls hkcdVertexGeometryImpl_sortColinearVertices, hkcdVertexGeometry_VPolygonCollectionBase_ctor_void
+//   +0x17a..+0x192 hkcdvertexgeometry.cpp:812  7 ins  calls hkcdVertexGeometryImpl_sortColinearVertices, hkcdVertexGeometry_VPolygonCollectionBase_ctor
 //   +0x193..+0x1a8 hkcdvertexgeometry.cpp:821  5 ins
 //   +0x1a9..+0x1c1 hkcdvertexgeometry.cpp:818  5 ins
 //   +0x1c2..+0x1d3 hkcdvertexgeometry.cpp:819  3 ins
@@ -155,7 +155,7 @@ namespace hkcdPlanarGeometryPrimitives {
     struct hkcdPlanarGeometryPrimitives_Plane;
 }
 class hkcdVertexGeometry;
-extern "C" void hkcdVertexGeometry_VPolygonCollectionBase_ctor_void(void* self);   // hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase (PDB 1.10.155; not in the symbol map)
+extern "C" void hkcdVertexGeometry_VPolygonCollectionBase_ctor(void* self);   // hkcdVertexGeometry::VPolygonCollectionBase::VPolygonCollectionBase (PDB 1.10.155; not in the symbol map)
 namespace hk1AxisSweep { struct AabbInt { int m_data[8]; }; }
 class hkcdVertexGeometry;
 namespace hkcdVertexGeometryImpl {
@@ -276,7 +276,7 @@ public:
     {
     public:
         // virtual list not emitted: base hkcdPlanarGeometryPrimitives::Collection<28> has no readable vftable
-        VPolygonCollectionBase() : Collection<28>() { hkcdVertexGeometry_VPolygonCollectionBase_ctor_void(this); }
+        VPolygonCollectionBase() : Collection<28>() { hkcdVertexGeometry_VPolygonCollectionBase_ctor(this); }
         __forceinline VPolygonId alloc(unsigned int materialId, unsigned int userData, int numEdges)
         {
             unsigned int allocSize = hkMath::max2<unsigned int>(MIN_BLOCK_SIZE, (sizeof(VPolygon) / sizeof(int)) + numEdges);

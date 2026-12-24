@@ -2,12 +2,14 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 #include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bc44a0
 namespace ns_NiIntegersExtraData_CopyMembers {
-void* NiMalloc_u_int64(size_t size);
+void* NiMalloc_uint64(size_t size);
 
 struct IndexedData {
     void NiIntegersExtraData_CopyMembers(IndexedData* copy);
@@ -25,7 +27,7 @@ void IndexedData::NiIntegersExtraData_CopyMembers(IndexedData* copy) {
     NiExtraData_CopyMembers(this, copy);
     if (indices && count) {
         copy->count = count;
-        copy->indices = static_cast<uint32_t*>(NiMalloc_u_int64(static_cast<size_t>(count) * sizeof(uint32_t)));
+        copy->indices = static_cast<uint32_t*>(NiMalloc_uint64(static_cast<size_t>(count) * sizeof(uint32_t)));
         for (uint32_t i = 0; i < count; ++i) {
             copy->indices[i] = indices[i];
         }
@@ -74,7 +76,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
-void* NiMalloc_u_int64(size_t size);  // NiMalloc (engine heap)
+void* NiMalloc_uint64(size_t size);  // NiMalloc (engine heap)
 
 // src: RTTI (.?AVNiIntegersExtraData@@); the array this function loads (count and data)
 struct NiIntegersExtraDataLoadView {
@@ -95,7 +97,7 @@ void LoadBinary(NiIntegersExtraDataLoadView* data, PairStream& stream)
     NiExtraData_LoadBinary(data, stream);
     PairLoadBinary(stream, data->count);
     if (data->count) {
-        data->data = static_cast<int32_t*>(NiMalloc_u_int64(data->count * sizeof(int32_t)));
+        data->data = static_cast<int32_t*>(NiMalloc_uint64(data->count * sizeof(int32_t)));
         PairBinaryStream* input = stream.input;
         input->bytesDone += input->Read(data->data, data->count * sizeof(int32_t));
     } else {
@@ -274,13 +276,9 @@ bool NiIntegersExtraData::IsEqual(NiObject* pObject)
 // @f4 0x141bc46d0
 namespace ns_NiIntegersExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -292,7 +290,7 @@ struct ExtraDataBase {
     char unknown008[0x10];
 };
 
-void NiExtraData_ctor_void(ExtraDataBase* base) throw();
+void NiExtraData_ctor(ExtraDataBase* base) throw();
 
 // src: RTTI NiIntegersExtraData
 extern void* NiIntegersExtraData_vftable[];
@@ -301,7 +299,7 @@ extern void* NiIntegersExtraData_vftable[];
 struct NiIntegersExtraData : ExtraDataBase {
     NiIntegersExtraData()
     {
-        NiExtraData_ctor_void(this);
+        NiExtraData_ctor(this);
         vtable = NiIntegersExtraData_vftable;
         values = 0;
         count = 0;
@@ -314,8 +312,8 @@ struct NiIntegersExtraData : ExtraDataBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a NiIntegersExtraData with the thread context set to 0x3c.
@@ -332,7 +330,7 @@ NiIntegersExtraData* NiIntegersExtraData_CreateObject()
 }   // namespace ns_NiIntegersExtraData_CreateObject
 
 // @f4 0x141bc4790
-namespace ns_NiIntegersExtraData_ctor_u_int_int {
+namespace ns_NiIntegersExtraData_ctor_uint {
 struct Object;
 
 struct Object
@@ -343,23 +341,23 @@ struct Object
 };
 
 extern void* NiIntegersExtraData_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 void NiIntegersExtraData_SetArray(Object*, unsigned int, unsigned __int64);
 
-Object* NiIntegersExtraData_ctor_u_int_int(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+Object* NiIntegersExtraData_ctor_uint(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->u20 = 0;
 	apThis->pVtable = NiIntegersExtraData_vftable;
 	NiIntegersExtraData_SetArray(apThis, (unsigned int)auiArg1, auiArg2);
 	return apThis;
 }
-}   // namespace ns_NiIntegersExtraData_ctor_u_int_int
+}   // namespace ns_NiIntegersExtraData_ctor_uint
 
 // @f4 0x141bc47f0
 namespace ns_NiIntegersExtraData_SetArray {
 void NiFree(void* ptr);
-void* NiMalloc_u_int64(size_t bytes);
+void* NiMalloc_uint64(size_t bytes);
 
 struct TargetArray {
     char reserved0[0x18];
@@ -374,7 +372,7 @@ void NiIntegersExtraData_SetArray(TargetArray* self, uint32_t count, const int* 
     if (src != 0 && count != 0) {
         uint32_t n = count;
         self->count = count;
-        self->data = NiMalloc_u_int64((size_t)count * 4);
+        self->data = NiMalloc_uint64((size_t)count * 4);
         if (n != 0) {
             for (uint32_t i = 0; i < n; ++i)
                 ((int*)self->data)[i] = src[i];
@@ -387,7 +385,7 @@ void NiIntegersExtraData_SetArray(TargetArray* self, uint32_t count, const int* 
 }   // namespace ns_NiIntegersExtraData_SetArray
 
 // @f4 0x141bc48e0
-namespace ns_NiStreamLoadBinary_int_NiStream_int_u_int {
+namespace ns_NiStreamLoadBinary_int_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -470,10 +468,10 @@ void NiStreamLoadBinary<int>(NiStream& stream, int* values, uint32_t count)
 {
     NiBinaryStreamLoad(*stream.input, values, count);
 }
-}   // namespace ns_NiStreamLoadBinary_int_NiStream_int_u_int
+}   // namespace ns_NiStreamLoadBinary_int_uint
 
 // @f4 0x141bc4910
-namespace ns_NiStreamSaveBinary_int_NiStream_int_u_int {
+namespace ns_NiStreamSaveBinary_int_uint {
 // A Gamebryo byte stream.  src: RTTI
 class NiBinaryStream {
 public:
@@ -556,17 +554,17 @@ void NiStreamSaveBinary<int>(NiStream& stream, int* values, uint32_t count)
 {
     NiBinaryStreamSave(*stream.output, values, count);
 }
-}   // namespace ns_NiStreamSaveBinary_int_NiStream_int_u_int
+}   // namespace ns_NiStreamSaveBinary_int_uint
 
 // @f4 0x141bc4940
-namespace ns_NiIntegersExtraData_ctor_void {
-extern void* NiIntegersExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor_void();Object* NiIntegersExtraData_ctor_void();};Object* Object::NiIntegersExtraData_ctor_void(){NiExtraData_ctor_void();vtable=NiIntegersExtraData_vftable;data=0;count=0;return this;}
-}   // namespace ns_NiIntegersExtraData_ctor_void
+namespace ns_NiIntegersExtraData_ctor {
+extern void* NiIntegersExtraData_vftable[];struct Object{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();Object* NiIntegersExtraData_ctor();};Object* Object::NiIntegersExtraData_ctor(){NiExtraData_ctor();vtable=NiIntegersExtraData_vftable;data=0;count=0;return this;}
+}   // namespace ns_NiIntegersExtraData_ctor
 
 // @f4 0x141bc4970
 namespace ns_NiIntegersExtraData_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 
 struct NiIntegersExtraData {
@@ -580,7 +578,7 @@ struct NiIntegersExtraData {
 extern "C" void NiIntegersExtraData_dtor(NiIntegersExtraData* self)
 {
     self->vtable = &NiIntegersExtraData_vftable;
-    NiFree_void(self->unk20);
+    NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
 }
@@ -589,7 +587,7 @@ extern "C" void NiIntegersExtraData_dtor(NiIntegersExtraData* self)
 // @f4 0x141bc49b0
 namespace ns_NiIntegersExtraData_scalar_deleting_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -607,7 +605,7 @@ struct NiIntegersExtraData {
 extern "C" NiIntegersExtraData* NiIntegersExtraData_scalar_deleting_dtor(NiIntegersExtraData* self, uint32_t flags)
 {
     self->vtable = &NiIntegersExtraData_vftable;
-    NiFree_void(self->unk20);
+    NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
@@ -636,3 +634,18 @@ const NiRTTI* NiIntegersExtraData::GetRTTI() const
     return &NiIntegersExtraData_ms_RTTI;
 }
 }   // namespace ns_NiIntegersExtraData_GetRTTI
+
+// @f4 0x142aef5f0
+namespace ns_init_NiIntegersExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiIntegersExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiIntegersExtraData type by name.  src: STRING "NiIntegersExtraData"
+void init_NiIntegersExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiIntegersExtraData_ms_RTTI, "NiIntegersExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_NiIntegersExtraData_ms_RTTI

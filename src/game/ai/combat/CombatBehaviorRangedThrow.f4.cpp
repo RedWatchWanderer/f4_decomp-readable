@@ -998,7 +998,7 @@ void CombatBehaviorThrow::Update()
 }   // namespace ns_CombatBehaviorThrow_Update
 
 // @f4 0x14089aae0
-namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedThrow {
+namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextThrow {
 // BSFixedString: a pooled engine string, one pointer wide. The constructor from text, assignment from text and the
 // destructor are bound by name; the move construction and move assignment are called by their addresses.
 class BSFixedString
@@ -1009,8 +1009,8 @@ public:
 
 	BSFixedString() {}
 	~BSFixedString();
-	BSFixedString* BSFixedString_ctor_BSFixedString_2(BSFixedString* a_other);
-	BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString&& a_other);
+	BSFixedString* BSFixedString_ctor_3(BSFixedString* a_other);
+	BSFixedString& BSFixedString_operator_assign_2(BSFixedString&& a_other);
 
 	const char* m_data;
 };
@@ -1024,8 +1024,8 @@ int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@Z
 // V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextThrow@@P81@EBAMXZ@@@@@@@@@@6B@ at
-// CombatBehaviorTreeConditionalNode_vftable_10, the vtable installed here).
-extern const void* const CombatBehaviorTreeConditionalNode_vftable_10;
+// CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextThrow, the vtable installed here).
+extern const void* const CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextThrow;
 
 // The throw context of the combat behaviour (its members are not used here).
 class CombatBehaviorContextThrow
@@ -1045,7 +1045,7 @@ struct RandomCondition
 	ChanceExpression m_argument;  // 08
 };
 
-bool RandomBoolChance_float(float a_chance);
+bool RandomBoolChance(float a_chance);
 
 // A behaviour-tree node: vtable, name, the rest of the base part (built by CombatBehaviorTreeNode_ctor).
 struct CombatBehaviorTreeNode
@@ -1081,10 +1081,10 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, TreeBuilder* a_bui
 
 // Creates a random node: a conditional node that passes with the given chance, named "RandomNode - <name>", hands
 // it to the builder and returns the builder's result for the name.
-TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedThrow(const char* a_name, const ChanceExpression* a_chance, TreeBuilder* a_builder)
+TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextThrow(const char* a_name, const ChanceExpression* a_chance, TreeBuilder* a_builder)
 {
 	RandomCondition condition;
-	condition.m_function = RandomBoolChance_float;
+	condition.m_function = RandomBoolChance;
 	condition.m_argument = *a_chance;
 
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1093,7 +1093,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedThrow(const 
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
-		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_10;
+		node->m_vtable = &CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextThrow;
 		node->m_condition = condition;
 		node->m_flag38 = true;
 	}
@@ -1104,11 +1104,11 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedThrow(const 
 
 	char buffer[260];
 	FormatTextBuffer(buffer, 260, "RandomNode - %s", a_name);
-	node->m_name.BSFixedString_operator_assign_BSFixedString_2(BSFixedString(buffer));
+	node->m_name.BSFixedString_operator_assign_2(BSFixedString(buffer));
 	CombatBehaviorTreeNode_AddChild(node, a_builder);
 	return CombatBehaviorTree_AddNode(a_name, a_builder);
 }
-}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorRangedThrow
+}   // namespace ns_CombatBehaviorTree_AddRandomNode_CombatBehaviorContextThrow
 
 // @f4 0x14089b500
 namespace ns_CombatBehaviorContextThrow_dtor {
@@ -1142,7 +1142,7 @@ struct MemberHandlerArray
     uint32_t size;
 };
 
-MemberHandlerArray* BSTSingletonImplicit_QInstance_CombatBehaviorRangedThrow();
+MemberHandlerArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
 
 class CombatProjectileAimController : public NiRefObject
 {
@@ -1212,7 +1212,7 @@ class CombatBehaviorContext
 public:
     ~CombatBehaviorContext()
     {
-        MemberHandlerArray* handlers = BSTSingletonImplicit_QInstance_CombatBehaviorRangedThrow();
+        MemberHandlerArray* handlers = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
         if (handlers->size)
         {
             for (uint32_t i = 0; i < handlers->size; ++i)

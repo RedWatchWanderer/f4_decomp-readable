@@ -1,4 +1,6 @@
 // Functions of game/ai/ViewCaster in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -7,6 +9,12 @@
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
+#include "NiPoint3.h"
+#include <math.h>
+#include <cstdint>
+#include "AIProcess.h"
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
 #include <emmintrin.h>
 #include <utility>
 #include "MemoryManager.h"
@@ -15,7 +23,7 @@
 #include <type_traits>
 
 // @f4 0x1409ddae0
-namespace ns_lambda_3917b636_operator_call_ViewCaster {
+namespace ns_ViewCaster_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -29,24 +37,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_ViewCaster(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ViewCaster
+}   // namespace ns_ViewCaster_lambda_3917b636_operator_call
 
 // @f4 0x1409ddb30
-namespace ns_lambda_4b841932_operator_call_ViewCaster {
+namespace ns_ViewCaster_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -54,23 +62,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_ViewCaster(void* context, ManagedObject* const& object)
+bool ViewCaster_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ViewCaster
+}   // namespace ns_ViewCaster_lambda_4b841932_operator_call
 
 // @f4 0x1409ddc10
 namespace ns_ViewCasterUpdateData_ctor {
@@ -223,7 +231,7 @@ Object* ViewCasterBase_ctor(Object* self)
 namespace ns_ViewCasterBase_dtor {
 extern const unsigned char BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
 extern const unsigned char BSTValueEventSource_ViewCasterUpdateEvent_vftable[];
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_117;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 
 extern void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(void* a1);
 extern void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(void* a1, void* a2);
@@ -249,8 +257,8 @@ void ViewCasterBase_dtor(ViewCasterBase* this_ptr)
 
   this_ptr->vftable = BSTValueEventSource_ViewCasterUpdateEvent_vftable;
 
-  if (BSTSingletonSDMBase_pinstanceS_117 != 0)
-    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink((void*)(BSTSingletonSDMBase_pinstanceS_117 + 0x10), this_ptr);
+  if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent != 0)
+    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink((void*)(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent + 0x10), this_ptr);
 
   BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(this_ptr);
 
@@ -523,33 +531,1455 @@ void* ViewCasterBase_GetViewCasterDataRef(Object* object)
 }
 }   // namespace ns_ViewCasterBase_GetViewCasterDataRef
 
+// @f4 0x1409e0530
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_ViewCaster_TargetPositionIsWithinCommandCone {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+namespace ni {
+	inline float NiAbs(float fVal) {
+		return fVal < 0.0f ? -fVal : fVal;
+	}
+}
+
+// src: PC_PDB_2019 0x1409e0530
+
+class Actor {
+public:
+	float GetLooking() const;
+};
+
+class PlayerCharacter : public Actor {
+};
+
+struct PlayerCamera {
+	unsigned char pad0[0x194];
+	float fYaw;
+};
+
+class CombatUtilities {
+public:
+	static NiPoint3 GetAngleToProjectedPoint(NiPoint3, NiPoint3);
+};
+
+class ViewCaster {
+public:
+	bool TargetPositionIsWithinCommandCone(const NiPoint3& arCameraPos, const NiPoint3& arTargetPosition);
+};
+
+extern PlayerCharacter* pPlayer_2;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern float real_40490fdb;
+extern float real_c0490fdb;
+extern const float TWOPI_ViewCaster;
+extern const float fTeammateCommandMenuDegrees_uValue_str;
+extern float DEG_1_ViewCaster;
+
+bool ViewCaster_TargetPositionIsWithinCommandCone(ViewCaster*, const NiPoint3& arCameraPos, const NiPoint3& arTargetPosition) {
+	NiPoint3 rot = CombatUtilities::GetAngleToProjectedPoint(arCameraPos, arTargetPosition);
+	float fLooking = pPlayer_2->GetLooking();
+	rot.x -= fLooking;
+	rot.z -= BSTSingletonSDMBase_pinstanceS_PlayerCamera->fYaw;
+	if (rot.z > real_40490fdb)
+		rot.z -= TWOPI_ViewCaster;
+	else if (rot.z >= real_c0490fdb) {
+	} else {
+		rot.z += TWOPI_ViewCaster;
+	}
+	float fConeAngle = DEG_1_ViewCaster * fTeammateCommandMenuDegrees_uValue_str;
+	rot.x = ni::NiAbs(rot.x);
+	rot.z = ni::NiAbs(rot.z);
+	return !(rot.x > fConeAngle) && !(rot.z > fConeAngle);
+}
+}   // namespace ns_ViewCaster_TargetPositionIsWithinCommandCone
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
+// @f4 0x1409e0660
+namespace ns_hknpClosestPointFuncs_convexVsConvex_ViewCaster {
+// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
+
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+class hkcdVertex : public hkVector4f {};
+
+struct hkRelArrayVertices {
+    uint16_t m_size;
+    uint16_t m_offset;
+
+    __forceinline const hkcdVertex* begin() const
+    {
+        return reinterpret_cast<const hkcdVertex*>(reinterpret_cast<const uint8_t*>(this) + m_offset);
+    }
+};
+
+class __declspec(align(16)) hknpShape : public hkReferencedObject {
+public:
+    uint16_t m_flags;
+    uint8_t m_numShapeKeyBits;
+    uint8_t m_dispatchType;
+    float m_convexRadius;
+    uint64_t m_userData;
+    void* m_properties;
+
+    __forceinline const class hknpConvexShape* asConvexShape() const
+    {
+        return (m_flags & 1) ? reinterpret_cast<const class hknpConvexShape*>(this) : 0;
+    }
+};
+
+class hknpConvexShape : public hknpShape {
+public:
+    __declspec(align(16)) hkRelArrayVertices m_vertices;
+};
+
+struct hknpBodyId {
+    uint32_t m_serialAndIndex;
+
+    static __forceinline hknpBodyId invalid()
+    {
+        hknpBodyId id;
+        id.m_serialAndIndex = 0x7fffffff;
+        return id;
+    }
+};
+
+struct hkAabb16 {
+    uint16_t m_min[4];
+    uint16_t m_max[4];
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform;
+    uint32_t m_flags;
+    uint32_t m_collisionFilterInfo;
+    const hknpShape* m_shape;
+    hkAabb16 m_aabb;
+    hknpBodyId m_id;
+};
+
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
+};
+
+struct hknpCollisionQuery {
+    hkPadSpu<void*> m_filter;
+    hknpQueryFilterData m_filterData;
+    uint8_t m_levelOfDetail;
+};
+
+struct hknpClosestPointsQuery : public hknpCollisionQuery {
+    hkPadSpu<const hknpShape*> m_shape;
+    hkPadSpu<float> m_maxDistance;
+    hkPadSpu<const hknpBody*> m_body;
+};
+
+struct hknpShapeKeyPath {
+    uint32_t m_key;
+    int32_t m_size;
+};
+
+struct hknpShapeQueryInfo {
+    hkPadSpu<const hknpBody*> m_body;
+    hkPadSpu<const hknpShape*> m_rootShape;
+    hkPadSpu<const hknpShape*> m_parentShape;
+    hknpShapeKeyPath m_shapeKeyPath;
+    hkPadSpu<const hkTransformf*> m_shapeToWorld;
+    hkPadSpu<const void*> m_shapeKeyMask;
+    hkPadSpu<float> m_shapeConvexRadius;
+    hkPadSpu<uint32_t> m_shapeIsScaled;
+    hkPadSpu<uint32_t> m_shapeScaleMode;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;
+        uint16_t m_shapeMaterialId;
+        hkPadSpu<uint32_t> m_shapeKey;
+        hkPadSpu<uint32_t> m_shapeCollisionFilterInfo;
+        hkPadSpu<uint64_t> m_shapeUserData;
+
+        __forceinline BodyInfo()
+        {
+            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_shapeMaterialId = 0xffff;
+            m_shapeKey = 0xffffffff;
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;
+    hkVector4f m_normal;
+    hkPadSpu<float> m_fraction;
+    BodyInfo m_queryBodyInfo;
+    BodyInfo m_hitBodyInfo;
+    uint64_t m_queryType;
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_queryType = 4;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset();
+    virtual void addHit(const hknpCollisionResult& hit);
+    int32_t m_hints;
+    hkSimdFloat32 m_earlyOutThreshold;
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus { STATUS_OK = 0 };
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;
+        hkPadSpu<uint32_t> m_handlePenetration;
+        hkSimdFloat32 m_coreCollisionTolerance;
+        hkPadSpu<float> m_terminationGrowthRate;
+
+        __forceinline GetClosestPointInput()
+        {
+            m_handlePenetration = 0;
+            m_coreCollisionTolerance = hkSimdFloat32::fromFloat(3.40282e+38f);
+            m_terminationGrowthRate = 1.4f;
+        }
+    };
+    struct Cache {
+        uint8_t m_vertexIds[4];
+        uint8_t m_dimAb;
+
+        __forceinline void initEmpty()
+        {
+            *reinterpret_cast<uint32_t*>(m_vertexIds) = 0;
+            m_dimAb = 0x41;
+        }
+    };
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;
+        hkVector4f m_normalInA;
+        hkVector4f m_pointAinA;
+    };
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA, int numVertsA,
+        const hkcdVertex* vertsB, int numVertsB,
+        const GetClosestPointInput& input, Cache* __restrict cache, GetClosestPointOutput& output);
+}
+
+class hkLifoAccess : public hkLifoAllocator {
+public:
+    __forceinline void* alloc128(int numBytes)
+    {
+        void* next = static_cast<char*>(m_cur) + numBytes;
+        if (numBytes <= m_slabSize && hkUlong(next) <= hkUlong(m_end)) {
+            void* ret = m_cur;
+            m_cur = next;
+            return ret;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+};
+
+static __forceinline const hkcdVertex* AllocScaledVerts(const hknpShapeQueryInfo& info, const hkcdVertex* verts, int numVerts)
+{
+    hkLifoAccess* lifo = static_cast<hkLifoAccess*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkcdVertex* scaled = static_cast<hkcdVertex*>(lifo->alloc128(numBytes));
+    for (int i = 0; i < numVerts; i++) {
+        const hkcdVertex& src = verts[i];
+        hkcdVertex& dst = scaled[i];
+        hkVector4f v;
+        v.setAddMul(info.m_shapeScaleOffset, info.m_shapeScale, src);
+        dst.setXYZ_W(v, src);
+    }
+    return scaled;
+}
+
+static __forceinline void FreeScaledVerts(const hkcdVertex* verts, int numVerts)
+{
+    int numBytes = (numVerts * static_cast<int>(sizeof(hkcdVertex)) + 127) & ~127;
+    hkLifoAllocator* lifo = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    lifo->fastBlockFree(const_cast<hkcdVertex*>(verts), numBytes);
+}
+
+extern "C" const hkVector4f g_vectorfConstants_2_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_38_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_3_m128_f32_0;
+extern "C" const hkVector4f g_vectorfConstants_33_m128_f32_0;
+extern "C" const float real_3fb33333;
+
+extern "C" const __m128 hkMath_hkSse_floatThree;
+extern "C" const __m128 hkMath_hkSse_floatHalf;
+
+static __forceinline void Dot3_3vs3(const hkVector4f& a0, const hkVector4f& b0, const hkVector4f& a1, const hkVector4f& b1,
+                                    const hkVector4f& a2, const hkVector4f& b2, hkVector4f& dotsOut)
+{
+    hkVector4f c0; c0.setMul(a0, b0);
+    hkVector4f c1; c1.setMul(a1, b1);
+    hkVector4f c2; c2.setMul(a2, b2);
+    {
+        const __m128 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
+        const __m128 tmp2 = _mm_unpackhi_ps(c0.m_quad, c1.m_quad);
+        c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
+        c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+        c2.m_quad = _mm_shuffle_ps(tmp2, c2.m_quad, _MM_SHUFFLE(3, 2, 1, 0));
+    }
+    hkVector4f s; s.setAdd(c0, c1);
+    dotsOut.setAdd(s, c2);
+}
+
+
+struct hknpCollisionQueryContext;
+
+namespace anon {
+namespace hknpClosestPointFuncs {
+
+// src: PC_PDB_2019 0x1409e0660
+void convexVsConvex(hknpCollisionQueryContext* queryContext,
+                    const hknpClosestPointsQuery& query,
+                    const hknpShapeQueryInfo& queryShapeInfo,
+                    const hknpShape* targetShape,
+                    const hknpQueryFilterData& targetShapeFilterData,
+                    const hknpShapeQueryInfo& targetShapeInfo,
+                    const hkTransformf& queryToTarget,
+                    bool queryAndTargetSwapped,
+                    hknpCollisionQueryCollector* collector)
+{
+    const hknpConvexShape* convexA = query.m_shape->asConvexShape();
+    const hknpConvexShape* convexB = targetShape->asConvexShape();
+    const hkcdVertex* vertsA = convexA->m_vertices.begin();
+    const hkcdVertex* vertsB = convexB->m_vertices.begin();
+    int numA = convexA->m_vertices.m_size;
+    int numB = convexB->m_vertices.m_size;
+
+    if (queryShapeInfo.m_shapeIsScaled) {
+        vertsA = AllocScaledVerts(queryShapeInfo, vertsA, numA);
+    }
+    if (targetShapeInfo.m_shapeIsScaled) {
+        vertsB = AllocScaledVerts(targetShapeInfo, vertsB, numB);
+    }
+
+    const float radiusB = targetShapeInfo.m_shapeConvexRadius;
+    const float radiusA = queryShapeInfo.m_shapeConvexRadius;
+    hkSimdFloat32 maxDistance = collector->m_earlyOutThreshold;
+    hkSimdFloat32 rB; rB.setFromFloat(radiusB);
+    hkSimdFloat32 rA; rA.setFromFloat(radiusA);
+    hkSimdFloat32 radiusSum; radiusSum.setAdd(rA, rB);
+
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkVector4f hitPoint; hitPoint.setZero();
+    bool hit;
+
+    if (numA == 1 && numB == 3) {
+        hkVector4f p; p._setTransformedPos(queryToTarget, vertsA[0]);
+        hkVector4f lo; lo.setXYZ_W(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_38_m128_f32_0);
+        hkVector4f hi; hi.setXYZ_W(g_vectorfConstants_3_m128_f32_0, g_vectorfConstants_33_m128_f32_0);
+        hkVector4f e0; e0.setSub(vertsB[1], vertsB[0]);
+        hkVector4f e1; e1.setSub(vertsB[2], vertsB[1]);
+        hkVector4f e2; e2.setSub(vertsB[0], vertsB[2]);
+        hkVector4f d0; d0.setSub(p, vertsB[0]);
+        hkVector4f d1; d1.setSub(p, vertsB[1]);
+        hkVector4f d2; d2.setSub(p, vertsB[2]);
+        hkVector4f n; n.setCross(e0, e1);
+        hkVector4f c0; c0.setCross(e0, d0);
+        hkVector4f c1; c1.setCross(e1, d1);
+        hkVector4f c2; c2.setCross(e2, d2);
+
+        hkVector4f dots;
+        Dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+        hkVector4f closest;
+        if (lo.less(dots).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+            hkSimdFloat32 nn = n.dot<3>(n);
+            hkSimdFloat32 nd = n.dot<3>(d0);
+            hkSimdFloat32 t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(nd, nn);
+            closest.setSubMul(p, n, t);
+        } else {
+            hkVector4f lens; Dot3_3vs3(e0, e0, e1, e1, e2, e2, lens);
+            hkVector4f proj; Dot3_3vs3(d0, e0, d1, e1, d2, e2, proj);
+            hkVector4f t; t.setDiv<HK_ACC_12_BIT, HK_DIV_SET_ZERO>(proj, lens);
+            t.setClamped(t, lo, hi);
+
+            hkVector4f ty; ty.setBroadcast<1>(t);
+            hkVector4f q1; q1.setSubMul(d1, ty, e1);
+            hkVector4f tz; tz.setBroadcast<2>(t);
+            hkVector4f tx; tx.setBroadcast<0>(t);
+            hkVector4f q2; q2.setSubMul(d2, tz, e2);
+            hkVector4f q0; q0.setSubMul(d0, tx, e0);
+
+            q0.setSelect(q1.dot<3>(q1).greater(q0.dot<3>(q0)), q0, q1);
+            q0.setSelect(q0.dot<3>(q0).less(q2.dot<3>(q2)), q0, q2);
+            closest.setSub(p, q0);
+        }
+
+        p.sub(closest);
+        hkSimdFloat32 lenSq = p.dot<3>(p);
+        hkSimdFloat32 invLen;
+        {
+            const __m128 equalsZero = _mm_cmple_ps(lenSq.m_real, _mm_setzero_ps());
+            hkSimdFloat32 selfNonZero = lenSq;
+            hkSimdReal_AdvancedInterface::avoidDivideByZeroInDebug<HK_ACC_23_BIT>(equalsZero, selfNonZero.m_real);
+            const __m128 e = _mm_rsqrt_ps(selfNonZero.m_real);
+            const __m128 he = _mm_mul_ps(hkMath_hkSse_floatHalf, e);
+            const __m128 ree = _mm_mul_ps(_mm_mul_ps(selfNonZero.m_real, e), e);
+            invLen.m_real = _mm_andnot_ps(equalsZero, _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree)));
+        }
+        p.mul(invLen);
+        hkSimdFloat32 distance;
+        distance.m_real = _mm_sub_ps(_mm_mul_ps(invLen.m_real, lenSq.m_real), radiusSum.m_real);
+        if (distance.isLess(maxDistance)) {
+            hitPoint.setAddMul(closest, p, rB);
+            hitNormal = p;
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    } else {
+        hkcdGsk::GetClosestPointInput input;
+        input.m_terminationGrowthRate = real_3fb33333;
+        input.m_coreCollisionTolerance.m_real = g_vectorfConstants_33_m128_f32_0.m_quad;
+        input.m_handlePenetration = 1;
+        hkcdGsk::Cache cache;
+        cache.initEmpty();
+        input.m_aTb = queryToTarget;
+        hkcdGsk::GetClosestPointOutput output;
+        int status = hkcdGsk::getClosestPoint(vertsB, numB, vertsA, numA, input, &cache, output);
+        hkSimdFloat32 distance; distance.setSub(output.m_distance, radiusSum);
+        if (status <= 4 && distance.isLess(maxDistance)) {
+            hitPoint.setSubMul(output.m_pointAinA, output.m_normalInA, rB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            maxDistance = distance;
+            hit = true;
+        } else {
+            hit = false;
+        }
+    }
+
+    if (targetShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsB, numB);
+    }
+    if (queryShapeInfo.m_shapeIsScaled) {
+        FreeScaledVerts(vertsA, numA);
+    }
+
+    if (hit) {
+        hknpCollisionResult result;
+        result.m_fraction = maxDistance.getReal();
+        result.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld.val(), hitPoint);
+        result.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), hitNormal);
+
+        const hknpBody* bodyA = queryShapeInfo.m_body;
+        result.m_queryBodyInfo.m_bodyId = bodyA ? bodyA->m_id : hknpBodyId::invalid();
+        result.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+        result.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+        result.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+        result.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+
+        const hknpBody* bodyB = targetShapeInfo.m_body;
+        result.m_hitBodyInfo.m_bodyId = bodyB ? bodyB->m_id : hknpBodyId::invalid();
+        result.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+        result.m_hitBodyInfo.m_shapeMaterialId = targetShapeFilterData.m_materialId;
+        result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetShapeFilterData.m_collisionFilterInfo;
+        result.m_hitBodyInfo.m_shapeUserData = targetShapeFilterData.m_userData;
+
+        collector->addHit(result);
+    }
+}
+
+} // namespace hknpClosestPointFuncs
+} // namespace anon
+}   // namespace ns_hknpClosestPointFuncs_convexVsConvex_ViewCaster
+
+// @f4 0x1409e10c0
+namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster {
+// The masks that keep the leading bits of a key, indexed by the bits in use.
+extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
+
+// A sub-shape key and the number of bits it uses so far.
+struct KeyPath
+{
+    // Appends a child index in the next numBits bits; the unused low bits stay set.
+    void Append(int index, int numBits)
+    {
+        int newSize = size + numBits;
+        key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
+        size += numBits;
+    }
+
+    unsigned int key;           // 0x00
+    int size;                   // 0x04
+};
+
+// A collection of child shapes.
+struct ChildCollection
+{
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual int GetCount();
+    virtual void GetChild(int index, void* child);
+    virtual unsigned short GetChildKey(int index);
+};
+
+// A shape whose children are walked.
+struct Shape
+{
+    char pad00[0x12];
+    unsigned char keyBits;                  // 0x12
+    char pad13[0x60 - 0x13];
+    ChildCollection* children;    // 0x60
+};
+
+// The shape a child is unpacked into.
+struct ChildShape
+{
+    char pad00[0x14];
+    unsigned int filterInfo;    // 0x14
+};
+
+// The query being run (0x38 bytes).
+struct Query
+{
+    void* unk00;                // 0x00
+    void* unk08;                // 0x08
+    void* unk10;                // 0x10
+    void* unk18;                // 0x18
+    void* shape;                // 0x20
+    void* unk28;                // 0x28
+    void* unk30;                // 0x30
+};
+
+// The per-shape context of the query (0x60 bytes).
+struct Context
+{
+    Context(const Context& other)
+        : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
+          unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
+    {
+        unk28 = 0;
+        unk30 = other.unk30;
+    }
+
+    void* unk00;                // 0x00
+    void* unk08;                // 0x08
+    void* unk10;                // 0x10
+    KeyPath path;     // 0x18
+    void* unk20;                // 0x20
+    void* unk28;                // 0x28
+    int unk30;                  // 0x30
+    int unk34;                  // 0x34
+    int unk38;                  // 0x38
+    __m128 unk40;               // 0x40
+    __m128 unk50;               // 0x50
+};
+
+struct Filter
+{
+    char pad00[0x14];
+    unsigned int filterInfo;    // 0x14
+};
+
+// Told about each child before it is processed.
+struct ChildListener
+{
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void OnChild(unsigned short childKey, int kind, void* context0, void* context8, Shape* shape,
+                         unsigned int key, ChildShape* child, void** queryData);
+};
+
+struct Walker
+{
+    void* dispatcher;                       // 0x00
+    ChildListener* listener;      // 0x08
+    ChildShape* childShape;       // 0x10
+};
+
+struct ChildData
+{
+    __m128 unk00;
+};
+
+// The bounds of a child: lower and upper corner.
+struct ChildBounds
+{
+    ChildData lower;
+    ChildData upper;
+};
+
+void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
+                   ChildData* out1);
+void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, Query* query, Context* context,
+                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
+
+void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const Query* query, const Context* context,
+                   const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9)
+{
+    Shape* shape = (Shape*)query->shape;
+    ChildCollection* children = shape->children;
+    for (int i = 0; i < children->GetCount(); ++i)
+    {
+        ChildData data;
+        children->GetChild(i, &data);
+        ChildShape* child = walker->childShape;
+        ChildBounds bounds;
+        hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
+        child->filterInfo = filter->filterInfo;
+
+        Context childContext(*context);
+        childContext.path.Append(i, shape->keyBits);
+
+        Query childQuery = *query;
+        childQuery.shape = child;
+
+        if (walker->listener)
+        {
+            unsigned short childKey = children->GetChildKey(i);
+            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+                                      &childQuery.unk08);
+        }
+        hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, arg5, arg6, arg7, arg8, arg9);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster
+
+// @f4 0x1409e1300
+namespace ns_hknpClosestPointFuncs_compoundVsShape_ViewCaster {
+// stand-in: hkVector4 (Havok SIMD vector)
+struct hkVector4 {
+    hkVector4() {}
+    hkVector4(const hkVector4& v) { m_quad = v.m_quad; }
+    void operator=(const hkVector4& v) { m_quad = v.m_quad; }
+
+    __m128 m_quad;
+};
+
+// stand-in: hkTransform (rotation columns, then the translation)
+struct hkTransform {
+    // sets this to the transform from the query space into the instance space (not bound yet)
+    void hkTransformf_setMul(const hkTransform& a, const hkTransform& b);
+
+    hkVector4 m_col[4];
+};
+
+// aTc = aTb * bTc
+inline void SetMul(hkTransform& out, const hkTransform& aTb, const hkTransform& bTc)
+{
+    const __m128 c0 = aTb.m_col[0].m_quad;
+    const __m128 c1 = aTb.m_col[1].m_quad;
+    const __m128 c2 = aTb.m_col[2].m_quad;
+    for (int i = 3; i >= 0; i--) {
+        const hkVector4& b = bTc.m_col[i];
+        const __m128 b0 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(0, 0, 0, 0));
+        const __m128 b1 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(1, 1, 1, 1));
+        const __m128 b2 = _mm_shuffle_ps(b.m_quad, b.m_quad, _MM_SHUFFLE(2, 2, 2, 2));
+        out.m_col[i].m_quad = _mm_add_ps(_mm_add_ps(_mm_mul_ps(c0, b0), _mm_mul_ps(c1, b1)), _mm_mul_ps(c2, b2));
+    }
+    out.m_col[3].m_quad = _mm_add_ps(out.m_col[3].m_quad, aTb.m_col[3].m_quad);
+}
+
+extern const hkVector4 g_vectorfConstants_3_m128_f32_0;   // (1, 1, 1, 1)
+extern const hkVector4 g_vectorfConstants_35_m128_f32_0;   // the scale tolerance
+extern const uint32_t hknpShapeKeyPath_usedBitsMaskTable[];  // key masks by the number of bits used
+
+// stand-in: hknpShape
+struct hknpShape {
+    uint8_t pad00[0x12];
+    uint8_t m_numShapeKeyBits;          // 12
+    uint8_t pad13;
+    float m_convexRadius;               // 14
+};
+
+// stand-in: hknpShapeInstance (0x80 bytes)
+struct hknpShapeInstance {
+    hkTransform m_transform;            // 00 (w of the first column holds flags)
+    hkVector4 m_scale;                  // 40
+    const hknpShape* m_shape;           // 50
+    uint16_t m_shapeTag;                // 58
+    uint8_t pad5a[0x60 - 0x5a];
+    uint8_t m_isFree;                   // 60
+    uint8_t pad61[0x80 - 0x61];
+};
+
+// stand-in: hknpStaticCompoundShape
+struct hknpStaticCompoundShape : hknpShape {
+    uint8_t pad18[0x60 - 0x18];
+    // walks the instances in use (free slots are skipped)
+    struct Iterator {
+        Iterator(const hknpStaticCompoundShape& shape) : m_shape(shape), m_index(-1) { next(); }
+        void next()
+        {
+            while (++m_index < m_shape.m_instanceCount) {
+                if (!m_shape.m_instances[(int16_t)m_index].m_isFree)
+                    return;
+            }
+            m_index = -1;
+        }
+        bool isValid() const { return m_index != -1; }
+        int16_t getIndex() const { return (int16_t)m_index; }
+
+        const hknpStaticCompoundShape& m_shape;
+        int m_index;
+    };
+
+    hknpShapeInstance* m_instances;     // 60
+    int m_instanceCount;                // 68
+};
+
+// stand-in: the shape key path of a query
+struct hknpShapeKeyPath {
+    // appends the key of a child to the path
+    void appendSubKey(uint32_t subKey, uint8_t numBits)
+    {
+        const int newSize = m_size + numBits;
+        m_key = (((subKey + 1) << (sizeof(m_key) * 8 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]);
+        m_size += numBits;
+    }
+
+    uint32_t m_key;
+    int m_size;
+};
+
+// stand-in: hkPadSpu<T> (a plain wrapper on PC)
+template <class T>
+class hkPadSpu {
+public:
+    hkPadSpu() {}
+    hkPadSpu(T v) : m_storage(v) {}
+    operator T() const { return m_storage; }
+    T operator->() const { return m_storage; }
+
+private:
+    T m_storage;
+};
+
+// stand-in: hknpShapeQueryInfo
+struct hknpShapeQueryInfo {
+    hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
+    {
+        m_body = other.m_body;
+        m_rootShape = other.m_rootShape;
+        m_parentShape = other.m_parentShape;
+        m_shapeKeyPath = other.m_shapeKeyPath;
+        m_shapeToWorld = other.m_shapeToWorld;
+        m_shapeAabb = other.m_shapeAabb;
+        m_shapeIsScaled = other.m_shapeIsScaled;
+        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
+        m_shapeConvexRadius = other.m_shapeConvexRadius;
+        m_shapeScale = other.m_shapeScale;
+        m_shapeScaleOffset = other.m_shapeScaleOffset;
+    }
+
+    hkPadSpu<const void*> m_body;                 // 00
+    hkPadSpu<const hknpShape*> m_rootShape;       // 08
+    hkPadSpu<const hknpShape*> m_parentShape;     // 10
+    hknpShapeKeyPath m_shapeKeyPath;    // 18
+    hkPadSpu<const hkTransform*> m_shapeToWorld;  // 20
+    hkPadSpu<const void*> m_shapeAabb;            // 28
+    hkPadSpu<float> m_shapeConvexRadius;          // 30
+    hkPadSpu<int> m_shapeIsScaled;                // 34
+    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
+    hkVector4 m_shapeScale;             // 40
+    hkVector4 m_shapeScaleOffset;       // 50
+};
+
+// stand-in: the target of the query and its filter data
+struct hknpQueryFilterData {
+    uint64_t q0;
+    uint64_t q1;
+};
+
+struct QueryTarget {
+    uint64_t q00;                       // 00
+    hknpQueryFilterData m_filterData;   // 08
+    uint64_t q18;                       // 18
+    const hknpShape* m_shape;           // 20
+    uint64_t q28;                       // 28
+    uint64_t q30;                       // 30
+};
+
+// stand-in: hknpShapeTagCodec
+struct hknpShapeTagCodec {
+    virtual void vf00();
+    virtual void vf08();
+    virtual void vf10();
+    virtual void vf18();
+    virtual void vf20();
+    virtual void decode(uint16_t shapeTag, int context, const void* body, const hknpShape* rootShape,
+        const hknpShape* parentShape, uint32_t shapeKey, const hknpShape* shape, hknpQueryFilterData* filterData);
+};
+
+struct hknpCollisionQueryContext;
+
+// stand-in: the dispatcher of shape queries
+struct hknpCollisionQueryDispatcher {
+    // runs the query against a shape (not bound yet)
+    void hknpCollisionQueryDispatcherBase_getClosestPoints(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+        const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget,
+        bool swapped, void* collector);
+};
+
+struct hknpCollisionQueryContext {
+    hknpCollisionQueryDispatcher* m_dispatcher;     // 00
+    hknpShapeTagCodec* m_shapeTagCodec;             // 08
+};
+
+// src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
+void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext* context, const QueryTarget& target, const hknpShapeQueryInfo& targetInfo,
+    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransform& queryToTarget, bool swapped,
+    void* collector)
+{
+    const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
+    for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
+        const hknpShapeInstance& instance = shape->m_instances[it.getIndex()];
+
+        hkTransform queryToInstance;
+        queryToInstance.hkTransformf_setMul(queryToTarget, instance.m_transform);
+
+        hkTransform instanceToWorld;
+        SetMul(instanceToWorld, *targetInfo.m_shapeToWorld, instance.m_transform);
+
+        const hknpShape* childShape = instance.m_shape;
+        hknpShapeQueryInfo instanceInfo = targetInfo;
+        instanceInfo.m_shapeKeyPath.appendSubKey(it.getIndex(), shape->m_numShapeKeyBits);
+        instanceInfo.m_shapeToWorld = &instanceToWorld;
+        instanceInfo.m_shapeAabb = 0;
+        instanceInfo.m_shapeConvexRadius = childShape->m_convexRadius;
+
+        __m128 scale = instance.m_scale.m_quad;
+        __m128 diff = _mm_sub_ps(scale, g_vectorfConstants_3_m128_f32_0.m_quad);
+        diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
+        if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
+            instanceInfo.m_shapeIsScaled = 1;
+            instanceInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceInfo.m_shapeScale.m_quad = scale;
+            instanceInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
+        }
+
+        QueryTarget instanceTarget = target;
+        instanceTarget.m_shape = childShape;
+        if (context->m_shapeTagCodec)
+            context->m_shapeTagCodec->decode(instance.m_shapeTag, 4, targetInfo.m_body, targetInfo.m_rootShape, shape,
+                instanceInfo.m_shapeKeyPath.m_key, childShape, &instanceTarget.m_filterData);
+
+        context->m_dispatcher->hknpCollisionQueryDispatcherBase_getClosestPoints(context, instanceTarget, instanceInfo, query, queryInfo, queryFilterData,
+            queryToInstance, swapped, collector);
+    }
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsShape_ViewCaster
+
+// @f4 0x1409e1640
+namespace ns_hknpClosestPointFuncs_compoundVsCompound_ViewCaster {
+struct DispatchField
+{
+    uint8_t unknown000[0x12];
+    uint8_t unknown012;
+};
+
+struct DispatchSource
+{
+    uint8_t unknown000[0x20];
+    DispatchField* unknown020;
+};
+
+void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
+void hknpClosestPointFuncs_compoundVsShape_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
+
+void hknpClosestPointFuncs_compoundVsCompound_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+{
+    if (source->unknown020->unknown012 > context->unknown012)
+        hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(object, source, count, context, value, index, flags, mode, data);
+    else
+        hknpClosestPointFuncs_compoundVsShape_ViewCaster(object, source, count, context, value, index, flags, mode, data);
+}
+}   // namespace ns_hknpClosestPointFuncs_compoundVsCompound_ViewCaster
+
+// @f4 0x1409e16b0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCastShapeFuncs_castShapeConvex_ViewCaster {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hknpBodyIdDiscriminant {};
+typedef hkHandle<hkUint32, 0x7fffffff, hknpBodyIdDiscriminant> hknpBodyId;
+
+struct hknpMaterialIdDiscriminant {};
+typedef hkHandle<hkUint16, 0xffff, hknpMaterialIdDiscriminant> hknpMaterialId;
+
+struct hknpQueryFilterData {
+    hknpMaterialId m_materialId;             // 0x00
+    hkUint16 m_pad02;                        // 0x02
+    hkUint32 m_collisionFilterInfo;          // 0x04
+    hkUint64 m_userData;                     // 0x08
+};
+
+struct hknpCollisionQuery {
+    const class hknpCollisionFilter* m_filter; // 0x00
+    hknpQueryFilterData m_filterData;          // 0x08
+    hkUint8 m_levelOfDetail;                   // 0x18
+    hkUint8 m_pad19[7];                        // 0x19
+};
+
+struct hknpShapeKeyPath {
+    hkUint32 m_key;  // 0x00
+    hkInt32 m_size;  // 0x04
+};
+
+class hknpBody {
+public:
+    hkTransformf m_transform;                 // 0x00
+    hkUint32 m_flags;                         // 0x40
+    hkUint32 m_collisionFilterInfo;           // 0x44
+    const class hknpShape* m_shape;           // 0x48
+    hkUint8 m_aabb[16];                       // 0x50
+    hknpBodyId m_id;                          // 0x60
+    __forceinline hknpBodyId getId() const { return m_id; }
+    hkUint8 m_pad64[0x2c];                    // 0x64
+};
+
+class hkcdVertex : public hkVector4f {
+};
+
+struct hkRelArrayHeader {
+    hkUint16 m_size;
+    hkUint16 m_offset;
+    __forceinline const hkcdVertex* begin() const {
+        return reinterpret_cast<const hkcdVertex*>(
+            reinterpret_cast<const char*>(this) + m_offset);
+    }
+};
+
+class hknpConvexShape {
+public:
+    hkUint8 m_pad00[0x14];                    // 0x00
+    hkFloat32 m_convexRadius;                 // 0x14
+    hkUint8 m_pad18[0x18];                    // 0x18
+    union {
+        struct {
+            hkUint16 m_numVertices;                   // 0x30
+            hkUint16 m_verticesOffset;                // 0x32
+        };
+        hkRelArrayHeader m_vertices;
+    };
+
+    __forceinline const hkcdVertex* getVertices() const {
+        return m_vertices.begin();
+    }
+};
+
+struct hknpShapeCastQuery : public hknpCollisionQuery {
+    const hknpConvexShape* m_shape;           // 0x20
+    hkUint8 m_pad28[0x18];                    // 0x28
+    hkVector4f m_ray;                         // 0x40
+    hkUint8 m_pad50[0x10];                    // 0x50
+    hkFloat32 m_maxExtraPenetration;          // 0x60
+    hkFloat32 m_startFraction;                // 0x64
+    hkFloat32 m_accuracy;                     // 0x68
+};
+
+struct hknpShapeQueryInfo {
+    const hknpBody* m_body;                   // 0x00
+    const class hknpShape* m_rootShape;       // 0x08
+    const class hknpShape* m_parentShape;     // 0x10
+    hknpShapeKeyPath m_shapeKeyPath;          // 0x18
+    const hkTransformf* m_shapeToWorld;       // 0x20
+    const void* m_scalingInternals;           // 0x28
+    hkFloat32 m_scaledRadius;                 // 0x30
+    hkBool32 m_isScaled;                      // 0x34
+    hkUint64 m_pad38;                         // 0x38
+    hkVector4f m_scale;                       // 0x40
+    hkVector4f m_offset;                      // 0x50
+};
+
+struct hknpCollisionResult {
+    struct BodyInfo {
+        hknpBodyId m_bodyId;                  // 0x00
+        hknpMaterialId m_shapeMaterialId;     // 0x04
+        hkUint16 m_pad06;                     // 0x06
+        hkUint32 m_shapeKey;                  // 0x08
+        hkUint32 m_shapeCollisionFilterInfo;  // 0x0c
+        hkUint64 m_shapeUserData;             // 0x10
+
+        __forceinline BodyInfo()
+            : m_bodyId(0x7fffffff)
+            , m_shapeKey(0xffffffffU)
+        {
+            m_shapeMaterialId = hknpMaterialId(0xffff);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+        }
+    };
+
+    hkVector4f m_position;                    // 0x00
+    hkVector4f m_normal;                      // 0x10
+    hkFloat32 m_fraction;                     // 0x20
+    hkUint32 m_pad24;                         // 0x24
+    BodyInfo m_queryBodyInfo;                 // 0x28
+    BodyInfo m_hitBodyInfo;                   // 0x40
+    hkUint64 m_queryType;                     // 0x58
+
+    __forceinline hknpCollisionResult()
+    {
+        m_position.setZero();
+        m_normal.setZero();
+        m_fraction = 3.402820018375656e38f;
+    }
+};
+
+class hknpCollisionQueryCollector : public hkBaseObject {
+public:
+    virtual void reset() = 0;                                  // 0x10
+    virtual void addHit(const hknpCollisionResult& hit) = 0;   // 0x18
+    virtual bool hasHit() const = 0;                           // 0x20
+    virtual int getNumHits() const = 0;                        // 0x28
+    virtual const hknpCollisionResult* getHits() const = 0;    // 0x30
+
+    hkInt32 m_numHits;                        // 0x08
+    hkSimdFloat32 m_earlyOutThreshold;        // 0x10
+};
+
+namespace hkcdGsk {
+    enum GetClosestPointStatus {
+        GET_CLOSEST_POINT_STATUS_OK = 0
+    };
+
+    struct GetClosestPointInput {
+        hkTransformf m_aTb;                   // 0x00
+        hkUint32 m_enableGjk;                 // 0x40
+        hkUint32 m_pad44[3];                  // 0x44
+        hkSimdFloat32 m_maxDistance;          // 0x50
+        hkFloat32 m_tolerance;                // 0x60
+        hkUint32 m_pad64[3];                  // 0x64
+    };
+
+    struct Cache {
+        hkUint8 m_data[4];                    // 0x00
+        hkUint8 m_gskFlags;                   // 0x04
+    };
+
+    struct GetClosestPointOutput {
+        hkSimdFloat32 m_distance;             // 0x00
+        hkVector4f m_normalInA;               // 0x10
+        hkVector4f m_closestPointOnA;         // 0x20
+    };
+
+    GetClosestPointStatus __cdecl getClosestPoint(
+        const hkcdVertex* vertsA,
+        int numVertsA,
+        const hkcdVertex* vertsB,
+        int numVertsB,
+        const GetClosestPointInput& input,
+        Cache* __restrict cache,
+        GetClosestPointOutput& output);
+}
+
+class hknpCollisionQueryContext;
+
+extern "C" {
+    extern const __m128 hkMath_hkSse_floatThree;
+    extern const __m128 hkMath_hkSse_floatHalf;
+}
+static __forceinline __m128 quadRsqrt23(const __m128& r)
+{
+    const __m128 e = _mm_rsqrt_ps(r);
+    const __m128 he = _mm_mul_ps(e, *reinterpret_cast<const __m128*>(&hkMath_hkSse_floatHalf));
+    const __m128 ree = _mm_mul_ps(_mm_mul_ps(r, e), e);
+    return _mm_mul_ps(he, _mm_sub_ps(*reinterpret_cast<const __m128*>(&hkMath_hkSse_floatThree), ree));
+}
+
+static __forceinline hkSimdFloat32 rsqrt23SetZero(const hkSimdFloat32& r)
+{
+    const __m128 equalsZero = _mm_cmple_ps(r.m_real, _mm_setzero_ps());
+    hkSimdFloat32 rNonZero = r;
+    const __m128 e = quadRsqrt23(rNonZero.m_real);
+    hkSimdFloat32 out; out.m_real = _mm_andnot_ps(equalsZero, e);
+    return out;
+}
+
+static __forceinline void setDiv12ZeroP_B(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    hkSimdFloat32 bNonZero = b;
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_real, z.m_real);
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP_B(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    hkVector4f bNonZero = b;
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(bNonZero.m_quad, z.m_real);
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkSimdFloat32& self, hkSimdFloat32Parameter a, hkSimdFloat32Parameter b, hkSimdFloat32Parameter z) {
+    const hkSingleFloat32 equalsZero = _mm_cmpeq_ps(b.m_real, z.m_real);
+    hkSimdFloat32 bNonZero = b;
+    hkSingleFloat32 e;
+    hkSimdReal_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_real = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void setDiv12ZeroP(hkVector4f& self, hkVector4fParameter a, hkVector4fParameter b, hkSimdFloat32Parameter z) {
+    const hkQuadFloat32 equalsZero = _mm_cmpeq_ps(b.m_quad, z.m_real);
+    hkVector4f bNonZero = b;
+    hkQuadFloat32 e;
+    hkVector4_AdvancedInterface::unrollf_setDiv<HK_ACC_12_BIT, HK_DIV_IGNORE>::apply(e, a, bNonZero);
+    self.m_quad = _mm_andnot_ps(equalsZero, e);
+}
+static __forceinline void closestPointOnTriangleRef(
+    const hkVector4f& p,
+    const hkcdVertex* targetVerts,
+    hkVector4f& closestPoint,
+    hkSimdFloat32Parameter zeroParam)
+{
+    hkVector4f zeroVec;
+    zeroVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_0>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MINUS_MAX>());
+    hkVector4f oneVec;
+    oneVec.setXYZ_W(
+        hkVector4f::getConstant<HK_QUADREAL_1>(),
+        hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
+
+    const hkVector4f v0 = targetVerts[0];
+    const hkVector4f v1 = targetVerts[1];
+    const hkVector4f v2 = targetVerts[2];
+
+    hkVector4f e01; e01.setSub(v1, v0);
+    hkVector4f e12; e12.setSub(v2, v1);
+    hkVector4f e20; e20.setSub(v0, v2);
+    hkVector4f p0; p0.setSub(p, v0);
+    hkVector4f p2; p2.setSub(p, v2);
+    hkVector4f p1; p1.setSub(p, v1);
+
+    hkVector4f n; n.setCross(e01, e12);
+    hkVector4f c0; c0.setCross(e01, p0);
+    hkVector4f c1; c1.setCross(e12, p1);
+    hkVector4f c2; c2.setCross(e20, p2);
+
+    hkVector4f dots;
+    hkVector4fUtil::dot3_3vs3(c0, n, c1, n, c2, n, dots);
+
+    if (dots.greater(zeroVec).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()) {
+        const hkSimdFloat32 nLenSq = n.lengthSquared<3>();
+        const hkSimdFloat32 nDotP0 = n.dot<3>(p0);
+        hkSimdFloat32 d;
+        setDiv12ZeroP_B(d, nDotP0, nLenSq, zeroParam);
+        closestPoint.setSubMul(p, n, d);
+    } else {
+        hkVector4f edgeLenSq;
+        hkVector4fUtil::dot3_3vs3(e01, e01, e12, e12, e20, e20, edgeLenSq);
+        hkVector4f edgeDots;
+        hkVector4fUtil::dot3_3vs3(p0, e01, p1, e12, p2, e20, edgeDots);
+
+        hkVector4f t;
+        setDiv12ZeroP_B(t, edgeDots, edgeLenSq, zeroParam);
+        hkVector4fComparison cmp = t.less(oneVec);
+        t.setSelect(cmp, t, oneVec);
+        t.setMax(zeroVec, t);
+
+        hkVector4f d1; d1.setSubMul(p1, e12, t.getComponent<1>());
+        hkVector4f d2; d2.setSubMul(p2, e20, t.getComponent<2>());
+        hkVector4f d0; d0.setSubMul(p0, e01, t.getComponent<0>());
+
+        const hkSimdFloat32 len0 = d0.lengthSquared<3>();
+        const hkSimdFloat32 len1 = d1.lengthSquared<3>();
+        hkVector4fComparison cmp01 = len0.less(len1);
+        hkVector4f bestD;
+        bestD.setSelect(cmp01, d0, d1);
+        const hkSimdFloat32 len2 = d2.lengthSquared<3>();
+        const hkSimdFloat32 lenBest = bestD.lengthSquared<3>();
+        hkVector4fComparison cmp2 = lenBest.less(len2);
+        bestD.setSelect(cmp2, bestD, d2);
+        closestPoint.setSub(p, bestD);
+    }
+}
+
+static __forceinline bool sphereVsTriangleStep(
+    const hkTransformf& curBToA,
+    const hkcdVertex* queryVerts,
+    const hkcdVertex* targetVerts,
+    const hkSimdFloat32& zero,
+    const hkSimdFloat32& combinedRadius,
+    const hkSimdFloat32& radB,
+    hkSimdFloat32& bestFrac,
+    hkVector4f& hitPos,
+    hkVector4f& hitNormal)
+{
+    hkVector4f b0; b0.setMul(curBToA.getColumn<0>(), queryVerts[0].getComponent<0>());
+    hkVector4f b1; b1.setMul(curBToA.getColumn<1>(), queryVerts[0].getComponent<1>());
+    hkVector4f b2; b2.setMul(curBToA.getColumn<2>(), queryVerts[0].getComponent<2>());
+    hkVector4f p;
+    p.setAdd(b0, b1);
+    p.add(b2);
+    p.add(curBToA.getTranslation());
+    hkVector4f closestPoint;
+    closestPointOnTriangleRef(p, targetVerts, closestPoint, zero);
+    hkVector4f normalInA;
+    normalInA.setSub(p, closestPoint);
+    const hkSimdFloat32 len2 = normalInA.lengthSquared<3>();
+    const hkSimdFloat32 lenInv = rsqrt23SetZero(len2);
+    normalInA.mul(lenInv);
+    const hkSimdFloat32 rawDist = len2 * lenInv;
+    hkSimdFloat32 dist;
+    dist.setSub(rawDist, combinedRadius);
+    if (dist >= bestFrac) {
+        return false;
+    }
+    hitPos.setAddMul(closestPoint, normalInA, radB);
+    hitNormal = normalInA;
+    bestFrac = dist;
+    return true;
+}
+
+static __forceinline void loadBothRadiiSwapOrder(
+    hkFloat32 t, hkFloat32 q,
+    hkSimdFloat32& combined, hkSimdFloat32& radB)
+{
+    __m128 tb = _mm_load_ss(&t);
+    __m128 qa = _mm_load_ss(&q);
+    qa = _mm_shuffle_ps(qa, qa, 0);
+    tb = _mm_shuffle_ps(tb, tb, 0);
+    radB.m_real = tb;
+    combined.m_real = _mm_add_ps(qa, tb);
+}
+
+static __forceinline hkSimdFloat32 byvalFromFloat(hkFloat32 val)
+{
+    return hkSimdFloat32::fromFloat(val);
+}
+
+static __forceinline hkSimdFloat32 simdFromFloatVal(hkFloat32 val)
+{
+    hkSimdFloat32 r;
+    r.m_real = _mm_set1_ps(val);
+    return r;
+}
+
+static __forceinline const hkcdVertex* scaleVerticesPtr(
+    const hkcdVertex* srcVerts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    hkcdVertex* dst = hkAllocateStack<hkcdVertex>(numVerts);
+    const hkcdVertex* src = srcVerts;
+    hkInt64 n = numVerts;
+    if (numVerts > 0) {
+        hkInt64 diff = reinterpret_cast<const char*>(dst) - reinterpret_cast<const char*>(src);
+        do {
+            const __m128 sc = _mm_load_ps(reinterpret_cast<const float*>(&info.m_scale));
+            const hkcdVertex cur = *src;
+            hkVector4f v;
+            v.m_quad = _mm_mul_ps(sc, cur.m_quad);
+            v.add(info.m_offset);
+            reinterpret_cast<hkcdVertex*>(const_cast<char*>(reinterpret_cast<const char*>(src) + diff))->setXYZ_W(v, cur);
+            ++src;
+            --n;
+        } while (n != 0);
+    }
+    return dst;
+}
+
+static __forceinline void freeScaledVertices(
+    const hkcdVertex* verts,
+    int numVerts,
+    const hknpShapeQueryInfo& info)
+{
+    if (info.m_isScaled) {
+        hkDeallocateStack<hkcdVertex>(const_cast<hkcdVertex*>(verts), numVerts);
+    }
+}
+
+static __forceinline void fillCollisionResult(
+    hknpCollisionResult& hit,
+    const hkVector4f& posLocal,
+    const hkVector4f& normalLocal,
+    hkSimdFloat32Parameter fraction,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    hkUint64 queryType)
+{
+    (void)targetShape;
+    hit.m_queryType = queryType;
+    hit.m_position._setTransformedPos(*targetShapeInfo.m_shapeToWorld, posLocal);
+    hit.m_normal._setRotatedDir(targetShapeInfo.m_shapeToWorld->getRotation(), normalLocal);
+    hit.m_fraction = fraction.getReal();
+    {
+        const hknpBodyId& qBodyId = queryShapeInfo.m_body ? queryShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_queryBodyInfo.m_bodyId = qBodyId;
+    }
+    hit.m_queryBodyInfo.m_shapeKey = queryShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_queryBodyInfo.m_shapeMaterialId = query.m_filterData.m_materialId;
+    hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = query.m_filterData.m_collisionFilterInfo;
+    hit.m_queryBodyInfo.m_shapeUserData = query.m_filterData.m_userData;
+    {
+        const hknpBodyId& tBodyId = targetShapeInfo.m_body ? targetShapeInfo.m_body->getId() : hknpBodyId(0x7fffffff);
+        hit.m_hitBodyInfo.m_bodyId = tBodyId;
+    }
+    hit.m_hitBodyInfo.m_shapeKey = targetShapeInfo.m_shapeKeyPath.m_key;
+    hit.m_hitBodyInfo.m_shapeMaterialId = targetFilterData.m_materialId;
+    hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetFilterData.m_collisionFilterInfo;
+    hit.m_hitBodyInfo.m_shapeUserData = targetFilterData.m_userData;
+}
+
+// src: PC_PDB_2019 0x1409e16b0
+void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
+    hknpCollisionQueryContext* /*queryContext*/,
+    const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpConvexShape* targetShape,
+    const hknpQueryFilterData& targetFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo,
+    const hkTransformf& bToA,
+    bool /*queryAndTargetSwapped*/,
+    hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector)
+{
+    bool hitFound = false;
+    const hknpConvexShape* queryShape = query.m_shape;
+    hkTransformf curBToA = bToA;
+    hkSimdFloat32 bestFrac = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+    const hkcdVertex* queryVerts = queryShape->getVertices();
+    int numTargetVerts = targetShape->m_numVertices;
+    hkSimdFloat32 frac; frac.setZero();
+    hkSimdFloat32 maxPen = byvalFromFloat(query.m_maxExtraPenetration);
+    hkFloat32 targetRadius = targetShape->m_convexRadius;
+    int numQueryVerts = queryShape->m_numVertices;
+    hkVector4f hitNormal; hitNormal.setZero();
+    hkSimdFloat32 zero; zero.setZero();
+    hkFloat32 queryRadius = queryShape->m_convexRadius;
+    hkVector4f hitPos; hitPos.setZero();
+    const hkcdVertex* targetVerts = targetShape->getVertices();
+    hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
+    if (queryShapeInfo.m_isScaled) {
+        queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
+        queryRadius = queryShapeInfo.m_scaledRadius;
+    }
+    if (targetShapeInfo.m_isScaled) {
+        targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
+        targetRadius = targetShapeInfo.m_scaledRadius;
+    }
+
+    int iter = 0;
+    hkSimdFloat32 radB, combinedRadius;
+    loadBothRadiiSwapOrder(targetRadius, queryRadius, combinedRadius, radB);
+
+    do {
+        if (numQueryVerts == 1 && numTargetVerts == 3) {
+            if (!sphereVsTriangleStep(curBToA, queryVerts, targetVerts, zero, combinedRadius, radB, bestFrac, hitPos, hitNormal)) {
+                break;
+            }
+        } else {
+            hkcdGsk::GetClosestPointInput input;
+            input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            input.m_aTb = curBToA;
+            input.m_enableGjk = 1;
+            input.m_tolerance = 1.4f;
+
+            hkcdGsk::Cache cache;
+            *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
+            cache.m_gskFlags = 0x41;
+
+            hkcdGsk::GetClosestPointOutput output;
+            hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
+                targetVerts, numTargetVerts,
+                queryVerts, numQueryVerts,
+                input, &cache, output);
+            hkSimdFloat32 dist;
+            dist.setSub(output.m_distance, combinedRadius);
+            if (st > 4 || dist >= bestFrac) {
+                break;
+            }
+            hitPos.setSubMul(output.m_closestPointOnA, output.m_normalInA, radB);
+            hitNormal.setNeg<4>(output.m_normalInA);
+            bestFrac = dist;
+        }
+
+        hkSimdFloat32 accuracy = byvalFromFloat(query.m_accuracy);
+        hkSimdFloat32 distWithAcc;
+        distWithAcc.setAdd(bestFrac, accuracy);
+
+        if (iter == 0 && startCollector != 0 && bestFrac <= startThresh) {
+            hknpCollisionResult hit;
+            fillCollisionResult(
+                hit, hitPos, hitNormal, bestFrac,
+                query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 4);
+            startCollector->addHit(hit);
+        }
+
+        if (distWithAcc <= maxPen) {
+            hitFound = true;
+            break;
+        }
+        curBToA.getTranslation() = query.m_ray;
+        hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
+        if (proj >= zero) {
+            break;
+        }
+        hkSimdFloat32 step;
+        step.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(distWithAcc, proj);
+        hkSimdFloat32 nextFrac;
+        nextFrac.setSub(frac, step);
+        if (nextFrac > collector->m_earlyOutThreshold) {
+            break;
+        }
+        curBToA.getTranslation().mul(nextFrac);
+        curBToA.getTranslation().add(bToA.getTranslation());
+        frac = nextFrac;
+        ++iter;
+    } while (iter < 0x100);
+
+    freeScaledVertices(targetVerts, numTargetVerts, targetShapeInfo);
+    freeScaledVertices(queryVerts, numQueryVerts, queryShapeInfo);
+
+    if (hitFound) {
+        hknpCollisionResult hit;
+        fillCollisionResult(
+            hit, hitPos, hitNormal, frac,
+            query, queryShapeInfo, targetShape, targetFilterData, targetShapeInfo, 2);
+        collector->addHit(hit);
+    }
+}
+}   // namespace ns_hknpCastShapeFuncs_castShapeConvex_ViewCaster
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x1409e2290
-namespace ns_lambda_799fa35f_operator_call {
+namespace ns_ViewCaster_lambda_799fa35f_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_799fa35f_operator_call(VisitedItem* const& item)
+uint32_t ViewCaster_lambda_799fa35f_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_799fa35f_operator_call
+}   // namespace ns_ViewCaster_lambda_799fa35f_operator_call
 
 // @f4 0x1409e22c0
-namespace ns_lambda_f4ea12b0_operator_call {
+namespace ns_ViewCaster_lambda_f4ea12b0_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item to its handler and asks for the next.
-uint32_t lambda_f4ea12b0_operator_call(VisitedItem* const& item)
+uint32_t ViewCaster_lambda_f4ea12b0_operator_call(VisitedItem* const& item)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(item);
     return 1;
 }
-}   // namespace ns_lambda_f4ea12b0_operator_call
+}   // namespace ns_ViewCaster_lambda_f4ea12b0_operator_call
 
 // @f4 0x1409e2330
 namespace ns_IsPreferrablePickTarget {
@@ -566,7 +1996,7 @@ bool IsPreferrablePickTarget(void* first, void* second)
 }   // namespace ns_IsPreferrablePickTarget
 
 // @f4 0x1409e2380
-namespace ns_lambda_49e2f1db_operator_call {
+namespace ns_ViewCaster_lambda_49e2f1db_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -580,24 +2010,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_49e2f1db_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_49e2f1db_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_49e2f1db_operator_call
+}   // namespace ns_ViewCaster_lambda_49e2f1db_operator_call
 
 // @f4 0x1409e2400
-namespace ns_lambda_eb40c884_operator_call {
+namespace ns_ViewCaster_lambda_eb40c884_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -611,24 +2041,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_eb40c884_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_eb40c884_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_eb40c884_operator_call
+}   // namespace ns_ViewCaster_lambda_eb40c884_operator_call
 
 // @f4 0x1409e2480
-namespace ns_lambda_c2f13101_operator_call {
+namespace ns_ViewCaster_lambda_c2f13101_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -642,24 +2072,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_c2f13101_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool ViewCaster_lambda_c2f13101_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_c2f13101_operator_call
+}   // namespace ns_ViewCaster_lambda_c2f13101_operator_call
 
 // @f4 0x1409e2510
-namespace ns_lambda_4d2f84cf_operator_call {
+namespace ns_ViewCaster_lambda_4d2f84cf_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -667,26 +2097,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4d2f84cf_operator_call(void* context, ManagedObject* const& object)
+bool ViewCaster_lambda_4d2f84cf_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4d2f84cf_operator_call
+}   // namespace ns_ViewCaster_lambda_4d2f84cf_operator_call
 
 // @f4 0x1409e2560
-namespace ns_lambda_4d2f84cf_helper_func_cdecl {
+namespace ns_ViewCaster_lambda_4d2f84cf_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -694,51 +2124,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4d2f84cf_helper_func_cdecl(ManagedObject* const& object)
+bool ViewCaster_lambda_4d2f84cf_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4d2f84cf_helper_func_cdecl
+}   // namespace ns_ViewCaster_lambda_4d2f84cf_helper_func_cdecl
 
 // @f4 0x1409e25e0
-namespace ns_lambda_add2af96_operator_call {
+namespace ns_ViewCaster_lambda_add2af96_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_add2af96_operator_call(void*, void** handle)
+bool ViewCaster_lambda_add2af96_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_add2af96_operator_call
+}   // namespace ns_ViewCaster_lambda_add2af96_operator_call
 
 // @f4 0x1409e2600
-namespace ns_lambda_add2af96_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ViewCaster_lambda_add2af96_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_add2af96_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool ViewCaster_lambda_add2af96_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_add2af96_helper_func_cdecl
+}   // namespace ns_ViewCaster_lambda_add2af96_helper_func_cdecl
 
 // @f4 0x1409e2670
-namespace ns_lambda_afd38710_operator_call {
+namespace ns_ViewCaster_lambda_afd38710_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -746,26 +2176,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_afd38710_operator_call(void* context, ManagedObject* const& object)
+bool ViewCaster_lambda_afd38710_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_afd38710_operator_call
+}   // namespace ns_ViewCaster_lambda_afd38710_operator_call
 
 // @f4 0x1409e26c0
-namespace ns_lambda_afd38710_helper_func_cdecl {
+namespace ns_ViewCaster_lambda_afd38710_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -773,26 +2203,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_afd38710_helper_func_cdecl(ManagedObject* const& object)
+bool ViewCaster_lambda_afd38710_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_afd38710_helper_func_cdecl
+}   // namespace ns_ViewCaster_lambda_afd38710_helper_func_cdecl
 
 // @f4 0x1409e2760
-namespace ns_lambda_fa875928_operator_call {
+namespace ns_ViewCaster_lambda_fa875928_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -810,31 +2240,31 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_fa875928_operator_call(TypeMatcher* matcher, Form** slot)
+int ViewCaster_lambda_fa875928_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_fa875928_operator_call
+}   // namespace ns_ViewCaster_lambda_fa875928_operator_call
 
 // @f4 0x1409e27a0
-namespace ns_lambda_4cb1c43f_operator_call {
+namespace ns_ViewCaster_lambda_4cb1c43f_operator_call {
 class VisitedItem;
 
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(VisitedItem* item);  // handles one item
 
 // src: reasoned name (one instance of a visitor template). Hands the item its holder points at to the handler and
 // asks for the next.
-uint32_t lambda_4cb1c43f_operator_call(VisitedItem* const* const& holder)
+uint32_t ViewCaster_lambda_4cb1c43f_operator_call(VisitedItem* const* const& holder)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*holder);
     return 1;
 }
-}   // namespace ns_lambda_4cb1c43f_operator_call
+}   // namespace ns_ViewCaster_lambda_4cb1c43f_operator_call
 
 // @f4 0x1409e27e0
-namespace ns_lambda_6ef69c79_operator_call {
+namespace ns_ViewCaster_lambda_6ef69c79_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -852,13 +2282,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_6ef69c79_operator_call(TypeMatcher* matcher, Form** slot)
+int ViewCaster_lambda_6ef69c79_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_6ef69c79_operator_call
+}   // namespace ns_ViewCaster_lambda_6ef69c79_operator_call
 
 // @f4 0x1409e2810
 namespace ns_ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent {
@@ -916,14 +2346,14 @@ bool ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent(LockedReady
 }   // namespace ns_ConditionalClearValue_BSTValueEventSource_ViewCasterUpdateEvent
 
 // @f4 0x1409e2900
-namespace ns_Find_ViewCaster {
+namespace ns_Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_ViewCaster(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -933,17 +2363,17 @@ int32_t Find_ViewCaster(const PointerArray* array, void* const& item, uint32_t s
     }
     return index;
 }
-}   // namespace ns_Find_ViewCaster
+}   // namespace ns_Find_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1409e2950
-namespace ns_Find_ViewCaster_2 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_ViewCaster_2(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -953,17 +2383,17 @@ int32_t Find_ViewCaster_2(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_ViewCaster_2
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e29a0
-namespace ns_Find_ViewCaster_3 {
+namespace ns_Find_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_ViewCaster_3(const PointerArray* array, void* const& item, uint32_t start)
+int32_t Find_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item, uint32_t start)
 {
     int32_t index = -1;
     for (uint32_t i = start; i < array->size && index == -1; ++i) {
@@ -973,17 +2403,17 @@ int32_t Find_ViewCaster_3(const PointerArray* array, void* const& item, uint32_t
     }
     return index;
 }
-}   // namespace ns_Find_ViewCaster_3
+}   // namespace ns_Find_ViewCasterUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1409e29f0
-namespace ns_Find_ViewCaster_4 {
+namespace ns_Find_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item equal to
 // item, or -1.
-int32_t Find_ViewCaster_4(const PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -993,100 +2423,100 @@ int32_t Find_ViewCaster_4(const PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_ViewCaster_4
+}   // namespace ns_Find_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e2a40
-namespace ns_BSTSingletonSDM_InitSDM_ViewCaster {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCaster(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_25;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_117;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_ViewCaster(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_117) {
-        BSTSingletonSDMBase_pinstanceS_117 = BSTGlobalEvent_EventSource_ctor_ViewCaster(&BSTSingletonSDMOpStaticBuffer_cBuffer_25, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_ViewCaster
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e2a70
-namespace ns_BSTSingletonSDM_InitSDM_ViewCaster_2 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_26;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_118;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_ViewCaster_2(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_118) {
-        BSTSingletonSDMBase_pinstanceS_118 = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_26, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_ViewCaster_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e2aa0
-namespace ns_BSTSingletonSDMBase_InitSDM_ViewCaster {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCaster(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_25;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_117;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_ViewCaster(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_117) {
-        BSTSingletonSDMBase_pinstanceS_117 = BSTGlobalEvent_EventSource_ctor_ViewCaster(&BSTSingletonSDMOpStaticBuffer_cBuffer_25, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_ViewCaster
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e2ad0
-namespace ns_BSTSingletonSDMBase_InitSDM_ViewCaster_2 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_26;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_118;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_ViewCaster_2(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_118) {
-        BSTSingletonSDMBase_pinstanceS_118 = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_26, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_ViewCaster_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent
 
 // @f4 0x1409e2b00
-namespace ns_IsInArray_ViewCaster {
+namespace ns_IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ViewCaster(const PointerArray* array, void* const& item)
+bool IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1096,16 +2526,16 @@ bool IsInArray_ViewCaster(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_ViewCaster
+}   // namespace ns_IsInArray_BSTValueRequestEvent_ViewCasterUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1409e2b60
-namespace ns_IsInArray_ViewCaster_2 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ViewCaster_2(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1115,16 +2545,16 @@ bool IsInArray_ViewCaster_2(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_ViewCaster_2
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e2bc0
-namespace ns_IsInArray_ViewCaster_3 {
+namespace ns_IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ViewCaster_3(const PointerArray* array, void* const& item)
+bool IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1134,16 +2564,16 @@ bool IsInArray_ViewCaster_3(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_ViewCaster_3
+}   // namespace ns_IsInArray_ViewCasterUpdateEvent_ArrayEqualFunctor
 
 // @f4 0x1409e2c20
-namespace ns_IsInArray_ViewCaster_4 {
+namespace ns_IsInArray_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_ViewCaster_4(const PointerArray* array, void* const& item)
+bool IsInArray_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1153,22 +2583,22 @@ bool IsInArray_ViewCaster_4(const PointerArray* array, void* const& item)
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_ViewCaster_4
+}   // namespace ns_IsInArray_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e2c80
 namespace ns_BSTGlobalEvent_Notify_ViewCasterUpdateEvent {
 // BSTGlobalEvent_Notify_ViewCasterUpdateEvent: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
-extern "C" void* BSTSingletonSDMBase_pinstanceS_118;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_26;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(void*, void*);
 extern "C" void BSTEventSource_ViewCasterUpdateEvent_Notify(void*, void*);
 
 void BSTGlobalEvent_Notify_ViewCasterUpdateEvent(void* self) {
-    void* p = BSTSingletonSDMBase_pinstanceS_118;
+    void* p = BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
     if (!p) {
-        p = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_26, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_118 = p;
+        p = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = p;
     }
     BSTEventSource_ViewCasterUpdateEvent_Notify((char*)p + 0x10, self);
 }
@@ -1177,17 +2607,17 @@ void BSTGlobalEvent_Notify_ViewCasterUpdateEvent(void* self) {
 // @f4 0x1409e2cd0
 namespace ns_BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent: lazy singleton accessor; stand-ins bind data by DAT_ symbols (L1/L10).
-extern "C" void* BSTSingletonSDMBase_pinstanceS_117;
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_25;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" void* BSTGlobalEvent_EventSource_ctor_ViewCaster(void*, void*);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" void* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(void*, void*);
 extern "C" void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(void*, void*);
 
 void BSTGlobalEvent_RegisterSink_BSTValueRequestEvent_ViewCasterUpdateEvent(void* self) {
-    void* p = BSTSingletonSDMBase_pinstanceS_117;
+    void* p = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
     if (!p) {
-        p = BSTGlobalEvent_EventSource_ctor_ViewCaster(&BSTSingletonSDMOpStaticBuffer_cBuffer_25, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_117 = p;
+        p = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, (char*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = p;
     }
     BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink((char*)p + 0x10, self);
 }
@@ -1312,18 +2742,18 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(CollisionDetector*
 }   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster
 
 // @f4 0x1409e2ed0
-namespace ns_BSTArray_ctor_ViewCaster {
+namespace ns_BSTArray_ctor_ViewCasterUpdateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_ViewCaster(Obj* self)
+Obj* BSTArray_ctor_ViewCasterUpdateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_ViewCaster
+}   // namespace ns_BSTArray_ctor_ViewCasterUpdateEvent
 
 // @f4 0x1409e2ef0
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_ctor {
@@ -1359,9 +2789,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1409e2f40 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1409e2f40();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -1370,7 +2800,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_1409e2f40::BSTEventSource_1409e2f40() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_ctor
@@ -1395,9 +2825,9 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_1409e2fb0 {
+class LocalBSTEventSource {
 public:
-    BSTEventSource_1409e2fb0();
+    LocalBSTEventSource();
     EventSourceSpinLock lock;
     EventSinkArray sinks;
     EventSinkArray pendingRegisters;
@@ -1406,7 +2836,7 @@ public:
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_1409e2fb0::BSTEventSource_1409e2fb0() : notifying(false)
+LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ViewCasterUpdateEvent_ctor
@@ -1414,10 +2844,10 @@ BSTEventSource_1409e2fb0::BSTEventSource_1409e2fb0() : notifying(false)
 // @f4 0x1409e32a0
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ctor {
 extern "C" void* BSTValueEventSource_ViewCasterUpdateEvent_vftable[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_117;
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_25[];
-extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_ViewCaster(void* guard, uint8_t* arg);
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent[];
+extern "C" uint8_t* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(void* guard, uint8_t* arg);
 extern "C" void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(void* mgrPlus10, void* self);
 extern "C" void BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent(void* self);
 
@@ -1448,16 +2878,16 @@ struct EventSource : EventSink, PadBase {
 // src: reasoned name
 EventSource::EventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_117) {
-        BSTSingletonSDMBase_pinstanceS_117 = BSTGlobalEvent_EventSource_ctor_ViewCaster(BSTSingletonSDMOpStaticBuffer_cBuffer_25, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
     }
-    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_117 + 0x10, this);
+    BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent + 0x10, this);
     BSTValueEventSource_ViewCasterUpdateEvent_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ctor
 
 // @f4 0x1409e3580
-namespace ns_BSTArray_dtor_ViewCaster {
+namespace ns_BSTArray_dtor_ViewCasterUpdateEvent {
 struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1466,11 +2896,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_ViewCaster();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_ViewCasterUpdateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::BSTArray_dtor_ViewCaster()
+void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::BSTArray_dtor_ViewCasterUpdateEvent()
 {
     if (data) {
         Deallocate();
@@ -1479,7 +2909,7 @@ void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::BSTArray_dto
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_ViewCaster
+}   // namespace ns_BSTArray_dtor_ViewCasterUpdateEvent
 
 // @f4 0x1409e35c0
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_dtor {
@@ -1601,7 +3031,7 @@ struct Object
 	unsigned char u40;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_117;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 extern void* BSTValueEventSource_ViewCasterUpdateEvent_vftable[];
 extern void* BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(unsigned __int64, Object*);
@@ -1610,7 +3040,7 @@ void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(Object*);
 void BSTValueEventSource_ViewCasterUpdateEvent_dtor(Object* apThis)
 {
 	apThis->pVtable = BSTValueEventSource_ViewCasterUpdateEvent_vftable;
-	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_117;
+	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 	if (v0)
 	{
 	BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(v0 + 0x10, apThis);
@@ -1629,39 +3059,39 @@ void BSTValueEventSource_ViewCasterUpdateEvent_dtor(Object* apThis)
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_dtor
 
 // @f4 0x1409e38c0
-namespace ns_BSTGlobalEvent_EventSource_dtor_ViewCaster {
+namespace ns_BSTGlobalEvent_EventSource_dtor_ViewCasterUpdateEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_117;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 
-struct EventSource1409e38c0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
 
-    void BSTGlobalEvent_EventSource_dtor_ViewCaster();
+    void BSTGlobalEvent_EventSource_dtor_ViewCasterUpdateEvent();
 };
 // BSTEventSource destructor.
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource1409e38c0::BSTGlobalEvent_EventSource_dtor_ViewCaster()
+void LocalEventSource::BSTGlobalEvent_EventSource_dtor_ViewCasterUpdateEvent()
 {
     BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_117 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = NULL;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_ViewCaster
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_ViewCasterUpdateEvent
 
 // @f4 0x1409e38f0
 namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_118;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
 
-struct EventSource1409e38f0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -1672,11 +3102,11 @@ struct EventSource1409e38f0 {
 void BSTEventSource_ViewCasterUpdateEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource1409e38f0::BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor()
 {
     BSTEventSource_ViewCasterUpdateEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_118 = NULL;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_dtor
 
@@ -1804,36 +3234,36 @@ bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator
 }   // namespace ns_BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator_ne
 
 // @f4 0x1409e3ac0
-namespace ns_BSTArray_operator_index_ViewCaster {
-// BSTArray_operator_index_ViewCaster: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
+namespace ns_BSTArray_operator_index_BSTValueRequestEvent {
+// BSTArray_operator_index_BSTValueRequestEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
 struct Object {
     uint64_t* data;  // 00
 
-    uint64_t* BSTArray_operator_index_ViewCaster(uint32_t a_index);
+    uint64_t* BSTArray_operator_index_BSTValueRequestEvent(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_operator_index_ViewCaster(uint32_t a_index)
+uint64_t* Object::BSTArray_operator_index_BSTValueRequestEvent(uint32_t a_index)
 {
     return &data[a_index];
 }
-}   // namespace ns_BSTArray_operator_index_ViewCaster
+}   // namespace ns_BSTArray_operator_index_BSTValueRequestEvent
 
 // @f4 0x1409e3ad0
-namespace ns_BSTArray_operator_index_ViewCaster_2 {
-// BSTArray_operator_index_ViewCaster_2: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
+namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent {
+// BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
 // src: reasoned (name unknown)
 struct Object {
     uint64_t* data;  // 00
 
-    uint64_t* BSTArray_operator_index_ViewCaster_2(uint32_t a_index);
+    uint64_t* BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t a_index);
 };
 
-uint64_t* Object::BSTArray_operator_index_ViewCaster_2(uint32_t a_index)
+uint64_t* Object::BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent(uint32_t a_index)
 {
     return &data[a_index];
 }
-}   // namespace ns_BSTArray_operator_index_ViewCaster_2
+}   // namespace ns_BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e3ae0
 namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_mul {
@@ -1863,23 +3293,23 @@ uintptr_t BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc(Objec
 }   // namespace ns_BSTArrayIterator_BSTEventSink_ViewCasterUpdateEvent_operator_inc
 
 // @f4 0x1409e3b00
-namespace ns_ArrayEqualFunctor_operator_call_ViewCaster {
-bool ArrayEqualFunctor_operator_call_ViewCaster(void* apThis, void** appLeft, void** appRight)
+namespace ns_ArrayEqualFunctor_operator_call_BSTValueRequestEvent {
+bool ArrayEqualFunctor_operator_call_BSTValueRequestEvent(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_operator_call_ViewCaster
+}   // namespace ns_ArrayEqualFunctor_operator_call_BSTValueRequestEvent
 
 // @f4 0x1409e3b10
-namespace ns_ArrayEqualFunctor_operator_call_ViewCaster_2 {
-bool ArrayEqualFunctor_operator_call_ViewCaster_2(void* apThis, void** appLeft, void** appRight)
+namespace ns_ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent {
+bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* apThis, void** appLeft, void** appRight)
 {
 	return *appLeft == *appRight;
 }
-}   // namespace ns_ArrayEqualFunctor_operator_call_ViewCaster_2
+}   // namespace ns_ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e3b20
-namespace ns_BSTEventSink_scalar_deleting_dtor_ViewCaster {
+namespace ns_BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1895,14 +3325,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTEventSink_scalar_deleting_dtor_ViewCaster(void** self, uint32_t flags) {
+void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint32_t flags) {
     *self = BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ViewCaster
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent
 
 // @f4 0x1409e3b70
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_scalar_deleting_dtor {
@@ -1917,7 +3347,7 @@ struct EventSourceOwner
     uint8_t unk00[0x10];
     uint64_t sinkList;
 };
-extern EventSourceOwner* BSTSingletonSDMBase_pinstanceS_117;
+extern EventSourceOwner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
@@ -1961,9 +3391,9 @@ void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(void* source) throw();
 template <class T>
 BSTValueEventSource<T>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_117)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent)
     {
-        BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_117->sinkList, this);
+        BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->sinkList, this);
     }
     BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(this);
     if (hasValue)
@@ -1990,8 +3420,8 @@ BSTValueEventSource<ViewCasterUpdateEvent>* BSTValueEventSource_ViewCasterUpdate
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_scalar_deleting_dtor
 
 // @f4 0x1409e3c10
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ViewCaster {
-extern void* BSTSingletonSDMBase_pinstanceS_117;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ViewCasterUpdateEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2003,7 +3433,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_117 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2012,11 +3442,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(v
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ViewCaster
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ViewCasterUpdateEvent
 
 // @f4 0x1409e3c80
 namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_118;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ViewCasterUpdateEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2028,7 +3458,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
     BSTEventSource_ViewCasterUpdateEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_118 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2070,14 +3500,14 @@ OptionalHolderF30* ViewCasterUpdateData_scalar_deleting_dtor(OptionalHolderF30* 
 }   // namespace ns_ViewCasterUpdateData_scalar_deleting_dtor
 
 // @f4 0x1409e3d40
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent {
+namespace ns_BSTArray_Add_ViewCasterUpdateEvent {
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
 // Appends a copy of the pointer at item to the end of the array and returns its index, or 0xFFFFFFFF when it could not grow.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array, void* const* item) {
+uint32_t BSTArray_Add_ViewCasterUpdateEvent(PointerArray* array, void* const* item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
@@ -2088,7 +3518,7 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent(Po
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent
+}   // namespace ns_BSTArray_Add_ViewCasterUpdateEvent
 
 // @f4 0x1409e3da0
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add {
@@ -2114,39 +3544,39 @@ uint32_t BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add(P
 }   // namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x1409e3e00
-namespace ns_BSTArray_AddUninitialized_ViewCaster {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ViewCaster(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ViewCaster
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e3e40
-namespace ns_BSTArray_AddUninitialized_ViewCaster_2 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::AddUninitialized, one instance of the template). Makes room for one more item
 // through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ViewCaster_2(PointerArray* array)
+uint32_t BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array)
 {
     uint32_t capacity = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_ViewCaster_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e3fc0
-namespace ns_BSTArray_Clear_ViewCaster {
+namespace ns_BSTArray_Clear_ViewCasterUpdateEvent {
 struct BSTEventSinkBSTValueRequestEventViewCasterUpdateEvent;  // BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>
@@ -2164,7 +3594,7 @@ void BSTEventSinkBSTValueRequestEventViewCasterUpdateEventPtrArray::Clear(bool f
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_ViewCaster
+}   // namespace ns_BSTArray_Clear_ViewCasterUpdateEvent
 
 // @f4 0x1409e3ff0
 namespace ns_BSTArray_BSTEventSink_ViewCasterUpdateEvent_BSTArrayHeapAllocator_Clear {
@@ -2234,14 +3664,14 @@ void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(StateHolder* holder)
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ClearValue
 
 // @f4 0x1409e4260
-namespace ns_BSTSingletonSDM_KillSDM_ViewCaster {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_117;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSingleton {
@@ -2252,22 +3682,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSingle
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_117) {
-        BSTSingletonSDMBase_pinstanceS_117->~BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_117 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_ViewCaster
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e4290
-namespace ns_BSTSingletonSDM_KillSDM_ViewCaster_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceViewCasterUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceViewCasterUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_118;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceViewCasterUpdateEventSingleton {
@@ -2278,22 +3708,22 @@ struct BSTGlobalEvent_EventSourceViewCasterUpdateEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceViewCasterUpdateEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_118) {
-        BSTSingletonSDMBase_pinstanceS_118->~BSTGlobalEvent_EventSourceViewCasterUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_118 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->~BSTGlobalEvent_EventSourceViewCasterUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_ViewCaster_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e42c0
-namespace ns_BSTSingletonSDMBase_KillSDM_ViewCaster {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_117;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSDMBase {
@@ -2304,22 +3734,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSDMBas
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_117) {
-        BSTSingletonSDMBase_pinstanceS_117->~BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_117 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->~BSTGlobalEvent_EventSourceBSTValueRequestEventViewCasterUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_ViewCaster
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e42f0
-namespace ns_BSTSingletonSDMBase_KillSDM_ViewCaster_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ViewCasterUpdateEvent {
 // BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceViewCasterUpdateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceViewCasterUpdateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_118;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceViewCasterUpdateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>>>>
 struct BSTGlobalEvent_EventSourceViewCasterUpdateEventSDMBase {
@@ -2330,40 +3760,40 @@ struct BSTGlobalEvent_EventSourceViewCasterUpdateEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceViewCasterUpdateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_118) {
-        BSTSingletonSDMBase_pinstanceS_118->~BSTGlobalEvent_EventSourceViewCasterUpdateEvent();
-        BSTSingletonSDMBase_pinstanceS_118 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->~BSTGlobalEvent_EventSourceViewCasterUpdateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_ViewCaster_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ViewCasterUpdateEvent
 
 // @f4 0x1409e4320
-namespace ns_BSTArray_MoveItems_ViewCaster {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_ViewCaster(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_ViewCaster
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e4350
-namespace ns_BSTArray_MoveItems_ViewCaster_2 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent {
 // A BSTArray of pointer-sized items on the engine heap (allocator at +0, count at +0x10).
 struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<T*>::MoveItems, one instance of the template). Moves count items from srcIndex to
 // destIndex inside the block.
-void BSTArray_MoveItems_ViewCaster_2(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+void BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent(PointerArray* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
     array->MoveItems(array->data, destIndex, srcIndex, count, sizeof(void*));
 }
-}   // namespace ns_BSTArray_MoveItems_ViewCaster_2
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e4380
 namespace ns_BSTEventSource_ViewCasterUpdateEvent_Notify {
@@ -2645,7 +4075,7 @@ uint32_t RequestState::BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent(Re
 }   // namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_ProcessEvent
 
 // @f4 0x1409e47c0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCaster {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent {
 // What an event sink tells its source after an event.  src: modding community (Buffout 4 PDB)
 enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
@@ -2690,7 +4120,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >* BSTSingletonSDMBase_pinstanceS_117;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2698,13 +4128,13 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCaster
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_117) {
-        BSTSingletonSDMBase_pinstanceS_117->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_117 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCaster
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e4800
 namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ProcessEvent {
@@ -2750,7 +4180,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >* BSTSingletonSDMBase_pinstanceS_118;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2758,9 +4188,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_118) {
-        BSTSingletonSDMBase_pinstanceS_118->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_118 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -2889,8 +4319,8 @@ void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink(Regi
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_RegisterSink
 
 // @f4 0x1409e4c60
-namespace ns_BSTArray_RemoveFast_ViewCaster {
-void BSTArray_RemoveFast_ViewCaster(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -2903,11 +4333,11 @@ void BSTArray_RemoveFast_ViewCaster(void* storage, uint32_t first, uint32_t coun
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_ViewCaster
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent
 
 // @f4 0x1409e4cc0
-namespace ns_BSTArray_RemoveFast_ViewCaster_2 {
-void BSTArray_RemoveFast_ViewCaster_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent {
+void BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -2920,7 +4350,7 @@ void BSTArray_RemoveFast_ViewCaster_2(void* storage, uint32_t first, uint32_t co
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_ViewCaster_2
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ViewCasterUpdateEvent
 
 // @f4 0x1409e4d20
 namespace ns_BSTOptional_ViewCasterUpdateData_SetValue {
@@ -3181,7 +4611,7 @@ extern "C" {
 // src: reasoned
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // src: reasoned
-void BSTArray_RemoveFast_ViewCaster(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -3274,7 +4704,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ViewCaster(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ViewCasterUpdateEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -3335,70 +4765,70 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ViewCaster
 
 // @f4 0x142a74b70
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
 // @f4 0x142a74b80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster
 
 // @f4 0x142a74b90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster
 
 // @f4 0x142a74ba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster
 
 // @f4 0x142a74bb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster
 
 // @f4 0x142a74bc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster
 
 // @f4 0x142a74bd0
 namespace ns_init_DEG_15_ViewCaster {
@@ -3438,11 +4868,11 @@ void init_DEG_1_ViewCaster()
 // @f4 0x142a74c30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster {
 extern unsigned char EmptyIdentifierSC_ViewCaster[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ViewCaster, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ViewCaster, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ViewCaster
 
@@ -3469,7 +4899,7 @@ struct Object
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern float fMaxActivateHeadingDiff_G_uValue_str;
 extern float DEG_180_ViewCaster;
 extern unsigned char fMaxActivateHeadingDiff_G[];
@@ -3480,11 +4910,11 @@ void atexit_fMaxActivateHeadingDiff_G();
 void init_fMaxActivateHeadingDiff_G()
 {
     fMaxActivateHeadingDiff_G_uValue_str = DEG_180_ViewCaster;
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int value = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection(DEG_180_ViewCaster);
     SettingT_INISettingCollection_pCollection->vf1(fMaxActivateHeadingDiff_G);
-    etMemContextS_2 = value;
+    etMemContextS = value;
     atexit_atonexit(atexit_fMaxActivateHeadingDiff_G);
 }
 }   // namespace ns_init_fMaxActivateHeadingDiff_G
@@ -3522,10 +4952,10 @@ struct Object
 };
 
 extern Object* SettingT_INISettingCollection_pCollection;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern float DEG_TO_RAD_ViewCaster;
 extern float fMinTerminalActivateDotProduct_uValue_str;
-extern unsigned char fMinTerminalActivateDotProduct_2[];
+extern unsigned char fMinTerminalActivateDotProduct[];
 void SettingT_INISettingCollection_InitCollection();
 void atexit_atonexit(void (*)());
 float sinf_2(float);
@@ -3534,11 +4964,11 @@ void atexit_fMinTerminalActivateDotProduct();
 void init_fMinTerminalActivateDotProduct()
 {
     fMinTerminalActivateDotProduct_uValue_str = sinf_2(DEG_TO_RAD_ViewCaster * 3e+01f);
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int value = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->vf1(fMinTerminalActivateDotProduct_2);
-    etMemContextS_2 = value;
+    SettingT_INISettingCollection_pCollection->vf1(fMinTerminalActivateDotProduct);
+    etMemContextS = value;
     atexit_atonexit(atexit_fMinTerminalActivateDotProduct);
 }
 }   // namespace ns_init_fMinTerminalActivateDotProduct
@@ -3631,58 +5061,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Vie
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster
 
 // @f4 0x142bc6890
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
 // @f4 0x142bc68a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster
 
 // @f4 0x142bc68b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster
 
 // @f4 0x142bc68c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster
 
 // @f4 0x142bc68d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster
 
 // @f4 0x142bc68e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ViewCaster_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster
 
 // @f4 0x142bc6ab0
 namespace ns_atexit_fMaxActivateHeadingDiff_G {
@@ -3771,11 +5201,11 @@ public:
 };
 
 // The INI setting "fMinTerminalActivateDotProduct:Gameplay".
-extern SettingT<INISettingCollection> fMinTerminalActivateDotProduct_2;
+extern SettingT<INISettingCollection> fMinTerminalActivateDotProduct;
 
 // Exit-time destructor of the INI setting "fMinTerminalActivateDotProduct:Gameplay".  src: STRING "fMinTerminalActivateDotProduct:Gameplay" (the setting's key)
 void DestroyINISetting_fMinTerminalActivateDotProduct_Gameplay()
 {
-    fMinTerminalActivateDotProduct_2.~SettingT();
+    fMinTerminalActivateDotProduct.~SettingT();
 }
 }   // namespace ns_atexit_fMinTerminalActivateDotProduct

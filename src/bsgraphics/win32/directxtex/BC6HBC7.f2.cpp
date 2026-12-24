@@ -185,7 +185,7 @@ struct BC6HModeInfo {
 struct BC6HEncoder;
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
+extern const uint8_t g_aPartitionTable[3][64][16];
 extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const BC6HEncodeParams*,
                          const BC6HEndpointPair&, BC6HIntegerColor*) throw();
 
@@ -211,7 +211,7 @@ void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const BC6HEncod
     }
 
     for (size_t i = 0; i < 16; ++i) {
-        const uint8_t region = g_aPartitionTable_BC6HBC7[partitions][parameters->shape][i];
+        const uint8_t region = g_aPartitionTable[partitions][parameters->shape][i];
         float bestError = ColorDistance(parameters->pixels[i], palettes[region][0]);
         indices[i] = 0;
         for (uint8_t j = 1; j < paletteSize && bestError > 0.0f; ++j) {
@@ -449,8 +449,8 @@ private:
     const static ModeInfo DirectX_D3DX_BC6H_ms_aInfo[14];
 };
 
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
-extern const uint8_t g_aFixUp_BC6HBC7[3][64][3];
+extern const uint8_t g_aPartitionTable[3][64][16];
+extern const uint8_t g_aFixUp[3][64][3];
 static const int g_aWeights3[] = {0, 9, 18, 27, 37, 46, 55, 64};
 static const int g_aWeights4[] = {0, 4, 9, 13, 17, 21, 26, 30, 34, 38, 43, 47, 51, 55, 60, 64};
 
@@ -467,7 +467,7 @@ inline static bool IsFixUpOffset( size_t uPartitions,  size_t uShape,  size_t uO
 
     for(size_t p = 0; p <= uPartitions; p++)
     {
-        if(uOffset == g_aFixUp_BC6HBC7[uPartitions][uShape][p])
+        if(uOffset == g_aFixUp[uPartitions][uShape][p])
         {
             return true;
         }
@@ -667,7 +667,7 @@ inline void D3DX_BC6H::OptimizeEndPoints(const EncodeParams* pEP, const float aO
         size_t np = 0;
         for(size_t i = 0; i < NUM_PIXELS_PER_BLOCK; ++i)
         {
-            if(g_aPartitionTable_BC6HBC7[p][pEP->uShape][i] == p)
+            if(g_aPartitionTable[p][pEP->uShape][i] == p)
             {
                 aPixels[np++] = pEP->aIPixels[i];
             }
@@ -686,7 +686,7 @@ inline void D3DX_BC6H::SwapIndices(const EncodeParams* pEP, INTEndPntPair aEndPt
 
     for(size_t p = 0; p <= uPartitions; ++p)
     {
-        size_t i = g_aFixUp_BC6HBC7[uPartitions][pEP->uShape][p];
+        size_t i = g_aFixUp[uPartitions][pEP->uShape][p];
 
         if(aIndices[i] & uHighIndexBit)
         {
@@ -694,7 +694,7 @@ inline void D3DX_BC6H::SwapIndices(const EncodeParams* pEP, INTEndPntPair aEndPt
             Swap(aEndPts[p].A, aEndPts[p].B);
 
             for(size_t j = 0; j < NUM_PIXELS_PER_BLOCK; ++j)
-                if(g_aPartitionTable_BC6HBC7[uPartitions][pEP->uShape][j] == p)
+                if(g_aPartitionTable[uPartitions][pEP->uShape][j] == p)
                     aIndices[j] = uNumIndices - 1 - aIndices[j];
         }
     }
@@ -717,7 +717,7 @@ inline void D3DX_BC6H::AssignIndices(const EncodeParams* pEP, const INTEndPntPai
 
     for(size_t i = 0; i < NUM_PIXELS_PER_BLOCK; ++i)
     {
-        const uint8_t uRegion = g_aPartitionTable_BC6HBC7[uPartitions][pEP->uShape][i];
+        const uint8_t uRegion = g_aPartitionTable[uPartitions][pEP->uShape][i];
 
         float fBestErr = Norm(pEP->aIPixels[i], aPalette[uRegion][0]);
         aIndices[i] = 0;
@@ -1339,7 +1339,7 @@ struct LDREndPntPair {
   LDRColorA B;
 };
 
-extern const uint8_t g_aPartitionTable_BC6HBC7[3][64][16];
+extern const uint8_t g_aPartitionTable[3][64][16];
 
 class D3DX_BC7 {
 public:
@@ -1407,7 +1407,7 @@ inline void D3DX_BC7::OptimizeEndPoints(const EncodeParams* pEP, size_t uShape, 
         // collect the pixels in the region
         size_t np = 0;
         for(size_t i = 0; i < 16; ++i)
-            if(g_aPartitionTable_BC6HBC7[uPartitions][uShape][i] == p)
+            if(g_aPartitionTable[uPartitions][uShape][i] == p)
                 aPixels[np++] = pEP->aLDRPixels[i];
 
         OptimizeOne(pEP, aPixels, np, uIndexMode, afOrgErr[p], aOrgEndPts[p], aOptEndPts[p]);

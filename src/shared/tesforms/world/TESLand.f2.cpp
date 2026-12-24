@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -6,6 +10,14 @@
 #include <float.h>
 #include <intrin.h>
 #include <new>
+#include "hkPlanarPrelude.h"
+#include "NiPoint3.h"
+#include "BSTArray_inst.h"
+#include "NiPoint2.h"
+#include "NiPointer.h"
+#include <math.h>
+#include <stdint.h>
+#include <stddef.h>
 
 // @f4 0x14039ddc0
 namespace ns_TESObjectLAND_AdjustTextureArrays {
@@ -209,7 +221,7 @@ void TESObjectLAND::SetNewDefaultTexture(unsigned char acBlock, unsigned short a
 namespace ns_TESObjectLAND_Attach3D {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct NiPoint3 {
     float x;
@@ -227,9 +239,9 @@ struct NiPoint3 {
 };
 
 extern void* tes_2;
-extern void* BSTSingletonSDMBase_pinstanceS_31;
+extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern void UpdateGrassVisibility();
 
 struct TESObjectLAND;
@@ -261,7 +273,7 @@ struct LandCallback {
 extern bool TES_IsCellLoaded(void* manager, TESObjectCELL* cell, bool flag);
 extern void* TESObjectCELL_GetChildNode(TESObjectCELL* cell, uint32_t index);
 extern bool TESForm_IsCreated(TESObjectLAND* land);
-extern void* TESObjectLAND_GetMainTexture_u_char_u_short(TESObjectLAND* land, uint8_t quad, uint16_t vert);
+extern void* TESObjectLAND_GetMainTexture_uchar(TESObjectLAND* land, uint8_t quad, uint16_t vert);
 extern void TESObjectLAND_UpdateCullState(TESObjectLAND* land);
 extern void TESObjectLAND_GetMinMaxBlockHeight(TESObjectLAND* land, HeightBounds* outBounds, uint32_t quad);
 extern void TESObjectLAND_CreateCellHfCollision(TESObjectLAND* land, void* unk, uint16_t* materialIds, hknpBSMaterialProperties* props, uint32_t count, bool flag);
@@ -281,12 +293,12 @@ struct AllocContextScope {
     int32_t previous;
 
     void Enter(int32_t context) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave() {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -655,7 +667,7 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
     if (TESForm_IsCreated(this) && !IsFlag10()) {
         if (TES_IsCellLoaded(tes_2, parentCell, true)) {
             void* obj = TESObjectCELL_GetChildNode(parentCell, 2);
-            BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_31, obj);
+            BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, obj);
             LandCallback cb;
             cb.callback = &UpdateGrassVisibility;
             cb.cell = parentCell;
@@ -697,7 +709,7 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
 
                 if (createPhysics) {
                     for (uint16_t vert = 0; vert < 289; ++vert) {
-                        void* texSet = TESObjectLAND_GetMainTexture_u_char_u_short(this, quad, vert);
+                        void* texSet = TESObjectLAND_GetMainTexture_uchar(this, quad, vert);
                         uint32_t matId = 0;
                         if (texSet) {
                             matId = TESLandTexture_GetHavokMaterialType(texSet);
@@ -715,7 +727,7 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
                 NiPoint3& quadHalfExtents = quadShape->halfExtents;
                 quadHalfExtents = NiPoint3(quadHalfExtents.x, 1024.0f, (maxZ - minZ) * 0.5f);
 
-                NiPoint3 center = NiPoint3_ZERO_2;
+                NiPoint3 center = NiPoint3_ZERO;
                 float baseX = static_cast<float>(GetCoordX() * 4096) + 1024.0f;
                 center.x = baseX + static_cast<float>((static_cast<int32_t>(quad) % 2) * 2048);
                 float baseY = static_cast<float>(GetCoordY() * 4096) + 1024.0f;
@@ -772,6 +784,264 @@ void TESObjectLAND::Attach3D(bool createPhysics) {
     allocScope.Leave();
 }
 }   // namespace ns_TESObjectLAND_Attach3D
+
+// @f4 0x1403a2390
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_TESObjectLAND_GetCoordData_NiPoint3 {
+// Source: disassembly of 0x1403a2390; pdb_class TESObjectLAND, TESObjectLAND::LoadedLandData, OBJ_LAND, COORD_DATA,
+// TESChildCell; pdb_function 0x1403a2390 (params cdata, coord, auiFlags; locals iy, ix, point); shared TESForm.h, NiPoint3.h.
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class TESObjectCELL
+{
+public:
+    void GetDataXandY(int& riX, int& riY) const;
+};
+
+class NiNode;
+class BSTriShape;
+class TESLandTexture;
+class QueuedFile;
+class hknpShape;
+
+template<class T> class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+struct NiPoint2
+{
+    float x;
+    float y;
+};
+
+struct tagPOINT
+{
+    long x;
+    long y;
+};
+
+struct CHAR_NORM
+{
+    char x;
+    char y;
+    char z;
+};
+
+struct OBJ_LAND
+{
+    unsigned int iFlags;
+};
+
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();   // vftable slot 0 (scalar deleting destructor 0x1403aa210)
+};
+
+struct COORD_DATA
+{
+    NiPoint2 Cellpoint;
+    NiPoint2 Blockpoint;
+    tagPOINT Block;
+    int iBlock;
+    NiPoint2 Tilepoint;
+    tagPOINT Tile;
+    int iShape;
+    NiPoint3 Vertcoord;
+    int iVertidx;
+    int iTrivertidx[3];
+    bool bTriright;
+    bool bTriupper;
+};
+
+class TESObjectLAND : public TESForm, public TESChildCell
+{
+public:
+    struct LoadedLandData
+    {
+        NiNode* ppMesh[4];
+        float pfHeights[4][289];
+        unsigned char pPercentArrays[4][289][12];
+        unsigned char pColors[4][289][3];
+        CHAR_NORM pNormals[4][289];
+        BSTArray<hkRefPtr<const hknpShape>, BSTArrayHeapAllocator> SaveLoadHfDataA;
+        NiPointer<BSTriShape> spGeom[4];
+        NiPointer<BSTriShape> spBorder;
+        NiPoint2 HeightExtents;
+        TESLandTexture* pDefQuadTexture[4];
+        TESLandTexture* pQuadTextureArray[4][12];
+        int iCellX;
+        int iCellY;
+        float fBaseHeight;
+        LoadedLandData* pNext;
+    };
+
+    // Q14: cell coordinates from the loaded data, else from the parent cell
+    void GetCellXY(int& riX, int& riY) const
+    {
+        if (pLoadedData)
+        {
+            riX = pLoadedData->iCellX;
+            riY = pLoadedData->iCellY;
+        }
+        else if (pParentCell)
+        {
+            pParentCell->GetDataXandY(riX, riY);
+        }
+        else
+        {
+            riY = 0;
+            riX = 0;
+        }
+    }
+
+    float GetWorldCellX() const;
+    float GetWorldCellY() const;
+    bool GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsigned int auiFlags) const;
+
+protected:
+    void GetVertex(int iQuad, int iVert, NiPoint3& rPoint) const;
+
+public:
+    OBJ_LAND Data;
+    TESObjectCELL* pParentCell;
+    NiPointer<QueuedFile> spQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+// src: PC_PDB_2019 0x1403a2390
+bool TESObjectLAND::GetCoordData(COORD_DATA* cdata, const NiPoint3& coord, unsigned int auiFlags) const
+{
+    int iy;
+    int ix;
+    int iBest = 0;
+    NiPoint3 point;
+
+    GetCellXY(ix, iy);
+
+    float fCellX = (float)ix * 4096.0f;
+    float fCellY = (float)iy * 4096.0f;
+
+    if (!pLoadedData)
+        return false;
+    if (coord.x < fCellX || coord.x > fCellX + 4096.0f || coord.y < fCellY || coord.y > fCellY + 4096.0f)
+        return false;
+
+    cdata->Cellpoint.x = coord.x - fCellX;
+    cdata->Cellpoint.y = coord.y - fCellY;
+    cdata->Block.x = (int)(cdata->Cellpoint.x / 2048.0f);
+    if (!((int)cdata->Cellpoint.x % 2048) && (int)cdata->Cellpoint.x)
+        cdata->Block.x--;
+    cdata->Block.y = (int)(cdata->Cellpoint.y / 2048.0f);
+    if (!((int)cdata->Cellpoint.y % 2048) && (int)cdata->Cellpoint.y)
+        cdata->Block.y--;
+    cdata->iBlock = cdata->Block.x + cdata->Block.y * 2;
+
+    if (auiFlags & 8)
+        return true;
+
+    float fBlockX = (float)(cdata->Block.x * 2048) + fCellX;
+    float fBlockY = (float)(cdata->Block.y * 2048) + fCellY;
+    cdata->Blockpoint.x = coord.x - fBlockX;
+    cdata->Blockpoint.y = coord.y - fBlockY;
+
+    NiPoint3 kOrigin(GetWorldCellX() + 2048.0f, GetWorldCellY() + 2048.0f, 0.0f);
+
+    cdata->Tile.x = (int)(cdata->Blockpoint.x / 128.0f);
+    if (!((int)cdata->Blockpoint.x % 128) && (int)cdata->Blockpoint.x)
+        cdata->Tile.x--;
+    cdata->Tile.y = (int)(cdata->Blockpoint.y / 128.0f);
+    if (!((int)cdata->Blockpoint.y % 128) && (int)cdata->Blockpoint.y)
+        cdata->Tile.y--;
+
+    cdata->Tilepoint.x = coord.x - ((float)(cdata->Tile.x * 128) + fBlockX);
+    cdata->Tilepoint.y = coord.y - ((float)(cdata->Tile.y * 128) + fBlockY);
+    cdata->iShape = cdata->iBlock;
+
+    if (!((cdata->Tile.x + cdata->Tile.y) % 2))
+    {
+        cdata->bTriright = false;
+        cdata->iTrivertidx[1] = cdata->Tile.y * 17 + cdata->Tile.x;
+        cdata->iTrivertidx[2] = cdata->Tile.y * 17 + cdata->Tile.x + 18;
+        if (cdata->Tilepoint.x > cdata->Tilepoint.y)
+        {
+            cdata->iTrivertidx[0] = cdata->Tile.y * 17 + cdata->Tile.x + 1;
+            cdata->bTriupper = false;
+        }
+        else
+        {
+            cdata->iTrivertidx[0] = (cdata->Tile.y + 1) * 17 + cdata->Tile.x;
+            cdata->bTriupper = true;
+        }
+    }
+    else
+    {
+        cdata->bTriright = true;
+        cdata->iTrivertidx[1] = cdata->Tile.y * 17 + cdata->Tile.x + 1;
+        cdata->iTrivertidx[2] = (cdata->Tile.y + 1) * 17 + cdata->Tile.x;
+        if (cdata->Tilepoint.x + cdata->Tilepoint.y > 128.0f)
+        {
+            cdata->iTrivertidx[0] = cdata->Tile.y * 17 + cdata->Tile.x + 18;
+            cdata->bTriupper = true;
+        }
+        else
+        {
+            cdata->iTrivertidx[0] = cdata->Tile.y * 17 + cdata->Tile.x;
+            cdata->bTriupper = false;
+        }
+    }
+
+    if (auiFlags & 4)
+    {
+        if (!((int)coord.x % 128) && !((int)coord.y % 128))
+        {
+            cdata->iVertidx = ((int)cdata->Blockpoint.y / 128) * 17 + (int)cdata->Blockpoint.x / 128;
+        }
+        else
+        {
+            float fBest = 3.402823466e+38f;
+            float fY = coord.y - kOrigin.y;
+            float fX = coord.x - kOrigin.x;
+            for (int i = 0; i < 3; ++i)
+            {
+                GetVertex(cdata->iBlock, cdata->iTrivertidx[i], point);
+                float fDist = (point.x - fX) * (point.x - fX) + (point.y - fY) * (point.y - fY);
+                if (fDist < fBest)
+                {
+                    fBest = fDist;
+                    iBest = i;
+                }
+            }
+            cdata->iVertidx = cdata->iTrivertidx[iBest];
+        }
+    }
+    else
+    {
+        cdata->iVertidx = cdata->iTrivertidx[0];
+    }
+
+    if (auiFlags & 3)
+    {
+        GetVertex(cdata->iBlock, cdata->iVertidx, point);
+        if (auiFlags & 2)
+        {
+            NiPoint3 kVert(point.x + kOrigin.x, point.y + kOrigin.y, point.z);
+            NiPoint3& rVert = cdata->Vertcoord;
+            // Q14: height first, then x and y, all through the one reference
+            rVert.z = kVert.z;
+            rVert.x = kVert.x;
+            rVert.y = kVert.y;
+            return GetCoordData(cdata, rVert, auiFlags & ~2);
+        }
+        cdata->Vertcoord.x = GetWorldCellX() + point.x + 2048.0f;
+        cdata->Vertcoord.y = GetWorldCellY() + point.y + 2048.0f;
+    }
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetCoordData_NiPoint3
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1403a3ab0
 namespace ns_TESObjectLAND_GetMinMaxBlockHeight {
@@ -930,3 +1200,526 @@ FloatPair* TESObjectLAND_GetMinMaxLandHeight(Object* obj, FloatPair* out)
     return out;
 }
 }   // namespace ns_TESObjectLAND_GetMinMaxLandHeight
+
+// @f4 0x1403a4750
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_TESObjectLAND_GetLandData {
+// Samples the land at a point: interpolated height, vertex normal, face normal and vertex colour.
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+class NiColorA
+{
+public:
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+class TESWorldSpace
+{
+public:
+    float GetDefaultLandHeight();
+};
+
+class TESObjectCELL
+{
+public:
+    int GetDataX() const;
+    int GetDataY() const;
+
+    uint64_t uiUnknown00;
+    uint64_t uiUnknown08;
+    uint64_t uiUnknown10;
+    uint64_t uiUnknown18;
+    uint64_t uiUnknown20;
+    uint64_t uiUnknown28;
+    uint64_t uiUnknown30;
+    uint64_t uiUnknown38;
+    unsigned char cCellFlags;
+    uint64_t uiUnknown48;
+    uint64_t uiUnknown50;
+    uint64_t uiUnknown58;
+    uint64_t uiUnknown60;
+    uint64_t uiUnknown68;
+    uint64_t uiUnknown70;
+    uint64_t uiUnknown78;
+    uint64_t uiUnknown80;
+    uint64_t uiUnknown88;
+    uint64_t uiUnknown90;
+    uint64_t uiUnknown98;
+    uint64_t uiUnknownA0;
+    uint64_t uiUnknownA8;
+    uint64_t uiUnknownB0;
+    uint64_t uiUnknownB8;
+    uint64_t uiUnknownC0;
+    TESWorldSpace* pWorldSpace;
+};
+
+extern const float real_c5000000;
+extern float pXOffsetBLOCK[4];
+extern float pYOffsetBLOCK[4];
+
+class QueuedFile;
+class NiNode;
+class BSTriShape;
+class TESLandTexture;
+class hknpShape;
+
+class TESChildCell
+{
+public:
+    virtual TESObjectCELL* GetSaveParentCell() const;
+};
+
+struct tagPOINT
+{
+    long x;
+    long y;
+};
+
+struct COORD_DATA
+{
+    NiPoint2 Cellpoint;
+    NiPoint2 Blockpoint;
+    tagPOINT Block;
+    int iBlock;
+    NiPoint2 Tilepoint;
+    tagPOINT Tile;
+    int iShape;
+    NiPoint3 Vertcoord;
+    int iVertidx;
+    int iTrivertidx[3];
+    bool bTriright;
+    bool bTriupper;
+};
+
+struct OBJ_LAND
+{
+    uint32_t iFlags;
+};
+
+extern NiColorA NiColorA_WHITE;
+
+class TESObjectLAND : public TESForm, public TESChildCell
+{
+public:
+    struct LoadedLandData
+    {
+        NiNode* ppMesh[4];
+        float pfHeights[4][289];
+        unsigned char pPercentArrays[4][289][12];
+        unsigned char pColors[4][289][3];
+        signed char pNormals[4][289][3];
+        BSTArray<hkRefPtr<const hknpShape>, BSTArrayHeapAllocator> SaveLoadHfDataA;
+        NiPointer<BSTriShape> spGeom[4];
+        NiPointer<BSTriShape> spBorder;
+        NiPoint2 HeightExtents;
+        TESLandTexture* pDefQuadTexture[4];
+        TESLandTexture* pQuadTextureArray[4][12];
+        int iCellX;
+        int iCellY;
+        float fBaseHeight;
+    };
+
+    void GetLandData(const COORD_DATA& arData, float& arHeight, NiPoint3& arLandNormal, NiPoint3& arFaceNormal, NiColorA& arLandColor) const;
+    void GetColorA(int aiBlock, int aiVertidx, NiColorA& arColor) const;
+
+    int GetCellX() const
+    {
+        if (pLoadedData)
+            return pLoadedData->iCellX;
+        if (pParentCell)
+            return pParentCell->GetDataX();
+        return 0;
+    }
+
+    int GetCellY() const
+    {
+        if (pLoadedData)
+            return pLoadedData->iCellY;
+        if (pParentCell)
+            return pParentCell->GetDataY();
+        return 0;
+    }
+
+    // World position of the south-west corner of the cell.
+    void GetCellOrigin(NiPoint2& arPoint) const
+    {
+        arPoint.x = (float)(GetCellX() << 12);
+        arPoint.y = (float)(GetCellY() << 12);
+    }
+
+    // World position of a height vertex: cell corner, quadrant offset, then 128 units per row and column.
+    void GetWorldPoint(int aiBlock, int aiVertidx, NiPoint2& arPoint) const
+    {
+        GetCellOrigin(arPoint);
+        arPoint.x += (float)((aiBlock & 1) << 11);
+        arPoint.y += (float)((aiBlock & 2) << 10);
+        arPoint.x += (float)(((unsigned int)aiVertidx % 17) << 7);
+        arPoint.y += (float)(((unsigned int)aiVertidx / 17) << 7);
+    }
+
+protected:
+    void GetVertex(int aiBlock, int aiVertidx, NiPoint3& arVertex) const;
+    void GetNormal(int aiBlock, int aiVertidx, NiPoint3& arNormal) const;
+
+public:
+    OBJ_LAND Data;
+    TESObjectCELL* pParentCell;
+    NiPointer<QueuedFile> spQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+void TESObjectLAND::GetVertex(int aiBlock, int aiVertidx, NiPoint3& arVertex) const
+{
+    if (!pLoadedData)
+    {
+        float fHeight = real_c5000000;
+        if (pParentCell && !(pParentCell->cCellFlags & 1) && pParentCell->pWorldSpace)
+            fHeight = pParentCell->pWorldSpace->GetDefaultLandHeight();
+        arVertex.x = 0.0f;
+        arVertex.y = 0.0f;
+        arVertex.z = fHeight;
+    }
+    else
+    {
+        arVertex.x = (float)(aiVertidx % 17 * 128) + pXOffsetBLOCK[aiBlock];
+        arVertex.y = (float)(aiVertidx / 17 * 128) + pYOffsetBLOCK[aiBlock];
+        arVertex.z = pLoadedData->pfHeights[aiBlock][aiVertidx];
+        arVertex.z += pLoadedData->fBaseHeight;
+    }
+}
+
+void TESObjectLAND::GetNormal(int aiBlock, int aiVertidx, NiPoint3& arNormal) const
+{
+    if (!pLoadedData)
+    {
+        arNormal.x = 0.0f;
+        arNormal.y = 0.0f;
+        arNormal.z = 1.0f;
+    }
+    else
+    {
+        arNormal.x = pLoadedData->pNormals[aiBlock][aiVertidx][0] / 127.0f;
+        arNormal.y = pLoadedData->pNormals[aiBlock][aiVertidx][1] / 127.0f;
+        arNormal.z = pLoadedData->pNormals[aiBlock][aiVertidx][2] / 127.0f;
+        arNormal.Unitize();
+    }
+}
+
+// src: PC_PDB_2019 0x1403a4750
+void TESObjectLAND::GetLandData(const COORD_DATA& arData, float& arHeight, NiPoint3& arLandNormal, NiPoint3& arFaceNormal, NiColorA& arLandColor) const
+{
+    if (!pLoadedData)
+    {
+        arHeight = 0.0f;
+        arLandNormal = NiPoint3::ZERO;
+        arFaceNormal = NiPoint3::ZERO;
+        arLandColor = NiColorA_WHITE;
+        return;
+    }
+
+    NiPoint3 v0;
+    NiPoint3 shiftedvert;
+    NiPoint3 vert0;
+    NiPoint3 vert2;
+    NiPoint3 vert1;
+    GetVertex(arData.iBlock, arData.iTrivertidx[0], vert0);
+    GetVertex(arData.iBlock, arData.iTrivertidx[1], vert1);
+    GetVertex(arData.iBlock, arData.iTrivertidx[2], vert2);
+
+    if (!arData.bTriright)
+    {
+        float fSlopeX = (vert0.z - vert1.z) / 128.0f;
+        float fSlopeY = (vert2.z - vert0.z) / 128.0f;
+        if (!arData.bTriupper)
+            arHeight = vert1.z + fSlopeX * arData.Tilepoint.x + fSlopeY * arData.Tilepoint.y;
+        else
+            arHeight = vert1.z + fSlopeX * arData.Tilepoint.y + fSlopeY * arData.Tilepoint.x;
+    }
+    else
+    {
+        if (arData.bTriupper)
+            arHeight = vert0.z - ((128.0f - arData.Tilepoint.x) * ((vert0.z - vert2.z) / 128.0f) + (128.0f - arData.Tilepoint.y) * ((vert0.z - vert1.z) / 128.0f));
+        else
+            arHeight = vert0.z + (vert1.z - vert0.z) / 128.0f * arData.Tilepoint.x + (vert2.z - vert0.z) / 128.0f * arData.Tilepoint.y;
+    }
+
+    NiPoint2 kWorld;
+    GetWorldPoint(arData.iBlock, arData.iVertidx, kWorld);
+
+    GetVertex(arData.iBlock, arData.iVertidx, v0);
+    // The game adds to shiftedvert without setting it first; the sums start from whatever the stack holds.
+    shiftedvert.x += (float)(GetCellX() << 12) + v0.x + 2048.0f;
+    shiftedvert.y += (float)(GetCellY() << 12) + v0.y + 2048.0f;
+
+    if (shiftedvert.x == kWorld.x && shiftedvert.y == kWorld.y)
+    {
+        GetNormal(arData.iBlock, arData.iVertidx, arLandNormal);
+        arFaceNormal = arLandNormal;
+    }
+    else
+    {
+        float fWeightX = fmodf(kWorld.x, 128.0f) / 128.0f;
+        float fWeightY = fmodf(kWorld.y, 128.0f) / 128.0f;
+        NiPoint3 kNormal = NiPoint3::UNIT_Z;
+
+        NiPoint3 normal0;
+        NiPoint3 normal1;
+        NiPoint3 normal2;
+        GetNormal(arData.iBlock, arData.iTrivertidx[0], normal0);
+        GetNormal(arData.iBlock, arData.iTrivertidx[1], normal1);
+        GetNormal(arData.iBlock, arData.iTrivertidx[2], normal2);
+
+        if (!arData.bTriright && !arData.bTriupper)
+            kNormal = ((1.0f - fWeightX) * normal1 + normal0 * fWeightX) * (1.0f - fWeightY) + normal2 * fWeightY;
+        if (!arData.bTriright && arData.bTriupper)
+            kNormal = ((1.0f - fWeightX) * normal0 + normal2 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+        if (arData.bTriright && !arData.bTriupper)
+            kNormal = (1.0f - fWeightY) * ((1.0f - fWeightX) * normal0 + normal1 * fWeightX) + normal2 * fWeightY;
+        if (arData.bTriright && arData.bTriupper)
+            kNormal = (normal2 * (1.0f - fWeightX) + normal0 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+        arLandNormal = kNormal;
+        arLandNormal.Unitize();
+
+        NiPoint3 kEdge1 = vert0 - vert1;
+        NiPoint3 kEdge2 = vert0 - vert2;
+        if ((arData.bTriright && !arData.bTriupper) || (!arData.bTriright && arData.bTriupper))
+            arFaceNormal = kEdge1.UnitCross(kEdge2);
+        else
+            arFaceNormal = kEdge2.UnitCross(kEdge1);
+    }
+
+    GetColorA(arData.iBlock, arData.iVertidx, arLandColor);
+}
+}   // namespace ns_TESObjectLAND_GetLandData
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x1403a53c0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_TESObjectLAND_GetLandNormal_COORD_DATA {
+// Finds the land normal at a point: the stored vertex normal when the point is a vertex, otherwise the blend of the
+// triangle's three vertex normals, and the triangle's face normal.
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+// Partial declarations for the cell and land data referenced here.
+class TESObjectCELL
+{
+public:
+    int GetDataX() const;
+    int GetDataY() const;
+};
+
+class QueuedFile;
+
+class TESChildCell
+{
+public:
+    virtual TESObjectCELL* GetSaveParentCell() const;
+};
+
+struct tagPOINT
+{
+    long x;
+    long y;
+};
+
+struct COORD_DATA
+{
+    NiPoint2 Cellpoint;
+    NiPoint2 Blockpoint;
+    tagPOINT Block;
+    int iBlock;
+    NiPoint2 Tilepoint;
+    tagPOINT Tile;
+    int iShape;
+    NiPoint3 Vertcoord;
+    int iVertidx;
+    int iTrivertidx[3];
+    bool bTriright;
+    bool bTriupper;
+};
+
+struct OBJ_LAND
+{
+    uint32_t iFlags;
+};
+
+class TESObjectLAND : public TESForm, public TESChildCell
+{
+public:
+    struct LoadedLandData
+    {
+        void* pMesh[4];                          // 0x0000 (element type not known)
+        float fHeights[4][289];                  // 0x0020
+        unsigned char unknown1230[0x4860 - 0x1230];
+        unsigned char cColors[4][289][3];        // 0x4860
+        signed char cNormals[4][289][3];         // 0x55ec
+        unsigned char unknown6378[0x6560 - 0x6378];
+        int iCellX;                              // 0x6560
+        int iCellY;                              // 0x6564
+        float fBaseHeight;                       // 0x6568
+    };
+
+    bool GetLandNormal(const COORD_DATA& cdata, NiPoint3& aNormal, NiPoint3& aFaceNormal);
+
+    // Use the loaded cell coordinates when available, falling back to the parent cell.
+    int GetCellX() const
+    {
+        if (pLoadedData)
+            return pLoadedData->iCellX;
+        if (pParentCell)
+            return pParentCell->GetDataX();
+        return 0;
+    }
+
+    int GetCellY() const
+    {
+        if (pLoadedData)
+            return pLoadedData->iCellY;
+        if (pParentCell)
+            return pParentCell->GetDataY();
+        return 0;
+    }
+
+protected:
+    void GetVertex(int aiBlock, int aiVertidx, NiPoint3& arVertex) const;
+    void GetNormal(int aiBlock, int aiVertidx, NiPoint3& arNormal) const;
+
+public:
+    OBJ_LAND Data;
+    TESObjectCELL* pParentCell;
+    NiPointer<QueuedFile> spQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+static_assert(sizeof(TESObjectLAND) == 0x48, "TESObjectLAND layout");
+static_assert(sizeof(COORD_DATA) == 0x50, "COORD_DATA layout");
+static_assert(offsetof(TESObjectLAND::LoadedLandData, cNormals) == 0x55ec, "land normal data");
+
+// Decode the signed normal components and default to straight up for unloaded land.
+void TESObjectLAND::GetNormal(int aiBlock, int aiVertidx, NiPoint3& arNormal) const
+{
+    if (!pLoadedData)
+    {
+        arNormal.x = 0.0f;
+        arNormal.y = 0.0f;
+        arNormal.z = 1.0f;
+    }
+    else
+    {
+        arNormal.x = pLoadedData->cNormals[aiBlock][aiVertidx][0] / 127.0f;
+        arNormal.y = pLoadedData->cNormals[aiBlock][aiVertidx][1] / 127.0f;
+        arNormal.z = pLoadedData->cNormals[aiBlock][aiVertidx][2] / 127.0f;
+        arNormal.Unitize();
+    }
+}
+
+// src: PC_PDB_2019 0x1403a53c0
+bool TESObjectLAND::GetLandNormal(const COORD_DATA& cdata, NiPoint3& aNormal, NiPoint3& aFaceNormal)
+{
+    const int iVertidx = cdata.iVertidx;
+    const int iBlock = cdata.iBlock;
+    NiPoint2 kPos;
+    kPos.x = (float)(GetCellX() * 4096);
+    kPos.y = (float)(GetCellY() * 4096);
+    kPos.x += (float)((iBlock & 1) << 11);
+    kPos.y += (float)((iBlock & 2) << 10);
+    kPos.x += (float)(((unsigned int)iVertidx % 17) << 7);
+    kPos.y += (float)(((unsigned int)iVertidx / 17) << 7);
+
+    // A vertex hit supplies both normals directly.
+    {
+        NiPoint3 v0;
+        GetVertex(cdata.iBlock, cdata.iVertidx, v0);
+        NiPoint3 center;
+        center = NiPoint3((float)(GetCellX() * 4096) + 2048.0f, (float)(GetCellY() * 4096) + 2048.0f, 0.0f);
+        const NiPoint3& kWorldVertex = v0 + center;
+        if (kWorldVertex.x == kPos.x && kWorldVertex.y == kPos.y)
+        {
+            GetNormal(cdata.iBlock, cdata.iVertidx, aNormal);
+            aFaceNormal = aNormal;
+            return true;
+        }
+    }
+
+    float fWeightX = fmodf(kPos.x, 128.0f) / 128.0f;
+    float fWeightY = fmodf(kPos.y, 128.0f) / 128.0f;
+    NiPoint3 kNormal = NiPoint3::UNIT_Z;
+
+    NiPoint3 normal0;
+    NiPoint3 normal1;
+    NiPoint3 normal2;
+    GetNormal(cdata.iBlock, cdata.iTrivertidx[0], normal0);
+    GetNormal(cdata.iBlock, cdata.iTrivertidx[1], normal1);
+    GetNormal(cdata.iBlock, cdata.iTrivertidx[2], normal2);
+
+    if (!cdata.bTriright && !cdata.bTriupper)
+    {
+        kNormal = normal2 * fWeightY;
+        kNormal = kNormal + (normal1 * (1.0f - fWeightX) + normal0 * fWeightX) * (1.0f - fWeightY);
+    }
+    if (!cdata.bTriright && cdata.bTriupper)
+    {
+        kNormal = (normal0 * (1.0f - fWeightX) + normal2 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+    }
+    if (cdata.bTriright && !cdata.bTriupper)
+    {
+        kNormal = (normal0 * (1.0f - fWeightX) + normal1 * fWeightX) * (1.0f - fWeightY) + fWeightY * normal2;
+    }
+    if (cdata.bTriright && cdata.bTriupper)
+    {
+        kNormal = (normal2 * (1.0f - fWeightX) + normal0 * fWeightX) * fWeightY + (1.0f - fWeightY) * normal1;
+    }
+    aNormal = kNormal;
+    aNormal.Unitize();
+
+    NiPoint3 kEdge1;
+    {
+        NiPoint3 v1a;
+        NiPoint3 v1b;
+        GetVertex(cdata.iBlock, cdata.iTrivertidx[0], v1a);
+        GetVertex(cdata.iBlock, cdata.iTrivertidx[1], v1b);
+        kEdge1 = v1a - v1b;
+    }
+    NiPoint3 kEdge2;
+    {
+        NiPoint3 v2a;
+        NiPoint3 v2b;
+        GetVertex(cdata.iBlock, cdata.iTrivertidx[0], v2a);
+        GetVertex(cdata.iBlock, cdata.iTrivertidx[2], v2b);
+        kEdge2 = v2a - v2b;
+    }
+    // The winding depends on the orientation of the triangle.
+    if ((cdata.bTriright && !cdata.bTriupper) || (!cdata.bTriright && cdata.bTriupper))
+    {
+        aFaceNormal = kEdge1.UnitCross(kEdge2);
+        return true;
+    }
+    else
+    {
+        aFaceNormal = kEdge2.UnitCross(kEdge1);
+    }
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetLandNormal_COORD_DATA
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

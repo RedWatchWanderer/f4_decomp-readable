@@ -1,196 +1,798 @@
 // Functions of game/savegame/BGSSaveLoadStructs in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include <string.h>
+#include "MemoryManager.h"
+#include <atomic>
+#include <windows.h>
+#include <new>
 #include <stddef.h>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include <new>
 #include <cstdint>
 #include <stdint.h>
 #include "BSSimpleList.h"
+#include <intrin.h>
 
-// @f4 0x140d00110
-namespace ns_BGSSaveLoadStatsMap_AddUnloadedForm {
-enum ENUM_FORM_ID { kFormNone = 0 };
-enum INITIAL_DATA_TYPE { kInitialDataNone = 0 };
+// @f4 0x140cff3f0
+namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-class BGSChangeFlags {
-public:
-    unsigned int uiFlags;
+bool BGSSaveLoadStructs_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call
+
+// @f4 0x140cff440
+namespace ns_BGSSaveLoadStructs_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
 };
 
-class BGSFormChanges {
-public:
-    BGSChangeFlags ChangeFlags;
-};
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-class TESObjectCELL;
-class TESObjectREFR;
-class BGSSaveFormBuffer;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void vfunc01(); virtual void vfunc02(); virtual void vfunc03(); virtual void vfunc04(); virtual void vfunc05();
-    virtual void vfunc06(); virtual void vfunc07(); virtual void vfunc08(); virtual void vfunc09(); virtual void vfunc0a();
-    virtual void vfunc0b(); virtual void vfunc0c(); virtual void vfunc0d(); virtual void vfunc0e(); virtual void vfunc0f();
-    virtual void vfunc10();
-    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) throw();
-    virtual void vfunc12(); virtual void vfunc13(); virtual void vfunc14(); virtual void vfunc15(); virtual void vfunc16();
-    virtual void vfunc17(); virtual void vfunc18(); virtual void vfunc19(); virtual void vfunc1a(); virtual void vfunc1b();
-    virtual void vfunc1c(); virtual void vfunc1d(); virtual void vfunc1e(); virtual void vfunc1f(); virtual void vfunc20();
-    virtual void vfunc21(); virtual void vfunc22(); virtual void vfunc23(); virtual void vfunc24(); virtual void vfunc25();
-    virtual void vfunc26(); virtual void vfunc27(); virtual void vfunc28(); virtual void vfunc29(); virtual void vfunc2a();
-    virtual void vfunc2b(); virtual void vfunc2c(); virtual void vfunc2d(); virtual void vfunc2e(); virtual void vfunc2f();
-    virtual void vfunc30(); virtual void vfunc31(); virtual void vfunc32();
-    virtual TESObjectREFR* IsReference() throw();
-    void SaveGameNoThrow(BGSSaveFormBuffer* apSaveGameBuffer) throw() { SaveGame(apSaveGameBuffer); }
-
-    unsigned int GetFormID() const { return formID; }
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }
-
-    char pad08[0xc];
-    unsigned int formID;
-    unsigned short pad18;
-    unsigned char formType;
-    unsigned char pad1b;
-};
-
-extern void TESForm_SetPersistentFlag(TESForm* self, bool abValue) throw();
-
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    void IncRefCount() { _InterlockedIncrement(&uiRefCountAndHandle); }
-    long uiRefCountAndHandle;
-};
-
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle {
-public:
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
-
-class HandleManager;
-template <class T, class Manager>
-class BSPointerHandleManagerInterface {
-public:
-    static void Destroy(const BSPointerHandle<T>& aHandle) throw();
-};
-
-class ExtraDataList {
-public:
-    void SetPersistentCell(TESObjectCELL* apCell) throw();
-};
-
-template <class T>
-class BSTSmartPointer {
-public:
-    T* operator->() const { return pPtr; }
-    T* pPtr;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    BSPointerHandle<TESObjectREFR> GetHandle() throw();
-    char pad30[0xd0];
-    BSTSmartPointer<ExtraDataList> spExtraList;
-};
-
-class TESWorldSpace : public TESForm {
-public:
-    TESObjectCELL* GetPersistentCell() const throw();
-};
-
-class TESDataHandler {
-public:
-    TESForm* GetFormOfTypeAtIndex(unsigned char aeType, unsigned int uiIndex) throw();
-};
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-
-class BGSSaveLoadGame {
-public:
-    bool LoadForm(TESForm* apForm) throw();
-    void InitForms(bool abLoadModels) throw();
-};
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-
-class BGSSaveLoadManager {
-public:
-    unsigned char GetMinorVersion() throw();
-};
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer() throw();
-    char* pBuffer;
-    unsigned int uiBufferSize;
-    unsigned int uiBufferPosition;
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    BGSSaveFormBuffer() throw();
-    void SetHeader(unsigned int aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, unsigned char acVersion) throw();
-    unsigned int GetOverhead() throw();
-    unsigned int GetBufferSize() const { return uiBufferPosition; }
-    unsigned int uiFormID;
-    BGSChangeFlags ChangeFlags;
-    unsigned char cVersion;
-    char pad21[7];
-    TESForm* pForm;
-};
-
-class BGSSaveLoadInitialData {
-public:
-    static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer* apSaveGameBuffer, TESForm* apForm, BGSChangeFlags aiChangeFlags) throw();
-};
-
-class BGSSaveLoadStatsMap {
-protected:
-    void AddUnloadedForm(TESForm* apForm, const BGSFormChanges& arChanges);
-    unsigned int GetCompressedSize(const BGSSaveFormBuffer& arSaveFormBuffer) throw();
-    void AddForm(unsigned int aiFormID, TESForm* apForm, ENUM_FORM_ID aeFormType, BGSChangeFlags aiChangeFlags, unsigned int aiSize,
-                 unsigned int auiCompressedSize, unsigned int aiOverhead, unsigned int aiDebugOverhead, unsigned char acVersion, bool abUnloaded) throw();
-};
-
-// src: PC_PDB_2019 0x140d00110
-void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* apForm, const BGSFormChanges& arChanges) {
-    TESObjectREFR* pRef = apForm->IsReference();
-    if (pRef) {
-        TESForm_SetPersistentFlag(pRef, true);
-        pRef->spExtraList->SetPersistentCell(static_cast<TESWorldSpace*>(BSTSingletonSDMBase_pinstanceS_17->GetFormOfTypeAtIndex(0x4a, 0))->GetPersistentCell());
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool BGSSaveLoadStructs_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
     }
-    pSaveLoadGame_2->LoadForm(apForm);
-    pSaveLoadGame_2->InitForms(false);
-    BGSSaveFormBuffer saveFormBuffer;
-    BGSChangeFlags changeFlags = arChanges.ChangeFlags;
-    saveFormBuffer.uiBufferPosition = 0;
-    saveFormBuffer.SetHeader(apForm->GetFormID(), changeFlags, apForm->GetFormType(), pSaveLoadManager_2->GetMinorVersion());
-    saveFormBuffer.pForm = apForm;
-    BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, apForm, changeFlags);
-    apForm->SaveGameNoThrow(&saveFormBuffer);
-    unsigned int uiCompressedSize = GetCompressedSize(saveFormBuffer);
-    AddForm(apForm->GetFormID(), apForm, apForm->GetFormType(), arChanges.ChangeFlags, saveFormBuffer.GetBufferSize(), uiCompressedSize,
-            saveFormBuffer.GetOverhead(), 0, saveFormBuffer.cVersion, true);
-    if (pRef) {
-        pRef->IncRefCount();
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(pRef->GetHandle());
+    return true;
+}
+}   // namespace ns_BGSSaveLoadStructs_lambda_4b841932_operator_call
+
+// @f4 0x140cff490
+namespace ns_BGSNumericIDIndex_GetNumericID {
+class ColorTable;
+extern uint8_t* pSaveLoadGame;
+uint32_t BGSSaveLoadFormIDMap_GetFormID(void* table);
+
+// Decodes a packed colour: bits 22-23 mark a literal (bit 22 keeps the alpha clear); otherwise uses the default colour.
+uint32_t BGSNumericIDIndex_GetNumericID(const uint8_t* color) {
+    uint32_t value = (color[1] << 8) + (color[0] << 16) + color[2];
+    if (value & 0xc00000) {
+        return ((value & 0x400000) ? 0 : 0xff000000) | (value & 0xff3fffff);
+    }
+    return BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame + 0x2b8);
+}
+}   // namespace ns_BGSNumericIDIndex_GetNumericID
+
+// @f4 0x140cff4e0
+namespace ns_BGSNumericIDIndex_SetNumericID {
+struct GlobalObject
+{
+    uint8_t unknown000[0x2b8];
+    uint32_t unknown2b8;
+};
+
+extern "C" GlobalObject* pSaveLoadGame;
+
+extern "C" uint32_t BGSSaveLoadFormIDMap_AddFormID(uint32_t* state);
+
+uint32_t BGSNumericIDIndex_SetNumericID(uint8_t* output, uint32_t value)
+{
+    uint32_t highByte = value >> 24;
+    uint32_t result;
+    if (value == 0 || (highByte != 0 && highByte != 0xff))
+        result = BGSSaveLoadFormIDMap_AddFormID(&pSaveLoadGame->unknown2b8);
+    else
+        result = (highByte == 0 ? 0x400000 : 0x800000) | value;
+    output[2] = (uint8_t)result;
+    output[0] = (uint8_t)(result >> 16);
+    output[1] = (uint8_t)(result >> 8);
+    return result;
+}
+}   // namespace ns_BGSNumericIDIndex_SetNumericID
+
+// @f4 0x140cff550
+namespace ns_BGSSaveLoadFormInfo_GetFormType {
+extern char cSaveGameFormTypes[];
+extern uint32_t iSaveGameFormTypeCount;
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t BGSSaveLoadFormInfo_GetFormType(char* arg0)
+{
+    uint8_t value1 = *reinterpret_cast<uint8_t*>(arg0);
+    uint8_t value2 = value1 & 0x3f;
+    uint32_t value3 = iSaveGameFormTypeCount;
+    if (value2 < value3) {
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + value2 * 4));
+        return value4;
+    }
+    return 0;
+}
+}   // namespace ns_BGSSaveLoadFormInfo_GetFormType
+
+// @f4 0x140cff580
+namespace ns_BGSSaveLoadFormInfo_SetFormType {
+extern "C" {
+extern unsigned char lambda_1472f570_operator_call_helper[];
+extern uint32_t iSaveGameFormTypeCount;
+extern char str_empty[];
+extern unsigned char str_Unknown_form_type_i_s_in_BGSSaveLoadForm[];
+void SaveGameWarning_char(void* object, int32_t index, const char* text);
+}
+
+void BGSSaveLoadFormInfo_SetFormType(uint8_t* object, int32_t index)
+{
+    uint8_t value = lambda_1472f570_operator_call_helper[0x5a736e0 + (uint64_t)index];
+    if (value >= iSaveGameFormTypeCount)
+    {
+        const char* text;
+        if (index < 0x9f)
+        {
+            text = *(const char**)&lambda_1472f570_operator_call_helper[0x36d67d8 + (uint64_t)index * 24];
+        }
+        else
+        {
+            text = str_empty;
+        }
+        SaveGameWarning_char(str_Unknown_form_type_i_s_in_BGSSaveLoadForm, index, text);
+    }
+    *object &= 0xc0;
+    *object |= value;
+}
+}   // namespace ns_BGSSaveLoadFormInfo_SetFormType
+
+// @f4 0x140cff5f0
+namespace ns_BGSSaveLoadFormInfo_InitSaveGameFormTypes {
+class BGSSaveLoadFormInfo {
+public:
+    static void InitSaveGameFormTypes();
+};
+
+enum ENUM_FORM_ID : int;
+
+enum { kFormTypeCount = 159, kSaveFormTypeCount = 50, kUnsupportedFormType = 0xFF };
+
+extern const ENUM_FORM_ID cSaveGameFormTypes[kSaveFormTypeCount];  // Compact save index to form type.
+extern uint8_t cSaveGameFormTypeArray[kFormTypeCount];                 // Form type to compact save index.
+extern unsigned int iSaveGameFormTypeCount;                           // Number of supported save form types.
+
+// src: PC_PDB_2019 0x140cff5f0
+void BGSSaveLoadFormInfo::InitSaveGameFormTypes()
+{
+    memset(cSaveGameFormTypeArray, kUnsupportedFormType, sizeof(cSaveGameFormTypeArray));
+    iSaveGameFormTypeCount = kSaveFormTypeCount;
+    for (uint8_t index = 0; index < iSaveGameFormTypeCount; ++index)
+        cSaveGameFormTypeArray[cSaveGameFormTypes[index]] = index;
+}
+}   // namespace ns_BGSSaveLoadFormInfo_InitSaveGameFormTypes
+
+// @f4 0x140cff640
+namespace ns_BGSSaveLoadUtilities_CompressBuffer {
+// src: PC_PDB_2019 0x140cff640
+class ScrapHeap {
+public:
+    void* Allocate(unsigned long long size, unsigned long long alignment);
+    void Deallocate(void* block);
+};
+
+class MemoryManager {
+public:
+    ScrapHeap* GetThreadScrapHeap();
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+struct internal_state;
+struct z_stream {
+    unsigned char* next_in;
+    unsigned int avail_in;
+    unsigned int total_in;
+    unsigned char* next_out;
+    unsigned int avail_out;
+    unsigned int total_out;
+    char* msg;
+    internal_state* state;
+    void* (*zalloc)(void*, unsigned int, unsigned int);
+    void (*zfree)(void*, void*);
+    void* opaque;
+    int data_type;
+    unsigned int adler;
+    unsigned int reserved;
+};
+
+extern "C" int deflate(z_stream* strm, int flush);
+extern "C" int deflateEnd(z_stream* strm);
+int deflateInit_2(z_stream* strm, int level, const char* version, int size);
+void* BGSSaveLoadUtilities_ZLibAllocator_Allocate(void*, unsigned int, unsigned int);
+void BGSSaveLoadUtilities_ZLibAllocator_Free(void*, void*);
+
+struct ZAllocator {
+    void* memory;
+    unsigned long long size;
+};
+
+class BGSSaveLoadUtilities {
+public:
+    static unsigned int CompressBuffer(void* apInputBuffer, unsigned int auiInputBufferSize, void* apOutputBuffer, unsigned int auiOutputBufferSize);
+};
+
+unsigned int BGSSaveLoadUtilities::CompressBuffer(void* apInputBuffer, unsigned int auiInputBufferSize, void* apOutputBuffer, unsigned int auiOutputBufferSize)
+{
+    unsigned int result = 0;
+    if (auiInputBufferSize >= 0x20) {
+        unsigned int cap = auiInputBufferSize - 1;
+        if (auiOutputBufferSize < cap) {
+            cap = auiOutputBufferSize;
+        }
+        ZAllocator allocator;
+        allocator.memory = GetMemoryManager().GetThreadScrapHeap()->Allocate(0x41720, 8);
+        allocator.size = 0x41720;
+        z_stream zstream;
+        zstream.zalloc = BGSSaveLoadUtilities_ZLibAllocator_Allocate;
+        zstream.zfree = BGSSaveLoadUtilities_ZLibAllocator_Free;
+        zstream.opaque = &allocator;
+        zstream.state = 0;
+        if (deflateInit_2(&zstream, -1, "1.2.7", 0x58) == 0) {
+            zstream.avail_in = auiInputBufferSize;
+            zstream.next_in = (unsigned char*)apInputBuffer;
+            zstream.avail_out = cap;
+            zstream.next_out = (unsigned char*)apOutputBuffer;
+            if (deflate(&zstream, 4) == 1) {
+                result = cap - zstream.avail_out;
+            }
+        }
+        deflateEnd(&zstream);
+        GetMemoryManager().GetThreadScrapHeap()->Deallocate(allocator.memory);
+    }
+    return result;
+}
+}   // namespace ns_BGSSaveLoadUtilities_CompressBuffer
+
+// @f4 0x140cff7a0
+namespace ns_BGSSaveLoadUtilities_DecompressBuffer {
+struct internal_state;
+
+struct z_stream_s {
+    unsigned char* next_in;
+    unsigned int avail_in;
+    unsigned long total_in;
+    unsigned char* next_out;
+    unsigned int avail_out;
+    unsigned long total_out;
+    char* msg;
+    internal_state* state;
+    void* (*zalloc)(void*, unsigned int, unsigned int);
+    void (*zfree)(void*, void*);
+    void* opaque;
+    int data_type;
+    unsigned long adler;
+    unsigned long reserved;
+};
+
+extern "C" {
+    int inflateInit_(z_stream_s*, const char*, int);
+    int inflate(z_stream_s*, int);
+    int inflateEnd(z_stream_s*);
+    void* ScrapHeap_Allocate(void*, uint64_t, uint64_t);
+    void ScrapHeap_Deallocate(void*, void*);
+}
+
+void* BGSSaveLoadUtilities_ZLibAllocator_Allocate(void*, unsigned int, unsigned int);
+void BGSSaveLoadUtilities_ZLibAllocator_Free(void*, void*);
+
+struct ZLibAllocator {
+    char* pBuffer;
+    unsigned int uiSize;
+    unsigned int uiPosition;
+
+    ZLibAllocator(unsigned int size) {
+        pBuffer = (char*)ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), size, 8);
+        uiSize = size;
+        uiPosition = 0;
+    }
+
+    ~ZLibAllocator() {
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pBuffer);
+    }
+};
+
+bool BGSSaveLoadUtilities_DecompressBuffer(void* apInputBuffer, unsigned int auiInputBufferSize, void* apOutputBuffer, unsigned int auiOutputBufferSize, bool abPartial)
+{
+    ZLibAllocator allocator(0x9be8);
+    z_stream_s zstream;
+    zstream.zalloc = BGSSaveLoadUtilities_ZLibAllocator_Allocate;
+    zstream.zfree = BGSSaveLoadUtilities_ZLibAllocator_Free;
+    zstream.opaque = &allocator;
+    zstream.state = 0;
+
+    int result = inflateInit_(&zstream, "1.2.7", sizeof(zstream));
+    if (result == 0) {
+        zstream.avail_in = auiInputBufferSize;
+        zstream.next_in = (unsigned char*)apInputBuffer;
+        zstream.avail_out = auiOutputBufferSize;
+        zstream.next_out = (unsigned char*)apOutputBuffer;
+        result = inflate(&zstream, abPartial ? 2 : 4);
+    }
+    inflateEnd(&zstream);
+    return result >= 0;
+}
+}   // namespace ns_BGSSaveLoadUtilities_DecompressBuffer
+
+// @f4 0x140cff900
+namespace ns_SavedFormData_GetFormName {
+// SavedFormData::GetFormName: copies a display name for the saved form into a buffer, falling back to the editor ID,
+// and marks forms that are not loaded.
+
+class TESObjectREFR;
+
+// src: RTTI (class key)
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
+
+// src: RTTI (class key)
+class TESForm : public BaseFormComponent {
+public:
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual TESObjectREFR* AsReference();  // src: reasoned name
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual const char* GetFormEditorID() const;  // src: modding community
+
+    uint64_t unk08;
+    uint32_t formFlags;  // 10  src: modding community
+    uint32_t formID;     // 14  src: modding community
+    uint16_t unk18;
+    uint8_t formType;    // 1A  src: modding community
+};
+
+// src: modding community (form type values)
+enum ENUM_FORM_ID {
+    kFormType_INFO = 0x4F  // src: modding community
+};
+
+// src: RTTI (class key)
+class TESFullName : public BaseFormComponent {
+public:
+    // src: PC_PDB_2019 0x140052980
+    virtual const char* GetFullName() const;
+
+    // src: PC_PDB_2019 0x1401599b0
+    static const char* GetFullName(const TESForm* apForm);
+
+    uint64_t unk08;
+};
+
+// src: RTTI (class key)
+class TESObjectREFR : public TESForm {
+public:
+    // src: PC_PDB_2019 0x14040bc60
+    const char* GetBaseFullName() const;
+};
+
+// src: RTTI (class key)
+class BGSStoryManagerTreeForm : public TESForm {
+public:
+    uint64_t unk20;
+};
+
+// src: RTTI (class key)
+class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
+};
+
+// src: RTTI (class key)
+class TESTopic : public TESForm, public TESFullName {
+public:
+    uint64_t unk30;
+    uint64_t unk38;
+    TESQuest* ownerQuest;  // 40  src: modding community
+};
+
+// src: RTTI (class key)
+class TESTopicInfo : public TESForm {
+public:
+    TESTopic* parentTopic;  // 20  src: modding community
+};
+
+// src: PC_PDB_2019 (class key)
+struct SavedFormData {
+    // src: PC_PDB_2019 0x140cff900
+    void GetFormName(char* apBuffer, uint32_t auiBufferSize);
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    TESForm* form;  // 18  src: reasoned name
+    uint8_t unk20;
+    bool unloaded;  // 21  src: reasoned name
+};
+
+// src: PC_PDB_2019 0x140cff900
+void SavedFormData::GetFormName(char* apBuffer, uint32_t auiBufferSize)
+{
+    if (!form) {
+        strcpy_s(apBuffer, auiBufferSize, "UNLOADED");
+        return;
+    }
+    TESObjectREFR* ref = form->AsReference();
+    strcpy_s(apBuffer, auiBufferSize,
+             ref && ref->GetBaseFullName() ? ref->GetBaseFullName() : TESFullName::GetFullName(form));
+    if (!strlen(apBuffer)) {
+        strcpy_s(apBuffer, auiBufferSize, form->GetFormEditorID());
+    }
+    if (!strlen(apBuffer) && form->formType == kFormType_INFO) {
+        strcpy_s(apBuffer, auiBufferSize, static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest->GetFormEditorID());
+    }
+    if (unloaded) {
+        char name[260] = "UNLOADED - ";
+        strcat_s(name, sizeof(name), apBuffer);
+        strcpy_s(apBuffer, auiBufferSize, name);
     }
 }
-}   // namespace ns_BGSSaveLoadStatsMap_AddUnloadedForm
+}   // namespace ns_SavedFormData_GetFormName
+
+// @f4 0x140cffa60
+namespace ns_BGSSaveLoadStatsMap_ctor {
+extern "C" void* NiMalloc_uint64(uint64_t size);
+extern "C" void* memset_2(void* dest, int value, uint64_t count);
+extern "C" void* NiTMapBase_vftable_ENUM_FORM_ID;
+extern "C" void* BGSSaveLoadStatsMap_vftable;
+
+struct Cls {
+    void* vtable;
+    uint32_t unk08;
+    uint32_t unk0c;
+    void* unk10;
+    uint32_t unk18;
+    uint8_t unk1c[4];
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    uint32_t unk38;
+};
+
+extern "C" Cls* BGSSaveLoadStatsMap_ctor(Cls* self, uint32_t flags)
+{
+    void* vtbl1 = &NiTMapBase_vftable_ENUM_FORM_ID;
+    void* vtbl2 = &BGSSaveLoadStatsMap_vftable;
+    self->vtable = vtbl1;
+    self->unk08 = 0x25;
+    self->unk18 = 0;
+    void* mem = NiMalloc_uint64(0x128);
+    uint64_t size = static_cast<uint64_t>(self->unk08) << 3;
+    self->unk10 = mem;
+    memset_2(mem, 0, size);
+    self->vtable = vtbl2;
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    self->unk20 = nullptr;
+    self->unk28 = nullptr;
+    self->unk30 = nullptr;
+    self->unk38 = flags;
+    return self;
+}
+}   // namespace ns_BGSSaveLoadStatsMap_ctor
+
+// @f4 0x140cffae0
+namespace ns_BGSSaveLoadStatsMap_dtor {
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct Item{Item* next;unsigned key;List* value;};struct Owned{virtual ~Owned();};struct Map;struct MapVtable{void* slot0;unsigned (*Hash)(const Map*,unsigned);};struct Map{MapVtable* vtable;unsigned count,field0c;Item** buckets;void* field18;List list;Owned* owned;Item* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(Item*& pos,unsigned& key,List*& value)const{Item* item=pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=vtable->Hash(this,item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void Map::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete owned;Item* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}list.FreeData();list.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(buckets);}
+}   // namespace ns_BGSSaveLoadStatsMap_dtor
+
+// @f4 0x140cffc70
+namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats {
+struct Map;
+struct StatsObject;
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+extern "C" void* NiTMapBase_vftable_ENUM_FORM_ID;
+extern "C" void* BGSSaveLoadStatsMap_vftable;
+extern "C" const char str_txt[];
+extern "C" const char str_open[];
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
+extern "C" void* NiMalloc_uint64(size_t size);
+extern "C" void* memset_2(void* destination, int value, size_t count);
+extern "C" StatsObject* BSFile_ctor_char(void* memory, const char* path, uint32_t mode, uint32_t flags, bool flag);
+extern "C" void BGSSaveLoadStatsMap_BuildStatsMap(Map* map);
+extern "C" void BGSSaveLoadStatsMap_OutputStats(Map* map);
+extern "C" void BGSSaveLoadStatsMap_dtor(Map* map);
+
+extern "C" int (*imp_strcpy_s)(char* destination, size_t size, const char* source);
+extern "C" int (*imp_strcat_s)(char* destination, size_t size, const char* source);
+extern "C" int (*imp_access)(const char* path, int mode);
+extern "C" int (*imp_DeleteFileA)(const char* path);
+extern "C" void* (*imp_ShellExecuteA)(void* hwnd, const char* verb, const char* file, const char* parameters, const char* directory, int showCmd);
+
+struct Map
+{
+    void* vtable;
+    uint32_t bucketCount;
+    uint32_t unk0c;
+    void* buckets;
+    uint32_t count;
+    uint32_t unk1c;
+    uint64_t unk20;
+    uint64_t unk28;
+    StatsObject* stats;
+    uint32_t arg2;
+    uint32_t unk3c;
+};
+
+struct StatsObject
+{
+    virtual void unk00(uint32_t flags) = 0;
+};
+
+// src: PC_PDB_2019 0x140cffc70
+void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* filename, uint32_t arg2)
+{
+    Map map;
+    char path[0x104];
+
+    map.bucketCount = 0x25;
+    map.vtable = &NiTMapBase_vftable_ENUM_FORM_ID;
+    map.count = 0;
+    map.buckets = NiMalloc_uint64(0x128);
+    memset_2(map.buckets, 0, (size_t)map.bucketCount << 3);
+
+    map.vtable = &BGSSaveLoadStatsMap_vftable;
+    map.unk20 = 0;
+    map.unk28 = 0;
+    map.stats = 0;
+    map.arg2 = arg2;
+
+    imp_strcpy_s(path, 0x104, filename);
+    imp_strcat_s(path, 0x104, str_txt);
+
+    if (imp_access(path, 0) != -1)
+        imp_DeleteFileA(path);
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
+    StatsObject* stats = 0;
+    if (memory)
+    {
+        stats = BSFile_ctor_char(memory, path, 1, 0x2800, false);
+    }
+    else
+    {
+        stats = 0;
+    }
+    map.stats = stats;
+
+    BGSSaveLoadStatsMap_BuildStatsMap(&map);
+    BGSSaveLoadStatsMap_OutputStats(&map);
+
+    StatsObject* released = map.stats;
+    if (released)
+        released->unk00(1);
+
+    map.stats = 0;
+    imp_ShellExecuteA(0, str_open, path, 0, 0, 5);
+    BGSSaveLoadStatsMap_dtor(&map);
+}
+}   // namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats
+
+// @f4 0x140cffe00
+namespace ns_BGSSaveLoadStatsMap_CloseFile {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+void BGSSaveLoadStatsMap_CloseFile(char* arg0)
+{
+    char* value1 = *reinterpret_cast<char**>((arg0 + 0x30));
+    if (value1 != 0) {
+        char* value2 = *reinterpret_cast<char**>(value1);
+        (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+    }
+    *reinterpret_cast<char**>((arg0 + 0x30)) = 0;
+}
+}   // namespace ns_BGSSaveLoadStatsMap_CloseFile
+
+// @f4 0x140cffe30
+namespace ns_BGSSaveLoadStatsMap_AddForm {
+struct TESForm;
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
+extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
+
+static inline void *allocateRecord(size_t bytes) {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+}
+
+template <class T> struct PackedField {
+  unsigned char storage[sizeof(T)];
+  operator T() const {
+    T value;
+    memcpy(&value, storage, sizeof(T));
+    return value;
+  }
+  PackedField &operator=(T value) {
+    memcpy(storage, &value, sizeof(T));
+    return *this;
+  }
+};
+struct ChangeFlags {
+  unsigned bits;
+  operator unsigned() const { return bits; }
+};
+struct SavedFormData {
+  PackedField<unsigned> id, changeFlags, length, source, offset, extra;
+  PackedField<TESForm *> data;
+  unsigned char version, flags;
+  SavedFormData() { changeFlags = 0; }
+  static void *operator new(size_t n) throw() { return allocateRecord(n); }
+  // Compare the combined size of the three saved-data sections.
+  int compare(const SavedFormData &other) const {
+    unsigned lhs = length + offset + extra,
+             rhs = other.length + other.offset + other.extra;
+    return lhs > rhs ? -1 : lhs < rhs ? 1 : 0;
+  }
+};
+
+static_assert(sizeof(SavedFormData) == 34, "Unexpected saved record layout");
+struct SavedFormList {
+  SavedFormData *item;
+  SavedFormList *next;
+  SavedFormList(SavedFormData *item = 0) : item(item), next(0) {}
+  static void *operator new(size_t n) throw() { return allocateRecord(n); }
+};
+struct SavedFormMap;
+extern void NiTMapBase_SetAt_ENUM_FORM_ID(SavedFormMap *, unsigned, SavedFormList *);
+struct SavedFormMap {
+  struct Entry {
+    Entry *next;
+    unsigned formType;
+    SavedFormList *value;
+  };
+  virtual ~SavedFormMap();
+  virtual unsigned bucket(unsigned) const;
+  virtual bool equal(unsigned, unsigned) const;
+  unsigned bucketCount;
+  Entry **buckets;
+  void BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data, unsigned formType,
+                     ChangeFlags changes, unsigned length, unsigned source,
+                     unsigned offset, unsigned extra, unsigned char version,
+                     unsigned char flags);
+};
+
+void SavedFormMap::BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data,
+                                 unsigned formType, ChangeFlags changes,
+                                 unsigned length, unsigned source,
+                                 unsigned offset, unsigned extra,
+                                 unsigned char version, unsigned char flags) {
+  SavedFormData *record = new SavedFormData;
+  record->id = id;
+  record->data = data;
+  record->changeFlags = changes;
+  record->length = length;
+  record->source = source;
+  record->offset = offset;
+  record->extra = extra;
+  record->version = version;
+  record->flags = flags;
+
+  Entry *entry = buckets[bucket(formType)];
+  while (entry && !equal(formType, entry->formType))
+    entry = entry->next;
+  SavedFormList *list;
+  if (entry)
+    list = entry->value;
+  else {
+    list = new SavedFormList;
+    NiTMapBase_SetAt_ENUM_FORM_ID(this, formType, list);
+  }
+  SavedFormList *node = list;
+  SavedFormList *prev = 0;
+  bool inserted = false;
+  for (; node && !inserted; prev = node, node = node->next) {
+    if (!node->item) {
+      node->item = record;
+      inserted = true;
+    } else if (record->compare(*node->item) > 0) {
+      if (!node->next) {
+        node->next = new SavedFormList(record);
+        inserted = true;
+      }
+    } else {
+      if (!prev) {
+        if (list->item) {
+          SavedFormList *old = new SavedFormList(list->item);
+          old->next = list->next;
+          list->next = old;
+        }
+        list->item = record;
+      } else {
+        prev->next = new SavedFormList(record);
+        prev->next->next = node;
+      }
+      inserted = true;
+    }
+  }
+}
+}   // namespace ns_BGSSaveLoadStatsMap_AddForm
 
 // @f4 0x140d01d70
 namespace ns_BGSSaveLoadStatsMap_SaveForm {
 // addr: 0x140d01d70
 // src: reasoned; PC_PDB_2019 0x140d01d70 (BGSSaveLoadStatsMap::SaveForm; apForm, aiChangeFlags, apSaveFormBuffer)
 
-class BGSSaveFormBuffer_140d01d70;
+class LocalBGSSaveFormBuffer;
 
 class BGSChangeFlags {
 public:
@@ -216,7 +818,7 @@ public:
     virtual void V0E();
     virtual void V0F();
     virtual void V10();
-    virtual void SaveGame(BGSSaveFormBuffer_140d01d70* apSaveFormBuffer);
+    virtual void SaveGame(LocalBGSSaveFormBuffer* apSaveFormBuffer);
     void* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
@@ -228,7 +830,7 @@ enum ENUM_FORM_ID {
     FORM_ID_NONE = 0
 };
 
-class BGSSaveFormBuffer_140d01d70 {
+class LocalBGSSaveFormBuffer {
 public:
     char pad00[0x14];
     uint32_t uiPosition;
@@ -236,24 +838,24 @@ public:
     TESForm* pForm;
 };
 
-class BGSSaveLoadManager_140d01d70;
-class BGSSaveLoadStatsMap_140d01d70;
+class LocalBGSSaveLoadManager;
+class LocalBGSSaveLoadStatsMap;
 
-extern BGSSaveLoadManager_140d01d70* pSaveLoadManager_2;
+extern LocalBGSSaveLoadManager* pSaveLoadManager;
 
 // BGSSaveLoadManager::GetMinorVersion
-uint8_t BGSSaveLoadManager_GetMinorVersion(BGSSaveLoadManager_140d01d70* apThis);
+uint8_t BGSSaveLoadManager_GetMinorVersion(LocalBGSSaveLoadManager* apThis);
 // BGSSaveFormBuffer::SetHeader
-void BGSSaveFormBuffer_SetHeader(BGSSaveFormBuffer_140d01d70* apThis, uint32_t aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
+void BGSSaveFormBuffer_SetHeader(LocalBGSSaveFormBuffer* apThis, uint32_t aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
 // BGSSaveLoadInitialData::SaveInitialData
-int BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuffer_140d01d70* apSaveFormBuffer, TESForm* apForm, BGSChangeFlags aiChangeFlags);
+int BGSSaveLoadInitialData_SaveInitialData(LocalBGSSaveFormBuffer* apSaveFormBuffer, TESForm* apForm, BGSChangeFlags aiChangeFlags);
 
-void BGSSaveLoadStatsMap_SaveForm(BGSSaveLoadStatsMap_140d01d70* apThis, TESForm* apForm, BGSChangeFlags aiChangeFlags, BGSSaveFormBuffer_140d01d70* apSaveFormBuffer)
+void BGSSaveLoadStatsMap_SaveForm(LocalBGSSaveLoadStatsMap* apThis, TESForm* apForm, BGSChangeFlags aiChangeFlags, LocalBGSSaveFormBuffer* apSaveFormBuffer)
 {
     apSaveFormBuffer->uiPosition = 0;
     ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(apForm->cFormType);
     uint32_t iFormID = apForm->iFormID;
-    BGSSaveFormBuffer_SetHeader(apSaveFormBuffer, iFormID, aiChangeFlags, eFormType, BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager_2));
+    BGSSaveFormBuffer_SetHeader(apSaveFormBuffer, iFormID, aiChangeFlags, eFormType, BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager));
     apSaveFormBuffer->pForm = apForm;
     BGSSaveLoadInitialData_SaveInitialData(apSaveFormBuffer, apForm, aiChangeFlags);
     apForm->SaveGame(apSaveFormBuffer);
@@ -368,7 +970,7 @@ void BGSSaveLoadStatsMap_AddMiscSaveStat(FileList* list, const char* name, unsig
 }   // namespace ns_BGSSaveLoadStatsMap_AddMiscSaveStat
 
 // @f4 0x140d02170
-namespace ns_lambda_9072a7e4_operator_call {
+namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -379,16 +981,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_9072a7e4_operator_call: notify the optional object, then report success.
-int lambda_9072a7e4_operator_call(void* self, Owner6* obj)
+// BGSSaveLoadStructs_lambda_9072a7e4_operator_call: notify the optional object, then report success.
+int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_9072a7e4_operator_call
+}   // namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_operator_call
 
 // @f4 0x140d021a0
-namespace ns_lambda_9072a7e4_helper_func_cdecl {
+namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -401,17 +1003,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_9072a7e4_helper_func_cdecl(Closable221* self)
+int BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_9072a7e4_helper_func_cdecl
+}   // namespace ns_BGSSaveLoadStructs_lambda_9072a7e4_helper_func_cdecl
 
 // @f4 0x140d02250
-namespace ns_lambda_6cfb874f_operator_call {
+namespace ns_BGSSaveLoadStructs_lambda_6cfb874f_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -422,62 +1024,62 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_6cfb874f_operator_call(HandleOwner* owner, void** handle)
+bool BGSSaveLoadStructs_lambda_6cfb874f_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_6cfb874f_operator_call
+}   // namespace ns_BGSSaveLoadStructs_lambda_6cfb874f_operator_call
 
 // @f4 0x140d022d0
-namespace ns_lambda_0619db32_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSSaveLoadStructs_lambda_0619db32_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0619db32_operator_call(unsigned int* apValue, void** appObject)
+bool BGSSaveLoadStructs_lambda_0619db32_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0619db32_operator_call
+}   // namespace ns_BGSSaveLoadStructs_lambda_0619db32_operator_call
 
 // @f4 0x140d02360
-namespace ns_lambda_d66d8a00_operator_call {
+namespace ns_BGSSaveLoadStructs_lambda_d66d8a00_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_d66d8a00_operator_call(void*, void** handle)
+bool BGSSaveLoadStructs_lambda_d66d8a00_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_d66d8a00_operator_call
+}   // namespace ns_BGSSaveLoadStructs_lambda_d66d8a00_operator_call
 
 // @f4 0x140d02380
-namespace ns_lambda_d66d8a00_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSaveLoadStructs_lambda_d66d8a00_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_d66d8a00_helper_func_cdecl(void* apArg)
+bool BGSSaveLoadStructs_lambda_d66d8a00_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_d66d8a00_helper_func_cdecl
+}   // namespace ns_BGSSaveLoadStructs_lambda_d66d8a00_helper_func_cdecl
 
 // @f4 0x140d023d0
-namespace ns_lambda_014cfa1b_operator_call {
+namespace ns_BGSSaveLoadStructs_lambda_014cfa1b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -485,26 +1087,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_014cfa1b_operator_call(void* context, ManagedObject* const& object)
+bool BGSSaveLoadStructs_lambda_014cfa1b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_014cfa1b_operator_call
+}   // namespace ns_BGSSaveLoadStructs_lambda_014cfa1b_operator_call
 
 // @f4 0x140d02420
-namespace ns_lambda_014cfa1b_helper_func_cdecl {
+namespace ns_BGSSaveLoadStructs_lambda_014cfa1b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -512,26 +1114,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_014cfa1b_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSaveLoadStructs_lambda_014cfa1b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_014cfa1b_helper_func_cdecl
+}   // namespace ns_BGSSaveLoadStructs_lambda_014cfa1b_helper_func_cdecl
 
 // @f4 0x140d024c0
-namespace ns_ArrayPartitionRecursive_BGSSaveLoadStructs {
+namespace ns_ArrayPartitionRecursive_BGSChangeFlagStats {
 struct BGSChangeFlagStats {
     unsigned changeFlag;
     unsigned count;
@@ -576,10 +1178,10 @@ unsigned ArrayPartitionRecursive(BSTArray<BGSChangeFlagStats, BSTArrayHeapAlloca
     BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], &temporary, sizeof(temporary));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_BGSSaveLoadStructs
+}   // namespace ns_ArrayPartitionRecursive_BGSChangeFlagStats
 
 // @f4 0x140d025b0
-namespace ns_ArrayPartitionRecursive_BGSSaveLoadStructs_2 {
+namespace ns_ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats {
 struct BGSSaveLoadBaseObjectStats {
     unsigned statsBeforeSortKey[3];
     unsigned sortKey;
@@ -627,23 +1229,23 @@ unsigned ArrayPartitionRecursive(BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArr
     BSTArrayInternal_SwapElements(storage + firstOffset, reinterpret_cast<BGSSaveLoadBaseObjectStats*>(storage) + last, &temporary, sizeof(temporary));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_BGSSaveLoadStructs_2
+}   // namespace ns_ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d026a0
-namespace ns_ArrayQuickSortRecursive_BGSSaveLoadStructs {
+namespace ns_ArrayQuickSortRecursive_BGSChangeFlagStats {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_BGSSaveLoadStructs(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_BGSChangeFlagStats(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BGSSaveLoadStructs(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_BGSChangeFlagStats(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BGSSaveLoadStructs(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_BGSChangeFlagStats(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_BGSSaveLoadStructs(range, items, low, split - 1);
+            ArrayQuickSortRecursive_BGSChangeFlagStats(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -651,35 +1253,35 @@ void ArrayQuickSortRecursive_BGSSaveLoadStructs(SortedRange* range, void* items,
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BGSSaveLoadStructs
+}   // namespace ns_ArrayQuickSortRecursive_BGSChangeFlagStats
 
 // @f4 0x140d02730
-namespace ns_ArrayQuickSortRecursive_BGSSaveLoadStructs_2 {
+namespace ns_ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats {
 struct Sorter {
     uint32_t field_00[6];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BGSSaveLoadStructs_2(Sorter* sorter, void* data, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats(Sorter* sorter, void* data, uint32_t low, uint32_t high);
 
 // Recursive quicksort over the range [low, high): partitions, recurses on the left, loops on the right.
-void ArrayQuickSortRecursive_BGSSaveLoadStructs_2(Sorter* sorter, void* data, uint32_t low, uint32_t high)
+void ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(Sorter* sorter, void* data, uint32_t low, uint32_t high)
 {
     if (low < high) {
         do {
-            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadStructs_2(sorter, data, low, high);
+            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats(sorter, data, low, high);
             if (pivot != 0)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs_2(sorter, data, low, pivot - 1);
+                ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(sorter, data, low, pivot - 1);
             if (pivot >= sorter->count - 1)
                 break;
             low = pivot + 1;
         } while (low < high);
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BGSSaveLoadStructs_2
+}   // namespace ns_ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d027c0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator {
 struct ScatterTableEntry
 {
     uint32_t key;
@@ -727,10 +1329,10 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d028e0
-namespace ns_BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_BuildStatsFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_BuildStatsFunctor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -802,7 +1404,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BGSSaveLoadGameUtil::BuildStatsFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_BuildStatsFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_BuildStatsFunctor(F& functor);
 
     uint32_t pad00;
     uint32_t capacity;
@@ -822,7 +1424,7 @@ struct BuildStatsFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void FormChangesTable::BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_BuildStatsFunctor<BGSSaveLoadGameUtil::BuildStatsFunctor>(BGSSaveLoadGameUtil::BuildStatsFunctor& functor)
+void FormChangesTable::BSTScatterTableBase_ForEachImpl_BuildStatsFunctor<BGSSaveLoadGameUtil::BuildStatsFunctor>(BGSSaveLoadGameUtil::BuildStatsFunctor& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -847,10 +1449,10 @@ void FormChangesTable::BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_Build
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_BuildStatsFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_BuildStatsFunctor
 
 // @f4 0x140d02980
-namespace ns_BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor {
+namespace ns_BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor {
 // The game's heap.  src: modding community (Buffout 4 PDB)
 class MemoryManager {
 public:
@@ -922,7 +1524,7 @@ public:
 
     // BSTScatterTableBase<...>::ForEachImpl<BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor>  // src: modding community (Buffout 4 PDB)
     template <class F>
-    void BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor(F& functor);
+    void BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor(F& functor);
 
     uint32_t pad00;
     uint32_t capacity;
@@ -942,7 +1544,7 @@ struct GatherUnloadedFormsFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void FormChangesTable::BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor<BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor>(BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor& functor)
+void FormChangesTable::BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor<BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor>(BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
@@ -967,7 +1569,7 @@ void FormChangesTable::BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_Gathe
         } while (entry < last && !entry->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor
 
 // @f4 0x140d02a20
 namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs {
@@ -1026,7 +1628,7 @@ bool BSTScatterTableKernel_GetAt_BGSSaveLoadStructs(const BSTScatterTableKernel*
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs
 
 // @f4 0x140d02b00
-namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_KillTable_BGSFormChanges_BSTScatterTableScrapAllocator {
 extern "C" void ScrapHeap_Deallocate(void* a, void* b);
 
 struct Cls {
@@ -1046,7 +1648,7 @@ struct Node {
     void* unk18;
 };
 
-extern "C" uint32_t BSTScatterTableBase_KillTable_BGSSaveLoadStructs(Cls* self, void (*callback)(void*, void*), uint8_t flag)
+extern "C" uint32_t BSTScatterTableBase_KillTable_BGSFormChanges_BSTScatterTableScrapAllocator(Cls* self, void (*callback)(void*, void*), uint8_t flag)
 {
     Node* node = static_cast<Node*>(self->unk20);
     uint32_t result = 0;
@@ -1075,10 +1677,10 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_BGSSaveLoadStructs(Cls* self, 
     self->unk0c = result;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d02ba0
-namespace ns_BSTScatterTableBase_KillTable_void_TESForm_BGSSaveLoadBaseObjectStats_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadBaseObjectStats {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -1093,7 +1695,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void BSTScatterTableBase_KillTable_void_TESForm_BGSSaveLoadBaseObjectStats_bool(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
+void BSTScatterTableBase_KillTable_BGSSaveLoadBaseObjectStats(uint8_t* self, void (*fn)(void*, void*), bool freeTable) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
         uint32_t i = *reinterpret_cast<const uint32_t*>(self + 4);
@@ -1117,10 +1719,10 @@ void BSTScatterTableBase_KillTable_void_TESForm_BGSSaveLoadBaseObjectStats_bool(
     *reinterpret_cast<uint32_t*>(self + 8) = cap;
     *reinterpret_cast<uint32_t*>(self + 0xc) = cap;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESForm_BGSSaveLoadBaseObjectStats_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d02c60
-namespace ns_QuickSort_BGSSaveLoadStructs {
+namespace ns_QuickSort_BGSChangeFlagStats {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -1128,25 +1730,25 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BGSSaveLoadStructs(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_BGSSaveLoadStructs(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_BGSChangeFlagStats(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_BGSChangeFlagStats(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_BGSSaveLoadStructs(CountedList* list, void* key) {
+void QuickSort_BGSChangeFlagStats(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BGSSaveLoadStructs(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_BGSChangeFlagStats(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BGSSaveLoadStructs(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_BGSChangeFlagStats(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BGSSaveLoadStructs(list, key, found + 1, last);
+                ArrayQuickSortRecursive_BGSChangeFlagStats(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_BGSSaveLoadStructs
+}   // namespace ns_QuickSort_BGSChangeFlagStats
 
 // @f4 0x140d02ce0
 namespace ns_QuickSort_BGSChangeFlagStats_BSTArrayHeapAllocator {
@@ -1161,8 +1763,8 @@ struct SortedArray {
     void QuickSort_BGSChangeFlagStats_BSTArrayHeapAllocator();
 };
 
-uint32_t ArrayPartitionRecursive_BGSSaveLoadStructs(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_BGSSaveLoadStructs(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_BGSChangeFlagStats(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_BGSChangeFlagStats(SortedArray* array, Less* less, uint32_t low, uint32_t high);
 
 // Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
 template <class Compare>
@@ -1172,11 +1774,11 @@ inline void SortAll(SortedArray* array, Compare* compare)
     if (count > 1) {
         uint32_t high = count - 1;
         if (0 < high) {
-            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadStructs(array, compare, 0, high);
+            uint32_t pivot = ArrayPartitionRecursive_BGSChangeFlagStats(array, compare, 0, high);
             if (0 < pivot)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs(array, compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_BGSChangeFlagStats(array, compare, 0, pivot - 1);
             if (pivot < array->size - 1)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs(array, compare, pivot + 1, high);
+                ArrayQuickSortRecursive_BGSChangeFlagStats(array, compare, pivot + 1, high);
         }
     }
 }
@@ -1189,18 +1791,18 @@ void SortedArray::QuickSort_BGSChangeFlagStats_BSTArrayHeapAllocator()
 }   // namespace ns_QuickSort_BGSChangeFlagStats_BSTArrayHeapAllocator
 
 // @f4 0x140d02d60
-namespace ns_QuickSort_BGSSaveLoadStructs_2 {
+namespace ns_QuickSort_BGSSaveLoadBaseObjectStats {
 struct SortList
 {
     uint8_t field_00[0x18];
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BGSSaveLoadStructs_2(SortList* list, void* context, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_BGSSaveLoadStructs_2(SortList* list, void* context, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats(SortList* list, void* context, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(SortList* list, void* context, uint32_t low, uint32_t high);
 
 // Sorts a counted list by partitioning once and then sorting each side.
-void QuickSort_BGSSaveLoadStructs_2(SortList* list, void* context)
+void QuickSort_BGSSaveLoadBaseObjectStats(SortList* list, void* context)
 {
     uint32_t count = list->count;
     if (count > 1)
@@ -1208,15 +1810,15 @@ void QuickSort_BGSSaveLoadStructs_2(SortList* list, void* context)
         uint32_t last = count - 1;
         if (last != 0)
         {
-            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadStructs_2(list, context, 0, last);
+            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats(list, context, 0, last);
             if (pivot != 0)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs_2(list, context, 0, pivot - 1);
+                ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(list, context, 0, pivot - 1);
             if (pivot < list->count - 1)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs_2(list, context, pivot + 1, last);
+                ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(list, context, pivot + 1, last);
         }
     }
 }
-}   // namespace ns_QuickSort_BGSSaveLoadStructs_2
+}   // namespace ns_QuickSort_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d02de0
 namespace ns_QuickSort_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator {
@@ -1231,8 +1833,8 @@ struct SortedArray {
     void QuickSort_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator();
 };
 
-uint32_t ArrayPartitionRecursive_BGSSaveLoadStructs_2(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_BGSSaveLoadStructs_2(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(SortedArray* array, Less* less, uint32_t low, uint32_t high);
 
 // Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
 template <class Compare>
@@ -1242,11 +1844,11 @@ inline void SortAll(SortedArray* array, Compare* compare)
     if (count > 1) {
         uint32_t high = count - 1;
         if (0 < high) {
-            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadStructs_2(array, compare, 0, high);
+            uint32_t pivot = ArrayPartitionRecursive_BGSSaveLoadBaseObjectStats(array, compare, 0, high);
             if (0 < pivot)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs_2(array, compare, 0, pivot - 1);
+                ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(array, compare, 0, pivot - 1);
             if (pivot < array->size - 1)
-                ArrayQuickSortRecursive_BGSSaveLoadStructs_2(array, compare, pivot + 1, high);
+                ArrayQuickSortRecursive_BGSSaveLoadBaseObjectStats(array, compare, pivot + 1, high);
         }
     }
 }
@@ -1259,7 +1861,7 @@ void SortedArray::QuickSort_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator()
 }   // namespace ns_QuickSort_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator
 
 // @f4 0x140d031c0
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSFormChanges_BGSSaveLoadStructs {
 struct Key {
     uint32_t value;
 };
@@ -1269,23 +1871,23 @@ struct Object {
     void* field_20;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSSaveLoadStructs(Object* object);
+void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator(Object* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSSaveLoadStructs(Object* object, uint32_t* id, void* arg, void* extra)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSFormChanges_BGSSaveLoadStructs(Object* object, uint32_t* id, void* arg, void* extra)
 {
     Key key;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    BSCRC32_GenerateCRC_2(&key, *id, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSSaveLoadStructs(object, object->field_20, value, id, arg, extra))
-        BSTScatterTableBase_Rehash_BGSSaveLoadStructs(object);
+    while (!BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator(object);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSFormChanges_BGSSaveLoadStructs
 
 // @f4 0x140d03250
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadStructs_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1294,21 +1896,21 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSSaveLoadStructs_2(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_2(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(table);
+    while (!BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSaveLoadStructs_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableKernel
 
 // @f4 0x140d032f0
 namespace ns_BSScrapArray_BGSSaveLoadBaseObjectStats_ctor {
@@ -1388,7 +1990,7 @@ BGSSaveLoadBaseObjectStatsScrapBSTArray* BGSSaveLoadBaseObjectStatsScrapBSTArray
 
 // @f4 0x140d034b0
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_BGSFormChanges_ctor {
-extern const char BSTScatterTableKernel_deadbeef_227[];
+extern const char BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -1410,7 +2012,7 @@ struct Entry {
 
 Entry* BSTDefaultScrapScatterTable_unsigned_int_BGSFormChanges_ctor(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_227;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -1424,7 +2026,7 @@ Entry* BSTDefaultScrapScatterTable_unsigned_int_BGSFormChanges_ctor(Entry* entry
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_BGSFormChanges_ctor
 
 // @f4 0x140d03530
-namespace ns_BSTHashMapBase_ctor_BGSSaveLoadStructs {
+namespace ns_BSTHashMapBase_ctor_BGSFormChanges {
 // The two handles the object takes from the database.
 struct DatabaseHandles
 {
@@ -1447,15 +2049,15 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_227;
+extern uint8_t BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
 
 // Initializes the object and takes its database handle.
-InitObject* BSTHashMapBase_ctor_BGSSaveLoadStructs(InitObject* self)
+InitObject* BSTHashMapBase_ctor_BGSFormChanges(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_227;
+    self->vtable = &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -1468,11 +2070,11 @@ InitObject* BSTHashMapBase_ctor_BGSSaveLoadStructs(InitObject* self)
     self->handles = handles;
     return self;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BGSSaveLoadStructs
+}   // namespace ns_BSTHashMapBase_ctor_BGSFormChanges
 
 // @f4 0x140d035d0
-namespace ns_BSTScatterTableBase_ctor_BGSSaveLoadStructs {
-extern const char BSTScatterTableKernel_deadbeef_227[];
+namespace ns_BSTScatterTableBase_ctor_BGSFormChanges {
+extern const char BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator[];
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(char* storage, int* flag);
@@ -1492,9 +2094,9 @@ struct Entry {
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_BGSSaveLoadStructs(Entry* entry)
+Entry* BSTScatterTableBase_ctor_BGSFormChanges(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_227;
+    entry->field_10 = BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     entry->field_04 = 0;
     entry->field_08 = 0;
     entry->field_0c = 0;
@@ -1505,16 +2107,16 @@ Entry* BSTScatterTableBase_ctor_BGSSaveLoadStructs(Entry* entry)
     entry->handle = handle;
     return entry;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_ctor_BGSFormChanges
 
 // @f4 0x140d03710
-namespace ns_BSTScatterTableScrapAllocator_ctor_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableScrapAllocator_ctor_BGSFormChanges {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableScrapAllocator_ctor_BGSSaveLoadStructs(void* apArg1)
+void* BSTScatterTableScrapAllocator_ctor_BGSFormChanges(void* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -1524,7 +2126,7 @@ void* BSTScatterTableScrapAllocator_ctor_BGSSaveLoadStructs(void* apArg1)
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSFormChanges
 
 // @f4 0x140d03750
 namespace ns_BSTScrapHashMap_unsigned_int_BGSFormChanges_ctor {
@@ -1550,7 +2152,7 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_227;
+extern uint8_t BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
@@ -1558,7 +2160,7 @@ uint64_t MemoryManager_GetThreadScrapHeap(void*);
 // Initializes the object and takes its database handle.
 InitObject* BSTScrapHashMap_unsigned_int_BGSFormChanges_ctor(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_227;
+    self->vtable = &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -1577,10 +2179,10 @@ InitObject* BSTScrapHashMap_unsigned_int_BGSFormChanges_ctor(InitObject* self)
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_ctor {
 // NiTMap<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*> constructor.  The two vtables below are the
 // NiTMapBase and NiTMap vtables of this instantiation (src: RTTI / vtable names).
-extern void* NiTMapBase_vftable_7;
+extern void* NiTMapBase_vftable_ENUM_FORM_ID;
 extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;
 
-void* NiMalloc_u_int64(uint32_t size);
+void* NiMalloc_uint64(uint32_t size);
 
 struct NiTMapImpl {
     void* vtable;
@@ -1592,10 +2194,10 @@ struct NiTMapImpl {
 
 // src: RTTI vtable symbols of NiTMap<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>.
 NiTMapImpl* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_ctor(NiTMapImpl* self, uint32_t count) {
-    self->vtable = &NiTMapBase_vftable_7;
+    self->vtable = &NiTMapBase_vftable_ENUM_FORM_ID;
     self->bucketCount = count;
     self->itemCount = 0;
-    self->buckets = NiMalloc_u_int64(count * 8);
+    self->buckets = NiMalloc_uint64(count * 8);
     memset(self->buckets, 0, (size_t)self->bucketCount * 8);
     self->vtable = &NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;
     return self;
@@ -1603,9 +2205,9 @@ NiTMapImpl* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_ctor(NiTMapImpl* self
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_ctor
 
 // @f4 0x140d03810
-namespace ns_NiTMapBase_ctor_BGSSaveLoadStructs {
-extern "C" void *NiMalloc_u_int64(unsigned int bytes);
-extern "C" char NiTMapBase_vftable_7;
+namespace ns_NiTMapBase_ctor_ENUM_FORM_ID {
+extern "C" void *NiMalloc_uint64(unsigned int bytes);
+extern "C" char NiTMapBase_vftable_ENUM_FORM_ID;
 
 struct MapStub
 {
@@ -1617,22 +2219,22 @@ struct MapStub
 
     // src: RTTI vtable ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@ - stores the table vtable,
     // allocates the bucket array and clears it.
-    MapStub *NiTMapBase_ctor_BGSSaveLoadStructs(unsigned int buckets_);
+    MapStub *NiTMapBase_ctor_ENUM_FORM_ID(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_ctor_BGSSaveLoadStructs(unsigned int buckets_)
+MapStub *MapStub::NiTMapBase_ctor_ENUM_FORM_ID(unsigned int buckets_)
 {
     this->bucketCount = buckets_;
-    this->vtable = &NiTMapBase_vftable_7;
+    this->vtable = &NiTMapBase_vftable_ENUM_FORM_ID;
     this->size = 0;
 
-    void *table = NiMalloc_u_int64(buckets_ * 8);
+    void *table = NiMalloc_uint64(buckets_ * 8);
     this->buckets = table;
     memset(table, 0, (size_t)this->bucketCount * 8);
 
     return this;
 }
-}   // namespace ns_NiTMapBase_ctor_BGSSaveLoadStructs
+}   // namespace ns_NiTMapBase_ctor_ENUM_FORM_ID
 
 // @f4 0x140d038f0
 namespace ns_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_ctor {
@@ -1658,7 +2260,7 @@ struct InitObject
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint8_t BSTScatterTableKernel_deadbeef_227;
+extern uint8_t BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
 
 void MemoryManager_UpdateInitState(void*, int*);
 uint64_t MemoryManager_GetThreadScrapHeap(void*);
@@ -1666,7 +2268,7 @@ uint64_t MemoryManager_GetThreadScrapHeap(void*);
 // Initializes the object and takes its database handle.
 InitObject* BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_ctor(InitObject* self)
 {
-    self->vtable = &BSTScatterTableKernel_deadbeef_227;
+    self->vtable = &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
     self->unk14 = 0;
@@ -1685,7 +2287,7 @@ InitObject* BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_ctor(InitObject* self
 namespace ns_BGSSaveLoadUtilities_ZLibAllocator_ctor {
 class ScrapHeap {
 public:
-    void* ScrapHeap_Allocate_u_int64_u_int64(size_t size, uint32_t alignment);
+    void* ScrapHeap_Allocate(size_t size, uint32_t alignment);
 };
 
 class MemoryManager {
@@ -1706,7 +2308,7 @@ inline MemoryManager* GetMemoryManager() {
 
 struct ScrapBuffer {
     __forceinline explicit ScrapBuffer(uint32_t capacity)
-        : data(GetMemoryManager()->GetThreadScrapHeap()->ScrapHeap_Allocate_u_int64_u_int64(capacity, 8)), capacity(capacity), size(0) {}
+        : data(GetMemoryManager()->GetThreadScrapHeap()->ScrapHeap_Allocate(capacity, 8)), capacity(capacity), size(0) {}
 
     ScrapBuffer* BGSSaveLoadUtilities_ZLibAllocator_ctor(uint32_t capacity);
 
@@ -1726,7 +2328,7 @@ ScrapBuffer* ScrapBuffer::BGSSaveLoadUtilities_ZLibAllocator_ctor(uint32_t capac
 namespace ns_BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* self, uint32_t count, uint32_t size);
+extern "C" void* ScrapHeap_Allocate(void* self, uint32_t count, uint32_t size);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
@@ -1741,7 +2343,7 @@ extern "C" Cls* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(Cls* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* alloc = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* mem = ScrapHeap_Allocate_u_int64_u_int64(alloc, 0x41720, 8);
+    void* mem = ScrapHeap_Allocate(alloc, 0x41720, 8);
     self->count = 0x41720;
     self->data = mem;
     return self;
@@ -1752,7 +2354,7 @@ extern "C" Cls* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(Cls* self)
 namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_ctor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* self, uint32_t count, uint32_t size);
+extern "C" void* ScrapHeap_Allocate(void* self, uint32_t count, uint32_t size);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
@@ -1767,7 +2369,7 @@ extern "C" Cls* BGSSaveLoadUtilities_ZLibInflateAllocator_ctor(Cls* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate_u_int64_u_int64(heap, 0x9be8, 8);
+    void* result = ScrapHeap_Allocate(heap, 0x9be8, 8);
     self->count = 0x9be8;
     self->data = result;
     return self;
@@ -1893,7 +2495,7 @@ void AllocatorArray::BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_d
 }   // namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_dtor
 
 // @f4 0x140d03c70
-namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_dtor_BGSFormChanges_BSTScatterTableScrapAllocator {
 struct Object
 {
     uint64_t key;
@@ -1913,10 +2515,10 @@ struct Owner
     Object* buckets;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadStructs(Object* entry, uint64_t* value);
+void BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator(Object* entry, uint64_t* value);
 void ScrapHeap_Deallocate(void* allocator, void* block);
 
-void BSTScatterTableBase_dtor_BGSSaveLoadStructs(Owner* owner)
+void BSTScatterTableBase_dtor_BGSFormChanges_BSTScatterTableScrapAllocator(Owner* owner)
 {
     Object* entry = owner->buckets;
     if (entry != 0) {
@@ -1925,7 +2527,7 @@ void BSTScatterTableBase_dtor_BGSSaveLoadStructs(Owner* owner)
             do {
                 --remaining;
                 if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadStructs(entry, &entry->value);
+                    BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator(entry, &entry->value);
                     entry->next = 0;
                 }
                 ++entry;
@@ -1942,19 +2544,19 @@ void BSTScatterTableBase_dtor_BGSSaveLoadStructs(Owner* owner)
         owner->unk0c = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_dtor_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d03d10
-namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadStructs_2 {
+namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadBaseObjectStats {
 extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSSaveLoadBaseObjectStats(void* entry, void* val);
+void BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats(void* entry, void* val);
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
-void BSTScatterTableBase_dtor_BGSSaveLoadStructs_2(uint8_t* self)
+void BSTScatterTableBase_dtor_BGSSaveLoadBaseObjectStats(uint8_t* self)
 {
     uint8_t* entries = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (entries) {
@@ -1962,7 +2564,7 @@ void BSTScatterTableBase_dtor_BGSSaveLoadStructs_2(uint8_t* self)
         while (count) {
             --count;
             if (*reinterpret_cast<void**>(entries + 32)) {
-                BSTScatterTableKernel_NoOpFunctor_TESForm_BGSSaveLoadBaseObjectStats(entries, entries + 8);
+                BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 32) = nullptr;
             }
             entries += 40;
@@ -1980,7 +2582,7 @@ void BSTScatterTableBase_dtor_BGSSaveLoadStructs_2(uint8_t* self)
         *reinterpret_cast<uint32_t*>(self + 0xc) = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadStructs_2
+}   // namespace ns_BSTScatterTableBase_dtor_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d03e40
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_dtor {
@@ -1993,38 +2595,38 @@ struct NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData {
 
 // vtables of NiTMap and of its NiTMapBase (src: RTTI)
 extern const void* const NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];
-extern const void* const NiTMapBase_vftable_7[];
+extern const void* const NiTMapBase_vftable_ENUM_FORM_ID[];
 // RemoveAll of this map type
-void NiTMapBase_RemoveAll_BGSSaveLoadStructs(NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData* map);
+void NiTMapBase_RemoveAll_ENUM_FORM_ID(NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData* map);
 // NiFree
-void NiFree_void(void* memory);
+void NiFree_NiMemoryDefines(void* memory);
 
 // src: RTTI: destructor of NiTMap<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*> (NiTMapBase destructor inlined)
 void DestroyNiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData(NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData* map)
 {
     map->vtable = NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;
-    NiTMapBase_RemoveAll_BGSSaveLoadStructs(map);
-    map->vtable = NiTMapBase_vftable_7;
-    NiTMapBase_RemoveAll_BGSSaveLoadStructs(map);
-    NiFree_void(map->m_ppkHashTable);
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(map);
+    map->vtable = NiTMapBase_vftable_ENUM_FORM_ID;
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(map);
+    NiFree_NiMemoryDefines(map->m_ppkHashTable);
 }
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_dtor
 
 // @f4 0x140d03e80
-namespace ns_NiTMapBase_dtor_BGSSaveLoadStructs {
-void NiTMapBase_RemoveAll_BGSSaveLoadStructs(char*);
-void NiFree_void(char*);
-extern char NiTMapBase_vftable_7[];
+namespace ns_NiTMapBase_dtor_ENUM_FORM_ID {
+void NiTMapBase_RemoveAll_ENUM_FORM_ID(char*);
+void NiFree_NiMemoryDefines(char*);
+extern char NiTMapBase_vftable_ENUM_FORM_ID[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void NiTMapBase_dtor_BGSSaveLoadStructs(char* arg0)
+void NiTMapBase_dtor_ENUM_FORM_ID(char* arg0)
 {
-    *reinterpret_cast<char**>(arg0) = NiTMapBase_vftable_7;
-    NiTMapBase_RemoveAll_BGSSaveLoadStructs(arg0);
+    *reinterpret_cast<char**>(arg0) = NiTMapBase_vftable_ENUM_FORM_ID;
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(arg0);
     char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-    NiFree_void(value2);
+    NiFree_NiMemoryDefines(value2);
 }
-}   // namespace ns_NiTMapBase_dtor_BGSSaveLoadStructs
+}   // namespace ns_NiTMapBase_dtor_ENUM_FORM_ID
 
 // @f4 0x140d03f10
 namespace ns_BGSSaveLoadUtilities_ZLibAllocator_dtor {
@@ -2095,109 +2697,12 @@ void BGSSaveLoadUtilities_ZLibInflateAllocator_dtor(void* const* storage)
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_dtor
 
-// @f4 0x140d04110
-namespace ns_BGSSaveLoadGameUtil_BuildStatsFunctor_operator_call {
-class TESForm {
-public:
-	static TESForm* GetFormByNumericID(uint32_t aiID);
-	uint8_t pad[0x1A];
-	uint8_t cFormType;
-};
-
-class BGSChangeFlags {
-public:
-	uint32_t uiFlags;
-};
-
-class BGSSaveFormBuffer {
-public:
-	uint32_t GetOverhead();
-	uint8_t pad[0x14];
-	uint32_t uiUncompressedSize;
-	uint8_t pad2[0x20 - 0x18];
-	uint8_t ucVersion;
-};
-
-class BGSUnloadedFormBuffer {
-public:
-	uint32_t GetOverhead() const;
-	uint32_t GetDataSize() const;
-	uint32_t GetUncompressedSize() const;
-	const uint8_t* pData;
-};
-
-class BGSFormChanges {
-public:
-	BGSChangeFlags iChangeFlags;
-	BGSUnloadedFormBuffer UnloadedFormBuffer;
-};
-
-enum ENUM_FORM_ID { kFormIDDummy = 0x7FFFFFFF };
-
-namespace BGSSaveLoadGameUtil { struct BuildStatsFunctor; }
-
-class BGSSaveLoadStatsMap {
-public:
-	friend struct BGSSaveLoadGameUtil::BuildStatsFunctor;
-protected:
-	void AddForm(uint32_t aiFormID, TESForm* apForm, ENUM_FORM_ID aeFormType, BGSChangeFlags aChangeFlags, uint32_t auiUncompressedSize, uint32_t auiDataSize, uint32_t auiOverhead, uint32_t auiExtra, uint8_t aucVersion, bool abFlag);
-	void SaveForm(TESForm* apForm, BGSChangeFlags aChangeFlags, BGSSaveFormBuffer* apBuffer);
-	uint32_t GetCompressedSize(const BGSSaveFormBuffer& arBuffer);
-public:
-	uint8_t pad[0x38];
-	uint32_t uiFlags;
-};
-
-extern uint32_t iSaveGameFormTypeCount;
-extern uint32_t cSaveGameFormTypes[];
-
-namespace BSContainer {
-	enum ForEachResult { kStop = 0, kContinue = 1 };
-}
-
-namespace BGSSaveLoadGameUtil {
-	struct BuildStatsFunctor {
-		BSContainer::ForEachResult operator()(uint32_t aiFormID, const BGSFormChanges& arChanges) const;
-		BGSSaveLoadStatsMap* pMap;
-		BGSSaveFormBuffer* pBuffer;
-	};
-}
-
-// src: PC_PDB_2019 0x140d04110
-BSContainer::ForEachResult BGSSaveLoadGameUtil::BuildStatsFunctor::operator()(uint32_t aiFormID, const BGSFormChanges& arChanges) const
-{
-	const uint8_t* pData = arChanges.UnloadedFormBuffer.pData;
-	if (pData && ((uint8_t)(pMap->uiFlags >> 1) & 1) == 0) {
-		uint8_t ucType = pData[0];
-		ucType &= 0x3F;
-		uint8_t ucVersion = pData[1];
-		ENUM_FORM_ID eFormType = (ENUM_FORM_ID)(ucType < iSaveGameFormTypeCount ? cSaveGameFormTypes[ucType] : 0);
-		uint32_t uiOverhead = arChanges.UnloadedFormBuffer.GetOverhead();
-		uint32_t uiDataSize = arChanges.UnloadedFormBuffer.GetDataSize();
-		uint32_t uiUncompressed = arChanges.UnloadedFormBuffer.GetUncompressedSize();
-		pMap->AddForm(aiFormID, 0, eFormType, arChanges.iChangeFlags, uiUncompressed, uiDataSize, uiOverhead, 0, ucVersion, false);
-	} else if (!arChanges.UnloadedFormBuffer.pData) {
-		TESForm* pForm = TESForm::GetFormByNumericID(aiFormID);
-		if (pForm) {
-			pMap->SaveForm(pForm, arChanges.iChangeFlags, pBuffer);
-			uint32_t uiCompressed = pMap->GetCompressedSize(*pBuffer);
-			ENUM_FORM_ID eFormType = (ENUM_FORM_ID)pForm->cFormType;
-			uint8_t ucVersion = pBuffer->ucVersion;
-			uint32_t uiUncompressed = pBuffer->uiUncompressedSize;
-			uint32_t uiOverhead = pBuffer->GetOverhead();
-			pMap->AddForm(aiFormID, pForm, eFormType, arChanges.iChangeFlags, uiUncompressed, uiCompressed, uiOverhead, 0, ucVersion, false);
-		}
-	}
-	return BSContainer::kContinue;
-}
-}   // namespace ns_BGSSaveLoadGameUtil_BuildStatsFunctor_operator_call
-
 // @f4 0x140d04270
 namespace ns_BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_operator_call {
 // addr: 0x140d04270
 // src: public symbol PC_PDB_2019 0x140d04270 (BGSSaveLoadGameUtil::GatherUnloadedFormsFunctor::operator())
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& result, uint32_t data, uint32_t start) throw();   // BSCRC32::GenerateCRC
+void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t data, uint32_t start) throw();   // BSCRC32::GenerateCRC
 
 class BGSFormChanges
 {
@@ -2217,13 +2722,13 @@ struct Kernel
     char pad0[0x20];
     Entry* entries;   // 0x20
 
-    bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs(Entry* apEntries, uint32_t auiHash, const uint32_t& akKey, const BGSFormChanges& akValue, NoOpPreviousValueFunctor& arFunctor) throw();   // SetAt
-    void BSTScatterTableBase_Rehash_BGSSaveLoadStructs() throw();   // Rehash
+    bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(Entry* apEntries, uint32_t auiHash, const uint32_t& akKey, const BGSFormChanges& akValue, NoOpPreviousValueFunctor& arFunctor) throw();   // SetAt
+    void BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator() throw();   // Rehash
 
     static __forceinline uint32_t CalcHash(const uint32_t& akKey)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, akKey, 0);
+        BSCRC32_GenerateCRC_2(hash, akKey, 0);
         return hash;
     }
 
@@ -2231,8 +2736,8 @@ struct Kernel
     {
         const uint32_t hash = CalcHash(akKey);
         NoOpPreviousValueFunctor functor;
-        while (!BSTScatterTableKernel_SetAt_BGSSaveLoadStructs(entries, hash, akKey, akValue, functor))
-            BSTScatterTableBase_Rehash_BGSSaveLoadStructs();
+        while (!BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(entries, hash, akKey, akValue, functor))
+            BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator();
     }
 };
 
@@ -2242,7 +2747,7 @@ enum ForEachResult
     FER_CONTINUE = 1
 };
 
-class GatherUnloadedFormsFunctor_140d04270
+class LocalGatherUnloadedFormsFunctor
 {
 public:
     char pad0[8];
@@ -2251,7 +2756,7 @@ public:
     ForEachResult BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_operator_call(unsigned int aiFormID, const BGSFormChanges& arChanges);
 };
 
-ForEachResult GatherUnloadedFormsFunctor_140d04270::BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_operator_call(unsigned int aiFormID, const BGSFormChanges& arChanges)
+ForEachResult LocalGatherUnloadedFormsFunctor::BGSSaveLoadGameUtil_GatherUnloadedFormsFunctor_operator_call(unsigned int aiFormID, const BGSFormChanges& arChanges)
 {
     if (arChanges.pData)
         kUnloadedForms.Insert(aiFormID, arChanges);
@@ -2283,7 +2788,7 @@ void* BSSimpleList_MiscSaveStat_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSSimpleList_MiscSaveStat_scalar_deleting_dtor
 
 // @f4 0x140d04380
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStats {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2298,21 +2803,21 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadStructs(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStats(void** self, uint32_t flags) {
     self[4] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d043d0
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_scalar_deleting_dtor {
-void NiTMapBase_RemoveAll_BGSSaveLoadStructs(void* map);
-void NiFree_void(void* storage);
+void NiTMapBase_RemoveAll_ENUM_FORM_ID(void* map);
+void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];
-extern const void* const NiTMapBase_vftable_7[];
+extern const void* const NiTMapBase_vftable_ENUM_FORM_ID[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -2321,10 +2826,10 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 // src: RTTI NiTMapENUM_FORM_IDBSSimpleListSavedFormData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;
-    NiTMapBase_RemoveAll_BGSSaveLoadStructs(object);
-    *static_cast<const void* const**>(object) = NiTMapBase_vftable_7;
-    NiTMapBase_RemoveAll_BGSSaveLoadStructs(object);
-    NiFree_void(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
+    *static_cast<const void* const**>(object) = NiTMapBase_vftable_ENUM_FORM_ID;
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
+    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2336,10 +2841,10 @@ void* DeleteNiTMapENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t f
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_scalar_deleting_dtor
 
 // @f4 0x140d04450
-namespace ns_NiTMapBase_scalar_deleting_dtor_BGSSaveLoadStructs {
-void NiTMapBase_RemoveAll_BGSSaveLoadStructs(void* map);
-void NiFree_void(void* storage);
-extern const void* const NiTMapBase_vftable_7[];
+namespace ns_NiTMapBase_scalar_deleting_dtor_ENUM_FORM_ID {
+void NiTMapBase_RemoveAll_ENUM_FORM_ID(void* map);
+void NiFree_NiMemoryDefines(void* storage);
+extern const void* const NiTMapBase_vftable_ENUM_FORM_ID[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
@@ -2347,9 +2852,9 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_FORM_IDBSSimpleListSavedFormData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = NiTMapBase_vftable_7;
-    NiTMapBase_RemoveAll_BGSSaveLoadStructs(object);
-    NiFree_void(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    *static_cast<const void* const**>(object) = NiTMapBase_vftable_ENUM_FORM_ID;
+    NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
+    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2358,7 +2863,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_F
     }
     return object;
 }
-}   // namespace ns_NiTMapBase_scalar_deleting_dtor_BGSSaveLoadStructs
+}   // namespace ns_NiTMapBase_scalar_deleting_dtor_ENUM_FORM_ID
 
 // @f4 0x140d044c0
 namespace ns_BGSSaveLoadStatsMap_scalar_deleting_dtor {
@@ -2558,7 +3063,7 @@ uint32_t BGSChangeFlagStatsArray::AddUninitialized()
 }   // namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140d047c0
-namespace ns_BSTArray_AddUninitialized_BGSSaveLoadStructs {
+namespace ns_BSTArray_AddUninitialized_BGSSaveLoadBaseObjectStats {
 struct BGSSaveLoadBaseObjectStats;  // BGSSaveLoadBaseObjectStats
 class ScrapHeap;
 
@@ -2574,10 +3079,10 @@ uint32_t BGSSaveLoadBaseObjectStatsArrayScrap::AddUninitialized()
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BGSSaveLoadBaseObjectStats) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSSaveLoadStructs
+}   // namespace ns_BSTArray_AddUninitialized_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d04800
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadBaseObjectStats {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2587,7 +3092,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadStructs(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadBaseObjectStats(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2595,7 +3100,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadStructs(ArrayAllocator*, 
     const size_t elementSize = 40;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d04870
 namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate {
@@ -2683,7 +3188,7 @@ void NiCamera::BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_Clear(b
 }   // namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_Clear
 
 // @f4 0x140d04a70
-namespace ns_NiTMapBase_ClearValue_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData {
+namespace ns_NiTMapBase_ClearValue_ENUM_FORM_ID {
 enum ENUM_FORM_ID : int;
 
 struct SavedFormData;
@@ -2697,14 +3202,14 @@ template <class T0, class T1, class T2> class NiTMapBase;
 template <class T0, class T1> class NiTMapItem;
 
 // src: RTTI (slot 4 of NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>>, ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>'s vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
-void NiTMapBase_ClearValue_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData(NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>>, ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>* object)
+void NiTMapBase_ClearValue_ENUM_FORM_ID(NiTMapBase<DFALL<NiTMapItem<ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>>, ENUM_FORM_ID, BSSimpleList<SavedFormData*>*>* object)
 {
 }
-}   // namespace ns_NiTMapBase_ClearValue_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData
+}   // namespace ns_NiTMapBase_ClearValue_ENUM_FORM_ID
 
 // @f4 0x140d04a80
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs {
-void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs(uint32_t *argument1,uint64_t argument2,uint32_t *argument3,uint32_t *argument4)
+namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFormChanges {
+void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *argument1,uint64_t argument2,uint32_t *argument3,uint32_t *argument4)
 
 {
 
@@ -2725,12 +3230,12 @@ void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs(uint32_t *argument1
   return;
 
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSFormChanges
 
 // @f4 0x140d04ab0
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs_2 {
+namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs_2(char* arg0, char* arg1, char* arg2, char* arg3)
+void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats(char* arg0, char* arg1, char* arg2, char* arg3)
 {
     if (arg0 != 0) {
         char* value1 = *reinterpret_cast<char**>(arg2);
@@ -2744,10 +3249,10 @@ void BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs_2(char* arg0, char*
         *reinterpret_cast<char**>((arg0 + 0x18)) = value4;
     }
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadStructs_2
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d04ae0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadBaseObjectStats {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2756,14 +3261,14 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadStructs(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadBaseObjectStats(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d04b30
 namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate {
@@ -2818,10 +3323,10 @@ void BGSSaveLoadUtilities_ZLibAllocator_Free()
 }   // namespace ns_BGSSaveLoadUtilities_ZLibAllocator_Free
 
 // @f4 0x140d04d10
-namespace ns_BSTHashMapBase_GetAt_TESForm_BGSSaveLoadBaseObjectStats {
+namespace ns_BSTHashMapBase_GetAt_BGSSaveLoadBaseObjectStats {
 struct HashTable;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
 bool BSTScatterTableKernel_GetAt_BGSSaveLoadStructs(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
 
 struct HashTable
@@ -2829,7 +3334,7 @@ struct HashTable
     bool Lookup(void* const& key, void*& value)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(hash, key, 0);
         return BSTScatterTableKernel_GetAt_BGSSaveLoadStructs(this, entries, hash, key, value);
     }
 
@@ -2844,11 +3349,11 @@ struct TableOwner
 };
 
 // Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_TESForm_BGSSaveLoadBaseObjectStats(TableOwner* owner, void* const& key, void*& value)
+bool BSTHashMapBase_GetAt_BGSSaveLoadBaseObjectStats(TableOwner* owner, void* const& key, void*& value)
 {
     return owner->table.Lookup(key, value);
 }
-}   // namespace ns_BSTHashMapBase_GetAt_TESForm_BGSSaveLoadBaseObjectStats
+}   // namespace ns_BSTHashMapBase_GetAt_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d04dc0
 namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs_2 {
@@ -2898,7 +3403,7 @@ Entry* BSTScatterTableKernel_GetAt_BGSSaveLoadStructs_2(Table* table, Entry* buc
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSaveLoadStructs_2
 
 // @f4 0x140d04e20
-namespace ns_NiTMapBase_GetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData {
+namespace ns_NiTMapBase_GetAt_ENUM_FORM_ID {
 // src: New Vegas Hash-map lookup by key reference.
 
 struct CombatThreatRecord
@@ -2942,12 +3447,12 @@ bool __thiscall NiTMapBase::GetAt(unsigned int key, CombatThreatRecord*& value)
     }
     return false;
 }
-}   // namespace ns_NiTMapBase_GetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData
+}   // namespace ns_NiTMapBase_GetAt_ENUM_FORM_ID
 
 // @f4 0x140d04ed0
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSFormChanges_BSTScatterTableScrapAllocator {
 // Hash helper: writes the CRC32 of a key into a_crc.
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_crc, uint32_t a_key, uint32_t a_initial);
+void BSCRC32_GenerateCRC_2(uint32_t* a_crc, uint32_t a_key, uint32_t a_initial);
 
 // src: PDB 1.10.155
 struct BGSFormChanges
@@ -2987,10 +3492,10 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSSaveLoadStructs(BSTScatterTableBase* a_this, const uint32_t& a_key, BGSFormChanges& a_value)
+bool BSTScatterTableBase_GetAtImpl_BGSFormChanges_BSTScatterTableScrapAllocator(BSTScatterTableBase* a_this, const uint32_t& a_key, BGSFormChanges& a_value)
 {
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_2(&hash, a_key, 0);
 
 	BSTScatterTableEntry* found = nullptr;
 	if (a_this->pTable != nullptr)
@@ -3021,14 +3526,14 @@ bool BSTScatterTableBase_GetAtImpl_BGSSaveLoadStructs(BSTScatterTableBase* a_thi
 	}
 	return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d04f70
-namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BGSSaveLoadBaseObjectStats {
-// BSTScatterTableBase_GetAtImpl_TESForm_BGSSaveLoadBaseObjectStats: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSSaveLoadBaseObjectStats {
+// BSTScatterTableBase_GetAtImpl_BGSSaveLoadBaseObjectStats: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -3039,20 +3544,20 @@ struct Table
 	void*    entries;  // 20
 
 	void BSTScatterTableKernel_GetAt_BGSSaveLoadStructs(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_TESForm_BGSSaveLoadBaseObjectStats(void* const& a_key, void* a_value);
+	void BSTScatterTableBase_GetAtImpl_BGSSaveLoadBaseObjectStats(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_GetAtImpl_TESForm_BGSSaveLoadBaseObjectStats(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_GetAtImpl_BGSSaveLoadBaseObjectStats(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	t->BSTScatterTableKernel_GetAt_BGSSaveLoadStructs(t->entries, hash, a_key, a_value);
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_BGSSaveLoadBaseObjectStats
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d050b0
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator {
 struct Entry {
     uint64_t u0, u8, u10;
     Entry* next;
@@ -3063,7 +3568,7 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(Table* t, Entry* entries) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
@@ -3078,10 +3583,10 @@ Entry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs(Table* t, Entry* ent
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d05100
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs_2 {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats {
 class ScatterTable
 {
 public:
@@ -3091,7 +3596,7 @@ public:
         Entry* next;
     };
 
-    Entry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs_2(Entry* entries);
+    Entry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(Entry* entries);
 
     unsigned char unknown000[4];
     uint32_t capacity;
@@ -3099,7 +3604,7 @@ public:
     uint32_t freeIndex;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs_2(Entry* entries)
+ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(Entry* entries)
 {
     Entry* entry = 0;
     if (freeCount != 0)
@@ -3116,10 +3621,10 @@ ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_BGSSaveLoad
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs_2
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d05180
-namespace ns_NiTMapBase_GetNext_void_ENUM_FORM_ID_BSSimpleList_SavedFormData {
+namespace ns_NiTMapBase_GetNext_ENUM_FORM_ID {
 // src: New Vegas Hash-map iterator advance and key/value output reference.
 struct MapEntry
 {
@@ -3133,9 +3638,9 @@ struct PointerMap
     virtual unsigned int GetBucket(unsigned int key);
     unsigned int bucketCount;
     MapEntry** buckets;
-    void __thiscall NiTMapBase_GetNext_void_ENUM_FORM_ID_BSSimpleList_SavedFormData(MapEntry** position, unsigned int* outKey, void** outValue);
+    void __thiscall NiTMapBase_GetNext_ENUM_FORM_ID(MapEntry** position, unsigned int* outKey, void** outValue);
 };
-void PointerMap::NiTMapBase_GetNext_void_ENUM_FORM_ID_BSSimpleList_SavedFormData(MapEntry** position, unsigned int* outKey, void** outValue)
+void PointerMap::NiTMapBase_GetNext_ENUM_FORM_ID(MapEntry** position, unsigned int* outKey, void** outValue)
 {
     unsigned int bucket;
     {
@@ -3163,7 +3668,7 @@ void PointerMap::NiTMapBase_GetNext_void_ENUM_FORM_ID_BSSimpleList_SavedFormData
         }
     }
 }
-}   // namespace ns_NiTMapBase_GetNext_void_ENUM_FORM_ID_BSSimpleList_SavedFormData
+}   // namespace ns_NiTMapBase_GetNext_ENUM_FORM_ID
 
 // @f4 0x140d053a0
 namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_InitialReserve {
@@ -3226,7 +3731,7 @@ typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
 extern "C" void BSSimpleList_MiscSaveStat_AddHead(BSSimpleList<void*>* self, void* const* item, AllocFn alloc, void* userData);
 
-namespace sl_140d05460 {
+namespace LocalSl {
 
 struct ListNode : BSSimpleList<void*> {
     __forceinline ListNode(void* item) {
@@ -3241,7 +3746,7 @@ struct ListNode : BSSimpleList<void*> {
     }
 };
 
-} // namespace sl_140d05460
+} // namespace LocalSl
 
 extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void* const item, CmpFn cmp, AllocFn alloc, void* userData) {
     if (!item) {
@@ -3259,13 +3764,13 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
             if (!prev) {
                 BSSimpleList_MiscSaveStat_AddHead(self, &item, alloc, userData);
             } else {
-                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140d05460::ListNode(val));
+                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
                 n->m_pkNext = cur;
             }
             inserted = true;
         } else if (!cur->m_pkNext) {
-            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140d05460::ListNode(val));
+            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
             cur->m_pkNext = n;
             inserted = true;
         }
@@ -3287,7 +3792,7 @@ typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
 extern "C" void BSSimpleList_SavedFormData_AddHead(BSSimpleList<void*>* self, void* const* item, AllocFn alloc, void* userData);
 
-namespace sl_140d05600 {
+namespace LocalSl {
 
 struct ListNode : BSSimpleList<void*> {
     __forceinline ListNode(void* item) {
@@ -3302,7 +3807,7 @@ struct ListNode : BSSimpleList<void*> {
     }
 };
 
-} // namespace sl_140d05600
+} // namespace LocalSl
 
 extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, void* const item, CmpFn cmp, AllocFn alloc, void* userData) {
     if (!item) {
@@ -3320,13 +3825,13 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
             if (!prev) {
                 BSSimpleList_SavedFormData_AddHead(self, &item, alloc, userData);
             } else {
-                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140d05600::ListNode(val));
+                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
                 prev->m_pkNext = n;
                 n->m_pkNext = cur;
             }
             inserted = true;
         } else if (!cur->m_pkNext) {
-            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140d05600::ListNode(val));
+            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
             cur->m_pkNext = n;
             inserted = true;
         }
@@ -3337,20 +3842,20 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
 }   // namespace ns_BSSimpleList_SavedFormData_Insert
 
 // @f4 0x140d057a0
-namespace ns_NiTMapBase_IsKeysEqual_ENUM_FORM_ID_ENUM_FORM_ID {
-// NiTMapBase_IsKeysEqual_ENUM_FORM_ID_ENUM_FORM_ID: whether the two 32-bit values passed in are equal (the object itself is not used).
+namespace ns_NiTMapBase_IsKeysEqual_ENUM_FORM_ID {
+// NiTMapBase_IsKeysEqual_ENUM_FORM_ID: whether the two 32-bit values passed in are equal (the object itself is not used).
 // src: reasoned (name unknown)
 struct Object {
     uint64_t unk00;  // 00
 
-    bool NiTMapBase_IsKeysEqual_ENUM_FORM_ID_ENUM_FORM_ID(uint32_t a_lhs, uint32_t a_rhs);
+    bool NiTMapBase_IsKeysEqual_ENUM_FORM_ID(uint32_t a_lhs, uint32_t a_rhs);
 };
 
-bool Object::NiTMapBase_IsKeysEqual_ENUM_FORM_ID_ENUM_FORM_ID(uint32_t a_lhs, uint32_t a_rhs)
+bool Object::NiTMapBase_IsKeysEqual_ENUM_FORM_ID(uint32_t a_lhs, uint32_t a_rhs)
 {
     return a_lhs == a_rhs;
 }
-}   // namespace ns_NiTMapBase_IsKeysEqual_ENUM_FORM_ID_ENUM_FORM_ID
+}   // namespace ns_NiTMapBase_IsKeysEqual_ENUM_FORM_ID
 
 // @f4 0x140d057b0
 namespace ns_NiTMapBase_KeyToHashIndex_ENUM_FORM_ID {
@@ -3389,20 +3894,20 @@ void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem()
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem
 
 // @f4 0x140d05800
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadStructs()
+void BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d05810
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSSaveLoadBaseObjectStats {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESForm_BGSSaveLoadBaseObjectStats()
+void BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESForm_BGSSaveLoadBaseObjectStats
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d05820
 namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSSaveLoadBaseObjectStats_QKey {
@@ -3413,95 +3918,95 @@ void* BSTScatterTableDefaultKVStorage_TESForm_BGSSaveLoadBaseObjectStats_QKey(vo
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSSaveLoadBaseObjectStats_QKey
 
 // @f4 0x140d05830
-namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadStructs {
-void* BSTScatterTableEntry_QKey_BGSSaveLoadStructs(void* value)
+namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats {
+void* BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats(void* value)
 {
     return value;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableEntry_QKey_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d05840
-namespace ns_BSTHashMapBase_QSize_BGSSaveLoadStructs {
+namespace ns_BSTHashMapBase_QSize_TESForm {
 struct Obj {
     char m_pad_0x0[0xc];
     int m_a;
     int m_b;
 };
-int BSTHashMapBase_QSize_BGSSaveLoadStructs(Obj* self) { return self->m_a - self->m_b; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSSaveLoadStructs
+int BSTHashMapBase_QSize_TESForm(Obj* self) { return self->m_a - self->m_b; }
+}   // namespace ns_BSTHashMapBase_QSize_TESForm
 
 // @f4 0x140d05850
-namespace ns_BSTScatterTableBase_QSizeImpl_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_QSizeImpl_TESForm {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_BGSSaveLoadStructs(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_TESForm(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_TESForm
 
 // @f4 0x140d05860
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs {
-extern char BSTScatterTableKernel_deadbeef_227;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSFormChanges {
+extern char BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BGSFormChanges() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSFormChanges() const
 {
-    return &BSTScatterTableKernel_deadbeef_227;
+    return &BSTScatterTableKernel_deadbeef_BGSFormChanges_BSTScatterTableScrapAllocator;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSFormChanges
 
 // @f4 0x140d05870
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs_2 {
-extern char BSTScatterTableKernel_deadbeef_228;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadBaseObjectStats {
+extern char BSTScatterTableKernel_deadbeef_BGSSaveLoadBaseObjectStats;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs_2() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadBaseObjectStats() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs_2() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadBaseObjectStats() const
 {
-    return &BSTScatterTableKernel_deadbeef_228;
+    return &BSTScatterTableKernel_deadbeef_BGSSaveLoadBaseObjectStats;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadStructs_2
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d05880
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESForm {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadStructs(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_TESForm(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESForm
 
 // @f4 0x140d05890
-namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadBaseObjectStats {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_BGSSaveLoadStructs(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BGSSaveLoadBaseObjectStats(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableEntry_QValue_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d058a0
-namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator {
 // Table implementation of the form-change map held while a save is loaded.
 // Real name: BSTScatterTableBase<...unsigned int,BGSFormChanges...>::Rehash  // src: PDB 1.10.155
 
@@ -3533,10 +4038,10 @@ struct BSTScatterTableBase
     void Rehash();
 };
 
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* pThreadScrapHeap, uint64_t uiSize, unsigned int uiAlignment);
+void* ScrapHeap_Allocate(ScrapHeap* pThreadScrapHeap, uint64_t uiSize, unsigned int uiAlignment);
 void ScrapHeap_Deallocate(ScrapHeap* pThreadScrapHeap, void* pMemory);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* pOut, unsigned int uiKey, unsigned int uiInitial);
-void BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3(BSTScatterTableBase* pOwner, BSTScatterTableEntry* pEntries, unsigned int uiHash,
+void BSCRC32_GenerateCRC_2(unsigned int* pOut, unsigned int uiKey, unsigned int uiInitial);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges(BSTScatterTableBase* pOwner, BSTScatterTableEntry* pEntries, unsigned int uiHash,
                    BSTScatterTableEntry* pEntry);
 
 void BSTScatterTableBase::Rehash()
@@ -3545,7 +4050,7 @@ void BSTScatterTableBase::Rehash()
     BSTScatterTableEntry* pOldTable = this->pTable;
     unsigned int uiNewSize = uiSize ? 2 * uiSize : 8;
     BSTScatterTableEntry* pNewTable =
-        (BSTScatterTableEntry*)ScrapHeap_Allocate_u_int64_u_int64(this->pThreadScrapHeap, 32LL * uiNewSize, 0x10u);
+        (BSTScatterTableEntry*)ScrapHeap_Allocate(this->pThreadScrapHeap, 32LL * uiNewSize, 0x10u);
     this->uiSize = uiNewSize;
     this->uiFree = uiNewSize;
     this->pTable = pNewTable;
@@ -3569,17 +4074,17 @@ void BSTScatterTableBase::Rehash()
             --uiSize;
             if (pEntry->pNext != nullptr)
             {
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&uiHash, pEntry->uiKey, 0);
-                BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3(this, this->pTable, uiHash, pEntry);
+                BSCRC32_GenerateCRC_2(&uiHash, pEntry->uiKey, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges(this, this->pTable, uiHash, pEntry);
             }
         }
         ScrapHeap_Deallocate(this->pThreadScrapHeap, pOldTable);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d05970
-namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2 {
+namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -3590,16 +4095,16 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2
+struct Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats
 {
     unsigned __int64 key;
     void* value[3];
-    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* next;
+    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2
+struct Table_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -3607,20 +4112,20 @@ struct Table_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* entries;
+    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4(Table_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* table, Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* source);
+void BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* table, Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* source);
 
-void BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(Table_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* table)
+void BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats(Table_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* entries = (Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* entries = (Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -3637,15 +4142,15 @@ void BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(Table_BSTScatterTableBase_R
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -3654,10 +4159,10 @@ void BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(Table_BSTScatterTableBase_R
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats
 
 // @f4 0x140d05a80
-namespace ns_BSTHashMapBase_Remove_BGSSaveLoadStructs {
+namespace ns_BSTHashMapBase_Remove_BGSFormChanges_BSTDefaultScrapScatterTable {
 struct UnkMap
 {
     uint64_t unk00;
@@ -3673,21 +4178,21 @@ struct UnkOwner
     UnkMap map;  // 08
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
+void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
 
-bool BSTHashMapBase_Remove_BGSSaveLoadStructs(UnkOwner* a_this, const uint32_t* a_key)
+bool BSTHashMapBase_Remove_BGSFormChanges_BSTDefaultScrapScatterTable(UnkOwner* a_this, const uint32_t* a_key)
 {
     UnkMap* map = &a_this->map;
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *a_key, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs(map, map->entries, hash, a_key, &result);
+    BSCRC32_GenerateCRC_2(&hash, *a_key, 0);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator(map, map->entries, hash, a_key, &result);
 }
-}   // namespace ns_BSTHashMapBase_Remove_BGSSaveLoadStructs
+}   // namespace ns_BSTHashMapBase_Remove_BGSFormChanges_BSTDefaultScrapScatterTable
 
 // @f4 0x140d05ad0
-namespace ns_BSTScatterTableKernel_Remove_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableScrapAllocator {
 struct ScatterTable64;
 struct ScatterTableEntry64;
 
@@ -3697,15 +4202,15 @@ struct RemovedEntry {
     uint64_t value;
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
 
 // Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSSaveLoadStructs(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
+bool BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableScrapAllocator(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key)
 {
     RemovedEntry removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs(table, entries, count, key, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator(table, entries, count, key, &removed);
 }
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d05af0
 namespace ns_BSSimpleList_MiscSaveStat_RemoveAll {
@@ -3747,7 +4252,7 @@ void BSSimpleList_MiscSaveStat_RemoveAll(void** self, void (*fn)(void*, void*), 
 }   // namespace ns_BSSimpleList_MiscSaveStat_RemoveAll
 
 // @f4 0x140d05bc0
-namespace ns_NiTMapBase_RemoveAll_BGSSaveLoadStructs {
+namespace ns_NiTMapBase_RemoveAll_ENUM_FORM_ID {
 // src: New Vegas Hash-map clear / remove all entries reference.
 struct MapEntry
 {
@@ -3767,9 +4272,9 @@ struct PointerMap
     MapEntry** unk08;
     int unk0C;
 
-    void __thiscall NiTMapBase_RemoveAll_BGSSaveLoadStructs();
+    void __thiscall NiTMapBase_RemoveAll_ENUM_FORM_ID();
 };
-void __thiscall PointerMap::NiTMapBase_RemoveAll_BGSSaveLoadStructs()
+void __thiscall PointerMap::NiTMapBase_RemoveAll_ENUM_FORM_ID()
 {
     unsigned int index;
 
@@ -3786,10 +4291,10 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_BGSSaveLoadStructs()
 
     this->unk0C = 0;
 }
-}   // namespace ns_NiTMapBase_RemoveAll_BGSSaveLoadStructs
+}   // namespace ns_NiTMapBase_RemoveAll_ENUM_FORM_ID
 
 // @f4 0x140d05c70
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSFormChanges_BSTScatterTableScrapAllocator {
 struct UnkMap
 {
     uint64_t unk00;
@@ -3799,20 +4304,20 @@ struct UnkMap
     void* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
+void* BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_BGSSaveLoadStructs(UnkMap* map, const uint32_t* key)
+void* BSTScatterTableBase_RemoveImpl_BGSFormChanges_BSTScatterTableScrapAllocator(UnkMap* map, const uint32_t* key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadStructs(map, map->entries, hash, key, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_BSTScatterTableScrapAllocator(map, map->entries, hash, key, &found);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSFormChanges_BSTScatterTableScrapAllocator
 
 // @f4 0x140d05ce0
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges {
 struct SetEntry
 {
     uint32_t key;
@@ -3829,7 +4334,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -3848,7 +4353,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -3860,7 +4365,7 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3(SetTable* table, SetEntry*
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_2(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -3879,10 +4384,10 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3(SetTable* table, SetEntry*
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_3
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSFormChanges
 
 // @f4 0x140d05e70
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4 {
+namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -3901,11 +4406,11 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs_2(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts an entry into a chained scatter table, moving the resident entry when it is not in its home bucket.
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -3915,9 +4420,9 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4(HashTable* table, HashEntr
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadStructs_2(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadBaseObjectStats(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -3936,10 +4441,10 @@ bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4(HashTable* table, HashEntr
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_4
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator
 
 // @f4 0x140d05fc0
-namespace ns_NiTMapBase_SetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData {
+namespace ns_NiTMapBase_SetAt_ENUM_FORM_ID {
 // src: New Vegas Hash-map insert or update; second address reference.
 struct AnimSequenceBase;
 struct MapEntry
@@ -3960,11 +4465,11 @@ struct PointerMap
     unsigned int m_uiHashSize;
     MapEntry** m_ppkHashTable;
     unsigned int m_uiCount;
-    void NiTMapBase_SetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData(unsigned int key, AnimSequenceBase* value);
+    void NiTMapBase_SetAt_ENUM_FORM_ID(unsigned int key, AnimSequenceBase* value);
 };
 
 
-void PointerMap::NiTMapBase_SetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData(unsigned int key, AnimSequenceBase* value)
+void PointerMap::NiTMapBase_SetAt_ENUM_FORM_ID(unsigned int key, AnimSequenceBase* value)
 {
     unsigned int index = Hash(key);
     MapEntry* item = m_ppkHashTable[index];
@@ -3985,10 +4490,10 @@ void PointerMap::NiTMapBase_SetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData(unsign
     m_ppkHashTable[index] = item;
     m_uiCount++;
 }
-}   // namespace ns_NiTMapBase_SetAt_ENUM_FORM_ID_BSSimpleList_SavedFormData
+}   // namespace ns_NiTMapBase_SetAt_ENUM_FORM_ID
 
 // @f4 0x140d06080
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BGSFormChanges_BGSSaveLoadStructs {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSFormChanges_BGSSaveLoadStructs_2 {
 // A hash map whose entry table sits at +0x20.
 struct HashMap
 {
@@ -3999,30 +4504,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BGSSaveLoadStructs(HashMap* map);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
+void BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator(HashMap* map);
 
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
-void BSTScatterTableBase_SetAtImpl_u_int_BGSFormChanges_BGSSaveLoadStructs(HashMap* map, const uint32_t* key, void* value)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSFormChanges_BGSSaveLoadStructs_2(HashMap* map, const uint32_t* key, void* value)
 {
     uint32_t hash = CalcHash(*key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSSaveLoadStructs(map, map->entries, hash, key, value, &existed))
+    while (!BSTScatterTableKernel_SetAt_BGSFormChanges_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
     {
-        BSTScatterTableBase_Rehash_BGSSaveLoadStructs(map);
+        BSTScatterTableBase_Rehash_BGSFormChanges_BSTScatterTableScrapAllocator(map);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_BGSFormChanges_BGSSaveLoadStructs
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSFormChanges_BGSSaveLoadStructs_2
 
 // @f4 0x140d06110
-namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -4032,30 +4537,30 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_2(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSaveLoadStructs_2(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSSaveLoadStructs_2(map);
+    while (!BSTScatterTableKernel_SetAt_TESForm_BGSSaveLoadBaseObjectStats_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BGSSaveLoadBaseObjectStats(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableHeapAllocator
 
 // @f4 0x140d06210
-namespace ns_NiTMapBase_SetValue_BGSSaveLoadStructs {
+namespace ns_NiTMapBase_SetValue_ENUM_FORM_ID {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void NiTMapBase_SetValue_BGSSaveLoadStructs(void* arg0, char* arg1, uint32_t arg2, char* arg3)
+void NiTMapBase_SetValue_ENUM_FORM_ID(void* arg0, char* arg1, uint32_t arg2, char* arg3)
 {
     *reinterpret_cast<uint32_t*>((arg1 + 0x8)) = arg2;
     *reinterpret_cast<char**>((arg1 + 0x10)) = arg3;
 }
-}   // namespace ns_NiTMapBase_SetValue_BGSSaveLoadStructs
+}   // namespace ns_NiTMapBase_SetValue_ENUM_FORM_ID
 
 // @f4 0x140d06220
 namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_Swap {
@@ -4164,64 +4669,64 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSaveLoadStructs
 
 // @f4 0x142a9d900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs
 
 // @f4 0x142a9d910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs
 
 // @f4 0x142a9d920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs
 
 // @f4 0x142a9d930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs
 
 // @f4 0x142a9d940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs
 
 // @f4 0x142a9d950
 namespace ns_init_DEG_15_BGSSaveLoadStructs {
@@ -4249,11 +4754,11 @@ void init_DEG_1_BGSSaveLoadStructs()
 // @f4 0x142a9d990
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadStructs {
 extern unsigned char EmptyIdentifierSC_BGSSaveLoadStructs[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadStructs()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSSaveLoadStructs, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSaveLoadStructs, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveLoadStructs
 
@@ -4368,46 +4873,46 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadStructs
 
 // @f4 0x142bd89f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveLoadStructs
 
 // @f4 0x142bd8a00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSaveLoadStructs
 
 // @f4 0x142bd8a10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveLoadStructs
 
 // @f4 0x142bd8a20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSaveLoadStructs
 
 // @f4 0x142bd8a30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSaveLoadStructs_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSaveLoadStructs

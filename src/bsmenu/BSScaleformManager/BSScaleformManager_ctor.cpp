@@ -38,10 +38,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -54,10 +54,10 @@ namespace
 }
 
 // Function-local statics the shared map does not name (src: PDB 1.10.155 for their names)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;   // QInstancePtr's pinstanceS, BSScaleformManager's singleton
-extern BSScaleformAllocatorPaged* BSTSingletonSDMBase_pinstanceS_356;   // QInstancePtr's pinstanceS, BSScaleformAllocatorPaged's singleton
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;   // QInstancePtr's pinstanceS, BSScaleformManager's singleton
+extern BSScaleformAllocatorPaged* BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged;   // QInstancePtr's pinstanceS, BSScaleformAllocatorPaged's singleton
 extern char BSTSingletonSDMOpStaticBuffer_BSScaleformAllocatorPaged_QBuffer_cBuffer[];                // QBuffer's cBuffer, BSScaleformAllocatorPaged's singleton storage
-extern unsigned char BSTScatterTableKernel_deadbeef_380[];       // BSTScatterTableKernel<...>::QTerminatorAddr's deadbeef
+extern unsigned char BSTScatterTableKernel_deadbeef_BSFixedStringWCS[];       // BSTScatterTableKernel<...>::QTerminatorAddr's deadbeef
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer: the singleton's static storage, QBuffer and Create)
 template <class T>
@@ -86,17 +86,17 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
     typedef typename TTraits::ObjectType ObjectType;
 
     // BSScaleformManager's pinstanceS
-    BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_52 = static_cast<ObjectType*>(this); }
+    BSTSingletonSDMBase() { BSTSingletonSDMBase_pinstanceS_BSScaleformManager = static_cast<ObjectType*>(this); }
 
     // BSScaleformAllocatorPaged's pinstanceS: the instance is created when the pointer is empty
     static void InitSDM()
     {
-        if (!BSTSingletonSDMBase_pinstanceS_356)
-            BSTSingletonSDMBase_pinstanceS_356 = TTraits::OperationsType::Create();
+        if (!BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged)
+            BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged = TTraits::OperationsType::Create();
     }
 
     // BSScaleformAllocatorPaged's pinstanceS: the instance is only read
-    static ObjectType& QInstance() { return *BSTSingletonSDMBase_pinstanceS_356; }
+    static ObjectType& QInstance() { return *BSTSingletonSDMBase_pinstanceS_BSScaleformAllocatorPaged; }
 };
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base)
@@ -673,7 +673,7 @@ public:
     static EntryType* QTerminatorAddr()
     {
         // the function-local static deadbeef (0xde 0xad 0xbe 0xef) has no map name: read through its address
-        return reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_380);
+        return reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_BSFixedStringWCS);
     }
 
     unsigned int uiSize;

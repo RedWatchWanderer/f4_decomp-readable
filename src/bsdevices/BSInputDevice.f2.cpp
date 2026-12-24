@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141b30200
-namespace ns_BSInputDevice_CreateButtonEvent_int_float_float_float {
+namespace ns_BSInputDevice_CreateButtonEvent {
 enum INPUT_DEVICE : int;
 
 class BSInputEventQueue {
@@ -14,7 +14,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int previousCRC);
 }
 
-extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
 class BSInputDevice {
 public:
@@ -85,7 +85,7 @@ void BSInputDevice::CreateButtonEvent(int button, float deltaSecs, float previou
                 inputButton->heldDownSecs = 0.0f;
             }
         }
-        BSTSingletonSDMBase_pinstanceS_120->AddButtonEvent(device, deviceIndex, button, value, heldDownSecs);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, button, value, heldDownSecs);
     }
 }
-}   // namespace ns_BSInputDevice_CreateButtonEvent_int_float_float_float
+}   // namespace ns_BSInputDevice_CreateButtonEvent

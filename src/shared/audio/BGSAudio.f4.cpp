@@ -184,11 +184,11 @@ struct Unknown_Compare {
 
 // ArrayQuickSortRecursive<BSTTuple<unsigned int,BGSKeyword const *>, lambda, BSScrapArrayAllocator>.
 // src: PC_PDB_2019 0x140830ba0
-void ArrayQuickSortRecursive_BGSAudio(Unknown_TupleArray& arArray, const Unknown_Compare& arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex);
+void ArrayQuickSortRecursive_lambda_4c9e77fa(Unknown_TupleArray& arArray, const Unknown_Compare& arFunctor, uint32_t aiLowIndex, uint32_t aiHighIndex);
 
 // Sorts the keywords by the number in their editor IDs; a later keyword replaces an earlier one of the same number.
 // src: PC_PDB_2019 0x14082ffa0 (PrepareKeywordArray, in an anonymous namespace)
-void PrepareKeywordArray_BSScrapArray_BGSKeyword(BSScrapArray<const BGSKeyword*>& arArrayToPrep)
+void PrepareKeywordArray(BSScrapArray<const BGSKeyword*>& arArrayToPrep)
 {
     Unknown_TupleArray rankedKeywordA(arArrayToPrep.size);
     for (const BGSKeyword* pKeyword : arArrayToPrep) {
@@ -251,10 +251,10 @@ void PrepareKeywordArray_BSScrapArray_BGSKeyword(BSScrapArray<const BGSKeyword*>
                 BSTArrayInternal::SwapElements(&rankedKeywordA.GetData()[0], &rankedKeywordA.GetData()[j], &kTemp, sizeof(Unknown_Tuple));
                 uint32_t uiPivot = j;
                 if (uiPivot > 0) {
-                    ArrayQuickSortRecursive_BGSAudio(rankedKeywordA, kCompare, 0, uiPivot - 1);
+                    ArrayQuickSortRecursive_lambda_4c9e77fa(rankedKeywordA, kCompare, 0, uiPivot - 1);
                 }
                 if (uiPivot < rankedKeywordA.size - 1) {
-                    ArrayQuickSortRecursive_BGSAudio(rankedKeywordA, kCompare, uiPivot + 1, uiEnd);
+                    ArrayQuickSortRecursive_lambda_4c9e77fa(rankedKeywordA, kCompare, uiPivot + 1, uiEnd);
                 }
             }
         }
@@ -304,8 +304,8 @@ protected:
 class MemoryContextScope
 {
 public:
-    MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
 private:
     uint32_t previous;

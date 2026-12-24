@@ -63,8 +63,8 @@ public:
     bool IsActive() const { return *((const char*)this + 0xd0) != 0; }
 };
 
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
-extern const char string_1146[];
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
+extern const char str_Cannot_SendStoryEvent_before_start_up_qu[];
 
 namespace BSScript
 {
@@ -217,16 +217,16 @@ private:
 };
 } // namespace GameScript
 
-extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_317;
+extern GameScript::QuestCallbackMgr* BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr;
 
 namespace GameScript
 {
 // src: PC_PDB_2019 0x1413a83f0
 bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSKeyword* apSelf, BGSLocation* arg1, TESObjectREFR* arg2, TESObjectREFR* arg3, unsigned int arg4, unsigned int arg5)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_19->IsActive())
+    if (!BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->IsActive())
     {
-        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(string_1146), auiStackID, BSScript::Severity_Error);
+        apVM->PostError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Cannot_SendStoryEvent_before_start_up_qu), auiStackID, BSScript::Severity_Error);
         {
             BSScript::Variable kResult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
             kResult.SetBool(false);
@@ -237,7 +237,7 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
     {
         BGSScriptEvent scriptEvent(apSelf, arg1, arg2, arg3, arg4, arg5);
         unsigned int uiEventID = BGSStoryEventManager::QInstance().AddScriptEvent(scriptEvent);
-        BSTSingletonSDMBase_pinstanceS_317->WaitForProcessEvent(uiEventID, auiStackID, apVM);
+        BSTSingletonSDMBase_pinstanceS_QuestCallbackMgr->WaitForProcessEvent(uiEventID, auiStackID, apVM);
     }
     return true;
 }
@@ -247,22 +247,22 @@ bool latentMem_Keyword_SendStoryEventAndWait(BSScript::IVirtualMachine* apVM, un
 // @f4 0x1413a8580
 namespace ns_GameScript_BindBGSKeywordToScript {
 extern "C" {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void GameScript_mem_Keyword_SendStoryEvent();
-void* __fastcall BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
-extern void* BSScript_NativeLatentFunction5_vftable[];
+void* __fastcall BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
+extern void* BSScript_NativeLatentFunction5_vftable_BGSKeyword[];
 bool GameScript_latentMem_Keyword_SendStoryEventAndWait();
-void* __fastcall BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings_2(void* obj, const char* fnName, const char* clsName, bool (*cb)(), void* vmHolder);
+void* __fastcall BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation(void* obj, const char* fnName, const char* clsName, bool (*cb)(), void* vmHolder);
 }
 
 struct AutoTag {
     uint32_t prev;
-    AutoTag(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
-    ~AutoTag() { etMemContextS_2 = prev; }
+    AutoTag(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
+    ~AutoTag() { etMemContextS = prev; }
 };
 
 struct ParamEntry {
@@ -283,17 +283,17 @@ struct NativeFn {
 
 struct NativeLatentFn : public NativeFn {
     __forceinline NativeLatentFn(const char* fnName, const char* clsName, bool (*fn)(), void* vmHolder, uint32_t rtype) {
-        BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings_2(this, fnName, clsName, fn, vmHolder);
+        BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation(this, fnName, clsName, fn, vmHolder);
         union { uint64_t raw; uint32_t lo; } ti;
         ti.raw = 0;
         ti.lo = rtype;
-        vtbl = BSScript_NativeLatentFunction5_vftable;
+        vtbl = BSScript_NativeLatentFunction5_vftable_BGSKeyword;
         retType = ti.raw;
         flag42 = 1;
     }
 };
 
-struct VM_1413a8580 {
+struct LocalVM {
     virtual void Pad0() = 0; virtual void Pad1() = 0; virtual void Pad2() = 0; virtual void Pad3() = 0;
     virtual void Pad4() = 0; virtual void Pad5() = 0; virtual void Pad6() = 0; virtual void Pad7() = 0;
     virtual void Pad8() = 0; virtual void Pad9() = 0; virtual void Pad10() = 0; virtual void Pad11() = 0;
@@ -307,7 +307,7 @@ struct VM_1413a8580 {
 };
 
 struct VMHolder {
-    VM_1413a8580* vm;
+    LocalVM* vm;
 };
 
 // Registers BGSKeyword native functions with the Papyrus virtual machine.
@@ -319,7 +319,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
     }
     NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
     if (obj0) {
-        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, holder));
+        obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR(obj0, "SendStoryEvent", "Keyword", &GameScript_mem_Keyword_SendStoryEvent, holder));
     } else {
         obj0 = 0;
     }
@@ -338,7 +338,7 @@ void BindBGSKeywordToScript(VMHolder* holder) {
 }   // namespace ns_GameScript_BindBGSKeywordToScript
 
 // @f4 0x1413a8920
-namespace ns_BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings {
+namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR {
 // src: PC_PDB_2019 0x1413a8920
 
 struct BSIntrusiveRefCounted {
@@ -382,12 +382,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -622,10 +622,10 @@ template NativeFunction5<BGSKeyword, void, BGSLocation*, TESObjectREFR*, TESObje
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings
+}   // namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_BGSLocation_TESObjectREFR
 
 // @f4 0x1413a8b10
-namespace ns_BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings_2 {
+namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation {
 // src: PC_PDB_2019 0x1413a8b10
 
 struct BSIntrusiveRefCounted {
@@ -669,12 +669,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -909,10 +909,10 @@ template NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObje
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction5_ctor_BGSBGSKeywordBindings_2
+}   // namespace ns_BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation
 
 // @f4 0x1413a8fc0
-namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSBGSKeywordBindings_2 {
+namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_bool_BGSLocation {
 // src: PC_PDB_2019 0x1413a8fc0
 
 class BSFixedString {
@@ -1376,4 +1376,4 @@ template bool NativeFunction5<BGSKeyword, bool, BGSLocation *, TESObjectREFR *, 
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSBGSKeywordBindings_2
+}   // namespace ns_BSScript_NativeFunction5_StubHandler_CallStub_BGSKeyword_bool_BGSLocation

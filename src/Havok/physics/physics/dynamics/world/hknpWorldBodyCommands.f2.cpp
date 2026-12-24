@@ -97,8 +97,8 @@ public:
                                     const hkVector4f &tempExpansionVelocity);
 };
 
-extern void hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId_hknpMotion(hknpWorld *, hknpBodyId, const hknpMotion &);
-extern void hknpWorld_expandBodyAabb_hknpWorld_hknpBodyId_hkVector4f(hknpWorld *, hknpBodyId, const hkVector4f &);
+extern void hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(hknpWorld *, hknpBodyId, const hknpMotion &);
+extern void hknpWorld_expandBodyAabb(hknpWorld *, hknpBodyId, const hkVector4f &);
 extern void hkSignal2_hknpWorld_hknpBodyId_fire(void *, hknpWorld *, hknpBodyId);
 
 // src: PC_PDB_2019 0x1414b4d30
@@ -124,11 +124,11 @@ void hknpWorld::setBodyCollisionLookAheadDistance(
           m_bodies[bodyId.value()].m_transform.getTranslation()(3));
       tempExpansionVelocity.store<3, HK_IO_NATIVE_ALIGNED, HK_ROUND_TRUNCATE>(
           motion.m_linearVelocityCage);
-      hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId_hknpMotion(this, bodyId, motion);
+      hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(this, bodyId, motion);
     } else {
       hkVector4f direction;
       direction.setMul(m_solverInfo.m_deltaTime, tempExpansionVelocity);
-      hknpWorld_expandBodyAabb_hknpWorld_hknpBodyId_hkVector4f(this, bodyId, direction);
+      hknpWorld_expandBodyAabb(this, bodyId, direction);
     }
     hkSignal2_hknpWorld_hknpBodyId_fire(m_bodyChanged, this, bodyId);
   }

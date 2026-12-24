@@ -94,14 +94,14 @@ struct TopicInfoEventArguments
 };
 
 // vftable of the _Func_impl holding the lambda
-extern const void* const std_Func_impl_vftable_80[];
+extern const void* const std_Func_impl_vftable_TopicInfoEventArguments[];
 
 // the _Func_impl holding the lambda
 class __declspec(novtable) TopicInfoArgumentsImpl : public ArgumentsFunctionImplBase
 {
 public:
     TopicInfoArgumentsImpl(TopicInfoEventArguments& arLambda, const BSTThreadScrapSTLAllocator<void>& arAllocator)
-        : ArgumentsFunctionImplBase(std_Func_impl_vftable_80), kLambda(arLambda), kAllocator(arAllocator)
+        : ArgumentsFunctionImplBase(std_Func_impl_vftable_TopicInfoEventArguments), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

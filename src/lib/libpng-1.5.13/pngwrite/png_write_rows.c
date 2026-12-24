@@ -200,8 +200,8 @@ PNG_EXPORT(58, void, png_write_row,
     (png_structp png_ptr, png_const_bytep row));
 #define PNG_FILTER_VALUE_LAST  5
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -683,12 +683,12 @@ PNG_EXTERN void png_do_write_interlace PNGARG((png_row_infop row_info,
 PNG_EXTERN void png_write_find_filter PNGARG((png_structp png_ptr,
     png_row_infop row_info));
 
-// png_do_write_transformations (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_do_write_transformations_2: the shared symbol map does not name it
-PNG_EXTERN void png_do_write_transformations_2 PNGARG((png_structp png_ptr,
+// png_do_write_transformations (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_do_write_transformations: the shared symbol map does not name it
+PNG_EXTERN void png_do_write_transformations PNGARG((png_structp png_ptr,
    png_row_infop row_info));
 
-// png_do_write_intrapixel (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_do_write_intrapixel_2: the shared symbol map does not name it
-PNG_EXTERN void png_do_write_intrapixel_2 PNGARG((png_row_infop row_info,
+// png_do_write_intrapixel (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_do_write_intrapixel: the shared symbol map does not name it
+PNG_EXTERN void png_do_write_intrapixel PNGARG((png_row_infop row_info,
     png_bytep row));
 
 PNG_EXTERN void png_do_check_palette_indexes PNGARG((png_structp png_ptr,
@@ -743,7 +743,7 @@ png_write_row(png_structp png_ptr, png_const_bytep row)
    {
       /* Make sure we wrote the header info */
       if (!(png_ptr->mode & PNG_WROTE_INFO_BEFORE_PLTE))
-         png_error_2(png_ptr,
+         png_error(png_ptr,
              "png_write_info was never called before png_write_row");
 
       /* Check for transforms that have been set but were defined out */
@@ -889,7 +889,7 @@ png_write_row(png_structp png_ptr, png_const_bytep row)
 #ifdef PNG_WRITE_TRANSFORMS_SUPPORTED
    /* Handle other transformations */
    if (png_ptr->transformations)
-      png_do_write_transformations_2(png_ptr, &row_info);
+      png_do_write_transformations(png_ptr, &row_info);
 #endif
 
    /* At this point the row_info pixel depth must match the 'transformed' depth,
@@ -897,7 +897,7 @@ png_write_row(png_structp png_ptr, png_const_bytep row)
     */
    if (row_info.pixel_depth != png_ptr->pixel_depth ||
       row_info.pixel_depth != png_ptr->transformed_pixel_depth)
-      png_error_2(png_ptr, "internal write transform logic error");
+      png_error(png_ptr, "internal write transform logic error");
 
 #ifdef PNG_MNG_FEATURES_SUPPORTED
    /* Write filter_method 64 (intrapixel differencing) only if
@@ -913,7 +913,7 @@ png_write_row(png_structp png_ptr, png_const_bytep row)
        (png_ptr->filter_type == PNG_INTRAPIXEL_DIFFERENCING))
    {
       /* Intrapixel differencing */
-      png_do_write_intrapixel_2(&row_info, png_ptr->row_buf + 1);
+      png_do_write_intrapixel(&row_info, png_ptr->row_buf + 1);
    }
 #endif
 

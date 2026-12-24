@@ -57,9 +57,9 @@ struct hkVariantDataUtil
     static void convertArray(const hkStridedBasicArray& src, const hkStridedBasicArray& dst);
 };
 
-char* hkString_strDup_char(const char* src);                                       // hkString::strDup (0x141654fb0)
+char* hkString_strDup(const char* src);                                       // hkString::strDup (0x141654fb0)
 const hkVariant* hkClassMember_getAttribute(const hkClassMember* self, const char* id);  // hkClassMember::getAttribute (0x1417c4d40)
-hkBool32 canFastCopy_hkDataObjectToNative(hkClassMember::Type type);                           // canFastCopy (0x14193b3f0)
+hkBool32 canFastCopy(hkClassMember::Type type);                           // canFastCopy (0x14193b3f0)
 
 namespace hkDataObjectUtil
 {
@@ -411,7 +411,7 @@ public:
 };
 
 int hkClass_getNumDeclaredMembers(const hkClass* klass);              // hkClass::getNumDeclaredMembers (0x1414ffa70)
-const hkClass* hkClass_getParent_hkClass(const hkClass* klass);   // hkClass::getParent (0x1414ff420)
+const hkClass* hkClass_getParent(const hkClass* klass);   // hkClass::getParent (0x1414ff420)
 
 class hkRelArrayUtil
 {
@@ -522,7 +522,7 @@ hkResult hkDataObjectToNative::copyIntoNativeArray
 
 	{
 		hkStridedBasicArray srcStrided;
-		if (dstProps.m_size > 0 && canFastCopy_hkDataObjectToNative(dstType) && srcArray.asStridedBasicArray(srcStrided) == HK_SUCCESS)
+		if (dstProps.m_size > 0 && canFastCopy(dstType) && srcArray.asStridedBasicArray(srcStrided) == HK_SUCCESS)
 		{
 
 			const int dstElemSize = dstProps.m_size;
@@ -1143,7 +1143,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember
 			{
 				return HK_FAILURE;
 			}
-			char* s = value.asString() ? hkString_strDup_char(value.asString()) : HK_NULL;
+			char* s = value.asString() ? hkString_strDup(value.asString()) : HK_NULL;
 			if( s )
 			{
 				// LOG(("0x%p Allocate string \"%s\"", s, s));
@@ -1155,7 +1155,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember
 		case hkClassMember::TYPE_STRINGPTR:
 		{
 			HK_COMPILE_TIME_ASSERT(hkSizeOf(hkStringPtr) == hkSizeOf(char*));
-			char* s = value.asString() ? hkString_strDup_char(value.asString()) : HK_NULL;
+			char* s = value.asString() ? hkString_strDup(value.asString()) : HK_NULL;
 			if( s )
 			{
 				// LOG(("0x%p Allocate string \"%s\"", s, s));
@@ -1412,7 +1412,7 @@ hkResult hkDataObjectToNative::fillNativeMembers(void* dstObject, const hkDataOb
                 return HK_FAILURE;
             }
         }
-        curClass = hkClass_getParent_hkClass(curClass);
+        curClass = hkClass_getParent(curClass);
     }
     return result;
 }

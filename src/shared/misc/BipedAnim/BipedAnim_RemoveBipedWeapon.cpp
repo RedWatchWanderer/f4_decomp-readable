@@ -632,7 +632,7 @@ public:
 // pPlayer (src: PDB 1.10.155), a global the shared map does not name
 extern PlayerCharacter* pPlayer_2;
 // bSkipRemovePart (src: PDB 1.10.155), a global the shared map does not name
-extern bool bSkipRemovePart_2;
+extern bool bSkipRemovePart;
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // The function is BipedAnim::RemoveBipedWeapon.
@@ -682,7 +682,7 @@ void BipedAnim::RemoveBipedWeapon(BIPED_OBJECT aeBipedObject, bool abQueue3DTask
         }
     }
 
-    if (!bSkipRemovePart_2)
+    if (!bSkipRemovePart)
         RemovePart(&object[aeBipedObject], abQueue3DTasks);
 
     if (pactor)

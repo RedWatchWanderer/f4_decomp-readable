@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x1418a6170
-namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_hkbLodUtils {
+namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_int {
 class hkaBone;
 class hkaSkeleton : public hkReferencedObject {
 public:
@@ -48,7 +48,7 @@ void hkbLodUtils::computeFullPoseModelFromPartialPoseLocal(const hkQsTransformf*
         hkDeallocateStack(fullPoseLocal, numBones);
     }
 }
-}   // namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_hkbLodUtils
+}   // namespace ns_hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_int
 
 // @f4 0x1418a6a60
 namespace ns_hkbLodUtils_mapRagdollPoseUsingPartialLocalPose {

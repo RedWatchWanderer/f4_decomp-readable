@@ -202,7 +202,7 @@ struct NiPoint3
     }
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;   // a zero vector (name reasoned; unbound in the symbol map)
+extern const NiPoint3 NiPoint3_ZERO;   // a zero vector (name reasoned; unbound in the symbol map)
 
 class NiMatrix3
 {
@@ -351,8 +351,8 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
 
-    arRetData.DeltaVector = NiPoint3_ZERO_2;
-    arRetData.DeltaRotation = NiPoint3_ZERO_2;
+    arRetData.DeltaVector = NiPoint3_ZERO;
+    arRetData.DeltaRotation = NiPoint3_ZERO;
 
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);
@@ -462,14 +462,14 @@ extern "C" {
 extern uint32_t S2_MovementTweenerAgentNodeFollower;
 extern BSFixedString typeString_MovementTweenerAgentNodeFollower;
 extern void* autoRegisterMovementTweenerAgentNodeFollower;
-extern const void* AutoRegisterFactory_vftable_155;
-extern const void* AutoRegisterMovementAgentCreator_vftable_11;
+extern const void* AutoRegisterFactory_vftable_MovementTweenerAgentNodeFollower;
+extern const void* AutoRegisterMovementAgentCreator_vftable_MovementTweenerAgentNodeFollower;
 void atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString();
 void atexit_autoRegisterMovementTweenerAgentNodeFollower();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementAgent();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -481,8 +481,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementAgent(table);
     }
 }
 
@@ -495,11 +495,11 @@ int InitMovementTweenerAgentNodeFollowerCreator() {
             new (&typeString_MovementTweenerAgentNodeFollower) BSFixedString("Node Follower");
             atexit(atexit_MovementTweenerAgentNodeFollower_QClassAgentType_typeString);
         }
-        autoRegisterMovementTweenerAgentNodeFollower = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_155));
+        autoRegisterMovementTweenerAgentNodeFollower = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementTweenerAgentNodeFollower));
         void* creator = &autoRegisterMovementTweenerAgentNodeFollower;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementAgent();
         InsertEntry(&mgr.table, typeString_MovementTweenerAgentNodeFollower, creator);
-        autoRegisterMovementTweenerAgentNodeFollower = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_11));
+        autoRegisterMovementTweenerAgentNodeFollower = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_MovementTweenerAgentNodeFollower));
         MovementAgent::RegisterSaveType(141, typeString_MovementTweenerAgentNodeFollower);
     }
     return atexit(atexit_autoRegisterMovementTweenerAgentNodeFollower);

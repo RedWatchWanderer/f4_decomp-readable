@@ -1,13 +1,944 @@
 // Functions of bshavok/bhkCharProxyManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "BSTArray.h"
 #include <new>
+#include <xmmintrin.h>
 #include <stdint.h>
+#include "BSTArray.h"
+#include "BSTArray_inst.h"
+#include "hkPlanarPrelude.h"
+#include "BSTAlignedHeapArrayAllocator_16.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 #include "BSSpinLock.h"
 
+// @f4 0x141dd1f70
+namespace ns_bhkCharProxyManager_RegisterCharProxyController {
+class bhkCharProxyController;
+class bhkCharProxyManager;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned __int64 pointer, unsigned int seed);
+}
+
+struct BSTScatterTableDefaultKVStorage;
+template <class Key> struct BSTScatterTableDefaultHashPolicy;
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
+template <class Entry> struct BSTScatterTableHeapAllocator;
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned InitialSize>
+struct BSTScatterTableTraits {
+    typedef Key KeyType;
+    typedef Value ValueType;
+    typedef BSTScatterTableEntry<Key, Value, Storage> Entry;
+};
+
+template <class Traits> class BSTScatterTableKernel {
+protected:
+    typedef typename Traits::Entry Entry;
+    typedef typename Traits::KeyType Key;
+    typedef typename Traits::ValueType Value;
+
+    unsigned int allocatorState;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeIndex;
+    const Entry* endOfChain;
+    unsigned char tableState[8];
+    Entry* entries;
+
+public:
+    struct NoOpPreviousValueFunctor {};
+
+    template <class PreviousValueFunctor>
+    int SetAtIfNotPresent(Entry* entries, unsigned int hash, const Key& key, const Value& value,
+                          PreviousValueFunctor& previousValue);
+};
+
+template <class Traits> class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+    friend class bhkCharProxyManager;
+
+    void Rehash();
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    unsigned int GetSize() const { return size; }
+
+    void PushBack(const T& value)
+    {
+        BSTArrayAllocatorFunctor<Allocator> allocator(this);
+        const unsigned int slot = AddUninitialized(allocator, this->capacity, sizeof(T));
+        if (slot != static_cast<unsigned int>(-1)) {
+            new (static_cast<T*>(this->data) + slot) T(value);
+        }
+    }
+};
+
+
+class bhkCharProxyManager {
+public:
+    bool RegisterCharProxyController(bhkCharProxyController* controller);
+
+private:
+    typedef bhkCharProxyController* Controller;
+    typedef BSTScatterTableEntry<Controller, unsigned int, BSTScatterTableDefaultKVStorage> ControllerEntry;
+    typedef BSTScatterTableTraits<Controller, unsigned int, BSTScatterTableDefaultKVStorage,
+                                 BSTScatterTableDefaultHashPolicy<Controller>,
+                                 BSTScatterTableHeapAllocator<ControllerEntry>, 8> ControllerIndexTraits;
+
+    unsigned char managerState[0x10];
+    BSTArray<Controller> controllers;
+    unsigned char indexState[8];
+    BSTScatterTableBase<ControllerIndexTraits> controllerIndices;
+};
+
+// src: PC_PDB_2019 0x141dd4190
+bool bhkCharProxyManager::RegisterCharProxyController(bhkCharProxyController* controller)
+{
+    const Controller registeredController = controller;
+    const unsigned int index = controllers.GetSize();
+    BSTScatterTableBase<ControllerIndexTraits>& indices = controllerIndices;
+    unsigned int hash;
+    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(controller), 0);
+    const unsigned int controllerHash = hash;
+    BSTScatterTableKernel<ControllerIndexTraits>::NoOpPreviousValueFunctor previousValue;
+    int result = indices.SetAtIfNotPresent(indices.entries, controllerHash, controller, index, previousValue);
+    while (result == 0) {
+        indices.Rehash();
+        result = indices.SetAtIfNotPresent(indices.entries, controllerHash, controller, index, previousValue);
+    }
+    const bool inserted = result == 1;
+    if (inserted) {
+        controllers.PushBack(registeredController);
+    }
+    return inserted;
+}
+}   // namespace ns_bhkCharProxyManager_RegisterCharProxyController
+
+// @f4 0x141dd2070
+namespace ns_bhkCharProxyManager_UnregisterCharProxyController {
+class bhkCharProxyController;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
+}
+
+struct ControllerEntry {
+  bhkCharProxyController *key;
+  unsigned int value;
+  ControllerEntry *next;
+  ControllerEntry(bhkCharProxyController *const &k, const unsigned &v, ControllerEntry *link)
+      : key(k), value(v), next(link) {}
+};
+struct NoOpPreviousValueFunctor {};
+
+struct ControllerIndexTable {
+  unsigned int hashPolicy;
+  unsigned int uiCapacity;
+  unsigned int uiFree;
+  unsigned int uiLastFree;
+  ControllerEntry *pSentinel;
+  void *pAllocator;
+  ControllerEntry *pTable;
+
+  bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(ControllerEntry *apTable, unsigned int auiHashValue,
+                     bhkCharProxyController *const &aKey, const unsigned int &aValue,
+                     NoOpPreviousValueFunctor &arPreviousValueHandler);
+  void BSTScatterTableBase_Rehash_bhkCharProxyController();
+
+  static unsigned int Hash(bhkCharProxyController *const &key) {
+    unsigned int crc;
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(key), 0);
+    return crc;
+  }
+  __forceinline bool GetAndRemove(bhkCharProxyController *const &key, unsigned int &value) {
+    unsigned int hash = Hash(key);
+    if (pTable) {
+      ControllerEntry *entry = pTable + (hash & (uiCapacity - 1));
+      if (entry->next) {
+        ControllerEntry *prev = 0;
+        do {
+          if (entry->key == key) {
+            ControllerEntry *next = entry->next;
+            value = entry->value;
+            if (next == pSentinel) {
+              if (prev)
+                prev->next = pSentinel;
+              entry->next = 0;
+            } else {
+              entry->next = 0;
+              memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
+              next->next = 0;
+            }
+            ++uiFree;
+            return true;
+          }
+          prev = entry;
+          entry = entry->next;
+        } while (entry != pSentinel);
+      }
+    }
+    return false;
+  }
+  __forceinline void SetAt(bhkCharProxyController *const &key, const unsigned int &value) {
+    unsigned int hash = Hash(key);
+    NoOpPreviousValueFunctor functor;
+    while (!BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(pTable, hash, key, value, functor))
+      BSTScatterTableBase_Rehash_bhkCharProxyController();
+  }
+};
+
+// Entry allocation takes the table kernel and its slots separately.
+extern ControllerEntry *BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(ControllerIndexTable *self, ControllerEntry *apTable);
+
+// @f4-second-body 0x141dd2bd0
+bool ControllerIndexTable::BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(ControllerEntry *apTable, unsigned int auiHashValue,
+                                         bhkCharProxyController *const &aKey,
+                                         const unsigned int &aValue,
+                                         NoOpPreviousValueFunctor &arPreviousValueHandler) {
+  bool result = false;
+  if (apTable) {
+    ControllerEntry *slot = &apTable[(uiCapacity - 1) & size_t(auiHashValue)];
+    if (!slot->next) {
+      new (slot) ControllerEntry(aKey, aValue, pSentinel);
+      --uiFree;
+      result = true;
+    } else {
+      ControllerEntry *current = slot;
+      do {
+        if (current->key == aKey) {
+          current->value = aValue;
+          result = true;
+          break;
+        }
+        current = current->next;
+      } while (current != pSentinel);
+      if (!result) {
+        ControllerEntry *available = BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(this, apTable);
+        if (available) {
+          unsigned hash;
+          BSCRC32::GenerateCRC(hash, reinterpret_cast<size_t>(slot->key), 0);
+          ControllerEntry *head = &apTable[(uiCapacity - 1) & size_t(hash)];
+          if (slot == head) {
+            new (available) ControllerEntry(aKey, aValue, slot->next);
+            slot->next = available;
+          } else {
+            while (head->next != slot)
+              head = head->next;
+            memcpy_s(available, sizeof(ControllerEntry), slot, sizeof(ControllerEntry));
+            head->next = available;
+            new (slot) ControllerEntry(aKey, aValue, pSentinel);
+          }
+          result = true;
+        }
+      }
+    }
+  }
+  return result;
+}
+
+struct ControllerIndexMap {
+  void *pAllocator;
+  ControllerIndexTable kernel;
+
+  __forceinline bool GetAndRemove(bhkCharProxyController *const &key, unsigned int &value) {
+    return kernel.GetAndRemove(key, value);
+  }
+
+  __forceinline void SetAt(bhkCharProxyController *const &key, const unsigned int &value) {
+    kernel.SetAt(key, value);
+  }
+};
+
+class ControllerArray : public BSTArray<bhkCharProxyController *, BSTArrayHeapAllocator> {
+public:
+  bhkCharProxyController *&operator[](unsigned int i) {
+    return static_cast<bhkCharProxyController **>(data)[i];
+  }
+  __forceinline void RemoveFast(unsigned int auiIndex, bhkCharProxyController *&last) {
+    unsigned int oldSize = size;
+    last = (*this)[oldSize - 1];
+    unsigned int count = oldSize - auiIndex - 1;
+    unsigned int moved = count < 1 ? count : 1;
+    MoveItems(data, auiIndex, oldSize - moved, moved, sizeof(bhkCharProxyController *));
+    --size;
+  }
+};
+
+class bhkIWorldStepListener {
+public:
+  virtual ~bhkIWorldStepListener();
+  void *listenerData;
+};
+
+class bhkCharProxyManager : public bhkIWorldStepListener {
+public:
+  bool UnregisterCharProxyController(bhkCharProxyController *apController);
+
+  ControllerArray ProxyControllersA;
+  ControllerIndexMap mProxyControllerIndex;
+};
+
+// src: PC_PDB_2019 0x141dd2070
+bool bhkCharProxyManager::UnregisterCharProxyController(bhkCharProxyController *apController) {
+  unsigned int index;
+  bool success = false;
+  if (mProxyControllerIndex.GetAndRemove(apController, index)) {
+    bhkCharProxyController *plastController;
+    ProxyControllersA.RemoveFast(index, plastController);
+    success = true;
+    if (plastController != apController)
+      mProxyControllerIndex.SetAt(plastController, index);
+  }
+  return success;
+}
+}   // namespace ns_bhkCharProxyManager_UnregisterCharProxyController
+
+// @f4 0x141dd2220
+namespace ns_bhkCharProxyManager_IsCharProxyControllerRegistered {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+
+class bhkCharProxyController;
+
+struct ProxyControllerIndexEntry {
+    bhkCharProxyController* key;
+    void* value;
+    ProxyControllerIndexEntry* next;
+};
+
+struct ProxyControllerIndexTable {
+    uint8_t pad0[0x1c];
+    uint32_t capacity;
+    uint8_t pad20[8];
+    ProxyControllerIndexEntry* sentinel;
+    uint8_t pad30[8];
+    ProxyControllerIndexEntry* entries;
+
+    __forceinline ProxyControllerIndexEntry* find(bhkCharProxyController* const& key) const
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)key, 0);
+        ProxyControllerIndexEntry* result = 0;
+        if (entries) {
+            ProxyControllerIndexEntry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) { result = entry; break; }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+class bhkIWorldStepListener {
+public:
+    virtual ~bhkIWorldStepListener() {}
+};
+
+class bhkCharProxyManager : public bhkIWorldStepListener {
+public:
+    bool IsCharProxyControllerRegistered(bhkCharProxyController* apController) const;
+
+private:
+    uint8_t pad10[0x10];
+    ProxyControllerIndexTable mProxyControllerIndex;
+};
+
+// src: PC_PDB_2019 0x141dd2220
+bool bhkCharProxyManager::IsCharProxyControllerRegistered(bhkCharProxyController* apController) const
+{
+    return mProxyControllerIndex.find(apController) ? true : false;
+}
+}   // namespace ns_bhkCharProxyManager_IsCharProxyControllerRegistered
+
+// @f4 0x141dd22b0
+namespace ns_bhkCharProxyManager_UnregisterAllCharProxyControllers {
+struct Item
+{
+    uint8_t unknown000[0x8];
+    void* unknown008;
+    uint64_t unknown010;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x10];
+    uint64_t unknown010;
+    uint8_t unknown018[0x8];
+    uint32_t unknown020;
+    uint8_t unknown024[0x10];
+    uint32_t count;
+    uint32_t unknown038;
+    uint32_t unknown03c;
+    uint8_t unknown040[0x10];
+    Item* items;
+};
+
+void BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController(Item* item, void** data);
+
+void bhkCharProxyManager_UnregisterAllCharProxyControllers(Object* object)
+{
+    if (object->unknown010 != 0)
+        object->unknown020 = 0;
+
+    Item* items = object->items;
+    if (items != NULL)
+    {
+        uint32_t remaining = object->count;
+        while (remaining--)
+        {
+            if (items->unknown010 != 0)
+            {
+                BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController(items, &items->unknown008);
+                items->unknown010 = 0;
+            }
+            ++items;
+        }
+    }
+    else
+    {
+        object->count = 0;
+    }
+
+    uint32_t finalCount = object->count;
+    object->unknown038 = finalCount;
+    object->unknown03c = finalCount;
+}
+}   // namespace ns_bhkCharProxyManager_UnregisterAllCharProxyControllers
+
+// @f4 0x141dd2330
+namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor {
+struct hkArr {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+
+struct Obj {
+    void* first;
+    hkArr arr;
+};
+
+extern char hkContainerHeapAllocator_s_alloc;
+void hkArrayBase_hknpCharacterProxy_ObjectInteraction_append(hkArr* arr, void* typeInfo, void* srcData, int32_t srcSize);
+
+Obj* bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor(Obj* self, const Obj* src)
+{
+    self->first = src->first;
+    hkArr* a = &self->arr;
+    a->data = 0;
+    a->size = 0;
+    a->capacityAndFlags = 0x80000000;
+    hkArrayBase_hknpCharacterProxy_ObjectInteraction_append(a, &hkContainerHeapAllocator_s_alloc, src->arr.data, src->arr.size);
+    return self;
+}
+}   // namespace ns_bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor
+
+// @f4 0x141dd2750
+namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_FinishImpl {
+// hkMonitorStream thread-local slot and the shared timer-end marker string (as in the verified 0x142010e50).
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+
+class hkMonitorStream
+{
+public:
+    struct TimerCommand
+    {
+        const char* m_commandAndMonitor;
+        hkUint32 m_time0;
+        hkUint32 m_time1;
+    };
+
+    static hkMonitorStream* getInstance() { return static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance)); }
+
+    void timerCommand(const char* commandAndMonitor)
+    {
+        if (m_end < m_capacityMinus16)
+        {
+            TimerCommand* command = reinterpret_cast<TimerCommand*>(m_end);
+            command->m_commandAndMonitor = commandAndMonitor;
+            command->m_time0 = static_cast<hkUint32>(__rdtsc());
+            m_end = reinterpret_cast<char*>(command + 1);
+        }
+    }
+
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinus16;
+};
+
+typedef BSTAlignedHeapArrayAllocator<16>::BSTAlignedHeapArrayAllocator_Allocator AlignedAllocator16;
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>; Clear(bool) as in its kept copy 0x141d7abd0)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->pBuffer)[auiIndex]; }
+
+    void Clear(bool abFreeMemory = true)
+    {
+        if (this->pBuffer)
+        {
+            DestructItems(0, size);
+            if (abFreeMemory)
+                Deallocate();
+            size = 0;
+        }
+    }
+
+private:
+    // the game's is BSTAlignedHeapArrayAllocatorBase::Deallocate, which the shared header does not declare; never
+    // reached here (Clear(false))
+    void Deallocate();
+
+    void DestructItems(uint32_t auiStart, uint32_t auiCount)
+    {
+        T* p = static_cast<T*>(this->pBuffer) + auiStart;
+        for (uint32_t i = 0; i < auiCount; ++i)
+            p[i].~T();
+    }
+};
+
+class bhkIWorldStepListener
+{
+public:
+    virtual ~bhkIWorldStepListener();
+    virtual void BeforeWholePhysicsUpdate_FinishImpl() = 0;
+
+    void* pUnk08;
+};
+
+class bhkCharProxyController;
+
+class bhkCharProxyManager : public bhkIWorldStepListener
+{
+public:
+    // src: reasoned name (one 48-byte interaction record)
+    struct HkObjectInteraction
+    {
+        hkVector4f kUnk00;
+        hkVector4f kUnk10;
+        hkVector4f kUnk20;
+    };
+
+    // src: PC_PDB_2019 (bhkCharProxyManager::DeferredHkObjectInteractionsCmd, 0x18)
+    struct DeferredHkObjectInteractionsCmd
+    {
+        bhkCharProxyController* pController;
+        hkArray<HkObjectInteraction> kInteractions;
+    };
+
+    // src: PC_PDB_2019 (bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, 0x60)
+    struct ThreadLocalCharRBDeferredCmds
+    {
+        // element types of the first three arrays are not known; they are trivially destructible (Clear only resets size)
+        BSTArray<bhkCharProxyController*, AlignedAllocator16> kCmdA;
+        BSTArray<bhkCharProxyController*, AlignedAllocator16> kCmdB;
+        BSTArray<bhkCharProxyController*, AlignedAllocator16> kCmdC;
+        BSTArray<DeferredHkObjectInteractionsCmd, AlignedAllocator16> kInteractionCmds;
+    };
+
+    virtual void BeforeWholePhysicsUpdate_FinishImpl();
+
+    char cUnk10[0x58 - 0x10];
+    BSTArray<ThreadLocalCharRBDeferredCmds, AlignedAllocator16> DeferredCommandsA;   // 0x58
+};
+
+// bhkCharProxyController::BeforeWholePhysicsUpdate_Finish: by address, because the kit spells the allocator
+// BSTAlignedHeapArrayAllocator_Allocator (its decorated name has ...Allocator@?$BSTAlignedHeapArrayAllocator@$0BA@)
+void bhkCharProxyController_BeforeWholePhysicsUpdate_Finish(const BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, AlignedAllocator16>* apCommands);
+
+// src: PC_PDB_2019 0x141dd2750
+void bhkCharProxyManager::BeforeWholePhysicsUpdate_FinishImpl()
+{
+    hkMonitorStream* monitor = hkMonitorStream::getInstance();
+    monitor->timerCommand("TtbhkCharProxyManager-BeforeWholePhysicsUpdate_Finish");
+    bhkCharProxyController_BeforeWholePhysicsUpdate_Finish(&DeferredCommandsA);
+    for (uint32_t i = 0; i < DeferredCommandsA.size; ++i)
+    {
+        DeferredCommandsA[i].kCmdA.Clear(false);
+        DeferredCommandsA[i].kCmdB.Clear(false);
+        DeferredCommandsA[i].kCmdC.Clear(false);
+        DeferredCommandsA[i].kInteractionCmds.Clear(false);
+    }
+    monitor->timerCommand(str_Et);
+}
+}   // namespace ns_bhkCharProxyManager_BeforeWholePhysicsUpdate_FinishImpl
+
+// @f4 0x141dd28e0
+namespace ns_bhkCharProxyManager_AfterWholePhysicsUpdate_GenerateGraphImpl {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+
+struct ProfileEntry {
+    const char* label;
+    uint32_t ticks;
+};
+
+struct ProfileStack {
+    char field_00[8];
+    ProfileEntry* top;
+    char field_10[8];
+    ProfileEntry* limit;
+
+    void Push(const char* label)
+    {
+        if (top < limit) {
+            ProfileEntry* entry = top;
+            entry->label = label;
+            entry->ticks = static_cast<uint32_t>(__rdtsc());
+            top = entry + 1;
+        }
+    }
+};
+
+struct CharProxy;
+void bhkCharProxyController_AfterWholePhysicsUpdate(CharProxy* proxy);
+
+class bhkCharProxyManager {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void AfterWholePhysicsUpdate();
+
+    char field_08[8];
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase proxies;
+};
+
+// src: RTTI (class, virtual function slot 9); method name from the timer label string in the executable
+void bhkCharProxyManager::AfterWholePhysicsUpdate()
+{
+    ProfileStack* stack = static_cast<ProfileStack*>(TlsGetValue(hkMonitorStream_m_instance));
+    stack->Push("TtbhkCharProxyManager-AfterWholePhysicsUpdate");
+
+    for (uint32_t index = 0; index < proxies.size; ++index)
+        bhkCharProxyController_AfterWholePhysicsUpdate(static_cast<CharProxy**>(allocator.data)[index]);
+
+    stack->Push(str_Et);
+}
+}   // namespace ns_bhkCharProxyManager_AfterWholePhysicsUpdate_GenerateGraphImpl
+
+// @f4 0x141dd2980
+namespace ns_BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager {
+extern "C" {
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
+}
+
+// BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager(uint64_t* value, uint32_t seed)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
+    return hash;
+}
+}   // namespace ns_BSCRC32_CRC_bhkCharProxyController_bhkCharProxyManager
+
+// @f4 0x141dd29a0
+namespace ns_BSCRC32_CRC_bhkCharProxyController_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
+
+uint32_t BSCRC32_CRC_bhkCharProxyController_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
+{
+    uint32_t value;
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
+    return value;
+}
+}   // namespace ns_BSCRC32_CRC_bhkCharProxyController_BSIntToType
+
+// @f4 0x141dd29c0
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController {
+struct ScatterTableEntry
+{
+    uint64_t key;
+    uint32_t value;
+    ScatterTableEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t pad00;
+    uint32_t capacity;
+    uint32_t free;
+    uint32_t good;
+    ScatterTableEntry* sentinel;
+};
+
+// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint64_t* key, uint32_t** value)
+{
+    bool removed = false;
+    if (entries) {
+        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            ScatterTableEntry* previous = 0;
+            do {
+                if (entry->key == *key) {
+                    removed = true;
+                    **value = entry->value;
+                    ScatterTableEntry* next = entry->next;
+                    if (next == table->sentinel) {
+                        if (previous)
+                            previous->next = table->sentinel;
+                        entry->next = 0;
+                    } else {
+                        entry->next = 0;
+                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
+                        next->next = 0;
+                    }
+                    ++table->free;
+                } else {
+                    previous = entry;
+                    entry = entry->next;
+                }
+            } while (!removed && entry != table->sentinel);
+        }
+    }
+    return removed;
+}
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController
+
+// @f4 0x141dd2ac0
+namespace ns_Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer {
+struct BSTPointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+int32_t Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+    int32_t index = -1;
+    for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
+        if (static_cast<void**>(array->allocator.data)[i] == *key) {
+            index = i;
+        }
+    }
+    return index;
+}
+}   // namespace ns_Find_bhkCharProxyController_ArrayEqualFunctor_NiPointer
+
+// @f4 0x141dd2b10
+namespace ns_Find_bhkCharProxyController_NiPointer_BSTArray {
+// The same machine code as Find<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator,BSTEventSink<MovementMessageUpdateRequestImmediate>*>(BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*,BSTArrayHeapAllocator>&,BSTEventSink<MovementMessageUpdateRequestImmediate>*&) (0x14001cf40); the declarations below are named after that copy's types.
+
+struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
+
+// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
+struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// Find<T, Allocator, Key>  // src: modding community (Buffout 4 PDB)
+// Returns the index of the first item equal to key, or -1 when there is none.
+uint32_t Find_bhkCharProxyController_NiPointer_BSTArray(BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray& array, BSTEventSinkMovementMessageUpdateRequestImmediate*& key)
+{
+    uint32_t index = (uint32_t)-1;
+    for (uint32_t i = 0; i < array.size && index == (uint32_t)-1; ++i) {
+        if (static_cast<BSTEventSinkMovementMessageUpdateRequestImmediate**>(array.data)[i] == key) {
+            index = i;
+        }
+    }
+    return index;
+}
+}   // namespace ns_Find_bhkCharProxyController_NiPointer_BSTArray
+
+// @f4 0x141dd2b60
+namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor {
+struct HashEntry
+{
+    unsigned long long key;     // 00
+    unsigned long long value;   // 08
+    HashEntry* next;            // 10
+};
+
+struct HashTableHeader
+{
+    unsigned int pad00;         // 00
+    unsigned int capacity;      // 04
+    unsigned long long pad08;   // 08
+    HashEntry* sentinel;        // 10
+};
+
+bool BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+{
+    HashEntry* found = 0;
+    if (entries) {
+        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry) {
+                    break;
+                }
+            } while (entry != table->sentinel);
+        }
+    }
+    return found ? true : false;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_NoOpPreviousValueFunctor
+
+// @f4 0x141dd2bd0
+namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor {
+struct HashEntry
+{
+    uint64_t key;
+    uint32_t value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* chainEnd;
+};
+
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
+
+inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+{
+    entry->key = *key;
+    entry->value = *value;
+    entry->next = next;
+}
+
+inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+{
+    HashEntry* entry = start;
+    do {
+        if (entry->key == *key) {
+            return entry;
+        }
+        entry = entry->next;
+    } while (entry != table->chainEnd);
+    return 0;
+}
+
+// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
+bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value)
+{
+    bool inserted = false;
+    if (entries) {
+        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            Construct(bucket, key, value, table->chainEnd);
+            --table->freeCount;
+            inserted = true;
+        } else {
+            HashEntry* found = Find(table, bucket, key);
+            if (found) {
+                found->value = *value;
+                inserted = true;
+            } else {
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(table, entries);
+                if (freeEntry) {
+                    uint32_t residentHash;
+                    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
+                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    if (bucket == home) {
+                        Construct(freeEntry, key, value, bucket->next);
+                        bucket->next = freeEntry;
+                    } else {
+                        while (home->next != bucket) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        home->next = freeEntry;
+                        Construct(bucket, key, value, table->chainEnd);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor
+
+// @f4 0x141dd2eb0
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTScatterTableKernel {
+struct Key
+{
+    uint64_t value;
+};
+struct Entry;
+struct Value;
+struct InsertResult;
+struct Table
+{
+    uint8_t countsAndPolicy[0x20];
+    Entry* entries;
+};
+
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+uint32_t BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(Table* table, Entry* entries, uint32_t hash, const Key* key,
+                       const Value* value, InsertResult* result);
+void BSTScatterTableBase_Rehash_bhkCharProxyController(Table* table);
+
+bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTScatterTableKernel(Table* table, const Key* key, const Value* value, InsertResult* result)
+{
+    uint32_t computedHash;
+    BSCRC32_GenerateCRC_uint64(&computedHash, key->value, 0);
+    const uint32_t hash = computedHash;
+
+    uint32_t status = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(table, table->entries, hash, key, value, result);
+    while (!status)
+    {
+        BSTScatterTableBase_Rehash_bhkCharProxyController(table);
+        status = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(table, table->entries, hash, key, value, result);
+    }
+    return status == 1;
+}
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_uint_BSTScatterTableKernel
+
+// @f4 0x141dd2f50
+namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKernel {
+struct ScatterTable {
+    uint64_t state;
+    uint64_t count;
+    uint64_t capacity;
+    uint64_t flags;
+    void* entries;
+};
+
+void BSTScatterTableBase_Rehash_bhkCharProxyController(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+
+// Inserts a key and value into the table, growing it until the insert succeeds.
+void BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_bhkCharProxyController(table);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableKernel
+
 // @f4 0x141dd3040
-namespace ns_BSTArray_ctor_bhkCharProxyManager {
+namespace ns_BSTArray_ctor_AddDynamicBodyContactCmd {
 // The allocator and the count are built by their own constructors, which the
 // shared headers do not declare yet: they are called by placeholder.
 void BSTAlignedHeapArrayAllocatorBase_ctor(BSTArrayHeapAllocator* self);
@@ -20,61 +951,61 @@ struct RecordArray {
 };
 
 // Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_bhkCharProxyManager(RecordArray* self)
+RecordArray* BSTArray_ctor_AddDynamicBodyContactCmd(RecordArray* self)
 {
     BSTAlignedHeapArrayAllocatorBase_ctor(&self->allocator);
     BSTArrayBase_ctor(&self->count);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_bhkCharProxyManager
+}   // namespace ns_BSTArray_ctor_AddDynamicBodyContactCmd
 
 // @f4 0x141dd3060
-namespace ns_BSTArray_ctor_bhkCharProxyManager_2 {
+namespace ns_BSTArray_ctor_DeferredHkObjectInteractionsCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_bhkCharProxyManager_2: construct the array allocator and base, then return it.
-void* BSTArray_ctor_bhkCharProxyManager_2(void* array)
+// BSTArray_ctor_DeferredHkObjectInteractionsCmd: construct the array allocator and base, then return it.
+void* BSTArray_ctor_DeferredHkObjectInteractionsCmd(void* array)
 {
     BSTAlignedHeapArrayAllocatorBase_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_bhkCharProxyManager_2
+}   // namespace ns_BSTArray_ctor_DeferredHkObjectInteractionsCmd
 
 // @f4 0x141dd3080
-namespace ns_BSTArray_ctor_bhkCharProxyManager_3 {
+namespace ns_BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_bhkCharProxyManager_3: construct the array allocator and base, then return it.
-void* BSTArray_ctor_bhkCharProxyManager_3(void* array)
+// BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd: construct the array allocator and base, then return it.
+void* BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd(void* array)
 {
     BSTAlignedHeapArrayAllocatorBase_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_bhkCharProxyManager_3
+}   // namespace ns_BSTArray_ctor_bhkCharProxyManager_HandleBumpedCharacterCmd
 
 // @f4 0x141dd30a0
-namespace ns_BSTArray_ctor_bhkCharProxyManager_4 {
+namespace ns_BSTArray_ctor_TriggerVolumeEventCmd {
 extern "C" {
 void BSTAlignedHeapArrayAllocatorBase_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
-// BSTArray_ctor_bhkCharProxyManager_4: construct the array allocator and base, then return it.
-void* BSTArray_ctor_bhkCharProxyManager_4(void* array)
+// BSTArray_ctor_TriggerVolumeEventCmd: construct the array allocator and base, then return it.
+void* BSTArray_ctor_TriggerVolumeEventCmd(void* array)
 {
     BSTAlignedHeapArrayAllocatorBase_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_bhkCharProxyManager_4
+}   // namespace ns_BSTArray_ctor_TriggerVolumeEventCmd
 
 // @f4 0x141dd3170
 namespace ns_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor {
@@ -224,8 +1155,7 @@ uint32_t BhkCharProxyControllerPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x141dd33d0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharProxyManager {
-class MemoryManager;
+namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharProxyController {
 class ArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -234,7 +1164,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_bhkCharProxyManager(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_bhkCharProxyController(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -242,7 +1172,7 @@ void* BSTScatterTableHeapAllocator_Allocate_bhkCharProxyManager(ArrayAllocator*,
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharProxyManager
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharProxyController
 
 // @f4 0x141dd3450
 namespace ns_BSTArray_ConstructDefaultItems_bhkCharProxyManager {
@@ -282,7 +1212,7 @@ extern "C" void BSTArray_ConstructDefaultItems_bhkCharProxyManager(bst_cdi::Arr*
 }   // namespace ns_BSTArray_ConstructDefaultItems_bhkCharProxyManager
 
 // @f4 0x141dd3510
-namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyManager_2 {
+namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -295,10 +1225,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_bhkCharProxyManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_bhkCharProxyManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -315,10 +1245,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_bhkCharProxyManager_2(TableEn
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyManager_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharProxyController_BSTScatterTableHeapAllocator
 
 // @f4 0x141dd3580
-namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharProxyManager {
+namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharProxyController {
 // BSTScatterTableEntry<bhkCharProxyController*, uint>: one slot of the hash table.
 struct BhkCharProxyControllerUintEntry {
     void* key;
@@ -353,16 +1283,16 @@ BhkCharProxyControllerUintEntry* BhkCharProxyControllerUintEntryKernel::GetNewEn
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharProxyManager
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharProxyController
 
 // @f4 0x141dd35e0
 namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharProxyController_Hash {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
 
 uint32_t BSTScatterTableDefaultHashPolicy_bhkCharProxyController_Hash(void* unused, const uint64_t* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, 0);
     return hash;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkCharProxyController_Hash
@@ -381,7 +1311,7 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_MoveItems(CharPtrArra
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141dd36b0
-namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyManager {
+namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyController {
 struct HashEntry
 {
     unsigned long long key;     // 00
@@ -397,7 +1327,7 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_bhkCharProxyManager(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_QContainsKey_bhkCharProxyController(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
 {
     HashEntry* found = 0;
     if (entries) {
@@ -417,11 +1347,11 @@ bool BSTScatterTableKernel_QContainsKey_bhkCharProxyManager(HashTableHeader* tab
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyManager
+}   // namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharProxyController
 
 // @f4 0x141dd3720
 namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharProxyController {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -436,7 +1366,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -459,12 +1389,7 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 }   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharProxyController
 
 // @f4 0x141dd37b0
-namespace ns_BSTScatterTableBase_Rehash_bhkCharProxyManager {
-struct MemoryManager
-{
-	uint8_t unk00[0x10];
-};
-
+namespace ns_BSTScatterTableBase_Rehash_bhkCharProxyController {
 struct ScatterEntry
 {
 	void* key;
@@ -489,11 +1414,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_bhkCharProxyManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_bhkCharProxyManager(ScatterTable* table)
+void BSTScatterTableBase_Rehash_bhkCharProxyController(ScatterTable* table)
 {
 	uint32_t oldCapacity = table->capacity;
 	ScatterEntry* oldEntries = table->entries;
@@ -525,8 +1450,8 @@ void BSTScatterTableBase_Rehash_bhkCharProxyManager(ScatterTable* table)
 		if (entry->next)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-			BSTScatterTableKernel_SetAt_bhkCharProxyManager_2(table, table->entries, hash, entry);
+			BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(table, table->entries, hash, entry);
 		}
 		++entry;
 	}
@@ -534,14 +1459,14 @@ void BSTScatterTableBase_Rehash_bhkCharProxyManager(ScatterTable* table)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_bhkCharProxyManager
+}   // namespace ns_BSTScatterTableBase_Rehash_bhkCharProxyController
 
 // @f4 0x141dd38c0
-namespace ns_BSTHashMapBase_RemoveAt_bhkCharProxyController_u_int {
-// BSTHashMapBase_RemoveAt_bhkCharProxyController_u_int: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_bhkCharProxyController {
+// BSTHashMapBase_RemoveAt_bhkCharProxyController: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -551,7 +1476,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyManager(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -559,20 +1484,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_bhkCharProxyController_u_int(void* const& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_bhkCharProxyController(void* const& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_bhkCharProxyController_u_int(void* const& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_bhkCharProxyController(void* const& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyManager(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_bhkCharProxyController_u_int
+}   // namespace ns_BSTHashMapBase_RemoveAt_bhkCharProxyController
 
 // @f4 0x141dd3920
-namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyManager {
+namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyController {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -580,23 +1505,23 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyManager(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_bhkCharProxyManager(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_bhkCharProxyController(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyManager(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyManager
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_bhkCharProxyController
 
 // @f4 0x141dd3950
-namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController_u_int {
-// BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController_u_int: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController {
+// BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -606,19 +1531,19 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyManager(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController_u_int(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController_u_int(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyManager(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_bhkCharProxyController(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController_u_int
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_bhkCharProxyController
 
 // @f4 0x141dd39b0
 namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast {
@@ -638,7 +1563,7 @@ void BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast(void* stor
 }   // namespace ns_BSTArray_bhkCharProxyController_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141dd3a20
-namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyManager_2 {
+namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator {
 struct ScatterEntry
 {
     uint64_t key;
@@ -655,11 +1580,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharProxyManager(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_bhkCharProxyManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -670,9 +1595,9 @@ bool BSTScatterTableKernel_SetAt_bhkCharProxyManager_2(ScatterTable* table, Scat
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharProxyManager(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharProxyController(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -692,40 +1617,40 @@ bool BSTScatterTableKernel_SetAt_bhkCharProxyManager_2(ScatterTable* table, Scat
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyManager_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharProxyController_BSTScatterTableHeapAllocator
 
 // @f4 0x141dd3b80
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_u_int {
+namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController {
 struct Owner
 {
     char pad[0x20];
     void* table;        // 0x20
 
-    int BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyManager(void* table, uint32_t hash, void* key, void* extra, void* out);
-    void BSTScatterTableBase_Rehash_bhkCharProxyManager();
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_u_int(void** key, void* extra);
+    int BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(void* table, uint32_t hash, void* key, void* extra, void* out);
+    void BSTScatterTableBase_Rehash_bhkCharProxyController();
+    bool BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController(void** key, void* extra);
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* name, int seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* name, int seed);
 
-bool Owner::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_u_int(void** key, void* extra)
+bool Owner::BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController(void** key, void* extra)
 {
     bool found;
     uint32_t hashValue;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hashValue, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hashValue, *key, 0);
     uint32_t hash = hashValue;
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyManager(table, hash, key, extra, &found);
+    int result = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(table, hash, key, extra, &found);
     while (result == 0)
     {
-        BSTScatterTableBase_Rehash_bhkCharProxyManager();
-        result = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyManager(table, hash, key, extra, &found);
+        BSTScatterTableBase_Rehash_bhkCharProxyController();
+        result = BSTScatterTableKernel_SetAtIfNotPresent_bhkCharProxyController(table, hash, key, extra, &found);
     }
     return result == 1;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_bhkCharProxyController
 
 // @f4 0x141dd3c20
-namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_u_int {
+namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableHeapAllocator {
 struct ScatterEntry;
 struct PointerIndex
 {
@@ -738,26 +1663,26 @@ struct PointerIndex
     ScatterEntry* entries;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_bhkCharProxyManager(PointerIndex* table, ScatterEntry* entries, uint32_t hash,
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(PointerIndex* table, ScatterEntry* entries, uint32_t hash,
                    const void* const& key, const uint32_t& index, bool* replaced);
-void BSTScatterTableBase_Rehash_bhkCharProxyManager(PointerIndex* table);
+void BSTScatterTableBase_Rehash_bhkCharProxyController(PointerIndex* table);
 
-void BSTScatterTableBase_SetAtImpl_bhkCharProxyController_u_int(PointerIndex* table, const void* const& key, const uint32_t& index)
+void BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableHeapAllocator(PointerIndex* table, const void* const& key, const uint32_t& index)
 {
     bool replaced;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     const uint32_t keyHash = hash;
-    if (!BSTScatterTableKernel_SetAt_bhkCharProxyManager(table, table->entries, keyHash, key, index, &replaced))
+    if (!BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, index, &replaced))
     {
         do
         {
-            BSTScatterTableBase_Rehash_bhkCharProxyManager(table);
-        } while (!BSTScatterTableKernel_SetAt_bhkCharProxyManager(table, table->entries, keyHash, key, index, &replaced));
+            BSTScatterTableBase_Rehash_bhkCharProxyController(table);
+        } while (!BSTScatterTableKernel_SetAt_bhkCharProxyController_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, index, &replaced));
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_u_int
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharProxyController_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x141dd3cb0
 namespace ns_BSTArray_SetSize_bhkCharProxyManager {
@@ -775,7 +1700,7 @@ struct Item60 {
 struct ItemArray;
 bool BSTAlignedHeapArrayAllocatorBase_Allocate(ItemArray* array, uint8_t alignment, uint32_t count, uint32_t itemSize);
 bool BSTAlignedHeapArrayAllocatorBase_Reallocate(ItemArray* array, uint8_t alignment, uint32_t count, uint32_t oldCount, uint32_t frontCount, uint32_t shiftCount, uint32_t itemSize);
-void BSTArray_DestructItems_bhkWorld_2(ItemArray* array, uint32_t index, uint32_t count);
+void BSTArray_DestructItems_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(ItemArray* array, uint32_t index, uint32_t count);
 void BSTArray_ConstructDefaultItems_bhkCharProxyManager(ItemArray* array, uint32_t index, uint32_t count);
 
 struct ItemArray {
@@ -816,7 +1741,7 @@ bool ItemArray::BSTArray_SetSize_bhkCharProxyManager(uint32_t newSize) {
         }
         BSTArray_ConstructDefaultItems_bhkCharProxyManager(this, size, newSize - size);
     } else if (newSize < size) {
-        BSTArray_DestructItems_bhkWorld_2(this, newSize, size - newSize);
+        BSTArray_DestructItems_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds(this, newSize, size - newSize);
     } else {
         BSTArray_ConstructDefaultItems_bhkCharProxyManager(this, size, newSize - size);
     }
@@ -850,8 +1775,8 @@ void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_getName(void* apArg1, void
 namespace ns_CharProxyBeforeWholePhysicsUpdateTask_process {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern "C" char string_1995[];
-extern "C" char string_92[];
+extern "C" char str_TtbhkCharProxyManager_CharProxyBeforeWho[];
+extern "C" char str_Et[];
 extern "C" unsigned long hknpSimulationContext_getCurrentThreadNumber();
 extern "C" void bhkCharProxyController_BeforeWholePhysicsUpdate(void* owner, void* element);
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks[];
@@ -893,7 +1818,7 @@ void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyTask* self)
     ProfileLog* log = (ProfileLog*)TlsGetValue(hkMonitorStream_m_instance);
     if (log->current < log->end) {
         ProfileEvent* event = log->current;
-        event->vftable = string_1995;
+        event->vftable = str_TtbhkCharProxyManager_CharProxyBeforeWho;
         event->ticks = (unsigned int)__rdtsc();
         log->current = event + 1;
     }
@@ -909,7 +1834,7 @@ void CharProxyBeforeWholePhysicsUpdateTask_process(CharProxyTask* self)
 
     if (log->current < log->end) {
         ProfileEvent* event = log->current;
-        event->vftable = string_92;
+        event->vftable = str_Et;
         event->ticks = (unsigned int)__rdtsc();
         log->current = event + 1;
     }
@@ -922,8 +1847,8 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern unsigned int hkMonitorStream_m_instance;              // TLS index of the monitor stream
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;   // thread flag at TLS offset 0x1539
-extern const char string_1996[];              // timer begin tag
-extern const char string_92[];              // timer end tag
+extern const char str_TtbhkCharProxyManager_CharProxyBeforeWho_2[];              // timer begin tag
+extern const char str_Et[];              // timer end tag
 
 struct hkTimerCommand {
     const char* m_commandAndMonitor;
@@ -978,13 +1903,13 @@ public:
 void CharProxyBeforeWholePhysicsUpdateTriggerSeenTask::process()
 {
     hkMonitorStream* pStream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
-    pStream->addTimer(string_1996);
+    pStream->addTimer(str_TtbhkCharProxyManager_CharProxyBeforeWho_2);
     bhkAutoWorldMark_UseEmptyMarks = true;
     pController->pThreadData = pThreadDatas->pFirst + (unsigned int)hknpSimulationContext::getCurrentThreadNumber();
     pController->BeforeWholePhysicsUpdate_UpdateTriggersSeen();
     pController->pThreadData = 0;
     bhkAutoWorldMark_UseEmptyMarks = false;
-    pStream->addTimer(string_92);
+    pStream->addTimer(str_Et);
 }
 }
 }   // namespace ns_CharProxyBeforeWholePhysicsUpdateTriggerSeenTask_process

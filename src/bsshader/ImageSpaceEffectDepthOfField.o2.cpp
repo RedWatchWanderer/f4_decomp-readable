@@ -57,7 +57,7 @@ struct Object6
 
 extern unsigned char NiTArray_bool_NiTMallocInterface_bool_vftable[];
 extern unsigned char ImageSpaceEffectDepthOfField_vftable[];
-void NiFree_void(void*);
+void NiFree_NiMemoryDefines(void*);
 void ImageSpaceTexture_dtor(void*);
 void ImageSpaceEffect_dtor(void*);
 
@@ -155,7 +155,7 @@ void ImageSpaceEffectDepthOfField_dtor(Object* apArg1)
     ImageSpaceTexture_dtor(&apArg1->mc8);
     void* value13 = apArg1->mb8;
     apArg1->mb0 = NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_void(value13);
+    NiFree_NiMemoryDefines(value13);
     ImageSpaceEffect_dtor(apArg1);
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_dtor
@@ -216,10 +216,10 @@ extern Color BSWaterShader_kUnderwaterFogColor, BSWaterShaderProperty_WaterColor
 extern float BSWaterShader_kUnderwaterFogParams[3];
 extern bool ImageSpaceEffectBlur_bForceBlurInComputeShaders;
 extern float ImageSpaceEffectBlur_fBlurRadius;
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(Buffer* buffer, uint32_t slot, float x, float y, float z, float w);
+void ImageSpaceShaderParam_SetPixelConstant_2(Buffer* buffer, uint32_t slot, float x, float y, float z, float w);
 void ImageSpaceShaderParam_SetBlurClearMode(Buffer* buffer);
 void ImageSpaceTexture_GetDimensions(Texture* texture, int32_t* width, int32_t* height);
-void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageEffect* effect, uint32_t slot, Stage* stage, Buffer* setup, uint32_t flags);
+void ImageSpaceEffect_SetEffect(ImageEffect* effect, uint32_t slot, Stage* stage, Buffer* setup, uint32_t flags);
 
 struct ImageSpaceEffectParam;
 bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageSpaceEffectParam*) {
@@ -245,17 +245,17 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     const float nearFocus = distance - range;
     const float farFocus = range + distance;
     Buffer* pass = effect->mode->masked ? effect->passes.entries[4] : effect->passes.entries[2];
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 0, distance - nearFocus, farFocus - distance, distance, fRenderDepthMaxDepth_uValue_str);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 1, strength, nearEnabled, farEnabled, useMask);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 2, -100000000.0f, nearPlane, depthRange, depthProduct);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, distance - nearFocus, farFocus - distance, distance, fRenderDepthMaxDepth_uValue_str);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, strength, nearEnabled, farEnabled, useMask);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 2, -100000000.0f, nearPlane, depthRange, depthProduct);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     if (effect->mode->masked) {
         const Color tint = {
             BSWaterShaderProperty_WaterColorMult.r * BSWaterShader_kUnderwaterFogColor.r, BSWaterShaderProperty_WaterColorMult.g * BSWaterShader_kUnderwaterFogColor.g,
             BSWaterShaderProperty_WaterColorMult.b * BSWaterShader_kUnderwaterFogColor.b, BSWaterShaderProperty_WaterColorMult.a * BSWaterShader_kUnderwaterFogColor.a
         };
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 4, tint.r, tint.g, tint.b, tint.a);
-        ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 5, BSWaterShader_kUnderwaterFogParams[0], BSWaterShader_kUnderwaterFogParams[1], BSWaterShader_kUnderwaterFogParams[2], 0);
+        ImageSpaceShaderParam_SetPixelConstant_2(pass, 4, tint.r, tint.g, tint.b, tint.a);
+        ImageSpaceShaderParam_SetPixelConstant_2(pass, 5, BSWaterShader_kUnderwaterFogParams[0], BSWaterShader_kUnderwaterFogParams[1], BSWaterShader_kUnderwaterFogParams[2], 0);
     }
     int32_t height, width;
     ImageSpaceTexture_GetDimensions(effect->textures.entries[1], &width, &height);
@@ -263,13 +263,13 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     const float pixelHeight = static_cast<float>(height);
     pass = effect->passes.entries[0];
     ImageSpaceShaderParam_SetBlurClearMode(pass);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 1, 1.0f / pixelWidth, 1.0f / pixelHeight, 0, 0);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pass, 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio), 2.0f / (height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, 1.0f / pixelWidth, 1.0f / pixelHeight, 0, 0);
+    ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 2.0f / (width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio), 2.0f / (height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     uint32_t kernel = settings >> 3;
     if (!kernel) kernel = 3;
     ImageSpaceEffectBlur_fBlurRadius = static_cast<float>(kernel);
     const uint32_t variant = (ImageSpaceEffectBlur_bForceBlurInComputeShaders ? 47 : 23) - 1 + kernel;
-    ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(effect, 1, ImageSpaceManager_pInstance->effects[variant], 0, 2);
+    ImageSpaceEffect_SetEffect(effect, 1, ImageSpaceManager_pInstance->effects[variant], 0, 2);
     Stage* stage = effect->stages.entries[1];
     for (uint32_t i = 0; i < stage->shaders.size; ++i)
         stage->shaders.entries[i]->enabled = false;

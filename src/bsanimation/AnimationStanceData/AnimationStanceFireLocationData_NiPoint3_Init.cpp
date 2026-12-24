@@ -55,7 +55,7 @@ struct FireLocationData
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
-extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransformData_AnimationBoneTransform(const void*, void*);
+extern "C" void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(const void*, void*);
 extern "C" void MemoryManager_UpdateInitState(char*, unsigned int*);
 extern "C" void* MemoryManager_Allocate(void*, unsigned long long, unsigned int, int);
 
@@ -71,7 +71,7 @@ extern "C" void AnimationStanceFireLocationData_NiPoint3_Init(FireLocationData* 
                               const BSTPoint2Float& arGridSize)
 {
     AnimationBoneTransform transform;
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransformData_AnimationBoneTransform(&arFireLocationTransformData, &transform);
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(&arFireLocationTransformData, &transform);
 
     self->FireLocation.x = transform.Translate.x;
     self->FireLocation.y = transform.Translate.y;

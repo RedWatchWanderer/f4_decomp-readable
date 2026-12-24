@@ -3,7 +3,7 @@
 
 // @f4 0x142ae03b0
 namespace ns_init_fAnimInterpFarDistS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -22,18 +22,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fAnimInterpFarDistS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fAnimInterpFarDistS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAnimInterpFarDist_Animation);
 }
 }   // namespace ns_init_fAnimInterpFarDistS
 
 // @f4 0x142ae0420
 namespace ns_init_fAnimInterpMaxTimeS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fAnimInterpMaxTimeS();
@@ -43,18 +43,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fAnimInterpMaxTimeS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fAnimInterpMaxTimeS);
 }
 }   // namespace ns_init_fAnimInterpMaxTimeS
 
 // @f4 0x142ae0490
 namespace ns_init_fAnimInterpMinTimeS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fAnimInterpMinTimeS();
@@ -64,18 +64,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fAnimInterpMinTimeS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fAnimInterpMinTimeS);
 }
 }   // namespace ns_init_fAnimInterpMinTimeS
 
 // @f4 0x142ae0500
 namespace ns_init_fAnimInterpNearDistS {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fAnimInterpNearDistS();
@@ -85,18 +85,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &fAnimInterpNearDistS);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_fAnimInterpNearDistS);
 }
 }   // namespace ns_init_fAnimInterpNearDistS
 
 // @f4 0x142ae0570
 namespace ns_init_fAnimInterpSlopS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -115,18 +115,18 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fAnimInterpSlopS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fAnimInterpSlopS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(DestroyINISetting_fAnimInterpSlop_Animation);
 }
 }   // namespace ns_init_fAnimInterpSlopS
 
 // @f4 0x142ae0600
 namespace ns_init_fBoneLODDistanceScaleS {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -145,11 +145,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fBoneLODDistanceScaleS()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Register(&fBoneLODDistanceScaleS);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(atexit_fBoneLODDistanceScaleS);
 }
 }   // namespace ns_init_fBoneLODDistanceScaleS

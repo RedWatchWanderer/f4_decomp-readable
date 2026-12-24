@@ -10,7 +10,7 @@
 // @f4 0x140b26a80
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_5fbeff62_operator_call {
+namespace ns_ExamineMenu_lambda_5fbeff62_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -128,6 +128,6 @@ BSContainer::ForEachResult lambda_5fbeff62ef068090e7eb59983bd11f4a::operator()(c
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_5fbeff62_operator_call
+}   // namespace ns_ExamineMenu_lambda_5fbeff62_operator_call
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

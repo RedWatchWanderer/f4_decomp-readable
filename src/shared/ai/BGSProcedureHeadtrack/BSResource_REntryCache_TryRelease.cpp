@@ -42,7 +42,7 @@ public:
     unsigned int uiCounter;
 };
 
-extern unsigned char BSResource_REntryCache_deadbeef_5[4];
+extern unsigned char BSResource_REntryCache_deadbeef_LipSynchAnim[4];
 
 class LipSynchAnim;
 
@@ -156,7 +156,7 @@ namespace BSResource
         {
             // The function-local static deadbeef (four bytes, DE AD BE EF), read through its placeholder because the
             // checker cannot bind it. src: PDB 1.10.155 (the static's name)
-            return reinterpret_cast<LipSynchAnimEntry*>(BSResource_REntryCache_deadbeef_5);
+            return reinterpret_cast<LipSynchAnimEntry*>(BSResource_REntryCache_deadbeef_LipSynchAnim);
         }
         void ReleaseWriteCtrl()
         {

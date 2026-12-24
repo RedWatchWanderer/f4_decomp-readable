@@ -7,11 +7,11 @@
 // @f4 0x1416ebf90
 namespace ns_AreDirectionsCloseEnough {
 // Answers whether two directions (angles in radians) are close enough: their difference, wrapped into -pi..pi, must be
-// smaller than the tolerance in fMaxDirectionAngleDifferenceToConsiderForSpeedSC_AnimationSpeedInformation.
+// smaller than the tolerance in fMaxDirectionAngleDifferenceToConsiderForSpeedSC.
 // Names from the PDB (src: PDB 1.10.155): AreDirectionsCloseEnough and the tolerance global
 // fMaxDirectionAngleDifferenceToConsiderForSpeedSC (in a comment; it keeps its placeholder).
 
-extern const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC_AnimationSpeedInformation;   // fMaxDirectionAngleDifferenceToConsiderForSpeedSC (src: PDB 1.10.155)
+extern const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC;   // fMaxDirectionAngleDifferenceToConsiderForSpeedSC (src: PDB 1.10.155)
 
 namespace {
 bool AreDirectionsCloseEnough(const float direction1, const float direction2)
@@ -23,7 +23,7 @@ bool AreDirectionsCloseEnough(const float direction1, const float direction2)
         difference = fmodf(difference - minimum, maximum - minimum) + minimum;
     else if (difference < minimum)
         difference = fmodf(difference - minimum, maximum - minimum) + maximum;
-    return fabsf(difference) < fMaxDirectionAngleDifferenceToConsiderForSpeedSC_AnimationSpeedInformation;
+    return fabsf(difference) < fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 }
 
 }
@@ -33,7 +33,7 @@ bool AreDirectionsCloseEnough(const float direction1, const float direction2)
 namespace ns_AreDirectionsAligned {
 extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 
-bool AreDirectionsAligned_float_float(float angle, float reference)
+bool AreDirectionsAligned(float angle, float reference)
 {
     const float pi = 3.14159274f;
     const float lowerLimit = -pi;
@@ -52,7 +52,7 @@ bool AreDirectionsAligned_float_float(float angle, float reference)
 }   // namespace ns_AreDirectionsAligned
 
 // @f4 0x1416ec720
-namespace ns_ArrayPartitionRecursive_AnimationSpeedInformation {
+namespace ns_ArrayPartitionRecursive_AnimationSpeedInformationTypes {
 class ScrapHeap;
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed {
@@ -118,4 +118,4 @@ unsigned ArrayPartitionRecursive(BSTArray<SpeedEntry, BSScrapArrayAllocator>& ar
     memcpy(&end, &temp, sizeof(end));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_AnimationSpeedInformation
+}   // namespace ns_ArrayPartitionRecursive_AnimationSpeedInformationTypes

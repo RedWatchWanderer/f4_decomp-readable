@@ -51,12 +51,12 @@ class FormOrInventoryObj {
 extern BSScript::Variable BSScript_Variable_QNoneValue_noneVar;
 extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
-extern const char string_1276[36];
+extern const char str_Cannot_remove_None_from_a_container[36];
 // PostErrorToLogger receives the machine first, then the message, stack ID and severity.
-extern void BSScript_IVirtualMachine_PostErrorToLogger_char_36_char_36_u_int_BSScript_ErrorLogger_Severity(const BSScript::IVirtualMachine *, const char (&)[36], unsigned,
+extern void BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(const BSScript::IVirtualMachine *, const char (&)[36], unsigned,
                           BSScript::ErrorLogger::Severity);
 class GameVM;
-extern GameVM *BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM *BSTSingletonSDMBase_pinstanceS_GameVM;
 
 template <class T, template <class> class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
   public:
@@ -134,7 +134,7 @@ bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *apVM, unsig
     bool result = true;
     bool returnNone = true;
     if (!form && !container) {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_36_char_36_u_int_BSScript_ErrorLogger_Severity(apVM, string_1276, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(apVM, str_Cannot_remove_None_from_a_container, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     } else if (!container || container == apSelf) {
         RemoveItemFunctor *functor = new RemoveItemFunctor(
             apVM, auiStackID, static_cast<InventoryReference *>(apSelf)->TESObjectREFR_GetHandle(),
@@ -142,7 +142,7 @@ bool latentMem_ObjectReference_RemoveItem(BSScript::IVirtualMachine *apVM, unsig
             (destination ? ReferenceHandle(static_cast<InventoryReference *>(destination)->TESObjectREFR_GetHandle())
                          : ReferenceHandle()),
             count, silent);
-        result = BSTSingletonSDMBase_pinstanceS_45->QueuePostRenderCall(functor);
+        result = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(functor);
         returnNone = false;
     }
     if (returnNone) {

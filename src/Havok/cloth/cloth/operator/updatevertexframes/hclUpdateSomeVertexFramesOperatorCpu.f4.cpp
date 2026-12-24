@@ -5,7 +5,7 @@
 
 // @f4 0x141e30020
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu {
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Q5: The kit lacks these cloth, monitor and stack-array declarations.
@@ -443,12 +443,12 @@ void hclUpdateSomeVertexFramesOperator::_execute_N<FloatVertexFrameUpdateInput, 
 
     hkMonitorStream::getInstancePtr()->addTimer("Et");
 }
-}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_FloatVertexFrameUpdateInput
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x141e30f80
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu_2 {
+namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 // Q5: the kit has no cloth operator, buffer, monitor or local-array declarations.
@@ -845,5 +845,5 @@ void hclUpdateSomeVertexFramesOperator::_execute_N<SimdVertexFrameUpdateInput, S
 
     hkMonitorStream::getInstancePtr()->addTimer("Et");
 }
-}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_hclUpdateSomeVertexFramesOperatorCpu_2
+}   // namespace ns_hclUpdateSomeVertexFramesOperator_execute_N_SimdVertexFrameUpdateInput
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

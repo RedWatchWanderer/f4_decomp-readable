@@ -334,9 +334,9 @@ public:
     size_t Size;
 };
 // the argument parser's messages
-extern const char string_2430[];
-extern const char string_2431[];
-extern const char string_2432[];
+extern const char str_ParseArguments_s_s_invalid_format_h_c[];
+extern const char str_ParseArguments_s_s_invalid_format_l_c[];
+extern const char str_ParseArguments_s_s_invalid_format_c[];
 namespace GFx
 {
 class ASStringManager;
@@ -1788,7 +1788,7 @@ void MovieRoot::ParseValueArguments(Array<Value, 2, ArrayDefaultPolicy>& arr, co
                     else
                     {
                         if (plog)
-                            plog->LogScriptError(string_2430, pmethodName, pargFmt, c);
+                            plog->LogScriptError(str_ParseArguments_s_s_invalid_format_h_c, pmethodName, pargFmt, c);
                     }
                 }
                 else if (c == 's')
@@ -1805,13 +1805,13 @@ void MovieRoot::ParseValueArguments(Array<Value, 2, ArrayDefaultPolicy>& arr, co
                     else
                     {
                         if (plog)
-                            plog->LogScriptError(string_2431, pmethodName, pargFmt, c);
+                            plog->LogScriptError(str_ParseArguments_s_s_invalid_format_l_c, pmethodName, pargFmt, c);
                     }
                 }
                 else
                 {
                     if (plog)
-                        plog->LogScriptError(string_2432, pmethodName, pargFmt, c);
+                        plog->LogScriptError(str_ParseArguments_s_s_invalid_format_c, pmethodName, pargFmt, c);
                 }
             }
             else

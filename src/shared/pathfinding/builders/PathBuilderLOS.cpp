@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1407a5650
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderLOS {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestLOS {
 class PathingRequestLOS;
 class PathBuilderLOS
 {
@@ -13,10 +13,10 @@ public:
     class PathBuilderLOSPath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestLOS, PathBuilderLOS::PathBuilderLOSPath>)
 template <class Request, class Builder>
@@ -35,22 +35,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestLOS, PathBuilderLOS::PathBuilderLOSPath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderLOS
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestLOS
 
 // @f4 0x1407a5710
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS {
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
@@ -61,7 +61,7 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_u_int_u_int(Cls* self, uint32_t count, uint32_t newSize)
+extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS(Cls* self, uint32_t count, uint32_t newSize)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->size);
@@ -76,10 +76,10 @@ extern "C" Cls* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_u_in
     }
     return self;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_PathBuilderLOS
 
 // @f4 0x1407a57a0
-namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_u_int_u_int {
+namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint {
 // The functor handed to BSTArrayBase::InitialReserve: the allocator functor's vtable pointer and
 // the allocator whose heap block gets reserved.  // src: PDB 1.10.155
 struct AllocatorFunctor {
@@ -103,7 +103,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::BSTArray(unsigned int aiReserveSize,
 // unsigned int aiInitialSize)  // src: PDB 1.10.155
-BSTArrayTriLocation* BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_u_int_u_int(BSTArrayTriLocation* array, unsigned int aiReserveSize,
+BSTArrayTriLocation* BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint(BSTArrayTriLocation* array, unsigned int aiReserveSize,
                                    unsigned int aiInitialSize)
 {
     AllocatorFunctor functor;
@@ -125,10 +125,10 @@ BSTArrayTriLocation* BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_cto
     }
     return array;
 }
-}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_u_int_u_int
+}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1407a58b0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderLOS {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -142,7 +142,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderLOS(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -158,10 +158,10 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderLOS(Polymor
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderLOS
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS
 
 // @f4 0x1407a5900
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderLOS {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS {
 struct ProcedureFragment {
     long count;
 };
@@ -210,7 +210,7 @@ struct PathTargetRef {
 int PathingRequestLOS_GetClassType() throw();
 bool PathBuilderLOS_BuildLOSPath(PathTargetRef*, StoredHeapFragment*) throw();
 
-bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderLOS(void* self, PathTargetRef* target, StoredHeapFragment* path) throw()
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS(void* self, PathTargetRef* target, StoredHeapFragment* path) throw()
 {
     bool result;
     if (target->value && target->value->GetType() == PathingRequestLOS_GetClassType()) {
@@ -222,7 +222,7 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderLOS(void* self, PathTar
     path->~StoredHeapFragment();
     return result;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderLOS
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestLOS
 
 // @f4 0x1407a5a70
 namespace ns_BSPathingSolution_GetVirtualNode {
@@ -318,14 +318,14 @@ namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize); // allocates the block
 
 // src: modding community (BSTArray of 24-byte elements)
-class BSTArray_1407a5b30 : public BSTArrayHeapAllocator, public BSTArrayBase
+class LocalBSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     void BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t capacity, uint32_t count);
 };
 
 // Empties the array, allocates room for max(capacity, count) elements and, on success, sets the size to count.
-void BSTArray_1407a5b30::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t capacity, uint32_t count)
+void LocalBSTArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_InitialSetup(uint32_t capacity, uint32_t count)
 {
     size = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
@@ -380,13 +380,13 @@ void init_DEG_1_PathBuilderLOS()
 namespace ns_init_PathBuilderLOS_autoRegisterPathBuilderLOSPath {
 extern char PathBuilderLOS_autoRegisterPathBuilderLOSPath;
 int PathingRequestLOS_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderLOS(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestLOS(void* apThis, int aiValue);
 void atexit_PathBuilderLOS_autoRegisterPathBuilderLOSPath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderLOS_autoRegisterPathBuilderLOSPath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderLOS(&PathBuilderLOS_autoRegisterPathBuilderLOSPath, PathingRequestLOS_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestLOS(&PathBuilderLOS_autoRegisterPathBuilderLOSPath, PathingRequestLOS_GetClassType());
 	atexit_atonexit(atexit_PathBuilderLOS_autoRegisterPathBuilderLOSPath);
 }
 }   // namespace ns_init_PathBuilderLOS_autoRegisterPathBuilderLOSPath

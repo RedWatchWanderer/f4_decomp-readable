@@ -168,7 +168,7 @@ enum
     FORM_COMPONENT_CONTAINER = 0x544e4343,   // the container component's type, 'CCNT'
 };
 
-TESContainer* TESForm_GetFormComponent_TESForm_2(const TESBoundObject* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
+TESContainer* TESForm_GetFormComponent_2(const TESBoundObject* apForm, unsigned int auiComponentType);   // TESForm::GetFormComponent
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arspRefr);   // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer
 
 // src: PC_PDB_2019 (TESObjectREFR, 272 bytes: its BSHandleRefObject at 0x20, data.objectReference at 0xe0, pInventoryList at 0xf8)
@@ -260,7 +260,7 @@ bool TESObjectREFR::HasObjectId(unsigned int aId, bool abSkipRefHandleCheck) con
     }
     else
     {
-        TESContainer* pContainer = pObjectReference ? TESForm_GetFormComponent_TESForm_2(pObjectReference, FORM_COMPONENT_CONTAINER) : 0;
+        TESContainer* pContainer = pObjectReference ? TESForm_GetFormComponent_2(pObjectReference, FORM_COMPONENT_CONTAINER) : 0;
         if (pContainer)
         {
             ContainerObjectVisitor kVisitor = { BGSInventoryItem::GetScratchItem(), findFormID };

@@ -1,6 +1,6 @@
 #include <algorithm>
 
-extern int bnet_impl_StringUtil_Compare_char_char(const char*, const char*);
+extern int bnet_impl_StringUtil_Compare_char(const char*, const char*);
 
 template <size_t N>
 struct AccountText {
@@ -20,7 +20,7 @@ struct ExternalAccount {
     AccountText<40> accountID;
     AccountText<64> externalID;
     bool operator<(const ExternalAccount& other) const {
-        return bnet_impl_StringUtil_Compare_char_char(externalID.text(), other.externalID.text()) < 0;
+        return bnet_impl_StringUtil_Compare_char(externalID.text(), other.externalID.text()) < 0;
     }
 };
 extern void std_Median_bnet_ExternalIdAccountInfo(ExternalAccount* first, ExternalAccount* pivot, ExternalAccount* last);

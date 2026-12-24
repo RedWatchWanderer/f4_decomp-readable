@@ -4,15 +4,15 @@
 
 // @f4 0x142547a30
 namespace ns_MovementHandlerAgentSpeedPassThrough_ctor {
-extern void* MovementHandlerAgentSpeedPassThrough_vftable[];
-extern void* MovementHandlerAgentSpeedPassThrough_vftable_2[];
+extern void* MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent[];
+extern void* MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent[];
 void MovementHandlerAgent_ctor(void* apThis);
 
 void** MovementHandlerAgentSpeedPassThrough_ctor(void** apThis)
 {
 	MovementHandlerAgent_ctor(apThis);
-	apThis[0] = MovementHandlerAgentSpeedPassThrough_vftable;
-	apThis[3] = MovementHandlerAgentSpeedPassThrough_vftable_2;
+	apThis[0] = MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent;
+	apThis[3] = MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent;
 	return apThis;
 }
 }   // namespace ns_MovementHandlerAgentSpeedPassThrough_ctor
@@ -97,7 +97,7 @@ class BSFixedString;
 // Name-to-creator map of the movement agent factory manager.
 struct MovementAgentCreatorMap
 {
-    void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(const BSFixedString& name, const void* const& creator);
+    void BSTScatterTableBase_SetAtImpl_MovementAgent(const BSFixedString& name, const void* const& creator);
 };
 
 // BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>.
@@ -107,20 +107,20 @@ struct MovementAgentFactoryManager
     MovementAgentCreatorMap creators;  // 08
 };
 
-MovementAgentFactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+MovementAgentFactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough, MovementAgent>, ...> vtable.
-extern const void* AutoRegisterFactory_vftable_588[];
+extern const void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough[];
 // AutoRegisterCreator<MovementHandlerAgentSpeedPassThrough, ...> vtable.
-extern const void* AutoRegisterCreator_vftable_258[];
+extern const void* AutoRegisterCreator_vftable_MovementHandlerAgentSpeedPassThrough[];
 
 // Registers the MovementHandlerAgentSpeedPassThrough creator under its name.
 const void** AutoRegisterCreator_MovementHandlerAgentSpeedPassThrough(const void** self, const BSFixedString& name)  // src: RTTI
 {
-    *self = AutoRegisterFactory_vftable_588;
+    *self = AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
     const void* creator = self;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(name, creator);
-    *self = AutoRegisterCreator_vftable_258;
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(name, creator);
+    *self = AutoRegisterCreator_vftable_MovementHandlerAgentSpeedPassThrough;
     return self;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentSpeedPassThrough
@@ -150,7 +150,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -160,7 +160,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -174,15 +174,15 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentSpeedPassThrough
 
 // @f4 0x142547c20
 namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPassThrough {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_588;
-extern void* AutoRegisterMovementAgentCreator_vftable_19;
+extern void* AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSpeedPassThrough;
 
 struct FactoryBase {
     void* field_00;
@@ -194,19 +194,19 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementHandlerAgentSpeedPassThrough(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_588;
+    object->vtable = &AutoRegisterFactory_vftable_MovementHandlerAgentSpeedPassThrough;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_19;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementHandlerAgentSpeedPassThrough;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
@@ -376,9 +376,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7MovementHandlerAgentSpeedPassThrough@@6B@
-extern const void* const MovementHandlerAgentSpeedPassThrough_vftable[];
+extern const void* const MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentSpeedPassThrough@@6BIMovementHandlerAgent@@@
-extern const void* const MovementHandlerAgentSpeedPassThrough_vftable_2[];
+extern const void* const MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent[];
 
 // MovementHandlerAgentSpeedPassThrough (src: RTTI), 0x20 bytes
 struct MovementHandlerAgentSpeedPassThrough {
@@ -398,8 +398,8 @@ MovementHandlerAgentSpeedPassThrough* CreateMovementHandlerAgentSpeedPassThrough
     MovementHandlerAgentSpeedPassThrough* object = static_cast<MovementHandlerAgentSpeedPassThrough*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentSpeedPassThrough), 0, false));
     if (object) {
         MovementHandlerAgent_ctor(object);
-        object->vtable = MovementHandlerAgentSpeedPassThrough_vftable;
-        object->vtableIMovementHandlerAgent = MovementHandlerAgentSpeedPassThrough_vftable_2;
+        object->vtable = MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent;
+        object->vtableIMovementHandlerAgent = MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent;
         return object;
     }
     return 0;

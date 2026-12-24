@@ -6,12 +6,13 @@
 #include "NiObject.h"
 #include <stddef.h>
 #include <new>
+#include <xmmintrin.h>
 
 // @f4 0x141bb5460
 namespace ns_NiIntegerExtraData_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -23,8 +24,8 @@ public:
 
 struct ScopedMemoryContext_141bb5460
 {
-    explicit ScopedMemoryContext_141bb5460(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_141bb5460() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_141bb5460(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_141bb5460() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -32,11 +33,11 @@ struct ScopedMemoryContext_141bb5460
 class NiCloningProcess;
 
 // base class NiExtraData (ctor at 0x141b965e0)
-class NiExtraData_ctor_void_
+class NiExtraData_ctor_
 {
 public:
-    NiExtraData_ctor_void_() throw();
-    virtual ~NiExtraData_ctor_void_() throw();
+    NiExtraData_ctor_() throw();
+    virtual ~NiExtraData_ctor_() throw();
 
     static void* operator new(size_t size) throw()
     {
@@ -45,13 +46,13 @@ public:
         return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
     }
 
-    void NiExtraData_CopyMembers(NiExtraData_ctor_void_* clone, NiCloningProcess& cloning) throw();   // CopyMembers
+    void NiExtraData_CopyMembers(NiExtraData_ctor_* clone, NiCloningProcess& cloning) throw();   // CopyMembers
 
     char data08[0x18 - 0x8];
 };
 
 // src: RTTI
-class NiIntegerExtraData : public NiExtraData_ctor_void_
+class NiIntegerExtraData : public NiExtraData_ctor_
 {
 public:
     NiIntegerExtraData() throw() : value(0) {}
@@ -340,7 +341,7 @@ bool NiIntegerExtraData::NiIntegerExtraData_IsEqual(NiObject* object)
 // @f4 0x141bb5650
 namespace ns_NiIntegerExtraData_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
 struct MemoryManager {
@@ -358,7 +359,7 @@ struct ObjectBase {
     char unknown008[0x10];
 };
 
-void NiExtraData_ctor_void(ObjectBase* base) throw();
+void NiExtraData_ctor(ObjectBase* base) throw();
 
 // src: RTTI NiIntegerExtraData
 extern void* NiIntegerExtraData_vftable[];
@@ -367,7 +368,7 @@ extern void* NiIntegerExtraData_vftable[];
 struct NiIntegerExtraData : ObjectBase {
     NiIntegerExtraData()
     {
-        NiExtraData_ctor_void(this);
+        NiExtraData_ctor(this);
         vtable = NiIntegerExtraData_vftable;
         value = 0;
     }
@@ -378,8 +379,8 @@ struct NiIntegerExtraData : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a NiIntegerExtraData with the thread context set to 0x3c.
@@ -396,7 +397,7 @@ NiIntegerExtraData* NiIntegerExtraData_CreateObject()
 }   // namespace ns_NiIntegerExtraData_CreateObject
 
 // @f4 0x141bb5720
-namespace ns_NiIntegerExtraData_ctor_void {
+namespace ns_NiIntegerExtraData_ctor {
 // The constructor of NiIntegerExtraData: builds the base part, sets its own vtable and clears the 32-bit value at +0x18.
 // src: RTTI (the vtable it stores)
 
@@ -404,10 +405,10 @@ namespace ns_NiIntegerExtraData_ctor_void {
 // this stand-in only forwards to it.
 class __declspec(novtable) Base_141bb5720 {
 public:
-    Base_141bb5720() { NiExtraData_ctor_void(); }
+    Base_141bb5720() { NiExtraData_ctor(); }
     virtual ~Base_141bb5720();
 
-    void NiExtraData_ctor_void();  // the base part's constructor body
+    void NiExtraData_ctor();  // the base part's constructor body
 
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
@@ -425,7 +426,7 @@ public:
 NiIntegerExtraData::NiIntegerExtraData() : value(0)
 {
 }
-}   // namespace ns_NiIntegerExtraData_ctor_void
+}   // namespace ns_NiIntegerExtraData_ctor
 
 // @f4 0x141bb5760
 namespace ns_NiIntegerExtraData_scalar_deleting_dtor {
@@ -476,3 +477,18 @@ const NiRTTI* NiIntegerExtraData::GetRTTI() const
     return &NiIntegerExtraData_ms_RTTI;
 }
 }   // namespace ns_NiIntegerExtraData_GetRTTI
+
+// @f4 0x142aef220
+namespace ns_init_NiIntegerExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiIntegerExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiIntegerExtraData type by name.  src: STRING "NiIntegerExtraData"
+void init_NiIntegerExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiIntegerExtraData_ms_RTTI, "NiIntegerExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_NiIntegerExtraData_ms_RTTI

@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x1425dfd90
-namespace ns_bnet_User_Logout_void {
+namespace ns_bnet_User_Logout {
 extern uint8_t* bnet_g_bnet;
 extern uint64_t bnet_impl_StringUtil_CodePointLength_char(const char*);
 
@@ -29,9 +29,9 @@ struct Request
     uint8_t data[32];
 };
 
-extern void bnet_InternalUser_Logout_bnet_User(void*, void*);
+extern void bnet_InternalUser_Logout(void*, void*);
 
-void bnet_User_Logout_void(int64_t* a1)
+void bnet_User_Logout(int64_t* a1)
 {
     uint64_t s498;
     long n = _InterlockedOr((long*)((uint8_t*)(uintptr_t)a1[0] + 0x15d0), 0);
@@ -42,6 +42,6 @@ void bnet_User_Logout_void(int64_t* a1)
     {
         Request(a1, 0, bnet_MakeCallback_lambda_c211967a(&s498));
     }
-    bnet_InternalUser_Logout_bnet_User((void*)(uintptr_t)a1[0], (void*)a1);
+    bnet_InternalUser_Logout((void*)(uintptr_t)a1[0], (void*)a1);
 }
-}   // namespace ns_bnet_User_Logout_void
+}   // namespace ns_bnet_User_Logout

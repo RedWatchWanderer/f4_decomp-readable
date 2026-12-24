@@ -254,12 +254,12 @@ void DamageEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 
 // @f4 0x140c59e60
 namespace ns_DamageEffect_Instantiate {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocContext
 {
-	AllocContext(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = saved; }
+	AllocContext(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -285,9 +285,9 @@ GameData* BSTSingletonImplicit_ActorValue_QInstance();
 class __declspec(novtable) ActiveEffectBase
 {
 public:
-	ActiveEffectBase(void* a_caster, void* a_target, void* a_effect, void* a_source) { ValueModifierEffect_ctor_Actor_MagicItem_EffectItem_ActorValueInfo(a_caster, a_target, a_effect, a_source); }
+	ActiveEffectBase(void* a_caster, void* a_target, void* a_effect, void* a_source) { ValueModifierEffect_ctor_ActorValueInfo(a_caster, a_target, a_effect, a_source); }
 
-	void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem_ActorValueInfo(void* a_caster, void* a_target, void* a_effect, void* a_source) throw();  // initialize
+	void ValueModifierEffect_ctor_ActorValueInfo(void* a_caster, void* a_target, void* a_effect, void* a_source) throw();  // initialize
 
 	virtual void Unk00();
 

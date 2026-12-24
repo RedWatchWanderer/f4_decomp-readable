@@ -58,11 +58,11 @@ struct Object
 	unsigned __int64 u170;
 };
 
-void bnet_impl_detail_FixedString_ctor_24();
+void bnet_impl_detail_FixedString_ctor_char_300();
 
 Object* bnet_MediaImageFile_ctor(Object* apThis, Arg1* apArg1)
 {
-	bnet_impl_detail_FixedString_ctor_24();
+	bnet_impl_detail_FixedString_ctor_char_300();
 	apThis->u150 = apArg1->u150;
 	apThis->u158 = apArg1->u158;
 	apThis->u160 = apArg1->u160;
@@ -74,7 +74,7 @@ Object* bnet_MediaImageFile_ctor(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1426a98b0
 namespace ns_bnet_MediaImageFile_ctor_2 {
-void bnet_impl_detail_FixedString_Append_67(void* self, const char* str, size_t len);
+void bnet_impl_detail_FixedString_Append_300_uint64(void* self, const char* str, size_t len);
 
 namespace bnet {
 
@@ -98,7 +98,7 @@ struct FixedString300 {
         buffer[0] = 0;
         vec.clear();
         const char* src = (other.vec.end == other.vec.first) ? other.buffer : other.vec.first;
-        bnet_impl_detail_FixedString_Append_67(this, src, other.length);
+        bnet_impl_detail_FixedString_Append_300_uint64(this, src, other.length);
     }
 };
 
@@ -144,7 +144,7 @@ struct Tail
 };
 
 void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Move* self, Move* other);
-void bnet_impl_detail_FixedString_Append_67(Move* self, void* buf, void* count);
+void bnet_impl_detail_FixedString_Append_300_uint64(Move* self, void* buf, void* count);
 
 Tail* bnet_MediaImageFile_operator_assign(Tail* self, Tail* other)
 {
@@ -156,7 +156,7 @@ Tail* bnet_MediaImageFile_operator_assign(Tail* self, Tail* other)
     }
     else
     {
-        bnet_impl_detail_FixedString_Append_67(&self->text, other->text.buf, other->text.count);
+        bnet_impl_detail_FixedString_Append_300_uint64(&self->text, other->text.buf, other->text.count);
     }
     other->text.Clear();
     self->a = other->a;
@@ -186,14 +186,14 @@ struct Tail
     uint64_t e;                     // 0x170
 };
 
-void bnet_impl_detail_FixedString_Append_67(Str* self, char* data, uint64_t count);
+void bnet_impl_detail_FixedString_Append_300_uint64(Str* self, char* data, uint64_t count);
 
 Tail* bnet_MediaImageFile_operator_assign_2(Tail* self, Tail* other)
 {
     self->text.count = 0;
     self->text.buf[0] = 0;
     self->text.cur = self->text.begin;
-    bnet_impl_detail_FixedString_Append_67(&self->text, other->text.Data(), other->text.count);
+    bnet_impl_detail_FixedString_Append_300_uint64(&self->text, other->text.Data(), other->text.count);
     self->a = other->a;
     self->b = other->b;
     self->c = other->c;

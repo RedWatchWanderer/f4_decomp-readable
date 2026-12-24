@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x14289a650
 namespace ns_BSFogProperty_CreateClone {
@@ -58,7 +59,7 @@ struct Object
 };
 
 extern unsigned char BSFogProperty_vftable[];
-void NiPlane_ctor_void(void*);
+void NiPlane_ctor(void*);
 void NiFogProperty_ctor(void*);
 
 void* BSFogProperty_ctor(Object* apArg1)
@@ -66,7 +67,7 @@ void* BSFogProperty_ctor(Object* apArg1)
     NiFogProperty_ctor(apArg1);
     apArg1->m0 = BSFogProperty_vftable;
     apArg1->m50 = 0;
-    NiPlane_ctor_void(&apArg1->m58);
+    NiPlane_ctor(&apArg1->m58);
     (&apArg1->m68)[0] = 0;
     apArg1->m70 = 0;
     apArg1->m78 = 0;
@@ -111,7 +112,6 @@ bool BSFogProperty_GetFog()
 // @f4 0x14289a7f0
 namespace ns_BSFogProperty_scalar_deleting_dtor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -147,7 +147,7 @@ class NiRTTI;
 class BSFogProperty;
 extern const NiRTTI BSFogProperty_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSFogProperty_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSFogProperty_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSFogProperty_GetRTTI(const BSFogProperty*)
 {
     return &BSFogProperty_ms_RTTI;

@@ -8,7 +8,7 @@
 #include <new>
 
 // @f4 0x1419ed410
-namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4f_hkSimdFloat32 {
+namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4f {
 enum hkResultEnum {
     HK_SUCCESS = 0,
     HK_FAILURE = 1
@@ -55,10 +55,10 @@ hkResult invert(hkMatrix4f& m, const hkSimdFloat32& epsilon)
 }
 
 } // namespace __hkMatrix4UtilAlgo
-}   // namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4f_hkSimdFloat32
+}   // namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4f
 
 // @f4 0x1419ed470
-namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4d_hkSimdDouble64 {
+namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4d {
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
 struct hkResult
@@ -103,4 +103,4 @@ hkResult invert(hkMatrix4d& m, const hkSimdDouble64& epsilon)
     return res;
 }
 }
-}   // namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4d_hkSimdDouble64
+}   // namespace ns_hkMatrix4UtilAlgo_invert_hkMatrix4d

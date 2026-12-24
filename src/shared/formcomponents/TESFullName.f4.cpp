@@ -132,11 +132,11 @@ public:
     BGSLocalizedString strFullName;   // 08
 };
 
-extern const char string_2[];   // ""
+extern const char str_empty[];   // ""
 
 const char* TESFullName::GetFullName(const TESForm* apObj)
 {
-    const char* result = string_2;
+    const char* result = str_empty;
     const TESFullName* fullName = dynamic_cast<const TESFullName*>(apObj);
     if (fullName)
     {

@@ -13,7 +13,7 @@
 // @f4 0x141cfe9e0
 namespace ns_BSLagBoneController_LoadBinary {
 extern const float real_3fc8f5c3;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class NiStream;
 
@@ -59,8 +59,8 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
 {
     struct SavedContext { uint32_t previousState; };
     SavedContext saved;
-    saved.previousState = etMemContextS_2;
-    etMemContextS_2 = 0x74;
+    saved.previousState = etMemContextS;
+    etMemContextS = 0x74;
 
     NiTimeController::LoadBinary(arStream);
 
@@ -76,7 +76,7 @@ void BSLagBoneController::LoadBinary(NiStream& arStream)
     stream = ((NiStreamLocal*)&arStream)->stream;
     stream->unk08 += stream->Read(&fMaxDistance, 4);
 
-    etMemContextS_2 = saved.previousState;
+    etMemContextS = saved.previousState;
 }
 }   // namespace ns_BSLagBoneController_LoadBinary
 
@@ -186,7 +186,7 @@ struct NiQuaternion
 };
 
 extern NiQuaternion NiQuaternion_IDENTITY; // NiQuaternion::IDENTITY
-extern float NiPoint3_ZERO_2;        // NiPoint3::ZERO
+extern float NiPoint3_ZERO;        // NiPoint3::ZERO
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -200,7 +200,7 @@ public:
     // The base class constructor has no name to call it by yet, so this constructor installs the vtable and members.
     BSLagBoneController() : lastRotation(NiQuaternion_IDENTITY)
     {
-        lastPosition[0] = NiPoint3_ZERO_2;
+        lastPosition[0] = NiPoint3_ZERO;
         lastPosition[1] = NiPoint3_ZERO_y;
         lastPosition[2] = NiPoint3_ZERO_z;
         linearVelocity = 10.0f;
@@ -324,7 +324,7 @@ class NiRTTI;
 class BSLagBoneController;
 extern const NiRTTI BSLagBoneController_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSLagBoneController_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSLagBoneController_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSLagBoneController_GetRTTI(const BSLagBoneController*)
 {
     return &BSLagBoneController_ms_RTTI;

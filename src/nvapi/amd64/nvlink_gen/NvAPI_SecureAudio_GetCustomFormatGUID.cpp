@@ -15,7 +15,7 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_SecureAudio_GetCustomFormatGUID_nvlink_gen(NV_GPU_TOPOLOGIES* pTopology)
+_NvAPI_Status NvAPI_SecureAudio_GetCustomFormatGUID(NV_GPU_TOPOLOGIES* pTopology)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;

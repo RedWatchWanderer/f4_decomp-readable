@@ -177,7 +177,7 @@ public:
   ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA &);
 };
 
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
@@ -225,7 +225,7 @@ struct EventHub {
   void *base[2];
   char source;
 };
-extern EventHub *BSTSingletonSDMBase_pinstanceS_47, *BSTSingletonSDMBase_pinstanceS_8, BSTSingletonSDMOpStaticBuffer_cBuffer_5;
+extern EventHub *BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent, *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer, BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent;
 extern EventHub *BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(EventHub *, void *);
 extern void BSTEventSource_PickRefStateChangedEvent_Notify(void *, const PickRefStateChangedEvent &);
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -246,10 +246,10 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
         handled = true;
         if (actor == TESObjectREFR_pPlayerRefr) {
           PickRefStateChangedEvent event = {true, true};
-          if (!BSTSingletonSDMBase_pinstanceS_47)
-            BSTSingletonSDMBase_pinstanceS_47 =
-                BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_5, &BSTSingletonSDMBase_pinstanceS_8->source);
-          BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_47->source, event);
+          if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
+            BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent =
+                BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->source);
+          BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent->source, event);
         }
       }
     } else if (projectile->GetProjectileBase()->Data.IsSet(6)) {
@@ -264,7 +264,7 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
       NEW_REFR_DATA refData(projectile->location, projectile->angle, baseObject,
                             parent, world, 0);
       NiPointer<TESObjectREFR> spobject =
-          BSTSingletonSDMBase_pinstanceS_17->CreateReferenceAtLocation(refData).get();
+          BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData).get();
       if (spobject) {
         spobject->SetOwner(actor->pObjectReference);
         handled = spobject->ActivateRef(apActionRef, apObjecttoGet, aiCount,

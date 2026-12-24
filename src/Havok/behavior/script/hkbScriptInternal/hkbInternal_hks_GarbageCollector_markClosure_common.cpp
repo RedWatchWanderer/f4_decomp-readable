@@ -41,10 +41,10 @@ void hkbInternal::hks::GarbageCollector::markClosure_common(::hkbInternal::hks::
             ((::hkbInternal::hks::GarbageCollector *)(self))->markTable_extend((::hkbInternal::hks::HashTable *)(*(uint8_t **)(a1 + 0x18)), (::hkbInternal::hks::VisitData_Header *)((uint8_t *)a2), depthCount - 1) ;
         }
     }
-    else if (v3 != 0xffffffff) goto LAB_141a0900a;
+    else if (v3 != 0xffffffff) goto LAB;
     v3 = (uint32_t)*(uint16_t *)(*(int64_t *)(a1 + 0x10) + 0x10);
     *(uint32_t *)(a2 + 0x18) = v3;
-LAB_141a0900a:
+LAB:
     if (0 < (int)v3) {
         v4 = a1 + ((int64_t)(int)v3 + 7) * 8;
         do {

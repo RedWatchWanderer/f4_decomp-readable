@@ -150,14 +150,14 @@ public:
   int &curVarIndex;
   BSScript::StackFrame *&pcurFrame;
   const BSScript::Stack *pStack;
-  void lambda_299489c7_operator_call(BSFixedString &description) const;
+  void BSScriptStack_lambda_299489c7_operator_call(BSFixedString &description) const;
   void operator()(BSFixedString &description) const {
-    lambda_299489c7_operator_call(description);
+    BSScriptStack_lambda_299489c7_operator_call(description);
   }
 };
 
-extern const char std_Func_impl_vftable_194;
-extern const char std_Func_impl_vftable_195;
+extern const char std_Func_impl_vftable_lambda_95c1f664;
+extern const char std_Func_impl_vftable_lambda_299489c7;
 
 // Q14: the game stores the std::_Func_impl vtables of its two lambda types.
 // Their symbol names carry compiler-made lambda hashes that source cannot
@@ -174,7 +174,7 @@ class __declspec(novtable) std::_Func_impl<
     std::_Callable_obj<ObjectHandlePredicate>, BSTThreadScrapSTLAllocator<void>,
     bool, const BSScript::Object &>
     : public StoredVtable<std::_Func_base<bool, const BSScript::Object &>,
-                          &std_Func_impl_vftable_194> {
+                          &std_Func_impl_vftable_lambda_95c1f664> {
 public:
   typedef BSTThreadScrapSTLAllocator<_Func_impl> _Myalty;
   template <class Other>
@@ -197,7 +197,7 @@ class __declspec(novtable) std::_Func_impl<
     std::_Callable_obj<FrameDescription>, BSTThreadScrapSTLAllocator<void>,
     void, BSFixedString &>
     : public StoredVtable<std::_Func_base<void, BSFixedString &>,
-                          &std_Func_impl_vftable_195> {
+                          &std_Func_impl_vftable_lambda_299489c7> {
 public:
   typedef BSTThreadScrapSTLAllocator<_Func_impl> _Myalty;
   template <class Other>

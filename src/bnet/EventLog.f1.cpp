@@ -84,7 +84,7 @@ struct Telemetry
 };
 
 extern Telemetry* bnet_g_bnet;
-extern const char string_2[];
+extern const char str_empty[];
 
 // A point in time, passed by value.
 struct TimeValue { uint64_t uiValue; };
@@ -97,7 +97,7 @@ void bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(JsonBuilder* apBuilder, co
 void bnet_impl_JsonBuilder_AddKeyValue_bnet_Product_BILoggingPlatform(JsonBuilder* apBuilder, const char* apKey, uint32_t auiValue);                 // adds a number member
 void bnet_impl_JsonBuilder_AddKeyValue_int64(JsonBuilder* apBuilder, const char* apKey, uint64_t auiValue);                 // adds a 64-bit number member
 void bnet_impl_JsonBuilder_AddKey(JsonBuilder* apBuilder, const char* apKey);                                    // writes a member's key
-void bnet_impl_detail_FixedString_Append_16(JsonBuilder* apBuilder, const char* apValue);                                  // writes a string value
+void bnet_impl_detail_FixedString_Append_char_4096(JsonBuilder* apBuilder, const char* apValue);                                  // writes a string value
 void bnet_impl_JsonBuilder_ObjectEnd(JsonBuilder* apBuilder);                                                       // closes the object
 const char* bnet_EventLog_BnetEnvironmentEnumToString(uint8_t aucEnvironment);                                                // the environment's name
 String bnet_impl_detail_ToValue_ctor_nullptr_t(int aiValue);                                                      // the text of an absent value ("null")
@@ -122,7 +122,7 @@ void bnet_EventLog_AddGenericHeader(const Context* apContext, JsonBuilder* apBui
     case 2: pEventType = "login"; break;
     case 3: pEventType = "logout"; break;
     case 4: pEventType = "game_heartbeat"; break;
-    default: pEventType = string_2; break;
+    default: pEventType = str_empty; break;
     }
     bnet_impl_JsonBuilder_AddKeyValue_char(apBuilder, "event_type", pEventType);
     bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(apBuilder, "product_id", apProductId);
@@ -133,16 +133,16 @@ void bnet_EventLog_AddGenericHeader(const Context* apContext, JsonBuilder* apBui
 
     apBuilder->AddSeparator();
     bnet_impl_JsonBuilder_AddKey(apBuilder, "player_ip");
-    bnet_impl_detail_FixedString_Append_16(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
     apBuilder->AddSeparator();
     bnet_impl_JsonBuilder_AddKey(apBuilder, "server_ip");
-    bnet_impl_detail_FixedString_Append_16(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
     apBuilder->AddSeparator();
     bnet_impl_JsonBuilder_AddKey(apBuilder, "server_source");
-    bnet_impl_detail_FixedString_Append_16(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
     apBuilder->AddSeparator();
     bnet_impl_JsonBuilder_AddKey(apBuilder, "server_version");
-    bnet_impl_detail_FixedString_Append_16(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(apBuilder, bnet_impl_detail_ToValue_ctor_nullptr_t(0).c_str());
 
     bnet_impl_JsonBuilder_AddKeyValue_int64(apBuilder, "timestamp", uiSeconds);
     bnet_impl_JsonBuilder_AddKeyValue_int64(apBuilder, "timestamp_ms", uiMilliseconds);
@@ -152,7 +152,7 @@ void bnet_EventLog_AddGenericHeader(const Context* apContext, JsonBuilder* apBui
 }   // namespace ns_bnet_EventLog_AddGenericHeader
 
 // @f4 0x14260d940
-namespace ns_bnet_EventLog_CollectErrorData_char {
+namespace ns_bnet_EventLog_CollectErrorData {
 class FeatureRegistry {
 public:
     virtual bool Enabled(unsigned int feature) const;
@@ -165,13 +165,13 @@ extern SdkServices* bnet_g_bnet;
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2810[];
+extern const char str_EventLog_CollectErrorData_was_called_but[];
 void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char* message);
 
 struct EventLogResult;
-void bnet_AsyncOperationProxy_ctor_void(EventLogResult*);
+void bnet_AsyncOperationProxy_ctor_2(EventLogResult*);
 struct EventLogResult {
-    EventLogResult() { bnet_AsyncOperationProxy_ctor_void(this); }
+    EventLogResult() { bnet_AsyncOperationProxy_ctor_2(this); }
     unsigned __int64 fields[4];
     ~EventLogResult();
 };
@@ -202,16 +202,16 @@ EventLogResult bnet::EventLog::CollectErrorData(const EventData& data)
 {
     if (!bnet_g_bnet->features.Enabled(14)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_EventLoggingLogT(5, string_2810);
+            bnet_Logger_Log_bnet_EventLoggingLogT(5, str_EventLog_CollectErrorData_was_called_but);
         return EventLogResult();
     }
     EmptyCallback handler;
     return bnet_EventLog_DoCollectErrorData(data, bnet_MakeCallback_lambda_b03e91aa(handler));
 }
-}   // namespace ns_bnet_EventLog_CollectErrorData_char
+}   // namespace ns_bnet_EventLog_CollectErrorData
 
 // @f4 0x14260db30
-namespace ns_bnet_EventLog_CollectLogData_char_bnet_EventLogType_Environment_char_char {
+namespace ns_bnet_EventLog_CollectLogData {
 class FeatureRegistry {
 public:
     virtual bool Enabled(unsigned int feature) const;
@@ -224,13 +224,13 @@ extern SdkServices* bnet_g_bnet;
 extern void* bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
-extern const char string_2811[];
+extern const char str_EventLog_CollectLogData_was_called_but_t[];
 void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char* message);
 
 struct EventLogResult;
-void bnet_AsyncOperationProxy_ctor_void(EventLogResult*);
+void bnet_AsyncOperationProxy_ctor_2(EventLogResult*);
 struct EventLogResult {
-    EventLogResult() { bnet_AsyncOperationProxy_ctor_void(this); }
+    EventLogResult() { bnet_AsyncOperationProxy_ctor_2(this); }
     unsigned __int64 fields[4];
     ~EventLogResult();
 };
@@ -263,13 +263,13 @@ EventLogResult bnet::EventLog::CollectLogData(const EventData& data, unsigned in
 {
     if (!bnet_g_bnet->features.Enabled(14)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_EventLoggingLogT(5, string_2811);
+            bnet_Logger_Log_bnet_EventLoggingLogT(5, str_EventLog_CollectLogData_was_called_but_t);
         return EventLogResult();
     }
     EmptyCallback handler;
     return bnet_EventLog_DoCollectLogData(data, kind, context, details, bnet_MakeCallback_lambda_761a9567(handler));
 }
-}   // namespace ns_bnet_EventLog_CollectLogData_char_bnet_EventLogType_Environment_char_char
+}   // namespace ns_bnet_EventLog_CollectLogData
 
 // @f4 0x14260dd70
 namespace ns_bnet_EventLog_CollectLogDataBatch {
@@ -284,7 +284,7 @@ struct Runtime {
 extern Runtime *bnet_g_bnet;
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern const char string_2811[], string_2812[], string_2813[];
+extern const char str_EventLog_CollectLogData_was_called_but_t[], str_EventLog_CollectLogData_was_called_with[], str_EventLog_CollectLogData_was_called_with_2[];
 extern void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char *message, ...);
 
 static inline void logEventError(const char *message) {
@@ -297,7 +297,7 @@ namespace EventLog {
 struct RequestHandle;
 }
 } // namespace bnet
-extern void bnet_AsyncOperationProxy_ctor_void(bnet::EventLog::RequestHandle *);
+extern void bnet_AsyncOperationProxy_ctor_2(bnet::EventLog::RequestHandle *);
 
 namespace bnet {
 namespace EventLog {
@@ -306,7 +306,7 @@ struct RequestHandle {
   void *context;
   void *owner;
   long long requestId;
-  RequestHandle() { bnet_AsyncOperationProxy_ctor_void(this); }
+  RequestHandle() { bnet_AsyncOperationProxy_ctor_2(this); }
   ~RequestHandle();
 };
 struct BatchRange {
@@ -344,15 +344,15 @@ bnet::EventLog::RequestHandle
 bnet_EventLog_CollectLogDataBatch(unsigned category, const bnet::EventLog::BatchRange &messages) {
   using namespace bnet::EventLog;
   if (!bnet_g_bnet->features.isEnabled(14)) {
-    logEventError(string_2811);
+    logEventError(str_EventLog_CollectLogData_was_called_but_t);
     return RequestHandle();
   }
   if (messages.count > 100) {
-    logEventError(string_2812);
+    logEventError(str_EventLog_CollectLogData_was_called_with);
     return RequestHandle();
   }
   if (!messages.count) {
-    logEventError(string_2813);
+    logEventError(str_EventLog_CollectLogData_was_called_with_2);
     return RequestHandle();
   }
   return DoCollectLogDataBatch(category, messages,
@@ -446,9 +446,9 @@ extern int32_t bnet_Logger_s_maxDetail;
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 uint32_t bnet_TomCryptLibrary_IndexSha1();
-void hmac_memory_2(uint32_t algo, const char* key, uint32_t keyLen, const char* msg, uint32_t msgLen, uint8_t* outDigest, uint32_t* outLen);
+void hmac_memory(uint32_t algo, const char* key, uint32_t keyLen, const char* msg, uint32_t msgLen, uint8_t* outDigest, uint32_t* outLen);
 bool bnet_ConversionUtil_HexDigest(const uint8_t* digest, size_t digestLen, char* hexOut, size_t hexOutLen);
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int32_t level, const char* fmt, const char* text);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* fmt, const char* text);
 bool bnet_ConversionUtil_EncodeToBase64(const char* input, size_t inputLen, EncodedDigestString* output);
 
 namespace bnet
@@ -464,7 +464,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
     uint8_t digest[0x80];
     uint32_t digestLen = 0x80;
 
-    hmac_memory_2(
+    hmac_memory(
         bnet_TomCryptLibrary_IndexSha1(),
         key,
         static_cast<uint32_t>(bnet_impl_StringUtil_CodePointLength_char(key)),
@@ -483,7 +483,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
 
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 1 && bnet_Logger_s_maxDetail >= 1)
     {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(1, "Hex digest: %s", hexDigest.data);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "Hex digest: %s", hexDigest.data);
     }
 
     EncodedDigestString result;
@@ -581,9 +581,9 @@ extern int32_t bnet_Logger_s_maxDetail;
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
 uint32_t bnet_TomCryptLibrary_IndexSha1();
-void hmac_memory_2(uint32_t algo, const char* key, uint32_t keyLen, const char* msg, uint32_t msgLen, uint8_t* outDigest, uint32_t* outLen);
+void hmac_memory(uint32_t algo, const char* key, uint32_t keyLen, const char* msg, uint32_t msgLen, uint8_t* outDigest, uint32_t* outLen);
 bool bnet_ConversionUtil_HexDigest(const uint8_t* digest, size_t digestLen, char* hexOut, size_t hexOutLen);
-void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int32_t level, const char* fmt, const char* text);
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* fmt, const char* text);
 bool bnet_ConversionUtil_EncodeToBase64(const char* input, size_t inputLen, EncodedDigestString* output);
 
 namespace bnet
@@ -599,7 +599,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
     uint8_t digest[0x80];
     uint32_t digestLen = 0x80;
 
-    hmac_memory_2(
+    hmac_memory(
         bnet_TomCryptLibrary_IndexSha1(),
         key,
         static_cast<uint32_t>(bnet_impl_StringUtil_CodePointLength_char(key)),
@@ -618,7 +618,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
 
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 1 && bnet_Logger_s_maxDetail >= 1)
     {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(1, "Hex digest: %s", hexDigest.data);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "Hex digest: %s", hexDigest.data);
     }
 
     EncodedDigestString result;

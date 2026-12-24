@@ -19,12 +19,12 @@ public:
 };
 
 class UIBlurManager;
-extern UIBlurManager* BSTSingletonSDMBase_pinstanceS_270;
+extern UIBlurManager* BSTSingletonSDMBase_pinstanceS_UIBlurManager;
 
 // Makes the one instance of a class known.  src: RTTI
 template <class T>
 struct BSTSingletonSDM {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_270 = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_UIBlurManager = static_cast<T*>(this); }
 
     uint8_t unk00;
 };
@@ -43,9 +43,9 @@ struct EventOwner {
     uint64_t allocator;
 };
 
-extern BlurEventSource* BSTSingletonSDMBase_pinstanceS_309;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_184;
-extern EventOwner* BSTSingletonSDMBase_pinstanceS_8;
+extern BlurEventSource* BSTSingletonSDMBase_pinstanceS_BlurEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent;
+extern EventOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 BlurEventSource* BSTGlobalEvent_EventSource_BlurEvent_ctor(uint64_t* storage, uint64_t* allocator);
 void BSTEventSource_BlurEvent_RegisterSink(uint64_t* sinks, BSTEventSink<BlurEvent>* sink);
@@ -54,10 +54,10 @@ void DefaultObjectsReadyEvent_RegisterSink(BSTEventSink<DefaultObjectsReadyEvent
 // The source of blur events, created on first use.
 inline BlurEventSource* GetBlurEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_309) {
-        BSTSingletonSDMBase_pinstanceS_309 = BSTGlobalEvent_EventSource_BlurEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_184, &BSTSingletonSDMBase_pinstanceS_8->allocator);
+    if (!BSTSingletonSDMBase_pinstanceS_BlurEvent) {
+        BSTSingletonSDMBase_pinstanceS_BlurEvent = BSTGlobalEvent_EventSource_BlurEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->allocator);
     }
-    return BSTSingletonSDMBase_pinstanceS_309;
+    return BSTSingletonSDMBase_pinstanceS_BlurEvent;
 }
 
 // Keeps track of how many things ask for the interface to be blurred.  src: RTTI
@@ -103,7 +103,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BlurEvent>* BSTSingletonSDMBase_pinstanceS_309;
+extern BSTGlobalEvent::EventSource<BlurEvent>* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -145,7 +145,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_309 = static_cast<BSTGlobalEvent::EventSource<BlurEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_BlurEvent = static_cast<BSTGlobalEvent::EventSource<BlurEvent>*>(this);
 }
 
 // src: RTTI (vtable)

@@ -691,7 +691,7 @@ private:
     VU      value;
 };
 // Q14: Value::Value(Object*) (0x142065d50) is called by address; it returns the new Value through the hidden result pointer, as the constructor does
-Value Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+Value Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 
 template <int Stat> class RefCountCollector;
 typedef ArrayDH<Value>  ValueArrayDH;
@@ -1322,7 +1322,7 @@ namespace Instances { namespace fl_display
 				offsetStorage[offset*2+0] = 0.0f;
 				offsetStorage[offset*2+1] = 0.0f;
                 Instances::fl::Object* pointObj = static_cast<Instances::fl::Object*>(offsetArray->At(offset).GetObjectA());
-                if ( GetVM().IsOfType(Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(pointObj), "flash.geom.Point", GetVM().GetCurrentAppDomain()))
+                if ( GetVM().IsOfType(Scaleform_GFx_AS3_Value_ctor_Object(pointObj), "flash.geom.Point", GetVM().GetCurrentAppDomain()))
                 {
                     Instances::fl_geom::Point* offsetPoint = static_cast<Instances::fl_geom::Point*>(pointObj);
                     offsetStorage[offset*2+0] = (float)offsetPoint->x;

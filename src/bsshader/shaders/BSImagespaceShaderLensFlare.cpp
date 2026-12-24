@@ -16,12 +16,12 @@ struct Object {
     char target[8];   // 40
 };
 const char* BSFixedString_QString(void* name);
-void BSTextureDB_Request_BSTextureDB(const char* name, void* target, bool a, void* b, uint32_t c, uint32_t d, bool e, bool f, bool g);
+void BSTextureDB_Request_char(const char* name, void* target, bool a, void* b, uint32_t c, uint32_t d, bool e, bool f, bool g);
 
-// Runs BSTextureDB_Request_BSTextureDB for the object's name and target.
+// Runs BSTextureDB_Request_char for the object's name and target.
 void BSLensFlareSpriteRenderData_StartTextureLoad(Object* object)
 {
-    BSTextureDB_Request_BSTextureDB(BSFixedString_QString(object->name), object->target, true, 0, 0, 0, false, true, false);
+    BSTextureDB_Request_char(BSFixedString_QString(object->name), object->target, true, 0, 0, 0, false, true, false);
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_StartTextureLoad
 
@@ -510,24 +510,24 @@ struct Object
 	unsigned int u1d8;
 };
 
-extern char string_3490[];
-extern char string_142[];
-extern char string_3489[];
+extern char str_BSLensFlareVis[];
+extern char str_LensFlare[];
+extern char str_LensFlareVis[];
+extern void* BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject[];
+extern void* BSImagespaceShaderLensFlareVisibility_vftable_BSReloadShaderI[];
 extern void* BSImagespaceShaderLensFlareVisibility_vftable[];
-extern void* BSImagespaceShaderLensFlareVisibility_vftable_2[];
-extern void* BSImagespaceShaderLensFlareVisibility_vftable_3[];
 void BSImagespaceShader_ctor(Object*, void*);
 void BSImagespaceShader_Initialize(Object*);
 
 Object* BSImagespaceShaderLensFlareVisibility_ctor(Object* apThis)
 {
-	BSImagespaceShader_ctor(apThis, string_3489);
-	apThis->pVtable = BSImagespaceShaderLensFlareVisibility_vftable;
+	BSImagespaceShader_ctor(apThis, str_LensFlareVis);
+	apThis->pVtable = BSImagespaceShaderLensFlareVisibility_vftable_NiRefObject;
 	apThis->u1d8 = 1;
-	apThis->pVtable10 = BSImagespaceShaderLensFlareVisibility_vftable_2;
-	apThis->pVtable118 = BSImagespaceShaderLensFlareVisibility_vftable_3;
-	apThis->p1c8 = string_3490;
-	apThis->p1d0 = string_142;
+	apThis->pVtable10 = BSImagespaceShaderLensFlareVisibility_vftable_BSReloadShaderI;
+	apThis->pVtable118 = BSImagespaceShaderLensFlareVisibility_vftable;
+	apThis->p1c8 = str_BSLensFlareVis;
+	apThis->p1d0 = str_LensFlare;
 	BSImagespaceShader_Initialize(apThis);
 	return apThis;
 }
@@ -664,7 +664,7 @@ struct RenderTarget {
   void *otherViews[5];
 };
 extern RenderTarget BSGraphics_gRenderer_Data_pRenderTargetsA_0_pRTView[];
-extern unsigned WriteMode_2, BSImagespaceShader_kAlphaBlendWriteMode;
+extern unsigned WriteMode, BSImagespaceShader_kAlphaBlendWriteMode;
 extern __declspec(thread) ID3D11DeviceContext *BSGraphics_pContext;
 extern __declspec(thread) BSGraphics::Context *BSGraphics_pCurContext;
 extern BSGraphics::Context *BSGraphics_pDefaultContext;
@@ -689,11 +689,11 @@ void BSImagespaceShaderLensFlareVisibility::Render(BSTriShape *apGeometry,
       NvAPI_D3D_BeginResourceRendering(BSGraphics_gRenderer_Data_pDevice, nvHandle, 2);
     }
   }
-  if (!WriteMode_2)
+  if (!WriteMode)
     BSImagespaceShader_kAlphaBlendWriteMode = 5;
-  else if (WriteMode_2 == 1)
+  else if (WriteMode == 1)
     BSImagespaceShader_kAlphaBlendWriteMode = 6;
-  else if (WriteMode_2 == 2)
+  else if (WriteMode == 2)
     BSImagespaceShader_kAlphaBlendWriteMode = 7;
   else
     BSImagespaceShader_kAlphaBlendWriteMode = 8;
@@ -765,57 +765,57 @@ void BSImagespaceShaderLensFlareVisibility::RestoreGeometry(BSRenderPass* curren
 }   // namespace ns_BSImagespaceShaderLensFlareVisibility_RestoreGeometry
 
 // @f4 0x14281a4b0
-namespace ns_lambda_35017239_ctor {
-uint32_t *lambda_35017239_ctor(uint32_t *destination, const uint32_t *source) {
+namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_ctor {
+uint32_t *BSImagespaceShaderLensFlare_lambda_35017239_ctor(uint32_t *destination, const uint32_t *source) {
   *destination = *source;
   return destination;
 }
-}   // namespace ns_lambda_35017239_ctor
+}   // namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_ctor
 
 // @f4 0x14281a4c0
-namespace ns_lambda_35017239_operator_call {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_operator_call {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(__int64 aStreamer, __int64 aEntry, int aEntryId);  // src: PDB 1.10.155 (BSResource::Streamer<...>::RescheduleEntry)
+void BSResource_Streamer_RescheduleEntry_NiTexture(__int64 aStreamer, __int64 aEntry, int aEntryId);  // src: PDB 1.10.155 (BSResource::Streamer<...>::RescheduleEntry)
 
 // src: PDB 1.10.155 (<lambda_350172397d96f18c2ed4025254eb3e78>::operator())
-bool lambda_35017239_operator_call(void* aHandle, void** aEntryOut)
+bool BSImagespaceShaderLensFlare_lambda_35017239_operator_call(void* aHandle, void** aEntryOut)
 {
     void* entry = *aEntryOut;
     if (entry != nullptr) {
-        BSResource_Streamer_RescheduleEntry_TES_2(
-            (__int64)BSTSingletonSDMBase_pinstanceS_23 + 0x200,
+        BSResource_Streamer_RescheduleEntry_NiTexture(
+            (__int64)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200,
             (__int64)entry,
             *(int*)aHandle);
     }
     return false;
 }
-}   // namespace ns_lambda_35017239_operator_call
+}   // namespace ns_BSImagespaceShaderLensFlare_lambda_35017239_operator_call
 
 // @f4 0x14281a550
-namespace ns_lambda_5e9e5dc8_operator_call {
+namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5e9e5dc8_operator_call(void*, void** handle)
+bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5e9e5dc8_operator_call
+}   // namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_operator_call
 
 // @f4 0x14281a570
-namespace ns_lambda_5e9e5dc8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_5e9e5dc8_helper_func_cdecl(void* apArg)
+bool BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_5e9e5dc8_helper_func_cdecl
+}   // namespace ns_BSImagespaceShaderLensFlare_lambda_5e9e5dc8_helper_func_cdecl
 
 // @f4 0x14281a5a0
 namespace ns_BSImagespaceShaderLensFlare_dtor {
@@ -947,7 +947,7 @@ void* BSImagespaceShaderLensFlareVisibility_scalar_deleting_dtor(void* apArg1, i
 // @f4 0x14281a740
 namespace ns_BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros {
 struct Table;
-extern const Table string_2;
+extern const Table str_empty;
 
 // What a describer fills in: a name, a table and two empty slots.  src: reasoned name
 struct Descriptor {
@@ -963,7 +963,7 @@ struct Describer;
 Descriptor* BSImagespaceShaderLensFlareVisibility_GetImagespaceFXMacros(Describer* describer, Descriptor* out)
 {
     out->name = "VISIBILITY";
-    out->table = &string_2;
+    out->table = &str_empty;
     out->first = 0;
     out->second = 0;
     return out;
@@ -1083,13 +1083,13 @@ void init_LightPosData()
 // @f4 0x142b4b6b0
 namespace ns_init_bLensFlare {
 // The thread-local memory-context id the CRT guards around collection updates.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // The preference-setting collection: its ensure-singleton helper, the singleton pointer,
 // the setting object being registered, and the setting's atexit destructor.
 void SettingT_INIPrefSettingCollection_InitCollection();
 extern void* SettingT_INIPrefSettingCollection_pCollection;
-extern unsigned char bLensFlare_2[];
+extern unsigned char bLensFlare[];
 void atexit_bLensFlare();
 int atexit_atonexit(void (*fp)());
 
@@ -1104,11 +1104,11 @@ struct PrefCollection {
 // atexit so the registration survives until the module unloads.
 // src: STRING "bLensFlare:ImageSpace" (the setting's key, read from the object this registers)
 int InitINIPrefSetting_bLensFlare_ImageSpace() {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
-    ((PrefCollection*)SettingT_INIPrefSettingCollection_pCollection)->Add(bLensFlare_2);
-    etMemContextS_2 = uiSaved;
+    ((PrefCollection*)SettingT_INIPrefSettingCollection_pCollection)->Add(bLensFlare);
+    etMemContextS = uiSaved;
     return atexit_atonexit(atexit_bLensFlare);
 }
 }   // namespace ns_init_bLensFlare
@@ -1199,18 +1199,18 @@ public:
 };
 
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern void* bLensFlare_2;
+extern void* bLensFlare;
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 void SettingT_INIPrefSettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bLensFlare:ImageSpace" (the key of the setting at bLensFlare_2)
+// src: STRING "bLensFlare:ImageSpace" (the key of the setting at bLensFlare)
 void DestroyINIPrefSetting_bLensFlare_ImageSpace()
 {
-	bLensFlare_2 = SettingT_INIPrefSettingCollection_vftable;
+	bLensFlare = SettingT_INIPrefSettingCollection_vftable;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bLensFlare_2));
-	Setting_dtor(&bLensFlare_2);
+	SettingT_INIPrefSettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bLensFlare));
+	Setting_dtor(&bLensFlare);
 }
 }   // namespace ns_atexit_bLensFlare
 

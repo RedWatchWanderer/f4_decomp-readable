@@ -25,7 +25,7 @@ namespace ns_TESWaterSystem_AddWater {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern bool TESWaterSystem_bUseWater_uValue_str;
 extern bool TESWaterSystem_bUseCubeMapReflections_uValue_str;
 extern bool TESWaterSystem_bForceHighDetailReflections_uValue_str;
@@ -602,7 +602,7 @@ public:
 };
 
 extern TES* tes;
-extern BGSAutoWater* BSTSingletonSDMBase_pinstanceS_33;
+extern BGSAutoWater* BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 
 namespace BSTextureDB
 {
@@ -709,7 +709,7 @@ extern ShadowSceneNode* BSShaderManager_St;
 extern BSFadeNode* BSFadeNode_spNullFadeNode;
 
 unsigned int BSTArray_Add_TESWaterObject(BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>* apArray, TESWaterObject* apItem);
-bool BSTArray_AppendTo_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator(const BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>* apArray, BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>& arOther);
+bool BSTArray_AppendTo_BSMultiBoundAABB(const BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>* apArray, BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>& arOther);
 
 enum MEM_CONTEXT : int { MC_WATER_SYSTEM = 0x22 };
 
@@ -718,11 +718,11 @@ enum MEM_CONTEXT : int { MC_WATER_SYSTEM = 0x22 };
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT aeMemContext) : eOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+    explicit AutoMemContext(MEM_CONTEXT aeMemContext) : eOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = aeMemContext;
+        etMemContextS = aeMemContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldMemContext; }
+    ~AutoMemContext() { etMemContextS = eOldMemContext; }
 
     MEM_CONTEXT eOldMemContext;
 };
@@ -824,7 +824,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         if (abProceduralWater)
         {
             pWaterObj->ucFlags |= 8;
-            pWaterObj->spRipples = BSTSingletonSDMBase_pinstanceS_33->CloneWaterRipples();
+            pWaterObj->spRipples = BSTSingletonSDMBase_pinstanceS_BGSAutoWater->CloneWaterRipples();
             NiPoint3 kRipplePos = apWaterObj->m_kWorld.m_Translate;
             kRipplePos.z += 5.0f;
             pWaterObj->spRipples->m_kLocal.m_Translate = kRipplePos;
@@ -1007,7 +1007,7 @@ bool TESWaterSystem::AddWater(NiAVObject* apWaterObj, TESWaterForm* apWaterType,
         }
 
         if (apMultiBoundShapeA)
-            BSTArray_AppendTo_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator(apMultiBoundShapeA, pWaterObj->MultiBoundShapes);
+            BSTArray_AppendTo_BSMultiBoundAABB(apMultiBoundShapeA, pWaterObj->MultiBoundShapes);
 
         BSFadeNode* pFadeNode = pProperty->pFadeNode;
         if (pFadeNode != BSFadeNode_spNullFadeNode && pFadeNode)

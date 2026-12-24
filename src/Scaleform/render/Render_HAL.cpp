@@ -8,42 +8,44 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <atomic>
+#include <windows.h>
+#include <math.h>
 
 // @f4 0x14232fd40
-namespace ns_Scaleform_Render_operator_mul_Render_HAL {
-void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4(void* apThis);
+namespace ns_Scaleform_Render_operator_mul_Matrix4x4 {
+void Scaleform_Render_Matrix4x4_float_MultiplyMatrix(void* apThis);
 
-void* Scaleform_Render_operator_mul_Render_HAL(void* apThis)
+void* Scaleform_Render_operator_mul_Matrix4x4(void* apThis)
 {
-	Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4(apThis);
+	Scaleform_Render_Matrix4x4_float_MultiplyMatrix(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_operator_mul_Render_HAL
+}   // namespace ns_Scaleform_Render_operator_mul_Matrix4x4
 
 // @f4 0x142330160
 namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_HAL {
-void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4(void* apThis);
+void Scaleform_Render_Matrix4x4_float_MultiplyMatrix(void* apThis);
 
 void* Scaleform_Render_Matrix4x4_float_ctor_Render_HAL(void* apThis)
 {
-	Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4(apThis);
+	Scaleform_Render_Matrix4x4_float_MultiplyMatrix(apThis);
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_HAL
 
 // @f4 0x142330180
-namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_HAL_2 {
-void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_3(void* apThis);
+namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix2x4 {
+void Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(void* apThis);
 
-void* Scaleform_Render_Matrix4x4_float_ctor_Render_HAL_2(void* apThis)
+void* Scaleform_Render_Matrix4x4_float_ctor_Matrix2x4(void* apThis)
 {
-	Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Render_Matrix4x4_3(apThis);
+	Scaleform_Render_Matrix4x4_float_MultiplyMatrix_Matrix2x4(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_HAL_2
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix2x4
 
 // @f4 0x1423301a0
-namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_FilterPrimitive {
+namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -51,21 +53,21 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_FilterPrimitive(const ObjectPtr& other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL(const ObjectPtr& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_FilterPrimitive(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL(const ObjectPtr& other)
 {
     if (other.object)
         Scaleform_RefCountImpl_AddRef(other.object);
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_FilterPrimitive
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL
 
 // @f4 0x1423301e0
-namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Render_FilterPrimitive {
+namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -73,18 +75,18 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Render_FilterPrimitive(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Render_FilterPrimitive(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2(Object* other)
 {
     if (other)
         Scaleform_RefCountImpl_AddRef(other);
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Scaleform_Render_FilterPrimitive
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterPrimitive_ctor_Render_HAL_2
 
 // @f4 0x142330230
 namespace ns_Scaleform_Ptr_Scaleform_Render_MaskPrimitive_ctor {
@@ -465,7 +467,7 @@ Object* Scaleform_Render_HAL_MaskStackEntry_ctor(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1423306f0
 #pragma push_macro("SF_NOVTABLE")
-namespace ns_Scaleform_Render_MatrixState_ctor_Scaleform_Render_HAL {
+namespace ns_Scaleform_Render_MatrixState_ctor_HAL {
 #define SF_NOVTABLE __declspec(novtable)
 
 // Render::MatrixState vftable
@@ -721,12 +723,12 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_MatrixState_ctor_Scaleform_Render_HAL
+}   // namespace ns_Scaleform_Render_MatrixState_ctor_HAL
 #pragma pop_macro("SF_NOVTABLE")
 
 // @f4 0x142330a60
 #pragma push_macro("SF_NOVTABLE")
-namespace ns_Scaleform_Render_MatrixState_ctor_void {
+namespace ns_Scaleform_Render_MatrixState_ctor_Render_HAL {
 #define SF_NOVTABLE __declspec(novtable)
 
 // Render::MatrixState vftable
@@ -982,7 +984,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_MatrixState_ctor_void
+}   // namespace ns_Scaleform_Render_MatrixState_ctor_Render_HAL
 #pragma pop_macro("SF_NOVTABLE")
 
 // @f4 0x142330dc0
@@ -1004,20 +1006,20 @@ struct Object
 };
 
 extern char Scaleform_Render_PrimitiveFill_vftable[];
-void Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData(void*);
+void Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(void*);
 
 Object* Scaleform_Render_PrimitiveFill_ctor(Object* apThis, void*, unsigned __int64 auiArg2)
 {
 	apThis->u8 = 1;
 	apThis->p0 = Scaleform_Render_PrimitiveFill_vftable;
-	Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData(&apThis->k10);
+	Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(&apThis->k10);
 	apThis->u38 = auiArg2;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_PrimitiveFill_ctor
 
 // @f4 0x142330e00
-namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData {
+namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL {
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
@@ -1032,7 +1034,7 @@ struct ObservedLayout2 {
     uint64_t field20;
 };
 
-uint64_t Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData(uint64_t arg1, const ObservedLayout2* typed2)
+uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t arg1, const ObservedLayout2* typed2)
 {
     const uint32_t value101 = typed2->field0;
     *reinterpret_cast<uint32_t*>(arg1) = value101;
@@ -1069,7 +1071,7 @@ uint64_t Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillD
     *reinterpret_cast<uint64_t*>(arg1 + 0x18) = value1261;
     return arg1;
 }
-}   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData
+}   // namespace ns_Scaleform_Render_PrimitiveFillData_ctor_Render_HAL
 
 // @f4 0x142330ff0
 namespace ns_Scaleform_RefCountBaseStatImpl_Scaleform_RefCountImpl_65_operator_new {
@@ -1279,7 +1281,7 @@ void* Scaleform_RefCountBase_Scaleform_Render_HAL_65_scalar_deleting_dtor(void* 
 }   // namespace ns_Scaleform_RefCountBase_Scaleform_Render_HAL_65_scalar_deleting_dtor
 
 // @f4 0x142331350
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_HAL {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_StereoImplBase {
 class MemoryHeap
 {
 public:
@@ -1301,17 +1303,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_HAL(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_StereoImplBase(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_HAL
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_StereoImplBase
 
 // @f4 0x142331390
-namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Render_HAL {
+namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_PrimitiveFill {
 class MemoryHeap
 {
 public:
@@ -1333,17 +1335,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Render_HAL(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_PrimitiveFill(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Render_HAL
+}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_PrimitiveFill
 
 // @f4 0x1423313d0
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_HAL {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_71 {
 class MemoryHeap
 {
 public:
@@ -1365,14 +1367,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_HAL(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_71(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_HAL
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_71
 
 // @f4 0x142331410
 namespace ns_Scaleform_Render_HAL_scalar_deleting_dtor {
@@ -1408,7 +1410,7 @@ void* Scaleform_Render_HAL_scalar_deleting_dtor(void* apThis, unsigned int auiFl
 
 // @f4 0x142331450
 namespace ns_Scaleform_Render_HALBeginDisplayItem_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_RenderQueueItem_Interface_vftable;
 
@@ -1421,7 +1423,7 @@ UnkObject *Scaleform_Render_HALBeginDisplayItem_scalar_deleting_dtor(UnkObject *
 {
     object->vftable = &Scaleform_Render_RenderQueueItem_Interface_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_Render_HALBeginDisplayItem_scalar_deleting_dtor
@@ -1487,7 +1489,7 @@ void* Scaleform_Render_StereoImplBase_scalar_deleting_dtor(void* apThis, unsigne
 }   // namespace ns_Scaleform_Render_StereoImplBase_scalar_deleting_dtor
 
 // @f4 0x142331540
-namespace ns_Scaleform_ListAllocBase_Alloc_Scaleform_Render_BeginDisplayData {
+namespace ns_Scaleform_ListAllocBase_Alloc_BeginDisplayData {
 struct NiPoint3 { float x, y, z;
   NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Node
@@ -1498,16 +1500,16 @@ struct Node
 };
 struct Pool
 {
-    Node* Scaleform_ListAllocBase_allocate_Render_HAL() throw();
-    Node* Scaleform_ListAllocBase_Alloc_Scaleform_Render_BeginDisplayData(const Node* src);
+    Node* Scaleform_ListAllocBase_allocate_BeginDisplayData() throw();
+    Node* Scaleform_ListAllocBase_Alloc_BeginDisplayData(const Node* src);
 };
-Node* Pool::Scaleform_ListAllocBase_Alloc_Scaleform_Render_BeginDisplayData(const Node* src)
+Node* Pool::Scaleform_ListAllocBase_Alloc_BeginDisplayData(const Node* src)
 {
-    Node* node = Scaleform_ListAllocBase_allocate_Render_HAL();
+    Node* node = Scaleform_ListAllocBase_allocate_BeginDisplayData();
     *node = *src;
     return node;
 }
-}   // namespace ns_Scaleform_ListAllocBase_Alloc_Scaleform_Render_BeginDisplayData
+}   // namespace ns_Scaleform_ListAllocBase_Alloc_BeginDisplayData
 
 // @f4 0x1423316a0
 namespace ns_Scaleform_Render_RenderEvent_Begin {
@@ -1551,7 +1553,7 @@ void Scaleform_Render_RenderEvent_Begin_Owner::Scaleform_Render_RenderEvent_Begi
 }   // namespace ns_Scaleform_Render_RenderEvent_Begin
 
 // @f4 0x1423316c0
-namespace ns_Scaleform_Render_HAL_BeginDisplay_Scaleform_Render_Color_Scaleform_Render_Viewport {
+namespace ns_Scaleform_Render_HAL_BeginDisplay {
 // src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp, HAL::BeginDisplay (no checkState branch in the game)
 // src: PC_PDB_2019 0x1423316c0
 
@@ -1729,7 +1731,7 @@ void HAL::BeginDisplay(Color backgroundColor, const Viewport& vpin)
 }
 
 }}
-}   // namespace ns_Scaleform_Render_HAL_BeginDisplay_Scaleform_Render_Color_Scaleform_Render_Viewport
+}   // namespace ns_Scaleform_Render_HAL_BeginDisplay
 
 // @f4 0x142331810
 namespace ns_Scaleform_Render_HAL_BeginFrame {
@@ -1750,7 +1752,7 @@ struct RenderObject
     uint32_t flags;
 };
 
-void* Scaleform_String_ctor_char(ProfileScope* scope, const char* name);
+void* Scaleform_String_ctor_char_SF_String_2(ProfileScope* scope, const char* name);
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(void* target);
 
 bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
@@ -1765,7 +1767,7 @@ bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
     void** frameVtable = frame->vtable;
 
     ProfileScope scope;
-    void* marker = Scaleform_String_ctor_char(&scope, "Scaleform::Render::HAL::BeginFrame");
+    void* marker = Scaleform_String_ctor_char_SF_String_2(&scope, "Scaleform::Render::HAL::BeginFrame");
     ((void (*)(SubObject*, void*))frameVtable[0x10 / 8])(frame, marker);
 
     object->flags |= 2;
@@ -1987,24 +1989,24 @@ Scaleform_Render_Rect_int_Center_Point Scaleform_Render_Rect_int_Center_Rect::Sc
 }   // namespace ns_Scaleform_Render_Rect_int_Center
 
 // @f4 0x142331b70
-namespace ns_Scaleform_ArrayBase_Clear_Render_HAL {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_3(void*, void*, int);
+namespace ns_Scaleform_ArrayBase_Clear_MaskStackEntry {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(void*, void*, int);
 
-void Scaleform_ArrayBase_Clear_Render_HAL(void* apArg1)
+void Scaleform_ArrayBase_Clear_MaskStackEntry(void* apArg1)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_3(apArg1, apArg1, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(apArg1, apArg1, 0);
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Render_HAL
+}   // namespace ns_Scaleform_ArrayBase_Clear_MaskStackEntry
 
 // @f4 0x142331b80
-namespace ns_Scaleform_ArrayBase_Clear_Render_HAL_2 {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_HAL_2(void*, void*, int);
+namespace ns_Scaleform_ArrayBase_Clear_RenderTargetEntry {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(void*, void*, int);
 
-void Scaleform_ArrayBase_Clear_Render_HAL_2(void* apArg1)
+void Scaleform_ArrayBase_Clear_RenderTargetEntry(void* apArg1)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_HAL_2(apArg1, apArg1, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(apArg1, apArg1, 0);
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Render_HAL_2
+}   // namespace ns_Scaleform_ArrayBase_Clear_RenderTargetEntry
 
 // @f4 0x142331b90
 namespace ns_Scaleform_Render_HAL_Stats_Clear {
@@ -2017,25 +2019,25 @@ void InitializeFields10And8And0(uint8_t* fields) {
 }   // namespace ns_Scaleform_Render_HAL_Stats_Clear
 
 // @f4 0x142331ba0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_void {
+namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL {
 // Does nothing (an empty override or callback).
-void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_void()
+void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL()
 {
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_void
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL
 
 // @f4 0x142331bb0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_void_Scaleform_Render_UserDataState_Data {
+namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2 {
 // Reasoned: constructs a pointer in place (the storage may be NULL).
-void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_void_Scaleform_Render_UserDataState_Data(void** storage, void* const* value)
+void Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2(void** storage, void* const* value)
 {
     if (storage)
         *storage = *value;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_void_Scaleform_Render_UserDataState_Data
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_UserDataState_Data_Construct_Render_HAL_2
 
 // @f4 0x142331bc0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_void {
+namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct {
 // Two pointers, both null when constructed.
 struct PointerPair
 {
@@ -2046,14 +2048,14 @@ struct PointerPair
 };
 
 // Default-constructs a pointer pair in place at the given storage (placement new; nothing for null storage).
-void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_void(void* a_where)
+void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct(void* a_where)
 {
 	new (a_where) PointerPair();
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_void
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct
 
 // @f4 0x142331bd0
-namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_void_Scaleform_Render_HAL_FilterStackEntry {
+namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2 {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 
 struct Cls {
@@ -2061,7 +2063,7 @@ struct Cls {
     void* ptr08;
 };
 
-extern "C" void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_void_Scaleform_Render_HAL_FilterStackEntry(Cls* self, Cls* src)
+extern "C" void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2(Cls* self, Cls* src)
 {
     if (self == nullptr) {
         return;
@@ -2078,7 +2080,7 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_C
     }
     self->ptr08 = src->ptr08;
 }
-}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_void_Scaleform_Render_HAL_FilterStackEntry
+}   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Construct_2
 
 // @f4 0x142331c40
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_MaskStackEntry_Construct {
@@ -2645,7 +2647,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual uint64_t Invoke(uint32_t, uint32_t) = 0;
 };
-uint64_t Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData(uint64_t, uint64_t);
+uint64_t Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(uint64_t, uint64_t);
 
 extern unsigned char Scaleform_Render_PrimitiveFill_vftable[];
 
@@ -2656,7 +2658,7 @@ uint64_t Scaleform_Render_HAL_CreatePrimitiveFill(uint64_t arg1, uint64_t arg2)
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint32_t*>(callResult1 + 0x8) = 1;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_Render_PrimitiveFill_vftable);
-        Scaleform_Render_PrimitiveFillData_ctor_Scaleform_Render_PrimitiveFillData(callResult1 + 0x10, arg2);
+        Scaleform_Render_PrimitiveFillData_ctor_Render_HAL(callResult1 + 0x10, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x38) = 0;
         return callResult1;
     }
@@ -2703,7 +2705,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct(Obj
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Render_HAL_FilterStackEntry_Destruct
 
 // @f4 0x142332840
-namespace ns_Scaleform_Render_HAL_Draw_Scaleform_Render_RenderQueueItem_Interface_void {
+namespace ns_Scaleform_Render_HAL_Draw_Interface {
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -2755,10 +2757,10 @@ uint64_t Scaleform_Render_HAL_Draw(uint64_t arg1, uint64_t arg2, uint64_t arg3)
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arg1)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
-}   // namespace ns_Scaleform_Render_HAL_Draw_Scaleform_Render_RenderQueueItem_Interface_void
+}   // namespace ns_Scaleform_Render_HAL_Draw_Interface
 
 // @f4 0x142332870
-namespace ns_Scaleform_Render_HAL_Draw_Scaleform_Render_RenderQueueItem {
+namespace ns_Scaleform_Render_HAL_Draw {
 extern char Scaleform_Render_HALBeginDisplayItem_Instance;
 
 namespace Scaleform {
@@ -2857,7 +2859,7 @@ void HAL::Draw(RenderQueueItem const& item)
 
 }
 }
-}   // namespace ns_Scaleform_Render_HAL_Draw_Scaleform_Render_RenderQueueItem
+}   // namespace ns_Scaleform_Render_HAL_Draw
 
 // @f4 0x142332910
 namespace ns_Scaleform_Render_HAL_DrawBundleEntries {
@@ -3238,7 +3240,7 @@ void Scaleform_Render_RenderEvent_End()
 }   // namespace ns_Scaleform_Render_RenderEvent_End
 
 // @f4 0x142332c30
-namespace ns_Scaleform_Render_HAL_EndDisplay_void {
+namespace ns_Scaleform_Render_HAL_EndDisplay {
 extern "C" void* Scaleform_Render_HALEndDisplayItem_Instance;
 
 struct Cls {
@@ -3271,7 +3273,7 @@ extern "C" void Scaleform_Render_HAL_EndDisplay(Cls* self)
     Fn1 fn1 = reinterpret_cast<Fn1>(vt2[0x60 / 8]);
     fn1(self);
 }
-}   // namespace ns_Scaleform_Render_HAL_EndDisplay_void
+}   // namespace ns_Scaleform_Render_HAL_EndDisplay
 
 // @f4 0x142332f10
 namespace ns_Scaleform_Render_HAL_FinishFrame {
@@ -3507,59 +3509,59 @@ void* Scaleform_Render_HAL_GetProfiler(Self* self) {
 }   // namespace ns_Scaleform_Render_HAL_GetProfiler
 
 // @f4 0x142333080
-namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL {
+namespace ns_Scaleform_ArrayBase_GetSize_FilterStackEntry {
 struct Getter {
     void* f00;
     void* value08;
 };
 
-void* Scaleform_ArrayBase_GetSize_Render_HAL(Getter* self) {
+void* Scaleform_ArrayBase_GetSize_FilterStackEntry(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL
+}   // namespace ns_Scaleform_ArrayBase_GetSize_FilterStackEntry
 
 // @f4 0x142333090
-namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_2 {
+namespace ns_Scaleform_ArrayBase_GetSize_MaskStackEntry {
 // Node of the singly linked list this getter walks.
 struct LinkedNodeF {
     uint64_t unk00;  // 0x00
     void*    next;   // 0x08
 };
 
-void* Scaleform_ArrayBase_GetSize_Render_HAL_2(LinkedNodeF* node)
+void* Scaleform_ArrayBase_GetSize_MaskStackEntry(LinkedNodeF* node)
 {
     return node->next;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_2
+}   // namespace ns_Scaleform_ArrayBase_GetSize_MaskStackEntry
 
 // @f4 0x1423330a0
-namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_3 {
+namespace ns_Scaleform_ArrayBase_GetSize_Matrix3x4 {
 // Node of the singly linked list this getter walks.
 struct LinkedNodeG {
     uint64_t unk00;  // 0x00
     void*    next;   // 0x08
 };
 
-void* Scaleform_ArrayBase_GetSize_Render_HAL_3(LinkedNodeG* node)
+void* Scaleform_ArrayBase_GetSize_Matrix3x4(LinkedNodeG* node)
 {
     return node->next;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_3
+}   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix3x4
 
 // @f4 0x1423330b0
-namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_4 {
+namespace ns_Scaleform_ArrayBase_GetSize_Matrix4x4 {
 struct Getter {
     void* f00;
     void* value08;
 };
 
-void* Scaleform_ArrayBase_GetSize_Render_HAL_4(Getter* self) {
+void* Scaleform_ArrayBase_GetSize_Matrix4x4(Getter* self) {
     return self->value08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_4
+}   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix4x4
 
 // @f4 0x1423330c0
-namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_5 {
+namespace ns_Scaleform_ArrayBase_GetSize_MatrixPoolImpl {
 // src: reasoned from layout — trivial getter returning the 8-byte field at offset 8
 // (an object's link/owner pointer); neighbouring trivial getters share this shape.
 struct Link8 {
@@ -3570,7 +3572,7 @@ struct Link8 {
 void* getLink8(Link8* self) {
     return self->link;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_HAL_5
+}   // namespace ns_Scaleform_ArrayBase_GetSize_MatrixPoolImpl
 
 // @f4 0x1423330d0
 namespace ns_Scaleform_Render_HAL_GetStats {
@@ -3601,7 +3603,7 @@ extern "C" void Scaleform_Render_HAL_GetStats(Scaleform_Render_HAL_GetStats_Stru
 }   // namespace ns_Scaleform_Render_HAL_GetStats
 
 // @f4 0x142333400
-namespace ns_Scaleform_Render_MatrixState_GetUVP_Scaleform_Render_Rect_int {
+namespace ns_Scaleform_Render_MatrixState_GetUVP_Rect {
 struct Cls {
     void** vtable;
     uint8_t unk08[0x1c8];
@@ -3620,7 +3622,7 @@ struct Arg {
     uint32_t d;
 };
 
-extern "C" Cls* Scaleform_Render_MatrixState_GetUVP_Scaleform_Render_Rect_int(Cls* self, Arg* arg)
+extern "C" Cls* Scaleform_Render_MatrixState_GetUVP_Rect(Cls* self, Arg* arg)
 {
     uint32_t r9d = arg->a;
     if (r9d != self->field1d0
@@ -3643,10 +3645,10 @@ extern "C" Cls* Scaleform_Render_MatrixState_GetUVP_Scaleform_Render_Rect_int(Cl
     fn(self);
     return reinterpret_cast<Cls*>(reinterpret_cast<uint8_t*>(self) + 0x200);
 }
-}   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Scaleform_Render_Rect_int
+}   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Rect
 
 // @f4 0x142333480
-namespace ns_Scaleform_Render_MatrixState_GetUVP_void {
+namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL {
 class Object;
 
 struct Member200_Object
@@ -3672,31 +3674,31 @@ public:
 	Member200_Object k200;
 };
 
-void* Scaleform_Render_MatrixState_GetUVP_void(Object* apThis)
+void* Scaleform_Render_MatrixState_GetUVP_Render_HAL(Object* apThis)
 {
 	apThis->V9();
 	return &apThis->k200;
 }
-}   // namespace ns_Scaleform_Render_MatrixState_GetUVP_void
+}   // namespace ns_Scaleform_Render_MatrixState_GetUVP_Render_HAL
 
 // @f4 0x142333520
-namespace ns_Scaleform_ArrayBase_Pop_Render_HAL {
-uint64_t Scaleform_ArrayData_Resize_Render_HAL(uint64_t, uint64_t);
+namespace ns_Scaleform_ArrayBase_Pop_UserDataState {
+uint64_t Scaleform_ArrayData_Resize_UserDataState(uint64_t, uint64_t);
 
-uint64_t Scaleform_ArrayBase_Pop_Render_HAL(uint64_t arg1)
+uint64_t Scaleform_ArrayBase_Pop_UserDataState(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (value1 * 8) - 0x8);
-    Scaleform_ArrayData_Resize_Render_HAL(arg1, (value1 - 1));
+    Scaleform_ArrayData_Resize_UserDataState(arg1, (value1 - 1));
     return value3;
 }
-}   // namespace ns_Scaleform_ArrayBase_Pop_Render_HAL
+}   // namespace ns_Scaleform_ArrayBase_Pop_UserDataState
 
 // @f4 0x142333550
-namespace ns_Scaleform_ArrayBase_Pop_Render_HAL_2 {
+namespace ns_Scaleform_ArrayBase_Pop_HAL {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(void* self, void* a, uint64_t b);
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* a, uint64_t b);
 
 struct Entry {
     void* unk00;
@@ -3708,7 +3710,7 @@ struct EntryArray {
     uint64_t size;
 };
 
-extern "C" Entry* Scaleform_ArrayBase_Pop_Render_HAL_2(EntryArray* self, Entry* out)
+extern "C" Entry* Scaleform_ArrayBase_Pop_HAL(EntryArray* self, Entry* out)
 {
     Entry* slot = reinterpret_cast<Entry*>(
         reinterpret_cast<uint8_t*>(self->data) + (self->size << 4)) - 1;
@@ -3726,7 +3728,7 @@ extern "C" Entry* Scaleform_ArrayBase_Pop_Render_HAL_2(EntryArray* self, Entry* 
 
     uint64_t oldSize = self->size;
     uint64_t newSize = oldSize - 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(self, self, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, newSize);
 
     if (newSize > oldSize) {
         uint8_t* p = reinterpret_cast<uint8_t*>(self->data) + (oldSize << 4);
@@ -3745,22 +3747,22 @@ extern "C" Entry* Scaleform_ArrayBase_Pop_Render_HAL_2(EntryArray* self, Entry* 
 
     return out;
 }
-}   // namespace ns_Scaleform_ArrayBase_Pop_Render_HAL_2
+}   // namespace ns_Scaleform_ArrayBase_Pop_HAL
 
 // @f4 0x142333610
-namespace ns_Scaleform_ArrayBase_PopBack_Render_HAL {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(void* a, void* b, uint64_t count);
+namespace ns_Scaleform_ArrayBase_PopBack_FilterStackEntry {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* a, void* b, uint64_t count);
 
 struct Cls {
     uint64_t* data;
     uint64_t size;
 };
 
-extern "C" void Scaleform_ArrayBase_PopBack_Render_HAL(Cls* self, uint64_t index)
+extern "C" void Scaleform_ArrayBase_PopBack_FilterStackEntry(Cls* self, uint64_t index)
 {
     uint64_t oldSize = self->size;
     uint64_t count = oldSize - index;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(self, self, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, count);
     if (count > oldSize) {
         uint64_t* p = self->data + oldSize * 2;
         count -= oldSize;
@@ -3775,7 +3777,7 @@ extern "C" void Scaleform_ArrayBase_PopBack_Render_HAL(Cls* self, uint64_t index
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_PopBack_Render_HAL
+}   // namespace ns_Scaleform_ArrayBase_PopBack_FilterStackEntry
 
 // @f4 0x142333af0
 namespace ns_Scaleform_Render_HAL_PopProj3D {
@@ -3896,7 +3898,7 @@ namespace ns_Scaleform_Render_HAL_PopUserData {
 // The list at 0x2d8 (count at +0x08).
 struct Scaleform_Render_HAL_PopUserData_List
 {
-    void Scaleform_ArrayData_Resize_Render_HAL(uint64_t index); // removes an entry
+    void Scaleform_ArrayData_Resize_UserDataState(uint64_t index); // removes an entry
     uint64_t unk00;
     uint64_t count; // 0x08
 };
@@ -3913,7 +3915,7 @@ struct Scaleform_Render_HAL_PopUserData_Owner
 void Scaleform_Render_HAL_PopUserData_Owner::Scaleform_Render_HAL_PopUserData()
 {
     Scaleform_Render_HAL_PopUserData_List& l = list;
-    l.Scaleform_ArrayData_Resize_Render_HAL(l.count - 1);
+    l.Scaleform_ArrayData_Resize_UserDataState(l.count - 1);
 }
 }   // namespace ns_Scaleform_Render_HAL_PopUserData
 
@@ -4207,8 +4209,8 @@ void HAL::PrepareCacheable(CacheablePrimitive* prim, bool unprepare)
 }   // namespace ns_Scaleform_Render_HAL_PrepareCacheable
 
 // @f4 0x142333ea0
-namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Render_HAL_FilterStackEntry {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(void* self, void* array, uint64_t count);
+namespace ns_Scaleform_ArrayBase_PushBack_FilterStackEntry {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* array, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* pointer);
 
 // A reference counted object whose AddRef is the second virtual function.
@@ -4236,7 +4238,7 @@ struct Container {
 // src: reasoned name
 void AppendItem(Container* self, const Item* source)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(self, self, self->count + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, self->count + 1);
     Item* slot = &self->data[self->count - 1];
     if (slot != NULL) {
         if (source->first)
@@ -4247,11 +4249,11 @@ void AppendItem(Container* self, const Item* source)
         slot->second = source->second;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Render_HAL_FilterStackEntry
+}   // namespace ns_Scaleform_ArrayBase_PushBack_FilterStackEntry
 
 // @f4 0x142333f30
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_UserDataState_Data {
-void Scaleform_ArrayDataBase_Reserve_Render_HAL(void* obj, void* array, uint64_t newCapacity);
+namespace ns_Scaleform_ArrayData_PushBack_UserDataState {
+void Scaleform_ArrayDataBase_Reserve_UserDataState(void* obj, void* array, uint64_t newCapacity);
 
 struct GrowableArray {
     void** data;        // +0x00
@@ -4263,15 +4265,15 @@ static inline void Resize(GrowableArray* array, uint64_t newCount)
 {
     if (newCount < array->count) {
         if (newCount < (array->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Render_HAL(array, array, newCount);
+            Scaleform_ArrayDataBase_Reserve_UserDataState(array, array, newCount);
         }
     } else if (newCount > array->capacity) {
-        Scaleform_ArrayDataBase_Reserve_Render_HAL(array, array, newCount + (newCount >> 2));
+        Scaleform_ArrayDataBase_Reserve_UserDataState(array, array, newCount + (newCount >> 2));
     }
     array->count = newCount;
 }
 
-void Scaleform_ArrayData_PushBack_Scaleform_Render_UserDataState_Data(GrowableArray* array, void** value)
+void Scaleform_ArrayData_PushBack_UserDataState(GrowableArray* array, void** value)
 {
     Resize(array, array->count + 1);
     void** slot = &array->data[array->count - 1];
@@ -4279,11 +4281,11 @@ void Scaleform_ArrayData_PushBack_Scaleform_Render_UserDataState_Data(GrowableAr
         *slot = *value;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_UserDataState_Data
+}   // namespace ns_Scaleform_ArrayData_PushBack_UserDataState
 
 // @f4 0x142333fb0
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_HAL_FilterStackEntry {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(void* self, void* a, uint64_t b);
+namespace ns_Scaleform_ArrayData_PushBack_FilterStackEntry {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 
 struct Cls {
@@ -4296,10 +4298,10 @@ struct Elem {
     void* ptr08;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_Scaleform_Render_HAL_FilterStackEntry(Cls* self, Elem* src)
+extern "C" void Scaleform_ArrayData_PushBack_FilterStackEntry(Cls* self, Elem* src)
 {
     uint64_t r8 = self->unk08 + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(self, self, r8);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, r8);
     uint64_t count = self->unk08;
     uint8_t* base = static_cast<uint8_t*>(reinterpret_cast<void*>(self->unk00));
     Elem* dst = reinterpret_cast<Elem*>(base - 0x10 + (count << 4));
@@ -4317,10 +4319,10 @@ extern "C" void Scaleform_ArrayData_PushBack_Scaleform_Render_HAL_FilterStackEnt
         dst->ptr08 = src->ptr08;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_HAL_FilterStackEntry
+}   // namespace ns_Scaleform_ArrayData_PushBack_FilterStackEntry
 
 // @f4 0x142334020
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix3x4_float {
+namespace ns_Scaleform_ArrayData_PushBack_Matrix3x4 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -4477,10 +4479,10 @@ void ArrayData<Scaleform::Render::Matrix3x4<float>, AllocatorLH<Scaleform::Rende
     AllocatorType::Construct(this->Data + this->Size - 1, val);
 }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix3x4_float
+}   // namespace ns_Scaleform_ArrayData_PushBack_Matrix3x4
 
 // @f4 0x1423340e0
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix4x4_float {
+namespace ns_Scaleform_ArrayData_PushBack_Matrix4x4 {
 // src: reasoned name unknown; kept as the placeholder.
 
 namespace Scaleform {
@@ -4548,22 +4550,22 @@ typedef ArrayDataBase<Matrix, AllocatorLH<Matrix, 2>, ArrayConstPolicy<0, 8, tru
 // A Scaleform array of 4x4 matrices.
 class MatrixArray : public MatrixArrayBase {
 public:
-    void Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix4x4_float(const Matrix& val);
+    void Scaleform_ArrayData_PushBack_Matrix4x4(const Matrix& val);
 };
 
 // Appends a copy of the matrix, growing the storage by a quarter when it is full.
-void MatrixArray::Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix4x4_float(const Matrix& val)
+void MatrixArray::Scaleform_ArrayData_PushBack_Matrix4x4(const Matrix& val)
 {
     ResizeNoConstruct(this, Size + 1);
     ::new (Data + Size - 1) Matrix(val);
 }
 
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix4x4_float
+}   // namespace ns_Scaleform_ArrayData_PushBack_Matrix4x4
 
 // @f4 0x1423348a0
 namespace ns_Scaleform_Render_HAL_PushProj3D {
-uint64_t Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix4x4_float(uint64_t, uint64_t, uint64_t);
+uint64_t Scaleform_ArrayData_PushBack_Matrix4x4(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t arg1, uint64_t arg2)
 {
@@ -4602,7 +4604,7 @@ uint64_t Scaleform_Render_HAL_PushProj3D(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint32_t*>(value2 + 0x9c) = value32;
     const uint64_t value34 = *reinterpret_cast<const uint64_t*>((arg1 + 0x208) - 0x1e0);
     *reinterpret_cast<uint8_t*>(value34 + 0x280) = 1;
-    return Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix4x4_float((arg1 + 0x208), arg2, value2);
+    return Scaleform_ArrayData_PushBack_Matrix4x4((arg1 + 0x208), arg2, value2);
 }
 }   // namespace ns_Scaleform_Render_HAL_PushProj3D
 
@@ -4614,7 +4616,7 @@ struct PtrBuffer
     uint64_t size;              // 0x08
     uint64_t capacity;          // 0x10
 
-    void Scaleform_ArrayDataBase_Reserve_Render_HAL(void* arg, uint64_t newCapacity);
+    void Scaleform_ArrayDataBase_Reserve_UserDataState(void* arg, uint64_t newCapacity);
     void Resize(uint64_t newSize);
 };
 
@@ -4624,13 +4626,13 @@ void PtrBuffer::Resize(uint64_t newSize)
     {
         if (newSize >= (capacity >> 1))
             return;
-        Scaleform_ArrayDataBase_Reserve_Render_HAL(this, newSize);
+        Scaleform_ArrayDataBase_Reserve_UserDataState(this, newSize);
     }
     else
     {
         if (newSize <= capacity)
             return;
-        Scaleform_ArrayDataBase_Reserve_Render_HAL(this, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_UserDataState(this, newSize + (newSize >> 2));
     }
 }
 
@@ -4675,7 +4677,7 @@ struct Owner
     void* unk1f0;
 };
 
-void Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix3x4_float(void* arg);
+void Scaleform_ArrayData_PushBack_Matrix3x4(void* arg);
 
 void Scaleform_Render_HAL_PushView3D(Owner* owner, SourceData* source)
 {
@@ -4696,12 +4698,12 @@ void Scaleform_Render_HAL_PushView3D(Owner* owner, SourceData* source)
     void* other = *(void**)((char*)owner + 0x28);
     ((TargetData*)other)->flag280 = 1;
 
-    Scaleform_ArrayData_PushBack_Scaleform_Render_Matrix3x4_float(&owner->unk1f0);
+    Scaleform_ArrayData_PushBack_Matrix3x4(&owner->unk1f0);
 }
 }   // namespace ns_Scaleform_Render_HAL_PushView3D
 
 // @f4 0x142334a50
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL {
+namespace ns_Scaleform_ArrayDataBase_Reserve_UserDataState {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -4813,10 +4815,10 @@ void ArrayDataBase<const Scaleform::Render::UserDataState::Data*, AllocatorLH<co
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_UserDataState
 
 // @f4 0x142334b00
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_2 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_FilterStackEntry {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -4942,10 +4944,10 @@ void ArrayDataBase<Scaleform::Render::HAL::FilterStackEntry, AllocatorLH<Scalefo
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_2
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_FilterStackEntry
 
 // @f4 0x142334bb0
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_3 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_MaskStackEntry {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -5044,10 +5046,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_3
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_MaskStackEntry
 
 // @f4 0x142334c60
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_4 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix3x4 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -5165,10 +5167,10 @@ void ArrayDataBase<Scaleform::Render::Matrix3x4<float>, AllocatorLH<Scaleform::R
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_4
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix3x4
 
 // @f4 0x142334d10
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_5 {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix4x4 {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -5286,54 +5288,54 @@ void ArrayDataBase<Scaleform::Render::Matrix4x4<float>, AllocatorLH<Scaleform::R
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_HAL_5
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Matrix4x4
 
 // @f4 0x142334dd0
-namespace ns_Scaleform_ArrayData_Resize_Render_HAL {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_HAL(void* self, void* param_rdx, uint64_t param_r8);
+namespace ns_Scaleform_ArrayData_Resize_UserDataState {
+extern "C" void Scaleform_ArrayDataBase_Reserve_UserDataState(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_Render_HAL_Struct
+struct Scaleform_ArrayData_Resize_UserDataState_Struct
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Render_HAL(Scaleform_ArrayData_Resize_Render_HAL_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_UserDataState(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
 {
     if (newSize < self->unk08)
     {
         if (newSize < (self->unk10 >> 1))
         {
-            Scaleform_ArrayDataBase_Reserve_Render_HAL(self, self, newSize);
+            Scaleform_ArrayDataBase_Reserve_UserDataState(self, self, newSize);
             self->unk08 = newSize;
             return;
         }
     }
     else if (newSize > self->unk10)
     {
-        Scaleform_ArrayDataBase_Reserve_Render_HAL(self, self, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_UserDataState(self, self, newSize + (newSize >> 2));
         self->unk08 = newSize;
         return;
     }
     self->unk08 = newSize;
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_HAL
+}   // namespace ns_Scaleform_ArrayData_Resize_UserDataState
 
 // @f4 0x142334e50
-namespace ns_Scaleform_ArrayData_Resize_Render_HAL_2 {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(void* self, void* param_rdx, void* param_r8);
+namespace ns_Scaleform_ArrayData_Resize_FilterStackEntry {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(void* self, void* param_rdx, void* param_r8);
 
-struct Scaleform_ArrayData_Resize_GFx_PlayerImpl_Struct
+struct Scaleform_ArrayData_Resize_FontDesc_Struct
 {
     uint64_t unk00;
     uint64_t unk08;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Render_HAL_2(Scaleform_ArrayData_Resize_GFx_PlayerImpl_Struct* self, uint64_t count)
+extern "C" void Scaleform_ArrayData_Resize_FilterStackEntry(Scaleform_ArrayData_Resize_FontDesc_Struct* self, uint64_t count)
 {
     uint64_t oldSize = self->unk08;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_2(self, self, (void*)count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry(self, self, (void*)count);
     if (count > oldSize)
     {
         uint64_t* p = (uint64_t*)((uint8_t*)self->unk00 + (oldSize << 4));
@@ -5352,10 +5354,10 @@ extern "C" void Scaleform_ArrayData_Resize_Render_HAL_2(Scaleform_ArrayData_Resi
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_HAL_2
+}   // namespace ns_Scaleform_ArrayData_Resize_FilterStackEntry
 
 // @f4 0x142334ec0
-namespace ns_Scaleform_ArrayData_Resize_Render_HAL_3 {
+namespace ns_Scaleform_ArrayData_Resize_MaskStackEntry {
 // Scaleform array storage (SF_Array.h): resizing an array; new elements are default-constructed.
 
 namespace Scaleform {
@@ -5684,10 +5686,10 @@ public:
 template void ArrayData<Render::HAL::MaskStackEntry, AllocatorLH<Render::HAL::MaskStackEntry, 2>, ArrayConstPolicy<0, 8, 1> >::Resize(UPInt newSize);
 
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_HAL_3
+}   // namespace ns_Scaleform_ArrayData_Resize_MaskStackEntry
 
 // @f4 0x142334f30
-namespace ns_Scaleform_ArrayData_Resize_Render_HAL_4 {
+namespace ns_Scaleform_ArrayData_Resize_Matrix3x4 {
 namespace Scaleform
 {
     namespace Render
@@ -5729,7 +5731,7 @@ typedef Scaleform::ArrayData<Matrix3x4_f, AllocatorLH_Matrix3x4_2, ArrayConstPol
 
 extern "C" void* memset(void* dest, int value, size_t count);
 
-void Scaleform_ArrayDataBase_Reserve_Render_HAL_4(ArrayData_Matrix3x4* obj, const void* heap, unsigned __int64 capacity);
+void Scaleform_ArrayDataBase_Reserve_Matrix3x4(ArrayData_Matrix3x4* obj, const void* heap, unsigned __int64 capacity);
 
 // src: PC_PDB_2019 0x142334f30
 void ArrayData_Matrix3x4::Resize(unsigned __int64 newSize)
@@ -5739,12 +5741,12 @@ void ArrayData_Matrix3x4::Resize(unsigned __int64 newSize)
     {
         unsigned __int64 halfCapacity = m_capacity >> 1;
         if (newSize < halfCapacity)
-            Scaleform_ArrayDataBase_Reserve_Render_HAL_4(this, this, newSize);
+            Scaleform_ArrayDataBase_Reserve_Matrix3x4(this, this, newSize);
     }
     else
     {
         if (newSize > m_capacity)
-            Scaleform_ArrayDataBase_Reserve_Render_HAL_4(this, this, newSize + (newSize >> 2));
+            Scaleform_ArrayDataBase_Reserve_Matrix3x4(this, this, newSize + (newSize >> 2));
     }
     m_size = newSize;
     if (newSize > oldSize)
@@ -5768,10 +5770,10 @@ void ArrayData_Matrix3x4::Resize(unsigned __int64 newSize)
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_HAL_4
+}   // namespace ns_Scaleform_ArrayData_Resize_Matrix3x4
 
 // @f4 0x142334fe0
-namespace ns_Scaleform_ArrayData_Resize_Render_HAL_5 {
+namespace ns_Scaleform_ArrayData_Resize_Matrix4x4 {
 // A 4x4 float matrix that starts out as the identity.
 struct Matrix44
 {
@@ -5795,21 +5797,21 @@ struct Matrix44Array
     size_t capacity;
 };
 
-void Scaleform_ArrayDataBase_Reserve_Render_HAL_5(Matrix44Array* allocator, Matrix44Array* array, size_t newCapacity);
+void Scaleform_ArrayDataBase_Reserve_Matrix4x4(Matrix44Array* allocator, Matrix44Array* array, size_t newCapacity);
 
 // Sets the element count, shrinking the storage when it drops below half and growing it by a quarter more than
 // needed; new elements start as identity matrices.
-void Scaleform_ArrayData_Resize_Render_HAL_3(Matrix44Array* array, size_t newSize)
+void Scaleform_ArrayData_Resize_Matrix4x4(Matrix44Array* array, size_t newSize)
 {
     size_t oldSize = array->size;
     if (newSize < oldSize)
     {
         if (newSize < array->capacity >> 1)
-            Scaleform_ArrayDataBase_Reserve_Render_HAL_5(array, array, newSize);
+            Scaleform_ArrayDataBase_Reserve_Matrix4x4(array, array, newSize);
     }
     else if (newSize > array->capacity)
     {
-        Scaleform_ArrayDataBase_Reserve_Render_HAL_5(array, array, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Matrix4x4(array, array, newSize + (newSize >> 2));
     }
     array->size = newSize;
     if (newSize > oldSize)
@@ -5822,7 +5824,1338 @@ void Scaleform_ArrayData_Resize_Render_HAL_3(Matrix44Array* array, size_t newSiz
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_HAL_5
+}   // namespace ns_Scaleform_ArrayData_Resize_Matrix4x4
+
+// @f4 0x142335090
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState {
+extern "C" void Scaleform_ArrayDataBase_Reserve_UserDataState(void* self, void* alloc, size_t cap);
+struct GArr {
+    void* data;
+    size_t size;
+    size_t cap;
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* alloc, size_t newSize);
+};
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState(void* alloc, size_t newSize) {
+    if (newSize < size) {
+        if (newSize >= (cap >> 1)) {
+            size = newSize;
+            return;
+        }
+        Scaleform_ArrayDataBase_Reserve_UserDataState(this, alloc, newSize);
+    } else {
+        if (newSize <= cap) {
+            size = newSize;
+            return;
+        }
+        Scaleform_ArrayDataBase_Reserve_UserDataState(this, alloc, newSize + (newSize >> 2));
+    }
+    size = newSize;
+}
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_UserDataState
+
+// @f4 0x1423350f0
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry {
+struct Releasable {
+    virtual void Vfunc0();
+    virtual void Vfunc1();
+    virtual void Release();
+};
+
+struct Entry {
+    void* buffer;
+    Releasable* object;
+};
+
+struct EntryArray {
+    Entry* data;
+    uint64_t size;
+    uint64_t capacity;
+
+    void Resize(void* allocator, uint64_t newSize);
+};
+
+void Scaleform_RefCountImpl_Release(void* buffer);
+void Scaleform_ArrayDataBase_Reserve_FilterStackEntry(EntryArray* array, void* allocator, uint64_t newCapacity);
+
+void EntryArray::Resize(void* allocator, uint64_t newSize)
+{
+    uint64_t oldSize = size;
+    if (newSize < oldSize) {
+        uint64_t count = oldSize - newSize;
+        Entry* entry = data + (count + newSize) - 1;
+        for (; count != 0; count--, entry--) {
+            if (entry->object != 0)
+                entry->object->Release();
+            if (entry->buffer != 0)
+                Scaleform_RefCountImpl_Release(entry->buffer);
+        }
+        if (newSize < capacity / 2)
+            Scaleform_ArrayDataBase_Reserve_FilterStackEntry(this, allocator, newSize);
+        size = newSize;
+    } else if (newSize > capacity) {
+        Scaleform_ArrayDataBase_Reserve_FilterStackEntry(this, allocator, newSize + (newSize >> 2));
+        size = newSize;
+    } else {
+        size = newSize;
+    }
+}
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_FilterStackEntry
+
+// @f4 0x1423351c0
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry {
+class RefCounted;
+void Scaleform_RefCountImpl_Release(RefCounted* object);
+
+// A 32-byte array element whose first member is a counted reference.
+struct CountedEntry {
+    RefCounted* object;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+
+    ~CountedEntry() {
+        if (object) {
+            Scaleform_RefCountImpl_Release(object);
+        }
+    }
+};
+
+struct CountedEntryArray {
+    CountedEntry* data;
+    size_t size;
+    size_t capacity;
+};
+
+void Scaleform_ArrayDataBase_Reserve_MaskStackEntry(CountedEntryArray* array, const void* heap, size_t capacity);
+
+// Destroys count entries starting at first, last one first.
+inline void DestructArray(CountedEntry* first, size_t count) {
+    first += count - 1;
+    for (size_t i = 0; i < count; ++i, --first) {
+        first->~CountedEntry();
+    }
+}
+
+// Resizes the array without constructing new entries: shrinking destroys the tail (and gives memory back
+// when less than half is used), growing past the capacity reserves a quarter extra.
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(CountedEntryArray* array, const void* heap, size_t newSize) {
+    size_t oldSize = array->size;
+    if (newSize < oldSize) {
+        DestructArray(array->data + newSize, oldSize - newSize);
+        if (newSize < (array->capacity >> 1)) {
+            Scaleform_ArrayDataBase_Reserve_MaskStackEntry(array, heap, newSize);
+        }
+    } else if (newSize > array->capacity) {
+        Scaleform_ArrayDataBase_Reserve_MaskStackEntry(array, heap, newSize + (newSize >> 2));
+    }
+    array->size = newSize;
+}
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry
+
+// @f4 0x142335280
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix3x4 {
+// Array header layout.  src: PDB 1.10.155
+struct ArrayConstPolicy
+{
+    unsigned __int64 Capacity;
+};
+
+struct ScaleformArrayDataBase
+{
+    void* Data;
+    unsigned __int64 Size;
+    ArrayConstPolicy Policy;
+};
+
+// src: PDB 1.10.155
+// Scaleform::ArrayDataBase<Scaleform::Render::Matrix3x4<float>,
+//   Scaleform::AllocatorLH<Scaleform::Render::Matrix3x4<float>,2>,
+//   Scaleform::ArrayConstPolicy<0,8,1> >::ResizeNoConstruct
+void Scaleform_ArrayDataBase_Reserve_Matrix3x4(ScaleformArrayDataBase* array, void* pheapAddr, unsigned __int64 newSize);
+
+// Resizes the array without constructing the new elements. When the backing
+// block must change, grow the request by a quarter before reserving it.
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix3x4(ScaleformArrayDataBase* array, void* pheapAddr, unsigned __int64 newSize)
+{
+    unsigned __int64 oldSize = newSize;
+    if (newSize < array->Size)
+    {
+        if (oldSize < array->Policy.Capacity >> 1)
+        {
+            ScaleformArrayDataBase* self = array;
+            Scaleform_ArrayDataBase_Reserve_Matrix3x4(array, pheapAddr, newSize);
+            self->Size = oldSize;
+            return;
+        }
+        array->Size = oldSize;
+        return;
+    }
+    if (oldSize <= array->Policy.Capacity)
+    {
+        array->Size = oldSize;
+        return;
+    }
+    newSize += newSize >> 2;
+    ScaleformArrayDataBase* self = array;
+    Scaleform_ArrayDataBase_Reserve_Matrix3x4(array, pheapAddr, newSize);
+    self->Size = oldSize;
+}
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix3x4
+
+// @f4 0x1423352e0
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4 {
+struct BufferAllocator;
+
+struct ResizableBuffer {
+    void* data;
+    size_t size;
+    size_t capacity;
+
+    void Scaleform_ArrayDataBase_Reserve_Matrix4x4(BufferAllocator* allocator, size_t newCapacity);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* allocator, size_t newSize);
+};
+
+void ResizableBuffer::Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4(BufferAllocator* allocator, size_t newSize) {
+    if (newSize < size) {
+        if (newSize < capacity / 2)
+            Scaleform_ArrayDataBase_Reserve_Matrix4x4(allocator, newSize);
+    } else if (newSize > capacity) {
+        Scaleform_ArrayDataBase_Reserve_Matrix4x4(allocator, newSize + newSize / 4);
+    }
+    size = newSize;
+}
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Matrix4x4
+
+// @f4 0x142335340
+namespace ns_Scaleform_Render_Matrix4x4_float_Scaling {
+extern "C" void* memset_2(void* dest, int value, size_t count);
+
+struct Cls {
+    float f00;
+    uint8_t unk04[0x10];
+    float f14;
+    uint8_t unk18[0x10];
+    float f28;
+    uint8_t unk2c[0x10];
+    float f3c;
+};
+
+extern "C" Cls* Scaleform_Render_Matrix4x4_float_Scaling(Cls* self, float a, float b, float c)
+{
+    memset_2(self, 0, 0x40);
+    self->f00 = a;
+    self->f14 = b;
+    self->f28 = c;
+    self->f3c = 1.0f;
+    return self;
+}
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_Scaling
+
+// @f4 0x1423353c0
+namespace ns_Scaleform_Render_MatrixState_SetOrientation {
+// src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+//      this one function needs)
+// src: PC_PDB_2019 0x1423353c0
+
+namespace Scaleform {
+enum StatBasicValues
+{
+    StatGroup_Default              = 0,
+    StatGroup_Core                 = 16,
+    Stat_Mem                       = StatGroup_Default + 1,
+    Stat_Default_Mem               = Stat_Mem + 1,
+    StatHeap_Start                 =  StatGroup_Core,
+    Stat_MaxId         = 64 << 6,
+    Stat_EntryCount    = 512,
+    HeapId_Default     = 1
+};
+enum StatGroup
+{
+    StatGroup_Renderer             = 1 << 6,
+    StatGroup_RenderGen            = 2 << 6,
+    StatGroup_GFxFontCache         = 3 << 6,
+    StatGroup_GFxMovieData         = 4 << 6,
+    StatGroup_GFxMovieView         = 5 << 6,
+    StatGroup_GFxRenderCache       = 6 << 6,
+    StatGroup_GFxPlayer            = 7 << 6,
+    StatGroup_GFxIME               = 8 << 6,
+    StatGroup_GFxAmp               = 9 << 6,
+    Stat_Image_Mem = Stat_Default_Mem + 1,
+    Stat_String_Mem,
+    Stat_Debug_Mem,
+        Stat_DebugHUD_Mem,
+        Stat_DebugTracker_Mem,
+        Stat_StatBag_Mem,
+};
+class MemoryHeap;
+}
+namespace Scaleform {
+template<class T>
+struct ListNode
+{
+};
+}
+namespace Scaleform {
+struct MemAddressStub { };
+typedef MemAddressStub* MemAddressPtr;
+}
+namespace Scaleform {
+class RefCountImplCore
+{
+};
+class RefCountNTSImplCore
+{
+};
+class RefCountImpl : public RefCountImplCore
+{
+};
+class RefCountVImpl : public RefCountImplCore
+{
+};
+class RefCountNTSImpl : public RefCountNTSImplCore
+{
+};
+template<class Base, int StatType>
+class RefCountBaseStatImpl : public Base
+{
+};
+template<class C, int Stat>
+class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat>
+{
+};
+}
+namespace Scaleform { namespace Alg {
+template <typename T> inline const T Min(const T a, const T b)
+    { return (a < b) ? a : b; }
+}}
+namespace Scaleform { namespace Render {
+template <class T>
+class Point
+{
+public:
+    T   x;
+    T   y;
+    inline Point()                     { }
+    inline Point(T x2, T y2)           { SetPoint(x2,y2); }
+    inline void SetPoint(T x2, T y2)           { x=x2; y=y2; }
+};
+template <class T>
+class RectData
+{
+public:
+    T x1, y1, x2, y2;
+};
+template <class T>
+class Rect : public RectData<T>
+{
+};
+typedef Point<float> PointF;
+}}
+namespace Scaleform { namespace Render {
+template <typename T>
+class Matrix2x4Data
+{
+};
+template <typename T>
+class Matrix2x4 : public Matrix2x4Data<T>
+{
+ public:
+    inline Matrix2x4(const Matrix2x4 &m);
+    inline void        SetMatrix(const Matrix2x4 &m);
+    inline void        SetMatrix(T v0_Sx, T v1_ShX, T v2_Tx, T v3_Shy, T v4_Sy, T v5_Ty);
+     void     SetIdentity();
+     Matrix2x4&  Prepend       (const Matrix2x4& m);
+     void		Transform(Point<T>* result, const Point<T>& p) const;
+    inline Point<T>		Transform(const Point<T>& p) const;
+    inline const Matrix2x4&            operator =  (const Matrix2x4 &m)
+	{
+		SetMatrix(m);
+		return *this;
+	}
+    inline friend const Matrix2x4      operator * (const Matrix2x4 &m1, const Matrix2x4 &m2)
+	{
+		return Matrix2x4<T>(m1).Prepend(m2);
+	}
+};
+template<typename T>
+inline Matrix2x4<T>::Matrix2x4(const Matrix2x4<T> &m)
+{
+    SetMatrix(m);
+}
+template<typename T>
+inline void    Matrix2x4<T>::SetMatrix(const Matrix2x4<T> &m)
+{
+    M[0][0] = m.M[0][0];
+    M[0][1] = m.M[0][1];
+    M[0][2] = m.M[0][2];
+    M[0][3] = m.M[0][3];
+    M[1][0] = m.M[1][0];
+    M[1][1] = m.M[1][1];
+    M[1][2] = m.M[1][2];
+    M[1][3] = m.M[1][3];
+}
+template<typename T>
+inline void    Matrix2x4<T>::SetMatrix(T v0_Sx, T v1_ShX, T v2_Tx, T v3_Shy, T v4_Sy, T v5_Ty)
+{
+    M[0][0] = v0_Sx;
+    M[0][1] = v1_ShX;
+    M[0][2] = 0;
+    M[0][3] = v2_Tx;
+    M[1][0] = v3_Shy;
+    M[1][1] = v4_Sy;
+    M[1][2] = 0;
+    M[1][3] = v5_Ty;
+}
+template<typename T>
+inline Point<T> Matrix2x4<T>::Transform(const Point<T>& p) const
+{
+    Point<T> pt;
+    Transform(&pt, p);
+    return pt;
+}
+template<typename T>
+void    Matrix2x4<T>::SetIdentity()
+{
+    M[0][0] = 1.0f;
+    M[0][1] = 0.0f;
+    M[0][2] = 0.0f;
+    M[0][3] = 0.0f;
+    M[1][0] = 0.0f;
+    M[1][1] = 1.0f;
+    M[1][2] = 0.0f;
+    M[1][3] = 0.0f;
+}
+template<typename T>
+Matrix2x4<T>&  Matrix2x4<T>::Prepend(const Matrix2x4<T>& m)
+{
+    Matrix2x4<T> t = *this;
+    M[0][0] = t.M[0][0] * m.M[0][0] + t.M[0][1] * m.M[1][0];
+    M[1][0] = t.M[1][0] * m.M[0][0] + t.M[1][1] * m.M[1][0];
+    M[0][1] = t.M[0][0] * m.M[0][1] + t.M[0][1] * m.M[1][1];
+    M[1][1] = t.M[1][0] * m.M[0][1] + t.M[1][1] * m.M[1][1];
+    M[0][2] = M[1][2] = 0;
+    M[0][3] = t.M[0][0] * m.M[0][3] + t.M[0][1] * m.M[1][3] + t.M[0][3];
+    M[1][3] = t.M[1][0] * m.M[0][3] + t.M[1][1] * m.M[1][3] + t.M[1][3];
+    return *this;
+}
+template<typename T>
+void    Matrix2x4<T>::Transform(Point<T>* result, const Point<T>& p) const
+{
+    result->x = M[0][0] * p.x + M[0][1] * p.y + M[0][3];
+    result->y = M[1][0] * p.x + M[1][1] * p.y + M[1][3];
+}
+typedef Matrix2x4<float> Matrix2F;
+template<>
+class Matrix2x4Data<float>
+{
+public:
+    static const unsigned Rows = 2;
+    __declspec(align(16)) float M[Rows][4];
+};
+}}
+namespace Scaleform {
+enum GStatRenderer
+{
+    StatRender_Default = StatGroup_Renderer,
+    StatRender_Mem,
+        StatRender_MeshStaging_Mem,
+        StatRender_RenderPipeline_Mem,
+        StatRender_MeshCacheMgmt_Mem,
+        StatRender_Context_Mem,
+        StatRender_NodeData_Mem,
+        StatRender_TreeCache_Mem,
+        StatRender_TextureManager_Mem,
+        StatRender_MatrixPool_Mem,
+        StatRender_Text_Mem,
+        StatRender_Font_Mem
+};
+}
+namespace Scaleform { namespace Render {
+    template <typename T>
+    class Matrix3x4Data
+    {
+    public:
+        static const unsigned Rows = 3;
+        T   M[Rows][4];
+    };
+    template <typename T>
+    class Matrix3x4 : public Matrix3x4Data<T>
+    {
+    };
+    typedef Matrix3x4<float> Matrix3F;
+}}
+namespace Scaleform { namespace Render {
+template <typename T>
+class Matrix4x4Data
+{
+public:
+    static const unsigned Rows = 4;
+    T   M[Rows][4];
+};
+template <typename T>
+class Matrix4x4 : public Matrix4x4Data<T>
+{
+public:
+     void SetIdentity();
+    void Clear()                        {  memset(M, 0, sizeof(M)); }
+};
+template<typename T>
+inline void Matrix4x4<T>::SetIdentity()
+{
+    Clear();
+    M[0][0] = 1;
+    M[1][1] = 1;
+    M[2][2] = 1;
+    M[3][3] = 1;
+}
+typedef Matrix4x4<float>    Matrix4F;
+}}
+namespace Scaleform { namespace Render {
+class Viewport
+{
+public:
+    int      BufferWidth, BufferHeight;
+    int      Left, Top;
+    int      Width, Height;
+    int      ScissorLeft,  ScissorTop;
+    int      ScissorWidth, ScissorHeight;
+    unsigned Flags;
+    enum
+    {
+        View_IsRenderTexture    = 1,
+        View_AlphaComposite     = 2,
+        View_UseScissorRect     = 4,
+        View_NoSetState         = 8,
+        View_Orientation_Normal = 0x00,
+        View_Orientation_R90    = 0x10,
+        View_Orientation_180    = 0x20,
+        View_Orientation_L90    = 0x30,
+        View_Orientation_Mask   = 0x30,
+		View_Stereo_SplitV		= 0x40,
+		View_Stereo_SplitH		= 0x80,
+		View_Stereo_AnySplit    = 0xc0,
+        View_RenderTextureAlpha = View_IsRenderTexture|View_AlphaComposite,
+        View_HalfPixelOffset    = 0x100,
+        View_NoClear            = 0x200
+    };
+    Viewport()
+    {
+        BufferWidth = 0; BufferHeight = 0;
+        Left = Top = 0; Width = Height = 1;
+        ScissorLeft = ScissorTop = ScissorWidth = ScissorHeight = 0; Flags = 0;
+    }
+};
+}}
+namespace Scaleform { namespace Render {
+class MatrixState : public RefCountBase<MatrixState, StatRender_Mem>
+{
+public:
+    Matrix2F            View2D;
+    Matrix3F            View3D;
+    Matrix4F            Proj3D;
+    mutable Matrix4F    Proj3DLeft;
+    mutable Matrix4F    Proj3DRight;
+    Matrix2F            User;
+    Matrix2F            User3D;
+    Matrix2F            Orient2D;
+    Matrix4F            Orient3D;
+    Rect<int>           ViewRectOriginal;
+    mutable Rect<int>   ViewRect;
+    mutable Matrix2F    UserView;
+    mutable Matrix4F    UVPO;
+    mutable Matrix4F    ViewRectCompensated3D;
+    mutable bool        UVPOChanged;
+    bool                OrientationSet;
+    virtual Viewport    SetOrientation(const Viewport& vp);
+};
+}}
+namespace Scaleform { namespace Render {
+Viewport MatrixState::SetOrientation(const Viewport& vp)
+{
+    OrientationSet = 0;
+    UVPOChanged = 1;
+    switch (vp.Flags & Viewport::View_Orientation_Mask)
+    {
+    case Viewport::View_Orientation_Normal:
+        Orient2D.SetIdentity();
+        Orient3D.SetIdentity();
+        break;
+    case Viewport::View_Orientation_R90:
+    case Viewport::View_Orientation_L90:
+        {
+            OrientationSet = 1;
+            float flipm = ((vp.Flags & Viewport::View_Orientation_Mask) == Viewport::View_Orientation_L90 ? -1.0f : 1.0f);
+            Orient2D.SetMatrix(0, -flipm, flipm < 0 ? 0 : (float)vp.BufferWidth,
+                               flipm, 0,  flipm < 0 ? (float)vp.BufferHeight : 0);
+            Orient3D.M[0][0] = 0;
+            Orient3D.M[0][1] = flipm;
+            Orient3D.M[1][1] = 0;
+            Orient3D.M[1][0] = -flipm;
+        }
+        break;
+    }
+    UserView = View2D * (User * Orient2D);
+    Viewport viewport;
+    PointF tl = Orient2D.Transform(PointF((float)vp.Left, (float)vp.Top));
+    PointF br = Orient2D.Transform(PointF(float(vp.Left+vp.Width), float(vp.Top+vp.Height)));
+    viewport.Flags = vp.Flags;
+    viewport.Left = (int)ceilf(Alg::Min(tl.x, br.x));
+    viewport.Top = (int)ceilf(Alg::Min(tl.y, br.y));
+    viewport.Width = (int)ceilf(fabsf(tl.x - br.x));
+    viewport.Height = (int)ceilf(fabsf(tl.y - br.y));
+    if (viewport.Flags & Viewport::View_UseScissorRect)
+    {
+        PointF sctl = Orient2D.Transform(PointF((float)vp.ScissorLeft, (float)vp.ScissorTop));
+        PointF scbr = Orient2D.Transform(PointF(float(vp.ScissorLeft+vp.ScissorWidth),
+                                                float(vp.ScissorTop+vp.ScissorHeight)));
+        viewport.Flags = vp.Flags;
+        viewport.ScissorLeft = (int)ceilf(Alg::Min(sctl.x, scbr.x));
+        viewport.ScissorTop = (int)ceilf(Alg::Min(sctl.y, scbr.y));
+        viewport.ScissorWidth = (int)ceilf(fabsf(sctl.x - scbr.x));
+        viewport.ScissorHeight = (int)ceilf(fabsf(sctl.y - scbr.y));
+    }
+    viewport.BufferWidth = vp.BufferWidth;
+    viewport.BufferHeight = vp.BufferHeight;
+    return viewport;
+}
+}}
+}   // namespace ns_Scaleform_Render_MatrixState_SetOrientation
+
+// @f4 0x142335870
+namespace ns_Scaleform_Render_StereoImplBase_SetParams {
+struct Values
+{
+    uint32_t v[5];
+};
+
+struct Owner
+{
+    void Scaleform_Render_StereoImplBase_SetParams(const Values* source);
+
+    char pad00[0x10];
+    uint32_t a;     // 0x10
+    uint32_t b;     // 0x14
+    uint32_t c;     // 0x18
+    uint32_t d;     // 0x1c
+    uint32_t e;     // 0x20
+};
+
+void Owner::Scaleform_Render_StereoImplBase_SetParams(const Values* source)
+{
+    a = source->v[0];
+    b = source->v[1];
+    c = source->v[2];
+    d = source->v[3];
+    e = source->v[4];
+}
+}   // namespace ns_Scaleform_Render_StereoImplBase_SetParams
+
+// @f4 0x142335890
+namespace ns_Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter {
+// Record that stores a 32-bit state word at 0x2c.
+struct Object
+{
+    void*    unk00;   // 0x00
+    void*    unk08;   // 0x08
+    void*    unk10;   // 0x10
+    void*    unk18;   // 0x18
+    void*    unk20;   // 0x20
+    uint32_t unk28;   // 0x28
+    uint32_t unk2c;   // 0x2c
+};
+
+// Stores the given state word.
+void Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter(Object* self, uint32_t value)
+{
+    self->unk2c = value;
+}
+}   // namespace ns_Scaleform_Render_RenderQueueProcessor_SetQueuePrepareFilter
+
+// @f4 0x1423358a0
+namespace ns_Scaleform_Render_Viewport_SetStereoViewport {
+struct Object
+{
+    int32_t unknown000;
+    int32_t unknown004;
+    int32_t unknown008;
+    int32_t unknown00c;
+    int32_t unknown010;
+    int32_t unknown014;
+    uint8_t unknown018[0x10];
+    uint32_t unknown028;
+};
+
+void Scaleform_Render_Viewport_SetStereoViewport(Object* object, uint32_t type)
+{
+    switch (object->unknown028 & 0xc0)
+    {
+    case 0x40:
+        object->unknown014 >>= 1;
+        object->unknown00c >>= 1;
+        if (type == 2)
+        {
+            int32_t half = object->unknown004 >> 1;
+            object->unknown00c += half;
+        }
+        break;
+    case 0x80:
+        object->unknown010 >>= 1;
+        object->unknown008 >>= 1;
+        if (type == 2)
+        {
+            int32_t half = object->unknown000 >> 1;
+            object->unknown008 += half;
+        }
+        break;
+    }
+}
+}   // namespace ns_Scaleform_Render_Viewport_SetStereoViewport
+
+// @f4 0x1423358e0
+namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL {
+// src: Scaleform GFx 4.3.28, Src/Render/Render_HAL.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
+//      this one function needs)
+// src: PC_PDB_2019 0x1423358e0
+
+namespace Scaleform {
+template<class T>
+class AtomicValueBase
+{
+};
+}
+namespace Scaleform {
+enum StatBasicValues
+{
+    StatGroup_Default              = 0,
+    StatGroup_Core                 = 16,
+    Stat_Mem                       = StatGroup_Default + 1,
+    Stat_Default_Mem               = Stat_Mem + 1,
+    StatHeap_Start                 =  StatGroup_Core,
+    Stat_MaxId         = 64 << 6,
+    Stat_EntryCount    = 512,
+    HeapId_Default     = 1
+};
+enum StatGroup
+{
+    StatGroup_Renderer             = 1 << 6,
+    StatGroup_RenderGen            = 2 << 6,
+    StatGroup_GFxFontCache         = 3 << 6,
+    StatGroup_GFxMovieData         = 4 << 6,
+    StatGroup_GFxMovieView         = 5 << 6,
+    StatGroup_GFxRenderCache       = 6 << 6,
+    StatGroup_GFxPlayer            = 7 << 6,
+    StatGroup_GFxIME               = 8 << 6,
+    StatGroup_GFxAmp               = 9 << 6,
+    Stat_Image_Mem = Stat_Default_Mem + 1,
+    Stat_String_Mem,
+    Stat_Debug_Mem,
+        Stat_DebugHUD_Mem,
+        Stat_DebugTracker_Mem,
+        Stat_StatBag_Mem,
+};
+class MemoryHeap;
+}
+namespace Scaleform {
+struct MemAddressStub { };
+typedef MemAddressStub* MemAddressPtr;
+}
+namespace Scaleform {
+class RefCountImplCore
+{
+};
+class RefCountNTSImplCore
+{
+};
+class RefCountImpl : public RefCountImplCore
+{
+};
+template<class Base, int StatType>
+class RefCountBaseStatImpl : public Base
+{
+};
+template<class C, int Stat>
+class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat>
+{
+};
+}
+namespace Scaleform {
+template<int SID = Stat_Default_Mem>
+class AllocatorBaseLH
+{
+};
+template<int SID = Stat_Default_Mem>
+class AllocatorBaseGH
+{
+};
+template<class T>
+class ConstructorMov
+{
+};
+template<class T, int SID = Stat_Default_Mem> struct AllocatorLH     : AllocatorBaseLH<SID>, ConstructorMov<T> {};
+}
+namespace Scaleform {
+template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
+{
+};
+}
+namespace Scaleform { namespace Render {
+template <class T>
+class Point
+{
+public:
+    T   x;
+    T   y;
+    inline Point()                     { }
+    inline Point(T x2, T y2)           { SetPoint(x2,y2); }
+    inline void SetPoint(T x2, T y2)           { x=x2; y=y2; }
+    inline const Point<T>   operator - (const Point<T> &pt) const { return Point<T>(x-pt.x, y-pt.y); }
+};
+template <class T>
+class RectData
+{
+public:
+    T x1, y1, x2, y2;
+};
+template <class T>
+class Rect : public RectData<T>
+{
+public:
+    inline T Width() const     { return x2-x1; }
+    inline T Height() const    { return y2-y1; }
+};
+typedef Point<float> PointF;
+}}
+namespace Scaleform { namespace Render {
+template <typename T>
+class Matrix2x4Data
+{
+};
+template <typename T>
+class Matrix2x4 : public Matrix2x4Data<T>
+{
+ public:
+    inline Matrix2x4(const Matrix2x4 &m);
+    inline void        SetMatrix(const Matrix2x4 &m);
+     Matrix2x4&  Prepend       (const Matrix2x4& m);
+     void		Transform(Point<T>* result, const Point<T>& p) const;
+    inline Point<T>		Transform(const Point<T>& p) const;
+    inline const Matrix2x4&            operator =  (const Matrix2x4 &m)
+	{
+		SetMatrix(m);
+		return *this;
+	}
+    inline friend const Matrix2x4      operator * (const Matrix2x4 &m1, const Matrix2x4 &m2)
+	{
+		return Matrix2x4<T>(m1).Prepend(m2);
+	}
+    inline friend const PointF        operator * (const Matrix2x4 &m,  const PointF &pt)
+	{
+		return m.Transform(pt);
+	}
+};
+template<typename T>
+inline Matrix2x4<T>::Matrix2x4(const Matrix2x4<T> &m)
+{
+    SetMatrix(m);
+}
+template<typename T>
+inline void    Matrix2x4<T>::SetMatrix(const Matrix2x4<T> &m)
+{
+    M[0][0] = m.M[0][0];
+    M[0][1] = m.M[0][1];
+    M[0][2] = m.M[0][2];
+    M[0][3] = m.M[0][3];
+    M[1][0] = m.M[1][0];
+    M[1][1] = m.M[1][1];
+    M[1][2] = m.M[1][2];
+    M[1][3] = m.M[1][3];
+}
+template<typename T>
+inline Point<T> Matrix2x4<T>::Transform(const Point<T>& p) const
+{
+    Point<T> pt;
+    Transform(&pt, p);
+    return pt;
+}
+template<typename T>
+Matrix2x4<T>&  Matrix2x4<T>::Prepend(const Matrix2x4<T>& m)
+{
+    Matrix2x4<T> t = *this;
+    M[0][0] = t.M[0][0] * m.M[0][0] + t.M[0][1] * m.M[1][0];
+    M[1][0] = t.M[1][0] * m.M[0][0] + t.M[1][1] * m.M[1][0];
+    M[0][1] = t.M[0][0] * m.M[0][1] + t.M[0][1] * m.M[1][1];
+    M[1][1] = t.M[1][0] * m.M[0][1] + t.M[1][1] * m.M[1][1];
+    M[0][2] = M[1][2] = 0;
+    M[0][3] = t.M[0][0] * m.M[0][3] + t.M[0][1] * m.M[1][3] + t.M[0][3];
+    M[1][3] = t.M[1][0] * m.M[0][3] + t.M[1][1] * m.M[1][3] + t.M[1][3];
+    return *this;
+}
+template<typename T>
+void    Matrix2x4<T>::Transform(Point<T>* result, const Point<T>& p) const
+{
+    result->x = M[0][0] * p.x + M[0][1] * p.y + M[0][3];
+    result->y = M[1][0] * p.x + M[1][1] * p.y + M[1][3];
+}
+typedef Matrix2x4<float> Matrix2F;
+template<>
+class Matrix2x4Data<float>
+{
+public:
+    static const unsigned Rows = 2;
+    __declspec(align(16)) float M[Rows][4];
+};
+}}
+namespace Scaleform {
+template<class C, class HashF = FixedSizeHash<C>,
+         class AltHashF = HashF,
+         class Allocator = AllocatorGH<C>,
+         class Entry = HashsetCachedEntry<C, HashF> >
+class HashSetBase
+{
+};
+template<class C, class HashF = FixedSizeHash<C>,
+         class AltHashF = HashF,
+         class Allocator = AllocatorGH<C>,
+         class Entry = HashsetCachedEntry<C, HashF> >
+class HashSet : public HashSetBase<C, HashF, AltHashF, Allocator, Entry>
+{
+};
+}
+namespace Scaleform {
+enum GStatRenderer
+{
+    StatRender_Default = StatGroup_Renderer,
+    StatRender_Mem,
+        StatRender_MeshStaging_Mem,
+        StatRender_RenderPipeline_Mem,
+        StatRender_MeshCacheMgmt_Mem,
+        StatRender_Context_Mem,
+        StatRender_NodeData_Mem,
+        StatRender_TreeCache_Mem,
+        StatRender_TextureManager_Mem,
+        StatRender_MatrixPool_Mem,
+        StatRender_Text_Mem,
+        StatRender_Font_Mem
+};
+}
+namespace Scaleform { namespace Render {
+    template <typename T>
+    class Matrix3x4Data
+    {
+    public:
+        static const unsigned Rows = 3;
+        T   M[Rows][4];
+    };
+    template <typename T>
+    class Matrix3x4 : public Matrix3x4Data<T>
+    {
+    };
+    typedef Matrix3x4<float> Matrix3F;
+}}
+namespace Scaleform { namespace Render {
+template <typename T>
+class Matrix4x4Data
+{
+public:
+    static const unsigned Rows = 4;
+    T   M[Rows][4];
+};
+template <typename T>
+class Matrix4x4 : public Matrix4x4Data<T>
+{
+};
+typedef Matrix4x4<float>    Matrix4F;
+}}
+namespace Scaleform { namespace Render {
+class MatrixState : public RefCountBase<MatrixState, StatRender_Mem>
+{
+public:
+    Matrix2F            View2D;
+    Matrix3F            View3D;
+    Matrix4F            Proj3D;
+    mutable Matrix4F    Proj3DLeft;
+    mutable Matrix4F    Proj3DRight;
+    Matrix2F            User;
+    Matrix2F            User3D;
+    Matrix2F            Orient2D;
+    Matrix4F            Orient3D;
+    Rect<int>           ViewRectOriginal;
+    mutable Rect<int>   ViewRect;
+    mutable Matrix2F    UserView;
+    mutable Matrix4F    UVPO;
+    mutable Matrix4F    ViewRectCompensated3D;
+    mutable bool        UVPOChanged;
+    virtual void        SetUserMatrix(const Matrix2F& user, const Matrix2F& user3D);
+};
+}}
+namespace Scaleform { namespace Render {
+void MatrixState::SetUserMatrix(const Matrix2F& user, const Matrix2F& user3D)
+{
+    UVPOChanged = 1;
+    User = user;
+    UserView = View2D * (User * Orient2D);
+    User3D = user3D;
+    if (ViewRect.Width() > 0 && ViewRect.Height() > 0)
+    {
+        float w = (float)(ViewRect.Width());
+        float h = (float)(ViewRect.Height());
+        PointF center = PointF(w * 0.5f, h * 0.5f);
+        PointF dc = User3D * center - center;
+        User3D.M[0][3] = ( 2.0f * dc.x / w);
+        User3D.M[1][3] = (-2.0f * dc.y / h);
+    }
+    else
+    {
+        User3D.M[0][3] = 0.0f;
+        User3D.M[1][3] = 0.0f;
+    }
+}
+}}
+}   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL
+
+// @f4 0x142335af0
+namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2 {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2(unsigned __int64, unsigned __int64);
+};
+
+void Scaleform_Render_MatrixState_SetUserMatrix(Object* apThis, unsigned __int64 auiArg1)
+{
+	apThis->V2(auiArg1, auiArg1);
+}
+}   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2
+
+// @f4 0x142335b00
+namespace ns_Scaleform_Render_MatrixState_SetViewportMatrix {
+// An eight-float transform block.  src: reasoned name
+struct Transform32
+{
+    float m_afValues[8];
+};
+
+// The transform product: fills the first block and returns it.  src: reasoned name
+extern "C" Transform32& Scaleform_Render_operator_mul_Matrix2x4(Transform32& rOut, const Transform32& rA, const Transform32& rB);
+
+// The object this initialiser fills in.  src: reasoned name
+struct TransformHolder
+{
+    uint8_t m_uiUnk000[0x10];
+    Transform32 m_kMat010;  // 0x10
+    uint8_t m_uiUnk030[0x120 - 0x30];
+    Transform32 m_kMat120;  // 0x120
+    uint8_t m_uiUnk140[0x160 - 0x140];
+    Transform32 m_kMat160;  // 0x160
+    uint8_t m_uiUnk180[0x1e0 - 0x180];
+    Transform32 m_kMat1E0;  // 0x1E0
+
+    void Init(const Transform32* pMat);
+};
+
+// Copies the given transform in, then stores the product of the two later blocks
+// into the 0x1E0 block.  src: reasoned name
+void TransformHolder::Init(const Transform32* pMat)
+{
+    m_kMat010 = *pMat;
+
+    Transform32 kFirst;
+    Transform32 kSecond;
+    const Transform32& rkProduct =
+        Scaleform_Render_operator_mul_Matrix2x4(kSecond, m_kMat010, Scaleform_Render_operator_mul_Matrix2x4(kFirst, m_kMat120, m_kMat160));
+
+    for (int i = 0; i < 8; ++i)
+        m_kMat1E0.m_afValues[i] = rkProduct.m_afValues[i];
+}
+}   // namespace ns_Scaleform_Render_MatrixState_SetViewportMatrix
+
+// @f4 0x142335bc0
+namespace ns_Scaleform_Render_Matrix4x4_float_Translation {
+uint64_t memset_2(uint64_t, uint32_t, uint32_t);
+
+uint64_t Scaleform_Render_Matrix4x4_float_Translation(uint64_t arg1, float arg2, float arg3, float arg4)
+{
+    memset_2(arg1, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
+    *reinterpret_cast<float*>(arg1 + 0xc) = arg2;
+    *reinterpret_cast<float*>(arg1 + 0x1c) = arg3;
+    *reinterpret_cast<float*>(arg1 + 0x2c) = arg4;
+    *reinterpret_cast<uint32_t*>(arg1) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = 0x3f800000;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = 0x3f800000;
+    return arg1;
+}
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_Translation
+
+// @f4 0x142335c50
+namespace ns_Scaleform_ListAllocBase_allocate_BeginDisplayData {
+class Heap {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void* Alloc(void* poolId, uint32_t size, int* tag);
+};
+
+extern "C" Heap* Scaleform_Memory_pGlobalHeap;
+
+struct FreeNode {
+    FreeNode* next;
+};
+
+struct Block {
+    uint8_t data[0x1fc0];
+    Block* next;
+};
+
+struct Pool {
+    Block* head;
+    Block* tail;
+    uint32_t curIdx;
+    uint32_t unk14;
+    FreeNode* freeList;
+    void* poolId;
+};
+
+void* Scaleform_ListAllocBase_allocate_BeginDisplayData(Pool* self) {
+    FreeNode* n = self->freeList;
+    if (n) {
+        self->freeList = n->next;
+        return n;
+    }
+    if (self->curIdx < 0x7F) {
+        return self->tail->data + ((uint64_t)self->curIdx++ << 6);
+    }
+    int tag = 2;
+    Block* blk = (Block*)Scaleform_Memory_pGlobalHeap->Alloc(self->poolId, 0x1FC8, &tag);
+    blk->next = 0;
+    if (self->tail) {
+        self->tail->next = blk;
+    } else {
+        self->head = blk;
+    }
+    self->tail = blk;
+    self->curIdx = 1;
+    return blk;
+}
+}   // namespace ns_Scaleform_ListAllocBase_allocate_BeginDisplayData
+
+// @f4 0x142335cf0
+namespace ns_Scaleform_Render_HAL_applyBlendMode_HALBlendState {
+struct Arg1;
+
+struct Arg1
+{
+	unsigned int u0;
+	unsigned char u4;
+	unsigned char u5;
+};
+
+void Scaleform_Render_HAL_applyBlendMode_BlendMode(unsigned __int64, unsigned int, unsigned int, unsigned int);
+
+void Scaleform_Render_HAL_applyBlendMode_HALBlendState(unsigned __int64 auiArg0, Arg1* apArg1)
+{
+	Scaleform_Render_HAL_applyBlendMode_BlendMode(auiArg0, apArg1->u0, apArg1->u4, apArg1->u5);
+}
+}   // namespace ns_Scaleform_Render_HAL_applyBlendMode_HALBlendState
+
+// @f4 0x142335d10
+namespace ns_Scaleform_Render_HAL_applyBlendMode_BlendMode {
+namespace Scaleform
+{
+namespace Render
+{
+enum BlendMode
+{
+    Blend_None = 0,
+    Blend_Normal = 1,
+    Blend_Layer = 2,
+    Blend_Multiply = 3,
+    Blend_Screen = 4,
+    Blend_Lighten = 5,
+    Blend_Darken = 6,
+    Blend_Difference = 7,
+    Blend_Add = 8,
+    Blend_Subtract = 9,
+    Blend_Invert = 10,
+    Blend_Alpha = 11,
+    Blend_Erase = 12,
+    Blend_Overlay = 13,
+    Blend_HardLight = 14,
+    Blend_Count = 20
+};
+
+// reasoned names: the profiler views can override the blend mode for display
+class ProfileViews
+{
+public:
+    virtual void VirtualSlot00();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual BlendMode GetBlendMode(BlendMode mode);
+};
+
+class HAL
+{
+public:
+    enum FillFlagsType
+    {
+        FF_Multiply = 0x01,
+        FF_Invert = 0x02,
+        FF_Blending = 0x20
+    };
+
+    struct HALBlendState
+    {
+        BlendMode Mode;
+        bool SourceAc;
+        bool ForceAc;
+    };
+
+    virtual ~HAL();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void applyBlendModeImpl(BlendMode mode, bool sourceAc, bool forceAc);
+
+    void applyBlendMode(BlendMode mode, bool sourceAc, bool forceAc);
+
+private:
+    ProfileViews& GetProfiler() { return *(ProfileViews*)((char*)this + 0x30); }
+    unsigned& GetFillFlags() { return *(unsigned*)((char*)this + 0x64); }
+    HALBlendState& GetCurrentBlendState() { return *(HALBlendState*)((char*)this + 0x220); }
+};
+
+// src: PC_PDB_2019 0x142335d10
+void HAL::applyBlendMode(BlendMode mode, bool sourceAc, bool forceAc)
+{
+    if (GetCurrentBlendState().Mode == mode && GetCurrentBlendState().SourceAc == sourceAc &&
+        GetCurrentBlendState().ForceAc == forceAc)
+        return;
+
+    if ((unsigned)mode >= Blend_Count)
+        mode = Blend_None;
+    mode = GetProfiler().GetBlendMode(mode);
+
+    unsigned& fillFlags = GetFillFlags();
+    fillFlags &= ~(FF_Multiply | FF_Invert);
+    if (mode == Blend_Multiply || mode == Blend_Screen)
+        fillFlags |= FF_Multiply;
+    else if (mode == Blend_Invert)
+        fillFlags |= FF_Invert;
+
+    if (mode > Blend_Normal)
+        fillFlags |= FF_Blending;
+    else
+        fillFlags &= ~FF_Blending;
+
+    GetCurrentBlendState().Mode = mode;
+    GetCurrentBlendState().SourceAc = sourceAc;
+    GetCurrentBlendState().ForceAc = forceAc;
+    applyBlendModeImpl(mode, sourceAc, forceAc);
+}
+}
+}
+}   // namespace ns_Scaleform_Render_HAL_applyBlendMode_BlendMode
+
+// @f4 0x142335dd0
+namespace ns_Scaleform_Render_HAL_applyBlendModeEnable {
+struct Scaleform_Render_HAL_applyBlendModeEnable_Struct {
+    void* vtable;
+    uint8_t unk08[0x21E];
+    uint8_t unk226;
+};
+
+extern "C" void Scaleform_Render_HAL_applyBlendModeEnable(Scaleform_Render_HAL_applyBlendModeEnable_Struct* self, uint8_t value)
+{
+    if (self->unk226 != value) {
+        void** vtable = *reinterpret_cast<void***>(self);
+        typedef void (*VFunc)(Scaleform_Render_HAL_applyBlendModeEnable_Struct*);
+        VFunc func = reinterpret_cast<VFunc>(vtable[0x158 / 8]);
+        func(self);
+        self->unk226 = value;
+    }
+}
+}   // namespace ns_Scaleform_Render_HAL_applyBlendModeEnable
+
+// @f4 0x142335e10
+namespace ns_Scaleform_Render_HAL_applyRasterMode {
+struct Scaleform_Render_HAL_applyRasterMode_Struct {
+    void* vtable;
+    uint8_t unk08[0x234];
+    uint32_t unk23c;
+};
+
+extern "C" void Scaleform_Render_HAL_applyRasterMode(Scaleform_Render_HAL_applyRasterMode_Struct* self, uint32_t value)
+{
+    if (value != self->unk23c) {
+        void** vtable = *reinterpret_cast<void***>(self);
+        typedef void (*VFunc)(Scaleform_Render_HAL_applyRasterMode_Struct*, uint32_t);
+        VFunc func = reinterpret_cast<VFunc>(vtable[0x2a0 / 8]);
+        func(self, value);
+        self->unk23c = value;
+    }
+}
+}   // namespace ns_Scaleform_Render_HAL_applyRasterMode
 
 // @f4 0x142336010
 namespace ns_Scaleform_Render_HAL_beginMaskDisplay {
@@ -5853,11 +7186,11 @@ void Scaleform_Render_HAL_checkState_EmitWarnings()
 
 // @f4 0x142336030
 namespace ns_Scaleform_Render_HAL_destroyRenderBuffers {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_HAL_2(unsigned __int64, unsigned __int64, unsigned int);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(unsigned __int64, unsigned __int64, unsigned int);
 
 void Scaleform_Render_HAL_destroyRenderBuffers(unsigned __int64 auiArg0)
 {
-	Scaleform_ArrayDataBase_ResizeNoConstruct_D3D1x_HAL_2(auiArg0 + 0x278, auiArg0 + 0x278, 0);
+	Scaleform_ArrayDataBase_ResizeNoConstruct_RenderTargetEntry(auiArg0 + 0x278, auiArg0 + 0x278, 0);
 }
 }   // namespace ns_Scaleform_Render_HAL_destroyRenderBuffers
 
@@ -5893,12 +7226,12 @@ struct Object
 	unsigned int u270;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_3(void*, void*, unsigned int);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(void*, void*, unsigned int);
 
 void Scaleform_Render_HAL_endMaskDisplay(Object* apThis)
 {
 	apThis->u270 = 0;
-	Scaleform_ArrayDataBase_ResizeNoConstruct_Render_HAL_3(&apThis->k258, &apThis->k258, 0);
+	Scaleform_ArrayDataBase_ResizeNoConstruct_MaskStackEntry(&apThis->k258, &apThis->k258, 0);
 }
 }   // namespace ns_Scaleform_Render_HAL_endMaskDisplay
 
@@ -6049,7 +7382,7 @@ struct Object
 };
 
 extern Type* Scaleform_Memory_pGlobalHeap;
-unsigned __int64 Scaleform_Render_MatrixState_ctor_Scaleform_Render_HAL(unsigned __int64, Object*);
+unsigned __int64 Scaleform_Render_MatrixState_ctor_HAL(unsigned __int64, Object*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
 void Scaleform_Render_HAL_initMatrices(Object* apThis)
@@ -6061,7 +7394,7 @@ void Scaleform_Render_HAL_initMatrices(Object* apThis)
 	unsigned __int64 v1;
 	if (r0)
 	{
-	unsigned __int64 r1 = Scaleform_Render_MatrixState_ctor_Scaleform_Render_HAL(r0, apThis);
+	unsigned __int64 r1 = Scaleform_Render_MatrixState_ctor_HAL(r0, apThis);
 	v1 = r1;
 	}
 	else

@@ -1,4 +1,5 @@
 // Functions of bsresource/BSResourceArchive2 in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -17,10 +18,10 @@
 // @f4 0x141b6f390
 namespace ns_BSResource_RegisterArchiveRegisteredEventSink {
 // src: PC_PDB_2019 0x141b6f390
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     int32_t saved;
 };
 namespace BSResource { struct ArchiveRegisteredEvent; }
@@ -33,397 +34,18 @@ struct ArchiveManager {
     uint8_t pad[0x1cc0];
     BSTEventSource<BSResource::ArchiveRegisteredEvent> source;
 };
-extern ArchiveManager* BSTSingletonSDMBase_pinstanceS_335;
+extern ArchiveManager* BSTSingletonSDMBase_pinstanceS_Archive2;
 namespace BSResource {
 void RegisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent>* apSink)
 {
     MemoryContextScope scope(9);
-    BSTSingletonSDMBase_pinstanceS_335->source.RegisterSink(apSink);
+    BSTSingletonSDMBase_pinstanceS_Archive2->source.RegisterSink(apSink);
 }
 }
 }   // namespace ns_BSResource_RegisterArchiveRegisteredEventSink
 
-// @f4 0x141b6f6c0
-namespace ns_BSResource_Archive2_Register {
-// The thread's current memory context id (thread-local, +0x9c0 in the TLS block; no symbol in the map).
-extern __declspec(thread) unsigned etMemContextS_2;
-
-struct BSMemoryContextScope {
-    explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
-    unsigned uiPrevious;
-};
-
-// The kit's BSFixedString is data only, so its constructor, destructor and QString are called by address.
-extern BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* apString);  // BSFixedString::BSFixedString(const char*)
-extern void BSFixedString_dtor(BSFixedString* self);                                   // BSFixedString::~BSFixedString
-extern const char* BSFixedString_QString(const BSFixedString* self);                      // BSFixedString::QString
-
-// bscore/bsstaticstring.h: a fixed buffer plus the pointer and length of the text in it
-template <unsigned N>
-class BSStaticStringT {
-public:
-    BSStaticStringT() : pString(0), uiLength(0) {}
-    const char* c_str() const { return pString ? pString : ""; }
-
-    char acBuffer[N];        // 0x000
-    const char* pString;     // 0x108
-    unsigned uiLength;       // 0x110
-};
-
-namespace FilePathUtilities {
-bool SplitPath(const char* apFilePath, BSStaticStringT<260>& arsDirName, BSStaticStringT<260>& arsFileName);
-}
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
-    {
-        if (pPtr)
-            pPtr->IncRef();
-    }
-    BSTSmartPointer(BSTSmartPointer&& arOther) : pPtr(arOther.pPtr) { arOther.pPtr = 0; }
-    ~BSTSmartPointer()
-    {
-        if (pPtr)
-            pPtr->DecRef();
-    }
-    void swap(BSTSmartPointer& arOther)
-    {
-        if (pPtr != arOther.pPtr) {
-            T* pOld = pPtr;
-            pPtr = arOther.pPtr;
-            arOther.pPtr = pOld;
-        }
-    }
-    T* operator->() const { return pPtr; }
-
-    T* pPtr;
-};
-
-namespace BSResource {
-
-enum ErrorCode { EC_NONE = 0, EC_UNSUPPORTED = 8 };
-
-struct ID {
-    ID(const char* apName);  // 0x141b6f0e0
-
-    unsigned uiFile;
-    unsigned uiExt;
-    unsigned uiDir;
-};
-
-class StreamBase {
-public:
-    virtual ~StreamBase();
-    virtual ErrorCode DoOpen();
-    virtual void DoClose();
-    virtual unsigned __int64 DoGetKey() const;
-    virtual ErrorCode DoGetInfo(void* arInfo);
-
-    void Close();  // 0x14002e780
-    void SetFlags(unsigned auiFlags)
-    {
-        unsigned uiOld;
-        do {
-            uiOld = uiFlags;
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiOld | auiFlags, uiOld) != uiOld);
-    }
-    // __forceinline: the game has Open inline at both call sites; plain inline leaves the second one a call
-    __forceinline ErrorCode Open()
-    {
-        SetFlags(8);
-        return DoOpen();
-    }
-    void IncRef()
-    {
-        unsigned uiValue = uiFlags;
-        unsigned uiPrevious;
-        do {
-            uiPrevious = uiValue;
-            uiValue = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiPrevious + 0x1000, uiPrevious);
-        } while (uiValue != uiPrevious);
-    }
-    void DecRef()
-    {
-        unsigned uiValue = uiFlags;
-        unsigned uiPrevious;
-        unsigned uiNext;
-        do {
-            uiPrevious = uiValue;
-            uiNext = uiPrevious - 0x1000;
-            uiValue = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNext, uiPrevious);
-        } while (uiValue != uiPrevious);
-        if (!(uiNext & 0xfffff000))
-            delete this;
-    }
-
-    unsigned uiTotalSize;  // 0x08
-    unsigned uiFlags;      // 0x0c
-};
-
-class Stream : public StreamBase {
-public:
-    virtual void DoClone(void* arspStream) const;
-    virtual ErrorCode DoRead(void* apBuffer, unsigned __int64 aBytes, unsigned __int64& arRead) const;
-    virtual ErrorCode DoReadAt(void* apBuffer, unsigned __int64 aBytes, unsigned __int64 aOffset, unsigned __int64& arRead) const;
-
-    ErrorCode Read(void* apBuffer, unsigned __int64 aBytes, unsigned __int64& arRead) const
-    {
-        return (uiFlags & 1) ? EC_UNSUPPORTED : DoRead(apBuffer, aBytes, arRead);
-    }
-    ErrorCode ReadAt(void* apBuffer, unsigned __int64 aBytes, unsigned __int64 aOffset, unsigned __int64& arRead) const
-    {
-        return (uiFlags & 1) ? EC_UNSUPPORTED : DoReadAt(apBuffer, aBytes, aOffset, arRead);
-    }
-};
-
-typedef BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
-
-class Location {
-public:
-    virtual ~Location();
-    virtual ErrorCode DoMount();
-    virtual void DoUnmount();
-    virtual ErrorCode DoCreateStream(const char* apName, StreamPtr& arspStream, Location*& arpLocation, bool abWritable, void* apInfo);
-};
-
-class ArchiveFoundStreamCB {
-public:
-    virtual ~ArchiveFoundStreamCB();
-    virtual void FoundStream(const char* apDir, const char* apFile, const ID& arID);
-};
-
-class MemoryFileLocation {
-public:
-    bool Install(const ID& arID, const BSFixedString& arName, const StreamPtr& arspSource);  // 0x141b8d010
-    ErrorCode CreateStream(const ID& arID, StreamPtr& arspStream);                            // 0x141b8d290
-};
-
-struct ArchiveRegisteredEvent {
-    ArchiveRegisteredEvent(const char* apName, const StreamPtr& arspStream);  // 0x141b7ce90
-    ~ArchiveRegisteredEvent();                                                 // 0x141b7cee0
-
-    const char* pName;
-    StreamPtr spStream;
-};
-
-namespace Archive2 {
-
-struct Header {
-    unsigned uiMagic;                       // 0x00
-    unsigned uiVersion;                     // 0x04
-    unsigned uiType;                        // 0x08
-    unsigned uiFileCount;                   // 0x0c
-    unsigned __int64 uiStringTableOffset;   // 0x10
-};
-
-class DataReader {
-public:
-    struct DataLoader {
-        DataLoader() : Buffer(0x100000, 8), InitialPosition(0), Position(0), IOBufferPos(0), IOBufferEnd(0) {}
-        DataLoader(unsigned __int64 aOffset)
-            : Buffer(0x100000, 8), InitialPosition(aOffset), Position(aOffset), IOBufferPos(0), IOBufferEnd(0)
-        {
-        }
-
-        ErrorCode FillBuffer(const StreamPtr& arspStream)
-        {
-            unsigned __int64 uiRead = 0;
-            ErrorCode eResult = arspStream->ReadAt(Buffer.pPtr, 0x100000, Position, uiRead);
-            IOBufferPos = 0;
-            IOBufferEnd = uiRead;
-            Position += uiRead;
-            return eResult;
-        }
-        // DataLoader::GetData (0x141b78970): the game has it inline where the size is a constant
-        ErrorCode GetDataInline(const StreamPtr& arspStream, void* apData, unsigned __int64 aSize)
-        {
-            char* pDest = static_cast<char*>(apData);
-            ErrorCode eResult = EC_NONE;
-            unsigned __int64 uiLeft = aSize;
-            while (uiLeft && !eResult) {
-                if (IOBufferPos == IOBufferEnd) {
-                    eResult = FillBuffer(arspStream);
-                } else {
-                    unsigned __int64 uiCopy = IOBufferEnd - IOBufferPos;
-                    if (uiLeft < uiCopy)
-                        uiCopy = uiLeft;
-                    memcpy_s(pDest, uiLeft, static_cast<char*>(Buffer.pPtr) + IOBufferPos, uiCopy);
-                    IOBufferPos += uiCopy;
-                    uiLeft -= uiCopy;
-                    pDest += uiCopy;
-                }
-            }
-            return eResult;
-        }
-
-        MemoryManager::AutoScrapBuffer Buffer;   // 0x00
-        StreamPtr spStream;                      // 0x08
-        unsigned __int64 InitialPosition;        // 0x10
-        unsigned __int64 Position;               // 0x18
-        unsigned __int64 IOBufferPos;            // 0x20
-        unsigned __int64 IOBufferEnd;            // 0x28
-    };
-
-    struct StringLoader : DataLoader {
-        StringLoader(const StreamPtr& arspStream, unsigned __int64 aOffset, unsigned auiCount)
-            : DataLoader(aOffset), TotalStrings(auiCount), NextStringIndex(0)
-        {
-            LoadNext(arspStream);
-        }
-        void Reset(const StreamPtr& arspStream)
-        {
-            Position = InitialPosition;
-            IOBufferPos = IOBufferEnd;
-            NextStringIndex = 0;
-            CurrentStringLength = 0;
-            LoadNext(arspStream);
-        }
-        void LoadNext(const StreamPtr& arspStream)
-        {
-            if (NextStringIndex < TotalStrings) {
-                if (GetDataInline(arspStream, &CurrentStringLength, sizeof(CurrentStringLength)) ||
-                    BSResource_Archive2_DataReader_DataLoader_GetData(this, arspStream, CurrentString, CurrentStringLength))
-                    CurrentStringLength = 0;
-                ++NextStringIndex;
-            } else {
-                CurrentStringLength = 0;
-            }
-            CurrentString[CurrentStringLength] = 0;
-        }
-
-        char CurrentString[260];              // 0x30
-        unsigned TotalStrings;                // 0x134
-        unsigned NextStringIndex;             // 0x138
-        unsigned short CurrentStringLength;   // 0x13c
-    };
-
-    DataReader(const StreamPtr& arspStream, DataLoader* apDataLoader, StringLoader* apStringLoader, unsigned auiTotalFiles)
-        : spStream(arspStream), pDataLoader(apDataLoader), pStringLoader(apStringLoader), uiTotalFiles(auiTotalFiles)
-    {
-    }
-    DataReader(DataReader&& arOther)
-        : spStream(static_cast<StreamPtr&&>(arOther.spStream)), pDataLoader(arOther.pDataLoader),
-          pStringLoader(arOther.pStringLoader), uiTotalFiles(arOther.uiTotalFiles)
-    {
-    }
-
-    StreamPtr spStream;            // 0x00
-    DataLoader* pDataLoader;       // 0x08
-    StringLoader* pStringLoader;   // 0x10
-    unsigned uiTotalFiles;         // 0x18
-
-    // DataLoader::GetData, out of line (callees.h spelling)
-    friend ErrorCode BSResource_Archive2_DataReader_DataLoader_GetData(DataLoader* self, const StreamPtr& arspStream, void* apData, unsigned __int64 aSize);
-};
-ErrorCode BSResource_Archive2_DataReader_DataLoader_GetData(DataReader::DataLoader* self, const StreamPtr& arspStream, void* apData, unsigned __int64 aSize);
-
-class RegisteredEvent : public DataReader {
-public:
-    RegisteredEvent(const char* apName, unsigned auiType, unsigned auiFileCount, DataReader&& arReader)
-        : DataReader(static_cast<DataReader&&>(arReader)), NameID(apName), pName(apName), uiType(auiType),
-          uiFileCount(auiFileCount)
-    {
-    }
-
-    ID NameID;              // 0x20
-    const char* pName;      // 0x30
-    unsigned uiType;        // 0x38
-    unsigned uiFileCount;   // 0x3c
-};
-
-class Manager {
-public:
-    ErrorCode RegisterBSA(const StreamPtr& arspStream, const ID& aNameID, ArchiveFoundStreamCB* apCB);  // 0x141b7a7b0
-
-    char managerState[0x1c68];
-    char RegisteredEventSource[0x58];          // 0x1c68  BSTEventSource<Archive2::RegisteredEvent>
-    char ArchiveRegisteredEventSource[0x108];  // 0x1cc0  BSTEventSource<ArchiveRegisteredEvent>
-    char MemoryFileNames[0x48];                // 0x1dc8  BSTSet<BSFixedString>
-    MemoryFileLocation MemoryFiles;            // 0x1e10
-};
-
-extern Manager* BSTSingletonSDMBase_pinstanceS_335;
-
-// BSTSet<BSFixedString>::GetIsElement
-extern bool BSTSetBase_GetIsElement_BSFixedString(void* self, const BSFixedString& arElem);
-// BSTEventSource<Archive2::RegisteredEvent>::Notify
-extern void BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(void* self, const RegisteredEvent& arEvent);
-// BSTEventSource<ArchiveRegisteredEvent>::Notify
-extern void BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify(void* self, const ArchiveRegisteredEvent& arEvent);
-
-// src: PC_PDB_2019 0x141b6f6c0
-void Register(const char* apNameText, Location* apStart, ArchiveFoundStreamCB* apCB)
-{
-    if (apNameText && *apNameText) {
-        BSMemoryContextScope memoryContext(9);
-        StreamPtr spstream;
-        Location* plocation = 0;
-        if (apStart->DoCreateStream(apNameText, spstream, plocation, false, 0) == EC_NONE && spstream->Open() == EC_NONE) {
-            BSFixedString Name;
-            BSFixedString_ctor_char(&Name, apNameText);
-            ID nameid(BSFixedString_QString(&Name));
-            Manager* pmanager = BSTSingletonSDMBase_pinstanceS_335;
-            if (BSTSetBase_GetIsElement_BSFixedString(pmanager->MemoryFileNames, Name) && pmanager->MemoryFiles.Install(nameid, Name, spstream)) {
-                StreamPtr spmemoryStream;
-                if (pmanager->MemoryFiles.CreateStream(nameid, spmemoryStream) == EC_NONE &&
-                    spmemoryStream->Open() == EC_NONE) {
-                    spstream->Close();
-                    spstream.swap(spmemoryStream);
-                }
-            }
-            unsigned magic = 0;
-            unsigned __int64 nread = 0;
-            if (spstream->Read(&magic, sizeof(magic), nread) == EC_NONE) {
-                if (magic == 0x58445442) {
-                    DataReader::DataLoader dloader;
-                    if (dloader.FillBuffer(spstream) == EC_NONE) {
-                        Header hdr;
-                        if (dloader.GetDataInline(spstream, &hdr, sizeof(hdr)) == EC_NONE && hdr.uiVersion <= 1) {
-                            dloader.InitialPosition = dloader.Position;
-                            if (hdr.uiStringTableOffset && hdr.uiStringTableOffset < spstream->uiTotalSize) {
-                                DataReader::StringLoader sloader(spstream, hdr.uiStringTableOffset, hdr.uiFileCount);
-                                RegisteredEvent ev(apNameText, hdr.uiType, hdr.uiFileCount,
-                                    DataReader(spstream, &dloader, &sloader, hdr.uiFileCount));
-                                BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(pmanager->RegisteredEventSource, ev);
-                                if (apCB) {
-                                    BSStaticStringT<260> dir;
-                                    BSStaticStringT<260> file;
-                                    sloader.Reset(spstream);
-                                    for (unsigned i = 0; i < sloader.TotalStrings; ++i) {
-                                        FilePathUtilities::SplitPath(sloader.CurrentString, dir, file);
-                                        apCB->FoundStream(dir.c_str(), file.c_str(), ID(sloader.CurrentString));
-                                        sloader.LoadNext(spstream);
-                                    }
-                                }
-                            } else {
-                                RegisteredEvent ev(apNameText, hdr.uiType, hdr.uiFileCount,
-                                    DataReader(spstream, &dloader, 0, hdr.uiFileCount));
-                                BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(pmanager->RegisteredEventSource, ev);
-                            }
-                        }
-                    }
-                } else if (magic == 0x415342) {
-                    pmanager->RegisterBSA(spstream, nameid, apCB);
-                    BSTEventSource_BSResource_ArchiveRegisteredEvent_Notify(pmanager->ArchiveRegisteredEventSource, ArchiveRegisteredEvent(apNameText, spstream));
-                }
-            }
-            BSFixedString_dtor(&Name);
-        }
-    }
-}
-
-}  // namespace Archive2
-}  // namespace BSResource
-}   // namespace ns_BSResource_Archive2_Register
-
 // @f4 0x141b703c0
-namespace ns_BSResource_Archive2_ReaderStream_ctor_BSResourceArchive2 {
+namespace ns_BSResource_Archive2_ReaderStream_ctor_BSTSmartPointer {
 class BSFixedString { void* pData; public: BSFixedString(const BSFixedString&); };
 namespace BSResource {
 class StreamBase
@@ -468,163 +90,7 @@ ReaderStream::ReaderStream(const BSTSmartPointer<Stream,BSTSmartPointerIntrusive
     Flags=(aCompressedSize ? (abPlatformStream ? 0x200 : 0x100) : 0) | (abEmbeddedName ? 0x2000 : 0) | aDataFileIndex;
 }
 }}
-}   // namespace ns_BSResource_Archive2_ReaderStream_ctor_BSResourceArchive2
-
-// @f4 0x141b709d0
-namespace ns_BSResource_Archive2_ReaderStream_DoCreateAsync {
-struct BSTSmartPointerIntrusiveRefCount;
-template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
-public:
-    T* ptr;
-    BSTSmartPointer() : ptr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& rhs) : ptr(rhs.ptr) {
-        if (rhs.ptr) rhs.ptr->IncRef();
-    }
-    BSTSmartPointer& operator=(const BSTSmartPointer& rhs) {
-        if (ptr != rhs.ptr) {
-            T* old = ptr;
-            ptr = rhs.ptr;
-            if (ptr) ptr->IncRef();
-            if (old) old->DecRef();
-        }
-        return *this;
-    }
-    ~BSTSmartPointer() { if (ptr) ptr->DecRef(); }
-    __forceinline void reset() {
-        if (ptr) {
-            BSTSmartPointer old;
-            old.ptr = ptr;
-            ptr = 0;
-        }
-    }
-    const BSTSmartPointer& operator=(T*);
-};
-extern void BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&);
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned writer, readers;
-};
-namespace BSResource {
-enum ErrorCode { EC_UNSUPPORTED = 8 };
-class AsyncStream;
-typedef BSTSmartPointer<AsyncStream> AsyncPtr;
-class StreamBase {
-public:
-    virtual ~StreamBase();
-    virtual ErrorCode DoOpen();
-    virtual void DoClose();
-    virtual unsigned long long DoGetKey() const;
-    virtual ErrorCode DoGetInfo(void*);
-    unsigned uiTotalSize;
-    long uiFlags;
-    StreamBase(unsigned size) : uiTotalSize(size), uiFlags(0) {}
-    void IncRef() {
-        long value = uiFlags, old;
-        do {
-            old = value;
-            value = _InterlockedCompareExchange(&uiFlags, old + 0x1000, old);
-        } while (value != old);
-    }
-    void DecRef() {
-        long value = uiFlags, old, next;
-        do {
-            old = value;
-            next = old - 0x1000;
-            value = _InterlockedCompareExchange(&uiFlags, next, old);
-        } while (value != old);
-        if (!(next & 0xfffff000)) delete this;
-    }
-};
-class __declspec(novtable) AsyncStream : public StreamBase {
-public:
-    virtual void DoClone(AsyncPtr&) const;
-    unsigned uiMinPacketSize;
-    AsyncStream(unsigned size, unsigned minPacketSize) : StreamBase(size), uiMinPacketSize(minPacketSize) {}
-};
-namespace SDirectory2 {
-struct ArchiveTable {
-    char directory[0x830];
-    AsyncPtr asyncDataFiles[256];
-    char otherStreams[0x1c30 - 0x1030];
-    unsigned dataFileCount;
-    char directoryState[0x24];
-    BSReadWriteLock lock;
-};
-struct Cursor {
-    struct PagePtr { void* pager; void* page; };
-    PagePtr Pages[16];
-    unsigned Positions[16];
-    unsigned uiDepth;
-    char searchState[0x2c];
-    ArchiveTable* pPager;
-    void Clear() {
-        unsigned depth = uiDepth;
-        if (depth) {
-            --depth;
-            do {
-                Pages[depth].page = 0;
-                Positions[depth] = 0;
-            } while (depth--);
-            uiDepth = 0;
-        }
-    }
-};
-class ThreadCursor { public: Cursor* GetCursor(); };
-}
-extern SDirectory2::ThreadCursor* BSTSingletonSDMBase_pinstanceS_336;
-namespace Archive2 {
-class AsyncReaderStream : public AsyncStream {
-public:
-    virtual ~AsyncReaderStream();
-    AsyncPtr spSource;
-    struct PacketAlignedBuffer;
-    unsigned long long StartOffset;
-    PacketAlignedBuffer* pCurrentBuffer;
-    BSFixedString Name;
-    static void* operator new(size_t bytes) throw() {
-        return MemoryManager::Instance().Allocate(bytes, 0, false);
-    }
-    AsyncReaderStream(const AsyncPtr& root, unsigned long long offset, unsigned size, const BSFixedString& name)
-        : AsyncStream(size, root.ptr->uiMinPacketSize), spSource(root), StartOffset(offset), pCurrentBuffer(0) {
-        BSFixedString_ctor_BSFixedString(&Name, name);
-    }
-};
-class ReaderStream : public StreamBase {
-    void* spSource;
-    void* pStandardCtx;
-    unsigned long long StartOffset;
-    BSFixedString Name;
-    unsigned CurrentRelativeOffset, CompressedSize, UncompressedSize, Flags;
-    virtual ErrorCode DoCreateAsync(AsyncPtr& arspResult) const;
-};
-// src: PC_PDB_2019 0x141b709d0
-ErrorCode ReaderStream::DoCreateAsync(AsyncPtr& arspResult) const
-{
-    if (!CompressedSize && UncompressedSize > 0) {
-        AsyncPtr spasyncRoot;
-        AsyncPtr source;
-        SDirectory2::Cursor* cursor = BSTSingletonSDMBase_pinstanceS_336->GetCursor();
-        cursor->pPager->lock.LockForRead();
-        unsigned index = static_cast<unsigned char>(Flags);
-        if (index < cursor->pPager->dataFileCount)
-            source = cursor->pPager->asyncDataFiles[index];
-        cursor->Clear();
-        cursor->pPager->lock.UnlockRead();
-        source.ptr->DoClone(spasyncRoot);
-        if (spasyncRoot.ptr)
-            arspResult = new AsyncReaderStream(spasyncRoot, StartOffset, UncompressedSize, Name);
-        else
-            arspResult.reset();
-    } else {
-        arspResult.reset();
-    }
-    return EC_UNSUPPORTED;
-}
-}
-}
-}   // namespace ns_BSResource_Archive2_ReaderStream_DoCreateAsync
+}   // namespace ns_BSResource_Archive2_ReaderStream_ctor_BSTSmartPointer
 
 // @f4 0x141b71170
 namespace ns_BSResource_Archive2_IterateArchivePathStrings {
@@ -675,8 +141,8 @@ public:
 struct ScrapBuffer {
   void *pPtr;
   ScrapBuffer() {}
-  ScrapBuffer(size_t size, size_t alignment) { MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size, alignment); }
-  void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t, size_t);
+  ScrapBuffer(size_t size, size_t alignment) { MemoryManager_AutoScrapBuffer_ctor_uint64(size, alignment); }
+  void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t, size_t);
   void MemoryManager_AutoScrapBuffer_dtor();
   ~ScrapBuffer() { MemoryManager_AutoScrapBuffer_dtor(); }
 };
@@ -769,7 +235,7 @@ void IterateArchivePathStrings(const StreamPtr &arspStream,
 }   // namespace ns_BSResource_Archive2_IterateArchivePathStrings
 
 // @f4 0x141b717a0
-namespace ns_BSResource_SDirectory2_Register_BSResourceArchive2 {
+namespace ns_BSResource_SDirectory2_Register_char {
 // Source: disassembly of 0x141b717a0 (and its twin 0x141b718c0, the Entry constructor 0x141b74500) + PDB class layouts
 // (Index, Entry, EntryHeader, Loose, CursorWithEntry, SDirectory2::Cursor, BPTree, NameTable) and PDB function facts
 // (parameter / local names); callee names from the symbol map.
@@ -1000,10 +466,10 @@ void Register(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, const
 }
 }
 }
-}   // namespace ns_BSResource_SDirectory2_Register_BSResourceArchive2
+}   // namespace ns_BSResource_SDirectory2_Register_char
 
 // @f4 0x141b718c0
-namespace ns_BSResource_SDirectory2_Register_BSResourceArchive2_2 {
+namespace ns_BSResource_SDirectory2_Register_BSFixedString {
 namespace BSStringPool { class Entry; }
 class BSFixedString
 {
@@ -1154,7 +620,7 @@ void BSResource::SDirectory2::Register(const BSTSmartPointer<Cursor, WriterHandl
     index.tree.CursorInsertAt(cursor, e, cursor.entry, found);
     arWriter.pPtr->entry = e;
 }
-}   // namespace ns_BSResource_SDirectory2_Register_BSResourceArchive2_2
+}   // namespace ns_BSResource_SDirectory2_Register_BSFixedString
 
 // @f4 0x141b719d0
 namespace ns_BSResource_SDirectory2_ReplicateTo {
@@ -1299,8 +765,754 @@ void ReplicateTo(const BSTSmartPointer<Cursor, WriterHandlePolicy>& writer, cons
 }
 }   // namespace ns_BSResource_SDirectory2_ReplicateTo
 
+// @f4 0x141b71b00
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSResource_SDirectory2_Retrieve_Cursor_Stream {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x141b71b00 (function name, parameter names)
+// src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
+
+class BSEventFlag;
+
+// src: PDB 1.10.155 (enumeration, the enumerators used here)
+enum MEM_CONTEXT
+{
+    MC_FILE_SYSTEM = 9
+};
+
+// src: PDB 1.10.155 (thread-local memory context at TLS offset 0x9c0, no shared-map name)
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+// src: PDB 1.10.155 (class AutoMemContext: constructor, destructor, Enter, Leave, iOldMemContext)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+        : iOldMemContext(etMemContextS)
+    {
+        etMemContextS = memContext;
+    }
+    ~AutoMemContext() { Leave(); }
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+namespace BSStringPool
+{
+    // src: PDB 1.10.155 (class Entry, only as declared here)
+    class Entry;
+}
+
+// src: PDB 1.10.155 (class BSFixedString, from the shared header)
+
+template <class T> struct BSTSmartPointerIntrusiveRefCount;
+template <class T0, template <class> class T1> class BSTSmartPointer;
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (enumerations, the enumerators)
+    enum ErrorCode
+    {
+        EC_NONE = 0,
+        EC_NOT_EXIST = 1,
+        EC_INVALID_PATH = 2,
+        EC_FILE_ERROR = 3,
+        EC_INVALID_TYPE = 4,
+        EC_MEMORY_ERROR = 5,
+        EC_BUSY = 6,
+        EC_INVALID_PARAM = 7,
+        EC_UNSUPPORTED = 8
+    };
+
+    enum SeekMode
+    {
+        SM_SET = 0,
+        SM_CUR = 1,
+        SM_END = 2
+    };
+
+    class AsyncStream;
+    class ICacheDriveOp;
+    class LocationTraverser;
+    struct Info;
+    class Stream;
+    class StreamBase;
+
+    // src: PDB 1.10.155 (struct FileID, base, members, the size, 0x8)
+    struct FileID
+    {
+        unsigned int uiFile;
+        unsigned int uiExt;
+    };
+
+    // src: PDB 1.10.155 (struct ID, base FileID, member, the size, 0xc)
+    struct ID : public FileID
+    {
+        unsigned int uiDir;
+    };
+}
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (class, members, the destructor, virtual slots 1 to 4, IncRef and DecRef, the size, 0x10)
+    class StreamBase
+    {
+    public:
+        StreamBase(const BSResource::StreamBase& arRhs);
+        StreamBase(unsigned int auiTotalSize, bool abWritable) : uiTotalSize(auiTotalSize), uiFlags(abWritable ? 1 : 0) {}
+        StreamBase();
+        const BSResource::StreamBase& operator=(const BSResource::StreamBase&);
+
+        virtual ~StreamBase();
+        virtual BSResource::ErrorCode DoOpen() = 0;
+        virtual void DoClose() = 0;
+        virtual unsigned __int64 DoGetKey() const;
+        virtual BSResource::ErrorCode DoGetInfo(BSResource::Info&);
+
+        unsigned int IncRef()
+        {
+            unsigned int uiOldFlags = uiFlags;
+            unsigned int uiNewFlags;
+            unsigned int uiActualFlags;
+            unsigned int uiExpectedFlags;
+            do
+            {
+                uiExpectedFlags = uiOldFlags;
+                uiNewFlags = uiExpectedFlags + 0x1000;
+                uiActualFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiExpectedFlags);
+                uiOldFlags = uiActualFlags;
+            } while (uiActualFlags != uiExpectedFlags);
+            return uiNewFlags & 0xfffff000;
+        }
+
+        unsigned int DecRef()
+        {
+            unsigned int uiOldFlags = uiFlags;
+            unsigned int uiNewFlags;
+            unsigned int uiActualFlags;
+            unsigned int uiExpectedFlags;
+            do
+            {
+                uiExpectedFlags = uiOldFlags;
+                uiNewFlags = uiExpectedFlags - 0x1000;
+                uiActualFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiExpectedFlags);
+                uiOldFlags = uiActualFlags;
+            } while (uiActualFlags != uiExpectedFlags);
+            return uiNewFlags & 0xfffff000;
+        }
+
+        unsigned int uiTotalSize;
+        unsigned int uiFlags;
+    };
+}
+
+// src: PDB 1.10.155 (class template, Acquire and Release over the packed reference count of StreamBase)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static T* Acquire(T* apPtr)
+    {
+        if (apPtr)
+            apPtr->IncRef();
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && (apPtr->DecRef() & 0xfffff000) == 0)
+            delete apPtr;
+    }
+};
+
+// src: PDB 1.10.155 (class template, from its instance BSTSmartPointer<BSResource::Stream,
+// BSTSmartPointerIntrusiveRefCount>, the constructors, the destructor, the assignment from a plain
+// pointer, members at their offsets, the size, 0x8)
+template <class T, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& aRhs) : pPtr(aRhs.pPtr) { RefCountPolicy<T>::Acquire(aRhs.pPtr); }
+    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
+
+    const BSTSmartPointer& operator=(const BSTSmartPointer& aRhs)
+    {
+        if (aRhs.pPtr != pPtr)
+        {
+            T* pOldPtr = pPtr;
+            pPtr = RefCountPolicy<T>::Acquire(aRhs.pPtr);
+            RefCountPolicy<T>::Release(pOldPtr);
+        }
+        return *this;
+    }
+
+    const BSTSmartPointer& operator=(T* apPtr);
+
+    T* pPtr;
+};
+
+namespace BSResource
+{
+    // src: PDB 1.10.155 (class, base, the destructor, the constructors, virtual slots 5 to 19, the size, 0x10)
+    class Stream : public BSResource::StreamBase
+    {
+    public:
+        Stream(const BSResource::Stream& arRhs);
+        Stream(unsigned int auiTotalSize, bool abWritable) : StreamBase(auiTotalSize, abWritable) {}
+        Stream();
+        const BSResource::Stream& operator=(const BSResource::Stream&);
+
+        virtual ~Stream();
+        virtual void DoClone(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>&) const = 0;
+        virtual BSResource::ErrorCode DoRead(void*, unsigned __int64, unsigned __int64&) const = 0;
+        virtual BSResource::ErrorCode DoReadAt(void*, unsigned __int64, unsigned __int64, unsigned __int64&) const;
+        virtual BSResource::ErrorCode DoWrite(const void*, unsigned __int64, unsigned __int64&) const = 0;
+        virtual BSResource::ErrorCode DoSeek(__int64, BSResource::SeekMode, unsigned __int64&) const = 0;
+        virtual BSResource::ErrorCode DoSetEndOfStream();
+        virtual BSResource::ErrorCode DoPrefetchAt(unsigned __int64, unsigned __int64, unsigned int) const;
+        virtual BSResource::ErrorCode DoStartTaggedPrioritizedRead(void*, unsigned __int64, unsigned __int64, unsigned int, volatile unsigned int*, unsigned int&, BSEventFlag*) const;
+        virtual BSResource::ErrorCode DoWaitTags(volatile unsigned int*, unsigned int, BSEventFlag*) const;
+        virtual BSResource::ErrorCode DoPrefetchAll(unsigned int) const;
+        virtual bool DoGetName(BSFixedString& arResult) const;
+        virtual BSResource::ErrorCode DoCreateAsync(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount>&) const;
+        virtual bool DoQTaggedPrioritizedReadSupported() const;
+        virtual BSResource::ErrorCode DoCreateOp(BSTSmartPointer<BSResource::ICacheDriveOp, BSTSmartPointerIntrusiveRefCount>&, const char*) const;
+        virtual bool DoGetIsFromArchive() const;
+    };
+
+    // src: PDB 1.10.155 (class, the destructor, virtual slots, CreateStream, member, the size, 0x10)
+    class Location
+    {
+    public:
+        Location(const BSResource::Location& arRhs);
+        Location();
+        const BSResource::Location& operator=(const BSResource::Location&);
+
+        virtual ~Location();
+        virtual BSResource::ErrorCode DoMount();
+        virtual void DoUnmount();
+        virtual BSResource::ErrorCode DoCreateStream(const char* apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arpResult, BSResource::Location*& arpLocation, bool abWritable, BSResource::LocationTraverser* apTraverser) = 0;
+        virtual BSResource::ErrorCode DoCreateAsyncStream(const char* apPath, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount>& arpResult, BSResource::Location*& arpLocation, bool abWritable, BSResource::LocationTraverser* apTraverser);
+        virtual BSResource::ErrorCode DoTraversePrefix(const char* apPath, BSResource::LocationTraverser& arTraverser) = 0;
+        virtual BSResource::ErrorCode DoGetInfo(const char* apPath, BSResource::Info& arInfo, BSResource::LocationTraverser* apTraverser);
+        virtual BSResource::ErrorCode DoGetInfo(const char* apPath, BSResource::Info& arInfo, BSResource::Location*& arpLocation);
+        virtual BSResource::ErrorCode DoDelete(const char* apPath);
+        virtual const char* DoGetName() const;
+        virtual unsigned int DoQBufferHint() const;
+        virtual unsigned int DoGetMinimumAsyncPacketSize() const;
+
+        // src: PDB 1.10.155 (CreateStream)
+        BSResource::ErrorCode CreateStream(const char* apPath, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arpResult, bool abWritable, BSResource::LocationTraverser* apTraverser)
+        {
+            BSResource::Location* pdummy = 0;
+            if (apPath)
+                return DoCreateStream(apPath, arpResult, pdummy, abWritable, apTraverser);
+            return BSResource::EC_INVALID_PATH;
+        }
+
+        bool bMounted;
+    };
+}
+
+namespace BSResource { namespace Archive2
+{
+    // src: PDB 1.10.155 (base, the destructor, the constructors, the overrides declared, members at their
+    // offsets, static members, the size, 0x40)
+    class ReaderStream : public BSResource::Stream
+    {
+    public:
+        class PlatformContext;
+        struct StandardContext;
+
+        ReaderStream();
+        ReaderStream(const BSResource::Archive2::ReaderStream& arRhs);
+        inline ReaderStream(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspSource, unsigned __int64 aStartOffset, unsigned int aCompressedSize, unsigned int aUncompressedSize, const BSFixedString& arName, bool abPlatformStream, bool abEmbeddedName, unsigned char aDataFileIndex)
+            : Stream(aUncompressedSize ? aUncompressedSize : aCompressedSize, false),
+              spSource(arspSource),
+              pStandardCtx(0),
+              StartOffset(aStartOffset),
+              Name(arName),
+              CurrentRelativeOffset(0),
+              CompressedSize(aCompressedSize),
+              UncompressedSize(aUncompressedSize),
+              Flags(aDataFileIndex | (abEmbeddedName ? EmbeddedNameC : 0) | (aCompressedSize ? (abPlatformStream ? CompressedPlatformC : CompressedStandardC) : 0))
+        {
+        }
+        const BSResource::Archive2::ReaderStream& operator=(const BSResource::Archive2::ReaderStream&);
+        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+        static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
+
+        virtual ~ReaderStream();
+        virtual BSResource::ErrorCode DoOpen();
+        virtual void DoClose();
+        virtual void DoClone(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspResult) const;
+        virtual BSResource::ErrorCode DoRead(void* apBuffer, unsigned __int64 aBytes, unsigned __int64& arRead) const;
+        virtual BSResource::ErrorCode DoWrite(const void*, unsigned __int64, unsigned __int64&) const;
+        virtual BSResource::ErrorCode DoSeek(__int64 aOffset, BSResource::SeekMode aeWhence, unsigned __int64& arPos) const;
+        virtual BSResource::ErrorCode DoPrefetchAll(unsigned int aPriority) const;
+        virtual bool DoGetName(BSFixedString& arResult) const;
+        virtual BSResource::ErrorCode DoCreateAsync(BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount>&) const;
+        virtual unsigned __int64 DoGetKey() const;
+        virtual bool DoGetIsFromArchive() const;
+
+        static const unsigned int DataFileIndexMaskC;
+        static const unsigned int CompressedStandardC = 1 << 8;
+        static const unsigned int CompressedPlatformC = 1 << 9;
+        static const unsigned int CompressedC;
+        static const unsigned int CtxInFullReadC;
+        static const unsigned int CtxInScrapHeapC;
+        static const unsigned int CtxMultiplexedC;
+        static const unsigned int EmbeddedNameC = 1 << 13;
+
+        BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spSource;
+        union
+        {
+            BSResource::Archive2::ReaderStream::StandardContext* pStandardCtx;
+            BSResource::Archive2::ReaderStream::PlatformContext* pPlatformCtx;
+        };
+        const unsigned __int64 StartOffset;
+        BSFixedString Name;
+        unsigned int CurrentRelativeOffset;
+        unsigned int CompressedSize;
+        unsigned int UncompressedSize;
+        unsigned int Flags;
+    };
+
+    // src: PDB 1.10.155 (class, nested EntryHeader, Chunk and Loose with their members, the size, 0x1c60)
+    class Index
+    {
+    public:
+        // src: PDB 1.10.155 (struct, the size, 0x10)
+        struct EntryHeader
+        {
+            BSResource::ID NameID;
+            unsigned char DataFileIndex;
+            unsigned char ChunkCount;
+            unsigned short ChunkOffsetOrType;
+        };
+
+        // src: PDB 1.10.155 (struct, members, the size, 0x10)
+        struct Chunk
+        {
+            unsigned __int64 DataFileOffset;
+            unsigned int CompressedSize;
+            unsigned int UncompressedSize;
+        };
+
+        // src: PDB 1.10.155 (struct, members, the size, 0x10)
+        struct Loose
+        {
+            BSResource::Location* pLocation;
+            BSFixedString NameText;
+        };
+
+        // src: PDB 1.10.155 (class, base EntryHeader, members, QIsChunk, QIsLoose, QChunk, QLoose, the size, 0x28)
+        class Entry : public EntryHeader
+        {
+        public:
+            bool QIsChunk() const { return ChunkOffsetOrType != 0; }
+            bool QIsLoose() const { return ChunkOffsetOrType == 0; }
+            Chunk* QChunk() { return reinterpret_cast<Chunk*>(Buffer); }
+            const Chunk* QChunk() const { return reinterpret_cast<const Chunk*>(Buffer); }
+            Loose* QLoose() { return reinterpret_cast<Loose*>(Buffer); }
+            const Loose* QLoose() const { return reinterpret_cast<const Loose*>(Buffer); }
+
+            char Buffer[16];
+            BSFixedString StringName;
+        };
+
+        // src: PDB 1.10.155 (class, base, member, the size, 0x170)
+        class CursorWithEntry
+        {
+        public:
+            CursorWithEntry(const BSResource::Archive2::Index::CursorWithEntry& arRhs);
+            CursorWithEntry();
+            ~CursorWithEntry();
+
+            unsigned char unknown000[0x148];
+            Entry E;
+        };
+
+        // src: PDB 1.10.155 (GetDataFileAt)
+        bool GetDataFileAt(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream, unsigned int aIndex)
+        {
+            bool bInRange = aIndex < DataFileCount;
+            if (bInRange)
+            {
+                arspStream = DataFileA[aIndex];
+            }
+            return bInRange;
+        }
+
+        unsigned char unknown000[0x30];
+        BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> DataFileA[256];
+        unsigned char unknown830[0x800];
+        unsigned char unknown1030[0xC00];
+        unsigned int DataFileCount;
+        unsigned char unknown1c34[0x2C];
+    };
+}}
+
+namespace BSResource { namespace SDirectory2
+{
+    // src: PDB 1.10.155 (class, base CursorWithEntry, member, the size, 0x178)
+    class Cursor : public Archive2::Index::CursorWithEntry
+    {
+    public:
+        Archive2::Index* pIndex;
+    };
+}}
+
+namespace BSResource { namespace SDirectory2
+{
+// src: PC_PDB_2019 0x141b71b00
+bool Retrieve(BSResource::SDirectory2::Cursor& arCursor, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream)
+{
+    AutoMemContext memContext(MC_FILE_SYSTEM, false, __FILE__, __LINE__);
+
+    bool bResult = false; // the function's result flag, carried through the branches to the return (the PDB lists no such local)
+
+    if (arCursor.E.QIsLoose())
+    {
+        bResult = arCursor.E.QLoose()->pLocation->CreateStream(arCursor.E.QLoose()->NameText.QString(), arspStream, false, 0) == BSResource::EC_NONE;
+    }
+    else if (arCursor.E.DataFileIndex < arCursor.pIndex->DataFileCount)
+    {
+        BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spDataFile; // the data-file stream handle fetched from the index, owned for the rest of the function (the PDB lists no such local)
+        arCursor.pIndex->GetDataFileAt(spDataFile, arCursor.E.DataFileIndex);
+
+        arspStream = new BSResource::Archive2::ReaderStream(spDataFile, arCursor.E.QChunk()->DataFileOffset, arCursor.E.QChunk()->CompressedSize, arCursor.E.QChunk()->UncompressedSize, arCursor.E.StringName, false, (arCursor.E.ChunkOffsetOrType >> 15) & 1, arCursor.E.DataFileIndex);
+        bResult = true;
+    }
+
+    return bResult;
+}
+}}
+}   // namespace ns_BSResource_SDirectory2_Retrieve_Cursor_Stream
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
+// @f4 0x141b721a0
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BSResource_SDirectory2_ReplicateDirTo {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+class ScrapHeap;
+
+// src: PDB 1.10.155 (the scrap allocator base: the scrap heap pointer)
+struct BSTObjectArenaScrapAllocBase {
+  ScrapHeap *pScrapHeap;
+  BSTObjectArenaScrapAllocBase();
+};
+
+// src: PDB 1.10.155 (the scrap allocator: its private base and the allocate call)
+struct BSTObjectArenaScrapAlloc : private BSTObjectArenaScrapAllocBase {
+public:
+  void *Allocate(unsigned int auiSize) const;
+};
+
+// src: PDB 1.10.155 (the arena: its pages, iterator, members and the entry allocation)
+template <typename TEntryType, typename TAllocatorType, unsigned int CountC>
+class BSTObjectArena : protected TAllocatorType {
+public:
+  struct Page {
+    char cBuffer[CountC * sizeof(TEntryType)];
+    Page *pNext;
+  };
+  struct Iterator {
+    TEntryType *pCurrPos;
+    Page *pCurrPage;
+    Iterator(TEntryType *apCurrPos, Page *apCurrPage)
+        : pCurrPos(apCurrPos), pCurrPage(apCurrPage) {}
+    bool operator!=(const Iterator &arOther) const {
+      return pCurrPos != arOther.pCurrPos;
+    }
+    Iterator &operator++() {
+      if (++pCurrPos >= PageEndT(pCurrPage)) {
+        pCurrPage = pCurrPage->pNext;
+        if (pCurrPage)
+          pCurrPos = reinterpret_cast<TEntryType *>(pCurrPage);
+      }
+      return *this;
+    }
+  };
+  BSTObjectArena()
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0),
+        pCurrHeadPos(0), Size(0) {}
+  ~BSTObjectArena();
+  TEntryType *Allocate(const TEntryType &arEntry) {
+    TEntryType *entry = static_cast<TEntryType *>(Reserve());
+    new (entry) TEntryType(arEntry);
+    return entry;
+  }
+  Iterator begin() const {
+    return pCurrHeadPos == pCurrAddPos
+               ? end()
+               : Iterator(pHead ? reinterpret_cast<TEntryType *>(pCurrHeadPos)
+                                : 0,
+                          pHead);
+  }
+  Iterator end() const {
+    TEntryType *entry = reinterpret_cast<TEntryType *>(pCurrAddPos);
+    if (pCurr && entry >= PageEndT(pCurr) && pCurr->pNext)
+      entry = reinterpret_cast<TEntryType *>(pCurr->pNext);
+    return Iterator(entry, 0);
+  }
+
+private:
+  static const char *PageEnd(const Page *apPage) {
+    return apPage->cBuffer + sizeof(apPage->cBuffer);
+  }
+  static const TEntryType *PageEndT(const Page *apPage) {
+    return reinterpret_cast<const TEntryType *>(PageEnd(apPage));
+  }
+  void *Reserve() {
+    if (!pCurr || pCurrAddPos == PageEnd(pCurr)) {
+      Page *page;
+      if (pAvail) {
+        page = pAvail;
+        pAvail = page->pNext;
+      } else {
+        page = static_cast<Page *>(TAllocatorType::Allocate(sizeof(Page)));
+      }
+      if (page) {
+        page->pNext = 0;
+        *ppTail = page;
+        ppTail = &page->pNext;
+        pCurr = page;
+      } else {
+        page = 0;
+        pCurr = 0;
+      }
+      pCurrAddPos = reinterpret_cast<char *>(page);
+      if (!pCurrHeadPos)
+        pCurrHeadPos = reinterpret_cast<char *>(page);
+    }
+    ++Size;
+    void *result = pCurrAddPos;
+    pCurrAddPos = reinterpret_cast<char *>(result) + sizeof(TEntryType);
+    return result;
+  }
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  char *pCurrAddPos;
+  char *pCurrHeadPos;
+  unsigned int Size;
+};
+
+namespace BSResource {
+
+class Location;
+
+// src: PDB 1.10.155 (the file identifier: file and extension words)
+struct FileID {
+  unsigned int uiFile;
+  unsigned int uiExt;
+  FileID(unsigned int auiFile, unsigned int auiExt);
+  unsigned __int64 QFileAndExt() const {
+    return ((unsigned __int64)uiExt << 32) | uiFile;
+  }
+  void SetFileAndExt(unsigned __int64 aulFileAndExt) {
+    uiFile = (unsigned int)aulFileAndExt;
+    uiExt = (unsigned int)(aulFileAndExt >> 32);
+  }
+  const FileID &operator=(const FileID &aRhs) {
+    uiFile = aRhs.uiFile;
+    uiExt = aRhs.uiExt;
+    return *this;
+  }
+};
+
+// src: PDB 1.10.155 (the resource identifier: the file identifier base and the directory word)
+struct ID : FileID {
+  unsigned int uiDir;
+  ID(unsigned int auiDir, unsigned int auiFile, unsigned int auiExt)
+      : FileID(auiFile, auiExt), uiDir(auiDir) {}
+  const ID &operator=(const ID &aRhs) {
+    uiDir = aRhs.uiDir;
+    SetFileAndExt(aRhs.QFileAndExt());
+    return *this;
+  }
+};
+
+} // namespace BSResource
+
+namespace BSBTreeFile {
+
+// src: PDB 1.10.155 (the tree policy for the archive index: the entry and key types are carried as typedefs here)
+template <typename TEntryType, typename TKeyType, unsigned int PageSizeC>
+struct PGFSEDL {
+  typedef TEntryType EntryType;
+  typedef TKeyType KeyType;
+};
+
+// src: PDB 1.10.155 (the tree: its cursor, page pointer and members; the cursor release and the declared calls)
+template <typename TPagerType, typename TPolicyType, unsigned int DepthC>
+class BPTree {
+public:
+  struct PagePtr {
+    void *pV;
+  };
+  struct Cursor {
+    struct PageEntry {
+      PagePtr pPage;
+      unsigned __int64 uiPageIndex;
+    };
+    PageEntry PageA[DepthC];
+    unsigned int uiPosA[DepthC];
+    unsigned int uiDepth;
+  };
+  TPagerType *pFPol;
+  PagePtr pRoot;
+  unsigned __int64 uiRootPageIndex;
+  unsigned int uiActive;
+  unsigned int uiDepth;
+  bool CursorGoto(Cursor &arCursor,
+                  const typename TPolicyType::KeyType &arKey) const;
+  bool CursorNext(Cursor &arCursor,
+                  typename TPolicyType::EntryType &arEntry) const;
+  bool CursorInsertAt(Cursor &arCursor,
+                      const typename TPolicyType::EntryType &arEntry,
+                      typename TPolicyType::EntryType &arPrevEntry,
+                      bool abFound);
+  void CursorRelease(Cursor &arCursor) const {
+    if (arCursor.uiDepth) {
+      unsigned int index = arCursor.uiDepth - 1;
+      do {
+        arCursor.PageA[index].uiPageIndex = 0;
+        arCursor.uiPosA[index] = 0;
+      } while (index--);
+      arCursor.uiDepth = 0;
+    }
+  }
+};
+
+} // namespace BSBTreeFile
+
+namespace BSResource {
+namespace Archive2 {
+// src: PDB 1.10.155 (the archive index: its pager, entry records, cursor with entry, tree and lock; the gap before the tree is ours)
+class Index {
+public:
+  class Pager {
+    unsigned int unknown000;
+  };
+  struct Chunk {
+    unsigned __int64 DataFileOffset;
+    unsigned int CompressedSize;
+    unsigned int UncompressedSize;
+  };
+  struct Loose {
+    BSResource::Location *pLocation;
+    BSFixedString NameText;
+  };
+  struct EntryHeader {
+    ID NameID;
+    unsigned char DataFileIndex;
+    unsigned char ChunkCount;
+    unsigned short ChunkOffsetOrType;
+    EntryHeader(const EntryHeader &arOther)
+        : NameID(arOther.NameID), DataFileIndex(arOther.DataFileIndex),
+          ChunkCount(arOther.ChunkCount),
+          ChunkOffsetOrType(arOther.ChunkOffsetOrType) {}
+  };
+  class Entry : public EntryHeader {
+  public:
+    char Buffer[16];
+    BSFixedString StringName;
+    Entry(const Entry &arRhs)
+        : EntryHeader(arRhs), StringName(arRhs.StringName) {
+      if (arRhs.QIsChunk())
+        new (Buffer) Chunk(*arRhs.QChunk());
+      else
+        new (Buffer) Loose(*arRhs.QLoose());
+    }
+    bool QIsChunk() const { return ChunkOffsetOrType != 0; }
+    Chunk *QChunk() { return reinterpret_cast<Chunk *>(Buffer); }
+    const Chunk *QChunk() const {
+      return reinterpret_cast<const Chunk *>(Buffer);
+    }
+    Loose *QLoose() { return reinterpret_cast<Loose *>(Buffer); }
+    const Loose *QLoose() const {
+      return reinterpret_cast<const Loose *>(Buffer);
+    }
+  };
+  class CursorWithEntry
+      : public BSBTreeFile::BPTree<
+            Pager, BSBTreeFile::PGFSEDL<Entry, ID, 4096>, 16>::Cursor {
+  public:
+    Entry E;
+  };
+  unsigned char unknown000[0x1c38];
+  BSBTreeFile::BPTree<Index::Pager,
+                      BSBTreeFile::PGFSEDL<Index::Entry, ID, 4096>, 16>
+      Tr;
+  BSReadWriteLock Lock;
+};
+} // namespace Archive2
+
+namespace SDirectory2 {
+class Cursor;
+// src: PDB 1.10.155 (the thread cursor: only the cursor access is declared)
+class ThreadCursor {
+public:
+  Cursor *GetCursor();
+};
+// src: PDB 1.10.155 (the directory cursor: the cursor with entry base and the index pointer)
+class Cursor : public Archive2::Index::CursorWithEntry {
+public:
+  Archive2::Index *pIndex;
+};
+
+extern "C" ThreadCursor *BSTSingletonSDMBase_pinstanceS_SDirectory2;
+
+// src: PC_PDB_2019 0x141b721a0
+void ReplicateDirTo(const ID &arSourceDirID, const ID &arDestDirID,
+                    bool abFilterExt, unsigned int aExtFilter) {
+  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32> arena;
+  Cursor *cursor = BSTSingletonSDMBase_pinstanceS_SDirectory2->GetCursor();
+  cursor->pIndex->Lock.LockForRead();
+  cursor->pIndex->Tr.CursorGoto(*cursor, arSourceDirID);
+  while (cursor->pIndex->Tr.CursorNext(*cursor, cursor->E)) {
+    if (cursor->E.NameID.uiDir != arSourceDirID.uiDir)
+      break;
+    if (!abFilterExt || cursor->E.NameID.uiExt == aExtFilter)
+      arena.Allocate(cursor->E);
+  }
+  cursor->pIndex->Tr.CursorRelease(*cursor);
+  cursor->pIndex->Lock.UnlockRead();
+
+  cursor = BSTSingletonSDMBase_pinstanceS_SDirectory2->GetCursor();
+  cursor->pIndex->Lock.LockForWrite();
+  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc,
+                 32>::Iterator it = arena.begin();
+  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc,
+                 32>::Iterator end = arena.end();
+  for (; it != end; ++it) {
+    Archive2::Index::Entry *entry = it.pCurrPos;
+    entry->NameID = ID(arDestDirID.uiDir, entry->NameID.uiFile, entry->NameID.uiExt);
+    Archive2::Index *index = cursor->pIndex; // Q14: kept for the bytes (the PDB lists no such local); 988 B with it (exact), 988 B without it with 88 bytes differing
+    index->Tr.CursorInsertAt(*cursor, *entry, cursor->E,
+                             index->Tr.CursorGoto(*cursor, entry->NameID));
+  }
+  cursor->pIndex->Tr.CursorRelease(*cursor);
+  cursor->pIndex->Lock.UnlockWrite();
+}
+} // namespace SDirectory2
+} // namespace BSResource
+}   // namespace ns_BSResource_SDirectory2_ReplicateDirTo
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+
 // @f4 0x141b72a50
-namespace ns_lambda_427b6610_operator_call {
+namespace ns_BSResourceArchive2_lambda_427b6610_operator_call {
 class BSFixedString {
 public:
     BSFixedString(const char* string);
@@ -1310,7 +1522,7 @@ public:
 };
 
 struct NameRegistry {
-    void BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(const BSFixedString& key, const BSFixedString& value);
+    void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const BSFixedString& key, const BSFixedString& value);
 };
 
 struct RegistryOwner {
@@ -1318,22 +1530,22 @@ struct RegistryOwner {
     NameRegistry registry;
 };
 
-extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_335;
+extern RegistryOwner* BSTSingletonSDMBase_pinstanceS_Archive2;
 
 __forceinline void Register(NameRegistry& registry, const BSFixedString& string) {
-    registry.BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(string, string);
+    registry.BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(string, string);
 }
 
 struct NameRegistrar {
-    void lambda_427b6610_operator_call(const char* name);
+    void BSResourceArchive2_lambda_427b6610_operator_call(const char* name);
 };
 
 // Registers the name with itself.
-void NameRegistrar::lambda_427b6610_operator_call(const char* name) {
-    RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS_335;
+void NameRegistrar::BSResourceArchive2_lambda_427b6610_operator_call(const char* name) {
+    RegistryOwner* owner = BSTSingletonSDMBase_pinstanceS_Archive2;
     Register(owner->registry, BSFixedString(name));
 }
-}   // namespace ns_lambda_427b6610_operator_call
+}   // namespace ns_BSResourceArchive2_lambda_427b6610_operator_call
 
 // @f4 0x141b72b60
 namespace ns_ClearArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator {
@@ -1491,7 +1703,7 @@ void ClearArray(BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator
 }   // namespace ns_ClearArray_BSResource_SDirectory2_Cursor_BSTArrayHeapAllocator
 
 // @f4 0x141b73300
-namespace ns_BSTArray_ForEach_BSResourceArchive2 {
+namespace ns_BSTArray_ForEach_SDirectory2 {
 namespace BSContainer {
     enum ForEachResult {
         Stop,
@@ -1610,7 +1822,7 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(F& functor)
 }
 
 template BSContainer::ForEachResult BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>::ForEach(BSContainer::ArrayElementDeleter<BSResource::SDirectory2::Cursor>&);
-}   // namespace ns_BSTArray_ForEach_BSResourceArchive2
+}   // namespace ns_BSTArray_ForEach_SDirectory2
 
 // @f4 0x141b736b0
 namespace ns_BSResource_TraverseNameTextList_lambda_31941621 {
@@ -2614,11 +2826,11 @@ struct Unknown_Owner {
     Unknown_Array names;
 };
 
-extern Unknown_Owner* BSTSingletonSDMBase_pinstanceS_335;
+extern Unknown_Owner* BSTSingletonSDMBase_pinstanceS_Archive2;
 
 // What is done with each name of the list: it is added to the owner's names.
 struct Unknown_AddName {
-    void operator()(const char* apName) const { BSTSingletonSDMBase_pinstanceS_335->names.Add(apName); }
+    void operator()(const char* apName) const { BSTSingletonSDMBase_pinstanceS_Archive2->names.Add(apName); }
 };
 
 // Calls arFunctor with every name of a comma-separated list, leading tabs and spaces skipped.
@@ -2722,11 +2934,11 @@ struct ArchiveManager : ArchiveManagerBase
     NameSet names;
 };
 
-extern "C" ArchiveManager* BSTSingletonSDMBase_pinstanceS_335;
+extern "C" ArchiveManager* BSTSingletonSDMBase_pinstanceS_Archive2;
 
 struct NameCollectorFunctor
 {
-    void operator()(const char* apName) const { BSTSingletonSDMBase_pinstanceS_335->AddName(apName); }
+    void operator()(const char* apName) const { BSTSingletonSDMBase_pinstanceS_Archive2->AddName(apName); }
 };
 
 namespace BSResource
@@ -2786,7 +2998,7 @@ template void TraverseNameTextList<NameCollectorFunctor>(const char*, const Name
 }   // namespace ns_BSResource_TraverseNameTextList_lambda_427b6610
 
 // @f4 0x141b73ff0
-namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2 {
+namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer {
 class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
@@ -2840,7 +3052,7 @@ namespace BSResource {
                 : Stream(file.object->size, flags), file(file), reader(reader), pending(0), name(name) {}
             virtual ~AsyncReaderStream();
 
-            AsyncReaderStream* BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name);
+            AsyncReaderStream* BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name);
 
             ArchivePointer<ArchiveFile> file;
             void* reader;
@@ -2849,16 +3061,16 @@ namespace BSResource {
         };
 
         // Constructs the stream in place.
-        AsyncReaderStream* AsyncReaderStream::BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name) {
+        AsyncReaderStream* AsyncReaderStream::BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name) {
             this->AsyncReaderStream::AsyncReaderStream(file, reader, flags, name);
             return this;
         }
     }
 }
-}   // namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2
+}   // namespace ns_BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer
 
 // @f4 0x141b74500
-namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResource_ID_BSResource_Archive2_Index_Loose {
+namespace ns_BSResource_Archive2_Index_Entry_ctor_Loose {
 class BSFixedString {public:const char* data;BSFixedString();BSFixedString(BSFixedString&&);~BSFixedString();BSFixedString& operator=(const BSFixedString&);};
 namespace BSResource {
 struct FileID {unsigned uiFile,uiExt;};struct ID:FileID {unsigned uiDir;ID(const ID& other){uiFile=other.uiFile;uiExt=other.uiExt;uiDir=other.uiDir;}};class Location;
@@ -2872,7 +3084,7 @@ Index::Entry::Entry(const ID& arNameID,Loose&& amLoose):EntryHeader(arNameID){ne
 }}
 
 
-}   // namespace ns_BSResource_Archive2_Index_Entry_ctor_BSResource_ID_BSResource_Archive2_Index_Loose
+}   // namespace ns_BSResource_Archive2_Index_Entry_ctor_Loose
 
 // @f4 0x141b74db0
 namespace ns_BSResource_SDirectory2_ThreadCursor_ctor {
@@ -2885,7 +3097,7 @@ extern "C" {
 }
 
 extern const void* const BSTEventSink_BSThreadEvent_ThreadEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_336;
+extern void* BSTSingletonSDMBase_pinstanceS_SDirectory2;
 extern const void* const BSResource_SDirectory2_ThreadCursor_vftable[];
 extern uint32_t (*imp_TlsAlloc)();
 
@@ -2934,9 +3146,9 @@ namespace BSResource
         reinterpret_cast<const void**>(this)[0] = BSTEventSink_BSThreadEvent_ThreadEvent_vftable;
         void* singleton = reinterpret_cast<uint8_t*>(this) + 8;
         if (singleton) {
-            BSTSingletonSDMBase_pinstanceS_336 = reinterpret_cast<uint8_t*>(singleton) - 8;
+            BSTSingletonSDMBase_pinstanceS_SDirectory2 = reinterpret_cast<uint8_t*>(singleton) - 8;
         } else {
-            BSTSingletonSDMBase_pinstanceS_336 = nullptr;
+            BSTSingletonSDMBase_pinstanceS_SDirectory2 = nullptr;
         }
         reinterpret_cast<const void**>(this)[0] = BSResource_SDirectory2_ThreadCursor_vftable;
         Lock = 0;
@@ -3314,7 +3526,7 @@ static_assert(offsetof(BSResource::Archive2::Index,DataFileCount)==7216,"Data fi
 }   // namespace ns_BSResource_Archive2_Index_AddDataFromReader
 
 // @f4 0x141b76ed0
-namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_BSResourceArchive2 {
+namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_Archive2 {
 // src: PC_PDB_2019 0x141b76ed0
 namespace BSResource {
 struct FileID {
@@ -3501,7 +3713,7 @@ bool PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>::Balanced
     return bResult;
 }
 }
-}   // namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_BSResourceArchive2
+}   // namespace ns_BSBTreeFile_PGFSEDL_BalancedInsert_Archive2
 
 // @f4 0x141b78800
 namespace ns_BSResource_SDirectory2_ThreadCursor_GetCursor {
@@ -3606,7 +3818,7 @@ struct Directory2Root {
   void *pVTable;
   char pager[1];
 };
-extern Directory2Root *BSTSingletonSDMBase_pinstanceS_335;
+extern Directory2Root *BSTSingletonSDMBase_pinstanceS_Archive2;
 
 struct Cursor : BSBTreeFile::IndexTree::Cursor {
   unsigned __int64 uiOffset;
@@ -3653,7 +3865,7 @@ public:
 Cursor *ThreadCursor::GetCursor() {
   Cursor *pCursor = static_cast<Cursor *>(TlsGetValue(TlsSlot));
   if (!pCursor) {
-    pCursor = new Cursor(BSTSingletonSDMBase_pinstanceS_335);
+    pCursor = new Cursor(BSTSingletonSDMBase_pinstanceS_Archive2);
     TlsSetValue(TlsSlot, pCursor);
     BSAutoLockNR<BSNonReentrantSpinLock> lock(Lock);
     CursorA.Add(pCursor);
@@ -3666,7 +3878,7 @@ Cursor *ThreadCursor::GetCursor() {
 }   // namespace ns_BSResource_SDirectory2_ThreadCursor_GetCursor
 
 // @f4 0x141b78e80
-namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_BSResourceArchive2 {
+namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_Archive2 {
 namespace BSResource {
 struct FileID {
     uint32_t uiFile, uiExt;
@@ -3741,10 +3953,10 @@ void PGFSEDL<ArchiveEntry, BSResource::ID, 4096>::InsertSplit(LeafNode* __restri
     }
 }
 }
-}   // namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_BSResourceArchive2
+}   // namespace ns_BSBTreeFile_PGFSEDL_InsertSplit_Archive2
 
 // @f4 0x141b7a0c0
-namespace ns_BSResource_Archive2_Index_ProcessEvent_BSResourceArchive2 {
+namespace ns_BSResource_Archive2_Index_ProcessEvent_ClearRegistryEvent {
 extern "C" unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA;
 
 class BSReadWriteLock {
@@ -3919,17 +4131,17 @@ uint32_t Index::Clear() {
 
 }
 }
-}   // namespace ns_BSResource_Archive2_Index_ProcessEvent_BSResourceArchive2
+}   // namespace ns_BSResource_Archive2_Index_ProcessEvent_ClearRegistryEvent
 
 // @f4 0x141b7a2b0
-namespace ns_BSResource_Archive2_Index_ProcessEvent_BSResourceArchive2_2 {
+namespace ns_BSResource_Archive2_Index_ProcessEvent_RegisteredEvent {
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under one memory context.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -4127,7 +4339,7 @@ BSEventNotifyControl Index::ProcessEvent(const RegisteredEvent& arEvent, BSTEven
 
 }
 }
-}   // namespace ns_BSResource_Archive2_Index_ProcessEvent_BSResourceArchive2_2
+}   // namespace ns_BSResource_Archive2_Index_ProcessEvent_RegisteredEvent
 
 // @f4 0x141b7a7b0
 namespace ns_BSResource_Archive2_Manager_RegisterBSA {

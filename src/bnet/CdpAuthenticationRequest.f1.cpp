@@ -17,8 +17,8 @@ struct HttpResp
 struct JsonObject;
 
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
-extern const char string_2914[];
-extern const char string_3157[];
+extern const char str_token[];
+extern const char str_token_not_found_in_Json[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 // src: reasoned name for the string constructed from the authentication token.
@@ -89,7 +89,7 @@ struct JsonToken
     const char* value;
     size_t length;
 
-    TokenText bnet_JsonSubString_str_12();
+    TokenText bnet_JsonSubString_str_1800_1();
 };
 
 uint64_t HttpStatusToResult(int statusCode, int serviceError, int responseKind); // src: reasoned name in the symbol map
@@ -138,12 +138,12 @@ namespace bnet
         uint64_t status;
     };
 
-    struct CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95
+    struct CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult
     {
         CdpAuthenticationResult* result;
         void (*deleter)(CdpAuthenticationResult*);
-        explicit CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95(CdpAuthenticationResult*& result);
-        ~CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95();
+        explicit CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult(CdpAuthenticationResult*& result);
+        ~CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult();
     };
 
     // src: RTTI
@@ -153,12 +153,12 @@ namespace bnet
         virtual ~CdpAuthenticationRequest();
         virtual void Begin();
         virtual void Cancel();
-        virtual CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95 ApplyResponse(HttpResp* response);
-        virtual CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95 CompleteWithError(uint64_t status);
+        virtual CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult ApplyResponse(HttpResp* response);
+        virtual CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult CompleteWithError(uint64_t status);
         virtual void Complete();
         virtual void LogError(const char* message);
 
-        void bnet_HttpRequest_SetResponseInfo_25(HttpResp* response);
+        void bnet_HttpRequest_SetResponseInfo_CdpAuthenticationResult(HttpResp* response);
         __forceinline void SetToken(OwnedToken&& replacement)
         {
             CdpAuthenticationResult* completed = result;
@@ -173,9 +173,9 @@ namespace bnet
 }
 
 // src: reasoned response handler for the authentication token.
-bnet::CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95 bnet::CdpAuthenticationRequest::ApplyResponse(HttpResp* response)
+bnet::CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult bnet::CdpAuthenticationRequest::ApplyResponse(HttpResp* response)
 {
-    bnet_HttpRequest_SetResponseInfo_25(response);
+    bnet_HttpRequest_SetResponseInfo_CdpAuthenticationResult(response);
 
     const int statusCode = response->statusCode;
     const uint64_t status = HttpStatusToResult(statusCode, bnet_HttpResponse_GetCode(response), 1);
@@ -188,16 +188,16 @@ bnet::CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95 bnet::Cdp
     JsonToken token;
     token.value = nullptr;
     token.length = 0;
-    if (bnet_ElementNode_GetString(bnet_HttpResponse_GetData(response), string_2914, &token) != 0)
+    if (bnet_ElementNode_GetString(bnet_HttpResponse_GetData(response), str_token, &token) != 0)
     {
-        LogError(string_3157);
+        LogError(str_token_not_found_in_Json);
         return CompleteWithError(0x2000000000005ULL);
     }
 
-    FixedString tokenText(std::move(token.bnet_JsonSubString_str_12()));
+    FixedString tokenText(std::move(token.bnet_JsonSubString_str_1800_1()));
     result->status = status;
     void* allocation = bnet_impl_Memory_s_allocator(sizeof(HeapToken));
     SetToken(bnet_impl_UniquePtrFactory_Create_bnet_CdpAuthenticationResult(new (allocation) HeapToken(std::move(tokenText))));
-    return CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_95(result);
+    return CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult(result);
 }
 }   // namespace ns_bnet_CdpAuthenticationRequest_ApplyResponse

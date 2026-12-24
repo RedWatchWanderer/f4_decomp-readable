@@ -35,19 +35,19 @@ enum MEM_CONTEXT : int
     kAnimationController = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -101,10 +101,10 @@ NiObject* NiLookAtInterpolator::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c3e4c0
 namespace ns_NiLookAtInterpolator_CreateObject {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     int32_t saved;
 };
 
@@ -248,7 +248,7 @@ public:
 };
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 class NiInterpolator : public NiObject {
 public:
@@ -276,7 +276,7 @@ NiLookAtInterpolator::~NiLookAtInterpolator()
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     m_kLookAtName = BSFixedString_QEmptyString_empty;
@@ -319,11 +319,11 @@ struct NiLookAtInterpolator : NiInterpolator
 };
 
 extern const char* BSFixedString_QString(const BSFixedString* name);
-extern BSFixedString* BSFixedString_operator_assign_BSFixedString(BSFixedString* destination, const BSFixedString* source);
+extern BSFixedString* BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 extern int atexit_atonexit(void (*cleanup)());
 
@@ -333,17 +333,17 @@ bool NiLookAtInterpolator::ResolveLookAtName()
     const char* name = BSFixedString_QString(&lookAt->name);
     if (name)
     {
-        BSFixedString_operator_assign_BSFixedString(&lookAtName, &BSFixedString(name));
+        BSFixedString_operator_assign(&lookAtName, &BSFixedString(name));
         lookAt = 0;
         return true;
     }
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign_BSFixedString(&lookAtName, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&lookAtName, &BSFixedString_QEmptyString_empty);
     return false;
 }
 }   // namespace ns_NiLookAtInterpolator_SetUpDependencies

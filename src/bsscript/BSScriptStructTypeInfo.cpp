@@ -10,7 +10,7 @@
 // @f4 0x142719c50
 namespace ns_BSScript_StructTypeInfo_dtor {
 extern "C" void* BSScript_StructTypeInfo_vftable;
-extern "C" void BSTScatterTableBase_dtor_BSSystemFileStreamer(void* self);
+extern "C" void BSTScatterTableBase_dtor_BSFixedString_uint(void* self);
 extern "C" void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSScript_IComplexType_dtor(void* self);
@@ -31,7 +31,7 @@ struct StructTypeInfo {
 extern "C" void BSScript_StructTypeInfo_dtor(StructTypeInfo* self)
 {
     self->vtable = &BSScript_StructTypeInfo_vftable;
-    BSTScatterTableBase_dtor_BSSystemFileStreamer(reinterpret_cast<uint8_t*>(self) + 0x40);
+    BSTScatterTableBase_dtor_BSFixedString_uint(reinterpret_cast<uint8_t*>(self) + 0x40);
     BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
     RefCounted* ref = *reinterpret_cast<RefCounted**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     if (ref != nullptr) {
@@ -91,15 +91,15 @@ struct Object {
     char member[0x28];  // 40
     int32_t state;      // 68
 };
-bool BSTScatterTableBase_QContainsKeyImpl_BSScriptStructTypeInfo(void* member, void* key, bool flag);
+bool BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(void* member, void* key, bool flag);
 
-// False when not in state 3 and the flag is set; otherwise asks BSTScatterTableBase_QContainsKeyImpl_BSScriptStructTypeInfo for the member at +0x40.
+// False when not in state 3 and the flag is set; otherwise asks BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint for the member at +0x40.
 bool BSScript_StructTypeInfo_HasVariable(Object* object, void* key, bool flag)
 {
     if (object->state != 3 && flag) {
         return false;
     }
-    return BSTScatterTableBase_QContainsKeyImpl_BSScriptStructTypeInfo(object->member, key, flag);
+    return BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint(object->member, key, flag);
 }
 }   // namespace ns_BSScript_StructTypeInfo_HasVariable
 
@@ -417,7 +417,7 @@ struct HashMap
     uint32_t  m_uiState;        // +0x68
 };
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* pOut, uint64_t uiKey, uint32_t uiSeed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* pOut, uint64_t uiKey, uint32_t uiSeed);
 
 // Walks one bucket chain and reports the matching bucket.  src: reasoned name
 static __forceinline bool FindEntry(HashMap* self, uint32_t uiHash, const uint64_t* pKey,
@@ -463,7 +463,7 @@ uint32_t BSScript_StructTypeInfo_GetVariableUserFlags(HashMap* self, const uint6
     if (self->m_uiState == 3 || !bSkip)
     {
         uint32_t uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, *pKey, 0);
+        BSCRC32_GenerateCRC_uint64(&uiHash, *pKey, 0);
 
         MapEntry* pFound = 0;
         if (FindEntry(self, uiHash, pKey, &pFound))
@@ -479,7 +479,7 @@ uint32_t BSScript_StructTypeInfo_GetVariableUserFlags(HashMap* self, const uint6
 }   // namespace ns_BSScript_StructTypeInfo_GetVariableUserFlags
 
 // @f4 0x142719e90
-namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_BSFixedString_bool {
+namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_BSFixedString {
 // src: PC_PDB_2019 0x142719e90
 // BSScript/BSScriptStructTypeInfo.cpp
 
@@ -738,10 +738,10 @@ bool BSScript::StructTypeInfo::GetVariableIsConst(const BSFixedString& asName, b
     }
     return false;
 }
-}   // namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_BSFixedString_bool
+}   // namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_BSFixedString
 
 // @f4 0x142719f50
-namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_u_int_bool {
+namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_uint {
 struct Entry {
     char pad00[0x24];
     bool flag;  // 24
@@ -767,7 +767,7 @@ bool BSScript_StructTypeInfo_GetVariableIsConst(Object* object, uint32_t index, 
     }
     return false;
 }
-}   // namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_u_int_bool
+}   // namespace ns_BSScript_StructTypeInfo_GetVariableIsConst_uint
 
 // @f4 0x142719f80
 namespace ns_BSScript_StructTypeInfo_VariableHasUserFlag {
@@ -1421,11 +1421,11 @@ struct Object
     unsigned char m38; // +0x38
 };
 
-void BSTHashMapBase_CopyTo_BSScriptStructTypeInfo(void*);
+void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(void*);
 
 void BSScript_StructTypeInfo_GetVariableHash(Object* apArg1)
 {
-    BSTHashMapBase_CopyTo_BSScriptStructTypeInfo(&apArg1->m38);
+    BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(&apArg1->m38);
 }
 }   // namespace ns_BSScript_StructTypeInfo_GetVariableHash
 
@@ -1469,7 +1469,7 @@ struct ScriptType {
 // Destroys one script variable.  src: traced callee
 extern "C" void BSScript_Variable_Cleanup(ScriptVariable* variable);
 // Releases the property's value pair.  src: traced callee
-extern "C" void BSTScatterTableKernel_NoOpFunctor_BSSystemFileStreamer(ScriptProperty* property, void* value);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(ScriptProperty* property, void* value);
 
 // Clears the type's variable array and property array.  src: reasoned name
 void ClearScriptType(ScriptType* self)
@@ -1492,7 +1492,7 @@ void ClearScriptType(ScriptType* self)
         while (count != 0) {
             --count;
             if (property->m_field10 != 0) {
-                BSTScatterTableKernel_NoOpFunctor_BSSystemFileStreamer(property, &property->m_pad08);
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(property, &property->m_pad08);
                 property->m_field10 = 0;
                 property->m_name.~BSFixedString();
             }
@@ -1549,27 +1549,27 @@ void StructTypeInfo::ReserveVarSize(uint32_t aSize)
 }   // namespace ns_BSScript_StructTypeInfo_ReserveVarSize
 
 // @f4 0x14271a810
-namespace ns_lambda_a6bb97b0_operator_call {
+namespace ns_BSScriptStructTypeInfo_lambda_a6bb97b0_operator_call {
 struct Context {
     bool* matched;   // 00
     int32_t* key;    // 08
     void* result;    // 10
 };
-void BSFixedString_operator_assign_BSFixedString(void* result, void* item);
+void BSFixedString_operator_assign(void* result, void* item);
 
 // Records whether the value matches the key, copying the item into the result when it does; true while unmatched.
-bool lambda_a6bb97b0_operator_call(Context* context, void* item, int32_t value)
+bool BSScriptStructTypeInfo_lambda_a6bb97b0_operator_call(Context* context, void* item, int32_t value)
 {
     *context->matched = value == *context->key;
     if (*context->matched) {
-        BSFixedString_operator_assign_BSFixedString(context->result, item);
+        BSFixedString_operator_assign(context->result, item);
     }
     return *context->matched == 0;
 }
-}   // namespace ns_lambda_a6bb97b0_operator_call
+}   // namespace ns_BSScriptStructTypeInfo_lambda_a6bb97b0_operator_call
 
 // @f4 0x14271a870
-namespace ns_lambda_d578e8a3_operator_call {
+namespace ns_BSScriptStructTypeInfo_lambda_d578e8a3_operator_call {
 // permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
 // BSScript: writes a default value for one parameter type into the next
 // argument slot of the calling stack.
@@ -1582,7 +1582,7 @@ namespace BSScript
 	class Variable;
 }
 
-int lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* a_arg);
+int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* a_arg);
 
 namespace BSScript
 {
@@ -1601,7 +1601,7 @@ namespace BSScript
 		uint64_t m_value;     // 0x08
 
 	private:
-		friend int ns_lambda_d578e8a3_operator_call::lambda_d578e8a3_operator_call(TypeConversionCursor*, TypeInfo*);
+		friend int ns_BSScriptStructTypeInfo_lambda_d578e8a3_operator_call::BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor*, TypeInfo*);
 
 		void Assign(const Variable& a_rhs);
 	};
@@ -1643,7 +1643,7 @@ struct TypeConversionCursor
 	BSScript::Variable** m_cursor;
 };
 
-int lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* a_arg)
+int BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSScript::TypeInfo* a_arg)
 {
 	unsigned int raw;
 	raw = a_arg->GetRawType();
@@ -1682,10 +1682,10 @@ int lambda_d578e8a3_operator_call(TypeConversionCursor* __restrict a_cursor, BSS
 	*a_cursor->m_cursor += (int64_t)1;
 	return 1;
 }
-}   // namespace ns_lambda_d578e8a3_operator_call
+}   // namespace ns_BSScriptStructTypeInfo_lambda_d578e8a3_operator_call
 
 // @f4 0x14271a910
-namespace ns_BSTHashMapBase_CopyTo_BSScriptStructTypeInfo {
+namespace ns_BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable {
 // Private stand-ins for the engine types the shared headers do not carry yet.
 // The owning object holds a name table at offset 0x08.
 
@@ -1719,12 +1719,12 @@ struct NameOwner {
     NameTable table;  // 0x08
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BSScriptStack(NameEntry* entry, void* value);
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(NameEntry* entry, void* value);
 void ScrapHeap_Deallocate(void* heap, void* memory);
-void BSTScatterTableBase_ForEachImpl_BSScriptStructTypeInfo(NameTable* table, NameOwner** owner);
+void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(NameTable* table, NameOwner** owner);
 
-// src: BSTHashMapBase_CopyTo_BSScriptStructTypeInfo
-void BSTHashMapBase_CopyTo_BSScriptStructTypeInfo(NameOwner* self, NameOwner* other)
+// src: BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable
+void BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable(NameOwner* self, NameOwner* other)
 {
     if (self == other)
         return;
@@ -1735,7 +1735,7 @@ void BSTHashMapBase_CopyTo_BSScriptStructTypeInfo(NameOwner* self, NameOwner* ot
         while (count > 0) {
             --count;
             if (entry->ptr10 != 0) {
-                BSTScatterTableKernel_NoOpFunctor_BSScriptStack(entry, &entry->unk08);
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(entry, &entry->unk08);
                 entry->ptr10 = 0;
                 entry->name.~BSFixedString();
             }
@@ -1751,12 +1751,12 @@ void BSTHashMapBase_CopyTo_BSScriptStructTypeInfo(NameOwner* self, NameOwner* ot
     other->table.unk10 = 0;
     other->table.unk14 = 0;
     NameOwner* source = other;
-    BSTScatterTableBase_ForEachImpl_BSScriptStructTypeInfo(&self->table, &source);
+    BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(&self->table, &source);
 }
-}   // namespace ns_BSTHashMapBase_CopyTo_BSScriptStructTypeInfo
+}   // namespace ns_BSTHashMapBase_CopyTo_BSFixedString_BSTDefaultScrapScatterTable
 
 // @f4 0x14271a9e0
-namespace ns_BSTArray_ForEach_lambda_d578e8a3 {
+namespace ns_BSTArray_ForEach_StructTypeInfo {
 struct Element
 {
     uint8_t unknown000[0x28];
@@ -1765,36 +1765,36 @@ struct Element
 class Visitor
 {
 public:
-    uint32_t lambda_d578e8a3_operator_call(Element* element);
+    uint32_t BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(Element* element);
 };
 
 class ElementArray
 {
 public:
-    uint32_t BSTArray_ForEach_lambda_d578e8a3(Visitor* visitor);
+    uint32_t BSTArray_ForEach_StructTypeInfo(Visitor* visitor);
 
     Element* data;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t ElementArray::BSTArray_ForEach_lambda_d578e8a3(Visitor* visitor)
+uint32_t ElementArray::BSTArray_ForEach_StructTypeInfo(Visitor* visitor)
 {
     uint32_t result = 1;
     Element* begin = count == 0 ? 0 : data;
     Element* end = count == 0 ? 0 : data + count;
     for (Element* element = begin; element != end; ++element)
     {
-        result = visitor->lambda_d578e8a3_operator_call(element);
+        result = visitor->BSScriptStructTypeInfo_lambda_d578e8a3_operator_call(element);
         if (result != 1)
             break;
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_lambda_d578e8a3
+}   // namespace ns_BSTArray_ForEach_StructTypeInfo
 
 // @f4 0x14271aa60
-namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptStructTypeInfo {
+namespace ns_BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable {
 struct HashKey {
     uint32_t value;
 };
@@ -1827,9 +1827,9 @@ struct VisitOwner {
     VisitState state;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(HashKey* hash, uint64_t key, uint32_t flags);
+void BSCRC32_GenerateCRC_uint64(HashKey* hash, uint64_t key, uint32_t flags);
 bool BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(VisitState* state, void* context, uint32_t hash, HashEntry* entry, uint64_t* value, void* out);
-void BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(VisitState* state);
+void BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(VisitState* state);
 
 static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
     return current < end && current->link == 0;
@@ -1837,18 +1837,18 @@ static inline bool IsEmpty(const HashEntry* current, const HashEntry* end) {
 
 static inline void VisitEntry(VisitState* state, HashEntry* current, uint64_t* value) {
     HashKey hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, current->key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, current->key, 0);
     uint32_t hashValue = hash.value;
     uint8_t discarded;
     if (!BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(state, state->field_20, hashValue, current, value, &discarded)) {
         do {
-            BSTScatterTableBase_Rehash_BSScriptObjectTypeInfo(state);
+            BSTScatterTableBase_Rehash_BSFixedString_uint_BSTScatterTableScrapAllocator(state);
         } while (!BSTScatterTableKernel_SetAt_BSScriptObjectTypeInfo(state, state->field_20, hashValue, current, value, &discarded));
     }
 }
 
 // Walks the occupied entries of a table, visiting each one.
-void BSTScatterTableBase_ForEachImpl_BSScriptStructTypeInfo(HashTable* table, VisitOwner** ownerRef) {
+void BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable(HashTable* table, VisitOwner** ownerRef) {
     HashEntry* last = 0;
     HashEntry* current = 0;
     HashEntry* end = 0;
@@ -1869,7 +1869,7 @@ void BSTScatterTableBase_ForEachImpl_BSScriptStructTypeInfo(HashTable* table, Vi
         } while (current < end && current->link == 0);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_BSTDefaultScatterTable_BSTDefaultScrapScatterTable
 
 // @f4 0x14271ab80
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0 {
@@ -1932,7 +1932,7 @@ public:
     // BSFixedString::QString  // src: modding community (Buffout 4 PDB)
     const char* BSFixedString_QString();
     // BSFixedString::operator=  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(BSFixedString& other);
 
     const char* data;
 };
@@ -1963,7 +1963,7 @@ struct FindName {
     {
         found = index == wanted;
         if (found) {
-            name.BSFixedString_operator_assign_BSFixedString(key);
+            name.BSFixedString_operator_assign(key);
         }
         return found ? BSContainer::kStop : BSContainer::kContinue;
     }
@@ -2003,7 +2003,7 @@ void IndexTable::BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0<FindName>(FindN
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a6bb97b0
 
 // @f4 0x14271ac40
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptStructTypeInfo {
+namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_NoOpPreviousValueFunctor {
 struct HashEntry
 {
     unsigned long long key;     // 00
@@ -2019,7 +2019,7 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_GetAt_BSScriptStructTypeInfo(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_GetAt_BSFixedString_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
 {
     HashEntry* found = 0;
     if (entries) {
@@ -2039,7 +2039,7 @@ bool BSTScatterTableKernel_GetAt_BSScriptStructTypeInfo(HashTableHeader* table, 
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSFixedString_NoOpPreviousValueFunctor
 
 // @f4 0x14271acb0
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo {
@@ -2048,11 +2048,11 @@ struct FixedStr {
 };
 
 extern "C" {
-void BSFixedString_ctor_BSFixedString(FixedStr* dst, const FixedStr* src);
+void BSFixedString_ctor_2(FixedStr* dst, const FixedStr* src);
 }
 
 struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_BSSystemFileStreamer(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const uint32_t* value);
+extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const uint32_t* value);
 
 struct ScatterEntry {
     FixedStr key;
@@ -2060,15 +2060,15 @@ struct ScatterEntry {
     ScatterEntry* next;
 
     ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const uint32_t& newValue) {
-        BSFixedString_ctor_BSFixedString(&key, &newKey);
+        BSFixedString_ctor_2(&key, &newKey);
         value = newValue;
         next = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSSystemFileStreamer(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, void* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2099,13 +2099,13 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSSystemFileStreamer(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.pData, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_BSSystemFileStreamer(freeEntry, entry->next, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(freeEntry, entry->next, key, value);
                         entry->next = freeEntry;
                     } else {
                         while (home->next != entry) {
@@ -2113,7 +2113,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
                         home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry_BSSystemFileStreamer(entry, sentinel, key, value);
+                        BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(entry, sentinel, key, value);
                     }
                     result = true;
                 }
@@ -2125,7 +2125,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* k
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo
 
 // @f4 0x14271ae20
-namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptStructTypeInfo {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -2134,26 +2134,26 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BSSystemFileStreamer(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_BSFixedString_uint(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSScriptStructTypeInfo(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSSystemFileStreamer(table);
+        BSTScatterTableBase_Rehash_BSFixedString_uint(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableKernel
 
 // @f4 0x14271aee0
-namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScript_StructTypeInfo_StructVar {
+namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo {
 extern "C" void BSScript_Variable_Assign(void* self);
-extern "C" void BSFixedString_ctor_BSFixedString(void* dst, void* src);
+extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
 struct Cls {
     uint32_t unk00;
@@ -2165,7 +2165,7 @@ struct Cls {
     uint8_t unk24;
 };
 
-extern "C" Cls* BSScript_StructTypeInfo_StructVar_ctor_BSScript_StructTypeInfo_StructVar(Cls* self, Cls* src)
+extern "C" Cls* BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo(Cls* self, Cls* src)
 {
     uint64_t zero = 0;
     *(uint64_t*)self = zero;
@@ -2173,18 +2173,18 @@ extern "C" Cls* BSScript_StructTypeInfo_StructVar_ctor_BSScript_StructTypeInfo_S
     self->unk08 = zero;
     BSScript_Variable_Assign(self);
     self->unk10 = src->unk10;
-    BSFixedString_ctor_BSFixedString(&self->unk18, &src->unk18);
+    BSFixedString_ctor_2(&self->unk18, &src->unk18);
     self->unk20 = src->unk20;
     self->unk24 = src->unk24;
     return self;
 }
-}   // namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScript_StructTypeInfo_StructVar
+}   // namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScriptStructTypeInfo
 
 // @f4 0x14271af30
-namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScript_TypeInfo_u_int_bool_BSScript_Variable_BSFixedString {
+namespace ns_BSScript_StructTypeInfo_StructVar_ctor_TypeInfo {
 class BSFixedString;
 
-void BSFixedString_ctor_BSFixedString(void* string, const BSFixedString& other); // copy constructor
+void BSFixedString_ctor_2(void* string, const BSFixedString& other); // copy constructor
 
 // A value's type: a small type code, or a pointer to a complex type.
 union TypeInfo
@@ -2211,7 +2211,7 @@ struct Variable
 
 struct Record
 {
-    Record* BSScript_StructTypeInfo_StructVar_ctor_BSScript_TypeInfo_u_int_bool_BSScript_Variable_BSFixedString(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name);
+    Record* BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name);
 
     Variable value; // 0x00
     void*              owner; // 0x10
@@ -2221,19 +2221,19 @@ struct Record
 };
 
 // Constructor, written out by hand; the value is passed by value and destroyed here.
-Record* Record::BSScript_StructTypeInfo_StructVar_ctor_BSScript_TypeInfo_u_int_bool_BSScript_Variable_BSFixedString(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name)
+Record* Record::BSScript_StructTypeInfo_StructVar_ctor_TypeInfo(void* const& owner, uint32_t index, bool flag, Variable* value, const BSFixedString& name)
 {
     this->value.type.TypeInfo::TypeInfo(0);
     this->value.value = 0;
     this->value.BSScript_Variable_Assign(value);
     this->owner = owner;
-    BSFixedString_ctor_BSFixedString(&this->name, name);
+    BSFixedString_ctor_2(&this->name, name);
     this->index = index;
     this->flag = flag;
     value->BSScript_Variable_Cleanup();
     return this;
 }
-}   // namespace ns_BSScript_StructTypeInfo_StructVar_ctor_BSScript_TypeInfo_u_int_bool_BSScript_Variable_BSFixedString
+}   // namespace ns_BSScript_StructTypeInfo_StructVar_ctor_TypeInfo
 
 // @f4 0x14271afb0
 namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor {
@@ -2298,7 +2298,7 @@ void BSScript_StructTypeInfo_StructVar_dtor(void* param) {
 // @f4 0x14271b060
 namespace ns_BSScript_StructTypeInfo_StructVar_operator_assign {
 extern "C" void BSScript_Variable_Assign(void* self, void* other);
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* self, void* other);
+extern "C" void BSFixedString_operator_assign(void* self, void* other);
 
 extern "C" void* BSScript_StructTypeInfo_StructVar_operator_assign(void* self, void* other)
 {
@@ -2306,7 +2306,7 @@ extern "C" void* BSScript_StructTypeInfo_StructVar_operator_assign(void* self, v
     uint8_t* src = reinterpret_cast<uint8_t*>(other);
     BSScript_Variable_Assign(self, other);
     *reinterpret_cast<uint64_t*>(dst + 0x10) = *reinterpret_cast<uint64_t*>(src + 0x10);
-    BSFixedString_operator_assign_BSFixedString(dst + 0x18, src + 0x18);
+    BSFixedString_operator_assign(dst + 0x18, src + 0x18);
     *reinterpret_cast<uint32_t*>(dst + 0x20) = *reinterpret_cast<uint32_t*>(src + 0x20);
     dst[0x24] = src[0x24];
     return self;
@@ -2314,17 +2314,17 @@ extern "C" void* BSScript_StructTypeInfo_StructVar_operator_assign(void* self, v
 }   // namespace ns_BSScript_StructTypeInfo_StructVar_operator_assign
 
 // @f4 0x14271b0f0
-namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_u_int {
-void BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo(void*);
+namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTable {
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint(void*);
 
-int BSTHashMapBase_CopyKV_operator_call_BSFixedString_u_int(void* apArg1)
+int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTable(void* apArg1)
 {
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptObjectTypeInfo(v1);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint(v1);
     return 1;
 }
-}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_u_int
+}   // namespace ns_BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTable
 
 // @f4 0x14271b110
 namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
@@ -2332,12 +2332,12 @@ namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor {
 struct Child {virtual ~Child();long count;};inline void Release(Child* p){if(p && !_InterlockedDecrement(&p->count))delete p;}
 struct BSFixedString {void* data;~BSFixedString();};
 struct Member20 {void* field0;void* field8;void* field10;void* field18;void BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();};
-struct Member40 {void* field0;void BSTScatterTableBase_dtor_BSSystemFileStreamer();};
+struct Member40 {void* field0;void BSTScatterTableBase_dtor_BSFixedString_uint();};
 struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSScript_StructTypeInfo_vftable[];
 namespace BSScript {
 // src: original RTTI StructTypeInfo under BSScript. ABI storage prefix; member40 extent not asserted.
 struct StructTypeInfo {const void* vtable;void* field8;BSFixedString name;Child* child;Member20 member20;Member40 member40;void BSScript_IComplexType_dtor();StructTypeInfo* BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned);};
-StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSSystemFileStreamer();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(child);name.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+StructTypeInfo* StructTypeInfo::BSScript_StructTypeInfo_scalar_deleting_dtor(unsigned flags){vtable=BSScript_StructTypeInfo_vftable;member40.BSTScatterTableBase_dtor_BSFixedString_uint();member20.BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_dtor();Release(child);name.~BSFixedString();BSScript_IComplexType_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }
 }   // namespace ns_BSScript_StructTypeInfo_scalar_deleting_dtor
 
@@ -2394,7 +2394,7 @@ class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 void BSScript_Variable_Assign(Variable*, const Variable*);
-void BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString*);
+void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
 int32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 
 struct Functor {
@@ -2420,7 +2420,7 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
         *(uint32_t*)var = 0;
         BSScript_Variable_Assign(var, &value->value);
         item->unk10 = value->unk10;
-        BSFixedString_ctor_BSFixedString(&item->name, &value->name);
+        BSFixedString_ctor_2(&item->name, &value->name);
         item->unk20 = value->unk20;
         item->unk24 = value->unk24;
     }
@@ -2429,7 +2429,7 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
 }   // namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add
 
 // @f4 0x14271b2d0
-namespace ns_BSTArray_AddUninitialized_BSScriptStructTypeInfo {
+namespace ns_BSTArray_AddUninitialized_StructTypeInfo {
 struct BSScript_StructTypeInfo_StructVar;  // BSScript::StructTypeInfo::StructVar
 
 // BSTArray<BSScript::StructTypeInfo::StructVar, BSTArrayHeapAllocator>
@@ -2444,7 +2444,7 @@ uint32_t BSScript_StructTypeInfo_StructVarArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BSScript::StructTypeInfo::StructVar) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSScriptStructTypeInfo
+}   // namespace ns_BSTArray_AddUninitialized_StructTypeInfo
 
 // @f4 0x14271b310
 namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Clear {
@@ -2505,8 +2505,8 @@ void ScriptEntryArray::BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAl
 }   // namespace ns_BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14271b3a0
-namespace ns_BSTScatterTableBase_ClearImpl_BSScriptStructTypeInfo {
-extern "C" void BSTScatterTableKernel_NoOpFunctor_BSScriptStack(void* self, void* ptr);
+namespace ns_BSTScatterTableBase_ClearImpl_BSFixedString_uint {
+extern "C" void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(void* self, void* ptr);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void ScrapHeap_Deallocate(void* a, void* b);
 
@@ -2526,7 +2526,7 @@ struct Elem {
     void* unk10;
 };
 
-extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSScriptStructTypeInfo(Cls* self, uint8_t flag)
+extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSFixedString_uint(Cls* self, uint8_t flag)
 {
     Elem* elem = static_cast<Elem*>(self->unk20);
     uint32_t result = 0;
@@ -2536,7 +2536,7 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSScriptStructTypeInfo(Cls* se
             do {
                 --n;
                 if (elem->unk10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSScriptStack(elem, &elem->unk08);
+                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint_BSTScatterTableScrapAllocator(elem, &elem->unk08);
                     elem->unk10 = nullptr;
                     BSFixedString_dtor(elem);
                 }
@@ -2556,10 +2556,10 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_BSScriptStructTypeInfo(Cls* se
     self->unk0c = result;
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_ClearImpl_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableBase_ClearImpl_BSFixedString_uint
 
 // @f4 0x14271b440
-namespace ns_BSTArray_DestructItems_BSScriptStructTypeInfo {
+namespace ns_BSTArray_DestructItems_StructTypeInfo {
 struct ScriptValue
 {
     uint64_t type;
@@ -2583,10 +2583,10 @@ void BSScript_Variable_Cleanup(ScriptValue* value);
 struct ScriptEntryArray
 {
     ScriptEntry* entries;
-    void BSTArray_DestructItems_BSScriptStructTypeInfo(uint32_t start, uint32_t count);
+    void BSTArray_DestructItems_StructTypeInfo(uint32_t start, uint32_t count);
 };
 
-void ScriptEntryArray::BSTArray_DestructItems_BSScriptStructTypeInfo(uint32_t start, uint32_t count)
+void ScriptEntryArray::BSTArray_DestructItems_StructTypeInfo(uint32_t start, uint32_t count)
 {
     ScriptEntry* entry = entries + start;
     if (!count)
@@ -2601,10 +2601,10 @@ void ScriptEntryArray::BSTArray_DestructItems_BSScriptStructTypeInfo(uint32_t st
     }
     while (--remaining);
 }
-}   // namespace ns_BSTArray_DestructItems_BSScriptStructTypeInfo
+}   // namespace ns_BSTArray_DestructItems_StructTypeInfo
 
 // @f4 0x14271b4a0
-namespace ns_BSTScatterTableKernel_QContainsKey_BSScriptStructTypeInfo {
+namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     unsigned long long key;     // 00
@@ -2620,7 +2620,7 @@ struct HashTableHeader
     HashEntry* sentinel;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_BSScriptStructTypeInfo(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+bool BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocator(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
 {
     HashEntry* found = 0;
     if (entries) {
@@ -2640,11 +2640,11 @@ bool BSTScatterTableKernel_QContainsKey_BSScriptStructTypeInfo(HashTableHeader* 
     }
     return found ? true : false;
 }
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSFixedString_BSTScatterTableHeapAllocator
 
 // @f4 0x14271b510
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSScriptStructTypeInfo {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -2659,7 +2659,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -2679,7 +2679,7 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
 {
     return table->find(key) ? true : false;
 }
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSFixedString_uint
 
 // @f4 0x14271b5c0
 namespace ns_BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo {
@@ -2743,26 +2743,26 @@ void HashMap::BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo(uint32_t co
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_BSScriptStructTypeInfo
 
 // @f4 0x14271b6b0
-namespace ns_BSTArray_SetAllocSize_BSScriptStructTypeInfo {
+namespace ns_BSTArray_SetAllocSize_StructTypeInfo {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_SetAllocSize_BSScriptStructTypeInfo(uint32_t count);
+    void BSTArray_SetAllocSize_StructTypeInfo(uint32_t count);
 };
 
 void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSScriptStructTypeInfo(uint32_t count)
+void Array::BSTArray_SetAllocSize_StructTypeInfo(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 40);
 }
-}   // namespace ns_BSTArray_SetAllocSize_BSScriptStructTypeInfo
+}   // namespace ns_BSTArray_SetAllocSize_StructTypeInfo
 
 // @f4 0x14271b700
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptStructTypeInfo {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2772,20 +2772,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSSystemFileStreamer(HashMap* map);
+void BSTScatterTableBase_Rehash_BSFixedString_uint(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptStructTypeInfo(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_BSScriptStructTypeInfo(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSSystemFileStreamer(map);
+        BSTScatterTableBase_Rehash_BSFixedString_uint(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_u_int_BSScriptStructTypeInfo
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableHeapAllocator
 
 // @f4 0x142b486b0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo {
@@ -2805,7 +2805,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptStructTypeInfo()
 
 // @f4 0x142b486e0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptStructTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2813,7 +2813,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptStructTypeInfo, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptStructTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptStructTypeInfo
@@ -2852,7 +2852,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptStructTypeInfo()
 
 // @f4 0x142b48770
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -2860,7 +2860,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeIn
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptStructTypeInfo

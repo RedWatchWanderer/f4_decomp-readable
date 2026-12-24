@@ -273,7 +273,7 @@ public:
     void BGSSceneFillerSingleton_RegisterSceneFiller(Actor& actor);
 };
 
-extern BGSSceneFillerSingleton* BSTSingletonSDMBase_pinstanceS_93;
+extern BGSSceneFillerSingleton* BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 extern float fAIWanderDefaultMinDist_uValue_str;
 extern float fSandboxCylinderTop_uValue_str;
 extern float fSandboxCylinderBottom_uValue_str;
@@ -281,21 +281,21 @@ extern float AITimer_fTimer;
 
 struct ParameterArray
 {
-    const PackageDataValue* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(uint32_t index, BGSPackage* package) const;
+    const PackageDataValue* BGSProcedureBase_ParameterArray_GetParam_2(uint32_t index, BGSPackage* package) const;
 
     bool GetBool(uint32_t index, const BGSProcessContext& context, bool defaultValue) const
     {
-        const PackageDataValue* value = BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(index, context.GetPackage());
+        const PackageDataValue* value = BGSProcedureBase_ParameterArray_GetParam_2(index, context.GetPackage());
         return value ? value->GetBool() : defaultValue;
     }
     float GetFloat(uint32_t index, const BGSProcessContext& context, float defaultValue) const
     {
-        const PackageDataValue* value = BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(index, context.GetPackage());
+        const PackageDataValue* value = BGSProcedureBase_ParameterArray_GetParam_2(index, context.GetPackage());
         return value ? value->number : defaultValue;
     }
     void* GetObject(uint32_t index, const BGSProcessContext& context) const
     {
-        const PackageDataValue* value = BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(index, context.GetPackage());
+        const PackageDataValue* value = BGSProcedureBase_ParameterArray_GetParam_2(index, context.GetPackage());
         return value ? value->object : 0;
     }
 
@@ -350,7 +350,7 @@ void BGSProcedureSandbox::InitExecState(BGSProcessContext& arContext) const
 
     if (state.joinScenes)
     {
-        BSTSingletonSDMBase_pinstanceS_93->BGSSceneFillerSingleton_RegisterSceneFiller(*actor);
+        BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton->BGSSceneFillerSingleton_RegisterSceneFiller(*actor);
     }
 
     state.hasPatrolIdle = false;

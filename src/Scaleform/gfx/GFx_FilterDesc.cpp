@@ -4,7 +4,7 @@
 #include <string.h>
 
 // @f4 0x14242a670
-namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_Scaleform_Ptr_Scaleform_Render_ColorMatrixFilter {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter {
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
@@ -13,7 +13,7 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_Scaleform_Ptr_Scaleform_Render_ColorMatrixFilter(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter(ObjectSlot* destination, ObjectSlot* source)
 {
     void* sourceObject = source->object;
     if (sourceObject)
@@ -24,7 +24,7 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_Scaleform_Ptr_
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_Scaleform_Ptr_Scaleform_Render_ColorMatrixFilter
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_operator_assign_ColorMatrixFilter
 
 // @f4 0x14242b510
 namespace ns_Scaleform_GFx_ReadBlurFilter_Scaleform_GFx_StreamContext {

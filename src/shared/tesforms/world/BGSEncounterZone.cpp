@@ -8,7 +8,7 @@
 #include <new>
 
 // @f4 0x1403726a0
-namespace ns_lambda_3763db3e_ctor_BGSEncounterZone {
+namespace ns_BGSEncounterZone_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -16,16 +16,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSEncounterZone(PairB220* self, void* first, void* second)
+PairB220* BGSEncounterZone_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_3763db3e_ctor
 
 // @f4 0x1403726c0
-namespace ns_lambda_3763db3e_operator_call_BGSEncounterZone {
+namespace ns_BGSEncounterZone_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -35,10 +35,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSEncounterZone(void **item);
+    bool BGSEncounterZone_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSEncounterZone(void **item)
+bool HolderStub::BGSEncounterZone_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -48,36 +48,36 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSEncounterZone(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_3763db3e_operator_call
 
 // @f4 0x140372700
-namespace ns_lambda_3917b636_ctor_BGSEncounterZone {
+namespace ns_BGSEncounterZone_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSEncounterZone(unsigned int* self, const unsigned int* source)
+unsigned int* BGSEncounterZone_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_3917b636_ctor
 
 // @f4 0x140372710
-namespace ns_lambda_3917b636_operator_call_BGSEncounterZone {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSEncounterZone_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSEncounterZone(const uint32_t& key, void* const& item)
+bool BGSEncounterZone_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_3917b636_operator_call
 
 // @f4 0x140372760
-namespace ns_lambda_4b841932_operator_call_BGSEncounterZone {
+namespace ns_BGSEncounterZone_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -97,24 +97,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSEncounterZone(void* unused, Record** recordSlot) {
+bool BGSEncounterZone_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_4b841932_operator_call
 
 // @f4 0x1403727d0
-namespace ns_lambda_b4f61d57_operator_call_BGSEncounterZone {
+namespace ns_BGSEncounterZone_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -127,7 +127,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_BGSEncounterZone(FlagHolder14b5* self, void* unused, void* arg)
+int BGSEncounterZone_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -138,10 +138,10 @@ int lambda_b4f61d57_operator_call_BGSEncounterZone(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_b4f61d57_operator_call
 
 // @f4 0x140372830
-namespace ns_lambda_8070c6ed_operator_call_BGSEncounterZone {
+namespace ns_BGSEncounterZone_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -160,13 +160,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_BGSEncounterZone(CheckAll* state, Unused* unused, Item* item)
+int BGSEncounterZone_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BGSEncounterZone
+}   // namespace ns_BGSEncounterZone_lambda_8070c6ed_operator_call
 
 // @f4 0x140372950
 namespace ns_BGSEncounterZone_ctor {
@@ -279,12 +279,12 @@ struct PluginFile
 };
 
 
-extern __declspec(thread) int etMemContextS_2;
-struct AllocationContext{int previous;void Enter(int n){previous=etMemContextS_2;etMemContextS_2=n;}void Leave(){etMemContextS_2=previous;}};
-struct ScratchChunk{void* data;};void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+extern __declspec(thread) int etMemContextS;
+struct AllocationContext{int previous;void Enter(int n){previous=etMemContextS;etMemContextS=n;}void Leave(){etMemContextS=previous;}};
+struct ScratchChunk{void* data;};void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
 struct ZoneData{void* owner;void* location;unsigned char rank,minimum,flags,maximum;};
 struct Zone{void** dispatch;unsigned long long unk08,unk10,unk18;ZoneData data;bool BGSEncounterZone_Load(PluginFile*);};
-unsigned char TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Zone*,PluginFile*);void TESForm_SetInitialized(Zone*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_void_u_int(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Zone*,PluginFile*);void TESForm_LoadSoundTagComponent(Zone*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,ZoneData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
+unsigned char TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Zone*,PluginFile*);void TESForm_SetInitialized(Zone*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_uint(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Zone*,PluginFile*);void TESForm_LoadSoundTagComponent(Zone*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,ZoneData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
 // src: PC_PDB_2019 0x1403729e0
 bool Zone::BGSEncounterZone_Load(PluginFile* file){
  if(TESFile_GetTESForm(file)!=0x6a)return false;TESForm_LoadForm(this,file);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(file);
@@ -292,7 +292,7 @@ bool Zone::BGSEncounterZone_Load(PluginFile* file){
  while(chunk){switch(chunk){
  case 0x44414d56:TESForm_LoadVMData(this,file);break;
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
- case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_void_u_int(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
+ case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_uint(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
  case 0x41544144:TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(file,&data);if(file->formVersion<39)data.maximum=0;break;
  case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<Template>(dispatch[68])(this);if(t)BGSMod_Template_Items_Load(t,file);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
@@ -656,7 +656,7 @@ struct TrackedEntry
 struct EntryContext;
 
 extern TrackedEntry* BGSEncounterZone_pNoZone;
-extern EntryContext* BSTSingletonSDMBase_pinstanceS_34;
+extern EntryContext* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 uint32_t Calendar_GetHoursPassed(EntryContext* context);
 bool TESObjectCELL_CheckShouldReset(uint32_t key, uint32_t value, uint8_t ownerValue);
@@ -671,7 +671,7 @@ bool BGSEncounterZone_ShouldReset(TrackedEntry* entry)
         {
             uint32_t ownerValue = entry->owner ? entry->owner->unk134 : 0;
             uint32_t value = entry->unk38;
-            return TESObjectCELL_CheckShouldReset(Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_34), value, static_cast<uint8_t>(ownerValue));
+            return TESObjectCELL_CheckShouldReset(Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_Calendar), value, static_cast<uint8_t>(ownerValue));
         }
     }
     return true;
@@ -906,64 +906,64 @@ void BGSEncounterZone::Revert(BGSLoadFormBuffer* buffer)
 }   // namespace ns_BGSEncounterZone_Revert
 
 // @f4 0x140373130
-namespace ns_lambda_3daa95ec_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEncounterZone_lambda_3daa95ec_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3daa95ec_operator_call(const uint32_t& key, void* const& item)
+bool BGSEncounterZone_lambda_3daa95ec_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3daa95ec_operator_call
+}   // namespace ns_BGSEncounterZone_lambda_3daa95ec_operator_call
 
 // @f4 0x1403731b0
-namespace ns_lambda_7a72c3aa_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSEncounterZone_lambda_7a72c3aa_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_7a72c3aa_operator_call(const uint32_t& key, void* const& item)
+bool BGSEncounterZone_lambda_7a72c3aa_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_7a72c3aa_operator_call
+}   // namespace ns_BGSEncounterZone_lambda_7a72c3aa_operator_call
 
 // @f4 0x140373280
-namespace ns_lambda_1ba51813_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSEncounterZone_lambda_1ba51813_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_1ba51813_operator_call(void*, void* entry)
+bool BGSEncounterZone_lambda_1ba51813_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1ba51813_operator_call
+}   // namespace ns_BGSEncounterZone_lambda_1ba51813_operator_call
 
 // @f4 0x1403732a0
-namespace ns_lambda_1ba51813_helper_func_cdecl {
+namespace ns_BGSEncounterZone_lambda_1ba51813_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1ba51813_helper_func_cdecl(void** handle)
+bool BGSEncounterZone_lambda_1ba51813_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1ba51813_helper_func_cdecl
+}   // namespace ns_BGSEncounterZone_lambda_1ba51813_helper_func_cdecl
 
 // @f4 0x1403732f0
-namespace ns_lambda_a3d59ce8_operator_call {
+namespace ns_BGSEncounterZone_lambda_a3d59ce8_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -983,24 +983,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_a3d59ce8_operator_call(void* unused, Record** recordSlot) {
+bool BGSEncounterZone_lambda_a3d59ce8_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_a3d59ce8_operator_call
+}   // namespace ns_BGSEncounterZone_lambda_a3d59ce8_operator_call
 
 // @f4 0x140373340
-namespace ns_lambda_a3d59ce8_helper_func_cdecl {
+namespace ns_BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1008,23 +1008,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a3d59ce8_helper_func_cdecl(ManagedObject* const& object)
+bool BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a3d59ce8_helper_func_cdecl
+}   // namespace ns_BGSEncounterZone_lambda_a3d59ce8_helper_func_cdecl
 
 // @f4 0x140373520
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -1556,64 +1556,64 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEncounterZone
 
 // @f4 0x1429ca8f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone
 
 // @f4 0x1429ca900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone
 
 // @f4 0x1429ca910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone
 
 // @f4 0x1429ca920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone
 
 // @f4 0x1429ca930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone
 
 // @f4 0x1429ca940
 namespace ns_init_DEG_15_BGSEncounterZone {
@@ -1641,11 +1641,11 @@ void init_DEG_1_BGSEncounterZone()
 // @f4 0x1429ca980
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone {
 extern unsigned char EmptyIdentifierSC_BGSEncounterZone[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSEncounterZone, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSEncounterZone, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone
 
@@ -1787,46 +1787,46 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone
 
 // @f4 0x142b67f40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEncounterZone
 
 // @f4 0x142b67f50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSEncounterZone
 
 // @f4 0x142b67f60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSEncounterZone
 
 // @f4 0x142b67f70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSEncounterZone
 
 // @f4 0x142b67f80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEncounterZone

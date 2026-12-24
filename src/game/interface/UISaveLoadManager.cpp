@@ -3,6 +3,8 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "havok_base.h"
+#include <new>
 #include <intrin.h>
 
 // @f4 0x1412bc0e0
@@ -71,7 +73,7 @@ public:
     void* field148;                     // 0x148
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 class UISaveLoadManager
 {
@@ -98,13 +100,13 @@ void UISaveLoadManager::Shutdown()
         texture.SetTexture(0);
     }
     BSTextureDB::PurgeUnusedTextures(false);
-    pSaveLoadManager_2->DeleteSaveGameList();
+    pSaveLoadManager->DeleteSaveGameList();
     SaveLoadEntryList.SetUndefined();
     uiCurrIndex = 0;
     uiLastBatchUpdateTime = 0;
     bLoadingSaves = false;
-    pSaveLoadManager_2->field140 = 0;
-    pSaveLoadManager_2->field148 = 0;
+    pSaveLoadManager->field140 = 0;
+    pSaveLoadManager->field148 = 0;
 }
 }   // namespace ns_UISaveLoadManager_Shutdown
 
@@ -257,7 +259,7 @@ public:
 };
 
 // The save and load manager.  src: reasoned
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 // The save list shared by the menus.  src: modding community (Buffout 4 PDB)
 class UISaveLoadManager {
@@ -276,7 +278,7 @@ public:
 // Drops the list of saved games and the movie's copy of it.
 void UISaveLoadManager::ResetSaveList()
 {
-    pSaveLoadManager_2->DeleteSaveGameList();
+    pSaveLoadManager->DeleteSaveGameList();
     saveList.SetUndefined();
     saveCount = 0;
     selectedSave = 0;
@@ -315,7 +317,7 @@ struct Type1_8
 	unsigned __int64 a0[1];
 };
 
-extern Type* pSaveLoadManager_2;
+extern Type* pSaveLoadManager;
 unsigned char BGSSaveLoadFileEntry_IsCorrupt(unsigned __int64, unsigned __int64, Type*);
 unsigned char BGSSaveLoadFileEntry_GetNeedsSync(unsigned __int64);
 
@@ -323,7 +325,7 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 auiArg1)
 {
 	if ((int)((unsigned int)auiArg1) >= 0)
 	{
-	Type* v0 = (Type*)pSaveLoadManager_2;
+	Type* v0 = (Type*)pSaveLoadManager;
 	unsigned int v1 = v0->u18;
 	if ((int)((unsigned int)auiArg1) < (int)v1)
 	{
@@ -458,8 +460,8 @@ public:
     void FillCharacterList(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value& arEntryList);
 };
 
-extern const char string_557[];
-extern SaveManager* pSaveLoadManager_2;
+extern const char str_id[];
+extern SaveManager* pSaveLoadManager;
 
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* object, void* data, uint32_t count, int mode);
 void Scaleform_GFx_Movie_CreateObject(void* movie, GfxValue* value, uint32_t arg2, uint32_t arg3, uint32_t arg4);
@@ -467,7 +469,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* object, void* data, con
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, GfxValue* value, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* object, void* data, const GfxValue* value);
 void BGSSaveLoadManager_FillPlayerIDNameMap(SaveManager* manager);
-int lambda_1f2d4251_operator_call(CallbackContext* context, uint64_t id, void* data);
+int UISaveLoadManager_lambda_1f2d4251_operator_call(CallbackContext* context, uint64_t id, void* data);
 
 struct SaveEntryIter {
     SaveEntry* cur;
@@ -516,15 +518,15 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
         value.payload.number = id;
         value.object = 0;
         value.flags = 5;
-        SetMemberAndRelease(obj, string_557, value);
+        SetMemberAndRelease(obj, str_id, value);
     }
 
     Scaleform_GFx_Value_ObjectInterface_PushBack(arEntryList.object, arEntryList.payload.pointer, &obj);
 
-    BGSSaveLoadManager_FillPlayerIDNameMap(pSaveLoadManager_2);
+    BGSSaveLoadManager_FillPlayerIDNameMap(pSaveLoadManager);
 
     {
-    SaveEntry* begin = pSaveLoadManager_2->entries;
+    SaveEntry* begin = pSaveLoadManager->entries;
     CallbackContext context;
     context.movie = &arMovie;
     context.value = &obj;
@@ -536,7 +538,7 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
     if (begin) {
         SaveEntryIter i;
         i.cur = begin;
-        i.end = i.cur + pSaveLoadManager_2->entryCount;
+        i.end = i.cur + pSaveLoadManager->entryCount;
         while (i.atEmpty())
             ++i.cur;
         it = i.cur;
@@ -544,12 +546,12 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
     }
     SaveEntry* stop = 0;
     if (begin)
-        stop = begin + pSaveLoadManager_2->entryCount;
+        stop = begin + pSaveLoadManager->entryCount;
     int result = 1;
     while (it != stop) {
         if (result != 1)
             break;
-        result = lambda_1f2d4251_operator_call(&context, it->id, &it->name);
+        result = UISaveLoadManager_lambda_1f2d4251_operator_call(&context, it->id, &it->name);
         do {
             ++it;
         } while (it < end && it->next == 0);
@@ -611,7 +613,7 @@ public:
     void BuildSaveGameList(uint64_t aID);
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 class UISaveLoadManager
 {
@@ -630,19 +632,19 @@ public:
 // src: PC_PDB_2019 0x1412bc9c0
 void UISaveLoadManager::SetCurrentCharacter(uint64_t aCurrentID)
 {
-    pSaveLoadManager_2->DeleteSaveGameList();
+    pSaveLoadManager->DeleteSaveGameList();
     SaveLoadEntryList.SetUndefined();
     uiCurrIndex = 0;
     uiLastBatchUpdateTime = 0;
     bLoadingSaves = false;
-    pSaveLoadManager_2->ChangeDisplayPlayerID(aCurrentID);
-    pSaveLoadManager_2->BuildSaveGameList(aCurrentID);
+    pSaveLoadManager->ChangeDisplayPlayerID(aCurrentID);
+    pSaveLoadManager->BuildSaveGameList(aCurrentID);
 }
 }   // namespace ns_UISaveLoadManager_SetCurrentCharacter
 
 // @f4 0x1412bca50
 namespace ns_UISaveLoadManager_GetContinueCharacter {
-extern void* pSaveLoadManager_2;
+extern void* pSaveLoadManager;
 void* nsBGSSaveLoadManager_GetPlayerIDFromFileName(void* arg);
 
 struct ArrayEntry { void* value; };
@@ -658,8 +660,8 @@ struct CountView {
 
 void* UISaveLoadManager_GetContinueCharacter()
 {
-    ArrayObject* arr = static_cast<ArrayObject*>(pSaveLoadManager_2);
-    if (static_cast<CountView*>(pSaveLoadManager_2)->count != 0) {
+    ArrayObject* arr = static_cast<ArrayObject*>(pSaveLoadManager);
+    if (static_cast<CountView*>(pSaveLoadManager)->count != 0) {
         void** data = static_cast<void**>(arr->allocator.data);
         void* entry = data[arr->size - 1];
         if (entry != nullptr)
@@ -671,13 +673,13 @@ void* UISaveLoadManager_GetContinueCharacter()
 
 // @f4 0x1412bca80
 namespace ns_UISaveLoadManager_SaveNewGame {
-extern void* pSaveLoadManager_2;
+extern void* pSaveLoadManager;
 
 void BGSSaveLoadManager_SaveGame(void*, int, uint32_t, int, bool);
 
 void UISaveLoadManager_SaveNewGame(void*, void*, uint32_t value3)
 {
-    BGSSaveLoadManager_SaveGame(pSaveLoadManager_2, 0, value3 | 0xffffffff, 0, true);
+    BGSSaveLoadManager_SaveGame(pSaveLoadManager, 0, value3 | 0xffffffff, 0, true);
 }
 }   // namespace ns_UISaveLoadManager_SaveNewGame
 
@@ -695,7 +697,7 @@ struct EntryStack
     uint32_t size;      // 0x18
 };
 
-extern EntryStack* pSaveLoadManager_2;
+extern EntryStack* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_SaveGame(StackEntry* entry);
 
@@ -709,7 +711,7 @@ void EntryStackView::UISaveLoadManager_OverwriteSave(int depth)
 {
     if (depth >= 0)
     {
-        EntryStack* stack = pSaveLoadManager_2;
+        EntryStack* stack = pSaveLoadManager;
         int size = (int)stack->size;
         if (depth < size)
         {
@@ -745,37 +747,37 @@ struct Object2
     float m40; // +0x40
 };
 
-extern Object* __restrict pSaveLoadManager_2;
+extern Object* __restrict pSaveLoadManager;
 extern float LoadingMenu_fLoadGameLevelProgress;
 extern float LoadingMenu_fLoadGameLevelThreshold;
 extern int LoadingMenu_uiLoadGameLevel;
 unsigned int BGSSaveLoadFileEntry_GetPlayerLevel(void*) throw();
-void BGSSaveLoadFileEntry_LoadData_void(void*, unsigned int, void*);
+void BGSSaveLoadFileEntry_LoadData(void*, unsigned int, void*);
 
 void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int apArg2)
 {
-    if (0 <= apArg2 && apArg2 < pSaveLoadManager_2->m18)
+    if (0 <= apArg2 && apArg2 < pSaveLoadManager->m18)
     {
-        auto t3 = (void**)pSaveLoadManager_2->m8;
-        auto t7 = pSaveLoadManager_2->m18;
+        auto t3 = (void**)pSaveLoadManager->m8;
+        auto t7 = pSaveLoadManager->m18;
         void* __restrict value4 = (t3)[(unsigned int)((t7 - apArg2) - 1)];
-        if (0 != (((void**)pSaveLoadManager_2->m8)[(unsigned int)((pSaveLoadManager_2->m18 - apArg2) - 1)]))
+        if (0 != (((void**)pSaveLoadManager->m8)[(unsigned int)((pSaveLoadManager->m18 - apArg2) - 1)]))
         {
             Object2* value;
-            auto t5 = (&pSaveLoadManager_2->m18)[0];
-            auto t2 = (void**)pSaveLoadManager_2->m8;
-            auto t1 = pSaveLoadManager_2->m18;
+            auto t5 = (&pSaveLoadManager->m18)[0];
+            auto t2 = (void**)pSaveLoadManager->m8;
+            auto t1 = pSaveLoadManager->m18;
             value = (Object2*)(((t2))[(unsigned int)((((t5)) - apArg2) - 1)]);
-            auto t6 = (void**)pSaveLoadManager_2->m8;
-            BGSSaveLoadFileEntry_LoadData_void((t6)[(unsigned int)((t1 - apArg2) - 1)], apArg2, pSaveLoadManager_2);
+            auto t6 = (void**)pSaveLoadManager->m8;
+            BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - apArg2) - 1)], apArg2, pSaveLoadManager);
             float value2 = value->m40;
             float value3;
             value3 = value->m3c;
             LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(value);
             LoadingMenu_fLoadGameLevelProgress = value3;
             LoadingMenu_fLoadGameLevelThreshold = value2;
-            pSaveLoadManager_2->m48 = value;
-            (pSaveLoadManager_2->m40) |= 64;
+            pSaveLoadManager->m48 = value;
+            (pSaveLoadManager->m40) |= 64;
             value4 = value;
         }
     }
@@ -826,9 +828,9 @@ public:
     uint64_t uiListTime;                    // d8
 };
 
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
-extern const char string_2[];
+extern BGSSaveLoadManager* pSaveLoadManager;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern const char str_empty[];
 extern const char* sSaveNotAvailable_uValue_str;
 extern const char* sSaveGameCorruptMenuMessage_uValue_str;
 
@@ -845,21 +847,21 @@ protected:
 bool UISaveLoadManager::ContinueLastSavedGame()
 {
     bool bResult = false;
-    if (pSaveLoadManager_2->uiNumSaves > 0)
+    if (pSaveLoadManager->uiNumSaves > 0)
     {
-        if (!pSaveLoadManager_2->bSaveGameListBuilt)
+        if (!pSaveLoadManager->bSaveGameListBuilt)
         {
-            pSaveLoadManager_2->BuildSaveGameList(pSaveLoadManager_2->uiListTime);
+            pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->uiListTime);
         }
 
-        BGSSaveLoadFileEntry* pEntry = pSaveLoadManager_2->ppSaveGames[pSaveLoadManager_2->uiNumSaveGames - 1];
+        BGSSaveLoadFileEntry* pEntry = pSaveLoadManager->ppSaveGames[pSaveLoadManager->uiNumSaveGames - 1];
         if (!pEntry)
         {
-            BSTSingletonSDMBase_pinstanceS_39->CreateOKMessage(string_2, sSaveNotAvailable_uValue_str, 0, kWarningType6, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveNotAvailable_uValue_str, 0, kWarningType6, false);
         }
         else if (pEntry->IsCorrupt() || pEntry->GetNeedsSync())
         {
-            BSTSingletonSDMBase_pinstanceS_39->CreateOKMessage(string_2, sSaveGameCorruptMenuMessage_uValue_str, 0, kWarningType6, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage(str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, kWarningType6, false);
         }
         else
         {
@@ -901,7 +903,7 @@ struct ActiveItem {
     uint8_t flagged;
 };
 
-extern GlobalItemList* pSaveLoadManager_2;
+extern GlobalItemList* pSaveLoadManager;
 
 void BGSSaveLoadFileEntry_DeleteGame(void* item);
 
@@ -910,7 +912,7 @@ void UISaveLoadManager_DeleteSave(ActiveItem* owner, int32_t index)
     if (index < 0)
         return;
 
-    ItemListHolder* list = (ItemListHolder*)pSaveLoadManager_2;
+    ItemListHolder* list = (ItemListHolder*)pSaveLoadManager;
     int32_t count = list->count;
     if (index >= count)
         return;
@@ -926,6 +928,450 @@ void UISaveLoadManager_DeleteSave(ActiveItem* owner, int32_t index)
         owner->refCount--;
 }
 }   // namespace ns_UISaveLoadManager_DeleteSave
+
+// @f4 0x1412bd010
+namespace ns_UISaveLoadManager_ParseDateString {
+struct _FILETIME {
+    unsigned long dwLowDateTime;
+    unsigned long dwHighDateTime;
+};
+
+struct _SYSTEMTIME {
+    unsigned short wYear;
+    unsigned short wMonth;
+    unsigned short wDayOfWeek;
+    unsigned short wDay;
+    unsigned short wHour;
+    unsigned short wMinute;
+    unsigned short wSecond;
+    unsigned short wMilliseconds;
+};
+
+extern "C" __declspec(dllimport) int __stdcall FileTimeToLocalFileTime(const _FILETIME* lpFileTime, _FILETIME* lpLocalFileTime);
+extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILETIME* lpFileTime, _SYSTEMTIME* lpSystemTime);
+
+class BSString {
+public:
+    char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
+};
+
+int FormatBSString(BSString* apString, const char* apFormat, ...);
+
+class BGSSaveLoadFileEntry {
+public:
+    void GetSaveCreationFileTime(_FILETIME& arFileTime);
+};
+
+class UISaveLoadManager {
+public:
+    bool ParseDateString(BGSSaveLoadFileEntry* apSaveEntry, BSString& arOutString) const;
+};
+
+// src: PC_PDB_2019 0x1412bd010 (UISaveLoadManager::ParseDateString)
+bool UISaveLoadManager::ParseDateString(BGSSaveLoadFileEntry* apSaveEntry, BSString& arOutString) const {
+    _FILETIME fileTime;
+    apSaveEntry->GetSaveCreationFileTime(fileTime);
+    if (fileTime.dwHighDateTime == 0 && fileTime.dwLowDateTime == 0) {
+        return false;
+    }
+    _FILETIME localTime;
+    FileTimeToLocalFileTime(&fileTime, &localTime);
+    _SYSTEMTIME systemTime;
+    FileTimeToSystemTime(&localTime, &systemTime);
+    FormatBSString(&arOutString, "%u/%u/%d", systemTime.wMonth, systemTime.wDay, systemTime.wYear % 100);
+    return true;
+}
+}   // namespace ns_UISaveLoadManager_ParseDateString
+
+// @f4 0x1412bd0b0
+namespace ns_UISaveLoadManager_QueueLoadGame {
+struct SoundEvent
+{
+    const char* resourceName;
+    uint8_t initializationState[0x30];
+    uint32_t instanceId;
+    float volume;
+    float pitch;
+};
+
+struct AudioManager
+{
+    uint8_t managerState[0x40];
+    uint32_t flags;
+    SoundEvent* activeEvent;
+};
+
+struct AudioEventVisitor;
+
+extern AudioManager* pSaveLoadManager;
+extern uint32_t LoadingMenu_uiLoadGameLevel;
+extern float LoadingMenu_fLoadGameLevelProgress;
+extern float LoadingMenu_fLoadGameLevelThreshold;
+
+void BGSSaveLoadFileEntry_LoadData(SoundEvent* event);
+uint32_t BGSSaveLoadFileEntry_GetPlayerLevel(SoundEvent* event);
+
+void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, SoundEvent* event)
+{
+    if (event)
+    {
+        BGSSaveLoadFileEntry_LoadData(event);
+        const float pitch = event->pitch;
+        const float volume = event->volume;
+        LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(event);
+        LoadingMenu_fLoadGameLevelProgress = volume;
+        LoadingMenu_fLoadGameLevelThreshold = pitch;
+        AudioManager* manager = pSaveLoadManager;
+        manager->flags |= 0x40;
+        manager->activeEvent = event;
+    }
+}
+}   // namespace ns_UISaveLoadManager_QueueLoadGame
+
+// @f4 0x1412bd150
+namespace ns_SetLocationName {
+// src: PC_PDB_2019 0x1412bd150
+// anonymous-namespace helper that writes a save entry's display name into a movie text field.
+
+struct Movie;
+
+namespace Scaleform {
+namespace GFx {
+
+class Value {
+public:
+    class ObjectInterface {
+    public:
+        void* vtable;
+        Movie* pMovie;
+        bool SetMember(void* object, const char* name, const Value& value, bool convert);
+        void ObjectRelease(Value* value, void* object);
+    };
+    struct ValueUnion { void* pObject; };
+
+    ObjectInterface* pObjectInterface;
+    int Type;
+    ValueUnion mValue;
+    unsigned __int64 DataAux;
+};
+
+} // namespace GFx
+} // namespace Scaleform
+
+struct BGSSaveLoadFileEntry;
+extern void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* entry);
+
+struct BGSSaveLoadFileEntry {
+    char* pFileName;
+    char* pPlayerName;
+    char* pPlayerTitle;
+    char* pLocation;
+    char* pPlayTime;
+    char* pRaceName;
+    int iVersion;
+    unsigned int uiSaveGameNumber;
+    unsigned int iPlayerLevel;
+    float fLevelProgress;
+    float fLevelThreshold;
+    unsigned int iScreenshotWidth;
+    unsigned int iScreenshotHeight;
+    unsigned int iScreenshotOffset;
+
+    bool IsAutosave();
+    bool IsQuicksave();
+    bool IsModded();
+    // LoadData called by placeholder below
+    const char* GetLocation() const {
+        if (!pLocation)
+            BGSSaveLoadFileEntry_LoadData((BGSSaveLoadFileEntry*)this);
+        return pLocation;
+    }
+};
+
+static __inline const char* EnsureLocation(BGSSaveLoadFileEntry* e) {
+    if (!e->pLocation)
+        BGSSaveLoadFileEntry_LoadData(e);
+    return e->pLocation;
+}
+
+extern bool BGSSaveLoadFileEntry_IsModded(BGSSaveLoadFileEntry* entry);
+extern void UIUtils_CreateManagedString(Movie& movie, Scaleform::GFx::Value* value, const char* text);
+extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, size_t size, const char* src);
+extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, size_t size, const char* src);
+
+extern const char str_empty[];
+extern const char* sMenuDisplayExitsaveName_uValue_str;
+extern const char* sMenuDisplayQuicksaveName_uValue_str;
+extern const char* sMenuDisplayUnknownLocationString_uValue_str;
+
+void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* apEntry)
+{
+    char ptemp[0x104];
+    strcpy_s(ptemp, sizeof(ptemp), BGSSaveLoadFileEntry_IsModded(apEntry) ? "[M] " : str_empty);
+
+    const char* location;
+    if (apEntry->IsQuicksave()) {
+        location = sMenuDisplayQuicksaveName_uValue_str;
+    } else if (apEntry->IsAutosave()) {
+        location = sMenuDisplayExitsaveName_uValue_str;
+    } else {
+        const char* loc = EnsureLocation(apEntry);
+        if (loc && loc[0]) {
+            loc = EnsureLocation(apEntry);
+            location = loc;
+        } else {
+            location = sMenuDisplayUnknownLocationString_uValue_str;
+        }
+    }
+    strcat_s(ptemp, sizeof(ptemp), location);
+
+    Scaleform::GFx::Value newValue;
+    newValue.pObjectInterface = 0;
+    newValue.Type = 0;
+    UIUtils_CreateManagedString(*arPanelObj.pObjectInterface->pMovie, &newValue, ptemp);
+
+    arPanelObj.pObjectInterface->SetMember(arPanelObj.mValue.pObject, "text", newValue,
+                                            (arPanelObj.Type & 0x8f) == 0xa);
+
+    bool release = (((unsigned int)newValue.Type >> 6) & 1) != 0;
+    if (release)
+        newValue.pObjectInterface->ObjectRelease(&newValue, newValue.mValue.pObject);
+}
+}   // namespace ns_SetLocationName
+
+// @f4 0x1412bd700
+namespace ns_UISaveLoadManager_lambda_0bc98640_operator_call {
+struct UISaveLoadManager_lambda_0bc98640_operator_call_Target;
+
+struct UISaveLoadManager_lambda_0bc98640_operator_call_Registry {
+    uint8_t base[0x200];
+    uint8_t table[1];
+};
+
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, UISaveLoadManager_lambda_0bc98640_operator_call_Target* target, uint32_t id);
+
+extern UISaveLoadManager_lambda_0bc98640_operator_call_Registry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+// Registers the target under the given id when one is supplied; always reports false.
+bool UISaveLoadManager_lambda_0bc98640_operator_call(const uint32_t* id, UISaveLoadManager_lambda_0bc98640_operator_call_Target** target)
+{
+    if (*target) {
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, *target, *id);
+    }
+    return false;
+}
+}   // namespace ns_UISaveLoadManager_lambda_0bc98640_operator_call
+
+// @f4 0x1412bd780
+namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
+
+bool UISaveLoadManager_lambda_e421da7c_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_UISaveLoadManager_lambda_e421da7c_operator_call
+
+// @f4 0x1412bd810
+namespace ns_UISaveLoadManager_lambda_2899106d_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool UISaveLoadManager_lambda_2899106d_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_UISaveLoadManager_lambda_2899106d_operator_call
+
+// @f4 0x1412bd860
+namespace ns_UISaveLoadManager_lambda_2899106d_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool UISaveLoadManager_lambda_2899106d_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_UISaveLoadManager_lambda_2899106d_helper_func_cdecl
+
+// @f4 0x1412bd8e0
+namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool UISaveLoadManager_lambda_3c50c1a0_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
+    return true;
+}
+}   // namespace ns_UISaveLoadManager_lambda_3c50c1a0_operator_call
+
+// @f4 0x1412bd900
+namespace ns_UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
+
+bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
+    return true;
+}
+}   // namespace ns_UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl
+
+// @f4 0x1412bd940
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1f2d4251 {
+// The game's heap.  src: modding community (Buffout 4 PDB)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+    void Deallocate(void* memory, bool aligned);
+};
+
+// The MemoryManager singleton.  src: reasoned
+extern MemoryManager MemoryManager_Instance_cbuffer;
+// Its init state (2 when ready).  src: reasoned
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+namespace BSContainer {
+// What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
+enum ForEachResult {
+    kStop,
+    kContinue
+};
+
+// A functor that deletes every item of an array of pointers.  src: modding community (Buffout 4 PDB)
+template <class T>
+struct ArrayElementDeleter {
+    ForEachResult operator()(T*& item) const
+    {
+        delete item;
+        return kContinue;
+    }
+};
+}
+
+// The engine's dynamic array: its allocator, then the element count.  src: modding community (Buffout 4 PDB, name);
+// layout src: shared header
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    bool empty() const { return size == 0; }
+    T* begin() { return empty() ? 0 : static_cast<T*>(this->pData); }
+    T* end() { return empty() ? 0 : static_cast<T*>(this->pData) + size; }
+
+    // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)
+    template <class F>
+    BSContainer::ForEachResult ForEach(F& functor);
+};
+
+// A hash table: ids to strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
+// entries at +0x20; an empty entry has no next)
+class StringTable {
+public:
+    struct Entry {
+        uint64_t key;
+        BSFixedString value;
+        Entry* next;
+    };
+
+    // BSTScatterTableBase<...>::ForEachImpl<_lambda_1f2d4251e3d5752285bb7ed3bee06bcd_>  // src: modding community (Buffout 4 PDB)
+    template <class F>
+    void BSTScatterTableBase_ForEachImpl_lambda_1f2d4251(F& functor);
+
+    uint32_t pad00;
+    uint32_t capacity;
+    uint8_t pad08[0x18];
+    Entry* entries;
+};
+
+// _lambda_1f2d4251e3d5752285bb7ed3bee06bcd_: the work done on each entry (its type has no name in C++).
+struct Work1f2d4251 {
+    // _lambda_1f2d4251e3d5752285bb7ed3bee06bcd_::operator()  // src: modding community (Buffout 4 PDB)
+    BSContainer::ForEachResult UISaveLoadManager_lambda_1f2d4251_operator_call(uint64_t key, BSFixedString& value);
+
+    BSContainer::ForEachResult operator()(uint64_t& key, BSFixedString& value) { return UISaveLoadManager_lambda_1f2d4251_operator_call(key, value); }
+};
+
+// Calls the functor on each used entry until it says to stop.
+template <>
+void StringTable::BSTScatterTableBase_ForEachImpl_lambda_1f2d4251<Work1f2d4251>(Work1f2d4251& functor)
+{
+    Entry* entry = 0;
+    Entry* last = 0;
+    if (entries) {
+        last = entries + capacity;
+        entry = entries;
+        bool found = false;
+        while (!found && entry < last) {
+            if (entry->next) {
+                found = true;
+            } else {
+                ++entry;
+            }
+        }
+    }
+    Entry* stop = entries ? entries + capacity : 0;
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    while (entry != stop && result == BSContainer::kContinue) {
+        result = functor(entry->key, entry->value);
+        do {
+            ++entry;
+        } while (entry < last && !entry->next);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1f2d4251
 
 // @f4 0x142ad1360
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager {
@@ -975,35 +1421,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UISaveLoadManager
 
 // @f4 0x142ad13f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager
 
 // @f4 0x142ad1400
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager
 
 // @f4 0x142ad1410
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadManager {
 extern unsigned char EmptyIdentifierSC_UISaveLoadManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_UISaveLoadManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_UISaveLoadManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UISaveLoadManager
 
@@ -1043,19 +1489,19 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager
 
 // @f4 0x142bf68d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager
 
 // @f4 0x142bf68e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UISaveLoadManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager

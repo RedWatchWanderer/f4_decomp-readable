@@ -57,7 +57,7 @@ class ConsoleLog
 public:
     void PrintLine(const char* apFormat, ...);
 };
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;   // ConsoleLog::pinstanceS
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;   // ConsoleLog::pinstanceS
 
 class hknpBSWorld : public hkReferencedObject
 {
@@ -230,7 +230,7 @@ bool Script::PlaceThereFunction(const SCRIPT_PARAMETER* apParameters, const char
     }
     else
     {
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine("PlaceThereFunction: Failed to hit anything");
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("PlaceThereFunction: Failed to hit anything");
     }
     return true;
 }

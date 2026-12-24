@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x14239d8a0
-namespace ns_Scaleform_BufferedFile_ctor_void {
+namespace ns_Scaleform_BufferedFile_ctor_SF_File {
 // rewrite: vol (insights L0646)
 
 // src: PC_PDB_2019 0x14239d8a0 (declaration types; members are read and written at byte offsets)
@@ -20,7 +20,7 @@ struct Vol_8_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_BufferedFile_ctor_void(uint8_t* a0)
+uint64_t Scaleform_BufferedFile_ctor_SF_File(uint8_t* a0)
 {
     uint64_t t0;
     uint64_t t1;
@@ -40,10 +40,10 @@ uint64_t Scaleform_BufferedFile_ctor_void(uint8_t* a0)
     *(uint32_t*)(a0 + 0x28) = 0;
     return (uint64_t)a0;
 }
-}   // namespace ns_Scaleform_BufferedFile_ctor_void
+}   // namespace ns_Scaleform_BufferedFile_ctor_SF_File
 
 // @f4 0x14239d910
-namespace ns_Scaleform_BufferedFile_ctor_Scaleform_File {
+namespace ns_Scaleform_BufferedFile_ctor_File {
 // src: PC_PDB_2019 0x14239d910
 
 // Addresses taken from the image: two vftables of the class chain and the
@@ -135,7 +135,7 @@ Scaleform::BufferedFile::BufferedFile(Scaleform::File* pfile)
     Pos = 0;
     DataSize = 0;
 }
-}   // namespace ns_Scaleform_BufferedFile_ctor_Scaleform_File
+}   // namespace ns_Scaleform_BufferedFile_ctor_File
 
 // @f4 0x14239d9a0
 namespace ns_Scaleform_BufferedFile_dtor {

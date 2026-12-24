@@ -1,137 +1,82 @@
 // Functions of game/interface/menus/LoadingMenu in the original source (src: PDB 1.10.155).
-#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x14129a070
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_lambda_73a52c3e_operator_call {
-#define NIPOINT3_SPECIAL_MEMBERS
+// @f4 0x14129aef0
+namespace ns_BinarySearch_lambda_b87e4430 {
+extern float fLoadingModel_MaxScreenThresholdY_uValue_str;
 
-static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
+class NiCamera
 {
-    return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-
-class NiCamera {
 public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
+    void WorldPtToScreenPtNoClip(const NiPoint3& arWorldPt, float& arOutX, float& arOutY, float afZeroTolerance = 1e-5f) const;
 };
 
-struct LoadingMenu {
-    char pad[0x1b0];
-    NiCamera* pCamera;
-    float fOffset;
-};
-
-struct lambda {
-    const NiPoint3& position;
-    LoadingMenu* owner;
-    LoadingMenu* const& menu;
-    int operator()(float aDelta) const;
-};
-
-// src: PC_PDB_2019 0x14129a070
-int lambda::operator()(float aDelta) const
+struct CameraData
 {
-    NiPoint3 worldPt = NiPoint3(aDelta - owner->fOffset, 0.0f, 0.0f) + position;
-    float screenX = 0.0f;
-    float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    menu->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
-    if (!(screenX >= 0.85f))
+    uint8_t unk00[0x1bc];
+    float fOffset1BC;
+    float fOffset1C0;
+};
+
+struct SceneNode
+{
+    uint8_t unk00[0x1b0];
+    const NiCamera* pCamera;
+};
+
+struct SceneHolder
+{
+    const SceneNode* pNode;
+};
+
+struct LoadingEvalLambda
+{
+    const NiPoint3& rPosition;
+    const CameraData& rCameraData;
+    const SceneHolder& rScene;
+
+    int operator()(float afValue) const
+    {
+        NiPoint3 kOffset = { 0.0f, 0.0f, (afValue - rCameraData.fOffset1BC) + rCameraData.fOffset1C0 };
+        float fPz = kOffset.z + rPosition.z;
+        float fPy = kOffset.y + rPosition.y;
+        float fPx = kOffset.x + rPosition.x;
+        float fX = 0.0f;
+        float fY = 0.0f;
+        NiPoint3 kPt;
+        kPt.z = fPz;
+        kPt.x = fPx;
+        kPt.y = fPy;
+        rScene.pNode->pCamera->WorldPtToScreenPtNoClip(kPt, fX, fY, 1e-5f);
+
+        if (fY >= fLoadingModel_MaxScreenThresholdY_uValue_str)
+            return (fY > fLoadingModel_MaxScreenThresholdY_uValue_str) ? 1 : 0;
         return -1;
-    return screenX > 0.85f;
-}
-}   // namespace ns_lambda_73a52c3e_operator_call
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+    }
+};
 
-// @f4 0x14129a210
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_lambda_b87e4430_operator_call {
-#define NIPOINT3_SPECIAL_MEMBERS
-
-static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
+// src: PC_PDB_2019 0x14129aef0
+float BinarySearch(float aMin, float aMax, float aGranularity, const LoadingEvalLambda& arEval)
 {
-    return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
+    while (aMax - aMin > aGranularity)
+    {
+        float fMid = (aMin + aMax) * 0.5f;
+        int iCmp = arEval(fMid);
+        if (iCmp < 0)
+        {
+            aMin = fMid;
+        }
+        else if (iCmp > 0)
+        {
+            aMax = fMid;
+        }
+        else
+        {
+            aMax = fMid;
+            aMin = fMid;
+        }
+    }
+    return (aMin + aMax) * 0.5f;
 }
-
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
-
-struct LoadingMenu {
-    char pad[0x1b0];
-    NiCamera* pCamera;
-    float fOffset;         // 0x1b8
-    float fZoomOffset;     // 0x1bc
-    float fHeightOffset;   // 0x1c0
-};
-
-struct lambda {
-    const NiPoint3& position;
-    LoadingMenu* owner;
-    LoadingMenu* const& menu;
-    int operator()(float aDelta) const;
-};
-
-// src: PC_PDB_2019 0x14129a210
-int lambda::operator()(float aDelta) const
-{
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta - owner->fZoomOffset + owner->fHeightOffset) + position;
-    float screenX = 0.0f;
-    float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    menu->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
-    if (!(screenY >= 0.65f))
-        return -1;
-    return screenY > 0.65f;
-}
-}   // namespace ns_lambda_b87e4430_operator_call
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
-
-// @f4 0x14129a2e0
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace ns_lambda_2158f985_operator_call {
-#define NIPOINT3_SPECIAL_MEMBERS
-
-static inline NiPoint3 operator+(const NiPoint3& a, const NiPoint3& b)
-{
-    return NiPoint3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-
-class NiCamera {
-public:
-    void WorldPtToScreenPtNoClip(const NiPoint3& worldPt, float& screenX, float& screenY, float extentTest) const;
-};
-
-struct LoadingMenu {
-    char pad[0x1b0];
-    NiCamera* pCamera;
-    float fOffset;         // 0x1b8
-    float fZoomOffset;     // 0x1bc
-    float fHeightOffset;   // 0x1c0
-};
-
-struct lambda {
-    const NiPoint3& position;
-    LoadingMenu* owner;
-    LoadingMenu* const& menu;
-    int operator()(float aDelta) const;
-};
-
-// src: PC_PDB_2019 0x14129a2e0
-int lambda::operator()(float aDelta) const
-{
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta + owner->fZoomOffset + owner->fHeightOffset) + position;
-    float screenX = 0.0f;
-    float screenY = 0.0f;
-    const float extentTest = 0.00001f;
-    menu->pCamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
-    if (!(screenY >= 0.35f))
-        return -1;
-    return screenY > 0.35f;
-}
-}   // namespace ns_lambda_2158f985_operator_call
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+}   // namespace ns_BinarySearch_lambda_b87e4430

@@ -1,12 +1,399 @@
 // Functions of Havok/behavior/behavior/statemachine/hkbStateMachine in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <new>
-#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
 #include "havok_base.h"
 
+// @f4 0x141897f80
+#pragma push_macro("HK_FORCE_INLINE")
+namespace ns_hkbStateMachine_ctor {
+// Havok's forced inlining.  src: modding community (Havok headers)
+#define HK_FORCE_INLINE __forceinline
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (blockAlloc is slot 1)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+};
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator hkArray grows through)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+// The result of a Havok operation.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkResult {
+    hkResult(hkResultEnum b) : m_enum(b) {}
+    hkResultEnum m_enum;
+};
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // src: PC_PDB_2019 (bound name)
+    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
+    // src: PC_PDB_2019 (bound name)
+    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+};
+// The thread-local slot of the thread's memory router.  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+// The allocators of one thread.  src: modding community (Buffout 4 PDB)
+class hkMemoryRouter {
+public:
+    static hkMemoryRouter& getInstance() { return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter)); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    // The stack, temp and solver allocators before the heap.  src: reasoned
+    uint8_t pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Havok objects come from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+
+    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    HK_FORCE_INLINE void addReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+    // Drops one reference.  src: reasoned
+    HK_FORCE_INLINE void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    hkRefPtr() : m_pntr(0) {}
+    HK_FORCE_INLINE hkRefPtr(T* e)
+    {
+        if (e)
+            e->addReference();
+        m_pntr = e;
+    }
+    HK_FORCE_INLINE hkRefPtr(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        m_pntr = rp.m_pntr;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(T* e)
+    {
+        if (e)
+            e->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = e;
+        return *this;
+    }
+    HK_FORCE_INLINE hkRefPtr& operator=(const hkRefPtr& rp)
+    {
+        if (rp.m_pntr)
+            rp.m_pntr->addReference();
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = rp.m_pntr;
+        return *this;
+    }
+    HK_FORCE_INLINE void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+    T* val() const { return m_pntr; }
+    T* operator->() const { return m_pntr; }
+    operator T*() const { return m_pntr; }
+    T* m_pntr;
+};
+
+class hkbVariableBindingSet : public hkReferencedObject {
+};
+// An object whose properties can be bound to behavior variables.  src: modding community (Buffout 4 PDB)
+class hkbBindable : public hkReferencedObject {
+public:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
+    uint8_t m_cachedBindables[0x10];                       // +18
+    bool m_areBindablesCached;                             // +28
+    bool m_hasEnableChanges;                               // +29
+};
+// A node of a behavior graph.  src: modding community (Buffout 4 PDB)
+// The kinds of behavior nodes.  src: modding community (Havok headers)
+enum hkbNodeType {
+    HKB_NODE_TYPE_INVALID = 0,
+    HKB_NODE_TYPE_FIRST_GENERATOR = 1,
+    HKB_NODE_TYPE_BEHAVIOR_GRAPH = HKB_NODE_TYPE_FIRST_GENERATOR,
+    // src: reasoned (the value the constructor passes)
+    HKB_NODE_TYPE_STATE_MACHINE = 8
+};
+class hkbNode : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(hkbNodeType nodeType);
+protected:
+    // src: PC_PDB_2019 (bound name)
+    hkbNode(const hkbNode& other);
+public:
+    uint64_t m_userData;    // +30
+    const char* m_name;     // +38
+    uint8_t pad40[0x10];
+};
+// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
+class hkbModifier : public hkbNode {
+protected:
+    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
+public:
+    bool m_enable;          // +50
+};
+// A list of bones.  src: modding community (Buffout 4 PDB)
+class hkbBoneIndexArray : public hkbBindable {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbBoneIndexArray(const hkbBoneIndexArray& other);
+    uint8_t m_boneIndices[0x10];
+};
+// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
+class hkVector4f {
+public:
+    HK_FORCE_INLINE hkVector4f() {}
+    HK_FORCE_INLINE hkVector4f(const hkVector4f& v) { m_quad = v.m_quad; }
+    HK_FORCE_INLINE void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
+    __m128 m_quad;
+};
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    HK_FORCE_INLINE void reserve(int n)
+    {
+        if (getCapacity() < n)
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n, sizeof(T));
+    }
+    HK_FORCE_INLINE void pushBack(const T& t)
+    {
+        if (m_size == getCapacity())
+            hkArrayUtil::_reserveMore(Allocator::get(), &m_data, sizeof(T));
+        m_data[m_size++] = t;
+    }
+    // Assigns the overlapping elements and copy-constructs the rest.  src: reasoned
+    HK_FORCE_INLINE hkArray& operator=(const hkArray& a)
+    {
+        const int n = a.m_size;
+        const int numAssigned = n > m_size ? m_size : n;
+        if (getCapacity() < n) {
+            int capacity = 2 * getCapacity();
+            hkArrayUtil::_reserve(Allocator::get(), &m_data, n < capacity ? capacity : n, sizeof(T));
+        }
+        copy(m_data, a.m_data, numAssigned);
+        copyConstruct(m_data + numAssigned, a.m_data + numAssigned, n - numAssigned);
+        m_size = n;
+        return *this;
+    }
+    static HK_FORCE_INLINE void copy(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            dst[i] = src[i];
+    }
+    static HK_FORCE_INLINE void copyConstruct(T* dst, const T* src, int n)
+    {
+        for (int i = 0; i < n; ++i)
+            new (dst + i) T(src[i]);
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+// How a generator's bones are split between partitions.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorPartitionInfo {
+public:
+    // src: PC_PDB_2019 (bound name)
+    hkbGeneratorPartitionInfo();
+    uint8_t pad00[0x28];
+};
+// A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGenerator : public hkbNode {
+protected:
+    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
+    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
+public:
+    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
+    void* m_syncInfo;                           // +78
+    uint64_t pad80;
+};
+// Havok's one-byte boolean.  src: modding community (Buffout 4 PDB)
+class hkBool {
+public:
+    HK_FORCE_INLINE hkBool() {}
+    HK_FORCE_INLINE hkBool(bool b) { m_bool = static_cast<char>(b); }
+    HK_FORCE_INLINE operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+// Havok's enum stored in a smaller integer.  src: modding community (Havok headers)
+template <typename ENUM, typename STORAGE>
+class hkEnum {
+public:
+    HK_FORCE_INLINE hkEnum() {}
+    HK_FORCE_INLINE hkEnum(ENUM e) { m_storage = static_cast<STORAGE>(e); }
+    STORAGE m_storage;
+};
+class hkbEventPayload : public hkReferencedObject {
+};
+class hkbEventSender;
+// An event.  src: modding community (Buffout 4 PDB)
+class hkbEventBase {
+public:
+    enum SystemEventIds { EVENT_ID_NULL = -1 };
+    HK_FORCE_INLINE hkbEventBase(int id) : m_id(id) {}
+    int m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+// An event with the object that sent it.  src: modding community (Buffout 4 PDB)
+class hkbEvent : public hkbEventBase {
+public:
+    HK_FORCE_INLINE hkbEvent() : hkbEventBase(EVENT_ID_NULL), m_sender(0) {}
+    hkbEventSender* m_sender;
+};
+class hkbCustomIdSelector : public hkReferencedObject {
+};
+// The storage of Havok's hash map.  src: modding community (Buffout 4 PDB)
+template <typename KEY, typename VAL, typename Allocator = hkContainerHeapAllocator>
+class hkMap {
+public:
+    struct Pair {
+        KEY key;
+        VAL val;
+    };
+    HK_FORCE_INLINE hkMap() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
+    Pair* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+// Havok's hash map from pointer-sized keys.  src: modding community (Buffout 4 PDB)
+template <typename K, typename V, typename Allocator = hkContainerHeapAllocator>
+class hkPointerMap {
+public:
+    // Comes from the thread's heap.  src: reasoned
+    void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)numBytes); }
+    hkMap<K, V, Allocator> m_map;
+};
+
+// A generator that moves between states on events.  src: PC_PDB_2019 (class name, field names and types of 0x141897f80)
+class hkbStateMachine : public hkbGenerator {
+public:
+    // src: reasoned
+    enum StartStateMode { START_STATE_MODE_DEFAULT = 0, START_STATE_MODE_SYNC = 1, START_STATE_MODE_RANDOM = 2, START_STATE_MODE_CHOOSER = 3 };
+    // src: reasoned
+    enum StateMachineSelfTransitionMode {
+        SELF_TRANSITION_MODE_NO_TRANSITION = 0,
+        SELF_TRANSITION_MODE_TRANSITION_TO_START_STATE = 1,
+        SELF_TRANSITION_MODE_FORCE_TRANSITION_TO_START_STATE = 2
+    };
+    struct StateInfo;
+    struct TransitionInfoArray;
+    struct ActiveTransitionInfo;
+    struct DelayedTransitionInfo;
+
+    hkbStateMachine();
+
+    hkbEvent m_eventToSendWhenStateOrTransitionChanges;                                   // +88
+    hkRefPtr<hkbCustomIdSelector> m_startStateIdSelector;                                // +A0
+    int m_startStateId;                                                                   // +A8
+    int m_returnToPreviousStateEventId;                                                   // +AC
+    int m_randomTransitionEventId;                                                        // +B0
+    int m_transitionToNextHigherStateEventId;                                             // +B4
+    int m_transitionToNextLowerStateEventId;                                              // +B8
+    int m_syncVariableIndex;                                                              // +BC
+    int m_currentStateId;                                                                 // +C0
+    hkBool m_wrapAroundStateId;                                                           // +C4
+    char m_maxSimultaneousTransitions;                                                    // +C5
+    hkEnum<StartStateMode, signed char> m_startStateMode;                                 // +C6
+    hkEnum<StateMachineSelfTransitionMode, signed char> m_selfTransitionMode;             // +C7
+    hkBool m_isActive;                                                                    // +C8
+    hkArray<StateInfo*, hkContainerHeapAllocator> m_states;                               // +D0
+    TransitionInfoArray* m_wildcardTransitions;                                           // +E0
+    hkPointerMap<int, int, hkContainerHeapAllocator>* m_stateIdToIndexMap;                // +E8
+    hkArray<ActiveTransitionInfo, hkContainerHeapAllocator> m_activeTransitions;          // +F0
+    hkArray<unsigned char, hkContainerHeapAllocator> m_transitionFlags;                   // +100
+    hkArray<unsigned char, hkContainerHeapAllocator> m_wildcardTransitionFlags;           // +110
+    hkArray<DelayedTransitionInfo, hkContainerHeapAllocator> m_delayedTransitions;        // +120
+    float m_timeInState;                                                                  // +130
+    float m_lastLocalTime;                                                                // +134
+    int m_previousStateId;                                                                // +138
+    int m_nextStartStateIndexOverride;                                                    // +13C
+    hkBool m_stateOrTransitionChanged;                                                    // +140
+    hkBool m_echoNextUpdate;                                                              // +141
+    hkBool m_hasEventlessWildcardTransitions;                                             // +142
+    unsigned short m_sCurrentStateIndexAndEntered;                                        // +144
+};
+
+// Makes an empty state machine.
+// src: PC_PDB_2019 0x141897f80
+hkbStateMachine::hkbStateMachine() :
+    hkbGenerator(HKB_NODE_TYPE_STATE_MACHINE), m_startStateId(0), m_returnToPreviousStateEventId(hkbEventBase::EVENT_ID_NULL),
+    m_randomTransitionEventId(hkbEventBase::EVENT_ID_NULL), m_transitionToNextHigherStateEventId(hkbEventBase::EVENT_ID_NULL),
+    m_transitionToNextLowerStateEventId(hkbEventBase::EVENT_ID_NULL), m_syncVariableIndex(-1), m_currentStateId(0),
+    m_wrapAroundStateId(true), m_maxSimultaneousTransitions(32), m_startStateMode(START_STATE_MODE_DEFAULT),
+    m_selfTransitionMode(SELF_TRANSITION_MODE_FORCE_TRANSITION_TO_START_STATE), m_isActive(false),
+    m_wildcardTransitions(0), m_stateIdToIndexMap(0), m_timeInState(0.0f), m_lastLocalTime(0.0f), m_previousStateId(0),
+    m_nextStartStateIndexOverride(-1), m_stateOrTransitionChanged(false), m_echoNextUpdate(false),
+    m_hasEventlessWildcardTransitions(false), m_sCurrentStateIndexAndEntered(0)
+{
+    m_stateIdToIndexMap = new hkPointerMap<int, int, hkContainerHeapAllocator>();
+}
+}   // namespace ns_hkbStateMachine_ctor
+#pragma pop_macro("HK_FORCE_INLINE")
+
 // @f4 0x141898120
-namespace ns_hkbStateMachine_ctor_hkbStateMachine_hkbBehaviorGraph {
+namespace ns_hkbStateMachine_ctor_hkbBehaviorGraph {
 class hkMemoryAllocator
 {
 public:
@@ -613,7 +1000,7 @@ hkbStateMachine::hkbStateMachine(const hkbStateMachine& sm, hkbBehaviorGraph& ro
         m_wildcardTransitions->addReference();
     finish();
 }
-}   // namespace ns_hkbStateMachine_ctor_hkbStateMachine_hkbBehaviorGraph
+}   // namespace ns_hkbStateMachine_ctor_hkbBehaviorGraph
 
 // @f4 0x1418986f0
 namespace ns_hkbStateMachine_dtor {
@@ -834,7 +1221,7 @@ hkbStateMachine::~hkbStateMachine() {
 // @f4 0x141898d60
 namespace ns_hkbStateMachine_update {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_1374[];
+extern const char str_lt[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -965,7 +1352,7 @@ void hkbStateMachine::update(const hkbContext &context, float timestep) {
   hkMonitorStream::getInstance().beginList("LthkbStateMachine::update",
                                            "StstateInfo.onUpdate");
   if (!m_isActive) {
-    hkMonitorStream::getInstance().timer(string_1374);
+    hkMonitorStream::getInstance().timer(str_lt);
     return;
   }
   {
@@ -996,9 +1383,435 @@ void hkbStateMachine::update(const hkbContext &context, float timestep) {
       m_stateOrTransitionChanged = false;
     }
   }
-  hkMonitorStream::getInstance().timer(string_1374);
+  hkMonitorStream::getInstance().timer(str_lt);
 }
 }   // namespace ns_hkbStateMachine_update
+
+// @f4 0x1418996b0
+namespace ns_hkbStateMachine_isValid {
+class hkbCharacter;
+class hkbCondition;
+class hkbEventPayload;
+class hkbEventPropertyArray;
+class hkbGeneratorSyncInfo;
+class hkbNodeInfo;
+class hkbStateListener;
+class hkbStateMachineStateIdSelector;
+class hkbTransitionEffect;
+class hkbVariableBindingSet;
+
+class hkbBindable : public hkReferencedObject
+{
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
+    hkArray<hkbBindable*> m_cachedBindables;
+    hkBool m_areBindablesCached;
+    hkBool m_hasEnableChanged;
+};
+
+class hkbNode : public hkbBindable
+{
+    hkUlong m_userData;
+    hkStringPtr m_name;
+    hkUint16 m_id;
+    hkInt8 m_cloneState;
+    hkUint8 m_type;
+    hkbNodeInfo* m_nodeInfo;
+};
+
+struct hkbGeneratorPartitionInfo
+{
+    hkUint32 m_boneMask[8];
+    hkUint32 m_partitionMask[1];
+    hkInt16 m_numBones;
+    hkInt16 m_numMaxPartitions;
+};
+
+class hkbGenerator : public hkbNode
+{
+    hkbGeneratorPartitionInfo m_partitionInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
+    hkInt8 m_pad[4];
+};
+
+class hkbEventBase
+{
+    int m_id;
+    hkRefPtr<hkbEventPayload> m_payload;
+};
+
+class hkbEvent : public hkbEventBase
+{
+    hkbNode* m_sender;
+};
+
+class hkbStateMachine : public hkbGenerator
+{
+    struct TimeInterval
+    {
+        int m_enterEventId;
+        int m_exitEventId;
+        float m_enterTime;
+        float m_exitTime;
+    };
+
+    class TransitionInfo
+    {
+    public:
+        TimeInterval m_triggerInterval;
+        TimeInterval m_initiateInterval;
+        hkRefPtr<hkbTransitionEffect> m_transition;
+        hkRefPtr<hkbCondition> m_condition;
+        int m_eventId;
+        int m_toStateId;
+        int m_fromNestedStateId;
+        int m_toNestedStateId;
+        hkInt16 m_priority;
+        hkUint16 m_flags;
+    };
+
+    class TransitionInfoArray : public hkReferencedObject
+    {
+    public:
+        hkArray<TransitionInfo> m_transitions;
+        bool m_hasEventlessTransitions;
+        bool m_hasTimeBoundedTransitions;
+    };
+
+    class StateInfo : public hkbBindable
+    {
+    public:
+        hkArray<hkRefPtr<hkbStateListener>> m_listeners;
+        hkRefPtr<hkbEventPropertyArray> m_enterNotifyEvents;
+        hkRefPtr<hkbEventPropertyArray> m_exitNotifyEvents;
+        hkRefPtr<TransitionInfoArray> m_transitions;
+        hkRefPtr<hkbGenerator> m_generator;
+        hkStringPtr m_name;
+        int m_stateId;
+        float m_probability;
+        hkBool m_enable;
+    };
+
+    enum StartStateMode
+    {
+        START_STATE_MODE_DEFAULT = 0,
+        START_STATE_MODE_CHOOSER = 3
+    };
+    enum StateMachineSelfTransitionMode : int;
+
+    hkbEvent m_eventToSendWhenStateOrTransitionChanges;
+    hkRefPtr<hkbStateMachineStateIdSelector> m_startStateIdSelector;
+    int m_startStateId;
+    int m_returnToPreviousStateEventId;
+    int m_randomTransitionEventId;
+    int m_transitionToNextHigherStateEventId;
+    int m_transitionToNextLowerStateEventId;
+    int m_syncVariableIndex;
+    int m_currentStateId;
+    hkBool m_wrapAroundStateId;
+    hkInt8 m_maxSimultaneousTransitions;
+    hkEnum<StartStateMode, hkInt8> m_startStateMode;
+    hkEnum<StateMachineSelfTransitionMode, hkInt8> m_selfTransitionMode;
+    hkBool m_isActive;
+    hkArray<StateInfo*> m_states;
+    hkRefPtr<TransitionInfoArray> m_wildcardTransitions;
+
+    static_assert(sizeof(TransitionInfo) == 0x48, "TransitionInfo layout");
+
+public:
+    int getStateIndex(int stateId) const;
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
+};
+
+static_assert(sizeof(hkbBindable) == 0x30, "hkbBindable layout");
+static_assert(sizeof(hkbGenerator) == 0x88, "hkbGenerator layout");
+
+// src: PC_PDB_2019 0x1418996b0
+bool hkbStateMachine::isValid(const hkbCharacter*, hkStringPtr& errorString) const
+{
+    if (m_states.getSize() == 0) {
+        errorString = "There must be at least one state.";
+        return false;
+    }
+    if (m_startStateMode.val() == START_STATE_MODE_DEFAULT && getStateIndex(m_startStateId) == -1) {
+        errorString = "The start state ID is invalid.";
+        return false;
+    }
+    if (m_startStateMode.val() == START_STATE_MODE_CHOOSER && !m_startStateIdSelector.val()) {
+        errorString = "You must provide a start state chooser.";
+        return false;
+    }
+    if (m_states.getSize() > 32768) {
+        errorString = "You have too many states in this graph for a state machine optimization.";
+        return false;
+    }
+
+    hkStringBuf errors;
+    for (int stateIndex = 0; stateIndex < m_states.getSize(); ++stateIndex) {
+        const StateInfo* state = m_states[stateIndex];
+        const TransitionInfoArray* transitions = state->m_transitions;
+        if (transitions) {
+            for (int transitionIndex = 0; transitionIndex < transitions->m_transitions.getSize(); ++transitionIndex) {
+                const TransitionInfo& transition = transitions->m_transitions[transitionIndex];
+                if (transition.m_eventId == -1 && !transition.m_condition.val()) {
+                    hkStringBuf message("Transition from state ");
+                    message += state->m_name.cString();
+                    message += " to state ";
+                    message += m_states[getStateIndex(transition.m_toStateId)]->m_name.cString();
+                    message += " should have either have a valid event or a condition.\n";
+                    errors += message.cString();
+                }
+            }
+        }
+    }
+
+    const TransitionInfoArray* wildcardTransitions = m_wildcardTransitions;
+    if (wildcardTransitions) {
+        for (int transitionIndex = 0; transitionIndex < wildcardTransitions->m_transitions.getSize(); ++transitionIndex) {
+            const TransitionInfo& transition = wildcardTransitions->m_transitions[transitionIndex];
+            if (transition.m_eventId == -1 && !transition.m_condition.val()) {
+                hkStringBuf message("Wildcard transition to state ");
+                message += m_states[getStateIndex(transition.m_toStateId)]->m_name.cString();
+                message += " should have either have a valid event or a condition.\n";
+                errors += message.cString();
+            }
+        }
+    }
+
+    if (errors.getLength() == 0) {
+        return true;
+    }
+    errorString = errors.cString();
+    return false;
+}
+}   // namespace ns_hkbStateMachine_isValid
+
+// @f4 0x141899a70
+namespace ns_hkbStateMachine_cloneNode {
+class hkMemoryAllocator
+{
+public:
+	virtual void Unk00();
+	virtual void* blockAlloc(int32_t a_numBytes);
+};
+
+struct hkMemoryRouter
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	uint64_t unk20;
+	uint64_t unk28;
+	uint64_t unk30;
+	uint64_t unk38;
+	uint64_t unk40;
+	uint64_t unk48;
+	uint64_t unk50;
+	hkMemoryAllocator* heap;  // 58
+};
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class hkbBehaviorGraph;
+class hkbNode;
+
+class hkbStateMachine
+{
+public:
+	static void* operator new(size_t a_size)
+	{
+		hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+		return router->heap->blockAlloc(static_cast<int32_t>(a_size));
+	}
+	static void operator delete(void*, size_t) {}
+
+	virtual hkbNode* cloneNode(hkbBehaviorGraph& rootBehavior) const;
+
+	uint8_t unk08[0x140];
+
+protected:
+	hkbStateMachine(const hkbStateMachine& sm, hkbBehaviorGraph& rootBehavior);
+};
+
+// src: PC_PDB_2019 0x141899a70
+hkbNode* hkbStateMachine::cloneNode(hkbBehaviorGraph& rootBehavior) const
+{
+	return reinterpret_cast<hkbNode*>(new hkbStateMachine(*this, rootBehavior));
+}
+}   // namespace ns_hkbStateMachine_cloneNode
+
+// @f4 0x141899ad0
+namespace ns_hkbStateMachine_getInternalStateUser {
+class hkbBehaviorGraph;
+class hkbBindableCollector;
+class hkbCharacter;
+class hkbContext;
+class hkbEvent;
+class hkbGeneratorSyncInfo;
+class hkbNode;
+class hkbNodeInternalStateInfo;
+struct hkbSyncVariableSetup;
+
+class hkbBindable : public hkReferencedObject
+{
+public:
+    virtual void collectBindables(hkbBindableCollector& collector);
+    virtual unsigned int copyVariablesToMembers(hkbSyncVariableSetup& setup, hkbBehaviorGraph& graph, bool reverse);
+    virtual void copyVariableToEnable(hkbSyncVariableSetup& setup, hkbBehaviorGraph& graph);
+
+private:
+    unsigned char m_bindingData[0x28];
+};
+
+struct hkbNodeInfo
+{
+    hkbNode* m_nodeTemplate;
+    hkbNode* m_nodeClone;
+    unsigned char m_childData[0x2c];
+    char m_flags;
+
+    enum FlagBit
+    {
+        ACTIVE = 4,
+        SAVED_STATE_FLAG = 6
+    };
+
+    bool getFlag(FlagBit bit) const { return (static_cast<unsigned int>(m_flags) >> bit) & 1; }
+};
+
+class hkbNode : public hkbBindable
+{
+public:
+    virtual void activate(const hkbContext& context);
+    virtual void update(const hkbContext& context, float timestep);
+    virtual void handleEvent(const hkbContext& context, hkbEvent event);
+    virtual void deactivate(const hkbContext& context);
+    virtual int getMaxNumChildren();
+    virtual void getInternalStateUser(const hkbBehaviorGraph& graph, hkReferencedObject& state) const;
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& error) const;
+    virtual void setInternalStateUser(const hkbContext& context, const hkReferencedObject& state,
+        hkPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>& stateInfo);
+    virtual hkbNode* cloneNode(hkbBehaviorGraph& graph) const;
+    virtual hkReferencedObject* createInternalState();
+    virtual void getInternalState(hkReferencedObject& state) const;
+
+    hkStringPtr m_name;
+    short m_id;
+    hkbNodeInfo* m_nodeInfo;
+};
+
+class hkbGenerator : public hkbNode
+{
+public:
+    unsigned char m_generatorData[0x28];
+    hkbGeneratorSyncInfo* m_syncInfo;
+    unsigned char m_partitionData[0x18];
+};
+
+class hkbTransitionEffect : public hkbGenerator
+{};
+
+class hkbBehaviorGraph
+{
+public:
+    hkbNode* getNodeClone(hkbNode* node) const;
+
+    bool isActive(const hkbNode* node) const
+    {
+        const hkbNode* clone = getNodeClone(const_cast<hkbNode*>(node));
+        return clone && clone->m_nodeInfo && clone->m_nodeInfo->getFlag(hkbNodeInfo::ACTIVE);
+    }
+};
+
+class hkbGeneratorSyncInfo
+{
+    unsigned char m_syncState[0xa8];
+};
+
+class hkbReferencedGeneratorSyncInfo : public hkReferencedObject
+{
+public:
+    explicit hkbReferencedGeneratorSyncInfo(const hkbGeneratorSyncInfo& syncInfo);
+
+private:
+    hkbGeneratorSyncInfo m_syncInfo;
+};
+
+class hkbNodeInternalStateInfo : public hkReferencedObject
+{
+public:
+    hkbNodeInternalStateInfo() {}
+    virtual ~hkbNodeInternalStateInfo();
+
+    hkRefPtr<hkbReferencedGeneratorSyncInfo> m_syncInfo;
+    hkStringPtr m_name;
+    hkRefPtr<hkReferencedObject> m_internalState;
+    short m_nodeId;
+    bool m_isActive;
+    bool m_savedStateFlag;
+};
+
+class hkbStateMachine : public hkbGenerator
+{
+public:
+    struct ActiveTransitionInfo
+    {
+        ~ActiveTransitionInfo();
+
+        hkbTransitionEffect* m_transitionEffect;
+        hkbNodeInternalStateInfo* m_transitionEffectInternalState;
+        unsigned char m_transitionData[0x18];
+    };
+
+    virtual void getInternalStateUser(const hkbBehaviorGraph& graph, hkReferencedObject& state) const;
+
+private:
+    unsigned char m_stateMachineData[0x58];
+    hkArray<ActiveTransitionInfo> m_activeTransitions;
+};
+
+class hkbStateMachineInternalState : public hkReferencedObject
+{
+public:
+    hkArray<hkbStateMachine::ActiveTransitionInfo> m_activeTransitions;
+
+private:
+    unsigned char m_stateData[0x48];
+};
+
+static_assert(sizeof(hkbNodeInfo) == 0x40, "node info layout");
+static_assert(sizeof(hkbNodeInternalStateInfo) == 0x30, "node snapshot layout");
+static_assert(sizeof(hkbReferencedGeneratorSyncInfo) == 0xb8, "sync snapshot layout");
+static_assert(sizeof(hkbStateMachine::ActiveTransitionInfo) == 0x28, "active transition layout");
+static_assert(sizeof(hkbStateMachineInternalState) == 0x68, "state machine snapshot layout");
+
+// src: shared symbol map (hkbStateMachine::getInternalStateUser)
+void hkbStateMachine::getInternalStateUser(const hkbBehaviorGraph& graph, hkReferencedObject& state) const
+{
+    hkbStateMachineInternalState& stateMachineState = static_cast<hkbStateMachineInternalState&>(state);
+    for (int index = m_activeTransitions.getSize() - 1; index >= 0; --index) {
+        hkbTransitionEffect* effect = m_activeTransitions[index].m_transitionEffect;
+        if (graph.isActive(effect)) {
+            hkReferencedObject* effectState = effect->createInternalState();
+            if (effectState) {
+                effect->getInternalState(*effectState);
+                hkbNodeInternalStateInfo* stateInfo = new hkbNodeInternalStateInfo;
+                stateInfo->m_internalState.setAndDontIncrementRefCount(effectState);
+                const hkbNodeInfo& nodeInfo = *effect->m_nodeInfo;
+                stateInfo->m_syncInfo.setAndDontIncrementRefCount(new hkbReferencedGeneratorSyncInfo(*effect->m_syncInfo));
+                stateInfo->m_isActive = nodeInfo.getFlag(hkbNodeInfo::ACTIVE);
+                stateInfo->m_savedStateFlag = nodeInfo.getFlag(hkbNodeInfo::SAVED_STATE_FLAG);
+                stateInfo->m_name = effect->m_name;
+                stateInfo->m_nodeId = effect->m_id;
+                stateMachineState.m_activeTransitions[index].m_transitionEffectInternalState = stateInfo;
+            }
+        } else {
+            stateMachineState.m_activeTransitions.removeAtAndCopy(index);
+        }
+    }
+}
+}   // namespace ns_hkbStateMachine_getInternalStateUser
 
 // @f4 0x14189a170
 namespace ns_hkbStateMachine_updateSync {
@@ -1118,7 +1931,7 @@ hkbStateMachine::TransitionInfoArray::~TransitionInfoArray()
 }   // namespace ns_hkbStateMachine_TransitionInfoArray_dtor
 
 // @f4 0x14189a4c0
-namespace ns_hkbStateMachine_StateInfo_ctor_hkbStateMachine_StateInfo_hkLocalArray_hkbStateListener {
+namespace ns_hkbStateMachine_StateInfo_ctor_hkLocalArray {
 class hkbBehaviorGraph;
 class hkbBindableCollector;
 class hkbStateListener;
@@ -1200,7 +2013,7 @@ hkbStateMachine::StateInfo::StateInfo(const StateInfo& other, const hkLocalArray
     m_exitNotifyEvents = other.m_exitNotifyEvents;
     m_listeners = listeners;
 }
-}   // namespace ns_hkbStateMachine_StateInfo_ctor_hkbStateMachine_StateInfo_hkLocalArray_hkbStateListener
+}   // namespace ns_hkbStateMachine_StateInfo_ctor_hkLocalArray
 
 // @f4 0x14189a7f0
 namespace ns_hkbStateMachine_StateInfo_dtor {
@@ -1638,12 +2451,576 @@ void hkbStateMachine::setState(int stateId, const hkbContext &context, bool igno
 }
 }   // namespace ns_hkbStateMachine_setState
 
+// @f4 0x14189c300
+namespace ns_hkbStateMachine_findValidTransitions_short {
+class hkbBehaviorGraph;
+class hkbCharacter;
+class hkbContext;
+class hkbBindableCollector;
+class hkbEvent;
+class hkbStateListener;
+class hkbTransitionEffect;
+class hkbStateChooser;
+struct hkbSyncVariableSetup;
+
+class hkbBindable : public hkReferencedObject
+{
+public:
+    virtual void collectBindables(hkbBindableCollector& collector);
+    virtual unsigned int copyVariablesToMembers(hkbSyncVariableSetup& setup, hkbBehaviorGraph& graph, bool reverse);
+    virtual void copyVariableToEnable(hkbSyncVariableSetup& setup, hkbBehaviorGraph& graph);
+
+private:
+    hkUint8 m_bindableData[0x20];
+};
+
+class hkbNode : public hkbBindable
+{
+public:
+    struct ChildrenInfo;
+
+    virtual void activate(const hkbContext& context);
+    virtual void update(const hkbContext& context, hkReal timestep);
+    virtual void handleEvent(const hkbContext& context, hkbEvent event);
+    virtual void deactivate(const hkbContext& context);
+    virtual int getMaxNumChildren(int flags);
+    virtual void getChildren(int flags, ChildrenInfo& children);
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
+
+private:
+    hkUint8 m_nodeData[0x20];
+};
+
+class hkbGenerator : public hkbNode
+{
+private:
+    hkUint8 m_generatorData[0x38];
+};
+
+class hkbCharacter : public hkReferencedObject
+{
+public:
+    __forceinline const hkbBehaviorGraph* getBehaviorGraph() const { return m_behaviorGraph; }
+
+private:
+    hkUint8 m_characterData[0x70];
+    hkbBehaviorGraph* m_behaviorGraph;
+};
+
+class hkbBehaviorGraph : public hkbGenerator
+{
+public:
+    __forceinline bool shouldValidateGenerators() const { return m_validateGenerators; }
+
+private:
+    hkUint8 m_behaviorGraphData[0x126];
+    bool m_validateGenerators;
+};
+
+class hkbContext
+{
+public:
+    __forceinline hkbCharacter* getCharacter() const { return m_character; }
+    __forceinline const hkbBehaviorGraph* getBehavior() const
+    {
+        return m_behavior ? m_behavior : m_character->getBehaviorGraph();
+    }
+
+private:
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_behavior;
+};
+
+class hkbCondition : public hkReferencedObject
+{
+public:
+    virtual bool isTrue(const hkbContext& context) const = 0;
+};
+
+class hkbStateMachine : public hkbGenerator
+{
+public:
+    int getStateIndex(int stateId) const;
+
+    struct TimeInterval
+    {
+        int m_enterEventId;
+        int m_exitEventId;
+        hkReal m_enterTime;
+        hkReal m_exitTime;
+    };
+
+    class TransitionInfo
+    {
+    public:
+        enum TransitionFlags
+        {
+            FLAG_USE_TRIGGER_INTERVAL = 0x1,
+            FLAG_DISABLED = 0x20,
+            FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE = 0x40,
+            FLAG_DISALLOW_RANDOM_TRANSITION = 0x80,
+            FLAG_DISABLE_CONDITION = 0x100,
+            FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE = 0x200,
+            FLAG_IS_LOCAL_WILDCARD = 0x800,
+            FLAG_FROM_NESTED_STATE_ID_IS_VALID = 0x1000,
+        };
+
+        TimeInterval m_triggerInterval;
+        TimeInterval m_initiateInterval;
+        hkRefPtr<hkbTransitionEffect> m_transition;
+        hkRefPtr<hkbCondition> m_condition;
+        int m_eventId;
+        int m_toStateId;
+        int m_fromNestedStateId;
+        int m_toNestedStateId;
+        hkInt16 m_priority;
+        hkFlags<TransitionFlags, hkInt16> m_flags;
+    };
+
+    class TransitionInfoArray : public hkReferencedObject
+    {
+    public:
+        hkArray<TransitionInfo> m_transitions;
+    };
+
+    class StateInfo : public hkbBindable
+    {
+    public:
+        hkArray<hkRefPtr<hkbStateListener> > m_listeners;
+        hkRefPtr<hkReferencedObject> m_enterNotifyEvents;
+        hkRefPtr<hkReferencedObject> m_exitNotifyEvents;
+        hkRefPtr<TransitionInfoArray> m_transitions;
+        hkRefPtr<hkbGenerator> m_generator;
+        hkStringPtr m_name;
+        int m_stateId;
+        hkReal m_probability;
+        hkBool m_enable;
+    };
+
+    struct TransitionInfoReference
+    {
+        TransitionInfoReference() : m_fromStateIndex(-2), m_transitionIndex(-1), m_stateMachineId(-1) {}
+
+        hkInt16 m_fromStateIndex;
+        hkInt16 m_transitionIndex;
+        hkInt16 m_stateMachineId;
+    };
+
+private:
+    void findValidTransitions(const hkbStateMachine* nestedStateMachine, hkInt16 fromStateIndex, int eventId,
+        int toStateId, bool ignoreEventId, bool ignoreToStateId, bool isLocalWildcard, const hkbContext& context,
+        hkArray<TransitionInfoReference>& validTransitions);
+
+    hkUint8 m_startStateData[0x24];
+    int m_returnToPreviousStateEventId;
+    int m_randomTransitionEventId;
+    hkUint8 m_stateChangeEvents[0xc];
+    int m_currentStateId;
+    hkUint8 m_transitionSettings[0xc];
+    hkArray<hkRefPtr<StateInfo> > m_states;
+    hkRefPtr<TransitionInfoArray> m_wildcardTransitions;
+    hkUint8 m_activeTransitionData[0x18];
+    hkArray<hkUint8> m_transitionFlags;
+    hkArray<hkUint8> m_wildcardTransitionFlags;
+    hkUint8 m_delayedTransitionData[0x18];
+    int m_previousStateId;
+};
+
+static_assert(sizeof(hkbGenerator) == 0x88, "hkbGenerator layout");
+static_assert(sizeof(hkbStateMachine::TransitionInfo) == 0x48, "TransitionInfo layout");
+static_assert(sizeof(hkbStateMachine::TransitionInfoReference) == 6, "TransitionInfoReference layout");
+
+// src: reasoned from the assigned decorated symbol
+void hkbStateMachine::findValidTransitions(const hkbStateMachine* nestedStateMachine, hkInt16 fromStateIndex, int eventId,
+    int toStateId, bool ignoreEventId, bool ignoreToStateId, bool isLocalWildcard, const hkbContext& context,
+    hkArray<TransitionInfoReference>& validTransitions)
+{
+    const TransitionInfoArray* transitionArray =
+        fromStateIndex == -1 ? m_wildcardTransitions.val() : m_states[fromStateIndex]->m_transitions.val();
+    const hkArray<hkUint8>& transitionFlags = fromStateIndex == -1 ? m_wildcardTransitionFlags : m_transitionFlags;
+    if (!transitionArray) {
+        return;
+    }
+
+    for (int i = 0; i < transitionArray->m_transitions.getSize(); ++i) {
+        const TransitionInfo& transition = transitionArray->m_transitions[i];
+        const bool inTriggerInterval = (transitionFlags[i] & TransitionInfo::FLAG_USE_TRIGGER_INTERVAL) != 0;
+        if (!ignoreEventId && transition.m_eventId != eventId) {
+            if (eventId == -1) {
+                continue;
+            }
+            if (!(eventId == m_returnToPreviousStateEventId && transition.m_toStateId == m_previousStateId &&
+                    m_previousStateId != m_currentStateId &&
+                    transition.m_flags.noneIsSet(TransitionInfo::FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE)) &&
+                !(eventId == m_randomTransitionEventId &&
+                    transition.m_flags.noneIsSet(TransitionInfo::FLAG_DISALLOW_RANDOM_TRANSITION))) {
+                continue;
+            }
+        }
+        if (!ignoreToStateId && transition.m_toStateId != toStateId) {
+            continue;
+        }
+        if (isLocalWildcard &&
+            (transition.m_flags.noneIsSet(TransitionInfo::FLAG_IS_LOCAL_WILDCARD) ||
+                (m_currentStateId == transition.m_toStateId &&
+                    transition.m_flags.noneIsSet(TransitionInfo::FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE)))) {
+            continue;
+        }
+        if (transition.m_flags.anyIsSet(TransitionInfo::FLAG_USE_TRIGGER_INTERVAL) && !inTriggerInterval) {
+            continue;
+        }
+        if (transition.m_flags.anyIsSet(TransitionInfo::FLAG_DISABLED)) {
+            continue;
+        }
+        if (transition.m_flags.anyIsSet(TransitionInfo::FLAG_FROM_NESTED_STATE_ID_IS_VALID) &&
+            (!nestedStateMachine || transition.m_fromNestedStateId != nestedStateMachine->m_currentStateId)) {
+            continue;
+        }
+
+        bool isValid;
+        {
+            hkStringPtr errorString;
+            const StateInfo& toState = *m_states[getStateIndex(transition.m_toStateId)].val();
+            isValid = toState.m_enable &&
+                (!context.getBehavior()->shouldValidateGenerators() ||
+                    (toState.m_generator.val() && toState.m_generator->isValid(context.getCharacter(), errorString))) &&
+                (!transition.m_condition.val() || transition.m_flags.anyIsSet(TransitionInfo::FLAG_DISABLE_CONDITION) ||
+                    transition.m_condition->isTrue(context));
+        }
+        if (isValid) {
+            TransitionInfoReference& reference = validTransitions.expandOne();
+            reference.m_transitionIndex = static_cast<hkInt16>(i);
+            reference.m_fromStateIndex = fromStateIndex;
+        }
+    }
+}
+}   // namespace ns_hkbStateMachine_findValidTransitions_short
+
+// @f4 0x14189fa20
+namespace ns_hkbStateMachine_updateActiveTransitions {
+class hkbAttachmentManager;
+class hkbBehaviorGraph;
+class hkbBindableCollector;
+class hkbCharacter;
+class hkbContext;
+class hkbCustomIdSelector;
+class hkbEventPayload;
+class hkbEventQueue;
+class hkbGenerator;
+class hkbGeneratorOutput;
+class hkbGeneratorOutputListener;
+class hkbGeneratorSyncInfo;
+class hkbNode;
+class hkbNodeInternalStateInfo;
+class hkbPhysicsInterface;
+class hkbSharedEventQueue;
+class hkbSyncVariableSetup;
+class hkbVariableBindingSet;
+
+// src: reasoned layout of child traversal records
+struct hkbNodeChildInfo
+{
+    hkbNode* m_node;
+    hkbBehaviorGraph* m_behavior;
+    int m_flags;
+    int m_childIndex;
+};
+
+// src: reasoned layout of the node's runtime traversal state
+struct hkbNodeInfo
+{
+    bool isActive() const { return ((static_cast<unsigned int>(m_flags) >> 4) & 1) != 0; }
+
+    hkArray<hkbNodeChildInfo> m_children;
+    hkArray<hkbNode*> m_parents;
+    hkbBehaviorGraph* m_behavior;
+    hkbNode* m_node;
+    hkbGeneratorSyncInfo* m_syncInfo;
+    int m_depth;
+    signed char m_flags;
+};
+
+// src: modding community layouts and virtual names
+class hkbBindable : public hkReferencedObject
+{
+public:
+    virtual void collectBindables(hkbBindableCollector& collector);
+    virtual unsigned int copyVariablesToMembers(hkbSyncVariableSetup& setup, hkbBehaviorGraph& behavior);
+    virtual void copyVariableToEnable(hkbSyncVariableSetup& setup, hkbBehaviorGraph& behavior);
+
+protected:
+    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;
+    hkArray<hkbBindable*> m_cachedBindables;
+    hkBool m_areBindablesCached;
+};
+
+// src: modding community layouts and virtual names
+struct hkbEvent
+{
+    int m_id;
+    hkbEventPayload* m_payload;
+    hkbNode* m_sender;
+};
+
+// src: modding community layouts and virtual names
+class hkbNode : public hkbBindable
+{
+public:
+    enum GetChildrenFlag
+    {
+        ACTIVE_ONLY = 1
+    };
+
+    struct ChildrenInfo
+    {
+        hkArray<hkbNodeChildInfo>& m_childInfos;
+    };
+
+    virtual void activate(const hkbContext& context);
+    virtual void update(const hkbContext& context, float timestep);
+    virtual void deactivate(const hkbContext& context);
+    virtual void handleEvent(const hkbContext& context, hkbEvent event);
+    virtual int getMaxNumChildren(int flags);
+    virtual void getChildren(int flags, ChildrenInfo& childrenInfo);
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& error) const;
+    virtual hkbNode* cloneNode(hkbBehaviorGraph& behavior) const;
+    virtual void precompute(const hkbContext& context);
+    virtual hkReferencedObject* createInternalState();
+    virtual void getInternalState(hkReferencedObject& state) const;
+    virtual void setInternalState(const hkReferencedObject& state);
+    virtual void getInternalStateUser(const hkbBehaviorGraph& graph, hkReferencedObject& state) const;
+    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool>& variables) const;
+
+    bool isActive() const { return m_nodeInfo && m_nodeInfo->isActive(); }
+
+protected:
+    hkUlong m_userData;
+    hkStringPtr m_name;
+    short m_id;
+    signed char m_cloneState;
+    signed char m_nodeType;
+    hkbNodeInfo* m_nodeInfo;
+};
+
+// src: reasoned layout of bone and partition masks
+struct hkbGeneratorPartitionInfo
+{
+    hkUint32 m_boneMask[8];
+    hkUint32 m_partitionMask;
+    short m_numBones;
+    short m_numPartitions;
+    short m_numLodBones;
+};
+
+// src: modding community layouts and virtual names
+class hkbGenerator : public hkbNode
+{
+public:
+    virtual void generate(const hkbContext& context, hkbGeneratorOutput& output);
+    virtual void updateSync(const hkbContext& context);
+    virtual void preUpdate(const hkbContext& context, float timestep);
+    virtual bool canRecycleOutput() const;
+    virtual void setLocalTime(const hkbContext& context, float time);
+    virtual void computePartitionInfo(const hkArray<hkbNodeChildInfo>& children, const hkbContext& context);
+
+protected:
+    hkbGeneratorSyncInfo* m_syncInfo;
+    hkbGeneratorPartitionInfo m_partitionInfo;
+    int m_cachedOutputIndex;
+};
+
+class hkbStateMachine;
+
+// src: modding community virtual names
+class hkbTransitionEffect : public hkbGenerator
+{
+public:
+    virtual void setParentStateMachine(const hkbContext& context, const hkbStateMachine& stateMachine);
+    virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& behavior);
+    virtual void setFromGenerator(hkbGenerator* generator);
+    virtual bool isDone();
+};
+
+// src: PC_PDB_2019 0x14173d880
+class hkbBehaviorGraph
+{
+public:
+    hkbNode* getNodeClone(hkbNode* node) const;
+};
+
+// src: reasoned layout of character setup and drivers
+class hkbCharacter : public hkReferencedObject
+{
+public:
+    hkArray<hkbCharacter*> m_nearbyCharacters;
+    short m_currentLod;
+    short m_numTracksInLod;
+    hkStringPtr m_name;
+    class hkbCharacterSetup* m_setup;
+    class hkbProjectAssetManager* m_assetManager;
+    class hkbRagdollDriver* m_ragdollDriver;
+    class hkbCharacterControllerDriver* m_characterControllerDriver;
+    class hkbFootIkDriver* m_footIkDriver;
+    class hkbHandIkDriver* m_handIkDriver;
+    class hkbDockingDriver* m_dockingDriver;
+    class hkbAnimationBindingSet* m_animationBindingSet;
+    class hkbWorld* m_world;
+    hkbGeneratorOutput* m_output;
+    hkbBehaviorGraph* m_behaviorGraph;
+};
+
+// src: PC_PDB_2019 0x14189fa20
+class hkbContext
+{
+public:
+    const hkbBehaviorGraph* getRootBehavior() const
+    {
+        const hkbBehaviorGraph* rootBehavior = m_rootBehavior;
+        if (!rootBehavior) {
+            rootBehavior = m_character->m_behaviorGraph;
+        }
+        return rootBehavior;
+    }
+
+private:
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behavior;
+    const hkPointerMap<const hkbNode*, int>* m_nodeToIndexMap;
+    hkbEventQueue* m_eventQueue;
+    hkbSharedEventQueue* m_sharedEventQueue;
+    hkbGeneratorOutputListener* m_generatorOutputListener;
+    hkbSyncVariableSetup* m_syncVariableSetup;
+    hkBool m_eventTriggeredTransition;
+    hkPointerMap<short, const hkbNodeInternalStateInfo*>* m_nodeIdToInternalState;
+    hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
+    hkbAttachmentManager* m_attachmentManager;
+};
+
+// src: PC_PDB_2019 0x1416a5aa0
+template <class T>
+class hkLocalArray : public hkArray<T>
+{
+public:
+    explicit __forceinline hkLocalArray(int capacity) : m_initialCapacity(capacity)
+    {
+        this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
+        m_initialData = this->m_data;
+        this->m_capacityAndFlags = capacity | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+
+    __forceinline ~hkLocalArray()
+    {
+        if (m_initialData == this->m_data) {
+            this->clear();
+        }
+        hkDeallocateStack(m_initialData, m_initialCapacity);
+    }
+
+private:
+    T* m_initialData;
+    int m_initialCapacity;
+};
+
+// src: PC_PDB_2019 0x14189fa20
+class hkbStateMachine : public hkbGenerator
+{
+    struct StateInfo;
+    struct TransitionInfoArray;
+    struct DelayedTransitionInfo;
+    enum StartStateMode { START_STATE_MODE_DEFAULT };
+    enum StateMachineSelfTransitionMode { SELF_TRANSITION_MODE_DEFAULT };
+
+    // src: reasoned layout of an active transition record
+    struct ActiveTransitionInfo
+    {
+        hkRefPtr<hkbTransitionEffect> m_transitionEffect;
+        hkbGenerator* m_fromGenerator;
+        hkbGenerator* m_toGenerator;
+        int m_fromStateId;
+        int m_toStateId;
+        int m_transitionIndex;
+        float m_timeInTransition;
+    };
+
+    void updateActiveTransitions(const hkbContext& context);
+    void endTransition(int transitionIndex, const hkbContext& context, bool deactivateEffect); // src: PC_PDB_2019 0x14189e970
+
+    hkbEvent m_eventToSendWhenStateOrTransitionChanges;
+    hkRefPtr<hkbCustomIdSelector> m_startStateIdSelector;
+    int m_startStateId;
+    int m_returnToPreviousStateEventId;
+    int m_randomTransitionEventId;
+    int m_transitionToNextHigherStateEventId;
+    int m_transitionToNextLowerStateEventId;
+    int m_syncVariableIndex;
+    int m_currentStateId;
+    hkBool m_wrapAroundStateId;
+    char m_maxSimultaneousTransitions;
+    hkEnum<StartStateMode, signed char> m_startStateMode;
+    hkEnum<StateMachineSelfTransitionMode, signed char> m_selfTransitionMode;
+    hkBool m_isActive;
+    hkArray<StateInfo*> m_states;
+    TransitionInfoArray* m_wildcardTransitions;
+    hkPointerMap<int, int>* m_stateIdToIndexMap;
+    hkArray<ActiveTransitionInfo> m_activeTransitions;
+    hkArray<unsigned char> m_transitionFlags;
+    hkArray<unsigned char> m_wildcardTransitionFlags;
+    hkArray<DelayedTransitionInfo> m_delayedTransitions;
+    float m_timeInState;
+    float m_lastLocalTime;
+    int m_previousStateId;
+    int m_nextStartStateIndexOverride;
+    hkBool m_stateOrTransitionChanged;
+    hkBool m_echoNextUpdate;
+    hkBool m_hasEventlessWildcardTransitions;
+    unsigned short m_sCurrentStateIndexAndEntered;
+};
+
+static_assert(sizeof(hkbGenerator) == 136, "Generator layout");
+static_assert(sizeof(hkbStateMachine) == 328, "State machine layout");
+static_assert(sizeof(hkbNodeChildInfo) == 24, "Child record layout");
+
+// src: PC_PDB_2019 0x14189fa20
+void hkbStateMachine::updateActiveTransitions(const hkbContext& context)
+{
+    const int numActiveTransitions = m_activeTransitions.getSize();
+    const hkbBehaviorGraph* rootBehavior = context.getRootBehavior();
+    for (int i = numActiveTransitions - 1; i >= 0; --i) {
+        hkbTransitionEffect* effect = m_activeTransitions[i].m_transitionEffect;
+        bool interrupted = false;
+        hkbNode* clone = rootBehavior->getNodeClone(effect);
+        if (!clone || !clone->isActive() || effect->isDone()) {
+            interrupted = true;
+        } else if (i < numActiveTransitions - 1) {
+            hkbTransitionEffect* nextEffect = m_activeTransitions[i + 1].m_transitionEffect;
+            hkLocalArray<hkbNodeChildInfo> childInfos(nextEffect->getMaxNumChildren(hkbNode::ACTIVE_ONLY));
+            hkbNode::ChildrenInfo childrenInfo = {childInfos};
+            nextEffect->getChildren(hkbNode::ACTIVE_ONLY, childrenInfo);
+
+            const int numChildren = childInfos.getSize();
+            for (int childIndex = 0; childIndex < numChildren; ++childIndex) {
+                if (childInfos[childIndex].m_node == effect) {
+                    goto foundTransitionChild;
+                }
+            }
+            interrupted = true;
+        foundTransitionChild:;
+        }
+        if (interrupted) {
+            endTransition(i, context, true);
+            break;
+        }
+    }
+}
+}   // namespace ns_hkbStateMachine_updateActiveTransitions
+
 // @f4 0x1418a0160
 #pragma push_macro("s_alloc")
 namespace ns_hkbStateMachine_getStartStateId {
 #define s_alloc hkContainerTempAllocator_s_alloc
 extern hkError *hkSingleton_hkError_s_instance;
-extern const char string_2[], string_1522[];
+extern const char str_empty[], str_s_s_Start_state_selection_failed_Choosin[];
 struct hkbVariableValueSet {
   char base[16];
   int *m_wordVariableValues;
@@ -1757,10 +3134,10 @@ int hkbStateMachine::getStartStateId(const hkbContext &context) {
 
   if (getStateIndex(id) == -1 || !m_states[getStateIndex(id)]->m_enable) {
     hkStringBuf errStr;
-    errStr.printf(string_1522,
+    errStr.printf(str_s_s_Start_state_selection_failed_Choosin,
                   context.getRootBehavior()
                       ? context.getRootBehavior()->m_name.cString()
-                      : string_2,
+                      : str_empty,
                   m_name.cString());
     hkSingleton_hkError_s_instance->message(hkError::MESSAGE_WARNING, 0xa781b89f,
                            errStr.cString(),
@@ -1858,3 +3235,257 @@ hkbStateMachine::hkbStateMachine(hkFinishLoadedObjectFlag f)
     }
 }
 }   // namespace ns_hkbStateMachine_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x1418a4450
+namespace ns_hkbStateMachine_shouldTransition {
+// A string owned when the low bit of the pointer is set.
+class hkStringPtr {
+public:
+    hkStringPtr();
+    ~hkStringPtr();
+
+    const char* m_stringAndFlag;
+};
+
+// A boolean stored in one byte.
+class hkBool {
+public:
+    operator bool() const { return m_bool != 0; }
+
+    char m_bool;
+};
+
+// A set of bit flags stored in an integer of type S.
+template <typename E, typename S>
+class hkFlags {
+public:
+    S get(S mask) const { return m_storage & mask; }
+
+    S m_storage;
+};
+
+template <typename T>
+class hkArray {
+public:
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// The base of Havok's reference-counted objects.
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    unsigned int m_memSizeAndRefCount;
+};
+
+class hkbCharacter;
+class hkbContext;
+
+// A behavior graph; only the node-validity switch is used here.
+class hkbBehaviorGraph {
+public:
+    char unk000[0x1ae];
+    hkBool m_checkNodeValidity;
+};
+
+// A character driven by behavior graphs; only its behavior graph is used here.
+class hkbCharacter {
+public:
+    char unk000[0x80];
+    hkbBehaviorGraph* m_behaviorGraph;
+};
+
+// A node of a behavior graph that produces a pose.
+class hkbGenerator : public hkReferencedObject {
+public:
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
+
+    char unk010[0x78];
+};
+
+// A condition that gates a transition.
+class hkbCondition : public hkReferencedObject {
+public:
+    virtual bool isTrue(const hkbContext& context) const;
+};
+
+class hkbTransitionEffect;
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
+
+// The objects a behavior update works on.
+class hkbContext {
+public:
+    // The root behavior of the update, or the character's behavior graph when none is set.
+    hkbBehaviorGraph* getRootBehavior() const
+    {
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
+    }
+
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behavior;
+    const void* m_nodeToIndexMap;
+    hkbEventQueue* m_eventQueue;
+    hkbSharedEventQueue* m_sharedEventQueue;
+    hkbGeneratorOutputListener* m_generatorOutputListener;
+    hkbSyncVariableSetup* m_syncVariableSetup;
+    hkBool m_eventTriggeredTransition;
+    void* m_nodeIdToInternalState;
+    void* m_physicsInterface;
+    char unk058[0x8];
+};
+
+// A generator that switches between child states on events and conditions.
+class hkbStateMachine : public hkbGenerator {
+public:
+    // A time span in which a transition may be triggered or initiated.
+    struct TimeInterval {
+        int m_enterEventId;
+        int m_exitEventId;
+        float m_enterTime;
+        float m_exitTime;
+    };
+
+    // A transition from one state to another.
+    class TransitionInfo {
+    public:
+        enum TransitionFlags {
+            FLAG_USE_TRIGGER_INTERVAL = 0x1,
+            FLAG_USE_INITIATE_INTERVAL = 0x2,
+            FLAG_UNINTERRUPTIBLE_WHILE_PLAYING = 0x4,
+            FLAG_UNINTERRUPTIBLE_WHILE_DELAYED = 0x8,
+            FLAG_DELAY_STATE_CHANGE = 0x10,
+            FLAG_DISABLED = 0x20,
+            FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE = 0x40,
+            FLAG_DISALLOW_RANDOM_TRANSITION = 0x80,
+            FLAG_DISABLE_CONDITION = 0x100,
+            FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE = 0x200,
+            FLAG_IS_GLOBAL_WILDCARD = 0x400,
+            FLAG_IS_LOCAL_WILDCARD = 0x800,
+            FLAG_FROM_NESTED_STATE_ID_IS_VALID = 0x1000,
+            FLAG_TO_NESTED_STATE_ID_IS_VALID = 0x2000,
+            FLAG_ABUT_AT_END_OF_FROM_GENERATOR = 0x4000,
+        };
+
+        TimeInterval m_triggerInterval;
+        TimeInterval m_initiateInterval;
+        hkbTransitionEffect* m_transition;
+        hkbCondition* m_condition;
+        int m_eventId;
+        int m_toStateId;
+        int m_fromNestedStateId;
+        int m_toNestedStateId;
+        short m_priority;
+        hkFlags<TransitionFlags, short> m_flags;
+    };
+
+    // One state of the machine; only the members used here are named.
+    class StateInfo {
+    public:
+        char unk000[0x58];
+        hkbGenerator* m_generator;
+        char unk060[0x10];
+        hkBool m_enable;
+    };
+
+    int getStateIndex(int stateId) const;
+
+private:
+    bool shouldTransition(const hkbStateMachine* currentNestedStateMachine, TransitionInfo& t, int eventId, int toStateId,
+                          bool ignoreEvents, bool ignoreToState, bool fromAnyState, bool isInTriggerInterval,
+                          const hkbContext& context);
+
+    char m_eventToSendWhenStateOrTransitionChanges[0x18];
+    void* m_startStateIdSelector;
+    int m_startStateId;
+    int m_returnToPreviousStateEventId;
+    int m_randomTransitionEventId;
+    int m_transitionToNextHigherStateEventId;
+    int m_transitionToNextLowerStateEventId;
+    int m_syncVariableIndex;
+    int m_currentStateId;
+    hkBool m_wrapAroundStateId;
+    char m_maxSimultaneousTransitions;
+    signed char m_startStateMode;
+    signed char m_selfTransitionMode;
+    hkBool m_isActive;
+    hkArray<StateInfo*> m_states;
+    void* m_wildcardTransitions;
+    void* m_stateIdToIndexMap;
+    char m_activeTransitions[0x10];
+    hkArray<unsigned char> m_transitionFlags;
+    hkArray<unsigned char> m_wildcardTransitionFlags;
+    char m_delayedTransitions[0x10];
+    float m_timeInState;
+    float m_lastLocalTime;
+    int m_previousStateId;
+    int m_nextStartStateIndexOverride;
+    hkBool m_stateOrTransitionChanged;
+    hkBool m_echoNextUpdate;
+    hkBool m_hasEventlessWildcardTransitions;
+    unsigned short m_sCurrentStateIndexAndEntered;
+};
+
+// Whether transition t may be taken now for eventId (and toStateId), checking its flags, the target state's generator
+// and the transition's condition.
+// src: PC_PDB_2019 0x1418a4450
+bool hkbStateMachine::shouldTransition(const hkbStateMachine* currentNestedStateMachine, TransitionInfo& t, int eventId,
+                                       int toStateId, bool ignoreEvents, bool ignoreToState, bool fromAnyState,
+                                       bool isInTriggerInterval, const hkbContext& context)
+{
+    if ((ignoreEvents || t.m_eventId == eventId ||
+         (eventId != -1 &&
+          ((eventId == m_returnToPreviousStateEventId && t.m_toStateId == m_previousStateId &&
+            m_previousStateId != m_currentStateId && !t.m_flags.get(TransitionInfo::FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE)) ||
+           (eventId == m_randomTransitionEventId && !t.m_flags.get(TransitionInfo::FLAG_DISALLOW_RANDOM_TRANSITION))))) &&
+        (ignoreToState || t.m_toStateId == toStateId) &&
+        (!fromAnyState ||
+         (t.m_flags.get(TransitionInfo::FLAG_IS_LOCAL_WILDCARD) &&
+          (m_currentStateId != t.m_toStateId ||
+           t.m_flags.get(TransitionInfo::FLAG_ALLOW_SELF_TRANSITION_BY_TRANSITION_FROM_ANY_STATE)))) &&
+        (!t.m_flags.get(TransitionInfo::FLAG_USE_TRIGGER_INTERVAL) || isInTriggerInterval) &&
+        !t.m_flags.get(TransitionInfo::FLAG_DISABLED) &&
+        (!t.m_flags.get(TransitionInfo::FLAG_FROM_NESTED_STATE_ID_IS_VALID) ||
+         (currentNestedStateMachine != 0 && t.m_fromNestedStateId == currentNestedStateMachine->m_currentStateId))) {
+        hkStringPtr errorStr;
+
+        StateInfo* toState = m_states[getStateIndex(t.m_toStateId)];
+        if (!toState->m_enable)
+            return false;
+
+        if (context.getRootBehavior()->m_checkNodeValidity) {
+            if (toState->m_generator == 0 || !toState->m_generator->isValid(context.m_character, errorStr))
+                return false;
+        }
+
+        if (t.m_condition != 0 && !t.m_flags.get(TransitionInfo::FLAG_DISABLE_CONDITION)) {
+            if (!t.m_condition->isTrue(context))
+                return false;
+        }
+
+        return true;
+    }
+
+    return false;
+}
+}   // namespace ns_hkbStateMachine_shouldTransition

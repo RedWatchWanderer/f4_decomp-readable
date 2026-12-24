@@ -1,4 +1,8 @@
 // Functions of facegen/TriFileIO in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <algorithm>
 #include <cstring>
@@ -8,24 +12,29 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <stdlib.h>
+#include "BSTArray_inst.h"
 #include "BSScrapArray.h"
+#include <string>
+#include <cstdio>
 #include <new>
+#include <xmmintrin.h>
+#include <emmintrin.h>
 
 // @f4 0x1429347a0
 namespace ns_FffTriFileDataS_GetDiffMorph {
-struct Entry_1429347a0 {
+struct LocalEntry {
     char data[0x38];
 };
 struct Array {
-    Entry_1429347a0* data;  // 00
+    LocalEntry* data;  // 00
     char pad08[8];
     uint32_t count;         // 10
 };
 
 // Entry index (relative to null when the array is empty).
-Entry_1429347a0* FffTriFileDataS_GetDiffMorph(Array* array, void* unused, uint32_t index)
+LocalEntry* FffTriFileDataS_GetDiffMorph(Array* array, void* unused, uint32_t index)
 {
-    Entry_1429347a0* data = array->count ? array->data : 0;
+    LocalEntry* data = array->count ? array->data : 0;
     return &data[index];
 }
 }   // namespace ns_FffTriFileDataS_GetDiffMorph
@@ -129,11 +138,11 @@ unsigned int FffTriFileDataS_GetDMVertexCount(const FffTriFileDataS* object, uns
 
 // @f4 0x1429348a0
 namespace ns_FffTriFileDataS_GetDMRunCount {
-extern "C" void CompactingStore_Accessor_ctor_void(void* self);
+extern "C" void CompactingStore_Accessor_ctor(void* self);
 extern "C" void CompactingStore_Accessor_dtor(void* self);
 
 struct Accessor {
-    Accessor() { CompactingStore_Accessor_ctor_void(this); }
+    Accessor() { CompactingStore_Accessor_ctor(this); }
     ~Accessor() { CompactingStore_Accessor_dtor(this); }
     uint8_t pad[0x10];
 };
@@ -162,7 +171,7 @@ struct TableLock
     uint8_t data[0x10];
 };
 
-void CompactingStore_Accessor_ctor_void(TableLock* lock) throw(); // locks
+void CompactingStore_Accessor_ctor(TableLock* lock) throw(); // locks
 void CompactingStore_Accessor_dtor(TableLock* lock) throw(); // unlocks
 
 // src: reasoned (a 56-byte entry with a value at 0x30)
@@ -187,7 +196,7 @@ struct Table
 uint32_t Table::FffTriFileDataS_GetDMDestVertexCount(uint32_t index)
 {
     TableLock lock;
-    CompactingStore_Accessor_ctor_void(&lock);
+    CompactingStore_Accessor_ctor(&lock);
     uint32_t value = 0;
     Entry* entry = (size ? data : NULL) + index;
     if (entry)
@@ -218,13 +227,13 @@ struct ScaleGuard
     uint8_t unk00[16];
 };
 
-void CompactingStore_Accessor_ctor_void(ScaleGuard* guard);
+void CompactingStore_Accessor_ctor(ScaleGuard* guard);
 void CompactingStore_Accessor_dtor(ScaleGuard* guard);
 
 float FffTriFileDataS_GetDMScale(ScaledHolder* holder, uint32_t index)
 {
     ScaleGuard guard;
-    CompactingStore_Accessor_ctor_void(&guard);
+    CompactingStore_Accessor_ctor(&guard);
 
     ScaledEntry* base = holder->count != 0 ? holder->data : 0;
     ScaledEntry* entry = base + index;
@@ -315,20 +324,20 @@ BSFixedString const& FffTriFileDataS::GetDMName(unsigned int auiIndex) const
 
 // @f4 0x142934a70
 namespace ns_FffTriFileDataS_GetStatMorph {
-struct Entry_142934a70 {
+struct LocalEntry {
     char data[0x30];
 };
 struct Array {
     char pad00[0x18];
-    Entry_142934a70* data;  // 18
+    LocalEntry* data;  // 18
     char pad20[8];
     uint32_t count;         // 28
 };
 
 // Entry index (relative to null when the array is empty).
-Entry_142934a70* FffTriFileDataS_GetStatMorph(Array* array, void* unused, uint32_t index)
+LocalEntry* FffTriFileDataS_GetStatMorph(Array* array, void* unused, uint32_t index)
 {
-    Entry_142934a70* data = array->count ? array->data : 0;
+    LocalEntry* data = array->count ? array->data : 0;
     return &data[index];
 }
 }   // namespace ns_FffTriFileDataS_GetStatMorph
@@ -372,14 +381,14 @@ struct Lock
     void* unk08;
 };
 
-void CompactingStore_Accessor_ctor_void(Lock* lock);
+void CompactingStore_Accessor_ctor(Lock* lock);
 void CompactingStore_Accessor_dtor(Lock* lock);
 
 struct ScopedLock
 {
     Lock lock;
 
-    ScopedLock() { CompactingStore_Accessor_ctor_void(&lock); }
+    ScopedLock() { CompactingStore_Accessor_ctor(&lock); }
     ~ScopedLock() { CompactingStore_Accessor_dtor(&lock); }
 };
 
@@ -414,7 +423,7 @@ uint32_t Owner::FffTriFileDataS_GetSMVertexCount(uint32_t index)
 // @f4 0x142934b40
 namespace ns_FffTriFileDataS_GetSMFirstVertex {
 // CompactingStore::Accessor ctor/dtor are out of line in the original unit.
-extern "C" void CompactingStore_Accessor_ctor_void(void* accessor);
+extern "C" void CompactingStore_Accessor_ctor(void* accessor);
 extern "C" void CompactingStore_Accessor_dtor(void* accessor);
 
 // Array of stat morph records.  src: PDB 1.10.155 (FffTriFileDataS::statMorphList)
@@ -432,7 +441,7 @@ struct FffTriFileDataS {
 extern "C" __int64 FffTriFileDataS_GetSMFirstVertex(FffTriFileDataS* self, unsigned int index)
 {
     void* access[2];
-    CompactingStore_Accessor_ctor_void(access);
+    CompactingStore_Accessor_ctor(access);
 
     unsigned int result = 0;
     char* pBuffer;
@@ -537,16 +546,328 @@ const BSFixedString& FffTriFileDataS::GetSMName(unsigned int auiIndex) const
 }
 }   // namespace ns_FffTriFileDataS_GetSMName
 
-// @f4 0x1429359e0
-namespace ns_BSScrapArray_char_ctor_u_int_u_int {
-void BSTArray_char_BSScrapArrayAllocator_ctor_u_int_u_int(void* apThis);
+// @f4 0x142934c40
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_fffReadTriFile {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 
-void* BSScrapArray_char_ctor_u_int_u_int(void* apThis)
+class FutBinaryFileC {
+public:
+    virtual ~FutBinaryFileC();
+    virtual bool openForRead(const std::string&);
+    virtual bool openForOverwrite(const std::string&);
+    virtual bool openForUpdate(const std::string&);
+    virtual bool openForAppend(const std::string&);
+    virtual bool writeHeader(const void*, unsigned, unsigned);
+    virtual bool readHeader(void*, unsigned, unsigned);
+    virtual bool write(const void*, unsigned, unsigned);
+    virtual bool read(void*, unsigned, unsigned);
+    std::string m_fname, fileId;
+    FILE* fptr;
+};
+
+enum FutErrorCodeE { FutInvalidData = 1 };
+void futSetLastError(FutErrorCodeE err, std::string txt);
+
+struct FffTriHeaderS {
+    unsigned numVtx, numTri, numQuad, numVtxLabel, numSurfLabel, numTexPts;
+    unsigned extraInfo, numDiffMorphs, numStatMorphs, numStatMorphVtx;
+    char reserve[16];
+    FffTriHeaderS() { memset(static_cast<void*>(this), 0, sizeof(*this)); }
+};
+
+template<class T> class FR2Vect3TC {
+public:
+    T x1, x2, x3;
+};
+struct ShortVert {
+    short sX, sY, sZ;
+};
+
+class CompactingStore {
+public:
+    struct StoreBlock;
+    class Accessor {
+        StoreBlock* pStoreBlock;
+        void* pAddress;
+    public:
+        Accessor();
+        ~Accessor();
+    };
+};
+
+template<class T> class CSArray : public BSTArray<T, BSTArrayHeapAllocator> {
+public:
+    T* access(CompactingStore::Accessor&) {
+        return this->size ? static_cast<T*>(this->data) : 0;
+    }
+    __forceinline bool SetSize(unsigned count) {
+        if (!count) {
+            if (this->data)
+                this->size = 0;
+        } else if (count != this->size && count > this->capacity) {
+            if (!(!this->capacity ? this->Allocate(count, sizeof(T))
+                                  : this->Reallocate(count, this->size, 0, 0, sizeof(T))))
+                return false;
+        }
+        this->size = count;
+        return true;
+    }
+};
+
+template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+    BSScrapArray() {}
+    __forceinline BSScrapArray(unsigned count, unsigned reserve) {
+        this->size = 0;
+        const unsigned initial = count > reserve ? count : reserve;
+        if (this->InitialReserve(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(this),
+                                 initial, sizeof(T))) {
+            if (count)
+                this->size = count;
+        }
+    }
+    __forceinline ~BSScrapArray() {
+        if (this->data) {
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
+    T* begin() { return static_cast<T*>(this->data); }
+    T& operator[](unsigned i) { return begin()[i]; }
+};
+
+struct FffTriMorphS {
+    BSFixedString label;
+    unsigned char cType;
+};
+struct FffTriDiffMorphS : FffTriMorphS {
+    CSArray<short> vtxDelta;
+    float fScale;
+    unsigned uiVertCount, uiDestVertCount, uiRunCount;
+};
+struct FffTriStatMorphS : FffTriMorphS {
+    unsigned firstVtxOffset;
+    CSArray<unsigned> vtxIdxList;
+};
+struct FffTriFileDataS {
+    CSArray<FffTriDiffMorphS> diffMorphList;
+    CSArray<FffTriStatMorphS> statMorphList;
+    CSArray<FR2Vect3TC<float> > AdditionalVertA;
+};
+
+// Each SetSize call passes the array as its first argument.
+extern bool BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize(BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>* self, unsigned aiNewSize);
+extern bool BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize(BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>* self, unsigned aiNewSize);
+extern bool BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_SetSize(BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>* self, unsigned aiNewSize);
+extern bool BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize(BSTArray<FR2Vect3TC<float>, BSTArrayHeapAllocator>* self, unsigned aiNewSize);
+void RunLengthEncode(BSScrapArray<ShortVert>& arDataA, unsigned auiElements,
+                     BSScrapArray<char>& arCodeA, unsigned& arVertCount, unsigned& arByteCount, float afMult);
+
+// src: PC_PDB_2019 0x142934c40
+bool fffReadTriFile(FutBinaryFileC& file, FffTriFileDataS& triData, unsigned auiBaseVerts)
 {
-	BSTArray_char_BSScrapArrayAllocator_ctor_u_int_u_int(apThis);
+    FffTriHeaderS triHdr;
+    if (!file.readHeader(&triHdr, 1, sizeof(triHdr)))
+        return false;
+
+    BSScrapArray<FR2Vect3TC<float> > vtxList;
+    BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize(&vtxList, triHdr.numVtx + triHdr.numStatMorphVtx);
+    BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize(&triData.diffMorphList, triHdr.numDiffMorphs);
+    BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_SetSize(&triData.statMorphList, triHdr.numStatMorphs);
+    if (triHdr.numVtx + triHdr.numStatMorphVtx &&
+        !file.read(vtxList.begin(), sizeof(FR2Vect3TC<float>), triHdr.numVtx + triHdr.numStatMorphVtx))
+        return false;
+
+    if (triHdr.numTri) {
+        unsigned tmp3[3] = { 0, 0, 0 };
+        for (unsigned nn = 0; nn < triHdr.numTri; ++nn)
+            if (!file.read(tmp3, sizeof(tmp3), 1))
+                return false;
+    }
+    if (triHdr.numQuad) {
+        unsigned tmp4[4] = { 0, 0, 0, 0 };
+        for (unsigned nn = 0; nn < triHdr.numQuad; ++nn)
+            if (!file.read(tmp4, sizeof(tmp4), 1))
+                return false;
+    }
+    char tmp[260];
+    for (unsigned nn = 0; nn < triHdr.numVtxLabel; ++nn) {
+        unsigned index, uitmp;
+        if (!file.read(&index, sizeof(index), 1) || !file.read(&uitmp, sizeof(uitmp), 1))
+            return false;
+        if (uitmp && !file.read(tmp, 1, uitmp))
+            return false;
+    }
+    for (unsigned nn = 0; nn < triHdr.numSurfLabel; ++nn) {
+        unsigned index, uitmp;
+        if (!file.read(&index, sizeof(index), 1))
+            return false;
+        FR2Vect3TC<float> vec;
+        vec.x1 = 0;
+        vec.x2 = 0;
+        vec.x3 = 0;
+        if (!file.read(&vec, sizeof(vec), 1) || !file.read(&uitmp, sizeof(uitmp), 1))
+            return false;
+        if (uitmp && !file.read(tmp, 1, uitmp))
+            return false;
+    }
+    if (triHdr.extraInfo & 1) {
+        if (!triHdr.numTexPts) {
+            float tmp2[2] = { 0, 0 };
+            for (unsigned nn = 0; nn < triHdr.numVtx; ++nn)
+                if (!file.read(tmp2, sizeof(tmp2), 1))
+                    return false;
+        } else {
+            float tmp2[2] = { 0, 0 };
+            for (unsigned nn = 0; nn < triHdr.numTexPts; ++nn)
+                if (!file.read(tmp2, sizeof(tmp2), 1))
+                    return false;
+            unsigned tmp3[3] = { 0, 0, 0 };
+            for (unsigned nn = 0; nn < triHdr.numTri; ++nn)
+                if (!file.read(tmp3, sizeof(tmp3), 1))
+                    return false;
+            unsigned tmp4[4] = { 0, 0, 0, 0 };
+            for (unsigned nn = 0; nn < triHdr.numQuad; ++nn)
+                if (!file.read(tmp4, sizeof(tmp4), 1))
+                    return false;
+        }
+    }
+
+    if (triHdr.numDiffMorphs) {
+        BSScrapArray<ShortVert> shortVertA(triHdr.numVtx, triHdr.numVtx);
+        BSScrapArray<char> runCodeA(triHdr.numVtx, triHdr.numVtx);
+        unsigned destCount = triHdr.numVtx;
+        if (auiBaseVerts && auiBaseVerts < destCount)
+            destCount = auiBaseVerts;
+        CompactingStore::Accessor dmAccessor;
+        FffTriDiffMorphS* morphs = triData.diffMorphList.access(dmAccessor);
+        unsigned length;
+        for (unsigned nn = 0; nn < triHdr.numDiffMorphs; ++nn) {
+            FffTriDiffMorphS& morph = morphs[nn];
+            morph.uiDestVertCount = destCount;
+
+            if (!file.read(&length, sizeof(length), 1))
+                return false;
+            if (length) {
+                if (!file.read(tmp, 1, length))
+                    return false;
+                if (length > 1)
+                    morph.label = tmp;
+            }
+            if (!file.read(&morph.fScale, sizeof(float), 1) ||
+                !file.read(shortVertA.begin(), sizeof(short), 3 * shortVertA.size))
+                return false;
+            morph.uiVertCount = 0;
+            morph.uiRunCount = 0;
+            if (destCount) {
+                unsigned packedVerts, uirunCount;
+                {
+                    unsigned uivertCount = 0;
+                    uirunCount = 0;
+                    RunLengthEncode(shortVertA, destCount, runCodeA, uivertCount,
+                                    uirunCount, morph.fScale);
+                    packedVerts = uivertCount;
+                }
+                morph.uiVertCount = packedVerts;
+                morph.uiRunCount = uirunCount;
+                const size_t runBytes = uirunCount;
+                // The run codes follow the packed vertices, rounded up to a whole short.
+                morph.vtxDelta.SetSize(unsigned(
+                    (size_t(uirunCount) + sizeof(short) - 1) / sizeof(short) +
+                    packedVerts * (sizeof(ShortVert) / sizeof(short))));
+                const unsigned bytes = packedVerts * sizeof(ShortVert);
+                if (bytes) {
+                    CompactingStore::Accessor access;
+                    memcpy_s(morph.vtxDelta.access(access), bytes, shortVertA.begin(), bytes);
+                }
+                if (uirunCount) {
+                    CompactingStore::Accessor access;
+                    short* delta = morph.vtxDelta.access(access);
+                    short* runs;
+                    if (delta) {
+                        const unsigned vert = morph.uiVertCount;
+                        runs = delta + 3 * vert;
+                    } else {
+                        runs = 0;
+                    }
+                    memcpy_s(runs, runBytes, runCodeA.begin(), runBytes);
+                }
+            }
+        }
+    }
+
+    unsigned first = ~0u;
+    if (triHdr.numStatMorphs) {
+        CompactingStore::Accessor smAccessor;
+        FffTriStatMorphS* morphs = triData.statMorphList.access(smAccessor);
+        unsigned offset = triHdr.numVtx;
+        for (unsigned nn = 0; nn < triHdr.numStatMorphs; ++nn) {
+            unsigned uitmp;
+            if (!file.read(&uitmp, sizeof(uitmp), 1))
+                return false;
+            if (uitmp) {
+                if (!file.read(tmp, 1, uitmp))
+                    return false;
+                if (uitmp > 1)
+                    morphs[nn].label = tmp;
+            }
+            morphs[nn].firstVtxOffset = offset;
+            FffTriStatMorphS& statMorph = morphs[nn];
+            if (offset < first)
+                first = offset;
+            if (!file.read(&uitmp, sizeof(uitmp), 1))
+                return false;
+            statMorph.vtxIdxList.SetSize(uitmp);
+            if (uitmp) {
+                CompactingStore::Accessor access;
+                if (!file.read(statMorph.vtxIdxList.access(access), sizeof(unsigned), uitmp))
+                    return false;
+            }
+            offset += uitmp;
+        }
+        if (offset != triHdr.numVtx + triHdr.numStatMorphVtx) {
+            futSetLastError(FutInvalidData, file.m_fname);
+            return false;
+        }
+    }
+    if (vtxList.size < first)
+        first = vtxList.size;
+    const unsigned baseVerts = auiBaseVerts ? auiBaseVerts : first;
+    if (baseVerts && vtxList.size > baseVerts && baseVerts == first) {
+        const unsigned count = vtxList.size - baseVerts;
+        if (count) {
+            BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize(&triData.AdditionalVertA, count);
+            CompactingStore::Accessor access;
+            FR2Vect3TC<float>* output = triData.AdditionalVertA.access(access);
+            for (unsigned nn = 0; nn < triData.AdditionalVertA.size; ++nn, ++first)
+                output[nn] = vtxList[first];
+        }
+    }
+    return true;
+}
+}   // namespace ns_fffReadTriFile
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1429359e0
+namespace ns_BSScrapArray_char_ctor_TriFileIO {
+void BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(void* apThis);
+
+void* BSScrapArray_char_ctor_TriFileIO(void* apThis)
+{
+	BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO(apThis);
 	return apThis;
 }
-}   // namespace ns_BSScrapArray_char_ctor_u_int_u_int
+}   // namespace ns_BSScrapArray_char_ctor_TriFileIO
 
 // @f4 0x142935a00
 namespace ns_BSScrapArray_ShortVert_ctor {
@@ -589,6 +910,165 @@ Holder* Holder::BSScrapArray_FR2Vect3TC_float_ctor()
 }
 }   // namespace ns_BSScrapArray_FR2Vect3TC_float_ctor
 
+// @f4 0x142935a50
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO {
+// The shared header's own switch: it declares the array base's constructor and destructor and the functor's const
+// members, which the game's code uses.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x142935a50 (function name, parameter names)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
+
+class ScrapHeap;
+
+// src: PDB 1.10.155 (members, the constructor, the destructor and QBuffer, with the bodies of the game's own copies
+// 0x140013d30, 0x140013f20 and 0x140011fd0); a private stand-in until include/ has it
+class BSScrapArrayAllocator
+{
+public:
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
+    ~BSScrapArrayAllocator() {}
+
+    void* QBuffer() { return pBuffer; }
+
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiAllocSize;
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor, InitialReserve, InitialSetup
+// and ConstructDefaultItems and their parameters); the private members with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize);
+
+private:
+    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T;
+            ++item;
+        }
+    }
+
+    bool InitialReserve(unsigned int aiReserveSize)
+    {
+        return BSTArrayBase::InitialReserve(BSTArrayAllocatorFunctor<BlockAllocator>(this), aiReserveSize, sizeof(T));
+    }
+
+    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
+    {
+        size = 0;
+        unsigned int reserveSize = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
+        bool result = InitialReserve(reserveSize);
+        if (result && aiInitialSize)
+        {
+            ConstructDefaultItems(0, aiInitialSize);
+            size = aiInitialSize;
+        }
+        return result;
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member; the body is the template's for this element and allocator. An empty array with a block
+// for the larger of the two sizes, holding the initial size's items.
+template <>
+BSTArray<char, BSScrapArrayAllocator>::BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize)
+{
+    InitialSetup(aiReserveSize, aiInitialSize);
+}
+}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TriFileIO
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x142935b10
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_ctor {
+// The shared header's own switch: it declares the array base's constructor and destructor and the functor's const
+// members, which the game's code uses.
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x142935b10 (function name, parameter names)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
+
+class ScrapHeap;
+
+// src: PDB 1.10.155 (the size, 6, and the alignment of its three shorts; its members are not used here); a private
+// stand-in until include/ has it
+struct ShortVert
+{
+    short unknown000[0x3];
+};
+
+// src: PDB 1.10.155 (members, the constructor, the destructor and QBuffer, with the bodies of the game's own copies
+// 0x140013d30, 0x140013f20 and 0x140011fd0); a private stand-in until include/ has it
+class BSScrapArrayAllocator
+{
+public:
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
+    ~BSScrapArrayAllocator() {}
+
+    void* QBuffer() { return pBuffer; }
+
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    unsigned int uiAllocSize;
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the constructor, InitialReserve, InitialSetup
+// and ConstructDefaultItems and their parameters); the private members with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize);
+
+private:
+    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T;
+            ++item;
+        }
+    }
+
+    bool InitialReserve(unsigned int aiReserveSize)
+    {
+        return BSTArrayBase::InitialReserve(BSTArrayAllocatorFunctor<BlockAllocator>(this), aiReserveSize, sizeof(T));
+    }
+
+    bool InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
+    {
+        size = 0;
+        unsigned int reserveSize = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
+        bool result = InitialReserve(reserveSize);
+        if (result && aiInitialSize)
+        {
+            ConstructDefaultItems(0, aiInitialSize);
+            size = aiInitialSize;
+        }
+        return result;
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member; the body is the template's for this element and allocator. An empty array with a block
+// for the larger of the two sizes, holding the initial size's items.
+template <>
+BSTArray<ShortVert, BSScrapArrayAllocator>::BSTArray(unsigned int aiReserveSize, unsigned int aiInitialSize)
+{
+    InitialSetup(aiReserveSize, aiInitialSize);
+}
+}   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_ctor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x142935ba0
 namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
@@ -612,64 +1092,6 @@ PointerListB* BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_ctor(PointerListB*
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_ctor
 
-// @f4 0x142935bd0
-namespace ns_CSArray_short_ctor {
-void BSTArrayBase_ctor(void* pThis);
-void BSTArrayHeapAllocator_ctor(void* pThis);
-
-// The heap block base of the array, constructed first and destroyed if a later base throws.
-struct ArrayHeapGuard : BSTArrayHeapAllocator
-{
-    __forceinline ArrayHeapGuard() { BSTArrayHeapAllocator_ctor(this); }
-    ~ArrayHeapGuard();
-};
-
-// The element count base of the array.
-struct ArrayBaseGuard : BSTArrayBase
-{
-    __forceinline ArrayBaseGuard() { BSTArrayBase_ctor(this); }
-};
-
-template <class T>
-class CSArray : public ArrayHeapGuard, public ArrayBaseGuard
-{
-public:
-    CSArray() {}
-};
-
-// src: PC_PDB_2019 0x142935bd0
-template class CSArray<unsigned int>;
-}   // namespace ns_CSArray_short_ctor
-
-// @f4 0x142935c00
-namespace ns_CSArray_unsigned_int_ctor {
-void BSTArrayBase_ctor(void* pThis);
-void BSTArrayHeapAllocator_ctor(void* pThis);
-
-// The heap block base of the array, constructed first and destroyed if a later base throws.
-struct ArrayHeapGuard : BSTArrayHeapAllocator
-{
-    __forceinline ArrayHeapGuard() { BSTArrayHeapAllocator_ctor(this); }
-    ~ArrayHeapGuard();
-};
-
-// The element count base of the array.
-struct ArrayBaseGuard : BSTArrayBase
-{
-    __forceinline ArrayBaseGuard() { BSTArrayBase_ctor(this); }
-};
-
-template <class T>
-class CSArrayCopy : public ArrayHeapGuard, public ArrayBaseGuard
-{
-public:
-    CSArrayCopy() {}
-};
-
-// src: PC_PDB_2019 0x142935c00
-template class CSArrayCopy<unsigned int>;
-}   // namespace ns_CSArray_unsigned_int_ctor
-
 // @f4 0x142935c70
 namespace ns_FffTriDiffMorphS_ctor {
 // src: PC_PDB_2019 0x142935c70
@@ -680,11 +1102,11 @@ namespace ns_FffTriDiffMorphS_ctor {
 // BSTArrayBase constructor is declared in include/BSTArray.h yet, so both are called by
 // placeholder, as that header asks.
 
-void BSFixedString_ctor_void(void* apThis);        // shared base constructor
+void BSFixedString_ctor(void* apThis);        // shared base constructor
 
 struct BaseCtor
 {
-	void BSFixedString_ctor_void();
+	void BSFixedString_ctor();
 
 	unsigned char m_auPad00[0x08];
 	unsigned char m_ucState;      // +0x08
@@ -692,7 +1114,7 @@ struct BaseCtor
 
 	BaseCtor()
 	{
-		BSFixedString_ctor_void();
+		BSFixedString_ctor();
 		m_ucState = 2;
 	}
 	~BaseCtor();     // the base is destructible, so the object needs a cleanup frame
@@ -723,15 +1145,15 @@ struct ArrayPair
 	HeapCtor       m_alloc;   // +0x10
 };
 
-class C_142935c70 : public BaseCtor
+class LocalC : public BaseCtor
 {
 public:
-	C_142935c70();
+	LocalC();
 
 	ArrayPair m_arr;        // +0x10
 };
 
-C_142935c70::C_142935c70()
+LocalC::LocalC()
 {
 	m_ucState = 0;
 }
@@ -743,12 +1165,12 @@ struct Object {
     char pad00[8];
     uint8_t kind;  // 08
 };
-void BSFixedString_ctor_void(Object* object);
+void BSFixedString_ctor(Object* object);
 
-// Initializes through BSFixedString_ctor_void and sets the kind at +8 to 2.
+// Initializes through BSFixedString_ctor and sets the kind at +8 to 2.
 Object* FffTriMorphS_ctor(Object* object)
 {
-    BSFixedString_ctor_void(object);
+    BSFixedString_ctor(object);
     object->kind = 2;
     return object;
 }
@@ -764,11 +1186,11 @@ namespace ns_FffTriStatMorphS_ctor {
 // BSTArrayBase constructor is declared in include/BSTArray.h yet, so both are called by
 // placeholder, as that header asks.
 
-void BSFixedString_ctor_void(void* apThis);        // shared base constructor
+void BSFixedString_ctor(void* apThis);        // shared base constructor
 
 struct BaseCtor
 {
-	void BSFixedString_ctor_void();
+	void BSFixedString_ctor();
 
 	unsigned char m_auPad00[0x08];
 	unsigned char m_ucState;      // +0x08
@@ -776,7 +1198,7 @@ struct BaseCtor
 
 	BaseCtor()
 	{
-		BSFixedString_ctor_void();
+		BSFixedString_ctor();
 		m_ucState = 2;
 	}
 	~BaseCtor();     // the base is destructible, so the object needs a cleanup frame
@@ -807,15 +1229,15 @@ struct ArrayPair
 	HeapCtor       m_alloc;   // +0x10
 };
 
-class C_142935d20 : public BaseCtor
+class LocalC : public BaseCtor
 {
 public:
-	C_142935d20();
+	LocalC();
 
 	ArrayPair m_arr;        // +0x18
 };
 
-C_142935d20::C_142935d20()
+LocalC::LocalC()
 {
 	m_ucState = 1;
 }
@@ -926,10 +1348,10 @@ struct BSTArrayBaseStub
 	~BSTArrayBaseStub() { BSTArrayBase_dtor(); }
 };
 
-class BSScrapArray_142935e00
+class LocalBSScrapArray
 {
 public:
-	~BSScrapArray_142935e00();
+	~LocalBSScrapArray();
 
 	unsigned char              m_auPad00[0x08];
 	void*                      m_pBlock;   // +0x08
@@ -937,7 +1359,7 @@ public:
 	BSTArrayBaseStub m_base;     // +0x18
 };
 
-BSScrapArray_142935e00::~BSScrapArray_142935e00()
+LocalBSScrapArray::~LocalBSScrapArray()
 {
 	if (m_pBlock)
 	{
@@ -999,115 +1421,49 @@ void NiCamera::BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear(bool enable
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_Clear
 
-// @f4 0x142935f70
-namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_ConstructDefaultItems {
-void BSFixedString_ctor_void(void* name);
-void BSTArrayHeapAllocator_ctor(void* allocator);
-void BSTArrayBase_ctor(void* base);
+// @f4 0x142936000
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_ConstructDefaultItems {
+#define BSTARRAY_SPECIAL_MEMBERS
 
-// Interned name handle.
-struct MorphName {
-    MorphName() { BSFixedString_ctor_void(this); }
-    void* entry;
-};
-
-// Heap block of a morph's vertex array.
-struct MorphAllocator : BSTArrayHeapAllocator {
-    MorphAllocator() { BSTArrayHeapAllocator_ctor(this); }
-    ~MorphAllocator();
-};
-
-// Element count of a morph's vertex array.
-struct MorphCount : BSTArrayBase {
-    MorphCount() { BSTArrayBase_ctor(this); }
-    ~MorphCount();
-};
-
-// Vertex offsets of one morph.
-struct MorphVertexArray : MorphAllocator, MorphCount {
-};
-
-// One difference morph read from a tri file.
-struct MorphHead {
-    MorphHead() : state(2) {}
-    ~MorphHead();
-
-    MorphName name;
-    uint8_t state;
-};
-
-struct FffTriDiffMorphS : MorphHead {
-    FffTriDiffMorphS() { state = 0; }
-
-    MorphVertexArray vertices;
-    float scale;
-    uint32_t vertexCount;
-    void* vertexIndices;
-};
-
-// Array of difference morphs.
-struct FffTriDiffMorphArray : MorphAllocator, MorphCount {
-    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x142935f70
-void FffTriDiffMorphArray::ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
+class BSFixedString
 {
-    FffTriDiffMorphS* ploc = static_cast<FffTriDiffMorphS*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i) {
-        new (ploc) FffTriDiffMorphS;
-        ++ploc;
+public:
+    BSFixedString();
+    ~BSFixedString();
+    const char* pString;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+private:
+    void ConstructDefaultItems(uint32_t auiIndex, uint32_t auiCount)
+    {
+        T* pItem = static_cast<T*>(this->data) + auiIndex;
+        for (uint32_t i = 0; i < auiCount; ++i, ++pItem)
+            new (pItem) T();
     }
-}
-}   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_ConstructDefaultItems
-
-// @f4 0x142936120
-namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve {
-// src: PC_PDB_2019 0x142936120
-// bool BSTArray<ShortVert,BSScrapArrayAllocator>::InitialReserve(unsigned int aiReserveSize)
-
-
-// BSTArrayBase::InitialReserve, 0x141b10d50: not declared in the shared header, so the helper is
-// called as a free function on the base subobject.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& functor,
-				   unsigned int reserveSize, unsigned int itemSize);
-
-class ShortVert
-{
-	unsigned char m_storage[6];
 };
 
-class BSScrapArrayAllocator
+struct FffMorphS
 {
-public:
-	void Deallocate();
-
-	void* data;
-	unsigned int capacity;
-	unsigned char m_padding[8];
+    FffMorphS() : cType(2) {}
+    BSFixedString kName;
+    unsigned char cType;
 };
 
-template <class T, class A = BSScrapArrayAllocator>
-class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase
+struct FffTriStatMorphS : public FffMorphS
 {
-public:
-	bool InitialReserve(unsigned int reserveSize)
-	{
-		BSTArrayAllocatorFunctor<A> functor(this);
-		try
-		{
-			return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this)
-													 + sizeof(BSScrapArrayAllocator)), functor, reserveSize, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
-	}
+    FffTriStatMorphS() { cType = 1; }
+    void* pUnk10;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> kVertices;
 };
 
-template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialReserve(unsigned int);
-}   // namespace ns_BSTArray_ShortVert_BSScrapArrayAllocator_InitialReserve
+// src: PC_PDB_2019 0x142936000
+template class BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>;
+}   // namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_ConstructDefaultItems
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x142936160
 namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialSetup {
@@ -1274,215 +1630,6 @@ bool WordArray::BSTArray_short_BSTArrayHeapAllocator_SetSize(uint32_t newSize)
 }
 }   // namespace ns_BSTArray_short_BSTArrayHeapAllocator_SetSize
 
-// @f4 0x142936350
-namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize {
-// BSTArrayHeapAllocator::Allocate and ::Reallocate (bound in the shared symbol map; not declared in BSTArray.h yet)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiCount, unsigned int auiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
-                   unsigned int auiShiftCount, unsigned int auiBackCount, unsigned int auiItemSize);
-
-// BSTArrayBase::~BSTArrayBase and BSTArrayHeapAllocator::~BSTArrayHeapAllocator (shared code, called by placeholder as
-// BSTArray.h says)
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
-
-// The name as the morph holds it; its destructor only passes on.
-struct MorphName {
-    BSFixedString sText;
-
-    ~MorphName() {}
-};
-
-// The two base destructors of a BSTArray, as real destructors (BSTArray.h does not declare them yet).
-struct BSTArrayHeapAllocatorBase : public BSTArrayHeapAllocator {
-    ~BSTArrayHeapAllocatorBase() { BSTArrayHeapAllocator_dtor(this); }
-};
-struct BSTArrayBaseBase : public BSTArrayBase {
-    ~BSTArrayBaseBase() { BSTArrayBase_dtor(this); }
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArray2 : public BSTArrayHeapAllocatorBase, public BSTArrayBaseBase {
-public:
-    ~BSTArray2()
-    {
-        if (data) {
-            BSTArrayHeapAllocator::Deallocate();
-            size = 0;
-        }
-    }
-};
-
-// One difference morph of a FaceGen tri file.  src: PC_PDB_2019 (class name).  Reasoned fields.
-struct FffTriDiffMorphS {
-    MorphName sName;
-    float fScale;
-    float fData0C;
-    BSTArray2<unsigned short> kVertices;
-    uint64_t uiData28;
-    uint64_t uiData30;
-};
-
-// src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int aiNewSize);
-
-private:
-    void ConstructDefaultItems(unsigned int auiStart, unsigned int auiCount);
-    void DestructItems(unsigned int auiStart, unsigned int auiCount);
-};
-
-// src: PC_PDB_2019 0x142936350
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
-{
-    bool bResult = true;
-    if (aiNewSize == 0) {
-        if (this->data) {
-            const unsigned int uiCount = size;
-            T* pItem = static_cast<T*>(this->data);
-            for (unsigned int i = 0; i < uiCount; ++i) { pItem->~T(); ++pItem; }
-            this->size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bResult = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        else bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        if (bResult) ConstructDefaultItems(size, aiNewSize - size);
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructDefaultItems(size, aiNewSize - size);
-    }
-    if (bResult) size = aiNewSize;
-    return bResult;
-}
-
-template bool BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);
-}   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_SetSize
-
-// @f4 0x142936480
-namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_SetSize {
-// BSTArrayHeapAllocator::Allocate and ::Reallocate (bound in the shared symbol map; not declared in BSTArray.h yet)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiCount, unsigned int auiItemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* apAllocator, unsigned int auiMinCount, unsigned int auiFrontCount,
-                   unsigned int auiShiftCount, unsigned int auiBackCount, unsigned int auiItemSize);
-
-// BSTArrayBase::~BSTArrayBase and BSTArrayHeapAllocator::~BSTArrayHeapAllocator (shared code, called by placeholder as
-// BSTArray.h says)
-void BSTArrayBase_dtor(BSTArrayBase* apBase);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-    const char* pData;
-};
-
-// The name as the morph holds it; its destructor only passes on.
-struct MorphName {
-    BSFixedString sText;
-
-    ~MorphName() {}
-};
-
-// The two base destructors of a BSTArray, as real destructors (BSTArray.h does not declare them yet).
-struct BSTArrayHeapAllocatorBase : public BSTArrayHeapAllocator {
-    ~BSTArrayHeapAllocatorBase() { BSTArrayHeapAllocator_dtor(this); }
-};
-struct BSTArrayBaseBase : public BSTArrayBase {
-    ~BSTArrayBaseBase() { BSTArrayBase_dtor(this); }
-};
-
-// src: PC_PDB_2019 (class name)
-template <class T>
-class BSTArray2 : public BSTArrayHeapAllocatorBase, public BSTArrayBaseBase {
-public:
-    ~BSTArray2()
-    {
-        if (data) {
-            BSTArrayHeapAllocator::Deallocate();
-            size = 0;
-        }
-    }
-};
-
-// One stat morph of a FaceGen tri file.  src: PC_PDB_2019 (class name).  Reasoned fields.
-struct FffTriStatMorphS {
-    MorphName sName;
-    float fScale;
-    float fData0C;
-    uint64_t uiData10;
-    BSTArray2<unsigned short> kVertices;
-};
-
-// src: PC_PDB_2019 (class and member names)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    bool SetSize(unsigned int aiNewSize);
-
-private:
-    void ConstructDefaultItems(unsigned int auiStart, unsigned int auiCount);
-    void DestructItems(unsigned int auiStart, unsigned int auiCount);
-};
-
-// src: PC_PDB_2019 0x142936480
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(unsigned int aiNewSize)
-{
-    bool bResult = true;
-    if (aiNewSize == 0) {
-        if (this->data) {
-            {
-            const unsigned int uiCount = size;
-            T* pItem = static_cast<T*>(this->data);
-            for (unsigned int i = 0; i < uiCount; ++i) {
-                pItem->~T();
-                ++pItem;
-              }
-            }
-            this->size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bResult = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) {
-            bResult = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        } else {
-            bResult = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        }
-        if (!bResult) {
-            goto tail_p2;
-        }
-        ConstructDefaultItems(size, aiNewSize - size);
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructDefaultItems(size, aiNewSize - size);
-    }
-    size = aiNewSize;
-    tail_p2:
-    return bResult;
-}
-
-template bool BSTArray<FffTriStatMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);
-}   // namespace ns_BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_SetSize
-
 // @f4 0x1429365b0
 namespace ns_BSTArray_FR2Vect3TC_float_BSScrapArrayAllocator_SetSize {
 extern "C" bool BSScrapArrayAllocator_Allocate(void* self, uint32_t count, uint32_t elementSize);
@@ -1611,6 +1758,74 @@ bool Arr::SetSize(uint32_t auiNewSize) {
     return bResult;
 }
 }   // namespace ns_BSTArray_FR2Vect3TC_float_BSTArrayHeapAllocator_SetSize
+
+// @f4 0x142b50f90
+namespace ns_init_std_Error_objects_int_Generic_object_TriFileIO {
+void atexit_std_Error_objects_int_Generic_object_TriFileIO();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_std_Error_objects_int_Generic_object_TriFileIO()
+{
+    atexit_atonexit(atexit_std_Error_objects_int_Generic_object_TriFileIO);
+}
+}   // namespace ns_init_std_Error_objects_int_Generic_object_TriFileIO
+
+// @f4 0x142b50fa0
+namespace ns_init_std_Error_objects_int_Iostream_object_TriFileIO {
+void atexit_std_Error_objects_int_Iostream_object_TriFileIO();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_std_Error_objects_int_Iostream_object_TriFileIO()
+{
+    atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_TriFileIO);
+}
+}   // namespace ns_init_std_Error_objects_int_Iostream_object_TriFileIO
+
+// @f4 0x142b50fb0
+namespace ns_init_std_Error_objects_int_System_object_TriFileIO {
+void atexit_std_Error_objects_int_System_object_TriFileIO();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_std_Error_objects_int_System_object_TriFileIO()
+{
+    atexit_atonexit(atexit_std_Error_objects_int_System_object_TriFileIO);
+}
+}   // namespace ns_init_std_Error_objects_int_System_object_TriFileIO
+
+// @f4 0x142b50fc0
+namespace ns_init_std_num_put_id_char_TriFileIO {
+extern __int64 std_num_put_id_char;
+
+void init_std_num_put_id_char_TriFileIO()
+{
+	std_num_put_id_char = 0;
+}
+}   // namespace ns_init_std_num_put_id_char_TriFileIO
+
+// @f4 0x142b50fd0
+namespace ns_init_std_num_put_id_wchar_t_TriFileIO {
+extern __int64 std_num_put_id_wchar_t;
+
+void init_std_num_put_id_wchar_t_TriFileIO()
+{
+	std_num_put_id_wchar_t = 0;
+}
+}   // namespace ns_init_std_num_put_id_wchar_t_TriFileIO
+
+// @f4 0x142b50fe0
+namespace ns_init_DEG_10_TriFileIO {
+extern float DEG_1_TriFileIO;
+extern float real_41200000;
+extern float DEG_10_TriFileIO;
+
+void init_DEG_10_TriFileIO()
+{
+	DEG_10_TriFileIO = real_41200000 * DEG_1_TriFileIO;
+}
+}   // namespace ns_init_DEG_10_TriFileIO
 
 // @f4 0x142b51000
 namespace ns_init_DEG_120_TriFileIO {

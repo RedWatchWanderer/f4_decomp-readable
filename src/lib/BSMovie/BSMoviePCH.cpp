@@ -44,23 +44,23 @@ int RegisterExitDestructor_std_System_error_category()
 }   // namespace ns_init_std_Error_objects_int_System_object_BSMoviePCH
 
 // @f4 0x142b38310
-namespace ns_init_std_num_put_id_BSMoviePCH {
-extern std::locale::id std_num_put_id;
-extern std::locale::id std_num_put_id_2;
+namespace ns_init_std_num_put_id_char_BSMoviePCH {
+extern std::locale::id std_num_put_id_char;
+extern std::locale::id std_num_put_id_wchar_t;
 
 // src: Imported std::locale::id constructor.
 extern std::locale::id* (*const PTR)(std::locale::id* facetId, size_t value);
 
-void init_std_num_put_id_BSMoviePCH()
+void init_std_num_put_id_char_BSMoviePCH()
 {
-    PTR(&std_num_put_id, 0);
+    PTR(&std_num_put_id_char, 0);
 }
 
-void init_std_num_put_id_BSMoviePCH_2()
+void init_std_num_put_id_wchar_t_BSMoviePCH()
 {
-    PTR(&std_num_put_id_2, 0);
+    PTR(&std_num_put_id_wchar_t, 0);
 }
-}   // namespace ns_init_std_num_put_id_BSMoviePCH
+}   // namespace ns_init_std_num_put_id_char_BSMoviePCH
 
 // @f4 0x142b38330
 namespace ns_init_DEG_10_BSMoviePCH {

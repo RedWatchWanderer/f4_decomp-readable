@@ -300,8 +300,8 @@ namespace Scaleform
 // @f4 0x142472350
 namespace ns_Scaleform_Render_TextMeshProvider_sortEntries {
 extern void Scaleform_Render_TextMeshProvider_addLayer(void *self, void *storage, unsigned __int64 start, unsigned __int64 end);
-extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextMeshProvider_2(void *self, void const *pheapAddr, unsigned __int64 newSize);
-extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextMeshProvider_3(void *self, void const *pheapAddr, unsigned __int64 newSize);
+extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshEntry(void *self, void const *pheapAddr, unsigned __int64 newSize);
+extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(void *self, void const *pheapAddr, unsigned __int64 newSize);
 extern void Scaleform_RefCountNTSImpl_Release(void *self);
 extern void Scaleform_RefCountImpl_Release(void *self);
 extern void Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign(void *self, void *other);
@@ -390,7 +390,7 @@ struct TmpTextStorage {
 
 struct TextMeshProvider;
 struct CmpEntries { void *pCache; };
-extern void Scaleform_Alg_QuickSortSliced_Render_TextMeshProvider(void *arr, unsigned __int64 start, unsigned __int64 end, CmpEntries less);
+extern void Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry(void *arr, unsigned __int64 start, unsigned __int64 end, CmpEntries less);
 
 struct TextMeshProvider {
     void *vtbl;
@@ -404,7 +404,7 @@ struct TextMeshProvider {
         TextMeshEntry *Data; unsigned __int64 Size; unsigned __int64 Pol; void *pHeap;
         void Resize(unsigned __int64 n) {
             unsigned __int64 old = Size;
-            Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextMeshProvider_2(this, pHeap, n);
+            Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshEntry(this, pHeap, n);
             if (n > old) {
                 TextMeshEntry *p = Data + old;
                 for (unsigned __int64 c = n - old; c; --c, ++p)
@@ -416,7 +416,7 @@ struct TextMeshProvider {
         TextMeshLayer *Data; unsigned __int64 Size; unsigned __int64 Pol; void *pHeap;
         void Resize(unsigned __int64 n) {
             unsigned __int64 old = Size;
-            Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextMeshProvider_3(this, pHeap, n);
+            Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(this, pHeap, n);
             if (n > old) {
                 TextMeshLayer *p = Data + old;
                 for (unsigned __int64 c = n - old; c; --c, ++p)
@@ -437,7 +437,7 @@ void TextMeshProvider::sortEntries(TmpTextStorage &storage)
     ArrayPaged<TmpTextMeshEntry, 6> &ea = storage.Entries;
     storage.Layers.Size = 0;
     CmpEntries cmp = { pCache };
-    Scaleform_Alg_QuickSortSliced_Render_TextMeshProvider(&ea, 0, ea.Size, cmp);
+    Scaleform_Alg_QuickSortSliced_TmpTextMeshEntry(&ea, 0, ea.Size, cmp);
 
     unsigned __int64 start = 0;
     unsigned __int64 i;

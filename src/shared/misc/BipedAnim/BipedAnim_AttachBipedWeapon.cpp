@@ -809,13 +809,13 @@ public:
 };
 
 // pSaveLoadGame (src: PDB 1.10.155): a global the shared map does not name
-extern BGSSaveLoadGame* pSaveLoadGame_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class ProcessLists;
 class PositionPlayerEvent;
 
 // The function-local static the shared map does not name (src: PDB 1.10.155 for its name)
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // QInstancePtr's pinstanceS, ProcessLists' singleton
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // QInstancePtr's pinstanceS, ProcessLists' singleton
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDMOpStaticBuffer)
 template <class T>
@@ -843,7 +843,7 @@ struct BSTSingletonSDMBase : public TTraits, private TTraits::OperationsType
     static ObjectType& QInstance() { return *QInstancePtr(); }
 
 private:
-    static ObjectType*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_15; }
+    static ObjectType*& QInstancePtr() { return BSTSingletonSDMBase_pinstanceS_ProcessLists; }
 };
 
 // src: PDB 1.10.155 (struct template BSTSingletonSDM: the singleton base)
@@ -938,7 +938,7 @@ void BipedAnim::AttachBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWea
 
         if (pactor)
         {
-            if (pactor->pCurrentProcess && !pSaveLoadGame_2->GetSaveGameLoading())
+            if (pactor->pCurrentProcess && !pSaveLoadGame->GetSaveGameLoading())
                 pactor->pCurrentProcess->ForceWeaponDrawnSheathed(spthis, pactor, eBipedObject);
 
             ShadowSceneNode* pssn = BSShaderManager::GetShadowSceneNode(0);

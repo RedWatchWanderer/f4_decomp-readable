@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x1402f9580
-namespace ns_lambda_3763db3e_ctor_BGSProjectile {
+namespace ns_BGSProjectile_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -15,16 +15,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSProjectile(PairB220* self, void* first, void* second)
+PairB220* BGSProjectile_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_3763db3e_ctor
 
 // @f4 0x1402f95a0
-namespace ns_lambda_3763db3e_operator_call_BGSProjectile {
+namespace ns_BGSProjectile_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -34,10 +34,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_BGSProjectile(void **item);
+    bool BGSProjectile_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_BGSProjectile(void **item)
+bool HolderStub::BGSProjectile_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -47,36 +47,36 @@ bool HolderStub::lambda_3763db3e_operator_call_BGSProjectile(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_3763db3e_operator_call
 
 // @f4 0x1402f95e0
-namespace ns_lambda_3917b636_ctor_BGSProjectile {
+namespace ns_BGSProjectile_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSProjectile(unsigned int* self, const unsigned int* source)
+unsigned int* BGSProjectile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_3917b636_ctor
 
 // @f4 0x1402f95f0
-namespace ns_lambda_3917b636_operator_call_BGSProjectile {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSProjectile_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSProjectile(const uint32_t& key, void* const& item)
+bool BGSProjectile_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_3917b636_operator_call
 
 // @f4 0x1402f9640
-namespace ns_lambda_4b841932_operator_call_BGSProjectile {
+namespace ns_BGSProjectile_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -84,26 +84,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSProjectile(void* context, ManagedObject* const& object)
+bool BGSProjectile_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_4b841932_operator_call
 
 // @f4 0x1402f96b0
-namespace ns_lambda_b4f61d57_operator_call_BGSProjectile {
+namespace ns_BGSProjectile_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -116,7 +116,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_BGSProjectile(FlagHolder14b5* self, void* unused, void* arg)
+int BGSProjectile_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -127,11 +127,11 @@ int lambda_b4f61d57_operator_call_BGSProjectile(FlagHolder14b5* self, void* unus
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_b4f61d57_operator_call
 
 // @f4 0x1402f9710
-namespace ns_lambda_8070c6ed_operator_call_BGSProjectile {
-// lambda_8070c6ed_operator_call_BGSProjectile: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_BGSProjectile_lambda_8070c6ed_operator_call {
+// BGSProjectile_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -150,17 +150,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_BGSProjectile(void* a_key, Item* a_item);
+    uint32_t BGSProjectile_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_BGSProjectile(void* a_key, Item* a_item)
+uint32_t Callback::BGSProjectile_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BGSProjectile
+}   // namespace ns_BGSProjectile_lambda_8070c6ed_operator_call
 
 // @f4 0x1402f9850
 namespace ns_BGSProjectileData_LoadFrom {
@@ -258,20 +258,20 @@ uint64_t BGSDestructibleObjectForm_dtor(uint64_t);
 uint64_t BSFixedStringCS_dtor(uint64_t);
 uint64_t TESBoundObject_dtor(uint64_t);
 
-extern unsigned char BGSProjectile_vftable[];
-extern unsigned char BGSProjectile_vftable_2[];
-extern unsigned char BGSProjectile_vftable_3[];
-extern unsigned char BGSProjectile_vftable_4[];
-extern unsigned char BGSProjectile_vftable_5[];
+extern unsigned char BGSProjectile_vftable_TESBoundObject[];
+extern unsigned char BGSProjectile_vftable_TESFullName[];
+extern unsigned char BGSProjectile_vftable_TESModel[];
+extern unsigned char BGSProjectile_vftable_BGSPreloadable[];
+extern unsigned char BGSProjectile_vftable_BGSDestructibleObjectForm[];
 extern unsigned char BaseFormComponent_vftable[];
 
 uint64_t BGSProjectile_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_2);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_3);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_4);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_5);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_TESModel);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSPreloadable);
+    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(BGSProjectile_vftable_BGSDestructibleObjectForm);
     reinterpret_cast<DispatchInterface_68*>((arg1 + 0x150))->Invoke();
     TESModel_dtor(arg1 + 0x150);
     BGSDestructibleObjectForm_dtor(arg1 + 0xb0);
@@ -401,12 +401,12 @@ struct TESFile
     uint32_t chunkSize;          // +0x2b8
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -522,12 +522,12 @@ void    TESForm_LoadForm(BGSProjectile* form, TESFile* file);
 void    TESForm_SetInitialized(BGSProjectile* form, uint32_t value);
 int32_t TESFile_GetTESChunk(TESFile* file);
 bool    TESFile_NextChunk(TESFile* file);
-bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    TESFile_GetChunkData_char(TESFile* file, char* buffer);
 void    TESForm_LoadData(BGSProjectile* form, TESFile* file, void* buffer, uint32_t size);
 void    TESForm_LoadVMData(BGSProjectile* form, TESFile* file);
 void    TESForm_LoadSoundTagComponent(BGSProjectile* form, TESFile* file);
-void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint64_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint64_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    TESFullName_LoadFullNameChunk(void* fullName, TESFile* file);
 void    TESModel_LoadModelChunk(void* model, TESFile* file);
@@ -591,7 +591,7 @@ bool BGSProjectile::Load(TESFile* file)
                     uint32_t size = file->chunkSize;
                     if (size) {
                         ScrapBuffer buffer;
-                        MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, size, 8);
+                        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
                         char* text = buffer.data;
                         TESFile_GetChunkData_char(file, text);
                         muzzleFlash.SetModel(text);
@@ -606,9 +606,9 @@ bool BGSProjectile::Load(TESFile* file)
                 {
                     ContextSave context(0x62);
                     ScrapBuffer buffer;
-                    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                    MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
                     char* text = buffer.data;
-                    TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                    TESFile_GetChunkData_uint(file, text, file->chunkSize);
                     SetFormEditorID(text);
                     MemoryManager_AutoScrapBuffer_dtor(&buffer);
                     context.Restore();
@@ -629,7 +629,7 @@ bool BGSProjectile::Load(TESFile* file)
             case 'MANV':
                 {
                     uint32_t value;
-                    TESFile_GetChunkData_void_u_int(file, &value, 4);
+                    TESFile_GetChunkData_uint(file, &value, 4);
                     soundLevel = value > 5 ? 1 : value;
                 }
                 break;
@@ -640,7 +640,7 @@ bool BGSProjectile::Load(TESFile* file)
                     BSStreamer_ScrapAllocator_Allocate(&stream);
                     stream.cursor = stream.data;
                     stream.version = file->version;
-                    if (TESFile_GetChunkData_void_u_int(file, stream.data, stream.size))
+                    if (TESFile_GetChunkData_uint(file, stream.data, stream.size))
                         BGSProjectileData_LoadFrom(&data, &stream);
                     BSStreamer_ScrapAllocator_Free(&stream);
                 }
@@ -694,7 +694,7 @@ class BGSSoundDescriptorForm;
 extern TESFile *TESForm_GetFile(TESForm *, int);
 extern void TESForm_AddCompileIndex(unsigned &, TESFile *);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
-extern BGSSoundDescriptorForm *BGSAudio_GetSoundDescriptor_u_int(unsigned);
+extern BGSSoundDescriptorForm *BGSAudio_GetSoundDescriptor_uint(unsigned);
 extern void TESForm_SetInitialized(TESForm *, bool);
 
 class BGSProjectile;
@@ -718,7 +718,7 @@ template<class T> inline T *lookupForm(unsigned id) {
   return dynamic_cast<T *>(TESForm_GetFormByNumericID(id));
 }
 template<> inline BGSSoundDescriptorForm *lookupForm(unsigned id) {
-  return BGSAudio_GetSoundDescriptor_u_int(id);
+  return BGSAudio_GetSoundDescriptor_uint(id);
 }
 template<class T> inline void linkForm(T *&field, TESForm *owner) {
   unsigned id = static_cast<unsigned>(reinterpret_cast<uintptr_t>(field));
@@ -1114,9 +1114,9 @@ struct Object6
 };
 
 
-extern Object5* pSaveLoadGame_2;
-extern void* BSTSingletonSDMBase_pinstanceS_17;
-extern void* BSTSingletonSDMBase_pinstanceS_51;
+extern Object5* pSaveLoadGame;
+extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;
 unsigned char TESDataHandler_IsFormIDCreated(void*, int);
 void* BSClonePools_RequestClone(void*, void*, Object*);
 void* TESBoundObject_CloneLoadedGraphics(void*, void*, void*, Object*, unsigned char);
@@ -1146,15 +1146,15 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
         result2 = apThis->vf85(apRequester);
         if (result2 != 0)
         {
-            result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, apRequester->m14);
+            result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->m14);
             if (result3 != 0)
             {
-                if ((((unsigned int)pSaveLoadGame_2->m360 >> 1) & 1) == 0 && apRequester->m1c8 == 0)
+                if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->m1c8 == 0)
                 {
-                    result4 = apRequester->vf198((unsigned int)pSaveLoadGame_2->m360 >> 1);
+                    result4 = apRequester->vf198((unsigned int)pSaveLoadGame->m360 >> 1);
                     if (result4 == 0)
                     {
-                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_51, result2, arsp3d);
+                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, result2, arsp3d);
                         if (arsp3d->m0 == 0)
                         {
                             goto L_c2;
@@ -1506,8 +1506,8 @@ public:
 extern const char* sDisarm_uValue_str;
 extern const char* sTake_uValue_str;
 extern const char* sSteal_uValue_str;
-extern char string_146[];
-extern char string_145[];
+extern char str_s_s_i[];
+extern char str_s_s_2[];
 
 // src: PC_PDB_2019 0x1402fb090
 bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol>& arstrResultString)
@@ -1518,18 +1518,18 @@ bool BGSProjectile::GetActivateText(TESObjectREFR* apItemActivated, BSStringT<ch
     bool bResult = true;
     if (pProj && CanBeDisabled() && !pProj->IsDisabled())
     {
-        arstrResultString.SPrintF(string_145, apItemActivated->GetDisplayFullName(), sDisarm_uValue_str);
+        arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(), sDisarm_uValue_str);
     }
     else if (CanBePickedUp())
     {
         bool bCrime = apItemActivated->IsCrimeToActivate();
         if (iCount > 1)
         {
-            arstrResultString.SPrintF(string_146, apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str, iCount);
+            arstrResultString.SPrintF(str_s_s_i, apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str, iCount);
         }
         else
         {
-            arstrResultString.SPrintF(string_145, apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str);
+            arstrResultString.SPrintF(str_s_s_2, apItemActivated->GetDisplayFullName(), bCrime ? sSteal_uValue_str : sTake_uValue_str);
         }
     }
     else
@@ -1694,8 +1694,8 @@ struct CallArg {
 };
 
 uint32_t TES_GetLODMult(Node* node);
-void** BSAutoQueuedResourceCollection_operator_arrow_MagicItem(void* argument);
-void TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(void* target, void* key, CallArg* arg);
+void** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void* argument);
+void TESModelDB_TESQueuedHandles_AddRequest(void* target, void* key, CallArg* arg);
 
 void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count, void* tag)
 {
@@ -1708,15 +1708,15 @@ void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count,
     arg.reserved = 0;
     arg.flags = (arg.flags & 0xfd) | 0x3d;
 
-    void** manager = BSAutoQueuedResourceCollection_operator_arrow_MagicItem(argument);
-    TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(*manager, key, &arg);
+    void** manager = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(argument);
+    TESModelDB_TESQueuedHandles_AddRequest(*manager, key, &arg);
 
     arg.value = 3;
     arg.reserved = 0;
     arg.flags = (arg.flags & 0xfd) | 0x3d;
 
-    manager = BSAutoQueuedResourceCollection_operator_arrow_MagicItem(argument);
-    TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(*manager, node + 1, &arg);
+    manager = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(argument);
+    TESModelDB_TESQueuedHandles_AddRequest(*manager, node + 1, &arg);
 
     CallbackHost* host = node->unk40;
     if (host)
@@ -1725,39 +1725,39 @@ void BGSProjectile_QueueModelsImpl(Node* object, void* argument, uint32_t count,
 }   // namespace ns_BGSProjectile_QueueModelsImpl
 
 // @f4 0x1402fb340
-namespace ns_lambda_733ac7e1_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSProjectile_lambda_733ac7e1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_733ac7e1_operator_call(const uint32_t& key, void* const& item)
+bool BGSProjectile_lambda_733ac7e1_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_733ac7e1_operator_call
+}   // namespace ns_BGSProjectile_lambda_733ac7e1_operator_call
 
 // @f4 0x1402fb3c0
-namespace ns_lambda_57ee0ef9_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSProjectile_lambda_57ee0ef9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_57ee0ef9_operator_call(const uint32_t& key, void* const& item)
+bool BGSProjectile_lambda_57ee0ef9_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_57ee0ef9_operator_call
+}   // namespace ns_BGSProjectile_lambda_57ee0ef9_operator_call
 
 // @f4 0x1402fb450
-namespace ns_lambda_a9e1024e_operator_call {
+namespace ns_BGSProjectile_lambda_a9e1024e_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1765,26 +1765,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a9e1024e_operator_call(void* context, ManagedObject* const& object)
+bool BGSProjectile_lambda_a9e1024e_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a9e1024e_operator_call
+}   // namespace ns_BGSProjectile_lambda_a9e1024e_operator_call
 
 // @f4 0x1402fb4a0
-namespace ns_lambda_a9e1024e_helper_func_cdecl {
+namespace ns_BGSProjectile_lambda_a9e1024e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1792,53 +1792,53 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_a9e1024e_helper_func_cdecl(ManagedObject* const& object)
+bool BGSProjectile_lambda_a9e1024e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_a9e1024e_helper_func_cdecl
+}   // namespace ns_BGSProjectile_lambda_a9e1024e_helper_func_cdecl
 
 // @f4 0x1402fb520
-namespace ns_lambda_2a3b83db_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSProjectile_lambda_2a3b83db_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_2a3b83db_operator_call(void*, void* entry)
+bool BGSProjectile_lambda_2a3b83db_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_2a3b83db_operator_call
+}   // namespace ns_BGSProjectile_lambda_2a3b83db_operator_call
 
 // @f4 0x1402fb540
-namespace ns_lambda_2a3b83db_helper_func_cdecl {
+namespace ns_BGSProjectile_lambda_2a3b83db_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2a3b83db_helper_func_cdecl(void** handle)
+bool BGSProjectile_lambda_2a3b83db_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2a3b83db_helper_func_cdecl
+}   // namespace ns_BGSProjectile_lambda_2a3b83db_helper_func_cdecl
 
 // @f4 0x1402fb670
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSCollisionLayer_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSCollisionLayer {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -1858,7 +1858,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSCollisionLayer_u_int_TESForm(FormReference<BGSCollisionLayer>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSCollisionLayer(FormReference<BGSCollisionLayer>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -1870,14 +1870,14 @@ bool TESForm_InitItemTT_BGSCollisionLayer_u_int_TESForm(FormReference<BGSCollisi
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSCollisionLayer_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSCollisionLayer
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSCollisionLayer_DEFINED")
 
 // @f4 0x1402fb6f0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_TESObjectWEAP_DEFINED")
-namespace ns_TESForm_InitItemTT_TESObjectWEAP_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_TESObjectWEAP {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -1897,7 +1897,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_TESObjectWEAP_u_int_TESForm(FormReference<TESObjectWEAP>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_TESObjectWEAP(FormReference<TESObjectWEAP>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -1909,7 +1909,7 @@ bool TESForm_InitItemTT_TESObjectWEAP_u_int_TESForm(FormReference<TESObjectWEAP>
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_TESObjectWEAP_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_TESObjectWEAP
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_TESObjectWEAP_DEFINED")
 
@@ -2677,14 +2677,14 @@ void init_DEG_1_BGSProjectile()
 
 // @f4 0x1429c2320
 namespace ns_init_DefaultRicochetSound_DO {
-extern unsigned char DefaultRicochetSound_DO_2[];
+extern unsigned char DefaultRicochetSound_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_DefaultRicochetSound_DO();
 
 void init_DefaultRicochetSound_DO()
 {
-    BGSDefaultObject_ctor(DefaultRicochetSound_DO_2, "DefaultRicochetSound_DO", 0x84, "Default sound played when a projectile ricochets.");
+    BGSDefaultObject_ctor(DefaultRicochetSound_DO, "DefaultRicochetSound_DO", 0x84, "Default sound played when a projectile ricochets.");
     atexit_atonexit(atexit_DefaultRicochetSound_DO);
 }
 }   // namespace ns_init_DefaultRicochetSound_DO
@@ -2692,11 +2692,11 @@ void init_DefaultRicochetSound_DO()
 // @f4 0x1429c2360
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile {
 extern unsigned char EmptyIdentifierSC_BGSProjectile[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSProjectile, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSProjectile, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProjectile
 
@@ -2834,8 +2834,8 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 namespace ns_atexit_DefaultRicochetSound_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char DefaultRicochetSound_DO_2;
+extern char DefaultRicochetSound_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_DefaultRicochetSound_DO() { BGSDefaultObject_dtor(&DefaultRicochetSound_DO_2); }
+void atexit_DefaultRicochetSound_DO() { BGSDefaultObject_dtor(&DefaultRicochetSound_DO); }
 }   // namespace ns_atexit_DefaultRicochetSound_DO

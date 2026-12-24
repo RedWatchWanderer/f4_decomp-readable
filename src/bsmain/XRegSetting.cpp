@@ -17,12 +17,12 @@ struct RegistryValue
 
 struct RegistryKey
 {
-    virtual void unk00_141cf7710();
-    virtual void unk08_141cf7710();
-    virtual void unk10_141cf7710();
-    virtual void unk18_141cf7710();
-    virtual void unk20_141cf7710();
-    virtual void open_141cf7710(bool open);
+    virtual void LocalUnk00();
+    virtual void LocalUnk08();
+    virtual void LocalUnk10();
+    virtual void LocalUnk18();
+    virtual void LocalUnk20();
+    virtual void LocalOpen(bool open);
     virtual void close();
 
     uint64_t unk08;
@@ -73,7 +73,7 @@ bool RegSettingCollection_WriteSetting(RegistryKey* keyObj, RegistryValue* value
     {
         bool needsOpen = (keyObj->key == 0);
         if (needsOpen)
-            keyObj->open_141cf7710(true);
+            keyObj->LocalOpen(true);
 
         if (keyObj->key != 0)
         {

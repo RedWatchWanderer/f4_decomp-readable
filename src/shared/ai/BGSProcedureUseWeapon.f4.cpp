@@ -11,10 +11,10 @@
 
 // @f4 0x140711700
 namespace ns_BGSProcedureUseWeaponExecState_CleanUp {
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 struct ActionEventName : BSFixedString {
-  ActionEventName() throw() { BSFixedString_ctor_void(this); }
+  ActionEventName() throw() { BSFixedString_ctor(this); }
   ~ActionEventName() throw() { BSFixedString_dtor(this); }
 };
 class TESIdleForm;
@@ -293,7 +293,7 @@ void BGSProcedureUseWeaponExecState::CleanUp(BGSProcedureCleanUpContext &arConte
 }   // namespace ns_BGSProcedureUseWeaponExecState_CleanUp
 
 // @f4 0x140712b20
-namespace ns_lambda_4a9527d0_operator_call {
+namespace ns_BGSProcedureUseWeapon_lambda_4a9527d0_operator_call {
 // addr: 0x14070dfe0
 // src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
 
@@ -327,19 +327,19 @@ struct Closure {
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
-int lambda_36a9ba64_operator_call(void* apOwner, TESObjectREFR* apRef);
+int BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(void* apOwner, TESObjectREFR* apRef);
 
-int lambda_4a9527d0_operator_call(Closure* apThis, int, const uint32_t& ahRef) {
+int BGSProcedureUseWeapon_lambda_4a9527d0_operator_call(Closure* apThis, int, const uint32_t& ahRef) {
     TESObjectREFR* raw = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, raw);
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return lambda_36a9ba64_operator_call(apThis->pOwner, spref.m_pObject);
+        return BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(apThis->pOwner, spref.m_pObject);
     }
     return 1;
 }
-}   // namespace ns_lambda_4a9527d0_operator_call
+}   // namespace ns_BGSProcedureUseWeapon_lambda_4a9527d0_operator_call
 
 // @f4 0x140713010
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a9527d0 {
@@ -436,9 +436,9 @@ namespace BSContainer
     enum ForEachResult { kStop, kContinue };
 }
 
-// Name is a guess: the inner lambda's closure type; lambda_36a9ba64_operator_call is its operator().
+// Name is a guess: the inner lambda's closure type; BGSProcedureUseWeapon_lambda_36a9ba64_operator_call is its operator().
 class ReferenceVisitor;
-BSContainer::ForEachResult lambda_36a9ba64_operator_call(const ReferenceVisitor&, TESObjectREFR*);
+BSContainer::ForEachResult BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(const ReferenceVisitor&, TESObjectREFR*);
 
 // Name is ours: the original is the anonymous <lambda_4a9527d0e133c892e2a5b2721f9a92ce>.
 struct VisitReferenceHandle
@@ -448,7 +448,7 @@ struct VisitReferenceHandle
     {
         NiPointer<TESObjectREFR> ref;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
-        return ref ? lambda_36a9ba64_operator_call(visitor, ref) : BSContainer::kContinue;
+        return ref ? BGSProcedureUseWeapon_lambda_36a9ba64_operator_call(visitor, ref) : BSContainer::kContinue;
     }
 };
 

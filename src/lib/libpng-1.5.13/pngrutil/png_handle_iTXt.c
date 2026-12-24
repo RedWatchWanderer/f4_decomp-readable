@@ -189,8 +189,8 @@ PNG_EXPORTA(96, png_voidp, png_malloc_warn, (png_structp png_ptr,
     png_alloc_size_t size), PNG_ALLOCATED);
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
@@ -682,8 +682,8 @@ struct png_struct_def
 #define PNG_HAVE_IDAT               0x04
 #  define ZLIB_IO_MAX ((uInt)-1)
 
-// png_read_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_data_2: the shared symbol map does not name it
-PNG_EXTERN void png_read_data_2 PNGARG((png_structp png_ptr, png_bytep data,
+// png_read_data (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_data: the shared symbol map does not name it
+PNG_EXTERN void png_read_data PNGARG((png_structp png_ptr, png_bytep data,
     png_size_t length));
 
 PNG_EXTERN void png_crc_read PNGARG((png_structp png_ptr, png_bytep buf,
@@ -723,7 +723,7 @@ png_crc_read(png_structp png_ptr, png_bytep buf, png_size_t length)
    if (png_ptr == NULL)
       return;
 
-   png_read_data_2(png_ptr, buf, length);
+   png_read_data(png_ptr, buf, length);
    png_calculate_crc(png_ptr, buf, length);
 }
 
@@ -999,7 +999,7 @@ png_handle_iTXt(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #endif
 
    if (!(png_ptr->mode & PNG_HAVE_IHDR))
-      png_error_2(png_ptr, "Missing IHDR before iTXt");
+      png_error(png_ptr, "Missing IHDR before iTXt");
 
    if (png_ptr->mode & PNG_HAVE_IDAT)
       png_ptr->mode |= PNG_AFTER_IDAT;
@@ -1132,5 +1132,5 @@ png_handle_iTXt(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    png_ptr->chunkdata = NULL;
 
    if (ret)
-      png_error_2(png_ptr, "Insufficient memory to store iTXt chunk");
+      png_error(png_ptr, "Insufficient memory to store iTXt chunk");
 }

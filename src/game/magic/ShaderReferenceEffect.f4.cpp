@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140c7ffb0
-namespace ns_ShaderReferenceEffect_ctor_void {
+namespace ns_ShaderReferenceEffect_ctor {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* heap);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -37,10 +37,10 @@ struct TailData {
     TailData() : unk108(0), scale0(1.0f), unk110(0x3f800000), unk118(0) {}
 };
 
-class EffectBase_ReferenceEffect_ctor_void {
+class EffectBase_ReferenceEffect_ctor {
 public:
-    EffectBase_ReferenceEffect_ctor_void();
-    virtual ~EffectBase_ReferenceEffect_ctor_void();
+    EffectBase_ReferenceEffect_ctor();
+    virtual ~EffectBase_ReferenceEffect_ctor();
     uint8_t unk08[0x40];
 };
 
@@ -50,7 +50,7 @@ public:
     uint8_t unk00[0x20];
 };
 
-class ShaderReferenceEffect : public EffectBase_ReferenceEffect_ctor_void {
+class ShaderReferenceEffect : public EffectBase_ReferenceEffect_ctor {
 public:
     ShaderReferenceEffect();
     virtual ~ShaderReferenceEffect();
@@ -75,7 +75,7 @@ ShaderReferenceEffect::ShaderReferenceEffect()
     : unkD0(0), unkD8(0), unkE0(0), unkE8(0), unkF0(0), unkF8(0), unk100(0)
 {
 }
-}   // namespace ns_ShaderReferenceEffect_ctor_void
+}   // namespace ns_ShaderReferenceEffect_ctor
 
 // @f4 0x140c800b0
 namespace ns_ShaderReferenceEffect_ctor_ReferenceEffectController {
@@ -1465,21 +1465,21 @@ private:
 };
 }
 
-extern BSResource::TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class E, class DB> class RHandleType {
 public:
     ~RHandleType() {
         if (entry)
-            BSTSingletonSDMBase_pinstanceS_23->Release(entry);
+            BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(entry);
     }
 
     void Reset() {
         E* previous = entry;
         if (previous) {
             entry = 0;
-            BSTSingletonSDMBase_pinstanceS_23->Release(previous);
+            BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(previous);
         }
     }
 

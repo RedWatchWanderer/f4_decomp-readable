@@ -261,7 +261,7 @@ public:
 
 // NiGeometryData::AllocateVertices: the PDB spells its allocation type with struct keys, which the kit's class NiPoint3
 // cannot produce, so it keeps its placeholder.
-NiGeometryData::TPtrAllocation<NiPoint3> NiGeometryData_AllocateVertices_u_int_u_int_bool(unsigned int uiCount, unsigned int uiChannels, bool bShared);
+NiGeometryData::TPtrAllocation<NiPoint3> NiGeometryData_AllocateVertices_bool(unsigned int uiCount, unsigned int uiChannels, bool bShared);
 
 namespace BSGraphics {
 namespace Utility {
@@ -317,7 +317,7 @@ void Sun::Init(NiNode* apSkyRoot)
 
     InitSkyObj(apSkyRoot);
 
-    sunVertexAlloc = NiGeometryData_AllocateVertices_u_int_u_int_bool(4, 4, true);
+    sunVertexAlloc = NiGeometryData_AllocateVertices_bool(4, 4, true);
     NiGeometryData::TPtrAccessor<NiPoint3> pSunVertices(sunVertexAlloc);
     pSunVertices[0] = NiPoint3(-1.0f * Sun_fSunBaseSize.Float(), Sun_fSunBaseSize.Float(), 0.0f);
     pSunVertices[1] = NiPoint3(-1.0f * Sun_fSunBaseSize.Float(), -1.0f * Sun_fSunBaseSize.Float(), 0.0f);
@@ -331,7 +331,7 @@ void Sun::Init(NiNode* apSkyRoot)
     pSunNormals[2] = NiPoint3::ZERO;
     pSunNormals[3] = NiPoint3::ZERO;
 
-    glareVertexAlloc = NiGeometryData_AllocateVertices_u_int_u_int_bool(4, 4, true);
+    glareVertexAlloc = NiGeometryData_AllocateVertices_bool(4, 4, true);
     NiGeometryData::TPtrAccessor<NiPoint3> pGlareVertices(glareVertexAlloc);
     pGlareVertices[0] = NiPoint3(-1.0f * Sun_fSunGlareSize.Float(), Sun_fSunGlareSize.Float(), 0.0f);
     pGlareVertices[1] = NiPoint3(-1.0f * Sun_fSunGlareSize.Float(), -1.0f * Sun_fSunGlareSize.Float(), 0.0f);

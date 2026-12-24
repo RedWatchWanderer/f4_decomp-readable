@@ -1,9 +1,6 @@
 #include <string.h>
+#include "MemoryManager.h"
 
-struct MemoryManager {
-  void *Allocate(unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
-  void Deallocate(void *apMem, bool abAlignmentRequired);
-};
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -19,11 +16,11 @@ inline void operator delete[](void *apMem) {
   MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
 }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) { etMemContextS_2 = category; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) { etMemContextS = category; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class TESIdleForm;

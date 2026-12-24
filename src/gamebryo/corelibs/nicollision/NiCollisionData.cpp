@@ -279,7 +279,7 @@ struct NiPoint3
     }
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern const void* NiCollisionData_vftable[];
 
 struct NiCollisionData;
@@ -319,8 +319,8 @@ NiCollisionData* NiCollisionData::NiCollisionData_ctor_NiAVObject(NiAVObject* ob
     unk60 = 0;
     unk68 = 0;
     unk70 = 0;
-    localVelocity = NiPoint3_ZERO_2;
-    worldVelocity = NiPoint3_ZERO_2;
+    localVelocity = NiPoint3_ZERO;
+    worldVelocity = NiPoint3_ZERO;
     unk38 = 0;
     unk40 = 0;
     unk48 = 0;
@@ -973,12 +973,12 @@ NiCollisionData::CollisionTest NiCollisionData::GetCollisionTestType(NiAVObject*
 }   // namespace ns_NiCollisionData_GetCollisionTestType
 
 // @f4 0x141be0e50
-namespace ns_NiCollisionData_ctor_void {
+namespace ns_NiCollisionData_ctor {
 // NiCollisionObject::NiCollisionObject  // src: PDB 1.10.155
 extern void NiCollisionObject_ctor_NiAVObject(void* pThis, void* pArg);
 
 extern const unsigned char NiCollisionData_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -1006,7 +1006,7 @@ struct NiCollisionData
 };
 
 // NiCollisionData::NiCollisionData  // src: PDB 1.10.155
-NiCollisionData* NiCollisionData_ctor_void(NiCollisionData* pThis)
+NiCollisionData* NiCollisionData_ctor(NiCollisionData* pThis)
 {
     NiCollisionObject_ctor_NiAVObject(pThis, nullptr);
     pThis->vftable = NiCollisionData_vftable;
@@ -1015,11 +1015,11 @@ NiCollisionData* NiCollisionData_ctor_void(NiCollisionData* pThis)
     pThis->m_bWorldVerticesNeedUpdate = false;
     pThis->m_bWorldNormalsNeedUpdate = false;
     NiPoint3* localVelocity = &pThis->m_kLocalVelocity;
-    localVelocity->x = NiPoint3_ZERO_2;
+    localVelocity->x = NiPoint3_ZERO;
     localVelocity->y = NiPoint3_ZERO_y;
     localVelocity->z = NiPoint3_ZERO_z;
     NiPoint3* worldVelocity = &pThis->m_kWorldVelocity;
-    worldVelocity->x = NiPoint3_ZERO_2;
+    worldVelocity->x = NiPoint3_ZERO;
     worldVelocity->y = NiPoint3_ZERO_y;
     worldVelocity->z = NiPoint3_ZERO_z;
     pThis->m_pkModelABV = nullptr;
@@ -1034,7 +1034,7 @@ NiCollisionData* NiCollisionData_ctor_void(NiCollisionData* pThis)
     pThis->m_eCollisionMode = 3;
     return pThis;
 }
-}   // namespace ns_NiCollisionData_ctor_void
+}   // namespace ns_NiCollisionData_ctor
 
 // @f4 0x141be0f00
 namespace ns_NiCollisionData_FindAncestorWithCollisionData {
@@ -1316,7 +1316,7 @@ const NiRTTI* NiCollisionData::GetRTTI() const
 
 // @f4 0x141be1190
 namespace ns_NiCollisionData_GetVelocity {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -1335,7 +1335,7 @@ struct Object
 Float3 Object::NiCollisionData_GetVelocity()
 {
     Float3 result;
-    result.x = NiPoint3_ZERO_2;
+    result.x = NiPoint3_ZERO;
     result.y = NiPoint3_ZERO_y;
     result.z = NiPoint3_ZERO_z;
     return result;

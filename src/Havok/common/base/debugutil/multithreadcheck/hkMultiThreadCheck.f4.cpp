@@ -263,7 +263,7 @@ public:
     const char* cString() const { return m_string.m_data; }
     hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
 };
-extern const char string_5[];   // path separator string
+extern const char str_empty_3[];   // path separator string
 void _printStackTrace(const char* text, void* context);
 
 // src: PC_PDB_2019 0x14175b3b0
@@ -271,7 +271,7 @@ void _printStackTrace(const char* text, void* context) {
     hkStringBuf& out = *static_cast<hkStringBuf*>(context);
     hkStringBuf s(text);
     if (s.indexOf("Cannot find symbol") == -1) {
-        int i = s.lastIndexOf(string_5);
+        int i = s.lastIndexOf(str_empty_3);
         if (i != -1)
             s.chompStart(i + 1);
         out += s.cString();

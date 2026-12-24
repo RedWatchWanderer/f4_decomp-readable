@@ -1,7 +1,7 @@
 #include <string>
 
 std::string& std_basic_string_char_std_char_traits_char_std_allocator_char_erase(std::string*, size_t, size_t);
-std::string& std_basic_string_char_std_char_traits_char_std_allocator_char_replace_u_int64_u_int64_char_u_int64(std::string*, size_t, size_t, const char*, size_t);
+std::string& std_basic_string_char_std_char_traits_char_std_allocator_char_replace_PipboyCompanionService(std::string*, size_t, size_t, const char*, size_t);
 
 namespace std {
 template<> inline string& string::erase(size_t offset, size_t count)
@@ -10,7 +10,7 @@ template<> inline string& string::erase(size_t offset, size_t count)
 }
 template<> inline string& string::replace(size_t offset, size_t count, const char* source, size_t length)
 {
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_replace_u_int64_u_int64_char_u_int64(this, offset, count, source, length);
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_replace_PipboyCompanionService(this, offset, count, source, length);
 }
 }
 

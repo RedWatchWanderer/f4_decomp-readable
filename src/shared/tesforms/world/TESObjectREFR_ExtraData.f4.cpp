@@ -50,7 +50,7 @@ extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern bool ExtraUsedMarkers_HasUsedMarker(void* e);
 
 // src: PC_PDB_2019 0x14047bbd0
-bool fn_14047bbd0(Obj47bbd0* self) {
+bool LocalFn(Obj47bbd0* self) {
     ScopedReadLock outerGuard(&self->inner100->lock20);
     Inner100* inner = self->inner100;
     void* e;
@@ -107,7 +107,7 @@ extern bool ExtraUsedMarkers_GetMarkerUsed(void* e1, uint32_t val);
 extern bool ExtraReservedMarkers_GetMarkerReserved(void* e2, uint32_t val);
 
 // src: PC_PDB_2019 0x14047bc70
-bool fn_14047bc70(Obj47bc70* self, uint32_t val, uint8_t flag) {
+bool LocalFn(Obj47bc70* self, uint32_t val, uint8_t flag) {
     ScopedReadLock outerGuard(&self->inner100->lock20);
     bool ok = false;
     Inner100* i1 = self->inner100;
@@ -174,7 +174,7 @@ extern uint32_t* ExtraUsedMarkers_GetMarkerUser(void* e, uint32_t* tmp, uint32_t
 extern uint32_t* ExtraReservedMarkers_GetMarkerReserver(void* e, uint32_t* tmp, uint32_t arg3);
 
 // src: PC_PDB_2019 0x14047bd90
-uint32_t* fn_14047bd90(Obj47bd90* self, uint32_t* pOut, uint32_t arg3, uint8_t arg4) {
+uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t arg3, uint8_t arg4) {
     ScopedReadLock guard(&self->inner100->lock20);
     void* e1;
     {
@@ -1729,7 +1729,7 @@ private:
     T* pObject;
 };
 
-extern "C" const unsigned int BSTScatterTableKernel_deadbeef_14;
+extern "C" const unsigned int BSTScatterTableKernel_deadbeef_ExtraAnimSounds;
 
 struct BSTScatterTableDefaultKVStorage {};
 template <class K>
@@ -1779,7 +1779,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>
 public:
     BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiLastFree(0), pEntries(0)
     {
-        pSentinel = reinterpret_cast<const Entry*>(&BSTScatterTableKernel_deadbeef_14);
+        pSentinel = reinterpret_cast<const Entry*>(&BSTScatterTableKernel_deadbeef_ExtraAnimSounds);
     }
 
     struct InsertData
@@ -2448,7 +2448,7 @@ struct BSHandleRefObject {
 struct ExtraDataList {
 };
 
-struct TESObjectREFR_14047fdc0 {
+struct LocalTESObjectREFR {
     virtual void V00() throw();
     virtual void V01() throw();
     virtual void V02() throw();
@@ -2473,7 +2473,7 @@ struct TESObjectREFR_14047fdc0 {
 };
 
 struct NiPointer {
-    TESObjectREFR_14047fdc0* m_pObject;
+    LocalTESObjectREFR* m_pObject;
 
     ~NiPointer() throw()
     {
@@ -2492,9 +2492,9 @@ bool ExtraDataList_RemoveLockPtr(ExtraDataList* list) throw();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, NiPointer* out) throw();
 void TESObjectREFR_Events_SendLockChanged(NiPointer* sp) throw();
 
-void TESObjectREFR_RemoveLock(TESObjectREFR_14047fdc0* self)
+void TESObjectREFR_RemoveLock(LocalTESObjectREFR* self)
 {
-    TESObjectREFR_14047fdc0* refr = self;
+    LocalTESObjectREFR* refr = self;
     if (ExtraDataList_GetLock(refr->extraList))
     {
         ExtraDataList_RemoveLockPtr(refr->extraList);
@@ -3857,8 +3857,8 @@ namespace TESObjectREFR_ExtraDataNS
 void ConfigureFadeNodeRange(BSFadeNode& arNode, float afRange, bool abIsLOD);
 
 // Same-unit helpers in an anonymous namespace (pdb names in the comments); the map does not bind them.
-void CreateAttachRefController_TESObjectREFR_NiAVObject_TESObjectREFR(TESObjectREFR* apAttachRef, NiNode* apAttachNode, TESObjectREFR* apParentRef);   // CreateAttachRefController
-void AttachRef3DToParent3D_TESObjectREFR_NiNode_TESObjectREFR_NiAVObject(TESObjectREFR* apAttachRef, NiNode* apAttachNode, TESObjectREFR* apParentRef, NiAVObject* apParent3D);   // AttachRef3DToParent3D
+void CreateAttachRefController(TESObjectREFR* apAttachRef, NiNode* apAttachNode, TESObjectREFR* apParentRef);   // CreateAttachRefController
+void AttachRef3DToParent3D(TESObjectREFR* apAttachRef, NiNode* apAttachNode, TESObjectREFR* apParentRef, NiAVObject* apParent3D);   // AttachRef3DToParent3D
 hknpBSWorld* bhkNPCollisionObject_GetWorld(bhkNPCollisionObject* apCollisionObject);   // bhkNPCollisionObject::AccessWorld
 void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);   // marks the world for write
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);   // unmarks the world for write
@@ -3882,7 +3882,7 @@ void TESObjectREFR::AttachToParentRef3D()
 
         if (bUseAttachRefController.uValue.b)
         {
-            CreateAttachRefController_TESObjectREFR_NiAVObject_TESObjectREFR(spattach, pAttachNode, this);
+            CreateAttachRefController(spattach, pAttachNode, this);
             bool bHasPhysics = pLoadedData ? (pLoadedData->usFlags & 1) != 0 : false;   // flag meaning is a guess
             if (bHasPhysics)
             {
@@ -3913,7 +3913,7 @@ void TESObjectREFR::AttachToParentRef3D()
         }
         else
         {
-            AttachRef3DToParent3D_TESObjectREFR_NiNode_TESObjectREFR_NiAVObject(spattach, pAttachNode, this, Get3D());
+            AttachRef3DToParent3D(spattach, pAttachNode, this, Get3D());
             NiAVObject* pAttach3D = spattach->Get3D();
             NiUpdateData ud;
             pAttach3D->Update(ud);
@@ -4265,7 +4265,7 @@ BSContainer::ForEachResult CalculateFirstFreeMarkerFunctor::operator()(unsigned 
 }   // namespace ns_CalculateFirstFreeMarkerFunctor_operator_call
 
 // @f4 0x140483180
-namespace ns_lambda_0f9d7db6_operator_call {
+namespace ns_TESObjectREFR_ExtraData_lambda_0f9d7db6_operator_call {
 class HandleManager;
 class Actor;
 
@@ -4439,7 +4439,7 @@ BSContainer::ForEachResult lambda_0f9d7db6086c1673a2e2331a09f182b8::operator()(u
     }
     return eResult;
 }
-}   // namespace ns_lambda_0f9d7db6_operator_call
+}   // namespace ns_TESObjectREFR_ExtraData_lambda_0f9d7db6_operator_call
 
 // @f4 0x140484af0
 namespace ns_TESFurniture_ForEachEnabledMarkerIndex_lambda_0f9d7db6 {
@@ -5431,9 +5431,9 @@ inline MemoryManager& GetMemoryManager()
 }
 
 struct Entry;
-void* BSXFlags_ctor_void(void* memory);
+void* BSXFlags_ctor(void* memory);
 
-struct Map_1404851a0
+struct Map
 {
     Entry** entries;  // 00
     uint64_t capacity;          // 08
@@ -5444,11 +5444,11 @@ struct Map_1404851a0
     Entry* NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key);
 };
 
-int NiExtraDataContainer_FindIndex(Map_1404851a0* map, const void* key);
-void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map_1404851a0* map, Entry* entry);
-void NiExtraDataContainer_CheckLargeSize(Map_1404851a0* map);
+int NiExtraDataContainer_FindIndex(Map* map, const void* key);
+void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(Map* map, Entry* entry);
+void NiExtraDataContainer_CheckLargeSize(Map* map);
 
-Entry* Map_1404851a0::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key)
+Entry* Map::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const void* key)
 {
     BSAutoWriteLock locker(&lock);
     Entry* result;
@@ -5457,7 +5457,7 @@ Entry* Map_1404851a0::NiExtraDataContainer_GetOrCreate_lambda_24564d09(const voi
         result = entries[(uint32_t)index];
     } else {
         void* memory = GetMemoryManager().Allocate(0x20, 0, false);
-        result = memory ? (Entry*)BSXFlags_ctor_void(memory) : 0;
+        result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);
             NiExtraDataContainer_CheckLargeSize(this);

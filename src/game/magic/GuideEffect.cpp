@@ -15,20 +15,20 @@
 #include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140c5d950
-namespace ns_lambda_3917b636_operator_call_GuideEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_GuideEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_GuideEffect(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_GuideEffect
+}   // namespace ns_GuideEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c5d9a0
-namespace ns_lambda_4b841932_operator_call_GuideEffect {
+namespace ns_GuideEffect_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -36,26 +36,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_GuideEffect(void* context, ManagedObject* const& object)
+bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_GuideEffect
+}   // namespace ns_GuideEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c5d9f0
-namespace ns_lambda_3b7089d2_operator_call {
+namespace ns_GuideEffect_lambda_3b7089d2_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -66,16 +66,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_3b7089d2_operator_call: notify the optional object, then report success.
-int lambda_3b7089d2_operator_call(void* self, Owner6* obj)
+// GuideEffect_lambda_3b7089d2_operator_call: notify the optional object, then report success.
+int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_3b7089d2_operator_call
+}   // namespace ns_GuideEffect_lambda_3b7089d2_operator_call
 
 // @f4 0x140c5da20
-namespace ns_lambda_3b7089d2_helper_func_cdecl {
+namespace ns_GuideEffect_lambda_3b7089d2_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -88,81 +88,81 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_3b7089d2_helper_func_cdecl(Closable221* self)
+int GuideEffect_lambda_3b7089d2_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_3b7089d2_helper_func_cdecl
+}   // namespace ns_GuideEffect_lambda_3b7089d2_helper_func_cdecl
 
 // @f4 0x140c5dc50
-namespace ns_lambda_73202aea_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_GuideEffect_lambda_73202aea_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_73202aea_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_73202aea_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_73202aea_operator_call
+}   // namespace ns_GuideEffect_lambda_73202aea_operator_call
 
 // @f4 0x140c5dcd0
-namespace ns_lambda_a96e544e_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_GuideEffect_lambda_a96e544e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a96e544e_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_a96e544e_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a96e544e_operator_call
+}   // namespace ns_GuideEffect_lambda_a96e544e_operator_call
 
 // @f4 0x140c5dd50
-namespace ns_lambda_582031e8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_GuideEffect_lambda_582031e8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_582031e8_operator_call(unsigned int* apValue, void** appObject)
+bool GuideEffect_lambda_582031e8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_582031e8_operator_call
+}   // namespace ns_GuideEffect_lambda_582031e8_operator_call
 
 // @f4 0x140c5dde0
-namespace ns_lambda_ebf47faa_operator_call {
+namespace ns_GuideEffect_lambda_ebf47faa_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ebf47faa_operator_call(void*, void** handle)
+bool GuideEffect_lambda_ebf47faa_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ebf47faa_operator_call
+}   // namespace ns_GuideEffect_lambda_ebf47faa_operator_call
 
 // @f4 0x140c5de00
-namespace ns_lambda_ebf47faa_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_GuideEffect_lambda_ebf47faa_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_ebf47faa_helper_func_cdecl(void* apArg)
+bool GuideEffect_lambda_ebf47faa_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_ebf47faa_helper_func_cdecl
+}   // namespace ns_GuideEffect_lambda_ebf47faa_helper_func_cdecl
 
 // @f4 0x140c5de50
-namespace ns_lambda_c81bac20_operator_call {
+namespace ns_GuideEffect_lambda_c81bac20_operator_call {
 struct Asset
 {
     void* vtable;
@@ -181,28 +181,28 @@ struct AssetManager
     AssetRegistry registry;
 };
 
-extern AssetManager* BSTSingletonSDMBase_pinstanceS;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(AssetRegistry* registry, Asset* asset);
+extern AssetManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry* registry, Asset* asset);
 
-bool lambda_c81bac20_operator_call(const void*, Asset* const& entry)
+bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& entry)
 {
     Asset* asset = entry;
-    AssetManager* manager = BSTSingletonSDMBase_pinstanceS;
+    AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t kindMask = 0x70000000u;
     const uint32_t kindStep = 0x10000000u;
     const uint32_t kind = asset->referenceState & kindMask;
     // Apply the registry operation to the first two asset kinds.
     if (((kind - kindStep) & ~kindStep) == 0)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&manager->registry, asset);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
         (void)asset->referenceState;
     }
     return true;
 }
-}   // namespace ns_lambda_c81bac20_operator_call
+}   // namespace ns_GuideEffect_lambda_c81bac20_operator_call
 
 // @f4 0x140c5dea0
-namespace ns_lambda_c81bac20_helper_func_cdecl {
+namespace ns_GuideEffect_lambda_c81bac20_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -210,26 +210,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c81bac20_helper_func_cdecl(ManagedObject* const& object)
+bool GuideEffect_lambda_c81bac20_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c81bac20_helper_func_cdecl
+}   // namespace ns_GuideEffect_lambda_c81bac20_helper_func_cdecl
 
 // @f4 0x140c5df00
-namespace ns_lambda_b27ff77c_operator_call {
+namespace ns_GuideEffect_lambda_b27ff77c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -241,27 +241,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_b27ff77c_operator_call(void* context, Entry** item)
+bool GuideEffect_lambda_b27ff77c_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_b27ff77c_operator_call
+}   // namespace ns_GuideEffect_lambda_b27ff77c_operator_call
 
 // @f4 0x140c5df50
-namespace ns_lambda_b27ff77c_helper_func_cdecl {
+namespace ns_GuideEffect_lambda_b27ff77c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -269,23 +269,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b27ff77c_helper_func_cdecl(ManagedObject* const& object)
+bool GuideEffect_lambda_b27ff77c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b27ff77c_helper_func_cdecl
+}   // namespace ns_GuideEffect_lambda_b27ff77c_helper_func_cdecl
 
 // @f4 0x140c5e080
 namespace ns_BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor {
@@ -471,30 +471,30 @@ namespace ns_BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5 {
 // addr: 0x140c5e2b0
 // src: reasoned (BGSSaveGameBuffer::SaveFormID for a Hazard handle; BSHandleRefObject refcount)
 
-struct BSHandleRefObject_140c5e2b0 {
+struct LocalBSHandleRefObject {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
     long m_uiRefCount;                          // 0x08
 };
 
-struct Hazard_140c5e2b0 {
+struct LocalHazard {
     char pad00[0x20];
-    BSHandleRefObject_140c5e2b0 handleRefObject; // 0x20
+    LocalBSHandleRefObject handleRefObject; // 0x20
 };
 
-struct BGSSaveGameBuffer_140c5e2b0;
+struct LocalBGSSaveGameBuffer;
 
-__declspec(noalias) bool BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(uint32_t* handle, Hazard_140c5e2b0** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer_140c5e2b0* buffer, const Hazard_140c5e2b0* form, uint32_t flags) throw();
+__declspec(noalias) bool BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(uint32_t* handle, LocalHazard** smartPointer) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer_140c5e2b0* buffer, uint32_t* handle, uint32_t flags)
+void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* handle, uint32_t flags)
 {
-    Hazard_140c5e2b0* hazard = 0;
+    LocalHazard* hazard = 0;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(handle, &hazard);
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, hazard, flags);
+    BGSSaveGameBuffer_SaveFormID_TESForm(buffer, hazard, flags);
     if (hazard)
     {
-        BSHandleRefObject_140c5e2b0* ref = &hazard->handleRefObject;
+        LocalBSHandleRefObject* ref = &hazard->handleRefObject;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
@@ -502,31 +502,31 @@ void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(BGSSaveGame
 }   // namespace ns_BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5
 
 // @f4 0x140c5e360
-namespace ns_BSPointerHandleSmartPointer_ctor_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5 {
+namespace ns_BSPointerHandleSmartPointer_ctor_Hazard {
 void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(void*, char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* BSPointerHandleSmartPointer_ctor_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5(char* arg0, void* arg1)
+char* BSPointerHandleSmartPointer_ctor_Hazard(char* arg0, void* arg1)
 {
     *reinterpret_cast<char**>(arg0) = 0;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(arg1, arg0);
     return arg0;
 }
-}   // namespace ns_BSPointerHandleSmartPointer_ctor_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5
+}   // namespace ns_BSPointerHandleSmartPointer_ctor_Hazard
 
 // @f4 0x140c5e390
-namespace ns_BSTArray_ctor_GuideEffect {
+namespace ns_BSTArray_ctor_Hazard {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_GuideEffect(Obj* self)
+Obj* BSTArray_ctor_Hazard(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_GuideEffect
+}   // namespace ns_BSTArray_ctor_Hazard
 
 // @f4 0x140c5e3f0
 namespace ns_GuideEffect_ctor {
@@ -588,7 +588,7 @@ GuideEffect::GuideEffect()
 }   // namespace ns_GuideEffect_ctor
 
 // @f4 0x140c5e480
-namespace ns_BSTArray_dtor_GuideEffect {
+namespace ns_BSTArray_dtor_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -597,11 +597,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
 struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_GuideEffect();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_Hazard();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::BSTArray_dtor_GuideEffect()
+void BSPointerHandleHazardBSUntypedPointerHandle215Array::BSTArray_dtor_Hazard()
 {
     if (data) {
         Deallocate();
@@ -610,7 +610,7 @@ void BSPointerHandleHazardBSUntypedPointerHandle215Array::BSTArray_dtor_GuideEff
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_GuideEffect
+}   // namespace ns_BSTArray_dtor_Hazard
 
 // @f4 0x140c5e4f0
 namespace ns_GuideEffect_dtor {
@@ -725,7 +725,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();                // BSTArrayBa
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw(); // BSTArrayHeapAllocator destructor
 
 // src: modding community (BSTArray)
-struct BSTArray_140c5e730 : BSTArrayHeapAllocator, BSTArrayBase
+struct LocalBSTArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     void Destroy()
     {
@@ -746,7 +746,7 @@ public:
     GuideEffect* GuideEffect_scalar_deleting_dtor(uint32_t flags);
 
     uint8_t            base[0xB0]; // the ActiveEffect part
-    BSTArray_140c5e730 targets;    // 0xB0
+    LocalBSTArray targets;    // 0xB0
 };
 
 void ActiveEffect_dtor(GuideEffect* effect) throw(); // ActiveEffect destructor
@@ -794,7 +794,7 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::Add(BSPointerHandl
 }   // namespace ns_BSTArray_Add_GuideEffect
 
 // @f4 0x140c5e840
-namespace ns_BSTArray_AddUninitialized_GuideEffect {
+namespace ns_BSTArray_AddUninitialized_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 
 // BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
@@ -809,7 +809,7 @@ uint32_t BSPointerHandleHazardBSUntypedPointerHandle215Array::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_GuideEffect
+}   // namespace ns_BSTArray_AddUninitialized_Hazard
 
 // @f4 0x140c5e880
 namespace ns_GuideEffect_CheckTarget {
@@ -843,7 +843,7 @@ unsigned char GuideEffect_CheckTarget(Object* apThis)
 }   // namespace ns_GuideEffect_CheckTarget
 
 // @f4 0x140c5e8b0
-namespace ns_BSTArray_Clear_GuideEffect {
+namespace ns_BSTArray_Clear_Hazard {
 struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 
 // BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
@@ -861,7 +861,7 @@ void BSPointerHandleHazardBSUntypedPointerHandle215Array::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_GuideEffect
+}   // namespace ns_BSTArray_Clear_Hazard
 
 // @f4 0x140c5ee30
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle {
@@ -1272,7 +1272,7 @@ public:
 class Unknown_HazardArray {
 public:
     // BSTArray<BSPointerHandle<Hazard>, BSTArrayHeapAllocator>::SetSize.  src: f4decomp_symbols.json
-    bool BSTArray_SetSize_GuideEffect(uint32_t auiSize);
+    bool BSTArray_SetSize_Hazard(uint32_t auiSize);
 
     BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> >& operator[](uint32_t auiIndex)
     {
@@ -1297,7 +1297,7 @@ void GuideEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (apLoadGameBuffer->GetVersion() >= 52) {
         uint32_t uiCount = apLoadGameBuffer->LoadVariableSizedValue();
-        hazardsA.BSTArray_SetSize_GuideEffect(uiCount);
+        hazardsA.BSTArray_SetSize_Hazard(uiCount);
         for (uint32_t i = 0; i < uiCount; ++i) {
             apLoadGameBuffer->LoadFormID(hazardsA[i]);
         }
@@ -1307,7 +1307,7 @@ void GuideEffect::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_GuideEffect_LoadGame
 
 // @f4 0x140c5f4c0
-namespace ns_BSTArray_SetSize_GuideEffect {
+namespace ns_BSTArray_SetSize_Hazard {
 struct Array : BSTArrayHeapAllocator, BSTArrayBase {
     void clear() {
         if (data) {
@@ -1357,7 +1357,7 @@ bool __fastcall Array::Resize(uint32_t a_newSize) {
     }
     return ok;
 }
-}   // namespace ns_BSTArray_SetSize_GuideEffect
+}   // namespace ns_BSTArray_SetSize_Hazard
 
 // @f4 0x140c5f780
 namespace ns_GuideEffect_Update {
@@ -1401,40 +1401,40 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_GuideEffect
 
 // @f4 0x142a95fb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect
 
 // @f4 0x142a95fc0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect
 
 // @f4 0x142a95fd0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect
 
 // @f4 0x142a95fe0
 namespace ns_init_DEG_15_GuideEffect {
@@ -1462,11 +1462,11 @@ void init_DEG_1_GuideEffect()
 // @f4 0x142a96020
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect {
 extern unsigned char EmptyIdentifierSC_GuideEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_GuideEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GuideEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GuideEffect
 
@@ -1572,12 +1572,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1589,28 +1589,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GuideEffect
 
 // @f4 0x142bd5170
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GuideEffect
 
 // @f4 0x142bd5180
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GuideEffect
 
 // @f4 0x142bd5190
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GuideEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_GuideEffect

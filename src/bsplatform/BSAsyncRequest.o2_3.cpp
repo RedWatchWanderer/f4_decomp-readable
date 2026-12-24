@@ -10,8 +10,8 @@
 // @f4 0x1425e6000
 namespace ns_BSPlatform_BSUploadRequest_operator_assign {
 typedef void (*StoredCallback1)(uint64_t, uint64_t);
-void BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest();
-void std_unique_ptr_operator_assign_unique_ptr_u_char_0_default_delete_u_char_0(uint64_t, uint64_t);
+void BSPlatform_BSAsyncRequest_operator_assign();
+void std_unique_ptr_operator_assign_uchar(uint64_t, uint64_t);
 
 int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t argument2)
 
@@ -27,7 +27,7 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t arg
 
   if (argument1 != argument2) {
 
-    BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest();
+    BSPlatform_BSAsyncRequest_operator_assign();
 
     destination1 = (int64_t *)(argument2 + 0x60);
 
@@ -59,7 +59,7 @@ int64_t BSPlatform_BSUploadRequest_operator_assign(int64_t argument1,int64_t arg
 
     *(uint64_t *)(argument2 + 0x68) = 0;
 
-    std_unique_ptr_operator_assign_unique_ptr_u_char_0_default_delete_u_char_0((uint64_t)(argument1 + 0x70),(uint64_t)(argument2 + 0x70));
+    std_unique_ptr_operator_assign_uchar((uint64_t)(argument1 + 0x70),(uint64_t)(argument2 + 0x70));
 
     *(uint64_t *)(argument1 + 0x78) = *(uint64_t *)(argument2 + 0x78);
 
@@ -140,12 +140,12 @@ bool BSPlatform_BSUploadRequest_PrepareNextChunk(Source* source)
 
 // @f4 0x1425e6170
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest {
+namespace ns_BSPlatform_BSDownloadRequest_ctor_bnet {
 #define _VARIADIC_MAX 10
 
 extern "C" __declspec(dllimport) long long __cdecl _Xtime_get_ticks(void);
 
-void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* apThis, void* apRhs);
+void bnet_AsyncOperationProxy_ctor(void* apThis, void* apRhs);
 
 // src: PDB 1.10.155
 class DynamicMemoryManagementPol;
@@ -181,7 +181,7 @@ namespace bnet
 class AsyncOperationProxy
 {
 public:
-    AsyncOperationProxy(AsyncOperationProxy&& aRhs) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &aRhs); }
+    AsyncOperationProxy(AsyncOperationProxy&& aRhs) { bnet_AsyncOperationProxy_ctor(this, &aRhs); }
     ~AsyncOperationProxy();
 
 private:
@@ -276,18 +276,18 @@ BSDownloadRequest::BSDownloadRequest(bnet::AsyncOperationProxy&& aAsyncProxy, Do
     sFileName.Set("");
 }
 } // namespace BSPlatform
-}   // namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest
+}   // namespace ns_BSPlatform_BSDownloadRequest_ctor_bnet
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425e6250
-namespace ns_BSPlatform_BSDownloadRequest_ctor_BSPlatform_BSDownloadRequest {
-uint64_t BSPlatform_BSAsyncRequest_ctor_BSAsyncRequest_2();
+namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest {
+uint64_t BSPlatform_BSAsyncRequest_ctor_char();
 
 extern unsigned char BSPlatform_BSDownloadRequest_vftable[];
 
 uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t arg1, uint64_t arg2)
 {
-    BSPlatform_BSAsyncRequest_ctor_BSAsyncRequest_2();
+    BSPlatform_BSAsyncRequest_ctor_char();
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSPlatform_BSDownloadRequest_vftable);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
     *reinterpret_cast<uint64_t*>(arg2 + 0x60) = static_cast<uint64_t>(0);
@@ -312,7 +312,7 @@ uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg2 + 0x70) = static_cast<uint64_t>(0);
     return arg1;
 }
-}   // namespace ns_BSPlatform_BSDownloadRequest_ctor_BSPlatform_BSDownloadRequest
+}   // namespace ns_BSPlatform_BSDownloadRequest_ctor_BSAsyncRequest
 
 // @f4 0x1425e6300
 namespace ns_BSPlatform_BSDownloadRequest_operator_assign {
@@ -354,8 +354,8 @@ struct Header {
 
 class SwapTarget;
 
-void BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2(SwapTarget* a, SwapTarget* b);
-void std_unique_ptr_operator_assign_unique_ptr_u_char_0_default_delete_u_char_0(BSSpinLock* a, BSSpinLock* b);
+void BSPlatform_BSAsyncRequest_operator_assign_char(SwapTarget* a, SwapTarget* b);
+void std_unique_ptr_operator_assign_uchar(BSSpinLock* a, BSSpinLock* b);
 
 // The managed object: a lock plus a handful of pointer and flag fields.
 class SwapTarget {
@@ -375,8 +375,8 @@ public:
 
 SwapTarget* SwapTarget::relocate(SwapTarget* other) {
     if (this != other) {
-        BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2(this, other);
-        std_unique_ptr_operator_assign_unique_ptr_u_char_0_default_delete_u_char_0(&this->lock, &other->lock);
+        BSPlatform_BSAsyncRequest_operator_assign_char(this, other);
+        std_unique_ptr_operator_assign_uchar(&this->lock, &other->lock);
 
         this->first = other->first;
         other->first = nullptr;
@@ -398,16 +398,16 @@ SwapTarget* SwapTarget::relocate(SwapTarget* other) {
 
 // @f4 0x1425e6440
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_BSPlatform_BSAsyncRequest_ctor_BSAsyncRequest {
+namespace ns_BSPlatform_BSAsyncRequest_ctor {
 // Move constructor of an async request that carries a std::function completion callback:
 // moves the request base (sub-object, id, name, flag) then the callback.
 // src: names from shared map: BSPlatform::BSAsyncRequest<std::function<void(BNetResult,unsigned __int64)>> move ctor, BSAsyncRequestBase vtable,
-// BSFixedString move ctor, std::function; reasoned: Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy (unnamed copy ctor), member names
+// BSFixedString move ctor, std::function; reasoned: Sub_bnet_AsyncOperationProxy_ctor (unnamed copy ctor), member names
 #define _VARIADIC_MAX 10
-struct Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy {
+struct Sub_bnet_AsyncOperationProxy_ctor {
     __int64 data[4];
-    Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(const Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy& o);
-    ~Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy();
+    Sub_bnet_AsyncOperationProxy_ctor(const Sub_bnet_AsyncOperationProxy_ctor& o);
+    ~Sub_bnet_AsyncOperationProxy_ctor();
 };
 class BSFixedString {
 public:
@@ -421,7 +421,7 @@ public:
     virtual ~BSAsyncRequestBase();
     BSAsyncRequestBase(BSAsyncRequestBase&& o) : sub(o.sub), id(o.id), name(static_cast<BSFixedString&&>(o.name)), flag(o.flag) {}
 protected:
-    Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy sub;
+    Sub_bnet_AsyncOperationProxy_ctor sub;
     __int64 id;
     BSFixedString name;
     int flag;
@@ -435,21 +435,21 @@ template <class F> BSAsyncRequest<F>::BSAsyncRequest(BSAsyncRequest<F>&& o)
     : BSAsyncRequestBase(static_cast<BSAsyncRequestBase&&>(o)), callback(static_cast<F&&>(o.callback)) {}
 template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64)> >;
 }
-}   // namespace ns_BSPlatform_BSAsyncRequest_ctor_BSAsyncRequest
+}   // namespace ns_BSPlatform_BSAsyncRequest_ctor
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425e64c0
 #pragma push_macro("_VARIADIC_MAX")
-namespace ns_BSPlatform_BSAsyncRequest_ctor_BSAsyncRequest_2 {
+namespace ns_BSPlatform_BSAsyncRequest_ctor_char {
 // Move constructor of an async request that carries a std::function completion callback:
 // moves the request base (sub-object, id, name, flag) then the callback.
 // src: names from shared map: BSPlatform::BSAsyncRequest<std::function<void(BNetResult,unsigned __int64)>> move ctor, BSAsyncRequestBase vtable,
-// BSFixedString move ctor, std::function; reasoned: Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy (unnamed copy ctor), member names
+// BSFixedString move ctor, std::function; reasoned: Sub_bnet_AsyncOperationProxy_ctor (unnamed copy ctor), member names
 #define _VARIADIC_MAX 10
-struct Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy {
+struct Sub_bnet_AsyncOperationProxy_ctor {
     __int64 data[4];
-    Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(const Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy& o);
-    ~Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy();
+    Sub_bnet_AsyncOperationProxy_ctor(const Sub_bnet_AsyncOperationProxy_ctor& o);
+    ~Sub_bnet_AsyncOperationProxy_ctor();
 };
 class BSFixedString {
 public:
@@ -463,7 +463,7 @@ public:
     virtual ~BSAsyncRequestBase();
     BSAsyncRequestBase(BSAsyncRequestBase&& o) : sub(o.sub), id(o.id), name(static_cast<BSFixedString&&>(o.name)), flag(o.flag) {}
 protected:
-    Sub_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy sub;
+    Sub_bnet_AsyncOperationProxy_ctor sub;
     __int64 id;
     BSFixedString name;
     int flag;
@@ -477,24 +477,24 @@ template <class F> BSAsyncRequest<F>::BSAsyncRequest(BSAsyncRequest<F>&& o)
     : BSAsyncRequestBase(static_cast<BSAsyncRequestBase&&>(o)), callback(static_cast<F&&>(o.callback)) {}
 template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, const char*)> >;
 }
-}   // namespace ns_BSPlatform_BSAsyncRequest_ctor_BSAsyncRequest_2
+}   // namespace ns_BSPlatform_BSAsyncRequest_ctor_char
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425e65b0
-namespace ns_BSPlatform_BSAsyncRequestBase_ctor_BSPlatform_BSAsyncRequestBase {
+namespace ns_BSPlatform_BSAsyncRequestBase_ctor {
 // BSPlatform::BSAsyncRequestBase's move constructor: moves the bnet operation proxy and the name, copies the rest.
 // src: the class and constructor names are from the shared map; member names are reasoned.
 class BSFixedString { public: BSFixedString(); BSFixedString(BSFixedString&& other); ~BSFixedString(); const char* data; };
-template <class T> inline T&& move_1425e65b0(T& v) { return static_cast<T&&>(v); }
+template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 namespace bnet {
-class bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy_ {
+class bnet_AsyncOperationProxy_ctor_ {
 public:
-    bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy_(bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy_&& other);
-    ~bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy_();
+    bnet_AsyncOperationProxy_ctor_(bnet_AsyncOperationProxy_ctor_&& other);
+    ~bnet_AsyncOperationProxy_ctor_();
     void* observer[3];
     void* operation;
 };
-typedef bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy_ AsyncOperationProxy;
+typedef bnet_AsyncOperationProxy_ctor_ AsyncOperationProxy;
 }
 namespace BSPlatform {
 class BSAsyncRequestBase {
@@ -508,12 +508,12 @@ protected:
     int state;
 };
 BSAsyncRequestBase::BSAsyncRequestBase(BSAsyncRequestBase&& other)
-    : operation(move_1425e65b0(other.operation)), startTime(other.startTime), name(move_1425e65b0(other.name)),
+    : operation(LocalMove(other.operation)), startTime(other.startTime), name(LocalMove(other.name)),
       state(other.state)
 {
 }
 }
-}   // namespace ns_BSPlatform_BSAsyncRequestBase_ctor_BSPlatform_BSAsyncRequestBase
+}   // namespace ns_BSPlatform_BSAsyncRequestBase_ctor
 
 // @f4 0x1425e66d0
 namespace ns_BSPlatform_BSUploadRequest_dtor {
@@ -558,7 +558,7 @@ void BSPlatform_BSUploadRequest_dtor(Object* apThis)
 }   // namespace ns_BSPlatform_BSUploadRequest_dtor
 
 // @f4 0x1425e6740
-namespace ns_BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest {
+namespace ns_BSPlatform_BSAsyncRequest_operator_assign {
 struct Object;
 struct Object2;
 struct Object3;
@@ -605,17 +605,17 @@ struct Object4
     virtual void vf4(bool);
 };
 
-void BSFixedString_operator_assign_BSFixedString_2(void*, void*);
-void std_Func_class_Resetm_BSModsManager_5(Object3*, void*);
+void BSFixedString_operator_assign_2(void*, void*);
+void std_Func_class_Resetm_BSPlatform_BNetResult(Object3*, void*);
 void bnet_AsyncOperationProxy_operator_assign(void*, void*);
 
-Object2* BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest(Object2* apArg1, Object* apArg2)
+Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* apArg2)
 {
     if ((void*)apArg1 != (void*)apArg2)
     {
         bnet_AsyncOperationProxy_operator_assign(&apArg1->m8, &apArg2->m8);
         apArg1->m28 = apArg2->m28;
-        BSFixedString_operator_assign_BSFixedString_2(&apArg1->m30, &apArg2->m30);
+        BSFixedString_operator_assign_2(&apArg1->m30, &apArg2->m30);
         apArg1->m38 = apArg2->m38;
         Object3* rhsCallback = (Object3*)&apArg2->m40;
         Object3* lhsCallback = (Object3*)&apArg1->m40;
@@ -627,15 +627,15 @@ Object2* BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest(Object2* apArg
                 owner->vf4(owner != (Object4*)lhsCallback);
                 lhsCallback->m18 = 0;
             }
-            std_Func_class_Resetm_BSModsManager_5(lhsCallback, rhsCallback);
+            std_Func_class_Resetm_BSPlatform_BNetResult(lhsCallback, rhsCallback);
         }
     }
     return apArg1;
 }
-}   // namespace ns_BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest
+}   // namespace ns_BSPlatform_BSAsyncRequest_operator_assign
 
 // @f4 0x1425e67e0
-namespace ns_BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2 {
+namespace ns_BSPlatform_BSAsyncRequest_operator_assign_char {
 struct Callable
 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -649,8 +649,8 @@ struct Function
 };
 
 void bnet_AsyncOperationProxy_operator_assign(void* dst, const void* src);
-void BSFixedString_operator_assign_BSFixedString_2(void* dst, const void* src);
-void std_Func_class_Resetm_BSModsManager_4(void* dst, const void* src);
+void BSFixedString_operator_assign_2(void* dst, const void* src);
+void std_Func_class_Resetm_BSPlatform_char(void* dst, const void* src);
 
 struct Object
 {
@@ -662,15 +662,15 @@ struct Object
     char pad3c[4];
     Function callable;    // 0x40
 
-    Object* BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2(const Object& other);
+    Object* BSPlatform_BSAsyncRequest_operator_assign_char(const Object& other);
 };
 
-Object* Object::BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2(const Object& other)
+Object* Object::BSPlatform_BSAsyncRequest_operator_assign_char(const Object& other)
 {
     if (this != &other) {
         bnet_AsyncOperationProxy_operator_assign(first, other.first);
         field28 = other.field28;
-        BSFixedString_operator_assign_BSFixedString_2(name, other.name);
+        BSFixedString_operator_assign_2(name, other.name);
         field38 = other.field38;
         const Function* src = &other.callable;
         Function* dst = &callable;
@@ -679,23 +679,23 @@ Object* Object::BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2(const
                 dst->impl->Release((void*)dst->impl != (void*)dst);
                 dst->impl = 0;
             }
-            std_Func_class_Resetm_BSModsManager_4(dst, src);
+            std_Func_class_Resetm_BSPlatform_char(dst, src);
         }
     }
     return this;
 }
-}   // namespace ns_BSPlatform_BSAsyncRequest_operator_assign_BSAsyncRequest_2
+}   // namespace ns_BSPlatform_BSAsyncRequest_operator_assign_char
 
 // @f4 0x1425e6880
-namespace ns_std_function_operator_assign_function_void_BSPlatform_BNetResult_u_int64 {
-extern "C" void std_Func_class_Resetm_BSModsManager_5(void* self, void* other);
+namespace ns_std_function_operator_assign_BSPlatform_BNetResult {
+extern "C" void std_Func_class_Resetm_BSPlatform_BNetResult(void* self, void* other);
 
 struct Cls {
     uint8_t unk00[0x18];
     void* ptr18;
 };
 
-extern "C" Cls* std_function_operator_assign_function_void_BSPlatform_BNetResult_u_int64(Cls* self, Cls* other)
+extern "C" Cls* std_function_operator_assign_BSPlatform_BNetResult(Cls* self, Cls* other)
 {
     if (self != other) {
         void* p = self->ptr18;
@@ -705,22 +705,22 @@ extern "C" Cls* std_function_operator_assign_function_void_BSPlatform_BNetResult
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
             self->ptr18 = nullptr;
         }
-        std_Func_class_Resetm_BSModsManager_5(self, other);
+        std_Func_class_Resetm_BSPlatform_BNetResult(self, other);
     }
     return self;
 }
-}   // namespace ns_std_function_operator_assign_function_void_BSPlatform_BNetResult_u_int64
+}   // namespace ns_std_function_operator_assign_BSPlatform_BNetResult
 
 // @f4 0x1425e68d0
-namespace ns_std_function_operator_assign_function_void_BSPlatform_BNetResult_u_int64_char {
-extern "C" void std_Func_class_Resetm_BSModsManager_4(void* self, void* other);
+namespace ns_std_function_operator_assign_char {
+extern "C" void std_Func_class_Resetm_BSPlatform_char(void* self, void* other);
 
 struct Cls {
     uint8_t unk00[0x18];
     void* ptr18;
 };
 
-extern "C" Cls* std_function_operator_assign_function_void_BSPlatform_BNetResult_u_int64_char(Cls* self, Cls* other)
+extern "C" Cls* std_function_operator_assign_char(Cls* self, Cls* other)
 {
     if (self != other) {
         void* p = self->ptr18;
@@ -730,16 +730,16 @@ extern "C" Cls* std_function_operator_assign_function_void_BSPlatform_BNetResult
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
             self->ptr18 = nullptr;
         }
-        std_Func_class_Resetm_BSModsManager_4(self, other);
+        std_Func_class_Resetm_BSPlatform_char(self, other);
     }
     return self;
 }
-}   // namespace ns_std_function_operator_assign_function_void_BSPlatform_BNetResult_u_int64_char
+}   // namespace ns_std_function_operator_assign_char
 
 // @f4 0x1425e6920
 namespace ns_BSPlatform_BSAsyncRequestBase_operator_assign {
 extern "C" void bnet_AsyncOperationProxy_operator_assign(void* a, void* b);
-extern "C" void BSFixedString_operator_assign_BSFixedString_2(void* a, void* b);
+extern "C" void BSFixedString_operator_assign_2(void* a, void* b);
 
 struct Cls {
     uint8_t unk00[0x28];
@@ -753,7 +753,7 @@ extern "C" Cls* BSPlatform_BSAsyncRequestBase_operator_assign(Cls* self, Cls* ot
     if (self != other) {
         bnet_AsyncOperationProxy_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(other) + 8);
         self->f28 = other->f28;
-        BSFixedString_operator_assign_BSFixedString_2(&self->unk30, &other->unk30);
+        BSFixedString_operator_assign_2(&self->unk30, &other->unk30);
         self->f38 = other->f38;
     }
     return self;

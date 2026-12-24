@@ -93,16 +93,16 @@ public:
 
 // In the shared header BSPathingLocation contains data only. These are the project's
 // official PC symbols for the two copied-location constructors, destructor and native lookup.
-extern "C" BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* self,const BSPathingLocation& source);
-extern "C" BSPathingLocation* BSPathingLocation_ctor_NiPoint3_BSPathingLocation(BSPathingLocation* self,const NiPoint3& point,const BSPathingLocation& source);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* self,const BSPathingLocation& source);
+extern "C" BSPathingLocation* BSPathingLocation_ctor_NiPoint3(BSPathingLocation* self,const NiPoint3& point,const BSPathingLocation& source);
 extern "C" void BSPathingLocation_dtor(BSPathingLocation* self);
-extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const BSPathingLocation* self,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>& mesh);
+extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(const BSPathingLocation* self,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>& mesh);
 // Q14: RAII for the two local copies while using the canonical field-only header.
 class ScopedPathingLocation {
     BSPathingLocation value;
 public:
-    explicit ScopedPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_BSPathingLocation(&value,other); }
-    ScopedPathingLocation(const NiPoint3& point,const BSPathingLocation& other) { BSPathingLocation_ctor_NiPoint3_BSPathingLocation(&value,point,other); }
+    explicit ScopedPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_2(&value,other); }
+    ScopedPathingLocation(const NiPoint3& point,const BSPathingLocation& other) { BSPathingLocation_ctor_NiPoint3(&value,point,other); }
     ~ScopedPathingLocation() { BSPathingLocation_dtor(&value); }
     const BSPathingLocation& Get() const { return value; }
 };
@@ -359,7 +359,7 @@ bool CompanionWarpUtil::ProcessWarpRequestUsingPathInternal(const Actor& aWarpSu
             ScopedPathingLocation warpNodeLocation(pWarpNode->Location);
             __declspec(align(16)) NiPoint3A warpPoint(warpNodeLocation.Get().Location);
             BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> navmeshPtr;
-            if (BSPathingLocation_GetNavMesh_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(&warpNodeLocation.Get(),navmeshPtr) && CheckSphereOutOfLos(warpPoint, aWarpSubject.GetRadius()))
+            if (BSPathingLocation_GetNavMesh_BSTSmartPointer(&warpNodeLocation.Get(),navmeshPtr) && CheckSphereOutOfLos(warpPoint, aWarpSubject.GetRadius()))
             {
                 if (navmeshPtr->IsWaterTriangle(warpNodeLocation.Get().usTriangle))
                 {

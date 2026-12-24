@@ -36,7 +36,7 @@ return (*p == '\175');
 
 
 int
-check_escape_2(const uschar **ptrptr, int *errorcodeptr, int bracount,
+check_escape(const uschar **ptrptr, int *errorcodeptr, int bracount,
   int options, BOOL isclass)
 {
 BOOL utf8 = (options & 0x00000800) != 0;

@@ -693,13 +693,13 @@ struct BSSortLess
 };
 
 // The recursive worker of the range sort (a template instantiation).
-void hkAlgorithm_quickSortRecursive_TreeSortData_int_int_hkAlgorithm_less_TreeSortData(void* apData, int start, int end, BSSortLess less);
+void hkAlgorithm_quickSortRecursive_TreeSortData(void* apData, int start, int end, BSSortLess less);
 
 // src: PC_PDB_2019 0x141797a60
 void hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData(void* apData, int count, BSSortLess less)
 {
     if (count > 1)
-        hkAlgorithm_quickSortRecursive_TreeSortData_int_int_hkAlgorithm_less_TreeSortData(apData, 0, count - 1, less);
+        hkAlgorithm_quickSortRecursive_TreeSortData(apData, 0, count - 1, less);
 }
 }   // namespace ns_hkAlgorithm_quickSort_TreeSortData_hkAlgorithm_less_TreeSortData
 
@@ -826,7 +826,7 @@ namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkRadixSort_SortData32_Less
 
 // @f4 0x141797b90
-namespace ns_hkAlgorithm_quickSortRecursive_TreeSortData_int_int_hkAlgorithm_less_TreeSortData {
+namespace ns_hkAlgorithm_quickSortRecursive_TreeSortData {
 struct TreeSortData
 {
     bool operator<(const TreeSortData& other) const { return m_key < other.m_key; }
@@ -898,7 +898,7 @@ namespace hkAlgorithm
 
     template void quickSortRecursive<TreeSortData, less<TreeSortData> >(TreeSortData* pArr, int d, int h, less<TreeSortData> cmpLess);
 }
-}   // namespace ns_hkAlgorithm_quickSortRecursive_TreeSortData_int_int_hkAlgorithm_less_TreeSortData
+}   // namespace ns_hkAlgorithm_quickSortRecursive_TreeSortData
 
 // @f4 0x141797c60
 namespace ns_hkAlgorithm_quickSortRecursive_hkAabb16_hkAlgorithm_less_hkAabb16 {

@@ -12,8 +12,8 @@
 // @f4 0x142627d20
 namespace ns_bnet_UgcUploadRequest_ctor {
 struct CbBase;
-extern const char string_2830[];
-extern const char string_2831[];
+extern const char str_x_ugc_content_id[];
+extern const char str_X_Filename[];
 
 namespace bnet {
 namespace _impl {
@@ -32,7 +32,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void*, bool);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void*, bool);
     void bnet_BaseHttpRequest_AddContentType(const char*);
 };
 typedef HttpRequest<Callback<UploadResult,HttpResponseInfo> > UploadRequestBase;
@@ -60,9 +60,9 @@ UgcUploadRequest<UploadCallback>::UgcUploadRequest(const void* options, const vo
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(options, true);
-    bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(string_2830, &firstHeader);
-    bnet_BaseHttpRequest_AddHeader_wchar_t_11_char(string_2831, &secondHeader);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
+    bnet_BaseHttpRequest_AddHeader_wchar_t_17_char(str_x_ugc_content_id, &firstHeader);
+    bnet_BaseHttpRequest_AddHeader_wchar_t_11_char(str_X_Filename, &secondHeader);
     bnet_BaseHttpRequest_AddContentType("application/octet-stream");
     bytes.std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_resize(size);
     memcpy(bytes.first, data, size);
@@ -189,7 +189,7 @@ struct UploadCallback {
 
 }
 
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_24(bnet::UniquePtr<bnet::UploadCallback>&&);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_UgcType(bnet::UniquePtr<bnet::UploadCallback>&&);
 
 namespace bnet {
 
@@ -225,7 +225,7 @@ UniquePtr<BaseCallback> UgcUploadRequest<UploadCallback>::ApplyResponse(HttpResp
     }
     callback.pointer->error = error;
     callback.pointer->SetStatus(24);
-    return bnet_impl_UniquePtrFactory_StaticCast_24(static_cast<UniquePtr<UploadCallback>&&>(callback));
+    return bnet_impl_UniquePtrFactory_StaticCast_UgcType(static_cast<UniquePtr<UploadCallback>&&>(callback));
 }
 
 }

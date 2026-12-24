@@ -5,6 +5,9 @@
 #include <random>
 #include <string.h>
 #include "MemoryManager.h"
+#include <stdint.h>
+#include <xmmintrin.h>
+#include <windows.h>
 
 // @f4 0x141b12b10
 namespace ns_BSRandom_Init {
@@ -12,7 +15,7 @@ namespace ns_BSRandom_Init {
 
 extern std::mt19937 Generator_2;
 extern const float Float01Dist;
-extern const float Float01Dist__Par__Max;
+extern const float Float01Dist_Par_Max;
 extern const float real_2f800000;
 extern float Float0To1DistA[512];
 extern bool bInitialized_4;
@@ -25,7 +28,7 @@ void BSRandom::Init(unsigned int aSeed)
 {
     if (!bInitialized_4) {
         Generator_2.seed(1);
-        float fRange = Float01Dist__Par__Max - Float01Dist;
+        float fRange = Float01Dist_Par_Max - Float01Dist;
         for (float* pValue = Float0To1DistA; pValue != Float0To1DistA + 512; ++pValue)
             *pValue = static_cast<float>(Generator_2()) * real_2f800000 * fRange + Float01Dist;
         bInitialized_4 = true;
@@ -35,93 +38,93 @@ void BSRandom::Init(unsigned int aSeed)
 }   // namespace ns_BSRandom_Init
 
 // @f4 0x141b12c80
-namespace ns_BSRandom_UnsignedInt_u_int {
+namespace ns_BSRandom_UnsignedInt_uint {
 extern char Generator_2;
-extern float Float01Dist__Par__Max;
+extern float Float01Dist_Par_Max;
 extern float Float01Dist;
 extern float real_2f800000;
 extern uint32_t std_mersenne_twister_operator_call(char* generator);
 
-uint32_t BSRandom_UnsignedInt_u_int(uint32_t count)
+uint32_t BSRandom_UnsignedInt_uint(uint32_t count)
 {
     if (count <= 1)
         return 0;
-    float f = ((Float01Dist__Par__Max - Float01Dist) * ((float)(uint64_t)std_mersenne_twister_operator_call(&Generator_2) * real_2f800000) + Float01Dist) * (float)(uint64_t)count;
+    float f = ((Float01Dist_Par_Max - Float01Dist) * ((float)(uint64_t)std_mersenne_twister_operator_call(&Generator_2) * real_2f800000) + Float01Dist) * (float)(uint64_t)count;
     return (uint32_t)(int64_t)f;
 }
-}   // namespace ns_BSRandom_UnsignedInt_u_int
+}   // namespace ns_BSRandom_UnsignedInt_uint
 
 // @f4 0x141b12cf0
-namespace ns_BSRandom_UnsignedInt_void {
+namespace ns_BSRandom_UnsignedInt {
 extern int MaxU32;
-extern int MaxU32__Par__Max;
+extern int MaxU32_Par_Max;
 extern unsigned char Generator_2[];
 void std_uniform_int_Eval(void*, void*, int, int);
 
-void BSRandom_UnsignedInt_void()
+void BSRandom_UnsignedInt()
 {
-    std_uniform_int_Eval(&MaxU32, Generator_2, MaxU32, MaxU32__Par__Max);
+    std_uniform_int_Eval(&MaxU32, Generator_2, MaxU32, MaxU32_Par_Max);
 }
-}   // namespace ns_BSRandom_UnsignedInt_void
+}   // namespace ns_BSRandom_UnsignedInt
 
 // @f4 0x141b12d20
-namespace ns_BSRandom_UnsignedInt_u_int_u_int {
+namespace ns_BSRandom_UnsignedInt_uint_2 {
 extern char Generator_2;
 extern float Float01Dist;
-extern float Float01Dist__Par__Max;
+extern float Float01Dist_Par_Max;
 extern float real_2f800000;
 uint32_t std_mersenne_twister_operator_call(void* generator);
 
-int BSRandom_UnsignedInt_u_int_u_int(int low, int high)
+int BSRandom_UnsignedInt_uint_2(int low, int high)
 {
     if (high == 0)
         return 0;
     uint32_t range = high - low;
-    float scale = (float)(std_mersenne_twister_operator_call(&Generator_2)) * real_2f800000 * (Float01Dist__Par__Max - Float01Dist) + Float01Dist;
+    float scale = (float)(std_mersenne_twister_operator_call(&Generator_2)) * real_2f800000 * (Float01Dist_Par_Max - Float01Dist) + Float01Dist;
     return (int)(int64_t)(scale * (float)range) + low;
 }
-}   // namespace ns_BSRandom_UnsignedInt_u_int_u_int
+}   // namespace ns_BSRandom_UnsignedInt_uint_2
 
 // @f4 0x141b12db0
-namespace ns_BSRandom_Int_void {
+namespace ns_BSRandom_Int {
 extern unsigned char Generator_2[];
 extern uint32_t MaxU32;
-extern uint32_t MaxU32__Par__Max;
+extern uint32_t MaxU32_Par_Max;
 
 void std_uniform_int_Eval(void*, void*, uint32_t, uint32_t);
 
-void BSRandom_Int_void()
+void BSRandom_Int()
 {
-    std_uniform_int_Eval(&MaxU32, Generator_2, MaxU32, MaxU32__Par__Max);
+    std_uniform_int_Eval(&MaxU32, Generator_2, MaxU32, MaxU32_Par_Max);
 }
-}   // namespace ns_BSRandom_Int_void
+}   // namespace ns_BSRandom_Int
 
 // @f4 0x141b12de0
-namespace ns_BSRandom_Int_int_int {
+namespace ns_BSRandom_Int_2 {
 // src: reasoned name -- RNG-driven interpolation of an integer interval
 extern "C" {
 extern unsigned char Generator_2[];
 extern float Float01Dist;
-extern float Float01Dist__Par__Max;
+extern float Float01Dist_Par_Max;
 extern float real_2f800000;
 unsigned int std_mersenne_twister_operator_call(void* state);
 }
 
-int BSRandom_Int_int_int(int a, int b)
+int BSRandom_Int_2(int a, int b)
 {
     int64_t r = std_mersenne_twister_operator_call(Generator_2);
     float f = (float)r * real_2f800000;
-    f = f * (Float01Dist__Par__Max - Float01Dist) + Float01Dist;
+    f = f * (Float01Dist_Par_Max - Float01Dist) + Float01Dist;
     return a + (int)(f * (float)(b - a));
 }
-}   // namespace ns_BSRandom_Int_int_int
+}   // namespace ns_BSRandom_Int_2
 
 // @f4 0x141b12e50
 namespace ns_BSRandom_Float {
 extern uint8_t Generator_2[];
 extern float real_2f800000;
 extern float Float01Dist;
-extern float Float01Dist__Par__Max;
+extern float Float01Dist_Par_Max;
 uint64_t std_mersenne_twister_operator_call(uint64_t);
 
 float BSRandom_Float(float arg1,float arg2)
@@ -129,7 +132,7 @@ float BSRandom_Float(float arg1,float arg2)
   uint32_t value1;
 
   value1 = (uint32_t)(std_mersenne_twister_operator_call((uint64_t)(Generator_2)));
-  return ((Float01Dist__Par__Max - Float01Dist) * ((float)value1 * real_2f800000) + Float01Dist) *
+  return ((Float01Dist_Par_Max - Float01Dist) * ((float)value1 * real_2f800000) + Float01Dist) *
          (arg2 - arg1) + arg1;
 }
 }   // namespace ns_BSRandom_Float
@@ -140,12 +143,12 @@ struct RandomGenerator;
 extern RandomGenerator Generator_2;
 uint32_t std_mersenne_twister_operator_call(RandomGenerator* generator);
 extern float Float01Dist;
-extern float Float01Dist__Par__Max;
+extern float Float01Dist_Par_Max;
 extern const float real_2f800000;
 
 // A random float in the configured [min, max) range.
 float BSRandom_Float0To1() {
-    return static_cast<float>(std_mersenne_twister_operator_call(&Generator_2)) * real_2f800000 * (Float01Dist__Par__Max - Float01Dist) + Float01Dist;
+    return static_cast<float>(std_mersenne_twister_operator_call(&Generator_2)) * real_2f800000 * (Float01Dist_Par_Max - Float01Dist) + Float01Dist;
 }
 }   // namespace ns_BSRandom_Float0To1
 
@@ -166,14 +169,14 @@ float BSRandom_Float0To1Seed(int index)
 namespace ns_BSRandom_FloatNeg1To1 {
 extern "C" uint32_t std_mersenne_twister_operator_call(void* self);
 extern "C" char Generator_2;
-extern "C" float FloatNeg1To1Dist__Par__Max;
+extern "C" float FloatNeg1To1Dist_Par_Max;
 extern "C" float FloatNeg1To1Dist;
 extern "C" float real_2f800000;
 
 extern "C" float BSRandom_FloatNeg1To1()
 {
     uint32_t n = std_mersenne_twister_operator_call(&Generator_2);
-    float a = FloatNeg1To1Dist__Par__Max;
+    float a = FloatNeg1To1Dist_Par_Max;
     float b = FloatNeg1To1Dist;
     float x = static_cast<float>(n);
     x = x * real_2f800000;
@@ -187,14 +190,14 @@ extern "C" float BSRandom_FloatNeg1To1()
 namespace ns_BSRandom_FloatTwoPi {
 extern "C" uint32_t std_mersenne_twister_operator_call(void* self);
 extern "C" char Generator_2;
-extern "C" float Float2PIDist__Par__Max;
+extern "C" float Float2PIDist_Par_Max;
 extern "C" float Float2PIDist;
 extern "C" float real_2f800000;
 
 extern "C" float BSRandom_FloatTwoPi()
 {
     uint32_t n = std_mersenne_twister_operator_call(&Generator_2);
-    float a = Float2PIDist__Par__Max;
+    float a = Float2PIDist_Par_Max;
     float b = Float2PIDist;
     float x = static_cast<float>(n);
     x = x * real_2f800000;
@@ -208,7 +211,7 @@ extern "C" float BSRandom_FloatTwoPi()
 namespace ns_BSRandom_FloatNegPiToPi {
 extern "C" uint32_t std_mersenne_twister_operator_call(void* self);
 extern "C" char Generator_2;
-extern "C" float Float2PIDist__Par__Max;
+extern "C" float Float2PIDist_Par_Max;
 extern "C" float Float2PIDist;
 extern "C" float real_2f800000;
 extern "C" float real_40490fdb;
@@ -216,7 +219,7 @@ extern "C" float real_40490fdb;
 extern "C" float BSRandom_FloatNegPiToPi()
 {
     uint32_t n = std_mersenne_twister_operator_call(&Generator_2);
-    float a = Float2PIDist__Par__Max;
+    float a = Float2PIDist_Par_Max;
     float b = Float2PIDist;
     float x = static_cast<float>(n);
     x = x * real_2f800000;
@@ -457,3 +460,42 @@ extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_see
     self->unk00 = 0x270;
 }
 }   // namespace ns_std_mersenne_twister_engine_seed
+
+// @f4 0x142aecd40
+namespace ns_init_Float2PIDist {
+extern float TWOPI_BSRandom;
+extern float Float2PIDist_Par_Max;
+
+float init_Float2PIDist()
+{
+    Float2PIDist_Par_Max = TWOPI_BSRandom - 1e-05f;
+    return TWOPI_BSRandom - 1e-05f;
+}
+}   // namespace ns_init_Float2PIDist
+
+// @f4 0x142aecd60
+namespace ns_init_Generator {
+extern uint32_t Generator_2;
+extern uint32_t Generator_Ax_1[];
+extern uint32_t Generator_Ax_624;
+
+// src: PC_PDB_2019 0x142aecd60 (`anonymous namespace'::`dynamic initializer for 'Generator'')
+void GeneratorDynamicInitializer()
+{
+    intptr_t value = 0x1571;
+    uint32_t index = 1;
+    uint32_t* current = Generator_Ax_1;
+    uint32_t* end = &Generator_Ax_624;
+
+    do
+    {
+        uint32_t shifted = (uint32_t)value >> 30;
+        value = (intptr_t)((uint32_t)value ^ shifted);
+        value = (intptr_t)((uint32_t)value * 0x6c078965 + index);
+        ++index;
+        *current++ = (uint32_t)value;
+    } while ((intptr_t)current < (intptr_t)end);
+
+    Generator_2 = 0x270;
+}
+}   // namespace ns_init_Generator

@@ -5,10 +5,10 @@
 namespace ns_bnet_BdkTestLogT_GetName {
 // src: reasoned name
 
-extern unsigned char string_2816[];
+extern unsigned char str_BDK_Test[];
 
 void* bnet_BdkTestLogT_GetName()
 {
-    return string_2816;
+    return str_BDK_Test;
 }
 }   // namespace ns_bnet_BdkTestLogT_GetName

@@ -26,12 +26,12 @@ public:
     void RemoveOwner(::TESForm *);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140098db0
@@ -49,7 +49,7 @@ bool ExtraDataList::RemovePromotedRefOwner(::TESForm * apOwner)
         ((::ExtraPromotedRef *)((uint8_t *)v3))->RemoveOwner((::TESForm *)(a1));
         if (*(int *)(v3 + 0x28) != 0) {
             v2 = false;
-            goto LAB_140098e56;
+            goto LAB;
         }
         this_00 = (uint8_t *)(self + 0x20);
         ((::BSReadWriteLock *)(this_00))->LockForWrite();
@@ -62,7 +62,7 @@ bool ExtraDataList::RemovePromotedRefOwner(::TESForm * apOwner)
         }
     }
     v2 = true;
-LAB_140098e56:
+LAB:
     ;
     return v2;
 }

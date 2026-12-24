@@ -253,7 +253,7 @@ public:
 };
 
 extern TES* tes_2;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 namespace BSContainer {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -356,7 +356,7 @@ public:
     Unknown_PrimitiveArray arrayInteriorCells;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 BSPrecomputedNavmeshInfoPathMap, f4decomp_symbols.json (PrecomputePaths)
 class BSPrecomputedNavmeshInfoPathMap {
@@ -383,7 +383,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
     TESForm* pForm = BGSDefaultObjectManager::QInstance().GetDefaultObject(272);
     findRoadMarkers.pKeyword = (pForm && pForm->cFormType == 0x24) ? reinterpret_cast<BGSKeyword*>(pForm) : nullptr;
     {
-        TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_17;
+        TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         BSContainer::ForEachResult eResult = BSContainer::Continue;
         uint32_t uiCount = pDataHandler->arrayInteriorCells.usSize;
         ForEachReferenceFunc<FindRoadMarkersFunctor> func(findRoadMarkers);
@@ -394,7 +394,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
             }
         }
         if (eResult == BSContainer::Continue) {
-            Unknown_FormArray& worldSpaces = BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[74];
+            Unknown_FormArray& worldSpaces = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[74];
             for (TESWorldSpace** it = worldSpaces.begin<TESWorldSpace>(), **last = worldSpaces.end<TESWorldSpace>(); it != last; ++it) {
                 if (*it && (*it)->ForEachCell(func, nullptr) == BSContainer::Stop) {
                     break;
@@ -404,7 +404,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
     }
     BSScrapArray<const BSNavmeshInfo*> markerInfos(roadMarkers.Size);
     for (BSTObjectArena<const TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::const_iterator it = roadMarkers.begin(), last = roadMarkers.end(); it != last; ++it) {
-        BSPathingLocation markerLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(*it);
+        BSPathingLocation markerLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(*it);
         if (markerLoc.ResolveNavMeshInfoOnly()) {
             const BSNavmeshInfo* pInfo = markerLoc.GetBestNavMeshInfo();
             if (pInfo && markerInfos.GetItemIndex(pInfo) == -1) {

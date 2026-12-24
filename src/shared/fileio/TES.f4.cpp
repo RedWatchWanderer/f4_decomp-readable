@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -10,6 +11,10 @@
 #include <string.h>
 #include <limits.h>
 #include "BSFaceGenAnimationData.h"
+#include "BSTSmallArrayHeapAllocator_48.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include <stddef.h>
 
 // @f4 0x1400f4420
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -102,8 +107,8 @@ extern IOManager* pIOManager_2;
 
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -153,12 +158,12 @@ template <class Event>
 class BSTEventSource;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -190,393 +195,6 @@ void RegisterForEvent(BSTEventSink<LoadingStatusChanged::Event>* sink)
 }
 }   // namespace ns_LoadingStatusChanged_RegisterForEvent
 
-// @f4 0x1400f4cc0
-namespace ns_TES_dtor {
-// TES::~TES: shuts down the world state (cells, sky, water, loaded areas) and frees the members.
-
-extern __declspec(thread) uint32_t etMemContextS_2;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSTArrayBase_dtor(void* base);
-void BSTArrayHeapAllocator_dtor(void* allocator);
-
-static inline void HeapFree(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-}
-
-namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
-struct PositionPlayerEvent;
-
-template <class Event> class BSTEventSource;
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source) = 0;
-};
-
-// Reference count at +0x30, deleting destructor in slot 0.
-struct SharedObject_TES_dtor {
-    virtual void DeleteSelf(uint32_t flags);
-    void* unk08[5];
-    uint32_t refCount;
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&refCount) == 0)
-            DeleteSelf(1);
-    }
-};
-
-struct SharedPtr_TES_dtor {
-    SharedObject_TES_dtor* ptr;
-    ~SharedPtr_TES_dtor()
-    {
-        SharedObject_TES_dtor* p = ptr;
-        if (p)
-            p->DecRef();
-    }
-    void Reset()
-    {
-        SharedObject_TES_dtor* p = ptr;
-        if (p) {
-            ptr = 0;
-            p->DecRef();
-        }
-    }
-};
-
-struct NiRefObject {
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    uint32_t DecRefCount()
-    {
-        uint32_t count = _InterlockedDecrement((long*)&refCount);
-        if (count == 0)
-            DeleteThis();
-        return count;
-    }
-    uint32_t refCount;
-};
-
-struct NiPtr_TES_dtor {
-    NiRefObject* ptr;
-    NiPtr_TES_dtor() : ptr(0) {}
-    NiPtr_TES_dtor& operator=(const NiPtr_TES_dtor& other)
-    {
-        if (ptr != other.ptr) {
-            NiRefObject* old = ptr;
-            ptr = other.ptr;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    ~NiPtr_TES_dtor()
-    {
-        NiRefObject* p = ptr;
-        if (p)
-            p->DecRefCount();
-    }
-    void Reset()
-    {
-        NiRefObject* p = ptr;
-        if (p) {
-            ptr = 0;
-            p->DecRefCount();
-        }
-    }
-};
-
-struct List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor {
-    ~List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor();
-    NiPtr_TES_dtor item;
-    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* next;
-};
-
-static inline void FreeNode(List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor*& node)
-{
-    if (node) {
-        node->~List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor();
-        HeapFree(node);
-    }
-}
-
-struct Array_TES_dtor : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-    ~Array_TES_dtor()
-    {
-        Clear();
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
-    }
-};
-
-struct Owned_TES_dtor {
-    virtual void DeleteSelf(uint32_t flags);
-    virtual void Detach();
-};
-
-struct Renderer_pPlayer_2 {
-    struct VTable {
-        void* unk[0x88];
-        void (*SetState)(Renderer_pPlayer_2* self, int a, bool b);
-    }* vtbl;
-};
-
-struct Main_BSTSingletonSDMBase_pinstanceS_17 {
-    uint8_t unk0000[0x100d];
-    bool resetPending;
-};
-
-class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
-public:
-    virtual ~TES();
-    virtual int ProcessEvent(const BSResource::Archive2::StreamOpenedEvent& event, BSTEventSource<BSResource::Archive2::StreamOpenedEvent>* source);
-    virtual int ProcessEvent(const PositionPlayerEvent& event, BSTEventSource<PositionPlayerEvent>* source);
-
-    void* pGridDistantA;                    // 010
-    Owned_TES_dtor* pGridCellA;        // 018
-    void* pObjRoot;                         // 020
-    void* pLODLandRoot;                     // 028
-    void* pObjLODWaterRoot;                 // 030
-    void* pObjLight;                        // 038
-    void* pObjFog;                          // 040
-    int32_t iCurrentGridX;                  // 048
-    int32_t iCurrentGridY;                  // 04C
-    int32_t iCurrentQueuedX;                // 050
-    int32_t iCurrentQueuedY;                // 054
-    void* pInteriorCell;                    // 058
-    void** pInteriorBuffer;                 // 060
-    void** pExteriorBuffer;                 // 068
-    uint32_t iTempInteriorBufferSize;       // 070
-    uint32_t iTempExteriorBufferSize;       // 074
-    int32_t iSaveGridX;                     // 078
-    int32_t iSaveGridY;                     // 07C
-    void* pfnTACCallbackFunc;               // 080
-    void* pTACCallbackData;                 // 088
-    void* pTACRegionFilter;                 // 090
-    void* pSky;                             // 098
-    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor listActiveImageSpaceModifiers;   // 0A0
-    uint32_t iTotalToLoad;                  // 0B0
-    uint32_t iLoaded;                       // 0B4
-    uint64_t CellCaptureStartTime;          // 0B8
-    bool bDisablePercentageUpdate;          // 0C0
-    bool bShowLANDborders;                  // 0C1
-    bool bFadeWhenLoading;                  // 0C2
-    bool bForceUpdateMultiBoundExterior;    // 0C3
-    bool bCollisionBoxes;                   // 0C4
-    bool bRunningCellTests;                 // 0C5
-    bool bRunningCellTests2;                // 0C6
-    bool bRunningGraphicsTests;             // 0C7
-    bool bRunningCellListGraphicsTests;     // 0C8
-    bool bRunningSubmergedObjectTest;       // 0C9
-    bool bAllowUnusedPurge;                 // 0CA
-    float fCell_delta_x;                    // 0CC
-    float fCell_delta_y;                    // 0D0
-    void* pWorldSpace;                      // 0D8
-    Array_TES_dtor DeadCount;          // 0E0
-    SharedPtr_TES_dtor spPreloadedAddonNodes;      // 0F8
-    NiPtr_TES_dtor BloodDecalPreload1;             // 100
-    SharedPtr_TES_dtor spPreloadedForms;           // 108
-    SharedPtr_TES_dtor spPreloadedDefaultModels;   // 110
-    void* pParticleCacheHead;               // 118
-    uint32_t iPlaceableWaterCount;          // 120
-    void* pNavMeshInfoMap;                  // 128
-    NiPtr_TES_dtor spLoadedAreaBound;  // 130
-};
-
-extern Main_BSTSingletonSDMBase_pinstanceS_17* BSTSingletonSDMBase_pinstanceS_17;
-extern void* BSRangeNode_pVisibilityChangedCB;
-extern Renderer_pPlayer_2* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_15;
-extern uint32_t iInteriorBufferSize_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_24;
-extern void* BSTSingletonSDMBase_pinstanceS_25;
-extern void* BSShaderManager_St[5];
-extern void* BSTSingletonSDMBase_pinstanceS_32;
-extern void* BSTSingletonSDMBase_pinstanceS_33;
-extern Owned_TES_dtor* pIOManager_2;
-extern void* BSTSingletonSDMBase_pinstanceS_14;
-extern Array_TES_dtor* BGSDefaultObject_pAllObjectsA;
-
-void ResetParticleUpdates();
-void ExteriorCellLoader_Release();
-void ProcessLists_UnloadAllActorPermanentMagic(void* a);
-void BGSWaterCollisionManager_SetAllEnabled(void* a);
-void TESWorldSpace_ClearPortalGraph(void* a);
-void GridCellArray_EnableQueuedCellAttachDetach(Owned_TES_dtor* a, bool b);
-void TESObjectLAND_ClearLandShaderBuffers();
-void TES_FreeExteriorBuffer(TES* tes, void* a, void* b);
-bool TES_IsInteriorBuffered(TES* tes, void* cell);
-void TESDataHandler_UnloadCell_TESObjectCELL(Main_BSTSingletonSDMBase_pinstanceS_17* m, void* cell);
-bool TESObjectCELL_IsRefListLocked(void* cell);
-void BSFaceGenManager_ClearModelCache(void* a);
-void BSTreeManager_RemoveAllTrees(void* a);
-void TES_CleanupTemporaryParticleCache(TES* tes);
-void ShadowSceneNode_RemoveAllLights(void* a);
-void ShadowSceneNode_ProcessQueuedLights(void* a, void* b);
-void TESWaterSystem_DisableWaterSystem(void* a, bool b, bool c);
-void DeferredDeleter_EnableDeferredDeleter(void* a);
-void DeferredDeleter_DeleteAll();
-void NiObjectGarbage_ClearAll(void* a);
-void TESDataHandler_ClearData(Main_BSTSingletonSDMBase_pinstanceS_17* m);
-void TESWaterSystem_dtor(void* a);
-void BGSAutoWater_dtor(void* a);
-void IOManager_Pause(void* a);
-void ModelLoader_dtor(void* a);
-void BGSSaveLoadGame_Destroy();
-void BGSSaveLoadManager_Destroy();
-void TESObjectCELL_KillSDM();
-void TESQuest_KillSDM();
-void TESDataHandler_dtor(Main_BSTSingletonSDMBase_pinstanceS_17* m);
-void TESNPC_ClearThreadLocalStorage();
-void BSResource_UnregisterArchiveStreamOpenedEventSink(BSTEventSink<BSResource::Archive2::StreamOpenedEvent>* sink);
-
-// Switches the thread's memory context and remembers the previous one.
-struct ContextSave_TES_dtor {
-    uint32_t old;
-    explicit ContextSave_TES_dtor(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
-};
-
-
-// src: PC_PDB_2019 0x1400f4cc0
-TES::~TES()
-{
-    uint32_t i;
-    {
-    ContextSave_TES_dtor outer(0x56);
-    ResetParticleUpdates();
-    BSRangeNode_pVisibilityChangedCB = 0;
-    BSTSingletonSDMBase_pinstanceS_17->resetPending = true;
-    {
-        ContextSave_TES_dtor saved(0xe);
-        ExteriorCellLoader_Release();
-        saved.Restore();
-    }
-    pPlayer_2->vtbl->SetState(pPlayer_2, 0, true);
-    pObjFog = 0;
-    pObjLight = 0;
-    pSky = 0;
-    ProcessLists_UnloadAllActorPermanentMagic(BSTSingletonSDMBase_pinstanceS_15);
-    BGSWaterCollisionManager_SetAllEnabled(0);
-    if (pWorldSpace)
-        TESWorldSpace_ClearPortalGraph(pWorldSpace);
-    if (BSTSingletonSDMBase_pinstanceS_17) {
-        Owned_TES_dtor* cells = pGridCellA;
-        GridCellArray_EnableQueuedCellAttachDetach(cells, false);
-        pGridCellA->Detach();
-        TESObjectLAND_ClearLandShaderBuffers();
-        GridCellArray_EnableQueuedCellAttachDetach(cells, true);
-    }
-    TES_FreeExteriorBuffer(this, 0, 0);
-    void* cell = pInteriorCell;
-    if (cell && !TES_IsInteriorBuffered(this, cell))
-        TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_17, cell);
-    for (i = 0; i < iInteriorBufferSize_uValue_str; ++i) {
-        if (pInteriorBuffer[i] && !TESObjectCELL_IsRefListLocked(pInteriorBuffer[i])) {
-            TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_17, pInteriorBuffer[i]);
-            pInteriorBuffer[i] = 0;
-        }
-    }
-    pInteriorCell = 0;
-    bFadeWhenLoading = true;
-    {
-        ContextSave_TES_dtor saved(0x57);
-        DeadCount.Clear();
-        saved.Restore();
-    }
-    BSFaceGenManager_ClearModelCache(BSTSingletonSDMBase_pinstanceS_24);
-    BSTreeManager_RemoveAllTrees(BSTSingletonSDMBase_pinstanceS_25);
-    TES_CleanupTemporaryParticleCache(this);
-    spPreloadedDefaultModels.Reset();
-    BloodDecalPreload1.Reset();
-    spPreloadedAddonNodes.Reset();
-    spPreloadedForms.Reset();
-    BSTSingletonSDMBase_pinstanceS_17->resetPending = true;
-    void** entry = BSShaderManager_St;
-    for (size_t n = 5; n; --n) {
-        if (*entry) {
-            ShadowSceneNode_RemoveAllLights(*entry);
-            ShadowSceneNode_ProcessQueuedLights(*entry, 0);
-        }
-        ++entry;
-    }
-    TESWaterSystem_DisableWaterSystem(BSTSingletonSDMBase_pinstanceS_32, true, true);
-    DeferredDeleter_EnableDeferredDeleter(0);
-    DeferredDeleter_DeleteAll();
-    NiObjectGarbage_ClearAll(0);
-    TESDataHandler_ClearData(BSTSingletonSDMBase_pinstanceS_17);
-    {
-        ContextSave_TES_dtor saved(0x22);
-        if (BSTSingletonSDMBase_pinstanceS_32) {
-            TESWaterSystem_dtor(BSTSingletonSDMBase_pinstanceS_32);
-            BSTSingletonSDMBase_pinstanceS_32 = 0;
-        }
-        if (BSTSingletonSDMBase_pinstanceS_33) {
-            BGSAutoWater_dtor(BSTSingletonSDMBase_pinstanceS_33);
-            BSTSingletonSDMBase_pinstanceS_33 = 0;
-        }
-        saved.Restore();
-    }
-    IOManager_Pause(pIOManager_2);
-    {
-        ContextSave_TES_dtor saved(0xe);
-        if (BSTSingletonSDMBase_pinstanceS_14) {
-            ModelLoader_dtor(BSTSingletonSDMBase_pinstanceS_14);
-            BSTSingletonSDMBase_pinstanceS_14 = 0;
-        }
-        if (pIOManager_2)
-            pIOManager_2->DeleteSelf(1);
-        pIOManager_2 = 0;
-        saved.Restore();
-    }
-    if (pGridCellA)
-        pGridCellA->DeleteSelf(1);
-    BGSSaveLoadGame_Destroy();
-    BGSSaveLoadManager_Destroy();
-    spLoadedAreaBound.Reset();
-    Array_TES_dtor* worldArray = BGSDefaultObject_pAllObjectsA;
-    if (worldArray) {
-        worldArray->~Array_TES_dtor();
-        HeapFree(worldArray);
-        BGSDefaultObject_pAllObjectsA = 0;
-    }
-    TESObjectCELL_KillSDM();
-    TESQuest_KillSDM();
-    if (BSTSingletonSDMBase_pinstanceS_17) {
-        TESDataHandler_dtor(BSTSingletonSDMBase_pinstanceS_17);
-        BSTSingletonSDMBase_pinstanceS_17 = 0;
-    }
-    HeapFree(pInteriorBuffer);
-    HeapFree(pExteriorBuffer);
-    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* head = &listActiveImageSpaceModifiers;
-    while (head->next) {
-        List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* next = head->next->next;
-        head->next->next = 0;
-        List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* node = head->next;
-        FreeNode(node);
-        head->next = next;
-    }
-    head->item.Reset();
-    TESNPC_ClearThreadLocalStorage();
-    BSResource_UnregisterArchiveStreamOpenedEventSink(this);
-    outer.Restore();
-    }
-}
-}   // namespace ns_TES_dtor
-
 // @f4 0x1400f5370
 namespace ns_TES_InitializeWater {
 class TES;
@@ -585,18 +203,18 @@ public:
     void InitializeWater();
 };
 
-extern int64_t BSTSingletonSDMBase_pinstanceS_32;
-extern int64_t BSTSingletonSDMBase_pinstanceS_33;
+extern int64_t BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+extern int64_t BSTSingletonSDMBase_pinstanceS_BGSAutoWater;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_TESWaterSystem_QBuffer_cBuffer;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_BGSAutoWater_QBuffer_cBuffer;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 int64_t BGSAutoWater_ctor(uint8_t *);
 int64_t TESWaterSystem_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x1400f5370
@@ -605,13 +223,13 @@ void TES::InitializeWater()
     uint8_t *self = (uint8_t *)this;
     bool v3;
 
-    v3 = BSTSingletonSDMBase_pinstanceS_32 == 0;
+    v3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem == 0;
     MemoryContextScope ctx0(0x22);
     if (v3) {
-        BSTSingletonSDMBase_pinstanceS_32 = TESWaterSystem_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_TESWaterSystem_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem = TESWaterSystem_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_TESWaterSystem_QBuffer_cBuffer);
     }
-    if (BSTSingletonSDMBase_pinstanceS_33 == 0) {
-        BSTSingletonSDMBase_pinstanceS_33 = BGSAutoWater_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BGSAutoWater_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_BGSAutoWater == 0) {
+        BSTSingletonSDMBase_pinstanceS_BGSAutoWater = BGSAutoWater_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BGSAutoWater_QBuffer_cBuffer);
     }
     return;
 }
@@ -713,8 +331,8 @@ public:
     }
 };
 
-extern TransitionCellArray TransitionCellA_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TransitionCellArray TransitionCellA;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class TES
 {
@@ -725,12 +343,12 @@ public:
 // src: PC_PDB_2019 0x1400f6fc0
 void TES::ClearTransitionCells()
 {
-    for (TESObjectCELL* pCell : TransitionCellA_2)
+    for (TESObjectCELL* pCell : TransitionCellA)
     {
         pCell->spExtraList->RemoveExtra(0x7f);
-        BSTSingletonSDMBase_pinstanceS_17->UnloadCell(pCell);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pCell);
     }
-    TransitionCellA_2.Clear();
+    TransitionCellA.Clear();
 }
 }   // namespace ns_TES_ClearTransitionCells
 
@@ -1024,13 +642,13 @@ inline int FloorToInt(float afValue)
 
 extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern ShadowSceneNode* BSShaderManager_St;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSSaveLoadGame* pSaveLoadGame;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern IOManager* pIOManager_2;
 extern TES* tes_2;
-extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_41;
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 extern SettingT<INISettingCollection> bPreemptivelyUnloadCells;
 extern SettingT<INISettingCollection> iInteriorBufferSize;
@@ -1045,7 +663,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         UpdateCurrentGridCell(*apPos, false, 0);
         return;
     }
-    bool bLoading = pSaveLoadGame_2->GetLoading();
+    bool bLoading = pSaveLoadGame->GetLoading();
     if (bPreemptivelyUnloadCells.uValue.b) {
         uint32_t ufreed;
         if (poldcell) {
@@ -1080,7 +698,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         if (iSaveGridX == 0x7fffffff && !bwasInterior) {
             iSaveGridX = iCurrentGridX;
             iSaveGridY = iCurrentGridY;
-            if (BSTSingletonSDMBase_pinstanceS_17) {
+            if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
                 for (uint32_t x = 0; x < uGridsToLoad.uValue.u; ++x) {
                     for (uint32_t y = 0; y < uGridsToLoad.uValue.u; ++y) {
                         TESObjectCELL* pgridcell = pGridCellA->Get(x, y)->pCell;
@@ -1113,15 +731,15 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         apNewInterior->AttachToWorld(pObjRoot);
         if (spLoadedAreaBound)
             spLoadedAreaBound->Clear();
-        BSTSingletonSDMBase_pinstanceS_15->ProcessInitPackageLocationsQueue();
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
         apNewInterior->AttachModels(true);
         SetAtmosphere(apNewInterior);
         if (!bLoading) {
             if (apNewInterior->GetQueuedRefCount())
                 pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
-            BSTSingletonSDMBase_pinstanceS_15->ProcessInitPackageLocationsQueue();
-            BSTSingletonSDMBase_pinstanceS_15->ProcessInitAnimPositionQueue();
-            BSTSingletonSDMBase_pinstanceS_15->ProcessSyncPositionQueue();
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
             if (apNewInterior->GetQueuedRefCount())
                 pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
         }
@@ -1129,7 +747,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         tes_2->ActivateAllSubmergedReferencesIslands();
         if (bAllowUnusedPurge)
             BSTextureDB::PurgeUnusedTextures(false);
-        BSTSingletonSDMBase_pinstanceS_17->CloseAllTES(false);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(false);
         NiNode* p3d = apNewInterior->Load3D();
         if (!p3d->usChildCount) {
             NiUpdateData UpdateData;
@@ -1140,11 +758,11 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
     }
     if (bRunningCellTests || bRunningCellTests2)
         HideLoadingMenu(0, false, -1.0f, false);
-    BSTSingletonSDMBase_pinstanceS_31->Update(true);
+    BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Update(true);
     if (bAllowUnusedPurge)
         BSTextureDB::PurgeUnusedTextures(false);
-    if (!pSaveLoadGame_2->GetLoading())
-        BSTSingletonSDMBase_pinstanceS_41->ForceUpdateAllObstacles();
+    if (!pSaveLoadGame->GetLoading())
+        BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->ForceUpdateAllObstacles();
 }
 }   // namespace ns_TES_LoadInterior
 
@@ -1437,14 +1055,14 @@ public:
 extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern ShadowSceneNode* BSShaderManager_St;
 extern PlayerCharacter* pPlayer_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern BGSSaveLoadGame* pSaveLoadGame;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern IOManager* pIOManager_2;
 extern TES* tes_2;
-extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_32;
-extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_41;
+extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 extern SettingT<INISettingCollection> bPreemptivelyUnloadCells;
 extern SettingT<INISettingCollection> iLargeIntRefCount;
@@ -1470,16 +1088,16 @@ void TES::LeaveInterior(const NiPoint3* apPos)
             pPlayer_2->TogglePipboyLight();
         pcell->Detach(true, false);
         if (!IsInteriorBuffered(pcell))
-            BSTSingletonSDMBase_pinstanceS_17->UnloadCell(pcell);
+            BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pcell);
         else
             pcell->ChangeProcessLevel(true, false);
         pInteriorCell = 0;
-        if (!pSaveLoadGame_2->GetLoading()) {
+        if (!pSaveLoadGame->GetLoading()) {
             if (iSaveGridX != 0x7fffffff) {
                 if (pGridCellA->HasAllCellsLoaded()) {
                     iCurrentGridX = iSaveGridX;
                     iCurrentGridY = iSaveGridY;
-                    if (BSTSingletonSDMBase_pinstanceS_17) {
+                    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
                         for (uint32_t x = 0; x < uGridsToLoad.uValue.u; ++x) {
                             for (uint32_t y = 0; y < uGridsToLoad.uValue.u; ++y) {
                                 TESObjectCELL* pgridcell = pGridCellA->Get(x, y)->pCell;
@@ -1514,7 +1132,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
         BSShaderManager_St->RemoveAllLights();
     }
 
-    bool bLoading = pSaveLoadGame_2->GetLoading();
+    bool bLoading = pSaveLoadGame->GetLoading();
     if (bPreemptivelyUnloadCells.uValue.b && pcell && pcell->iRefCount > iLargeIntRefCount.uValue.i) {
         TESWorldSpace* pworld = pWorldSpace;
         PurgeBufferedCells();
@@ -1528,7 +1146,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     pPlayer_2->ReAddLights();
     BGSTerrainManager::Show();
     TESObjectCELL* pcurrentcell = GetGridCellCell(iCurrentGridX, iCurrentGridY);
-    if (BSTSingletonSDMBase_pinstanceS_14->IsFileQueuedForCell(pcurrentcell, true))
+    if (BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcurrentcell, true))
         ShowLoadingMenu(pcurrentcell->GetLocation(), false, false);
     if (pWorldSpace) {
         TESObjectCELL* pskycell = pWorldSpace->GetSkyCell();
@@ -1539,9 +1157,9 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     }
     if (!bLoading) {
         pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
-        BSTSingletonSDMBase_pinstanceS_15->ProcessInitPackageLocationsQueue();
-        BSTSingletonSDMBase_pinstanceS_15->ProcessInitAnimPositionQueue();
-        BSTSingletonSDMBase_pinstanceS_15->ProcessSyncPositionQueue();
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
+        BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
         pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
     }
     UpdateEdgeCellVisibility();
@@ -1568,7 +1186,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
         HideLoadingMenu(0, false, -1.0f, false);
     if (bAllowUnusedPurge)
         BSTextureDB::PurgeUnusedTextures(false);
-    BSTSingletonSDMBase_pinstanceS_32->bUpdateWater = true;
+    BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bUpdateWater = true;
     NiPoint2 kcenter((iCurrentGridX + 0.5f) * 4096.0f, (iCurrentGridY + 0.5f) * 4096.0f);
     TES_bLODFadeInProgress = false;
     BSShaderManager_St_bLODFadeInProgress = false;
@@ -1576,8 +1194,8 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     BSShaderManager_St_kOldGridArrayCenter_x = kcenter;
     BSShaderManager_St_kfGriddArrayLerpStart = BSShaderManager_St_fTimerValues_5;
     BSShaderManager_bInLODWorld = pWorldSpace && pWorldSpace->GetTerrainManager(false)->pLODData;
-    if (!pSaveLoadGame_2->GetLoading())
-        BSTSingletonSDMBase_pinstanceS_41->ForceUpdateAllObstacles();
+    if (!pSaveLoadGame->GetLoading())
+        BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->ForceUpdateAllObstacles();
 }
 }   // namespace ns_TES_LeaveInterior
 
@@ -1592,7 +1210,7 @@ struct TES {
     DeadArr DeadCount;
     void ClearDeadCountList();
 };
-struct Ctx { uint32_t prev; Ctx(uint32_t c) { prev = etMemContextS_2; etMemContextS_2 = c; } ~Ctx() { etMemContextS_2 = prev; } };
+struct Ctx { uint32_t prev; Ctx(uint32_t c) { prev = etMemContextS; etMemContextS = c; } ~Ctx() { etMemContextS = prev; } };
 // src: PC_PDB_2019 0x1400f9570
 void TES::ClearDeadCountList()
 {
@@ -1713,8 +1331,8 @@ namespace ns_TES_AddDeadCount {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1774,8 +1392,8 @@ namespace ns_TES_HideLoadingMenu {
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker
 {
-    explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextTracker() { etMemContextS_2 = uiSavedContext; }
+    explicit MemoryContextTracker(uint32_t auiContext) : uiSavedContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextTracker() { etMemContextS = uiSavedContext; }
 
     uint32_t uiSavedContext;
 };
@@ -1842,20 +1460,20 @@ public:
     void Clear();
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern MenuControls* BSTSingletonSDMBase_pinstanceS_37;
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern MenuControls* BSTSingletonSDMBase_pinstanceS_MenuControls;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 inline UIMessageQueue* UIMessageQueue::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_35;
+    return BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 }
 
 inline UI* UI::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_26;
+    return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 }
 
 class IFadeDoneCallback;
@@ -1996,10 +1614,10 @@ extern SettingT<INISettingCollection> sStartingCellY;
 extern SettingT<INISettingCollection> sStartingConsoleCommand;
 extern SettingT<INISettingCollection> fFadeToBlackFadeSeconds;
 extern SettingT<INISettingCollection> fMinSecondsForLoadFadeIn;
-extern Setting bPauseOnAltTab_2;
+extern Setting bPauseOnAltTab;
 
 // TES::bFirstLoad.
-extern bool bFirstLoad_TES;
+extern bool bFirstLoad;
 extern bool BGSTerrainManager_bLoadScreen;
 extern bool MainMenu_bNewGameSelected;
 extern bool MainMenu_bLoadFromMainMenu;
@@ -2040,7 +1658,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
                         MainMenu_bLoadFromMainMenu = false;
                         nsPipboyMenu::ResetPipboyState(false);
                     }
-                    else if (bFirstLoad_TES &&
+                    else if (bFirstLoad &&
                              ((sStartingCell.uValue.str && *sStartingCell.uValue.str) ||
                               (sStartingWorld.uValue.str && *sStartingWorld.uValue.str && sStartingCellX.uValue.str && *sStartingCellX.uValue.str &&
                                sStartingCellY.uValue.str && *sStartingCellY.uValue.str) ||
@@ -2063,11 +1681,11 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
                     MainMenu_bNewGameSelected = false;
                     nsPipboyMenu::ResetPipboyState(bFullReset);
                 }
-                bFirstLoad_TES = false;
+                bFirstLoad = false;
             }
             else
             {
-                BSTSingletonSDMBase_pinstanceS_40->Clear();
+                BSTSingletonSDMBase_pinstanceS_PipboyDataManager->Clear();
             }
             UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QMainMenu(), UI_MESSAGE_FORCE_HIDE);
         }
@@ -2082,20 +1700,199 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
     BSSystemUtility& rSystemUtility = BSSystemUtility::QInstance();
     bool bLostFocus = rSystemUtility.bLostFocus;
     bool bNoUser = rSystemUtility.UserEngaged && !rSystemUtility.GetUserSignedIn();
-    if ((bPauseOnAltTab_2.uValue.b && bLostFocus) || (bNoUser && !bLostFocus))
+    if ((bPauseOnAltTab.uValue.b && bLostFocus) || (bNoUser && !bLostFocus))
     {
         if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QPauseMenu()))
-            BSTSingletonSDMBase_pinstanceS_37->ForcePauseGame();
+            BSTSingletonSDMBase_pinstanceS_MenuControls->ForcePauseGame();
         if (bNoUser && !bLostFocus)
             BSSaveDataSystemUtility::QInstance().ValidateUser();
     }
-    BSTSingletonSDMBase_pinstanceS_39->ShowMessages();
+    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->ShowMessages();
     TES_bLoadingMenuOpen = false;
     BSGraphics_gState_ImmediateTextureLoads = false;
     LoadingStatusChanged::Event kEvent = {false};
     LoadingStatusChanged::QEventSource().Notify(kEvent);
 }
 }   // namespace ns_TES_HideLoadingMenu
+
+// @f4 0x1400fc380
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_TES_SaveGame {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    ~BSTArray() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+
+    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
+};
+
+extern SettingT<INIPrefSettingCollection> uGridsToLoad;
+
+class TESForm {
+public:
+    char unknown00[0x14];
+    uint32_t formID;
+};
+
+class TESObjectCELL : public TESForm {
+public:
+    char unknown18[0x2c];
+    uint8_t cellState;
+};
+
+class TESWorldSpace {
+public:
+    TESObjectCELL* GetSkyCell();
+};
+
+struct GridCell {
+    TESObjectCELL* cell;
+};
+
+class GridCellArray {
+public:
+    GridCell* Get(uint32_t x, uint32_t y) const;
+
+    char unknown00[0x10];
+    uint32_t dimension;
+};
+
+class TESDataHandler {
+public:
+    bool IsFormIDCreated(uint32_t formID);
+};
+
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+
+class BGSSaveGameBuffer {
+public:
+    void SaveVariableSizedValue(uint32_t value);
+    void SaveFormID(const TESForm* form, uint32_t flags);
+    void SaveFormID(uint32_t formID, uint32_t flags);
+
+    void SaveDataEndian(const void* data, uint32_t size, uint32_t count, uint32_t flags);
+
+    template <class T>
+    void SaveData(const T* data, uint32_t count, uint32_t flags) {
+        if (count == 1) {
+            T value = *data;
+            uint32_t newPosition = position + sizeof(T);
+            if (newPosition > capacity) {
+                ExpandBuffer(newPosition);
+            }
+            *reinterpret_cast<T*>(buffer + position) = value;
+            position = newPosition;
+        } else {
+            SaveDataEndian(data, sizeof(T), count, flags);
+        }
+    }
+
+protected:
+    void ExpandBuffer(uint32_t size);
+
+    uint64_t unknown00;
+    char* buffer;
+    uint32_t capacity;
+    uint32_t position;
+};
+
+struct TESInteriorState {
+    char unknown00[0x58];
+    TESObjectCELL* interiorCell;
+};
+
+extern TESInteriorState* tes_2;
+
+class TESObjectREFR;
+
+namespace {
+// Collects the references of the loaded cells for the save.
+struct GatherQueuedRefFunctor {
+    BSTArray<TESObjectREFR*> refs;  // src: reasoned
+};
+}
+
+namespace BSContainer {
+enum ForEachResult {
+    Stop = 0,      // src: reasoned
+    Continue = 1,  // src: reasoned
+};
+}
+
+struct BSTTupleActorCount {
+    TESForm* first;
+    uint16_t second;
+};
+
+class TES {
+public:
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+
+    char unknown00[0x18];
+    GridCellArray* pGridCellA;
+    char unknown20[0xb8];
+    TESWorldSpace* pWorldSpace;
+    BSTArray<BSTTupleActorCount> DeadCount;
+};
+
+BSContainer::ForEachResult TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(TESObjectCELL* cell, const GatherQueuedRefFunctor& functor);
+
+// src: PC_PDB_2019 0x1400fc380
+void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    const BSTArray<BSTTupleActorCount>* deadCount = &DeadCount;
+    uint32_t deadCountSize = deadCount ? DeadCount.size : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(deadCountSize);
+    for (uint32_t i = 0; i < deadCountSize; ++i) {
+        const BSTTupleActorCount& entry = (*deadCount)[i];
+        apSaveGameBuffer->SaveFormID(entry.first, 0);
+        apSaveGameBuffer->SaveData(&entry.second, 1, 0);
+    }
+    uint32_t igridSize = uGridsToLoad.uValue.u;
+    apSaveGameBuffer->SaveData(&igridSize, 1, 0);
+    for (uint32_t x = 0; x < igridSize; ++x) {
+        for (uint32_t y = 0; y < igridSize; ++y) {
+            GridCellArray* grid = pGridCellA;
+            TESObjectCELL* cell = grid->Get(x, y)->cell;
+            apSaveGameBuffer->SaveFormID((cell && BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(cell->formID)) ? cell->formID : 0, 0);
+        }
+    }
+    GatherQueuedRefFunctor functor;
+    if (tes_2->interiorCell) {
+        TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(tes_2->interiorCell, functor);
+    } else {
+        GridCellArray* grid = pGridCellA;
+        BSContainer::ForEachResult result = BSContainer::Continue;
+        for (uint32_t x = 0; x < grid->dimension && result == BSContainer::Continue; ++x) {
+            for (uint32_t y = 0; y < grid->dimension && result == BSContainer::Continue; ++y) {
+                TESObjectCELL* cell = grid->Get(x, y)->cell;
+                if (cell && cell->cellState == 8) {
+                    result = TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(cell, functor);
+                }
+            }
+        }
+        if (result == BSContainer::Continue && pWorldSpace) {
+            TESObjectCELL* skyCell = pWorldSpace->GetSkyCell();
+            if (skyCell && skyCell->cellState == 8) {
+                TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(skyCell, functor);
+            }
+        }
+    }
+    uint32_t refCount = functor.refs.size;
+    apSaveGameBuffer->SaveVariableSizedValue(refCount);
+    for (uint32_t i = 0; i < refCount; ++i) {
+        apSaveGameBuffer->SaveFormID(reinterpret_cast<TESForm*>(functor.refs[i]), 0);
+    }
+}
+}   // namespace ns_TES_SaveGame
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400fccb0
 namespace ns_TES_Revert {
@@ -2112,7 +1909,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
@@ -2128,10 +1925,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -2212,13 +2009,13 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -2369,8 +2166,8 @@ public:
     uint32_t GetAddonNodeCount() const { return usAddonNodeCount; }
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-inline TESDataHandler* TESDataHandler::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_17; }
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+inline TESDataHandler* TESDataHandler::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_TESDataHandler; }
 
 class TES {
 public:
@@ -2389,9 +2186,9 @@ void TES::PreloadAddonNodes()
         spPreloadedAddonNodes = pMemory ? new (pMemory) QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true) : 0;
         uint32_t uiFlags = ModelLoader_uiTextureLoadLevel;
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(IO_TASK_PRIORITY_LOW, spPreloadedAddonNodes);
-        const uint32_t uiCount = BSTSingletonSDMBase_pinstanceS_17->usAddonNodeCount;
+        const uint32_t uiCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->usAddonNodeCount;
         for (uint32_t i = 0; i < uiCount; ++i) {
-            BGSAddonNode* pNode = BSTSingletonSDMBase_pinstanceS_17->GetAddonNode(i);
+            BGSAddonNode* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(i);
             if (pNode && (pNode->ucFlags & 2)) {
                 pNode->Model.QueueChildData(spPreloadedAddonNodes, uiFlags);
                 queued->AddRequest(&pNode->Model, BSModelDB::DBTraits::ArgsType());
@@ -2401,15 +2198,329 @@ void TES::PreloadAddonNodes()
 }
 }   // namespace ns_TES_PreloadAddonNodes
 
+// @f4 0x1400fd390
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_TES_PreloadDefaultModels {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+enum IO_TASK_PRIORITY {};
+enum MEM_CONTEXT {};
+
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's memory context
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
+    {
+        etMemContextS = eContext;
+    }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+class QueuedChildren;
+
+class IOTask
+{
+public:
+    virtual ~IOTask();
+
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
+    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
+
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
+    void DecRefCount()
+    {
+        long iCount = _InterlockedDecrement(&iRefCount);
+        if (iCount == 0)
+            delete this;
+    }
+
+    uint64_t iKey;
+    IOTask* pLeft;
+    IOTask* pRight;
+    IOTask** ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
+    unsigned int eState;
+    bool bPausable;
+};
+
+class QueuedFile : public IOTask
+{
+public:
+    QueuedFile(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable);
+    void QueueMe();
+
+    MEM_CONTEXT eContext;
+    NiPointer<QueuedFile> spParent;
+    QueuedChildren* pChildren;
+    volatile unsigned int uiState;
+};
+
+namespace BSResource
+{
+    enum ErrorCode {};
+
+    class IEntryDB
+    {
+    public:
+        class PostFlushNotify
+        {
+        public:
+            virtual ~PostFlushNotify();
+            unsigned int uiUnknown08;      // meaning unknown
+            PostFlushNotify* pUnknown10;   // meaning unknown
+        };
+    };
+
+    template <class Traits>
+    class EntryDB;
+}
+
+class BSQueuedResourceCollectionBase : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify
+{
+public:
+    BSQueuedResourceCollectionBase(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable);
+
+    unsigned int uiUnknown78;   // meaning unknown
+    unsigned int uiUnknown7C;   // meaning unknown
+    bool bUnknown80;            // meaning unknown
+};
+
+template <class DB, int N>
+class BSQueuedResourceCollection : public BSQueuedResourceCollectionBase
+{
+public:
+
+        struct SmallAlloc : public BSTSmallArrayHeapAllocator<48>
+    {
+        SmallAlloc() { *reinterpret_cast<unsigned int*>(ExtendedBuffer) = 0x80000000; }
+    };
+    struct SmallArray : public SmallAlloc, public BSTArrayBase {};
+    BSQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable)
+        : BSQueuedResourceCollectionBase(aePriority, apParent, abPausable)
+    {
+    }
+    virtual ~BSQueuedResourceCollection();
+    SmallArray kArray;
+};
+
+namespace BSModelDB
+{
+    struct DBTraits
+    {
+        struct ArgsType
+        {
+            ArgsType() : lodMult(0), loadGroup(0)
+            {
+                useLOD = true;
+                loadCollision = false;
+                loadAnimation = true;
+                allowInstancing = true;
+                useMaterialSwaps = false;
+                keepModelHandle = true;
+            }
+
+            unsigned int lodMult;
+            unsigned int loadGroup;
+            unsigned char useLOD : 1;
+            unsigned char loadCollision : 1;
+            unsigned char loadAnimation : 1;
+            unsigned char allowInstancing : 1;
+            unsigned char useMaterialSwaps : 1;
+            unsigned char keepModelHandle : 1;
+        };
+    };
+
+    class QueuedHandles : public BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>
+    {
+    public:
+        QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable)
+            : BSQueuedResourceCollection<BSResource::EntryDB<DBTraits>, 2>(aePriority, apParent, abPausable)
+        {
+        }
+        BSResource::ErrorCode AddRequest(const char* apName, const DBTraits::ArgsType& arArgs);
+    };
+}
+
+namespace TESModelDB
+{
+    class TESQueuedHandles : public BSModelDB::QueuedHandles
+    {
+    public:
+        TESQueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile* apParent, bool abPausable)
+            : BSModelDB::QueuedHandles(aePriority, apParent, abPausable), iUnknownC8(~0u)
+        {
+        }
+        virtual ~TESQueuedHandles();
+
+        unsigned int iUnknownC8;   // meaning unknown
+    };
+}
+
+template <class T>
+class BSAutoQueuedResourceCollection
+{
+public:
+    BSAutoQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
+        : ePriority(aePriority), pParent(apParent), bPausable(true)
+    {
+    }
+    T* operator->()
+    {
+        if (!spHandles)
+            spHandles = new T(ePriority, pParent, bPausable);
+        return spHandles;
+    }
+    ~BSAutoQueuedResourceCollection()
+    {
+        if (spHandles)
+            spHandles->QueueMe();
+    }
+    IO_TASK_PRIORITY ePriority;
+    NiPointer<T> spHandles;
+    QueuedFile* pParent;
+    bool bPausable;
+};
+
+class NiTexture : public NiRefObject
+{
+public:
+    virtual ~NiTexture();
+};
+
+namespace BSTextureDB
+{
+    BSResource::ErrorCode Demand(const char* apName, NiPointer<NiTexture>& arspTexture, bool abUnknown1, bool abUnknown2,
+                                 unsigned int auiUnknown, bool abUnknown3, bool abUnknown4, bool abUnknown5);
+}
+
+int FormatTextBuffer(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
+
+extern const char* sBloodParticleDefault_uValue_str;   // a default model path
+extern const char* sSplashParticles_uValue_str;   // a default model path
+extern const char* sBloodTextureDefault_uValue_str;   // the blood decal texture path
+extern const char* pnamesA_TES[2];   // pnamesA: the default model paths, filled on first use
+extern unsigned int S33_TES;     // pnamesA's first-use guard
+
+class GridDistantArray;
+class GridCellArray;
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
+class TESObjectCELL;
+class TESRegion;
+class Sky;
+class TESWorldSpace;
+
+class TES
+{
+public:
+    void PreloadDefaultModels();
+
+    void* pSinkVtables[2];   // the two event sink bases
+    GridDistantArray* pGridDistantA;
+    GridCellArray* pGridCellA;
+    NiNode* pObjRoot;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
+    int iCurrentGridX;
+    int iCurrentGridY;
+    int iCurrentQueuedX;
+    int iCurrentQueuedY;
+    TESObjectCELL* pInteriorCell;
+    TESObjectCELL** pInteriorBuffer;
+    TESObjectCELL** pExteriorBuffer;
+    unsigned int iTempInteriorBufferSize;
+    unsigned int iTempExteriorBufferSize;
+    int iSaveGridX;
+    int iSaveGridY;
+    void* pfnTACCallbackFunc;
+    void* pTACCallbackData;
+    TESRegion* pTACRegionFilter;
+    Sky* pSky;
+    void* listActiveImageSpaceModifiers[2];   // BSSimpleList<NiPointer<ImageSpaceModifierInstance> >
+    unsigned int iTotalToLoad;
+    unsigned int iLoaded;
+    unsigned __int64 CellCaptureStartTime;
+    bool bDisablePercentageUpdate;
+    bool bShowLANDborders;
+    bool bFadeWhenLoading;
+    bool bForceUpdateMultiBoundExterior;
+    bool bCollisionBoxes;
+    bool bRunningCellTests;
+    bool bRunningCellTests2;
+    bool bRunningGraphicsTests;
+    bool bRunningCellListGraphicsTests;
+    bool bRunningSubmergedObjectTest;
+    bool bAllowUnusedPurge;
+    float fCell_delta_x;
+    float fCell_delta_y;
+    TESWorldSpace* pWorldSpace;
+    void* DeadCount[3];   // BSTArray<BSTTuple<TESActorBase*, unsigned short>, BSTArrayHeapAllocator>
+    NiPointer<QueuedFile> spPreloadedAddonNodes;
+    NiPointer<NiTexture> BloodDecalPreload1;
+    NiPointer<QueuedFile> spPreloadedForms;
+    NiPointer<QueuedFile> spPreloadedDefaultModels;
+};
+
+// src: PC_PDB_2019 0x1400fd390
+static_assert(sizeof(QueuedFile)==0x60 && sizeof(TESModelDB::TESQueuedHandles)==0xd0,"allocation sizes");
+static_assert(offsetof(TES, spPreloadedDefaultModels) == 0x110, "spPreloadedDefaultModels");
+static_assert(offsetof(TES, BloodDecalPreload1) == 0x100, "BloodDecalPreload1");
+static_assert(offsetof(IOTask, iRefCount) == 0x30, "iRefCount");
+
+static_assert(offsetof(TESModelDB::TESQueuedHandles, iUnknownC8) == 0xc8, "iUnknownC8");
+void TES::PreloadDefaultModels()
+{
+    if (!spPreloadedDefaultModels)
+    {
+        AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(92), false, 0, 0);
+        if (!(S33_TES & 1))
+        {
+            S33_TES |= 1;
+            pnamesA_TES[0] = sBloodParticleDefault_uValue_str;
+            pnamesA_TES[1] = sSplashParticles_uValue_str;
+        }
+        spPreloadedDefaultModels = new QueuedFile(static_cast<IO_TASK_PRIORITY>(5), 0, true);
+        BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(static_cast<IO_TASK_PRIORITY>(5),
+                                                                            spPreloadedDefaultModels);
+        for (unsigned int i = 0; i < 2; ++i)
+        {
+            BSModelDB::DBTraits::ArgsType args;
+            queued->AddRequest(pnamesA_TES[i], args);
+        }
+
+        if (*sBloodTextureDefault_uValue_str)
+        {
+            char texname[260];
+            FormatTextBuffer(texname, 260, "%s\\%s\\%s", "Data", "Textures", sBloodTextureDefault_uValue_str);
+            BloodDecalPreload1 = 0;
+            NiPointer<NiTexture> spTexture;
+            if (!BSTextureDB::Demand(texname, spTexture, true, false, 0, false, false, true))
+                BloodDecalPreload1 = static_cast<NiTexture*>(spTexture);
+        }
+    }
+}
+}   // namespace ns_TES_PreloadDefaultModels
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1400fd7b0
 namespace ns_TES_PreloadForms {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3, IO_TASK_PRIORITY_PRELOAD = 5 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;  // thread memory context
 
 struct ScopedMemoryContext {
-  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
   uint32_t saved;
 };
@@ -2492,7 +2603,7 @@ public:
   char sourcePad[0x100];
   BGSPreloadable preloadable;  // 0x100
 };
-extern PreloadSource *pDefaultUnarmedWeapon_2;
+extern PreloadSource *pDefaultUnarmedWeapon;
 
 class TES {
 public:
@@ -2506,7 +2617,7 @@ void TES::PreloadForms() {
   if (!spPreloadedForms.ptr) {
     ScopedMemoryContext context(0x5c);
     spPreloadedForms = new QueuedFile(IO_TASK_PRIORITY_PRELOAD, 0, true);
-    PreloadSource *pSource = pDefaultUnarmedWeapon_2;
+    PreloadSource *pSource = pDefaultUnarmedWeapon;
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(IO_TASK_PRIORITY_PRELOAD, spPreloadedForms.ptr);
     if (pSource)
       pSource->preloadable.QueueModelsImpl(queued, IO_TASK_PRIORITY_PRELOAD, spPreloadedForms.ptr, 0);
@@ -2516,18 +2627,18 @@ void TES::PreloadForms() {
 
 // @f4 0x1400fdf30
 namespace ns_TES_SetNavMeshInfoMap {
-extern __declspec(thread) unsigned etMemContextS_2;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS_2){etMemContextS_2=t;}~Tag(){etMemContextS_2=old;}};struct Renderer{virtual ~Renderer();};struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;Renderer* renderer;void TES_SetNavMeshInfoMap(Renderer*);};void Owner::TES_SetNavMeshInfoMap(Renderer* value){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=value;}else renderer=value;}
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Renderer{virtual ~Renderer();};struct Owner{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;Renderer* renderer;void TES_SetNavMeshInfoMap(Renderer*);};void Owner::TES_SetNavMeshInfoMap(Renderer* value){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=value;}else renderer=value;}
 }   // namespace ns_TES_SetNavMeshInfoMap
 
 // @f4 0x1400fdfd0
 namespace ns_TES_InitSDM {
 // The memory context of the current thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of a scope under a memory context.
 struct Unknown_ContextScope {
-    Unknown_ContextScope(uint32_t context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~Unknown_ContextScope() { etMemContextS_2 = previousContext; }
+    Unknown_ContextScope(uint32_t context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~Unknown_ContextScope() { etMemContextS = previousContext; }
 
     uint32_t previousContext;
 };
@@ -2573,7 +2684,7 @@ public:
 };
 
 // The idle manager singleton and its storage.
-extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_30;
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 extern TESIdleManager BSTSingletonSDMOpStaticBuffer_TESIdleManager_QBuffer_cBuffer;
 
 // Creates the singletons of the game world under its memory context.
@@ -2584,8 +2695,8 @@ void TES::InitSDM()
     BSFaceGenAnimationData::InitSDM();
     BSFaceGenModelExtraData::InitSDM();
     BSFaceGenBaseMorphExtraData::InitSDM();
-    if (!BSTSingletonSDMBase_pinstanceS_30) {
-        BSTSingletonSDMBase_pinstanceS_30 = new (&BSTSingletonSDMOpStaticBuffer_TESIdleManager_QBuffer_cBuffer) TESIdleManager;
+    if (!BSTSingletonSDMBase_pinstanceS_TESIdleManager) {
+        BSTSingletonSDMBase_pinstanceS_TESIdleManager = new (&BSTSingletonSDMOpStaticBuffer_TESIdleManager_QBuffer_cBuffer) TESIdleManager;
     }
     BGSAddonNodeSoundHandleExtra::InitSDM();
     BSSplatterExtraData::InitSDM();
@@ -2781,28 +2892,28 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern IOManager* pIOManager_2;
 extern PlayerCameraRoot* Main_spWorldRoot;
 // The grid size setting.
 extern Setting iExteriorBufferSize;
 // TES::bReloading.
-extern bool bReloading_TES;
+extern bool bReloading;
 // The preloaded exterior cells.
-extern BSTArray<TESObjectCELL*, BSTArrayHeapAllocator> PreloadedExtCellA_2;
+extern BSTArray<TESObjectCELL*, BSTArrayHeapAllocator> PreloadedExtCellA;
 
 // Marks the grid as reloading and holds back queued cell attaches for its lifetime.
 struct GridReloadGuard
 {
     explicit GridReloadGuard(GridCellArray* apGrid) : pGrid(apGrid)
     {
-        bReloading_TES = true;
+        bReloading = true;
         pGrid->EnableQueuedCellAttachDetach(false);
     }
     ~GridReloadGuard()
     {
-        bReloading_TES = false;
+        bReloading = false;
         pGrid->EnableQueuedCellAttachDetach(true);
     }
 
@@ -2812,7 +2923,7 @@ struct GridReloadGuard
 // src: PC_PDB_2019 0x1400ff970
 void TES::ReloadGridCells(bool abFullreload)
 {
-    if (BSTSingletonSDMBase_pinstanceS_17 && !pInteriorCell && !bReloading_TES)
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !pInteriorCell && !bReloading)
     {
         GridReloadGuard kGuard(pGridCellA);
         if (abFullreload && pWorldSpace)
@@ -2827,14 +2938,14 @@ void TES::ReloadGridCells(bool abFullreload)
             {
                 if (pExteriorBuffer[i] && !pExteriorBuffer[i]->IsRefListLocked())
                 {
-                    BSTSingletonSDMBase_pinstanceS_17->UnloadCell(pExteriorBuffer[i]);
-                    RemoveFirstEqualFast(PreloadedExtCellA_2, pExteriorBuffer[i]);
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pExteriorBuffer[i]);
+                    RemoveFirstEqualFast(PreloadedExtCellA, pExteriorBuffer[i]);
                     pExteriorBuffer[i] = 0;
                 }
             }
-            for (BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::iterator it = PreloadedExtCellA_2.begin(), itEnd = PreloadedExtCellA_2.end(); it != itEnd; ++it)
-                BSTSingletonSDMBase_pinstanceS_17->UnloadCell(*it);
-            PreloadedExtCellA_2.clear();
+            for (BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::iterator it = PreloadedExtCellA.begin(), itEnd = PreloadedExtCellA.end(); it != itEnd; ++it)
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(*it);
+            PreloadedExtCellA.clear();
             int iLoaded = 0;
             for (__int64 i = 0; i < iExteriorBufferSize.uValue.i; ++i)
             {
@@ -2852,9 +2963,9 @@ void TES::ReloadGridCells(bool abFullreload)
             InitModelsToLoad(MODEL_COUNT_FULL);
             GridArrayLoad();
             pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_CRITICAL);
-            BSTSingletonSDMBase_pinstanceS_15->ProcessInitPackageLocationsQueue();
-            BSTSingletonSDMBase_pinstanceS_15->ProcessInitAnimPositionQueue();
-            BSTSingletonSDMBase_pinstanceS_15->ProcessSyncPositionQueue();
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
             pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_CRITICAL);
         }
         else
@@ -2867,7 +2978,7 @@ void TES::ReloadGridCells(bool abFullreload)
         pLODLandRoot->NiAVObject_Update(UpdateData);
         if (bAllowUnusedPurge)
             BSTextureDB::PurgeUnusedTextures(false);
-        BSTSingletonSDMBase_pinstanceS_17->CloseAllTES(false);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(false);
     }
 }
 }   // namespace ns_TES_ReloadGridCells
@@ -2922,15 +3033,15 @@ protected:
 
 extern bool TES_bLoadingMenuOpen, bCommitTexturesOnMenuLoad_uValue_str, BSGraphics_gState_CommitTexturesOnCreation, bUseMenuLoadCellPreload_uValue_str;
 extern unsigned uGridsToLoad_uValue_str, iExteriorBufferSize_uValue_str;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TES* tes_2;
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern TESObjectCELL** PreloadedExtCellA_2;
+extern BGSSaveLoadGame* pSaveLoadGame;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern TESObjectCELL** PreloadedExtCellA;
 extern BSTArrayBase PreloadedExtCellA_iSize;
-extern __declspec(thread) unsigned etMemContextS_2, BGSSaveLoadGame_iThreadSpecificFlags;
+extern __declspec(thread) unsigned etMemContextS, BGSSaveLoadGame_iThreadSpecificFlags;
 extern void BGSCombinedCellGeometryDB_PreloadGrid(unsigned, int, int, TESWorldSpace*, int);
-extern void TES_LoadGridCell_int_int_int_int(TES*, int, int, int, int);
+extern void TES_LoadGridCell_int(TES*, int, int, int, int);
 extern TESObjectCELL* TESDataHandler_GetCellFromCellCoord(TESDataHandler*, int, int, TESWorldSpace*, bool);
 extern bool TES_IsInteriorBuffered(TES*, TESObjectCELL*);
 extern void TES_AddToInteriorBuffer(TES*, TESObjectCELL*);
@@ -2949,7 +3060,7 @@ static inline int FindCell(TESObjectCELL* cell)
     int index = -1;
     unsigned i = 0;
     for (; i < count && index == -1; ++i)
-        if (PreloadedExtCellA_2[i] == cell) index = i;
+        if (PreloadedExtCellA[i] == cell) index = i;
     return index;
 }
 
@@ -2966,8 +3077,8 @@ static inline bool IsExteriorBuffered(TESObjectCELL* cell)
 
 class ScopedMemoryContext {
 public:
-    ScopedMemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    ScopedMemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
@@ -2982,14 +3093,14 @@ void TES::GridArrayLoad()
     short startY = short(iCurrentGridY - (uGridsToLoad_uValue_str >> 1));
     bool combined = false;
     if (TES_bLoadingMenuOpen) combined = true;
-    pSaveLoadGame_2->flags |= 0x10;
+    pSaveLoadGame->flags |= 0x10;
     if (TES_bLoadingMenuOpen && bUseMenuLoadCellPreload_uValue_str)
         BGSCombinedCellGeometryDB_PreloadGrid(pWorldSpace->formID, startX, startY, pWorldSpace, 0);
     short gridSize = short(uGridsToLoad_uValue_str);
     for (short x = 0; x < gridSize; ++x) {
         for (short y = 0; y < gridSize; ++y) {
-            TES_LoadGridCell_int_int_int_int(this, x, y, startX + x, startY + y);
-            TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_17, startX + x, startY + y, pWorldSpace, false);
+            TES_LoadGridCell_int(this, x, y, startX + x, startY + y);
+            TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, startX + x, startY + y, pWorldSpace, false);
             if (cell) {
                 bool interior = (cell->cellFlags & 1) != 0;
                 if (interior ? TES_IsInteriorBuffered(tes_2, cell) : IsExteriorBuffered(cell)) {
@@ -2999,24 +3110,24 @@ void TES::GridArrayLoad()
             }
         }
     }
-    pSaveLoadGame_2->flags &= ~0x10u;
-    if (!pSaveLoadGame_2->HasFlag(1)) {
+    pSaveLoadGame->flags &= ~0x10u;
+    if (!pSaveLoadGame->HasFlag(1)) {
         bool allowChanges = !(BGSSaveLoadGame_iThreadSpecificFlags & 1);
         BGSSaveLoadGame_iThreadSpecificFlags |= 1;
         bool initializing = ((BGSSaveLoadGame_iThreadSpecificFlags >> 3) & 1) != 0;
         BGSSaveLoadGame_iThreadSpecificFlags |= 8;
-        BGSSaveLoadGame_InitForms(pSaveLoadGame_2, false);
+        BGSSaveLoadGame_InitForms(pSaveLoadGame, false);
         if (initializing) BGSSaveLoadGame_iThreadSpecificFlags |= 8;
         else BGSSaveLoadGame_iThreadSpecificFlags &= ~8u;
         if (!allowChanges) BGSSaveLoadGame_iThreadSpecificFlags |= 1;
         else BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
     }
-    ProcessLists_ProcessInitPackageLocationsQueue(BSTSingletonSDMBase_pinstanceS_15);
+    ProcessLists_ProcessInitPackageLocationsQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists);
     gridSize = short(uGridsToLoad_uValue_str);
     for (short x = 0; x < gridSize; ++x) {
         for (short y = 0; y < gridSize; ++y) {
             if (pWorldSpace) {
-                TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_17, startX + x, startY + y, pWorldSpace, false);
+                TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, startX + x, startY + y, pWorldSpace, false);
                 if (cell) {
                     if (cell->cellState == 7) {
                         TESObjectCELL_AttachModels(cell, !combined);
@@ -3128,7 +3239,7 @@ void SetCullCellMarkers(TESObjectCELL* arCell, bool abCull) // src: PC_PDB_2019 
 }   // namespace ns_SetCullCellMarkers
 
 // @f4 0x1401020f0
-namespace ns_BSTArray_ConditionalRemove_lambda_d9d19665_bool {
+namespace ns_BSTArray_ConditionalRemove_TESActorBase {
 namespace BSContainer
 {
     enum ForEachResult
@@ -3260,11 +3371,11 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 
 template void BSTArray<ActorBaseCount>::ConditionalRemove<lambda_d9d19665ba17dbab31edb7d264b681f2>(
     const lambda_d9d19665ba17dbab31edb7d264b681f2& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_d9d19665_bool
+}   // namespace ns_BSTArray_ConditionalRemove_TESActorBase
 
 // @f4 0x140103da0
-namespace ns_TESObjectCELL_ForEachReference_TES {
-// TESObjectCELL_ForEachReference_TES: under the owner's spin lock, hands the owner's items to TES_FilterRefsByRadius_operator_call_TES with the visitor, last item
+namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences {
+// TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences: under the owner's spin lock, hands the owner's items to TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences with the visitor, last item
 // first, stopping when it returns anything but 1 (continue); returns the last result. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock) and BSTArray header; the owner and visitor are private stand-ins.
 
@@ -3303,11 +3414,11 @@ private:
 
 class Visitor;
 
-uint32_t TES_FilterRefsByRadius_operator_call_TES(Visitor& visitor, void* item);
+uint32_t TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor, void* item);
 
 struct LockedItemList
 {
-    uint32_t TESObjectCELL_ForEachReference_TES(Visitor& visitor);
+    uint32_t TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor);
 
     uint8_t unknown000[0x70];
     BSTArrayHeapAllocator allocator;
@@ -3316,23 +3427,23 @@ struct LockedItemList
     BSSpinLock lock;
 };
 
-uint32_t LockedItemList::TESObjectCELL_ForEachReference_TES(Visitor& visitor)
+uint32_t LockedItemList::TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& visitor)
 {
     AutoLock guard(lock);
     uint32_t result = 1;
     for (int32_t i = base.size - 1; i >= 0 && result == 1; --i)
     {
         void* item = static_cast<void**>(allocator.data)[i];
-        result = TES_FilterRefsByRadius_operator_call_TES(visitor, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences(visitor, item);
     }
     return result;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_TES
+}   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences
 
 // @f4 0x140103e40
-namespace ns_TESObjectCELL_ForEachReference_TES_2 {
+namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
-int TES_FilterRefsByRadius_operator_call_TES_2(void* context, void* item);
+int TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(void* context, void* item);
 
 struct ItemArray {
     BSTArrayHeapAllocator allocator;
@@ -3362,22 +3473,22 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_TES_2(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(LockedContainer* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
     for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(container->items.allocator.data)[index];
-        result = TES_FilterRefsByRadius_operator_call_TES_2(context, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(context, item);
     }
     return result;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_TES_2
+}   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference
 
 // @f4 0x140103f80
-namespace ns_TESObjectCELL_ForEachReference_TES_4 {
+namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
-int TES_FilterRefsByRadius_operator_call_TES_4(void* context, void* item);
+int TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(void* context, void* item);
 
 struct ItemArray {
     BSTArrayHeapAllocator allocator;
@@ -3407,22 +3518,22 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_TES_4(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(LockedContainer* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
     for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(container->items.allocator.data)[index];
-        result = TES_FilterRefsByRadius_operator_call_TES_4(context, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(context, item);
     }
     return result;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_TES_4
+}   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference
 
 // @f4 0x140104020
-namespace ns_TESObjectCELL_ForEachReference_TES_5 {
+namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences {
 void BSSpinLock_Lock(BSSpinLock* lock, int spinCount);
-int TES_FilterRefsByRadius_operator_call_TES_5(void* context, void* item);
+int TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(void* context, void* item);
 
 struct ItemArray {
     BSTArrayHeapAllocator allocator;
@@ -3452,17 +3563,17 @@ struct SpinLockGuard {
 };
 
 // Calls a function on each element, last to first, while it keeps returning one.
-int TESObjectCELL_ForEachReference_TES_5(LockedContainer* container, void* context)
+int TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(LockedContainer* container, void* context)
 {
     SpinLockGuard guard(&container->lock);
     int result = 1;
     for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(container->items.allocator.data)[index];
-        result = TES_FilterRefsByRadius_operator_call_TES_5(context, item);
+        result = TES_FilterRefsByRadius_operator_call_FilterReferencesOfBaseObject_CollectReferences(context, item);
     }
     return result;
 }
-}   // namespace ns_TESObjectCELL_ForEachReference_TES_5
+}   // namespace ns_TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences
 
 // @f4 0x140104160
 namespace ns_TESObjectCELL_ForEachReference_GatherQueuedRefFunctor {
@@ -3808,13 +3919,13 @@ public:
     T* object;
 };
 
-struct SetCullMarkersMultiBoundFunctor_140104310 {
+struct LocalSetCullMarkersMultiBoundFunctor {
     void* form;
     bool flag;
 };
 
 struct TESObjectCELL {
-    uint32_t ForEachReference(const SetCullMarkersMultiBoundFunctor_140104310& a_functor);
+    uint32_t ForEachReference(const LocalSetCullMarkersMultiBoundFunctor& a_functor);
 
     uint8_t unk00[0x70];
     NiPointer<TESObjectREFR>* refs;   // +0x70
@@ -3827,7 +3938,7 @@ struct TESObjectCELL {
 // TESObjectCELL::ForEachReference<(anonymous namespace)::SetCullMarkersMultiBoundFunctor> in the 2019 build's
 // symbols (the functor's type has internal linkage, so this keeps its placeholder name). For every reference whose
 // base is the functor's multibound (last first, under the cell lock): sets its cull-marker flag.
-uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor_140104310& a_functor)
+uint32_t TESObjectCELL::ForEachReference(const LocalSetCullMarkersMultiBoundFunctor& a_functor)
 {
     BSAutoLock<BSSpinLock> guard(lock);
     for (int64_t i = static_cast<int32_t>(count - 1); i >= 0; --i) {
@@ -3854,7 +3965,7 @@ namespace TESObjectREFR_Events {
     void SendInitScript(const NiPointer<TESObjectREFR>& a_ref);
 }
 
-struct TESObjectCELL_1401043f0 {
+struct LocalTESObjectCELL {
     uint8_t unk00[0x70];
     NiPointer<TESObjectREFR>* refs;   // +0x70
     uint64_t capacity;                // +0x78
@@ -3865,7 +3976,7 @@ struct TESObjectCELL_1401043f0 {
 
 // TESObjectCELL::ForEachReference<lambda> in the 2019 build's symbols (a lambda instantiation has no name to give it
 // here). Sends the init-script event to every reference in the cell, last first, under the cell's lock.
-uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(TESObjectCELL_1401043f0* a_cell)
+uint32_t TESObjectCELL_ForEachReference_lambda_563a471e(LocalTESObjectCELL* a_cell)
 {
     BSAutoLock<BSSpinLock> guard(a_cell->lock);
     for (int64_t i = static_cast<int32_t>(a_cell->count - 1); i >= 0; --i) {
@@ -4037,7 +4148,7 @@ BSContainer::ForEachResult Unknown_Filter::FilterReferencesOfBaseObject_CollectR
 }   // namespace ns_FilterReferencesOfBaseObject_CollectReferences_operator_call
 
 // @f4 0x140109740
-namespace ns_BSResource_Streamer_ConsumeToSchedule_TES {
+namespace ns_BSResource_Streamer_ConsumeToSchedule_BSShaderData {
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
@@ -4091,8 +4202,8 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_TES(void* queue);
-extern void BSResource_Streamer_ScheduleRequest_TES(void* streamer, BSResource::StreamRequest* req);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(void* queue);
+extern void BSResource_Streamer_ScheduleRequest_BSShaderData(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
 
@@ -4114,13 +4225,13 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(kLock);
     bool bScheduled = false;
 
-    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_TES(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_TES(kQueue)) {
+    for (StreamRequest* pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue); pReq != 0; pReq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue)) {
         _mm_mfence();
         Entry* pEntry = pReq->pEntry;
         if (pEntry) {
             uint32_t state = pEntry->uiState & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
-                BSResource_Streamer_ScheduleRequest_TES(this, pReq);
+                BSResource_Streamer_ScheduleRequest_BSShaderData(this, pReq);
                 uint32_t idx = (uint32_t)(((uintptr_t)pReq->pEntry >> 4) & 0x3fff);
                 uint32_t slot = 0x4000;
                 uint32_t probes = 0x4000;
@@ -4151,7 +4262,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_TES
+}   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BSShaderData
 
 // @f4 0x14010a0a0
 namespace ns_SettingT_INIPrefSettingCollection_InitCollection {
@@ -4234,7 +4345,7 @@ void SettingT_INIPrefSettingCollection_InitCollection()
 }   // namespace ns_SettingT_INIPrefSettingCollection_InitCollection
 
 // @f4 0x14010a8d0
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_TES {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -4444,10 +4555,10 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_TES
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB
 
 // @f4 0x14010c740
-namespace ns_BSResource_Streamer_ReleaseRequestList_TES {
+namespace ns_BSResource_Streamer_ReleaseRequestList_BSShaderData {
 class BSShaderData;
 class BSFixedString {
 public:
@@ -4507,14 +4618,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_16;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }
@@ -4562,7 +4673,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 8192>::ReleaseRequestList(
     }
     apHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ReleaseRequestList_TES
+}   // namespace ns_BSResource_Streamer_ReleaseRequestList_BSShaderData
 
 // @f4 0x1429a7ea0
 namespace ns_init_bAddBipedWhenKeyframed {

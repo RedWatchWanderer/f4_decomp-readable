@@ -97,8 +97,8 @@ struct unknown_encoding {
   unsigned short utf16[256];
   char utf8[256][4];
 };
-extern const unsigned char nmstrtPages_2[]; /* nmstrtPages */
-extern const unsigned namingBitmap_2[]; /* namingBitmap */
+extern const unsigned char nmstrtPages[]; /* nmstrtPages */
+extern const unsigned namingBitmap[]; /* namingBitmap */
 /* src: Expat 2.1.0 xmltok.c */
 int
 unknown_isNmstrt(const ENCODING *enc, const char *p)
@@ -107,5 +107,5 @@ unknown_isNmstrt(const ENCODING *enc, const char *p)
   int c = uenc->convert(uenc->userData, p);
   if (c & ~0xFFFF)
     return 0;
-  return (namingBitmap_2[(nmstrtPages_2[c >> 8] << 3) + ((c & 0xFF) >> 5)] & (1 << ((c & 0xFF) & 0x1F)));
+  return (namingBitmap[(nmstrtPages[c >> 8] << 3) + ((c & 0xFF) >> 5)] & (1 << ((c & 0xFF) & 0x1F)));
 }

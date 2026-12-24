@@ -43,7 +43,7 @@ public:
 };
 
 // `anonymous namespace'::GetRecursionInfoFromTransitionEffect (PC_PDB_2019 0x14172b300)
-void GetRecursionInfoFromTransitionEffect_hkbNode_float_float_float(const hkbNode& arTransition, float afOffsetTime, float& arfBlendFraction, float& arfToWeightFraction)
+void GetRecursionInfoFromTransitionEffect(const hkbNode& arTransition, float afOffsetTime, float& arfBlendFraction, float& arfToWeightFraction)
 {
     if (arTransition.m_type == 0x30)
     {

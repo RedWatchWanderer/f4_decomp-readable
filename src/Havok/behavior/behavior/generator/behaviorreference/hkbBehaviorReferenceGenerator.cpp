@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x1418a99e0
-namespace ns_hkbBehaviorReferenceGenerator_ctor_void {
+namespace ns_hkbBehaviorReferenceGenerator_ctor {
 struct Object;
 
 struct Object
@@ -21,24 +21,24 @@ struct Object
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbBehaviorReferenceGenerator_vftable[];
-void hkStringPtr_ctor_void(void*);
-void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkStringPtr_ctor(void*);
+void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbBehaviorReferenceGenerator_ctor_void(Object* apArg1)
+void* hkbBehaviorReferenceGenerator_ctor(Object* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 2);
     apArg1->m0 = hkbGenerator_vftable;
-    hkbGeneratorPartitionInfo_ctor_void(&apArg1->m50);
+    hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
     apArg1->m0 = hkbBehaviorReferenceGenerator_vftable;
     apArg1->m78 = 0;
-    hkStringPtr_ctor_void(&apArg1->m88);
+    hkStringPtr_ctor(&apArg1->m88);
     return apArg1;
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_ctor_void
+}   // namespace ns_hkbBehaviorReferenceGenerator_ctor
 
 // @f4 0x1418a9a40
-namespace ns_hkbBehaviorReferenceGenerator_ctor_hkbBehaviorReferenceGenerator {
+namespace ns_hkbBehaviorReferenceGenerator_ctor_2 {
 class hkReferencedObject
 {
 public:
@@ -71,10 +71,10 @@ public:
     const char* m_stringAndFlag;
 };
 
-class hkbNode_ctor_hkbNode_
+class hkbNode_ctor_
 {
 public:
-    hkbNode_ctor_hkbNode_(const hkbNode_ctor_hkbNode_& other) throw();
+    hkbNode_ctor_(const hkbNode_ctor_& other) throw();
     virtual void Update();
 
     uint8_t pad08[0x30 - 0x08];
@@ -82,23 +82,23 @@ public:
     uint8_t pad38[0x50 - 0x38];
 };
 
-class hkbGeneratorPartitionInfo_ctor_void_
+class hkbGeneratorPartitionInfo_ctor_
 {
 public:
-    hkbGeneratorPartitionInfo_ctor_void_() throw();
+    hkbGeneratorPartitionInfo_ctor_() throw();
     unsigned char info[0x28];
     void* m_partition78;    // 0x78
     unsigned char tail[0x8];
 };
 
 // src: RTTI.
-class hkbGenerator : public hkbNode_ctor_hkbNode_
+class hkbGenerator : public hkbNode_ctor_
 {
 public:
-    hkbGenerator(const hkbGenerator& other) throw() : hkbNode_ctor_hkbNode_(other) { m_partitionInfo.m_partition78 = 0; }
+    hkbGenerator(const hkbGenerator& other) throw() : hkbNode_ctor_(other) { m_partitionInfo.m_partition78 = 0; }
     virtual void Update();
 public:
-    hkbGeneratorPartitionInfo_ctor_void_ m_partitionInfo;    // 0x50
+    hkbGeneratorPartitionInfo_ctor_ m_partitionInfo;    // 0x50
 };
 
 // src: RTTI.
@@ -120,7 +120,7 @@ hkbBehaviorReferenceGenerator::hkbBehaviorReferenceGenerator(const hkbBehaviorRe
     if (m_behavior && !m_variableBindingSet)
         m_behavior->addReference();
 }
-}   // namespace ns_hkbBehaviorReferenceGenerator_ctor_hkbBehaviorReferenceGenerator
+}   // namespace ns_hkbBehaviorReferenceGenerator_ctor_2
 
 // @f4 0x1418a9af0
 namespace ns_hkbBehaviorReferenceGenerator_dtor {
@@ -355,7 +355,7 @@ namespace ns_hkbBehaviorReferenceGenerator_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbBehaviorReferenceGenerator_ctor_hkbBehaviorReferenceGenerator(uint64_t, uint64_t);
+extern void hkbBehaviorReferenceGenerator_ctor_2(uint64_t, uint64_t);
 
 void hkbBehaviorReferenceGenerator_cloneNode(uint64_t argument1)
 {
@@ -366,7 +366,7 @@ void hkbBehaviorReferenceGenerator_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbBehaviorReferenceGenerator_ctor_hkbBehaviorReferenceGenerator((uint64_t)(value1), (uint64_t)(argument1));
+  hkbBehaviorReferenceGenerator_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbBehaviorReferenceGenerator_cloneNode
@@ -472,7 +472,7 @@ struct Object7
 extern int hkMemoryRouter_s_memoryRouter;
 void hkString_memCpy(void*, void*, int);
 Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
-void* hkbGeneratorSyncInfo_ctor_void(void*);
+void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
 void hkbBehaviorReferenceGenerator_updateSync(Object3* apArg1, Object* apArg2)
@@ -492,7 +492,7 @@ void hkbBehaviorReferenceGenerator_updateSync(Object3* apArg1, Object* apArg2)
         void* value7 = result3;
         if (result3 != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor_void(result3);
+            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
             value7 = result4;
         }
         apArg1->m78 = (Object7*)value7;

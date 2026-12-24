@@ -312,8 +312,8 @@ void CachedValues::SaveGame(BGSSaveGameBuffer& buffer) const
 
 // @f4 0x140e92220
 namespace ns_CachedValues_LoadGame {
-struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_CachedValues(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct Object{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(Buffer*);};
-void Object::CachedValues_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->LoadCachedActorValues_CachedValues(&p30,true);b->LoadCachedActorValues_CachedValues(&p48,false);}
+struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct Object{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(Buffer*);};
+void Object::CachedValues_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);b->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
 }   // namespace ns_CachedValues_LoadGame
 
 // @f4 0x140e92380
@@ -411,7 +411,7 @@ void CachedValues_SetPermanentActorValueDirty_Table::CachedValues_SetPermanentAc
 }   // namespace ns_CachedValues_SetPermanentActorValueDirty
 
 // @f4 0x140e923e0
-namespace ns_CachedValues_GetCachedActorValue_ActorValueInfo {
+namespace ns_CachedValues_GetCachedActorValue {
 // The indexed argument; only the signed index is read.  src: reasoned name
 struct LookupArg {
     uint8_t m_pad00[0x17c];
@@ -442,10 +442,10 @@ float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arg)
 
     return 0.0f;
 }
-}   // namespace ns_CachedValues_GetCachedActorValue_ActorValueInfo
+}   // namespace ns_CachedValues_GetCachedActorValue
 
 // @f4 0x140e92400
-namespace ns_CachedValues_GetCachedActorValue_ActorValueInfo_float {
+namespace ns_CachedValues_GetCachedActorValue_float {
 // An actor value.  src: modding community (Buffout 4 PDB)
 class ActorValueInfo {
 public:
@@ -475,7 +475,7 @@ bool CachedValues::GetCachedActorValue(ActorValueInfo& info, float& value)
     value = cached.value;
     return !cached.dirty;
 }
-}   // namespace ns_CachedValues_GetCachedActorValue_ActorValueInfo_float
+}   // namespace ns_CachedValues_GetCachedActorValue_float
 
 // @f4 0x140e92430
 namespace ns_CachedValues_SetCachedActorValue {
@@ -489,7 +489,7 @@ void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
 }   // namespace ns_CachedValues_SetCachedActorValue
 
 // @f4 0x140e92460
-namespace ns_CachedValues_GetCachedPermanentActorValue_ActorValueInfo {
+namespace ns_CachedValues_GetCachedPermanentActorValue {
 struct CachedValues_GetCachedPermanentActorValue_Slot
 {
     float    value;
@@ -518,10 +518,10 @@ float CachedValues_GetCachedPermanentActorValue_Table::CachedValues_GetCachedPer
         return slots[(uint32_t)slot].value;
     return 0.0f;
 }
-}   // namespace ns_CachedValues_GetCachedPermanentActorValue_ActorValueInfo
+}   // namespace ns_CachedValues_GetCachedPermanentActorValue
 
 // @f4 0x140e92480
-namespace ns_CachedValues_GetCachedPermanentActorValue_ActorValueInfo_float {
+namespace ns_CachedValues_GetCachedPermanentActorValue_float {
 // An actor value.  src: modding community (Buffout 4 PDB)
 class ActorValueInfo {
 public:
@@ -551,7 +551,7 @@ bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& info, float& val
     value = cached.value;
     return !cached.dirty;
 }
-}   // namespace ns_CachedValues_GetCachedPermanentActorValue_ActorValueInfo_float
+}   // namespace ns_CachedValues_GetCachedPermanentActorValue_float
 
 // @f4 0x140e924b0
 namespace ns_CachedValues_SetCachedPermanentActorValue {
@@ -671,41 +671,41 @@ void LoadCachedActorValues(BGSLoadFormBuffer* apLoadGameBuffer, BSTArray<CachedV
 }   // namespace ns_LoadCachedActorValues
 
 // @f4 0x140e92670
-namespace ns_lambda_0862fbf3_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CachedValues_lambda_0862fbf3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0862fbf3_operator_call(unsigned int* apValue, void** appObject)
+bool CachedValues_lambda_0862fbf3_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0862fbf3_operator_call
+}   // namespace ns_CachedValues_lambda_0862fbf3_operator_call
 
 // @f4 0x140e92700
-namespace ns_lambda_4275883e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CachedValues_lambda_4275883e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_4275883e_operator_call(void*, void* entry)
+bool CachedValues_lambda_4275883e_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4275883e_operator_call
+}   // namespace ns_CachedValues_lambda_4275883e_operator_call
 
 // @f4 0x140e92720
-namespace ns_lambda_4275883e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CachedValues_lambda_4275883e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_4275883e_helper_func_cdecl(void* apArg)
+bool CachedValues_lambda_4275883e_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_4275883e_helper_func_cdecl
+}   // namespace ns_CachedValues_lambda_4275883e_helper_func_cdecl
 
 // @f4 0x140e92750
 namespace ns_SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int {

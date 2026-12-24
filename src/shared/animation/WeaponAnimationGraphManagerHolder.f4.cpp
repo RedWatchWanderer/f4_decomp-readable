@@ -152,7 +152,7 @@ namespace BGSAnimSoundStateManager
     BSEventNotifyControl ProcessEvent(const BGSAnimSoundEvent&);
 }
 extern BSFixedString FixedStrings_strCullBoneEvent;
-extern BSFixedString UncullBoneTagC_WeaponAnimationGraphManagerHolder; // UncullBoneTagC
+extern BSFixedString UncullBoneTagC; // UncullBoneTagC
 
 template<class T> class BSTEventSource;
 template<class T> class BSTEventSink
@@ -192,7 +192,7 @@ BSEventNotifyControl WeaponAnimationGraphManagerHolder::ProcessEvent(
         if (spownerRef)
             spownerRef->SetBoneCulled(arEvtC.PayloadC, true);
     }
-    else if (arEvtC.TagC == UncullBoneTagC_WeaponAnimationGraphManagerHolder && arEvtC.PayloadC.QLength())
+    else if (arEvtC.TagC == UncullBoneTagC && arEvtC.PayloadC.QLength())
     {
         NiPointer<TESObjectREFR> spownerRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hOwner, spownerRef);

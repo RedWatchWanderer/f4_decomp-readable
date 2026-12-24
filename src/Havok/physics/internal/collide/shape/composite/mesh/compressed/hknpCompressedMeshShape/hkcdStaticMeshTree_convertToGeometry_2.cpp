@@ -20,7 +20,7 @@ class hkGeometryUtils {
   public:
     static void weldVertices(hkGeometry &meshGeometry, float threshold);
 };
-extern const char string_1398[], string_1402[];
+extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[], str_Triangle_material_type_not_supported[];
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskZ;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskX;
@@ -28,7 +28,7 @@ extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_dec
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
 
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer;
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 namespace hkcdStaticTree {
 struct Codec3Axis4;
 struct Codec3Axis5;
@@ -48,7 +48,7 @@ struct hkcdStaticMeshTreeBase : hkcdStaticTree::Tree<hkcdStaticTree::DynamicStor
         void setDomain(const hkAabb &domain) {
             scale.setSub(domain.m_max, domain.m_min);
             offset.load<4, HK_IO_SIMD_ALIGNED>(&domain.m_min(0));
-            scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer);
+            scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
         }
         void load(const float *p) {
             offset.load<4, HK_IO_NATIVE_ALIGNED>(p);
@@ -270,8 +270,8 @@ template <> void MeshTree::convertToGeometry(int sectionIndex, hkGeometry &geome
                     default: {
                         char assertBuf[512];
                         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-                        ostr << string_1402;
-                        if (hkError::messageError(0xde9101f6, assertBuf, string_1398, 1303))
+                        ostr << str_Triangle_material_type_not_supported;
+                        if (hkError::messageError(0xde9101f6, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 1303))
                             __debugbreak();
                         break;
                     }

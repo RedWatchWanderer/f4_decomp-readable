@@ -1,4 +1,5 @@
 // Functions of Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
@@ -7,7 +8,7 @@
 #include <emmintrin.h>
 
 // @f4 0x141f745a0
-namespace ns_hkpLinearParametricCurve_ctor_void {
+namespace ns_hkpLinearParametricCurve_ctor {
 extern __m128 g_vectorfConstants_30_m128_f32_0;
 
 struct hkCounts {
@@ -49,7 +50,7 @@ hkpLinearParametricCurve::hkpLinearParametricCurve() throw()
 {
     dirNotParallelToTangentAlongWholePath = g_vectorfConstants_30_m128_f32_0;
 }
-}   // namespace ns_hkpLinearParametricCurve_ctor_void
+}   // namespace ns_hkpLinearParametricCurve_ctor
 
 // @f4 0x141f745f0
 namespace ns_hkpLinearParametricCurve_getPoint {
@@ -365,3 +366,236 @@ Object2* hkpLinearParametricCurve_isClosedLoop(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace ns_hkpLinearParametricCurve_isClosedLoop
+
+// @f4 0x141f74f50
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatThree")
+namespace ns_hkpLinearParametricCurve_addPoint {
+// src: rebuilt from the listing and PDB layouts
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+
+class hkpLinearParametricCurve;
+class hkpParametricCurve;
+// havok/source/physics/constraint/data/pointtopath/hkpparametriccurve.h:16  (size 0x10)
+class hkpParametricCurve : public hkReferencedObject
+{
+public:
+};
+// Havok/physics/constraint/data/pointtopath/hkplinearparametriccurve.h:17  (size 0x50)
+class hkpLinearParametricCurve : public hkpParametricCurve
+{
+public:
+    void addPoint(hkVector4f const & p);   // the target
+    float m_smoothingFactor;   // 0x10
+    hkBool m_closedLoop;   // 0x14
+    hkVector4f m_dirNotParallelToTangentAlongWholePath;   // 0x20
+    hkArray<hkVector4f,hkContainerHeapAllocator> m_points;   // 0x30
+    hkArray<float,hkContainerHeapAllocator> m_distance;   // 0x40
+};
+
+
+void hkpLinearParametricCurve::addPoint(const hkVector4f& p)
+{
+    m_points.pushBack(p);
+    if (m_points.getSize() == 1)
+    {
+        m_distance.pushBack(0.0f);
+    }
+    else
+    {
+        hkVector4f diff = p; diff.sub(m_points[m_points.getSize() - 2]);
+        hkReal len = diff.length<3>().getReal();
+        m_distance.pushBack(len + m_distance[m_distance.getSize() - 1]);
+    }
+}
+}   // namespace ns_hkpLinearParametricCurve_addPoint
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatThree")
+
+// @f4 0x141f750d0
+namespace ns_hkpLinearParametricCurve_getPointsToDraw {
+struct hkVector4f
+{
+    float v[4];
+};
+
+struct hkArrayBaseVector4f
+{
+    hkVector4f* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkArrayVector4f
+{
+    hkArrayBaseVector4f m_storage;
+};
+
+struct hkArrayBaseFloat
+{
+    float* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+struct hkArrayFloat
+{
+    hkArrayBaseFloat m_storage;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void* bufAlloc(int& numBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
+
+class hkpParametricCurve
+{
+public:
+    virtual ~hkpParametricCurve();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void getPointsToDraw(hkArrayVector4f& pathPoints) const;
+};
+
+class hkpLinearParametricCurve : public hkpParametricCurve
+{
+public:
+    float m_smoothingFactor;
+    int m_closedLoop;
+    uint8_t pad14[12];
+    hkVector4f m_dirNotParallelToTangentAlongWholePath;
+    hkArrayVector4f m_points;
+    hkArrayFloat m_distance;
+
+    virtual void getPointsToDraw(hkArrayVector4f& pathPoints) const;
+};
+
+// src: PC_PDB_2019 0x141f750d0
+void hkpLinearParametricCurve::getPointsToDraw(hkArrayVector4f& pathPoints) const
+{
+    int oldCapacityAndFlags = pathPoints.m_storage.m_capacityAndFlags;
+    int oldCapacity = oldCapacityAndFlags & 0x3fffffff;
+    if (oldCapacity < m_points.m_storage.m_size)
+    {
+        if (oldCapacityAndFlags >= 0)
+            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(pathPoints.m_storage.m_data, oldCapacity * 16);
+        int allocSize = m_points.m_storage.m_size * 16;
+        pathPoints.m_storage.m_data = (hkVector4f*)reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufAlloc(allocSize);
+        pathPoints.m_storage.m_capacityAndFlags = allocSize / 16;
+    }
+    int count = m_points.m_storage.m_size;
+    hkVector4f* dst = pathPoints.m_storage.m_data;
+    pathPoints.m_storage.m_size = count;
+    hkVector4f* src = m_points.m_storage.m_data;
+    for (int i = 0; i < count; ++i)
+        *(__m128*)&dst[i] = *(__m128*)&src[i];
+}
+}   // namespace ns_hkpLinearParametricCurve_getPointsToDraw
+
+// @f4 0x141f753d0
+namespace ns_hkpLinearParametricCurve_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* hkpLinearParametricCurve_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_hkpLinearParametricCurve_operator_new

@@ -9,7 +9,7 @@ namespace ns_bnet_ConversionUtil_ConvertDoubleT_operator_call {
 // The context pointer is forwarded to the lookup helper.
 
 int bnet_ElementNode_GetDouble(void* value, const char* name, void* context);
-void bnet_impl_detail_FixedString_format_8(void* errorLog, const char* format, const char* owner, const char* name);
+void bnet_impl_detail_FixedString_format_512_0(void* errorLog, const char* format, const char* owner, const char* name);
 
 struct JSONField
 {
@@ -26,15 +26,15 @@ bool bnet_ConversionUtil_ConvertDoubleT_operator_call(JSONField* field, const ch
         return true;
     if (status == 0x22) {
         if (!allowNull) {
-            bnet_impl_detail_FixedString_format_8(field->errorLog, "%s: \"%s\" was null in JSON", field->owner, name);
+            bnet_impl_detail_FixedString_format_512_0(field->errorLog, "%s: \"%s\" was null in JSON", field->owner, name);
             *field->result = 0x2000000000006;
         }
     } else if (!optional) {
         if (status == 0x21) {
-            bnet_impl_detail_FixedString_format_8(field->errorLog, "%s: \"%s\" not found in JSON", field->owner, name);
+            bnet_impl_detail_FixedString_format_512_0(field->errorLog, "%s: \"%s\" not found in JSON", field->owner, name);
             *field->result = 0x2000000000005;
         } else {
-            bnet_impl_detail_FixedString_format_8(field->errorLog, "%s: \"%s\" was invalid in JSON", field->owner, name);
+            bnet_impl_detail_FixedString_format_512_0(field->errorLog, "%s: \"%s\" was invalid in JSON", field->owner, name);
             *field->result = 0x2000000000006;
         }
     }

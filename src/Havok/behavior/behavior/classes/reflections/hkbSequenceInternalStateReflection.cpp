@@ -64,7 +64,7 @@ Object* hkbSequenceInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbSequenceInternalState_ctor
 
 // @f4 0x141de70c0
-namespace ns_hkbSequenceInternalState_operator_new_u_int64_void {
+namespace ns_hkbSequenceInternalState_operator_new_hkbSequenceInternalStateReflection {
 class hkbSequenceInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -74,7 +74,7 @@ void * hkbSequenceInternalState::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbSequenceInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbSequenceInternalState_operator_new_hkbSequenceInternalStateReflection
 
 // @f4 0x142aff200
 namespace ns_init_hkbSequenceInternalStateClass {
@@ -98,8 +98,8 @@ extern void (*hkbSequenceInternalStateTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbSequenceInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbSequenceInternalStateTypeInfo_m_vtable;
 extern unsigned __int64 hkbSequenceInternalStateTypeInfo_m_size;
-extern char string_2054[];
-extern char string_2055[];
+extern char str_hkbSequenceInternalState[];
+extern char str_hkbSequenceInternalState_2[];
 void* getVtablehkbSequenceInternalState();
 void finishLoadedObjecthkbSequenceInternalState();
 void cleanupLoadedObjecthkbSequenceInternalState();
@@ -107,8 +107,8 @@ void cleanupLoadedObjecthkbSequenceInternalState();
 void init_hkbSequenceInternalStateTypeInfo()
 {
 	void* pResult = getVtablehkbSequenceInternalState();
-	hkbSequenceInternalStateTypeInfo = string_2054;
-	hkbSequenceInternalStateTypeInfo_m_scopedName = string_2055;
+	hkbSequenceInternalStateTypeInfo = str_hkbSequenceInternalState;
+	hkbSequenceInternalStateTypeInfo_m_scopedName = str_hkbSequenceInternalState_2;
 	hkbSequenceInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSequenceInternalState;
 	hkbSequenceInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSequenceInternalState;
 	hkbSequenceInternalStateTypeInfo_m_vtable = pResult;

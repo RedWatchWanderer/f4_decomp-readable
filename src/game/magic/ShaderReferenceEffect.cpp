@@ -13,20 +13,20 @@
 #include "MemoryManager.h"
 
 // @f4 0x140c7ff10
-namespace ns_lambda_3917b636_operator_call_ShaderReferenceEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ShaderReferenceEffect(unsigned int* apValue, void** appObject)
+bool ShaderReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ShaderReferenceEffect
+}   // namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c7ff60
-namespace ns_lambda_4b841932_operator_call_ShaderReferenceEffect {
+namespace ns_ShaderReferenceEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -38,24 +38,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_ShaderReferenceEffect(void* context, Entry** item)
+bool ShaderReferenceEffect_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ShaderReferenceEffect
+}   // namespace ns_ShaderReferenceEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c80250
 namespace ns_ShaderReferenceEffect_dtor {
@@ -122,10 +122,10 @@ struct Object5
 extern unsigned char ShaderReferenceEffect_vftable[];
 void* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void*);
 void* BSMagicShaderParticles_dtor(void*);
-void* BSTArray_Clear_BGSStaticCollection(void*, unsigned char);
+void* BSTArray_Clear_NiNode(void*, unsigned char);
 void ReferenceEffect_dtor(void*);
 void* ReferenceEffect_Detach(ShaderReferenceEffect*);
-void* BSTArray_Clear_ShaderReferenceEffect(void*, unsigned char);
+void* BSTArray_Clear_NiTexture(void*, unsigned char);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
@@ -167,11 +167,11 @@ void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
         }
     }
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->mb0);
-    BSTArray_Clear_BGSStaticCollection(&apThis->m98, 1);
+    BSTArray_Clear_NiNode(&apThis->m98, 1);
     BSTArrayBase_dtor(&apThis->ma8);
     BSTArrayHeapAllocator_dtor(&apThis->m98);
     BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->m80);
-    BSTArray_Clear_ShaderReferenceEffect(&apThis->m68, 1);
+    BSTArray_Clear_NiTexture(&apThis->m68, 1);
     BSTArrayBase_dtor(&apThis->m78);
     BSTArrayHeapAllocator_dtor(&apThis->m68);
     BSMagicShaderParticles_dtor(&apThis->m48);
@@ -347,11 +347,11 @@ public:
 private:
     void RequestTextures();
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned next) : previous(etMemContextS_2) { etMemContextS_2 = next; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned next) : previous(etMemContextS) { etMemContextS = next; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 // src: PC_PDB_2019 0x140c80350
@@ -603,7 +603,7 @@ struct SREBD0_SmartRef {
 bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, SREBD0_SmartRef& out);
 void TESObjectCELL_AttachReference3D(SREBD0_Cell* cell, SREBD0_Refr* ref, bool a, bool b);
 void TESEffectShader_StartEffectShader(SREBD0_EffectShader* shader, SREBD0_AVObject* target, SREBD0_ShaderData* data, bool unused);
-void BSMagicShaderParticles_Apply_NiNode_u_int(SREBD0_Particles* particles, SREBD0_Node* node, uint32_t flags);
+void BSMagicShaderParticles_Apply_NiNode(SREBD0_Particles* particles, SREBD0_Node* node, uint32_t flags);
 
 class SREBD0_Base {
 public:
@@ -710,7 +710,7 @@ void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
 
     if (self->Particles.active && root) {
         uint32_t shaderFlags = self->pEffectData->flagsByte;
-        BSMagicShaderParticles_Apply_NiNode_u_int(&self->Particles, root->GetAsSREBD0_Node(), shaderFlags);
+        BSMagicShaderParticles_Apply_NiNode(&self->Particles, root->GetAsSREBD0_Node(), shaderFlags);
         if (ref && ref->parentCell)
             TESObjectCELL_AttachReference3D(ref->parentCell, ref, false, true);
     }
@@ -1225,21 +1225,21 @@ private:
 };
 }
 
-extern BSResource::TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
 template <class E, class DB> class RHandleType {
 public:
     ~RHandleType() {
         if (entry)
-            BSTSingletonSDMBase_pinstanceS_23->Release(entry);
+            BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(entry);
     }
 
     void Reset() {
         E* previous = entry;
         if (previous) {
             entry = 0;
-            BSTSingletonSDMBase_pinstanceS_23->Release(previous);
+            BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(previous);
         }
     }
 
@@ -1432,7 +1432,7 @@ struct SRE1830_EntryDB {
 	SRE1830_Queue ReleaseQueue;
 };
 
-extern SRE1830_EntryDB* BSTSingletonSDMBase_pinstanceS_23;
+extern SRE1830_EntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 // A handle on a texture DB entry.  src: PDB 1.10.155
 struct SRE1830_Handle {
@@ -1444,9 +1444,9 @@ struct SRE1830_Handle {
 // src: PC_PDB_2019 0x141b6e100 (BSResource::EntryDBBaseUtil::ReleaseEntryAction)
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(SRE1830_DbEntry* apEntry);
 // src: PC_PDB_2019 0x1400f06c0 (BSResource::EntryQueue::Push)
-void BSResource_EntryQueue_Push_ModelLoader_5(SRE1830_Bucket* apBucket, SRE1830_DbEntry* apEntry);
+void BSResource_EntryQueue_Push_NiTexture(SRE1830_Bucket* apBucket, SRE1830_DbEntry* apEntry);
 // src: PC_PDB_2019 0x141c96040 (BSTextureDB::Request)
-void BSTextureDB_Request_BSTextureDB(const char* apPath, SRE1830_Handle* apHandle, bool abArg3, bool abArg4, uint32_t auiArg5,
+void BSTextureDB_Request_char(const char* apPath, SRE1830_Handle* apHandle, bool abArg3, bool abArg4, uint32_t auiArg5,
                    uint32_t auiArg6, bool abArg7, bool abSRGB, bool abArg9);
 
 // src: PDB 1.10.155
@@ -1467,7 +1467,7 @@ void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* 
 		return;
 
 	SRE1830_Handle hhandle;
-	BSTextureDB_Request_BSTextureDB(apTexture->TextureName.QString(), &hhandle, true, false, 0, 0, false, abSRGB, true);
+	BSTextureDB_Request_char(apTexture->TextureName.QString(), &hhandle, true, false, 0, 0, false, abSRGB, true);
 
 	if (hhandle.pEntry != nullptr)
 	{
@@ -1487,12 +1487,12 @@ void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* 
 		else if (pEntry)
 		{
 			// The array did not take the entry, so it goes back to the database.
-			SRE1830_EntryDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+			SRE1830_EntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 			if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
 			{
 				uint32_t uiBucket = pDB->ReleaseQueue.uiStep + 63;
 				uiBucket &= 0x3F;
-				BSResource_EntryQueue_Push_ModelLoader_5(&pDB->ReleaseQueue.Buckets[uiBucket], pEntry);
+				BSResource_EntryQueue_Push_NiTexture(&pDB->ReleaseQueue.Buckets[uiBucket], pEntry);
 			}
 		}
 	}
@@ -1500,12 +1500,12 @@ void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* 
 	SRE1830_DbEntry* pUnqueuedEntry = hhandle.pEntry;
 	if (pUnqueuedEntry)
 	{
-		SRE1830_EntryDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+		SRE1830_EntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 		if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pUnqueuedEntry))
 		{
 			uint32_t uiBucket = pDB->ReleaseQueue.uiStep + 63;
 			uiBucket &= 0x3F;
-			BSResource_EntryQueue_Push_ModelLoader_5(&pDB->ReleaseQueue.Buckets[uiBucket], pUnqueuedEntry);
+			BSResource_EntryQueue_Push_NiTexture(&pDB->ReleaseQueue.Buckets[uiBucket], pUnqueuedEntry);
 		}
 	}
 }
@@ -1544,7 +1544,7 @@ namespace ns_ShaderReferenceEffect_CheckTextures {
 extern bool BSMagicShaderParticles_QReady(void* arg);
 extern void ShaderReferenceEffect_ClearTextureRequests(void* self);
 extern void ShaderReferenceEffect_StartParticleShaders(void* self);
-extern void BSTArray_ConditionalRemove_lambda_37f25bcc_bool(void* arg1, uint32_t** arg2, uint32_t arg3);
+extern void BSTArray_ConditionalRemove_BSResource(void* arg1, uint32_t** arg2, uint32_t arg3);
 
 bool ShaderReferenceEffect_CheckTextures(void* self)
 {
@@ -1578,7 +1578,7 @@ bool ShaderReferenceEffect_CheckTextures(void* self)
     if (*(uint32_t*)((uint8_t*)self + 0x78) != 0) {
         uint32_t counter = 0;
         uint32_t* counterPtr = &counter;
-        BSTArray_ConditionalRemove_lambda_37f25bcc_bool((uint8_t*)self + 0x68, &counterPtr, 0);
+        BSTArray_ConditionalRemove_BSResource((uint8_t*)self + 0x68, &counterPtr, 0);
         if (counter == *(uint32_t*)((uint8_t*)self + 0x78)) {
             *(uint32_t*)((uint8_t*)self + 0x118) |= 8;
         }
@@ -1625,7 +1625,7 @@ struct BSMagicParticles {
     uint8_t unk00[0x10];
     uint8_t unk10;
     uint8_t unk11[0xf];
-    void BSMagicShaderParticles_Apply_NiNode_u_int(NiNode* node, uint32_t value);
+    void BSMagicShaderParticles_Apply_NiNode(NiNode* node, uint32_t value);
 };
 
 void TESObjectCELL_AttachReference3D(TESObjectCELL* cell, TESObjectREFR* reference, bool first, bool second);
@@ -1761,7 +1761,7 @@ void ShaderReferenceEffect::StartParticleShaders()
     {
         uint32_t applyFlags = effectShader->unkF4;
         NiNode* node = root->unk20();
-        Particles.BSMagicShaderParticles_Apply_NiNode_u_int(node, applyFlags);
+        Particles.BSMagicShaderParticles_Apply_NiNode(node, applyFlags);
         if (target && target->pParentCell)
             TESObjectCELL_AttachReference3D(target->pParentCell, target, false, true);
     }
@@ -1804,7 +1804,7 @@ void ShaderReferenceEffect::StartParticleShaders()
 }   // namespace ns_ShaderReferenceEffect_StartParticleShaders
 
 // @f4 0x140c81e70
-namespace ns_lambda_37f25bcc_operator_call {
+namespace ns_ShaderReferenceEffect_lambda_37f25bcc_operator_call {
 // Texture swap bookkeeping lambda from ShaderReferenceEffect: counts the
 // textures whose resource entries are ready (fetching the texture when the
 // slot is still empty) and flags failed / released entries for removal.
@@ -1888,14 +1888,14 @@ struct TexturePair {
     NiPointer<NiTexture>* second;
 };
 
-struct lambda_37f25bcc_operator_call_Lambda {
-    BSContainer::ForEachResult lambda_37f25bcc_operator_call(TexturePair& arPair, bool& arbRemove) const;
+struct ShaderReferenceEffect_lambda_37f25bcc_operator_call_Lambda {
+    BSContainer::ForEachResult ShaderReferenceEffect_lambda_37f25bcc_operator_call(TexturePair& arPair, bool& arbRemove) const;
 
     unsigned int& uiLoadedCount;
 };
 
 // src: PC_PDB_2019 0x140c81e70
-BSContainer::ForEachResult lambda_37f25bcc_operator_call_Lambda::lambda_37f25bcc_operator_call(TexturePair& arPair, bool& arbRemove) const
+BSContainer::ForEachResult ShaderReferenceEffect_lambda_37f25bcc_operator_call_Lambda::ShaderReferenceEffect_lambda_37f25bcc_operator_call(TexturePair& arPair, bool& arbRemove) const
 {
     if (arPair.first.IsLoaded()) {
         if (!arPair.second->m_pObject)
@@ -1906,7 +1906,7 @@ BSContainer::ForEachResult lambda_37f25bcc_operator_call_Lambda::lambda_37f25bcc
     arbRemove = arPair.first.IsInvalid();
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_37f25bcc_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_37f25bcc_operator_call
 
 // @f4 0x140c81f00
 namespace ns_MagicNodeFilterFunction {
@@ -1947,20 +1947,20 @@ extern "C" bool CombinedNodeFilterFunction(void* self)
 }   // namespace ns_CombinedNodeFilterFunction
 
 // @f4 0x140c81f90
-namespace ns_lambda_ac39cb0b_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ShaderReferenceEffect_lambda_ac39cb0b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ac39cb0b_operator_call(unsigned int* apValue, void** appObject)
+bool ShaderReferenceEffect_lambda_ac39cb0b_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ac39cb0b_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_ac39cb0b_operator_call
 
 // @f4 0x140c82010
-namespace ns_lambda_8a093397_operator_call {
+namespace ns_ShaderReferenceEffect_lambda_8a093397_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1971,67 +1971,67 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_8a093397_operator_call(HandleOwner* owner, void** handle)
+bool ShaderReferenceEffect_lambda_8a093397_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_8a093397_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_8a093397_operator_call
 
 // @f4 0x140c82090
-namespace ns_lambda_ff347edb_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ShaderReferenceEffect_lambda_ff347edb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ff347edb_operator_call(unsigned int* apValue, void** appObject)
+bool ShaderReferenceEffect_lambda_ff347edb_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ff347edb_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_ff347edb_operator_call
 
 // @f4 0x140c82120
-namespace ns_lambda_931a34ae_operator_call {
+namespace ns_ShaderReferenceEffect_lambda_931a34ae_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_931a34ae_operator_call(void*, void** handle)
+bool ShaderReferenceEffect_lambda_931a34ae_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_931a34ae_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_931a34ae_operator_call
 
 // @f4 0x140c82140
-namespace ns_lambda_931a34ae_helper_func_cdecl {
+namespace ns_ShaderReferenceEffect_lambda_931a34ae_helper_func_cdecl {
 struct GlobalManager;
 struct ManagedItem;
 
-extern GlobalManager* BSTSingletonSDMBase_pinstanceS_2;
+extern GlobalManager* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(GlobalManager* manager, ManagedItem* item);
 
 // Hands the item to the global manager; always succeeds.
-bool lambda_931a34ae_helper_func_cdecl(ManagedItem* item)
+bool ShaderReferenceEffect_lambda_931a34ae_helper_func_cdecl(ManagedItem* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_931a34ae_helper_func_cdecl
+}   // namespace ns_ShaderReferenceEffect_lambda_931a34ae_helper_func_cdecl
 
 // @f4 0x140c82190
-namespace ns_lambda_6a67d0fb_operator_call {
+namespace ns_ShaderReferenceEffect_lambda_6a67d0fb_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2039,26 +2039,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6a67d0fb_operator_call(void* context, ManagedObject* const& object)
+bool ShaderReferenceEffect_lambda_6a67d0fb_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6a67d0fb_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_6a67d0fb_operator_call
 
 // @f4 0x140c821e0
-namespace ns_lambda_6a67d0fb_helper_func_cdecl {
+namespace ns_ShaderReferenceEffect_lambda_6a67d0fb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2066,26 +2066,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6a67d0fb_helper_func_cdecl(ManagedObject* const& object)
+bool ShaderReferenceEffect_lambda_6a67d0fb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6a67d0fb_helper_func_cdecl
+}   // namespace ns_ShaderReferenceEffect_lambda_6a67d0fb_helper_func_cdecl
 
 // @f4 0x140c82280
-namespace ns_lambda_f48876d2_operator_call {
+namespace ns_ShaderReferenceEffect_lambda_f48876d2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2093,26 +2093,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f48876d2_operator_call(void* context, ManagedObject* const& object)
+bool ShaderReferenceEffect_lambda_f48876d2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f48876d2_operator_call
+}   // namespace ns_ShaderReferenceEffect_lambda_f48876d2_operator_call
 
 // @f4 0x140c822d0
-namespace ns_lambda_f48876d2_helper_func_cdecl {
+namespace ns_ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2120,26 +2120,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f48876d2_helper_func_cdecl(ManagedObject* const& object)
+bool ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f48876d2_helper_func_cdecl
+}   // namespace ns_ShaderReferenceEffect_lambda_f48876d2_helper_func_cdecl
 
 // @f4 0x140c82330
-namespace ns_BSTArray_ConditionalRemove_lambda_37f25bcc_bool {
+namespace ns_BSTArray_ConditionalRemove_BSResource {
 struct SceneObject;
 struct ResourceEntry {
   unsigned name[3];
@@ -2150,12 +2150,12 @@ extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ResourceEntry *);
 struct ReleaseQueue {
   void *lock, *head, *tail;
 };
-extern void BSResource_EntryQueue_Push_ModelLoader_5(ReleaseQueue *, ResourceEntry *);
+extern void BSResource_EntryQueue_Push_NiTexture(ReleaseQueue *, ResourceEntry *);
 struct ReleaseBuckets {
   ReleaseQueue releases[64];
   volatile unsigned step;
   void enqueue(ResourceEntry *entry, unsigned bucket) {
-    BSResource_EntryQueue_Push_ModelLoader_5(&releases[bucket % 64], entry);
+    BSResource_EntryQueue_Push_NiTexture(&releases[bucket % 64], entry);
   }
   void release(ResourceEntry *entry) { enqueue(entry, step + 63); }
 };
@@ -2163,7 +2163,7 @@ struct ModelDatabase {
   char entryStorage[0x22700];
   ReleaseBuckets pending;
 };
-extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_23;
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSTextureDB_GetTextureFromHandle(SceneObject *&, ResourceEntry *const &);
 struct PendingModel {
   ResourceEntry *entry;
@@ -2185,7 +2185,7 @@ struct PendingModel {
   void release() {
     ResourceEntry *old = entry;
     if (old) {
-      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_23;
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(old))
         db->pending.release(old);
     }
@@ -2213,7 +2213,7 @@ struct PendingModels {
     return static_cast<PendingModel *>(storage.data);
   }
   bool empty() const { return count.size == 0; }
-  void BSTArray_Remove_ShaderReferenceEffect(unsigned, unsigned);
+  void BSTArray_Remove_RHandleType(unsigned, unsigned);
 };
 
 inline ModelIterator::ModelIterator(PendingModels &models, unsigned index) {
@@ -2232,7 +2232,7 @@ struct ModelVisitor {
     return 1;
   }
 };
-void BSTArray_ConditionalRemove_lambda_37f25bcc_bool(PendingModels &models, const ModelVisitor &visit,
+void BSTArray_ConditionalRemove_BSResource(PendingModels &models, const ModelVisitor &visit,
                    bool unordered) {
   ModelIterator it(models, 0);
   int action = 1;
@@ -2252,7 +2252,7 @@ void BSTArray_ConditionalRemove_lambda_37f25bcc_bool(PendingModels &models, cons
         it = ModelIterator(models, index);
       } else {
         unsigned index = static_cast<unsigned>(it.item - models.entries());
-        models.BSTArray_Remove_ShaderReferenceEffect(index, 1);
+        models.BSTArray_Remove_RHandleType(index, 1);
         it = ModelIterator(models, index);
       }
     } else {
@@ -2260,9 +2260,23 @@ void BSTArray_ConditionalRemove_lambda_37f25bcc_bool(PendingModels &models, cons
     }
   }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_37f25bcc_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BSResource
 
 // @f4 0x140c82570
+namespace ns_BSTArray_ctor_NiTexture {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor_NiTexture(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ctor_NiTexture
+
+// @f4 0x140c82590
 namespace ns_BSTArray_ctor_ShaderReferenceEffect {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
@@ -2275,20 +2289,6 @@ Obj* BSTArray_ctor_ShaderReferenceEffect(Obj* self)
     return self;
 }
 }   // namespace ns_BSTArray_ctor_ShaderReferenceEffect
-
-// @f4 0x140c82590
-namespace ns_BSTArray_ctor_ShaderReferenceEffect_2 {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_ShaderReferenceEffect_2(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_ShaderReferenceEffect_2
 
 // @f4 0x140c82630
 namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_ctor {
@@ -2306,27 +2306,27 @@ void** ConcreteTempEffectFactory_ShaderReferenceEffect_10_ctor(void** object)
 }   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_ctor
 
 // @f4 0x140c82680
-namespace ns_BSTArray_dtor_ShaderReferenceEffect {
-void BSTArray_Clear_ShaderReferenceEffect(void*, unsigned char);
+namespace ns_BSTArray_dtor_NiTexture {
+void BSTArray_Clear_NiTexture(void*, unsigned char);
 void BSTArrayBase_dtor(unsigned char*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void BSTArray_dtor_ShaderReferenceEffect(void* apArg1)
+void BSTArray_dtor_NiTexture(void* apArg1)
 {
-    BSTArray_Clear_ShaderReferenceEffect(apArg1, 1);
+    BSTArray_Clear_NiTexture(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
-}   // namespace ns_BSTArray_dtor_ShaderReferenceEffect
+}   // namespace ns_BSTArray_dtor_NiTexture
 
 // @f4 0x140c826d0
-namespace ns_BSTTuple_dtor_ShaderReferenceEffect {
+namespace ns_BSTTuple_dtor_BSResource {
 struct EntryNode {
     uint64_t fields[4];
 };
 
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
-extern "C" void BSResource_EntryQueue_Push_ModelLoader_5(void* apQueue, EntryNode* apEntry);
+extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apQueue, EntryNode* apEntry);
 
 struct QueueSlot {
     EntryNode* pHead;
@@ -2334,7 +2334,7 @@ struct QueueSlot {
     uint64_t uiLock;
 
     void Push(EntryNode* apEntry) {
-        BSResource_EntryQueue_Push_ModelLoader_5(this, apEntry);
+        BSResource_EntryQueue_Push_NiTexture(this, apEntry);
     }
 };
 
@@ -2353,7 +2353,7 @@ struct EntryDBMgr {
     BucketQueue ReleaseQueue;
 };
 
-extern "C" EntryDBMgr* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" EntryDBMgr* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 struct RHandle {
     EntryNode* pEntry;
@@ -2364,13 +2364,13 @@ struct RHandle {
 RHandle::~RHandle() {
     EntryNode* entry = pEntry;
     if (entry) {
-        EntryDBMgr* db = BSTSingletonSDMBase_pinstanceS_23;
+        EntryDBMgr* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
             db->ReleaseQueue.Push(entry);
         }
     }
 }
-}   // namespace ns_BSTTuple_dtor_ShaderReferenceEffect
+}   // namespace ns_BSTTuple_dtor_BSResource
 
 // @f4 0x140c82730
 namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_dtor {
@@ -2400,15 +2400,15 @@ void ConcreteTempEffectFactory<ShaderReferenceEffect, 10>::ConcreteTempEffectFac
 }   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_dtor
 
 // @f4 0x140c827b0
-namespace ns_BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect {
+namespace ns_BSTTuple_scalar_deleting_dtor_BSResource {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
-void BSResource_EntryQueue_Push_ModelLoader_5(void*, void*);
+void BSResource_EntryQueue_Push_NiTexture(void*, void*);
 
 struct Tuple {
     void* entry;
@@ -2421,19 +2421,19 @@ struct DB {
     uint32_t counter;
 };
 
-void* BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect(Tuple* apArg1, uint32_t apArg2)
+void* BSTTuple_scalar_deleting_dtor_BSResource(Tuple* apArg1, uint32_t apArg2)
 {
     void* entry = apArg1->entry;
     if (entry != 0)
     {
-        DB* db = (DB*)BSTSingletonSDMBase_pinstanceS_23;
+        DB* db = (DB*)BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry) != 0)
         {
             uint32_t c = db->counter;
             const uint32_t& q = c + 0x3f;
             uint64_t idx = q % 64;
             uint64_t offset = (idx + idx * 2) * 8;
-            BSResource_EntryQueue_Push_ModelLoader_5((uint8_t*)db + 0x22700 + offset, entry);
+            BSResource_EntryQueue_Push_NiTexture((uint8_t*)db + 0x22700 + offset, entry);
         }
     }
     if ((apArg2 & 1) != 0)
@@ -2446,7 +2446,7 @@ void* BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect(Tuple* apArg1, uint32_
     }
     return apArg1;
 }
-}   // namespace ns_BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect
+}   // namespace ns_BSTTuple_scalar_deleting_dtor_BSResource
 
 // @f4 0x140c82860
 namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor {
@@ -2509,7 +2509,7 @@ void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags
 }   // namespace ns_ShaderReferenceEffect_scalar_deleting_dtor
 
 // @f4 0x140c82930
-namespace ns_BSTArray_Add_ShaderReferenceEffect {
+namespace ns_BSTArray_Add_NiTexture {
 // src: PC_PDB_2019 0x140c82930
 struct Handle { uint64_t h; };
 struct Tuple { Handle a; void* b; };
@@ -2530,10 +2530,10 @@ uint32_t Add(Array* self, Tuple* value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_ShaderReferenceEffect
+}   // namespace ns_BSTArray_Add_NiTexture
 
 // @f4 0x140c829a0
-namespace ns_BSTArray_AddUninitialized_ShaderReferenceEffect {
+namespace ns_BSTArray_AddUninitialized_NiTexture {
 struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTexture;  // BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>
 
 // BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>, BSTArrayHeapAllocator>
@@ -2548,14 +2548,14 @@ uint32_t BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResou
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_ShaderReferenceEffect
+}   // namespace ns_BSTArray_AddUninitialized_NiTexture
 
 // @f4 0x140c829e0
-namespace ns_BSTArray_Clear_ShaderReferenceEffect {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSTArray_Clear_NiTexture {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);               // ReleaseEntryAction
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void* bucket, void* entry); // EntryQueue::Push
+extern void BSResource_EntryQueue_Push_NiTexture(void* bucket, void* entry); // EntryQueue::Push
 
 // A 16-byte element of the array: a handle to the entry and a texture pointer.
 struct TextureElement {
@@ -2579,7 +2579,7 @@ struct TextureArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // BSTArray<BSTTuple<...>, BSTArrayHeapAllocator>::Clear  // src: PDB 1.10.155
-extern "C" void BSTArray_Clear_ShaderReferenceEffect(TextureArray* self, bool abFreeMemory)
+extern "C" void BSTArray_Clear_NiTexture(TextureArray* self, bool abFreeMemory)
 {
     TextureElement* pBuffer = (TextureElement*)self->data;
     if (pBuffer == nullptr)
@@ -2593,13 +2593,13 @@ extern "C" void BSTArray_Clear_ShaderReferenceEffect(TextureArray* self, bool ab
             void* entry = pBuffer->entry;
             if (entry != nullptr)
             {
-                EntryDbSingleton* db = (EntryDbSingleton*)BSTSingletonSDMBase_pinstanceS_23;
+                EntryDbSingleton* db = (EntryDbSingleton*)BSTSingletonSDMBase_pinstanceS_BSTextureDB;
                 if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
                 {
                     unsigned int uiIndex = db->uiStep + 63;
                     uiIndex &= 0x3F;
                     ReleaseBucket* bucket = &db->buckets[uiIndex];
-                    BSResource_EntryQueue_Push_ModelLoader_5(bucket, entry);
+                    BSResource_EntryQueue_Push_NiTexture(bucket, entry);
                 }
             }
             ++pBuffer;
@@ -2609,7 +2609,7 @@ extern "C" void BSTArray_Clear_ShaderReferenceEffect(TextureArray* self, bool ab
         self->Deallocate();
     self->size = 0;
 }
-}   // namespace ns_BSTArray_Clear_ShaderReferenceEffect
+}   // namespace ns_BSTArray_Clear_NiTexture
 
 // @f4 0x140c82a90
 namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_Create {
@@ -2651,7 +2651,7 @@ ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_c
 }   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_Create
 
 // @f4 0x140c82ae0
-namespace ns_BSTArray_DestructItems_ShaderReferenceEffect {
+namespace ns_BSTArray_DestructItems_NiTexture {
 template<class T> class NiPointer;
 class NiTexture;
 namespace BSTextureDB { struct DBTraits; }
@@ -2664,7 +2664,7 @@ namespace BSResource {
             ReleaseQueue buckets[64];
             volatile unsigned step;
             template<class T> void enqueue(T* entry, unsigned bucket) {
-                BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry);
+                BSResource_EntryQueue_Push_NiTexture(&buckets[bucket % 64], entry);
             }
             template<class T> void release(T* entry) { enqueue(entry, step + 63); }
         };
@@ -2681,13 +2681,13 @@ namespace BSResource {
 typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
 typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
 typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
-extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TextureEntry*);
-extern void BSResource_EntryQueue_Push_ModelLoader_5(TextureDB::ReleaseQueue*, TextureEntry*);
+extern void BSResource_EntryQueue_Push_NiTexture(TextureDB::ReleaseQueue*, TextureEntry*);
 
 template<> inline TextureHandle::~RHandleType() {
     if (entry) {
-        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         TextureEntry* released = entry;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
             db->releaseQueue.release(released);
@@ -2708,7 +2708,7 @@ void BSTArray<Item, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex,
     for (unsigned i = 0; i < aiCount; ++i)
         first[i].~Item();
 }
-}   // namespace ns_BSTArray_DestructItems_ShaderReferenceEffect
+}   // namespace ns_BSTArray_DestructItems_NiTexture
 
 // @f4 0x140c82ba0
 namespace ns_ShaderReferenceEffect_GetRTTI {
@@ -2770,7 +2770,7 @@ uint8_t ShaderReferenceEffect_IsInterfaceEffect(const void* object)
 }   // namespace ns_ShaderReferenceEffect_IsInterfaceEffect
 
 // @f4 0x140c82bf0
-namespace ns_BSTArray_MoveItems_ShaderReferenceEffect {
+namespace ns_BSTArray_MoveItems_RHandleType {
 struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTexture;  // BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>
 
 // BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>, BSTArrayHeapAllocator>
@@ -2783,12 +2783,12 @@ void BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_ShaderReferenceEffect
+}   // namespace ns_BSTArray_MoveItems_RHandleType
 
 // @f4 0x140c82c90
-namespace ns_BSTArray_Remove_ShaderReferenceEffect {
+namespace ns_BSTArray_Remove_RHandleType {
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, void *apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(void *self, void *apEntry);
 
 template<class T> class NiPointer;
 class NiTexture;
@@ -2802,7 +2802,7 @@ namespace BSResource {
             ReleaseQueue buckets[64];
             volatile unsigned step;
             template<class T> void enqueue(T* entry, unsigned bucket) {
-                BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry);
+                BSResource_EntryQueue_Push_NiTexture(&buckets[bucket % 64], entry);
             }
             template<class T> void release(T* entry) { enqueue(entry, step + 63); }
         };
@@ -2819,11 +2819,11 @@ namespace BSResource {
 typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
 typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
 typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
-extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 template<> inline TextureHandle::~RHandleType() {
     if (entry) {
-        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         TextureEntry* released = entry;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
             db->releaseQueue.release(released);
@@ -2836,7 +2836,7 @@ template<class T, class Allocator> class BSTArray : public Allocator, public BST
 };
 typedef BSTTuple<TextureHandle, NiPointer<NiTexture>*> Item;
 
-extern void BSTArray_DestructItems_ShaderReferenceEffect(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+extern void BSTArray_DestructItems_RHandleType(void* self, unsigned int aiStartIndex, unsigned int aiCount);
 
 template<>
 // src: PC_PDB_2019 0x140c82c90
@@ -2850,15 +2850,15 @@ void BSTArray<Item, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned ai
             size = 0;
         }
     } else {
-        BSTArray_DestructItems_ShaderReferenceEffect(this, aiIndex, aiHowMany);
+        BSTArray_DestructItems_RHandleType(this, aiIndex, aiHowMany);
         MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(Item));
         size -= aiHowMany;
     }
 }
-}   // namespace ns_BSTArray_Remove_ShaderReferenceEffect
+}   // namespace ns_BSTArray_Remove_RHandleType
 
 // @f4 0x140c82d70
-namespace ns_BSTArray_RemoveAt_ShaderReferenceEffect {
+namespace ns_BSTArray_RemoveAt_RHandleType {
 struct Entry {
     void* key;
     void* value;
@@ -2873,10 +2873,10 @@ struct Iterator {
 };
 
 struct EntryArray {
-    Iterator BSTArray_RemoveAt_ShaderReferenceEffect(Iterator pos);
+    Iterator BSTArray_RemoveAt_BSResource(Iterator pos);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
-    void BSTArray_Remove_ShaderReferenceEffect(uint32_t index, uint32_t count);
+    void BSTArray_Remove_RHandleType(uint32_t index, uint32_t count);
 
     Entry* Data() { return static_cast<Entry*>(allocator.data); }
 
@@ -2884,19 +2884,19 @@ struct EntryArray {
     BSTArrayBase base;
 };
 
-Iterator EntryArray::BSTArray_RemoveAt_ShaderReferenceEffect(Iterator pos)
+Iterator EntryArray::BSTArray_RemoveAt_BSResource(Iterator pos)
 {
     uint32_t index = IndexOf(pos);
-    BSTArray_Remove_ShaderReferenceEffect(index, 1);
+    BSTArray_Remove_RHandleType(index, 1);
     if (base.size == 0) {
         return Iterator(0);
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_RemoveAt_ShaderReferenceEffect
+}   // namespace ns_BSTArray_RemoveAt_RHandleType
 
 // @f4 0x140c82de0
-namespace ns_BSTArray_RemoveFast_ShaderReferenceEffect {
+namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect {
 struct Entry {
     void* key;
     void* value;
@@ -2911,10 +2911,10 @@ struct Iterator {
 };
 
 struct EntryArray {
-    Iterator BSTArray_RemoveFast_ShaderReferenceEffect(Iterator pos);
+    Iterator BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect(Iterator pos);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
-    void BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(uint32_t index, uint32_t count);
+    void BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2(uint32_t index, uint32_t count);
 
     Entry* Data() { return static_cast<Entry*>(allocator.data); }
 
@@ -2922,19 +2922,19 @@ struct EntryArray {
     BSTArrayBase base;
 };
 
-Iterator EntryArray::BSTArray_RemoveFast_ShaderReferenceEffect(Iterator pos)
+Iterator EntryArray::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect(Iterator pos)
 {
     uint32_t index = IndexOf(pos);
-    BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(index, 1);
+    BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2(index, 1);
     if (base.size == 0) {
         return Iterator(0);
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_RemoveFast_ShaderReferenceEffect
+}   // namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect
 
 // @f4 0x140c82e50
-namespace ns_BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect {
+namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2 {
 // Stand-in for the array owner (Q5 flagged until include/ has the class).
 class Array {
 public:
@@ -2942,12 +2942,12 @@ public:
     uint64_t unk08;      // +0x08
     BSTArrayBase base;   // +0x10
 
-    void BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(int a2, int a3);
+    void BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2(int a2, int a3);
 };
 
-extern void BSTArray_DestructItems_ShaderReferenceEffect(Array*, int, int);
+extern void BSTArray_DestructItems_RHandleType(Array*, int, int);
 
-void Array::BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(int a2, int a3)
+void Array::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2(int a2, int a3)
 {
     uint32_t t = base.size;
     uint32_t n = (uint32_t)a3;
@@ -2955,11 +2955,11 @@ void Array::BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(int a2, int a3
     if (t < (uint32_t)a3) {
         n = t;
     }
-    BSTArray_DestructItems_ShaderReferenceEffect(this, a2, a3);
+    BSTArray_DestructItems_RHandleType(this, a2, a3);
     base.MoveItems(items, a2, base.size - n, n, 0x10);
     base.size -= a3;
 }
-}   // namespace ns_BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect
+}   // namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2
 
 // @f4 0x140c82f00
 namespace ns_ShaderReferenceEffect_SetInterfaceEffect {
@@ -2986,7 +2986,7 @@ void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
 }   // namespace ns_BSEffectShaderData_SetNodeFilterFunction
 
 // @f4 0x140c82f30
-namespace ns_BSTArray_begin_ShaderReferenceEffect {
+namespace ns_BSTArray_begin_RHandleType {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
 struct Owner {
     void* unk00;       // +0x00
@@ -2994,7 +2994,7 @@ struct Owner {
     uint32_t f10;      // +0x10
 };
 
-void* BSTArray_begin_ShaderReferenceEffect(Owner* self, void** dst)
+void* BSTArray_begin_RHandleType(Owner* self, void** dst)
 {
     if (self->f10 == 0) {
         *dst = 0;
@@ -3003,10 +3003,10 @@ void* BSTArray_begin_ShaderReferenceEffect(Owner* self, void** dst)
     *dst = self->unk00;
     return dst;
 }
-}   // namespace ns_BSTArray_begin_ShaderReferenceEffect
+}   // namespace ns_BSTArray_begin_RHandleType
 
 // @f4 0x140c82f50
-namespace ns_BSTArray_end_ShaderReferenceEffect {
+namespace ns_BSTArray_end_RHandleType {
 struct SourceStruct {
     uint64_t unk_0x00;
     uint64_t unk_0x08;
@@ -3014,7 +3014,7 @@ struct SourceStruct {
     uint32_t unk_0x14;
 };
 
-extern "C" uint64_t* BSTArray_end_ShaderReferenceEffect(SourceStruct* self, uint64_t* dest) {
+extern "C" uint64_t* BSTArray_end_RHandleType(SourceStruct* self, uint64_t* dest) {
     uint32_t count = self->unk_0x10;
 
     if (count == 0) {
@@ -3026,7 +3026,7 @@ extern "C" uint64_t* BSTArray_end_ShaderReferenceEffect(SourceStruct* self, uint
 
     return dest;
 }
-}   // namespace ns_BSTArray_end_ShaderReferenceEffect
+}   // namespace ns_BSTArray_end_RHandleType
 
 // @f4 0x142a982c0
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect {
@@ -3060,59 +3060,59 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ShaderReferenceEffect
 
 // @f4 0x142a98300
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect
 
 // @f4 0x142a98310
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect
 
 // @f4 0x142a98320
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect
 
 // @f4 0x142a98330
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect
 
 // @f4 0x142a98340
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect
 
 // @f4 0x142a98350
 namespace ns_init_ShaderReferenceEffect_ms_RTTI {
@@ -3155,11 +3155,11 @@ void init_DEG_1_ShaderReferenceEffect()
 // @f4 0x142a983b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect {
 extern unsigned char EmptyIdentifierSC_ShaderReferenceEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ShaderReferenceEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ShaderReferenceEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect
 
@@ -3265,12 +3265,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -3282,49 +3282,49 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect
 
 // @f4 0x142bd5f70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect
 
 // @f4 0x142bd5f80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect
 
 // @f4 0x142bd5f90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect
 
 // @f4 0x142bd5fa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect
 
 // @f4 0x142bd5fb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect
 
 // @f4 0x142bd5fc0
 namespace ns_atexit_sDefaultMagicShaderEffectFactory {

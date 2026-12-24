@@ -197,7 +197,7 @@ public:
 
     static Pathing* pinstanceS;
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 template <class THandle>
 class BSPointerHandleManager
@@ -346,7 +346,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             dist = (dist > fZero) ? dist : fZero;
 
             NiPoint3 nearPt;
-            if (dist > fCombatFollowTargetCheckNearPathDistanceThreshold_uValue_str && CombatPathUtilities::GetCurrentPath(*pactor, path) && CombatPathUtilities::CheckLocationNearPathWrap(path, BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(ptarget), fCombatFollowTargetCheckNearPathDistance_uValue_str + fDistance, nearPt))
+            if (dist > fCombatFollowTargetCheckNearPathDistanceThreshold_uValue_str && CombatPathUtilities::GetCurrentPath(*pactor, path) && CombatPathUtilities::CheckLocationNearPathWrap(path, BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(ptarget), fCombatFollowTargetCheckNearPathDistance_uValue_str + fDistance, nearPt))
             {
                 dist = fZero;
             }

@@ -10,23 +10,23 @@
 #include "NiPoint3.h"
 
 // @f4 0x14018f7d0
-namespace ns_lambda_3917b636_operator_call_BGSGrassManager {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSGrassManager(const uint32_t& key, void* const& item)
+bool BGSGrassManager_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSGrassManager
+}   // namespace ns_BGSGrassManager_lambda_3917b636_operator_call
 
 // @f4 0x14018f820
-namespace ns_lambda_4b841932_operator_call_BGSGrassManager {
+namespace ns_BGSGrassManager_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -34,23 +34,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSGrassManager(void* context, ManagedObject* const& object)
+bool BGSGrassManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSGrassManager
+}   // namespace ns_BGSGrassManager_lambda_4b841932_operator_call
 
 // @f4 0x14018f870
 namespace ns_BGSQueuedGrassModelHandles_ctor {
@@ -69,26 +69,26 @@ struct BGSQueuedGrassModelHandles {
 };
 
 // vtables of the collection base and of BGSQueuedGrassModelHandles (primary, PostFlushNotify) (src: RTTI)
-extern const void* const BSQueuedResourceCollection_vftable[];
-extern const void* const BSQueuedResourceCollection_vftable_2[];
-extern const void* const BGSQueuedGrassModelHandles_vftable[];
-extern const void* const BGSQueuedGrassModelHandles_vftable_2[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
+extern const void* const BGSQueuedGrassModelHandles_vftable_QueuedFile[];
+extern const void* const BGSQueuedGrassModelHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(BGSQueuedGrassModelHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BGSQueuedGrassModelHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BGSQueuedGrassModelHandles (BSQueuedResourceCollection constructor inlined)
 BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassModelHandles* handles, void* arg1, void* arg2)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(handles, arg1, arg2, true);
-    handles->vtable = BSQueuedResourceCollection_vftable;
-    handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_2;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, true);
+    handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
+    handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
     handles->unkc8 = -1;
-    handles->vtable = BGSQueuedGrassModelHandles_vftable;
-    handles->postFlushNotifyVtable = BGSQueuedGrassModelHandles_vftable_2;
+    handles->vtable = BGSQueuedGrassModelHandles_vftable_QueuedFile;
+    handles->postFlushNotifyVtable = BGSQueuedGrassModelHandles_vftable_BSResource;
     return handles;
 }
 }   // namespace ns_BGSQueuedGrassModelHandles_ctor
@@ -112,11 +112,11 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint64_t BSTSingletonSDMBase_pinstanceS_29;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor(uint8_t *);
-void BSTScatterTableBase_dtor_BGSGrassManager_3(uint8_t *);
+void BSTScatterTableBase_dtor_GrassType(uint8_t *);
 
 inline uint32_t decref_19(int64_t * v1, int64_t * v4)
 {
@@ -134,8 +134,8 @@ void BGSGrassManager_dtor(uint8_t *self)
     uint8_t *v3;
     int64_t *v4;
 
-    w_v2.v = etMemContextS_2;
-    etMemContextS_2 = 0x20;
+    w_v2.v = etMemContextS;
+    etMemContextS = 0x20;
     ((BGSGrassManager *)(self))->Clear();
     v3 = *(uint8_t **)(self + 0x78);
     if (v3 != (uint8_t *)0x0) {
@@ -144,15 +144,15 @@ void BGSGrassManager_dtor(uint8_t *self)
         }
         ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
     }
-    etMemContextS_2 = w_v2.v;
+    etMemContextS = w_v2.v;
     v4 = *(int64_t **)(self + 0x60);
     if (v4 != (int64_t *)0x0) {
         v1 = v4 + 1;
         decref_19(v1, v4);
     }
     BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor ((uint8_t *)(self + 0x40));
-    BSTScatterTableBase_dtor_BGSGrassManager_3 ((uint8_t *)(self + 0x10));
-    BSTSingletonSDMBase_pinstanceS_29 = 0;
+    BSTScatterTableBase_dtor_GrassType ((uint8_t *)(self + 0x10));
+    BSTSingletonSDMBase_pinstanceS_BGSGrassManager = 0;
     return;
 }
 }   // namespace ns_BGSGrassManager_dtor
@@ -267,7 +267,7 @@ public:
 extern void TESObjectCELL_GetDataXandY(const TESObjectCELL *, int &, int &);
 extern GrassArray<CellGrassData *> *ExtraDataList_GetGrassHandleArray(ExtraDataList *, bool);
 extern CellGrassData *TESObjectCELL_GetGrassData(TESObjectCELL *, BSInstanceTriShape *);
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 class BSIOStreamTraits {
 public:
   void *spStream;
@@ -314,7 +314,7 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
   bool loaded = false;
   char pfilename[260];
   TESWorldSpace *world = arCell.world();
-  BSsprintf_char_u_int64_char(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid",
+  BSsprintf_char_uint64(pfilename, sizeof(pfilename), "Grass\\%sx%04dy%04d.gid",
                 world->methods->editorID(world), icellx, icelly);
   BSIStream is(pfilename, 0, false);
   if (is.traits.bValid) {
@@ -508,7 +508,7 @@ public:
 };
 
 ItemArray* ExtraDataList_GetGrassHandleArray(void* owner, uint32_t arg);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 bool Registry::Lookup(const Item* item, uint32_t hash, SlotTable**& binding)
 {
@@ -539,7 +539,7 @@ void Registry::BGSGrassManager_ShowCellGrass(Source* source, bool flag)
     for (uint32_t i = 0; i < array->size; ++i) {
         Item* item = array->data[i];
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, item->key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, item->key, 0);
         SlotTable** binding;
         if (Lookup(item, hash, binding)) {
             SlotTable* table = *binding;
@@ -618,20 +618,20 @@ struct FileNameHash
     uint32_t extension;
 };
 
-extern ResourceId CellGrassDir_BGSGrassManager;
+extern ResourceId CellGrassDir;
 
-ResourceId* BSResource_ID_ctor_char(ResourceId* id, const char* path);
+ResourceId* BSResource_ID_ctor_char_BSResourceID(ResourceId* id, const char* path);
 FileNameHash* BSResource_FileID_ctor_char(FileNameHash* hash, const char* name);
 void BSResource_SDirectory2_ReplicateDirTo(const ResourceId* path, const ResourceId* replacement, bool matchExtension, uint32_t extension);
 
 void BGSGrassManager_CreateCellGrassDirectory()
 {
     ResourceId grassDirectory;
-    BSResource_ID_ctor_char(&grassDirectory, "meshes\\landscape\\grass\\");
+    BSResource_ID_ctor_char_BSResourceID(&grassDirectory, "meshes\\landscape\\grass\\");
 
     FileNameHash nifName;
     const FileNameHash* nif = BSResource_FileID_ctor_char(&nifName, ".nif");
-    BSResource_SDirectory2_ReplicateDirTo(&grassDirectory, &CellGrassDir_BGSGrassManager, true, nif->extension);
+    BSResource_SDirectory2_ReplicateDirTo(&grassDirectory, &CellGrassDir, true, nif->extension);
 }
 }   // namespace ns_BGSGrassManager_CreateCellGrassDirectory
 
@@ -675,7 +675,7 @@ struct Arg1
 
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-unsigned int ReadFromBuffer_u_char_u_char_void_u_int(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+unsigned int ReadFromBuffer(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	unsigned __int64 v0 = apArg1->u0;
 	if (v0 < auiArg0)
@@ -695,64 +695,64 @@ unsigned int ReadFromBuffer_u_char_u_char_void_u_int(unsigned __int64 auiArg0, A
 }   // namespace ns_ReadFromBuffer
 
 // @f4 0x140193410
-namespace ns_lambda_e7c8f72a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSGrassManager_lambda_e7c8f72a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_e7c8f72a_operator_call(const uint32_t& key, void* const& item)
+bool BGSGrassManager_lambda_e7c8f72a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_e7c8f72a_operator_call
+}   // namespace ns_BGSGrassManager_lambda_e7c8f72a_operator_call
 
 // @f4 0x140193490
-namespace ns_lambda_ac16a980_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSGrassManager_lambda_ac16a980_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ac16a980_operator_call(const uint32_t& key, void* const& item)
+bool BGSGrassManager_lambda_ac16a980_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ac16a980_operator_call
+}   // namespace ns_BGSGrassManager_lambda_ac16a980_operator_call
 
 // @f4 0x140193560
-namespace ns_lambda_37513625_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSGrassManager_lambda_37513625_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_37513625_operator_call(void*, void* entry)
+bool BGSGrassManager_lambda_37513625_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_37513625_operator_call
+}   // namespace ns_BGSGrassManager_lambda_37513625_operator_call
 
 // @f4 0x140193580
-namespace ns_lambda_37513625_helper_func_cdecl {
+namespace ns_BGSGrassManager_lambda_37513625_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_37513625_helper_func_cdecl(void** handle)
+bool BGSGrassManager_lambda_37513625_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_37513625_helper_func_cdecl
+}   // namespace ns_BGSGrassManager_lambda_37513625_helper_func_cdecl
 
 // @f4 0x1401935f0
-namespace ns_lambda_ab5d7a4d_operator_call {
+namespace ns_BGSGrassManager_lambda_ab5d7a4d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -760,26 +760,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ab5d7a4d_operator_call(void* context, ManagedObject* const& object)
+bool BGSGrassManager_lambda_ab5d7a4d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ab5d7a4d_operator_call
+}   // namespace ns_BGSGrassManager_lambda_ab5d7a4d_operator_call
 
 // @f4 0x140193640
-namespace ns_lambda_ab5d7a4d_helper_func_cdecl {
+namespace ns_BGSGrassManager_lambda_ab5d7a4d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -787,26 +787,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ab5d7a4d_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGrassManager_lambda_ab5d7a4d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ab5d7a4d_helper_func_cdecl
+}   // namespace ns_BGSGrassManager_lambda_ab5d7a4d_helper_func_cdecl
 
 // @f4 0x1401936c0
-namespace ns_BSResource_REntryCache_Acquire_BGSGrassManager {
+namespace ns_BSResource_REntryCache_Acquire_NiNode_BSModelDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 class MemoryManager {
 public:
@@ -854,9 +854,9 @@ struct StreamPtr {
   Stream *pPtr;
 };
 struct EntryBase;
-void BSResource_EntryBase_ctor_BSResource_ID(EntryBase *, const ID &);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase *, const ID &);
 struct EntryBase {
-  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResource_ID(this, arID); }
+  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID); }
 
   ID NameID;
   BSTAtomicValue<volatile unsigned> Ctrl;
@@ -947,10 +947,10 @@ typedef EntryCacheTraits<
     Traits;
 typedef Traits::ResourceEntry ResourceEntry;
 typedef REntryCache<Traits> Cache;
-extern ResourceEntry BSResource_REntryCache_deadbeef_6;
-ResourceEntry **BSResource_REntryCache_Search_BGSGrassManager(Cache *, const ID &, ResourceEntry *);
-ResourceEntry *BSResource_REntryCache_Create_BGSGrassManager(Cache *, const ID &);
-void BSResource_REntryCache_RemoveTombstones_BGSGrassManager(Cache *);
+extern ResourceEntry BSResource_REntryCache_deadbeef_NiNode;
+ResourceEntry **BSResource_REntryCache_Search_NiNode(Cache *, const ID &, ResourceEntry *);
+ResourceEntry *BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(Cache *, const ID &);
+void BSResource_REntryCache_RemoveTombstones_NiNode(Cache *);
 
 // src: PC_PDB_2019 0x1401936c0
 template <>
@@ -961,12 +961,12 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
   BSSafeSleep spins;
   do {
     AcquireReadCtrl(spins);
-    ResourceEntry **slot = BSResource_REntryCache_Search_BGSGrassManager(this, arID, &BSResource_REntryCache_deadbeef_6);
+    ResourceEntry **slot = BSResource_REntryCache_Search_NiNode(this, arID, &BSResource_REntryCache_deadbeef_NiNode);
     ResourceEntry *old = 0;
     unsigned reused = 0;
     if (slot) {
       old = *slot;
-      reused = old == &BSResource_REntryCache_deadbeef_6;
+      reused = old == &BSResource_REntryCache_deadbeef_NiNode;
     }
     if (!reused && old) {
       old->Ctrl.increment();
@@ -977,10 +977,10 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
       if (!TryAcquireWriteOrResetCtrl(spins)) {
         continue;
       }
-      result = BSResource_REntryCache_Create_BGSGrassManager(this, arID);
+      result = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(this, arID);
       arFunctor(*result);
       if (TableSize > 32 && TombstoneCount > TableSize / 2) {
-        BSResource_REntryCache_RemoveTombstones_BGSGrassManager(this);
+        BSResource_REntryCache_RemoveTombstones_NiNode(this);
         insert(ppTable, TableSize, result);
       } else {
         *slot = result;
@@ -1000,7 +1000,7 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
       memset(slots, 0, size_t(count) * sizeof(*slots));
       for (unsigned i = 0; i < TableSize; ++i) {
         ResourceEntry *old = ppTable[i];
-        if (old && old != &BSResource_REntryCache_deadbeef_6)
+        if (old && old != &BSResource_REntryCache_deadbeef_NiNode)
           insert(slots, count, old);
       }
       result = new ResourceEntry(arID);
@@ -1020,10 +1020,10 @@ ResourceEntry *Cache::Acquire<void(const ResourceEntry &)>(
   return result;
 }
 } // namespace BSResource
-}   // namespace ns_BSResource_REntryCache_Acquire_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_Acquire_NiNode_BSModelDB
 
 // @f4 0x140193a50
-namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4 {
+namespace ns_BSResource_REntryCache_Acquire_lambda_94f3b8e4 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 class MemoryManager {
 public:
@@ -1075,9 +1075,9 @@ class Cursor;
 bool Retrieve(Cursor &, StreamPtr &);
 } // namespace SDirectory2
 struct EntryBase;
-void BSResource_EntryBase_ctor_BSResource_ID(EntryBase *, const ID &);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase *, const ID &);
 struct EntryBase {
-  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResource_ID(this, arID); }
+  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID); }
 
   ID NameID;
   BSTAtomicValue<volatile unsigned> Ctrl;
@@ -1181,10 +1181,10 @@ public:
 };
 namespace BSResource {
 
-extern ResourceEntry BSResource_REntryCache_deadbeef_6;
-ResourceEntry **BSResource_REntryCache_Search_BGSGrassManager(Cache *, const ID &, ResourceEntry *);
-ResourceEntry *BSResource_REntryCache_Create_BGSGrassManager(Cache *, const ID &);
-void BSResource_REntryCache_RemoveTombstones_BGSGrassManager(Cache *);
+extern ResourceEntry BSResource_REntryCache_deadbeef_NiNode;
+ResourceEntry **BSResource_REntryCache_Search_NiNode(Cache *, const ID &, ResourceEntry *);
+ResourceEntry *BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(Cache *, const ID &);
+void BSResource_REntryCache_RemoveTombstones_NiNode(Cache *);
 
 // src: PC_PDB_2019 0x140193a50
 template <>
@@ -1195,12 +1195,12 @@ ResourceEntry *Cache::Acquire<lambda_94f3b8e40301ab4a3ff1ae6b97e1f822>(
   BSSafeSleep spins;
   do {
     AcquireReadCtrl(spins);
-    ResourceEntry **slot = BSResource_REntryCache_Search_BGSGrassManager(this, arID, &BSResource_REntryCache_deadbeef_6);
+    ResourceEntry **slot = BSResource_REntryCache_Search_NiNode(this, arID, &BSResource_REntryCache_deadbeef_NiNode);
     ResourceEntry *old = 0;
     unsigned reused = 0;
     if (slot) {
       old = *slot;
-      reused = old == &BSResource_REntryCache_deadbeef_6;
+      reused = old == &BSResource_REntryCache_deadbeef_NiNode;
     }
     if (!reused && old) {
       old->Ctrl.increment();
@@ -1211,10 +1211,10 @@ ResourceEntry *Cache::Acquire<lambda_94f3b8e40301ab4a3ff1ae6b97e1f822>(
       if (!TryAcquireWriteOrResetCtrl(spins)) {
         continue;
       }
-      result = BSResource_REntryCache_Create_BGSGrassManager(this, arID);
+      result = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(this, arID);
       arFunctor(*result);
       if (TableSize > 32 && TombstoneCount > TableSize / 2) {
-        BSResource_REntryCache_RemoveTombstones_BGSGrassManager(this);
+        BSResource_REntryCache_RemoveTombstones_NiNode(this);
         insert(ppTable, TableSize, result);
       } else {
         *slot = result;
@@ -1234,7 +1234,7 @@ ResourceEntry *Cache::Acquire<lambda_94f3b8e40301ab4a3ff1ae6b97e1f822>(
       memset(slots, 0, size_t(count) * sizeof(*slots));
       for (unsigned i = 0; i < TableSize; ++i) {
         ResourceEntry *const &old = ppTable[i];
-        if (old && old != &BSResource_REntryCache_deadbeef_6)
+        if (old && old != &BSResource_REntryCache_deadbeef_NiNode)
           insert(slots, count, old);
       }
       result = new ResourceEntry(arID);
@@ -1254,7 +1254,7 @@ ResourceEntry *Cache::Acquire<lambda_94f3b8e40301ab4a3ff1ae6b97e1f822>(
   return result;
 }
 } // namespace BSResource
-}   // namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4
+}   // namespace ns_BSResource_REntryCache_Acquire_lambda_94f3b8e4
 
 // @f4 0x140193e00
 namespace ns_BSTArray_Add_BSInstanceTriShape {
@@ -1319,7 +1319,7 @@ extern "C" void AllocateSufficient_CellGrassData_BSTArrayHeapAllocator(EightByte
 }   // namespace ns_AllocateSufficient_CellGrassData_BSTArrayHeapAllocator
 
 // @f4 0x140193ef0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_GrassType {
 struct PointerMapEntry
 {
     const void* key;
@@ -1343,7 +1343,7 @@ struct RemovalOutput
     void Store(void* value) const { *destination = value; }
 };
 
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(PointerMap* map, PointerMapEntry* entries, uint32_t hash, const void* const& key, const RemovalOutput& output)
+bool BSTScatterTableKernel_ConditionalRemoveAt_GrassType(PointerMap* map, PointerMapEntry* entries, uint32_t hash, const void* const& key, const RemovalOutput& output)
 {
     bool removed = false;
     if (entries)
@@ -1385,10 +1385,10 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(PointerMap* map, 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_GrassType
 
 // @f4 0x140194040
-namespace ns_BSTScatterTableKernel_GetAt_BGSGrassManager {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager {
 struct BucketNode {
     unsigned long long key;                   // +0x00
     unsigned long long value;                 // +0x08
@@ -1403,7 +1403,7 @@ struct HashMapCtl {
     BucketNode* end;                          // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_BGSGrassManager(HashMapCtl* map, BucketNode** table, unsigned int want,
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager(HashMapCtl* map, BucketNode** table, unsigned int want,
                    const unsigned long long* keyp, unsigned long long* outValue)
 {
     BucketNode* hit = NULL;
@@ -1428,11 +1428,11 @@ bool BSTScatterTableKernel_GetAt_BGSGrassManager(HashMapCtl* map, BucketNode** t
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGrassManager
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager
 
 // @f4 0x1401940b0
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_void_NiObject_NiObject_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1447,7 +1447,7 @@ struct ScatterTableCounts {
 };
 #endif
 
-void BSTScatterTableBase_KillTable_void_NiObject_NiObject_bool(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_BGSGrassManager(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -1475,12 +1475,12 @@ void BSTScatterTableBase_KillTable_void_NiObject_NiObject_bool(unsigned char* ta
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_NiObject_NiObject_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140194170
-namespace ns_BSTScatterTableBase_KillTable_void_NiObject_bool_bool {
-// BSTScatterTableBase_KillTable_void_NiObject_bool_bool: clears a hash map. Every occupied entry is passed to a_visitor and unlinked.
+namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager_2 {
+// BSTScatterTableBase_KillTable_BGSGrassManager_2: clears a hash map. Every occupied entry is passed to a_visitor and unlinked.
 // When a_release is set the entry block goes back to the pool. The free and good counts are
 // reset to the remaining capacity.
 
@@ -1525,7 +1525,7 @@ struct NameMap
     NameEntry* entries;
 };
 
-void BSTScatterTableBase_KillTable_void_NiObject_bool_bool(NameMap* a_map, EntryVisitor a_visitor, bool a_release)
+void BSTScatterTableBase_KillTable_BGSGrassManager_2(NameMap* a_map, EntryVisitor a_visitor, bool a_release)
 {
     NameEntry* entry = a_map->entries;
     if (entry) {
@@ -1553,11 +1553,11 @@ void BSTScatterTableBase_KillTable_void_NiObject_bool_bool(NameMap* a_map, Entry
     a_map->free = a_map->capacity;
     a_map->good = a_map->capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_NiObject_bool_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager_2
 
 // @f4 0x140194230
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_void_u_int64_GrassType_bool {
+namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -1572,7 +1572,7 @@ struct ScatterTableCounts {
 };
 #endif
 
-void BSTScatterTableBase_KillTable_void_u_int64_GrassType_bool(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -1600,11 +1600,11 @@ void BSTScatterTableBase_KillTable_void_u_int64_GrassType_bool(unsigned char* ta
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int64_GrassType_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1401942f0
-namespace ns_BSTScatterTableBase_KillTable_BSContainer_HashMapDeleter_u_int64_GrassType_bool {
+namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer {
 struct HeldObject;
 struct OwnedObject;
 
@@ -1636,7 +1636,7 @@ void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Releases every node of the table and optionally frees its bucket array.
-void BSTScatterTableBase_KillTable_BSContainer_HashMapDeleter_u_int64_GrassType_bool(HashTable* table, void* unused, bool freeBuckets)
+void BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer(HashTable* table, void* unused, bool freeBuckets)
 {
     HashEntry* entry = table->buckets;
     if (entry != 0)
@@ -1670,10 +1670,10 @@ void BSTScatterTableBase_KillTable_BSContainer_HashMapDeleter_u_int64_GrassType_
     table->limit = table->count;
     table->unk0C = table->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_BSContainer_HashMapDeleter_u_int64_GrassType_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer
 
 // @f4 0x140194400
-namespace ns_BSTScatterTableKernel_SetAt_BGSGrassManager {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -1689,8 +1689,8 @@ struct ScatterTableEntry {
 
 struct BSTScatterTable;
 
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSGrassManager(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_GrassType(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -1700,14 +1700,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSGrassManager(
+    bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSGrassManager(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -1731,10 +1731,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSGrassManager(
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGrassManager(this, entries);
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_GrassType(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1758,10 +1758,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSGrassManager(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGrassManager
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor
 
 // @f4 0x140194570
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSGrassManager {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -1770,59 +1770,59 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_BGSGrassManager(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSGrassManager(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_GrassType(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSGrassManager(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGrassManager(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSGrassManager(table);
+    while (!BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_GrassType(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSGrassManager
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel
 
 // @f4 0x1401946c0
 namespace ns_BSTDefaultScatterTable_unsigned_int64_GrassType_ctor {
-void BSTScatterTableBase_ctor_BGSGrassManager(void* apThis);
+void BSTScatterTableBase_ctor_GrassType(void* apThis);
 
 void* BSTDefaultScatterTable_unsigned_int64_GrassType_ctor(void* apThis)
 {
-	BSTScatterTableBase_ctor_BGSGrassManager(apThis);
+	BSTScatterTableBase_ctor_GrassType(apThis);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int64_GrassType_ctor
 
 // @f4 0x140194720
 namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_BGSGrassManager(void*);
+void BSTScatterTableBase_ctor_GrassType(void*);
 
 void* BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BGSGrassManager(ptr);
+    BSTScatterTableBase_ctor_GrassType(ptr);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor
 
 // @f4 0x140194780
-namespace ns_BSTHashMapBase_ctor_BGSGrassManager {
-void BSTScatterTableBase_ctor_BGSGrassManager(void*);
+namespace ns_BSTHashMapBase_ctor_GrassType {
+void BSTScatterTableBase_ctor_GrassType(void*);
 
-void* BSTHashMapBase_ctor_BGSGrassManager(void* apArg1)
+void* BSTHashMapBase_ctor_GrassType(void* apArg1)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BGSGrassManager(ptr);
+    BSTScatterTableBase_ctor_GrassType(ptr);
     return apArg1;
 }
-}   // namespace ns_BSTHashMapBase_ctor_BGSGrassManager
+}   // namespace ns_BSTHashMapBase_ctor_GrassType
 
 // @f4 0x1401947a0
-namespace ns_BSTObjectArena_ctor_BGSGrassManager {
+namespace ns_BSTObjectArena_ctor_NiNode {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -1837,7 +1837,7 @@ struct Object
     int32_t field7;
 };
 
-void* BSTObjectArena_ctor_BGSGrassManager(void* apArg1)
+void* BSTObjectArena_ctor_NiNode(void* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
@@ -1850,22 +1850,22 @@ void* BSTObjectArena_ctor_BGSGrassManager(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_BGSGrassManager
+}   // namespace ns_BSTObjectArena_ctor_NiNode
 
 // @f4 0x140194820
-namespace ns_BSTScatterTable_ctor_BGSGrassManager {
-void BSTScatterTableBase_ctor_BGSGrassManager(void* apThis);
+namespace ns_BSTScatterTable_ctor_GrassType {
+void BSTScatterTableBase_ctor_GrassType(void* apThis);
 
-void* BSTScatterTable_ctor_BGSGrassManager(void* apThis)
+void* BSTScatterTable_ctor_GrassType(void* apThis)
 {
-	BSTScatterTableBase_ctor_BGSGrassManager(apThis);
+	BSTScatterTableBase_ctor_GrassType(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTScatterTable_ctor_BGSGrassManager
+}   // namespace ns_BSTScatterTable_ctor_GrassType
 
 // @f4 0x140194880
-namespace ns_BSTScatterTableBase_ctor_BGSGrassManager {
-extern char BSTScatterTableKernel_deadbeef_37;
+namespace ns_BSTScatterTableBase_ctor_GrassType {
+extern char BSTScatterTableKernel_deadbeef_GrassType;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* manager, void* state);
@@ -1888,7 +1888,7 @@ struct Table {
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_BGSGrassManager(Table* table, uint32_t requested)
+Table* BSTScatterTableBase_ctor_GrassType(Table* table, uint32_t requested)
 {
     uint32_t capacity;
     if (requested != 0) {
@@ -1905,7 +1905,7 @@ Table* BSTScatterTableBase_ctor_BGSGrassManager(Table* table, uint32_t requested
     table->count = capacity;
     table->capacity = capacity;
     table->mask = capacity;
-    table->field_10 = &BSTScatterTableKernel_deadbeef_37;
+    table->field_10 = &BSTScatterTableKernel_deadbeef_GrassType;
     Entry* entries;
     if (requested != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1928,10 +1928,10 @@ Table* BSTScatterTableBase_ctor_BGSGrassManager(Table* table, uint32_t requested
     }
     return table;
 }
-}   // namespace ns_BSTScatterTableBase_ctor_BGSGrassManager
+}   // namespace ns_BSTScatterTableBase_ctor_GrassType
 
 // @f4 0x140194ab0
-namespace ns_BSResource_Entry_ctor_BGSGrassManager {
+namespace ns_BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB {
 struct Object
 {
     uint8_t unknown000[0x18];
@@ -1940,20 +1940,20 @@ struct Object
     uint32_t unknown028;
 };
 
-void BSResource_EntryBase_ctor_BSResource_ID(Object* object);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* object);
 
-Object* BSResource_Entry_ctor_BGSGrassManager(Object* object)
+Object* BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB(Object* object)
 {
-    BSResource_EntryBase_ctor_BSResource_ID(object);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(object);
     object->unknown018 = 0;
     object->unknown020 = 0;
     object->unknown028 = 0;
     return object;
 }
-}   // namespace ns_BSResource_Entry_ctor_BGSGrassManager
+}   // namespace ns_BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB
 
 // @f4 0x140194bf0
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_BSModelDB_DBTraits_ArgsType {
+namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSModelDB_ArgsType {
 // src: PC_PDB_2019 type information
 class BSStringPool
 {
@@ -2026,7 +2026,7 @@ namespace BSResource
     {
     }
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_BSModelDB_DBTraits_ArgsType
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSModelDB_ArgsType
 
 // @f4 0x140194c80
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BGSGrassManager {
@@ -2105,13 +2105,13 @@ namespace ns_CellGrassData_ctor {
 // the array member (element count, then heap allocator).  Neither BSTArrayBase constructor is
 // declared in include/BSTArray.h yet, so both are called by placeholder, as that header asks.
 
-void BSFixedString_ctor_void(void* apThis);   // constructor of the member at +0x08
+void BSFixedString_ctor(void* apThis);   // constructor of the member at +0x08
 
 struct MemberCtor
 {
-	void BSFixedString_ctor_void();
+	void BSFixedString_ctor();
 	void* m_pData;      // +0x00
-	MemberCtor() { BSFixedString_ctor_void(); }
+	MemberCtor() { BSFixedString_ctor(); }
 };
 
 struct ArrayCountCtor
@@ -2138,10 +2138,10 @@ struct ArrayPair
 	HeapCtor       m_alloc;   // +0x10
 };
 
-class C_140194d10
+class LocalC
 {
 public:
-	C_140194d10();
+	LocalC();
 
 	unsigned char m_auPad00[0x08];
 	MemberCtor m_m08;        // +0x08
@@ -2149,14 +2149,14 @@ public:
 	ArrayPair   m_arr;       // +0x18
 };
 
-C_140194d10::C_140194d10()
+LocalC::LocalC()
 	: m_q10(0)
 {
 }
 }   // namespace ns_CellGrassData_ctor
 
 // @f4 0x140194d70
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSGrassManager {
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_2 {
 struct Object
 {
     uint64_t unknown000;
@@ -2164,22 +2164,22 @@ struct Object
     uint32_t unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString_2(uint8_t* destination, uint8_t* source);
+void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BGSGrassManager(Object* destination, Object* source)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_2(Object* destination, Object* source)
 {
     destination->unknown000 = source->unknown000;
     source->unknown000 = 0;
-    BSFixedString_ctor_BSFixedString_2(destination->unknown008, source->unknown008);
+    BSFixedString_ctor_3(destination->unknown008, source->unknown008);
     destination->unknown010 = source->unknown010;
     source->unknown010 = 0xffffffff;
     return destination;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSGrassManager
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_2
 
 // @f4 0x140194dc0
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSGrassManager_2 {
-void BSFixedString_ctor_BSFixedString_2(void* object, void* context);
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_RHandleType_NiPointer_NiNode {
+void BSFixedString_ctor_3(void* object, void* context);
 
 struct Object
 {
@@ -2188,18 +2188,18 @@ struct Object
     int unknown010;
 };
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BGSGrassManager_2(Object* object, void** source, void* context)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_RHandleType_NiPointer_NiNode(Object* object, void** source, void* context)
 {
     object->unknown000 = *source;
     *source = nullptr;
-    BSFixedString_ctor_BSFixedString_2(&object->unknown008, context);
+    BSFixedString_ctor_3(&object->unknown008, context);
     object->unknown010 = -1;
     return object;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSGrassManager_2
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSModelDB_RHandleType_NiPointer_NiNode
 
 // @f4 0x140194e50
-namespace ns_BSResource_LooseFileLocation_ctor_char {
+namespace ns_BSResource_LooseFileLocation_ctor_BGSGrassManager {
 // A resource location that names a loose file on disk: the vtable, a flag,
 // the file name string and two trailing fields.  src: RTTI
 // (??_7LooseFileLocation@BSResource@@6B@)
@@ -2220,7 +2220,7 @@ extern "C" void* BSResource_LooseFileLocation_vftable[];  // src: RTTI - LooseFi
 extern "C" void BSFixedString_ctor_char(void* string, const char* text);
 
 // Builds a loose-file location for the given path.
-extern "C" void* BSResource_LooseFileLocation_ctor_char(LooseFileLocation* self, const char* path)
+extern "C" void* BSResource_LooseFileLocation_ctor_BGSGrassManager(LooseFileLocation* self, const char* path)
 {
     self->flag08 = 0;
     self->vtable = BSResource_LooseFileLocation_vftable;
@@ -2229,7 +2229,7 @@ extern "C" void* BSResource_LooseFileLocation_ctor_char(LooseFileLocation* self,
     self->flag1c = 0;
     return self;
 }
-}   // namespace ns_BSResource_LooseFileLocation_ctor_char
+}   // namespace ns_BSResource_LooseFileLocation_ctor_BGSGrassManager
 
 // @f4 0x140194e90
 namespace ns_NameContext_ctor {
@@ -2346,7 +2346,7 @@ void ScrapArr::BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor(
 }   // namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1401950e0
-namespace ns_BSTObjectArena_dtor_BGSGrassManager {
+namespace ns_BSTObjectArena_dtor_NiNode {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
 {
@@ -2384,7 +2384,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_BGSGrassManager(ObjectArena* arena)
+void BSTObjectArena_dtor_NiNode(ObjectArena* arena)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -2410,10 +2410,10 @@ void BSTObjectArena_dtor_BGSGrassManager(ObjectArena* arena)
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
-}   // namespace ns_BSTObjectArena_dtor_BGSGrassManager
+}   // namespace ns_BSTObjectArena_dtor_NiNode
 
 // @f4 0x140195230
-namespace ns_BSTScatterTableBase_dtor_BGSGrassManager {
+namespace ns_BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256 {
 struct Entry {
     void* value;
     void* owner;
@@ -2430,21 +2430,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_NiObject_NiObject(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSGrassManager(Collection* object)
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_NiObject_NiObject(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2463,10 +2463,10 @@ void BSTScatterTableBase_dtor_BGSGrassManager(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSGrassManager
+}   // namespace ns_BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256
 
 // @f4 0x1401952f0
-namespace ns_BSTScatterTableBase_dtor_BGSGrassManager_2 {
+namespace ns_BSTScatterTableBase_dtor_NiObject_bool_256 {
 struct Entry {
     void* value;
     void* owner;
@@ -2483,21 +2483,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_NiObject_bool(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSGrassManager_2(Collection* object)
+void BSTScatterTableBase_dtor_NiObject_bool_256(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_NiObject_bool(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2516,10 +2516,10 @@ void BSTScatterTableBase_dtor_BGSGrassManager_2(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSGrassManager_2
+}   // namespace ns_BSTScatterTableBase_dtor_NiObject_bool_256
 
 // @f4 0x1401953b0
-namespace ns_BSTScatterTableBase_dtor_BGSGrassManager_3 {
+namespace ns_BSTScatterTableBase_dtor_GrassType {
 struct Entry {
     void* value;
     void* owner;
@@ -2536,21 +2536,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_GrassType(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_GrassType(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSGrassManager_3(Collection* object)
+void BSTScatterTableBase_dtor_GrassType(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int64_GrassType(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_GrassType(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2569,7 +2569,7 @@ void BSTScatterTableBase_dtor_BGSGrassManager_3(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_BGSGrassManager_3
+}   // namespace ns_BSTScatterTableBase_dtor_GrassType
 
 // @f4 0x1401955a0
 namespace ns_BGSQueuedGrassModelHandles_dtor {
@@ -2577,7 +2577,7 @@ struct Member60;
 struct ArrayCount;
 struct Member88;
 struct OwnerBase;
-void BSTArray_Clear_MagicItem(Member88* member, bool freeBlock) throw();
+void BSTArray_Clear_BSModelDB_48(Member88* member, bool freeBlock) throw();
 void BSTArrayBase_dtor(ArrayCount* count) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(Member60* member) throw();
 void QueuedFile_dtor(OwnerBase* base) throw();
@@ -2598,7 +2598,7 @@ struct ArrayCount {
 struct Member88 {
     char unknown000[0x38];
     ArrayCount count;
-    ~Member88() { BSTArray_Clear_MagicItem(this, true); }
+    ~Member88() { BSTArray_Clear_BSModelDB_48(this, true); }
 };
 
 // src: reasoned name
@@ -2668,7 +2668,7 @@ public:
 };
 }
 
-extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 class GrassType {
 public:
@@ -2682,7 +2682,7 @@ public:
 GrassType::~GrassType() {
     ModelEntry* entry = model;
     if (entry) {
-        BSResource::EntryDB<BSModelDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_4;
+        BSResource::EntryDB<BSModelDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry)) {
             const uint32_t current = db->currentQueue;
             const uint32_t previous = current + 0x1ff;
@@ -2717,13 +2717,13 @@ uint64_t BSResource_LooseFileLocation_dtor(uint64_t arg1)
 // @f4 0x1401956d0
 namespace ns_NiCloningProcess_dtor {
 extern "C" {
-    void BSTScatterTableBase_dtor_BGSGrassManager_2(void* param);
-    void BSTScatterTableBase_dtor_BGSGrassManager(void* param);
+    void BSTScatterTableBase_dtor_NiObject_bool_256(void* param);
+    void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(void* param);
 }
 
 void NiCloningProcess_dtor(void* param) {
-    BSTScatterTableBase_dtor_BGSGrassManager_2((uint8_t*)param + 0x38);
-    BSTScatterTableBase_dtor_BGSGrassManager((uint8_t*)param + 8);
+    BSTScatterTableBase_dtor_NiObject_bool_256((uint8_t*)param + 0x38);
+    BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256((uint8_t*)param + 8);
 }
 }   // namespace ns_NiCloningProcess_dtor
 
@@ -2831,7 +2831,7 @@ RefCell42a* NiPointer_NiProperty_operator_assign(RefCell42a* self, RefCounted42a
 }   // namespace ns_NiPointer_NiProperty_operator_assign
 
 // @f4 0x1401957b0
-namespace ns_BSResource_RHandleType_operator_assign_BGSGrassManager {
+namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager {
 // src: PC_PDB_2019 0x1401957b0
 //
 // Move-assignment for an entry handle: take the other handle's entry, clear it, and push
@@ -2842,9 +2842,9 @@ namespace ns_BSResource_RHandleType_operator_assign_BGSGrassManager {
 struct Entry;
 
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry *apEntry);
-extern "C" void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void *apBucket, Entry *apEntry);
+extern "C" void BSResource_EntryQueue_Push_NiNode(void *apBucket, Entry *apEntry);
 
-extern "C" void *BSTSingletonSDMBase_pinstanceS_4;
+extern "C" void *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct Bucket
 {
@@ -2882,7 +2882,7 @@ Holder &Holder::operator=(Holder &aOther)
 
         if (old)
         {
-            EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_4;
+            EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(old))
             {
@@ -2892,17 +2892,17 @@ Holder &Holder::operator=(Holder &aOther)
                 a[0] = queue.m_uiCount + 511;
 
                 Bucket *bucket = &queue.m_Buckets[a[0] & 511];
-                BSResource_EntryQueue_Push_BGSDeferredPathHelper(bucket, old);
+                BSResource_EntryQueue_Push_NiNode(bucket, old);
             }
         }
     }
 
     return *this;
 }
-}   // namespace ns_BSResource_RHandleType_operator_assign_BGSGrassManager
+}   // namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager
 
 // @f4 0x140195840
-namespace ns_BSResource_RHandleType_operator_assign_BGSGrassManager_2 {
+namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2 {
 class NiNode;
 
 template <class T> class NiPointer {
@@ -2967,7 +2967,7 @@ namespace BSResource {
     };
 }
 
-extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PC_PDB_2019 0x140195840
 template <>
@@ -2976,36 +2976,36 @@ BSResource::RHandleType<ModelEntry, ModelDB>& BSResource::RHandleType<ModelEntry
     if (apRhs != pOld) {
         pEntry = apRhs;
         if (pOld) {
-            ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pOld))
                 pDB->ReleaseQueue.Push(pOld);
         }
     }
     return *this;
 }
-}   // namespace ns_BSResource_RHandleType_operator_assign_BGSGrassManager_2
+}   // namespace ns_BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2
 
 // @f4 0x1401958d0
-namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_u_char {
+namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uchar {
 void BSIOStreamTraits_Read(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_u_char(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uchar(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	BSIOStreamTraits_Read(auiArg0 + 8, auiArg1, 1);
 	return auiArg0;
 }
-}   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_u_char
+}   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uchar
 
 // @f4 0x140195900
-namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_u_int {
+namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint {
 void BSIOStreamTraits_Read(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_u_int(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	BSIOStreamTraits_Read(auiArg0 + 8, auiArg1, 4);
 	return auiArg0;
 }
-}   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_u_int
+}   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint
 
 // @f4 0x140195930
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_float {
@@ -3019,26 +3019,26 @@ unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_float(unsign
 }   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_float
 
 // @f4 0x140195960
-namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_u_char {
+namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uchar {
 void BSIOStreamTraits_Write(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_u_char(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uchar(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	BSIOStreamTraits_Write(auiArg0 + 8, auiArg1, 1);
 	return auiArg0;
 }
-}   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_u_char
+}   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uchar
 
 // @f4 0x140195990
-namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_u_int {
+namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uint {
 void BSIOStreamTraits_Write(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned __int64 BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_u_int(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+unsigned __int64 BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uint(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
 	BSIOStreamTraits_Write(auiArg0 + 8, auiArg1, 4);
 	return auiArg0;
 }
-}   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_u_int
+}   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_uint
 
 // @f4 0x1401959c0
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_operator_shl_float {
@@ -3110,7 +3110,7 @@ BGSQueuedGrassModelHandles::BGSQueuedGrassModelHandles(IO_TASK_PRIORITY priority
 }   // namespace ns_BGSQueuedGrassModelHandles_vector_deleting_dtor
 
 // @f4 0x140195b80
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BGSGrassManager {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_48 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -3124,7 +3124,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BGSGrassManager(PolymorphicObject* object, uint32_t flags)
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_48(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &BSTArrayBase_IAllocatorFunctor_vftable;
 
@@ -3140,10 +3140,10 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BGSGrassManager(PolymorphicO
 
     return object;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BGSGrassManager
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_48
 
 // @f4 0x140195bd0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObject_BSTScatterTableDefaultKVStorage {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -3171,11 +3171,11 @@ struct NiObjectNiObjectEntry {
     NiObjectNiObjectEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    NiObjectNiObjectEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager(uint32_t flags);
+    NiObjectNiObjectEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiObject_BSTScatterTableDefaultKVStorage(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-NiObjectNiObjectEntry* NiObjectNiObjectEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager(uint32_t flags)
+NiObjectNiObjectEntry* NiObjectNiObjectEntry::BSTScatterTableEntry_scalar_deleting_dtor_NiObject_BSTScatterTableDefaultKVStorage(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -3183,10 +3183,10 @@ NiObjectNiObjectEntry* NiObjectNiObjectEntry::BSTScatterTableEntry_scalar_deleti
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObject_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140195c20
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObject_bool {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -3214,11 +3214,11 @@ struct NiObjectBoolEntry {
     NiObjectBoolEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    NiObjectBoolEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_2(uint32_t flags);
+    NiObjectBoolEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiObject_bool(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-NiObjectBoolEntry* NiObjectBoolEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_2(uint32_t flags)
+NiObjectBoolEntry* NiObjectBoolEntry::BSTScatterTableEntry_scalar_deleting_dtor_NiObject_bool(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -3226,10 +3226,10 @@ NiObjectBoolEntry* NiObjectBoolEntry::BSTScatterTableEntry_scalar_deleting_dtor_
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObject_bool
 
 // @f4 0x140195c70
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_3 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_GrassType {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -3257,11 +3257,11 @@ struct Unsigned___int64GrassTypeEntry {
     Unsigned___int64GrassTypeEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    Unsigned___int64GrassTypeEntry* BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_3(uint32_t flags);
+    Unsigned___int64GrassTypeEntry* BSTScatterTableEntry_scalar_deleting_dtor_GrassType(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntry::BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_3(uint32_t flags)
+Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntry::BSTScatterTableEntry_scalar_deleting_dtor_GrassType(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -3269,7 +3269,7 @@ Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntry::BSTScatterTableE
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSGrassManager_3
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_GrassType
 
 // @f4 0x140195cc0
 namespace ns_NiPointer_BSInstanceTriShape_scalar_deleting_dtor {
@@ -3320,7 +3320,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear_MagicItem(void* state, bool flag) throw();
+void BSTArray_Clear_BSModelDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
 void QueuedFile_dtor(void* object) throw();
@@ -3355,7 +3355,7 @@ struct PostFlushNotify {
 // src: PC_PDB_2019 HandlesA
 struct HandleArray {
     ~HandleArray() throw() {
-        BSTArray_Clear_MagicItem(this, true);
+        BSTArray_Clear_BSModelDB_48(this, true);
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
@@ -3451,7 +3451,7 @@ struct DBInst {
     ModelQueue m_queues[512];
     unsigned int m_counter;
 };
-extern "C" DBInst* const BSTSingletonSDMBase_pinstanceS_4;
+extern "C" DBInst* const BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -3463,7 +3463,7 @@ void* GrassType_scalar_deleting_dtor(GrassType* self, unsigned int flags)
     void* h = self->hCellGrassModel.p;
     if (h)
     {
-        DBInst* db = BSTSingletonSDMBase_pinstanceS_4;
+        DBInst* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)h)) {
             struct { unsigned int b : 32; } v;
             v.b = db->m_counter;
@@ -3528,7 +3528,7 @@ BSResource::Location* BSResource_Location_scalar_deleting_dtor(BSResource::Locat
 }   // namespace ns_BSResource_Location_scalar_deleting_dtor
 
 // @f4 0x140196000
-namespace ns_BSResource_REntryCache_AcquireIfExist_BGSGrassManager {
+namespace ns_BSResource_REntryCache_AcquireIfExist_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
 struct SpinBackoff {
@@ -3654,10 +3654,10 @@ FaceGenCacheTraits::TEntry* REntryCache<FaceGenCacheTraits>::AcquireIfExist(cons
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_REntryCache_AcquireIfExist_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_AcquireIfExist_NiNode
 
 // @f4 0x1401960b0
-namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSGrassManager {
+namespace ns_BSResource_REntryCache_AcquireIfExistImpl_NiNode {
 struct Key
 {
     uint32_t lo;    // 00
@@ -3674,17 +3674,17 @@ struct Entry
     volatile long refCount; // 0C
 };
 
-extern Entry BSResource_REntryCache_deadbeef_6;
+extern Entry BSResource_REntryCache_deadbeef_NiNode;
 
-Entry** BSResource_REntryCache_Search_BGSGrassManager(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_NiNode(void* a_map, const Key* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSGrassManager(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_NiNode(void* a_map, const Key* a_key)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_BGSGrassManager(a_map, a_key, &BSResource_REntryCache_deadbeef_6);
+    Entry** slot = BSResource_REntryCache_Search_NiNode(a_map, a_key, &BSResource_REntryCache_deadbeef_NiNode);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_6 && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_NiNode && entry->key == *a_key) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -3692,31 +3692,31 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BGSGrassManager(void* a_map, co
     }
     return result;
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_NiNode
 
 // @f4 0x140196130
-namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSGrassManager {
-struct _140196130_VolInt {
+namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiNode {
+struct VolInt {
     volatile long v;
-    explicit _140196130_VolInt(long x) : v(x) {}
+    explicit VolInt(long x) : v(x) {}
 };
 
 extern "C" {
 extern void (__stdcall *imp_Sleep)(uint32_t ms);
 }
 
-struct _SpinRWLock_140196130 {
-    _140196130_VolInt lock;
+struct SpinRWLock {
+    VolInt lock;
 
     void LockRead(uint32_t& spins);
 };
 
 // Acquires a shared reader lock with spin-and-sleep backoff while an exclusive writer holds bit 31.
 // src: reasoned name
-void _SpinRWLock_140196130::LockRead(uint32_t& spins) {
+void SpinRWLock::LockRead(uint32_t& spins) {
     int32_t cur = lock.v & 0x7FFFFFFF;
-    _140196130_VolInt expected(cur);
-    _140196130_VolInt desired(cur + 1);
+    VolInt expected(cur);
+    VolInt desired(cur + 1);
     long prev = _InterlockedCompareExchange(&lock.v, desired.v, expected.v);
     while (prev != cur) {
         if (prev < 0) {
@@ -3730,12 +3730,12 @@ void _SpinRWLock_140196130::LockRead(uint32_t& spins) {
         } else {
             cur = prev & 0x7FFFFFFF;
         }
-        _140196130_VolInt exp2(cur);
-        _140196130_VolInt des2(cur + 1);
+        VolInt exp2(cur);
+        VolInt des2(cur + 1);
         prev = _InterlockedCompareExchange(&lock.v, des2.v, exp2.v);
     }
 }
-}   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiNode
 
 // @f4 0x1401962d0
 namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_Add {
@@ -3759,7 +3759,7 @@ uint32_t CellGrassDataPtrArray::BSTArray_CellGrassData_BSTArrayHeapAllocator_Add
 }   // namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_Add
 
 // @f4 0x140196330
-namespace ns_BSTArray_Add_BGSGrassManager {
+namespace ns_BSTArray_Add_BSModelDB_48 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -3784,7 +3784,7 @@ struct Unknown_Field {
     void* unk00;
 };
 
-void BSFixedString_ctor_BSFixedString_2(Unknown_Field* field, Unknown_Field* other) throw();
+void BSFixedString_ctor_3(Unknown_Field* field, Unknown_Field* other) throw();
 
 // An item of the array; moving it leaves the source empty.
 struct Unknown_Item {
@@ -3792,7 +3792,7 @@ struct Unknown_Item {
     {
         unk00 = other.unk00;
         other.unk00 = nullptr;
-        BSFixedString_ctor_BSFixedString_2(&unk08, &other.unk08);
+        BSFixedString_ctor_3(&unk08, &other.unk08);
         unk10 = other.unk10;
         other.unk10 = 0xffffffff;
     }
@@ -3816,14 +3816,14 @@ public:
         return static_cast<Unknown_Item*>(items);
     }
 
-    uint32_t BSTArray_Add_BGSGrassManager(Unknown_Item& item);
+    uint32_t BSTArray_Add_BSModelDB_48(Unknown_Item& item);
 
     Unknown_Allocator allocator;
     BSTArrayBase base;
 };
 
 // Adds an item at the end, moving it in; returns its index.
-uint32_t Unknown::BSTArray_Add_BGSGrassManager(Unknown_Item& item)
+uint32_t Unknown::BSTArray_Add_BSModelDB_48(Unknown_Item& item)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
@@ -3833,27 +3833,27 @@ uint32_t Unknown::BSTArray_Add_BGSGrassManager(Unknown_Item& item)
     new (Data() + index) Unknown_Item(static_cast<Unknown_Item&&>(item));
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSGrassManager
+}   // namespace ns_BSTArray_Add_BSModelDB_48
 
 // @f4 0x1401963e0
-namespace ns_BSTObjectArena_Add_BGSGrassManager {
+namespace ns_BSTObjectArena_Add_NiNode {
 // A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
 struct PointerBlockPool {
     char unknown000[0x38];
     uint32_t count;
 };
 
-void** BSTObjectArena_Reserve_BGSGrassManager(PointerBlockPool* pool);
+void** BSTObjectArena_Reserve_NiNode(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_BGSGrassManager(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_Add_NiNode(PointerBlockPool* pool, void* const* value)
 {
-    void** slot = BSTObjectArena_Reserve_BGSGrassManager(pool);
+    void** slot = BSTObjectArena_Reserve_NiNode(pool);
     if (slot)
         *slot = *value;
     return pool->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BGSGrassManager
+}   // namespace ns_BSTObjectArena_Add_NiNode
 
 // @f4 0x140196450
 namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_AddUninitialized {
@@ -3874,7 +3874,7 @@ uint32_t CellGrassDataPtrArray::AddUninitialized()
 }   // namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140196490
-namespace ns_BSTArray_AddUninitialized_BGSGrassManager {
+namespace ns_BSTArray_AddUninitialized_BSModelDB_48 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -3888,20 +3888,20 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_BGSGrassManager();
+    uint32_t BSTArray_AddUninitialized_BSModelDB_2();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BGSGrassManager()
+uint32_t Array::BSTArray_AddUninitialized_BSModelDB_2()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x30> > functor(this);
     return AddUninitialized(functor, oldCapacity, 24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSGrassManager
+}   // namespace ns_BSTArray_AddUninitialized_BSModelDB_48
 
 // @f4 0x1401964d0
-namespace ns_BSTArray_AddUninitialized_BGSGrassManager_2 {
+namespace ns_BSTArray_AddUninitialized_BSInstanceTriShape {
 struct NiPointerBSInstanceTriShape;  // NiPointer<BSInstanceTriShape>
 
 // BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>
@@ -3916,7 +3916,7 @@ uint32_t NiPointerBSInstanceTriShapeArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSInstanceTriShape>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BGSGrassManager_2
+}   // namespace ns_BSTArray_AddUninitialized_BSInstanceTriShape
 
 // @f4 0x140196520
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate {
@@ -3930,7 +3930,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate(Obj* self, 
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate
 
 // @f4 0x140196530
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGrassManager {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_GrassType {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -3961,15 +3961,15 @@ struct Unsigned___int64GrassTypeEntry {
 // BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned___int64, GrassType*>>
 struct Unsigned___int64GrassTypeEntryAllocator {
     // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSGrassManager(uint32_t count);
+    void* BSTScatterTableHeapAllocator_Allocate_GrassType(uint32_t count);
 };
 
 // Allocates the entry block for count entries.
-void* Unsigned___int64GrassTypeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSGrassManager(uint32_t count)
+void* Unsigned___int64GrassTypeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_GrassType(uint32_t count)
 {
     return GetMemoryManager().MemoryManager_Allocate(count * sizeof(Unsigned___int64GrassTypeEntry), 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSGrassManager
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_GrassType
 
 // @f4 0x140196590
 namespace ns_BSGeometry_AttachProperty_NiShadeProperty {
@@ -4121,7 +4121,7 @@ void BSGeometry::AttachProperty(NiShadeProperty* apProp)
 }   // namespace ns_BSGeometry_AttachProperty_NiShadeProperty
 
 // @f4 0x1401965f0
-namespace ns_BSTObjectArena_Begin_BGSGrassManager {
+namespace ns_BSTObjectArena_Begin_NiNode {
 struct Cursor {
     char* position;
     void* owner;
@@ -4162,15 +4162,15 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin_BGSGrassManager(Container* container, Cursor* result)
+Cursor* BSTObjectArena_Begin_NiNode(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BGSGrassManager
+}   // namespace ns_BSTObjectArena_Begin_NiNode
 
 // @f4 0x1401966a0
-namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BSModelDB {
 struct Target;
 
 // A pointer-sized value passed by value.
@@ -4182,15 +4182,15 @@ void BSResource_EntryDBBaseUtil_WaitForEntry(Target* target, bool flag, uint32_t
 
 struct Forwarder
 {
-    void BSResource_EntryDBBase_CallWaitForEntry_BGSGrassManager(Target* target, bool flag, uint32_t value, Extra extra);
+    void BSResource_EntryDBBase_CallWaitForEntry_BSModelDB(Target* target, bool flag, uint32_t value, Extra extra);
 };
 
 // Passes the call on to BSResource_EntryDBBaseUtil_WaitForEntry; the object itself is not used.
-void Forwarder::BSResource_EntryDBBase_CallWaitForEntry_BGSGrassManager(Target* target, bool flag, uint32_t value, Extra extra)
+void Forwarder::BSResource_EntryDBBase_CallWaitForEntry_BSModelDB(Target* target, bool flag, uint32_t value, Extra extra)
 {
     BSResource_EntryDBBaseUtil_WaitForEntry(target, flag, value, extra);
 }
-}   // namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_CallWaitForEntry_BSModelDB
 
 // @f4 0x1401966d0
 namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_Clear {
@@ -4247,7 +4247,7 @@ void ScrapArr::BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_Clear
 }   // namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140196750
-namespace ns_BSTObjectArena_Clear_BGSGrassManager {
+namespace ns_BSTObjectArena_Clear_NiNode {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
 {
@@ -4289,7 +4289,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BGSGrassManager(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_NiNode(ObjectArena* arena, bool release)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -4316,11 +4316,11 @@ void BSTObjectArena_Clear_BGSGrassManager(ObjectArena* arena, bool release)
     }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BGSGrassManager
+}   // namespace ns_BSTObjectArena_Clear_NiNode
 
 // @f4 0x1401968a0
-namespace ns_BSTObjectArena_ClearFront_BGSGrassManager {
-// BSTObjectArena_ClearFront_BGSGrassManager: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
+namespace ns_BSTObjectArena_ClearFront_NiNode {
+// BSTObjectArena_ClearFront_NiNode: drops the oldest slot of a pool that keeps its slots in linked blocks of 128. When the first block is
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
@@ -4332,7 +4332,7 @@ struct SlotBlock
 
 struct SlotPool
 {
-    void BSTObjectArena_ClearFront_BGSGrassManager(bool releaseBlock);
+    void BSTObjectArena_ClearFront_NiNode(bool releaseBlock);
 
     uint8_t unknown000[8];
     SlotBlock* head;
@@ -4346,7 +4346,7 @@ struct SlotPool
 
 void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BGSGrassManager(bool releaseBlock)
+void SlotPool::BSTObjectArena_ClearFront_NiNode(bool releaseBlock)
 {
     ++readCursor;
     if (readCursor >= head->slots + 128)
@@ -4376,10 +4376,10 @@ void SlotPool::BSTObjectArena_ClearFront_BGSGrassManager(bool releaseBlock)
     }
     --count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BGSGrassManager
+}   // namespace ns_BSTObjectArena_ClearFront_NiNode
 
 // @f4 0x140196950
-namespace ns_BSResource_REntryCache_Create_BGSGrassManager {
+namespace ns_BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB {
 struct HeapObject {
     uint8_t field_00[0x18];
     void* field_18;
@@ -4391,16 +4391,16 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* heap, int* state);
 void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
-void BSResource_EntryBase_ctor_BSResource_ID(HeapObject* object, void* argument);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_BGSGrassManager(void* owner, void* argument)
+HeapObject* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(void* owner, void* argument)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
-        BSResource_EntryBase_ctor_BSResource_ID(object, argument);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(object, argument);
         object->field_18 = 0;
         object->field_20 = 0;
         object->field_28 = 0;
@@ -4408,7 +4408,7 @@ HeapObject* BSResource_REntryCache_Create_BGSGrassManager(void* owner, void* arg
     }
     return 0;
 }
-}   // namespace ns_BSResource_REntryCache_Create_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB
 
 // @f4 0x1401969d0
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Deallocate {
@@ -4432,7 +4432,7 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Deallocate
 
 // @f4 0x1401969e0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObject_BSTScatterTableDefaultKVStorage {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4441,17 +4441,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiObject_BSTScatterTableDefaultKVStorage(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObject_BSTScatterTableDefaultKVStorage
 
 // @f4 0x140196a20
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObject_bool {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4460,17 +4460,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiObject_bool(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObject_bool
 
 // @f4 0x140196a60
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager_3 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_GrassType {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4479,55 +4479,55 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager_3(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_GrassType(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSGrassManager_3
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_GrassType
 
 // @f4 0x140196ab0
-namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_BGSGrassManager {
-void BSResource_EntryDBBase_Demand_BGSGrassManager(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
+namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID {
+void BSResource_EntryDBBase_Demand_BSModelDB_char(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDB_BSModelDB_DBTraits_Demand_BGSGrassManager(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
-	BSResource_EntryDBBase_Demand_BGSGrassManager(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_BSModelDB_char(auiArg0 + 0x100, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_BGSGrassManager
+}   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID
 
 // @f4 0x140196ae0
-namespace ns_BSResource_EntryDBBase_Demand_BGSGrassManager {
-struct BSResource_EntryDBBase_Demand_BGSGrassManager_Owner
+namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_char {
+struct BSResource_EntryDBBase_Demand_BSModelDB_char_Owner
 {
     char  pad00[0x80];
     void* table;
 };
 
-void* BSResource_REntryCache_Acquire_BGSGrassManager(void* table, void* key, void* create);
-void* BSResource_REntryCache_AcquireIfExist_BGSGrassManager(void* table, void* key);
-void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(void* table, void* key, void* args);
-void  BSResource_REntryCache_NoOpFunctor_BGSGrassManager();
+void* BSResource_REntryCache_Acquire_NiNode_BSModelDB(void* table, void* key, void* create);
+void* BSResource_REntryCache_AcquireIfExist_NiNode(void* table, void* key);
+void* BSResource_REntryCache_Acquire_lambda_94f3b8e4(void* table, void* key, void* args);
+void  BSResource_REntryCache_NoOpFunctor_NiNode();
 void  BSResource_SDirectory2_GetReader(void** name);
 bool  BSResource_SDirectory2_Exists(void* name, void* key);
 void  BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* name);
-void  BSResource_RHandleType_operator_assign_BGSGrassManager_2(void** slot, void* value);
-int   BSResource_EntryDBBase_DemandEntry_BGSGrassManager(BSResource_EntryDBBase_Demand_BGSGrassManager_Owner* owner, void* context, void* entry, void** slot, void* extra, bool create);
+void  BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void** slot, void* value);
+int   BSResource_EntryDBBase_DemandEntry_BSModelDB(BSResource_EntryDBBase_Demand_BSModelDB_char_Owner* owner, void* context, void* entry, void** slot, void* extra, bool create);
 
 // Finds (or creates) the entry for key, clears the slot if it already holds it,
 // then hands the entry on to the next step.
-int BSResource_EntryDBBase_Demand_BGSGrassManager(BSResource_EntryDBBase_Demand_BGSGrassManager_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
+int BSResource_EntryDBBase_Demand_BSModelDB_char(BSResource_EntryDBBase_Demand_BSModelDB_char_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
 {
     void* entry;
     if (create)
     {
-        entry = BSResource_REntryCache_Acquire_BGSGrassManager(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_BGSGrassManager);
+        entry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_NiNode);
     }
     else
     {
-        entry = BSResource_REntryCache_AcquireIfExist_BGSGrassManager(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_NiNode(&owner->table, key);
         if (entry)
             goto found;
         void* name;
@@ -4535,7 +4535,7 @@ int BSResource_EntryDBBase_Demand_BGSGrassManager(BSResource_EntryDBBase_Demand_
         if (BSResource_SDirectory2_Exists(name, key))
         {
             void* args = &name;
-            entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(&owner->table, key, &args);
+            entry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&owner->table, key, &args);
         }
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
@@ -4543,24 +4543,24 @@ int BSResource_EntryDBBase_Demand_BGSGrassManager(BSResource_EntryDBBase_Demand_
         return 1;
 found:
     if (*slot == entry)
-        BSResource_RHandleType_operator_assign_BGSGrassManager_2(slot, 0);
-    return BSResource_EntryDBBase_DemandEntry_BGSGrassManager(owner, context, entry, slot, extra, create);
+        BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(slot, 0);
+    return BSResource_EntryDBBase_DemandEntry_BSModelDB(owner, context, entry, slot, extra, create);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_char
 
 // @f4 0x140196bf0
-namespace ns_BSResource_EntryDBBase_Demand_BGSGrassManager_2 {
-uint64_t BSResource_EntryDBBase_Demand_BGSGrassManager(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t, uint64_t);
+namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_ID {
+uint64_t BSResource_EntryDBBase_Demand_BSModelDB_char(uint64_t, uint32_t, uint64_t, uint64_t, uint8_t, uint64_t);
 
-uint64_t BSResource_EntryDBBase_Demand_BGSGrassManager_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t BSResource_EntryDBBase_Demand_BSModelDB_ID(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
-    const uint64_t callResult1 = BSResource_EntryDBBase_Demand_BGSGrassManager(arg1, 0, arg2, arg3, static_cast<uint8_t>(arg4), arg5);
+    const uint64_t callResult1 = BSResource_EntryDBBase_Demand_BSModelDB_char(arg1, 0, arg2, arg3, static_cast<uint8_t>(arg4), arg5);
     return callResult1;
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_BGSGrassManager_2
+}   // namespace ns_BSResource_EntryDBBase_Demand_BSModelDB_ID
 
 // @f4 0x140196c20
-namespace ns_BSResource_EntryDBBase_DemandEntry_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_DemandEntry_BSModelDB {
 struct LocalString
 {
     const char* text;
@@ -4621,28 +4621,28 @@ struct EntryObject
 
 uint32_t BSResource_EntryDBBaseUtil_DemandEntryAction(void* context, const char* name, QueryContext* query,
                        EntryObject** entry, int* state, bool flag);
-void BSResource_RHandleType_operator_assign_BGSGrassManager_2(void* arg4, QueryContext* query);
-void BSFixedString_ctor_void(LocalString* str);
+void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* arg4, QueryContext* query);
+void BSFixedString_ctor(LocalString* str);
 const char* BSFixedString_QString(LocalString* str);
 void BSModelDB_DBTraits_Create(EntryObject** entry, const char* name, void* arg5,
                    NiPtr& first, unsigned int& second);
 void BSResource_EntryDBBaseUtil_PostDemandEntryAction(QueryContext* query);
 void BSFixedString_dtor(LocalString* str);
 
-uint32_t BSResource_EntryDBBase_DemandEntry_BGSGrassManager(void* context, const char* name, QueryContext* query,
+uint32_t BSResource_EntryDBBase_DemandEntry_BSModelDB(void* context, const char* name, QueryContext* query,
                        void* arg4, void* arg5, bool flag)
 {
     EntryObject* entry = 0;
     int state = 0;
 
     uint32_t result = BSResource_EntryDBBaseUtil_DemandEntryAction(context, name, query, &entry, &state, flag);
-    BSResource_RHandleType_operator_assign_BGSGrassManager_2(arg4, query);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arg4, query);
 
     if (state == 1)
     {
         const char* pName = name;
         LocalString text;
-        BSFixedString_ctor_void(&text);
+        BSFixedString_ctor(&text);
 
         if (name == 0 || *name == 0)
         {
@@ -4660,10 +4660,10 @@ uint32_t BSResource_EntryDBBase_DemandEntry_BGSGrassManager(void* context, const
 
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_DemandEntry_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_DemandEntry_BSModelDB
 
 // @f4 0x140196d60
-namespace ns_BSTArray_DestructItems_BGSGrassManager {
+namespace ns_BSTArray_DestructItems_BSInstanceTriShape {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
@@ -4671,7 +4671,7 @@ struct RefCounted
 	long iRefCount;
 };
 
-void BSTArray_DestructItems_BGSGrassManager(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+void BSTArray_DestructItems_BSInstanceTriShape(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
 {
 	RefCounted** ppEntry = *apThis + auiStart;
 	for (unsigned int i = 0; i < auiCount; ++i)
@@ -4681,7 +4681,7 @@ void BSTArray_DestructItems_BGSGrassManager(RefCounted*** apThis, unsigned int a
 			pObject->DeleteThis();
 	}
 }
-}   // namespace ns_BSTArray_DestructItems_BGSGrassManager
+}   // namespace ns_BSTArray_DestructItems_BSInstanceTriShape
 
 // @f4 0x140196db0
 namespace ns_BSResource_Location_DoCreateAsyncStream {
@@ -4717,7 +4717,7 @@ ErrorCode DoDelete(Location*, const char*)
 }   // namespace ns_BSResource_Location_DoDelete
 
 // @f4 0x140196dd0
-namespace ns_BSResource_Location_DoGetInfo_char_BSResource_Info_BSResource_Location {
+namespace ns_BSResource_Location_DoGetInfo_BGSGrassManager {
 namespace BSResource {
 class Location;
 class Info;
@@ -4729,10 +4729,10 @@ ErrorCode DoGetInfo(Location*, const char*, Info&, Location*&)
     return ErrorCode::kUnsupported;
 }
 }
-}   // namespace ns_BSResource_Location_DoGetInfo_char_BSResource_Info_BSResource_Location
+}   // namespace ns_BSResource_Location_DoGetInfo_BGSGrassManager
 
 // @f4 0x140196de0
-namespace ns_BSResource_Location_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser {
+namespace ns_BSResource_Location_DoGetInfo_LocationTraverser {
 namespace BSResource {
 class Location;
 class Info;
@@ -4745,7 +4745,7 @@ ErrorCode DoGetInfo(Location*, const char*, Info&, LocationTraverser*)
     return ErrorCode::kUnsupported;
 }
 }
-}   // namespace ns_BSResource_Location_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser
+}   // namespace ns_BSResource_Location_DoGetInfo_LocationTraverser
 
 // @f4 0x140196df0
 namespace ns_BSResource_Location_DoGetMinimumAsyncPacketSize {
@@ -4815,7 +4815,7 @@ extern "C" void BSResource_Location_DoUnmount(BSResource::Location*)
 }   // namespace ns_BSResource_Location_DoUnmount
 
 // @f4 0x140196e40
-namespace ns_BSTObjectArena_End_BGSGrassManager {
+namespace ns_BSTObjectArena_End_NiPointer {
 // src: REASONED builds the current iterator state, following the next chunk when needed.
 uintptr_t* GetCurrentChunkIteratorAtBoundary400(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
@@ -4828,10 +4828,10 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary400(const uintptr_t* fields, uintptr
     result[1] = 0;
     return result;
 }
-}   // namespace ns_BSTObjectArena_End_BGSGrassManager
+}   // namespace ns_BSTObjectArena_End_NiPointer
 
 // @f4 0x140196f50
-namespace ns_BSTScatterTableKernel_GetAt_BGSGrassManager_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -4844,10 +4844,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BGSGrassManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGrassManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -4864,11 +4864,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSGrassManager_2(TableEntry*
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGrassManager_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2
 
 // @f4 0x140196fb0
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_GrassType {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_GrassType {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -4888,10 +4888,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_int64_GrassType(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_GrassType(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -4917,10 +4917,10 @@ bool BSTScatterTableBase_GetAtImpl_u_int64_GrassType(HashTable *table, const voi
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int64_GrassType
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_GrassType
 
 // @f4 0x140197070
-namespace ns_BSResource_EntryDBBase_GetEntry_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB {
 struct Handle {
     void* value;
 };
@@ -4930,28 +4930,28 @@ struct Owner {
     char table;
 };
 
-extern void* BSResource_REntryCache_Acquire_BGSGrassManager(char* table, void* key, void (*callback)());
-extern void BSResource_REntryCache_NoOpFunctor_BGSGrassManager();
-extern void* BSResource_REntryCache_AcquireIfExist_BGSGrassManager(char* table, void* key);
+extern void* BSResource_REntryCache_Acquire_NiNode_BSModelDB(char* table, void* key, void (*callback)());
+extern void BSResource_REntryCache_NoOpFunctor_NiNode();
+extern void* BSResource_REntryCache_AcquireIfExist_NiNode(char* table, void* key);
 extern void BSResource_SDirectory2_GetReader(Handle* handle);
 extern bool BSResource_SDirectory2_Exists(void* value, void* key);
-extern void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(char* table, void* key, Handle** handle);
+extern void* BSResource_REntryCache_Acquire_lambda_94f3b8e4(char* table, void* key, Handle** handle);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
-bool BSResource_EntryDBBase_GetEntry_BGSGrassManager(Owner* owner, void* key, void** output, bool create)
+bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* key, void** output, bool create)
 {
     void* entry;
     if (create) {
-        entry = BSResource_REntryCache_Acquire_BGSGrassManager(&owner->table, key, BSResource_REntryCache_NoOpFunctor_BGSGrassManager);
+        entry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_NiNode);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BGSGrassManager(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_NiNode(&owner->table, key);
         if (!entry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, key)) {
                 Handle* pointer = &handle;
-                entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(&owner->table, key, &pointer);
+                entry = BSResource_REntryCache_Acquire_lambda_94f3b8e4(&owner->table, key, &pointer);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
@@ -4959,10 +4959,10 @@ bool BSResource_EntryDBBase_GetEntry_BGSGrassManager(Owner* owner, void* key, vo
     *output = entry;
     return entry != 0;
 }
-}   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB
 
 // @f4 0x140197160
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGrassManager {
+namespace ns_BSTScatterTableKernel_GetNewEntry_GrassType {
 // BSTScatterTableEntry<unsigned___int64, GrassType*>: one slot of the hash table.
 struct Unsigned___int64GrassTypeEntry {
     uint64_t key;
@@ -4978,11 +4978,11 @@ struct Unsigned___int64GrassTypeEntryKernel {
     uint32_t freeIndex;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    Unsigned___int64GrassTypeEntry* BSTScatterTableKernel_GetNewEntry_BGSGrassManager(Unsigned___int64GrassTypeEntry* entries);
+    Unsigned___int64GrassTypeEntry* BSTScatterTableKernel_GetNewEntry_GrassType(Unsigned___int64GrassTypeEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSGrassManager(Unsigned___int64GrassTypeEntry* entries)
+Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntryKernel::BSTScatterTableKernel_GetNewEntry_GrassType(Unsigned___int64GrassTypeEntry* entries)
 {
     Unsigned___int64GrassTypeEntry* entry = nullptr;
     if (freeCount) {
@@ -4997,20 +4997,20 @@ Unsigned___int64GrassTypeEntry* Unsigned___int64GrassTypeEntryKernel::BSTScatter
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSGrassManager
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_GrassType
 
 // @f4 0x140197270
-namespace ns_BSTArray_InitialReserve_BGSGrassManager {
+namespace ns_BSTArray_InitialReserve_BSInstanceTriShape {
 struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_BGSGrassManager(void* self, uint32_t index)
+void BSTArray_InitialReserve_BSInstanceTriShape(void* self, uint32_t index)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, index, 8);
 }
-}   // namespace ns_BSTArray_InitialReserve_BGSGrassManager
+}   // namespace ns_BSTArray_InitialReserve_BSInstanceTriShape
 
 // @f4 0x1401972f0
 namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_MoveItems {
@@ -5029,36 +5029,36 @@ void NiPointerBSInstanceTriShapeArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140197350
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_NiObject {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiObject_NiObject()
+void BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_NiObject
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256
 
 // @f4 0x140197360
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_bool {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiObject_bool()
+void BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_bool
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256
 
 // @f4 0x140197370
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_GrassType {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_GrassType {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int64_GrassType()
+void BSTScatterTableKernel_NoOpFunctor_GrassType()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int64_GrassType
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_GrassType
 
 // @f4 0x140197380
-namespace ns_BSResource_REntryCache_NoOpFunctor_BGSGrassManager {
+namespace ns_BSResource_REntryCache_NoOpFunctor_NiNode {
 // Does nothing (an empty override or callback).
-void BSResource_REntryCache_NoOpFunctor_BGSGrassManager()
+void BSResource_REntryCache_NoOpFunctor_NiNode()
 {
 }
-}   // namespace ns_BSResource_REntryCache_NoOpFunctor_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_NoOpFunctor_NiNode
 
 // @f4 0x140197390
 namespace ns_BSResource_IEntryDB_NoOpRequestQueuedCB {
@@ -5080,20 +5080,20 @@ void BSResource_IEntryDB_OnRequestQueued(void)
 }   // namespace ns_BSResource_IEntryDB_OnRequestQueued
 
 // @f4 0x1401973b0
-namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BSModelDB {
 extern "C" bool BSResource_EntryDBBaseUtil_WaitForEntry(void* self, uint8_t arg2, uint32_t arg3, void* arg4);
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSGrassManager(void* self, void* arg2, void* arg3);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(void* self, void* arg2, void* arg3);
 
-extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BGSGrassManager(void* self, void* arg2, uint8_t arg3, uint32_t arg4, void* arg5)
+extern "C" void BSResource_EntryDBBase_OnWaitForEntry_BSModelDB(void* self, void* arg2, uint8_t arg3, uint32_t arg4, void* arg5)
 {
     if (!BSResource_EntryDBBaseUtil_WaitForEntry(arg2, arg3, arg4, arg5)) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSGrassManager(self, arg2, arg5);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(self, arg2, arg5);
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_OnWaitForEntry_BSModelDB
 
 // @f4 0x140197420
-namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB {
 // The result of a lookup: the found entry plus the query options it was found with.  src: reasoned name
 struct QueryResult {
     void* entry;      // 0x00
@@ -5120,10 +5120,10 @@ struct QueryOwner {
     uint8_t map[0x20];
 };
 
-void BSFixedString_ctor_void(RefGuard* guard);
+void BSFixedString_ctor(RefGuard* guard);
 void BSFixedString_dtor(RefGuard* guard);
-void* BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(void* map, uint32_t id, QueryResult* result);
-bool BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(void* self, void* entry, QueryResult* result, bool flag);
+void* BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(void* map, uint32_t id, QueryResult* result);
+bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(void* self, void* entry, QueryResult* result, bool flag);
 
 // Looks the id up, feeds every match to the handler until one accepts it, and reports whether the id was found.
 // src: reasoned name
@@ -5140,17 +5140,17 @@ bool queryEntries(QueryOwner* self, uint32_t id, bool flag)
     query.flag5 = true;
 
     RefGuard guard;
-    BSFixedString_ctor_void(&guard);
+    BSFixedString_ctor(&guard);
 
-    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(self->map, id, &query);
+    void* entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, id, &query);
     bool found = entry != 0;
     if (found) {
-        if (!BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(self, entry, &query, flag)) {
-            entry = BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(self->map, id, &query);
+        if (!BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, entry, &query, flag)) {
+            entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, id, &query);
             while (entry) {
-                if (BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(self, entry, &query, flag))
+                if (BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(self, entry, &query, flag))
                     break;
-                entry = BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(self->map, id, &query);
+                entry = BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(self->map, id, &query);
             }
         }
     }
@@ -5158,10 +5158,10 @@ bool queryEntries(QueryOwner* self, uint32_t id, bool flag)
     BSFixedString_dtor(&guard);
     return found;
 }
-}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BSModelDB
 
 // @f4 0x140197520
-namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager {
+namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct CacheObject;
@@ -5223,7 +5223,7 @@ struct EntryProperties
     ObjectHandle attachment;
 };
 
-ObjectHandle* BSFixedString_operator_assign_BSFixedString(ObjectHandle* target, const ObjectHandle* source);
+ObjectHandle* BSFixedString_operator_assign(ObjectHandle* target, const ObjectHandle* source);
 
 inline void CopyProperties(EntryProperties& target, const EntryProperties& source)
 {
@@ -5235,7 +5235,7 @@ inline void CopyProperties(EntryProperties& target, const EntryProperties& sourc
     target.ready = source.ready;
     target.resident = source.resident;
     target.retained = source.retained;
-    BSFixedString_operator_assign_BSFixedString(&target.attachment, &source.attachment);
+    BSFixedString_operator_assign(&target.attachment, &source.attachment);
 }
 
 struct CacheLock
@@ -5279,10 +5279,10 @@ struct ObjectCache
     uint32_t entryCount;
 };
 
-bool BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper(ObjectCache* cache, CacheEntry** discarded);
-CacheEntry* BSResource_Streamer_PruneHeadProcessed_BGSGrassManager(ObjectCache* cache, CacheEntry** discarded);
-void BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(CacheEntry* entry);
-void BSResource_Streamer_ReleaseRequestList_BGSDeferredPathHelper(ObjectCache* cache, CacheEntry** discarded);
+bool BSResource_Streamer_ConsumeToSchedule_NiNode(ObjectCache* cache, CacheEntry** discarded);
+CacheEntry* BSResource_Streamer_PruneHeadProcessed_NiNode(ObjectCache* cache, CacheEntry** discarded);
+void BSTIntrusiveRBTree_Remove_NiNode(CacheEntry* entry);
+void BSResource_Streamer_ReleaseRequestList_NiNode(ObjectCache* cache, CacheEntry** discarded);
 
 struct CacheLockScope
 {
@@ -5301,16 +5301,16 @@ struct CacheLockScope
     }
 };
 
-CacheObject* BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(ObjectCache* cache, uint32_t cutoff, EntryProperties* properties)
+CacheObject* BSResource_Streamer_PopRequestIfSameOrBetter_NiNode(ObjectCache* cache, uint32_t cutoff, EntryProperties* properties)
 {
     CacheObject* object = 0;
     CacheEntry* discarded = 0;
-    BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper(cache, &discarded);
+    BSResource_Streamer_ConsumeToSchedule_NiNode(cache, &discarded);
     CacheLock* lock = &cache->lock;
     do
     {
         lock->Acquire();
-        CacheEntry* entry = BSResource_Streamer_PruneHeadProcessed_BGSGrassManager(cache, &discarded);
+        CacheEntry* entry = BSResource_Streamer_PruneHeadProcessed_NiNode(cache, &discarded);
         if (entry && uint32_t(entry->priorityKey >> 32) <= cutoff)
         {
             object = entry->object;
@@ -5319,7 +5319,7 @@ CacheObject* BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(Object
             entry->object = 0;
             if (entry == cache->firstEntry)
                 cache->firstEntry = entry->Predecessor();
-            BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(entry);
+            BSTIntrusiveRBTree_Remove_NiNode(entry);
             *entry->lookupSlot = (&cache->vacantSlot)[0];
             CacheEntry* previous = discarded;
             entry->lookupSlot = 0;
@@ -5329,14 +5329,14 @@ CacheObject* BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager(Object
         }
         if (lock)
             lock->Release();
-    } while (!object && BSResource_Streamer_ConsumeToSchedule_BGSDeferredPathHelper(cache, &discarded));
-    BSResource_Streamer_ReleaseRequestList_BGSDeferredPathHelper(cache, &discarded);
+    } while (!object && BSResource_Streamer_ConsumeToSchedule_NiNode(cache, &discarded));
+    BSResource_Streamer_ReleaseRequestList_NiNode(cache, &discarded);
     return object;
 }
-}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_BGSGrassManager
+}   // namespace ns_BSResource_Streamer_PopRequestIfSameOrBetter_NiNode
 
 // @f4 0x140197780
-namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSGrassManager {
+namespace ns_BSResource_Streamer_PruneHeadProcessed_NiNode {
 struct TrackedTreeObj {
     uint32_t fields0[3];
     uint32_t flags;
@@ -5363,7 +5363,7 @@ struct RBTreeOwner {
     uint32_t count;
 };
 
-extern void BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Remove_NiNode(TaggedRBNode* node);
 
 // src: reasoned name (prune expired RB-tree front entries onto free list)
 TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList) {
@@ -5397,7 +5397,7 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList)
         if (cur == owner->minNode) {
             owner->minNode = next;
         }
-        BSTIntrusiveRBTree_Remove_BGSDeferredPathHelper(cur);
+        BSTIntrusiveRBTree_Remove_NiNode(cur);
         *cur->backPtr = owner->sentinel;
         cur->backPtr = 0;
         --owner->count;
@@ -5407,19 +5407,19 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList)
     }
     return cur;
 }
-}   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BGSGrassManager
+}   // namespace ns_BSResource_Streamer_PruneHeadProcessed_NiNode
 
 // @f4 0x140197c90
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_BGSGrassManager {
+namespace ns_BSTScatterTableBase_Rehash_GrassType {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_BGSGrassManager_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+extern bool BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
@@ -5442,7 +5442,7 @@ struct ScatterGrowSlot {
 };
 #endif
 
-void BSTScatterTableBase_Rehash_BGSGrassManager(unsigned char* table)
+void BSTScatterTableBase_Rehash_GrassType(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
@@ -5469,8 +5469,8 @@ void BSTScatterTableBase_Rehash_BGSGrassManager(unsigned char* table)
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_BGSGrassManager_2(table, entries, hash, slot->item);
+                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
+                BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5479,16 +5479,16 @@ void BSTScatterTableBase_Rehash_BGSGrassManager(unsigned char* table)
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSGrassManager
+}   // namespace ns_BSTScatterTableBase_Rehash_GrassType
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140197e10
-namespace ns_BSTHashMapBase_RemoveAt_u_int64_GrassType {
-// BSTHashMapBase_RemoveAt_u_int64_GrassType: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_GrassType {
+// BSTHashMapBase_RemoveAt_GrassType: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -5498,7 +5498,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -5506,20 +5506,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_u_int64_GrassType(void* const& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_GrassType(void* const& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_u_int64_GrassType(void* const& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_GrassType(void* const& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_GrassType(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_u_int64_GrassType
+}   // namespace ns_BSTHashMapBase_RemoveAt_GrassType
 
 // @f4 0x140197e70
-namespace ns_BSTScatterTableKernel_RemoveAt_BGSGrassManager {
+namespace ns_BSTScatterTableKernel_RemoveAt_GrassType {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -5527,23 +5527,23 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BGSGrassManager(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_GrassType(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_GrassType(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSGrassManager
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_GrassType
 
 // @f4 0x140197ea0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int64_GrassType {
-// BSTScatterTableBase_RemoveAtImpl_u_int64_GrassType: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_GrassType {
+// BSTScatterTableBase_RemoveAtImpl_GrassType: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -5553,19 +5553,19 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_u_int64_GrassType(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_GrassType(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_u_int64_GrassType(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_GrassType(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BGSGrassManager(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_GrassType(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int64_GrassType
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_GrassType
 
 // @f4 0x140197f00
 namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_RemoveFast {
@@ -5622,7 +5622,7 @@ void PointerArray::BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_R
 }   // namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x140197fa0
-namespace ns_BSTObjectArena_RemoveHeadPage_BGSGrassManager {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSModelDB {
 struct Entry
 {
     uint8_t unknown000[0x400];
@@ -5642,7 +5642,7 @@ struct List
 
 void BSTObjectArenaScrapAlloc_Deallocate(List* list, Entry* entry);
 
-void BSTObjectArena_RemoveHeadPage_BGSGrassManager(List* list, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_BSModelDB(List* list, bool removeNow)
 {
     Entry** headLink = &list->head;
     Entry* head = *headLink;
@@ -5672,22 +5672,22 @@ void BSTObjectArena_RemoveHeadPage_BGSGrassManager(List* list, bool removeNow)
         list->unknown020 = previousHead;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BGSGrassManager
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSModelDB
 
 // @f4 0x140198020
-namespace ns_BSResource_REntryCache_RemoveTombstones_BGSGrassManager {
+namespace ns_BSResource_REntryCache_RemoveTombstones_NiNode {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
-extern "C" void BSTObjectArena_dtor_BGSGrassManager(void* q);
-extern "C" uint8_t BSResource_REntryCache_deadbeef_6;
+extern "C" void BSTObjectArena_dtor_NiNode(void* q);
+extern "C" uint8_t BSResource_REntryCache_deadbeef_NiNode;
 
-struct _140198020_Entry {
+struct Entry {
     uint32_t hash;
 };
 
 struct BSTScatterTable {
     uint64_t f00;
-    _140198020_Entry** buckets;
+    Entry** buckets;
     uint32_t bucketCount;
     uint32_t freeSlots;
     uint32_t count;
@@ -5695,17 +5695,17 @@ struct BSTScatterTable {
     void RehashClearTombstones();
 };
 
-struct _140198020_Page {
-    _140198020_Entry* items[128];
-    _140198020_Page* next;
+struct Page {
+    Entry* items[128];
+    Page* next;
 };
 
-struct _140198020_Iter {
-    _140198020_Entry** cur;
-    _140198020_Page* page;
+struct Iter {
+    Entry** cur;
+    Page* page;
 
-    _140198020_Iter(_140198020_Entry** c, _140198020_Page* p) : cur(c), page(p) {}
-    bool operator!=(const _140198020_Iter& o) const { return cur != o.cur; }
+    Iter(Entry** c, Page* p) : cur(c), page(p) {}
+    bool operator!=(const Iter& o) const { return cur != o.cur; }
     void operator++() {
         ++cur;
         if (cur >= page->items + 128) {
@@ -5717,22 +5717,22 @@ struct _140198020_Iter {
     }
 };
 
-struct _140198020_Alloc {
+struct Alloc {
     uint64_t unk00;
-    _140198020_Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
+    Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
-struct _140198020_ChunkQueue {
-    _140198020_Alloc alloc;
-    _140198020_Page* head;
-    _140198020_Page** tailNext;
-    _140198020_Page* tail;
-    _140198020_Page* freeList;
-    _140198020_Entry** tailEnd;
-    _140198020_Entry** headPtr;
+struct ChunkQueue {
+    Alloc alloc;
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    Entry** tailEnd;
+    Entry** headPtr;
     uint32_t count;
 
-    _140198020_ChunkQueue()
+    ChunkQueue()
         : alloc()
         , head(NULL)
         , tailNext(&head)
@@ -5743,17 +5743,17 @@ struct _140198020_ChunkQueue {
         , count(0) {
     }
 
-    ~_140198020_ChunkQueue() {
-        BSTObjectArena_dtor_BGSGrassManager(this);
+    ~ChunkQueue() {
+        BSTObjectArena_dtor_NiNode(this);
     }
 
-    _140198020_Entry** AllocSlot() {
+    Entry** AllocSlot() {
         if (!tail || tailEnd == tail->items + 128) {
-            _140198020_Page* page = freeList;
+            Page* page = freeList;
             if (page) {
                 freeList = page->next;
             } else {
-                page = (_140198020_Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(_140198020_Page));
+                page = (Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(Page));
             }
             if (page) {
                 page->next = NULL;
@@ -5764,7 +5764,7 @@ struct _140198020_ChunkQueue {
                 tail = NULL;
             }
             if (!headPtr) {
-                headPtr = (_140198020_Entry**)tail;
+                headPtr = (Entry**)tail;
             }
             tailEnd = tail->items;
         }
@@ -5772,22 +5772,22 @@ struct _140198020_ChunkQueue {
         return tailEnd++;
     }
 
-    _140198020_Entry** EndPtr() const {
-        _140198020_Entry** e = tailEnd;
+    Entry** EndPtr() const {
+        Entry** e = tailEnd;
         if (tail && e >= tail->items + 128 && tail->next) {
             e = tail->next->items;
         }
         return e;
     }
 
-    _140198020_Iter Begin() const {
+    Iter Begin() const {
         return (headPtr == tailEnd)
-            ? _140198020_Iter(EndPtr(), NULL)
-            : _140198020_Iter(head ? headPtr : NULL, head);
+            ? Iter(EndPtr(), NULL)
+            : Iter(head ? headPtr : NULL, head);
     }
 
-    _140198020_Iter End() const {
-        return _140198020_Iter(EndPtr(), NULL);
+    Iter End() const {
+        return Iter(EndPtr(), NULL);
     }
 };
 
@@ -5795,12 +5795,12 @@ struct _140198020_ChunkQueue {
 // src: reasoned name
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        _140198020_ChunkQueue queue;
+        ChunkQueue queue;
         for (uint32_t i = 0; i < bucketCount; ++i) {
-            _140198020_Entry* const* slot = &buckets[i];
-            _140198020_Entry* e = *slot;
-            if (e && e != (_140198020_Entry*)&BSResource_REntryCache_deadbeef_6) {
-                _140198020_Entry** dst = queue.AllocSlot();
+            Entry* const* slot = &buckets[i];
+            Entry* e = *slot;
+            if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_NiNode) {
+                Entry** dst = queue.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -5810,12 +5810,12 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        _140198020_Iter it = queue.Begin();
-        _140198020_Iter end = queue.End();
+        Iter it = queue.Begin();
+        Iter end = queue.End();
         while (it != end) {
-            _140198020_Entry* e = *it.cur;
+            Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
-            _140198020_Entry** b = buckets;
+            Entry** b = buckets;
             uint32_t idx = e->hash & mask;
             uint32_t probes = mask;
             do {
@@ -5833,10 +5833,10 @@ void BSTScatterTable::RehashClearTombstones() {
         freeSlots = 0;
     }
 }
-}   // namespace ns_BSResource_REntryCache_RemoveTombstones_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_RemoveTombstones_NiNode
 
 // @f4 0x1401982a0
-namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_BGSGrassManager {
+namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_ID {
 struct ResourceTable;
 struct ResourceKey;
 struct ResourceHandle;
@@ -5860,15 +5860,15 @@ enum ResourceResult
 
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
-ResourceResult BSResource_EntryDBBase_Request_BGSGrassManager(ResourceTable* table, void* requestContext, const ResourceKey* key,
+ResourceResult BSResource_EntryDBBase_Request_BSModelDB_char(ResourceTable* table, void* requestContext, const ResourceKey* key,
                              ResourceHandle* handle, bool create, uint32_t flags,
                              const RequestOptions* options);
 
-ResourceResult BSResource_EntryDB_BSModelDB_DBTraits_Request_BGSGrassManager(ResourceManager* manager, const ResourceKey* key,
+ResourceResult BSResource_EntryDB_BSModelDB_DBTraits_Request_ID(ResourceManager* manager, const ResourceKey* key,
                              ResourceHandle* handle, bool create, uint32_t flags,
                              const RequestOptions* options)
 {
-    const ResourceResult result = BSResource_EntryDBBase_Request_BGSGrassManager(&manager->GetTable(), 0, key, handle, create,
+    const ResourceResult result = BSResource_EntryDBBase_Request_BSModelDB_char(&manager->GetTable(), 0, key, handle, create,
                                                flags, options);
     if (result == kReportFailure)
     {
@@ -5876,39 +5876,39 @@ ResourceResult BSResource_EntryDB_BSModelDB_DBTraits_Request_BGSGrassManager(Res
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_BGSGrassManager
+}   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Request_ID
 
 // @f4 0x1401982f0
-namespace ns_BSResource_EntryDBBase_Request_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_Request_BSModelDB_char {
 struct Container {
     char field_00[0x80];
     char sub_80[1];
 };
 
-void* BSResource_REntryCache_Acquire_BGSGrassManager(void* table, void* key, void* callback);
-void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(void* table, void* key, void*** ref);
-void BSResource_RHandleType_operator_assign_BGSGrassManager_2(void* slot, int value);
-void* BSResource_REntryCache_AcquireIfExist_BGSGrassManager(void* table, void* key);
-int BSResource_EntryDBBase_RequestEntry_BGSGrassManager(Container* container, void* arg, void* item, void** slot, int number, void* extra);
+void* BSResource_REntryCache_Acquire_NiNode_BSModelDB(void* table, void* key, void* callback);
+void* BSResource_REntryCache_Acquire_lambda_94f3b8e4(void* table, void* key, void*** ref);
+void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* slot, int value);
+void* BSResource_REntryCache_AcquireIfExist_NiNode(void* table, void* key);
+int BSResource_EntryDBBase_RequestEntry_BSModelDB(Container* container, void* arg, void* item, void** slot, int number, void* extra);
 void BSResource_SDirectory2_GetReader(void** handle);
 void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* handle);
 bool BSResource_SDirectory2_Exists(void* handle, void* key);
-void BSResource_REntryCache_NoOpFunctor_BGSGrassManager();
+void BSResource_REntryCache_NoOpFunctor_NiNode();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BGSGrassManager(Container* container, void* arg, void* key, void** slot, bool flag, int number, void* extra)
+int BSResource_EntryDBBase_Request_BSModelDB_char(Container* container, void* arg, void* key, void** slot, bool flag, int number, void* extra)
 {
     void* item;
     if (flag) {
-        item = BSResource_REntryCache_Acquire_BGSGrassManager(container->sub_80, key, &BSResource_REntryCache_NoOpFunctor_BGSGrassManager);
+        item = BSResource_REntryCache_Acquire_NiNode_BSModelDB(container->sub_80, key, &BSResource_REntryCache_NoOpFunctor_NiNode);
     } else {
-        item = BSResource_REntryCache_AcquireIfExist_BGSGrassManager(container->sub_80, key);
+        item = BSResource_REntryCache_AcquireIfExist_NiNode(container->sub_80, key);
         if (!item) {
             void* handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle, key)) {
                 void** handleRef = &handle;
-                item = BSResource_REntryCache_Acquire_BSResource_ID_lambda_94f3b8e4(container->sub_80, key, &handleRef);
+                item = BSResource_REntryCache_Acquire_lambda_94f3b8e4(container->sub_80, key, &handleRef);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle);
         }
@@ -5916,41 +5916,41 @@ int BSResource_EntryDBBase_Request_BGSGrassManager(Container* container, void* a
     if (!item)
         return 1;
     if (*slot == item)
-        BSResource_RHandleType_operator_assign_BGSGrassManager_2(slot, 0);
-    return BSResource_EntryDBBase_RequestEntry_BGSGrassManager(container, arg, item, slot, number, extra);
+        BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(slot, 0);
+    return BSResource_EntryDBBase_RequestEntry_BSModelDB(container, arg, item, slot, number, extra);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_Request_BSModelDB_char
 
 // @f4 0x1401983f0
-namespace ns_BSResource_EntryDBBase_Request_BGSGrassManager_2 {
-void BSResource_EntryDBBase_Request_BGSGrassManager(void* object, int index, void* source, void* context, uint8_t flag, uint32_t count, void* data);
+namespace ns_BSResource_EntryDBBase_Request_BSModelDB_ID {
+void BSResource_EntryDBBase_Request_BSModelDB_char(void* object, int index, void* source, void* context, uint8_t flag, uint32_t count, void* data);
 
-void BSResource_EntryDBBase_Request_BGSGrassManager_2(void* object, void* source, void* context, uint8_t flag, uint32_t count, void* data)
+void BSResource_EntryDBBase_Request_BSModelDB_ID(void* object, void* source, void* context, uint8_t flag, uint32_t count, void* data)
 {
-    BSResource_EntryDBBase_Request_BGSGrassManager(object, 0, source, context, flag, count, data);
+    BSResource_EntryDBBase_Request_BSModelDB_char(object, 0, source, context, flag, count, data);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_BGSGrassManager_2
+}   // namespace ns_BSResource_EntryDBBase_Request_BSModelDB_ID
 
 // @f4 0x140198510
-namespace ns_BSResource_EntryDBBase_RequestEntry_BGSGrassManager {
+namespace ns_BSResource_EntryDBBase_RequestEntry_BSModelDB {
 int BSResource_EntryDBBaseUtil_RequestEntryAction(void* object, uint64_t key, int* status, int value);
-void BSResource_RHandleType_operator_assign_BGSGrassManager_2(void* other, uint64_t key);
-int BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager(void* object, void* first, uint64_t key, int value, void* extra);
+void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void* other, uint64_t key);
+int BSResource_EntryDBBase_QueueToStreamer_BSModelDB(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
-int BSResource_EntryDBBase_RequestEntry_BGSGrassManager(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
+int BSResource_EntryDBBase_RequestEntry_BSModelDB(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
     int status = 0;
     int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_BGSGrassManager_2(other, key);
+    BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(other, key);
     if (status == 1) {
-        return BSResource_EntryDBBase_QueueToStreamer_BGSGrassManager(object, first, key, value, extra);
+        return BSResource_EntryDBBase_QueueToStreamer_BSModelDB(object, first, key, value, extra);
     }
     return result;
 }
-}   // namespace ns_BSResource_EntryDBBase_RequestEntry_BGSGrassManager
+}   // namespace ns_BSResource_EntryDBBase_RequestEntry_BSModelDB
 
 // @f4 0x1401985a0
-namespace ns_BSTObjectArena_Reserve_BGSGrassManager {
+namespace ns_BSTObjectArena_Reserve_NiNode {
 struct SlotBlock {
     void* slots[128];
     SlotBlock* next;
@@ -5968,7 +5968,7 @@ struct SlotQueue {
 
 void* BSTObjectArenaScrapAlloc_Allocate(SlotQueue* queue, unsigned long long size);
 
-void** BSTObjectArena_Reserve_BGSGrassManager(SlotQueue* queue)
+void** BSTObjectArena_Reserve_NiNode(SlotQueue* queue)
 {
     if (queue->current == 0 || queue->cursor == queue->current->slots + 128) {
         SlotBlock* block = queue->spare;
@@ -5993,10 +5993,10 @@ void** BSTObjectArena_Reserve_BGSGrassManager(SlotQueue* queue)
     queue->cursor = slot + 1;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BGSGrassManager
+}   // namespace ns_BSTObjectArena_Reserve_NiNode
 
 // @f4 0x140198660
-namespace ns_BSResource_REntryCache_Search_BGSGrassManager {
+namespace ns_BSResource_REntryCache_Search_NiNode {
 // A lookup key: two words compared as one 64-bit value plus a third word compared on its own.
 struct EntryKey
 {
@@ -6023,13 +6023,13 @@ struct EntryTable
     EntryKey** buckets;
     uint32_t capacity;
 
-    EntryKey** BSResource_REntryCache_Search_BGSGrassManager(const EntryKey& key, const EntryKey* deleted);
+    EntryKey** BSResource_REntryCache_Search_NiNode(const EntryKey& key, const EntryKey* deleted);
 };
 
 // Probes the table for key and returns the bucket that holds it, or, when there is none, the bucket where the
 // key should be inserted: the first empty or tombstone bucket met on the way. The probe sequence advances as
 // index * 5 + 1 masked to the capacity, and at most capacity buckets are visited.
-EntryKey** EntryTable::BSResource_REntryCache_Search_BGSGrassManager(const EntryKey& key, const EntryKey* deleted)
+EntryKey** EntryTable::BSResource_REntryCache_Search_NiNode(const EntryKey& key, const EntryKey* deleted)
 {
     uint32_t remaining = capacity;
     const uint32_t hash = key.id;
@@ -6066,7 +6066,7 @@ EntryKey** EntryTable::BSResource_REntryCache_Search_BGSGrassManager(const Entry
     } while (--remaining);
     return result;
 }
-}   // namespace ns_BSResource_REntryCache_Search_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_Search_NiNode
 
 // @f4 0x140198720
 namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_SetAllocSize {
@@ -6088,7 +6088,7 @@ void Array::BSTArray_CellGrassData_BSTArrayHeapAllocator_SetAllocSize(uint32_t c
 }   // namespace ns_BSTArray_CellGrassData_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x1401987a0
-namespace ns_BSTScatterTableKernel_SetAt_BGSGrassManager_2 {
+namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -6105,10 +6105,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSGrassManager(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_GrassType(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_BGSGrassManager_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -6118,9 +6118,9 @@ bool BSTScatterTableKernel_SetAt_BGSGrassManager_2(HashTable* table, HashEntry* 
             bucket->next = table->chainEnd;
             --table->freeCount;
         } else {
-            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSGrassManager(table, entries);
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_GrassType(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -6139,10 +6139,10 @@ bool BSTScatterTableKernel_SetAt_BGSGrassManager_2(HashTable* table, HashEntry* 
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSGrassManager_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator
 
 // @f4 0x1401988f0
-namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_GrassType {
+namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -6152,20 +6152,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSGrassManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSGrassManager(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_GrassType(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_u_int64_GrassType(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSGrassManager(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSGrassManager(map);
+    while (!BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_GrassType(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int64_GrassType
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator
 
 // @f4 0x140198980
 namespace ns_BSLightingShaderProperty_SetDiffuseTexture {
@@ -6284,7 +6284,7 @@ void NiMatrix3_SetRow_Points::NiMatrix3_SetRow(uint32_t index, float px, float p
 }   // namespace ns_NiMatrix3_SetRow
 
 // @f4 0x140198a50
-namespace ns_BSTScatterTableKernel_SetTableCounters_BGSGrassManager {
+namespace ns_BSTScatterTableKernel_SetTableCounters_uint64 {
 struct ThreeInts {
     int first;
     int second;
@@ -6292,13 +6292,13 @@ struct ThreeInts {
     int fourth;
 };
 
-void BSTScatterTableKernel_SetTableCounters_BGSGrassManager(ThreeInts* ptr, int value)
+void BSTScatterTableKernel_SetTableCounters_uint64(ThreeInts* ptr, int value)
 {
     ptr->second = value;
     ptr->third = value;
     ptr->fourth = value;
 }
-}   // namespace ns_BSTScatterTableKernel_SetTableCounters_BGSGrassManager
+}   // namespace ns_BSTScatterTableKernel_SetTableCounters_uint64
 
 // @f4 0x140198a60
 namespace ns_NiAVObject_SetTranslate {
@@ -6368,14 +6368,14 @@ void BSMultiStreamInstanceTriShape_ShowGroup(uint64_t arg1, uint64_t arg2, uint6
 }   // namespace ns_BSMultiStreamInstanceTriShape_ShowGroup
 
 // @f4 0x140198ac0
-namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSGrassManager {
+namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 union LockVal {
     volatile long raw;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSGrassManager(LockVal* lockVal, uint32_t* spinCount) {
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiNode(LockVal* lockVal, uint32_t* spinCount) {
     LockVal desired;
     desired.raw = static_cast<long>(0x80000000u);
     LockVal expected;
@@ -6394,14 +6394,14 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSGrassManager(LockVal* 
     }
     return ok;
 }
-}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSGrassManager
+}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_NiNode
 
 // @f4 0x140198b90
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_WaitFor {
 struct RefOwner;
 
 bool BSResource_EntryDBBaseUtil_WaitForEntry(void* ref, bool flag, uint32_t type, void* owner);
-void BSResource_EntryDBBase_ForceLoadEntry_BGSGrassManager(void* list, void* ref, void* owner);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(void* list, void* ref, void* owner);
 
 struct RefHolder
 {
@@ -6422,7 +6422,7 @@ int BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(Owner* owner, RefHolder* holde
     {
         if (!BSResource_EntryDBBaseUtil_WaitForEntry(ref, flag, type, owner))
         {
-            BSResource_EntryDBBase_ForceLoadEntry_BGSGrassManager(&owner->list, ref, owner);
+            BSResource_EntryDBBase_ForceLoadEntry_BSModelDB_NiPointer_NiNode_IEntryDB(&owner->list, ref, owner);
         }
         uint32_t v = *(uint32_t*)((uint8_t*)ref + 0xc) & 0x70000000;
         if (v == 0x30000000 || v == 0x40000000)
@@ -6463,86 +6463,86 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGrassManager
 
 // @f4 0x1429ae350
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager
 
 // @f4 0x1429ae360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager
 
 // @f4 0x1429ae370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager
 
 // @f4 0x1429ae380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager
 
 // @f4 0x1429ae390
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager
 
 // @f4 0x1429ae3a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager
 
 // @f4 0x1429ae3b0
 namespace ns_init_CellGrassDir {
 // src: reasoned name
 
-extern unsigned char CellGrassDir_BGSGrassManager[];
-void* BSResource_ID_ctor_char(void*, void*);
+extern unsigned char CellGrassDir[];
+void* BSResource_ID_ctor_char_BSResourceID(void*, void*);
 
 void* init_CellGrassDir()
 {
-    return BSResource_ID_ctor_char(CellGrassDir_BGSGrassManager, "meshes\\landscape\\cellgrass\\");
+    return BSResource_ID_ctor_char_BSResourceID(CellGrassDir, "meshes\\landscape\\cellgrass\\");
 }
 }   // namespace ns_init_CellGrassDir
 
 // @f4 0x1429ae3d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGrassManager {
 extern unsigned char EmptyIdentifierSC_BGSGrassManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGrassManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSGrassManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGrassManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGrassManager
 
@@ -6557,10 +6557,10 @@ struct Object
 };
 
 extern Object* SettingT_INIPrefSettingCollection_pCollection;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern float fGrassDefaultStartFadeDistance_uValue_str;
 extern float fGrassStartFadeDistance_uValue_str;
-extern unsigned char fGrassStartFadeDistance_2[];
+extern unsigned char fGrassStartFadeDistance[];
 void SettingT_INIPrefSettingCollection_InitCollection(float);
 void atexit_atonexit(void (*)());
 void atexit_fGrassStartFadeDistance();
@@ -6568,11 +6568,11 @@ void atexit_fGrassStartFadeDistance();
 void init_fGrassStartFadeDistance()
 {
     fGrassStartFadeDistance_uValue_str = fGrassDefaultStartFadeDistance_uValue_str;
-    int value = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int value = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection(fGrassDefaultStartFadeDistance_uValue_str);
-    SettingT_INIPrefSettingCollection_pCollection->vf1(fGrassStartFadeDistance_2);
-    etMemContextS_2 = value;
+    SettingT_INIPrefSettingCollection_pCollection->vf1(fGrassStartFadeDistance);
+    etMemContextS = value;
     atexit_atonexit(atexit_fGrassStartFadeDistance);
 }
 }   // namespace ns_init_fGrassStartFadeDistance
@@ -6611,58 +6611,58 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGrassManager
 
 // @f4 0x142b58f70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGrassManager
 
 // @f4 0x142b58f80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSGrassManager
 
 // @f4 0x142b58f90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGrassManager
 
 // @f4 0x142b58fa0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSGrassManager
 
 // @f4 0x142b58fb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSGrassManager
 
 // @f4 0x142b58fc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGrassManager_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager
 
 // @f4 0x142b59110
 namespace ns_atexit_anonymous_namespace_BGSGrassManagerDemandGrassModel_cellGrassArgs {
@@ -6689,15 +6689,15 @@ extern "C" SettingCollection *SettingT_INIPrefSettingCollection_pCollection;
 
 // src: STRING "fGrassStartFadeDistance:Grass" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fGrassStartFadeDistance_2;
+extern "C" void *fGrassStartFadeDistance;
 
 void SettingDestructor_fGrassStartFadeDistance_Grass()
 {
-    fGrassStartFadeDistance_2 = &SettingT_INIPrefSettingCollection_vftable;
+    fGrassStartFadeDistance = &SettingT_INIPrefSettingCollection_vftable;
 
     SettingT_INIPrefSettingCollection_InitCollection();
-    SettingT_INIPrefSettingCollection_pCollection->Remove(&fGrassStartFadeDistance_2);
+    SettingT_INIPrefSettingCollection_pCollection->Remove(&fGrassStartFadeDistance);
 
-    Setting_dtor(&fGrassStartFadeDistance_2);
+    Setting_dtor(&fGrassStartFadeDistance);
 }
 }   // namespace ns_atexit_fGrassStartFadeDistance

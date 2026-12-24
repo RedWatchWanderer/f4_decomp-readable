@@ -38,14 +38,14 @@ extern "C" {
 extern uint32_t S4_MovementHandlerAgentStrafing;
 extern BSFixedString typeString_MovementHandlerAgentStrafing;
 extern void* autoRegisterMovementHandlerAgentStrafing;
-extern const void* AutoRegisterFactory_vftable_591;
+extern const void* AutoRegisterFactory_vftable_MovementHandlerAgentStrafing;
 extern const void* AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_vftable;
 void atexit_MovementHandlerAgentStrafing_QClassAgentType_typeString();
 void atexit_autoRegisterMovementHandlerAgentStrafing();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementAgent();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -57,8 +57,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementAgent(table);
     }
 }
 
@@ -71,9 +71,9 @@ int InitMovementHandlerAgentStrafingCreator() {
             new (&typeString_MovementHandlerAgentStrafing) BSFixedString("Strafing Controller");
             atexit(atexit_MovementHandlerAgentStrafing_QClassAgentType_typeString);
         }
-        autoRegisterMovementHandlerAgentStrafing = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_591));
+        autoRegisterMovementHandlerAgentStrafing = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementHandlerAgentStrafing));
         void* creator = &autoRegisterMovementHandlerAgentStrafing;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementAgent();
         InsertEntry(&mgr.table, typeString_MovementHandlerAgentStrafing, creator);
         autoRegisterMovementHandlerAgentStrafing = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_vftable));
         MovementAgent::RegisterSaveType(8, typeString_MovementHandlerAgentStrafing);

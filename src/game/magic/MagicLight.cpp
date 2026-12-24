@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140c6a1d0
-namespace ns_MagicLight_ctor_u_int_TESObjectREFR {
+namespace ns_MagicLight_ctor_TESObjectREFR {
 struct HeldObject {
     virtual ~HeldObject() {}
     virtual void DeleteThis() {}
@@ -56,10 +56,10 @@ HolderRecord* MagicLight_ctor(HolderRecord* self, uint32_t id, SourceObject* sou
         MagicLight_Init(self, id, ((GetTarget)source->vtable[0x460 / 8])(source));
     return self;
 }
-}   // namespace ns_MagicLight_ctor_u_int_TESObjectREFR
+}   // namespace ns_MagicLight_ctor_TESObjectREFR
 
 // @f4 0x140c6a290
-namespace ns_MagicLight_ctor_u_int_NiAVObject {
+namespace ns_MagicLight_ctor_NiAVObject {
 // addr: 0x140c6a290
 // src: public, PC_PDB_2019 0x140c6a290
 // MagicLight::MagicLight(aiLightID, apObj)
@@ -112,9 +112,9 @@ struct REFR_LIGHT
     float fFade;
 };
 
-struct MagicLight_140c6a290
+struct LocalMagicLight
 {
-    MagicLight_140c6a290(unsigned int aiLightID, NiAVObject* apObj);
+    LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj);
     void MagicLight_Init(unsigned int aiLightID, NiAVObject* apObj) throw();
 
     NiPointer pParent;
@@ -125,7 +125,7 @@ struct MagicLight_140c6a290
     bool bFadeIn;
 };
 
-MagicLight_140c6a290::MagicLight_140c6a290(unsigned int aiLightID, NiAVObject* apObj)
+LocalMagicLight::LocalMagicLight(unsigned int aiLightID, NiAVObject* apObj)
 {
     pLightObject = 0;
     LightData.Clear();
@@ -135,7 +135,7 @@ MagicLight_140c6a290::MagicLight_140c6a290(unsigned int aiLightID, NiAVObject* a
     fFadeTargetTime = 0.0f;
     MagicLight_Init(aiLightID, apObj);
 }
-}   // namespace ns_MagicLight_ctor_u_int_NiAVObject
+}   // namespace ns_MagicLight_ctor_NiAVObject
 
 // @f4 0x140c6a330
 namespace ns_MagicLight_dtor {
@@ -383,33 +383,33 @@ extern "C" void MagicLight_Transfer_NiAVObject(Cls* self, RefCounted* ptr)
 }   // namespace ns_MagicLight_Transfer_NiAVObject
 
 // @f4 0x140c6a860
-namespace ns_lambda_a430e8e0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicLight_lambda_a430e8e0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a430e8e0_operator_call(unsigned int* apValue, void** appObject)
+bool MagicLight_lambda_a430e8e0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a430e8e0_operator_call
+}   // namespace ns_MagicLight_lambda_a430e8e0_operator_call
 
 // @f4 0x140c6a8e0
-namespace ns_lambda_ff080bf8_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicLight_lambda_ff080bf8_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ff080bf8_operator_call(unsigned int* apValue, void** appObject)
+bool MagicLight_lambda_ff080bf8_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ff080bf8_operator_call
+}   // namespace ns_MagicLight_lambda_ff080bf8_operator_call
 
 // @f4 0x140c6a990
-namespace ns_lambda_edec4906_operator_call {
+namespace ns_MagicLight_lambda_edec4906_operator_call {
 struct ResourceCache;
 struct ResourceManager
 {
@@ -434,26 +434,26 @@ struct ResourceHandle
 };
 
 struct ResourceVisitor;
-extern ResourceManager* BSTSingletonSDMBase_pinstanceS;
+extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(ResourceCache* cache, ResourceEntry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceCache* cache, ResourceEntry* entry);
 
-bool lambda_edec4906_operator_call(ResourceVisitor* visitor, const ResourceHandle& resource)
+bool MagicLight_lambda_edec4906_operator_call(ResourceVisitor* visitor, const ResourceHandle& resource)
 {
     ResourceEntry* entry = resource.entry;
-    ResourceManager* manager = BSTSingletonSDMBase_pinstanceS;
+    ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t state = entry->state & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->Cache(), entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->Cache(), entry);
         entry->state;
     }
     return true;
 }
-}   // namespace ns_lambda_edec4906_operator_call
+}   // namespace ns_MagicLight_lambda_edec4906_operator_call
 
 // @f4 0x140c6a9e0
-namespace ns_lambda_edec4906_helper_func_cdecl {
+namespace ns_MagicLight_lambda_edec4906_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -461,49 +461,189 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_edec4906_helper_func_cdecl(ManagedObject* const& object)
+bool MagicLight_lambda_edec4906_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_edec4906_helper_func_cdecl
+}   // namespace ns_MagicLight_lambda_edec4906_helper_func_cdecl
 
 // @f4 0x140c6aa60
-namespace ns_lambda_0eff11d8_operator_call {
+namespace ns_MagicLight_lambda_0eff11d8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0eff11d8_operator_call(void*, void** handle)
+bool MagicLight_lambda_0eff11d8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0eff11d8_operator_call
+}   // namespace ns_MagicLight_lambda_0eff11d8_operator_call
 
 // @f4 0x140c6aa80
-namespace ns_lambda_0eff11d8_helper_func_cdecl {
+namespace ns_MagicLight_lambda_0eff11d8_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_0eff11d8_helper_func_cdecl(EventSink* sink)
+bool MagicLight_lambda_0eff11d8_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_0eff11d8_helper_func_cdecl
+}   // namespace ns_MagicLight_lambda_0eff11d8_helper_func_cdecl
+
+// @f4 0x142a96ce0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight
+
+// @f4 0x142a96d10
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicLight {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicLight()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicLight
+
+// @f4 0x142a96d20
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight
+
+// @f4 0x142a96d30
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight
+
+// @f4 0x142a96d40
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight
+
+// @f4 0x142a96d50
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight {
+extern unsigned char EmptyIdentifierSC_MagicLight[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicLight, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicLight
+
+// @f4 0x142bd55f0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicLight
+
+// @f4 0x142bd5650
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicLight
+
+// @f4 0x142bd5660
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicLight
+
+// @f4 0x142bd5670
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicLight

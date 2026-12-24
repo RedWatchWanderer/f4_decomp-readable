@@ -6,11 +6,11 @@
 
 // @f4 0x142479890
 namespace ns_png_get_fixed_point {
-extern const char string_2667[];
+extern const char str_PNG_fixed_point_integer_out_of_range[];
 
-void png_warning_2(void* context, const char* message);
+void png_warning(void* context, const char* message);
 
-int32_t png_get_fixed_point_2(void* context, const uint8_t* bytes)
+int32_t png_get_fixed_point(void* context, const uint8_t* bytes)
 {
     uint32_t value = (uint32_t)bytes[0];
     value = (value << 8) + bytes[1];
@@ -21,21 +21,21 @@ int32_t png_get_fixed_point_2(void* context, const uint8_t* bytes)
         return (int32_t)value;
 
     if (context != 0)
-        png_warning_2(context, string_2667);
+        png_warning(context, str_PNG_fixed_point_integer_out_of_range);
     return -1;
 }
 }   // namespace ns_png_get_fixed_point
 
 // @f4 0x142479a20
 namespace ns_png_crc_read {
-void png_calculate_crc_2(void*, void*, void*);
-void png_read_data_2(void*);
+void png_calculate_crc(void*, void*, void*);
+void png_read_data(void*);
 
-void png_crc_read_2(void* object, void* object2, void* object3)
+void png_crc_read(void* object, void* object2, void* object3)
 {
     if (object != 0) {
-        png_read_data_2(object);
-        png_calculate_crc_2(object, object2, object3);
+        png_read_data(object);
+        png_calculate_crc(object, object2, object3);
     }
 }
 }   // namespace ns_png_crc_read
@@ -59,9 +59,9 @@ struct png_state  // layout is private to the PNG reader
     unsigned int chunk_state;  // 0x4b0  // src: reasoned
 };
 
-void png_read_data_2(void* png_ptr, unsigned char* data, unsigned int length);  // png_read_data  // src: PDB 1.10.155
+void png_read_data(void* png_ptr, unsigned char* data, unsigned int length);  // png_read_data  // src: PDB 1.10.155
 
-int png_crc_error_2(void* png)
+int png_crc_error(void* png)
 {
     png_state* png_ptr = (png_state*)png;
     unsigned char crc_bytes[4];
@@ -79,7 +79,7 @@ int png_crc_error_2(void* png)
     }
 
     png_ptr->chunk_state = 0x81;
-    png_read_data_2(png_ptr, crc_bytes, 4);
+    png_read_data(png_ptr, crc_bytes, 4);
 
     if (compare != 0)
     {
@@ -96,7 +96,7 @@ int png_crc_error_2(void* png)
 
 // @f4 0x142479eb0
 namespace ns_png_check_chunk_name {
-__declspec(noreturn) void png_chunk_error_2(void* context, const char* message);
+__declspec(noreturn) void png_chunk_error(void* context, const char* message);
 
 // Characters between 'Z' and 'a' are punctuation, not letters.
 static bool isGap(int c)
@@ -112,7 +112,7 @@ void png_check_chunk_name(void* context, uint32_t chunkType)
     for (int i = 1; i <= 4; ++i) {
         int c = (unsigned char)chunkType;
         if ((unsigned)(c - 'A') > 57u || isGap(c))
-            png_chunk_error_2(context, "invalid chunk type");
+            png_chunk_error(context, "invalid chunk type");
         chunkType >>= 8;
     }
 }
@@ -153,11 +153,11 @@ extern "C" void png_read_filter_row_up(png_row_infop row_info, png_bytep row, pn
 
 // @f4 0x14247aba0
 namespace ns_png_read_filter_row {
-extern uint8_t png_read_filter_row_sub_2;
+extern uint8_t png_read_filter_row_data;
 extern uint8_t png_read_filter_row_up_2;
-extern uint8_t png_read_filter_row_avg_2;
-void png_read_filter_row_paeth_multibyte_pixel_2();
-void png_read_filter_row_paeth_1byte_pixel_2();
+extern uint8_t png_read_filter_row_data_2;
+void png_read_filter_row_paeth_multibyte_pixel();
+void png_read_filter_row_paeth_1byte_pixel();
 
 struct Handler {
     uint8_t unk000[0x272];
@@ -169,15 +169,15 @@ struct Handler {
     void* handler4;
 };
 
-void png_read_filter_row_2(Handler* self, void* arg2, void* arg3, void* arg4, int index)
+void png_read_filter_row(Handler* self, void* arg2, void* arg3, void* arg4, int index)
 {
     if (self->handler1 == 0)
     {
         uint32_t aligned = (self->mode + 7) & 0xfffffff8;
-        self->handler1 = &png_read_filter_row_sub_2;
+        self->handler1 = &png_read_filter_row_data;
         self->handler2 = &png_read_filter_row_up_2;
-        self->handler3 = &png_read_filter_row_avg_2;
-        self->handler4 = (aligned == 8) ? (void*)&png_read_filter_row_paeth_1byte_pixel_2 : (void*)&png_read_filter_row_paeth_multibyte_pixel_2;
+        self->handler3 = &png_read_filter_row_data_2;
+        self->handler4 = (aligned == 8) ? (void*)&png_read_filter_row_paeth_1byte_pixel : (void*)&png_read_filter_row_paeth_multibyte_pixel;
     }
 
     int slot = index;
@@ -197,23 +197,23 @@ namespace ns_png_handle_IEND {
 
 typedef struct png_struct png_struct;
 
-__declspec(noreturn) void png_error_2(png_struct *png_ptr, const char *message);  // png_error
-extern void png_warning_2(png_struct *png_ptr, const char *message);  // png_warning
-extern int png_crc_finish_2(png_struct *png_ptr, unsigned int length);
-extern const char string_2668[];  // "No image in file"
-extern const char string_2669[];  // "Incorrect IEND chunk length"
+__declspec(noreturn) void png_error(png_struct *png_ptr, const char *message);  // png_error
+extern void png_warning(png_struct *png_ptr, const char *message);  // png_warning
+extern int png_crc_finish(png_struct *png_ptr, unsigned int length);
+extern const char str_No_image_in_file[];  // "No image in file"
+extern const char str_Incorrect_IEND_chunk_length[];  // "Incorrect IEND chunk length"
 
-int png_handle_IEND_2(png_struct *png_ptr, __int64 a2, unsigned int length)
+int png_handle_IEND(png_struct *png_ptr, __int64 a2, unsigned int length)
 {
     int flag_field = *(__int32 *)((__int64)png_ptr + 0x154);
     if ((flag_field & 1) && (flag_field & 4)) {
         *(__int32 *)((__int64)png_ptr + 0x154) = flag_field | 0x18;
         if (length != 0) {
-            png_warning_2(png_ptr, string_2669);
+            png_warning(png_ptr, str_Incorrect_IEND_chunk_length);
         }
-        return png_crc_finish_2(png_ptr, length);
+        return png_crc_finish(png_ptr, length);
     }
-    png_error_2(png_ptr, string_2668);
+    png_error(png_ptr, str_No_image_in_file);
 }
 }   // namespace ns_png_handle_IEND
 
@@ -343,11 +343,11 @@ static_assert(offsetof(PngReadState, colorType) == 0x26F, "PNG decoder color typ
 static_assert(offsetof(PngReadState, channels) == 0x273, "PNG decoder channel count");
 static_assert(offsetof(PngReadState, significantBits) == 0x2F0, "PNG decoder significant bits");
 
-void png_warning_2(PngReadState* png, const char* message);
-void png_error_2(PngReadState* png, const char* message);
-void png_read_data_2(PngReadState* png, uint8_t* data, size_t length);
-void png_calculate_crc_2(PngReadState* png, const uint8_t* data, size_t length);
-int png_crc_finish_2(PngReadState* png, uint32_t skip);
+void png_warning(PngReadState* png, const char* message);
+void png_error(PngReadState* png, const char* message);
+void png_read_data(PngReadState* png, uint8_t* data, size_t length);
+void png_calculate_crc(PngReadState* png, const uint8_t* data, size_t length);
+int png_crc_finish(PngReadState* png, uint32_t skip);
 void png_set_sBIT(void* png, void* info, const void* significantBits);
 
 // src: reasoned from the sBIT chunk diagnostics and decoder behavior
@@ -366,22 +366,22 @@ void png_handle_sBIT(PngReadState* png, PngImageInfo* info, uint32_t length)
 
     if (!(mode & haveIHDR))
     {
-        png_error_2(png, "Missing IHDR before sBIT");
+        png_error(png, "Missing IHDR before sBIT");
         __assume(0);
     }
     if (mode & haveIDAT)
     {
-        png_warning_2(png, "Invalid sBIT after IDAT");
-        png_crc_finish_2(png, length);
+        png_warning(png, "Invalid sBIT after IDAT");
+        png_crc_finish(png, length);
         return;
     }
     if (mode & havePLTE)
-        png_warning_2(png, "Out of place sBIT chunk");
+        png_warning(png, "Out of place sBIT chunk");
 
     if (info != NULL && (info->valid & validSBIT))
     {
-        png_warning_2(png, "Duplicate sBIT chunk");
-        png_crc_finish_2(png, length);
+        png_warning(png, "Duplicate sBIT chunk");
+        png_crc_finish(png, length);
         return;
     }
 
@@ -392,14 +392,14 @@ void png_handle_sBIT(PngReadState* png, PngImageInfo* info, uint32_t length)
         sampleCount = png->channels;
     if (length != sampleCount || length > sizeof(samples))
     {
-        png_warning_2(png, "Incorrect sBIT chunk length");
-        png_crc_finish_2(png, length);
+        png_warning(png, "Incorrect sBIT chunk length");
+        png_crc_finish(png, length);
     }
     else
     {
-        png_read_data_2(png, samples, sampleCount);
-        png_calculate_crc_2(png, samples, sampleCount);
-        if (png_crc_finish_2(png, 0))
+        png_read_data(png, samples, sampleCount);
+        png_calculate_crc(png, samples, sampleCount);
+        if (png_crc_finish(png, 0))
             return;
 
         png->significantBits.red = samples[0];

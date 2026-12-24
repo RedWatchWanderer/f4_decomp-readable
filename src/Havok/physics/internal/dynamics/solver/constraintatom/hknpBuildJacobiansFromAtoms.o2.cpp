@@ -1,283 +1,373 @@
 // Functions of Havok/physics/internal/dynamics/solver/constraintatom/hknpBuildJacobiansFromAtoms in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpBuildJacobiansFromAtoms
 #include "f4_common.h"
-#include <xmmintrin.h>
-#include <intrin.h>
+#include <float.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x1419d80a0
-namespace ns_NpJacobianBuilder_buildJacobianFromLinAtom {
-struct NpLinAtom
-{
-    uint8_t pad00[2];
-    uint8_t selector;
+// @f4 0x1419d83b0
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_NpJacobianBuilder_buildSchemaFromBallSocketAtomNewPhysics {
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpBuildJacobiansFromAtoms
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hkpVelocityAccumulator {
+  hkUint8 m_type, m_context;
+  unsigned m_deactivationClass;
+  float m_gravityFactor;
+  hkVector4f m_linearVel, m_angularVel, m_invMasses;
+  hkVector4f m_scratch0, m_scratch1, m_scratch2, m_scratch3;
 };
 
-struct NpMatrix
-{
-    __m128 col[3];
-    __m128 translation;
+struct hknpVelocityAccumulator : hkpVelocityAccumulator {
+  hkQuaternionf m_coreQworld;
 };
 
-class NpJacobianBuilder
-{
+struct __declspec(align(16)) hkpConstraintQueryStepInfo {
+  hkPadSpu<float> m_subStepDeltaTime, m_microStepDeltaTime, m_subStepInvDeltaTime;
+  hkPadSpu<float> m_frameDeltaTime, m_frameInvDeltaTime, m_invNumSteps, m_invNumStepsTimesMicroSteps;
+  hkPadSpu<float> m_maxConstraintViolationSqrd, m_rhsFactor, m_virtMassFactor, m_frictionRhsFactor;
+};
+
+struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
+  hkPadSpu<const hkpVelocityAccumulator *> m_bodyA, m_bodyB;
+  hkPadSpu<const hkTransformf *> m_transformA, m_transformB;
+  hkPadSpu<float> m_tau;
+};
+
+class hkpJacobianSchema;
+struct hkpConstraintQueryOut {
+  hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
+};
+
+struct hkpConstraintAtom {
+  hkUint16 m_type;
+};
+
+struct hkpBallSocketConstraintAtom : hkpConstraintAtom {
+  hkUint8 m_solvingMethod, m_bodiesToNotify;
+  hkUFloat8 m_velocityStabilizationFactor;
+  hkBool m_enableLinearImpulseLimit;
+  float m_breachImpulse, m_inertiaStabilizationFactor;
+};
+
+struct hkpStableBallSocketSchema {
+  hkVector4f m_data0, m_armVecA, m_armVecB, m_data1;
+
+  hkSimdFloat32 getArmLengthA() const { return m_armVecA.getComponent<3>(); }
+  hkSimdFloat32 getArmLengthB() const { return m_armVecB.getComponent<3>(); }
+
+  __forceinline void setArms(const hkVector4f &vArmA, const hkVector4f &vArmB) {
+    const hkSimdFloat32 eps = hkSimdFloat32::getConstant<HK_QUADREAL_EPS_SQRD>();
+    const hkVector4f axis = hkVector4f::getConstant<HK_QUADREAL_1000>();
+    const hkSimdFloat32 armLenA = vArmA.lengthSquared<3>();
+    const hkSimdFloat32 armLenB = vArmB.lengthSquared<3>();
+    const hkVector4fComparison cmpA = armLenA.greater(eps);
+    const hkVector4fComparison cmpB = armLenB.greater(eps);
+    const hkSimdFloat32 invArmLenA = armLenA.sqrtInverse();
+    const hkSimdFloat32 invArmLenB = armLenB.sqrtInverse();
+
+    hkVector4f dA;
+    dA.setMul(vArmA, invArmLenA);
+    hkVector4f dB;
+    dB.setMul(vArmB, invArmLenB);
+    dA.setSelect(cmpA, dA, axis);
+    dB.setSelect(cmpB, dB, axis);
+    m_armVecA.setXYZ_W(dA, armLenA * invArmLenA);
+    m_armVecB.setXYZ_W(dB, armLenB * invArmLenB);
+  }
+};
+
+class hknpStableBallSocketSchema : public hkpStableBallSocketSchema {
 public:
-    static void buildJacobianFromLinAtom(const NpLinAtom* atom, const void* in,
-        const NpMatrix* baseA, const NpMatrix* baseB, void* out);
+  hkVector4f m_comAinWorld;
+  hkQuaternionf m_coreQworldA;
+  hkVector4f m_comBinWorld;
+  hkQuaternionf m_coreQworldB;
 };
 
-extern "C" void hk1dLinearBilateralConstraintBuildJacobian(void* bp, const void* in, void* out);
+static __forceinline void hkInternalConstraintUtils_computeInertiaScaleFactors(
+    const hkVector4f &invInertiaA, const hkVector4f &invInertiaB,
+    const hkSimdFloat32 &armLenA, const hkSimdFloat32 &armLenB,
+    const hkSimdFloat32 &scaleFactor, hkSimdFloat32 &fOutA, hkSimdFloat32 &fOutB) {
+  const hkSimdFloat32 maxInvInertiaA = invInertiaA.horizontalMax<3>();
+  const hkSimdFloat32 maxInvInertiaB = invInertiaB.horizontalMax<3>();
+  hkSimdFloat32 fA = maxInvInertiaA * armLenA * scaleFactor;
+  hkSimdFloat32 fB = maxInvInertiaB * armLenB * scaleFactor;
 
-// src: PC_PDB_2019 0x1419d80a0
-void NpJacobianBuilder::buildJacobianFromLinAtom(const NpLinAtom* atom, const void* in,
-    const NpMatrix* baseA, const NpMatrix* baseB, void* out)
-{
-    __m128 bp[3];
-    bp[0] = baseA->translation;
-    bp[1] = baseB->translation;
-    bp[2] = baseB->col[atom->selector];
-    hk1dLinearBilateralConstraintBuildJacobian(bp, in, out);
+  const hkSimdFloat32 eps = hkSimdFloat32::getConstant<HK_QUADREAL_EPS>();
+  hkVector4fComparison cmpA = fA.greater(eps);
+  hkVector4fComparison cmpB = fB.greater(eps);
+  fA.setDiv(invInertiaA.getComponent<3>(), fA);
+  fB.setDiv(invInertiaB.getComponent<3>(), fB);
+
+  const hkSimdFloat32 one = hkSimdFloat32::getConstant<HK_QUADREAL_1>();
+  fA.setSelect(cmpA, fA, one);
+  fB.setSelect(cmpB, fB, one);
+  fA.setMin(fA, one);
+  fB.setMin(fB, one);
+  fOutA = armLenA * fA;
+  fOutB = armLenB * fB;
 }
-}   // namespace ns_NpJacobianBuilder_buildJacobianFromLinAtom
 
-// @f4 0x1419d80f0
-namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom {
-struct Vec4Array {
-    __m128 entries[4];
-};
+namespace NpJacobianBuilder {
+// src: PC_PDB_2019 0x1419d83b0
+void buildSchemaFromBallSocketAtomNewPhysics(
+    const hkpBallSocketConstraintAtom &atom, const hkpConstraintQueryIn &in,
+    const hkTransformf &baseA, const hkTransformf &baseB,
+    const hkVector4f &vLocalArmA, const hkVector4f &vLocalArmB,
+    const hkSimdFloat32 &maxAngularImpulse,
+    const hkSimdFloat32 &maxLinearImpulse, hkpConstraintQueryOut &out) {
+  // The new schema occupies its own slot in the output stream.
+  hknpStableBallSocketSchema *__restrict schema =
+      reinterpret_cast<hknpStableBallSocketSchema *>(out.m_jacobianSchemas.val());
+  schema->setArms(vLocalArmA, vLocalArmB);
 
-struct Control {
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t index;
-    uint8_t unk03;
-    float unk04;
-    float unk08;
-};
+  const hknpVelocityAccumulator *velA =
+      static_cast<const hknpVelocityAccumulator *>(in.m_bodyA.val());
+  const hknpVelocityAccumulator *velB =
+      static_cast<const hknpVelocityAccumulator *>(in.m_bodyB.val());
+  schema->m_comAinWorld = velA->m_scratch3;
+  schema->m_comAinWorld(3) = in.m_virtMassFactor;
+  schema->m_comBinWorld = velB->m_scratch3;
+  schema->m_coreQworldA = velA->m_coreQworld;
+  schema->m_coreQworldB = velB->m_coreQworld;
 
-struct CallData {
-    __m128 first;
-    __m128 second;
-    __m128 third;
-    float unk30;
-    float unk34;
-};
+  const hkSimdFloat32 armLenB = schema->getArmLengthB();
+  const float stabilization = atom.m_inertiaStabilizationFactor;
+  hkSimdFloat32 armA, armB;
+  hkInternalConstraintUtils_computeInertiaScaleFactors(
+      velA->m_invMasses, velB->m_invMasses, schema->getArmLengthA(), armLenB,
+      hkSimdFloat32::fromFloat(stabilization), armA, armB);
 
-void hk1dLinearBilateralConstraintUserTauBuildJacobian_hkp1dBilateralConstraintBuildJacobian(CallData* data, void* arg2, void* arg5, const Vec4Array* transforms);
+  hkSimdFloat32 erp =
+      hkSimdFloat32::fromFloat(in.m_subStepInvDeltaTime.val()) *
+      hkSimdFloat32::fromFloat(in.m_tau.val());
+  hkSimdFloat32 breachImpulse = hkSimdFloat32::fromFloat(atom.m_breachImpulse);
+  // Preserve the unlimited impulse sentinel when squaring would overflow.
+  hkSimdFloat32 squared;
+  const hkVector4fComparison large = breachImpulse.greaterEqual(
+      hkSimdFloat32::fromFloat(1.8446726e19f));
+  squared.setSelect(large, breachImpulse, breachImpulse * breachImpulse);
 
-void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const Control* control, void* arg2, const Vec4Array* source, const Vec4Array* transforms, void* arg5)
-{
-    CallData data;
-    data.first = source->entries[3];
-    data.second = transforms->entries[3];
-    data.third = transforms->entries[control->index];
-    data.unk30 = control->unk04;
-    data.unk34 = control->unk08;
-    hk1dLinearBilateralConstraintUserTauBuildJacobian_hkp1dBilateralConstraintBuildJacobian(&data, arg2, arg5, transforms);
+  hkVector4fComparison cmpmi;
+  cmpmi.set(static_cast<hkVector4ComparisonMask::Mask>(
+      hkVector4ComparisonMask::MASK_XYZW *
+      static_cast<int>(bool(atom.m_enableLinearImpulseLimit))));
+  hkSimdFloat32 maxLinImpulse;
+  maxLinImpulse.setSelect(cmpmi, maxLinearImpulse,
+                          hkSimdFloat32::getConstant<HK_QUADREAL_MAX>());
+
+  schema->m_data0.setAll(squared);
+  schema->m_data0.setComponent<2>(maxLinImpulse);
+  schema->m_data1.set(erp, maxLinearImpulse, armA, armB);
+
+  // Bias the header before packing the ball-and-socket type into its low byte.
+  schema->m_data0(0) += FLT_EPSILON;
+  *reinterpret_cast<hkUint8 *>(schema) = 0x11;
+  out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema *>(schema + 1);
 }
-}   // namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom
+} // namespace NpJacobianBuilder
+}   // namespace ns_NpJacobianBuilder_buildSchemaFromBallSocketAtomNewPhysics
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x1419d8150
+// @f4 0x1419d91f0
+#pragma push_macro("HK_MASKTOCMP_F")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatOne")
 #pragma push_macro("hkSse_floatThree")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_NpJacobianBuilder_setupStabilizationFromAtom {
-#define hkSse_floatTwo hkMath_hkSse_floatTwo
-#define hkSse_floatThree hkMath_hkSse_floatThree
+#pragma push_macro("hkSse_pi")
+#pragma push_macro("hkSse_piOver2")
+#pragma push_macro("hkSse_signMask")
+namespace ns_NpJacobianBuilder_bulidJacobianFromTwistLimitAtom {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#define hkSse_floatOne hkMath_hkSse_floatOne
+#define hkSse_pi hkMath_hkSse_pi
+#define hkSse_piOver2 hkMath_hkSse_piOver2
+#define hkSse_signMask hkMath_hkSse_signMask
 #define g_vectorfConstants g_vectorfConstants_2
-#undef g_vectorfConstants
-#undef hkSse_floatHalf
-#undef hkSse_floatThree
-#undef hkSse_floatTwo
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpBuildJacobiansFromAtoms
 
-// src: reasoned names from the stabilization limits and solver input.
-struct NpSetupStabilizationAtom
-{
-    hkUint16 m_type;
-    hkUint8 m_enabled;
-    hkFloat32 m_maxLinearImpulse;
-    hkFloat32 m_maxAngularImpulse;
-    hkFloat32 m_maxAngle;
+struct hkpConstraintQueryStepInfo {
+  hkPadSpu<float> m_subStepDeltaTime, m_microStepDeltaTime,
+      m_subStepInvDeltaTime, m_frameDeltaTime, m_frameInvDeltaTime,
+      m_invNumSteps, m_invNumStepsTimesMicroSteps, m_maxConstraintViolationSqrd,
+      m_rhsFactor, m_virtMassFactor, m_frictionRhsFactor;
+  int stepPadding;
+};
+struct hkpVelocityAccumulator;
+struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
+  hkPadSpu<const hkpVelocityAccumulator *> m_bodyA, m_bodyB;
+  hkPadSpu<const hkTransformf *> m_transformA, m_transformB;
+  hkPadSpu<float> m_tau;
 };
 
-struct NpSolverBody
-{
-    hkVector4 m_linearVelocity;
-    hkVector4 m_angularVelocity;
-    hkVector4 m_centerOfMass;
-    hkVector4 m_inverseInertia;
-    hkTransform m_coreFromWorld;
-
-    const hkRotation& getCoreFromWorldMatrix() const { return m_coreFromWorld.getRotation(); }
+struct AngularLimitInfo {
+  hkVector4f axis;
+  float minAngle, maxAngle, angle, tau;
 };
-
-struct NpStabilizationInput
-{
-    hkFloat32 m_deltaTime;
-    hkFloat32 m_substepDeltaTime;
-    hkFloat32 m_invH;
-    hkFloat32 m_invSubstepDeltaTime;
-    hkVector4 m_virtualMassFactor;
-    hkVector4 m_impulseFactor;
-    const NpSolverBody* m_bodyA;
-    const NpSolverBody* m_bodyB;
+struct hkpTwistLimitConstraintAtom {
+  unsigned short m_type;
+  unsigned char m_isEnabled, m_twistAxis, m_refAxis;
+  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
 };
-
-class NpJacobianBuilder
-{
-public:
-    static void setupStabilizationFromAtom(const NpSetupStabilizationAtom& atom, const NpStabilizationInput& in,
-                                           const hkTransform& baseA, const hkTransform& baseB,
-                                           hkVector4& vLocalArmA, hkVector4& vLocalArmB,
-                                           hkSimdReal& maxAngularImpulse, hkSimdReal& maxLinearImpulse, void* noOut);
-};
-
-// src: PC_PDB_2019 0x1419d8150
-void NpJacobianBuilder::setupStabilizationFromAtom(const NpSetupStabilizationAtom& atom, const NpStabilizationInput& in,
-                                                  const hkTransform& baseA, const hkTransform& baseB,
-                                                  hkVector4& vLocalArmA, hkVector4& vLocalArmB,
-                                                  hkSimdReal& maxAngularImpulse, hkSimdReal& maxLinearImpulse, void*)
-{
-    const hkTransform& coreFromWorldA = in.m_bodyA->m_coreFromWorld;
-    const hkTransform& coreFromWorldB = in.m_bodyB->m_coreFromWorld;
-    hkVector4 vArmA;
-    hkVector4 vArmB;
-    vArmA.setSub(baseA.getTranslation(), coreFromWorldA.getTranslation());
-    vArmB.setSub(baseB.getTranslation(), coreFromWorldB.getTranslation());
-    vLocalArmA._setRotatedDir(coreFromWorldA.getRotation(), vArmA);
-    vLocalArmB._setRotatedDir(coreFromWorldB.getRotation(), vArmB);
-
-    const hkVector4& invInertiaA = in.m_bodyA->m_inverseInertia;
-    const hkVector4& invInertiaB = in.m_bodyB->m_inverseInertia;
-    const hkSimdReal maxInvInertiaA = invInertiaA.horizontalMax<3>();
-    const hkSimdReal maxInvInertiaB = invInertiaB.horizontalMax<3>();
-    hkSimdReal maxInvInertiaAB;
-    maxInvInertiaAB.setMax(maxInvInertiaA, maxInvInertiaB);
-
-    const hkSimdReal invArmTimesInertiaA = vLocalArmA.lengthInverse<3>() * maxInvInertiaA;
-    const hkSimdReal invArmTimesInertiaB = vLocalArmB.lengthInverse<3>() * maxInvInertiaB;
-    hkSimdReal maxInvArmTimesInertia;
-    maxInvArmTimesInertia.setMax(invArmTimesInertiaA, invArmTimesInertiaB);
-
-    const hkSimdReal minimumInvInertia = hkSimdReal::getConstant<HK_QUADREAL_EPS>();
-    maxInvInertiaAB.setMax(maxInvInertiaAB, minimumInvInertia);
-    maxInvArmTimesInertia.setMax(maxInvArmTimesInertia, minimumInvInertia);
-
-    const hkSimdReal invH = hkSimdReal::fromFloat(in.m_invH);
-    const hkSimdReal maxAngle = hkSimdReal::fromFloat(atom.m_maxAngle);
-    const hkSimdReal maxOmega = maxAngle * invH;
-    maxAngularImpulse.setMin(maxOmega / maxInvInertiaAB, hkSimdReal::fromFloat(atom.m_maxAngularImpulse));
-    maxLinearImpulse.setMin(maxOmega / maxInvArmTimesInertia, hkSimdReal::fromFloat(atom.m_maxLinearImpulse));
+struct hkpConstraintQueryOut;
+static __forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
+    const hkVector4f &twistA, const hkVector4f &twistB, const hkVector4f &refA,
+    const hkVector4f &refB, hkVector4f &axisOut, float &angleOut,
+    float &tauMax) {
+  hkVector4f axis;
+  axis.setAdd(twistB, twistA);
+  hkSimdFloat32 length = axis.length<3>();
+  if (length > hkSimdFloat32::fromFloat(1e-16f)) {
+    (length * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>())
+        .store<1>(&tauMax);
+    axis.mul(length.reciprocal());
+  } else {
+    tauMax = 0;
+    axis = twistB;
+  }
+  hkRotationf basis;
+  hkVector4f &tangent = basis.getColumn(1);
+  hkVector4f &normal = basis.getColumn(2);
+  basis.getColumn(0) = axis;
+  tangent.setCross(axis, refB);
+  normal.setCross(tangent, basis.getColumn(0));
+  hkSimdFloat32 sinAngle = tangent.dot<3>(refA);
+  hkSimdFloat32 cosAngle = normal.dot<3>(refA);
+  hkVector4fUtil::atan2(sinAngle, cosAngle).store<1>(&angleOut);
+  axisOut = axis;
 }
-}   // namespace ns_NpJacobianBuilder_setupStabilizationFromAtom
+
+namespace NpJacobianBuilder {
+// src: PC_PDB_2019 0x1419d91f0
+hkResult bulidJacobianFromTwistLimitAtom(
+    const hkpTwistLimitConstraintAtom &atom, const hkpConstraintQueryIn &in,
+    const hkRotationf &baseA, const hkRotationf &baseB, AngularLimitInfo &ali,
+    hkpConstraintQueryOut *out) {
+
+  ali.axis = baseA.getColumn(atom.m_twistAxis);
+  ali.minAngle = atom.m_minAngle;
+  ali.maxAngle = atom.m_maxAngle;
+  float tauMax;
+  hkInternalConstraintUtils_inlineCalcRelativeAngle(
+      baseA.getColumn(atom.m_twistAxis), baseB.getColumn(atom.m_twistAxis),
+      baseA.getColumn(atom.m_refAxis), baseB.getColumn(atom.m_refAxis),
+      ali.axis, ali.angle, tauMax);
+  ali.tau = in.m_tau * atom.m_angularLimitsTauFactor * tauMax * tauMax;
+  return HK_SUCCESS;
+}
+} // namespace NpJacobianBuilder
+}   // namespace ns_NpJacobianBuilder_bulidJacobianFromTwistLimitAtom
+#pragma pop_macro("HK_MASKTOCMP_F")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatOne")
 #pragma pop_macro("hkSse_floatThree")
 #pragma pop_macro("hkSse_floatTwo")
+#pragma pop_macro("hkSse_pi")
+#pragma pop_macro("hkSse_piOver2")
+#pragma pop_macro("hkSse_signMask")
 
-// @f4 0x1419d8780
-namespace ns_NpJacobianBuilder_buildJacobianFromLinLimitAtom {
-struct Input {
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t index;
-    uint8_t unk03;
-    float unk04;
-    float unk08;
+// @f4 0x1419d9530
+#pragma push_macro("HK_MASKTOCMP_F")
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatHalf")
+#pragma push_macro("hkSse_floatOne")
+#pragma push_macro("hkSse_floatThree")
+#pragma push_macro("hkSse_floatTwo")
+#pragma push_macro("hkSse_pi")
+#pragma push_macro("hkSse_piOver2")
+#pragma push_macro("hkSse_signMask")
+namespace ns_NpJacobianBuilder_buildJacobianFromConeLimitAtom {
+#define hkSse_floatHalf hkMath_hkSse_floatHalf
+#define hkSse_floatThree hkMath_hkSse_floatThree
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
+#define hkSse_floatOne hkMath_hkSse_floatOne
+#define hkSse_pi hkMath_hkSse_pi
+#define hkSse_piOver2 hkMath_hkSse_piOver2
+#define hkSse_signMask hkMath_hkSse_signMask
+#define g_vectorfConstants g_vectorfConstants_2
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hknpBuildJacobiansFromAtoms
+
+struct hkpConstraintQueryStepInfo {
+  hkPadSpu<float> m_subStepDeltaTime, m_microStepDeltaTime,
+      m_subStepInvDeltaTime, m_frameDeltaTime, m_frameInvDeltaTime,
+      m_invNumSteps, m_invNumStepsTimesMicroSteps, m_maxConstraintViolationSqrd,
+      m_rhsFactor, m_virtMassFactor, m_frictionRhsFactor;
+  int stepPadding;
+};
+struct hkpVelocityAccumulator;
+struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
+  hkPadSpu<const hkpVelocityAccumulator *> m_bodyA, m_bodyB;
+  hkPadSpu<const hkTransformf *> m_transformA, m_transformB;
+  hkPadSpu<float> m_tau;
 };
 
-struct Local {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
-    float unk30;
-    float unk34;
+struct AngularLimitInfo {
+  hkVector4f axis;
+  float minAngle, maxAngle, angle, tau;
 };
+struct hkpConeLimitConstraintAtom {
+  unsigned short m_type;
+  unsigned char m_isEnabled, m_twistAxisInA, m_refAxisInB,
+      m_angleMeasurementMode, m_memOffsetToAngleOffset;
+  float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
+};
+struct hkpConstraintQueryOut;
+namespace NpJacobianBuilder {
+// src: PC_PDB_2019 0x1419d9530
+hkResult buildJacobianFromConeLimitAtom(const hkpConeLimitConstraintAtom &atom,
+                                        const hkpConstraintQueryIn &in,
+                                        const hkRotationf &baseA,
+                                        const hkRotationf &baseB,
+                                        AngularLimitInfo &ali,
+                                        hkpConstraintQueryOut *out) {
 
-void hk1dLinearLimitBuildJacobian_hkp1dBilateralConstraintBuildJacobian(Local* local, void* context, void* result, __m128* vectors);
-
-void NpJacobianBuilder_buildJacobianFromLinLimitAtom(Input* input, void* context, __m128* first, __m128* vectors, void* result)
-{
-    Local local;
-    local.unk00 = first[3];
-    local.unk10 = vectors[3];
-    local.unk30 = input->unk04;
-    local.unk34 = input->unk08;
-    local.unk20 = vectors[input->index];
-    hk1dLinearLimitBuildJacobian_hkp1dBilateralConstraintBuildJacobian(&local, context, result, vectors);
+  const hkVector4f &twistRef = baseA.getColumn(atom.m_twistAxisInA);
+  const hkVector4f &constraintV = baseB.getColumn(atom.m_refAxisInB);
+  hkVector4f axis;
+  axis.setCross(twistRef, constraintV);
+  const hkSimdFloat32 lenSqrd = axis.lengthSquared<3>();
+  if (lenSqrd.isLess(hkSimdFloat32::getConstant<HK_QUADREAL_EPS>()))
+    return HK_FAILURE;
+  hkSimdFloat32 sinAngle = lenSqrd.sqrt<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
+  hkSimdFloat32 cosAngle = twistRef.dot<3>(constraintV);
+  hkSimdFloat32 angle = hkVector4fUtil::atan2(sinAngle, cosAngle);
+  hkVector4fComparison angleMode;
+  angleMode.set(atom.m_angleMeasurementMode
+                    ? hkVector4ComparisonMask::MASK_XYZW
+                    : hkVector4ComparisonMask::MASK_NONE);
+  angle.setSelect(angleMode,
+                  hkSimdFloat32::getConstant<HK_QUADREAL_PI_HALF>() - angle,
+                  angle);
+  hkSimdFloat32 flipAxis;
+  flipAxis.setFlipSign(hkSimdFloat32::getConstant<HK_QUADREAL_MINUS1>(),
+                       angleMode);
+  ali.tau = in.m_tau * atom.m_angularLimitsTauFactor;
+  hkSimdFloat32 inv = lenSqrd.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
+  hkVector4f unit;
+  unit.setMul(axis, inv);
+  ali.axis.setMul(unit, flipAxis);
+  angle.store<1>(&ali.angle);
+  ali.minAngle = atom.m_minAngle;
+  ali.maxAngle = atom.m_maxAngle;
+  return HK_SUCCESS;
 }
-}   // namespace ns_NpJacobianBuilder_buildJacobianFromLinLimitAtom
-
-// @f4 0x1419d8890
-namespace ns_NpJacobianBuilder_buildJacobianFromAngAtom {
-extern uint8_t modulo3Table[];
-
-struct BlendVector
-{
-    __m128 value;
-};
-
-struct BlendItem
-{
-    BlendVector first;
-    BlendVector second;
-    BlendVector third;
-};
-
-struct Control
-{
-    uint16_t unk00;
-    uint8_t first;
-    uint8_t count;
-};
-
-void hk1dAngularBilateralConstraintBuildJacobian_hkp1dBilateralConstraintBuildJacobian(BlendItem* item, void* context, void* output);
-
-void NpJacobianBuilder_buildJacobianFromAngAtom(const Control* control, void* context,
-                   const uint8_t* firstBuffer, const uint8_t* secondBuffer,
-                   void* output)
-{
-    uint8_t mode = control->count;
-    BlendItem item;
-
-    if (mode != 2)
-    {
-        int32_t index = control->first;
-        for (; index < control->count + control->first; ++index)
-        {
-            uint8_t t0 = modulo3Table[index];
-            uint8_t t1 = modulo3Table[index + 1];
-            uint8_t t2 = modulo3Table[index + 2];
-
-            item.second.value = *reinterpret_cast<const __m128*>(firstBuffer + t0);
-            item.first.value = *reinterpret_cast<const __m128*>(firstBuffer + t1);
-            item.third.value = *reinterpret_cast<const __m128*>(secondBuffer + t2);
-            hk1dAngularBilateralConstraintBuildJacobian_hkp1dBilateralConstraintBuildJacobian(&item, context, output);
-        }
-    }
-    else
-    {
-        uint8_t first = control->first;
-        uint8_t packed = modulo3Table[first + 2];
-        uint8_t index = packed >> 4;
-        uint8_t i1 = modulo3Table[index + 1];
-        uint8_t i2 = modulo3Table[index + 2];
-
-        const BlendVector* vectors =
-            reinterpret_cast<const BlendVector*>(firstBuffer);
-
-        (&item.first.value)[0] = vectors[index].value;
-        (&item.third.value)[0] = *reinterpret_cast<const __m128*>(secondBuffer + i1);
-        (&item.second.value)[0] = *reinterpret_cast<const __m128*>(secondBuffer + i2);
-        hk1dAngularBilateralConstraintBuildJacobian_hkp1dBilateralConstraintBuildJacobian(&item, context, output);
-
-        (&item.third.value)[0] = *reinterpret_cast<const __m128*>(secondBuffer + i2);
-        __m128 zero = _mm_setzero_ps();
-        __m128i signBits = _mm_insert_epi16(_mm_castps_si128(zero), 0x8000, 1);
-        __m128 mask = _mm_castsi128_ps(_mm_shuffle_epi32(signBits, 0));
-        (&item.second.value)[0] = _mm_xor_ps(mask, *reinterpret_cast<const __m128*>(secondBuffer + i1));
-        hk1dAngularBilateralConstraintBuildJacobian_hkp1dBilateralConstraintBuildJacobian(&item, context, output);
-    }
-}
-}   // namespace ns_NpJacobianBuilder_buildJacobianFromAngAtom
+} // namespace NpJacobianBuilder
+}   // namespace ns_NpJacobianBuilder_buildJacobianFromConeLimitAtom
+#pragma pop_macro("HK_MASKTOCMP_F")
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatHalf")
+#pragma pop_macro("hkSse_floatOne")
+#pragma pop_macro("hkSse_floatThree")
+#pragma pop_macro("hkSse_floatTwo")
+#pragma pop_macro("hkSse_pi")
+#pragma pop_macro("hkSse_piOver2")
+#pragma pop_macro("hkSse_signMask")

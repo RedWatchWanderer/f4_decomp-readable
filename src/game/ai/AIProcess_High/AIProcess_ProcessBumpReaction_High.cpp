@@ -588,7 +588,7 @@ template <> struct BSTSmartPointerIntrusiveRefCount<BSPathingAvoidNodeArray>
     static void Release(BSPathingAvoidNodeArray* apObject) { apObject->DecRefCount(); }
 };
 
-unsigned int BSTArray_Add_NiPoint3_float_float(BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>* apArray, const NiPoint3& arPoint, float afRadius, float afCost);   // BSTArray::Add<const NiPoint3&, float, float>
+unsigned int BSTArray_Add_BSPathingAvoidNode_NiPoint3(BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>* apArray, const NiPoint3& arPoint, float afRadius, float afCost);   // BSTArray::Add<const NiPoint3&, float, float>
 
 class BSPathingRequest : public BSRefCountedObject
 {
@@ -681,7 +681,7 @@ public:
     };
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;   // the Pathing singleton
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // the Pathing singleton
 
 struct ProcessLists
 {
@@ -689,7 +689,7 @@ struct ProcessLists
     BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> HighActorHandles;   // 0x40
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // the ProcessLists singleton
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // the ProcessLists singleton
 
 // the movement controller's path-following query
 struct IMovementQueryPathFollowing
@@ -819,7 +819,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
         kAway *= fIdealMoveDist;
         kOffset = kAway;
         __declspec(align(16)) NiPoint3A kIdealPoint(_mm_add_ps(apActor->data.Location, kOffset));
-        BSPathingLocation idealLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(kIdealPoint, apActor);
+        BSPathingLocation idealLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(kIdealPoint, apActor);
 
         FindTriangleForLocationTraversableFilter filter(apActor->GetTraversalFlags(), 0.0f, 64.0f);
         NiPoint3 kIdealDelta;
@@ -837,7 +837,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
 
         BSPathingAvoidNodeArray avoidNodeArray;
         Pathing::AddAvoidNodesForActorFunctor addAvoidNodes(avoidNodeArray, *apActor, fMinMoveDist);
-        ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+        ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         bool bContinue = true;
         for (unsigned int i = 0; i < pLists->HighActorHandles.size && bContinue; ++i)
         {
@@ -855,7 +855,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
                 if (pPlayer->GetMount(spmount) && spmount)
                     fPlayerRadius = GetRadius(spmount);
             }
-            BSTArray_Add_NiPoint3_float_float(&avoidNodeArray, (pPlayer)->data.Location, fPlayerRadius + fRadius, fPlayerRadius);
+            BSTArray_Add_BSPathingAvoidNode_NiPoint3(&avoidNodeArray, (pPlayer)->data.Location, fPlayerRadius + fRadius, fPlayerRadius);
         }
 
         BSPathingLocation outLoc;
@@ -868,7 +868,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
         }
 
         this->pHigh->spPathingRequest->ucTraversalFlags = apActor->GetTraversalFlags();
-        this->pHigh->spPathingRequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor));
+        this->pHigh->spPathingRequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
         this->pHigh->spPathingRequest->eDoorUsage = 2 | (apActor->pRace->GetFlag(0x100000) ? 0 : 1);
         this->pHigh->spPathingRequest->fHeight = apActor->GetHeight();
         this->pHigh->spPathingRequest->fFloatHeight = apActor->GetFloatHeight();

@@ -6,7 +6,7 @@
 
 // @f4 0x141f92990
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hknpLodShape_ctor_hknpLodShape {
+namespace ns_hknpLodShape_ctor_hkArray {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -709,5 +709,5 @@ hknpLodShape::hknpLodShape(const hkArray<hknpShape*, hkContainerHeapAllocator>& 
         m_maximumAabb.includeAabb(aabb);
     }
 }
-}   // namespace ns_hknpLodShape_ctor_hknpLodShape
+}   // namespace ns_hknpLodShape_ctor_hkArray
 #pragma pop_macro("HK_FORCE_INLINE")

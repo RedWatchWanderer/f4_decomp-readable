@@ -1,1078 +1,9 @@
 // Functions of shared/misc/Workshop in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include "BSTArray.h"
+#include <intrin.h>
 #include "MemoryManager.h"
 #include <stdint.h>
-
-// @f4 0x1429b9a40
-namespace ns_init_PowerUtils_RadiatesPower {
-extern unsigned char PowerUtils_RadiatesPower[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_PowerUtils_RadiatesPower();
-
-void init_PowerUtils_RadiatesPower()
-{
-    BGSDefaultObject_ctor(PowerUtils_RadiatesPower, "RadiatesPower", 4, "Keyword to signify this object radiates power to objects in the vicinity.");
-    atexit_atonexit(atexit_PowerUtils_RadiatesPower);
-}
-}   // namespace ns_init_PowerUtils_RadiatesPower
-
-// @f4 0x1429b9a80
-namespace ns_init_Workshop_RecalculateResourcesA {
-extern unsigned char Workshop_RecalculateResourcesA[];
-extern unsigned char Workshop_RecalculateResourcesA_iSize[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_RecalculateResourcesA();
-
-void init_Workshop_RecalculateResourcesA()
-{
-    BSTArrayHeapAllocator_ctor(Workshop_RecalculateResourcesA);
-    BSTArrayBase_ctor(Workshop_RecalculateResourcesA_iSize);
-    atexit_atonexit(atexit_Workshop_RecalculateResourcesA);
-}
-}   // namespace ns_init_Workshop_RecalculateResourcesA
-
-// @f4 0x1429b9ab0
-namespace ns_init_Workshop_RecalculateResourcesALock {
-extern uint8_t Workshop_RecalculateResourcesALock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_Workshop_RecalculateResourcesALock(void) {
-    return BSReadWriteLock_ctor(&Workshop_RecalculateResourcesALock);
-}
-}   // namespace ns_init_Workshop_RecalculateResourcesALock
-
-// @f4 0x1429b9ac0
-namespace ns_init_Workshop_RecalculateResourcesCurrentlyProcessing {
-extern int BSUntypedPointerHandle_21_5_hNull;
-extern int Workshop_RecalculateResourcesCurrentlyProcessing;
-
-void init_Workshop_RecalculateResourcesCurrentlyProcessing()
-{
-	Workshop_RecalculateResourcesCurrentlyProcessing = BSUntypedPointerHandle_21_5_hNull;
-}
-}   // namespace ns_init_Workshop_RecalculateResourcesCurrentlyProcessing
-
-// @f4 0x1429b9ad0
-namespace ns_init_Workshop_RootNode {
-extern __m128i Workshop_RootNode_pSourceFormListRecipe;
-extern int Workshop_RootNode_uiRow;
-extern unsigned char Workshop_RootNode_ChildA_pBuffer[];
-extern unsigned char Workshop_RootNode_ChildA_iSize[];
-extern unsigned char Workshop_RootNode_bSelected;
-extern unsigned int Workshop_RootNode_uiUniqueID;
-extern void* Workshop_RootNode_pRecipe;
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_RootNode();
-
-void init_Workshop_RootNode()
-{
-    BSTArrayHeapAllocator_ctor(Workshop_RootNode_ChildA_pBuffer);
-    BSTArrayBase_ctor(Workshop_RootNode_ChildA_iSize);
-    Workshop_RootNode_pRecipe = 0;
-    Workshop_RootNode_uiUniqueID = 0xffffffff;
-    Workshop_RootNode_uiRow = 0;
-    Workshop_RootNode_pSourceFormListRecipe = _mm_setzero_si128();
-    Workshop_RootNode_bSelected = 0;
-    atexit_atonexit(atexit_Workshop_RootNode);
-}
-}   // namespace ns_init_Workshop_RootNode
-
-// @f4 0x1429b9b30
-namespace ns_init_Workshop_ScrappableItemsMap {
-extern uint8_t atexit_Workshop_ScrappableItemsMap;
-void* atexit_atonexit(void*);
-
-void* init_Workshop_ScrappableItemsMap(void) {
-    return atexit_atonexit(&atexit_Workshop_ScrappableItemsMap);
-}
-}   // namespace ns_init_Workshop_ScrappableItemsMap
-
-// @f4 0x1429b9b40
-namespace ns_init_PowerUtils_SendPoweredOffC {
-class BSFixedString;
-
-extern BSFixedString SendPoweredOffC;
-extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
-extern void atexit_PowerUtils_SendPoweredOffC();
-extern int atexit_atonexit(void (*cleanup)());
-
-void init_PowerUtils_SendPoweredOffC()
-{
-    BSFixedString_ctor_char(&SendPoweredOffC, "TurnOff");
-    atexit_atonexit(atexit_PowerUtils_SendPoweredOffC);
-}
-}   // namespace ns_init_PowerUtils_SendPoweredOffC
-
-// @f4 0x1429b9b70
-namespace ns_init_PowerUtils_SendPoweredOnC {
-class BSFixedString;
-
-extern BSFixedString SendPoweredOnC;
-extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
-extern void atexit_PowerUtils_SendPoweredOnC();
-extern int atexit_atonexit(void (*cleanup)());
-
-void init_PowerUtils_SendPoweredOnC()
-{
-    BSFixedString_ctor_char(&SendPoweredOnC, "Powered");
-    atexit_atonexit(atexit_PowerUtils_SendPoweredOnC);
-}
-}   // namespace ns_init_PowerUtils_SendPoweredOnC
-
-// @f4 0x1429b9ba0
-namespace ns_init_Workshop_StatusHandler {
-void MainStatus_RegisterForStageEvents(void* object);
-void atexit_atonexit(void (*callback)());
-void atexit_Workshop_StatusHandler();
-extern uint64_t Workshop_StatusHandler;
-
-// Runs the setup routine on the static object, then hands the completion
-// callback to the registrar.
-void init_Workshop_StatusHandler() {
-    MainStatus_RegisterForStageEvents(&Workshop_StatusHandler);
-    atexit_atonexit(atexit_Workshop_StatusHandler);
-}
-}   // namespace ns_init_Workshop_StatusHandler
-
-// @f4 0x1429b9bc0
-namespace ns_init_Workshop_UnsupportedItemsALock {
-extern int Workshop_UnsupportedItemsALock_uiLockCount;
-
-void init_Workshop_UnsupportedItemsALock()
-{
-    Workshop_UnsupportedItemsALock_uiLockCount = 0;
-}
-}   // namespace ns_init_Workshop_UnsupportedItemsALock
-
-// @f4 0x1429b9bd0
-namespace ns_init_Workshop_UpdatePositionAndMakeStaticItemsA {
-extern unsigned char Workshop_UpdatePositionAndMakeStaticItemsA[];
-extern unsigned char Workshop_UpdatePositionAndMakeStaticItemsA_iSize[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_UpdatePositionAndMakeStaticItemsA();
-
-void init_Workshop_UpdatePositionAndMakeStaticItemsA()
-{
-    BSTArrayHeapAllocator_ctor(Workshop_UpdatePositionAndMakeStaticItemsA);
-    BSTArrayBase_ctor(Workshop_UpdatePositionAndMakeStaticItemsA_iSize);
-    atexit_atonexit(atexit_Workshop_UpdatePositionAndMakeStaticItemsA);
-}
-}   // namespace ns_init_Workshop_UpdatePositionAndMakeStaticItemsA
-
-// @f4 0x1429b9c00
-namespace ns_init_Workshop_UpdatePositionItemsA {
-extern unsigned char Workshop_UpdatePositionItemsA[];
-extern unsigned char Workshop_UpdatePositionItemsA_iSize[];
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_UpdatePositionItemsA();
-
-void init_Workshop_UpdatePositionItemsA()
-{
-    BSTArrayHeapAllocator_ctor(Workshop_UpdatePositionItemsA);
-    BSTArrayBase_ctor(Workshop_UpdatePositionItemsA_iSize);
-    atexit_atonexit(atexit_Workshop_UpdatePositionItemsA);
-}
-}   // namespace ns_init_Workshop_UpdatePositionItemsA
-
-// @f4 0x1429b9c30
-namespace ns_init_Workshop_WireNode {
-extern __m128i Workshop_WireNode_pSourceFormListRecipe;
-extern int Workshop_WireNode_uiRow;
-extern unsigned char Workshop_WireNode_ChildA_pBuffer[];
-extern unsigned char Workshop_WireNode_ChildA_iSize[];
-extern unsigned char Workshop_WireNode_bSelected;
-extern unsigned int Workshop_WireNode_uiUniqueID;
-extern void* Workshop_WireNode_pRecipe;
-void BSTArrayBase_ctor(void*);
-void BSTArrayHeapAllocator_ctor(void*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WireNode();
-
-void init_Workshop_WireNode()
-{
-    BSTArrayHeapAllocator_ctor(Workshop_WireNode_ChildA_pBuffer);
-    BSTArrayBase_ctor(Workshop_WireNode_ChildA_iSize);
-    Workshop_WireNode_pRecipe = 0;
-    Workshop_WireNode_uiUniqueID = 0xffffffff;
-    Workshop_WireNode_uiRow = 0;
-    Workshop_WireNode_pSourceFormListRecipe = _mm_setzero_si128();
-    Workshop_WireNode_bSelected = 0;
-    atexit_atonexit(atexit_Workshop_WireNode);
-}
-}   // namespace ns_init_Workshop_WireNode
-
-// @f4 0x1429b9c90
-namespace ns_init_WorkshopAcousticSpaceAV_DO {
-extern unsigned char WorkshopAcousticSpaceAV_DO_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopAcousticSpaceAV_DO();
-
-void init_WorkshopAcousticSpaceAV_DO()
-{
-    BGSDefaultObject_ctor(WorkshopAcousticSpaceAV_DO_2, "WorkshopAcousticSpaceAV_DO", 0x62, "Actor Value used to indicate a workshop piece should create an Acoustic Space ref when placed.");
-    atexit_atonexit(atexit_WorkshopAcousticSpaceAV_DO);
-}
-}   // namespace ns_init_WorkshopAcousticSpaceAV_DO
-
-// @f4 0x1429b9cd0
-namespace ns_init_WorkshopAcousticSpaceKeyword_DO {
-extern unsigned char WorkshopAcousticSpaceKeyword_DO_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopAcousticSpaceKeyword_DO();
-
-void init_WorkshopAcousticSpaceKeyword_DO()
-{
-    BGSDefaultObject_ctor(WorkshopAcousticSpaceKeyword_DO_2, "WorkshopAcousticSpaceKeyword_DO", 4, "Keyword applied to AcousticSpace linked refs.");
-    atexit_atonexit(atexit_WorkshopAcousticSpaceKeyword_DO);
-}
-}   // namespace ns_init_WorkshopAcousticSpaceKeyword_DO
-
-// @f4 0x1429b9d10
-namespace ns_init_WorkshopAcousticSpace_DO {
-extern unsigned char WorkshopAcousticSpace_DO_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopAcousticSpace_DO();
-
-void init_WorkshopAcousticSpace_DO()
-{
-    BGSDefaultObject_ctor(WorkshopAcousticSpace_DO_2, "WorkshopAcousticSpace_DO", 0x13, "Acoustic Space to place when workshop pieces indicate they should create one.");
-    atexit_atonexit(atexit_WorkshopAcousticSpace_DO);
-}
-}   // namespace ns_init_WorkshopAcousticSpace_DO
-
-// @f4 0x1429b9d50
-namespace ns_init_Workshop_WorkshopAllowFreeBuild_DO {
-extern unsigned char Workshop_WorkshopAllowFreeBuild_DO[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopAllowFreeBuild_DO();
-
-void init_Workshop_WorkshopAllowFreeBuild_DO()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopAllowFreeBuild_DO, "WorkshopAllowFreeBuild_DO", 4, "Keyword to indicate that the Workshop where this keyword is found allows for free building.");
-    atexit_atonexit(atexit_Workshop_WorkshopAllowFreeBuild_DO);
-}
-}   // namespace ns_init_Workshop_WorkshopAllowFreeBuild_DO
-
-// @f4 0x1429b9d90
-namespace ns_init_WorkshopAlwaysShowIcon {
-extern unsigned char WorkshopAlwaysShowIcon_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopAlwaysShowIcon();
-
-void init_WorkshopAlwaysShowIcon()
-{
-    BGSDefaultObject_ctor(WorkshopAlwaysShowIcon_2, "WorkshopAlwaysShowIcon", 4, "Icon should be shown even if it doesn't pass conditions, goes on Recipe/Constructable object");
-    atexit_atonexit(atexit_WorkshopAlwaysShowIcon);
-}
-}   // namespace ns_init_WorkshopAlwaysShowIcon
-
-// @f4 0x1429b9dd0
-namespace ns_init_WorkshopArmorRackKeyword_DO {
-extern unsigned char WorkshopArmorRackKeyword_DO_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopArmorRackKeyword_DO();
-
-void init_WorkshopArmorRackKeyword_DO()
-{
-    BGSDefaultObject_ctor(WorkshopArmorRackKeyword_DO_2, "WorkshopArmorRackKeyword_DO", 4, "Workshop actors with this keyword are Armor Racks/Mannequins.");
-    atexit_atonexit(atexit_WorkshopArmorRackKeyword_DO);
-}
-}   // namespace ns_init_WorkshopArmorRackKeyword_DO
-
-// @f4 0x1429b9e10
-namespace ns_init_Workshop_WorkshopBlockInteractionKeyword {
-extern unsigned char Workshop_WorkshopBlockInteractionKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopBlockInteractionKeyword();
-
-void init_Workshop_WorkshopBlockInteractionKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopBlockInteractionKeyword, "WorkshopBlockInteractionKeyword", 4, "Keyword to indicate that player interaction with the item in Workshop is blocked.");
-    atexit_atonexit(atexit_Workshop_WorkshopBlockInteractionKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopBlockInteractionKeyword
-
-// @f4 0x1429b9e50
-namespace ns_init_Workshop_WorkshopContainerLinkKeyword {
-extern unsigned char Workshop_WorkshopContainerLinkKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopContainerLinkKeyword();
-
-void init_Workshop_WorkshopContainerLinkKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopContainerLinkKeyword, "WorkshopContainerLink", 4, "Keyword to link a workshop to its container of components.");
-    atexit_atonexit(atexit_Workshop_WorkshopContainerLinkKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopContainerLinkKeyword
-
-// @f4 0x1429b9e90
-namespace ns_init_WorkshopEditorPowerGridKeywordObject {
-extern unsigned char WorkshopEditorPowerGridKeywordObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopEditorPowerGridKeywordObject();
-
-void init_WorkshopEditorPowerGridKeywordObject()
-{
-    BGSDefaultObject_ctor(WorkshopEditorPowerGridKeywordObject, "WorkshopEditorPowerGridLink", 4, "Keyword used to link Workshop Power Connectors together in the editor.");
-    atexit_atonexit(atexit_WorkshopEditorPowerGridKeywordObject);
-}
-}   // namespace ns_init_WorkshopEditorPowerGridKeywordObject
-
-// @f4 0x1429b9ed0
-namespace ns_init_Workshop_WorkshopHideHappinessBarAVObject {
-extern unsigned char Workshop_WorkshopHideHappinessBarAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopHideHappinessBarAVObject();
-
-void init_Workshop_WorkshopHideHappinessBarAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopHideHappinessBarAVObject, "WorkshopHideHappinessBarAVObject", 0x62, "Actor Value used on Workshop references to hide the Happiness bar if nonzero.");
-    atexit_atonexit(atexit_Workshop_WorkshopHideHappinessBarAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopHideHappinessBarAVObject
-
-// @f4 0x1429b9f10
-namespace ns_init_WorkshopIconWire {
-extern unsigned char WorkshopIconWire_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopIconWire();
-
-void init_WorkshopIconWire()
-{
-    BGSDefaultObject_ctor(WorkshopIconWire_2, "WorkshopIconWire", 4, "Keyword for wire art object");
-    atexit_atonexit(atexit_WorkshopIconWire);
-}
-}   // namespace ns_init_WorkshopIconWire
-
-// @f4 0x1429b9f50
-namespace ns_init_WorkshopIgnoreNonRefOccupiedSnapPoint {
-extern unsigned char WorkshopIgnoreNonRefOccupiedSnapPoint_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopIgnoreNonRefOccupiedSnapPoint();
-
-void init_WorkshopIgnoreNonRefOccupiedSnapPoint()
-{
-    BGSDefaultObject_ctor(WorkshopIgnoreNonRefOccupiedSnapPoint_2, "WorkshopIgnoreNonRefOccupiedSnapPoint", 0x62, "If nonzero, when we check the reference for occupied snap points ignore non-reference collisions.");
-    atexit_atonexit(atexit_WorkshopIgnoreNonRefOccupiedSnapPoint);
-}
-}   // namespace ns_init_WorkshopIgnoreNonRefOccupiedSnapPoint
-
-// @f4 0x1429b9f90
-namespace ns_init_Workshop_WorkshopItemDeleteOnlyList {
-extern unsigned char Workshop_WorkshopItemDeleteOnlyList[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopItemDeleteOnlyList();
-
-void init_Workshop_WorkshopItemDeleteOnlyList()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopItemDeleteOnlyList, "WorkshopItemDeleteOnlyList", 0x5e, "FormList of items whose refs can only be deleted in workshop edit mode.");
-    atexit_atonexit(atexit_Workshop_WorkshopItemDeleteOnlyList);
-}
-}   // namespace ns_init_Workshop_WorkshopItemDeleteOnlyList
-
-// @f4 0x1429b9fd0
-namespace ns_init_Workshop_WorkshopItemKeyword {
-extern unsigned char Workshop_WorkshopItemKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopItemKeyword();
-
-void init_Workshop_WorkshopItemKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopItemKeyword, "WorkshopItem", 4, "Keyword to signify a placed workshop item.");
-    atexit_atonexit(atexit_Workshop_WorkshopItemKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopItemKeyword
-
-// @f4 0x1429ba010
-namespace ns_init_Workshop_WorkshopItemPlaceFailSound {
-extern unsigned char Workshop_WorkshopItemPlaceFailSound[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopItemPlaceFailSound();
-
-void init_Workshop_WorkshopItemPlaceFailSound()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopItemPlaceFailSound, "WorkshopItemPlaceFailSound", 0x84, "Default sound played when an item can not be placed.");
-    atexit_atonexit(atexit_Workshop_WorkshopItemPlaceFailSound);
-}
-}   // namespace ns_init_Workshop_WorkshopItemPlaceFailSound
-
-// @f4 0x1429ba050
-namespace ns_init_Workshop_WorkshopKeyword {
-extern unsigned char Workshop_WorkshopKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopKeyword();
-
-void init_Workshop_WorkshopKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopKeyword, "Workshop", 4, "Keyword to signify workshop activator.");
-    atexit_atonexit(atexit_Workshop_WorkshopKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopKeyword
-
-// @f4 0x1429ba090
-namespace ns_init_Workshop_WorkshopLinkedBuildAreaEdgeKeyword {
-extern unsigned char Workshop_WorkshopLinkedBuildAreaEdgeKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopLinkedBuildAreaEdgeKeyword();
-
-void init_Workshop_WorkshopLinkedBuildAreaEdgeKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopLinkedBuildAreaEdgeKeyword, "WorkshopLinkedBuildAreaEdgeKeyword", 4, "Buildable area edge references are linked to a workshop using this keyword.");
-    atexit_atonexit(atexit_Workshop_WorkshopLinkedBuildAreaEdgeKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopLinkedBuildAreaEdgeKeyword
-
-// @f4 0x1429ba0d0
-namespace ns_init_Workshop_WorkshopLinkedPrimitiveKeyword {
-extern unsigned char Workshop_WorkshopLinkedPrimitiveKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopLinkedPrimitiveKeyword();
-
-void init_Workshop_WorkshopLinkedPrimitiveKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopLinkedPrimitiveKeyword, "WorkshopLinkedPrimitiveKeyword", 4, "Link one or more Primitive references to a workshop reference using this keyword to define the extents of the workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopLinkedPrimitiveKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopLinkedPrimitiveKeyword
-
-// @f4 0x1429ba110
-namespace ns_init_Workshop_WorkshopLocationLinkKeyword {
-extern unsigned char Workshop_WorkshopLocationLinkKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopLocationLinkKeyword();
-
-void init_Workshop_WorkshopLocationLinkKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopLocationLinkKeyword, "WorkshopLocationLink", 4, "Keyword to link a location with a workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopLocationLinkKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopLocationLinkKeyword
-
-// @f4 0x1429ba150
-namespace ns_init_Workshop_WorkshopLocationShareResourcesKeyword {
-extern unsigned char Workshop_WorkshopLocationShareResourcesKeyword[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopLocationShareResourcesKeyword();
-
-void init_Workshop_WorkshopLocationShareResourcesKeyword()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopLocationShareResourcesKeyword, "WorkshopLocationShareResourcesKeyword", 4, "Keyword to link a location to another one so that their workshop containers share resources.");
-    atexit_atonexit(atexit_Workshop_WorkshopLocationShareResourcesKeyword);
-}
-}   // namespace ns_init_Workshop_WorkshopLocationShareResourcesKeyword
-
-// @f4 0x1429ba190
-namespace ns_init_Workshop_WorkshopMenuRootFormList {
-extern unsigned char Workshop_WorkshopMenuRootFormList[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopMenuRootFormList();
-
-void init_Workshop_WorkshopMenuRootFormList()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopMenuRootFormList, "WorkshopMenuRootFormList_DO", 0x5e, "Formatted form list of keywords and other lists used to build the workshop menu keyword hierarchy.");
-    atexit_atonexit(atexit_Workshop_WorkshopMenuRootFormList);
-}
-}   // namespace ns_init_Workshop_WorkshopMenuRootFormList
-
-// @f4 0x1429ba1d0
-namespace ns_init_Workshop_WorkshopMissingFoodAVObject {
-extern unsigned char Workshop_WorkshopMissingFoodAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopMissingFoodAVObject();
-
-void init_Workshop_WorkshopMissingFoodAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopMissingFoodAVObject, "WorkshopMissingFoodAVObject", 0x62, "Actor Value used to indicate a Workshop has missing food resources.");
-    atexit_atonexit(atexit_Workshop_WorkshopMissingFoodAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopMissingFoodAVObject
-
-// @f4 0x1429ba210
-namespace ns_init_Workshop_WorkshopMissingSafetyAVObject {
-extern unsigned char Workshop_WorkshopMissingSafetyAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopMissingSafetyAVObject();
-
-void init_Workshop_WorkshopMissingSafetyAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopMissingSafetyAVObject, "WorkshopMissingSafetyAVObject", 0x62, "Actor Value used to indicate a Workshop has missing safety resources.");
-    atexit_atonexit(atexit_Workshop_WorkshopMissingSafetyAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopMissingSafetyAVObject
-
-// @f4 0x1429ba250
-namespace ns_init_Workshop_WorkshopMissingWaterAVObject {
-extern unsigned char Workshop_WorkshopMissingWaterAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopMissingWaterAVObject();
-
-void init_Workshop_WorkshopMissingWaterAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopMissingWaterAVObject, "WorkshopMissingWaterAVObject", 0x62, "Actor Value used to indicate a Workshop has missing water resources.");
-    atexit_atonexit(atexit_Workshop_WorkshopMissingWaterAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopMissingWaterAVObject
-
-// @f4 0x1429ba290
-namespace ns_init_WorkshopNewDLC05List {
-extern unsigned char WorkshopNewDLC05List[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopNewDLC05List();
-
-void init_WorkshopNewDLC05List()
-{
-    BGSDefaultObject_ctor(WorkshopNewDLC05List, "WorkshopNewDLC05_DO", 0x5e, "Workshop category keywords that we want to indicate are new in DLC05, even if they originate in Fallout4.esm");
-    atexit_atonexit(atexit_WorkshopNewDLC05List);
-}
-}   // namespace ns_init_WorkshopNewDLC05List
-
-// @f4 0x1429ba2d0
-namespace ns_init_WorkshopNoRepairKeyword_DO {
-extern unsigned char WorkshopNoRepairKeyword_DO_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopNoRepairKeyword_DO();
-
-void init_WorkshopNoRepairKeyword_DO()
-{
-    BGSDefaultObject_ctor(WorkshopNoRepairKeyword_DO_2, "WorkshopNoRepairKeyword_DO", 4, "Keyword indicating that this reference cannot be repaired.");
-    atexit_atonexit(atexit_WorkshopNoRepairKeyword_DO);
-}
-}   // namespace ns_init_WorkshopNoRepairKeyword_DO
-
-// @f4 0x1429ba310
-namespace ns_init_WorkshopNoScrapKeyword_DO {
-extern unsigned char WorkshopNoScrapKeyword_DO_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopNoScrapKeyword_DO();
-
-void init_WorkshopNoScrapKeyword_DO()
-{
-    BGSDefaultObject_ctor(WorkshopNoScrapKeyword_DO_2, "WorkshopNoScrapKeyword_DO", 4, "Keyword indicating that this reference cannot be scrapped.");
-    atexit_atonexit(atexit_WorkshopNoScrapKeyword_DO);
-}
-}   // namespace ns_init_WorkshopNoScrapKeyword_DO
-
-// @f4 0x1429ba350
-namespace ns_init_WorkshopOverrideXBoundMaxAV {
-extern unsigned char WorkshopOverrideXBoundMaxAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideXBoundMaxAV();
-
-void init_WorkshopOverrideXBoundMaxAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideXBoundMaxAV_2, "WorkshopOverrideXBoundMaxAV", 0x62, "Actor Value used to override ONLY the maximum X bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideXBoundMaxAV);
-}
-}   // namespace ns_init_WorkshopOverrideXBoundMaxAV
-
-// @f4 0x1429ba390
-namespace ns_init_WorkshopOverrideXBoundMinAV {
-extern unsigned char WorkshopOverrideXBoundMinAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideXBoundMinAV();
-
-void init_WorkshopOverrideXBoundMinAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideXBoundMinAV_2, "WorkshopOverrideXBoundMinAV", 0x62, "Actor Value used to override ONLY the minimum X bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideXBoundMinAV);
-}
-}   // namespace ns_init_WorkshopOverrideXBoundMinAV
-
-// @f4 0x1429ba3d0
-namespace ns_init_WorkshopOverrideXYBoundAV {
-extern unsigned char WorkshopOverrideXYBoundAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideXYBoundAV();
-
-void init_WorkshopOverrideXYBoundAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideXYBoundAV_2, "WorkshopOverrideXYBoundAV", 0x62, "Actor Value used to override BOTH the XY bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideXYBoundAV);
-}
-}   // namespace ns_init_WorkshopOverrideXYBoundAV
-
-// @f4 0x1429ba410
-namespace ns_init_WorkshopOverrideYBoundMaxAV {
-extern unsigned char WorkshopOverrideYBoundMaxAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideYBoundMaxAV();
-
-void init_WorkshopOverrideYBoundMaxAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideYBoundMaxAV_2, "WorkshopOverrideYBoundMaxAV", 0x62, "Actor Value used to override ONLY the maximum Y bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideYBoundMaxAV);
-}
-}   // namespace ns_init_WorkshopOverrideYBoundMaxAV
-
-// @f4 0x1429ba450
-namespace ns_init_WorkshopOverrideYBoundMinAV {
-extern unsigned char WorkshopOverrideYBoundMinAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideYBoundMinAV();
-
-void init_WorkshopOverrideYBoundMinAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideYBoundMinAV_2, "WorkshopOverrideYBoundMinAV", 0x62, "Actor Value used to override ONLY the minimum Y bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideYBoundMinAV);
-}
-}   // namespace ns_init_WorkshopOverrideYBoundMinAV
-
-// @f4 0x1429ba490
-namespace ns_init_WorkshopOverrideZBoundMaxAV {
-extern unsigned char WorkshopOverrideZBoundMaxAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideZBoundMaxAV();
-
-void init_WorkshopOverrideZBoundMaxAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideZBoundMaxAV_2, "WorkshopOverrideZBoundMaxAV", 0x62, "Actor Value used to override ONLY the maximum Z bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideZBoundMaxAV);
-}
-}   // namespace ns_init_WorkshopOverrideZBoundMaxAV
-
-// @f4 0x1429ba4d0
-namespace ns_init_WorkshopOverrideZBoundMinAV {
-extern unsigned char WorkshopOverrideZBoundMinAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopOverrideZBoundMinAV();
-
-void init_WorkshopOverrideZBoundMinAV()
-{
-    BGSDefaultObject_ctor(WorkshopOverrideZBoundMinAV_2, "WorkshopOverrideZBoundMinAV", 0x62, "Actor Value used to override ONLY the minimum Z bound of an item being snapped, for use in the intersection test.");
-    atexit_atonexit(atexit_WorkshopOverrideZBoundMinAV);
-}
-}   // namespace ns_init_WorkshopOverrideZBoundMinAV
-
-// @f4 0x1429ba510
-namespace ns_init_Workshop_WorkshopPenetrationMaterialTypes {
-extern unsigned char Workshop_WorkshopPenetrationMaterialTypes[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopPenetrationMaterialTypes();
-
-void init_Workshop_WorkshopPenetrationMaterialTypes()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopPenetrationMaterialTypes, "WorkshopPenetrationMaterialTypes", 0x5e, "List of material types that workshop items with a Sink Depth can sink into.");
-    atexit_atonexit(atexit_Workshop_WorkshopPenetrationMaterialTypes);
-}
-}   // namespace ns_init_Workshop_WorkshopPenetrationMaterialTypes
-
-// @f4 0x1429ba550
-namespace ns_init_Workshop_WorkshopPlacementWaterAllowedAV {
-extern unsigned char Workshop_WorkshopPlacementWaterAllowedAV[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopPlacementWaterAllowedAV();
-
-void init_Workshop_WorkshopPlacementWaterAllowedAV()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopPlacementWaterAllowedAV, "WorkshopPlacementWaterAllowedAV", 0x62, "Actor Value to indicate a workshop item may be placed in water. Absence of this or WorkshopPlacementWaterOnly means it may not be placed in water.");
-    atexit_atonexit(atexit_Workshop_WorkshopPlacementWaterAllowedAV);
-}
-}   // namespace ns_init_Workshop_WorkshopPlacementWaterAllowedAV
-
-// @f4 0x1429ba590
-namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV {
-extern unsigned char Workshop_WorkshopPlacementWaterOnlyAV[]; // src: PDB 1.10.155 (WorkshopPlacementWaterOnlyAV)
-extern const char string_97[];    // "WorkshopPlacementWaterOnlyAV"
-extern const char string_96[];    // "Actor Value to indicate a workshop item can only be placed in water."
-
-void BGSDefaultObject_ctor(void* obj, const char* name, unsigned char type, const char* description); // src: PDB 1.10.155 (BGSDefaultObject::BGSDefaultObject)
-__int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
-void atexit_Workshop_WorkshopPlacementWaterOnlyAV(void); // src: PDB 1.10.155 (dynamic atexit destructor for 'WorkshopPlacementWaterOnlyAV')
-
-// dynamic initializer for 'WorkshopPlacementWaterOnlyAV'  // src: PDB 1.10.155
-__int64 init_Workshop_WorkshopPlacementWaterOnlyAV()
-{
-    BGSDefaultObject_ctor(&Workshop_WorkshopPlacementWaterOnlyAV, string_97, 0x62, string_96);
-    return atexit_atonexit((__int64)atexit_Workshop_WorkshopPlacementWaterOnlyAV);
-}
-}   // namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV
-
-// @f4 0x1429ba5d0
-namespace ns_init_Workshop_WorkshopPlacementWaterOnlyTerrainAV {
-extern unsigned char Workshop_WorkshopPlacementWaterOnlyTerrainAV[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopPlacementWaterOnlyTerrainAV();
-
-void init_Workshop_WorkshopPlacementWaterOnlyTerrainAV()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopPlacementWaterOnlyTerrainAV, "WorkshopPlacementTerrainOnlyAV", 0x62, "Actor Value to indicate a workshop item can only be placed on terrain.");
-    atexit_atonexit(atexit_Workshop_WorkshopPlacementWaterOnlyTerrainAV);
-}
-}   // namespace ns_init_Workshop_WorkshopPlacementWaterOnlyTerrainAV
-
-// @f4 0x1429ba610
-namespace ns_init_Workshop_WorkshopRatingBeds {
-extern unsigned char Workshop_WorkshopRatingBeds[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopRatingBeds();
-
-void init_Workshop_WorkshopRatingBeds()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopRatingBeds, "WorkshopRatingBedsKey", 4, "Keyword to link workshop beds rating with a location.");
-    atexit_atonexit(atexit_Workshop_WorkshopRatingBeds);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingBeds
-
-// @f4 0x1429ba650
-namespace ns_init_Workshop_WorkshopRatingFood {
-extern unsigned char Workshop_WorkshopRatingFood[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopRatingFood();
-
-void init_Workshop_WorkshopRatingFood()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopRatingFood, "WorkshopRatingFoodKey", 4, "Keyword to link workshop food rating with a location.");
-    atexit_atonexit(atexit_Workshop_WorkshopRatingFood);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingFood
-
-// @f4 0x1429ba690
-namespace ns_init_Workshop_WorkshopRatingHappiness {
-struct WorkshopRatingKey;
-struct WorkshopRatingDefault;
-
-extern WorkshopRatingKey Workshop_WorkshopRatingHappiness;
-extern const WorkshopRatingDefault string_98;
-
-typedef void (*CleanupCallback)();
-void atexit_Workshop_WorkshopRatingHappiness();
-void BGSDefaultObject_ctor(WorkshopRatingKey* setting, const char* name, uint8_t type,
-                  const WorkshopRatingDefault* initialValue);
-int atexit_atonexit(CleanupCallback callback);
-
-int init_Workshop_WorkshopRatingHappiness()
-{
-    BGSDefaultObject_ctor(&Workshop_WorkshopRatingHappiness, "WorkshopRatingHappinessKey", 4, &string_98);
-    return atexit_atonexit(atexit_Workshop_WorkshopRatingHappiness);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingHappiness
-
-// @f4 0x1429ba6d0
-namespace ns_init_Workshop_WorkshopRatingPopulation {
-extern unsigned char Workshop_WorkshopRatingPopulation[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopRatingPopulation();
-
-void init_Workshop_WorkshopRatingPopulation()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopRatingPopulation, "WorkshopRatingPopulationKey", 4, "Keyword to link workshop population rating with a location.");
-    atexit_atonexit(atexit_Workshop_WorkshopRatingPopulation);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingPopulation
-
-// @f4 0x1429ba710
-namespace ns_init_Workshop_WorkshopRatingPower {
-extern unsigned char Workshop_WorkshopRatingPower[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopRatingPower();
-
-void init_Workshop_WorkshopRatingPower()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopRatingPower, "WorkshopRatingPowerKey", 4, "Keyword to link workshop power rating with a location.");
-    atexit_atonexit(atexit_Workshop_WorkshopRatingPower);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingPower
-
-// @f4 0x1429ba750
-namespace ns_init_Workshop_WorkshopRatingSafety {
-extern unsigned char Workshop_WorkshopRatingSafety[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopRatingSafety();
-
-void init_Workshop_WorkshopRatingSafety()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopRatingSafety, "WorkshopRatingSafetyKey", 4, "Keyword to link workshop safety rating with a location.");
-    atexit_atonexit(atexit_Workshop_WorkshopRatingSafety);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingSafety
-
-// @f4 0x1429ba790
-namespace ns_init_Workshop_WorkshopRatingWater {
-extern unsigned char Workshop_WorkshopRatingWater[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopRatingWater();
-
-void init_Workshop_WorkshopRatingWater()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopRatingWater, "WorkshopRatingWaterKey", 4, "Keyword to link workshop water rating with a location.");
-    atexit_atonexit(atexit_Workshop_WorkshopRatingWater);
-}
-}   // namespace ns_init_Workshop_WorkshopRatingWater
-
-// @f4 0x1429ba7d0
-namespace ns_init_Workshop_WorkshopResourceObjectAV {
-extern unsigned char Workshop_WorkshopResourceObjectAV[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopResourceObjectAV();
-
-void init_Workshop_WorkshopResourceObjectAV()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopResourceObjectAV, "WorkshopResourceObjectAV", 0x62, "Actor Value used to indicate an item is a Workshop Resource Object.");
-    atexit_atonexit(atexit_Workshop_WorkshopResourceObjectAV);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceObjectAV
-
-// @f4 0x1429ba810
-namespace ns_init_Workshop_WorkshopResourceProvisionerAVObject {
-extern unsigned char Workshop_WorkshopResourceProvisionerAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopResourceProvisionerAVObject();
-
-void init_Workshop_WorkshopResourceProvisionerAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopResourceProvisionerAVObject, "WorkshopResourceProvisionerAVObject", 0x62, "Actor Value used for a provisioner in Workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopResourceProvisionerAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceProvisionerAVObject
-
-// @f4 0x1429ba850
-namespace ns_init_Workshop_WorkshopResourceScavengerAVObject {
-extern unsigned char Workshop_WorkshopResourceScavengerAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopResourceScavengerAVObject();
-
-void init_Workshop_WorkshopResourceScavengerAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopResourceScavengerAVObject, "WorkshopResourceScavengerAVObject", 0x62, "Actor Value used for a scavenger in Workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopResourceScavengerAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceScavengerAVObject
-
-// @f4 0x1429ba890
-namespace ns_init_Workshop_WorkshopResourceVendorArmorAVObject {
-extern unsigned char Workshop_WorkshopResourceVendorArmorAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopResourceVendorArmorAVObject();
-
-void init_Workshop_WorkshopResourceVendorArmorAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopResourceVendorArmorAVObject, "WorkshopResourceVendorArmorAVObject", 0x62, "Actor Value used for an armor vendor in Workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorArmorAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceVendorArmorAVObject
-
-// @f4 0x1429ba8d0
-namespace ns_init_Workshop_WorkshopResourceVendorBarAVObject {
-struct ActorValue;
-extern ActorValue Workshop_WorkshopResourceVendorBarAVObject;
-extern void atexit_Workshop_WorkshopResourceVendorBarAVObject();
-void BGSDefaultObject_ctor(ActorValue*, const char*, uint8_t, const char*);
-int atexit_atonexit(void (*)());
-
-int init_Workshop_WorkshopResourceVendorBarAVObject()
-{
-    BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorBarAVObject, "WorkshopResourceVendorBarAVObject", 0x62,
-                  "Actor Value used for a bar vendor in Workshop.");
-    return atexit_atonexit(atexit_Workshop_WorkshopResourceVendorBarAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceVendorBarAVObject
-
-// @f4 0x1429ba910
-namespace ns_init_Workshop_WorkshopResourceVendorClinicAVObject {
-struct NamedStatic;
-struct NamedStaticInfo;
-extern NamedStatic Workshop_WorkshopResourceVendorClinicAVObject;
-extern const NamedStaticInfo string_99;
-
-void BGSDefaultObject_ctor(NamedStatic* object, const char* name, uint8_t kind, const NamedStaticInfo* info);
-void atexit_Workshop_WorkshopResourceVendorClinicAVObject();                   // its exit-time destructor
-int  atexit_atonexit(void (*function)()); // atexit
-
-// Start-up initialiser: constructs the static object named "WorkshopResourceVendorClinicAVObject" and registers
-// its destructor to run at exit.
-void init_Workshop_WorkshopResourceVendorClinicAVObject()
-{
-    BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorClinicAVObject, "WorkshopResourceVendorClinicAVObject", 0x62, &string_99);
-    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorClinicAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceVendorClinicAVObject
-
-// @f4 0x1429ba950
-namespace ns_init_Workshop_WorkshopResourceVendorClothingAVObject {
-extern unsigned char Workshop_WorkshopResourceVendorClothingAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopResourceVendorClothingAVObject();
-
-void init_Workshop_WorkshopResourceVendorClothingAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopResourceVendorClothingAVObject, "WorkshopResourceVendorClothingAVObject", 0x62, "Actor Value used for a clothing vendor in Workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorClothingAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceVendorClothingAVObject
-
-// @f4 0x1429ba990
-namespace ns_init_Workshop_WorkshopResourceVendorGeneralAVObject {
-extern unsigned char Workshop_WorkshopResourceVendorGeneralAVObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopResourceVendorGeneralAVObject();
-
-void init_Workshop_WorkshopResourceVendorGeneralAVObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopResourceVendorGeneralAVObject, "WorkshopResourceVendorGeneralAVObject", 0x62, "Actor Value used for a general vendor in Workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorGeneralAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceVendorGeneralAVObject
-
-// @f4 0x1429ba9d0
-namespace ns_init_Workshop_WorkshopResourceVendorWeaponsAVObject {
-struct ActorValue;
-extern ActorValue Workshop_WorkshopResourceVendorWeaponsAVObject;
-
-void BGSDefaultObject_ctor(ActorValue* value, const char* name, uint8_t formType, const char* description);
-int atexit_atonexit(void (*cleanup)());
-void atexit_Workshop_WorkshopResourceVendorWeaponsAVObject();
-
-int init_Workshop_WorkshopResourceVendorWeaponsAVObject()
-{
-    BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorWeaponsAVObject, "WorkshopResourceVendorWeaponsAVObject", 0x62,
-                  "Actor Value used for a weapons vendor in Workshop.");
-    return atexit_atonexit(atexit_Workshop_WorkshopResourceVendorWeaponsAVObject);
-}
-}   // namespace ns_init_Workshop_WorkshopResourceVendorWeaponsAVObject
-
-// @f4 0x1429baa10
-namespace ns_init_WorkshopScrappableKeyword {
-extern unsigned char WorkshopScrappableKeyword_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopScrappableKeyword();
-
-void init_WorkshopScrappableKeyword()
-{
-    BGSDefaultObject_ctor(WorkshopScrappableKeyword_2, "WorkshopScrappableKeyword", 4, "Keyword indicating a constructible object represents a scrap list.");
-    atexit_atonexit(atexit_WorkshopScrappableKeyword);
-}
-}   // namespace ns_init_WorkshopScrappableKeyword
-
-// @f4 0x1429baa50
-namespace ns_init_Workshop_WorkshopSplineObject {
-extern unsigned char Workshop_WorkshopSplineObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_Workshop_WorkshopSplineObject();
-
-void init_Workshop_WorkshopSplineObject()
-{
-    BGSDefaultObject_ctor(Workshop_WorkshopSplineObject, "WorkshopSplineObject", 0x35, "The Bendable Spline used as wire for Workshop.");
-    atexit_atonexit(atexit_Workshop_WorkshopSplineObject);
-}
-}   // namespace ns_init_Workshop_WorkshopSplineObject
-
-// @f4 0x1429baa90
-namespace ns_init_WorkshopStackedItemParentObject {
-extern unsigned char WorkshopStackedItemParentObject_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopStackedItemParentObject();
-
-void init_WorkshopStackedItemParentObject()
-{
-    BGSDefaultObject_ctor(WorkshopStackedItemParentObject_2, "WorkshopStackedItemParentObject", 4, "Items that are stacked on other items are linked with this keyword.");
-    atexit_atonexit(atexit_WorkshopStackedItemParentObject);
-}
-}   // namespace ns_init_WorkshopStackedItemParentObject
-
-// @f4 0x1429baad0
-namespace ns_init_WorkshopStacksWhenSnappedAV {
-extern unsigned char WorkshopStacksWhenSnappedAV_2[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_WorkshopStacksWhenSnappedAV();
-
-void init_WorkshopStacksWhenSnappedAV()
-{
-    BGSDefaultObject_ctor(WorkshopStacksWhenSnappedAV_2, "WorkshopStacksWhenSnappedAV", 0x62, "If nonzero, a workshop item with this actor value stacks onto the reference it snaps to.");
-    atexit_atonexit(atexit_WorkshopStacksWhenSnappedAV);
-}
-}   // namespace ns_init_WorkshopStacksWhenSnappedAV
-
-// @f4 0x1429bab10
-namespace ns_init_PowerUtils_WorkshopStartPoweredOffObject {
-extern unsigned char PowerUtils_WorkshopStartPoweredOffObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_PowerUtils_WorkshopStartPoweredOffObject();
-
-void init_PowerUtils_WorkshopStartPoweredOffObject()
-{
-    BGSDefaultObject_ctor(PowerUtils_WorkshopStartPoweredOffObject, "WorkshopStartPoweredOffObject", 4, "Items with this keyword on them will start in a Powered Off state when placed.");
-    atexit_atonexit(atexit_PowerUtils_WorkshopStartPoweredOffObject);
-}
-}   // namespace ns_init_PowerUtils_WorkshopStartPoweredOffObject
-
-// @f4 0x1429bab50
-namespace ns_init_PowerUtils_WorkshopStartPoweredOnObject {
-extern unsigned char PowerUtils_WorkshopStartPoweredOnObject[];
-void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
-void atexit_atonexit(void (*)());
-void atexit_PowerUtils_WorkshopStartPoweredOnObject();
-
-void init_PowerUtils_WorkshopStartPoweredOnObject()
-{
-    BGSDefaultObject_ctor(PowerUtils_WorkshopStartPoweredOnObject, "WorkshopStartPoweredOnObject", 4, "Items with this keyword on them will start in a Powered On state when placed.");
-    atexit_atonexit(atexit_PowerUtils_WorkshopStartPoweredOnObject);
-}
-}   // namespace ns_init_PowerUtils_WorkshopStartPoweredOnObject
 
 // @f4 0x1429bab90
 namespace ns_init_Workshop_WorkshopUseMinimumBuildRadiusKW {
@@ -1114,7 +45,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting Workshop_bInfiniteItems;   // INISetting "bInfiniteItems:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1125,11 +56,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bInfiniteItems:Workshop" (the key of the setting at Workshop_bInfiniteItems)
 void InitINISetting_bInfiniteItems_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Workshop_bInfiniteItems);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_Workshop_bInfiniteItems);
 }
 }   // namespace ns_init_Workshop_bInfiniteItems
@@ -1146,7 +77,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting Workshop_bUseAutoDrop;   // INISetting "bUseAutoDrop:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1157,11 +88,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bUseAutoDrop:Workshop" (the key of the setting at Workshop_bUseAutoDrop)
 void InitINISetting_bUseAutoDrop_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Workshop_bUseAutoDrop);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_Workshop_bUseAutoDrop);
 }
 }   // namespace ns_init_Workshop_bUseAutoDrop
@@ -1178,7 +109,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting Workshop_bUseDropProxy;   // INISetting "bUseDropProxy:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1189,11 +120,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bUseDropProxy:Workshop" (the key of the setting at Workshop_bUseDropProxy)
 void InitINISetting_bUseDropProxy_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Workshop_bUseDropProxy);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_Workshop_bUseDropProxy);
 }
 }   // namespace ns_init_Workshop_bUseDropProxy
@@ -1210,22 +141,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bWorkshopForceGreenDefaultShader_2;   // INISetting "bWorkshopForceGreenDefaultShader:Workshop"
+extern Setting bWorkshopForceGreenDefaultShader;   // INISetting "bWorkshopForceGreenDefaultShader:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bWorkshopForceGreenDefaultShader();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bWorkshopForceGreenDefaultShader:Workshop": registers it with the INISettingCollection.
-// src: STRING "bWorkshopForceGreenDefaultShader:Workshop" (the key of the setting at bWorkshopForceGreenDefaultShader_2)
+// src: STRING "bWorkshopForceGreenDefaultShader:Workshop" (the key of the setting at bWorkshopForceGreenDefaultShader)
 void InitINISetting_bWorkshopForceGreenDefaultShader_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bWorkshopForceGreenDefaultShader_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bWorkshopForceGreenDefaultShader);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bWorkshopForceGreenDefaultShader);
 }
 }   // namespace ns_init_bWorkshopForceGreenDefaultShader
@@ -1242,22 +173,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bWorkshopShaderOutlineByDefault_2;   // INISetting "bWorkshopShaderOutlineByDefault:Workshop"
+extern Setting bWorkshopShaderOutlineByDefault;   // INISetting "bWorkshopShaderOutlineByDefault:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bWorkshopShaderOutlineByDefault();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bWorkshopShaderOutlineByDefault:Workshop": registers it with the INISettingCollection.
-// src: STRING "bWorkshopShaderOutlineByDefault:Workshop" (the key of the setting at bWorkshopShaderOutlineByDefault_2)
+// src: STRING "bWorkshopShaderOutlineByDefault:Workshop" (the key of the setting at bWorkshopShaderOutlineByDefault)
 void InitINISetting_bWorkshopShaderOutlineByDefault_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bWorkshopShaderOutlineByDefault_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bWorkshopShaderOutlineByDefault);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bWorkshopShaderOutlineByDefault);
 }
 }   // namespace ns_init_bWorkshopShaderOutlineByDefault
@@ -1274,7 +205,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting Workshop_bWorkshopShowItemsUsedMessage;   // INISetting "bWorkshopShowItemsUsedMessage:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -1285,11 +216,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bWorkshopShowItemsUsedMessage:Workshop" (the key of the setting at Workshop_bWorkshopShowItemsUsedMessage)
 void InitINISetting_bWorkshopShowItemsUsedMessage_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Workshop_bWorkshopShowItemsUsedMessage);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_Workshop_bWorkshopShowItemsUsedMessage);
 }
 }   // namespace ns_init_Workshop_bWorkshopShowItemsUsedMessage
@@ -1309,7 +240,7 @@ void init_bhkConvert_fBS2HkScaleSC_Workshop()
 namespace ns_init_fCreatedScrapplePhysicsRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1324,21 +255,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fCreatedScrapplePhysicsRadius_2;
+extern Setting fCreatedScrapplePhysicsRadius;
 void DestroyINISetting_fCreatedScrapplePhysicsRadius_Havok();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fCreatedScrapplePhysicsRadius:Havok"
 void InitINISetting_fCreatedScrapplePhysicsRadius_Havok()
 {
-    INISettingCollection::Register(&fCreatedScrapplePhysicsRadius_2, 64.0f);
+    INISettingCollection::Register(&fCreatedScrapplePhysicsRadius, 64.0f);
     atexit_atonexit(DestroyINISetting_fCreatedScrapplePhysicsRadius_Havok);
 }
 }   // namespace ns_init_fCreatedScrapplePhysicsRadius
@@ -1347,7 +278,7 @@ void InitINISetting_fCreatedScrapplePhysicsRadius_Havok()
 namespace ns_init_Workshop_fDropModeCastDist {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1362,11 +293,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fDropModeCastDist;
@@ -1385,7 +316,7 @@ void InitINISetting_fDropModeCastDist_Workshop()
 namespace ns_init_Workshop_Budget_fEffectShaderDrawCountPerGeometry {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1400,11 +331,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_Budget_fEffectShaderDrawCountPerGeometry;
@@ -1423,7 +354,7 @@ void InitINISetting_fEffectShaderDrawCountPerGeometry_Workshop()
 namespace ns_init_Workshop_fItemHoldDistantSpeed {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1438,11 +369,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fItemHoldDistantSpeed;
@@ -1461,7 +392,7 @@ void InitINISetting_fItemHoldDistantSpeed_Workshop()
 namespace ns_init_Workshop_fItemPlacementRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1476,11 +407,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fItemPlacementRadius;
@@ -1499,7 +430,7 @@ void InitINISetting_fItemPlacementRadius_Workshop()
 namespace ns_init_Workshop_fItemRotationSpeed {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1514,11 +445,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fItemRotationSpeed;
@@ -1559,7 +490,7 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 namespace ns_init_Workshop_fMaxPushAwayDistance {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1574,11 +505,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fMaxPushAwayDistance;
@@ -1597,7 +528,7 @@ void InitGameSetting_fMaxPushAwayDistance()
 namespace ns_init_Workshop_fMinIntersectToleranceMult {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1612,11 +543,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fMinIntersectToleranceMult;
@@ -1635,7 +566,7 @@ void InitINISetting_fMinIntersectToleranceMult_Workshop()
 namespace ns_init_Workshop_fPlayerOutsideBuildAreaTimerDuration {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -1650,11 +581,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fPlayerOutsideBuildAreaTimerDuration;
@@ -1673,7 +604,7 @@ void InitGameSetting_fPlayerOutsideBuildAreaTimerDuration()
 namespace ns_init_Workshop_fPointInFrustumRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1688,11 +619,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fPointInFrustumRadius;
@@ -1711,7 +642,7 @@ void InitINISetting_fPointInFrustumRadius_Workshop()
 namespace ns_init_Workshop_fRecalculateResourcesMaxTime {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1726,11 +657,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fRecalculateResourcesMaxTime;
@@ -1771,7 +702,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Workshop()
 namespace ns_init_Workshop_fSnapHorizontalUnits {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1786,11 +717,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fSnapHorizontalUnits;
@@ -1809,7 +740,7 @@ void InitINISetting_fSnapHorizontalUnits_Workshop()
 namespace ns_init_Workshop_fSnapRotationDegrees {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1824,11 +755,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fSnapRotationDegrees;
@@ -1847,7 +778,7 @@ void InitINISetting_fSnapRotationDegrees_Workshop()
 namespace ns_init_Workshop_fSnapVerticalUnits {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1862,11 +793,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fSnapVerticalUnits;
@@ -1885,7 +816,7 @@ void InitINISetting_fSnapVerticalUnits_Workshop()
 namespace ns_init_fWireConnectEffectColorB {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1900,21 +831,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWireConnectEffectColorB_2;
+extern Setting fWireConnectEffectColorB;
 void DestroyINISetting_fWireConnectEffectColorB_Workshop();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWireConnectEffectColorB:Workshop"
 void InitINISetting_fWireConnectEffectColorB_Workshop()
 {
-    INISettingCollection::Register(&fWireConnectEffectColorB_2, 0.9f);
+    INISettingCollection::Register(&fWireConnectEffectColorB, 0.9f);
     atexit_atonexit(DestroyINISetting_fWireConnectEffectColorB_Workshop);
 }
 }   // namespace ns_init_fWireConnectEffectColorB
@@ -1923,7 +854,7 @@ void InitINISetting_fWireConnectEffectColorB_Workshop()
 namespace ns_init_fWireConnectEffectColorG {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1938,21 +869,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWireConnectEffectColorG_2;
+extern Setting fWireConnectEffectColorG;
 void DestroyINISetting_fWireConnectEffectColorG_Workshop();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWireConnectEffectColorG:Workshop"
 void InitINISetting_fWireConnectEffectColorG_Workshop()
 {
-    INISettingCollection::Register(&fWireConnectEffectColorG_2, 0.8f);
+    INISettingCollection::Register(&fWireConnectEffectColorG, 0.8f);
     atexit_atonexit(DestroyINISetting_fWireConnectEffectColorG_Workshop);
 }
 }   // namespace ns_init_fWireConnectEffectColorG
@@ -1961,7 +892,7 @@ void InitINISetting_fWireConnectEffectColorG_Workshop()
 namespace ns_init_fWireConnectEffectColorR {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -1976,21 +907,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWireConnectEffectColorR_2;
+extern Setting fWireConnectEffectColorR;
 void DestroyINISetting_fWireConnectEffectColorR_Workshop();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWireConnectEffectColorR:Workshop"
 void InitINISetting_fWireConnectEffectColorR_Workshop()
 {
-    INISettingCollection::Register(&fWireConnectEffectColorR_2, 0.8f);
+    INISettingCollection::Register(&fWireConnectEffectColorR, 0.8f);
     atexit_atonexit(DestroyINISetting_fWireConnectEffectColorR_Workshop);
 }
 }   // namespace ns_init_fWireConnectEffectColorR
@@ -1999,7 +930,7 @@ void InitINISetting_fWireConnectEffectColorR_Workshop()
 namespace ns_init_Workshop_fWorkshopBuildBaseTimer {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2014,11 +945,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopBuildBaseTimer;
@@ -2037,7 +968,7 @@ void InitGameSetting_fWorkshopBuildBaseTimer()
 namespace ns_init_Workshop_fWorkshopBuildResourceTimer {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2052,11 +983,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopBuildResourceTimer;
@@ -2075,7 +1006,7 @@ void InitGameSetting_fWorkshopBuildResourceTimer()
 namespace ns_init_fWorkshopDropProxyMaxZDelta {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2090,21 +1021,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWorkshopDropProxyMaxZDelta_2;
+extern Setting fWorkshopDropProxyMaxZDelta;
 void DestroyINISetting_fWorkshopDropProxyMaxZDelta_Workshop();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWorkshopDropProxyMaxZDelta:Workshop"
 void InitINISetting_fWorkshopDropProxyMaxZDelta_Workshop()
 {
-    INISettingCollection::Register(&fWorkshopDropProxyMaxZDelta_2, 1.0f);
+    INISettingCollection::Register(&fWorkshopDropProxyMaxZDelta, 1.0f);
     atexit_atonexit(DestroyINISetting_fWorkshopDropProxyMaxZDelta_Workshop);
 }
 }   // namespace ns_init_fWorkshopDropProxyMaxZDelta
@@ -2113,7 +1044,7 @@ void InitINISetting_fWorkshopDropProxyMaxZDelta_Workshop()
 namespace ns_init_fWorkshopExperienceBase {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2128,21 +1059,21 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWorkshopExperienceBase_2;
+extern Setting fWorkshopExperienceBase;
 void SettingDestructor_fWorkshopExperienceBase();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWorkshopExperienceBase"
 void InitGameSetting_fWorkshopExperienceBase()
 {
-    GameSettingCollection::Register(&fWorkshopExperienceBase_2, 0.0f);
+    GameSettingCollection::Register(&fWorkshopExperienceBase, 0.0f);
     atexit_atonexit(SettingDestructor_fWorkshopExperienceBase);
 }
 }   // namespace ns_init_fWorkshopExperienceBase
@@ -2151,7 +1082,7 @@ void InitGameSetting_fWorkshopExperienceBase()
 namespace ns_init_fWorkshopExperienceMax {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2166,21 +1097,21 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWorkshopExperienceMax_2;
+extern Setting fWorkshopExperienceMax;
 void SettingDestructor_fWorkshopExperienceMax();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWorkshopExperienceMax"
 void InitGameSetting_fWorkshopExperienceMax()
 {
-    GameSettingCollection::Register(&fWorkshopExperienceMax_2, 200.0f);
+    GameSettingCollection::Register(&fWorkshopExperienceMax, 200.0f);
     atexit_atonexit(SettingDestructor_fWorkshopExperienceMax);
 }
 }   // namespace ns_init_fWorkshopExperienceMax
@@ -2189,7 +1120,7 @@ void InitGameSetting_fWorkshopExperienceMax()
 namespace ns_init_fWorkshopExperienceMult {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2204,21 +1135,21 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWorkshopExperienceMult_2;
+extern Setting fWorkshopExperienceMult;
 void SettingDestructor_fWorkshopExperienceMult();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWorkshopExperienceMult"
 void InitGameSetting_fWorkshopExperienceMult()
 {
-    GameSettingCollection::Register(&fWorkshopExperienceMult_2, 0.5f);
+    GameSettingCollection::Register(&fWorkshopExperienceMult, 0.5f);
     atexit_atonexit(SettingDestructor_fWorkshopExperienceMult);
 }
 }   // namespace ns_init_fWorkshopExperienceMult
@@ -2227,7 +1158,7 @@ void InitGameSetting_fWorkshopExperienceMult()
 namespace ns_init_Workshop_fWorkshopForwardCastMaxXYBound {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2242,11 +1173,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopForwardCastMaxXYBound;
@@ -2265,7 +1196,7 @@ void InitINISetting_fWorkshopForwardCastMaxXYBound_Workshop()
 namespace ns_init_Workshop_fWorkshopItemConnectPointQueryRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2280,11 +1211,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopItemConnectPointQueryRadius;
@@ -2303,7 +1234,7 @@ void InitINISetting_fWorkshopItemConnectPointQueryRadius_Workshop()
 namespace ns_init_fWorkshopItemWouldBeSnappedDistance {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2318,21 +1249,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWorkshopItemWouldBeSnappedDistance_2;
+extern Setting fWorkshopItemWouldBeSnappedDistance;
 void DestroyINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWorkshopItemWouldBeSnappedDistance:Workshop"
 void InitINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop()
 {
-    INISettingCollection::Register(&fWorkshopItemWouldBeSnappedDistance_2, 8.0f);
+    INISettingCollection::Register(&fWorkshopItemWouldBeSnappedDistance, 8.0f);
     atexit_atonexit(DestroyINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop);
 }
 }   // namespace ns_init_fWorkshopItemWouldBeSnappedDistance
@@ -2341,7 +1272,7 @@ void InitINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop()
 namespace ns_init_Workshop_fWorkshopRepairComponentMult {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2356,11 +1287,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopRepairComponentMult;
@@ -2379,7 +1310,7 @@ void InitGameSetting_fWorkshopRepairComponentMult()
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxFloraRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2394,11 +1325,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopRestrictedBuildMaxFloraRadius;
@@ -2417,7 +1348,7 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxFloraRadius()
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxKeywordRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2432,11 +1363,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopRestrictedBuildMaxKeywordRadius;
@@ -2455,7 +1386,7 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxKeywordRadius()
 namespace ns_init_Workshop_fWorkshopRestrictedBuildMaxTurretRadius {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2470,11 +1401,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopRestrictedBuildMaxTurretRadius;
@@ -2493,7 +1424,7 @@ void InitGameSetting_fWorkshopRestrictedBuildMaxTurretRadius()
 namespace ns_init_Workshop_fWorkshopRestrictedBuildSpacing {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_GameSettingCollection_InitCollection();
 
 class GameSettingCollection
@@ -2508,11 +1439,11 @@ extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 
 inline void GameSettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopRestrictedBuildSpacing;
@@ -2531,7 +1462,7 @@ void InitGameSetting_fWorkshopRestrictedBuildSpacing()
 namespace ns_init_fWorkshopShaderOutlineBurstAmount {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2546,21 +1477,21 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
-extern Setting fWorkshopShaderOutlineBurstAmount_2;
+extern Setting fWorkshopShaderOutlineBurstAmount;
 void DestroyINISetting_fWorkshopShaderOutlineBurstAmount_Workshop();
 int atexit_atonexit(void (*apFunc)());
 
 // src: STRING "fWorkshopShaderOutlineBurstAmount:Workshop"
 void InitINISetting_fWorkshopShaderOutlineBurstAmount_Workshop()
 {
-    INISettingCollection::Register(&fWorkshopShaderOutlineBurstAmount_2, -2.0f);
+    INISettingCollection::Register(&fWorkshopShaderOutlineBurstAmount, -2.0f);
     atexit_atonexit(DestroyINISetting_fWorkshopShaderOutlineBurstAmount_Workshop);
 }
 }   // namespace ns_init_fWorkshopShaderOutlineBurstAmount
@@ -2569,7 +1500,7 @@ void InitINISetting_fWorkshopShaderOutlineBurstAmount_Workshop()
 namespace ns_init_Workshop_fWorkshopShapeCastMinNormal {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2584,11 +1515,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopShapeCastMinNormal;
@@ -2607,7 +1538,7 @@ void InitINISetting_fWorkshopShapeCastMinNormal_Workshop()
 namespace ns_init_Workshop_fWorkshopShelterCheckHeight {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2622,11 +1553,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopShelterCheckHeight;
@@ -2645,7 +1576,7 @@ void InitINISetting_fWorkshopShelterCheckHeight_Workshop()
 namespace ns_init_Workshop_fWorkshopSnapIntersectOffset {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2660,11 +1591,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopSnapIntersectOffset;
@@ -2683,7 +1614,7 @@ void InitINISetting_fWorkshopSnapIntersectOffset_Workshop()
 namespace ns_init_Workshop_fWorkshopSnapIntersectTolerance {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2698,11 +1629,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopSnapIntersectTolerance;
@@ -2721,7 +1652,7 @@ void InitINISetting_fWorkshopSnapIntersectTolerance_Workshop()
 namespace ns_init_Workshop_fWorkshopSupportedItemBoundsMult {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2736,11 +1667,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopSupportedItemBoundsMult;
@@ -2759,7 +1690,7 @@ void InitINISetting_fWorkshopSupportedItemBoundsMult_Workshop()
 namespace ns_init_Workshop_fWorkshopSupportedItemRayCastLength {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2774,11 +1705,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopSupportedItemRayCastLength;
@@ -2797,7 +1728,7 @@ void InitINISetting_fWorkshopSupportedItemRayCastLength_Workshop()
 namespace ns_init_Workshop_fWorkshopSupportedItemRayCastStart {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2812,11 +1743,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopSupportedItemRayCastStart;
@@ -2835,7 +1766,7 @@ void InitINISetting_fWorkshopSupportedItemRayCastStart_Workshop()
 namespace ns_init_Workshop_fWorkshopThinItemCeilingCheckHeight {
 class Setting;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void SettingT_INISettingCollection_InitCollection();
 
 class INISettingCollection
@@ -2850,11 +1781,11 @@ extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(apSetting);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
 }
 
 extern Setting Workshop_fWorkshopThinItemCeilingCheckHeight;
@@ -3058,7 +1989,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopCannotRepairItemPrompt[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3067,11 +1998,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopCannotRepairItemPrompt; registers the game setting and its exit handler.
 int RegisterSWorkshopCannotRepairItemPrompt() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopCannotRepairItemPrompt);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopCannotRepairItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopCannotRepairItemPrompt
@@ -3084,7 +2015,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopContainerContentsTransferred[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3093,11 +2024,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopContainerContentsTransferred; registers the game setting and its exit handler.
 int RegisterSWorkshopContainerContentsTransferred() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopContainerContentsTransferred);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopContainerContentsTransferred);
 }
 }   // namespace ns_init_Workshop_sWorkshopContainerContentsTransferred
@@ -3110,7 +2041,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopItemStored[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3119,11 +2050,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopItemStored; registers the game setting and its exit handler.
 int RegisterSWorkshopItemStored() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopItemStored);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopItemStored);
 }
 }   // namespace ns_init_Workshop_sWorkshopItemStored
@@ -3136,7 +2067,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopItemsUsed[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3145,11 +2076,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopItemsUsed; registers the game setting and its exit handler.
 int RegisterSWorkshopItemsUsed() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopItemsUsed);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopItemsUsed);
 }
 }   // namespace ns_init_Workshop_sWorkshopItemsUsed
@@ -3162,20 +2093,20 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
-extern unsigned char sWorkshopMenuScrapText_2[];
+extern unsigned char sWorkshopMenuScrapText[];
 void SettingT_GameSettingCollection_InitCollection();
 void atexit_sWorkshopMenuScrapText();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopMenuScrapText; registers the game setting and its exit handler.
 int RegisterSWorkshopMenuScrapText() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Register(sWorkshopMenuScrapText_2);
-    etMemContextS_2 = previousCategory;
+    SettingT_GameSettingCollection_pCollection->Register(sWorkshopMenuScrapText);
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_sWorkshopMenuScrapText);
 }
 }   // namespace ns_init_sWorkshopMenuScrapText
@@ -3188,7 +2119,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingBeds[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3197,11 +2128,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingBeds; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingBeds() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingBeds);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingBeds);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingBeds
@@ -3214,7 +2145,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingFood[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3223,11 +2154,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingFood; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingFood() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingFood);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingFood);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingFood
@@ -3240,7 +2171,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingHappiness[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3249,11 +2180,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingHappiness; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingHappiness() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingHappiness);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingHappiness);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingHappiness
@@ -3266,7 +2197,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingPopulation[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3275,11 +2206,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingPopulation; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingPopulation() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingPopulation);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingPopulation);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingPopulation
@@ -3292,7 +2223,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingPower[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3301,11 +2232,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingPower; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingPower() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingPower);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingPower);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingPower
@@ -3318,7 +2249,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingSafety[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3327,11 +2258,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingSafety; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingSafety() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingSafety);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingSafety);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingSafety
@@ -3344,7 +2275,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRatingWater[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3353,11 +2284,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingWater; registers the game setting and its exit handler.
 int RegisterSWorkshopRatingWater() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRatingWater);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRatingWater);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingWater
@@ -3370,7 +2301,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRedundantWiresRemoved[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3379,11 +2310,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRedundantWiresRemoved; registers the game setting and its exit handler.
 int RegisterSWorkshopRedundantWiresRemoved() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRedundantWiresRemoved);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRedundantWiresRemoved);
 }
 }   // namespace ns_init_Workshop_sWorkshopRedundantWiresRemoved
@@ -3396,7 +2327,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopRepairItemPrompt[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3405,11 +2336,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRepairItemPrompt; registers the game setting and its exit handler.
 int RegisterSWorkshopRepairItemPrompt() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopRepairItemPrompt);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopRepairItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopRepairItemPrompt
@@ -3422,7 +2353,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopScrapItemPrompt[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3431,11 +2362,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopScrapItemPrompt; registers the game setting and its exit handler.
 int RegisterSWorkshopScrapItemPrompt() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopScrapItemPrompt);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopScrapItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopScrapItemPrompt
@@ -3448,7 +2379,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopScrapPrompt[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3457,11 +2388,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopScrapPrompt; registers the game setting and its exit handler.
 int RegisterSWorkshopScrapPrompt() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopScrapPrompt);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopScrapPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopScrapPrompt
@@ -3474,7 +2405,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopStoreItemPrompt[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3483,11 +2414,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopStoreItemPrompt; registers the game setting and its exit handler.
 int RegisterSWorkshopStoreItemPrompt() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopStoreItemPrompt);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopStoreItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopStoreItemPrompt
@@ -3500,7 +2431,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopWallItemsStored[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3509,11 +2440,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopWallItemsStored; registers the game setting and its exit handler.
 int RegisterSWorkshopWallItemsStored() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopWallItemsStored);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopWallItemsStored);
 }
 }   // namespace ns_init_Workshop_sWorkshopWallItemsStored
@@ -3526,7 +2457,7 @@ public:
     virtual void Register(void* setting);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern GameSettingCollectionForRegistration* SettingT_GameSettingCollection_pCollection;
 extern unsigned char Workshop_sWorkshopWire[];
 void SettingT_GameSettingCollection_InitCollection();
@@ -3535,11 +2466,11 @@ int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopWire; registers the game setting and its exit handler.
 int RegisterSWorkshopWire() {
-    const uint32_t previousCategory = etMemContextS_2;
-    etMemContextS_2 = 99;
+    const uint32_t previousCategory = etMemContextS;
+    etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Register(Workshop_sWorkshopWire);
-    etMemContextS_2 = previousCategory;
+    etMemContextS = previousCategory;
     return atexit_atonexit(atexit_Workshop_sWorkshopWire);
 }
 }   // namespace ns_init_Workshop_sWorkshopWire
@@ -3580,7 +2511,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting Workshop_uWorkshopBudgetDrawCount;   // INISetting "uWorkshopBudgetDrawCount:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -3591,11 +2522,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "uWorkshopBudgetDrawCount:Workshop" (the key of the setting at Workshop_uWorkshopBudgetDrawCount)
 void InitINISetting_uWorkshopBudgetDrawCount_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Workshop_uWorkshopBudgetDrawCount);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_Workshop_uWorkshopBudgetDrawCount);
 }
 }   // namespace ns_init_Workshop_uWorkshopBudgetDrawCount
@@ -3612,7 +2543,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting Workshop_uWorkshopBudgetTriangleCount;   // INISetting "uWorkshopBudgetTriangleCount:Workshop"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -3623,11 +2554,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "uWorkshopBudgetTriangleCount:Workshop" (the key of the setting at Workshop_uWorkshopBudgetTriangleCount)
 void InitINISetting_uWorkshopBudgetTriangleCount_Workshop()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Workshop_uWorkshopBudgetTriangleCount);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_Workshop_uWorkshopBudgetTriangleCount);
 }
 }   // namespace ns_init_Workshop_uWorkshopBudgetTriangleCount
@@ -3740,20 +2671,20 @@ void atexit_Workshop_BuildableItemsMap() { BSTScatterTableBase_dtor_BGSAnimation
 namespace ns_atexit_CanBePowered {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CanBePowered_2;
+extern char CanBePowered;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_CanBePowered() { BGSDefaultObject_dtor(&CanBePowered_2); }
+void atexit_CanBePowered() { BGSDefaultObject_dtor(&CanBePowered); }
 }   // namespace ns_atexit_CanBePowered
 
 // @f4 0x142b5ea70
 namespace ns_atexit_CanBePoweredAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CanBePoweredAV_2;
+extern char CanBePoweredAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_CanBePoweredAV() { BGSDefaultObject_dtor(&CanBePoweredAV_2); }
+void atexit_CanBePoweredAV() { BGSDefaultObject_dtor(&CanBePoweredAV); }
 }   // namespace ns_atexit_CanBePoweredAV
 
 // @f4 0x142b5ea80
@@ -3784,7 +2715,7 @@ struct Object2
 };
 
 
-extern int Workshop_CreatedPhysicsA_part;
+extern int Workshop_CreatedPhysicsA_at_10;
 extern void* Workshop_CreatedPhysicsA;
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_Deallocate(void*);
@@ -3796,10 +2727,10 @@ void atexit_Workshop_CreatedPhysicsA()
     if (Workshop_CreatedPhysicsA != 0)
     {
         Object* value6 = (Object*)Workshop_CreatedPhysicsA;
-        if (Workshop_CreatedPhysicsA_part != 0)
+        if (Workshop_CreatedPhysicsA_at_10 != 0)
         {
             void* value = Workshop_CreatedPhysicsA;
-            int value2 = Workshop_CreatedPhysicsA_part;
+            int value2 = Workshop_CreatedPhysicsA_at_10;
             Object* cur = (Object*)value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -3819,10 +2750,10 @@ void atexit_Workshop_CreatedPhysicsA()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(&Workshop_CreatedPhysicsA);
-        Workshop_CreatedPhysicsA_part = 0;
+        Workshop_CreatedPhysicsA_at_10 = 0;
         value7 = value6;
     }
-    BSTArrayBase_dtor(&Workshop_CreatedPhysicsA_part);
+    BSTArrayBase_dtor(&Workshop_CreatedPhysicsA_at_10);
     BSTArrayHeapAllocator_dtor(&Workshop_CreatedPhysicsA);
 }
 }   // namespace ns_atexit_Workshop_CreatedPhysicsA
@@ -4132,30 +3063,30 @@ void atexit_Workshop_UpdatePositionItemsA()
 namespace ns_atexit_WorkshopAcousticSpaceAV_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopAcousticSpaceAV_DO_2;
+extern char WorkshopAcousticSpaceAV_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopAcousticSpaceAV_DO() { BGSDefaultObject_dtor(&WorkshopAcousticSpaceAV_DO_2); }
+void atexit_WorkshopAcousticSpaceAV_DO() { BGSDefaultObject_dtor(&WorkshopAcousticSpaceAV_DO); }
 }   // namespace ns_atexit_WorkshopAcousticSpaceAV_DO
 
 // @f4 0x142b5efa0
 namespace ns_atexit_WorkshopAcousticSpaceKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopAcousticSpaceKeyword_DO_2;
+extern char WorkshopAcousticSpaceKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopAcousticSpaceKeyword_DO() { BGSDefaultObject_dtor(&WorkshopAcousticSpaceKeyword_DO_2); }
+void atexit_WorkshopAcousticSpaceKeyword_DO() { BGSDefaultObject_dtor(&WorkshopAcousticSpaceKeyword_DO); }
 }   // namespace ns_atexit_WorkshopAcousticSpaceKeyword_DO
 
 // @f4 0x142b5efb0
 namespace ns_atexit_WorkshopAcousticSpace_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopAcousticSpace_DO_2;
+extern char WorkshopAcousticSpace_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopAcousticSpace_DO() { BGSDefaultObject_dtor(&WorkshopAcousticSpace_DO_2); }
+void atexit_WorkshopAcousticSpace_DO() { BGSDefaultObject_dtor(&WorkshopAcousticSpace_DO); }
 }   // namespace ns_atexit_WorkshopAcousticSpace_DO
 
 // @f4 0x142b5efc0
@@ -4172,20 +3103,20 @@ void atexit_Workshop_WorkshopAllowFreeBuild_DO() { BGSDefaultObject_dtor(&Worksh
 namespace ns_atexit_WorkshopAlwaysShowIcon {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopAlwaysShowIcon_2;
+extern char WorkshopAlwaysShowIcon;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopAlwaysShowIcon() { BGSDefaultObject_dtor(&WorkshopAlwaysShowIcon_2); }
+void atexit_WorkshopAlwaysShowIcon() { BGSDefaultObject_dtor(&WorkshopAlwaysShowIcon); }
 }   // namespace ns_atexit_WorkshopAlwaysShowIcon
 
 // @f4 0x142b5efe0
 namespace ns_atexit_WorkshopArmorRackKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopArmorRackKeyword_DO_2;
+extern char WorkshopArmorRackKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopArmorRackKeyword_DO() { BGSDefaultObject_dtor(&WorkshopArmorRackKeyword_DO_2); }
+void atexit_WorkshopArmorRackKeyword_DO() { BGSDefaultObject_dtor(&WorkshopArmorRackKeyword_DO); }
 }   // namespace ns_atexit_WorkshopArmorRackKeyword_DO
 
 // @f4 0x142b5eff0
@@ -4232,20 +3163,20 @@ void atexit_Workshop_WorkshopHideHappinessBarAVObject() { BGSDefaultObject_dtor(
 namespace ns_atexit_WorkshopIconWire {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopIconWire_2;
+extern char WorkshopIconWire;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopIconWire() { BGSDefaultObject_dtor(&WorkshopIconWire_2); }
+void atexit_WorkshopIconWire() { BGSDefaultObject_dtor(&WorkshopIconWire); }
 }   // namespace ns_atexit_WorkshopIconWire
 
 // @f4 0x142b5f040
 namespace ns_atexit_WorkshopIgnoreNonRefOccupiedSnapPoint {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopIgnoreNonRefOccupiedSnapPoint_2;
+extern char WorkshopIgnoreNonRefOccupiedSnapPoint;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopIgnoreNonRefOccupiedSnapPoint() { BGSDefaultObject_dtor(&WorkshopIgnoreNonRefOccupiedSnapPoint_2); }
+void atexit_WorkshopIgnoreNonRefOccupiedSnapPoint() { BGSDefaultObject_dtor(&WorkshopIgnoreNonRefOccupiedSnapPoint); }
 }   // namespace ns_atexit_WorkshopIgnoreNonRefOccupiedSnapPoint
 
 // @f4 0x142b5f050
@@ -4382,90 +3313,90 @@ void atexit_WorkshopNewDLC05List() { BGSDefaultObject_dtor(&WorkshopNewDLC05List
 namespace ns_atexit_WorkshopNoRepairKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopNoRepairKeyword_DO_2;
+extern char WorkshopNoRepairKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopNoRepairKeyword_DO() { BGSDefaultObject_dtor(&WorkshopNoRepairKeyword_DO_2); }
+void atexit_WorkshopNoRepairKeyword_DO() { BGSDefaultObject_dtor(&WorkshopNoRepairKeyword_DO); }
 }   // namespace ns_atexit_WorkshopNoRepairKeyword_DO
 
 // @f4 0x142b5f130
 namespace ns_atexit_WorkshopNoScrapKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopNoScrapKeyword_DO_2;
+extern char WorkshopNoScrapKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopNoScrapKeyword_DO() { BGSDefaultObject_dtor(&WorkshopNoScrapKeyword_DO_2); }
+void atexit_WorkshopNoScrapKeyword_DO() { BGSDefaultObject_dtor(&WorkshopNoScrapKeyword_DO); }
 }   // namespace ns_atexit_WorkshopNoScrapKeyword_DO
 
 // @f4 0x142b5f140
 namespace ns_atexit_WorkshopOverrideXBoundMaxAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideXBoundMaxAV_2;
+extern char WorkshopOverrideXBoundMaxAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideXBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverrideXBoundMaxAV_2); }
+void atexit_WorkshopOverrideXBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverrideXBoundMaxAV); }
 }   // namespace ns_atexit_WorkshopOverrideXBoundMaxAV
 
 // @f4 0x142b5f150
 namespace ns_atexit_WorkshopOverrideXBoundMinAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideXBoundMinAV_2;
+extern char WorkshopOverrideXBoundMinAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideXBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverrideXBoundMinAV_2); }
+void atexit_WorkshopOverrideXBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverrideXBoundMinAV); }
 }   // namespace ns_atexit_WorkshopOverrideXBoundMinAV
 
 // @f4 0x142b5f160
 namespace ns_atexit_WorkshopOverrideXYBoundAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideXYBoundAV_2;
+extern char WorkshopOverrideXYBoundAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideXYBoundAV() { BGSDefaultObject_dtor(&WorkshopOverrideXYBoundAV_2); }
+void atexit_WorkshopOverrideXYBoundAV() { BGSDefaultObject_dtor(&WorkshopOverrideXYBoundAV); }
 }   // namespace ns_atexit_WorkshopOverrideXYBoundAV
 
 // @f4 0x142b5f170
 namespace ns_atexit_WorkshopOverrideYBoundMaxAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideYBoundMaxAV_2;
+extern char WorkshopOverrideYBoundMaxAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideYBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverrideYBoundMaxAV_2); }
+void atexit_WorkshopOverrideYBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverrideYBoundMaxAV); }
 }   // namespace ns_atexit_WorkshopOverrideYBoundMaxAV
 
 // @f4 0x142b5f180
 namespace ns_atexit_WorkshopOverrideYBoundMinAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideYBoundMinAV_2;
+extern char WorkshopOverrideYBoundMinAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideYBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverrideYBoundMinAV_2); }
+void atexit_WorkshopOverrideYBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverrideYBoundMinAV); }
 }   // namespace ns_atexit_WorkshopOverrideYBoundMinAV
 
 // @f4 0x142b5f190
 namespace ns_atexit_WorkshopOverrideZBoundMaxAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideZBoundMaxAV_2;
+extern char WorkshopOverrideZBoundMaxAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideZBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverrideZBoundMaxAV_2); }
+void atexit_WorkshopOverrideZBoundMaxAV() { BGSDefaultObject_dtor(&WorkshopOverrideZBoundMaxAV); }
 }   // namespace ns_atexit_WorkshopOverrideZBoundMaxAV
 
 // @f4 0x142b5f1a0
 namespace ns_atexit_WorkshopOverrideZBoundMinAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopOverrideZBoundMinAV_2;
+extern char WorkshopOverrideZBoundMinAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopOverrideZBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverrideZBoundMinAV_2); }
+void atexit_WorkshopOverrideZBoundMinAV() { BGSDefaultObject_dtor(&WorkshopOverrideZBoundMinAV); }
 }   // namespace ns_atexit_WorkshopOverrideZBoundMinAV
 
 // @f4 0x142b5f1b0
@@ -4672,10 +3603,10 @@ void atexit_Workshop_WorkshopResourceVendorWeaponsAVObject() { BGSDefaultObject_
 namespace ns_atexit_WorkshopScrappableKeyword {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopScrappableKeyword_2;
+extern char WorkshopScrappableKeyword;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopScrappableKeyword() { BGSDefaultObject_dtor(&WorkshopScrappableKeyword_2); }
+void atexit_WorkshopScrappableKeyword() { BGSDefaultObject_dtor(&WorkshopScrappableKeyword); }
 }   // namespace ns_atexit_WorkshopScrappableKeyword
 
 // @f4 0x142b5f300
@@ -4692,20 +3623,20 @@ void atexit_Workshop_WorkshopSplineObject() { BGSDefaultObject_dtor(&Workshop_Wo
 namespace ns_atexit_WorkshopStackedItemParentObject {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopStackedItemParentObject_2;
+extern char WorkshopStackedItemParentObject;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopStackedItemParentObject() { BGSDefaultObject_dtor(&WorkshopStackedItemParentObject_2); }
+void atexit_WorkshopStackedItemParentObject() { BGSDefaultObject_dtor(&WorkshopStackedItemParentObject); }
 }   // namespace ns_atexit_WorkshopStackedItemParentObject
 
 // @f4 0x142b5f320
 namespace ns_atexit_WorkshopStacksWhenSnappedAV {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkshopStacksWhenSnappedAV_2;
+extern char WorkshopStacksWhenSnappedAV;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkshopStacksWhenSnappedAV() { BGSDefaultObject_dtor(&WorkshopStacksWhenSnappedAV_2); }
+void atexit_WorkshopStacksWhenSnappedAV() { BGSDefaultObject_dtor(&WorkshopStacksWhenSnappedAV); }
 }   // namespace ns_atexit_WorkshopStacksWhenSnappedAV
 
 // @f4 0x142b5f330
@@ -4931,12 +3862,12 @@ public:
 };
 
 // The INI setting "bWorkshopForceGreenDefaultShader:Workshop".
-extern SettingT<INISettingCollection> bWorkshopForceGreenDefaultShader_2;
+extern SettingT<INISettingCollection> bWorkshopForceGreenDefaultShader;
 
 // Exit-time destructor of the INI setting "bWorkshopForceGreenDefaultShader:Workshop".  src: STRING "bWorkshopForceGreenDefaultShader:Workshop" (the setting's key)
 void DestroyINISetting_bWorkshopForceGreenDefaultShader_Workshop()
 {
-    bWorkshopForceGreenDefaultShader_2.~SettingT();
+    bWorkshopForceGreenDefaultShader.~SettingT();
 }
 }   // namespace ns_atexit_bWorkshopForceGreenDefaultShader
 
@@ -4979,12 +3910,12 @@ public:
 };
 
 // The INI setting "bWorkshopShaderOutlineByDefault:Workshop".
-extern SettingT<INISettingCollection> bWorkshopShaderOutlineByDefault_2;
+extern SettingT<INISettingCollection> bWorkshopShaderOutlineByDefault;
 
 // Exit-time destructor of the INI setting "bWorkshopShaderOutlineByDefault:Workshop".  src: STRING "bWorkshopShaderOutlineByDefault:Workshop" (the setting's key)
 void DestroyINISetting_bWorkshopShaderOutlineByDefault_Workshop()
 {
-    bWorkshopShaderOutlineByDefault_2.~SettingT();
+    bWorkshopShaderOutlineByDefault.~SettingT();
 }
 }   // namespace ns_atexit_bWorkshopShaderOutlineByDefault
 
@@ -5037,124 +3968,124 @@ void DestroyINISetting_bWorkshopShowItemsUsedMessage_Workshop()
 }   // namespace ns_atexit_Workshop_bWorkshopShowItemsUsedMessage
 
 // @f4 0x142b5f570
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop {
+namespace ns_atexit_Workshop_QSource_eventSource_BuildableAreaEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_BuildableAreaEvent_eventSource;
 void BSTEventSource_Workshop_BuildableAreaEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop() { BSTEventSource_Workshop_BuildableAreaEvent_dtor(&Workshop_QSource_Workshop_BuildableAreaEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop
+void atexit_Workshop_QSource_eventSource_BuildableAreaEvent() { BSTEventSource_Workshop_BuildableAreaEvent_dtor(&Workshop_QSource_Workshop_BuildableAreaEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_BuildableAreaEvent
 
 // @f4 0x142b5f580
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_2 {
+namespace ns_atexit_Workshop_QSource_eventSource_ItemDestroyedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_ItemDestroyedEvent_eventSource;
 void BSTEventSource_Workshop_ItemDestroyedEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_2() { BSTEventSource_Workshop_ItemDestroyedEvent_dtor(&Workshop_QSource_Workshop_ItemDestroyedEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_2
+void atexit_Workshop_QSource_eventSource_ItemDestroyedEvent() { BSTEventSource_Workshop_ItemDestroyedEvent_dtor(&Workshop_QSource_Workshop_ItemDestroyedEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_ItemDestroyedEvent
 
 // @f4 0x142b5f590
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_3 {
+namespace ns_atexit_Workshop_QSource_eventSource_ItemGrabbedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_ItemGrabbedEvent_eventSource;
 void BSTEventSource_Workshop_ItemGrabbedEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_3() { BSTEventSource_Workshop_ItemGrabbedEvent_dtor(&Workshop_QSource_Workshop_ItemGrabbedEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_3
+void atexit_Workshop_QSource_eventSource_ItemGrabbedEvent() { BSTEventSource_Workshop_ItemGrabbedEvent_dtor(&Workshop_QSource_Workshop_ItemGrabbedEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_ItemGrabbedEvent
 
 // @f4 0x142b5f5a0
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_4 {
+namespace ns_atexit_Workshop_QSource_eventSource_ItemMovedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_ItemMovedEvent_eventSource;
 void BSTEventSource_Workshop_ItemMovedEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_4() { BSTEventSource_Workshop_ItemMovedEvent_dtor(&Workshop_QSource_Workshop_ItemMovedEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_4
+void atexit_Workshop_QSource_eventSource_ItemMovedEvent() { BSTEventSource_Workshop_ItemMovedEvent_dtor(&Workshop_QSource_Workshop_ItemMovedEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_ItemMovedEvent
 
 // @f4 0x142b5f5b0
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_5 {
+namespace ns_atexit_Workshop_QSource_eventSource_ItemPlacedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_ItemPlacedEvent_eventSource;
 void BSTEventSource_Workshop_ItemPlacedEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_5() { BSTEventSource_Workshop_ItemPlacedEvent_dtor(&Workshop_QSource_Workshop_ItemPlacedEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_5
+void atexit_Workshop_QSource_eventSource_ItemPlacedEvent() { BSTEventSource_Workshop_ItemPlacedEvent_dtor(&Workshop_QSource_Workshop_ItemPlacedEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_ItemPlacedEvent
 
 // @f4 0x142b5f5c0
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_6 {
+namespace ns_atexit_Workshop_QSource_eventSource_ItemRepairedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_ItemRepairedEvent_eventSource;
 void BSTEventSource_Workshop_ItemRepairedEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_6() { BSTEventSource_Workshop_ItemRepairedEvent_dtor(&Workshop_QSource_Workshop_ItemRepairedEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_6
+void atexit_Workshop_QSource_eventSource_ItemRepairedEvent() { BSTEventSource_Workshop_ItemRepairedEvent_dtor(&Workshop_QSource_Workshop_ItemRepairedEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_ItemRepairedEvent
 
 // @f4 0x142b5f5d0
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_7 {
+namespace ns_atexit_Workshop_QSource_eventSource_ItemScrappedEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_ItemScrappedEvent_eventSource;
 void BSTEventSource_Workshop_ItemScrappedEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_7() { BSTEventSource_Workshop_ItemScrappedEvent_dtor(&Workshop_QSource_Workshop_ItemScrappedEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_7
+void atexit_Workshop_QSource_eventSource_ItemScrappedEvent() { BSTEventSource_Workshop_ItemScrappedEvent_dtor(&Workshop_QSource_Workshop_ItemScrappedEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_ItemScrappedEvent
 
 // @f4 0x142b5f5e0
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_8 {
+namespace ns_atexit_Workshop_QSource_eventSource_PickRefUpdateEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_PickRefUpdateEvent_eventSource;
 void BSTEventSource_PickRefUpdateEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_8() { BSTEventSource_PickRefUpdateEvent_dtor(&Workshop_QSource_PickRefUpdateEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_8
+void atexit_Workshop_QSource_eventSource_PickRefUpdateEvent() { BSTEventSource_PickRefUpdateEvent_dtor(&Workshop_QSource_PickRefUpdateEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_PickRefUpdateEvent
 
 // @f4 0x142b5f5f0
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_9 {
+namespace ns_atexit_Workshop_QSource_eventSource_PlacementStatusEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_PlacementStatusEvent_eventSource;
 void BSTEventSource_Workshop_PlacementStatusEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_9() { BSTEventSource_Workshop_PlacementStatusEvent_dtor(&Workshop_QSource_Workshop_PlacementStatusEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_9
+void atexit_Workshop_QSource_eventSource_PlacementStatusEvent() { BSTEventSource_Workshop_PlacementStatusEvent_dtor(&Workshop_QSource_Workshop_PlacementStatusEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_PlacementStatusEvent
 
 // @f4 0x142b5f600
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_10 {
+namespace ns_atexit_Workshop_QSource_eventSource_PowerOffEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_PowerOffEvent_eventSource;
 void BSTEventSource_Workshop_PowerOffEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_10() { BSTEventSource_Workshop_PowerOffEvent_dtor(&Workshop_QSource_Workshop_PowerOffEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_10
+void atexit_Workshop_QSource_eventSource_PowerOffEvent() { BSTEventSource_Workshop_PowerOffEvent_dtor(&Workshop_QSource_Workshop_PowerOffEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_PowerOffEvent
 
 // @f4 0x142b5f610
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_11 {
+namespace ns_atexit_Workshop_QSource_eventSource_PowerOnEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_PowerOnEvent_eventSource;
 void BSTEventSource_Workshop_PowerOnEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_11() { BSTEventSource_Workshop_PowerOnEvent_dtor(&Workshop_QSource_Workshop_PowerOnEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_11
+void atexit_Workshop_QSource_eventSource_PowerOnEvent() { BSTEventSource_Workshop_PowerOnEvent_dtor(&Workshop_QSource_Workshop_PowerOnEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_PowerOnEvent
 
 // @f4 0x142b5f620
-namespace ns_atexit_Workshop_QSource_eventSource_Workshop_12 {
+namespace ns_atexit_Workshop_QSource_eventSource_WorkshopModeEvent {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char Workshop_QSource_Workshop_WorkshopModeEvent_eventSource;
 void BSTEventSource_Workshop_WorkshopModeEvent_dtor(void *object);
 
-void atexit_Workshop_QSource_eventSource_Workshop_12() { BSTEventSource_Workshop_WorkshopModeEvent_dtor(&Workshop_QSource_Workshop_WorkshopModeEvent_eventSource); }
-}   // namespace ns_atexit_Workshop_QSource_eventSource_Workshop_12
+void atexit_Workshop_QSource_eventSource_WorkshopModeEvent() { BSTEventSource_Workshop_WorkshopModeEvent_dtor(&Workshop_QSource_Workshop_WorkshopModeEvent_eventSource); }
+}   // namespace ns_atexit_Workshop_QSource_eventSource_WorkshopModeEvent
 
 // @f4 0x142b5f630
 namespace ns_atexit_fCreatedScrapplePhysicsRadius {
@@ -5195,12 +4126,12 @@ public:
 };
 
 // The INI setting "fCreatedScrapplePhysicsRadius:Havok".
-extern SettingT<INISettingCollection> fCreatedScrapplePhysicsRadius_2;
+extern SettingT<INISettingCollection> fCreatedScrapplePhysicsRadius;
 
 // Exit-time destructor of the INI setting "fCreatedScrapplePhysicsRadius:Havok".  src: STRING "fCreatedScrapplePhysicsRadius:Havok" (the setting's key)
 void DestroyINISetting_fCreatedScrapplePhysicsRadius_Havok()
 {
-    fCreatedScrapplePhysicsRadius_2.~SettingT();
+    fCreatedScrapplePhysicsRadius.~SettingT();
 }
 }   // namespace ns_atexit_fCreatedScrapplePhysicsRadius
 
@@ -5829,12 +4760,12 @@ public:
 };
 
 // The INI setting "fWireConnectEffectColorB:Workshop".
-extern SettingT<INISettingCollection> fWireConnectEffectColorB_2;
+extern SettingT<INISettingCollection> fWireConnectEffectColorB;
 
 // Exit-time destructor of the INI setting "fWireConnectEffectColorB:Workshop".  src: STRING "fWireConnectEffectColorB:Workshop" (the setting's key)
 void DestroyINISetting_fWireConnectEffectColorB_Workshop()
 {
-    fWireConnectEffectColorB_2.~SettingT();
+    fWireConnectEffectColorB.~SettingT();
 }
 }   // namespace ns_atexit_fWireConnectEffectColorB
 
@@ -5877,12 +4808,12 @@ public:
 };
 
 // The INI setting "fWireConnectEffectColorG:Workshop".
-extern SettingT<INISettingCollection> fWireConnectEffectColorG_2;
+extern SettingT<INISettingCollection> fWireConnectEffectColorG;
 
 // Exit-time destructor of the INI setting "fWireConnectEffectColorG:Workshop".  src: STRING "fWireConnectEffectColorG:Workshop" (the setting's key)
 void DestroyINISetting_fWireConnectEffectColorG_Workshop()
 {
-    fWireConnectEffectColorG_2.~SettingT();
+    fWireConnectEffectColorG.~SettingT();
 }
 }   // namespace ns_atexit_fWireConnectEffectColorG
 
@@ -5925,12 +4856,12 @@ public:
 };
 
 // The INI setting "fWireConnectEffectColorR:Workshop".
-extern SettingT<INISettingCollection> fWireConnectEffectColorR_2;
+extern SettingT<INISettingCollection> fWireConnectEffectColorR;
 
 // Exit-time destructor of the INI setting "fWireConnectEffectColorR:Workshop".  src: STRING "fWireConnectEffectColorR:Workshop" (the setting's key)
 void DestroyINISetting_fWireConnectEffectColorR_Workshop()
 {
-    fWireConnectEffectColorR_2.~SettingT();
+    fWireConnectEffectColorR.~SettingT();
 }
 }   // namespace ns_atexit_fWireConnectEffectColorR
 
@@ -6031,12 +4962,12 @@ public:
 };
 
 // The INI setting "fWorkshopDropProxyMaxZDelta:Workshop".
-extern SettingT<INISettingCollection> fWorkshopDropProxyMaxZDelta_2;
+extern SettingT<INISettingCollection> fWorkshopDropProxyMaxZDelta;
 
 // Exit-time destructor of the INI setting "fWorkshopDropProxyMaxZDelta:Workshop".  src: STRING "fWorkshopDropProxyMaxZDelta:Workshop" (the setting's key)
 void DestroyINISetting_fWorkshopDropProxyMaxZDelta_Workshop()
 {
-    fWorkshopDropProxyMaxZDelta_2.~SettingT();
+    fWorkshopDropProxyMaxZDelta.~SettingT();
 }
 }   // namespace ns_atexit_fWorkshopDropProxyMaxZDelta
 
@@ -6056,16 +4987,16 @@ extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
 
 // src: STRING "fWorkshopExperienceBase" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fWorkshopExperienceBase_2;
+extern "C" void *fWorkshopExperienceBase;
 
 void SettingDestructor_fWorkshopExperienceBase()
 {
-    fWorkshopExperienceBase_2 = &SettingT_GameSettingCollection_vftable;
+    fWorkshopExperienceBase = &SettingT_GameSettingCollection_vftable;
 
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&fWorkshopExperienceBase_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&fWorkshopExperienceBase);
 
-    Setting_dtor(&fWorkshopExperienceBase_2);
+    Setting_dtor(&fWorkshopExperienceBase);
 }
 }   // namespace ns_atexit_fWorkshopExperienceBase
 
@@ -6085,16 +5016,16 @@ extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
 
 // src: STRING "fWorkshopExperienceMax" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fWorkshopExperienceMax_2;
+extern "C" void *fWorkshopExperienceMax;
 
 void SettingDestructor_fWorkshopExperienceMax()
 {
-    fWorkshopExperienceMax_2 = &SettingT_GameSettingCollection_vftable;
+    fWorkshopExperienceMax = &SettingT_GameSettingCollection_vftable;
 
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&fWorkshopExperienceMax_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&fWorkshopExperienceMax);
 
-    Setting_dtor(&fWorkshopExperienceMax_2);
+    Setting_dtor(&fWorkshopExperienceMax);
 }
 }   // namespace ns_atexit_fWorkshopExperienceMax
 
@@ -6114,16 +5045,16 @@ extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
 
 // src: STRING "fWorkshopExperienceMult" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fWorkshopExperienceMult_2;
+extern "C" void *fWorkshopExperienceMult;
 
 void SettingDestructor_fWorkshopExperienceMult()
 {
-    fWorkshopExperienceMult_2 = &SettingT_GameSettingCollection_vftable;
+    fWorkshopExperienceMult = &SettingT_GameSettingCollection_vftable;
 
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&fWorkshopExperienceMult_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&fWorkshopExperienceMult);
 
-    Setting_dtor(&fWorkshopExperienceMult_2);
+    Setting_dtor(&fWorkshopExperienceMult);
 }
 }   // namespace ns_atexit_fWorkshopExperienceMult
 
@@ -6262,12 +5193,12 @@ public:
 };
 
 // The INI setting "fWorkshopItemWouldBeSnappedDistance:Workshop".
-extern SettingT<INISettingCollection> fWorkshopItemWouldBeSnappedDistance_2;
+extern SettingT<INISettingCollection> fWorkshopItemWouldBeSnappedDistance;
 
 // Exit-time destructor of the INI setting "fWorkshopItemWouldBeSnappedDistance:Workshop".  src: STRING "fWorkshopItemWouldBeSnappedDistance:Workshop" (the setting's key)
 void DestroyINISetting_fWorkshopItemWouldBeSnappedDistance_Workshop()
 {
-    fWorkshopItemWouldBeSnappedDistance_2.~SettingT();
+    fWorkshopItemWouldBeSnappedDistance.~SettingT();
 }
 }   // namespace ns_atexit_fWorkshopItemWouldBeSnappedDistance
 
@@ -6455,12 +5386,12 @@ public:
 };
 
 // The INI setting "fWorkshopShaderOutlineBurstAmount:Workshop".
-extern SettingT<INISettingCollection> fWorkshopShaderOutlineBurstAmount_2;
+extern SettingT<INISettingCollection> fWorkshopShaderOutlineBurstAmount;
 
 // Exit-time destructor of the INI setting "fWorkshopShaderOutlineBurstAmount:Workshop".  src: STRING "fWorkshopShaderOutlineBurstAmount:Workshop" (the setting's key)
 void DestroyINISetting_fWorkshopShaderOutlineBurstAmount_Workshop()
 {
-    fWorkshopShaderOutlineBurstAmount_2.~SettingT();
+    fWorkshopShaderOutlineBurstAmount.~SettingT();
 }
 }   // namespace ns_atexit_fWorkshopShaderOutlineBurstAmount
 
@@ -6503,12 +5434,12 @@ public:
 };
 
 // The INI setting "fWorkshopShaderSolidBurstAmount:Workshop".
-extern SettingT<INISettingCollection> fWorkshopShaderSolidBurstAmount_2;
+extern SettingT<INISettingCollection> fWorkshopShaderSolidBurstAmount;
 
 // Exit-time destructor of the INI setting "fWorkshopShaderSolidBurstAmount:Workshop".  src: STRING "fWorkshopShaderSolidBurstAmount:Workshop" (the setting's key)
 void DestroyINISetting_fWorkshopShaderSolidBurstAmount_Workshop()
 {
-    fWorkshopShaderSolidBurstAmount_2.~SettingT();
+    fWorkshopShaderSolidBurstAmount.~SettingT();
 }
 }   // namespace ns_atexit_fWorkshopShaderSolidBurstAmount
 
@@ -7010,91 +5941,91 @@ void atexit_PowerUtils_PowerGrid_GatherPowered_outputIsUndetermined() { BSFixedS
 namespace ns_atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char parentNameStr_Workshop;
+extern char parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr() { BSFixedString_dtor(&parentNameStr_Workshop); }
+void atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr() { BSFixedString_dtor(&parentNameStr); }
 }   // namespace ns_atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr
 
 // @f4 0x142b60280
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_09033b36_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_09033b36
 
 // @f4 0x142b60290
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_2 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_4b299c8a {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_2() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_2
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_4b299c8a() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_4b299c8a_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_4b299c8a
 
 // @f4 0x142b602a0
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_3 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace970 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_3() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_3
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace970() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_9dace970_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_9dace970
 
 // @f4 0x142b602b0
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_4 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_711f7a2c {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_711f7a2c_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_4() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_711f7a2c_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_4
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_711f7a2c() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_711f7a2c_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_711f7a2c
 
 // @f4 0x142b602c0
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_5 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_7cb17451 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_5() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_5
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_7cb17451() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_7cb17451_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_7cb17451
 
 // @f4 0x142b602d0
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_6 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_251b328c {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_6() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_6
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_251b328c() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_251b328c
 
 // @f4 0x142b602e0
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_7 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_5a6045c1 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_7() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_7
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_5a6045c1() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_5a6045c1_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_5a6045c1
 
 // @f4 0x142b602f0
-namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_8 {
+namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_e75324c6 {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr;
 void BSFixedString_dtor(void *object);
 
-void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_8() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr); }
-}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_Workshop_8
+void atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_e75324c6() { BSFixedString_dtor(&anonymous_namespace_ForEachConnectPoint_lambda_e75324c6_parentNameStr); }
+}   // namespace ns_atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_e75324c6
 
 // @f4 0x142b60400
 namespace ns_atexit_Workshop_sWorkshopCannotRepairItemPrompt {
@@ -7228,16 +6159,16 @@ extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
 
 // src: STRING "sWorkshopMenuScrapText" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *sWorkshopMenuScrapText_2;
+extern "C" void *sWorkshopMenuScrapText;
 
 void SettingDestructor_sWorkshopMenuScrapText()
 {
-    sWorkshopMenuScrapText_2 = &SettingT_GameSettingCollection_vftable;
+    sWorkshopMenuScrapText = &SettingT_GameSettingCollection_vftable;
 
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&sWorkshopMenuScrapText_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&sWorkshopMenuScrapText);
 
-    Setting_dtor(&sWorkshopMenuScrapText_2);
+    Setting_dtor(&sWorkshopMenuScrapText);
 }
 }   // namespace ns_atexit_sWorkshopMenuScrapText
 

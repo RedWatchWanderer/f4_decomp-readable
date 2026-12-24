@@ -1,8 +1,47 @@
 // Functions of Havok/cloth/cloth/classes/reflections/hclLocalRangeConstraintSetReflection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <limits.h>
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
 #include <new>
+#include <limits.h>
 #include <stdint.h>
+
+// @f4 0x141dfbfd0
+namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint {
+// Does nothing (an empty override or callback).
+void cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint()
+{
+}
+}   // namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSetLocalConstraint
+
+// @f4 0x141dfbfe0
+namespace ns_finishLoadedObjecthclLocalRangeConstraintSet {
+struct Sub10 { int unk00; int unk04; }; // +0x10 subobject
+extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(Sub10* p);
+
+// hclConstraintSet: Havok constraint container base (// src: RTTI ??_R0?AVhclConstraintSet@@@8)
+struct hclConstraintSet
+{
+    virtual void vf();
+    int unk08;
+    int unk0c;
+    Sub10 sub10; // +0x10
+    hclConstraintSet() { hkStringPtr_ctor_hkFinishLoadedObjectFlag(&sub10); }
+};
+
+// hclLocalRangeConstraintSet: local-range constraint set (// src: RTTI ??_R0?AVhclLocalRangeConstraintSet@@@8)
+struct hclLocalRangeConstraintSet : hclConstraintSet
+{
+    int field18; // +0x18
+    hclLocalRangeConstraintSet() : field18(5) {}
+};
+
+void finishLoadedObjecthclLocalRangeConstraintSet(hclLocalRangeConstraintSet* p)
+{
+    if (p)
+        new (p) hclLocalRangeConstraintSet();
+}
+}   // namespace ns_finishLoadedObjecthclLocalRangeConstraintSet
 
 // @f4 0x141dfc020
 namespace ns_cleanupLoadedObjecthclLocalRangeConstraintSet {
@@ -87,7 +126,7 @@ hclLocalRangeConstraintSet::hclLocalRangeConstraintSet()
 }   // namespace ns_hclLocalRangeConstraintSet_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141dfc0e0
-namespace ns_hkArray_dtor_hclLocalRangeConstraintSetReflection {
+namespace ns_hkArray_dtor_hclLocalRangeConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct HeapAllocator {
     virtual void Slot0();
@@ -100,31 +139,31 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct Item141dfc0e0 {
+struct LocalItem {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    Item141dfc0e0* data;  // 00
+    LocalItem* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
-    void hkArray_dtor_hclLocalRangeConstraintSetReflection();
+    void hkArray_dtor_hclLocalRangeConstraintSet();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_dtor_hclLocalRangeConstraintSetReflection()
+void HavokArray::hkArray_dtor_hclLocalRangeConstraintSet()
 {
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Item141dfc0e0)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
 }
-}   // namespace ns_hkArray_dtor_hclLocalRangeConstraintSetReflection
+}   // namespace ns_hkArray_dtor_hclLocalRangeConstraintSet
 
 // @f4 0x141dfc160
 namespace ns_hclLocalRangeConstraintSet_operator_delete {
@@ -235,7 +274,7 @@ void* DeletehclLocalRangeConstraintSet(void* object, uint32_t flags) {
 }   // namespace ns_hclLocalRangeConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141dfc210
-namespace ns_hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSetReflection {
+namespace ns_hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet {
 struct Element { void* agent; void* collidable; };
 
 struct Allocator
@@ -251,10 +290,10 @@ struct Array
     Element* data;
     int count;
     int capacity;
-    void hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSetReflection(Allocator& allocator);
+    void hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSetReflection(Allocator& allocator)
+void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet(Allocator& allocator)
 {
     count = 0;
     if ((capacity & 0x80000000) == 0)
@@ -262,10 +301,10 @@ void Array::hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSetReflection(
     data = 0;
     capacity = 0x80000000;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSetReflection
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclLocalRangeConstraintSet
 
 // @f4 0x141dfc280
-namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSetReflection {
+namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet {
 // The Havok container heap allocator; slot 4 frees a buffer.
 struct HeapAllocator {
     virtual void Slot0();
@@ -278,31 +317,31 @@ struct HeapAllocator {
 extern char hkContainerHeapAllocator_s_alloc[];
 
 // A 16-byte element.
-struct Item141dfc280 {
+struct LocalItem {
     float v[4];
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    Item141dfc280* data;  // 00
+    LocalItem* data;  // 00
     int32_t size;         // 08
     int32_t capacity;     // 0C
 
-    void hkArray_clearAndDeallocate_hclLocalRangeConstraintSetReflection();
+    void hkArray_clearAndDeallocate_hclLocalRangeConstraintSet();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSetReflection()
+void HavokArray::hkArray_clearAndDeallocate_hclLocalRangeConstraintSet()
 {
     size = 0;
     if (capacity >= 0)
     {
-        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Item141dfc280)));
+        reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc)->BufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(LocalItem)));
     }
     data = NULL;
     capacity = static_cast<int32_t>(0x80000000);
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclLocalRangeConstraintSet
 
 // @f4 0x142b0c900
 namespace ns_init_hclLocalRangeConstraintSetClass {

@@ -33,7 +33,7 @@ void bnet_EmptyTerminationCB_Call(EmptyTerminationCB*)
 
 // @f4 0x1425afff0
 namespace ns_bnet_EmptyTerminationCB_Clone {
-class EmptyTerminationCB_1425afff0;
+class LocalEmptyTerminationCB;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor
@@ -55,30 +55,30 @@ public:
             m_deleter(m_ptr);
     }
 
-    EmptyTerminationCB_1425afff0* m_ptr;
-    void (*m_deleter)(EmptyTerminationCB_1425afff0*);
+    LocalEmptyTerminationCB* m_ptr;
+    void (*m_deleter)(LocalEmptyTerminationCB*);
 };
 
-EmptyTerminationCB_Ptr bnet_CallbackFactory_Create(const EmptyTerminationCB_1425afff0& source);
-bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_EmptyTerminationCB(EmptyTerminationCB_Ptr&& source);
+EmptyTerminationCB_Ptr bnet_CallbackFactory_Create_EmptyTerminationCB(const LocalEmptyTerminationCB& source);
+bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB(EmptyTerminationCB_Ptr&& source);
 
 // bnet::EmptyTerminationCB, the instance whose Clone is at 0x1425afff0.
-class EmptyTerminationCB_1425afff0
+class LocalEmptyTerminationCB
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor Clone() const;
 };
 
 // src: PDB 1.10.155 0x1425afff0
-bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor EmptyTerminationCB_1425afff0::Clone() const
+bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor LocalEmptyTerminationCB::Clone() const
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_EmptyTerminationCB(bnet_CallbackFactory_Create(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB(bnet_CallbackFactory_Create_EmptyTerminationCB(*this));
 }
 }   // namespace ns_bnet_EmptyTerminationCB_Clone
 
 // @f4 0x1425b07d0
 namespace ns_bnet_EmptyTerminationCB_MakePtr {
-class EmptyTerminationCB_1425b07d0;
+class LocalEmptyTerminationCB;
 
 // bnet::UniquePtr of the callback interface, named after its destructor.
 class bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor
@@ -100,23 +100,23 @@ public:
             m_deleter(m_ptr);
     }
 
-    EmptyTerminationCB_1425b07d0* m_ptr;
-    void (*m_deleter)(EmptyTerminationCB_1425b07d0*);
+    LocalEmptyTerminationCB* m_ptr;
+    void (*m_deleter)(LocalEmptyTerminationCB*);
 };
 
-EmptyTerminationCB_Ptr bnet_CallbackFactory_Create_2(EmptyTerminationCB_1425b07d0& source);
-bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_EmptyTerminationCB(EmptyTerminationCB_Ptr&& source);
+EmptyTerminationCB_Ptr bnet_CallbackFactory_Create_EmptyTerminationCB_2(LocalEmptyTerminationCB& source);
+bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB(EmptyTerminationCB_Ptr&& source);
 
 // bnet::EmptyTerminationCB, the instance whose MakePtr is at 0x1425b07d0.
-class EmptyTerminationCB_1425b07d0
+class LocalEmptyTerminationCB
 {
 public:
     virtual bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor MakePtr();
 };
 
 // src: PDB 1.10.155 0x1425b07d0
-bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor EmptyTerminationCB_1425b07d0::MakePtr()
+bnet_UniquePtr_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_dtor LocalEmptyTerminationCB::MakePtr()
 {
-    return bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_EmptyTerminationCB(bnet_CallbackFactory_Create_2(*this));
+    return bnet_impl_UniquePtrFactory_StaticCast_EmptyTerminationCB(bnet_CallbackFactory_Create_EmptyTerminationCB_2(*this));
 }
 }   // namespace ns_bnet_EmptyTerminationCB_MakePtr

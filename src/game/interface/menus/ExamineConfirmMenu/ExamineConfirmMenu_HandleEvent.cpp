@@ -46,11 +46,11 @@ extern "C" {
     int atexit(void (*aFn)());
     extern unsigned int UserEvents_QAccept_local_static_guard;
     extern BSFixedString UserEvents_QAccept_AcceptStr;
-    extern char string_429[];
+    extern char str_Accept[];
     void atexit_UserEvents_QAccept_AcceptStr();
     extern char nsExamineConfirmMenu_LastResult;
-    extern void* BSTSingletonSDMBase_pinstanceS_35;
-    extern char string_588[];
+    extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    extern char str_UIMenuCancel[];
 }
 
 inline void* operator new(size_t, void* aWhere) throw() { return aWhere; }
@@ -71,7 +71,7 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
     if (!(flags & 1)) {
         flags |= 1;
         UserEvents_QAccept_local_static_guard = flags;
-        new (&UserEvents_QAccept_AcceptStr) BSFixedString(string_429);
+        new (&UserEvents_QAccept_AcceptStr) BSFixedString(str_Accept);
         atexit(&atexit_UserEvents_QAccept_AcceptStr);
     }
 
@@ -86,7 +86,7 @@ void ExamineConfirmMenu::HandleEvent(const ButtonEvent* apEvent)
     if (menu->getText()->text != cancel.text)
         return;
 
-    UIUtils::PlayMenuSound(string_588);
+    UIUtils::PlayMenuSound(str_UIMenuCancel);
     nsExamineConfirmMenu_LastResult = 0;
     goto done;
 
@@ -94,7 +94,7 @@ accepted:
     nsExamineConfirmMenu_LastResult = 1;
 
 done:
-    void* queue = BSTSingletonSDMBase_pinstanceS_35;
+    void* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const BSFixedString& name = InterfaceStrings::QExamineConfirmMenu();
     ((UIMessageQueue*)queue)->AddMessage(name, (UI_MESSAGE_TYPE)3);
 }

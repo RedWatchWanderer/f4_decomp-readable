@@ -1,8 +1,342 @@
 // Functions of bnet/WinHttpTransport in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <windows.h>
+#include <winhttp.h>
 #include <intrin.h>
+#include <Windows.h>
+#include <type_traits>
 #include <new>
 #include <stdexcept>
+
+// @f4 0x1426b6fa0
+namespace ns_bnet_WinHttpTransport_AddHeader {
+namespace bnet {
+enum LoggerSeverity {};    // enumerator names unknown
+class BdkMemoryLogT;
+class Logger {
+public:
+    template <class T> static void Log(LoggerSeverity eSeverity, const char* pFormat, ...);
+};
+}
+
+extern void* bnet_Logger_s_logFct;
+extern int32_t bnet_Logger_s_minSeverity;
+extern int32_t bnet_Logger_s_maxDetail;
+extern const char str_FixedString_Warning_s_Add_BNET_FIXED_STR[];
+extern const wchar_t* bnet_WinHttpTransport_AddHeader_data;
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* pMemory);
+
+uint64_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t* pText);
+
+// Wide bnet FixedString with N characters of inline storage; the heap vector is used once it has content.
+struct VectorW {
+    wchar_t* pFirst;
+    wchar_t* pLast;
+    wchar_t* pEnd;
+
+    VectorW() : pFirst(0), pLast(0), pEnd(0) {}
+    ~VectorW() { if (pFirst) bnet_impl_detail_ToValue_ctor_helper(pFirst); }
+    uint64_t capacity() const { return pEnd - pFirst; }
+};
+
+template <uint32_t N>
+struct FixedStringW {
+    VectorW kVector;
+    uint64_t uiSize;
+    wchar_t aStorage[N];        // real inline buffer (Append caps at N - 1)
+
+    FixedStringW() : uiSize(0) { aStorage[0] = 0; kVector.pLast = kVector.pFirst; }
+    const wchar_t* c_str() const { return kVector.capacity() > 0 ? kVector.pFirst : aStorage; }
+    uint64_t size() const { return uiSize; }
+};
+
+void bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(FixedStringW<2000>* pString, const wchar_t* pText, uint64_t uiLength);
+
+// Byte buffer: inline storage while the vector is empty (same shape as the FixedString above).
+template <uint32_t N>
+struct ByteBuffer {
+    uint8_t* pFirst;
+    uint8_t* pLast;
+    uint8_t* pEnd;
+    uint64_t uiSize;
+    uint8_t aStorage[N];        // real inline buffer
+};
+
+// Fields of bnet::WinHttpTransport (layout from its constructor 0x1426b69f0); only what this function needs is named.
+struct LocalWinHttpTransport {
+    uint64_t uiUnknown00;       // Job vtable
+    uint64_t uiUnknown08;       // meaning unknown
+    uint64_t uiUnknown10;       // meaning unknown
+    uint64_t uiUnknown18;       // Observable vtable
+    uint64_t uiUnknown20;       // meaning unknown
+    uint64_t uiUnknown28;       // meaning unknown
+    uint64_t uiUnknown30;       // meaning unknown
+    uint64_t uiUnknown38;       // meaning unknown
+    uint64_t uiUnknown40;       // meaning unknown
+    uint64_t uiUnknown48;       // meaning unknown
+    uint64_t uiUnknown50;       // meaning unknown
+    uint64_t uiUnknown58;       // meaning unknown
+    uint64_t uiUnknown60;       // meaning unknown
+    uint64_t uiUnknown68;       // meaning unknown
+    uint64_t uiUnknown70;       // meaning unknown
+    HINTERNET hRequest;                     // +0x78
+    uint64_t uiUnknown80;                   // meaning unknown
+    uint64_t uiUnknown88;                   // meaning unknown
+    uint32_t uiError;                       // +0x90
+    uint32_t uiUnknown94;                   // meaning unknown
+    ByteBuffer<0xFA0> kHeaders;   // +0x98
+    ByteBuffer<0x1FA0> kBody;     // +0x1058 (guessed name)
+    uint64_t uiUnknown3018;                 // meaning unknown
+    int64_t iHeaderBytes;                   // +0x3020, starts at 0xa2 (guessed name)
+    int32_t iUnknown3028;                   // meaning unknown
+};
+
+// A request header as name and value text (guessed; the inline sizes are guesses too).
+struct HttpHeader {
+    FixedStringW<48> kName;
+    FixedStringW<48> kValue;
+};
+
+// src: reasoned: builds "name<separator>value" and hands it to WinHttpAddRequestHeaders
+bool WinHttpTransport_AddHeader(LocalWinHttpTransport* pTransport, const HttpHeader* pHeader)
+{
+    FixedStringW<2000> kLine;
+    bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(&kLine, pHeader->kName.c_str(), pHeader->kName.size());
+    const wchar_t* pSeparator = bnet_WinHttpTransport_AddHeader_data;
+    if (!pSeparator) {
+        if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
+            bnet::Logger::Log<bnet::BdkMemoryLogT>((bnet::LoggerSeverity)4, str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+    } else {
+        bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(&kLine, pSeparator, bnet_impl_StringUtil_CodePointLength_wchar_t(pSeparator));
+    }
+    bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(&kLine, pHeader->kValue.c_str(), pHeader->kValue.size());
+    int iLength = (int)kLine.size();
+    pTransport->iHeaderBytes += iLength + 2;
+    return WinHttpAddRequestHeaders(pTransport->hRequest, kLine.c_str(), iLength, WINHTTP_ADDREQ_FLAG_ADD_IF_NEW) != 0;
+}
+}   // namespace ns_bnet_WinHttpTransport_AddHeader
+
+// @f4 0x1426b7590
+namespace ns_bnet_WinHttpTransport_DoPump {
+// src: reasoned from deallocation of the string's heap storage
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+
+namespace bnet {
+
+// src: reasoned from the begin and end pointers and the inline storage
+template <class T, size_t InlineCapacity>
+struct FixedBuffer {
+    T* begin;
+    T* end;
+    size_t heapCapacity;
+    size_t count;
+    T inlineBuffer[InlineCapacity];
+
+    T* data()
+    {
+        return begin != end ? begin : inlineBuffer;
+    }
+};
+
+// src: reasoned from the converted response headers
+struct ResponseHeaders : FixedBuffer<char, 4000> {
+    ResponseHeaders()
+    {
+        begin = 0;
+        end = 0;
+        heapCapacity = 0;
+        inlineBuffer[0] = '\0';
+        count = 1;
+    }
+
+    ~ResponseHeaders()
+    {
+        // Q14: preserve the logical end selection during cleanup.
+        end = begin != end ? begin : end;
+        count = 0;
+        if (begin)
+            bnet_impl_detail_ToValue_ctor_helper(begin);
+    }
+};
+
+// src: reasoned from the lock and the captured allocator state
+struct TransportContext {
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    void* allocatorState;
+    unsigned __int64 : 64;
+    void* activeAllocatorState;
+    long allocatorInUse;
+};
+
+struct ElementNode;
+
+// src: constructor symbol and allocator context argument
+template <class T>
+class CustomArrayAllocator {
+public:
+    explicit CustomArrayAllocator(TransportContext* context) : context(context) {}
+
+private:
+    TransportContext* context;
+};
+
+class HttpResponse;
+extern void bnet_HttpResponse_dtor(HttpResponse* response);
+
+// src: constructor symbol and response object lifetime
+class HttpResponse {
+public:
+    HttpResponse(char* headers, unsigned char* body, size_t bodySize,
+                 CustomArrayAllocator<ElementNode>& allocator);
+    ~HttpResponse() { bnet_HttpResponse_dtor(this); }
+
+private:
+    // The constructor and destructor own the response representation.
+    std::aligned_storage<7744, 8>::type responseStorage;
+};
+
+// src: reasoned from a response body pointer and length passed together
+struct ResponseBodyView {
+    ResponseBodyView(size_t size, unsigned char* data) : data(data), size(size) {}
+
+    unsigned char* data;
+    size_t size;
+};
+
+// src: reasoned from the returned object and its matching cleanup callback
+struct RequestContinuation {
+    void* request;
+    void (*destroy)(void*);
+
+    ~RequestContinuation()
+    {
+        if (destroy)
+            destroy(request);
+    }
+};
+
+// src: reasoned from the virtual response and failure dispatch
+class RequestHandler {
+public:
+    virtual void Destroy();
+    virtual void Start();
+    virtual void Cancel();
+    virtual RequestContinuation OnResponse(HttpResponse& response);
+    virtual RequestContinuation OnFailure(__int64 error);
+};
+
+// src: RTTI
+class WinHttpTransport {
+public:
+    virtual void Destroy();
+    virtual void StartRequest();
+    virtual void FinishRequest();
+    virtual void Cancel();
+    virtual void OnError(const char* message);
+
+private:
+    __int64 requestError;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    RequestHandler* handler;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    bool ownsAllocator;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned int : 32;
+    bool completed;
+    long inProgress;
+    long cancelled;
+    unsigned long transportError;
+    FixedBuffer<wchar_t, 2000> wideHeaders;
+    FixedBuffer<unsigned char, 4096> body;
+};
+
+extern const char* bnet_WindowsToSDKError_GetError(unsigned long error);
+extern TransportContext* bnet_HttpTransport_GetDataMapHeap();
+extern bool bnet_HttpTransport_IsReady(WinHttpTransport* transport);
+extern void bnet_impl_FixedVector_char_4000_1_bnet_impl_StdAllocator_char_resize(ResponseHeaders* headers, size_t size);
+extern void bnet_WinHttpTransport_AbortRequest(WinHttpTransport* transport);
+extern void bnet_HttpTransport_LogResponse(WinHttpTransport* transport, HttpResponse& response, char* headers,
+                          ResponseBodyView body);
+extern void bnet_HttpTransport_OnCompleted(WinHttpTransport* transport, const RequestContinuation& continuation);
+
+// src: reasoned from response dispatch and request completion
+void WinHttpTransport::FinishRequest()
+{
+    if (_InterlockedOr(&cancelled, 0) != 0 || !bnet_HttpTransport_IsReady(this))
+        return;
+
+    if (!ownsAllocator) {
+        ownsAllocator = _InterlockedExchange(&bnet_HttpTransport_GetDataMapHeap()->allocatorInUse, 1) == 0;
+        if (ownsAllocator) {
+            TransportContext* context = bnet_HttpTransport_GetDataMapHeap();
+            context->activeAllocatorState = context->allocatorState;
+        }
+        if (!ownsAllocator)
+            return;
+    }
+
+    if (transportError) {
+        const char* message = bnet_WindowsToSDKError_GetError(transportError);
+        OnError(message);
+    }
+
+    ResponseHeaders headers;
+    if (wideHeaders.count) {
+        const wchar_t* source = wideHeaders.data();
+        if (source && *source) {
+            int size = WideCharToMultiByte(CP_UTF8, 0, source, -1, 0, 0, 0, 0);
+            if (size > 0) {
+                bnet_impl_FixedVector_char_4000_1_bnet_impl_StdAllocator_char_resize(&headers, static_cast<size_t>(size));
+                char* destination = headers.data();
+                if (destination && !WideCharToMultiByte(CP_UTF8, 0, source, -1, destination, size, 0, 0)) {
+                    unsigned long error = GetLastError();
+                    if (!transportError && error) {
+                        transportError = error;
+                        bnet_WinHttpTransport_AbortRequest(this);
+                    }
+                }
+            }
+        }
+    }
+
+    CustomArrayAllocator<ElementNode> allocator(bnet_HttpTransport_GetDataMapHeap());
+    HttpResponse response(headers.data(), body.data(), body.count, allocator);
+    // Q14: Capture the headers and body length before forming the body view.
+    char* utf8Headers = headers.data();
+    const size_t bodySize = body.count;
+    bnet_HttpTransport_LogResponse(this, response, utf8Headers, ResponseBodyView(bodySize, body.data()));
+
+    __int64 errorState = _InterlockedOr64(&requestError, 0);
+    if (errorState == 0) {
+        RequestHandler& requestHandler = *handler;
+        bnet_HttpTransport_OnCompleted(this, requestHandler.OnResponse(response));
+    } else {
+        RequestHandler& requestHandler = *handler;
+        const __int64 error = _InterlockedOr64(&requestError, 0);
+        bnet_HttpTransport_OnCompleted(this, requestHandler.OnFailure(error));
+    }
+
+    if (ownsAllocator) {
+        _InterlockedExchange(&bnet_HttpTransport_GetDataMapHeap()->allocatorInUse, 0);
+        ownsAllocator = false;
+    }
+
+    completed = true;
+    _InterlockedExchange(&inProgress, 0);
+}
+
+}
+}   // namespace ns_bnet_WinHttpTransport_DoPump
 
 // @f4 0x1426b8120
 namespace ns_bnet_WinHttpTransport_OnRequestError {
@@ -62,13 +396,13 @@ extern void bnet_WinHttpTransport_AbortRequest(RequestState *);
 extern void *bnet_BaseHttpRequest_OnConnectionFailure(RequestService *, unsigned);
 extern void *bnet_Logger_s_logFct;
 extern int bnet_Logger_s_minSeverity, bnet_Logger_s_maxDetail;
-extern void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int, const char *);
+extern void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int, const char *);
 extern void bnet_WinHttpTransport_StartRequest(RequestState *);
 extern size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const wchar_t *);
-extern void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(ConvertedUrl *, const wchar_t *, size_t);
-extern void bnet_impl_detail_FixedString_format_12(ErrorMessage *, const char *, ...);
+extern void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(ConvertedUrl *, const wchar_t *, size_t);
+extern void bnet_impl_detail_FixedString_format_160_1(ErrorMessage *, const char *, ...);
 inline ConvertedUrl::ConvertedUrl(const wchar_t *text) {
-    bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text) + 1);
+    bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_uint64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text) + 1);
 }
 static inline bool retryable(unsigned code) {
     switch (code) {
@@ -85,14 +419,14 @@ void bnet_WinHttpTransport_OnRequestError(RequestState *request, const ResponseE
         bnet_WinHttpTransport_AbortRequest(request);
         if (!bnet_BaseHttpRequest_OnConnectionFailure(request->service, request->requestId)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 1 && bnet_Logger_s_maxDetail >= 1)
-                bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(1, "Failure in request, attempting retry");
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "Failure in request, attempting retry");
             _InterlockedExchange(&request->retrying, 1);
             bnet_WinHttpTransport_StartRequest(request);
         }
         return;
     }
     ErrorMessage message;
-    bnet_impl_detail_FixedString_format_12(&message, "Request failure to %s",
+    bnet_impl_detail_FixedString_format_160_1(&message, "Request failure to %s",
                   ConvertedUrl(request->service->bnet_BaseHttpRequest_GetServerUrl()).data());
     RequestService *service = request->service;
     service->methods->report(service, message.data());
@@ -103,265 +437,3 @@ void bnet_WinHttpTransport_OnRequestError(RequestState *request, const ResponseE
     }
 }
 }   // namespace ns_bnet_WinHttpTransport_OnRequestError
-
-// @f4 0x1426b8630
-namespace ns_bnet_WinHttpTransport_StartRequest {
-typedef void *HINTERNET;
-typedef unsigned long DWORD;
-typedef size_t DWORD_PTR;
-typedef void (*WINHTTP_STATUS_CALLBACK)(HINTERNET, DWORD_PTR, DWORD, void *,
-                                        DWORD);
-extern "C" {
-__declspec(dllimport) DWORD GetCurrentThreadId();
-__declspec(dllimport) HINTERNET WinHttpOpenRequest(HINTERNET, const wchar_t *,
-                                                   const wchar_t *,
-                                                   const wchar_t *,
-                                                   const wchar_t *,
-                                                   const wchar_t **, DWORD);
-__declspec(dllimport) WINHTTP_STATUS_CALLBACK WinHttpSetStatusCallback(
-    HINTERNET, WINHTTP_STATUS_CALLBACK, DWORD, DWORD_PTR);
-__declspec(dllimport) int WinHttpSetTimeouts(HINTERNET, int, int, int, int);
-__declspec(dllimport) int WinHttpSetOption(HINTERNET, DWORD, void *, DWORD);
-__declspec(dllimport) int WinHttpSendRequest(HINTERNET, const wchar_t *, DWORD,
-                                             void *, DWORD, DWORD, DWORD_PTR);
-}
-enum {
-  WINHTTP_FLAG_SECURE = 0x800000,
-  WINHTTP_OPTION_SECURITY_FLAGS = 31,
-  WINHTTP_OPTION_SECURE_PROTOCOLS = 84
-};
-const DWORD WINHTTP_CALLBACK_FLAG_ALL_NOTIFICATIONS = 0xffffffff;
-
-typedef const wchar_t *MediaType;
-extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
-struct BnetPtrVector {
-  MediaType *first;
-  MediaType *last;
-  MediaType *limit;
-  BnetPtrVector() : first(0), last(0), limit(0) {}
-  ~BnetPtrVector() {
-    if (first)
-      bnet_impl_detail_ToValue_ctor_helper(first);
-  }
-};
-extern BnetPtrVector &BnetPtrVector_Assign(BnetPtrVector *,
-                                           const BnetPtrVector &);
-extern void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Reallocate(BnetPtrVector *, size_t);
-struct AcceptTypes : BnetPtrVector {
-  size_t count;
-  unsigned char storage[sizeof(MediaType) * 3];
-  MediaType *fixed() { return reinterpret_cast<MediaType *>(storage); }
-  const MediaType *fixed() const {
-    return reinterpret_cast<const MediaType *>(storage);
-  }
-  void bnet_impl_FixedVector_CopyStaticToDynamic_8(size_t);
-
-  AcceptTypes(const AcceptTypes &other) : count(0) {
-    BnetPtrVector_Assign(this, other);
-    if (other.first == other.last) {
-      for (size_t i = 0; i < other.count; ++i)
-        new (fixed() + i) MediaType(other.fixed()[i]);
-    }
-    count = other.count;
-  }
-  ~AcceptTypes() {
-    if (first != last)
-      last = first;
-    count = 0;
-  }
-  size_t size() const { return last - first; }
-  size_t capacity() const { return limit - first; }
-  size_t grownCapacity(size_t needed) const {
-    size_t next = capacity();
-    next =
-        size_t(-1) / sizeof(MediaType) - next / 2 < next ? 0 : next + next / 2;
-    if (next < needed)
-      next = needed;
-    return next;
-  }
-  void grow(size_t addition) {
-    if (size_t(limit - last) < addition) {
-      if (size_t(-1) / sizeof(MediaType) - size() < addition)
-        std::_Xlength_error("vector<T> too long");
-      std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_Reallocate(this, grownCapacity(size() + addition));
-    }
-  }
-  void appendDynamic(const MediaType &value) {
-    if (&value < last && first <= &value) {
-      size_t index = &value - first;
-      if (last == limit)
-        grow(1);
-      const MediaType &existing = first[index];
-      new (last) MediaType(existing);
-      ++last;
-    } else {
-      if (last == limit)
-        grow(1);
-      new (last) MediaType(value);
-      ++last;
-    }
-    count = size();
-  }
-  void push(const MediaType &value) {
-    if (first != last) {
-      appendDynamic(value);
-    } else {
-      size_t next = count + 1;
-      if (next > 3) {
-        bnet_impl_FixedVector_CopyStaticToDynamic_8(next);
-        appendDynamic(value);
-      } else {
-        new (fixed() + (next - 1)) MediaType(value);
-        ++count;
-      }
-    }
-  }
-};
-struct HttpConnection {
-  void *session;
-  HINTERNET handle;
-  bool secure;
-};
-struct RequestService {
-  virtual void operation0() = 0;
-  virtual void operation1() = 0;
-  virtual void operation2() = 0;
-  virtual void operation3() = 0;
-  virtual void operation4() = 0;
-  virtual void operation5() = 0;
-  virtual void operation6() = 0;
-  virtual void operation7() = 0;
-  virtual void operation8() = 0;
-  virtual void operation9() = 0;
-  virtual size_t bodyLength() = 0;
-  virtual const wchar_t *path() = 0;
-  virtual bool useSecurityFlags() = 0;
-  char serviceData[0x190 - 8];
-  void *error;
-  int methodIndex;
-  char responseData[0x1160 - 0x19c];
-  AcceptTypes accept;
-  char options[0x215b8 - 0x1198];
-  bool infiniteTimeout;
-};
-namespace bnet {
-class WinHttpTransport;
-}
-typedef bnet::WinHttpTransport RequestState;
-class bnet::WinHttpTransport {
-  void StartRequest();
-
-public:
-  virtual void operation0() = 0;
-  virtual void operation1() = 0;
-  virtual void operation2() = 0;
-  virtual void operation3() = 0;
-  virtual void report(void *) = 0;
-  char requestData[0x40 - 8];
-  volatile unsigned threadId;
-  bool started;
-  RequestService *service;
-  char connectionData[0x78 - 0x50];
-  HINTERNET handle;
-  volatile long completed;
-  long transferState;
-  volatile long retrying, sending;
-};
-struct Timeout {
-  size_t duration;
-  bool enabled;
-};
-extern HttpConnection *bnet_BaseHttpRequest_GetOrCreateConnection(RequestService *, unsigned);
-extern void *bnet_WindowsToSDKError_GetLastError();
-extern Timeout *bnet_HttpTransport_GetTimeout(RequestState *, Timeout *);
-extern bool bnet_WinHttpTransport_AddHeaders(RequestState *);
-extern void bnet_WinHttpTransport_AbortRequest(RequestState *);
-extern void bnet_HttpTransport_LogRequest(RequestState *, RequestService *);
-extern const wchar_t *bnet_BaseHttpRequest_METHOD_STR[];
-extern void bnet_WinHttpTransport_StatusCallback(HINTERNET, DWORD_PTR, DWORD, void *, DWORD);
-
-// src: PC_PDB_2019 0x1426b8630
-void bnet::WinHttpTransport::StartRequest() {
-  RequestState *request = this;
-  _InterlockedExchange(&request->completed, 0);
-  RequestService *service = request->service;
-  unsigned id = GetCurrentThreadId();
-  if (request->started)
-    request->threadId = id;
-  else {
-    request->threadId = id;
-    request->started = true;
-  }
-  HttpConnection *connection = bnet_BaseHttpRequest_GetOrCreateConnection(service, request->threadId);
-  if (!connection) {
-    request->report(service->error);
-    return;
-  }
-  AcceptTypes accept(service->accept);
-  accept.push(0);
-  DWORD flags = 0;
-  if (connection->secure)
-    flags |= WINHTTP_FLAG_SECURE;
-  const wchar_t **types =
-      accept.first != accept.last ? accept.first : accept.fixed();
-  const wchar_t *verb = bnet_BaseHttpRequest_METHOD_STR[service->methodIndex];
-  HINTERNET handle = connection->handle;
-  request->handle =
-      WinHttpOpenRequest(handle, verb, service->path(), 0, 0, types, flags);
-  if (!request->handle) {
-    void *error = bnet_WindowsToSDKError_GetLastError();
-    request->report(error);
-    return;
-  }
-  if (WinHttpSetStatusCallback(request->handle, bnet_WinHttpTransport_StatusCallback,
-                               WINHTTP_CALLBACK_FLAG_ALL_NOTIFICATIONS, 0) ==
-      reinterpret_cast<WINHTTP_STATUS_CALLBACK>(-1)) {
-    void *error = bnet_WindowsToSDKError_GetLastError();
-    request->report(error);
-    bnet_WinHttpTransport_AbortRequest(request);
-    return;
-  }
-  Timeout selected, value;
-  if (service->infiniteTimeout) {
-    if (!WinHttpSetTimeouts(request->handle, -1, -1, -1, -1)) {
-      void *error = bnet_WindowsToSDKError_GetLastError();
-      request->report(error);
-      return;
-    }
-  } else if (bnet_HttpTransport_GetTimeout(request, &selected)->enabled) {
-    size_t duration = bnet_HttpTransport_GetTimeout(request, &value)->duration;
-    if (!WinHttpSetTimeouts(request->handle, -1, int(duration), int(duration),
-                            int(duration))) {
-      void *error = bnet_WindowsToSDKError_GetLastError();
-      request->report(error);
-      return;
-    }
-  }
-  if (service->useSecurityFlags()) {
-    DWORD flags = 0x3300;
-    WinHttpSetOption(request->handle, WINHTTP_OPTION_SECURITY_FLAGS, &flags,
-                     sizeof(flags));
-  }
-  DWORD protocols = 0xa80;
-  WinHttpSetOption(request->handle, WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols,
-                   sizeof(protocols));
-  if (!bnet_WinHttpTransport_AddHeaders(request)) {
-    void *error = bnet_WindowsToSDKError_GetLastError();
-    request->report(error);
-    bnet_WinHttpTransport_AbortRequest(request);
-    return;
-  }
-  size_t length = service->bodyLength();
-  if (!_InterlockedOr(&request->retrying, 0))
-    bnet_HttpTransport_LogRequest(request, service);
-  if (!WinHttpSendRequest(request->handle, 0, 0, 0, 0, DWORD(length),
-                          DWORD_PTR(request))) {
-    void *error = bnet_WindowsToSDKError_GetLastError();
-    request->report(error);
-    return;
-  }
-  _InterlockedExchange(&request->sending, 1);
-  if (!request->handle)
-    _InterlockedExchange(&request->sending, 0);
-}
-}   // namespace ns_bnet_WinHttpTransport_StartRequest

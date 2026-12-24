@@ -5,12 +5,12 @@
 #include <xmmintrin.h>
 
 // @f4 0x141e27230
-namespace ns_hclCopyVerticesOperator_ctor_void {
+namespace ns_hclCopyVerticesOperator_ctor_hclCopyVerticesOperatorCpu {
 // src: PC_PDB_2019 0x141e27230 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t hclOperator_vftable[];
 extern uint8_t hclCopyVerticesOperator_vftable[];
-extern uint8_t string_2307[];
+extern uint8_t str_Copy_All_Vertices[];
 uint8_t* hkStringPtr_operator_assign_char(uint8_t*, uint8_t*);
 void hkStringPtr_ctor_char(uint8_t*, uint8_t*);
 
@@ -23,11 +23,11 @@ uint64_t hclCopyVerticesOperator_ctor(uint8_t* a0)
     ((uint64_t*)(a0))[0] = (uint64_t)hclCopyVerticesOperator_vftable;
     *(uint64_t*)(a0 + 0x28) = (uint64_t)0;
     *(uint32_t*)(a0 + 0x30) = 0;
-    hkStringPtr_operator_assign_char((a0 + 0x10), string_2307);
+    hkStringPtr_operator_assign_char((a0 + 0x10), str_Copy_All_Vertices);
     *(uint8_t*)(a0 + 0x34) = (uint8_t)0x0;
     return (uint64_t)a0;
 }
-}   // namespace ns_hclCopyVerticesOperator_ctor_void
+}   // namespace ns_hclCopyVerticesOperator_ctor_hclCopyVerticesOperatorCpu
 
 // @f4 0x141e272a0
 namespace ns_hclCopyVerticesOperator_spuElfsSupported {

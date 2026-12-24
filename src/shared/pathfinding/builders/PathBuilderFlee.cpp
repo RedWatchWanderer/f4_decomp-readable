@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 // @f4 0x14079af50
-namespace ns_BSTArray_Add_NiPoint3_BSNavmeshInfo {
+namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
@@ -17,7 +17,7 @@ struct AllocatorFunctor {
     void* allocator;
 };
 
-uint32_t __fastcall BSTArray_Add_NiPoint3_BSNavmeshInfo(void* rcx, float* rdx, void* r8) {
+uint32_t __fastcall BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* rcx, float* rdx, void* r8) {
     AllocatorFunctor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
     functor.allocator = rcx;
@@ -40,10 +40,10 @@ uint32_t __fastcall BSTArray_Add_NiPoint3_BSNavmeshInfo(void* rcx, float* rdx, v
 
     return idx;
 }
-}   // namespace ns_BSTArray_Add_NiPoint3_BSNavmeshInfo
+}   // namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
 // @f4 0x14079b010
-namespace ns_BSTArray_ConstructItems_u_int_u_int_NiPoint3_BSNavmeshInfo {
+namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
 // Constructs a run of 0x38-byte elements of a small array (inline or heap storage) in place, each from the same two
 // arguments.
 
@@ -64,14 +64,14 @@ struct SmallElementArray
 {
 	Element38* data() { return (capacity & 0x80000000) ? reinterpret_cast<Element38*>(&heapData) : heapData; }
 
-	void BSTArray_ConstructItems_u_int_u_int_NiPoint3_BSNavmeshInfo(uint32_t a_index, uint32_t a_count, void* a_first, void* a_second);
+	void BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(uint32_t a_index, uint32_t a_count, void* a_first, void* a_second);
 
 	uint32_t capacity;     // 00 (top bit: stored inline)
 	uint32_t unk04;        // 04
 	Element38* heapData;   // 08
 };
 
-void SmallElementArray::BSTArray_ConstructItems_u_int_u_int_NiPoint3_BSNavmeshInfo(uint32_t a_index, uint32_t a_count, void* a_first, void* a_second)
+void SmallElementArray::BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(uint32_t a_index, uint32_t a_count, void* a_first, void* a_second)
 {
 	Element38* element = &data()[a_index];
 	for (uint32_t i = 0; i < a_count; ++i) {
@@ -80,10 +80,10 @@ void SmallElementArray::BSTArray_ConstructItems_u_int_u_int_NiPoint3_BSNavmeshIn
 		++element;
 	}
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_NiPoint3_BSNavmeshInfo
+}   // namespace ns_BSTArray_ConstructItems_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo
 
 // @f4 0x14079b090
-namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlee {
+namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlee {
 class PathingRequestFlee;
 class PathBuilderFlee
 {
@@ -91,10 +91,10 @@ public:
     class PathBuilderFleePath;
 };
 
-char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+char* BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase();
+void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+void BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(char* registry);
 
 // src: RTTI (AutoRegisterPathBuilderFactory<PathingRequestFlee, PathBuilderFlee::PathBuilderFleePath>)
 template <class Request, class Builder>
@@ -113,22 +113,22 @@ AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory
 {
     const unsigned int key = typeId;
     void* factory = this;
-    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;
     unsigned int hashOut;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    BSCRC32_GenerateCRC_2(&hashOut, key, 0);
     const unsigned int hash = hashOut;
     bool inserted;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
     {
-        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+        BSTScatterTableBase_Rehash_IPathBuilderFactoryBase(registry);
     }
 }
 
 template AutoRegisterPathBuilderFactory<PathingRequestFlee, PathBuilderFlee::PathBuilderFleePath>::AutoRegisterPathBuilderFactory(unsigned int);
-}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathBuilderFlee
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestFlee
 
 // @f4 0x14079b1e0
-namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlee {
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -142,7 +142,7 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlee(PolymorphicObject* object, uint32_t flags)
+void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee(PolymorphicObject* object, uint32_t flags)
 {
     object->vtable = &IPathBuilderFactoryBase_vftable;
 
@@ -158,24 +158,24 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlee(Polymo
 
     return object;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathBuilderFlee
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee
 
 // @f4 0x14079b230
 namespace ns_BSPathingSolution_AddVirtualPathingNode_NiPoint3_BSNavmeshInfo {
-extern "C" void BSTArray_Add_NiPoint3_BSNavmeshInfo(void* self, float* value);
+extern "C" void BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(void* self, float* value);
 
-extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3_BSNavmeshInfo(void* self, float* value)
+extern "C" void BSPathingSolution_AddVirtualPathingNode_NiPoint3(void* self, float* value)
 {
     float v[3];
     v[0] = value[0];
     v[1] = value[1];
     v[2] = value[2];
-    BSTArray_Add_NiPoint3_BSNavmeshInfo(reinterpret_cast<uint8_t*>(self) + 8, v);
+    BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo(reinterpret_cast<uint8_t*>(self) + 8, v);
 }
 }   // namespace ns_BSPathingSolution_AddVirtualPathingNode_NiPoint3_BSNavmeshInfo
 
 // @f4 0x14079b270
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderFlee {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee {
 // src: PDB 1.10.155
 struct BSIntrusiveRefCounted
 {
@@ -224,7 +224,7 @@ void MemoryManager_UpdateInitState(void* apManager, unsigned int* apFence); // M
 void BSPathingSolution_dtor(void* apThis); // BSPathingSolution::~BSPathingSolution  // src: PDB 1.10.155
 
 // AutoRegisterPathBuilderFactory<PathingRequestFlee,PathBuilderFlee::PathBuilderFleePath>::BuildPath  // src: PDB 1.10.155
-bool AutoRegisterPathBuilderFactory_BuildPath_PathBuilderFlee(void* apThis, BSTSmartPointer_BSPathingRequest* aspRequest, BSTSmartPointer_BSPathingSolution* aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee(void* apThis, BSTSmartPointer_BSPathingRequest* aspRequest, BSTSmartPointer_BSPathingSolution* aspRetSolution)
 {
 	bool bResult;
 	BSPathingRequest* pRequest = aspRequest->pPtr;
@@ -272,31 +272,31 @@ release_solution:
 	}
 	return bResult;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathBuilderFlee
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlee
 
 // @f4 0x142a66840
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee
 
 // @f4 0x142a66850
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee
 
 // @f4 0x142a66860
 namespace ns_init_DEG_15_PathBuilderFlee {
@@ -325,13 +325,13 @@ void init_DEG_1_PathBuilderFlee()
 namespace ns_init_PathBuilderFlee_autoRegisterPathBuilderFleePath {
 extern char PathBuilderFlee_autoRegisterPathBuilderFleePath;
 int PathingRequestFlee_GetClassType();
-void AutoRegisterPathBuilderFactory_ctor_PathBuilderFlee(void* apThis, int aiValue);
+void AutoRegisterPathBuilderFactory_ctor_PathingRequestFlee(void* apThis, int aiValue);
 void atexit_PathBuilderFlee_autoRegisterPathBuilderFleePath();
 int atexit_atonexit(void (*apFunc)());
 
 void init_PathBuilderFlee_autoRegisterPathBuilderFleePath()
 {
-	AutoRegisterPathBuilderFactory_ctor_PathBuilderFlee(&PathBuilderFlee_autoRegisterPathBuilderFleePath, PathingRequestFlee_GetClassType());
+	AutoRegisterPathBuilderFactory_ctor_PathingRequestFlee(&PathBuilderFlee_autoRegisterPathBuilderFleePath, PathingRequestFlee_GetClassType());
 	atexit_atonexit(atexit_PathBuilderFlee_autoRegisterPathBuilderFleePath);
 }
 }   // namespace ns_init_PathBuilderFlee_autoRegisterPathBuilderFleePath
@@ -370,22 +370,22 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderFlee()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderFlee
 
 // @f4 0x142bbe630
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PathBuilderFlee
 
 // @f4 0x142bbe640
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PathBuilderFlee_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PathBuilderFlee
 
 // @f4 0x142bbe650
 namespace ns_atexit_PathBuilderFlee_autoRegisterPathBuilderFleePath {

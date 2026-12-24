@@ -106,7 +106,7 @@ void NiPoint3_UnitizeVector(NiPoint3 &v) {
 
 extern BGSProjectile *Projectile_GetProjectileBase(const Projectile *);
 extern bhkWorld *TESObjectCELL_GetbhkWorld(const TESObjectCELL *);
-extern void bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(NiAVObject *, const NiPoint3 &, bool);
+extern void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject *, const NiPoint3 &, bool);
 // src: PC_PDB_2019 0x140fb9600
 bool GrenadeProjectile::ProcessBounce() {
     if (ImpactsA.size) {
@@ -125,7 +125,7 @@ bool GrenadeProjectile::ProcessBounce() {
         reflectedVelocity = (impact.kNormal * impact.kNormal.Dot(accum) - accum) * 2.0f + accum;
         reflectedVelocity *= Projectile_GetProjectileBase(this)->Data.speed;
         WorldLock lock(TESObjectCELL_GetbhkWorld(pParentCell));
-        bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(object, reflectedVelocity, true);
+        bhkUtilFunctions_AddVelocity_NiPoint3(object, reflectedVelocity, true);
     }
     return true;
 }

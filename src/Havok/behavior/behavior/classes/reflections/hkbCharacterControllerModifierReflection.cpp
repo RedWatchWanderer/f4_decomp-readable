@@ -94,13 +94,13 @@ hkbCharacterControllerModifierControlData_ctor::hkbCharacterControllerModifierCo
 }   // namespace ns_hkbCharacterControllerModifierControlData_ctor
 
 // @f4 0x141de0a80
-namespace ns_hkbCharacterControllerModifier_operator_new_u_int64_void {
+namespace ns_hkbCharacterControllerModifier_operator_new_hkbCharacterControllerModifierReflection {
 // src: PC_PDB_2019 0x141de0a80  static void* hkbCharacterControllerModifier::operator new(unsigned __int64, void* p)
-void* hkbCharacterControllerModifier_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbCharacterControllerModifier_operator_new_hkbCharacterControllerModifierReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbCharacterControllerModifier_operator_new_u_int64_void
+}   // namespace ns_hkbCharacterControllerModifier_operator_new_hkbCharacterControllerModifierReflection
 
 // @f4 0x141de0a90
 namespace ns_hkbCharacterControllerModifierControlData_operator_new {
@@ -130,14 +130,14 @@ namespace ns_init_hkbCharacterControllerModifierClass {
 extern unsigned char hkbCharacterControllerModifierEnums[];
 extern unsigned char hkbCharacterControllerModifier_Default[];
 extern unsigned char hkbCharacterControllerModifier_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbCharacterControllerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbCharacterControllerModifierClass()
 {
-    hkClass_ctor(hkbCharacterControllerModifierClass, "hkbCharacterControllerModifier", hkbModifierClass_2, 176, 0, 0, hkbCharacterControllerModifierEnums, 2, hkbCharacterControllerModifier_Members, 10, hkbCharacterControllerModifier_Default, 0, 0, 1);
+    hkClass_ctor(hkbCharacterControllerModifierClass, "hkbCharacterControllerModifier", hkbModifierClass, 176, 0, 0, hkbCharacterControllerModifierEnums, 2, hkbCharacterControllerModifier_Members, 10, hkbCharacterControllerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_hkbCharacterControllerModifierClass
 

@@ -1,119 +1,206 @@
 // Functions of shared/animation/BGSAnimationSubGraphDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include <cstdint>
 #include "BSSpinLock.h"
+#include "BSTArray.h"
+#include "Setting.h"
+#include <cstdint>
 #include <type_traits>
 #include <new>
+#include "BSReadWriteLock.h"
+#include "BSTSmallArrayHeapAllocator_8.h"
+#include "BSTArray_inst.h"
+#include "BSFixedString.h"
+#include "BSScrapArray.h"
+#include "IKeywordFormBase.h"
+#include "TESForm.h"
 
-// @f4 0x140030140
-namespace ns_BGSAnimationSubGraphDataSingleton_ctor {
-class BGSAnimationSubGraphDataSingleton;
-extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_12;
+// @f4 0x1400301e0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BGSAnimationSubGraphDataSingleton_AddSubGraphData {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+namespace BSStringPool { class Entry; }
+
+class BSFixedString {
+public:
+    BSStringPool::Entry* pData;
+};
+
+class BGSKeyword;
+struct BSTObjectArenaScrapAlloc;
+
+template <class T, class Allocator, unsigned int N>
+class BSTObjectArena;
+
+// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLockCount;
+};
+
+// Write-lock policy for the engine's scoped lock guard.  src: symbol map (BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock)
+template <class T>
+struct BSAutoLockWriteLockPolicy {
+    static void Lock(T& arLock) { arLock.LockForWrite(); }
+    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
+};
+
+// The memory contexts the game files allocations under; their names are not known here.
+enum MEM_CONTEXT {
+};
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+class AutoMemContext {
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
+    {
+        etMemContextS = eContext;
+    }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+// The block of a small array: bit 31 of the capacity is set while the items sit in the object itself.
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator {
+public:
+    void* GetData() { return (uiCapacity & 0x80000000u) ? static_cast<void*>(&kData) : kData.pHeapBuffer; }
+
+    uint32_t uiCapacity;
+    union Data {
+        void* pHeapBuffer;
+        char cLocalBuffer[N];   // the real inline element storage of a small array
+    } kData;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetData())[auiIndex]; }
+};
+
+template <class T>
+class BSTArray<T, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(QBuffer())[auiIndex]; }
+};
+
+// The game's own copy of this accessor (0x140011fe0) returns the block pointer.
+
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
+};
+
+// The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class BSScrapArrayAllocator {
+public:
+    void* pScrapHeap;   // guessed name
+    void* data;
+    uint32_t capacity;
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
 
 template <class T> struct BSTSingletonSDMOpStaticBuffer {};
-template <class T, class Policy> struct BSTSDMTraits { typedef Policy Storage; };
-template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Storage {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 template <class T, template <class> class Storage>
-class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T>>>
-{
-protected:
-    BSTSingletonSDM() { Instance() = static_cast<T*>(this); }
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+struct BSTDefaultScatterTable;
 
-private:
-    static T*& Instance();
-};
-
-template <>
-inline BGSAnimationSubGraphDataSingleton*&
-BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer>::Instance()
-{
-    return BSTSingletonSDMBase_pinstanceS_12;
-}
-
-struct BSTScatterTableDefaultKVStorage {};
-template <class Key> struct BSTScatterTableDefaultHashPolicy {};
-template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
-template <class Key, class Value, class Storage, class Hash> struct BSTScatterTableTraits {};
-template <class Entry> struct BSTScatterTableHeapAllocator {};
-
-typedef BSTScatterTableEntry<unsigned, unsigned, BSTScatterTableDefaultKVStorage> SubGraphIndexEntry;
-extern const SubGraphIndexEntry BSTScatterTableKernel_deadbeef_4;
-
-class SubGraphIndexKernel
-    : BSTScatterTableTraits<unsigned, unsigned, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned>>,
-      BSTScatterTableDefaultHashPolicy<unsigned>
-{
-protected:
-    explicit SubGraphIndexKernel(const SubGraphIndexEntry* sentinel)
-        : capacity(0), freeCount(0), lastFree(0), endEntry(sentinel) {}
-
-private:
-    unsigned capacity;
-    unsigned freeCount;
-    unsigned lastFree;
-    const SubGraphIndexEntry* endEntry;
-};
-
-class SubGraphIndexTable : SubGraphIndexKernel
-{
+// The race-to-index map; its layout is not used here.
+template <class Key, class Value, class Table>
+class BSTHashMap {
 public:
-    SubGraphIndexTable() : SubGraphIndexKernel(&BSTScatterTableKernel_deadbeef_4), entries(nullptr) {}
-
-private:
-    BSTScatterTableHeapAllocator<SubGraphIndexEntry> allocator;
-    SubGraphIndexEntry* entries;
+    uint64_t uiUnknown00;   // meaning unknown
+    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t uiUnknown10;   // meaning unknown
+    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t uiUnknown28;   // meaning unknown
 };
 
-struct SubGraphIndexMap : BSTScatterTableDefaultKVStorage, SubGraphIndexTable {};
-
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
-
-class ListTable;
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray
-{
-public:
-    BSTArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&elements);
-    }
-    ~BSTArray();
-
-private:
-    Allocator allocator;
-    BSTArrayBase elements;
-};
-
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();
-
-private:
-    unsigned writerThread;
-    volatile unsigned lockState;
-};
+class RaceSubGraphData;
 
 class BGSAnimationSubGraphDataSingleton
-    : public BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer>
-{
+    : public BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer> {
 public:
-    BGSAnimationSubGraphDataSingleton();
+    enum Role {
+    };
+
+    bool AddSubGraphData(unsigned int aOwningRaceFormIDC, unsigned int aAddingRaceFormIDC, const Role& areRole,
+                         const BSScrapArray<const BGSKeyword*>& arActorKeywordA,
+                         const BSScrapArray<const BGSKeyword*>& arTargetKeywordA, bool abFirst,
+                         const BSFixedString& arGraphName,
+                         const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arAnimationPathA);
 
 private:
-    SubGraphIndexMap raceIndex;
-    BSTArray<ListTable> raceSubGraphs;
-    BSReadWriteLock lock;
+    unsigned int GetOrCreateSubGraphIndex(unsigned int aRaceFormID, bool abCreate);
+
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;
+    BSTArray<RaceSubGraphData, BSTArrayHeapAllocator> RaceSubGraphDataA;
+    BSReadWriteLock DataLock;
 };
 
-// src: PDB 1.10.155
-BGSAnimationSubGraphDataSingleton::BGSAnimationSubGraphDataSingleton()
-    : raceIndex(), raceSubGraphs(), lock(BSReadWriteLock())
-{}
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_ctor
+struct SubGraphData;
+
+// One list of sub-graphs (48 bytes); only its size matters here.
+class SubGraphDataArray : public BSTArray<SubGraphData, BSTArrayHeapAllocator> {
+public:
+    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t uiUnknown28;   // meaning unknown
+};
+
+// One race's sub-graph data (512 bytes).
+class RaceSubGraphData {
+public:
+    bool AddData(uint32_t aAddingRaceFormIDC, const BGSAnimationSubGraphDataSingleton::Role& areRole,
+                 const BSScrapArray<const BGSKeyword*>& arActorKeywordA,
+                 const BSScrapArray<const BGSKeyword*>& arTargetKeywordA, bool abFirst,
+                 const BSFixedString& arGraphName,
+                 const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arAnimationPathA);
+
+    SubGraphDataArray SubGraphDataArrayA[10];   // one list per role, and per first / not first
+    BSTSmallArray<uint32_t, 2> OwnedRaceA;
+    uint8_t ucUseCount;
+};
+
+// src: PC_PDB_2019 0x1400301e0
+bool BGSAnimationSubGraphDataSingleton::AddSubGraphData(unsigned int aOwningRaceFormIDC, unsigned int aAddingRaceFormIDC,
+                                                        const Role& areRole,
+                                                        const BSScrapArray<const BGSKeyword*>& arActorKeywordA,
+                                                        const BSScrapArray<const BGSKeyword*>& arTargetKeywordA,
+                                                        bool abFirst, const BSFixedString& arGraphName,
+                                                        const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arAnimationPathA)
+{
+    AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(115), false, 0, 0);
+    bool bAdded = false;
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(DataLock);
+
+    uint32_t uiIndex = GetOrCreateSubGraphIndex(aOwningRaceFormIDC, true);
+    if (uiIndex < RaceSubGraphDataA.size) {
+        uint32_t uiOwningRace = RaceSubGraphDataA[uiIndex].OwnedRaceA.size != 0 ? RaceSubGraphDataA[uiIndex].OwnedRaceA[0] : 0xffffffff;
+        if (aOwningRaceFormIDC == uiOwningRace)
+            bAdded = RaceSubGraphDataA[uiIndex].AddData(aAddingRaceFormIDC, areRole, arActorKeywordA, arTargetKeywordA, abFirst, arGraphName,
+                                   arAnimationPathA);
+    }
+    return bAdded;
+}
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_AddSubGraphData
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140030420
 namespace ns_BGSAnimationSubGraphDataSingleton_AddMatchedRace {
@@ -122,12 +209,12 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -462,12 +549,12 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -811,7 +898,7 @@ struct LockedTable {
     uint64_t lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 bool RaceSubGraphData_GetBestMatch(Element* element, void* arg1, void* arg2, void* arg3, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3);
@@ -819,7 +906,7 @@ bool RaceSubGraphData_GetBestMatch(Element* element, void* arg1, void* arg2, voi
 static inline bool Find(LockedTable* table, uint32_t key, uint32_t* index)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -864,7 +951,7 @@ bool BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData(LockedTable* table
 }   // namespace ns_BGSAnimationSubGraphDataSingleton_GetMatchedSubGraphData
 
 // @f4 0x1400309c0
-namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData_u_int_BGSAnimationSubGraphDataSingleton_Role_bool {
+namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData {
 struct Object {
     uint8_t unk00[0x10];
     uint32_t count;
@@ -896,7 +983,7 @@ struct Table {
     uint64_t lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -909,7 +996,7 @@ struct ReadGuard {
 static inline bool Find(Table* table, uint32_t key, uint32_t* indexOut)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -933,7 +1020,7 @@ static inline bool Find(Table* table, uint32_t key, uint32_t* indexOut)
     return any;
 }
 
-bool BGSAnimationSubGraphDataSingleton_HasSubgraphData_u_int_BGSAnimationSubGraphDataSingleton_Role_bool(Table* table, uint32_t key, uint32_t* valuePtr, bool flag)
+bool BGSAnimationSubGraphDataSingleton_HasSubgraphData(Table* table, uint32_t key, uint32_t* valuePtr, bool flag)
 {
     bool result = false;
     ReadGuard guard(&table->lock);
@@ -947,10 +1034,10 @@ bool BGSAnimationSubGraphDataSingleton_HasSubgraphData_u_int_BGSAnimationSubGrap
     }
     return result;
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData_u_int_BGSAnimationSubGraphDataSingleton_Role_bool
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_HasSubgraphData
 
 // @f4 0x140030b50
-namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BGSAnimationSubGraphDataSingleton_2 {
+namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSScrapArray {
 // Looks up the animation subgraph data of a race and identifier under the singleton's read lock; when found, copies
 // its graph name out and appends its animation paths to the caller's array, and answers whether it was found.
 // Class, function and member names from the PDB (src: PDB 1.10.155); the lock scope after CommonLibF4 BSLock.h
@@ -986,7 +1073,7 @@ private:
 class BSFixedString
 {
 public:
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);   // BSFixedString::operator= (src: PDB 1.10.155)
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);   // BSFixedString::operator= (src: PDB 1.10.155)
 
     uint8_t unknown000[8];
 };
@@ -997,7 +1084,7 @@ template <class T> class BSScrapArray;
 class AnimationPathArray
 {
 public:
-    bool BSTArray_AppendTo_BSTArray_BSFixedString_BSScrapArrayAllocator(BSScrapArray<BSFixedString>& destination) const;   // AppendTo (src: PDB 1.10.155)
+    bool BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8(BSScrapArray<BSFixedString>& destination) const;   // AppendTo (src: PDB 1.10.155)
 
     uint8_t unknown000[0x18];
 };
@@ -1037,15 +1124,15 @@ bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t raceFormID
     if (data)
     {
         found = true;
-        graphName.BSFixedString_operator_assign_BSFixedString(data->GraphName);
-        data->AnimationPathA.BSTArray_AppendTo_BSTArray_BSFixedString_BSScrapArrayAllocator(animationPaths);
+        graphName.BSFixedString_operator_assign(data->GraphName);
+        data->AnimationPathA.BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8(animationPaths);
     }
     return found;
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BGSAnimationSubGraphDataSingleton_2
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSScrapArray
 
 // @f4 0x140030bf0
-namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_u_int_SubgraphIdentifier_SubGraphData {
+namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_SubGraphData {
 struct BSReadWriteLock {
     uint32_t data[2];
 };
@@ -1074,7 +1161,7 @@ extern void* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(Obj003
 extern void SubGraphData_operator_assign(void* a4, void* p);
 
 // src: PC_PDB_2019 0x140030bf0
-bool fn_140030bf0(Obj0030bf0* self, uint32_t a2, void* a3, void* a4) {
+bool LocalFn(Obj0030bf0* self, uint32_t a2, void* a3, void* a4) {
     bool ok = false;
     ScopedReadLock guard(&self->lock50);
     void* p = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(self, a2, a3);
@@ -1084,10 +1171,10 @@ bool fn_140030bf0(Obj0030bf0* self, uint32_t a2, void* a3, void* a4) {
     }
     return ok;
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_u_int_SubgraphIdentifier_SubGraphData
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_SubGraphData
 
 // @f4 0x140030c80
-namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_u_int_IRaceSubGraphDataFunctor {
+namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
@@ -1244,10 +1331,10 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(uint32_t auiRaceFormID
     if (RaceToSubGraphDataIndexMap.GetAt(auiRaceFormID, uiIndex) && uiIndex < RaceSubGraphDataA.size)
         RaceSubGraphDataA[uiIndex].ForEachData(arFunctor);
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_u_int_IRaceSubGraphDataFunctor
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace
 
 // @f4 0x140030d50
-namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_u_int_u_int_IRaceSubGraphDataFunctor {
+namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_2 {
 class BSReadWriteLock {
 public:
     unsigned __int64 state;
@@ -1345,10 +1432,10 @@ void BGSAnimationSubGraphDataSingleton::ForEachDataOfRace(unsigned int aRaceForm
         RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(&RaceSubGraphDataA[index], aAddedRaceFilterID, &callback);
     }
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_u_int_u_int_IRaceSubGraphDataFunctor
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_2
 
 // @f4 0x140030e20
-namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_BGSAnimationSubGraphDataSingleton {
+namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role {
 struct Slot {
     uint32_t key;
     uint32_t index;
@@ -1369,15 +1456,15 @@ struct Table {
     uint8_t lock[8];
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-void BSTArray_ForEach_IRaceSubGraphDataFunctor(void* ptr, void* extra);
+void BSTArray_ForEach_SubGraphData(void* ptr, void* extra);
 
 static inline bool Find(Table* table, uint32_t key, uint32_t* index)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -1407,7 +1494,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_BGSAnimationSubGraphDataSingleton(Table* table, uint32_t key, uint32_t* values, bool flag, void* extra)
+void BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role(Table* table, uint32_t key, uint32_t* values, bool flag, void* extra)
 {
     ReadGuard guard(table->lock);
     uint32_t index;
@@ -1416,93 +1503,821 @@ void BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_BGSAnimationSubGraphDat
             uint32_t v = *values;
             uint64_t selector = (uint64_t)(v + v) | (uint64_t)flag;
             uint8_t* ptr = table->base + (selector * 48 + (uint64_t)index * 512);
-            BSTArray_ForEach_IRaceSubGraphDataFunctor(ptr, extra);
+            BSTArray_ForEach_SubGraphData(ptr, extra);
         }
     }
 }
-}   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_BGSAnimationSubGraphDataSingleton
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role
 
-// @f4 0x140031830
-namespace ns_RaceSubGraphData_dtor {
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+// @f4 0x140030f00
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSAnimationSubGraphDataSingleton_GetOrCreateSubGraphIndex {
+#define BSTARRAY_SPECIAL_MEMBERS
 
-struct ObjectList;
-void BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(ObjectList* list, uint32_t first, uint32_t count);
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
 
-// A heap array whose items need destroying.
-struct ObjectList : BSTArrayHeapAllocator, BSTArrayBase {
-    ~ObjectList() {
-        if (data) {
-            BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems(this, 0, size);
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
     }
 };
 
-// A heap array of plain items.
-struct PlainList : BSTArrayHeapAllocator, BSTArrayBase {
-    ~PlainList() {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
     }
 };
 
-struct ListPair {
-    ObjectList objects;
-    PlainList plain;
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
 };
 
-struct SmallArrayAllocator;
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArrayAllocator* allocator);
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
 
-// The block of a small array: a few items live inside it, more go to the heap.  src: modding community (BSTSmallArrayHeapAllocator)
-struct SmallArrayAllocator {
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    union {
-        void* heap;
-        char inlineItems[8];
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
     };
 
-    void* GetData() { return local ? static_cast<void*>(inlineItems) : heap; }
-};
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
 
-struct SmallList {
-    ~SmallList() {
-        if (allocator.GetData()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
-            base.size = 0;
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
         }
-        BSTArrayBase_dtor(&base);
+        return found;
     }
 
-    SmallArrayAllocator allocator;
-    BSTArrayBase base;
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry(Entry* table);
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
 };
 
-// Ten list pairs and a small list.  src: reasoned name (what it holds)
-struct ListTable {
-    ~ListTable();
+// @f4-second-body 0x1400345a0
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
 
-    ListPair pairs[10];
-    SmallList small;
-};
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
 
-// The members do all the work: the small list goes first, then the pairs from last to first.
-ListTable::~ListTable() {
+        Entry* fresh = GetNewEntry(table);
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
 }
-}   // namespace ns_RaceSubGraphData_dtor
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    T& operator[](uint32_t i) { return static_cast<T*>(this->data)[i]; }
+    const T& operator[](uint32_t i) const { return static_cast<const T*>(this->data)[i]; }
+
+    template <class U>
+    uint32_t Add(const U& value)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xffffffff)
+            ConstructItems(index, 1, value);
+        return index;
+    }
+
+private:
+    template <class U>
+    void ConstructItems(uint32_t index, uint32_t count, U value);
+};
+
+template <class T, int Capacity>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<Capacity * sizeof(T)> > {
+public:
+    uint32_t QAllocSize() const { return *reinterpret_cast<const uint32_t*>(this->ExtendedBuffer) & 0x7fffffff; }
+    T* QBuffer()
+    {
+        if (*reinterpret_cast<const uint32_t*>(this->ExtendedBuffer) & 0x80000000)
+            return reinterpret_cast<T*>(this->ExtendedBuffer + 8);
+        return *reinterpret_cast<T**>(this->ExtendedBuffer + 8);
+    }
+    const T* QBuffer() const
+    {
+        if (*reinterpret_cast<const uint32_t*>(this->ExtendedBuffer) & 0x80000000)
+            return reinterpret_cast<const T*>(this->ExtendedBuffer + 8);
+        return *reinterpret_cast<T* const*>(this->ExtendedBuffer + 8);
+    }
+    T& operator[](uint32_t i) { return QBuffer()[i]; }
+    const T& operator[](uint32_t i) const { return QBuffer()[i]; }
+
+    void Add(const T& item)
+    {
+        uint32_t index = this->AddUninitialized(BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<Capacity * sizeof(T)> >(this), QAllocSize(), sizeof(T));
+        if (index != 0xffffffff)
+            new (QBuffer() + index) T(item);
+    }
+};
+
+class RaceSubGraphData {
+public:
+    uint8_t SubGraphDataArrayA[0x1e0];
+    BSTSmallArray<unsigned int, 2> OwnedRaceA;
+    uint8_t ucUseCount;
+};
+
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer;
+
+template <class T, template <class> class Operation>
+class BSTSingletonSDM {
+    bool initialized;
+};
+
+class BGSAnimationSubGraphDataSingleton : public BSTSingletonSDM<BGSAnimationSubGraphDataSingleton, BSTSingletonSDMOpStaticBuffer> {
+public:
+    unsigned int GetOrCreateSubGraphIndex(unsigned int auiRaceFormID, bool abShouldAddToMap);
+
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> RaceToSubGraphDataIndexMap;
+    BSTArray<RaceSubGraphData, BSTArrayHeapAllocator> RaceSubGraphDataA;
+    BSReadWriteLock DataLock;
+};
+
+// src: PC_PDB_2019 0x140030f00
+unsigned int BGSAnimationSubGraphDataSingleton::GetOrCreateSubGraphIndex(unsigned int auiRaceFormID, bool abShouldAddToMap)
+{
+    unsigned int uiindex = 0xffffffff;
+    if (!RaceToSubGraphDataIndexMap.GetAt(auiRaceFormID, uiindex)) {
+        uint32_t count = RaceSubGraphDataA.size;
+        for (uint32_t i = 0; i < count && uiindex == 0xffffffff; ++i) {
+            BSTSmallArray<unsigned int, 2>& owned = RaceSubGraphDataA[i].OwnedRaceA;
+            unsigned int owner = owned.size ? owned[0] : 0xffffffff;
+            uiindex = (owner == auiRaceFormID) ? i : 0xffffffff;
+        }
+        for (uint32_t i = 0; i < count && uiindex == 0xffffffff; ++i) {
+            uiindex = (RaceSubGraphDataA[i].ucUseCount > 0) ? 0xffffffff : i;
+        }
+        if (uiindex == 0xffffffff) {
+            uiindex = RaceSubGraphDataA.Add(auiRaceFormID);
+        } else {
+            RaceSubGraphData* data = &RaceSubGraphDataA[uiindex];
+            if (data->OwnedRaceA.size == 0)
+                data->OwnedRaceA.Add(auiRaceFormID);
+        }
+
+        if (abShouldAddToMap) {
+            RaceSubGraphData* data = &RaceSubGraphDataA[uiindex];
+            ++data->ucUseCount;
+            RaceToSubGraphDataIndexMap.SetAt(auiRaceFormID, uiindex);
+        }
+    }
+    return uiindex >= RaceSubGraphDataA.size ? 0xffffffff : uiindex;
+}
+}   // namespace ns_BGSAnimationSubGraphDataSingleton_GetOrCreateSubGraphIndex
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140031d60
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_RaceSubGraphData_InitializeData {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: reasoned - one entry of a race's animation sub-graph list
+struct SubGraphNode
+{
+    char pad_00[0x18];
+    unsigned int startIndex;
+    char pad_1c[0x54];
+};
+
+// src: reasoned - the nodes and their sorted index table
+struct SubGraphData
+{
+    BSTArray<SubGraphNode, BSTArrayHeapAllocator> nodes;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> nodeIndices;
+};
+
+class RaceSubGraphData
+{
+public:
+    SubGraphData SubGraphDataArrayA[10];
+    char pad_1e0[0x20];
+
+    void InitializeData();
+};
+
+extern "C"
+{
+    unsigned int ArrayPartitionRecursive_SubGraphData(BSTArray<SubGraphNode, BSTArrayHeapAllocator>& nodes, bool& descending,
+        unsigned int first, unsigned int last);
+    void ArrayQuickSortRecursive_SubGraphData(BSTArray<SubGraphNode, BSTArrayHeapAllocator>& nodes, bool& descending,
+        unsigned int first, unsigned int last);
+}
+
+// src: PC_PDB_2019 0x140031d60
+void RaceSubGraphData::InitializeData()
+{
+    for (SubGraphData* graph = SubGraphDataArrayA; graph != SubGraphDataArrayA + 10; ++graph)
+    {
+        unsigned int count = graph->nodes.size;
+        struct SortOrder { bool descending; } order = {};
+        if (count > 1)
+        {
+            unsigned int last = --count;
+            if (last != 0)
+            {
+                unsigned int pivot = ArrayPartitionRecursive_SubGraphData(graph->nodes, order.descending, 0, last);
+                if (pivot != 0)
+                    ArrayQuickSortRecursive_SubGraphData(graph->nodes, order.descending, 0, pivot - 1);
+                if (pivot < graph->nodes.size - 1)
+                    ArrayQuickSortRecursive_SubGraphData(graph->nodes, order.descending, pivot + 1, last);
+            }
+        }
+
+        if (graph->nodes.size != 0)
+        {
+            unsigned int startIndex = static_cast<SubGraphNode*>(graph->nodes.data)[0].startIndex;
+            if (graph->nodeIndices.data != 0)
+            {
+                graph->nodeIndices.Deallocate();
+                graph->nodeIndices.size = 0;
+            }
+            unsigned int capacity = graph->nodeIndices.capacity;
+            unsigned int indexCount = startIndex + 1;
+            unsigned int newCapacity = indexCount + graph->nodeIndices.size;
+            if (graph->nodeIndices.SetAllocSize(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&graph->nodeIndices),
+                capacity, newCapacity, sizeof(unsigned int)))
+            {
+                unsigned int* index = static_cast<unsigned int*>(graph->nodeIndices.data) + graph->nodeIndices.size;
+                if (indexCount != 0)
+                {
+                    for (__int64 i = indexCount; i != 0; --i)
+                    {
+                        if (index != 0)
+                            *index = 0xFFFFFFFF;
+                        ++index;
+                    }
+                }
+                graph->nodeIndices.size += indexCount;
+            }
+            for (unsigned int j = 0; j < graph->nodes.size; ++j)
+            {
+                if (indexCount == 0)
+                    break;
+                unsigned int start = static_cast<SubGraphNode*>(graph->nodes.data)[j].startIndex;
+                if (start < indexCount)
+                {
+                    for (unsigned int k = start; k < indexCount; ++k)
+                        static_cast<unsigned int*>(graph->nodeIndices.data)[k] = j;
+                    indexCount = start;
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_RaceSubGraphData_InitializeData
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140031f30
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_RaceSubGraphData_GetBestMatch {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+class BGSKeyword : public TESForm {
+  public:
+    bool IsAnimationKeyword() const { return (static_cast<unsigned char>(sInGameFormFlags) & 1) != 0; }
+};
+class BGSAnimationSubGraphDataSingleton {
+  public:
+    enum Role : unsigned;
+};
+typedef BGSAnimationSubGraphDataSingleton::Role Role;
+template <class T, class A, unsigned N> class BSTObjectArena;
+struct BSTObjectArenaScrapAlloc;
+typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> PathArena;
+
+enum VisitAction { Stop, Continue };
+struct FilterKeywords {
+    VisitAction operator()(const BGSKeyword* keyword, bool& remove) const {
+        remove = !keyword->IsAnimationKeyword();
+        return Continue;
+    }
+};
+
+template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+  public:
+    explicit BSScrapArray(unsigned count) {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
+        InitialReserve(allocator, count, sizeof(T));
+    }
+    ~BSScrapArray() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+    struct IteratorBase {
+        ~IteratorBase() {}
+    };
+    struct Iterator : IteratorBase {
+        T* item;
+        explicit Iterator(T* p) : item(p) {}
+        Iterator(const Iterator& rhs) : item(rhs.item) {}
+        Iterator& operator=(const Iterator& rhs) {
+            if (this != &rhs)
+                item = rhs.item;
+            return *this;
+        }
+        bool operator==(const Iterator& other) const { return item == other.item; }
+        bool operator!=(const Iterator& other) const { return !(*this == other); }
+        T& operator*() const { return *item; }
+        void operator++() { ++item; }
+    };
+    Iterator GetIterator(unsigned index) { return Iterator(empty() ? 0 : buffer() + index); }
+    T* buffer() { return static_cast<T*>(QBuffer()); }
+    unsigned GetSize() const { return size; }
+    bool empty() const { return GetSize() == 0; }
+    Iterator begin() {
+        T* p = buffer();
+        if (empty())
+            p = 0;
+        return Iterator(p);
+    }
+    Iterator end() { return GetIterator(size); }
+    void RemoveSwap(unsigned index) {
+        unsigned count = 1;
+        unsigned avail = size - index - count;
+        if (avail < count)
+            count = avail;
+        MoveItems(data, index, size - count, count, sizeof(T));
+        --size;
+    }
+    Iterator RemoveSwap(Iterator pos) {
+        unsigned index = static_cast<unsigned>(pos.item - buffer());
+        RemoveSwap(index);
+        return GetIterator(index);
+    }
+    template <class F> __forceinline void ConditionalRemove(const F& visit) {
+        VisitAction action = Continue;
+        Iterator it = begin();
+        while (it != end() && action == Continue) {
+            bool remove;
+            action = visit(*it, remove);
+            if (remove)
+                it = RemoveSwap(it);
+            else
+                ++it;
+        }
+    }
+    T& operator[](int i) { return buffer()[i]; }
+    int Find(const T& item) {
+        int index = -1;
+        for (unsigned i = 0; i < GetSize() && index == -1; ++i) {
+            if ((*this)[i] == item)
+                index = i;
+        }
+        return index;
+    }
+    bool Contains(const T& item) { return Find(item) != -1; }
+};
+
+typedef BSScrapArray<const BGSKeyword*> ActorKeywords;
+typedef BSScrapArray<const IKeywordFormBase*> Targets;
+// Slot two takes the output array and a zero flag. Its shared declaration lacks both parameters.
+struct KeywordFormVTable {
+    void* destroy;
+    void* hasKeyword;
+    void (*CollectKeywords)(const IKeywordFormBase*, ActorKeywords&, bool);
+};
+
+struct SubgraphIdentifier {
+    uint64_t ulIdentifier;
+};
+struct SmallKeywordArray : BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8>> {
+    struct Storage {
+        unsigned capacity : 31;
+        unsigned local : 1;
+        union {
+            const BGSKeyword** heap;
+            const BGSKeyword* buffer[1];
+        };
+    };
+    const Storage& GetStorage() const { return *reinterpret_cast<const Storage*>(ExtendedBuffer); }
+    const BGSKeyword* const* buffer() const {
+        const Storage& storage = GetStorage();
+        return storage.local ? storage.buffer : storage.heap;
+    }
+    const BGSKeyword* const& operator[](unsigned index) const { return buffer()[index]; }
+};
+typedef BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>> AnimationPaths;
+struct SubGraphData {
+    SubgraphIdentifier Identifier;
+    SmallKeywordArray ActorKeywordA;
+    SmallKeywordArray TargetKeywordA;
+    AnimationPaths AnimationPathA;
+    Role eRole;
+    BSFixedString GraphName;
+    unsigned uiRank;
+    unsigned uiOrder;
+    unsigned short OwnedRaceIndex;
+    bool bFirst;
+
+    int GetTargetKeywordCount() const { return static_cast<int>(TargetKeywordA.size); }
+};
+struct SubGraphDataArray : BSTArray<SubGraphData, BSTArrayHeapAllocator> {
+    BSTArray<unsigned, BSTArrayHeapAllocator> ActorKeywordCountStartIndexA;
+    const SubGraphData* buffer() const { return static_cast<const SubGraphData*>(data); }
+    const SubGraphData& operator[](unsigned i) const { return buffer()[i]; }
+};
+// The call passes the target collection first and the small keyword array second.n
+extern bool SubGraphDataUtils_GetAllKeywordsMatch(const Targets& targets, const SmallKeywordArray& keywords);
+extern bool BSTArray_AppendTo_BSFixedString_8_32(const AnimationPaths* self, PathArena& arDestObjectArena);
+
+class RaceSubGraphData {
+  public:
+    SubGraphDataArray SubGraphDataArrayA[10];
+    BSTArray<unsigned, BSTSmallArrayHeapAllocator<8>> OwnedRaceA;
+    unsigned char ucUseCount;
+
+    bool GetBestMatch(const Role& areRole, const IKeywordFormBase& arActor, const Targets& arTargetA,
+                      bool abFirst, SubgraphIdentifier& arIdentifier, BSFixedString& arGraphName,
+                      PathArena& arAnimationPathA) const;
+};
+
+// src: PC_PDB_2019 0x140031f30
+bool RaceSubGraphData::GetBestMatch(const Role& areRole, const IKeywordFormBase& arActor,
+                                    const Targets& arTargetA, bool abFirst, SubgraphIdentifier& arIdentifier,
+                                    BSFixedString& arGraphName, PathArena& arAnimationPathA) const {
+    unsigned best = -1;
+    unsigned rank = -1;
+    unsigned actorCount = 0;
+    int targetCount = -1;
+    unsigned roleOffset = areRole * 2;
+    unsigned graphIndex = roleOffset | static_cast<unsigned>(abFirst);
+    const SubGraphDataArray& graphs = SubGraphDataArrayA[graphIndex];
+    ActorKeywords actorkeywordA(32);
+    const KeywordFormVTable* methods = *reinterpret_cast<const KeywordFormVTable* const*>(&arActor);
+    methods->CollectKeywords(&arActor, actorkeywordA, false);
+    actorkeywordA.ConditionalRemove(FilterKeywords());
+
+    const BSTArray<unsigned, BSTArrayHeapAllocator>& starts = graphs.ActorKeywordCountStartIndexA;
+    unsigned start = actorkeywordA.GetSize() < starts.size
+                         ? static_cast<unsigned*>(starts.data)[actorkeywordA.GetSize()]
+                         : 0;
+    bool done = false;
+    for (unsigned i = start; i < graphs.size && !done; ++i) {
+        const SubGraphData& graph = graphs[i];
+        const unsigned& actors = graph.ActorKeywordA.size;
+        if (actors >= actorCount && (actors != actorCount || (graph.GetTargetKeywordCount() >= targetCount &&
+                                                              (graph.GetTargetKeywordCount() != targetCount ||
+                                                               rank > graph.uiRank)))) {
+            bool match = actorkeywordA.GetSize() >= graph.ActorKeywordA.size;
+            for (unsigned j = 0; j < graph.ActorKeywordA.size && match; ++j)
+                match = actorkeywordA.Contains(graph.ActorKeywordA[j]);
+            if (match && SubGraphDataUtils_GetAllKeywordsMatch(arTargetA, graph.TargetKeywordA)) {
+                best = i;
+                actorCount = graph.ActorKeywordA.size;
+                targetCount = graph.GetTargetKeywordCount();
+                rank = graph.uiRank;
+            }
+        } else {
+            done = true;
+        }
+    }
+    bool result;
+    if (best != -1) {
+        result = true;
+        arIdentifier = graphs[best].Identifier;
+        arGraphName = graphs[best].GraphName;
+        BSTArray_AppendTo_BSFixedString_8_32(&graphs[best].AnimationPathA, arAnimationPathA);
+    } else {
+        result = false;
+    }
+    return result;
+}
+}   // namespace ns_RaceSubGraphData_GetBestMatch
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140032230
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_RaceSubGraphData_HasSubGraphData {
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+struct MatchCollection;
+struct MatchInput {
+    uint8_t pad[0x50];
+};
+
+bool FUN_0(const MatchCollection* apColl, const MatchInput* apInput);
+
+struct FilterItem {
+    uint8_t pad00[0x18];
+    uint8_t flags;
+};
+
+class FilterItemProvider {
+public:
+    virtual ~FilterItemProvider();
+    virtual void v08();
+    virtual void GetItems(void* apOutArray, bool aFlag);
+};
+
+struct SmallItemArray {
+    uint8_t pad00[0x08];
+    uint32_t capacity;
+    uint32_t pad0C;
+    union {
+        FilterItem** pHeap;
+        FilterItem* aLocal[1];
+    };
+    uint32_t size;
+
+    FilterItem* const* Data() const {
+        return (capacity & 0x80000000U) ? aLocal : pHeap;
+    }
+};
+
+struct BucketEntry {
+    SmallItemArray requiredItems;
+    MatchInput matchInput;
+};
+
+struct Bucket {
+    BucketEntry* entriesData;
+    uint32_t entriesCap;
+    uint32_t pad0C;
+    uint32_t entriesSize;
+    uint32_t pad14;
+    uint32_t* indexData;
+    uint32_t indexCap;
+    uint32_t pad24;
+    uint32_t indexSize;
+    uint32_t pad2C;
+};
+
+struct BucketTable {
+    Bucket buckets[1];
+};
+
+template <typename T>
+class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    ScrapArray(uint32_t aReserve) {
+        if (aReserve) {
+            BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+            InitialReserve(functor, aReserve, sizeof(T));
+        }
+    }
+
+    ~ScrapArray() {
+        if (data) {
+            Deallocate();
+            size = 0;
+        }
+    }
+
+    struct Iterator {
+        T* p;
+        Iterator(T* aP) : p(aP) {}
+        ~Iterator() {}
+        bool operator!=(const Iterator& aOther) const { return p != aOther.p; }
+        T& operator*() const { return *p; }
+        Iterator& operator++() { ++p; return *this; }
+    };
+
+    __forceinline Iterator Begin() {
+        T* p = static_cast<T*>(data);
+        return Iterator((size == 0) ? 0 : p);
+    }
+
+    __forceinline Iterator End() {
+        if (size == 0) {
+            return Iterator(0);
+        }
+        return Iterator(static_cast<T*>(data) + size);
+    }
+
+    __forceinline Iterator RemoveFast(Iterator aIt) {
+        T* buf = static_cast<T*>(data);
+        uint32_t idx = static_cast<uint32_t>(aIt.p - buf);
+        uint32_t rem = size - idx - 1;
+        uint32_t moveCount = (rem < 1U) ? rem : 1U;
+        MoveItems(buf, idx, size - moveCount, moveCount, sizeof(T));
+        --size;
+        return Iterator((size == 0) ? 0 : (static_cast<T*>(data) + idx));
+    }
+
+    __forceinline int32_t Find(const T& aVal) const {
+        int32_t foundIdx = -1;
+        uint32_t k = 0;
+        if (size != 0) {
+            T* p = static_cast<T*>(data);
+            for (; k < size && foundIdx == -1; ++k, ++p) {
+                if (*p == aVal) {
+                    foundIdx = static_cast<int32_t>(k);
+                }
+            }
+        }
+        return foundIdx;
+    }
+};
+
+bool RaceSubGraphData_HasSubGraphData(
+    const BucketTable* apTable,
+    const uint32_t* apIndex,
+    FilterItemProvider* apProvider,
+    const MatchCollection* apMatchColl,
+    bool aFlag)
+{
+    bool found = false;
+    ScrapArray<FilterItem*> items(32);
+    apProvider->GetItems(&items, false);
+
+    ScrapArray<FilterItem*>::Iterator it = items.Begin();
+    while (!found && it != items.End()) {
+        if (static_cast<uint8_t>(~(*it)->flags) & 1) {
+            it = items.RemoveFast(it);
+        } else {
+            ++it;
+        }
+    }
+
+    uint32_t bucketIdx = ((*apIndex) << 1) | static_cast<uint32_t>(aFlag);
+    const Bucket& bucket = apTable->buckets[bucketIdx];
+
+    uint32_t startIdx = (items.size < bucket.indexSize) ? bucket.indexData[items.size] : 0;
+    for (uint32_t i = startIdx; i < bucket.entriesSize && !found; ++i) {
+        const BucketEntry& entry = bucket.entriesData[i];
+        bool match = (items.size >= entry.requiredItems.size);
+        uint32_t j = 0;
+        if (entry.requiredItems.size != 0) {
+            size_t off = 0;
+            for (; j < entry.requiredItems.size && match; ++j, off += sizeof(FilterItem*)) {
+                match = (items.Find(*reinterpret_cast<FilterItem* const*>(reinterpret_cast<const char*>(entry.requiredItems.Data()) + off)) != -1);
+            }
+        }
+        if (match && FUN_0(apMatchColl, &entry.matchInput)) {
+            found = true;
+        } else {
+            found = false;
+        }
+    }
+
+    return found;
+}
+}   // namespace ns_RaceSubGraphData_HasSubGraphData
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140032cc0
-namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
+namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc {
 // The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
 class BSFixedString {
 public:
@@ -1616,7 +2431,7 @@ public:
     }
 
     // Builds the array from the strings of an arena.
-    Unknown_Array* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& aCopy);
+    Unknown_Array* BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& aCopy);
 
     BSTSmallArrayHeapAllocatorCore allocator;
     union {
@@ -1626,7 +2441,7 @@ public:
     BSTArrayBase base;
 };
 
-Unknown_Array* Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& aCopy)
+Unknown_Array* Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& aCopy)
 {
     allocator.capacityAndFlag = 0x80000000;
     BSTArrayBase_ctor(&base);
@@ -1649,10 +2464,116 @@ Unknown_Array* Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_
     }
     return this;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
+}   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc
+
+// @f4 0x140032f90
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_BGSKeyword {
+// src: PC_PDB_2019 0x140032f90
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BGSKeyword;
+
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator {
+public:
+    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(local) : pHeap; }
+    __forceinline const void* QBuffer() const
+    {
+        if (uiCapacity & 0x80000000)
+            return local;
+        else
+            return pHeap;
+    }
+
+    __forceinline unsigned int QAllocSize() const { return uiCapacity & 0x7fffffff; }
+
+    unsigned int uiCapacity;
+    union {
+        void* pHeap;
+        char local[N];
+    };
+};
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    __forceinline T* data() { return static_cast<T*>(this->QBuffer()); }
+    __forceinline const T* data() const { return static_cast<const T*>(this->QBuffer()); }
+
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->QAllocSize() < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->QAllocSize(), auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->QAllocSize(), sizeof(T));
+    }
+
+    __forceinline T* QData() const { if (this->Allocator::data) return static_cast<T*>(this->Allocator::data); return 0; }
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (data() + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return const_cast<BSTArray*>(this)->data();
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return data() + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8> >::AppendTo<const BGSKeyword*, BSTSmallArrayHeapAllocator<8> >(
+    BSTArray<const BGSKeyword*, BSTSmallArrayHeapAllocator<8> >&) const;
+}   // namespace ns_BSTArray_AppendTo_BGSKeyword
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400330c0
-namespace ns_BSTArray_AppendTo_BGSAnimationSubGraphDataSingleton {
+namespace ns_BSTArray_AppendTo_BSFixedString_8_32 {
 // src: PC_PDB_2019 0x1400330c0
 
 class BSFixedString {
@@ -1785,10 +2706,119 @@ bool BSTArray<T, Allocator>::AppendTo(BSTObjectArena<U, Alloc, N>& arDestObjectA
 
 template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::AppendTo<BSFixedString, BSTObjectArenaScrapAlloc, 32>(
     BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>&) const;
-}   // namespace ns_BSTArray_AppendTo_BGSAnimationSubGraphDataSingleton
+}   // namespace ns_BSTArray_AppendTo_BSFixedString_8_32
+
+// @f4 0x1400332a0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8_BSScrapArrayAllocator {
+// src: PC_PDB_2019 0x1400332a0
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& arSource);
+
+    void* pData;
+};
+
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator {
+public:
+    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(local) : pHeap; }
+    __forceinline const void* QBuffer() const
+    {
+        if (uiCapacity & 0x80000000)
+            return local;
+        else
+            return pHeap;
+    }
+
+    unsigned int uiCapacity;
+    union {
+        void* pHeap;
+        char local[N];
+    };
+};
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    __forceinline T* data() { return static_cast<T*>(this->QBuffer()); }
+    __forceinline const T* data() const { return static_cast<const T*>(this->QBuffer()); }
+
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+    __forceinline T* QData() const { if (this->Allocator::data) return static_cast<T*>(this->Allocator::data); return 0; }
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return const_cast<BSTArray*>(this)->data();
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return data() + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::AppendTo<BSFixedString, BSScrapArrayAllocator>(
+    BSTArray<BSFixedString, BSScrapArrayAllocator>&) const;
+}   // namespace ns_BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8_BSScrapArrayAllocator
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1400339b0
-namespace ns_BSTArray_ConditionalRemove_lambda_4a7cacd2_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_4a7cacd2 {
 struct Item { uint8_t pad00[0x18]; uint8_t flags; };
 struct Ctx {
     int operator()(Item* const& e, bool& remove) const {
@@ -1856,10 +2886,10 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_4a7cacd2_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_4a7cacd2
 
 // @f4 0x140033b00
-namespace ns_BSTArray_ConditionalRemove_lambda_cc347b25_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_cc347b25 {
 struct Item { uint8_t pad00[0x18]; uint8_t flags; };
 struct Ctx {
     int operator()(Item* const& e, bool& remove) const {
@@ -1927,379 +2957,4 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_cc347b25_bool
-
-// @f4 0x140033e20
-namespace ns_BSTArray_ConstructItems_BGSAnimationSubGraphDataSingleton {
-class BGSAnimationSubGraphDataSingleton {
-public:
-    enum Role : int;
-};
-class BGSKeyword;
-class BSFixedString;
-struct SubgraphIdentifier;
-template<class T> class BSScrapArray;
-template<class T, unsigned N> class BSTSmallArray;
-struct BSTObjectArenaScrapAlloc;
-template<class T, class A, unsigned N> class BSTObjectArena;
-typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> AnimationPaths;
-typedef BSScrapArray<const BGSKeyword*> Keywords;
-
-extern void SubgraphIdentifier_ctor_void(SubgraphIdentifier*);
-extern void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSTArray_BGSKeyword_BSScrapArrayAllocator(BSTSmallArray<const BGSKeyword*, 1>*, const Keywords&);
-extern void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32(BSTSmallArray<BSFixedString, 1>*, const AnimationPaths&);
-extern void BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString&);
-extern const char* BSFixedString_QString(const BSFixedString* self);
-extern bool BSSubBehaviorUtils_CreateID_BSSubBehaviorUtils(const char* apGraphFilename, const AnimationPaths& arAnimationPathA,
-                          SubgraphIdentifier& arIdentifier);
-extern unsigned CalculateKeywordArrayRank_BSTSmallArray_BGSKeyword_1(const BSTSmallArray<const BGSKeyword*, 1>& arKeywordA);
-
-struct SubgraphIdentifier {
-    unsigned __int64 identifier;
-    SubgraphIdentifier() { SubgraphIdentifier_ctor_void(this); }
-};
-
-class BSFixedString {
-    const char* data;
-public:
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_BSFixedString(this, other); }
-};
-
-template<unsigned N>
-class BSTSmallArrayHeapAllocator {
-    unsigned capacityAndLocalFlag;
-    union {
-        void* heapStorage;
-        unsigned char localStorage[N];
-    };
-};
-
-template<class T, class A>
-class BSTArray : public A, public BSTArrayBase {
-    template<class P, class Q, class R, class S, class U>
-    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0, Q aP1, R aP2, S aP3, U aP4);
-};
-
-template<class T, unsigned N>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N>> {
-public:
-    explicit BSTSmallArray(const BSScrapArray<T>& other) { BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSTArray_BGSKeyword_BSScrapArrayAllocator(this, other); }
-    explicit BSTSmallArray(const AnimationPaths& other) { BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32(this, other); }
-};
-
-struct SubGraphData {
-    SubgraphIdentifier Identifier;
-    BSTSmallArray<const BGSKeyword*, 1> ActorKeywordA, TargetKeywordA;
-    BSTSmallArray<BSFixedString, 1> AnimationPathA;
-    BGSAnimationSubGraphDataSingleton::Role eRole;
-    BSFixedString GraphName;
-    unsigned uiRank, uiOrder;
-    unsigned short OwnedRaceIndex;
-    bool bFirst;
-
-    SubGraphData(const BGSAnimationSubGraphDataSingleton::Role& areRole,
-                 const Keywords& arActorKeywordA, const Keywords& arTargetKeywordA,
-                 const BSFixedString& arGraphName, const AnimationPaths& arAnimationPathA)
-        : ActorKeywordA(arActorKeywordA), TargetKeywordA(arTargetKeywordA), AnimationPathA(arAnimationPathA),
-          eRole(areRole), GraphName(arGraphName), uiRank(0), uiOrder(0), bFirst(false)
-    {
-        BSSubBehaviorUtils_CreateID_BSSubBehaviorUtils(BSFixedString_QString(&GraphName), arAnimationPathA, Identifier);
-        uiRank = CalculateKeywordArrayRank_BSTSmallArray_BGSKeyword_1(ActorKeywordA);
-    }
-};
-
-typedef BGSAnimationSubGraphDataSingleton::Role Role;
-template<> template<>
-// src: PC_PDB_2019 0x140033e20
-void BSTArray<SubGraphData, BSTArrayHeapAllocator>::ConstructItems<const Role&, const Keywords&, const Keywords&,
-                                                                  const BSFixedString&, const AnimationPaths&>(
-    unsigned aiStartIndex, unsigned aiCount, const Role& aP0, const Keywords& aP1, const Keywords& aP2,
-    const BSFixedString& aP3, const AnimationPaths& aP4)
-{
-    SubGraphData* next = static_cast<SubGraphData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++next)
-        new (next) SubGraphData(aP0, aP1, aP2, aP3, aP4);
-}
-}   // namespace ns_BSTArray_ConstructItems_BGSAnimationSubGraphDataSingleton
-
-// @f4 0x140033f20
-namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int {
-// BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
-// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
-class BSTSmallArrayHeapAllocatorCore {
-public:
-    uint32_t capacityAndFlag;
-};
-
-// A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> >, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTSmallArrayHeapAllocatorCore* allocator;
-};
-
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator() and BSTArrayBase::BSTArrayBase().  src: symbol map
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
-void BSTArrayBase_ctor(BSTArrayBase* base) throw();
-
-// A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
-class Unknown_HeapArray {
-public:
-    Unknown_HeapArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// The sub-graph data of one race and one set of keywords.  src: PC_PDB_2019 SubGraphDataArray
-class SubGraphDataArray {
-public:
-    Unknown_HeapArray SubGraphDataA;
-    Unknown_HeapArray ActorKeywordCountStartIndexA;
-};
-
-// A BSTSmallArray<unsigned int, 2>.  src: PC_PDB_2019 BSTSmallArray<unsigned int,2>
-class Unknown_SmallArray {
-public:
-    Unknown_SmallArray()
-    {
-        allocator.capacityAndFlag = 0x80000000;
-        BSTArrayBase_ctor(&base);
-    }
-
-    uint32_t* Data()
-    {
-        uint32_t* pData;
-        if (allocator.capacityAndFlag & 0x80000000) {
-            pData = reinterpret_cast<uint32_t*>(local);
-        } else {
-            pData = static_cast<uint32_t*>(heap);
-        }
-        return pData;
-    }
-
-    void Add(const uint32_t& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacityAndFlag & 0x7fffffff, sizeof(uint32_t));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != 0xffffffff) {
-            uint32_t* slot = Data() + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    BSTSmallArrayHeapAllocatorCore allocator;
-    union {
-        void* heap;
-        uint8_t local[8];
-    };
-    BSTArrayBase base;
-};
-
-// The animation sub-graph data shared by some races.  src: PC_PDB_2019 RaceSubGraphData
-class RaceSubGraphData {
-public:
-    explicit RaceSubGraphData(uint32_t auiRace) : ucUseCount(0) { OwnedRaceA.Add(auiRace); }
-
-    SubGraphDataArray SubGraphDataArrayA[10];
-    Unknown_SmallArray OwnedRaceA;
-    uint8_t ucUseCount;
-};
-
-// A BSTArray<RaceSubGraphData> on the heap allocator.  src: PC_PDB_2019 BSTArray<RaceSubGraphData,BSTArrayHeapAllocator>
-class Unknown : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    // ConstructItems<unsigned int>: builds aiCount items from aiStartIndex on, each from aP0.
-    void BSTArray_ConstructItems_u_int_u_int_u_int(uint32_t aiStartIndex, uint32_t aiCount, uint32_t aP0);
-};
-
-// src: PC_PDB_2019 0x140033f20
-void Unknown::BSTArray_ConstructItems_u_int_u_int_u_int(uint32_t aiStartIndex, uint32_t aiCount, uint32_t aP0)
-{
-    RaceSubGraphData* item = static_cast<RaceSubGraphData*>(data) + aiStartIndex;
-    for (uint32_t i = 0; i < aiCount; ++i) {
-        new (item) RaceSubGraphData(aP0);
-        ++item;
-    }
-}
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_u_int
-
-// @f4 0x140035180
-namespace ns_SubGraphData_dtor {
-// src: PC_PDB_2019 0x140035180
-// SubGraphData::~SubGraphData() (Shared/Animation/BGSAnimationSubGraphDataSingleton.cpp).
-
-// src: symbol map (~BSFixedString is bound)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
-
-// BSTArrayBase destructor (not declared by the shared header yet).
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;    // 00
-    unsigned int bLocal : 1;
-};
-
-// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>: N bytes of local storage, heap beyond that)
-template <unsigned int N>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
-
-    union
-    {
-        void* pHeap;
-        char Local[N];
-    };                               // 08
-};
-
-// src: PC_PDB_2019 (BSTArray<T, Allocator>)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray()
-    {
-        if (this->GetBuffer()) {
-            unsigned int count = this->size;
-            T* items = (T*)this->GetBuffer();
-            for (unsigned int i = 0; i < count; ++i)
-                items[i].~T();
-            this->Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-// src: PC_PDB_2019 (BSTSmallArray<T, N>)
-template <class T, unsigned int N>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
-{
-};
-
-// Defined out of line in the game (0x14002d770).
-template <>
-BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> >::~BSTArray();
-
-class BGSKeyword;
-
-// src: PC_PDB_2019 (SubgraphIdentifier, reduced)
-struct SubgraphIdentifier
-{
-    uint64_t uiID;
-};
-
-// src: PC_PDB_2019 (SubGraphData)
-struct SubGraphData
-{
-    ~SubGraphData();
-
-    SubgraphIdentifier Identifier;                     // 00
-    BSTSmallArray<const BGSKeyword*, 1> ActorKeywordA; // 08
-    BSTSmallArray<const BGSKeyword*, 1> TargetKeywordA;// 20
-    BSTSmallArray<BSFixedString, 1> AnimationPathA;    // 38
-    uint32_t eRole;                                    // 50
-    BSFixedString GraphName;                           // 58
-    unsigned int uiRank;                               // 60
-    unsigned int uiOrder;                              // 64
-    unsigned short OwnedRaceIndex;                     // 68
-    bool bFirst;                                       // 6a
-};
-
-SubGraphData::~SubGraphData()
-{
-}
-}   // namespace ns_SubGraphData_dtor
-
-// @f4 0x140035ce0
-namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems {
-class BSTSmallArrayHeapAllocatorCore;
-extern void BSTArrayBase_dtor(BSTArrayBase* self);
-extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
-
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
-class BSTSmallArrayHeapAllocatorCore {
-    unsigned uiAllocSize : 31;
-    unsigned uiUsingInternalBuffer : 1;
-    union {
-        void* heap;
-        unsigned char local[sizeof(void*)];
-    } Buffer;
-public:
-    void* GetBuffer() { return uiUsingInternalBuffer ? Buffer.local : Buffer.heap; }
-};
-template<class T, unsigned N>
-class BSTSmallArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase {
-public:
-    ~BSTSmallArray() {
-        if (GetBuffer()) {
-            unsigned count = size;
-            T* item = static_cast<T*>(GetBuffer());
-            for (unsigned i = 0; i < count; ++i, ++item)
-                item->~T();
-            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-class BGSKeyword;
-class BGSAnimationSubGraphDataSingleton {
-public:
-    enum Role : int;
-};
-struct SubgraphIdentifier { unsigned __int64 identifier; };
-struct SubGraphData {
-    SubgraphIdentifier Identifier;
-    BSTSmallArray<const BGSKeyword*, 1> ActorKeywordA, TargetKeywordA;
-    BSTSmallArray<BSFixedString, 1> AnimationPathA;
-    BGSAnimationSubGraphDataSingleton::Role eRole;
-    BSFixedString GraphName;
-    unsigned uiRank, uiOrder;
-    unsigned short OwnedRaceIndex;
-    bool bFirst;
-};
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-};
-
-template<>
-// src: PC_PDB_2019 0x140035ce0
-void BSTArray<SubGraphData, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    SubGraphData* item = static_cast<SubGraphData*>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~SubGraphData();
-}
-}   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_DestructItems
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_cc347b25

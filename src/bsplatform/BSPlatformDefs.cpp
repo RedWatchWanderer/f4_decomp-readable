@@ -30,10 +30,10 @@ void* BSPlatform_Xbox_QProductIdW()
 namespace ns_BSPlatform_PS4_QCreationClubStoreCategory {
 // src: reasoned name
 
-extern unsigned char string_2691[];
+extern unsigned char str_CREATIONCLUB[];
 
 void* BSPlatform_PS4_QCreationClubStoreCategory()
 {
-    return string_2691;
+    return str_CREATIONCLUB;
 }
 }   // namespace ns_BSPlatform_PS4_QCreationClubStoreCategory

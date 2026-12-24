@@ -12,13 +12,13 @@
 #include <math.h>
 #include <new>
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Saves the thread's memory-context id, sets a new one and restores it on exit.
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiSavedContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSavedContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiSavedContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSavedContext; }
 
     uint32_t uiSavedContext;
 };

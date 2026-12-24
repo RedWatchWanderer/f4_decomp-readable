@@ -11,14 +11,16 @@
 #include "NiPoint2.h"
 #include "BSTSingletonSDM.h"
 #include "BSIntrusiveRefCounted.h"
+#include <new>
+#include <windows.h>
 
 // @f4 0x14285fa50
 namespace ns_BSMaterialManager_ctor {
 class BSMaterialManager;
-extern BSMaterialManager* BSTSingletonSDMBase_pinstanceS_74;
-extern bool bActive_2;
+extern BSMaterialManager* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
+extern bool bActive;
 template<class T> class BSTSingletonSDMOpStaticBuffer {};
-template<class T,class Op> struct BSTSDMTraits {typedef T Singleton;typedef Op Operations;static void Register(T* value){BSTSingletonSDMBase_pinstanceS_74=value;}};
+template<class T,class Op> struct BSTSDMTraits {typedef T Singleton;typedef Op Operations;static void Register(T* value){BSTSingletonSDMBase_pinstanceS_BSMaterialManager=value;}};
 template<class Traits> struct BSTSingletonSDMBase:public Traits,public Traits::Operations {BSTSingletonSDMBase(){Traits::Register(static_cast<typename Traits::Singleton*>(this));}};
 template<class T,template<class>class Op> class BSTSingletonSDM:public BSTSingletonSDMBase<BSTSDMTraits<T,Op<T> > > {};
 class MemoryManager;
@@ -49,19 +51,19 @@ public:
 BSMaterialManager::BSMaterialManager()
     :ppTable(static_cast<BSShaderMaterial**>(MemoryManager::GetInstance().Allocate(8192*sizeof(BSShaderMaterial*),0,false))),TableSize(8192),Active(0),MaxActive(5461),UniqueCounter(0),Ctrl(0) {
     memset(ppTable,0,TableSize*sizeof(*ppTable));
-    bActive_2=true;
+    bActive=true;
 }
 }   // namespace ns_BSMaterialManager_ctor
 
 // @f4 0x14285fae0
 namespace ns_BSMaterialManager_dtor {
-extern unsigned char bActive_2;
-extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern unsigned char bActive;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 void BSMaterialManager_dtor()
 {
-    bActive_2 = 0;
-    BSTSingletonSDMBase_pinstanceS_74 = 0;
+    bActive = 0;
+    BSTSingletonSDMBase_pinstanceS_BSMaterialManager = 0;
 }
 }   // namespace ns_BSMaterialManager_dtor
 
@@ -115,8 +117,8 @@ public:
   unsigned uiHashKey, uiUniqueCode;
 };
 
-extern BSShaderMaterial deadbeef_2;
-extern bool bActive_2;
+extern BSShaderMaterial deadbeef;
+extern bool bActive;
 extern BSTAtomicValue<unsigned> BSMaterialManagerUtil_RegisterHits, BSMaterialManagerUtil_RegisterMisses;
 
 class BSMaterialManager : public BSTSingletonSDM<BSMaterialManager, BSTSingletonSDMOpStaticBuffer> {
@@ -167,7 +169,7 @@ class BSMaterialManager : public BSTSingletonSDM<BSMaterialManager, BSTSingleton
   __forceinline BSShaderMaterial *RegisterImpl(BSShaderMaterial *apMaterial, bool &abForceUnique,
                                                bool abDefaultGlowmap) {
     BSShaderMaterial *result = 0;
-    if (bActive_2 && apMaterial) {
+    if (bActive && apMaterial) {
       const bool requested = abForceUnique;
       apMaterial->GetRegistrationPolicy(abForceUnique);
       abForceUnique |= requested;
@@ -194,7 +196,7 @@ class BSMaterialManager : public BSTSingletonSDM<BSMaterialManager, BSTSingleton
                 if (empty == ~0u)
                   empty = i;
                 done = true;
-              } else if (entry == &deadbeef_2) {
+              } else if (entry == &deadbeef) {
                 if (empty == ~0u)
                   empty = i;
               } else if (entry->uiHashKey == key) {
@@ -313,8 +315,8 @@ public:
   float kTexCoordOffset[2][2], kTexCoordScale[2][2];
   unsigned uiHashKey, uiUniqueCode;
 };
-extern BSShaderMaterial deadbeef_2;
-extern bool bActive_2;
+extern BSShaderMaterial deadbeef;
+extern bool bActive;
 
 class BSMaterialManager {
   char singleton;
@@ -329,7 +331,7 @@ public:
 
 // src: PC_PDB_2019 0x14285ffa0
 void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
-  if (!bActive_2)
+  if (!bActive)
     return;
   if (_InterlockedDecrement(&apMaterial->refs) != 0)
     return;
@@ -352,7 +354,7 @@ void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
   }
   if (apMaterial->refs == 0) {
     if (found != ~0u) {
-      ppTable[found] = &deadbeef_2;
+      ppTable[found] = &deadbeef;
       --Active;
       _mm_mfence();
     }
@@ -365,3 +367,119 @@ void BSMaterialManager::UnregisterMaterial(BSShaderMaterial *apMaterial) {
   }
 }
 }   // namespace ns_BSMaterialManager_UnregisterMaterial
+
+// @f4 0x1428600e0
+namespace ns_AcquireRead {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
+
+static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
+{
+    return _InterlockedCompareExchange(addr, exchange, comparand);
+}
+
+void AcquireRead(volatile long* lock, uint32_t* spin)
+{
+    long cur = *lock;
+    cur &= 0x7fffffff;
+    for (;;)
+    {
+        long comparand = cur;
+        long exchange = cur + 1;
+        long prev = CompareExchange(lock, exchange, comparand);
+        if (prev == cur)
+        {
+            break;
+        }
+        if (prev < 0)
+        {
+            uint32_t n = *spin;
+            if (n < 10000)
+            {
+                *spin = n + 1;
+                Sleep(0);
+                cur = *lock;
+            }
+            else
+            {
+                Sleep(1);
+                cur = *lock;
+            }
+        }
+        else
+        {
+            cur = prev;
+        }
+        cur &= 0x7fffffff;
+    }
+}
+}   // namespace ns_AcquireRead
+
+// @f4 0x142860190
+namespace ns_AcquireWrite {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+class BSSafeSleep
+{
+public:
+    void DoSleep()
+    {
+        if (uiCounter < 10000) {
+            ++uiCounter;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+
+    unsigned int uiCounter;
+};
+
+template <class T>
+struct BSTAtomicValue
+{
+    T CompareExchange(T aOld, T aNew)
+    {
+        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+    }
+
+    T value;
+};
+
+namespace {
+// src: PC_PDB_2019 0x142860190
+void AcquireWrite(BSTAtomicValue<volatile long>& aCtrl, BSSafeSleep& aSleeper)
+{
+    while (aCtrl.CompareExchange(0, static_cast<long>(0x80000000)) != 0)
+        aSleeper.DoSleep();
+}
+}
+}   // namespace ns_AcquireWrite
+
+// @f4 0x142860210
+namespace ns_TryPromoteToWriteOrReleaseRead {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
+
+// src: PC_PDB_2019 0x142860210
+struct BSSafeSleep { unsigned int uiCounter; };
+template <class T> struct BSTAtomicValue {
+  volatile long value;
+  bool CompareExchange(const volatile unsigned int& aExpected, const volatile unsigned int& aNew) {
+    return (unsigned int)_InterlockedCompareExchange(&value, (long)aNew, (long)aExpected) == 1u;
+  }
+};
+
+bool TryPromoteToWriteOrReleaseRead(BSTAtomicValue<unsigned int volatile>& aCtrl, BSSafeSleep& aSleeper)
+{
+  bool ok = aCtrl.CompareExchange(1u, 0x80000000u);
+  if (!ok) {
+    _InterlockedDecrement(&aCtrl.value);
+    if (aSleeper.uiCounter < 10000) {
+      aSleeper.uiCounter++;
+      Sleep(0);
+    } else {
+      Sleep(1);
+    }
+  }
+  return ok;
+}
+}   // namespace ns_TryPromoteToWriteOrReleaseRead

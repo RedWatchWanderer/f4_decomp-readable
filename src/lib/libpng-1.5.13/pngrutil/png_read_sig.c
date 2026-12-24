@@ -28,9 +28,9 @@ struct png_info_def {
   png_byte signature[8];
 };
 
-extern void png_read_data_2(png_structp, png_bytep, png_size_t);
+extern void png_read_data(png_structp, png_bytep, png_size_t);
 extern int png_sig_cmp(png_const_bytep, png_size_t, png_size_t);
-extern void png_error_2(png_structp, const char *);
+extern void png_error(png_structp, const char *);
 
 void png_read_sig(png_structp png_ptr, png_infop info_ptr)
 {
@@ -44,7 +44,7 @@ void png_read_sig(png_structp png_ptr, png_infop info_ptr)
 
    png_ptr->io_state = 0x11;
 
-   png_read_data_2(png_ptr, &(info_ptr->signature[num_checked]), num_to_check);
+   png_read_data(png_ptr, &(info_ptr->signature[num_checked]), num_to_check);
    png_ptr->sig_bytes = 8;
 
    if (png_sig_cmp(info_ptr->signature, num_checked, num_to_check))
@@ -52,12 +52,12 @@ void png_read_sig(png_structp png_ptr, png_infop info_ptr)
       if (num_checked < 4 &&
           png_sig_cmp(info_ptr->signature, num_checked, num_to_check - 4))
       {
-         png_error_2(png_ptr, "Not a PNG file");
+         png_error(png_ptr, "Not a PNG file");
          __assume(0);
       }
       else
       {
-         png_error_2(png_ptr, "PNG file corrupted by ASCII conversion");
+         png_error(png_ptr, "PNG file corrupted by ASCII conversion");
          __assume(0);
       }
    }

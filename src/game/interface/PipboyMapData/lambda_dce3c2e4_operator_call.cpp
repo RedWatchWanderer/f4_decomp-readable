@@ -139,11 +139,11 @@ public:
     PipboyPrimitiveValue<T>& CreateMember(const BSFixedString& arName, const T& aValue);
 };
 
-extern BGSDefaultObject WorkshopLocRefType_DO_2;  // WorkshopLocRefType_DO
-extern BGSDefaultObject MapMarkerRaider_DO_2;  // MapMarkerRaider_DO
-extern BGSDefaultObject MapMarkerVassal_DO_2;  // MapMarkerVassal_DO
-extern BGSDefaultObject WorkshopPopulation_DO_2;  // WorkshopPopulation_DO
-extern BGSDefaultObject WorkshopHappiness_DO_2;  // WorkshopHappiness_DO
+extern BGSDefaultObject WorkshopLocRefType_DO;  // WorkshopLocRefType_DO
+extern BGSDefaultObject MapMarkerRaider_DO;  // MapMarkerRaider_DO
+extern BGSDefaultObject MapMarkerVassal_DO;  // MapMarkerVassal_DO
+extern BGSDefaultObject WorkshopPopulation_DO;  // WorkshopPopulation_DO
+extern BGSDefaultObject WorkshopHappiness_DO;  // WorkshopHappiness_DO
 extern const BSFixedString PipboyMapData_MarkerIconTypeKeySC;  // PipboyMapData::MarkerIconTypeKeySC
 extern const BSFixedString PipboyMapData_WorkshopOwnedSC;  // PipboyMapData::WorkshopOwnedSC
 extern const BSFixedString PipboyMapData_WorkshopPopulationSC;  // PipboyMapData::WorkshopPopulationSC
@@ -163,14 +163,14 @@ public:
 BSContainer::ForEachResult lambda_dce3c2e47ac3a8c08604a10971c43ac9::operator()(const SpecialRefData& arData) const
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    if (WorkshopLocRefType_DO_2.QForm() && arData.pType == WorkshopLocRefType_DO_2.QForm())
+    if (WorkshopLocRefType_DO.QForm() && arData.pType == WorkshopLocRefType_DO.QForm())
     {
         TESObjectREFR* pRefr = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(arData.RefData.iRefID));
         if (pRefr && pRefr->cFormType == 0x40)
         {
             // Q14: explicit locals keep the raider/vassal default-object loads ahead of GetMember
-            BGSKeyword* pRaiderKeyword = static_cast<BGSKeyword*>(MapMarkerRaider_DO_2.QForm());
-            BGSKeyword* pVassalKeyword = static_cast<BGSKeyword*>(MapMarkerVassal_DO_2.QForm());
+            BGSKeyword* pRaiderKeyword = static_cast<BGSKeyword*>(MapMarkerRaider_DO.QForm());
+            BGSKeyword* pVassalKeyword = static_cast<BGSKeyword*>(MapMarkerVassal_DO.QForm());
             PipboyPrimitiveValue<unsigned int>* pIconType = rlocationObj.GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyMapData_MarkerIconTypeKeySC);
             if (pRefr->HasKeyword(pRaiderKeyword, 0))
                 *pIconType = 0x42;
@@ -182,9 +182,9 @@ BSContainer::ForEachResult lambda_dce3c2e47ac3a8c08604a10971c43ac9::operator()(c
             rlocationObj.CreateMember<bool>(PipboyMapData_WorkshopOwnedSC,
                 fabsf(pRefr->GetActorValue(*pPlayerOwned)) > 0.0001f);
             rlocationObj.CreateMember<unsigned int>(PipboyMapData_WorkshopPopulationSC,
-                static_cast<int>(pRefr->GetBaseActorValue(*static_cast<ActorValueInfo*>(WorkshopPopulation_DO_2.QForm()))));
+                static_cast<int>(pRefr->GetBaseActorValue(*static_cast<ActorValueInfo*>(WorkshopPopulation_DO.QForm()))));
             rlocationObj.CreateMember<float>(PipboyMapData_WorkshopHappinessPctSC,
-                pRefr->GetActorValue(*static_cast<ActorValueInfo*>(WorkshopHappiness_DO_2.QForm())));
+                pRefr->GetActorValue(*static_cast<ActorValueInfo*>(WorkshopHappiness_DO.QForm())));
         }
         result = BSContainer::Stop;
     }

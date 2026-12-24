@@ -13,7 +13,7 @@ namespace ns_BGSProcedureActivateExecState_RecycleChildren {
 
 extern "C" {
     __declspec(thread) extern uint32_t Macros_BSMeshCombinerComputeShader;
-    __declspec(thread) extern uint32_t etMemContextS_2;
+    __declspec(thread) extern uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer;
 }
@@ -78,7 +78,7 @@ public:
 
 extern void AttachReference_UnregisterSink(void* p);
 extern void TESObjectREFR_Events_UnregisterForFurniture(void* p);
-extern BGSProcedureActivateExecState_Factory* BSTFactoryManager_GetFactory_BGSAIWorldLocation(void* mgr, const uint64_t& key);
+extern BGSProcedureActivateExecState_Factory* BSTFactoryManager_GetFactory_IAIWorldLocation(void* mgr, const uint64_t& key);
 
 class BGSProcedureActivateExecState {
 public:
@@ -98,8 +98,8 @@ public:
 
 struct ScopedMemCtx {
     uint32_t prev;
-    ScopedMemCtx(uint32_t ctx) : prev(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~ScopedMemCtx() { etMemContextS_2 = prev; }
+    ScopedMemCtx(uint32_t ctx) : prev(etMemContextS) { etMemContextS = ctx; }
+    ~ScopedMemCtx() { etMemContextS = prev; }
 };
 
 void BGSProcedureActivateExecState::RecycleChildren()
@@ -121,7 +121,7 @@ void BGSProcedureActivateExecState::RecycleChildren()
     if (loc) {
         const uint64_t& key = loc->vb8();
         typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> FactoryMgrT;
-        BGSProcedureActivateExecState_Factory* fac = BSTFactoryManager_GetFactory_BGSAIWorldLocation(&BSTSingletonImplicit<FactoryMgrT>::QInstance(), key);
+        BGSProcedureActivateExecState_Factory* fac = BSTFactoryManager_GetFactory_IAIWorldLocation(&BSTSingletonImplicit<FactoryMgrT>::QInstance(), key);
         if (fac) {
             fac->v10(loc);
         }
@@ -393,7 +393,7 @@ void SwitchFromPowerArmorStart(Actor& arActor);
 BGSKeyword* PowerArmor_GetFurnitureKeyword();
 
 // `anonymous namespace'::ShouldExitPowerArmor
-bool ShouldExitPowerArmor_BGSProcedureActivate(Actor& arActor, ObjectRefHandle aTarget);
+bool ShouldExitPowerArmor(Actor& arActor, ObjectRefHandle aTarget);
 
 struct BGSProcessParams {
     Actor* pActor;       // 00
@@ -499,7 +499,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
             NiPointer<TESObjectREFR> sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);
             if (sptarget) {
-                if (ShouldExitPowerArmor_BGSProcedureActivate(*pActor, htarget)) {
+                if (ShouldExitPowerArmor(*pActor, htarget)) {
                     PowerArmor::SwitchFromPowerArmorStart(*pActor);
                     iNumToActivate = 0;
                 } else if (pLocation->IsActorAtLocation(pActor)) {
@@ -584,14 +584,14 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
 
 // @f4 0x1406c66b0
 namespace ns_BGSProcedureActivateExecState_SetLocationFromTarget {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned id) : previous(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : previous(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 class BSHandleRefObject {
@@ -691,7 +691,7 @@ public:
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16,
                           BSTSingletonImplicit>
     LocationFactoryManager;
-extern LocationFactoryManager &BSTSingletonImplicit_QInstance_BGSAIWorldLocation();
+extern LocationFactoryManager &BSTSingletonImplicit_QInstance_IAIWorldLocation();
 
 class BGSAIWorldLocationRefRadius : public IAIWorldLocation {
 public:
@@ -778,7 +778,7 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
     const IAIWorldLocation *pOld = pLocation;
     if (pOld) {
       const IBSTCreator<IAIWorldLocation> *pFactory =
-          BSTSingletonImplicit_QInstance_BGSAIWorldLocation().GetFactory(
+          BSTSingletonImplicit_QInstance_IAIWorldLocation().GetFactory(
               pOld->GetFactoryName());
       if (pFactory)
         pFactory->Destroy(const_cast<IAIWorldLocation *>(pOld));
@@ -800,13 +800,13 @@ class AIWorldLocationContext;
 class BGSPackageDataList;
 class Actor;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previousContext; }
+    explicit ScopedMemoryContext(uint32_t context) : previousContext(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previousContext; }
 
 private:
     uint32_t previousContext;
@@ -953,7 +953,7 @@ void BGSProcedureActivateExecState::AdvanceToNextTargetOrSetProcedureComplete(BG
 #pragma push_macro("V1")
 #pragma push_macro("V16")
 #pragma push_macro("V4")
-namespace ns_BGSProcedureActivateExecState_ProcessEvent_AttachReference_Event_BSTEventSource_AttachReference_Event {
+namespace ns_BGSProcedureActivateExecState_ProcessEvent_AttachReference {
 class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject() throw();
@@ -1070,14 +1070,14 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct ScopedMemoryContext {
   unsigned int saved;
-  explicit ScopedMemoryContext(unsigned int context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  explicit ScopedMemoryContext(unsigned int context) throw() : saved(etMemContextS) { etMemContextS = context; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 };
 
-extern void operator_delete_void(void *apPtr) throw();
+extern void operator_delete_BGSAIWorldLocation(void *apPtr) throw();
 
 enum BSEventNotifyControl { BSEVENT_CONTINUE, BSEVENT_STOP };
 template <class Event> class BSTEventSource;
@@ -1109,7 +1109,7 @@ public:
   struct ActivationCompletionInfo {
     ObjectRefHandle hActor;
     ObjectRefHandle hTarget;
-    static void operator delete(void *p) throw() { operator_delete_void(p); }
+    static void operator delete(void *p) throw() { operator_delete_BGSAIWorldLocation(p); }
   };
   char DeferredPathHelper[0x18];
   void *pActivateItem;
@@ -1162,27 +1162,27 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const AttachRef
   }
   return BSEVENT_CONTINUE;
 }
-}   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_AttachReference_Event_BSTEventSource_AttachReference_Event
+}   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_AttachReference
 #pragma pop_macro("V1")
 #pragma pop_macro("V16")
 #pragma pop_macro("V4")
 
 // @f4 0x1406c6b90
-namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent_BSTEventSource_TESFurnitureEvent {
+namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent {
 class HandleManager;
 
 // src: reasoned name (the memory context of the current thread; 0x70 is the context used here)
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // src: reasoned name (switches the thread's memory context for its scope and restores the previous one)
 struct ScopedMemoryContext
 {
     explicit ScopedMemoryContext(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = iPrevious; }
+    ~ScopedMemoryContext() { etMemContextS = iPrevious; }
 
     int32_t iPrevious;
 };
@@ -1384,7 +1384,7 @@ BSEventNotifyControl BGSProcedureActivateExecState::ProcessEvent(const TESFurnit
     }
     return BSEVENT_CONTINUE;
 }
-}   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent_BSTEventSource_TESFurnitureEvent
+}   // namespace ns_BGSProcedureActivateExecState_ProcessEvent_TESFurnitureEvent
 
 // @f4 0x1406c7250
 namespace ns_ShouldExitPowerArmor {

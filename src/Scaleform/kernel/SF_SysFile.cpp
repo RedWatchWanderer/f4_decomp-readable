@@ -6,8 +6,47 @@
 #include <new>
 #include <xmmintrin.h>
 
+// @f4 0x14235a2a0
+namespace f4m_14235a2a0 {
+// src: expat 2.1.0 xmlparse.c (the version string "expat_2.1.0" is in the executable)
+
+struct BLOCK;
+struct ENCODING;
+struct XML_Memory_Handling_Suite;
+
+struct STRING_POOL {
+  BLOCK *blocks;
+  BLOCK *freeBlocks;
+  const char *end;
+  char *ptr;
+  char *start;
+  const XML_Memory_Handling_Suite *mem;
+};
+
+enum XML_Error {
+  XML_ERROR_NONE = 0,
+  XML_ERROR_NO_MEMORY = 1
+};
+
+unsigned int appendAttributeValue(void *parser, const ENCODING *enc, unsigned char isCdata, const char *ptr, const char *end, STRING_POOL *pool);
+unsigned char poolGrow(STRING_POOL *pool);
+
+int storeAttributeValue(void *parser, const ENCODING *enc, unsigned char isCdata, const char *ptr, const char *end, STRING_POOL *pool)
+{
+  XML_Error result = (XML_Error)appendAttributeValue(parser, enc, isCdata, ptr, end, pool);
+  if (result)
+    return result;
+  if (!isCdata && pool->ptr - pool->start != 0 && pool->ptr[-1] == 0x20)
+    --pool->ptr;
+  if (pool->ptr == pool->end && !poolGrow(pool))
+    return XML_ERROR_NO_MEMORY;
+  *pool->ptr++ = 0;
+  return XML_ERROR_NONE;
+}
+}   // namespace f4m_14235a2a0
+
 // @f4 0x14235e7f0
-namespace ns_Scaleform_SysFile_ctor_Scaleform_String_int_int {
+namespace ns_Scaleform_SysFile_ctor_String {
 extern "C" {
     extern void* Scaleform_RefCountImplCore_vftable;
     extern float Scaleform_SysFile_vftable;
@@ -21,7 +60,7 @@ struct RefCountImplCore_Scaleform {
     void* unk10;
 };
 
-extern "C" RefCountImplCore_Scaleform* Scaleform_SysFile_ctor_Scaleform_String_int_int(RefCountImplCore_Scaleform* self)
+extern "C" RefCountImplCore_Scaleform* Scaleform_SysFile_ctor_String(RefCountImplCore_Scaleform* self)
 {
     self->vtable = &Scaleform_RefCountImplCore_vftable;
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -32,7 +71,7 @@ extern "C" RefCountImplCore_Scaleform* Scaleform_SysFile_ctor_Scaleform_String_i
     Scaleform_SysFile_Open(self);
     return self;
 }
-}   // namespace ns_Scaleform_SysFile_ctor_Scaleform_String_int_int
+}   // namespace ns_Scaleform_SysFile_ctor_String
 
 // @f4 0x14235e8f0
 namespace ns_Scaleform_DelegatedFile_scalar_deleting_dtor {
@@ -791,7 +830,7 @@ public:
 
 Loaded* Scaleform_FileFILEOpen(void* source, uint32_t flags, int mode);
 void Scaleform_RefCountImpl_Release(Loaded* object);
-Loaded* Scaleform_BufferedFile_ctor_Scaleform_File(void* memory, Loaded* inner);
+Loaded* Scaleform_BufferedFile_ctor_File(void* memory, Loaded* inner);
 
 struct Loader {
     uint8_t pad[0x10];
@@ -813,7 +852,7 @@ bool Scaleform_SysFile_Open(Loader* self, void* source, uint32_t flags, int mode
     if (self->object && self->object->IsValid()) {
         if (flags & 0x20) {
             void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x38, 0);
-            self->Set(memory ? Scaleform_BufferedFile_ctor_Scaleform_File(memory, self->object) : 0);
+            self->Set(memory ? Scaleform_BufferedFile_ctor_File(memory, self->object) : 0);
         }
         return true;
     }

@@ -48,7 +48,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;                        // BSUntypedPointerHandle<21,5>::hNull
-extern __declspec(thread) unsigned int etMemContextS_2;              // the current thread's memory context
+extern __declspec(thread) unsigned int etMemContextS;              // the current thread's memory context
 
 namespace BSContainer
 {
@@ -207,12 +207,12 @@ template <class K, class V, class P> struct BSTScatterTableEntry
 template <class E> struct BSTScatterTableHeapAllocator {};
 template <class K, class V, class P, class H, class A, unsigned int uiMin> struct BSTScatterTableTraits {};
 
-extern const unsigned int BSTScatterTableKernel_deadbeef_12;                           // BSTScatterTable's end-of-chain marker
+extern const unsigned int BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;                           // BSTScatterTable's end-of-chain marker
 
 template <class TTraits> class BSTScatterTableBase
 {
 public:
-    BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(&BSTScatterTableKernel_deadbeef_12), pTable(0) {}
+    BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy), pTable(0) {}
 
     unsigned int uiPad;                 // 0x0
     unsigned int uiCapacity;            // 0x4
@@ -367,8 +367,8 @@ template <> BSTScrapSet<unsigned int>::BSTScrapSet(unsigned int auiReserve);
 class AutoMemContext
 {
 public:
-    AutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AutoMemContext() { etMemContextS_2 = uiPrevious; }
+    AutoMemContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiPrevious; }
 
     unsigned int uiPrevious;
 };
@@ -407,7 +407,7 @@ class Calendar
 public:
     unsigned int GetHoursPassed() const;
 };
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 // ---- forms ----
 
@@ -679,7 +679,7 @@ extern NiPointer<PlayerCharacter> pPlayer;
 class TESBoundObject : public TESForm
 {
 };
-extern TESBoundObject* pXMarker_2;                              // the default marker base object
+extern TESBoundObject* pXMarker;                              // the default marker base object
 
 class TESNPC : public TESBoundObject
 {
@@ -843,7 +843,7 @@ public:
     unsigned char Data000[0x68];
     BSTArray<TESForm*, BSTArrayHeapAllocator> FormArraysA[159];   // 0x68
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class TES
 {
@@ -856,7 +856,7 @@ extern TES* tes;
 class ActorHandleArray : public BSTArray<ActorHandle, BSTArrayHeapAllocator>
 {
 public:
-    void BSTArray_ForEach_TESQuest(const CheckRefAgainstConditionsFunc& arFunctor);   // ForEach<CheckRefAgainstConditionsFunc>
+    void BSTArray_ForEach_Actor_CheckRefAgainstConditionsFunc(const CheckRefAgainstConditionsFunc& arFunctor);   // ForEach<CheckRefAgainstConditionsFunc>
 };
 
 class ProcessLists
@@ -867,7 +867,7 @@ public:
     unsigned char Data000[0xa0];
     ActorHandleArray* pLoadedActorsA;   // 0xa0
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class BGSStoryEvent
 {
@@ -1302,11 +1302,11 @@ struct SharedConditionCache
 
 extern FindRefConditionalStateData TimedStateData;                  // the state kept between timed updates
 extern FindRefConditionalStateData LocalStateData;                  // the state of a search done in one go
-SharedConditionCache* FindCacheForConditions_TESCondition(TESCondition* apConditions);   // FindCacheForConditions
-void AddConditionCache_TESQuest(TESCondition* apConditions, const ObjectRefHandleArray& arGoodRefsA, const UnloadedNPCArray& arGoodUnloadedDataA);   // AddConditionCache
-unsigned int MaxInitialHelper_TESQuest(BGSRefAlias* apAlias, unsigned int auiCount, ObjectRefHandleSmallArray* apOutRefCollA);   // MaxInitialHelper
+SharedConditionCache* FindCacheForConditions(TESCondition* apConditions);   // FindCacheForConditions
+void AddConditionCache(TESCondition* apConditions, const ObjectRefHandleArray& arGoodRefsA, const UnloadedNPCArray& arGoodUnloadedDataA);   // AddConditionCache
+unsigned int MaxInitialHelper(BGSRefAlias* apAlias, unsigned int auiCount, ObjectRefHandleSmallArray* apOutRefCollA);   // MaxInitialHelper
 void ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(CheckRefAgainstConditionsFunc& arFunctor, TESObjectCELL* apFirstCell, TESWorldSpace* apFirstWorld, unsigned int auiFirstKey);   // ForEachPersistentCellReference
-void QuickSort_TESQuest(ObjectRefHandleArray& arRefsA, const CompareRefDistanceFunc& arLess);   // QuickSort
+void QuickSort_lambda_f1dca098(ObjectRefHandleArray& arRefsA, const CompareRefDistanceFunc& arLess);   // QuickSort
 
 // src: PC_PDB_2019 0x1405e0950
 ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandleSmallArray* apOutRefCollA, const BGSStoryEvent* apTriggerEvent,
@@ -1341,7 +1341,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         if (!bclear && spref->GetDeleted())
                         {
                             Actor* pactor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
-                            bclear = !pactor || !pactor->GetRefRespawns() || !pactor->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false);
+                            bclear = !pactor || !pactor->GetRefRespawns() || !pactor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false);
                         }
                         if (bclear)
                             hresult = BSUntypedPointerHandle_21_5_hNull;
@@ -1389,7 +1389,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     plocation->ForEachSpecialRef(FindUnloadedSpecialRefsForRefType);
 
                     unsigned int uinum = gooddataA.QSize();
-                    unsigned int uimax = MaxInitialHelper_TESQuest(apAlias, uinum, apOutRefCollA);
+                    unsigned int uimax = MaxInitialHelper(apAlias, uinum, apOutRefCollA);
                     FormIDSet pickedIDA;
                     while (uinum && uimax)
                     {
@@ -1407,7 +1407,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                                 AutoMemContext memcontext(100);
                                 spref = new TESObjectREFR;
                                 TESForm_SetTemporary(spref);
-                                spref->SetObjectReference(pXMarker_2);
+                                spref->SetObjectReference(pXMarker);
                                 spref->SetFormID(gooddataA[uipick].uiFormID, true);
                                 spref->spExtraList.pPtr->SetLocation(plocation);
                                 spref->SetEditorLocation(plocation);
@@ -1449,7 +1449,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     unsigned int uinum = goodrefsA.QSize();
                     if (uinum)
                     {
-                        unsigned int uimax = MaxInitialHelper_TESQuest(apAlias, uinum, apOutRefCollA);
+                        unsigned int uimax = MaxInitialHelper(apAlias, uinum, apOutRefCollA);
                         while (uimax && uinum)
                         {
                             const unsigned int uipick = BSRandom::UnsignedInt(uinum);
@@ -1502,7 +1502,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         spref->spExtraList.pPtr->ForEachLinkedRef(checker);
 
                     unsigned int uinum = goodrefsA.QSize();
-                    unsigned int uimax = MaxInitialHelper_TESQuest(apAlias, uinum, apOutRefCollA);
+                    unsigned int uimax = MaxInitialHelper(apAlias, uinum, apOutRefCollA);
                     while (uimax && uinum)
                     {
                         const unsigned int uipick = BSRandom::UnsignedInt(uinum);
@@ -1546,7 +1546,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 NiPointer<TESObjectREFR> spcreateatref(QSmartPointer(DoGetAliasedRef(apAlias->QCreateAtAliasID())));
                 if (spcreateatref && bcreate)
                 {
-                    unsigned int uimax = MaxInitialHelper_TESQuest(apAlias, 1, apOutRefCollA);
+                    unsigned int uimax = MaxInitialHelper(apAlias, 1, apOutRefCollA);
                     while (uimax)
                     {
                         --uimax;
@@ -1614,7 +1614,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     data.pNPC = apAlias->QUniqueActor();
                     FindUnloadedUniqueActorForAliasVisitor unloadedfinder(data, apAlias);
                     LocationUnloadedUniqueActorFunctor findlocation(unloadedfinder);
-                    BSTSingletonSDMBase_pinstanceS_17->ForEachFormOfType(TESDataHandler::FORM_LOCATION, findlocation);
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(TESDataHandler::FORM_LOCATION, findlocation);
                     data.pLocation = findlocation.pLocation;
                     if (unloadedfinder.bFound && data.uiFormID)
                     {
@@ -1639,7 +1639,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 FindRefConditionalStateData& state = apTimer ? TimedStateData : LocalStateData;
                 if (data.QCacheConditions() && apAlias->pConditions && apTimer && !state.bFillingCache)
                 {
-                    SharedConditionCache* pcache = FindCacheForConditions_TESCondition(apAlias->pConditions);
+                    SharedConditionCache* pcache = FindCacheForConditions(apAlias->pConditions);
                     if (pcache)
                     {
                         pcache->GoodRefsA.CopyTo(state.GoodRefsA);
@@ -1683,14 +1683,14 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         if (!apAlias->QActorsOnly())
                             tes->ForEachLoadedReference(state.ConditionChecker, pfirstcell);
                         else
-                            BSTSingletonSDMBase_pinstanceS_15->pLoadedActorsA->BSTArray_ForEach_TESQuest(state.ConditionChecker);
+                            BSTSingletonSDMBase_pinstanceS_ProcessLists->pLoadedActorsA->BSTArray_ForEach_Actor_CheckRefAgainstConditionsFunc(state.ConditionChecker);
                     }
                     else if (!apAlias->QLoadedOnly())
                     {
                         if (!apAlias->QActorsOnly())
                             ForEachPersistentCellReference_CheckRefAgainstConditionsFunc(state.ConditionChecker, pfirstcell, pfirstworld, uifirstkey);
                         else
-                            BSTSingletonSDMBase_pinstanceS_15->ForAllActors(state.ConditionChecker);
+                            BSTSingletonSDMBase_pinstanceS_ProcessLists->ForAllActors(state.ConditionChecker);
                     }
                     else
                     {
@@ -1721,7 +1721,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     if (!apAlias->QLoadedOnly())
                     {
                         CheckUnloadedRefsFunctor func(state, apAlias, this, apTimer);
-                        BSTSingletonSDMBase_pinstanceS_17->ForEachFormOfType(TESDataHandler::FORM_LOCATION, func);
+                        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(TESDataHandler::FORM_LOCATION, func);
                         if (!state.pTimedOutLocation)
                             state.bCheckedUnloaded = true;
                     }
@@ -1734,7 +1734,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                 if (state.bCheckedLoaded && state.bCheckedUnloaded && state.bCheckedAttached)
                 {
                     if (state.bFillingCache)
-                        AddConditionCache_TESQuest(apAlias->pConditions, state.GoodRefsA, state.GoodUnloadedDataA);
+                        AddConditionCache(apAlias->pConditions, state.GoodRefsA, state.GoodUnloadedDataA);
 
                     NiPointer<TESObjectREFR> spcloseref;
                     if (!apAlias->QClosest())
@@ -1753,10 +1753,10 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     if (spcloseref)
                     {
                         const unsigned int uinum = state.GoodRefsA.QSize();
-                        unsigned int uimax = MaxInitialHelper_TESQuest(apAlias, uinum, apOutRefCollA);
+                        unsigned int uimax = MaxInitialHelper(apAlias, uinum, apOutRefCollA);
                         if (uimax > 1)
                         {
-                            QuickSort_TESQuest(state.GoodRefsA, CompareRefDistanceFunc(spcloseref));
+                            QuickSort_lambda_f1dca098(state.GoodRefsA, CompareRefDistanceFunc(spcloseref));
                             BSTScrapSet<ObjectRefHandle> pickedset(uinum);
                             unsigned int i = 0;
                             while (uimax && i < uinum)
@@ -1805,7 +1805,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                     else
                     {
                         unsigned int uinum = state.GoodRefsA.QSize() + state.GoodUnloadedDataA.QSize();
-                        unsigned int uimax = MaxInitialHelper_TESQuest(apAlias, uinum, apOutRefCollA);
+                        unsigned int uimax = MaxInitialHelper(apAlias, uinum, apOutRefCollA);
                         BSTScrapSet<unsigned int> pickedIDA(uinum);
                         while (uinum && uimax)
                         {

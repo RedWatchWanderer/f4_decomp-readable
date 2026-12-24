@@ -27,7 +27,7 @@ struct MovementStateFollowPath
     float DoGetMovementSpeed() const;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float NiPoint3_UNIT_Y;
@@ -51,7 +51,7 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
             NiMatrix3 mat;
             MovementUtils_ComputeRotationFromEulerAngles(angles.z, angles.x, angles.y, mat);
             NiPoint3 vel;
-            vel.x = NiPoint3_ZERO_2;
+            vel.x = NiPoint3_ZERO;
             vel.y = NiPoint3_ZERO_y;
             vel.z = NiPoint3_ZERO_z;
             float f = 0.0f;

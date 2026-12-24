@@ -8,7 +8,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x140797970
-namespace ns_PathingRequestOptimalLocation_ctor_void {
+namespace ns_PathingRequestOptimalLocation_ctor {
 struct Object
 {
 	void** pVtable;
@@ -19,11 +19,11 @@ struct Object
 	unsigned int u14c;
 };
 extern void* PathingRequestOptimalLocation_vftable[];
-void PathingRequest_ctor_void(Object* apThis);
+void PathingRequest_ctor(Object* apThis);
 
-Object* PathingRequestOptimalLocation_ctor_void(Object* apThis)
+Object* PathingRequestOptimalLocation_ctor(Object* apThis)
 {
-	PathingRequest_ctor_void(apThis);
+	PathingRequest_ctor(apThis);
 	apThis->pVtable = PathingRequestOptimalLocation_vftable;
 	apThis->u140 = 0x43000000;
 	apThis->u144 = 0x45000000;
@@ -31,10 +31,10 @@ Object* PathingRequestOptimalLocation_ctor_void(Object* apThis)
 	apThis->u14c = 0x45000000;
 	return apThis;
 }
-}   // namespace ns_PathingRequestOptimalLocation_ctor_void
+}   // namespace ns_PathingRequestOptimalLocation_ctor
 
 // @f4 0x1407979c0
-namespace ns_PathingRequestOptimalLocation_ctor_PathingRequestOptimalLocation {
+namespace ns_PathingRequestOptimalLocation_ctor_2 {
 struct Object
 {
 	void** pVtable;
@@ -54,12 +54,12 @@ struct Source
 	unsigned int u14c;
 };
 
-void PathingRequest_ctor_PathingRequest(Object* apThis, Source* apOther);
+void PathingRequest_ctor_2(Object* apThis, Source* apOther);
 extern void* PathingRequestOptimalLocation_vftable[];
 
-Object* PathingRequestOptimalLocation_ctor_PathingRequestOptimalLocation(Object* apThis, Source* apOther)
+Object* PathingRequestOptimalLocation_ctor_2(Object* apThis, Source* apOther)
 {
-	PathingRequest_ctor_PathingRequest(apThis, apOther);
+	PathingRequest_ctor_2(apThis, apOther);
 	apThis->pVtable = PathingRequestOptimalLocation_vftable;
 	apThis->u140 = apOther->u140;
 	apThis->u144 = apOther->u144;
@@ -67,7 +67,7 @@ Object* PathingRequestOptimalLocation_ctor_PathingRequestOptimalLocation(Object*
 	apThis->u14c = apOther->u14c;
 	return apThis;
 }
-}   // namespace ns_PathingRequestOptimalLocation_ctor_PathingRequestOptimalLocation
+}   // namespace ns_PathingRequestOptimalLocation_ctor_2
 
 // @f4 0x140797a30
 namespace ns_PathingRequestOptimalLocation_operator_assign {
@@ -159,13 +159,13 @@ void PathingRequestOptimalLocation::CopyTo(PathingRequestOptimalLocation* a_targ
 // @f4 0x140797ac0
 namespace ns_PathingRequestOptimalLocation_GetType {
 extern int icrc_PathingRequestOptimalLocation;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestOptimalLocation_GetType()
 {
     if (icrc_PathingRequestOptimalLocation == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
     }
     return icrc_PathingRequestOptimalLocation;
 }
@@ -174,13 +174,13 @@ int PathingRequestOptimalLocation_GetType()
 // @f4 0x140797b00
 namespace ns_PathingRequestOptimalLocation_GetClassType {
 extern int icrc_PathingRequestOptimalLocation;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestOptimalLocation_GetClassType()
 {
     if (icrc_PathingRequestOptimalLocation == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
     }
     return icrc_PathingRequestOptimalLocation;
 }
@@ -272,10 +272,10 @@ struct PathingFactoryManager {
     }
 };
 
-extern const PathingFactoryDispatch AutoRegisterFactory_vftable_117;
-extern const PathingFactoryDispatch AutoRegisterCreator_vftable_87;
-extern PathingFactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-extern void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(PathingFactoryTable* table, const uint32_t& key,
+extern const PathingFactoryDispatch AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
+extern const PathingFactoryDispatch AutoRegisterCreator_vftable_PathingRequestOptimalLocation;
+extern PathingFactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
+extern void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(PathingFactoryTable* table, const uint32_t& key,
                         OptimalLocationFactory* const& factory);
 
 struct OptimalLocationFactory {
@@ -285,10 +285,10 @@ struct OptimalLocationFactory {
 };
 
 OptimalLocationFactory* OptimalLocationFactory::AutoRegisterCreator_ctor_PathingRequestOptimalLocation(const uint32_t& key) {
-    dispatch = &AutoRegisterFactory_vftable_117;
+    dispatch = &AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
     OptimalLocationFactory* registeredFactory = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(&BSTSingletonImplicit_QInstance_QuestPathingRequest()->GetTable(), key, registeredFactory);
-    dispatch = &AutoRegisterCreator_vftable_87;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->GetTable(), key, registeredFactory);
+    dispatch = &AutoRegisterCreator_vftable_PathingRequestOptimalLocation;
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_PathingRequestOptimalLocation
@@ -317,7 +317,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -327,7 +327,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -341,14 +341,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestOptimalLocation, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestOptimalLocation
 
 // @f4 0x140797cb0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation {
-extern const uint8_t AutoRegisterFactory_vftable_117;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_15;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestOptimalLocation;
 
 struct Factory {
     const void* vtable;
@@ -364,11 +364,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation(Factory* factory, uint32_t id)
@@ -379,14 +379,14 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocati
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_117;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestOptimalLocation;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_15;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestOptimalLocation;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation
@@ -554,7 +554,7 @@ extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-void PathingRequest_ctor_void(uint64_t);
+void PathingRequest_ctor(uint64_t);
 
 uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Create(void)
 
@@ -566,7 +566,7 @@ uint64_t * BSTDerivedCreator_PathingRequestOptimalLocation_BSPathingRequest_Crea
   }
   destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x150),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != (uint64_t *)0x0) {
-    PathingRequest_ctor_void((uint64_t)(destination1));
+    PathingRequest_ctor((uint64_t)(destination1));
     *(uint32_t *)(destination1 + 0x28) = 0x43000000;
     *destination1 = (uint64_t)PathingRequestOptimalLocation_vftable;
     *(uint32_t *)((int64_t)destination1 + 0x144) = 0x45000000;
@@ -671,7 +671,7 @@ namespace ns_init_autoRegisterPathingRequestOptimalLocation {
 extern int icrc_PathingRequestOptimalLocation;
 extern unsigned char autoRegisterPathingRequestOptimalLocation[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestOptimalLocation();
 
@@ -679,7 +679,7 @@ void init_autoRegisterPathingRequestOptimalLocation()
 {
     if (icrc_PathingRequestOptimalLocation == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestOptimalLocation, "PathingRequestOptimalLocation", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocation(autoRegisterPathingRequestOptimalLocation, icrc_PathingRequestOptimalLocation);
     atexit_atonexit(atexit_autoRegisterPathingRequestOptimalLocation);

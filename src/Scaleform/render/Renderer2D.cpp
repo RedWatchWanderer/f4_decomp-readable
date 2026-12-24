@@ -103,7 +103,7 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_Renderer2D(void* apArg1, int a
 }   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Renderer2D
 
 // @f4 0x142142140
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Renderer2D {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_65 {
 struct Object;
 
 struct Object
@@ -126,7 +126,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Renderer2D(void* apArg1, int apArg2)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_65(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -135,7 +135,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Renderer2D(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Renderer2D
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_65
 
 // @f4 0x142142180
 namespace ns_Scaleform_Render_Renderer2D_scalar_deleting_dtor {
@@ -220,7 +220,7 @@ void Scaleform_Render_Renderer2D_BeginDisplay(Object2* apArg1, Object* apArg2)
 }   // namespace ns_Scaleform_Render_Renderer2D_BeginDisplay
 
 // @f4 0x142142230
-namespace ns_Scaleform_Render_Renderer2D_Display_Scaleform_Render_TreeRoot {
+namespace ns_Scaleform_Render_Renderer2D_Display {
 struct Object;
 
 struct Object
@@ -231,11 +231,11 @@ struct Object
 
 void Scaleform_Render_Renderer2DImpl_Draw(void*);
 
-void Scaleform_Render_Renderer2D_Display_Scaleform_Render_TreeRoot(Object* apArg1)
+void Scaleform_Render_Renderer2D_Display(Object* apArg1)
 {
     Scaleform_Render_Renderer2DImpl_Draw(apArg1->m10);
 }
-}   // namespace ns_Scaleform_Render_Renderer2D_Display_Scaleform_Render_TreeRoot
+}   // namespace ns_Scaleform_Render_Renderer2D_Display
 
 // @f4 0x142142240
 namespace ns_Scaleform_Render_Renderer2D_EndDisplay {
@@ -367,7 +367,7 @@ void Scaleform_Render_Renderer2D_FinishFrame(Object* apArg1)
 // @f4 0x142142290
 namespace ns_Scaleform_Render_Renderer2D_GetContextNotify {
 // Scaleform_Render_Renderer2D_GetContextNotify: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
+struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
 {
     int unk00;
     int unk04;
@@ -376,7 +376,7 @@ struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
     uint64_t unk10;
 };
 
-uint64_t Scaleform_Render_Renderer2D_GetContextNotify(Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object *object)
+uint64_t Scaleform_Render_Renderer2D_GetContextNotify(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }

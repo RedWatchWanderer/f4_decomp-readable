@@ -357,8 +357,8 @@ class CombatController;
 class CombatPtr
 {
 public:
-    explicit CombatPtr(CombatController* apController) { CombatPtr_ctor_void(apController); }
-    void CombatPtr_ctor_void(CombatController* apController);
+    explicit CombatPtr(CombatController* apController) { CombatPtr_ctor(apController); }
+    void CombatPtr_ctor(CombatController* apController);
 
     CombatController* pController;
     unsigned int uiID;
@@ -612,12 +612,12 @@ public:
 };
 
 // The two tables' end-of-chain markers (each instantiation's own static; the shared map does not name them).
-extern char BSTScatterTableKernel_deadbeef_176[];
-extern char BSTScatterTableKernel_deadbeef_177[];
+extern char BSTScatterTableKernel_deadbeef_CombatDelegateBase[];
+extern char BSTScatterTableKernel_deadbeef_2[];
 typedef BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::kernel_type CombatDelegateTableKernel;
 typedef BSTDefaultScatterTable<BSFixedString, const CombatBehaviorTree*>::kernel_type BehaviorTreeTableKernel;
-template <> inline CombatDelegateTableKernel::entry_type* CombatDelegateTableKernel::QTerminator() { return reinterpret_cast<entry_type*>(BSTScatterTableKernel_deadbeef_176); }
-template <> inline BehaviorTreeTableKernel::entry_type* BehaviorTreeTableKernel::QTerminator() { return reinterpret_cast<entry_type*>(BSTScatterTableKernel_deadbeef_177); }
+template <> inline CombatDelegateTableKernel::entry_type* CombatDelegateTableKernel::QTerminator() { return reinterpret_cast<entry_type*>(BSTScatterTableKernel_deadbeef_CombatDelegateBase); }
+template <> inline BehaviorTreeTableKernel::entry_type* BehaviorTreeTableKernel::QTerminator() { return reinterpret_cast<entry_type*>(BSTScatterTableKernel_deadbeef_2); }
 
 extern unsigned int CombatEventT_CombatPathStateChangeEvent_uiEventID;   // CombatPathStateChangeEvent's event type
 extern unsigned int CombatEventT_CombatPathStartedEvent_uiEventID;   // CombatPathStartedEvent's event type

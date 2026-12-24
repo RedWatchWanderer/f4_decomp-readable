@@ -15,13 +15,13 @@ struct SCRIPT_PARAMETER;
 extern int BSsprintf(char * apDest, unsigned __int64 auiSize, char const * apFormat, ...);
 extern void ModelLoader_OutputModelMapContents(ModelLoader *self, class NiBinaryStream * apFile, unsigned int auiMinReferences);
 extern unsigned __int64 NiBinaryStream_PutS(NiBinaryStream *self, char const * pBuffer);
-extern void BSTScatterTableBase_ForEachImpl_OutputFaceGenModelsToFile(void *self, void * aFunctor);
+extern void BSTScatterTableBase_ForEachImpl_BSFaceGenModelMap(void *self, void * aFunctor);
 extern int BSSystemFile_DoWrite(BSSystemFile const *self, void const * apvBuffer, unsigned __int64 auiBytes, unsigned __int64 & auiWrite);
 extern bool BSTextureDB_GetCached(char const * apNameText, void * arResult);
-extern void BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int(void *self, void * apTexture, unsigned int & arWidth, unsigned int & arHeight);
+extern void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(void *self, void * apTexture, unsigned int & arWidth, unsigned int & arHeight);
 extern int BSGraphics_Renderer_GetTextureFormat(void *self, void * apTexture);
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void * apEntry);
-extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, void * apEntry);
+extern void BSResource_EntryQueue_Push_NiTexture(void *self, void * apEntry);
 
 struct MemoryManagerFile {
     void *streamState[2];
@@ -30,7 +30,7 @@ struct MemoryManagerFile {
 };
 // The call passes the output file and a false flag after the memory manager.
 extern unsigned MemoryManager_OutputDebugInfo(MemoryManager *, MemoryManagerFile *, bool);
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class BSSystemFile {
 public:
@@ -82,7 +82,7 @@ struct FaceModelMap {
     char models[0x28];
     BSReadWriteLock lock;
 };
-extern FaceModelMap *BSTSingletonSDMBase_pinstanceS_24;
+extern FaceModelMap *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 struct OutputFaceGenModelsToFile {
     char line[520];
     NiBinaryStream *stream;
@@ -138,11 +138,11 @@ struct TextureDatabase {
         volatile unsigned uiStep;
         void Push(TextureEntry *pEntry, unsigned delay) {
             delay += uiStep;
-            BSResource_EntryQueue_Push_ModelLoader_5(&buckets[delay & 63], pEntry);
+            BSResource_EntryQueue_Push_NiTexture(&buckets[delay & 63], pEntry);
         }
     } releaseQueue;
 };
-extern TextureDatabase *BSTSingletonSDMBase_pinstanceS_23;
+extern TextureDatabase *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern char BSGraphics_gRenderer[];
 struct TextureHandle {
     TextureEntry *entry;
@@ -150,7 +150,7 @@ struct TextureHandle {
     ~TextureHandle() {
         TextureEntry *released = entry;
         if (released) {
-            TextureDatabase *db = BSTSingletonSDMBase_pinstanceS_23;
+            TextureDatabase *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
                 db->releaseQueue.Push(released, 63);
         }
@@ -177,13 +177,13 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
     BSsprintf(buf, sizeof(buf), "ModelDump%s.txt", input);
     {
         OutputInfoStream file(buf);
-        ModelLoader_OutputModelMapContents(BSTSingletonSDMBase_pinstanceS_14, &file, 0);
+        ModelLoader_OutputModelMapContents(BSTSingletonSDMBase_pinstanceS_ModelLoader, &file, 0);
         OutputFaceGenModelsToFile fileFunctor;
         fileFunctor.stream = &file;
         NiBinaryStream_PutS(&file, "BSFaceGenModelMap contents\n");
-        FaceModelMap *map = BSTSingletonSDMBase_pinstanceS_24;
+        FaceModelMap *map = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
         FaceReadGuard guard(&map->lock);
-        BSTScatterTableBase_ForEachImpl_OutputFaceGenModelsToFile(map->models, &fileFunctor);
+        BSTScatterTableBase_ForEachImpl_BSFaceGenModelMap(map->models, &fileFunctor);
     }
     TextureRef pLargestTex[1024];
     memset(pLargestTex, 0, sizeof(pLargestTex));
@@ -238,7 +238,7 @@ bool Script::OutputMemStats(const SCRIPT_PARAMETER *apParameters, const char *ap
             if (cached) handleCount = texHandle.entry->ctrl & 0x7ffffff;
         }
         unsigned uiheight = 0, uiwidth = 0;
-        BSGraphics_Renderer_GetTextureDimensions_BSGraphics_Texture_u_int_u_int(BSGraphics_gRenderer, tex->pRendererTexture, uiwidth, uiheight);
+        BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer(BSGraphics_gRenderer, tex->pRendererTexture, uiwidth, uiheight);
         unsigned textureBytes = 0;
         char line[512];
         BSsprintf(line, sizeof(line), "%d:\t%s\t%s\t%ux%u\t%u\t%i\trefcount %u\t%s\t%s\tIn DB: %d\tHandle Count %u\r\n",

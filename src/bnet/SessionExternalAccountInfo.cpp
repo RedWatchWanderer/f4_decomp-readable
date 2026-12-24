@@ -63,10 +63,10 @@ void bnet_SessionExternalAccountInfo_dtor(ObservedLayout1* typed1)
 }   // namespace ns_bnet_SessionExternalAccountInfo_dtor
 
 // @f4 0x1425febf0
-namespace ns_bnet_SessionExternalAccountInfo_ctor_bnet_SessionExternalAccountInfo {
-void bnet_impl_detail_FixedString_Append_BSModsManager_10(void* self, const char* data, unsigned __int64 length);
-void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(void* self, const char* data, unsigned __int64 length);
-void bnet_impl_detail_FixedString_Append_3(void* self, const char* data, unsigned __int64 length);
+namespace ns_bnet_SessionExternalAccountInfo_ctor {
+void bnet_impl_detail_FixedString_Append_64_uint64(void* self, const char* data, unsigned __int64 length);
+void bnet_impl_detail_FixedString_Append_32_uint64(void* self, const char* data, unsigned __int64 length);
+void bnet_impl_detail_FixedString_Append_40_uint64(void* self, const char* data, unsigned __int64 length);
 
 template <int K>
 struct Callee;
@@ -74,19 +74,19 @@ struct Callee;
 template <>
 struct Callee<0>
 {
-	static void call(void* self, const char* data, unsigned __int64 length) { bnet_impl_detail_FixedString_Append_BSModsManager_10(self, data, length); }
+	static void call(void* self, const char* data, unsigned __int64 length) { bnet_impl_detail_FixedString_Append_64_uint64(self, data, length); }
 };
 
 template <>
 struct Callee<1>
 {
-	static void call(void* self, const char* data, unsigned __int64 length) { bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(self, data, length); }
+	static void call(void* self, const char* data, unsigned __int64 length) { bnet_impl_detail_FixedString_Append_32_uint64(self, data, length); }
 };
 
 template <>
 struct Callee<2>
 {
-	static void call(void* self, const char* data, unsigned __int64 length) { bnet_impl_detail_FixedString_Append_3(self, data, length); }
+	static void call(void* self, const char* data, unsigned __int64 length) { bnet_impl_detail_FixedString_Append_40_uint64(self, data, length); }
 };
 
 // The heap block of a string, freed when copying the text fails.
@@ -147,7 +147,7 @@ SessionExternalAccountInfo::SessionExternalAccountInfo(const SessionExternalAcco
 }
 
 } // namespace bnet
-}   // namespace ns_bnet_SessionExternalAccountInfo_ctor_bnet_SessionExternalAccountInfo
+}   // namespace ns_bnet_SessionExternalAccountInfo_ctor
 
 // @f4 0x1425ff630
 namespace ns_bnet_SessionExternalAccountInfo_operator_assign {
@@ -227,9 +227,9 @@ struct Object5
     unsigned char m20;
 };
 
-void bnet_impl_detail_FixedString_Append_BSModsManager_10(Object*, void*, void*);
-void bnet_impl_detail_FixedString_Append_3(void*, void*, void*);
-void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(Object3*, void*, void*);
+void bnet_impl_detail_FixedString_Append_64_uint64(Object*, void*, void*);
+void bnet_impl_detail_FixedString_Append_40_uint64(void*, void*, void*);
+void bnet_impl_detail_FixedString_Append_32_uint64(Object3*, void*, void*);
 
 void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* apArg2)
 {
@@ -241,7 +241,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     {
         value = &apArg2->m20;
     }
-    bnet_impl_detail_FixedString_Append_BSModsManager_10(apArg1, value, apArg2->m18);
+    bnet_impl_detail_FixedString_Append_64_uint64(apArg1, value, apArg2->m18);
     apArg1->m78 = 0;
     Object3* sub = (Object3*)&apArg1->m60;
     sub->m20 = 0;
@@ -251,7 +251,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     {
         value3 = &apArg2->m80;
     }
-    bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(sub, value3, apArg2->m78);
+    bnet_impl_detail_FixedString_Append_32_uint64(sub, value3, apArg2->m78);
     Object4* sub2 = (Object4*)&apArg1->ma0;
     sub2->m18 = 0;
     sub2->m20 = 0;
@@ -261,7 +261,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     {
         value5 = &apArg2->mc0;
     }
-    bnet_impl_detail_FixedString_Append_3(sub2, value5, apArg2->mb8);
+    bnet_impl_detail_FixedString_Append_40_uint64(sub2, value5, apArg2->mb8);
     Object5* sub3 = (Object5*)&apArg1->me8;
     sub3->m18 = 0;
     sub3->m20 = 0;
@@ -277,7 +277,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     {
         arg7 = apArg2->m100;
     }
-    bnet_impl_detail_FixedString_Append_3(sub3, value7, arg7);
+    bnet_impl_detail_FixedString_Append_40_uint64(sub3, value7, arg7);
     return apArg1;
 }
 }   // namespace ns_bnet_SessionExternalAccountInfo_operator_assign

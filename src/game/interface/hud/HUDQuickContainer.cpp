@@ -9,27 +9,27 @@
 #include <atomic>
 
 // @f4 0x140a89ff0
-namespace ns_lambda_3917b636_operator_call_HUDQuickContainer {
+namespace ns_HUDQuickContainer_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_HUDQuickContainer(uint32_t* key, uint64_t* value) {
+bool HUDQuickContainer_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDQuickContainer
+}   // namespace ns_HUDQuickContainer_lambda_3917b636_operator_call
 
 // @f4 0x140a8a040
-namespace ns_lambda_4b841932_operator_call_HUDQuickContainer {
+namespace ns_HUDQuickContainer_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -41,24 +41,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_HUDQuickContainer(void* context, Entry** item)
+bool HUDQuickContainer_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDQuickContainer
+}   // namespace ns_HUDQuickContainer_lambda_4b841932_operator_call
 
 // @f4 0x140a8a4d0
 namespace ns_HUDQuickContainer_dtor {
@@ -204,7 +204,7 @@ public:
     BSTEventSource<ControlsRemappedEvent> source;
 };
 
-extern "C" BSTGlobalEvent_ControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_219;
+extern "C" BSTGlobalEvent_ControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 
 template <class T>
 class BSTValueEventSink : public BSTEventSink<T> {
@@ -217,8 +217,8 @@ template <>
 class BSTValueEventSink<ControlsRemappedEvent> : public BSTEventSink<ControlsRemappedEvent> {
 public:
     ~BSTValueEventSink() throw() {
-        if (BSTSingletonSDMBase_pinstanceS_219 != 0) {
-            BSTSingletonSDMBase_pinstanceS_219->source.UnregisterSink(this);
+        if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent != 0) {
+            BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->source.UnregisterSink(this);
         }
         if (bRegistered) {
             bRegistered = false;
@@ -664,12 +664,12 @@ extern uint32_t UserEvents_QReadyWeapon_local_static_guard;
 extern uint8_t atexit_UserEvents_QActivate_ActivateStr;
 extern uint8_t atexit_UserEvents_QJump_JumpStr;
 extern uint8_t atexit_UserEvents_QReadyWeapon_ReadyWeaponStr;
-extern char string_403;
-extern char string_591;
-extern char string_416;
+extern char str_Activate;
+extern char str_ReadyWeapon;
+extern char str_Jump;
 
 void BSFixedString_ctor_char(Object2* self, const char* text);
-void BSFixedStringCS_ctor_void(ActionTemp* temp);
+void BSFixedStringCS_ctor(ActionTemp* temp);
 void BSFixedStringCS_dtor(ActionTemp* temp);
 void UIUtils_GetAllButtonsForUserEvent(Object2* name, ActionTemp* out1, ActionTemp* out2);
 void ButtonHintData_SetButtonIcons(void* slot, ActionTemp* arg1, ActionTemp* arg2, ActionTemp* arg3);
@@ -691,18 +691,18 @@ void HUDQuickContainer_RefreshRolloverIconsFromMappings(Object* object)
     ActionTemp temp38;
     ActionTemp temp30;
 
-    BSFixedStringCS_ctor_void(&temp38);
-    BSFixedStringCS_ctor_void(&temp30);
+    BSFixedStringCS_ctor(&temp38);
+    BSFixedStringCS_ctor(&temp30);
 
-    InitActionName(&UserEvents_QActivate_local_static_guard, &UserEvents_QActivate_ActivateStr, &string_403, &atexit_UserEvents_QActivate_ActivateStr);
+    InitActionName(&UserEvents_QActivate_local_static_guard, &UserEvents_QActivate_ActivateStr, &str_Activate, &atexit_UserEvents_QActivate_ActivateStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QActivate_ActivateStr, &temp38, &temp30);
     ButtonHintData_SetButtonIcons(&object->activate, &temp38, &temp30, &temp30);
 
-    InitActionName(&UserEvents_QReadyWeapon_local_static_guard, &UserEvents_QReadyWeapon_ReadyWeaponStr, &string_591, &atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
+    InitActionName(&UserEvents_QReadyWeapon_local_static_guard, &UserEvents_QReadyWeapon_ReadyWeaponStr, &str_ReadyWeapon, &atexit_UserEvents_QReadyWeapon_ReadyWeaponStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QReadyWeapon_ReadyWeaponStr, &temp38, &temp30);
     ButtonHintData_SetButtonIcons(&object->readyWeapon, &temp38, &temp30, &temp30);
 
-    InitActionName(&UserEvents_QJump_local_static_guard, &UserEvents_QJump_JumpStr, &string_416, &atexit_UserEvents_QJump_JumpStr);
+    InitActionName(&UserEvents_QJump_local_static_guard, &UserEvents_QJump_JumpStr, &str_Jump, &atexit_UserEvents_QJump_JumpStr);
     UIUtils_GetAllButtonsForUserEvent(&UserEvents_QJump_JumpStr, &temp38, &temp30);
     ButtonHintData_SetButtonIcons(&object->jump, &temp38, &temp30, &temp30);
 
@@ -712,47 +712,47 @@ void HUDQuickContainer_RefreshRolloverIconsFromMappings(Object* object)
 }   // namespace ns_HUDQuickContainer_RefreshRolloverIconsFromMappings
 
 // @f4 0x140a8ad90
-namespace ns_lambda_22cb7304_operator_call {
+namespace ns_HUDQuickContainer_lambda_22cb7304_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_22cb7304_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDQuickContainer_lambda_22cb7304_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_22cb7304_operator_call
+}   // namespace ns_HUDQuickContainer_lambda_22cb7304_operator_call
 
 // @f4 0x140a8ae10
-namespace ns_lambda_145fdcd0_operator_call {
+namespace ns_HUDQuickContainer_lambda_145fdcd0_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_145fdcd0_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDQuickContainer_lambda_145fdcd0_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_145fdcd0_operator_call
+}   // namespace ns_HUDQuickContainer_lambda_145fdcd0_operator_call
 
 // @f4 0x140a8aea0
-namespace ns_lambda_70b516b2_operator_call {
+namespace ns_HUDQuickContainer_lambda_70b516b2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -760,26 +760,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_70b516b2_operator_call(void* context, ManagedObject* const& object)
+bool HUDQuickContainer_lambda_70b516b2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_70b516b2_operator_call
+}   // namespace ns_HUDQuickContainer_lambda_70b516b2_operator_call
 
 // @f4 0x140a8aef0
-namespace ns_lambda_70b516b2_helper_func_cdecl {
+namespace ns_HUDQuickContainer_lambda_70b516b2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -787,48 +787,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_70b516b2_helper_func_cdecl(ManagedObject* const& object)
+bool HUDQuickContainer_lambda_70b516b2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_70b516b2_helper_func_cdecl
+}   // namespace ns_HUDQuickContainer_lambda_70b516b2_helper_func_cdecl
 
 // @f4 0x140a8af70
-namespace ns_lambda_78d1ef32_operator_call {
+namespace ns_HUDQuickContainer_lambda_78d1ef32_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_78d1ef32_operator_call(void*, void** handle)
+bool HUDQuickContainer_lambda_78d1ef32_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_78d1ef32_operator_call
+}   // namespace ns_HUDQuickContainer_lambda_78d1ef32_operator_call
 
 // @f4 0x140a8af90
-namespace ns_lambda_78d1ef32_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDQuickContainer_lambda_78d1ef32_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_78d1ef32_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDQuickContainer_lambda_78d1ef32_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_78d1ef32_helper_func_cdecl
+}   // namespace ns_HUDQuickContainer_lambda_78d1ef32_helper_func_cdecl
 
 // @f4 0x140a8afc0
 namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_ButtonHintBar {
@@ -852,20 +852,20 @@ uint32_t BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_ButtonHintBar(Po
 }   // namespace ns_BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAllocator_Add_ButtonHintBar
 
 // @f4 0x140a8b230
-namespace ns_BSTArray_ConstructItems_u_int_u_int_Scaleform_GFx_Value {
+namespace ns_BSTArray_ConstructItems_BSGFxObject {
 // addr: 0x140a8b230
 // src: public PC_PDB_2019 0x140a8b230
-extern "C" void BSGFxObject_ctor_Scaleform_GFx_Value(void*, const void*);
+extern "C" void BSGFxObject_ctor_Scaleform_Value(void*, const void*);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 struct Arr { unsigned int flags; char pad[4]; void* data; };
 struct Val { void* obj; unsigned int type; unsigned int pad; void* extra; };
-void BSTArray_ConstructItems_u_int_u_int_Scaleform_GFx_Value(Arr* self, unsigned int idx, unsigned int n, Val* v) {
+void BSTArray_ConstructItems_BSGFxObject(Arr* self, unsigned int idx, unsigned int n, Val* v) {
     char* base = (self->flags & 0x80000000) ? (char*)self + 8 : (char*)self->data;
     char* p = base + (unsigned long long)idx * 0x38;
     if (n) {
         unsigned long long i = n;
         do {
-            if (p) BSGFxObject_ctor_Scaleform_GFx_Value(p, v);
+            if (p) BSGFxObject_ctor_Scaleform_Value(p, v);
             p += 0x38;
         } while (--i);
     }
@@ -876,16 +876,16 @@ void BSTArray_ConstructItems_u_int_u_int_Scaleform_GFx_Value(Arr* self, unsigned
     }
     v->type = 0;
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_Scaleform_GFx_Value
+}   // namespace ns_BSTArray_ConstructItems_BSGFxObject
 
 // @f4 0x140a8b300
-namespace ns_Find_HUDQuickContainer {
+namespace ns_Find_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDQuickContainer(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -894,17 +894,17 @@ int32_t Find_HUDQuickContainer(BSTPointerArray* array, void* const* key, uint32_
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer
+}   // namespace ns_Find_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b350
-namespace ns_Find_HUDQuickContainer_2 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDQuickContainer_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -914,16 +914,16 @@ int32_t Find_HUDQuickContainer_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_2
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8b3a0
-namespace ns_Find_HUDQuickContainer_3 {
+namespace ns_Find_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDQuickContainer_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -932,17 +932,17 @@ int32_t Find_HUDQuickContainer_3(BSTPointerArray* array, void* const* key, uint3
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_3
+}   // namespace ns_Find_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b3f0
-namespace ns_Find_HUDQuickContainer_4 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDQuickContainer_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -952,16 +952,16 @@ int32_t Find_HUDQuickContainer_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_4
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8b440
-namespace ns_Find_HUDQuickContainer_5 {
+namespace ns_Find_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDQuickContainer_5(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_ControlsRemappedEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -970,17 +970,17 @@ int32_t Find_HUDQuickContainer_5(BSTPointerArray* array, void* const* key, uint3
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_5
+}   // namespace ns_Find_ControlsRemappedEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b490
-namespace ns_Find_HUDQuickContainer_6 {
+namespace ns_Find_BSTEventSink_ControlsRemappedEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDQuickContainer_6(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_ControlsRemappedEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -990,16 +990,16 @@ int32_t Find_HUDQuickContainer_6(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_6
+}   // namespace ns_Find_BSTEventSink_ControlsRemappedEvent
 
 // @f4 0x140a8b4e0
-namespace ns_Find_HUDQuickContainer_7 {
+namespace ns_Find_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDQuickContainer_7(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_QuickContainerStateEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1008,17 +1008,17 @@ int32_t Find_HUDQuickContainer_7(BSTPointerArray* array, void* const* key, uint3
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_7
+}   // namespace ns_Find_QuickContainerStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b530
-namespace ns_Find_HUDQuickContainer_8 {
+namespace ns_Find_BSTEventSink_QuickContainerStateEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDQuickContainer_8(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_QuickContainerStateEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -1028,130 +1028,130 @@ int32_t Find_HUDQuickContainer_8(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDQuickContainer_8
+}   // namespace ns_Find_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8b580
-namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_119[];
-extern void* BSTSingletonSDMBase_pinstanceS_220;
-void* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(void*, void*);
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
+void* BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDQuickContainer(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_220 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_220 = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(BSTSingletonSDMOpStaticBuffer_cBuffer_119, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8b5b0
-namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_116[];
-extern void* BSTSingletonSDMBase_pinstanceS_217;
-void* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(void*, void*);
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
+void* BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDQuickContainer_2(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_217 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_217 = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(BSTSingletonSDMOpStaticBuffer_cBuffer_116, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8b5e0
-namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_118[];
-extern void* BSTSingletonSDMBase_pinstanceS_219;
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ControlsRemappedEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 void* BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDQuickContainer_3(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ControlsRemappedEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_219 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_219 = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_118, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer_3
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ControlsRemappedEvent
 
 // @f4 0x140a8b610
-namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer_4 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_117[];
-extern void* BSTSingletonSDMBase_pinstanceS_218;
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_QuickContainerStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 void* BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_HUDQuickContainer_4(void* apArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_QuickContainerStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_218 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_218 = BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_117, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDQuickContainer_4
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_QuickContainerStateEvent
 
 // @f4 0x140a8b640
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_119[];
-extern void* BSTSingletonSDMBase_pinstanceS_220;
-void* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(void*, void*);
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
+void* BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDQuickContainer(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_220 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_220 = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(BSTSingletonSDMOpStaticBuffer_cBuffer_119, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8b670
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer_2 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_116[];
-extern void* BSTSingletonSDMBase_pinstanceS_217;
-void* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(void*, void*);
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
+void* BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDQuickContainer_2(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_217 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_217 = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(BSTSingletonSDMOpStaticBuffer_cBuffer_116, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8b6a0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer_3 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_118[];
-extern void* BSTSingletonSDMBase_pinstanceS_219;
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ControlsRemappedEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 void* BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDQuickContainer_3(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ControlsRemappedEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_219 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_219 = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_118, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer_3
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ControlsRemappedEvent
 
 // @f4 0x140a8b6d0
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer_4 {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_117[];
-extern void* BSTSingletonSDMBase_pinstanceS_218;
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_QuickContainerStateEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 void* BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_HUDQuickContainer_4(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_QuickContainerStateEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_218 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_218 = BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_117, apArg1);
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDQuickContainer_4
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_QuickContainerStateEvent
 
 // @f4 0x140a8b760
-namespace ns_IsInArray_HUDQuickContainer {
+namespace ns_IsInArray_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>
@@ -1175,10 +1175,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer
+}   // namespace ns_IsInArray_BSTValueRequestEvent_ControlsRemappedEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b7c0
-namespace ns_IsInArray_HUDQuickContainer_2 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>
@@ -1197,10 +1197,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray& ar
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_2
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8b820
-namespace ns_IsInArray_HUDQuickContainer_3 {
+namespace ns_IsInArray_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>
@@ -1224,10 +1224,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_3
+}   // namespace ns_IsInArray_BSTValueRequestEvent_QuickContainerStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b880
-namespace ns_IsInArray_HUDQuickContainer_4 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>
@@ -1246,10 +1246,10 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray&
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_4
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8b8e0
-namespace ns_IsInArray_HUDQuickContainer_5 {
+namespace ns_IsInArray_ControlsRemappedEvent_ArrayEqualFunctor {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
 // BSTArray<BSTEventSink<ControlsRemappedEvent>*, BSTArrayHeapAllocator>
@@ -1273,10 +1273,10 @@ bool IsInArray(BSTEventSinkControlsRemappedEventPtrArray& array, BSTEventSinkCon
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_5
+}   // namespace ns_IsInArray_ControlsRemappedEvent_ArrayEqualFunctor
 
 // @f4 0x140a8b940
-namespace ns_IsInArray_HUDQuickContainer_6 {
+namespace ns_IsInArray_BSTEventSink_ControlsRemappedEvent {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
 // BSTArray<BSTEventSink<ControlsRemappedEvent>*, BSTArrayHeapAllocator>
@@ -1295,10 +1295,10 @@ bool IsInArray(BSTEventSinkControlsRemappedEventPtrArray& array, BSTEventSinkCon
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_6
+}   // namespace ns_IsInArray_BSTEventSink_ControlsRemappedEvent
 
 // @f4 0x140a8b9a0
-namespace ns_IsInArray_HUDQuickContainer_7 {
+namespace ns_IsInArray_QuickContainerStateEvent_ArrayEqualFunctor {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
 // BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>
@@ -1322,10 +1322,10 @@ bool IsInArray(BSTEventSinkQuickContainerStateEventPtrArray& array, BSTEventSink
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_7
+}   // namespace ns_IsInArray_QuickContainerStateEvent_ArrayEqualFunctor
 
 // @f4 0x140a8ba00
-namespace ns_IsInArray_HUDQuickContainer_8 {
+namespace ns_IsInArray_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
 // BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>
@@ -1344,7 +1344,7 @@ bool IsInArray(BSTEventSinkQuickContainerStateEventPtrArray& array, BSTEventSink
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_HUDQuickContainer_8
+}   // namespace ns_IsInArray_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8ba60
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ControlsRemappedEvent {
@@ -1359,20 +1359,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_220;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_119[];
-Manager* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(void* storage, void* source);
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent[];
+Manager* BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(void* storage, void* source);
 void BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_ControlsRemappedEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_220;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(BSTSingletonSDMOpStaticBuffer_cBuffer_119, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_220 = manager;
+        manager = BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = manager;
     }
     BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify(manager->items, item);
 }
@@ -1393,48 +1393,48 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_217;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_116;
-Owner* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(Pool* pool, Part* part);
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent;
+Owner* BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(Pool* pool, Part* part);
 void BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_QuickContainerStateEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_217)
-        BSTSingletonSDMBase_pinstanceS_217 = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(&BSTSingletonSDMOpStaticBuffer_cBuffer_116, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_217->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent)
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8bbe0
-namespace ns_BSTArray_ctor_HUDQuickContainer {
+namespace ns_BSTArray_ctor_ControlsRemappedEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDQuickContainer(Obj* self)
+Obj* BSTArray_ctor_ControlsRemappedEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDQuickContainer
+}   // namespace ns_BSTArray_ctor_ControlsRemappedEvent
 
 // @f4 0x140a8bc00
-namespace ns_BSTArray_ctor_HUDQuickContainer_2 {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDQuickContainer_2(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDQuickContainer_2
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8bc20
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_ctor {
@@ -1451,18 +1451,18 @@ Obj* BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_ctor(Obj*
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140a8bc40
-namespace ns_BSTArray_ctor_HUDQuickContainer_3 {
+namespace ns_BSTArray_ctor_BSTEventSink_QuickContainerStateEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDQuickContainer_3(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_QuickContainerStateEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDQuickContainer_3
+}   // namespace ns_BSTArray_ctor_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8bc60
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_ctor {
@@ -1669,7 +1669,7 @@ LockedLists140A8BE60::LockedLists140A8BE60() : flag(false)
 }   // namespace ns_BSTEventSource_QuickContainerStateEvent_ctor
 
 // @f4 0x140a8bed0
-namespace ns_BSTOptional_QuickContainerStateData_ctor_BSTOptional_QuickContainerStateData {
+namespace ns_BSTOptional_QuickContainerStateData_ctor_HUDQuickContainer {
 // src: reasoned name. An optional value with its flag at +0xb8.
 struct OptionalCopiedFb8 {
     char value[0xb8];  // 00
@@ -1680,7 +1680,7 @@ void QuickContainerStateData_ctor(OptionalCopiedFb8* optional, const OptionalCop
 
 // src: reasoned name (one instance of an optional copy constructor template). Starts empty and copies the other
 // value when it holds one.
-OptionalCopiedFb8* BSTOptional_QuickContainerStateData_ctor_BSTOptional_QuickContainerStateData(OptionalCopiedFb8* optional, const OptionalCopiedFb8* other)
+OptionalCopiedFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainer(OptionalCopiedFb8* optional, const OptionalCopiedFb8* other)
 {
     optional->present = false;
     if (other->present) {
@@ -1689,7 +1689,7 @@ OptionalCopiedFb8* BSTOptional_QuickContainerStateData_ctor_BSTOptional_QuickCon
     }
     return optional;
 }
-}   // namespace ns_BSTOptional_QuickContainerStateData_ctor_BSTOptional_QuickContainerStateData
+}   // namespace ns_BSTOptional_QuickContainerStateData_ctor_HUDQuickContainer
 
 // @f4 0x140a8c0d0
 namespace ns_BSTSmallArray_BSGFxObject_5_ctor {
@@ -1783,33 +1783,33 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_219;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_220;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_118[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_119[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(void* buffer, void* manager);
 void BSTEventSource_ControlsRemappedEvent_RegisterSink(void* source, BSTEventSink<ControlsRemappedEvent>* sink);
 void BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify(void* source, BSTValueRequestEvent<ControlsRemappedEvent>* event);
 
 template <>
 BSTValueEventSink<ControlsRemappedEvent>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_219;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_118, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_219 = holder;
+        holder = BSTGlobalEvent_EventSource_ControlsRemappedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ControlsRemappedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = holder;
     }
     BSTEventSource_ControlsRemappedEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<ControlsRemappedEvent> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_220;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer(BSTSingletonSDMOpStaticBuffer_cBuffer_119, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_220 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_ControlsRemappedEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ControlsRemappedEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify(requestHolder->source, &request);
 }
@@ -1892,13 +1892,13 @@ struct BSTGlobalEventDispatcher {
 };
 
 extern "C" const unsigned char BSTValueEventSink_QuickContainerStateEvent_vftable[];
-extern "C" BSTGlobalEventDispatcher* BSTSingletonSDMBase_pinstanceS_8;
-extern "C" QuickContainerStateEventSource* BSTSingletonSDMBase_pinstanceS_218;
-extern "C" QuickContainerStateRequestEventSource* BSTSingletonSDMBase_pinstanceS_217;
-extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_116[];
-extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_117[];
+extern "C" BSTGlobalEventDispatcher* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern "C" QuickContainerStateEventSource* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
+extern "C" QuickContainerStateRequestEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
+extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent[];
+extern "C" unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[];
 
-extern "C" QuickContainerStateRequestEventSource* BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(unsigned char* pBuffer, void* pSDMKiller);
+extern "C" QuickContainerStateRequestEventSource* BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(unsigned char* pBuffer, void* pSDMKiller);
 extern "C" QuickContainerStateEventSource* BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(unsigned char* pBuffer, void* pSDMKiller);
 extern "C" void BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify(BSTEventSourceOfQuickContainerStateRequest* pSource, QuickContainerStateRequestEvent* pRequest);
 extern "C" void BSTEventSource_QuickContainerStateEvent_RegisterSink(BSTEventSourceOfQuickContainerState* pSource, QuickContainerStateEventSink* pSink);
@@ -1915,19 +1915,19 @@ QuickContainerStateEventSink* BSTValueEventSink_QuickContainerStateEvent_ctor(Qu
     self->mLockCount = 0;
     (void)self->mLockPair;
 
-    QuickContainerStateEventSource* pSource = BSTSingletonSDMBase_pinstanceS_218;
+    QuickContainerStateEventSource* pSource = BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
     if (pSource == nullptr) {
-        pSource = BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_117, &BSTSingletonSDMBase_pinstanceS_8->pEventSourceSDMKiller);
-        BSTSingletonSDMBase_pinstanceS_218 = pSource;
+        pSource = BSTGlobalEvent_EventSource_QuickContainerStateEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->pEventSourceSDMKiller);
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = pSource;
     }
     BSTEventSource_QuickContainerStateEvent_RegisterSink(&pSource->eventSource, self);
 
     QuickContainerStateRequestEvent request;
     request.rValueEventSink = self;
-    QuickContainerStateRequestEventSource* pRequestSource = BSTSingletonSDMBase_pinstanceS_217;
+    QuickContainerStateRequestEventSource* pRequestSource = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
     if (pRequestSource == nullptr) {
-        pRequestSource = BSTGlobalEvent_EventSource_ctor_HUDQuickContainer_2(BSTSingletonSDMOpStaticBuffer_cBuffer_116, &BSTSingletonSDMBase_pinstanceS_8->pEventSourceSDMKiller);
-        BSTSingletonSDMBase_pinstanceS_217 = pRequestSource;
+        pRequestSource = BSTGlobalEvent_EventSource_ctor_QuickContainerStateEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_QuickContainerStateEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->pEventSourceSDMKiller);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = pRequestSource;
     }
     BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_Notify(&pRequestSource->eventSource, &request);
     return self;
@@ -1935,7 +1935,7 @@ QuickContainerStateEventSink* BSTValueEventSink_QuickContainerStateEvent_ctor(Qu
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_ctor
 
 // @f4 0x140a8c590
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_QuickContainerStateEvent_BSTEventValueData {
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_QuickContainerStateEvent {
 extern "C" void QuickContainerStateData_ctor(void* self);
 
 struct Obj {
@@ -1945,7 +1945,7 @@ struct Obj {
     uint8_t flagC0;
 };
 
-extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_QuickContainerStateEvent_BSTEventValueData(Obj* self, Obj* other)
+extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_QuickContainerStateEvent(Obj* self, Obj* other)
 {
     self->flagB8 = 0;
     if (other->flagB8 != 0) {
@@ -1955,10 +1955,10 @@ extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_Quick
     self->flagC0 = other->flagC0;
     return self;
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_BSTValueEventSink_QuickContainerStateEvent_BSTEventValueData
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_QuickContainerStateEvent
 
 // @f4 0x140a8c620
-namespace ns_BSTArray_dtor_HUDQuickContainer {
+namespace ns_BSTArray_dtor_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1967,11 +1967,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDQuickContainer();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_ControlsRemappedEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::BSTArray_dtor_HUDQuickContainer()
+void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::BSTArray_dtor_ControlsRemappedEvent()
 {
     if (data) {
         Deallocate();
@@ -1980,10 +1980,10 @@ void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::BSTArray_dto
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDQuickContainer
+}   // namespace ns_BSTArray_dtor_ControlsRemappedEvent
 
 // @f4 0x140a8c660
-namespace ns_BSTArray_dtor_HUDQuickContainer_2 {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1992,11 +1992,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDQuickContainer_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::BSTArray_dtor_HUDQuickContainer_2()
+void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateEvent()
 {
     if (data) {
         Deallocate();
@@ -2005,7 +2005,7 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::BSTArray_
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDQuickContainer_2
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8c6a0
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_dtor {
@@ -2037,7 +2037,7 @@ void BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_dtor(Buff
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140a8c6e0
-namespace ns_BSTArray_dtor_HUDQuickContainer_3 {
+namespace ns_BSTArray_dtor_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -2046,11 +2046,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkQuickContainerStateEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDQuickContainer_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_QuickContainerStateEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkQuickContainerStateEventPtrArray::BSTArray_dtor_HUDQuickContainer_3()
+void BSTEventSinkQuickContainerStateEventPtrArray::BSTArray_dtor_BSTEventSink_QuickContainerStateEvent()
 {
     if (data) {
         Deallocate();
@@ -2059,7 +2059,7 @@ void BSTEventSinkQuickContainerStateEventPtrArray::BSTArray_dtor_HUDQuickContain
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDQuickContainer_3
+}   // namespace ns_BSTArray_dtor_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8c720
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_dtor {
@@ -2102,11 +2102,11 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 void BSTArrayBase_dtor(void* member);
 }
 
-struct _140a8c770_Elem {
+struct Elem {
     uint8_t bytes[24];
 };
 
-struct _SmallArr_140a8c770 {
+struct SmallArr {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2122,10 +2122,10 @@ struct _SmallArr_140a8c770 {
 
 // Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
 // src: reasoned name
-void _SmallArr_140a8c770::Clear() {
+void SmallArr::Clear() {
     if (Data()) {
         uint32_t n = size;
-        _140a8c770_Elem* p = (_140a8c770_Elem*)Data();
+        Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             BSFixedStringCS_dtor(&p[i]);
         }
@@ -2434,7 +2434,7 @@ struct BSTValueEventSink_ControlsRemappedEvent {
 extern const void* const BSTValueEventSink_ControlsRemappedEvent_vftable[];
 extern const void* const BSTEventSink_ControlsRemappedEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_219;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 // BSTEventSource<ControlsRemappedEvent>::UnregisterSink
 void BSTEventSource_ControlsRemappedEvent_UnregisterSink(void* source, void* sink);
 
@@ -2442,8 +2442,8 @@ void BSTEventSource_ControlsRemappedEvent_UnregisterSink(void* source, void* sin
 void DestroyBSTValueEventSink_ControlsRemappedEvent(BSTValueEventSink_ControlsRemappedEvent* sink)
 {
     sink->vtable = BSTValueEventSink_ControlsRemappedEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_219) {
-        BSTEventSource_ControlsRemappedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_219 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
+        BSTEventSource_ControlsRemappedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -2454,47 +2454,47 @@ void DestroyBSTValueEventSink_ControlsRemappedEvent(BSTValueEventSink_ControlsRe
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_dtor
 
 // @f4 0x140a8cd30
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDQuickContainer {
+namespace ns_BSTGlobalEvent_EventSource_dtor_ControlsRemappedEvent {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_220;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
 
-void BSTGlobalEvent_EventSource_dtor_HUDQuickContainer(RegisteredObject* self)
+void BSTGlobalEvent_EventSource_dtor_ControlsRemappedEvent(RegisteredObject* self)
 {
     BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_220 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDQuickContainer
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_ControlsRemappedEvent
 
 // @f4 0x140a8cd60
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDQuickContainer_2 {
+namespace ns_BSTGlobalEvent_EventSource_dtor_QuickContainerStateEvent {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_217;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
 
-void BSTGlobalEvent_EventSource_dtor_HUDQuickContainer_2(RegisteredObject* self)
+void BSTGlobalEvent_EventSource_dtor_QuickContainerStateEvent(RegisteredObject* self)
 {
     BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_217 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDQuickContainer_2
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_QuickContainerStateEvent
 
 // @f4 0x140a8cd90
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_ControlsRemappedEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_219;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 
 void BSTGlobalEvent_EventSource_ControlsRemappedEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_ControlsRemappedEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_219 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_dtor
 
@@ -2510,7 +2510,7 @@ struct KillSDMEventListener {
     uint8_t member10[0x8];
 };
 
-extern KillSDMEventListener* BSTSingletonSDMBase_pinstanceS_218; // the singleton instance
+extern KillSDMEventListener* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent; // the singleton instance
 
 void BSTEventSource_QuickContainerStateEvent_dtor(void* member);
 
@@ -2520,13 +2520,13 @@ void KillSDMEventListener_Destroy(KillSDMEventListener* listener)
 {
     BSTEventSource_QuickContainerStateEvent_dtor(listener->member10);
     listener->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_218 = 0;
+    BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = 0;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_dtor
 
 // @f4 0x140a8ce00
-namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDQuickContainer {
-// BSTValueEventSink_BSTEventValueData_dtor_HUDQuickContainer: when the record is set up, releases its three name strings and the rest of its
+namespace ns_BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent {
+// BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent: when the record is set up, releases its three name strings and the rest of its
 // state, then marks it as not set up.
 
 struct NameString
@@ -2539,7 +2539,7 @@ void BSFixedString_dtor(NameString* a_name);
 
 struct NamedRecord
 {
-    void BSTValueEventSink_BSTEventValueData_dtor_HUDQuickContainer();
+    void BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent();
     void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor();
 
     unsigned char pad00[0x90];
@@ -2550,7 +2550,7 @@ struct NamedRecord
     bool initialized;
 };
 
-void NamedRecord::BSTValueEventSink_BSTEventValueData_dtor_HUDQuickContainer()
+void NamedRecord::BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent()
 {
     if (initialized) {
         BSFixedStringCS_dtor(&nameA0);
@@ -2560,7 +2560,7 @@ void NamedRecord::BSTValueEventSink_BSTEventValueData_dtor_HUDQuickContainer()
         initialized = false;
     }
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDQuickContainer
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_QuickContainerStateEvent
 
 // @f4 0x140a8ce50
 namespace ns_ButtonHintData_dtor {
@@ -2599,7 +2599,7 @@ struct MovieBindings
 };
 
 void BSFixedStringCS_dtor(ScaleformString* string);
-void BSTArray_dtor_HUDMessages_9(MovieCallbackList* callbacks);
+void BSTArray_dtor_BSGFxFunctionBase(MovieCallbackList* callbacks);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface* objectInterface, GFxValue* value, void* managedData);
 
 void ButtonHintData_dtor(MovieBindings* bindings)
@@ -2614,7 +2614,7 @@ void ButtonHintData_dtor(MovieBindings* bindings)
     BSFixedStringCS_dtor(&bindings->propertyNames[2]);
     BSFixedStringCS_dtor(&bindings->propertyNames[1]);
     BSFixedStringCS_dtor(&bindings->propertyNames[0]);
-    BSTArray_dtor_HUDMessages_9(&bindings->callbacks);
+    BSTArray_dtor_BSGFxFunctionBase(&bindings->callbacks);
 
     GFxValue& value = bindings->target;
     const bool managed = (static_cast<uint8_t>(value.type >> 6) & 1) ? true : false;
@@ -2690,7 +2690,7 @@ uint64_t BSTOptional_QuickContainerStateData_operator_assign(uint64_t arg1, uint
 }   // namespace ns_BSTOptional_QuickContainerStateData_operator_assign
 
 // @f4 0x140a8d120
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_HUDQuickContainer {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2706,14 +2706,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_HUDQuickContainer(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_HUDQuickContainer
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280
 
 // @f4 0x140a8d170
 namespace ns_BSTEventSink_ControlsRemappedEvent_scalar_deleting_dtor {
@@ -2826,7 +2826,7 @@ public:
     uint8_t value;
 };
 
-extern BSTValueEventSourceSingleton<ControlsRemappedEvent>* BSTSingletonSDMBase_pinstanceS_219;  // the event's value source
+extern BSTValueEventSourceSingleton<ControlsRemappedEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the event's value source
 
 void BSTEventSource_ControlsRemappedEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -2834,8 +2834,8 @@ void BSTEventSource_ControlsRemappedEvent_UnregisterSink(void* eventSource, void
 template <>
 inline BSTValueEventSink<ControlsRemappedEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_219) {
-        BSTEventSource_ControlsRemappedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_219->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
+        BSTEventSource_ControlsRemappedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -2881,8 +2881,8 @@ void* BSTValueEventSink_QuickContainerStateEvent_scalar_deleting_dtor(void* apAr
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_scalar_deleting_dtor
 
 // @f4 0x140a8d300
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDQuickContainer {
-extern void* BSTSingletonSDMBase_pinstanceS_220;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ControlsRemappedEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2894,7 +2894,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventControlsRemappedEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_220 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2903,11 +2903,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventControlsRemappedEvent(v
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDQuickContainer
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ControlsRemappedEvent
 
 // @f4 0x140a8d370
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDQuickContainer_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_217;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_QuickContainerStateEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2919,7 +2919,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventQuickContainerStateEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_217 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2928,11 +2928,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventQuickContainerStateEven
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDQuickContainer_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_QuickContainerStateEvent
 
 // @f4 0x140a8d3e0
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_219;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ControlsRemappedEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2944,7 +2944,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfControlsRemappedEvent(void* object, uint32_t flags) {
     BSTEventSource_ControlsRemappedEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_219 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2957,7 +2957,7 @@ void* DeleteEventSourceOfControlsRemappedEvent(void* object, uint32_t flags) {
 
 // @f4 0x140a8d450
 namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_scalar_deleting_dtor {
-extern void* BSTSingletonSDMBase_pinstanceS_218;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_QuickContainerStateEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -2969,7 +2969,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfQuickContainerStateEvent(void* object, uint32_t flags) {
     BSTEventSource_QuickContainerStateEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_218 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3070,7 +3070,7 @@ extern "C" void* QuickContainerStateData_scalar_deleting_dtor(Cls* self, uint32_
 }   // namespace ns_QuickContainerStateData_scalar_deleting_dtor
 
 // @f4 0x140a8d690
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent {
+namespace ns_BSTArray_Add_ControlsRemappedEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3078,7 +3078,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_ControlsRemappedEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -3090,10 +3090,10 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent(Po
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_ControlsRemappedEvent
+}   // namespace ns_BSTArray_Add_ControlsRemappedEvent
 
 // @f4 0x140a8d6f0
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent {
+namespace ns_BSTArray_Add_QuickContainerStateEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -3101,7 +3101,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_QuickContainerStateEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -3113,7 +3113,7 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent
+}   // namespace ns_BSTArray_Add_QuickContainerStateEvent
 
 // @f4 0x140a8d750
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Add {
@@ -3162,7 +3162,7 @@ uint32_t BSTArray_BSTEventSink_QuickContainerStateEvent_BSTArrayHeapAllocator_Ad
 }   // namespace ns_BSTArray_BSTEventSink_QuickContainerStateEvent_BSTArrayHeapAllocator_Add
 
 // @f4 0x140a8d810
-namespace ns_BSTArray_AddUninitialized_HUDQuickContainer {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>
@@ -3177,10 +3177,10 @@ uint32_t BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::AddUnini
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventControlsRemappedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDQuickContainer
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8d850
-namespace ns_BSTArray_AddUninitialized_HUDQuickContainer_2 {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>
@@ -3195,10 +3195,10 @@ uint32_t BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::AddUn
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventQuickContainerStateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDQuickContainer_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8d890
-namespace ns_BSTArray_AddUninitialized_HUDQuickContainer_3 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_ControlsRemappedEvent {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
 // BSTArray<BSTEventSink<ControlsRemappedEvent>*, BSTArrayHeapAllocator>
@@ -3213,10 +3213,10 @@ uint32_t BSTEventSinkControlsRemappedEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkControlsRemappedEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDQuickContainer_3
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_ControlsRemappedEvent
 
 // @f4 0x140a8d8d0
-namespace ns_BSTArray_AddUninitialized_HUDQuickContainer_4 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
 // BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>
@@ -3231,7 +3231,7 @@ uint32_t BSTEventSinkQuickContainerStateEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkQuickContainerStateEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDQuickContainer_4
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8d910
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_AddUninitialized {
@@ -3285,7 +3285,7 @@ void BSTSmallArrayHeapAllocator_280_Allocate(void* apArg1, void* apArg2, void* a
 }   // namespace ns_BSTSmallArrayHeapAllocator_280_Allocate
 
 // @f4 0x140a8d970
-namespace ns_BSTArray_Clear_HUDQuickContainer {
+namespace ns_BSTArray_Clear_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>
@@ -3303,10 +3303,10 @@ void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::Clear(bool f
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDQuickContainer
+}   // namespace ns_BSTArray_Clear_ControlsRemappedEvent
 
 // @f4 0x140a8d9a0
-namespace ns_BSTArray_Clear_HUDQuickContainer_2 {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>
@@ -3324,7 +3324,7 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::Clear(boo
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDQuickContainer_2
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8d9d0
 namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Clear {
@@ -3348,7 +3348,7 @@ void BSTEventSinkControlsRemappedEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_ControlsRemappedEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a8da00
-namespace ns_BSTArray_Clear_HUDQuickContainer_3 {
+namespace ns_BSTArray_Clear_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
 // BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>
@@ -3366,7 +3366,7 @@ void BSTEventSinkQuickContainerStateEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDQuickContainer_3
+}   // namespace ns_BSTArray_Clear_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8da30
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_Clear {
@@ -3418,12 +3418,12 @@ void BSFixedStringCS_dtor(void* elem);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
 }
 
-struct _Elem_140a8da90 {
+struct Elem {
     uint8_t raw[0x18];
-    ~_Elem_140a8da90() { BSFixedStringCS_dtor(this); }
+    ~Elem() { BSFixedStringCS_dtor(this); }
 };
 
-struct _SmallArr_140a8da90 {
+struct SmallArr {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -3433,13 +3433,13 @@ struct _SmallArr_140a8da90 {
     };
     uint32_t size;
 
-    _Elem_140a8da90* Data() {
-        return local ? (_Elem_140a8da90*)inlineBuf : (_Elem_140a8da90*)heapPtr;
+    Elem* Data() {
+        return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
     }
 
-    static __forceinline void DestroyItems(_Elem_140a8da90* p, uint32_t count) {
+    static __forceinline void DestroyItems(Elem* p, uint32_t count) {
         for (size_t i = count; i > 0; --i) {
-            p->~_Elem_140a8da90();
+            p->~Elem();
             ++p;
         }
     }
@@ -3449,10 +3449,10 @@ struct _SmallArr_140a8da90 {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void _SmallArr_140a8da90::ClearElements(bool freeMem) {
+void SmallArr::ClearElements(bool freeMem) {
     if (Data()) {
         uint32_t n = size;
-        _Elem_140a8da90* p = Data();
+        Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
         }
@@ -3554,7 +3554,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }   // namespace ns_BSTValueEventSink_ControlsRemappedEvent_CopyEventData
 
 // @f4 0x140a8dd10
-namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_void {
+namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_HUDQuickContainer {
 struct QuickContainerStateData
 {
     QuickContainerStateData() throw() {}
@@ -3614,7 +3614,7 @@ BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink
     BSTEventValueData data = EventDataStruct;
     return data;
 }
-}   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_void
+}   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_HUDQuickContainer
 
 // @f4 0x140a8ddb0
 namespace ns_BSTOptional_QuickContainerStateData_Create {
@@ -3679,103 +3679,103 @@ void BSTSmallArrayHeapAllocator_120_Deallocate(void)
 }   // namespace ns_BSTSmallArrayHeapAllocator_120_Deallocate
 
 // @f4 0x140a8de10
-namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer {
+namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent {
 struct Object
 {
     virtual void Call(uint32_t flags); // slot 0
 
-    void BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer();
+    void BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent();
 };
 
 // Calls virtual function 0 with 0.
-void Object::BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer()
+void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent()
 {
     Call(0);
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8de20
-namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer_2 {
-// BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer_2: calls the object's first virtual function with 0.
+namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent {
+// BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
 class Object {
 public:
     virtual void Unk00(uint32_t a_arg);
 
-    void BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer_2();
+    void BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent();
 };
 
-void Object::BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer_2()
+void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent()
 {
     Unk00(0);
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_HUDQuickContainer_2
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8de30
-namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_ControlsRemappedEvent {
-// BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_ControlsRemappedEvent: calls the object's first virtual function with 0.
+namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent {
+// BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
 class Object {
 public:
     virtual void Unk00(uint32_t a_arg);
 
-    void BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_ControlsRemappedEvent();
+    void BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent();
 };
 
-void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_ControlsRemappedEvent()
+void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent()
 {
     Unk00(0);
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_ControlsRemappedEvent
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_ControlsRemappedEvent
 
 // @f4 0x140a8de40
-namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_QuickContainerStateEvent {
-// BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_QuickContainerStateEvent: calls the object's first virtual function with 0.
+namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent {
+// BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent: calls the object's first virtual function with 0.
 // src: reasoned (name unknown)
 class Object {
 public:
     virtual void Unk00(uint32_t a_arg);
 
-    void BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_QuickContainerStateEvent();
+    void BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent();
 };
 
-void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_QuickContainerStateEvent()
+void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent()
 {
     Unk00(0);
 }
-}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_EventSource_QuickContainerStateEvent
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSTGlobalEvent_QuickContainerStateEvent
 
 // @f4 0x140a8de50
-namespace ns_BSTArray_DestructItems_HUDQuickContainer {
+namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_ControlsRemappedEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDQuickContainer()
+void BSTArray_DestructItems_BSTValueRequestEvent_ControlsRemappedEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDQuickContainer
+}   // namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8de60
-namespace ns_BSTArray_DestructItems_HUDQuickContainer_2 {
+namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_QuickContainerStateEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDQuickContainer_2()
+void BSTArray_DestructItems_BSTValueRequestEvent_QuickContainerStateEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDQuickContainer_2
+}   // namespace ns_BSTArray_DestructItems_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8de70
-namespace ns_BSTArray_DestructItems_HUDQuickContainer_3 {
+namespace ns_BSTArray_DestructItems_BSTEventSink_ControlsRemappedEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDQuickContainer_3()
+void BSTArray_DestructItems_BSTEventSink_ControlsRemappedEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDQuickContainer_3
+}   // namespace ns_BSTArray_DestructItems_BSTEventSink_ControlsRemappedEvent
 
 // @f4 0x140a8de80
-namespace ns_BSTArray_DestructItems_HUDQuickContainer_4 {
+namespace ns_BSTArray_DestructItems_BSTEventSink_QuickContainerStateEvent {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_HUDQuickContainer_4()
+void BSTArray_DestructItems_BSTEventSink_QuickContainerStateEvent()
 {
 }
-}   // namespace ns_BSTArray_DestructItems_HUDQuickContainer_4
+}   // namespace ns_BSTArray_DestructItems_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8de90
 namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems {
@@ -3840,7 +3840,7 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
 }   // namespace ns_BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems
 
 // @f4 0x140a8df80
-namespace ns_BSTArray_DestructItems_HUDQuickContainer_5 {
+namespace ns_BSTArray_DestructItems_InventoryItemDisplayData {
 class BSFixedStringCS {
     const char* data;
 };
@@ -3882,7 +3882,7 @@ void BSTArray<InventoryItemDisplayData, BSTSmallArrayHeapAllocator<120>>::Destru
     for (unsigned int i = 0; i < aiCount; ++i)
         BSFixedStringCS_dtor(&item[i].itemName);
 }
-}   // namespace ns_BSTArray_DestructItems_HUDQuickContainer_5
+}   // namespace ns_BSTArray_DestructItems_InventoryItemDisplayData
 
 // @f4 0x140a8dfd0
 namespace ns_BSTOptional_QuickContainerStateData_DestructValue {
@@ -3930,14 +3930,14 @@ bool QuickContainerStateData_HasPerkButton(Record* record)
 }   // namespace ns_QuickContainerStateData_HasPerkButton
 
 // @f4 0x140a8e040
-namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_220_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDM {
@@ -3948,22 +3948,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_220_global) {
-        BSTSingletonSDMBase_pinstanceS_220_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent();
-        BSTSingletonSDMBase_pinstanceS_220_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8e070
-namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_217_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDM {
@@ -3974,22 +3974,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDM
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_217_global) {
-        BSTSingletonSDMBase_pinstanceS_217_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent();
-        BSTSingletonSDMBase_pinstanceS_217_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8e0a0
-namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer_3 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<ControlsRemappedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceControlsRemappedEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceControlsRemappedEvent();
 };
 
-extern BSTGlobalEvent_EventSourceControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_219;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<ControlsRemappedEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceControlsRemappedEventSDM {
@@ -4000,22 +4000,22 @@ struct BSTGlobalEvent_EventSourceControlsRemappedEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceControlsRemappedEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_219) {
-        BSTSingletonSDMBase_pinstanceS_219->~BSTGlobalEvent_EventSourceControlsRemappedEvent();
-        BSTSingletonSDMBase_pinstanceS_219 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->~BSTGlobalEvent_EventSourceControlsRemappedEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer_3
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_ControlsRemappedEvent
 
 // @f4 0x140a8e0d0
-namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer_4 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<QuickContainerStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceQuickContainerStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceQuickContainerStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_218;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceQuickContainerStateEventSDM {
@@ -4026,22 +4026,22 @@ struct BSTGlobalEvent_EventSourceQuickContainerStateEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceQuickContainerStateEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_218) {
-        BSTSingletonSDMBase_pinstanceS_218->~BSTGlobalEvent_EventSourceQuickContainerStateEvent();
-        BSTSingletonSDMBase_pinstanceS_218 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->~BSTGlobalEvent_EventSourceQuickContainerStateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDQuickContainer_4
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_QuickContainerStateEvent
 
 // @f4 0x140a8e100
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_220_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ControlsRemappedEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDMBase {
@@ -4052,22 +4052,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDMBas
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_220_global) {
-        BSTSingletonSDMBase_pinstanceS_220_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent();
-        BSTSingletonSDMBase_pinstanceS_220_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventControlsRemappedEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8e130
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_217_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDMBase {
@@ -4078,22 +4078,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDM
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_217_global) {
-        BSTSingletonSDMBase_pinstanceS_217_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent();
-        BSTSingletonSDMBase_pinstanceS_217_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventQuickContainerStateEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8e160
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer_3 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ControlsRemappedEvent {
 // BSTGlobalEvent::EventSource<ControlsRemappedEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceControlsRemappedEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceControlsRemappedEvent();
 };
 
-extern BSTGlobalEvent_EventSourceControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_219;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceControlsRemappedEvent* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<ControlsRemappedEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<ControlsRemappedEvent>>>>
 struct BSTGlobalEvent_EventSourceControlsRemappedEventSDMBase {
@@ -4104,22 +4104,22 @@ struct BSTGlobalEvent_EventSourceControlsRemappedEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceControlsRemappedEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_219) {
-        BSTSingletonSDMBase_pinstanceS_219->~BSTGlobalEvent_EventSourceControlsRemappedEvent();
-        BSTSingletonSDMBase_pinstanceS_219 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->~BSTGlobalEvent_EventSourceControlsRemappedEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer_3
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_ControlsRemappedEvent
 
 // @f4 0x140a8e190
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer_4 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_QuickContainerStateEvent {
 // BSTGlobalEvent::EventSource<QuickContainerStateEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceQuickContainerStateEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceQuickContainerStateEvent();
 };
 
-extern BSTGlobalEvent_EventSourceQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_218;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceQuickContainerStateEvent* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<QuickContainerStateEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<QuickContainerStateEvent>>>>
 struct BSTGlobalEvent_EventSourceQuickContainerStateEventSDMBase {
@@ -4130,15 +4130,15 @@ struct BSTGlobalEvent_EventSourceQuickContainerStateEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceQuickContainerStateEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_218) {
-        BSTSingletonSDMBase_pinstanceS_218->~BSTGlobalEvent_EventSourceQuickContainerStateEvent();
-        BSTSingletonSDMBase_pinstanceS_218 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->~BSTGlobalEvent_EventSourceQuickContainerStateEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDQuickContainer_4
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_QuickContainerStateEvent
 
 // @f4 0x140a8e1c0
-namespace ns_BSTArray_MoveItems_HUDQuickContainer {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ControlsRemappedEvent {
 struct BSTEventSinkBSTValueRequestEventControlsRemappedEvent;  // BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>
@@ -4151,10 +4151,10 @@ void BSTEventSinkBSTValueRequestEventControlsRemappedEventPtrArray::MoveItems(ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventControlsRemappedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDQuickContainer
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8e1f0
-namespace ns_BSTArray_MoveItems_HUDQuickContainer_2 {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_QuickContainerStateEvent {
 struct BSTEventSinkBSTValueRequestEventQuickContainerStateEvent;  // BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>
@@ -4167,10 +4167,10 @@ void BSTEventSinkBSTValueRequestEventQuickContainerStateEventPtrArray::MoveItems
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventQuickContainerStateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDQuickContainer_2
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8e220
-namespace ns_BSTArray_MoveItems_HUDQuickContainer_3 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_ControlsRemappedEvent {
 struct BSTEventSinkControlsRemappedEvent;  // BSTEventSink<ControlsRemappedEvent>
 
 // BSTArray<BSTEventSink<ControlsRemappedEvent>*, BSTArrayHeapAllocator>
@@ -4183,10 +4183,10 @@ void BSTEventSinkControlsRemappedEventPtrArray::MoveItems(uint32_t destIndex, ui
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkControlsRemappedEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDQuickContainer_3
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_ControlsRemappedEvent
 
 // @f4 0x140a8e250
-namespace ns_BSTArray_MoveItems_HUDQuickContainer_4 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_QuickContainerStateEvent {
 struct BSTEventSinkQuickContainerStateEvent;  // BSTEventSink<QuickContainerStateEvent>
 
 // BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>
@@ -4199,7 +4199,7 @@ void BSTEventSinkQuickContainerStateEventPtrArray::MoveItems(uint32_t destIndex,
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkQuickContainerStateEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDQuickContainer_4
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8e280
 namespace ns_BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_Notify {
@@ -4620,27 +4620,27 @@ int BSTValueEventSink_QuickContainerStateEvent_ProcessEvent()
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_ProcessEvent
 
 // @f4 0x140a8e9e0
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDQuickContainer {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_220;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_ProcessEvent_HUDQuickContainer(void* source, void*, void* target) {
+int BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent(void* source, void*, void* target) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
-    if (BSTSingletonSDMBase_pinstanceS_220) {
-        BSTSingletonSDMBase_pinstanceS_220->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_220 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = nullptr;
     }
     return 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDQuickContainer
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ControlsRemappedEvent
 
 // @f4 0x140a8ea20
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDQuickContainer_2 {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent {
 // src: PDB 1.10.155
 // Kill-event handler of a BSTGlobalEvent event source: it leaves the kill event
 // source and destroys the singleton instance of the event source.
@@ -4651,23 +4651,23 @@ public:
 	virtual ~BSTGlobalEventEventSource() {}
 };
 
-extern uint64_t BSTSingletonSDMBase_pinstanceS_217;  // src: reasoned - the live event source instance
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;  // src: reasoned - the live event source instance
 
 // BSTEventSource<BSTGlobalEvent::KillSDMEvent>::UnregisterSink
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* apEventSource, void* apSink);
 
 // src: PDB 1.10.155 - BSTGlobalEvent::EventSource<BSTValueRequestEvent<QuickContainerStateEvent> >::ProcessEvent
-int BSTGlobalEvent_EventSource_ProcessEvent_HUDQuickContainer_2(void* apThis, const void* apEvent, void* apEventSource)
+int BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent(void* apThis, const void* apEvent, void* apEventSource)
 {
 	BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(apEventSource, apThis);
-	if (BSTSingletonSDMBase_pinstanceS_217 != 0)
+	if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent != 0)
 	{
-		reinterpret_cast<BSTGlobalEventEventSource*>(BSTSingletonSDMBase_pinstanceS_217)->~BSTGlobalEventEventSource();
-		BSTSingletonSDMBase_pinstanceS_217 = 0;
+		reinterpret_cast<BSTGlobalEventEventSource*>(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent)->~BSTGlobalEventEventSource();
+		BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = 0;
 	}
 	return 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDQuickContainer_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateEvent
 
 // @f4 0x140a8ea60
 namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent {
@@ -4713,7 +4713,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTSingletonSDMBase_pinstanceS_219;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4721,9 +4721,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ControlsRemappedEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_219) {
-        BSTSingletonSDMBase_pinstanceS_219->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_219 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -4773,7 +4773,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<QuickContainerStateEvent >* BSTSingletonSDMBase_pinstanceS_218;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<QuickContainerStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4781,9 +4781,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_218) {
-        BSTSingletonSDMBase_pinstanceS_218->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_218 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }
@@ -5056,8 +5056,8 @@ void BSTEventSource_QuickContainerStateEvent_RegisterSink(EventSinkLists* source
 }   // namespace ns_BSTEventSource_QuickContainerStateEvent_RegisterSink
 
 // @f4 0x140a8f210
-namespace ns_BSTArray_RemoveFast_HUDQuickContainer {
-void BSTArray_RemoveFast_HUDQuickContainer(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ControlsRemappedEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_ControlsRemappedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5070,11 +5070,11 @@ void BSTArray_RemoveFast_HUDQuickContainer(void* storage, uint32_t first, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDQuickContainer
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_ControlsRemappedEvent
 
 // @f4 0x140a8f270
-namespace ns_BSTArray_RemoveFast_HUDQuickContainer_2 {
-void BSTArray_RemoveFast_HUDQuickContainer_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_QuickContainerStateEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_QuickContainerStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5087,11 +5087,11 @@ void BSTArray_RemoveFast_HUDQuickContainer_2(void* storage, uint32_t first, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDQuickContainer_2
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_QuickContainerStateEvent
 
 // @f4 0x140a8f2d0
-namespace ns_BSTArray_RemoveFast_HUDQuickContainer_3 {
-void BSTArray_RemoveFast_HUDQuickContainer_3(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent {
+void BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5104,11 +5104,11 @@ void BSTArray_RemoveFast_HUDQuickContainer_3(void* storage, uint32_t first, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDQuickContainer_3
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent
 
 // @f4 0x140a8f330
-namespace ns_BSTArray_RemoveFast_HUDQuickContainer_4 {
-void BSTArray_RemoveFast_HUDQuickContainer_4(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent {
+void BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -5121,7 +5121,7 @@ void BSTArray_RemoveFast_HUDQuickContainer_4(void* storage, uint32_t first, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDQuickContainer_4
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent
 
 // @f4 0x140a8f390
 namespace ns_BSTOptional_QuickContainerStateData_SetValue {
@@ -5167,7 +5167,7 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDQuickContainer_3(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
 void BSTEventSource_ControlsRemappedEvent_UnregisterSink(ObjectLists* lists, ListedObject* object)
 {
@@ -5202,7 +5202,7 @@ void BSTEventSource_ControlsRemappedEvent_UnregisterSink(ObjectLists* lists, Lis
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_HUDQuickContainer_3(&active, index, 1);
+            BSTArray_RemoveFast_BSTEventSink_ControlsRemappedEvent(&active, index, 1);
         }
     }
 
@@ -5238,7 +5238,7 @@ void BSTEventSource_ControlsRemappedEvent_UnregisterSink(ObjectLists* lists, Lis
 namespace ns_BSTEventSource_QuickContainerStateEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDQuickContainer_4(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -5322,7 +5322,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDQuickContainer_4(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_QuickContainerStateEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -5391,37 +5391,37 @@ void init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuickContainer()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDQuickContainer
 
 // @f4 0x142a808c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer
 
 // @f4 0x142a808d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer
 
 // @f4 0x142a808e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer
 
 // @f4 0x142a808f0
 namespace ns_init_DEG_15_HUDQuickContainer {
@@ -5449,11 +5449,11 @@ void init_DEG_1_HUDQuickContainer()
 // @f4 0x142a80930
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainer {
 extern unsigned char EmptyIdentifierSC_HUDQuickContainer[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainer()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDQuickContainer, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDQuickContainer, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDQuickContainer
 
@@ -5547,12 +5547,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -5564,31 +5564,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDQuickContainer
 
 // @f4 0x142bca9f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDQuickContainer
 
 // @f4 0x142bcaa00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDQuickContainer
 
 // @f4 0x142bcaa10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDQuickContainer_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDQuickContainer
 
 // @f4 0x142bcaa20
 namespace ns_atexit_UserEvents_QActivate_ActivateStr {

@@ -178,16 +178,16 @@ inline void RecordTimer(const char* name)
     }
 }
 
-extern "C" const char string_92[];
+extern "C" const char str_Et[];
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Q14: Scope the thread context over all returns from Move.
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned int auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiOldContext; }
+    explicit MemoryContextScope(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiOldContext; }
 
 private:
     unsigned int uiOldContext;
@@ -735,7 +735,7 @@ typedef BSTDefaultScatterTable<unsigned int, float>::Table BodyTable;
 
 // Q14: Expose removal with a const reference input, explicit return slot and whole iterator result.
 // @f4-second-body 0x1405d2110
-BodyTable::Iterator* BSTScatterTableBase_RemoveAtImpl_TESNPC(BodyTable* table, BodyTable::Iterator* result, const BodyTable::Iterator& arIter)
+BodyTable::Iterator* BSTScatterTableBase_RemoveAtImpl_float_Iterator(BodyTable* table, BodyTable::Iterator* result, const BodyTable::Iterator& arIter)
 {
     typedef BodyTable::Entry Entry;
     typedef BodyTable::Iterator Iterator;
@@ -791,7 +791,7 @@ public:
     Iterator RemoveAt(const Iterator& it)
     {
         Iterator next;
-        BSTScatterTableBase_RemoveAtImpl_TESNPC(&table, &next, it);
+        BSTScatterTableBase_RemoveAtImpl_float_Iterator(&table, &next, it);
         return next;
     }
     // Q14: Model the traits and table as members to avoid a base conversion on the table address.
@@ -1083,7 +1083,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         ConvertPosition(CachedLinearVelocity, OutVelocity);
         arData.bDeferMove = false;
         FinishMoveImpl(arData);
-        RecordTimer(string_92);
+        RecordTimer(str_Et);
         return MOVE_RESULT_MOVED;
     }
 
@@ -1265,6 +1265,6 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
         fCalculatePitchTimer -= fTime;
     iFlags &= ~0x1000u;
     FinishMoveImpl(arData);
-    RecordTimer(string_92);
+    RecordTimer(str_Et);
     return eResult;
 }

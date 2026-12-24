@@ -287,7 +287,7 @@ public:
         Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
 // The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
 // What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
 enum UI_MESSAGE_TYPE {
@@ -303,7 +303,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The alpha of the shaded objects.  src: reasoned
 extern float real_3f800000;
@@ -362,12 +362,12 @@ public:
 };
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -418,7 +418,7 @@ public:
 class PipboyManager : public PipboyMenuTargetHelper {
 };
 // The Pip-Boy manager singleton.  src: PC_PDB_2019 (PipboyManager* pinstanceS)
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 // The generic menu's screen data.  src: reasoned
 extern const uint8_t nsGenericMenu_GenericPipboyRenderArea[];
 extern const uint8_t nsGenericMenu_GenericPipboyRenderAreaPowerArmor[];
@@ -468,12 +468,12 @@ GenericMenu::GenericMenu(const UIMessage&) : bInitGeometry(false)
         eInputContext = 1;
         GenericMenu_uiScaleMode = GenericMenu_uiScaleMode > 3 ? 3 : GenericMenu_uiScaleMode;
         const char* name = GenericMenu_strPath.QString();
-        BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::ScaleModeType(GenericMenu_uiScaleMode), 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::ScaleModeType(GenericMenu_uiScaleMode), 0.0f);
     }
     SendHUDMessage_PushHudMode(HUDMode::QPipboy());
     pCompiler = new ScriptCompiler;
     // The helper takes the menu itself as its target.  src: reasoned
-    BSTSingletonSDMBase_pinstanceS_76->Setup(reinterpret_cast<PipboyMenuTarget*>(this), nsGenericMenu_GenericPipboyRenderArea, nsGenericMenu_GenericPipboyRenderAreaPowerArmor);
+    BSTSingletonSDMBase_pinstanceS_PipboyManager->Setup(reinterpret_cast<PipboyMenuTarget*>(this), nsGenericMenu_GenericPipboyRenderArea, nsGenericMenu_GenericPipboyRenderAreaPowerArmor);
 }
 }   // namespace ns_GenericMenu_ctor
 #pragma pop_macro("SF_INLINE")
@@ -586,7 +586,7 @@ public:
     void PlayPipboyCloseAnim(bool closingFromMenu);
 };
 // The Pip-Boy manager.  src: reasoned
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 // Whether the Pip-Boy close animation is left out when the menu closes.  src: reasoned
 extern bool GenericMenu_bSkipPipboyDefaultClose_S;
 
@@ -597,7 +597,7 @@ public:
     BSString buffer;              // +08: text not yet shown
 };
 // The console log.  src: PC_PDB_2019 (ConsoleLog* pinstanceS)
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
 class SWFToCodeFunctionHandler {
@@ -638,12 +638,12 @@ UI_MESSAGE_RESULTS GenericMenu::ProcessMessage(UIMessage& arMessage)
 {
     switch (arMessage.eType) {
     case kMessage_Update:
-        if (BSTSingletonSDMBase_pinstanceS_54->buffer.length()) {
-            Scaleform::GFx::Value text(BSTSingletonSDMBase_pinstanceS_54->buffer.c_str());
+        if (BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.length()) {
+            Scaleform::GFx::Value text(BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.c_str());
             if (menuObj.IsDisplayObject()) {
                 menuObj.Invoke("AddHistory", 0, &text, 1);
             }
-            BSTSingletonSDMBase_pinstanceS_54->buffer.Set("", 0);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->buffer.Set("", 0);
         }
         break;
     case kMessage_Show:
@@ -653,7 +653,7 @@ UI_MESSAGE_RESULTS GenericMenu::ProcessMessage(UIMessage& arMessage)
         break;
     case kMessage_Hide:
         if (!GenericMenu_bSkipPipboyDefaultClose_S) {
-            BSTSingletonSDMBase_pinstanceS_76->PlayPipboyCloseAnim(true);
+            BSTSingletonSDMBase_pinstanceS_PipboyManager->PlayPipboyCloseAnim(true);
         }
         break;
     default:
@@ -854,7 +854,7 @@ public:
 };
 
 // The UIMessageQueue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 // The menus' names.  src: modding community (Buffout 4 PDB)
 namespace InterfaceStrings {
@@ -863,12 +863,12 @@ namespace InterfaceStrings {
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -882,7 +882,7 @@ public:
 void PipboyOpeningSequenceMenu::HideGenericMenu()
 {
     MemoryContextScope context(66);
-    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     queue->AddMessage(InterfaceStrings::QPipboyOpeningSequenceMenu(), kHide);
 }
 }   // namespace ns_PipboyOpeningSequenceMenu_HideGenericMenu
@@ -920,12 +920,12 @@ public:
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

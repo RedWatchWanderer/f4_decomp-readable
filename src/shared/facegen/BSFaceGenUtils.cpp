@@ -1,4 +1,6 @@
 // Functions of shared/facegen/BSFaceGenUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -17,27 +19,27 @@
 #include <stdexcept>
 
 // @f4 0x1406877b0
-namespace ns_lambda_3917b636_operator_call_BSFaceGenUtils {
+namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BSFaceGenUtils(uint32_t* key, uint64_t* value) {
+bool BSFaceGenUtils_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BSFaceGenUtils
+}   // namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call
 
 // @f4 0x140687800
-namespace ns_lambda_4b841932_operator_call_BSFaceGenUtils {
+namespace ns_BSFaceGenUtils_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -57,21 +59,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BSFaceGenUtils(void* unused, Record** recordSlot) {
+bool BSFaceGenUtils_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BSFaceGenUtils
+}   // namespace ns_BSFaceGenUtils_lambda_4b841932_operator_call
 
 // @f4 0x140687850
 namespace ns_BSFaceGenUtils_FaceGenData_ctor {
@@ -233,7 +235,7 @@ struct NameEntry
 extern NameEntry BSFaceGenMorphData_Morphs[0x36];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 extern "C" void atexit_atonexit(void (*fn)());
 extern "C" void atexit_BSFixedString_QEmptyString_empty_address();
 
@@ -243,7 +245,7 @@ BSFixedString* BSFaceGenUtils_GetFaceGenMorphText(uint32_t index)
     if (index < 0x36)
         return &BSFaceGenMorphData_Morphs[index].name;
 
-    const char* fallback = string_2;
+    const char* fallback = str_empty;
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
@@ -1135,17 +1137,17 @@ void GenerateMipmapLevels(unsigned char *apucPixelBuffer, unsigned int auiDimens
 
 // @f4 0x1406896f0
 namespace ns_BSFaceGenUtils_CopyBaseVertsToBackBuffer {
-// Reasoned: BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor with a true flag passed by address.
+// Reasoned: BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor with a true flag passed by address.
 struct BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object
 {
-    void* BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor(const bool* flag);
+    void* BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(const bool* flag);
     void* BSFaceGenUtils_CopyBaseVertsToBackBuffer();
 };
 
 void* BSFaceGenUtils_CopyBaseVertsToBackBuffer_Object::BSFaceGenUtils_CopyBaseVertsToBackBuffer()
 {
     bool flag = true;
-    return BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor(&flag);
+    return BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(&flag);
 }
 }   // namespace ns_BSFaceGenUtils_CopyBaseVertsToBackBuffer
 
@@ -1223,11 +1225,11 @@ bool PollFaceCustomizationLoads(const FaceGenData& data)
 
 // @f4 0x14068ad20
 namespace ns_BSFaceGenUtils_GetAsNIFFile {
-extern char string_2;
-extern char string_20;
-extern char string_62;
+extern char str_empty;
+extern char str_s_s_s;
+extern char str_nif;
 
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 // Generic: copy a path, cut it at its last dot, and format the result with a fixed suffix into the caller's buffer.
 char* BSFaceGenUtils_GetAsNIFFile(char* buffer, const char* path)
@@ -1241,7 +1243,7 @@ char* BSFaceGenUtils_GetAsNIFFile(char* buffer, const char* path)
         if (dot != 0)
         {
             *dot = 0;
-            BSsprintf_char_u_int64_char(buffer, 0x104, &string_20, scratch, &string_2, &string_62);
+            BSsprintf_char_uint64(buffer, 0x104, &str_s_s_s, scratch, &str_empty, &str_nif);
             result = buffer;
         }
     }
@@ -1252,7 +1254,7 @@ char* BSFaceGenUtils_GetAsNIFFile(char* buffer, const char* path)
 // @f4 0x14068ae40
 namespace ns_BSFaceGenUtils_GetAsDDSFile {
 int FormatTextBuffer(char* apBuffer, unsigned long long auiSize, const char* apFormat, ...);
-extern const char string_2[];
+extern const char str_empty[];
 struct BSFaceGenUtils { static const char* GetAsDDSFile(char* apDest, const char* apModel); };
 // src: PC_PDB_2019 0x14068ae40
 const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
@@ -1266,7 +1268,7 @@ const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
         if (pDot)
         {
             *pDot = 0;
-            FormatTextBuffer(apDest, 0x104, "%s%s%s", acBuffer, string_2, ".dds");
+            FormatTextBuffer(apDest, 0x104, "%s%s%s", acBuffer, str_empty, ".dds");
             pResult = apDest;
         }
     }
@@ -1277,8 +1279,8 @@ const char* BSFaceGenUtils::GetAsDDSFile(char* apDest, const char* apModel)
 // @f4 0x14068aed0
 namespace ns_BSFaceGenUtils_VerifyFileOkay {
 extern "C" {
-extern char string_2[];
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern char str_empty[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 }
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -1310,11 +1312,11 @@ bool BSFaceGenUtils_VerifyFileOkay(const char* source, bool useExtension)
             char* dot = strrchr(buffer, '.');
             if (dot) {
                 *dot = '\0';
-                FormatTextBuffer(formatted, sizeof(formatted), "%s%s%s", buffer, string_2, ".nif");
+                FormatTextBuffer(formatted, sizeof(formatted), "%s%s%s", buffer, str_empty, ".nif");
                 path = formatted;
             }
             BSResource_ID_GenerateFromPath(&key, path);
-            return BSResource_IEntryDB_ExistsIn(BSTSingletonSDMBase_pinstanceS_4, &key);
+            return BSResource_IEntryDB_ExistsIn(BSTSingletonSDMBase_pinstanceS_BSModelDB, &key);
         }
         bool registrationSkipped = true;
         return registrationSkipped;
@@ -1385,7 +1387,7 @@ struct Localm18
 
 extern char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_Lock(void*);
-void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils(unsigned __int64, void*);
+void BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(unsigned __int64, void*);
 void BSGraphics_Renderer_Unlock(void*);
 
 void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned char auiArg2, unsigned char auiArg3)
@@ -1395,7 +1397,7 @@ void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene(unsigned __int64 auiA
 	kLocalm18.u0 = auiArg1;
 	kLocalm18.u8 = (unsigned char)((unsigned char)auiArg2);
 	kLocalm18.u9 = (unsigned char)((unsigned char)auiArg3);
-	BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils(auiArg0, &kLocalm18);
+	BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(auiArg0, &kLocalm18);
 	BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene
@@ -1725,21 +1727,21 @@ struct Local8
 	unsigned __int64 u0;
 };
 
-void BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairColorFunctor(unsigned __int64, void*);
+void BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(unsigned __int64, void*);
 
 void BSFaceGenUtils_UpdateHairColorOnActor(Object* apThis, unsigned __int64 auiArg1)
 {
 	Local8 kLocal8;
 	kLocal8.u0 = auiArg1;
 	unsigned __int64 r0 = apThis->V140();
-	BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairColorFunctor(r0, &kLocal8);
+	BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(r0, &kLocal8);
 }
 }   // namespace ns_BSFaceGenUtils_UpdateHairColorOnActor
 
 // @f4 0x14068c630
 namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor {
 typedef uint64_t (*Callback1R)(uint64_t);
-extern void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils(uint64_t, uint64_t);
+extern void BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(uint64_t, uint64_t);
 extern uint64_t Actor_GetNPC(int64_t *);
 
 struct FaceFunctor {
@@ -1757,7 +1759,7 @@ void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor(int64_t *argument1)
   frame.flag1 = false;
   frame.flag2 = false;
   value1 = ((Callback1R)(*(uint64_t *)(*argument1 + 0x460)))((uint64_t)(argument1));
-  BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils((uint64_t)(value1), (uint64_t)(&frame));
+  BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor((uint64_t)(value1), (uint64_t)(&frame));
   return;
 }
 }   // namespace ns_BSFaceGenUtils_UpdateFaceCustomizationTexturesOnActor
@@ -2001,10 +2003,10 @@ extern unsigned char BSFaceGenManager_bUseCustomizationMorphs_uValue_str;
 void* TESNPC_AddHeadPart(void*, void*, unsigned char, int, unsigned char);
 void* TESNPC_ApplyWeightFaceMorph_BSTriShape(void*, void*);
 void* TESNPC_ApplyAllCustomizationMorphs(void*, void*, Object2*);
-void* BSFaceGenNiNode_FixSkinInstances_NiNode_BSTriShape_bool(Object2*, void*, void*, int);
+void* BSFaceGenNiNode_FixSkinInstances(Object2*, void*, void*, int);
 void BSFaceGenUtils_PrepareHeadPart(Object2*, void*, void*, uint8_t);
 void* BSFaceGenUtils_PrepareHeadPartForShaders(Object2*, void*, void*, int);
-void* BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor(Object2*, void*);
+void* BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(Object2*, void*);
 unsigned char TESNPC_IsHeadPartInArray(void*, void*);
 void* Actor_GetNPC(BSFaceGenUtils*);
 void* NiAVObject_Update(Object2*, void*);
@@ -2034,10 +2036,10 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apActor)
                     if (BSFaceGenManager_bUseRaceMorph_uValue_str != 0 || BSFaceGenManager_bUseCustomizationMorphs_uValue_str != 0)
                     {
                         tmp = 1;
-                        BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor(result2, &tmp);
+                        BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor(result2, &tmp);
                     }
                     BSFaceGenUtils_PrepareHeadPartForShaders(result2, apActor, result3, 0);
-                    BSFaceGenNiNode_FixSkinInstances_NiNode_BSTriShape_bool(result2, result, result7, 0);
+                    BSFaceGenNiNode_FixSkinInstances(result2, result, result7, 0);
                     tmp2.m8 = 0;
                     tmp2.m10 = 0;
                     tmp2.m0 = 0.0f;
@@ -2060,7 +2062,7 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apActor)
 // @f4 0x14068c7e0
 namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor {
 extern "C" void* Actor_GetNPC(void* self);
-extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor(void* self, void* args);
+extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
 struct Cls {
     void** vtable;
@@ -2082,7 +2084,7 @@ extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Cls* self, void* a2)
         args.unk00 = rdi;
         args.unk08 = rax;
         args.unk10 = a2;
-        BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor(rax, &args);
+        BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(rax, &args);
     }
 }
 }   // namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor
@@ -2127,7 +2129,7 @@ struct Actor
 };
 
 void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* actor, Procedure* procedure);
-void BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor(ProcedureArray* children, Actor* const* actor);
+void BSTArray_ForEach_RemoveHeadPartOnActorFunctor(ProcedureArray* children, Actor* const* actor);
 void BSFaceGenUtils_AddHeadPartOnActor(Actor* actor, Procedure* procedure);
 
 void BSFaceGenUtils_ReplaceHeadPartOnActor(Actor* actor, Procedure* previous, Procedure* replacement)
@@ -2138,7 +2140,7 @@ void BSFaceGenUtils_ReplaceHeadPartOnActor(Actor* actor, Procedure* previous, Pr
         {
             BSFaceGenUtils_RemoveHeadPartOnActor(actor, previous);
             Actor* owner = actor;
-            BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor(previous->GetChildren(), &owner);
+            BSTArray_ForEach_RemoveHeadPartOnActorFunctor(previous->GetChildren(), &owner);
         }
         if (replacement)
         {
@@ -2215,14 +2217,14 @@ struct NiPoint3 {
     float z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern float BSFaceGenUtils_fGeneticBlendFactorFacialBoneRegions_uValue_str;
 
 namespace BGSCharacterMorph {
     struct Group;
 
     struct Transform {
-        Transform() : translation(NiPoint3_ZERO_2), rotation(NiPoint3_ZERO_2), scale(NiPoint3_ZERO_2) {}
+        Transform() : translation(NiPoint3_ZERO), rotation(NiPoint3_ZERO), scale(NiPoint3_ZERO) {}
 
         NiPoint3 translation;
         NiPoint3 rotation;
@@ -2330,7 +2332,7 @@ public:
 
 class TESDataHandler;
 extern Actor* pPlayer_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESRace* DefaultRace_pForm;
 
 enum GeneticParent { kFirstParent = 1, kSecondParent };
@@ -2376,11 +2378,11 @@ struct ApplyUnpairedMorphs {
 };
 
 void TESDataHandler_ForEachFormOfType_lambda_aa13ca36(TESDataHandler* data, FormType type, FindInheritedHair match);
-void lambda_d30e6137_operator_call(const ReplaceActorHair& replace, BGSHeadPart* previousHair, BGSHeadPart* inheritedHair);
-int lambda_320eee73_operator_call(const ApplyUnpairedMorphs& visitor, BGSCharacterMorph::Group* group);
+void BSFaceGenUtils_lambda_d30e6137_operator_call(const ReplaceActorHair& replace, BGSHeadPart* previousHair, BGSHeadPart* inheritedHair);
+int BSFaceGenUtils_lambda_320eee73_operator_call(const ApplyUnpairedMorphs& visitor, BGSCharacterMorph::Group* group);
 
 inline int ApplyUnpairedMorphs::operator()(BGSCharacterMorph::Group* group) const {
-    return lambda_320eee73_operator_call(*this, group);
+    return BSFaceGenUtils_lambda_320eee73_operator_call(*this, group);
 }
 
 namespace BSFaceGenUtils {
@@ -2403,9 +2405,9 @@ namespace BSFaceGenUtils {
             if (parentHair) {
                 BGSHeadPart* previousHair = actor.GetHeadPart(BGSHeadPart::kHair);
                 BGSHeadPart* inheritedHair = nullptr;
-                TESDataHandler_ForEachFormOfType_lambda_aa13ca36(BSTSingletonSDMBase_pinstanceS_17, kHeadPartForm, FindInheritedHair(actor, parentHair, inheritedHair));
+                TESDataHandler_ForEachFormOfType_lambda_aa13ca36(BSTSingletonSDMBase_pinstanceS_TESDataHandler, kHeadPartForm, FindInheritedHair(actor, parentHair, inheritedHair));
                 if (inheritedHair)
-                    lambda_d30e6137_operator_call(replaceHair, previousHair, inheritedHair);
+                    BSFaceGenUtils_lambda_d30e6137_operator_call(replaceHair, previousHair, inheritedHair);
             }
         }
 
@@ -2523,7 +2525,7 @@ void BSFaceGenUtils_ApplyBlendedSkinTintToObject(SceneNode* node)
 namespace ns_BSFaceGenUtils_RemoveHairHighlight_BSTriShape {
 uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
-extern unsigned char bted_BSFaceGenUtils[];
+extern unsigned char bted[];
 
 void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t arg1)
 {
@@ -2532,7 +2534,7 @@ void BSFaceGenUtils_RemoveHairHighlight_BSTriShape(uint64_t arg1)
         if (!(value141 == 0)) {
             const uint8_t value261 = *reinterpret_cast<const uint8_t*>(value141 + 0x30);
             if (!((value261 & 2) <= 0)) {
-                NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted_BSFaceGenUtils));
+                NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted));
                 *reinterpret_cast<uint32_t*>(value141 + 0x2c) = 0x7fffffff;
             }
         }
@@ -2557,7 +2559,7 @@ struct BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Node
     BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Data* data; // 0x138
 };
 
-extern uint8_t bted_BSFaceGenUtils[];
+extern uint8_t bted[];
 
 // The four nodes a lookup fills in.
 struct BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Nodes
@@ -2580,7 +2582,7 @@ inline void BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Reset(BSFaceGenUtil
         BSFaceGenUtils_RemoveHairHighlight_TESObjectREFR_Data* data = node->data;
         if (data && (data->flags & 2u) > 0)
         {
-            node->NiObjectNET_RemoveExtraData(bted_BSFaceGenUtils);
+            node->NiObjectNET_RemoveExtraData(bted);
             data->unk2C = 0x7fffffff;
         }
     }
@@ -2947,30 +2949,30 @@ void BSFaceGenUtils_FindFace(Visitor* visitor, void* a, void* b, void* c, void* 
 }   // namespace ns_BSFaceGenUtils_FindFace
 
 // @f4 0x14068e4b0
-namespace ns_lambda_c30c0002_operator_call {
+namespace ns_BSFaceGenUtils_lambda_c30c0002_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_c30c0002_operator_call(Target** slot)
+int BSFaceGenUtils_lambda_c30c0002_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_c30c0002_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_c30c0002_operator_call
 
 // @f4 0x14068e4e0
-namespace ns_lambda_053b8356_operator_call {
+namespace ns_BSFaceGenUtils_lambda_053b8356_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_053b8356_operator_call(Target** slot)
+int BSFaceGenUtils_lambda_053b8356_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_053b8356_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_053b8356_operator_call
 
 // @f4 0x14068e500
 namespace ns_FileShenanigans {
@@ -2993,15 +2995,15 @@ bool FileShenanigans(char* path, const char* fileName, const char* extra, const 
 }   // namespace ns_FileShenanigans
 
 // @f4 0x14068e5c0
-namespace ns_lambda_08d64a4b_operator_call {
+namespace ns_BSFaceGenUtils_lambda_08d64a4b_operator_call {
 extern "C" void BSFaceGenModelExtraData_SetBoneName(void* self, uint32_t count, void* ptr);
 
-struct lambda_08d64a4b_operator_call_Struct {
+struct BSFaceGenUtils_lambda_08d64a4b_operator_call_Struct {
     void** unk00;
     uint32_t* unk08;
 };
 
-extern "C" int lambda_08d64a4b_operator_call(lambda_08d64a4b_operator_call_Struct* self, void** param)
+extern "C" int BSFaceGenUtils_lambda_08d64a4b_operator_call(BSFaceGenUtils_lambda_08d64a4b_operator_call_Struct* self, void** param)
 {
     uint32_t* counter = self->unk08;
     void* ptr = *param;
@@ -3010,12 +3012,12 @@ extern "C" int lambda_08d64a4b_operator_call(lambda_08d64a4b_operator_call_Struc
     ++*self->unk08;
     return 1;
 }
-}   // namespace ns_lambda_08d64a4b_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_08d64a4b_operator_call
 
 // @f4 0x14068ebb0
-namespace ns_lambda_2cbd58e2_operator_call {
+namespace ns_BSFaceGenUtils_lambda_2cbd58e2_operator_call {
 // The demand lookup the lambda runs first.  src: traced callee
-extern "C" void lambda_8fbaf7f8_operator_call(void* p);
+extern "C" void BSFaceGenUtils_lambda_8fbaf7f8_operator_call(void* p);
 
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
 class RefObject {
@@ -3039,9 +3041,9 @@ struct Lambda {
 };
 
 // Runs the lookup and rebinds the destination smart pointer.
-void lambda_2cbd58e2_operator_call(Lambda* self, SmartPointer* arDest)
+void BSFaceGenUtils_lambda_2cbd58e2_operator_call(Lambda* self, SmartPointer* arDest)
 {
-    lambda_8fbaf7f8_operator_call(self->m_pField18);
+    BSFaceGenUtils_lambda_8fbaf7f8_operator_call(self->m_pField18);
 
     RefObject* pNew = self->m_pSp->m_pObject;
     RefObject* pOld = arDest->m_pObject;
@@ -3058,10 +3060,10 @@ void lambda_2cbd58e2_operator_call(Lambda* self, SmartPointer* arDest)
         }
     }
 }
-}   // namespace ns_lambda_2cbd58e2_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_2cbd58e2_operator_call
 
 // @f4 0x14068ec40
-namespace ns_lambda_a03f22cc_operator_call {
+namespace ns_BSFaceGenUtils_lambda_a03f22cc_operator_call {
 struct First;
 struct Second;
 struct Item;
@@ -3074,15 +3076,15 @@ struct Pair {
 };
 
 // Hands each item to the captured pair; always continues.
-int lambda_a03f22cc_operator_call(const Pair* pair, Item* item)
+int BSFaceGenUtils_lambda_a03f22cc_operator_call(const Pair* pair, Item* item)
 {
     BSFaceGenUtils_PreparePreprocessedHeadPart(pair->first, pair->second, item);
     return 1;
 }
-}   // namespace ns_lambda_a03f22cc_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_a03f22cc_operator_call
 
 // @f4 0x14068eca0
-namespace ns_lambda_b3677f8c_operator_call {
+namespace ns_BSFaceGenUtils_lambda_b3677f8c_operator_call {
 struct First;
 struct Second;
 struct Item;
@@ -3096,16 +3098,16 @@ struct Capture {
 };
 
 // Hands each item to the captured state; always continues.
-int lambda_b3677f8c_operator_call(const Capture* capture, Item* item)
+int BSFaceGenUtils_lambda_b3677f8c_operator_call(const Capture* capture, Item* item)
 {
     BSFaceGenUtils_PrepareHeadPart(capture->first, item, capture->second, capture->flag);
     return 1;
 }
-}   // namespace ns_lambda_b3677f8c_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_b3677f8c_operator_call
 
 // @f4 0x14068ece0
-namespace ns_lambda_6ec21535_operator_call {
-extern "C" void TESNPC_ScaleFaceBones_BSSkin_Instance(void* a, void* b);
+namespace ns_BSFaceGenUtils_lambda_6ec21535_operator_call {
+extern "C" void TESNPC_ScaleFaceBones_BSSkin(void* a, void* b);
 
 struct Cls {
     void* unk00;
@@ -3117,7 +3119,7 @@ struct Cls_arg {
     void* ptr140;
 };
 
-extern "C" int lambda_6ec21535_operator_call(Cls* self, Cls_arg* arg)
+extern "C" int BSFaceGenUtils_lambda_6ec21535_operator_call(Cls* self, Cls_arg* arg)
 {
     if (arg != nullptr) {
         void* vt = arg->vtable;
@@ -3128,16 +3130,16 @@ extern "C" int lambda_6ec21535_operator_call(Cls* self, Cls_arg* arg)
             if (p != nullptr) {
                 void* a = self->unk00;
                 void* b = *reinterpret_cast<void**>(a);
-                TESNPC_ScaleFaceBones_BSSkin_Instance(b, p);
+                TESNPC_ScaleFaceBones_BSSkin(b, p);
             }
         }
     }
     return 1;
 }
-}   // namespace ns_lambda_6ec21535_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_6ec21535_operator_call
 
 // @f4 0x14068ed50
-namespace ns_lambda_ac249182_operator_call {
+namespace ns_BSFaceGenUtils_lambda_ac249182_operator_call {
 struct Item;
 
 void BSFaceGenUtils_PrepareHeadPartForShaders(void* owner, Item* item, void* first, void* second);
@@ -3149,18 +3151,18 @@ struct ItemVisitor
     void* first;
     void* second;
 
-    int lambda_ac249182_operator_call(Item* item);
+    int BSFaceGenUtils_lambda_ac249182_operator_call(Item* item);
 };
 
-int ItemVisitor::lambda_ac249182_operator_call(Item* item)
+int ItemVisitor::BSFaceGenUtils_lambda_ac249182_operator_call(Item* item)
 {
     BSFaceGenUtils_PrepareHeadPartForShaders(owner, item, first, second);
     return 1;
 }
-}   // namespace ns_lambda_ac249182_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_ac249182_operator_call
 
 // @f4 0x14068ede0
-namespace ns_lambda_e6112ed1_operator_call {
+namespace ns_BSFaceGenUtils_lambda_e6112ed1_operator_call {
 struct Object {
     uint32_t unk00;
     uint32_t unk04;
@@ -3187,17 +3189,17 @@ static inline void CopyVector(Object& dst, const Object& src)
     dst.unk04 = (uint32_t)(combined >> 32);
 }
 
-void lambda_e6112ed1_operator_call(Context* context)
+void BSFaceGenUtils_lambda_e6112ed1_operator_call(Context* context)
 {
     CopyVector(context->unk00->unk00, *context->unk08);
     CopyVector(context->unk00->unk0c, *context->unk08);
     CopyVector(context->unk00->unk18, *context->unk08);
     CopyVector(context->unk00->unk24, *context->unk08);
 }
-}   // namespace ns_lambda_e6112ed1_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_e6112ed1_operator_call
 
 // @f4 0x14068ee90
-namespace ns_lambda_5f145208_ctor {
+namespace ns_BSFaceGenUtils_lambda_5f145208_ctor {
 struct Object;
 
 struct Object
@@ -3209,7 +3211,7 @@ struct Object
 	unsigned __int64 u20;
 };
 
-Object* lambda_5f145208_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+Object* BSFaceGenUtils_lambda_5f145208_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	apThis->u0 = auiArg1;
 	apThis->u8 = auiArg2;
@@ -3218,10 +3220,10 @@ Object* lambda_5f145208_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned 
 	apThis->u20 = auiArg5;
 	return apThis;
 }
-}   // namespace ns_lambda_5f145208_ctor
+}   // namespace ns_BSFaceGenUtils_lambda_5f145208_ctor
 
 // @f4 0x14068eec0
-namespace ns_lambda_5f145208_operator_call {
+namespace ns_BSFaceGenUtils_lambda_5f145208_operator_call {
 // src: PC_PDB_2019 0x14068eec0
 
 // BSResource::FileID / BSResource::ID are not in include/ yet.
@@ -3357,11 +3359,11 @@ void lambda_5f145208cd0bec82bd14a76f920a1553::operator()() const {
     }
     pData->unk034[uiIndex] = pData->unk234;
 }
-}   // namespace ns_lambda_5f145208_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_5f145208_operator_call
 
 // @f4 0x14068f050
-namespace ns_lambda_1a2458ae_operator_call {
-struct ID_14068f050
+namespace ns_BSFaceGenUtils_lambda_1a2458ae_operator_call {
+struct LocalID
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -3382,10 +3384,10 @@ struct Object
 };
 
 void BSTextureDB_NameContext_ctor(Object* buffer, const void* source);
-ID_14068f050* BSResource_ID_ctor_char(ID_14068f050* id, const char* name);
+LocalID* BSResource_ID_ctor_char_BSResourceID(LocalID* id, const char* name);
 void BSTextureDB_NameContext_dtor(Object* buffer);
 
-void lambda_1a2458ae_operator_call(void* unused, Result* result, const uint8_t* source)
+void BSFaceGenUtils_lambda_1a2458ae_operator_call(void* unused, Result* result, const uint8_t* source)
 {
     if (*source == 0)
     {
@@ -3398,8 +3400,8 @@ void lambda_1a2458ae_operator_call(void* unused, Result* result, const uint8_t* 
     Object buffer;
     BSTextureDB_NameContext_ctor(&buffer, source);
 
-    ID_14068f050 id;
-    ID_14068f050* built = BSResource_ID_ctor_char(&id, buffer.name);
+    LocalID id;
+    LocalID* built = BSResource_ID_ctor_char_BSResourceID(&id, buffer.name);
 
     result->unk08 = built->unk08;
     uint64_t combined = ((uint64_t)built->unk04 << 32) | built->unk00;
@@ -3408,10 +3410,10 @@ void lambda_1a2458ae_operator_call(void* unused, Result* result, const uint8_t* 
 
     BSTextureDB_NameContext_dtor(&buffer);
 }
-}   // namespace ns_lambda_1a2458ae_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_1a2458ae_operator_call
 
 // @f4 0x14068f0d0
-namespace ns_lambda_1a2458ae_helper_func_cdecl {
+namespace ns_BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl {
 struct BSResourceId
 {
     uint32_t field0;
@@ -3424,12 +3426,12 @@ struct BSTextureDBNameContext
     uint8_t data[0x118];
 };
 
-extern "C" BSResourceId* BSResource_ID_ctor_char(BSResourceId* result, const char* name);
+extern "C" BSResourceId* BSResource_ID_ctor_char_BSResourceID(BSResourceId* result, const char* name);
 extern "C" BSTextureDBNameContext* BSTextureDB_NameContext_ctor(BSTextureDBNameContext* context, const char* name);
 extern "C" void BSTextureDB_NameContext_dtor(BSTextureDBNameContext* context);
 
 // src: PC_PDB_2019 0x14068f0d0
-void lambda_1a2458ae_helper_func_cdecl(BSResourceId* arID, const char* apName)
+void BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl(BSResourceId* arID, const char* apName)
 {
     if (*apName == 0)
     {
@@ -3441,7 +3443,7 @@ void lambda_1a2458ae_helper_func_cdecl(BSResourceId* arID, const char* apName)
     BSTextureDBNameContext context;
     BSTextureDBNameContext* nameContext = reinterpret_cast<BSTextureDBNameContext*>(reinterpret_cast<uint8_t*>(&context) + 0x10);
     BSTextureDB_NameContext_ctor(nameContext, apName);
-    BSResourceId* id = BSResource_ID_ctor_char(reinterpret_cast<BSResourceId*>(reinterpret_cast<uint8_t*>(&context)), *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(&context) + 0x118));
+    BSResourceId* id = BSResource_ID_ctor_char_BSResourceID(reinterpret_cast<BSResourceId*>(reinterpret_cast<uint8_t*>(&context)), *reinterpret_cast<const char**>(reinterpret_cast<uint8_t*>(&context) + 0x118));
     arID->field8 = id->field8;
     uint64_t value = static_cast<uint64_t>(id->field4) << 0x20;
     value |= static_cast<uint64_t>(id->field0);
@@ -3449,25 +3451,25 @@ void lambda_1a2458ae_helper_func_cdecl(BSResourceId* arID, const char* apName)
     arID->field4 = static_cast<uint32_t>(value >> 0x20);
     BSTextureDB_NameContext_dtor(nameContext);
 }
-}   // namespace ns_lambda_1a2458ae_helper_func_cdecl
+}   // namespace ns_BSFaceGenUtils_lambda_1a2458ae_helper_func_cdecl
 
 // @f4 0x14068f1b0
-namespace ns_lambda_ba125011_operator_call {
+namespace ns_BSFaceGenUtils_lambda_ba125011_operator_call {
 int BGSCharacterTint_GetEntryType(int);
 __int64 BGSTextureSet_GetAsShaderTextureSet(__int64);
 __int64 TESNPC_GetMorphPreset(__int64, __int64, int);
 float TESNPC_GetMorphSliderValue(__int64, int);
 __int64 TESRace_GetTintingTemplateEntryByID(__int64, int, __int64);
-void lambda_e6112ed1_operator_call(__int64);
-void lambda_5f145208_operator_call(__int64);
+void BSFaceGenUtils_lambda_e6112ed1_operator_call(__int64);
+void BSFaceGenUtils_lambda_5f145208_operator_call(__int64);
 __int64 BSFixedString_QString(__int64);
-__int64 BSResource_ID_ctor_char(__int64, __int64);
+__int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 void BSTextureDB_NameContext_ctor(__int64, __int64);
 void BSTextureDB_NameContext_dtor(__int64);
 unsigned char BSTextureDB_ExistsIn(__int64);
 unsigned char BSTextureSet_GetTextureFileID(__int64, int, __int64);
 
-int lambda_ba125011_operator_call(__int64 a0, __int64 a1)
+int BSFaceGenUtils_lambda_ba125011_operator_call(__int64 a0, __int64 a1)
 {
     struct { __int64 q[38]; } lframe;
     __int64 v1008;
@@ -3586,23 +3588,23 @@ int lambda_ba125011_operator_call(__int64 a0, __int64 a1)
     v1011 = (__int64)((__int64)(a1));
     v1016 = (__int64)TESNPC_GetMorphPreset((__int64)(v1009), (__int64)((__int64)(a1)), (int)((int)(v1010)));
     v1025 = (__int64)(v1016);
-    if (v1016 == (__int64)0) goto L14068f46e;
+    if (v1016 == (__int64)0) goto LCopy;
     v1026 = (__int64)(*(__int64*)((char*)(v1008)));
     v1027 = (unsigned int)(*(unsigned short*)((char*)(v1011) + 56));
     v1028 = (__int64)(*(__int64*)((char*)(v1026) + 440));
     v1033 = (__int64)TESRace_GetTintingTemplateEntryByID((__int64)(v1028), (int)((int)(v1027)), (__int64)(v1026));
     v1042 = (__int64)(v1033);
-    if (v1033 == (__int64)0) goto L14068f46e;
+    if (v1033 == (__int64)0) goto LCopy;
     v1043 = (unsigned int)(*(int*)((char*)(v1033) + 24));
     v1048 = (int)BGSCharacterTint_GetEntryType((int)((int)(v1043)));
-    if (v1048 != (unsigned int)0) goto L14068f46e;
+    if (v1048 != (unsigned int)0) goto LCopy;
     v1057 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-    if (v1057 == (__int64)0) goto L14068f46e;
+    if (v1057 == (__int64)0) goto LCopy;
     v1062 = (__int64)BGSTextureSet_GetAsShaderTextureSet((__int64)(v1057));
     v1071 = (__int64)(v1062);
     if (v1062 != (__int64)0) {
         v1072 = (__int64)(*(__int64*)((char*)(v1008) + 8));
-        lambda_e6112ed1_operator_call((__int64)(v1072));
+        BSFaceGenUtils_lambda_e6112ed1_operator_call((__int64)(v1072));
         v1086 = (unsigned int)((unsigned int)0);
         v1087 = (__int64)(v1042 + (__int64)32);
         *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1086);
@@ -3617,7 +3619,7 @@ int lambda_ba125011_operator_call(__int64 a0, __int64 a1)
             BSTextureDB_NameContext_ctor((__int64)(v1101), (__int64)(v1102));
             v1116 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 296));
             v1117 = (__int64)((__int64)&lframe + (__int64)16);
-            v1122 = (__int64)BSResource_ID_ctor_char((__int64)(v1117), (__int64)(v1116));
+            v1122 = (__int64)BSResource_ID_ctor_char_BSResourceID((__int64)(v1117), (__int64)(v1116));
             v1131 = (unsigned int)(*(int*)((char*)(v1122) + 8));
             *(int*)((char*)((__int64)&lframe) + 8) = (int)(v1131);
             v1132 = (unsigned int)(*(int*)((char*)(v1122) + 4));
@@ -3737,26 +3739,26 @@ int lambda_ba125011_operator_call(__int64 a0, __int64 a1)
                 }
             }
             v1323 = (__int64)(*(__int64*)((char*)(v1008) + 56));
-            lambda_5f145208_operator_call((__int64)(v1323));
+            BSFaceGenUtils_lambda_5f145208_operator_call((__int64)(v1323));
             v1337 = (__int64)(*(__int64*)((char*)(v1008) + 40));
             *(int*)((char*)(v1337)) += (int)1;
         }
     }
     v1339 = (unsigned int)((int)1);
-    L14068f45a:;
+    LocalL:;
     return (int)((int)(v1339));
-    L14068f46e:;
+    LCopy:;
     v1339 = (unsigned int)((int)1);
-    goto L14068f45a;
+    goto LocalL;
 }
-}   // namespace ns_lambda_ba125011_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_ba125011_operator_call
 
 // @f4 0x14068f480
 namespace ns_BSFaceGenUtils_DoBoneNamesMatch {
-extern "C" int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" int (*imp_stricmp)(const char* a, const char* b);
-extern "C" char string_466[];
+extern "C" char str_skin_s[];
 
 extern "C" bool BSFaceGenUtils_DoBoneNamesMatch(void** self, void** other)
 {
@@ -3764,7 +3766,7 @@ extern "C" bool BSFaceGenUtils_DoBoneNamesMatch(void** self, void** other)
     if (!result) {
         const char* name = static_cast<const char*>(BSFixedString_QString(other));
         char buffer[0x100];
-        BSsprintf_char_u_int64_char(buffer, 0x100, string_466, name);
+        BSsprintf_char_uint64(buffer, 0x100, str_skin_s, name);
         const char* selfName = static_cast<const char*>(BSFixedString_QString(self));
         result = (imp_stricmp(selfName, buffer) == 0);
     }
@@ -3797,7 +3799,7 @@ void BSFaceGenUtils_AddChildBoneNames(Object* object, Arg* arg, Third* third, Ta
 }   // namespace ns_BSFaceGenUtils_AddChildBoneNames
 
 // @f4 0x14068f550
-namespace ns_lambda_801245ce_operator_call {
+namespace ns_BSFaceGenUtils_lambda_801245ce_operator_call {
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 class BSFixedString  // src: RTTI
@@ -3832,14 +3834,14 @@ inline bool NamesEqual(const char* a_lhs, const char* a_rhs)
 
 struct SkinNameVisitor
 {
-	uint32_t lambda_801245ce_operator_call(SceneObject* a_object);
+	uint32_t BSFaceGenUtils_lambda_801245ce_operator_call(SceneObject* a_object);
 
 	const BSFixedString* name;    // 00
 	void*                first;   // 08
 	void*                second;  // 10
 };
 
-uint32_t SkinNameVisitor::lambda_801245ce_operator_call(SceneObject* a_object)
+uint32_t SkinNameVisitor::BSFaceGenUtils_lambda_801245ce_operator_call(SceneObject* a_object)
 {
 	bool matched = a_object->name == *name;
 	if (!matched) {
@@ -3855,27 +3857,27 @@ uint32_t SkinNameVisitor::lambda_801245ce_operator_call(SceneObject* a_object)
 	a_object->BSVisit_TraverseScenegraphNodes_lambda_0b47755c(params);
 	return 1;
 }
-}   // namespace ns_lambda_801245ce_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_801245ce_operator_call
 
 // @f4 0x14068f620
-namespace ns_lambda_0b47755c_operator_call {
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t, uint64_t, uint32_t, uint64_t);
+namespace ns_BSFaceGenUtils_lambda_0b47755c_operator_call {
+uint64_t BSFixedString_operator_assign(uint64_t, uint64_t, uint32_t, uint64_t);
 
-uint32_t lambda_0b47755c_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t BSFaceGenUtils_lambda_0b47755c_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     *reinterpret_cast<uint32_t*>(value1) = static_cast<uint32_t>(static_cast<uint64_t>(value3) + 0x1);
-    BSFixedString_operator_assign_BSFixedString(value4 + (static_cast<uint64_t>(value3) * 8), (arg2 + 16), value3, value1);
+    BSFixedString_operator_assign(value4 + (static_cast<uint64_t>(value3) * 8), (arg2 + 16), value3, value1);
     return 0;
 }
-}   // namespace ns_lambda_0b47755c_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_0b47755c_operator_call
 
 // @f4 0x14068f660
-namespace ns_lambda_3c0bff4e_operator_call {
-extern "C" void* bted_BSFaceGenUtils;
+namespace ns_BSFaceGenUtils_lambda_3c0bff4e_operator_call {
+extern "C" void* bted;
 extern "C" void NiObjectNET_RemoveExtraData(void* self, void* arg);
 
 struct Target {
@@ -3889,24 +3891,24 @@ struct Owner {
     Target* unk138;
 };
 
-extern "C" int32_t lambda_3c0bff4e_operator_call(void* arg, Owner* self)
+extern "C" int32_t BSFaceGenUtils_lambda_3c0bff4e_operator_call(void* arg, Owner* self)
 {
     Target* target = self->unk138;
     if (target != nullptr && (target->unk30 & 2) > 0) {
-        NiObjectNET_RemoveExtraData(self, &bted_BSFaceGenUtils);
+        NiObjectNET_RemoveExtraData(self, &bted);
         target->unk2c = 0x7FFFFFFF;
     }
     return 0;
 }
-}   // namespace ns_lambda_3c0bff4e_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_3c0bff4e_operator_call
 
 // @f4 0x14068f6a0
-namespace ns_lambda_3c0bff4e_helper_func_cdecl {
+namespace ns_BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl {
 uint64_t NiObjectNET_RemoveExtraData(uint64_t, uint64_t);
 
-extern unsigned char bted_BSFaceGenUtils[];
+extern unsigned char bted[];
 
-uint32_t lambda_3c0bff4e_helper_func_cdecl(uint64_t arg1)
+uint32_t BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x138);
     if (value1 == 0) {
@@ -3916,14 +3918,14 @@ uint32_t lambda_3c0bff4e_helper_func_cdecl(uint64_t arg1)
     if ((value2 & 2) <= 0) {
         return 0;
     }
-    NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted_BSFaceGenUtils));
+    NiObjectNET_RemoveExtraData(arg1, reinterpret_cast<uintptr_t>(bted));
     *reinterpret_cast<uint32_t*>(value1 + 0x2c) = 0x7fffffff;
     return 0;
 }
-}   // namespace ns_lambda_3c0bff4e_helper_func_cdecl
+}   // namespace ns_BSFaceGenUtils_lambda_3c0bff4e_helper_func_cdecl
 
 // @f4 0x14068f710
-namespace ns_lambda_1ff4ca40_operator_call {
+namespace ns_BSFaceGenUtils_lambda_1ff4ca40_operator_call {
 struct Captures
 {
     void* first;
@@ -3944,18 +3946,18 @@ struct Visitor
 
 void BSVisit_TraverseScenegraphNodes_lambda_801245ce(void* a_root, const Visitor& a_visitor);
 
-int lambda_1ff4ca40_operator_call(const Captures* a_captures, const void* a_name, void*)
+int BSFaceGenUtils_lambda_1ff4ca40_operator_call(const Captures* a_captures, const void* a_name, void*)
 {
     void* root = *a_captures->root;
     void* first = a_captures->first;
     BSVisit_TraverseScenegraphNodes_lambda_801245ce(root, Visitor(a_name, &first, a_captures->second));
     return 1;
 }
-}   // namespace ns_lambda_1ff4ca40_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_1ff4ca40_operator_call
 
 // @f4 0x14068f780
-namespace ns_lambda_85f794f5_operator_call {
-extern BSFixedString bted_BSFaceGenUtils;
+namespace ns_BSFaceGenUtils_lambda_85f794f5_operator_call {
+extern BSFixedString bted;
 
 class NiIntegersExtraData : public NiExtraData {
 public:
@@ -4056,7 +4058,7 @@ public:
 const char* BSFixedString_QString(const BSFixedString* name);
 int BSsprintf(char* buffer, size_t size, const char* format, ...);
 void* operator_new(size_t size);
-void* NiIntegersExtraData_ctor_u_int_int(void* memory, uint32_t count, const int32_t* values);
+void* NiIntegersExtraData_ctor_uint(void* memory, uint32_t count, const int32_t* values);
 
 static inline bool MatchBoneName(const BSFixedString& skinName, const BSFixedString& boneName)
 {
@@ -4088,7 +4090,7 @@ BSVisitControl BSFaceGenUtilsBoneIndexFunctor::operator()(BSGeometry* apGeometry
     BSShaderMaterial* pMaterial = (pRawMaterial && pRawMaterial->GetType() == 2) ? pRawMaterial : 0;
 
     if (pShaderProperty && pShaderProperty->HasFlag(2) && !pShaderProperty->HasFlag(0x40000) && pMaterial && pMaterial->GetFeature() != 6) {
-        apGeometry->RemoveExtraData(bted_BSFaceGenUtils);
+        apGeometry->RemoveExtraData(bted);
 
         NiSkinInstance* pSkin = apGeometry->pSkinInstance;
         uint32_t uiBoneCount = pSkin->uiBoneCount;
@@ -4110,11 +4112,11 @@ BSVisitControl BSFaceGenUtilsBoneIndexFunctor::operator()(BSGeometry* apGeometry
             void* pMem = operator_new(0x28);
             NiIntegersExtraData* pExtraData = 0;
             if (pMem)
-                pExtraData = (NiIntegersExtraData*)NiIntegersExtraData_ctor_u_int_int(pMem, uiMatched, pindices);
+                pExtraData = (NiIntegersExtraData*)NiIntegersExtraData_ctor_uint(pMem, uiMatched, pindices);
             if (pExtraData)
                 pExtraData->IncRefCount();
 
-            apGeometry->AddExtraData(bted_BSFaceGenUtils, pExtraData);
+            apGeometry->AddExtraData(bted, pExtraData);
             pShaderProperty->iFadeNode = 0x7fffffff;
 
             if (pExtraData)
@@ -4124,10 +4126,10 @@ BSVisitControl BSFaceGenUtilsBoneIndexFunctor::operator()(BSGeometry* apGeometry
 
     return BSVisitControl_Continue;
 }
-}   // namespace ns_lambda_85f794f5_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_85f794f5_operator_call
 
 // @f4 0x14068f9c0
-namespace ns_lambda_8689f2c3_operator_call {
+namespace ns_BSFaceGenUtils_lambda_8689f2c3_operator_call {
 class FaceMaterial {
 public:
   virtual ~FaceMaterial();
@@ -4167,7 +4169,7 @@ struct FaceGeometry {
 extern const char *BSFixedString_QString(const GeometryName *);
 extern unsigned __int64 BSGeometry_GetVertexDesc(FaceGeometry *);
 extern const char *BSstristr_BGSModelMaterialSwap(const char *, const char *);
-extern const char string_64[], string_467[];
+extern const char str_empty_15[], str_eye[];
 class lambda_8689f2c3bb318757c6a23e05d3fdd2e8 {
 public:
   FaceGeometry *&face, *&hairline, *&hair, *&eyes;
@@ -4187,7 +4189,7 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
     char name[260] = "\0";
     strcpy_s(name, sizeof(name), BSFixedString_QString(&apGeometry->name));
     char *pch;
-    strtok_s(name, string_64, &pch);
+    strtok_s(name, str_empty_15, &pch);
     if (!hairline && !_strnicmp(pch, "Hairline", 8))
       hairline = apGeometry->methods->asTriShape(apGeometry);
     if (_strnicmp(BSFixedString_QString(&apGeometry->name), "beard", 5) &&
@@ -4198,15 +4200,15 @@ unsigned lambda_8689f2c3bb318757c6a23e05d3fdd2e8::operator()(
   } else if (!alpha && lighting && (shader->flags & 1) > 0 &&
              (BSGeometry_GetVertexDesc(apGeometry) & 0x4010000000000000ULL) &&
              lighting->Feature() != 4 &&
-             BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), string_467)) {
+             BSstristr_BGSModelMaterialSwap(BSFixedString_QString(&apGeometry->name), str_eye)) {
     eyes = apGeometry->methods->asTriShape(apGeometry);
   }
   return 0;
 }
-}   // namespace ns_lambda_8689f2c3_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_8689f2c3_operator_call
 
 // @f4 0x14068fc10
-namespace ns_lambda_d80d1d38_operator_call {
+namespace ns_BSFaceGenUtils_lambda_d80d1d38_operator_call {
 struct Entry {
     uint64_t key;
     uint64_t val;
@@ -4259,7 +4261,7 @@ struct StackCtx {
         : f0(a0), f1(a1), f2(a2), f3(a3), tablePtr(t) {}
 };
 
-extern "C" uint32_t __fastcall lambda_47265ef1_operator_call(const StackCtx* ctx, Entry* entry, uint64_t val);
+extern "C" uint32_t __fastcall BSFaceGenUtils_lambda_47265ef1_operator_call(const StackCtx* ctx, Entry* entry, uint64_t val);
 
 struct Table {
     uint8_t pad0[0x4c];
@@ -4280,13 +4282,13 @@ struct Table {
         Entry* end = End();
         uint32_t cont = 1;
         while (it.cur != end && cont == 1) {
-            cont = lambda_47265ef1_operator_call(&func, it.cur, it.cur->val);
+            cont = BSFaceGenUtils_lambda_47265ef1_operator_call(&func, it.cur, it.cur->val);
             it.Advance();
         }
     }
 };
 
-extern "C" uint32_t __fastcall lambda_47265ef1_operator_call(const StackCtx* ctx, Entry* entry, uint64_t val) {
+extern "C" uint32_t __fastcall BSFaceGenUtils_lambda_47265ef1_operator_call(const StackCtx* ctx, Entry* entry, uint64_t val) {
     Table* tbl = *ctx->tablePtr;
     uint64_t* dst = reinterpret_cast<uint64_t*>(ctx->f0);
     uint64_t acc = ctx->f1 ^ ctx->f2 ^ ctx->f3 ^ val ^ entry->key;
@@ -4338,10 +4340,10 @@ uint32_t __fastcall Traverse(Ctx* ctx, Table* table) {
 
     return 1;
 }
-}   // namespace ns_lambda_d80d1d38_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_d80d1d38_operator_call
 
 // @f4 0x14068fd30
-namespace ns_lambda_47265ef1_operator_call {
+namespace ns_BSFaceGenUtils_lambda_47265ef1_operator_call {
 // One of the twelve weighted skin slots (16 bytes): its weight and its object.
 struct SkinWeightSlot {
     uint32_t unk00;   // 00
@@ -4359,18 +4361,18 @@ struct SkinWeightCapture {
 };
 
 const char* BSFixedString_QString(void* string);                                   // a string's text
-int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);    // formats into a buffer
+int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);    // formats into a buffer
 
 // src: reasoned name (a capturing visitor that scores a named skin; the real name is not known yet).
 // Adds up the weights of the twelve slots whose object is the named skin (by name, or by its "skin_<name>" text) and,
 // when the total beats the best so far, records it as the best (kind 2) with the form's id. Keeps visiting.
-uint32_t lambda_47265ef1_operator_call(SkinWeightCapture* capture, void** name)
+uint32_t BSFaceGenUtils_lambda_47265ef1_operator_call(SkinWeightCapture* capture, void** name)
 {
     float total = 0.0f;
     for (uint32_t i = 0; i < 12; ++i) {
         SkinWeightSlot* slots = *capture->slots;
         char text[256];
-        BSsprintf_char_u_int64_char(text, 0x100, "skin_%s", BSFixedString_QString(name));
+        BSsprintf_char_uint64(text, 0x100, "skin_%s", BSFixedString_QString(name));
         if (!(0.0f >= slots[i].weight)) {
             void** object = slots[i].object;
             if (object && (*name == *object || !_stricmp(BSFixedString_QString(object), text))) {
@@ -4385,10 +4387,10 @@ uint32_t lambda_47265ef1_operator_call(SkinWeightCapture* capture, void** name)
     }
     return 1;
 }
-}   // namespace ns_lambda_47265ef1_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_47265ef1_operator_call
 
 // @f4 0x1406901a0
-namespace ns_lambda_d30e6137_operator_call {
+namespace ns_BSFaceGenUtils_lambda_d30e6137_operator_call {
 namespace BSResource {
 struct ID;
 }
@@ -4542,10 +4544,10 @@ void lambda_d30e613720b24f095b83d1ada436040e::operator()(BGSHeadPart* apOldPart,
         npc->AddHeadPart(apNewPart, true, false, false);
     }
 }
-}   // namespace ns_lambda_d30e6137_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_d30e6137_operator_call
 
 // @f4 0x1406902e0
-namespace ns_lambda_aa13ca36_operator_call {
+namespace ns_BSFaceGenUtils_lambda_aa13ca36_operator_call {
 struct Npc {
     uint8_t unk00[0x1b8];
     void* unk1b8;
@@ -4575,7 +4577,7 @@ extern "C" bool BGSHeadPart_GetIsValidForRace(Object* object, void* value);
 extern "C" int32_t TESActorBase_GetSex(Npc* npc);
 
 // src: PC_PDB_2019 0x1406902e0 (<lambda_aa13ca36f8b140f2a04217d8eb9593e1>::operator())
-bool lambda_aa13ca36_operator_call(Context* self, Object* object)
+bool BSFaceGenUtils_lambda_aa13ca36_operator_call(Context* self, Object* object)
 {
     if (object->state == 2)
     {
@@ -4592,10 +4594,10 @@ bool lambda_aa13ca36_operator_call(Context* self, Object* object)
     }
     return *self->slot == 0;
 }
-}   // namespace ns_lambda_aa13ca36_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_aa13ca36_operator_call
 
 // @f4 0x1406903a0
-namespace ns_lambda_174deb36_operator_call {
+namespace ns_BSFaceGenUtils_lambda_174deb36_operator_call {
 template <class T> struct BSTArrayIterator {
   T *ptr;
   BSTArrayIterator(T *value) : ptr(value) {}
@@ -4694,10 +4696,169 @@ int lambda_174deb3653c65a5bca6baf64c542baf8::operator()(
   }
   return 1;
 }
-}   // namespace ns_lambda_174deb36_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_174deb36_operator_call
+
+// @f4 0x1406905e0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSFaceGenUtils_lambda_320eee73_operator_call {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+
+// src: PDB 1.10.155 (class, member, method, enumeration and template names, layouts of the stand-ins)
+namespace BSContainer
+{
+	enum ForEachResult
+	{
+		Stop = 0,
+		Continue = 1,
+		SkipChildren = 2
+	};
+}
+
+enum SEX
+{
+	SEX_NONE = -1,
+	SEX_MALE = 0,
+	SEX_FEMALE = 1,
+	SEX_COUNT = 2
+};
+
+// src: PDB 1.10.155 (class, member and method names)
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+	bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+	const T& operator*() const { return *pCurrent; }
+	BSTArrayConstIterator& operator++()
+	{
+		++pCurrent;
+		return *this;
+	}
+
+protected:
+	BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
+	template <class TElement, class TAllocator>
+	friend class BSTArray;
+
+	const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template and its begin and end)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+	BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+	BSTArrayConstIterator<T> end() const
+	{
+		return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+	}
+};
+
+struct BGSCharacterMorphSliderDummy;
+
+namespace BGSCharacterMorph
+{
+	struct Preset;
+
+	// src: PDB 1.10.155 (class, members and the equality)
+	struct Slider
+	{
+		bool operator==(const Slider& arOther) const
+		{
+			return pMorphNamesA[0].pData == arOther.pMorphNamesA[0].pData && pMorphNamesA[1].pData == arOther.pMorphNamesA[1].pData;
+		}
+
+		BSFixedString pMorphNamesA[2];
+		const unsigned int uiUniqueID;
+	};
+
+	// src: PDB 1.10.155 (class and members)
+	struct Group
+	{
+		BSFixedString Name;
+		BSTArray<Preset, BSTArrayHeapAllocator> PresetsA;
+		BSTArray<unsigned int, BSTArrayHeapAllocator> SlidersA;
+		unsigned short usPresetMaskID;
+		uint8_t unknown03A[0x6];
+	};
+}
+
+class TESRace;
+class TESNPC;
+
+// src: PDB 1.10.155 (class and GetSex)
+class TESActorBase
+{
+public:
+	SEX GetSex() const;
+};
+
+// src: PDB 1.10.155 (class and the morph slider value methods)
+class TESNPC : public TESActorBase
+{
+public:
+	float GetMorphSliderValue(unsigned int auiSliderID) const;
+	void SetMorphSliderValue(unsigned int auiSliderID, float afValue);
+};
+
+// src: PDB 1.10.155 (class and the morph group and slider methods)
+class TESRace
+{
+public:
+	BGSCharacterMorph::Group* GetMorphGroup(SEX aeSex, const BSFixedString& arName, bool abMale);
+	// TESRace::GetMorphSlider (src: PDB 1.10.155): the shared map binds this address under its placeholder name
+	const BGSCharacterMorph::Slider* GetMorphSlider(unsigned int auiSliderID) const;
+};
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// The function is BSFaceGenUtils::ApplyGeneticsToActor.
+// src: PDB 1.10.155 (the lambda type and its captures)
+class lambda_320eee73c544e869c5506fb460641dbc
+{
+public:
+	TESRace*& prace;
+	const TESNPC& arNPC1;
+	TESNPC& arFaceNPC;
+
+	BSContainer::ForEachResult operator()(const BGSCharacterMorph::Group* apGroup) const;
+};
+
+// src: PDB 1.10.155 0x1406905e0
+BSContainer::ForEachResult lambda_320eee73c544e869c5506fb460641dbc::operator()(const BGSCharacterMorph::Group* apGroup) const
+{
+	BGSCharacterMorph::Group* pMorphGroup = prace->GetMorphGroup(arNPC1.GetSex(), apGroup->Name, false);
+	if (pMorphGroup)
+	{
+		for (unsigned int uiSliderID : apGroup->SlidersA)
+		{
+			const BGSCharacterMorph::Slider* pSlider = prace->GetMorphSlider(uiSliderID);
+			float fValue = arNPC1.GetMorphSliderValue(uiSliderID);
+			bool bSetValue = true;
+			for (unsigned int uiMorphSliderID : pMorphGroup->SlidersA)
+			{
+				if (*pSlider == *prace->GetMorphSlider(uiMorphSliderID))
+				{
+					if (uiMorphSliderID != 0xffffffff)
+						bSetValue = false;
+					break;
+				}
+			}
+			if (bSetValue)
+				arFaceNPC.SetMorphSliderValue(uiSliderID, fValue);
+		}
+	}
+	return BSContainer::Continue;
+}
+}   // namespace ns_BSFaceGenUtils_lambda_320eee73_operator_call
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140690770
-namespace ns_lambda_a18f3f1b_operator_call {
+namespace ns_BSFaceGenUtils_lambda_a18f3f1b_operator_call {
 struct Object;
 
 struct Object
@@ -4707,15 +4868,15 @@ struct Object
 
 void TESNPC_RemoveHeadPart(unsigned __int64, unsigned __int64, unsigned int);
 
-unsigned int lambda_a18f3f1b_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int BSFaceGenUtils_lambda_a18f3f1b_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	TESNPC_RemoveHeadPart(apThis->u0, auiArg1, 0);
 	return 1;
 }
-}   // namespace ns_lambda_a18f3f1b_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_a18f3f1b_operator_call
 
 // @f4 0x1406907a0
-namespace ns_lambda_0d841901_operator_call {
+namespace ns_BSFaceGenUtils_lambda_0d841901_operator_call {
 struct Object;
 
 struct Object
@@ -4725,15 +4886,15 @@ struct Object
 
 void TESNPC_AddHeadPart(unsigned __int64, unsigned __int64, unsigned int, unsigned int, unsigned char);
 
-unsigned int lambda_0d841901_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int BSFaceGenUtils_lambda_0d841901_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	TESNPC_AddHeadPart(apThis->u0, auiArg1, 0, 0, 0);
 	return 1;
 }
-}   // namespace ns_lambda_0d841901_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_0d841901_operator_call
 
 // @f4 0x1406907f0
-namespace ns_lambda_70f6e012_operator_call {
+namespace ns_BSFaceGenUtils_lambda_70f6e012_operator_call {
 // addr: 0x1406907f0
 
 namespace BSContainer
@@ -4741,7 +4902,7 @@ namespace BSContainer
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class BSFixedString_1406907f0
+class LocalBSFixedString
 {
 public:
     const char* BSFixedString_QString() const;   // QString
@@ -4800,7 +4961,7 @@ public:
     virtual void vf43();
     virtual void vf44();
     virtual void vf45();
-    virtual NiAVObject* GetObjectByName(const BSFixedString_1406907f0& arName);
+    virtual NiAVObject* GetObjectByName(const LocalBSFixedString& arName);
 };
 
 class bhkWorld
@@ -4839,11 +5000,11 @@ class BGSHeadPart
 {
 public:
     char pad000[0x38];
-    BSFixedString_1406907f0 strName;
+    LocalBSFixedString strName;
     char pad040[0x74 - 0x40];
     int iType;
     char pad078[0x170 - 0x78];
-    BSFixedString_1406907f0 strModel;
+    LocalBSFixedString strModel;
 };
 
 struct ClothLambda
@@ -4853,11 +5014,11 @@ struct ClothLambda
     NiAVObject*& rpParent;
     TESObjectREFR*& rpRef;
 
-    BSContainer::ForEachResult lambda_70f6e012_operator_call(BGSHeadPart* apHeadPart) const;
+    BSContainer::ForEachResult BSFaceGenUtils_lambda_70f6e012_operator_call(BGSHeadPart* apHeadPart) const;
 };
 
 // src: public symbol name, PC_PDB_2019 0x1406907f0 <lambda_70f6e012904d30d2b8e2fcb1f10c839b>::operator()
-BSContainer::ForEachResult ClothLambda::lambda_70f6e012_operator_call(BGSHeadPart* apHeadPart) const
+BSContainer::ForEachResult ClothLambda::BSFaceGenUtils_lambda_70f6e012_operator_call(BGSHeadPart* apHeadPart) const
 {
     bool found = false;
     if (apHeadPart->iType == 3)
@@ -4883,70 +5044,70 @@ BSContainer::ForEachResult ClothLambda::lambda_70f6e012_operator_call(BGSHeadPar
     }
     return found ? BSContainer::kStop : BSContainer::kContinue;
 }
-}   // namespace ns_lambda_70f6e012_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_70f6e012_operator_call
 
 // @f4 0x1406908e0
-namespace ns_lambda_a8dc1c3c_operator_call {
+namespace ns_BSFaceGenUtils_lambda_a8dc1c3c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_27;
-void BSResource_Streamer_RescheduleEntry_ModelLoader_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_TRI;
+void BSResource_Streamer_RescheduleEntry_BSTSmartPointer(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a8dc1c3c_operator_call(uint32_t* key, uint64_t* value) {
+bool BSFaceGenUtils_lambda_a8dc1c3c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_ModelLoader_2(&BSTSingletonSDMBase_pinstanceS_27->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSTSmartPointer(&BSTSingletonSDMBase_pinstanceS_TRI->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_a8dc1c3c_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_a8dc1c3c_operator_call
 
 // @f4 0x140690960
-namespace ns_lambda_855723b0_operator_call {
+namespace ns_BSFaceGenUtils_lambda_855723b0_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_855723b0_operator_call(uint32_t* key, uint64_t* value) {
+bool BSFaceGenUtils_lambda_855723b0_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_855723b0_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_855723b0_operator_call
 
 // @f4 0x1406909e0
-namespace ns_lambda_2d29e79c_operator_call {
+namespace ns_BSFaceGenUtils_lambda_2d29e79c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2d29e79c_operator_call(uint32_t* key, uint64_t* value) {
+bool BSFaceGenUtils_lambda_2d29e79c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_2d29e79c_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_2d29e79c_operator_call
 
 // @f4 0x140690aa0
-namespace ns_lambda_d4a4b0ac_operator_call {
+namespace ns_BSFaceGenUtils_lambda_d4a4b0ac_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -4966,24 +5127,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_27;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_TRI;
 
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(DispatchSink* sink, Record* record);
 
-bool lambda_d4a4b0ac_operator_call(void* unused, Record** recordSlot) {
+bool BSFaceGenUtils_lambda_d4a4b0ac_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_27;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_TRI;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d4a4b0ac_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_d4a4b0ac_operator_call
 
 // @f4 0x140690af0
-namespace ns_lambda_d4a4b0ac_helper_func_cdecl {
+namespace ns_BSFaceGenUtils_lambda_d4a4b0ac_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -4991,52 +5152,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_27;
+extern void* BSTSingletonSDMBase_pinstanceS_TRI;
 
-void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d4a4b0ac_helper_func_cdecl(ManagedObject* const& object)
+bool BSFaceGenUtils_lambda_d4a4b0ac_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_27);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_TRI);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader_3(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d4a4b0ac_helper_func_cdecl
+}   // namespace ns_BSFaceGenUtils_lambda_d4a4b0ac_helper_func_cdecl
 
 // @f4 0x140690bb0
-namespace ns_lambda_e0b6b66a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSFaceGenUtils_lambda_e0b6b66a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_e0b6b66a_operator_call(void*, void* entry)
+bool BSFaceGenUtils_lambda_e0b6b66a_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e0b6b66a_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_e0b6b66a_operator_call
 
 // @f4 0x140690bd0
-namespace ns_lambda_e0b6b66a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BSFaceGenUtils_lambda_e0b6b66a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_e0b6b66a_helper_func_cdecl(void* const& item)
+bool BSFaceGenUtils_lambda_e0b6b66a_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_e0b6b66a_helper_func_cdecl
+}   // namespace ns_BSFaceGenUtils_lambda_e0b6b66a_helper_func_cdecl
 
 // @f4 0x140690c20
-namespace ns_lambda_b6591a86_operator_call {
+namespace ns_BSFaceGenUtils_lambda_b6591a86_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -5056,24 +5217,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_b6591a86_operator_call(void* unused, Record** recordSlot) {
+bool BSFaceGenUtils_lambda_b6591a86_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_b6591a86_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_b6591a86_operator_call
 
 // @f4 0x140690c70
-namespace ns_lambda_b6591a86_helper_func_cdecl {
+namespace ns_BSFaceGenUtils_lambda_b6591a86_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -5081,26 +5242,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b6591a86_helper_func_cdecl(ManagedObject* const& object)
+bool BSFaceGenUtils_lambda_b6591a86_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b6591a86_helper_func_cdecl
+}   // namespace ns_BSFaceGenUtils_lambda_b6591a86_helper_func_cdecl
 
 // @f4 0x140690d30
-namespace ns_lambda_996bc586_operator_call {
+namespace ns_BSFaceGenUtils_lambda_996bc586_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -5125,22 +5286,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_996bc586_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_996bc586_operator_call
 
 // @f4 0x140690d70
-namespace ns_lambda_083d9e91_operator_call {
+namespace ns_BSFaceGenUtils_lambda_083d9e91_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_083d9e91_operator_call(void* apArg1)
+int BSFaceGenUtils_lambda_083d9e91_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_083d9e91_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_083d9e91_operator_call
 
 // @f4 0x140690db0
-namespace ns_lambda_6c626738_operator_call {
+namespace ns_BSFaceGenUtils_lambda_6c626738_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -5158,16 +5319,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_6c626738_operator_call(TypeMatcher* matcher, Form** slot)
+int BSFaceGenUtils_lambda_6c626738_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_6c626738_operator_call
+}   // namespace ns_BSFaceGenUtils_lambda_6c626738_operator_call
 
 // @f4 0x140690de0
-namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_c1bff3f2 {
+namespace ns_BSResource_REntryCache_Acquire_lambda_c1bff3f2 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
 extern char MemoryManager_Instance_cbuffer;
@@ -5286,8 +5447,8 @@ struct EntryBase {
 
 } // namespace BSResource
 
-extern "C" void* BSResource_EntryBase_ctor_BSResource_ID(BSResource::EntryBase* apThis, const BSResource::ID& arID);
-extern "C" void BSResource_REntryCache_RemoveTombstones_BGSGrassManager(void* apThis);
+extern "C" void* BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource::EntryBase* apThis, const BSResource::ID& arID);
+extern "C" void BSResource_REntryCache_RemoveTombstones_NiNode(void* apThis);
 
 namespace BSResource {
 
@@ -5302,7 +5463,7 @@ public:
     {
         Entry* p = static_cast<Entry*>(MemoryManager::Instance().Allocate(sizeof(Entry), 0, false));
         if (p) {
-            BSResource_EntryBase_ctor_BSResource_ID(p, arID);
+            BSResource_EntryBase_ctor_BSResourceEntryDB(p, arID);
             p->pNext = 0;
             p->Data.m_pObject = 0;
             p->UserFlags = 0;
@@ -5346,7 +5507,7 @@ typedef BSResource::EntryCacheTraits<
     BSResource::DAP,
     64> CacheTraits;
 
-extern "C" CacheTraits::TEntry BSResource_REntryCache_deadbeef_6;
+extern "C" CacheTraits::TEntry BSResource_REntryCache_deadbeef_NiNode;
 
 namespace anon {
 
@@ -5420,10 +5581,10 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
             prev = Ctrl.CompareExchange(expected, expected + 1);
         }
 
-        TEntry** ppSlot = Search(arID, &BSResource_REntryCache_deadbeef_6);
+        TEntry** ppSlot = Search(arID, &BSResource_REntryCache_deadbeef_NiNode);
         if (ppSlot) {
             TEntry* pFound = *ppSlot;
-            uint32_t isTombstone = (pFound == &BSResource_REntryCache_deadbeef_6);
+            uint32_t isTombstone = (pFound == &BSResource_REntryCache_deadbeef_NiNode);
             if (!isTombstone && pFound) {
                 pFound->Ctrl.Increment();
                 pResult = pFound;
@@ -5440,7 +5601,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
                     pResult = Create(arID);
                     arFunctor(pResult);
                     if (TableSize > 0x20 && TombstoneCount > (TableSize >> 1)) {
-                        BSResource_REntryCache_RemoveTombstones_BGSGrassManager(this);
+                        BSResource_REntryCache_RemoveTombstones_NiNode(this);
                         InsertFresh(ppTable, TableSize, pResult);
                         ++Active;
                         ++Misses;
@@ -5467,7 +5628,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
             memset(ppNewTable, 0, static_cast<size_t>(newSize) * 8);
             for (uint32_t i = 0; i < TableSize; ++i) {
                 TEntry* pOld = ppTable[i];
-                if (pOld && pOld != &BSResource_REntryCache_deadbeef_6) {
+                if (pOld && pOld != &BSResource_REntryCache_deadbeef_NiNode) {
                     InsertFresh(ppNewTable, newSize, pOld);
                 }
             }
@@ -5493,31 +5654,7 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 }
 
 } // namespace anon
-}   // namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_c1bff3f2
-
-// @f4 0x140691190
-namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator {
-struct BGSHeadPart;  // BGSHeadPart
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSHeadPart*, BSScrapArrayAllocator>
-struct BGSHeadPartPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-
-};
-
-// Grows the block so that count more items fit.  src: modding community (Buffout 4 PDB)
-void AllocateSufficient(BGSHeadPartPtrArrayScrap& array, uint32_t count)
-{
-    uint32_t needed = array.size + count;
-    if (needed > array.capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array);
-        BSTArrayBase_SetAllocSize(array, allocator, array.capacity, needed, sizeof(BGSHeadPart*));
-    }
-}
-}   // namespace ns_AllocateSufficient_BGSHeadPart_BSScrapArrayAllocator
+}   // namespace ns_BSResource_REntryCache_Acquire_lambda_c1bff3f2
 
 // @f4 0x140691340
 namespace ns_ArrayQuickSortRecursive_BSFaceGenUtils {
@@ -5545,7 +5682,7 @@ void ArrayQuickSortRecursive_BSFaceGenUtils(SortedRange* range, void* items, uns
 
 // @f4 0x1406913d0
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_2cbd58e2 {
-extern void lambda_8fbaf7f8_operator_call(void*);
+extern void BSFaceGenUtils_lambda_8fbaf7f8_operator_call(void*);
 
 class NiNode : public NiRefObject {
 };
@@ -5632,7 +5769,7 @@ struct CreateHeadNodeLambda {
     void* pBuildLambda;
 
     void operator()(NiPointer<NiNode>& arData) const {
-        lambda_8fbaf7f8_operator_call(pBuildLambda);
+        BSFaceGenUtils_lambda_8fbaf7f8_operator_call(pBuildLambda);
         arData = *pHeadNode;
     }
 };
@@ -5668,7 +5805,7 @@ bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_2cbd58e2(
 }   // namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_2cbd58e2
 
 // @f4 0x140691490
-namespace ns_BSTArray_ForEach_BSFaceGenUtils_AddHeadPartOnActorFunctor {
+namespace ns_BSTArray_ForEach_AddHeadPartOnActorFunctor {
 class Node;
 
 extern "C" void BSFaceGenUtils_AddHeadPartOnActor(void* object, Node* element);
@@ -5676,14 +5813,14 @@ extern "C" void BSFaceGenUtils_AddHeadPartOnActor(void* object, Node* element);
 class NodeArray
 {
 public:
-    uint32_t BSTArray_ForEach_BSFaceGenUtils_AddHeadPartOnActorFunctor(NodeArray* target);
+    uint32_t BSTArray_ForEach_AddHeadPartOnActorFunctor(NodeArray* target);
 
     Node** items;
     uint8_t unknown008[0x8];
     uint32_t count;
 };
 
-uint32_t NodeArray::BSTArray_ForEach_BSFaceGenUtils_AddHeadPartOnActorFunctor(NodeArray* target)
+uint32_t NodeArray::BSTArray_ForEach_AddHeadPartOnActorFunctor(NodeArray* target)
 {
     Node** current = count == 0 ? 0 : items;
     Node** end = count == 0 ? 0 : items + count;
@@ -5691,13 +5828,13 @@ uint32_t NodeArray::BSTArray_ForEach_BSFaceGenUtils_AddHeadPartOnActorFunctor(No
         BSFaceGenUtils_AddHeadPartOnActor(*(void**)target, *current);
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSFaceGenUtils_AddHeadPartOnActorFunctor
+}   // namespace ns_BSTArray_ForEach_AddHeadPartOnActorFunctor
 
 // @f4 0x1406914f0
-namespace ns_BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor {
+namespace ns_BSTArray_ForEach_RemoveHeadPartOnActorFunctor {
 struct Sink
 {
-    void BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor(void* args) throw();
+    void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* args) throw();
 };
 
 struct Args
@@ -5857,12 +5994,12 @@ struct List
 
 struct Owner
 {
-    int BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor(Object** context);
+    int BSTArray_ForEach_RemoveHeadPartOnActorFunctor(Object** context);
 
     List list;
 };
 
-int Owner::BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor(Object** context)
+int Owner::BSTArray_ForEach_RemoveHeadPartOnActorFunctor(Object** context)
 {
     void** it = list.begin();
     void** last = list.end();
@@ -5875,12 +6012,12 @@ int Owner::BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor(Object**
         if (source && sink)
         {
             Args args = { source, sink, item };
-            sink->BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor(&args);
+            sink->BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(&args);
         }
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSFaceGenUtils_RemoveHeadPartOnActorFunctor
+}   // namespace ns_BSTArray_ForEach_RemoveHeadPartOnActorFunctor
 
 // @f4 0x1406915a0
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_ForEach_lambda_0d841901 {
@@ -5972,7 +6109,7 @@ namespace ns_BSTArray_ForEach_lambda_174deb36 {
 struct Item;
 struct Context;
 
-uint32_t lambda_174deb36_operator_call(Context* context, Item* item);
+uint32_t BSFaceGenUtils_lambda_174deb36_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -5990,7 +6127,7 @@ uint32_t BSTArray_ForEach_lambda_174deb36(ItemArray* items, Context* context)
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_174deb36_operator_call(context, *it);
+        result = BSFaceGenUtils_lambda_174deb36_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
@@ -6004,7 +6141,7 @@ namespace ns_BSTArray_ForEach_lambda_320eee73 {
 struct Item;
 struct Context;
 
-uint32_t lambda_320eee73_operator_call(Context* context, Item* item);
+uint32_t BSFaceGenUtils_lambda_320eee73_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -6022,7 +6159,7 @@ uint32_t BSTArray_ForEach_lambda_320eee73(ItemArray* items, Context* context)
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_320eee73_operator_call(context, *it);
+        result = BSFaceGenUtils_lambda_320eee73_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
@@ -6038,7 +6175,7 @@ class Item;
 class ItemVisitor
 {
 public:
-    uint32_t lambda_70f6e012_operator_call(Item* item);
+    uint32_t BSFaceGenUtils_lambda_70f6e012_operator_call(Item* item);
 };
 
 class ItemArray
@@ -6061,7 +6198,7 @@ uint32_t ItemArray::BSTArray_BGSHeadPart_BSScrapArrayAllocator_ForEach_lambda_70
     uint32_t result = 1;
     for (Item* item : *this)
     {
-        result = visitor->lambda_70f6e012_operator_call(item);
+        result = visitor->BSFaceGenUtils_lambda_70f6e012_operator_call(item);
         if (result != 1)
             break;
     }
@@ -6169,7 +6306,7 @@ namespace ns_BSTArray_ForEach_lambda_ba125011 {
 struct Item;
 struct Context;
 
-uint32_t lambda_ba125011_operator_call(Context* context, Item* item);
+uint32_t BSFaceGenUtils_lambda_ba125011_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -6187,7 +6324,7 @@ uint32_t BSTArray_ForEach_lambda_ba125011(ItemArray* items, Context* context)
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_ba125011_operator_call(context, *it);
+        result = BSFaceGenUtils_lambda_ba125011_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
@@ -6201,7 +6338,7 @@ namespace ns_BSTArray_ForEach_lambda_d80d1d38 {
 struct Item;
 struct Context;
 
-uint32_t lambda_d80d1d38_operator_call(Context* context, Item* item);
+uint32_t BSFaceGenUtils_lambda_d80d1d38_operator_call(Context* context, Item* item);
 
 // The engine array as the shared header lays it out: allocator (data, capacity), then the count.
 struct ItemArray {
@@ -6219,7 +6356,7 @@ uint32_t BSTArray_ForEach_lambda_d80d1d38(ItemArray* items, Context* context)
     Item** end = items->end();
     uint32_t result = 1;
     while (it != end) {
-        result = lambda_d80d1d38_operator_call(context, *it);
+        result = BSFaceGenUtils_lambda_d80d1d38_operator_call(context, *it);
         if (result != 1)
             break;
         ++it;
@@ -6256,7 +6393,7 @@ struct Parent {
     int NiNode_ForEachChild_lambda_6ec21535(void*** context);
 };
 
-void TESNPC_ScaleFaceBones_BSSkin_Instance(void* a, void* b);
+void TESNPC_ScaleFaceBones_BSSkin(void* a, void* b);
 
 int Parent::NiNode_ForEachChild_lambda_6ec21535(void*** context)
 {
@@ -6268,7 +6405,7 @@ int Parent::NiNode_ForEachChild_lambda_6ec21535(void*** context)
         } else {
             Child* child = children[i];
             if (child && child->GetNode() && child->target)
-                TESNPC_ScaleFaceBones_BSSkin_Instance(**context, child->target);
+                TESNPC_ScaleFaceBones_BSSkin(**context, child->target);
             ++i;
         }
     }
@@ -6681,7 +6818,7 @@ struct EntryVisitor {
     void* extra;
 };
 
-extern const char string_466[];
+extern const char str_skin_s[];
 int BSsprintf(char* buffer, size_t size, const char* format, ...);
 const char* BSFixedString_QString(BSFixedString* str);
 void BSVisit_TraverseScenegraphNodes_lambda_0b47755c(SkinNode* node, NodeVisitorArgs* args);
@@ -6745,7 +6882,7 @@ void MorphTable::ForEachImpl(const ForEachFunctor& functor) const
                 char buffer[256];
                 bool match = node->name.pData == current->key.pData;
                 if (!match) {
-                    BSsprintf(buffer, sizeof(buffer), string_466, BSFixedString_QString(&current->key));
+                    BSsprintf(buffer, sizeof(buffer), str_skin_s, BSFixedString_QString(&current->key));
                     match = _stricmp(BSFixedString_QString(&node->name), buffer) == 0;
                 }
                 if (match) {
@@ -6815,7 +6952,7 @@ struct Table {
     }
 };
 
-extern int lambda_47265ef1_operator_call(void* visitor, Entry* entry, void* value);
+extern int BSFaceGenUtils_lambda_47265ef1_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
 void BSTScatterTableBase_ForEachImpl_lambda_47265ef1(Table* table, void* visitor)
@@ -6824,7 +6961,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_47265ef1(Table* table, void* visitor
     Entry* end = table->end();
     int result = 1;
     while (it.current != end && result == 1) {
-        result = lambda_47265ef1_operator_call(visitor, it.current, it.current->value);
+        result = BSFaceGenUtils_lambda_47265ef1_operator_call(visitor, it.current, it.current->value);
         do {
             it.current++;
         } while (it.current < it.limit && !it.current->next);
@@ -6862,7 +6999,7 @@ void QuickSort_BSFaceGenUtils(CountedList* list, void* key) {
 }   // namespace ns_QuickSort_BSFaceGenUtils
 
 // @f4 0x1406921f0
-namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor {
+namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils {
 struct NiRTTI;
 class NiNode;
 class NiSwitchNode;
@@ -7113,7 +7250,7 @@ BSVisitControl TraverseScenegraphAVObjectsPostOrder(NiAVObject* object, Visitor&
 template BSVisitControl TraverseScenegraphAVObjectsPostOrder(
     NiAVObject* object, BSFaceGenUtils::RemoveHeadPartFromNodeFunctor& visitor);
 }
-}   // namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor
+}   // namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils
 
 // @f4 0x140692310
 namespace ns_BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor {
@@ -7230,7 +7367,7 @@ public:
     uint16_t childrenSize;      // 132
 };
 
-extern const BSFixedString bted_BSFaceGenUtils;   // the extra data name dropped from skinned geometry
+extern const BSFixedString bted;   // the extra data name dropped from skinned geometry
 
 namespace BSVisit
 {
@@ -7247,7 +7384,7 @@ namespace BSVisit
         {
             BSShaderProperty* property = apGeometry->spShaderProperty;
             if (property && (property->uFlags & BSShaderProperty::kSkinned) > 0) {
-                apGeometry->RemoveExtraData(bted_BSFaceGenUtils);
+                apGeometry->RemoveExtraData(bted);
                 property->iLastRenderPassState = 0x7FFFFFFF;
             }
             return kContinue;
@@ -7306,7 +7443,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_85f794f5_operator_call(void* visitor, Leaf* leaf);
+int BSFaceGenUtils_lambda_85f794f5_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(Object* object, void* visitor)
@@ -7314,7 +7451,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85f794f5(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_85f794f5_operator_call(visitor, leaf);
+            result = BSFaceGenUtils_lambda_85f794f5_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -7356,7 +7493,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_8689f2c3_operator_call(void* visitor, Leaf* leaf);
+int BSFaceGenUtils_lambda_8689f2c3_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(Object* object, void* visitor)
@@ -7364,7 +7501,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_8689f2c3_operator_call(visitor, leaf);
+            result = BSFaceGenUtils_lambda_8689f2c3_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -7380,7 +7517,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3(Object* object, void* v
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_8689f2c3
 
 // @f4 0x140692630
-namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor {
+namespace ns_BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor {
 class NiNode;
 class BSGeometry;
 class BSTriShape;
@@ -7429,7 +7566,7 @@ public:
     void RefreshMeshFromBaseMorphExtraData(BSTriShape* shape);
 };
 
-extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_24;
+extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 namespace BSVisit {
     enum BSVisitControl {
@@ -7447,7 +7584,7 @@ namespace BSFaceGenUtils {
         BSVisit::BSVisitControl operator()(BSGeometry* geometry)
         {
             if (bCopyBaseVerts) {
-                BSFaceGenManager* manager = BSTSingletonSDMBase_pinstanceS_24;
+                BSFaceGenManager* manager = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
                 manager->RefreshMeshFromBaseMorphExtraData(geometry->IsTriShape());
             }
             return BSVisit::kContinue;
@@ -7480,7 +7617,7 @@ BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries(NiAVObject* apAVOb
 
 template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<BSFaceGenUtils::CopyToBackBufferFunctor>(
     NiAVObject* apAVObject, BSFaceGenUtils::CopyToBackBufferFunctor& visitor);
-}   // namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_CopyToBackBufferFunctor
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_CopyToBackBufferFunctor
 
 // @f4 0x1406926f0
 namespace ns_BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint {
@@ -7533,7 +7670,7 @@ int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(Object*
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint
 
 // @f4 0x1406927b0
-namespace ns_BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils {
+namespace ns_BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor {
 struct Node;
 struct Leaf;
 
@@ -7562,7 +7699,7 @@ struct Node {
 int BSFaceGenUtils_UpdateFaceCustomizationTexturesFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(Object* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7574,16 +7711,16 @@ int BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils(Object* object, void* vi
                 if (result == 1)
                     break;
                 Object* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils(child, visitor);
+                result = BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(child, visitor);
             }
         }
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor
 
 // @f4 0x140692870
-namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairColorFunctor {
+namespace ns_BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor {
 struct Node;
 struct Leaf;
 
@@ -7612,7 +7749,7 @@ struct Node {
 int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
-int BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairColorFunctor(Object* object, void* visitor)
+int BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(Object* object, void* visitor)
 {
     int result = 0;
     if (object) {
@@ -7624,17 +7761,17 @@ int BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairCol
                 if (result == 1)
                     break;
                 Object* child = node->children[i];
-                result = BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairColorFunctor(child, visitor);
+                result = BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor(child, visitor);
             }
         }
     }
     return result;
 }
-}   // namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSFaceGenUtils_UpdateHairColorFunctor
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_UpdateHairColorFunctor
 
 // @f4 0x140692930
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_0b47755c {
-extern BSFixedString* BSFixedString_operator_assign_BSFixedString(BSFixedString* dest, const BSFixedString* src);
+extern BSFixedString* BSFixedString_operator_assign(BSFixedString* dest, const BSFixedString* src);
 
 struct NiNode;
 
@@ -7669,7 +7806,7 @@ int BSVisit_TraverseScenegraphNodes_lambda_0b47755c(NiAVObject* object, NodeName
     if (object) {
         NiNode* node = object->GetAsNiNode();
         if (node) {
-            BSFixedString_operator_assign_BSFixedString(&(*collector->names)[(*collector->count)++], &node->name);
+            BSFixedString_operator_assign(&(*collector->names)[(*collector->count)++], &node->name);
             uint32_t childCount = node->childCount;
             for (uint32_t i = 0; i < childCount && result != 1; ++i) {
                 NiAVObject* child = node->children[i];
@@ -7685,7 +7822,7 @@ int BSVisit_TraverseScenegraphNodes_lambda_0b47755c(NiAVObject* object, NodeName
 
 // @f4 0x1406929f0
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_801245ce {
-// BSVisit_TraverseScenegraphNodes_lambda_801245ce: walks a scene graph depth first. Each node is handed to lambda_801245ce_operator_call with the visitor; its result 0
+// BSVisit_TraverseScenegraphNodes_lambda_801245ce: walks a scene graph depth first. Each node is handed to BSFaceGenUtils_lambda_801245ce_operator_call with the visitor; its result 0
 // goes on, 1 stops the whole walk and 2 skips the node's children. Objects that are not nodes are passed over.
 // NiObject's slots follow CommonLibF4 NiObject.h (overloads declared in reverse); NiNode and its child array are
 // private stand-ins with CommonLibF4's field names (NiNode.h, NiTArray.h); the visitor is opaque.
@@ -7724,7 +7861,7 @@ public:
 
 class Visitor;
 
-uint32_t lambda_801245ce_operator_call(Visitor* visitor, NiNode* node);
+uint32_t BSFaceGenUtils_lambda_801245ce_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_801245ce(NiAVObject* object, Visitor* visitor)
 {
@@ -7734,7 +7871,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_801245ce(NiAVObject* object, Vis
         NiNode* node = object->IsNode();
         if (node)
         {
-            result = lambda_801245ce_operator_call(visitor, node);
+            result = BSFaceGenUtils_lambda_801245ce_operator_call(visitor, node);
             if (result == 2)
             {
                 result = 0;
@@ -7791,26 +7928,26 @@ Item* std_Allocate_float(size_t a_count)
 }   // namespace ns_std_Allocate_float
 
 // @f4 0x140692b50
-namespace ns_std_Move_float_float_float_float_float {
+namespace ns_std_Move_float_float_BSFaceGenUtils {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_float_float_float_float_float(unsigned int *source, unsigned int *end, unsigned int *target)
+unsigned int *std_Move_float_float_BSFaceGenUtils(unsigned int *source, unsigned int *end, unsigned int *target)
 {
     size_t count = (size_t)(end - source);
     memmove(target, source, count * sizeof(unsigned int));
     return target + count;
 }
-}   // namespace ns_std_Move_float_float_float_float_float
+}   // namespace ns_std_Move_float_float_BSFaceGenUtils
 
 // @f4 0x140692b90
-namespace ns_std_Move_float_float_float_float_float_Scalar_ptr_iterator_tag {
+namespace ns_std_Move_float_float_Scalar_ptr_iterator_tag {
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
-unsigned int *std_Move_float_float_float_float_float_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
+unsigned int *std_Move_float_float_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
 {
     size_t count = (size_t)(end - source);
     memmove(target, source, count * sizeof(unsigned int));
     return target + count;
 }
-}   // namespace ns_std_Move_float_float_float_float_float_Scalar_ptr_iterator_tag
+}   // namespace ns_std_Move_float_float_Scalar_ptr_iterator_tag
 
 // @f4 0x140692bd0
 namespace ns_std_vector_float_std_allocator_float_Umove_float {
@@ -7842,15 +7979,15 @@ uint32_t* std_Uninit_move_float_float_float(uint32_t* sourceBegin, uint32_t* sou
 }   // namespace ns_std_Uninit_move_float_float_float
 
 // @f4 0x140692c50
-namespace ns_std_Uninitialized_default_fill_n_float_u_int64_Wrap_alloc_allocator_float {
-void std_Uninitialized_default_fill_n_float_u_int64_Wrap_alloc_allocator_float(uint32_t* destination, uint64_t count)
+namespace ns_std_Uninitialized_default_fill_n_float {
+void std_Uninitialized_default_fill_n_float(uint32_t* destination, uint64_t count)
 {
     for (uint64_t index = 0; index < count; ++index)
     {
         destination[index] = 0;
     }
 }
-}   // namespace ns_std_Uninitialized_default_fill_n_float_u_int64_Wrap_alloc_allocator_float
+}   // namespace ns_std_Uninitialized_default_fill_n_float
 
 // @f4 0x140692c70
 namespace ns_std_Uninitialized_move_float_float_std_Wrap_alloc_std_allocator_float {
@@ -7874,43 +8011,6 @@ Obj* BSTArray_BSFaceGenUtils_BoneData_BSTArrayHeapAllocator_ctor(Obj* self)
     return self;
 }
 }   // namespace ns_BSTArray_BSFaceGenUtils_BoneData_BSTArrayHeapAllocator_ctor
-
-// @f4 0x140692f00
-namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor {
-// The scrap allocator the array uses; only the type name matters here.
-class BSScrapArrayAllocator {
-};
-
-// A dynamic array with the scrap allocator: data at 0, capacity at 0x10 and
-// the shared size bookkeeping at 0x18.
-struct ScrapArray {
-    void* data;         // 0x00
-    uint64_t data08;    // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t data14;    // 0x14
-    BSTArrayBase base;  // 0x18
-};
-
-// The holder whose first field remembers the array.
-struct Holder {
-    void* field00;  // 0x00
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor,
-                   uint32_t capacity, uint32_t needed, uint32_t itemSize);
-
-Holder* BSFaceGenUtils_CopyOutHeadParts_ctor(Holder* self, ScrapArray* array, uint32_t extra)
-{
-    self->field00 = array;
-
-    uint32_t needed = array->base.size + extra;
-    if (needed > array->capacity) {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)array);
-        BSTArrayBase_SetAllocSize(&array->base, &functor, array->capacity, needed, 8);
-    }
-    return self;
-}
-}   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor
 
 // @f4 0x140693010
 namespace ns_BSTArray_BSFaceGenUtils_BoneData_BSTArrayHeapAllocator_dtor {
@@ -8035,7 +8135,7 @@ bool FR2MatrixVTC_float_operator_eq(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_FR2MatrixVTC_float_operator_eq
 
 // @f4 0x1406932b0
-namespace ns_FR2MatrixVTC_float_operator_mul_float {
+namespace ns_FR2MatrixVTC_float_operator_mul_BSFaceGenUtils {
 // addr: 0x1406932b0
 // src: reasoned from the matrix scale by scalar shape, PC_PDB_2019 0x1406932b0
 
@@ -8073,7 +8173,7 @@ FR2MatrixVTC FR2MatrixVTC::FR2MatrixVTC_float_operator_mul(float d) const
         *dst = *src * d;
     return ret;
 }
-}   // namespace ns_FR2MatrixVTC_float_operator_mul_float
+}   // namespace ns_FR2MatrixVTC_float_operator_mul_BSFaceGenUtils
 
 // @f4 0x140693560
 namespace ns_BSFaceGenUtils_AddHeadPartOnActorFunctor_operator_call {
@@ -8217,59 +8317,16 @@ BSVisit::BSVisitControl CacheBoneNamesFunctor::operator()(BSGeometry* apGeometry
 }
 }   // namespace ns_CacheBoneNamesFunctor_operator_call
 
-// @f4 0x140693640
-namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call {
-// The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-
-    uint32_t GetCapacity() const { return capacity; }
-};
-
-// A scrap array of pointers.
-struct PointerScrapArray : BSScrapArrayAllocator {
-    BSTArrayBase base;
-
-    uint32_t Push(void* a_item)
-    {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
-        if (index != 0xFFFFFFFF)
-            new (&static_cast<void**>(data)[index]) void*(a_item);
-        return index;
-    }
-};
-
-// Something that collects pointers into a scrap array it does not own.
-struct PointerCollector {
-    PointerScrapArray* m_array;
-
-    uint32_t BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a_item);
-};
-
-// Appends a_item to the collector's array (nothing is stored when the array could not grow); always returns 1, so
-// the caller goes on to the next item.
-uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a_item)
-{
-    m_array->Push(a_item);
-    return 1;
-}
-}   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call
-
 // @f4 0x1406936b0
 namespace ns_BSFaceGenUtils_CopyToBackBufferFunctor_operator_call {
 extern "C" void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* a, void* b);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_24;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 extern "C" int BSFaceGenUtils_CopyToBackBufferFunctor_operator_call(uint8_t* self, void* obj)
 {
     if (*self != 0) {
         void** vtable = *reinterpret_cast<void***>(obj);
-        void* saved = BSTSingletonSDMBase_pinstanceS_24;
+        void* saved = BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
         void* result = reinterpret_cast<void*(*)(void*)>(vtable[0x50 / 8])(obj);
         BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(saved, result);
     }
@@ -8464,7 +8521,7 @@ int Handler::BSFaceGenUtils_RemoveHeadPartFromNodeFunctor_operator_call(Message*
 // @f4 0x140693810
 namespace ns_BSFaceGenUtils_RemoveHeadPartOnActorFunctor_operator_call {
 extern "C" void* Actor_GetNPC(void* self);
-extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor(void* self, void* args);
+extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
 struct Cls {
     void* unk00;
@@ -8487,7 +8544,7 @@ extern "C" int BSFaceGenUtils_RemoveHeadPartOnActorFunctor_operator_call(Cls* se
         args.unk00 = rdi;
         args.unk08 = rax;
         args.unk10 = arg;
-        BSVisit_TraverseScenegraphAVObjectsPostOrder_NiAVObject_BSFaceGenUtils_RemoveHeadPartFromNodeFunctor(rax, &args);
+        BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(rax, &args);
     }
     return 1;
 }
@@ -8714,18 +8771,18 @@ uint32_t LockedCounter::NiExtraDataContainer_GetSize()
 }   // namespace ns_NiExtraDataContainer_GetSize
 
 // @f4 0x140694050
-namespace ns_BSFaceGenMorphData_IsExactKindOf_NiRTTI {
-struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSFaceGenMorphData_IsExactKindOf_NiRTTI(const TypeInfo* type); };
-bool Object::BSFaceGenMorphData_IsExactKindOf_NiRTTI(const TypeInfo* type) { return GetType()==type; }
-}   // namespace ns_BSFaceGenMorphData_IsExactKindOf_NiRTTI
+namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils {
+struct TypeInfo; struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type); };
+bool Object::BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const TypeInfo* type) { return GetType()==type; }
+}   // namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils
 
 // @f4 0x140694070
-namespace ns_BSFaceGenMorphData_IsExactKindOf_NiRTTI_BSFaceGenMorphData {
+namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2 {
 struct TypeInfo;
 struct Object { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* getType() const; };
 // Compares the exact runtime type, rejecting null objects.
-bool BSFaceGenMorphData_IsExactKindOf_NiRTTI_BSFaceGenMorphData(const TypeInfo* type,const Object* object) { if(!object) return false; return object->getType()==type; }
-}   // namespace ns_BSFaceGenMorphData_IsExactKindOf_NiRTTI_BSFaceGenMorphData
+bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2(const TypeInfo* type,const Object* object) { if(!object) return false; return object->getType()==type; }
+}   // namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2
 
 // @f4 0x1406940a0
 namespace ns_TESNPC_IsHeadPartInArray {
@@ -8748,34 +8805,6 @@ bool List::TESNPC_IsHeadPartInArray(void* item) {
     return found;
 }
 }   // namespace ns_TESNPC_IsHeadPartInArray
-
-// @f4 0x140694300
-namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize {
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
-class BSScrapArrayAllocator {
-public:
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-};
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
-}   // namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_SetAllocSize
 
 // @f4 0x140694430
 namespace ns_BSTArray_BSFaceGenUtils_BoneData_BSTArrayHeapAllocator_SetSize {
@@ -9278,11 +9307,11 @@ void init_DEG_1_BSFaceGenUtils()
 // @f4 0x142a54360
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenUtils {
 extern unsigned char EmptyIdentifierSC_BSFaceGenUtils[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenUtils()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSFaceGenUtils, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSFaceGenUtils, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenUtils
 
@@ -9306,14 +9335,14 @@ void init_HeadNodeNameC()
 namespace ns_init_bted {
 class BSFixedString;
 
-extern BSFixedString bted_BSFaceGenUtils;
+extern BSFixedString bted;
 extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
 extern void atexit_bted();
 extern int atexit_atonexit(void (*cleanup)());
 
 void init_bted()
 {
-    BSFixedString_ctor_char(&bted_BSFaceGenUtils, "BTED");
+    BSFixedString_ctor_char(&bted, "BTED");
     atexit_atonexit(atexit_bted);
 }
 }   // namespace ns_init_bted
@@ -9453,10 +9482,10 @@ void atexit_HeadNodeNameC() { BSFixedString_dtor(&HeadNodeNameC); }
 namespace ns_atexit_bted {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char bted_BSFaceGenUtils;
+extern char bted;
 void BSFixedString_dtor(void *object);
 
-void atexit_bted() { BSFixedString_dtor(&bted_BSFaceGenUtils); }
+void atexit_bted() { BSFixedString_dtor(&bted); }
 }   // namespace ns_atexit_bted
 
 // @f4 0x142bb7660

@@ -37,110 +37,110 @@ void BSShaderSDM_KillSDM()
 }   // namespace ns_BSShaderSDM_KillSDM
 
 // @f4 0x14289c3f0
-namespace ns_lambda_90573464_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShaderSDM_lambda_90573464_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_90573464_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderSDM_lambda_90573464_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_90573464_operator_call
+}   // namespace ns_BSShaderSDM_lambda_90573464_operator_call
 
 // @f4 0x14289c470
-namespace ns_lambda_08f350f0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShaderSDM_lambda_08f350f0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_08f350f0_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderSDM_lambda_08f350f0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_08f350f0_operator_call
+}   // namespace ns_BSShaderSDM_lambda_08f350f0_operator_call
 
 // @f4 0x14289c500
-namespace ns_lambda_d7568ef4_operator_call {
+namespace ns_BSShaderSDM_lambda_d7568ef4_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_d7568ef4_operator_call(void*, void** handle)
+bool BSShaderSDM_lambda_d7568ef4_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_d7568ef4_operator_call
+}   // namespace ns_BSShaderSDM_lambda_d7568ef4_operator_call
 
 // @f4 0x14289c520
-namespace ns_lambda_d7568ef4_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderSDM_lambda_d7568ef4_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_d7568ef4_helper_func_cdecl(void* apArg)
+bool BSShaderSDM_lambda_d7568ef4_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_d7568ef4_helper_func_cdecl
+}   // namespace ns_BSShaderSDM_lambda_d7568ef4_helper_func_cdecl
 
 // @f4 0x14289c570
-namespace ns_lambda_27d05ea5_operator_call {
+namespace ns_BSShaderSDM_lambda_27d05ea5_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_27d05ea5_operator_call(void*, void** handle)
+bool BSShaderSDM_lambda_27d05ea5_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_27d05ea5_operator_call
+}   // namespace ns_BSShaderSDM_lambda_27d05ea5_operator_call
 
 // @f4 0x14289c590
-namespace ns_lambda_27d05ea5_helper_func_cdecl {
+namespace ns_BSShaderSDM_lambda_27d05ea5_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_27d05ea5_helper_func_cdecl(void* item)
+bool BSShaderSDM_lambda_27d05ea5_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
     return true;
 }
-}   // namespace ns_lambda_27d05ea5_helper_func_cdecl
+}   // namespace ns_BSShaderSDM_lambda_27d05ea5_helper_func_cdecl
 
 // @f4 0x14289c5d0
 namespace ns_BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_InitSDM {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 void* BSMaterialManager_ctor(void*);
 
 void BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_InitSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_74 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialManager == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_74 = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSMaterialManager = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
     }
 }
 }   // namespace ns_BSTSingletonSDM_BSMaterialManager_BSTSingletonSDMOpStaticBuffer_InitSDM
 
 // @f4 0x14289c600
-namespace ns_BSTSingletonSDMBase_InitSDM_BSShaderSDM {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialManager {
 extern unsigned char BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 void* BSMaterialManager_ctor(void*);
 
-void BSTSingletonSDMBase_InitSDM_BSShaderSDM()
+void BSTSingletonSDMBase_InitSDM_BSMaterialManager()
 {
-    if (BSTSingletonSDMBase_pinstanceS_74 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialManager == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_74 = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSMaterialManager = BSMaterialManager_ctor(BSTSingletonSDMOpStaticBuffer_BSMaterialManager_QBuffer_cBuffer);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSShaderSDM
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialManager

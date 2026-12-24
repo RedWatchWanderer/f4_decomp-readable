@@ -74,28 +74,28 @@ bool hkClass::equals(const hkClass* other) const
 }   // namespace ns_hkClass_equals
 
 // @f4 0x1414ff420
-namespace ns_hkClass_getParent_hkClass {
+namespace ns_hkClass_getParent {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* hkClass_getParent_hkClass(UnkObject* self) {
+void* hkClass_getParent(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_hkClass_getParent_hkClass
+}   // namespace ns_hkClass_getParent
 
 // @f4 0x1414ff430
-namespace ns_hkClass_getParent_hkClass_2 {
+namespace ns_hkClass_getParent_2 {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* hkClass_getParent_hkClass_2(UnkObject* self) {
+void* hkClass_getParent_2(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_hkClass_getParent_hkClass_2
+}   // namespace ns_hkClass_getParent_2
 
 // @f4 0x1414ff440
 namespace ns_hkClass_getInheritanceDepth {
@@ -121,7 +121,7 @@ int hkClass_getInheritanceDepth(Node* node)
 namespace ns_hkClass_isSuperClass {
 extern "C" void* hkClass_getName(void* self);
 extern "C" int hkString_strCmp(void* a, void* b);
-extern "C" void* hkClass_getParent_hkClass(void* self);
+extern "C" void* hkClass_getParent(void* self);
 
 extern "C" uint8_t* hkClass_isSuperClass(void* a, uint8_t* out, void* b)
 {
@@ -134,7 +134,7 @@ extern "C" uint8_t* hkClass_isSuperClass(void* a, uint8_t* out, void* b)
                 *out = 1;
                 return out;
             }
-            rbx = hkClass_getParent_hkClass(rbx);
+            rbx = hkClass_getParent(rbx);
         } while (rbx != nullptr);
     }
     *out = 0;
@@ -352,7 +352,7 @@ int hkClass_getNumDeclaredEnums(const UnknownRecord* record)
 }   // namespace ns_hkClass_getNumDeclaredEnums
 
 // @f4 0x1414ff720
-namespace ns_hkClass_getMember_hkClass {
+namespace ns_hkClass_getMember {
 extern "C" int hkClass_getNumMembers(void* self);
 
 struct Cls {
@@ -364,7 +364,7 @@ struct Cls {
     int unk38;
 };
 
-extern "C" void* hkClass_getMember_hkClass(Cls* self, int index)
+extern "C" void* hkClass_getMember(Cls* self, int index)
 {
     Cls* node = self;
     int diff = index - hkClass_getNumMembers(self);
@@ -379,23 +379,23 @@ extern "C" void* hkClass_getMember_hkClass(Cls* self, int index)
     }
     return self->unk28;
 }
-}   // namespace ns_hkClass_getMember_hkClass
+}   // namespace ns_hkClass_getMember
 
 // @f4 0x1414ff790
-namespace ns_hkClass_getMember_hkClass_2 {
-void hkClass_getMember_hkClass();
+namespace ns_hkClass_getMember_2 {
+void hkClass_getMember();
 
-void hkClass_getMember_hkClass_2(void)
+void hkClass_getMember_2(void)
 {
-    hkClass_getMember_hkClass();
+    hkClass_getMember();
     return;
 }
-}   // namespace ns_hkClass_getMember_hkClass_2
+}   // namespace ns_hkClass_getMember_2
 
 // @f4 0x1414ff7a0
 namespace ns_hkClass_getMemberByName {
 extern "C" int hkClass_getNumMembers(void* self);
-extern "C" void* hkClass_getMember_hkClass(void* self, int index);
+extern "C" void* hkClass_getMember(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
 
 extern "C" void* hkClass_getMemberByName(void* self, void* key)
@@ -403,7 +403,7 @@ extern "C" void* hkClass_getMemberByName(void* self, void* key)
     int index = 0;
     if (hkClass_getNumMembers(self) > 0) {
         do {
-            void* elem = hkClass_getMember_hkClass(self, index);
+            void* elem = hkClass_getMember(self, index);
             if (hkString_strCmp(*(void**)elem, key) == 0) {
                 return elem;
             }
@@ -424,7 +424,7 @@ struct NameListEntry {
 };
 
 extern "C" int hkClass_getNumMembers(NameList* list);
-extern "C" NameListEntry* hkClass_getMember_hkClass(NameList* list, int index);
+extern "C" NameListEntry* hkClass_getMember(NameList* list, int index);
 extern "C" int hkString_strCmp(const char* a, const char* b);
 
 // Returns the first index whose entry name equals `name`, or -1 when none matches.
@@ -434,7 +434,7 @@ int hkClass_getMemberIndexByName(NameList* list, const char* name)
     int count = hkClass_getNumMembers(list);
     if (count > 0) {
         do {
-            NameListEntry* entry = hkClass_getMember_hkClass(list, index);
+            NameListEntry* entry = hkClass_getMember(list, index);
             if (hkString_strCmp(entry->name, name) == 0)
                 return index;
             ++index;
@@ -448,7 +448,7 @@ int hkClass_getMemberIndexByName(NameList* list, const char* name)
 // @f4 0x1414ff8a0
 namespace ns_hkClass_getMemberIndexByNameCaseInsensitive {
 extern "C" int hkClass_getNumMembers(void* self);
-extern "C" void* hkClass_getMember_hkClass(void* self, uint32_t index);
+extern "C" void* hkClass_getMember(void* self, uint32_t index);
 extern "C" int hkString_strCasecmp(void* a, void* b);
 
 extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key)
@@ -457,7 +457,7 @@ extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key
     int32_t count = hkClass_getNumMembers(self);
     if (count > 0) {
         do {
-            void* elem = hkClass_getMember_hkClass(self, (uint32_t)i);
+            void* elem = hkClass_getMember(self, (uint32_t)i);
             if (hkString_strCasecmp(*(void**)elem, key) == 0) {
                 return i;
             }
@@ -619,7 +619,7 @@ void hkClass_setObjectSize(Object* object, uint32_t value)
 
 // @f4 0x1414ffaa0
 namespace ns_hkClass_hasVtable {
-extern "C" void* hkClass_getParent_hkClass(void* self);
+extern "C" void* hkClass_getParent(void* self);
 
 struct Node {
     uint64_t unk00;
@@ -630,11 +630,11 @@ struct Node {
 
 extern "C" uint8_t* hkClass_hasVtable(Node* self, uint8_t* out)
 {
-    Node* node = reinterpret_cast<Node*>(hkClass_getParent_hkClass(self));
+    Node* node = reinterpret_cast<Node*>(hkClass_getParent(self));
     if (node != nullptr) {
         do {
             self = node;
-            node = reinterpret_cast<Node*>(hkClass_getParent_hkClass(node));
+            node = reinterpret_cast<Node*>(hkClass_getParent(node));
         } while (node != nullptr);
     }
     *out = (self->unk14 != 0) ? 1 : 0;
@@ -685,7 +685,7 @@ int Owner::hkClass_hasDeclaredDefault(int index)
 }   // namespace ns_hkClass_hasDeclaredDefault
 
 // @f4 0x1414ffb60
-namespace ns_hkClass_getDefault_int_hkStreamWriter {
+namespace ns_hkClass_getDefault_hkStreamWriter {
 class Sink
 {
 public:
@@ -700,7 +700,7 @@ public:
 void hkClass_retrieveMember(void* self, int* result, uint32_t arg, void** first, void** second);
 uint32_t hkClassMember_getSizeInBytes(void* object);
 
-int* hkClass_getDefault_int_hkStreamWriter(void* self, int* result, uint32_t arg, Sink* sink)
+int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t arg, Sink* sink)
 {
     void* first = 0;
     void* second = 0;
@@ -709,10 +709,10 @@ int* hkClass_getDefault_int_hkStreamWriter(void* self, int* result, uint32_t arg
         sink->Put(first, hkClassMember_getSizeInBytes(second));
     return result;
 }
-}   // namespace ns_hkClass_getDefault_int_hkStreamWriter
+}   // namespace ns_hkClass_getDefault_hkStreamWriter
 
 // @f4 0x1414ffbd0
-namespace ns_hkClass_getDefault_int {
+namespace ns_hkClass_getDefault {
 struct MemberDescriptor;
 struct MemberTable;
 
@@ -725,7 +725,7 @@ enum LookupStatus
 LookupStatus* hkClass_retrieveMember(MemberTable* table, LookupStatus* status, int32_t index,
                           const char** name, const MemberDescriptor** descriptor);
 
-const char* hkClass_getDefault_int(MemberTable* table, int32_t index)
+const char* hkClass_getDefault(MemberTable* table, int32_t index)
 {
     LookupStatus status;
     const char* name = 0;
@@ -733,11 +733,11 @@ const char* hkClass_getDefault_int(MemberTable* table, int32_t index)
     hkClass_retrieveMember(table, &status, index, &name, &descriptor);
     return status == MemberFound ? name : 0;
 }
-}   // namespace ns_hkClass_getDefault_int
+}   // namespace ns_hkClass_getDefault
 
 // @f4 0x1414ffc20
-namespace ns_hkClass_getDeclaredDefault_int_hkStreamWriter {
-extern const uint8_t s_defaultClassBuffer_hkClass[];
+namespace ns_hkClass_getDeclaredDefault_hkStreamWriter {
+extern const uint8_t s_defaultClassBuffer[];
 
 // Field description, 0x28 bytes each.
 struct FieldInfo
@@ -773,28 +773,28 @@ struct FieldBlock
     uint8_t pad30[8];
     int32_t* offsets;    // 0x38: per-field byte offsets from this table; -2 means default value
 
-    OpResult hkClass_getDeclaredDefault_int_hkStreamWriter(int index, FieldVisitor* visitor);
+    OpResult hkClass_getDeclaredDefault_hkStreamWriter(int index, FieldVisitor* visitor);
 };
 
 // Hands one field's data to the visitor; fails when the field has no stored value.
-OpResult FieldBlock::hkClass_getDeclaredDefault_int_hkStreamWriter(int index, FieldVisitor* visitor)
+OpResult FieldBlock::hkClass_getDeclaredDefault_hkStreamWriter(int index, FieldVisitor* visitor)
 {
     if (offsets)
     {
         int32_t offset = offsets[index];
         if (offset >= 0 || offset == -2)
         {
-            const void* data = offset == -2 ? (const void*)s_defaultClassBuffer_hkClass : (const uint8_t*)offsets + offset;
+            const void* data = offset == -2 ? (const void*)s_defaultClassBuffer : (const uint8_t*)offsets + offset;
             visitor->VisitField(data, hkClassMember_getSizeInBytes(&fields[index]));
             return OpResult(0);
         }
     }
     return OpResult(1);
 }
-}   // namespace ns_hkClass_getDeclaredDefault_int_hkStreamWriter
+}   // namespace ns_hkClass_getDeclaredDefault_hkStreamWriter
 
 // @f4 0x1414ffcd0
-namespace ns_hkClass_getDefault_int_hkTypedUnion {
+namespace ns_hkClass_getDefault_hkTypedUnion {
 struct Node {
     uint8_t unk00[0x18];
     uint8_t type;
@@ -824,7 +824,7 @@ extern "C" uint32_t hkClassMember_getEnumValue(Node* node, uint64_t value);
 extern "C" Object* hkClassMember_getClassMemberTypeProperties(uint32_t code);
 extern "C" void hkString_memCpy(void* out, uint64_t value, int32_t size);
 
-int* hkClass_getDefault_int_hkTypedUnion(void* context, int* status, void* source, Output* out)
+int* hkClass_getDefault_hkTypedUnion(void* context, int* status, void* source, Output* out)
 {
     uint64_t value = 0;
     Node* objectOut = 0;
@@ -862,10 +862,10 @@ int* hkClass_getDefault_int_hkTypedUnion(void* context, int* status, void* sourc
 
     return status;
 }
-}   // namespace ns_hkClass_getDefault_int_hkTypedUnion
+}   // namespace ns_hkClass_getDefault_hkTypedUnion
 
 // @f4 0x1414ffdb0
-namespace ns_hkClass_getDeclaredDefault_int {
+namespace ns_hkClass_getDeclaredDefault {
 struct LookupTable38 {
     uint64_t unk00;
     uint64_t unk08;
@@ -877,27 +877,27 @@ struct LookupTable38 {
     int32_t* entries;
 };
 
-extern uint8_t s_defaultClassBuffer_hkClass;
+extern uint8_t s_defaultClassBuffer;
 
-void* hkClass_getDeclaredDefault_int(LookupTable38* table, int index) {
+void* hkClass_getDeclaredDefault(LookupTable38* table, int index) {
     if (table->entries != 0) {
         int value = table->entries[index];
         if (value >= 0 || value == -2) {
             if (value == -2)
-                return &s_defaultClassBuffer_hkClass;
+                return &s_defaultClassBuffer;
             return reinterpret_cast<char*>(table->entries) + value;
         }
     }
     return 0;
 }
-}   // namespace ns_hkClass_getDeclaredDefault_int
+}   // namespace ns_hkClass_getDeclaredDefault
 
 // @f4 0x1414ffdf0
-namespace ns_hkClass_getDeclaredDefault_int_hkTypedUnion {
+namespace ns_hkClass_getDeclaredDefault_hkTypedUnion {
 // src: PC_PDB_2019 0x1414ffdf0
 // Havok/Common/Base/Reflection/hkClass.cpp (hkClass.obj)
 
-extern "C" const char s_defaultClassBuffer_hkClass[];   // s_defaultClassBuffer
+extern "C" const char s_defaultClassBuffer[];   // s_defaultClassBuffer
 
 const hkClassEnum& hkClassMember_getEnumClass(const hkClassMember* member);                   // hkClassMember::getEnumType
 int hkClassMember_getEnumValue(const hkClassMember* member, const void* memberAddress);         // hkClassMember::getEnumValue
@@ -999,7 +999,7 @@ hkResult hkClass::getDeclaredDefault(int declaredIndex, hkTypedUnion& value) con
 		hkResult result = HK_SUCCESS;
 		int offset = static_cast<const int*>(m_defaults)[declaredIndex];
 		const void* defaultPtr = offset == hkClassMember::HK_CLASS_ZERO_DEFAULT
-			? static_cast<const void*>(s_defaultClassBuffer_hkClass)
+			? static_cast<const void*>(s_defaultClassBuffer)
 			: static_cast<const void*>(static_cast<const char*>(m_defaults) + offset);
 		const hkClassMember& mem = getDeclaredMember(declaredIndex);
 		if( mem.getType() == hkClassMember::TYPE_POINTER )
@@ -1019,13 +1019,13 @@ hkResult hkClass::getDeclaredDefault(int declaredIndex, hkTypedUnion& value) con
 	}
 	return HK_FAILURE;
 }
-}   // namespace ns_hkClass_getDeclaredDefault_int_hkTypedUnion
+}   // namespace ns_hkClass_getDeclaredDefault_hkTypedUnion
 
 // @f4 0x1414fff60
 namespace ns_hkClass_getSignature {
 extern "C" void* hkCrc32StreamWriter_vftable;
 extern "C" void hkClass_writeSignature(void* self, void* state);
-extern "C" void* hkClass_getParent_hkClass(void* self);
+extern "C" void* hkClass_getParent(void* self);
 
 struct Cls {
     void* vtable;
@@ -1054,7 +1054,7 @@ extern "C" uint32_t hkClass_getSignature(Cls* self, uint32_t flags)
             if (recurse == 0) {
                 break;
             }
-            self = static_cast<Cls*>(hkClass_getParent_hkClass(self));
+            self = static_cast<Cls*>(hkClass_getParent(self));
         } while (self != nullptr);
     }
     return ~state.unk10;
@@ -1115,7 +1115,7 @@ int Owner::hkClass_getAttribute()
 }   // namespace ns_hkClass_getAttribute
 
 // @f4 0x1415002a0
-namespace ns_hkClass_getFlags_hkClass {
+namespace ns_hkClass_getFlags {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1129,13 +1129,13 @@ struct UnkObject {
     uint8_t unk48;
 };
 
-void* hkClass_getFlags_hkClass(UnkObject* self) {
+void* hkClass_getFlags(UnkObject* self) {
     return &self->unk48;
 }
-}   // namespace ns_hkClass_getFlags_hkClass
+}   // namespace ns_hkClass_getFlags
 
 // @f4 0x1415002b0
-namespace ns_hkClass_getFlags_hkClass_2 {
+namespace ns_hkClass_getFlags_2 {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1149,10 +1149,10 @@ struct UnkObject {
     uint8_t unk48;
 };
 
-void* hkClass_getFlags_hkClass_2(UnkObject* self) {
+void* hkClass_getFlags_2(UnkObject* self) {
     return &self->unk48;
 }
-}   // namespace ns_hkClass_getFlags_hkClass_2
+}   // namespace ns_hkClass_getFlags_2
 
 // @f4 0x1415002c0
 #pragma push_macro("HK_CLASS_ZERO_DEFAULT")
@@ -1174,7 +1174,7 @@ struct hkResult
 
 #define HK_CLASS_ZERO_DEFAULT -2
 
-extern const char s_defaultClassBuffer_hkClass[];   // hkClass zero-default storage
+extern const char s_defaultClassBuffer[];   // hkClass zero-default storage
 
 class hkClassEnum;
 class hkCustomAttributes;
@@ -1218,7 +1218,7 @@ public:
 static inline const void* getDefaultPtr(const void* defaults, int offset)
 {
     if (offset == HK_CLASS_ZERO_DEFAULT)
-        return s_defaultClassBuffer_hkClass;
+        return s_defaultClassBuffer;
     return static_cast<const char*>(defaults) + offset;
 }
 

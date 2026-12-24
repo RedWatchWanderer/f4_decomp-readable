@@ -30,7 +30,7 @@ void* NiMalloc(unsigned __int64 stSizeInBytes);
 void NiFree(void* pvMem);
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PDB 1.10.155 (members, constructor and its parameter); both centres start at the origin and the axes and
 // extents at zero, as the game's constructor (also out of line at 0x141c05240) stores them; the memset destinations
@@ -38,7 +38,7 @@ extern const NiPoint3 NiPoint3_ZERO_2;
 class NiOBBox
 {
 public:
-    NiOBBox(NiOBBRoot* pRoot = 0) : m_center(NiPoint3_ZERO_2), m_wCenter(NiPoint3_ZERO_2), m_pRoot(pRoot)
+    NiOBBox(NiOBBRoot* pRoot = 0) : m_center(NiPoint3_ZERO), m_wCenter(NiPoint3_ZERO), m_pRoot(pRoot)
     {
         memset((void*)m_basis, 0, sizeof(m_basis));
         memset((void*)m_extent, 0, sizeof(m_extent));

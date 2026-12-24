@@ -31,7 +31,7 @@ class NiObject;
 typedef NiObject* (*CreateFunction)();
 
 extern bool NiMainSDM_ms_bInitialized;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern float NiAVObject_NullBoundS;
@@ -40,7 +40,7 @@ extern float NiAVObject_NullBoundS_m_kCenter_z;
 extern float NiAVObject_NullBoundS_m_fRadius;
 
 void BSPointerAllocator_SDMInit();
-void CreateSinTable_void();
+void CreateSinTable();
 void NiAlphaProperty_SDMInit();
 void NiFogProperty_SDMInit();
 void NiShadeProperty_SDMInit();
@@ -99,11 +99,11 @@ void NiMainSDM_Init()
         return;
     NiMainSDM_ms_bInitialized = true;
     BSPointerAllocator_SDMInit();
-    CreateSinTable_void();
+    CreateSinTable();
     NiAlphaProperty_SDMInit();
     NiFogProperty_SDMInit();
     NiShadeProperty_SDMInit();
-    NiAVObject_NullBoundS = NiPoint3_ZERO_2;
+    NiAVObject_NullBoundS = NiPoint3_ZERO;
     NiAVObject_NullBoundS_m_kCenter_y = NiPoint3_ZERO_y;
     NiAVObject_NullBoundS_m_kCenter_z = NiPoint3_ZERO_z;
     NiAVObject_NullBoundS_m_fRadius = 0.0f;

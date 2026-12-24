@@ -20,12 +20,12 @@ Object* Scaleform_SysAllocPaged_ctor(Object* apArg1)
 }   // namespace ns_Scaleform_SysAllocPaged_ctor
 
 // @f4 0x14203aa50
-namespace ns_Scaleform_SysAllocStatic_ctor_void_u_int64_void_u_int64_void_u_int64_void_u_int64 {
+namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic {
 extern uint8_t Scaleform_SysAllocStatic_vftable[];
 extern void Scaleform_SysAllocStatic_AddMemSegment(uint64_t, uint64_t, uint64_t);
 extern uint64_t Scaleform_HeapPT_AllocLite_ctor(uint64_t, uint64_t);
 
-uint64_t * Scaleform_SysAllocStatic_ctor_void_u_int64_void_u_int64_void_u_int64_void_u_int64(uint64_t *argument1,int64_t argument2,uint64_t argument3,int64_t argument4, uint64_t argument5,int64_t argument6,uint64_t argument7,int64_t argument8, uint64_t argument9)
+uint64_t * Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic(uint64_t *argument1,int64_t argument2,uint64_t argument3,int64_t argument4, uint64_t argument5,int64_t argument6,uint64_t argument7,int64_t argument8, uint64_t argument9)
 {
   uint64_t value1;
 
@@ -53,10 +53,10 @@ uint64_t * Scaleform_SysAllocStatic_ctor_void_u_int64_void_u_int64_void_u_int64_
   }
   return argument1;
 }
-}   // namespace ns_Scaleform_SysAllocStatic_ctor_void_u_int64_void_u_int64_void_u_int64_void_u_int64
+}   // namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic
 
 // @f4 0x14203ab20
-namespace ns_Scaleform_SysAllocStatic_ctor_u_int64 {
+namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2 {
 extern void* Scaleform_SysAllocStatic_vftable;
 
 void* Scaleform_HeapPT_AllocLite_ctor(void* child);
@@ -72,7 +72,7 @@ struct Object {
     void* unk160;
 };
 
-Object* Scaleform_SysAllocStatic_ctor_u_int64(Object* self, void* arg)
+Object* Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2(Object* self, void* arg)
 {
     self->unk08 = arg;
     self->vftable = &Scaleform_SysAllocStatic_vftable;
@@ -87,11 +87,11 @@ Object* Scaleform_SysAllocStatic_ctor_u_int64(Object* self, void* arg)
     self->unk18 = result;
     return self;
 }
-}   // namespace ns_Scaleform_SysAllocStatic_ctor_u_int64
+}   // namespace ns_Scaleform_SysAllocStatic_ctor_HeapPT_SysAllocStatic_2
 
 // @f4 0x14203ab80
 namespace ns_Scaleform_SysAllocPaged_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_SysAllocBase_vftable;
 
@@ -104,7 +104,7 @@ UnkObject *Scaleform_SysAllocPaged_scalar_deleting_dtor(UnkObject *object, unsig
 {
     object->vftable = &Scaleform_SysAllocBase_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_SysAllocPaged_scalar_deleting_dtor
@@ -119,14 +119,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_SysAllocStatic_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }

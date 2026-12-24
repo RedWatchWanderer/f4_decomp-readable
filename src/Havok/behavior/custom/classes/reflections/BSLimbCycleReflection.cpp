@@ -54,7 +54,7 @@ void* getVtableBSLimbCycleModifier()
 // @f4 0x142b07720
 namespace ns_init_BSLimbCycleModifierClass {
 extern uint8_t BSLimbCycleModifierClass[];   // descriptor of the registered type
-extern uint8_t hkbModifierClass_2[];   // the type it derives from
+extern uint8_t hkbModifierClass[];   // the type it derives from
 extern uint8_t BSLimbCycleModifierClass_Members[];   // its member layout table
 
 // Fills a type descriptor from the parts of its definition.  src: reasoned name
@@ -65,7 +65,7 @@ void hkClass_ctor(void* descriptor, const char* name, void* base, uint32_t typeS
 // Registers the BSLimbCycleModifier type with the descriptor table.  src: STRING "BSLimbCycleModifier"
 void initLimbCycleModifier()
 {
-    hkClass_ctor(BSLimbCycleModifierClass, "BSLimbCycleModifier", hkbModifierClass_2, 0xa8, 0, 0, 0, 0, BSLimbCycleModifierClass_Members, 6, 0, 0, 0, 0);
+    hkClass_ctor(BSLimbCycleModifierClass, "BSLimbCycleModifier", hkbModifierClass, 0xa8, 0, 0, 0, 0, BSLimbCycleModifierClass_Members, 6, 0, 0, 0, 0);
 }
 }   // namespace ns_init_BSLimbCycleModifierClass
 
@@ -77,8 +77,8 @@ extern void (*BSLimbCycleModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSLimbCycleModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSLimbCycleModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSLimbCycleModifierTypeInfo_m_size;
-extern char string_2139[];
-extern char string_2140[];
+extern char str_BSLimbCycleModifier[];
+extern char str_BSLimbCycleModifier_2[];
 void* getVtableBSLimbCycleModifier();
 void finishLoadedObjectBSLimbCycleModifier();
 void cleanupLoadedObjectBSLimbCycleModifier();
@@ -86,8 +86,8 @@ void cleanupLoadedObjectBSLimbCycleModifier();
 void init_BSLimbCycleModifierTypeInfo()
 {
 	void* pResult = getVtableBSLimbCycleModifier();
-	BSLimbCycleModifierTypeInfo = string_2139;
-	BSLimbCycleModifierTypeInfo_m_scopedName = string_2140;
+	BSLimbCycleModifierTypeInfo = str_BSLimbCycleModifier;
+	BSLimbCycleModifierTypeInfo_m_scopedName = str_BSLimbCycleModifier_2;
 	BSLimbCycleModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSLimbCycleModifier;
 	BSLimbCycleModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSLimbCycleModifier;
 	BSLimbCycleModifierTypeInfo_m_vtable = pResult;

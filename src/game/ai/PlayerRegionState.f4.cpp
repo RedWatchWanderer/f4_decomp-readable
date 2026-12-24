@@ -14,8 +14,8 @@ class TESDataHandler;
 struct BGSActorCellEvent;
 struct BGSHotloadCompletedEvent;
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;       // TESDataHandler* pinstanceS
-extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_44;    // PlayerRegionState* pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;       // TESDataHandler* pinstanceS
+extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;    // PlayerRegionState* pinstanceS
 
 template <class T> class BSTEventSource;
 
@@ -87,9 +87,9 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
     BSTArrayBase_ctor_() throw();
 };
 
-struct BSTArray_140f01910 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+struct LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
-    BSTArray_140f01910() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class PlayerRegionState : public BSTEventSink<BGSActorCellEvent>, public BSTEventSink<BGSHotloadCompletedEvent>, public BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>
@@ -99,8 +99,8 @@ public:
     {
         Data() : pUnk30(0), pUnk38(0), uiUnk40(0), usUnk48(0) {}
 
-        BSTArray_140f01910 kArrayA;     // 0x00
-        BSTArray_140f01910 kArrayB;     // 0x18
+        LocalBSTArray kArrayA;     // 0x00
+        LocalBSTArray kArrayB;     // 0x18
         void* pUnk30;                   // 0x30
         void* pUnk38;                   // 0x38
         uint32_t uiUnk40;               // 0x40
@@ -121,7 +121,7 @@ public:
 template <>
 inline BSTSingletonSDM<PlayerRegionState, BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM() throw()
 {
-    BSTSingletonSDMBase_pinstanceS_44 = static_cast<PlayerRegionState*>(this);
+    BSTSingletonSDMBase_pinstanceS_PlayerRegionState = static_cast<PlayerRegionState*>(this);
 }
 
 // src: PC_PDB_2019 0x140f01910
@@ -130,19 +130,19 @@ PlayerRegionState::PlayerRegionState(BSTEventSource<BGSActorCellEvent>* apSource
 {
     if (pSource)
         pSource->RegisterSink(this);
-    BSTSingletonSDMBase_pinstanceS_17->RegisterSink(this);
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->RegisterSink(this);
 }
 }   // namespace ns_PlayerRegionState_ctor
 
 // @f4 0x140f01a80
-namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent_BSTEventSource_BGSActorCellEvent {
+namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent {
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under one memory context.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -441,10 +441,10 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSActorCellEvent& aE
     }
     return BSEventNotify_Continue;
 }
-}   // namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent_BSTEventSource_BGSActorCellEvent
+}   // namespace ns_PlayerRegionState_ProcessEvent_BGSActorCellEvent
 
 // @f4 0x140f01b90
-namespace ns_PlayerRegionState_ProcessEvent_PlayerRegionState {
+namespace ns_PlayerRegionState_ProcessEvent_BGSHotloadCompletedEvent {
 class TESObjectCELL;
 class TESRegion;
 
@@ -574,7 +574,7 @@ BSEventNotifyControl PlayerRegionState::ProcessEvent(const BGSHotloadCompletedEv
         DetermineRegionStateFromLocation(*pCell, pPlayer->GetPosition(), MyData);
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_PlayerRegionState_ProcessEvent_PlayerRegionState
+}   // namespace ns_PlayerRegionState_ProcessEvent_BGSHotloadCompletedEvent
 
 // @f4 0x140f01c70
 namespace ns_PlayerRegionState_CurrentBorderRegionPointTest {
@@ -611,10 +611,10 @@ struct Obj0f01c70 {
 };
 
 extern void TESRegionPoint_ctor_NiPoint3(uint32_t* out);
-extern void BSTArray_ForEach_RegionSetIntersectTester(void* sub, ArgPair* pair);
+extern void BSTArray_ForEach_TESRegion(void* sub, ArgPair* pair);
 
 // src: PC_PDB_2019 0x140f01c70
-uint8_t fn_140f01c70(Obj0f01c70* self) {
+uint8_t LocalFn(Obj0f01c70* self) {
     uint32_t tmp;
     TESRegionPoint_ctor_NiPoint3(&tmp);
     ArgPair pair;
@@ -623,7 +623,7 @@ uint8_t fn_140f01c70(Obj0f01c70* self) {
     uint8_t res;
     {
         ScopedReadLock guard(&self->lock68);
-        BSTArray_ForEach_RegionSetIntersectTester(self->sub30, &pair);
+        BSTArray_ForEach_TESRegion(self->sub30, &pair);
         res = pair.flag;
         self->b61 = res;
     }
@@ -642,7 +642,7 @@ struct NestedObject
     NestedObject* unk38;
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* target, NestedObject* object, int flags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(void* target, NestedObject* object, int flags);
 
 struct ScopedLock
 {
@@ -672,12 +672,12 @@ void PlayerRegionState_SaveGame(Owner* self, void* arg)
 {
     ScopedLock lock((void*)&self->unk68);
 
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(arg, self->unk48, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(arg, self->unk48, 0);
 
     NestedObject* object = self->unk48;
     if (object != 0)
         object = object->unk38;
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(arg, object, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(arg, object, 0);
 }
 }   // namespace ns_PlayerRegionState_SaveGame
 

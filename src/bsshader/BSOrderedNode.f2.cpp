@@ -222,7 +222,7 @@ bool BSOrderedNode::IsEqual(NiObject* pkObject)
 }   // namespace ns_BSOrderedNode_IsEqual
 
 // @f4 0x1428bea40
-namespace ns_BSOrderedNode_ctor_NiNode_NiBound {
+namespace ns_BSOrderedNode_ctor_NiNode {
 class NiRTTI;
 class NiTimeController;
 class NiExtraData;
@@ -242,7 +242,7 @@ struct NiPoint3 {
     float z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: modding community
 struct NiBound {
@@ -250,7 +250,7 @@ struct NiBound {
 
     void SetDefault()
     {
-        center.Set(NiPoint3_ZERO_2);
+        center.Set(NiPoint3_ZERO);
         radius = 0.0f;
     }
 
@@ -271,7 +271,7 @@ struct NiTransform {
     float scale;
 };
 
-namespace BSNiNode_ctor_NiNode_bool {
+namespace BSNiNode_ctor_NiNode {
 
 // src: modding community
 class NiNode {
@@ -318,7 +318,7 @@ protected:
 }
 
 // src: RTTI
-class BSOrderedNode : public BSNiNode_ctor_NiNode_bool::NiNode {
+class BSOrderedNode : public BSNiNode_ctor_NiNode::NiNode {
 public:
     BSOrderedNode(uint16_t childCapacity, const NiBound* bound);
     virtual const NiRTTI* GetRTTI() const;
@@ -341,4 +341,4 @@ BSOrderedNode::BSOrderedNode(uint16_t childCapacity, const NiBound* bound)
     staticBound = bound != 0;
     SetFixedBound(flags, staticBound && 0.0f != alphaSortBound.radius);
 }
-}   // namespace ns_BSOrderedNode_ctor_NiNode_NiBound
+}   // namespace ns_BSOrderedNode_ctor_NiNode

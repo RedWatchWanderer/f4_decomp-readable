@@ -206,7 +206,7 @@ extern ExtraSayToTopicInfo *ExtraDataList_GetSayToExtra(const ExtraDataList *) t
 extern bool DialogueItem_NextResponse(DialogueItem *) throw();
 extern PlayerCharacter *pPlayer_2;
 extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 class BGSSceneAction {
 public:
   bool TestFlag(unsigned bit) const { return ((iFlags >> bit) & 1) != 0; }
@@ -279,8 +279,8 @@ void BGSSceneActionDialogue::EndAction(BGSScene *apParentScene) throw() {
           pPlayer_2->bSceneActionActive = false;
           pPlayer_2->pCurrentProcess->ClearScriptHeadTrackTarget(
               pPlayer_2);
-          if (!BSTSingletonSDMBase_pinstanceS_7->bMenuOpen)
-            BSTSingletonSDMBase_pinstanceS_7->bDoneFOV = false;
+          if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDoneFOV = false;
         }
         if (actor->pCurrentProcess) {
           if ((TestFlag(17) || iHeadTrackTargetA.size > 0u) &&

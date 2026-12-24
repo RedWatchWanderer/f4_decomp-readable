@@ -121,10 +121,10 @@ struct BrowseParams : public _detail::UgcFilterInfo {
     : sort(s), order(o), offset(start), limit(count) {}
 };
 } // namespace bnet
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_11(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_3(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_9(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_10(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_256(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_64(void *, const char *);
 extern bool &bnet_detail_Optional_bool_GetRefData_BSModsManager(bnet::OptionalBool *);
 extern const char *BSPlatform_GetProductName();
 extern int BSPlatform_GetBDKSortOrder(int);
@@ -156,11 +156,11 @@ public:
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -269,10 +269,10 @@ uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &param
     bnet::_detail::UgcFilterInfo &info = browse;
     const char *platform = bnet_PlatformEnumToString(bnet_GetCurrentPlatform());
     info.platform.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager(&info.platform, platform);
+    bnet_impl_detail_FixedString_Append_char_10(&info.platform, platform);
     const char *currency = BSPlatform_GetProductName();
     info.product.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_11(&info.product, currency);
+    bnet_impl_detail_FixedString_Append_char_128(&info.product, currency);
     if (info.creationClubContent.present)
       bnet_detail_Optional_bool_GetRefData_BSModsManager(&info.creationClubContent) = true;
     else {
@@ -282,12 +282,12 @@ uint64_t BSCreationClubManager::SearchCreationsAsync(const BSSearchParams &param
     const char *text = params.searchText.text;
     if (text && *text) {
       info.searchText.clear();
-      bnet_impl_detail_FixedString_Append_BSModsManager_3(&info.searchText, text);
+      bnet_impl_detail_FixedString_Append_char_256(&info.searchText, text);
     }
     const char *author = params.authorName.text;
     if (author && *author) {
       browse.author.clear();
-      bnet_impl_detail_FixedString_Append_BSModsManager_9(&browse.author, author);
+      bnet_impl_detail_FixedString_Append_char_64(&browse.author, author);
     }
     Categories categories;
     BSPlatform_BSSearchParams_GetCategories(&params, &categories);

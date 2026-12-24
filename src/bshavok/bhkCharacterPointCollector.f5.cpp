@@ -13,20 +13,20 @@
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
-namespace ns_bhkCharacterPointCollector_addHit_hknpCollisionResult_bool {
+namespace ns_bhkCharacterPointCollector_addHit_bool {
 #define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern float fCosAngleToleranceG;
 
 class MemoryContextScope {
   unsigned previous;
 
 public:
-  explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  explicit MemoryContextScope(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 struct hknpBodyIdBaseDiscriminant;
@@ -469,7 +469,7 @@ void bhkCharacterPointCollector::addHit(const hknpCollisionResult &arEvent, bool
     }
   }
 }
-}   // namespace ns_bhkCharacterPointCollector_addHit_hknpCollisionResult_bool
+}   // namespace ns_bhkCharacterPointCollector_addHit_bool
 #pragma pop_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")

@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x141f75420
-namespace ns_BSRootTwistModifier_ctor_void {
+namespace ns_BSRootTwistModifier_ctor {
 // src: PC_PDB_2019 0x141f75420 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -40,7 +40,7 @@ BSRootTwistModifier::BSRootTwistModifier()
     m_calculatedRotation.unk10 = g_vectorfConstants_32_m128_f32_0;
     m_calculatedRotation.unk20 = g_vectorfConstants_3_m128_f32_0;
 }
-}   // namespace ns_BSRootTwistModifier_ctor_void
+}   // namespace ns_BSRootTwistModifier_ctor
 
 // @f4 0x141f75480
 namespace ns_BSRootTwistModifier_ctor_hkFinishLoadedObjectFlag {
@@ -102,7 +102,7 @@ BSRootTwistModifier::BSRootTwistModifier(hkFinishLoadedObjectFlag aFlag) : hkbNo
 namespace ns_BSRootTwistModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSRootTwistModifier_ctor_BSRootTwistModifier(void* mem, void* arg);
+extern "C" void* BSRootTwistModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -119,7 +119,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x90);
-    return mem ? BSRootTwistModifier_ctor_BSRootTwistModifier(mem, arg) : 0;
+    return mem ? BSRootTwistModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSRootTwistModifier_cloneNode
 
@@ -163,8 +163,8 @@ void BSRootTwistModifier_predictiveModify(Object* apArg1)
 }   // namespace ns_BSRootTwistModifier_predictiveModify
 
 // @f4 0x141f759b0
-namespace ns_BSRootTwistModifier_ctor_BSRootTwistModifier {
-void hkbNode_ctor_hkbNode(void* self, const void* source);
+namespace ns_BSRootTwistModifier_ctor_2 {
+void hkbNode_ctor(void* self, const void* source);
 
 extern const uint8_t hkbModifier_vftable[8];
 extern const uint8_t BSRootTwistModifier_vftable[8];
@@ -182,7 +182,7 @@ public:
 
 inline hkbModifier::hkbModifier(const hkbModifier& other)
 {
-	hkbNode_ctor_hkbNode(this, &other);
+	hkbNode_ctor(this, &other);
 	vtable = (void*)hkbModifier_vftable;
 	field50 = other.field50;
 	vtable = (void*)BSRootTwistModifier_vftable;
@@ -207,7 +207,7 @@ BSRootTwistModifier::BSRootTwistModifier(const BSRootTwistModifier& arCopy)
 	m_calculatedRotation[1] = g_vectorfConstants_32_m128_f32_0;
 	m_calculatedRotation[2] = g_vectorfConstants_3_m128_f32_0;
 }
-}   // namespace ns_BSRootTwistModifier_ctor_BSRootTwistModifier
+}   // namespace ns_BSRootTwistModifier_ctor_2
 
 // @f4 0x141f75a50
 namespace ns_BSRootTwistModifier_operator_new {

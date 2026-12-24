@@ -11,12 +11,12 @@ extern int FormatTextBuffer(char*, size_t, const char*, ...);
 
 extern BSFixedString sEmptyStateNameC_BSScriptObjectTypeInfo; // the empty state name
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope
 {
     unsigned previous;
-    MemoryContextScope(unsigned current) : previous(etMemContextS_2) { etMemContextS_2 = current; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    MemoryContextScope(unsigned current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 namespace BSScript
@@ -116,7 +116,7 @@ class ObjectTypeInfo : public IComplexType
 } // namespace BSScript
 
 // Callees by address (private methods and file-local functions).
-extern void BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(BSScript::ErrorLogger* self, const BSScript::ICachedErrorMessage& aErrorFunctor,
+extern void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::ErrorLogger* self, const BSScript::ICachedErrorMessage& aErrorFunctor,
                           BSScript::ErrorLogger::Severity aeSeverity); // ErrorLogger::PostCachedError
 extern BSScript::IFunctionPtr* BSScript_ObjectTypeInfo_FindLinkedStaticFunction(BSScript::ObjectTypeInfo* self,
                                              const char* aspName); // FindLinkedStaticFunction
@@ -124,20 +124,20 @@ extern BSScript::IFunctionPtr* BSScript_ObjectTypeInfo_FindLinkedEmptyStateMembe
                                              const char* aspName); // FindLinkedEmptyStateMemberFunction
 extern const BSScript::ObjectTypeInfo::NamedStateInfo* BSScript_ObjectTypeInfo_FindLinkedState(BSScript::ObjectTypeInfo* self,
                                                                      const char* aspName); // FindLinkedState
-extern const BSScript::IFunctionPtr* BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(
+extern const BSScript::IFunctionPtr* BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(
     BSScript::ObjectTypeInfo* self, const BSScript::IFunctionPtr* apBase, unsigned int auiCount,
     const char* asName); // BinarySearch<BSTSmartPointer<IFunction>>
 extern bool BSScript_SignaturesMatch(BSScript::IFunction* apFunction1,
                           BSScript::IFunction* apFunction2); // SignaturesMatch
 // The assignment code is shared with the object type pointer. This call passes the function slot and
 // function.
-extern const BSScript::IFunctionPtr& BSTSmartPointer_operator_assign_BSScript_IFunction(BSScript::IFunctionPtr* self, BSScript::IFunction* apRhs);
+extern const BSScript::IFunctionPtr& BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(BSScript::IFunctionPtr* self, BSScript::IFunction* apRhs);
 
 static __forceinline void PostMessage(BSScript::ErrorLogger& logger, char* buffer,
                                       BSScript::ErrorLogger::Severity severity)
 {
     BSScript::Internal::CachedErrorMessageImpl<char*> message(buffer);
-    BSScript_ErrorLogger_PostCachedError_BSScript_ICachedErrorMessage_BSScript_ErrorLogger_Severity(&logger, message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, message, severity);
 }
 namespace BSScript
 {
@@ -206,7 +206,7 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                     }
                     else
                     {
-                        BSTSmartPointer_operator_assign_BSScript_IFunction(pFound, apFunction);
+                        BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(pFound, apFunction);
                     }
                 }
             }
@@ -235,7 +235,7 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                     }
                     else
                     {
-                        BSTSmartPointer_operator_assign_BSScript_IFunction(pFound, apFunction);
+                        BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(pFound, apFunction);
                     }
                 }
             }
@@ -248,7 +248,7 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                     const IFunctionPtr* base = reinterpret_cast<const IFunctionPtr*>(
                         reinterpret_cast<const char*>(pState) + pState->uiMemberFunctionOffset);
                     unsigned count = pState->uiMemberFunctionCount;
-                    const IFunctionPtr* pFound = BSScript_ObjectTypeInfo_BinarySearch_BSScriptObjectTypeInfo(this, base, count, name);
+                    const IFunctionPtr* pFound = BSScript_ObjectTypeInfo_BinarySearch_BSTSmartPointer(this, base, count, name);
                     if (bSuccess)
                     {
                         if (!pFound)
@@ -271,7 +271,7 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                         }
                         else
                         {
-                            BSTSmartPointer_operator_assign_BSScript_IFunction(const_cast<IFunctionPtr*>(pFound), apFunction);
+                            BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(const_cast<IFunctionPtr*>(pFound), apFunction);
                         }
                     }
                 }
@@ -316,7 +316,7 @@ bool ObjectTypeInfo::BindNativeFunction(IFunction* apFunction, ErrorLogger& arEr
                                          sFunctionName.QString(), sName.QString());
                         PostMessage(arErrorLogger, swarningText, ErrorLogger::ERR_WARNING);
                     }
-                    BSTSmartPointer_operator_assign_BSScript_IFunction(&pNode->spFunction, apFunction);
+                    BSTSmartPointer_operator_assign_BSScript_IFunction_BSScriptObjectTypeInfo(&pNode->spFunction, apFunction);
                     bFound = true;
                 }
             }

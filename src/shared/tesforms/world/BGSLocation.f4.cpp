@@ -1,218 +1,17 @@
 // Functions of shared/tesforms/world/BGSLocation in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "BSTArray_inst.h"
+#include "TESForm.h"
+#include "MemoryManager.h"
+#include "BSPointerHandle.h"
 #include <new>
 #include "BSSpinLock.h"
 #include "Setting.h"
 #include <string.h>
-#include "TESForm.h"
-
-// @f4 0x14037d8e0
-namespace ns_BGSLocation_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-class MemoryContextScope
-{
-public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-
-    uint32_t uiPrevious;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-template <class T>
-class BSTArray
-{
-public:
-    ~BSTArray()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    void Free()
-    {
-        if (allocator.data)
-        {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-class BSFixedStringCS
-{
-public:
-    ~BSFixedStringCS();
-    void* pData;
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}
-};
-
-class __declspec(novtable) TESFullName : public BaseFormComponent
-{
-public:
-    virtual ~TESFullName() {}
-    BSFixedStringCS sFullName;
-};
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase() {}
-};
-
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-public:
-    virtual ~BGSKeywordForm();
-    char pad10[0x10];
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void ClearData();
-    char pad08[0x18];
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* pObject = m_pObject;
-        if (pObject)
-        {
-            long lCount = pObject->DecRefCount();
-            CheckDelete(pObject, lCount);
-        }
-    }
-
-    static void CheckDelete(T* apObject, const long& alCount)
-    {
-        if (alCount == 0)
-            delete apObject;
-    }
-
-    T* m_pObject;
-};
-
-class QueuedPromoteLocationReferencesTask
-{
-public:
-    virtual ~QueuedPromoteLocationReferencesTask();
-    long DecRefCount() { return _InterlockedDecrement(&m_uiRefCount); }
-
-    char pad08[0x28];
-    volatile long m_uiRefCount;
-};
-
-template <class Key>
-class BSTSet;
-
-void BSTScatterTableBase_dtor_ExtraDataList(BSTSet<unsigned int>* apSet);
-
-template <class Key>
-class BSTSet
-{
-public:
-    ~BSTSet() { BSTScatterTableBase_dtor_ExtraDataList(this); }
-    char pad00[0x30];
-};
-
-class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
-{
-public:
-    virtual ~BGSLocation();
-
-    struct SpecialRefData { char pad[0xc]; };
-    struct UniqueNPCData { char pad[0x18]; };
-    struct KEYWORD_DATA { char pad[0x10]; };
-
-    struct OverrideData
-    {
-        BSTArray<unsigned int> AddedDataA;
-        char pad18[8];
-        BSTSet<unsigned int> RemovedSet;
-
-        void operator delete(void* apMemory)
-        {
-            MemoryManager::GetSingleton().Deallocate(apMemory, false);
-        }
-    };
-
-    BGSLocation* pParentLoc;                        // 50
-    void* pUnreportedCrimeFaction;                  // 58
-    void* pMusicType;                               // 60
-    void* pZone;                                    // 68
-    unsigned int hWorldLocMarker;                   // 70
-    float fWorldLocRadius;                          // 74
-    float fActorFadeMult;                           // 78
-    unsigned int hHorseLocMarker;                   // 7c
-    BSTArray<SpecialRefData> SpecialRefsA;          // 80
-    BSTArray<UniqueNPCData> UniqueNPCsA;            // 98
-    OverrideData* pOverrideData;                    // b0
-    BSTArray<unsigned int> NewUnloadedRefsA;        // b8
-    BSTArray<void*> NewSpecialRefsA;                // d0
-    NiPointer<QueuedPromoteLocationReferencesTask> spPromoteRefsTask;  // e8
-    BSTArray<unsigned int> PromotedRefsArray;       // f0
-    volatile int iLoadedCount;                      // 108
-    unsigned int uiFileOffset;                      // 10c
-    BSTArray<KEYWORD_DATA> KeywordDataA;            // 110
-    unsigned int LocLoadedLock[2];                  // 128
-    unsigned int uiLastChecked;                     // 130
-    bool bCleared;                                  // 134
-    bool bEverCleared;                              // 135
-    unsigned int kLocker[2];                        // 138
-};
-
-// src: PC_PDB_2019 0x14037d8e0
-BGSLocation::~BGSLocation()
-{
-    MemoryContextScope kScope(0x68);
-    ClearData();
-    SpecialRefsA.Free();
-    UniqueNPCsA.Free();
-    delete pOverrideData;
-}
-}   // namespace ns_BGSLocation_dtor
 
 // @f4 0x14037eb30
 namespace ns_BGSLocation_InitItemImpl {
@@ -284,11 +83,11 @@ struct LocRefFunctor {
   unsigned &lrtid;
 };
 extern void TESObjectREFR_ForEachLocRefType_lambda_05377137(TESObjectREFR *, LocRefFunctor *);
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 0x68; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext() : previous(etMemContextS) { etMemContextS = 0x68; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 template <class T> struct LocationArray : BSTArrayHeapAllocator, BSTArrayBase {
   T &operator[](unsigned index) {
@@ -418,6 +217,142 @@ void BGSLocation::InitItemImpl() {
   TESForm_SetInitialized(this, true);
 }
 }   // namespace ns_BGSLocation_InitItemImpl
+
+// @f4 0x14037f3d0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSLocation_LoadPersistentRefChunk {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern __declspec(thread) unsigned etMemContextS;
+struct MemoryContext {
+    unsigned previous;
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
+};
+
+class TESFile {
+  public:
+    char fileState[0x2b8];
+    unsigned uiChunkSize;
+};
+class TESFullName : public BaseFormComponent {
+  public:
+    void *strFullName;
+};
+class BGSKeywordForm : public BaseFormComponent {
+  public:
+    char keywordData[0x18];
+};
+class TESFaction;
+class BGSMusicType;
+class BGSEncounterZone;
+struct SpecialRefData;
+struct UniqueNPCData;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
+struct UnloadedRefData {
+    unsigned uiRefID, uiParentSpaceID, uiCellKey;
+};
+typedef BSTArray<UnloadedRefData, BSTArrayHeapAllocator> RefArray;
+typedef BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> Functor;
+// Only the address of the removed ID set is passed to the membership test.
+struct RemovedRefs {};
+struct OverrideData {
+    RefArray AddedDataA;
+    RemovedRefs RemovedDataSet;
+};
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
+extern void ScrapHeap_Deallocate(ScrapHeap *, void *);
+extern TESFile *TESForm_GetFile(const TESForm *, int);
+extern TESFile *TESFile_GetThreadSafeFile(TESFile *, unsigned);
+extern bool TESFile_FindForm(TESFile *, TESForm *);
+extern CHUNK_ID TESFile_GetTESChunk(TESFile *);
+extern bool TESFile_NextChunk(TESFile *);
+extern bool TESFile_GetChunkData_uint(TESFile *, void *, unsigned);
+// SetSize takes the output array as its receiver and the chunk record count.
+extern bool BSTArray_UnloadedRefData_BSTArrayHeapAllocator_SetSize(RefArray *, unsigned);
+extern void TESForm_AddCompileIndex(unsigned &, TESFile *);
+// GetIsElement takes the set following AddedDataA and a reference to the adjusted ID.
+extern bool BSTSetBase_GetIsElement_uint(const RemovedRefs *, const unsigned &);
+
+static inline unsigned GetSize(const BSTArrayBase &a) {
+    return a.size;
+}
+static inline void Reserve(RefArray &array, unsigned count) {
+    if (count > array.QAllocSize())
+        array.SetAllocSize(Functor(&array), array.QAllocSize(), count, sizeof(UnloadedRefData));
+}
+static inline void Append(RefArray &array, const UnloadedRefData *entries, unsigned sourceIndex) {
+    unsigned i = array.AddUninitialized(Functor(&array), array.QAllocSize(), sizeof(UnloadedRefData));
+    if (i != ~0u)
+        new (&static_cast<UnloadedRefData *>(array.data)[i]) UnloadedRefData(entries[sourceIndex]);
+}
+
+class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
+  public:
+    BGSLocation *pParentLoc;
+    TESFaction *pUnreportedCrimeFaction;
+    BGSMusicType *pMusicType;
+    BGSEncounterZone *pZone;
+    ObjectRefHandle hWorldLocMarker;
+    float fWorldLocRadius;
+    float fActorFadeMult;
+    ObjectRefHandle hHorseLocMarker;
+    BSTArray<SpecialRefData, BSTArrayHeapAllocator> SpecialRefsA;
+    BSTArray<UniqueNPCData, BSTArrayHeapAllocator> UniqueNPCsA;
+    OverrideData *pOverrideData;
+    bool LoadPersistentRefChunk(RefArray &aOutArray);
+};
+
+// src: PC_PDB_2019 0x14037f3d0
+bool BGSLocation::LoadPersistentRefChunk(RefArray &aOutArray) {
+    MemoryContext context(0x68);
+    if (aOutArray.data) {
+        aOutArray.Deallocate();
+        aOutArray.size = 0;
+    }
+    TESFile *file = TESForm_GetFile(this, 0);
+    if (file && (file = TESFile_GetThreadSafeFile(file, 65536)) && TESFile_FindForm(file, this)) {
+        for (CHUNK_ID chunk = TESFile_GetTESChunk(file); chunk; chunk = TESFile_GetTESChunk(file)) {
+            if (chunk == 'RPCL') {
+                unsigned count = file->uiChunkSize / sizeof(UnloadedRefData);
+                if (count) {
+                    UnloadedRefData *records = static_cast<UnloadedRefData *>(ScrapHeap_Allocate(
+                        MemoryManager::Instance().GetThreadScrapHeap(), count * sizeof(UnloadedRefData), 8));
+                    TESFile_GetChunkData_uint(file, records, count * sizeof(UnloadedRefData));
+                    BSTArray_UnloadedRefData_BSTArrayHeapAllocator_SetSize(&aOutArray, count);
+                    RemovedRefs *removed = 0;
+                    if (pOverrideData)
+                        removed = &pOverrideData->RemovedDataSet;
+                    for (unsigned i = 0; i < count; ++i) {
+                        UnloadedRefData &entry = records[i];
+                        TESForm_AddCompileIndex(entry.uiRefID, file);
+                        TESForm_AddCompileIndex(entry.uiParentSpaceID, file);
+                        if (!removed || !BSTSetBase_GetIsElement_uint(removed, entry.uiRefID)) {
+                            UnloadedRefData &dest = static_cast<UnloadedRefData *>(aOutArray.data)[i];
+                            dest.uiRefID = records[i].uiRefID;
+                            dest.uiParentSpaceID = records[i].uiParentSpaceID;
+                            dest.uiCellKey = records[i].uiCellKey;
+                        }
+                    }
+                    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), records);
+                }
+            }
+            if (!TESFile_NextChunk(file))
+                break;
+        }
+    }
+    if (pOverrideData) {
+        Reserve(aOutArray, aOutArray.size + GetSize(pOverrideData->AddedDataA));
+        for (unsigned i = 0; i < pOverrideData->AddedDataA.size; ++i)
+            Append(aOutArray, static_cast<UnloadedRefData *>(pOverrideData->AddedDataA.data), i);
+    }
+    return GetSize(aOutArray) != 0;
+}
+}   // namespace ns_BGSLocation_LoadPersistentRefChunk
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14037f800
 namespace ns_BGSLocation_HandleLocationLoad {
@@ -571,7 +506,7 @@ public:
     BSTArray<TESForm*> pFormArrayA[159];
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler* pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler* pinstanceS
 
 struct SpecialRefData;
 struct UniqueNPCData;
@@ -612,7 +547,7 @@ void BGSLocation::HandleLocationLoad()
     spPromoteRefsTask = new QueuedPromoteLocationReferencesTask(this);
     QueuedPromoteReferencesTask_QueueMe(spPromoteRefsTask);
 
-    BSTArray<TESForm*>& quests = BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[80];
+    BSTArray<TESForm*>& quests = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[80];
     for (BSTArray<TESForm*>::iterator it = quests.begin(), end = quests.end(); it != end; ++it) {
         TESQuest* pQuest = static_cast<TESQuest*>(*it);
         if (pQuest && pQuest->pLocation == this)
@@ -623,7 +558,7 @@ void BGSLocation::HandleLocationLoad()
 
 // @f4 0x14037f900
 namespace ns_BGSLocation_UnloadLocation {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_LOCATION = 0x68 };
 
@@ -632,10 +567,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -788,7 +723,7 @@ public:
     bool DemoteReference(TESObjectREFR* apReference, TESForm* apOwner, bool abForce);
 };
 
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 class TESQuest : public TESForm
 {
@@ -806,7 +741,7 @@ public:
     BSTArray<TESQuest*, BSTArrayHeapAllocator> QuestArray;
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class BGSLocation : public TESForm
 {
@@ -839,7 +774,7 @@ void BGSLocation::UnloadLocation()
         }
         if (PromotedRefs.size)
         {
-            BSTSingletonExplicit_pInstanceS->DemoteReferences(&PromotedRefs, this);
+            BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReferences(&PromotedRefs, this);
             if (PromotedRefs.data)
             {
                 PromotedRefs.Deallocate();
@@ -850,9 +785,9 @@ void BGSLocation::UnloadLocation()
         {
             TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
             if (pForm && pForm->AsReference())
-                BSTSingletonExplicit_pInstanceS->DemoteReference((TESObjectREFR*)pForm, this, false);
+                BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference((TESObjectREFR*)pForm, this, false);
         }
-        for (TESQuest*& pQuest : BSTSingletonSDMBase_pinstanceS_17->QuestArray)
+        for (TESQuest*& pQuest : BSTSingletonSDMBase_pinstanceS_TESDataHandler->QuestArray)
         {
             if (pQuest && pQuest->pLocation == this)
                 pQuest->SetWantDormant(true);
@@ -868,7 +803,7 @@ namespace ns_BGSLocation_FinishLoadingLocation {
 class BGSLocation;
 
 // Files the allocations made in a scope under one memory context and restores the previous one afterwards.
-// The thread's current context is etMemContextS_2 (declared with the settings).
+// The thread's current context is etMemContextS (declared with the settings).
 enum MEM_CONTEXT
 {
     MEM_CONTEXT_LOCATION = 0x68
@@ -877,8 +812,8 @@ enum MEM_CONTEXT
 class AutoMemContext
 {
 public:
-    AutoMemContext(MEM_CONTEXT aeContext) { ePrevious = etMemContextS_2; etMemContextS_2 = aeContext; }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    AutoMemContext(MEM_CONTEXT aeContext) { ePrevious = etMemContextS; etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
 
 private:
     uint32_t ePrevious;   // 0x0
@@ -1019,12 +954,12 @@ extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The memory context of the current thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~Unknown_ContextScope() { etMemContextS_2 = uiSaved; }
+    explicit Unknown_ContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~Unknown_ContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -1151,7 +1086,7 @@ public:
 };
 
 // BSTArray<SpecialRefData>::ConditionalRemove.  src: PC_PDB_2019 0x140383e10
-void BSTArray_ConditionalRemove_lambda_dfdbac48_bool(SpecialRefDataArray* apArray, const Unknown_IsRef& arPredicate, bool abAll);
+void BSTArray_ConditionalRemove_SpecialRefData(SpecialRefDataArray* apArray, const Unknown_IsRef& arPredicate, bool abAll);
 
 // A location.  src: PC_PDB_2019 BGSLocation
 class BGSLocation {
@@ -1190,7 +1125,7 @@ void BGSLocation::AddSpecialRef(TESObjectREFR* apRef)
     if (apRef) {
         if (apRef->GetFile(0) && TESFile_GetMaster(apRef->GetFile(0))) {
             Unknown_IsRef isRef = { &apRef };
-            BSTArray_ConditionalRemove_lambda_dfdbac48_bool(&SpecialRefsA, isRef, true);
+            BSTArray_ConditionalRemove_SpecialRefData(&SpecialRefsA, isRef, true);
         }
         if (!apRef->IsDeleted() && apRef->HasLocationRefType(nullptr)) {
             const Unknown_RefTypeArray* pTypes = TESObjectREFR_GetLocRefTypeArray(apRef);
@@ -1218,7 +1153,7 @@ class BSReadWriteLock;
 extern BSReadWriteLock MetaMapLock;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 struct Handle {
   unsigned id;
   Handle() : id(0) {}
@@ -1268,7 +1203,7 @@ template <class T> struct Table {
   Slot<T> *entries;
   Slot<T> *find(unsigned key) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, key, 0);
     Slot<T> *match = 0;
     if (entries) {
       Slot<T> *iter = entries + ((capacity - 1) & hash);
@@ -1335,7 +1270,7 @@ namespace ns_BGSLocation_ClearCreatedRef {
 extern "C" __declspec(dllimport) int __cdecl
 memcpy_s(void *dst, size_t dstSize, const void *src, size_t count) throw();
 
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int &aiCRC, unsigned int auiData,
+extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue) throw();
 
 class BSReadWriteLock {
@@ -1408,7 +1343,7 @@ template <class T> struct BSTHashMap {
 
   __forceinline void Remove(unsigned int key) throw() {
     unsigned int hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+    BSCRC32_GenerateCRC_2(hash, key, 0);
     if (!entries)
       return;
     Entry *e = &entries[hash & (capacity - 1)];
@@ -1533,8 +1468,8 @@ struct BSWriteLockGuard
 struct MemoryContextGuard
 {
     uint32_t uiPrev;
-    MemoryContextGuard(uint32_t c) : uiPrev(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextGuard() { etMemContextS_2 = uiPrev; }
+    MemoryContextGuard(uint32_t c) : uiPrev(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextGuard() { etMemContextS = uiPrev; }
 };
 
 namespace BSCRC32
@@ -1551,8 +1486,8 @@ struct SpecialRefMetaData
 struct NoOpPreviousValueFunctor {};
 struct SpecialRefMetaEntry;
 
-bool BSTScatterTableKernel_SetAt_BGSLocation_3(void* pTable, SpecialRefMetaEntry* pEntries, unsigned int uiHash, const unsigned int& arKey, const SpecialRefMetaData& arValue, NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_BGSLocation_3(void* pTable);
+bool BSTScatterTableKernel_SetAt_SpecialRefMetaData_NoOpPreviousValueFunctor(void* pTable, SpecialRefMetaEntry* pEntries, unsigned int uiHash, const unsigned int& arKey, const SpecialRefMetaData& arValue, NoOpPreviousValueFunctor& arFunctor);
+void BSTScatterTableBase_Rehash_SpecialRefMetaData(void* pTable);
 
 extern unsigned char BGSLocation_MetaDataMap_at_8[];
 extern SpecialRefMetaEntry* BGSLocation_MetaDataMap_pTable;
@@ -1573,10 +1508,323 @@ void BGSLocation::SetRefMetaData(unsigned int auiRefID, const SpecialRefMetaData
     BSCRC32::GenerateCRC(crc, auiRefID, 0);
     const unsigned int hash = crc;
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_BGSLocation_3(BGSLocation_MetaDataMap_at_8, BGSLocation_MetaDataMap_pTable, hash, auiRefID, arData, functor))
-        BSTScatterTableBase_Rehash_BGSLocation_3(BGSLocation_MetaDataMap_at_8);
+    while (!BSTScatterTableKernel_SetAt_SpecialRefMetaData_NoOpPreviousValueFunctor(BGSLocation_MetaDataMap_at_8, BGSLocation_MetaDataMap_pTable, hash, auiRefID, arData, functor))
+        BSTScatterTableBase_Rehash_SpecialRefMetaData(BGSLocation_MetaDataMap_at_8);
 }
 }   // namespace ns_BGSLocation_SetRefMetaData
+
+// @f4 0x1403810b0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSLocation_AddLocationLink {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T0, class T1, template <class, class> class T2>
+class BSTHashMap;
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
+
+template <class T1, class T2>
+struct BSTTuple {
+    BSTTuple() {}
+    BSTTuple(const T1& a, const T2& b) : first(a), second(b) {}
+    BSTTuple(const BSTTuple& other) : first(other.first), second(other.second) {}
+    bool operator==(const BSTTuple& other) const { return first == other.first && second == other.second; }
+
+    T1 first;
+    T2 second;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+
+    static void* operator new(size_t, void* memory) { return memory; }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    uint32_t Find(const T& item) const
+    {
+        uint32_t count = this->size;
+        uint32_t index = 0xffffffff;
+        for (uint32_t i = 0; i < count && index == 0xffffffff; ++i) {
+            if (static_cast<const T*>(this->data)[i] == item)
+                index = i;
+        }
+        return index;
+    }
+
+    uint32_t Add(const T& item)
+    {
+        uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
+        if (index != 0xffffffff)
+            new (static_cast<T*>(this->data) + index) T(item);
+        return index;
+    }
+};
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    Entry* GetAt(Entry* table, unsigned int hash, const Key& key) const
+    {
+        Entry* found = 0;
+        if (table) {
+            Entry* entry = GetEntry(table, hash);
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x140386720
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
+    }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
+};
+
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
+public:
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
+};
+
+class BGSKeyword : public TESForm {
+public:
+    unsigned int GetFormID() const { return iFormID; }
+};
+
+class BGSLocation;
+
+namespace LocationLinked {
+struct Event {
+    Event(const BGSLocation* loc1, const BGSLocation* loc2, const BGSKeyword* key, bool added)
+        : pLoc1(loc1), pLoc2(loc2), pKeyword(key), bAdded(added)
+    {
+    }
+
+    const BGSLocation* pLoc1;
+    const BGSLocation* pLoc2;
+    const BGSKeyword* pKeyword;
+    bool bAdded;
+};
+}
+
+template <class Event>
+class BSTEventSource {
+public:
+    void Notify(const Event& arEvent);
+};
+
+// the location-link event source (a function-local static in an anonymous namespace)
+BSTEventSource<LocationLinked::Event>* LocationLinked_QEventSource();
+
+typedef BSTTuple<unsigned int, unsigned int> LocationLink;
+typedef BSTArray<LocationLink, BSTArrayHeapAllocator> LocationLinkArray;
+
+// links between locations, by keyword form ID
+extern BSTHashMap<unsigned int, LocationLinkArray*, BSTDefaultScatterTable> BGSLocation_LocLinkMap;
+
+class BGSLocation : public TESForm {
+public:
+    static void AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& arLoc2, const BGSKeyword& arKey);
+};
+
+// src: PC_PDB_2019 0x1403810b0
+// Records that two locations are linked by a keyword (higher form ID first) and announces it.
+void BGSLocation::AddLocationLink(const BGSLocation& arLoc1, const BGSLocation& arLoc2, const BGSKeyword& arKey)
+{
+    unsigned int uiID1 = arLoc1.iFormID;
+    unsigned int uiID2 = arLoc2.iFormID;
+    LocationLink link;
+    if (uiID1 > uiID2) {
+        link.first = uiID1;
+        link.second = uiID2;
+    } else {
+        link.first = uiID2;
+        link.second = uiID1;
+    }
+
+    LocationLinkArray* pcurrdata = 0;
+    bool bAdd = true;
+    if (BGSLocation_LocLinkMap.GetAt(arKey.GetFormID(), pcurrdata) && pcurrdata) {
+        bAdd = pcurrdata->Find(link) == 0xffffffff;
+    } else {
+        pcurrdata = new LocationLinkArray;
+        BGSLocation_LocLinkMap.SetAt(arKey.GetFormID(), pcurrdata);
+    }
+    if (bAdd)
+        pcurrdata->Add(link);
+    LocationLinked_QEventSource()->Notify(LocationLinked::Event(&arLoc1, &arLoc2, &arKey, true));
+}
+}   // namespace ns_BGSLocation_AddLocationLink
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140381630
 namespace ns_BGSLocation_CollectLinkedLocations {
@@ -1586,7 +1834,7 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
 
-extern char BSTScatterTableKernel_deadbeef_12;
+extern char BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
 
 struct BSTSetKeyValuePolicy {
 };
@@ -1768,7 +2016,7 @@ public:
     typedef BSTScatterTable<BSTScatterTableTraits<K, K, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, K, BSTSetKeyValuePolicy> >, 8> > Table;
 
-    BSTSet() : table(&BSTScatterTableKernel_deadbeef_12) {}
+    BSTSet() : table(&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy) {}
 
     unsigned int size() const { return table.size - table.freeCount; }
     __forceinline void insert(const K& key) { table.Insert(key); }
@@ -1868,7 +2116,7 @@ struct CollectVisitor {
 };
 
 void BSTArray_ForEach_lambda_91538c64(KeywordArray* apArray, LinkVisitor& arVisitor);
-void BSTScatterTableBase_ForEachImpl_BGSLocation(BSTSet<unsigned int>::Table* apTable, CollectVisitor& arVisitor);
+void BSTScatterTableBase_ForEachImpl_lambda_af5c56db(BSTSet<unsigned int>::Table* apTable, CollectVisitor& arVisitor);
 
 extern BSTHashMap<unsigned int, KeywordArray*> BGSLocation_LocLinkMap;
 
@@ -1892,7 +2140,7 @@ void BGSLocation::CollectLinkedLocations(const BGSLocation& arLoc, const BGSKeyw
         {
             CollectContext kContext = {&arLoc, &arOutArray};
             CollectVisitor kCollect = {&kContext};
-            BSTScatterTableBase_ForEachImpl_BGSLocation(&chainGang.table, kCollect);
+            BSTScatterTableBase_ForEachImpl_lambda_af5c56db(&chainGang.table, kCollect);
         }
     }
 }
@@ -1902,8 +2150,8 @@ void BGSLocation::CollectLinkedLocations(const BGSLocation& arLoc, const BGSKeyw
 namespace ns_BGSLocation_Revert {
 struct MemoryContextGuard {
     uint32_t previous;
-    explicit MemoryContextGuard(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextGuard() { etMemContextS_2 = previous; }
+    explicit MemoryContextGuard(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextGuard() { etMemContextS = previous; }
 };
 
 template <class T>
@@ -2036,7 +2284,7 @@ public:
     unsigned int GetHoursPassed() const;
 };
 
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 inline Actor* ToActor(TESForm* apForm) { return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0; }
@@ -2050,12 +2298,12 @@ bool IsRefMetaDataDead(unsigned int auiRefID, const SpecialRefMetaData& arMetaDa
         if (pform) {
             NiPointer<TESObjectREFR> spref(pform->IsReference() ? static_cast<TESObjectREFR*>(pform) : 0);
             if (spref && ToActor(spref.m_pObject)) {
-                if (!spref->GetRefRespawns() || !ToActor(spref.m_pObject)->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false))
+                if (!spref->GetRefRespawns() || !ToActor(spref.m_pObject)->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false))
                     bdead = true;
             }
         } else {
             if (arMetaData.uiLastSeenTime != 0xffffffff)
-                bdead = !TESObjectCELL::CheckShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), arMetaData.uiLastSeenTime, true);
+                bdead = !TESObjectCELL::CheckShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), arMetaData.uiLastSeenTime, true);
             else
                 bdead = true;
         }
@@ -2065,7 +2313,7 @@ bool IsRefMetaDataDead(unsigned int auiRefID, const SpecialRefMetaData& arMetaDa
 }   // namespace ns_IsRefMetaDataDead
 
 // @f4 0x140383260
-namespace ns_lambda_15106a3c_operator_call {
+namespace ns_BGSLocation_lambda_15106a3c_operator_call {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -2243,7 +2491,7 @@ class BGSDynamicPersistenceManager
 public:
     bool DemoteReference(TESObjectREFR* apRef, TESForm* apForm, bool abForce);
 };
-extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS;   // BGSDynamicPersistenceManager::pInstanceS (the PDB's name; not bound in the shared map)
+extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;   // BGSDynamicPersistenceManager::pInstanceS (the PDB's name; not bound in the shared map)
 
 // The inner functor that marks the reference's unloaded entries (a lambda in the source; name inferred).
 struct RemoveRefFunctor
@@ -2281,15 +2529,15 @@ BSContainer::ForEachResult lambda_15106a3c1d8b865cc749c66cef9b00d1::operator()(B
         {
             apLoc->NewRefIDA.Remove(iIndex, 1);
             if (apLoc->uiLoadedCount)
-                BSTSingletonExplicit_pInstanceS->DemoteReference(&rRef, apLoc, false);
+                BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager->DemoteReference(&rRef, apLoc, false);
         }
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_15106a3c_operator_call
+}   // namespace ns_BGSLocation_lambda_15106a3c_operator_call
 
 // @f4 0x1403839f0
-namespace ns_BSTArray_ConditionalRemove_lambda_1f551a50_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_1f551a50 {
 struct Elem { uint64_t pad0; uint32_t id; uint32_t pad1; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
 struct Ctx {
@@ -2352,10 +2600,10 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_1f551a50_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_1f551a50
 
 // @f4 0x140383b40
-namespace ns_BSTArray_ConditionalRemove_lambda_51263bd0_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_51263bd0 {
 struct Obj { uint8_t pad00[0x14]; uint32_t id; };
 struct Elem { uint64_t pad00; uint32_t id; uint32_t pad0c; };
 struct Ctx {
@@ -2424,10 +2672,10 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_51263bd0_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_51263bd0
 
 // @f4 0x140383cc0
-namespace ns_BSTArray_ConditionalRemove_lambda_ad5697cd_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_ad5697cd {
 struct Elem { uint64_t pad0; uint32_t id; uint32_t pad1; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
 struct Ctx {
@@ -2490,7 +2738,7 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_ad5697cd_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_ad5697cd
 
 // @f4 0x140385570
 namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137 {
@@ -2578,7 +2826,7 @@ void TESObjectREFR::ForEachLocRefType(LocRefFunctor* functor) {
 }   // namespace ns_TESObjectREFR_ForEachLocRefType_lambda_05377137
 
 // @f4 0x140386890
-namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueFunctor {
 struct ValT { uint32_t a; uint8_t b; ValT(const ValT& o) : a(o.a), b(o.b) {} ValT& operator=(const ValT& o) { a = o.a; b = o.b; return *this; } };
 
 struct ScatterEntry {
@@ -2590,8 +2838,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLocation_2(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint32_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_EnableParentData(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -2622,10 +2870,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSLocation_2(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_EnableParentData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -2645,7 +2893,7 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* k
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueFunctor
 
 // @f4 0x140387960
 namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_ctor {
@@ -2655,21 +2903,21 @@ namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_ctor {
 class BGSLocation;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_140387960 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_140387960(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_140387960();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_140387960* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_140387960 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_140387960(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 
@@ -2689,73 +2937,6 @@ ConcreteObjectFormFactory<T, FORM_TYPE, A, B>::ConcreteObjectFormFactory(const c
 
 template ConcreteObjectFormFactory<BGSLocation, 107, 71, 7>::ConcreteObjectFormFactory(const char* a_name);
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_ctor
-
-// @f4 0x140387ae0
-namespace ns_QueuedPromoteLocationReferencesTask_ctor {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-template <class T>
-class BSTArray
-{
-public:
-    BSTArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_CRITICAL,
-    IO_TASK_PRIORITY_HIGH,
-    IO_TASK_PRIORITY_MID,
-    IO_TASK_PRIORITY_LOW
-};
-
-class IOTask
-{
-public:
-    IOTask(IO_TASK_PRIORITY aePriority, bool abStart);
-    virtual ~IOTask();
-
-    char taskState[0x38];
-};
-
-class TESObjectREFR;
-class BGSLocation;
-
-class QueuedPromoteReferencesTask : public IOTask
-{
-public:
-    QueuedPromoteReferencesTask() : IOTask(IO_TASK_PRIORITY_MID, true) {}
-    virtual ~QueuedPromoteReferencesTask();
-
-    BSTArray<TESObjectREFR*> PromotedRefsA;
-    BSTArray<TESObjectREFR*> PendingRefsA;
-    void* pOwner;
-};
-
-class QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask
-{
-public:
-    QueuedPromoteLocationReferencesTask(BGSLocation* apLocation);
-    virtual ~QueuedPromoteLocationReferencesTask();
-
-    BGSLocation* pLocation;
-};
-
-// src: PC_PDB_2019 0x140387ae0
-QueuedPromoteLocationReferencesTask::QueuedPromoteLocationReferencesTask(BGSLocation* apLocation)
-{
-    pOwner = apLocation;
-    pLocation = apLocation;
-}
-}   // namespace ns_QueuedPromoteLocationReferencesTask_ctor
 
 // @f4 0x140388460
 namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_dtor {
@@ -3094,7 +3275,7 @@ public:
     unsigned int GetHoursPassed() const;
 };
 
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
 inline Actor* ToActor(TESForm* apForm) { return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0; }
@@ -3108,12 +3289,12 @@ inline bool IsRefMetaDataDead(unsigned int auiRefID, const SpecialRefMetaData& a
         if (pform) {
             NiPointer<TESObjectREFR> spref(pform->IsReference() ? static_cast<TESObjectREFR*>(pform) : 0);
             if (spref && ToActor(spref.m_pObject)) {
-                if (!spref->GetRefRespawns() || !ToActor(spref.m_pObject)->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false))
+                if (!spref->GetRefRespawns() || !ToActor(spref.m_pObject)->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false))
                     bdead = true;
             }
         } else {
             if (arMetaData.uiLastSeenTime != 0xffffffff)
-                bdead = !TESObjectCELL::CheckShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), arMetaData.uiLastSeenTime, true);
+                bdead = !TESObjectCELL::CheckShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), arMetaData.uiLastSeenTime, true);
             else
                 bdead = true;
         }

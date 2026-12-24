@@ -44,9 +44,9 @@ void GameScript_BindBGSShaderParticleGeometryDataTypeToScript(void** owner)
 
 // @f4 0x1413b74f0
 namespace ns_BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor {
-extern __declspec(thread) unsigned int etMemContextS_2;
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
-extern void* BSScript_NativeFunction1_vftable_4[];
+extern __declspec(thread) unsigned int etMemContextS;
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern void* BSScript_NativeFunction1_vftable_BGSShaderParticleGeometryData[];
 struct TypeInfo
 {
 	unsigned __int64 uiRaw;
@@ -60,8 +60,8 @@ struct Param
 struct ContextScope
 {
 	unsigned int uiSaved;
-	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
-	~ContextScope() { etMemContextS_2 = uiSaved; }
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS; etMemContextS = auiContext; }
+	~ContextScope() { etMemContextS = uiSaved; }
 };
 struct ParamArray
 {
@@ -80,9 +80,9 @@ struct NativeFunction
 
 NativeFunction* BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
 {
-	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 1);
+	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, apName, apObject, false, 1);
 	apThis->pCallback = apCallback;
-	apThis->vptr = BSScript_NativeFunction1_vftable_4;
+	apThis->vptr = BSScript_NativeFunction1_vftable_BGSShaderParticleGeometryData;
 	{
 		ContextScope kScope(0x12);
 		apThis->kReturn = TypeInfo(0);
@@ -94,14 +94,14 @@ NativeFunction* BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_floa
 }   // namespace ns_BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor
 
 // @f4 0x1413b75a0
-namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSShaderParticleGeometryDataBindings {
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryData {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSShaderParticleGeometryDataBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryData(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -114,13 +114,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSShaderParticleGeometry
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSShaderParticleGeometryDataBindings
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryData
 
 // @f4 0x1413b7600
-namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryDataBindings {
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData {
 // The function-local static of this function, written out as the compiler generates it (guard bit, construction,
 // registration), because the checker binds only placeholders.
-// BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryDataBindings: looks up the item for a context and hands it to a callback with one extra float; then the script
+// BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData: looks up the item for a context and hands it to a callback with one extra float; then the script
 // result is reset to a copy of the empty value (a static built on first use). Returns false when no item is found.
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
@@ -189,7 +189,7 @@ typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, float
 
 Item* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(ItemSource* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryDataBindings(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData(ItemSource* source, ItemCallback callback, float extra, void* context, uint32_t argument,
                    Variable* result)
 {
     bool found = true;
@@ -202,7 +202,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryD
     empty.Swap(*result);
     return found;
 }
-}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryDataBindings
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData
 
 // @f4 0x1413b76e0
 namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable {
@@ -261,7 +261,7 @@ void* BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable(cons
 }   // namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_ExtractFromVariable
 
 // @f4 0x1413b77a0
-namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSShaderParticleGeometryDataBindings {
+namespace ns_BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -269,11 +269,11 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BGSBGSShaderParticleGeometryDataBindings(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSShaderParticleGeometryDataBindings
+}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSShaderParticleGeometryData
 
 // @f4 0x1413b77b0
 namespace ns_BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid {
@@ -291,7 +291,7 @@ bool NiObject::BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid()
 }   // namespace ns_BSScript_SelfTraits_BGSShaderParticleGeometryData_IsValid
 
 // @f4 0x1413b77c0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSShaderParticleGeometryDataBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSShaderParticleGeometryData {
 class BGSShaderParticleGeometryData;
 
 namespace BSScript {
@@ -356,7 +356,7 @@ inline float UnpackFloat(BSScript::Variable* variable)
     return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
 }
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryDataBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSShaderParticleGeometryData, void, float>::Callback callback, float arg1,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSShaderParticleGeometryData, void, float>::Callback callback, float arg1,
                    BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 
 namespace BSScript {
@@ -368,14 +368,14 @@ bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVir
 {
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     A1 arg1 = 0 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSShaderParticleGeometryDataBindings(baseValue, callback, arg1, vm, stackID, result);
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSShaderParticleGeometryData(baseValue, callback, arg1, vm, stackID, result);
 }
 
 template bool NativeFunction1<BGSShaderParticleGeometryData, void, float>::MarshallAndDispatch(
     Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
 }  // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSShaderParticleGeometryDataBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSShaderParticleGeometryData
 
 // @f4 0x1413b7860
 namespace ns_BSScript_TypeTraits_BGSShaderParticleGeometryData_TypeMatches {
@@ -385,12 +385,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413b7860_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413b7860_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -429,7 +429,7 @@ struct BSFixedString { // src: PDB 1.10.155
 };
 
 extern BSFixedString sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings; // sEmptyStateNameC // src: PDB 1.10.155
-extern const unsigned char string_2[];
+extern const unsigned char str_empty[];
 
 void __fastcall BSFixedString_ctor_char(BSFixedString *thisPtr, const unsigned char *src); // BSFixedString::BSFixedString // src: PDB 1.10.155
 __int64 __fastcall atexit_atonexit(void (*func)(void)); // atexit wrapper
@@ -438,7 +438,7 @@ void __fastcall atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleG
 // Dynamic initializer for sEmptyStateNameC // src: PDB 1.10.155
 void __fastcall init_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings(void)
 {
-    BSFixedString_ctor_char(&sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings, string_2);
+    BSFixedString_ctor_char(&sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSShaderParticleGeometryDataBindings
@@ -477,7 +477,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSShaderParticleGeometryDataBind
 
 // @f4 0x142ad8040
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -485,7 +485,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticle
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSShaderParticleGeometryDataBindings

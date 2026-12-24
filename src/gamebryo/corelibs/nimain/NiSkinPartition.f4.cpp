@@ -178,12 +178,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -250,10 +250,10 @@ class MemoryManager;
 class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern void* NiMalloc_u_int64(size_t stSizeInBytes);
+extern void* NiMalloc_uint64(size_t stSizeInBytes);
 extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* self);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* self, size_t aSize, size_t aAlignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* self, size_t aSize, size_t aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap* self, void* apMem);
 extern void* MemoryManager_Allocate(MemoryManager* self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 
@@ -326,13 +326,13 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     kStream.Read(m_usStrips);
     kStream.Read(m_usBonesPerVertex);
 
-    m_pusBones = static_cast<unsigned short*>(NiMalloc_u_int64(m_usBones * sizeof(unsigned short)));
+    m_pusBones = static_cast<unsigned short*>(NiMalloc_uint64(m_usBones * sizeof(unsigned short)));
     kStream.Read(m_pusBones, m_usBones * sizeof(unsigned short));
 
     bool bHasMap;
     kStream.Read(bHasMap);
     if (bHasMap) {
-        m_pusVertexMap = static_cast<unsigned short*>(NiMalloc_u_int64(m_usVertices * sizeof(unsigned short)));
+        m_pusVertexMap = static_cast<unsigned short*>(NiMalloc_uint64(m_usVertices * sizeof(unsigned short)));
         kStream.Read(m_pusVertexMap, m_usVertices * sizeof(unsigned short));
     }
 
@@ -340,7 +340,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     bool bHasWeights;
     kStream.Read(bHasWeights);
     if (bHasWeights) {
-        m_pfWeights = static_cast<float*>(NiMalloc_u_int64(uiNumWeights * sizeof(float)));
+        m_pfWeights = static_cast<float*>(NiMalloc_uint64(uiNumWeights * sizeof(float)));
         kStream.Read(m_pfWeights, uiNumWeights * sizeof(float));
     }
 
@@ -348,7 +348,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     if (m_usStrips == 0) {
         uiNumIndices = m_usTriangles * 3;
     } else {
-        m_pusStripLengths = static_cast<unsigned short*>(NiMalloc_u_int64(m_usStrips * sizeof(unsigned short)));
+        m_pusStripLengths = static_cast<unsigned short*>(NiMalloc_uint64(m_usStrips * sizeof(unsigned short)));
         kStream.Read(m_pusStripLengths, m_usStrips * sizeof(unsigned short));
         uiNumIndices = GetStripLengthSum();
     }
@@ -356,14 +356,14 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
     bool bHasList;
     kStream.Read(bHasList);
     if (bHasList) {
-        m_pusTriList = static_cast<unsigned short*>(NiMalloc_u_int64(uiNumIndices * sizeof(unsigned short)));
+        m_pusTriList = static_cast<unsigned short*>(NiMalloc_uint64(uiNumIndices * sizeof(unsigned short)));
         kStream.Read(m_pusTriList, uiNumIndices * sizeof(unsigned short));
     }
 
     bool bHasPalette;
     kStream.Read(bHasPalette);
     if (bHasPalette) {
-        m_pucBonePalette = static_cast<unsigned char*>(NiMalloc_u_int64(uiNumWeights));
+        m_pucBonePalette = static_cast<unsigned char*>(NiMalloc_uint64(uiNumWeights));
         kStream.Read(m_pucBonePalette, uiNumWeights);
     }
 
@@ -388,7 +388,7 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         unsigned short* pusIndices = static_cast<unsigned short*>(
-            ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)),
+            ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)),
                           (int)(m_usTriangles * 3) * sizeof(unsigned short), 8));
         unsigned uiNumTriIndices = m_usTriangles * 3;
         kStream.Read(pusIndices, uiNumTriIndices * sizeof(unsigned short));

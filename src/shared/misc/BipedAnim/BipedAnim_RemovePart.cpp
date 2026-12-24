@@ -386,14 +386,14 @@ struct DetachOuterLambda
 extern BSFixedString BGSRetargetOnDeleteExtraData_RetargetExtraName;
 extern BSFixedString BSClothExtraData_ExtraDataStr;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_50;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 extern bool TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* apNode);
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* apObj);
 extern int TESObjectREFR_GetShieldObject(TESObjectREFR* apRef);
 extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_a72887d3(BGSObjectInstanceExtra* apModExtra, DetachOuterLambda* apFunc);
-extern void DeferredDeleter_Add_DeferredDeleter(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* apObj);
+extern void DeferredDeleter_Add_BSAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* apObj);
 extern void AIProcess_RefreshClothExtraDataCache(AIProcess* apProcess, const Actor& arActor);
 extern void ProcessLists_RemoveTempEffect(ProcessLists* apLists, ModelReferenceEffect* apEffect);
 
@@ -487,7 +487,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
             {
                 if (pActor && static_cast<ActorWithVTable*>(pActor)->TestActorFlag(0x800))
                 {
-                    BSTSingletonSDMBase_pinstanceS_50->AddFinalizeDismembermentObject(hActorRef, apObj->spPartClone, bretarget3D, true);
+                    BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->AddFinalizeDismembermentObject(hActorRef, apObj->spPartClone, bretarget3D, true);
                 }
                 else
                 {
@@ -515,7 +515,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
                 apObj->spObjectGraphManager->RemoveFromParent(static_cast<IAnimationGraphManagerHolder*>(spactorRef.m_pObject));
                 BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdeleting;
                 if (apObj->spObjectGraphManager->GetAnimationGraphManagerImpl(spdeleting))
-                    DeferredDeleter_Add_DeferredDeleter(&spdeleting);
+                    DeferredDeleter_Add_BSAnimationGraphManager(&spdeleting);
                 if (BSAnimationGraphManager* pDel = spdeleting.pPtr)
                     BSTSmartPointerIntrusiveRefCount<BSAnimationGraphManager>::Release(pDel);
             }
@@ -531,7 +531,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
         }
 
         if (apObj->spHitEffect.m_pObject)
-            ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_15, apObj->spHitEffect.m_pObject);
+            ProcessLists_RemoveTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apObj->spHitEffect.m_pObject);
 
         BGSObjectInstance emptyInstance(0, 0);
         apObj->Parent = emptyInstance;

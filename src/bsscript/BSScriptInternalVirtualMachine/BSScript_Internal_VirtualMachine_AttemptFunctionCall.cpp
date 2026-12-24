@@ -10,7 +10,7 @@
 #include <new>
 #include <stdlib.h>
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
 
@@ -18,8 +18,8 @@ class BSMemoryContextScope {
     unsigned previous;
 
   public:
-    BSMemoryContextScope(unsigned next) : previous(etMemContextS_2) { etMemContextS_2 = next; }
-    ~BSMemoryContextScope() { etMemContextS_2 = previous; }
+    BSMemoryContextScope(unsigned next) : previous(etMemContextS) { etMemContextS = next; }
+    ~BSMemoryContextScope() { etMemContextS = previous; }
 };
 
 template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {

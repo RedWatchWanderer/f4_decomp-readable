@@ -7,7 +7,7 @@
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* allocation);
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void* container);
-extern const char string_2786[];
+extern const char str_bnet_VCCS_Fulfillment_UpdateFirstPartyEn[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // src: PC_PDB_2019 0x141b41ca0
@@ -42,7 +42,7 @@ inline void MemoryManager::Initialize()
 
 namespace BSPlatform { class BSCreationClubManager; }
 namespace bnet { class AsyncOperationProxy; }
-void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(bnet::AsyncOperationProxy*, bnet::AsyncOperationProxy&&);
+void bnet_AsyncOperationProxy_ctor(bnet::AsyncOperationProxy*, bnet::AsyncOperationProxy&&);
 
 // src: RTTI
 namespace bnet_std
@@ -159,7 +159,7 @@ namespace bnet
     public:
         AsyncOperationProxy(AsyncOperationProxy&& other)
         {
-            bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, std::move(other));
+            bnet_AsyncOperationProxy_ctor(this, std::move(other));
         }
         ~AsyncOperationProxy() { observer.Release(); }
         uint64_t GetRequestId() const { return requestId; }
@@ -228,7 +228,7 @@ namespace bnet
     };
 }
 
-bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements(
+bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_ExternalAuthInfo(
     bnet::Session&, const bnet::ExternalAuthInfo&,
     const bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>&);
 
@@ -241,12 +241,12 @@ namespace std
     typedef _Func_class<void, BSPlatform::BNetResult, uint64_t,
                         _Nil, _Nil, _Nil, _Nil, _Nil> EntitlementFunctionBase;
 
-    void std_Func_class_Resetm_BSModsManager_5(EntitlementFunctionBase*, EntitlementFunctionBase&&);
+    void std_Func_class_Resetm_BSPlatform_BNetResult(EntitlementFunctionBase*, EntitlementFunctionBase&&);
 
     template <>
     inline void EntitlementFunctionBase::_Resetm(EntitlementFunctionBase&& other)
     {
-        std_Func_class_Resetm_BSModsManager_5(this, std::move(other));
+        std_Func_class_Resetm_BSPlatform_BNetResult(this, std::move(other));
     }
 }
 
@@ -358,7 +358,7 @@ uint64_t BSPlatform::BSCreationClubManager::RefreshSteamEntitlementsAsync(
     {
         bnet::SteamExternalAuthInfo authInfo(apAppTicket, auiTicketSize);
         typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> RefreshCallback;
-        bnet::AsyncOperationProxy asyncProxy = bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements(
+        bnet::AsyncOperationProxy asyncProxy = bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_ExternalAuthInfo(
             pAccountManager->GetSession(), authInfo,
             bnet::CallbackBind<RefreshCallback, BSCreationClubManager>(
                 this, &BSCreationClubManager::OnRefreshFirstPartyEntitlements));
@@ -372,7 +372,7 @@ uint64_t BSPlatform::BSCreationClubManager::RefreshSteamEntitlementsAsync(
             BSAsyncRequestBase* request = new BSAsyncRequest<EntitlementCallback>(
                 std::move(asyncProxy), std::move(aCallback));
             pParent->AddRequest(requestId, request);
-            BSBNetLogger::SubmitRequestForLogging(requestId, string_2786);
+            BSBNetLogger::SubmitRequestForLogging(requestId, str_bnet_VCCS_Fulfillment_UpdateFirstPartyEn);
         }
     }
     return requestId;

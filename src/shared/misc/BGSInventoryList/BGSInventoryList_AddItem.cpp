@@ -195,7 +195,7 @@ public:
   }
 };
 
-extern unsigned int BSTArray_Add_TESBoundObject_BGSInventoryItem_Stack_BGSInventoryList(void *self, TESBoundObject *aP0,
+extern unsigned int BSTArray_Add_BGSInventoryList(void *self, TESBoundObject *aP0,
                                   BGSInventoryItem::Stack aP1) throw();
 
 extern ObjectRefHandle hPlayer_2;
@@ -279,7 +279,7 @@ __forceinline void BGSInventoryList::AddItem_PostLock(
   }
   if (!bDone) {
     BSCriticalSectionLock lock(BGSInventoryItem_InventoryCS);
-    const unsigned int uiIndex = BSTArray_Add_TESBoundObject_BGSInventoryItem_Stack_BGSInventoryList(&DataA, apObject, arStack);
+    const unsigned int uiIndex = BSTArray_Add_BGSInventoryList(&DataA, apObject, arStack);
     if (apNewCount && uiIndex < DataA.size) {
       *apNewCount = DataA[uiIndex].SumStackCounts();
     }

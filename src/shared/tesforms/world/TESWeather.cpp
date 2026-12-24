@@ -497,7 +497,7 @@ struct FormVisitor {
   TESWeather *owner;
   FormVisitor(TESWeather *w) : owner(w) {}
 };
-extern void BSTArray_ForEach_SkyStaticFunctors_InitSkyStaticFunctor(WeatherFormArray *, const FormVisitor &);
+extern void BSTArray_ForEach_SkyStaticFunctors(WeatherFormArray *, const FormVisitor &);
 template <class T> unsigned storedID(T *ptr) {
   return static_cast<unsigned>(reinterpret_cast<size_t>(ptr));
 }
@@ -538,7 +538,7 @@ void TESWeather::InitItemImpl() {
     this->precipitation = data;
   }
   link(this->referenceEffect, this, id, true, true);
-  BSTArray_ForEach_SkyStaticFunctors_InitSkyStaticFunctor(&this->skyStatics, FormVisitor(this));
+  BSTArray_ForEach_SkyStaticFunctors(&this->skyStatics, FormVisitor(this));
   WeatherFormArray &arr = this->skyStatics;
   unsigned count = arr.size;
   TESForm **p = arr.begin();
@@ -798,20 +798,20 @@ struct TESWeather {
     float visibility;
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern FixedString& BSFixedString_operator_shl(FixedString* name, const char* value);
 
 void TESWeather_MakeDefault(TESWeather* weather)
 {
     weather->numCloudLayers = 3;
-    unsigned previousContext = etMemContextS_2;
-    etMemContextS_2 = 0x62;
+    unsigned previousContext = etMemContextS;
+    etMemContextS = 0x62;
     BSFixedString_operator_shl(&weather->cloudTexture[0].name, "Sky\\WastelandCloudCloudyUpper01.dds");
-    etMemContextS_2 = 0x62;
+    etMemContextS = 0x62;
     BSFixedString_operator_shl(&weather->cloudTexture[1].name, "Sky\\WastelandCloudHorizon01.dds");
-    etMemContextS_2 = 0x62;
+    etMemContextS = 0x62;
     BSFixedString_operator_shl(&weather->cloudTexture[2].name, "Sky\\WastelandCloudCloudyLower01.dds");
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 
     weather->cloudLayerSpeedY[0] = 51;
     weather->cloudLayerSpeedX[0] = 51;
@@ -921,65 +921,65 @@ void BlendWeatherColorRows(uint32_t* row, uint32_t rows, uint32_t stride,
 }   // namespace ns_AverageDataColors
 
 // @f4 0x14048dec0
-namespace ns_lambda_b5eec0c4_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWeather_lambda_b5eec0c4_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b5eec0c4_operator_call(const uint32_t& key, void* const& item)
+bool TESWeather_lambda_b5eec0c4_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_b5eec0c4_operator_call
+}   // namespace ns_TESWeather_lambda_b5eec0c4_operator_call
 
 // @f4 0x14048df40
-namespace ns_lambda_ab346025_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESWeather_lambda_ab346025_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ab346025_operator_call(const uint32_t& key, void* const& item)
+bool TESWeather_lambda_ab346025_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_ab346025_operator_call
+}   // namespace ns_TESWeather_lambda_ab346025_operator_call
 
 // @f4 0x14048dfd0
-namespace ns_lambda_1a8c0bd2_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWeather_lambda_1a8c0bd2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_1a8c0bd2_operator_call(void*, void* entry)
+bool TESWeather_lambda_1a8c0bd2_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1a8c0bd2_operator_call
+}   // namespace ns_TESWeather_lambda_1a8c0bd2_operator_call
 
 // @f4 0x14048dff0
-namespace ns_lambda_1a8c0bd2_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESWeather_lambda_1a8c0bd2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_1a8c0bd2_helper_func_cdecl(void* const& item)
+bool TESWeather_lambda_1a8c0bd2_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_1a8c0bd2_helper_func_cdecl
+}   // namespace ns_TESWeather_lambda_1a8c0bd2_helper_func_cdecl
 
 // @f4 0x14048e020
-namespace ns_lambda_217fefff_operator_call {
+namespace ns_TESWeather_lambda_217fefff_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -999,24 +999,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_217fefff_operator_call(void* unused, Record** recordSlot) {
+bool TESWeather_lambda_217fefff_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_217fefff_operator_call
+}   // namespace ns_TESWeather_lambda_217fefff_operator_call
 
 // @f4 0x14048e070
-namespace ns_lambda_217fefff_helper_func_cdecl {
+namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl {
 struct Record
 {
     void* vtable;
@@ -1034,22 +1034,22 @@ struct RecordManager
     }
 };
 
-extern RecordManager* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(RecordQueue* queue, Record* record);
+extern RecordManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(RecordQueue* queue, Record* record);
 
-bool lambda_217fefff_helper_func_cdecl(Record* const& item)
+bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& item)
 {
-    RecordManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    RecordManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Record* record = item;
     const uint32_t state = record->state & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&manager->DeferredQueue(), record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&manager->DeferredQueue(), record);
         (void)record->state;
     }
     return true;
 }
-}   // namespace ns_lambda_217fefff_helper_func_cdecl
+}   // namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl
 
 // @f4 0x14048e170
 namespace ns_AverageData_float {
@@ -1062,16 +1062,16 @@ void BlendWeatherAlphaRows(float* row, uint32_t rows, uint32_t stride,
 }   // namespace ns_AverageData_float
 
 // @f4 0x14048e270
-#pragma push_macro("TESForm_14048e270")
-#pragma push_macro("TESObjectSTAT_14048e270")
-namespace ns_BSTArray_ForEach_SkyStaticFunctors_InitSkyStaticFunctor {
+#pragma push_macro("LocalTESForm")
+#pragma push_macro("LocalTESObjectSTAT")
+namespace ns_BSTArray_ForEach_SkyStaticFunctors {
 // addr: 0x14048e270
 // src: public symbol name, PC_PDB_2019 0x14048e270
 // BSTArray<TESObjectSTAT*,BSTArrayHeapAllocator>::ForEach<SkyStaticFunctors::InitSkyStaticFunctor>:
 // resolves each stored form id to its static and flags it as a sky object.
 
-#define TESForm_14048e270 TESForm
-#define TESObjectSTAT_14048e270 TESObjectSTAT
+#define LocalTESForm TESForm
+#define LocalTESObjectSTAT TESObjectSTAT
 
 class TESFile;
 
@@ -1082,7 +1082,7 @@ enum ForEachResult {
 };
 }
 
-class TESForm_14048e270
+class LocalTESForm
 {
 public:
     virtual void vfn00();
@@ -1146,28 +1146,28 @@ public:
 
     TESFile* GetFile(int aiIndex);
     static void AddCompileIndex(unsigned int& arFormID, TESFile* apFile);
-    static TESForm_14048e270* GetFormByNumericID(unsigned int auiFormID);
+    static LocalTESForm* GetFormByNumericID(unsigned int auiFormID);
 };
 
-class TESObjectSTAT_14048e270 : public TESForm_14048e270
+class LocalTESObjectSTAT : public LocalTESForm
 {
 public:
     void SetIsSkyObject(bool abSky);
 };
 
 namespace SkyStaticFunctors {
-struct InitSkyStaticFunctor_14048e270
+struct LocalInitSkyStaticFunctor
 {
-    TESForm_14048e270* pOwner;
+    LocalTESForm* pOwner;
 
-    __forceinline BSContainer::ForEachResult operator()(TESObjectSTAT_14048e270*& arpStatic) const
+    __forceinline BSContainer::ForEachResult operator()(LocalTESObjectSTAT*& arpStatic) const
     {
-        TESForm_14048e270* pForm = pOwner;
+        LocalTESForm* pForm = pOwner;
         unsigned int uiFormID = (unsigned int)(unsigned __int64)arpStatic;
         if (uiFormID && pForm)
         {
-            TESForm_14048e270::AddCompileIndex(uiFormID, pForm->GetFile(-1));
-            arpStatic = dynamic_cast<TESObjectSTAT_14048e270*>(TESForm_14048e270::GetFormByNumericID(uiFormID));
+            LocalTESForm::AddCompileIndex(uiFormID, pForm->GetFile(-1));
+            arpStatic = dynamic_cast<LocalTESObjectSTAT*>(LocalTESForm::GetFormByNumericID(uiFormID));
             if (!arpStatic)
             {
                 pOwner->SetAltered();
@@ -1182,7 +1182,7 @@ struct InitSkyStaticFunctor_14048e270
 
 struct StaticArray
 {
-    TESObjectSTAT_14048e270** pData;
+    LocalTESObjectSTAT** pData;
     unsigned int uiCapacity;
     unsigned int pad0c;
     unsigned int uiSize;
@@ -1190,13 +1190,13 @@ struct StaticArray
     class iterator
     {
     public:
-        explicit iterator(TESObjectSTAT_14048e270** apCurrent = 0) : pCurrent(apCurrent) {}
-        TESObjectSTAT_14048e270*& operator*() const { return *pCurrent; }
+        explicit iterator(LocalTESObjectSTAT** apCurrent = 0) : pCurrent(apCurrent) {}
+        LocalTESObjectSTAT*& operator*() const { return *pCurrent; }
         iterator& operator++() { ++pCurrent; return *this; }
         bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
 
     private:
-        TESObjectSTAT_14048e270** pCurrent;
+        LocalTESObjectSTAT** pCurrent;
     };
 
     iterator begin()
@@ -1211,11 +1211,11 @@ struct StaticArray
         return iterator(!uiSize ? 0 : pData + uiSize);
     }
 
-    BSContainer::ForEachResult BSTArray_ForEach_SkyStaticFunctors_InitSkyStaticFunctor(SkyStaticFunctors::InitSkyStaticFunctor_14048e270& arFunctor);
+    BSContainer::ForEachResult BSTArray_ForEach_SkyStaticFunctors(SkyStaticFunctors::LocalInitSkyStaticFunctor& arFunctor);
 };
 
-BSContainer::ForEachResult StaticArray::BSTArray_ForEach_SkyStaticFunctors_InitSkyStaticFunctor(
-    SkyStaticFunctors::InitSkyStaticFunctor_14048e270& arFunctor)
+BSContainer::ForEachResult StaticArray::BSTArray_ForEach_SkyStaticFunctors(
+    SkyStaticFunctors::LocalInitSkyStaticFunctor& arFunctor)
 {
     for (iterator iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
     {
@@ -1224,9 +1224,9 @@ BSContainer::ForEachResult StaticArray::BSTArray_ForEach_SkyStaticFunctors_InitS
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_BSTArray_ForEach_SkyStaticFunctors_InitSkyStaticFunctor
-#pragma pop_macro("TESForm_14048e270")
-#pragma pop_macro("TESObjectSTAT_14048e270")
+}   // namespace ns_BSTArray_ForEach_SkyStaticFunctors
+#pragma pop_macro("LocalTESForm")
+#pragma pop_macro("LocalTESObjectSTAT")
 
 // @f4 0x14048e350
 namespace ns_TESFile_GetChunkDataStructArrayStream_TESWeather_SpellData {
@@ -1249,7 +1249,7 @@ struct StackObj20
     unsigned short m18; // +0x18
 };
 
-unsigned char TESFile_GetChunkData_void_u_int(Object*, void*, int);
+unsigned char TESFile_GetChunkData_uint(Object*, void*, int);
 void* TESWeather_SpellData_LoadFrom(void*, void*);
 void* BSStreamer_ScrapAllocator_Allocate(void*, void*, int);
 void* BSStreamer_ScrapAllocator_Free(void*);
@@ -1263,7 +1263,7 @@ int TESFile_GetChunkDataStructArrayStream_TESWeather_SpellData(Object* apArg1, v
     int value3 = apArg1->m2b8;
     tmp.m10 = tmp.m0;
     tmp.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData_void_u_int(apArg1, tmp.m0, value3);
+    unsigned char result2 = TESFile_GetChunkData_uint(apArg1, tmp.m0, value3);
     void* value8 = apArg2;
     if (result2 != 0 && apArg3 != 0)
     {
@@ -1283,7 +1283,7 @@ int TESFile_GetChunkDataStructArrayStream_TESWeather_SpellData(Object* apArg1, v
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_TESWeather_SpellData
 
 // @f4 0x14048e5b0
-namespace ns_RemoveAllEqual_TESWeather {
+namespace ns_RemoveAllEqual_TESObjectSTAT {
 // addr: 0x1402d7870
 // src: public symbol RemoveAllEqual for an array of BGSMaterialSwap pointers, PC_PDB_2019 0x1402d7870
 
@@ -1304,7 +1304,7 @@ struct ArrayEqualFunctor
     uint8_t unk00;
 };
 
-uint32_t RemoveAllEqual_TESWeather(MaterialSwapArray& arArray, BGSMaterialSwap* const& arValue, const ArrayEqualFunctor& arFunctor)
+uint32_t RemoveAllEqual_TESObjectSTAT(MaterialSwapArray& arArray, BGSMaterialSwap* const& arValue, const ArrayEqualFunctor& arFunctor)
 {
     uint32_t uiOldSize = arArray.size;
     MaterialSwapIterator it;
@@ -1329,7 +1329,7 @@ uint32_t RemoveAllEqual_TESWeather(MaterialSwapArray& arArray, BGSMaterialSwap* 
     }
     return uiOldSize - arArray.size;
 }
-}   // namespace ns_RemoveAllEqual_TESWeather
+}   // namespace ns_RemoveAllEqual_TESObjectSTAT
 
 // @f4 0x14048e690
 namespace ns_ShuffleData_unsigned_int {
@@ -1437,15 +1437,15 @@ struct Obj
     Obj() throw();
 };
 
-Str* BSFixedString_ctor_void(Str* s) throw();
+Str* BSFixedString_ctor(Str* s) throw();
 
-Str::Str() throw() { BSFixedString_ctor_void(this); }
+Str::Str() throw() { BSFixedString_ctor(this); }
 
 Obj* ImageSpaceLUTData_ctor(Obj* self)
 {
     Str* n = self->names;
     int i = 3;
-    do { BSFixedString_ctor_void(n); ++n; } while (--i >= 0);
+    do { BSFixedString_ctor(n); ++n; } while (--i >= 0);
     self->a[0] = 0;
     self->a[1] = 0;
     self->a[2] = 0;
@@ -2227,7 +2227,7 @@ struct ImageSpaceLUTData
 // The static itself: 16-byte aligned because it is a 112-byte global object.
 __declspec(align(16)) extern uint8_t TESWeather_kImageSpaceLUTData[];
 
-void BSFixedString_ctor_void(BSFixedString* str);
+void BSFixedString_ctor(BSFixedString* str);
 void atexit_TESWeather_kImageSpaceLUTData();
 
 // src: PC_PDB_2019 0x1429ce970
@@ -2235,7 +2235,7 @@ void init_TESWeather_kImageSpaceLUTData()
 {
     BSFixedString* pFilename = (BSFixedString*)TESWeather_kImageSpaceLUTData;
     for (int i = 3; i >= 0; i--)
-        BSFixedString_ctor_void(pFilename++);
+        BSFixedString_ctor(pFilename++);
 
     ImageSpaceLUTData* p = (ImageSpaceLUTData*)TESWeather_kImageSpaceLUTData;
 
@@ -2254,7 +2254,7 @@ void init_TESWeather_kImageSpaceLUTData()
 
 // @f4 0x1429ce9f0
 namespace ns_init_sWeatherFactory {
-extern void* sWeatherFactory_TESWeather;
+extern void* sWeatherFactory;
 extern void* ConcreteObjectFormFactory_TESWeather_57_55_7_vftable[];
 void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
 void atexit_sWeatherFactory();
@@ -2262,8 +2262,8 @@ int atexit_atonexit(void (*apFunc)());
 
 void init_sWeatherFactory()
 {
-	IFormFactory_RegisterFormFactory(0x39, &sWeatherFactory_TESWeather);
-	sWeatherFactory_TESWeather = ConcreteObjectFormFactory_TESWeather_57_55_7_vftable;
+	IFormFactory_RegisterFormFactory(0x39, &sWeatherFactory);
+	sWeatherFactory = ConcreteObjectFormFactory_TESWeather_57_55_7_vftable;
 	atexit_atonexit(atexit_sWeatherFactory);
 }
 }   // namespace ns_init_sWeatherFactory
@@ -2320,7 +2320,7 @@ void atexit_TESWeather_kImageSpaceLUTData()
 // @f4 0x142b6ad80
 namespace ns_atexit_sWeatherFactory {
 extern const unsigned char ConcreteFormFactory_TESWeather_57_vftable[];
-extern unsigned __int64 sWeatherFactory_TESWeather;
+extern unsigned __int64 sWeatherFactory;
 
 __int64 IFormFactory_dtor(__int64);  // IFormFactory::~IFormFactory
 void IFormFactory_UnregisterFormFactory(char);  // IFormFactory::UnregisterFormFactory
@@ -2330,8 +2330,8 @@ void IFormFactory_UnregisterFormFactory(char);  // IFormFactory::UnregisterFormF
 // vtable, unregisters the factory by its id (57), and destroys it.
 void atexit_sWeatherFactory()
 {
-	sWeatherFactory_TESWeather = (unsigned __int64)ConcreteFormFactory_TESWeather_57_vftable;
+	sWeatherFactory = (unsigned __int64)ConcreteFormFactory_TESWeather_57_vftable;
 	IFormFactory_UnregisterFormFactory('\x39');
-	IFormFactory_dtor((__int64)&sWeatherFactory_TESWeather);
+	IFormFactory_dtor((__int64)&sWeatherFactory);
 }
 }   // namespace ns_atexit_sWeatherFactory

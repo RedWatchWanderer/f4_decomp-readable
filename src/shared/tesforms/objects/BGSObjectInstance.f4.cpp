@@ -5,7 +5,7 @@
 #include "TESForm.h"
 
 // @f4 0x1402f7c70
-namespace ns_BGSObjectInstance_SaveGame_BGSObjectInstance {
+namespace ns_BGSObjectInstance_SaveGame_BSPointerHandle {
 // An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
 class BSHandleRefObject {
 public:
@@ -178,4 +178,4 @@ void BGSObjectInstance::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, BSPointerH
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     SaveGame(apSaveGameBuffer, spref, false);
 }
-}   // namespace ns_BGSObjectInstance_SaveGame_BGSObjectInstance
+}   // namespace ns_BGSObjectInstance_SaveGame_BSPointerHandle

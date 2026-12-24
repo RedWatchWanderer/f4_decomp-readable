@@ -62,14 +62,14 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned auiContext) : previous(etMemContextS_2) {
-        etMemContextS_2 = auiContext;
+    explicit MemoryContext(unsigned auiContext) : previous(etMemContextS) {
+        etMemContextS = auiContext;
     }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 template<class T>
@@ -127,8 +127,8 @@ struct TimerSave {
     const BSScript::IVMSaveLoadInterface& interfaceRef;
 };
 
-extern int lambda_a06b4dd0_operator_call(const WaitSave*, const TimerEventHandler::WaitingTimer*, unsigned, unsigned);
-extern int lambda_90e93878_operator_call(const TimerSave*, Internal::ScriptTimer* const*, unsigned, unsigned);
+extern int BGSGameScriptTimerEventHandler_lambda_a06b4dd0_operator_call(const WaitSave*, const TimerEventHandler::WaitingTimer*, unsigned, unsigned);
+extern int BGSGameScriptTimerEventHandler_lambda_90e93878_operator_call(const TimerSave*, Internal::ScriptTimer* const*, unsigned, unsigned);
 
 // src: PC_PDB_2019 0x14146cdf0
 bool TimerEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, BSStorage& arStorage) const
@@ -147,7 +147,7 @@ bool TimerEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
         bretVal = arStorage.WriteData(WaitingTimers.size) == BSStorageDefs::kNone;
         if (bretVal) {
             for (auto& timer : WaitingTimers) {
-                if (lambda_a06b4dd0_operator_call(&waitSaveFunctor, &timer, uicurTime, millisecondsPerDay) != BSContainer::kContinue)
+                if (BGSGameScriptTimerEventHandler_lambda_a06b4dd0_operator_call(&waitSaveFunctor, &timer, uicurTime, millisecondsPerDay) != BSContainer::kContinue)
                     break;
             }
         }
@@ -155,7 +155,7 @@ bool TimerEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
         bretVal = bretVal && arStorage.WriteData(MenuModeWaitingTimers.size) == BSStorageDefs::kNone;
         if (bretVal) {
             for (auto& timer : MenuModeWaitingTimers) {
-                if (lambda_a06b4dd0_operator_call(&waitSaveFunctor, &timer, uicurNonMenuModeTime, millisecondsPerDay) != BSContainer::kContinue)
+                if (BGSGameScriptTimerEventHandler_lambda_a06b4dd0_operator_call(&waitSaveFunctor, &timer, uicurNonMenuModeTime, millisecondsPerDay) != BSContainer::kContinue)
                     break;
             }
         }
@@ -163,7 +163,7 @@ bool TimerEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
         bretVal = bretVal && arStorage.WriteData(GameTimeWaitingTimers.size) == BSStorageDefs::kNone;
         if (bretVal) {
             for (auto& timer : GameTimeWaitingTimers) {
-                if (lambda_a06b4dd0_operator_call(&waitSaveFunctor, &timer, uicurGameTime, 0) != BSContainer::kContinue)
+                if (BGSGameScriptTimerEventHandler_lambda_a06b4dd0_operator_call(&waitSaveFunctor, &timer, uicurGameTime, 0) != BSContainer::kContinue)
                     break;
             }
         }
@@ -175,7 +175,7 @@ bool TimerEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
         bretVal = arStorage.WriteData(TimerQueue.size) == BSStorageDefs::kNone;
         if (bretVal) {
             for (auto& timer : TimerQueue) {
-                if (lambda_90e93878_operator_call(&timerSaveFunctor, &timer, uicurTime, millisecondsPerDay) != BSContainer::kContinue)
+                if (BGSGameScriptTimerEventHandler_lambda_90e93878_operator_call(&timerSaveFunctor, &timer, uicurTime, millisecondsPerDay) != BSContainer::kContinue)
                     break;
             }
         }
@@ -183,7 +183,7 @@ bool TimerEventHandler::SaveGame(const BSScript::IVMSaveLoadInterface& aSaveLoad
         bretVal = bretVal && arStorage.Write(TimerGameTimeQueue.size) == BSStorageDefs::kNone;
         if (bretVal) {
             for (auto& timer : TimerGameTimeQueue) {
-                if (lambda_90e93878_operator_call(&timerSaveFunctor, &timer, uicurGameTime, 0) != BSContainer::kContinue)
+                if (BGSGameScriptTimerEventHandler_lambda_90e93878_operator_call(&timerSaveFunctor, &timer, uicurGameTime, 0) != BSContainer::kContinue)
                     break;
             }
         }

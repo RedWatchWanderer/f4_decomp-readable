@@ -39,7 +39,7 @@ public:
     bool bUseConsoleOverlay;
 };
 
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 namespace Scaleform {
 namespace GFx {
@@ -128,12 +128,12 @@ public:
 // src: PC_PDB_2019 0x14125d5f0
 void Console::ProcessConsoleLog()
 {
-    if (BSTSingletonSDMBase_pinstanceS_54->GetBuffer())
+    if (BSTSingletonSDMBase_pinstanceS_ConsoleLog->GetBuffer())
     {
         Scaleform::GFx::Value stringArg;
-        InitValueString(stringArg, BSTSingletonSDMBase_pinstanceS_54->GetBuffer());
+        InitValueString(stringArg, BSTSingletonSDMBase_pinstanceS_ConsoleLog->GetBuffer());
         InvokeValue(MenuObj, "AddHistory", 0, &stringArg, 1);
-        BSTSingletonSDMBase_pinstanceS_54->Buffer.Set("", 0);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->Buffer.Set("", 0);
         ReleaseValue(stringArg);
     }
 }

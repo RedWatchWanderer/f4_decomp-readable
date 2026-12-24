@@ -2,6 +2,13 @@
 #include "f4_common.h"
 #include "Setting.h"
 
+// @f4 0x142b73650
+namespace ns_atexit_fAISocialchanceForConversationInterior {
+// src: PC_PDB_2019 0x1429df120: fAISocialchanceForConversationInterior. One definition, two functions: its dynamic initializer 0x1429df120 and its atexit
+// destructor 0x142b73650.
+SettingT<GameSettingCollection> fAISocialchanceForConversationInterior("fAISocialchanceForConversationInterior", 25.0f);
+}   // namespace ns_atexit_fAISocialchanceForConversationInterior
+
 // @f4 0x142b73690
 namespace ns_atexit_fAISpectatorCommentTimer {
 // src: PC_PDB_2019 0x1429df190: fAISpectatorCommentTimer. One definition, two functions: its dynamic initializer 0x1429df190 and its atexit
@@ -2794,10 +2801,3 @@ namespace ns_atexit_fTriggerAvoidPlayerDistance {
 // destructor 0x142b79a50.
 SettingT<GameSettingCollection> fTriggerAvoidPlayerDistance("fTriggerAvoidPlayerDistance", 400.0f);
 }   // namespace ns_atexit_fTriggerAvoidPlayerDistance
-
-// @f4 0x142b79a90
-namespace ns_atexit_fVoiceRateBase {
-// src: PC_PDB_2019 0x1429ea120: fVoiceRateBase. One definition, two functions: its dynamic initializer 0x1429ea120 and its atexit
-// destructor 0x142b79a90.
-SettingT<GameSettingCollection> fVoiceRateBase("fVoiceRateBase", 5.0f);
-}   // namespace ns_atexit_fVoiceRateBase

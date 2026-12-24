@@ -10,20 +10,20 @@
 #include <float.h>
 
 // @f4 0x140c7b960
-namespace ns_lambda_3917b636_operator_call_ReferenceEffect {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReferenceEffect_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_ReferenceEffect(unsigned int* apValue, void** appObject)
+bool ReferenceEffect_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ReferenceEffect
+}   // namespace ns_ReferenceEffect_lambda_3917b636_operator_call
 
 // @f4 0x140c7b9b0
-namespace ns_lambda_4b841932_operator_call_ReferenceEffect {
+namespace ns_ReferenceEffect_lambda_4b841932_operator_call {
 struct Asset
 {
     void* vtable;
@@ -42,28 +42,28 @@ struct AssetManager
     AssetRegistry registry;
 };
 
-extern AssetManager* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(AssetRegistry* registry, Asset* asset);
+extern AssetManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(AssetRegistry* registry, Asset* asset);
 
-bool lambda_4b841932_operator_call_ReferenceEffect(const void*, Asset* const& entry)
+bool ReferenceEffect_lambda_4b841932_operator_call(const void*, Asset* const& entry)
 {
     Asset* asset = entry;
-    AssetManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kindMask = 0x70000000u;
     const uint32_t kindStep = 0x10000000u;
     const uint32_t kind = asset->referenceState & kindMask;
     // The first two reference states can be registered.
     if (((kind - kindStep) & ~kindStep) == 0)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&manager->registry, asset);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&manager->registry, asset);
         (void)asset->referenceState;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ReferenceEffect
+}   // namespace ns_ReferenceEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c7ba00
-namespace ns_ReferenceEffect_ctor_void {
+namespace ns_ReferenceEffect_ctor {
 struct Object
 {
     void* m0;
@@ -78,11 +78,11 @@ struct Object
 };
 
 extern unsigned char ReferenceEffect_vftable[];
-void BSTempEffect_ctor_TESObjectCELL_float(void*, void*, float);
+void BSTempEffect_ctor_TESObjectCELL(void*, void*, float);
 
-void* ReferenceEffect_ctor_void(Object* apArg1)
+void* ReferenceEffect_ctor(Object* apArg1)
 {
-    BSTempEffect_ctor_TESObjectCELL_float(apArg1, 0, 0.0f);
+    BSTempEffect_ctor_TESObjectCELL(apArg1, 0, 0.0f);
     apArg1->m0 = ReferenceEffect_vftable;
     apArg1->pController = 0;
     (&apArg1->hTarget)[0] = 0;
@@ -92,7 +92,7 @@ void* ReferenceEffect_ctor_void(Object* apArg1)
     apArg1->m10 = 0x7f7fffff;
     return apArg1;
 }
-}   // namespace ns_ReferenceEffect_ctor_void
+}   // namespace ns_ReferenceEffect_ctor
 
 // @f4 0x140c7bb40
 namespace ns_ReferenceEffect_dtor {
@@ -151,7 +151,7 @@ uint64_t ReferenceEffect_dtor(uint64_t arg1)
 
 // @f4 0x140c7be70
 namespace ns_ReferenceEffect_InitializeTransientHitEffect {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_15;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void ProcessLists_AddTempEffect(void* a, void* b);
 
 struct Cls {
@@ -170,7 +170,7 @@ extern "C" void ReferenceEffect_InitializeTransientHitEffect(Cls* self, float va
     reinterpret_cast<void(__fastcall*)(Cls*, uint8_t)>(vtbl[0x34])(self, flag);
     vtbl = self->vtable;
     if (reinterpret_cast<bool(__fastcall*)(Cls*)>(vtbl[0x3a])(self)) {
-        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_15, self);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
         return;
     }
     vtbl = self->vtable;
@@ -181,7 +181,7 @@ extern "C" void ReferenceEffect_InitializeTransientHitEffect(Cls* self, float va
 // @f4 0x140c7bed0
 namespace ns_ReferenceEffect_InitializeBipedAnimHitEffect {
 void ProcessLists_AddTempEffect(char*, char*);
-extern char* BSTSingletonSDMBase_pinstanceS_15;
+extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ReferenceEffect_InitializeBipedAnimHitEffect(char* arg0)
@@ -191,7 +191,7 @@ bool ReferenceEffect_InitializeBipedAnimHitEffect(char* arg0)
     *reinterpret_cast<uint8_t*>((arg0 + 0x41)) = 1;
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[58](arg0);
     if (result2 != 0) {
-        char* value3 = BSTSingletonSDMBase_pinstanceS_15;
+        char* value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         ProcessLists_AddTempEffect(value3, arg0);
         return true;
     }
@@ -668,7 +668,7 @@ public:
 };
 
 // src: PC_PDB_2019 (`anonymous namespace'::CreateOwnedController)
-ReferenceEffectController* CreateOwnedController_OwnedControllerType(uint32_t acType);
+ReferenceEffectController* CreateOwnedController(uint32_t acType);
 
 // src: PC_PDB_2019 (vtable slots from the code)
 class BSTempEffect
@@ -751,7 +751,7 @@ void ReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     apLoadGameBuffer->LoadDataEndian(&cownedControllerType, sizeof(cownedControllerType), sizeof(cownedControllerType));
     if (cownedControllerType) {
         bOwnController = true;
-        pController = CreateOwnedController_OwnedControllerType(cownedControllerType);
+        pController = CreateOwnedController(cownedControllerType);
         if (pController) {
             pController->LoadGame(apLoadGameBuffer);
             if (pController->GetUseAimAtTarget())
@@ -1108,33 +1108,33 @@ extern "C" void ReferenceEffect_ClearController(ReferenceEffect_ClearController_
 }   // namespace ns_ReferenceEffect_ClearController
 
 // @f4 0x140c7c960
-namespace ns_lambda_04bd39df_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReferenceEffect_lambda_04bd39df_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_04bd39df_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffect_lambda_04bd39df_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_04bd39df_operator_call
+}   // namespace ns_ReferenceEffect_lambda_04bd39df_operator_call
 
 // @f4 0x140c7c9e0
-namespace ns_lambda_e572e500_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ReferenceEffect_lambda_e572e500_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_e572e500_operator_call(unsigned int* apValue, void** appObject)
+bool ReferenceEffect_lambda_e572e500_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_e572e500_operator_call
+}   // namespace ns_ReferenceEffect_lambda_e572e500_operator_call
 
 // @f4 0x140c7ca70
-namespace ns_lambda_96173b6d_operator_call {
+namespace ns_ReferenceEffect_lambda_96173b6d_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1142,26 +1142,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96173b6d_operator_call(void* context, ManagedObject* const& object)
+bool ReferenceEffect_lambda_96173b6d_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96173b6d_operator_call
+}   // namespace ns_ReferenceEffect_lambda_96173b6d_operator_call
 
 // @f4 0x140c7cac0
-namespace ns_lambda_96173b6d_helper_func_cdecl {
+namespace ns_ReferenceEffect_lambda_96173b6d_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1169,52 +1169,52 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_96173b6d_helper_func_cdecl(ManagedObject* const& object)
+bool ReferenceEffect_lambda_96173b6d_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_96173b6d_helper_func_cdecl
+}   // namespace ns_ReferenceEffect_lambda_96173b6d_helper_func_cdecl
 
 // @f4 0x140c7cb40
-namespace ns_lambda_c47f962d_operator_call {
+namespace ns_ReferenceEffect_lambda_c47f962d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c47f962d_operator_call(void*, void** handle)
+bool ReferenceEffect_lambda_c47f962d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c47f962d_operator_call
+}   // namespace ns_ReferenceEffect_lambda_c47f962d_operator_call
 
 // @f4 0x140c7cb60
-namespace ns_lambda_c47f962d_helper_func_cdecl {
+namespace ns_ReferenceEffect_lambda_c47f962d_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_c47f962d_helper_func_cdecl(EventSink* sink)
+bool ReferenceEffect_lambda_c47f962d_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_c47f962d_helper_func_cdecl
+}   // namespace ns_ReferenceEffect_lambda_c47f962d_helper_func_cdecl
 
 // @f4 0x140c7cbd0
 namespace ns_ConcreteTempEffectFactory_ReferenceEffect_8_ctor {
@@ -1328,7 +1328,7 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
 class TESObjectCELL;
 class BSTempEffect;
-extern void BSTempEffect_ctor_TESObjectCELL_float(BSTempEffect*, TESObjectCELL*, float) throw();
+extern void BSTempEffect_ctor_TESObjectCELL(BSTempEffect*, TESObjectCELL*, float) throw();
 
 class __declspec(novtable) NiRefObject {
     unsigned refCount;
@@ -1346,7 +1346,7 @@ public:
     unsigned effectID;
 public:
     virtual ~BSTempEffect();
-    BSTempEffect(TESObjectCELL* parent, float duration) { BSTempEffect_ctor_TESObjectCELL_float(this, parent, duration); }
+    BSTempEffect(TESObjectCELL* parent, float duration) { BSTempEffect_ctor_TESObjectCELL(this, parent, duration); }
 };
 
 class TESObjectREFR;
@@ -1509,64 +1509,64 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_R
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ReferenceEffect
 
 // @f4 0x142a97d00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect
 
 // @f4 0x142a97d10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect
 
 // @f4 0x142a97d20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect
 
 // @f4 0x142a97d30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect
 
 // @f4 0x142a97d40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect
 
 // @f4 0x142a97d50
 namespace ns_init_ReferenceEffect_ms_RTTI {
@@ -1620,11 +1620,11 @@ void init_DEG_1_ReferenceEffect()
 // @f4 0x142a97dc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect {
 extern unsigned char EmptyIdentifierSC_ReferenceEffect[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ReferenceEffect, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ReferenceEffect, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ReferenceEffect
 
@@ -1730,12 +1730,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1747,58 +1747,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ReferenceEffect
 
 // @f4 0x142bd5d40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect
 
 // @f4 0x142bd5d50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect
 
 // @f4 0x142bd5d60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect
 
 // @f4 0x142bd5d70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect
 
 // @f4 0x142bd5d80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ReferenceEffect_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect
 
 // @f4 0x142bd5d90
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char AttachTechniqueM_at_8_ReferenceEffect;
-void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
 
-void atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_ReferenceEffect); }
+void atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect() { BSTScatterTableBase_dtor_BSAttachTechniques(&AttachTechniqueM_at_8_ReferenceEffect); }
 }   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect
 
 // @f4 0x142bd5da0

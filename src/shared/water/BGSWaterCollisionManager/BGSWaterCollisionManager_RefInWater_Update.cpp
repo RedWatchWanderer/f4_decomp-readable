@@ -186,7 +186,7 @@ public:
   void *policy;
   char kernel[40];
 };
-extern bool BSTScatterTableBase_SetAtImpl_hknpBodyId_hknpBodyId(void *, const hknpBodyId &, const hknpBodyId &);
+extern bool BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void *, const hknpBodyId &, const hknpBodyId &);
 template <class T, unsigned N> class BSTSmallArray {
 public:
   unsigned capacity;
@@ -243,7 +243,7 @@ bool RefInWater::Update(float afDeltaTime, float afWaterHeight,
     for (unsigned i = 0; i < BodyIdA.size; ++i) {
       if (world && !world->isBodyValid(BodyIdA[i])) {
         const hknpBodyId &id = BodyIdA[i];
-        BSTScatterTableBase_SetAtImpl_hknpBodyId_hknpBodyId(arBodyToRemoveSet.kernel, id, id);
+        BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(arBodyToRemoveSet.kernel, id, id);
       } else if (ref->ProcessInWater(BodyIdA[i], afWaterHeight, afDeltaTime)) {
         underwater = true;
         if (apCurrents)

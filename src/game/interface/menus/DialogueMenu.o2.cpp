@@ -10,20 +10,20 @@
 #include "Setting.h"
 
 // @f4 0x14126b0e0
-namespace ns_lambda_3917b636_operator_call_DialogueMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DialogueMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_DialogueMenu(unsigned int* apValue, void** appObject)
+bool DialogueMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_DialogueMenu
+}   // namespace ns_DialogueMenu_lambda_3917b636_operator_call
 
 // @f4 0x14126b130
-namespace ns_lambda_4b841932_operator_call_DialogueMenu {
+namespace ns_DialogueMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -31,23 +31,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_DialogueMenu(void* context, ManagedObject* const& object)
+bool DialogueMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_DialogueMenu
+}   // namespace ns_DialogueMenu_lambda_4b841932_operator_call
 
 // @f4 0x14126b780
 namespace ns_DialogueMenu_ShouldHandleEvent {
@@ -55,7 +55,7 @@ struct Object;
 bool IMenu_ShouldHandleEvent(Object* object, void* item); // base check
 bool BSInputDeviceManager_QUsingGamepad(void* manager);
 
-extern void* BSTSingletonSDMBase_pinstanceS_116;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 // An entry whose kind sits at 0x10.
 struct Item
@@ -71,7 +71,7 @@ struct Object
 
 bool Object::DialogueMenu_ShouldHandleEvent(Item* item)
 {
-    return IMenu_ShouldHandleEvent(this, item) || (item->kind == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116));
+    return IMenu_ShouldHandleEvent(this, item) || (item->kind == 2 && !BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager));
 }
 }   // namespace ns_DialogueMenu_ShouldHandleEvent
 
@@ -155,7 +155,7 @@ public:
     void OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType);
 };
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
@@ -249,7 +249,7 @@ void DialogueMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 1:
         if (params.ArgCount == 1 && params.pArgs[0].IsUInt() && params.pArgs[0].GetUInt() < 4) {
-            BSTSingletonSDMBase_pinstanceS_7->OnMenuButtonPress(static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(params.pArgs[0].GetUInt()));
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->OnMenuButtonPress(static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(params.pArgs[0].GetUInt()));
         }
         break;
     case 2:
@@ -446,7 +446,7 @@ extern uint32_t iDialogueSC_Hard_TintG_uValue_str;
 extern uint32_t iDialogueSC_Hard_TintB_uValue_str;
 
 void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(ColorEffect* effect, uint32_t preset, float strength);
-void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float(ColorEffect* effect, uint32_t red, uint32_t green, uint32_t blue, float strength);
+void BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(ColorEffect* effect, uint32_t red, uint32_t green, uint32_t blue, float strength);
 
 struct EffectController
 {
@@ -463,15 +463,15 @@ void EffectController::DialogueMenu_SetClipColorByDifficulty(ColorEffect* effect
         case 1:
         case 4:
         case 5:
-            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float(effect, iDialogueSC_Easy_TintR_uValue_str, iDialogueSC_Easy_TintG_uValue_str, iDialogueSC_Easy_TintB_uValue_str, strength);
+            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Easy_TintR_uValue_str, iDialogueSC_Easy_TintG_uValue_str, iDialogueSC_Easy_TintB_uValue_str, strength);
             break;
         case 2:
         case 6:
-            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float(effect, iDialogueSC_Med_TintR_uValue_str, iDialogueSC_Med_TintG_uValue_str, iDialogueSC_Med_TintB_uValue_str, strength);
+            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Med_TintR_uValue_str, iDialogueSC_Med_TintG_uValue_str, iDialogueSC_Med_TintB_uValue_str, strength);
             break;
         case 3:
         case 7:
-            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_u_int_u_int_u_int_float(effect, iDialogueSC_Hard_TintR_uValue_str, iDialogueSC_Hard_TintG_uValue_str, iDialogueSC_Hard_TintB_uValue_str, strength);
+            BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(effect, iDialogueSC_Hard_TintR_uValue_str, iDialogueSC_Hard_TintG_uValue_str, iDialogueSC_Hard_TintB_uValue_str, strength);
             break;
     }
 }
@@ -546,33 +546,33 @@ void Owner::DialogueMenu_OnSpeechChallengeAnimComplete()
 }   // namespace ns_DialogueMenu_OnSpeechChallengeAnimComplete
 
 // @f4 0x14126c100
-namespace ns_lambda_0bb04cb0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DialogueMenu_lambda_0bb04cb0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0bb04cb0_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueMenu_lambda_0bb04cb0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0bb04cb0_operator_call
+}   // namespace ns_DialogueMenu_lambda_0bb04cb0_operator_call
 
 // @f4 0x14126c180
-namespace ns_lambda_85d4e4bc_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DialogueMenu_lambda_85d4e4bc_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_85d4e4bc_operator_call(unsigned int* apValue, void** appObject)
+bool DialogueMenu_lambda_85d4e4bc_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_85d4e4bc_operator_call
+}   // namespace ns_DialogueMenu_lambda_85d4e4bc_operator_call
 
 // @f4 0x14126c210
-namespace ns_lambda_60169c07_operator_call {
+namespace ns_DialogueMenu_lambda_60169c07_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -580,26 +580,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_60169c07_operator_call(void* context, ManagedObject* const& object)
+bool DialogueMenu_lambda_60169c07_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_60169c07_operator_call
+}   // namespace ns_DialogueMenu_lambda_60169c07_operator_call
 
 // @f4 0x14126c260
-namespace ns_lambda_60169c07_helper_func_cdecl {
+namespace ns_DialogueMenu_lambda_60169c07_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -607,51 +607,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_60169c07_helper_func_cdecl(ManagedObject* const& object)
+bool DialogueMenu_lambda_60169c07_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_60169c07_helper_func_cdecl
+}   // namespace ns_DialogueMenu_lambda_60169c07_helper_func_cdecl
 
 // @f4 0x14126c2e0
-namespace ns_lambda_861c666c_operator_call {
+namespace ns_DialogueMenu_lambda_861c666c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_861c666c_operator_call(void*, void** handle)
+bool DialogueMenu_lambda_861c666c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_861c666c_operator_call
+}   // namespace ns_DialogueMenu_lambda_861c666c_operator_call
 
 // @f4 0x14126c300
-namespace ns_lambda_861c666c_helper_func_cdecl {
+namespace ns_DialogueMenu_lambda_861c666c_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_861c666c_helper_func_cdecl(void* item)
+bool DialogueMenu_lambda_861c666c_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_861c666c_helper_func_cdecl
+}   // namespace ns_DialogueMenu_lambda_861c666c_helper_func_cdecl
 
 // @f4 0x14126c340
 namespace ns_BSTGlobalEvent_Notify_ShowingDialogueSpeechChallengeAnim {
@@ -666,20 +666,20 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_211;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_110[];
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim[];
 Manager* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void* storage, void* source);
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_ShowingDialogueSpeechChallengeAnim(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_211;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_110, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_211 = manager;
+        manager = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = manager;
     }
     BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(manager->items, item);
 }
@@ -697,28 +697,28 @@ struct LazyTableEntry {
     uint8_t data[0x10];
 };
 
-extern LazyTableEntry* BSTSingletonSDMBase_pinstanceS_212;   // cached result of the lookup
-extern LazyTableKeyHolder* BSTSingletonSDMBase_pinstanceS_8;
-extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_111[];             // the table searched
-LazyTableEntry* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(void* table, void* key);
-void* BSTEventSource_RegisterSink_DialogueMenu(void* data, void* argument);
+extern LazyTableEntry* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;   // cached result of the lookup
+extern LazyTableKeyHolder* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim[];             // the table searched
+LazyTableEntry* BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(void* table, void* key);
+void* BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(void* data, void* argument);
 
 // src: reasoned name (resolves and caches a table entry on first use, then forwards to it)
 void* ForwardToCachedEntry(void* argument)
 {
-    LazyTableEntry* entry = BSTSingletonSDMBase_pinstanceS_212;
+    LazyTableEntry* entry = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
     if (!entry) {
-        entry = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoyModel(BSTSingletonSDMOpStaticBuffer_cBuffer_111, BSTSingletonSDMBase_pinstanceS_8->key);
-        BSTSingletonSDMBase_pinstanceS_212 = entry;
+        entry = BSTGlobalEvent_EventSource_ctor_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->key);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = entry;
     }
-    return BSTEventSource_RegisterSink_DialogueMenu(entry->data, argument);
+    return BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(entry->data, argument);
 }
 }   // namespace ns_BSTGlobalEvent_RegisterSink_DialogueMenu
 
 // @f4 0x14126c4b0
 namespace ns_TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor {
 extern unsigned char g_pDialogueMenuNameA[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu();
@@ -727,10 +727,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, g_pDialogueMenuNameA, TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pDialogueMenuNameA, TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor
@@ -738,9 +738,9 @@ void* TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_ctor(void* object, void* ob
 // @f4 0x14126c560
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor {
 extern "C" void* BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_vftable[];
-extern "C" void* BSTEventSink_vftable_4[];
-extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_212;
-extern "C" void BSTEventSource_UnregisterSink_DialogueMenu(void* mgr, void* sink);
+extern "C" void* BSTEventSink_vftable_ShowingDialogueSpeechChallengeAnim[];
+extern "C" uint8_t* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
+extern "C" void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(void* mgr, void* sink);
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 extern "C" void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(void* self);
 
@@ -774,7 +774,7 @@ struct FlagWrap {
 struct EventSink {
     void* vtbl;
     ~EventSink() {
-        vtbl = BSTEventSink_vftable_4;
+        vtbl = BSTEventSink_vftable_ShowingDialogueSpeechChallengeAnim;
     }
 };
 
@@ -792,8 +792,8 @@ struct EventSource : EventSink {
 EventSource::~EventSource()
 {
     vtbl = BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_212) {
-        BSTEventSource_UnregisterSink_DialogueMenu(BSTSingletonSDMBase_pinstanceS_212 + 0x10, this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
+        BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim + 0x10, this);
     }
     {
         AutoSpinLock guard(&lock);
@@ -804,7 +804,7 @@ EventSource::~EventSource()
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor
 
 // @f4 0x14126c640
-namespace ns_BSTEventSink_scalar_deleting_dtor_DialogueMenu {
+namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -836,17 +836,17 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingDialogue
     }
     return object;
 }
-}   // namespace ns_BSTEventSink_scalar_deleting_dtor_DialogueMenu
+}   // namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x14126c690
-namespace ns_BSTValueEventSource_scalar_deleting_dtor_DialogueMenu {
+namespace ns_BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTValueEventSource_scalar_deleting_dtor_DialogueMenu(void* apArg1, int apArg2)
+void* BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim(void* apArg1, int apArg2)
 {
     BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -859,7 +859,7 @@ void* BSTValueEventSource_scalar_deleting_dtor_DialogueMenu(void* apArg1, int ap
     }
     return apArg1;
 }
-}   // namespace ns_BSTValueEventSource_scalar_deleting_dtor_DialogueMenu
+}   // namespace ns_BSTValueEventSource_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x14126c6f0
 namespace ns_DialogueMenu_scalar_deleting_dtor {
@@ -925,9 +925,9 @@ struct LockedObject {
     BSSpinLock lock;
 };
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_211;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_110;
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(void* table, char* name);
@@ -956,15 +956,15 @@ void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(Locke
         Request request;
         request.value = object->value;
         request.hasValue = 1;
-        if (!BSTSingletonSDMBase_pinstanceS_211)
-            BSTSingletonSDMBase_pinstanceS_211 = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_110, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(&BSTSingletonSDMBase_pinstanceS_211->registry, &request);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim)
+            BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->registry, &request);
     } else {
         Request request;
         request.hasValue = 0;
-        if (!BSTSingletonSDMBase_pinstanceS_211)
-            BSTSingletonSDMBase_pinstanceS_211 = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_110, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(&BSTSingletonSDMBase_pinstanceS_211->registry, &request);
+        if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim)
+            BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = BSTGlobalEvent_EventSource_ShowingDialogueSpeechChallengeAnim_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingDialogueSpeechChallengeAnim, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTEventSource_ShowingDialogueSpeechChallengeAnim_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->registry, &request);
     }
     Release(lock);
 }
@@ -1210,7 +1210,7 @@ void* UserEvents_QMultiActivateY()
 }   // namespace ns_UserEvents_QMultiActivateY
 
 // @f4 0x14126ce00
-namespace ns_BSTEventSource_RegisterSink_DialogueMenu {
+namespace ns_BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim {
 struct PointerArray
 {
 	BSTArrayHeapAllocator allocator;
@@ -1263,7 +1263,7 @@ struct RegistrationLists
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_DialogueMenu(RegistrationLists* lists, void* item)
+void BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(RegistrationLists* lists, void* item)
 {
 	if (!item)
 		return;
@@ -1287,7 +1287,7 @@ void BSTEventSource_RegisterSink_DialogueMenu(RegistrationLists* lists, void* it
 		_InterlockedDecrement((long*)&lists->lock.lockCount);
 	}
 }
-}   // namespace ns_BSTEventSource_RegisterSink_DialogueMenu
+}   // namespace ns_BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x14126cfb0
 namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue {
@@ -1343,7 +1343,7 @@ void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue(ValueSource
 }   // namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_SetValue
 
 // @f4 0x14126d0e0
-namespace ns_BSTEventSource_UnregisterSink_DialogueMenu {
+namespace ns_BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim {
 struct ListedObject;
 
 // A BSTArray<ListedObject*> laid out as the engine's arrays are.
@@ -1362,9 +1362,9 @@ struct ObjectLists {
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDPerkVaultBoyModel_2(ListedObjectArray* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_UnregisterSink_DialogueMenu(ObjectLists* lists, ListedObject* object)
+void BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim(ObjectLists* lists, ListedObject* object)
 {
     if (!object) {
         return;
@@ -1397,7 +1397,7 @@ void BSTEventSource_UnregisterSink_DialogueMenu(ObjectLists* lists, ListedObject
             }
         }
         if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_HUDPerkVaultBoyModel_2(&active, index, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim(&active, index, 1);
         }
     }
 
@@ -1427,7 +1427,7 @@ void BSTEventSource_UnregisterSink_DialogueMenu(ObjectLists* lists, ListedObject
         _InterlockedDecrement((long*)&lists->lock.lockCount);
     }
 }
-}   // namespace ns_BSTEventSource_UnregisterSink_DialogueMenu
+}   // namespace ns_BSTEventSource_UnregisterSink_ShowingDialogueSpeechChallengeAnim
 
 // @f4 0x142ac7e80
 namespace ns_init_DEG_15_DialogueMenu {
@@ -1455,11 +1455,11 @@ void init_DEG_1_DialogueMenu()
 // @f4 0x142ac7ec0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu {
 extern unsigned char EmptyIdentifierSC_DialogueMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DialogueMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DialogueMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueMenu
 
@@ -1510,7 +1510,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_DialogueMenu()
 
 // @f4 0x142ac8100
 namespace ns_init_g_DialogueMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -1518,12 +1518,12 @@ void TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu();
 
 uint64_t init_g_DialogueMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "DialogueMenu", (void*)&TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "DialogueMenu", (void*)&TMenuFactory_DialogueMenu_g_pDialogueMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_DialogueMenuFactory
 
@@ -1570,12 +1570,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

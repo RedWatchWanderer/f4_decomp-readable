@@ -286,7 +286,7 @@ static_assert(offsetof(hknpWorld, m_signals) == 0x4b0, "World signals");
 static_assert(offsetof(hknpWorld, m_threadSafetyCheck) == 0x690, "World read access");
 
 // shiftConstraint (src: PC_PDB_2019 0x141789ce0)
-void shiftConstraint_hknpWorldShiftUtil(hkpConstraintData* data, const hkVector4f& offset, const hknpBodyId& bodyA, const hknpBodyId& bodyB);
+void shiftConstraint(hkpConstraintData* data, const hkVector4f& offset, const hknpBodyId& bodyA, const hknpBodyId& bodyB);
 
 class hknpWorldShiftUtil
 {
@@ -332,7 +332,7 @@ void hknpWorldShiftUtil::shiftWorld(hknpWorld* world, const hkVector4f& offset)
         for (hknpConstraintManager::Iterator it(world->m_constraintManager); it.isValid(); it.next()) {
             hknpConstraint& constraint = it.getConstraint();
             if (!constraint.m_bodyIdA.m_value || !constraint.m_bodyIdB.m_value)
-                shiftConstraint_hknpWorldShiftUtil(constraint.m_data, offset, constraint.m_bodyIdA, constraint.m_bodyIdB);
+                shiftConstraint(constraint.m_data, offset, constraint.m_bodyIdA, constraint.m_bodyIdB);
         }
     }
 

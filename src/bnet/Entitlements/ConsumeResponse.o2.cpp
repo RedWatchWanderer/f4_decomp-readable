@@ -26,12 +26,12 @@ struct ConsumeResponse
     GrowBuffer source;
 };
 
-extern "C" void bnet_EntitlementsType_BaseMapping_ctor_void(ConsumeResponse* self);
+extern "C" void bnet_EntitlementsType_BaseMapping_ctor(ConsumeResponse* self);
 
 // bnet::Entitlements::ConsumeResponse::ConsumeResponse  // src: PDB 1.10.155
 ConsumeResponse* bnet_Entitlements_ConsumeResponse_ctor(ConsumeResponse* self)
 {
-    bnet_EntitlementsType_BaseMapping_ctor_void(self);
+    bnet_EntitlementsType_BaseMapping_ctor(self);
 
     self->date.begin = nullptr;
     self->date.end = nullptr;

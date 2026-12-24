@@ -356,7 +356,7 @@ public:
     void ProcessLists_AddTempEffect(BSTempEffect* apEffect);    // adds an effect
 };
 
-extern TempEffectList* BSTSingletonSDMBase_pinstanceS_15;
+extern TempEffectList* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // the effect showing each particle record
 extern BSTHashMap<BGSShaderParticleGeometryData*, BSTempEffectSPG*, BSTDefaultScatterTable> BSTempEffectSPG_AllEffectsMap;
@@ -374,6 +374,6 @@ void BSTempEffectSPG::FadeInSPG(BGSShaderParticleGeometryData* apData, float afF
     peffect->CreateGeometry();
     peffect->StartFade(afFadeInTime, true);
     BSTempEffectSPG_AllEffectsMap.SetAt(apData, peffect);
-    BSTSingletonSDMBase_pinstanceS_15->ProcessLists_AddTempEffect(peffect);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessLists_AddTempEffect(peffect);
 }
 }   // namespace ns_BSTempEffectSPG_FadeInSPG

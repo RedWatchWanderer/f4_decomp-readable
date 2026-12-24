@@ -5,7 +5,7 @@
 #include "havok_base.h"
 
 // @f4 0x1418a6340
-namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkaSkeleton_hkbGeneratorOutput {
+namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput {
 // src: PDB layout (Geiger-1 hklayout, hkbLodUtils::initPoseFromPartialPoseLocal 0x1418a6340, hkbLodUtils.cpp:72-84) plus hkbGeneratorOutput inline accessors ported from Project Anarchy 2013 hkbGeneratorOutput.inl (cited below)
 // src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
 // Layout header for hkbLodUtils::initPoseFromPartialPoseLocal (0x1418a6340, 212 bytes). Inline this text into the source; keep the shared include.
@@ -244,10 +244,10 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(hkbGeneratorOutput const & output
             outputIn.getPartitionInfo(), outputOut.accessPoseLocal(), outputOut.getNumPoseLocal(), outputOut.accessBoneWeights(), true);
     }
 }
-}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkaSkeleton_hkbGeneratorOutput
+}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput
 
 // @f4 0x1418a67f0
-namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbLodUtils_3 {
+namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_bool {
 class hkaSkeleton : public hkReferencedObject {
 public:
   struct Partition {
@@ -340,7 +340,7 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(
     }
   }
 }
-}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbLodUtils_3
+}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_bool
 
 // @f4 0x1418a6e70
 namespace ns_hkbLodUtils_fillWeights {

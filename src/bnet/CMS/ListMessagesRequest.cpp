@@ -6,35 +6,35 @@
 
 // @f4 0x142693240
 namespace ns_bnet_CMS_ListMessagesRequest_ctor {
-extern const char string_2809[];
+extern const char str_application_json[];
 extern const char str_cms_message[];
 extern const unsigned char bnet_CMS_ListMessagesRequest_vftable[];
-extern const char string_2968[];
-extern const char string_2969[];
-extern const char string_2970[];
-extern const char string_2971[];
+extern const char str_cms_product_id[];
+extern const char str_cms_type_id[];
+extern const char str_cms_platform_id[];
+extern const char str_cms_lang[];
 
 void bnet_BaseHttpRequest_AddBNETKey(void*);
 void bnet_BaseHttpRequest_AddFingerprint(void*);
 void bnet_BaseHttpRequest_AddContentType(void*, const char*);
-void bnet_impl_JsonBuilder_ObjectBegin_void(void*);
+void bnet_impl_JsonBuilder_ObjectBegin(void*);
 void bnet_impl_JsonBuilder_AddKeyValue_int(void*, const char*, int);
 int bnet_GlobalInfo_GetLanguage(void*);
 const char* bnet_LanguageEnumToString(int);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void*, const char*, const char*);
 void bnet_impl_JsonBuilder_ObjectEnd(void*);
 
-struct _bnet_HttpRequest_ctor_10
+struct _bnet_HttpRequest_ctor_CMS
 {
     const unsigned char* vftable;
     char pad[0x215D0];
     char json[8];
 
-    _bnet_HttpRequest_ctor_10(int, void*, const char*, int, void*, char);
-    ~_bnet_HttpRequest_ctor_10();
+    _bnet_HttpRequest_ctor_CMS(int, void*, const char*, int, void*, char);
+    ~_bnet_HttpRequest_ctor_CMS();
 };
 
-struct CmsListMessagesRequest : _bnet_HttpRequest_ctor_10
+struct CmsListMessagesRequest : _bnet_HttpRequest_ctor_CMS
 {
     CmsListMessagesRequest(void*, int, int, int, void*);  // src: PDB 1.10.155
 };
@@ -42,21 +42,21 @@ struct CmsListMessagesRequest : _bnet_HttpRequest_ctor_10
 CmsListMessagesRequest::CmsListMessagesRequest(void* info, int platform,
                                                int productId, int typeId,
                                                void* callback)
-    : _bnet_HttpRequest_ctor_10(15, info, str_cms_message, 1, callback, 0)
+    : _bnet_HttpRequest_ctor_CMS(15, info, str_cms_message, 1, callback, 0)
 {
     vftable = bnet_CMS_ListMessagesRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, string_2809);
+    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
     char* j = &json[0];
-    bnet_impl_JsonBuilder_ObjectBegin_void(j);
-    bnet_impl_JsonBuilder_AddKeyValue_int(j, string_2968, productId);
-    bnet_impl_JsonBuilder_AddKeyValue_int(j, string_2969, typeId);
+    bnet_impl_JsonBuilder_ObjectBegin(j);
+    bnet_impl_JsonBuilder_AddKeyValue_int(j, str_cms_product_id, productId);
+    bnet_impl_JsonBuilder_AddKeyValue_int(j, str_cms_type_id, typeId);
     int cmsPlatform = 0;
     switch (platform) { case 3: cmsPlatform = 0; break; case 2: --platform; cmsPlatform = 0; break; case 1: --platform; cmsPlatform = 0; break; case 0: cmsPlatform = 0; break; default: cmsPlatform = 0; break; }
-    bnet_impl_JsonBuilder_AddKeyValue_int(j, string_2970, cmsPlatform);
+    bnet_impl_JsonBuilder_AddKeyValue_int(j, str_cms_platform_id, cmsPlatform);
     const char* lang = bnet_LanguageEnumToString(bnet_GlobalInfo_GetLanguage(info));
-    bnet_impl_JsonBuilder_AddKeyValue_char(j, string_2971, lang);
+    bnet_impl_JsonBuilder_AddKeyValue_char(j, str_cms_lang, lang);
     bnet_impl_JsonBuilder_ObjectEnd(j);
 }
 }   // namespace ns_bnet_CMS_ListMessagesRequest_ctor

@@ -147,13 +147,13 @@ public:
                                   const NiPoint3 &aPoint2, float afRadius2,
                                   bool (*apfnEnumFunc)(TESObjectREFR *, __int64), __int64 aiEnumData);
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 class ProcessLists {
 public:
   ActorHandle GetActorRefInHigh(TESNPC *apNpc, bool);
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class TBO_InstanceData {
 public:
@@ -182,7 +182,7 @@ public:
                    unsigned int auiNumber, const BGSEquipSlot *apSlot, bool abQueueEquip, bool abForceEquip,
                    bool abPlaySounds, bool abApplyNow, bool abLocked);
 };
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 struct MiddleHighProcessData {
   unsigned char pad_0000[0xa8];
@@ -205,7 +205,7 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern SettingT<GameSettingCollection> fAIAcquireObjectDistance;
 
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool AIProcess_GetCurrentActionComplete(const AIProcess *self);
 extern TESBoundObject *Actor_GetBestFoodItem(const Actor *self);
 // @f4-second-body 0x14000ab60
@@ -327,7 +327,7 @@ static __forceinline TESBoundObject *GetFoodFromPackage(TESPackage *apPackage) {
 // AIProcess declares only fields here. The first argument is its receiver.
 // src: PC_PDB_2019 0x140e590c0
 void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(self);
   SIT_SLEEP_STATE state = GetSitSleepState(apActor);
   if (state == SIT_SLEEP_WAITING_FOR_GETUP) {
     (*reinterpret_cast<ActorMethods **>(apActor))->InitiateGetUpPackage(apActor);
@@ -364,7 +364,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
         EvaluateForAcquire_Results results;
         results.pActor = apActor;
         results.eObjectType = PACKAGE_OBJECT_FOOD;
-        BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(cell, pointB, searchRadius, pointB, searchRadius,
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(cell, pointB, searchRadius, pointB, searchRadius,
                                                   AIProcessPriv::EvaluateReferenceforAcquire,
                                                   reinterpret_cast<__int64>(&results));
         AIProcess_EvaluateOrderAcquireList_High(self, results);
@@ -392,7 +392,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
           TESForm *owner = TESObjectREFR_GetOwner(spref);
           if (owner && owner->cFormType == 0x2d) {
             ObjectRefHandle ownerHandle =
-                ToObjectRefHandle(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(reinterpret_cast<TESNPC *>(owner), false));
+                ToObjectRefHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(reinterpret_cast<TESNPC *>(owner), false));
             if (IsHandleInUse(ownerHandle))
               AIProcess_SetTarget(self, apActor, ObjectRefHandle(ownerHandle));
           }
@@ -445,7 +445,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
           if (food) {
             self->pItemBeingUsed = food;
             BGSObjectInstance instance(reinterpret_cast<TESForm *>(food), 0);
-            BSTSingletonSDMBase_pinstanceS_71->EquipObject(apActor, instance, 0, 1, 0, false, false, true, false, false);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(apActor, instance, 0, 1, 0, false, false, true, false, false);
           }
           AIProcess_SetCurrentActionComplete(self, true);
           RemoveAllNodes(&self->pMiddleHigh->RefListChairBed);

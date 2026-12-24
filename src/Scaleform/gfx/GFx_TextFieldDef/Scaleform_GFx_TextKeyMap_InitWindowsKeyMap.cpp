@@ -17,8 +17,8 @@ template<class T> struct ArrayData
     T*    Data;
     UPInt Size;
     UPInt Policy;
-    void Scaleform_ArrayData_Resize_GFx_TextFieldDef(UPInt newSize);
-    inline void Resize(UPInt newSize) { Scaleform_ArrayData_Resize_GFx_TextFieldDef(newSize); }
+    void Scaleform_ArrayData_Resize_TextKeyMap(UPInt newSize);
+    inline void Resize(UPInt newSize) { Scaleform_ArrayData_Resize_TextKeyMap(newSize); }
 };
 
 template<class T> class Array

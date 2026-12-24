@@ -468,9 +468,9 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
 Processor externalEntityContentProcessor;
 
 /* expat declares processXmlDecl static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// processXmlDecl (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder processXmlDecl_2: the shared symbol map does not name it
+// processXmlDecl (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder processXmlDecl: the shared symbol map does not name it
 enum XML_Error
-processXmlDecl_2(XML_Parser parser, int isGeneralTextEntity,
+processXmlDecl(XML_Parser parser, int isGeneralTextEntity,
                const char *s, const char *next);
 
 struct XML_ParserStruct {
@@ -602,7 +602,7 @@ externalEntityInitProcessor3(XML_Parser parser,
   case XML_TOK_XML_DECL:
     {
       enum XML_Error result;
-      result = processXmlDecl_2(parser, 1, start, next);
+      result = processXmlDecl(parser, 1, start, next);
       if (result != XML_ERROR_NONE)
         return result;
       switch (ps_parsing) {

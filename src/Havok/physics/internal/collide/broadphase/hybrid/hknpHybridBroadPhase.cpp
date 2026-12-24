@@ -459,7 +459,7 @@ void* target(void* self, uint32_t flags) {
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_scalar_deleting_dtor
 
 // @f4 0x14179a2e0
-namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase {
+namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -478,7 +478,7 @@ struct ValueBuffer {
     int32_t count;
 };
 
-void hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -490,10 +490,10 @@ void hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase(ValueBuffer* buffer, Al
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase
 
 // @f4 0x14179a340
-namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase_2 {
+namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2 {
 // addr: 0x141505ed0
 // src: reasoned name
 
@@ -512,7 +512,7 @@ struct ValueBuffer {
     int32_t count;
 };
 
-void hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase_2(ValueBuffer* buffer, Allocator* allocator)
+void hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2(ValueBuffer* buffer, Allocator* allocator)
 {
     int32_t count = buffer->count;
     buffer->unk08 = 0;
@@ -524,7 +524,7 @@ void hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase_2(ValueBuffer* buffer, 
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase_2
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2
 
 // @f4 0x14179a3a0
 namespace ns_hkArrayBase_BuildWorkStruct_clearAndDeallocate {
@@ -555,7 +555,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }   // namespace ns_hkArrayBase_BuildWorkStruct_clearAndDeallocate
 
 // @f4 0x14179a3f0
-namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase_3 {
+namespace ns_hkArrayBase_clearAndDeallocate_TraverseHelper {
 // src: PC_PDB_2019 0x14179a3f0
 
 struct hkMemoryAllocator {
@@ -580,7 +580,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000u;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hknpHybridBroadPhase_3
+}   // namespace ns_hkArrayBase_clearAndDeallocate_TraverseHelper
 
 // @f4 0x14179a440
 namespace ns_hkArrayBase_OptimizeStruct_clearAndDeallocate {
@@ -725,7 +725,7 @@ template class hkArrayBase<BuildWorkStruct>;
 }   // namespace ns_hkArrayBase_BuildWorkStruct_expandOne
 
 // @f4 0x14179a5a0
-namespace ns_hkArrayBase_expandOne_hknpHybridBroadPhase {
+namespace ns_hkArrayBase_expandOne_LeafData {
 struct RecordArray;
 
 struct Object
@@ -741,14 +741,14 @@ struct EntryArray
 };
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-Object* hkArrayBase_expandOne_hknpHybridBroadPhase(EntryArray* array, void* lock)
+Object* hkArrayBase_expandOne_LeafData(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (RecordArray*)array, 0x200);
 
     return array->data + array->size++;
 }
-}   // namespace ns_hkArrayBase_expandOne_hknpHybridBroadPhase
+}   // namespace ns_hkArrayBase_expandOne_LeafData
 
 // @f4 0x14179a5f0
 namespace ns_hkArrayBase_pushBack_hknpHybridBroadPhase {
@@ -882,24 +882,24 @@ void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* lock, const 
 
 // @f4 0x14179a720
 namespace ns_hkArrayBase_reserve_hknpHybridBroadPhase {
-struct HashSlot_14179a7c0;
-struct HashTable_14179a7c0;
+struct HashSlotCopy;
+struct HashTableCopy;
 
-struct HashSlot_14179a720
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_14179a720
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_14179a7c0*,void*,HashTable_14179a7c0*,int,int);
+void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-HashSlot_14179a720* hkArrayBase_reserve_hknpHybridBroadPhase(HashTable_14179a720* table, HashSlot_14179a720* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_reserve_hknpHybridBroadPhase(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -907,7 +907,7 @@ HashSlot_14179a720* hkArrayBase_reserve_hknpHybridBroadPhase(HashTable_14179a720
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_14179a7c0*)slot, key, (HashTable_14179a7c0*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlotCopy*)slot, key, (HashTableCopy*)table, capacity, 8);
     }
     else
     {
@@ -919,10 +919,10 @@ HashSlot_14179a720* hkArrayBase_reserve_hknpHybridBroadPhase(HashTable_14179a720
 
 // @f4 0x14179a770
 namespace ns_hkArrayBase_BuildWorkStruct_reserve {
-struct HashSlot_14179a7c0;
-struct HashTable_14179a7c0;
-struct HashSlot_14179a720;
-struct HashTable_14179a720;
+struct HashSlotCopy;
+struct HashTableCopy;
+struct LocalHashSlot;
+struct LocalHashTable;
 
 struct HashSlot
 {
@@ -936,7 +936,7 @@ struct HashTable
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_14179a7c0*,void*,HashTable_14179a7c0*,int,int);
+void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
 HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
@@ -946,7 +946,7 @@ HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, 
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_14179a7c0*)((HashSlot_14179a720*)slot), key, (HashTable_14179a7c0*)((HashTable_14179a720*)table), capacity, 0x18);
+        hkArrayUtil_reserve((HashSlotCopy*)((LocalHashSlot*)slot), key, (HashTableCopy*)((LocalHashTable*)table), capacity, 0x18);
     }
     else
     {
@@ -957,13 +957,13 @@ HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, 
 }   // namespace ns_hkArrayBase_BuildWorkStruct_reserve
 
 // @f4 0x14179a7c0
-namespace ns_hkArrayBase_reserve_hknpHybridBroadPhase_2 {
-struct HashSlot_14179a7c0
+namespace ns_hkArrayBase_reserve_TraverseHelper {
+struct HashSlotCopy
 {
     uint32_t value;
 };
 
-struct HashTable_14179a7c0
+struct HashTableCopy
 {
     int unk00;
     int unk04;
@@ -971,9 +971,9 @@ struct HashTable_14179a7c0
     uint32_t count;
 };
 
-void hkArrayUtil_reserve(HashSlot_14179a7c0* slot, void* key, HashTable_14179a7c0* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlotCopy* slot, void* key, HashTableCopy* table, int capacity, int mode);
 
-HashSlot_14179a7c0* hkArrayBase_reserve_hknpHybridBroadPhase_2(HashTable_14179a7c0* table, HashSlot_14179a7c0* slot, void* key, int capacity)
+HashSlotCopy* hkArrayBase_reserve_TraverseHelper(HashTableCopy* table, HashSlotCopy* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -989,30 +989,30 @@ HashSlot_14179a7c0* hkArrayBase_reserve_hknpHybridBroadPhase_2(HashTable_14179a7
     }
     return slot;
 }
-}   // namespace ns_hkArrayBase_reserve_hknpHybridBroadPhase_2
+}   // namespace ns_hkArrayBase_reserve_TraverseHelper
 
 // @f4 0x14179a810
 namespace ns_hkArrayBase_hkRadixSort_SortData32_reserve {
-struct HashSlot_14179a7c0;
-struct HashTable_14179a7c0;
-struct HashSlot_14179a720;
-struct HashTable_14179a720;
+struct HashSlotCopy;
+struct HashTableCopy;
+struct LocalHashSlot;
+struct LocalHashTable;
 
-struct HashSlot_14179a810
+struct HashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_14179a810
+struct HashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_14179a7c0*,void*,HashTable_14179a7c0*,int,int);
+void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-HashSlot_14179a810* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable_14179a810* table, HashSlot_14179a810* slot, void* key, int capacity)
+HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -1020,7 +1020,7 @@ HashSlot_14179a810* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable_14179a8
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_14179a7c0*)((HashSlot_14179a720*)slot), key, (HashTable_14179a7c0*)((HashTable_14179a720*)table), capacity, 8);
+        hkArrayUtil_reserve((HashSlotCopy*)((LocalHashSlot*)slot), key, (HashTableCopy*)((LocalHashTable*)table), capacity, 8);
     }
     else
     {
@@ -1066,7 +1066,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
 }   // namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase
 
 // @f4 0x14179a8d0
-namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase_2 {
+namespace ns_hkArrayBase_setSize_TraverseHelper {
 class hkMemoryAllocator {};
 struct hkResult {
     int m_enum;
@@ -1098,7 +1098,7 @@ void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
     }
     m_size = n;
 }
-}   // namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase_2
+}   // namespace ns_hkArrayBase_setSize_TraverseHelper
 
 // @f4 0x14179a930
 namespace ns_hkArrayBase_hkRadixSort_SortData32_setSize {
@@ -1232,7 +1232,7 @@ struct Object
 void hkAlgorithm_insertionSort_hkAabb16(void*, int);
 void hkAabb16_setExtents(void*, void*, int);
 
-void buildLeafIncremental_hknpHybridBroadPhase(void* apArg1, Object* apArg2)
+void buildLeafIncremental(void* apArg1, Object* apArg2)
 {
     hkAabb16_setExtents(apArg1, &apArg2->m10, apArg2->m0);
     hkAlgorithm_insertionSort_hkAabb16(&apArg2->m10, apArg2->m0);
@@ -1240,11 +1240,11 @@ void buildLeafIncremental_hknpHybridBroadPhase(void* apArg1, Object* apArg2)
 }   // namespace ns_buildLeafIncremental
 
 // @f4 0x14179afd0
-namespace ns_hknpShapeQueryInterface_castRay_hknpHybridBroadPhase {
+namespace ns_hknpShapeQueryInterface_castRay_hknpCollisionQueryContext {
 // src: PC_PDB_2019 0x14179afd0
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern "C" const char string_92[];
+extern "C" const char str_Et[];
 
 struct hkMonitorStreamCommand
 {
@@ -1368,15 +1368,15 @@ void hknpShapeQueryInterface::castRay(
 	timer_begin(_timerStreamPtr56, "TtCastRay");
 	hknpShapeQueryInterface_setEOT(query.m_ray.getFraction(), &c->m_earlyOutThreshold);
 	targetShape.castRayImpl(queryContext, query, targetShapeFilterData, targetShapeInfo, c);
-	timer_begin(_timerStreamPtr56, string_92);
+	timer_begin(_timerStreamPtr56, str_Et);
 }
-}   // namespace ns_hknpShapeQueryInterface_castRay_hknpHybridBroadPhase
+}   // namespace ns_hknpShapeQueryInterface_castRay_hknpCollisionQueryContext
 
 // @f4 0x14179bb90
-namespace ns_hknpShapeQueryInterface_castShape_hknpHybridBroadPhase {
+namespace ns_hknpShapeQueryInterface_castShape_hknpShapeQueryInfo {
 extern "C" __declspec(dllimport) void *__stdcall TlsGetValue(unsigned long);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct TimerRecord
 {
     const char *name;
@@ -1482,9 +1482,9 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext *queryContext,
     queryToTarget._setMulInverseMul(*targetShapeInfo.m_shapeToWorld, *queryShapeInfo.m_shapeToWorld);
     hknpCollisionQueryDispatcherBase_castShape(queryContext->m_dispatcher, queryContext, query, queryShapeInfoWithFullTransform, &targetShape,
                   targetShapeFilterData, targetShapeInfo, queryToTarget, false, collector, startCollector);
-    monitor->timer(string_92);
+    monitor->timer(str_Et);
 }
-}   // namespace ns_hknpShapeQueryInterface_castShape_hknpHybridBroadPhase
+}   // namespace ns_hknpShapeQueryInterface_castShape_hknpShapeQueryInfo
 
 // @f4 0x14179bee0
 namespace ns_hkArray_int_hkContainerTempAllocator_clearAndDeallocate {
@@ -1563,7 +1563,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_unsigned_int_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x14179bfa0
-namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase {
+namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179bfa0)
 
 struct hkMemoryAllocator {
@@ -1598,10 +1598,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase
+}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase
 
 // @f4 0x14179c000
-namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_2 {
+namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2 {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c000)
 
 struct hkMemoryAllocator {
@@ -1636,10 +1636,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_2
+}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_uint_hkAabb16_hknpHybridBroadPhase_2
 
 // @f4 0x14179c060
-namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_3 {
+namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_hkAabb16_Node_hkContainerTempAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c060)
 
 struct hkMemoryAllocator {
@@ -1674,7 +1674,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_3
+}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridAabbTree_hkAabb16_Node_hkContainerTempAllocator
 
 // @f4 0x14179c0c0
 namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_clearAndDeallocate {
@@ -1715,7 +1715,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x14179c120
-namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_4 {
+namespace ns_hkArray_clearAndDeallocate_TraverseHelper {
 // src: PC_PDB_2019 0x1400653a0 (twin 0x14179c120)
 
 struct hkMemoryAllocator {
@@ -1750,7 +1750,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_4
+}   // namespace ns_hkArray_clearAndDeallocate_TraverseHelper
 
 // @f4 0x14179c180
 namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_clearAndDeallocate {
@@ -1791,7 +1791,7 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x14179c1e0
-namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_5 {
+namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerHeapAllocator {
 // src: PC_PDB_2019 0x140060630 (twin 0x14179c1e0)
 
 struct hkMemoryAllocator {
@@ -1826,7 +1826,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpHybridBroadPhase_5
+}   // namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerHeapAllocator
 
 // @f4 0x14179c240
 namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_clearAndDeallocate {
@@ -2052,7 +2052,7 @@ template BuildWorkStruct& hkArray<BuildWorkStruct, hkContainerTempAllocator>::ex
 }   // namespace ns_hkArray_BuildWorkStruct_hkContainerTempAllocator_expandOne
 
 // @f4 0x14179c500
-namespace ns_hkArray_expandOne_hknpHybridBroadPhase {
+namespace ns_hkArray_expandOne_LeafData {
 struct Record
 {
     uint64_t unk00;
@@ -2132,14 +2132,14 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, RecordArray* array, uint32_t count);
 
-Record* hkArray_expandOne_hknpHybridBroadPhase(RecordArray* array)
+Record* hkArray_expandOne_hknpHybridAabbTree(RecordArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x200);
 
     return array->data + array->size++;
 }
-}   // namespace ns_hkArray_expandOne_hknpHybridBroadPhase
+}   // namespace ns_hkArray_expandOne_LeafData
 
 // @f4 0x14179c570
 namespace ns_TraverseHelper_unsigned_int_unsigned_int_hkAabb16_fillAndReturn {
@@ -2458,7 +2458,7 @@ void hknpBroadPhase::optimize(hknpBody* bodyBuffer)
 }   // namespace ns_hknpBroadPhase_optimize
 
 // @f4 0x14179dbb0
-namespace ns_hkArrayBase_popBack_hknpHybridBroadPhase {
+namespace ns_hkArrayBase_popBack_hknpHybridAabbTree {
 // src: PC_PDB_2019 0x14179dbb0  void hkArrayBase<OptimizeStruct>::popBack(int numToRemove)
 struct hkArrayBase
 {
@@ -2471,7 +2471,7 @@ void hkArrayBase::popBack(int numToRemove)
 {
     size -= numToRemove;
 }
-}   // namespace ns_hkArrayBase_popBack_hknpHybridBroadPhase
+}   // namespace ns_hkArrayBase_popBack_hknpHybridAabbTree
 
 // @f4 0x14179dbc0
 namespace ns_hkArrayBase_BuildWorkStruct_popBack {

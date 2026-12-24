@@ -652,16 +652,16 @@ public:
 extern unsigned long long appTimer_uiLastTime;   // src: reasoned, the timer's current time
 extern float appTimer_fDelta;                // src: reasoned, the frame's time delta
 extern float appTimer_fRealTimeDelta;                // src: reasoned, the frame's real time delta
-extern float fCellAppTime_2;                // src: reasoned, the global update time
+extern float fCellAppTime;                // src: reasoned, the global update time
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;         // src: reasoned, the screen width
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;         // src: reasoned, the screen height
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;        // PlayerCamera singleton
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;        // PlayerCamera singleton
 extern PlayerCharacter* pPlayer_2;     // player singleton
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;      // UIMessageQueue singleton
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;      // UIMessageQueue singleton
 
 // BSTSingletonSDM<T>::pinstanceS (not bound by name in the symbol map)
-inline PlayerCamera* PlayerCamera::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_6; }
-inline UIMessageQueue* UIMessageQueue::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_35; }
+inline PlayerCamera* PlayerCamera::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
+inline UIMessageQueue* UIMessageQueue::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_UIMessageQueue; }
 
 extern SettingT<INISettingCollection> sLanguage;
 extern SettingT<INISettingCollection> fBookPosHeightPercentage;
@@ -739,7 +739,7 @@ public:
 
 } // namespace
 
-extern LocationRotationInterpolator BookMovement_2;   // `anonymous namespace'::BookMovement
+extern LocationRotationInterpolator BookMovement;   // `anonymous namespace'::BookMovement
 
 // src: PC_PDB_2019 0x141257b90
 UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
@@ -783,7 +783,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
             if (arMessage.Menu.pData == InterfaceStrings::QTopMenu().pData) {
                 PlayerCamera::GetSingleton()->Update();
                 pPlayer_2->UpdateAnimation(appTimer_fRealTimeDelta);
-                NiUpdateData update(fCellAppTime_2, 1);
+                NiUpdateData update(fCellAppTime, 1);
                 NiPointer<NiNode> pcamroot;
                 PlayerCamera::GetSingleton()->GetCameraRoot(pcamroot);
                 if (pcamroot) {
@@ -794,7 +794,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
                 pPlayer_2->Get3D(true)->Update(update);
             }
 
-            if (bCloseMenu && BookMovement_2.IsFinished()) {
+            if (bCloseMenu && BookMovement.IsFinished()) {
                 UIMessageQueue* pqueue = UIMessageQueue::GetSingleton();
                 pqueue->AddMessage(InterfaceStrings::QBookMenu(), kHide);
             } else {
@@ -808,23 +808,23 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
                     NiMatrix3 rotMat = NiMatrix3_IDENTITY;
                     rotMat.FromEulerAnglesXYZ(1.5707964f, 3.1415927f, 0.0f);
                     const float fopenTime = fBookOpenTime.uValue.f;
-                    BookMovement_2.StartInterpolation(BookMenu_BookLoc, BookMenu_BookRot, newLoc, rotMat, 0.0f, 1.0f, BookMenu_fScale, 1.0f,
+                    BookMovement.StartInterpolation(BookMenu_BookLoc, BookMenu_BookRot, newLoc, rotMat, 0.0f, 1.0f, BookMenu_fScale, 1.0f,
                                                      LocationRotationInterpolator::LIT_EASE_IN_OUT, fopenTime);
                 }
 
                 if (uiStartAnimating <= 5) {
                     ++uiStartAnimating;
                 } else {
-                    BookMovement_2.GetPercent();
-                    if (!BookMovement_2.IsFinished()) {
-                        spBookModel->m_kLocal.m_fScale = fabsf(BookMovement_2.GetScale());
+                    BookMovement.GetPercent();
+                    if (!BookMovement.IsFinished()) {
+                        spBookModel->m_kLocal.m_fScale = fabsf(BookMovement.GetScale());
                         NiQuaternion rot;
-                        BookMovement_2.GetRotation(rot);
+                        BookMovement.GetRotation(rot);
                         rot.ToRotation(spBookModel->m_kLocal.m_Rotate);
                         NiPoint3 kloc;
-                        BookMovement_2.GetLocation(kloc);
+                        BookMovement.GetLocation(kloc);
                         if (!bNote)
-                            spBookModel->m_kLocal.m_Translate = kloc - BookMovement_2.GetOffsetMult() *
+                            spBookModel->m_kLocal.m_Translate = kloc - BookMovement.GetOffsetMult() *
                                                                            (spBookModel->m_kWorldBound.m_kCenter - spBookModel->m_kLocal.m_Translate);
                         else
                             spBookModel->m_kLocal.m_Translate = kloc;

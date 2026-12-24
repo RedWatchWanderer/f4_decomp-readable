@@ -31,7 +31,7 @@ struct PathBuffer {
 const void* bnet_User_GetId(const void* account);
 PathBuffer bnet_AccountUtil_GenerateDeletionUrl(const char* format, const void* arg);
 
-namespace bnet_HttpRequest_ctor {
+namespace bnet_HttpRequest_ctor_bnet_std {
 
 struct Request {
     Request(int method, const void* host, const char* path, int flags, const void* extra, bool b);
@@ -39,12 +39,12 @@ struct Request {
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
     void bnet_BaseHttpRequest_AddContentType(const char* contentType);
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const void* account);
+    void bnet_BaseHttpRequest_AddUserToken_User(const void* account);
 };
 
 }
 
-struct AccountDeletionRequest : bnet_HttpRequest_ctor::Request {
+struct AccountDeletionRequest : bnet_HttpRequest_ctor_bnet_std::Request {
     AccountDeletionRequest(const void* host, const void* account, const void* extra);
 };
 
@@ -56,7 +56,7 @@ AccountDeletionRequest::AccountDeletionRequest(const void* host, const void* acc
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
     bnet_BaseHttpRequest_AddContentType("application/json");
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(account);
+    bnet_BaseHttpRequest_AddUserToken_User(account);
 }
 
 }

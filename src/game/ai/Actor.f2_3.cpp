@@ -2,127 +2,110 @@
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-#include "havok_base.h"
-#include "NiPoint3.h"
-#include "TESForm.h"
-#include "BSTArray.h"
-extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[16 * 4]; }
+extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Actor[64];
 
-// @f4 0x140d77fd0
+// @f4 0x140d866a0
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_Actor_ForceUpdateCCPitchAndRollUsingNavmesh {
+namespace ns_Actor_GetHeight {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_Actor
 
 
-template <class T, class A> class BSTArray;
+class NiPoint3 {
+public:
+    float x, y, z;
+};
 
-class BSPathingLocation {
+extern "C" const float fHk2BSScaleSC_Actor;
+
+class bhkNPCollisionObject {
 public:
-    ~BSPathingLocation();
-    NiPoint3 Location;
-    const class BSNavmeshInfo *pNavMesh;
-    const BSTArray<const BSNavmeshInfo *, BSTArrayHeapAllocator> *pNavMeshes;
-    class BSPathingCell *spCell;
-    unsigned short usTriangle;
-    unsigned char uiFlags, uiClientData;
+    bool GetAabb(hkAabb&) const;
 };
-extern void hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(hkVector4f *, const hkMatrix3f &, const hkVector4f &) throw();
-extern void hkQuaternionf_setAxisAngle_hkVector4f_float(hkQuaternionf *, const hkVector4f &, float) throw();
-class Actor;
-class BSPathing {
-public:
-    bool GetNavmeshNormalForLocation(BSPathingLocation &aLocation, NiPoint3 &aRetNormal) throw();
-};
-class Pathing : public BSPathing {
-public:
-    BSPathingLocation MakePathingLocation(const Actor *apActor);
-};
-class bhkCharacterController {
-public:
-    struct VTable {
-        void (*baseMethods[55])();
-        void (*GetTransform)(bhkCharacterController *, hkTransformf &);
-    };
-    const VTable *vtable;
-    char motionState[0x1e0 - sizeof(void *)];
-    hkVector4f hkSupportNorm;
-    char collisionState[0x300 - 0x1f0];
-    unsigned iFlags;
-    char movementTimers[0x314 - 0x304];
-    float fCalculatePitchTimer;
-    char movementState[0x334 - 0x318];
-    float fPitchAngle, fRollAngle;
-    void GetTransform(hkTransformf &transf) throw() { vtable->GetTransform(this, transf); }
-    bool HasFlag(unsigned bit) const { return ((iFlags >> bit) & 1) != 0; }
-    void ApplyRotation(const hkQuaternionf &arRotZ, bool abForceWarp) throw();
-};
+
+enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0 };
+
 class AIProcess {
 public:
-    bhkCharacterController *GetCharController();
+    float GetActorHeight() const;
+    void SetActorHeight(float);
+    bhkNPCollisionObject* GetPoseBound() const;
+    PROCESS_TYPE GetProcessType() const { return static_cast<PROCESS_TYPE>(processLevel); }
+
+private:
+    char beforeProcessLevel[0xdf];
+    uint8_t processLevel;
 };
-struct __declspec(align(16)) OBJ_REFR {
-    NiPoint3 Angle;
-    float anglePadding;
-    NiPoint3 Location;
-    float locationPadding;
-    class TESBoundObject *pObjectReference;
-};
-class TESObjectREFR : public TESForm {
+
+class TESObjectREFR {
 public:
-    char referenceState[0xc0 - sizeof(TESForm)];
-    OBJ_REFR data;
+    float GetScale() const;
+
+protected:
+    struct VTable {
+        void* beforeBounds[0x498 / sizeof(void*)];
+        const NiPoint3& (*GetBoundMin)(const TESObjectREFR*, NiPoint3&);
+        const NiPoint3& (*GetBoundMax)(const TESObjectREFR*, NiPoint3&);
+    };
+    const VTable* Methods() const { return *reinterpret_cast<const VTable* const*>(this); }
+    const NiPoint3& GetBoundMin(NiPoint3& bound) const { return Methods()->GetBoundMin(this, bound); }
+    const NiPoint3& GetBoundMax(NiPoint3& bound) const { return Methods()->GetBoundMax(this, bound); }
 };
+
 class Actor : public TESObjectREFR {
 public:
-    char actorState[0x300 - sizeof(TESObjectREFR)];
-    AIProcess *currentProcess;
-    void ForceUpdateCCPitchAndRollUsingNavmesh();
-};
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
-extern float bhkCharacterController_fMaxSlopeDefaultS, bhkCharacterController_fCalculatePitchTimeOut, DEG_TO_RAD_Actor;
-extern const hkVector4f bhkCharacterController_UpVecSC;
-inline float ClampAngle(float value, float low, float high) {
-    if (value > high) value = high;
-    else if (value < low) value = low;
-    return value;
-}
+    float GetHeight() const;
 
-// src: PC_PDB_2019 0x140d77fd0
-void Actor::ForceUpdateCCPitchAndRollUsingNavmesh() {
-    if (!currentProcess) return;
-    bhkCharacterController *controller = currentProcess->GetCharController();
-    if (!controller || !(controller->iFlags & 0x6000000)) return;
-    BSPathingLocation loc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(this);
-    NiPoint3 navmeshNorm;
-    if (BSTSingletonSDMBase_pinstanceS_3->GetNavmeshNormalForLocation(loc, navmeshNorm)) {
-        hkVector4f navmeshNormHK;
-        navmeshNormHK(0) = navmeshNorm.x;
-        navmeshNormHK(1) = navmeshNorm.y;
-        navmeshNormHK(2) = navmeshNorm.z;
-        navmeshNormHK(3) = 0.0f;
-        controller->hkSupportNorm = navmeshNormHK;
-        controller->fCalculatePitchTimer = bhkCharacterController_fCalculatePitchTimeOut;
-        hkTransformf transf;
-        controller->GetTransform(transf);
-        float maxTilt = DEG_TO_RAD_Actor * bhkCharacterController_fMaxSlopeDefaultS;
-        hkVector4f rotDir;
-        hkVector4f_setRotatedInverseDir_hkMatrix3f_hkVector4f(&rotDir, transf.getRotation(), navmeshNormHK);
-        if (controller->HasFlag(26)) {
-            float roll = -1.0f * rotDir.getComponent(0).getReal();
-            float low = -maxTilt;
-            if (roll > maxTilt) roll = maxTilt;
-            else if (roll < low) roll = low;
-            controller->fRollAngle = roll;
+private:
+    enum KNOCK_STATE { kRagdoll = 5, kRagdollPose = 8 };
+    bool ShouldBeRagdolled() const
+    {
+        if (static_cast<uint8_t>(actorFlags >> 18) & 1) {
+            const unsigned state = (actorState >> 21) & 0xf;
+            if (state == kRagdollPose)
+                return true;
+            return state == kRagdoll;
         }
-        if (controller->HasFlag(25))
-            controller->fPitchAngle = ClampAngle(rotDir.getComponent(1).getReal(), -maxTilt, maxTilt);
-        hkQuaternionf hkrot;
-        hkQuaternionf_setAxisAngle_hkVector4f_float(&hkrot, bhkCharacterController_UpVecSC, -data.Angle.z);
-        bool wasSet = controller->HasFlag(17);
-        controller->iFlags |= 1u << 17;
-        controller->ApplyRotation(hkrot, true);
-        if (!wasSet) controller->iFlags &= ~(1u << 17);
+        return false;
     }
+    PROCESS_TYPE GetCurrentProcessType() const
+    {
+        return currentProcess ? currentProcess->GetProcessType() : kInvalidProcess;
+    }
+
+    char beforeActorState[0x130];
+    uint32_t actorState;
+    char beforeActorFlags[0x2d0 - 0x134];
+    uint32_t actorFlags;
+    char beforeCurrentProcess[0x300 - 0x2d4];
+    AIProcess* currentProcess;
+};
+
+// src: PC_PDB_2019 0x140d866a0
+float Actor::GetHeight() const
+{
+    struct Bounds {
+        NiPoint3 upper;
+        NiPoint3 lower;
+    } referenceBounds;
+    if (GetCurrentProcessType() == kHighProcess) {
+        float height = currentProcess->GetActorHeight();
+        if (height == 0.0f) {
+            const float extent = GetBoundMax(referenceBounds.upper).z - GetBoundMin(referenceBounds.lower).z;
+            height = GetScale() * extent;
+            currentProcess->SetActorHeight(height);
+        } else if (ShouldBeRagdolled() && currentProcess) {
+            const bhkNPCollisionObject* poseBound = currentProcess->GetPoseBound();
+            hkAabb bounds;
+            if (poseBound && poseBound->GetAabb(bounds)) {
+                hkVector4 extent;
+                bounds.getExtents(extent);
+                height = extent.getComponent(2).getReal() * fHk2BSScaleSC_Actor;
+            }
+        }
+        return height;
+    }
+    const float extent = GetBoundMax(referenceBounds.lower).z - GetBoundMin(referenceBounds.upper).z;
+    return GetScale() * extent;
 }
-}   // namespace ns_Actor_ForceUpdateCCPitchAndRollUsingNavmesh
+}   // namespace ns_Actor_GetHeight
 #pragma pop_macro("HK_MASKTOCMP_F")

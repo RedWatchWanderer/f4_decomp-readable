@@ -12,7 +12,7 @@ extern "C" const __declspec(align(16)) int hkVector4fComparison_maskToComparison
 namespace ns_JetpackEffect_JetpackStart {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_JetpackEffect
 
-extern void BSFixedString_ctor_void(BSFixedString*);
+extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 class Actor;
 class BGSAction;
@@ -52,8 +52,8 @@ public:
     const TESIdleForm* pAnimObjIdle;
     unsigned uiSequenceIndex;
     ActionOutput() {
-        BSFixedString_ctor_void(&AnimEvent);
-        BSFixedString_ctor_void(&TargetAnimEvent);
+        BSFixedString_ctor(&AnimEvent);
+        BSFixedString_ctor(&TargetAnimEvent);
         iResult = 0;
         pSequence = 0;
         pAnimObjIdle = 0;

@@ -1,5 +1,6 @@
 // Functions of bsshader/BSLightingShaderPropertyFloatController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <string.h>
 #include <xmmintrin.h>
 #include <new>
@@ -8,7 +9,7 @@
 
 // @f4 0x1428c4710
 namespace ns_BSLightingShaderPropertyFloatController_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -18,8 +19,8 @@ extern const void* const BSLightingShaderPropertyFloatController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -165,15 +166,15 @@ namespace ns_BSLightingShaderPropertyFloatController_LinkObject {
 struct BSLightingShaderPropertyFloatController;
 struct NiStream;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) throw();
 
 void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) {
     const unsigned int kShaderControllerContext = 0x1C;
-    const unsigned int previousContext = etMemContextS_2;
-    etMemContextS_2 = kShaderControllerContext;
+    const unsigned int previousContext = etMemContextS;
+    etMemContextS = kShaderControllerContext;
     NiFloatInterpController_LinkObject(controller, stream);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LinkObject
 
@@ -240,13 +241,9 @@ void BSLightingShaderPropertyFloatController_IsEqual(void)
 // @f4 0x1428c4930
 namespace ns_BSLightingShaderPropertyFloatController_CreateObject {
 // The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -278,8 +275,8 @@ struct BSLightingShaderPropertyFloatController : ObjectBase {
 // Sets the thread's allocation context for a scope.  src: reasoned name
 struct ContextScope {
     uint32_t saved;
-    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    explicit ContextScope(uint32_t id) : saved(etMemContextS) { etMemContextS = id; }
+    ~ContextScope() { etMemContextS = saved; }
 };
 
 // Creates a BSLightingShaderPropertyFloatController with the thread context set to 0x3b.
@@ -576,55 +573,55 @@ void CreateNS_BSLightingShaderPropertyFloatController_Create(void)
 }   // namespace ns_CreateNS_BSLightingShaderPropertyFloatController_Create
 
 // @f4 0x1428c4cf0
-namespace ns_lambda_fb905be0_ctor {
+namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_fb905be0_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_fb905be0_ctor
+}   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_ctor
 
 // @f4 0x1428c4d00
-namespace ns_lambda_fb905be0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_fb905be0_operator_call(unsigned int* apValue, void** appObject)
+bool BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_fb905be0_operator_call
+}   // namespace ns_BSLightingShaderPropertyFloatController_lambda_fb905be0_operator_call
 
 // @f4 0x1428c4d90
-namespace ns_lambda_63340f6c_operator_call {
+namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_63340f6c_operator_call(void*, void** handle)
+bool BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_63340f6c_operator_call
+}   // namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_operator_call
 
 // @f4 0x1428c4db0
-namespace ns_lambda_63340f6c_helper_func_cdecl {
+namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl {
 struct ResourceRegistry;
 struct ResourceEntry;
 
-extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_23;
+extern ResourceRegistry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(ResourceRegistry*, ResourceEntry* const&);
 
-bool lambda_63340f6c_helper_func_cdecl(ResourceEntry* const& entry)
+bool BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl(ResourceEntry* const& entry)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, entry);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, entry);
     return true;
 }
-}   // namespace ns_lambda_63340f6c_helper_func_cdecl
+}   // namespace ns_BSLightingShaderPropertyFloatController_lambda_63340f6c_helper_func_cdecl
 
 // @f4 0x1428c4de0
 namespace ns_BSLightingShaderPropertyFloatController_dtor {
@@ -733,7 +730,7 @@ class NiRTTI;
 class BSLightingShaderPropertyFloatController;
 extern const NiRTTI BSLightingShaderPropertyFloatController_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSLightingShaderPropertyFloatController_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSLightingShaderPropertyFloatController_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSLightingShaderPropertyFloatController_GetRTTI(const BSLightingShaderPropertyFloatController*)
 {
     return &BSLightingShaderPropertyFloatController_ms_RTTI;
@@ -848,3 +845,18 @@ void BSLightingShaderPropertyFloatController_SetType(UnkObject* self, int value)
     self->unk50 = value;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_SetType
+
+// @f4 0x142b4fb60
+namespace ns_init_BSLightingShaderPropertyFloatController_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSLightingShaderPropertyFloatController_ms_RTTI;
+extern TypeInfo NiFloatInterpController_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSLightingShaderPropertyFloatController type by name.  src: STRING "BSLightingShaderPropertyFloatController"
+void init_BSLightingShaderPropertyFloatController_ms_RTTI()
+{
+    NiRTTI_ctor(&BSLightingShaderPropertyFloatController_ms_RTTI, "BSLightingShaderPropertyFloatController", &NiFloatInterpController_ms_RTTI);
+}
+}   // namespace ns_init_BSLightingShaderPropertyFloatController_ms_RTTI

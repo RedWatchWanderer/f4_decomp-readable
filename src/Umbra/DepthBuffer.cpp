@@ -9,8 +9,8 @@
 
 // @f4 0x1428fe4d0
 namespace ns_Umbra_DepthBuffer_ctor {
-// src: reasoned names (neither class is named by RTTI or strings). WriteBackListOwner1428fe4d0 is the
-// constructor counterpart to WriteBackListOwner1428fea30 (destructor at 0x1428fea30) in the Umbra region:
+// src: reasoned names (neither class is named by RTTI or strings). WriteBackListOwner is the
+// constructor counterpart to LocalWriteBackListOwner (destructor at 0x1428fea30) in the Umbra region:
 // it initializes the owner pointer, count, load factor, and two 0x18-byte write-back entries at +0x18
 // (element constructor 0x1428fe4b0, element destructor 0x1428fea10), then clears the first entry's link.
 
@@ -37,21 +37,21 @@ typedef Umbra_DepthBuffer_CachedBlockRow_dtor::Entry WriteBackEntry;
 typedef void (*WriteBackEntryOp)(WriteBackEntry*);
 extern void Umbra_DepthBuffer_CachedBlockRow_dtor_address(WriteBackEntry*);
 
-struct WriteBackListOwner1428fe4d0
+struct WriteBackListOwner
 {
     void* owner;                        // +0x00
     uint64_t count;                     // +0x08
     float loadFactor;                   // +0x10
     WriteBackEntry entries[2];  // +0x18
 
-    WriteBackListOwner1428fe4d0(void* initialOwner);
+    WriteBackListOwner(void* initialOwner);
     inline void ClearPendingEntry(WriteBackEntry* entry);
 };
 
 // Q14: ClearPendingEntry is defined inline below the constructor so the front-end lays out the exception
 // frame and unwind state for `entries` before the optimizer inlines and folds away the null branch,
 // matching the original's EH state store, post-call nop, and omitted `this` home store.
-WriteBackListOwner1428fe4d0::WriteBackListOwner1428fe4d0(void* initialOwner)
+WriteBackListOwner::WriteBackListOwner(void* initialOwner)
     : owner(initialOwner)
     , count(0)
     , loadFactor(1.0f)
@@ -60,7 +60,7 @@ WriteBackListOwner1428fe4d0::WriteBackListOwner1428fe4d0(void* initialOwner)
     ClearPendingEntry(0);
 }
 
-inline void WriteBackListOwner1428fe4d0::ClearPendingEntry(WriteBackEntry* entry)
+inline void WriteBackListOwner::ClearPendingEntry(WriteBackEntry* entry)
 {
     if (entry)
         Umbra_DepthBuffer_CachedBlockRow_dtor_address(entry);
@@ -90,20 +90,20 @@ struct HeldEntry
 };
 
 // Owner of the two-entry write-back list.
-struct WriteBackListOwner1428fea30
+struct LocalWriteBackListOwner
 {
     void* unk00;
     void* unk08;
     void* unk10;
     WriteBack_Umbra_DepthBuffer_CachedBlockRow_dtor entries[2];   // +0x18
-    ~WriteBackListOwner1428fea30();
+    ~LocalWriteBackListOwner();
 };
 
 // Destroys the list through the eh vector destructor iterator (two elements of 0x18 bytes).
 // Q14: the scope object is what leaves the compiled destructor its exception frame (the state variable and an
 // unwind entry for the list) while no other code remains: the scope object's destructor is defined below, so the
 // frame is laid out first and its call then folds away, as in the original.
-WriteBackListOwner1428fea30::~WriteBackListOwner1428fea30()
+LocalWriteBackListOwner::~LocalWriteBackListOwner()
 {
     HeldEntry held;
     held.entry = 0;

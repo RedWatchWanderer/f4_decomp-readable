@@ -6,11 +6,11 @@ namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
 // NiPSysFieldAttenuationCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor_void(void* self);
+void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -22,8 +22,8 @@ struct NiCloningProcess;
 
 struct ContextSave_NiPSysFieldAttenuationCtlr_CreateClone
 {
-	explicit ContextSave_NiPSysFieldAttenuationCtlr_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysFieldAttenuationCtlr_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -41,7 +41,7 @@ NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* sel
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysFieldAttenuationCtlr), 0, false);
 	NiPSysFieldAttenuationCtlr* clone;
 	if (memory) {
-		NiPSysModifierFloatCtlr_ctor_void(memory);
+		NiPSysModifierFloatCtlr_ctor(memory);
 		clone = (NiPSysFieldAttenuationCtlr*)memory;
 		clone->vtbl = &NiPSysFieldAttenuationCtlr_vftable;
 	} else
@@ -139,18 +139,18 @@ CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char()
 }   // namespace ns_NiPSysFieldAttenuationCtlr_ctor_char
 
 // @f4 0x141c71e50
-namespace ns_NiPSysFieldAttenuationCtlr_ctor_void {
+namespace ns_NiPSysFieldAttenuationCtlr_ctor {
 struct DispatchObject { const void* dispatch; };
 extern const char NiPSysFieldAttenuationCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_void(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor(DispatchObject* self);
 
-DispatchObject* NiPSysFieldAttenuationCtlr_ctor_void(DispatchObject* self)
+DispatchObject* NiPSysFieldAttenuationCtlr_ctor(DispatchObject* self)
 {
-    NiPSysModifierFloatCtlr_ctor_void(self);
+    NiPSysModifierFloatCtlr_ctor(self);
     self->dispatch = NiPSysFieldAttenuationCtlr_vftable;
     return self;
 }
-}   // namespace ns_NiPSysFieldAttenuationCtlr_ctor_void
+}   // namespace ns_NiPSysFieldAttenuationCtlr_ctor
 
 // @f4 0x141c71e80
 namespace ns_NiPSysFieldAttenuationCtlr_InterpTargetIsCorrectType {

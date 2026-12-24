@@ -122,47 +122,47 @@ bool HUDFatigueWarning::CanBeVisible() const {
 }   // namespace ns_HUDFatigueWarning_CanBeVisible
 
 // @f4 0x140a34cd0
-namespace ns_lambda_d7100306_operator_call {
+namespace ns_HUDFatigueWarning_lambda_d7100306_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d7100306_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDFatigueWarning_lambda_d7100306_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_d7100306_operator_call
+}   // namespace ns_HUDFatigueWarning_lambda_d7100306_operator_call
 
 // @f4 0x140a34d50
-namespace ns_lambda_b72ab3b8_operator_call {
+namespace ns_HUDFatigueWarning_lambda_b72ab3b8_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b72ab3b8_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDFatigueWarning_lambda_b72ab3b8_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_b72ab3b8_operator_call
+}   // namespace ns_HUDFatigueWarning_lambda_b72ab3b8_operator_call
 
 // @f4 0x140a34de0
-namespace ns_lambda_fd22ce1c_operator_call {
+namespace ns_HUDFatigueWarning_lambda_fd22ce1c_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -170,26 +170,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fd22ce1c_operator_call(void* context, ManagedObject* const& object)
+bool HUDFatigueWarning_lambda_fd22ce1c_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fd22ce1c_operator_call
+}   // namespace ns_HUDFatigueWarning_lambda_fd22ce1c_operator_call
 
 // @f4 0x140a34e30
-namespace ns_lambda_fd22ce1c_helper_func_cdecl {
+namespace ns_HUDFatigueWarning_lambda_fd22ce1c_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -197,57 +197,57 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fd22ce1c_helper_func_cdecl(ManagedObject* const& object)
+bool HUDFatigueWarning_lambda_fd22ce1c_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fd22ce1c_helper_func_cdecl
+}   // namespace ns_HUDFatigueWarning_lambda_fd22ce1c_helper_func_cdecl
 
 // @f4 0x140a34eb0
-namespace ns_lambda_410b7ab8_operator_call {
+namespace ns_HUDFatigueWarning_lambda_410b7ab8_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_410b7ab8_operator_call(void*, void** handle)
+bool HUDFatigueWarning_lambda_410b7ab8_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_410b7ab8_operator_call
+}   // namespace ns_HUDFatigueWarning_lambda_410b7ab8_operator_call
 
 // @f4 0x140a34ed0
-namespace ns_lambda_410b7ab8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDFatigueWarning_lambda_410b7ab8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_410b7ab8_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDFatigueWarning_lambda_410b7ab8_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_410b7ab8_helper_func_cdecl
+}   // namespace ns_HUDFatigueWarning_lambda_410b7ab8_helper_func_cdecl
 
 // @f4 0x140a34f80
-namespace ns_Find_HUDFatigueWarning {
+namespace ns_Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDFatigueWarning(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -256,17 +256,17 @@ int32_t Find_HUDFatigueWarning(BSTPointerArray* array, void* const* key, uint32_
     }
     return index;
 }
-}   // namespace ns_Find_HUDFatigueWarning
+}   // namespace ns_Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
 // @f4 0x140a34fd0
-namespace ns_Find_HUDFatigueWarning_2 {
+namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDFatigueWarning_2(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -276,16 +276,16 @@ int32_t Find_HUDFatigueWarning_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDFatigueWarning_2
+}   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35020
-namespace ns_Find_HUDFatigueWarning_3 {
+namespace ns_Find_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_HUDFatigueWarning_3(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -294,17 +294,17 @@ int32_t Find_HUDFatigueWarning_3(BSTPointerArray* array, void* const* key, uint3
     }
     return index;
 }
-}   // namespace ns_Find_HUDFatigueWarning_3
+}   // namespace ns_Find_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
 // @f4 0x140a35070
-namespace ns_Find_HUDFatigueWarning_4 {
+namespace ns_Find_BSTEventSink_DisplayFatigueWarningEvent {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_HUDFatigueWarning_4(PointerArray* array, void* const& item)
+int32_t Find_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -314,94 +314,94 @@ int32_t Find_HUDFatigueWarning_4(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_HUDFatigueWarning_4
+}   // namespace ns_Find_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a350c0
-namespace ns_BSTSingletonSDM_InitSDM_HUDFatigueWarning {
+namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_58;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_158;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDFatigueWarning(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_158) {
-        BSTSingletonSDMBase_pinstanceS_158 = BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(&BSTSingletonSDMOpStaticBuffer_cBuffer_58, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDFatigueWarning
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a350f0
-namespace ns_BSTSingletonSDM_InitSDM_HUDFatigueWarning_2 {
+namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_57;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_157;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDFatigueWarning_2(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_157) {
-        BSTSingletonSDMBase_pinstanceS_157 = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_57, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_HUDFatigueWarning_2
+}   // namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35120
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDFatigueWarning {
+namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_58;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_158;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDFatigueWarning(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_158) {
-        BSTSingletonSDMBase_pinstanceS_158 = BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(&BSTSingletonSDMOpStaticBuffer_cBuffer_58, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDFatigueWarning
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35150
-namespace ns_BSTSingletonSDMBase_InitSDM_HUDFatigueWarning_2 {
+namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DisplayFatigueWarningEvent {
 struct LazyStatic;
 struct LazyResult;
 struct LazyArgument;
 
 LazyResult* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
 
-extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_57;   // the static object
-extern LazyResult* BSTSingletonSDMBase_pinstanceS_157;  // the cached result
+extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent;   // the static object
+extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDFatigueWarning_2(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_DisplayFatigueWarningEvent(LazyArgument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_157) {
-        BSTSingletonSDMBase_pinstanceS_157 = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_57, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, argument);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_HUDFatigueWarning_2
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_DisplayFatigueWarningEvent
 
 // @f4 0x140a35180
-namespace ns_IsInArray_HUDFatigueWarning {
+namespace ns_IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -409,7 +409,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_HUDFatigueWarning(PointerArray* array, void** key) {
+bool IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -418,10 +418,10 @@ bool IsInArray_HUDFatigueWarning(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDFatigueWarning
+}   // namespace ns_IsInArray_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
 // @f4 0x140a351e0
-namespace ns_IsInArray_HUDFatigueWarning_2 {
+namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -429,7 +429,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_HUDFatigueWarning_2(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -438,10 +438,10 @@ bool IsInArray_HUDFatigueWarning_2(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDFatigueWarning_2
+}   // namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35240
-namespace ns_IsInArray_HUDFatigueWarning_3 {
+namespace ns_IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -449,7 +449,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_HUDFatigueWarning_3(PointerArray* array, void** key) {
+bool IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -458,10 +458,10 @@ bool IsInArray_HUDFatigueWarning_3(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDFatigueWarning_3
+}   // namespace ns_IsInArray_DisplayFatigueWarningEvent_ArrayEqualFunctor
 
 // @f4 0x140a352a0
-namespace ns_IsInArray_HUDFatigueWarning_4 {
+namespace ns_IsInArray_BSTEventSink_DisplayFatigueWarningEvent {
 // Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -469,7 +469,7 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_HUDFatigueWarning_4(PointerArray* array, void** key) {
+bool IsInArray_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* array, void** key) {
     int index = -1;
     for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -478,7 +478,7 @@ bool IsInArray_HUDFatigueWarning_4(PointerArray* array, void** key) {
     }
     return index != -1;
 }
-}   // namespace ns_IsInArray_HUDFatigueWarning_4
+}   // namespace ns_IsInArray_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a35300
 namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_DisplayFatigueWarningEvent {
@@ -493,52 +493,52 @@ struct Source {
 };
 
 // The lazily created manager, the source it is built from, and the creator.
-extern Manager* BSTSingletonSDMBase_pinstanceS_158;
-extern Source* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_58[];
-Manager* BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(void* storage, void* source);
+extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
+extern Source* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent[];
+Manager* BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(void* storage, void* source);
 void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(void* items, void* item);
 
 // Add `item` to the manager, creating the manager on first use.
 void BSTGlobalEvent_Notify_BSTValueRequestEvent_DisplayFatigueWarningEvent(void* item)
 {
-    Manager* manager = BSTSingletonSDMBase_pinstanceS_158;
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
     if (manager == NULL)
     {
-        manager = BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(BSTSingletonSDMOpStaticBuffer_cBuffer_58, BSTSingletonSDMBase_pinstanceS_8->data);
-        BSTSingletonSDMBase_pinstanceS_158 = manager;
+        manager = BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->data);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = manager;
     }
     BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(manager->items, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a353c0
-namespace ns_BSTArray_ctor_HUDFatigueWarning {
+namespace ns_BSTArray_ctor_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDFatigueWarning(Obj* self)
+Obj* BSTArray_ctor_BSTValueRequestEvent_DisplayFatigueWarningEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDFatigueWarning
+}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a353e0
-namespace ns_BSTArray_ctor_HUDFatigueWarning_2 {
+namespace ns_BSTArray_ctor_BSTEventSink_DisplayFatigueWarningEvent {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_HUDFatigueWarning_2(Obj* self)
+Obj* BSTArray_ctor_BSTEventSink_DisplayFatigueWarningEvent(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_HUDFatigueWarning_2
+}   // namespace ns_BSTArray_ctor_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a35430
 namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_ctor {
@@ -686,40 +686,40 @@ struct GlobalEventSourceHolder {
     char source[1];
 };
 
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_157;
-extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_158;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_57[];
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_58[];
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
+extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent[];
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent[];
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSourceHolder* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* buffer, void* manager);
-GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(void* buffer, void* manager);
+GlobalEventSourceHolder* BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(void* buffer, void* manager);
 void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(void* source, BSTEventSink<DisplayFatigueWarningEvent>* sink);
 void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(void* source, BSTValueRequestEvent<DisplayFatigueWarningEvent>* event);
 
 template <>
 BSTValueEventSink<DisplayFatigueWarningEvent>::BSTValueEventSink()
 {
-    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_157;
+    GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
     if (!holder) {
-        holder = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_57, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_157 = holder;
+        holder = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_DisplayFatigueWarningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = holder;
     }
     BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<DisplayFatigueWarningEvent> request;
     request.sink = this;
-    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_158;
+    GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
     if (!requestHolder) {
-        requestHolder = BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning(BSTSingletonSDMOpStaticBuffer_cBuffer_58, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-        BSTSingletonSDMBase_pinstanceS_158 = requestHolder;
+        requestHolder = BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = requestHolder;
     }
     BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(requestHolder->source, &request);
 }
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_ctor
 
 // @f4 0x140a35840
-namespace ns_BSTArray_dtor_HUDFatigueWarning {
+namespace ns_BSTArray_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -728,11 +728,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>*, BSTArrayHeapAllocator>
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDFatigueWarning();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::BSTArray_dtor_HUDFatigueWarning()
+void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent()
 {
     if (data) {
         Deallocate();
@@ -741,10 +741,10 @@ void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::BSTArra
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDFatigueWarning
+}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35880
-namespace ns_BSTArray_dtor_HUDFatigueWarning_2 {
+namespace ns_BSTArray_dtor_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -753,11 +753,11 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<BSTEventSink<DisplayFatigueWarningEvent>*, BSTArrayHeapAllocator>
 struct BSTEventSinkDisplayFatigueWarningEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_HUDFatigueWarning_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+    void BSTArray_dtor_BSTEventSink_DisplayFatigueWarningEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkDisplayFatigueWarningEventPtrArray::BSTArray_dtor_HUDFatigueWarning_2()
+void BSTEventSinkDisplayFatigueWarningEventPtrArray::BSTArray_dtor_BSTEventSink_DisplayFatigueWarningEvent()
 {
     if (data) {
         Deallocate();
@@ -766,7 +766,7 @@ void BSTEventSinkDisplayFatigueWarningEventPtrArray::BSTArray_dtor_HUDFatigueWar
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_dtor_HUDFatigueWarning_2
+}   // namespace ns_BSTArray_dtor_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a358f0
 namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor {
@@ -863,7 +863,7 @@ struct BSTValueEventSink_DisplayFatigueWarningEvent {
 extern const void* const BSTValueEventSink_DisplayFatigueWarningEvent_vftable[];
 extern const void* const BSTEventSink_DisplayFatigueWarningEvent_vftable[];
 // the value event source this sink registers with (null once it is gone); its BSTEventSource lives at +0x10
-extern char* BSTSingletonSDMBase_pinstanceS_157;
+extern char* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 // BSTEventSource<DisplayFatigueWarningEvent>::UnregisterSink
 void BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(void* source, void* sink);
 
@@ -871,8 +871,8 @@ void BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(void* source, void
 void DestroyBSTValueEventSink_DisplayFatigueWarningEvent(BSTValueEventSink_DisplayFatigueWarningEvent* sink)
 {
     sink->vtable = BSTValueEventSink_DisplayFatigueWarningEvent_vftable;
-    if (BSTSingletonSDMBase_pinstanceS_157) {
-        BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_157 + 0x10, sink);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent) {
+        BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent + 0x10, sink);
     }
     bool& has = sink->hasValue;
     if (has) {
@@ -883,32 +883,32 @@ void DestroyBSTValueEventSink_DisplayFatigueWarningEvent(BSTValueEventSink_Displ
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_dtor
 
 // @f4 0x140a35ae0
-namespace ns_BSTGlobalEvent_EventSource_dtor_HUDFatigueWarning {
+namespace ns_BSTGlobalEvent_EventSource_dtor_DisplayFatigueWarningEvent {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_158;
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
 
-void BSTGlobalEvent_EventSource_dtor_HUDFatigueWarning(RegisteredObject* self)
+void BSTGlobalEvent_EventSource_dtor_DisplayFatigueWarningEvent(RegisteredObject* self)
 {
     BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_158 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = nullptr;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_dtor_HUDFatigueWarning
+}   // namespace ns_BSTGlobalEvent_EventSource_dtor_DisplayFatigueWarningEvent
 
 // @f4 0x140a35b10
 namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_dtor {
 struct RegisteredObject { const void* dispatch; void* state; unsigned char cleanupMember; };
 void BSTEventSource_DisplayFatigueWarningEvent_dtor(void* member);
 extern const char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_157;
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 
 void BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_dtor(RegisteredObject* self)
 {
     BSTEventSource_DisplayFatigueWarningEvent_dtor(&self->cleanupMember);
     self->dispatch = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_157 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = nullptr;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_dtor
 
@@ -989,7 +989,7 @@ public:
     uint8_t value;
 };
 
-extern BSTValueEventSourceSingleton<DisplayFatigueWarningEvent>* BSTSingletonSDMBase_pinstanceS_157;  // the event's value source
+extern BSTValueEventSourceSingleton<DisplayFatigueWarningEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;  // the event's value source
 
 void BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(void* eventSource, void* sink) throw();  // removes the sink from the event source
 
@@ -997,8 +997,8 @@ void BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(void* eventSource,
 template <>
 inline BSTValueEventSink<DisplayFatigueWarningEvent>::~BSTValueEventSink()
 {
-    if (BSTSingletonSDMBase_pinstanceS_157) {
-        BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_157->eventSource, this);
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent) {
+        BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent->eventSource, this);
     }
     if (hasValue) {
         hasValue = false;
@@ -1021,8 +1021,8 @@ BSTValueEventSink<DisplayFatigueWarningEvent>* BSTValueEventSink_DisplayFatigueW
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_scalar_deleting_dtor
 
 // @f4 0x140a35d80
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDFatigueWarning {
-extern void* BSTSingletonSDMBase_pinstanceS_158;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1034,7 +1034,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventDisplayFatigueWarningEvent(void* object, uint32_t flags) {
     BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_158 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1043,11 +1043,11 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventDisplayFatigueWarningEv
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDFatigueWarning
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35df0
-namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDFatigueWarning_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_157;
+namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_DisplayFatigueWarningEvent {
+extern void* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_DisplayFatigueWarningEvent_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1059,7 +1059,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 void* DeleteEventSourceOfDisplayFatigueWarningEvent(void* object, uint32_t flags) {
     BSTEventSource_DisplayFatigueWarningEvent_dtor(static_cast<unsigned char*>(object) + 0x10);
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_157 = nullptr;
+    BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = nullptr;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1068,7 +1068,7 @@ void* DeleteEventSourceOfDisplayFatigueWarningEvent(void* object, uint32_t flags
     }
     return object;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDFatigueWarning_2
+}   // namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_DisplayFatigueWarningEvent
 
 // @f4 0x140a35e60
 namespace ns_HUDFatigueWarning_scalar_deleting_dtor {
@@ -1094,7 +1094,7 @@ void* HUDFatigueWarning_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDFatigueWarning_scalar_deleting_dtor
 
 // @f4 0x140a35ec0
-namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent {
+namespace ns_BSTArray_Add_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // Array object: the heap block (data and capacity) followed by the element count.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1102,7 +1102,7 @@ struct PointerArray {
 };
 
 // Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(PointerArray* array, void* const& item) {
+uint32_t BSTArray_Add_BSTValueRequestEvent_DisplayFatigueWarningEvent(PointerArray* array, void* const& item) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xffffffff) {
@@ -1114,7 +1114,7 @@ uint32_t BSTArray_Add_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEve
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent
+}   // namespace ns_BSTArray_Add_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35f20
 namespace ns_BSTArray_Add_BSTEventSink_DisplayFatigueWarningEvent {
@@ -1140,7 +1140,7 @@ uint32_t BSTArray_Add_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* arra
 }   // namespace ns_BSTArray_Add_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a35f80
-namespace ns_BSTArray_AddUninitialized_HUDFatigueWarning {
+namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>*, BSTArrayHeapAllocator>
@@ -1155,10 +1155,10 @@ uint32_t BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::Add
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDFatigueWarning
+}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a35fc0
-namespace ns_BSTArray_AddUninitialized_HUDFatigueWarning_2 {
+namespace ns_BSTArray_AddUninitialized_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 
 // BSTArray<BSTEventSink<DisplayFatigueWarningEvent>*, BSTArrayHeapAllocator>
@@ -1173,10 +1173,10 @@ uint32_t BSTEventSinkDisplayFatigueWarningEventPtrArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkDisplayFatigueWarningEvent*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDFatigueWarning_2
+}   // namespace ns_BSTArray_AddUninitialized_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a36000
-namespace ns_BSTArray_Clear_HUDFatigueWarning {
+namespace ns_BSTArray_Clear_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>*, BSTArrayHeapAllocator>
@@ -1194,10 +1194,10 @@ void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::Clear(b
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDFatigueWarning
+}   // namespace ns_BSTArray_Clear_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a36030
-namespace ns_BSTArray_Clear_HUDFatigueWarning_2 {
+namespace ns_BSTArray_Clear_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 
 // BSTArray<BSTEventSink<DisplayFatigueWarningEvent>*, BSTArrayHeapAllocator>
@@ -1215,7 +1215,7 @@ void BSTEventSinkDisplayFatigueWarningEventPtrArray::Clear(bool freeMemory)
         size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_HUDFatigueWarning_2
+}   // namespace ns_BSTArray_Clear_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a36060
 namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_CopyEventData {
@@ -1277,14 +1277,14 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_CopyEventData
 
 // @f4 0x140a36140
-namespace ns_BSTSingletonSDM_KillSDM_HUDFatigueWarning {
+namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_158_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventSingleton {
@@ -1295,22 +1295,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventS
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_158_global) {
-        BSTSingletonSDMBase_pinstanceS_158_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent();
-        BSTSingletonSDMBase_pinstanceS_158_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDFatigueWarning
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a36170
-namespace ns_BSTSingletonSDM_KillSDM_HUDFatigueWarning_2 {
+namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent();
 };
 
-extern BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_157_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSingleton {
@@ -1321,22 +1321,22 @@ struct BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSingleton {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSingleton::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_157_global) {
-        BSTSingletonSDMBase_pinstanceS_157_global->~BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent();
-        BSTSingletonSDMBase_pinstanceS_157_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global->~BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_HUDFatigueWarning_2
+}   // namespace ns_BSTSingletonSDM_KillSDM_BSTGlobalEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a361a0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDFatigueWarning {
+namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_158_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent>>>>>
 struct BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventSDMBase {
@@ -1347,22 +1347,22 @@ struct BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventS
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_158_global) {
-        BSTSingletonSDMBase_pinstanceS_158_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent();
-        BSTSingletonSDMBase_pinstanceS_158_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global->~BSTGlobalEvent_EventSourceBSTValueRequestEventDisplayFatigueWarningEvent();
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDFatigueWarning
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a361d0
-namespace ns_BSTSingletonSDMBase_KillSDM_HUDFatigueWarning_2 {
+namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DisplayFatigueWarningEvent {
 // BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent();
 };
 
-extern BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_157_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>>>>
 struct BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSDMBase {
@@ -1373,15 +1373,15 @@ struct BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceDisplayFatigueWarningEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_157_global) {
-        BSTSingletonSDMBase_pinstanceS_157_global->~BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent();
-        BSTSingletonSDMBase_pinstanceS_157_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global->~BSTGlobalEvent_EventSourceDisplayFatigueWarningEvent();
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_HUDFatigueWarning_2
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_EventSource_DisplayFatigueWarningEvent
 
 // @f4 0x140a36200
-namespace ns_BSTArray_MoveItems_HUDFatigueWarning {
+namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 struct BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent;  // BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>
 
 // BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>*, BSTArrayHeapAllocator>
@@ -1394,10 +1394,10 @@ void BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEventPtrArray::MoveIte
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkBSTValueRequestEventDisplayFatigueWarningEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDFatigueWarning
+}   // namespace ns_BSTArray_MoveItems_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a36230
-namespace ns_BSTArray_MoveItems_HUDFatigueWarning_2 {
+namespace ns_BSTArray_MoveItems_BSTEventSink_DisplayFatigueWarningEvent {
 struct BSTEventSinkDisplayFatigueWarningEvent;  // BSTEventSink<DisplayFatigueWarningEvent>
 
 // BSTArray<BSTEventSink<DisplayFatigueWarningEvent>*, BSTArrayHeapAllocator>
@@ -1410,7 +1410,7 @@ void BSTEventSinkDisplayFatigueWarningEventPtrArray::MoveItems(uint32_t destInde
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(BSTEventSinkDisplayFatigueWarningEvent*));
 }
-}   // namespace ns_BSTArray_MoveItems_HUDFatigueWarning_2
+}   // namespace ns_BSTArray_MoveItems_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a36260
 namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify {
@@ -1661,24 +1661,24 @@ int BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent()
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent
 
 // @f4 0x140a36610
-namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDFatigueWarning {
+namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent {
 class SharedObjectForShutdown {
 public:
     virtual void Destroy(bool releaseStorage);
 };
-extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_158;
+extern SharedObjectForShutdown* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(void* target, void* source);
 
 // src: REASONED; Runs the callback and releases the static object.
-int BSTGlobalEvent_EventSource_ProcessEvent_HUDFatigueWarning(void* source, void*, void* target) {
+int BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent(void* source, void*, void* target) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(target, source);
-    if (BSTSingletonSDMBase_pinstanceS_158) {
-        BSTSingletonSDMBase_pinstanceS_158->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_158 = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent->Destroy(false);
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = nullptr;
     }
     return 0;
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDFatigueWarning
+}   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a36650
 namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent {
@@ -1690,17 +1690,17 @@ struct GlobalEvents
 struct EventSource;
 struct FatigueWarningEvent;
 
-extern GlobalEvents* BSTSingletonSDMBase_pinstanceS_157;
+extern GlobalEvents* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(EventSource* source, GlobalEvents* sink);
 
 uint32_t BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ProcessEvent(GlobalEvents* sink, const FatigueWarningEvent*, EventSource* source)
 {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(source, sink);
-    if (BSTSingletonSDMBase_pinstanceS_157)
+    if (BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent)
     {
-        BSTSingletonSDMBase_pinstanceS_157->~GlobalEvents();
-        BSTSingletonSDMBase_pinstanceS_157 = 0;
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent->~GlobalEvents();
+        BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = 0;
     }
     return 0;
 }
@@ -1797,8 +1797,8 @@ void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(EventSinkLists* sour
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_RegisterSink
 
 // @f4 0x140a36900
-namespace ns_BSTArray_RemoveFast_HUDFatigueWarning {
-void BSTArray_RemoveFast_HUDFatigueWarning(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent {
+void BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1811,11 +1811,11 @@ void BSTArray_RemoveFast_HUDFatigueWarning(void* storage, uint32_t first, uint32
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDFatigueWarning
+}   // namespace ns_BSTArray_RemoveFast_BSTValueRequestEvent_DisplayFatigueWarningEvent
 
 // @f4 0x140a36960
-namespace ns_BSTArray_RemoveFast_HUDFatigueWarning_2 {
-void BSTArray_RemoveFast_HUDFatigueWarning_2(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent {
+void BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -1828,13 +1828,13 @@ void BSTArray_RemoveFast_HUDFatigueWarning_2(void* storage, uint32_t first, uint
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_HUDFatigueWarning_2
+}   // namespace ns_BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent
 
 // @f4 0x140a369c0
 namespace ns_BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink {
 extern "C" {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_HUDFatigueWarning_2(void* array, uint32_t index, uint32_t count);
+void BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(void* array, uint32_t index, uint32_t count);
 }
 
 static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
@@ -1925,7 +1925,7 @@ void BSTEventSource::UnregisterSink(BSTEventSink* sink) {
     } else {
         uint32_t sinkIdx = sinks.Find(sink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_HUDFatigueWarning_2(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(&sinks, sinkIdx, 1);
         }
     }
 
@@ -1986,35 +1986,35 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDFatigueWarning
 
 // @f4 0x142a7a3b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning
 
 // @f4 0x142a7a3c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning
 
 // @f4 0x142a7a3d0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFatigueWarning {
 extern unsigned char EmptyIdentifierSC_HUDFatigueWarning[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFatigueWarning()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDFatigueWarning, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFatigueWarning, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFatigueWarning
 
@@ -2054,19 +2054,19 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDFatigueWarning
 
 // @f4 0x142bc8cb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFatigueWarning
 
 // @f4 0x142bc8cc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDFatigueWarning_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFatigueWarning

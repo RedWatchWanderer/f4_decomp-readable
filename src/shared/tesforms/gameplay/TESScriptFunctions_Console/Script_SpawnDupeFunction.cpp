@@ -244,17 +244,17 @@ extern "C" {
 extern Actor* pPlayer_2;            // src: reasoned, the player
 extern const float real_43800000;       // src: reasoned, spawn distance along the eye vector
 extern const float real_3f800000;       // src: reasoned, spawn scale
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;      // src: PC_PDB_2019 (ModelLoader pinstanceS)
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;      // src: PC_PDB_2019 (ModelLoader pinstanceS)
 }
 
 // Q14: This call does not unwind through the read lock.
 BSExtraData* BaseExtraList_GetExtraData(BaseExtraList* apList, unsigned char aeType) throw();                          // BaseExtraList::GetExtraData
 TESActorBase* TESActorBaseData_CreateTemplateActorBase(TESActorBase* apOriginalBase, TESActorBase** appTemplateBase);       // TESActorBaseData::CreateTemplateActorBase
-ReferenceHandle ScriptUtil_PlaceAtMeFunctionBase_TESScriptFunctions(TESObjectREFR* apTarget, TESActorBase* apBase, unsigned int auiCount,
+ReferenceHandle ScriptUtil_PlaceAtMeFunctionBase_uint(TESObjectREFR* apTarget, TESActorBase* apBase, unsigned int auiCount,
     const NiPoint3& arOrigin, const NiPoint3& arAngle, float afScale, bool abForcePersist,
     bool abInitiallyDisabled);                                                                      // ScriptUtil::PlaceAtMeFunctionBase
 void Script_PutNumericIDInFloat(const unsigned int& auiFormID, float& afResult);                             // Script::GetNumericIDFromFloat
-void BSTSmartPointer_operator_assign_ExtraDataList_TESDataHandler(void* apSmartPointer, ExtraDataList* apList);                                // BSTSmartPointer<ExtraDataList>::operator=
+void BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(void* apSmartPointer, ExtraDataList* apList);                                // BSTSmartPointer<ExtraDataList>::operator=
 void ExtraDataList_SetLeveledCreature(ExtraDataList* apList, TESActorBase* apOriginalBase, TESActorBase** appTemplateBase);   // ExtraDataList::SetLeveledCreature
 bool TESObjectREFR_MakeInventoryChanges(TESObjectREFR* apRef);                                                       // TESObjectREFR::MakeInventoryChanges
 void TESObjectREFR_RemoveInventoryChanges(TESObjectREFR* apRef);                                                       // TESObjectREFR::RemoveInventoryChanges
@@ -290,13 +290,13 @@ bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER* apParameters, const char*
         origin += direction * real_43800000;
 
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(
-            ScriptUtil_PlaceAtMeFunctionBase_TESScriptFunctions(pPlayer_2, pBase, 1, origin, pPlayer_2->data.Angle, real_3f800000, false, false));
+            ScriptUtil_PlaceAtMeFunctionBase_uint(pPlayer_2, pBase, 1, origin, pPlayer_2->data.Angle, real_3f800000, false, false));
         if (spplacedref.m_pObject)
         {
             unsigned int iid = spplacedref.m_pObject->iFormID;
             Script_PutNumericIDInFloat(iid, afReturnValue);
             static_cast<TESObjectREFRVirtuals*>(spplacedref.m_pObject)->Set3D(0, true);
-            BSTSmartPointer_operator_assign_ExtraDataList_TESDataHandler(&spplacedref.m_pObject->spExtraList, apRefObject->spExtraList.pPtr);
+            BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(&spplacedref.m_pObject->spExtraList, apRefObject->spExtraList.pPtr);
             if (pLeveledCreature)
                 ExtraDataList_SetLeveledCreature(spplacedref.m_pObject->spExtraList.pPtr, pLeveledCreature->pOriginalBase,
                     &pLeveledCreature->pTemplateBase);
@@ -329,7 +329,7 @@ bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER* apParameters, const char*
                     }
                 }
             }
-            ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_14, spplacedref.m_pObject, 0, false);
+            ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, spplacedref.m_pObject, 0, false);
         }
         bResult = true;
         if (spplacedref.m_pObject)

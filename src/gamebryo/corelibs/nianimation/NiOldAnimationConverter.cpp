@@ -168,7 +168,7 @@ void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 }   // namespace ns_NiPointer_NiTransformController_dtor
 
 // @f4 0x141c30c40
-namespace ns_NiPointer_NiTransformController_operator_assign_NiTransformController {
+namespace ns_NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -184,7 +184,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformController_operator_assign_NiTransformController(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -202,7 +202,7 @@ RefCell42a* NiPointer_NiTransformController_operator_assign_NiTransformControlle
 
     return self;
 }
-}   // namespace ns_NiPointer_NiTransformController_operator_assign_NiTransformController
+}   // namespace ns_NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter
 
 // @f4 0x141c30f30
 namespace ns_NiFloatInterpolator_SetKeys {
@@ -407,7 +407,7 @@ extern "C" void atexit_atonexit(void* a);
 extern "C" void NiLookAtInterpolator_SetLookAtName(void* self, void* b);
 extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern "C" char BSFixedString_QEmptyString_empty;
-extern "C" char string_2;
+extern "C" char str_empty;
 extern "C" char atexit_BSFixedString_QEmptyString_empty;
 
 struct Cls_141c31170 {
@@ -421,7 +421,7 @@ extern "C" void NiLookAtInterpolator_SetLookAt(Cls_141c31170* self, void* arg)
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
     NiLookAtInterpolator_SetLookAtName(self, &BSFixedString_QEmptyString_empty);

@@ -8,7 +8,7 @@
 
 // @f4 0x141c1c000
 namespace ns_NiQuatTransform_LoadBinary {
-uint64_t NiPoint3_LoadBinary_NiStream();
+uint64_t NiPoint3_LoadBinary();
 uint64_t NiQuaternion_LoadBinary(uint64_t, uint64_t);
 class DispatchInterface141c1c000_38 {
 public:
@@ -22,7 +22,7 @@ public:
 
 uint64_t NiQuatTransform_LoadBinary(uint64_t arg1, uint64_t arg2)
 {
-    NiPoint3_LoadBinary_NiStream();
+    NiPoint3_LoadBinary();
     NiQuaternion_LoadBinary(arg1 + 0xc, arg2);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(value3)->Invoke(arg1 + 0x1c, 4);
@@ -68,12 +68,12 @@ struct Transform
     float scale;
 };
 
-void NiPoint3_SaveBinary_NiStream(Position* position, LoadContext* context);
+void NiPoint3_SaveBinary(Position* position, LoadContext* context);
 void NiQuaternion_SaveBinary(Rotation* rotation, LoadContext* context);
 
 void NiQuatTransform_SaveBinary(Transform* transform, LoadContext* context)
 {
-    NiPoint3_SaveBinary_NiStream(&transform->position, context);
+    NiPoint3_SaveBinary(&transform->position, context);
     NiQuaternion_SaveBinary(&transform->rotation, context);
     Stream* stream = context->stream;
     stream->position += stream->Read(&transform->scale, sizeof(transform->scale));

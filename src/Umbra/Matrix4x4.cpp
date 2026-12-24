@@ -4,7 +4,9 @@
 #include <math.h>
 #include <string.h>
 #include <atomic>
+#include <xmmintrin.h>
 #include <emmintrin.h>
+#include <cstdint>
 #include "BSTArray.h"
 #include <stdint.h>
 
@@ -31,6 +33,30 @@ Matrix4x4::Matrix4x4()
 
 }  // namespace Umbra
 }   // namespace ns_Umbra_Matrix4x4_ctor
+
+// @f4 0x1428a90d0
+namespace ns_Umbra_Matrix4x4_operator_assign {
+namespace Umbra
+{
+class Matrix4x4
+{
+ public:
+    Matrix4x4& operator=(const Matrix4x4& o);
+
+    float m[4][4];
+};
+
+// src: PDB 1.10.155 0x1428a90d0 (Umbra::Matrix4x4::operator=)
+Matrix4x4& Matrix4x4::operator=(const Matrix4x4& o)
+{
+    float* d = &m[0][0];
+    const float* s = &o.m[0][0];
+    for (int i = 0; i < 16; i++)
+        d[i] = s[i];
+    return *this;
+}
+}
+}   // namespace ns_Umbra_Matrix4x4_operator_assign
 
 // @f4 0x1428b9560
 namespace ns_Umbra_Matrix4x4_transformDivByW {
@@ -65,7 +91,7 @@ Vector Transform::Umbra_Matrix4x4_transformProjectToXYZ(const Vector& input)cons
 }   // namespace ns_Umbra_Matrix4x4_transformProjectToXYZ
 
 // @f4 0x1428f8220
-namespace ns_Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x4 {
+namespace ns_Umbra_Matrix4x4_operator_mul_assign {
 struct Matrix4 {
     float value[4][4];
 };
@@ -130,10 +156,10 @@ Matrix4 &PremultiplyMatrix4(Matrix4 &matrix, const Matrix4 &left) {
     }
     return matrix;
 }
-}   // namespace ns_Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x4
+}   // namespace ns_Umbra_Matrix4x4_operator_mul_assign
 
 // @f4 0x1428f8570
-namespace ns_Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x3 {
+namespace ns_Umbra_Matrix4x4_operator_mul_assign_Matrix4x3 {
 struct Matrix4 {
     float row[4][4];
 };
@@ -142,7 +168,7 @@ struct AffineMatrix {
     float row[3][4];
 };
 
-Matrix4& Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x3(Matrix4& matrix, const AffineMatrix& transform)
+Matrix4& Umbra_Matrix4x4_operator_mul_assign_Matrix4x3(Matrix4& matrix, const AffineMatrix& transform)
 {
     {
         const float x = matrix.row[0][0];
@@ -197,7 +223,7 @@ Matrix4& Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x3(Matrix4& matrix, co
     }
     return matrix;
 }
-}   // namespace ns_Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x3
+}   // namespace ns_Umbra_Matrix4x4_operator_mul_assign_Matrix4x3
 
 // @f4 0x1428f89a0
 namespace ns_Umbra_Matrix4x4_det3x3 {
@@ -328,7 +354,7 @@ void UmbraMatrix4x4SetIdentity(float* m)
 }   // namespace ns_Umbra_Matrix4x4_ident
 
 // @f4 0x1428f9e20
-namespace ns_Umbra_Matrix4x4_invert_Umbra_Matrix4x4 {
+namespace ns_Umbra_Matrix4x4_invert {
 struct Matrix4 {
     float row[4][4];
 };
@@ -337,7 +363,7 @@ extern const float real_3f800000;
 // The affine inverse takes the first three rows of each matrix at the same address.
 extern Matrix4& Umbra_Matrix4x3_invert(Matrix4& inverse, const Matrix4& matrix);
 
-Matrix4& Umbra_Matrix4x4_invert_Umbra_Matrix4x4(Matrix4& inverse, const Matrix4& matrix)
+Matrix4& Umbra_Matrix4x4_invert(Matrix4& inverse, const Matrix4& matrix)
 {
     if (matrix.row[3][0] == 0.0f && matrix.row[3][1] == 0.0f &&
         matrix.row[3][2] == 0.0f && matrix.row[3][3] == real_3f800000) {
@@ -433,10 +459,10 @@ Matrix4& Umbra_Matrix4x4_invert_Umbra_Matrix4x4(Matrix4& inverse, const Matrix4&
     }
     return inverse;
 }
-}   // namespace ns_Umbra_Matrix4x4_invert_Umbra_Matrix4x4
+}   // namespace ns_Umbra_Matrix4x4_invert
 
 // @f4 0x1428fa660
-namespace ns_Umbra_Matrix4x4_invert_Umbra_Matrix4x3 {
+namespace ns_Umbra_Matrix4x4_invert_Matrix4x3 {
 struct Object {
     char pad00[0x30];
     void* data;      // 30
@@ -446,7 +472,7 @@ struct Object {
 void Umbra_Matrix4x3_invert(Object* object);
 
 // Initializes through Umbra_Matrix4x3_invert, then clears the data with a scale of 1.
-Object* Umbra_Matrix4x4_invert_Umbra_Matrix4x3(Object* object)
+Object* Umbra_Matrix4x4_invert_Matrix4x3(Object* object)
 {
     Umbra_Matrix4x3_invert(object);
     object->data = 0;
@@ -454,7 +480,7 @@ Object* Umbra_Matrix4x4_invert_Umbra_Matrix4x3(Object* object)
     object->scale = 1.0f;
     return object;
 }
-}   // namespace ns_Umbra_Matrix4x4_invert_Umbra_Matrix4x3
+}   // namespace ns_Umbra_Matrix4x4_invert_Matrix4x3
 
 // @f4 0x1428faa00
 namespace ns_Umbra_Matrix4x4_isUniform {
@@ -513,3 +539,48 @@ bool Matrix4x4::isUniform() const
 }
 }
 }   // namespace ns_Umbra_Matrix4x4_isUniform
+
+// @f4 0x1428fb7b0
+namespace ns_Umbra_Matrix4x4_transform {
+struct Vector4
+{
+	Vector4() {}
+	Vector4(float afX, float afY, float afZ, float afW) : x(afX), y(afY), z(afZ), w(afW) {}
+
+	float x;
+	float y;
+	float z;
+	float w;
+};
+
+struct Matrix4x4
+{
+	Vector4 transform(const Vector4& arVector) const;
+
+	float m[4][4];
+};
+
+// Transforms a 4-component vector by the matrix rows.
+Vector4 Matrix4x4::transform(const Vector4& arVector) const
+{
+	return Vector4(m[0][0] * arVector.x + m[0][1] * arVector.y + m[0][2] * arVector.z + m[0][3] * arVector.w,
+		m[1][0] * arVector.x + m[1][1] * arVector.y + m[1][2] * arVector.z + m[1][3] * arVector.w,
+		m[2][0] * arVector.x + m[2][1] * arVector.y + m[2][2] * arVector.z + m[2][3] * arVector.w,
+		m[3][0] * arVector.x + m[3][1] * arVector.y + m[3][2] * arVector.z + m[3][3] * arVector.w);
+}
+}   // namespace ns_Umbra_Matrix4x4_transform
+
+// @f4 0x1428fbb50
+namespace ns_Umbra_Matrix4x4_transpose {
+// src: reasoned name (Umbra visibility library): transposes a row-major 4x4 float matrix in place.
+void UmbraMatrix4x4Transpose(float (*rows)[4])
+{
+    float t;
+    t = rows[0][1]; rows[0][1] = rows[1][0]; rows[1][0] = t;
+    t = rows[0][2]; rows[0][2] = rows[2][0]; rows[2][0] = t;
+    t = rows[0][3]; rows[0][3] = rows[3][0]; rows[3][0] = t;
+    t = rows[1][2]; rows[1][2] = rows[2][1]; rows[2][1] = t;
+    t = rows[1][3]; rows[1][3] = rows[3][1]; rows[3][1] = t;
+    t = rows[2][3]; rows[2][3] = rows[3][2]; rows[3][2] = t;
+}
+}   // namespace ns_Umbra_Matrix4x4_transpose

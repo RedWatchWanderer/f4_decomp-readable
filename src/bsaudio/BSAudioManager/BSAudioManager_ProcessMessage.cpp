@@ -50,13 +50,13 @@ public:
 
 enum MEM_CONTEXT { MC_AUDIO = 0x2e };
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT aeMemContext) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = aeMemContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    explicit AutoMemContext(MEM_CONTEXT aeMemContext) : iOldMemContext(etMemContextS) { etMemContextS = aeMemContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
 
     uint32_t iOldMemContext;
 };
@@ -175,7 +175,7 @@ public:
     ~BSScrapArray() {}
 };
 
-extern unsigned int BSTScatterTableKernel_deadbeef_355;   // the scatter tables' end-of-chain marker
+extern unsigned int BSTScatterTableKernel_deadbeef_BSISoundCategoryUtils;   // the scatter tables' end-of-chain marker
 
 struct BSTScatterTableDefaultKVStorage {};
 
@@ -254,7 +254,7 @@ public:
         const Entry* pLast;
     };
 
-    BSTScatterTableKernel() : uiSize(0), uiFreeCount(0), uiLastFree(0), pSentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_355)), pEntries(0) {}
+    BSTScatterTableKernel() : uiSize(0), uiFreeCount(0), uiLastFree(0), pSentinel(reinterpret_cast<Entry*>(&BSTScatterTableKernel_deadbeef_BSISoundCategoryUtils)), pEntries(0) {}
 
     const_iterator begin() const
     {
@@ -894,12 +894,12 @@ struct FreeSoundInfoList
 extern "C" {
 extern BSAudio* tPlatformInstanceS;                  // the platform's audio device
 extern BSAudio NullAudioPlatform;                   // the silent device used when the platform's one does not start
-extern const BSResource::ID NullID_2;      // the file name of no file
+extern const BSResource::ID NullID;      // the file name of no file
 extern FreeSoundInfoList* pFreeSoundInfos;
 extern BSReadWriteLock StateMapRWLock;
-extern BSSpinLock MessageSpinLock_2;                // guards the stack of free messages
+extern BSSpinLock MessageSpinLock;                // guards the stack of free messages
 extern BSSpinLock OutputOverrideLock;                // guards the output model overrides
-extern const BSSoundMessage NullMessageC_BSAudioManager;      // an empty message
+extern const BSSoundMessage NullMessageC;      // an empty message
 extern IOManager* pIOManager_2;
 }
 NiPoint3* BSAudio_GetListenerPosition(BSAudio* apDevice);
@@ -1054,7 +1054,7 @@ template <> template <> void BSTDefaultScatterTable<uint32_t, BSGameSound*>::Bas
 extern BSTHashMap<uint32_t, BSTSmartPointer<VolumeFadeDesc> > VolumeFadeMap;
 extern BSTHashMap<BSISoundCategory*, BSTSmartPointer<CategoryFadeEntry> > CategoryFadeMap;
 extern BSTHashMap<uint32_t, BSTSmartPointer<CategoryChangeCrossfade> > CategoryChangeCrossfadeM;
-extern BSTHashMap<uint32_t, SndCallbackEntry> CallBackMap_2;
+extern BSTHashMap<uint32_t, SndCallbackEntry> CallBackMap;
 
 class BSAudioManager
 {
@@ -1192,9 +1192,9 @@ void BSAudioManager::HandleRegisterMovingSound(uint32_t auiID, const NiPointer<N
             BSSoundMessage* pmsg;
             {
                 AutoMemContext context(MC_AUDIO);
-                MessageSpinLock_2.Lock();
+                MessageSpinLock.Lock();
                 pmsg = pFreeMessages->Pop();
-                MessageSpinLock_2.Unlock();
+                MessageSpinLock.Unlock();
             }
             if (pmsg) new (pmsg) BSSoundMessage(MSG_SET_POSITION, auiID, pos);
             psound->QueueMessage(pmsg);
@@ -1289,7 +1289,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 LoadedSoundFinder finder(ptmpSound->QSourceKey(), ploaded);
                 SoundMap.ForEach(finder);
                 if (ploaded) {
-                    pcached = tPlatformInstanceS->CreateSound(NullID_2);
+                    pcached = tPlatformInstanceS->CreateSound(NullID);
                     pcached->Copy(ploaded, false);
                     pcached->StateFlags.Clear(0x10);
                 } else {
@@ -1376,7 +1376,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
             callback.pCallback = reinterpret_cast<void (*)(void*, int)>(apMsg->pData);
             callback.pContext = reinterpret_cast<void*>(apMsg->iData);
             if (SoundMap.Contains(apMsg->QSoundID())) {
-                CallBackMap_2.SetAt(apMsg->QSoundID(), callback);
+                CallBackMap.SetAt(apMsg->QSoundID(), callback);
             } else if (callback.pCallback) {
                 callback.pCallback(callback.pContext, 0);
             }
@@ -1483,7 +1483,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                     psound->SetFading(false);
                     int inextMsg = fadeMsg.pMsg->curve[2];
                     if (inextMsg > 0) {
-                        *apMsg = NullMessageC_BSAudioManager;
+                        *apMsg = NullMessageC;
                         apMsg->uiID = psound->uiSoundID;
                         apMsg->uiMessage = inextMsg;
                         if (inextMsg == MSG_RELEASE_NOW) apMsg->iData = 1;
@@ -1747,9 +1747,9 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 if (MovingRefrMap.Table.GetAtHashed(BSCRC32::CRC(uisrcID), uisrcID, spfollowNode)) HandleRegisterMovingSound(uidestID, spfollowNode);
                 if (!pclone->pCategory) pclone->pCategory = ptmpSound->pCategory;
                 SndCallbackEntry callback = { 0, 0 };
-                if (CallBackMap_2.GetAt(uisrcID, callback)) {
-                    CallBackMap_2.Remove(uisrcID);
-                    CallBackMap_2.SetAt(uidestID, callback);
+                if (CallBackMap.GetAt(uisrcID, callback)) {
+                    CallBackMap.Remove(uisrcID);
+                    CallBackMap.SetAt(uidestID, callback);
                 }
                 if (ptmpSound->QPlaying()) {
                     DoStartPlayback(*pclone);

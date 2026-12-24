@@ -98,7 +98,7 @@ extern bhkIWorldStepListener s_stepListener;
 extern float bhkWorld_fPrevFramePhysicsUpdateReminderS, fAnimInterpMinTimeS_uValue_str, fAnimInterpMaxTimeS_uValue_str, fAnimInterpNearDistS_uValue_str, fAnimInterpFarDistS_uValue_str, fAnimInterpSlopS_uValue_str;
 extern bool bFootIKS_uValue_str;
 extern float BShkbUtils_GetTimeUntilEvent(const hkbBehaviorGraph &) throw();
-extern void SetNumData_hkbGeneratorOutput_u_int_hkaSkeleton(hkbGeneratorOutput &, unsigned, const hkaSkeleton &) throw();
+extern void SetNumData(hkbGeneratorOutput &, unsigned, const hkaSkeleton &) throw();
 extern void hkbRagdollDriver_preGenerate(hkbRagdollDriver *, const hkbContext &, float) throw();
 extern void GraphPhysicsStepListener_AddGraphToUpdate(bhkIWorldStepListener *, BShkbAnimationGraph *) throw();
 extern void bhkWorld_AddPhysicsStepListener(bhkWorld *, bhkIWorldStepListener &) throw();
@@ -184,7 +184,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
                 fInterpolationTimeOffsetA[0] = 0;
                 fInterpolationTimeOffsetA[1] = -FLT_MAX;
                 if (pLastOutput)
-                    SetNumData_hkbGeneratorOutput_u_int_hkaSkeleton(*pLastOutput, 0, *CharacterInstance.m_setup->m_animationSkeleton);
+                    SetNumData(*pLastOutput, 0, *CharacterInstance.m_setup->m_animationSkeleton);
             }
         }
     }

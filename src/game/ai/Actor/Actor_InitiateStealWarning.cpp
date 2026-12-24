@@ -53,21 +53,21 @@ public:
 
 extern uint8_t * sStealTakeBack_uValue_str;
 extern uint8_t * pPlayer_2;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t PackageLocation_ctor_void(uint8_t *);
+uint8_t PackageLocation_ctor(uint8_t *);
 void PackageLocation_dtor(uint8_t *);
 
 void PackageTarget_dtor(uint8_t *);
 
-int64_t AIProcess_GetPackageThatIsRunning_AIProcess_2(uint8_t *);
+int64_t AIProcess_GetPackageThatIsRunning_2(uint8_t *);
 
 uint8_t PlayerCharacter_ModStealWarning(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140d95bd0
@@ -107,11 +107,11 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearRunOncePackage(*(::Actor *)(self));
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->ClearActionHeadTrackTarget((::Actor *)(self), true);
         if (*(uint8_t **)(self + 0x300) != 0) {
-            v6 = AIProcess_GetPackageThatIsRunning_AIProcess_2(*(uint8_t **)(self + 0x300));
+            v6 = AIProcess_GetPackageThatIsRunning_2(*(uint8_t **)(self + 0x300));
             if (v6 != 0) {
                 v7 = (uint8_t *)0x0;
                 if (*(uint8_t **)(self + 0x300) != 0) {
-                    v7 = (uint8_t *)AIProcess_GetPackageThatIsRunning_AIProcess_2(*(uint8_t **)(self + 0x300));
+                    v7 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(uint8_t **)(self + 0x300));
                 }
                 v3 = ((::TESPackage *)(v7))->IsInterruptPackage();
                 if (v3) {
@@ -122,7 +122,7 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         v7 = ((uint8_t *)(::TESPackage::CreatePackage((::PTYPE)(0x22))));
         ((::TESPackage *)(v7))->SetPackType((::PTYPE)(0x22));
         *(uint32_t *)(v7 + 0x20) = *(uint32_t *)(v7 + 0x20) | 6;
-        PackageLocation_ctor_void(s158);
+        PackageLocation_ctor(s158);
         ((::PackageLocation *)(s158))->SetLocReference((::TESObjectREFR *)((uint8_t *)this_00));
         ((::TESPackage *)(v7))->SetPackageLocation((::PackageLocation const *)(s158));
         ::InitializeFields0And8And10((uint8_t *)s138);

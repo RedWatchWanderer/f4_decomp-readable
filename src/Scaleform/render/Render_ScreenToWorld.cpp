@@ -4,7 +4,7 @@
 #include <string.h>
 
 // @f4 0x14239c7e0
-namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Scaleform_Render_Matrix3x4_float {
+namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix3x4_Render_ScreenToWorld {
 struct MatrixRow
 {
     float x;
@@ -30,10 +30,10 @@ struct Matrix4x4
 {
     MatrixRow rows[4];
 
-    Matrix4x4* Scaleform_Render_Matrix4x4_float_ctor_Scaleform_Render_Matrix3x4_float(const Matrix3x4& source);
+    Matrix4x4* Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& source);
 };
 
-Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Scaleform_Render_Matrix3x4_float(const Matrix3x4& source)
+Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& source)
 {
     rows[0].CopyFrom(source.rows[0]);
     rows[1].CopyFrom(source.rows[1]);
@@ -49,7 +49,7 @@ Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Scaleform_Render_Mat
     rows[3].z = 0.0f;
     return this;
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Scaleform_Render_Matrix3x4_float
+}   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix3x4_Render_ScreenToWorld
 
 // @f4 0x14239c840
 namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld {
@@ -266,7 +266,7 @@ template Matrix4x4<float> Matrix4x4<float>::GetInverse() const;
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_GetInverse
 
 // @f4 0x14239d4d0
-namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Scaleform_Render_Point_float {
+namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Point {
 struct Localm18;
 struct Arg1;
 
@@ -283,18 +283,18 @@ struct Arg1
 	float f4;
 };
 
-void Scaleform_Render_ScreenToWorld_GetWorldPoint_Scaleform_Render_Point3_float(unsigned __int64, void*);
+void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(unsigned __int64, void*);
 
-void Scaleform_Render_ScreenToWorld_GetWorldPoint_Scaleform_Render_Point_float(unsigned __int64 auiArg0, Arg1* apArg1)
+void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0, Arg1* apArg1)
 {
 	Localm18 kLocalm18;
-	Scaleform_Render_ScreenToWorld_GetWorldPoint_Scaleform_Render_Point3_float(auiArg0, &kLocalm18);
+	Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(auiArg0, &kLocalm18);
 	float v0 = kLocalm18.f0;
 	float v1 = kLocalm18.f4;
 	apArg1->f0 = v0;
 	apArg1->f4 = v1;
 }
-}   // namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Scaleform_Render_Point_float
+}   // namespace ns_Scaleform_Render_ScreenToWorld_GetWorldPoint_Point
 
 // @f4 0x14239d500
 namespace ns_Scaleform_Render_Matrix4x4_float_SetInverse {

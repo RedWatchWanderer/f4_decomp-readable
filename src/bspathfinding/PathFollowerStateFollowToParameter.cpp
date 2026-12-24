@@ -1,15 +1,20 @@
 // Functions of bspathfinding/PathFollowerStateFollowToParameter in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
+#include "NiPoint3A.h"
+#include "IMovementState.h"
+#include <DirectXMath.h>
+#include "Setting.h"
 
 // @f4 0x1425680a0
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
 extern uint8_t PathFollowerStateFollowPathToParameter_vftable[];
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern void IPathFollowerState_ctor(void);
@@ -18,7 +23,7 @@ uint64_t * PathFollowerStateFollowPathToParameter_ctor(uint64_t *argument1)
 {
   IPathFollowerState_ctor();
   *argument1 = reinterpret_cast<uint64_t>(PathFollowerStateFollowPathToParameter_vftable);
-  *(float *)(argument1 + 2) = NiPoint3_ZERO_2;
+  *(float *)(argument1 + 2) = NiPoint3_ZERO;
   *(float *)((int64_t)argument1 + 0x14) = NiPoint3_ZERO_y;
   *(float *)(argument1 + 3) = NiPoint3_ZERO_z;
   argument1[4] = 0;
@@ -70,7 +75,7 @@ extern "C" void PathFollowerStateFollowPathToParameter_dtor(Cls* self)
 }   // namespace ns_PathFollowerStateFollowPathToParameter_dtor
 
 // @f4 0x142568190
-namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter {
+namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float {
 struct TargetData;
 
 struct Obj {
@@ -92,7 +97,7 @@ struct Ctx {
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(TargetData*);
 bool BSPathingSolution_ComputeLocationFromParameter(void* first, float value, void* data);
 
-void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(Obj* obj, Ctx* context, float arg3, uint8_t arg4, float arg5, uint64_t arg6, bool arg7)
+void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(Obj* obj, Ctx* context, float arg3, uint8_t arg4, float arg5, uint64_t arg6, bool arg7)
 {
     void* old = obj->unk28;
     int found = 0;
@@ -110,10 +115,10 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParame
     obj->unk39 = found;
     obj->unk38 = 0;
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter
+}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float
 
 // @f4 0x142568230
-namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter_2 {
+namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer {
 // 142 B: constructor-style initializer — refcounted pointer assign (incref new,
 // store, release old via helper), two field stores, then a `&&`-gated init call
 // whose bool result and two more bytes land at +0x39/+0x3a/+0x38.
@@ -142,7 +147,7 @@ extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(R* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
 // src: reasoned name (config constructor with refcounted source assign)
-void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter_2(S* self, A* a2, R** a3, float f, bool b1, float f2, void* p, bool b2)
+void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(S* self, A* a2, R** a3, float f, bool b1, float f2, void* p, bool b2)
 {
     R* n = *a3;
     R* o = self->field28;
@@ -160,10 +165,10 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParame
     self->field3a = b1;
     self->field38 = 0;
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter_2
+}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer
 
 // @f4 0x1425682d0
-namespace ns_PathFollowerStateFollowPathToParameter_Init_void {
+namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter {
 struct Self {
     void* f00;
     void* f08;
@@ -175,10 +180,10 @@ struct Self {
     bool value38;
 };
 
-void PathFollowerStateFollowPathToParameter_Init_void(Self* self) {
+void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(Self* self) {
     self->value38 = false;
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_void
+}   // namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter
 
 // @f4 0x142568850
 namespace ns_PathFollowerStateFollowPathToParameter_SaveGame {
@@ -394,7 +399,7 @@ void PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad(char* object
 }   // namespace ns_PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad
 
 // @f4 0x142568a30
-namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_PathFollowerStateUpdateData_NiPoint3A {
+namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_PathFollowerStateUpdateData {
 class NiPoint3A
 {
 public:
@@ -442,10 +447,10 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(const P
     }
     return false;
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_PathFollowerStateUpdateData_NiPoint3A
+}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_PathFollowerStateUpdateData
 
 // @f4 0x142568aa0
-namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution_NiPoint3A_float_float_NiPoint3A_NiPoint3A {
+namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution {
 struct __declspec(align(16)) PathVector : NiPoint3 {
     float w;
     operator __m128() const { return _mm_load_ps(&x); }
@@ -472,7 +477,7 @@ struct PathPoints : BSTArrayHeapAllocator, BSTArrayBase {
 struct MovementPath {
     unsigned char pathState[0x90];
     PathPoints points;
-    const PathPoint *BSPathingSolution_GetLastNode_BSPathingSolution() const { return points.lookup(points.length() - 1); }
+    const PathPoint *BSPathingSolution_GetLastNode() const { return points.lookup(points.length() - 1); }
     bool BSPathingSolution_FindTangentOnPath(float parameter, PathVector *direction);
     bool BSPathingSolution_FindPointOnPath(float parameter, float distance, bool forward, float *sampledParameter,
                        PathVector *position, float scale);
@@ -515,7 +520,7 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(Movement
                 heading = _mm_sub_ps(heading, origin);
                 heading = _mm_mul_ps(heading, _mm_set1_ps(-1.0f));
             } else {
-                const PathPoint *end = path->BSPathingSolution_GetLastNode_BSPathingSolution();
+                const PathPoint *end = path->BSPathingSolution_GetLastNode();
                 if (end) {
                     static_cast<NiPoint3 &>(heading) = end->position;
                     heading = _mm_sub_ps(heading, origin);
@@ -533,31 +538,166 @@ bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection(Movement
     }
     return found;
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution_NiPoint3A_float_float_NiPoint3A_NiPoint3A
+}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_BSPathingSolution
 
 // @f4 0x142568cd0
-namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_NiPoint3A {
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_bool_NiPoint3A(void* object, bool* result, void* argument);
+namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter {
+void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
-// Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_bool_NiPoint3A with a result flag that starts false; the flag is not used afterwards.
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_NiPoint3A(void* object, void* argument)
+// Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool with a result flag that starts false; the flag is not used afterwards.
+void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter(void* object, void* argument)
 {
     bool result = false;
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_bool_NiPoint3A(object, &result, argument);
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(object, &result, argument);
 }
-}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_NiPoint3A
+}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter
 
 // @f4 0x142568d00
 namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection {
-void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_bool_NiPoint3A(void* object, bool* result, void* argument);
+void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(void* object, bool* result, void* argument);
 
-// Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_bool_NiPoint3A on the target with a copy of the object's flag at +0x38.
+// Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool on the target with a copy of the object's flag at +0x38.
 void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(const char* object, void* target, void* argument)
 {
     bool flag = *reinterpret_cast<const bool*>(object + 0x38);
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateUpdateData_bool_NiPoint3A(target, &flag, argument);
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(target, &flag, argument);
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection
+
+// @f4 0x142568d30
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool {
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+using namespace DirectX;
+
+class BSPathingSolution;
+class IMovementControllerRegisterInterface;
+struct BSPathingRequest
+{
+    char pad_0000[0xc0];
+    float fActorRadius;
+};
+struct BSPathingRequestPointer
+{
+    BSPathingRequest* pPtr;
+    BSPathingRequest* operator->() const { return pPtr; }
+};
+struct BSPathingSolutionPointer
+{
+    BSPathingSolution* pPtr;
+    BSPathingSolution& operator*() const { return *pPtr; }
+};
+// The movement state's virtual at slot 17 (+0x88), which the shared header leaves unresolved.
+struct MovementStateSpeedView
+{
+    virtual ~MovementStateSpeedView();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual float GetSlot17() const;
+};
+bool IMovementState_IsCharacterStateGroundBased(const IMovementState* apMovementState);
+struct PathFollowerStateUpdateData
+{
+    NiPoint3A CurrentLocation;
+    NiPoint3A CurrentEuler;
+    BSPathingRequestPointer spRequest;
+    BSPathingSolutionPointer spPath;
+    const IMovementState& rMovementState;
+    IMovementControllerRegisterInterface* pRegisterInterface;
+    const NiPoint3A& rCurrentPointOnPath;
+    const float fCurrentParameter;
+    const float fDistanceToGoal;
+    const float fTimeDelta;
+};
+class PathFollowerStateFollowPathToParameter
+{
+public:
+    static bool ComputeCurrentPathDirection(const BSPathingSolution& arSolution, const NiPoint3A& arActorToPathVector, float afRadius, float afCurrentParameter, const NiPoint3A& arPointOnPath, NiPoint3A& arRetDirection);
+private:
+    static bool ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& arData, bool& arbActorVectorToPathContributing, NiPoint3A& arRetDirection);
+};
+
+extern const float fDistFromPathForFollowingRadiusMultSC_uValue_str;
+extern const float fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter;
+extern const __m128 DirectX_g_XMInfinity;
+
+// src: PC_PDB_2019 0x142568d30
+bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& arData, bool& arbActorVectorToPathContributing, NiPoint3A& arRetDirection)
+{
+    __declspec(align(16)) NiPoint3A pointOnPath;
+    pointOnPath = arData.rCurrentPointOnPath;
+    XMVECTOR vActorToPath = pointOnPath - arData.CurrentLocation;
+    __declspec(align(16)) NiPoint3A actorToPathVector;
+    actorToPathVector = vActorToPath;
+    if (IMovementState_IsCharacterStateGroundBased(&arData.rMovementState))
+    {
+        actorToPathVector.z = 0.0f;
+        vActorToPath = actorToPathVector;
+    }
+    __declspec(align(16)) NiPoint3A pathDirection;
+    pathDirection = NiPoint3::ZERO;
+    XMVECTOR vLength = XMVector3Length(vActorToPath);
+    float fDistanceToPath = XMVectorGetX(_mm_and_ps(_mm_cmpneq_ps(DirectX_g_XMInfinity, vLength), vLength));
+    bool bResult = ComputeCurrentPathDirection(*arData.spPath, actorToPathVector, arData.spRequest->fActorRadius, arData.fCurrentParameter, pointOnPath, pathDirection);
+    if (bResult)
+    {
+        if (arbActorVectorToPathContributing)
+        {
+            if (fDistanceToPath > 0.1f)
+                goto contributing;
+        }
+        else if (fDistanceToPath > arData.spRequest->fActorRadius)
+            goto contributing;
+        arRetDirection = pathDirection;
+        arbActorVectorToPathContributing = false;
+        return bResult;
+contributing:
+        {
+            float fScale = fDistFromPathForFollowingRadiusMultSC_uValue_str;
+            XMVECTOR vDirection = XMVectorMultiply(XMVectorReciprocal(XMVectorReplicate(fDistanceToPath)), actorToPathVector);
+            float fRatio = fDistanceToPath / (reinterpret_cast<const MovementStateSpeedView&>(arData.rMovementState).GetSlot17() * fScale);
+            if (fRatio > 1.0f)
+                fRatio = 1.0f;
+            else if (!(fRatio >= 0.0f))
+                fRatio = 0.0f;
+            XMVECTOR vPathTerm = XMVectorMultiply(XMVectorReplicate(1.0f - fRatio), pathDirection);
+            vDirection = XMVectorMultiply(vDirection, XMVectorReplicate(fRatio));
+            if (bResult)
+                arRetDirection = XMVectorAdd(vPathTerm, vDirection);
+            else
+                arRetDirection = XMVectorAdd(vPathTerm, vDirection);
+            arbActorVectorToPathContributing = true;
+        }
+    }
+    else
+    {
+        if (XMVectorGetX(XMVector3LengthSq(actorToPathVector)) > fSmallVectorSqrLengthS_PathFollowerStateFollowToParameter)
+        {
+            arRetDirection = actorToPathVector;
+            arbActorVectorToPathContributing = false;
+            return true;
+        }
+        arbActorVectorToPathContributing = false;
+    }
+    return bResult;
+}
+}   // namespace ns_PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
 
 // @f4 0x142568f80
 namespace ns_PathFollowerStateFollowPathToParameter_scalar_deleting_dtor {
@@ -587,3 +727,160 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
     return this;
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_scalar_deleting_dtor
+
+// @f4 0x142b40750
+namespace ns_init_DEG_15_PathFollowerStateFollowToParameter {
+extern float DEG_1_PathFollowerStateFollowToParameter;
+extern float DEG_15_PathFollowerStateFollowToParameter;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_PathFollowerStateFollowToParameter()
+{
+    DEG_15_PathFollowerStateFollowToParameter = DEG_1_PathFollowerStateFollowToParameter * 15.0f;
+}
+}   // namespace ns_init_DEG_15_PathFollowerStateFollowToParameter
+
+// @f4 0x142b40770
+namespace ns_init_DEG_1_PathFollowerStateFollowToParameter {
+extern float DEG_TO_RAD_PathFollowerStateFollowToParameter;
+extern float DEG_1_PathFollowerStateFollowToParameter;
+
+void init_DEG_1_PathFollowerStateFollowToParameter()
+{
+    DEG_1_PathFollowerStateFollowToParameter = DEG_TO_RAD_PathFollowerStateFollowToParameter;
+}
+}   // namespace ns_init_DEG_1_PathFollowerStateFollowToParameter
+
+// @f4 0x142b40790
+namespace ns_init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC {
+extern float DEG_15_PathFollowerStateFollowToParameter;
+extern float MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC;
+
+void init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC()
+{
+    MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC = DEG_15_PathFollowerStateFollowToParameter;
+}
+}   // namespace ns_init_MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC
+
+// @f4 0x142b407b0
+namespace ns_init_bPathFollowerTweenBackToPathCenter {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bPathFollowerTweenBackToPathCenter;   // INISetting "bPathFollowerTweenBackToPathCenter:Pathfinding"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bPathFollowerTweenBackToPathCenter();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bPathFollowerTweenBackToPathCenter:Pathfinding": registers it with the INISettingCollection.
+// src: STRING "bPathFollowerTweenBackToPathCenter:Pathfinding" (the key of the setting at bPathFollowerTweenBackToPathCenter)
+void InitINISetting_bPathFollowerTweenBackToPathCenter_Pathfinding()
+{
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bPathFollowerTweenBackToPathCenter);
+    etMemContextS = uiSaved;
+    atexit_atonexit(atexit_bPathFollowerTweenBackToPathCenter);
+}
+}   // namespace ns_init_bPathFollowerTweenBackToPathCenter
+
+// @f4 0x142b40880
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter {
+extern float DEG_15_PathFollowerStateFollowToParameter;
+extern float fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter()
+{
+    fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter = DEG_15_PathFollowerStateFollowToParameter;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateFollowToParameter
+
+// @f4 0x142b408a0
+namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter {
+extern float DEG_1_PathFollowerStateFollowToParameter;
+extern float fSmallAngleS_PathFollowerStateFollowToParameter;
+
+void init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter()
+{
+    fSmallAngleS_PathFollowerStateFollowToParameter = DEG_1_PathFollowerStateFollowToParameter;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateFollowToParameter
+
+// @f4 0x142b408c0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParameter {
+extern float DEG_1_PathFollowerStateFollowToParameter;
+extern float fSmallAngleSpeedS_PathFollowerStateFollowToParameter;
+
+void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParameter()
+{
+    fSmallAngleSpeedS_PathFollowerStateFollowToParameter = DEG_1_PathFollowerStateFollowToParameter;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateFollowToParameter
+
+// @f4 0x142c040c0
+namespace ns_atexit_bPathFollowerTweenBackToPathCenter {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bPathFollowerTweenBackToPathCenter;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bPathFollowerTweenBackToPathCenter:Pathfinding" (the key of the setting at bPathFollowerTweenBackToPathCenter)
+void DestroyINISetting_bPathFollowerTweenBackToPathCenter_Pathfinding()
+{
+	bPathFollowerTweenBackToPathCenter = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bPathFollowerTweenBackToPathCenter));
+	Setting_dtor(&bPathFollowerTweenBackToPathCenter);
+}
+}   // namespace ns_atexit_bPathFollowerTweenBackToPathCenter
+
+// @f4 0x142c04100
+namespace ns_atexit_fDistFromPathForFollowingRadiusMultSC {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* fDistFromPathForFollowingRadiusMultSC;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fDistFromPathForFollowingRadiusMult:Pathfinding" (the key of the setting at fDistFromPathForFollowingRadiusMultSC)
+void DestroyINISetting_fDistFromPathForFollowingRadiusMult_Pathfinding()
+{
+	fDistFromPathForFollowingRadiusMultSC = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fDistFromPathForFollowingRadiusMultSC));
+	Setting_dtor(&fDistFromPathForFollowingRadiusMultSC);
+}
+}   // namespace ns_atexit_fDistFromPathForFollowingRadiusMultSC

@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 
 // @f4 0x142477900
-namespace ns_Scaleform_ConstructAlt_void_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive {
+namespace ns_Scaleform_ConstructAlt_Ptr {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct HandleSlot
@@ -16,7 +16,7 @@ struct HandleSlot
     void* value;
 };
 
-HandleSlot* Scaleform_ConstructAlt_void_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive(HandleSlot* destination, HandleSlot* source)
+HandleSlot* Scaleform_ConstructAlt_Ptr(HandleSlot* destination, HandleSlot* source)
 {
     if (destination != nullptr)
     {
@@ -29,10 +29,10 @@ HandleSlot* Scaleform_ConstructAlt_void_Scaleform_Ptr_Scaleform_Render_TextLayer
 
     return nullptr;
 }
-}   // namespace ns_Scaleform_ConstructAlt_void_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive
+}   // namespace ns_Scaleform_ConstructAlt_Ptr
 
 // @f4 0x142477960
-namespace ns_Scaleform_DestructArray_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_u_int64 {
+namespace ns_Scaleform_DestructArray_Ptr {
 void Scaleform_RefCountImpl_Release(void* object);
 
 void Scaleform_DestructArray(void** items, uint64_t count)
@@ -48,10 +48,10 @@ void Scaleform_DestructArray(void** items, uint64_t count)
         --count;
     } while (count != 0);
 }
-}   // namespace ns_Scaleform_DestructArray_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_u_int64
+}   // namespace ns_Scaleform_DestructArray_Ptr
 
 // @f4 0x1424779b0
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive {
+namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
 struct ObjectSlot
@@ -59,7 +59,7 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive(ObjectSlot* destination, ObjectSlot* source)
+ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle(ObjectSlot* destination, ObjectSlot* source)
 {
     void* object = source->object;
     if (object)
@@ -67,10 +67,10 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Ptr
     destination->object = source->object;
     return destination;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle
 
 // @f4 0x1424779f0
-namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Render_TextLayerPrimitive {
+namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2 {
 struct Resource;
 
 struct ResourceReference
@@ -80,17 +80,17 @@ struct ResourceReference
 
 void Scaleform_RefCountImpl_AddRef(Resource* resource);
 
-ResourceReference* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Render_TextLayerPrimitive(ResourceReference* result, Resource* resource)
+ResourceReference* Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2(ResourceReference* result, Resource* resource)
 {
     if (resource)
         Scaleform_RefCountImpl_AddRef(resource);
     result->resource = resource;
     return result;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Scaleform_Render_TextLayerPrimitive
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_ctor_Render_TextPrimitiveBundle_2
 
 // @f4 0x142477a60
-namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyTextType_bool {
+namespace ns_Scaleform_Render_SortKey_ctor_SortKeyTextType {
 // A sort key keeps a pointer to its text-type implementation and an opaque data word.
 struct SortKeyVtable {
     void* reserved;
@@ -110,7 +110,7 @@ extern SortKeyInterface Scaleform_Render_SKI_TextPrimitive_Instance;
 extern SortKeyInterface Scaleform_Render_SKI_TextPrimitive_Instance3D;
 
 // src: PC_PDB_2019 0x142477a60
-SortKey* Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyTextType_bool(SortKey* self, int textType, bool is3D) {
+SortKey* Scaleform_Render_SortKey_ctor_SortKeyTextType(SortKey* self, int textType, bool is3D) {
     self->Data = nullptr;
     if (!is3D) {
         self->pImpl = &Scaleform_Render_SKI_TextPrimitive_Instance;
@@ -121,7 +121,7 @@ SortKey* Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyTextType_bool(Sor
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyTextType_bool
+}   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyTextType
 
 // @f4 0x142477ac0
 namespace ns_Scaleform_Render_TextLayerPrimitive_ctor {
@@ -152,8 +152,8 @@ struct InterfaceBase {
 // The two interface tables the object installs.  The primary table's first
 // entry is the deleting destructor at 0x142477e30; the secondary table holds
 // the adjustor thunk at 0x142477da4.  src: reasoned name (constructor targets)
-extern "C" void* Scaleform_Render_TextLayerPrimitive_vftable;
-extern "C" void* Scaleform_Render_TextLayerPrimitive_vftable_2;
+extern "C" void* Scaleform_Render_TextLayerPrimitive_vftable_RefCountBase;
+extern "C" void* Scaleform_Render_TextLayerPrimitive_vftable_RenderQueueItem;
 
 // Installs both interface tables into the object's two slots, after the
 // refcount core and the interface base are initialized.
@@ -161,8 +161,8 @@ extern "C" void* Scaleform_Render_TextLayerPrimitive_vftable_2;
 struct InterfaceInstaller {
     InterfaceInstaller(RefCountedCore* primary, InterfaceBase* secondary)
     {
-        primary->table = &Scaleform_Render_TextLayerPrimitive_vftable;
-        secondary->table = &Scaleform_Render_TextLayerPrimitive_vftable_2;
+        primary->table = &Scaleform_Render_TextLayerPrimitive_vftable_RefCountBase;
+        secondary->table = &Scaleform_Render_TextLayerPrimitive_vftable_RenderQueueItem;
     }
 };
 
@@ -210,8 +210,8 @@ struct Object
 };
 
 extern unsigned char Scaleform_Render_Bundle_vftable[];
-extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable[];
-extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_2[];
+extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_Bundle[];
+extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem[];
 void Scaleform_Render_Bundle_UpdateChain(Object*, int);
 
 Object* Scaleform_Render_TextPrimitiveBundle_ctor(Object* apArg1)
@@ -225,8 +225,8 @@ Object* Scaleform_Render_TextPrimitiveBundle_ctor(Object* apArg1)
     apArg1->m34 = 0;
     Scaleform_Render_Bundle_UpdateChain(apArg1, 0);
     apArg1->m30 = 1;
-    (&apArg1->m0)[0] = Scaleform_Render_TextPrimitiveBundle_vftable;
-    apArg1->m38 = Scaleform_Render_TextPrimitiveBundle_vftable_2;
+    (&apArg1->m0)[0] = Scaleform_Render_TextPrimitiveBundle_vftable_Bundle;
+    apArg1->m38 = Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem;
     (&apArg1->m40)[0] = 0;
     apArg1->m58 = 0;
     return apArg1;
@@ -360,16 +360,16 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
-extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable[];
-extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_2[];
+extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_Bundle[];
+extern unsigned char Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem[];
 void Scaleform_RefCountNTSImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 void Scaleform_Render_ArrayReserveLH_Mov_dtor(void*);
 
 void Scaleform_Render_TextPrimitiveBundle_dtor(Object* apArg1)
 {
-    apArg1->m0 = Scaleform_Render_TextPrimitiveBundle_vftable;
-    apArg1->m38 = Scaleform_Render_TextPrimitiveBundle_vftable_2;
+    apArg1->m0 = Scaleform_Render_TextPrimitiveBundle_vftable_Bundle;
+    apArg1->m38 = Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem;
     if (apArg1->m58 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m58);
@@ -431,7 +431,7 @@ uint64_t Scaleform_Ptr_Scaleform_Render_MaskPrimitive_operator_assign_Render_Tex
 
 // @f4 0x142477dc0
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor {
-uint64_t operator_delete_void(uint64_t);
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 uint64_t Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
@@ -441,7 +441,7 @@ uint64_t Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(
         Scaleform_RefCountImpl_Release(value131);
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        operator_delete_void(arg1);
+        operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
 }
@@ -449,7 +449,7 @@ uint64_t Scaleform_Ptr_Scaleform_Render_TextLayerPrimitive_scalar_deleting_dtor(
 
 // @f4 0x142477e00
 namespace ns_Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_Render_SortKeyInterface_vftable;
 
@@ -462,7 +462,7 @@ UnkObject *Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor(UnkObject *ob
 {
     object->vftable = &Scaleform_Render_SortKeyInterface_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_Render_SKI_TextPrimitive_scalar_deleting_dtor
@@ -861,7 +861,7 @@ struct Object
 typedef void (*CallbackStartMethod)(Object* self, void* context);
 typedef void (*CallbackMethod)(Object* self);
 
-extern "C" void Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2(Element* element, Element* owner, uint64_t* context, uint64_t* result, Object* callback);
+extern "C" void Scaleform_Render_Primitive_emitToHAL(Element* element, Element* owner, uint64_t* context, uint64_t* result, Object* callback);
 
 void Scaleform_Render_TextEmitBuffer_EmitPrimitive(State* state, Range* range, Object* callback)
 {
@@ -899,7 +899,7 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(State* state, Range* range, O
                     state->phase = 2;
                 }
             }
-            Scaleform_Render_Primitive_emitToHAL_Render_PrimitiveProcessor_2(element, element, &range->unk40, &state->unk20, callback);
+            Scaleform_Render_Primitive_emitToHAL(element, element, &range->unk40, &state->unk20, callback);
             ++state->index;
         } while (state->index < bound);
     }
@@ -1000,8 +1000,8 @@ void* Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize(void* p)
 }   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetAllocSize
 
 // @f4 0x142478230
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_TextPrimitiveBundle {
-uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_TextPrimitiveBundle(uint64_t arg1)
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr {
+uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     if (!(value1 <= 2)) {
@@ -1010,7 +1010,7 @@ uint64_t Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_TextPrimitiveBundl
     }
     return arg1 + 0x8;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Render_TextPrimitiveBundle
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetBuffer_Ptr
 
 // @f4 0x142478240
 namespace ns_Scaleform_Render_TextMeshProvider_GetBundle {
@@ -1040,23 +1040,23 @@ void* PointerHolder::Scaleform_Render_RQEmitBuffer_GetItem() const
 }   // namespace ns_Scaleform_Render_RQEmitBuffer_GetItem
 
 // @f4 0x142478260
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Render_TextPrimitiveBundle {
-__int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_Render_TextPrimitiveBundle(const __int64* value)
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr {
+__int64 Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr(const __int64* value)
 {
     return *value;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Render_TextPrimitiveBundle
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_GetSize_Ptr
 
 // @f4 0x142478270
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_InsertAt {
 struct Obj { void* field; };
 
-Obj* Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle(void* a, void* b) throw();
+Obj* Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(void* a, void* b) throw();
 void Scaleform_RefCountImpl_AddRef(void* p) throw();
 
 bool Scaleform_Render_ArrayReserveLH_Mov_InsertAt(void* a, void* b, void** value)
 {
-    Obj* slot = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle(a, b);
+    Obj* slot = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(a, b);
     if (slot) {
         if (*value)
             Scaleform_RefCountImpl_AddRef(*value);
@@ -1323,8 +1323,8 @@ RenderQueueItem::QIPrepareResult TextPrepareBuffer::ProcessPrimitive(bool waitFo
 }   // namespace ns_Scaleform_Render_TextPrepareBuffer_ProcessPrimitive
 
 // @f4 0x142478490
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_BundleEntry {
-void Scaleform_ArrayDataBase_Reserve_Render_Bundle(void* obj, void* array, uint64_t newCapacity);
+namespace ns_Scaleform_ArrayData_PushBack_BundleEntry {
+void Scaleform_ArrayDataBase_Reserve_BundleEntry(void* obj, void* array, uint64_t newCapacity);
 
 struct GrowableArray {
     void** data;        // +0x00
@@ -1336,15 +1336,15 @@ static inline void Resize(GrowableArray* array, uint64_t newCount)
 {
     if (newCount < array->count) {
         if (newCount < (array->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Render_Bundle(array, array, newCount);
+            Scaleform_ArrayDataBase_Reserve_BundleEntry(array, array, newCount);
         }
     } else if (newCount > array->capacity) {
-        Scaleform_ArrayDataBase_Reserve_Render_Bundle(array, array, newCount + (newCount >> 2));
+        Scaleform_ArrayDataBase_Reserve_BundleEntry(array, array, newCount + (newCount >> 2));
     }
     array->count = newCount;
 }
 
-void Scaleform_ArrayData_PushBack_Scaleform_Render_BundleEntry(GrowableArray* array, void** value)
+void Scaleform_ArrayData_PushBack_BundleEntry(GrowableArray* array, void** value)
 {
     Resize(array, array->count + 1);
     void** slot = &array->data[array->count - 1];
@@ -1352,10 +1352,10 @@ void Scaleform_ArrayData_PushBack_Scaleform_Render_BundleEntry(GrowableArray* ar
         *slot = *value;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Render_BundleEntry
+}   // namespace ns_Scaleform_ArrayData_PushBack_BundleEntry
 
 // @f4 0x142478510
-namespace ns_Scaleform_ArrayBase_RemoveAt_Render_TextPrimitiveBundle {
+namespace ns_Scaleform_ArrayBase_RemoveAt_BundleEntry {
 struct ArrayData
 {
     uint64_t* elements;
@@ -1383,7 +1383,7 @@ struct Allocator
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 extern void* memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_RemoveAt_Render_TextPrimitiveBundle(ArrayData* object, uint64_t index)
+void Scaleform_ArrayBase_RemoveAt_BundleEntry(ArrayData* object, uint64_t index)
 {
     uint64_t count = object->count;
     if (count == 1)
@@ -1408,10 +1408,10 @@ void Scaleform_ArrayBase_RemoveAt_Render_TextPrimitiveBundle(ArrayData* object, 
         --object->count;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveAt_Render_TextPrimitiveBundle
+}   // namespace ns_Scaleform_ArrayBase_RemoveAt_BundleEntry
 
 // @f4 0x142478590
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_Render_TextPrimitiveBundle {
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_Ptr {
 void* memmove_2(void* destination, const void* source, unsigned __int64 size);   // CRT memmove
 
 class SysAllocator
@@ -1502,7 +1502,7 @@ template class ArrayReserveLH_Mov<Ptr<TextLayerPrimitive>, 2>;
 
 }
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_Render_TextPrimitiveBundle
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_Ptr
 
 // @f4 0x142478800
 namespace ns_Scaleform_Render_TextLayerPrimitive_RemoveEntry {
@@ -2025,11 +2025,11 @@ void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool
 }   // namespace ns_Scaleform_Render_TextPrepareBuffer_addTextFieldLayers
 
 // @f4 0x142478ee0
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitiveBundle {
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr {
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitiveBundle(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4, int64_t argument5)
+int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t argument1,uint64_t argument2,int64_t argument3,uint64_t argument4, int64_t argument5)
 {
   int64_t value1;
 
@@ -2044,7 +2044,7 @@ int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitive
   }
   return value1;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitiveBundle
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr
 
 // @f4 0x142478f80
 namespace ns_Scaleform_Render_TextPrimitiveBundle_clearBatchLayers {
@@ -2157,7 +2157,7 @@ void TextPrimitiveBundle::clearBatchLayers()
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_clearBatchLayers
 
 // @f4 0x142479080
-namespace ns_Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle {
+namespace ns_Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr {
 extern "C" void* memmove_2(void* d, const void* s, unsigned long long n);   // memmove, src: reasoned
 
 // src: PC_PDB_2019 0x142479080 Scaleform::Render::ArrayReserveLH_Mov<Ptr<TextLayerPrimitive>,2>::insertSpot
@@ -2178,9 +2178,9 @@ struct MeshArr {
     };
 };
 
-void** Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitiveBundle(MeshArr* self, unsigned long long idx, void** old, unsigned long long oldSize, unsigned long long newCap);
+void** Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(MeshArr* self, unsigned long long idx, void** old, unsigned long long oldSize, unsigned long long newCap);
 
-void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle(MeshArr* self, unsigned long long index)
+void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr(MeshArr* self, unsigned long long index)
 {
     unsigned long long n = self->Size;
     void** p;
@@ -2190,7 +2190,7 @@ void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle
             memmove_2(base + index + 1, base + index, (n - index) * 8);
         p = (void**)self + (index + 1);
     } else if (n == 2) {
-        void** r = Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitiveBundle(self, index, self->Data, 2, 4);
+        void** r = Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(self, index, self->Data, 2, 4);
         if (!r) return 0;
         p = r + index;
         self->pData = r;
@@ -2202,7 +2202,7 @@ void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle
         p = self->pData + index;
     } else {
         unsigned long long newCap = (n + 4) & ~3ULL;
-        void** r = Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Render_TextPrimitiveBundle(self, index, self->pData, n, newCap);
+        void** r = Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(self, index, self->pData, n, newCap);
         if (!r) return 0;
         p = r + index;
         Scaleform_Memory_pGlobalHeap->Free(self->pData);
@@ -2212,7 +2212,7 @@ void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle
     ++self->Size;
     return p;
 }
-}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Render_TextPrimitiveBundle
+}   // namespace ns_Scaleform_Render_ArrayReserveLH_Mov_insertSpot_Ptr
 
 // @f4 0x142479190
 namespace ns_Scaleform_Render_TextPrimitiveBundle_pinLayerBatches {
@@ -2475,9 +2475,9 @@ struct AllocManager
 
 extern "C" void* malloc(size_t size);
 
-void png_error_2(void* manager, const char* message);
+void png_error(void* manager, const char* message);
 
-void* png_malloc_2(AllocManager* manager, size_t size)
+void* png_malloc(AllocManager* manager, size_t size)
 {
     if (manager == 0 || size == 0)
         return 0;
@@ -2490,7 +2490,7 @@ void* png_malloc_2(AllocManager* manager, size_t size)
         result = malloc(size);
 
     if (result == 0 && (manager->flags & 0x100000) == 0) {
-        png_error_2(manager, "Out of Memory");
+        png_error(manager, "Out of Memory");
         __assume(0);
     }
 
@@ -2510,12 +2510,12 @@ struct Object
     void* m438;
 };
 
-extern char string_2666[];
+extern char str_Out_of_Memory[];
 
-void* png_error_2(void*, const char*);
+void* png_error(void*, const char*);
 void* malloc_2(void*);
 
-void* png_malloc_warn_2(Object* apArg1, void* apArg2)
+void* png_malloc_warn(Object* apArg1, void* apArg2)
 {
     void* value6;
     int value;
@@ -2546,7 +2546,7 @@ void* png_malloc_warn_2(Object* apArg1, void* apArg2)
             value6 = value4;
             goto L_6d;
         }
-        result3 = png_error_2(apArg1, string_2666);
+        result3 = png_error(apArg1, str_Out_of_Memory);
         __debugbreak();
     }
     value6 = 0;

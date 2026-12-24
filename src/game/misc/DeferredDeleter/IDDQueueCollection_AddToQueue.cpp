@@ -2,7 +2,7 @@
 #include <intrin.h>
 
 // The thread's memory context (see Setting.h).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // An object that counts its references and deletes itself on the last release.
 class BSIntrusiveRefCounted {
@@ -90,8 +90,8 @@ public:
 // Files the thread's allocations under one memory context while it lives.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
     uint32_t uiPreviousContext;
 };

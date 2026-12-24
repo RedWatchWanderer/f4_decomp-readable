@@ -74,7 +74,7 @@ public:
 extern BSSceneGraph* Main_spWorldRoot;
 extern NiPoint3 Precipitation_kRainDirection;
 extern float Precipitation_fCurrentCubeSize;
-extern NiFrustum* NiFrustum_ctor_bool(NiFrustum*, bool);
+extern NiFrustum* NiFrustum_ctor(NiFrustum*, bool);
 
 namespace DirectX {
     struct __declspec(align(16)) XMVECTORI32 { __m128 v; };
@@ -181,7 +181,7 @@ void Precipitation::ComputeProjection(NiPointer<NiCamera> aspCamera) const {
     NiUpdateData kupdate;
     camera->UpdateWorldData(&kupdate);
     NiFrustum kfrustum;
-    NiFrustum_ctor_bool(&kfrustum, false);
+    NiFrustum_ctor(&kfrustum, false);
     kfrustum.m_bOrtho = true;
     float half = Precipitation_fCurrentCubeSize * 0.5f;
     kfrustum.m_fLeft = -half;

@@ -76,14 +76,14 @@ void* getVtablehkbCombineTransformsModifier()
 namespace ns_init_hkbCombineTransformsModifierClass {
 extern unsigned char hkbCombineTransformsModifierClass_Members[];
 extern const char hkbCombineTransformsModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbCombineTransformsModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, int);
 
 void init_hkbCombineTransformsModifierClass()
 {
-    hkClass_ctor(hkbCombineTransformsModifierClass, "hkbCombineTransformsModifier", hkbModifierClass_2, 208, 0, 0, 0, 0, hkbCombineTransformsModifierClass_Members, 9, hkbCombineTransformsModifier_Default, 0, 0, 0);
+    hkClass_ctor(hkbCombineTransformsModifierClass, "hkbCombineTransformsModifier", hkbModifierClass, 208, 0, 0, 0, 0, hkbCombineTransformsModifierClass_Members, 9, hkbCombineTransformsModifier_Default, 0, 0, 0);
 }
 }   // namespace ns_init_hkbCombineTransformsModifierClass
 
@@ -95,17 +95,17 @@ extern void (*hkbCombineTransformsModifierTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbCombineTransformsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbCombineTransformsModifierTypeInfo_m_vtable;
 extern unsigned __int64 hkbCombineTransformsModifierTypeInfo_m_size;
-extern char string_2009[];
-extern char string_2010[];
-void* getVtablehkbCombineTransformsModifier_hkbCombineTransformsModifierReflection();
+extern char str_hkbCombineTransformsModifier[];
+extern char str_hkbCombineTransformsModifier_2[];
+void* getVtablehkbCombineTransformsModifier();
 void finishLoadedObjecthkbCombineTransformsModifier();
 void cleanupLoadedObjecthkbCombineTransformsModifier();
 
 void init_hkbCombineTransformsModifierTypeInfo()
 {
-	void* pResult = getVtablehkbCombineTransformsModifier_hkbCombineTransformsModifierReflection();
-	hkbCombineTransformsModifierTypeInfo = string_2009;
-	hkbCombineTransformsModifierTypeInfo_m_scopedName = string_2010;
+	void* pResult = getVtablehkbCombineTransformsModifier();
+	hkbCombineTransformsModifierTypeInfo = str_hkbCombineTransformsModifier;
+	hkbCombineTransformsModifierTypeInfo_m_scopedName = str_hkbCombineTransformsModifier_2;
 	hkbCombineTransformsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCombineTransformsModifier;
 	hkbCombineTransformsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCombineTransformsModifier;
 	hkbCombineTransformsModifierTypeInfo_m_vtable = pResult;

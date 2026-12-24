@@ -35,21 +35,21 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 int atexit_atonexit(void (*destructor)());
 void DestroyINIPrefSetting_fShadowDistance_Display();
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern Setting fShadowDistance_2;
+extern Setting fShadowDistance;
 
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS_2)
+    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~MemoryContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 
 private:
@@ -61,7 +61,7 @@ void init_fShadowDistance()
     {
         MemoryContextScope scope(0x63);
         SettingT_INIPrefSettingCollection_InitCollection();
-        SettingT_INIPrefSettingCollection_pCollection->Add(&fShadowDistance_2);
+        SettingT_INIPrefSettingCollection_pCollection->Add(&fShadowDistance);
     }
     atexit_atonexit(DestroyINIPrefSetting_fShadowDistance_Display);
 }
@@ -93,21 +93,21 @@ void SettingT_INISettingCollection_InitCollection();
 int atexit_atonexit(void (*destructor)());
 void DestroyINISetting_fSunUpdateThreshold_Display();
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern Setting fSunUpdateThreshold_2;
+extern Setting fSunUpdateThreshold;
 
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS_2)
+    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~MemoryContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 
 private:
@@ -119,7 +119,7 @@ void init_fSunUpdateThreshold()
     {
         MemoryContextScope scope(0x63);
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->Add(&fSunUpdateThreshold_2);
+        SettingT_INISettingCollection_pCollection->Add(&fSunUpdateThreshold);
     }
     atexit_atonexit(DestroyINISetting_fSunUpdateThreshold_Display);
 }

@@ -1,1848 +1,1634 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "TESForm.h"
-#include <float.h>
 #include <intrin.h>
-#include <new>
+#include "MemoryManager.h"
+#include "BSSpinLock.h"
 #include "NiPoint3.h"
-#include "BSScrapArray.h"
-#include "BSTArray_inst.h"
+#include "NiRefObject.h"
+#include "ENUM_FORM_ID.h"
 
-// @f4 0x1403ff2d0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESObjectREFR_GetBestArmor {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1403fa2b0
+namespace ns_TESObjectREFR_RemoveStolenItems {
+class BSTSmallArrayHeapAllocatorCore;
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void *self) throw();
+extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
+extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
 
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> class InventoryIterator : public BSTArrayIteratorBase {
-  T *current;
-
-public:
-  InventoryIterator(T *p) : current(p) {}
-  InventoryIterator(const InventoryIterator &other) : current(other.current) {}
-  T &operator*() const { return *current; }
-  InventoryIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const InventoryIterator &other) const {
-    return current != other.current;
-  }
-};
-
-template <class T> class ListIterator {
-  T *current;
-
-public:
-  ListIterator(T *p) : current(p) {}
-  ListIterator(const ListIterator &other) : current(other.current) {}
-  T &operator*() const { return *current; }
-  ListIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const ListIterator &other) const {
-    return current != other.current;
-  }
-};
-
-class TESObjectREFR;
-class TESObjectARMO : public TESForm {};
-enum BIPED_OBJECT : int;
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
-class BGSObjectInstance {
-public:
-  TESForm *pObject;
-  TBO_InstanceData *spInstanceData;
-  BGSObjectInstance(TESForm *, TBO_InstanceData *);
-  BGSObjectInstance(const BGSObjectInstance &);
-  ~BGSObjectInstance() {
-    TBO_InstanceData *data = spInstanceData;
-    if (data) {
-      long n = _InterlockedDecrement(&data->refCount);
-      if (n == 0)
-        delete data;
-    }
-  }
-};
-template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
-public:
-  BGSObjectInstanceT(const BGSObjectInstance &instance)
-      : BGSObjectInstance(instance) {}
-};
-namespace BSContainer {
-enum ForEachResult { Stop, Continue };
-}
-class ExtraDataList {
-public:
-  TBO_InstanceData *GetInstanceData() const;
-};
-class BGSInventoryItem {
-public:
-  TESForm *pObject;
-  struct Stack {
-    char flagsAndCount[16];
-    Stack *spNextStack;
-    ExtraDataList *spExtra;
-  };
-  Stack *spStackData;
-  template <class F> BSContainer::ForEachResult ForEachStack(const F &) const;
-  static BGSInventoryItem &GetScratchItem();
-};
 class BSReadWriteLock {
 public:
-  void LockForRead();
-  void UnlockRead();
+    void LockForWrite() throw();
+    void UnlockWrite() throw();
 };
-class InventoryReadGuard {
-  BSReadWriteLock *lock;
 
+class BSAutoWriteLock {
 public:
-  InventoryReadGuard(BSReadWriteLock &rw) : lock(&rw) { rw.LockForRead(); }
-  ~InventoryReadGuard() {
-    if (lock)
-      lock->UnlockRead();
-  }
+    BSAutoWriteLock(BSReadWriteLock *apLock) throw() : lock(apLock) { lock->LockForWrite(); }
+    ~BSAutoWriteLock() throw() {
+        if (lock)
+            lock->UnlockWrite();
+    }
+    BSReadWriteLock *lock;
 };
-class InventoryScoringFunctor {
-public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
-  const TESObjectREFR *pUser;
-  BGSObjectInstance BestCandidate;
-  unsigned uiBestCandidateCount;
-  float fBestScore;
-  InventoryScoringFunctor(const TESObjectREFR *user)
-      : pUser(user), BestCandidate(0, 0), uiBestCandidateCount(0),
-        fBestScore(-FLT_MAX) {}
-  BGSObjectInstance GetBestCandidate() const { return BestCandidate; }
-};
-class GetBestArmorFunctor : public InventoryScoringFunctor {
-public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
-  BIPED_OBJECT eBipedObject;
-  bool bUseCannotWear;
-  GetBestArmorFunctor(const TESObjectREFR *user, BIPED_OBJECT part,
-                      bool cannotWear)
-      : InventoryScoringFunctor(user), eBipedObject(part),
-        bUseCannotWear(cannotWear) {}
-};
-class BSTSmallArrayHeapAllocatorCore {
-public:
-  unsigned uiAllocSize : 31, uiUsingInternalBuffer : 1;
-  union {
-    void *heap;
-    unsigned char local[8];
-  } Buffer;
-  void *buffer() { return uiUsingInternalBuffer ? Buffer.local : Buffer.heap; }
-  void Deallocate();
-};
-template <unsigned N> class BSTSmallArrayHeapAllocator {
-public:
-  union {
-    BSTSmallArrayHeapAllocatorCore alloc;
-    unsigned char bytes[N + 8];
-  } ExtendedBuffer;
-  BSTSmallArrayHeapAllocator() {
-    ExtendedBuffer.alloc.uiAllocSize = 0;
-    ExtendedBuffer.alloc.uiUsingInternalBuffer = 1;
-  }
-  __forceinline TBO_InstanceData **buffer() {
-    return static_cast<TBO_InstanceData **>(ExtendedBuffer.alloc.buffer());
-  }
-  void Deallocate() { ExtendedBuffer.alloc.Deallocate(); }
-};
-class InstanceArray : public BSTSmallArrayHeapAllocator<512>,
-                      public BSTArrayBase {
-public:
-  InventoryIterator<TBO_InstanceData *> begin() { return !size ? 0 : buffer(); }
-  InventoryIterator<TBO_InstanceData *> end() {
-    return !size ? 0 : buffer() + size;
-  }
 
-  ~InstanceArray() {
-    if (buffer()) {
-      Deallocate();
-      size = 0;
-    }
-  }
+struct SmallAllocator16 {
+    SmallAllocator16() throw() { capacity = 0; local = 1; }
+    unsigned capacity : 31;
+    unsigned local : 1;
+    union {
+        void *heap;
+        unsigned char buffer[16];
+    };
+    void *GetData() throw() { return local ? static_cast<void *>(buffer) : heap; }
 };
-struct InstanceDataGatherer {
-  InstanceArray &array;
-  BSContainer::ForEachResult
-  operator()(const BGSInventoryItem::Stack *stack) const {
-    TBO_InstanceData *candidate = stack->spExtra->GetInstanceData();
-    InstanceArray &targets = array;
-    unsigned found = ~0u, count = targets.size;
-    for (unsigned i = 0; i < count && found == ~0u; ++i) {
-      if (targets.buffer()[i] == candidate)
-        found = i;
+
+class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
+public:
+    SmallUIntArray() throw() { BSTArrayBase_ctor(this); }
+    ~SmallUIntArray() throw() {
+        if (GetData()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
     }
-    if (found == ~0u) {
-      unsigned i = targets.AddUninitialized(
-          BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512>>(&targets),
-          targets.ExtendedBuffer.alloc.uiAllocSize, sizeof(candidate));
-      if (i != ~0u)
-        new (targets.buffer() + i) TBO_InstanceData *(candidate);
-    }
-    return BSContainer::Continue;
-  }
-  explicit InstanceDataGatherer(InstanceArray &a) : array(a) {}
 };
-// @f4-second-body 0x140421390
-template <class F>
-BSContainer::ForEachResult
-BGSInventoryItem::ForEachStack(const F &visitor) const {
-  auto result = BSContainer::Continue;
-  Stack *stack = spStackData;
-  do {
-    if (!stack)
-      break;
-    result = visitor(stack);
-    stack = stack->spNextStack;
-  } while (result == BSContainer::Continue);
-  return result;
-}
+
+class TESForm {
+public:
+    virtual void Unk00();
+    char pad08[0x12];
+    unsigned char formType;
+};
+class TESBoundObject : public TESForm {};
+class TESNPC : public TESForm {};
+class TESFaction : public TESForm {};
+
+class BGSInventoryItem {
+public:
+    TESBoundObject *pObject;
+    void *spStackData;
+    TESForm *GetOwnerForm() const throw();
+};
 
 class BGSInventoryList {
 public:
-  char eventSource[0x58];
-  struct DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    ListIterator<BGSInventoryItem> begin() {
-      return !size ? 0 : static_cast<BGSInventoryItem *>(data);
-    }
-    ListIterator<BGSInventoryItem> end() {
-      return !size ? 0 : static_cast<BGSInventoryItem *>(data) + size;
-    }
-  } DataA;
-  float fCachedWeight;
-  unsigned hOwner;
-  BSReadWriteLock RWLock;
+    char pad00[0x58];
+    BGSInventoryItem *pItems;
+    unsigned int uiCapacity;
+    char pad64[4];
+    unsigned int uiSize;
+    char pad6c[0x78 - 0x6c];
+    BSReadWriteLock lock;
 };
-struct ContainerVisitor {
-  BGSInventoryItem &scratch;
-  InventoryScoringFunctor &scorer;
+
+class TESObjectREFR;
+struct ObjectRefHandle {
+    unsigned int iBits;
 };
-extern BaseFormComponent *TESForm_GetFormComponent_TESForm_2(TESForm *, unsigned);
-extern int TESContainer_ForEachContainerObject_lambda_b3ff7820(BaseFormComponent *, const ContainerVisitor &);
+
+struct RemoveItemData {
+    RemoveItemData(TESBoundObject *apObject, int aiCount, TESObjectREFR *apOtherContainer) throw()
+        : pObject(apObject), iCount(aiCount), eReason(0), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0) {}
+    SmallUIntArray StackData;
+    TESBoundObject *pObject;
+    int iCount;
+    unsigned int eReason;
+    TESObjectREFR *pOtherContainer;
+    void *pDropLoc;
+    void *pRotate;
+};
+
 class TESObjectREFR : public TESForm {
 public:
-  char refData[0xe0 - sizeof(TESForm)];
-  TESForm *pBaseObject;
-  char loadedState[0x10];
-  BGSInventoryList *pInventoryList;
-  BGSObjectInstanceT<TESObjectARMO> GetBestArmor(BIPED_OBJECT aeBodyPart,
-                                                 bool abUseCanNotWear) const;
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual ObjectRefHandle RemoveItem(RemoveItemData &arData);
+
+    char padRefr[0xf8 - 0x20];
+    BGSInventoryList *pInventoryList;
+
+    bool MakeInventoryChanges() throw();
+    TESForm *GetOwner() const throw();
+    void RemoveStolenItems(TESObjectREFR *apOtherContainer);
 };
-// src: PC_PDB_2019 0x1403ff2d0
-BGSObjectInstanceT<TESObjectARMO>
-TESObjectREFR::GetBestArmor(BIPED_OBJECT aeBodyPart,
-                            bool abUseCanNotWear) const {
-  GetBestArmorFunctor determineBestArmor(this, aeBodyPart, abUseCanNotWear);
-  if (pInventoryList) {
-    BGSInventoryList &list = *pInventoryList;
-    InventoryScoringFunctor &f = determineBestArmor;
-    InventoryReadGuard guard(list.RWLock);
-    for (BGSInventoryItem &item : list.DataA) {
-      int result;
-      {
-        InstanceArray instances;
-        item.ForEachStack(InstanceDataGatherer(instances));
-        result = 1;
-        for (TBO_InstanceData *data : instances) {
-          result = f.ScoreItem(item, BGSObjectInstance(item.pObject, data));
-          if (result != 1)
-            break;
+
+class Actor : public TESObjectREFR {
+public:
+    virtual void ActorUnk06E();
+    virtual void ActorUnk06F();
+    virtual void ActorUnk070();
+    virtual void ActorUnk071();
+    virtual void ActorUnk072();
+    virtual void ActorUnk073();
+    virtual void ActorUnk074();
+    virtual void ActorUnk075();
+    virtual void ActorUnk076();
+    virtual void ActorUnk077();
+    virtual void ActorUnk078();
+    virtual void ActorUnk079();
+    virtual void ActorUnk07A();
+    virtual void ActorUnk07B();
+    virtual void ActorUnk07C();
+    virtual void ActorUnk07D();
+    virtual void ActorUnk07E();
+    virtual void ActorUnk07F();
+    virtual void ActorUnk080();
+    virtual void ActorUnk081();
+    virtual void ActorUnk082();
+    virtual void ActorUnk083();
+    virtual void ActorUnk084();
+    virtual void ActorUnk085();
+    virtual void ActorUnk086();
+    virtual void ActorUnk087();
+    virtual void ActorUnk088();
+    virtual void ActorUnk089();
+    virtual void ActorUnk08A();
+    virtual void ActorUnk08B();
+    virtual void ActorUnk08C();
+    virtual void ActorUnk08D();
+    virtual void ActorUnk08E();
+    virtual void ActorUnk08F();
+    virtual void ActorUnk090();
+    virtual void ActorUnk091();
+    virtual void ActorUnk092();
+    virtual void ActorUnk093();
+    virtual void ActorUnk094();
+    virtual void ActorUnk095();
+    virtual void ActorUnk096();
+    virtual void ActorUnk097();
+    virtual void ActorUnk098();
+    virtual void ActorUnk099();
+    virtual void ActorUnk09A();
+    virtual void ActorUnk09B();
+    virtual void ActorUnk09C();
+    virtual void ActorUnk09D();
+    virtual void ActorUnk09E();
+    virtual void ActorUnk09F();
+    virtual void ActorUnk0A0();
+    virtual void ActorUnk0A1();
+    virtual void ActorUnk0A2();
+    virtual void ActorUnk0A3();
+    virtual void ActorUnk0A4();
+    virtual void ActorUnk0A5();
+    virtual void ActorUnk0A6();
+    virtual void ActorUnk0A7();
+    virtual void ActorUnk0A8();
+    virtual void ActorUnk0A9();
+    virtual void ActorUnk0AA();
+    virtual void ActorUnk0AB();
+    virtual void ActorUnk0AC();
+    virtual void ActorUnk0AD();
+    virtual void ActorUnk0AE();
+    virtual void ActorUnk0AF();
+    virtual void ActorUnk0B0();
+    virtual void ActorUnk0B1();
+    virtual void ActorUnk0B2();
+    virtual void ActorUnk0B3();
+    virtual void ActorUnk0B4();
+    virtual void ActorUnk0B5();
+    virtual void ActorUnk0B6();
+    virtual void ActorUnk0B7();
+    virtual void ActorUnk0B8();
+    virtual void ActorUnk0B9();
+    virtual void ActorUnk0BA();
+    virtual void ActorUnk0BB();
+    virtual void ActorUnk0BC();
+    virtual void ActorUnk0BD();
+    virtual void ActorUnk0BE();
+    virtual void ActorUnk0BF();
+    virtual void ActorUnk0C0();
+    virtual void ActorUnk0C1();
+    virtual void ActorUnk0C2();
+    virtual void ActorUnk0C3();
+    virtual void ActorUnk0C4();
+    virtual void ActorUnk0C5();
+    virtual void ActorUnk0C6();
+    virtual void ActorUnk0C7();
+    virtual void ActorUnk0C8();
+    virtual void ActorUnk0C9();
+    virtual void ActorUnk0CA();
+    virtual void ActorUnk0CB();
+    virtual void ActorUnk0CC();
+    virtual void ActorUnk0CD();
+    virtual void ActorUnk0CE();
+    virtual void ActorUnk0CF();
+    virtual void ActorUnk0D0();
+    virtual void ActorUnk0D1();
+    virtual void ActorUnk0D2();
+    virtual void ActorUnk0D3();
+    virtual void ActorUnk0D4();
+    virtual void ActorUnk0D5();
+    virtual void ActorUnk0D6();
+    virtual void ActorUnk0D7();
+    virtual void ActorUnk0D8();
+    virtual void ActorUnk0D9();
+    virtual void ActorUnk0DA();
+    virtual void ActorUnk0DB();
+    virtual void ActorUnk0DC();
+    virtual void ActorUnk0DD();
+    virtual void ActorUnk0DE();
+    virtual void ActorUnk0DF();
+    virtual void ActorUnk0E0();
+    virtual void ActorUnk0E1();
+    virtual void ActorUnk0E2();
+    virtual void ActorUnk0E3();
+    virtual void ActorUnk0E4();
+    virtual void ActorUnk0E5();
+    virtual void ActorUnk0E6();
+    virtual void ActorUnk0E7();
+    virtual void ActorUnk0E8();
+    virtual void ActorUnk0E9();
+    virtual void ActorUnk0EA();
+    virtual void ActorUnk0EB();
+    virtual void ActorUnk0EC();
+    virtual void ActorUnk0ED();
+    virtual void ActorUnk0EE();
+    virtual void ActorUnk0EF();
+    virtual void ActorUnk0F0();
+    virtual void ActorUnk0F1();
+    virtual void ActorUnk0F2();
+    virtual void ActorUnk0F3();
+    virtual void ActorUnk0F4();
+    virtual void ActorUnk0F5();
+    virtual void ActorUnk0F6();
+    virtual void ActorUnk0F7();
+    virtual void ActorUnk0F8();
+    virtual void ActorUnk0F9();
+    virtual void ActorUnk0FA();
+    virtual void ActorUnk0FB();
+    virtual void ActorUnk0FC();
+    virtual void ActorUnk0FD();
+    virtual void ActorUnk0FE();
+    virtual void ActorUnk0FF();
+    virtual void ActorUnk100();
+    virtual void ActorUnk101();
+    virtual void ActorUnk102();
+    virtual void ActorUnk103();
+    virtual void ActorUnk104();
+    virtual void ActorUnk105();
+    virtual void ActorUnk106();
+    virtual void ActorUnk107();
+    virtual void ActorUnk108();
+    virtual void ActorUnk109();
+    virtual bool IsInFaction(const TESFaction *apFaction) const;
+    TESNPC *GetNPC() const throw();
+};
+
+static __forceinline bool IsFactionOrContainerOwner(TESForm *owner, Actor *actor, TESObjectREFR *apOtherContainer) {
+    return (actor && actor->IsInFaction(static_cast<TESFaction *>(owner))) || apOtherContainer->GetOwner() == owner;
+}
+static __forceinline bool IsStolen(TESForm *owner, Actor *actor, TESObjectREFR *apOtherContainer) {
+    if (owner->formType == 0x2d) {
+        if (actor)
+            return owner == actor->GetNPC();
+        return IsFactionOrContainerOwner(owner, actor, apOtherContainer);
+    }
+    return IsFactionOrContainerOwner(owner, actor, apOtherContainer);
+}
+
+// src: PC_PDB_2019 0x1403fa2b0
+void TESObjectREFR::RemoveStolenItems(TESObjectREFR *apOtherContainer) {
+    if (this == apOtherContainer)
+        return;
+    if (!apOtherContainer || !MakeInventoryChanges())
+        return;
+    BSAutoWriteLock lock(&pInventoryList->lock);
+    unsigned int i = 0;
+    BGSInventoryList *list = pInventoryList;
+    BGSInventoryItem *item = i < list->uiSize ? &list->pItems[i] : 0;
+    Actor *actor = apOtherContainer->formType == 0x41 ? static_cast<Actor *>(apOtherContainer) : 0;
+    while (item) {
+        TESForm *owner = item->GetOwnerForm();
+        if (owner && IsStolen(owner, actor, apOtherContainer)) {
+            RemoveItemData rem(item->pObject, 0x7fffffff, apOtherContainer);
+            RemoveItem(rem);
+        } else {
+            ++i;
         }
-      }
-      if (result != 1)
-        break;
+        list = pInventoryList;
+        item = i < list->uiSize ? &list->pItems[i] : 0;
     }
-  } else if (pBaseObject) {
-    BaseFormComponent *container = TESForm_GetFormComponent_TESForm_2(pBaseObject, 'TNCC');
-    if (container) {
-      ContainerVisitor visitor = {BGSInventoryItem::GetScratchItem(),
-                                  determineBestArmor};
-      TESContainer_ForEachContainerObject_lambda_b3ff7820(container, visitor);
-    }
-  }
-  return determineBestArmor.GetBestCandidate();
 }
-}   // namespace ns_TESObjectREFR_GetBestArmor
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_TESObjectREFR_RemoveStolenItems
 
-// @f4 0x1403ff5c0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESObjectREFR_GetBestAmmo {
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x1403fa9c0
+namespace ns_TESObjectREFR_PayGoldToContainer {
+class TESBoundObject; // src: PDB 1.10.155
+class NiPoint3; // src: PDB 1.10.155
 
-class TESForm;
-class TESBoundObject;
-class TESAmmo;
-class TESContainer;
-
-namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
-}
-
-// Instance data shared by object instances; intrusively reference counted (count at 0x08).
-class TBO_InstanceData
+// src: PDB 1.10.155
+enum ITEM_REMOVE_REASON
 {
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;   // 0x08
+    IRR_NONE = 0,
+    IRR_DROP = 1,
+    IRR_STEAL = 2,
+    IRR_SELL = 3,
+    IRR_STORE_IN_CONTAINER = 4
 };
 
-template <class T>
-class BSTSmartPointer
+// src: PDB 1.10.155
+struct BSPointerHandle
 {
-public:
-    ~BSTSmartPointer()
-    {
-        T* object = pObject;
-        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-            delete object;
-    }
-
-    T* pObject;
+    uint32_t handle;
 };
 
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-    BGSObjectInstance(const BGSObjectInstance& arInstance);
-
-    TESForm* pObject;                                // 0x00
-    BSTSmartPointer<TBO_InstanceData> spInstanceData; // 0x08
-};
-
+// src: PDB 1.10.155
 class TESForm
 {
 public:
-    void* TESForm_GetFormComponent_TESForm_2(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
+    virtual ~TESForm();
+    virtual void vfunc01();
+    virtual void vfunc02();
+    virtual void vfunc03();
+    virtual void vfunc04();
+    virtual void vfunc05();
+    virtual void vfunc06();
+    virtual void vfunc07();
+    virtual void vfunc08();
+    virtual void vfunc09();
+    virtual void vfunc0A();
+    virtual void vfunc0B();
+    virtual void vfunc0C();
+    virtual void vfunc0D();
+    virtual void vfunc0E();
+    virtual void vfunc0F();
+    virtual void vfunc10();
+    virtual void vfunc11();
+    virtual void vfunc12();
+    virtual void vfunc13();
+    virtual void vfunc14();
+    virtual void vfunc15();
+    virtual void vfunc16();
+    virtual void vfunc17();
+    virtual void vfunc18();
+    virtual void vfunc19();
+    virtual void vfunc1A();
+    virtual void vfunc1B();
+    virtual void vfunc1C();
+    virtual void vfunc1D();
+    virtual void vfunc1E();
+    virtual void vfunc1F();
+    virtual void vfunc20();
+    virtual void vfunc21();
+    virtual void vfunc22();
+    virtual void vfunc23();
+    virtual void vfunc24();
+    virtual void vfunc25();
+    virtual void vfunc26();
+    virtual void vfunc27();
+    virtual void vfunc28();
+    virtual void vfunc29();
+    virtual void vfunc2A();
+    virtual void vfunc2B();
+    virtual void vfunc2C();
+    virtual void vfunc2D();
+    virtual bool IsBoundObject();
 };
 
-class BSReadWriteLock
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
+extern "C" void BSTArrayBase_dtor(BSTArrayBase* array);
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* core);
+
+// src: PDB 1.10.155
+struct BSTSmallArrayHeapAllocatorCore
 {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    struct iterator
-    {
-        explicit iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        T* operator->() const { return pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() const { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
-    iterator end() const { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
-};
-
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;   // 0x00
-    unsigned int bLocal : 1;
-};
-
-template <unsigned int BUFFER_SIZE>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    BSTSmallArrayHeapAllocator()
-    {
-        uiCapacity = 0;
-        bLocal |= 1;   // Q14: a compound assignment (bLocal = 1 lets VS2012 fold both bitfield writes into one constant
-                       // store; the game keeps the load / and / bts / store)
-    }
-
-    void* QBuffer() const { return bLocal ? const_cast<char*>(cLocalBuffer) : pHeapBuffer; }
-
+    uint32_t uiAllocSize : 31;
+    uint32_t uiUsingInternalBuffer : 1;
     union
     {
-        void* pHeapBuffer;
-        char cLocalBuffer[BUFFER_SIZE];
-    };                               // 0x08
-};
-
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
-template <class T, unsigned int COUNT>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * COUNT>, public BSTArrayBase
-{
-public:
-    ~BSTSmallArray()
-    {
-        if (this->QBuffer())
-        {
-            this->Deallocate();
-            size = 0;
-        }
-    }
-
-    class iterator : public BSTIteratorBase
-    {
-    public:
-        explicit iterator(T* apElement) : pElement(apElement) {}
-        T& operator*() const { return *pElement; }
-        iterator& operator++() { ++pElement; return *this; }
-        bool operator!=(const iterator& arOther) const { return pElement != arOther.pElement; }
-
-        T* pElement;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-};
-
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;   // PC_PDB_2019 (named in the map)
-};
-
-struct lambda_78f18ee269838c4f0065e78b9e64b46e;
-
-class BGSInventoryItem
-{
-public:
-    // shared/misc/bgsinventoryitem.h: one stack of the item (PDB layout: next stack at 0x10, its extra data at 0x18)
-    class Stack
-    {
-    public:
-        void* pVTable;   // 0x00 (BSIntrusiveRefCounted vtable and count, not used here)
-        unsigned int uiRefCount;   // 0x08
-        Stack* pNextStack;   // 0x10
-        ExtraDataList* pExtra;   // 0x18
-    };
-
-    static BGSInventoryItem& GetScratchItem();
-
-    // BGSInventoryItem::ForEachStack<lambda_78f18ee269838c4f0065e78b9e64b46e> (PC_PDB_2019 0x140421390; the map names it
-    // only by the lambda's hash, so it is declared under its address name). Q14: its body is carried here because the
-    // caller's code depends on the compiler seeing that it keeps no pointer to the functor (the capture store is hoisted
-    // out of the item loop); it follows the game's function but is not checked byte for byte.
-    BSContainer::ForEachResult ForEachStack(const lambda_78f18ee269838c4f0065e78b9e64b46e& arFunctor) const;
-
-    TESBoundObject* pObject;   // 0x00
-    void* pStackData;          // 0x08
-};
-
-// the lambda that gathers the distinct instance data of an item's stacks
-struct lambda_78f18ee269838c4f0065e78b9e64b46e
-{
-    explicit lambda_78f18ee269838c4f0065e78b9e64b46e(BSTSmallArray<TBO_InstanceData*, 64>& arInstances) : rInstances(arInstances) {}
-
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
-    {
-        TBO_InstanceData* pData = arStack.pExtra->GetInstanceData();
-        int iFound = -1;
-        TBO_InstanceData** pItems = static_cast<TBO_InstanceData**>(rInstances.QBuffer());
-        for (unsigned int i = 0; i < rInstances.size && iFound == -1; ++i) {
-            if (pItems[i] == pData) {
-                iFound = i;
-            }
-        }
-        if (iFound == -1) {
-            BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > kFunctor(&rInstances);
-            unsigned int uiIndex = rInstances.AddUninitialized(kFunctor, rInstances.uiCapacity, sizeof(TBO_InstanceData*));
-            if (uiIndex != (unsigned int)-1) {
-                TBO_InstanceData** pSlot = static_cast<TBO_InstanceData**>(rInstances.QBuffer()) + uiIndex;
-                if (pSlot) {
-                    *pSlot = pData;
-                }
-            }
-        }
-        return BSContainer::Continue;
-    }
-
-    BSTSmallArray<TBO_InstanceData*, 64>& rInstances;
-};
-
-inline BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_78f18ee269838c4f0065e78b9e64b46e& arFunctor) const
-{
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (Stack* pStack = static_cast<Stack*>(pStackData); pStack && eResult == BSContainer::Continue; pStack = pStack->pNextStack) {
-        eResult = arFunctor(*pStack);
-    }
-    return eResult;
-}
-
-class BGSInventoryList
-{
-public:
-    char cData000[0x58];   // 0x0 .. 0x58: not used here
-    BSTArray<BGSInventoryItem> Data;   // 0x58
-    void* unk070;                      // 0x70
-    BSReadWriteLock Lock;              // 0x78
-};
-
-class TESObjectREFR;
-
-class InventoryScoringFunctor   // PC_PDB_2019 (vtable ??_7InventoryScoringFunctor@@6B@)
-{
-public:
-    // src: reasoned (the count and the best score belong to the base: the kept GetBestAmmoFunctor(void*) 0x140425af0 and
-    // GetBestLight's functor both set them after BestInstance, before the derived vtable)
-    explicit InventoryScoringFunctor(void* apUserData) : pUserData(apUserData), BestInstance(0, 0), uiCount(0), fBestScore(-FLT_MAX) {}
-
-    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem, const BGSObjectInstance& arInstance);
-
-    void* pUserData;                    // 0x08
-    BGSObjectInstance BestInstance;     // 0x10
-    unsigned int uiCount;   // 0x20
-    float fBestScore;       // 0x24
-};
-
-class GetBestAmmoFunctor : public InventoryScoringFunctor   // PC_PDB_2019 (constructor GetBestAmmoFunctor(void*) kept at 0x140425af0)
-{
-public:
-    explicit GetBestAmmoFunctor(void* apUserData) : InventoryScoringFunctor(apUserData) {}
-
-    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem, const BGSObjectInstance& arInstance);
-};
-
-// the captures of the lambda handed to TESContainer::ForEachContainerObject for the base container (the scratch item, then
-// the functor)
-struct lambda_9301049b60fa8d0bb68536eea856e04e
-{
-    BGSInventoryItem* pScratchItem;
-    GetBestAmmoFunctor* pFunctor;
-};
-
-// TESContainer::ForEachContainerObject<lambda_9301049b60fa8d0bb68536eea856e04e> (named in the map; called by its address name)
-void TESContainer_ForEachContainerObject_lambda_7c1f6f0a(TESContainer* apContainer, const lambda_9301049b60fa8d0bb68536eea856e04e& arClosure);
-
-class TESObjectREFR
-{
-public:
-    TESAmmo* GetBestAmmo(unsigned int* apuiCount) const;
-
-    char cData000[0xe0];   // 0x0 .. 0xe0: not used here
-    TESBoundObject* pObjectReference;   // 0xe0 (data.objectReference)
-    void* unk0E8;                       // 0xe8
-    void* pLoadedData;                  // 0xf0
-    BGSInventoryList* pInventoryList;   // 0xf8
-};
-
-// src: PC_PDB_2019 0x1403ff5c0
-TESAmmo* TESObjectREFR::GetBestAmmo(unsigned int* apuiCount) const
-{
-    GetBestAmmoFunctor determineBestAmmo(const_cast<TESObjectREFR*>(this));
-
-    InventoryScoringFunctor& rFunctor = determineBestAmmo;   // Q14: called through the base (as GetBestLight's twin loop does); a call on the object loads its vtable after the BGSObjectInstance constructor
-    if (BGSInventoryList* list = pInventoryList)
-    {
-        BSAutoReadLock locker(&list->Lock);
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (BSTArray<BGSInventoryItem>::iterator item = list->Data.begin(), itemEnd = list->Data.end(); item != itemEnd; ++item)
-        {
-            {
-                BSTSmallArray<TBO_InstanceData*, 64> instances;
-                (*item).ForEachStack(lambda_78f18ee269838c4f0065e78b9e64b46e(instances));
-                result = BSContainer::Continue;
-                for (TBO_InstanceData* data : instances)
-                {
-                    result = rFunctor(*item, BGSObjectInstance(reinterpret_cast<TESForm*>((*item).pObject), data));
-                    if (result != BSContainer::Continue)
-                        break;
-                }
-            }
-            if (result != BSContainer::Continue)
-                break;
-        }
-    }
-    else if (TESBoundObject* base = pObjectReference)
-    {
-        TESContainer* container = static_cast<TESContainer*>(reinterpret_cast<TESForm*>(base)->TESForm_GetFormComponent_TESForm_2('TNCC'));
-        if (container)
-        {
-            lambda_9301049b60fa8d0bb68536eea856e04e closure = { &BGSInventoryItem::GetScratchItem(), &determineBestAmmo };
-            TESContainer_ForEachContainerObject_lambda_7c1f6f0a(container, closure);
-        }
-    }
-
-    if (apuiCount)
-        *apuiCount = determineBestAmmo.uiCount;
-    BGSObjectInstance best(determineBestAmmo.BestInstance);
-    return reinterpret_cast<TESAmmo*>(best.pObject);
-}
-}   // namespace ns_TESObjectREFR_GetBestAmmo
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1403ff8a0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESObjectREFR_GetBestWeapon {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class BSTArrayIteratorBase {
-public:
-  ~BSTArrayIteratorBase() {}
-};
-template <class T> class InventoryIterator : public BSTArrayIteratorBase {
-  T *current;
-
-public:
-  InventoryIterator(T *p) : current(p) {}
-  InventoryIterator(const InventoryIterator &other) : current(other.current) {}
-  T &operator*() const { return *current; }
-  InventoryIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const InventoryIterator &other) const {
-    return current != other.current;
-  }
-};
-
-template <class T> class ListIterator {
-  T *current;
-
-public:
-  ListIterator(T *p) : current(p) {}
-  ListIterator(const ListIterator &other) : current(other.current) {}
-  T &operator*() const { return *current; }
-  ListIterator &operator++() {
-    ++current;
-    return *this;
-  }
-  bool operator!=(const ListIterator &other) const {
-    return current != other.current;
-  }
-};
-
-class TESObjectREFR;
-class TESObjectWEAP : public TESForm {};
-enum BIPED_OBJECT : int;
-enum COMBAT_WEAPON_TYPE : int;
-enum WEAPON_TYPE : int;
-extern const BIPED_OBJECT weaponToBipedObject[12];
-class TBO_InstanceData {
-public:
-  virtual ~TBO_InstanceData();
-  long refCount;
-};
-class BGSObjectInstance {
-public:
-  TESForm *pObject;
-  TBO_InstanceData *spInstanceData;
-  BGSObjectInstance(TESForm *, TBO_InstanceData *);
-  BGSObjectInstance(const BGSObjectInstance &);
-  ~BGSObjectInstance() {
-    TBO_InstanceData *data = spInstanceData;
-    if (data) {
-      long n = _InterlockedDecrement(&data->refCount);
-      if (n == 0)
-        delete data;
-    }
-  }
-};
-template <class T> class BGSObjectInstanceT : public BGSObjectInstance {
-public:
-  BGSObjectInstanceT(const BGSObjectInstance &instance)
-      : BGSObjectInstance(instance) {}
-};
-namespace BSContainer {
-enum ForEachResult { Stop, Continue };
-}
-class ExtraDataList {
-public:
-  TBO_InstanceData *GetInstanceData() const;
-};
-class BGSInventoryItem {
-public:
-  TESForm *pObject;
-  struct Stack {
-    char flagsAndCount[16];
-    Stack *spNextStack;
-    ExtraDataList *spExtra;
-  };
-  Stack *spStackData;
-  template <class F> BSContainer::ForEachResult ForEachStack(const F &) const;
-  static BGSInventoryItem &GetScratchItem();
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
-class InventoryReadGuard {
-  BSReadWriteLock *lock;
-
-public:
-  InventoryReadGuard(BSReadWriteLock &rw) : lock(&rw) { rw.LockForRead(); }
-  ~InventoryReadGuard() {
-    if (lock)
-      lock->UnlockRead();
-  }
-};
-class InventoryScoringFunctor {
-public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
-  const TESObjectREFR *pUser;
-  BGSObjectInstance BestCandidate;
-  unsigned uiBestCandidateCount;
-  float fBestScore;
-  InventoryScoringFunctor(const TESObjectREFR *user)
-      : pUser(user), BestCandidate(0, 0), uiBestCandidateCount(0),
-        fBestScore(-FLT_MAX) {}
-  BGSObjectInstance GetBestCandidate() const { return BestCandidate; }
-};
-class GetBestWeaponFunctor : public InventoryScoringFunctor {
-public:
-  virtual int ScoreItem(const BGSInventoryItem &, const BGSObjectInstance &);
-  COMBAT_WEAPON_TYPE eCombatWeaponType;
-  WEAPON_TYPE eWeaponType;
-  BIPED_OBJECT eBipedObject;
-  GetBestWeaponFunctor(const TESObjectREFR *user, COMBAT_WEAPON_TYPE combatType,
-                       WEAPON_TYPE weaponType, bool useCannotWear)
-      : InventoryScoringFunctor(user), eCombatWeaponType(combatType),
-        eWeaponType(weaponType), eBipedObject(static_cast<BIPED_OBJECT>(-1)) {
-    if (useCannotWear)
-      eBipedObject = unsigned(weaponType) <= 11 ? weaponToBipedObject[weaponType] : static_cast<BIPED_OBJECT>(32);
-  }
-};
-class BSTSmallArrayHeapAllocatorCore {
-public:
-  unsigned uiAllocSize : 31, uiUsingInternalBuffer : 1;
-  union {
-    void *heap;
-    unsigned char local[8];
-  } Buffer;
-  void *buffer() { return uiUsingInternalBuffer ? Buffer.local : Buffer.heap; }
-  void Deallocate();
-};
-template <unsigned N> class BSTSmallArrayHeapAllocator {
-public:
-  union {
-    BSTSmallArrayHeapAllocatorCore alloc;
-    unsigned char bytes[N + 8];
-  } ExtendedBuffer;
-  BSTSmallArrayHeapAllocator() {
-    ExtendedBuffer.alloc.uiAllocSize = 0;
-    ExtendedBuffer.alloc.uiUsingInternalBuffer = 1;
-  }
-  __forceinline TBO_InstanceData **buffer() {
-    return static_cast<TBO_InstanceData **>(ExtendedBuffer.alloc.buffer());
-  }
-  void Deallocate() { ExtendedBuffer.alloc.Deallocate(); }
-};
-class InstanceArray : public BSTSmallArrayHeapAllocator<512>,
-                      public BSTArrayBase {
-public:
-  InventoryIterator<TBO_InstanceData *> begin() { return !size ? 0 : buffer(); }
-  InventoryIterator<TBO_InstanceData *> end() {
-    return !size ? 0 : buffer() + size;
-  }
-
-  ~InstanceArray() {
-    if (buffer()) {
-      Deallocate();
-      size = 0;
-    }
-  }
-};
-struct InstanceDataGatherer {
-  InstanceArray &array;
-  BSContainer::ForEachResult
-  operator()(const BGSInventoryItem::Stack *stack) const {
-    TBO_InstanceData *candidate = stack->spExtra->GetInstanceData();
-    InstanceArray &targets = array;
-    unsigned found = ~0u, count = targets.size;
-    for (unsigned i = 0; i < count && found == ~0u; ++i) {
-      if (targets.buffer()[i] == candidate)
-        found = i;
-    }
-    if (found == ~0u) {
-      unsigned i = targets.AddUninitialized(
-          BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512>>(&targets),
-          targets.ExtendedBuffer.alloc.uiAllocSize, sizeof(candidate));
-      if (i != ~0u)
-        new (targets.buffer() + i) TBO_InstanceData *(candidate);
-    }
-    return BSContainer::Continue;
-  }
-  explicit InstanceDataGatherer(InstanceArray &a) : array(a) {}
-};
-// @f4-second-body 0x140421390
-template <class F>
-BSContainer::ForEachResult
-BGSInventoryItem::ForEachStack(const F &visitor) const {
-  auto result = BSContainer::Continue;
-  Stack *stack = spStackData;
-  do {
-    if (!stack)
-      break;
-    result = visitor(stack);
-    stack = stack->spNextStack;
-  } while (result == BSContainer::Continue);
-  return result;
-}
-
-class BGSInventoryList {
-public:
-  char eventSource[0x58];
-  struct DataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    ListIterator<BGSInventoryItem> begin() {
-      return !size ? 0 : static_cast<BGSInventoryItem *>(data);
-    }
-    ListIterator<BGSInventoryItem> end() {
-      return !size ? 0 : static_cast<BGSInventoryItem *>(data) + size;
-    }
-  } DataA;
-  float fCachedWeight;
-  unsigned hOwner;
-  BSReadWriteLock RWLock;
-};
-struct ContainerVisitor {
-  BGSInventoryItem &scratch;
-  InventoryScoringFunctor &scorer;
-};
-extern BaseFormComponent *TESForm_GetFormComponent_TESForm_2(TESForm *, unsigned);
-extern int TESContainer_ForEachContainerObject_lambda_9b7a32b3(BaseFormComponent *, const ContainerVisitor &);
-struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
-struct __declspec(align(16)) OBJ_REFR {
-  NiPoint3A Angle, Location;
-  TESForm *pObjectReference;
-};
-class TESObjectREFR : public TESForm {
-public:
-  char refData[0xc0 - sizeof(TESForm)];
-  OBJ_REFR data;
-  void *pLoadedData;
-  BGSInventoryList *pInventoryList;
-  BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType,
-                            bool abUseCanNotWear, float *apfScore) const;
-};
-// src: PC_PDB_2019 0x1403ff8a0
-BGSObjectInstanceT<TESObjectWEAP>
-TESObjectREFR::GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType,
-                            bool abUseCanNotWear, float *apfScore) const {
-  GetBestWeaponFunctor determineBestWeapon(this, aeType, aeWeaponType, abUseCanNotWear);
-  if (pInventoryList) {
-    BGSInventoryList &list = *pInventoryList;
-    InventoryScoringFunctor &f = determineBestWeapon;
-    InventoryReadGuard guard(list.RWLock);
-    for (BGSInventoryItem &item : list.DataA) {
-      int result;
-      {
-        InstanceArray instances;
-        item.ForEachStack(InstanceDataGatherer(instances));
-        result = 1;
-        for (TBO_InstanceData *data : instances) {
-          result = f.ScoreItem(item, BGSObjectInstance(item.pObject, data));
-          if (result != 1)
-            break;
-        }
-      }
-      if (result != 1)
-        break;
-    }
-  } else if (data.pObjectReference) {
-    BaseFormComponent *container = TESForm_GetFormComponent_TESForm_2(data.pObjectReference, 'TNCC');
-    if (container) {
-      ContainerVisitor visitor = {BGSInventoryItem::GetScratchItem(),
-                                  determineBestWeapon};
-      TESContainer_ForEachContainerObject_lambda_9b7a32b3(container, visitor);
-    }
-  }
-  if (apfScore)
-    *apfScore = determineBestWeapon.fBestScore;
-  return determineBestWeapon.GetBestCandidate();
-}
-}   // namespace ns_TESObjectREFR_GetBestWeapon
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x1403ffbd0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESObjectREFR_GetBestLight {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class TESForm;
-class TESBoundObject;
-class TESObjectLIGH;
-class TESContainer;
-
-namespace BSContainer {
-enum ForEachResult { Stop = 0, Continue = 1 };
-}
-
-// Instance data shared by object instances; intrusively reference counted (count at 0x08).
-class TBO_InstanceData
-{
-public:
-    virtual ~TBO_InstanceData();
-
-    long uiRefCount;   // 0x08
-};
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-    ~BSTSmartPointer()
-    {
-        T* object = pObject;
-        if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
-            delete object;
-    }
-
-    T* pObject;
-};
-
-class BGSObjectInstance
-{
-public:
-    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
-    BGSObjectInstance(const BGSObjectInstance& arInstance);
-
-    TESForm* pObject;                                // 0x00
-    BSTSmartPointer<TBO_InstanceData> spInstanceData; // 0x08
-};
-
-class TESForm
-{
-public:
-    void* TESForm_GetFormComponent_TESForm_2(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
-};
-
-class BSAutoReadLock
-{
-public:
-    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
-    ~BSAutoReadLock()
-    {
-        if (pLock)
-            pLock->UnlockRead();
-    }
-
-    BSReadWriteLock* pLock;
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    struct iterator
-    {
-        explicit iterator(T* apEntry) : pEntry(apEntry) {}
-        T& operator*() const { return *pEntry; }
-        T* operator->() const { return pEntry; }
-        iterator& operator++() { ++pEntry; return *this; }
-        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
-        T* pEntry;
-    };
-    iterator begin() const { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
-    iterator end() const { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
-};
-
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void Deallocate();
-
-    unsigned int uiCapacity : 31;   // 0x00
-    unsigned int bLocal : 1;
-};
-
-template <unsigned int BUFFER_SIZE>
-class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
-{
-public:
-    BSTSmallArrayHeapAllocator()
-    {
-        uiCapacity = 0;
-        bLocal |= 1;   // Q14: a compound assignment (bLocal = 1 lets VS2012 fold both bitfield writes into one constant
-                       // store; the game keeps the load / and / bts / store)
-    }
-
-    void* QBuffer() const { return bLocal ? const_cast<char*>(cLocalBuffer) : pHeapBuffer; }
-
-    union
-    {
-        void* pHeapBuffer;
-        char cLocalBuffer[BUFFER_SIZE];
-    };                               // 0x08
-};
-
-class BSTIteratorBase
-{
-public:
-    ~BSTIteratorBase() {}
-};
-
-template <class T, unsigned int COUNT>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * COUNT>, public BSTArrayBase
-{
-public:
-    ~BSTSmallArray()
-    {
-        if (this->QBuffer())
-        {
-            this->Deallocate();
-            size = 0;
-        }
-    }
-
-    class iterator : public BSTIteratorBase
-    {
-    public:
-        explicit iterator(T* apElement) : pElement(apElement) {}
-        T& operator*() const { return *pElement; }
-        iterator& operator++() { ++pElement; return *this; }
-        bool operator!=(const iterator& arOther) const { return pElement != arOther.pElement; }
-
-        T* pElement;
-    };
-
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-};
-
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;   // PC_PDB_2019 (named in the map)
-};
-
-struct lambda_78f18ee269838c4f0065e78b9e64b46e;
-
-class BGSInventoryItem
-{
-public:
-    // shared/misc/bgsinventoryitem.h: one stack of the item (PDB layout: next stack at 0x10, its extra data at 0x18)
-    class Stack
-    {
-    public:
-        void* pVTable;   // 0x00 (BSIntrusiveRefCounted vtable and count, not used here)
-        unsigned int uiRefCount;   // 0x08
-        Stack* pNextStack;   // 0x10
-        ExtraDataList* pExtra;   // 0x18
-    };
-
-    static BGSInventoryItem& GetScratchItem();
-
-    // BGSInventoryItem::ForEachStack<lambda_78f18ee269838c4f0065e78b9e64b46e> (PC_PDB_2019 0x140421390; the map names it
-    // only by the lambda's hash, so it is declared under its address name). Q14: its body is carried here because the
-    // caller's code depends on the compiler seeing that it keeps no pointer to the functor (the capture store is hoisted
-    // out of the item loop); it follows the game's function but is not checked byte for byte.
-    BSContainer::ForEachResult ForEachStack(const lambda_78f18ee269838c4f0065e78b9e64b46e& arFunctor) const;
-
-    TESBoundObject* pObject;   // 0x00
-    void* pStackData;          // 0x08
-};
-
-// the lambda that gathers the distinct instance data of an item's stacks
-struct lambda_78f18ee269838c4f0065e78b9e64b46e
-{
-    explicit lambda_78f18ee269838c4f0065e78b9e64b46e(BSTSmallArray<TBO_InstanceData*, 64>& arInstances) : rInstances(arInstances) {}
-
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
-    {
-        TBO_InstanceData* pData = arStack.pExtra->GetInstanceData();
-        int iFound = -1;
-        TBO_InstanceData** pItems = static_cast<TBO_InstanceData**>(rInstances.QBuffer());
-        for (unsigned int i = 0; i < rInstances.size && iFound == -1; ++i) {
-            if (pItems[i] == pData) {
-                iFound = i;
-            }
-        }
-        if (iFound == -1) {
-            BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > kFunctor(&rInstances);
-            unsigned int uiIndex = rInstances.AddUninitialized(kFunctor, rInstances.uiCapacity, sizeof(TBO_InstanceData*));
-            if (uiIndex != (unsigned int)-1) {
-                TBO_InstanceData** pSlot = static_cast<TBO_InstanceData**>(rInstances.QBuffer()) + uiIndex;
-                if (pSlot) {
-                    *pSlot = pData;
-                }
-            }
-        }
-        return BSContainer::Continue;
-    }
-
-    BSTSmallArray<TBO_InstanceData*, 64>& rInstances;
-};
-
-inline BSContainer::ForEachResult BGSInventoryItem::ForEachStack(const lambda_78f18ee269838c4f0065e78b9e64b46e& arFunctor) const
-{
-    BSContainer::ForEachResult eResult = BSContainer::Continue;
-    for (Stack* pStack = static_cast<Stack*>(pStackData); pStack && eResult == BSContainer::Continue; pStack = pStack->pNextStack) {
-        eResult = arFunctor(*pStack);
-    }
-    return eResult;
-}
-
-class BGSInventoryList
-{
-public:
-    char cData000[0x58];   // 0x0 .. 0x58: not used here
-    BSTArray<BGSInventoryItem> Data;   // 0x58
-    void* unk070;                      // 0x70
-    BSReadWriteLock Lock;              // 0x78
-};
-
-class TESObjectREFR;
-
-class InventoryScoringFunctor   // PC_PDB_2019 (vtable ??_7InventoryScoringFunctor@@6B@)
-{
-public:
-    // src: reasoned (the count and the best score belong to the base: the kept GetBestAmmoFunctor(void*) 0x140425af0 and
-    // GetBestLight's functor both set them after BestInstance, before the derived vtable)
-    explicit InventoryScoringFunctor(void* apUserData) : pUserData(apUserData), BestInstance(0, 0), uiCount(0), fBestScore(-FLT_MAX) {}
-
-    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem, const BGSObjectInstance& arInstance);
-
-    void* pUserData;                    // 0x08
-    BGSObjectInstance BestInstance;     // 0x10
-    unsigned int uiCount;   // 0x20
-    float fBestScore;       // 0x24
-};
-
-class GetBestLightFunctor : public InventoryScoringFunctor   // PC_PDB_2019 (vtable ??_7GetBestLightFunctor@@6B@)
-{
-public:
-    explicit GetBestLightFunctor(void* apUserData) : InventoryScoringFunctor(apUserData) {}
-
-    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem, const BGSObjectInstance& arInstance);
-};
-
-// the captures of the lambda handed to TESContainer::ForEachContainerObject for the base container (the scratch item, then
-// the functor)
-struct lambda_fe945bdb76f616b9bd259706bc389797
-{
-    BGSInventoryItem* pScratchItem;
-    GetBestLightFunctor* pFunctor;
-};
-
-// TESContainer::ForEachContainerObject<lambda_fe945bdb76f616b9bd259706bc389797> (named in the map; called by its address name)
-void TESContainer_ForEachContainerObject_lambda_fe945bdb(TESContainer* apContainer, const lambda_fe945bdb76f616b9bd259706bc389797& arClosure);
-
-class TESObjectREFR
-{
-public:
-    TESObjectLIGH* GetBestLight() const;
-
-    char cData000[0xe0];   // 0x0 .. 0xe0: not used here
-    TESBoundObject* pObjectReference;   // 0xe0 (data.objectReference)
-    void* unk0E8;                       // 0xe8
-    void* pLoadedData;                  // 0xf0
-    BGSInventoryList* pInventoryList;   // 0xf8
-};
-
-// src: PC_PDB_2019 0x1403ffbd0
-TESObjectLIGH* TESObjectREFR::GetBestLight() const
-{
-    GetBestLightFunctor getBestLight(const_cast<TESObjectREFR*>(this));
-
-    InventoryScoringFunctor& rFunctor = getBestLight;   // Q14: called through the base (as GetBestAmmo's twin loop does); a call on the object loads its vtable after the BGSObjectInstance constructor
-    if (BGSInventoryList* list = pInventoryList)
-    {
-        BSAutoReadLock locker(&list->Lock);
-        BSContainer::ForEachResult result = BSContainer::Continue;
-        for (BSTArray<BGSInventoryItem>::iterator item = list->Data.begin(), itemEnd = list->Data.end(); item != itemEnd; ++item)
-        {
-            {
-                BSTSmallArray<TBO_InstanceData*, 64> instances;
-                (*item).ForEachStack(lambda_78f18ee269838c4f0065e78b9e64b46e(instances));
-                result = BSContainer::Continue;
-                for (TBO_InstanceData* data : instances)
-                {
-                    result = rFunctor(*item, BGSObjectInstance(reinterpret_cast<TESForm*>((*item).pObject), data));
-                    if (result != BSContainer::Continue)
-                        break;
-                }
-            }
-            if (result != BSContainer::Continue)
-                break;
-        }
-    }
-    else if (TESBoundObject* base = pObjectReference)
-    {
-        TESContainer* container = static_cast<TESContainer*>(reinterpret_cast<TESForm*>(base)->TESForm_GetFormComponent_TESForm_2('TNCC'));
-        if (container)
-        {
-            lambda_fe945bdb76f616b9bd259706bc389797 closure = { &BGSInventoryItem::GetScratchItem(), &getBestLight };
-            TESContainer_ForEachContainerObject_lambda_fe945bdb(container, closure);
-        }
-    }
-
-    BGSObjectInstance best(getBestLight.BestInstance);
-    return reinterpret_cast<TESObjectLIGH*>(best.pObject);
-}
-}   // namespace ns_TESObjectREFR_GetBestLight
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x14041e7e0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_TESContainer_ForEachContainerObject_lambda_a989d63b {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-
-class BGSComponent : public TESForm {};
-
-template <class K, class V>
-struct BSTTuple;
-
-namespace BGSTypedFormValuePair {
-    union SharedVal;
-    unsigned int GetFormValue(BSTArray<BSTTuple<TESForm*, SharedVal>, BSTArrayHeapAllocator>* apPairs, const TESForm* apForm);
-}
-
-class TESObjectMISC : public TESForm {
-public:
-    unsigned char unk20[0x158 - 0x20];
-    BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pComponentData;
-};
-
-typedef BSTArray<TESForm*, BSScrapArrayAllocator> FormScrapArray;
-
-struct ContainerObject {
-    unsigned int uiCount;
-    TESForm* pObject;
-};
-
-struct EntryData {
-    unsigned char unk00[0x20];
-    unsigned int uiCount;
-};
-
-struct CurrentEntry {
-    TESForm* pObject;
-    EntryData* pData;
-    TESForm* QObject() const { return pObject; }
-};
-
-struct ComponentFilter {
-    BGSComponent*& rpComponent;
-    FormScrapArray& rFound;
-};
-
-class TESContainer {
-public:
-    template <class F>
-    BSContainer::ForEachResult ForEachContainerObject(const F& arFunc);
-
-    unsigned char unk00[8];
-    ContainerObject** pContainerObjectsA;
-    unsigned int uiNumContainerObjects;
-};
-
-__forceinline void SetCurrent(CurrentEntry& arCurrent, ContainerObject& arObject)
-{
-    unsigned int count = arObject.uiCount;
-    arCurrent.pObject = arObject.pObject;
-    if (arCurrent.pData)
-        arCurrent.pData->uiCount = count < 1 ? 1 : count;
-}
-
-__forceinline unsigned int AddUninitialized(FormScrapArray& arArray)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&arArray);
-    return arArray.AddUninitialized(functor, arArray.QAllocSize(), sizeof(TESForm*));
-}
-
-__forceinline void Push(FormScrapArray& arArray, TESForm* const& arItem)
-{
-    unsigned int slot = AddUninitialized(arArray);
-    if (slot != 0xffffffff) {
-        new (static_cast<TESForm**>(arArray.data) + slot) TESForm*(arItem);
-    }
-}
-
-__forceinline unsigned int Find(const FormScrapArray& arArray, TESForm* const& arItem)
-{
-    unsigned int index = 0xffffffff;
-    for (unsigned int i = 0; i < arArray.size && index == 0xffffffff; ++i)
-        if (static_cast<TESForm* const*>(arArray.data)[i] == arItem)
-            index = i;
-    return index;
-}
-
-__forceinline void AddUniqueForm(CurrentEntry& arCurrent, ComponentFilter& arFilter)
-{
-    TESObjectMISC* misc = arCurrent.QObject() && arCurrent.QObject()->cFormType == 0x23   // ENUM_FORM_ID kMISC
-        ? static_cast<TESObjectMISC*>(arCurrent.QObject()) : 0;
-    if (misc && BGSTypedFormValuePair::GetFormValue(misc->pComponentData, arFilter.rpComponent)) {
-        TESForm* item = arCurrent.pObject;
-        FormScrapArray& found = arFilter.rFound;
-        if (Find(found, item) == 0xffffffff)
-            Push(found, item);
-    }
-}
-
-namespace {
-class Collect {
-public:
-    CurrentEntry& rCurrent;
-    ComponentFilter& rFilter;
-
-    __forceinline BSContainer::ForEachResult operator()(ContainerObject& arObject) const
-    {
-        SetCurrent(rCurrent, arObject);
-        AddUniqueForm(rCurrent, rFilter);
-        return BSContainer::kContinue;
-    }
-};
-}
-
-// src: PC_PDB_2019 0x14041e7e0
-template <class F>
-BSContainer::ForEachResult TESContainer::ForEachContainerObject(const F& arFunc)
-{
-    for (unsigned int i = 0; i < uiNumContainerObjects; ++i) {
-        ContainerObject* object = pContainerObjectsA[i];
-        if (object) {
-            if (arFunc(*object) == BSContainer::kStop)
-                return BSContainer::kStop;
-        }
-    }
-    return BSContainer::kContinue;
-}
-
-template BSContainer::ForEachResult TESContainer::ForEachContainerObject<Collect>(const Collect&);
-}   // namespace ns_TESContainer_ForEachContainerObject_lambda_a989d63b
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x140421390
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSInventoryItem_ForEachStack_lambda_78f18ee2 {
-// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
-// The lambda is the one InventoryScoringFunctor::operator() passes to this ForEachStack instance.
-// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
-// the game's code uses (the functor's vtable reset after each addition).
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PDB 1.10.155 (function name; class, base, member, method, parameter and enumerator names, the closure's member,
-// layouts)
-
-// src: PDB 1.10.155 (enumerators)
-namespace BSContainer
-{
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
-};
-}
-
-// src: PDB 1.10.155 (members, QAllocSize and QBuffer); the members with the bodies of the game's own copies
-// (0x14002ef10, 0x14000e7d0, 0x14002ef90)
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    unsigned int QAllocSize() const { return uiAllocSize; }
-
-    void* QBuffer()
-    {
-        if (uiUsingInternalBuffer)
-            return Buffer.InternalA;
-        return Buffer.pExternal;
-    }
-
-    const void* QBuffer() const
-    {
-        if (uiUsingInternalBuffer)
-            return Buffer.InternalA;
-        return Buffer.pExternal;
-    }
-
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        unsigned char InternalA[8];
+        uint8_t InternalA[8];
         void* pExternal;
     } Buffer;
 };
 
-// src: PDB 1.10.155 (the buffer union, QAllocSize and QBuffer, after this instance's own copies 0x14042cc60,
-// 0x14042cde0, 0x14042ce00); the union's byte view is not used here
-template <unsigned int BufferBytes>
-class BSTSmallArrayHeapAllocator
+// src: PDB 1.10.155
+template <uint32_t N>
+struct BSTSmallArrayHeapAllocator
 {
-public:
-    unsigned int QAllocSize() const { return ExtendedBuffer.Core.QAllocSize(); }
-    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
-    const void* QBuffer() const { return ExtendedBuffer.Core.QBuffer(); }
+    BSTSmallArrayHeapAllocator()
+    {
+        ExtendedBuffer.Core.uiAllocSize = 0;
+        ExtendedBuffer.Core.uiUsingInternalBuffer = 1;
+    }
 
     union
     {
         BSTSmallArrayHeapAllocatorCore Core;
-        uint8_t unknown000[BufferBytes + 0x8];
+        uint8_t BufferSpaceExtension[N + 8];
     } ExtendedBuffer;
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize, operator[], Add, AddUninitialized and
-// ConstructItems with their parameters); the inline members with their bodies as the template defines them, Add and
-// AddUninitialized after the game's own copies (0x140429530, 0x140429d30)
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
+// src: PDB 1.10.155
+template <class T, uint32_t N>
+struct BSTSmallArray : public BSTSmallArrayHeapAllocator<N * sizeof(T)>, public BSTArrayBase
 {
-public:
-    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
-
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-
-    unsigned int Add(const T& aValue)
+    BSTSmallArray()
     {
-        unsigned int index = AddUninitialized();
-        if (index != 0xFFFFFFFF)
-            ConstructItems<const T&>(index, 1, aValue);
-        return index;
+        BSTArrayBase_ctor(this);
     }
 
-private:
-    unsigned int AddUninitialized()
+    ~BSTSmallArray()
     {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), sizeof(T));
-    }
-
-    template <class ItemArgument>
-    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, ItemArgument aP0)
-    {
-        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
-        for (unsigned int i = 0; i < aiCount; ++i)
+        if (this->ExtendedBuffer.Core.uiUsingInternalBuffer != 0 ||
+            this->ExtendedBuffer.Core.Buffer.pExternal != 0)
         {
-            new (item) T(aP0);
-            ++item;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->ExtendedBuffer.Core);
+            this->size = 0;
         }
+        BSTArrayBase_dtor(this);
     }
 };
 
-// src: PDB 1.10.155 (base); the allocator's buffer holds the array's first items
-template <class T, unsigned int ItemCount>
-class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * ItemCount> >
+// src: PDB 1.10.155
+class TESObjectREFR : public TESForm
 {
-};
-
-// src: PDB 1.10.155 (the comparison and its parameters), after the game's own copy 0x140427920
-template <class Item, class Sought>
-struct ArrayEqualFunctor
-{
-    bool operator()(const Item& arOne, const Sought& arTwo) const { return arOne == arTwo; }
-};
-
-// src: PDB 1.10.155 (Find with its parameters), after the game's own copy 0x14041af00: the index of the first item
-// from the start index on that the functor matches with the value, or 0xFFFFFFFF
-template <class Item, class EqualFunctor, class BlockAllocator, class Sought>
-unsigned int Find(const BSTArray<Item, BlockAllocator>& arArray, const Sought& arValue, unsigned int aiStartIndex,
-                  const EqualFunctor& arFunctor)
-{
-    unsigned int index = 0xFFFFFFFF;
-    for (unsigned int i = aiStartIndex; i < arArray.size && index == 0xFFFFFFFF; ++i)
+public:
+    struct RemoveItemData
     {
-        if (arFunctor(arArray[i], arValue))
-            index = i;
-    }
-    return index;
-}
-
-// src: PDB 1.10.155 (Find with its parameters), after the game's own copy 0x14041af60
-template <class Item, class BlockAllocator, class Sought>
-unsigned int Find(const BSTArray<Item, BlockAllocator>& arArray, const Sought& arValue)
-{
-    return Find(arArray, arValue, 0, ArrayEqualFunctor<Item, Sought>());
-}
-
-// src: PDB 1.10.155 (AddUnique with its parameters), after the game's own copy 0x14041a180: the value's index, added
-// when the array does not hold it yet
-template <class Item, class BlockAllocator>
-unsigned int AddUnique(BSTArray<Item, BlockAllocator>& arArray, const Item& arValue)
-{
-    unsigned int index = Find(arArray, arValue);
-    if (index == 0xFFFFFFFF)
-        index = arArray.Add(arValue);
-    return index;
-}
-
-template <class T>
-class BSTSmartPointerIntrusiveRefCount;
-
-// src: PDB 1.10.155 (member, GetPtr and the dereference)
-template <class T, template <class> class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    T* GetPtr() const { return pPtr; }
-    T& operator*() const { return *pPtr; }
-
-private:
-    T* pPtr;
-};
-
-class TBO_InstanceData;
-class TESBoundObject;
-
-// src: PDB 1.10.155 (GetInstanceData); a private stand-in until include/ has it
-class ExtraDataList
-{
-public:
-    TBO_InstanceData* GetInstanceData() const;
-};
-
-// src: PDB 1.10.155 (members, the nested stack with its virtual destructor, members, QExtra and QNext, ForEachStack
-// and its parameter); a private stand-in until include/ has it
-class BGSInventoryItem
-{
-public:
-    class Stack
-    {
-    public:
-        virtual ~Stack();
-
-        const ExtraDataList& QExtra() const { return *spExtra; }
-        const Stack* QNext() const { return spNextStack.GetPtr(); }
-
-    private:
-        uint8_t unknown008[0x8];
-        BSTSmartPointer<Stack> spNextStack;
-        BSTSmartPointer<ExtraDataList> spExtra;
-        uint8_t unknown020[0x8];
+        BSTSmallArray<uint32_t, 4> StackDataA;
+        TESBoundObject* pObject;
+        int iNumber;
+        ITEM_REMOVE_REASON eReason;
+        TESObjectREFR* pOtherContainer;
+        const NiPoint3* pDropLoc;
+        const NiPoint3* pRotate;
     };
 
-    template <class StackFunctor>
-    BSContainer::ForEachResult ForEachStack(const StackFunctor& arFunctor) const;
+    virtual void vfunc2F();
+    virtual void vfunc30();
+    virtual void vfunc31();
+    virtual void vfunc32();
+    virtual void vfunc33();
+    virtual void vfunc34();
+    virtual void vfunc35();
+    virtual void vfunc36();
+    virtual void vfunc37();
+    virtual void vfunc38();
+    virtual void vfunc39();
+    virtual void vfunc3A();
+    virtual void vfunc3B();
+    virtual void vfunc3C();
+    virtual void vfunc3D();
+    virtual void vfunc3E();
+    virtual void vfunc3F();
+    virtual void vfunc40();
+    virtual void vfunc41();
+    virtual void vfunc42();
+    virtual void vfunc43();
+    virtual void vfunc44();
+    virtual void vfunc45();
+    virtual void vfunc46();
+    virtual void vfunc47();
+    virtual void vfunc48();
+    virtual void vfunc49();
+    virtual void vfunc4A();
+    virtual void vfunc4B();
+    virtual void vfunc4C();
+    virtual void vfunc4D();
+    virtual void vfunc4E();
+    virtual void vfunc4F();
+    virtual void vfunc50();
+    virtual void vfunc51();
+    virtual void vfunc52();
+    virtual void vfunc53();
+    virtual void vfunc54();
+    virtual void vfunc55();
+    virtual void vfunc56();
+    virtual void vfunc57();
+    virtual void vfunc58();
+    virtual void vfunc59();
+    virtual void vfunc5A();
+    virtual void vfunc5B();
+    virtual void vfunc5C();
+    virtual void vfunc5D();
+    virtual void vfunc5E();
+    virtual void vfunc5F();
+    virtual void vfunc60();
+    virtual void vfunc61();
+    virtual void vfunc62();
+    virtual void vfunc63();
+    virtual void vfunc64();
+    virtual void vfunc65();
+    virtual void vfunc66();
+    virtual void vfunc67();
+    virtual void vfunc68();
+    virtual void vfunc69();
+    virtual void vfunc6A();
+    virtual void vfunc6B();
+    virtual void vfunc6C();
+    virtual BSPointerHandle* RemoveItem(BSPointerHandle* outHandle, RemoveItemData* data);
 
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack> spStackData;
+    void PayGoldToContainer(TESObjectREFR* apRef, int aiAmount);
 };
 
-// src: PDB 1.10.155 (the closure's member, its constructor and call operator; the closure's name is ours):
-// InventoryScoringFunctor::operator()'s lambda, which gathers the instance data of every stack once
-struct InstanceDataGatherer
+// src: PC_PDB_2019 0x1403fa9c0
+void TESObjectREFR::PayGoldToContainer(TESObjectREFR* apRef, int aiAmount)
 {
-    InstanceDataGatherer(BSTSmallArray<TBO_InstanceData*, 64>& instanceDataArray)
-        : instanceDataArray(instanceDataArray)
+    TESBoundObject* gold = (TESBoundObject*)TESForm_GetFormByNumericID(0xF);
+    if (((TESForm*)gold)->IsBoundObject())
     {
+        RemoveItemData data;
+        data.pObject = gold;
+        data.iNumber = aiAmount;
+        data.eReason = IRR_STORE_IN_CONTAINER;
+        data.pOtherContainer = apRef;
+        data.pDropLoc = 0;
+        data.pRotate = 0;
+        BSPointerHandle handle;
+        RemoveItem(&handle, &data);
     }
+}
+}   // namespace ns_TESObjectREFR_PayGoldToContainer
 
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
-    {
-        AddUnique(instanceDataArray, arStack.QExtra().GetInstanceData());
-        return BSContainer::Continue;
+// @f4 0x1403faaa0
+namespace ns_TESObjectREFR_RemoveOutfitItems {
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
+extern void BSTArrayBase_ctor(BSTArrayBase *);
+extern void BSTArrayBase_dtor(BSTArrayBase *);
+extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
+
+template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+  BSTArray() {
+    BSTArrayHeapAllocator_ctor(this);
+    BSTArrayBase_ctor(this);
+  }
+  ~BSTArray() {
+    if (this->data) {
+      this->Deallocate();
+      size = 0;
     }
-
-    BSTSmallArray<TBO_InstanceData*, 64>& instanceDataArray;
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+  }
+  struct IteratorBase {
+    ~IteratorBase() {}
+  };
+  struct Iterator : IteratorBase {
+    T *current;
+    Iterator(T *p) : current(p) {}
+    T &operator*() const { return *current; }
+    Iterator &operator++() {
+      ++current;
+      return *this;
+    }
+    bool operator!=(const Iterator &other) const { return current != other.current; }
+  };
+  Iterator begin() { return Iterator(!size ? 0 : static_cast<T *>(this->data)); }
+  Iterator end() { return Iterator(!size ? 0 : static_cast<T *>(this->data) + size); }
+  template <class F> void ForEach(F &f) {
+    for (T &item : *this)
+      if (f(item) != 1)
+        break;
+  }
 };
 
-// The instance is written as its explicit specialization; the body is the template's. Each stack of the item is
-// passed to the functor while it answers Continue, and its last answer is returned.
-template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack<InstanceDataGatherer>(
-    const InstanceDataGatherer& arFunctor) const
-{
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
-        result = arFunctor(*stack);
-    return result;
-}
-}   // namespace ns_BGSInventoryItem_ForEachStack_lambda_78f18ee2
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x140421500
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSInventoryItem_ForEachStack_lambda_aac15f3f {
-// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
-// The lambda is the one RemoveMostValuableItem passes to this ForEachStack instance.
-#define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PDB 1.10.155 (enumerators)
-namespace BSContainer
-{
-enum ForEachResult
-{
-    Stop = 0,
-    Continue = 1,
-    SkipChildren = 2
+class BSReadWriteLock {
+public:
+  void LockForRead();
+  void UnlockRead();
 };
+struct BSAutoReadLock {
+  BSReadWriteLock *pLock;
+  BSAutoReadLock(BSReadWriteLock *apLock) : pLock(apLock) { pLock->LockForRead(); }
+  ~BSAutoReadLock() {
+    if (pLock)
+      pLock->UnlockRead();
+  }
+};
+
+namespace BSContainer {
+enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-class TBO_InstanceData;
-class BGSKeyword;
+class TESBoundObject;
 class ExtraDataList;
-
-// src: PDB 1.10.155 (GetInstanceData, HasQuestObjectAlias, CompareListForUI); a private stand-in until include/ has it
-class ExtraDataList
-{
+class BGSInventoryItem {
 public:
-    TBO_InstanceData* GetInstanceData() const;
-    bool HasQuestObjectAlias() const;
-    bool CompareListForUI(const ExtraDataList& arOther) const;
+  TESBoundObject *pObject;
+  void *pStackData;
+  static BGSInventoryItem &GetScratchItem();
+};
+class BGSInventoryList {
+public:
+  char pad00[0x58];
+  BSTArray<BGSInventoryItem> Data;
+  char pad70[0x8];
+  BSReadWriteLock Lock;
+};
+class BaseFormComponent;
+class TESContainer;
+class TESForm {
+public:
+  virtual ~TESForm();
+  char pad08[0xc];
+  unsigned formID;
+};
+class BGSOutfit : public TESForm {};
+extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *self, unsigned auiComponentType);
+
+struct OutfitEntry {
+  void *pObject;
+  void *pData;
 };
 
-// src: PDB 1.10.155 (member, GetPtr and the dereference); a private stand-in until include/ has it
-template <class T>
-class BSTSmartPointerIntrusiveRefCount;
-
-template <class T, template <class> class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
+class TESObjectREFR : public TESForm {
 public:
-    T* GetPtr() const { return pPtr; }
-    T& operator*() const { return *pPtr; }
-
-private:
-    T* pPtr;
+  class HandleOutfitItemsFunctor {
+  public:
+    union SecondData;
+    HandleOutfitItemsFunctor(TESObjectREFR *apRef, unsigned auiOutfitID)
+        : uiCount(0), uiOutfitID(auiOutfitID), pList(0), pRef(apRef),
+          pSetSecondData(SetSecondDataAsStackIndex) {}
+    virtual BSContainer::ForEachResult HandleEntry(OutfitEntry &arEntry) = 0;
+    virtual BSContainer::ForEachResult operator()(BGSInventoryItem &arItem);
+    void HandleEntries() {
+      for (OutfitEntry &entry : EntryA)
+        if (HandleEntry(entry) != BSContainer::kContinue)
+          break;
+    }
+    static void SetSecondDataAsStackIndex(ExtraDataList &arList, unsigned auiIndex, SecondData &arData);
+    BSTArray<OutfitEntry> EntryA;
+    unsigned uiCount;
+    unsigned uiOutfitID;
+    void *pList;
+    TESObjectREFR *pRef;
+    void (*pSetSecondData)(ExtraDataList &, unsigned, SecondData &);
+  };
+  char pad18[0xe0 - 0x18];
+  TESForm *pObjectReference;
+  char padE8[0xf8 - 0xe8];
+  BGSInventoryList *pInventoryList;
+  void RemoveOutfitItems(BGSOutfit *apOutfit);
 };
 
-// src: PDB 1.10.155 (the array over the shared BSTArray base types: QAllocSize, QBuffer, Add, AddUninitialized and
-// ConstructItems with their parameters, and Clear with its parameter); Add and AddUninitialized after the game's
-// own copy 0x14004e010, Clear after the game's own copies of the other array instantiations
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
+class RemoveOutfitItemsFunctor : public TESObjectREFR::HandleOutfitItemsFunctor {
 public:
-    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
-    void* QBuffer() { return BlockAllocator::QBuffer(); }
-    const void* QBuffer() const { return BlockAllocator::QBuffer(); }
+  RemoveOutfitItemsFunctor(TESObjectREFR *apRef, unsigned auiOutfitID)
+      : TESObjectREFR::HandleOutfitItemsFunctor(apRef, auiOutfitID) {}
+  virtual BSContainer::ForEachResult HandleEntry(OutfitEntry &arEntry);
+};
 
-    void Clear(bool abDeallocate)
-    {
-        if (QBuffer())
-        {
-            if (abDeallocate)
-                this->Deallocate();
+struct ContainerVisitor {
+  BGSInventoryItem &rItem;
+  TESObjectREFR::HandleOutfitItemsFunctor &rFunctor;
+};
+extern void TESContainer_ForEachContainerObject_lambda_de77710d(TESContainer *apContainer, ContainerVisitor &arVisitor);
+extern bool bSkipRemovePart;
+
+// src: PC_PDB_2019 0x1403faaa0
+void TESObjectREFR::RemoveOutfitItems(BGSOutfit *apOutfit) {
+  if (apOutfit) {
+    bSkipRemovePart = true;
+    RemoveOutfitItemsFunctor visit(this, apOutfit->formID);
+    BGSInventoryList *list = pInventoryList;
+    if (list) {
+      BSAutoReadLock lock(&list->Lock);
+      list->Data.ForEach(static_cast<TESObjectREFR::HandleOutfitItemsFunctor &>(visit));
+    } else if (pObjectReference) {
+      TESContainer *container = (TESContainer *)TESForm_GetFormComponent_2(pObjectReference, 'TNCC');
+      if (container) {
+        ContainerVisitor visitor = {BGSInventoryItem::GetScratchItem(), visit};
+        TESContainer_ForEachContainerObject_lambda_de77710d(container, visitor);
+      }
+    }
+    visit.HandleEntries();
+    bSkipRemovePart = false;
+  }
+}
+}   // namespace ns_TESObjectREFR_RemoveOutfitItems
+
+// @f4 0x1403fd5a0
+namespace ns_TESObjectREFR_RemoveAllFromLeveledItem {
+class BSReadWriteLock;
+class TESForm;
+class BGSInventoryItem;
+struct TBO_InstanceData {
+    char pad00[0x60];
+    TESForm* ammo;
+};
+class BGSInventoryList;
+class BaseFormComponent;
+class TESBoundObject;
+class TESForm;
+class TESObjectREFR;
+
+extern void BSReadWriteLock_LockForRead(BSReadWriteLock* self);
+extern void BSReadWriteLock_UnlockRead(BSReadWriteLock* self);
+extern BaseFormComponent* TESForm_GetFormComponent_2(TESForm* self, unsigned int auiComponentType);
+extern BGSInventoryItem& BGSInventoryItem_GetScratchItem();
+extern unsigned int BGSInventoryList_FindItemIndex(BGSInventoryList const* self, TESBoundObject const* apObject);
+extern TBO_InstanceData* BGSInventoryItem_GetInstanceData(BGSInventoryItem const* self, unsigned int auiStackID);
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
+extern void BSTArrayBase_ctor(BSTArrayBase* self);
+extern void BSTArrayBase_dtor(BSTArrayBase* self);
+extern int BSTArray_ForEach_FindLeveledItemObjectFunctor(void* self, void* functor);
+extern void TESContainer_ForEachContainerObject_lambda_d0eca752(BaseFormComponent* self, void* functor);
+
+// BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+struct SmallArrayFunctor {
+    const void* const* vtable;
+    void* allocator;
+};
+
+class BSReadWriteLock {
+public:
+    void LockForRead() { BSReadWriteLock_LockForRead(this); }
+    void UnlockRead() { BSReadWriteLock_UnlockRead(this); }
+};
+
+class BSAutoReadLock {
+public:
+    BSAutoReadLock(BSReadWriteLock* lock) : lock(lock) { lock->LockForRead(); }
+    ~BSAutoReadLock() {
+        if (lock)
+            lock->UnlockRead();
+    }
+    BSReadWriteLock* lock;
+};
+
+struct SmallAllocator16 {
+    SmallAllocator16() { capacity = 0; local = 1; }
+    unsigned capacity : 31;
+    unsigned local : 1;
+    union {
+        void* heap;
+        unsigned char buffer[16];
+    };
+    void* GetData() { return local ? static_cast<void*>(buffer) : heap; }
+};
+
+class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
+public:
+    SmallUIntArray() { BSTArrayBase_ctor(this); }
+    ~SmallUIntArray() {
+        if (GetData()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
             size = 0;
         }
+        BSTArrayBase_dtor(this);
     }
-
-    unsigned int Add(const T& aValue)
-    {
-        unsigned int index = AddUninitialized();
-        if (index != 0xFFFFFFFF)
-            ConstructItems<const T&>(index, 1, aValue);
-        return index;
-    }
-
-private:
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<BlockAllocator>(this), QAllocSize(), sizeof(T));
-    }
-
-    template <class ItemArgument>
-    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, ItemArgument aP0)
-    {
-        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
-        for (unsigned int i = 0; i < aiCount; ++i)
-        {
-            new (item) T(aP0);
-            ++item;
+    void Push(const unsigned& item) {
+        SmallArrayFunctor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
+        functor.allocator = static_cast<SmallAllocator16*>(this);
+        unsigned index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, 4);
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            unsigned* slot = static_cast<unsigned*>(GetData()) + index;
+            if (slot)
+                *slot = item;
         }
     }
 };
 
-// src: PDB 1.10.155 (the scrap array over its allocator, as the game's own copies show it)
+class BGSInventoryList {
+public:
+    char pad00[0x58];
+    BSTArrayHeapAllocator items;
+    BSTArrayBase itemsBase;
+    char pad6c[0x78 - 0x6c];
+    BSReadWriteLock lock;
+};
+
+class TESForm {
+public:
+    char pad00[0x14];
+    unsigned formID;
+    char pad18[2];
+    unsigned char formType;
+};
+
+class TESBoundObject : public TESForm {
+public:
+    char pad1c[0x1f8 - 0x1c];
+    TESForm* ammo;
+};
+
+struct RemoveItemData {
+    RemoveItemData(TESBoundObject* object, int count) : object(object), count(count), reason(0), unk30(0), unk38(0), unk40(0) {}
+    SmallUIntArray stackData;
+    TESBoundObject* object;
+    int count;
+    unsigned reason;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+};
+
+struct FindLeveledItemObjectFunctor {
+    FindLeveledItemObjectFunctor(unsigned formID) : formID(formID), pObject(0), unk10(0), stackID(0xffffffffu), count(0) {}
+    unsigned formID;
+    TESBoundObject* pObject;
+    void* unk10;
+    unsigned stackID;
+    int count;
+};
+
+struct ContainerCallback {
+    BGSInventoryItem* item;
+    FindLeveledItemObjectFunctor* functor;
+};
+
+class TESObjectREFR {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void RemoveItem(unsigned* apDropped, RemoveItemData& arData);
+
+    void RemoveAllFromLeveledItem(TESForm* apLeveledItem);
+
+    char pad08[0xe0 - 8];
+    TESBoundObject* objectReference;
+    char padE8[0xf8 - 0xe8];
+    BGSInventoryList* pInventoryList;
+};
+
+// src: PC_PDB_2019 0x1403fd5a0
+void TESObjectREFR::RemoveAllFromLeveledItem(TESForm* apLeveledItem)
+{
+    if (!apLeveledItem)
+        return;
+    FindLeveledItemObjectFunctor findLevItem(apLeveledItem->formID);
+    do {
+        BGSInventoryList* list = pInventoryList;
+        if (list) {
+            BSAutoReadLock lock(&list->lock);
+            BSTArray_ForEach_FindLeveledItemObjectFunctor(&list->items, &findLevItem);
+        } else if (objectReference) {
+            BaseFormComponent* container = TESForm_GetFormComponent_2(objectReference, 0x544e4343);
+            if (container) {
+                ContainerCallback callback;
+                callback.item = &BGSInventoryItem_GetScratchItem();
+                callback.functor = &findLevItem;
+                TESContainer_ForEachContainerObject_lambda_d0eca752(container, &callback);
+            }
+        }
+        if (findLevItem.pObject) {
+            if (findLevItem.pObject->formType == 0x2b) {
+                TBO_InstanceData* instance = 0;
+                if (pInventoryList) {
+                    unsigned index = BGSInventoryList_FindItemIndex(pInventoryList, findLevItem.pObject);
+                    BGSInventoryItem* item = 0;
+                    if (index < pInventoryList->itemsBase.size)
+                        item = reinterpret_cast<BGSInventoryItem*>(static_cast<char*>(pInventoryList->items.data) + (unsigned long long)index * 16);
+                    if (item)
+                        instance = BGSInventoryItem_GetInstanceData(item, 0);
+                }
+                RemoveAllFromLeveledItem(instance ? instance->ammo : findLevItem.pObject->ammo);
+            }
+            unsigned stackID = findLevItem.stackID;
+            RemoveItemData removeData(findLevItem.pObject, findLevItem.count);
+            if (stackID != 0xffffffffu)
+                removeData.stackData.Push(stackID);
+            unsigned dropped;
+            RemoveItem(&dropped, removeData);
+        }
+    } while (findLevItem.pObject);
+}
+}   // namespace ns_TESObjectREFR_RemoveAllFromLeveledItem
+
+// @f4 0x1403fe8d0
+namespace ns_TESObjectREFR_RemoveMostValuableItem {
+class TESBoundObject;
+class BGSKeyword;
+class TESObjectREFR;
+class BGSInventoryItem;
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    virtual void vfn_1();
+    virtual void vfn_2();
+    virtual void vfn_3();
+    virtual void vfn_4();
+    virtual void vfn_5();
+    virtual void vfn_6();
+    virtual void vfn_7();
+    virtual void vfn_8();
+    virtual void vfn_9();
+    virtual void vfn_10();
+    virtual void vfn_11();
+    virtual void vfn_12();
+    virtual void vfn_13();
+    virtual void vfn_14();
+    virtual void vfn_15();
+    virtual void vfn_16();
+    virtual void vfn_17();
+    virtual void vfn_18();
+    virtual void vfn_19();
+    virtual void vfn_20();
+    virtual void vfn_21();
+    virtual void vfn_22();
+    virtual void vfn_23();
+    virtual void vfn_24();
+    virtual void vfn_25();
+    virtual void vfn_26();
+    virtual void vfn_27();
+    virtual void vfn_28();
+    virtual void vfn_29();
+    virtual void vfn_30();
+    virtual void vfn_31();
+    virtual void vfn_32();
+    virtual void vfn_33();
+    virtual void vfn_34();
+    virtual void vfn_35();
+    virtual void vfn_36();
+    virtual void vfn_37();
+    virtual void vfn_38();
+    virtual void vfn_39();
+    virtual void vfn_40();
+    virtual void vfn_41();
+    virtual void vfn_42();
+    virtual void vfn_43();
+    virtual void vfn_44();
+    virtual void vfn_45();
+    virtual void vfn_46();
+    virtual void vfn_47();
+    virtual void vfn_48();
+    virtual void vfn_49();
+    virtual void vfn_50();
+    virtual void vfn_51();
+    virtual void vfn_52();
+    virtual void vfn_53();
+    virtual void vfn_54();
+    virtual void vfn_55();
+    virtual void vfn_56();
+    virtual void vfn_57();
+    virtual void vfn_58();
+    virtual void vfn_59();
+    virtual void vfn_60();
+    virtual void vfn_61();
+    virtual void vfn_62();
+    virtual void vfn_63();
+    virtual void vfn_64();
+    virtual void vfn_65();
+    virtual void vfn_66();
+    virtual void vfn_67();
+    virtual void vfn_68();
+    virtual void vfn_69();
+    virtual void vfn_70();
+    virtual void vfn_71();
+    virtual void vfn_72();
+    virtual void vfn_73();
+    virtual void vfn_74();
+    virtual void vfn_75();
+    virtual void vfn_76();
+    virtual void vfn_77();
+    virtual void vfn_78();
+    virtual void vfn_79();
+    virtual void vfn_80();
+    virtual void vfn_81();
+    virtual void vfn_82();
+    virtual void vfn_83();
+    virtual void vfn_84();
+    virtual void vfn_85();
+    virtual void vfn_86();
+    virtual void vfn_87();
+    virtual void vfn_88();
+    virtual void vfn_89();
+    virtual void vfn_90();
+    virtual void vfn_91();
+    virtual void vfn_92();
+    virtual void vfn_93();
+    virtual void vfn_94();
+    virtual void vfn_95();
+    virtual void vfn_96();
+    virtual void vfn_97();
+    virtual void vfn_98();
+    virtual void vfn_99();
+    virtual void vfn_100();
+    virtual void vfn_101();
+    virtual void vfn_102();
+    virtual void vfn_103();
+    virtual void vfn_104();
+    virtual void vfn_105();
+    virtual void vfn_106();
+    virtual void vfn_107();
+    virtual void vfn_108();
+    virtual void vfn_109();
+    virtual void vfn_110();
+    virtual void vfn_111();
+    virtual void vfn_112();
+    virtual void vfn_113();
+    virtual void vfn_114();
+    virtual void vfn_115();
+    virtual void vfn_116();
+    virtual void vfn_117();
+    virtual void vfn_118();
+    virtual void vfn_119();
+    virtual void vfn_120();
+    virtual void vfn_121();
+    virtual void vfn_122();
+    virtual void vfn_123();
+    virtual void vfn_124();
+    virtual void vfn_125();
+    virtual void vfn_126();
+    virtual void vfn_127();
+    virtual void vfn_128();
+    virtual void vfn_129();
+    virtual void vfn_130();
+    virtual void vfn_131();
+    virtual void vfn_132();
+    virtual void vfn_133();
+    virtual void vfn_134();
+    virtual void vfn_135();
+    virtual void vfn_136();
+    virtual void vfn_137();
+    virtual void vfn_138();
+    virtual void vfn_139();
+    virtual void vfn_140();
+    virtual void vfn_141();
+    virtual void vfn_142();
+    virtual void vfn_143();
+    virtual void vfn_144();
+    virtual void vfn_145();
+    virtual void vfn_146();
+    virtual void vfn_147();
+    virtual void vfn_148();
+    virtual void vfn_149();
+    virtual void vfn_150();
+    virtual void vfn_151();
+    virtual void vfn_152();
+    virtual void vfn_153();
+    virtual void vfn_154();
+    virtual void vfn_155();
+    virtual void vfn_156();
+    virtual void vfn_157();
+    virtual void vfn_158();
+    virtual void vfn_159();
+    virtual void vfn_160();
+    virtual void vfn_161();
+    virtual void vfn_162();
+    virtual void vfn_163();
+    virtual void vfn_164();
+    virtual void vfn_165();
+    virtual void vfn_166();
+    virtual void InitInventoryIfRequired(void* a_container);
+    uint8_t pad08[0x08];
+    union {
+        uint32_t formFlags;
+        struct {
+            uint32_t padFlags0 : 5;
+            uint32_t bDeleted : 1;
+        };
+    };
+    uint8_t pad14[0x06];
+    uint8_t formType;
+    uint8_t pad1B[0x05];
+    bool IsDeleted() const { return (formFlags & 0x20) != 0; }
+};
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    volatile long uiRefCount;
+    uint32_t pad0C;
+};
+
+template <typename T>
+class NiPointer {
+public:
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() {
+        if (m_pObject) {
+            BSHandleRefObject* refObj = reinterpret_cast<BSHandleRefObject*>(reinterpret_cast<uint8_t*>(m_pObject) + 0x20);
+            if ((_InterlockedDecrement(&refObj->uiRefCount) & 0x3FF) == 0) {
+                refObj->DeleteThis();
+            }
+        }
+    }
+};
+
+class ExtraDataList {
+public:
+    void GetDroppedWeapon(NiPointer<TESObjectREFR>& a_out, const TESBoundObject* a_filter);
+};
+
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+    uint32_t uiThreadID;
+    uint32_t uiLockCount;
+};
+
 template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
+struct BSAutoLockReadLockPolicy {
+    static void Lock(T& lock) { lock.LockForRead(); }
+    static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-// src: PDB 1.10.155 (GetPlayable in slot 29); the other slots by their offset, a private stand-in until include/ has it
-class TESBoundObject
-{
+class BSScrapArrayAllocator {
 public:
-    virtual ~TESBoundObject();
-    virtual void unknownVirtual008();
-    virtual void unknownVirtual010();
-    virtual void unknownVirtual018();
-    virtual void unknownVirtual020();
-    virtual void unknownVirtual028();
-    virtual void unknownVirtual030();
-    virtual void unknownVirtual038();
-    virtual void unknownVirtual040();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual void unknownVirtual070();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0a0();
-    virtual void unknownVirtual0a8();
-    virtual void unknownVirtual0b0();
-    virtual void unknownVirtual0b8();
-    virtual void unknownVirtual0c0();
-    virtual void unknownVirtual0c8();
-    virtual void unknownVirtual0d0();
-    virtual void unknownVirtual0d8();
-    virtual void unknownVirtual0e0();
-    virtual bool GetPlayable(const TBO_InstanceData* apInstanceData) const;
+    void* pScrapHeap;
+    void* pData;
+    uint32_t uiCapacity;
+    uint32_t pad14;
+
+    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
+    bool HasData() const { return pData != 0; }
+    void Deallocate();
 };
 
-// src: PDB 1.10.155 (a keyword form's keyword-access subobject at offset 8, its slot 1 test); a private stand-in
-// for the parts this function touches, its layout beyond that is unproven
-class BGSKeywordFormPrimaryComponent
-{
+class BSTSmallArrayHeapAllocatorCore {
 public:
-    virtual ~BGSKeywordFormPrimaryComponent();
+    uint32_t uiCapacity : 31;
+    uint32_t bLocal : 1;
+    uint32_t pad04;
+    union {
+        void* pData;
+        uint8_t local[16];
+    };
+
+    bool HasData() const { return bLocal || pData != 0; }
+    void Deallocate();
 };
 
-class BGSKeywordFormKeywordAccess
-{
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
-    virtual ~BGSKeywordFormKeywordAccess();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
+    BSTSmallArrayHeapAllocator() {
+        uiCapacity = 0;
+        bLocal = 1;
+    }
 };
 
-class BGSKeywordForm : public BGSKeywordFormPrimaryComponent, public BGSKeywordFormKeywordAccess
-{
+extern "C" void BSTArrayBase_ctor(BSTArrayBase* self);
+extern "C" void BSTArrayBase_dtor(BSTArrayBase* self);
+
+template <typename T, typename Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {
+        BSTArrayBase_ctor(this);
+    }
+
+    ~BSTArray() {
+        if (Allocator::HasData()) {
+            Allocator::Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+    template <typename U, typename OtherAllocator>
+    bool CopyTo(BSTArray<U, OtherAllocator>& a_dest) const;
 };
 
-namespace BGSInventoryItemUtils
+struct BGSInventoryItemLayout {
+    TESBoundObject* object;
+};
+
+struct BGSInventoryList {
+    uint8_t pad00[0x58];
+    uint8_t data[0x20];
+    BSReadWriteLock rwLock;
+};
+
+struct RemoveItemData {
+    BSTArray<uint32_t, BSTSmallArrayHeapAllocator<16> > stackIDs;
+    TESBoundObject* object;
+    int32_t count;
+    int32_t reason;
+    TESObjectREFR* moveToRef;
+    void* unk38;
+    void* unk40;
+};
+
+struct LambdaCapture {
+    BGSKeyword** apIgnoreKeyword;
+    BGSInventoryItemLayout** pbestItem;
+    int32_t* ibestVal;
+    BSTArray<uint32_t, BSScrapArrayAllocator>* bestStackIDA;
+};
+
+extern "C" void* TESForm_GetFormComponent_2(TESForm* form, uint32_t componentId);
+extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a(void* invArray, LambdaCapture* lambda);
+
+class Actor {
+public:
+    void* vtable;
+};
+
+class TESObjectREFR : public TESForm {
+public:
+    uint8_t pad20[0xC0];
+    TESForm* baseObject;
+    uint8_t padE8[0x10];
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
+
+    TESBoundObject* RemoveMostValuableItem(TESObjectREFR* apOtherContainer, bool abOwner, BGSKeyword* apIgnoreKeyword, bool abDog);
+};
+
+// src: PC_PDB_2019 0x1403fe8d0
+TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherContainer, bool abOwner, BGSKeyword* apIgnoreKeyword, bool abDog) {
+    TESBoundObject* pResult = 0;
+    NiPointer<TESObjectREFR> spdroppedWeapon;
+    spExtraList->GetDroppedWeapon(spdroppedWeapon, 0);
+
+    if (apOtherContainer) {
+        TESObjectREFR* pActor = (apOtherContainer->formType == 0x41) ? apOtherContainer : 0;
+        if (spdroppedWeapon.m_pObject && !spdroppedWeapon.m_pObject->IsDeleted() && pActor && !abDog) {
+            typedef void (*PickUpObjectFn)(TESObjectREFR*, TESObjectREFR*, int32_t, bool);
+            (*reinterpret_cast<PickUpObjectFn**>(pActor))[0x760 / 8](pActor, spdroppedWeapon.m_pObject, 1, true);
+        }
+    }
+
+    if (this == apOtherContainer) {
+        return 0;
+    }
+    if (!pInventoryList) {
+        TESForm* pBase = baseObject;
+        if (pBase) {
+            void* pContainer = TESForm_GetFormComponent_2(pBase, 0x544E4343);
+            if (pContainer) {
+                InitInventoryIfRequired(pContainer);
+            }
+        }
+    }
+    if (!pInventoryList) {
+        return 0;
+    }
+    {
+        {
+            BGSInventoryItemLayout* pbestItem = 0;
+            BSTArray<uint32_t, BSScrapArrayAllocator> bestStackIDA;
+            int32_t ibestVal = 0;
+            {
+                BGSInventoryList* pInv = pInventoryList;
+                LambdaCapture capture;
+                capture.apIgnoreKeyword = &apIgnoreKeyword;
+                capture.pbestItem = &pbestItem;
+                capture.ibestVal = &ibestVal;
+                capture.bestStackIDA = &bestStackIDA;
+                BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pInv->rwLock);
+                BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a(pInv->data, &capture);
+            }
+
+            if (pbestItem) {
+                pResult = pbestItem->object;
+                RemoveItemData rem;
+                rem.object = pResult;
+                rem.count = 0x7FFFFFFF;
+                rem.moveToRef = apOtherContainer;
+                rem.unk38 = 0;
+                rem.unk40 = 0;
+                rem.reason = abOwner ? 1 : 0;
+                bestStackIDA.CopyTo(rem.stackIDs);
+                uint32_t handle;
+                typedef void (*RemoveItemFn)(TESObjectREFR*, uint32_t*, RemoveItemData*);
+                (*reinterpret_cast<RemoveItemFn**>(this))[0x368 / 8](this, &handle, &rem);
+            }
+        }
+    }
+
+    return pResult;
+}
+}   // namespace ns_TESObjectREFR_RemoveMostValuableItem
+
+// @f4 0x140428930
+namespace ns_InventoryScoringFunctor_operator_call {
+// src: PC_PDB_2019 0x140428930
+// BSContainer::ForEachResult InventoryScoringFunctor::operator()(const BGSInventoryItem& arItem)
+// (Shared/TESForms/World/TESObjectREFR.cpp): gathers the item's instance data from its stacks, then scores each
+// instance for the user; the visit result decides whether the inventory walk goes on.
+
+namespace BSContainer {
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+enum ForEachResult
 {
-int GetInventoryValue(TESBoundObject* apObject, const ExtraDataList& arExtra);
+    kStop = 0,
+    kContinue = 1
+};
 }
 
-// src: PDB 1.10.155 (members, the nested stack with its virtual destructor, members, QExtra and QNext, ForEachStack
-// and its parameter); a private stand-in until include/ has it
+// BSTArrayBase constructor / destructor (not declared by the shared header yet).
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    BSTSmallArrayHeapAllocator()
+    {
+        uiCapacity = 0;
+        bLocal = 1;
+    }
+
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() { BSTArrayBase_ctor(this); }
+    ~BSTArray()
+    {
+        if (this->GetBuffer()) {
+            unsigned int count = this->size;
+            T* items = (T*)this->GetBuffer();
+            for (unsigned int i = 0; i < count; ++i)
+                items[i].~T();
+            this->Deallocate();
+            this->size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+class TBO_InstanceData;
+class TESForm;
+class TESBoundObject;
+class InventoryScoringFunctor;
+
+typedef BSTArray<TBO_InstanceData*, BSTSmallArrayHeapAllocator<512> > InstanceDataArray;
+
+// The lambda that collects each stack's instance data.
+struct CollectLambda
+{
+    InstanceDataArray* pInstances;
+};
+
+// The lambda that scores each collected instance.
+struct ScoreLambda
+{
+    InventoryScoringFunctor* pFunctor;
+    const class BGSInventoryItem* pItem;
+};
+
+// BSTArray<TBO_InstanceData*, BSTSmallArrayHeapAllocator<512> >::ForEach<lambda>
+BSContainer::ForEachResult BSTArray_ForEach_TBO_InstanceData(InstanceDataArray* apArray, ScoreLambda& arFunctor);
+
+// src: PC_PDB_2019 (BGSInventoryItem)
 class BGSInventoryItem
 {
 public:
-    class Stack
-    {
-    public:
-        virtual ~Stack();
+    void ForEachStack(CollectLambda& arFunctor) const;   // ForEachStack<lambda>
 
-        const ExtraDataList& QExtra() const { return *spExtra; }
-        const Stack* QNext() const { return spNextStack.GetPtr(); }
-
-    private:
-        uint8_t unknown008[0x8];
-        BSTSmartPointer<Stack> spNextStack;
-        BSTSmartPointer<ExtraDataList> spExtra;
-        uint8_t unknown020[0x8];
-    };
-
-    template <class StackFunctor>
-    BSContainer::ForEachResult ForEachStack(const StackFunctor& arFunctor) const;
-
-    TESBoundObject* QObject() const { return pObject; }
-
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack> spStackData;
+    TESBoundObject* pObject;   // 00
+    void* spStackData;         // 08
 };
 
-// src: PDB 1.10.155 (the nested closure's members, in order); the closure's name is ours
-struct BestStackFinder
+// src: PC_PDB_2019 (InventoryScoringFunctor)
+class InventoryScoringFunctor
 {
-    const BGSInventoryItem* apItem;
-    bool* pbNoMatchingStack;
-    const BGSInventoryItem::Stack* apStack;
+public:
+    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
+
+    const TESForm* pUser;                 // 08
+    void* BestCandidate[2];               // 10 BGSObjectInstance
+    unsigned int uiBestCandidateCount;    // 20
+    float fBestScore;                     // 24
 };
 
-// BSTArray<unsigned int,BSScrapArrayAllocator>::ForEach<<lambda_ba60dd45fae09928755640c7d2f56c60> > (src: PDB 1.10.155 0x14041c120)
-BSContainer::ForEachResult BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(BSScrapArray<unsigned int>* apArray, const BestStackFinder& arFinder);
-
-// src: PDB 1.10.155 (the closure's members and call operator; the closure's name is ours):
-// RemoveMostValuableItem's lambda, which keeps the most valuable stack of an item and every stack tied with it
-struct MostValuableStackFinder
+BSContainer::ForEachResult InventoryScoringFunctor::operator()(const BGSInventoryItem& arItem)
 {
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
-    {
-        TBO_InstanceData* instanceData = arStack.QExtra().GetInstanceData(); // Q14: the stack's instance data, kept for the bytes (the PDB lists no such local); 475 B with it, 494 B without
-        if (arItem.QObject()->GetPlayable(instanceData) && !arStack.QExtra().HasQuestObjectAlias())
-        {
-            if (!apIgnoreKeyword || !pkeywordForm || !pkeywordForm->HasKeyword(apIgnoreKeyword, instanceData))
-            {
-                int value = BGSInventoryItemUtils::GetInventoryValue(arItem.QObject(), arStack.QExtra());
-                if (!pbestItem || value > ibestVal)
-                {
-                    bestStackIDA.Clear(true);
-                    pbestItem = &arItem;
-                    bestStackIDA.Add(ithisStackID);
-                    ibestVal = value;
-                }
-                else if (pbestItem == &arItem && value == ibestVal)
-                {
-                    bool bNoMatchingStack = true; // Q14: whether no existing best stack matches, kept for the bytes (the PDB lists no such local); 475 B with the separate local, 473 B with the flag kept inside the finder
-                    BestStackFinder finder = { &arItem, &bNoMatchingStack, &arStack };
-                    BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_ba60dd45(&bestStackIDA, finder);
-                    if (bNoMatchingStack)
-                        bestStackIDA.Add(ithisStackID);
-                }
-            }
-        }
-        ++ithisStackID;
-        return BSContainer::Continue;
-    }
-
-    const BGSInventoryItem& arItem;
-    BGSKeyword*& apIgnoreKeyword;
-    BGSKeywordForm*& pkeywordForm;
-    const BGSInventoryItem*& pbestItem;
-    int& ibestVal;
-    BSScrapArray<unsigned int>& bestStackIDA;
-    unsigned int& ithisStackID;
-};
-
-// The instance is written as its explicit specialization; the body is the template's. Each stack of the item is
-// passed to the functor while it answers Continue, and its last answer is returned.
-// src: PDB 1.10.155 0x140421500
-template <>
-BSContainer::ForEachResult BGSInventoryItem::ForEachStack<MostValuableStackFinder>(
-    const MostValuableStackFinder& arFunctor) const
-{
-    BSContainer::ForEachResult result = BSContainer::Continue;
-    for (const Stack* stack = spStackData.GetPtr(); result == BSContainer::Continue && stack; stack = stack->QNext())
-        result = arFunctor(*stack);
-    return result;
+    InstanceDataArray instances;
+    CollectLambda collect = { &instances };
+    arItem.ForEachStack(collect);
+    ScoreLambda score = { this, &arItem };
+    return BSTArray_ForEach_TBO_InstanceData(&instances, score);
 }
-}   // namespace ns_BGSInventoryItem_ForEachStack_lambda_aac15f3f
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_InventoryScoringFunctor_operator_call

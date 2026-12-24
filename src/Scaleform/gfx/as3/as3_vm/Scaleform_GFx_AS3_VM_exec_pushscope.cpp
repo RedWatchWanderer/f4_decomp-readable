@@ -11,7 +11,7 @@ class Value;
 struct TypeInfo;
 } } }
 
-__declspec(noalias) void Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_23(void* array, const void* pheapAddr, unsigned __int64 newSize);
+__declspec(noalias) void Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(void* array, const void* pheapAddr, unsigned __int64 newSize);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform::GFx::AS3::Value* v);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform::GFx::ASStringNode* node);
 extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -45,7 +45,7 @@ struct ArrayDataDH
     unsigned __int64 Policy;
     MemoryHeap* pHeap;
 
-    void ResizeNoConstruct(const void* pheapAddr, unsigned __int64 newSize) { Scaleform_ArrayDataBase_ResizeNoConstruct_AS3_All_23(this, pheapAddr, newSize); }
+    void ResizeNoConstruct(const void* pheapAddr, unsigned __int64 newSize) { Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(this, pheapAddr, newSize); }
 
     T& Back() { return Data[Size - 1]; }
 

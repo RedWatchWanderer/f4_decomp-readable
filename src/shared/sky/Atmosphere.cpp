@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 // @f4 0x140644750
-namespace ns_lambda_3763db3e_ctor_Atmosphere {
+namespace ns_Atmosphere_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -13,16 +13,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_Atmosphere(PairB220* self, void* first, void* second)
+PairB220* Atmosphere_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_Atmosphere
+}   // namespace ns_Atmosphere_lambda_3763db3e_ctor
 
 // @f4 0x140644770
-namespace ns_lambda_3763db3e_operator_call_Atmosphere {
+namespace ns_Atmosphere_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -32,10 +32,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_Atmosphere(void **item);
+    bool Atmosphere_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_Atmosphere(void **item)
+bool HolderStub::Atmosphere_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -45,40 +45,40 @@ bool HolderStub::lambda_3763db3e_operator_call_Atmosphere(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_Atmosphere
+}   // namespace ns_Atmosphere_lambda_3763db3e_operator_call
 
 // @f4 0x1406447b0
-namespace ns_lambda_3917b636_ctor_Atmosphere {
+namespace ns_Atmosphere_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_Atmosphere(unsigned int* self, const unsigned int* source)
+unsigned int* Atmosphere_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_Atmosphere
+}   // namespace ns_Atmosphere_lambda_3917b636_ctor
 
 // @f4 0x1406447c0
-namespace ns_lambda_3917b636_operator_call_Atmosphere {
+namespace ns_Atmosphere_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_Atmosphere(uint32_t* key, uint64_t* value) {
+bool Atmosphere_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Atmosphere
+}   // namespace ns_Atmosphere_lambda_3917b636_operator_call
 
 // @f4 0x140644810
-namespace ns_lambda_4b841932_operator_call_Atmosphere {
+namespace ns_Atmosphere_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -98,21 +98,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_Atmosphere(void* unused, Record** recordSlot) {
+bool Atmosphere_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Atmosphere
+}   // namespace ns_Atmosphere_lambda_4b841932_operator_call
 
 // @f4 0x140644860
 namespace ns_Atmosphere_ctor {
@@ -368,43 +368,43 @@ void* Atmosphere_GetSkyQuadGeo(UnkObject* self) {
 }   // namespace ns_Atmosphere_GetSkyQuadGeo
 
 // @f4 0x140645190
-namespace ns_lambda_82f55324_operator_call {
+namespace ns_Atmosphere_lambda_82f55324_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_82f55324_operator_call(uint32_t* key, uint64_t* value) {
+bool Atmosphere_lambda_82f55324_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_82f55324_operator_call
+}   // namespace ns_Atmosphere_lambda_82f55324_operator_call
 
 // @f4 0x140645210
-namespace ns_lambda_3035fe77_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Atmosphere_lambda_3035fe77_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3035fe77_operator_call(const uint32_t& key, void* const& item)
+bool Atmosphere_lambda_3035fe77_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3035fe77_operator_call
+}   // namespace ns_Atmosphere_lambda_3035fe77_operator_call
 
 // @f4 0x1406452a0
-namespace ns_lambda_e6a5b772_operator_call {
+namespace ns_Atmosphere_lambda_e6a5b772_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -424,24 +424,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_e6a5b772_operator_call(void* unused, Record** recordSlot) {
+bool Atmosphere_lambda_e6a5b772_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_e6a5b772_operator_call
+}   // namespace ns_Atmosphere_lambda_e6a5b772_operator_call
 
 // @f4 0x1406452f0
-namespace ns_lambda_e6a5b772_helper_func_cdecl {
+namespace ns_Atmosphere_lambda_e6a5b772_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -449,49 +449,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e6a5b772_helper_func_cdecl(ManagedObject* const& object)
+bool Atmosphere_lambda_e6a5b772_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e6a5b772_helper_func_cdecl
+}   // namespace ns_Atmosphere_lambda_e6a5b772_helper_func_cdecl
 
 // @f4 0x140645370
-namespace ns_lambda_e1dd500f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Atmosphere_lambda_e1dd500f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_e1dd500f_operator_call(void*, void* entry)
+bool Atmosphere_lambda_e1dd500f_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e1dd500f_operator_call
+}   // namespace ns_Atmosphere_lambda_e1dd500f_operator_call
 
 // @f4 0x140645390
-namespace ns_lambda_e1dd500f_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_e1dd500f_helper_func_cdecl(void* const& item)
+bool Atmosphere_lambda_e1dd500f_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_e1dd500f_helper_func_cdecl
+}   // namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl
 
 // @f4 0x140645460
 namespace ns_NiPointer_BSFogProperty_operator_assign {
@@ -595,54 +595,54 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Atmosphere
 
 // @f4 0x1429da0b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere
 
 // @f4 0x1429da0c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere
 
 // @f4 0x1429da0d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere
 
 // @f4 0x1429da0e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere
 
 // @f4 0x1429da0f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere
 
 // @f4 0x1429da100
 namespace ns_init_DEG_15_Atmosphere {
@@ -670,11 +670,11 @@ void init_DEG_1_Atmosphere()
 // @f4 0x1429da140
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere {
 extern unsigned char EmptyIdentifierSC_Atmosphere[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Atmosphere, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Atmosphere, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Atmosphere
 
@@ -765,12 +765,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -782,46 +782,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Atmosphere
 
 // @f4 0x142b70840
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Atmosphere
 
 // @f4 0x142b70850
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Atmosphere
 
 // @f4 0x142b70860
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Atmosphere
 
 // @f4 0x142b70870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Atmosphere
 
 // @f4 0x142b70880
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_Atmosphere_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Atmosphere

@@ -58,7 +58,7 @@ void ConfigureFadeNodeRange(BSFadeNode& arFadeNode, float afCellWidthMultiplier,
 }   // namespace ns_ConfigureFadeNodeRange
 
 // @f4 0x1401cfdf0
-namespace ns_lambda_f103ab6d_operator_call {
+namespace ns_GlobalFunc_lambda_f103ab6d_operator_call {
 struct Vector4
 {
     float x;
@@ -105,7 +105,7 @@ struct ValueOutput
 
 extern const void* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
 
-int32_t lambda_f103ab6d_operator_call(ValueOutput* output, const ValueRequest& request)
+int32_t GlobalFunc_lambda_f103ab6d_operator_call(ValueOutput* output, const ValueRequest& request)
 {
     SourceObject* source = request.source;
     if (source && source->vtable->HasValue(source))
@@ -122,7 +122,7 @@ int32_t lambda_f103ab6d_operator_call(ValueOutput* output, const ValueRequest& r
     }
     return output->value->w > 0.0f;
 }
-}   // namespace ns_lambda_f103ab6d_operator_call
+}   // namespace ns_GlobalFunc_lambda_f103ab6d_operator_call
 
 // @f4 0x1401d1f10
 namespace ns_NiBound_WhichSide {

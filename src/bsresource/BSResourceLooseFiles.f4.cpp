@@ -5,6 +5,8 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include <intrin.h>
+#include <windows.h>
 
 // @f4 0x141b83bb0
 namespace ns_BSResource_LooseFileLocation_CreateStreamFromNames {
@@ -30,13 +32,13 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -83,9 +85,9 @@ public:
 class LooseFileLocation;
 
 // The stream over one loose file.
-class BSResource_LooseFileStream_ctor_BSResourceLooseFiles_ : public Stream {
+class BSResource_LooseFileStream_ctor_BSFixedString_ : public Stream {
 public:
-    BSResource_LooseFileStream_ctor_BSResourceLooseFiles_(const BSFixedString& arPrefix, const BSFixedString& arDirName, const BSFixedString& arFileName, uint32_t auiTotalSize, bool abWritable, Location* apLocation);
+    BSResource_LooseFileStream_ctor_BSFixedString_(const BSFixedString& arPrefix, const BSFixedString& arDirName, const BSFixedString& arFileName, uint32_t auiTotalSize, bool abWritable, Location* apLocation);
 
     char pad08[0x58];
 };
@@ -118,8 +120,8 @@ ErrorCode LooseFileLocation::CreateStreamFromNames(const char* apDirName, const 
     ErrorCode eResult = RC_NOT_EXIST;
     if (abWritable || FileExists(path, uitotalSize)) {
         MemoryContextScope context(9);
-        Stream* pStream = new (MemoryManager::GetSingleton().Allocate(sizeof(BSResource_LooseFileStream_ctor_BSResourceLooseFiles_), 0, false))
-            BSResource_LooseFileStream_ctor_BSResourceLooseFiles_(BSFixedString(Prefix), BSFixedString(apDirName), BSFixedString(apFileName), uitotalSize, abWritable, this);
+        Stream* pStream = new (MemoryManager::GetSingleton().Allocate(sizeof(BSResource_LooseFileStream_ctor_BSFixedString_), 0, false))
+            BSResource_LooseFileStream_ctor_BSFixedString_(BSFixedString(Prefix), BSFixedString(apDirName), BSFixedString(apFileName), uitotalSize, abWritable, this);
         apResult = pStream;
         arpLocation = this;
         eResult = RC_OK;
@@ -154,13 +156,13 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -269,7 +271,7 @@ ErrorCode LooseFileLocation::CreateAsyncStreamFromNames(const char* apDirName, c
 }   // namespace ns_BSResource_LooseFileLocation_CreateAsyncStreamFromNames
 
 // @f4 0x141b84690
-namespace ns_BSResource_LooseFileLocation_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser {
+namespace ns_BSResource_LooseFileLocation_DoGetInfo_LocationTraverser {
 struct _FILETIME
 {
     unsigned long dwLowDateTime;
@@ -413,10 +415,10 @@ BSResource::ErrorCode BSResource::LooseFileLocation::DoGetInfo(
 
     return resultCode;
 }
-}   // namespace ns_BSResource_LooseFileLocation_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser
+}   // namespace ns_BSResource_LooseFileLocation_DoGetInfo_LocationTraverser
 
 // @f4 0x141b85410
-namespace ns_BSResource_LooseFileStream_ctor_BSResourceLooseFiles {
+namespace ns_BSResource_LooseFileStream_ctor_BSFixedString {
 // Source: disassembly of 0x141b85410 (and the sibling constructors 0x141b85350, 0x141b85510) + PDB class layouts
 // (LooseFileStream, LooseFileStreamBase, Stream, StreamBase, BSSystemFile, BSSystemFileStreamer::ID) and PDB function
 // facts (parameter names); callee names from the symbol map.
@@ -525,7 +527,7 @@ LooseFileStream::LooseFileStream(const BSFixedString& aPrefix, const BSFixedStri
 
 }
 }
-}   // namespace ns_BSResource_LooseFileStream_ctor_BSResourceLooseFiles
+}   // namespace ns_BSResource_LooseFileStream_ctor_BSFixedString
 
 // @f4 0x141b85830
 namespace ns_BSResource_LooseFileStream_dtor {
@@ -666,14 +668,14 @@ namespace BSResource
 
 // @f4 0x141b85bb0
 namespace ns_BSResource_LooseFileStream_CreateBuffer {
-extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's current memory context
+extern __declspec(thread) unsigned int etMemContextS;   // the thread's current memory context
 
 // Files the thread's allocations under a memory context for its scope.
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(unsigned int auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(unsigned int auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
     unsigned int uiPreviousContext;
 };
@@ -798,111 +800,9 @@ namespace BSResource
 }
 }   // namespace ns_BSResource_LooseFileStream_CreateBuffer
 
-// @f4 0x141b87280
-namespace ns_BSResource_LooseFileStreamBase_OpenFile {
-// src: PC_PDB_2019 0x141b87280
-
-class BSFixedString {
-public:
-    const char* QString() const;
-    const char* data;
-};
-
-class BSSystemFile {
-public:
-    enum AccessMode {
-        ACCESS_READ = 0,
-        ACCESS_WRITE = 1
-    };
-
-    enum OpenMode {
-        OPEN_EXISTING = 0,
-        CREATE_ALWAYS = 1
-    };
-
-    enum ErrorCode {
-        ERROR_NONE = 0
-    };
-
-    BSSystemFile(const char* apName, AccessMode aeAccess, OpenMode aeOpen, bool abAsync, unsigned __int64 auiSize, bool abStreamed) throw();
-    ~BSSystemFile() throw();
-    BSSystemFile& operator=(BSSystemFile&& arOther) throw();
-
-    uint32_t error : 30;
-    uint32_t flags : 2;
-    uint32_t pad04;
-    void* handle;
-};
-
-namespace BSSystemFileStreamer {
-struct ID {
-    ID() : id(-1) {}
-    ~ID() throw();
-    ID operator=(const ID& rhs) {
-        id = rhs.id;
-        return *this;
-    }
-
-    int32_t id;
-};
-
-bool QEnabled();
-void GetIDForPath(ID& arID, const char* apPath);
-} // namespace BSSystemFileStreamer
-
-namespace BSResource {
-namespace {
-
-class LooseFileStreamBase {
-public:
-    BSSystemFile::ErrorCode OpenFile(bool abWriteable, bool abAsync);
-
-    BSFixedString prefix;
-    BSFixedString dirName;
-    BSFixedString fileName;
-    BSSystemFile file;
-    BSSystemFileStreamer::ID streamerId;
-};
-
-BSSystemFile::ErrorCode LooseFileStreamBase::OpenFile(bool abWriteable, bool abAsync)
-{
-    const char* fileStr = fileName.QString();
-    const char* dirStr = dirName.QString();
-    const char* prefixStr = prefix.QString();
-
-    char path[259];
-    path[0] = '\0';
-    if (prefixStr) {
-        strcat_s(path, prefixStr);
-    }
-    if (dirStr) {
-        strcat_s(path, dirStr);
-    }
-    if (fileStr) {
-        strcat_s(path, fileStr);
-    }
-
-    if (abWriteable) {
-        file = BSSystemFile(path, BSSystemFile::ACCESS_WRITE, BSSystemFile::CREATE_ALWAYS, abAsync, 0, false);
-        streamerId = BSSystemFileStreamer::ID();
-    } else {
-        bool streamerEnabled = BSSystemFileStreamer::QEnabled();
-        file = BSSystemFile(path, BSSystemFile::ACCESS_READ, BSSystemFile::OPEN_EXISTING, streamerEnabled | abAsync, 0, streamerEnabled);
-        if (file.error == 0) {
-            BSSystemFileStreamer::GetIDForPath(streamerId, path);
-        }
-    }
-
-    return static_cast<BSSystemFile::ErrorCode>(file.error);
-}
-
-} // namespace
-} // namespace BSResource
-}   // namespace ns_BSResource_LooseFileStreamBase_OpenFile
-
-// @f4 0x141b877f0
-namespace ns_BSResource_LooseFileSBTraits_ReadAt {
-// src: PC_PDB_2019 0x141b877f0
+// @f4 0x141b860c0
+namespace ns_BSResource_LooseFileAsyncStream_DoOpen {
+// src: PC_PDB_2019 0x141b860c0
 
 // Stand-in declarations for the types this function needs; include/ does not define them yet.
 
@@ -913,6 +813,8 @@ namespace BSResource
 namespace
 {
 class LooseFileSBTraits;
+class LooseFileStream;
+class LooseFileStreamBase;
 }
 }
 
@@ -934,8 +836,11 @@ public:
 
 private:
     friend class BSResource::LooseFileSBTraits;
+    friend class BSResource::LooseFileStream;
 
     ErrorCode DoReadAt(void* apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos, unsigned __int64& auiRead) const;
+    ErrorCode DoWrite(const void* apBuffer, unsigned __int64 auiBytes, unsigned __int64& auiWritten) const;
+    ErrorCode DoSetEndOfFile() const;
 };
 
 namespace BSSystemFileStreamer
@@ -946,6 +851,7 @@ struct ID
     ID() : uiID(0xffffffff) {}
     ~ID();
     bool operator!=(const ID& arOther) const { return uiID != arOther.uiID; }
+    ID operator=(const ID& arOther) { uiID = arOther.uiID; return *this; }
 
     unsigned int uiID;
 };
@@ -962,7 +868,8 @@ enum ErrorCode
     RESOURCE_NONE = 0,
     RESOURCE_NOT_EXIST = 1,
     RESOURCE_INVALID_PATH = 2,
-    RESOURCE_FILE_ERROR = 3
+    RESOURCE_FILE_ERROR = 3,
+    RESOURCE_INVALID_PARAM = 8
 };
 
 namespace
@@ -973,6 +880,7 @@ class LooseFileSBTraits
 public:
     ErrorCode ReadAt(BSSystemFile& arStream, void* apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos,
                      unsigned __int64& auiRead);
+    ErrorCode Write(BSSystemFile& arStream, const void* apBuffer, unsigned __int64 auiBytes, unsigned __int64& auiWritten);
 
     BSSystemFileStreamer::ID kStreamerID;   // 0x00
 };
@@ -994,22 +902,171 @@ inline ErrorCode ConvertError(BSSystemFile::ErrorCode aeError)
     }
 }
 
-// src: PC_PDB_2019 0x141b877f0
-ErrorCode LooseFileSBTraits::ReadAt(BSSystemFile& arStream, void* apBuffer, unsigned __int64 auiBytes, unsigned __int64 auiPos,
-                                    unsigned __int64& auiRead)
+// src: PC_PDB_2019 (BSResource::Stream), the part this function uses
+class Stream
 {
-    BSSystemFile::ErrorCode eError =
-        kStreamerID != BSSystemFileStreamer::ID()
-            ? BSSystemFileStreamer::ReadAt(&arStream, kStreamerID, apBuffer, auiBytes, auiPos, auiRead, 0, true, 0)
-            : BSSystemFile::BSSF_NOT_EXIST;
-    if (eError != BSSystemFile::BSSF_NONE)
+public:
+    virtual ~Stream();
+    virtual ErrorCode DoOpen() = 0;
+
+    unsigned int uiTotalSize;     // 0x08
+    unsigned int uiFlags;         // 0x0c: bit 0 = writable
+    void* pReserved;              // 0x10
+};
+
+// The open loose file shared by the loose-file streams.
+class LooseFileStreamBase
+{
+public:
+    BSSystemFile::ErrorCode OpenFile(bool abWrite, bool abUseStreamer);
+
+    unsigned char pad00[0x10];
+    BSSystemFile kFile;                      // 0x10
+    unsigned char pad20[0x8];
+    BSSystemFileStreamer::ID kStreamerID;    // 0x28
+};
+
+// A loose-file stream read asynchronously; opened once however many users open it.
+class LooseFileAsyncStream : public Stream, public LooseFileStreamBase
+{
+public:
+    virtual ErrorCode DoOpen();
+
+    unsigned char pad48[0x58];
+    BSSystemFileStreamer::ID kStreamerID;    // 0xa0
+    unsigned char pada4[0x14];
+    long iOpenCount;                         // 0xb8
+};
+
+// Opens the file for the first user and takes over its streamer id.
+ErrorCode LooseFileAsyncStream::DoOpen()
+{
+    ErrorCode eResult = RESOURCE_NONE;
+    if (_InterlockedIncrement(&iOpenCount) == 1)
     {
-        eError = arStream.DoReadAt(apBuffer, auiBytes, auiPos, auiRead);
-        arStream.uiFlags &= 0x80000000;
-        arStream.uiFlags |= eError;
+        unsigned int uiOpenFlags = uiFlags;
+        eResult = ConvertError(OpenFile((uiOpenFlags & 1) != 0, true));
+        kStreamerID = LooseFileStreamBase::kStreamerID;
     }
-    return ConvertError(eError);
+    return eResult;
 }
 }
 }
-}   // namespace ns_BSResource_LooseFileSBTraits_ReadAt
+}   // namespace ns_BSResource_LooseFileAsyncStream_DoOpen
+
+// @f4 0x141b86c10
+namespace ns_BSResource_LooseFileStreamBase_GetFileInfo {
+class BSFixedString {
+public:
+    const char* QString() const;
+
+    void* pData;    // string pool entry; type not needed here
+};
+
+class BSSystemFile {
+public:
+    enum ErrorCode { kNone = 0 };
+    enum AccessMode { kAccessRead = 0 };    // enumerator name is a guess
+    enum OpenMode { kOpenExisting = 0 };    // enumerator name is a guess
+
+    // DoGetInfo passes these to GetFileTime: last access, last write, creation (field names are guesses)
+    struct Info {
+        _FILETIME AccessTime;
+        _FILETIME WriteTime;
+        _FILETIME CreationTime;
+        unsigned __int64 uiFileSize;
+    };
+
+    BSSystemFile();
+    BSSystemFile(const char* apPath, AccessMode aeAccess, OpenMode aeOpen, bool abUnknown, unsigned __int64 auiUnknown,
+        bool abUnknown2);
+    ~BSSystemFile();
+
+    ErrorCode GetInfo(Info& arInfo)
+    {
+        ErrorCode eResult = DoGetInfo(arInfo);
+        uiFlags = (uiFlags & 0x80000000) | eResult;
+        return eResult;
+    }
+
+    unsigned int uiFlags;
+    void* hFile;
+
+private:
+    ErrorCode DoGetInfo(Info& arInfo) const;
+};
+
+bool operator==(const BSSystemFile& arLeft, const BSSystemFile& arRight);
+
+namespace BSResource {
+    enum ErrorCode {
+        // enumerator names are guesses
+        kNone = 0,
+        kNotExist = 1,
+        kInvalidPath = 2,
+        kFileError = 3
+    };
+
+    struct Info {
+        _FILETIME ModifyTime;
+        _FILETIME CreateTime;
+        unsigned __int64 uiFileSize;
+    };
+
+    namespace {
+        // the same system-to-resource error mapping is inlined in the other loose-file functions; name is a guess
+        inline ErrorCode ConvertErrorCode(BSSystemFile::ErrorCode aeError)
+        {
+            ErrorCode eResult;
+            switch (aeError) {
+            case 0: eResult = kNone; break;
+            case 1: eResult = kFileError; break;
+            case 2: eResult = kNotExist; break;
+            case 4: eResult = kInvalidPath; break;
+            default: eResult = kFileError; break;
+            }
+            return eResult;
+        }
+
+        class LooseFileStreamBase {
+        public:
+            ErrorCode GetFileInfo(Info& arResult);
+
+            BSFixedString Prefix;       // field names are guesses: the path is built as Prefix + Dir + Name
+            BSFixedString Dir;
+            BSFixedString Name;
+            BSSystemFile File;
+        };
+    }
+}
+
+// src: PC_PDB_2019 0x141b86c10
+BSResource::ErrorCode BSResource::LooseFileStreamBase::GetFileInfo(BSResource::Info& arResult)
+{
+    BSSystemFile::Info info;
+    ErrorCode eResult;
+    if (File == BSSystemFile()) {
+        const char* pName = Name.QString();
+        const char* pDir = Dir.QString();
+        const char* pPrefix = Prefix.QString();
+        char path[259];     // real fixed-size path buffer (259 bytes)
+        path[0] = '\0';
+        if (pPrefix)
+            strcat_s(path, 259, pPrefix);
+        if (pDir)
+            strcat_s(path, 259, pDir);
+        if (pName)
+            strcat_s(path, 259, pName);
+        eResult = ConvertErrorCode(BSSystemFile(path, BSSystemFile::kAccessRead, BSSystemFile::kOpenExisting, false, 0,
+            false).GetInfo(info));
+    } else {
+        eResult = ConvertErrorCode(File.GetInfo(info));
+    }
+    if (eResult == kNone) {
+        arResult.ModifyTime = info.WriteTime;
+        arResult.CreateTime = info.CreationTime;
+        arResult.uiFileSize = info.uiFileSize;
+    }
+    return eResult;
+}
+}   // namespace ns_BSResource_LooseFileStreamBase_GetFileInfo

@@ -262,13 +262,13 @@ uint64_t* std_stack_Json_Value_std_deque_Json_Value_std_allocator_Json_Value_top
 
 // @f4 0x1414a0f20
 namespace ns_Json_BuiltStyledStreamWriter_unindent {
-extern const char string_1345[];
-extern const char string_1366[];
+extern const char str_src_lib_json_jsoncpp_cpp[];
+extern const char str_indentString_size_indentat[];
 extern "C" __declspec(dllimport) void __cdecl _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
 
 struct String140262570
 {
-    String140262570& Append(uint64_t count, char ch);   // std_basic_string_char_std_char_traits_char_std_allocator_char_append_u_int64_char
+    String140262570& Append(uint64_t count, char ch);   // std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris
 
     union
     {
@@ -303,7 +303,7 @@ struct Owner_1414a0f20
 void Json_BuiltStyledStreamWriter_unindent(Owner_1414a0f20* self)
 {
     if (!(self->text.size >= self->trim))
-        _wassert((const wchar_t*)string_1366, (const wchar_t*)string_1345, 0x1360);
+        _wassert((const wchar_t*)str_indentString_size_indentat, (const wchar_t*)str_src_lib_json_jsoncpp_cpp, 0x1360);
     self->text.Resize(self->text.size - self->trim, 0);
 }
 }   // namespace ns_Json_BuiltStyledStreamWriter_unindent
@@ -313,8 +313,8 @@ namespace ns_Json_StyledStreamWriter_unindent {
 // src: PC_PDB_2019 0x1414a0f90
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledStreamWriter::unindent)
 
-extern wchar_t string_1345[];
-extern wchar_t string_1366[];
+extern wchar_t str_src_lib_json_jsoncpp_cpp[];
+extern wchar_t str_indentString_size_indentat[];
 extern void (__cdecl* imp_wassert)(const wchar_t*, const wchar_t*, unsigned int);
 
 namespace Json {
@@ -331,7 +331,7 @@ private:
 };
 
 void StyledStreamWriter::unindent() {
-  if (!(indentString_.size() >= indentation_.size())) imp_wassert(string_1366, string_1345, 4680);
+  if (!(indentString_.size() >= indentation_.size())) imp_wassert(str_indentString_size_indentat, str_src_lib_json_jsoncpp_cpp, 4680);
   indentString_.resize(indentString_.size() - indentation_.size());
 }
 }

@@ -8,7 +8,7 @@ namespace ns_bnet_UserQueue_dtor {
 extern "C" void bnet_detail_Composite_dtor(void*);
 extern "C" const unsigned char bnet_IProducerConsumerQueue_bnet_UniquePtr_bnet_Job_vftable[];
 
-namespace bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+namespace bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
 struct JobSlot {
     unsigned char data[0x40];
     ~JobSlot();
@@ -27,7 +27,7 @@ struct VftBase {
 
 struct JobQueue : VftBase {
     unsigned __int64 unk08;
-    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor::JobSlot jobs[2];
+    bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job::JobSlot jobs[2];
     ~JobQueue() {}
 };
 
@@ -45,15 +45,15 @@ void bnet_UserQueue_dtor(UserQueue* self)
 
 // @f4 0x1425f9c90
 namespace ns_bnet_UserQueue_ctor {
-extern void* bnet_UserQueue_vftable[];
-extern void* bnet_UserQueue_vftable_2[];
+extern void* bnet_UserQueue_vftable_Job[];
+extern void* bnet_UserQueue_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
 
 void** bnet_UserQueue_ctor(void** apThis)
 {
 	bnet_Composite_bnet_ta_ThreadSafe_ctor(apThis);
-	apThis[0] = bnet_UserQueue_vftable;
-	apThis[3] = bnet_UserQueue_vftable_2;
+	apThis[0] = bnet_UserQueue_vftable_Job;
+	apThis[3] = bnet_UserQueue_vftable_IJobCollection;
 	return apThis;
 }
 }   // namespace ns_bnet_UserQueue_ctor

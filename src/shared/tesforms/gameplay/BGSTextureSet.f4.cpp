@@ -216,7 +216,7 @@ namespace ns_BGSTextureSet_ClearData {
 // src: New Vegas twin BGSTextureSet::ClearData (fnv_decomp fallout_shared/bgstextureset.cpp), CC0
 
 // The thread's current memory context (the TLS slot AutoMemContext switches).
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // MemoryManager's singleton storage and its init fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -233,7 +233,7 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The empty string in .rdata.
-extern const char string_2;
+extern const char str_empty;
 
 enum MEM_CONTEXT
 {
@@ -246,10 +246,10 @@ class AutoMemContext
 public:
 	AutoMemContext(MEM_CONTEXT aeContext, bool abPush, const char* apFile, int aiLine)
 	{
-		eOldContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-		etMemContextS_2 = aeContext;
+		eOldContext = static_cast<MEM_CONTEXT>(etMemContextS);
+		etMemContextS = aeContext;
 	}
-	~AutoMemContext() { etMemContextS_2 = eOldContext; }
+	~AutoMemContext() { etMemContextS = eOldContext; }
 
 	MEM_CONTEXT eOldContext;
 };
@@ -303,7 +303,7 @@ void BGSTextureSet::ClearData()
 		TexturesA[i].ClearDataComponent();
 	delete pDecalData;
 	iFlags = 0;
-	cMaterialName = &string_2;
+	cMaterialName = &str_empty;
 }
 }   // namespace ns_BGSTextureSet_ClearData
 
@@ -312,12 +312,12 @@ namespace ns_BGSTextureSet_Clone3D {
 // Builds the 3D of a texture set: a new fade node named after the form's editor ID.
 
 // The thread's current memory context (allocations are filed under it).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the thread's allocations under one memory context for the life of the object.  src: reasoned name
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS_2; etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(uint32_t context) { previous = etMemContextS; etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -466,7 +466,7 @@ public:
 };
 
 // Gives a scene graph object its name.  src: reasoned description
-void NiObjectNET_SetName_NiObjectNET_2(NiAVObject* object, const BSFixedString& name);
+void NiObjectNET_SetName_2(NiAVObject* object, const BSFixedString& name);
 
 class TESObjectREFR;
 
@@ -547,18 +547,18 @@ void BGSTextureSet::Clone3D(TESObjectREFR* reference, NiPointer<NiAVObject>& obj
     ScopedMemoryContext context(0x5C);
     object = new (MemoryManager::Instance().Allocate(sizeof(BSFadeNode), 0x10, true)) BSFadeNode;
     NiAVObject* node = object;
-    NiObjectNET_SetName_NiObjectNET_2(node, BSFixedString(GetFormEditorID()));
+    NiObjectNET_SetName_2(node, BSFixedString(GetFormEditorID()));
 }
 }   // namespace ns_BGSTextureSet_Clone3D
 
 // @f4 0x1404c3620
 namespace ns_BGSTextureSet_SetBGSTextureFilename {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -626,12 +626,12 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 // Current memory context of this thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread memory context for the lifetime of the scope.
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -835,7 +835,7 @@ public:
 
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureNormalMap_m_pObject; // default texture
 extern NiPointer<NiTexture> BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject; // default sRGB texture
-extern __declspec(thread) bool bAllowDegrade_2;
+extern __declspec(thread) bool bAllowDegrade;
 
 class BSShaderManager
 {
@@ -866,7 +866,7 @@ void BGSTextureSet::GetTexture(int aiType, NiPointer<NiTexture>& aspTexture, boo
         strcpy_s(fullPath, 260, "Data\\Textures\\");
         strcat_s(fullPath, 260, texturePath);
         NiPointer<NiTexture> spTexture;
-        BSShaderManager::GetTexture(fullPath, true, spTexture, false, abSRGB, bAllowDegrade_2);
+        BSShaderManager::GetTexture(fullPath, true, spTexture, false, abSRGB, bAllowDegrade);
         aspTexture = spTexture;
     }
 }
@@ -952,18 +952,18 @@ public:
   }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 namespace BSResource { struct ID { unsigned uiFile, uiExt, uiDir; }; }
 struct TESTexture { void *vtable; BSFixedString filename; };
 extern const char *BSFixedString_QString(const BSFixedString *);
 extern BSTSmartPointer<BSTextureDB::QueuedHandles> const &BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(void *);
-extern void BSTextureDB_QueuedHandles_AddRequest_BSResource_ID_bool_bool_u_int_bool_bool_bool(void *, const BSResource::ID &, bool, bool, unsigned, bool, bool, bool);
-extern void BSTextureDB_QueuedHandles_AddRequest_char_bool_bool_u_int_bool_bool_bool(void *, const char *, bool, bool, unsigned, bool, bool, bool);
+extern void BSTextureDB_QueuedHandles_AddRequest_BSResource(void *, const BSResource::ID &, bool, bool, unsigned, bool, bool, bool);
+extern void BSTextureDB_QueuedHandles_AddRequest_char(void *, const char *, bool, bool, unsigned, bool, bool, bool);
 class BGSTextureSet {
     char formAndTextureSet[0x78];
     BSFixedString cMaterialName;
@@ -983,7 +983,7 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
         bool srgb = i == 0 || i == 2 || i == 4;
         if (TextureFileIDA[i].uiFile) {
             unsigned level = ModelLoader_uiTextureLoadLevel;
-            BSTextureDB_QueuedHandles_AddRequest_BSResource_ID_bool_bool_u_int_bool_bool_bool(queuedTextures.operator->(), TextureFileIDA[i], false, i == 4, level, false, srgb, true);
+            BSTextureDB_QueuedHandles_AddRequest_BSResource(queuedTextures.operator->(), TextureFileIDA[i], false, i == 4, level, false, srgb, true);
         } else {
             const char *pfilename = BSFixedString_QString(&TexturesA[i].filename);
             if (pfilename && *pfilename) {
@@ -991,7 +991,7 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
                 strcpy_s(path, sizeof(path), "Data\\Textures\\");
                 strcat_s(path, sizeof(path), pfilename);
                 unsigned level = ModelLoader_uiTextureLoadLevel;
-                BSTextureDB_QueuedHandles_AddRequest_char_bool_bool_u_int_bool_bool_bool(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedTextures).ptr, path, true, i == 4, level, false, srgb, true);
+                BSTextureDB_QueuedHandles_AddRequest_char(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedTextures).ptr, path, true, i == 4, level, false, srgb, true);
             }
         }
     }
@@ -1000,7 +1000,7 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
 
 // @f4 0x1404c4020
 namespace ns_BGSTextureSet_CreateNullTextureSet {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -1023,11 +1023,11 @@ protected:
 class MemoryContext
 {
 public:
-    explicit MemoryContext(uint32_t context) : previous(etMemContextS_2)
+    explicit MemoryContext(uint32_t context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -1065,7 +1065,7 @@ public:
 };
 
 extern BGSTextureSet* BGSTextureSet_pNullTextureSet;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 0x1404c4020
 void BGSTextureSet::CreateNullTextureSet()
@@ -1080,7 +1080,7 @@ void BGSTextureSet::CreateNullTextureSet()
 
         BGSTextureSet_pNullTextureSet->SetFormID(0x28, true);
         BGSTextureSet_pNullTextureSet->SetFormEditorID("NullTextureSet");
-        BSTSingletonSDMBase_pinstanceS_17->AddFormToDataHandler(BGSTextureSet_pNullTextureSet);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(BGSTextureSet_pNullTextureSet);
     }
 }
 }   // namespace ns_BGSTextureSet_CreateNullTextureSet
@@ -1093,21 +1093,21 @@ namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_ctor {
 class BGSTextureSet;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1404c43a0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1404c43a0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1404c43a0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1404c43a0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1404c43a0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1404c43a0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

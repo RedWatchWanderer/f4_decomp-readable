@@ -1,13 +1,15 @@
 // Functions of game/magic/MagicTarget in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "hkPlanarPrelude.h"
+#include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <stdint.h>
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "MagicTarget.h"
-#include "NiPoint3.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "BSSimpleList.h"
@@ -16,6 +18,325 @@
 #include <atomic>
 #include "Setting.h"
 #include <string.h>
+
+// @f4 0x140c6ab60
+namespace ns_MagicTarget_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
+
+bool MagicTarget_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_MagicTarget_lambda_3917b636_operator_call
+
+// @f4 0x140c6abb0
+namespace ns_MagicTarget_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool MagicTarget_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_MagicTarget_lambda_4b841932_operator_call
+
+// @f4 0x140c6ac00
+namespace ns_ActiveEffectFactory_CheckTargetOverride {
+class EffectSetting
+{
+public:
+    int GetArchetype() const
+    {
+        return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0xD0);
+    }
+};
+
+class EffectItem
+{
+public:
+    float magnitude;
+    int area;
+    int duration;
+    EffectSetting* baseEffect;
+};
+
+namespace ActiveEffectFactory
+{
+struct CheckTargetArgs
+{
+    unsigned int& FailureReason()
+    {
+        return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x2C);
+    }
+};
+typedef bool (*CheckTargetFunction)(CheckTargetArgs&);
+extern "C" CheckTargetFunction CheckTargetFunctionsA[];
+
+// src: PC_PDB_2019 0x140c6ac00
+bool CheckTargetOverride(EffectItem* effect, CheckTargetArgs& args)
+{
+    const bool allowed = effect && (!CheckTargetFunctionsA[effect->baseEffect->GetArchetype()] ||
+                                    CheckTargetFunctionsA[effect->baseEffect->GetArchetype()](args));
+    if (!allowed && !args.FailureReason())
+        args.FailureReason() = 1;
+    return allowed;
+}
+}
+}   // namespace ns_ActiveEffectFactory_CheckTargetOverride
+
+// @f4 0x140c6ad80
+namespace ns_ActiveEffectList_Remove {
+struct PointerArray
+{
+    void** data;
+    uint32_t unk08;
+    uint32_t unk0C;
+    uint32_t size;
+};
+
+void BSTArray_Remove_ActiveEffect(PointerArray* array, uint32_t index, int mode);
+
+void ActiveEffectList_Remove(PointerArray* array, void* value)
+{
+    uint32_t size = array->size;
+    uint32_t found = UINT32_MAX;
+    uint32_t index = 0;
+    if (size != 0)
+    {
+        do
+        {
+            if (found != UINT32_MAX)
+                break;
+            if (array->data[index] == value)
+                found = index;
+            ++index;
+        } while (index < size);
+    }
+    if (found != UINT32_MAX)
+        BSTArray_Remove_ActiveEffect(array, found, 1);
+}
+}   // namespace ns_ActiveEffectList_Remove
+
+// @f4 0x140c6add0
+namespace ns_ActiveEffectList_Save {
+class ActiveEffect;
+class BGSSaveGameBuffer;
+
+// BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
+// src: PDB 1.10.155
+struct ActiveEffectArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+};
+
+// Active effect array plus the iteration guard.  src: PDB 1.10.155
+struct __declspec(align(8)) ActiveEffectList
+{
+    ActiveEffectArray DataA;
+    unsigned __int8 ucIterating;
+
+    void Save(BGSSaveGameBuffer* apSaveGameBuffer);
+};
+
+extern "C" void ActiveEffect_SaveActiveEffect(ActiveEffect* apEffect, BGSSaveGameBuffer* apSaveGameBuffer);
+extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* apSaveGameBuffer, uint32_t auiValue);
+
+// ActiveEffectList::Save  // src: PDB 1.10.155
+void ActiveEffectList::Save(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    uint32_t count;
+    if (this != nullptr)
+        count = DataA.size;
+    else
+        count = 0;
+
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, count);
+
+    for (uint32_t i = 0; i < count; ++i)
+        ActiveEffect_SaveActiveEffect(static_cast<ActiveEffect**>(DataA.data)[i], apSaveGameBuffer);
+}
+}   // namespace ns_ActiveEffectList_Save
+
+// @f4 0x140c6ae50
+namespace ns_ActiveEffectList_Load {
+struct Obj
+{
+    virtual void Destroy(uint32_t flags);
+    volatile long refCount;     // 0x08
+};
+
+struct Src;
+
+struct Array
+{
+    Obj** data;
+};
+
+void ActiveEffectList_Revert(Array* self);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Src* src);
+void BSTArray_SetSize_ActiveEffect(Array* self, uint32_t n);
+Obj* ActiveEffect_LoadActiveEffect(Src* src);
+
+void ActiveEffectList_Load(Array* self, Src* src)
+{
+    ActiveEffectList_Revert(self);
+    uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(src);
+    BSTArray_SetSize_ActiveEffect(self, count);
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        Obj** slot = &self->data[i];
+        Obj* newObj = ActiveEffect_LoadActiveEffect(src);
+        Obj* old = *slot;
+        if (newObj != old)
+        {
+            if (newObj)
+                _InterlockedIncrement(&newObj->refCount);
+            *slot = newObj;
+            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                old->Destroy(1);
+        }
+    }
+}
+}   // namespace ns_ActiveEffectList_Load
+
+// @f4 0x140c6aef0
+namespace ns_ActiveEffectList_FinishLoad {
+struct BGSLoadFormBuffer;
+
+struct ActiveEffect
+{
+    void* vtable;
+    void FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+};
+
+struct ActiveEffectList
+{
+    BSTPointerArray DataA;
+    uint8_t ucIterating;
+};
+
+struct Flag
+{
+    volatile uint32_t value;
+};
+
+extern "C" int BSTArray_Remove_ActiveEffect(BSTPointerArray* a, uint32_t index, uint32_t count);
+
+void ActiveEffect::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+}
+
+void ActiveEffectList_FinishLoad(ActiveEffectList* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    uint32_t iterating = 0;
+    Flag flag;
+    flag.value = iterating;
+
+    void** iter = apThis->DataA.size == 0 ? 0 : (void**)apThis->DataA.data;
+
+    while (1)
+    {
+        uint32_t count = apThis->DataA.size;
+        iterating |= 1;
+        void** end = count == 0 ? 0 : (void**)((uint8_t*)apThis->DataA.data + (uint64_t)count * 8);
+        {
+            bool more = iter != end;
+            if ((iterating & 1) != 0)
+                iterating &= ~1u;
+            if (!more)
+                return;
+        }
+        ActiveEffect* effect = (ActiveEffect*)*iter;
+        if (effect != 0)
+        {
+            ((void (__fastcall *)(ActiveEffect*, BGSLoadFormBuffer*))(*(void***)effect)[13])(effect, apLoadGameBuffer);
+            iter = (void**)((uint8_t*)iter + 8);
+        }
+        else
+        {
+            uint64_t index = ((uint8_t*)iter - (uint8_t*)apThis->DataA.data) >> 3;
+            BSTArray_Remove_ActiveEffect(&apThis->DataA, (uint32_t)index, 1);
+            iter = (&apThis->DataA.size)[0] == 0 ? 0 : (void**)((uint8_t*)apThis->DataA.data + (uint64_t)(uint32_t)index * 8);
+        }
+    }
+}
+}   // namespace ns_ActiveEffectList_FinishLoad
+
+// @f4 0x140c6afb0
+namespace ns_ActiveEffectList_Revert {
+extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* self, void* item);
+extern "C" void* TaskQueueInterface_pInstance;
+
+struct Cls {
+    void** data;
+    uint8_t unk08[8];
+    uint32_t size;
+};
+
+struct RefCounted {
+    volatile long refCount;
+};
+
+extern "C" void ActiveEffectList_Revert(Cls* self, void* arg)
+{
+    if (self->size == 0) {
+        return;
+    }
+    do {
+        uint32_t idx = self->size - 1;
+        void* item = self->data[idx];
+        if (item != nullptr && arg != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(item);
+            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xe])(item, arg);
+        }
+        TaskQueueInterface_QueueDeleteActiveEffect(TaskQueueInterface_pInstance, item);
+
+        uint32_t idx2 = self->size - 1;
+        void** slot = &self->data[idx2];
+        void* p = *slot;
+        if (p != nullptr) {
+            *slot = nullptr;
+            RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(p) + 8);
+            if (_InterlockedDecrement(&rc->refCount) == 0) {
+                void** vtbl = *reinterpret_cast<void***>(p);
+                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(p, 1);
+            }
+        }
+
+        uint32_t idx3 = self->size - 1;
+        void* q = self->data[idx3];
+        if (q != nullptr) {
+            RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(q) + 8);
+            if (_InterlockedDecrement(&rc->refCount) == 0) {
+                void** vtbl = *reinterpret_cast<void***>(q);
+                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(q, 1);
+            }
+        }
+    } while (--self->size != 0);
+}
+}   // namespace ns_ActiveEffectList_Revert
 
 // @f4 0x140c6b080
 namespace ns_ActiveEffectFactory_AutoAERegistrar_ctor {
@@ -139,7 +460,7 @@ public:
 };
 
 __declspec(thread) char AAApad[0x9c0];
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 extern "C" {
     extern void* InstantiateFunctionsA[];
@@ -153,8 +474,8 @@ extern "C" {
 
 ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::CastingSource aeCastingSource, MagicItem* apSpell, EffectItem* apEffectItem, TESBoundObject* apSource, bool abWornEnchantment)
 {
-    union { unsigned int u; unsigned char b[4]; } saved; saved.u = etMemContextS_2;
-    etMemContextS_2 = 0x5c;
+    union { unsigned int u; unsigned char b[4]; } saved; saved.u = etMemContextS;
+    etMemContextS = 0x5c;
 
     EffectSetting* setting = apEffectItem ? apEffectItem->pEffectSetting : 0;
     ActiveEffect* result = 0;
@@ -174,7 +495,7 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
             ActiveEffect_SetEnchantmentSource(result, apSource, abWornEnchantment);
         }
     }
-    etMemContextS_2 = saved.u;
+    etMemContextS = saved.u;
     return result;
 }
 }   // namespace ns_ActiveEffectFactory_Activate
@@ -341,7 +662,7 @@ void MagicTarget::Dispel(TESBoundObject* apEnchantmentSource, bool abNow)
 }   // namespace ns_MagicTarget_Dispel_TESBoundObject_bool
 
 // @f4 0x140c6b370
-namespace ns_MagicTarget_Dispel_MagicTarget {
+namespace ns_MagicTarget_Dispel_CastingSource {
 class ActiveEffect;
 struct EffectSlot {
   ActiveEffect *operator->() const { return ptr; }
@@ -509,10 +830,10 @@ void MagicTarget::Dispel(const MagicItem *apSpell, ActorHandle ahCaster,
 
   ForEachActiveEffect(visit);
 }
-}   // namespace ns_MagicTarget_Dispel_MagicTarget
+}   // namespace ns_MagicTarget_Dispel_CastingSource
 
 // @f4 0x140c6b4c0
-namespace ns_MagicTarget_Dispel_MagicTarget_2 {
+namespace ns_MagicTarget_Dispel_ActiveEffect {
 // src: PC_PDB_2019 0x140c6b4c0
 // Walks active effects with a match functor; returns whether any effect was dispelled.
 
@@ -548,7 +869,7 @@ struct DispelMatchFunctor {
 	bool* pResult;
 };
 
-int lambda_05ee6a9e_operator_call(DispelMatchFunctor* apFunctor, ActiveEffect** apEntry);
+int MagicTarget_lambda_05ee6a9e_operator_call(DispelMatchFunctor* apFunctor, ActiveEffect** apEntry);
 
 class ActiveEffectList {
 public:
@@ -611,7 +932,7 @@ bool MagicTarget::Dispel(const MagicItem* apSpell, ActorHandle ahCaster, ActiveE
 		ActiveEffect** pBegin = pList->begin();
 		ActiveEffect** pEnd = pList->end();
 		for (; pBegin != pEnd; ++pBegin) {
-			if (lambda_05ee6a9e_operator_call(&functor, pBegin) != 1) {
+			if (MagicTarget_lambda_05ee6a9e_operator_call(&functor, pBegin) != 1) {
 				break;
 			}
 		}
@@ -621,10 +942,10 @@ bool MagicTarget::Dispel(const MagicItem* apSpell, ActorHandle ahCaster, ActiveE
 
 	return bResult;
 }
-}   // namespace ns_MagicTarget_Dispel_MagicTarget_2
+}   // namespace ns_MagicTarget_Dispel_ActiveEffect
 
 // @f4 0x140c6b580
-namespace ns_MagicTarget_Dispel_EffectItem_MagicItem_Actor_bool {
+namespace ns_MagicTarget_Dispel_EffectItem_bool {
 struct ArgumentRefs {
     void** second;
     void** third;
@@ -650,11 +971,11 @@ public:
     virtual void Unk06();
     virtual ScopedTarget* GetTarget();
 
-    void MagicTarget_Dispel_EffectItem_MagicItem_Actor_bool(void* first, void* second, void* third, void* fourth);
+    void MagicTarget_Dispel_EffectItem(void* first, void* second, void* third, void* fourth);
 };
 
 // Forwards the four arguments by reference to the current target.
-void TargetSource::MagicTarget_Dispel_EffectItem_MagicItem_Actor_bool(void* first, void* second, void* third, void* fourth) {
+void TargetSource::MagicTarget_Dispel_EffectItem(void* first, void* second, void* third, void* fourth) {
     ArgumentRefs arguments;
     arguments.second = &second;
     arguments.third = &third;
@@ -667,10 +988,10 @@ void TargetSource::MagicTarget_Dispel_EffectItem_MagicItem_Actor_bool(void* firs
         --target->depth;
     }
 }
-}   // namespace ns_MagicTarget_Dispel_EffectItem_MagicItem_Actor_bool
+}   // namespace ns_MagicTarget_Dispel_EffectItem_bool
 
 // @f4 0x140c6b5f0
-namespace ns_MagicTarget_Dispel_MagicSystem_SpellType {
+namespace ns_MagicTarget_Dispel_SpellType {
 // MagicTarget::Dispel: dispels every active effect whose spell is of the given type; with the poison type, alchemy
 // items flagged as poison count too.
 
@@ -908,7 +1229,7 @@ void MagicTarget::Dispel(MagicSystem::SpellType aeSpellType)
         --pList->ucIterating;
     }
 }
-}   // namespace ns_MagicTarget_Dispel_MagicSystem_SpellType
+}   // namespace ns_MagicTarget_Dispel_SpellType
 
 // @f4 0x140c6b6f0
 namespace ns_MagicTarget_Dispel_EffectSetting_Actor {
@@ -946,7 +1267,7 @@ struct Result0
 
 unsigned __int64 BSTArray_ForEach_lambda_aeb720c5(Result0*, void*);
 
-unsigned __int64 MagicTarget_Dispel_EffectSetting_Actor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+unsigned __int64 MagicTarget_Dispel_EffectSetting(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
 	kLocalm28.p10 = apThis;
@@ -1060,7 +1381,7 @@ void MagicTarget::Dispel(const EffectSetting* apSetting, MagicItem* apSpellExcep
 }   // namespace ns_MagicTarget_Dispel_EffectSetting_MagicItem
 
 // @f4 0x140c6b820
-namespace ns_MagicTarget_Dispel_EffectArchetypes_ArchetypeID_Actor {
+namespace ns_MagicTarget_Dispel_EffectArchetypes {
 class Object;
 struct Localm28;
 struct Result0;
@@ -1095,7 +1416,7 @@ struct Result0
 
 unsigned __int64 BSTArray_ForEach_lambda_f184e560(Result0*, void*);
 
-unsigned __int64 MagicTarget_Dispel_EffectArchetypes_ArchetypeID_Actor(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+unsigned __int64 MagicTarget_Dispel_EffectArchetypes(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	Localm28 kLocalm28;
 	kLocalm28.p10 = apThis;
@@ -1113,7 +1434,7 @@ unsigned __int64 MagicTarget_Dispel_EffectArchetypes_ArchetypeID_Actor(Object* a
 	}
 	return v0;
 }
-}   // namespace ns_MagicTarget_Dispel_EffectArchetypes_ArchetypeID_Actor
+}   // namespace ns_MagicTarget_Dispel_EffectArchetypes
 
 // @f4 0x140c6b880
 namespace ns_MagicTarget_Dispel_bool {
@@ -1289,7 +1610,7 @@ public:
     unsigned char ucIterating;
 };
 
-bool GetEffectsDispel_MagicItem(MagicItem* apSpell);   // `anonymous namespace'::GetEffectsDispel
+bool GetEffectsDispel(MagicItem* apSpell);   // `anonymous namespace'::GetEffectsDispel
 
 // src: PC_PDB_2019 (MagicTarget, 24 bytes)
 class MagicTarget
@@ -1317,7 +1638,7 @@ public:
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& aspEffect) const
     {
         MagicItem* pSpell = aspEffect.get() ? aspEffect->GetSpell() : 0;
-        if (pSpell && GetEffectsDispel_MagicItem(pSpell))
+        if (pSpell && GetEffectsDispel(pSpell))
             aspEffect->Dispel(rbNow);
         return BSContainer::Continue;
     }
@@ -1686,7 +2007,7 @@ struct EnchantmentVisitor
     TESBoundObject** source;
 };
 
-void lambda_8cf0d581_operator_call(const EnchantmentVisitor* visitor, EnchantmentItem* enchantment);
+void MagicTarget_lambda_8cf0d581_operator_call(const EnchantmentVisitor* visitor, EnchantmentItem* enchantment);
 
 // src: PC_PDB_2019 0x140c6bb30
 bool MagicTarget_IsEnchantmentTarget(MagicTarget* target, TESBoundObject* apEnchantmentSource, ExtraDataList* apExtra)
@@ -1737,7 +2058,7 @@ bool MagicTarget_IsEnchantmentTarget(MagicTarget* target, TESBoundObject* apEnch
             EnchantmentItem* enchantment = form->pFormEnchanting;
             if (enchantment == nullptr && apExtra != nullptr)
                 enchantment = apExtra->GetEnchantment();
-            lambda_8cf0d581_operator_call(&visitor, enchantment);
+            MagicTarget_lambda_8cf0d581_operator_call(&visitor, enchantment);
         }
     }
     return bfound;
@@ -2106,7 +2427,7 @@ public:
     uint8_t cIterating;
 };
 
-class MagicTarget_140c6c0c0 {
+class LocalMagicTarget {
 public:
     virtual void V00();
     virtual void V01();
@@ -2120,7 +2441,7 @@ public:
     float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell);
 };
 
-float MagicTarget_140c6c0c0::MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell)
+float LocalMagicTarget::MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell)
 {
     float fMagnitude = 0.0f;
     if (apSpell) {
@@ -2150,15 +2471,15 @@ namespace ns_MagicTarget_HandleAddActiveEffect {
 // addr: 0x140c6c1a0
 // src: public name MagicTarget::HandleAddActiveEffect, PC_PDB_2019 0x140c6c1a0
 
-struct MagicTarget_140c6c1a0;
+struct LocalMagicTarget;
 
 struct ActiveEffect {
     virtual void V00();
     virtual void V01();
-    virtual void SetTarget(MagicTarget_140c6c1a0* apTarget);
+    virtual void SetTarget(LocalMagicTarget* apTarget);
 };
 
-struct ActiveEffectList_140c6c1a0 {
+struct LocalActiveEffectList {
     ActiveEffect** pData;
     unsigned int uiCapacity;
     unsigned int uiPad;
@@ -2169,7 +2490,7 @@ struct ActiveEffectPtr {
     ActiveEffect* p;
 };
 
-struct MagicTarget_140c6c1a0 {
+struct LocalMagicTarget {
     virtual void V00();
     virtual void V01();
     virtual void V02();
@@ -2177,18 +2498,18 @@ struct MagicTarget_140c6c1a0 {
     virtual void V04();
     virtual void V05();
     virtual void V06();
-    virtual ActiveEffectList_140c6c1a0* GetActiveEffectList();
+    virtual LocalActiveEffectList* GetActiveEffectList();
     virtual void V08();
     virtual void OnEffectAdded(ActiveEffect* apEffect);
 };
 
 // ActiveEffectList::Insert
-extern void ActiveEffectList_Insert(ActiveEffectList_140c6c1a0* apList, ActiveEffect& arEffect);
+extern void ActiveEffectList_Insert(LocalActiveEffectList* apList, ActiveEffect& arEffect);
 
-void MagicTarget_HandleAddActiveEffect(MagicTarget_140c6c1a0* self, ActiveEffectPtr& arspEffect) {
+void MagicTarget_HandleAddActiveEffect(LocalMagicTarget* self, ActiveEffectPtr& arspEffect) {
     if (arspEffect.p) {
         arspEffect.p->SetTarget(self);
-        ActiveEffectList_140c6c1a0* pList = self->GetActiveEffectList();
+        LocalActiveEffectList* pList = self->GetActiveEffectList();
         if (pList) {
             ActiveEffect* pEffect = arspEffect.p;
             unsigned int uiIndex = 0xFFFFFFFF;
@@ -3534,7 +3855,7 @@ void MagicTarget_TransferEffect_Owner::MagicTarget_TransferEffect(void* a, void*
 }   // namespace ns_MagicTarget_TransferEffect
 
 // @f4 0x140c6d150
-namespace ns_MagicTarget_FindEffect_MagicItem_EffectItem {
+namespace ns_MagicTarget_FindEffect_MagicItem {
 class ActiveEffect;
 class MagicItem;
 class EffectItem;
@@ -3610,10 +3931,10 @@ ActiveEffect* MagicTarget::FindEffect(MagicItem* apSpell, EffectItem* apEffectIt
     }
     return found;
 }
-}   // namespace ns_MagicTarget_FindEffect_MagicItem_EffectItem
+}   // namespace ns_MagicTarget_FindEffect_MagicItem
 
 // @f4 0x140c6d1f0
-namespace ns_MagicTarget_FindEffect_EffectArchetypes_ArchetypeID_bool {
+namespace ns_MagicTarget_FindEffect_EffectArchetypes {
 struct Local8;
 struct Localm28;
 class Object;
@@ -3670,7 +3991,7 @@ unsigned __int64 MagicTarget_FindEffect(Object* apThis, unsigned int auiArg1, un
 	}
 	return kLocal8.u0;
 }
-}   // namespace ns_MagicTarget_FindEffect_EffectArchetypes_ArchetypeID_bool
+}   // namespace ns_MagicTarget_FindEffect_EffectArchetypes
 
 // @f4 0x140c6d260
 namespace ns_MagicTarget_GetMagicTargetFormID {
@@ -4159,7 +4480,7 @@ uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t 
 
 // @f4 0x140c6dd50
 namespace ns_MagicTarget_QueueSpellDispel {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4209,8 +4530,8 @@ struct PendingList {
 
 void PendingList::MagicTarget_QueueSpellDispel(void* key, const uint32_t& value, const RefPointer& object)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x5c;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x5c;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(PendingEntry), 0, false);
@@ -4230,7 +4551,7 @@ void PendingList::MagicTarget_QueueSpellDispel(void* key, const uint32_t& value,
     PendingEntry* previous = head;
     head = entry;
     entry->next = previous;
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
 }
 }   // namespace ns_MagicTarget_QueueSpellDispel
 
@@ -4438,10 +4759,10 @@ void ActiveEffectFactory::ReportAddTargetFailure(const CheckTargetArgs& arArgs)
 }   // namespace ns_ActiveEffectFactory_ReportAddTargetFailure
 
 // @f4 0x140c6e050
-namespace ns_lambda_fcde67ea_operator_call {
+namespace ns_MagicTarget_lambda_fcde67ea_operator_call {
 uint64_t EffectItem_IsUsageMonitorEffect(uint64_t, uint64_t, uint64_t);
 
-uint64_t lambda_fcde67ea_operator_call(uint64_t arg1, uint64_t arg2)
+uint64_t MagicTarget_lambda_fcde67ea_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg2);
     if (!(value131 == 0)) {
@@ -4469,10 +4790,10 @@ uint64_t lambda_fcde67ea_operator_call(uint64_t arg1, uint64_t arg2)
     const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value831);
     return static_cast<uint8_t>(value941 != static_cast<uint8_t>(0));
 }
-}   // namespace ns_lambda_fcde67ea_operator_call
+}   // namespace ns_MagicTarget_lambda_fcde67ea_operator_call
 
 // @f4 0x140c6e0e0
-namespace ns_lambda_02bc31ec_operator_call {
+namespace ns_MagicTarget_lambda_02bc31ec_operator_call {
 extern "C" void* ActiveEffect_QEffectSetting(void* ptr);
 
 struct Cls {
@@ -4481,7 +4802,7 @@ struct Cls {
     void** unk10;
 };
 
-extern "C" bool lambda_02bc31ec_operator_call(Cls* self, void** other)
+extern "C" bool MagicTarget_lambda_02bc31ec_operator_call(Cls* self, void** other)
 {
     void* rcx = *other;
     if (rcx != nullptr) {
@@ -4510,10 +4831,10 @@ done:
     void** rcx3 = self->unk10;
     return *rcx3 == nullptr;
 }
-}   // namespace ns_lambda_02bc31ec_operator_call
+}   // namespace ns_MagicTarget_lambda_02bc31ec_operator_call
 
 // @f4 0x140c6e170
-namespace ns_lambda_8cf0d581_operator_call {
+namespace ns_MagicTarget_lambda_8cf0d581_operator_call {
 class MagicItem;
 class TESBoundObject;
 
@@ -4581,7 +4902,7 @@ struct ActiveEffectSearch
     TESBoundObject* const* source;
 };
 
-int lambda_8cf0d581_operator_call(const ActiveEffectSearch* search, MagicItem* apEnch)
+int MagicTarget_lambda_8cf0d581_operator_call(const ActiveEffectSearch* search, MagicItem* apEnch)
 {
     if (apEnch)
     {
@@ -4602,30 +4923,30 @@ int lambda_8cf0d581_operator_call(const ActiveEffectSearch* search, MagicItem* a
     }
     return *search->found ? 0 : 1;
 }
-}   // namespace ns_lambda_8cf0d581_operator_call
+}   // namespace ns_MagicTarget_lambda_8cf0d581_operator_call
 
 // @f4 0x140c6e2d0
-namespace ns_lambda_1b8a4bc1_operator_call {
+namespace ns_MagicTarget_lambda_1b8a4bc1_operator_call {
 void* ActiveEffect_QEffectSetting(void* item);
 
 // A visitor: records whether the item resolves to the target; stops on the first match.
 struct Visitor
 {
-    int lambda_1b8a4bc1_operator_call(void* const* item);
+    int MagicTarget_lambda_1b8a4bc1_operator_call(void* const* item);
 
     bool*  found;  // 0x00
     void** target; // 0x08
 };
 
-int Visitor::lambda_1b8a4bc1_operator_call(void* const* item)
+int Visitor::MagicTarget_lambda_1b8a4bc1_operator_call(void* const* item)
 {
     *found = *item && ActiveEffect_QEffectSetting(*item) == *target;
     return *found == false;
 }
-}   // namespace ns_lambda_1b8a4bc1_operator_call
+}   // namespace ns_MagicTarget_lambda_1b8a4bc1_operator_call
 
 // @f4 0x140c6e3a0
-namespace ns_lambda_777eb10d_operator_call {
+namespace ns_MagicTarget_lambda_777eb10d_operator_call {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 class Actor;
@@ -4656,17 +4977,17 @@ struct Output
     Actor** actor;
 };
 
-int lambda_777eb10d_operator_call(Output* object, Item* item)
+int MagicTarget_lambda_777eb10d_operator_call(Output* object, Item* item)
 {
     *object->flag = item->active
         && (uint8_t)item->active->effect->GetHostileFlag()
         && item->active->IsCaster(*object->actor);
     return *object->flag == false;
 }
-}   // namespace ns_lambda_777eb10d_operator_call
+}   // namespace ns_MagicTarget_lambda_777eb10d_operator_call
 
 // @f4 0x140c6e430
-namespace ns_lambda_46f3ff28_operator_call {
+namespace ns_MagicTarget_lambda_46f3ff28_operator_call {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
 
@@ -4675,7 +4996,7 @@ struct Cls {
     float* unk08;
 };
 
-extern "C" int lambda_46f3ff28_operator_call(Cls* self, void** arg)
+extern "C" int MagicTarget_lambda_46f3ff28_operator_call(Cls* self, void** arg)
 {
     void* p = *arg;
     if (p != nullptr) {
@@ -4689,13 +5010,13 @@ extern "C" int lambda_46f3ff28_operator_call(Cls* self, void** arg)
     }
     return 1;
 }
-}   // namespace ns_lambda_46f3ff28_operator_call
+}   // namespace ns_MagicTarget_lambda_46f3ff28_operator_call
 
 // @f4 0x140c6e4b0
-namespace ns_lambda_0269be6f_operator_call {
+namespace ns_MagicTarget_lambda_0269be6f_operator_call {
 float ActiveEffect_GetMagnitude(uint64_t, uint64_t);
 
-uint32_t lambda_0269be6f_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t MagicTarget_lambda_0269be6f_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     if (value1 == 0) {
@@ -4713,7 +5034,7 @@ uint32_t lambda_0269be6f_operator_call(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<float*>(value5) = (callResult1 + value7);
     return 1;
 }
-}   // namespace ns_lambda_0269be6f_operator_call
+}   // namespace ns_MagicTarget_lambda_0269be6f_operator_call
 
 // @f4 0x140c6e4f0
 namespace ns_CalcEffectiveMagnitude {
@@ -4742,7 +5063,7 @@ extern "C" void MagicFormulas_CalcActiveEffectMagnitude(float first, float secon
                               float fourth, float fifth);
 
 // Re-applies the effect with the state's current parameters.  src: reasoned name
-float CalcEffectiveMagnitude_EffectItem(EffectOwner* self)
+float CalcEffectiveMagnitude(EffectOwner* self)
 {
     // Each parameter is read from the state as it is muted, so the muted flag
     // word is consulted again for every value.
@@ -4766,7 +5087,7 @@ float CalcEffectiveMagnitude_EffectItem(EffectOwner* self)
 }   // namespace ns_CalcEffectiveMagnitude
 
 // @f4 0x140c6e5e0
-namespace ns_lambda_52cab948_operator_call {
+namespace ns_MagicTarget_lambda_52cab948_operator_call {
 class NiAVObject;
 
 // An image space modifier (a form)
@@ -5081,7 +5402,7 @@ protected:
     void UpdateEffect(float afDeltaTime);
 
 public:
-    friend ForEachResult lambda_52cab948_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect);
+    friend ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect);
 };
 
 // A reference; its magic target is the part compared here
@@ -5139,7 +5460,7 @@ public:
 // of an effect was clear before and flag 18 is set, sets flag 31 and, if the target of the effect is the player
 // and its item is the last one of that kind and not one the player is addicted to, starts an image space
 // modifier; puts every effect with flag 31 set and flag 30 clear into the visitor's list
-ForEachResult lambda_52cab948_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect)
+ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect)
 {
     ActiveEffect* pEffect = apEffect->get();
     if (pEffect)
@@ -5176,10 +5497,10 @@ ForEachResult lambda_52cab948_operator_call(Visitor* apVisitor, const BSTSmartPo
     }
     return VisitContinue;
 }
-}   // namespace ns_lambda_52cab948_operator_call
+}   // namespace ns_MagicTarget_lambda_52cab948_operator_call
 
 // @f4 0x140c6e7e0
-namespace ns_lambda_05ee6a9e_operator_call {
+namespace ns_MagicTarget_lambda_05ee6a9e_operator_call {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 class Actor;
@@ -5293,10 +5614,10 @@ unsigned int DispelEffectFunctor::operator()(
     }
     return *pbStop ? 1 : 0;
 }
-}   // namespace ns_lambda_05ee6a9e_operator_call
+}   // namespace ns_MagicTarget_lambda_05ee6a9e_operator_call
 
 // @f4 0x140c6e910
-namespace ns_lambda_592734d0_operator_call {
+namespace ns_MagicTarget_lambda_592734d0_operator_call {
 struct Entry {
     char pad[0x48];
     void* ownerKey;
@@ -5317,7 +5638,7 @@ struct Filter {
 bool ActiveEffect_IsCaster(Entry* entry, void* tag);
 void ActiveEffect_Dispel(Entry* entry, bool value);
 
-int lambda_592734d0_operator_call(Filter* filter, Entry** slot)
+int MagicTarget_lambda_592734d0_operator_call(Filter* filter, Entry** slot)
 {
     Entry* entry = *slot;
     if (entry && !entry->IsHidden() && entry->ownerKey == *filter->ownerKey) {
@@ -5333,10 +5654,10 @@ int lambda_592734d0_operator_call(Filter* filter, Entry** slot)
     }
     return 1;
 }
-}   // namespace ns_lambda_592734d0_operator_call
+}   // namespace ns_MagicTarget_lambda_592734d0_operator_call
 
 // @f4 0x140c6e9b0
-namespace ns_lambda_603a3462_operator_call {
+namespace ns_MagicTarget_lambda_603a3462_operator_call {
 // A magic effect (the definition of an effect); only two of its virtual slots are used here
 class MagicEffect
 {
@@ -5513,7 +5834,7 @@ public:
 
 // The visitor of a for-each over the active effects: dispels every effect that may be dispelled and whose
 // archetype is the visitor's value, or is of archetype 7 with the effect's flag set when the value is 5
-ForEachResult lambda_603a3462_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect)
+ForEachResult MagicTarget_lambda_603a3462_operator_call(Visitor* apVisitor, const BSTSmartPointer<ActiveEffect>* apEffect)
 {
     ActiveEffect* pEffect = apEffect->get();
     if (pEffect && !((bool)((pEffect->unk84 >> 0x12) & 1)))
@@ -5529,10 +5850,10 @@ ForEachResult lambda_603a3462_operator_call(Visitor* apVisitor, const BSTSmartPo
     }
     return VisitContinue;
 }
-}   // namespace ns_lambda_603a3462_operator_call
+}   // namespace ns_MagicTarget_lambda_603a3462_operator_call
 
 // @f4 0x140c6ea80
-namespace ns_lambda_aeb720c5_operator_call {
+namespace ns_MagicTarget_lambda_aeb720c5_operator_call {
 struct Filter;
 struct Owner;
 
@@ -5559,10 +5880,10 @@ struct CollectMatchingItems
     Owner** owner;
     ItemList* results;
 
-    int lambda_aeb720c5_operator_call(Item* const& entry);
+    int MagicTarget_lambda_aeb720c5_operator_call(Item* const& entry);
 };
 
-int CollectMatchingItems::lambda_aeb720c5_operator_call(Item* const& entry)
+int CollectMatchingItems::MagicTarget_lambda_aeb720c5_operator_call(Item* const& entry)
 {
     Item* item = entry;
     bool matches = !*filter || item->ActiveEffect_IsCaster(*filter);
@@ -5573,15 +5894,15 @@ int CollectMatchingItems::lambda_aeb720c5_operator_call(Item* const& entry)
     }
     return 1;
 }
-}   // namespace ns_lambda_aeb720c5_operator_call
+}   // namespace ns_MagicTarget_lambda_aeb720c5_operator_call
 
 // @f4 0x140c6eb30
-namespace ns_lambda_cadb6cdd_operator_call {
+namespace ns_MagicTarget_lambda_cadb6cdd_operator_call {
 uint64_t ActiveEffect_QEffectSetting(uint64_t);
 uint64_t ActiveEffect_Dispel(uint64_t, uint8_t);
 uint64_t MagicTarget_QueueRemoveEffect(uint64_t, uint64_t);
 
-uint32_t lambda_cadb6cdd_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t MagicTarget_lambda_cadb6cdd_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     if (value1 == 0) {
@@ -5608,10 +5929,10 @@ uint32_t lambda_cadb6cdd_operator_call(uint64_t arg1, uint64_t arg2)
     MagicTarget_QueueRemoveEffect(value10, value1);
     return 1;
 }
-}   // namespace ns_lambda_cadb6cdd_operator_call
+}   // namespace ns_MagicTarget_lambda_cadb6cdd_operator_call
 
 // @f4 0x140c6ebc0
-namespace ns_lambda_f184e560_operator_call {
+namespace ns_MagicTarget_lambda_f184e560_operator_call {
 struct Actor;
 struct ActiveEffect;
 struct EffectSetting;
@@ -5654,7 +5975,7 @@ struct DispelContext
 };
 
 // src: reasoned - dispels an active effect whose archetype matches the captured effect.
-int lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect** ppEffect)
+int MagicTarget_lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect** ppEffect)
 {
     ActiveEffect* pCheckEffect = ctx->pEffectToCheck;
     ActiveEffect* pEffect = *ppEffect;
@@ -5673,13 +5994,13 @@ int lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect** ppEffect)
     }
     return 1;
 }
-}   // namespace ns_lambda_f184e560_operator_call
+}   // namespace ns_MagicTarget_lambda_f184e560_operator_call
 
 // @f4 0x140c6ec80
-namespace ns_lambda_3cfa351a_operator_call {
+namespace ns_MagicTarget_lambda_3cfa351a_operator_call {
 uint64_t ActiveEffect_Dispel(uint64_t, uint32_t, uint64_t);
 
-uint32_t lambda_3cfa351a_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t MagicTarget_lambda_3cfa351a_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     if (!(value1 == 0)) {
@@ -5700,13 +6021,13 @@ uint32_t lambda_3cfa351a_operator_call(uint64_t arg1, uint64_t arg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_3cfa351a_operator_call
+}   // namespace ns_MagicTarget_lambda_3cfa351a_operator_call
 
 // @f4 0x140c6ece0
-namespace ns_lambda_eaaee81e_operator_call {
+namespace ns_MagicTarget_lambda_eaaee81e_operator_call {
 extern "C" void ActiveEffect_Dispel(void* self, uint8_t flag);
 
-extern "C" int lambda_eaaee81e_operator_call(void** self, void** param)
+extern "C" int MagicTarget_lambda_eaaee81e_operator_call(void** self, void** param)
 {
     void* obj = *param;
     if (obj != nullptr) {
@@ -5718,7 +6039,7 @@ extern "C" int lambda_eaaee81e_operator_call(void** self, void** param)
     }
     return 1;
 }
-}   // namespace ns_lambda_eaaee81e_operator_call
+}   // namespace ns_MagicTarget_lambda_eaaee81e_operator_call
 
 // @f4 0x140c6ed20
 namespace ns_GetEffectsDispel {
@@ -5838,7 +6159,7 @@ public:
     virtual int GetDispelFlag() const;
 };
 
-bool GetEffectsDispel_MagicItem(MagicItem const& arSpell)
+bool GetEffectsDispel(MagicItem const& arSpell)
 {
     bool bDispel = !arSpell.IsPermanent();
     if (bDispel)
@@ -5866,7 +6187,7 @@ bool GetEffectsDispel_MagicItem(MagicItem const& arSpell)
 }   // namespace ns_GetEffectsDispel
 
 // @f4 0x140c6edf0
-namespace ns_lambda_871b7014_operator_call {
+namespace ns_MagicTarget_lambda_871b7014_operator_call {
 struct Item {
     char pad0[0x48];
     void* owner;            // 0x48
@@ -5892,10 +6213,10 @@ struct Closure {
     Ref** second;     // 0x10
     bool* found;                // 0x18
 
-    int lambda_871b7014_operator_call(Item** item);
+    int MagicTarget_lambda_871b7014_operator_call(Item** item);
 };
 
-int Closure::lambda_871b7014_operator_call(Item** pItem)
+int Closure::MagicTarget_lambda_871b7014_operator_call(Item** pItem)
 {
     Item* it = *pItem;
     if (it && !it->IsFlagged() && it->owner == *owner) {
@@ -5913,10 +6234,10 @@ int Closure::lambda_871b7014_operator_call(Item** pItem)
     }
     return !*found;
 }
-}   // namespace ns_lambda_871b7014_operator_call
+}   // namespace ns_MagicTarget_lambda_871b7014_operator_call
 
 // @f4 0x140c6eeb0
-namespace ns_lambda_d76a7a8e_operator_call {
+namespace ns_MagicTarget_lambda_d76a7a8e_operator_call {
 struct Target
 {
     virtual void unk00();
@@ -5937,13 +6258,13 @@ struct Target
 // A visitor: sets the value on targets owned by *owner.
 struct Visitor
 {
-    int lambda_d76a7a8e_operator_call(Target** target);
+    int MagicTarget_lambda_d76a7a8e_operator_call(Target** target);
 
     void** owner; // 0x00
     void** value; // 0x08
 };
 
-int Visitor::lambda_d76a7a8e_operator_call(Target** target)
+int Visitor::MagicTarget_lambda_d76a7a8e_operator_call(Target** target)
 {
     Target* t = *target;
     if (t && t->owner == *owner)
@@ -5953,10 +6274,10 @@ int Visitor::lambda_d76a7a8e_operator_call(Target** target)
     }
     return 1;
 }
-}   // namespace ns_lambda_d76a7a8e_operator_call
+}   // namespace ns_MagicTarget_lambda_d76a7a8e_operator_call
 
 // @f4 0x140c6ef00
-namespace ns_lambda_7d23c849_operator_call {
+namespace ns_MagicTarget_lambda_7d23c849_operator_call {
 class Target
 {
 public:
@@ -5973,20 +6294,20 @@ struct Handle
 class Owner
 {
 public:
-    int lambda_7d23c849_operator_call(Handle* handle);
+    int MagicTarget_lambda_7d23c849_operator_call(Handle* handle);
 };
 
-int Owner::lambda_7d23c849_operator_call(Handle* handle)
+int Owner::MagicTarget_lambda_7d23c849_operator_call(Handle* handle)
 {
     Target* target = handle->target;
     if (target)
         target->Slot7(0.0f, true);
     return 1;
 }
-}   // namespace ns_lambda_7d23c849_operator_call
+}   // namespace ns_MagicTarget_lambda_7d23c849_operator_call
 
 // @f4 0x140c6ef30
-namespace ns_lambda_7d23c849_helper_func_cdecl {
+namespace ns_MagicTarget_lambda_7d23c849_helper_func_cdecl {
 struct Object;
 class Type1_0;
 
@@ -6009,7 +6330,7 @@ public:
 	virtual void V7(float, unsigned char);
 };
 
-unsigned int lambda_7d23c849_helper_func_cdecl(Object* apThis)
+unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* apThis)
 {
 	Type1_0* v0 = apThis->p0;
 	if (v0)
@@ -6018,7 +6339,7 @@ unsigned int lambda_7d23c849_helper_func_cdecl(Object* apThis)
 	}
 	return 1;
 }
-}   // namespace ns_lambda_7d23c849_helper_func_cdecl
+}   // namespace ns_MagicTarget_lambda_7d23c849_helper_func_cdecl
 
 // @f4 0x140c6efc0
 namespace ns_FindActiveEffectByIDFunctor_operator_call {
@@ -6051,7 +6372,7 @@ uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
 }   // namespace ns_FindActiveEffectByIDFunctor_operator_call
 
 // @f4 0x140c6f030
-namespace ns_lambda_b810f9f5_operator_call {
+namespace ns_MagicTarget_lambda_b810f9f5_operator_call {
 struct Object
 {
     virtual void v00();
@@ -6079,20 +6400,20 @@ struct Collector
 {
     Result* result;
 
-    int lambda_b810f9f5_operator_call(Object** pobj);
+    int MagicTarget_lambda_b810f9f5_operator_call(Object** pobj);
 };
 
-int Collector::lambda_b810f9f5_operator_call(Object** pobj)
+int Collector::MagicTarget_lambda_b810f9f5_operator_call(Object** pobj)
 {
     Object* obj = *pobj;
     int found = (obj && obj->IsActive() && obj->Query()) ? 1 : 0;
     result->value = (uint8_t)found;
     return result->value == 0;
 }
-}   // namespace ns_lambda_b810f9f5_operator_call
+}   // namespace ns_MagicTarget_lambda_b810f9f5_operator_call
 
 // @f4 0x140c6f0a0
-namespace ns_lambda_f674adc1_operator_call {
+namespace ns_MagicTarget_lambda_f674adc1_operator_call {
 struct TargetObject
 {
     virtual ~TargetObject();
@@ -6110,13 +6431,13 @@ struct ResultHolder
     bool* found;
 };
 
-uint32_t lambda_f674adc1_operator_call(ResultHolder* holder, TargetObject** objPtr)
+uint32_t MagicTarget_lambda_f674adc1_operator_call(ResultHolder* holder, TargetObject** objPtr)
 {
     TargetObject* obj = *objPtr;
     *holder->found = (obj && (static_cast<uint8_t>(~static_cast<uint8_t>(obj->flags >> 15)) & 1) != 0 && obj->Check());
     return *holder->found ? 0 : 1;
 }
-}   // namespace ns_lambda_f674adc1_operator_call
+}   // namespace ns_MagicTarget_lambda_f674adc1_operator_call
 
 // @f4 0x140c6f100
 namespace ns_GetTargetObjectReference {
@@ -6138,7 +6459,7 @@ void GetTargetObjectReference(char* arg0)
 }   // namespace ns_GetTargetObjectReference
 
 // @f4 0x140c6f150
-namespace ns_lambda_4204faf8_operator_call {
+namespace ns_MagicTarget_lambda_4204faf8_operator_call {
 class EffectSource {
 public:
     virtual void Unk00();
@@ -6166,13 +6487,13 @@ void* EffectSetting_GetResistanceVariable(EffectOwner* owner);
 void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* effect, float magnitude, void* unused1, void* unused2);
 
 struct EffectRefresher {
-    uint32_t lambda_4204faf8_operator_call(ActiveEffect** effect);
+    uint32_t MagicTarget_lambda_4204faf8_operator_call(ActiveEffect** effect);
 
     void* target;
 };
 
 // Re-evaluates the effect when it belongs to the target; always continues.
-uint32_t EffectRefresher::lambda_4204faf8_operator_call(ActiveEffect** effect) {
+uint32_t EffectRefresher::MagicTarget_lambda_4204faf8_operator_call(ActiveEffect** effect) {
     if (*effect && ActiveEffect_QEffectSetting(*effect) && EffectSetting_GetResistanceVariable(ActiveEffect_QEffectSetting(*effect)) == target) {
         ActiveEffect* active = *effect;
         EffectSource* source = active->source;
@@ -6182,10 +6503,10 @@ uint32_t EffectRefresher::lambda_4204faf8_operator_call(ActiveEffect** effect) {
     }
     return 1;
 }
-}   // namespace ns_lambda_4204faf8_operator_call
+}   // namespace ns_MagicTarget_lambda_4204faf8_operator_call
 
 // @f4 0x140c6f230
-namespace ns_lambda_028c0d67_operator_call {
+namespace ns_MagicTarget_lambda_028c0d67_operator_call {
 class DispatchInterface_24 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -6204,7 +6525,7 @@ public:
     virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
 };
 
-uint32_t lambda_028c0d67_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t MagicTarget_lambda_028c0d67_operator_call(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
     if (!(value1 != 0)) {
@@ -6216,49 +6537,49 @@ uint32_t lambda_028c0d67_operator_call(uint64_t arg1, uint64_t arg2, uint64_t ar
     reinterpret_cast<DispatchInterface_24*>(value1)->Invoke(value4, arg3, arg1);
     return 1;
 }
-}   // namespace ns_lambda_028c0d67_operator_call
+}   // namespace ns_MagicTarget_lambda_028c0d67_operator_call
 
 // @f4 0x140c6f280
-namespace ns_lambda_644f30d0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicTarget_lambda_644f30d0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_644f30d0_operator_call(unsigned int* apValue, void** appObject)
+bool MagicTarget_lambda_644f30d0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_644f30d0_operator_call
+}   // namespace ns_MagicTarget_lambda_644f30d0_operator_call
 
 // @f4 0x140c6f300
-namespace ns_lambda_c056861c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicTarget_lambda_c056861c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c056861c_operator_call(unsigned int* apValue, void** appObject)
+bool MagicTarget_lambda_c056861c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c056861c_operator_call
+}   // namespace ns_MagicTarget_lambda_c056861c_operator_call
 
 // @f4 0x140c6f380
-namespace ns_lambda_c5b8e372_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_MagicTarget_lambda_c5b8e372_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_c5b8e372_operator_call(unsigned int* apValue, void** appObject)
+bool MagicTarget_lambda_c5b8e372_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_c5b8e372_operator_call
+}   // namespace ns_MagicTarget_lambda_c5b8e372_operator_call
 
 // @f4 0x140c6f410
-namespace ns_lambda_eaa23241_operator_call {
+namespace ns_MagicTarget_lambda_eaa23241_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6266,26 +6587,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eaa23241_operator_call(void* context, ManagedObject* const& object)
+bool MagicTarget_lambda_eaa23241_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_eaa23241_operator_call
+}   // namespace ns_MagicTarget_lambda_eaa23241_operator_call
 
 // @f4 0x140c6f460
-namespace ns_lambda_eaa23241_helper_func_cdecl {
+namespace ns_MagicTarget_lambda_eaa23241_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6293,55 +6614,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_eaa23241_helper_func_cdecl(ManagedObject* const& object)
+bool MagicTarget_lambda_eaa23241_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_eaa23241_helper_func_cdecl
+}   // namespace ns_MagicTarget_lambda_eaa23241_helper_func_cdecl
 
 // @f4 0x140c6f4e0
-namespace ns_lambda_001df3ca_operator_call {
+namespace ns_MagicTarget_lambda_001df3ca_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_001df3ca_operator_call(void*, void** handle)
+bool MagicTarget_lambda_001df3ca_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_001df3ca_operator_call
+}   // namespace ns_MagicTarget_lambda_001df3ca_operator_call
 
 // @f4 0x140c6f500
-namespace ns_lambda_001df3ca_helper_func_cdecl {
+namespace ns_MagicTarget_lambda_001df3ca_helper_func_cdecl {
 // Singleton instance pointer for BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>.
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>::Force // src: PDB 1.10.155
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(unsigned __int64 aInstance, unsigned __int64 aHandle);
 
 // <lambda_001df3ca2d1029c40a70fdf50835d5a4>::<helper_func_cdecl> // src: PDB 1.10.155
-char lambda_001df3ca_helper_func_cdecl(unsigned __int64 aHandle)
+char MagicTarget_lambda_001df3ca_helper_func_cdecl(unsigned __int64 aHandle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, aHandle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, aHandle);
     return 1;
 }
-}   // namespace ns_lambda_001df3ca_helper_func_cdecl
+}   // namespace ns_MagicTarget_lambda_001df3ca_helper_func_cdecl
 
 // @f4 0x140c6f570
-namespace ns_lambda_6fa0dd5e_operator_call {
+namespace ns_MagicTarget_lambda_6fa0dd5e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -6353,27 +6674,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_6fa0dd5e_operator_call(void* context, Entry** item)
+bool MagicTarget_lambda_6fa0dd5e_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_6fa0dd5e_operator_call
+}   // namespace ns_MagicTarget_lambda_6fa0dd5e_operator_call
 
 // @f4 0x140c6f5c0
-namespace ns_lambda_6fa0dd5e_helper_func_cdecl {
+namespace ns_MagicTarget_lambda_6fa0dd5e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -6381,26 +6702,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6fa0dd5e_helper_func_cdecl(ManagedObject* const& object)
+bool MagicTarget_lambda_6fa0dd5e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6fa0dd5e_helper_func_cdecl
+}   // namespace ns_MagicTarget_lambda_6fa0dd5e_helper_func_cdecl
 
 // @f4 0x140c6f630
-namespace ns_BSTArray_ConditionalRemove_lambda_028c0d67_bool {
+namespace ns_BSTArray_ConditionalRemove_ActiveEffect {
 // src: RTTI
 class ActiveEffect {
 public:
@@ -6549,7 +6870,7 @@ struct LoadEffectPredicate {
 };
 
 // src: PC_PDB_2019 0x140c6f630
-void BSTArray_ConditionalRemove_lambda_028c0d67_bool(ActiveEffectArray* effects, const LoadEffectPredicate& aFunctor, bool abRemoveFast)
+void BSTArray_ConditionalRemove_ActiveEffect(ActiveEffectArray* effects, const LoadEffectPredicate& aFunctor, bool abRemoveFast)
 {
     ActiveEffectArray::Iterator curr = effects->begin();
     while (curr.CanCompare() && BSTArrayConstIterator<ActiveEffectPtr>(curr) != effects->EndPosition()) {
@@ -6561,16 +6882,16 @@ void BSTArray_ConditionalRemove_lambda_028c0d67_bool(ActiveEffectArray* effects,
             curr = effects->RemoveAt(curr);
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_028c0d67_bool
+}   // namespace ns_BSTArray_ConditionalRemove_ActiveEffect
 
 // @f4 0x140c6f810
-namespace ns_Find_MagicTarget {
+namespace ns_Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_MagicTarget(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -6579,17 +6900,17 @@ int32_t Find_MagicTarget(BSTPointerArray* array, void* const* key, uint32_t star
     }
     return index;
 }
-}   // namespace ns_Find_MagicTarget
+}   // namespace ns_Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x140c6f860
-namespace ns_Find_MagicTarget_2 {
+namespace ns_Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_MagicTarget_2(PointerArray* array, void* const& item)
+int32_t Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -6599,10 +6920,127 @@ int32_t Find_MagicTarget_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_MagicTarget_2
+}   // namespace ns_Find_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArray
+
+// @f4 0x140c6f950
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_FindFirstGreaterEqualSorted_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_lambda_8e0b4dd0_bool {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class ActiveEffectBase {
+public:
+    virtual void VFunc00() = 0;
+    virtual void VFunc01() = 0;
+    virtual void VFunc02() = 0;
+    virtual void VFunc03() = 0;
+    virtual void VFunc04() = 0;
+    virtual void VFunc05() = 0;
+    virtual void VFunc06() = 0;
+    virtual void VFunc07() = 0;
+    virtual void VFunc08() = 0;
+    virtual void VFunc09() = 0;
+    virtual void VFunc10() = 0;
+    virtual void VFunc11() = 0;
+    virtual void VFunc12() = 0;
+    virtual void VFunc13() = 0;
+    virtual void VFunc14() = 0;
+};
+
+class ActiveEffect : public ActiveEffectBase {
+public:
+    virtual int Compare(ActiveEffect* apOther) = 0;
+};
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, template <class> class RM = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    const T& operator[](uint32_t auiIndex) const {
+        return static_cast<const T*>(QBuffer())[auiIndex];
+    }
+    uint32_t QSize() const { return size; }
+};
+
+struct ActiveEffectComparer {
+    int operator()(const BSTSmartPointer<ActiveEffect>& arLhs, const BSTSmartPointer<ActiveEffect>& arRhs) const {
+        if (arLhs.pPtr && arRhs.pPtr)
+            return arLhs.pPtr->Compare(arRhs.pPtr);
+        return 0;
+    }
+};
+static inline void Help_1(bool& arbFoundExact)
+{
+    arbFoundExact = true;
+}
+
+static __forceinline bool Cond_1(int iLow, int32_t iHigh)
+{
+    return iLow <= iHigh;
+}
+
+static inline bool Cond_2(uint32_t uiSize)
+{
+    return uiSize == 0;
+}
+
+// src: PC_PDB_2019 0x140c6f950
+uint32_t FindFirstGreaterEqualSorted(
+    const BSTArray<BSTSmartPointer<ActiveEffect> >& arArray,
+    const BSTSmartPointer<ActiveEffect>& arValue,
+    const ActiveEffectComparer& arFunctor,
+    bool& arbFoundExact)
+{
+    uint32_t ret_p2;
+    arbFoundExact = false;
+    int32_t iFound = -1;
+    uint32_t uiSize = arArray.QSize();
+    int32_t iLow = 0;
+    if (Cond_2(uiSize))
+        { ret_p2 = static_cast<uint32_t>(iLow); goto exit_p2; }
+    int32_t iHigh = static_cast<int32_t>(uiSize) - 1;
+    if (Cond_1(iLow, iHigh))
+    {
+        do
+        {
+                if (iFound != -1)
+                    { ret_p2 = static_cast<uint32_t>(iFound); goto exit_p2; }
+        int32_t iMid = iLow + ((iHigh - iLow) >> 1);
+        int iCmp = arFunctor(arValue, arArray[static_cast<uint32_t>(iMid)]);
+        if (iCmp > 0)
+            iLow = iMid + 1;
+        else if (iCmp < 0)
+            iHigh = iMid - 1;
+        else
+        {
+            struct Guard_1 { bool& arbFoundExact; ~Guard_1() { Help_1(arbFoundExact);
+        }
+    }
+    guard_1 = { arbFoundExact
+}
+                    ;
+                    iFound = iMid;
+                }
+            } while (Cond_1(iLow, iHigh));
+    }
+    if (iFound != -1)
+        { ret_p2 = static_cast<uint32_t>(iFound); goto exit_p2; }
+    ret_p2 = static_cast<int32_t>(iLow);
+    exit_p2:
+    return ret_p2;
+}
+}   // namespace ns_FindFirstGreaterEqualSorted_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_lambda_8e0b4dd0_bool
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140c6fa00
-namespace ns_BSTArray_ForEach_MagicTarget_DispelFromBoundObject {
+namespace ns_BSTArray_ForEach_MagicTarget {
 struct ElementList {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -6614,7 +7052,7 @@ struct ElementList {
 int MagicTarget_DispelFromBoundObject_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
-int BSTArray_ForEach_MagicTarget_DispelFromBoundObject(ElementList* list, void* context)
+int BSTArray_ForEach_MagicTarget(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
@@ -6624,13 +7062,13 @@ int BSTArray_ForEach_MagicTarget_DispelFromBoundObject(ElementList* list, void* 
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_MagicTarget_DispelFromBoundObject
+}   // namespace ns_BSTArray_ForEach_MagicTarget
 
 // @f4 0x140c6fa70
 namespace ns_ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject {
 class TESObjectREFR;
 
-void BSTArray_ForEach_MagicTarget_DispelFromBoundObject(TESObjectREFR* refr);
+void BSTArray_ForEach_MagicTarget(TESObjectREFR* refr);
 
 class TESObjectREFR {
 public:
@@ -6643,7 +7081,7 @@ public:
 void TESObjectREFR::ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject()
 {
     unk18++;
-    BSTArray_ForEach_MagicTarget_DispelFromBoundObject(this);
+    BSTArray_ForEach_MagicTarget(this);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_MagicTarget_DispelFromBoundObject
@@ -7041,14 +7479,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_05ee6a9e_operator_call(void* context, void** element);
+int MagicTarget_lambda_05ee6a9e_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_05ee6a9e(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_05ee6a9e_operator_call(context, &element);
+        result = MagicTarget_lambda_05ee6a9e_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -7545,14 +7983,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_52cab948_operator_call(void* context, void** element);
+int MagicTarget_lambda_52cab948_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_52cab948(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_52cab948_operator_call(context, &element);
+        result = MagicTarget_lambda_52cab948_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -7661,14 +8099,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_603a3462_operator_call(void* context, void** element);
+int MagicTarget_lambda_603a3462_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_603a3462(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_603a3462_operator_call(context, &element);
+        result = MagicTarget_lambda_603a3462_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -7888,14 +8326,14 @@ struct ElementList {
     void** end() const { return base.size == 0 ? 0 : static_cast<void**>(allocator.data) + base.size; }
 };
 
-int lambda_871b7014_operator_call(void* context, void** element);
+int MagicTarget_lambda_871b7014_operator_call(void* context, void** element);
 
 // Applies a check to every element of a list; stops at the first result that is not 1.
 int BSTArray_ForEach_lambda_871b7014(ElementList* list, void* context)
 {
     int result = 1;
     for (void*& element : *list) {
-        result = lambda_871b7014_operator_call(context, &element);
+        result = MagicTarget_lambda_871b7014_operator_call(context, &element);
         if (result != 1)
             break;
     }
@@ -7930,7 +8368,7 @@ namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8cf0d
 struct Item;
 struct Visitor;
 
-uint32_t lambda_8cf0d581_operator_call(Visitor* visitor, Item* item);
+uint32_t MagicTarget_lambda_8cf0d581_operator_call(Visitor* visitor, Item* item);
 
 struct Array : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -7945,7 +8383,7 @@ uint32_t Array::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8c
     uint32_t result = 1;
     for (; it != end; ++it)
     {
-        result = lambda_8cf0d581_operator_call(visitor, *it);
+        result = MagicTarget_lambda_8cf0d581_operator_call(visitor, *it);
         if (result != 1)
         {
             break;
@@ -8525,7 +8963,7 @@ namespace ns_BSTArray_ForEach_lambda_f674adc1 {
 // addr: 0x140c70c60
 // src: Fallout4 PC_PDB_2019 0x140c70c60 BSTArray ForEach over ActiveEffect smart pointers
 
-struct ActiveEffect_140c70c60 {
+struct LocalActiveEffect {
     virtual void V00();
     virtual void V01();
     virtual void V02();
@@ -8542,7 +8980,7 @@ struct ActiveEffect_140c70c60 {
 };
 
 struct EffectPtr {
-    ActiveEffect_140c70c60* pEffect;
+    LocalActiveEffect* pEffect;
 };
 
 struct EffectFunctor {
@@ -8561,7 +8999,7 @@ int BSTArray_ForEach_lambda_f674adc1(EffectArray* self, const EffectFunctor& arF
     EffectPtr* pEnd = self->uiSize == 0 ? 0 : self->pData + self->uiSize;
     int iResult = 1;
     for (; pIter != pEnd; ++pIter) {
-        ActiveEffect_140c70c60* pEffect = pIter->pEffect;
+        LocalActiveEffect* pEffect = pIter->pEffect;
         *arFunctor.pbResult = pEffect && ((unsigned char)~(pEffect->uiFlags >> 15) & 1) && pEffect->V09();
         iResult = *arFunctor.pbResult ? 0 : 1;
         if (iResult != 1)
@@ -8747,7 +9185,7 @@ struct EffectArray {
     BSTArrayBase base;
 };
 
-bool GetEffectsDispel_MagicItem(MagicItem* item);
+bool GetEffectsDispel(MagicItem* item);
 void ActiveEffect_Dispel(ActiveEffect* effect, bool remove);
 
 // src: PC_PDB_2019 0x140c70e10
@@ -8761,7 +9199,7 @@ int BSTArray_ForEach_DispelEffectFunctor(EffectArray* array, DispelEffectFunctor
     for (ActiveEffect** it = first; it != last; ++it) {
         ActiveEffect* effect = *it;
         MagicItem* spell = effect ? effect->GetSpell() : 0;
-        if (spell && GetEffectsDispel_MagicItem(spell))
+        if (spell && GetEffectsDispel(spell))
             ActiveEffect_Dispel(*it, functor.remove);
     }
     return 1;
@@ -8791,7 +9229,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_DispelEffectFunctor()
 }   // namespace ns_ActiveEffectList_ForEach_DispelEffectFunctor
 
 // @f4 0x140c70eb0
-namespace ns_BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor {
+namespace ns_BSTArray_ForEach_DoneEffectGatherFunctor {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -8907,7 +9345,7 @@ public:
         }
     }
 
-    Unknown_Result BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor(class Unknown_DoneEffectGatherFunctor& functor);
+    Unknown_Result BSTArray_ForEach_DoneEffectGatherFunctor(class Unknown_DoneEffectGatherFunctor& functor);
 };
 
 // Gathers the effects that are done.  src: PC_PDB_2019 (StartSpellHelpers::DoneEffectGatherFunctor, 24 bytes)
@@ -8918,7 +9356,7 @@ public:
 
 // BSTArray<BSTSmartPointer<ActiveEffect>>::ForEach<StartSpellHelpers::DoneEffectGatherFunctor>  src: PC_PDB_2019 0x140c70eb0
 // Adds every effect that is done to the functor's array.
-Unknown_Result Unknown_Array::BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor(Unknown_DoneEffectGatherFunctor& functor)
+Unknown_Result Unknown_Array::BSTArray_ForEach_DoneEffectGatherFunctor(Unknown_DoneEffectGatherFunctor& functor)
 {
     for (auto& effect : *this) {
         if (effect.pObject && effect->IsDone()) {
@@ -8934,13 +9372,13 @@ Unknown_Result Unknown_Array::BSTArray_ForEach_StartSpellHelpers_DoneEffectGathe
     }
     return kContinue;
 }
-}   // namespace ns_BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor
+}   // namespace ns_BSTArray_ForEach_DoneEffectGatherFunctor
 
 // @f4 0x140c70f90
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_DoneEffectGatherFunctor(TESObjectREFR* refr);
 
 class TESObjectREFR {
 public:
@@ -8953,7 +9391,7 @@ public:
 void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor()
 {
     unk18++;
-    BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor(this);
+    BSTArray_ForEach_DoneEffectGatherFunctor(this);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_DoneEffectGatherFunctor
@@ -9727,7 +10165,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_KeywordDispelFunctor()
 }   // namespace ns_ActiveEffectList_ForEach_KeywordDispelFunctor
 
 // @f4 0x140c713c0
-namespace ns_BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor {
+namespace ns_BSTArray_ForEach_SpellEffectGatherFunctor {
 struct ScanEntry
 {
     uint8_t unk00[0x48];
@@ -9741,7 +10179,7 @@ struct ScanContext
     uint8_t unk00[0x18];
     void* owner;  // 18
 
-    void BSTArray_Add_MagicTarget(ScanEntry** entry);
+    void BSTArray_Add_ActiveEffect(ScanEntry** entry);
 };
 
 struct ScanEntryArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -9763,22 +10201,22 @@ struct ScanEntryArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Hands every entry owned by the context's owner and not yet flagged to the context.
-int BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(ScanEntryArray* entries, ScanContext* context)
+int BSTArray_ForEach_SpellEffectGatherFunctor(ScanEntryArray* entries, ScanContext* context)
 {
     for (ScanEntry*& entry : *entries)
     {
         if (entry && entry->owner == context->owner && !(entry->flags & 1))
-            context->BSTArray_Add_MagicTarget(&entry);
+            context->BSTArray_Add_ActiveEffect(&entry);
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor
+}   // namespace ns_BSTArray_ForEach_SpellEffectGatherFunctor
 
 // @f4 0x140c71440
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_SpellEffectGatherFunctor(TESObjectREFR* refr);
 
 class TESObjectREFR {
 public:
@@ -9791,7 +10229,7 @@ public:
 void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor()
 {
     unk18++;
-    BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(this);
+    BSTArray_ForEach_SpellEffectGatherFunctor(this);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor
@@ -9817,14 +10255,14 @@ struct Source {
     virtual Node* Get() = 0;  // vtable +0x38
 };
 
-void BSTArray_ForEach_MagicTarget_DispelFromBoundObject(Node* node, Arg* arg);
+void BSTArray_ForEach_MagicTarget(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget_ForEachActiveEffect_MagicTarget_DispelFromBoundObject(Source* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
-        BSTArray_ForEach_MagicTarget_DispelFromBoundObject(node, arg);
+        BSTArray_ForEach_MagicTarget(node, arg);
         --node->busy;
     }
 }
@@ -10779,7 +11217,7 @@ void MagicTarget_ForEachActiveEffect_DispelEffectFunctor(Source* source, Arg* ar
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DispelEffectFunctor
 
 // @f4 0x140c71b80
-namespace ns_MagicTarget_ForEachActiveEffect_StartSpellHelpers_DoneEffectGatherFunctor {
+namespace ns_MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
     char unknown000[0x18];
@@ -10799,18 +11237,18 @@ struct Source {
     virtual Node* Get() = 0;  // vtable +0x38
 };
 
-void BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_DoneEffectGatherFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_StartSpellHelpers_DoneEffectGatherFunctor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor(Source* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
-        BSTArray_ForEach_StartSpellHelpers_DoneEffectGatherFunctor(node, arg);
+        BSTArray_ForEach_DoneEffectGatherFunctor(node, arg);
         --node->busy;
     }
 }
-}   // namespace ns_MagicTarget_ForEachActiveEffect_StartSpellHelpers_DoneEffectGatherFunctor
+}   // namespace ns_MagicTarget_ForEachActiveEffect_DoneEffectGatherFunctor
 
 // @f4 0x140c71bc0
 namespace ns_MagicTarget_ForEachActiveEffect_FindActiveEffectByIDFunctor {
@@ -10995,7 +11433,7 @@ void MagicTarget_ForEachActiveEffect_KeywordDispelFunctor(Source* source, Arg* a
 }   // namespace ns_MagicTarget_ForEachActiveEffect_KeywordDispelFunctor
 
 // @f4 0x140c71d00
-namespace ns_MagicTarget_ForEachActiveEffect_StartSpellHelpers_SpellEffectGatherFunctor {
+namespace ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
 struct Node {
     char unknown000[0x18];
@@ -11015,18 +11453,18 @@ struct Source {
     virtual Node* Get() = 0;  // vtable +0x38
 };
 
-void BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_SpellEffectGatherFunctor(Node* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget_ForEachActiveEffect_StartSpellHelpers_SpellEffectGatherFunctor(Source* source, Arg* arg)
+void MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor(Source* source, Arg* arg)
 {
     if (Node* node = source->Get()) {
         ++node->busy;
-        BSTArray_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(node, arg);
+        BSTArray_ForEach_SpellEffectGatherFunctor(node, arg);
         --node->busy;
     }
 }
-}   // namespace ns_MagicTarget_ForEachActiveEffect_StartSpellHelpers_SpellEffectGatherFunctor
+}   // namespace ns_MagicTarget_ForEachActiveEffect_SpellEffectGatherFunctor
 
 // @f4 0x140c71d40
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581 {
@@ -11052,7 +11490,7 @@ struct Output {};
 Node* ExtraDataList_GetInstanceData(Owner* owner);
 void* ExtraDataList_GetEnchantment(Owner* owner);
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_8cf0d581(void* target, Output* output);
-void lambda_8cf0d581_operator_call(Output* output, void* value);
+void MagicTarget_lambda_8cf0d581_operator_call(Output* output, void* value);
 
 // Casts the form, passes a target and a value to the output.
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581(TESForm* form, Owner* owner, Node* node, Output* output)
@@ -11072,7 +11510,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581(TESForm* form, O
         if (!value && owner) {
             value = ExtraDataList_GetEnchantment(owner);
         }
-        lambda_8cf0d581_operator_call(output, value);
+        MagicTarget_lambda_8cf0d581_operator_call(output, value);
     }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581
@@ -11137,7 +11575,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(Cls* self, Ar
 }   // namespace ns_BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor
 
 // @f4 0x140c71ee0
-namespace ns_RemoveFirstEqual_MagicTarget {
+namespace ns_RemoveFirstEqual_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 // Removes the first element equal to *item from a BSTArray of pointers; returns whether one was found.
 
 struct PointerArray {
@@ -11145,9 +11583,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Remove_MagicTarget(PointerArray* array, uint32_t index, uint32_t count);
+void BSTArray_Remove_ActiveEffect(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_MagicTarget(PointerArray* array, void* const* item)
+bool RemoveFirstEqual_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(PointerArray* array, void* const* item)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = array->base.size;
@@ -11157,14 +11595,14 @@ bool RemoveFirstEqual_MagicTarget(PointerArray* array, void* const* item)
         }
     }
     if (found != 0xFFFFFFFF) {
-        BSTArray_Remove_MagicTarget(array, found, 1);
+        BSTArray_Remove_ActiveEffect(array, found, 1);
     }
     return found != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqual_MagicTarget
+}   // namespace ns_RemoveFirstEqual_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor
 
 // @f4 0x140c71f50
-namespace ns_RemoveFirstEqual_MagicTarget_2 {
+namespace ns_RemoveFirstEqual_BSTSmartPointer_ActiveEffect {
 // Removes the first element equal to *item from a BSTArray of pointers; returns whether one was found.
 
 struct PointerArray {
@@ -11172,9 +11610,9 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-void BSTArray_Remove_MagicTarget(PointerArray* array, uint32_t index, uint32_t count);
+void BSTArray_Remove_ActiveEffect(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_MagicTarget_2(PointerArray* array, void* const* item)
+bool RemoveFirstEqual_BSTSmartPointer_ActiveEffect(PointerArray* array, void* const* item)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = array->base.size;
@@ -11184,28 +11622,28 @@ bool RemoveFirstEqual_MagicTarget_2(PointerArray* array, void* const* item)
         }
     }
     if (found != 0xFFFFFFFF) {
-        BSTArray_Remove_MagicTarget(array, found, 1);
+        BSTArray_Remove_ActiveEffect(array, found, 1);
     }
     return found != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqual_MagicTarget_2
+}   // namespace ns_RemoveFirstEqual_BSTSmartPointer_ActiveEffect
 
 // @f4 0x140c71fc0
-namespace ns_SortedInsert_MagicTarget {
+namespace ns_SortedInsert_BSTSmartPointer {
 class SortedArray;
 class SortedObject;
 
-extern int32_t FindFirstGreaterEqualSorted_MagicTarget(const SortedArray* entries, SortedObject* const& entry);
-extern void BSTArray_Insert_MagicTarget(SortedArray* entries, uint32_t index, SortedObject* const& entry);
+extern int32_t FindFirstGreaterEqualSorted_BSTSmartPointer(const SortedArray* entries, SortedObject* const& entry);
+extern void BSTArray_Insert_ActiveEffect(SortedArray* entries, uint32_t index, SortedObject* const& entry);
 
-int32_t SortedInsert_MagicTarget(SortedArray* entries, SortedObject* const& entry)
+int32_t SortedInsert_BSTSmartPointer(SortedArray* entries, SortedObject* const& entry)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_MagicTarget(entries, entry);
+    const int32_t index = FindFirstGreaterEqualSorted_BSTSmartPointer(entries, entry);
     if (index != -1)
-        BSTArray_Insert_MagicTarget(entries, index, entry);
+        BSTArray_Insert_ActiveEffect(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_MagicTarget
+}   // namespace ns_SortedInsert_BSTSmartPointer
 
 // @f4 0x140c72000
 namespace ns_BSScrapArray_ActiveEffect_ctor {
@@ -11269,18 +11707,18 @@ ActiveEffectPtrScrapBSTArray* ActiveEffectPtrScrapBSTArray::BSTArray(uint32_t co
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_ctor
 
 // @f4 0x140c720e0
-namespace ns_BSTArray_ctor_MagicTarget {
+namespace ns_BSTArray_ctor_ActiveEffect {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_ctor_MagicTarget(Obj* self)
+Obj* BSTArray_ctor_ActiveEffect(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_ctor_MagicTarget
+}   // namespace ns_BSTArray_ctor_ActiveEffect
 
 // @f4 0x140c72190
 namespace ns_StartSpellHelpers_DoneEffectGatherFunctor_ctor {
@@ -11393,7 +11831,7 @@ void AllocatorArray::BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_dtor
 
 // @f4 0x140c72320
-namespace ns_BSTArray_dtor_MagicTarget {
+namespace ns_BSTArray_dtor_ActiveEffect {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -11410,7 +11848,7 @@ struct RefCountedItemArray {
     BSTArrayBase base;                // 10
 };
 
-void BSTArray_dtor_MagicTarget(RefCountedItemArray* array)
+void BSTArray_dtor_ActiveEffect(RefCountedItemArray* array)
 {
     RefCountedItem** items = static_cast<RefCountedItem**>(array->allocator.data);
     if (items) {
@@ -11430,10 +11868,10 @@ void BSTArray_dtor_MagicTarget(RefCountedItemArray* array)
     BSTArrayBase_dtor(&array->base);
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
-}   // namespace ns_BSTArray_dtor_MagicTarget
+}   // namespace ns_BSTArray_dtor_ActiveEffect
 
 // @f4 0x140c72490
-namespace ns_BSTSmartPointer_operator_assign_MagicTarget {
+namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -11444,11 +11882,11 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* object;
 
-    SmartPointer* BSTSmartPointer_operator_assign_MagicTarget(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const SmartPointer& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MagicTarget(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget(const SmartPointer& other)
 {
     RefCounted* newObject = other.object;
     RefCounted* oldObject = object;
@@ -11466,10 +11904,10 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_MagicTarget(const Sm
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_MagicTarget
+}   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget
 
 // @f4 0x140c724d0
-namespace ns_BSTSmartPointer_operator_assign_ActiveEffect {
+namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2 {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -11480,11 +11918,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_ActiveEffect(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -11496,7 +11934,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActiveEffect(RefObject* other)
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect
+}   // namespace ns_BSTSmartPointer_operator_assign_ActiveEffect_BSTSmartPointerIntrusiveRefCount_MagicTarget_2
 
 // @f4 0x140c72580
 namespace ns_DispelEffectFunctor_operator_call {
@@ -11523,12 +11961,12 @@ struct DispelEffectFunctor
 };
 
 void ActiveEffect_Dispel(void*, int);
-unsigned char GetEffectsDispel_MagicItem(void*, Object*);
+unsigned char GetEffectsDispel(void*, Object*);
 
 int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, Object* arspEffect)
 {
     void* value = arspEffect->m0 ? arspEffect->m0->QEffectSetting() : 0;
-    if (value != 0 && (GetEffectsDispel_MagicItem(value, arspEffect)) != 0)
+    if (value != 0 && (GetEffectsDispel(value, arspEffect)) != 0)
     {
         ActiveEffect_Dispel(arspEffect->m0, apThis->m0);
     }
@@ -11538,7 +11976,7 @@ int DispelEffectFunctor_operator_call(DispelEffectFunctor* apThis, Object* arspE
 
 // @f4 0x140c725d0
 namespace ns_StartSpellHelpers_DoneEffectGatherFunctor_operator_call {
-uint64_t BSTArray_Add_MagicTarget();
+uint64_t BSTArray_Add_ActiveEffect();
 
 uint32_t StartSpellHelpers_DoneEffectGatherFunctor_operator_call(uint64_t arg1, uint64_t arg2)
 {
@@ -11550,7 +11988,7 @@ uint32_t StartSpellHelpers_DoneEffectGatherFunctor_operator_call(uint64_t arg1, 
     if ((static_cast<uint8_t>((value2 >> 0x12)) & 1) == 0) {
         return 1;
     }
-    BSTArray_Add_MagicTarget();
+    BSTArray_Add_ActiveEffect();
     return 1;
 }
 }   // namespace ns_StartSpellHelpers_DoneEffectGatherFunctor_operator_call
@@ -11602,12 +12040,12 @@ struct FindEffectFunctor {
     }
 };
 
-struct FindEffectKeywordOnTargetFunctor_140c72600 : FindEffectFunctor {
+struct LocalFindEffectKeywordOnTargetFunctor : FindEffectFunctor {
     MagicItem* pSpell;
     ForEachResult FindEffectKeywordOnTargetFunctor_operator_call(ActiveEffectPtr& arspEffect);
 };
 
-ForEachResult FindEffectKeywordOnTargetFunctor_140c72600::FindEffectKeywordOnTargetFunctor_operator_call(ActiveEffectPtr& arspEffect)
+ForEachResult LocalFindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor_operator_call(ActiveEffectPtr& arspEffect)
 {
     ForEachResult result = kContinue;
     if (arspEffect.ptr) {
@@ -11868,7 +12306,7 @@ BSContainer::ForEachResult IsSpellTypeTargetFunctor::operator()(const BSTSmartPo
 }   // namespace ns_IsSpellTypeTargetFunctor_operator_call
 
 // @f4 0x140c72780
-namespace ns_KeywordDispelFunctor_operator_call_MagicTarget {
+namespace ns_KeywordDispelFunctor_operator_call_BSTSmartPointer {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void ActiveEffect_Dispel(void* self, bool flag);
 
@@ -11877,7 +12315,7 @@ struct Cls {
     void* unk08;
 };
 
-extern "C" int KeywordDispelFunctor_operator_call_MagicTarget(Cls* self, void** other)
+extern "C" int KeywordDispelFunctor_operator_call_BSTSmartPointer(Cls* self, void** other)
 {
     void* rcx = *other;
     if (rcx != nullptr) {
@@ -11900,7 +12338,7 @@ extern "C" int KeywordDispelFunctor_operator_call_MagicTarget(Cls* self, void** 
     }
     return 1;
 }
-}   // namespace ns_KeywordDispelFunctor_operator_call_MagicTarget
+}   // namespace ns_KeywordDispelFunctor_operator_call_BSTSmartPointer
 
 // @f4 0x140c727f0
 namespace ns_KeywordDispelFunctor_operator_call_BGSKeyword {
@@ -12042,7 +12480,7 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_ca
 
 // @f4 0x140c72940
 namespace ns_StartSpellHelpers_SpellEffectGatherFunctor_operator_call {
-void BSTArray_Add_MagicTarget(char*, char*, char*);
+void BSTArray_Add_ActiveEffect(char*, char*, char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, char* arg1)
@@ -12054,7 +12492,7 @@ uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, ch
         if (value3 == value2) {
             uint8_t value4 = *reinterpret_cast<uint8_t*>((value1 + 0x86));
             if ((value4 & 1) == 0) {
-                BSTArray_Add_MagicTarget(arg0, arg1, value1);
+                BSTArray_Add_ActiveEffect(arg0, arg1, value1);
             }
         }
     }
@@ -12063,7 +12501,7 @@ uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, ch
 }   // namespace ns_StartSpellHelpers_SpellEffectGatherFunctor_operator_call
 
 // @f4 0x140c72970
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_MagicTarget {
+namespace ns_BSTSmartPointer_scalar_deleting_dtor_ActiveEffect {
 extern "C" {
 void MemoryManager_UpdateInitState(void* a, void* b);
 void MemoryManager_Deallocate(void* a, void* b, void* c);
@@ -12081,7 +12519,7 @@ struct Holder {
     RefObj* object;
 };
 
-extern "C" Holder* BSTSmartPointer_scalar_deleting_dtor_MagicTarget(Holder* self, int flag) {
+extern "C" Holder* BSTSmartPointer_scalar_deleting_dtor_ActiveEffect(Holder* self, int flag) {
     RefObj* obj = self->object;
     if (obj) {
         if (_InterlockedDecrement(&obj->refCount) == 0) {
@@ -12096,7 +12534,7 @@ extern "C" Holder* BSTSmartPointer_scalar_deleting_dtor_MagicTarget(Holder* self
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_MagicTarget
+}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_ActiveEffect
 
 // @f4 0x140c729e0
 namespace ns_FindEffectKeywordOnTargetFunctor_scalar_deleting_dtor {
@@ -12239,7 +12677,7 @@ uint32_t BSTArray_ActiveEffect_BSScrapArrayAllocator_Add(ScrapPointerArray* arra
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Add
 
 // @f4 0x140c72b60
-namespace ns_BSTArray_Add_MagicTarget {
+namespace ns_BSTArray_Add_ActiveEffect {
 struct Counted {
     uint64_t field_00;
     uint32_t refCount;
@@ -12250,7 +12688,7 @@ struct CountedArray {
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_Add_MagicTarget(CountedArray* array, Counted** value) {
+uint32_t BSTArray_Add_ActiveEffect(CountedArray* array, Counted** value) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
     if (index != 0xFFFFFFFF) {
@@ -12264,7 +12702,7 @@ uint32_t BSTArray_Add_MagicTarget(CountedArray* array, Counted** value) {
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_MagicTarget
+}   // namespace ns_BSTArray_Add_ActiveEffect
 
 // @f4 0x140c72bf0
 namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_AddUninitialized {
@@ -12286,7 +12724,7 @@ uint32_t ActiveEffectPtrArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x140c72c30
-namespace ns_BSTArray_AddUninitialized_MagicTarget {
+namespace ns_BSTArray_AddUninitialized_ActiveEffect {
 struct BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -12301,7 +12739,7 @@ uint32_t BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray::AddUn
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_MagicTarget
+}   // namespace ns_BSTArray_AddUninitialized_ActiveEffect
 
 // @f4 0x140c72c70
 namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear {
@@ -12330,7 +12768,7 @@ void NiCamera::BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear(bool enable)
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Clear
 
 // @f4 0x140c72ca0
-namespace ns_BSTArray_Clear_MagicTarget {
+namespace ns_BSTArray_Clear_ActiveEffect {
 // Intrusively reference-counted object (count at +8, scalar deleting destructor in slot 0).
 class RefCounted
 {
@@ -12360,13 +12798,13 @@ typedef SmartPointer<RefCounted> Pointer;
 class PointerArray : public BSTArrayHeapAllocator
 {
 public:
-    void BSTArray_Clear_MagicTarget(bool freeMemory);
+    void BSTArray_Clear_ActiveEffect(bool freeMemory);
 
     BSTArrayBase base;      // 0x10
 };
 
 // Releases every element, optionally frees the block, and empties the array.
-void PointerArray::BSTArray_Clear_MagicTarget(bool freeMemory)
+void PointerArray::BSTArray_Clear_ActiveEffect(bool freeMemory)
 {
     Pointer* element = (Pointer*)data;
     if (element)
@@ -12379,10 +12817,10 @@ void PointerArray::BSTArray_Clear_MagicTarget(bool freeMemory)
         base.size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_MagicTarget
+}   // namespace ns_BSTArray_Clear_ActiveEffect
 
 // @f4 0x140c72d60
-namespace ns_BSTArray_DestructItems_MagicTarget {
+namespace ns_BSTArray_DestructItems_ActiveEffect {
 // Reference-counted engine object (NiRefObject layout).
 class NiRefObject
 {
@@ -12410,17 +12848,17 @@ struct RefPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 {
     RefPointer* items() const { return static_cast<RefPointer*>(data); }
 
-    void BSTArray_DestructItems_MagicTarget(uint32_t first, uint32_t count);
+    void BSTArray_DestructItems_ActiveEffect(uint32_t first, uint32_t count);
 };
 
 // Destroys count elements starting at index first.
-void RefPointerArray::BSTArray_DestructItems_MagicTarget(uint32_t first, uint32_t count)
+void RefPointerArray::BSTArray_DestructItems_ActiveEffect(uint32_t first, uint32_t count)
 {
     RefPointer* elements = &items()[first];
     for (uint32_t index = 0; index < count; ++index)
         elements[index].~RefPointer();
 }
-}   // namespace ns_BSTArray_DestructItems_MagicTarget
+}   // namespace ns_BSTArray_DestructItems_ActiveEffect
 
 // @f4 0x140c72dc0
 namespace ns_MagicTarget_GetTargetStatsObject {
@@ -12464,7 +12902,7 @@ bool ScrapPointerArray::BSTArray_ActiveEffect_BSScrapArrayAllocator_InitialReser
 }   // namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140c72e20
-namespace ns_BSTArray_Insert_MagicTarget {
+namespace ns_BSTArray_Insert_ActiveEffect {
 // addr: 0x140c72e20
 // src: PC_PDB_2019 0x140c72e20
 // src: public symbol name BSTArray<BSTSmartPointer<ActiveEffect> >::Insert
@@ -12473,7 +12911,7 @@ namespace ns_BSTArray_Insert_MagicTarget {
 // BSTArrayBase::InsertUninitialized
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
 
-struct ActiveEffect_140c72e20
+struct LocalActiveEffect
 {
     void* vtable;
     long refCount;
@@ -12484,50 +12922,50 @@ struct ActiveEffectPtr
     ActiveEffectPtr(const ActiveEffectPtr& rhs)
     {
         ptr = rhs.ptr;
-        ActiveEffect_140c72e20* p = rhs.ptr;
+        LocalActiveEffect* p = rhs.ptr;
         if (p)
             _InterlockedIncrement(&p->refCount);
     }
 
-    ActiveEffect_140c72e20* ptr;
+    LocalActiveEffect* ptr;
 };
 
 struct ActiveEffectArray
 {
-    bool BSTArray_Insert_MagicTarget(uint32_t aiIndex, const ActiveEffectPtr& aValue);
+    bool BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const ActiveEffectPtr& aValue);
 
     BSTArrayHeapAllocator alloc;
     BSTArrayBase base;
 };
 
-bool ActiveEffectArray::BSTArray_Insert_MagicTarget(uint32_t aiIndex, const ActiveEffectPtr& aValue)
+bool ActiveEffectArray::BSTArray_Insert_ActiveEffect(uint32_t aiIndex, const ActiveEffectPtr& aValue)
 {
     bool inserted = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(ActiveEffectPtr));
     if (inserted)
         new (&((ActiveEffectPtr*)alloc.data)[aiIndex]) ActiveEffectPtr(aValue);
     return inserted;
 }
-}   // namespace ns_BSTArray_Insert_MagicTarget
+}   // namespace ns_BSTArray_Insert_ActiveEffect
 
 // @f4 0x140c72ea0
-namespace ns_BSTArray_InsertUninitialized_MagicTarget {
+namespace ns_BSTArray_InsertUninitialized_ActiveEffect {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_InsertUninitialized_MagicTarget(uint32_t count);
+    void BSTArray_InsertUninitialized_ActiveEffect(uint32_t count);
 };
 
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_MagicTarget(uint32_t count)
+void Array::BSTArray_InsertUninitialized_ActiveEffect(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 8);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_MagicTarget
+}   // namespace ns_BSTArray_InsertUninitialized_ActiveEffect
 
 // @f4 0x140c72ee0
 namespace ns_EnchantmentItem_IsExtendDuration {
@@ -12589,7 +13027,7 @@ bool MagicTarget_MagicTargetIsActor(const MagicTarget*)
 }   // namespace ns_MagicTarget_MagicTargetIsActor
 
 // @f4 0x140c72f70
-namespace ns_BSTArray_MoveItems_MagicTarget {
+namespace ns_BSTArray_MoveItems_ActiveEffect {
 struct BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCount;  // BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>
 
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>
@@ -12602,10 +13040,10 @@ void BSTSmartPointerActiveEffectBSTSmartPointerIntrusiveRefCountArray::MoveItems
 {
     BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 8  /* sizeof(BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>) */);
 }
-}   // namespace ns_BSTArray_MoveItems_MagicTarget
+}   // namespace ns_BSTArray_MoveItems_ActiveEffect
 
 // @f4 0x140c73040
-namespace ns_BSTArray_Remove_MagicTarget {
+namespace ns_BSTArray_Remove_ActiveEffect {
 struct RefCounted {
     virtual void* Destroy(uint32_t flags) = 0;
     uint32_t refCount;
@@ -12625,7 +13063,7 @@ static inline void Release(RefCounted* object)
 }
 
 // Removes a run of reference-counted elements from an array, releasing them.
-void BSTArray_Remove_MagicTarget(RefArray* array, uint32_t index, uint32_t count)
+void BSTArray_Remove_ActiveEffect(RefArray* array, uint32_t index, uint32_t count)
 {
     if (count == array->base.size) {
         RefCounted** item = array->data;
@@ -12646,10 +13084,10 @@ void BSTArray_Remove_MagicTarget(RefArray* array, uint32_t index, uint32_t count
         array->base.size -= count;
     }
 }
-}   // namespace ns_BSTArray_Remove_MagicTarget
+}   // namespace ns_BSTArray_Remove_ActiveEffect
 
 // @f4 0x140c73130
-namespace ns_BSTArray_RemoveAt_MagicTarget {
+namespace ns_BSTArray_RemoveAt_ActiveEffect {
 class ActiveEffect;
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -12698,10 +13136,10 @@ BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
 }
 
 template BSTArrayIterator<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> > BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> >);
-}   // namespace ns_BSTArray_RemoveAt_MagicTarget
+}   // namespace ns_BSTArray_RemoveAt_ActiveEffect
 
 // @f4 0x140c731a0
-namespace ns_BSTArray_RemoveFast_MagicTarget {
+namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator {
 // addr: 0x140fdee10
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
@@ -12737,8 +13175,8 @@ public:
         return Iterator(pData + auiIndex);
     }
 
-    void BSTArray_RemoveFast_u_int_u_int_MagicTarget(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_RemoveFast_MagicTarget(Iterator aWhere);
+    void BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect(unsigned int auiIndex, unsigned int auiHowMany);
+    Iterator BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(Iterator aWhere);
 
     Item* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -12746,17 +13184,17 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_RemoveFast_MagicTarget(Iterator aWhere)
+Iterator Array::BSTArray_RemoveFast_ActiveEffect_BSTArrayIterator(Iterator aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
-    BSTArray_RemoveFast_u_int_u_int_MagicTarget(uiIndex, 1);
+    BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect(uiIndex, 1);
     return At(uiIndex);
 }
-}   // namespace ns_BSTArray_RemoveFast_MagicTarget
+}   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_BSTArrayIterator
 
 // @f4 0x140c73210
-namespace ns_BSTArray_RemoveFast_u_int_u_int_MagicTarget {
-struct _140c73210_Ref {
+namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint {
+struct Ref {
     void* vtbl;
     volatile long refCount;
     void Delete(int d) {
@@ -12765,18 +13203,18 @@ struct _140c73210_Ref {
     }
 };
 
-struct _140c73210_Ptr {
-    _140c73210_Ref* p;
-    ~_140c73210_Ptr() {
-        _140c73210_Ref* r = p;
+struct Ptr {
+    Ref* p;
+    ~Ptr() {
+        Ref* r = p;
         if (r && _InterlockedDecrement(&r->refCount) == 0) {
             r->Delete(1);
         }
     }
 };
 
-struct _140c73210_Arr {
-    _140c73210_Ptr* data;
+struct Arr {
+    Ptr* data;
     uint32_t pad08;
     uint32_t cap;
     uint32_t size;
@@ -12785,17 +13223,17 @@ struct _140c73210_Arr {
     void __fastcall RemoveRange(uint32_t idx, uint32_t count);
 };
 
-void __fastcall _140c73210_Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {
         moveCnt = tail;
     }
-    _140c73210_Ptr* p = &data[idx];
+    Ptr* p = &data[idx];
     if (count) {
         uint64_t i = count;
         do {
-            p->~_140c73210_Ptr();
+            p->~Ptr();
             ++p;
             --i;
         } while (i);
@@ -12803,17 +13241,17 @@ void __fastcall _140c73210_Arr::RemoveRange(uint32_t idx, uint32_t count) {
     ((BSTArrayBase*)&size)->MoveItems(data, idx, size - moveCnt, moveCnt, 8);
     size -= count;
 }
-}   // namespace ns_BSTArray_RemoveFast_u_int_u_int_MagicTarget
+}   // namespace ns_BSTArray_RemoveFast_BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount_uint
 
 // @f4 0x140c732d0
-namespace ns_BSTArray_RemoveLast_MagicTarget {
+namespace ns_BSTArray_RemoveLast_ActiveEffect {
 class DispatchInterface_28 {
 public:
 
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-void BSTArray_RemoveLast_MagicTarget(uint64_t arg1)
+void BSTArray_RemoveLast_ActiveEffect(uint64_t arg1)
 {
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -12827,10 +13265,10 @@ void BSTArray_RemoveLast_MagicTarget(uint64_t arg1)
     }
     *reinterpret_cast<uint32_t*>(arg1 + 0x10) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x10) - 1);
 }
-}   // namespace ns_BSTArray_RemoveLast_MagicTarget
+}   // namespace ns_BSTArray_RemoveLast_ActiveEffect
 
 // @f4 0x140c733a0
-namespace ns_BSTArray_SetSize_MagicTarget {
+namespace ns_BSTArray_SetSize_ActiveEffect {
 // The reference-count policy of BSTSmartPointer: the object carries its own count.  src: RTTI
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -12938,7 +13376,7 @@ bool BSTArray<ActiveEffectPtr, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSiz
 done:
 	return bResult;
 }
-}   // namespace ns_BSTArray_SetSize_MagicTarget
+}   // namespace ns_BSTArray_SetSize_ActiveEffect
 
 // @f4 0x142a96d60
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget {
@@ -12988,64 +13426,64 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_MagicTarget
 
 // @f4 0x142a96df0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget
 
 // @f4 0x142a96e00
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget
 
 // @f4 0x142a96e10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget
 
 // @f4 0x142a96e20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget
 
 // @f4 0x142a96e30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget
 
 // @f4 0x142a96e40
 namespace ns_init_DEG_15_MagicTarget {
@@ -13073,11 +13511,11 @@ void init_DEG_1_MagicTarget()
 // @f4 0x142a96e80
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget {
 extern unsigned char EmptyIdentifierSC_MagicTarget[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MagicTarget, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicTarget, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicTarget
 
@@ -13169,12 +13607,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -13186,46 +13624,46 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicTarget
 
 // @f4 0x142bd56e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicTarget
 
 // @f4 0x142bd56f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MagicTarget
 
 // @f4 0x142bd5700
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicTarget
 
 // @f4 0x142bd5710
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MagicTarget
 
 // @f4 0x142bd5720
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MagicTarget_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicTarget

@@ -16,37 +16,37 @@
 #include "BaseFormComponent.h"
 
 // @f4 0x140669d20
-namespace ns_lambda_3917b636_ctor_BSFaceGenBinaryFile {
+namespace ns_BSFaceGenBinaryFile_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BSFaceGenBinaryFile(unsigned int* self, const unsigned int* source)
+unsigned int* BSFaceGenBinaryFile_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BSFaceGenBinaryFile
+}   // namespace ns_BSFaceGenBinaryFile_lambda_3917b636_ctor
 
 // @f4 0x140669d30
-namespace ns_lambda_3917b636_operator_call_BSFaceGenBinaryFile {
+namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BSFaceGenBinaryFile(uint32_t* key, uint64_t* value) {
+bool BSFaceGenBinaryFile_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BSFaceGenBinaryFile
+}   // namespace ns_BSFaceGenBinaryFile_lambda_3917b636_operator_call
 
 // @f4 0x140669d80
-namespace ns_lambda_4b841932_operator_call_BSFaceGenBinaryFile {
+namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -66,21 +66,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BSFaceGenBinaryFile(void* unused, Record** recordSlot) {
+bool BSFaceGenBinaryFile_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BSFaceGenBinaryFile
+}   // namespace ns_BSFaceGenBinaryFile_lambda_4b841932_operator_call
 
 // @f4 0x140669dd0
 namespace ns_BSResourceFaceGenBinaryFile_ctor {
@@ -97,9 +97,9 @@ uint8_t* InitializeBSResourceFaceGenBinaryFile(uint8_t* fields, const void* path
 }   // namespace ns_BSResourceFaceGenBinaryFile_ctor
 
 // @f4 0x14066a1a0
-namespace ns_BSResourceFaceGenBinaryFile_openForRead_basic_string_char_char_traits_char_allocator_char {
+namespace ns_BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile {
 extern "C" int BSResource_GetOrCreateStream(void* a, void* b, int c, int d);
-extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(void* self, void* a, void* b);
+extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(void* self, void* a, void* b);
 
 struct Cls {
     uint8_t unk00[0x18];
@@ -112,7 +112,7 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" bool BSResourceFaceGenBinaryFile_openForRead_basic_string_char_char_traits_char_allocator_char(Cls* self, Cls* other)
+extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls* self, Cls* other)
 {
     bool result = false;
     void* local = nullptr;
@@ -123,7 +123,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_basic_string_char_char_t
         ptr = other;
     }
     if (BSResource_GetOrCreateStream(ptr, &local, 0, 0) == 0) {
-        result = BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(self, other, &local);
+        result = BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(self, other, &local);
     }
     Ref* rc = static_cast<Ref*>(local);
     if (rc != nullptr) {
@@ -142,7 +142,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_basic_string_char_char_t
     }
     return result;
 }
-}   // namespace ns_BSResourceFaceGenBinaryFile_openForRead_basic_string_char_char_traits_char_allocator_char
+}   // namespace ns_BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile
 
 // @f4 0x14066a250
 namespace ns_BSResourceFaceGenBinaryFile_read {
@@ -214,8 +214,8 @@ struct Str
     uint64_t cap;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(Str* dst, const void* src, uint64_t off, uint64_t count);
-void futSetLastError_lastError(int code, Str* s);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str* dst, const void* src, uint64_t off, uint64_t count);
+void futSetLastError(int code, Str* s);
 
 class BSResourceFaceGenBinaryFile
 {
@@ -247,8 +247,8 @@ bool BSResourceFaceGenBinaryFile::readHeader(void* buffer, uint32_t a, uint32_t 
             s.cap = 0xf;
             s.size = 0;
             s.buf[0] = ok;
-            std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&s, fileName, 0, (uint64_t)-1);
-            futSetLastError_lastError(1, &s);
+            std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&s, fileName, 0, (uint64_t)-1);
+            futSetLastError(1, &s);
             Fail();
         }
         return ok;
@@ -349,37 +349,37 @@ extern "C" int32_t BSResourceFaceGenBinaryFile_GetFileSize(TargetStruct* self)
 }   // namespace ns_BSResourceFaceGenBinaryFile_GetFileSize
 
 // @f4 0x14066a3c0
-namespace ns_lambda_0a8b590b_ctor {
+namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_0a8b590b_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSFaceGenBinaryFile_lambda_0a8b590b_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_0a8b590b_ctor
+}   // namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_ctor
 
 // @f4 0x14066a3d0
-namespace ns_lambda_0a8b590b_operator_call {
+namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_0a8b590b_operator_call(uint32_t* key, uint64_t* value) {
+bool BSFaceGenBinaryFile_lambda_0a8b590b_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_0a8b590b_operator_call
+}   // namespace ns_BSFaceGenBinaryFile_lambda_0a8b590b_operator_call
 
 // @f4 0x14066a460
-namespace ns_lambda_c1c98d0b_operator_call {
+namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -399,24 +399,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_c1c98d0b_operator_call(void* unused, Record** recordSlot) {
+bool BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_c1c98d0b_operator_call
+}   // namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_operator_call
 
 // @f4 0x14066a4b0
-namespace ns_lambda_c1c98d0b_helper_func_cdecl {
+namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -424,29 +424,29 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c1c98d0b_helper_func_cdecl(ManagedObject* const& object)
+bool BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c1c98d0b_helper_func_cdecl
+}   // namespace ns_BSFaceGenBinaryFile_lambda_c1c98d0b_helper_func_cdecl
 
 // @f4 0x14066a520
-namespace ns_std_operator_eq_basic_string_char_char_traits_char_allocator_char_char {
-extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+namespace ns_std_operator_eq_char {
+extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
-bool std_operator_eq_basic_string_char_char_traits_char_allocator_char_char(int64_t argument1,char *argument2)
+bool std_operator_eq_char(int64_t argument1,char *argument2)
 {
   int value1;
   int64_t value2;
@@ -457,10 +457,10 @@ bool std_operator_eq_basic_string_char_char_traits_char_allocator_char_char(int6
   else {
     value2 = strlen(argument2);
   }
-  value1 = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(value2));
+  value1 = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(argument1), (uint64_t)(0), (uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(value2));
   return value1 == 0;
 }
-}   // namespace ns_std_operator_eq_basic_string_char_char_traits_char_allocator_char_char
+}   // namespace ns_std_operator_eq_char
 
 // @f4 0x14066a570
 namespace ns_std_operator_ne {
@@ -474,40 +474,40 @@ struct String
     size_t capacity;     // 0x18
 };
 
-int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64(const String* string, size_t offset, size_t count, const char* text, size_t length); // compare
+int std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(const String* string, size_t offset, size_t count, const char* text, size_t length); // compare
 
 bool String::std_operator_ne(const char* text) const
 {
     size_t length = *text == 0 ? 0 : strlen(text);
-    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64(this, 0, size, text, length) != 0;
+    return std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(this, 0, size, text, length) != 0;
 }
 }   // namespace ns_std_operator_ne
 
 // @f4 0x14066a5e0
-namespace ns_std_Move_char_char_char_char_char {
+namespace ns_std_Move_char_char_BSFaceGenBinaryFile {
 extern "C" void* imp_memmove;
 
-extern "C" void* std_Move_char_char_char_char_char(void* dst, void* src, void* end)
+extern "C" void* std_Move_char_char_BSFaceGenBinaryFile(void* dst, void* src, void* end)
 {
     size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
 }
-}   // namespace ns_std_Move_char_char_char_char_char
+}   // namespace ns_std_Move_char_char_BSFaceGenBinaryFile
 
 // @f4 0x14066a620
-namespace ns_std_Move_char_char_char_char_char_Scalar_ptr_iterator_tag {
+namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag {
 extern "C" void* imp_memmove;
 
-extern "C" void* std_Move_char_char_char_char_char_Scalar_ptr_iterator_tag(void* dst, void* src, void* end)
+extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* dst, void* src, void* end)
 {
     size_t count = reinterpret_cast<uint8_t*>(src) - reinterpret_cast<uint8_t*>(dst);
     void* result = reinterpret_cast<uint8_t*>(end) + count;
     memmove(end, dst, count);
     return result;
 }
-}   // namespace ns_std_Move_char_char_char_char_char_Scalar_ptr_iterator_tag
+}   // namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag
 
 // @f4 0x14066a6b0
 namespace ns_std_vector_char_std_allocator_char_Umove_char_BSFaceGenBinaryFile {
@@ -548,7 +548,7 @@ struct StringStorage
     size_t capacity;
 };
 
-StringStorage& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(StringStorage* destination, const StringStorage& source,
+StringStorage& std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(StringStorage* destination, const StringStorage& source,
                             size_t offset, size_t count);
 
 StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile(StringStorage* destination, const StringStorage& source)
@@ -556,16 +556,16 @@ StringStorage* std_basic_string_char_std_char_traits_char_std_allocator_char_cto
     destination->capacity = StringStorage::InlineCapacity;
     destination->length = 0;
     destination->inlineText[0] = '\0';
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(destination, source, 0, static_cast<size_t>(-1));
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(destination, source, 0, static_cast<size_t>(-1));
     return destination;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_BSFaceGenBinaryFile
 
 // @f4 0x14066a8f0
-namespace ns_std_vector_char_std_allocator_char_ctor_vector_char_allocator_char {
+namespace ns_std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile {
 struct ByteVector
 {
-    ByteVector* std_vector_char_std_allocator_char_ctor_vector_char_allocator_char(const ByteVector* other);
+    ByteVector* std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other);
     bool std_vector_char_std_allocator_char_Buy(uint64_t count) throw();
 
     char* first;        // 0x00
@@ -589,7 +589,7 @@ static char* UninitializedCopy(ConstIterator src, ConstIterator srcEnd, char* de
     return dest;
 }
 
-ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_vector_char_allocator_char(const ByteVector* other)
+ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile(const ByteVector* other)
 {
     first = 0;
     last = 0;
@@ -600,10 +600,10 @@ ByteVector* ByteVector::std_vector_char_std_allocator_char_ctor_vector_char_allo
     }
     return this;
 }
-}   // namespace ns_std_vector_char_std_allocator_char_ctor_vector_char_allocator_char
+}   // namespace ns_std_vector_char_std_allocator_char_ctor_BSFaceGenBinaryFile
 
 // @f4 0x14066a960
-namespace ns_std_vector_char_std_allocator_char_ctor_u_int64 {
+namespace ns_std_vector_char_std_allocator_char_ctor_uint64 {
 struct Object
 {
 	unsigned __int64 u0;
@@ -612,7 +612,7 @@ struct Object
 };
 void std_vector_char_std_allocator_char_resize(Object* apThis);
 
-Object* std_vector_char_std_allocator_char_ctor_u_int64(Object* apThis)
+Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
 {
 	apThis->u0 = 0;
 	apThis->u8 = 0;
@@ -620,7 +620,7 @@ Object* std_vector_char_std_allocator_char_ctor_u_int64(Object* apThis)
 	std_vector_char_std_allocator_char_resize(apThis);
 	return apThis;
 }
-}   // namespace ns_std_vector_char_std_allocator_char_ctor_u_int64
+}   // namespace ns_std_vector_char_std_allocator_char_ctor_uint64
 
 // @f4 0x14066a990
 namespace ns_std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile {
@@ -739,14 +739,14 @@ void FutBinaryFileC_dtor(FutBinaryFileC_dtor_Object* object)
 
 // @f4 0x14066ab10
 namespace ns_std_basic_string_operator_assign_BSFaceGenBinaryFile {
-uint64_t std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(uint64_t, uint64_t, uint32_t, uint64_t);
+uint64_t std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(uint64_t, uint64_t, uint32_t, uint64_t);
 
 uint64_t std_basic_string_operator_assign_BSFaceGenBinaryFile(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (arg1 == arg2) {
         return arg1;
     }
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(arg1, arg2, 0, (arg4 | 0xffffffffffffffffULL));
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(arg1, arg2, 0, (arg4 | 0xffffffffffffffffULL));
     return arg1;
 }
 }   // namespace ns_std_basic_string_operator_assign_BSFaceGenBinaryFile
@@ -869,7 +869,7 @@ struct Object
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern char string_117[];
+extern char str_vector_T_too_long[];
 
 extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t count, unsigned int itemSize, bool aligned);
@@ -889,7 +889,7 @@ bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t count)
         return false;
 
     if (count > (size_t)-1)
-        std::_Xlength_error(string_117);
+        std::_Xlength_error(str_vector_T_too_long);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -908,15 +908,15 @@ bool std_vector_char_std_allocator_char_Buy(Object* vector, size_t count)
 }   // namespace ns_std_vector_char_std_allocator_char_Buy
 
 // @f4 0x14066ae10
-namespace ns_std_Fill_n_char_u_int64_char {
+namespace ns_std_Fill_n_char {
 uint64_t memset_2(uint64_t, int32_t, uint64_t);
 
-uint64_t std_Fill_n_char_u_int64_char(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t std_Fill_n_char(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     memset_2(arg1, static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(arg3))), arg2);
     return arg1 + arg2;
 }
-}   // namespace ns_std_Fill_n_char_u_int64_char
+}   // namespace ns_std_Fill_n_char
 
 // @f4 0x14066afa0
 namespace ns_std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile {
@@ -1034,9 +1034,9 @@ void Vector::std_vector_char_std_allocator_char_clear()
 }   // namespace ns_std_vector_char_std_allocator_char_clear
 
 // @f4 0x14066b130
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_char {
+namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFaceGenBinaryFile {
 // Forwards the string and its length.  src: traced callee
-extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64(void* self, int iMode, void* pField10,
+extern "C" void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(void* self, int iMode, void* pField10,
                               const char* pString, size_t uLength);
 
 // The object holding the target field.  src: reasoned name
@@ -1046,7 +1046,7 @@ struct Self {
 };
 
 // Forwards the string with its length.  src: reasoned name
-void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_char(Self* self, const char* pString)
+void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFaceGenBinaryFile(Self* self, const char* pString)
 {
     size_t uLength;
 
@@ -1055,13 +1055,13 @@ void std_basic_string_char_std_char_traits_char_std_allocator_char_compare_char(
     else
         uLength = strlen(pString);
 
-    std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64(self, 0, self->m_pField10, pString, uLength);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64(self, 0, self->m_pField10, pString, uLength);
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_char
+}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_BSFaceGenBinaryFile
 
 // @f4 0x14066b170
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64 {
-extern const char string_107[];  // "invalid string position"
+namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64 {
+extern const char str_invalid_string_position[];  // "invalid string position"
 
 extern "C" int memcmp_2(const char* a, const char* b, size_t n);
 
@@ -1090,7 +1090,7 @@ int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::comp
 {
     size_t mysize = this->size;
     if (mysize < offset)
-        std::_Xout_of_range(string_107);
+        std::_Xout_of_range(str_invalid_string_position);
 
     if (mysize - offset < length)
         length = mysize - offset;
@@ -1101,7 +1101,7 @@ int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::comp
     size_t ans = n == 0 ? 0 : memcmp_2(data + offset, other, n);
     return ans != 0 ? static_cast<int>(ans) : (length < count ? -1 : (length == count ? 0 : 1));
 }
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_u_int64_u_int64_char_u_int64
+}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64
 
 // @f4 0x14066b250
 namespace ns_std_vector_char_std_allocator_char_erase {
@@ -1168,50 +1168,50 @@ bool Object::FutBinaryFileC_valid()
 }   // namespace ns_FutBinaryFileC_valid
 
 // @f4 0x142a53220
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
 // @f4 0x142a53230
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile
 
 // @f4 0x142a53240
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile {
 extern unsigned char EmptyIdentifierSC_BSFaceGenBinaryFile[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSFaceGenBinaryFile, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSFaceGenBinaryFile, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile
 
 // @f4 0x142bb6f20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile
 
 // @f4 0x142bb6f30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSFaceGenBinaryFile_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile

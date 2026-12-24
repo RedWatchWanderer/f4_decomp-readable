@@ -187,12 +187,12 @@ public:
 };
 extern float fDownSample1024[];
 extern void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceShaderParam *);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float_int(ImageSpaceShaderParam *, int, float *, int);
-extern void ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(ImageSpaceEffect *, int, ImageSpaceEffect *,
+extern void ImageSpaceShaderParam_SetPixelConstant_3(ImageSpaceShaderParam *, int, float *, int);
+extern void ImageSpaceEffect_SetEffect(ImageSpaceEffect *, int, ImageSpaceEffect *,
                           ImageSpaceEffectParam *, int);
-extern void ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(ImageSpaceEffect *, int, int, int);
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(ImageSpaceEffect *, int, int, int, int, int);
-extern void ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_2(ImageSpaceEffect *, int, int, int, int, int, int,
+extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffect *, int, int, int);
+extern void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffect *, int, int, int, int, int);
+extern void ImageSpaceEffect_SetEffectInputs_3(ImageSpaceEffect *, int, int, int, int, int, int,
                           int);
 // src: PC_PDB_2019 0x1428d0a40
 void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager *apManager,
@@ -203,25 +203,25 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager *apManager,
   ImageSpaceShader *shader =
       static_cast<ImageSpaceShader *>(apManager->pEffectList.data[102]);
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
-  ImageSpaceShaderParam_SetPixelConstant_int_float_int(param, 2, fDownSample1024, 64);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 0, shader, param, 2);
+  ImageSpaceShaderParam_SetPixelConstant_3(param, 2, fDownSample1024, 64);
+  ImageSpaceEffect_SetEffect(this, 0, shader, param, 2);
   pEffectParamList.SetAt(0, param);
-  ImageSpaceEffect_SetEffectInputs_int_int_BSGraphics_TextureFilterMode(this, 0, 1, 1);
+  ImageSpaceEffect_SetEffectInputs(this, 0, 1, 1);
   pEffectParamList.SetAt(1, 0);
-  ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect(this, 1, 2, 3, 0, 0);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 1, apManager->pEffectList.data[25], 0, 2);
+  ImageSpaceEffect_SetEffectInputs_2(this, 1, 2, 3, 0, 0);
+  ImageSpaceEffect_SetEffect(this, 1, apManager->pEffectList.data[25], 0, 2);
   param = new ImageSpaceShaderParam;
   shader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[86]);
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(2, param);
-  ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_2(this, 2, 1, 2, 4, 0, 1, 0);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 2, shader, param, 0);
+  ImageSpaceEffect_SetEffectInputs_3(this, 2, 1, 2, 4, 0, 1, 0);
+  ImageSpaceEffect_SetEffect(this, 2, shader, param, 0);
   param = new ImageSpaceShaderParam;
   shader = static_cast<ImageSpaceShader *>(apManager->pEffectList.data[87]);
   ImageSpaceShaderParam_ResizeConstantGroup(param, shader->vertexConstants - 1, shader->pixelConstants);
   pEffectParamList.SetAt(4, param);
-  ImageSpaceEffect_SetEffectInputs_ImageSpaceEffect_2(this, 4, 1, 2, 4, 3, 1, 0);
-  ImageSpaceEffect_SetEffect_int_ImageSpaceEffect_ImageSpaceEffectParam_int(this, 4, shader, param, 0);
+  ImageSpaceEffect_SetEffectInputs_3(this, 4, 1, 2, 4, 3, 1, 0);
+  ImageSpaceEffect_SetEffect(this, 4, shader, param, 0);
 }
 }   // namespace ns_ImageSpaceEffectDepthOfField_Setup
 

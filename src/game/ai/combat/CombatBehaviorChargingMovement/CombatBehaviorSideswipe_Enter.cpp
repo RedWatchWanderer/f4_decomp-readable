@@ -537,13 +537,13 @@ struct BSTScatterTableTraits
 {
 };
 
-extern void* BSTScatterTableKernel_deadbeef_172;
+extern void* BSTScatterTableKernel_deadbeef_BSTTuple_uchar;
 
 template <class TRAITS>
 struct BSTScatterTableBase
 {
     __forceinline BSTScatterTableBase()
-        : pEntries(&BSTScatterTableKernel_deadbeef_172), uiCapacity(0), uiFreeCount(0), uiFreeIndex(0), uiPad020(0)
+        : pEntries(&BSTScatterTableKernel_deadbeef_BSTTuple_uchar), uiCapacity(0), uiFreeCount(0), uiFreeIndex(0), uiPad020(0)
     {
     }
 

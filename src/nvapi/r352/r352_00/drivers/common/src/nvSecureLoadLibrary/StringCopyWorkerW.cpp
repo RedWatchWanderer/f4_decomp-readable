@@ -1,7 +1,7 @@
 #include "f4_common.h"
 
 // src: reasoned name: the Windows SDK strsafe.h worker StringCopyWorkerW, compiled into nvapi.lib
-long StringCopyWorkerW_nvSecureLoadLibrary(wchar_t* pszDest, size_t cchDest, size_t* pcchNewDestLength, const wchar_t* pszSrc, size_t cchToCopy)
+long StringCopyWorkerW(wchar_t* pszDest, size_t cchDest, size_t* pcchNewDestLength, const wchar_t* pszSrc, size_t cchToCopy)
 {
     long hr = 0;
     size_t cchNewDestLength = 0;

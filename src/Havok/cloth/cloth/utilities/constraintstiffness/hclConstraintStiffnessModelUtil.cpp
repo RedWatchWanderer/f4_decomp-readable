@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // @f4 0x141dd9c90
-namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil {
+namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance {
 struct EffectParams {
     uint8_t unk000[0x1cc];
     int mode;
@@ -11,7 +11,7 @@ struct EffectParams {
     float valueB;
 };
 
-void hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil(EffectParams* params, int mode, float valueA, float valueB)
+void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(EffectParams* params, int mode, float valueA, float valueB)
 {
     params->mode = mode;
     if (mode == 1) {
@@ -22,13 +22,13 @@ void hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessMod
         params->valueB = valueB;
     }
 }
-}   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil
+}   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance
 
 // @f4 0x141dd9cd0
-namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil_2 {
+namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance {
 struct EffectParams;
 
-void hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil(EffectParams* params, int a, float b, float c);
+void hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(EffectParams* params, int a, float b, float c);
 
 struct Group
 {
@@ -36,12 +36,12 @@ struct Group
     EffectParams** items;     // 0x20
     int count;                          // 0x28
 
-    void hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil_2(int a, float b, float c);
+    void hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c);
 };
 
-void Group::hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil_2(int a, float b, float c)
+void Group::hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance(int a, float b, float c)
 {
     for (int i = 0; i < count; ++i)
-        hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil(items[i], a, b, c);
+        hclConstraintStiffnessModelUtil_setStiffnessModel_hclSimClothInstance(items[i], a, b, c);
 }
-}   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclConstraintStiffnessModelUtil_2
+}   // namespace ns_hclConstraintStiffnessModelUtil_setStiffnessModel_hclClothInstance

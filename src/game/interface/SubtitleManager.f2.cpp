@@ -64,7 +64,7 @@ int SubtitleManager_operator_call(SubtitleManager const* obj, SubtitleInfo const
 }   // namespace ns_SubtitleManager_operator_call
 
 // @f4 0x1412b3e20
-namespace ns_ArrayPartitionRecursive_SubtitleManager {
+namespace ns_ArrayPartitionRecursive_SubtitleInfo {
 extern const float real_38d1b717;
 
 struct SubtitleInfo {
@@ -134,4 +134,4 @@ unsigned ArrayPartitionRecursive(BSTArray<SubtitleInfo, BSTArrayHeapAllocator>& 
                 sizeof(temporary));
   return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_SubtitleManager
+}   // namespace ns_ArrayPartitionRecursive_SubtitleInfo

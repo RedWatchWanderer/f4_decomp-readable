@@ -11,7 +11,7 @@
 #include <new>
 
 // @f4 0x1404eaed0
-namespace ns_ScriptCompiler_MessageBoxCompile_TESScriptCompiler {
+namespace ns_ScriptCompiler_MessageBoxCompile_bool {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -81,7 +81,7 @@ struct ScriptToken {
 
 extern int ScriptCompiler_GetNextWord(ScriptCompileData *, ScriptToken *, const char *, unsigned &, bool, bool);
 extern void ScriptCompiler_ScriptError(ScriptCompileData *, const char *, ...);
-extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(ScriptCompileData *, ScriptToken *, bool, bool);
+extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData *, ScriptToken *, bool, bool);
 extern bool TESScript_IsAnInteger(char *);
 
 struct DiagnosticName {
@@ -133,7 +133,7 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
             ScriptCompiler_ScriptError(apCompileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!", apParameters->name);
             return false;
         }
-        if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD_bool_bool(apCompileData, &word, false, false) || word.reference == 0) {
+        if (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, &word, false, false) || word.reference == 0) {
             ScriptCompiler_ScriptError(apCompileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!",
                           DiagnosticName(word.text).text, apParameters->name);
             return false;
@@ -248,7 +248,7 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     }
     return true;
 }
-}   // namespace ns_ScriptCompiler_MessageBoxCompile_TESScriptCompiler
+}   // namespace ns_ScriptCompiler_MessageBoxCompile_bool
 
 // @f4 0x1404eb9d0
 namespace ns_ScriptCompiler_CompileLine {
@@ -374,14 +374,14 @@ static inline char *CleanLine(const char *apSource, char *apDest) {
   return apDest;
 }
 extern SCRIPT_FUNCTION scriptBlocks[36];
-extern SCRIPT_FUNCTION scriptConsole_2[0x209];
+extern SCRIPT_FUNCTION scriptConsole[0x209];
 extern SCRIPT_FUNCTION scriptFunctions_2[0x332];
 extern const char *expressionErrors[];
 // Output offset of the open block, or zero outside a block.
 static unsigned int ibeginEndJumpOffset;
 static inline SCRIPT_FUNCTION *GetFunction(int aiCode) {
   if (aiCode >= 0x100 && aiCode <= 0x308)
-    return &scriptConsole_2[aiCode - 0x100];
+    return &scriptConsole[aiCode - 0x100];
   if (aiCode >= 0x1000 && aiCode <= 0x1331)
     return &scriptFunctions_2[aiCode - 0x1000];
   return 0;

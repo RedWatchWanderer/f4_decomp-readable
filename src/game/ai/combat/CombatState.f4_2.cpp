@@ -1,312 +1,315 @@
 // Functions of game/ai/combat/CombatState in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 #include "BSTArray.h"
-#include "BSScrapArray.h"
-#include "NiRefObject.h"
 
-// @f4 0x14108db50
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_CombatState_UpdateAnticipatedThreats {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x141090510
+namespace ns_CombatEventSource_NotifyInternal_CombatNewThreatEvent {
+struct Callback;
+struct CallbackTable;
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void DecRefCount()
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
+bool CombatEventSource_IsRegistered_CombatNewThreatEvent(CallbackTable* table, Callback* callback);
+
+extern uint32_t CombatEventT_CombatNewThreatEvent_uiEventID;
+
+// Holds a spin lock for the life of the object.
+struct ScopedLock {
+    ScopedLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, NULL); }
+
+    ~ScopedLock()
     {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-};
-
-class Actor
-{
-public:
-    unsigned char pad00[0x20];
-    BSHandleRefObject refObj;
-};
-
-class HandleManager;
-
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle
-{
-public:
-    BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& arRhs) : uiHandle(arRhs.uiHandle) {}
-    unsigned int uiHandle;
-};
-
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
-
-typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
-extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
-
-// A smart pointer that releases its object when it goes away
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    bool operator==(const NiPointer& arRhs) const { return m_pObject == arRhs.m_pObject; }
-    T* m_pObject;
-};
-
-// CombatHandlePtr releases an actor itself, through the actor's handle reference object
-template <>
-class NiPointer<Actor>
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    Actor* m_pObject;
-};
-
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPtr);
-};
-
-template <class T>
-class CombatHandlePtrProxy
-{
-public:
-    T* pObject;
-    BSPointerHandle<T> hObject;
-
-    CombatHandlePtrProxy(T* apCached, const BSPointerHandle<T>& arHandle)
-        : pObject(apCached)
-        , hObject(apCached ? BSUntypedPointerHandle_21_5_hNull : arHandle)
-    {}
-};
-
-template <class T>
-struct CombatHandlePair
-{
-    NiPointer<T> spObject;
-    T* pObject;
-};
-
-template <class T>
-class CombatHandlePtr
-{
-public:
-    CombatHandlePair<T> m_pair;
-
-    static __forceinline CombatHandlePair<T> Resolve(const CombatHandlePtrProxy<T>& arProxy)
-    {
-        CombatHandlePair<T> pair;
-        pair.spObject.m_pObject = 0;
-        if (arProxy.hObject.uiHandle != 0)
-        {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hObject, pair.spObject);
-            pair.pObject = pair.spObject.m_pObject;
-        }
-        else
-        {
-            pair.pObject = arProxy.pObject;
-        }
-        return pair;
-    }
-
-    CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
-        : m_pair(Resolve(arProxy))
-    {}
-
-    ~CombatHandlePtr()
-    {
-        if (m_pair.spObject.m_pObject)
-            m_pair.spObject.m_pObject->refObj.DecRefCount();
-    }
-
-    T* get() const { return m_pair.pObject; }
-};
-
-// The engine's dynamic array with the element destructors and the allocator release of its Clear and destructor
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-
-    void Clear(bool abFreeMemory = false)
-    {
-        if (data)
-        {
-            T* pData = static_cast<T*>(data);
-            const unsigned int uiSize = size;
-            for (unsigned int uiIndex = 0; uiIndex < uiSize; uiIndex++)
-                pData[uiIndex].~T();
-            if (abFreeMemory)
-                Allocator::Deallocate();
-            size = 0;
-        }
-    }
-
-    ~BSTArray()
-    {
-        Clear(true);
-    }
-
-    // The position of the item apItem points to, or false when it is not in the array
-    template <class TO>
-    __forceinline bool GetIndexOf(const TO* apItem, unsigned int& arIndex) const
-    {
-        arIndex = -1;
-        for (unsigned int uiIndex = 0; uiIndex < size && arIndex == -1; uiIndex++)
-        {
-            if (static_cast<const T*>(data)[uiIndex].m_pObject == apItem)
-                arIndex = uiIndex;
-        }
-        return arIndex != -1;
-    }
-
-    template <class T2, class Allocator2>
-    bool CopyTo(BSTArray<T2, Allocator2>& arDestination) const;
-};
-
-// The same array on the scrap heap
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
-{
-};
-
-struct AITimeStamp
-{
-    float fTimeStamp;
-};
-
-struct AITimer
-{
-    float fStartTime;
-    float fTargetTime;
-};
-
-class CombatThreat : public NiRefObject
-{
-public:
-    unsigned int uiThreatID;
-    unsigned int hThreatRef;
-    unsigned char pad18[0x30];
-    AITimeStamp fStartTimeStamp;
-};
-
-class CombatNewThreatEvent
-{
-public:
-    AITimeStamp fStartTime;
-
-    CombatNewThreatEvent() {}
-    CombatNewThreatEvent(const AITimeStamp& arStartTime) : fStartTime(arStartTime) {}
-};
-
-class CombatThreatMap;
-extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_46;
-extern const float fCombatThreatAnticipateTime_uValue_str;
-
-class CombatThreatMap
-{
-public:
-    static CombatThreatMap* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_46; }
-
-    unsigned char pad00[0x14];
-    volatile unsigned int uiFree;
-    unsigned int uiSize;
-
-    float FindAnticipatedThreats(Actor* apAttacker, float afArg2, float afArg3, BSScrapArray<NiPointer<CombatThreat>>& arThreats, const CombatThreat* apPrevThreat) const;
-};
-
-class CombatEventSource
-{
-protected:
-    template <class T>
-    bool NotifyInternal(T& arEvent);
-
-    friend class CombatState;
-};
-
-class CombatController : public CombatEventSource
-{
-public:
-    unsigned char pad08[0x68];
-    ActorHandle hAttacker;
-    unsigned char pad6c[0x10c];
-    NiPointer<Actor> spCachedAttacker;
-
-    ActorHandle GetAttackerHandle() const { return hAttacker; }
-
-    CombatHandlePtrProxy<Actor> GetAttacker() const
-    {
-        return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, GetAttackerHandle());
-    }
-};
-
-class CombatState
-{
-public:
-    unsigned char pad00[0x18];
-    CombatController* pCombatController;
-    unsigned char pad20[0x5c];
-    float fThreatScore;
-    BSTArray<NiPointer<CombatThreat> > AnticipatedThreatArray;
-    unsigned char pad98[0x18];
-    AITimer ThreatRatioUpdateTimer;
-    AITimer ThreatUpdateTimer;
-
-    void UpdateAnticipatedThreats();
-};
-
-// src: PC_PDB_2019 0x14108db50
-void CombatState::UpdateAnticipatedThreats()
-{
-    CombatThreatMap* pThreatMap = CombatThreatMap::GetSingleton();
-    if (CombatThreatMap::GetSingleton()->uiFree != pThreatMap->uiSize)
-    {
-        CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
-        BSScrapArray<NiPointer<CombatThreat>> threatArray;
-        fThreatScore = CombatThreatMap::GetSingleton()->FindAnticipatedThreats(spattacker.get(), 0.0f, fCombatThreatAnticipateTime_uValue_str, threatArray, 0);
-        bool bFound = false;
-        CombatNewThreatEvent event;
-        const unsigned int uiCount = threatArray.size;
-        if (uiCount > AnticipatedThreatArray.size)
-        {
-            bFound = true;
-        }
-        else
-        {
-            for (unsigned int i = 0; i < uiCount && !bFound; i++)
-            {
-                CombatThreat* pThreat = threatArray[i].m_pObject;
-                event.fStartTime = pThreat->fStartTimeStamp;
-                unsigned int uiIndex;
-                bFound = event.fStartTime.fTimeStamp > ThreatUpdateTimer.fStartTime || !AnticipatedThreatArray.GetIndexOf(pThreat, uiIndex);
+        if (lock) {
+            uint32_t lockCount = lock->lockCount;
+            if (lockCount - 1 == 0) {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
             }
         }
-        threatArray.CopyTo(AnticipatedThreatArray);
-        if (bFound)
-        {
-            pCombatController->NotifyInternal<const CombatNewThreatEvent>(event);
+    }
+
+    BSSpinLock* lock;
+};
+
+// One registered callback: two words of context and the function to call.
+struct Callback {
+    void* field_00;
+    void* field_08;
+    void (*function)(Callback* callback, void* argument);
+};
+
+// An array of callbacks with room for 16 in place before it uses the heap.
+struct CallbackArray {
+    struct Allocator {
+        Allocator() : capacity(0), local(1) {}
+
+        uint32_t capacity : 31;
+        uint32_t local : 1;
+        union {
+            Callback* heap;
+            Callback buffer[16];
+        };
+    };
+
+    CallbackArray() { BSTArrayBase_ctor(&base); }
+
+    ~CallbackArray()
+    {
+        if (data()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
+
+    Callback* data() { return allocator.local ? allocator.buffer : allocator.heap; }
+
+    Allocator allocator;
+    BSTArrayBase base;
+};
+
+// One bucket entry of the key-to-list table.
+struct TableEntry {
+    uint32_t key;
+    void* value;
+    TableEntry* next;
+};
+
+// The result of a lookup: the entry and whether there was one.
+struct TableLookup {
+    TableEntry* entry;
+    bool found;
+};
+
+struct CallbackTable {
+    uint8_t field_00[0xc];
+    uint32_t capacity;
+    uint8_t field_10[0x8];
+    TableEntry* sentinel;
+    uint8_t field_20[0x8];
+    TableEntry* entries;
+    BSSpinLock lock;
+    uint32_t enabledMask;
+    uint32_t stamp;
+
+    TableEntry* entryFor(uint32_t key, uint32_t hash)
+    {
+        TableEntry* result = NULL;
+        if (entries) {
+            TableEntry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return result;
+    }
+
+    TableLookup find(uint32_t key, uint32_t hash)
+    {
+        TableLookup result;
+        result.entry = entryFor(key, hash);
+        result.found = result.entry != NULL;
+        return result;
+    }
+};
+
+// Calls every callback registered under the current key, under the table's lock.
+bool CombatEventSource_NotifyInternal_CombatNewThreatEvent(CallbackTable* table, void* argument)
+{
+    bool called = false;
+    if ((table->enabledMask & (1 << CombatEventT_CombatNewThreatEvent_uiEventID)) > 0) {
+        ScopedLock guard(&table->lock);
+
+        uint32_t key = CombatEventT_CombatNewThreatEvent_uiEventID;
+        uint32_t stamp = table->stamp;
+        uint32_t hash;
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
+
+        TableLookup found = table->find(key, hash);
+        if (found.found) {
+            void* list = found.entry->value;
+            CallbackArray callbacks;
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
+
+            for (uint32_t i = 0; i < callbacks.base.size; ++i) {
+                Callback* callback = &callbacks.data()[i];
+                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatNewThreatEvent(table, callback)) {
+                    callback->function(callback, argument);
+                    called = true;
+                }
+            }
         }
     }
-    else
-    {
-        AnticipatedThreatArray.Clear();
-    }
+    return called;
 }
-}   // namespace ns_CombatState_UpdateAnticipatedThreats
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_CombatEventSource_NotifyInternal_CombatNewThreatEvent
+
+// @f4 0x141090700
+namespace ns_CombatEventSource_NotifyInternal_CombatUnreachableTargetAddedEvent {
+struct Callback;
+struct CallbackTable;
+
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
+bool CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent(CallbackTable* table, Callback* callback);
+
+extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
+
+// Holds a spin lock for the life of the object.
+struct ScopedLock {
+    ScopedLock(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, NULL); }
+
+    ~ScopedLock()
+    {
+        if (lock) {
+            uint32_t lockCount = lock->lockCount;
+            if (lockCount - 1 == 0) {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+// One registered callback: two words of context and the function to call.
+struct Callback {
+    void* field_00;
+    void* field_08;
+    void (*function)(Callback* callback, void* argument);
+};
+
+// An array of callbacks with room for 16 in place before it uses the heap.
+struct CallbackArray {
+    struct Allocator {
+        Allocator() : capacity(0), local(1) {}
+
+        uint32_t capacity : 31;
+        uint32_t local : 1;
+        union {
+            Callback* heap;
+            Callback buffer[16];
+        };
+    };
+
+    CallbackArray() { BSTArrayBase_ctor(&base); }
+
+    ~CallbackArray()
+    {
+        if (data()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
+
+    Callback* data() { return allocator.local ? allocator.buffer : allocator.heap; }
+
+    Allocator allocator;
+    BSTArrayBase base;
+};
+
+// One bucket entry of the key-to-list table.
+struct TableEntry {
+    uint32_t key;
+    void* value;
+    TableEntry* next;
+};
+
+// The result of a lookup: the entry and whether there was one.
+struct TableLookup {
+    TableEntry* entry;
+    bool found;
+};
+
+struct CallbackTable {
+    uint8_t field_00[0xc];
+    uint32_t capacity;
+    uint8_t field_10[0x8];
+    TableEntry* sentinel;
+    uint8_t field_20[0x8];
+    TableEntry* entries;
+    BSSpinLock lock;
+    uint32_t enabledMask;
+    uint32_t stamp;
+
+    TableEntry* entryFor(uint32_t key, uint32_t hash)
+    {
+        TableEntry* result = NULL;
+        if (entries) {
+            TableEntry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return result;
+    }
+
+    TableLookup find(uint32_t key, uint32_t hash)
+    {
+        TableLookup result;
+        result.entry = entryFor(key, hash);
+        result.found = result.entry != NULL;
+        return result;
+    }
+};
+
+// Calls every callback registered under the current key, under the table's lock.
+bool CombatEventSource_NotifyInternal_CombatUnreachableTargetAddedEvent(CallbackTable* table, void* argument)
+{
+    bool called = false;
+    if ((table->enabledMask & (1 << CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID)) > 0) {
+        ScopedLock guard(&table->lock);
+
+        uint32_t key = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
+        uint32_t stamp = table->stamp;
+        uint32_t hash;
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
+
+        TableLookup found = table->find(key, hash);
+        if (found.found) {
+            void* list = found.entry->value;
+            CallbackArray callbacks;
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
+
+            for (uint32_t i = 0; i < callbacks.base.size; ++i) {
+                Callback* callback = &callbacks.data()[i];
+                if (table->stamp == stamp || CombatEventSource_IsRegistered_CombatUnreachableTargetAddedEvent(table, callback)) {
+                    callback->function(callback, argument);
+                    called = true;
+                }
+            }
+        }
+    }
+    return called;
+}
+}   // namespace ns_CombatEventSource_NotifyInternal_CombatUnreachableTargetAddedEvent

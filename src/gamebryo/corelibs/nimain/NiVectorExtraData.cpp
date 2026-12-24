@@ -182,7 +182,7 @@ void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& stream)
 
 // @f4 0x141bd8150
 namespace ns_NiVectorExtraData_ctor_float {
-extern "C" void NiExtraData_ctor_void(void* self);
+extern "C" void NiExtraData_ctor(void* self);
 extern "C" void* NiVectorExtraData_vftable;
 
 struct NiVectorExtraData {
@@ -197,7 +197,7 @@ struct NiVectorExtraData {
 
 extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* self, const uint32_t* src)
 {
-    NiExtraData_ctor_void(self);
+    NiExtraData_ctor(self);
     self->vtable = &NiVectorExtraData_vftable;
     self->unk18 = src[0];
     self->unk1c = src[1];
@@ -230,11 +230,11 @@ struct Arg1
 };
 
 extern void* NiVectorExtraData_vftable[];
-void NiExtraData_ctor_void();
+void NiExtraData_ctor();
 
 Object* NiVectorExtraData_ctor_NiPoint3(Object* apThis, Arg1* apArg1)
 {
-	NiExtraData_ctor_void();
+	NiExtraData_ctor();
 	apThis->pVtable = NiVectorExtraData_vftable;
 	float v0 = apArg1->f0;
 	float v1 = apArg1->f4;
@@ -248,7 +248,7 @@ Object* NiVectorExtraData_ctor_NiPoint3(Object* apThis, Arg1* apArg1)
 }   // namespace ns_NiVectorExtraData_ctor_NiPoint3
 
 // @f4 0x141bd8240
-namespace ns_NiVectorExtraData_ctor_void {
+namespace ns_NiVectorExtraData_ctor {
 struct Object
 {
 	void** pVtable;
@@ -257,17 +257,17 @@ struct Object
 	unsigned __int64 u20;
 };
 extern void* NiVectorExtraData_vftable[];
-void NiExtraData_ctor_void(Object* apThis);
+void NiExtraData_ctor(Object* apThis);
 
-Object* NiVectorExtraData_ctor_void(Object* apThis)
+Object* NiVectorExtraData_ctor(Object* apThis)
 {
-	NiExtraData_ctor_void(apThis);
+	NiExtraData_ctor(apThis);
 	apThis->pVtable = NiVectorExtraData_vftable;
 	apThis->u20 = 0;
 	apThis->u18 = 0;
 	return apThis;
 }
-}   // namespace ns_NiVectorExtraData_ctor_void
+}   // namespace ns_NiVectorExtraData_ctor
 
 // @f4 0x141bd82a0
 namespace ns_NiVectorExtraData_scalar_deleting_dtor {

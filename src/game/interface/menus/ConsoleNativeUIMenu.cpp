@@ -16,8 +16,8 @@ struct Object
 	unsigned char ue0;
 };
 
-extern void* ConsoleNativeUIMenu_vftable[];
-extern void* ConsoleNativeUIMenu_vftable_2[];
+extern void* ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler[];
+extern void* ConsoleNativeUIMenu_vftable_BSInputEventUser[];
 void GameMenuBase_ctor();
 
 Object* ConsoleNativeUIMenu_ctor(Object* apThis)
@@ -25,8 +25,8 @@ Object* ConsoleNativeUIMenu_ctor(Object* apThis)
 	GameMenuBase_ctor();
 	apThis->u58 = apThis->u58 | 1;
 	apThis->ue0 = 0;
-	apThis->pVtable = ConsoleNativeUIMenu_vftable;
-	apThis->pVtable10 = ConsoleNativeUIMenu_vftable_2;
+	apThis->pVtable = ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler;
+	apThis->pVtable10 = ConsoleNativeUIMenu_vftable_BSInputEventUser;
 	return apThis;
 }
 }   // namespace ns_ConsoleNativeUIMenu_ctor
@@ -61,7 +61,7 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* arg0, char* arg1)
 // @f4 0x1412633b0
 namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor {
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 void* UI_ctor(void* arg);
 void UI_RegisterMenu(void* registry, const char* name, void* callback, void* userData);
@@ -71,11 +71,11 @@ struct Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ct
 
 Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor(Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* self, void* userData)
 {
-    void* registry = BSTSingletonSDMBase_pinstanceS_26;
+    void* registry = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (!registry)
     {
         registry = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = registry;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = registry;
     }
     UI_RegisterMenu(registry, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, userData);
     return self;
@@ -103,16 +103,16 @@ struct ConsoleNativeUIMenu {
 };
 
 // vtables of ConsoleNativeUIMenu and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const ConsoleNativeUIMenu_vftable[];
-extern const void* const ConsoleNativeUIMenu_vftable_2[];
+extern const void* const ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler[];
+extern const void* const ConsoleNativeUIMenu_vftable_BSInputEventUser[];
 // GameMenuBase destructor
 void GameMenuBase_dtor(ConsoleNativeUIMenu* menu);
 
 // src: RTTI: scalar deleting destructor of ConsoleNativeUIMenu (vtable slot 0)
 ConsoleNativeUIMenu* ConsoleNativeUIMenu_ScalarDeletingDestructor(ConsoleNativeUIMenu* menu, uint32_t flags)
 {
-    menu->vtable = ConsoleNativeUIMenu_vftable;
-    menu->inputEventUserVtable = ConsoleNativeUIMenu_vftable_2;
+    menu->vtable = ConsoleNativeUIMenu_vftable_SWFToCodeFunctionHandler;
+    menu->inputEventUserVtable = ConsoleNativeUIMenu_vftable_BSInputEventUser;
     GameMenuBase_dtor(menu);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
@@ -139,7 +139,7 @@ void InitIdentityMatrix()
 
 // @f4 0x142ac77b0
 namespace ns_init_g_ConsoleNativeUIMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -147,11 +147,11 @@ void TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu();
 
 uint64_t init_g_ConsoleNativeUIMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ConsoleNativeUIMenuFactory

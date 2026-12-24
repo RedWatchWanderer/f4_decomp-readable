@@ -71,7 +71,7 @@ namespace BSContainer
 // src: PC_PDB_2019 0x140bf9460
 struct EntryAppender;
 // Q14: The entry callback consumes only the low byte of its final argument.
-BSContainer::ForEachResult lambda_433b68d9_operator_call(const EntryAppender* append, TESForm* form, unsigned short row,
+BSContainer::ForEachResult WorkshopMenu_lambda_433b68d9_operator_call(const EntryAppender* append, TESForm* form, unsigned short row,
                                        unsigned short column, unsigned int uniqueID, unsigned char flags);
 
 // src: PC_PDB_2019 0x140bfc5f0
@@ -97,7 +97,7 @@ public:
 };
 
 // src: The data handler singleton.
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: PC_PDB_2019 0x140bfa780
 struct lambda_6287f40486250958315c197f118f8b01
@@ -135,13 +135,13 @@ BSContainer::ForEachResult lambda_6287f40486250958315c197f118f8b01::operator()(T
                     TESForm* firstItem = static_cast<BGSListForm*>(pobj->createdItem)->GetItemAtIndex(0);
                     bool hasArtObj = false;
                     const ArtObjectVisitor visitor = {pobj, hasArtObj, addEntry, entries, index, column, flags};
-                    BSTSingletonSDMBase_pinstanceS_17->ForEachFormOfType(artObjectFormType, visitor);
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(artObjectFormType, visitor);
                     if (!hasArtObj)
                     {
                         unsigned short previousColumn = column++;
                         Workshop::WorkshopMenuNode* entry =
                             static_cast<Workshop::WorkshopMenuNode**>(entries->ChildA.data)[index];
-                        lambda_433b68d9_operator_call(&addEntry, firstItem, entry->uiRow, previousColumn, entry->uiUniqueID, flags);
+                        WorkshopMenu_lambda_433b68d9_operator_call(&addEntry, firstItem, entry->uiRow, previousColumn, entry->uiUniqueID, flags);
                     }
                 }
                 else
@@ -156,7 +156,7 @@ BSContainer::ForEachResult lambda_6287f40486250958315c197f118f8b01::operator()(T
                     unsigned short previousColumn = column++;
                     Workshop::WorkshopMenuNode* entry =
                         static_cast<Workshop::WorkshopMenuNode**>(entries->ChildA.data)[index];
-                    lambda_433b68d9_operator_call(&addEntry, displayForm, entry->uiRow, previousColumn, entry->uiUniqueID, flags);
+                    WorkshopMenu_lambda_433b68d9_operator_call(&addEntry, displayForm, entry->uiRow, previousColumn, entry->uiUniqueID, flags);
                 }
 
                 added = true;

@@ -26,8 +26,8 @@ typedef PNG_CONST char            FAR * png_const_charp;
 typedef struct png_struct_def png_struct;
 typedef png_struct FAR * png_structp;
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 PNG_EXPORT(201, png_uint_32, png_get_uint_32, (png_const_bytep buf));
@@ -40,7 +40,7 @@ png_get_uint_31(png_structp png_ptr, png_const_bytep buf)
    png_uint_32 uval = png_get_uint_32(buf);
 
    if (uval > PNG_UINT_31_MAX)
-      png_error_2(png_ptr, "PNG unsigned integer out of range");
+      png_error(png_ptr, "PNG unsigned integer out of range");
 
    return (uval);
 }

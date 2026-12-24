@@ -106,7 +106,7 @@ public:
 };
 
 // The location is constructed before the door tests and destroyed after visiting it.
-extern void BSPathingLocation_ctor_void(BSPathingLocation* self);
+extern void BSPathingLocation_ctor(BSPathingLocation* self);
 extern void BSPathingLocation_dtor(BSPathingLocation* self);
 extern bool BSPathingLocation_ResolveNavMeshInfoOnly(BSPathingLocation* self);
 extern const BSNavmeshInfo* BSPathingLocation_GetBestNavMeshInfo(const BSPathingLocation* self);
@@ -231,7 +231,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(const BSNavmeshInfo& arStar
             } else {
                 BSTSmartPointer<BSPathingDoor> spmatchingDoor;
                 BSPathingLocation matchingDoorLoc;
-                BSPathingLocation_ctor_void(&matchingDoorLoc);
+                BSPathingLocation_ctor(&matchingDoorLoc);
                 if (spdoor && spdoor->GetLocation(matchingDoorLoc) &&
                     spdoor->GetMatchingDoor(spmatchingDoor) && BSPathingLocation_ResolveNavMeshInfoOnly(&matchingDoorLoc)) {
                     const BSNavmeshInfo* pconnected = BSPathingLocation_GetBestNavMeshInfo(&matchingDoorLoc);

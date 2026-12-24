@@ -144,8 +144,8 @@ extern "C" {
     extern void* bnet_Logger_s_logFct;
     extern int32_t bnet_Logger_s_minSeverity;
     extern int32_t bnet_Logger_s_maxDetail;
-    extern const char string_2913[];
-    void bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(int32_t level, const char* msg);
+    extern const char str_Call_to_OnCompletion_with_m_callback_nul[];
+    void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* msg);
 }
 
 struct TargetObj {
@@ -164,7 +164,7 @@ struct Guard {
     }
 };
 
-Guard bnet_impl_UniquePtrFactory_StaticCast_40(void** ptr);
+Guard bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(void** ptr);
 
 struct HandlerInterface {
     virtual void v0();
@@ -195,7 +195,7 @@ struct StreamProcessor {
 void StreamProcessor::DispatchOrClose() {
     if (!target) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_bnet_LoggerSeverity_char(5, string_2913);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, str_Call_to_OnCompletion_with_m_callback_nul);
         }
         return;
     }
@@ -204,7 +204,7 @@ void StreamProcessor::DispatchOrClose() {
         *reinterpret_cast<uint64_t*>(static_cast<char*>(target) + 0x28) = 0x3000000000008ULL;
     }
 
-    Invoke(bnet_impl_UniquePtrFactory_StaticCast_40(&target));
+    Invoke(bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(&target));
 }
 }   // namespace ns_bnet_ListLegalDocumentsFlow_OnCompletion
 
@@ -214,7 +214,7 @@ namespace ns_bnet_ListLegalDocumentsFlow_OnLegalDocumentsDownloaded {
 
 extern "C" {
     void bnet_Job_Abort(void* self);
-    void bnet_Callback_SetStatus_14(void* self, void* arg);
+    void bnet_Callback_SetStatus_UniquePtr_FixedVector_LegalDocument(void* self, void* arg);
     extern float real_3f000000;
     extern float real_3f800000;
 }
@@ -276,7 +276,7 @@ extern "C" void OnLegalDocumentsDownloaded(ListLegalDocumentsFlow* self,
         if (ctx) {
             if (!ctx->slot3()) {
                 self->context->field28 = response;
-                bnet_Callback_SetStatus_14(self->context, stackArg);
+                bnet_Callback_SetStatus_UniquePtr_FixedVector_LegalDocument(self->context, stackArg);
             }
         }
         bnet_Job_Abort(self);

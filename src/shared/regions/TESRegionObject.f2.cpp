@@ -162,9 +162,9 @@ uint8_t TESRegionObject_SetMaximumZ(uint64_t arg1, float arg2)
 // @f4 0x140295070
 namespace ns_TESRegionObject_GetDimension {
 // Last dimensions computed by TESRegionObject::GetDimension (all zero when nothing has been measured yet).
-extern float flastXDim_TESRegionObject;   // flastXDim
-extern float flastYDim_TESRegionObject;   // flastYDim
-extern float fLastDiagonalDim_TESRegionObject;   // fLastDiagonalDim
+extern float flastXDim;   // flastXDim
+extern float flastYDim;   // flastYDim
+extern float fLastDiagonalDim;   // fLastDiagonalDim
 
 class TESBoundObject;
 
@@ -211,22 +211,22 @@ float TESRegionObject::GetDimension(bool abX, bool abY) const
 	float fXDim = 0.0f;
 	float fYDim = 0.0f;
 	float fDiagonalDim = 0.0f;
-	if (flastXDim_TESRegionObject != 0.0f || flastYDim_TESRegionObject != 0.0f)
+	if (flastXDim != 0.0f || flastYDim != 0.0f)
 	{
 		fDiagonalDim = sqrtf(fXDim * fXDim + fYDim * fYDim);
-		flastXDim_TESRegionObject = fXDim;
-		flastYDim_TESRegionObject = fYDim;
-		fLastDiagonalDim_TESRegionObject = fDiagonalDim;
+		flastXDim = fXDim;
+		flastYDim = fYDim;
+		fLastDiagonalDim = fDiagonalDim;
 	}
 
 	if (abX)
 	{
 		if (abY)
-			return fLastDiagonalDim_TESRegionObject;
-		return flastXDim_TESRegionObject;
+			return fLastDiagonalDim;
+		return flastXDim;
 	}
 	if (abY)
-		return flastYDim_TESRegionObject;
+		return flastYDim;
 	return 0.0f;
 }
 }   // namespace ns_TESRegionObject_GetDimension
@@ -248,7 +248,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
-extern TESRegionObject *TESRegionObject_ctor_TESRegionObject_TESForm_short(void *, TESRegionObject *, TESForm *,
+extern TESRegionObject *TESRegionObject_ctor_TESForm(void *, TESRegionObject *, TESForm *,
                                       unsigned short);
 extern void TESRegionObject_ConstrainData(TESRegionObject *);
 extern void TESRegionObjectList_Copy(RegionChildren *, RegionChildren *);
@@ -298,7 +298,7 @@ TESRegionObject *TESRegionObject_Copy(TESRegionObject *source,
       MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionObject), 0, false);
-    dest = storage ? TESRegionObject_ctor_TESRegionObject_TESForm_short(storage, source->parent, source->form,
+    dest = storage ? TESRegionObject_ctor_TESForm(storage, source->parent, source->form,
                                    source->parentRadius)
                    : 0;
   }

@@ -2,16 +2,16 @@
 #include "Setting.h"
 #include <new>
 
-extern BSFixedString *BSFixedString_ctor_void(BSFixedString *);
+extern BSFixedString *BSFixedString_ctor(BSFixedString *);
 extern BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *);
-extern BSFixedString *BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString &);
+extern BSFixedString *BSFixedString_ctor_2(BSFixedString *, const BSFixedString &);
 extern void BSFixedString_dtor(BSFixedString *);
 extern const char *BSFixedString_QString(const BSFixedString *);
 class SettingKey : public BSFixedString {
   public:
-    SettingKey() { BSFixedString_ctor_void(this); }
+    SettingKey() { BSFixedString_ctor(this); }
     explicit SettingKey(const char *text) { BSFixedString_ctor_char(this, text); }
-    SettingKey(const SettingKey &key) { BSFixedString_ctor_BSFixedString(this, key); }
+    SettingKey(const SettingKey &key) { BSFixedString_ctor_2(this, key); }
     ~SettingKey() { BSFixedString_dtor(this); }
     const char *QString() const { return BSFixedString_QString(this); }
 };
@@ -59,8 +59,8 @@ struct SettingTreeStorage {
 };
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 template <>

@@ -144,8 +144,8 @@ extern void (*hkpPointToPlaneConstraintDataTypeInfo_m_finishLoadedObjectFunction
 extern void (*hkpPointToPlaneConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkpPointToPlaneConstraintDataTypeInfo_m_vtable;
 extern unsigned __int64 hkpPointToPlaneConstraintDataTypeInfo_m_size;
-extern char string_2171[];
-extern char string_2172[];
+extern char str_hkpPointToPlaneConstraintData[];
+extern char str_hkpPointToPlaneConstraintData_2[];
 void* getVtablehkpPointToPlaneConstraintData();
 void finishLoadedObjecthkpPointToPlaneConstraintData();
 void cleanupLoadedObjecthkpPointToPlaneConstraintData();
@@ -153,8 +153,8 @@ void cleanupLoadedObjecthkpPointToPlaneConstraintData();
 void init_hkpPointToPlaneConstraintDataTypeInfo()
 {
 	void* pResult = getVtablehkpPointToPlaneConstraintData();
-	hkpPointToPlaneConstraintDataTypeInfo = string_2171;
-	hkpPointToPlaneConstraintDataTypeInfo_m_scopedName = string_2172;
+	hkpPointToPlaneConstraintDataTypeInfo = str_hkpPointToPlaneConstraintData;
+	hkpPointToPlaneConstraintDataTypeInfo_m_scopedName = str_hkpPointToPlaneConstraintData_2;
 	hkpPointToPlaneConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpPointToPlaneConstraintData;
 	hkpPointToPlaneConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpPointToPlaneConstraintData;
 	hkpPointToPlaneConstraintDataTypeInfo_m_vtable = pResult;

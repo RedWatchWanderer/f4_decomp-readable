@@ -132,9 +132,9 @@ int objectCopier_calcCArraySize(const hkClassMember* member);
 void writePodArray(hkOArchive& oa, const hkClassMember::Type mtype, int elemsize, int nelem, const void* startAddress);
 hkResult applyDefaultsFor(const hkClass& klass, const hkClassMember& mem, int memberIndex, hkStreamWriter* writer);
 // writeZeros
-int writeZeros_hkObjectCopier(hkOArchive& oa, int numZeros, hkLocalArray<char>& zeroArray);
+int writeZeros(hkOArchive& oa, int numZeros, hkLocalArray<char>& zeroArray);
 // writeUlongArray
-void writeUlongArray_hkObjectCopier(hkOArchive& oa, int elemsize, int nelem, const void* startAddress);
+void writeUlongArray(hkOArchive& oa, int elemsize, int nelem, const void* startAddress);
 // hkError::messageWarning
 int hkError_messageWarning(int id, const char* description, const char* file, int line);
 // `anonymous namespace'::min2<int>
@@ -185,7 +185,7 @@ void hkObjectCopier::saveBody(
     for( int memberIdx = 0, memberNum = klassOut.getNumMembers(); memberIdx < memberNum; ++memberIdx )
     {
         const hkClassMember& memberOut = klassOut.getMember( memberIdx );
-        writeZeros_hkObjectCopier(dataOut, memberOut.getOffset() - (dataOut.getStreamWriter()->tell() - bodyStart), zeroArray);
+        writeZeros(dataOut, memberOut.getOffset() - (dataOut.getStreamWriter()->tell() - bodyStart), zeroArray);
 
         if( memberOut.getFlags().get(hkClassMember::SERIALIZE_IGNORED))
         {
@@ -244,7 +244,7 @@ void hkObjectCopier::saveBody(
                         int nelemIn = objectCopier_calcCArraySize( &memberIn );
                         int nelemOut = objectCopier_calcCArraySize( &memberOut );
                         int nelem = min2_int(nelemIn, nelemOut);
-                        writeUlongArray_hkObjectCopier( dataOut, m_layoutOut.getRules().m_bytesInPointer, nelem, addressIn );
+                        writeUlongArray( dataOut, m_layoutOut.getRules().m_bytesInPointer, nelem, addressIn );
                         break;
                     }
                     case hkClassMember::TYPE_ENUM:
@@ -456,7 +456,7 @@ void hkObjectCopier::saveBody(
     }
 
     // skip possible end padding
-    writeZeros_hkObjectCopier(dataOut, klassOut.getObjectSize() - (dataOut.getStreamWriter()->tell() - bodyStart), zeroArray);
+    writeZeros(dataOut, klassOut.getObjectSize() - (dataOut.getStreamWriter()->tell() - bodyStart), zeroArray);
 
     for(int fixup=0;fixup<fixupRelArrays.getSize();fixup++)
     {
@@ -515,7 +515,7 @@ void hkObjectCopier::saveBody(
             {
                 if( memberOut->getSubType() == hkClassMember::TYPE_ULONG ) // array of Ulong type
                 {
-                    writeUlongArray_hkObjectCopier( dataOut, m_layoutOut.getRules().m_bytesInPointer, size, pointer );
+                    writeUlongArray( dataOut, m_layoutOut.getRules().m_bytesInPointer, size, pointer );
                 }
                 else // array of POD type
                 {

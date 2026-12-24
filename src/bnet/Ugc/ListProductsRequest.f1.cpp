@@ -51,7 +51,7 @@ public:
     Unknown_Product* data() { return !UsesFixed() ? m_pFirst : m_akFixed; }
 
     // Resizes to the count.
-    __declspec(noalias) void bnet_impl_FixedVector_resize_5(size_t auiCount);
+    __declspec(noalias) void bnet_impl_FixedVector_resize_128_8(size_t auiCount);
 
     Unknown_Product* m_pFirst;      // 00
     Unknown_Product* m_pLast;       // 08
@@ -153,9 +153,9 @@ public:
 
 // A unique pointer built by the SDK's out-of-line constructor.
 template <class T>
-class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_23 : public UniquePtr<T> {
+class UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_128_8 : public UniquePtr<T> {
 public:
-    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_23(T* apObject);
+    __declspec(noalias) explicit UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_128_8(T* apObject);
 };
 
 }  // namespace bnet
@@ -200,13 +200,13 @@ struct HttpResp {
 // The bnet result of an HTTP status.
 uint64_t bnet_StatusCodeToUslError(int aiStatus, int aiError);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_32(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_128_8(Unknown_Callback** appCallback);
 
 // "platform.response", "products" and the "not found" messages.
-extern const char string_2822[];
-extern const char string_2823[];
-extern const char string_2862[];
-extern const char string_2861[];
+extern const char str_platform_response[];
+extern const char str_platform_response_not_found_in_Json[];
+extern const char str_products[];
+extern const char str_platforms_not_found_or_invalid_in_respon[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -239,22 +239,22 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_Ugc_ListProductsRequest_App
         return MakeResult(uiResult);
     }
     const bnet::ElementNode* pResponse;
-    if (apResp->bnet_HttpResponse_GetData()->GetNode(string_2822, &pResponse) != bnet::ElementNode::kOK) {
-        SetError(string_2823);
+    if (apResp->bnet_HttpResponse_GetData()->GetNode(str_platform_response, &pResponse) != bnet::ElementNode::kOK) {
+        SetError(str_platform_response_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::Unknown_Names kNames;
-    if (pResponse->GetSubStringArray(string_2862, kNames) != bnet::ElementNode::kOK) {
-        SetError(string_2861);
+    if (pResponse->GetSubStringArray(str_products, kNames) != bnet::ElementNode::kOK) {
+        SetError(str_platforms_not_found_or_invalid_in_respon);
         return MakeResult(0x0002000000000005ull);
     }
-    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_23<Unknown_Products> spPlatforms(
+    bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_128_8<Unknown_Products> spPlatforms(
         new (bnet_impl_Memory_s_allocator(sizeof(Unknown_Products))) Unknown_Products);
     Unknown_Products* pPlatforms = spPlatforms.m_pObject;
-    pPlatforms->bnet_impl_FixedVector_resize_5(kNames.m_uiSize);
+    pPlatforms->bnet_impl_FixedVector_resize_128_8(kNames.m_uiSize);
     Transform(kNames.begin(), kNames.end(), pPlatforms->data(), Unknown_ParseProduct());
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<Unknown_Products>&&>(spPlatforms);
-    return bnet_impl_UniquePtrFactory_StaticCast_32(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_128_8(&m_pCallback);
 }
 }   // namespace ns_bnet_Ugc_ListProductsRequest_ApplyResponse

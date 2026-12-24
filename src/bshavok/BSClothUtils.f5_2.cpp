@@ -37,7 +37,7 @@ public:
     bool operator!=(const T* apObject) const { return this->m_pObject != apObject; }
 };
 
-extern const char string_92[];   // timer end command
+extern const char str_Et[];   // timer end command
 
 extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
 
@@ -90,7 +90,7 @@ public:
     {
         if (TimerFits(m_stream))
         {
-            AddTimerCommand(m_stream, string_92);
+            AddTimerCommand(m_stream, str_Et);
         }
     }
 
@@ -330,7 +330,7 @@ struct RotationRows {
 // Q14: the unnamed result binds between the operands and lives through the assignment.
 // Load X, Z, Y and read the translations during the first and third row products.
 // @f4-second-body 0x1401a0d00
-NiTransform& NiTransform_operator_mul_NiTransform(const NiTransform* self, NiTransform&& result, const NiTransform& arxform) {
+NiTransform& NiTransform_operator_mul_BGSInteractionUtils(const NiTransform* self, NiTransform&& result, const NiTransform& arxform) {
     RotationRows rotation;
     __m128 origin;
     RotationRows rhs;
@@ -428,7 +428,7 @@ void NiQuaternion_ToRotation(const NiQuaternion* q, NiMatrix3& kRot)
 // src: PC_PDB_2019 0x140834280 HK2NINS
 // Q14: bind the rotation by reference and broadcast the first scale lane before masking.
 // @f4-second-body 0x140834280
-NiTransform& HK2NINS_NiTransform_hkQsTransformf(NiTransform& arNiTran, const hkQsTransformf& arhkTran)
+NiTransform& HK2NINS_NiTransform(NiTransform& arNiTran, const hkQsTransformf& arhkTran)
 {
     const hkQuaternionf& q = arhkTran.getRotation();
     NiQuaternion niq(q(3), q(0), q(1), q(2));
@@ -712,7 +712,7 @@ hkResult BSClothUtils::BSTransformSet::notifyEndAccess()
                         const NiTransform& worldFromParent = pParentNode->m_kWorld;
                         NiTransform parentFromBone;
                         parentFromBone.m_fScale = 1.0f;   // Q14: the unit's NiTransform constructor sets the scale
-                        HK2NINS_NiTransform_hkQsTransformf(parentFromBone, parentFromBoneTransformNoScale);
+                        HK2NINS_NiTransform(parentFromBone, parentFromBoneTransformNoScale);
 
                         const unsigned int uiScaleIdx = SkinBoneScalesIndices[iParentIdx];
                         if (uiScaleIdx != 0xffff)
@@ -725,12 +725,12 @@ hkResult BSClothUtils::BSTransformSet::notifyEndAccess()
                             parentFromBone = Product(scaleMatrix, parentFromBone);
                         }
 
-                        newWorldFromBone = NiTransform_operator_mul_NiTransform(&worldFromParent, NiTransform(), parentFromBone);
+                        newWorldFromBone = NiTransform_operator_mul_BGSInteractionUtils(&worldFromParent, NiTransform(), parentFromBone);
                         spBone->m_kWorld.m_fScale = newWorldFromBone.m_fScale;
                     }
                     else
                     {
-                        HK2NINS_NiTransform_hkQsTransformf(newWorldFromBone, ScaleFixupTransformsCache[rBone.uiBoneIndex]);
+                        HK2NINS_NiTransform(newWorldFromBone, ScaleFixupTransformsCache[rBone.uiBoneIndex]);
                         newWorldFromBone.m_Translate += SimulationOffset;
                     }
                     spBone->m_kWorld.m_Translate = newWorldFromBone.m_Translate;

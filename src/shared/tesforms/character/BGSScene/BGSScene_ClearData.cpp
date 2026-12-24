@@ -293,7 +293,7 @@ public:
     BSTArray<TESForm*> pFormArrayA[159];
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;      // TESDataHandler::pinstanceS
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;      // TESDataHandler::pinstanceS
 extern const unsigned short TESQuestStage_usInvalidStageIndexC; // the "no quest stage" value (name is a guess)
 
 class BGSSceneMapValue // name is a guess: the value type of the scene map
@@ -320,7 +320,7 @@ void BGSScene::ClearData()
             pPhase->ClearData();
 
         // Scenes built from this one share its phases: take this phase out of them.
-        BSTArray<TESForm*>& scenes = BSTSingletonSDMBase_pinstanceS_17->pFormArrayA[126]; // 126: the scene form type
+        BSTArray<TESForm*>& scenes = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[126]; // 126: the scene form type
         for (BSTArray<TESForm*>::iterator itScene = scenes.begin(), itSceneEnd = scenes.end(); itScene != itSceneEnd;
              ++itScene)
         {

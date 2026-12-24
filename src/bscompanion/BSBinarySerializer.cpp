@@ -13,17 +13,17 @@ void* BSBinarySerializer_ctor(void** self, void* value) { *self = value; return 
 
 // @f4 0x141b0cae0
 namespace ns_BSBinarySerializer_Serialize {
-void BSByteBuffer_Write_void_u_int64(void* object, void* data, unsigned long long size);
+void BSByteBuffer_Write(void* object, void* data, unsigned long long size);
 
 struct Holder {
     void* object;  // 00
 };
 
-// src: reasoned; BSByteBuffer_Write_void_u_int64 with one more byte than the length (the terminator), returning that size. Name unknown.
+// src: reasoned; BSByteBuffer_Write with one more byte than the length (the terminator), returning that size. Name unknown.
 unsigned long long BSBinarySerializer_Serialize(const Holder* holder, void* data, unsigned long long length)
 {
     unsigned long long size = length + 1;
-    BSByteBuffer_Write_void_u_int64(holder->object, data, size);
+    BSByteBuffer_Write(holder->object, data, size);
     return size;
 }
 }   // namespace ns_BSBinarySerializer_Serialize

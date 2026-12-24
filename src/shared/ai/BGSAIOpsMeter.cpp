@@ -10,27 +10,27 @@
 #include "MemoryManager.h"
 
 // @f4 0x1406a2c70
-namespace ns_lambda_3917b636_operator_call_BGSAIOpsMeter {
+namespace ns_BGSAIOpsMeter_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_BGSAIOpsMeter(uint32_t* key, uint64_t* value) {
+bool BGSAIOpsMeter_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSAIOpsMeter
+}   // namespace ns_BGSAIOpsMeter_lambda_3917b636_operator_call
 
 // @f4 0x1406a2cc0
-namespace ns_lambda_4b841932_operator_call_BGSAIOpsMeter {
+namespace ns_BGSAIOpsMeter_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -50,32 +50,32 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_BGSAIOpsMeter(void* unused, Record** recordSlot) {
+bool BGSAIOpsMeter_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSAIOpsMeter
+}   // namespace ns_BGSAIOpsMeter_lambda_4b841932_operator_call
 
 // @f4 0x1406a2d10
 namespace ns_BGSAIOperationsMeter_ctor {
-extern uint64_t BSTSingletonSDMBase_pinstanceS_92;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern uint32_t iPathRequestsAllowedPerFrame_uValue_str;
 extern uint32_t iEnumRefsAllowedPerFrame_uValue_str;
 extern uint32_t iUpdateDetectionsAllowedPerFrame_uValue_str;
 
 uint64_t BGSAIOperationsMeter_ctor(uint64_t arg1)
 {
-    BSTSingletonSDMBase_pinstanceS_92 = arg1;
+    BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = arg1;
     *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0;
     const uint32_t value3 = iPathRequestsAllowedPerFrame_uValue_str;
     *reinterpret_cast<uint64_t*>(arg1 + 0x14) = static_cast<uint64_t>(0);
@@ -311,84 +311,84 @@ extern "C" void BGSAIOperationsMeter_LogWanderPointsTried(TargetStruct* self, ui
 }   // namespace ns_BGSAIOperationsMeter_LogWanderPointsTried
 
 // @f4 0x1406a2ec0
-namespace ns_lambda_bb91451c_ctor {
+namespace ns_BGSAIOpsMeter_lambda_bb91451c_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_bb91451c_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BGSAIOpsMeter_lambda_bb91451c_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_bb91451c_ctor
+}   // namespace ns_BGSAIOpsMeter_lambda_bb91451c_ctor
 
 // @f4 0x1406a2ed0
-namespace ns_lambda_bb91451c_operator_call {
+namespace ns_BGSAIOpsMeter_lambda_bb91451c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_bb91451c_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAIOpsMeter_lambda_bb91451c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_bb91451c_operator_call
+}   // namespace ns_BGSAIOpsMeter_lambda_bb91451c_operator_call
 
 // @f4 0x1406a2f50
-namespace ns_lambda_9b016173_operator_call {
+namespace ns_BGSAIOpsMeter_lambda_9b016173_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_9b016173_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSAIOpsMeter_lambda_9b016173_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_9b016173_operator_call
+}   // namespace ns_BGSAIOpsMeter_lambda_9b016173_operator_call
 
 // @f4 0x1406a2fe0
-namespace ns_lambda_5a2ac30a_operator_call {
+namespace ns_BGSAIOpsMeter_lambda_5a2ac30a_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5a2ac30a_operator_call(void*, void** handle)
+bool BGSAIOpsMeter_lambda_5a2ac30a_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5a2ac30a_operator_call
+}   // namespace ns_BGSAIOpsMeter_lambda_5a2ac30a_operator_call
 
 // @f4 0x1406a3000
-namespace ns_lambda_5a2ac30a_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSAIOpsMeter_lambda_5a2ac30a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_5a2ac30a_helper_func_cdecl(void* const& item)
+bool BGSAIOpsMeter_lambda_5a2ac30a_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_5a2ac30a_helper_func_cdecl
+}   // namespace ns_BGSAIOpsMeter_lambda_5a2ac30a_helper_func_cdecl
 
 // @f4 0x1406a3050
-namespace ns_lambda_8d8294c7_operator_call {
+namespace ns_BGSAIOpsMeter_lambda_8d8294c7_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -408,24 +408,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_8d8294c7_operator_call(void* unused, Record** recordSlot) {
+bool BGSAIOpsMeter_lambda_8d8294c7_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8d8294c7_operator_call
+}   // namespace ns_BGSAIOpsMeter_lambda_8d8294c7_operator_call
 
 // @f4 0x1406a30a0
-namespace ns_lambda_8d8294c7_helper_func_cdecl {
+namespace ns_BGSAIOpsMeter_lambda_8d8294c7_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -433,23 +433,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8d8294c7_helper_func_cdecl(ManagedObject* const& object)
+bool BGSAIOpsMeter_lambda_8d8294c7_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8d8294c7_helper_func_cdecl
+}   // namespace ns_BGSAIOpsMeter_lambda_8d8294c7_helper_func_cdecl
 
 // @f4 0x142a55c40
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIOpsMeter {
@@ -482,34 +482,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSAIOpsMeter
 
 // @f4 0x142a55c80
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter
 
 // @f4 0x142a55c90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter
 
 // @f4 0x142a55ca0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter
 
 // @f4 0x142a55cb0
 namespace ns_init_DEG_15_BGSAIOpsMeter {
@@ -537,11 +537,11 @@ void init_DEG_1_BGSAIOpsMeter()
 // @f4 0x142a55cf0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIOpsMeter {
 extern unsigned char EmptyIdentifierSC_BGSAIOpsMeter[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIOpsMeter()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSAIOpsMeter, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSAIOpsMeter, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAIOpsMeter
 
@@ -633,12 +633,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -650,28 +650,28 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSAIOpsMeter
 
 // @f4 0x142bb8260
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter
 
 // @f4 0x142bb8270
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter
 
 // @f4 0x142bb8280
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAIOpsMeter_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter

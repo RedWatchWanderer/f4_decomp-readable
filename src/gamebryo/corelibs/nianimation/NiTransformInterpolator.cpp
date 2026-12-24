@@ -45,19 +45,19 @@ enum MEM_CONTEXT : int
     kAnimationController = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -1111,7 +1111,7 @@ void NiTransformInterpolator_dtor(Object* apThis)
 }   // namespace ns_NiTransformInterpolator_dtor
 
 // @f4 0x141c20c80
-namespace ns_NiPointer_NiTransformData_operator_assign_NiPointer_NiTransformData {
+namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -1120,7 +1120,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformData_operator_assign_NiPointer_NiTransformData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -1134,10 +1134,10 @@ OwnedRef** NiPointer_NiTransformData_operator_assign_NiPointer_NiTransformData(O
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiTransformData_operator_assign_NiPointer_NiTransformData
+}   // namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator
 
 // @f4 0x141c20cc0
-namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformData {
+namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -1153,7 +1153,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -1171,7 +1171,7 @@ RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformData(RefCell42a
 
     return self;
 }
-}   // namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformData
+}   // namespace ns_NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2
 
 // @f4 0x141c20e00
 namespace ns_NiTransformInterpolator_scalar_deleting_dtor {
@@ -1362,59 +1362,59 @@ void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedO
 }   // namespace ns_NiTransformInterpolator_SetTransformData
 
 // @f4 0x141c21020
-namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiTransformInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiTransformInterpolator_Update_float_NiObjectNET_float(void)
+void NiTransformInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiTransformInterpolator_Update
 
 // @f4 0x141c21030
-namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiTransformInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiTransformInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiTransformInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiTransformInterpolator_Update_NiColorA
 
 // @f4 0x141c21040
-namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiTransformInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiTransformInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiTransformInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiTransformInterpolator_Update_NiPoint3
 
 // @f4 0x141c21050
-namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiTransformInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiTransformInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiTransformInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiTransformInterpolator_Update_NiQuaternion
 
 // @f4 0x141c21060
-namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiTransformInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiTransformInterpolator_Update_float_NiObjectNET_bool(void)
+void NiTransformInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiTransformInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiTransformInterpolator_Update_bool
 
 // @f4 0x142af0ac0
 namespace ns_init_NiTransformInterpolator_ms_RTTI {

@@ -1176,7 +1176,7 @@ extern ExpDescription *hkbInternal_hks_CodeGenerator_getTopExp(CodeGenState *);
 extern uint32_t hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenState *, uint32_t, int32_t, int32_t, int32_t);
 extern uint32_t hkbInternal_hks_CodeGenerator_appendCodeABx(CodeGenState *, uint32_t, int32_t, uint32_t);
 extern void hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(CodeGenState *, ExpDescription *);
-extern ConstructorState *hkbInternal_hks_HksDynamicVector_increment_hkbScriptInternal_5(void *);
+extern ConstructorState *hkbInternal_hks_HksDynamicVector_increment_ConstructorState(void *);
 
 inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
@@ -1186,7 +1186,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenState *self)
   if (self->flag28 != 0 && self->structType != 0) {
     uint32_t pc = hkbInternal_hks_CodeGenerator_appendCodeABC(self, 0x4b, 0, 0, 0);
     hkbInternal_hks_CodeGenerator_appendCodeABx(self, 0x4c, 0, self->structType->id);
-    ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_hkbScriptInternal_5(self->ctorStates);
+    ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_ConstructorState(self->ctorStates);
     if (state != 0) {
       new (state) ConstructorState(hkbInternal_hks_CodeGenerator_getTopExp(self), pc);
     }
@@ -1199,7 +1199,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenState *self)
   }
   else {
     uint32_t pc = hkbInternal_hks_CodeGenerator_appendCodeABC(self, 0x34, 0, 0, 0);
-    ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_hkbScriptInternal_5(self->ctorStates);
+    ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_ConstructorState(self->ctorStates);
     if (state != 0) {
       new (state) ConstructorState(hkbInternal_hks_CodeGenerator_getTopExp(self), pc);
     }
@@ -1503,8 +1503,8 @@ HksAllocFn hksi_lua_getallocf(lua_State* L, void** ud);
 HksFile* hksf_fopen(const char* filename, const char* mode, HksAllocFn alloc, void* ud);
 int hksi_luaL_error(lua_State* L, const char* fmt, ...);
 
-extern const char string_1801[];      // fopen mode
-extern const char string_1802[];      // header text
+extern const char str_w[];      // fopen mode
+extern const char str_havokscriptheap[];      // header text
 
 namespace hks {
 
@@ -1537,13 +1537,13 @@ HeapVisualizer::HeapVisualizer(lua_State* L, const char* filename)
 {
     void* allocatorUD;
     HksAllocFn allocator = hksi_lua_getallocf(L, &allocatorUD);
-    m_file = hksf_fopen(filename, string_1801, allocator, allocatorUD);
+    m_file = hksf_fopen(filename, str_w, allocator, allocatorUD);
     if (!m_file)
     {
         hksi_luaL_error(m_root, "Error opening %s in HeapVisualizer", filename);
         return;
     }
-    write(string_1802);
+    write(str_havokscriptheap);
     visit(m_root);
 }
 
@@ -1551,7 +1551,7 @@ HeapVisualizer::HeapVisualizer(lua_State* L, const char* filename)
 }   // namespace ns_hkbInternal_hks_HeapVisualizer_ctor
 
 // @f4 0x141a43840
-namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbInternal_LuaPlus_LuaObject {
+namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal {
 namespace hkbInternal
 {
 
@@ -1701,10 +1701,10 @@ void LuaFunction<void>::operator()<LuaObject>(LuaObject p1)
 }
 
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbInternal_LuaPlus_LuaObject
+}   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal
 
 // @f4 0x141a439f0
-namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal {
+namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal_2 {
 namespace hkbInternal
 {
 struct lua_State;
@@ -1899,10 +1899,10 @@ void LuaFunction<void>::operator()<LuaObject, int, LuaObject>(LuaObject p1, int 
 }
 }
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal
+}   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_int_hkbScriptInternal_2
 
 // @f4 0x141a43b00
-namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbInternal_LuaPlus_LuaObject_hkbInternal_LuaPlus_LuaObject {
+namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal_2 {
 namespace hkbInternal
 {
 struct lua_State;
@@ -2089,7 +2089,7 @@ void LuaFunction<void>::operator()<LuaObject, LuaObject>(LuaObject p1, LuaObject
 }
 }
 }
-}   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbInternal_LuaPlus_LuaObject_hkbInternal_LuaPlus_LuaObject
+}   // namespace ns_hkbInternal_LuaPlus_LuaFunction_void_operator_call_hkbScriptInternal_2
 
 // @f4 0x141a43c00
 namespace ns_hkbInternal_LuaPlus_LuaObject_GetByType_int_1 {

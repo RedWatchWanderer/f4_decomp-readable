@@ -8,7 +8,7 @@
 namespace ns_BGSLocation_SetKeywordData {
 // The thread's memory-context id.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (class name)
 
@@ -46,9 +46,9 @@ struct BSAutoLockWriteLockPolicy {
 
 struct MemoryContextScope {
 
-    MemoryContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
+    MemoryContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
 
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 

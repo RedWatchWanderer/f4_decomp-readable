@@ -39,13 +39,13 @@ struct ChildList {
 };
 
 struct ChildOwner;
-void BSTArray_CopyTo_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator(ChildOwner* owner, ChildList* list);
+void BSTArray_CopyTo_BSPathingAvoidNode(ChildOwner* owner, ChildList* list);
 
 // Creates a child list and registers it with owner.
 ChildList* BSPathingAvoidNodeArray_Clone(ChildOwner* owner) {
     void* memory = GetMemoryManager().Allocate(sizeof(ChildList), 0, false);
     ChildList* list = memory ? new (memory) ChildList() : 0;
-    BSTArray_CopyTo_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator(owner, list);
+    BSTArray_CopyTo_BSPathingAvoidNode(owner, list);
     return list;
 }
 }   // namespace ns_BSPathingAvoidNodeArray_Clone

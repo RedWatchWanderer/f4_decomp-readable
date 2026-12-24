@@ -495,9 +495,9 @@ storeAttributeValue(XML_Parser parser, const ENCODING *, XML_Bool isCdata,
                     const char *, const char *, STRING_POOL *);
 
 /* expat declares getAttributeId static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// getAttributeId (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder getAttributeId_2: the shared symbol map does not name it
+// getAttributeId (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder getAttributeId: the shared symbol map does not name it
 ATTRIBUTE_ID *
-getAttributeId_2(XML_Parser parser, const ENCODING *enc, const char *start,
+getAttributeId(XML_Parser parser, const ENCODING *enc, const char *start,
                const char *end);
 
 /* expat declares setElementTypePrefix static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
@@ -517,9 +517,9 @@ poolStoreString(STRING_POOL *pool, const ENCODING *enc,
 XML_Bool FASTCALL poolGrow(STRING_POOL *pool);
 
 /* expat declares poolCopyString static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString_2: the shared symbol map does not name it
+// poolCopyString (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolCopyString: the shared symbol map does not name it
 const XML_Char * FASTCALL
-poolCopyString_2(STRING_POOL *pool, const XML_Char *s);
+poolCopyString(STRING_POOL *pool, const XML_Char *s);
 #define poolStart(pool) ((pool)->start)
 #define poolFinish(pool) ((pool)->start = (pool)->ptr)
 #define poolAppendChar(pool, c) (((pool)->ptr == (pool)->end && !poolGrow(pool)) ? 0 : ((*((pool)->ptr)++ = c), 1))
@@ -641,7 +641,7 @@ struct XML_ParserStruct {
 #define namespaceSeparator (parser->m_namespaceSeparator)
 #define hash_secret_salt (parser->m_hash_secret_salt)
 
-// storeAtts (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder storeAtts_2
+// storeAtts (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder storeAtts
 /* expat declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 /* Precondition: all arguments must be non-NULL;
    Purpose:
@@ -654,7 +654,7 @@ struct XML_ParserStruct {
    - generate namespace aware element name (URI, prefix)
 */
 enum XML_Error
-storeAtts_2(XML_Parser parser, const ENCODING *enc,
+storeAtts(XML_Parser parser, const ENCODING *enc,
           const char *attStr, TAG_NAME *tagNamePtr,
           BINDING **bindingsPtr)
 {
@@ -674,7 +674,7 @@ storeAtts_2(XML_Parser parser, const ENCODING *enc,
   /* lookup the element type name */
   elementType = (ELEMENT_TYPE *)lookup_2(parser, &dtd->elementTypes, tagNamePtr->str,0);
   if (!elementType) {
-    const XML_Char *name = poolCopyString_2(&dtd->pool, tagNamePtr->str);
+    const XML_Char *name = poolCopyString(&dtd->pool, tagNamePtr->str);
     if (!name)
       return XML_ERROR_NO_MEMORY;
     elementType = (ELEMENT_TYPE *)lookup_2(parser, &dtd->elementTypes, name,
@@ -716,7 +716,7 @@ storeAtts_2(XML_Parser parser, const ENCODING *enc,
     XML_AttrInfo *currAttInfo = &attInfo[i];
 #endif
     /* add the name and value to the attribute list */
-    ATTRIBUTE_ID *attId = getAttributeId_2(parser, enc, currAtt->name,
+    ATTRIBUTE_ID *attId = getAttributeId(parser, enc, currAtt->name,
                                          currAtt->name
                                          + XmlNameLength(enc, currAtt->name));
     if (!attId)

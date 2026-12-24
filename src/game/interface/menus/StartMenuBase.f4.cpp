@@ -129,7 +129,7 @@ public:
     bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // Lists and loads saved games.  src: PC_PDB_2019 (class name)
 class UISaveLoadManager {
@@ -138,7 +138,7 @@ public:
     void Shutdown();
 };
 // The save/load manager.  src: PC_PDB_2019 (UISaveLoadManager* pinstanceS)
-extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_83;
+extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // The menu the main menu and its submenus share.  src: PC_PDB_2019 (class name and layout)
 // A game difficulty.  src: PC_PDB_2019 (enum name)
@@ -203,7 +203,7 @@ StartMenuBase::StartMenuBase()
         | kUsesMovementToDirection;
     GameDataReady = false;
     bControlsChanged = false;
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::INPUT_CONTEXT_ID(3));
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::INPUT_CONTEXT_ID(3));
     StartMenuBase_pMenu_S = this;
     StartMenuBase_QuittingToMainMenu = false;
 }
@@ -333,7 +333,7 @@ public:
     bool PopInputContext(UserEvents::INPUT_CONTEXT_ID context);
 };
 // The control map.  src: PC_PDB_2019 (ControlMap* pinstanceS)
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // Lists and loads saved games.  src: PC_PDB_2019 (class name)
 class UISaveLoadManager {
@@ -342,7 +342,7 @@ public:
     void Shutdown();
 };
 // The save/load manager.  src: PC_PDB_2019 (UISaveLoadManager* pinstanceS)
-extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_83;
+extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // The menu the main menu and its submenus share.  src: PC_PDB_2019 (class name and layout)
 // A game difficulty.  src: PC_PDB_2019 (enum name)
@@ -404,8 +404,8 @@ extern bool StartMenuBase_QuittingToMainMenu;
 StartMenuBase::~StartMenuBase()
 {
     StartMenuBase_pMenu_S = 0;
-    BSTSingletonSDMBase_pinstanceS_84->PopInputContext(UserEvents::INPUT_CONTEXT_ID(3));
-    UISaveLoadManager* saveLoadManager = BSTSingletonSDMBase_pinstanceS_83;
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::INPUT_CONTEXT_ID(3));
+    UISaveLoadManager* saveLoadManager = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
     if (saveLoadManager) {
         saveLoadManager->Shutdown();
     }
@@ -754,7 +754,7 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
 };
 // The message queue singleton.  src: reasoned
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)
@@ -798,7 +798,7 @@ public:
     uint64_t GetContinueCharacter() const;
 };
 // The save/load manager.  src: PC_PDB_2019 (UISaveLoadManager* pinstanceS)
-extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_83;
+extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // Saves and loads games.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4: a hash map
 // whose capacity and free count are at +7C and +80)
@@ -819,7 +819,7 @@ public:
     PlayerIDNameMap playerIDNameMap;   // +70
 };
 // The save/load manager singleton.  src: reasoned
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 // The game's loaded data.  src: PC_PDB_2019 (class name)
 class TESDataHandler {
@@ -828,7 +828,7 @@ public:
     bool CheckModsLoaded(bool everModded);
 };
 // The data handler.  src: PC_PDB_2019 (TESDataHandler* pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Sent when the menus' colour changes.  src: PC_PDB_2019 (struct name); layout src: reasoned (one byte, false)
 struct ColorUpdateEvent {
@@ -860,19 +860,19 @@ public:
     uint8_t eventSources[8];   // +10
 };
 // The global event singleton.  src: PC_PDB_2019 (BSTGlobalEvent* pinstanceS)
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 // The colour event's source, made on first use, and its storage.  src: PC_PDB_2019 (pinstanceS and cBuffer of
 // BSTGlobalEvent::EventSource<ColorUpdateEvent>)
-extern BSTGlobalEvent::EventSource<ColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_176;
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_75[];
+extern BSTGlobalEvent::EventSource<ColorUpdateEvent>* BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent[];
 
 // The colour event's source.  src: reasoned (made in place on first use)
 __forceinline BSTGlobalEvent::EventSource<ColorUpdateEvent>* GetColorUpdateEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_176) {
-        BSTSingletonSDMBase_pinstanceS_176 = new (BSTSingletonSDMOpStaticBuffer_cBuffer_75) BSTGlobalEvent::EventSource<ColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_8->eventSources);
+    if (!BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent) {
+        BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent = new (BSTSingletonSDMOpStaticBuffer_cBuffer_ColorUpdateEvent) BSTGlobalEvent::EventSource<ColorUpdateEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->eventSources);
     }
-    return BSTSingletonSDMBase_pinstanceS_176;
+    return BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
 }
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
@@ -981,7 +981,7 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 19:
         if (params.ArgCount == 1 && params.pArgs[0].IsInt()) {
-            BSTSingletonSDMBase_pinstanceS_83->DeleteSave(params.pArgs[0].GetInt());
+            BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->DeleteSave(params.pArgs[0].GetInt());
         }
         break;
     case 20:
@@ -1053,7 +1053,7 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 7:
         if (params.ArgCount == 1 && params.pArgs[0].IsArray()) {
-            BSTSingletonSDMBase_pinstanceS_83->FillCharacterList(*uiMovie, params.pArgs[0]);
+            BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->FillCharacterList(*uiMovie, params.pArgs[0]);
         }
         break;
     case 34:
@@ -1065,7 +1065,7 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
             } else if (params.pArgs[0].GetType() == Scaleform::GFx::Value::VT_Int) {
                 id = params.pArgs[0].GetInt();
             }
-            BSTSingletonSDMBase_pinstanceS_83->SetCurrentCharacter(id);
+            BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->SetCurrentCharacter(id);
         }
         break;
     case 35:
@@ -1075,22 +1075,22 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         params.pRetVal->SetBoolean(GetHasSavedGames());
         break;
     case 37: {
-        uint64_t id = BSTSingletonSDMBase_pinstanceS_83->GetContinueCharacter();
+        uint64_t id = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->GetContinueCharacter();
         params.pRetVal->SetNumber(*reinterpret_cast<double*>(&id));
         break;
     }
     case 38:
-        pSaveLoadManager_2->FillPlayerIDNameMap();
-        params.pRetVal->SetBoolean(pSaveLoadManager_2->playerIDNameMap.size() > 1);
+        pSaveLoadManager->FillPlayerIDNameMap();
+        params.pRetVal->SetBoolean(pSaveLoadManager->playerIDNameMap.size() > 1);
         break;
     case 41:
-        params.pRetVal->SetBoolean(BSTSingletonSDMBase_pinstanceS_17 && BSTSingletonSDMBase_pinstanceS_17->CheckModsLoaded(false));
+        params.pRetVal->SetBoolean(BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(false));
         break;
     case 32:
         params.pRetVal->SetBoolean(true);
         break;
     case 43: {
-        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         queue->AddMessage(InterfaceStrings::QCreationClubMenu(), kMessage_Show);
         break;
     }
@@ -1106,7 +1106,7 @@ namespace ns_StartMenuBase_OnRightStickInput {
 
 // The engine's per-thread allocation tag, at offset 0x9c0 of the thread-local block.
 // src: reasoned name
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 namespace Scaleform
 {
@@ -1182,8 +1182,8 @@ public:
 class AllocTagScope
 {
 public:
-	explicit AllocTagScope(int aTag) : m_oldTag(etMemContextS_2) { etMemContextS_2 = aTag; }
-	~AllocTagScope() { etMemContextS_2 = m_oldTag; }
+	explicit AllocTagScope(int aTag) : m_oldTag(etMemContextS) { etMemContextS = aTag; }
+	~AllocTagScope() { etMemContextS = m_oldTag; }
 
 private:
 	int m_oldTag;

@@ -272,7 +272,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting ScreenShot_bScreenshotToClipboard;   // INISetting "bScreenshotToClipboard:Display"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -283,11 +283,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bScreenshotToClipboard:Display" (the key of the setting at ScreenShot_bScreenshotToClipboard)
 void InitINISetting_bScreenshotToClipboard_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&ScreenShot_bScreenshotToClipboard);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ScreenShot_bScreenshotToClipboard);
 }
 }   // namespace ns_init_ScreenShot_bScreenshotToClipboard
@@ -304,7 +304,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting ScreenShot_bScreenshotToFile;   // INISetting "bScreenshotToFile:Display"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -315,11 +315,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "bScreenshotToFile:Display" (the key of the setting at ScreenShot_bScreenshotToFile)
 void InitINISetting_bScreenshotToFile_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&ScreenShot_bScreenshotToFile);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ScreenShot_bScreenshotToFile);
 }
 }   // namespace ns_init_ScreenShot_bScreenshotToFile
@@ -336,7 +336,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;   // the INIPrefSettingCollection singleton
 extern Setting ScreenShot_iiniIndex;   // INIPrefSetting "iScreenShotIndex:Display"
 void SettingT_INIPrefSettingCollection_InitCollection();   // creates the INIPrefSettingCollection singleton on first use
@@ -347,11 +347,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "iScreenShotIndex:Display" (the key of the setting at ScreenShot_iiniIndex)
 void InitINIPrefSetting_iScreenShotIndex_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INIPrefSettingCollection_InitCollection();
     SettingT_INIPrefSettingCollection_pCollection->Add(&ScreenShot_iiniIndex);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ScreenShot_iiniIndex);
 }
 }   // namespace ns_init_ScreenShot_iiniIndex
@@ -368,7 +368,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting ScreenShot_siniBaseName;   // INISetting "sScreenShotBaseName:Display"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -379,11 +379,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sScreenShotBaseName:Display" (the key of the setting at ScreenShot_siniBaseName)
 void InitINISetting_sScreenShotBaseName_Display()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&ScreenShot_siniBaseName);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_ScreenShot_siniBaseName);
 }
 }   // namespace ns_init_ScreenShot_siniBaseName

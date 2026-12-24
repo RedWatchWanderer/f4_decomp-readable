@@ -1,7 +1,14 @@
 // Functions of gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <float.h>
 #include <intrin.h>
+#include "NiTransform.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include <xmmintrin.h>
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -57,14 +64,14 @@ struct Object
 };
 
 void NiPSysModifier_LoadBinary();
-void NiPoint3_LoadBinary_NiStream(void*, unsigned __int64);
+void NiPoint3_LoadBinary(void*, unsigned __int64);
 void NiStream_ReadLinkID(unsigned __int64);
 
 void BSPSysRecycleBoundModifier_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
 {
 	NiPSysModifier_LoadBinary();
-	NiPoint3_LoadBinary_NiStream(&apThis->k30, auiArg1);
-	NiPoint3_LoadBinary_NiStream(&apThis->k3c, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k30, auiArg1);
+	NiPoint3_LoadBinary(&apThis->k3c, auiArg1);
 	NiStream_ReadLinkID(auiArg1);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_LoadBinary
@@ -219,13 +226,13 @@ public:
 };
 
 void NiPSysModifier_SaveBinary();
-void NiPoint3_SaveBinary_NiStream(void*, Arg1*);
+void NiPoint3_SaveBinary(void*, Arg1*);
 
 void BSPSysRecycleBoundModifier_SaveBinary(Object* apThis, Arg1* apArg1)
 {
 	NiPSysModifier_SaveBinary();
-	NiPoint3_SaveBinary_NiStream(&apThis->k30, apArg1);
-	NiPoint3_SaveBinary_NiStream(&apThis->k3c, apArg1);
+	NiPoint3_SaveBinary(&apThis->k30, apArg1);
+	NiPoint3_SaveBinary(&apThis->k3c, apArg1);
 	apArg1->V11(apThis->u48);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
@@ -235,7 +242,7 @@ namespace ns_BSPSysRecycleBoundModifier_CreateObject {
 // Allocates and constructs a 0x50-byte object with the TLS allocation context set to 62 for the duration
 // (restored by an RAII guard).
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct MemoryManager
 {
@@ -254,8 +261,8 @@ struct Object141c7ee50
 
 struct AllocContextGuard
 {
-	AllocContextGuard(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-	~AllocContextGuard() { etMemContextS_2 = saved; }
+	AllocContextGuard(int32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+	~AllocContextGuard() { etMemContextS = saved; }
 
 	int32_t saved;
 };
@@ -273,13 +280,13 @@ Object141c7ee50* BSPSysRecycleBoundModifier_CreateObject()
 // @f4 0x141c7ee50
 namespace ns_BSPSysRecycleBoundModifier_ctor {
 // The particle-system modifier constructor this type chains to.  src: reasoned name
-extern "C" void NiPSysModifier_ctor_BSFixedString_u_int(void* self, const void* pName, uint32_t uiSize);
+extern "C" void NiPSysModifier_ctor_BSFixedString(void* self, const void* pName, uint32_t uiSize);
 
 // The vtable of BSPSysRecycleBoundModifier.  src: RTTI
 extern "C" char BSPSysRecycleBoundModifier_vftable[];
 
 // The bounds of the two radius triples.  src: reasoned name
-extern "C" const float NiPoint3_ZERO_2;
+extern "C" const float NiPoint3_ZERO;
 extern "C" const float NiPoint3_ZERO_y;
 extern "C" const float NiPoint3_ZERO_z;
 
@@ -305,13 +312,13 @@ struct BSPSysRecycleBoundModifier
 // src: reasoned name
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(BSPSysRecycleBoundModifier* self)
 {
-    NiPSysModifier_ctor_BSFixedString_u_int(self, BSPSysRecycleBoundModifier_ModifierTagS, 0x1964);
+    NiPSysModifier_ctor_BSFixedString(self, BSPSysRecycleBoundModifier_ModifierTagS, 0x1964);
     self->m_pVtable = BSPSysRecycleBoundModifier_vftable;
 
-    self->m_fBound0 = NiPoint3_ZERO_2;
+    self->m_fBound0 = NiPoint3_ZERO;
     self->m_fBound1 = NiPoint3_ZERO_y;
     self->m_fBound2 = NiPoint3_ZERO_z;
-    self->m_fBound3 = NiPoint3_ZERO_2;
+    self->m_fBound3 = NiPoint3_ZERO;
     self->m_fBound4 = NiPoint3_ZERO_y;
     self->m_fBound5 = NiPoint3_ZERO_z;
 
@@ -349,6 +356,149 @@ void BSPSysRecycleBoundModifier_dtor(Object* apThis)
 	NiPSysModifier_dtor(apThis);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_dtor
+
+// @f4 0x141c7ef20
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BSPSysRecycleBoundModifier_Update {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3A_SPECIAL_MEMBERS
+
+extern __declspec(align(16)) const float DirectX_g_XMIdentityR3[4];
+extern const __m128 DirectX_g_XMOne;
+extern "C" float fmodf(float, float);
+
+static inline void InvertTransform(NiTransform &dest, const NiTransform &world) {
+  NiMatrix3 &rotation = dest.m_Rotate;
+  const __m128 fourth = _mm_load_ps(DirectX_g_XMIdentityR3);
+  __m128 a = _mm_load_ps(world.m_Rotate.m_pEntry[0].m_pt);
+  __m128 b = _mm_load_ps(world.m_Rotate.m_pEntry[1].m_pt);
+  __m128 c = _mm_load_ps(world.m_Rotate.m_pEntry[2].m_pt);
+  __m128 translation = _mm_load_ps(&world.m_Translate.x);
+  __m128 abLow = _mm_shuffle_ps(a, b, 0x44);
+  __m128 abHigh = _mm_shuffle_ps(a, b, 0xee);
+  __m128 cdLow = _mm_shuffle_ps(c, fourth, 0x44);
+  __m128 x = _mm_shuffle_ps(abLow, cdLow, 0x88);
+  __m128 y = _mm_shuffle_ps(abLow, cdLow, 0xdd);
+  __m128 cdHigh = _mm_shuffle_ps(c, fourth, 0xee);
+  __m128 z = _mm_shuffle_ps(abHigh, cdHigh, 0x88);
+  // Q14: Broadcast the scale before storing the transposed rows.
+  const __m128& scale = _mm_shuffle_ps(translation, translation, 0xff);
+  _mm_store_ps(rotation.m_pEntry[0].m_pt, x);
+  _mm_store_ps(rotation.m_pEntry[1].m_pt, y);
+  _mm_store_ps(rotation.m_pEntry[2].m_pt, z);
+  __m128 reciprocal = _mm_div_ps(DirectX_g_XMOne, scale);
+  __m128 negative = _mm_sub_ps(_mm_setzero_ps(), translation);
+  __m128 xPart = _mm_mul_ps(_mm_shuffle_ps(negative, negative, 0x00), x);
+  __m128 yPart = _mm_mul_ps(_mm_shuffle_ps(negative, negative, 0x55), y);
+  __m128 zPart = _mm_mul_ps(_mm_shuffle_ps(negative, negative, 0xaa), z);
+  __m128 offset = _mm_add_ps(_mm_add_ps(xPart, yPart), zPart);
+  offset = _mm_mul_ps(offset, reciprocal);
+  // Exchange x and w to insert the inverse scale in the low lane.
+  offset = _mm_shuffle_ps(offset, offset, 0x27);
+  offset = _mm_move_ss(offset, reciprocal);
+  _mm_store_ps(&dest.m_Translate.x, _mm_shuffle_ps(offset, offset, 0x27));
+}
+
+static inline NiPoint3A operator*(const NiPoint3A& v, float scalar) {
+    __declspec(align(16)) NiPoint3A result;
+    _mm_store_ps(&result.x, _mm_mul_ps(_mm_load_ps(&v.x), _mm_set1_ps(scalar)));
+    return result;
+}
+static inline NiPoint3A operator+(const NiPoint3A& a, const NiPoint3A& b) {
+    __declspec(align(16)) NiPoint3A result;
+    _mm_store_ps(&result.x, _mm_add_ps(_mm_load_ps(&a.x), _mm_load_ps(&b.x)));
+    return result;
+}
+
+struct SceneTransform {
+  NiTransform value;
+  SceneTransform() { value.m_fScale = 1.0f; }
+  SceneTransform& operator=(const SceneTransform& src) {
+    _mm_store_ps(value.m_Rotate.m_pEntry[0].m_pt, _mm_load_ps(src.value.m_Rotate.m_pEntry[0].m_pt));
+    _mm_store_ps(value.m_Rotate.m_pEntry[1].m_pt, _mm_load_ps(src.value.m_Rotate.m_pEntry[1].m_pt));
+    _mm_store_ps(value.m_Rotate.m_pEntry[2].m_pt, _mm_load_ps(src.value.m_Rotate.m_pEntry[2].m_pt));
+    _mm_store_ps(&value.m_Translate.x, _mm_load_ps(&src.value.m_Translate.x));
+    return *this;
+  }
+  NiPoint3A Rotate(const NiPoint3& point) const {
+    NiPoint3A rotated;
+    const NiMatrix3& rot = value.m_Rotate;
+    rotated.x = point.x * rot.m_pEntry[0].v.x + point.y * rot.m_pEntry[1].v.x + point.z * rot.m_pEntry[2].v.x;
+    rotated.y = point.x * rot.m_pEntry[0].v.y + point.y * rot.m_pEntry[1].v.y + point.z * rot.m_pEntry[2].v.y;
+    rotated.z = point.x * rot.m_pEntry[0].v.z + point.y * rot.m_pEntry[1].v.z + point.z * rot.m_pEntry[2].v.z;
+    return rotated;
+  }
+  NiPoint3A operator*(const NiPoint3 &point) const {
+    __declspec(align(16)) NiPoint3A origin(value.m_Translate);
+    __declspec(align(16)) NiPoint3A rotated = Rotate(point);
+    return rotated * value.m_fScale + origin;
+  }
+  // The aligned product adds the translation in a separate register.
+  NiPoint3A operator*(const NiPoint3A &point) const {
+    __declspec(align(16)) NiPoint3A origin(value.m_Translate);
+    __declspec(align(16)) NiPoint3A rotated = Rotate(point);
+    const NiPoint3A scaled = rotated * value.m_fScale;
+    return NiPoint3A(_mm_add_ps(origin, scaled));
+  }
+};
+
+class NiAVObject : public NiRefObject {
+public:
+  unsigned char objectState[0x20];
+  SceneTransform m_kLocal;
+  SceneTransform m_kWorld;
+};
+
+class NiPSysData {
+public:
+  unsigned char geometryState[0x14];
+  unsigned short m_usActiveCount;
+  unsigned short GetActiveVertexCount() const { return m_usActiveCount; }
+};
+
+class NiColorA;
+struct BSPSysRecycleBoundModifier {
+  unsigned char modifierState[0x28];
+  NiPoint3 BoundOffset, BoundExtents;
+  NiPointer<NiAVObject> spBound;
+  virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
+};
+
+static inline float wrapCoordinate(float coordinate, float extent) {
+  return fmodf(fmodf(coordinate, extent) + extent, extent);
+}
+
+// src: PC_PDB_2019 0x141c7ef20
+bool BSPSysRecycleBoundModifier::Update(float, NiPSysData *apData,
+                                        NiPoint3 *apVerts, NiPoint3 *,
+                                        NiColorA *) {
+  if (spBound) {
+    SceneTransform boundWorld;
+    boundWorld = spBound->m_kWorld;
+    NiPoint3 offset = boundWorld.value.m_Rotate * BoundOffset;
+    boundWorld.value.m_Translate.x += offset.x;
+    boundWorld.value.m_Translate.y += offset.y;
+    boundWorld.value.m_Translate.z += offset.z;
+    SceneTransform boundInvWorld;
+    InvertTransform(boundInvWorld.value, boundWorld.value);
+    for (unsigned short i = 0; i < apData->GetActiveVertexCount(); ++i) {
+      NiPoint3 local = boundInvWorld * apVerts[i];
+      NiPoint3A wrapped;
+      wrapped.x = wrapCoordinate(local.x, BoundExtents.x);
+      wrapped.y = wrapCoordinate(local.y, BoundExtents.y);
+      wrapped.z = wrapCoordinate(local.z, BoundExtents.z);
+      apVerts[i] = boundWorld * wrapped;
+    }
+  }
+  return true;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_Update
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c7f450
 namespace ns_BSPSysRecycleBoundModifier_ProcessClone {

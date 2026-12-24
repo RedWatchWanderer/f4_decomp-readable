@@ -464,14 +464,14 @@ public:
     bool bSuccessCompletesPackage;
 };
 
-ProcedureParam* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const void* apParameters, int aiIndex, void* apKey);
+ProcedureParam* BGSProcedureBase_ParameterArray_GetParam_2(const void* apParameters, int aiIndex, void* apKey);
 class BGSProcedureBase
 {
 public:
     struct ParameterArray
     {
         uint64_t pData;
-        ProcedureParam* GetParam(int aiIndex, void* apKey) const { return BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(this, aiIndex, apKey); }
+        ProcedureParam* GetParam(int aiIndex, void* apKey) const { return BGSProcedureBase_ParameterArray_GetParam_2(this, aiIndex, apKey); }
     };
     virtual void B000(); virtual void B001(); virtual void B002(); virtual void B003(); virtual void B004(); virtual void B005(); virtual void B006(); virtual void B007(); virtual void B008();
     virtual void Reset(BGSProcessContext& arContext) const;
@@ -553,8 +553,8 @@ namespace BSRandom
     float Float(float afMin, float afMax);
 }
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
-extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_92;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern ActorHandle hPlayer_2;
 extern float appTimer_fDelta;
 extern float AITimer_fTimer;
@@ -636,9 +636,9 @@ public:
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const RefrHandle* apHandle, NiPointer<TESObjectREFR>& arOut);
-void BSTArray_Remove_BGSProcedureRange(BSTArray<ActorHandle, BSTArrayHeapAllocator>* apArray, uint32_t auiIndex, uint32_t auiCount);
+void BSTArray_Remove_Actor(BSTArray<ActorHandle, BSTArrayHeapAllocator>* apArray, uint32_t auiIndex, uint32_t auiCount);
 void BGSProcessContext_SetNodeSucceeded(BGSProcessContext* apContext);
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);
 bool Actor_IsPathingComplete(Actor* apActor);
 bool Actor_IsWaitingOnPath(Actor* apActor);
 bool Actor_IsPathing(Actor* apActor);
@@ -671,8 +671,8 @@ inline bool IsPackageFlagSet(const ActorPackage* apPackage, unsigned int auiBit)
 // Q14: our own scope for the thread's memory context (set while the path request is changed)
 struct MemoryContextScope
 {
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -715,7 +715,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
         AIProcess* pProcess = pActor->pCurrentProcess;
         if (!pProcess)
             return;
-        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(pProcess);
+        TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(pProcess);
         if (!state.bInitialized)
             Reset(arContext);
         if (state.pGoal && state.pGoal->IsReady() && state.bInitialized && state.escorted.size != 0)
@@ -729,7 +729,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
             pProcess->ClearDefaultHeadTrackTarget(pActor);
             pProcess->ClearActionHeadTrackTarget(pActor, false);
             pActor->ClearLookAtTarget();
-            Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_3;
+            Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
             BSPathingLocation goalLoc = pPathing->MakePathingLocation(state.pGoal->GetPosition(), state.pGoal->GetCell(), state.pGoal->GetWorldSpace());
             const BGSProcedureBase::ParameterArray* params = &parameters;
 
@@ -752,7 +752,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                 ActorHandleManager::GetSmartPointer(handle, spescortedActor);
                 if (!spescortedActor)
                 {
-                    BSTArray_Remove_BGSProcedureRange(&state.escorted, index, 1);
+                    BSTArray_Remove_Actor(&state.escorted, index, 1);
                     break;
                 }
                 bool bdeleted = (spescortedActor->iFormFlags >> 11) & 1;
@@ -897,7 +897,7 @@ void BGSProcedureEscort::ProcessHigh(BGSProcessContext& arContext) const
                     {
                         pParam = params->GetParam(6, arContext.rParams.key);
                         bool bride = pParam ? pParam->bValue : false;
-                        if (!MountOrDismountHorse(arContext, bride) && BSTSingletonSDMBase_pinstanceS_92->CheckAndLogPermissionForPathing())
+                        if (!MountOrDismountHorse(arContext, bride) && BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
                         {
                             MemoryContextScope context(0x4a);
                             BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> sprequest(new PathingRequest);

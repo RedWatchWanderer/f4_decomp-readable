@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiSkinData in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <type_traits>
 #include "NiRefObject.h"
@@ -10,6 +13,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include "BSTArray.h"
+#include "BSScrapArray.h"
+#include "NiObject.h"
+#include <xmmintrin.h>
 
 // @f4 0x141bccb10
 namespace ns_NiSkinData_LinkObject {
@@ -162,19 +169,19 @@ enum MEM_CONTEXT : int
     kSkinData = 0x3d
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -294,7 +301,7 @@ struct NiMatrix3
 };
 
 // The global zero point and identity rotation (zero-initialised storage, set elsewhere).
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern NiMatrix3 NiMatrix3_ZERO;
 
 // The object set up here: a transform (rotation, translation, scale), a point and three cleared values.
@@ -316,13 +323,13 @@ struct TransformedPoint
 TransformedPoint* TransformedPoint::NiSkinData_BoneData_ctor()
 {
 	m_scale = 1.0f;
-	m_point = NiPoint3_ZERO_2;
+	m_point = NiPoint3_ZERO;
 	m_value4C = 0;
 	m_value50 = 0;
 	m_value58 = 0;
 	m_scale = 0.0f;
 	m_rotate = NiMatrix3_ZERO;
-	m_translate = NiPoint3_ZERO_2;
+	m_translate = NiPoint3_ZERO;
 	return this;
 }
 }   // namespace ns_NiSkinData_BoneData_ctor
@@ -713,6 +720,131 @@ void Owner_141bcd5b0::NiSkinData_FreeBoneVertData()
 }
 }   // namespace ns_NiSkinData_FreeBoneVertData
 
+// @f4 0x141bcd670
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_NiSkinData_ComputeBoneBounds {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class NiPoint4 {
+public:
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class NiMatrix3 {
+public:
+    NiPoint4 m_pEntry[3];
+};
+
+class NiTransform {
+public:
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+class NiBound {
+public:
+    void ComputeFromData(int iQuantity, const NiPoint3* pkData) throw();
+    void Update(const NiBound& kBound, const NiTransform& kXform) throw();
+
+    NiPoint3 m_kCenter;
+    float m_fRadius;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayAllocatorFunctor<Allocator> Functor;
+
+    explicit BSTArray(uint32_t auiReserve) throw()
+    {
+        InitialReserve(auiReserve);
+    }
+    ~BSTArray() throw()
+    {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+
+    uint32_t Add(const T& aItem) throw()
+    {
+        uint32_t uiIndex = AddUninitialized();
+        if (uiIndex != uint32_t(-1))
+            new (static_cast<T*>(this->data) + uiIndex) T(aItem);
+        return uiIndex;
+    }
+
+private:
+    bool InitialReserve(uint32_t auiCount) throw()
+    {
+        return BSTArrayBase::InitialReserve(Functor(this), auiCount, sizeof(T));
+    }
+    uint32_t AddUninitialized() throw()
+    {
+        return BSTArrayBase::AddUninitialized(Functor(this), this->capacity, sizeof(T));
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+    explicit BSScrapArray(uint32_t auiReserve) throw() : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
+};
+
+class NiSkinData : public NiObject {
+public:
+    class BoneVertData {
+    public:
+        uint16_t m_usVert;
+        float m_fWeight;
+    };
+
+    class BoneData {
+    public:
+        NiTransform m_kSkinToBone;
+        NiBound m_kBound;
+        BoneVertData* m_pkBoneVertData;
+        uint16_t m_usVerts;
+    };
+
+protected:
+    void ComputeBoneBounds(const NiPoint3* pkVerts) throw();
+
+    NiTransform m_kRootParentToSkin;
+    BoneData* m_pkBoneData;
+    unsigned int m_uiBones;
+};
+
+// src: PC_PDB_2019 0x141bcd670
+void NiSkinData::ComputeBoneBounds(const NiPoint3* pkVerts) throw()
+{
+    for (unsigned int i = 0; i < m_uiBones; i++) {
+        unsigned int uiVerts = m_pkBoneData[i].m_usVerts;
+        if (uiVerts == 0)
+            continue;
+
+        BSScrapArray<NiPoint3> verts(uiVerts);
+        for (unsigned int j = 0; j < uiVerts; j++)
+            verts.Add(pkVerts[m_pkBoneData[i].m_pkBoneVertData[j].m_usVert]);
+
+        m_pkBoneData[i].m_kBound.ComputeFromData(uiVerts, static_cast<NiPoint3*>(verts.data));
+        m_pkBoneData[i].m_kBound.Update(m_pkBoneData[i].m_kBound, m_pkBoneData[i].m_kSkinToBone);
+    }
+}
+}   // namespace ns_NiSkinData_ComputeBoneBounds
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+
 // @f4 0x141bcd850
 namespace ns_NiSkinData_ctor {
 // src: PC_PDB_2019 (class key); only what this function needs
@@ -752,7 +884,7 @@ public:
 };
 
 extern NiMatrix3 NiMatrix3_IDENTITY;   // NiMatrix3::IDENTITY
-extern NiPoint3 NiPoint3_ZERO_2;    // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;    // NiPoint3::ZERO
 
 // src: PC_PDB_2019 (class key; field names from the modding community)
 class NiTransform {
@@ -785,9 +917,9 @@ NiSkinData::NiSkinData()
     // Reset the root transform to identity.
     m_kRootParentToSkin.m_fScale = 1.0f;
     m_kRootParentToSkin.m_Rotate = NiMatrix3_IDENTITY;
-    m_kRootParentToSkin.m_Translate.x = NiPoint3_ZERO_2.x;
-    m_kRootParentToSkin.m_Translate.y = NiPoint3_ZERO_2.y;
-    m_kRootParentToSkin.m_Translate.z = NiPoint3_ZERO_2.z;
+    m_kRootParentToSkin.m_Translate.x = NiPoint3_ZERO.x;
+    m_kRootParentToSkin.m_Translate.y = NiPoint3_ZERO.y;
+    m_kRootParentToSkin.m_Translate.z = NiPoint3_ZERO.z;
 }
 }   // namespace ns_NiSkinData_ctor
 
@@ -885,3 +1017,18 @@ uint64_t NiMessageBox()
     }
 }
 }   // namespace ns_NiMessageBox
+
+// @f4 0x142aefc40
+namespace ns_init_NiSkinData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiSkinData_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiSkinData type by name.  src: STRING "NiSkinData"
+void init_NiSkinData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiSkinData_ms_RTTI, "NiSkinData", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiSkinData_ms_RTTI

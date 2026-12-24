@@ -517,9 +517,9 @@ public:
 };
 
 // An hkRefPtr<T>; its destructor releases and clears the pointer.  src: reasoned (Havok hkRefPtr)
-struct hkRefPtr_1417698d0 {
+struct LocalHkRefPtr {
     // Drops the reference.
-    ~hkRefPtr_1417698d0()
+    ~LocalHkRefPtr()
     {
         if (object)
             object->removeReference();
@@ -532,7 +532,7 @@ struct hkRefPtr_1417698d0 {
 struct HavokReferenceTable {
     ~HavokReferenceTable();
 
-    hkRefPtr_1417698d0 entries[7];
+    LocalHkRefPtr entries[7];
 };
 
 // src: reasoned (destructor: releases the entries, last first)

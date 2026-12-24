@@ -1,35 +1,35 @@
 #include "f4_common.h"
 
-struct CheckResult_14217dae0 {
+struct CheckResult {
     bool Result;
 };
 
-struct ASStringNode_14217dae0 {
+struct ASStringNode {
     uint8_t pad00[0x18];
     uint32_t RefCount;
 };
 
-struct ASString_14217dae0 {
-    ASStringNode_14217dae0* pNode;
-    __forceinline ASString_14217dae0(ASStringNode_14217dae0* n) : pNode(n) {
+struct ASString {
+    ASStringNode* pNode;
+    __forceinline ASString(ASStringNode* n) : pNode(n) {
         pNode->RefCount++;
     }
-    __forceinline ~ASString_14217dae0();
+    __forceinline ~ASString();
 };
 
-struct VMError_14217dae0 {
+struct VMError {
     int32_t ID;
     uint32_t pad04;
-    ASStringNode_14217dae0* pMessageNode;
-    __forceinline ~VMError_14217dae0();
+    ASStringNode* pMessageNode;
+    __forceinline ~VMError();
 };
 
-struct StringDataPtr_14217dae0 {
+struct StringDataPtr {
     const char* pStr;
     size_t Size;
 };
 
-struct Value_14217dae0 {
+struct LocalValue {
     uint8_t pad00[0x10];
     union {
         int32_t VInt;
@@ -38,17 +38,17 @@ struct Value_14217dae0 {
     };
 };
 
-struct StringManagerHolder_14217dae0 {
+struct StringManagerHolder {
     uint8_t pad00[0x208];
     void* pStringManager;
 };
 
-struct VM_14217dae0 {
+struct LocalVM {
     uint8_t pad00[0x10];
-    StringManagerHolder_14217dae0* pStringManagerHolder;
+    StringManagerHolder* pStringManagerHolder;
 };
 
-struct DoubleFormatter_14217dae0 {
+struct LocalDoubleFormatter {
     void** vtable;
     uint8_t pad08[0x10];
     void* numericVtable;
@@ -61,75 +61,75 @@ struct DoubleFormatter_14217dae0 {
     uint64_t pad40;
     char buf[0x15c];
 
-    __forceinline DoubleFormatter_14217dae0(double v);
-    __forceinline ~DoubleFormatter_14217dae0();
+    __forceinline LocalDoubleFormatter(double v);
+    __forceinline ~LocalDoubleFormatter();
 };
 
 extern "C" {
 extern void* Scaleform_String_InitStruct_vftable[];
-CheckResult_14217dae0* __fastcall Scaleform_GFx_AS3_Value_Convert2UInt32(const Value_14217dae0* self, CheckResult_14217dae0* ret, uint32_t* out);
-void __fastcall Scaleform_DoubleFormatter_ctor(DoubleFormatter_14217dae0* self, double v);
-StringDataPtr_14217dae0* __fastcall Scaleform_DoubleFormatter_GetResult(const DoubleFormatter_14217dae0* self, StringDataPtr_14217dae0* ret);
-size_t __fastcall Scaleform_DoubleFormatter_GetSize(const DoubleFormatter_14217dae0* self);
-ASStringNode_14217dae0* __fastcall Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(void* mgr, const char* str, size_t len);
-void __fastcall Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(Value_14217dae0* dst, const ASString_14217dae0* str);
-void __fastcall Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode_14217dae0* node);
-void __fastcall Scaleform_Formatter_dtor(DoubleFormatter_14217dae0* self);
-VMError_14217dae0* __fastcall Scaleform_GFx_AS3_VM_Error_ctor(VMError_14217dae0* err, int32_t id, VM_14217dae0* vm);
-void __fastcall Scaleform_GFx_AS3_VM_ThrowRangeError(VM_14217dae0* vm, const VMError_14217dae0* err);
+CheckResult* __fastcall Scaleform_GFx_AS3_Value_Convert2UInt32(const LocalValue* self, CheckResult* ret, uint32_t* out);
+void __fastcall Scaleform_DoubleFormatter_ctor(LocalDoubleFormatter* self, double v);
+StringDataPtr* __fastcall Scaleform_DoubleFormatter_GetResult(const LocalDoubleFormatter* self, StringDataPtr* ret);
+size_t __fastcall Scaleform_DoubleFormatter_GetSize(const LocalDoubleFormatter* self);
+ASStringNode* __fastcall Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* mgr, const char* str, size_t len);
+void __fastcall Scaleform_GFx_AS3_Value_Assign_ASString(LocalValue* dst, const ASString* str);
+void __fastcall Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
+void __fastcall Scaleform_Formatter_dtor(LocalDoubleFormatter* self);
+VMError* __fastcall Scaleform_GFx_AS3_VM_Error_ctor(VMError* err, int32_t id, LocalVM* vm);
+void __fastcall Scaleform_GFx_AS3_VM_ThrowRangeError(LocalVM* vm, const VMError* err);
 }
 
-__forceinline ASString_14217dae0::~ASString_14217dae0() {
-    ASStringNode_14217dae0* n = pNode;
+__forceinline ASString::~ASString() {
+    ASStringNode* n = pNode;
     if (--n->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(n);
     }
 }
 
-__forceinline VMError_14217dae0::~VMError_14217dae0() {
-    ASStringNode_14217dae0* n = pMessageNode;
+__forceinline VMError::~VMError() {
+    ASStringNode* n = pMessageNode;
     if (--n->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(n);
     }
 }
 
-__forceinline DoubleFormatter_14217dae0::DoubleFormatter_14217dae0(double v) {
+__forceinline LocalDoubleFormatter::LocalDoubleFormatter(double v) {
     Scaleform_DoubleFormatter_ctor(this, v);
 }
 
-__forceinline DoubleFormatter_14217dae0::~DoubleFormatter_14217dae0() {
+__forceinline LocalDoubleFormatter::~LocalDoubleFormatter() {
     numericVtable = Scaleform_String_InitStruct_vftable;
     Scaleform_Formatter_dtor(this);
 }
 
 // Formats a unsigned 32-bit integer AS3 value using DoubleFormatter for toFixed and assigns the resulting string.
 // src: PC_PDB_2019 0x14217dae0
-void AS3toFixed_uint_14217dae0(const void* ti, VM_14217dae0* vm, const Value_14217dae0* _this, Value_14217dae0* result, uint32_t argc, const Value_14217dae0* argv) {
+void AS3toFixed_uint(const void* ti, LocalVM* vm, const LocalValue* _this, LocalValue* result, uint32_t argc, const LocalValue* argv) {
     (void)ti;
     uint32_t precision = 0;
     if (argc > 0) {
-        CheckResult_14217dae0 cr;
+        CheckResult cr;
         if (!Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[0], &cr, &precision)->Result) {
             return;
         }
     }
     if (precision <= 20) {
-        DoubleFormatter_14217dae0 f((double)_this->VUint);
+        LocalDoubleFormatter f((double)_this->VUint);
         f.Type = 0;
         f.Precision = precision;
         typedef void (__fastcall *ConvertFn)(void*);
         ((ConvertFn)f.vtable[3])(&f);
-        StringDataPtr_14217dae0 res;
-        StringDataPtr_14217dae0* r = Scaleform_DoubleFormatter_GetResult(&f, &res);
-        StringManagerHolder_14217dae0* holder = vm->pStringManagerHolder;
+        StringDataPtr res;
+        StringDataPtr* r = Scaleform_DoubleFormatter_GetResult(&f, &res);
+        StringManagerHolder* holder = vm->pStringManagerHolder;
         const char* pStr = r->pStr;
         size_t len = Scaleform_DoubleFormatter_GetSize(&f);
         void* mgr = holder->pStringManager;
-        ASStringNode_14217dae0* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_u_int64(mgr, pStr, len);
-        ASString_14217dae0 str(node);
-        Scaleform_GFx_AS3_Value_Assign_Scaleform_GFx_ASString(result, &str);
+        ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(mgr, pStr, len);
+        ASString str(node);
+        Scaleform_GFx_AS3_Value_Assign_ASString(result, &str);
     } else {
-        VMError_14217dae0 err;
+        VMError err;
         Scaleform_GFx_AS3_VM_ThrowRangeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&err, 0x3ea, vm));
     }
 }

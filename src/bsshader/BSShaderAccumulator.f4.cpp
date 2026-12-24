@@ -14,8 +14,8 @@ namespace ns_BSShaderAccumulator_ctor {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -56,7 +56,7 @@ public:
     float w;
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 class BSLight : public NiRefObject {
 };
@@ -139,7 +139,7 @@ BSShaderAccumulator::BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeBatchRend
     kSilhouetteColor.g = 0.3f;
     kSilhouetteColor.b = 0.3f;
     kSilhouetteColor.a = 1.0f;
-    kEyePosition = NiPoint3_ZERO_2;
+    kEyePosition = NiPoint3_ZERO;
 }
 }   // namespace ns_BSShaderAccumulator_ctor
 
@@ -178,18 +178,18 @@ public:
 extern uint8_t BSGraphics_gRenderer;
 extern uint8_t BSGraphics_gState;
 extern uint8_t * BSSkyShader_pInstance;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint8_t BSGraphics_Renderer_BeginOcclusionQuery(uint8_t *, uint8_t *);
 uint8_t BSGraphics_Renderer_EndOcclusionQuery(uint8_t *, uint8_t *);
 
-uint8_t BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t, uint8_t, uint8_t * *);
+uint8_t BSRenderPass_ctor_BSShader(uint8_t *, uint8_t *, uint8_t *, uint8_t *, uint32_t, uint8_t, uint8_t * *);
 void BSRenderPass_dtor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x14282ebb0
@@ -223,7 +223,7 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     }
     BSGraphics_Renderer_BeginOcclusionQuery(&BSGraphics_gRenderer,v3);
     ((BSGraphics::State *)((uint8_t *)&BSGraphics_gState))->SetCameraData((NiCamera const *)(a3), false, 0.0f, 1.0f);
-    BSRenderPass_ctor_BSShader_BSShaderProperty_BSGeometry_u_int_u_char_BSLight(s88,BSSkyShader_pInstance,*(uint8_t **)(a1 + 0x138),a1,0,'\0', (uint8_t **)0x0);
+    BSRenderPass_ctor_BSShader(s88,BSSkyShader_pInstance,*(uint8_t **)(a1 + 0x138),a1,0,'\0', (uint8_t **)0x0);
     BSBatchRenderer::RenderPassImmediately((BSRenderPass *)(s88), 0, false);
     BSBatchRenderer::EndPass();
     BSGraphics_Renderer_EndOcclusionQuery(&BSGraphics_gRenderer,v3);

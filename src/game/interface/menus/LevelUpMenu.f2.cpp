@@ -29,9 +29,9 @@ struct LevelUpMenu {
 
 extern const float real_3f800000;
 extern const float real_bf800000;
-extern const unsigned char string_2[];
-extern const char string_649[];
-extern const char string_650[];
+extern const unsigned char str_empty[];
+extern const char str_ZoomIn[];
+extern const char str_ZoomOut[];
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString UserEvents_QZoomIn_ZoomInStr;
@@ -41,9 +41,9 @@ extern unsigned UserEvents_QZoomOut_local_static_guard;
 extern BSFixedString strCurrZoomDirection;
 extern unsigned S4_LevelUpMenu;
 
-extern void BSFixedString_ctor_void(void* aString);
+extern void BSFixedString_ctor(void* aString);
 extern void BSFixedString_ctor_char(void* aString, const void* aSource);
-extern void BSFixedString_operator_assign_BSFixedString(void* aString, const void* aSource);
+extern void BSFixedString_operator_assign(void* aString, const void* aSource);
 extern BSFixedString* BSFixedString_QEmptyString();
 extern void LevelUpMenu_ZoomGrid(void* aMenu, float aDelta);
 extern const BSFixedString* UserEvents_QZoomOut();
@@ -66,13 +66,13 @@ void LevelUpMenu::HandleEvent(ButtonEvent* apEvent)
     guard = S4_LevelUpMenu;
     if ((guard & 1) == 0) {
         S4_LevelUpMenu = guard | 1;
-        BSFixedString_ctor_void(&strCurrZoomDirection);
+        BSFixedString_ctor(&strCurrZoomDirection);
         atexit_atonexit(atexit_LevelUpMenu_HandleEvent_strCurrZoomDirection);
     }
     guard = UserEvents_QZoomIn_local_static_guard;
     if ((guard & 1) == 0) {
         UserEvents_QZoomIn_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, string_649);
+        BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, str_ZoomIn);
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
     if (userEvent(apEvent)->pData == UserEvents_QZoomIn_ZoomInStr.pData)
@@ -80,7 +80,7 @@ void LevelUpMenu::HandleEvent(ButtonEvent* apEvent)
     guard = UserEvents_QZoomOut_local_static_guard;
     if ((guard & 1) == 0) {
         UserEvents_QZoomOut_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, string_650);
+        BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, str_ZoomOut);
         atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
     }
     if (userEvent(apEvent)->pData != UserEvents_QZoomOut_ZoomOutStr.pData)
@@ -92,7 +92,7 @@ zoomKey:
             guard = BSFixedString_QEmptyString_local_static_guard;
             if ((guard & 1) == 0) {
                 BSFixedString_QEmptyString_local_static_guard = guard | 1;
-                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+                BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             }
             if (strCurrZoomDirection.pData != BSFixedString_QEmptyString_empty.pData)
@@ -122,10 +122,10 @@ heldBranch:
           strCurrZoomDirection.pData == BSFixedString_QEmptyString()->pData))
         goto setHandled;
     LevelUpMenu_ZoomGrid((char*)this - 16, 0.0);
-    BSFixedString_operator_assign_BSFixedString(&strCurrZoomDirection, BSFixedString_QEmptyString());
+    BSFixedString_operator_assign(&strCurrZoomDirection, BSFixedString_QEmptyString());
     goto setHandled;
 assignSource:
-    BSFixedString_operator_assign_BSFixedString(&strCurrZoomDirection, source);
+    BSFixedString_operator_assign(&strCurrZoomDirection, source);
 setHandled:
     apEvent->eHandled = 2;
 baseHandle:

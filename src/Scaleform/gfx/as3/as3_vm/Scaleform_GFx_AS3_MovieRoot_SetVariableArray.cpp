@@ -427,10 +427,10 @@ inline size_t Format(const MsgFormat::Sink& result, const char* fmt, const First
     return parsed_format.GetStrSize();
 }
 // the "Token ... in path ..." message of the path resolver
-extern const char string_2429[];
-extern const char string_2428[];
+extern const char str_Token_0_in_path_1_was_not_resolved_to_a[];
+extern const char str_oot[];
 // the argument parser's messages
-extern const char string_2430[];
+extern const char str_ParseArguments_s_s_invalid_format_h_c[];
 namespace GFx
 {
 class ASStringManager;
@@ -1757,7 +1757,7 @@ bool MovieRoot::GetASVariableAtPath(Value* pval, const char* ppathToVar) const
             offset += 7;
         break;
     case 'r':
-        if (!strncmp(ppath + 1, string_2428, 3))
+        if (!strncmp(ppath + 1, str_oot, 3))
             offset += 4;
         break;
     case 's':
@@ -1825,7 +1825,7 @@ bool MovieRoot::GetASVariableAtPath(Value* pval, const char* ppathToVar) const
             if (plog)
             {
                 StringBuffer s;
-                Format(s, string_2429, token, ppathToVar);
+                Format(s, str_Token_0_in_path_1_was_not_resolved_to_a, token, ppathToVar);
                 plog->LogError(s);
             }
             resolvedVal.SetNull();

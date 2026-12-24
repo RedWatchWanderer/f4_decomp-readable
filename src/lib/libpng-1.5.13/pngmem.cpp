@@ -20,7 +20,7 @@ void png_free_default(void* apThis, void* apArg1, Tag)
 
 // @f4 0x142479620
 namespace ns_png_set_mem_fn {
-void png_set_mem_fn_2(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void png_set_mem_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     if (!(arg1 == 0)) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x430) = arg2;
@@ -47,10 +47,10 @@ void* png_get_mem_ptr(const PngReadState* png)
 
 // @f4 0x142479650
 namespace ns_png_create_struct {
-void png_create_struct_2_2(void*, int, int);
+void png_create_struct_2(void*, int, int);
 
-void png_create_struct_3(void* apArg1)
+void png_create_struct(void* apArg1)
 {
-    png_create_struct_2_2(apArg1, 0, 0);
+    png_create_struct_2(apArg1, 0, 0);
 }
 }   // namespace ns_png_create_struct

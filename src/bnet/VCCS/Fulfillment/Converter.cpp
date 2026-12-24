@@ -39,13 +39,13 @@ struct Details
 typedef void (*TypeFn)();
 
 void bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum();
-bool bnet_ConversionUtil_ConvertEnumT_operator_call_4(ParseContext* apCtx, const char* apName, TypeFn apFn, int* apType, bool abQuiet);
+bool bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillment_DetailsType_bool(ParseContext* apCtx, const char* apName, TypeFn apFn, int* apType, bool abQuiet);
 int bnet_ElementNode_GetNode(bnet::ElementNode* apNode, const char* apName, bnet::ElementNode** appResult);
 void* bnet_impl_Memory_PlacementNew_bnet_VCCS_Fulfillment_Entitlement(void* apStorage);   // builds record 0 in place
 void* bnet_impl_Memory_PlacementNew_bnet_VCCS_Currency_Info(void* apStorage);   // builds record 1 in place
 void bnet_VCCS_Fulfillment_Converter_ConvertEntitlement(const bnet::ElementNode* apNode, Details* apDetails, uint64_t* apErrorOut, void* apLog);
 void bnet_VCCS_Currency_Converter_ConvertInfo(const bnet::ElementNode* apNode, Details* apDetails, uint64_t* apErrorOut, void* apLog);
-void bnet_impl_detail_FixedString_format_8(void* apLog, const char* apFormat, const char* apA, const char* apB);
+void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
 
 // src: exe string "ConvertDetails" (the name this function gives itself in its error log)
 void ConvertDetails(bnet::ElementNode* apNode, Details* apDetails, uint64_t* apErrorOut, void* apLog)
@@ -58,7 +58,7 @@ void ConvertDetails(bnet::ElementNode* apNode, Details* apDetails, uint64_t* apE
 
     {
         int eType;
-        if (!bnet_ConversionUtil_ConvertEnumT_operator_call_4(&kCtx, "type", bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum, &eType, false))
+        if (!bnet_ConversionUtil_ConvertEnumT_operator_call_VCCS_Fulfillment_DetailsType_bool(&kCtx, "type", bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum, &eType, false))
             return;
         apDetails->eType = eType;
     }
@@ -79,7 +79,7 @@ void ConvertDetails(bnet::ElementNode* apNode, Details* apDetails, uint64_t* apE
             }
             else
             {
-                bnet_impl_detail_FixedString_format_8(apLog, "%s: \"%s\" not found in JSON", "ConvertDetails", "details");
+                bnet_impl_detail_FixedString_format_512_0(apLog, "%s: \"%s\" not found in JSON", "ConvertDetails", "details");
                 *apErrorOut = 0x2000000000005ull;
                 return;
             }
@@ -98,7 +98,7 @@ void ConvertDetails(bnet::ElementNode* apNode, Details* apDetails, uint64_t* apE
             }
             else
             {
-                bnet_impl_detail_FixedString_format_8(apLog, "%s: \"%s\" not found in JSON", "ConvertDetails", "details");
+                bnet_impl_detail_FixedString_format_512_0(apLog, "%s: \"%s\" not found in JSON", "ConvertDetails", "details");
                 *apErrorOut = 0x2000000000005ull;
                 return;
             }
@@ -149,18 +149,18 @@ struct Conversion {
     BNetError* result;
     ErrorMessage* errors;
 };
-extern bool bnet_ConversionUtil_ConvertEnumT_operator_call_2(const Conversion*, const char*, Optional<EntitlementsType::Status, 1> (*)(const char*), EntitlementsType::Status&, bool);
+extern bool bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(const Conversion*, const char*, Optional<EntitlementsType::Status, 1> (*)(const char*), EntitlementsType::Status&, bool);
 extern int bnet_ElementNode_GetString(const ElementNode*, const char*, JsonSubString*);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(const JsonSubString*, EntitlementString<56>*);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(const JsonSubString*, EntitlementString<80>*);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(const JsonSubString*, EntitlementString<240>*);
-extern void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(const JsonSubString*, EntitlementString<40>*);
-extern bool bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(const Conversion*, const char*, bool&, bool);
-extern bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(const Conversion*, const char*, uint64_t&, unsigned, bool);
-extern ErrorMessage* bnet_impl_detail_FixedString_format_8(ErrorMessage*, const char*, ...);
+extern void bnet_JsonSubString_CopyTo_50_1(const JsonSubString*, EntitlementString<56>*);
+extern void bnet_JsonSubString_CopyTo_80_1(const JsonSubString*, EntitlementString<80>*);
+extern void bnet_JsonSubString_CopyTo_256_0(const JsonSubString*, EntitlementString<240>*);
+extern void bnet_JsonSubString_CopyTo_40_1(const JsonSubString*, EntitlementString<40>*);
+extern bool bnet_ConversionUtil_ConvertBoolT_operator_call(const Conversion*, const char*, bool&, bool);
+extern bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(const Conversion*, const char*, uint64_t&, unsigned, bool);
+extern ErrorMessage* bnet_impl_detail_FixedString_format_512_0(ErrorMessage*, const char*, ...);
 
 static __forceinline void missing(ErrorMessage& errors, BNetError& result, const char* name, const char* key) {
-    bnet_impl_detail_FixedString_format_8(&errors, "%s: \"%s\" not found in JSON", name, key);
+    bnet_impl_detail_FixedString_format_512_0(&errors, "%s: \"%s\" not found in JSON", name, key);
     result = kMissingField;
 }
 
@@ -173,35 +173,35 @@ void ConvertEntitlement(const ElementNode* node, EntitlementsType& entitlement, 
         Conversion convertEnum = { name, node, &result, &errors };
         convertBool = convertEnum;
         convertId = convertEnum;
-        if (!bnet_ConversionUtil_ConvertEnumT_operator_call_2(&convertEnum, "status", bnet_VCCS_Fulfillment_StatusStringToEnum, entitlement.status, false))
+        if (!bnet_ConversionUtil_ConvertEnumT_operator_call_EntitlementsType_Status_bool(&convertEnum, "status", bnet_VCCS_Fulfillment_StatusStringToEnum, entitlement.status, false))
             return;
     }
 
     {
         JsonSubString value;
         if (bnet_ElementNode_GetString(node, "name", &value) == 0)
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char(&value, &entitlement.name);
+            bnet_JsonSubString_CopyTo_50_1(&value, &entitlement.name);
         else
             return missing(errors, result, name, "name");
     }
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "business_id", &value))
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char(&value, &entitlement.businessId);
+            bnet_JsonSubString_CopyTo_80_1(&value, &entitlement.businessId);
     }
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "in_game_id", &value))
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(&value, &entitlement.inGameId);
+            bnet_JsonSubString_CopyTo_256_0(&value, &entitlement.inGameId);
     }
-    if (!bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(&convertBool, "stackable", entitlement.stackable, false) ||
-        !bnet_ConversionUtil_ConvertBoolT_operator_call_char_bool_bool(&convertBool, "consumable", entitlement.consumable, false) ||
-        !bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(&convertId, "id", entitlement.id, 0, false))
+    if (!bnet_ConversionUtil_ConvertBoolT_operator_call(&convertBool, "stackable", entitlement.stackable, false) ||
+        !bnet_ConversionUtil_ConvertBoolT_operator_call(&convertBool, "consumable", entitlement.consumable, false) ||
+        !bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(&convertId, "id", entitlement.id, 0, false))
         return;
     {
         JsonSubString value;
         if (!bnet_ElementNode_GetString(node, "category_name", &value)) {
-            bnet_JsonSubString_CopyTo_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(&value, &entitlement.categoryName);
+            bnet_JsonSubString_CopyTo_40_1(&value, &entitlement.categoryName);
             result = kSuccess;
         } else {
             missing(errors, result, name, "category_name");
@@ -280,13 +280,13 @@ struct Item
     OptionalUInt64    kDisplayPriority;   // 0x288
 };
 
-bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(ParseContext* apCtx, const char* apName, uint64_t* apValue, bool abOptional, bool abNullable);
+bool bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(ParseContext* apCtx, const char* apName, uint64_t* apValue, bool abOptional, bool abNullable);
 bool bnet_ConversionUtil_ConvertIntegerT_operator_call(ParseContext* apCtx, const char* apName, int32_t* apValue, bool abOptional);
-bool bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(ParseContext* apCtx, const char* apName, int32_t* apValue, bool abOptional);
+bool bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(ParseContext* apCtx, const char* apName, int32_t* apValue, bool abOptional);
 int bnet_ElementNode_GetString(bnet::ElementNode* apNode, const char* apName, StringView* apValue);
-void bnet_JsonSubString_CopyTo_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char(const StringView* apValue, FixedString16* apString);   // unescapes the JSON string
+void bnet_JsonSubString_CopyTo_16_0(const StringView* apValue, FixedString16* apString);   // unescapes the JSON string
 void bnet_VCCS_Fulfillment_Converter_ConvertDetails(bnet::ElementNode* apNode, ItemDetails* apDetails, uint64_t* apErrorOut, void* apLog);
-void bnet_impl_detail_FixedString_format_8(void* apLog, const char* apFormat, const char* apA, const char* apB);
+void bnet_impl_detail_FixedString_format_512_0(void* apLog, const char* apFormat, const char* apA, const char* apB);
 
 // src: exe string "ConvertItem" (the name this function gives itself in its error log)
 void ConvertItem(bnet::ElementNode* apNode, Item* apItem, uint64_t* apErrorOut, void* apLog)
@@ -296,13 +296,13 @@ void ConvertItem(bnet::ElementNode* apNode, Item* apItem, uint64_t* apErrorOut, 
     ParseContext kIntCtx = { "ConvertItem", apNode, apErrorOut, apLog };
     ParseContext kCtx = { "ConvertItem", apNode, apErrorOut, apLog };
 
-    if (!bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(&kCtx, "fulfillment_id", &apItem->uiFulfillmentId, false, false))
+    if (!bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(&kCtx, "fulfillment_id", &apItem->uiFulfillmentId, false, false))
         return;
 
     StringView kDeliverableId = { 0, 0 };
     if (bnet_ElementNode_GetString(apNode, "deliverable_id", &kDeliverableId) == 0)
     {
-        bnet_JsonSubString_CopyTo_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char(&kDeliverableId, &apItem->kDeliverableId);
+        bnet_JsonSubString_CopyTo_16_0(&kDeliverableId, &apItem->kDeliverableId);
 
         bnet_VCCS_Fulfillment_Converter_ConvertDetails(apNode, &apItem->kDetails, apErrorOut, apLog);
         if (*apErrorOut != 0)
@@ -313,18 +313,18 @@ void ConvertItem(bnet::ElementNode* apNode, Item* apItem, uint64_t* apErrorOut, 
             return;
         apItem->bRepeatable = iRepeatable != 0;
 
-        if (!bnet_ConversionUtil_ConvertInteger64T_operator_call_char_int64_bool(&kIntCtx, "quantity", &apItem->iQuantity, false))
+        if (!bnet_ConversionUtil_ConvertInteger64T_operator_call_bool(&kIntCtx, "quantity", &apItem->iQuantity, false))
             return;
 
         uint64_t uiDisplayPriority;
-        if (bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_char_u_int64_bool_bool(&kCtx, "display_priority", &uiDisplayPriority, true, true))
+        if (bnet_ConversionUtil_ConvertUnsignedInteger64T_operator_call_bool(&kCtx, "display_priority", &uiDisplayPriority, true, true))
             apItem->kDisplayPriority.Set(uiDisplayPriority);
 
         *apErrorOut = 0;
         return;
     }
 
-    bnet_impl_detail_FixedString_format_8(apLog, "%s: \"%s\" not found in JSON", "ConvertItem", "deliverable_id");
+    bnet_impl_detail_FixedString_format_512_0(apLog, "%s: \"%s\" not found in JSON", "ConvertItem", "deliverable_id");
     *apErrorOut = 0x2000000000005ull;
 }
 }   // namespace ns_bnet_VCCS_Fulfillment_Converter_ConvertItem

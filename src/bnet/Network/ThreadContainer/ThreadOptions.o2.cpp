@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1425f1a20
-namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions {
+namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor {
 namespace bnet {
 namespace _impl {
 
@@ -46,8 +46,8 @@ template <class T, class U> bool operator!=(const StdAllocator<T>&, const StdAll
 class FixedVector8 : public std::vector<unsigned __int64, bnet::_impl::StdAllocator<unsigned __int64> >
 {
 public:
-    FixedVector8(const FixedVector8& that) : m_size(0) { bnet_impl_FixedVector_operator_assign_3(that); }
-    FixedVector8& bnet_impl_FixedVector_operator_assign_3(const FixedVector8& that);   // operator=
+    FixedVector8(const FixedVector8& that) : m_size(0) { bnet_impl_FixedVector_operator_assign_uint64(that); }
+    FixedVector8& bnet_impl_FixedVector_operator_assign_uint64(const FixedVector8& that);   // operator=
 
     unsigned __int64 m_size;                // 0x18
     unsigned char m_buffer[4 * 8];          // 0x20
@@ -76,4 +76,4 @@ Pair::Pair(const Pair& src)
     : first(src.first), second(src.second)
 {
 }
-}   // namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor_bnet_Network_ThreadContainer_ThreadOptions
+}   // namespace ns_bnet_Network_ThreadContainer_ThreadOptions_ctor

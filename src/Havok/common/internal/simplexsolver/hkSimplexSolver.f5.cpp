@@ -39,15 +39,15 @@ extern void hkSimplexSolverSortInfo(hkSimplexSolverInfo&);
 extern void hkSimplexSolverSolve3d(hkSimplexSolverInfo&, const hkSurfaceConstraintInfo&,
     const hkSurfaceConstraintInfo&, const hkSurfaceConstraintInfo&, unsigned, const hkVector4f&, hkVector4f&);
 // @f4-second-body 0x141a8c970
-static int hkSimplexSolverSolveTest1d_hkSimplexSolver(const hkSurfaceConstraintInfo& surface, const hkVector4f& velocity) {
+static int hkSimplexSolverSolveTest1d(const hkSurfaceConstraintInfo& surface, const hkVector4f& velocity) {
     hkVector4f relative;
     relative.setSub(velocity, surface.m_velocity);
     hkSimdFloat32 speed = relative.dot<3>(surface.m_plane);
     return speed < hkSimdFloat32::fromFloat(-0.001f);
 }
-extern void hkSimplexSolverSolve1d_hkSimplexSolver(const hkSimplexSolverInfo&, const hkSurfaceConstraintInfo&,
+extern void hkSimplexSolverSolve1d(const hkSimplexSolverInfo&, const hkSurfaceConstraintInfo&,
     const hkVector4f&, hkVector4f&);
-extern void hkSimplexSolverSolve2d_hkSimplexSolver(hkSimplexSolverInfo&, const hkSurfaceConstraintInfo&,
+extern void hkSimplexSolverSolve2d(hkSimplexSolverInfo&, const hkSurfaceConstraintInfo&,
     const hkSurfaceConstraintInfo&, const hkVector4f&, hkVector4f&);
 
 void hkSimplexSolverExamineActivePlanes(hkSimplexSolverInfo& info) {
@@ -55,25 +55,25 @@ void hkSimplexSolverExamineActivePlanes(hkSimplexSolverInfo& info) {
     for (;;) {
         switch (info.m_numSupportPlanes) {
         case 1:
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, *planes[0].m_constraint, info.m_input->m_velocity, info.m_output->m_velocity);
+            hkSimplexSolverSolve1d(info, *planes[0].m_constraint, info.m_input->m_velocity, info.m_output->m_velocity);
             return;
         case 2: {
             hkVector4f velocity;
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, *planes[1].m_constraint, info.m_input->m_velocity, velocity);
-            if (!hkSimplexSolverSolveTest1d_hkSimplexSolver(*planes[0].m_constraint, velocity)) {
+            hkSimplexSolverSolve1d(info, *planes[1].m_constraint, info.m_input->m_velocity, velocity);
+            if (!hkSimplexSolverSolveTest1d(*planes[0].m_constraint, velocity)) {
                 info.m_output->m_velocity = velocity;
                 planes[0] = planes[1];
                 info.m_numSupportPlanes = 1;
             } else {
-                hkSimplexSolverSolve2d_hkSimplexSolver(info, *planes[0].m_constraint, *planes[1].m_constraint, info.m_input->m_velocity, info.m_output->m_velocity);
+                hkSimplexSolverSolve2d(info, *planes[0].m_constraint, *planes[1].m_constraint, info.m_input->m_velocity, info.m_output->m_velocity);
             }
             return;
         }
         case 3: {
             hkVector4f velocity;
-            hkSimplexSolverSolve1d_hkSimplexSolver(info, *planes[2].m_constraint, info.m_input->m_velocity, velocity);
-            if (!hkSimplexSolverSolveTest1d_hkSimplexSolver(*planes[0].m_constraint, velocity) &&
-                !hkSimplexSolverSolveTest1d_hkSimplexSolver(*planes[1].m_constraint, velocity)) {
+            hkSimplexSolverSolve1d(info, *planes[2].m_constraint, info.m_input->m_velocity, velocity);
+            if (!hkSimplexSolverSolveTest1d(*planes[0].m_constraint, velocity) &&
+                !hkSimplexSolverSolveTest1d(*planes[1].m_constraint, velocity)) {
                 info.m_output->m_velocity = velocity;
                 planes[0] = planes[2];
                 info.m_numSupportPlanes = 1;
@@ -82,8 +82,8 @@ void hkSimplexSolverExamineActivePlanes(hkSimplexSolverInfo& info) {
             int i;
             for (i = 0; i < 2; ++i) {
                 hkVector4f pairVelocity;
-                hkSimplexSolverSolve2d_hkSimplexSolver(info, *planes[i].m_constraint, *planes[2].m_constraint, info.m_input->m_velocity, pairVelocity);
-                if (!hkSimplexSolverSolveTest1d_hkSimplexSolver(*planes[1-i].m_constraint, pairVelocity)) break;
+                hkSimplexSolverSolve2d(info, *planes[i].m_constraint, *planes[2].m_constraint, info.m_input->m_velocity, pairVelocity);
+                if (!hkSimplexSolverSolveTest1d(*planes[1-i].m_constraint, pairVelocity)) break;
             }
             if (i < 2) {
                 planes[0] = planes[i];
@@ -102,7 +102,7 @@ void hkSimplexSolverExamineActivePlanes(hkSimplexSolverInfo& info) {
                 hkVector4f tripleVelocity;
                 hkSimplexSolverSolve3d(info, *planes[(i+1)%3].m_constraint, *planes[(i+2)%3].m_constraint,
                                        *planes[3].m_constraint, 0, info.m_input->m_velocity, tripleVelocity);
-                if (!hkSimplexSolverSolveTest1d_hkSimplexSolver(*planes[i].m_constraint, tripleVelocity)) {
+                if (!hkSimplexSolverSolveTest1d(*planes[i].m_constraint, tripleVelocity)) {
                     // A failed plane test jumps directly to the shared three-plane retry.
                     goto reduceFour;
                 }

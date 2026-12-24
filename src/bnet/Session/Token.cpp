@@ -73,7 +73,7 @@ bool Object::bnet_Session_Token_IsSet()
 }   // namespace ns_bnet_Session_Token_IsSet
 
 // @f4 0x1425fed30
-namespace ns_bnet_Session_Token_ctor_bnet_Session_Token {
+namespace ns_bnet_Session_Token_ctor {
 struct CharVector {
     char* first;
     char* last;
@@ -94,7 +94,7 @@ private:
         return heap.end != heap.first ? heap.first : inlineBuffer;
     }
 
-    void bnet_impl_detail_FixedString_Append_15(const char* text, size_t size);
+    void bnet_impl_detail_FixedString_Append_2000_uint64(const char* text, size_t size);
 
     CharVector heap;
     size_t length;
@@ -105,7 +105,7 @@ inline FixedString::FixedString(const FixedString& source) : heap(), length(0)
 {
     inlineBuffer[0] = 0;
     heap.Clear();
-    bnet_impl_detail_FixedString_Append_15(source.CStr(), source.length);
+    bnet_impl_detail_FixedString_Append_2000_uint64(source.CStr(), source.length);
 }
 
 class StringBuffer {
@@ -123,7 +123,7 @@ StringBuffer::StringBuffer(const StringBuffer& source)
     : text(source.text), readPosition(source.readPosition), writePosition(source.writePosition)
 {
 }
-}   // namespace ns_bnet_Session_Token_ctor_bnet_Session_Token
+}   // namespace ns_bnet_Session_Token_ctor
 
 // @f4 0x1425ff720
 namespace ns_bnet_Session_Token_operator_assign {
@@ -142,11 +142,11 @@ struct Buffer
 	Buffer& bnet_Session_Token_operator_assign(const Buffer& other);
 };
 
-void bnet_impl_detail_FixedString_Append_15(Buffer* self, const char* data, uint64_t length) throw();
+void bnet_impl_detail_FixedString_Append_2000_uint64(Buffer* self, const char* data, uint64_t length) throw();
 Buffer& Buffer::bnet_Session_Token_operator_assign(const Buffer& other)
 {
 	Clear();
-	bnet_impl_detail_FixedString_Append_15(this, other.Data(), other.length);
+	bnet_impl_detail_FixedString_Append_2000_uint64(this, other.Data(), other.length);
 	extra0 = other.extra0;
 	extra1 = other.extra1;
 	return *this;
@@ -154,7 +154,7 @@ Buffer& Buffer::bnet_Session_Token_operator_assign(const Buffer& other)
 }   // namespace ns_bnet_Session_Token_operator_assign
 
 // @f4 0x1426d9cf0
-namespace ns_bnet_Session_Token_ctor {
+namespace ns_bnet_Session_Token_ctor_FixedString {
 struct Handle {
     void* pointer;
 };
@@ -163,14 +163,14 @@ struct Object {
     Handle a;  // 7F0
     Handle b;  // 7F8
 };
-void bnet_impl_detail_FixedString_ctor_18(Object* object, void* source);
+void bnet_impl_detail_FixedString_ctor_char_2000(Object* object, void* source);
 
-// Constructs through bnet_impl_detail_FixedString_ctor_18, then stores a and b at +0x7f0.
-Object* bnet_Session_Token_ctor(Object* object, void* source, Handle a, Handle b)
+// Constructs through bnet_impl_detail_FixedString_ctor_char_2000, then stores a and b at +0x7f0.
+Object* bnet_Session_Token_ctor_FixedString(Object* object, void* source, Handle a, Handle b)
 {
-    bnet_impl_detail_FixedString_ctor_18(object, source);
+    bnet_impl_detail_FixedString_ctor_char_2000(object, source);
     object->a = a;
     object->b = b;
     return object;
 }
-}   // namespace ns_bnet_Session_Token_ctor
+}   // namespace ns_bnet_Session_Token_ctor_FixedString

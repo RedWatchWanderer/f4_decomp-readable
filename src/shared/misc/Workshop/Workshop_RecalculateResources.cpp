@@ -51,7 +51,7 @@ struct DataHandlerData {
     DataIter end() { if (!count) return DataIter(0); return DataIter(candidates + count); }
 };
 
-extern DataHandlerData* BSTSingletonSDMBase_pinstanceS_17;
+extern DataHandlerData* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorValueInfo* Workshop_WorkshopMissingFoodAVObject_pForm;
 extern ActorValueInfo* Workshop_WorkshopMissingWaterAVObject_pForm;
 extern ActorValueInfo* Workshop_WorkshopMissingSafetyAVObject_pForm;
@@ -134,8 +134,8 @@ struct ContainerLambda {
     InventoryLambda* pInner;
 };
 
-__declspec(noalias) int lambda_4ff8b408_operator_call(SearchLambda* lambda, DataCandidate* entry);
-void ExtraDataList_ForEachLinkedRefChild_Workshop(void* extraList, VisitorLambda* visitor, void* keyword);
+__declspec(noalias) int Workshop_lambda_4ff8b408_operator_call(SearchLambda* lambda, DataCandidate* entry);
+void ExtraDataList_ForEachLinkedRefChild_RecalculateResourcesLinkedRefChildVisitor(void* extraList, VisitorLambda* visitor, void* keyword);
 DefaultObjects* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void Workshop_CollectLinkedWorkshopContainers(BSScrapArray<NiPtrRef>* array, bool includeSelf);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b936e10c(void* array, InventoryLambda* lambda);
@@ -154,20 +154,20 @@ namespace Workshop {
 void RecalculateResources(TESObjectREFR& arWorkshop)
 {
     SearchLambda search = { &arWorkshop };
-    DataHandlerData* data = BSTSingletonSDMBase_pinstanceS_17;
+    DataHandlerData* data = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     DataIter it0 = data->begin();
     DataIter itEnd = data->end();
     DataIter* pit = &it0;
     for (; *pit != itEnd; ++*pit) {
         DataCandidate* entry = **pit;
         if (entry && entry->formType == 9 && !entry->TestFlag(1)) {
-            if (!lambda_4ff8b408_operator_call(&search, entry))
+            if (!Workshop_lambda_4ff8b408_operator_call(&search, entry))
                 break;
         }
     }
 
     VisitorLambda visitor = { &arWorkshop };
-    ExtraDataList_ForEachLinkedRefChild_Workshop(arWorkshop.spExtraList.pPtr, &visitor, Workshop_WorkshopItemKeyword_pForm);
+    ExtraDataList_ForEachLinkedRefChild_RecalculateResourcesLinkedRefChildVisitor(arWorkshop.spExtraList.pPtr, &visitor, Workshop_WorkshopItemKeyword_pForm);
 
     ActorValueInfo* pInfo0 = CastInfo(Workshop_WorkshopMissingFoodAVObject_pForm, 0x62);
     ActorValueInfo* pInfo1 = CastInfo(Workshop_WorkshopMissingWaterAVObject_pForm, 0x62);

@@ -93,13 +93,13 @@ class BGSCreatedObjectManager {
 public:
     void IncrementRef(AlchemyItem *);
 };
-extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_21;
+extern BGSCreatedObjectManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 struct CreatedFormPtr {
     TESForm *ptr;
     CreatedFormPtr(const CreatedFormPtr &rhs) : ptr(rhs.ptr) {
         TESForm *form = rhs.ptr;
         if (form && TESForm_IsCreated(form) && form->cFormType == 48)
-            BSTSingletonSDMBase_pinstanceS_21->IncrementRef(static_cast<AlchemyItem *>(form));
+            BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->IncrementRef(static_cast<AlchemyItem *>(form));
     }
 };
 struct BaseLoadedInventoryModel {
@@ -167,7 +167,7 @@ struct WorkshopMenuGeometry {
 typedef BSTTuple<DisplayItemModel, TESObjectREFR *> DisplayEntry;
 typedef BSTTuple<NiPointer<nsInventory3DManager::NewInventoryMenuItemLoadTask>, NiPoint3> LoadEntry;
 // Add receives the display array and a reference to its new tuple.
-extern unsigned BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR(MenuArray<DisplayEntry> *, const DisplayEntry &);
+extern unsigned BSTArray_Add_DisplayItemModel(MenuArray<DisplayEntry> *, const DisplayEntry &);
 namespace Workshop {
 bool GetAvailableCount(unsigned &, unsigned, unsigned);
 }
@@ -176,7 +176,7 @@ void Fade3D(NiAVObject *, float);
 }
 // Update receives the display root as its scene object.
 extern void NiAVObject_Update(NiAVObject *, NiUpdateData &);
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 extern Workshop::WorkshopMenuNode Workshop_RootNode;
 extern float fWorkshopFadeOut3DAlpha_uValue_str;
 struct GlassInterpolator {
@@ -233,7 +233,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
         unsigned short itemColumn = static_cast<unsigned short>(spLoadTaskA[uiIndex].second.y);
         DisplayEntry item(
             DisplayItemModel(object, object, spnewModel, 1.0f, itemID, itemColumn, itemIndex, itemRow), ref);
-        BSTArray_Add_BSTTuple_DisplayItemModel_TESObjectREFR(&DisplayItemModelsA, item);
+        BSTArray_Add_DisplayItemModel(&DisplayItemModelsA, item);
         DisplayItemModel &added = DisplayItemModelsA[next].first;
         NiAVObject *node = added.spModel.ptr;
         NiUpdateData updateData;
@@ -259,7 +259,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
         NiAVObject_Update(spDisplayGeometry->spDisplay3DRoot, updateData);
     } else {
         char buf[256];
-        BSsprintf_char_u_int64_char(buf, sizeof(buf), "Failed to load 3D for workshop object %08X",
+        BSsprintf_char_uint64(buf, sizeof(buf), "Failed to load 3D for workshop object %08X",
                       object ? object->GetFormID() : 0);
     }
     spLoadTaskA[uiIndex].first = 0;

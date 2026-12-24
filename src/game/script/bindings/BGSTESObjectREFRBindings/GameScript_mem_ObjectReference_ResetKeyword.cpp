@@ -34,81 +34,81 @@ public:
 };
 
 // VS2012 std::_Func_base<bool, BSScrapArray<BSScript::Variable>&>: the slots std::function calls
-class FuncBase_14140dce0
+class FuncBase
 {
 public:
-	virtual FuncBase_14140dce0* _Copy(void* apWhere) = 0;
-	virtual FuncBase_14140dce0* _Move(void* apWhere) = 0;
+	virtual FuncBase* _Copy(void* apWhere) = 0;
+	virtual FuncBase* _Move(void* apWhere) = 0;
 	virtual bool _Do_call(BSScrapArray<BSScript::Variable>& arArgs) = 0;
 	virtual const void* _Target_type() const = 0;
 	virtual void _Delete_this(bool abDeallocate) = 0;
 };
 
 // The argument lambda's captures (copied from the event lambda: +0x08, +0x00, +0x10)
-struct ArgsClosure_14140dce0
+struct ArgsClosure
 {
 	BGSKeyword* pKeyword;
 	const void* pItem;
 };
 
 // std::_Func_impl<_Callable_obj<(args lambda)>, BSTThreadScrapSTLAllocator<void>, bool, BSScrapArray<Variable>&>::`vftable'
-extern const void* const std_Func_impl_vftable_128[];
+extern const void* const std_Func_impl_vftable_lambda_2836ae45[];
 
 // std::_Callable_obj<lambda> (VS2012): the wrapped closure, built by a forwarding constructor
-struct CallableObj_14140dce0
+struct CallableObj
 {
-	template <class T> CallableObj_14140dce0(T&& aVal) : kObject(static_cast<T&&>(aVal)) {}
-	ArgsClosure_14140dce0 kObject;
+	template <class T> CallableObj(T&& aVal) : kObject(static_cast<T&&>(aVal)) {}
+	ArgsClosure kObject;
 };
 
 // std::_Func_impl<_Callable_obj<lambda>, BSTThreadScrapSTLAllocator<void>, ...> (vptr, callee, allocator)
-struct FuncImpl_14140dce0
+struct FuncImpl
 {
-	typedef BSTThreadScrapSTLAllocator<FuncImpl_14140dce0> Myalty;
+	typedef BSTThreadScrapSTLAllocator<FuncImpl> Myalty;
 
-	FuncImpl_14140dce0(ArgsClosure_14140dce0& arVal, const Myalty& arAx = Myalty()) : pVtbl(std_Func_impl_vftable_128), kCallee(arVal), kMyal(arAx) {}
+	FuncImpl(ArgsClosure& arVal, const Myalty& arAx = Myalty()) : pVtbl(std_Func_impl_vftable_lambda_2836ae45), kCallee(arVal), kMyal(arAx) {}
 
 	const void* const* pVtbl;
-	CallableObj_14140dce0 kCallee;
+	CallableObj kCallee;
 	Myalty kMyal;
 };
 
-class ScrapFunction_14140dce0
+class ScrapFunction
 {
 public:
 	template <class Alloc>
-	ScrapFunction_14140dce0(ArgsClosure_14140dce0 aFunc, const Alloc& aAx)
+	ScrapFunction(ArgsClosure aFunc, const Alloc& aAx)
 	{
 		Reset_alloc(aFunc, aAx);
 	}
-	~ScrapFunction_14140dce0()
+	~ScrapFunction()
 	{
 		Tidy();
 	}
 
 private:
 	template <class Alloc>
-	void Reset_alloc(ArgsClosure_14140dce0& aVal, Alloc aAx)
+	void Reset_alloc(ArgsClosure& aVal, Alloc aAx)
 	{
 		Do_alloc(aVal, aAx);
 	}
 	template <class Alloc>
-	void Do_alloc(ArgsClosure_14140dce0& aVal, Alloc aAx)
+	void Do_alloc(ArgsClosure& aVal, Alloc aAx)
 	{
 		void* pVptr = 0;
-		FuncImpl_14140dce0* pPtr = 0;
-		if (sizeof (FuncImpl_14140dce0) <= sizeof (kSpace))
+		FuncImpl* pPtr = 0;
+		if (sizeof (FuncImpl) <= sizeof (kSpace))
 		{
 			pVptr = &kSpace;
-			pPtr = ::new (pVptr) FuncImpl_14140dce0(aVal);
+			pPtr = ::new (pVptr) FuncImpl(aVal);
 		}
 		else
 		{
-			typename Alloc::template rebind<FuncImpl_14140dce0>::other kAl = aAx;
+			typename Alloc::template rebind<FuncImpl>::other kAl = aAx;
 			pVptr = kAl.allocate(1);
-			pPtr = ::new (pVptr) FuncImpl_14140dce0(aVal, kAl);
+			pPtr = ::new (pVptr) FuncImpl(aVal, kAl);
 		}
-		pImpl = reinterpret_cast<FuncBase_14140dce0*>(pPtr);
+		pImpl = reinterpret_cast<FuncBase*>(pPtr);
 	}
 	void Tidy()
 	{
@@ -128,7 +128,7 @@ private:
 		double dAlign;
 		char cPad[0x18];
 	} kSpace;
-	FuncBase_14140dce0* pImpl;
+	FuncBase* pImpl;
 };
 
 
@@ -191,7 +191,7 @@ namespace Workshop
 }
 
 // The script argument: a placed reference, or an item inside a container
-struct ItemRef_14140dce0
+struct ItemRef
 {
 	TESObjectREFR* pRef;
 	TESObjectREFR* pContainer;
@@ -201,9 +201,9 @@ struct ItemRef_14140dce0
 extern const void* const GameScript_UniqueIDCompareFunctor_vftable_2[];   // UniqueIDCompareFunctor::`vftable'
 extern const void* const GameScript_WriteStackWrapper_vftable[];   // WriteStackWrapper::`vftable'
 
-struct UniqueIDCompareFunctor_14140dce0 : BGSInventoryItem::StackDataCompareFunctor
+struct LocalUniqueIDCompareFunctor : BGSInventoryItem::StackDataCompareFunctor
 {
-	UniqueIDCompareFunctor_14140dce0(unsigned short ausID)
+	LocalUniqueIDCompareFunctor(unsigned short ausID)
 	{
 		pVtbl = GameScript_UniqueIDCompareFunctor_vftable_2;
 		usID = ausID;
@@ -211,15 +211,15 @@ struct UniqueIDCompareFunctor_14140dce0 : BGSInventoryItem::StackDataCompareFunc
 	unsigned short usID;
 };
 
-struct WriteStackBase_14140dce0 : BGSInventoryItem::StackDataWriteFunctor
+struct WriteStackBase : BGSInventoryItem::StackDataWriteFunctor
 {
-	WriteStackBase_14140dce0() { pVtbl = GameScript_WriteStackWrapper_vftable; }
+	WriteStackBase() { pVtbl = GameScript_WriteStackWrapper_vftable; }
 };
 
-struct WriteStackWrapper_14140dce0 : WriteStackBase_14140dce0
+struct LocalWriteStackWrapper : WriteStackBase
 {
-	WriteStackWrapper_14140dce0(ArgsClosure_14140dce0 aFunc) : kFunc(aFunc, BSTThreadScrapSTLAllocator<void>()) { bFlag0 = 1; bFlag1 = 0; }
-	ScrapFunction_14140dce0 kFunc;
+	LocalWriteStackWrapper(ArgsClosure aFunc) : kFunc(aFunc, BSTThreadScrapSTLAllocator<void>()) { bFlag0 = 1; bFlag1 = 0; }
+	ScrapFunction kFunc;
 };
 
 namespace BSScript
@@ -234,12 +234,12 @@ namespace BSScript
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];   // CachedErrorMessageImpl<lambda>::`vftable'
 
-struct __declspec(novtable) ErrorMessageBase_14140dce0 : BSScript::ICachedErrorMessage
+struct __declspec(novtable) ErrorMessageBase : BSScript::ICachedErrorMessage
 {
-	ErrorMessageBase_14140dce0() { *reinterpret_cast<const void**>(this) = BSScript_Internal_CachedErrorMessageImpl_char_vftable; }
+	ErrorMessageBase() { *reinterpret_cast<const void**>(this) = BSScript_Internal_CachedErrorMessageImpl_char_vftable; }
 };
 
-class VirtualMachine_14140dce0
+class LocalVirtualMachine
 {
 public:
 	virtual void v00();
@@ -312,15 +312,15 @@ public:
 	void* pData;
 };
 
-struct __declspec(novtable) ErrorMessage_14140dce0 : ErrorMessageBase_14140dce0
+struct __declspec(novtable) ErrorMessage : ErrorMessageBase
 {
-	ErrorMessage_14140dce0(const char* apText) : pText(apText) {}
+	ErrorMessage(const char* apText) : pText(apText) {}
 	const char* pText;
 	BSFixedString sMessage;
 };
 
 // src: PC_PDB_2019 0x14140dce0
-void GameScript_mem_ObjectReference_ResetKeyword(VirtualMachine_14140dce0& arVM, unsigned int auiStackID, ItemRef_14140dce0& arItem, BGSKeyword* apKeyword)
+void GameScript_mem_ObjectReference_ResetKeyword(LocalVirtualMachine& arVM, unsigned int auiStackID, ItemRef& arItem, BGSKeyword* apKeyword)
 {
 	if (apKeyword)
 	{
@@ -333,15 +333,15 @@ void GameScript_mem_ObjectReference_ResetKeyword(VirtualMachine_14140dce0& arVM,
 		else
 		{
 			TESObjectREFR* pContainer = arItem.pContainer;
-			UniqueIDCompareFunctor_14140dce0 kCompare(arItem.usUniqueID);
-			ArgsClosure_14140dce0 kArgs = { apKeyword, &arItem };
-			WriteStackWrapper_14140dce0 kWrite(kArgs);
+			LocalUniqueIDCompareFunctor kCompare(arItem.usUniqueID);
+			ArgsClosure kArgs = { apKeyword, &arItem };
+			LocalWriteStackWrapper kWrite(kArgs);
 			pContainer->FindAndWriteStackDataForInventoryItem(kCompare, kWrite, false);
 		}
 	}
 	else
 	{
-		ErrorMessage_14140dce0 kError("Cannot reset a None keyword");
+		ErrorMessage kError("Cannot reset a None keyword");
 		arVM.PostError(kError, auiStackID, 2);
 	}
 }

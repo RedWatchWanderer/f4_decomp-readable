@@ -49,7 +49,7 @@ bool IsRefAtLocationRef(TESObjectREFR& arTestRef, TESObjectREFR& arLocRef, float
 template <class T>
 inline T NiAbs(T a) { return a < 0 ? -a : a; }
 
-extern TESBoundObject* pXMarker_2;
+extern TESBoundObject* pXMarker;
 extern SettingT<GameSettingCollection> fAIMinLocationHeight;
 extern SettingT<GameSettingCollection> fAIFurnitureDestinationRadius;
 extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
@@ -64,7 +64,7 @@ bool BGSAIWorldLocationUtils::IsRefAtLocationRef(TESObjectREFR& arTestRef, TESOb
         if (afRadius > fMaxHeight)
             fMaxHeight = afRadius;
         TESBoundObject* pObj = arLocRef.data.pObjectReference;
-        if (pObj->IsHeadingMarker() || pObj == pXMarker_2) {
+        if (pObj->IsHeadingMarker() || pObj == pXMarker) {
             if (afRadius <= fAIMarkerDestinationRadius.uValue.f)
                 afRadius = fAIMarkerDestinationRadius.uValue.f;
         } else if (arLocRef.IsFurniture()) {

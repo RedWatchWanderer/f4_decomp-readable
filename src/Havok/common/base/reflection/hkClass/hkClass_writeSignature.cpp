@@ -27,7 +27,7 @@ public:
   void writeSignature(hkStreamWriter *) const;
 };
 inline int hkClassMember::getCstyleArraySize() const { return m_cArraySize; }
-extern const hkClass *hkClass_getParent_hkClass(const hkClass *);
+extern const hkClass *hkClass_getParent(const hkClass *);
 extern const hkClassEnum &hkClassMember_getEnumClass(const hkClassMember *);
 extern int hkString_strLen(const char *);
 extern void hkOArchive_write32(hkOArchive *, unsigned);
@@ -61,7 +61,7 @@ void hkClass::writeSignature(hkStreamWriter *w) const {
     }
     if (m.hasClass() && original.getType() != hkClassMember::TYPE_POINTER &&
         original.getSubType() != hkClassMember::TYPE_POINTER) {
-      for (const hkClass *c = original.getClass(); c; c = hkClass_getParent_hkClass(c))
+      for (const hkClass *c = original.getClass(); c; c = hkClass_getParent(c))
         c->writeSignature(w);
     }
     if (m.hasEnumClass())

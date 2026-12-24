@@ -6,6 +6,7 @@
 #include "NiTransform.h"
 #include <math.h>
 #include <xmmintrin.h>
+#include "NiPoint3.h"
 
 // @f4 0x14038f8c0
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -107,3 +108,27 @@ void BGSShaderParticleGeometryData::UpdateShaderGeometry(BSGeometry *apGeometry,
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
+// @f4 0x140390a60
+namespace ns_BSParticleShaderCubeEmitter_SetDensity {
+extern "C" {
+    extern float real_42200000;
+}
+
+struct TargetStruct {
+    uint8_t unk00[0xf60];
+    float value;
+};
+
+extern "C" void BSParticleShaderCubeEmitter_SetDensity(TargetStruct* self, float val)
+{
+    float threshold = real_42200000;
+    if (val < threshold)
+    {
+        self->value = val;
+        return;
+    }
+
+    self->value = threshold;
+}
+}   // namespace ns_BSParticleShaderCubeEmitter_SetDensity

@@ -67,9 +67,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -86,7 +86,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* BIG2_BYTE_TYPE / BIG2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -100,7 +99,7 @@ unicode_byte_type_2(char hi, char lo)
 
 /* big2_skipS: expat 2.1.0 xmltok_impl.c, game address 0x14244b1a0 */
 const char * PTRFASTCALL
-big2_skipS_2(const ENCODING *enc, const char *ptr)
+big2_skipS(const ENCODING *enc, const char *ptr)
 {
   for (;;) {
     switch (BYTE_TYPE(enc, ptr)) {

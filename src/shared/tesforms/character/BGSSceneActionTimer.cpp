@@ -14,7 +14,7 @@
 
 // @f4 0x14059cc60
 namespace ns_BGSSceneActionTimer_ctor {
-__declspec(thread) extern volatile uint32_t etMemContextS_2;
+__declspec(thread) extern volatile uint32_t etMemContextS;
 
 class BGSSceneAction
 {
@@ -59,12 +59,12 @@ BGSSceneActionTimer::BGSSceneActionTimer()
     : fSeconds(0.0f)
     , fMinSeconds(0.0f)
 {
-    uint32_t saved = etMemContextS_2;
+    uint32_t saved = etMemContextS;
     bScriptEndRun = false;
     bRunEnd = false;
     fTimer = 0.0f;
     fCurrentSeconds = 0.0f;
-    etMemContextS_2 = saved;
+    etMemContextS = saved;
 }
 }   // namespace ns_BGSSceneActionTimer_ctor
 
@@ -147,7 +147,7 @@ struct TimerStageEntry {
 struct NoOpPreviousValueFunctor {
 };
 
-extern bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer(
+extern bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(
     void* apTable,
     TimerStageEntry* apEntries,
     unsigned int auiHash,
@@ -174,7 +174,7 @@ inline void BGSSceneActionTimer::SetStageID(unsigned short ausStageID) {
         const BGSSceneActionTimer* key = this;
         const unsigned int hash = HashTimerPtr(key);
         NoOpPreviousValueFunctor prev;
-        while (!BSTScatterTableKernel_SetAt_BGSSceneActionTimer(&AllQuestStageDataMap_at_8_BGSSceneActionTimer, AllQuestStageDataMap_at_8_BGSSceneActionTimer.entries, hash, key, ausStageID, prev)) {
+        while (!BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(&AllQuestStageDataMap_at_8_BGSSceneActionTimer, AllQuestStageDataMap_at_8_BGSSceneActionTimer.entries, hash, key, ausStageID, prev)) {
             BSTScatterTableBase_Rehash_BGSSceneActionTimer(&AllQuestStageDataMap_at_8_BGSSceneActionTimer);
         }
     } else {
@@ -973,7 +973,7 @@ void BGSSceneActionTimer_ScriptCallback(void* key, uint32_t typeId)
 }   // namespace ns_BGSSceneActionTimer_ScriptCallback
 
 // @f4 0x14059d620
-namespace ns_lambda_ca60abbb_operator_call {
+namespace ns_BGSSceneActionTimer_lambda_ca60abbb_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -986,17 +986,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_ca60abbb_operator_call(void* self, Closable21e* target)
+int BGSSceneActionTimer_lambda_ca60abbb_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_ca60abbb_operator_call
+}   // namespace ns_BGSSceneActionTimer_lambda_ca60abbb_operator_call
 
 // @f4 0x14059d650
-namespace ns_lambda_ca60abbb_helper_func_cdecl {
+namespace ns_BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1009,53 +1009,53 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_ca60abbb_helper_func_cdecl(Closable221* self)
+int BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_ca60abbb_helper_func_cdecl
+}   // namespace ns_BGSSceneActionTimer_lambda_ca60abbb_helper_func_cdecl
 
 // @f4 0x14059d690
-namespace ns_lambda_abe7f7cf_operator_call {
+namespace ns_BGSSceneActionTimer_lambda_abe7f7cf_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_abe7f7cf_operator_call(uint32_t* key, uint64_t* value) {
+bool BGSSceneActionTimer_lambda_abe7f7cf_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_abe7f7cf_operator_call
+}   // namespace ns_BGSSceneActionTimer_lambda_abe7f7cf_operator_call
 
 // @f4 0x14059d710
-namespace ns_lambda_feb71292_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneActionTimer_lambda_feb71292_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_feb71292_operator_call(const uint32_t& key, void* const& item)
+bool BGSSceneActionTimer_lambda_feb71292_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_feb71292_operator_call
+}   // namespace ns_BGSSceneActionTimer_lambda_feb71292_operator_call
 
 // @f4 0x14059d7a0
-namespace ns_lambda_ab80d40a_operator_call {
+namespace ns_BGSSceneActionTimer_lambda_ab80d40a_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1075,24 +1075,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_ab80d40a_operator_call(void* unused, Record** recordSlot) {
+bool BGSSceneActionTimer_lambda_ab80d40a_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_ab80d40a_operator_call
+}   // namespace ns_BGSSceneActionTimer_lambda_ab80d40a_operator_call
 
 // @f4 0x14059d7f0
-namespace ns_lambda_ab80d40a_helper_func_cdecl {
+namespace ns_BGSSceneActionTimer_lambda_ab80d40a_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1100,67 +1100,67 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ab80d40a_helper_func_cdecl(ManagedObject* const& object)
+bool BGSSceneActionTimer_lambda_ab80d40a_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ab80d40a_helper_func_cdecl
+}   // namespace ns_BGSSceneActionTimer_lambda_ab80d40a_helper_func_cdecl
 
 // @f4 0x14059d870
-namespace ns_lambda_a9eb47ce_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneActionTimer_lambda_a9eb47ce_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_a9eb47ce_operator_call(void*, void* entry)
+bool BGSSceneActionTimer_lambda_a9eb47ce_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_a9eb47ce_operator_call
+}   // namespace ns_BGSSceneActionTimer_lambda_a9eb47ce_operator_call
 
 // @f4 0x14059d890
-namespace ns_lambda_a9eb47ce_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSSceneActionTimer_lambda_a9eb47ce_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_a9eb47ce_helper_func_cdecl(void* const& item)
+bool BGSSceneActionTimer_lambda_a9eb47ce_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_a9eb47ce_helper_func_cdecl
+}   // namespace ns_BGSSceneActionTimer_lambda_a9eb47ce_helper_func_cdecl
 
 // @f4 0x14059d8e0
-namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int {
+namespace ns_BSCRC32_CRC_BGSSceneActionTimer {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_BGSSceneActionTimer: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BGSSceneActionTimer(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int
+}   // namespace ns_BSCRC32_CRC_BGSSceneActionTimer
 
 // @f4 0x14059d900
-namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int_BSIntToType_8 {
+namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BSIntToType {
 struct Key;
 struct Context;
 
@@ -1169,16 +1169,16 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int_BSIntToType_8(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_BGSSceneActionTimer_BSIntToType(Key** key, int flags, Context* context)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, flags);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
     return handle.value;
 }
-}   // namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BGSSceneActionTimer_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_BGSSceneActionTimer_BSIntToType
 
 // @f4 0x14059d920
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer {
@@ -1233,7 +1233,7 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 }   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer
 
 // @f4 0x14059d9f0
-namespace ns_BSTScatterTableKernel_GetAt_BGSSceneActionTimer {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer {
 struct MapKey;
 
 // One slot of a hash map keyed by pointers; an unused slot has a null next.
@@ -1251,11 +1251,11 @@ struct HashMap
     uint8_t pad08[8];
     HashEntry* sentinel;  // 0x10 (end of chain)
 
-    bool BSTScatterTableKernel_GetAt_BGSSceneActionTimer(HashEntry* entries, uint32_t hash, MapKey* const* key, uint16_t* value);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer(HashEntry* entries, uint32_t hash, MapKey* const* key, uint16_t* value);
 };
 
 // Looks the key up in the given buckets; on success copies its value out.
-bool HashMap::BSTScatterTableKernel_GetAt_BGSSceneActionTimer(HashEntry* entries, uint32_t hash, MapKey* const* key, uint16_t* value)
+bool HashMap::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer(HashEntry* entries, uint32_t hash, MapKey* const* key, uint16_t* value)
 {
     HashEntry* found = 0;
     if (entries)
@@ -1281,10 +1281,10 @@ bool HashMap::BSTScatterTableKernel_GetAt_BGSSceneActionTimer(HashEntry* entries
         *value = found->value;
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSceneActionTimer
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer
 
 // @f4 0x14059da60
-namespace ns_BSTScatterTableBase_KillTable_void_BGSSceneActionTimer_u_short_bool {
+namespace ns_BSTScatterTableBase_KillTable_BGSSceneActionTimer {
 struct TableKey { uint64_t value; };
 struct TableValue { void* object; };
 
@@ -1318,10 +1318,10 @@ struct ScatterTable
     MemoryManager* allocator;
     TableEntry* entries;
 
-    void BSTScatterTableBase_KillTable_void_BGSSceneActionTimer_u_short_bool(void (*dispose)(TableKey&, TableValue&), bool releaseStorage);
+    void BSTScatterTableBase_KillTable_BGSSceneActionTimer(void (*dispose)(TableKey&, TableValue&), bool releaseStorage);
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_void_BGSSceneActionTimer_u_short_bool(void (*dispose)(TableKey&, TableValue&), bool releaseStorage)
+void ScatterTable::BSTScatterTableBase_KillTable_BGSSceneActionTimer(void (*dispose)(TableKey&, TableValue&), bool releaseStorage)
 {
     TableEntry* entry = entries;
     if (entry)
@@ -1351,10 +1351,10 @@ void ScatterTable::BSTScatterTableBase_KillTable_void_BGSSceneActionTimer_u_shor
     freeCount = capacity;
     nextFree = capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BGSSceneActionTimer_u_short_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_BGSSceneActionTimer
 
 // @f4 0x14059db20
-namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer {
+namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint16_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -1371,7 +1371,7 @@ struct ScatterTableEntry {
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -1381,14 +1381,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint16_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer(
+    bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint16_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -1415,7 +1415,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -1439,10 +1439,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor
 
 // @f4 0x14059dc90
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_ushort_BSTScatterTableKernel {
 // BSTScatterTableBase<BGSSceneActionTimer const*, unsigned short>::SetAtImpl<NoOpPreviousValueFunctor>  // src: PDB 1.10.155
 // Inserts a key into the scatter table, rehashing until the insertion succeeds.
 
@@ -1451,32 +1451,32 @@ struct SceneActionTimerTable {
     void* pTable;  // src: PDB 1.10.155
 };
 
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outCrc, uint64_t key, int seed);
-extern "C" bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer(SceneActionTimerTable* table, void* pTable,
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outCrc, uint64_t key, int seed);
+extern "C" bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(SceneActionTimerTable* table, void* pTable,
                               uint32_t crc, const void** aKey, uint16_t* aValue,
                               void* previousValue);
 extern "C" void BSTScatterTableBase_Rehash_BGSSceneActionTimer(SceneActionTimerTable* table);
 
-bool BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer(SceneActionTimerTable* table, const void** aKey,
+bool BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_ushort_BSTScatterTableKernel(SceneActionTimerTable* table, const void** aKey,
                    uint16_t* aValue, void* previousValue)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&crc, (uint64_t)*aKey, 0);
+    BSCRC32_GenerateCRC_uint64(&crc, (uint64_t)*aKey, 0);
     uint32_t hash = crc;
 
-    bool inserted = BSTScatterTableKernel_SetAt_BGSSceneActionTimer(table, table->pTable, hash, aKey, aValue, previousValue);
+    bool inserted = BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, previousValue);
     while (!inserted)
     {
         BSTScatterTableBase_Rehash_BGSSceneActionTimer(table);
-        inserted = BSTScatterTableKernel_SetAt_BGSSceneActionTimer(table, table->pTable, hash, aKey, aValue, previousValue);
+        inserted = BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, previousValue);
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_ushort_BSTScatterTableKernel
 
 // @f4 0x14059de40
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_BGSSceneActionTimer {
-extern "C" void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_SceneActionResultsCallBack {
+extern "C" void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dest, size_t destSize, const char* src, size_t count);
 extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void* self);
 
@@ -1486,15 +1486,15 @@ struct SceneActionResultsCallBack {
     uint64_t unk58;
 };
 
-extern "C" SceneActionResultsCallBack* REFREventCallbacks_ConcreteEventCallbackFactory_ctor_BGSSceneActionTimer(SceneActionResultsCallBack* self, const char* src)
+extern "C" SceneActionResultsCallBack* REFREventCallbacks_ConcreteEventCallbackFactory_ctor_SceneActionResultsCallBack(SceneActionResultsCallBack* self, const char* src)
 {
     self->unk58 = 0;
-    self->vtable = &REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+    self->vtable = &REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
     strncpy_s(self->name, 0x50, src, 0x4F);
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
     return self;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_SceneActionResultsCallBack
 
 // @f4 0x14059df10
 namespace ns_BSTScatterTableBase_dtor_BGSSceneActionTimer {
@@ -1514,7 +1514,7 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer_u_short(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
@@ -1528,7 +1528,7 @@ void BSTScatterTableBase_dtor_BGSSceneActionTimer(Collection* object)
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer_u_short(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -1550,18 +1550,18 @@ void BSTScatterTableBase_dtor_BGSSceneActionTimer(Collection* object)
 }   // namespace ns_BSTScatterTableBase_dtor_BGSSceneActionTimer
 
 // @f4 0x14059e010
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_BGSSceneActionTimer {
-extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2[];
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_SceneActionResultsCallBack {
+extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack[];
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_BGSSceneActionTimer(void** apThis)
+void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_SceneActionResultsCallBack(void** apThis)
 {
-	*apThis = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+	*apThis = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
 	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
 	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_SceneActionResultsCallBack
 
 // @f4 0x14059e070
 namespace ns_SceneActionResultsCallBack_operator_call {
@@ -1642,9 +1642,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionTimer(void** self,
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneActionTimer
 
 // @f4 0x14059e130
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_BGSSceneActionTimer {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_SceneActionResultsCallBack {
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2[];
+extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -1653,7 +1653,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfSceneActionResultsCallBack; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfSceneActionResultsCallBack(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+    *static_cast<const void* const**>(object) = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
@@ -1664,7 +1664,7 @@ void* DeleteConcreteEventCallbackFactoryOfSceneActionResultsCallBack(void* objec
     }
     return object;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_SceneActionResultsCallBack
 
 // @f4 0x14059e1a0
 namespace ns_BGSSceneActionTimer_scalar_deleting_dtor {
@@ -1745,7 +1745,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BGSSceneActionTimer(ArrayAllocator*,
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSceneActionTimer
 
 // @f4 0x14059e2d0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_BGSSceneActionTimer {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_SceneActionResultsCallBack {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 // MemoryManager::UpdateInitState (protected static in the game)
@@ -1847,7 +1847,7 @@ public:
 
 // src: PC_PDB_2019 0x14059e2d0
 template class REFREventCallbacks::ConcreteEventCallbackFactory<SceneActionResultsCallBack>;
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_SceneActionResultsCallBack
 
 // @f4 0x14059e370
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer {
@@ -1869,7 +1869,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer(void*, void* bl
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionTimer
 
 // @f4 0x14059e3d0
-namespace ns_BSTScatterTableKernel_GetAt_BGSSceneActionTimer_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
 struct ScatterEntry24 {
     uint64_t key;          // 00
@@ -1893,7 +1893,7 @@ inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entr
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSSceneActionTimer_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
 {
     ScatterEntry24* result = NULL;
     if (entries) {
@@ -1910,11 +1910,11 @@ ScatterEntry24* BSTScatterTableKernel_GetAt_BGSSceneActionTimer_2(ScatterTable24
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSceneActionTimer_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSSceneActionTimer_ushort_BGSSceneActionTimer_2
 
 // @f4 0x14059e430
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer_u_short {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 struct HashEntry {
     const void *key;
@@ -1933,10 +1933,10 @@ struct HashTable {
     HashEntry *buckets;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer_u_short(HashTable *table, const void **key, uint16_t *out)
+bool BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer(HashTable *table, const void **key, uint16_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -1962,19 +1962,19 @@ bool BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer_u_short(HashTable *table,
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer_u_short
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSceneActionTimer
 
 // @f4 0x14059e4d0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_BGSSceneActionTimer {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_SceneActionResultsCallBack {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_BGSSceneActionTimer(UnkObject* self) {
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_SceneActionResultsCallBack(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_SceneActionResultsCallBack
 
 // @f4 0x14059e4e0
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer {
@@ -2019,7 +2019,7 @@ HashSlot* HashTable::BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(HashS
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer
 
 // @f4 0x14059e540
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_BGSSceneActionTimer {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_SceneActionResultsCallBack {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -2035,10 +2035,10 @@ struct UnkObject {
     void* unk58;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_BGSSceneActionTimer(UnkObject* self) {
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_SceneActionResultsCallBack(UnkObject* self) {
     return self->unk58;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_SceneActionResultsCallBack
 
 // @f4 0x14059e550
 namespace ns_SceneActionResultsCallBack_GetType {
@@ -2061,13 +2061,13 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
 uint32_t BSTScatterTableDefaultHashPolicy_BGSSceneActionTimer_Hash(Context* context, Key** key)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSSceneActionTimer_Hash
@@ -2148,12 +2148,12 @@ bool SceneActionResultsCallBack_Load(SceneActionResultsCallBack* apThis, Object*
 }   // namespace ns_SceneActionResultsCallBack_Load
 
 // @f4 0x14059e690
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer_u_short {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer_u_short()
+void BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer_u_short
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSceneActionTimer
 
 // @f4 0x14059e6a0
 namespace ns_BSTScatterTableDefaultKVStorage_BGSSceneActionTimer_unsigned_short_QKey {
@@ -2190,12 +2190,12 @@ float BGSSceneActionTimer_QSeconds(UnkValueSource* self)
 
 // @f4 0x14059e6d0
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionTimer {
-extern void* BSTScatterTableKernel_deadbeef_124;
+extern void* BSTScatterTableKernel_deadbeef_BGSSceneActionTimer;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143714ad0.
 void* BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionTimer()
 {
-    return &BSTScatterTableKernel_deadbeef_124;
+    return &BSTScatterTableKernel_deadbeef_BGSSceneActionTimer;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSSceneActionTimer
 
@@ -2234,7 +2234,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2280,7 +2280,7 @@ struct BSTScatterTable {
 typedef BSTScatterTable<uint64_t, uint64_t, ActorEffectCacheMapTag> ActorEffectCacheScatterTable;
 
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2(
+extern "C" void BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(
     ActorEffectCacheScatterTable* table,
     ActorEffectCacheScatterTable::Entry* entries,
     uint32_t hash,
@@ -2319,8 +2319,8 @@ void BSTScatterTable<uint64_t, uint64_t, ActorEffectCacheMapTag>::Grow() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
@@ -2351,11 +2351,11 @@ struct LookupTable {
     bool Remove(const uint64_t& key);
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t value, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t value, uint32_t seed);
 
 inline bool LookupTable::Remove(const uint64_t& key) {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
     bool movedEntry;
     return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(entries, hash, key, &movedEntry);
 }
@@ -2393,14 +2393,14 @@ struct HashMap
 	void* entries;   // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
 
 bool BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer(HashMap* a_map, void** a_key)
 {
 	uint32_t hash;
 	bool result;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, *a_key, 0);
 	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneActionTimer(a_map, a_map->entries, hash, a_key, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionTimer
@@ -2526,7 +2526,7 @@ namespace
 }   // namespace ns_SceneActionResultsCallBack_Save
 
 // @f4 0x14059e9d0
-namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
 public:
@@ -2544,17 +2544,17 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
 };
 
 extern "C" {
 // src: reasoned
 BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(BSTScatterTable* table, BSTScatterTable::Entry* entries);
 // src: reasoned
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry) {
     bool result = false;
     if (entries) {
         Entry* bucket = &entries[hash & (capacity - 1)];
@@ -2565,7 +2565,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2(Entry* e
         } else {
             Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSSceneActionTimer(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
@@ -2585,10 +2585,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2(Entry* e
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x14059eb20
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_u_short {
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2598,23 +2598,23 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSSceneActionTimer(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_u_short(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSceneActionTimer(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSSceneActionTimer_ushort_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_BGSSceneActionTimer(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_u_short
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionTimer_ushort_BSTScatterTableHeapAllocator
 
 // @f4 0x14059ebb0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_BGSSceneActionTimer {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneActionResultsCallBack {
 // Replaces the handler stored at +0x58, handing the previous one to the new handler first.
 
 struct Handler58
@@ -2642,34 +2642,34 @@ struct Owner58
 	Handler58* current;
 };
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_BGSSceneActionTimer(Owner58* a_this, Handler58* a_new)
+void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneActionResultsCallBack(Owner58* a_this, Handler58* a_new)
 {
 	if (a_this->current) {
 		a_new->TakeOver(a_this->current);
 	}
 	a_this->current = a_new;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_BGSSceneActionTimer
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_SceneActionResultsCallBack
 
 // @f4 0x1429d52e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
 // @f4 0x1429d52f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer
 
 // @f4 0x1429d5300
 namespace ns_init_SceneActionResultsCallBack_sCallbackTypeC {
@@ -2700,11 +2700,11 @@ void* init_SceneActionTimerInternal_AllQuestStageDataMap(void) {
 // @f4 0x1429d5340
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionTimer {
 extern unsigned char EmptyIdentifierSC_BGSSceneActionTimer[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionTimer()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSSceneActionTimer, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSSceneActionTimer, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneActionTimer
 
@@ -2739,7 +2739,7 @@ typedef int (__cdecl *StrncpySFunc)(char*, size_t, const char*, size_t);
 extern "C" {
     extern StringBox SceneActionResultsCallBack_sCallbackTypeC;
     extern CallbackFactory sSceneActionResultsCallbackFactory;
-    extern char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+    extern char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
     extern char atexit_sSceneActionResultsCallbackFactory;
     extern StrncpySFunc imp_strncpy_s;
 
@@ -2751,7 +2751,7 @@ extern "C" {
 void init_sSceneActionResultsCallbackFactory()
 {
     const char* name = BSFixedString_QString(&SceneActionResultsCallBack_sCallbackTypeC);
-    sSceneActionResultsCallbackFactory.vtable = &REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+    sSceneActionResultsCallbackFactory.vtable = &REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
     sSceneActionResultsCallbackFactory.unk58 = 0;
     imp_strncpy_s(&sSceneActionResultsCallbackFactory.name[0], 0x50, name, 0x4f);
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(&sSceneActionResultsCallbackFactory);
@@ -2790,22 +2790,22 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionTimer()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneActionTimer
 
 // @f4 0x142b6dfb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionTimer
 
 // @f4 0x142b6dfc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneActionTimer_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionTimer
 
 // @f4 0x142b6dfd0
 namespace ns_atexit_SceneActionResultsCallBack_sCallbackTypeC {
@@ -2829,7 +2829,7 @@ void atexit_SceneActionTimerInternal_AllQuestStageDataMap() { BSTScatterTableBas
 
 // @f4 0x142b6dff0
 namespace ns_atexit_sSceneActionResultsCallbackFactory {
-extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2[];
+extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack[];
 extern void* sSceneActionResultsCallbackFactory;
 
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
@@ -2837,7 +2837,7 @@ void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
 
 void atexit_sSceneActionResultsCallbackFactory()
 {
-    sSceneActionResultsCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_2;
+    sSceneActionResultsCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_SceneActionResultsCallBack;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(&sSceneActionResultsCallbackFactory);
     REFREventCallbacks_IEventCallbackFactory_dtor(&sSceneActionResultsCallbackFactory);
 }

@@ -747,10 +747,10 @@ public:
     uint32_t uiActiveGraph;   // +0xD8
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_TESObjectREFR(BSAnimationGraphManager* apMgr, AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent>& arFunc);
-void BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter(BSAnimationGraphManager* apMgr, AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent>& arFunc);
-void BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_2(BSAnimationGraphManager* apMgr, AnimationSystemUtils::GetEventSourcePointersFunctor<BSTransformDeltaEvent>& arFunc);
-void BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_3(BSAnimationGraphManager* apMgr, AnimationSystemUtils::VisithkbGraphFunctor<SetIsFirstPersonActiveVarFunctor>& arFunc);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(BSAnimationGraphManager* apMgr, AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent>& arFunc);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(BSAnimationGraphManager* apMgr, AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent>& arFunc);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(BSAnimationGraphManager* apMgr, AnimationSystemUtils::GetEventSourcePointersFunctor<BSTransformDeltaEvent>& arFunc);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor(BSAnimationGraphManager* apMgr, AnimationSystemUtils::VisithkbGraphFunctor<SetIsFirstPersonActiveVarFunctor>& arFunc);
 
 void BSTEventSource_BSAnimationGraphEvent_RegisterSink(BSTEventSource<BSAnimationGraphEvent>* apSrc, BSTEventSink<BSAnimationGraphEvent>* apSink);
 void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(BSTEventSource<BSAnimationGraphEvent>* apSrc, BSTEventSink<BSAnimationGraphEvent>* apSink);
@@ -803,11 +803,11 @@ struct UnknownGlobal {
     __forceinline bool IsX() const { return ((uiFlags >> 1) & 1) != 0; }
 };
 
-extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_89;
-extern BSTEventSink<BSAnimationGraphEvent>* BSTSingletonSDMBase_pinstanceS_287;
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
-extern UnknownGlobal* pSaveLoadGame_2;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
+extern BSTEventSink<BSAnimationGraphEvent>* BSTSingletonSDMBase_pinstanceS_ActorMediator;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+extern UnknownGlobal* pSaveLoadGame;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const BSFixedString FixedStrings_strSnapToDirectAtTarget;
 
 extern "C" int atexit(void (*func)(void));
@@ -828,7 +828,7 @@ protected:
         BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> kSources(2);
         if (spMgr) {
             AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent> kFunc(&kSources, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_TESObjectREFR(spMgr.pObj, kFunc);
+            BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(spMgr.pObj, kFunc);
         }
         if (uiActive < kSources.size) {
             arOut = kSources[uiActive];
@@ -845,7 +845,7 @@ protected:
         BSScrapArray<BSTEventSource<BSMovementDataChangedEvent>*> kSources(2);
         if (spMgr) {
             AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent> kFunc(&kSources, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter(spMgr.pObj, kFunc);
+            BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(spMgr.pObj, kFunc);
         }
         if (uiActive < kSources.size) {
             arOut = kSources[uiActive];
@@ -862,7 +862,7 @@ protected:
         BSScrapArray<BSTEventSource<BSTransformDeltaEvent>*> kSources(2);
         if (spMgr) {
             AnimationSystemUtils::GetEventSourcePointersFunctor<BSTransformDeltaEvent> kFunc(&kSources, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_2(spMgr.pObj, kFunc);
+            BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(spMgr.pObj, kFunc);
         }
         if (uiActive < kSources.size) {
             arOut = kSources[uiActive];
@@ -889,11 +889,11 @@ void PlayerCharacter::SwitchBehaviorGraph()
     BSTEventSource<BSTransformDeltaEvent>* pDeltaSrc = 0;
     if (GetActiveGraphEventSource(pDeltaSrc)) {}
 
-    AnimationFileManagerSingleton_CancelAllLoadingIdlesForGraphManager(BSTSingletonSDMBase_pinstanceS_89, spgraphManager);
+    AnimationFileManagerSingleton_CancelAllLoadingIdlesForGraphManager(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton, spgraphManager);
     spgraphManager->SetActiveGraph((spgraphManager->uiActiveGraph - 1) & 1);
 
     if (pAnimSrc) {
-        BSTEventSource_BSAnimationGraphEvent_UnregisterSink(pAnimSrc, BSTSingletonSDMBase_pinstanceS_287);
+        BSTEventSource_BSAnimationGraphEvent_UnregisterSink(pAnimSrc, BSTSingletonSDMBase_pinstanceS_ActorMediator);
     }
     if (pMoveSrc) {
         BSTEventSource_BSMovementDataChangedEvent_UnregisterSink(pMoveSrc, &kMoveSink);
@@ -904,29 +904,29 @@ void PlayerCharacter::SwitchBehaviorGraph()
 
     SetIsFirstPersonActiveVarFunctor setVarFunctor(spgraphManager->uiActiveGraph == 1);
     AnimationSystemUtils::VisithkbGraphFunctor<SetIsFirstPersonActiveVarFunctor> visithkbGraphFunctor(setVarFunctor);
-    BSAnimationGraphManager_ForEachAnimationGraph_PlayerCharacter_3(spgraphManager.pObj, visithkbGraphFunctor);
+    BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor(spgraphManager.pObj, visithkbGraphFunctor);
 
     if (GetActiveGraphEventSource(pAnimSrc)) {
-        BSTEventSource_BSAnimationGraphEvent_RegisterSink(pAnimSrc, BSTSingletonSDMBase_pinstanceS_287);
+        BSTEventSource_BSAnimationGraphEvent_RegisterSink(pAnimSrc, BSTSingletonSDMBase_pinstanceS_ActorMediator);
     }
     if (GetActiveGraphEventSource(pMoveSrc)) {
         BSTEventSource_BSMovementDataChangedEvent_RegisterSink(pMoveSrc, &kMoveSink);
     }
 
-    bool bSync = BSTSingletonSDMBase_pinstanceS_73->PlayerSwitchedBehaviorGraphs(*this);
+    bool bSync = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->PlayerSwitchedBehaviorGraphs(*this);
     if (!bSync) {
         if (GetActiveGraphEventSource(pDeltaSrc)) {
             BSTEventSource_BSTransformDeltaEvent_RegisterSink(pDeltaSrc, &kDeltaSink);
         }
     }
 
-    if ((!pSaveLoadGame_2 || !pSaveLoadGame_2->IsX()) && !bSync) {
+    if ((!pSaveLoadGame || !pSaveLoadGame->IsX()) && !bSync) {
         BGSAnimationSystemUtils::InitializeActorInstant(*this, true);
     }
 
     ForceUpdateCachedMovementType();
 
-    if (BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(0xC)) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0xC)) {
         if ((S101_PlayerCharacter & 1) == 0) {
             S101_PlayerCharacter |= 1;
             BSFixedString_ctor_char(&SnapHeadTrack, "SnapToLookAtTarget");

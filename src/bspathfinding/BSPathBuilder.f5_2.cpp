@@ -24,10 +24,10 @@ struct FindTriangleForLocationTraversableFilter
 };
 // Location calls pass the object first. Each constructor returns its
 // destination.
-extern BSPathingLocation *BSPathingLocation_ctor_void(BSPathingLocation *);
-extern BSPathingLocation *BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation *,
+extern BSPathingLocation *BSPathingLocation_ctor(BSPathingLocation *);
+extern BSPathingLocation *BSPathingLocation_ctor_2(BSPathingLocation *,
                                         const BSPathingLocation &);
-extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(BSPathingLocation *, const NiPoint3 &,
+extern BSPathingLocation *BSPathingLocation_ctor_ushort(BSPathingLocation *, const NiPoint3 &,
                                         const BSNavmeshInfo *, unsigned short);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 extern BSPathingLocation &BSPathingLocation_operator_assign(BSPathingLocation *,
@@ -36,10 +36,10 @@ extern bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(B
 extern bool BSPathingLocation_HasNavMeshData(const BSPathingLocation *);
 class ScopedPathingLocation : public BSPathingLocation {
 public:
-  ScopedPathingLocation() { BSPathingLocation_ctor_void(this); }
+  ScopedPathingLocation() { BSPathingLocation_ctor(this); }
   ScopedPathingLocation(const NiPoint3 &point, const BSNavmeshInfo *mesh,
                         unsigned short tri) {
-    BSPathingLocation_ctor_NiPoint3_BSNavmeshInfo_u_short(this, point, mesh, tri);
+    BSPathingLocation_ctor_ushort(this, point, mesh, tri);
   }
   ~ScopedPathingLocation() { BSPathingLocation_dtor(this); }
 };
@@ -102,7 +102,7 @@ public:
   } ActorAttributes;
   IPathBuilderTracker &GetPathBuilderTracker() const;
 };
-extern const char string_2682[], string_2681[];
+extern const char str_Could_not_find_a_valid_goal_triangle_for[], str_Goal_location_is_not_on_the_navmesh[];
 extern const float real_42800000, real_7f7fffff;
 // Each diagnostic calls a distinct tracker entry with the tracker first.
 extern void IPathBuilderTracker_Error(IPathBuilderTracker *, const char *, ...);
@@ -142,7 +142,7 @@ class BSPathBuilder : public IPathBuilder {
         aRetEdges)) {
     case BSPathing::OnNavmesh:
       BSPathingLocation goalCopy;
-      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_BSPathingLocation(&goalCopy, node.Location));
+      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&goalCopy, node.Location));
       break;
     case BSPathing::EdgesFound: {
       float closest = real_7f7fffff;
@@ -163,7 +163,7 @@ class BSPathBuilder : public IPathBuilder {
       ScopedPathingLocation retPathLoc(edge.Location, edge.pNavMeshInfo,
                                        edge.usTriangle);
       BSPathingLocation copy;
-      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_BSPathingLocation(&copy, retPathLoc));
+      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&copy, retPathLoc));
       break;
     }
     default:
@@ -199,7 +199,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathFromNavMeshSearchGoal(
       if (FindExitPoint(&node, &next, exitLoc)) {
         BSPathingLocation_operator_assign(&node.Location, exitLoc);
         BSPathingLocation copy;
-        BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_BSPathingLocation(&copy, exitLoc));
+        BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&copy, exitLoc));
         return Success;
       }
     }
@@ -212,13 +212,13 @@ resolveGoal:
       return Failure;
     if (BSPathingLocation_HasNavMeshData(&node.Location)) {
       BSPathingLocation copy;
-      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_BSPathingLocation(&copy, node.Location));
+      BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&copy, node.Location));
     } else {
-      IPathBuilderTracker_Warning(&tracker(), string_2681);
+      IPathBuilderTracker_Warning(&tracker(), str_Goal_location_is_not_on_the_navmesh);
       return AppendGoalFromEdges(node, aRetPath, aRetEdges);
     }
   } else {
-    IPathBuilderTracker_Error(&tracker(), string_2682);
+    IPathBuilderTracker_Error(&tracker(), str_Could_not_find_a_valid_goal_triangle_for);
     return Failure;
   }
   return Success;

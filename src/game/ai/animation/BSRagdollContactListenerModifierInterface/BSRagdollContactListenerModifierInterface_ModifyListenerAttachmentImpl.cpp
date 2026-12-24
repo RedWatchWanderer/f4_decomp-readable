@@ -82,11 +82,11 @@ struct ListenerArray {
     }
 };
 extern ListenerArray ContactListenerDataA_2;
-extern BSSpinLock QueueLock_2;
+extern BSSpinLock QueueLock;
 extern hkClass hkbnpRagdollSkeletonRemapDataClass_sInstance;
 // The array address is the receiver of the append call.
 extern unsigned BSTArray_ContactListenerData_BSTSmallArrayHeapAllocator_1760_Add(ListenerArray *);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 struct BoneEntry {
     short from, to;
     BoneEntry *next;
@@ -101,7 +101,7 @@ class BoneMap : public hkReferencedObject {
     BoneEntry *entries;
     bool GetAt(short from, short &to) const {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, static_cast<unsigned short>(from), 0);
+        BSCRC32_GenerateCRC_2(hash, static_cast<unsigned short>(from), 0);
         BoneEntry *found = 0;
         if (entries) {
             BoneEntry *entry = &entries[hash & (size - 1)];
@@ -138,7 +138,7 @@ struct DetachVisitor {
 };
 // The attachment call passes the address of the two captured pointers.
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_500810f2(NiAVObject *, const AttachVisitor &);
-extern void BSTArray_ConditionalRemove_lambda_ef047d21_bool(ListenerArray *, DetachVisitor &, unsigned);
+extern void BSTArray_ConditionalRemove_lambda_ef047d21(ListenerArray *, DetachVisitor &, unsigned);
 class BSIRagdollContactListenerModifierSingleton {
   public:
     virtual void ModifyListenerAttachmentImpl(const hkbContext &, BSRagdollContactListenerModifier &,
@@ -152,7 +152,7 @@ class BSRagdollContactListenerModifierInterface
 // src: PC_PDB_2019 0x140f9beb0
 void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
     const hkbContext &arContext, BSRagdollContactListenerModifier &arListener, bool abAttach) {
-    BSAutoLock<BSSpinLock> lock(QueueLock_2);
+    BSAutoLock<BSSpinLock> lock(QueueLock);
     if (abAttach) {
         hkbnpRagdollInterface *interface = BSRagdollUtils_GetNPRagdollInterface(GetRagdollInterface(arContext));
         if (interface && interface->ragdoll) {
@@ -190,6 +190,6 @@ void BSRagdollContactListenerModifierInterface::ModifyListenerAttachmentImpl(
         }
     } else {
         DetachVisitor visitor = {&arListener, &arContext};
-        BSTArray_ConditionalRemove_lambda_ef047d21_bool(&ContactListenerDataA_2, visitor, 0);
+        BSTArray_ConditionalRemove_lambda_ef047d21(&ContactListenerDataA_2, visitor, 0);
     }
 }

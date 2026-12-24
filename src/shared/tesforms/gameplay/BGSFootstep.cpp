@@ -8,7 +8,7 @@
 #include <new>
 
 // @f4 0x1404a9f80
-namespace ns_lambda_b4f61d57_operator_call_BGSFootstep {
+namespace ns_BGSFootstep_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -21,7 +21,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_BGSFootstep(FlagHolder14b5* self, void* unused, void* arg)
+int BGSFootstep_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -32,11 +32,11 @@ int lambda_b4f61d57_operator_call_BGSFootstep(FlagHolder14b5* self, void* unused
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_BGSFootstep
+}   // namespace ns_BGSFootstep_lambda_b4f61d57_operator_call
 
 // @f4 0x1404a9fe0
-namespace ns_lambda_8070c6ed_operator_call_BGSFootstep {
-// lambda_8070c6ed_operator_call_BGSFootstep: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_BGSFootstep_lambda_8070c6ed_operator_call {
+// BGSFootstep_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -55,17 +55,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_BGSFootstep(void* a_key, Item* a_item);
+    uint32_t BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_BGSFootstep(void* a_key, Item* a_item)
+uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_BGSFootstep
+}   // namespace ns_BGSFootstep_lambda_8070c6ed_operator_call
 
 // @f4 0x1404aa020
 namespace ns_BGSFootstep_ctor {
@@ -85,13 +85,13 @@ struct Object
 };
 void TESForm_ctor(Object* apThis);
 extern void* BGSFootstep_vftable[];
-void BSFixedString_ctor_void(void* apThis);
+void BSFixedString_ctor(void* apThis);
 
 Object* BGSFootstep_ctor(Object* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSFootstep_vftable;
-	BSFixedString_ctor_void(&apThis->k20);
+	BSFixedString_ctor(&apThis->k20);
 	apThis->u28 = 0;
 	apThis->u1a = 0x72;
 	return apThis;
@@ -110,7 +110,7 @@ extern "C" void TESForm_ctor(void* self);
 extern "C" void TESForm_dtor(void* self);
 
 // The BSFixedString default constructor.  src: traced callee
-extern "C" void BSFixedString_ctor_void(void* str);
+extern "C" void BSFixedString_ctor(void* str);
 
 // A fixed string (8-byte pointer).  src: reasoned name
 struct BSFixedString {
@@ -125,7 +125,7 @@ void BGSFootstep_InitializeData()
 
     TESForm_ctor(buf);
     *(void**)buf = (void*)BGSFootstep_vftable;
-    BSFixedString_ctor_void(buf + 0x20);
+    BSFixedString_ctor(buf + 0x20);
     *(uint64_t*)(buf + 0x28) = 0;
     buf[0x1a] = 0x72;
 
@@ -408,7 +408,7 @@ void TESForm_ctor(BGSFootstep* form) throw(); // TESForm constructor
 // src: Bethesda's BSFixedString
 struct BSFixedString
 {
-    void BSFixedString_ctor_void() throw(); // default constructor
+    void BSFixedString_ctor() throw(); // default constructor
     void* data;
 };
 
@@ -420,7 +420,7 @@ public:
     {
         TESForm_ctor(this);
         vtable = BGSFootstep_vftable;
-        tag.BSFixedString_ctor_void();
+        tag.BSFixedString_ctor();
         impactSet = NULL;
         formType = 0x72;
     }
@@ -527,11 +527,11 @@ struct Object
     unsigned char m20; // +0x20
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void BGSFootstep_SetTag(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m20);
+    BSFixedString_operator_assign(&apArg1->m20);
 }
 }   // namespace ns_BGSFootstep_SetTag
 

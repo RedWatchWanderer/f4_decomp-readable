@@ -157,8 +157,8 @@ public:
 };
 
 
-extern const char string_2393[];
-extern const char string_2392[];
+extern const char str_DataStructures_Planar_ConvexCellsTree_hk[];
+extern const char str_Cell_id_d[];
 
 // src: Havok 2013.2 hkcdConvexCellsTree3D.cpp:1268 (debugPrint; planeIds[3] and prev/crt loop)
 void hkcdConvexCellsTree3D::debugPrint() const
@@ -167,12 +167,12 @@ void hkcdConvexCellsTree3D::debugPrint() const
     {
         const hkcdConvexCellsCollection::Cell& cell = *reinterpret_cast<const hkcdConvexCellsCollection::Cell*>(&m_cells->m_storage[cellId.value()]);
         hkStringBuf str;
-        str.printf(string_2392, cellId.value());
+        str.printf(str_Cell_id_d, cellId.value());
         {
             char reportBuf[512];
             hkErrStream ostr(reportBuf, sizeof(reportBuf));
             ostr << str;
-            hkError::messageReport(-1, reportBuf, string_2393, 1307);
+            hkError::messageReport(-1, reportBuf, str_DataStructures_Planar_ConvexCellsTree_hk, 1307);
         }
         const int numPolys = m_cells->getNumBoundaryPolygons(cellId);
         str.printf("num polys is %d", numPolys);
@@ -180,7 +180,7 @@ void hkcdConvexCellsTree3D::debugPrint() const
             char reportBuf[512];
             hkErrStream ostr(reportBuf, sizeof(reportBuf));
             ostr << str;
-            hkError::messageReport(-1, reportBuf, string_2393, 1311);
+            hkError::messageReport(-1, reportBuf, str_DataStructures_Planar_ConvexCellsTree_hk, 1311);
         }
         for (int p = 0; p < numPolys; p++)
         {
@@ -193,7 +193,7 @@ void hkcdConvexCellsTree3D::debugPrint() const
                 char reportBuf[512];
                 hkErrStream ostr(reportBuf, sizeof(reportBuf));
                 ostr << str;
-                hkError::messageReport(-1, reportBuf, string_2393, 1323);
+                hkError::messageReport(-1, reportBuf, str_DataStructures_Planar_ConvexCellsTree_hk, 1323);
             }
             int planeIds[3];
             planeIds[0] = poly.getSupportPlaneId().value();
@@ -206,7 +206,7 @@ void hkcdConvexCellsTree3D::debugPrint() const
                     char reportBuf[512];
                     hkErrStream ostr(reportBuf, sizeof(reportBuf));
                     ostr << str;
-                    hkError::messageReport(-1, reportBuf, string_2393, 1333);
+                    hkError::messageReport(-1, reportBuf, str_DataStructures_Planar_ConvexCellsTree_hk, 1333);
                 }
             }
         }

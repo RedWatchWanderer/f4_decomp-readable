@@ -66,14 +66,14 @@ void* getVtableBSRagdollContactListenerModifier()
 // @f4 0x142b08200
 namespace ns_init_BSRagdollContactListenerModifierClass {
 extern unsigned char BSRagdollContactListenerModifierClass_Members[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSRagdollContactListenerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_BSRagdollContactListenerModifierClass()
 {
-    hkClass_ctor(BSRagdollContactListenerModifierClass, "BSRagdollContactListenerModifier", hkbModifierClass_2, 120, 0, 0, 0, 0, BSRagdollContactListenerModifierClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(BSRagdollContactListenerModifierClass, "BSRagdollContactListenerModifier", hkbModifierClass, 120, 0, 0, 0, 0, BSRagdollContactListenerModifierClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_BSRagdollContactListenerModifierClass
 
@@ -85,17 +85,17 @@ extern void (*BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunct
 extern void (*BSRagdollContactListenerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSRagdollContactListenerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSRagdollContactListenerModifierTypeInfo_m_size;
-extern char string_2153[];
-extern char string_2154[];
-void* getVtableBSRagdollContactListenerModifier_BSRagdollContactListenerModifierReflecti();
+extern char str_BSRagdollContactListenerModifier[];
+extern char str_BSRagdollContactListenerModifier_2[];
+void* getVtableBSRagdollContactListenerModifier();
 void finishLoadedObjectBSRagdollContactListenerModifier();
 void cleanupLoadedObjectBSRagdollContactListenerModifier();
 
 void init_BSRagdollContactListenerModifierTypeInfo()
 {
-	void* pResult = getVtableBSRagdollContactListenerModifier_BSRagdollContactListenerModifierReflecti();
-	BSRagdollContactListenerModifierTypeInfo = string_2153;
-	BSRagdollContactListenerModifierTypeInfo_m_scopedName = string_2154;
+	void* pResult = getVtableBSRagdollContactListenerModifier();
+	BSRagdollContactListenerModifierTypeInfo = str_BSRagdollContactListenerModifier;
+	BSRagdollContactListenerModifierTypeInfo_m_scopedName = str_BSRagdollContactListenerModifier_2;
 	BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRagdollContactListenerModifier;
 	BSRagdollContactListenerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRagdollContactListenerModifier;
 	BSRagdollContactListenerModifierTypeInfo_m_vtable = pResult;

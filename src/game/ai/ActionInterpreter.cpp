@@ -12,7 +12,7 @@
 namespace ns_ActionInterpreter_InterpretAction {
 char* BSFixedString_QString(char*);
 char* TESIdleManager_GetIdleToPlay_BGSActionData(char*, char*);
-extern char* BSTSingletonSDMBase_pinstanceS_30;
+extern char* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ActionInterpreter_InterpretAction(char* arg0)
@@ -23,7 +23,7 @@ bool ActionInterpreter_InterpretAction(char* arg0)
         if (value2 != 0) {
             return true;
         }
-        char* value3 = BSTSingletonSDMBase_pinstanceS_30;
+        char* value3 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
         char* result4 = TESIdleManager_GetIdleToPlay_BGSActionData(value3, arg0);
         bool value5 = result4 != 0;
         if (value5 == 0) {
@@ -31,7 +31,7 @@ bool ActionInterpreter_InterpretAction(char* arg0)
         }
         return value5;
     }
-    char* value6 = BSTSingletonSDMBase_pinstanceS_30;
+    char* value6 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
     char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(value6, arg0);
     bool value8 = result7 != 0;
     if (value8 == 0) {

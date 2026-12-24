@@ -51,7 +51,7 @@ public:
     virtual ~HttpRequest();
     void bnet_BaseHttpRequest_AddBNETKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(const void* options, bool enabled);
+    void bnet_BaseHttpRequest_AddUserToken_User_bool(const void* options, bool enabled);
 };
 typedef HttpRequest<Callback<NotificationsCallbackValue,HttpResponseInfo> > NotificationsRequestBase;
 class UgcListNotificationRequest : public NotificationsRequestBase {
@@ -65,7 +65,7 @@ UgcListNotificationRequest::UgcListNotificationRequest(const void* options, cons
 {
     bnet_BaseHttpRequest_AddBNETKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(options, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(options, true);
 }
 }
 }   // namespace ns_bnet_UgcListNotificationRequest_ctor
@@ -146,24 +146,24 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_7(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_UgcNotification(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
-__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_25(BNetScopedData* self, void* ptr) throw(...);
+__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_UgcNotification(BNetScopedData* self, void* ptr) throw(...);
 void bnet_UgcConverter_ConvertNotificationArray(void* node, void* dst, uint64_t* errCode, BNetErrorBuf* errBuf);
-void bnet_impl_UniquePtrFactory_StaticCast_34(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+void bnet_impl_UniquePtrFactory_StaticCast_UgcNotification(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_34(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_UgcNotification(this, (BNetResponseData**)&other);
 }
 
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
-    bnet_impl_UniquePtrFactory_Create_25(this, p);
+    bnet_impl_UniquePtrFactory_Create_UgcNotification(this, p);
 }
 
 static inline BNetPayload* AllocPayload() {
@@ -182,7 +182,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_7(this, resp);
+    bnet_HttpRequest_SetResponseInfo_UgcNotification(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -291,19 +291,19 @@ public:
         m_length = 0;
         m_buffer[0] = 0;
         m_dynamicBuffer.clear();
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(text);
+        bnet_impl_detail_FixedString_Append_char_1024(text);
         return *this;
     }
     bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor& operator+=(const NumberText& number)
     {
-        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_4(number.c_str(), number.length());
+        bnet_impl_detail_FixedString_Append_1024_uint64(number.c_str(), number.length());
         return *this;
     }
 
 private:
     // Append text, and append a number of characters.
-    void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(const char* text);
-    void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_4(const char* text, uint64_t count);
+    void bnet_impl_detail_FixedString_Append_char_1024(const char* text);
+    void bnet_impl_detail_FixedString_Append_1024_uint64(const char* text, uint64_t count);
 
     TextStorage m_dynamicBuffer;
     uint64_t m_length;
@@ -315,7 +315,7 @@ typedef bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor FixedStr
 extern const char* bnet_UgcListNotificationRequest_ENDPOINT;
 
 // Formats into a string (printf style) and returns it.
-NumberText& bnet_impl_detail_FixedString_format_5(NumberText& text, const char* format, ...);
+NumberText& bnet_impl_detail_FixedString_format_128_1(NumberText& text, const char* format, ...);
 
 namespace bnet
 {
@@ -331,7 +331,7 @@ FixedString1024 bnet::UgcListNotificationRequest::GetQuery(int count)
 {
     FixedString1024 query;
     NumberText number;
-    bnet_impl_detail_FixedString_format_5(number, "%d", count);
+    bnet_impl_detail_FixedString_format_128_1(number, "%d", count);
     query = bnet_UgcListNotificationRequest_ENDPOINT;
     query += number;
     return query;

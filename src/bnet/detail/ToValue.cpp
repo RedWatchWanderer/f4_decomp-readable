@@ -51,14 +51,14 @@ struct TextBuffer
 		m_cursor = m_heapBegin;
 	}
 
-	void bnet_impl_detail_FixedString_Append_18(const char* a_text, unsigned long long a_length);
+	void bnet_impl_detail_FixedString_Append_1800_0_uint64(const char* a_text, unsigned long long a_length);
 	TextBuffer* bnet_impl_detail_ToValue_operator_assign(const TextBuffer& a_other);
 };
 
 TextBuffer* TextBuffer::bnet_impl_detail_ToValue_operator_assign(const TextBuffer& a_other)
 {
 	Clear();
-	bnet_impl_detail_FixedString_Append_18(a_other.Text(), a_other.Length());
+	bnet_impl_detail_FixedString_Append_1800_0_uint64(a_other.Text(), a_other.Length());
 	return this;
 }
 }   // namespace ns_bnet_impl_detail_ToValue_operator_assign
@@ -66,7 +66,7 @@ TextBuffer* TextBuffer::bnet_impl_detail_ToValue_operator_assign(const TextBuffe
 // @f4 0x142674cd0
 namespace ns_bnet_impl_detail_ToValue_ctor_nullptr_t {
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);
-void bnet_impl_detail_FixedString_Append_18(void* apSelf, const char* apText, size_t auiLength);
+void bnet_impl_detail_FixedString_Append_1800_0_uint64(void* apSelf, const char* apText, size_t auiLength);
 
 struct BufferBase
 {
@@ -90,7 +90,7 @@ bnet_impl_detail_ToValue_ctor_nullptr_t::bnet_impl_detail_ToValue_ctor_nullptr_t
     m_len = 0;
     m_flag = false;
     m_data.clear();
-    bnet_impl_detail_FixedString_Append_18(this, "null", bnet_impl_StringUtil_CodePointLength_char("null"));
+    bnet_impl_detail_FixedString_Append_1800_0_uint64(this, "null", bnet_impl_StringUtil_CodePointLength_char("null"));
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_nullptr_t
 
@@ -112,10 +112,10 @@ struct Storage
 
 struct Obj
 {
-    __forceinline Obj(uint32_t arg) { bnet_impl_detail_FixedString_format_6(string_15, arg); }
-    void bnet_impl_detail_FixedString_format_6(const char* a, uint32_t b);
+    __forceinline Obj(uint32_t arg) { bnet_impl_detail_FixedString_format_1800_0(str_d, arg); }
+    void bnet_impl_detail_FixedString_format_1800_0(const char* a, uint32_t b);
 
-    static const char string_15[];
+    static const char str_d[];
     Storage storage;
 };
 
@@ -128,9 +128,9 @@ void* bnet_impl_detail_ToValue_ctor_int(Obj* self, uint32_t arg)
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_int
 
 // @f4 0x142674d90
-namespace ns_bnet_impl_detail_ToValue_ctor_u_int {
-extern const char string_6[];
-void bnet_impl_detail_FixedString_format_6(void* self, const char* text, int count);
+namespace ns_bnet_impl_detail_ToValue_ctor_uint {
+extern const char str_u[];
+void bnet_impl_detail_FixedString_format_1800_0(void* self, const char* text, int count);
 
 // Owns the text; its constructor leaves an empty string behind.
 struct Buffer
@@ -158,14 +158,14 @@ struct Obj : Buffer
 
 Obj::Obj(int count)
 {
-    bnet_impl_detail_FixedString_format_6(this, string_6, count);
+    bnet_impl_detail_FixedString_format_1800_0(this, str_u, count);
 }
-}   // namespace ns_bnet_impl_detail_ToValue_ctor_u_int
+}   // namespace ns_bnet_impl_detail_ToValue_ctor_uint
 
 // @f4 0x142674de0
 namespace ns_bnet_impl_detail_ToValue_ctor_long {
-extern const char string_2940[];
-void bnet_impl_detail_FixedString_format_6(void* self, const char* text, int count);
+extern const char str_ld[];
+void bnet_impl_detail_FixedString_format_1800_0(void* self, const char* text, int count);
 
 // Owns the text; its constructor leaves an empty string behind.
 struct Buffer
@@ -193,13 +193,13 @@ struct Obj : Buffer
 
 Obj::Obj(int count)
 {
-    bnet_impl_detail_FixedString_format_6(this, string_2940, count);
+    bnet_impl_detail_FixedString_format_1800_0(this, str_ld, count);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_long
 
 // @f4 0x142674e30
-namespace ns_bnet_impl_detail_ToValue_ctor_u_long {
-extern const char string_2941[];
+namespace ns_bnet_impl_detail_ToValue_ctor_ulong {
+extern const char str_lu[];
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Range
@@ -224,25 +224,25 @@ struct Storage
     }
 };
 
-class Buffer_bnet_impl_detail_ToValue_ctor_u_long
+class Buffer_bnet_impl_detail_ToValue_ctor_ulong
 {
 public:
-    Buffer_bnet_impl_detail_ToValue_ctor_u_long(int n);
-    void bnet_impl_detail_FixedString_format_6(const char* text, int n);
+    Buffer_bnet_impl_detail_ToValue_ctor_ulong(int n);
+    void bnet_impl_detail_FixedString_format_1800_0(const char* text, int n);
 
     Storage storage;
 };
 
-Buffer_bnet_impl_detail_ToValue_ctor_u_long::Buffer_bnet_impl_detail_ToValue_ctor_u_long(int n)
+Buffer_bnet_impl_detail_ToValue_ctor_ulong::Buffer_bnet_impl_detail_ToValue_ctor_ulong(int n)
 {
-    bnet_impl_detail_FixedString_format_6(string_2941, n);
+    bnet_impl_detail_FixedString_format_1800_0(str_lu, n);
 }
-}   // namespace ns_bnet_impl_detail_ToValue_ctor_u_long
+}   // namespace ns_bnet_impl_detail_ToValue_ctor_ulong
 
 // @f4 0x142674e80
 namespace ns_bnet_impl_detail_ToValue_ctor_float {
-extern const char string_16[];
-void bnet_impl_detail_FixedString_format_6(void* object, const char* format, ...);
+extern const char str_f[];
+void bnet_impl_detail_FixedString_format_1800_0(void* object, const char* format, ...);
 
 struct ZeroPointer {
     ZeroPointer() : value(0) {}
@@ -267,15 +267,15 @@ public:
     FloatString(float value);
 };
 
-// src: reasoned name, string constructor formatting a float via variadic bnet_impl_detail_FixedString_format_6
+// src: reasoned name, string constructor formatting a float via variadic bnet_impl_detail_FixedString_format_1800_0
 FloatString::FloatString(float value) {
-    bnet_impl_detail_FixedString_format_6(this, string_16, value);
+    bnet_impl_detail_FixedString_format_1800_0(this, str_f, value);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_float
 
 // @f4 0x142674ee0
 namespace ns_bnet_impl_detail_ToValue_ctor_double {
-void bnet_impl_detail_FixedString_format_6(void* self, const char* format, ...); // formats into the string
+void bnet_impl_detail_FixedString_format_1800_0(void* self, const char* format, ...); // formats into the string
 
 // Owns the text; its constructor leaves an empty string behind.
 struct Buffer
@@ -303,13 +303,13 @@ struct Obj : Buffer
 
 Obj::Obj(double value)
 {
-    bnet_impl_detail_FixedString_format_6(this, "%f", value);
+    bnet_impl_detail_FixedString_format_1800_0(this, "%f", value);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_double
 
 // @f4 0x1426750a0
 namespace ns_bnet_impl_detail_ToValue_ctor_int64 {
-void bnet_impl_detail_FixedString_format_6(void* self, const char* format, __int64 value);
+void bnet_impl_detail_FixedString_format_1800_0(void* self, const char* format, __int64 value);
 
 // Owns the text; its constructor leaves an empty string behind.
 struct Buffer
@@ -337,12 +337,12 @@ struct Obj : Buffer
 
 Obj::Obj(__int64 value)
 {
-    bnet_impl_detail_FixedString_format_6(this, "%I64i", value);
+    bnet_impl_detail_FixedString_format_1800_0(this, "%I64i", value);
 }
 }   // namespace ns_bnet_impl_detail_ToValue_ctor_int64
 
 // @f4 0x1426750f0
-namespace ns_bnet_impl_detail_ToValue_ctor_u_int64 {
+namespace ns_bnet_impl_detail_ToValue_ctor_uint64 {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
 
 struct Storage
@@ -361,20 +361,20 @@ struct Storage
     bool owned;         // 0x20
 };
 
-class Buffer_bnet_impl_detail_ToValue_ctor_u_int64
+class Buffer_bnet_impl_detail_ToValue_ctor_uint64
 {
 public:
-    Buffer_bnet_impl_detail_ToValue_ctor_u_int64(unsigned long long value);
-    void bnet_impl_detail_FixedString_format_6(const char* format, unsigned long long value);
+    Buffer_bnet_impl_detail_ToValue_ctor_uint64(unsigned long long value);
+    void bnet_impl_detail_FixedString_format_1800_0(const char* format, unsigned long long value);
 
     Storage storage;
 };
 
-Buffer_bnet_impl_detail_ToValue_ctor_u_int64::Buffer_bnet_impl_detail_ToValue_ctor_u_int64(unsigned long long value)
+Buffer_bnet_impl_detail_ToValue_ctor_uint64::Buffer_bnet_impl_detail_ToValue_ctor_uint64(unsigned long long value)
 {
-    bnet_impl_detail_FixedString_format_6("%I64u", value);
+    bnet_impl_detail_FixedString_format_1800_0("%I64u", value);
 }
-}   // namespace ns_bnet_impl_detail_ToValue_ctor_u_int64
+}   // namespace ns_bnet_impl_detail_ToValue_ctor_uint64
 
 // @f4 0x142675140
 namespace ns_bnet_impl_detail_ToValue_ctor_bool {
@@ -399,11 +399,11 @@ struct Object
     __forceinline Object(bool b)
     {
         if (b)
-            bnet_impl_detail_FixedString_Append_18("true", bnet_impl_StringUtil_CodePointLength_char("true"));
+            bnet_impl_detail_FixedString_Append_1800_0_uint64("true", bnet_impl_StringUtil_CodePointLength_char("true"));
         else
-            bnet_impl_detail_FixedString_Append_18("false", bnet_impl_StringUtil_CodePointLength_char("false"));
+            bnet_impl_detail_FixedString_Append_1800_0_uint64("false", bnet_impl_StringUtil_CodePointLength_char("false"));
     }
-    void bnet_impl_detail_FixedString_Append_18(const char* text, size_t length);
+    void bnet_impl_detail_FixedString_Append_1800_0_uint64(const char* text, size_t length);
 
     Storage storage;
 };

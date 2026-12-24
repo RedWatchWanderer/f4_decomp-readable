@@ -40,7 +40,7 @@ struct __declspec(align(16)) NiMatrix3 {
     }
 };
 
-extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_UNIT_Z, NiPoint3_ZERO;
 struct Terrain;
 extern Terrain* tes_2;
 bool TES_GetLandNormal(Terrain*, const NiPoint3&, NiPoint3&, NiPoint3&);
@@ -52,7 +52,7 @@ struct Alignment {
     NiMatrix3 rotation;
     SceneObject* object;
 };
-void NiMatrix3_MakeRotation_float_float_float_float(NiMatrix3*, float, float, float, float);
+void NiMatrix3_MakeRotation_utility(NiMatrix3*, float, float, float, float);
 
 void BSTerrainEffect_BoneAdjustment_SampleOrientation(Alignment* alignment, const NiMatrix3& basis) {
     NiPoint3 surface, normal;
@@ -60,12 +60,12 @@ void BSTerrainEffect_BoneAdjustment_SampleOrientation(Alignment* alignment, cons
     NiPoint3 direction = basis.rotate(normal);
     NiPoint3 axis = direction.cross(NiPoint3_UNIT_Z);
     axis.unitize();
-    if (axis.x != NiPoint3_ZERO_2.x || axis.y != NiPoint3_ZERO_2.y || axis.z != NiPoint3_ZERO_2.z) {
+    if (axis.x != NiPoint3_ZERO.x || axis.y != NiPoint3_ZERO.y || axis.z != NiPoint3_ZERO.z) {
         float dot = direction.x * NiPoint3_UNIT_Z.x;
         dot += direction.y * NiPoint3_UNIT_Z.y;
         dot += direction.z * NiPoint3_UNIT_Z.z;
         float angle = dot > -1.0f ? (dot < 1.0f ? acosf(dot) : 0.0f) : 3.14159274f;
-        NiMatrix3_MakeRotation_float_float_float_float(&alignment->rotation, angle, axis.x, axis.y, axis.z);
+        NiMatrix3_MakeRotation_utility(&alignment->rotation, angle, axis.x, axis.y, axis.z);
     }
 }
 }   // namespace ns_BSTerrainEffect_BoneAdjustment_SampleOrientation
@@ -103,7 +103,7 @@ public:
 };
 struct Unknown_Entity;
 
-extern Point3 NiPoint3_ZERO_2;
+extern Point3 NiPoint3_ZERO;
 extern float fBS2HkScaleSC_BSTerrainEffect;
 extern Vector4 g_vectorfConstants_31_m128_f32_0;
 
@@ -139,7 +139,7 @@ void Unknown::PhysicsWorldHandler_AddToWorld(Unknown_Entity* entity, const Point
     if (bhkNPCollisionObject_IsTrigger(body)) {
         return;
     }
-    if (*linear == NiPoint3_ZERO_2 && *angular == NiPoint3_ZERO_2) {
+    if (*linear == NiPoint3_ZERO && *angular == NiPoint3_ZERO) {
         bhkNPCollisionObject_SetLinearVelocity(body, &g_vectorfConstants_31_m128_f32_0);
     } else {
         float scale = fBS2HkScaleSC_BSTerrainEffect;

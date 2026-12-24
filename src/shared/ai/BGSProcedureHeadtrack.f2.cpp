@@ -4,11 +4,11 @@
 #include <math.h>
 
 // @f4 0x1400119b0
-namespace ns_GetAngleDelta_float_float_float {
+namespace ns_GetAngleDelta_BGSProcedureHeadtrack {
 extern float real_c0490fdb;
 extern float TWOPI_BGSProcedureHeadtrack;
 extern float real_40490fdb;
-float GetAngleDelta_float_float_float(float a, float b, float* sign) {
+float GetAngleDelta_BGSProcedureHeadtrack(float a, float b, float* sign) {
     float x = b - a;
     *sign = 0.0f;
     if (x == 0.0f)
@@ -28,7 +28,7 @@ float GetAngleDelta_float_float_float(float a, float b, float* sign) {
     }
     return x;
 }
-}   // namespace ns_GetAngleDelta_float_float_float
+}   // namespace ns_GetAngleDelta_BGSProcedureHeadtrack
 
 // @f4 0x140012970
 namespace ns_abs {

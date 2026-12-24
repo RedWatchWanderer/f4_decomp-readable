@@ -159,7 +159,7 @@ bool bnet_HttpResponse_HasError(HttpResp* pResponse);
 void* bnet_HttpResponse_GetData(HttpResp* pResponse);
 int bnet_ElementNode_GetBool(void* pJson, const char* pKey, bool* pValue);
 
-bnet::CallbackOwner bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(bnet::UniquePtr<bnet::Callback<bool, bnet::HttpResponseInfo> >& owner);
+bnet::CallbackOwner bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(bnet::UniquePtr<bnet::Callback<bool, bnet::HttpResponseInfo> >& owner);
 
 // src: RTTI bnet::VerifyFingerprintRequest, slot 3. Method name inferred from CheckEmailRequest.
 bnet::CallbackOwner bnet::VerifyFingerprintRequest::HandleResponse(HttpResp& response, void* pUnknown)
@@ -189,7 +189,7 @@ bnet::CallbackOwner bnet::VerifyFingerprintRequest::HandleResponse(HttpResp& res
     Callback<bool, HttpResponseInfo>* current = callbackOwner.pObject;
     current->hasData = true;
     current->added = added;
-    return bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(callbackOwner);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(callbackOwner);
 }
 }   // namespace ns_bnet_VerifyFingerprintRequest_ApplyResponse
 
@@ -210,9 +210,9 @@ struct Object2
     unsigned char m248;
 };
 
-extern char string_2926[];
-extern char string_2925[];
-extern char string_2924[];
+extern char str_Possible_causes_Fingerprint_signature_al[];
+extern char str_Possible_causes_Invalid_or_missing_X_Acc[];
+extern char str_Possible_causes_Empty_or_malformed_JSON_2[];
 
 const char* bnet_BaseHttpRequest_GetAdditionalInfo(AddFingerprintRequest*, int, void*);
 
@@ -222,16 +222,16 @@ const char* bnet_VerifyFingerprintRequest_GetAdditionalInfo(AddFingerprintReques
     switch (apArg2)
     {
     case 0x190:
-        return string_2924;
+        return str_Possible_causes_Empty_or_malformed_JSON_2;
     case 0x191:
-        return string_2925;
+        return str_Possible_causes_Invalid_or_missing_X_Acc;
     case 0x199:
         is199 = true;
         break;
     }
     if (is199)
     {
-        return string_2926;
+        return str_Possible_causes_Fingerprint_signature_al;
     }
     if (apArg1->m22648 != 0)
     {

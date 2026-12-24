@@ -108,13 +108,13 @@ extern void* hkcdSimdTreeTypeInfo_m_finishLoadedObjectFunction;
 extern void* hkcdSimdTreeTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkcdSimdTreeTypeInfo_m_vtable;
 extern unsigned __int64 hkcdSimdTreeTypeInfo_m_size;
-void* getVtablehkcdSimdTree_InternalhkcdSimdTreeReflection();
+void* getVtablehkcdSimdTree();
 void finishLoadedObjecthkcdSimdTree(void* apObject);
 void cleanupLoadedObjecthkcdSimdTree(void* apObject);
 
 void init_hkcdSimdTreeTypeInfo()
 {
-	void* pType = getVtablehkcdSimdTree_InternalhkcdSimdTreeReflection();
+	void* pType = getVtablehkcdSimdTree();
 	hkcdSimdTreeTypeInfo = "hkcdSimdTree";
 	hkcdSimdTreeTypeInfo_m_scopedName = "!hkcdSimdTree";
 	hkcdSimdTreeTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkcdSimdTree;

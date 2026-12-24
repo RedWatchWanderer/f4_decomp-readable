@@ -13,12 +13,16 @@
 #include <cstdint>
 #include <string.h>
 #include <utility>
+#include <algorithm>
+#include <cstdarg>
+#include <xmmintrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include <cstdarg>
+#include <windows.h>
+#include <Windows.h>
 
 // @f4 0x1425aebe0
-namespace ns_bnet_CallbackFactory_Create {
+namespace ns_bnet_CallbackFactory_Create_EmptyTerminationCB {
 extern "C" {
     extern const void* const bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_vftable[];
     extern const void* const bnet_EmptyTerminationCB_vftable[];
@@ -96,10 +100,10 @@ CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
     bnet_impl_UniquePtrFactory_Create_bnet_EmptyTerminationCB(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create
+}   // namespace ns_bnet_CallbackFactory_Create_EmptyTerminationCB
 
 // @f4 0x1425aec80
-namespace ns_bnet_CallbackFactory_Create_2 {
+namespace ns_bnet_CallbackFactory_Create_EmptyTerminationCB_2 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_vftable[];
     extern const void* const bnet_EmptyTerminationCB_vftable[];
@@ -177,15 +181,15 @@ CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
     bnet_impl_UniquePtrFactory_Create_bnet_EmptyTerminationCB(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_2
+}   // namespace ns_bnet_CallbackFactory_Create_EmptyTerminationCB_2
 
 // @f4 0x1425de230
-namespace ns_bnet_CallbackFactory_Create_3 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_3[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_bcae189c[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_bcae189c(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -233,7 +237,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_3;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_bcae189c;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -256,17 +260,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_bcae189c(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_3
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std
 
 // @f4 0x1425de2d0
-namespace ns_bnet_CallbackFactory_Create_4 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_2 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_3[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_bcae189c[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_bcae189c(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -314,7 +318,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_3;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_bcae189c;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -337,17 +341,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet CallbackWrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_bcae189c(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_4
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_2
 
 // @f4 0x1425de3a0
-namespace ns_bnet_CallbackFactory_Create_5 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_3 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_2[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_c211967a[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_2(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_c211967a(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -395,7 +399,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_2;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_c211967a;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -418,17 +422,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create_2(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_c211967a(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_5
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_3
 
 // @f4 0x1425de440
-namespace ns_bnet_CallbackFactory_Create_6 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_4 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_2[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_c211967a[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_2(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_c211967a(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -481,7 +485,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_2;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_c211967a;
     }
 };
 
@@ -498,17 +502,17 @@ struct CallbackHandle {
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
     void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
     DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
-    bnet_impl_UniquePtrFactory_Create_2(this, p);
+    bnet_impl_UniquePtrFactory_Create_lambda_c211967a(this, p);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_6
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_4
 
 // @f4 0x1425ee200
-namespace ns_bnet_CallbackFactory_Create_7 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_5 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_5[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_9399aef1[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_3(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_9399aef1(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -556,7 +560,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_5;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_9399aef1;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -579,17 +583,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create_3(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_9399aef1(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_7
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_5
 
 // @f4 0x1425ee2a0
-namespace ns_bnet_CallbackFactory_Create_8 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_6 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_5[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_9399aef1[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_3(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_9399aef1(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -642,7 +646,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_5;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_9399aef1;
     }
 };
 
@@ -659,17 +663,17 @@ struct CallbackHandle {
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
     void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
     DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
-    bnet_impl_UniquePtrFactory_Create_3(this, p);
+    bnet_impl_UniquePtrFactory_Create_lambda_9399aef1(this, p);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_8
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_6
 
 // @f4 0x1425ee370
-namespace ns_bnet_CallbackFactory_Create_9 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_7 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_4[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_d7c73fab[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_4(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_d7c73fab(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -717,7 +721,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_4;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_d7c73fab;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -740,17 +744,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create_4(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_d7c73fab(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_9
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_7
 
 // @f4 0x1425ee410
-namespace ns_bnet_CallbackFactory_Create_10 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_8 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_4[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_d7c73fab[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_4(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_d7c73fab(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -803,7 +807,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_4;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_d7c73fab;
     }
 };
 
@@ -820,17 +824,17 @@ struct CallbackHandle {
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
     void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
     DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
-    bnet_impl_UniquePtrFactory_Create_4(this, p);
+    bnet_impl_UniquePtrFactory_Create_lambda_d7c73fab(this, p);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_10
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_8
 
 // @f4 0x1425f8c00
-namespace ns_bnet_CallbackFactory_Create_11 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_9 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_6[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_ede56f28[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_5(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_ede56f28(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -878,7 +882,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_6;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_ede56f28;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -901,17 +905,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create_5(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_ede56f28(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_11
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_9
 
 // @f4 0x1425f8ca0
-namespace ns_bnet_CallbackFactory_Create_12 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_10 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_6[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_ede56f28[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_5(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_ede56f28(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -964,7 +968,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_6;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_ede56f28;
     }
 };
 
@@ -981,14 +985,14 @@ struct CallbackHandle {
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
     void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
     DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
-    bnet_impl_UniquePtrFactory_Create_5(this, p);
+    bnet_impl_UniquePtrFactory_Create_lambda_ede56f28(this, p);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_12
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_10
 
 // @f4 0x1425fd290
-namespace ns_bnet_CallbackFactory_Create_13 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_11 {
 extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-extern const void* const bnet_CallbackWrapper_vftable_8[];
+extern const void* const bnet_CallbackWrapper_vftable_lambda_4a6a5efa[];
 
 struct CallbackState {
     const void* const* dispatch;
@@ -1026,7 +1030,7 @@ struct HttpResponseCallback : CallbackState {
     HttpResponseCallback(const HttpResponseCallback& source)
         : CallbackState(source), responseBuffer(0), expectedLength(-1)
     {
-        dispatch = bnet_CallbackWrapper_vftable_8;
+        dispatch = bnet_CallbackWrapper_vftable_lambda_4a6a5efa;
         completion = source.completion;
     }
 
@@ -1042,20 +1046,20 @@ struct HttpResponseCallback : CallbackState {
 
 struct ResponseHandler;
 
-void bnet_impl_UniquePtrFactory_Create_6(ResponseHandler* handler, HttpResponseCallback* callback);
+void bnet_impl_UniquePtrFactory_Create_lambda_4a6a5efa(ResponseHandler* handler, HttpResponseCallback* callback);
 
-ResponseHandler* bnet_CallbackFactory_Create_13(ResponseHandler* handler, const HttpResponseCallback* source,
+ResponseHandler* bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_11(ResponseHandler* handler, const HttpResponseCallback* source,
                               void* allocatorContext, void* allocationTag)
 {
     HttpResponseCallback* callback =
         new (source, allocatorContext, allocationTag) HttpResponseCallback(*source);
-    bnet_impl_UniquePtrFactory_Create_6(handler, callback);
+    bnet_impl_UniquePtrFactory_Create_lambda_4a6a5efa(handler, callback);
     return handler;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_13
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_11
 
 // @f4 0x1425fd340
-namespace ns_bnet_CallbackFactory_Create_14 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_12 {
 namespace bnet_std {
 struct void_t {};
 }
@@ -1105,8 +1109,8 @@ public:
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
-extern void* bnet_CallbackWrapper_vftable_8[];
-void bnet_impl_UniquePtrFactory_Create_6(void* outHandle, void* cb);
+extern void* bnet_CallbackWrapper_vftable_lambda_4a6a5efa[];
+void bnet_impl_UniquePtrFactory_Create_lambda_4a6a5efa(void* outHandle, void* cb);
 }
 
 struct HttpResponseCallback : public bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> {
@@ -1114,7 +1118,7 @@ struct HttpResponseCallback : public bnet::Callback<bnet_std::void_t, bnet::Http
 
     HttpResponseCallback(const HttpResponseCallback& other)
         : bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>(other) {
-        *reinterpret_cast<void***>(this) = bnet_CallbackWrapper_vftable_8;
+        *reinterpret_cast<void***>(this) = bnet_CallbackWrapper_vftable_lambda_4a6a5efa;
         f448 = other.f448;
     }
 
@@ -1133,15 +1137,15 @@ struct CallbackHandle {
 CallbackHandle CloneHttpResponseCallback(const HttpResponseCallback* src) {
     HttpResponseCallback* copy = new HttpResponseCallback(*src);
     CallbackHandle out;
-    bnet_impl_UniquePtrFactory_Create_6(&out, copy);
+    bnet_impl_UniquePtrFactory_Create_lambda_4a6a5efa(&out, copy);
     return out;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_14
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_12
 
 // @f4 0x1425fd420
-namespace ns_bnet_CallbackFactory_Create_15 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_13 {
 extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-extern const void* const bnet_CallbackWrapper_vftable_9[];
+extern const void* const bnet_CallbackWrapper_vftable_lambda_934f5db8[];
 
 struct CallbackState {
     const void* const* dispatch;
@@ -1179,7 +1183,7 @@ struct HttpResponseCallback : CallbackState {
     HttpResponseCallback(const HttpResponseCallback& source)
         : CallbackState(source), responseBuffer(0), expectedLength(-1)
     {
-        dispatch = bnet_CallbackWrapper_vftable_9;
+        dispatch = bnet_CallbackWrapper_vftable_lambda_934f5db8;
         completion = source.completion;
     }
 
@@ -1195,27 +1199,27 @@ struct HttpResponseCallback : CallbackState {
 
 struct ResponseHandler;
 
-void bnet_impl_UniquePtrFactory_Create_7(ResponseHandler* handler, HttpResponseCallback* callback);
+void bnet_impl_UniquePtrFactory_Create_lambda_934f5db8(ResponseHandler* handler, HttpResponseCallback* callback);
 
-ResponseHandler* bnet_CallbackFactory_Create_15(ResponseHandler* handler, const HttpResponseCallback* source,
+ResponseHandler* bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_13(ResponseHandler* handler, const HttpResponseCallback* source,
                               void* allocatorContext, void* allocationTag)
 {
     HttpResponseCallback* callback =
         new (source, allocatorContext, allocationTag) HttpResponseCallback(*source);
-    bnet_impl_UniquePtrFactory_Create_7(handler, callback);
+    bnet_impl_UniquePtrFactory_Create_lambda_934f5db8(handler, callback);
     return handler;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_15
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_13
 
 // @f4 0x1425fd4d0
-namespace ns_bnet_CallbackFactory_Create_16 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_14 {
 // bnet::CallbackFactory::Create<CallbackWrapper<Callback<void_t, HttpResponseInfo>, lambda>, const CallbackWrapper&>:
 // heap-copies a callback wrapper (vtables from the RTTI names in the exe) and hands it to UniquePtrFactory::Create.
 // The lambda type cannot be named, so the instance is written as a plain function.
 
 extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);   // allocator
 extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];               // ??_7?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@6B@
-extern const void* const bnet_CallbackWrapper_vftable_9[];               // ??_7?$CallbackWrapper@...<lambda_934f5db8ee421f65975536d028146cb7>@@@bnet@@6B@
+extern const void* const bnet_CallbackWrapper_vftable_lambda_934f5db8[];               // ??_7?$CallbackWrapper@...<lambda_934f5db8ee421f65975536d028146cb7>@@@bnet@@6B@
 
 namespace bnet_std
 {
@@ -1285,26 +1289,26 @@ namespace bnet
     {
         VoidHttpCallbackWrapper(const VoidHttpCallbackWrapper& other) : VoidHttpCallback(other)
         {
-            m_vtable = bnet_CallbackWrapper_vftable_9;
+            m_vtable = bnet_CallbackWrapper_vftable_lambda_934f5db8;
             m_lambda = other.m_lambda;
         }
 
         HttpResponseLambda m_lambda;        // 448
     };
 
-    UniquePtr<VoidHttpCallbackWrapper> bnet_impl_UniquePtrFactory_Create_7(VoidHttpCallbackWrapper* ptr);   // _impl::UniquePtrFactory::Create<T>
+    UniquePtr<VoidHttpCallbackWrapper> bnet_impl_UniquePtrFactory_Create_lambda_934f5db8(VoidHttpCallbackWrapper* ptr);   // _impl::UniquePtrFactory::Create<T>
 
-    UniquePtr<VoidHttpCallbackWrapper> bnet_CallbackFactory_Create_16(const VoidHttpCallbackWrapper& arg1)
+    UniquePtr<VoidHttpCallbackWrapper> bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_14(const VoidHttpCallbackWrapper& arg1)
     {
-        return bnet_impl_UniquePtrFactory_Create_7(new (bnet_impl_Memory_s_allocator(sizeof(VoidHttpCallbackWrapper))) VoidHttpCallbackWrapper(arg1));
+        return bnet_impl_UniquePtrFactory_Create_lambda_934f5db8(new (bnet_impl_Memory_s_allocator(sizeof(VoidHttpCallbackWrapper))) VoidHttpCallbackWrapper(arg1));
     }
 }
-}   // namespace ns_bnet_CallbackFactory_Create_16
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_14
 
 // @f4 0x1425fd5b0
-namespace ns_bnet_CallbackFactory_Create_17 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult {
 // bnet::CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda> (vtable names from RTTI), as far as used here.
-struct CallbackWrapper_1425fd5b0
+struct LocalCallbackWrapper
 {
 	void* m_vtable;
 };
@@ -1312,22 +1316,22 @@ struct CallbackWrapper_1425fd5b0
 typedef void* (*AllocateHook)(unsigned long long a_size);
 extern AllocateHook bnet_impl_Memory_s_allocator;
 
-typedef std::unique_ptr<CallbackWrapper_1425fd5b0, void (*)(CallbackWrapper_1425fd5b0*)> CallbackPtr;
+typedef std::unique_ptr<LocalCallbackWrapper, void (*)(LocalCallbackWrapper*)> CallbackPtr;
 
-CallbackWrapper_1425fd5b0* bnet_CallbackWrapper_ctor_2(void* a_memory, const CallbackWrapper_1425fd5b0& a_other);
-CallbackPtr bnet_impl_UniquePtrFactory_Create_8(CallbackWrapper_1425fd5b0* a_wrapper);
+LocalCallbackWrapper* bnet_CallbackWrapper_ctor_3(void* a_memory, const LocalCallbackWrapper& a_other);
+CallbackPtr bnet_impl_UniquePtrFactory_Create_lambda_2a3d0974(LocalCallbackWrapper* a_wrapper);
 
 // Copies the callback wrapper into a block from the allocation hook and hands it back owned by a unique_ptr
 // whose deleter destroys it and frees the block.
-CallbackPtr bnet_CallbackFactory_Create_17(const CallbackWrapper_1425fd5b0& a_other)
+CallbackPtr bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult(const LocalCallbackWrapper& a_other)
 {
 	void* memory = bnet_impl_Memory_s_allocator(0xe88);
-	return bnet_impl_UniquePtrFactory_Create_8(memory ? bnet_CallbackWrapper_ctor_2(memory, a_other) : 0);
+	return bnet_impl_UniquePtrFactory_Create_lambda_2a3d0974(memory ? bnet_CallbackWrapper_ctor_3(memory, a_other) : 0);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_17
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult
 
 // @f4 0x1425fd610
-namespace ns_bnet_CallbackFactory_Create_18 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_2 {
 // bnet::CallbackFactory::Create<CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>,
 // const CallbackWrapper&>: copies the wrapper into memory from the bnet allocator and hands it to a UniquePtr.
 // The lambda's type cannot be named in C++, so the copy is spelled out and the wrapper's vtable is data.
@@ -1335,7 +1339,7 @@ namespace ns_bnet_CallbackFactory_Create_18 {
 namespace bnet
 {
 	extern void* (*bnet_impl_Memory_s_allocator)(unsigned __int64 size);   // bnet allocator
-	extern const void* const bnet_CallbackWrapper_vftable_7;                  // vtable of CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>
+	extern const void* const bnet_CallbackWrapper_vftable_lambda_2a3d0974;                  // vtable of CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>
 
 	// src: RTTI (bnet::SessionAuthResult)
 	class SessionAuthResult
@@ -1384,7 +1388,7 @@ namespace bnet
 
 	class SessionAuthCallbackWrapper;
 	void bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(SessionAuthCallbackWrapper* self, const SessionAuthCallbackWrapper* other);   // Callback copy constructor
-	UniquePtr<SessionAuthCallbackWrapper> bnet_impl_UniquePtrFactory_Create_8(SessionAuthCallbackWrapper* ptr);           // _impl::UniquePtrFactory::Create
+	UniquePtr<SessionAuthCallbackWrapper> bnet_impl_UniquePtrFactory_Create_lambda_2a3d0974(SessionAuthCallbackWrapper* ptr);           // _impl::UniquePtrFactory::Create
 
 	// src: RTTI (bnet::CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>)
 	class SessionAuthCallbackWrapper : public SessionAuthCallback
@@ -1393,7 +1397,7 @@ namespace bnet
 		SessionAuthCallbackWrapper(const SessionAuthCallbackWrapper& other)
 		{
 			bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(this, &other);
-			m_vftable = &bnet_CallbackWrapper_vftable_7;
+			m_vftable = &bnet_CallbackWrapper_vftable_lambda_2a3d0974;
 			m_owner = other.m_owner;
 			m_listener = other.m_listener;
 			m_function = other.m_function;
@@ -1405,17 +1409,500 @@ namespace bnet
 		void* m_function;   // E80
 	};
 
-	UniquePtr<SessionAuthCallbackWrapper> bnet_CallbackFactory_Create_18(const SessionAuthCallbackWrapper& arg1)
+	UniquePtr<SessionAuthCallbackWrapper> bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_2(const SessionAuthCallbackWrapper& arg1)
 	{
-		return bnet_impl_UniquePtrFactory_Create_8(new (bnet_impl_Memory_s_allocator(sizeof(SessionAuthCallbackWrapper))) SessionAuthCallbackWrapper(arg1));
+		return bnet_impl_UniquePtrFactory_Create_lambda_2a3d0974(new (bnet_impl_Memory_s_allocator(sizeof(SessionAuthCallbackWrapper))) SessionAuthCallbackWrapper(arg1));
 	}
 }
-}   // namespace ns_bnet_CallbackFactory_Create_18
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_2
+
+// @f4 0x142608230
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_15 {
+extern "C" {
+    extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_761a9567[];
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
+    void bnet_impl_UniquePtrFactory_Create_lambda_761a9567(void* self, void* cb);
+}
+
+template<size_t Cap>
+struct RespText {
+    size_t len;
+    char text[Cap];
+
+    void Clear()
+    {
+        len = 0;
+        text[0] = '\0';
+    }
+};
+
+struct HttpResp {
+    size_t status;
+    uint64_t state;
+    RespText<0x208> textBuf;
+    RespText<0x208> headerBuf;
+
+    void Reset()
+    {
+        status = (size_t)-1;
+        textBuf.Clear();
+        headerBuf.Clear();
+    }
+};
+
+struct CallbackBase {
+    const void* vtbl;
+    uint64_t context;
+    uint8_t enabled;
+    uint8_t pad11[0x7];
+    uint64_t m20;
+    HttpResp resp;
+
+    CallbackBase(const CallbackBase& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), context(o.context), enabled(o.enabled), m20(0)
+    {
+        resp.Reset();
+    }
+};
+
+struct DerivedCB : CallbackBase {
+    DerivedCB(const CallbackBase& o)
+        : CallbackBase(o)
+    {
+        vtbl = bnet_CallbackWrapper_vftable_lambda_761a9567;
+    }
+
+    void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
+    {
+        return bnet_impl_Memory_s_allocator(sz, a2, a3, a4, z);
+    }
+
+    void operator delete(void*, const void*, void*, void*, uint32_t) {}
+};
+
+
+struct CallbackHandle {
+    void* cb;
+
+    // src: reasoned name
+    CallbackHandle(const CallbackBase* src, void* a3, void* a4);
+};
+
+
+// Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
+CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
+{
+    bnet_impl_UniquePtrFactory_Create_lambda_761a9567(this, new (src, a3, a4, 0) DerivedCB(*src));
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_15
+
+// @f4 0x1426082d0
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_16 {
+extern "C" {
+    extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_761a9567[];
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
+    void bnet_impl_UniquePtrFactory_Create_lambda_761a9567(void* self, void* cb);
+}
+
+template<size_t Cap>
+struct RespText {
+    size_t len;
+    char text[Cap];
+
+    void Clear() {
+        len = 0;
+        text[0] = '\0';
+    }
+};
+
+struct HdrBuf {
+    size_t len;
+    char text[0x208];
+
+    HdrBuf() : len(0) {
+        text[0] = '\0';
+    }
+};
+
+struct CallbackBase {
+    const void* vtbl;
+    uint64_t context;
+    uint8_t enabled;
+    uint8_t pad11[7];
+    uint64_t m18;
+    struct Resp {
+        size_t status;
+        uint64_t state;
+        RespText<0x208> textBuf;
+
+        void Reset() {
+            status = (size_t)-1;
+            textBuf.Clear();
+        }
+    } resp;
+
+    CallbackBase(const CallbackBase& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), context(o.context), enabled(o.enabled), m18(o.m18)
+    {
+        resp.Reset();
+    }
+};
+
+struct DerivedCB : CallbackBase {
+    HdrBuf headerBuf;
+
+    DerivedCB(const CallbackBase& o)
+        : CallbackBase(o)
+    {
+        vtbl = bnet_CallbackWrapper_vftable_lambda_761a9567;
+    }
+};
+
+
+struct CallbackHandle {
+    void* cb;
+
+    // src: reasoned name
+    CallbackHandle(const CallbackBase* src, void* a3, void* a4);
+};
+
+
+// Allocates and constructs a callback wrapper object, then registers it.
+CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
+    void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
+    DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
+    bnet_impl_UniquePtrFactory_Create_lambda_761a9567(this, p);
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_16
+
+// @f4 0x1426083a0
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_17 {
+extern "C" {
+    extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_b03e91aa[];
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
+    void bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa(void* self, void* cb);
+}
+
+template<size_t Cap>
+struct RespText {
+    size_t len;
+    char text[Cap];
+
+    void Clear()
+    {
+        len = 0;
+        text[0] = '\0';
+    }
+};
+
+struct HttpResp {
+    size_t status;
+    uint64_t state;
+    RespText<0x208> textBuf;
+    RespText<0x208> headerBuf;
+
+    void Reset()
+    {
+        status = (size_t)-1;
+        textBuf.Clear();
+        headerBuf.Clear();
+    }
+};
+
+struct CallbackBase {
+    const void* vtbl;
+    uint64_t context;
+    uint8_t enabled;
+    uint8_t pad11[0x7];
+    uint64_t m20;
+    HttpResp resp;
+
+    CallbackBase(const CallbackBase& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), context(o.context), enabled(o.enabled), m20(0)
+    {
+        resp.Reset();
+    }
+};
+
+struct DerivedCB : CallbackBase {
+    DerivedCB(const CallbackBase& o)
+        : CallbackBase(o)
+    {
+        vtbl = bnet_CallbackWrapper_vftable_lambda_b03e91aa;
+    }
+
+    void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
+    {
+        return bnet_impl_Memory_s_allocator(sz, a2, a3, a4, z);
+    }
+
+    void operator delete(void*, const void*, void*, void*, uint32_t) {}
+};
+
+
+struct CallbackHandle {
+    void* cb;
+
+    // src: reasoned name
+    CallbackHandle(const CallbackBase* src, void* a3, void* a4);
+};
+
+
+// Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
+CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
+{
+    bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa(this, new (src, a3, a4, 0) DerivedCB(*src));
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_17
+
+// @f4 0x142608440
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_18 {
+extern "C" {
+    extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_b03e91aa[];
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
+    void bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa(void* self, void* cb);
+}
+
+template<size_t Cap>
+struct RespText {
+    size_t len;
+    char text[Cap];
+
+    void Clear() {
+        len = 0;
+        text[0] = '\0';
+    }
+};
+
+struct HdrBuf {
+    size_t len;
+    char text[0x208];
+
+    HdrBuf() : len(0) {
+        text[0] = '\0';
+    }
+};
+
+struct CallbackBase {
+    const void* vtbl;
+    uint64_t context;
+    uint8_t enabled;
+    uint8_t pad11[7];
+    uint64_t m18;
+    struct Resp {
+        size_t status;
+        uint64_t state;
+        RespText<0x208> textBuf;
+
+        void Reset() {
+            status = (size_t)-1;
+            textBuf.Clear();
+        }
+    } resp;
+
+    CallbackBase(const CallbackBase& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), context(o.context), enabled(o.enabled), m18(o.m18)
+    {
+        resp.Reset();
+    }
+};
+
+struct DerivedCB : CallbackBase {
+    HdrBuf headerBuf;
+
+    DerivedCB(const CallbackBase& o)
+        : CallbackBase(o)
+    {
+        vtbl = bnet_CallbackWrapper_vftable_lambda_b03e91aa;
+    }
+};
+
+
+struct CallbackHandle {
+    void* cb;
+
+    // src: reasoned name
+    CallbackHandle(const CallbackBase* src, void* a3, void* a4);
+};
+
+
+// Allocates and constructs a callback wrapper object, then registers it.
+CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
+    void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
+    DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
+    bnet_impl_UniquePtrFactory_Create_lambda_b03e91aa(this, p);
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_18
+
+// @f4 0x142608510
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_19 {
+extern "C" {
+    extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_cb01a838[];
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
+    void bnet_impl_UniquePtrFactory_Create_lambda_cb01a838(void* self, void* cb);
+}
+
+template<size_t Cap>
+struct RespText {
+    size_t len;
+    char text[Cap];
+
+    void Clear()
+    {
+        len = 0;
+        text[0] = '\0';
+    }
+};
+
+struct HttpResp {
+    size_t status;
+    uint64_t state;
+    RespText<0x208> textBuf;
+    RespText<0x208> headerBuf;
+
+    void Reset()
+    {
+        status = (size_t)-1;
+        textBuf.Clear();
+        headerBuf.Clear();
+    }
+};
+
+struct CallbackBase {
+    const void* vtbl;
+    uint64_t context;
+    uint8_t enabled;
+    uint8_t pad11[0x7];
+    uint64_t m20;
+    HttpResp resp;
+
+    CallbackBase(const CallbackBase& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), context(o.context), enabled(o.enabled), m20(0)
+    {
+        resp.Reset();
+    }
+};
+
+struct DerivedCB : CallbackBase {
+    DerivedCB(const CallbackBase& o)
+        : CallbackBase(o)
+    {
+        vtbl = bnet_CallbackWrapper_vftable_lambda_cb01a838;
+    }
+
+    void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
+    {
+        return bnet_impl_Memory_s_allocator(sz, a2, a3, a4, z);
+    }
+
+    void operator delete(void*, const void*, void*, void*, uint32_t) {}
+};
+
+
+struct CallbackHandle {
+    void* cb;
+
+    // src: reasoned name
+    CallbackHandle(const CallbackBase* src, void* a3, void* a4);
+};
+
+
+// Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
+CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
+{
+    bnet_impl_UniquePtrFactory_Create_lambda_cb01a838(this, new (src, a3, a4, 0) DerivedCB(*src));
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_19
+
+// @f4 0x1426085b0
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_20 {
+extern "C" {
+    extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_cb01a838[];
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
+    void bnet_impl_UniquePtrFactory_Create_lambda_cb01a838(void* self, void* cb);
+}
+
+template<size_t Cap>
+struct RespText {
+    size_t len;
+    char text[Cap];
+
+    void Clear() {
+        len = 0;
+        text[0] = '\0';
+    }
+};
+
+struct HdrBuf {
+    size_t len;
+    char text[0x208];
+
+    HdrBuf() : len(0) {
+        text[0] = '\0';
+    }
+};
+
+struct CallbackBase {
+    const void* vtbl;
+    uint64_t context;
+    uint8_t enabled;
+    uint8_t pad11[7];
+    uint64_t m18;
+    struct Resp {
+        size_t status;
+        uint64_t state;
+        RespText<0x208> textBuf;
+
+        void Reset() {
+            status = (size_t)-1;
+            textBuf.Clear();
+        }
+    } resp;
+
+    CallbackBase(const CallbackBase& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), context(o.context), enabled(o.enabled), m18(o.m18)
+    {
+        resp.Reset();
+    }
+};
+
+struct DerivedCB : CallbackBase {
+    HdrBuf headerBuf;
+
+    DerivedCB(const CallbackBase& o)
+        : CallbackBase(o)
+    {
+        vtbl = bnet_CallbackWrapper_vftable_lambda_cb01a838;
+    }
+};
+
+
+struct CallbackHandle {
+    void* cb;
+
+    // src: reasoned name
+    CallbackHandle(const CallbackBase* src, void* a3, void* a4);
+};
+
+
+// Allocates and constructs a callback wrapper object, then registers it.
+CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
+    void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
+    DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
+    bnet_impl_UniquePtrFactory_Create_lambda_cb01a838(this, p);
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_20
 
 // @f4 0x142614450
-namespace ns_bnet_CallbackFactory_Create_25 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_21 {
 extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-extern const void* const bnet_CallbackWrapper_vftable_13[];
+extern const void* const bnet_CallbackWrapper_vftable_lambda_52f20290[];
 
 struct CallbackState {
     const void* const* dispatch;
@@ -1453,7 +1940,7 @@ struct HttpResponseCallback : CallbackState {
     HttpResponseCallback(const HttpResponseCallback& source)
         : CallbackState(source), responseBuffer(0), expectedLength(-1)
     {
-        dispatch = bnet_CallbackWrapper_vftable_13;
+        dispatch = bnet_CallbackWrapper_vftable_lambda_52f20290;
         completion = source.completion;
     }
 
@@ -1469,20 +1956,20 @@ struct HttpResponseCallback : CallbackState {
 
 struct ResponseHandler;
 
-void bnet_impl_UniquePtrFactory_Create_12(ResponseHandler* handler, HttpResponseCallback* callback);
+void bnet_impl_UniquePtrFactory_Create_lambda_52f20290(ResponseHandler* handler, HttpResponseCallback* callback);
 
-ResponseHandler* bnet_CallbackFactory_Create_25(ResponseHandler* handler, const HttpResponseCallback* source,
+ResponseHandler* bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_21(ResponseHandler* handler, const HttpResponseCallback* source,
                               void* allocatorContext, void* allocationTag)
 {
     HttpResponseCallback* callback =
         new (source, allocatorContext, allocationTag) HttpResponseCallback(*source);
-    bnet_impl_UniquePtrFactory_Create_12(handler, callback);
+    bnet_impl_UniquePtrFactory_Create_lambda_52f20290(handler, callback);
     return handler;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_25
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_21
 
 // @f4 0x142614500
-namespace ns_bnet_CallbackFactory_Create_26 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_22 {
 namespace bnet_std {
 struct void_t {};
 }
@@ -1532,8 +2019,8 @@ public:
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
-extern void* bnet_CallbackWrapper_vftable_13[];
-void bnet_impl_UniquePtrFactory_Create_12(void* outHandle, void* cb);
+extern void* bnet_CallbackWrapper_vftable_lambda_52f20290[];
+void bnet_impl_UniquePtrFactory_Create_lambda_52f20290(void* outHandle, void* cb);
 }
 
 struct HttpResponseCallback : public bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> {
@@ -1541,7 +2028,7 @@ struct HttpResponseCallback : public bnet::Callback<bnet_std::void_t, bnet::Http
 
     HttpResponseCallback(const HttpResponseCallback& other)
         : bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>(other) {
-        *reinterpret_cast<void***>(this) = bnet_CallbackWrapper_vftable_13;
+        *reinterpret_cast<void***>(this) = bnet_CallbackWrapper_vftable_lambda_52f20290;
         f448 = other.f448;
     }
 
@@ -1557,16 +2044,16 @@ struct CallbackHandle {
 };
 
 // src: placeholder name
-CallbackHandle bnet_CallbackFactory_Create_26(const HttpResponseCallback* src) {
+CallbackHandle bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_22(const HttpResponseCallback* src) {
     HttpResponseCallback* copy = new HttpResponseCallback(*src);
     CallbackHandle out;
-    bnet_impl_UniquePtrFactory_Create_12(&out, copy);
+    bnet_impl_UniquePtrFactory_Create_lambda_52f20290(&out, copy);
     return out;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_26
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_22
 
 // @f4 0x1426153c0
-namespace ns_bnet_CallbackFactory_Create_27 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std
@@ -1637,17 +2124,17 @@ struct CallbackHandle
     void (*release)(bnet::HttpResponseCallback* callback);
 };
 
-CallbackHandle bnet_impl_UniquePtrFactory_Create_13(bnet::HttpResponseCallback* callback);
+CallbackHandle bnet_impl_UniquePtrFactory_Create_bnet_std_ChunkedUploadFlow(bnet::HttpResponseCallback* callback);
 
 // Copies a bound ChunkedUploadFlow response callback to the heap and wraps it in an owning handle.
-CallbackHandle bnet_CallbackFactory_Create_27(const bnet::ChunkedUploadCallback& callback)
+CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std(const bnet::ChunkedUploadCallback& callback)
 {
-    return bnet_impl_UniquePtrFactory_Create_13(new bnet::ChunkedUploadCallback(callback));
+    return bnet_impl_UniquePtrFactory_Create_bnet_std_ChunkedUploadFlow(new bnet::ChunkedUploadCallback(callback));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_27
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std
 
 // @f4 0x142615480
-namespace ns_bnet_CallbackFactory_Create_28 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_2 {
 struct UploadCallback;
 struct CallbackAllocator;
 struct CallbackStorage;
@@ -1658,21 +2145,21 @@ struct CallbackBinding
     void (*destroy)(UploadCallback*);
 };
 
-UploadCallback* bnet_impl_Memory_New_134(const UploadCallback* source, const UploadCallback* prototype,
+UploadCallback* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_2(const UploadCallback* source, const UploadCallback* prototype,
                              CallbackAllocator* allocator, CallbackStorage* storage, uint32_t flags);
-CallbackBinding* bnet_impl_UniquePtrFactory_Create_13(CallbackBinding* binding, UploadCallback* callback);
+CallbackBinding* bnet_impl_UniquePtrFactory_Create_bnet_std_ChunkedUploadFlow(CallbackBinding* binding, UploadCallback* callback);
 
-CallbackBinding* bnet_CallbackFactory_Create_28(CallbackBinding* binding, const UploadCallback* source,
+CallbackBinding* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_2(CallbackBinding* binding, const UploadCallback* source,
                              CallbackAllocator* allocator, CallbackStorage* storage)
 {
-    UploadCallback* callback = bnet_impl_Memory_New_134(source, source, allocator, storage, 0);
-    bnet_impl_UniquePtrFactory_Create_13(binding, callback);
+    UploadCallback* callback = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_2(source, source, allocator, storage, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_ChunkedUploadFlow(binding, callback);
     return binding;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_28
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_2
 
 // @f4 0x1426154e0
-namespace ns_bnet_CallbackFactory_Create_29 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet {
@@ -1731,31 +2218,31 @@ struct CallbackPtr {
     void (*destroy)(void* callback);
 };
 
-CallbackPtr bnet_impl_UniquePtrFactory_Create_14(UploadCallback* callback);
+CallbackPtr bnet_impl_UniquePtrFactory_Create_uint64_ChunkedUploadFlow(UploadCallback* callback);
 
 // Clones a bound upload-progress callback into a new heap object and wraps it.
-CallbackPtr bnet_CallbackFactory_Create_29(const UploadCallback& source) {
+CallbackPtr bnet_CallbackFactory_Create_CallbackBind_Callback_uint64(const UploadCallback& source) {
     void* memory = bnet_impl_Memory_s_allocator(sizeof(UploadCallback));
     UploadCallback* copy = memory ? new (memory) UploadCallback(source) : 0;
-    return bnet_impl_UniquePtrFactory_Create_14(copy);
+    return bnet_impl_UniquePtrFactory_Create_uint64_ChunkedUploadFlow(copy);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_29
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64
 
 // @f4 0x1426155a0
-namespace ns_bnet_CallbackFactory_Create_30 {
-void* bnet_impl_Memory_New_136(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_14(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_uint64_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_uint64_ChunkedUploadFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_30(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_136(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_14(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_uint64_2(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_uint64_ChunkedUploadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_30
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_uint64_2
 
 // @f4 0x142618e20
-namespace ns_bnet_CallbackFactory_Create_31 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std
@@ -1826,108 +2313,219 @@ struct CallbackHandle
     void (*release)(bnet::HttpResponseCallback* callback);
 };
 
-CallbackHandle bnet_impl_UniquePtrFactory_Create_15(bnet::HttpResponseCallback* callback);
+CallbackHandle bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow(bnet::HttpResponseCallback* callback);
 
 // Copies a bound DownloadFlow response callback to the heap and wraps it in an owning handle.
-CallbackHandle bnet_CallbackFactory_Create_31(const bnet::ChunkedUploadCallback& callback)
+CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3(const bnet::ChunkedUploadCallback& callback)
 {
-    return bnet_impl_UniquePtrFactory_Create_15(new bnet::ChunkedUploadCallback(callback));
+    return bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow(new bnet::ChunkedUploadCallback(callback));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_31
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_3
 
 // @f4 0x142618ee0
-namespace ns_bnet_CallbackFactory_Create_32 {
-void* bnet_impl_Memory_New_145(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_15(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_4(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_32(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_145(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_15(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_4(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_DownloadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_32
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_4
 
 // @f4 0x142618f40
-namespace ns_bnet_CallbackFactory_Create_33 {
-void* bnet_impl_Memory_New_146(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_16(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_33(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_146(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_16(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_33
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr
 
 // @f4 0x142618f70
-namespace ns_bnet_CallbackFactory_Create_34 {
-void* bnet_impl_Memory_New_147(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_16(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_2(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_34(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_147(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_16(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_2(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_CdpFileInfoResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_34
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_2
 
 // @f4 0x142618fd0
-namespace ns_bnet_CallbackFactory_Create_35 {
-void* bnet_impl_Memory_New_148(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_17(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_3(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_CdpKeyResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_35(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_148(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_17(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_3(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_CdpKeyResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_35
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_3
 
 // @f4 0x142619000
-namespace ns_bnet_CallbackFactory_Create_36 {
-void* bnet_impl_Memory_New_149(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_17(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_4(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_CdpKeyResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_36(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_149(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_17(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_4(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_CdpKeyResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_36
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_4
 
 // @f4 0x142619060
-namespace ns_bnet_CallbackFactory_Create_37 {
-void* bnet_impl_Memory_New_150(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_18(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_5(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_37(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_150(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_18(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_5(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_37
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_5
 
 // @f4 0x142619090
-namespace ns_bnet_CallbackFactory_Create_38 {
-void* bnet_impl_Memory_New_151(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_18(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_6(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_38(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_151(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_18(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_6(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_FileChunk_DownloadFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_38
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_6
+
+// @f4 0x142649be0
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_3 {
+// A bnet callback wrapper (a Callback with its handler), as far as used here.
+struct CallbackWrapper
+{
+	void* m_vtable;
+};
+
+typedef void* (*AllocateHook)(unsigned long long a_size);
+extern AllocateHook bnet_impl_Memory_s_allocator_address;
+
+typedef std::unique_ptr<CallbackWrapper, void (*)(CallbackWrapper*)> CallbackPtr;
+
+CallbackWrapper* bnet_CallbackWrapper_ctor_5(void* a_memory, const CallbackWrapper& a_other);
+CallbackPtr bnet_impl_UniquePtrFactory_Create_lambda_588386b9(CallbackWrapper* a_wrapper);
+
+// Copies the callback wrapper into a block from the allocation hook and hands it back owned by a unique_ptr
+// whose deleter destroys it and frees the block.
+CallbackPtr bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_3(const CallbackWrapper& a_other)
+{
+	void* memory = bnet_impl_Memory_s_allocator_address(0xe88);
+	return bnet_impl_UniquePtrFactory_Create_lambda_588386b9(memory ? bnet_CallbackWrapper_ctor_5(memory, a_other) : 0);
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_3
+
+// @f4 0x142649c40
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_4 {
+// bnet::CallbackFactory::Create<CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>,
+// const CallbackWrapper&>: copies the wrapper into memory from the bnet allocator and hands it to a UniquePtr.
+// The lambda's type cannot be named in C++, so the copy is spelled out and the wrapper's vtable is data.
+
+namespace bnet
+{
+	extern void* (*bnet_impl_Memory_s_allocator_address)(unsigned __int64 size);   // bnet allocator
+	extern const void* const bnet_CallbackWrapper_vftable_lambda_588386b9;                  // vtable of CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>
+
+	// src: RTTI (bnet::SessionAuthResult)
+	class SessionAuthResult
+	{
+	public:
+		char m_data[0xa28];
+	};
+
+	// src: RTTI (bnet::HttpResponseInfo)
+	class HttpResponseInfo
+	{
+	public:
+		__int64 m_statusCode;
+		__int64 m_contentLength;
+		__int64 m_bytesReceived;
+		unsigned __int64 m_headersLength;
+		char m_headers[0x208];
+		unsigned __int64 m_bodyLength;
+		char m_body[0x200];
+	};
+
+	template <class T>
+	class UniquePtr
+	{
+	public:
+		~UniquePtr()
+		{
+			if (m_ptr)
+				m_deleter(m_ptr);
+		}
+
+		T* m_ptr;
+		void (*m_deleter)(T*);
+	};
+
+	// src: RTTI (bnet::Callback<SessionAuthResult, HttpResponseInfo>)
+	class SessionAuthCallback
+	{
+	public:
+		const void* m_vftable;        // 000
+		void* m_context;              // 008
+		bool m_dataSet;               // 010
+		SessionAuthResult m_result;   // 018
+		HttpResponseInfo m_info;      // A40
+	};
+
+	class SessionAuthCallbackWrapper;
+	void bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(SessionAuthCallbackWrapper* self, const SessionAuthCallbackWrapper* other);   // Callback copy constructor
+	UniquePtr<SessionAuthCallbackWrapper> bnet_impl_UniquePtrFactory_Create_lambda_588386b9(SessionAuthCallbackWrapper* ptr);           // _impl::UniquePtrFactory::Create
+
+	// src: RTTI (bnet::CallbackWrapper<Callback<SessionAuthResult, HttpResponseInfo>, lambda>)
+	class SessionAuthCallbackWrapper : public SessionAuthCallback
+	{
+	public:
+		SessionAuthCallbackWrapper(const SessionAuthCallbackWrapper& other)
+		{
+			bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(this, &other);
+			m_vftable = &bnet_CallbackWrapper_vftable_lambda_588386b9;
+			m_owner = other.m_owner;
+			m_listener = other.m_listener;
+			m_function = other.m_function;
+		}
+
+		// the lambda's captures
+		void* m_owner;      // E70
+		void* m_listener;   // E78
+		void* m_function;   // E80
+	};
+
+	UniquePtr<SessionAuthCallbackWrapper> bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_4(const SessionAuthCallbackWrapper& arg1)
+	{
+		return bnet_impl_UniquePtrFactory_Create_lambda_588386b9(new (bnet_impl_Memory_s_allocator_address(sizeof(SessionAuthCallbackWrapper))) SessionAuthCallbackWrapper(arg1));
+	}
+}
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_SessionAuthResult_4
 
 // @f4 0x14264d050
-namespace ns_bnet_CallbackFactory_Create_41 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std
@@ -1998,108 +2596,108 @@ struct CallbackHandle
     void (*release)(bnet::HttpResponseCallback* callback);
 };
 
-CallbackHandle bnet_impl_UniquePtrFactory_Create_28(bnet::HttpResponseCallback* callback);
+CallbackHandle bnet_impl_UniquePtrFactory_Create_bnet_std_ListLegalDocumentsFlow(bnet::HttpResponseCallback* callback);
 
 // Copies a bound ListLegalDocumentsFlow response callback to the heap and wraps it in an owning handle.
-CallbackHandle bnet_CallbackFactory_Create_41(const bnet::ChunkedUploadCallback& callback)
+CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5(const bnet::ChunkedUploadCallback& callback)
 {
-    return bnet_impl_UniquePtrFactory_Create_28(new bnet::ChunkedUploadCallback(callback));
+    return bnet_impl_UniquePtrFactory_Create_bnet_std_ListLegalDocumentsFlow(new bnet::ChunkedUploadCallback(callback));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_41
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_5
 
 // @f4 0x14264d110
-namespace ns_bnet_CallbackFactory_Create_42 {
-void* bnet_impl_Memory_New_172(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_28(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_6(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_bnet_std_ListLegalDocumentsFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_42(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_172(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_28(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_6(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_ListLegalDocumentsFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_42
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_6
 
 // @f4 0x14264d170
-namespace ns_bnet_CallbackFactory_Create_43 {
-void* bnet_impl_Memory_New_173(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_29(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_7(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_43(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_173(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_29(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_7(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_43
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_7
 
 // @f4 0x14264d1a0
-namespace ns_bnet_CallbackFactory_Create_44 {
-void* bnet_impl_Memory_New_174(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_29(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_8(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_44(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_174(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_29(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_8(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_LegalDocument_ListLegalDocumentsFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_44
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_8
 
 // @f4 0x1426512d0
-namespace ns_bnet_CallbackFactory_Create_45 {
-void* bnet_impl_Memory_New_182(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_30(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_9(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_45(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_182(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_30(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_9(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_45
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_9
 
 // @f4 0x142651300
-namespace ns_bnet_CallbackFactory_Create_46 {
-void* bnet_impl_Memory_New_183(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_30(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_10(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_46(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_183(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_30(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_10(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_LegalDocument_AccountQuickCreateFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_46
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_10
 
 // @f4 0x142651360
-namespace ns_bnet_CallbackFactory_Create_47 {
-void* bnet_impl_Memory_New_184(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_31(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_11(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamUserData(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_47(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_184(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_31(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_11(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamUserData(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_47
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_11
 
 // @f4 0x142651390
-namespace ns_bnet_CallbackFactory_Create_48 {
-void* bnet_impl_Memory_New_185(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_31(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_12(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamUserData(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_48(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_185(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_31(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_12(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamUserData(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_48
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_12
 
 // @f4 0x142653c60
-namespace ns_bnet_CallbackFactory_Create_49 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -2114,7 +2712,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_AnonymousAuthenticationFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -2122,20 +2720,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_33(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_AnonymousAuthenticationFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_49(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_33(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_AnonymousAuthenticationFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_AnonymousAuthenticationFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_49
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult
 
 // @f4 0x142653cc0
-namespace ns_bnet_CallbackFactory_Create_50 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_2 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2170,11 +2768,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::AnonymousAuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_33(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_AnonymousAuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_33(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_AnonymousAuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -2183,10 +2781,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_50
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_2
 
 // @f4 0x142654740
-namespace ns_bnet_CallbackFactory_Create_51 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_3 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -2201,7 +2799,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_2(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_SessionAnonymousCreateFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -2209,20 +2807,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_34(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_SessionAnonymousCreateFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_51(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_3(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_2(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_34(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_SessionAnonymousCreateFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_SessionAnonymousCreateFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_51
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_3
 
 // @f4 0x1426547a0
-namespace ns_bnet_CallbackFactory_Create_52 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_4 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2257,11 +2855,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::SessionAnonymousCreateFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_34(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAnonymousCreateFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_34(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAnonymousCreateFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -2270,10 +2868,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_52
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_4
 
 // @f4 0x142655130
-namespace ns_bnet_CallbackFactory_Create_53 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_5 {
 // A bnet callback wrapper (a Callback with its handler), as far as used here.
 struct CallbackWrapper
 {
@@ -2285,20 +2883,20 @@ extern AllocateHook bnet_impl_Memory_s_allocator_address;
 
 typedef std::unique_ptr<CallbackWrapper, void (*)(CallbackWrapper*)> CallbackPtr;
 
-CallbackWrapper* bnet_CallbackBind_ctor_3(void* a_memory, const CallbackWrapper& a_other);
-CallbackPtr bnet_impl_UniquePtrFactory_Create_35(CallbackWrapper* a_wrapper);
+CallbackWrapper* bnet_CallbackBind_ctor_SessionQuickCreateFlow(void* a_memory, const CallbackWrapper& a_other);
+CallbackPtr bnet_impl_UniquePtrFactory_Create_SessionQuickCreateFlow(CallbackWrapper* a_wrapper);
 
 // Copies the callback wrapper into a block from the allocation hook and hands it back owned by a unique_ptr
 // whose deleter destroys it and frees the block.
-CallbackPtr bnet_CallbackFactory_Create_53(const CallbackWrapper& a_other)
+CallbackPtr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_5(const CallbackWrapper& a_other)
 {
 	void* memory = bnet_impl_Memory_s_allocator_address(0xe88);
-	return bnet_impl_UniquePtrFactory_Create_35(memory ? bnet_CallbackBind_ctor_3(memory, a_other) : 0);
+	return bnet_impl_UniquePtrFactory_Create_SessionQuickCreateFlow(memory ? bnet_CallbackBind_ctor_SessionQuickCreateFlow(memory, a_other) : 0);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_53
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_5
 
 // @f4 0x142655190
-namespace ns_bnet_CallbackFactory_Create_54 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_6 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2333,11 +2931,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::SessionQuickCreateFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_35(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionQuickCreateFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_35(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionQuickCreateFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -2346,36 +2944,36 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_54
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_6
 
 // @f4 0x142656540
-namespace ns_bnet_CallbackFactory_Create_55 {
-void* bnet_impl_Memory_New_198(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_36(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_13(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_55(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_198(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_36(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_13(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_55
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_13
 
 // @f4 0x142656570
-namespace ns_bnet_CallbackFactory_Create_56 {
-void* bnet_impl_Memory_New_199(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_36(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_14(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_56(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_199(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_36(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_14(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamAuthResult_UserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_56
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_14
 
 // @f4 0x1426565d0
-namespace ns_bnet_CallbackFactory_Create_57 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_7 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -2390,7 +2988,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_4(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -2398,20 +2996,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_37(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_SessionAuthResult_UserCredentialsAuthenticationFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_57(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_7(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_4(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_37(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_SessionAuthResult_UserCredentialsAuthenticationFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_57
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_7
 
 // @f4 0x142656630
-namespace ns_bnet_CallbackFactory_Create_58 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_8 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2446,11 +3044,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::UserCredentialsAuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_37(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_UserCredentialsAuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_37(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAuthResult_UserCredentialsAuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -2459,10 +3057,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_58
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_8
 
 // @f4 0x142657eb0
-namespace ns_bnet_CallbackFactory_Create_59 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std
@@ -2533,56 +3131,56 @@ struct CallbackHandle
     void (*release)(bnet::HttpResponseCallback* callback);
 };
 
-CallbackHandle bnet_impl_UniquePtrFactory_Create_38(bnet::HttpResponseCallback* callback);
+CallbackHandle bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow(bnet::HttpResponseCallback* callback);
 
 // Copies a bound ExternalAuthenticationFlow response callback to the heap and wraps it in an owning handle.
-CallbackHandle bnet_CallbackFactory_Create_59(const bnet::ChunkedUploadCallback& callback)
+CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7(const bnet::ChunkedUploadCallback& callback)
 {
-    return bnet_impl_UniquePtrFactory_Create_38(new bnet::ChunkedUploadCallback(callback));
+    return bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow(new bnet::ChunkedUploadCallback(callback));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_59
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_7
 
 // @f4 0x142657f70
-namespace ns_bnet_CallbackFactory_Create_60 {
-void* bnet_impl_Memory_New_205(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_38(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_8(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_60(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_205(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_38(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_8(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_ExternalAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_60
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_8
 
 // @f4 0x142657fd0
-namespace ns_bnet_CallbackFactory_Create_61 {
-void* bnet_impl_Memory_New_206(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_39(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_15(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_61(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_206(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_39(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_15(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_61
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_15
 
 // @f4 0x142658000
-namespace ns_bnet_CallbackFactory_Create_62 {
-void* bnet_impl_Memory_New_207(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_39(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_16(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_62(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_207(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_39(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_16(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamAuthResult_ExternalAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_62
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_16
 
 // @f4 0x142658060
-namespace ns_bnet_CallbackFactory_Create_63 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_9 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -2597,7 +3195,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_5(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_ExternalAuthenticationFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -2605,20 +3203,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_40(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_SessionAuthResult_ExternalAuthenticationFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_63(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_9(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_5(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_40(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_ExternalAuthenticationFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_SessionAuthResult_ExternalAuthenticationFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_63
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_9
 
 // @f4 0x1426580c0
-namespace ns_bnet_CallbackFactory_Create_64 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_10 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2653,11 +3251,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::ExternalAuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_40(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_ExternalAuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_40(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAuthResult_ExternalAuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -2666,10 +3264,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_64
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_10
 
 // @f4 0x14265a1c0
-namespace ns_bnet_CallbackFactory_Create_65 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_11 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -2684,7 +3282,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_6(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_GameCodeAuthenticationFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -2692,20 +3290,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_41(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_GameCodeAuthenticationFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_65(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_11(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_6(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_41(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_GameCodeAuthenticationFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_GameCodeAuthenticationFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_65
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_11
 
 // @f4 0x14265a220
-namespace ns_bnet_CallbackFactory_Create_66 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_12 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2740,11 +3338,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameCodeAuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_41(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_GameCodeAuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_41(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_GameCodeAuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -2753,10 +3351,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_66
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_12
 
 // @f4 0x14265aca0
-namespace ns_bnet_CallbackFactory_Create_67 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_9 {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t a_size);  // bnet SDK allocator hook
 
 namespace bnet_std
@@ -2846,60 +3444,60 @@ namespace bnet
 	};
 
 	// Wraps a heap callback in an owning handle.
-	CallbackPtr<bnet_std::void_t, HttpResponseInfo> bnet_impl_UniquePtrFactory_Create_42(Callback<bnet_std::void_t, HttpResponseInfo>* a_callback);
+	CallbackPtr<bnet_std::void_t, HttpResponseInfo> bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow(Callback<bnet_std::void_t, HttpResponseInfo>* a_callback);
 
 	typedef CallbackBind<Callback<bnet_std::void_t, HttpResponseInfo>, UnlinkAccountFlow> UnlinkResponseCallback;
 
 	// src: reasoned - heap copy of an UnlinkAccountFlow HTTP response callback (RTTI names the classes)
-	CallbackPtr<bnet_std::void_t, HttpResponseInfo> bnet_CallbackFactory_Create_67(const UnlinkResponseCallback& a_callback)
+	CallbackPtr<bnet_std::void_t, HttpResponseInfo> bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_9(const UnlinkResponseCallback& a_callback)
 	{
-		return bnet_impl_UniquePtrFactory_Create_42(new UnlinkResponseCallback(a_callback));
+		return bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow(new UnlinkResponseCallback(a_callback));
 	}
 }
-}   // namespace ns_bnet_CallbackFactory_Create_67
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_9
 
 // @f4 0x14265ad60
-namespace ns_bnet_CallbackFactory_Create_68 {
-void* bnet_impl_Memory_New_214(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_42(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_10(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_68(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_214(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_42(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_10(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_UnlinkAccountFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_68
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_10
 
 // @f4 0x14265adc0
-namespace ns_bnet_CallbackFactory_Create_69 {
-void* bnet_impl_Memory_New_215(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_43(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_17(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_69(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_215(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_43(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_17(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_69
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_17
 
 // @f4 0x14265adf0
-namespace ns_bnet_CallbackFactory_Create_70 {
-void* bnet_impl_Memory_New_216(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_43(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_18(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_70(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_216(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_43(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_18(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_UpgradeTokenResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_70
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_18
 
 // @f4 0x142661040
-namespace ns_bnet_CallbackFactory_Create_71 {
-void* bnet_impl_Memory_New_219(void* first, void* second, void* third, void* fourth, int flags);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_19 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_19(void* first, void* second, void* third, void* fourth, int flags);
 
 struct Value
 {
@@ -2908,30 +3506,30 @@ struct Value
     void* data;
 };
 
-void bnet_impl_UniquePtrFactory_Create_44(Value* value, void* source);
+void bnet_impl_UniquePtrFactory_Create_ExternalAccountInfo(Value* value, void* source);
 
-// Initialises the value from bnet_impl_Memory_New_219 of the arguments (the first is passed for both leading parameters).
+// Initialises the value from bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_19 of the arguments (the first is passed for both leading parameters).
 Value::Value(void* first, void* second, void* third)
 {
-    bnet_impl_UniquePtrFactory_Create_44(this, bnet_impl_Memory_New_219(first, first, second, third, 0));
+    bnet_impl_UniquePtrFactory_Create_ExternalAccountInfo(this, bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_19(first, first, second, third, 0));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_71
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_19
 
 // @f4 0x142661070
-namespace ns_bnet_CallbackFactory_Create_72 {
-void* bnet_impl_Memory_New_220(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_44(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_20(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_ExternalAccountInfo(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_72(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_220(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_44(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_20(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_ExternalAccountInfo(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_72
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_20
 
 // @f4 0x1426686d0
-namespace ns_bnet_CallbackFactory_Create_73 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_13 {
 // A bnet callback wrapper (a Callback with its handler), as far as used here.
 struct CallbackWrapper
 {
@@ -2943,20 +3541,20 @@ extern AllocateHook bnet_impl_Memory_s_allocator_address;
 
 typedef std::unique_ptr<CallbackWrapper, void (*)(CallbackWrapper*)> CallbackPtr;
 
-CallbackWrapper* bnet_CallbackBind_ctor_7(void* a_memory, const CallbackWrapper& a_other);
-CallbackPtr bnet_impl_UniquePtrFactory_Create_46(CallbackWrapper* a_wrapper);
+CallbackWrapper* bnet_CallbackBind_ctor_GameAccountLinkFlow(void* a_memory, const CallbackWrapper& a_other);
+CallbackPtr bnet_impl_UniquePtrFactory_Create_GameAccountLinkFlow(CallbackWrapper* a_wrapper);
 
 // Copies the callback wrapper into a block from the allocation hook and hands it back owned by a unique_ptr
 // whose deleter destroys it and frees the block.
-CallbackPtr bnet_CallbackFactory_Create_73(const CallbackWrapper& a_other)
+CallbackPtr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_13(const CallbackWrapper& a_other)
 {
 	void* memory = bnet_impl_Memory_s_allocator_address(0xe88);
-	return bnet_impl_UniquePtrFactory_Create_46(memory ? bnet_CallbackBind_ctor_7(memory, a_other) : 0);
+	return bnet_impl_UniquePtrFactory_Create_GameAccountLinkFlow(memory ? bnet_CallbackBind_ctor_GameAccountLinkFlow(memory, a_other) : 0);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_73
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_13
 
 // @f4 0x142668730
-namespace ns_bnet_CallbackFactory_Create_74 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_14 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2991,11 +3589,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameAccountLinkFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_46(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_GameAccountLinkFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_46(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_GameAccountLinkFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3004,10 +3602,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_74
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_14
 
 // @f4 0x142669190
-namespace ns_bnet_CallbackFactory_Create_75 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_15 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -3022,7 +3620,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_8(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_GameAccountLinkConflictResolveFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -3030,20 +3628,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_47(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountLinkConflictResolveFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_75(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_15(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_8(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_47(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_GameAccountLinkConflictResolveFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountLinkConflictResolveFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_75
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_15
 
 // @f4 0x1426691f0
-namespace ns_bnet_CallbackFactory_Create_76 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_16 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -3078,11 +3676,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameAccountLinkConflictResolveFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_47(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountLinkConflictResolveFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_47(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountLinkConflictResolveFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3091,10 +3689,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_76
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_16
 
 // @f4 0x142669c00
-namespace ns_bnet_CallbackFactory_Create_77 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_17 {
 // The engine allocator the callback object is taken from.  src: reasoned name
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
 
@@ -3112,23 +3710,23 @@ struct AttachState {
 };
 
 // Builds the bound callback and installs it on the holder.  src: reasoned name
-extern "C" void* bnet_CallbackBind_ctor_9(void* memory, void* source);
-extern "C" CallbackHolder* bnet_impl_UniquePtrFactory_Create_48(CallbackHolder* holder, void* callback);
+extern "C" void* bnet_CallbackBind_ctor_GameAccountExternalLinkConflictResolveFlow(void* memory, void* source);
+extern "C" CallbackHolder* bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalLinkConflictResolveFlow(CallbackHolder* holder, void* callback);
 
-extern "C" CallbackHolder* bnet_CallbackFactory_Create_77(CallbackHolder* holder, void* source)
+extern "C" CallbackHolder* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_17(CallbackHolder* holder, void* source)
 {
     AttachState state = { 0 };
     void* callback = 0;
     void* memory = bnet_impl_Memory_s_allocator_address(0xe88);
     if (memory)
-        callback = bnet_CallbackBind_ctor_9(memory, source);
-    bnet_impl_UniquePtrFactory_Create_48(holder, callback);
+        callback = bnet_CallbackBind_ctor_GameAccountExternalLinkConflictResolveFlow(memory, source);
+    bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalLinkConflictResolveFlow(holder, callback);
     return holder;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_77
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_17
 
 // @f4 0x142669c60
-namespace ns_bnet_CallbackFactory_Create_78 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_18 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -3163,11 +3761,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameAccountExternalLinkConflictResolveFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_48(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalLinkConflictResolveFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_48(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalLinkConflictResolveFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3176,36 +3774,36 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_78
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_18
 
 // @f4 0x14266a680
-namespace ns_bnet_CallbackFactory_Create_79 {
-void* bnet_impl_Memory_New_229(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_49(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_21(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_79(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_229(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_49(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_21(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_79
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_21
 
 // @f4 0x14266a6b0
-namespace ns_bnet_CallbackFactory_Create_80 {
-void* bnet_impl_Memory_New_230(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_49(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_22(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_80(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_230(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_49(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_22(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_80
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_22
 
 // @f4 0x14266a710
-namespace ns_bnet_CallbackFactory_Create_81 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_19 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -3220,7 +3818,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_11(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -3228,20 +3826,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_50(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_81(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_19(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_11(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_50(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_81
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_19
 
 // @f4 0x14266a770
-namespace ns_bnet_CallbackFactory_Create_82 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_20 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -3276,11 +3874,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameAccountUserCredentialsAuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_50(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_50(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3289,10 +3887,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_82
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_20
 
 // @f4 0x14266ba60
-namespace ns_bnet_CallbackFactory_Create_83 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11 {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
 
 namespace bnet_std
@@ -3363,62 +3961,62 @@ struct CallbackHandle
     void (*release)(bnet::HttpResponseCallback* callback);
 };
 
-CallbackHandle bnet_impl_UniquePtrFactory_Create_51(bnet::HttpResponseCallback* callback);
+CallbackHandle bnet_impl_UniquePtrFactory_Create_bnet_std_GameAccountExternalAuthenticationFlow(bnet::HttpResponseCallback* callback);
 
 // Copies a bound GameAccountExternalAuthenticationFlow response callback to the heap and wraps it in an owning handle.
-CallbackHandle bnet_CallbackFactory_Create_83(const bnet::ChunkedUploadCallback& callback)
+CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11(const bnet::ChunkedUploadCallback& callback)
 {
-    return bnet_impl_UniquePtrFactory_Create_51(new bnet::ChunkedUploadCallback(callback));
+    return bnet_impl_UniquePtrFactory_Create_bnet_std_GameAccountExternalAuthenticationFlow(new bnet::ChunkedUploadCallback(callback));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_83
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_11
 
 // @f4 0x14266bb20
-namespace ns_bnet_CallbackFactory_Create_84 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12 {
 struct HttpResponseCallback;
 struct CallbackHandle;
 struct CallbackStorage;
 struct CallbackContext;
 
-HttpResponseCallback* bnet_impl_Memory_New_235(const HttpResponseCallback* callback,
+HttpResponseCallback* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_12(const HttpResponseCallback* callback,
                                     const HttpResponseCallback* source,
                                     CallbackStorage* storage, CallbackContext* context,
                                     uint32_t flags);
-CallbackHandle* bnet_impl_UniquePtrFactory_Create_51(CallbackHandle* handle, HttpResponseCallback* callback);
+CallbackHandle* bnet_impl_UniquePtrFactory_Create_bnet_std_GameAccountExternalAuthenticationFlow(CallbackHandle* handle, HttpResponseCallback* callback);
 
-CallbackHandle* bnet_CallbackFactory_Create_84(CallbackHandle* handle, const HttpResponseCallback* source,
+CallbackHandle* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12(CallbackHandle* handle, const HttpResponseCallback* source,
                               CallbackStorage* storage, CallbackContext* context)
 {
-    HttpResponseCallback* callback = bnet_impl_Memory_New_235(source, source, storage, context, 0);
-    bnet_impl_UniquePtrFactory_Create_51(handle, callback);
+    HttpResponseCallback* callback = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_12(source, source, storage, context, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_GameAccountExternalAuthenticationFlow(handle, callback);
     return handle;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_84
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_12
 
 // @f4 0x14266bb80
-namespace ns_bnet_CallbackFactory_Create_85 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21 {
 // src: Reasoned allocator interface forwarding the caller's allocation context.
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, const void* source, void* allocationContext, void* allocationTag, unsigned flags);
-extern void* bnet_CallbackBind_ctor_12(void* storage, const void* source);
-extern void bnet_impl_UniquePtrFactory_Create_52(void* destination, void* value);
+extern void* bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(void* storage, const void* source);
+extern void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalAuthenticationFlow(void* destination, void* value);
 
 // src: Reasoned allocation and initialization of a wrapper.
-void* bnet_CallbackFactory_Create_85(void* destination, const void* source, void* allocationContext, void* allocationTag)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21(void* destination, const void* source, void* allocationContext, void* allocationTag)
 {
     void* value = 0;
     void* storage = bnet_impl_Memory_s_allocator_address(0xE88, source, allocationContext, allocationTag, 0);
     if (storage)
-        value = bnet_CallbackBind_ctor_12(storage, source);
-    bnet_impl_UniquePtrFactory_Create_52(destination, value);
+        value = bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(storage, source);
+    bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountExternalAuthenticationFlow(destination, value);
     return destination;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_85
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_21
 
 // @f4 0x14266bbe0
-namespace ns_bnet_CallbackFactory_Create_86 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_22 {
 extern "C" {
     extern void* (*const bnet_impl_Memory_s_allocator_address)(size_t);
     void bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(void* self, void const* src) throw(...);
-    char bnet_CallbackBind_vftable_54[];
+    char bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow[];
 }
 
 class HookedObject {};
@@ -3442,21 +4040,21 @@ struct CB {
     CB(CB const& src) throw(...)
     {
         bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(this, &src);
-        *(void**)this = bnet_CallbackBind_vftable_54;
+        *(void**)this = bnet_CallbackBind_vftable_SessionAuthResult_GameAccountExternalAuthenticationFlow;
         f_e70 = src.f_e70; f_e78 = src.f_e78; f_e80 = src.f_e80;
     }
 };
 }
 
-UniqueObjPtr bnet_CallbackFactory_Create_86(bnet::CB const& src)
+UniqueObjPtr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_22(bnet::CB const& src)
 {
     bnet::CB* obj = new (bnet_impl_Memory_s_allocator_address(0xe88)) bnet::CB(src);
     return MakeHookedObjectUniquePtr((HookedObject*)obj);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_86
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_22
 
 // @f4 0x14266cfe0
-namespace ns_bnet_CallbackFactory_Create_87 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_23 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -3471,7 +4069,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_13(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_GameAccountExternalLinkFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -3479,20 +4077,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_53(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_87(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_23(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_13(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_53(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_GameAccountExternalLinkFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_87
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_23
 
 // @f4 0x14266d040
-namespace ns_bnet_CallbackFactory_Create_88 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_24 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -3527,11 +4125,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameAccountExternalLinkFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_53(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_53(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_GameAccountExternalLinkFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3540,10 +4138,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_88
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_24
 
 // @f4 0x14266dad0
-namespace ns_bnet_CallbackFactory_Create_89 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_25 {
 // A bnet callback wrapper (a Callback with its handler), as far as used here.
 struct CallbackWrapper
 {
@@ -3555,20 +4153,20 @@ extern AllocateHook bnet_impl_Memory_s_allocator_address;
 
 typedef std::unique_ptr<CallbackWrapper, void (*)(CallbackWrapper*)> CallbackPtr;
 
-CallbackWrapper* bnet_CallbackBind_ctor_14(void* a_memory, const CallbackWrapper& a_other);
-CallbackPtr bnet_impl_UniquePtrFactory_Create_54(CallbackWrapper* a_wrapper);
+CallbackWrapper* bnet_CallbackBind_ctor_GameAccountGameCodeAuthenticationFlow(void* a_memory, const CallbackWrapper& a_other);
+CallbackPtr bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountGameCodeAuthenticationFlow(CallbackWrapper* a_wrapper);
 
 // Copies the callback wrapper into a block from the allocation hook and hands it back owned by a unique_ptr
 // whose deleter destroys it and frees the block.
-CallbackPtr bnet_CallbackFactory_Create_89(const CallbackWrapper& a_other)
+CallbackPtr bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_25(const CallbackWrapper& a_other)
 {
 	void* memory = bnet_impl_Memory_s_allocator_address(0xe88);
-	return bnet_impl_UniquePtrFactory_Create_54(memory ? bnet_CallbackBind_ctor_14(memory, a_other) : 0);
+	return bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountGameCodeAuthenticationFlow(memory ? bnet_CallbackBind_ctor_GameAccountGameCodeAuthenticationFlow(memory, a_other) : 0);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_89
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_25
 
 // @f4 0x14266db30
-namespace ns_bnet_CallbackFactory_Create_90 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_26 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -3603,11 +4201,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::GameAccountGameCodeAuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_54(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountGameCodeAuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_54(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionAuthResult_GameAccountGameCodeAuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3616,10 +4214,10 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_90
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_26
 
 // @f4 0x14266e560
-namespace ns_bnet_CallbackFactory_Create_91 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_27 {
 // The SDK's allocation hook; the creator's extra arguments are handed on to it.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size, void* first, void* second, void* third, int flags);
 
@@ -3634,7 +4232,7 @@ struct Created {
 };
 
 // Constructs the object in the given memory.  src: reasoned name
-Created* bnet_CallbackBind_ctor_15(void* memory, Source* source);
+Created* bnet_CallbackBind_ctor_SessionResumeFlow(void* memory, Source* source);
 
 // An owning pointer to the created object.  src: reasoned name
 struct OwnedPtr {
@@ -3642,20 +4240,20 @@ struct OwnedPtr {
 };
 
 // Takes ownership of the created object.  src: reasoned name
-OwnedPtr* bnet_impl_UniquePtrFactory_Create_55(OwnedPtr* owner, Created* created);
+OwnedPtr* bnet_impl_UniquePtrFactory_Create_SessionResumeFlow(OwnedPtr* owner, Created* created);
 
 // Allocates and constructs the object, then hands it to an owning pointer.
-OwnedPtr* bnet_CallbackFactory_Create_91(OwnedPtr* result, Source* source, void* second, void* third)
+OwnedPtr* bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_27(OwnedPtr* result, Source* source, void* second, void* third)
 {
     void* memory = bnet_impl_Memory_s_allocator_address(sizeof(Created), source, second, third, 0);
-    Created* created = memory ? bnet_CallbackBind_ctor_15(memory, source) : nullptr;
-    bnet_impl_UniquePtrFactory_Create_55(result, created);
+    Created* created = memory ? bnet_CallbackBind_ctor_SessionResumeFlow(memory, source) : nullptr;
+    bnet_impl_UniquePtrFactory_Create_SessionResumeFlow(result, created);
     return result;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_91
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_27
 
 // @f4 0x14266e5c0
-namespace ns_bnet_CallbackFactory_Create_92 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_28 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -3690,11 +4288,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::SessionResumeFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_55(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_SessionResumeFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_55(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_SessionResumeFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -3703,14 +4301,14 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_92
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_SessionAuthResult_28
 
 // @f4 0x14266efe0
-namespace ns_bnet_CallbackFactory_Create_93 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13 {
 // The base and bound vtables of the callback, and the engine callback allocator.
 // src: RTTI, and the allocator is shared by every bnet callback clone
 extern "C" char bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-extern "C" char bnet_CallbackBind_vftable_59[];
+extern "C" char bnet_CallbackBind_vftable_NewGameSessionFlow[];
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
 
 // The stack scratch the callback factory keeps while it builds the clone.
@@ -3761,7 +4359,7 @@ struct CallbackBind : CallbackBase {
     CallbackBind(const CallbackBind& source)
         : CallbackBase(source)
     {
-        vptr = bnet_CallbackBind_vftable_59;
+        vptr = bnet_CallbackBind_vftable_NewGameSessionFlow;
         field448 = source.field448;
         field450 = source.field450;
         field458 = source.field458;
@@ -3772,37 +4370,37 @@ struct CallbackBind : CallbackBase {
 };
 
 // Installs a callback object into the holder.  src: reasoned name
-extern "C" void* bnet_impl_UniquePtrFactory_Create_56(void* holder, void* object);
+extern "C" void* bnet_impl_UniquePtrFactory_Create_NewGameSessionFlow(void* holder, void* object);
 
 // Clones the source callback and installs the clone in the holder.
 // src: reasoned name
-void* bnet_CallbackFactory_Create_93(void* self, const CallbackBind* source)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13(void* self, const CallbackBind* source)
 {
     CallbackAllocState state;
     state.state = 0;
 
     CallbackBind* copy = new CallbackBind(*source);
 
-    bnet_impl_UniquePtrFactory_Create_56(self, copy);
+    bnet_impl_UniquePtrFactory_Create_NewGameSessionFlow(self, copy);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_93
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_13
 
 // @f4 0x14266f0a0
-namespace ns_bnet_CallbackFactory_Create_94 {
-void* bnet_impl_Memory_New_245(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_56(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_14(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_NewGameSessionFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_94(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_245(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_56(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_14(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_NewGameSessionFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_94
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_14
 
 // @f4 0x142686b00
-namespace ns_bnet_CallbackFactory_Create_95 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet_std
@@ -3873,58 +4471,58 @@ struct CallbackHandle
     void (*release)(bnet::HttpResponseCallback* callback);
 };
 
-CallbackHandle bnet_impl_UniquePtrFactory_Create_57(bnet::HttpResponseCallback* callback);
+CallbackHandle bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow(bnet::HttpResponseCallback* callback);
 
 // Copies a bound UgcMtxPurchaseFlow response callback to the heap and wraps it in an owning handle.
-CallbackHandle bnet_CallbackFactory_Create_95(const bnet::ChunkedUploadCallback& callback)
+CallbackHandle bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15(const bnet::ChunkedUploadCallback& callback)
 {
-    return bnet_impl_UniquePtrFactory_Create_57(new bnet::ChunkedUploadCallback(callback));
+    return bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow(new bnet::ChunkedUploadCallback(callback));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_95
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_15
 
 // @f4 0x142686bc0
-namespace ns_bnet_CallbackFactory_Create_96 {
-void* bnet_impl_Memory_New_248(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_57(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_16(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_96(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_248(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_57(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_16(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_bnet_std_UgcMtxPurchaseFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_96
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bnet_std_16
 
 // @f4 0x142686c20
-namespace ns_bnet_CallbackFactory_Create_97 {
-void* bnet_impl_Memory_New_249(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_58(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_23(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_97(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_249(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_58(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_23(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_97
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_23
 
 // @f4 0x142686c50
-namespace ns_bnet_CallbackFactory_Create_98 {
-void* bnet_impl_Memory_New_250(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_58(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_24(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_98(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_250(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_58(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_24(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_PurchaseResult_UgcMtxPurchaseFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_98
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_24
 
 // @f4 0x1426ba590
-namespace ns_bnet_CallbackFactory_Create_99 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25 {
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t);
-extern "C" void bnet_impl_UniquePtrFactory_Create_60(void* dst, void* ptr);
+extern "C" void bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument(void* dst, void* ptr);
 
 namespace bnet {
 
@@ -3998,55 +4596,55 @@ typedef bnet::CallbackBind<CallbackType, bnet::LegalDocument> CallbackBindType;
 
 template <>
 bnet::UniquePtr<CallbackType>::UniquePtr(CallbackType* p) {
-    bnet_impl_UniquePtrFactory_Create_60(this, p);
+    bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument(this, p);
 }
 
 // src: placeholder (unknown symbol)
-bnet::UniquePtr<CallbackType> bnet_CallbackFactory_Create_99(const CallbackBindType* src) {
+bnet::UniquePtr<CallbackType> bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25(const CallbackBindType* src) {
     return bnet::UniquePtr<CallbackType>(new CallbackBindType(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_99
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_25
 
 // @f4 0x1426ba650
-namespace ns_bnet_CallbackFactory_Create_100 {
-void* bnet_impl_Memory_New_254(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_60(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26 {
+void* bnet_impl_Memory_New_FileChunk_LegalDocument(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_100(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_254(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_60(self, value);
+    void* value = bnet_impl_Memory_New_FileChunk_LegalDocument(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_FileChunk_LegalDocument(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_100
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_26
 
 // @f4 0x1426bca20
-namespace ns_bnet_CallbackFactory_Create_101 {
-void* bnet_impl_Memory_New_256(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_61(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString {
+void* bnet_impl_Memory_New_40_AuthenticationFlow(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_40_AuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_101(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_256(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_61(self, value);
+    void* value = bnet_impl_Memory_New_40_AuthenticationFlow(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_40_AuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_101
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString
 
 // @f4 0x1426bca50
-namespace ns_bnet_CallbackFactory_Create_102 {
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString_2 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t);
 
 struct BaseCb;
-void bnet_Callback_ctor(BaseCb* self, const BaseCb* other);
+void bnet_Callback_ctor_FixedString_40(BaseCb* self, const BaseCb* other);
 
 struct __declspec(novtable) BaseCb {
     virtual ~BaseCb();
     uint8_t unk08[0x488];
     __forceinline BaseCb(const BaseCb& o) {
-        bnet_Callback_ctor(this, &o);
+        bnet_Callback_ctor_FixedString_40(this, &o);
     }
 };
 
@@ -4072,11 +4670,11 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> >, bnet::HttpResponseInfo>, bnet::AuthenticationFlow> BindT;
 
 struct SharedPtr;
-void bnet_impl_UniquePtrFactory_Create_61(SharedPtr* self, BindT* ptr);
+void bnet_impl_UniquePtrFactory_Create_40_AuthenticationFlow(SharedPtr* self, BindT* ptr);
 
 struct SharedPtr {
     void* p;
-    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_61(this, ptr); }
+    SharedPtr(BindT* ptr) { bnet_impl_UniquePtrFactory_Create_40_AuthenticationFlow(this, ptr); }
     ~SharedPtr();
 };
 
@@ -4085,67 +4683,67 @@ SharedPtr Create(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator(sizeof(BindT));
     return SharedPtr(new (mem) BindT(src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_102
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_FixedString_2
 
 // @f4 0x1426bcb30
-namespace ns_bnet_CallbackFactory_Create_103 {
-void* bnet_impl_Memory_New_257(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_62(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_25(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_103(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_257(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_62(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_25(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_103
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_27
 
 // @f4 0x1426bcb60
-namespace ns_bnet_CallbackFactory_Create_104 {
-void* bnet_impl_Memory_New_258(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_62(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_26(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_104(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_258(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_62(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_26(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_LegalDocument_AuthenticationFlow(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_104
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_28
 
 // @f4 0x1426bcbc0
-namespace ns_bnet_CallbackFactory_Create_105 {
-void* bnet_impl_Memory_New_259(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_63(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_27(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_105(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_259(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_63(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_27(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_105
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_29
 
 // @f4 0x1426bcbf0
-namespace ns_bnet_CallbackFactory_Create_106 {
-void* bnet_impl_Memory_New_260(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
-void bnet_impl_UniquePtrFactory_Create_63(void* self, void* value);
+namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30 {
+void* bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_28(void* input, void* duplicate, void* settings, void* extra, uint32_t flags);
+void bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(void* self, void* value);
 
-void* bnet_CallbackFactory_Create_106(void* self, void* input, void* settings, void* extra)
+void* bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30(void* self, void* input, void* settings, void* extra)
 {
-    void* value = bnet_impl_Memory_New_260(input, input, settings, extra, 0);
-    bnet_impl_UniquePtrFactory_Create_63(self, value);
+    void* value = bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_28(input, input, settings, extra, 0);
+    bnet_impl_UniquePtrFactory_Create_CdpAuthenticationResult(self, value);
     return self;
 }
-}   // namespace ns_bnet_CallbackFactory_Create_106
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_30
 
 // @f4 0x1426bcc50
-namespace ns_bnet_CallbackFactory_Create_107 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_23 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_15[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_bfa368bf[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_64(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_bfa368bf(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -4193,7 +4791,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_15;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_bfa368bf;
     }
 
     void* operator new(size_t sz, const void* a2, void* a3, void* a4, uint32_t z)
@@ -4216,17 +4814,17 @@ struct CallbackHandle {
 // Allocates and copy-constructs a bnet EmptyTerminationCB wrapper, then registers it.
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4)
 {
-    bnet_impl_UniquePtrFactory_Create_64(this, new (src, a3, a4, 0) DerivedCB(*src));
+    bnet_impl_UniquePtrFactory_Create_lambda_bfa368bf(this, new (src, a3, a4, 0) DerivedCB(*src));
 }
-}   // namespace ns_bnet_CallbackFactory_Create_107
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_23
 
 // @f4 0x1426bccf0
-namespace ns_bnet_CallbackFactory_Create_108 {
+namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_24 {
 extern "C" {
     extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern const void* const bnet_CallbackWrapper_vftable_15[];
+    extern const void* const bnet_CallbackWrapper_vftable_lambda_bfa368bf[];
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t, const void*, void*, void*, uint32_t);
-    void bnet_impl_UniquePtrFactory_Create_64(void* self, void* cb);
+    void bnet_impl_UniquePtrFactory_Create_lambda_bfa368bf(void* self, void* cb);
 }
 
 template<size_t Cap>
@@ -4279,7 +4877,7 @@ struct DerivedCB : CallbackBase {
     DerivedCB(const CallbackBase& o)
         : CallbackBase(o)
     {
-        vtbl = bnet_CallbackWrapper_vftable_15;
+        vtbl = bnet_CallbackWrapper_vftable_lambda_bfa368bf;
     }
 };
 
@@ -4296,6 +4894,6 @@ struct CallbackHandle {
 CallbackHandle::CallbackHandle(const CallbackBase* src, void* a3, void* a4) {
     void* mem = bnet_impl_Memory_s_allocator(sizeof(DerivedCB), src, a3, a4, 0);
     DerivedCB* p = mem ? new (mem) DerivedCB(*src) : 0;
-    bnet_impl_UniquePtrFactory_Create_64(this, p);
+    bnet_impl_UniquePtrFactory_Create_lambda_bfa368bf(this, p);
 }
-}   // namespace ns_bnet_CallbackFactory_Create_108
+}   // namespace ns_bnet_CallbackFactory_Create_CallbackWrapper_Callback_bnet_std_24

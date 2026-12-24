@@ -99,8 +99,8 @@ extern void (*BSBehaviorGraphSwapGeneratorTypeInfo_m_finishLoadedObjectFunction)
 extern void (*BSBehaviorGraphSwapGeneratorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSBehaviorGraphSwapGeneratorTypeInfo_m_vtable;
 extern unsigned __int64 BSBehaviorGraphSwapGeneratorTypeInfo_m_size;
-extern char string_2112[];
-extern char string_2113[];
+extern char str_BSBehaviorGraphSwapGenerator[];
+extern char str_BSBehaviorGraphSwapGenerator_2[];
 void* getVtableBSBehaviorGraphSwapGenerator();
 void finishLoadedObjectBSBehaviorGraphSwapGenerator();
 void cleanupLoadedObjectBSBehaviorGraphSwapGenerator();
@@ -108,8 +108,8 @@ void cleanupLoadedObjectBSBehaviorGraphSwapGenerator();
 void init_BSBehaviorGraphSwapGeneratorTypeInfo()
 {
 	void* pResult = getVtableBSBehaviorGraphSwapGenerator();
-	BSBehaviorGraphSwapGeneratorTypeInfo = string_2112;
-	BSBehaviorGraphSwapGeneratorTypeInfo_m_scopedName = string_2113;
+	BSBehaviorGraphSwapGeneratorTypeInfo = str_BSBehaviorGraphSwapGenerator;
+	BSBehaviorGraphSwapGeneratorTypeInfo_m_scopedName = str_BSBehaviorGraphSwapGenerator_2;
 	BSBehaviorGraphSwapGeneratorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSBehaviorGraphSwapGenerator;
 	BSBehaviorGraphSwapGeneratorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSBehaviorGraphSwapGenerator;
 	BSBehaviorGraphSwapGeneratorTypeInfo_m_vtable = pResult;

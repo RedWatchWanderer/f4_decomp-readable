@@ -1330,7 +1330,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();
 extern "C" __declspec(dllimport) void* __stdcall HeapAlloc(void* heap, unsigned long flags, size_t bytes);
 extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* block);
 
-int SetMixFromAngles_xapobase(int cSrcChannels, int cDstChannels, float* fltSrcAngles, float* fltDstAngles, float* fltMixMtx);
+int SetMixFromAngles(int cSrcChannels, int cDstChannels, float* fltSrcAngles, float* fltDstAngles, float* fltMixMtx);
 
 static inline int CountChannels(unsigned int mask)
 {
@@ -1431,7 +1431,7 @@ long SetMixFromChannelMask(int cSrcChannels, int cDstChannels, unsigned int srcM
     for (int i = cDstCount; i < cDstChannels; ++i)
         pDstAngles[i] = -360.0f;
 
-    hr = SetMixFromAngles_xapobase(cSrcChannels, cDstChannels, pSrcAngles, pDstAngles, fltMixMtx);
+    hr = SetMixFromAngles(cSrcChannels, cDstChannels, pSrcAngles, pDstAngles, fltMixMtx);
     if (hr < 0)
         goto lerror;
 

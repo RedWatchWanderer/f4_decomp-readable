@@ -488,10 +488,10 @@ public:
 };
 
 class BGSSynchronizedAnimationManager;
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 class BGSSynchronizedAnimationManager {
 public:
-    static BGSSynchronizedAnimationManager* QInstance() { return BSTSingletonSDMBase_pinstanceS_73; }
+    static BGSSynchronizedAnimationManager* QInstance() { return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; }
     bool IsReferenceInSynchronizedScene(ReferenceHandle) const;
 };
 
@@ -547,7 +547,7 @@ public:
     unsigned char attackData[0x1b];
     unsigned char attackType;
 };
-extern TESObjectWEAP* pDefaultUnarmedWeapon_2;
+extern TESObjectWEAP* pDefaultUnarmedWeapon;
 class TESRace {
 public:
     unsigned char raceData[0x1a0];
@@ -556,7 +556,7 @@ public:
     unsigned char attackData[0x454];
     TESObjectWEAP* unarmedWeapon;
     // Q14: the race's unarmed weapon, falling back to the default unarmed weapon
-    TESObjectWEAP* GetUnarmedWeapon() const { return unarmedWeapon ? unarmedWeapon : pDefaultUnarmedWeapon_2; }
+    TESObjectWEAP* GetUnarmedWeapon() const { return unarmedWeapon ? unarmedWeapon : pDefaultUnarmedWeapon; }
 };
 class ActorValueInfo {
 public:
@@ -740,13 +740,13 @@ extern unsigned char bDisableAllGore_uValue_str, bPlayerAlwaysStaggered_uValue_s
 extern BGSAction* ActionLegsCritical_pForm;
 extern BGSAction* StumbleStartAction_pForm;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_113;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 // Q14: the closure of the local lambda livedismember: the captured actor and its call operator
 struct DismemberTest {
     Actor* pActor;
-    bool lambda_41f4d82f_operator_call() const;
+    bool Actor_Combat_lambda_41f4d82f_operator_call() const;
 };
 extern float fCritEffectOnDeathPercent_uValue_str, fCombatSpeakHitChance_uValue_str, fCombatSpeakHitThreshold_uValue_str, fGetHitPainMult_uValue_str, fHitReactionTimer_uValue_str, fKnockbackForceMax_uValue_str, fKnockbackTime_uValue_str;
 extern float fRumbleStruckTime_uValue_str, fRumbleStruckStrength_uValue_str, fRumbleBlockTime_uValue_str, fRumbleBlockStrength_uValue_str, fRumbleHitTime_uValue_str, fRumbleHitStrength_uValue_str, BSTimer_fGlobalTimeMultiplier, appTimer_fDelta;
@@ -757,14 +757,14 @@ extern unsigned iStaggerAttackChance_uValue_str;
 // The memory context of the thread for the length of a scope.
 class AutoMemContext {
 public:
-    AutoMemContext(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AutoMemContext() { etMemContextS_2 = uiPrevious; }
+    AutoMemContext(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiPrevious; }
 private:
     unsigned uiPrevious;
 };
 
-extern int S30_Actor_Combat;        // bit 0: rightWS_Actor_Combat is set
-extern NiPoint3 rightWS_Actor_Combat;   // the right axis of the limb chain
+extern int S30_Actor_Combat;        // bit 0: rightWS is set
+extern NiPoint3 rightWS;   // the right axis of the limb chain
 
 
 // The engine's larger of two numbers (kept copy 0x140313290).
@@ -865,7 +865,7 @@ void Actor::DoHitMe(const HitData& arData)
             BGSObjectInstance aggressorInstance(spaggressor, 0);
             BGSObjectInstance unarmedInstance(
                 spaggressor ? BGSObjectInstanceT<TESObjectWEAP>(spaggressor->GetVisualsRace()->GetUnarmedWeapon(), 0)
-                            : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon_2, 0));
+                            : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, 0));
             const BGSObjectInstance& weaponInstance = arData.Weapon.GetObject() ? static_cast<const BGSObjectInstance&>(arData.Weapon) : unarmedInstance;
             BGSObjectInstance thisInstance(this, 0);
 
@@ -1024,7 +1024,7 @@ void Actor::DoHitMe(const HitData& arData)
                     }
                 } else if (!plimbCondition) {
                     DismemberLimbs(arData, source, ecause, false, false, false);
-                } else if (GetActorValue(*plimbCondition) <= 0.0f && (bkilled || livedismember.lambda_41f4d82f_operator_call())) {
+                } else if (GetActorValue(*plimbCondition) <= 0.0f && (bkilled || livedismember.Actor_Combat_lambda_41f4d82f_operator_call())) {
                     DismemberLimbs(arData, source, ecause, false, false, false);
                 }
             }
@@ -1037,7 +1037,7 @@ void Actor::DoHitMe(const HitData& arData)
     if (Get3D()) {
         if (fpercentBlocked > 0.0f) {
             BlockHit();
-            BSTSingletonSDMBase_pinstanceS_113->StartDialogue(this, 0, 3, 0x21, false, -1.0f);
+            BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(this, 0, 3, 0x21, false, -1.0f);
             if (!spsourceRef && spaggressor && !arData.GetFlag(15) && !IsDead(false))
                 spaggressor->Recoil(false);
             if (QActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().actionPoints) > 0.0f) {
@@ -1046,11 +1046,11 @@ void Actor::DoHitMe(const HitData& arData)
                     DamageActorValue(*BSTSingletonImplicit<ActorValue>::QInstance().actionPoints, fdrain);
             }
             if (this == pPlayer_2) {
-                if (!BSTSingletonSDMBase_pinstanceS_57->mode)
+                if (!BSTSingletonSDMBase_pinstanceS_VATS->mode)
                     ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), fGetHitPainMult_uValue_str, 0);
-                if (!(BSTSingletonSDMBase_pinstanceS_26->blockingMenuCount > 0))
+                if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0))
                     Rumble::AddDiscreteRumble(Rumble::Block, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
-            } else if (arData.hAggressor.iBits == hPlayer_2.iBits && !spsourceRef && !(BSTSingletonSDMBase_pinstanceS_26->blockingMenuCount > 0)) {
+            } else if (arData.hAggressor.iBits == hPlayer_2.iBits && !spsourceRef && !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0)) {
                 Rumble::AddDiscreteRumble(Rumble::Block, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
             }
         } else {
@@ -1109,7 +1109,7 @@ void Actor::DoHitMe(const HitData& arData)
 
                             if (!(S30_Actor_Combat & 1)) {
                                 S30_Actor_Combat |= 1;
-                                rightWS_Actor_Combat = NiPoint3(1.0f, 0.0f, 0.0f);
+                                rightWS = NiPoint3(1.0f, 0.0f, 0.0f);
                             }
                             const NiPoint3 chainOffset = pend->worldPosition - pstart->worldPosition;
                             NiPoint3 chainDir = chainOffset;
@@ -1122,7 +1122,7 @@ void Actor::DoHitMe(const HitData& arData)
                             midChainRotWS.ToRotation(midChainRot);
                             PerformAction(AnimationSystemUtils_GetDefaultObjectForActionFlinchStart(), 0);
 
-                            const NiPoint3 right = midChainRot * rightWS_Actor_Combat;
+                            const NiPoint3 right = midChainRot * rightWS;
                             const NiPoint3 lateral = CrossProduct(chainDir, right);
                             const NiPoint3 vertical = CrossProduct(chainDir, lateral);
                             const NiPoint3 twist = CrossProduct(chainDir, arData.ImpactData.direction);
@@ -1164,17 +1164,17 @@ void Actor::DoHitMe(const HitData& arData)
             if (bplayerHit) {
                 float fstrength = fRumbleStruckStrength_uValue_str;
                 float fduration = fRumbleStruckTime_uValue_str;
-                if (spaggressor && spaggressor != TESObjectREFR_pPlayerRefr && !BSTSingletonSDMBase_pinstanceS_57->mode) {
+                if (spaggressor && spaggressor != TESObjectREFR_pPlayerRefr && !BSTSingletonSDMBase_pinstanceS_VATS->mode) {
                     const float fhitStrength = fGetHitPainMult_uValue_str;
                     NiAVObject* paggressor3D = spaggressor->Get3D();
                     ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), fhitStrength, paggressor3D);
                 } else {
                     fstrength = fRumbleHitStrength_uValue_str;
                     fduration = fRumbleHitTime_uValue_str;
-                    if (BSTSingletonSDMBase_pinstanceS_57->mode)
+                    if (BSTSingletonSDMBase_pinstanceS_VATS->mode)
                         fduration *= BSTimer_fGlobalTimeMultiplier;
                 }
-                if (!(BSTSingletonSDMBase_pinstanceS_26->blockingMenuCount > 0))
+                if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0))
                     Rumble::AddDiscreteRumble(Rumble::Hit, fstrength, fduration);
             }
         }
@@ -1196,7 +1196,7 @@ void Actor::DoHitMe(const HitData& arData)
     if (!pcombatController && pCombatController)
         pCombatController->DamagedByAttacker(spaggressor, fhealthDamage);
     if (bplayHitDialogue)
-        BSTSingletonSDMBase_pinstanceS_113->StartDialogue(this, spaggressor, 3, 0x1c, true, -1.0f);
+        BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(this, spaggressor, 3, 0x1c, true, -1.0f);
     if (ftotalDamage > 0.0f) {
         float frestorePercent = 0.0f;
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::RestoreActionPoints, this, &frestorePercent);

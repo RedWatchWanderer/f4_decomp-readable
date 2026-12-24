@@ -1,12 +1,662 @@
 // Functions of shared/misc/LocalMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "BSFixedString.h"
+#include "NiObject.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
+#include <stdint.h>
+#include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
-#include <stdint.h>
-#include <intrin.h>
-#include "BSFixedString.h"
-#include "MemoryManager.h"
+
+// @f4 0x1401dc720
+namespace ns_LocalMap_lambda_3763db3e_ctor {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* LocalMap_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_LocalMap_lambda_3763db3e_ctor
+
+// @f4 0x1401dc740
+namespace ns_LocalMap_lambda_3763db3e_operator_call {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool LocalMap_lambda_3763db3e_operator_call(void **item);
+};
+
+bool HolderStub::LocalMap_lambda_3763db3e_operator_call(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_LocalMap_lambda_3763db3e_operator_call
+
+// @f4 0x1401dc780
+namespace ns_LocalMap_lambda_3917b636_ctor {
+struct FormHandle {
+    uint32_t id;
+
+    FormHandle* LocalMap_lambda_3917b636_ctor(const FormHandle& source);
+};
+
+FormHandle* FormHandle::LocalMap_lambda_3917b636_ctor(const FormHandle& source)
+{
+    id = source.id;
+    return this;
+}
+}   // namespace ns_LocalMap_lambda_3917b636_ctor
+
+// @f4 0x1401dc790
+namespace ns_LocalMap_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool LocalMap_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_LocalMap_lambda_3917b636_operator_call
+
+// @f4 0x1401dc7e0
+namespace ns_LocalMap_lambda_4b841932_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool LocalMap_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_LocalMap_lambda_4b841932_operator_call
+
+// @f4 0x1401dcb10
+namespace ns_LocalMapCamera_Reset {
+// LocalMapCamera_Reset: calls virtual function 9 of the object held at +0x28.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();  // 48
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    Inner* inner;  // 28
+
+    void LocalMapCamera_Reset();
+};
+
+void Object::LocalMapCamera_Reset()
+{
+    inner->Unk09();
+}
+}   // namespace ns_LocalMapCamera_Reset
+
+// @f4 0x1401dcb30
+namespace ns_LocalMapCamera_SetInitialPosition {
+// Height offset added to the stored z coordinate.
+extern float fMapLocalHeight_G_uValue_str;
+
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct WorldPoint
+{
+    char pad00[0x28];
+    float x;
+    float y;
+    float z;
+};
+
+struct PointHolder
+{
+    char pad00[0x50];
+    WorldPoint* point;
+};
+
+// Copies a position onto the holder's point, lifting z by the stored offset.
+void LocalMapCamera_SetInitialPosition(PointHolder* holder, const Point3* source)
+{
+    WorldPoint* point = holder->point;
+    __m128 x = _mm_load_ss(&source->x);
+    float z = fMapLocalHeight_G_uValue_str + source->z;
+    float y = source->y;
+    _mm_store_ss(&point->x, x);
+    point->z = z;
+    point->y = y;
+}
+}   // namespace ns_LocalMapCamera_SetInitialPosition
+
+// @f4 0x1401dcb60
+namespace ns_LocalMapCamera_FocusOnPosition {
+struct Vector3
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct Offset010
+{
+    uint8_t unknown000[0x28];
+    Vector3 position;
+    Vector3 delta;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x50];
+    Offset010* offset010;
+};
+
+void LocalMapCamera_FocusOnPosition(Object* object, const Vector3* source)
+{
+    Offset010* offset010 = object->offset010;
+    float dz = source->z - offset010->position.z;
+    float dx = source->x - offset010->position.x;
+    float dy = source->y - offset010->position.y;
+    offset010->delta.z = dz;
+    offset010->delta.x = dx;
+    offset010->delta.y = dy;
+}
+}   // namespace ns_LocalMapCamera_FocusOnPosition
+
+// @f4 0x1401dcba0
+namespace ns_LocalMapCamera_SetZRotation {
+extern const __m128 DirectX_g_XMIdentityR2;
+extern const __m128 DirectX_g_XMNegateX;
+
+class NiCamera;
+class NiExtraDataContainer;
+class NiNode;
+class NiTimeController;
+class TESCameraState;
+class NiUpdateData;
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString m_kName;
+    NiPointer<NiTimeController> m_spControllers;
+    NiExtraDataContainer* pExtra;
+};
+
+class NiAVObject : public NiObjectNET
+{
+public:
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+
+    void Update(NiUpdateData& arData);
+};
+
+class NiNode : public NiAVObject
+{
+};
+
+template <class T>
+class BSTPointDefaultOps;
+
+template <class T, class Ops>
+class BSTPoint2
+{
+public:
+    T x;
+    T y;
+};
+
+template <class T, class Ops>
+class BSTPoint3
+{
+public:
+    T x;
+    T y;
+    T z;
+};
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, template <class> class RefCount>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;
+};
+
+class TESCamera
+{
+public:
+    virtual ~TESCamera();
+
+    BSTPoint2<float, BSTPointDefaultOps<float> > RotationInput;
+    BSTPoint3<float, BSTPointDefaultOps<float> > TranslationInput;
+    float fZoomInput;
+    NiPointer<NiNode> spCameraRoot;
+    BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> spCurrentState;
+    bool bEnabled;
+};
+
+class LocalMapCamera : public TESCamera
+{
+public:
+    void SetZRotation(float afRot);
+
+    class DefaultState;
+    NiPoint3 MaxExtent;
+    NiPoint3 MinExtent;
+    BSTSmartPointer<DefaultState, BSTSmartPointerIntrusiveRefCount> spDefaultState;
+    NiPointer<NiCamera> spCamera;
+    float fZRotation;
+};
+
+class NiUpdateData
+{
+public:
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+};
+
+namespace DirectX
+{
+    void XMScalarSinCos(float* pSin, float* pCos, float Value);
+}
+
+static inline void MakeZRotationMatrix(NiMatrix3& arOut, float afAngle)
+{
+    float fSin;
+    float fCos;
+    DirectX::XMScalarSinCos(&fSin, &fCos, -afAngle);
+    __m128 vSin = _mm_set_ss(fSin);
+    __m128 vCos = _mm_set_ss(fCos);
+    vCos = _mm_unpacklo_ps(vCos, vSin);
+    _mm_store_ps(arOut.m_pEntry[0].m_pt, vCos);
+    vCos = _mm_shuffle_ps(vCos, vCos, _MM_SHUFFLE(3, 2, 0, 1));
+    vCos = _mm_mul_ps(vCos, DirectX_g_XMNegateX);
+    _mm_store_ps(arOut.m_pEntry[1].m_pt, vCos);
+    _mm_store_ps(arOut.m_pEntry[2].m_pt, DirectX_g_XMIdentityR2);
+}
+
+// src: PC_PDB_2019 0x1401dcba0
+void LocalMapCamera::SetZRotation(float afRot)
+{
+    fZRotation = afRot;
+
+    // Q14: camRotation and updateData share stack slot [rbp-0x50] in the original binary.
+    union
+    {
+        NiMatrix3 camRotation;
+        NiUpdateData updateData;
+    };
+
+    __m128 zero = _mm_setzero_ps();
+    _mm_store_ps(camRotation.m_pEntry[0].m_pt, zero);
+    _mm_store_ps(camRotation.m_pEntry[1].m_pt, zero);
+    _mm_store_ps(camRotation.m_pEntry[2].m_pt, zero);
+    camRotation.m_pEntry[0].v.x = 0.0f;
+    camRotation.m_pEntry[1].v.x = 0.0f;
+    camRotation.m_pEntry[2].v.x = 1.0f;
+    camRotation.m_pEntry[0].v.y = 0.0f;
+    camRotation.m_pEntry[1].v.y = 1.0f;
+    camRotation.m_pEntry[2].v.y = 0.0f;
+    camRotation.m_pEntry[0].v.z = -1.0f;
+    camRotation.m_pEntry[1].v.z = 0.0f;
+    camRotation.m_pEntry[2].v.z = 0.0f;
+
+    NiMatrix3 zRot;
+    MakeZRotationMatrix(zRot, afRot);
+    __m128 rot0 = _mm_load_ps(zRot.m_pEntry[0].m_pt);
+    __m128 rot1 = _mm_load_ps(zRot.m_pEntry[1].m_pt);
+    __m128 rot2 = _mm_load_ps(zRot.m_pEntry[2].m_pt);
+
+    // Q14: match the inlined NiMatrix3::operator* SIMD schedule and NiMatrix3::operator= lane stores.
+    __m128 col0 = _mm_load_ps(camRotation.m_pEntry[0].m_pt);
+    __m128 col1 = _mm_load_ps(camRotation.m_pEntry[1].m_pt);
+    NiPoint4 col0X;
+    _mm_store_ps(col0X.m_pt, _mm_mul_ps(_mm_shuffle_ps(col0, col0, 0x00), rot0));
+    __m128 out0 = _mm_add_ps(
+        _mm_add_ps(_mm_load_ps(col0X.m_pt), _mm_mul_ps(_mm_shuffle_ps(col0, col0, 0x55), rot1)),
+        _mm_mul_ps(_mm_shuffle_ps(col0, col0, 0xaa), rot2));
+    __m128 out1 = _mm_add_ps(
+        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(col1, col1, 0x00), rot0), _mm_mul_ps(_mm_shuffle_ps(col1, col1, 0x55), rot1)),
+        _mm_mul_ps(_mm_shuffle_ps(col1, col1, 0xaa), rot2));
+    __m128 col2 = _mm_load_ps(camRotation.m_pEntry[2].m_pt);
+    __m128 out2 = _mm_add_ps(
+        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x00), rot0), _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0x55), rot1)),
+        _mm_mul_ps(_mm_shuffle_ps(col2, col2, 0xaa), rot2));
+
+    NiMatrix3& localRotate = spCameraRoot.m_pObject->m_kLocal.m_Rotate;
+    _mm_store_ss(&localRotate.m_pEntry[0].v.x, out0);
+    _mm_store_ss(&localRotate.m_pEntry[1].v.x, out1);
+    _mm_store_ss(&localRotate.m_pEntry[0].v.y, _mm_shuffle_ps(out0, out0, 0x55));
+    _mm_store_ss(&localRotate.m_pEntry[0].v.z, _mm_shuffle_ps(out0, out0, 0xaa));
+    _mm_store_ss(&localRotate.m_pEntry[0].v.w, _mm_shuffle_ps(out0, out0, 0xff));
+    _mm_store_ss(&localRotate.m_pEntry[1].v.y, _mm_shuffle_ps(out1, out1, 0x55));
+    _mm_store_ss(&localRotate.m_pEntry[1].v.z, _mm_shuffle_ps(out1, out1, 0xaa));
+    _mm_store_ss(&localRotate.m_pEntry[1].v.w, _mm_shuffle_ps(out1, out1, 0xff));
+    _mm_store_ss(&localRotate.m_pEntry[2].v.x, out2);
+    _mm_store_ss(&localRotate.m_pEntry[2].v.y, _mm_shuffle_ps(out2, out2, 0x55));
+    _mm_store_ss(&localRotate.m_pEntry[2].v.z, _mm_shuffle_ps(out2, out2, 0xaa));
+    _mm_store_ss(&localRotate.m_pEntry[2].v.w, _mm_shuffle_ps(out2, out2, 0xff));
+
+    updateData.fTime = 0.0f;
+    updateData.pCamera = 0;
+    updateData.Flags = 0;
+    updateData.RenderObjects = 0;
+    updateData.FadeNodeDepth = 0;
+    spCameraRoot.m_pObject->Update(updateData);
+}
+}   // namespace ns_LocalMapCamera_SetZRotation
+
+// @f4 0x1401dcd60
+namespace ns_LocalMapCamera_SetExtents {
+extern float fMapLocalHeight_G_uValue_str;
+
+uint32_t LocalMapCamera_SetExtents(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = value1;
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x40) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg3);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x44) = value7;
+    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg3 + 0x4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x48) = value9;
+    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg3 + 0x8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x4c) = value11;
+    const float value13 = fMapLocalHeight_G_uValue_str;
+    const float value14 = *reinterpret_cast<const float*>(arg1 + 0x40);
+    *reinterpret_cast<float*>(arg1 + 0x40) = (value13 + value14);
+    return value11;
+}
+}   // namespace ns_LocalMapCamera_SetExtents
+
+// @f4 0x1401dcda0
+namespace ns_LocalMapCamera_SetMinFrustum {
+struct Object;
+struct Type1_50;
+
+struct Object
+{
+	char pad00[0x50];
+	Type1_50* p50;
+};
+
+struct Type1_50
+{
+	char pad00[0x44];
+	float f44;
+	float f48;
+};
+
+void LocalMapCamera_SetMinFrustum(Object* apThis, float afArg1, float afArg2)
+{
+	Type1_50* v0 = apThis->p50;
+	apThis->p50->f44 = afArg1 * 0.5f;
+	v0->f48 = afArg2 * 0.5f;
+}
+}   // namespace ns_LocalMapCamera_SetMinFrustum
+
+// @f4 0x1401dcdd0
+namespace ns_LocalMapCamera_SetZoom {
+// LocalMapCamera_SetZoom: sets the float at +0x40 of the object held at +0x50.
+// src: reasoned (name unknown)
+struct Inner {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    float    value;  // 40
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    Inner* inner;  // 50
+
+    void LocalMapCamera_SetZoom(float a_value);
+};
+
+void Object::LocalMapCamera_SetZoom(float a_value)
+{
+    inner->value = a_value;
+}
+}   // namespace ns_LocalMapCamera_SetZoom
+
+// @f4 0x1401ddc10
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+namespace ns_LocalMapRenderer_SetupFogOfWar {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+
+struct NiNode;
+struct TES;
+struct TESObjectCELL;
+struct GridCellArray;
+
+struct NiNode
+{
+    void** vtbl;             // +0x0
+    long refCount;           // +0x8
+    uint8_t pad0c[0x24];
+    NiTransform m_kLocal;    // +0x30
+    uint8_t pad70[0x4c];
+    float m_fBoundRadius;    // +0xbc
+    uint8_t padc0[0x48];
+    uint64_t m_uiFlags;      // +0x108
+};
+
+struct TESObjectCELL
+{
+    uint8_t pad0[0x44];
+    uint8_t flags;           // +0x44
+};
+
+struct GridCellArray
+{
+    uint8_t pad0[0x10];
+    uint32_t count;          // +0x10
+};
+
+struct TES
+{
+    uint8_t pad0[0x18];
+    GridCellArray* grid;     // +0x18
+    uint8_t pad20[0x38];
+    TESObjectCELL* currentCell; // +0x58
+};
+
+struct BuildOverlayFunctor
+{
+    NiNode* pparent;                // +0x0
+    unsigned short ussampleDensity; // +0x8
+    NiPoint3 minExtent;             // +0xc
+    NiPoint3 maxExtent;             // +0x18
+};
+
+struct NiUpdateData
+{
+    float fTime;                    // +0x0
+    void* pCamera;                  // +0x8
+    uint32_t Flags;                 // +0x10
+    uint32_t RenderObjects;         // +0x14
+    uint32_t FadeNodeDepth;         // +0x18
+};
+
+struct LocalMapRenderer
+{
+    uint8_t pad0[0x1d8];
+    NiPoint3 CameraMaxExtent;    // +0x1d8
+    NiPoint3 CameraMinExtent;    // +0x1e4
+    uint8_t pad1f0[0xb8];
+    NiNode* spFogOfWarOverlay;   // +0x2a8
+};
+
+extern void* tes_2;
+void* TES_GetSkyCell(void*);
+void** GridCellArray_Get(void*, uint32_t, uint32_t);
+__declspec(noalias) int BuildOverlayFunctor_operator_call(BuildOverlayFunctor*, TESObjectCELL*);
+NiNode* NiNode_ctor(void*, int);
+void* NiAVObject_Update(void*, void*);
+
+void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
+{
+    if (apThis->spFogOfWarOverlay != 0)
+        return;
+
+    void* mem = MemoryManager::Instance().Allocate(0x140, 0x10, true);
+    NiNode* node = mem != 0 ? (NiNode*)NiNode_ctor(mem, 0) : 0;
+    NiNode* old = apThis->spFogOfWarOverlay;
+    if (old != node)
+    {
+        if (node != 0)
+            _InterlockedIncrement(&node->refCount);
+        apThis->spFogOfWarOverlay = node;
+        if (old != 0)
+        {
+            unsigned int count = (unsigned int)_InterlockedDecrement(&old->refCount);
+            if (count == 0)
+                ((void (*)(NiNode*))old->vtbl[1])(old);
+        }
+    }
+
+    NiNode* overlay = apThis->spFogOfWarOverlay;
+    overlay->m_uiFlags |= 0x800;
+    overlay->m_fBoundRadius = 1.0f;
+
+    TES* tes = (TES*)tes_2;
+    TESObjectCELL* cell = tes->currentCell;
+    bool hasCell = cell != 0;
+    BuildOverlayFunctor builder;
+    builder.pparent = apThis->spFogOfWarOverlay;
+    builder.ussampleDensity = hasCell ? 0x20 : 0x10;
+    if (hasCell)
+    {
+        builder.minExtent = apThis->CameraMinExtent;
+        builder.maxExtent = apThis->CameraMaxExtent;
+    }
+    if (cell != 0)
+    {
+        BuildOverlayFunctor_operator_call(&builder, cell);
+    }
+    else
+    {
+        GridCellArray* grid = tes->grid;
+        int keep = 1;
+        for (uint32_t y = 0; y < grid->count; ++y)
+        {
+            if (keep != 1)
+                break;
+            for (uint32_t x = 0; x < grid->count; ++x)
+            {
+                if (keep != 1)
+                    break;
+                TESObjectCELL* gridCell = *(TESObjectCELL**)GridCellArray_Get(grid, y, x);
+                if (gridCell != 0 && gridCell->flags == 8)
+                    keep = BuildOverlayFunctor_operator_call(&builder, gridCell);
+            }
+        }
+        if (keep == 1)
+        {
+            TESObjectCELL* sky = (TESObjectCELL*)TES_GetSkyCell(tes);
+            if (sky != 0 && sky->flags == 8)
+                BuildOverlayFunctor_operator_call(&builder, sky);
+        }
+    }
+
+    NiPoint3 translate = apThis->spFogOfWarOverlay->m_kLocal.m_Translate;
+    translate.z = (apThis->CameraMinExtent.z + apThis->CameraMaxExtent.z) * 0.5f;
+    apThis->spFogOfWarOverlay->m_kLocal.m_Translate = translate;
+
+    NiUpdateData upd = { 0.0f, 0, 0, 0, 0 };
+    NiAVObject_Update(apThis->spFogOfWarOverlay, &upd);
+}
+}   // namespace ns_LocalMapRenderer_SetupFogOfWar
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x1401ddeb0
 namespace ns_NearestCellSort {
@@ -26,7 +676,7 @@ struct PointHolder
 extern "C" PointHolder* pPlayer_2;
 
 // src: reasoned 0x1401ddeb0
-int NearestCellSort_TESObjectCELL_TESObjectCELL(TESObjectCELL* apCell1, TESObjectCELL* apCell2)
+int NearestCellSort(TESObjectCELL* apCell1, TESObjectCELL* apCell2)
 {
     PointHolder* holder = pPlayer_2;
     float d1 = apCell1->GetDistanceFromPoint(holder->m_point);
@@ -38,7 +688,7 @@ int NearestCellSort_TESObjectCELL_TESObjectCELL(TESObjectCELL* apCell1, TESObjec
 // @f4 0x1401de6c0
 namespace ns_LocalMapCamera_DefaultState_Begin {
 extern "C" {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 }
@@ -63,7 +713,7 @@ private:
 };
 
 void LocalMapCamera::DefaultState() {
-    zoom = NiPoint3_ZERO_2;
+    zoom = NiPoint3_ZERO;
     yaw = NiPoint3_ZERO_y;
     pitch = NiPoint3_ZERO_z;
     float& blendRef = blend;
@@ -208,7 +858,7 @@ void RenderLocalMapScene(NiCamera* apCamera, BSShaderAccumulator* apAccumulator,
 }   // namespace ns_RenderLocalMapScene
 
 // @f4 0x1401de9e0
-namespace ns_lambda_74ce9d00_operator_call {
+namespace ns_LocalMap_lambda_74ce9d00_operator_call {
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
 
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);  // BSTArrayBase::AddUninitialized  // src: PDB 1.10.155
@@ -231,7 +881,7 @@ struct AllocatorFunctor {
 };
 
 // <lambda_74ce9d00abd68d954279d61887a28760>::operator()  // src: PDB 1.10.155
-uint32_t lambda_74ce9d00_operator_call(LocalMapCell* apCell, uint64_t a2)
+uint32_t LocalMap_lambda_74ce9d00_operator_call(LocalMapCell* apCell, uint64_t a2)
 {
     LocalMapArray* array = apCell->mapArray;
     uint64_t value = a2;
@@ -252,67 +902,67 @@ uint32_t lambda_74ce9d00_operator_call(LocalMapCell* apCell, uint64_t a2)
     }
     return 1;
 }
-}   // namespace ns_lambda_74ce9d00_operator_call
+}   // namespace ns_LocalMap_lambda_74ce9d00_operator_call
 
 // @f4 0x1401deac0
-namespace ns_lambda_74f3a443_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_LocalMap_lambda_74f3a443_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_74f3a443_operator_call(const uint32_t& key, void* const& item)
+bool LocalMap_lambda_74f3a443_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_74f3a443_operator_call
+}   // namespace ns_LocalMap_lambda_74f3a443_operator_call
 
 // @f4 0x1401deb40
-namespace ns_lambda_5f642e28_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_LocalMap_lambda_5f642e28_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_5f642e28_operator_call(const uint32_t& key, void* const& item)
+bool LocalMap_lambda_5f642e28_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_5f642e28_operator_call
+}   // namespace ns_LocalMap_lambda_5f642e28_operator_call
 
 // @f4 0x1401debd0
-namespace ns_lambda_40adb583_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_LocalMap_lambda_40adb583_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_40adb583_operator_call(void*, void* entry)
+bool LocalMap_lambda_40adb583_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_40adb583_operator_call
+}   // namespace ns_LocalMap_lambda_40adb583_operator_call
 
 // @f4 0x1401debf0
-namespace ns_lambda_40adb583_helper_func_cdecl {
+namespace ns_LocalMap_lambda_40adb583_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_40adb583_helper_func_cdecl(void** handle)
+bool LocalMap_lambda_40adb583_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_40adb583_helper_func_cdecl
+}   // namespace ns_LocalMap_lambda_40adb583_helper_func_cdecl
 
 // @f4 0x1401dec40
-namespace ns_lambda_6147eef8_operator_call {
+namespace ns_LocalMap_lambda_6147eef8_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -320,26 +970,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6147eef8_operator_call(void* context, ManagedObject* const& object)
+bool LocalMap_lambda_6147eef8_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6147eef8_operator_call
+}   // namespace ns_LocalMap_lambda_6147eef8_operator_call
 
 // @f4 0x1401dec90
-namespace ns_lambda_6147eef8_helper_func_cdecl {
+namespace ns_LocalMap_lambda_6147eef8_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -347,26 +997,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6147eef8_helper_func_cdecl(ManagedObject* const& object)
+bool LocalMap_lambda_6147eef8_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6147eef8_helper_func_cdecl
+}   // namespace ns_LocalMap_lambda_6147eef8_helper_func_cdecl
 
 // @f4 0x1401ded50
-namespace ns_ArrayPartitionRecursive_LocalMap {
+namespace ns_ArrayPartitionRecursive_TESObjectCELL {
 class TESObjectCELL;
 
 template <class T, class A>
@@ -412,23 +1062,23 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
     end = temp;
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_LocalMap
+}   // namespace ns_ArrayPartitionRecursive_TESObjectCELL
 
 // @f4 0x1401dee40
-namespace ns_ArrayQuickSortRecursive_LocalMap {
+namespace ns_ArrayQuickSortRecursive_TESObjectCELL {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_LocalMap(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_TESObjectCELL(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_LocalMap(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_TESObjectCELL(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_LocalMap(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_TESObjectCELL(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_LocalMap(range, items, low, split - 1);
+            ArrayQuickSortRecursive_TESObjectCELL(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -436,7 +1086,7 @@ void ArrayQuickSortRecursive_LocalMap(SortedRange* range, void* items, unsigned 
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_LocalMap
+}   // namespace ns_ArrayQuickSortRecursive_TESObjectCELL
 
 // @f4 0x1401def00
 namespace ns_BSTObjectArena_ForEach_lambda_596895a1 {
@@ -733,26 +1383,26 @@ public:
     bool IsAttached() const { return cCellState == 8; }
 };
 
-class GridCellArray_140cf5760;
-BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray_140cf5760* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
+class LocalGridCellArray;
+BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult AccumulateSceneFunctor_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class TES_140cf5760
+class LocalTES
 {
 public:
     BSContainer::ForEachResult TES_ForEachLoadedCell_AccumulateSceneFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
 
     char pad00[0x18];
-    GridCellArray_140cf5760* pGridCellA;
+    LocalGridCellArray* pGridCellA;
     char pad20[0x58 - 0x20];
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES_140cf5760* tes_2;
-TESObjectCELL* TES_GetSkyCell(const TES_140cf5760* apTES);   // TES::GetSkyCell
+extern LocalTES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult TES_140cf5760::TES_ForEachLoadedCell_AccumulateSceneFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_AccumulateSceneFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -794,26 +1444,26 @@ public:
     bool IsAttached() const { return cCellState == 8; }
 };
 
-class GridCellArray_140cf5760;
-BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray_140cf5760* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
+class LocalGridCellArray;
+BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(LocalGridCellArray* apGrid, const LoadedCellLambda& arFunc);   // GridCellArray::ForEachAttachedCell
 BSContainer::ForEachResult BuildOverlayFunctor_operator_call(const LoadedCellLambda& arFunc, TESObjectCELL* apCell);   // lambda operator()
 
-class TES_140cf5760
+class LocalTES
 {
 public:
     BSContainer::ForEachResult TES_ForEachLoadedCell_BuildOverlayFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const;
 
     char pad00[0x18];
-    GridCellArray_140cf5760* pGridCellA;
+    LocalGridCellArray* pGridCellA;
     char pad20[0x58 - 0x20];
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES_140cf5760* tes_2;
-TESObjectCELL* TES_GetSkyCell(const TES_140cf5760* apTES);   // TES::GetSkyCell
+extern LocalTES* tes_2;
+TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
-BSContainer::ForEachResult TES_140cf5760::TES_ForEachLoadedCell_BuildOverlayFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
+BSContainer::ForEachResult LocalTES::TES_ForEachLoadedCell_BuildOverlayFunctor(const LoadedCellLambda& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
     TESObjectCELL* cell = tes_2->pInteriorCell;
@@ -834,7 +1484,7 @@ BSContainer::ForEachResult TES_140cf5760::TES_ForEachLoadedCell_BuildOverlayFunc
 }   // namespace ns_TES_ForEachLoadedCell_BuildOverlayFunctor
 
 // @f4 0x1401df300
-namespace ns_QuickSort_LocalMap {
+namespace ns_QuickSort_TESObjectCELL {
 // Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
 struct CountedList {
     void* field_00;
@@ -842,28 +1492,28 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_LocalMap(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_LocalMap(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_TESObjectCELL(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_TESObjectCELL(CountedList* list, void* key, uint32_t first, uint32_t last);
 
-void QuickSort_LocalMap(CountedList* list, void* key) {
+void QuickSort_TESObjectCELL(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_LocalMap(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_TESObjectCELL(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_LocalMap(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_TESObjectCELL(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_LocalMap(list, key, found + 1, last);
+                ArrayQuickSortRecursive_TESObjectCELL(list, key, found + 1, last);
             }
         }
     }
 }
-}   // namespace ns_QuickSort_LocalMap
+}   // namespace ns_QuickSort_TESObjectCELL
 
 // @f4 0x1401df380
-namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -882,7 +1532,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_u_int(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -890,7 +1540,7 @@ PointerEntryArray* BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_u_int(Point
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_TESObjectCELL_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1401df3e0
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor {
@@ -1134,7 +1784,7 @@ void ScopedCull_dtor(uint64_t arg1)
 }   // namespace ns_ScopedCull_dtor
 
 // @f4 0x1401df7f0
-namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera_DefaultState {
+namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -1147,7 +1797,7 @@ struct RefPointerSlot
     RefObject* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera_DefaultState(RefPointerSlot* self, RefObject* source)
+RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera(RefPointerSlot* self, RefObject* source)
 {
     RefObject* previous = self->pointer;
     if (source != previous)
@@ -1163,10 +1813,10 @@ RefPointerSlot* BSTSmartPointer_operator_assign_LocalMapCamera_DefaultState(RefP
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera_DefaultState
+}   // namespace ns_BSTSmartPointer_operator_assign_LocalMapCamera
 
 // @f4 0x1401df830
-namespace ns_BSTSmartPointer_operator_assign_TESCameraState {
+namespace ns_BSTSmartPointer_operator_assign_LocalMap {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -1179,7 +1829,7 @@ struct RefPointerSlot
     RefObject* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_TESCameraState(RefPointerSlot* self, RefObject* source)
+RefPointerSlot* BSTSmartPointer_operator_assign_LocalMap(RefPointerSlot* self, RefObject* source)
 {
     RefObject* previous = self->pointer;
     if (source != previous)
@@ -1195,7 +1845,7 @@ RefPointerSlot* BSTSmartPointer_operator_assign_TESCameraState(RefPointerSlot* s
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_TESCameraState
+}   // namespace ns_BSTSmartPointer_operator_assign_LocalMap
 
 // @f4 0x1401df870
 namespace ns_NiPointer_BSShaderAccumulator_operator_assign {
@@ -1280,26 +1930,26 @@ void *NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(void **sel
 }   // namespace ns_NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator
 
 // @f4 0x1401df910
-namespace ns_BSTSmartPointer_operator_arrow_LocalMap {
+namespace ns_BSTSmartPointer_operator_arrow_LocalMapCamera {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_LocalMap(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_LocalMap
+uint64_t BSTSmartPointer_operator_arrow_LocalMapCamera(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_LocalMapCamera
 
 // @f4 0x1401df920
-namespace ns_BSTSmartPointer_operator_arrow_LocalMap_2 {
+namespace ns_BSTSmartPointer_operator_arrow_TESCameraState {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_LocalMap_2(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_LocalMap_2
+uint64_t BSTSmartPointer_operator_arrow_TESCameraState(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_TESCameraState
 
 // @f4 0x1401df930
 namespace ns_NiPointer_BSShaderAccumulator_operator_arrow {
@@ -2011,15 +2661,15 @@ uint32_t BSFadeNode_GetFadeEnabled()
 }   // namespace ns_BSFadeNode_GetFadeEnabled
 
 // @f4 0x1401e0680
-namespace ns_BSTSmartPointer_GetPtr_LocalMap {
+namespace ns_BSTSmartPointer_GetPtr_LocalMapCamera {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_GetPtr_LocalMap(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_GetPtr_LocalMap
+uint64_t BSTSmartPointer_GetPtr_LocalMapCamera(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_GetPtr_LocalMapCamera
 
 // @f4 0x1401e0690
 namespace ns_BSGraphics_GetRendererShadowState {
@@ -2067,7 +2717,7 @@ namespace ns_TESCameraState_GetTranslation {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-extern NiPoint3 NiPoint3_ZERO_2;           // the zero point
+extern NiPoint3 NiPoint3_ZERO;           // the zero point
 
 // src: RTTI (TESCameraState); the target is its GetTranslation (src: CommonLibF4 TESCamera.h, slot 0D).
 class TESCameraState
@@ -2078,9 +2728,9 @@ public:
 
 void TESCameraState::GetTranslation(NiPoint3& translation) const
 {
-    translation.x = NiPoint3_ZERO_2.x;
-    translation.y = NiPoint3_ZERO_2.y;
-    translation.z = NiPoint3_ZERO_2.z;
+    translation.x = NiPoint3_ZERO.x;
+    translation.y = NiPoint3_ZERO.y;
+    translation.z = NiPoint3_ZERO.z;
 }
 }   // namespace ns_TESCameraState_GetTranslation
 
@@ -2395,7 +3045,7 @@ void TESCameraState_LoadGame()
 }   // namespace ns_TESCameraState_LoadGame
 
 // @f4 0x1401e0850
-namespace ns_NiMatrix3_MultiplyTranspose_NiPoint3_NiPoint3 {
+namespace ns_NiMatrix3_MultiplyTranspose_NiPoint3 {
 // src: PC_PDB_2019 0x1401e0850 (NiMatrix3)
 class NiMatrix3
 {
@@ -2416,7 +3066,7 @@ void NiMatrix3::MultiplyTranspose(const NiPoint3& arSrc, NiPoint3& arDest) const
     arDest.y = fResY;
     arDest.z = fResZ;
 }
-}   // namespace ns_NiMatrix3_MultiplyTranspose_NiPoint3_NiPoint3
+}   // namespace ns_NiMatrix3_MultiplyTranspose_NiPoint3
 
 // @f4 0x1401e09a0
 namespace ns_BSDistantObjectInstanceRenderer_QInstance {
@@ -2424,7 +3074,7 @@ class EffectManager;
 struct MemoryManager;
 
 extern EffectManager* BSDistantObjectInstanceRenderer_pInstance;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -2445,13 +3095,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -3162,7 +3812,7 @@ float powf_2(float, float, uint64_t, uint64_t);
 
 extern float real_400ccccd;
 extern float real_3f000000;
-extern float BackgroundColor_LocalMap;
+extern float BackgroundColor;
 extern float BackgroundColor_g;
 extern float BackgroundColor_b;
 
@@ -3171,7 +3821,7 @@ float init_BackgroundColor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t
     const float value1 = real_400ccccd;
     const float value2 = real_3f000000;
     const float value3 = powf_2(value2, value1, arg3, arg4);
-    BackgroundColor_LocalMap = value3;
+    BackgroundColor = value3;
     BackgroundColor_g = value3;
     BackgroundColor_b = value3;
     return value3;
@@ -3204,11 +3854,11 @@ void init_DEG_1_LocalMap()
 // @f4 0x1429b2bc0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap {
 extern unsigned char EmptyIdentifierSC_LocalMap[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_LocalMap, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_LocalMap, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_LocalMap
 
@@ -3227,11 +3877,11 @@ float init_bhkConvert_fBS2HkScaleSC_LocalMap()
 // @f4 0x1429b2c50
 namespace ns_init_fLocalCameraFarPlane {
 extern float fMapLocalHeight_G_uValue_str;
-extern float fLocalCameraFarPlane_LocalMap;
+extern float fLocalCameraFarPlane;
 
 void init_fLocalCameraFarPlane()
 {
-    fLocalCameraFarPlane_LocalMap = fMapLocalHeight_G_uValue_str;
+    fLocalCameraFarPlane = fMapLocalHeight_G_uValue_str;
 }
 }   // namespace ns_init_fLocalCameraFarPlane
 

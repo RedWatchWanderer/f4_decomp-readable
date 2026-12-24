@@ -50,7 +50,7 @@ public:
 
 // `anonymous namespace'::zeroSolverVelocities (no bindable name)
 // @f4-second-body 0x141752d60
-static void zeroSolverVelocities_hknpMotionUtil(hknpSolverVelocity* solverVel, hknpSolverSumVelocity* solverSumVel, int numMotions)
+static void zeroSolverVelocities(hknpSolverVelocity* solverVel, hknpSolverSumVelocity* solverSumVel, int numMotions)
 {
     hkVector4f* vel = reinterpret_cast<hkVector4f*>(solverVel);
     hkVector4f* sumVel = reinterpret_cast<hkVector4f*>(solverSumVel);
@@ -82,8 +82,8 @@ void hknpMotionUtil::buildSolverVelocities(
     solverSumVelocities.setSizeUnchecked(numPaddedMotions);
     hknpSolverVelocity* solverVel = solverVelocities.begin();
     hknpSolverSumVelocity* solverSumVel = solverSumVelocities.begin();
-    zeroSolverVelocities_hknpMotionUtil(solverVel, solverSumVel, 1);
+    zeroSolverVelocities(solverVel, solverSumVel, 1);
     gatherSolverVelocities(tl, world, solverIdToMotionId.begin() + 1, numMotions - 1, solverVel + 1, solverSumVel + 1);
-    zeroSolverVelocities_hknpMotionUtil(solverVel + numMotions, solverSumVel + numMotions, numActiveMotions);
+    zeroSolverVelocities(solverVel + numMotions, solverSumVel + numMotions, numActiveMotions);
 }
 }   // namespace ns_hknpMotionUtil_buildSolverVelocities

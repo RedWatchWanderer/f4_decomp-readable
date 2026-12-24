@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESFurniture in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -11,7 +12,7 @@
 #include "Setting.h"
 
 // @f4 0x140314140
-namespace ns_lambda_3763db3e_ctor_TESFurniture {
+namespace ns_TESFurniture_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -19,16 +20,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_TESFurniture(PairB220* self, void* first, void* second)
+PairB220* TESFurniture_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_TESFurniture
+}   // namespace ns_TESFurniture_lambda_3763db3e_ctor
 
 // @f4 0x140314160
-namespace ns_lambda_3763db3e_operator_call_TESFurniture {
+namespace ns_TESFurniture_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -38,10 +39,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_TESFurniture(void **item);
+    bool TESFurniture_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_TESFurniture(void **item)
+bool HolderStub::TESFurniture_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -51,36 +52,36 @@ bool HolderStub::lambda_3763db3e_operator_call_TESFurniture(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_TESFurniture
+}   // namespace ns_TESFurniture_lambda_3763db3e_operator_call
 
 // @f4 0x1403141a0
-namespace ns_lambda_3917b636_ctor_TESFurniture {
+namespace ns_TESFurniture_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_TESFurniture(unsigned int* self, const unsigned int* source)
+unsigned int* TESFurniture_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_TESFurniture
+}   // namespace ns_TESFurniture_lambda_3917b636_ctor
 
 // @f4 0x1403141b0
-namespace ns_lambda_3917b636_operator_call_TESFurniture {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESFurniture_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESFurniture(const uint32_t& key, void* const& item)
+bool TESFurniture_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESFurniture
+}   // namespace ns_TESFurniture_lambda_3917b636_operator_call
 
 // @f4 0x140314200
-namespace ns_lambda_4b841932_operator_call_TESFurniture {
+namespace ns_TESFurniture_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -88,36 +89,36 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESFurniture(void* context, ManagedObject* const& object)
+bool TESFurniture_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESFurniture
+}   // namespace ns_TESFurniture_lambda_4b841932_operator_call
 
 // @f4 0x1403143b0
 namespace ns_TESFurniture_dtor {
-extern void* TESFurniture_vftable[];
-extern void* TESFurniture_vftable_2[];
-extern void* TESFurniture_vftable_3[];
-extern void* TESFurniture_vftable_4[];
-extern void* TESFurniture_vftable_5[];
-extern void* TESFurniture_vftable_6[];
-extern void* TESFurniture_vftable_7[];
-extern void* TESFurniture_vftable_8[];
-extern void* TESFurniture_vftable_9[];
-extern void* TESFurniture_vftable_10[];
+extern void* TESFurniture_vftable_TESBoundAnimObject[];
+extern void* TESFurniture_vftable_TESFullName[];
+extern void* TESFurniture_vftable_BGSModelMaterialSwap[];
+extern void* TESFurniture_vftable_BGSDestructibleObjectForm[];
+extern void* TESFurniture_vftable_BGSOpenCloseForm[];
+extern void* TESFurniture_vftable_BaseFormComponent[];
+extern void* TESFurniture_vftable_IKeywordFormBase[];
+extern void* TESFurniture_vftable_BGSPropertySheet[];
+extern void* TESFurniture_vftable_BGSForcedLocRefType[];
+extern void* TESFurniture_vftable_BGSNativeTerminalForm[];
 
 void TESObjectACTI_ClearData(void* object);
 void TESFurniture_ClearContainer(void* object);
@@ -127,7 +128,7 @@ void BSTArrayHeapAllocator_dtor(void* array);
 void BGSAttachParentArray_dtor(void* object);
 void TESObjectACTI_dtor(void* object);
 
-struct BSTArray_1403143b0 {
+struct LocalBSTArray {
     void* data;
     uint8_t pad08[8];
     uint32_t size;
@@ -151,27 +152,27 @@ struct Furniture {
     uint8_t pad108[8];
     void* vtable110;
     uint8_t pad118[0x30];
-    BSTArray_1403143b0 array148;
+    LocalBSTArray array148;
     uint8_t unk160[0x28];
-    BSTArray_1403143b0 array188;
+    LocalBSTArray array188;
 };
 
 void TESFurniture_dtor(Furniture* object)  // src: PC_PDB_2019 0x1403143b0
 {
-    object->vtable00 = TESFurniture_vftable;
-    object->vtable68 = TESFurniture_vftable_2;
-    object->vtable78 = TESFurniture_vftable_3;
-    object->vtableB8 = TESFurniture_vftable_4;
-    object->vtableC8 = TESFurniture_vftable_5;
-    object->vtableD0 = TESFurniture_vftable_6;
-    object->vtableD8 = TESFurniture_vftable_7;
-    object->vtableF0 = TESFurniture_vftable_8;
-    object->vtable100 = TESFurniture_vftable_9;
-    object->vtable110 = TESFurniture_vftable_10;
+    object->vtable00 = TESFurniture_vftable_TESBoundAnimObject;
+    object->vtable68 = TESFurniture_vftable_TESFullName;
+    object->vtable78 = TESFurniture_vftable_BGSModelMaterialSwap;
+    object->vtableB8 = TESFurniture_vftable_BGSDestructibleObjectForm;
+    object->vtableC8 = TESFurniture_vftable_BGSOpenCloseForm;
+    object->vtableD0 = TESFurniture_vftable_BaseFormComponent;
+    object->vtableD8 = TESFurniture_vftable_IKeywordFormBase;
+    object->vtableF0 = TESFurniture_vftable_BGSPropertySheet;
+    object->vtable100 = TESFurniture_vftable_BGSForcedLocRefType;
+    object->vtable110 = TESFurniture_vftable_BGSNativeTerminalForm;
 
     TESObjectACTI_ClearData(object);
-    BSTArray_1403143b0* first = &object->array148;
-    BSTArray_1403143b0* second = &object->array188;
+    LocalBSTArray* first = &object->array148;
+    LocalBSTArray* second = &object->array188;
     if (first->data != 0) { BSTArrayHeapAllocator_Deallocate(first); first->size = 0; }
     TESFurniture_ClearContainer(object);
     if (second->data != 0) { BSTArrayHeapAllocator_Deallocate(second); second->size = 0; }
@@ -203,7 +204,7 @@ struct EntryPointDataArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-struct TESFurniture_140314500 {
+struct LocalTESFurniture {
     void TESFurniture_InitializeData();
 
     uint8_t pad000[0x17c];
@@ -212,7 +213,7 @@ struct TESFurniture_140314500 {
     EntryPointDataArray entryPointDataArray;
 };
 
-void TESFurniture_140314500::TESFurniture_InitializeData() {
+void LocalTESFurniture::TESFurniture_InitializeData() {
     unk17c = 0;
     unk180 = 0;
     entryPointDataArray.Clear();
@@ -854,11 +855,11 @@ void TESFurniture_VerifyMarkers()
 
 // @f4 0x1403153e0
 namespace ns_TESFurniture_Clone3D {
-void TESBoundObject_Clone3D_TESObjectREFR_NiPointer_NiAVObject();
+void TESBoundObject_Clone3D_TESObject();
 
 void TESFurniture_Clone3D(void)
 {
-    TESBoundObject_Clone3D_TESObjectREFR_NiPointer_NiAVObject();
+    TESBoundObject_Clone3D_TESObject();
     return;
 }
 }   // namespace ns_TESFurniture_Clone3D
@@ -1484,30 +1485,30 @@ void TESFurniture_SetupSpecial(int64_t argument1)
 }   // namespace ns_TESFurniture_SetupSpecial
 
 // @f4 0x140316d80
-namespace ns_lambda_fab083d4_operator_call {
+namespace ns_TESFurniture_lambda_fab083d4_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_fab083d4_operator_call(Target** slot)
+int TESFurniture_lambda_fab083d4_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_fab083d4_operator_call
+}   // namespace ns_TESFurniture_lambda_fab083d4_operator_call
 
 // @f4 0x140316db0
-namespace ns_lambda_9d7be34e_operator_call {
+namespace ns_TESFurniture_lambda_9d7be34e_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_9d7be34e_operator_call(Target** slot)
+int TESFurniture_lambda_9d7be34e_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_9d7be34e_operator_call
+}   // namespace ns_TESFurniture_lambda_9d7be34e_operator_call
 
 // @f4 0x140316dd0
 namespace ns_LookupKeyword {
@@ -1619,7 +1620,7 @@ public:
     virtual void Slot67();
     virtual void* GetObjectTemplateData();
 
-    void* GetComponentsFURN_TESForm_u_int(uint32_t type);
+    void* GetComponentsFURN(uint32_t type);
 
     uint8_t pad008[0x158];
     uint8_t appearanceData[8];  // 0x160
@@ -1629,7 +1630,7 @@ void* TESFurniture_GetContainer(RecordedForm* form);
 void* TESForm_GetFormComponentFromForm(RecordedForm* form, uint32_t componentKind, uint32_t type);
 
 // Returns the data for the given record type ('OBJT', 'APPA', 'CCNT'), falling back to the generic component lookup.
-void* RecordedForm::GetComponentsFURN_TESForm_u_int(uint32_t type)
+void* RecordedForm::GetComponentsFURN(uint32_t type)
 {
     void* data = 0;
     if (type == 0x544a424f)  // 'OBJT'
@@ -1645,7 +1646,7 @@ void* RecordedForm::GetComponentsFURN_TESForm_u_int(uint32_t type)
 }   // namespace ns_GetComponentsFURN
 
 // @f4 0x140316eb0
-namespace ns_lambda_cfdfa0f9_operator_call {
+namespace ns_TESFurniture_lambda_cfdfa0f9_operator_call {
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
 uint64_t TESForm_GetFormByNumericID(uint32_t);
@@ -1654,7 +1655,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSKeyword_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint32_t lambda_cfdfa0f9_operator_call(uint64_t arg1, uint64_t arg2)
+uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
@@ -1676,58 +1677,58 @@ uint32_t lambda_cfdfa0f9_operator_call(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg2 + 0x10) = value1;
     return 1;
 }
-}   // namespace ns_lambda_cfdfa0f9_operator_call
+}   // namespace ns_TESFurniture_lambda_cfdfa0f9_operator_call
 
 // @f4 0x140316f50
-namespace ns_lambda_d1febc32_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESFurniture_lambda_d1febc32_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d1febc32_operator_call(const uint32_t& key, void* const& item)
+bool TESFurniture_lambda_d1febc32_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_d1febc32_operator_call
+}   // namespace ns_TESFurniture_lambda_d1febc32_operator_call
 
 // @f4 0x140316fd0
-namespace ns_lambda_4081d660_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESFurniture_lambda_4081d660_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_4081d660_operator_call(const uint32_t& key, void* const& item)
+bool TESFurniture_lambda_4081d660_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_4081d660_operator_call
+}   // namespace ns_TESFurniture_lambda_4081d660_operator_call
 
 // @f4 0x140317050
-namespace ns_lambda_21a38b9e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESFurniture_lambda_21a38b9e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_21a38b9e_operator_call(const uint32_t& key, void* const& item)
+bool TESFurniture_lambda_21a38b9e_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_21a38b9e_operator_call
+}   // namespace ns_TESFurniture_lambda_21a38b9e_operator_call
 
 // @f4 0x1403170e0
-namespace ns_lambda_dbb91358_operator_call {
+namespace ns_TESFurniture_lambda_dbb91358_operator_call {
 // Table of callbacks indexed by the dispatch code stored in the event argument.
 extern "C" {
 extern void* BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[];
@@ -1756,7 +1757,7 @@ typedef void (*Callback)(void* first, void* middle, void* third, void* extra);
 
 // Routes an event to the registered callback for its dispatch code.
 // Returns 1 after dispatch (or when the event is filtered out).
-extern "C" int lambda_dbb91358_operator_call(CallbackTargets* targets, RefData* ref, DispatchArgs* args, void* extra)
+extern "C" int TESFurniture_lambda_dbb91358_operator_call(CallbackTargets* targets, RefData* ref, DispatchArgs* args, void* extra)
 {
     if (ref) {
         uint8_t kind = ref->kind;
@@ -1775,10 +1776,10 @@ extern "C" int lambda_dbb91358_operator_call(CallbackTargets* targets, RefData* 
     }
     return 1;
 }
-}   // namespace ns_lambda_dbb91358_operator_call
+}   // namespace ns_TESFurniture_lambda_dbb91358_operator_call
 
 // @f4 0x140317190
-namespace ns_lambda_52a3d4e4_operator_call {
+namespace ns_TESFurniture_lambda_52a3d4e4_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1786,26 +1787,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_52a3d4e4_operator_call(void* context, ManagedObject* const& object)
+bool TESFurniture_lambda_52a3d4e4_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_52a3d4e4_operator_call
+}   // namespace ns_TESFurniture_lambda_52a3d4e4_operator_call
 
 // @f4 0x1403171e0
-namespace ns_lambda_52a3d4e4_helper_func_cdecl {
+namespace ns_TESFurniture_lambda_52a3d4e4_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1813,51 +1814,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_52a3d4e4_helper_func_cdecl(ManagedObject* const& object)
+bool TESFurniture_lambda_52a3d4e4_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_52a3d4e4_helper_func_cdecl
+}   // namespace ns_TESFurniture_lambda_52a3d4e4_helper_func_cdecl
 
 // @f4 0x140317260
-namespace ns_lambda_12bcd1d2_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESFurniture_lambda_12bcd1d2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_12bcd1d2_operator_call(void*, void* entry)
+bool TESFurniture_lambda_12bcd1d2_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_12bcd1d2_operator_call
+}   // namespace ns_TESFurniture_lambda_12bcd1d2_operator_call
 
 // @f4 0x140317280
-namespace ns_lambda_12bcd1d2_helper_func_cdecl {
+namespace ns_TESFurniture_lambda_12bcd1d2_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_12bcd1d2_helper_func_cdecl(void** handle)
+bool TESFurniture_lambda_12bcd1d2_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_12bcd1d2_helper_func_cdecl
+}   // namespace ns_TESFurniture_lambda_12bcd1d2_helper_func_cdecl
 
 // @f4 0x1403172b0
-namespace ns_lambda_3cbd6713_operator_call {
+namespace ns_TESFurniture_lambda_3cbd6713_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1865,26 +1866,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3cbd6713_operator_call(void* context, ManagedObject* const& object)
+bool TESFurniture_lambda_3cbd6713_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3cbd6713_operator_call
+}   // namespace ns_TESFurniture_lambda_3cbd6713_operator_call
 
 // @f4 0x140317300
-namespace ns_lambda_3cbd6713_helper_func_cdecl {
+namespace ns_TESFurniture_lambda_3cbd6713_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1892,26 +1893,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3cbd6713_helper_func_cdecl(ManagedObject* const& object)
+bool TESFurniture_lambda_3cbd6713_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3cbd6713_helper_func_cdecl
+}   // namespace ns_TESFurniture_lambda_3cbd6713_helper_func_cdecl
 
 // @f4 0x1403173c0
-namespace ns_lambda_27be115b_operator_call {
+namespace ns_TESFurniture_lambda_27be115b_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -1936,22 +1937,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_27be115b_operator_call
+}   // namespace ns_TESFurniture_lambda_27be115b_operator_call
 
 // @f4 0x140317400
-namespace ns_lambda_6c7d75ec_operator_call {
+namespace ns_TESFurniture_lambda_6c7d75ec_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_6c7d75ec_operator_call(void* apArg1)
+int TESFurniture_lambda_6c7d75ec_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_6c7d75ec_operator_call
+}   // namespace ns_TESFurniture_lambda_6c7d75ec_operator_call
 
 // @f4 0x140317450
-namespace ns_lambda_467e152c_operator_call {
+namespace ns_TESFurniture_lambda_467e152c_operator_call {
 // addr: 0x140317450
 // src: public symbol TESFurniture lambda operator(), PC_PDB_2019 0x140317450
 
@@ -1997,10 +1998,10 @@ struct ConditionVisitor
     ConditionForm** ppForm;
     bool* pbFlag;
 
-    int32_t lambda_467e152c_operator_call(ConditionItem* apItem);
+    int32_t TESFurniture_lambda_467e152c_operator_call(ConditionItem* apItem);
 };
 
-int32_t ConditionVisitor::lambda_467e152c_operator_call(ConditionItem* apItem)
+int32_t ConditionVisitor::TESFurniture_lambda_467e152c_operator_call(ConditionItem* apItem)
 {
     if (*puiMode != 3)
     {
@@ -2029,10 +2030,10 @@ int32_t ConditionVisitor::lambda_467e152c_operator_call(ConditionItem* apItem)
     }
     return 1;
 }
-}   // namespace ns_lambda_467e152c_operator_call
+}   // namespace ns_TESFurniture_lambda_467e152c_operator_call
 
 // @f4 0x1403175f0
-namespace ns_lambda_9317639b_operator_call {
+namespace ns_TESFurniture_lambda_9317639b_operator_call {
 struct CategorizedEntry {
     uint8_t unknown00[0x88];
     uint8_t children[0x3d];
@@ -2063,10 +2064,10 @@ uint32_t CategorizedEntryVisitor::Visit(CategorizedEntry* entry, void* unused, b
     }
     return 1;
 }
-}   // namespace ns_lambda_9317639b_operator_call
+}   // namespace ns_TESFurniture_lambda_9317639b_operator_call
 
 // @f4 0x140317680
-namespace ns_lambda_7f507289_operator_call {
+namespace ns_TESFurniture_lambda_7f507289_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2084,16 +2085,16 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_7f507289_operator_call(TypeMatcher* matcher, Form** slot)
+int TESFurniture_lambda_7f507289_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_7f507289_operator_call
+}   // namespace ns_TESFurniture_lambda_7f507289_operator_call
 
 // @f4 0x140317740
-namespace ns_lambda_6df4dd12_operator_call {
+namespace ns_TESFurniture_lambda_6df4dd12_operator_call {
 struct WorkItem;
 
 // Pointers to the fields a worker writes its progress into.
@@ -2138,7 +2139,7 @@ struct WorkRequest
 
 extern void BGSMod_Container_ForEachPropertyMod_lambda_467e152c(WorkSection* section, void* context);
 
-int lambda_6df4dd12_operator_call(WorkerContext* context, WorkItem* item, WorkRequest* request)
+int TESFurniture_lambda_6df4dd12_operator_call(WorkerContext* context, WorkItem* item, WorkRequest* request)
 {
     if (request->skip)
         return 1;
@@ -2162,10 +2163,10 @@ int lambda_6df4dd12_operator_call(WorkerContext* context, WorkItem* item, WorkRe
     *state->state = 1;
     return 1;
 }
-}   // namespace ns_lambda_6df4dd12_operator_call
+}   // namespace ns_TESFurniture_lambda_6df4dd12_operator_call
 
 // @f4 0x1403177e0
-namespace ns_lambda_218a9c1c_operator_call {
+namespace ns_TESFurniture_lambda_218a9c1c_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
 
@@ -2189,7 +2190,7 @@ struct Entry
 
 struct Target;
 
-int32_t lambda_5ceb06b2_operator_call(Target* target, LookupForm* form, bool option);
+int32_t TESFurniture_lambda_5ceb06b2_operator_call(Target* target, LookupForm* form, bool option);
 
 struct VisitContext
 {
@@ -2200,7 +2201,7 @@ struct VisitContext
     {
         int32_t result = 1;
         if (!entry->unk06 && (!*filtered || !form->IsFlag7()))
-            result = lambda_5ceb06b2_operator_call(target, form, entry->unk04);
+            result = TESFurniture_lambda_5ceb06b2_operator_call(target, form, entry->unk04);
         return result;
     }
 };
@@ -2209,10 +2210,10 @@ struct EntryVisitor
 {
     VisitContext* context;
 
-    int32_t lambda_218a9c1c_operator_call(const Entry* entry);
+    int32_t TESFurniture_lambda_218a9c1c_operator_call(const Entry* entry);
 };
 
-int32_t EntryVisitor::lambda_218a9c1c_operator_call(const Entry* entry)
+int32_t EntryVisitor::TESFurniture_lambda_218a9c1c_operator_call(const Entry* entry)
 {
     int32_t result = 1;
     LookupForm* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
@@ -2220,10 +2221,10 @@ int32_t EntryVisitor::lambda_218a9c1c_operator_call(const Entry* entry)
         result = context->Visit(form, entry);
     return result;
 }
-}   // namespace ns_lambda_218a9c1c_operator_call
+}   // namespace ns_TESFurniture_lambda_218a9c1c_operator_call
 
 // @f4 0x140317860
-namespace ns_lambda_32edab63_operator_call {
+namespace ns_TESFurniture_lambda_32edab63_operator_call {
 struct Form;
 struct VisitorContext;
 
@@ -2241,38 +2242,38 @@ struct FormVisitor
 {
     VisitorContext* context;
 
-    VisitResult lambda_32edab63_operator_call(const FormRecord& record) const;
+    VisitResult TESFurniture_lambda_32edab63_operator_call(const FormRecord& record) const;
 };
 
 Form* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
-VisitResult lambda_6df4dd12_operator_call(VisitorContext* context, Form* form, const FormRecord& record);
+VisitResult TESFurniture_lambda_6df4dd12_operator_call(VisitorContext* context, Form* form, const FormRecord& record);
 
-VisitResult FormVisitor::lambda_32edab63_operator_call(const FormRecord& record) const
+VisitResult FormVisitor::TESFurniture_lambda_32edab63_operator_call(const FormRecord& record) const
 {
     Form* form = BGSObjectInstanceExtra_GetModFromID(record.formId);
     if (form)
-        return lambda_6df4dd12_operator_call(context, form, record);
+        return TESFurniture_lambda_6df4dd12_operator_call(context, form, record);
     return Continue;
 }
-}   // namespace ns_lambda_32edab63_operator_call
+}   // namespace ns_TESFurniture_lambda_32edab63_operator_call
 
 // @f4 0x1403178b0
-namespace ns_BSCRC32_CRC_TESFurniture_TESFurniture_u_int {
+namespace ns_BSCRC32_CRC_TESFurniture {
 extern "C" {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 }
 
-// BSCRC32_CRC_TESFurniture_TESFurniture_u_int: hash a 64-bit value with the supplied seed.
-uint32_t BSCRC32_CRC_TESFurniture_TESFurniture_u_int(uint64_t* value, uint32_t seed)
+// BSCRC32_CRC_TESFurniture: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_TESFurniture(uint64_t* value, uint32_t seed)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    BSCRC32_GenerateCRC_uint64(&hash, *value, seed);
     return hash;
 }
-}   // namespace ns_BSCRC32_CRC_TESFurniture_TESFurniture_u_int
+}   // namespace ns_BSCRC32_CRC_TESFurniture
 
 // @f4 0x1403178d0
-namespace ns_BSCRC32_CRC_TESFurniture_TESFurniture_u_int_BSIntToType_8 {
+namespace ns_BSCRC32_CRC_TESFurniture_BSIntToType {
 struct Key;
 struct Context;
 
@@ -2281,16 +2282,16 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
-uint32_t BSCRC32_CRC_TESFurniture_TESFurniture_u_int_BSIntToType_8(Key** key, int flags, Context* context)
+uint32_t BSCRC32_CRC_TESFurniture_BSIntToType(Key** key, int flags, Context* context)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, flags);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, flags);
     return handle.value;
 }
-}   // namespace ns_BSCRC32_CRC_TESFurniture_TESFurniture_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_TESFurniture_BSIntToType
 
 // @f4 0x1403178f0
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESFurniture {
@@ -2522,7 +2523,7 @@ struct Owner {
 };
 
 extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
-extern int lambda_5ceb06b2_operator_call(void* target, Object* object, uint8_t arg);
+extern int TESFurniture_lambda_5ceb06b2_operator_call(void* target, Object* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(Owner* self, Context** context)
@@ -2562,7 +2563,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_218a9c1c(Owner* self, Con
         if (object) {
             Context* current = *context;
             if (!item->skip && (!*current->flags || !(static_cast<bool>(object->flags >> 7 & 1)))) {
-                if (!lambda_5ceb06b2_operator_call(current->target, object, item->arg))
+                if (!TESFurniture_lambda_5ceb06b2_operator_call(current->target, object, item->arg))
                     return;
             }
         }
@@ -2592,7 +2593,7 @@ struct TableOwner {
     RecordTable* table;
 };
 
-int lambda_6df4dd12_operator_call(void* context, void* record, TableEntry* entry);
+int TESFurniture_lambda_6df4dd12_operator_call(void* context, void* record, TableEntry* entry);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32edab63(void* object, void* contextPtr)
 {
@@ -2639,7 +2640,7 @@ scan:
         void* record = BGSObjectInstanceExtra_GetModFromID(entry->formId);
         if (record != 0)
         {
-            if (lambda_6df4dd12_operator_call(*context, record, entry) == 0)
+            if (TESFurniture_lambda_6df4dd12_operator_call(*context, record, entry) == 0)
                 break;
         }
     }
@@ -2659,7 +2660,7 @@ struct TableEntry {
     uint64_t unk08;
 };
 
-int lambda_467e152c_operator_call(void* context, TableEntry* entry);
+int TESFurniture_lambda_467e152c_operator_call(void* context, TableEntry* entry);
 
 int BGSMod_Container_ForEachPropertyMod_lambda_467e152c(RecordTable* table, void* context)
 {
@@ -2702,7 +2703,7 @@ scanLoop:
     {
         if (index >= count)
             break;
-        result = lambda_467e152c_operator_call(context, &entries[index]);
+        result = TESFurniture_lambda_467e152c_operator_call(context, &entries[index]);
         ++index;
     } while (result == 1);
 
@@ -2711,7 +2712,7 @@ scanLoop:
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_467e152c
 
 // @f4 0x1403182b0
-namespace ns_BSTScatterTableKernel_GetAt_TESFurniture {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture {
 struct Node {
     uint64_t key;
     uint64_t val;
@@ -2724,10 +2725,10 @@ struct Map {
     uint64_t unk08;
     Node* end;
 
-    bool BSTScatterTableKernel_GetAt_TESFurniture(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_TESFurniture(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
     Node* found = 0;
     if (buckets) {
         Node* nd = &buckets[(capacity - 1) & hash];
@@ -2747,11 +2748,11 @@ bool Map::BSTScatterTableKernel_GetAt_TESFurniture(Node* buckets, uint32_t hash,
     }
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESFurniture
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture
 
 // @f4 0x140318360
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_void_TESFurniture_TESContainer_bool {
+namespace ns_BSTScatterTableBase_KillTable_TESFurniture {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
@@ -2766,7 +2767,7 @@ struct ScatterTableCounts {
 };
 #endif
 
-void BSTScatterTableBase_KillTable_void_TESFurniture_TESContainer_bool(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
+void BSTScatterTableBase_KillTable_TESFurniture(unsigned char* table, void (*destroy)(void* key, void* value), bool releaseStorage)
 {
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
     unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
@@ -2794,11 +2795,11 @@ void BSTScatterTableBase_KillTable_void_TESFurniture_TESContainer_bool(unsigned 
     counts.freeCount = counts.capacity;
     counts.freeOffset = counts.capacity;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_TESFurniture_TESContainer_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_TESFurniture
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x140318420
-namespace ns_BSTScatterTableKernel_SetAt_TESFurniture {
+namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 struct ScatterTableEntry {
     uint64_t           key;
@@ -2815,7 +2816,7 @@ struct ScatterTableEntry {
 struct BSTScatterTable;
 
 extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESFurniture(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct BSTScatterTable {
     uint32_t           flagsOrReserved;
@@ -2825,14 +2826,14 @@ struct BSTScatterTable {
     ScatterTableEntry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESFurniture(
+    bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(
         ScatterTableEntry* entries,
         uint32_t           hash,
         const uint64_t*    key,
         const uint64_t*    value);
 };
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture(
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(
     ScatterTableEntry* entries,
     uint32_t           hash,
     const uint64_t*    key,
@@ -2859,7 +2860,7 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture(
                 ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESFurniture(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -2883,10 +2884,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESFurniture(
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESFurniture
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor
 
 // @f4 0x140318590
-namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -2896,25 +2897,25 @@ struct ScatterTable {
 };
 
 void BSTScatterTableBase_Rehash_TESFurniture(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESFurniture(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESFurniture(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESFurniture(table, table->entries, keyHash, key, value, extra)) {
+    while (!BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
         BSTScatterTableBase_Rehash_TESFurniture(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableKernel
 
 // @f4 0x140318630
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_char_ctor_u_int {
+namespace ns_BSScrapArray_char_ctor_TESFurniture {
 #ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 #define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 class ScrapHeap;
@@ -2936,7 +2937,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_char_ctor_u_int(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_char_ctor_TESFurniture(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
@@ -2946,7 +2947,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_char_ctor_u_int(ArrayStorage<B
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 1);
     return storage;
 }
-}   // namespace ns_BSScrapArray_char_ctor_u_int
+}   // namespace ns_BSScrapArray_char_ctor_TESFurniture
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
@@ -2963,11 +2964,11 @@ void* BSScrapArray_BSFurnitureMarkerSaveStruct_ctor(void* apThis)
 
 // @f4 0x1403186c0
 namespace ns_BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor {
-void BSTArray_ctor_TESFurniture(void* apThis);
+void BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(void* apThis);
 
 void* BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor(void* apThis)
 {
-	BSTArray_ctor_TESFurniture(apThis);
+	BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(apThis);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor
@@ -2975,7 +2976,7 @@ void* BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor(void* apThi
 // @f4 0x1403186e0
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TESFurniture {
 #ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 #define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
 class ScrapHeap;
@@ -2997,7 +2998,7 @@ struct ArrayStorage {
 #endif
 
 // Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_char_BSScrapArrayAllocator_ctor_u_int(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
+ArrayStorage<BSScrapArrayAllocator>* BSTArray_char_BSScrapArrayAllocator_ctor_TESFurniture(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t count)
 {
     storage->allocator.heap = 0;
     storage->allocator.data = 0;
@@ -3007,7 +3008,7 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_char_BSScrapArrayAllocator_ctor_u_
     BSTArrayBase_InitialReserve(&storage->array, allocate, count, 1);
     return storage;
 }
-}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_char_BSScrapArrayAllocator_ctor_TESFurniture
 #pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
 #pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
 
@@ -3050,19 +3051,19 @@ extern "C" BSScrapArrayAllocator* BSTArray_BSFurnitureMarkerSaveStruct_BSScrapAr
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_ctor
 
 // @f4 0x1403187e0
-namespace ns_BSTArray_ctor_TESFurniture {
+namespace ns_BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
 extern "C" {
     extern void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
     void __fastcall BSTArrayBase_ctor(void* scrap);
     bool __fastcall BSTArrayBase_InitialReserve(void* scrap, void* functor, uint32_t count, uint32_t elemSz);
 }
 
-struct _1403187e0_Functor {
+struct Functor {
     void* vtbl;
     void* target;
 };
 
-struct _1403187e0_Arr {
+struct Arr {
     void* data;
     uint64_t f08;
     uint32_t f10;
@@ -3070,16 +3071,16 @@ struct _1403187e0_Arr {
     uint32_t size;
 
     // src: reasoned name
-    _1403187e0_Arr* __fastcall InitCap(uint32_t a, uint32_t b);
+    Arr* __fastcall InitCap(uint32_t a, uint32_t b);
 };
 
 // Initializes scrap array fields and reserves capacity up to max(a, b).
-_1403187e0_Arr* __fastcall _1403187e0_Arr::InitCap(uint32_t a, uint32_t b) {
+Arr* __fastcall Arr::InitCap(uint32_t a, uint32_t b) {
     data = 0;
     f08 = 0;
     f10 = 0;
     BSTArrayBase_ctor(&size);
-    _1403187e0_Functor fn;
+    Functor fn;
     fn.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     size = 0;
     fn.target = this;
@@ -3090,7 +3091,7 @@ _1403187e0_Arr* __fastcall _1403187e0_Arr::InitCap(uint32_t a, uint32_t b) {
     }
     return this;
 }
-}   // namespace ns_BSTArray_ctor_TESFurniture
+}   // namespace ns_BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x140318870
 namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_ctor {
@@ -3323,7 +3324,7 @@ void AllocatorArray::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_dtor
 
 // @f4 0x140318ca0
-namespace ns_BSTArray_dtor_TESFurniture {
+namespace ns_BSTArray_dtor_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
 // An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
 struct ArrayCount {
     uint32_t size;
@@ -3336,14 +3337,14 @@ struct AllocatorArray {
     uint32_t unknown014;
     ArrayCount count;
 
-    void BSTArray_dtor_TESFurniture();
+    void BSTArray_dtor_BSFurnitureMarkerSaveStruct_BeforeVersion125();
 };
 
 void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_TESFurniture()
+void AllocatorArray::BSTArray_dtor_BSFurnitureMarkerSaveStruct_BeforeVersion125()
 {
     if (data) {
         BSScrapArrayAllocator_Deallocate(this);
@@ -3351,7 +3352,7 @@ void AllocatorArray::BSTArray_dtor_TESFurniture()
     }
     BSTArrayBase_dtor(&count);
 }
-}   // namespace ns_BSTArray_dtor_TESFurniture
+}   // namespace ns_BSTArray_dtor_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x140318cd0
 namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_dtor {
@@ -3421,7 +3422,7 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESFurniture_TESContainer(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_TESFurniture(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
@@ -3435,7 +3436,7 @@ void BSTScatterTableBase_dtor_TESFurniture(Collection* object)
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TESFurniture_TESContainer(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_TESFurniture(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -3542,7 +3543,7 @@ RefPtr& BSPointerHandleSmartPointer_operator_assign_TESFurniture(RefPtr* self, R
 }   // namespace ns_BSPointerHandleSmartPointer_operator_assign_TESFurniture
 
 // @f4 0x140318fb0
-namespace ns_NiPointer_Actor_operator_assign_NiPointer_Actor {
+namespace ns_NiPointer_Actor_operator_assign_TESFurniture {
 struct Counted
 {
     virtual void unknown000();
@@ -3561,7 +3562,7 @@ struct RefPtr
     RefObject* object;
 };
 
-RefPtr& NiPointer_Actor_operator_assign_NiPointer_Actor(RefPtr* self, RefPtr* source)
+RefPtr& NiPointer_Actor_operator_assign_TESFurniture(RefPtr* self, RefPtr* source)
 {
     RefObject* next = source->object;
     RefObject* previous = self->object;
@@ -3580,7 +3581,7 @@ RefPtr& NiPointer_Actor_operator_assign_NiPointer_Actor(RefPtr* self, RefPtr* so
     }
     return *self;
 }
-}   // namespace ns_NiPointer_Actor_operator_assign_NiPointer_Actor
+}   // namespace ns_NiPointer_Actor_operator_assign_TESFurniture
 
 // @f4 0x140319020
 namespace ns_BGSMod_Property_Bridge_Entry_operator_eq_TESFurniture {
@@ -4059,7 +4060,7 @@ void* TESFurnitureTESContainerEntryAllocator::BSTScatterTableHeapAllocator_Alloc
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESFurniture
 
 // @f4 0x1403196c0
-namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSObjectInstanceExtra_TESBoundObject {
+namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra {
 struct Object
 {
     virtual void unknown000();
@@ -4089,21 +4090,21 @@ struct ArgList
     void* unknown008;
 };
 
-extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358_TESBoundObject_bool(void* context, ArgList* args, void* value, bool flag);
+extern "C" void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358(void* context, ArgList* args, void* value, bool flag);
 
-void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSObjectInstanceExtra_TESBoundObject(void* owner, Object* object, void* context, void* value)
+void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra(void* owner, Object* object, void* context, void* value)
 {
     ArgList args;
     args.unknown000 = &object;
     args.unknown008 = &value;
-    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358_TESBoundObject_bool(context, &args, value, true);
+    BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_dbb91358(context, &args, value, true);
     if (object != 0)
         object->unknown090(value);
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSObjectInstanceExtra_TESBoundObject
+}   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_BGSObjectInstanceExtra
 
 // @f4 0x140319720
-namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSMod_Property_Mod_TESBoundObject_u_int {
+namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod {
 struct Object
 {
     uint64_t unk00;
@@ -4139,7 +4140,7 @@ typedef void (*Callback)(Target* target, Object* entry, void* context, bool flag
 
 extern Callback BGSMod_Property_Bridge_TESFurniture_InstanceData_PropertyA[];
 
-void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSMod_Property_Mod_TESBoundObject_u_int(void* unused, Target* target, Object* entries, void* context, uint32_t count)
+void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod(void* unused, Target* target, Object* entries, void* context, uint32_t count)
 {
     Object* entry = entries;
     for (uint32_t i = 0; i < count; ++i)
@@ -4158,7 +4159,7 @@ void BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSMod_Prop
     if (target != 0)
         target->unk90(context);
 }
-}   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_void_BGSMod_Property_Mod_TESBoundObject_u_int
+}   // namespace ns_BGSMod_Property_Bridge_TESFurniture_InstanceData_ApplyMods_Mod
 
 // @f4 0x1403197c0
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Clear_TESFurniture {
@@ -4213,7 +4214,7 @@ void NiCamera::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear(
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_Clear
 
 // @f4 0x140319820
-namespace ns_BSTArray_Clear_TESFurniture {
+namespace ns_BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -4224,10 +4225,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_TESFurniture(bool enable);
+    void BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_TESFurniture(bool enable)
+void NiCamera::BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -4236,7 +4237,7 @@ void NiCamera::BSTArray_Clear_TESFurniture(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESFurniture
+}   // namespace ns_BSTArray_Clear_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x140319850
 namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_Clear {
@@ -4287,12 +4288,12 @@ struct NiPoint3 {
     NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 class BGSKeyword;
 
 class BSFurnitureMarker {
 public:
-    BSFurnitureMarker() : offset(NiPoint3_ZERO_2), keyword(nullptr), flags(0), markerIndex(-1) {}
+    BSFurnitureMarker() : offset(NiPoint3_ZERO), keyword(nullptr), flags(0), markerIndex(-1) {}
 
     NiPoint3 offset;
     BGSKeyword* keyword;
@@ -4390,7 +4391,7 @@ void BSTScatterTableHeapAllocator_Deallocate_TESFurniture(void*, void* block)
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESFurniture
 
 // @f4 0x140319a80
-namespace ns_BSTScatterTableKernel_GetAt_TESFurniture_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2 {
 struct TableEntry {
     uint64_t key;
     uint64_t value;
@@ -4403,10 +4404,10 @@ struct HashTable {
     uint64_t unk08;
     TableEntry* sentinel;
 
-    TableEntry* BSTScatterTableKernel_GetAt_TESFurniture_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESFurniture_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
         TableEntry* entry = &table[hash & (capacity - 1)];
@@ -4423,11 +4424,11 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_TESFurniture_2(TableEntry* ta
     }
     return res;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESFurniture_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESFurniture_TESContainer_TESFurniture_2
 
 // @f4 0x140319ae0
-namespace ns_BSTScatterTableBase_GetAtImpl_TESFurniture_TESContainer {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+namespace ns_BSTScatterTableBase_GetAtImpl_TESFurniture {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
 struct HashEntry {
@@ -4447,10 +4448,10 @@ struct HashTable {
     HashEntry *buckets;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_TESFurniture_TESContainer(HashTable *table, const void **key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_TESFurniture(HashTable *table, const void **key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -4476,7 +4477,7 @@ bool BSTScatterTableBase_GetAtImpl_TESFurniture_TESContainer(HashTable *table, c
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESFurniture_TESContainer
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESFurniture
 
 // @f4 0x140319b80
 namespace ns_ConcreteFormFactory_TESFurniture_42_GetFormID {
@@ -4853,13 +4854,13 @@ struct Handle {
     uint32_t value;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
 
 // Returns the handle for the key.
 uint32_t BSTScatterTableDefaultHashPolicy_TESFurniture_Hash(Context* context, Key** key)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&handle, *key, 0);
     return handle.value;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESFurniture_Hash
@@ -4894,7 +4895,7 @@ void Array::BSTArray_char_BSScrapArrayAllocator_InitialReserve(uint32_t count)
 }   // namespace ns_BSTArray_char_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x140319ea0
-namespace ns_BSTArray_InitialReserve_TESFurniture {
+namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -4909,21 +4910,21 @@ struct Array {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_TESFurniture(uint32_t count);
+    void BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TESFurniture(uint32_t count)
+void Array::BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 24);
 }
-}   // namespace ns_BSTArray_InitialReserve_TESFurniture
+}   // namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct
 
 // @f4 0x140319ee0
-namespace ns_BSTArray_InitialReserve_TESFurniture_2 {
+namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -4938,18 +4939,18 @@ struct Array {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_TESFurniture_2(uint32_t count);
+    void BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TESFurniture_2(uint32_t count)
+void Array::BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 20);
 }
-}   // namespace ns_BSTArray_InitialReserve_TESFurniture_2
+}   // namespace ns_BSTArray_InitialReserve_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x140319f20
 namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup {
@@ -4994,7 +4995,7 @@ void Cls::BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetu
 }   // namespace ns_BSTArray_BSFurnitureMarkerSaveStruct_BSScrapArrayAllocator_InitialSetup
 
 // @f4 0x140319f80
-namespace ns_BSTArray_InitialSetup_TESFurniture {
+namespace ns_BSTArray_InitialSetup_BSFurnitureMarkerSaveStruct_BeforeVersion125 {
 extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
 
@@ -5008,7 +5009,7 @@ void ResetAndReserveScrapArrayFor14ByteEntries(uint8_t* fields, uint32_t minimum
         entries->size = count;
     }
 }
-}   // namespace ns_BSTArray_InitialSetup_TESFurniture
+}   // namespace ns_BSTArray_InitialSetup_BSFurnitureMarkerSaveStruct_BeforeVersion125
 
 // @f4 0x14031a000
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Insert {
@@ -5083,11 +5084,11 @@ void TESFurniture_EntryPointDataArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_TESFurniture_EntryPointData_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x14031a0e0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESFurniture_TESContainer {
-void BSTScatterTableKernel_NoOpFunctor_TESFurniture_TESContainer()
+namespace ns_BSTScatterTableKernel_NoOpFunctor_TESFurniture {
+void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESFurniture_TESContainer
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESFurniture
 
 // @f4 0x14031a0f0
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {
@@ -5617,11 +5618,11 @@ unsigned char BGSMod_Attachment_Mod_QTarget(void* self, void* a2)
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESFurniture {
 // src: reasoned name
 
-extern unsigned char BSTScatterTableKernel_deadbeef_73[];
+extern unsigned char BSTScatterTableKernel_deadbeef_TESFurniture[];
 
 void* BSTScatterTableKernel_QTerminatorAddr_TESFurniture()
 {
-    return BSTScatterTableKernel_deadbeef_73;
+    return BSTScatterTableKernel_deadbeef_TESFurniture;
 }
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESFurniture
 
@@ -5666,8 +5667,8 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_TESFurniture_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+extern bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
@@ -5717,8 +5718,8 @@ void BSTScatterTableBase_Rehash_TESFurniture(unsigned char* table)
         for (uint32_t remaining = oldCapacity; remaining--; ++slot) {
             if (slot->next) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_TESFurniture_2(table, entries, hash, slot->item);
+                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
+                BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5769,7 +5770,7 @@ struct UnkOwner
     UnkTable table;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTScatterTableKernel_ConditionalRemoveAt_TESFurniture(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_TESFurniture(UnkOwner* owner, uint64_t* key)
@@ -5777,7 +5778,7 @@ void BSTHashMapBase_Remove_TESFurniture(UnkOwner* owner, uint64_t* key)
     UnkTable* table = &owner->table;
     uint32_t hash;
     bool result;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_TESFurniture(table, table->unk20, hash, key, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESFurniture
@@ -5801,21 +5802,21 @@ struct HashedNameTable
     void* buckets;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned* hashOut, const char* name, int flags);
+extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
 extern void BSTScatterTableKernel_ConditionalRemoveAt_TESFurniture(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(HashedNameTable* table, const char** name)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *name, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *name, 0);
     bool inserted;
     BSTScatterTableKernel_ConditionalRemoveAt_TESFurniture(table, table->buckets, hash, name, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESFurniture
 
 // @f4 0x14031a490
-namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_2 {
+namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAllocator {
 struct HashEntry
 {
     uint64_t key;
@@ -5833,9 +5834,9 @@ struct HashTable
 };
 
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESFurniture(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-bool BSTScatterTableKernel_SetAt_TESFurniture_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
     if (entries) {
@@ -5847,7 +5848,7 @@ bool BSTScatterTableKernel_SetAt_TESFurniture_2(HashTable* table, HashEntry* ent
         } else {
             HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESFurniture(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -5866,10 +5867,10 @@ bool BSTScatterTableKernel_SetAt_TESFurniture_2(HashTable* table, HashEntry* ent
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_BSTScatterTableHeapAllocator
 
 // @f4 0x14031a5e0
-namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer {
+namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -5879,20 +5880,119 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESFurniture(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_TESFurniture(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESFurniture(map, map->entries, keyHash, key, value, &result))
+    while (!BSTScatterTableKernel_SetAt_TESFurniture_TESContainer_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
         BSTScatterTableBase_Rehash_TESFurniture(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESFurniture_TESContainer_BSTScatterTableHeapAllocator
+
+// @f4 0x14031a6a0
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x14031a6a0 (function name, parameter name)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
+
+// The heap allocator's two accessors, which BSTArray.h declares, with the bodies of the game's own copies
+// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the size, 0x20, and the destructor; its members are not used here); a private stand-in until
+// include/ has it
+class BSFurnitureMarker
+{
+public:
+    ~BSFurnitureMarker() {}
+
+private:
+    uint8_t unknown000[0x20];
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: SetSize, Clear, ConstructDefaultItems,
+// DestructItems and their parameters); Clear and DestructItems with their bodies as the template defines them
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    bool SetSize(unsigned int aiNewSize);
+
+    void Clear(bool abFreeMemory)
+    {
+        T* item = static_cast<T*>(this->QBuffer());
+        if (item)
+        {
+            unsigned int count = size;
+            for (unsigned int i = 0; i < count; ++i)
+            {
+                item->~T();
+                ++item;
+            }
+            if (abFreeMemory)
+                this->Deallocate();
+            size = 0;
+        }
+    }
+
+private:
+    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
+
+    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            item->~T();
+            ++item;
+        }
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member; the body is the template's for this element and allocator. Size 0 empties the array; a
+// larger size than the block holds grows the block first (a first allocation or a reallocation that keeps the items)
+// and fails without changing the size when it cannot; new items are default-constructed, removed ones destroyed.
+template <>
+bool BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>::SetSize(unsigned int aiNewSize)
+{
+    bool result = true;
+    if (aiNewSize == 0)
+    {
+        Clear(false);
+    }
+    else if (aiNewSize == size)
+    {
+        result = true;
+    }
+    else if (aiNewSize > QAllocSize())
+    {
+        if (QAllocSize() == 0)
+            result = Allocate(aiNewSize, sizeof(BSFurnitureMarker));
+        else
+            result = Reallocate(aiNewSize, size, 0, 0, sizeof(BSFurnitureMarker));
+        if (result)
+            ConstructDefaultItems(size, aiNewSize - size);
+    }
+    else if (aiNewSize < size)
+    {
+        DestructItems(aiNewSize, size - aiNewSize);
+    }
+    else
+    {
+        ConstructDefaultItems(size, aiNewSize - size);
+    }
+    if (result)
+        size = aiNewSize;
+    return result;
+}
+}   // namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1429c3650
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFurniture {
@@ -5941,64 +6041,64 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESFurniture
 
 // @f4 0x1429c36e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture
 
 // @f4 0x1429c36f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture
 
 // @f4 0x1429c3700
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture
 
 // @f4 0x1429c3710
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture
 
 // @f4 0x1429c3720
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture
 
 // @f4 0x1429c3730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture
 
 // @f4 0x1429c3740
 namespace ns_init_AllFurnitureContainersMap {
@@ -6012,14 +6112,14 @@ void* init_AllFurnitureContainersMap(void) {
 
 // @f4 0x1429c3750
 namespace ns_init_CantWaitKeyword_DO {
-extern unsigned char CantWaitKeyword_DO_2[];
+extern unsigned char CantWaitKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_CantWaitKeyword_DO();
 
 void init_CantWaitKeyword_DO()
 {
-    BGSDefaultObject_ctor(CantWaitKeyword_DO_2, "FurnitureCantWaitKeyword_DO", 4, "Keyword to indicate furniture in which an actor can't pass time.");
+    BGSDefaultObject_ctor(CantWaitKeyword_DO, "FurnitureCantWaitKeyword_DO", 4, "Keyword to indicate furniture in which an actor can't pass time.");
     atexit_atonexit(atexit_CantWaitKeyword_DO);
 }
 }   // namespace ns_init_CantWaitKeyword_DO
@@ -6064,11 +6164,11 @@ void init_DetectWhileSleepingKeywordDO_SC()
 // @f4 0x1429c3810
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFurniture {
 extern unsigned char EmptyIdentifierSC_TESFurniture[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESFurniture()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESFurniture, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESFurniture, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFurniture
 
@@ -6076,24 +6176,24 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESFurniture()
 namespace ns_init_FURNregister {
 extern unsigned char FURNregister[];
 void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
-void GetComponentsFURN_TESForm_u_int();
+void GetComponentsFURN();
 
 void init_FURNregister()
 {
-    RegisterComponentAccessFunction_ctor(FURNregister, 0x2a, GetComponentsFURN_TESForm_u_int);
+    RegisterComponentAccessFunction_ctor(FURNregister, 0x2a, GetComponentsFURN);
 }
 }   // namespace ns_init_FURNregister
 
 // @f4 0x1429c3840
 namespace ns_init_FurnitureAllowPerspectiveSwitchAfterSitting_DO {
-extern unsigned char FurnitureAllowPerspectiveSwitchAfterSitting_DO_2[];
+extern unsigned char FurnitureAllowPerspectiveSwitchAfterSitting_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO();
 
 void init_FurnitureAllowPerspectiveSwitchAfterSitting_DO()
 {
-    BGSDefaultObject_ctor(FurnitureAllowPerspectiveSwitchAfterSitting_DO_2, "FurnitureAllowPerspectiveSwitchAfterSitting_DO", 4, "Furnitures with this keyword will allow perspective switching, even if the furniture is marked as 1st/3rd Only");
+    BGSDefaultObject_ctor(FurnitureAllowPerspectiveSwitchAfterSitting_DO, "FurnitureAllowPerspectiveSwitchAfterSitting_DO", 4, "Furnitures with this keyword will allow perspective switching, even if the furniture is marked as 1st/3rd Only");
     atexit_atonexit(atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO);
 }
 }   // namespace ns_init_FurnitureAllowPerspectiveSwitchAfterSitting_DO
@@ -6198,14 +6298,14 @@ void init_KeywordPlayerShouldPathToFurnitureDO_SC()
 
 // @f4 0x1429c3a40
 namespace ns_init_LinkedWorkbenchContainer_DO {
-extern unsigned char LinkedWorkbenchContainer_DO_2[];
+extern unsigned char LinkedWorkbenchContainer_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_LinkedWorkbenchContainer_DO();
 
 void init_LinkedWorkbenchContainer_DO()
 {
-    BGSDefaultObject_ctor(LinkedWorkbenchContainer_DO_2, "LinkedWorkbenchContainer_DO", 4, "The container we should use in addition to this workbench's container as an item source.");
+    BGSDefaultObject_ctor(LinkedWorkbenchContainer_DO, "LinkedWorkbenchContainer_DO", 4, "The container we should use in addition to this workbench's container as an item source.");
     atexit_atonexit(atexit_LinkedWorkbenchContainer_DO);
 }
 }   // namespace ns_init_LinkedWorkbenchContainer_DO
@@ -6214,7 +6314,7 @@ void init_LinkedWorkbenchContainer_DO()
 namespace ns_init_WorkbenchChemlabKeyword_DO {
 struct DefaultObject;
 // The global BGSDefaultObject and its at-exit destructor.
-extern DefaultObject WorkbenchChemlabKeyword_DO_2;
+extern DefaultObject WorkbenchChemlabKeyword_DO;
 void atexit_WorkbenchChemlabKeyword_DO();
 // BGSDefaultObject constructor (name, form type, description).
 void BGSDefaultObject_ctor(DefaultObject* object, const char* name, uint8_t formType, const char* description);
@@ -6223,21 +6323,21 @@ int atexit_atonexit(void (*function)());
 // src: string "WorkbenchChemlabKeyword_DO" - static initializer of that default object.
 void init_WorkbenchChemlabKeyword_DO()
 {
-    BGSDefaultObject_ctor(&WorkbenchChemlabKeyword_DO_2, "WorkbenchChemlabKeyword_DO", 4, "Keyword indicating a workbench used for making chems.");
+    BGSDefaultObject_ctor(&WorkbenchChemlabKeyword_DO, "WorkbenchChemlabKeyword_DO", 4, "Keyword indicating a workbench used for making chems.");
     atexit_atonexit(atexit_WorkbenchChemlabKeyword_DO);
 }
 }   // namespace ns_init_WorkbenchChemlabKeyword_DO
 
 // @f4 0x1429c3ac0
 namespace ns_init_WorkbenchCookingKeyword_DO {
-extern unsigned char WorkbenchCookingKeyword_DO_2[];
+extern unsigned char WorkbenchCookingKeyword_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_WorkbenchCookingKeyword_DO();
 
 void init_WorkbenchCookingKeyword_DO()
 {
-    BGSDefaultObject_ctor(WorkbenchCookingKeyword_DO_2, "WorkbenchCookingKeyword_DO", 4, "Keyword indicating a workbench used for cooking food.");
+    BGSDefaultObject_ctor(WorkbenchCookingKeyword_DO, "WorkbenchCookingKeyword_DO", 4, "Keyword indicating a workbench used for cooking food.");
     atexit_atonexit(atexit_WorkbenchCookingKeyword_DO);
 }
 }   // namespace ns_init_WorkbenchCookingKeyword_DO
@@ -6364,12 +6464,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -6381,58 +6481,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESFurniture
 
 // @f4 0x142b63e40
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESFurniture
 
 // @f4 0x142b63e50
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESFurniture
 
 // @f4 0x142b63e60
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESFurniture
 
 // @f4 0x142b63e70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESFurniture
 
 // @f4 0x142b63e80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESFurniture
 
 // @f4 0x142b63e90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESFurniture_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESFurniture
 
 // @f4 0x142b63ea0
 namespace ns_atexit_AllFurnitureContainersMap {
@@ -6448,10 +6548,10 @@ void atexit_AllFurnitureContainersMap() { BSTScatterTableBase_dtor_TESFurniture(
 namespace ns_atexit_CantWaitKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char CantWaitKeyword_DO_2;
+extern char CantWaitKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_CantWaitKeyword_DO() { BGSDefaultObject_dtor(&CantWaitKeyword_DO_2); }
+void atexit_CantWaitKeyword_DO() { BGSDefaultObject_dtor(&CantWaitKeyword_DO); }
 }   // namespace ns_atexit_CantWaitKeyword_DO
 
 // @f4 0x142b63ec0
@@ -6468,10 +6568,10 @@ void atexit_DetectWhileSleepingKeywordDO_SC() { BGSDefaultObject_dtor(&DetectWhi
 namespace ns_atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char FurnitureAllowPerspectiveSwitchAfterSitting_DO_2;
+extern char FurnitureAllowPerspectiveSwitchAfterSitting_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO() { BGSDefaultObject_dtor(&FurnitureAllowPerspectiveSwitchAfterSitting_DO_2); }
+void atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO() { BGSDefaultObject_dtor(&FurnitureAllowPerspectiveSwitchAfterSitting_DO); }
 }   // namespace ns_atexit_FurnitureAllowPerspectiveSwitchAfterSitting_DO
 
 // @f4 0x142b63ee0
@@ -6548,28 +6648,28 @@ void atexit_KeywordPlayerShouldPathToFurnitureDO_SC() { BGSDefaultObject_dtor(&K
 namespace ns_atexit_LinkedWorkbenchContainer_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char LinkedWorkbenchContainer_DO_2;
+extern char LinkedWorkbenchContainer_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_LinkedWorkbenchContainer_DO() { BGSDefaultObject_dtor(&LinkedWorkbenchContainer_DO_2); }
+void atexit_LinkedWorkbenchContainer_DO() { BGSDefaultObject_dtor(&LinkedWorkbenchContainer_DO); }
 }   // namespace ns_atexit_LinkedWorkbenchContainer_DO
 
 // @f4 0x142b63f60
 namespace ns_atexit_WorkbenchChemlabKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkbenchChemlabKeyword_DO_2;
+extern char WorkbenchChemlabKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkbenchChemlabKeyword_DO() { BGSDefaultObject_dtor(&WorkbenchChemlabKeyword_DO_2); }
+void atexit_WorkbenchChemlabKeyword_DO() { BGSDefaultObject_dtor(&WorkbenchChemlabKeyword_DO); }
 }   // namespace ns_atexit_WorkbenchChemlabKeyword_DO
 
 // @f4 0x142b63f70
 namespace ns_atexit_WorkbenchCookingKeyword_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char WorkbenchCookingKeyword_DO_2;
+extern char WorkbenchCookingKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_WorkbenchCookingKeyword_DO() { BGSDefaultObject_dtor(&WorkbenchCookingKeyword_DO_2); }
+void atexit_WorkbenchCookingKeyword_DO() { BGSDefaultObject_dtor(&WorkbenchCookingKeyword_DO); }
 }   // namespace ns_atexit_WorkbenchCookingKeyword_DO

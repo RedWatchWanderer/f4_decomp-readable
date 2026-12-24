@@ -329,7 +329,7 @@ namespace Scaleform
         };
 
         // The function-name string the library's state check passes has no name in the shared map.
-        extern const char string_2477[];
+        extern const char str_Scaleform_Render_ShaderHAL_class_Scalefo[];
         // The function-local "warned" flag of the once-only warning has no name in the shared map.
         extern bool Scaleform_Render_ShaderHAL_warned_2;
 
@@ -479,7 +479,7 @@ namespace Scaleform
         template <>
         void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::PushBlendMode(BlendPrimitive* prim)
         {
-            if (!checkState(HS_InDisplay, string_2477))
+            if (!checkState(HS_InDisplay, str_Scaleform_Render_ShaderHAL_class_Scalefo))
                 return;
 
             BlendMode mode = prim->GetBlendMode();

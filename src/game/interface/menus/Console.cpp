@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/Console in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -6,30 +7,32 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <type_traits>
+#include "BSTArray_inst.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <stdarg.h>
+#include <xmmintrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
 // @f4 0x14125a680
-namespace ns_lambda_3917b636_operator_call_Console {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Console_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_Console(unsigned int* apValue, void** appObject)
+bool Console_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_Console
+}   // namespace ns_Console_lambda_3917b636_operator_call
 
 // @f4 0x14125a6d0
-namespace ns_lambda_4b841932_operator_call_Console {
+namespace ns_Console_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -37,23 +40,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_Console(void* context, ManagedObject* const& object)
+bool Console_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_Console
+}   // namespace ns_Console_lambda_4b841932_operator_call
 
 // @f4 0x14125b370
 namespace ns_Console_MapCodeObjectFunctions {
@@ -90,23 +93,23 @@ struct ConsoleMessage
 };
 
 extern const void* const ConsoleData_vftable[];
-extern MessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern MessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern bool Console_bCreated;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 const FixedString* InterfaceStrings_QConsole();
 void UIMessageQueue_AddMessage(MessageQueue* queue, const FixedString* menu, uint32_t type);
 void UIMessageQueue_AddMessage_ConsoleData(MessageQueue* queue, const FixedString* menu, uint32_t type,
                    ConsoleMessage** message);
-void UIMessage_ctor_void(ConsoleMessage* message);
+void UIMessage_ctor(ConsoleMessage* message);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline ConsoleMessage* ConsoleMessage::Initialize()
 {
-    UIMessage_ctor_void(this);
+    UIMessage_ctor(this);
     action = 5;
     dispatch = ConsoleData_vftable;
     commandText = 0;
@@ -133,13 +136,13 @@ struct AllocationContextScope
 
     void Enter(int32_t replacement)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = replacement;
+        previous = etMemContextS;
+        etMemContextS = replacement;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -151,9 +154,9 @@ void Console_SetTargetREFR(const uint32_t* commandId)
 
     if (!initialized)
     {
-        MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+        MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(queue, InterfaceStrings_QConsole(), 1);
-        queue = BSTSingletonSDMBase_pinstanceS_35;
+        queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         UIMessageQueue_AddMessage(queue, InterfaceStrings_QConsole(), 3);
         Console_bCreated = true;
     }
@@ -164,7 +167,7 @@ void Console_SetTargetREFR(const uint32_t* commandId)
     const uint32_t id = *commandId;
     ConsoleMessage* message = command;
     command->commandId = id;
-    MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+    MessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage_ConsoleData(queue, InterfaceStrings_QConsole(), 0, &message);
     if (message)
         message->Destroy();
@@ -225,7 +228,7 @@ struct PickRefNotActorTest
 };
 
 // RemoveAllEqual<BSPointerHandle<TESObjectREFR>, lambda, BSTArrayHeapAllocator, int>: removes the handles whose test result equals the value
-void RemoveAllEqual_Console(BSTArray<BSPointerHandle<TESObjectREFR> >& arArray, const int& aiValue, const PickRefNotActorTest& arTest) throw();
+void RemoveAllEqual_TESObjectREFR(BSTArray<BSPointerHandle<TESObjectREFR> >& arArray, const int& aiValue, const PickRefNotActorTest& arTest) throw();
 
 extern BSTArray<BSPointerHandle<TESObjectREFR> > Console_ConsolePickRefs;   // the references the console can pick
 extern BSPointerHandle<TESObjectREFR> Console_hPickRef;               // the currently picked reference
@@ -247,7 +250,7 @@ BSPointerHandle<TESObjectREFR> Console::PickNextRef(bool abActorsOnly)
     CalculateConsolePickRefs();
     unsigned int uiNext = 0;
     if (abActorsOnly)
-        RemoveAllEqual_Console(Console_ConsolePickRefs, 0, PickRefNotActorTest());
+        RemoveAllEqual_TESObjectREFR(Console_ConsolePickRefs, 0, PickRefNotActorTest());
     const unsigned int uiSize = Console_ConsolePickRefs.size;
     BSPointerHandle<TESObjectREFR> hPicked;
     if (uiSize)
@@ -270,7 +273,7 @@ BSPointerHandle<TESObjectREFR> Console::PickNextRef(bool abActorsOnly)
 
 // @f4 0x14125bde0
 namespace ns_Console_CreateConsoleMenu {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_35;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" uint8_t Console_bCreated;
 extern "C" void* InterfaceStrings_QConsole();
 extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
@@ -280,10 +283,10 @@ extern "C" void Console_CreateConsoleMenu()
     if (Console_bCreated != 0) {
         return;
     }
-    void* rbx = BSTSingletonSDMBase_pinstanceS_35;
+    void* rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* rax = InterfaceStrings_QConsole();
     UIMessageQueue_AddMessage(rbx, rax, 1);
-    rbx = BSTSingletonSDMBase_pinstanceS_35;
+    rbx = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     rax = InterfaceStrings_QConsole();
     UIMessageQueue_AddMessage(rbx, rax, 3);
     Console_bCreated = 1;
@@ -301,11 +304,11 @@ void Console_ToggleOpenConsoleToggles()
 // @f4 0x14125be60
 namespace ns_Console_InitSDM {
 // src: PC_PDB_2019 0x14125be60
-extern "C" void ReadConsoleFiles_char(uint32_t unused);
+extern "C" void ReadConsoleFiles(uint32_t unused);
 extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
 extern "C" void* MemoryManager_Allocate(void* buffer, uint64_t size, uint32_t align, bool zero);
 extern "C" void* ScriptCompiler_ctor(void* self);
-extern void* BSTSingletonSDMBase_pinstanceS_304;
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 extern void* BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
 extern uint32_t cBuffer_8_Console;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -315,11 +318,11 @@ extern uint8_t ConsoleHotkeyManager_vftable[];
 
 void Console_InitSDM()
 {
-    ReadConsoleFiles_char(0);
-    if (!BSTSingletonSDMBase_pinstanceS_304) {
+    ReadConsoleFiles(0);
+    if (!BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager) {
         cBuffer_8_Console = 0xffffffff;
         BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = (void*)ConsoleHotkeyManager_vftable;
-        BSTSingletonSDMBase_pinstanceS_304 = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
+        BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 1, 0, false);
@@ -338,7 +341,7 @@ void ScriptCompiler_dtor(char*);
 extern char ConsoleHotkeyManager_vftable[];
 extern char* Console_pVMBridge;
 extern char* Console_pCompiler;
-extern char* BSTSingletonSDMBase_pinstanceS_304;
+extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void Console_KillSDM()
@@ -348,10 +351,10 @@ void Console_KillSDM()
         char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*)>(value1))[3](value1);
     }
-    char* value4 = BSTSingletonSDMBase_pinstanceS_304;
+    char* value4 = BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
     if (value4 != 0) {
         *reinterpret_cast<char**>(value4) = ConsoleHotkeyManager_vftable;
-        BSTSingletonSDMBase_pinstanceS_304 = 0;
+        BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = 0;
     }
     char* value5 = Console_pCompiler;
     if (value5 != 0) {
@@ -367,13 +370,13 @@ void Console_KillSDM()
 
 // @f4 0x14125bf90
 namespace ns_Console_ProcessHotkeyManagerInput {
-extern void* BSTSingletonSDMBase_pinstanceS_120;
-extern void* BSTSingletonSDMBase_pinstanceS_304;
+extern void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 void BSInputEventQueue_StartInputProcessing(void*, void*);
 
 void Console_ProcessHotkeyManagerInput()
 {
-    BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_120, BSTSingletonSDMBase_pinstanceS_304);
+    BSInputEventQueue_StartInputProcessing(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager);
 }
 }   // namespace ns_Console_ProcessHotkeyManagerInput
 
@@ -388,36 +391,36 @@ void* Console_GetVMBridge()
 }   // namespace ns_Console_GetVMBridge
 
 // @f4 0x14125d6c0
-namespace ns_lambda_60711d3d_operator_call {
+namespace ns_Console_lambda_60711d3d_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_60711d3d_operator_call(Target** slot)
+int Console_lambda_60711d3d_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_60711d3d_operator_call
+}   // namespace ns_Console_lambda_60711d3d_operator_call
 
 // @f4 0x14125d6f0
-namespace ns_lambda_0b2bd252_operator_call {
+namespace ns_Console_lambda_0b2bd252_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_0b2bd252_operator_call(Target** slot)
+int Console_lambda_0b2bd252_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_0b2bd252_operator_call
+}   // namespace ns_Console_lambda_0b2bd252_operator_call
 
 // @f4 0x14125d710
 namespace ns_GetNextWord {
 bool BSStringUtilities_IsWhitespace(char c);
 
-bool GetNextWord_char_char_char_char_bool(const char** cursor, char* out, const char* delimiters, const char* limit, bool skipSpaces)
+bool GetNextWord(const char** cursor, char* out, const char* delimiters, const char* limit, bool skipSpaces)
 {
     while (skipSpaces && BSStringUtilities_IsWhitespace(**cursor))
         ++*cursor;
@@ -439,7 +442,7 @@ bool GetNextWord_char_char_char_char_bool(const char** cursor, char* out, const 
 }   // namespace ns_GetNextWord
 
 // @f4 0x14125d850
-namespace ns_FindMacro_char {
+namespace ns_FindMacro_Console {
 struct NamedEntry
 {
     const char* name;
@@ -451,54 +454,124 @@ struct NamedEntry
     }
 };
 
-extern NamedEntry* ConsoleMacroArray_2;
+extern NamedEntry* ConsoleMacroArray;
 extern uint32_t ConsoleMacroArray_iSize;
 
-uint32_t FindMacro_char(const char* name)
+uint32_t FindMacro_Console(const char* name)
 {
     uint32_t found = UINT32_MAX;
     const uint32_t count = ConsoleMacroArray_iSize;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
     {
-        if (_stricmp(ConsoleMacroArray_2[index].Name(), name) == 0)
+        if (_stricmp(ConsoleMacroArray[index].Name(), name) == 0)
             found = index;
     }
     return found;
 }
-}   // namespace ns_FindMacro_char
+}   // namespace ns_FindMacro_Console
 
 // @f4 0x14125d8e0
-namespace ns_lambda_bdaf523c_operator_call {
+namespace ns_Console_lambda_bdaf523c_operator_call {
 // Default comparison name when the record does not supply one.
-extern char string_2[];
+extern char str_empty[];
 
-bool lambda_bdaf523c_operator_call(void* owner, const char** name, const char* compare)
+bool Console_lambda_bdaf523c_operator_call(void* owner, const char** name, const char* compare)
 {
-    const char* actual = *name ? *name : string_2;
+    const char* actual = *name ? *name : str_empty;
     return _stricmp(actual, compare) == 0;
 }
-}   // namespace ns_lambda_bdaf523c_operator_call
+}   // namespace ns_Console_lambda_bdaf523c_operator_call
 
 // @f4 0x14125d910
-namespace ns_lambda_bdaf523c_helper_func_cdecl {
-extern char string_2[];
+namespace ns_Console_lambda_bdaf523c_helper_func_cdecl {
+extern char str_empty[];
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool lambda_bdaf523c_helper_func_cdecl(char* arg0)
+bool Console_lambda_bdaf523c_helper_func_cdecl(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = value1 != 0 ? value1 : string_2;
+    char* value2 = value1 != 0 ? value1 : str_empty;
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
     bool value4 = result3 == 0;
     return value4;
 }
-}   // namespace ns_lambda_bdaf523c_helper_func_cdecl
+}   // namespace ns_Console_lambda_bdaf523c_helper_func_cdecl
+
+// @f4 0x14125d950
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_FindMacro_bool {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x14125d950 (function name, parameters)
+// src: PDB 1.10.155 (ConsoleMacro and BSStringT layouts)
+
+namespace
+{
+
+struct ConsoleMacroString
+{
+    const char* QString() const { return pString ? pString : ""; }
+
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
+};
+
+class ConsoleMacro
+{
+public:
+    const char* QMacro() const { return Macro.QString(); }
+    bool QCommand() const { return bCommand; }
+
+    ConsoleMacroString Macro;
+    ConsoleMacroString Text;
+    int32_t iArgumentCount;
+    int32_t iLineCount;
+    bool bCommand;
+    bool bDefault;
+};
+
+template <class T, class TFunctor, class TAllocator, class TFind>
+uint32_t Find(const BSTArray<T, TAllocator>& aArray, const TFind& aFind, uint32_t auiStartIndex, const TFunctor& aFunctor)
+{
+    uint32_t uiResult = static_cast<uint32_t>(-1);
+    const uint32_t uiCount = aArray.size;
+    for (uint32_t uiIndex = auiStartIndex; uiIndex < uiCount && uiResult == static_cast<uint32_t>(-1); ++uiIndex)
+    {
+        if (aFunctor(static_cast<const T*>(aArray.QBuffer())[uiIndex], aFind))
+        {
+            uiResult = uiIndex;
+        }
+    }
+    return uiResult;
+}
+
+}
+
+extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;
+
+namespace
+{
+
+// src: PC_PDB_2019 0x14125d950
+unsigned int FindMacro(const char* apMacro, bool abFindCommands)
+{
+    return Find(ConsoleMacroArray, apMacro, 0, [&abFindCommands](const ConsoleMacro& arMacro, const char* apName) -> bool {
+        return (abFindCommands || !arMacro.QCommand())
+            ? (_stricmp(arMacro.QCommand() ? arMacro.QMacro() + 1 : arMacro.QMacro(), apName) == 0)
+            : false;
+    });
+}
+
+}
+}   // namespace ns_FindMacro_bool
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x14125da20
-namespace ns_lambda_da4e898f_operator_call {
+namespace ns_Console_lambda_da4e898f_operator_call {
 // src: PC_PDB_2019 0x14125da20
-extern const char string_2[];
+extern const char str_empty[];
 
 // One console command entry: the command name, then a flag at +0x28 that says the
 // stored name carries a one-character prefix.
@@ -508,14 +581,14 @@ struct ConsoleCommand {
     bool bPrefixed;        // +0x28
 };
 
-bool lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, const ConsoleCommand* command, const char* name) {
+bool Console_lambda_da4e898f_operator_call(const bool* const* usePrefixPtr, const ConsoleCommand* command, const char* name) {
     return (!**usePrefixPtr && command->bPrefixed)
         ? false
         : (command->bPrefixed
-            ? _stricmp((command->pName ? command->pName : string_2) + 1, name) == 0
-            : _stricmp(command->pName ? command->pName : string_2, name) == 0);
+            ? _stricmp((command->pName ? command->pName : str_empty) + 1, name) == 0
+            : _stricmp(command->pName ? command->pName : str_empty, name) == 0);
 }
-}   // namespace ns_lambda_da4e898f_operator_call
+}   // namespace ns_Console_lambda_da4e898f_operator_call
 
 // @f4 0x14125daa0
 namespace ns_FindHotkey {
@@ -585,46 +658,46 @@ uint32_t FindHotkey(const char* hotkey)
 }   // namespace ns_FindHotkey
 
 // @f4 0x14125db30
-namespace ns_lambda_e1b042e3_operator_call {
+namespace ns_Console_lambda_e1b042e3_operator_call {
 struct Name
 {
     const char* data;
 };
 
 // Case-insensitive comparison of a name (empty string when unset) against a C string.
-bool lambda_e1b042e3_operator_call(void* self, const Name* name, const char* other)
+bool Console_lambda_e1b042e3_operator_call(void* self, const Name* name, const char* other)
 {
     const char* text = name->data ? name->data : "";
     return _stricmp(text, other) == 0;
 }
-}   // namespace ns_lambda_e1b042e3_operator_call
+}   // namespace ns_Console_lambda_e1b042e3_operator_call
 
 // @f4 0x14125db60
-namespace ns_lambda_e1b042e3_helper_func_cdecl {
-extern char string_2[];
+namespace ns_Console_lambda_e1b042e3_helper_func_cdecl {
+extern char str_empty[];
 extern void* imp_stricmp;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool lambda_e1b042e3_helper_func_cdecl(char* arg0)
+bool Console_lambda_e1b042e3_helper_func_cdecl(char* arg0)
 {
     char* value1 = *reinterpret_cast<char**>(arg0);
-    char* value2 = value1 != 0 ? value1 : string_2;
+    char* value2 = value1 != 0 ? value1 : str_empty;
     uint32_t result3 = reinterpret_cast<uint32_t (*)(char*)>(imp_stricmp)(value2);
     bool value4 = result3 == 0;
     return value4;
 }
-}   // namespace ns_lambda_e1b042e3_helper_func_cdecl
+}   // namespace ns_Console_lambda_e1b042e3_helper_func_cdecl
 
 // @f4 0x14125e010
-namespace ns_ReadConsoleFile_char_char_bool {
+namespace ns_ReadConsoleFile_2 {
 extern uint8_t bUseConsoleHotkeys_uValue_str;        // console INI files are read at startup
 extern const char* sConsoleNetworkPath_uValue_str;    // folder the user INI files live in
-extern void* BSTSingletonSDMBase_pinstanceS_54;          // log the read result goes to
-extern char string_1001;           // message written when the file was read
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;          // log the read result goes to
+extern char str_Read_u_macros_hotkeys_from_console_INI_f;           // message written when the file was read
 
 int BSResource_GetModulePath(char* path, uint32_t size);
-int BSsprintf_char_u_int64_char(char* buffer, uint32_t size, const char* format, ...);
-int ReadConsoleFile_char_bool(const char* path, bool flag);
+int BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
+int ReadConsoleFile(const char* path, bool flag);
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 
 inline bool IsNullOrEmpty(const char* text)
@@ -633,7 +706,7 @@ inline bool IsNullOrEmpty(const char* text)
 }
 
 // Reads one console INI file: "<folder>/<name>" under the game folder, or the given path as it is.
-void ReadConsoleFile_char_char_bool(const char* fileName, const char* extra, bool flag)
+void ReadConsoleFile_2(const char* fileName, const char* extra, bool flag)
 {
     if (!bUseConsoleHotkeys_uValue_str)
         return;
@@ -645,49 +718,49 @@ void ReadConsoleFile_char_char_bool(const char* fileName, const char* extra, boo
     BSResource_GetModulePath(defaultPath, 0x104);
     const char* folder = extra && *extra ? sConsoleNetworkPath_uValue_str : "";
     const char* relative = IsNullOrEmpty(extra) ? defaultPath : extra;
-    BSsprintf_char_u_int64_char(fullPath, 0x104, "%s%s/%s", folder, relative, fileName);
+    BSsprintf_char_uint64(fullPath, 0x104, "%s%s/%s", folder, relative, fileName);
 
-    int count = ReadConsoleFile_char_bool(fullPath, flag);
-    if (!BSTSingletonSDMBase_pinstanceS_54)
+    int count = ReadConsoleFile(fullPath, flag);
+    if (!BSTSingletonSDMBase_pinstanceS_ConsoleLog)
         return;
     if (count)
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, &string_1001, count, fullPath);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, &str_Read_u_macros_hotkeys_from_console_INI_f, count, fullPath);
     else
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "Failed to read console INI file: %s", fullPath);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Failed to read console INI file: %s", fullPath);
 }
-}   // namespace ns_ReadConsoleFile_char_char_bool
+}   // namespace ns_ReadConsoleFile_2
 
 // @f4 0x14125e120
 namespace ns_ReadConsoleFiles {
 extern uint64_t sConsoleINIFile_uValue_str;
 extern uint64_t sConsoleDefaultINIFile_uValue_str;
-extern uint64_t ConsoleMacroArray_2;
+extern uint64_t ConsoleMacroArray;
 extern uint32_t ConsoleMacroArray_iSize;
 extern uint64_t ConsoleHotkeyArray_2;
 extern uint32_t ConsoleHotkeyArray_iSize;
-extern void ReadConsoleFile_char_char_bool(uint64_t, uint64_t, uint8_t);
+extern void ReadConsoleFile_2(uint64_t, uint64_t, uint8_t);
 extern void ConsoleHotkey_dtor(uint64_t);
 extern void ConsoleMacro_dtor(uint64_t);
 extern void BSTArrayHeapAllocator_Deallocate(uint64_t);
 extern uint64_t BSStringUtilities_IsWhitespace(uint64_t);
 
-void ReadConsoleFiles_char(uint8_t *argument1)
+void ReadConsoleFiles(uint8_t *argument1)
 {
   char value1;
   uint64_t value2;
   int64_t value3;
 
-  if (ConsoleMacroArray_2 != 0) {
+  if (ConsoleMacroArray != 0) {
     if (ConsoleMacroArray_iSize != 0) {
       value2 = (uint64_t)ConsoleMacroArray_iSize;
-      value3 = ConsoleMacroArray_2;
+      value3 = ConsoleMacroArray;
       do {
         ConsoleMacro_dtor((uint64_t)(value3));
         value3 = value3 + 0x30;
         value2 = value2 - 1;
       } while (value2 != 0);
     }
-    BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleMacroArray_2));
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(&ConsoleMacroArray));
     ConsoleMacroArray_iSize = 0;
   }
   if (ConsoleHotkeyArray_2 != 0) {
@@ -706,8 +779,8 @@ void ReadConsoleFiles_char(uint8_t *argument1)
   while ((argument1 != (uint8_t *)0x0 && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*argument1)), value1 != '\0'))) {
     argument1 = argument1 + 1;
   }
-  ReadConsoleFile_char_char_bool((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(argument1), (uint8_t)(1));
-  ReadConsoleFile_char_char_bool((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(argument1), (uint8_t)(0));
+  ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(argument1), (uint8_t)(1));
+  ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(argument1), (uint8_t)(0));
   return;
 }
 }   // namespace ns_ReadConsoleFiles
@@ -731,7 +804,7 @@ struct BSFile {
   void print(const char *text) { write(text, strlen(text)); }
 };
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
-extern void BSFile_ctor_char_NiFile_OpenMode_u_int64_bool(BSFile *, const char *, unsigned, size_t, bool);
+extern void BSFile_ctor_char(BSFile *, const char *, unsigned, size_t, bool);
 extern bool BSFile_Open(BSFile *, size_t, unsigned);
 extern void BSFile_dtor(BSFile *);
 template <class T> struct ConsoleList : BSTArrayHeapAllocator, BSTArrayBase {
@@ -756,36 +829,36 @@ struct ConsoleHotkey {
   char inputState[12];
   bool hidden;
 };
-extern ConsoleList<ConsoleMacro> ConsoleMacroArray_2;
+extern ConsoleList<ConsoleMacro> ConsoleMacroArray;
 extern ConsoleList<ConsoleHotkey> ConsoleHotkeyArray_2;
-extern const char string_1002[sizeof("[Macros]\r\n")];
-extern const char string_1003[sizeof("[Hotkeys]\r\n")];
+extern const char str_Macros[sizeof("[Macros]\r\n")];
+extern const char str_Hotkeys[sizeof("[Hotkeys]\r\n")];
 // src: console macro and hotkey INI section names
-void WriteConsoleFile_char(const char *filename) {
+void WriteConsoleFile(const char *filename) {
   char path[260];
   FormatTextBuffer(path, sizeof(path), "%s", filename);
   BSFile file;
-  BSFile_ctor_char_NiFile_OpenMode_u_int64_bool(&file, path, 1, 10240, false);
+  BSFile_ctor_char(&file, path, 1, 10240, false);
   if (file.methods->good(&file) && BSFile_Open(&file, 0, 0)) {
-    if (ConsoleMacroArray_2.size) {
-      char header[sizeof(string_1002)];
-      memcpy(header, string_1002, sizeof(header));
+    if (ConsoleMacroArray.size) {
+      char header[sizeof(str_Macros)];
+      memcpy(header, str_Macros, sizeof(header));
       file.print(header);
-      for (unsigned i = 0; i < ConsoleMacroArray_2.size; ++i) {
+      for (unsigned i = 0; i < ConsoleMacroArray.size; ++i) {
 
-        if (!ConsoleMacroArray_2[i].hidden) {
+        if (!ConsoleMacroArray[i].hidden) {
           char line[1024];
           FormatTextBuffer(line, sizeof(line), "%s=%s\r\n",
-                           ConsoleMacroArray_2[i].name.c_str(),
-                           ConsoleMacroArray_2[i].value.c_str());
+                           ConsoleMacroArray[i].name.c_str(),
+                           ConsoleMacroArray[i].value.c_str());
           file.print(line);
         }
       }
       file.write("\r\n", 2);
     }
     if (ConsoleHotkeyArray_2.size) {
-      char header[sizeof(string_1003)];
-      memcpy(header, string_1003, sizeof(header));
+      char header[sizeof(str_Hotkeys)];
+      memcpy(header, str_Hotkeys, sizeof(header));
       file.print(header);
       for (unsigned i = 0; i < ConsoleHotkeyArray_2.size; ++i) {
 
@@ -804,8 +877,174 @@ void WriteConsoleFile_char(const char *filename) {
 }
 }   // namespace ns_WriteConsoleFile
 
+// @f4 0x14125e510
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_ProcessMacros {
+// permuter: matched under flags: /O2 /GS- /MD /GR /fp:fast
+// src: PC_PDB_2019 0x14125e510 (`anonymous namespace'::ProcessMacros, Game/Interface/Menus/Console.cpp)
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+namespace BSStringUtilities {
+bool IsWhitespace(char acChar);
+}
+
+// The heap string the macro table stores (layout of BSStringT<char,-1,DynamicMemoryManagementPol>).
+// src: PC_PDB_2019 class layout BSStringT<char,-1,DynamicMemoryManagementPol>
+class ConsoleMacroString {
+public:
+    const char* QString() const { return pString ? pString : ""; }
+
+    char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
+};
+
+namespace {
+
+// src: PC_PDB_2019 class layout `anonymous-namespace'::ConsoleMacro
+class ConsoleMacro {
+public:
+    ConsoleMacroString Macro;
+    ConsoleMacroString Text;
+    int iArgumentCount;
+    int iLineCount;
+    bool bCommand;
+    bool bDefault;
+};
+
+}
+
+extern const char* pConsoleWordDelimiters;                                   // pConsoleWordDelimiters
+extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray; // the console's macro table
+
+// Index of the first item from aiStartIndex on that the functor accepts, or 0xffffffff.
+// src: PC_PDB_2019 0x1412603d0 (Find, bscore/bstarrayalg.h)
+template <class T, class Functor, class Allocator, class Value>
+inline unsigned int Find(const BSTArray<T, Allocator>& arArray, const Value& arValue, unsigned int aiStartIndex,
+                         const Functor& arFunctor)
+{
+    unsigned int uiIndex = 0xffffffff;
+    const unsigned int uiSize = arArray.size;
+    for (unsigned int i = aiStartIndex; i < uiSize && uiIndex == 0xffffffff; ++i) {
+        if (arFunctor(static_cast<const T*>(arArray.QBuffer())[i], arValue))
+            uiIndex = i;
+    }
+    return uiIndex;
+}
+
+// Copies the next word of the input (up to a delimiter, or apEnd) into apOutput and moves the input past it.
+// src: PC_PDB_2019 0x14125d710 (`anonymous namespace'::GetNextWord)
+// @f4-second-body 0x14125d710
+uint8_t GetNextWord(const char*& arpInput, char* apOutput, const char* apDelimiters, const char* apEnd, bool abSkipWhitespace)
+{
+    while (abSkipWhitespace && BSStringUtilities::IsWhitespace(*arpInput))
+        ++arpInput;
+    const char* pDelimiter = strpbrk(arpInput, apDelimiters);
+    if (apEnd && (apEnd < pDelimiter || !pDelimiter))
+        pDelimiter = apEnd;
+    int iLength = pDelimiter ? static_cast<int>(pDelimiter - arpInput) : static_cast<int>(strlen(arpInput));
+    iLength = iLength > 1023 ? 1023 : (iLength < 0 ? 0 : iLength);
+    size_t uiLength = iLength;
+    strncpy_s(apOutput, uiLength + 1, arpInput, uiLength);
+    apOutput[uiLength] = '\0';
+    arpInput = pDelimiter ? pDelimiter + 1 : arpInput + uiLength;
+    return pDelimiter || iLength > 0;
+}
+
+// Index of the macro named apMacro; command macros (stored with a prefix character) only when abFindCommands.
+// src: PC_PDB_2019 0x14125d950 (`anonymous namespace'::FindMacro)
+// @f4-second-body 0x14125d950
+unsigned int FindMacro_bool(const char* apMacro, bool abFindCommands)
+{
+    return Find(ConsoleMacroArray, apMacro, 0, [&abFindCommands](const ConsoleMacro& arMacro, const char* apName) -> bool {
+        return (!abFindCommands && arMacro.bCommand)
+            ? false
+            : _stricmp(arMacro.bCommand ? arMacro.Macro.QString() + 1 : arMacro.Macro.QString(), apName) == 0;
+    });
+}
+
+namespace {
+
+// True for a null or empty string.
+inline bool IsEmpty(const char* apString)
+{
+    return !apString || !*apString;
+}
+
+}
+
+// Expands the console macros in the input line into the output buffer; returns how many it expanded.
+// src: PC_PDB_2019 0x14125e510
+unsigned int ProcessMacros(const char* apInput, char* apOutput, unsigned int auiOutputSize)
+{
+    char pword[1024];
+    unsigned int uiCount = 0;
+    const char* pPrevious = NULL;
+    const char* pObjectStart = apInput;
+    const char* pStatementStart = apInput;
+    while (GetNextWord(apInput, pword, pConsoleWordDelimiters, NULL, true)) {
+        unsigned int uiMacro =
+            FindMacro_bool(pword, !pPrevious || pPrevious[-1] == ';' || _strnicmp(pStatementStart, "ForEachRef[", 11) == 0);
+        if (uiMacro < 0xffffffff) {
+            const ConsoleMacro& kMacro = static_cast<const ConsoleMacro*>(ConsoleMacroArray.QBuffer())[uiMacro];
+            char macroText[1024];
+            memset(macroText, 0, sizeof(macroText));
+            if (kMacro.iLineCount > 1 && pPrevious && pPrevious[-1] == '.') {
+                // Every line of the macro is applied to the object named before the dot.
+                char pobject[1024];
+                memset(pobject, 0, sizeof(pobject));
+                strncpy_s(pobject, pPrevious - pObjectStart + 1, pObjectStart, pPrevious - pObjectStart);
+                const char* pLine = kMacro.Text.QString();
+                while (GetNextWord(pLine, pword, ";", NULL, true)) {
+                    strcat_s(macroText, sizeof(macroText), pword);
+                    strcat_s(macroText, sizeof(macroText), IsEmpty(pLine) ? "" : ";");
+                    strcat_s(macroText, sizeof(macroText), IsEmpty(pLine) ? "" : pobject);
+                }
+            } else {
+                strcpy_s(macroText, sizeof(macroText), kMacro.Text.QString());
+            }
+
+            if (kMacro.iArgumentCount > 0) {
+                // The arguments follow the macro name up to the end of the statement.
+                char parguments[9][1024];
+                memset(parguments, 0, sizeof(parguments));
+                const char* pEnd = strchr(apInput - 1, ';');
+                for (int i = 0; i < kMacro.iArgumentCount; ++i)
+                    GetNextWord(apInput, parguments[i], " ;", pEnd, true);
+
+                // Each %N in the text is replaced by argument N, or by its =(default).
+                const char* pText = macroText;
+                while (GetNextWord(pText, pword, "%", NULL, false)) {
+                    int iArgument = IsEmpty(pText) ? 0 : *pText++ - '0';
+                    strcat_s(apOutput, auiOutputSize, pword);
+                    if (pText[0] != '=' || pText[1] != '(' || !GetNextWord(pText += 2, pword, ")", NULL, true))
+                        pword[0] = '\0';
+                    strcat_s(apOutput, auiOutputSize,
+                             (iArgument >= 1 && iArgument <= 9 && !IsEmpty(parguments[iArgument - 1])) ? parguments[iArgument - 1] : pword);
+                }
+            } else {
+                strcat_s(apOutput, auiOutputSize, macroText);
+            }
+            ++uiCount;
+        } else {
+            strcat_s(apOutput, auiOutputSize, pword);
+        }
+
+        // Copy the delimiter that ended the word, unless the input ended without one.
+        strncat_s(apOutput, auiOutputSize,
+                  (IsEmpty(apInput) && !strchr(pConsoleWordDelimiters, apInput[-1])) ? apInput : apInput - 1, 1);
+        pObjectStart = pPrevious ? pPrevious : pObjectStart;
+        if (pPrevious && apInput[-1] == ';')
+            pStatementStart = apInput;
+        pPrevious = apInput;
+    }
+    return uiCount;
+}
+}   // namespace ns_ProcessMacros
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x14125f560
-namespace ns_lambda_059ee313_operator_call {
+namespace ns_Console_lambda_059ee313_operator_call {
 enum COMPILER_NAME
 {
     kDefaultCompiler = 0,
@@ -865,14 +1104,14 @@ namespace BSContainer
 }
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;    // PlayerCharacter singleton reference
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;       // BSTSingletonSDM<ConsoleLog>::pinstanceS
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;       // BSTSingletonSDM<ConsoleLog>::pinstanceS
 extern ScriptCompiler* Console_pCompiler;   // the console's script compiler
-extern const char string_1004[];      // "%s (%08X): %s"
+extern const char str_s_08X_s[];      // "%s (%08X): %s"
 
 // <lambda_059ee31355b11eccdb860613ab8860e8>
 struct RunOnReferenceLambda
 {
-    BSContainer::ForEachResult lambda_059ee313_operator_call(TESObjectREFR* apRef) const;
+    BSContainer::ForEachResult Console_lambda_059ee313_operator_call(TESObjectREFR* apRef) const;
 
     ConsoleScripts& kScripts;
     ScriptLocals*& pLocals;
@@ -880,7 +1119,7 @@ struct RunOnReferenceLambda
 };
 
 // <lambda_059ee31355b11eccdb860613ab8860e8>::operator()
-BSContainer::ForEachResult RunOnReferenceLambda::lambda_059ee313_operator_call(TESObjectREFR* apRef) const
+BSContainer::ForEachResult RunOnReferenceLambda::Console_lambda_059ee313_operator_call(TESObjectREFR* apRef) const
 {
     if (apRef != TESObjectREFR_pPlayerRefr)
     {
@@ -894,20 +1133,20 @@ BSContainer::ForEachResult RunOnReferenceLambda::lambda_059ee313_operator_call(T
                 return BSContainer::kContinue;
         }
         unsigned int uiFormID = apRef->iFormID;
-        ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_54;
-        pLog->PrintLine(string_1004, apRef->GetFormEditorID(), uiFormID, pCommandText);
+        ConsoleLog* pLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+        pLog->PrintLine(str_s_08X_s, apRef->GetFormEditorID(), uiFormID, pCommandText);
         kScripts.kRunScript.CompileAndRun(Console_pCompiler, kSystemWindowCompiler, apRef);
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_059ee313_operator_call
+}   // namespace ns_Console_lambda_059ee313_operator_call
 
 // @f4 0x14125f680
-namespace ns_lambda_02321fea_operator_call {
+namespace ns_Console_lambda_02321fea_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-extern const char string_2[];
-extern const char string_361[];
+extern const char str_empty[];
+extern const char str_empty_24[];
 
 class TESForm {
 public:
@@ -979,28 +1218,28 @@ struct NameList;
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(NameList* list, const char* text);
 
 struct FormNameCollector {
-    uint32_t lambda_02321fea_operator_call(TESForm* form);
+    uint32_t Console_lambda_02321fea_operator_call(TESForm* form);
 
     bool* first;
     NameList* names;
 };
 
 // Appends "name (id)" to the list, separating entries after the first.
-uint32_t FormNameCollector::lambda_02321fea_operator_call(TESForm* form) {
+uint32_t FormNameCollector::Console_lambda_02321fea_operator_call(TESForm* form) {
     if (form) {
         uint32_t formID = form->formID;
         const char* name = form->GetFullName();
         char buffer[0x104];
-        FormatTextBuffer(buffer, sizeof(buffer), "%s%s (%08X)", *first ? string_2 : string_361, name, formID);
+        FormatTextBuffer(buffer, sizeof(buffer), "%s%s (%08X)", *first ? str_empty : str_empty_24, name, formID);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(names, buffer);
         *first = false;
     }
     return 1;
 }
-}   // namespace ns_lambda_02321fea_operator_call
+}   // namespace ns_Console_lambda_02321fea_operator_call
 
 // @f4 0x14125f710
-namespace ns_lambda_8a87c8c0_operator_call {
+namespace ns_Console_lambda_8a87c8c0_operator_call {
 struct Object;
 struct Object2;
 
@@ -1021,7 +1260,7 @@ struct Object2
 
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 
-unsigned char lambda_8a87c8c0_operator_call(void* apArg1, void* apArg2, void* apArg3)
+unsigned char Console_lambda_8a87c8c0_operator_call(void* apArg1, void* apArg2, void* apArg3)
 {
     Object* tmp;
     Object2* sub;
@@ -1053,10 +1292,10 @@ unsigned char lambda_8a87c8c0_operator_call(void* apArg1, void* apArg2, void* ap
     }
     return value3;
 }
-}   // namespace ns_lambda_8a87c8c0_operator_call
+}   // namespace ns_Console_lambda_8a87c8c0_operator_call
 
 // @f4 0x14125f780
-namespace ns_lambda_8a87c8c0_helper_func_cdecl {
+namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl {
 struct Object;
 struct Object2;
 
@@ -1077,7 +1316,7 @@ struct Object2
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 
-unsigned char lambda_8a87c8c0_helper_func_cdecl(void* apArg1, void* apArg2)
+unsigned char Console_lambda_8a87c8c0_helper_func_cdecl(void* apArg1, void* apArg2)
 {
     Object* tmp;
     Object2* sub;
@@ -1110,36 +1349,36 @@ unsigned char lambda_8a87c8c0_helper_func_cdecl(void* apArg1, void* apArg2)
     }
     return value3;
 }
-}   // namespace ns_lambda_8a87c8c0_helper_func_cdecl
+}   // namespace ns_Console_lambda_8a87c8c0_helper_func_cdecl
 
 // @f4 0x14125f810
-namespace ns_lambda_3a4036d5_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Console_lambda_3a4036d5_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3a4036d5_operator_call(unsigned int* apValue, void** appObject)
+bool Console_lambda_3a4036d5_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3a4036d5_operator_call
+}   // namespace ns_Console_lambda_3a4036d5_operator_call
 
 // @f4 0x14125f890
-namespace ns_lambda_ae3901e2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_Console_lambda_ae3901e2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ae3901e2_operator_call(unsigned int* apValue, void** appObject)
+bool Console_lambda_ae3901e2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ae3901e2_operator_call
+}   // namespace ns_Console_lambda_ae3901e2_operator_call
 
 // @f4 0x14125f920
-namespace ns_lambda_89f8948f_operator_call {
+namespace ns_Console_lambda_89f8948f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1147,26 +1386,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_89f8948f_operator_call(void* context, ManagedObject* const& object)
+bool Console_lambda_89f8948f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_89f8948f_operator_call
+}   // namespace ns_Console_lambda_89f8948f_operator_call
 
 // @f4 0x14125f970
-namespace ns_lambda_89f8948f_helper_func_cdecl {
+namespace ns_Console_lambda_89f8948f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1174,55 +1413,55 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_89f8948f_helper_func_cdecl(ManagedObject* const& object)
+bool Console_lambda_89f8948f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_89f8948f_helper_func_cdecl
+}   // namespace ns_Console_lambda_89f8948f_helper_func_cdecl
 
 // @f4 0x14125f9f0
-namespace ns_lambda_f21365fe_operator_call {
+namespace ns_Console_lambda_f21365fe_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f21365fe_operator_call(void*, void** handle)
+bool Console_lambda_f21365fe_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f21365fe_operator_call
+}   // namespace ns_Console_lambda_f21365fe_operator_call
 
 // @f4 0x14125fa10
-namespace ns_lambda_f21365fe_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Console_lambda_f21365fe_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_f21365fe_helper_func_cdecl(void* entry)
+bool Console_lambda_f21365fe_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_f21365fe_helper_func_cdecl
+}   // namespace ns_Console_lambda_f21365fe_helper_func_cdecl
 
 // @f4 0x14125fac0
-namespace ns_lambda_94d05c44_operator_call {
+namespace ns_Console_lambda_94d05c44_operator_call {
 struct EntryFilter { const uint8_t* acceptedType; void** receiver; };
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, const void* const* entry);
 
-int lambda_94d05c44_operator_call(const EntryFilter* self, const void* const* entry)
+int Console_lambda_94d05c44_operator_call(const EntryFilter* self, const void* const* entry)
 {
     const void* incoming = *entry;
     uint8_t expected = *self->acceptedType;
@@ -1232,22 +1471,22 @@ int lambda_94d05c44_operator_call(const EntryFilter* self, const void* const* en
     }
     return 1;
 }
-}   // namespace ns_lambda_94d05c44_operator_call
+}   // namespace ns_Console_lambda_94d05c44_operator_call
 
 // @f4 0x14125fb00
-namespace ns_lambda_31c0e77e_operator_call {
+namespace ns_Console_lambda_31c0e77e_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_31c0e77e_operator_call(void* apArg1)
+int Console_lambda_31c0e77e_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_31c0e77e_operator_call
+}   // namespace ns_Console_lambda_31c0e77e_operator_call
 
 // @f4 0x14125fb40
-namespace ns_lambda_be43f16e_operator_call {
+namespace ns_Console_lambda_be43f16e_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -1277,14 +1516,14 @@ struct Functor
     }
 };
 
-uint32_t lambda_be43f16e_operator_call(Functor* self, Form** form)
+uint32_t Console_lambda_be43f16e_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_be43f16e_operator_call
+}   // namespace ns_Console_lambda_be43f16e_operator_call
 
 // @f4 0x14125fb80
-namespace ns_ArrayPartitionRecursive_Console {
+namespace ns_ArrayPartitionRecursive_lambda_18d7ce68 {
 // src: PC_PDB_2019 0x14125fe00
 
 namespace {
@@ -1344,10 +1583,10 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_Console
+}   // namespace ns_ArrayPartitionRecursive_lambda_18d7ce68
 
 // @f4 0x14125fcc0
-namespace ns_ArrayPartitionRecursive_Console_2 {
+namespace ns_ArrayPartitionRecursive_lambda_56de112c {
 // src: PC_PDB_2019 0x14125fe00
 
 namespace {
@@ -1407,10 +1646,10 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_Console_2
+}   // namespace ns_ArrayPartitionRecursive_lambda_56de112c
 
 // @f4 0x14125fe00
-namespace ns_ArrayPartitionRecursive_Console_3 {
+namespace ns_ArrayPartitionRecursive_lambda_d8c81905 {
 // src: PC_PDB_2019 0x14125fe00
 
 namespace {
@@ -1470,10 +1709,10 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_Console_3
+}   // namespace ns_ArrayPartitionRecursive_lambda_d8c81905
 
 // @f4 0x14125ff40
-namespace ns_ArrayPartitionRecursive_Console_4 {
+namespace ns_ArrayPartitionRecursive_lambda_6eb8d344 {
 // src: PC_PDB_2019 0x14125ff40
 
 namespace {
@@ -1533,23 +1772,23 @@ unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Func
 }
 
 template unsigned int ArrayPartitionRecursive<ConsoleMacro, MacroNameFunctor, BSTArrayHeapAllocator>(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const MacroNameFunctor&, unsigned int, unsigned int);
-}   // namespace ns_ArrayPartitionRecursive_Console_4
+}   // namespace ns_ArrayPartitionRecursive_lambda_6eb8d344
 
 // @f4 0x141260080
-namespace ns_ArrayQuickSortRecursive_Console {
+namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68 {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_Console(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_Console(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_18d7ce68(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_Console(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_lambda_18d7ce68(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_Console(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_18d7ce68(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -1557,23 +1796,23 @@ void ArrayQuickSortRecursive_Console(SortedRange* range, void* items, unsigned i
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_Console
+}   // namespace ns_ArrayQuickSortRecursive_lambda_18d7ce68
 
 // @f4 0x141260110
-namespace ns_ArrayQuickSortRecursive_Console_2 {
+namespace ns_ArrayQuickSortRecursive_lambda_56de112c {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_Console_2(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_Console_2(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_56de112c(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_Console_2(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_lambda_56de112c(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_Console_2(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_56de112c(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -1581,23 +1820,23 @@ void ArrayQuickSortRecursive_Console_2(SortedRange* range, void* items, unsigned
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_Console_2
+}   // namespace ns_ArrayQuickSortRecursive_lambda_56de112c
 
 // @f4 0x1412601a0
-namespace ns_ArrayQuickSortRecursive_Console_3 {
+namespace ns_ArrayQuickSortRecursive_lambda_d8c81905 {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_Console_3(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_Console_3(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_d8c81905(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_Console_3(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_lambda_d8c81905(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_Console_3(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_d8c81905(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -1605,23 +1844,23 @@ void ArrayQuickSortRecursive_Console_3(SortedRange* range, void* items, unsigned
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_Console_3
+}   // namespace ns_ArrayQuickSortRecursive_lambda_d8c81905
 
 // @f4 0x141260230
-namespace ns_ArrayQuickSortRecursive_Console_4 {
+namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344 {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_Console_4(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_Console_4(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_lambda_6eb8d344(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_Console_4(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_lambda_6eb8d344(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_Console_4(range, items, low, split - 1);
+            ArrayQuickSortRecursive_lambda_6eb8d344(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -1629,7 +1868,7 @@ void ArrayQuickSortRecursive_Console_4(SortedRange* range, void* items, unsigned
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_Console_4
+}   // namespace ns_ArrayQuickSortRecursive_lambda_6eb8d344
 
 // @f4 0x1412602c0
 namespace ns_Find_ConsoleHotkey_lambda_e1b042e3_BSTArrayHeapAllocator_char {
@@ -1917,7 +2156,7 @@ uint32_t FindFirstGreaterEqualSorted<RefHandle, ArrayQuickSortFunctor<RefHandle>
 }   // namespace ns_FindFirstGreaterEqualSorted_Console
 
 // @f4 0x1412605b0
-namespace ns_FindFirstGreaterEqualSorted_Console_2 {
+namespace ns_FindFirstGreaterEqualSorted_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor_bool {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1984,7 +2223,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > SearchKey
 typedef ArrayQuickSortFunctor<SearchKey> CompareKeys;
 template unsigned int FindFirstGreaterEqualSorted<SearchKey, CompareKeys, BSTArrayHeapAllocator, SearchKey>(
     const BSTArray<SearchKey, BSTArrayHeapAllocator>&, const SearchKey&, const CompareKeys&, bool&);
-}   // namespace ns_FindFirstGreaterEqualSorted_Console_2
+}   // namespace ns_FindFirstGreaterEqualSorted_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor_bool
 
 // @f4 0x141260650
 namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea {
@@ -2213,17 +2452,17 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
-struct TES_14053fd70 {
+struct LocalTES {
     char pad[0x18];
     void* pGridCells;
 };
 
 extern "C" void* tes_2;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc);
-extern "C" TESObjectCELL* TES_GetSkyCell(const TES_14053fd70* apTES);
+extern "C" TESObjectCELL* TES_GetSkyCell(const LocalTES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313(TES_14053fd70* self, ForEachReferenceFunc& arFunc) {
+int TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_059ee313(LocalTES* self, ForEachReferenceFunc& arFunc) {
     int iResult;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
     if (pInterior) {
@@ -2333,10 +2572,10 @@ void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
 void BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(void* sub, void* arg);
 }
 
-struct _141260900_AutoLock {
+struct AutoLock {
     BSSpinLock* lock;
-    _141260900_AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
-    ~_141260900_AutoLock() {
+    AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
+    ~AutoLock() {
         uint32_t old = lock->lockCount;
         uint32_t next = old - 1;
         if (next == 0) {
@@ -2349,7 +2588,7 @@ struct _141260900_AutoLock {
     }
 };
 
-struct _LockedUpdater_141260900 {
+struct LockedUpdater {
     uint8_t pad00[0x18];
     uint8_t sub[8];
 
@@ -2358,8 +2597,8 @@ struct _LockedUpdater_141260900 {
 
 // Acquires global spin-lock and updates member subobject via BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea.
 // src: reasoned name
-void _LockedUpdater_141260900::UpdateLocked(void* arg) {
-    _141260900_AutoLock guard(&ExtraPromotedRef_Lock);
+void LockedUpdater::UpdateLocked(void* arg) {
+    AutoLock guard(&ExtraPromotedRef_Lock);
     BSTArray_TESForm_BSTArrayHeapAllocator_ForEach_lambda_02321fea(sub, arg);
 }
 }   // namespace ns_ExtraPromotedRef_ForEachOwner_lambda_02321fea
@@ -2367,7 +2606,7 @@ void _LockedUpdater_141260900::UpdateLocked(void* arg) {
 // @f4 0x141260970
 namespace ns_TESObjectCELL_ForEachReference_lambda_059ee313 {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
-int lambda_059ee313_operator_call(void* context, void* item) throw();
+int Console_lambda_059ee313_operator_call(void* context, void* item) throw();
 
 // Holds the spin lock for its scope.
 struct BSAutoLock
@@ -2415,7 +2654,7 @@ int Visitor::TESObjectCELL_ForEachReference_lambda_059ee313(void* context)
     {
         if (result != 1) break;
         void* item = items[i];
-        result = lambda_059ee313_operator_call(context, item);
+        result = Console_lambda_059ee313_operator_call(context, item);
     }
     return result;
 }
@@ -2430,20 +2669,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_Console(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_Console(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_lambda_18d7ce68(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_ConsoleHotkey_lambda_18d7ce68_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_Console(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_18d7ce68(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_Console(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_18d7ce68(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_Console(list, key, found + 1, last);
+                ArrayQuickSortRecursive_lambda_18d7ce68(list, key, found + 1, last);
             }
         }
     }
@@ -2459,20 +2698,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_Console_2(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_Console_2(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_lambda_56de112c(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_ConsoleHotkey_lambda_56de112c_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_Console_2(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_56de112c(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_Console_2(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_56de112c(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_Console_2(list, key, found + 1, last);
+                ArrayQuickSortRecursive_lambda_56de112c(list, key, found + 1, last);
             }
         }
     }
@@ -2488,20 +2727,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_Console_3(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_Console_3(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_lambda_d8c81905(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_ConsoleMacro_lambda_d8c81905_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_Console_3(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_d8c81905(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_Console_3(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_d8c81905(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_Console_3(list, key, found + 1, last);
+                ArrayQuickSortRecursive_lambda_d8c81905(list, key, found + 1, last);
             }
         }
     }
@@ -2517,20 +2756,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_Console_4(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_Console_4(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_lambda_6eb8d344(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_Console_4(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_lambda_6eb8d344(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_Console_4(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_lambda_6eb8d344(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_Console_4(list, key, found + 1, last);
+                ArrayQuickSortRecursive_lambda_6eb8d344(list, key, found + 1, last);
             }
         }
     }
@@ -2538,7 +2777,7 @@ void QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator(CountedList* l
 }   // namespace ns_QuickSort_ConsoleMacro_lambda_6eb8d344_BSTArrayHeapAllocator
 
 // @f4 0x141260d60
-namespace ns_SortedFind_Console {
+namespace ns_SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor {
 struct RefHandle
 {
     uint32_t handle;
@@ -2559,6 +2798,70 @@ static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
 }
 
 // src: PC_PDB_2019 0x141260d60
+unsigned int SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor(const RefArray& arArray, const RefHandle& arValue)
+{
+    int high = (int)arArray.size;
+    unsigned int foundIndex = 0xFFFFFFFFu;
+    bool found = false;
+    int low = 0;
+
+    if (high == 0)
+    {
+        foundIndex = (unsigned int)low;
+    }
+    else
+    {
+        --high;
+        while (low <= high && foundIndex == 0xFFFFFFFFu)
+        {
+            int mid = low + ((high - low) >> 1);
+            int cmp = CompareHandle(arValue, arArray[(unsigned int)mid]);
+            if (cmp < 0)
+            {
+                high = mid - 1;
+            }
+            else if (cmp > 0)
+            {
+                low = mid + 1;
+            }
+            else
+            {
+                foundIndex = (unsigned int)mid;
+                found = true;
+            }
+        }
+        if (foundIndex == 0xFFFFFFFFu)
+        {
+            foundIndex = (unsigned int)low;
+        }
+    }
+
+    return found ? foundIndex : 0xFFFFFFFFu;
+}
+}   // namespace ns_SortedFind_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor
+
+// @f4 0x141260df0
+namespace ns_SortedFind_Console {
+struct RefHandle
+{
+    uint32_t handle;
+};
+
+struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    const RefHandle& operator[](uint32_t index) const { return ((const RefHandle*)data)[index]; }
+};
+
+static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
+{
+    if (a.handle > b.handle)
+        return 1;
+    if (b.handle > a.handle)
+        return -1;
+    return 0;
+}
+
+// src: PC_PDB_2019 0x141260df0
 unsigned int SortedFind_Console(const RefArray& arArray, const RefHandle& arValue)
 {
     int high = (int)arArray.size;
@@ -2601,90 +2904,26 @@ unsigned int SortedFind_Console(const RefArray& arArray, const RefHandle& arValu
 }
 }   // namespace ns_SortedFind_Console
 
-// @f4 0x141260df0
-namespace ns_SortedFind_Console_2 {
-struct RefHandle
-{
-    uint32_t handle;
-};
-
-struct RefArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    const RefHandle& operator[](uint32_t index) const { return ((const RefHandle*)data)[index]; }
-};
-
-static inline int CompareHandle(const RefHandle& a, const RefHandle& b)
-{
-    if (a.handle > b.handle)
-        return 1;
-    if (b.handle > a.handle)
-        return -1;
-    return 0;
-}
-
-// src: PC_PDB_2019 0x141260df0
-unsigned int SortedFind_Console_2(const RefArray& arArray, const RefHandle& arValue)
-{
-    int high = (int)arArray.size;
-    unsigned int foundIndex = 0xFFFFFFFFu;
-    bool found = false;
-    int low = 0;
-
-    if (high == 0)
-    {
-        foundIndex = (unsigned int)low;
-    }
-    else
-    {
-        --high;
-        while (low <= high && foundIndex == 0xFFFFFFFFu)
-        {
-            int mid = low + ((high - low) >> 1);
-            int cmp = CompareHandle(arValue, arArray[(unsigned int)mid]);
-            if (cmp < 0)
-            {
-                high = mid - 1;
-            }
-            else if (cmp > 0)
-            {
-                low = mid + 1;
-            }
-            else
-            {
-                foundIndex = (unsigned int)mid;
-                found = true;
-            }
-        }
-        if (foundIndex == 0xFFFFFFFFu)
-        {
-            foundIndex = (unsigned int)low;
-        }
-    }
-
-    return found ? foundIndex : 0xFFFFFFFFu;
-}
-}   // namespace ns_SortedFind_Console_2
-
 // @f4 0x141260e80
-namespace ns_SortedInsert_Console {
+namespace ns_SortedInsert_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor {
 class SortedPointerArray;
 class ArrayEntry;
 typedef int (*EntryCompare)(const ArrayEntry*, const ArrayEntry*);
 
-extern int32_t FindFirstGreaterEqualSorted_Console(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
+extern int32_t FindFirstGreaterEqualSorted_BSPointerHandle_BSUntypedPointerHandle(const SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare);
 extern void BSTArray_Insert_Console(SortedPointerArray* entries, uint32_t index, ArrayEntry* const& entry);
 
-int32_t SortedInsert_Console(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
+int32_t SortedInsert_TESObjectREFR(SortedPointerArray* entries, ArrayEntry* const& entry, EntryCompare compare)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_Console(entries, entry, compare);
+    const int32_t index = FindFirstGreaterEqualSorted_BSPointerHandle_BSUntypedPointerHandle(entries, entry, compare);
     if (index != -1)
         BSTArray_Insert_Console(entries, index, entry);
     return index;
 }
-}   // namespace ns_SortedInsert_Console
+}   // namespace ns_SortedInsert_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayQuickSortFunctor
 
 // @f4 0x141260ec0
-namespace ns_SortedInsert_Console_2 {
+namespace ns_SortedInsert_Console {
 class TESObjectREFR;
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -2731,7 +2970,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
 }
 
 template unsigned SortedInsert(BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >, BSTArrayHeapAllocator>&, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> >&);
-}   // namespace ns_SortedInsert_Console_2
+}   // namespace ns_SortedInsert_Console
 
 // @f4 0x141261210
 namespace ns_BSTArray_ConsoleCommand_BSTArrayHeapAllocator_ctor {
@@ -2784,7 +3023,7 @@ void* BSTArray_ConsoleMacro_BSTArrayHeapAllocator_ctor(void* array)
 // @f4 0x141261310
 namespace ns_TMenuFactory_Console_g_pConsoleNameA_ctor {
 extern unsigned char g_pConsoleNameA[];
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];
 
 void TMenuFactory_Console_g_pConsoleNameA_CreateMenu();
@@ -2793,10 +3032,10 @@ void UI_RegisterMenu(void*, void*, void (*)(), void*);
 
 void* TMenuFactory_Console_g_pConsoleNameA_ctor(void* object, void* object2)
 {
-    if (BSTSingletonSDMBase_pinstanceS_26 == 0) {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer == 0) {
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, g_pConsoleNameA, TMenuFactory_Console_g_pConsoleNameA_CreateMenu, object2);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, g_pConsoleNameA, TMenuFactory_Console_g_pConsoleNameA_CreateMenu, object2);
     return object;
 }
 }   // namespace ns_TMenuFactory_Console_g_pConsoleNameA_ctor
@@ -3062,7 +3301,7 @@ void ConsoleMacro_dtor(char* arg0)
 // @f4 0x1412619e0
 namespace ns_ConsoleHotkey_operator_assign {
 extern void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, char*, int);
-extern char string_2;          // default string target
+extern char str_empty;          // default string target
 
 // Source layout: nullable ptrs at 0/+0x10, dwords at 0x20..0x28, byte at 0x2c.
 struct P2_142 {
@@ -3091,7 +3330,7 @@ public:
 
 Cls* Cls::ConsoleHotkey_operator_assign(P2_142* p2)
 {
-    char* def = &string_2;
+    char* def = &str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(this, p2->f00 ? p2->f00 : def, 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(str2, p2->f10 ? p2->f10 : def, 0);
     f20 = p2->f20;
@@ -3125,16 +3364,16 @@ struct ConsoleMacro
     ConsoleMacro& operator=(const ConsoleMacro& that);
 };
 
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* dest, const char* source, bool aAppend);
 
 // ConsoleMacro::operator=  // src: PDB 1.10.155
 ConsoleMacro& ConsoleMacro::operator=(const ConsoleMacro& that)
 {
-    const char* macroText = that.Macro.pString != nullptr ? that.Macro.pString : string_2;
+    const char* macroText = that.Macro.pString != nullptr ? that.Macro.pString : str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->Macro, macroText, 0);
 
-    const char* commandText = that.Text.pString != nullptr ? that.Text.pString : string_2;
+    const char* commandText = that.Text.pString != nullptr ? that.Text.pString : str_empty;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->Text, commandText, 0);
 
     this->iArgumentCount = that.iArgumentCount;
@@ -3189,16 +3428,16 @@ struct Console {
 };
 
 // vtables of Console and of its BSInputEventUser subobject (src: RTTI)
-extern const void* const Console_vftable[];
-extern const void* const Console_vftable_2[];
+extern const void* const Console_vftable_SWFToCodeFunctionHandler[];
+extern const void* const Console_vftable_BSInputEventUser[];
 // GameMenuBase destructor
 void GameMenuBase_dtor(Console* menu);
 
 // src: RTTI: scalar deleting destructor of Console (vtable slot 0)
 Console* Console_ScalarDeletingDestructor(Console* menu, uint32_t flags)
 {
-    menu->vtable = Console_vftable;
-    menu->inputEventUserVtable = Console_vftable_2;
+    menu->vtable = Console_vftable_SWFToCodeFunctionHandler;
+    menu->inputEventUserVtable = Console_vftable_BSInputEventUser;
     GameMenuBase_dtor(menu);
     if (flags & 1) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
@@ -3279,13 +3518,13 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 extern char ConsoleHotkeyManager_vftable[];
-extern char* BSTSingletonSDMBase_pinstanceS_304;
+extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* ConsoleHotkeyManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ConsoleHotkeyManager_vftable;
-    BSTSingletonSDMBase_pinstanceS_304 = 0;
+    BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = 0;
     if ((arg1 & 1) != 0) {
         int value1 = MemoryManager_Instance_uiinitFence;
         if (value1 != 2) {
@@ -3672,12 +3911,12 @@ void BSPathingLocationArray::BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Destruc
 
 // @f4 0x141262510
 namespace ns_ConsoleLogPrinter_Forward {
-extern void* BSTSingletonSDMBase_pinstanceS_54;
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, const char*, void*);
 
 void ConsoleLogPrinter_Forward(void* apArg1, void* apArg2)
 {
-    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_54, "> %s", apArg2);
+    ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "> %s", apArg2);
 }
 }   // namespace ns_ConsoleLogPrinter_Forward
 
@@ -3708,16 +3947,16 @@ uint32_t ButtonEvent_GetBSButtonCode(char* arg0)
 }   // namespace ns_ButtonEvent_GetBSButtonCode
 
 // @f4 0x141262560
-namespace ns_BSTArray_GetFirst_Console {
+namespace ns_BSTArray_GetFirst_BSStringT {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* BSTArray_GetFirst_Console(UnkObject* self) {
+void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_BSTArray_GetFirst_Console
+}   // namespace ns_BSTArray_GetFirst_BSStringT
 
 // @f4 0x141262570
 namespace ns_NiPick_GetTarget {
@@ -3751,40 +3990,40 @@ size_t Script_GetTextLength_Object::Script_GetTextLength() const
 }   // namespace ns_Script_GetTextLength
 
 // @f4 0x1412625a0
-namespace ns_BSTSingletonSDM_InitSDM_Console {
-extern void* BSTSingletonSDMBase_pinstanceS_304;
+namespace ns_BSTSingletonSDM_InitSDM_ConsoleHotkeyManager {
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 extern void* BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
 extern int cBuffer_8_Console;
 extern void* ConsoleHotkeyManager_vftable;
 
-void BSTSingletonSDM_InitSDM_Console()
+void BSTSingletonSDM_InitSDM_ConsoleHotkeyManager()
 {
-    if (BSTSingletonSDMBase_pinstanceS_304 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager == 0)
     {
         cBuffer_8_Console = -1;
         BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = &ConsoleHotkeyManager_vftable;
-        BSTSingletonSDMBase_pinstanceS_304 = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
+        BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_Console
+}   // namespace ns_BSTSingletonSDM_InitSDM_ConsoleHotkeyManager
 
 // @f4 0x1412625e0
-namespace ns_BSTSingletonSDMBase_InitSDM_Console {
-extern void* BSTSingletonSDMBase_pinstanceS_304;
+namespace ns_BSTSingletonSDMBase_InitSDM_ConsoleHotkeyManager {
+extern void* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 extern void* BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
 extern int cBuffer_8_Console;
 extern void* ConsoleHotkeyManager_vftable;
 
-void BSTSingletonSDMBase_InitSDM_Console()
+void BSTSingletonSDMBase_InitSDM_ConsoleHotkeyManager()
 {
-    if (BSTSingletonSDMBase_pinstanceS_304 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager == 0)
     {
         cBuffer_8_Console = -1;
         BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = &ConsoleHotkeyManager_vftable;
-        BSTSingletonSDMBase_pinstanceS_304 = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
+        BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_Console
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_ConsoleHotkeyManager
 
 // @f4 0x141262620
 namespace ns_BSTArray_Insert_Console {
@@ -4054,6 +4293,23 @@ void BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap(void* first, void* second)
 }
 }   // namespace ns_BSTArrayInternal_SwapItems_ConsoleMacro_48_Swap
 
+// @f4 0x142ac6f70
+namespace ns_init_Console_ConsolePickRefs {
+extern unsigned char Console_ConsolePickRefs[];
+extern unsigned char Console_ConsolePickRefs_iSize[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_Console_ConsolePickRefs();
+
+void init_Console_ConsolePickRefs()
+{
+    BSTArrayHeapAllocator_ctor(Console_ConsolePickRefs);
+    BSTArrayBase_ctor(Console_ConsolePickRefs_iSize);
+    atexit_atonexit(atexit_Console_ConsolePickRefs);
+}
+}   // namespace ns_init_Console_ConsolePickRefs
+
 // @f4 0x142ac7090
 namespace ns_init_Console_QueuedCommandArray {
 extern unsigned char Console_QueuedCommandArray[];
@@ -4113,7 +4369,7 @@ void init_ConsoleHotkeyArray()
 
 // @f4 0x142ac7110
 namespace ns_init_ConsoleMacroArray {
-extern unsigned char ConsoleMacroArray_2[];
+extern unsigned char ConsoleMacroArray[];
 extern unsigned char ConsoleMacroArray_iSize[];
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -4122,7 +4378,7 @@ void atexit_ConsoleMacroArray();
 
 void init_ConsoleMacroArray()
 {
-    BSTArrayHeapAllocator_ctor(ConsoleMacroArray_2);
+    BSTArrayHeapAllocator_ctor(ConsoleMacroArray);
     BSTArrayBase_ctor(ConsoleMacroArray_iSize);
     atexit_atonexit(atexit_ConsoleMacroArray);
 }
@@ -4154,11 +4410,11 @@ void init_DEG_1_Console()
 // @f4 0x142ac7180
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Console {
 extern unsigned char EmptyIdentifierSC_Console[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Console()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Console, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Console, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Console
 
@@ -4174,22 +4430,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bUseConsoleHotkeys_2;   // INISetting "bUseConsoleHotkeys:Menu"
+extern Setting bUseConsoleHotkeys;   // INISetting "bUseConsoleHotkeys:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bUseConsoleHotkeys();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bUseConsoleHotkeys:Menu": registers it with the INISettingCollection.
-// src: STRING "bUseConsoleHotkeys:Menu" (the key of the setting at bUseConsoleHotkeys_2)
+// src: STRING "bUseConsoleHotkeys:Menu" (the key of the setting at bUseConsoleHotkeys)
 void InitINISetting_bUseConsoleHotkeys_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bUseConsoleHotkeys_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bUseConsoleHotkeys);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bUseConsoleHotkeys);
 }
 }   // namespace ns_init_bUseConsoleHotkeys
@@ -4252,7 +4508,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Console()
 
 // @f4 0x142ac7290
 namespace ns_init_g_ConsoleFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -4260,12 +4516,12 @@ void TMenuFactory_Console_g_pConsoleNameA_CreateMenu();
 
 uint64_t init_g_ConsoleFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "Console", (void*)&TMenuFactory_Console_g_pConsoleNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Console", (void*)&TMenuFactory_Console_g_pConsoleNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ConsoleFactory
 
@@ -4281,22 +4537,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iConsoleHistoryCharBufferSize_2;   // INISetting "iConsoleHistoryCharBufferSize:Menu"
+extern Setting iConsoleHistoryCharBufferSize;   // INISetting "iConsoleHistoryCharBufferSize:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iConsoleHistoryCharBufferSize();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iConsoleHistoryCharBufferSize:Menu": registers it with the INISettingCollection.
-// src: STRING "iConsoleHistoryCharBufferSize:Menu" (the key of the setting at iConsoleHistoryCharBufferSize_2)
+// src: STRING "iConsoleHistoryCharBufferSize:Menu" (the key of the setting at iConsoleHistoryCharBufferSize)
 void InitINISetting_iConsoleHistoryCharBufferSize_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iConsoleHistoryCharBufferSize_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iConsoleHistoryCharBufferSize);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iConsoleHistoryCharBufferSize);
 }
 }   // namespace ns_init_iConsoleHistoryCharBufferSize
@@ -4313,22 +4569,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iConsoleSelectedRefColor_2;   // INISetting "iConsoleSelectedRefColor:Menu"
+extern Setting iConsoleSelectedRefColor;   // INISetting "iConsoleSelectedRefColor:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iConsoleSelectedRefColor();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iConsoleSelectedRefColor:Menu": registers it with the INISettingCollection.
-// src: STRING "iConsoleSelectedRefColor:Menu" (the key of the setting at iConsoleSelectedRefColor_2)
+// src: STRING "iConsoleSelectedRefColor:Menu" (the key of the setting at iConsoleSelectedRefColor)
 void InitINISetting_iConsoleSelectedRefColor_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iConsoleSelectedRefColor_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iConsoleSelectedRefColor);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iConsoleSelectedRefColor);
 }
 }   // namespace ns_init_iConsoleSelectedRefColor
@@ -4343,9 +4599,9 @@ struct SettingCollection
     virtual void Add(IniSetting* setting);
 };
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern IniSetting iConsoleSizeScreenPercent_2;
+extern IniSetting iConsoleSizeScreenPercent;
 
 void SettingT_INISettingCollection_InitCollection();
 void atexit_iConsoleSizeScreenPercent();
@@ -4353,11 +4609,11 @@ int atexit_atonexit(void (*cleanup)());
 
 int init_iConsoleSizeScreenPercent()
 {
-    int32_t* context = &etMemContextS_2;
-    int32_t previous = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    int32_t* context = &etMemContextS;
+    int32_t previous = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iConsoleSizeScreenPercent_2);
+    SettingT_INISettingCollection_pCollection->Add(&iConsoleSizeScreenPercent);
     *context = previous;
 
     return atexit_atonexit(atexit_iConsoleSizeScreenPercent);
@@ -4376,22 +4632,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting iConsoleTextSize_2;   // INISetting "iConsoleTextSize:Menu"
+extern Setting iConsoleTextSize;   // INISetting "iConsoleTextSize:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_iConsoleTextSize();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "iConsoleTextSize:Menu": registers it with the INISettingCollection.
-// src: STRING "iConsoleTextSize:Menu" (the key of the setting at iConsoleTextSize_2)
+// src: STRING "iConsoleTextSize:Menu" (the key of the setting at iConsoleTextSize)
 void InitINISetting_iConsoleTextSize_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&iConsoleTextSize_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&iConsoleTextSize);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_iConsoleTextSize);
 }
 }   // namespace ns_init_iConsoleTextSize
@@ -4408,22 +4664,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting rConsoleHistoryTextColor_2;   // INISetting "rConsoleHistoryTextColor:Menu"
+extern Setting rConsoleHistoryTextColor;   // INISetting "rConsoleHistoryTextColor:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_rConsoleHistoryTextColor();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "rConsoleHistoryTextColor:Menu": registers it with the INISettingCollection.
-// src: STRING "rConsoleHistoryTextColor:Menu" (the key of the setting at rConsoleHistoryTextColor_2)
+// src: STRING "rConsoleHistoryTextColor:Menu" (the key of the setting at rConsoleHistoryTextColor)
 void InitINISetting_rConsoleHistoryTextColor_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&rConsoleHistoryTextColor_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&rConsoleHistoryTextColor);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_rConsoleHistoryTextColor);
 }
 }   // namespace ns_init_rConsoleHistoryTextColor
@@ -4440,22 +4696,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting rConsoleTextColor_2;   // INISetting "rConsoleTextColor:Menu"
+extern Setting rConsoleTextColor;   // INISetting "rConsoleTextColor:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_rConsoleTextColor();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "rConsoleTextColor:Menu": registers it with the INISettingCollection.
-// src: STRING "rConsoleTextColor:Menu" (the key of the setting at rConsoleTextColor_2)
+// src: STRING "rConsoleTextColor:Menu" (the key of the setting at rConsoleTextColor)
 void InitINISetting_rConsoleTextColor_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&rConsoleTextColor_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&rConsoleTextColor);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_rConsoleTextColor);
 }
 }   // namespace ns_init_rConsoleTextColor
@@ -4471,7 +4727,7 @@ struct IniSettingCollection
 
 extern IniSetting sConsoleDefaultINIFile;
 extern IniSettingCollection* SettingT_INISettingCollection_pCollection;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void SettingT_INISettingCollection_InitCollection();
 void atexit_sConsoleDefaultINIFile();
@@ -4479,8 +4735,8 @@ void atexit_atonexit(void (*cleanup)());
 
 void init_sConsoleDefaultINIFile()
 {
-    int32_t* context = &etMemContextS_2;
-    const int32_t previous = etMemContextS_2;
+    int32_t* context = &etMemContextS;
+    const int32_t previous = etMemContextS;
     *context = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Register(&sConsoleDefaultINIFile);
@@ -4501,7 +4757,7 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
 extern Setting sConsoleINIFile;   // INISetting "sConsoleINI:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
@@ -4512,11 +4768,11 @@ int atexit_atonexit(void (*apFunc)());   // atexit
 // src: STRING "sConsoleINI:Menu" (the key of the setting at sConsoleINIFile)
 void InitINISetting_sConsoleINI_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&sConsoleINIFile);
-    etMemContextS_2 = uiSaved;
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_sConsoleINIFile);
 }
 }   // namespace ns_init_sConsoleINIFile
@@ -4533,22 +4789,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting sConsoleNetworkPath_2;   // INISetting "sConsoleNetworkPath:Menu"
+extern Setting sConsoleNetworkPath;   // INISetting "sConsoleNetworkPath:Menu"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_sConsoleNetworkPath();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "sConsoleNetworkPath:Menu": registers it with the INISettingCollection.
-// src: STRING "sConsoleNetworkPath:Menu" (the key of the setting at sConsoleNetworkPath_2)
+// src: STRING "sConsoleNetworkPath:Menu" (the key of the setting at sConsoleNetworkPath)
 void InitINISetting_sConsoleNetworkPath_Menu()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&sConsoleNetworkPath_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&sConsoleNetworkPath);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_sConsoleNetworkPath);
 }
 }   // namespace ns_init_sConsoleNetworkPath
@@ -4772,7 +5028,7 @@ void atexit_ConsoleHotkeyArray()
 namespace ns_atexit_ConsoleMacroArray {
 // `dynamic atexit destructor for 'ConsoleMacroArray'`  // src: PDB 1.10.155
 
-extern unsigned __int64 ConsoleMacroArray_2; // ConsoleMacroArray data buffer
+extern unsigned __int64 ConsoleMacroArray; // ConsoleMacroArray data buffer
 extern unsigned ConsoleMacroArray_iSize;         // ConsoleMacroArray element count
 
 void ConsoleMacro_dtor(void* element);                    // ~ConsoleMacro
@@ -4782,7 +5038,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // ~BSTArrayH
 
 void atexit_ConsoleMacroArray()
 {
-    unsigned char (*pBuffer)[0x30] = (unsigned char (*)[0x30])ConsoleMacroArray_2; // src: PDB 1.10.155
+    unsigned char (*pBuffer)[0x30] = (unsigned char (*)[0x30])ConsoleMacroArray; // src: PDB 1.10.155
     if (pBuffer != nullptr) {
         unsigned count = ConsoleMacroArray_iSize;
         if (count != 0) {
@@ -4792,11 +5048,11 @@ void atexit_ConsoleMacroArray()
                 --remaining;
             } while (remaining != 0);
         }
-        BSTArrayHeapAllocator_Deallocate((BSTArrayHeapAllocator*)&ConsoleMacroArray_2);
+        BSTArrayHeapAllocator_Deallocate((BSTArrayHeapAllocator*)&ConsoleMacroArray);
         ConsoleMacroArray_iSize = 0;
     }
     BSTArrayBase_dtor((BSTArrayBase*)&ConsoleMacroArray_iSize);
-    BSTArrayHeapAllocator_dtor((BSTArrayHeapAllocator*)&ConsoleMacroArray_2);
+    BSTArrayHeapAllocator_dtor((BSTArrayHeapAllocator*)&ConsoleMacroArray);
 }
 }   // namespace ns_atexit_ConsoleMacroArray
 
@@ -4834,18 +5090,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* bUseConsoleHotkeys_2;
+extern void* bUseConsoleHotkeys;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "bUseConsoleHotkeys:Menu" (the key of the setting at bUseConsoleHotkeys_2)
+// src: STRING "bUseConsoleHotkeys:Menu" (the key of the setting at bUseConsoleHotkeys)
 void DestroyINISetting_bUseConsoleHotkeys_Menu()
 {
-	bUseConsoleHotkeys_2 = SettingT_INISettingCollection_vftable;
+	bUseConsoleHotkeys = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseConsoleHotkeys_2));
-	Setting_dtor(&bUseConsoleHotkeys_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bUseConsoleHotkeys));
+	Setting_dtor(&bUseConsoleHotkeys);
 }
 }   // namespace ns_atexit_bUseConsoleHotkeys
 
@@ -4863,18 +5119,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iConsoleHistoryCharBufferSize_2;
+extern void* iConsoleHistoryCharBufferSize;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iConsoleHistoryCharBufferSize:Menu" (the key of the setting at iConsoleHistoryCharBufferSize_2)
+// src: STRING "iConsoleHistoryCharBufferSize:Menu" (the key of the setting at iConsoleHistoryCharBufferSize)
 void DestroyINISetting_iConsoleHistoryCharBufferSize_Menu()
 {
-	iConsoleHistoryCharBufferSize_2 = SettingT_INISettingCollection_vftable;
+	iConsoleHistoryCharBufferSize = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleHistoryCharBufferSize_2));
-	Setting_dtor(&iConsoleHistoryCharBufferSize_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleHistoryCharBufferSize));
+	Setting_dtor(&iConsoleHistoryCharBufferSize);
 }
 }   // namespace ns_atexit_iConsoleHistoryCharBufferSize
 
@@ -4892,18 +5148,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iConsoleSelectedRefColor_2;
+extern void* iConsoleSelectedRefColor;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iConsoleSelectedRefColor:Menu" (the key of the setting at iConsoleSelectedRefColor_2)
+// src: STRING "iConsoleSelectedRefColor:Menu" (the key of the setting at iConsoleSelectedRefColor)
 void DestroyINISetting_iConsoleSelectedRefColor_Menu()
 {
-	iConsoleSelectedRefColor_2 = SettingT_INISettingCollection_vftable;
+	iConsoleSelectedRefColor = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleSelectedRefColor_2));
-	Setting_dtor(&iConsoleSelectedRefColor_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleSelectedRefColor));
+	Setting_dtor(&iConsoleSelectedRefColor);
 }
 }   // namespace ns_atexit_iConsoleSelectedRefColor
 
@@ -4921,18 +5177,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iConsoleSizeScreenPercent_2;
+extern void* iConsoleSizeScreenPercent;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iConsoleSizeScreenPercent:Menu" (the key of the setting at iConsoleSizeScreenPercent_2)
+// src: STRING "iConsoleSizeScreenPercent:Menu" (the key of the setting at iConsoleSizeScreenPercent)
 void DestroyINISetting_iConsoleSizeScreenPercent_Menu()
 {
-	iConsoleSizeScreenPercent_2 = SettingT_INISettingCollection_vftable;
+	iConsoleSizeScreenPercent = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleSizeScreenPercent_2));
-	Setting_dtor(&iConsoleSizeScreenPercent_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleSizeScreenPercent));
+	Setting_dtor(&iConsoleSizeScreenPercent);
 }
 }   // namespace ns_atexit_iConsoleSizeScreenPercent
 
@@ -4950,18 +5206,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* iConsoleTextSize_2;
+extern void* iConsoleTextSize;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "iConsoleTextSize:Menu" (the key of the setting at iConsoleTextSize_2)
+// src: STRING "iConsoleTextSize:Menu" (the key of the setting at iConsoleTextSize)
 void DestroyINISetting_iConsoleTextSize_Menu()
 {
-	iConsoleTextSize_2 = SettingT_INISettingCollection_vftable;
+	iConsoleTextSize = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleTextSize_2));
-	Setting_dtor(&iConsoleTextSize_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&iConsoleTextSize));
+	Setting_dtor(&iConsoleTextSize);
 }
 }   // namespace ns_atexit_iConsoleTextSize
 
@@ -5003,12 +5259,12 @@ public:
     }
 };
 
-extern SettingT<INISettingCollection> rConsoleHistoryTextColor_2;
+extern SettingT<INISettingCollection> rConsoleHistoryTextColor;
 
 // Exit-time destructor of one INI setting; its name is not known yet.
 void atexit_rConsoleHistoryTextColor()
 {
-    rConsoleHistoryTextColor_2.~SettingT();
+    rConsoleHistoryTextColor.~SettingT();
 }
 }   // namespace ns_atexit_rConsoleHistoryTextColor
 
@@ -5026,18 +5282,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* rConsoleTextColor_2;
+extern void* rConsoleTextColor;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "rConsoleTextColor:Menu" (the key of the setting at rConsoleTextColor_2)
+// src: STRING "rConsoleTextColor:Menu" (the key of the setting at rConsoleTextColor)
 void DestroyINISetting_rConsoleTextColor_Menu()
 {
-	rConsoleTextColor_2 = SettingT_INISettingCollection_vftable;
+	rConsoleTextColor = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&rConsoleTextColor_2));
-	Setting_dtor(&rConsoleTextColor_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&rConsoleTextColor));
+	Setting_dtor(&rConsoleTextColor);
 }
 }   // namespace ns_atexit_rConsoleTextColor
 
@@ -5113,17 +5369,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* sConsoleNetworkPath_2;
+extern void* sConsoleNetworkPath;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "sConsoleNetworkPath:Menu" (the key of the setting at sConsoleNetworkPath_2)
+// src: STRING "sConsoleNetworkPath:Menu" (the key of the setting at sConsoleNetworkPath)
 void DestroyINISetting_sConsoleNetworkPath_Menu()
 {
-	sConsoleNetworkPath_2 = SettingT_INISettingCollection_vftable;
+	sConsoleNetworkPath = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&sConsoleNetworkPath_2));
-	Setting_dtor(&sConsoleNetworkPath_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&sConsoleNetworkPath));
+	Setting_dtor(&sConsoleNetworkPath);
 }
 }   // namespace ns_atexit_sConsoleNetworkPath

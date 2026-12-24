@@ -9,7 +9,7 @@
 // const float TWOPI  // src: PC_PDB_2019
 extern const float TWOPI_AnimationSpeedInformationConcreteClasses;
 // const float fDirectionAngleDifferenceToUseBinForSC  // src: PC_PDB_2019
-extern const float fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses;
+extern const float fDirectionAngleDifferenceToUseBinForSC;
 
 namespace AnimationSpeedInformationTypes
 {
@@ -22,14 +22,14 @@ struct RequestedSpeed
 struct GraphSpeedInput;
 }
 
-extern void AnimationSpeedInformationTypes_GraphSpeedInput_ctor_void(AnimationSpeedInformationTypes::GraphSpeedInput*);
+extern void AnimationSpeedInformationTypes_GraphSpeedInput_ctor(AnimationSpeedInformationTypes::GraphSpeedInput*);
 
 namespace AnimationSpeedInformationTypes
 {
 // src: PC_PDB_2019
 struct GraphSpeedInput
 {
-    GraphSpeedInput() { AnimationSpeedInformationTypes_GraphSpeedInput_ctor_void(this); }
+    GraphSpeedInput() { AnimationSpeedInformationTypes_GraphSpeedInput_ctor(this); }
     GraphSpeedInput(float afGraphSpeedInput);
     float fGraphSpeedInput;
 };
@@ -193,7 +193,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
             fDelta = afDirectionC - fFirst;
             float fWrapped = fDelta;
             WrapIntoRange(fWrapped, -NI_PI, NI_PI);
-            if (pContour->DirectionMaxA.size == 1 && pContour->DirectionMinA.size == 1 && fabsf(fWrapped) <= fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses)
+            if (pContour->DirectionMaxA.size == 1 && pContour->DirectionMinA.size == 1 && fabsf(fWrapped) <= fDirectionAngleDifferenceToUseBinForSC)
             {
                 bExactMatch = true;
                 uiBestIndex = i;
@@ -253,7 +253,7 @@ AnimationSpeedInformationTypes::GraphSpeedInputResponse CollectionAnimationSpeed
                 {
                     float fToLower = afDirectionC - LastMaxDirection(ContourA[uiLowerIndex].pPtr);
                     WrapIntoRange(fToLower, -NI_PI, NI_PI);
-                    if (fabsf(fToLower) <= fDirectionAngleDifferenceToUseBinForSC_AnimationSpeedInformationConcreteClasses)
+                    if (fabsf(fToLower) <= fDirectionAngleDifferenceToUseBinForSC)
                     {
                         eResponse = pLower->GetGraphSpeedForRequestedSpeedAndDirection(arRequestedSpeedC, afDirectionC, arLastStateAdjustementMadeAC, arGraphSpeedInput, arStateAdjustementToMakeA);
                     }

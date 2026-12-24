@@ -1,8 +1,8 @@
 #include "f4_common.h"
 
 extern "C" {
-extern char bnet_Callback_vftable_13[];
-extern char bnet_CallbackBind_vftable_60[];
+extern char bnet_Callback_vftable_PurchaseResult[];
+extern char bnet_CallbackBind_vftable_PurchaseResult_UgcMtxPurchaseFlow[];
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 }
 
@@ -172,7 +172,7 @@ struct CallbackObject {
     uint64_t unk450;
 
     CallbackObject(const CallbackObject& other)
-        : vtable((void*)bnet_Callback_vftable_13), callback(other.callback), done(other.done),
+        : vtable((void*)bnet_Callback_vftable_PurchaseResult), callback(other.callback), done(other.done),
           field018(0), field020(0), field028(0), field040(0),
           field048(0), field250(0), field258(0) {}
 };
@@ -190,7 +190,7 @@ struct BoundCallback : BoundBase {
     void* state;
 
     BoundCallback(const BoundCallback& other)
-        : BoundBase(other, (void*)bnet_CallbackBind_vftable_60), owner(other.owner), context(other.context), state(other.state) {}
+        : BoundBase(other, (void*)bnet_CallbackBind_vftable_PurchaseResult_UgcMtxPurchaseFlow), owner(other.owner), context(other.context), state(other.state) {}
 };
 
 // Copies the bound purchase callback into a freshly allocated instance.

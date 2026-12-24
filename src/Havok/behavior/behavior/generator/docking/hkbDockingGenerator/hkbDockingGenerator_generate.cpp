@@ -5,7 +5,7 @@
 
 // The destination is the object argument of setRotatedInverseDir.
 // @f4-second-body 0x141654260
-void hkVector4f_setRotatedInverseDir_hkQuaternionf_hkVector4f(hkVector4f* self, const hkQuaternionf& quat, const hkVector4f& direction)
+void hkVector4f_setRotatedInverseDir_hkQuaternionf(hkVector4f* self, const hkQuaternionf& quat, const hkVector4f& direction)
 {
     self->_setRotatedInverseDir(quat, direction);
 }
@@ -83,7 +83,7 @@ void hkbDockingGenerator::generate(const hkbContext &context, const hkbGenerator
       const int worldFromModelOffset = tracks->m_trackHeaders[Tracks::TRACK_WORLD_FROM_MODEL].m_dataOffset;
       const hkQsTransformf& extractedMotion = tracks->access<hkQsTransformf>(Tracks::TRACK_EXTRACTED_MOTION);
       hkQsTransformf inverse;
-      hkVector4f_setRotatedInverseDir_hkQuaternionf_hkVector4f(&inverse.m_translation, extractedMotion.m_rotation, extractedMotion.m_translation);
+      hkVector4f_setRotatedInverseDir_hkQuaternionf(&inverse.m_translation, extractedMotion.m_rotation, extractedMotion.m_translation);
       inverse.m_translation.setNeg<4>(inverse.m_translation);
       inverse.m_rotation.setInverse(extractedMotion.m_rotation);
       const hkVector4f scale = extractedMotion.m_scale;

@@ -32,7 +32,7 @@ SettingT<INISettingCollection> fGamepadHeadingSensitivityMin("fGamepadHeadingSen
 
 // @f4 0x142a8b590
 namespace ns_init_fHUDOpacity {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -42,7 +42,7 @@ public:
 };
 
 extern SettingCollection* SettingT_INIPrefSettingCollection_pCollection;
-extern uint8_t fHUDOpacity_2;
+extern uint8_t fHUDOpacity;
 
 void SettingT_INIPrefSettingCollection_InitCollection();
 void SettingDestructor_fHUDOpacity();  // src: symbol name
@@ -51,11 +51,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_fHUDOpacity()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_INIPrefSettingCollection_InitCollection();
-	SettingT_INIPrefSettingCollection_pCollection->Register(&fHUDOpacity_2);
-	etMemContextS_2 = saved;
+	SettingT_INIPrefSettingCollection_pCollection->Register(&fHUDOpacity);
+	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fHUDOpacity);
 }
 }   // namespace ns_init_fHUDOpacity

@@ -9,7 +9,7 @@
 #include <stdarg.h>
 
 // @f4 0x1422f9d80
-namespace ns_Scaleform_GFx_Stream_ctor_GFx_Stream {
+namespace ns_Scaleform_GFx_Stream_ctor_File {
 struct Stream;
 
 struct Stream
@@ -26,31 +26,31 @@ struct Stream
 };
 
 extern unsigned char Scaleform_GFx_Stream_vftable[];
-void Scaleform_StringDH_ctor_Scaleform_MemoryHeap(void*, void*);
+void Scaleform_StringDH_ctor_MemoryHeap_SF_String(void*, void*);
 void Scaleform_GFx_Stream_Initialize(void*, void*, void*, void*);
 
-void* Scaleform_GFx_Stream_ctor_GFx_Stream(Stream* apThis, void* pinput, void* pheap, void* plog, void* pparseControl)
+void* Scaleform_GFx_Stream_ctor_File(Stream* apThis, void* pinput, void* pheap, void* plog, void* pparseControl)
 {
     apThis->m0 = Scaleform_GFx_Stream_vftable;
     (&apThis->m20)[0] = 0;
-    Scaleform_StringDH_ctor_Scaleform_MemoryHeap(&apThis->m30, pheap);
+    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apThis->m30, pheap);
     apThis->m60 = &apThis->m6c;
     apThis->m68 = 0x200;
     Scaleform_GFx_Stream_Initialize(apThis, pinput, plog, pparseControl);
     return apThis;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ctor_GFx_Stream
+}   // namespace ns_Scaleform_GFx_Stream_ctor_File
 
 // @f4 0x1422f9df0
-namespace ns_Scaleform_GFx_Stream_ctor_GFx_Stream_2 {
+namespace ns_Scaleform_GFx_Stream_ctor_uchar {
 // src: PC_PDB_2019 0x1422f9df0 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_GFx_Stream_vftable[];
 void Scaleform_RefCountImpl_Release(uint8_t*);
-void Scaleform_StringDH_ctor_Scaleform_MemoryHeap(uint8_t*, uint8_t*);
+void Scaleform_StringDH_ctor_MemoryHeap_SF_String(uint8_t*, uint8_t*);
 void Scaleform_String_Clear(uint8_t*);
 
-uint8_t* Scaleform_GFx_Stream_ctor_GFx_Stream_2(uint8_t* a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4, uint64_t a5)
+uint8_t* Scaleform_GFx_Stream_ctor_uchar(uint8_t* a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4, uint64_t a5)
 {
     uint64_t v0;
     uint32_t v1;
@@ -58,7 +58,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_GFx_Stream_2(uint8_t* a0, uint64_t a1, uint32
     uint32_t t0;
     *(uint64_t*)(a0) = (uint64_t)Scaleform_GFx_Stream_vftable;
     *(uint64_t*)((a0 + 0x30) - 0x10) = (uint64_t)0;
-    Scaleform_StringDH_ctor_Scaleform_MemoryHeap((a0 + 0x30), (uint8_t*)a3);
+    Scaleform_StringDH_ctor_MemoryHeap_SF_String((a0 + 0x30), (uint8_t*)a3);
     *(uint64_t*)(a0 + 0x60) = a1;
     if ((a1 != (uint64_t)0)) {
         *(uint32_t*)(a0 + 0x68) = a2;
@@ -92,7 +92,7 @@ uint8_t* Scaleform_GFx_Stream_ctor_GFx_Stream_2(uint8_t* a0, uint64_t a1, uint32
     *(uint32_t*)(a0 + 0x54) = t0;
     return a0;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ctor_GFx_Stream_2
+}   // namespace ns_Scaleform_GFx_Stream_ctor_uchar
 
 // @f4 0x1422f9f80
 namespace ns_Scaleform_GFx_Stream_dtor {
@@ -165,14 +165,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_LogBase_Scaleform_GFx_Stream_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -220,7 +220,7 @@ struct Object3
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable[];
 extern unsigned char Scaleform_GFx_Stream_vftable[];
-void* operator_delete_void(Object*);
+void* operator_delete_BGSAIWorldLocation(Object*);
 void* Scaleform_RefCountImpl_Release(void*);
 
 Object* Scaleform_GFx_Stream_scalar_deleting_dtor(Object* apArg1, int apArg2)
@@ -239,7 +239,7 @@ Object* Scaleform_GFx_Stream_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->m0 = Scaleform_GFx_LogBase_Scaleform_GFx_Stream_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1);
+        operator_delete_BGSAIWorldLocation(apArg1);
     }
     return apArg1;
 }
@@ -255,14 +255,14 @@ struct Object
 };
 
 extern unsigned char Scaleform_String_InitStruct_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_GFx_Stream_ReadStringWithLength_StringReader_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
     apArg1->m0 = Scaleform_String_InitStruct_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -323,7 +323,7 @@ void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_GFx_Stream_GetLog()
 }   // namespace ns_Scaleform_GFx_Stream_GetLog
 
 // @f4 0x1422fa160
-namespace ns_Scaleform_ArrayBase_GetSize_GFx_Stream {
+namespace ns_Scaleform_ArrayBase_GetSize_char {
 class EnchantmentItem;
 
 // src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
@@ -334,16 +334,16 @@ class ConcreteFormFactory
 {
 public:
     virtual ~ConcreteFormFactory();
-    virtual void *Scaleform_ArrayBase_GetSize_GFx_Stream();
+    virtual void *Scaleform_ArrayBase_GetSize_char();
 
     void *form;
 };
 
-void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_GFx_Stream()
+void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_char()
 {
     return form;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_GFx_Stream
+}   // namespace ns_Scaleform_ArrayBase_GetSize_char
 
 // @f4 0x1422fa170
 namespace ns_Scaleform_GFx_Stream_GetTagEndPosition {
@@ -692,8 +692,8 @@ bool Stream::IsVerboseParseShape() const
 }   // namespace ns_Scaleform_GFx_Stream_IsVerboseParseShape
 
 // @f4 0x1422fa340
-namespace ns_Scaleform_GFx_Stream_OpenTag_Scaleform_GFx_TagInfo {
-extern const char string_2558[];
+namespace ns_Scaleform_GFx_Stream_OpenTag_TagInfo {
+extern const char str_Tag_type_d_Tag_length_d_offset_d[];
 namespace Scaleform {
 namespace GFx {
 
@@ -782,7 +782,7 @@ TagType Stream::OpenTag(TagInfo* pTagInfo)
     pTagInfo->TagLength = tagLength;
     pTagInfo->TagDataOffset = Tell();
     if (ParseFlags & 1) {
-        LogParse(string_2558, tagType, tagLength, tagOffset);
+        LogParse(str_Tag_type_d_Tag_length_d_offset_d, tagType, tagLength, tagOffset);
     }
     TagStack[TagStackEntryCount++] = Tell() + tagLength;
     return tagType;
@@ -790,10 +790,10 @@ TagType Stream::OpenTag(TagInfo* pTagInfo)
 
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_Stream_OpenTag_Scaleform_GFx_TagInfo
+}   // namespace ns_Scaleform_GFx_Stream_OpenTag_TagInfo
 
 // @f4 0x1422fa480
-namespace ns_Scaleform_GFx_Stream_OpenTag_void {
+namespace ns_Scaleform_GFx_Stream_OpenTag {
 namespace Scaleform {
 namespace GFx {
 
@@ -803,7 +803,7 @@ public:
     void LogParse(const char* pfmt, ...) const throw();
 };
 
-extern const char string_2559[];
+extern const char str_Tag_type_d_Tag_length_d[];
 
 class Stream : public LogBase<Stream> {
     bool PopulateBuffer(int size) throw();
@@ -857,7 +857,7 @@ int Stream::OpenTag() {
     }
 
     if (LogFlags & 1) {
-        LogParse(string_2559, tagType, tagLength);
+        LogParse(str_Tag_type_d_Tag_length_d, tagType, tagLength);
     }
 
     int endPos = static_cast<int>(FilePos - DataSize + Pos) + tagLength;
@@ -868,7 +868,7 @@ int Stream::OpenTag() {
 
 }
 }
-}   // namespace ns_Scaleform_GFx_Stream_OpenTag_void
+}   // namespace ns_Scaleform_GFx_Stream_OpenTag
 
 // @f4 0x1422fa580
 namespace ns_Scaleform_GFx_Stream_PopulateBuffer1 {
@@ -2217,7 +2217,7 @@ uint32_t Scaleform_GFx_StreamContext_ReadSInt(uint32_t unused, uint32_t bit)
 }   // namespace ns_Scaleform_GFx_StreamContext_ReadSInt
 
 // @f4 0x1422fb900
-namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_Scaleform_MemoryHeap {
+namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_MemoryHeap {
 namespace Scaleform
 {
     typedef unsigned char UByte;
@@ -2328,10 +2328,10 @@ char* Scaleform::GFx::Stream::ReadStringWithLength(MemoryHeap* pheap)
     buffer[i] = 0;
     return buffer;
 }
-}   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_Scaleform_MemoryHeap
+}   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_MemoryHeap
 
 // @f4 0x1422fb9f0
-namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_Scaleform_String {
+namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_String {
 extern void* Scaleform_GFx_Stream_ReadStringWithLength_StringReader_vftable;
 
 namespace Scaleform
@@ -2412,7 +2412,7 @@ bool Stream::ReadStringWithLength(String* pstr)
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_Scaleform_String
+}   // namespace ns_Scaleform_GFx_Stream_ReadStringWithLength_String
 
 // @f4 0x1422fba80
 namespace ns_Scaleform_GFx_Stream_ReadToBuffer {
@@ -2967,7 +2967,7 @@ unsigned long Scaleform::GFx::Stream::ReadVU32()
 }   // namespace ns_Scaleform_GFx_Stream_ReadVU32
 
 // @f4 0x1422fc020
-namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_Stream {
+namespace ns_Scaleform_ArrayDataBase_Reserve_char {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -3065,29 +3065,29 @@ void ArrayDataBase<char, AllocatorGH<char, 2>, ArrayDefaultPolicy>::Reserve(cons
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_GFx_Stream
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_char
 
 // @f4 0x1422fc0c0
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_Stream {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_char {
 struct ArrData {
     void* data;
     uint64_t size;
     uint64_t cap;
 };
 
-extern "C" void Scaleform_ArrayDataBase_Reserve_GFx_Stream(ArrData* self, void* heap, uint64_t newCap);
+extern "C" void Scaleform_ArrayDataBase_Reserve_char(ArrData* self, void* heap, uint64_t newCap);
 
 void target(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_GFx_Stream(self, heap, newSize);
+            Scaleform_ArrayDataBase_Reserve_char(self, heap, newSize);
         }
     } else if (newSize > self->cap) {
-        Scaleform_ArrayDataBase_Reserve_GFx_Stream(self, heap, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_char(self, heap, newSize + (newSize >> 2));
     }
     self->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_Stream
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_char
 
 // @f4 0x1422fc120
 namespace ns_Scaleform_GFx_Stream_SetPosition {

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x142793fb0
-namespace ns_BSScript_Internal_VDescTable_ctor_u_int_u_int {
+namespace ns_BSScript_Internal_VDescTable_ctor_uint {
 // Sets up a table: remembers two counts and allocates the combined number of entries,
 // each entry starting with an empty cached string.
 
@@ -21,7 +21,7 @@ static inline void* HeapAllocate(size_t size)
 struct CachedString {
     void* text;
 };
-void BSFixedString_ctor_void(CachedString* s);
+void BSFixedString_ctor(CachedString* s);
 
 struct Entry {
     CachedString name;
@@ -31,7 +31,7 @@ struct Entry {
     };
     Entry()
     {
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
         value = 0;
         low = 0;
     }
@@ -56,4 +56,4 @@ EntryTable::EntryTable(uint16_t a, uint16_t b)
     if (b)
         entries = new Entry[b];
 }
-}   // namespace ns_BSScript_Internal_VDescTable_ctor_u_int_u_int
+}   // namespace ns_BSScript_Internal_VDescTable_ctor_uint

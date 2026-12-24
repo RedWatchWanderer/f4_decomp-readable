@@ -43,12 +43,12 @@ public:
 
 extern "C" BSFixedString UserEvents_QLeftStick_LeftStickStr;
 extern "C" unsigned int UserEvents_QLeftStick_local_static_guard;
-extern "C" char string_648[];
+extern "C" char str_LeftStick[];
 extern "C" void atexit_UserEvents_QLeftStick_LeftStickStr();
 
 extern "C" BSFixedString UserEvents_QAccept_AcceptStr;
 extern "C" unsigned int UserEvents_QAccept_local_static_guard;
-extern "C" char string_429[];
+extern "C" char str_Accept[];
 extern "C" void atexit_UserEvents_QAccept_AcceptStr();
 
 inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
@@ -58,7 +58,7 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
     if (!(UserEvents_QLeftStick_local_static_guard & 1))
     {
         UserEvents_QLeftStick_local_static_guard |= 1;
-        new (&UserEvents_QLeftStick_LeftStickStr) BSFixedString(string_648);
+        new (&UserEvents_QLeftStick_LeftStickStr) BSFixedString(str_LeftStick);
         atexit(atexit_UserEvents_QLeftStick_LeftStickStr);
     }
 
@@ -67,7 +67,7 @@ bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
         if (!(UserEvents_QAccept_local_static_guard & 1))
         {
             UserEvents_QAccept_local_static_guard |= 1;
-            new (&UserEvents_QAccept_AcceptStr) BSFixedString(string_429);
+            new (&UserEvents_QAccept_AcceptStr) BSFixedString(str_Accept);
             atexit(atexit_UserEvents_QAccept_AcceptStr);
         }
 

@@ -1,23 +1,86 @@
 // Functions of shared/ai/BGSProcedureTree in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
+
+// @f4 0x140705ef0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSProcedureTreeBranch_dtor {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class IProcedureTreeItem {
+public:
+    virtual ~IProcedureTreeItem() {}
+};
+
+class TESCondition {
+public:
+    ~TESCondition();
+    struct TESConditionItem* head;
+};
+
+class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
+public:
+    virtual ~BGSProcedureTreeConditionalItem() {}
+    TESCondition Condition;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    // Q14: Keep the null-initialized first pointer and the empty-end early return.
+    T* begin() {
+        T* first = 0;
+        if (size) first = static_cast<T*>(this->data);
+        return first;
+    }
+    T* end() {
+        if (!size) return 0;
+        return static_cast<T*>(this->data) + size;
+    }
+
+    ~BSTArray() {
+        if (this->data) {
+            this->Deallocate();
+            size = 0;
+        }
+    }
+};
+
+class BGSProcedureTreeBranch : public BGSProcedureTreeConditionalItem {
+public:
+    virtual ~BGSProcedureTreeBranch();
+    BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator> ChildrenA;
+    unsigned int uiFlags;
+};
+
+// src: PC_PDB_2019 0x140705ef0
+BGSProcedureTreeBranch::~BGSProcedureTreeBranch() {
+    for (IProcedureTreeItem*& child : ChildrenA) {
+        delete child;
+        child = 0;
+    }
+}
+}   // namespace ns_BGSProcedureTreeBranch_dtor
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140706730
 namespace ns_BGSProcedureTreeOneChildExecState_LoadGame {
 class BGSLoadGameBuffer;
 class IProcedureTreeExecState;
 
-void BSFixedString_ctor_void(void* apString) throw();
+void BSFixedString_ctor(void* apString) throw();
 
 void BSFixedString_dtor(void* apString) throw();
 
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* apBuffer, void* apString) throw();
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
+void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
 class BSFixedString
 {
 public:
-    BSFixedString() { BSFixedString_ctor_void(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
     ~BSFixedString() { BSFixedString_dtor(this); }
 
     const char* m_pData;
@@ -55,7 +118,7 @@ public:
     const FactoryEntry* FindEntry(const BSFixedString& arKey) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -91,7 +154,7 @@ public:
     FactoryEntry* m_pTable;
 };
 
-BSTFactoryManager& BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM() throw();
+BSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
 struct ChildInfo
 {
@@ -107,7 +170,7 @@ void ChildInfo::BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* ap
     BSFixedString string;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
     IProcedureTreeExecState* pState = 0;
-    const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM().FindEntry(string);
+    const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(string);
     if (pEntry)
     {
         IBSTCreator* pCreator = pEntry->value;
@@ -126,30 +189,30 @@ namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame {
 // src: public symbol name, PC_PDB_2019 0x140707660
 // BGSProcedureTreeSimultaneousExecState::ChildInfo::LoadGame
 
-class BGSLoadGameBuffer_140707660;
-class IProcedureTreeExecState_140707660;
+class LocalBGSLoadGameBuffer;
+class LocalIProcedureTreeExecState;
 
 // BSFixedString::BSFixedString
-void BSFixedString_ctor_void(void* apString) throw();
+void BSFixedString_ctor(void* apString) throw();
 // BSFixedString::~BSFixedString
 void BSFixedString_dtor(void* apString) throw();
 // BGSLoadGameBuffer::LoadDataEndian
-void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer_140707660* apBuffer, void* apData, unsigned int auiSize, unsigned int auiElementSize) throw();
+void BGSLoadGameBuffer_LoadDataEndian(LocalBGSLoadGameBuffer* apBuffer, void* apData, unsigned int auiSize, unsigned int auiElementSize) throw();
 // Reads a string from the save buffer.
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer_140707660* apBuffer, void* apString) throw();
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffer, void* apString) throw();
 // BSCRC32::GenerateCRC
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
+void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class BSFixedString_140707660
+class LocalBSFixedString
 {
 public:
-    BSFixedString_140707660() { BSFixedString_ctor_void(this); }
-    ~BSFixedString_140707660() { BSFixedString_dtor(this); }
+    LocalBSFixedString() { BSFixedString_ctor(this); }
+    ~LocalBSFixedString() { BSFixedString_dtor(this); }
 
     const char* m_pData;
 };
 
-class IProcedureTreeExecState_140707660
+class LocalIProcedureTreeExecState
 {
 public:
     virtual void Unk00();
@@ -159,29 +222,29 @@ public:
     virtual void Unk04();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void LoadGame(BGSLoadGameBuffer_140707660* apLoadGameBuffer, void* apCustomData) throw();
+    virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
-struct IBSTCreator_140707660
+struct LocalIBSTCreator
 {
     virtual void Unk00();
-    virtual IProcedureTreeExecState_140707660* Create() const throw();
+    virtual LocalIProcedureTreeExecState* Create() const throw();
 };
 
 struct FactoryEntry
 {
-    BSFixedString_140707660 key;
-    IBSTCreator_140707660* value;
+    LocalBSFixedString key;
+    LocalIBSTCreator* value;
     FactoryEntry* next;
 };
 
-class BSTFactoryManager_140707660
+class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const BSFixedString_140707660& arKey) const
+    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -218,27 +281,27 @@ public:
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
-BSTFactoryManager_140707660& BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM() throw();
+LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-struct ChildInfo_140707660
+struct LocalChildInfo
 {
     unsigned int iIndex;                            // +0x00
-    IProcedureTreeExecState_140707660* pExecState;  // +0x08
+    LocalIProcedureTreeExecState* pExecState;  // +0x08
 
-    void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(BGSLoadGameBuffer_140707660* apLoadGameBuffer, void* apCustomData);
+    void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData);
 };
 
 // Restores the child index, then recreates the child state from its saved factory name and loads it.
-void ChildInfo_140707660::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(BGSLoadGameBuffer_140707660* apLoadGameBuffer, void* apCustomData)
+void LocalChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iIndex, 4, 4);
-    BSFixedString_140707660 string;
+    LocalBSFixedString string;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
-    IProcedureTreeExecState_140707660* pState = 0;
-    const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM().FindEntry(string);
+    LocalIProcedureTreeExecState* pState = 0;
+    const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(string);
     if (pEntry)
     {
-        IBSTCreator_140707660* pCreator = pEntry->value;
+        LocalIBSTCreator* pCreator = pEntry->value;
         if (pCreator)
             pState = pCreator->Create();
     }

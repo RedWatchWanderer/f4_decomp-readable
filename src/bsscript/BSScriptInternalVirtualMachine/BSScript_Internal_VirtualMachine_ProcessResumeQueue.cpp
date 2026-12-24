@@ -13,10 +13,10 @@
 // this function touches are named.
 
 // The thread's current memory context id (thread-local, +0x9c0 in the TLS block; no symbol in the map).
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct BSMemoryContextScope {
-  explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-  ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
+  explicit BSMemoryContextScope(unsigned auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+  ~BSMemoryContextScope() { etMemContextS = uiPrevious; }
   unsigned uiPrevious;
 };
 

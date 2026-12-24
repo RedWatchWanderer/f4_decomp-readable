@@ -8,7 +8,7 @@
 // @f4 0x140ae1160
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
 // Returns the value the guard is built from.  src: reasoned name
-extern "C" void* BGSInventoryItem_GetDisplayFullName_TESBoundObject_ExtraDataList(void* aSelf);
+extern "C" void* BGSInventoryItem_GetDisplayFullName_TESBoundObject(void* aSelf);
 
 // Builds the guard.  src: reasoned name
 extern "C" void BSFixedStringCS_ctor_char(void** aGuard, void* aValue);
@@ -31,10 +31,10 @@ struct GlobalTable
 };
 
 // The table pointer.  src: reasoned name
-extern "C" GlobalTable* BSTSingletonSDMBase_pinstanceS_170;
+extern "C" GlobalTable* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;
 
 // Storage for the global table.  src: reasoned name
-extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_70[];
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent[];
 
 // The descriptor the table is created from.
 // src: reasoned name
@@ -45,7 +45,7 @@ struct TableDescriptor
 };
 
 // The descriptor itself.  src: reasoned name
-extern "C" TableDescriptor* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" TableDescriptor* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 // One insert request.
 // src: reasoned name
@@ -63,22 +63,22 @@ void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(void* self, void* a2, 
         return;
 
     InsertEntry entry;
-    void* guardValue = BGSInventoryItem_GetDisplayFullName_TESBoundObject_ExtraDataList(self);
+    void* guardValue = BGSInventoryItem_GetDisplayFullName_TESBoundObject(self);
     entry.m_pSelf = self;
     BSFixedStringCS_ctor_char(&entry.m_pGuard, guardValue);
     entry.m_uiCount = aCount;
     entry.m_uiField14 = 0;
 
-    if (!BSTSingletonSDMBase_pinstanceS_170)
-        BSTSingletonSDMBase_pinstanceS_170 = (GlobalTable*)BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_70, &BSTSingletonSDMBase_pinstanceS_8->m_field10);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent)
+        BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = (GlobalTable*)BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->m_field10);
 
-    BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_170->m_body, &entry);
+    BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent->m_body, &entry);
     BSFixedStringCS_dtor(&entry.m_pGuard);
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded
 
 // @f4 0x140ae11f0
-namespace ns_HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject {
 struct Object;
 
 struct Member8_Object
@@ -96,7 +96,7 @@ struct Object
 
 void BSFixedStringCS_ctor_char(void*, unsigned __int64);
 
-Object* HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+Object* HUDInventoryChangeMessageEvent_ctor_TESBoundObject(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned int auiArg4)
 {
 	apThis->u0 = auiArg1;
 	BSFixedStringCS_ctor_char(&apThis->k8, auiArg2);
@@ -104,7 +104,7 @@ Object* HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelpe
 	apThis->u14 = (unsigned int)auiArg4;
 	return apThis;
 }
-}   // namespace ns_HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject
 
 // @f4 0x140ae1230
 namespace ns_HUDInventoryChangeMessageEvent_MatchesDisplayName {
@@ -240,9 +240,9 @@ struct KillSource
     uint8_t unk00[0x10];
 };
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_170;
-extern EventSource BSTSingletonSDMOpStaticBuffer_cBuffer_70;
-extern KillSource* BSTSingletonSDMBase_pinstanceS_8;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;
+extern EventSource BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent;
+extern KillSource* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 EventSource* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(EventSource* source, KillSource* kill);
 void BSTEventSource_HUDInventoryChangeMessageEvent_Notify(Notifier* notifier, const Event* event);
@@ -259,11 +259,11 @@ void ScopedHUDInventoryChangeMessageHelper_dtor(Scope* self)
 
     for (; it != last; ++it)
     {
-        EventSource* source = BSTSingletonSDMBase_pinstanceS_170;
+        EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;
         if (!source)
         {
-            source = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_70, BSTSingletonSDMBase_pinstanceS_8 + 1);
-            BSTSingletonSDMBase_pinstanceS_170 = source;
+            source = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 1);
+            BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = source;
         }
         BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&source->notifier, it);
     }
@@ -288,13 +288,13 @@ void ScopedHUDInventoryChangeMessageHelper_dtor(Scope* self)
 }   // namespace ns_ScopedHUDInventoryChangeMessageHelper_dtor
 
 // @f4 0x140ae1480
-namespace ns_BSTArray_ConstructItems_u_int_u_int_HUDInventoryChangeMessageEvent {
+namespace ns_BSTArray_ConstructItems_HUDInventoryChangeMessageEvent {
 class BGSLocalizedString;
-extern void BSFixedStringCS_ctor_BSFixedString(BGSLocalizedString*, const BGSLocalizedString&) throw();
+extern void BSFixedStringCS_ctor_2(BGSLocalizedString*, const BGSLocalizedString&) throw();
 class BGSLocalizedString {
     const void* entry;
 public:
-    BGSLocalizedString(const BGSLocalizedString& other) { BSFixedStringCS_ctor_BSFixedString(this, other); }
+    BGSLocalizedString(const BGSLocalizedString& other) { BSFixedStringCS_ctor_2(this, other); }
 };
 
 class TESBoundObject;
@@ -330,10 +330,10 @@ void BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>>::C
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Element(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_HUDInventoryChangeMessageEvent
+}   // namespace ns_BSTArray_ConstructItems_HUDInventoryChangeMessageEvent
 
 // @f4 0x140ae1500
-namespace ns_Find_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_Find_HUDInventoryChangeMessageEvent_96 {
 struct Cls {
     uint32_t flags;
     uint32_t unk04;
@@ -342,7 +342,7 @@ struct Cls {
     uint32_t count;
 };
 
-extern "C" uint32_t Find_ScopedHUDInventoryChangeMessageHelper(Cls* self, void* arg2, uint32_t start, bool (**pred)(void*, void*))
+extern "C" uint32_t Find_HUDInventoryChangeMessageEvent_96(Cls* self, void* arg2, uint32_t start, bool (**pred)(void*, void*))
 {
     uint32_t count = self->count;
     uint32_t idx = 0xFFFFFFFF;
@@ -367,7 +367,7 @@ extern "C" uint32_t Find_ScopedHUDInventoryChangeMessageHelper(Cls* self, void* 
     }
     return idx;
 }
-}   // namespace ns_Find_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_Find_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1580
 namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent {
@@ -384,23 +384,23 @@ struct Owner {
     Part part;
 };
 
-extern Owner* BSTSingletonSDMBase_pinstanceS_170;
-extern Owner* BSTSingletonSDMBase_pinstanceS_8;
-extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_70;
+extern Owner* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;
+extern Owner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent;
 Owner* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(Pool* pool, Part* part);
 void BSTEventSource_HUDInventoryChangeMessageEvent_Notify(Part* part, Item* item);
 
 // Creates the global on first use, then hands it the item.
 void BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent(Item* item)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_170)
-        BSTSingletonSDMBase_pinstanceS_170 = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_70, &BSTSingletonSDMBase_pinstanceS_8->part);
-    BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_170->part, item);
+    if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent)
+        BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->part);
+    BSTEventSource_HUDInventoryChangeMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent->part, item);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_HUDInventoryChangeMessageEvent
 
 // @f4 0x140ae15d0
-namespace ns_BSTArray_ctor_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_BSTArray_ctor_HUDInventoryChangeMessageEvent_96 {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
 // points at a heap block.
@@ -423,13 +423,13 @@ void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empt
 
 // src: reasoned name (BSTSmallArray<T>::BSTSmallArray, one instance of the template, written out as a free
 // function). Starts empty with the items stored inline.
-SmallArray60* BSTArray_ctor_ScopedHUDInventoryChangeMessageHelper(SmallArray60* array)
+SmallArray60* BSTArray_ctor_HUDInventoryChangeMessageEvent_96(SmallArray60* array)
 {
     array->capacityAndFlag = 0x80000000;
     BSTArrayBase_ctor(array);
     return array;
 }
-}   // namespace ns_BSTArray_ctor_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_BSTArray_ctor_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1640
 namespace ns_BSTSmallArray_HUDInventoryChangeMessageEvent_4_ctor {
@@ -464,14 +464,14 @@ SmallArray60* BSTSmallArray_HUDInventoryChangeMessageEvent_4_ctor(SmallArray60* 
 }   // namespace ns_BSTSmallArray_HUDInventoryChangeMessageEvent_4_ctor
 
 // @f4 0x140ae1670
-namespace ns_HUDInventoryChangeMessageEvent_ctor_HUDInventoryChangeMessageEvent {
+namespace ns_HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper {
 // A fixed game string holds one pointer to its character data.
 struct BSFixedStringCS {
     const char* data;
 };
 
 // Defined in another unit.
-void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS* dest, const BSFixedStringCS* src);
+void BSFixedStringCS_ctor_2(BSFixedStringCS* dest, const BSFixedStringCS* src);
 
 // src: PDB 1.10.155 - HUDInventoryChangeMessageEvent
 struct HUDInventoryChangeMessageEvent {
@@ -482,20 +482,20 @@ struct HUDInventoryChangeMessageEvent {
 };
 
 // src: PDB 1.10.155 - HUDInventoryChangeMessageEvent::HUDInventoryChangeMessageEvent
-HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_HUDInventoryChangeMessageEvent(
+HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper(
     HUDInventoryChangeMessageEvent* this_ptr,
     const HUDInventoryChangeMessageEvent* that)
 {
     this_ptr->pBoundObject = that->pBoundObject;
-    BSFixedStringCS_ctor_BSFixedString(&this_ptr->FullDisplayName, &that->FullDisplayName);
+    BSFixedStringCS_ctor_2(&this_ptr->FullDisplayName, &that->FullDisplayName);
     this_ptr->Count = that->Count;
     this_ptr->eChangeType = that->eChangeType;
     return this_ptr;
 }
-}   // namespace ns_HUDInventoryChangeMessageEvent_ctor_HUDInventoryChangeMessageEvent
+}   // namespace ns_HUDInventoryChangeMessageEvent_ctor_ScopedHUDInventoryChangeMessageHelper
 
 // @f4 0x140ae16b0
-namespace ns_BSTArray_dtor_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_BSTArray_dtor_HUDInventoryChangeMessageEvent_96 {
 // src: reasoned name (BSTSmallArray<T, 0x60-byte inline buffer> destructor) for a 0x18-byte entry whose member at
 // +8 is destroyed by BSFixedStringCS_dtor: destroys the entries, frees the block (BSTSmallArrayHeapAllocatorCore_Deallocate), empties the array, then
 // the BSTArrayBase part (BSTArrayBase_dtor).
@@ -519,7 +519,7 @@ struct Entry
 
 // src: RTTI (BSTSmallArrayHeapAllocator<N>): the top bit of the capacity word marks the inline buffer
 template <uint32_t N>
-class BSTSmallArrayHeapAllocator140ae16b0
+class LocalBSTSmallArrayHeapAllocator
 {
 public:
     uint32_t IsLocal() const { return capacity >> 31; }
@@ -534,7 +534,7 @@ public:
     };
 };
 
-struct EntrySmallArray : BSTSmallArrayHeapAllocator140ae16b0<0x60>
+struct EntrySmallArray : LocalBSTSmallArrayHeapAllocator<0x60>
 {
     ~EntrySmallArray() throw();
 
@@ -555,7 +555,7 @@ EntrySmallArray::~EntrySmallArray() throw()
     }
     BSTArrayBase_dtor(&base);
 }
-}   // namespace ns_BSTArray_dtor_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_BSTArray_dtor_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1830
 namespace ns_HUDInventoryChangeMessageEvent_scalar_deleting_dtor {
@@ -581,7 +581,7 @@ void* HUDInventoryChangeMessageEvent_scalar_deleting_dtor(void* apArg1, int apAr
 }   // namespace ns_HUDInventoryChangeMessageEvent_scalar_deleting_dtor
 
 // @f4 0x140ae1940
-namespace ns_BSTArray_AddUninitialized_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96 {
 // src: RTTI (BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N>>): the allocator of small arrays that keep
 // up to N bytes inline. The top bit of the capacity word says the items are stored inline at +8; otherwise +8
 // points at a heap block.
@@ -602,16 +602,16 @@ struct SmallArray60 : public BSTSmallArrayHeapAllocator<0x60>, public BSTArrayBa
 
 // src: reasoned name (BSTSmallArray<T>::AddUninitialized, one instance of the template). Makes room for one more
 // 0x18-byte item through the small-array allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_ScopedHUDInventoryChangeMessageHelper(SmallArray60* array)
+uint32_t BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent(SmallArray60* array)
 {
     uint32_t capacity = array->capacityAndFlag & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x60>> allocator(array);
     return array->AddUninitialized(allocator, capacity, 0x18);
 }
-}   // namespace ns_BSTArray_AddUninitialized_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_BSTArray_AddUninitialized_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1980
-namespace ns_BSTArray_Clear_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_BSTArray_Clear_HUDInventoryChangeMessageEvent_96 {
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
@@ -623,7 +623,7 @@ struct Cls {
     uint32_t unk68;
 };
 
-extern "C" void BSTArray_Clear_ScopedHUDInventoryChangeMessageHelper(Cls* self, uint8_t flag)
+extern "C" void BSTArray_Clear_HUDInventoryChangeMessageEvent(Cls* self, uint8_t flag)
 {
     uint32_t eax = self->flags >> 0x1f;
     void** rbx = &self->data;
@@ -652,10 +652,10 @@ extern "C" void BSTArray_Clear_ScopedHUDInventoryChangeMessageHelper(Cls* self, 
         self->unk68 = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_BSTArray_Clear_HUDInventoryChangeMessageEvent_96
 
 // @f4 0x140ae1a10
-namespace ns_BSTArray_DestructItems_ScopedHUDInventoryChangeMessageHelper {
+namespace ns_BSTArray_DestructItems_HUDInventoryChangeMessageEvent {
 struct Item {
     void* field_0;
     void* field_8;
@@ -678,7 +678,7 @@ struct ItemArray {
 void BSFixedStringCS_dtor(void* object);
 
 // Releases the member at +8 of each element in [index, index + count).
-void BSTArray_DestructItems_ScopedHUDInventoryChangeMessageHelper(ItemArray* array, uint32_t index, uint32_t count)
+void BSTArray_DestructItems_HUDInventoryChangeMessageEvent(ItemArray* array, uint32_t index, uint32_t count)
 {
     Item* item = &array->GetItems()[index];
     if (count != 0) {
@@ -689,7 +689,7 @@ void BSTArray_DestructItems_ScopedHUDInventoryChangeMessageHelper(ItemArray* arr
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_DestructItems_ScopedHUDInventoryChangeMessageHelper
+}   // namespace ns_BSTArray_DestructItems_HUDInventoryChangeMessageEvent
 
 // @f4 0x140ae1a70
 namespace ns_BSTEventSource_HUDInventoryChangeMessageEvent_Notify {

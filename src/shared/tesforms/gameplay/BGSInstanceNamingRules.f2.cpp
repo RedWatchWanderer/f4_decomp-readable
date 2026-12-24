@@ -4,7 +4,7 @@
 #include "TESForm.h"
 
 // @f4 0x1402d37f0
-namespace ns_lambda_95f940ff_operator_call {
+namespace ns_BGSInstanceNamingRules_lambda_95f940ff_operator_call {
 
 // src: PC_PDB_2019 0x1402d37f0 (function name and parameters)
 // src: PDB 1.10.155 (class, member and method names and layouts of the stand-in types below)
@@ -215,7 +215,7 @@ public:
     ENUM_FORM_ID eType;       // 20
 };
 
-extern char string_27[];    // string_27
+extern char str_empty_11[];    // str_empty_11
 
 struct HasKeywordFunctor
 {
@@ -320,7 +320,7 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
         if (bok)
         {
             if (arOut.sLen != 0)
-                arOut += string_27;
+                arOut += str_empty_11;
             arOut += pcText;
             bvalidName = true;
         }
@@ -333,4 +333,4 @@ BSContainer::ForEachResult lambda_95f940ff4680e8a1e5c3d56585f46a6c::operator()(c
     }
     return eResult;
 }
-}   // namespace ns_lambda_95f940ff_operator_call
+}   // namespace ns_BGSInstanceNamingRules_lambda_95f940ff_operator_call

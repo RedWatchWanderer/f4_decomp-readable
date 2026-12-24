@@ -26,12 +26,12 @@ protected:
 };
 
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 class NiCloningProcess;
 class MemoryContext {
 public:
-    explicit MemoryContext(unsigned int current) : previous(etMemContextS_2) { etMemContextS_2 = current; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned int current) : previous(etMemContextS) { etMemContextS = current; }
+    ~MemoryContext() { etMemContextS = previous; }
 private:
     unsigned int previous;
 };

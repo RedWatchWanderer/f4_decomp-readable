@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 
 // @f4 0x140288d40
-namespace ns_BSTArray_Add_QuestPathingRequest {
+namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSPathingLocation {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<112>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -80,7 +80,7 @@ public:
     // Appends a node built from the argument and returns its index, or -1 when the array could not grow.
     // src: PC_PDB_2019 0x140288d40 (BSTArray<BSVirtualPathingNode,BSTSmallArrayHeapAllocator<112> >::Add<BSPathingLocation>)
     template <class A>
-    uint32_t BSTArray_Add_QuestPathingRequest(A aP0)
+    uint32_t BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(A aP0)
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_112_vftable;
@@ -101,5 +101,5 @@ static_assert(sizeof(BSPathingLocation) == 48, "BSPathingLocation");
 static_assert(sizeof(BSVirtualPathingNode) == 56, "BSVirtualPathingNode");
 static_assert(sizeof(Unknown_Allocator) == 120, "allocator");
 
-template uint32_t Unknown_Array<BSVirtualPathingNode>::BSTArray_Add_QuestPathingRequest<BSPathingLocation>(BSPathingLocation aP0);
-}   // namespace ns_BSTArray_Add_QuestPathingRequest
+template uint32_t Unknown_Array<BSVirtualPathingNode>::BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation<BSPathingLocation>(BSPathingLocation aP0);
+}   // namespace ns_BSTArray_Add_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_BSPathingLocation

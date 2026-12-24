@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >* BSTSingletonSDMBase_pinstanceS_139;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_40[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<PlayerCrosshairModeEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<PlayerCrosshairModeEvent >(BSTEventSink<PlayerCrosshairModeEvent >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_139) {
-        BSTSingletonSDMBase_pinstanceS_139 = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_40, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_139->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent->RegisterSink(sink);
 }

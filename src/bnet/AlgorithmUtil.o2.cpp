@@ -7,8 +7,8 @@
 
 // @f4 0x1425a7fd0
 namespace ns_bnet_impl_AlgorithmUtil_BinaryFind {
-int bnet_impl_StringUtil_Compare_char_char(__int64, __int64);
-__int64 std_Lower_bound(__int64, __int64, __int64, int, __int64);
+int bnet_impl_StringUtil_Compare_char(__int64, __int64);
+__int64 std_Lower_bound_StringCountryPair(__int64, __int64, __int64, int, __int64);
 
 __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
 {
@@ -55,7 +55,7 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
         v1012_in1 = (__int64)(v1008_in1 + v1009_in1);
         v1013_in1 = (__int64)((__int64)(a0_in1) + (__int64)8);
         v1014_in1 = (__int64)((v1007));
-        v1019_in1 = (__int64)std_Lower_bound((__int64)(v1013_in1), (__int64)(v1012_in1), (__int64)(v1014_in1), (int)((int)(v1006_in1)), (__int64)((__int64)0));
+        v1019_in1 = (__int64)std_Lower_bound_StringCountryPair((__int64)(v1013_in1), (__int64)(v1012_in1), (__int64)(v1014_in1), (int)((int)(v1006_in1)), (__int64)((__int64)0));
     }
     __int64 v1028 = (__int64)(*(__int64*)((char*)(v1011)));
     v1029 = (__int64)(v1011 + (__int64)8);
@@ -66,7 +66,7 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
         v1033 = (__int64)(*(int*)((char*)(v1010)));
         v1034 = (__int64)(*(__int64*)((char*)(v1007)));
         v1035 = (__int64)(*(__int64*)((char*)(v1033) + v1019));
-        v1040 = (int)bnet_impl_StringUtil_Compare_char_char((__int64)(v1034), (__int64)(v1035));
+        v1040 = (int)bnet_impl_StringUtil_Compare_char((__int64)(v1034), (__int64)(v1035));
         if ((int)(v1040) < (int)0) {
             v1049 = (__int64)(*(__int64*)((char*)(v1011)));
             v1050 = (__int64)(v1049 << (unsigned char)4);

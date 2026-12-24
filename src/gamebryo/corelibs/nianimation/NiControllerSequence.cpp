@@ -351,8 +351,8 @@ namespace ns_NiControllerSequence_CreateObject {
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void* NiControllerSequence_ctor_void(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" void* NiControllerSequence_ctor(void* obj);
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -360,13 +360,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -385,14 +385,14 @@ void* AllocWithTag()
     AutoTag guard(0x74);
     void* obj = MemoryManager_Allocate(GetMemMgr(), 0xb8, 0, false);
     if (obj) {
-        return NiControllerSequence_ctor_void(obj);
+        return NiControllerSequence_ctor(obj);
     }
     return 0;
 }
 }   // namespace ns_NiControllerSequence_CreateObject
 
 // @f4 0x141c131c0
-namespace ns_NiControllerSequence_CreateSequenceFromFile_char_u_int_NiPointer_NiControllerSequence {
+namespace ns_NiControllerSequence_CreateSequenceFromFile_char {
 struct Object;
 struct Object2;
 struct Object3;
@@ -420,9 +420,9 @@ struct Object3
 void* NiStream_ctor(void*, int, void*);
 void* NiStream_dtor(void*);
 unsigned char NiStream_Load_char(void*, void*);
-void* NiControllerSequence_CreateSequenceFromFile_NiStream_u_int_NiPointer_NiControllerSequence(void*, int, void*);
+void* NiControllerSequence_CreateSequenceFromFile_NiStream(void*, int, void*);
 
-void NiControllerSequence_CreateSequenceFromFile_char_u_int_NiPointer_NiControllerSequence(void* apArg1, int apArg2, Object* apArg3)
+void NiControllerSequence_CreateSequenceFromFile_char(void* apArg1, int apArg2, Object* apArg3)
 {
     unsigned char tmp[1792];
     Object3* tmp2;
@@ -439,7 +439,7 @@ void NiControllerSequence_CreateSequenceFromFile_char_u_int_NiPointer_NiControll
             value3->vf1();
         }
     }
-    NiControllerSequence_CreateSequenceFromFile_NiStream_u_int_NiPointer_NiControllerSequence(tmp, apArg2, &tmp2);
+    NiControllerSequence_CreateSequenceFromFile_NiStream(tmp, apArg2, &tmp2);
     if ((void*)apArg3->m0 != (void*)tmp2)
     {
         Object2* value7 = apArg3->m0;
@@ -467,16 +467,16 @@ void NiControllerSequence_CreateSequenceFromFile_char_u_int_NiPointer_NiControll
     }
     NiStream_dtor(tmp);
 }
-}   // namespace ns_NiControllerSequence_CreateSequenceFromFile_char_u_int_NiPointer_NiControllerSequence
+}   // namespace ns_NiControllerSequence_CreateSequenceFromFile_char
 
 // @f4 0x141c133b0
-namespace ns_NiControllerSequence_CreateAllSequencesFromFile_char_NiTObjectArray_NiPointer_NiControllerSequence {
+namespace ns_NiControllerSequence_CreateAllSequencesFromFile_char {
 void NiStream_ctor(uint64_t);
 void NiStream_dtor(uint64_t);
 uint64_t NiStream_Load_char(uint64_t, uint64_t);
-uint8_t NiControllerSequence_CreateAllSequencesFromFile_NiStream_NiTObjectArray_NiPointer_NiControllerSequence(uint64_t, uint64_t);
+uint8_t NiControllerSequence_CreateAllSequencesFromFile_NiStream(uint64_t, uint64_t);
 
-uint8_t NiControllerSequence_CreateAllSequencesFromFile_char_NiTObjectArray_NiPointer_NiControllerSequence(uint64_t arg1,uint64_t arg2)
+uint8_t NiControllerSequence_CreateAllSequencesFromFile_char(uint64_t arg1,uint64_t arg2)
 {
   char value1;
   uint8_t value2;
@@ -489,13 +489,13 @@ uint8_t NiControllerSequence_CreateAllSequencesFromFile_char_NiTObjectArray_NiPo
     value2 = 0;
   }
   else {
-    value3 = NiControllerSequence_CreateAllSequencesFromFile_NiStream_NiTObjectArray_NiPointer_NiControllerSequence((uint64_t)(value4), (uint64_t)(arg2));
+    value3 = NiControllerSequence_CreateAllSequencesFromFile_NiStream((uint64_t)(value4), (uint64_t)(arg2));
     value2 = (uint8_t)value3;
   }
   NiStream_dtor((uint64_t)(value4));
   return value2;
 }
-}   // namespace ns_NiControllerSequence_CreateAllSequencesFromFile_char_NiTObjectArray_NiPointer_NiControllerSequence
+}   // namespace ns_NiControllerSequence_CreateAllSequencesFromFile_char
 
 // @f4 0x141c136f0
 namespace ns_NiControllerSequence_SetPhase {
@@ -612,7 +612,7 @@ void NiControllerSequence::SetPhase(float afPhase, bool abUpdateControllers)
 }   // namespace ns_NiControllerSequence_SetPhase
 
 // @f4 0x141c138f0
-namespace ns_NiControllerSequence_RemoveInterpolator_u_int {
+namespace ns_NiControllerSequence_RemoveInterpolator {
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -643,7 +643,7 @@ struct Owner {
     Slot* slots;      // 0x20
     Slot2* slots2;    // 0x28
 
-    void NiControllerSequence_RemoveInterpolator_u_int(uint32_t index);
+    void NiControllerSequence_RemoveInterpolator(uint32_t index);
 };
 
 static inline void Release(RefCounted* p)
@@ -656,7 +656,7 @@ static inline void Release(RefCounted* p)
     }
 }
 
-void Owner::NiControllerSequence_RemoveInterpolator_u_int(uint32_t index)
+void Owner::NiControllerSequence_RemoveInterpolator(uint32_t index)
 {
     RefCounted* old = slots[index].ptr;
     if (old)
@@ -669,16 +669,16 @@ void Owner::NiControllerSequence_RemoveInterpolator_u_int(uint32_t index)
     Release(copy);
     Release(old);
 }
-}   // namespace ns_NiControllerSequence_RemoveInterpolator_u_int
+}   // namespace ns_NiControllerSequence_RemoveInterpolator
 
 // @f4 0x141c13980
-namespace ns_NiControllerSequence_RemoveInterpolator_u_int_NiPointer_NiInterpolator {
+namespace ns_NiControllerSequence_RemoveInterpolator_NiPointer {
 // src: PC_PDB_2019 0x141c13980 (declaration types; members are read and written at byte offsets)
 
 void NiControllerSequence_IDTag_ClearValues(uint8_t*);
 void NiControllerSequence_InterpArrayItem_ClearValues(uint8_t*);
 
-void NiControllerSequence_RemoveInterpolator_u_int_NiPointer_NiInterpolator(uint8_t* self, uint32_t a1, uint8_t* a2)
+void NiControllerSequence_RemoveInterpolator_NiPointer(uint8_t* self, uint32_t a1, uint8_t* a2)
 {
     uint64_t v0;
     uint64_t v1;
@@ -728,10 +728,10 @@ void NiControllerSequence_RemoveInterpolator_u_int_NiPointer_NiInterpolator(uint
         v3 = (uint64_t)0;
     }
 }
-}   // namespace ns_NiControllerSequence_RemoveInterpolator_u_int_NiPointer_NiInterpolator
+}   // namespace ns_NiControllerSequence_RemoveInterpolator_NiPointer
 
 // @f4 0x141c14300
-namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch_float {
+namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch {
 // src: PC_PDB_2019 (class and member names)
 class NiTextKeyMatch {
 public:
@@ -831,22 +831,22 @@ float NiControllerSequence::GetTimeAt(NiTextKeyMatch* pkMatchObject, float fCurr
     }
     return -FLT_MAX;
 }
-}   // namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch_float
+}   // namespace ns_NiControllerSequence_GetTimeAt_NiTextKeyMatch
 
 // @f4 0x141c14430
 namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString {
 extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
 extern unsigned char real_ff7fffff[];
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char NiTextKeyMatch_vftable[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSFixedString_QEmptyString_local_static_guard[];
 extern unsigned char NiRefObject_ms_uiObjects[];
-void BSFixedString_ctor_void(__int64);
+void BSFixedString_ctor(__int64);
 void BSFixedString_ctor_char(__int64, __int64);
 void BSFixedString_dtor(__int64);
-void BSFixedString_operator_assign_BSFixedString(__int64, __int64);
+void BSFixedString_operator_assign(__int64, __int64);
 void atexit_atonexit(__int64);
 
 struct StackPair1
@@ -900,7 +900,7 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 a0, __int64 a1)
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
         v1010 = (unsigned int)(v1007 | (unsigned int)1);
-        v1011 = (__int64)((__int64)string_2);
+        v1011 = (__int64)((__int64)str_empty);
         v1012 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1010);
         BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
@@ -921,12 +921,12 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 a0, __int64 a1)
     v1046 = (__int64)((__int64)NiTextKeyMatch_vftable);
     v1047 = (__int64)((__int64)&pair1.v_l40);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1046);
-    BSFixedString_ctor_void((__int64)(v1047));
+    BSFixedString_ctor((__int64)(v1047));
     v1061 = (__int64)((__int64)&pair1.v_l32);
-    BSFixedString_ctor_void((__int64)(v1061));
+    BSFixedString_ctor((__int64)(v1061));
     v1075 = (__int64)((__int64)&pair1.v_l32);
     v1076 = (__int64)(v1008);
-    BSFixedString_operator_assign_BSFixedString((__int64)(v1075), (__int64)(v1076));
+    BSFixedString_operator_assign((__int64)(v1075), (__int64)(v1076));
     v1090 = (__int64)(*(__int64*)((char*)(a0) + 56));
     if (v1090 != (__int64)0) {
         v1091 = (unsigned int)(*(int*)((char*)(v1090) + 24));
@@ -940,13 +940,13 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 a0, __int64 a1)
                 v1097 = (__int64)(v1094 + v1096);
                 v1098 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
                 v1103 = (unsigned char)((unsigned char (*)(__int64, __int64))(*(__int64*)((char*)(v1098) + 16)))((__int64)(v1095), (__int64)(v1097));
-                if (v1103 != (unsigned char)0) goto L141c14573;
+                if (v1103 != (unsigned char)0) goto LCopy;
                 v1045 = (unsigned int)(v1045 + (unsigned int)1);
             } while (v1045 < v1091);
         }
     }
     v1112 = (float)((float)(*(float*)real_ff7fffff));
-    L141c1452c:;
+    LocalL:;
     v1113 = (__int64)((__int64)&pair1.v_l32);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1046);
     BSFixedString_dtor((__int64)(v1113));
@@ -957,11 +957,11 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(__int64 a0, __int64 a1)
     t22 = (__int64)((__int64)NiRefObject_ms_uiObjects);
     _InterlockedDecrement((long*)(t22));
     return (float)(v1143);
-    L141c14573:;
+    LCopy:;
     v1148 = (unsigned int)(v1045);
     v1149 = (__int64)(v1148 + v1148);
     v1112 = (float)(*(float*)((char*)(v1092) + (v1149)*8));
-    goto L141c1452c;
+    goto LocalL;
 }
 }   // namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString
 
@@ -1014,8 +1014,8 @@ float Owner_NiControllerSequence_GetKeyTimeAt_NiTextKeyMatch::NiControllerSequen
 namespace ns_NiControllerSequence_GetObjectNameAt {
 char* BSFixedString_QString(void* entry);
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
-extern char string_1942[];
-extern char string_1943[];
+extern char str_PROP[];
+extern char str_s_s_s_4[];
 
 // One 32-byte record in the table that marks which entries are present.
 struct PresenceRecord {
@@ -1054,8 +1054,8 @@ void NiControllerSequence_GetObjectNameAt(TextTable* self, uint32_t index, char*
 
     if (BSFixedString_QString(&entry->second) != nullptr) {
         size += (uint32_t)strlen(BSFixedString_QString(&entry->second)) + 6;
-        FormatTextBuffer(out, size, string_1943,
-                         BSFixedString_QString(&entry->first), string_1942,
+        FormatTextBuffer(out, size, str_s_s_s_4,
+                         BSFixedString_QString(&entry->first), str_PROP,
                          BSFixedString_QString(&entry->second));
     } else {
         strcpy_s(out, size, BSFixedString_QString(&entry->first));
@@ -1171,10 +1171,10 @@ uint64_t NiControllerSequence_IDTag_LoadBinary(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141c14970
 namespace ns_NiControllerSequence_IDTag_HandleDeprecatedExtraData {
-uint8_t BSFixedString_ctor_void(uint8_t *);
+uint8_t BSFixedString_ctor(uint8_t *);
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 void BSFixedString_dtor(uint8_t *);
-uint8_t * BSFixedString_operator_assign_BSFixedString_2(uint8_t *, uint8_t *);
+uint8_t * BSFixedString_operator_assign_2(uint8_t *, uint8_t *);
 
 void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t *a1,uint8_t *a2)
 {
@@ -1191,7 +1191,7 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
     v2 = *(uint32_t *)(self + 0x10);
     v3 = *(uint32_t *)(self + 0x18);
     v4 = *(uint32_t *)(self + 0x20);
-    BSFixedString_ctor_void(home_20);
+    BSFixedString_ctor(home_20);
     memcpy_s(self,8,home_20,8);
     memcpy_s(self + 8,8,home_20,8);
     memcpy_s(self + 0x10,8,home_20,8);
@@ -1199,27 +1199,27 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
     memcpy_s(self + 0x20,8,home_20,8);
     if (home_8[0] != 0xffffffff) {
         v5 = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)home_8[0] + *(int64_t *)(a1 + 0x10)));
-        BSFixedString_operator_assign_BSFixedString_2((uint8_t *)self,v5);
+        BSFixedString_operator_assign_2((uint8_t *)self,v5);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (v1 != 0xffffffff) {
         v5 = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)v1 + *(int64_t *)(a1 + 0x10)));
-        BSFixedString_operator_assign_BSFixedString_2((uint8_t *)(self + 8),v5);
+        BSFixedString_operator_assign_2((uint8_t *)(self + 8),v5);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (v2 != 0xffffffff) {
         v5 = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)v2 + *(int64_t *)(a1 + 0x10)));
-        BSFixedString_operator_assign_BSFixedString_2((uint8_t *)(self + 0x10),v5);
+        BSFixedString_operator_assign_2((uint8_t *)(self + 0x10),v5);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (v3 != 0xffffffff) {
         v5 = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)v3 + *(int64_t *)(a1 + 0x10)));
-        BSFixedString_operator_assign_BSFixedString_2((uint8_t *)(self + 0x18),v5);
+        BSFixedString_operator_assign_2((uint8_t *)(self + 0x18),v5);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     if (v4 != 0xffffffff) {
         v5 = (uint8_t *) BSFixedString_ctor_char((uint8_t *)home_8, (char *)((uint64_t)v4 + *(int64_t *)(a1 + 0x10)));
-        BSFixedString_operator_assign_BSFixedString_2((uint8_t *)(self + 0x20),v5);
+        BSFixedString_operator_assign_2((uint8_t *)(self + 0x20),v5);
         BSFixedString_dtor((uint8_t *)home_8);
     }
     BSFixedString_dtor(home_20);
@@ -1228,7 +1228,7 @@ void NiControllerSequence_IDTag_HandleDeprecatedExtraData(uint8_t *self,uint8_t 
 }   // namespace ns_NiControllerSequence_IDTag_HandleDeprecatedExtraData
 
 // @f4 0x141c14b70
-namespace ns_NiControllerSequence_AddInterpolator_NiInterpolator_NiControllerSequence_IDTag_u_char {
+namespace ns_NiControllerSequence_AddInterpolator_IDTag {
 struct Slot;
 
 struct Object {
@@ -1268,7 +1268,7 @@ struct Object3 {
 };
 
 extern "C" bool NiControllerSequence_ReallocateArrays(Object3* sequence);
-void BSFixedString_operator_assign_BSFixedString(Slot*,const Slot*);
+void BSFixedString_operator_assign(Slot*,const Slot*);
 
 static inline void DecRefCount(Interpolator* object)
 {
@@ -1304,16 +1304,16 @@ int NiControllerSequence_AddInterpolator(Object3* sequence, Interpolator* interp
     }
 
     IDTag* destTag = &sequence->idTagArray[index];
-    BSFixedString_operator_assign_BSFixedString((Slot*)&destTag->name, (const Slot*)&tag->name);
-    BSFixedString_operator_assign_BSFixedString((Slot*)&destTag->unk08, (const Slot*)&tag->unk08);
-    BSFixedString_operator_assign_BSFixedString((Slot*)&destTag->unk10, (const Slot*)&tag->unk10);
-    BSFixedString_operator_assign_BSFixedString((Slot*)&destTag->unk18, (const Slot*)&tag->unk18);
-    BSFixedString_operator_assign_BSFixedString((Slot*)&destTag->unk20, (const Slot*)&tag->unk20);
+    BSFixedString_operator_assign((Slot*)&destTag->name, (const Slot*)&tag->name);
+    BSFixedString_operator_assign((Slot*)&destTag->unk08, (const Slot*)&tag->unk08);
+    BSFixedString_operator_assign((Slot*)&destTag->unk10, (const Slot*)&tag->unk10);
+    BSFixedString_operator_assign((Slot*)&destTag->unk18, (const Slot*)&tag->unk18);
+    BSFixedString_operator_assign((Slot*)&destTag->unk20, (const Slot*)&tag->unk20);
 
     sequence->interpArray[index].priority = priority;
     return (int)index;
 }
-}   // namespace ns_NiControllerSequence_AddInterpolator_NiInterpolator_NiControllerSequence_IDTag_u_char
+}   // namespace ns_NiControllerSequence_AddInterpolator_IDTag
 
 // @f4 0x141c15000
 namespace ns_NiControllerSequence_StoreTargets {
@@ -2626,7 +2626,7 @@ void Obj2::NiControllerSequence_SetupSequenceFromLoadedData(float a, float b, fl
 }   // namespace ns_NiControllerSequence_SetupSequenceFromLoadedData
 
 // @f4 0x141c16f50
-namespace ns_NiControllerSequence_ctor_void {
+namespace ns_NiControllerSequence_ctor {
 struct Object;
 
 struct Object
@@ -2669,16 +2669,16 @@ struct Object
 };
 
 extern "C" unsigned char NiControllerSequence_vftable[];
-extern "C" void BSFixedString_ctor_void(void*);
+extern "C" void BSFixedString_ctor(void*);
 extern "C" void NiObject_ctor(void*);
 
-void* NiControllerSequence_ctor_void(Object* apArg1)
+void* NiControllerSequence_ctor(Object* apArg1)
 {
     uintptr_t zero = 0;
 
     NiObject_ctor(apArg1);
     apArg1->m0 = &NiControllerSequence_vftable;
-    BSFixedString_ctor_void(&apArg1->m10);
+    BSFixedString_ctor(&apArg1->m10);
     apArg1->m30 = 0x3f800000;
     apArg1->m18 = (void*)zero;
     apArg1->m20 = (void*)zero;
@@ -2698,7 +2698,7 @@ void* NiControllerSequence_ctor_void(Object* apArg1)
     apArg1->m74 = 0xff7fffff;
     apArg1->m78 = 0xff7fffff;
     apArg1->m80 = (void*)zero;
-    BSFixedString_ctor_void(&apArg1->m88);
+    BSFixedString_ctor(&apArg1->m88);
     apArg1->m90 = (void*)zero;
     (&apArg1->m98)[0] = (void*)zero;
     apArg1->ma0 = -1;
@@ -2707,7 +2707,7 @@ void* NiControllerSequence_ctor_void(Object* apArg1)
     apArg1->mb2 = (unsigned char)zero;
     return apArg1;
 }
-}   // namespace ns_NiControllerSequence_ctor_void
+}   // namespace ns_NiControllerSequence_ctor
 
 // @f4 0x141c17490
 namespace ns_NiControllerSequence_InterpArrayItem_RegisterStreamables {
@@ -3559,7 +3559,7 @@ void NiStreamSaveEnum_NiTimeController_CycleType(char* apThis, void* apArg)
 
 // @f4 0x141c18bb0
 namespace ns_NiTPrimitiveSet_unsigned_int_ctor {
-void* NiMalloc_u_int64(uint64_t size);
+void* NiMalloc_uint64(uint64_t size);
 
 struct AllocatedData
 {
@@ -3571,7 +3571,7 @@ struct AllocatedData
 AllocatedData* NiTPrimitiveSet_unsigned_int_ctor(AllocatedData* object, uint32_t count)
 {
     if (count != 0)
-        object->data = NiMalloc_u_int64(static_cast<uint64_t>(count) << 2);
+        object->data = NiMalloc_uint64(static_cast<uint64_t>(count) << 2);
     else
         object->data = NULL;
     object->count = count;
@@ -3589,12 +3589,12 @@ struct IndexStorage
     uint32_t count;
 };
 
-void* NiMalloc_u_int64(size_t size);
+void* NiMalloc_uint64(size_t size);
 
 IndexStorage* NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor(IndexStorage* storage, uint32_t capacity)
 {
     if (capacity)
-        storage->entries = static_cast<uint32_t*>(NiMalloc_u_int64(static_cast<size_t>(capacity) * sizeof(uint32_t)));
+        storage->entries = static_cast<uint32_t*>(NiMalloc_uint64(static_cast<size_t>(capacity) * sizeof(uint32_t)));
     else
         storage->entries = 0;
     storage->capacity = capacity;
@@ -3604,70 +3604,70 @@ IndexStorage* NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor(IndexStor
 }   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_ctor
 
 // @f4 0x141c18c50
-namespace ns_NiControllerSequence_IDTag_ctor_NiControllerSequence_IDTag {
-struct Slot_141c18c50
+namespace ns_NiControllerSequence_IDTag_ctor {
+struct Slot
 {
     uint64_t unk00;
 };
 
 struct Bundle
 {
-    Slot_141c18c50 slots[5];
+    Slot slots[5];
 };
 
-void BSFixedString_ctor_void(Slot_141c18c50* slot);
-void BSFixedString_operator_assign_BSFixedString(Slot_141c18c50* dst, const Slot_141c18c50* src);
+void BSFixedString_ctor(Slot* slot);
+void BSFixedString_operator_assign(Slot* dst, const Slot* src);
 
-Bundle* NiControllerSequence_IDTag_ctor_NiControllerSequence_IDTag(Bundle* dst, const Bundle* src)
+Bundle* NiControllerSequence_IDTag_ctor(Bundle* dst, const Bundle* src)
 {
-    BSFixedString_ctor_void(&dst->slots[0]);
-    BSFixedString_ctor_void(&dst->slots[1]);
-    BSFixedString_ctor_void(&dst->slots[2]);
-    BSFixedString_ctor_void(&dst->slots[3]);
-    BSFixedString_ctor_void(&dst->slots[4]);
-    BSFixedString_operator_assign_BSFixedString(&dst->slots[0], &src->slots[0]);
-    BSFixedString_operator_assign_BSFixedString(&dst->slots[1], &src->slots[1]);
-    BSFixedString_operator_assign_BSFixedString(&dst->slots[2], &src->slots[2]);
-    BSFixedString_operator_assign_BSFixedString(&dst->slots[3], &src->slots[3]);
-    BSFixedString_operator_assign_BSFixedString(&dst->slots[4], &src->slots[4]);
+    BSFixedString_ctor(&dst->slots[0]);
+    BSFixedString_ctor(&dst->slots[1]);
+    BSFixedString_ctor(&dst->slots[2]);
+    BSFixedString_ctor(&dst->slots[3]);
+    BSFixedString_ctor(&dst->slots[4]);
+    BSFixedString_operator_assign(&dst->slots[0], &src->slots[0]);
+    BSFixedString_operator_assign(&dst->slots[1], &src->slots[1]);
+    BSFixedString_operator_assign(&dst->slots[2], &src->slots[2]);
+    BSFixedString_operator_assign(&dst->slots[3], &src->slots[3]);
+    BSFixedString_operator_assign(&dst->slots[4], &src->slots[4]);
     return dst;
 }
-}   // namespace ns_NiControllerSequence_IDTag_ctor_NiControllerSequence_IDTag
+}   // namespace ns_NiControllerSequence_IDTag_ctor
 
 // @f4 0x141c18d00
-namespace ns_NiControllerSequence_IDTag_ctor_NiControllerSequence {
-struct Slot_141c18c50;
+namespace ns_NiControllerSequence_IDTag_ctor_BSFixedString {
+struct Slot;
 
-struct Slot_141c18d00 {
+struct LocalSlot {
     uint64_t unk00;
 };
 
 struct Object {
-    Slot_141c18d00 slots[5];
+    LocalSlot slots[5];
 };
-void BSFixedString_ctor_void(Slot_141c18c50*);
+void BSFixedString_ctor(Slot*);
 void NiControllerSequence_IDTag_ClearValues(Object* object);
-void BSFixedString_operator_assign_BSFixedString(Slot_141c18c50*,const Slot_141c18c50*);
+void BSFixedString_operator_assign(Slot*,const Slot*);
 
-Object* NiControllerSequence_IDTag_ctor_NiControllerSequence(Object* object, void* a, void* b, void* c, void* d, void* e)
+Object* NiControllerSequence_IDTag_ctor_BSFixedString(Object* object, void* a, void* b, void* c, void* d, void* e)
 {
-    BSFixedString_ctor_void((Slot_141c18c50*)(&object->slots[0]));
-    BSFixedString_ctor_void((Slot_141c18c50*)(&object->slots[1]));
-    BSFixedString_ctor_void((Slot_141c18c50*)(&object->slots[2]));
-    BSFixedString_ctor_void((Slot_141c18c50*)(&object->slots[3]));
-    BSFixedString_ctor_void((Slot_141c18c50*)(&object->slots[4]));
+    BSFixedString_ctor((Slot*)(&object->slots[0]));
+    BSFixedString_ctor((Slot*)(&object->slots[1]));
+    BSFixedString_ctor((Slot*)(&object->slots[2]));
+    BSFixedString_ctor((Slot*)(&object->slots[3]));
+    BSFixedString_ctor((Slot*)(&object->slots[4]));
     NiControllerSequence_IDTag_ClearValues(object);
-    BSFixedString_operator_assign_BSFixedString((Slot_141c18c50*)(&object->slots[0]), (const Slot_141c18c50*)a);
-    BSFixedString_operator_assign_BSFixedString((Slot_141c18c50*)(&object->slots[1]), (const Slot_141c18c50*)b);
-    BSFixedString_operator_assign_BSFixedString((Slot_141c18c50*)(&object->slots[2]), (const Slot_141c18c50*)c);
-    BSFixedString_operator_assign_BSFixedString((Slot_141c18c50*)(&object->slots[3]), (const Slot_141c18c50*)d);
-    BSFixedString_operator_assign_BSFixedString((Slot_141c18c50*)(&object->slots[4]), (const Slot_141c18c50*)e);
+    BSFixedString_operator_assign((Slot*)(&object->slots[0]), (const Slot*)a);
+    BSFixedString_operator_assign((Slot*)(&object->slots[1]), (const Slot*)b);
+    BSFixedString_operator_assign((Slot*)(&object->slots[2]), (const Slot*)c);
+    BSFixedString_operator_assign((Slot*)(&object->slots[3]), (const Slot*)d);
+    BSFixedString_operator_assign((Slot*)(&object->slots[4]), (const Slot*)e);
     return object;
 }
-}   // namespace ns_NiControllerSequence_IDTag_ctor_NiControllerSequence
+}   // namespace ns_NiControllerSequence_IDTag_ctor_BSFixedString
 
 // @f4 0x141c18e30
-namespace ns_NiMultiTargetTransformController_ctor_u_short {
+namespace ns_NiMultiTargetTransformController_ctor_ushort {
 struct Object2;
 
 void NiInterpController_ctor(Object2* controller);
@@ -3683,7 +3683,7 @@ struct Object2 {
     uint16_t unk58;
 };
 
-Object2* NiMultiTargetTransformController_ctor_u_short(Object2* controller, uint16_t value)
+Object2* NiMultiTargetTransformController_ctor_ushort(Object2* controller, uint16_t value)
 {
     NiInterpController_ctor(controller);
     controller->vtable = &NiMultiTargetTransformController_vftable;
@@ -3693,12 +3693,12 @@ Object2* NiMultiTargetTransformController_ctor_u_short(Object2* controller, uint
     NiMultiTargetTransformController_AllocateStorage(controller, value);
     return controller;
 }
-}   // namespace ns_NiMultiTargetTransformController_ctor_u_short
+}   // namespace ns_NiMultiTargetTransformController_ctor_ushort
 
 // @f4 0x141c18e80
 namespace ns_NiTextKeyMatch_ctor {
-uint64_t BSFixedString_ctor_void(uint64_t);
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t, uint64_t);
+uint64_t BSFixedString_ctor(uint64_t);
+uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 extern unsigned char NiRefObject_vftable[];
 extern volatile long NiRefObject_ms_uiObjects;
@@ -3710,9 +3710,9 @@ uint64_t NiTextKeyMatch_ctor(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(NiTextKeyMatch_vftable);
-    BSFixedString_ctor_void((arg1 + 16));
-    BSFixedString_ctor_void(arg1 + 0x18);
-    BSFixedString_operator_assign_BSFixedString(arg1 + 0x18, arg2);
+    BSFixedString_ctor((arg1 + 16));
+    BSFixedString_ctor(arg1 + 0x18);
+    BSFixedString_operator_assign(arg1 + 0x18, arg2);
     return arg1;
 }
 }   // namespace ns_NiTextKeyMatch_ctor
@@ -3802,7 +3802,7 @@ uint64_t NiTextKeyMatch_dtor(uint64_t arg1)
 }   // namespace ns_NiTextKeyMatch_dtor
 
 // @f4 0x141c190d0
-namespace ns_NiPointer_BSAnimNote_operator_assign_NiPointer_BSAnimNote {
+namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -3811,7 +3811,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSAnimNote_operator_assign_NiPointer_BSAnimNote(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_BSAnimNote_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -3825,10 +3825,10 @@ OwnedRef** NiPointer_BSAnimNote_operator_assign_NiPointer_BSAnimNote(OwnedRef** 
     }
     return destination;
 }
-}   // namespace ns_NiPointer_BSAnimNote_operator_assign_NiPointer_BSAnimNote
+}   // namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence
 
 // @f4 0x141c19110
-namespace ns_NiPointer_BSAnimNote_operator_assign_BSAnimNote {
+namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3844,7 +3844,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSAnimNote_operator_assign_BSAnimNote(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -3862,7 +3862,7 @@ RefCell42a* NiPointer_BSAnimNote_operator_assign_BSAnimNote(RefCell42a* self, Re
 
     return self;
 }
-}   // namespace ns_NiPointer_BSAnimNote_operator_assign_BSAnimNote
+}   // namespace ns_NiPointer_BSAnimNote_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19150
 namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign {
@@ -3902,7 +3902,7 @@ RefCell42a* NiPointer_BSMultiTargetTreadTransfController_operator_assign(RefCell
 }   // namespace ns_NiPointer_BSMultiTargetTreadTransfController_operator_assign
 
 // @f4 0x141c19190
-namespace ns_NiPointer_NiInterpController_operator_assign_NiPointer_NiInterpController {
+namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -3911,7 +3911,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiInterpController_operator_assign_NiPointer_NiInterpController(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiInterpController_operator_assign_NiControllerSequence(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -3925,10 +3925,10 @@ OwnedRef** NiPointer_NiInterpController_operator_assign_NiPointer_NiInterpContro
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiInterpController_operator_assign_NiPointer_NiInterpController
+}   // namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence
 
 // @f4 0x141c191d0
-namespace ns_NiPointer_NiInterpController_operator_assign_NiInterpController {
+namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -3944,7 +3944,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiInterpController_operator_assign_NiInterpController(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiInterpController_operator_assign_NiControllerSequence_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -3962,10 +3962,10 @@ RefCell42a* NiPointer_NiInterpController_operator_assign_NiInterpController(RefC
 
     return self;
 }
-}   // namespace ns_NiPointer_NiInterpController_operator_assign_NiInterpController
+}   // namespace ns_NiPointer_NiInterpController_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19210
-namespace ns_NiPointer_NiInterpolator_operator_assign_NiPointer_NiInterpolator {
+namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence {
 // A reference-counted engine object: its virtual table comes first and its
 // reference count sits at +0x08.  src: RTTI (NiRefObject)
 struct NiRefObject {
@@ -3994,10 +3994,10 @@ NiPointer* NiPointer_Assign(NiPointer* self, const NiPointer* rhs)
     }
     return self;
 }
-}   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiPointer_NiInterpolator
+}   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence
 
 // @f4 0x141c19250
-namespace ns_NiPointer_NiInterpolator_operator_assign_NiInterpolator {
+namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4031,7 +4031,7 @@ RefCell42a* NiPointer_NiInterpolator_operator_assign(RefCell42a* self, RefCounte
 
     return self;
 }
-}   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiInterpolator
+}   // namespace ns_NiPointer_NiInterpolator_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19290
 namespace ns_NiPointer_NiMultiTargetTransformController_operator_assign {
@@ -4108,29 +4108,29 @@ RefCell42a* NiPointer_NiStringPalette_operator_assign(RefCell42a* self, RefCount
 }   // namespace ns_NiPointer_NiStringPalette_operator_assign
 
 // @f4 0x141c19310
-namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiPointer_NiTextKeyExtraData {
+namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct NiRefObject_141c19310
+struct LocalNiRefObject
 {
-    virtual ~NiRefObject_141c19310();
+    virtual ~LocalNiRefObject();
     virtual void DeleteThis(); // slot 1
 
     volatile long refCount; // 0x08
 };
 
 // src: modding community (NiPointer)
-struct NiPointer_141c19310
+struct LocalNiPointer
 {
-    NiPointer_141c19310& NiPointer_NiTextKeyExtraData_operator_assign_NiPointer_NiTextKeyExtraData(const NiPointer_141c19310& other);
+    LocalNiPointer& NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& other);
 
-    NiRefObject_141c19310* object;
+    LocalNiRefObject* object;
 };
 
 // Assignment: takes a reference to the other object and releases the current one.
-NiPointer_141c19310& NiPointer_141c19310::NiPointer_NiTextKeyExtraData_operator_assign_NiPointer_NiTextKeyExtraData(const NiPointer_141c19310& other)
+LocalNiPointer& LocalNiPointer::NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence(const LocalNiPointer& other)
 {
-    NiRefObject_141c19310* previous = object;
-    NiRefObject_141c19310* next = other.object;
+    LocalNiRefObject* previous = object;
+    LocalNiRefObject* next = other.object;
     if (previous != next)
     {
         if (next)
@@ -4145,10 +4145,10 @@ NiPointer_141c19310& NiPointer_141c19310::NiPointer_NiTextKeyExtraData_operator_
     }
     return *this;
 }
-}   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiPointer_NiTextKeyExtraData
+}   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence
 
 // @f4 0x141c19350
-namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiTextKeyExtraData {
+namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2 {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -4164,7 +4164,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiTextKeyExtraData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -4182,22 +4182,22 @@ RefCell42a* NiPointer_NiTextKeyExtraData_operator_assign_NiTextKeyExtraData(RefC
 
     return self;
 }
-}   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiTextKeyExtraData
+}   // namespace ns_NiPointer_NiTextKeyExtraData_operator_assign_NiControllerSequence_2
 
 // @f4 0x141c19390
 namespace ns_NiControllerSequence_IDTag_operator_assign {
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 
 void* NiControllerSequence_IDTag_operator_assign(void* apArg1, void* apArg2)
 {
-    BSFixedString_operator_assign_BSFixedString(apArg1, apArg2);
-    BSFixedString_operator_assign_BSFixedString(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8),
+    BSFixedString_operator_assign(apArg1, apArg2);
+    BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 8),
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 8));
-    BSFixedString_operator_assign_BSFixedString(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x10),
+    BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x10),
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x10));
-    BSFixedString_operator_assign_BSFixedString(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18),
+    BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x18),
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x18));
-    BSFixedString_operator_assign_BSFixedString(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20),
+    BSFixedString_operator_assign(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x20),
                    reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg2) + 0x20));
     return apArg1;
 }
@@ -4342,11 +4342,11 @@ struct Object
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
-void* BSFixedString_ctor_void(void*);
+void* BSFixedString_ctor(void*);
 void* BSFixedString_ctor_char(void*, void*);
-void* BSFixedString_operator_assign_BSFixedString(void*, void*);
+void* BSFixedString_operator_assign(void*, void*);
 void* NiControllerSequence_IDTag_ClearValues(void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
@@ -4356,44 +4356,44 @@ void NiControllerSequence_IDTag_default_ctor_closure(Object* apArg1)
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
             if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
             {
                 BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+                BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
                 atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
                     BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                    BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+                    BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
                     atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                     {
                         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
-                        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+                        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
                         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
                     }
                 }
             }
         }
     }
-    BSFixedString_ctor_void(apArg1);
-    BSFixedString_ctor_void(&apArg1->m8);
-    BSFixedString_ctor_void(&apArg1->m10);
-    BSFixedString_ctor_void(&apArg1->m18);
-    BSFixedString_ctor_void(&apArg1->m20);
+    BSFixedString_ctor(apArg1);
+    BSFixedString_ctor(&apArg1->m8);
+    BSFixedString_ctor(&apArg1->m10);
+    BSFixedString_ctor(&apArg1->m18);
+    BSFixedString_ctor(&apArg1->m20);
     NiControllerSequence_IDTag_ClearValues(apArg1);
-    BSFixedString_operator_assign_BSFixedString(apArg1, BSFixedString_QEmptyString_empty);
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m8, BSFixedString_QEmptyString_empty);
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m10, BSFixedString_QEmptyString_empty);
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m18, BSFixedString_QEmptyString_empty);
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m20, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(apArg1, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m10, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m18, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->m20, BSFixedString_QEmptyString_empty);
 }
 }   // namespace ns_NiControllerSequence_IDTag_default_ctor_closure
 
@@ -4486,7 +4486,7 @@ void* NiTextKeyMatch_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_NiTextKeyMatch_scalar_deleting_dtor
 
 // @f4 0x141c19c70
-namespace ns_NiTArray_Add_NiPointer_NiControllerSequence {
+namespace ns_NiTArray_Add_NiControllerSequence {
 struct Object
 {
     uint8_t unknown000[0x10];
@@ -4496,19 +4496,19 @@ struct Object
     uint16_t unknown016;
 };
 
-void NiTArray_SetSize_NiControllerManager(Object* object, uint32_t count, uint16_t capacity);
-void NiTArray_SetAt_u_int_NiPointer_NiControllerSequence(Object* object, uint32_t count, void* source);
+void NiTArray_SetSize_NiControllerSequence(Object* object, uint32_t count, uint16_t capacity);
+void NiTArray_SetAt_NiControllerSequence(Object* object, uint32_t count, void* source);
 
-uint32_t NiTArray_Add_NiPointer_NiControllerSequence(Object* object, void* source)
+uint32_t NiTArray_Add_NiControllerSequence(Object* object, void* source)
 {
     uint32_t count = object->unknown012;
     uint16_t capacity = object->unknown010;
     if (count >= capacity)
-        NiTArray_SetSize_NiControllerManager(object, count + object->unknown016, capacity);
-    NiTArray_SetAt_u_int_NiPointer_NiControllerSequence(object, count, source);
+        NiTArray_SetSize_NiControllerSequence(object, count + object->unknown016, capacity);
+    NiTArray_SetAt_NiControllerSequence(object, count, source);
     return count;
 }
-}   // namespace ns_NiTArray_Add_NiPointer_NiControllerSequence
+}   // namespace ns_NiTArray_Add_NiControllerSequence
 
 // @f4 0x141c19cc0
 namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Add {
@@ -4542,7 +4542,7 @@ struct GrowArray
 };
 
 // Grows the array's block to the requested capacity.  src: reasoned name
-void NiTSet_Realloc_NiControllerSequence(GrowArray* self, unsigned int aCapacity);
+void NiTSet_Realloc_NiTMallocInterface(GrowArray* self, unsigned int aCapacity);
 
 // Appends a copy of one value, growing the block when it is full.
 // src: reasoned name
@@ -4551,7 +4551,7 @@ void NiTSet_NiControllerSequence_NiTMallocInterface_NiControllerSequence_Add(Gro
     unsigned int capacity = self->m_uiCapacity;
     if (self->m_uiSize == capacity)
     {
-        NiTSet_Realloc_NiControllerSequence(self, capacity ? capacity * 2 : 1);
+        NiTSet_Realloc_NiTMallocInterface(self, capacity ? capacity * 2 : 1);
     }
     ((unsigned long long*)self->m_pData)[self->m_uiSize] = *aValue;
     ++self->m_uiSize;
@@ -4658,24 +4658,24 @@ struct Target {
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void BSFixedString_dtor(BSFixedString* self);
-void BSFixedString_operator_assign_BSFixedString_2(void* target, const BSFixedString* value);
+void BSFixedString_operator_assign_2(void* target, const BSFixedString* value);
 
 void NiControllerSequence_IDTag_ClearValues(Target* target)
 {
     BSFixedString temp;
-    BSFixedString_operator_assign_BSFixedString_2(target, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(target, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_BSFixedString_2(&target->field8, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&target->field8, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_BSFixedString_2(&target->field10, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&target->field10, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_BSFixedString_2(&target->field18, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&target->field18, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_BSFixedString_2(&target->field20, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&target->field20, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 }
 }   // namespace ns_NiControllerSequence_IDTag_ClearValues
@@ -4832,14 +4832,14 @@ void* Unk::NiSequence_GetTextKeys()
 
 // @f4 0x141c1a1a0
 namespace ns_NiTextKeyMatch_IsKeyMatch {
-uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t);
+uint64_t BSFixedString_operator_assign(uint64_t);
 
 uint8_t NiTextKeyMatch_IsKeyMatch(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2);
     if (!(value2 != value1)) {
-        BSFixedString_operator_assign_BSFixedString((arg1 + 16));
+        BSFixedString_operator_assign((arg1 + 16));
         return 1;
     }
     return 0;
@@ -4948,7 +4948,7 @@ struct Container {
     PointerList items;
 };
 
-void NiTSet_Realloc_NiControllerSequence(PointerList* list, uint32_t newCapacity);
+void NiTSet_Realloc_NiTMallocInterface(PointerList* list, uint32_t newCapacity);
 
 void NiControllerManager_NotifySequenceActivate(Container* self, void* item)
 {
@@ -4958,7 +4958,7 @@ void NiControllerManager_NotifySequenceActivate(Container* self, void* item)
     }
     uint32_t capacity = list->capacity;
     if (list->size == capacity) {
-        NiTSet_Realloc_NiControllerSequence(list, capacity != 0 ? capacity * 2 : 1);
+        NiTSet_Realloc_NiTMallocInterface(list, capacity != 0 ? capacity * 2 : 1);
     }
     list->data[list->size] = item;
     ++list->size;
@@ -4973,7 +4973,7 @@ struct IntArray {
     uint32_t size;
 };
 
-void* NiMalloc_u_int64(uint64_t bytes);
+void* NiMalloc_uint64(uint64_t bytes);
 void NiFree(void* ptr);
 
 void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(IntArray* array, uint32_t newCapacity)
@@ -4985,7 +4985,7 @@ void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(IntArray* array
     if (newCapacity != 0)
     {
         uint64_t bytes = (uint64_t)newCapacity << 2;
-        newData = (uint32_t*)NiMalloc_u_int64(bytes);
+        newData = (uint32_t*)NiMalloc_uint64(bytes);
         uint32_t i = 0;
         if (array->size > 0)
         {
@@ -5008,9 +5008,9 @@ void NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc(IntArray* array
 }   // namespace ns_NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_Realloc
 
 // @f4 0x141c1a390
-namespace ns_NiTSet_Realloc_NiControllerSequence {
-extern "C" void* NiMalloc_u_int64(size_t size);
-extern "C" void NiFree_void(void* block);
+namespace ns_NiTSet_Realloc_NiTMallocInterface {
+extern "C" void* NiMalloc_uint64(size_t size);
+extern "C" void NiFree_NiMemoryDefines(void* block);
 
 // A dynamic array of pointers.  src: reasoned name
 struct PointerArray
@@ -5021,7 +5021,7 @@ struct PointerArray
 };
 
 // src: reasoned name — reallocates the array for the requested size.
-void NiTSet_Realloc_NiControllerSequence(PointerArray* self, uint32_t size)
+void NiTSet_Realloc_NiTMallocInterface(PointerArray* self, uint32_t size)
 {
     if (size == self->m_uSize)
         return;
@@ -5029,7 +5029,7 @@ void NiTSet_Realloc_NiControllerSequence(PointerArray* self, uint32_t size)
     void** data;
     if (size)
     {
-        data = (void**)NiMalloc_u_int64((size_t)size * 8);
+        data = (void**)NiMalloc_uint64((size_t)size * 8);
         for (uint32_t i = 0; i < self->m_uCount; ++i)
             data[i] = self->m_pData[i];
     }
@@ -5038,11 +5038,11 @@ void NiTSet_Realloc_NiControllerSequence(PointerArray* self, uint32_t size)
         data = NULL;
     }
 
-    NiFree_void(self->m_pData);
+    NiFree_NiMemoryDefines(self->m_pData);
     self->m_pData = data;
     self->m_uSize = size;
 }
-}   // namespace ns_NiTSet_Realloc_NiControllerSequence
+}   // namespace ns_NiTSet_Realloc_NiTMallocInterface
 
 // @f4 0x141c1a690
 namespace ns_NiControllerSequence_SetState {

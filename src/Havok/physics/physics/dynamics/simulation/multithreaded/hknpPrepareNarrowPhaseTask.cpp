@@ -43,7 +43,7 @@ void hknpPrepareNarrowPhaseTask_getName(void* apArg1, void* apArg2)
 
 // @f4 0x1418f9a70
 namespace ns_hknpCollideTaskContext_ctor {
-extern unsigned long hkThreadNumber_2, hkMonitorStream_m_instance;
+extern unsigned long hkThreadNumber, hkMonitorStream_m_instance;
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long);
 
 class hkMonitorStream
@@ -77,7 +77,7 @@ struct hknpSolveTaskContext
 };
 
 hknpSolveTaskContext::hknpSolveTaskContext()
-    : m_threadIndex(static_cast<int>(reinterpret_cast<intptr_t>(imp_TlsGetValue(hkThreadNumber_2)))),
+    : m_threadIndex(static_cast<int>(reinterpret_cast<intptr_t>(imp_TlsGetValue(hkThreadNumber)))),
       m_monitorStream(*static_cast<hkMonitorStream*>(imp_TlsGetValue(hkMonitorStream_m_instance)))
 {
     if(m_threadIndex>0) {

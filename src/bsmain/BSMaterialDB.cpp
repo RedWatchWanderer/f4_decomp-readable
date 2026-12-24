@@ -4,11 +4,15 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <string.h>
 #include <atomic>
 #include "BSSpinLock.h"
 #include <new>
 #include <stddef.h>
+#include <windows.h>
+#include <cstring>
+#include "BSTEventSource.h"
 
 // @f4 0x141c9cb60
 namespace ns_BSMaterialDB_DBTraits_Destroy {
@@ -56,7 +60,7 @@ namespace ns_BSMaterialDB_KillSDM {
 
 class JobManager;
 
-extern JobManager* BSTSingletonSDMBase_pinstanceS_16;
+extern JobManager* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern unsigned int BSMaterialDB_MaterialIDBGSM_uiExt;
 extern unsigned int BSMaterialDB_MaterialIDBGEM_uiExt;
 
@@ -85,8 +89,8 @@ public:
 
 void BSMaterialDB_KillSDM()
 {
-    BSTSingletonSDMBase_pinstanceS_16->Stop();
-    JobManager::WorkerPool* pool = &BSTSingletonSDMBase_pinstanceS_16->pool;
+    BSTSingletonSDMBase_pinstanceS_BSMaterialDB->Stop();
+    JobManager::WorkerPool* pool = &BSTSingletonSDMBase_pinstanceS_BSMaterialDB->pool;
     void* stopJob = pool;
     JobQueue* queue = &pool->queue;
     for (unsigned __int64 i = 32; i != 0; --i) {
@@ -95,24 +99,24 @@ void BSMaterialDB_KillSDM()
     void* value;
     BSResource_UnregisterDBExtension(BSMaterialDB_MaterialIDBGSM_uiExt, &value);
     BSResource_UnregisterDBExtension(BSMaterialDB_MaterialIDBGEM_uiExt, &value);
-    if (BSTSingletonSDMBase_pinstanceS_16) {
-        BSTSingletonSDMBase_pinstanceS_16->~JobManager();
-        BSTSingletonSDMBase_pinstanceS_16 = 0;
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialDB) {
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB->~JobManager();
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB = 0;
     }
 }
 }   // namespace ns_BSMaterialDB_KillSDM
 
 // @f4 0x141c9cd40
 namespace ns_BSMaterialDB_ClearCache {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_16;
-extern "C" void BSResource_REntryCache_Clear_BSMaterialDB(void* self);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+extern "C" void BSResource_REntryCache_Clear_BSShaderData(void* self);
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(void* self, void* arg);
 
 extern "C" void BSMaterialDB_ClearCache()
 {
-    uint8_t* base = static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_16);
-    BSResource_REntryCache_Clear_BSMaterialDB(base + 0x180);
-    uint8_t* p = static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_16) + 0x100;
+    uint8_t* base = static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
+    BSResource_REntryCache_Clear_BSShaderData(base + 0x180);
+    uint8_t* p = static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSMaterialDB) + 0x100;
     uint64_t count = 0x20;
     uint8_t* it = p + 0x100600;
     do {
@@ -123,7 +127,7 @@ extern "C" void BSMaterialDB_ClearCache()
 }   // namespace ns_BSMaterialDB_ClearCache
 
 // @f4 0x141c9cdb0
-namespace ns_BSMaterialDB_Request_BSMaterialDB {
+namespace ns_BSMaterialDB_Request_ID {
 namespace BSResource {
 enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 6 };
 struct ID
@@ -148,9 +152,9 @@ BSResource::ErrorCode Request(const BSResource::ID& arNameID, RHandle& arResult,
 }
 
 struct MaterialEntryDB;
-BSResource::ErrorCode BSResource_EntryDBBase_Request_BSMaterialDB(MaterialEntryDB* apDB, const char* apName, const BSResource::ID& arID, BSMaterialDB::RHandle& arResult, bool abAllowSearch, uint32_t auiPriority, const BSMaterialDB::DBTraits::ArgsType& arArgs);
+BSResource::ErrorCode BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(MaterialEntryDB* apDB, const char* apName, const BSResource::ID& arID, BSMaterialDB::RHandle& arResult, bool abAllowSearch, uint32_t auiPriority, const BSMaterialDB::DBTraits::ArgsType& arArgs);
 
-extern char* BSTSingletonSDMBase_pinstanceS_16;
+extern char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern uint32_t BSMaterialDB_MaterialIDBGEM_uiExt;
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
@@ -159,15 +163,15 @@ BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHan
 {
     DBTraits::ArgsType kArgs;
     kArgs.bIsInDataDir = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
-    BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_16 + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, kArgs);
+    BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, kArgs);
     if (eResult == BSResource::RC_NOT_FOUND)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     return eResult;
 }
-}   // namespace ns_BSMaterialDB_Request_BSMaterialDB
+}   // namespace ns_BSMaterialDB_Request_ID
 
 // @f4 0x141c9cfd0
-namespace ns_BSMaterialDB_Demand_BSMaterialDB {
+namespace ns_BSMaterialDB_Demand_BSResource {
 class BSShaderData;
 
 namespace BSResource {
@@ -193,17 +197,17 @@ struct RHandle {
 };
 
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase *apEntry) throw();
-extern MaterialEntry *BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB(void *self, const ID &arID) throw();
-extern void BSResource_REntryCache_Remove_BSMaterialDB(void *self, const MaterialEntry *apEntry) throw();
-extern void BSResource_EntryQueue_Push_BGSModelMaterialSwap(void *self, MaterialEntry *apEntry) throw();
-extern MaterialEntry *BSResource_REntryCache_Acquire_BSMaterialDB(void *self, const ID &arID,
+extern MaterialEntry *BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData(void *self, const ID &arID) throw();
+extern void BSResource_REntryCache_Remove_BSShaderData(void *self, const MaterialEntry *apEntry) throw();
+extern void BSResource_EntryQueue_Push_BSShaderData(void *self, MaterialEntry *apEntry) throw();
+extern MaterialEntry *BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(void *self, const ID &arID,
                                     void (&arFunctor)(const MaterialEntry &)) throw();
-extern RHandle &BSResource_RHandleType_operator_assign_BSMaterialDB(RHandle *self, MaterialEntry *apRhs) throw();
+extern RHandle &BSResource_RHandleType_operator_assign_BSShaderData(RHandle *self, MaterialEntry *apRhs) throw();
 extern ErrorCode BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void *self, const char *apNameText,
                                MaterialEntry *apEntry, RHandle &arResult,
                                const ArgsType &arUserArgs,
                                bool abSearchIfNoStream) throw();
-extern void BSResource_REntryCache_NoOpFunctor_BSMaterialDB(const MaterialEntry &);
+extern void BSResource_REntryCache_NoOpFunctor_BSShaderData(const MaterialEntry &);
 
 struct EntryQueue {
   char pad[0x18];
@@ -214,7 +218,7 @@ struct ReleaseQueueSet {
   void Push(MaterialEntry *apEntry, unsigned int auiStepDelay) throw() {
     auiStepDelay += uiStep;
     auiStepDelay &= 31;
-    BSResource_EntryQueue_Push_BGSModelMaterialSwap(&Buckets[auiStepDelay], apEntry);
+    BSResource_EntryQueue_Push_BSShaderData(&Buckets[auiStepDelay], apEntry);
   }
 };
 struct MaterialEntryDB {
@@ -224,7 +228,7 @@ struct MaterialEntryDB {
   char pad181[0x100700 - 0x181];
   ReleaseQueueSet ReleaseQueueData;  // +0x100700
 };
-extern MaterialEntryDB *BSTSingletonSDMBase_pinstanceS_16;
+extern MaterialEntryDB *BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern unsigned int BSMaterialDB_MaterialIDBGEM_uiExt;
 
 struct HandleType {
@@ -233,7 +237,7 @@ struct HandleType {
   ~HandleType() throw() {
     if (pEntry) {
       MaterialEntry *released = pEntry;
-      MaterialEntryDB *db = BSTSingletonSDMBase_pinstanceS_16;
+      MaterialEntryDB *db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction((EntryBase *)released))
         db->ReleaseQueueData.Push(released, 31);
     }
@@ -241,7 +245,7 @@ struct HandleType {
 };
 
 static __forceinline bool AcquireIfAvailOrBusy(const ID &arID, HandleType &arHandle) throw() {
-  MaterialEntry *p = BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB(BSTSingletonSDMBase_pinstanceS_16->kCache, arID);
+  MaterialEntry *p = BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB->kCache, arID);
   bool b = p != 0;
   arHandle.pEntry = p ? p : arHandle.pEntry;
   return b;
@@ -260,22 +264,22 @@ ErrorCode Demand(const char *apNameText, RHandle &arResult, bool abForceReload) 
   if (abForceReload) {
     HandleType ctx(0);
     if (AcquireIfAvailOrBusy(srcID, ctx))
-      BSResource_REntryCache_Remove_BSMaterialDB(BSTSingletonSDMBase_pinstanceS_16->kCache, ctx.pEntry);
+      BSResource_REntryCache_Remove_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB->kCache, ctx.pEntry);
   }
   ArgsType args;
   args.bDefault = srcID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
-  MaterialEntryDB *db = BSTSingletonSDMBase_pinstanceS_16;
+  MaterialEntryDB *db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
   ErrorCode eResult = RC_NOT_FOUND;
-  MaterialEntry *pEntry = BSResource_REntryCache_Acquire_BSMaterialDB(db->kCache, srcID, BSResource_REntryCache_NoOpFunctor_BSMaterialDB);
+  MaterialEntry *pEntry = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(db->kCache, srcID, BSResource_REntryCache_NoOpFunctor_BSShaderData);
   if (pEntry) {
     if (arResult.pEntry == pEntry)
-      BSResource_RHandleType_operator_assign_BSMaterialDB(&arResult, 0);
+      BSResource_RHandleType_operator_assign_BSShaderData(&arResult, 0);
     eResult = BSResource_EntryDBBase_DemandEntry_BSMaterialDB(db->kBase, 0, pEntry, arResult, args, true);
   }
   return eResult;
 }
 } // namespace BSMaterialDB
-}   // namespace ns_BSMaterialDB_Demand_BSMaterialDB
+}   // namespace ns_BSMaterialDB_Demand_BSResource
 
 // @f4 0x141c9d210
 namespace ns_BSMaterialDB_QueuedHandles_ctor {
@@ -294,26 +298,26 @@ struct BSMaterialDB_QueuedHandles {
 };
 
 // vtables of the collection base and of BSMaterialDB::QueuedHandles (primary, PostFlushNotify) (src: RTTI)
-extern const void* const BSQueuedResourceCollection_vftable_19[];
-extern const void* const BSQueuedResourceCollection_vftable_20[];
-extern const void* const BSMaterialDB_QueuedHandles_vftable[];
-extern const void* const BSMaterialDB_QueuedHandles_vftable_2[];
+extern const void* const BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryDB[];
+extern const void* const BSMaterialDB_QueuedHandles_vftable_QueuedFile[];
+extern const void* const BSMaterialDB_QueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(BSMaterialDB_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSMaterialDB_QueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSMaterialDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
 BSMaterialDB_QueuedHandles* ConstructBSMaterialDB_QueuedHandles(BSMaterialDB_QueuedHandles* handles, void* arg1, void* arg2)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(handles, arg1, arg2, false);
-    handles->vtable = BSQueuedResourceCollection_vftable_19;
-    handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_20;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, false);
+    handles->vtable = BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile;
+    handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
     handles->unkc8 = -1;
-    handles->vtable = BSMaterialDB_QueuedHandles_vftable;
-    handles->postFlushNotifyVtable = BSMaterialDB_QueuedHandles_vftable_2;
+    handles->vtable = BSMaterialDB_QueuedHandles_vftable_QueuedFile;
+    handles->postFlushNotifyVtable = BSMaterialDB_QueuedHandles_vftable_BSResource;
     return handles;
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_ctor
@@ -321,8 +325,8 @@ BSMaterialDB_QueuedHandles* ConstructBSMaterialDB_QueuedHandles(BSMaterialDB_Que
 // @f4 0x141c9d280
 namespace ns_BSMaterialDB_QueuedHandles_dtor {
 // The queue's vtables (primary, then the lock base's).  src: RTTI BSMaterialDB::QueuedHandles
-extern void* BSMaterialDB_QueuedHandles_vftable[];
-extern void* BSMaterialDB_QueuedHandles_vftable_2[];
+extern void* BSMaterialDB_QueuedHandles_vftable_QueuedFile[];
+extern void* BSMaterialDB_QueuedHandles_vftable_BSResource[];
 
 struct QueueBase;
 struct LockBase;
@@ -330,7 +334,7 @@ struct HandleArray;
 struct ArrayBase;
 void QueuedFile_dtor(QueueBase* base) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear_BSMaterialDB(HandleArray* array, bool freeMemory) throw();
+void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
 // src: RTTI QueuedFile
@@ -361,7 +365,7 @@ struct SmallAllocator {
 
 // A small array of handles.  src: reasoned name
 struct HandleArray {
-    ~HandleArray() { BSTArray_Clear_BSMaterialDB(this, true); }
+    ~HandleArray() { BSTArray_Clear_BSMaterialDB_48(this, true); }
     SmallAllocator allocator;
     ArrayBase base;
 };
@@ -370,8 +374,8 @@ struct HandleArray {
 struct QueuedHandles : QueueBase, LockBase {
     __forceinline ~QueuedHandles()
     {
-        QueueBase::vtable = BSMaterialDB_QueuedHandles_vftable;
-        LockBase::vtable = BSMaterialDB_QueuedHandles_vftable_2;
+        QueueBase::vtable = BSMaterialDB_QueuedHandles_vftable_QueuedFile;
+        LockBase::vtable = BSMaterialDB_QueuedHandles_vftable_BSResource;
     }
     HandleArray handles;
 };
@@ -383,7 +387,7 @@ void BSMaterialDB_QueuedHandles_dtor(QueuedHandles* self)
 }   // namespace ns_BSMaterialDB_QueuedHandles_dtor
 
 // @f4 0x141c9d2f0
-namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource_ID_bool {
+namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource {
 class BSShaderData;
 
 namespace BSMaterialDB
@@ -554,12 +558,12 @@ typedef BSResource::EntryDB<BSMaterialDB::DBTraits> MaterialEntryDB;
 typedef MaterialEntryDB::EntryType MaterialEntry;
 
 extern uint32_t BSMaterialDB_MaterialIDBGEM_uiExt;
-extern void BSResource_REntryCache_NoOpFunctor_BSMaterialDB(const MaterialEntry& arEntry);
+extern void BSResource_REntryCache_NoOpFunctor_BSShaderData(const MaterialEntry& arEntry);
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
-extern MaterialEntryDB* BSTSingletonSDMBase_pinstanceS_16;
+extern MaterialEntryDB* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
-BSFixedString* BSFixedString_ctor_void(BSFixedString* apSelf);
-void BSFixedString_ctor_BSFixedString_2(BSFixedString* apDest, BSFixedString* apSrc);
+BSFixedString* BSFixedString_ctor(BSFixedString* apSelf);
+void BSFixedString_ctor_3(BSFixedString* apDest, BSFixedString* apSrc);
 void BSFixedString_dtor(BSFixedString* apSelf);
 
 template <int N>
@@ -629,7 +633,7 @@ namespace BSMaterialDB
     // src: PC_PDB_2019 0x141c9d2f0
     void QueuedHandles::AddRequest(const BSResource::ID& arID, bool aAllowSearch)
     {
-        MaterialEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_16;
+        MaterialEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         uint32_t uiPriority = ucPriority;
         DBTraits::ArgsType args;
         args.bIsEffect = (arID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt);
@@ -637,7 +641,7 @@ namespace BSMaterialDB
         MaterialEntry* pEntry;
         if (aAllowSearch)
         {
-            pEntry = pDB->cache.Acquire(arID, BSResource_REntryCache_NoOpFunctor_BSMaterialDB);
+            pEntry = pDB->cache.Acquire(arID, BSResource_REntryCache_NoOpFunctor_BSShaderData);
         }
         else
         {
@@ -676,16 +680,16 @@ namespace BSMaterialDB
         {
         case BSResource::kError_Busy:
         {
-            BSFixedString* pName = BSFixedString_ctor_void(&pendingName);
+            BSFixedString* pName = BSFixedString_ctor(&pendingName);
             pendingEntry.pEntry = pEntry;
-            BSFixedString_ctor_BSFixedString_2(&pendingEntry.name, pName);
+            BSFixedString_ctor_3(&pendingEntry.name, pName);
             pendingEntry.uiNext = 0xFFFFFFFFu;
             uint32_t uiIndex = handles.Add(static_cast<HandleEntry&&>(pendingEntry));
             BSFixedString_dtor(&pendingEntry.name);
             MaterialEntry* pReleased = pendingEntry.pEntry;
             if (pReleased)
             {
-                pDB = BSTSingletonSDMBase_pinstanceS_16;
+                pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
                 if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pReleased))
                 {
                     // Inferred: the ring is reached through one reference here (register assignment depends on it).
@@ -705,16 +709,16 @@ namespace BSMaterialDB
         }
         case BSResource::kError_None:
         {
-            BSFixedString* pName = BSFixedString_ctor_void(&readyName);
+            BSFixedString* pName = BSFixedString_ctor(&readyName);
             readyEntry.pEntry = pEntry;
-            BSFixedString_ctor_BSFixedString_2(&readyEntry.name, pName);
+            BSFixedString_ctor_3(&readyEntry.name, pName);
             readyEntry.uiNext = 0xFFFFFFFFu;
             handles.Add(static_cast<HandleEntry&&>(readyEntry));
             BSFixedString_dtor(&readyEntry.name);
             MaterialEntry* pReleased = readyEntry.pEntry;
             if (pReleased)
             {
-                pDB = BSTSingletonSDMBase_pinstanceS_16;
+                pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
                 if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pReleased))
                 {
                     uint32_t uiCurrent = static_cast<uint32_t>(pDB->releaseRing.uiIndex);
@@ -730,7 +734,7 @@ namespace BSMaterialDB
         }
         if (!bHandled)
         {
-            MaterialEntryDB* pOwner = BSTSingletonSDMBase_pinstanceS_16;
+            MaterialEntryDB* pOwner = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pEntry))
             {
                 uint32_t uiCurrent = static_cast<uint32_t>(pOwner->releaseRing.uiIndex);
@@ -741,7 +745,7 @@ namespace BSMaterialDB
         }
     }
 }
-}   // namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource_ID_bool
+}   // namespace ns_BSMaterialDB_QueuedHandles_AddRequest_BSResource
 
 // @f4 0x141c9d7c0
 namespace ns_BSMaterialDB_QueuedHandles_OnErrorImpl {
@@ -789,96 +793,96 @@ void BSMaterialDB_NameContext_dtor()
 }   // namespace ns_BSMaterialDB_NameContext_dtor
 
 // @f4 0x141c9d850
-namespace ns_lambda_f80d9ef2_ctor {
+namespace ns_BSMaterialDB_lambda_f80d9ef2_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_f80d9ef2_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSMaterialDB_lambda_f80d9ef2_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_f80d9ef2_ctor
+}   // namespace ns_BSMaterialDB_lambda_f80d9ef2_ctor
 
 // @f4 0x141c9d860
-namespace ns_lambda_f80d9ef2_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSMaterialDB_lambda_f80d9ef2_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_f80d9ef2_operator_call(unsigned int* apValue, void** appObject)
+bool BSMaterialDB_lambda_f80d9ef2_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_f80d9ef2_operator_call
+}   // namespace ns_BSMaterialDB_lambda_f80d9ef2_operator_call
 
 // @f4 0x141c9d8e0
-namespace ns_lambda_25672203_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSMaterialDB_lambda_25672203_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_25672203_operator_call(unsigned int* apValue, void** appObject)
+bool BSMaterialDB_lambda_25672203_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_25672203_operator_call
+}   // namespace ns_BSMaterialDB_lambda_25672203_operator_call
 
 // @f4 0x141c9d950
-namespace ns_lambda_d3b361bb_operator_call {
+namespace ns_BSMaterialDB_lambda_d3b361bb_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_d3b361bb_operator_call(void*, void** handle)
+bool BSMaterialDB_lambda_d3b361bb_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_d3b361bb_operator_call
+}   // namespace ns_BSMaterialDB_lambda_d3b361bb_operator_call
 
 // @f4 0x141c9d970
-namespace ns_lambda_d3b361bb_helper_func_cdecl {
+namespace ns_BSMaterialDB_lambda_d3b361bb_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_d3b361bb_helper_func_cdecl(void* item)
+bool BSMaterialDB_lambda_d3b361bb_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, item);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, item);
     return true;
 }
-}   // namespace ns_lambda_d3b361bb_helper_func_cdecl
+}   // namespace ns_BSMaterialDB_lambda_d3b361bb_helper_func_cdecl
 
 // @f4 0x141c9d9c0
-namespace ns_lambda_a4564b34_operator_call {
+namespace ns_BSMaterialDB_lambda_a4564b34_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a4564b34_operator_call(void*, void** handle)
+bool BSMaterialDB_lambda_a4564b34_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a4564b34_operator_call
+}   // namespace ns_BSMaterialDB_lambda_a4564b34_operator_call
 
 // @f4 0x141c9d9e0
-namespace ns_lambda_a4564b34_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSMaterialDB_lambda_a4564b34_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_a4564b34_helper_func_cdecl(void* apArg)
+bool BSMaterialDB_lambda_a4564b34_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_a4564b34_helper_func_cdecl
+}   // namespace ns_BSMaterialDB_lambda_a4564b34_helper_func_cdecl
 
 // @f4 0x141c9da50
-namespace ns_BSResource_REntryCache_Acquire_BSMaterialDB {
+namespace ns_BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB {
 // Shader entry cache: a lock-free-read, open-addressed table of resource entries keyed by ID.
 // src: PC_PDB_2019 0x141c9da50
 
@@ -893,7 +897,7 @@ struct ResourceID {
 struct ShaderEntry;
 struct ShaderEntryCache;
 
-extern ShaderEntry BSResource_REntryCache_deadbeef_15;
+extern ShaderEntry BSResource_REntryCache_deadbeef_BSShaderData;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -901,10 +905,10 @@ void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
-void BSResource_EntryBase_ctor_BSResource_ID(ShaderEntry* entry, const ResourceID& id);
-ShaderEntry** BSResource_REntryCache_Search_BSMaterialDB(const ShaderEntryCache* cache, const ResourceID& id, const ShaderEntry* tombstone);
-ShaderEntry* BSResource_REntryCache_Create_BSMaterialDB(ShaderEntryCache* cache, const ResourceID& id);
-void BSResource_REntryCache_RemoveTombstones_BSMaterialDB(ShaderEntryCache* cache);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(ShaderEntry* entry, const ResourceID& id);
+ShaderEntry** BSResource_REntryCache_Search_BSShaderData(const ShaderEntryCache* cache, const ResourceID& id, const ShaderEntry* tombstone);
+ShaderEntry* BSResource_REntryCache_Create_BSShaderData(ShaderEntryCache* cache, const ResourceID& id);
+void BSResource_REntryCache_RemoveTombstones_BSShaderData(ShaderEntryCache* cache);
 
 struct ShaderEntry {
     ResourceID id;
@@ -916,7 +920,7 @@ struct ShaderEntry {
 
     ShaderEntry* Construct(const ResourceID& arID)
     {
-        BSResource_EntryBase_ctor_BSResource_ID(this, arID);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID);
         shaderData = 0;
         loadState = 0;
         flags = 0;
@@ -1020,20 +1024,20 @@ struct ShaderEntryCache {
     }
     void UnlockWrite() { Ctrl.Exchange(0); }
 
-    ShaderEntry* BSResource_REntryCache_Acquire_BSMaterialDB(const ResourceID& arID, void (&arFunctor)(const ShaderEntry&));
+    ShaderEntry* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ResourceID& arID, void (&arFunctor)(const ShaderEntry&));
 };
 
-ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSMaterialDB(const ResourceID& arID, void (&arFunctor)(const ShaderEntry&))
+ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ResourceID& arID, void (&arFunctor)(const ShaderEntry&))
 {
     ShaderEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
         LockRead(kWait);
-        ShaderEntry** ppEntry = BSResource_REntryCache_Search_BSMaterialDB(this, arID, &BSResource_REntryCache_deadbeef_15);
+        ShaderEntry** ppEntry = BSResource_REntryCache_Search_BSShaderData(this, arID, &BSResource_REntryCache_deadbeef_BSShaderData);
         uint32_t uiTombstone = 0;
         if (ppEntry) {
             ShaderEntry* pExisting = *ppEntry;
-            uiTombstone = pExisting == &BSResource_REntryCache_deadbeef_15;
+            uiTombstone = pExisting == &BSResource_REntryCache_deadbeef_BSShaderData;
             if (!uiTombstone && pExisting) {
                 pExisting->IncRef();
                 pEntry = pExisting;
@@ -1042,10 +1046,10 @@ ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSMaterialDB(const
             }
             if (Active + 1 < MaxActive) {
                 if (TryUpgrade(kWait)) {
-                    pEntry = BSResource_REntryCache_Create_BSMaterialDB(this, arID);
+                    pEntry = BSResource_REntryCache_Create_BSShaderData(this, arID);
                     arFunctor(*pEntry);
                     if (TableSize > 32 && TombstoneCount > TableSize / 2) {
-                        BSResource_REntryCache_RemoveTombstones_BSMaterialDB(this);
+                        BSResource_REntryCache_RemoveTombstones_BSShaderData(this);
                         InsertEntry(ppTable, TableSize, pEntry);
                     } else {
                         *ppEntry = pEntry;
@@ -1064,7 +1068,7 @@ ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSMaterialDB(const
             memset(ppNewTable, 0, uiNewSize * sizeof(ShaderEntry*));
             for (uint32_t i = 0; i < TableSize; ++i) {
                 ShaderEntry* pOld = ppTable[i];
-                if (pOld && pOld != &BSResource_REntryCache_deadbeef_15)
+                if (pOld && pOld != &BSResource_REntryCache_deadbeef_BSShaderData)
                     InsertEntry(ppNewTable, uiNewSize, pOld);
             }
             void* pMemory = MemoryAllocate(sizeof(ShaderEntry));
@@ -1084,15 +1088,11 @@ ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSMaterialDB(const
     } while (!pEntry);
     return pEntry;
 }
-}   // namespace ns_BSResource_REntryCache_Acquire_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB
 
 // @f4 0x141c9dde0
-namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc {
+namespace ns_BSResource_REntryCache_Acquire_lambda_c4e56dbc {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-};
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager *, int *);
@@ -1139,9 +1139,9 @@ class Cursor;
 bool Retrieve(Cursor &, StreamPtr &);
 } // namespace SDirectory2
 struct EntryBase;
-void BSResource_EntryBase_ctor_BSResource_ID(EntryBase *, const ID &);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(EntryBase *, const ID &);
 struct EntryBase {
-  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResource_ID(this, arID); }
+  explicit EntryBase(const ID &arID) throw() { BSResource_EntryBase_ctor_BSResourceEntryDB(this, arID); }
 
   ID NameID;
   BSTAtomicValue<volatile unsigned> Ctrl;
@@ -1240,10 +1240,10 @@ public:
 };
 namespace BSResource {
 
-extern ResourceEntry BSResource_REntryCache_deadbeef_15;
-ResourceEntry **BSResource_REntryCache_Search_BSMaterialDB(Cache *, const ID &, ResourceEntry *);
-ResourceEntry *BSResource_REntryCache_Create_BSMaterialDB(Cache *, const ID &);
-void BSResource_REntryCache_RemoveTombstones_BSMaterialDB(Cache *);
+extern ResourceEntry BSResource_REntryCache_deadbeef_BSShaderData;
+ResourceEntry **BSResource_REntryCache_Search_BSShaderData(Cache *, const ID &, ResourceEntry *);
+ResourceEntry *BSResource_REntryCache_Create_BSShaderData(Cache *, const ID &);
+void BSResource_REntryCache_RemoveTombstones_BSShaderData(Cache *);
 
 // src: PC_PDB_2019 0x141c9dde0
 template <>
@@ -1254,12 +1254,12 @@ ResourceEntry *Cache::Acquire<lambda_c4e56dbcbaade9a534b420c52bf14714>(
   BSSafeSleep spins;
   do {
     AcquireReadCtrl(spins);
-    ResourceEntry **slot = BSResource_REntryCache_Search_BSMaterialDB(this, arID, &BSResource_REntryCache_deadbeef_15);
+    ResourceEntry **slot = BSResource_REntryCache_Search_BSShaderData(this, arID, &BSResource_REntryCache_deadbeef_BSShaderData);
     ResourceEntry *old = 0;
     unsigned reused = 0;
     if (slot) {
       old = *slot;
-      reused = old == &BSResource_REntryCache_deadbeef_15;
+      reused = old == &BSResource_REntryCache_deadbeef_BSShaderData;
     }
     if (!reused && old) {
       old->Ctrl.increment();
@@ -1270,10 +1270,10 @@ ResourceEntry *Cache::Acquire<lambda_c4e56dbcbaade9a534b420c52bf14714>(
       if (!TryAcquireWriteOrResetCtrl(spins)) {
         continue;
       }
-      result = BSResource_REntryCache_Create_BSMaterialDB(this, arID);
+      result = BSResource_REntryCache_Create_BSShaderData(this, arID);
       arFunctor(*result);
       if (TableSize > 32 && TombstoneCount > TableSize / 2) {
-        BSResource_REntryCache_RemoveTombstones_BSMaterialDB(this);
+        BSResource_REntryCache_RemoveTombstones_BSShaderData(this);
         insert(ppTable, TableSize, result);
       } else {
         *slot = result;
@@ -1293,7 +1293,7 @@ ResourceEntry *Cache::Acquire<lambda_c4e56dbcbaade9a534b420c52bf14714>(
       memset(slots, 0, size_t(count) * sizeof(*slots));
       for (unsigned i = 0; i < TableSize; ++i) {
         ResourceEntry *const &old = ppTable[i];
-        if (old && old != &BSResource_REntryCache_deadbeef_15)
+        if (old && old != &BSResource_REntryCache_deadbeef_BSShaderData)
           insert(slots, count, old);
       }
       result = new ResourceEntry(arID);
@@ -1313,7 +1313,7 @@ ResourceEntry *Cache::Acquire<lambda_c4e56dbcbaade9a534b420c52bf14714>(
   return result;
 }
 } // namespace BSResource
-}   // namespace ns_BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc
+}   // namespace ns_BSResource_REntryCache_Acquire_lambda_c4e56dbc
 
 // @f4 0x141c9e190
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd0b21bd {
@@ -1339,7 +1339,7 @@ struct NodeSink {
     void* target;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_JobListManager(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, QueueNode* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
 void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSink* sink)
@@ -1379,7 +1379,7 @@ void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSin
         _InterlockedExchange(&slot->lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_JobListManager(sink->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(sink->target, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd0b21bd
@@ -1390,9 +1390,9 @@ namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203 {
 // src: reasoned name
 
 extern "C" {
-void BSResource_Streamer_RescheduleEntry_TES(void*, void*, uint32_t);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void*, void*, uint32_t);
 }
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 struct Element {
     void* item;
@@ -1431,7 +1431,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_TES((char*)BSTSingletonSDMBase_pinstanceS_16 + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_BSShaderData((char*)BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, item2, *value);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -1453,7 +1453,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(Group* se
 
 // @f4 0x141c9e3a0
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb {
-extern "C" void* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern "C" void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* db, void* handle);
 
 struct ResourceEntry {
@@ -1497,7 +1497,7 @@ uint32_t QueuedResourceList::DrainPending() {
         if (entry != nullptr) {
             uint32_t state = entry->stateFlags & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, &Data()[idx]);
+                BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, &Data()[idx]);
             }
         }
         *pCur = Data()[idx].nextIndex;
@@ -1509,7 +1509,7 @@ uint32_t QueuedResourceList::DrainPending() {
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb
 
 // @f4 0x141c9e550
-namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB_2 {
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>: queued resource collection (primary vtable
 // at +0, BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct BSQueuedResourceCollection_BSMaterialDB {
@@ -1525,44 +1525,44 @@ struct BSQueuedResourceCollection_BSMaterialDB {
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
-extern const void* const BSQueuedResourceCollection_vftable_19[];
-extern const void* const BSQueuedResourceCollection_vftable_20[];
+extern const void* const BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryDB[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(BSQueuedResourceCollection_BSMaterialDB* collection);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollection_BSMaterialDB* collection);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>
 BSQueuedResourceCollection_BSMaterialDB* ConstructBSQueuedResourceCollection_BSMaterialDB(BSQueuedResourceCollection_BSMaterialDB* collection)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(collection);
-    collection->vtable = BSQueuedResourceCollection_vftable_19;
-    collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_20;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(collection);
+    collection->vtable = BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile;
+    collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
     collection->unkc8 = -1;
     return collection;
 }
-}   // namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_ctor_BSMaterialDB_2
 
 // @f4 0x141c9e5a0
-namespace ns_BSTArray_ctor_BSMaterialDB {
+namespace ns_BSTArray_ctor_BSMaterialDB_48 {
 void BSTArrayBase_ctor(uint32_t*);
 
 struct Object {
     uint32_t flags;
 };
 
-void* BSTArray_ctor_BSMaterialDB(Object* obj)
+void* BSTArray_ctor_BSMaterialDB_48(Object* obj)
 {
     obj->flags = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(obj) + 0x38));
     return obj;
 }
-}   // namespace ns_BSTArray_ctor_BSMaterialDB
+}   // namespace ns_BSTArray_ctor_BSMaterialDB_48
 
 // @f4 0x141c9e5d0
-namespace ns_BSTObjectArena_ctor_BSMaterialDB {
+namespace ns_BSTObjectArena_ctor_BSShaderData {
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
 struct Object
@@ -1577,7 +1577,7 @@ struct Object
     int32_t field7;
 };
 
-void* BSTObjectArena_ctor_BSMaterialDB(void* apArg1)
+void* BSTObjectArena_ctor_BSShaderData(void* apArg1)
 {
     BSTObjectArenaScrapAllocBase_ctor(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
@@ -1590,27 +1590,27 @@ void* BSTObjectArena_ctor_BSMaterialDB(void* apArg1)
     obj->field7 = 0;
     return apArg1;
 }
-}   // namespace ns_BSTObjectArena_ctor_BSMaterialDB
+}   // namespace ns_BSTObjectArena_ctor_BSShaderData
 
 // @f4 0x141c9e680
-namespace ns_BSTSmallArray_ctor_BSMaterialDB {
+namespace ns_BSTSmallArray_ctor_BSMaterialDB_2 {
 void BSTArrayBase_ctor(uint32_t*);
 
 struct Object {
     uint32_t flags;
 };
 
-void* BSTSmallArray_ctor_BSMaterialDB(Object* obj)
+void* BSTSmallArray_ctor_BSMaterialDB_2(Object* obj)
 {
     obj->flags = 0x80000000;
     BSTArrayBase_ctor(reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(obj) + 0x38));
     return obj;
 }
-}   // namespace ns_BSTSmallArray_ctor_BSMaterialDB
+}   // namespace ns_BSTSmallArray_ctor_BSMaterialDB_2
 
 // @f4 0x141c9e6b0
-namespace ns_BSResource_Entry_ctor_BSMaterialDB {
-void BSResource_EntryBase_ctor_BSResource_ID(void*);
+namespace ns_BSResource_Entry_ctor_BSShaderData {
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
 
 struct Object
 {
@@ -1620,16 +1620,16 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSMaterialDB(void* apArg1)
+void* BSResource_Entry_ctor_BSShaderData(void* apArg1)
 {
-    BSResource_EntryBase_ctor_BSResource_ID(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
-}   // namespace ns_BSResource_Entry_ctor_BSMaterialDB
+}   // namespace ns_BSResource_Entry_ctor_BSShaderData
 
 // @f4 0x141c9e710
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_ctor {
@@ -1637,32 +1637,32 @@ extern "C" void __fastcall BSResource_IEntryDB_ctor(void* p);
 extern "C" void __fastcall BSResource_EntryDBBase_ctor_BSMaterialDB(void* p);
 extern "C" uint8_t BSResource_EntryDB_BSMaterialDB_DBTraits_vftable[];
 
-struct _141c9e710_Derived;
-extern "C" _141c9e710_Derived* BSTSingletonSDMBase_pinstanceS_16;
+struct Derived;
+extern "C" Derived* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
-struct _141c9e710_Base0 {
+struct Base0 {
     void* vtbl;
     uint8_t pad[0xf8];
-    _141c9e710_Base0() { BSResource_IEntryDB_ctor(this); }
+    Base0() { BSResource_IEntryDB_ctor(this); }
 };
 
-struct _141c9e710_Base1 {
+struct Base1 {
     uint8_t pad[0x100980];
-    _141c9e710_Base1() { BSResource_EntryDBBase_ctor_BSMaterialDB(this); }
+    Base1() { BSResource_EntryDBBase_ctor_BSMaterialDB(this); }
 };
 
-struct _141c9e710_Base2 {
+struct Base2 {
     uint64_t val;
 };
 
-struct _141c9e710_Derived : public _141c9e710_Base0, public _141c9e710_Base1, public _141c9e710_Base2 {
+struct Derived : public Base0, public Base1, public Base2 {
     // src: reasoned name
-    _141c9e710_Derived();
+    Derived();
 };
 
-_141c9e710_Derived::_141c9e710_Derived() {
-    _141c9e710_Base2* b = (_141c9e710_Base2*)((char*)this + 0x100a80);
-    BSTSingletonSDMBase_pinstanceS_16 = b ? (_141c9e710_Derived*)((char*)b - 0x100a80) : 0;
+Derived::Derived() {
+    Base2* b = (Base2*)((char*)this + 0x100a80);
+    BSTSingletonSDMBase_pinstanceS_BSMaterialDB = b ? (Derived*)((char*)b - 0x100a80) : 0;
     vtbl = BSResource_EntryDB_BSMaterialDB_DBTraits_vftable;
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_ctor
@@ -1727,7 +1727,7 @@ namespace BSResource
 }
 
 extern "C" void* BSResource_DAP_Allocate(uint32_t size);
-extern "C" void BSResource_Streamer_ctor_BSMaterialDB(void* self);
+extern "C" void BSResource_Streamer_ctor_BSShaderData(void* self);
 extern "C" void memset_2(void* dst, int value, uint32_t size);
 
 // src: PC_PDB_2019 0x141c9e780
@@ -1750,7 +1750,7 @@ BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSReso
     misses = 0;
     memset_2(allocated, 0, 0x200);
 
-    BSResource_Streamer_ctor_BSMaterialDB(streamer);
+    BSResource_Streamer_ctor_BSShaderData(streamer);
 
     int i = 31;
     void** pHead = &buckets[0].pHead;
@@ -1766,23 +1766,23 @@ BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSReso
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSMaterialDB
 
 // @f4 0x141c9e860
-namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSMaterialDB {
-void BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB(void* apThis);
+namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData {
+void BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData(void* apThis);
 
-void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSMaterialDB(void* apThis)
+void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData(void* apThis)
 {
-	BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB(apThis);
+	BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData(apThis);
 	return apThis;
 }
-}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSMaterialDB
+}   // namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData
 
 // @f4 0x141c9e880
-namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB {
-struct _141c9e880_Entry {
+namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData {
+struct Entry {
     int64_t f00;
     int64_t f08;
     uint64_t f10[6];
-    _141c9e880_Entry() : f00(-1), f08(-1) {
+    Entry() : f00(-1), f08(-1) {
         f10[0] = 0;
         f10[1] = 0;
         f10[2] = 0;
@@ -1792,7 +1792,7 @@ struct _141c9e880_Entry {
     }
 };
 
-struct _141c9e880_Ring {
+struct Ring {
     void* buf[16384];
     volatile long f10000;
     uint8_t pad0[0x7c];
@@ -1803,7 +1803,7 @@ struct _141c9e880_Ring {
     volatile long f10180;
     uint8_t pad3[0x7c];
 
-    _141c9e880_Ring() {
+    Ring() {
         memset(buf, 0, sizeof(buf));
         f10000 = 0;
         f10100 = 0;
@@ -1812,12 +1812,12 @@ struct _141c9e880_Ring {
     }
 };
 
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TES(_141c9e880_Ring* r, _141c9e880_Entry* e);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(Ring* r, Entry* e);
 
 struct LockFreeEntryMap {
-    _141c9e880_Entry entries[8192];
-    _141c9e880_Ring ring1;
-    _141c9e880_Ring ring2;
+    Entry entries[8192];
+    Ring ring1;
+    Ring ring2;
 
     LockFreeEntryMap();
 };
@@ -1826,13 +1826,13 @@ struct LockFreeEntryMap {
 // src: reasoned name
 LockFreeEntryMap::LockFreeEntryMap() {
     for (int i = 0; i < 8192; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add_TES(&ring2, &entries[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(&ring2, &entries[i]);
     }
 }
-}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData
 
 // @f4 0x141c9ea60
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSMaterialDB {
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData {
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
     char data[0x20000];
@@ -1844,11 +1844,11 @@ struct Buffers {
     char unknown20104[0x7c];
     uint32_t count20180;
 
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BSMaterialDB();
+    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData();
 };
 
 // Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSMaterialDB()
+Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData()
 {
     memset(data, 0, sizeof(data));
     count20000 = 0;
@@ -1857,10 +1857,10 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSMaterialDB()
     count20180 = 0;
     return this;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSMaterialDB
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData
 
 // @f4 0x141c9eaa0
-namespace ns_BSResource_REntryCache_ctor_BSMaterialDB {
+namespace ns_BSResource_REntryCache_ctor_BSShaderData {
 void* BSResource_DAP_Allocate(uint64_t size);
 
 // src: reasoned name
@@ -1897,21 +1897,21 @@ SlotTable::SlotTable()
     unknown020 = 0;
     memset(slots, 0, 0x200);
 }
-}   // namespace ns_BSResource_REntryCache_ctor_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_ctor_BSShaderData
 
 // @f4 0x141c9eb00
-namespace ns_BSResource_Streamer_ctor_BSMaterialDB {
-extern const uint32_t BSResource_Streamer_deadbeef_14;    // the 0xDEADBEEF end-of-chain sentinel
+namespace ns_BSResource_Streamer_ctor_BSShaderData {
+extern const uint32_t BSResource_Streamer_deadbeef_BSShaderData;    // the 0xDEADBEEF end-of-chain sentinel
 
-struct Value_BSFixedString_ctor_void
+struct Value_BSFixedString_ctor
 {
-    Value_BSFixedString_ctor_void();
+    Value_BSFixedString_ctor();
     uint64_t value;
 };
 
-struct Block_BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB
+struct Block_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData
 {
-    Block_BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB();
+    Block_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData();
     char data[0xc0400];
 };
 
@@ -1921,7 +1921,7 @@ struct Slot
     Slot() : used(0) {}
 
     uint8_t used;
-    Value_BSFixedString_ctor_void value;  // 0x08
+    Value_BSFixedString_ctor value;  // 0x08
 };
 
 // A pair of indices (-1 when empty) and six pointers.
@@ -1951,13 +1951,13 @@ struct Table
     uint32_t capacity;          // 0x20
 };
 
-class Pool_BSResource_Streamer_ctor_BSMaterialDB
+class Pool_BSResource_Streamer_ctor_BSShaderData
 {
 public:
-    Pool_BSResource_Streamer_ctor_BSMaterialDB();
+    Pool_BSResource_Streamer_ctor_BSShaderData();
 
     char buffer[0x20000];
-    Block_BSTLocklessQueue_ObjQueueBase_ctor_BSMaterialDB block;      // 0x20000
+    Block_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData block;      // 0x20000
     Slot slots[0x2000];   // 0xe0400
     uint32_t count;                 // 0x100400
     char pad100404[0x100440 - 0x100404];
@@ -1965,18 +1965,18 @@ public:
     Table table;          // 0x100480
 };
 
-Pool_BSResource_Streamer_ctor_BSMaterialDB::Pool_BSResource_Streamer_ctor_BSMaterialDB() : count(0)
+Pool_BSResource_Streamer_ctor_BSShaderData::Pool_BSResource_Streamer_ctor_BSShaderData() : count(0)
 {
-    table.sentinel = &BSResource_Streamer_deadbeef_14;
+    table.sentinel = &BSResource_Streamer_deadbeef_BSShaderData;
     range.first = 0;
     range.last = 0;
     memset(buffer, 0, sizeof(buffer));
 }
-}   // namespace ns_BSResource_Streamer_ctor_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_ctor_BSShaderData
 
 // @f4 0x141c9ec00
-namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_BSMaterialDB_DBTraits_ArgsType {
-void BSFixedString_ctor_BSFixedString(void* string, void* other);
+namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType {
+void BSFixedString_ctor_2(void* string, void* other);
 
 struct Entry {
     unsigned char flag;  // 00
@@ -1985,13 +1985,13 @@ struct Entry {
 };
 
 // src: reasoned; sets the flag from *flag and copies the name; returns the entry. Name unknown.
-Entry* BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_BSMaterialDB_DBTraits_ArgsType(Entry* entry, void* name, const unsigned char* flag)
+Entry* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType(Entry* entry, void* name, const unsigned char* flag)
 {
     entry->flag = *flag;
-    BSFixedString_ctor_BSFixedString(entry->name, name);
+    BSFixedString_ctor_2(entry->name, name);
     return entry;
 }
-}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFixedString_BSMaterialDB_DBTraits_ArgsType
+}   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType
 
 // @f4 0x141c9ec30
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB {
@@ -1999,7 +1999,7 @@ struct RefPtr {
     void* pointee;
 };
 
-void BSFixedString_ctor_BSFixedString(RefPtr* self, const RefPtr* rhs);
+void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 
 struct FlaggedHolder {
     uint8_t flag;
@@ -2009,13 +2009,13 @@ struct FlaggedHolder {
 FlaggedHolder* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB(FlaggedHolder* self, const FlaggedHolder* rhs)
 {
     self->flag = rhs->flag;
-    BSFixedString_ctor_BSFixedString(&self->ref, &rhs->ref);
+    BSFixedString_ctor_2(&self->ref, &rhs->ref);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB
 
 // @f4 0x141c9ec60
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2 {
 struct Object
 {
     uint64_t unknown000;
@@ -2023,40 +2023,40 @@ struct Object
     uint32_t unknown010;
 };
 
-void BSFixedString_ctor_BSFixedString_2(uint8_t* destination, uint8_t* source);
+void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB(Object* destination, Object* source)
+Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2(Object* destination, Object* source)
 {
     destination->unknown000 = source->unknown000;
     source->unknown000 = 0;
-    BSFixedString_ctor_BSFixedString_2(destination->unknown008, source->unknown008);
+    BSFixedString_ctor_3(destination->unknown008, source->unknown008);
     destination->unknown010 = source->unknown010;
     source->unknown010 = 0xffffffff;
     return destination;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2
 
 // @f4 0x141c9ecb0
-namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2 {
-void BSFixedString_ctor_BSFixedString_2(void* apThis, void* apArg);
+namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_RHandleType_BSShaderData {
+void BSFixedString_ctor_3(void* apThis, void* apArg);
 
-void** BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2(void** apThis, void** apOther, void* apArg)
+void** BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_RHandleType_BSShaderData(void** apThis, void** apOther, void* apArg)
 {
 	apThis[0] = *apOther;
 	*apOther = 0;
-	BSFixedString_ctor_BSFixedString_2(apThis + 1, apArg);
+	BSFixedString_ctor_3(apThis + 1, apArg);
 	*reinterpret_cast<int*>(apThis + 2) = -1;
 	return apThis;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_RHandleType_BSShaderData
 
 // @f4 0x141c9ed40
-namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB_2 {
 struct Member60;
 struct ArrayCount;
 struct Member88;
 struct OwnerBase;
-void BSTArray_Clear_BSMaterialDB(Member88* member, bool freeBlock) throw();
+void BSTArray_Clear_BSMaterialDB_48(Member88* member, bool freeBlock) throw();
 void BSTArrayBase_dtor(ArrayCount* count) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(Member60* member) throw();
 void QueuedFile_dtor(OwnerBase* base) throw();
@@ -2077,7 +2077,7 @@ struct ArrayCount {
 struct Member88 {
     char unknown000[0x38];
     ArrayCount count;
-    ~Member88() { BSTArray_Clear_BSMaterialDB(this, true); }
+    ~Member88() { BSTArray_Clear_BSMaterialDB_48(this, true); }
 };
 
 // src: reasoned name
@@ -2100,22 +2100,22 @@ struct Owner : OwnerBase {
 Owner::~Owner()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_dtor_BSMaterialDB_2
 
 // @f4 0x141c9ed90
-namespace ns_BSTArray_dtor_BSMaterialDB {
-void BSTArray_Clear_BSMaterialDB(void*, unsigned char);
+namespace ns_BSTArray_dtor_BSMaterialDB_48 {
+void BSTArray_Clear_BSMaterialDB_48(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTArray_dtor_BSMaterialDB(void* apArg1)
+void BSTArray_dtor_BSMaterialDB_48(void* apArg1)
 {
-    BSTArray_Clear_BSMaterialDB(apArg1, 1);
+    BSTArray_Clear_BSMaterialDB_48(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x38));
 }
-}   // namespace ns_BSTArray_dtor_BSMaterialDB
+}   // namespace ns_BSTArray_dtor_BSMaterialDB_48
 
 // @f4 0x141c9edb0
-namespace ns_BSTObjectArena_dtor_BSMaterialDB {
+namespace ns_BSTObjectArena_dtor_BSShaderData {
 struct QueueBlock {
     void* items[128];
     QueueBlock* next; // +0x400
@@ -2166,7 +2166,7 @@ struct BlockQueue {
     uint32_t count;         // +0x38
 };
 
-void BSTObjectArena_dtor_BSMaterialDB(BlockQueue* queue)
+void BSTObjectArena_dtor_BSShaderData(BlockQueue* queue)
 {
     while (queue->count) {
         QueueBlock* block = queue->head;
@@ -2188,19 +2188,19 @@ void BSTObjectArena_dtor_BSMaterialDB(BlockQueue* queue)
     }
     BSTObjectArenaScrapAllocBase_dtor(queue);
 }
-}   // namespace ns_BSTObjectArena_dtor_BSMaterialDB
+}   // namespace ns_BSTObjectArena_dtor_BSShaderData
 
 // @f4 0x141c9ef00
-namespace ns_BSTSmallArray_dtor_BSMaterialDB {
-void BSTArray_Clear_BSMaterialDB(void*, unsigned char);
+namespace ns_BSTSmallArray_dtor_BSMaterialDB_2 {
+void BSTArray_Clear_BSMaterialDB_48(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 
-void BSTSmallArray_dtor_BSMaterialDB(void* apArg1)
+void BSTSmallArray_dtor_BSMaterialDB_2(void* apArg1)
 {
-    BSTArray_Clear_BSMaterialDB(apArg1, 1);
+    BSTArray_Clear_BSMaterialDB_48(apArg1, 1);
     BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) + 0x38));
 }
-}   // namespace ns_BSTSmallArray_dtor_BSMaterialDB
+}   // namespace ns_BSTSmallArray_dtor_BSMaterialDB_2
 
 // @f4 0x141c9ef30
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_dtor {
@@ -2210,7 +2210,7 @@ class BSFixedString {void* value;public:~BSFixedString();};
 struct StringEntry {BSFixedString name;unsigned __int64 field8;};
 struct Pool;
 struct Drain {void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(Pool**);};
-struct Embedded {void* field0;void BSResource_REntryCache_Clear_BSMaterialDB();};
+struct Embedded {void* field0;void BSResource_REntryCache_Clear_BSShaderData();};
 struct Pool {
 unsigned __int64 field0;
 unsigned __int64 field8;
@@ -2234,7 +2234,7 @@ Drain& Drains(){return *reinterpret_cast<Drain*>(reinterpret_cast<char*>(this)+0
 StringEntry* StringEnd(){return reinterpret_cast<StringEntry*>(reinterpret_cast<char*>(this)+0x100508);}
 };
 void BSResource_DAP_Deallocate(void*);void BSResource_IEntryDB_dtor(void*);
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern const unsigned char BSResource_EntryDB_BSMaterialDB_DBTraits_vftable[];
 namespace BSMaterialDB {struct DBTraits;}
 namespace BSResource {template<class Traits>struct EntryDB {const void* vtable;
@@ -2270,13 +2270,13 @@ unsigned __int64 fielde8;
 unsigned __int64 fieldf0;
 unsigned __int64 fieldf8;
 Pool pool;~EntryDB();};}
-template<>BSResource::EntryDB<BSMaterialDB::DBTraits>::~EntryDB(){vtable=BSResource_EntryDB_BSMaterialDB_DBTraits_vftable;{Pool* current=&pool;current->BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB();Pool* context=current;for(unsigned __int64 i=32;i;--i)current->Drains().BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(&context);BSTSingletonSDMBase_pinstanceS_16=0;StringEntry* end=current->StringEnd();for(int i=8191;i>=0;--i)(--end)->name.~BSFixedString();current->field80.BSResource_REntryCache_Clear_BSMaterialDB();BSResource_DAP_Deallocate(current->allocation);}BSResource_IEntryDB_dtor(this);}
+template<>BSResource::EntryDB<BSMaterialDB::DBTraits>::~EntryDB(){vtable=BSResource_EntryDB_BSMaterialDB_DBTraits_vftable;{Pool* current=&pool;current->BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB();Pool* context=current;for(unsigned __int64 i=32;i;--i)current->Drains().BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(&context);BSTSingletonSDMBase_pinstanceS_BSMaterialDB=0;StringEntry* end=current->StringEnd();for(int i=8191;i>=0;--i)(--end)->name.~BSFixedString();current->field80.BSResource_REntryCache_Clear_BSShaderData();BSResource_DAP_Deallocate(current->allocation);}BSResource_IEntryDB_dtor(this);}
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_dtor
 
 // @f4 0x141c9eff0
 namespace ns_BSResource_EntryDBBase_dtor_BSMaterialDB {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSResource_REntryCache_Clear_BSMaterialDB(void* self);
+extern "C" void BSResource_REntryCache_Clear_BSShaderData(void* self);
 extern "C" void BSResource_DAP_Deallocate(void* self);
 
 struct Cls {
@@ -2294,32 +2294,32 @@ extern "C" void BSResource_EntryDBBase_dtor_BSMaterialDB(Cls* self)
         BSFixedString_dtor(rbx);
         --edi;
     } while (edi >= 0);
-    BSResource_REntryCache_Clear_BSMaterialDB(reinterpret_cast<uint8_t*>(self) + 0x80);
+    BSResource_REntryCache_Clear_BSShaderData(reinterpret_cast<uint8_t*>(self) + 0x80);
     void* rcx = self->unk88;
     BSResource_DAP_Deallocate(rcx);
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BSMaterialDB
 
 // @f4 0x141c9f080
-namespace ns_BSResource_REntryCache_dtor_BSMaterialDB {
+namespace ns_BSResource_REntryCache_dtor_BSShaderData {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
     void* unk8;
 };
 
-void BSResource_REntryCache_Clear_BSMaterialDB(NiAVObject* object);
+void BSResource_REntryCache_Clear_BSShaderData(NiAVObject* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_BSMaterialDB(NiAVObject* object)
+void BSResource_REntryCache_dtor_BSShaderData(NiAVObject* object)
 {
-    BSResource_REntryCache_Clear_BSMaterialDB(object);
+    BSResource_REntryCache_Clear_BSShaderData(object);
     BSResource_DAP_Deallocate(object->unk8);
 }
-}   // namespace ns_BSResource_REntryCache_dtor_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_dtor_BSShaderData
 
 // @f4 0x141c9f0a0
-namespace ns_BSResource_Streamer_dtor_BSMaterialDB {
+namespace ns_BSResource_Streamer_dtor_BSShaderData {
 void BSFixedString_dtor(void* string);
 
 struct Entry {
@@ -2332,7 +2332,7 @@ struct Table {
 };
 
 // src: reasoned; releases the name of every entry, last first (an array destructor). Name unknown.
-void BSResource_Streamer_dtor_BSMaterialDB(Table* table)
+void BSResource_Streamer_dtor_BSShaderData(Table* table)
 {
     int i = 0x1fff;
     Entry* entry = table->entries + 0x2000;
@@ -2341,10 +2341,10 @@ void BSResource_Streamer_dtor_BSMaterialDB(Table* table)
         BSFixedString_dtor(entry);
     }
 }
-}   // namespace ns_BSResource_Streamer_dtor_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_dtor_BSShaderData
 
 // @f4 0x141c9f0e0
-namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_2 {
 // src: PDB 1.10.155
 struct BSMaterialEntry;
 
@@ -2377,9 +2377,9 @@ struct MaterialEntryHandle
     BSFixedString Name;       // 0x08
 };
 
-extern BSMaterialDB* BSTSingletonSDMBase_pinstanceS_16;   // material entry database singleton
+extern BSMaterialDB* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // material entry database singleton
 extern char BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSMaterialEntry* apEntry);                                   // release action
-extern void BSResource_EntryQueue_Push_BGSModelMaterialSwap(BSMaterialReleaseQueue::Bucket* apBucket, BSMaterialEntry* apEntry);
+extern void BSResource_EntryQueue_Push_BSShaderData(BSMaterialReleaseQueue::Bucket* apBucket, BSMaterialEntry* apEntry);
 extern void BSFixedString_dtor(BSFixedString* name);
 
 // Destroys an entry handle: releases its name, then returns the entry to the release queue.
@@ -2391,19 +2391,19 @@ void BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB(MaterialEntryHandl
     BSMaterialEntry* pEntry = handle->pEntry;
     if (pEntry != nullptr)
     {
-        BSMaterialDB* pDB = BSTSingletonSDMBase_pinstanceS_16;
+        BSMaterialDB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
         {
             unsigned int uiIndex = pDB->ReleaseQueue.uiStep + 31;
             uiIndex &= 0x1F;
-            BSResource_EntryQueue_Push_BGSModelMaterialSwap(&pDB->ReleaseQueue.Buckets[uiIndex], pEntry);
+            BSResource_EntryQueue_Push_BSShaderData(&pDB->ReleaseQueue.Buckets[uiIndex], pEntry);
         }
     }
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB_2
 
 // @f4 0x141c9f140
-namespace ns_BSResource_RHandleType_operator_assign_BSMaterialDB {
+namespace ns_BSResource_RHandleType_operator_assign_BSShaderData {
 // src: PC_PDB_2019 0x141c9f140
 
 class BSShaderData;
@@ -2485,7 +2485,7 @@ public:
 
 } // namespace BSResource
 
-extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_16;
+extern "C" BSResource::EntryDB<BSMaterialDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 namespace BSResource {
 
@@ -2502,7 +2502,7 @@ RHandleType<
     if (apRhs != old) {
         pEntry = apRhs;
         if (old) {
-            EntryDB<BSMaterialDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_16;
+            EntryDB<BSMaterialDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(old)) {
                 db->ReleaseQueue.Push(old);
             }
@@ -2512,10 +2512,10 @@ RHandleType<
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_RHandleType_operator_assign_BSMaterialDB
+}   // namespace ns_BSResource_RHandleType_operator_assign_BSShaderData
 
 // @f4 0x141c9f300
-namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2 {
 // src: PC_PDB_2019 0x141c9f300
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,2>::`scalar deleting destructor'
 
@@ -2524,7 +2524,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear_BSMaterialDB(void* state, bool flag) throw();
+void BSTArray_Clear_BSMaterialDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
 void QueuedFile_dtor(void* object) throw();
@@ -2559,7 +2559,7 @@ struct PostFlushNotify {
 // src: PC_PDB_2019 HandlesA
 struct HandleArray {
     ~HandleArray() throw() {
-        BSTArray_Clear_BSMaterialDB(this, true);
+        BSTArray_Clear_BSMaterialDB_48(this, true);
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
@@ -2586,13 +2586,13 @@ static inline void HeapFree(void* block) {
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
-QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB(QueuedCollection* self, unsigned int flags) {
+QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
         HeapFree(self);
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 
 // @f4 0x141c9f390
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor {
@@ -2641,7 +2641,7 @@ void* BSShaderData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSShaderData_scalar_deleting_dtor
 
 // @f4 0x141c9f450
-namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2 {
 struct RefObject;
 struct ObjectPool;
 struct ReleaseManager;
@@ -2661,12 +2661,12 @@ struct ReleaseQueue
 };
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(RefObject* obj);
-void BSResource_EntryQueue_Push_BGSModelMaterialSwap(ReleaseQueue* queue, RefObject* obj);
+void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, RefObject* obj);
 void BSFixedString_dtor(Member* member);
 void MemoryManager_UpdateInitState(ObjectPool* pool, int* state);
 void MemoryManager_Deallocate(ObjectPool* pool, void* mem, int flags);
 
-extern ReleaseManager* BSTSingletonSDMBase_pinstanceS_16;
+extern ReleaseManager* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern ObjectPool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -2674,25 +2674,25 @@ struct Holder
 {
     RefObject* obj;
     Member member;
-    Holder* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB(unsigned int flags);
+    Holder* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags);
 };
 
 // Destroys the holder: tears down the member at +8, then drops the reference it holds; an object whose last
 // reference goes is queued on the release manager's list for the previous of its 32 frames. With bit 0 of flags
 // set, the holder's memory goes back to its pool (initialised on first use).
-Holder* Holder::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB(unsigned int flags)
+Holder* Holder::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags)
 {
     BSFixedString_dtor(&member);
     RefObject* object = obj;
     if (object)
     {
-        ReleaseManager* manager = BSTSingletonSDMBase_pinstanceS_16;
+        ReleaseManager* manager = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(object))
         {
             char* base = (char*)manager;
             unsigned int previous = *(unsigned int*)(base + 0x100a00) + 31;
             const unsigned int* frame = &previous;
-            BSResource_EntryQueue_Push_BGSModelMaterialSwap((ReleaseQueue*)(base + 0x100700) + (*frame & 31), object);
+            BSResource_EntryQueue_Push_BSShaderData((ReleaseQueue*)(base + 0x100700) + (*frame & 31), object);
         }
     }
     if (flags & 1)
@@ -2703,13 +2703,13 @@ Holder* Holder::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMa
     }
     return this;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2
 
 // @f4 0x141c9f500
 namespace ns_BSMaterialDB_QueuedHandles_scalar_deleting_dtor {
 // The queue's vtables (primary, then the lock base's).  src: RTTI BSMaterialDB::QueuedHandles
-extern void* BSMaterialDB_QueuedHandles_vftable[];
-extern void* BSMaterialDB_QueuedHandles_vftable_2[];
+extern void* BSMaterialDB_QueuedHandles_vftable_QueuedFile[];
+extern void* BSMaterialDB_QueuedHandles_vftable_BSResource[];
 
 struct QueueBase;
 struct LockBase;
@@ -2717,14 +2717,10 @@ struct HandleArray;
 struct ArrayBase;
 void QueuedFile_dtor(QueueBase* base) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
-void BSTArray_Clear_BSMaterialDB(HandleArray* array, bool freeMemory) throw();
+void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
 // The engine's heap.  src: reasoned name
-struct MemoryManager {
-    char unknown000[1];
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -2758,7 +2754,7 @@ struct SmallAllocator {
 
 // A small array of handles.  src: reasoned name
 struct HandleArray {
-    ~HandleArray() { BSTArray_Clear_BSMaterialDB(this, true); }
+    ~HandleArray() { BSTArray_Clear_BSMaterialDB_48(this, true); }
     SmallAllocator allocator;
     ArrayBase base;
 };
@@ -2767,8 +2763,8 @@ struct HandleArray {
 struct QueuedHandles : QueueBase, LockBase {
     __forceinline ~QueuedHandles()
     {
-        QueueBase::vtable = BSMaterialDB_QueuedHandles_vftable;
-        LockBase::vtable = BSMaterialDB_QueuedHandles_vftable_2;
+        QueueBase::vtable = BSMaterialDB_QueuedHandles_vftable_QueuedFile;
+        LockBase::vtable = BSMaterialDB_QueuedHandles_vftable_BSResource;
     }
     HandleArray handles;
 };
@@ -2787,34 +2783,34 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 }   // namespace ns_BSMaterialDB_QueuedHandles_scalar_deleting_dtor
 
 // @f4 0x141c9f5c0
-namespace ns_BSResource_REntryCache_AcquireIfAvail_BSMaterialDB {
-struct _141c9f5c0_VolInt {
+namespace ns_BSResource_REntryCache_AcquireIfAvail_BSShaderData {
+struct VolInt {
     volatile long v;
-    _141c9f5c0_VolInt() {}
-    explicit _141c9f5c0_VolInt(long x) : v(x) {}
+    VolInt() {}
+    explicit VolInt(long x) : v(x) {}
 };
 
-static __forceinline long _141c9f5c0_Cas(volatile long* p, volatile long d, volatile long e) {
+static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
 
-struct _141c9f5c0_Lock;
+struct Lock;
 
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSMaterialDB(_141c9f5c0_Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(Lock* self, void* arg);
 }
 
 
-struct _141c9f5c0_Lock {
-    _141c9f5c0_VolInt lock;
+struct Lock {
+    VolInt lock;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = _141c9f5c0_Cas(&lock.v, cur + 1, cur);
+        long prev = Cas(&lock.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -2827,7 +2823,7 @@ struct _141c9f5c0_Lock {
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = _141c9f5c0_Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&lock.v, cur + 1, cur);
         }
     }
 
@@ -2837,20 +2833,20 @@ struct _141c9f5c0_Lock {
 };
 
 
-void _141c9f5c0_Lock::WithReadLock(void* arg) {
+void Lock::WithReadLock(void* arg) {
     LockRead();
-    BSResource_REntryCache_AcquireIfAvailImpl_BSMaterialDB(this, arg);
+    BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfAvail_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireIfAvail_BSShaderData
 
 // @f4 0x141c9f670
-namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_BSMaterialDB {
-struct _141c9f670_Key {
+namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData {
+struct Key {
     uint32_t a;
     uint32_t b;
     uint32_t c;
-    bool operator==(const _141c9f670_Key& o) const {
+    bool operator==(const Key& o) const {
         uint64_t x = ((uint64_t)b << 32) | a;
         uint64_t y = ((uint64_t)o.b << 32) | o.a;
         return (y == x) & (o.c == c);
@@ -2858,53 +2854,53 @@ struct _141c9f670_Key {
 };
 
 extern "C" {
-extern uint8_t BSResource_REntryCache_deadbeef_15[];
-_141c9f670_Key** BSResource_REntryCache_Search_BSMaterialDB(void* self, const _141c9f670_Key* key, void* sentinel);
-uint32_t BSResource_Entry_ReplicateIfAvailable_BSMaterialDB(void* node);
+extern uint8_t BSResource_REntryCache_deadbeef_BSShaderData[];
+Key** BSResource_REntryCache_Search_BSShaderData(void* self, const Key* key, void* sentinel);
+uint32_t BSResource_Entry_ReplicateIfAvailable_BSShaderData(void* node);
 }
 
 // Looks up a 12-byte key in a tree against a sentinel and dispatches an action on exact match.
 // src: reasoned name
-uint32_t LookupAndApply(void* self, const _141c9f670_Key* key) {
-    _141c9f670_Key** p = BSResource_REntryCache_Search_BSMaterialDB(self, key, BSResource_REntryCache_deadbeef_15);
-    if (p && *p && *p != (_141c9f670_Key*)BSResource_REntryCache_deadbeef_15) {
+uint32_t LookupAndApply(void* self, const Key* key) {
+    Key** p = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
+    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
         if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailable_BSMaterialDB(*p);
+            return BSResource_Entry_ReplicateIfAvailable_BSShaderData(*p);
         }
     }
     return 0;
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData
 
 // @f4 0x141c9f6f0
-namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB {
-struct _141c9f6f0_VolInt {
+namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData {
+struct VolInt {
     volatile long v;
-    _141c9f6f0_VolInt() {}
-    explicit _141c9f6f0_VolInt(long x) : v(x) {}
+    VolInt() {}
+    explicit VolInt(long x) : v(x) {}
 };
 
-static __forceinline long _141c9f6f0_Cas(volatile long* p, volatile long d, volatile long e) {
+static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
 
-struct _141c9f6f0_Lock;
+struct Lock;
 
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSMaterialDB(_141c9f6f0_Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData(Lock* self, void* arg);
 }
 
 
-struct _141c9f6f0_Lock {
-    _141c9f6f0_VolInt lock;
+struct Lock {
+    VolInt lock;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = _141c9f6f0_Cas(&lock.v, cur + 1, cur);
+        long prev = Cas(&lock.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -2917,7 +2913,7 @@ struct _141c9f6f0_Lock {
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = _141c9f6f0_Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&lock.v, cur + 1, cur);
         }
     }
 
@@ -2927,20 +2923,20 @@ struct _141c9f6f0_Lock {
 };
 
 
-void _141c9f6f0_Lock::WithReadLock(void* arg) {
+void Lock::WithReadLock(void* arg) {
     LockRead();
-    BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSMaterialDB(this, arg);
+    BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData
 
 // @f4 0x141c9f7a0
-namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSMaterialDB {
-struct _141c9f7a0_Key {
+namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData {
+struct Key {
     uint32_t a;
     uint32_t b;
     uint32_t c;
-    bool operator==(const _141c9f7a0_Key& o) const {
+    bool operator==(const Key& o) const {
         uint64_t x = ((uint64_t)b << 32) | a;
         uint64_t y = ((uint64_t)o.b << 32) | o.a;
         return (y == x) & (o.c == c);
@@ -2948,53 +2944,53 @@ struct _141c9f7a0_Key {
 };
 
 extern "C" {
-extern uint8_t BSResource_REntryCache_deadbeef_15[];
-_141c9f7a0_Key** BSResource_REntryCache_Search_BSMaterialDB(void* self, const _141c9f7a0_Key* key, void* sentinel);
-uint32_t BSResource_Entry_ReplicateIfAvailableOrBusy_BSMaterialDB(void* node);
+extern uint8_t BSResource_REntryCache_deadbeef_BSShaderData[];
+Key** BSResource_REntryCache_Search_BSShaderData(void* self, const Key* key, void* sentinel);
+uint32_t BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData(void* node);
 }
 
 // Looks up a 12-byte key in a tree against a sentinel and dispatches an action on exact match.
 // src: reasoned name
-uint32_t LookupAndApply(void* self, const _141c9f7a0_Key* key) {
-    _141c9f7a0_Key** p = BSResource_REntryCache_Search_BSMaterialDB(self, key, BSResource_REntryCache_deadbeef_15);
-    if (p && *p && *p != (_141c9f7a0_Key*)BSResource_REntryCache_deadbeef_15) {
+uint32_t LookupAndApply(void* self, const Key* key) {
+    Key** p = BSResource_REntryCache_Search_BSShaderData(self, key, BSResource_REntryCache_deadbeef_BSShaderData);
+    if (p && *p && *p != (Key*)BSResource_REntryCache_deadbeef_BSShaderData) {
         if (*key == **p) {
-            return BSResource_Entry_ReplicateIfAvailableOrBusy_BSMaterialDB(*p);
+            return BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData(*p);
         }
     }
     return 0;
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData
 
 // @f4 0x141c9f820
-namespace ns_BSResource_REntryCache_AcquireIfExist_BSMaterialDB {
-struct _141c9f820_VolInt {
+namespace ns_BSResource_REntryCache_AcquireIfExist_BSShaderData {
+struct VolInt {
     volatile long v;
-    _141c9f820_VolInt() {}
-    explicit _141c9f820_VolInt(long x) : v(x) {}
+    VolInt() {}
+    explicit VolInt(long x) : v(x) {}
 };
 
-static __forceinline long _141c9f820_Cas(volatile long* p, volatile long d, volatile long e) {
+static __forceinline long Cas(volatile long* p, volatile long d, volatile long e) {
     return _InterlockedCompareExchange(p, d, e);
 }
 
 
-struct _141c9f820_Lock;
+struct Lock;
 
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BSMaterialDB(_141c9f820_Lock* self, void* arg);
+    void __fastcall BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(Lock* self, void* arg);
 }
 
 
-struct _141c9f820_Lock {
-    _141c9f820_VolInt lock;
+struct Lock {
+    VolInt lock;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = _141c9f820_Cas(&lock.v, cur + 1, cur);
+        long prev = Cas(&lock.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -3007,7 +3003,7 @@ struct _141c9f820_Lock {
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = _141c9f820_Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&lock.v, cur + 1, cur);
         }
     }
 
@@ -3017,15 +3013,15 @@ struct _141c9f820_Lock {
 };
 
 
-void _141c9f820_Lock::WithReadLock(void* arg) {
+void Lock::WithReadLock(void* arg) {
     LockRead();
-    BSResource_REntryCache_AcquireIfExistImpl_BSMaterialDB(this, arg);
+    BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExist_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireIfExist_BSShaderData
 
 // @f4 0x141c9f8d0
-namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSMaterialDB {
+namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSShaderData {
 struct Key
 {
     uint32_t lo;    // 00
@@ -3042,17 +3038,17 @@ struct Entry
     volatile long refCount; // 0C
 };
 
-extern Entry BSResource_REntryCache_deadbeef_15;
+extern Entry BSResource_REntryCache_deadbeef_BSShaderData;
 
-Entry** BSResource_REntryCache_Search_BSMaterialDB(void* a_map, const Key* a_key, Entry* a_sentinel);
+Entry** BSResource_REntryCache_Search_BSShaderData(void* a_map, const Key* a_key, Entry* a_sentinel);
 
-Entry* BSResource_REntryCache_AcquireIfExistImpl_BSMaterialDB(void* a_map, const Key* a_key)
+Entry* BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(void* a_map, const Key* a_key)
 {
     Entry* result = 0;
-    Entry** slot = BSResource_REntryCache_Search_BSMaterialDB(a_map, a_key, &BSResource_REntryCache_deadbeef_15);
+    Entry** slot = BSResource_REntryCache_Search_BSShaderData(a_map, a_key, &BSResource_REntryCache_deadbeef_BSShaderData);
     if (slot) {
         Entry* entry = *slot;
-        if (entry && entry != &BSResource_REntryCache_deadbeef_15 && entry->key == *a_key) {
+        if (entry && entry != &BSResource_REntryCache_deadbeef_BSShaderData && entry->key == *a_key) {
             _InterlockedIncrement(&entry->refCount);
             _mm_mfence();
             result = entry;
@@ -3060,10 +3056,10 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSMaterialDB(void* a_map, const
     }
     return result;
 }
-}   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSShaderData
 
 // @f4 0x141c9f950
-namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSMaterialDB {
+namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 static inline long CompareExchange(volatile long* addr, volatile long& exchange, volatile long& comparand)
@@ -3071,7 +3067,7 @@ static inline long CompareExchange(volatile long* addr, volatile long& exchange,
     return _InterlockedCompareExchange(addr, exchange, comparand);
 }
 
-void BSResource_REntryCache_AcquireReadCtrl_BSMaterialDB(volatile long* lock, uint32_t* spin)
+void BSResource_REntryCache_AcquireReadCtrl_BSShaderData(volatile long* lock, uint32_t* spin)
 {
     long cur = *lock;
     cur &= 0x7fffffff;
@@ -3106,10 +3102,10 @@ void BSResource_REntryCache_AcquireReadCtrl_BSMaterialDB(volatile long* lock, ui
         cur &= 0x7fffffff;
     }
 }
-}   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_BSShaderData
 
 // @f4 0x141c9f9e0
-namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSMaterialDB {
+namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 struct BSSafeSleep
@@ -3138,16 +3134,16 @@ struct Ctrl
 	}
 };
 
-void BSResource_REntryCache_AcquireWriteCtrl_BSMaterialDB(Ctrl* apCtrl, BSSafeSleep& arSleep)
+void BSResource_REntryCache_AcquireWriteCtrl_BSShaderData(Ctrl* apCtrl, BSSafeSleep& arSleep)
 {
 	while (apCtrl->CompareExchange(0, 0x80000000) != 0)
 		arSleep.Wait();
 	_mm_mfence();
 }
-}   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BSShaderData
 
 // @f4 0x141c9fb60
-namespace ns_BSTArray_Add_BSMaterialDB {
+namespace ns_BSTArray_Add_BSMaterialDB_48 {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<48>> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -3172,7 +3168,7 @@ struct Unknown_Field {
     void* unk00;
 };
 
-void BSFixedString_ctor_BSFixedString_2(Unknown_Field* field, Unknown_Field* other) throw();
+void BSFixedString_ctor_3(Unknown_Field* field, Unknown_Field* other) throw();
 
 // An item of the array; moving it leaves the source empty.
 struct Unknown_Item {
@@ -3180,7 +3176,7 @@ struct Unknown_Item {
     {
         unk00 = other.unk00;
         other.unk00 = nullptr;
-        BSFixedString_ctor_BSFixedString_2(&unk08, &other.unk08);
+        BSFixedString_ctor_3(&unk08, &other.unk08);
         unk10 = other.unk10;
         other.unk10 = 0xffffffff;
     }
@@ -3204,14 +3200,14 @@ public:
         return static_cast<Unknown_Item*>(items);
     }
 
-    uint32_t BSTArray_Add_BSMaterialDB(Unknown_Item& item);
+    uint32_t BSTArray_Add_BSMaterialDB_48(Unknown_Item& item);
 
     Unknown_Allocator allocator;
     BSTArrayBase base;
 };
 
 // Adds an item at the end, moving it in; returns its index.
-uint32_t Unknown::BSTArray_Add_BSMaterialDB(Unknown_Item& item)
+uint32_t Unknown::BSTArray_Add_BSMaterialDB_48(Unknown_Item& item)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
@@ -3221,30 +3217,30 @@ uint32_t Unknown::BSTArray_Add_BSMaterialDB(Unknown_Item& item)
     new (Data() + index) Unknown_Item(static_cast<Unknown_Item&&>(item));
     return index;
 }
-}   // namespace ns_BSTArray_Add_BSMaterialDB
+}   // namespace ns_BSTArray_Add_BSMaterialDB_48
 
 // @f4 0x141c9fc10
-namespace ns_BSTObjectArena_Add_BSMaterialDB {
+namespace ns_BSTObjectArena_Add_BSShaderData {
 // A block pool that counts its slots at +0x38.  src: reasoned name (PointerBlockPool)
 struct PointerBlockPool {
     char unknown000[0x38];
     uint32_t count;
 };
 
-void** BSTObjectArena_Reserve_BSMaterialDB(PointerBlockPool* pool);
+void** BSTObjectArena_Reserve_BSShaderData(PointerBlockPool* pool);
 
 // Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_BSMaterialDB(PointerBlockPool* pool, void* const* value)
+uint32_t BSTObjectArena_Add_BSShaderData(PointerBlockPool* pool, void* const* value)
 {
-    void** slot = BSTObjectArena_Reserve_BSMaterialDB(pool);
+    void** slot = BSTObjectArena_Reserve_BSShaderData(pool);
     if (slot)
         *slot = *value;
     return pool->count - 1;
 }
-}   // namespace ns_BSTObjectArena_Add_BSMaterialDB
+}   // namespace ns_BSTObjectArena_Add_BSShaderData
 
 // @f4 0x141c9fc80
-namespace ns_BSTArray_AddUninitialized_BSMaterialDB {
+namespace ns_BSTArray_AddUninitialized_BSMaterialDB_48 {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -3258,20 +3254,20 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x30>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_BSMaterialDB();
+    uint32_t BSTArray_AddUninitialized_BSMaterialDB_2();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_BSMaterialDB()
+uint32_t Array::BSTArray_AddUninitialized_BSMaterialDB_2()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x30> > functor(this);
     return AddUninitialized(functor, oldCapacity, 24);
 }
-}   // namespace ns_BSTArray_AddUninitialized_BSMaterialDB
+}   // namespace ns_BSTArray_AddUninitialized_BSMaterialDB_48
 
 // @f4 0x141c9fcd0
-namespace ns_BSTObjectArena_Begin_BSMaterialDB {
+namespace ns_BSTObjectArena_Begin_BSShaderData {
 struct Cursor {
     char* position;
     void* owner;
@@ -3312,12 +3308,12 @@ inline Cursor FilledCursor(Container* container)
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin_BSMaterialDB(Container* container, Cursor* result)
+Cursor* BSTObjectArena_Begin_BSShaderData(Container* container, Cursor* result)
 {
     *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
-}   // namespace ns_BSTObjectArena_Begin_BSMaterialDB
+}   // namespace ns_BSTObjectArena_Begin_BSShaderData
 
 // @f4 0x141c9fd40
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CachedGetAt {
@@ -3326,15 +3322,15 @@ struct Node;
 // A counted pointer to a node.
 struct NodePtr
 {
-    void BSResource_RHandleType_operator_assign_BSMaterialDB(Node* node); // assigns
+    void BSResource_RHandleType_operator_assign_BSShaderData(Node* node); // assigns
 
     Node* node;
 };
 
 struct List
 {
-    Node* BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB(Node* from); // the next node
-    Node* BSResource_REntryCache_AcquireIfAvail_BSMaterialDB(Node* from); // the previous node
+    Node* BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData(Node* from); // the next node
+    Node* BSResource_REntryCache_AcquireIfAvail_BSShaderData(Node* from); // the previous node
 };
 
 struct Owner
@@ -3348,29 +3344,29 @@ struct Owner
 // Moves the result to the next or previous node from the given one; returns whether there was one.
 bool Owner::BSResource_EntryDB_BSMaterialDB_DBTraits_CachedGetAt(Node* from, NodePtr* result, bool forward)
 {
-    Node* node = forward ? list.BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB(from) : list.BSResource_REntryCache_AcquireIfAvail_BSMaterialDB(from);
+    Node* node = forward ? list.BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData(from) : list.BSResource_REntryCache_AcquireIfAvail_BSShaderData(from);
     bool found = node != NULL;
     if (result->node == node)
     {
-        result->BSResource_RHandleType_operator_assign_BSMaterialDB(NULL);
+        result->BSResource_RHandleType_operator_assign_BSShaderData(NULL);
     }
-    result->BSResource_RHandleType_operator_assign_BSMaterialDB(node);
+    result->BSResource_RHandleType_operator_assign_BSShaderData(node);
     return found;
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CachedGetAt
 
 // @f4 0x141c9fdb0
 namespace ns_BSResource_EntryDBBase_CachedGetAt_BSMaterialDB {
-// BSResource_EntryDBBase_CachedGetAt_BSMaterialDB: finds the object for a key in the owner's table (BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB or, when the flag is clear,
-// BSResource_REntryCache_AcquireIfAvail_BSMaterialDB), stores it through the given pointer and returns whether there is one. The owner, its table and the
+// BSResource_EntryDBBase_CachedGetAt_BSMaterialDB: finds the object for a key in the owner's table (BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData or, when the flag is clear,
+// BSResource_REntryCache_AcquireIfAvail_BSShaderData), stores it through the given pointer and returns whether there is one. The owner, its table and the
 // object are private stand-ins in own words.
 
 struct FoundObject;
 
 struct ObjectTable
 {
-    FoundObject* BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB(void* key);
-    FoundObject* BSResource_REntryCache_AcquireIfAvail_BSMaterialDB(void* key);
+    FoundObject* BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData(void* key);
+    FoundObject* BSResource_REntryCache_AcquireIfAvail_BSShaderData(void* key);
 
     uint8_t unknown000[0x8];
 };
@@ -3385,7 +3381,7 @@ struct TableOwner
 
 bool TableOwner::BSResource_EntryDBBase_CachedGetAt_BSMaterialDB(void* key, FoundObject*& found, bool second)
 {
-    found = second ? table.BSResource_REntryCache_AcquireIfAvailOrBusy_BSMaterialDB(key) : table.BSResource_REntryCache_AcquireIfAvail_BSMaterialDB(key);
+    found = second ? table.BSResource_REntryCache_AcquireIfAvailOrBusy_BSShaderData(key) : table.BSResource_REntryCache_AcquireIfAvail_BSShaderData(key);
     return found != 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_CachedGetAt_BSMaterialDB
@@ -3397,7 +3393,7 @@ struct EntryNode {
 };
 
 extern "C" int32_t BSResource_EntryDBBaseUtil_TryFailEntryAction(EntryNode* apEntry);
-extern "C" void BSResource_EntryQueue_Push_BGSModelMaterialSwap(void* apQueue, EntryNode* apEntry);
+extern "C" void BSResource_EntryQueue_Push_BSShaderData(void* apQueue, EntryNode* apEntry);
 
 struct QueueSlot {
     EntryNode* pHead;
@@ -3405,7 +3401,7 @@ struct QueueSlot {
     uint64_t uiLock;
 
     void Push(EntryNode* apEntry) {
-        BSResource_EntryQueue_Push_BGSModelMaterialSwap(this, apEntry);
+        BSResource_EntryQueue_Push_BSShaderData(this, apEntry);
     }
 };
 
@@ -3453,7 +3449,7 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_CancelLoads
 
 // @f4 0x141c9ff30
-namespace ns_BSTObjectArena_Clear_BSMaterialDB {
+namespace ns_BSTObjectArena_Clear_BSShaderData {
 // One block of the arena: 128 slots, then the link to the next block.
 struct ArenaPage
 {
@@ -3495,7 +3491,7 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bo
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSMaterialDB(ObjectArena* arena, bool release)
+void BSTObjectArena_Clear_BSShaderData(ObjectArena* arena, bool release)
 {
     while (arena->count) {
         ArenaPage* page = arena->head;
@@ -3522,11 +3518,11 @@ void BSTObjectArena_Clear_BSMaterialDB(ObjectArena* arena, bool release)
     }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_BSMaterialDB
+}   // namespace ns_BSTObjectArena_Clear_BSShaderData
 
 // @f4 0x141ca0080
-namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSMaterialDB {
-// BSTLocklessQueue_PtrMultiProdCons_Clear_BSMaterialDB: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData {
+// BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData: clears the object's 0x20000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
 struct Bucket {
@@ -3535,13 +3531,13 @@ struct Bucket {
 };
 
 struct Object {
-    void BSTLocklessQueue_PtrMultiProdCons_Clear_BSMaterialDB();
+    void BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData();
 
     uint64_t       table[0x4000];  // 0
     Bucket buckets[4];    // 20000
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSMaterialDB()
+void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData()
 {
     memset(table, 0, sizeof(table));
     buckets[0].count = 0;
@@ -3549,10 +3545,10 @@ void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSMaterialDB()
     buckets[1].count = 0;
     buckets[3].count = 0;
 }
-}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSMaterialDB
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSShaderData
 
 // @f4 0x141ca00c0
-namespace ns_BSResource_REntryCache_Clear_BSMaterialDB {
+namespace ns_BSResource_REntryCache_Clear_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 struct BSSafeSleep
@@ -3608,7 +3604,7 @@ struct Cache
 	}
 };
 
-void BSResource_REntryCache_Clear_BSMaterialDB(Cache* apThis)
+void BSResource_REntryCache_Clear_BSShaderData(Cache* apThis)
 {
 	BSSafeSleep kSleep;
 	kSleep.uiCount = 0;
@@ -3619,10 +3615,10 @@ void BSResource_REntryCache_Clear_BSMaterialDB(Cache* apThis)
 	apThis->uiB = 0;
 	apThis->ReleaseWriteCtrl();
 }
-}   // namespace ns_BSResource_REntryCache_Clear_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_Clear_BSShaderData
 
 // @f4 0x141ca01a0
-namespace ns_BSTObjectArena_ClearFront_BSMaterialDB {
+namespace ns_BSTObjectArena_ClearFront_BSShaderData {
 // A block of queued pointers; the link to the next block follows the items.
 struct QueueBlock
 {
@@ -3644,12 +3640,12 @@ struct BlockQueue
     int32_t count;            // 38
 
     void BSTObjectArenaScrapAlloc_Deallocate(QueueBlock* block);
-    void BSTObjectArena_ClearFront_BSMaterialDB(bool releaseBlock);
+    void BSTObjectArena_ClearFront_BSShaderData(bool releaseBlock);
 };
 
 // Drops the front item; once the head block is used up it is released to the
 // allocator or kept on the free list.
-void BlockQueue::BSTObjectArena_ClearFront_BSMaterialDB(bool releaseBlock)
+void BlockQueue::BSTObjectArena_ClearFront_BSShaderData(bool releaseBlock)
 {
     ++readPos;
     if (readPos >= head->items + 128) {
@@ -3672,10 +3668,10 @@ void BlockQueue::BSTObjectArena_ClearFront_BSMaterialDB(bool releaseBlock)
     }
     --count;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_BSMaterialDB
+}   // namespace ns_BSTObjectArena_ClearFront_BSShaderData
 
 // @f4 0x141ca0240
-namespace ns_BSResource_REntryCache_Create_BSMaterialDB {
+namespace ns_BSResource_REntryCache_Create_BSShaderData {
 struct HeapObject {
     uint8_t field_00[0x18];
     void* field_18;
@@ -3687,16 +3683,16 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* heap, int* state);
 void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
-void BSResource_EntryBase_ctor_BSResource_ID(HeapObject* object, void* argument);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_BSMaterialDB(void* owner, void* argument)
+HeapObject* BSResource_REntryCache_Create_BSShaderData(void* owner, void* argument)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
-        BSResource_EntryBase_ctor_BSResource_ID(object, argument);
+        BSResource_EntryBase_ctor_BSResourceEntryDB(object, argument);
         object->field_18 = 0;
         object->field_20 = 0;
         object->field_28 = 0;
@@ -3704,7 +3700,7 @@ HeapObject* BSResource_REntryCache_Create_BSMaterialDB(void* owner, void* argume
     }
     return 0;
 }
-}   // namespace ns_BSResource_REntryCache_Create_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_Create_BSShaderData
 
 // @f4 0x141ca02c0
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Demand {
@@ -3713,46 +3709,46 @@ struct Owner {
     char pad00[0x100];
 };
 
-extern "C" void BSResource_EntryDBBase_Demand_BSMaterialDB(void* self, uint32_t zero, void* a, void* b, uint8_t c, uint64_t d);
+extern "C" void BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(void* self, uint32_t zero, void* a, void* b, uint8_t c, uint64_t d);
 
 // Forwards the call to the +0x100 sub-object with a zero second argument.
 // src: reasoned name
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Demand(Owner* self, void* a, void* b, uint8_t c, uint64_t d)
 {
-    BSResource_EntryDBBase_Demand_BSMaterialDB((char*)self + 0x100, 0, a, b, c, d);
+    BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData((char*)self + 0x100, 0, a, b, c, d);
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Demand
 
 // @f4 0x141ca02f0
-namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB {
-struct BSResource_EntryDBBase_Demand_BSMaterialDB_Owner
+namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData {
+struct BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData_Owner
 {
     char  pad00[0x80];
     void* table;
 };
 
-void* BSResource_REntryCache_Acquire_BSMaterialDB(void* table, void* key, void* create);
-void* BSResource_REntryCache_AcquireIfExist_BSMaterialDB(void* table, void* key);
-void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc(void* table, void* key, void* args);
-void  BSResource_REntryCache_NoOpFunctor_BSMaterialDB_address();
+void* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(void* table, void* key, void* create);
+void* BSResource_REntryCache_AcquireIfExist_BSShaderData(void* table, void* key);
+void* BSResource_REntryCache_Acquire_lambda_c4e56dbc(void* table, void* key, void* args);
+void  BSResource_REntryCache_NoOpFunctor_BSShaderData_address();
 void  BSResource_SDirectory2_GetReader(void** name);
 bool  BSResource_SDirectory2_Exists(void* name, void* key);
 void  BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* name);
-void  BSResource_RHandleType_operator_assign_BSMaterialDB(void** slot, void* value);
-int   BSResource_EntryDBBase_DemandEntry_BSMaterialDB(BSResource_EntryDBBase_Demand_BSMaterialDB_Owner* owner, void* context, void* entry, void** slot, void* extra, bool create);
+void  BSResource_RHandleType_operator_assign_BSShaderData(void** slot, void* value);
+int   BSResource_EntryDBBase_DemandEntry_BSMaterialDB(BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData_Owner* owner, void* context, void* entry, void** slot, void* extra, bool create);
 
 // Finds (or creates) the entry for key, clears the slot if it already holds it,
 // then hands the entry on to the next step.
-int BSResource_EntryDBBase_Demand_BSMaterialDB(BSResource_EntryDBBase_Demand_BSMaterialDB_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
+int BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData_Owner* owner, void* context, void* key, void** slot, bool create, void* extra)
 {
     void* entry;
     if (create)
     {
-        entry = BSResource_REntryCache_Acquire_BSMaterialDB(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_BSMaterialDB_address);
+        entry = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(&owner->table, key, (void*)&BSResource_REntryCache_NoOpFunctor_BSShaderData_address);
     }
     else
     {
-        entry = BSResource_REntryCache_AcquireIfExist_BSMaterialDB(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_BSShaderData(&owner->table, key);
         if (entry)
             goto found;
         void* name;
@@ -3760,7 +3756,7 @@ int BSResource_EntryDBBase_Demand_BSMaterialDB(BSResource_EntryDBBase_Demand_BSM
         if (BSResource_SDirectory2_Exists(name, key))
         {
             void* args = &name;
-            entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc(&owner->table, key, &args);
+            entry = BSResource_REntryCache_Acquire_lambda_c4e56dbc(&owner->table, key, &args);
         }
         BSResource_SDirectory2_HandlePolicy_ReleaseReader(name);
     }
@@ -3768,20 +3764,20 @@ int BSResource_EntryDBBase_Demand_BSMaterialDB(BSResource_EntryDBBase_Demand_BSM
         return 1;
 found:
     if (*slot == entry)
-        BSResource_RHandleType_operator_assign_BSMaterialDB(slot, 0);
+        BSResource_RHandleType_operator_assign_BSShaderData(slot, 0);
     return BSResource_EntryDBBase_DemandEntry_BSMaterialDB(owner, context, entry, slot, extra, create);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB
+}   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData
 
 // @f4 0x141ca0400
-namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_2 {
-void BSResource_EntryDBBase_Demand_BSMaterialDB(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
+namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType {
+void BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(unsigned __int64, unsigned int, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64);
 
-void BSResource_EntryDBBase_Demand_BSMaterialDB_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
+void BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4)
 {
-	BSResource_EntryDBBase_Demand_BSMaterialDB(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
+	BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(auiArg0, 0, auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4);
 }
-}   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_2
+}   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType
 
 // @f4 0x141ca0430
 namespace ns_BSResource_EntryDBBase_DemandEntry_BSMaterialDB {
@@ -3825,8 +3821,8 @@ struct Context {
 };
 
 int BSResource_EntryDBBaseUtil_DemandEntryAction(void* first, const char* name, Context* second, RefCountedObject** found, int* state, uint8_t flag);
-int BSResource_RHandleType_operator_assign_BSMaterialDB(void* owner, Context* second);
-void BSFixedString_ctor_void(BSFixedString* text);
+int BSResource_RHandleType_operator_assign_BSShaderData(void* owner, Context* second);
+void BSFixedString_ctor(BSFixedString* text);
 void BSFixedString_dtor(BSFixedString* text);
 const char* BSFixedString_QString(BSFixedString* text);
 void BSMaterialDB_DBTraits_Create(RefCountedObject** slot, const char* name, void* extra, void* target);
@@ -3837,10 +3833,10 @@ int BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void* first, const char* nam
     RefCountedObject* found = nullptr;
     int state = 0;
     int result = BSResource_EntryDBBaseUtil_DemandEntryAction(first, name, second, &found, &state, flag);
-    BSResource_RHandleType_operator_assign_BSMaterialDB(owner, second);
+    BSResource_RHandleType_operator_assign_BSShaderData(owner, second);
     if (state == 1) {
         BSFixedString text;
-        BSFixedString_ctor_void(&text);
+        BSFixedString_ctor(&text);
         if (name == nullptr || *name == 0) {
             if (found->Matches(&text)) {
                 name = BSFixedString_QString(&text);
@@ -3869,29 +3865,29 @@ int BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void* first, const char* nam
 }   // namespace ns_BSResource_EntryDBBase_DemandEntry_BSMaterialDB
 
 // @f4 0x141ca05f0
-namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB {
-void BSTArray_Clear_BSMaterialDB(void*, bool);
+namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_2 {
+void BSTArray_Clear_BSMaterialDB_48(void*, bool);
 
-void BSQueuedResourceCollection_DoClearHandles_BSMaterialDB(void* apArg1)
+void BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_2(void* apArg1)
 {
-    BSTArray_Clear_BSMaterialDB((uint8_t*)apArg1 + 0x88, true);
+    BSTArray_Clear_BSMaterialDB_48((uint8_t*)apArg1 + 0x88, true);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSMaterialDB_2
 
 // @f4 0x141ca0600
-namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_BSMaterialDB(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_2(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSMaterialDB_2
 
 // @f4 0x141ca0620
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_2 {
 struct UnkTarget
 {
     unsigned int unk00;
@@ -3950,7 +3946,7 @@ struct UnkSlotList
 };
 
 // Unlinks every slot whose target is missing or not in state 1 or 2; returns the remaining count.
-int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB(UnkSlotList* list)
+int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_2(UnkSlotList* list)
 {
     unsigned int* link = &list->head;
     for (unsigned int index = list->head; index != 0xFFFFFFFF; index = *link)
@@ -3970,7 +3966,7 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB(UnkSlotList* li
     }
     return list->count;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_2
 
 // @f4 0x141ca06c0
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_DoLoadIfSameOrBetter {
@@ -3988,27 +3984,27 @@ struct Object
     unsigned char m200; // +0x200
 };
 
-void BSResource_Streamer_Reschedule_BSMaterialDB(void*);
+void BSResource_Streamer_Reschedule_BSShaderData(void*);
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_DoMergeLoadsFromTo(Object* apArg1)
 {
-    BSResource_Streamer_Reschedule_BSMaterialDB(&apArg1->m200);
+    BSResource_Streamer_Reschedule_BSShaderData(&apArg1->m200);
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_DoMergeLoadsFromTo
 
 // @f4 0x141ca06e0
-namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2(void* apThis, void* apUnused, int aiValue)
 {
 	int iValue = aiValue;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_25672203(apThis, &iValue);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSMaterialDB_2
 
 // @f4 0x141ca0700
-namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_2 {
 struct Object
 {
     uint8_t unknown000[0xf];
@@ -4017,19 +4013,19 @@ struct Object
     uint8_t unknown060;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 void BSResource_IEntryDB_RegisterPostFlushNotify(void* manager, void* field, uint8_t flag);
 
-void BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB(Object* object)
+void BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_2(Object* object)
 {
     void* field = object ? &object->unknown060 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_16, field, object->unknown00f);
+    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, field, object->unknown00f);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSMaterialDB_2
 
 // @f4 0x141ca0810
-namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases_void {
+namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases {
 void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(void* object, char** base);
 
 struct Object {
@@ -4044,19 +4040,19 @@ void BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases(Object* object)
     char* base = object->data;
     BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(base + 0x100600, &base);
 }
-}   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases_void
+}   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases
 
 // @f4 0x141ca0840
-namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB_2 {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_BSMaterialDB(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BSMaterialDB_2(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSMaterialDB_2
 
 // @f4 0x141ca0860
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Forget {
@@ -4067,19 +4063,19 @@ struct Arg1
 	unsigned __int64 u0;
 };
 
-void BSResource_REntryCache_Remove_BSMaterialDB(unsigned __int64, unsigned __int64);
-void BSResource_RHandleType_operator_assign_BSMaterialDB(Arg1*, unsigned int);
+void BSResource_REntryCache_Remove_BSShaderData(unsigned __int64, unsigned __int64);
+void BSResource_RHandleType_operator_assign_BSShaderData(Arg1*, unsigned int);
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Forget(unsigned __int64 auiArg0, Arg1* apArg1)
 {
 	unsigned __int64 v0 = apArg1->u0;
-	BSResource_REntryCache_Remove_BSMaterialDB(auiArg0 + 0x180, v0);
-	BSResource_RHandleType_operator_assign_BSMaterialDB(apArg1, 0);
+	BSResource_REntryCache_Remove_BSShaderData(auiArg0 + 0x180, v0);
+	BSResource_RHandleType_operator_assign_BSShaderData(apArg1, 0);
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Forget
 
 // @f4 0x141ca0890
-namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB_2 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -4105,7 +4101,7 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
     key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
-}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSMaterialDB_2
 
 // @f4 0x141ca08e0
 namespace ns_BSResource_EntryDBBase_GetEntry_BSMaterialDB {
@@ -4118,12 +4114,12 @@ struct Owner {
     char table;
 };
 
-extern void* BSResource_REntryCache_Acquire_BSMaterialDB(char* table, void* key, void (*callback)());
-extern void BSResource_REntryCache_NoOpFunctor_BSMaterialDB_address();
-extern void* BSResource_REntryCache_AcquireIfExist_BSMaterialDB(char* table, void* key);
+extern void* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(char* table, void* key, void (*callback)());
+extern void BSResource_REntryCache_NoOpFunctor_BSShaderData_address();
+extern void* BSResource_REntryCache_AcquireIfExist_BSShaderData(char* table, void* key);
 extern void BSResource_SDirectory2_GetReader(Handle* handle);
 extern bool BSResource_SDirectory2_Exists(void* value, void* key);
-extern void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc(char* table, void* key, Handle** handle);
+extern void* BSResource_REntryCache_Acquire_lambda_c4e56dbc(char* table, void* key, Handle** handle);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* value);
 
 // Finds or creates an entry and stores it through the output pointer.
@@ -4131,15 +4127,15 @@ bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* key, void*
 {
     void* entry;
     if (create) {
-        entry = BSResource_REntryCache_Acquire_BSMaterialDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_BSMaterialDB_address);
+        entry = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(&owner->table, key, BSResource_REntryCache_NoOpFunctor_BSShaderData_address);
     } else {
-        entry = BSResource_REntryCache_AcquireIfExist_BSMaterialDB(&owner->table, key);
+        entry = BSResource_REntryCache_AcquireIfExist_BSShaderData(&owner->table, key);
         if (!entry) {
             Handle handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle.value, key)) {
                 Handle* pointer = &handle;
-                entry = BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc(&owner->table, key, &pointer);
+                entry = BSResource_REntryCache_Acquire_lambda_c4e56dbc(&owner->table, key, &pointer);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle.value);
         }
@@ -4151,30 +4147,30 @@ bool BSResource_EntryDBBase_GetEntry_BSMaterialDB(Owner* owner, void* key, void*
 
 // @f4 0x141ca09a0
 namespace ns_BSTSingletonSDM_InitSDM_BSMaterialDB {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_216[];
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void* BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(void*);
 
 void BSTSingletonSDM_InitSDM_BSMaterialDB()
 {
-    if (BSTSingletonSDMBase_pinstanceS_16 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialDB == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_16 = BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_216);
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB = BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB);
     }
 }
 }   // namespace ns_BSTSingletonSDM_InitSDM_BSMaterialDB
 
 // @f4 0x141ca09d0
 namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialDB {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_216[];
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB[];
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void* BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(void*);
 
 void BSTSingletonSDMBase_InitSDM_BSMaterialDB()
 {
-    if (BSTSingletonSDMBase_pinstanceS_16 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialDB == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_16 = BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_216);
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB = BSResource_EntryDB_BSMaterialDB_DBTraits_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSMaterialDB);
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_InitSDM_BSMaterialDB
@@ -4187,7 +4183,7 @@ public:
     virtual ~BSResource_EntryDBBSMaterialDB_DBTraits();
 };
 
-extern BSResource_EntryDBBSMaterialDB_DBTraits* BSTSingletonSDMBase_pinstanceS_16_global;  // the singleton, constructed in a static buffer
+extern BSResource_EntryDBBSMaterialDB_DBTraits* BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSResource::EntryDB<BSMaterialDB::DBTraits>,BSTSingletonSDMOpStaticBuffer>
 struct BSResource_EntryDBBSMaterialDB_DBTraitsSDM {
@@ -4198,9 +4194,9 @@ struct BSResource_EntryDBBSMaterialDB_DBTraitsSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSResource_EntryDBBSMaterialDB_DBTraitsSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_16_global) {
-        BSTSingletonSDMBase_pinstanceS_16_global->~BSResource_EntryDBBSMaterialDB_DBTraits();
-        BSTSingletonSDMBase_pinstanceS_16_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global) {
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global->~BSResource_EntryDBBSMaterialDB_DBTraits();
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDM_KillSDM_BSMaterialDB
@@ -4213,7 +4209,7 @@ public:
     virtual ~BSResource_EntryDBBSMaterialDB_DBTraits();
 };
 
-extern BSResource_EntryDBBSMaterialDB_DBTraits* BSTSingletonSDMBase_pinstanceS_16_global;  // the singleton, constructed in a static buffer
+extern BSResource_EntryDBBSMaterialDB_DBTraits* BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSResource::EntryDB<BSMaterialDB::DBTraits>,BSTSingletonSDMOpStaticBuffer<BSResource::EntryDB<BSMaterialDB::DBTraits>>>>
 struct BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase {
@@ -4224,48 +4220,48 @@ struct BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_16_global) {
-        BSTSingletonSDMBase_pinstanceS_16_global->~BSResource_EntryDBBSMaterialDB_DBTraits();
-        BSTSingletonSDMBase_pinstanceS_16_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global) {
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global->~BSResource_EntryDBBSMaterialDB_DBTraits();
+        BSTSingletonSDMBase_pinstanceS_BSMaterialDB_global = nullptr;
     }
 }
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BSMaterialDB
 
 // @f4 0x141ca0a70
-namespace ns_BSResource_REntryCache_NoOpFunctor_BSMaterialDB {
+namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void BSResource_REntryCache_NoOpFunctor_BSMaterialDB()
+void BSResource_REntryCache_NoOpFunctor_BSShaderData()
 {
 }
-}   // namespace ns_BSResource_REntryCache_NoOpFunctor_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData
 
 // @f4 0x141ca0a80
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB {
+namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData {
 // Does nothing (an empty override or callback).
-void BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB()
+void BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB
+}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSMaterialDB_2_BSShaderData
 
 // @f4 0x141ca0a90
-namespace ns_BSTObjectArena_PageEnd_BSMaterialDB {
-void* BSTObjectArena_PageEnd_BSMaterialDB(void* rcx)
+namespace ns_BSTObjectArena_PageEnd_BSShaderData {
+void* BSTObjectArena_PageEnd_BSShaderData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEnd_BSMaterialDB
+}   // namespace ns_BSTObjectArena_PageEnd_BSShaderData
 
 // @f4 0x141ca0aa0
-namespace ns_BSTObjectArena_PageEndT_BSMaterialDB {
-void* BSTObjectArena_PageEndT_BSMaterialDB(void* rcx)
+namespace ns_BSTObjectArena_PageEndT_BSShaderData {
+void* BSTObjectArena_PageEndT_BSShaderData(void* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x400);
 }
-}   // namespace ns_BSTObjectArena_PageEndT_BSMaterialDB
+}   // namespace ns_BSTObjectArena_PageEndT_BSShaderData
 
 // @f4 0x141ca0f30
-namespace ns_BSResource_Streamer_PruneHeadProcessed_BSMaterialDB {
+namespace ns_BSResource_Streamer_PruneHeadProcessed_BSShaderData {
 struct TrackedTreeObj {
     uint32_t fields0[3];
     uint32_t flags;
@@ -4292,7 +4288,7 @@ struct RBTreeOwner {
     uint32_t count;
 };
 
-extern void BSTIntrusiveRBTree_Remove_TES(TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Remove_BSShaderData(TaggedRBNode* node);
 
 // src: reasoned name (prune expired RB-tree front entries onto free list)
 TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList) {
@@ -4326,7 +4322,7 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList)
         if (cur == owner->minNode) {
             owner->minNode = next;
         }
-        BSTIntrusiveRBTree_Remove_TES(cur);
+        BSTIntrusiveRBTree_Remove_BSShaderData(cur);
         *cur->backPtr = owner->sentinel;
         cur->backPtr = 0;
         --owner->count;
@@ -4336,7 +4332,7 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** freeList)
     }
     return cur;
 }
-}   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_PruneHeadProcessed_BSShaderData
 
 // @f4 0x141ca10d0
 namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSMaterialDB {
@@ -4360,11 +4356,11 @@ struct CArgs {
 
 extern "C" {
 BSResource::BSFixedString* BSFixedString_ctor_char(BSResource::BSFixedString* dst, const char* src);
-BSResource::BSFixedString* BSFixedString_ctor_BSFixedString(BSResource::BSFixedString* dst, const BSResource::BSFixedString* src);
+BSResource::BSFixedString* BSFixedString_ctor_2(BSResource::BSFixedString* dst, const BSResource::BSFixedString* src);
 void BSFixedString_dtor(BSResource::BSFixedString* str);
-bool BSResource_Streamer_Request_BSMaterialDB(void* streamer, BSResource::Entry* entry, uint32_t prio, const BSResource::CArgs* args);
+bool BSResource_Streamer_Request_BSShaderData(void* streamer, BSResource::Entry* entry, uint32_t prio, const BSResource::CArgs* args);
 bool BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB(void* db, uint32_t prio, bool flag);
-void BSResource_EntryDBBase_LoadEntryFromQueue_TES(void* db, BSResource::Entry* entry, const BSResource::CArgs* args, uint32_t flag);
+void BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(void* db, BSResource::Entry* entry, const BSResource::CArgs* args, uint32_t flag);
 }
 
 namespace BSResource {
@@ -4384,14 +4380,14 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apPath, Entry* apEntry, uint32
 
     CArgs local;
     local.b0 = arArgs.b0;
-    BSFixedString_ctor_BSFixedString(&local.str, pTmp);
+    BSFixedString_ctor_2(&local.str, pTmp);
     BSFixedString_dtor(&tmp);
 
     uint32_t minPrio = auiPriority ? (auiPriority - 1) : 0;
     uint32_t res = 6;
-    while (!BSResource_Streamer_Request_BSMaterialDB(kStreamer, apEntry, auiPriority, &local)) {
+    while (!BSResource_Streamer_Request_BSShaderData(kStreamer, apEntry, auiPriority, &local)) {
         if (!BSResource_EntryDBBase_PopIfSameOrBetter_BSMaterialDB(this, minPrio, true)) {
-            BSResource_EntryDBBase_LoadEntryFromQueue_TES(this, apEntry, &local, 0);
+            BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(this, apEntry, &local, 0);
             res = ((apEntry->uiState & 0x70000000u) != 0x30000000u) ? 1u : 0u;
             break;
         }
@@ -4405,17 +4401,17 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apPath, Entry* apEntry, uint32
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BSMaterialDB
 
 // @f4 0x141ca11e0
-namespace ns_BSResource_REntryCache_Remove_BSMaterialDB {
+namespace ns_BSResource_REntryCache_Remove_BSShaderData {
 // addr: 0x14036ea70
 // src: PC_PDB_2019 0x14036ea70
 // src: public symbol name, PC_PDB_2019 0x14036ea70
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct ID_14036ea70;
+struct LocalID;
 struct Entry;
 
-extern Entry BSResource_REntryCache_deadbeef_15;
+extern Entry BSResource_REntryCache_deadbeef_BSShaderData;
 
 // BSSafeSleep
 struct SafeSleep
@@ -4449,14 +4445,14 @@ struct AtomicValue
 };
 
 // BSResource::REntryCache
-class REntryCache_14036ea70
+class LocalREntryCache
 {
 public:
-    void BSResource_REntryCache_Remove_BSMaterialDB(Entry* apEntry);
+    void BSResource_REntryCache_Remove_BSShaderData(Entry* apEntry);
 
 private:
-    void BSResource_REntryCache_RemoveTombstones_BSMaterialDB();
-    Entry** BSResource_REntryCache_Search_BSMaterialDB(const ID_14036ea70& aId, const Entry* const apTombstone) const;
+    void BSResource_REntryCache_RemoveTombstones_BSShaderData();
+    Entry** BSResource_REntryCache_Search_BSShaderData(const LocalID& aId, const Entry* const apTombstone) const;
 
     AtomicValue<volatile uint32_t> Lock;     // 0x00
     Entry** pTable;       // 0x08
@@ -4467,7 +4463,7 @@ private:
     uint32_t Misses;                // 0x20
 };
 
-void REntryCache_14036ea70::BSResource_REntryCache_Remove_BSMaterialDB(Entry* apEntryArg)
+void LocalREntryCache::BSResource_REntryCache_Remove_BSShaderData(Entry* apEntryArg)
 {
     Entry* apEntry = apEntryArg;
     SafeSleep sleeper;
@@ -4475,23 +4471,23 @@ void REntryCache_14036ea70::BSResource_REntryCache_Remove_BSMaterialDB(Entry* ap
         sleeper.Wait();
     _mm_mfence();
 
-    Entry** ppSlot = BSResource_REntryCache_Search_BSMaterialDB(*(const ID_14036ea70*)apEntry, &BSResource_REntryCache_deadbeef_15);
+    Entry** ppSlot = BSResource_REntryCache_Search_BSShaderData(*(const LocalID*)apEntry, &BSResource_REntryCache_deadbeef_BSShaderData);
     if (ppSlot && apEntry == *ppSlot)
     {
-        *ppSlot = &BSResource_REntryCache_deadbeef_15;
+        *ppSlot = &BSResource_REntryCache_deadbeef_BSShaderData;
         ++TombstoneCount;
         --Active;
         if (TableSize > 32 && TombstoneCount > TableSize / 2)
-            BSResource_REntryCache_RemoveTombstones_BSMaterialDB();
+            BSResource_REntryCache_RemoveTombstones_BSShaderData();
     }
 
     _mm_mfence();
     Lock.Exchange(0);
 }
-}   // namespace ns_BSResource_REntryCache_Remove_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_Remove_BSShaderData
 
 // @f4 0x141ca12b0
-namespace ns_BSTObjectArena_RemoveHeadPage_BSMaterialDB {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderData {
 struct Entry
 {
     uint8_t unknown000[0x400];
@@ -4511,7 +4507,7 @@ struct List
 
 void BSTObjectArenaScrapAlloc_Deallocate(List* list, Entry* entry);
 
-void BSTObjectArena_RemoveHeadPage_BSMaterialDB(List* list, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_BSShaderData(List* list, bool removeNow)
 {
     Entry** headLink = &list->head;
     Entry* head = *headLink;
@@ -4541,22 +4537,22 @@ void BSTObjectArena_RemoveHeadPage_BSMaterialDB(List* list, bool removeNow)
         list->unknown020 = previousHead;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSMaterialDB
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderData
 
 // @f4 0x141ca1330
-namespace ns_BSResource_REntryCache_RemoveTombstones_BSMaterialDB {
+namespace ns_BSResource_REntryCache_RemoveTombstones_BSShaderData {
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* q);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* q, size_t size);
-extern "C" void BSTObjectArena_dtor_BSMaterialDB(void* q);
-extern "C" uint8_t BSResource_REntryCache_deadbeef_15;
+extern "C" void BSTObjectArena_dtor_BSShaderData(void* q);
+extern "C" uint8_t BSResource_REntryCache_deadbeef_BSShaderData;
 
-struct _141ca1330_Entry {
+struct Entry {
     uint32_t hash;
 };
 
 struct BSTScatterTable {
     uint64_t f00;
-    _141ca1330_Entry** buckets;
+    Entry** buckets;
     uint32_t bucketCount;
     uint32_t freeSlots;
     uint32_t count;
@@ -4564,17 +4560,17 @@ struct BSTScatterTable {
     void RehashClearTombstones();
 };
 
-struct _141ca1330_Page {
-    _141ca1330_Entry* items[128];
-    _141ca1330_Page* next;
+struct Page {
+    Entry* items[128];
+    Page* next;
 };
 
-struct _141ca1330_Iter {
-    _141ca1330_Entry** cur;
-    _141ca1330_Page* page;
+struct Iter {
+    Entry** cur;
+    Page* page;
 
-    _141ca1330_Iter(_141ca1330_Entry** c, _141ca1330_Page* p) : cur(c), page(p) {}
-    bool operator!=(const _141ca1330_Iter& o) const { return cur != o.cur; }
+    Iter(Entry** c, Page* p) : cur(c), page(p) {}
+    bool operator!=(const Iter& o) const { return cur != o.cur; }
     void operator++() {
         ++cur;
         if (cur >= page->items + 128) {
@@ -4586,22 +4582,22 @@ struct _141ca1330_Iter {
     }
 };
 
-struct _141ca1330_Alloc {
+struct Alloc {
     uint64_t unk00;
-    _141ca1330_Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
+    Alloc() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 
-struct _141ca1330_ChunkQueue {
-    _141ca1330_Alloc alloc;
-    _141ca1330_Page* head;
-    _141ca1330_Page** tailNext;
-    _141ca1330_Page* tail;
-    _141ca1330_Page* freeList;
-    _141ca1330_Entry** tailEnd;
-    _141ca1330_Entry** headPtr;
+struct ChunkQueue {
+    Alloc alloc;
+    Page* head;
+    Page** tailNext;
+    Page* tail;
+    Page* freeList;
+    Entry** tailEnd;
+    Entry** headPtr;
     uint32_t count;
 
-    _141ca1330_ChunkQueue()
+    ChunkQueue()
         : alloc()
         , head(NULL)
         , tailNext(&head)
@@ -4612,17 +4608,17 @@ struct _141ca1330_ChunkQueue {
         , count(0) {
     }
 
-    ~_141ca1330_ChunkQueue() {
-        BSTObjectArena_dtor_BSMaterialDB(this);
+    ~ChunkQueue() {
+        BSTObjectArena_dtor_BSShaderData(this);
     }
 
-    _141ca1330_Entry** AllocSlot() {
+    Entry** AllocSlot() {
         if (!tail || tailEnd == tail->items + 128) {
-            _141ca1330_Page* page = freeList;
+            Page* page = freeList;
             if (page) {
                 freeList = page->next;
             } else {
-                page = (_141ca1330_Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(_141ca1330_Page));
+                page = (Page*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(Page));
             }
             if (page) {
                 page->next = NULL;
@@ -4633,7 +4629,7 @@ struct _141ca1330_ChunkQueue {
                 tail = NULL;
             }
             if (!headPtr) {
-                headPtr = (_141ca1330_Entry**)tail;
+                headPtr = (Entry**)tail;
             }
             tailEnd = tail->items;
         }
@@ -4641,22 +4637,22 @@ struct _141ca1330_ChunkQueue {
         return tailEnd++;
     }
 
-    _141ca1330_Entry** EndPtr() const {
-        _141ca1330_Entry** e = tailEnd;
+    Entry** EndPtr() const {
+        Entry** e = tailEnd;
         if (tail && e >= tail->items + 128 && tail->next) {
             e = tail->next->items;
         }
         return e;
     }
 
-    _141ca1330_Iter Begin() const {
+    Iter Begin() const {
         return (headPtr == tailEnd)
-            ? _141ca1330_Iter(EndPtr(), NULL)
-            : _141ca1330_Iter(head ? headPtr : NULL, head);
+            ? Iter(EndPtr(), NULL)
+            : Iter(head ? headPtr : NULL, head);
     }
 
-    _141ca1330_Iter End() const {
-        return _141ca1330_Iter(EndPtr(), NULL);
+    Iter End() const {
+        return Iter(EndPtr(), NULL);
     }
 };
 
@@ -4664,12 +4660,12 @@ struct _141ca1330_ChunkQueue {
 // src: reasoned name
 void BSTScatterTable::RehashClearTombstones() {
     if (count != 0) {
-        _141ca1330_ChunkQueue queue;
+        ChunkQueue queue;
         for (uint32_t i = 0; i < bucketCount; ++i) {
-            _141ca1330_Entry* const* slot = &buckets[i];
-            _141ca1330_Entry* e = *slot;
-            if (e && e != (_141ca1330_Entry*)&BSResource_REntryCache_deadbeef_15) {
-                _141ca1330_Entry** dst = queue.AllocSlot();
+            Entry* const* slot = &buckets[i];
+            Entry* e = *slot;
+            if (e && e != (Entry*)&BSResource_REntryCache_deadbeef_BSShaderData) {
+                Entry** dst = queue.AllocSlot();
                 if (dst) {
                     *dst = *slot;
                 }
@@ -4679,12 +4675,12 @@ void BSTScatterTable::RehashClearTombstones() {
         memset(buckets, 0, (size_t)bucketCount * 8);
         freeSlots = 0;
 
-        _141ca1330_Iter it = queue.Begin();
-        _141ca1330_Iter end = queue.End();
+        Iter it = queue.Begin();
+        Iter end = queue.End();
         while (it != end) {
-            _141ca1330_Entry* e = *it.cur;
+            Entry* e = *it.cur;
             uint32_t mask = bucketCount - 1;
-            _141ca1330_Entry** b = buckets;
+            Entry** b = buckets;
             uint32_t idx = e->hash & mask;
             uint32_t probes = mask;
             do {
@@ -4702,10 +4698,10 @@ void BSTScatterTable::RehashClearTombstones() {
         freeSlots = 0;
     }
 }
-}   // namespace ns_BSResource_REntryCache_RemoveTombstones_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_RemoveTombstones_BSShaderData
 
 // @f4 0x141ca15b0
-namespace ns_BSResource_Entry_ReplicateIfAvailable_BSMaterialDB {
+namespace ns_BSResource_Entry_ReplicateIfAvailable_BSShaderData {
 class NiTexture;
 
 template <class T>
@@ -4726,7 +4722,7 @@ struct EntryTexture
         STATE_MASK = 0x70000000
     };
 
-    EntryTexture* BSResource_Entry_ReplicateIfAvailable_BSMaterialDB();
+    EntryTexture* BSResource_Entry_ReplicateIfAvailable_BSShaderData();
 
     unsigned int unk00;
     unsigned int unk04;
@@ -4735,7 +4731,7 @@ struct EntryTexture
 };
 
 // src: PC_PDB_2019 0x141ca15b0
-EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSMaterialDB()
+EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSShaderData()
 {
     EntryTexture* pResult = 0;
     unsigned int uiOld = uiCtrl.value;
@@ -4750,10 +4746,10 @@ EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSMaterialDB()
     }
     return pResult;
 }
-}   // namespace ns_BSResource_Entry_ReplicateIfAvailable_BSMaterialDB
+}   // namespace ns_BSResource_Entry_ReplicateIfAvailable_BSShaderData
 
 // @f4 0x141ca1600
-namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSMaterialDB {
+namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
 namespace BGSCombinedCellGeometryDB {
@@ -4817,7 +4813,7 @@ BSResource::Entry<BGSCombinedCellGeometryDB::Data*,
     }
     return pResult;
 }
-}   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSMaterialDB
+}   // namespace ns_BSResource_Entry_ReplicateIfAvailableOrBusy_BSShaderData
 
 // @f4 0x141ca1650
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Request {
@@ -4829,11 +4825,11 @@ struct Object
 
 extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
-uint32_t BSResource_EntryDBBase_Request_BSMaterialDB(uint8_t* object, int mode, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value);
+uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(uint8_t* object, int mode, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value);
 
 uint32_t BSResource_EntryDB_BSMaterialDB_DBTraits_Request(Object* object, uint64_t source, uint64_t context, uint8_t flags, uint32_t count, uint64_t value)
 {
-    uint32_t result = BSResource_EntryDBBase_Request_BSMaterialDB(&object->unknown100, 0, source, context, flags, count, value);
+    uint32_t result = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(&object->unknown100, 0, source, context, flags, count, value);
     if (result == 6)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -4843,36 +4839,36 @@ uint32_t BSResource_EntryDB_BSMaterialDB_DBTraits_Request(Object* object, uint64
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Request
 
 // @f4 0x141ca16a0
-namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB {
+namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData {
 struct Container {
     char field_00[0x80];
     char sub_80[1];
 };
 
-void* BSResource_REntryCache_Acquire_BSMaterialDB(void* table, void* key, void* callback);
-void* BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc(void* table, void* key, void*** ref);
-void BSResource_RHandleType_operator_assign_BSMaterialDB(void* slot, int value);
-void* BSResource_REntryCache_AcquireIfExist_BSMaterialDB(void* table, void* key);
+void* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(void* table, void* key, void* callback);
+void* BSResource_REntryCache_Acquire_lambda_c4e56dbc(void* table, void* key, void*** ref);
+void BSResource_RHandleType_operator_assign_BSShaderData(void* slot, int value);
+void* BSResource_REntryCache_AcquireIfExist_BSShaderData(void* table, void* key);
 int BSResource_EntryDBBase_RequestEntry_BSMaterialDB(Container* container, void* arg, void* item, void** slot, int number, void* extra);
 void BSResource_SDirectory2_GetReader(void** handle);
 void BSResource_SDirectory2_HandlePolicy_ReleaseReader(void* handle);
 bool BSResource_SDirectory2_Exists(void* handle, void* key);
-void BSResource_REntryCache_NoOpFunctor_BSMaterialDB();
+void BSResource_REntryCache_NoOpFunctor_BSShaderData();
 
 // Finds or creates an entry for a key, then hands it on.
-int BSResource_EntryDBBase_Request_BSMaterialDB(Container* container, void* arg, void* key, void** slot, bool flag, int number, void* extra)
+int BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(Container* container, void* arg, void* key, void** slot, bool flag, int number, void* extra)
 {
     void* item;
     if (flag) {
-        item = BSResource_REntryCache_Acquire_BSMaterialDB(container->sub_80, key, &BSResource_REntryCache_NoOpFunctor_BSMaterialDB);
+        item = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(container->sub_80, key, &BSResource_REntryCache_NoOpFunctor_BSShaderData);
     } else {
-        item = BSResource_REntryCache_AcquireIfExist_BSMaterialDB(container->sub_80, key);
+        item = BSResource_REntryCache_AcquireIfExist_BSShaderData(container->sub_80, key);
         if (!item) {
             void* handle;
             BSResource_SDirectory2_GetReader(&handle);
             if (BSResource_SDirectory2_Exists(handle, key)) {
                 void** handleRef = &handle;
-                item = BSResource_REntryCache_Acquire_BSResource_ID_lambda_c4e56dbc(container->sub_80, key, &handleRef);
+                item = BSResource_REntryCache_Acquire_lambda_c4e56dbc(container->sub_80, key, &handleRef);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(handle);
         }
@@ -4880,35 +4876,35 @@ int BSResource_EntryDBBase_Request_BSMaterialDB(Container* container, void* arg,
     if (!item)
         return 1;
     if (*slot == item)
-        BSResource_RHandleType_operator_assign_BSMaterialDB(slot, 0);
+        BSResource_RHandleType_operator_assign_BSShaderData(slot, 0);
     return BSResource_EntryDBBase_RequestEntry_BSMaterialDB(container, arg, item, slot, number, extra);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB
+}   // namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData
 
 // @f4 0x141ca17a0
-namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_2 {
+namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType {
 struct ResourceManager;
 struct ResourceRequest;
 struct ResourceHandle;
 struct ResourceContext;
 
-uint32_t BSResource_EntryDBBase_Request_BSMaterialDB(ResourceManager* manager, ResourceContext* context,
+uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(ResourceManager* manager, ResourceContext* context,
                       const ResourceRequest* request, ResourceHandle* handle,
                       bool createIfMissing, uint32_t flags, void* callbackContext);
 
-uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_2(ResourceManager* manager, const ResourceRequest* request,
+uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const ResourceRequest* request,
                       ResourceHandle* handle, bool createIfMissing,
                       uint32_t flags, void* callbackContext)
 {
-    return BSResource_EntryDBBase_Request_BSMaterialDB(manager, 0, request, handle, createIfMissing, flags, callbackContext);
+    return BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(manager, 0, request, handle, createIfMissing, flags, callbackContext);
 }
-}   // namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_2
+}   // namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType
 
 // @f4 0x141ca17d0
-namespace ns_BSResource_Streamer_Request_BSMaterialDB {
-extern "C" void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+namespace ns_BSResource_Streamer_Request_BSShaderData {
+extern "C" void BSFixedString_ctor_2(void* dst, const void* src);
 
-namespace sr_141ca17d0 {
+namespace LocalSr {
 
 struct StreamVtbl {
     uint64_t f00[3];
@@ -4935,15 +4931,15 @@ struct NameArg { uint8_t f00; uint64_t f08; };
 struct Slot {
     uint8_t f00;
     uint64_t f08;
-    __forceinline Slot(const NameArg& n) : f00(n.f00) { BSFixedString_ctor_BSFixedString(&f08, &n.f08); }
+    __forceinline Slot(const NameArg& n) : f00(n.f00) { BSFixedString_ctor_2(&f08, &n.f08); }
 };
 
-} // namespace sr_141ca17d0
+} // namespace LocalSr
 
-extern "C" sr_141ca17d0::Req* BSTLocklessQueue_PtrMultiProdCons_Next_TES(void* pool);
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_TES(void* q, sr_141ca17d0::Req* req);
+extern "C" LocalSr::Req* BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(void* pool);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* q, LocalSr::Req* req);
 
-namespace sr_141ca17d0 {
+namespace LocalSr {
 
 struct Streamer {
     uint64_t fHead[16384];
@@ -4954,14 +4950,14 @@ struct Streamer {
     uint64_t fSeqGap[16];
     volatile long seqCounter;
 
-    Req* AllocReq() { return BSTLocklessQueue_PtrMultiProdCons_Next_TES(fAlloc); }
-    void Schedule(Req* r) { BSTLocklessQueue_PtrMultiProdCons_Add_TES(fSched, r); }
+    Req* AllocReq() { return BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(fAlloc); }
+    void Schedule(Req* r) { BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(fSched, r); }
 };
 
-} // namespace sr_141ca17d0
+} // namespace LocalSr
 
-extern "C" bool BSResource_Streamer_Request_BSMaterialDB(sr_141ca17d0::Streamer* self, sr_141ca17d0::Entry* entry, uint32_t priority, const sr_141ca17d0::NameArg* name) {
-    using namespace sr_141ca17d0;
+extern "C" bool BSResource_Streamer_Request_BSShaderData(LocalSr::Streamer* self, LocalSr::Entry* entry, uint32_t priority, const LocalSr::NameArg* name) {
+    using namespace LocalSr;
     Req* req = self->AllocReq();
     if (!req) {
         return false;
@@ -4980,19 +4976,19 @@ extern "C" bool BSResource_Streamer_Request_BSMaterialDB(sr_141ca17d0::Streamer*
     self->Schedule(req);
     return true;
 }
-}   // namespace ns_BSResource_Streamer_Request_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_Request_BSShaderData
 
 // @f4 0x141ca18d0
 namespace ns_BSResource_EntryDBBase_RequestEntry_BSMaterialDB {
 int BSResource_EntryDBBaseUtil_RequestEntryAction(void* object, uint64_t key, int* status, int value);
-void BSResource_RHandleType_operator_assign_BSMaterialDB(void* other, uint64_t key);
+void BSResource_RHandleType_operator_assign_BSShaderData(void* other, uint64_t key);
 int BSResource_EntryDBBase_QueueToStreamer_BSMaterialDB(void* object, void* first, uint64_t key, int value, void* extra);
 
 // Generic: forwards to a helper, then takes the second helper's result when the status is 1.
 int BSResource_EntryDBBase_RequestEntry_BSMaterialDB(void* object, void* first, uint64_t key, void* other, int value, void* extra) {
     int status = 0;
     int result = BSResource_EntryDBBaseUtil_RequestEntryAction(object, key, &status, value);
-    BSResource_RHandleType_operator_assign_BSMaterialDB(other, key);
+    BSResource_RHandleType_operator_assign_BSShaderData(other, key);
     if (status == 1) {
         return BSResource_EntryDBBase_QueueToStreamer_BSMaterialDB(object, first, key, value, extra);
     }
@@ -5001,7 +4997,7 @@ int BSResource_EntryDBBase_RequestEntry_BSMaterialDB(void* object, void* first, 
 }   // namespace ns_BSResource_EntryDBBase_RequestEntry_BSMaterialDB
 
 // @f4 0x141ca1960
-namespace ns_BSResource_Streamer_Reschedule_BSMaterialDB {
+namespace ns_BSResource_Streamer_Reschedule_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 namespace BttStreaming {
@@ -5120,12 +5116,12 @@ struct StreamRequestKey {
     }
 };
 struct Streamer;
-extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_12;
-extern StreamRequest* BSTIntrusiveRBTree_Search_BSMaterialDB(StreamRequest*, const StreamRequestKey&);
-extern void BSTIntrusiveRBTree_Remove_TES(StreamRequest*);
-extern void BSTIntrusiveRBTree_Insert_TES(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_TES(IncomingQueue*);
-extern void BSResource_Streamer_ReleaseRequestList_TES(Streamer*, StreamRequest**);
+extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSShaderData;
+extern StreamRequest* BSTIntrusiveRBTree_Search_BSShaderData(StreamRequest*, const StreamRequestKey&);
+extern void BSTIntrusiveRBTree_Remove_BSShaderData(StreamRequest*);
+extern void BSTIntrusiveRBTree_Insert_BSShaderData(StreamRequest**, StreamRequest*, StreamRequest**);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(IncomingQueue*);
+extern void BSResource_Streamer_ReleaseRequestList_BSShaderData(Streamer*, StreamRequest**);
 
 struct Streamer {
     StreamRequest* slots[TableCapacity];
@@ -5139,14 +5135,14 @@ struct Streamer {
     unsigned count;
 
     static StreamRequestKey keyFor(const StreamRequest* node) {
-        return node ? StreamRequestKey(node) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_12);
+        return node ? StreamRequestKey(node) : StreamRequestKey(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
     }
     void insert(StreamRequest* item) {
         if (keyFor(item) < keyFor(first)) {
             first = item;
         }
         StreamRequest* result;
-        BSTIntrusiveRBTree_Insert_TES(&root, item, &result);
+        BSTIntrusiveRBTree_Insert_BSShaderData(&root, item, &result);
     }
     void retire(StreamRequest* item, RequestList& discard) {
         StreamRequest* const& tombstone = removed;
@@ -5182,19 +5178,19 @@ struct Streamer {
     }
 };
 
-void BSResource_Streamer_Reschedule_BSMaterialDB(Streamer* queue, unsigned fromPriority, unsigned toPriority) {
+void BSResource_Streamer_Reschedule_BSShaderData(Streamer* queue, unsigned fromPriority, unsigned toPriority) {
     RequestList discard;
     {
         QueueGuard guard(queue->lock);
         queue->searchRequest.setPriority(toPriority + 1);
         StreamRequest* pending = 0;
-        StreamRequest* item = BSTIntrusiveRBTree_Search_BSMaterialDB(queue->root, &queue->searchRequest);
+        StreamRequest* item = BSTIntrusiveRBTree_Search_BSShaderData(queue->root, &queue->searchRequest);
         while (item && item->priority() <= fromPriority) {
             StreamRequest* next = item->successor();
             if (item == queue->first) {
                 queue->first = next;
             }
-            BSTIntrusiveRBTree_Remove_TES(item);
+            BSTIntrusiveRBTree_Remove_BSShaderData(item);
             if (item->active()) {
                 item->setPriority(toPriority);
                 item->right = pending;
@@ -5210,7 +5206,7 @@ void BSResource_Streamer_Reschedule_BSMaterialDB(Streamer* queue, unsigned fromP
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_TES(&queue->incoming)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(&queue->incoming)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
@@ -5225,14 +5221,14 @@ void BSResource_Streamer_Reschedule_BSMaterialDB(Streamer* queue, unsigned fromP
         }
         guard.release();
     }
-    BSResource_Streamer_ReleaseRequestList_TES(queue, &discard.head);
+    BSResource_Streamer_ReleaseRequestList_BSShaderData(queue, &discard.head);
 }
 
 }
-}   // namespace ns_BSResource_Streamer_Reschedule_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_Reschedule_BSShaderData
 
 // @f4 0x141ca1d50
-namespace ns_BSTObjectArena_Reserve_BSMaterialDB {
+namespace ns_BSTObjectArena_Reserve_BSShaderData {
 struct SlotBlock {
     void* slots[128];
     SlotBlock* next;
@@ -5250,7 +5246,7 @@ struct SlotQueue {
 
 void* BSTObjectArenaScrapAlloc_Allocate(SlotQueue* queue, unsigned long long size);
 
-void** BSTObjectArena_Reserve_BSMaterialDB(SlotQueue* queue)
+void** BSTObjectArena_Reserve_BSShaderData(SlotQueue* queue)
 {
     if (queue->current == 0 || queue->cursor == queue->current->slots + 128) {
         SlotBlock* block = queue->spare;
@@ -5275,10 +5271,10 @@ void** BSTObjectArena_Reserve_BSMaterialDB(SlotQueue* queue)
     queue->cursor = slot + 1;
     return slot;
 }
-}   // namespace ns_BSTObjectArena_Reserve_BSMaterialDB
+}   // namespace ns_BSTObjectArena_Reserve_BSShaderData
 
 // @f4 0x141ca1de0
-namespace ns_BSResource_Streamer_ScheduleRequestList_BSMaterialDB {
+namespace ns_BSResource_Streamer_ScheduleRequestList_BSShaderData {
 struct TreeNode {
     uint64_t keyHi;
     uint64_t keyLo;
@@ -5292,8 +5288,8 @@ struct NodePtr {
     NodePtr(const NodePtr& o) : p(o.p) {}
 };
 
-extern TreeNode BSResource_StreamerTraits_MaxKeyValue_12;
-extern "C" void BSTIntrusiveRBTree_Insert_TES(void* tree, TreeNode* node, TreeNode** outInserted);
+extern TreeNode BSResource_StreamerTraits_MaxKeyValue_BSShaderData;
+extern "C" void BSTIntrusiveRBTree_Insert_BSShaderData(void* tree, TreeNode* node, TreeNode** outInserted);
 
 struct Owner {
     uint8_t headerBlock[0x100488];
@@ -5310,20 +5306,20 @@ void SpliceListToTree(Owner* owner, TreeNode** listHead) {
     TreeNode* node = *listHead;
     while (node != 0) {
         TreeNode* next = node->next;
-        NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_12);
+        NodePtr curMin = owner->minNode ? NodePtr(owner->minNode) : NodePtr(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
         if (KeyLess(node, curMin.p)) {
             owner->minNode = node;
         }
         TreeNode* inserted;
-        BSTIntrusiveRBTree_Insert_TES(&owner->treeRoot, node, &inserted);
+        BSTIntrusiveRBTree_Insert_BSShaderData(&owner->treeRoot, node, &inserted);
         node = next;
     }
     *listHead = 0;
 }
-}   // namespace ns_BSResource_Streamer_ScheduleRequestList_BSMaterialDB
+}   // namespace ns_BSResource_Streamer_ScheduleRequestList_BSShaderData
 
 // @f4 0x141ca1ea0
-namespace ns_BSTIntrusiveRBTree_Search_BSMaterialDB {
+namespace ns_BSTIntrusiveRBTree_Search_BSShaderData {
 struct TreeKey {
     uint64_t high;
     uint64_t low;
@@ -5351,24 +5347,24 @@ struct TreeNode {
     TreeNode* right;  // +0x18
 };
 
-extern TreeKey BSResource_StreamerTraits_MaxKeyValue_12;
+extern TreeKey BSResource_StreamerTraits_MaxKeyValue_BSShaderData;
 
 struct KeyRef {
     KeyRef(const TreeKey* key) : key(key) {}
     const TreeKey* key;
 };
 
-TreeNode* BSTIntrusiveRBTree_Search_BSMaterialDB(TreeNode* node, const TreeKey* const& keyRef)
+TreeNode* BSTIntrusiveRBTree_Search_BSShaderData(TreeNode* node, const TreeKey* const& keyRef)
 {
     TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_12);
+    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
     while (node) {
         const TreeKey& key = *keyRef;
         bool sameHigh = best.key->high == key.high;
         bool sameLow = best.key->low == key.low;
         if (sameHigh & sameLow)
             break;
-        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_12);
+        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSShaderData);
         if (!(*ref.key < key) && *ref.key < *best.key) {
             result = node;
             best = ref;
@@ -5380,10 +5376,10 @@ TreeNode* BSTIntrusiveRBTree_Search_BSMaterialDB(TreeNode* node, const TreeKey* 
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Search_BSMaterialDB
+}   // namespace ns_BSTIntrusiveRBTree_Search_BSShaderData
 
 // @f4 0x141ca1fd0
-namespace ns_BSResource_REntryCache_Search_BSMaterialDB {
+namespace ns_BSResource_REntryCache_Search_BSShaderData {
 struct HashKey
 {
     unsigned int low;    // 00
@@ -5403,7 +5399,7 @@ static unsigned long long CombineKey(const HashKey* key)
     return ((unsigned long long)key->high << 32) | key->low;
 }
 
-HashKey** BSResource_REntryCache_Search_BSMaterialDB(HashTable* table, const HashKey* key, HashKey* removed)
+HashKey** BSResource_REntryCache_Search_BSShaderData(HashTable* table, const HashKey* key, HashKey* removed)
 {
     unsigned int probes = table->capacity;
     unsigned int mask = probes - 1;
@@ -5435,26 +5431,79 @@ HashKey** BSResource_REntryCache_Search_BSMaterialDB(HashTable* table, const Has
     } while (--probes != 0);
     return result;
 }
-}   // namespace ns_BSResource_REntryCache_Search_BSMaterialDB
+}   // namespace ns_BSResource_REntryCache_Search_BSShaderData
+
+// @f4 0x141ca20d0
+namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+
+// An interlocked operand staged through memory.
+struct AtomicValue {
+	volatile uint32_t value;
+
+	AtomicValue(uint32_t v) : value(v) {}
+};
+
+struct LockWord {
+	uint32_t value;
+
+	uint32_t CompareExchange(uint32_t newValue, uint32_t expected)
+	{
+		AtomicValue exchange(newValue);
+		AtomicValue comparand(expected);
+		return _InterlockedCompareExchange(reinterpret_cast<long*>(&value), exchange.value, comparand.value);
+	}
+
+	bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData(uint32_t& spinCount);
+};
+
+// Tries to turn a single holder into the exclusive writer; on failure drops the hold and backs off,
+// yielding for the first 10000 attempts and sleeping a millisecond after that.
+bool LockWord::BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData(uint32_t& spinCount)
+{
+	bool acquired = CompareExchange(0x80000000, 1) == 1;
+	if (!acquired) {
+		_InterlockedDecrement(reinterpret_cast<long*>(&value));
+		if (spinCount < 10000) {
+			++spinCount;
+			Sleep(0);
+		} else {
+			Sleep(1);
+		}
+	} else {
+		_mm_mfence();
+	}
+	return acquired;
+}
+}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSShaderData
+
+// @f4 0x141ca21a0
+namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush {
+// Returns a null pointer.
+void *BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush()
+{
+    return 0;
+}
+}   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_UserFlush
 
 // @f4 0x142af43a0
 namespace ns_init_BSMaterialDB_MaterialIDBGEM {
 extern unsigned char BSMaterialDB_MaterialIDBGEM[];
-void BSResource_ID_ctor_char(void*, const char*);
+void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
 
 void init_BSMaterialDB_MaterialIDBGEM()
 {
-    BSResource_ID_ctor_char(BSMaterialDB_MaterialIDBGEM, ".bgem");
+    BSResource_ID_ctor_char_BSResourceID(BSMaterialDB_MaterialIDBGEM, ".bgem");
 }
 }   // namespace ns_init_BSMaterialDB_MaterialIDBGEM
 
 // @f4 0x142af43c0
 namespace ns_init_BSMaterialDB_MaterialIDBGSM {
 extern unsigned char BSMaterialDB_MaterialIDBGSM[];
-void BSResource_ID_ctor_char(void*, const char*);
+void BSResource_ID_ctor_char_BSResourceID(void*, const char*);
 
 void init_BSMaterialDB_MaterialIDBGSM()
 {
-    BSResource_ID_ctor_char(BSMaterialDB_MaterialIDBGSM, ".bgsm");
+    BSResource_ID_ctor_char_BSResourceID(BSMaterialDB_MaterialIDBGSM, ".bgsm");
 }
 }   // namespace ns_init_BSMaterialDB_MaterialIDBGSM

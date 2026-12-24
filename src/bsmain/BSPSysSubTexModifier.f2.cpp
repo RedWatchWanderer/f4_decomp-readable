@@ -121,7 +121,7 @@ unsigned char BSPSysSubTexModifier_Update(__int64 a0, __int64 a1, __int64 a2)
                         v1054 = (float)(v1048 + (float)*(float*)((char*)(v1011) + 48));
                         v1004 = (__int64)(v1054);
                         *(unsigned char*)((char*)(v1009)) = (unsigned char)((unsigned char)(v1004));
-                        goto L141cfe08e;
+                        goto LocalL;
                     }
                     v1055 = (unsigned int)(*(unsigned char*)((char*)(v1009)));
                     v1004 = (unsigned int)(v1055 + (unsigned int)1);
@@ -132,12 +132,12 @@ unsigned char BSPSysSubTexModifier_Update(__int64 a0, __int64 a1, __int64 a2)
                         v1073 = (float)(v1067 + (float)*(float*)((char*)(v1011) + 60));
                         v1004 = (__int64)(v1073);
                         *(unsigned char*)((char*)(v1009)) = (unsigned char)((unsigned char)(v1004));
-                        goto L141cfe08e;
+                        goto LocalL;
                     }
                     v1074 = (unsigned char)((unsigned char)(v1055) + (unsigned char)1);
                     *(unsigned char*)((char*)(v1009)) = (unsigned char)(v1074);
                 }
-                L141cfe08e:;
+                LocalL:;
                 v1012 = (int)(v1012 + 1);
                 v1009 = (__int64)(v1009 + (__int64)1);
                 v1013 = (__int64)(v1013 - (__int64)1);

@@ -18,6 +18,6 @@ void* Umbra_ClusterNode_getBounds(UnkObject* self) {
 
 // @f4 0x1428a41c0
 namespace ns_Umbra_ClusterNode_getLastPortal {
-struct S1428a41c0 { int v00; int v04; };
-int Umbra_ClusterNode_getLastPortal(S1428a41c0* self) { return self->v04 + self->v00; }
+struct LocalS { int v00; int v04; };
+int Umbra_ClusterNode_getLastPortal(LocalS* self) { return self->v04 + self->v00; }
 }   // namespace ns_Umbra_ClusterNode_getLastPortal

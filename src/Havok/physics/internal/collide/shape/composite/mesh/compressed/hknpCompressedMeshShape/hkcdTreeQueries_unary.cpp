@@ -945,8 +945,8 @@ struct hknpCompressedMeshShapeTreeDataRunData
 	hkUint16 m_data;
 };
 
-extern __declspec(align(16)) hkReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2[4];
-extern __declspec(align(16)) hkReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3[4];
+extern __declspec(align(16)) hkReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint[4];
+extern __declspec(align(16)) hkReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort[4];
 
 // src: PDB 1.10.155 (struct and members)
 struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
@@ -975,7 +975,7 @@ struct hkcdStaticMeshTreeBase : public hkcdStaticTree::Tree<hkcdStaticTree::Dyna
 
 		static __forceinline void setupParameters(const hkAabb& aabb, CodecParameters& config)
 		{
-			const hkReal* invBitScalesBuffer = sizeof(T) == sizeof(hkUint16) ? hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3 : hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2;
+			const hkReal* invBitScalesBuffer = sizeof(T) == sizeof(hkUint16) ? hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort : hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
 			hkVector4f invBitScales = *(hkVector4f*)&invBitScalesBuffer[0];
 			config.m_scale.setSub(aabb.m_max, aabb.m_min);
 			config.m_origin = aabb.m_min;

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 enum ChunkID
 {
@@ -18,13 +19,6 @@ public:
     uint16_t m_formVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
     uint32_t m_chunkSize;   // 2b8
-};
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
@@ -67,8 +61,8 @@ public:
     virtual void vf01();
     virtual void* vf02();                                         // the placed object, if valid
 
-    TESRegionObject* TESRegionObject_ctor_TESRegionObject_TESRegionObject_REGION_OBJECT_FILE_DATA(TESRegionObject* parent, REGION_OBJECT_FILE_DATA* data);   // constructor
-    TESRegionObject* TESRegionObject_ctor_TESRegionObject_TESRegionObject_REGION_OBJECT_FILE_DATA_OLD(TESRegionObject* parent, REGION_OBJECT_FILE_DATA_OLD* data);   // constructor
+    TESRegionObject* TESRegionObject_ctor_REGION_OBJECT_FILE_DATA(TESRegionObject* parent, REGION_OBJECT_FILE_DATA* data);   // constructor
+    TESRegionObject* TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD(TESRegionObject* parent, REGION_OBJECT_FILE_DATA_OLD* data);   // constructor
 
     uint8_t pad08[0x40 - 0x08];
     TESRegionObjectList* m_children;    // 40
@@ -82,7 +76,7 @@ public:
     bool Add(TESRegionObject* object);
 };
 
-// src: reasoned name (the object behind BSTSingletonSDMBase_pinstanceS_17 + 0x1018 reports load progress)
+// src: reasoned name (the object behind BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0x1018 reports load progress)
 class LoadProgressTarget
 {
 public:
@@ -155,14 +149,14 @@ public:
     virtual LoadProgressTarget* vf01();
 };
 
-// src: reasoned name (the singleton behind BSTSingletonSDMBase_pinstanceS_17)
+// src: reasoned name (the singleton behind BSTSingletonSDMBase_pinstanceS_TESDataHandler)
 struct LoadProgressOwner
 {
     uint8_t pad0000[0x1018];
     LoadProgressSource* m_source;   // 1018
 };
 
-extern LoadProgressOwner* BSTSingletonSDMBase_pinstanceS_17;
+extern LoadProgressOwner* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // src: RTTI (TESRegionDataObjects)
 class TESRegionDataObjects
@@ -192,8 +186,8 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
     const uint32_t remainder = size % (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA_OLD);
     if (!count)
         return true;
-    if (BSTSingletonSDMBase_pinstanceS_17 && BSTSingletonSDMBase_pinstanceS_17->m_source && BSTSingletonSDMBase_pinstanceS_17->m_source->vf01())
-        BSTSingletonSDMBase_pinstanceS_17->m_source->vf01()->vf03a();
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && BSTSingletonSDMBase_pinstanceS_TESDataHandler->m_source && BSTSingletonSDMBase_pinstanceS_TESDataHandler->m_source->vf01())
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->m_source->vf01()->vf03a();
     if (remainder)
         return false;
     TESRegionObject::REGION_OBJECT_FILE_DATA_OLD* data = new TESRegionObject::REGION_OBJECT_FILE_DATA_OLD[count];
@@ -210,7 +204,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* file)
             parent = 0;
         }
         void* memory = GetMemoryManager().Allocate(sizeof(TESRegionObject), 0, false);
-        TESRegionObject* object = memory ? static_cast<TESRegionObject*>(memory)->TESRegionObject_ctor_TESRegionObject_TESRegionObject_REGION_OBJECT_FILE_DATA_OLD(parent, &data[i]) : 0;
+        TESRegionObject* object = memory ? static_cast<TESRegionObject*>(memory)->TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD(parent, &data[i]) : 0;
         objects[i] = object;
         if (object && object->vf02()) {
             if (parent)

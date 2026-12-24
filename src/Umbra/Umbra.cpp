@@ -5,15 +5,21 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include <string.h>
+#include <xmmintrin.h>
+#include <cstdint>
+#include <cmath>
+#include <math.h>
 #include <float.h>
 #include <stddef.h>
 #include <intrin.h>
 #include <cstring>
-#include <math.h>
+#include <windows.h>
+#include <process.h>
+#include <algorithm>
 
 // @f4 0x1428a32a0
 namespace ns_Umbra_Allocator_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Umbra_Allocator_vftable;
 
@@ -26,7 +32,7 @@ UnkObject *Umbra_Allocator_scalar_deleting_dtor(UnkObject *object, unsigned char
 {
     object->vftable = &Umbra_Allocator_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Umbra_Allocator_scalar_deleting_dtor
@@ -34,7 +40,7 @@ UnkObject *Umbra_Allocator_scalar_deleting_dtor(UnkObject *object, unsigned char
 // @f4 0x1428a32d0
 namespace ns_Umbra_ImpTomeCollection_scalar_deleting_dtor {
 void Umbra_RuntimeTomeGenerator_Result_clear(void* arg, unsigned char value);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 extern const void* const Umbra_Allocator_vftable[];
 
 namespace Umbra
@@ -109,7 +115,7 @@ Umbra::ImpTomeCollection* Umbra_ImpTomeCollection_scalar_deleting_dtor(Umbra::Im
 {
     obj->~ImpTomeCollection();
     if (flags & 1)
-        operator_delete_void(obj);
+        operator_delete_BGSAIWorldLocation(obj);
     return obj;
 }
 }   // namespace ns_Umbra_ImpTomeCollection_scalar_deleting_dtor
@@ -340,6 +346,274 @@ LineSegmentFinder::~LineSegmentFinder()
 }
 }   // namespace ns_Umbra_callDestructor_Umbra_LineSegmentFinder
 
+// @f4 0x1428a9af0
+namespace ns_Umbra_ArrayMapper_scalar_deleting_dtor {
+void Umbra_ArrayMapper_dtor(void* apArg1, int apArg2);
+void FreeDefaultAlignedAllocation(void* apArg1);
+
+void* Umbra_ArrayMapper_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    Umbra_ArrayMapper_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        FreeDefaultAlignedAllocation(apArg1);
+    }
+    return apArg1;
+}
+}   // namespace ns_Umbra_ArrayMapper_scalar_deleting_dtor
+
+// @f4 0x1428a9b20
+namespace ns_Umbra_DepthFirstRegionFinder_scalar_deleting_dtor {
+namespace Umbra
+{
+class StackAlloc
+{
+ public:
+    void deallocate(void* memory);
+
+ private:
+    unsigned char m_data[0x28];
+};
+
+class ArrayMapper
+{
+ public:
+    ~ArrayMapper();
+
+ private:
+    unsigned char m_data[0x38];
+};
+
+class QueryContext
+{
+ public:
+    StackAlloc* getAllocator()
+    {
+        return &m_allocator;
+    }
+
+ private:
+    void* m_state;
+    StackAlloc m_allocator;
+};
+
+class DepthFirstRegionFinder
+{
+ public:
+    ~DepthFirstRegionFinder();
+
+ private:
+    QueryContext* m_query;
+    unsigned char m_pad8[8];
+    ArrayMapper m_mapperA;
+    ArrayMapper m_mapperB;
+    unsigned char m_pad80[0x13938 - 0x80];
+    int* m_stack;
+};
+
+inline DepthFirstRegionFinder::~DepthFirstRegionFinder()
+{
+    if (m_stack)
+        m_query->getAllocator()->deallocate((char*)m_stack - 16);
+}
+
+template <class T> void callDestructor(T* object)
+{
+    object->~T();
+}
+
+// src: PDB 1.10.155 0x1428a9b20 (Umbra::DepthFirstRegionFinder scalar deleting destructor ??_G, which the compiler emits beside
+// this explicit destructor call of Umbra::callDestructor<Umbra::DepthFirstRegionFinder>)
+template void callDestructor<DepthFirstRegionFinder>(DepthFirstRegionFinder* object);
+}
+}   // namespace ns_Umbra_DepthFirstRegionFinder_scalar_deleting_dtor
+
+// @f4 0x1428a9b90
+namespace ns_Umbra_LineSegmentFinder_scalar_deleting_dtor {
+namespace Umbra
+{
+class StackAlloc
+{
+ public:
+    void deallocate(void* memory);
+
+ private:
+    unsigned char m_data[0x28];
+};
+
+class ArrayMapper
+{
+ public:
+    ~ArrayMapper();
+
+ private:
+    unsigned char m_data[0x38];
+};
+
+class QueryContext
+{
+ public:
+    StackAlloc* getAllocator()
+    {
+        return &m_allocator;
+    }
+
+ private:
+    void* m_state;
+    StackAlloc m_allocator;
+};
+
+class LineSegmentFinder
+{
+ public:
+    ~LineSegmentFinder();
+
+ private:
+    QueryContext* m_query;
+    unsigned char m_pad8[0x1040 - 8];
+    void* m_buffer;
+    ArrayMapper m_mapperA;
+    ArrayMapper m_mapperB;
+    unsigned char m_pad10b8[0x10e0 - 0x10b8];
+    ArrayMapper m_mapperC;
+};
+
+inline LineSegmentFinder::~LineSegmentFinder()
+{
+    m_query->getAllocator()->deallocate(m_buffer);
+}
+
+template <class T> void callDestructorLSF(T* object)
+{
+    object->~T();
+}
+
+// src: PDB 1.10.155 0x1428a9b90 (Umbra::LineSegmentFinder scalar deleting destructor ??_G, which the compiler emits beside this
+// explicit destructor call of Umbra::callDestructorLSF<Umbra::LineSegmentFinder>)
+template void callDestructorLSF<LineSegmentFinder>(LineSegmentFinder* object);
+}
+}   // namespace ns_Umbra_LineSegmentFinder_scalar_deleting_dtor
+
+// @f4 0x1428a9c10
+namespace ns_Umbra_PathFinder_scalar_deleting_dtor {
+void Umbra_PathFinder_dtor(void* apArg1, int apArg2);
+void FreeDefaultAlignedAllocation(void* apArg1);
+
+void* Umbra_PathFinder_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    Umbra_PathFinder_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        FreeDefaultAlignedAllocation(apArg1);
+    }
+    return apArg1;
+}
+}   // namespace ns_Umbra_PathFinder_scalar_deleting_dtor
+
+// @f4 0x1428a9c40
+namespace ns_Umbra_PortalCuller_scalar_deleting_dtor {
+void Umbra_PortalCuller_dtor(void* apArg1, int apArg2);
+void FreeDefaultAlignedAllocation(void* apArg1);
+
+void* Umbra_PortalCuller_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    Umbra_PortalCuller_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        FreeDefaultAlignedAllocation(apArg1);
+    }
+    return apArg1;
+}
+}   // namespace ns_Umbra_PortalCuller_scalar_deleting_dtor
+
+// @f4 0x1428a9c70
+namespace ns_Umbra_PortalRayTracer_scalar_deleting_dtor {
+void Umbra_PortalRayTracer_dtor(void* apArg1, int apArg2);
+void FreeDefaultAlignedAllocation(void* apArg1);
+
+void* Umbra_PortalRayTracer_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    Umbra_PortalRayTracer_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        FreeDefaultAlignedAllocation(apArg1);
+    }
+    return apArg1;
+}
+}   // namespace ns_Umbra_PortalRayTracer_scalar_deleting_dtor
+
+// @f4 0x1428a9ca0
+namespace ns_Umbra_RegionFinder_scalar_deleting_dtor {
+void Umbra_RegionFinder_dtor(void* apArg1, int apArg2);
+void FreeDefaultAlignedAllocation(void* apArg1);
+
+void* Umbra_RegionFinder_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    Umbra_RegionFinder_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        FreeDefaultAlignedAllocation(apArg1);
+    }
+    return apArg1;
+}
+}   // namespace ns_Umbra_RegionFinder_scalar_deleting_dtor
+
+// @f4 0x1428a9ce0
+namespace ns_Umbra_SIMDClamp32 {
+extern __m128i xmm_0000000000000000ffffffffffffffff;
+
+// src: reasoned interpretation of the signed extrema and selection mask.
+__m128i Umbra_SIMDClamp32(const __m128i& left, const __m128i& right)
+{
+    const __m128i leftValues = left;
+    const __m128i rightValues = right;
+    const __m128i maximumMask = xmm_0000000000000000ffffffffffffffff;
+    const __m128i leftGreater = _mm_cmpgt_epi32(leftValues, rightValues);
+    const __m128i minima = _mm_or_si128(_mm_and_si128(leftGreater, rightValues),
+                                       _mm_andnot_si128(leftGreater, leftValues));
+    const __m128 minimaSelected = _mm_andnot_ps(_mm_castsi128_ps(_mm_setr_epi32(-1, -1, 0, 0)),
+                                                _mm_castsi128_ps(minima));
+    const __m128i maxima = _mm_or_si128(_mm_andnot_si128(leftGreater, rightValues),
+                                       _mm_and_si128(leftGreater, leftValues));
+    const __m128 maximaSelected = _mm_and_ps(_mm_castsi128_ps(maxima), _mm_castsi128_ps(maximumMask));
+    return _mm_castps_si128(_mm_or_ps(maximaSelected, minimaSelected));
+}
+}   // namespace ns_Umbra_SIMDClamp32
+
+// @f4 0x1428a9da0
+namespace ns_Umbra_SIMDLoad {
+// Packs four 32-bit values into a vector.
+__m128 Umbra_SIMDLoad(uint32_t x, uint32_t y, uint32_t z, uint32_t w)
+{
+    __declspec(align(16)) uint32_t values[4];
+    values[0] = x;
+    values[1] = y;
+    values[2] = z;
+    values[3] = w;
+    return *reinterpret_cast<__m128*>(values);
+}
+}   // namespace ns_Umbra_SIMDLoad
+
+// @f4 0x1428a9e10
+namespace ns_Umbra_SIMDLoadW1 {
+extern float real_3f800000;
+union Vector {
+    float f[4];
+    __m128 v;
+};
+
+// The point (x, y, z, 1) as a vector.
+__m128 Umbra_SIMDLoadW1(const float* point)
+{
+    Vector result;
+    result.f[0] = point[0];
+    result.f[1] = point[1];
+    result.f[2] = point[2];
+    result.f[3] = real_3f800000;
+    return result.v;
+}
+}   // namespace ns_Umbra_SIMDLoadW1
+
 // @f4 0x1428aa720
 namespace ns_Umbra_calculateTaskRange {
 namespace Umbra {
@@ -388,6 +662,68 @@ void calculateTaskRange(int taskIndex, int taskCount, int itemCount, int granula
 
 }  // namespace Umbra
 }   // namespace ns_Umbra_calculateTaskRange
+
+// @f4 0x1428b2a90
+namespace ns_Umbra_min {
+struct Vec3f {
+    float x;
+    float y;
+    float z;
+};
+
+// Componentwise minimum of two 3-float vectors, returned by value.
+Vec3f Umbra_min(const Vec3f* a, const Vec3f* b)
+{
+    Vec3f r;
+    const float* bx = &b->x;
+    const float* by = &b->y;
+    const float* bz = &b->z;
+    const float* ax = &a->x;
+    const float* ay = &a->y;
+    const float* az = &a->z;
+    const float* px = (*bx >= *ax) ? ax : bx;
+    const float* py = (*by >= *ay) ? ay : by;
+    const float* pz = (*bz >= *az) ? az : bz;
+    r.x = *px;
+    r.y = *py;
+    r.z = *pz;
+    return r;
+}
+}   // namespace ns_Umbra_min
+
+// @f4 0x1428b2d10
+namespace ns_Umbra_normalize_Vector3 {
+namespace Umbra
+{
+class Vector3
+{
+ public:
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az)
+    {
+    }
+
+    float length() const
+    {
+        return sqrtf(x * x + y * y + z * z);
+    }
+
+    Vector3 operator*(float s) const
+    {
+        return Vector3(x * s, y * s, z * s);
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+// src: PDB 1.10.155 0x1428b2d10 (Umbra::normalize(const Vector3&))
+Vector3 normalize(const Vector3& v)
+{
+    return v * (1.0f / v.length());
+}
+}
+}   // namespace ns_Umbra_normalize_Vector3
 
 // @f4 0x1428e3950
 namespace ns_Umbra_SystemAllocator_scalar_deleting_dtor {
@@ -561,7 +897,7 @@ namespace ns_Umbra_MemOutputStream_scalar_deleting_dtor {
 extern const unsigned char Umbra_OutputStream_vftable[];
 extern const unsigned char Umbra_MemOutputStream_vftable[];
 
-extern "C" void operator_delete_void(void*);
+extern "C" void operator_delete_BGSAIWorldLocation(void*);
 
 namespace Umbra
 {
@@ -592,10 +928,10 @@ MemOutputStream* MemOutputStream::scalar_deleting_destructor(unsigned int flags)
         }
         vftable = Umbra_OutputStream_vftable;
         if ((flags & 1) != 0)
-            operator_delete_void(this);
+            operator_delete_BGSAIWorldLocation(this);
         return this;
     } catch (...) {
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
         throw;
     }
 }
@@ -604,7 +940,7 @@ MemOutputStream* MemOutputStream::scalar_deleting_destructor(unsigned int flags)
 
 // @f4 0x1428f6d00
 namespace ns_Umbra_OutputStream_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Umbra_OutputStream_vftable;
 
@@ -617,13 +953,13 @@ UnkObject *Umbra_OutputStream_scalar_deleting_dtor(UnkObject *object, unsigned c
 {
     object->vftable = &Umbra_OutputStream_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Umbra_OutputStream_scalar_deleting_dtor
 
 // @f4 0x1428f76a0
-namespace ns_Umbra_operator_mul_Umbra_Matrix2x2_Umbra_Matrix2x2 {
+namespace ns_Umbra_operator_mul_Matrix2x2 {
 // src: reasoned name. Umbra 2x2 matrix product (neighbours are the Umbra Matrix4 helpers): returns b * a.
 
 struct Matrix2
@@ -642,10 +978,10 @@ Matrix2 MultiplyMatrix2(const Matrix2& a, const Matrix2& b)
     }
     return r;
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Matrix2x2_Umbra_Matrix2x2
+}   // namespace ns_Umbra_operator_mul_Matrix2x2
 
 // @f4 0x1428f7750
-namespace ns_Umbra_operator_mul_Umbra_Matrix3x3_Umbra_Matrix3x3 {
+namespace ns_Umbra_operator_mul_Matrix3x3 {
 struct Arg1;
 struct Object;
 
@@ -677,7 +1013,7 @@ struct Object
 
 void Umbra_Matrix3x3_operator_mul_assign(Object*, unsigned __int64);
 
-Object* Umbra_operator_mul_Umbra_Matrix3x3_Umbra_Matrix3x3(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
+Object* Umbra_operator_mul_Matrix3x3(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
@@ -691,15 +1027,15 @@ Object* Umbra_operator_mul_Umbra_Matrix3x3_Umbra_Matrix3x3(Object* apThis, Arg1*
 	Umbra_Matrix3x3_operator_mul_assign(apThis, auiArg2);
 	return apThis;
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Matrix3x3_Umbra_Matrix3x3
+}   // namespace ns_Umbra_operator_mul_Matrix3x3
 
 // @f4 0x1428f77a0
-namespace ns_Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4 {
+namespace ns_Umbra_operator_mul_Matrix4x4 {
 struct Matrix4 { float m[4][4]; };
 
 Matrix4& PremultiplyMatrix4(Matrix4& dst, const Matrix4& src);
 
-Matrix4* Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(Matrix4* result, const Matrix4* a, const Matrix4* b)
+Matrix4* Umbra_operator_mul_Matrix4x4(Matrix4* result, const Matrix4* a, const Matrix4* b)
 {
     float* d = &result->m[0][0];
     const float* s = &a->m[0][0];
@@ -708,15 +1044,15 @@ Matrix4* Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(Matrix4* result, con
     PremultiplyMatrix4(*result, *b);
     return result;
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4
+}   // namespace ns_Umbra_operator_mul_Matrix4x4
 
 // @f4 0x1428f7830
-namespace ns_Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x3 {
+namespace ns_Umbra_operator_mul_Matrix4x4_Matrix4x3 {
 namespace Umbra
 {
 class Matrix4x3;
 class Matrix4x4;
-void Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x3(Matrix4x4* m, const Matrix4x3& o);
+void Umbra_Matrix4x4_operator_mul_assign_Matrix4x3(Matrix4x4* m, const Matrix4x3& o);
 
 class Matrix4x3
 {
@@ -735,7 +1071,7 @@ class Matrix4x4
 
     Matrix4x4& operator*=(const Matrix4x3& o)
     {
-        Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x3(this, o);
+        Umbra_Matrix4x4_operator_mul_assign_Matrix4x3(this, o);
         return *this;
     }
 
@@ -750,10 +1086,10 @@ Matrix4x4 operator*(const Matrix4x4& a, const Matrix4x3& b)
     return result;
 }
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x3
+}   // namespace ns_Umbra_operator_mul_Matrix4x4_Matrix4x3
 
 // @f4 0x1428f78c0
-namespace ns_Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x3 {
+namespace ns_Umbra_operator_mul_Matrix4x3 {
 struct Object;
 struct Object2;
 
@@ -810,7 +1146,7 @@ struct StackObj20
 
 void Umbra_Matrix4x3_operator_mul_assign(void*, void*);
 
-Object2 Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x3(Object* apArg1, void* apArg2)
+Object2 Umbra_operator_mul_Matrix4x3(Object* apArg1, void* apArg2)
 {
     StackObj20 tmp;
     float value = apArg1->m4;
@@ -855,13 +1191,13 @@ Object2 Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x3(Object* apArg1, void*
     ((float*)(&result.m3c))[0] = 1.0f;
     return result;
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x3
+}   // namespace ns_Umbra_operator_mul_Matrix4x3
 
 // @f4 0x1428f79f0
-namespace ns_Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x4 {
-uint64_t Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x4(uint64_t, uint64_t);
+namespace ns_Umbra_operator_mul_Matrix4x3_Matrix4x4 {
+uint64_t Umbra_Matrix4x4_operator_mul_assign(uint64_t, uint64_t);
 
-uint64_t Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Umbra_operator_mul_Matrix4x3_Matrix4x4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
     *reinterpret_cast<uint32_t*>(arg1) = value1;
@@ -890,24 +1226,24 @@ uint64_t Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x4(uint64_t arg1, uint6
     *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = 0x3f800000;
     *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(arg1 + 0x38) = 0;
-    Umbra_Matrix4x4_operator_mul_assign_Umbra_Matrix4x4(arg1, arg3);
+    Umbra_Matrix4x4_operator_mul_assign(arg1, arg3);
     return arg1;
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Matrix4x3_Umbra_Matrix4x4
+}   // namespace ns_Umbra_operator_mul_Matrix4x3_Matrix4x4
 
 // @f4 0x1428f7aa0
-namespace ns_Umbra_operator_mul_Umbra_Vector3_Umbra_Matrix3x3 {
-struct Point{float x,y,z;Point(){}};struct Matrix{float m[9];};Point Umbra_operator_mul_Umbra_Vector3_Umbra_Matrix3x3(const Point& p,const Matrix& m){Point r;r.x=(p.y*m.m[1]+p.x*m.m[0])+p.z*m.m[2];r.y=(p.x*m.m[3]+p.y*m.m[4])+p.z*m.m[5];r.z=(p.x*m.m[6]+p.y*m.m[7])+p.z*m.m[8];return r;}
-}   // namespace ns_Umbra_operator_mul_Umbra_Vector3_Umbra_Matrix3x3
+namespace ns_Umbra_operator_mul_Vector3_Matrix3x3 {
+struct Point{float x,y,z;Point(){}};struct Matrix{float m[9];};Point Umbra_operator_mul_Vector3_Matrix3x3(const Point& p,const Matrix& m){Point r;r.x=(p.y*m.m[1]+p.x*m.m[0])+p.z*m.m[2];r.y=(p.x*m.m[3]+p.y*m.m[4])+p.z*m.m[5];r.z=(p.x*m.m[6]+p.y*m.m[7])+p.z*m.m[8];return r;}
+}   // namespace ns_Umbra_operator_mul_Vector3_Matrix3x3
 
 // @f4 0x1428f7b30
-namespace ns_Umbra_operator_mul_Umbra_Vector3_Umbra_Matrix4x3 {
+namespace ns_Umbra_operator_mul_Vector3_Matrix4x3 {
 struct Point{float x,y,z;Point(){}};struct Matrix{float m[12];};
-Point Umbra_operator_mul_Umbra_Vector3_Umbra_Matrix4x3(const Point& p,const Matrix& m){Point r;r.x=m.m[3]+(m.m[2]*p.z+(m.m[1]*p.y+m.m[0]*p.x));r.y=m.m[7]+(m.m[6]*p.z+(m.m[5]*p.y+m.m[4]*p.x));r.z=m.m[11]+(m.m[10]*p.z+(m.m[9]*p.y+m.m[8]*p.x));return r;}
-}   // namespace ns_Umbra_operator_mul_Umbra_Vector3_Umbra_Matrix4x3
+Point Umbra_operator_mul_Vector3_Matrix4x3(const Point& p,const Matrix& m){Point r;r.x=m.m[3]+(m.m[2]*p.z+(m.m[1]*p.y+m.m[0]*p.x));r.y=m.m[7]+(m.m[6]*p.z+(m.m[5]*p.y+m.m[4]*p.x));r.z=m.m[11]+(m.m[10]*p.z+(m.m[9]*p.y+m.m[8]*p.x));return r;}
+}   // namespace ns_Umbra_operator_mul_Vector3_Matrix4x3
 
 // @f4 0x1428f7be0
-namespace ns_Umbra_operator_mul_Umbra_Vector4_Umbra_Matrix4x4 {
+namespace ns_Umbra_operator_mul_Vector4 {
 namespace Umbra
 {
 class Vector4
@@ -938,7 +1274,105 @@ Vector4 operator*(const Vector4& v, const Matrix4x4& m)
                    m.m[3][0] * v.x + m.m[3][1] * v.y + m.m[3][2] * v.z + m.m[3][3] * v.w);
 }
 }
-}   // namespace ns_Umbra_operator_mul_Umbra_Vector4_Umbra_Matrix4x4
+}   // namespace ns_Umbra_operator_mul_Vector4
+
+// @f4 0x1428fbc80
+namespace ns_Umbra_operator_sub {
+struct Vector4 {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+// a - b.
+Vector4 Umbra_operator_sub(const Vector4& a, const Vector4& b) {
+    Vector4 result;
+    result.x = a.x - b.x;
+    result.y = a.y - b.y;
+    result.z = a.z - b.z;
+    result.w = a.w - b.w;
+    return result;
+}
+}   // namespace ns_Umbra_operator_sub
+
+// @f4 0x1428fbcd0
+namespace ns_Umbra_operator_add {
+struct Vector4
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+Vector4 Umbra_operator_add(const Vector4& left, const Vector4& right)
+{
+    Vector4 sum = {
+        left.x + right.x,
+        left.y + right.y,
+        left.z + right.z,
+        left.w + right.w
+    };
+    return sum;
+}
+}   // namespace ns_Umbra_operator_add
+
+// @f4 0x1428fbd20
+namespace ns_Umbra_operator_div {
+extern float real_3f800000;
+struct Vector {
+    float x;
+    float y;
+    float z;
+};
+
+// The vector divided by divisor.
+Vector Umbra_operator_div(const Vector& vector, float divisor)
+{
+    float scale = real_3f800000 / divisor;
+    Vector result;
+    result.x = vector.x * scale;
+    result.y = vector.y * scale;
+    result.z = vector.z * scale;
+    return result;
+}
+}   // namespace ns_Umbra_operator_div
+
+// @f4 0x1428fbda0
+namespace ns_Umbra_SIMDLoadW0 {
+union Vector {
+    float f[4];
+    __m128 v;
+};
+
+// The direction (x, y, z, 0) as a vector.
+__m128 Umbra_SIMDLoadW0(const float* direction)
+{
+    Vector result;
+    result.f[0] = direction[0];
+    result.f[1] = direction[1];
+    result.f[2] = direction[2];
+    result.f[3] = 0.0f;
+    return result.v;
+}
+}   // namespace ns_Umbra_SIMDLoadW0
+
+// @f4 0x142904e20
+namespace ns_Umbra_mapArray {
+struct Table
+{
+    uint8_t* base;
+    uint32_t offset;
+    int32_t stride;
+};
+
+uint8_t* Umbra_mapArray(void* object, const Table* table, int32_t index)
+{
+    uint8_t* start = (table->offset == 0) ? 0 : (table->base + table->offset);
+    return start + table->stride * index;
+}
+}   // namespace ns_Umbra_mapArray
 
 // @f4 0x1429058e0
 namespace ns_Umbra_unmapArray {
@@ -984,6 +1418,305 @@ void Umbra_getBounds(const UmbraVector3& from, const UmbraVector3& to, UmbraPort
 }
 }   // namespace ns_Umbra_getBounds
 
+// @f4 0x142911980
+namespace ns_Umbra_SIMDStore {
+// Umbra (occlusion middleware) helper: stores an SSE vector into a 3-float vector. Name unknown (no PDB record).
+
+void Umbra_SIMDStore(const __m128& src, float* dst)
+{
+    float raw[3] = { 0.0f, 0.0f, 0.0f };
+    _mm_storeu_ps(raw, src);
+    dst[0] = raw[0];
+    dst[1] = raw[1];
+    dst[2] = raw[2];
+}
+}   // namespace ns_Umbra_SIMDStore
+
+// @f4 0x14291b080
+namespace ns_Umbra_normalize_Vector4 {
+// Reference: FNV niquaternion.cpp; target normalizes a separate input, preserving zero length.
+extern float sqrtf_2(float);
+extern const double real_3ff0000000000000;
+struct Quaternion {float x,y,z,w;Quaternion(float a,float b,float c,float d):x(a),y(b),z(c),w(d){}Quaternion(const Quaternion& b):x(b.x),y(b.y),z(b.z),w(b.w){}Quaternion& operator=(const Quaternion& b){x=b.x;y=b.y;z=b.z;w=b.w;return *this;}Quaternion operator*(float scale)const{return Quaternion(scale*x,scale*y,scale*z,scale*w);}Quaternion& Umbra_normalize(const Quaternion&);};
+Quaternion& Quaternion::Umbra_normalize(const Quaternion& other){Quaternion value(other);float length=sqrtf_2(value.y*value.y+value.x*value.x+value.z*value.z+value.w*value.w);if(length!=0.0f){float scale=(float)(real_3ff0000000000000/(double)length);value=value*scale;}*this=value;return *this;}
+}   // namespace ns_Umbra_normalize_Vector4
+
+// @f4 0x14291bdf0
+namespace ns_Umbra_callDestructor_Umbra_ImpCriticalSection {
+extern void (*imp_DeleteCriticalSection)(void);
+
+void Umbra_callDestructor_Umbra_ImpCriticalSection(void)
+{
+    imp_DeleteCriticalSection();
+    return;
+}
+}   // namespace ns_Umbra_callDestructor_Umbra_ImpCriticalSection
+
+// @f4 0x14291be00
+namespace ns_Umbra_callDestructor_Umbra_ImpMutex {
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* apHandle);
+
+int Umbra_callDestructor_Umbra_ImpMutex(void** apThis)
+{
+	return CloseHandle(*apThis);
+}
+}   // namespace ns_Umbra_callDestructor_Umbra_ImpMutex
+
+// @f4 0x14291be10
+namespace ns_Umbra_callDestructor_Umbra_ImpThread {
+class Allocator {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Free(void* block);  // slot 2
+};
+struct Object {
+    char pad00[0x28];
+    Allocator* allocator;  // 28
+    CRITICAL_SECTION* lock;          // 30
+};
+void Umbra_ImpThread_waitToFinish(Object* object, int32_t timeout);
+
+// Waits for the object (Umbra_ImpThread_waitToFinish, no timeout), then destroys and frees its lock.
+void Umbra_callDestructor_Umbra_ImpThread(Object* object)
+{
+    Umbra_ImpThread_waitToFinish(object, -1);
+    if (object->lock) {
+        DeleteCriticalSection(object->lock);
+        object->allocator->Free(object->lock);
+    }
+}
+}   // namespace ns_Umbra_callDestructor_Umbra_ImpThread
+
+// @f4 0x14291be50
+namespace ns_Umbra_callDestructor_Umbra_Thread {
+extern "C" void Umbra_ImpThread_waitToFinish(void* self, uint32_t flags);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
+extern "C" void* imp_DeleteCriticalSection;
+
+struct Cls {
+    void* unk00;
+    void* unk08;
+};
+
+struct Node {
+    uint8_t unk00[0x28];
+    void* unk28;
+    void* unk30;
+};
+
+extern "C" void Umbra_callDestructor_Umbra_Thread(Cls* self)
+{
+    Node* node = static_cast<Node*>(self->unk08);
+    if (node != nullptr) {
+        Umbra_ImpThread_waitToFinish(node, 0xFFFFFFFF);
+        void* cs = node->unk30;
+        if (cs != nullptr) {
+            DeleteCriticalSection(cs);
+            void* a = node->unk28;
+            void* b = node->unk30;
+            void** vt = *reinterpret_cast<void***>(a);
+            reinterpret_cast<void(*)(void*, void*)>(vt[2])(a, b);
+        }
+        void* p = self->unk00;
+        void* q = self->unk08;
+        void** vt = *reinterpret_cast<void***>(p);
+        reinterpret_cast<void(*)(void*, void*)>(vt[2])(p, q);
+    }
+}
+}   // namespace ns_Umbra_callDestructor_Umbra_Thread
+
+// @f4 0x14291c410
+namespace ns_Umbra_ImpCriticalSection_scalar_deleting_dtor {
+void operator_delete_BGSAIWorldLocation(void* memory);
+
+// Destroys the critical section, freeing it when flags bit 0 is set.
+CRITICAL_SECTION* Umbra_ImpCriticalSection_scalar_deleting_dtor(CRITICAL_SECTION* section, uint32_t flags)
+{
+    DeleteCriticalSection(section);
+    if (flags & 1) {
+        operator_delete_BGSAIWorldLocation(section);
+    }
+    return section;
+}
+}   // namespace ns_Umbra_ImpCriticalSection_scalar_deleting_dtor
+
+// @f4 0x14291c440
+namespace ns_Umbra_ImpMutex_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
+
+void FreeDefaultAlignedAllocation(void* p);
+
+class HandleOwner
+{
+public:
+    ~HandleOwner() throw() { CloseHandle(handle); }
+
+    static void operator delete(void* memory) { FreeDefaultAlignedAllocation(memory); }
+
+    void* Umbra_ImpMutex_scalar_deleting_dtor(uint32_t flags);
+
+    void* handle;       // 0x00
+};
+
+void* HandleOwner::Umbra_ImpMutex_scalar_deleting_dtor(uint32_t flags)
+{
+    this->HandleOwner::~HandleOwner();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+}   // namespace ns_Umbra_ImpMutex_scalar_deleting_dtor
+
+// @f4 0x14291c480
+namespace ns_Umbra_ImpSemaphore_scalar_deleting_dtor {
+struct Object {
+    HANDLE handle;
+};
+void operator_delete_BGSAIWorldLocation(void* memory);
+
+// Closes the handle, freeing the object when flags bit 0 is set.
+Object* Umbra_ImpSemaphore_scalar_deleting_dtor(Object* object, uint32_t flags)
+{
+    CloseHandle(object->handle);
+    object->handle = 0;
+    if (flags & 1) {
+        operator_delete_BGSAIWorldLocation(object);
+    }
+    return object;
+}
+}   // namespace ns_Umbra_ImpSemaphore_scalar_deleting_dtor
+
+// @f4 0x14291c4c0
+namespace ns_Umbra_ImpThread_scalar_deleting_dtor {
+extern "C" void Umbra_ImpThread_waitToFinish(void* self, int32_t flags);
+extern "C" void* imp_DeleteCriticalSection;
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
+
+struct Cls {
+    uint8_t unk00[0x28];
+    void* allocator;
+    void* criticalSection;
+};
+
+extern "C" Cls* Umbra_ImpThread_scalar_deleting_dtor(Cls* self, uint32_t flags)
+{
+    Umbra_ImpThread_waitToFinish(self, -1);
+    if (self->criticalSection != nullptr) {
+        typedef void(__stdcall* DeleteCriticalSectionFn)(void*);
+        reinterpret_cast<DeleteCriticalSectionFn>(imp_DeleteCriticalSection)(self->criticalSection);
+        void** vtable = *reinterpret_cast<void***>(self->allocator);
+        typedef void(__fastcall* FreeFn)(void*, void*);
+        reinterpret_cast<FreeFn>(vtable[2])(self->allocator, self->criticalSection);
+    }
+    if (flags & 1) {
+        operator_delete_BGSAIWorldLocation(self);
+    }
+    return self;
+}
+}   // namespace ns_Umbra_ImpThread_scalar_deleting_dtor
+
+// @f4 0x14291c510
+namespace ns_Umbra_Runnable_scalar_deleting_dtor {
+void operator_delete_BGSAIWorldLocation(void *object);
+
+extern void *Umbra_Runnable_vftable;
+
+struct UnkObject {
+    void *vftable;   // 00
+};
+
+// Releases the object when the delete flag is set.
+UnkObject *Umbra_Runnable_scalar_deleting_dtor(UnkObject *object, unsigned char flags)
+{
+    object->vftable = &Umbra_Runnable_vftable;
+    if (flags & 1)
+        operator_delete_BGSAIWorldLocation(object);
+    return object;
+}
+}   // namespace ns_Umbra_Runnable_scalar_deleting_dtor
+
+// @f4 0x14291c540
+namespace ns_Umbra_Thread_scalar_deleting_dtor {
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
+uint64_t Umbra_ImpThread_waitToFinish(uint64_t, uint32_t);
+class DispatchInterface_4f {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+class DispatchInterface_42 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+
+uint64_t Umbra_Thread_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
+{
+    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    if (!(value151 == 0)) {
+        Umbra_ImpThread_waitToFinish(value151, (arg2 | 0xffffffffu));
+        const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value151 + 0x30);
+        if (!(value401 == 0)) {
+            DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(value401));
+            const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value151 + 0x28);
+            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value151 + 0x30);
+            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value551);
+            reinterpret_cast<DispatchInterface_42*>(value551)->Invoke(value591);
+        }
+        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1);
+        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value691);
+        reinterpret_cast<DispatchInterface_4f*>(value691)->Invoke(value721);
+    }
+    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+        operator_delete_BGSAIWorldLocation(arg1);
+    }
+    return arg1;
+}
+}   // namespace ns_Umbra_Thread_scalar_deleting_dtor
+
+// @f4 0x14291ce00
+namespace ns_Umbra_crc32Hash_uchar {
+extern const uint32_t Umbra_crc32Hash_data[256];
+
+// CRC-32 of the buffer.
+uint32_t Umbra_crc32Hash_uchar(const void* buffer, size_t length) {
+    const uint8_t* data = static_cast<const uint8_t*>(buffer);
+    uint32_t crc = 0xffffffff;
+    while (length--) {
+        crc = Umbra_crc32Hash_data[(static_cast<uint64_t>(*data++) ^ crc) & 0xff] ^ (crc >> 8);
+    }
+    return ~crc;
+}
+}   // namespace ns_Umbra_crc32Hash_uchar
+
+// @f4 0x14291ce50
+namespace ns_Umbra_crc32Hash_uint {
+extern const unsigned int Umbra_crc32Hash_data[256];
+
+namespace Umbra
+{
+// src: PDB 1.10.155 0x14291ce50 (Umbra::crc32Hash)
+unsigned int crc32Hash(const unsigned int* data, size_t size)
+{
+    unsigned int crc = 0xffffffff;
+    for (; size; size -= 4)
+    {
+        unsigned int word = *data++;
+        for (int i = 0; i < 4; i++)
+        {
+            crc = Umbra_crc32Hash_data[(crc ^ word) & 0xff] ^ (crc >> 8);
+            word >>= 8;
+        }
+    }
+    return ~crc;
+}
+}
+}   // namespace ns_Umbra_crc32Hash_uint
+
 // @f4 0x14291da60
 namespace ns_Umbra_absv {
 struct Vec3
@@ -1001,7 +1734,7 @@ Vec3 Umbra_absv(const Vec3& v)
 }   // namespace ns_Umbra_absv
 
 // @f4 0x14291dc40
-namespace ns_Umbra_intersect_Umbra_LineSegment_Umbra_Quad {
+namespace ns_Umbra_intersect_LineSegment_Quad {
 namespace Umbra {
 class Vector3 {
 public:
@@ -1057,10 +1790,10 @@ bool intersect(const LineSegment& segment, const Quad& quad) {
 }
 
 }
-}   // namespace ns_Umbra_intersect_Umbra_LineSegment_Umbra_Quad
+}   // namespace ns_Umbra_intersect_LineSegment_Quad
 
 // @f4 0x14291e200
-namespace ns_Umbra_intersect_Umbra_Sphere_Umbra_Triangle {
+namespace ns_Umbra_intersect_Sphere_Triangle {
 struct Point3 {
     float x, y, z;
     Point3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
@@ -1097,7 +1830,7 @@ struct Triangle3 {
     Point3 vertices[3];
 };
 
-bool Umbra_intersect_Umbra_Sphere_Umbra_Triangle(const Sphere3& sphere, const Triangle3& triangle) {
+bool Umbra_intersect_Sphere_Triangle(const Sphere3& sphere, const Triangle3& triangle) {
     const Point3 a = triangle.vertices[0] - sphere.center;
     const Point3 b = triangle.vertices[1] - sphere.center;
     const Point3 c = triangle.vertices[2] - sphere.center;
@@ -1146,10 +1879,10 @@ bool Umbra_intersect_Umbra_Sphere_Umbra_Triangle(const Sphere3& sphere, const Tr
         return false;
     return true;
 }
-}   // namespace ns_Umbra_intersect_Umbra_Sphere_Umbra_Triangle
+}   // namespace ns_Umbra_intersect_Sphere_Triangle
 
 // @f4 0x14291e940
-namespace ns_Umbra_intersect_Umbra_AABB_Umbra_AABB {
+namespace ns_Umbra_intersect_AABB {
 // src: reasoned name (Umbra visibility library): true when two axis-aligned boxes,
 // each stored as {min.x, min.y, min.z, max.x, max.y, max.z}, overlap or touch.
 bool UmbraAABBOverlaps(const float* boxA, const float* boxB)
@@ -1160,10 +1893,10 @@ bool UmbraAABBOverlaps(const float* boxA, const float* boxB)
     }
     return false;
 }
-}   // namespace ns_Umbra_intersect_Umbra_AABB_Umbra_AABB
+}   // namespace ns_Umbra_intersect_AABB
 
 // @f4 0x14291e990
-namespace ns_Umbra_intersect_Umbra_AABB_Umbra_LineSegment {
+namespace ns_Umbra_intersect_AABB_LineSegment {
 struct Point3 {
     float x, y, z;
     Point3() {}
@@ -1198,7 +1931,7 @@ struct Segment3 {
     Point3 start, end;
 };
 
-bool Umbra_intersect_Umbra_AABB_Umbra_LineSegment(const Bounds3& bounds, const Segment3& segment) {
+bool Umbra_intersect_AABB_LineSegment(const Bounds3& bounds, const Segment3& segment) {
     Point3 extent;
     extent.x = (bounds.maximum.x - bounds.minimum.x) * 0.5f;
     extent.y = (bounds.maximum.y - bounds.minimum.y) * 0.5f;
@@ -1224,10 +1957,10 @@ bool Umbra_intersect_Umbra_AABB_Umbra_LineSegment(const Bounds3& bounds, const S
         return false;
     return true;
 }
-}   // namespace ns_Umbra_intersect_Umbra_AABB_Umbra_LineSegment
+}   // namespace ns_Umbra_intersect_AABB_LineSegment
 
 // @f4 0x14291ebf0
-namespace ns_Umbra_intersect_Umbra_AABB_Umbra_Quad {
+namespace ns_Umbra_intersect_AABB_Quad {
 namespace Umbra {
 
 class Vector3 {
@@ -1281,7 +2014,7 @@ struct LineSegment {
 };
 
 // @f4-second-body 0x14291e990
-bool Umbra_intersect_Umbra_AABB_Umbra_LineSegment(const AABB &bounds, const LineSegment &segment) {
+bool Umbra_intersect_AABB_LineSegment(const AABB &bounds, const LineSegment &segment) {
   Vector3 extent;
   extent.v[0] = (bounds.maximum.v[0] - bounds.minimum.v[0]) * 0.5f;
   extent.v[1] = (bounds.maximum.v[1] - bounds.minimum.v[1]) * 0.5f;
@@ -1355,10 +2088,10 @@ bool intersect(const AABB &box, const Quad &quad) {
     return true;
   if (a & b & c & d)
     return false;
-  if (Umbra_intersect_Umbra_AABB_Umbra_LineSegment(box, LineSegment(corner0, corner1)) ||
-      Umbra_intersect_Umbra_AABB_Umbra_LineSegment(box, LineSegment(corner1, corner2)) ||
-      Umbra_intersect_Umbra_AABB_Umbra_LineSegment(box, LineSegment(corner2, corner3)) ||
-      Umbra_intersect_Umbra_AABB_Umbra_LineSegment(box, LineSegment(corner3, corner0)))
+  if (Umbra_intersect_AABB_LineSegment(box, LineSegment(corner0, corner1)) ||
+      Umbra_intersect_AABB_LineSegment(box, LineSegment(corner1, corner2)) ||
+      Umbra_intersect_AABB_LineSegment(box, LineSegment(corner2, corner3)) ||
+      Umbra_intersect_AABB_LineSegment(box, LineSegment(corner3, corner0)))
     return true;
   Vector3 ac;
   ac.v[0] = corner2.v[0] - corner0.v[0];
@@ -1379,4 +2112,181 @@ bool intersect(const AABB &box, const Quad &quad) {
   return intersect(LineSegment(nearCorner, farCorner), quad);
 }
 } // namespace Umbra
-}   // namespace ns_Umbra_intersect_Umbra_AABB_Umbra_Quad
+}   // namespace ns_Umbra_intersect_AABB_Quad
+
+// @f4 0x14291f1d0
+namespace ns_Umbra_intersect_AABB_Sphere {
+// src: UmbraAABB_ComputeOutcode symbol.
+struct UmbraVec3
+{
+    float coordinates[3];
+
+    UmbraVec3(float x, float y, float z)
+    {
+        coordinates[0] = x;
+        coordinates[1] = y;
+        coordinates[2] = z;
+    }
+
+    UmbraVec3 operator-(const UmbraVec3& other) const
+    {
+        return UmbraVec3(coordinates[0] - other.coordinates[0],
+                         coordinates[1] - other.coordinates[1],
+                         coordinates[2] - other.coordinates[2]);
+    }
+
+    float operator[](int axis) const
+    {
+        return coordinates[axis];
+    }
+};
+
+// src: UmbraAABB_ComputeOutcode symbol.
+struct UmbraAABB
+{
+    UmbraVec3 minimum;
+    UmbraVec3 maximum;
+};
+
+// src: reasoned from the center and radius of the sphere.
+struct UmbraSphere
+{
+    UmbraVec3 center;
+    float radius;
+
+    bool OverlapsDisplacementRange(const UmbraVec3& minDelta, const UmbraVec3& maxDelta,
+                                   float& distanceSquared) const;
+};
+
+// src: reasoned from the sphere and axis-aligned box intersection test.
+bool Umbra_intersect_AABB_Sphere(const UmbraAABB& box, const UmbraSphere& sphere)
+{
+    // Q14: Initialize the accumulator before constructing the two displacement vectors.
+    float distanceSquared = 0.0f;
+    const UmbraVec3 minDelta = sphere.center - box.minimum;
+    const UmbraVec3 maxDelta = sphere.center - box.maximum;
+
+    return sphere.OverlapsDisplacementRange(minDelta, maxDelta, distanceSquared);
+}
+
+// src: reasoned from the checks against the sphere radius in box-centered intervals.
+inline bool UmbraSphere::OverlapsDisplacementRange(const UmbraVec3& minDelta, const UmbraVec3& maxDelta,
+                                                   float& distanceSquared) const
+{
+    for (int axis = 0; axis < 3; ++axis) {
+        if (minDelta[axis] < 0.0f) {
+            if (minDelta[axis] < -radius)
+                return false;
+            distanceSquared += minDelta[axis] * minDelta[axis];
+        } else if (maxDelta[axis] > 0.0f) {
+            if (maxDelta[axis] > radius)
+                return false;
+            distanceSquared += maxDelta[axis] * maxDelta[axis];
+        }
+    }
+
+    return distanceSquared <= radius * radius;
+}
+}   // namespace ns_Umbra_intersect_AABB_Sphere
+
+// @f4 0x14291f2b0
+namespace ns_Umbra_intersect_Vector4_Triangle {
+namespace Umbra {
+
+struct Vector4
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+struct Vector3
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct Triangle
+{
+    Vector3 v[3];
+};
+
+}
+
+static inline float dot(const Umbra::Vector4& p, const Umbra::Vector3& v)
+{
+    return p.x * v.x + p.y * v.y + p.z * v.z + p.w;
+}
+
+static inline uint32_t fsign(float f)
+{
+    return ~(*reinterpret_cast<uint32_t*>(&f) >> 31);
+}
+
+// src: PC_PDB_2019 0x14291f2b0
+bool Umbra_intersect_Vector4_Triangle(const Umbra::Vector4& plane, const Umbra::Triangle& triangle)
+{
+    const Umbra::Vector3& v0 = triangle.v[0];
+    const Umbra::Vector3& v1 = triangle.v[1];
+    const Umbra::Vector3& v2 = triangle.v[2];
+    float dist0 = dot(plane, v0);
+    float dist1 = dot(plane, v1);
+    if ((fsign(dist0) ^ fsign(dist1)) & 1)
+        return true;
+    float dist2 = dot(plane, v2);
+    uint8_t s0 = static_cast<uint8_t>(fsign(dist0));
+    uint8_t s2 = static_cast<uint8_t>(fsign(dist2));
+    uint8_t result = static_cast<uint8_t>((s0 ^ s2) & 1);
+    if (result)
+        return true;
+    return false;
+}
+}   // namespace ns_Umbra_intersect_Vector4_Triangle
+
+// @f4 0x14291f3a0
+namespace ns_Umbra_intersect_Vector4_AABB {
+// Plane / AABB straddle test (Umbra-style math helpers).
+
+inline uint32_t floatBitPattern(float f) { return *(uint32_t*)&f; }
+inline uint32_t isPositiveBit(float f) { return ~(floatBitPattern(f) >> 31) & 1; }
+
+struct Vector3 {
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
+    float x, y, z;
+};
+
+struct Vector4 {
+    float x, y, z, w;
+};
+
+struct LocalAABB {
+    Vector3 mn;
+    Vector3 mx;
+};
+
+inline float dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+bool Umbra_intersect_Vector4_AABB(const Vector4& plane, const LocalAABB& box)
+{
+    Vector3 vNegative;
+    Vector3 vPositive;
+    Vector3 n(plane.x, plane.y, plane.z);
+    for (int i = 0; i < 3; i++) {
+        if (!(floatBitPattern(n[i]) & 0x80000000)) {
+            vNegative[i] = box.mn[i];
+            vPositive[i] = box.mx[i];
+        } else {
+            vPositive[i] = box.mn[i];
+            vNegative[i] = box.mx[i];
+        }
+    }
+    float dNegative = dot(vNegative, n) + plane.w;
+    float dPositive = dot(vPositive, n) + plane.w;
+    return (isPositiveBit(dNegative) ^ isPositiveBit(dPositive)) != 0;
+}
+}   // namespace ns_Umbra_intersect_Vector4_AABB

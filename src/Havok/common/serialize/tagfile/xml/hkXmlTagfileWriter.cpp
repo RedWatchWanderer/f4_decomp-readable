@@ -87,7 +87,7 @@ void SeenObjects_dtor(Object* apArg1)
 }   // namespace ns_SeenObjects_dtor
 
 // @f4 0x1417f2150
-namespace ns_hkMap_operator_new_hkXmlTagfileWriter {
+namespace ns_hkMap_operator_new_int_HandleOps {
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -162,11 +162,11 @@ public:
     hkUint32 m_memSizeAndRefCount;
 };
 
-void* hkMap_operator_new_hkXmlTagfileWriter()
+void* hkMap_operator_new_int_HandleOps()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
 }
-}   // namespace ns_hkMap_operator_new_hkXmlTagfileWriter
+}   // namespace ns_hkMap_operator_new_int_HandleOps
 
 // @f4 0x1417f2190
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_operator_new {
@@ -251,7 +251,7 @@ void* hkMapBase_hkDataObject_Handle_int_HandleOps_operator_new()
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_operator_new
 
 // @f4 0x1417f21e0
-namespace ns_hkMap_operator_delete_hkXmlTagfileWriter {
+namespace ns_hkMap_operator_delete_int_HandleOps {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 template<typename T>
@@ -311,11 +311,11 @@ public:
     virtual ~hkReferencedObject() {}
 };
 
-void hkMap_operator_delete_hkXmlTagfileWriter(void* p, uint64_t __formal)
+void hkMap_operator_delete_int_HandleOps(void* p, uint64_t __formal)
 {
     hkReferencedObject::operator delete(p, __formal);
 }
-}   // namespace ns_hkMap_operator_delete_hkXmlTagfileWriter
+}   // namespace ns_hkMap_operator_delete_int_HandleOps
 
 // @f4 0x1417f2230
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_operator_delete {
@@ -905,7 +905,7 @@ template hkDataObject& hkArray<hkDataObject, hkContainerHeapAllocator>::expandOn
 }   // namespace ns_hkArray_hkDataObject_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1417f2b60
-namespace ns_hkMap_findOrInsertKey_hkXmlTagfileWriter {
+namespace ns_hkMap_findOrInsertKey_int_HandleOps {
 // The key a map stores: 16 bytes, always taken by value.
 class MapKey
 {
@@ -933,17 +933,17 @@ public:
 class Map : public MapBase
 {
 public:
-    void hkMap_findOrInsertKey_hkXmlTagfileWriter(MapKey key, int value);
+    void hkMap_findOrInsertKey_int_HandleOps(MapKey key, int value);
 };
 
 // src: PC_PDB_2019 0x1417f2b60
 
 // src: PC_PDB_2019 0x1417f2b60
-void Map::hkMap_findOrInsertKey_hkXmlTagfileWriter(MapKey key, int value)
+void Map::hkMap_findOrInsertKey_int_HandleOps(MapKey key, int value)
 {
     hkMapBase_hkDataObject_Handle_int_HandleOps_findOrInsertKey(hkContainerHeapAllocator_s_alloc, key, value);
 }
-}   // namespace ns_hkMap_findOrInsertKey_hkXmlTagfileWriter
+}   // namespace ns_hkMap_findOrInsertKey_int_HandleOps
 
 // @f4 0x1417f2b90
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_findOrInsertKey {

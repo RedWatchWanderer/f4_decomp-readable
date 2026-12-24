@@ -318,58 +318,58 @@ Pickable<ClassTraits::fl_xml::XMLNode> ClassTraits::fl_xml::XMLNode::MakeClassTr
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLNode_MakeClassTraits
 
 // @f4 0x142417a70
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Xml_All {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void *);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_XMLDocument {
+void Scaleform_GFx_AS3_Value_Pick_Object(void *);
 
-void *Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Xml_All(void *object)
+void *Scaleform_GFx_AS3_Value_operator_assign_XMLDocument(void *object)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(object);
+    Scaleform_GFx_AS3_Value_Pick_Object(object);
     return object;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Xml_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_XMLDocument
 
 // @f4 0x142417a90
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Xml_All_2 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_XMLNode {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Xml_All_2(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_XMLNode(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Xml_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_XMLNode
 
 // @f4 0x142417ab0
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Xml_All {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Xml_All: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_xml {
+// Scaleform_GFx_AS3_Value_Pick_fl_xml: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Xml_All(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_fl_xml(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Xml_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_xml
 
 // @f4 0x142417ac0
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode {
-// Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+// Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_xml_XMLNode
 
@@ -545,11 +545,11 @@ struct Object6
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object*, void*, void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*, void*, void*);
 
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apArg1, apArg2, apArg3, apArg4);
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1, apArg2, apArg3, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable;
     (&apArg1->m40)[0] = 0;
     apArg1->m48 = 0;
@@ -1331,7 +1331,7 @@ extern uint8_t Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable;
 
 void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void*,void*);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* target, void* object);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* target, void* object);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* target, void* arg1, void* arg2)
 {
@@ -1350,7 +1350,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* targe
     {
         object = 0;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(saved, object);
+    return Scaleform_GFx_AS3_Value_Pick_Object(saved, object);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject
 
@@ -1358,13 +1358,13 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLDocument_MakeObject(void* targe
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(void* object, void* source);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* destination, void* value);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(destination, found);
+    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_xml_XMLNode_MakeObject

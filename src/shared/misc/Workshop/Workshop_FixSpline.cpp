@@ -245,14 +245,14 @@ inline void CopyRows(NiTransform& kDest, const NiTransform& kSrc)
 namespace Workshop
 {
 // src: PC_PDB_2019 0x140219120
-struct Box_p3D_140219120
+struct Box_p3D
 {
     NiAVObject* v;
 };
 
 void FixSpline(ExtraData& arExtra, TESObjectREFR& arWire, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arhEndpoint1, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arhEndpoint2)
 {
-    Box_p3D_140219120 p3D;
+    Box_p3D p3D;
     p3D.v = arWire.Get3D();
     if (!p3D.v)
         return;

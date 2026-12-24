@@ -9,7 +9,7 @@
 namespace ns_NiBlendAccumTransformInterpolator_CreateClone {
 extern char MemoryManager_Instance_cbuffer;      // the memory manager
 extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
@@ -21,8 +21,8 @@ public:
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -390,7 +390,7 @@ void CreateNS_NiBlendAccumTransformInterpolator_Create(void)
 }   // namespace ns_CreateNS_NiBlendAccumTransformInterpolator_Create
 
 // @f4 0x141c29690
-namespace ns_NiBlendAccumTransformInterpolator_ctor_void {
+namespace ns_NiBlendAccumTransformInterpolator_ctor {
 extern float NiQuatTransform_INVALID_SCALE;
 extern uint8_t NiBlendAccumTransformInterpolator_vftable[];
 extern float NiQuatTransform_INVALID_TRANSLATE;
@@ -400,11 +400,11 @@ extern uint32_t NiQuatTransform_INVALID_ROTATE;
 extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fX;
 extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fY;
 extern uint32_t NiQuatTransform_INVALID_ROTATE_m_fZ;
-extern void NiBlendInterpolator_ctor_void(void);
+extern void NiBlendInterpolator_ctor(void);
 
-uint64_t * NiBlendAccumTransformInterpolator_ctor_void(uint64_t *argument1)
+uint64_t * NiBlendAccumTransformInterpolator_ctor(uint64_t *argument1)
 {
-  NiBlendInterpolator_ctor_void();
+  NiBlendInterpolator_ctor();
   *argument1 = reinterpret_cast<uint64_t>(NiBlendAccumTransformInterpolator_vftable);
   *(float *)(argument1 + 9) = NiQuatTransform_INVALID_TRANSLATE;
   *(float *)((int64_t)argument1 + 0x4c) = NiQuatTransform_INVALID_TRANSLATE_y;
@@ -418,7 +418,7 @@ uint64_t * NiBlendAccumTransformInterpolator_ctor_void(uint64_t *argument1)
   *(uint8_t *)(argument1 + 0xe) = 0;
   return argument1;
 }
-}   // namespace ns_NiBlendAccumTransformInterpolator_ctor_void
+}   // namespace ns_NiBlendAccumTransformInterpolator_ctor
 
 // @f4 0x141c29720
 namespace ns_NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign {

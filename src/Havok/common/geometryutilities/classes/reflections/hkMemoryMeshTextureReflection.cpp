@@ -70,7 +70,7 @@ void* getVtablehkMemoryMeshTexture()
 namespace ns_hkMemoryMeshTexture_dtor {
 class Allocator;
 
-class Allocator_141df0770 {
+class LocalAllocator {
 public:
     virtual void unk00();
     virtual void unk08();
@@ -103,7 +103,7 @@ void hkMemoryMeshTexture_dtor(BufferEntry* object)
     if (count >= 0)
     {
         uint32_t size = static_cast<uint32_t>(count) & 0x3fffffffu;
-        Allocator_141df0770* allocator = reinterpret_cast<Allocator_141df0770*>(&hkContainerHeapAllocator_s_alloc);
+        LocalAllocator* allocator = reinterpret_cast<LocalAllocator*>(&hkContainerHeapAllocator_s_alloc);
         allocator->unk20(object->data, size);
     }
     object->data = 0;
@@ -255,13 +255,13 @@ void* init_hkMemoryMeshTexture_Members()
 namespace ns_init_hkMemoryMeshTextureClass {
 extern unsigned char hkMemoryMeshTexture_Members[];
 extern unsigned char hkMeshTextureClass[];
-extern unsigned char hkMemoryMeshTextureClass_2[];
+extern unsigned char hkMemoryMeshTextureClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkMemoryMeshTextureClass()
 {
-    hkClass_ctor(hkMemoryMeshTextureClass_2, "hkMemoryMeshTexture", hkMeshTextureClass, 48, 0, 0, 0, 0, hkMemoryMeshTexture_Members, 7, 0, 0, 0, 2);
+    hkClass_ctor(hkMemoryMeshTextureClass, "hkMemoryMeshTexture", hkMeshTextureClass, 48, 0, 0, 0, 0, hkMemoryMeshTexture_Members, 7, 0, 0, 0, 2);
 }
 }   // namespace ns_init_hkMemoryMeshTextureClass
 
@@ -269,7 +269,7 @@ void init_hkMemoryMeshTextureClass()
 namespace ns_init_hkMemoryMeshTextureTypeInfo {
 void finishLoadedObjecthkMemoryMeshTexture(void* object);
 void cleanupLoadedObjecthkMemoryMeshTexture(void* object);
-void* getVtablehkMemoryMeshTexture_hkMemoryMeshTextureReflection();
+void* getVtablehkMemoryMeshTexture();
 
 struct TypeInfo
 {
@@ -285,7 +285,7 @@ extern TypeInfo hkMemoryMeshTextureTypeInfo;
 
 void init_hkMemoryMeshTextureTypeInfo()
 {
-    void* classInfo = getVtablehkMemoryMeshTexture_hkMemoryMeshTextureReflection();
+    void* classInfo = getVtablehkMemoryMeshTexture();
     hkMemoryMeshTextureTypeInfo.name = "hkMemoryMeshTexture";
     hkMemoryMeshTextureTypeInfo.scopedName = "!hkMemoryMeshTexture";
     hkMemoryMeshTextureTypeInfo.finishLoaded = finishLoadedObjecthkMemoryMeshTexture;

@@ -6,27 +6,27 @@
 #include "NiPoint3.h"
 
 // @f4 0x1406990c0
-namespace ns_lambda_3917b636_operator_call_ActionPoints {
+namespace ns_ActionPoints_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_ActionPoints(uint32_t* key, uint64_t* value) {
+bool ActionPoints_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ActionPoints
+}   // namespace ns_ActionPoints_lambda_3917b636_operator_call
 
 // @f4 0x140699110
-namespace ns_lambda_4b841932_operator_call_ActionPoints {
+namespace ns_ActionPoints_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -46,24 +46,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_ActionPoints(void* unused, Record** recordSlot) {
+bool ActionPoints_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ActionPoints
+}   // namespace ns_ActionPoints_lambda_4b841932_operator_call
 
 // @f4 0x140699180
-namespace ns_lambda_b4f61d57_operator_call_ActionPoints {
+namespace ns_ActionPoints_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -76,7 +76,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_ActionPoints(FlagHolder14b5* self, void* unused, void* arg)
+int ActionPoints_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -87,10 +87,10 @@ int lambda_b4f61d57_operator_call_ActionPoints(FlagHolder14b5* self, void* unuse
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_ActionPoints
+}   // namespace ns_ActionPoints_lambda_b4f61d57_operator_call
 
 // @f4 0x1406991e0
-namespace ns_lambda_8070c6ed_operator_call_ActionPoints {
+namespace ns_ActionPoints_lambda_8070c6ed_operator_call {
 struct Item;
 struct Unused;
 // Tests items.  src: reasoned name
@@ -109,13 +109,13 @@ struct CheckAll {
 };
 
 // Folds the checker's answer for the item into the result; always continues.
-int lambda_8070c6ed_operator_call_ActionPoints(CheckAll* state, Unused* unused, Item* item)
+int ActionPoints_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
         *state->result &= state->checker->Check(item);
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_ActionPoints
+}   // namespace ns_ActionPoints_lambda_8070c6ed_operator_call
 
 // @f4 0x140699220
 namespace ns_ActionPoints_GetAttackAction {
@@ -279,83 +279,83 @@ bool ActionPoints_IsMeleeAttackAction(unsigned int value)
 }   // namespace ns_ActionPoints_IsMeleeAttackAction
 
 // @f4 0x140699540
-namespace ns_lambda_2d731dcd_ctor {
+namespace ns_ActionPoints_lambda_2d731dcd_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_2d731dcd_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ActionPoints_lambda_2d731dcd_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_2d731dcd_ctor
+}   // namespace ns_ActionPoints_lambda_2d731dcd_ctor
 
 // @f4 0x140699550
-namespace ns_lambda_2d731dcd_operator_call {
+namespace ns_ActionPoints_lambda_2d731dcd_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_2d731dcd_operator_call(uint32_t* key, uint64_t* value) {
+bool ActionPoints_lambda_2d731dcd_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_2d731dcd_operator_call
+}   // namespace ns_ActionPoints_lambda_2d731dcd_operator_call
 
 // @f4 0x1406995d0
-namespace ns_lambda_6826f20d_operator_call {
+namespace ns_ActionPoints_lambda_6826f20d_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_6826f20d_operator_call(uint32_t* key, uint64_t* value) {
+bool ActionPoints_lambda_6826f20d_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_6826f20d_operator_call
+}   // namespace ns_ActionPoints_lambda_6826f20d_operator_call
 
 // @f4 0x140699660
-namespace ns_lambda_beb25cb6_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActionPoints_lambda_beb25cb6_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_beb25cb6_operator_call(void*, void* entry)
+bool ActionPoints_lambda_beb25cb6_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_beb25cb6_operator_call
+}   // namespace ns_ActionPoints_lambda_beb25cb6_operator_call
 
 // @f4 0x140699680
-namespace ns_lambda_beb25cb6_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActionPoints_lambda_beb25cb6_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_beb25cb6_helper_func_cdecl(void* const& item)
+bool ActionPoints_lambda_beb25cb6_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_beb25cb6_helper_func_cdecl
+}   // namespace ns_ActionPoints_lambda_beb25cb6_helper_func_cdecl
 
 // @f4 0x1406996d0
-namespace ns_lambda_f4dc0614_operator_call {
+namespace ns_ActionPoints_lambda_f4dc0614_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -375,24 +375,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_f4dc0614_operator_call(void* unused, Record** recordSlot) {
+bool ActionPoints_lambda_f4dc0614_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f4dc0614_operator_call
+}   // namespace ns_ActionPoints_lambda_f4dc0614_operator_call
 
 // @f4 0x140699720
-namespace ns_lambda_f4dc0614_helper_func_cdecl {
+namespace ns_ActionPoints_lambda_f4dc0614_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -400,20 +400,164 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f4dc0614_helper_func_cdecl(ManagedObject* const& object)
+bool ActionPoints_lambda_f4dc0614_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f4dc0614_helper_func_cdecl
+}   // namespace ns_ActionPoints_lambda_f4dc0614_helper_func_cdecl
+
+// @f4 0x142a54d10
+namespace ns_init_DEG_15_ActionPoints {
+extern float DEG_1_ActionPoints;
+extern float real_41700000;
+extern float DEG_15_ActionPoints;
+
+void init_DEG_15_ActionPoints()
+{
+	DEG_15_ActionPoints = real_41700000 * DEG_1_ActionPoints;
+}
+}   // namespace ns_init_DEG_15_ActionPoints
+
+// @f4 0x142a54d30
+namespace ns_init_DEG_1_ActionPoints {
+extern float DEG_TO_RAD_ActionPoints;
+extern float DEG_1_ActionPoints;
+
+void init_DEG_1_ActionPoints()
+{
+    DEG_1_ActionPoints = DEG_TO_RAD_ActionPoints;
+}
+}   // namespace ns_init_DEG_1_ActionPoints
+
+// @f4 0x142a54d50
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints {
+extern unsigned char EmptyIdentifierSC_ActionPoints[];
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints()
+{
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActionPoints, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActionPoints
+
+// @f4 0x142a55310
+namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints {
+extern float fHk2BSScaleSC_ActionPoints;
+extern float fBS2HkScaleSC_ActionPoints;
+
+float init_bhkConvert_fBS2HkScaleSC_ActionPoints()
+{
+    fBS2HkScaleSC_ActionPoints = 1.0f / fHk2BSScaleSC_ActionPoints;
+    return 1.0f / fHk2BSScaleSC_ActionPoints;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActionPoints
+
+// @f4 0x142a55330
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints {
+extern float DEG_15_ActionPoints;
+extern float fMaxAngleToConsiderForwardC_ActionPoints;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints()
+{
+    fMaxAngleToConsiderForwardC_ActionPoints = DEG_15_ActionPoints;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActionPoints
+
+// @f4 0x142a55350
+namespace ns_init_Movement_Constants_fSmallAngleS_ActionPoints {
+extern float DEG_1_ActionPoints;
+extern float fSmallAngleS_ActionPoints;
+
+void init_Movement_Constants_fSmallAngleS_ActionPoints()
+{
+    fSmallAngleS_ActionPoints = DEG_1_ActionPoints;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActionPoints
+
+// @f4 0x142a55370
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActionPoints {
+extern float DEG_1_ActionPoints;
+extern float fSmallAngleSpeedS_ActionPoints;
+
+void init_Movement_Constants_fSmallAngleSpeedS_ActionPoints()
+{
+    fSmallAngleSpeedS_ActionPoints = DEG_1_ActionPoints;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActionPoints
+
+// @f4 0x142a55390
+namespace ns_init_bhkConvert_vBS2HkScaleSC_ActionPoints {
+extern float fBS2HkScaleSC_ActionPoints;
+extern float vBS2HkScaleSC_ActionPoints;
+extern float vBS2HkScaleSC_m128_f32_1_ActionPoints;
+extern float vBS2HkScaleSC_m128_f32_2_ActionPoints;
+
+void init_bhkConvert_vBS2HkScaleSC_ActionPoints()
+{
+	vBS2HkScaleSC_ActionPoints = fBS2HkScaleSC_ActionPoints;
+	vBS2HkScaleSC_m128_f32_1_ActionPoints = fBS2HkScaleSC_ActionPoints;
+	vBS2HkScaleSC_m128_f32_2_ActionPoints = fBS2HkScaleSC_ActionPoints;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActionPoints
+
+// @f4 0x142a553c0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_ActionPoints {
+extern float fHk2BSScaleSC_ActionPoints;
+extern float vHk2BSScaleSC_ActionPoints;
+extern float vHk2BSScaleSC_m128_f32_1_ActionPoints;
+extern float vHk2BSScaleSC_m128_f32_2_ActionPoints;
+
+void init_bhkConvert_vHk2BSScaleSC_ActionPoints()
+{
+	vHk2BSScaleSC_ActionPoints = fHk2BSScaleSC_ActionPoints;
+	vHk2BSScaleSC_m128_f32_1_ActionPoints = fHk2BSScaleSC_ActionPoints;
+	vHk2BSScaleSC_m128_f32_2_ActionPoints = fHk2BSScaleSC_ActionPoints;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActionPoints
+
+// @f4 0x142bb7b10
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActionPoints {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActionPoints()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActionPoints

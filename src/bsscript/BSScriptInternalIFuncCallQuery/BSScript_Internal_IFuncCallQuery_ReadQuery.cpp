@@ -21,8 +21,8 @@ public:
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const unsigned char string_2[];
-extern __declspec(thread) int32_t etMemContextS_2;
+extern const unsigned char str_empty[];
+extern __declspec(thread) int32_t etMemContextS;
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void atexit_atonexit(void (*func)(void));
@@ -232,8 +232,8 @@ namespace BSScript
 class AutoMemContext
 {
 public:
-    AutoMemContext(int32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(int32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     int32_t previous;
 };
@@ -263,7 +263,7 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
 
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, (const char*)str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 

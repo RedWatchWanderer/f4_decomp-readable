@@ -672,7 +672,7 @@ float TESCombatStyle_QFlyingAttackChance(const void* record)
 }   // namespace ns_TESCombatStyle_QFlyingAttackChance
 
 // @f4 0x14030ebc0
-namespace ns_lambda_3763db3e_ctor_TESCombatStyle {
+namespace ns_TESCombatStyle_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -680,16 +680,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_TESCombatStyle(PairB220* self, void* first, void* second)
+PairB220* TESCombatStyle_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_TESCombatStyle
+}   // namespace ns_TESCombatStyle_lambda_3763db3e_ctor
 
 // @f4 0x14030ebe0
-namespace ns_lambda_3763db3e_operator_call_TESCombatStyle {
+namespace ns_TESCombatStyle_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -699,10 +699,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_TESCombatStyle(void **item);
+    bool TESCombatStyle_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_TESCombatStyle(void **item)
+bool HolderStub::TESCombatStyle_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -712,7 +712,7 @@ bool HolderStub::lambda_3763db3e_operator_call_TESCombatStyle(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_TESCombatStyle
+}   // namespace ns_TESCombatStyle_lambda_3763db3e_operator_call
 
 // @f4 0x14030ec20
 namespace ns_CombatStyleGeneralData_ctor {
@@ -1031,18 +1031,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -1223,7 +1223,7 @@ bool TESCombatStyle::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -1432,39 +1432,39 @@ void TESCombatStyle_DisplayDebugText(StyleForm* style, DebugTextOutput* output)
 }   // namespace ns_TESCombatStyle_DisplayDebugText
 
 // @f4 0x14030f860
-namespace ns_lambda_f9045d47_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESCombatStyle_lambda_f9045d47_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f9045d47_operator_call(const uint32_t& key, void* const& item)
+bool TESCombatStyle_lambda_f9045d47_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_f9045d47_operator_call
+}   // namespace ns_TESCombatStyle_lambda_f9045d47_operator_call
 
 // @f4 0x14030f8e0
-namespace ns_lambda_0afd1125_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESCombatStyle_lambda_0afd1125_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_0afd1125_operator_call(const uint32_t& key, void* const& item)
+bool TESCombatStyle_lambda_0afd1125_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_0afd1125_operator_call
+}   // namespace ns_TESCombatStyle_lambda_0afd1125_operator_call
 
 // @f4 0x14030f970
-namespace ns_lambda_cfd9703b_operator_call {
+namespace ns_TESCombatStyle_lambda_cfd9703b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1472,26 +1472,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cfd9703b_operator_call(void* context, ManagedObject* const& object)
+bool TESCombatStyle_lambda_cfd9703b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cfd9703b_operator_call
+}   // namespace ns_TESCombatStyle_lambda_cfd9703b_operator_call
 
 // @f4 0x14030f9c0
-namespace ns_lambda_cfd9703b_helper_func_cdecl {
+namespace ns_TESCombatStyle_lambda_cfd9703b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1499,48 +1499,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_cfd9703b_helper_func_cdecl(ManagedObject* const& object)
+bool TESCombatStyle_lambda_cfd9703b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_cfd9703b_helper_func_cdecl
+}   // namespace ns_TESCombatStyle_lambda_cfd9703b_helper_func_cdecl
 
 // @f4 0x14030fa40
-namespace ns_lambda_1b02b3ce_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESCombatStyle_lambda_1b02b3ce_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_1b02b3ce_operator_call(void*, void* entry)
+bool TESCombatStyle_lambda_1b02b3ce_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1b02b3ce_operator_call
+}   // namespace ns_TESCombatStyle_lambda_1b02b3ce_operator_call
 
 // @f4 0x14030fa60
-namespace ns_lambda_1b02b3ce_helper_func_cdecl {
+namespace ns_TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1b02b3ce_helper_func_cdecl(void** handle)
+bool TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1b02b3ce_helper_func_cdecl
+}   // namespace ns_TESCombatStyle_lambda_1b02b3ce_helper_func_cdecl
 
 // @f4 0x14030fb00
 namespace ns_ConcreteFormFactory_TESCombatStyle_83_ctor {
@@ -1967,11 +1967,11 @@ void* TESCombatStyle_QRangedData(UnkObject* self) {
 // @f4 0x1429c3320
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle {
 extern unsigned char EmptyIdentifierSC_TESCombatStyle[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESCombatStyle, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESCombatStyle, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESCombatStyle
 

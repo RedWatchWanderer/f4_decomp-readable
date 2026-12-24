@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1409fa4f0
-namespace ns_lambda_3917b636_operator_call_SetQuickkeyCommand {
+namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -20,25 +20,25 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BSModelDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_3917b636_operator_call_SetQuickkeyCommand(const RegistryKey* key, RegistryItem* const& item)
+bool SetQuickkeyCommand_lambda_3917b636_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_SetQuickkeyCommand
+}   // namespace ns_SetQuickkeyCommand_lambda_3917b636_operator_call
 
 // @f4 0x1409fa540
-namespace ns_lambda_4b841932_operator_call_SetQuickkeyCommand {
-// lambda_4b841932_operator_call_SetQuickkeyCommand: the real name of this routine is not known from the available symbols.
+namespace ns_SetQuickkeyCommand_lambda_4b841932_operator_call {
+// SetQuickkeyCommand_lambda_4b841932_operator_call: the real name of this routine is not known from the available symbols.
 // The argument is a handle to an object whose 32-bit state word starts at offset 0x0c.
 
 struct FlagsObject {
@@ -47,22 +47,22 @@ struct FlagsObject {
 };
 
 extern "C" {
-extern void *BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void *manager, FlagsObject *object);
+extern void *BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void *manager, FlagsObject *object);
 }
 
-bool lambda_4b841932_operator_call_SetQuickkeyCommand(void *self, FlagsObject **objectHandle)
+bool SetQuickkeyCommand_lambda_4b841932_operator_call(void *self, FlagsObject **objectHandle)
 {
     FlagsObject *object = *objectHandle;
-    void *manager = BSTSingletonSDMBase_pinstanceS_4;
+    void *manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t group = object->flags & 0x70000000u;
     if (group == 0x10000000u || group == 0x20000000u) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((uint8_t *)manager + 0x100, object);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB((uint8_t *)manager + 0x100, object);
         (void)object->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_SetQuickkeyCommand
+}   // namespace ns_SetQuickkeyCommand_lambda_4b841932_operator_call
 
 // @f4 0x1409fa590
 namespace ns_SetQuickkeyCommand_ctor {
@@ -78,10 +78,10 @@ struct BSTArrayBase_ctor_ : public BSTArrayBase
 };
 
 template <class T>
-class BSTArray_1409fa590 : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
+class LocalBSTArray : public BSTArrayHeapAllocator_ctor_, public BSTArrayBase_ctor_
 {
 public:
-    BSTArray_1409fa590() throw() {}
+    LocalBSTArray() throw() {}
 };
 
 class CommandBase_PipboyCommand_ctor
@@ -99,7 +99,7 @@ public:
     virtual void Dummy0();
     void* target;                   // 0x28
     uint32_t slot;                  // 0x30
-    BSTArray_1409fa590<void*> a;    // 0x38
+    LocalBSTArray<void*> a;    // 0x38
 };
 
 SetQuickkeyCommand::SetQuickkeyCommand() : target(0), slot(0)
@@ -197,8 +197,8 @@ struct Config
 
 struct Lookup;
 
-extern Config* BSTSingletonSDMBase_pinstanceS_40;
-extern Lookup* BSTSingletonSDMBase_pinstanceS_49;
+extern Config* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern Lookup* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 struct Subject
 {
@@ -226,12 +226,12 @@ void* PipboyCommandResult_ctor(void* memory, uint32_t id, bool ok, uint32_t extr
 
 void* SetQuickkeyCommand_DoValidate(Command* self)
 {
-    bool ok = self->type == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_40->key);
+    bool ok = self->type == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->key);
     if (ok)
     {
         if (BGSInventoryInterface_IsValidHandle(self->subject))
         {
-            void* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, self->subject);
+            void* item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, self->subject);
             for (uint32_t i = 0; i < self->thresholdCount && ok; ++i)
             {
                 uint32_t* thresholds = self->thresholds;
@@ -270,11 +270,11 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* BSTSingletonSDMBase_pinstanceS_121;
-void* InventoryInterface_Handle_ctor_u_int(void*, void*);
+extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
+void* InventoryInterface_Handle_ctor_uint(void*, void*);
 void* InventoryInterface_Handle_dtor(void*);
 void* PipboyCommandResult_ctor(void*, int, unsigned char, int);
-void* FavoritesManager_SetQuickkeyItem_FavoritesMenu(void*, void*, void*, int);
+void* FavoritesManager_SetQuickkeyItem_BSTArray(void*, void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
@@ -282,8 +282,8 @@ void* SetQuickkeyCommand_DoExecute(Object* apArg1)
 {
     {
         __int64 tmp;
-        InventoryInterface_Handle_ctor_u_int(&tmp, &apArg1->m28);
-        FavoritesManager_SetQuickkeyItem_FavoritesMenu(BSTSingletonSDMBase_pinstanceS_121, &tmp, &apArg1->m38, apArg1->m30);
+        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->m28);
+        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->m30);
         InventoryInterface_Handle_dtor(&tmp);
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -300,7 +300,7 @@ void* SetQuickkeyCommand_DoExecute(Object* apArg1)
 }   // namespace ns_SetQuickkeyCommand_DoExecute
 
 // @f4 0x1409fa8c0
-namespace ns_lambda_4c55a8f8_operator_call {
+namespace ns_SetQuickkeyCommand_lambda_4c55a8f8_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -314,24 +314,24 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_4c55a8f8_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool SetQuickkeyCommand_lambda_4c55a8f8_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_4c55a8f8_operator_call
+}   // namespace ns_SetQuickkeyCommand_lambda_4c55a8f8_operator_call
 
 // @f4 0x1409fa940
-namespace ns_lambda_d135afa6_operator_call {
+namespace ns_SetQuickkeyCommand_lambda_d135afa6_operator_call {
 class RegistryItem;
 
 // src: reasoned name. A singleton whose table at +0x200 receives registrations.
@@ -345,50 +345,50 @@ struct RegistryKey {
     uint32_t id;  // 00
 };
 
-extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;  // the host singleton
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, RegistryItem* item, uint32_t id);  // registers item under id
 
 // src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
 // host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_d135afa6_operator_call(const RegistryKey* key, RegistryItem* const& item)
+bool SetQuickkeyCommand_lambda_d135afa6_operator_call(const RegistryKey* key, RegistryItem* const& item)
 {
     RegistryItem* entry = item;
     if (entry) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->table, entry, key->id);
     }
     return false;
 }
-}   // namespace ns_lambda_d135afa6_operator_call
+}   // namespace ns_SetQuickkeyCommand_lambda_d135afa6_operator_call
 
 // @f4 0x1409fa9d0
-namespace ns_lambda_80394c50_operator_call {
+namespace ns_SetQuickkeyCommand_lambda_80394c50_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_80394c50_operator_call(void*, void** handle)
+bool SetQuickkeyCommand_lambda_80394c50_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_80394c50_operator_call
+}   // namespace ns_SetQuickkeyCommand_lambda_80394c50_operator_call
 
 // @f4 0x1409fa9f0
-namespace ns_lambda_80394c50_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_SetQuickkeyCommand_lambda_80394c50_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // src: reasoned name (hands the object to the global manager and reports success)
-bool lambda_80394c50_helper_func_cdecl(void* object)
+bool SetQuickkeyCommand_lambda_80394c50_helper_func_cdecl(void* object)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_80394c50_helper_func_cdecl
+}   // namespace ns_SetQuickkeyCommand_lambda_80394c50_helper_func_cdecl
 
 // @f4 0x1409faa40
-namespace ns_lambda_add53dee_operator_call {
+namespace ns_SetQuickkeyCommand_lambda_add53dee_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -396,26 +396,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_add53dee_operator_call(void* context, ManagedObject* const& object)
+bool SetQuickkeyCommand_lambda_add53dee_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_add53dee_operator_call
+}   // namespace ns_SetQuickkeyCommand_lambda_add53dee_operator_call
 
 // @f4 0x1409faa90
-namespace ns_lambda_add53dee_helper_func_cdecl {
+namespace ns_SetQuickkeyCommand_lambda_add53dee_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -423,23 +423,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_add53dee_helper_func_cdecl(ManagedObject* const& object)
+bool SetQuickkeyCommand_lambda_add53dee_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_add53dee_helper_func_cdecl
+}   // namespace ns_SetQuickkeyCommand_lambda_add53dee_helper_func_cdecl
 
 // @f4 0x1409faaf0
 namespace ns_SetQuickkeyCommand_dtor {
@@ -585,37 +585,37 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SetQuickkeyCommand
 
 // @f4 0x142a76910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand
 
 // @f4 0x142a76920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand
 
 // @f4 0x142a76930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand {
 void atexit_atonexit(void* object);
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3;
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand;
 
-void init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand
 
 // @f4 0x142a76940
 namespace ns_init_DEG_15_SetQuickkeyCommand {
@@ -642,11 +642,11 @@ void init_DEG_1_SetQuickkeyCommand()
 // @f4 0x142a76980
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand {
 extern unsigned char EmptyIdentifierSC_SetQuickkeyCommand[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SetQuickkeyCommand, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_SetQuickkeyCommand, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SetQuickkeyCommand
 
@@ -761,28 +761,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Set
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SetQuickkeyCommand
 
 // @f4 0x142bc76a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SetQuickkeyCommand
 
 // @f4 0x142bc76b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SetQuickkeyCommand
 
 // @f4 0x142bc76c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SetQuickkeyCommand_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SetQuickkeyCommand

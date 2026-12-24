@@ -34,7 +34,7 @@ public:
                          bool abSRGB, bool abAllowDegrade);
 };
 
-extern const char string_2[];
+extern const char str_empty[];
 
 template<class T, int MaxLen> class DynamicMemoryManagementPol {};
 
@@ -46,7 +46,7 @@ template<class T, int MaxLen, template<class, int> class Policy>
 class BSStringT : public Policy<T, MaxLen> {
 public:
   unsigned GetLength() const { return sLen == 65535 ? static_cast<unsigned>(strlen(pString)) : sLen; }
-  const T *c_str() const { return pString ? pString : string_2; }
+  const T *c_str() const { return pString ? pString : str_empty; }
   T *pString;
   unsigned short sLen, sMaxLen;
   explicit BSStringT(const T *str) : pString(0), sLen(0), sMaxLen(0) {
@@ -146,19 +146,19 @@ public:
   void RequestDeferredLocalMapRender(unsigned auiNbFrameDelay);
 };
 
-extern PipboyData *BSTSingletonSDMBase_pinstanceS_40;
+extern PipboyData *BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern BSScaleformExternalTexture *nsPipboy_LocalMap_LocalMapTexture;
 extern unsigned uiLocalMapRenderDelay_uValue_str;
-extern Main *appMain_2;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern Main *appMain;
+extern __declspec(thread) unsigned etMemContextS;
 extern unsigned S30_PipboyMapMenu;
 extern BSFixedString worldMapTextureID;
 extern void atexit_PipboyMapMenu_InitMapTextures_worldMapTextureID();
 
 struct MemoryContextScope {
   unsigned previous;
-  MemoryContextScope() : previous(etMemContextS_2) { etMemContextS_2 = 0x60; }
-  ~MemoryContextScope() { etMemContextS_2 = previous; }
+  MemoryContextScope() : previous(etMemContextS) { etMemContextS = 0x60; }
+  ~MemoryContextScope() { etMemContextS = previous; }
 };
 
 class PipboyMapMenu {
@@ -175,7 +175,7 @@ public:
 void PipboyMapMenu::InitMapTextures() {
   MemoryContextScope scope;
   if (!MapTexture.QGamebryoTexture()) {
-    BSString path(BSTSingletonSDMBase_pinstanceS_40->mapData.GetWorldMapTextureName());
+    BSString path(BSTSingletonSDMBase_pinstanceS_PipboyDataManager->mapData.GetWorldMapTextureName());
     ScopedTexture spTexture;
     if (!(S30_PipboyMapMenu & 1)) {
       S30_PipboyMapMenu |= 1;
@@ -192,7 +192,7 @@ void PipboyMapMenu::InitMapTextures() {
   }
   if (!nsPipboy_LocalMap_LocalMapTexture || !nsPipboy_LocalMap_LocalMapTexture->QGamebryoTexture()) {
     if (!bLocalMapRenderRequested) {
-      appMain_2->RequestDeferredLocalMapRender(uiLocalMapRenderDelay_uValue_str);
+      appMain->RequestDeferredLocalMapRender(uiLocalMapRenderDelay_uValue_str);
       bLocalMapRenderRequested = true;
     }
   }

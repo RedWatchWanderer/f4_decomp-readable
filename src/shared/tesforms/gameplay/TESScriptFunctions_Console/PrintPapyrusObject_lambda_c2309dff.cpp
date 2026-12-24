@@ -14,9 +14,9 @@ class ConsoleLog {
 public:
   void PrintLine(const char *, ...);
 };
-extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_54;
-extern const char string_108[], string_383[], string_384[], string_385[];
-extern const char string_389[], string_386[];
+extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+extern const char str_s_2[], str_Script_state_s[], str_No_matching_auto_properties[], str_No_auto_properties[];
+extern const char str_Variables[], str_No_variables[];
 
 namespace BSScript {
 class PropertyGroupInfo : public BSIntrusiveRefCounted {
@@ -126,7 +126,7 @@ typedef LocalArray<BSFixedString, BSScrapArrayAllocator> NameArray;
 namespace GameScript {
 class TimerEventHandler;
 }
-extern GameScript::TimerEventHandler *BSTSingletonSDMBase_pinstanceS_88;
+extern GameScript::TimerEventHandler *BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 template <class T> struct BSTThreadScrapSTLAllocator {
   ~BSTThreadScrapSTLAllocator() {}
 };
@@ -135,8 +135,8 @@ struct TimerMethods {
   void *operations[4];
   void (*destroy)(TimerFunction *, bool);
 };
-extern TimerMethods std_Func_impl_vftable_34;
-extern TimerMethods std_Func_impl_vftable_35;
+extern TimerMethods std_Func_impl_vftable_lambda_37beb9fc;
+extern TimerMethods std_Func_impl_vftable_lambda_48efb91e;
 struct TimerFunction {
   typedef BSTThreadScrapSTLAllocator<TimerFunction> AllocatorType;
   TimerMethods *methods;
@@ -175,8 +175,8 @@ extern unsigned BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSub
 extern int CaseInsensitiveCompare(const BSFixedString &, const BSFixedString &);
 typedef int NameCompare(const BSFixedString &, const BSFixedString &);
 // Both sorting calls pass the scrap array and comparator by address.
-extern unsigned ArrayPartitionRecursive_TESScriptFunctions_Console_3(NameArray &, NameCompare &, unsigned, unsigned);
-extern void ArrayQuickSortRecursive_TESScriptFunctions_Console_3(NameArray &, NameCompare &, unsigned, unsigned);
+extern unsigned ArrayPartitionRecursive_BSFixedString_int(NameArray &, NameCompare &, unsigned, unsigned);
+extern void ArrayQuickSortRecursive_BSFixedString_int(NameArray &, NameCompare &, unsigned, unsigned);
 // The merge fills the group pointer array and uses traversal order zero.
 extern void BSScript_ObjectTypeInfo_MergePropertyGroups(const ObjectTypeInfo *, GroupArray &, int);
 
@@ -240,26 +240,26 @@ static __forceinline void SortNames(NameArray &names) {
   if (names.size > 1) {
     unsigned high = names.size - 1;
     if (high > 0) {
-      unsigned pivot = ArrayPartitionRecursive_TESScriptFunctions_Console_3(names, CaseInsensitiveCompare, 0, high);
+      unsigned pivot = ArrayPartitionRecursive_BSFixedString_int(names, CaseInsensitiveCompare, 0, high);
       if (pivot > 0)
-        ArrayQuickSortRecursive_TESScriptFunctions_Console_3(names, CaseInsensitiveCompare, 0, pivot - 1);
+        ArrayQuickSortRecursive_BSFixedString_int(names, CaseInsensitiveCompare, 0, pivot - 1);
       if (pivot < names.size - 1)
-        ArrayQuickSortRecursive_TESScriptFunctions_Console_3(names, CaseInsensitiveCompare, pivot + 1, high);
+        ArrayQuickSortRecursive_BSFixedString_int(names, CaseInsensitiveCompare, pivot + 1, high);
     }
   }
 }
 
-extern const char string_265[];
+extern const char str_Papyrus[];
 struct lambda_8698aa507c43b9faeedde86dfe883944;
-extern void lambda_8698aa50_operator_call(const lambda_8698aa507c43b9faeedde86dfe883944 *);
+extern void TESScriptFunctions_Console_lambda_8698aa50_operator_call(const lambda_8698aa507c43b9faeedde86dfe883944 *);
 struct PrintHeader {
   bool &printed;
   const lambda_8698aa507c43b9faeedde86dfe883944 *const &pPrintReferenceHeader;
   void Print() const {
     if (!printed) {
       printed = true;
-      lambda_8698aa50_operator_call(pPrintReferenceHeader);
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_265);
+      TESScriptFunctions_Console_lambda_8698aa50_operator_call(pPrintReferenceHeader);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Papyrus);
     }
   }
 };
@@ -271,7 +271,7 @@ struct ScriptHeader {
     if (!printed) {
       printed = true;
       parent.Print();
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_108, type.p->sName.QString());
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_s_2, type.p->sName.QString());
     }
   }
 };
@@ -285,7 +285,7 @@ struct VariableHeader {
   __forceinline void Print() const {
     if (!printed) {
       printed = true;
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_389);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Variables);
     }
   }
 };
@@ -345,14 +345,14 @@ struct VariablePrinter {
 // The group walk receives the array and the captured references.
 extern int BSTArray_ForEach_lambda_40027e09(GroupArray *, const PropertyGroupPrinter &);
 // The property visitor receives its captures followed by the name reference.
-extern int lambda_1b052bf3_operator_call(const PropertyPrinter *, const BSFixedString &);
+extern int TESScriptFunctions_Console_lambda_1b052bf3_operator_call(const PropertyPrinter *, const BSFixedString &);
 
 static __forceinline void PrintProperties(const BSTArray<BSFixedString, BSTArrayHeapAllocator> &names,
                                           const PropertyPrinter &printer) {
   BSFixedString *it = names.size == 0 ? 0 : static_cast<BSFixedString *>(names.data);
   BSFixedString *end = names.size == 0 ? 0 : static_cast<BSFixedString *>(names.data) + names.size;
   for (; it != end; ++it)
-    if (lambda_1b052bf3_operator_call(&printer, *it) != 1)
+    if (TESScriptFunctions_Console_lambda_1b052bf3_operator_call(&printer, *it) != 1)
       break;
 }
 
@@ -364,9 +364,9 @@ struct NameIterator : IteratorBase {
   explicit NameIterator(BSFixedString *start) : p(start) {}
 };
 
-// This PrintPapyrusObject_140541f20 specialization captures only the outer heading flag.
+// This PrintPapyrusObject specialization captures only the outer heading flag.
 // src: REASONED 0x140543ce0, console printer for a script object with a single heading flag
-__declspec(nothrow) bool PrintPapyrusObject_140541f20(Object *apObj, const VMPtr &apVM,
+__declspec(nothrow) bool PrintPapyrusObject(Object *apObj, const VMPtr &apVM,
                    const BSFixedString &asVarMatchPattern, const PrintHeader &aPrintHeader) {
   bool printed = false;
   bool bfilteringForVariables = asVarMatchPattern.QLength() != 0;
@@ -376,9 +376,9 @@ __declspec(nothrow) bool PrintPapyrusObject_140541f20(Object *apObj, const VMPtr
     ScriptHeader printLocalHeader = {blocalHeaderPrinted, aPrintHeader, ptype};
     if (!bfilteringForVariables) {
       printLocalHeader.Print();
-      GameScript_TimerEventHandler_ForEachTimer(BSTSingletonSDMBase_pinstanceS_88, *apObj, TimerCallback(std_Func_impl_vftable_34));
-      GameScript_TimerEventHandler_ForEachGameTimeTimer(BSTSingletonSDMBase_pinstanceS_88, *apObj, TimerCallback(std_Func_impl_vftable_35));
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_383, apObj->sCurrentState.QString());
+      GameScript_TimerEventHandler_ForEachTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_37beb9fc));
+      GameScript_TimerEventHandler_ForEachGameTimeTimer(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, *apObj, TimerCallback(std_Func_impl_vftable_lambda_48efb91e));
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_Script_state_s, apObj->sCurrentState.QString());
     }
     NameArray svarNamesA;
     VariableNameCollector collector = {svarNamesA};
@@ -410,9 +410,9 @@ __declspec(nothrow) bool PrintPapyrusObject_140541f20(Object *apObj, const VMPtr
     }
     if (!bprintedProperties && blocalHeaderPrinted) {
       if (bfilteringForVariables)
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_384);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_matching_auto_properties);
       else
-        BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_385);
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_auto_properties);
     }
 
     bool bprintedVarHeader = false;
@@ -435,7 +435,7 @@ __declspec(nothrow) bool PrintPapyrusObject_140541f20(Object *apObj, const VMPtr
       if (variables(*it.p) != 1)
         break;
     if (!bprintedVars && bprintedVarHeader)
-      BSTSingletonSDMBase_pinstanceS_54->PrintLine(string_386);
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(str_No_variables);
     printed = bprintedVars || bprintedProperties;
   }
   return printed;

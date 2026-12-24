@@ -1,11 +1,13 @@
 // Functions of shared/tesforms/character/BGSScene in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <intrin.h>
+#include <math.h>
 
 // @f4 0x14058d1b0
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -291,7 +293,7 @@ public:
   bool EndPhase(BGSScene *, unsigned, bool);
 };
 class MenuTopicManager;
-extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern void MenuTopicManager_ComputeCenterPoint(MenuTopicManager *);
 extern BGSScene *PlayerCharacter_QSceneAllowsDialogueCamera(PlayerCharacter *);
 extern float TESObjectREFR_GetDistanceFromPoint(const TESObjectREFR *, const NiPoint3 &);
@@ -391,7 +393,7 @@ void BGSScene::RunScene() throw() {
         UpdateCurrentPhaseActions();
         if (phase->EndPhase(this, iCurrentActivePhase, flag(1))) {
           if (IsPlayerDialogue())
-            MenuTopicManager_ComputeCenterPoint(BSTSingletonSDMBase_pinstanceS_7);
+            MenuTopicManager_ComputeCenterPoint(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
           ++iCurrentActivePhase;
           m_uFlags.Clear(1);
         }
@@ -419,3 +421,333 @@ void BGSScene::RunScene() throw() {
 }
 }   // namespace ns_BGSScene_RunScene
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
+// @f4 0x14058e050
+namespace ns_BGSScene_SetSceneRandomDialoguePack {
+class Actor;
+class TESObjectREFR;
+class TESObjectCELL;
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject() throw();
+  virtual void DeleteThis() throw();
+  long refCount;
+  void Release() {
+    unsigned count = _InterlockedDecrement(&refCount);
+    if (!(count & 0x3ff))
+      DeleteThis();
+  }
+};
+template <unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Base> class BSPointerHandle : public Base {
+public:
+  BSPointerHandle() { value = 0; }
+  BSPointerHandle(const BSPointerHandle &other) { value = other.value; }
+};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
+    ObjectHandle;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+class TESForm {
+public:
+  virtual ~TESForm() throw();
+  char formData[8];
+  unsigned formFlags, formID;
+  char formState[2];
+  unsigned char formType;
+  char formEnd[5];
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  struct Methods {
+    void *formMethods[192];
+    bool (*IsDead)(TESObjectREFR *, bool);
+  };
+  bool IsDead(bool notInProcess) {
+    return (*reinterpret_cast<Methods **>(this))->IsDead(this, notInProcess);
+  }
+  char referenceState[0x88];
+  TESObjectCELL *pParentCell;
+  char rotation[16];
+  NiPoint3 location;
+  char referenceTail[0x110 - 0xdc];
+  bool HasFormFlag(unsigned bit) const { return ((formFlags >> bit) & 1) != 0; }
+};
+class AIProcess {
+public:
+  void SetQueuedDialogueTarget(ActorHandle) throw();
+};
+class Actor : public TESObjectREFR {
+public:
+  char magicTarget[0x18];
+  void *movement;
+  char processState[0x300 - 0x130];
+  AIProcess *pCurrentProcess;
+  char runtime[0x43c - 0x308];
+  unsigned dialogueFlags;
+  ActorHandle GetActorHandle() throw();
+};
+
+class TESQuest {
+public:
+  ObjectHandle GetAliasedRef(unsigned) const throw();
+};
+class BGSScene;
+struct ActorMethods {
+  void *beforeScene[0x2e0 / 8];
+  BGSScene *(*GetScene)(Actor *);
+  void *before3D[(0x460 - 0x2e8) / 8];
+  void *(*Get3D)(Actor *);
+};
+template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
+  bool empty() const { return size == 0; }
+  T *begin() const { return empty() ? 0 : static_cast<T *>(data); }
+  T *end() const { return empty() ? 0 : static_cast<T *>(data) + size; }
+};
+class BGSScene {
+public:
+  char formAndKeywords[0x28];
+  unsigned m_uFlags;
+  SceneArray<void *> PhasesA;
+  SceneArray<unsigned> ActorsA, ActorFlagsA, ActorProgressionFlagsA;
+  SceneArray<void *> ActionsA;
+  TESQuest *pParentQuest;
+  BGSScene *pTemplateScene;
+  unsigned uiFlags;
+  void *RepeatConditions;
+  unsigned iSpeakerID, iCurrentActivePhase, iStartPhase;
+  float fRandomSceneTimer;
+  void SetSceneRandomDialoguePack();
+};
+extern SceneArray<unsigned> const &BGSScene_GetActors(BGSScene const *) throw();
+struct RefPtr {
+  TESObjectREFR *ptr;
+  RefPtr(ObjectHandle const &h);
+  ~RefPtr() {
+    if (ptr)
+      ptr->Release();
+  }
+};
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectHandle const &, RefPtr &) throw();
+inline RefPtr::RefPtr(const ObjectHandle &handle) : ptr(0) {
+  BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this);
+}
+extern bool Actor_IsinDialogue(Actor *) throw();
+extern bool AIProcess_ComputeCanInitiateDialogueWithNPC(const AIProcess *, Actor *, Actor *, bool) throw();
+extern bool AIProcess_GetStartedConversation(const AIProcess *) throw();
+extern bool bRandomscenerunning;
+extern float fAnotherRandomSceneTimer, appTimer_fDelta, fAIWalkAwayTimerForConversation_uValue_str;
+
+// src: PC_PDB_2019 0x14058e050
+void BGSScene::SetSceneRandomDialoguePack() {
+  if (!(static_cast<unsigned char>(m_uFlags >> 5) & 1))
+    return;
+  Actor *speaker = 0, *target = 0;
+  bool valid = true;
+  const SceneArray<unsigned> &actors =
+      pTemplateScene ? BGSScene_GetActors(pTemplateScene) : ActorsA;
+  for (auto it = actors.begin(), end = actors.end(); it != end; ++it) {
+    if (*it != ~0u) {
+      RefPtr ref(pParentQuest->GetAliasedRef(*it));
+      if (ref.ptr) {
+        Actor *actor =
+            ref.ptr->formType == 0x41 ? static_cast<Actor *>(ref.ptr) : 0;
+        if (actor) {
+          if (!speaker)
+            speaker = actor;
+          else if (!target)
+            target = actor;
+        } else
+          valid = false;
+      }
+    }
+    if (!valid)
+      break;
+  }
+  if (!bRandomscenerunning)
+    fAnotherRandomSceneTimer -= appTimer_fDelta;
+  if (!speaker || !target) {
+    m_uFlags |= 1u << 20;
+    return;
+  }
+  AIProcess *speakerProcess = speaker->pCurrentProcess;
+  if (!speakerProcess || !target->pCurrentProcess || Actor_IsinDialogue(speaker) ||
+      !speaker->pCurrentProcess ||
+      !(*reinterpret_cast<ActorMethods **>(speaker))->Get3D(speaker)) {
+    m_uFlags |= 1u << 20;
+    return;
+  }
+  if (fAnotherRandomSceneTimer > 0.0f)
+    return;
+  if ((*reinterpret_cast<ActorMethods **>(speaker))->GetScene(speaker) ||
+      (*reinterpret_cast<ActorMethods **>(target))->GetScene(target)) {
+    if (fAnotherRandomSceneTimer <= 0.0f)
+      fAnotherRandomSceneTimer = 1.0f;
+    return;
+  }
+  if (!AIProcess_ComputeCanInitiateDialogueWithNPC(speaker->pCurrentProcess, target, speaker, false)) {
+    m_uFlags |= 1u << 20;
+    return;
+  }
+  if (speaker->pCurrentProcess && AIProcess_GetStartedConversation(speaker->pCurrentProcess)) {
+    AIProcess *process = speaker->pCurrentProcess;
+    process->SetQueuedDialogueTarget(target->GetActorHandle());
+  } else if (AIProcess *process = target->pCurrentProcess)
+    process->SetQueuedDialogueTarget(speaker->GetActorHandle());
+  else
+    m_uFlags |= 1u << 20;
+  fRandomSceneTimer = fAIWalkAwayTimerForConversation_uValue_str;
+  speaker->dialogueFlags |= 1;
+  target->dialogueFlags |= 1;
+}
+}   // namespace ns_BGSScene_SetSceneRandomDialoguePack
+
+// @f4 0x14058f2f0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BGSScene_FindSceneCenterPoint {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        FER_STOP = 0,
+        FER_CONTINUE = 1
+    };
+}
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    const T* begin() const
+    {
+        if (!size) return 0;
+        return static_cast<const T*>(Allocator::data);
+    }
+    const T* end() const
+    {
+        if (!size) return 0;
+        const T* d = static_cast<const T*>(Allocator::data);
+        return d + size;
+    }
+
+    template <class F>
+    void ForEach(F& func) const
+    {
+        for (const T* entry = begin(), *last = end(); entry != last; ++entry)
+            if (func(*entry) != BSContainer::FER_CONTINUE)
+                break;
+    }
+};
+
+class TESQuest;
+class BGSScenePhase;
+class BGSSceneAction;
+
+class BGSScene
+{
+public:
+    NiPoint3 FindSceneCenterPoint(bool abIgnoreParentScene);
+
+    const BSTArray<unsigned>& GetActors() const
+    {
+        return pTemplateScene ? pTemplateScene->GetActors() : ActorsA;
+    }
+
+private:
+    class FindCenterPointFunctor
+    {
+    public:
+        FindCenterPointFunctor(BGSScene* scene, bool ignoreParentScene);
+        BSContainer::ForEachResult operator()(unsigned actorID);
+
+        BGSScene* pScene;
+        NiPoint3 minimum;
+        NiPoint3 maximum;
+        unsigned short actorCount;
+        bool bIgnoreParentScene;
+    };
+
+    char formData[0x30];
+    BSTArray<BGSScenePhase*> PhasesA;
+    BSTArray<unsigned> ActorsA;
+    BSTArray<unsigned> ActorFlagsA;
+    BSTArray<unsigned> ActorProgressionFlagsA;
+    BSTArray<BGSSceneAction*> ActionsA;
+    TESQuest* pParentQuest;
+    BGSScene* pTemplateScene;
+    char sceneState[0x20];
+    float fMaxREFDistanceCenter;
+};
+
+class PlayerCharacter
+{
+public:
+    char referenceData[0xd0];
+    NiPoint3 Position;
+};
+
+extern "C" PlayerCharacter* pPlayer_2;
+extern "C" const NiPoint3 NiPoint3_ZERO;
+extern "C" const float real_00800000;
+
+inline BGSScene::FindCenterPointFunctor::FindCenterPointFunctor(BGSScene* scene, bool ignoreParentScene)
+    : pScene(scene),
+      minimum(FLT_MAX, FLT_MAX, FLT_MAX),
+      maximum(real_00800000, real_00800000, real_00800000),
+      actorCount(0),
+      bIgnoreParentScene(ignoreParentScene)
+{
+}
+
+static inline NiPoint3 operator+(const NiPoint3& lhs, const NiPoint3& rhs)
+{
+    return NiPoint3(lhs.x + rhs.x, lhs.y + rhs.y, lhs.z + rhs.z);
+}
+
+static inline NiPoint3 operator-(const NiPoint3& lhs, const NiPoint3& rhs)
+{
+    return NiPoint3(lhs.x - rhs.x, lhs.y - rhs.y, lhs.z - rhs.z);
+}
+
+static inline NiPoint3 operator*(const NiPoint3& point, float scale)
+{
+    return NiPoint3(point.x * scale, point.y * scale, point.z * scale);
+}
+
+static inline float Length(const NiPoint3& point)
+{
+    return sqrtf(point.x * point.x + point.y * point.y + point.z * point.z);
+}
+
+static inline void Assign(NiPoint3& d, const NiPoint3& s)
+{
+    d.x = s.x;
+    d.y = s.y;
+    d.z = s.z;
+}
+
+// src: PC_PDB_2019 0x14058f2f0
+NiPoint3 BGSScene::FindSceneCenterPoint(bool abIgnoreParentScene)
+{
+    FindCenterPointFunctor func(this, abIgnoreParentScene);
+    GetActors().ForEach(func);
+
+    NiPoint3 minimum(func.minimum.x, func.minimum.y, func.minimum.z);
+    NiPoint3 center(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
+    if (minimum.x == FLT_MAX)
+        Assign(minimum, pPlayer_2->Position);
+
+    if (func.actorCount <= 1)
+        Assign(center, minimum);
+    else
+        Assign(center, (func.maximum + minimum) * 0.5f);
+
+    fMaxREFDistanceCenter = Length(func.maximum - center);
+    return center;
+}
+}   // namespace ns_BGSScene_FindSceneCenterPoint
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")

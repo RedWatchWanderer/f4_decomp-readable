@@ -27,12 +27,12 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -41,7 +41,7 @@ struct MemoryContextScope {
 class BSDynamicTriShape : public NiObject {
 public:
     // BSDynamicTriShape::BSDynamicTriShape  // src: modding community (Buffout 4 PDB)
-    BSDynamicTriShape* BSDynamicTriShape_ctor_void();
+    BSDynamicTriShape* BSDynamicTriShape_ctor();
 
     static NiObject* CreateObject();
 };
@@ -52,7 +52,7 @@ NiObject* BSDynamicTriShape::CreateObject()
     MemoryContextScope context(59);
     void* memory = GetMemoryManager().Allocate(0x1B0, 0x10, true);  // sizeof(BSDynamicTriShape)
     if (memory) {
-        return static_cast<BSDynamicTriShape*>(memory)->BSDynamicTriShape_ctor_void();
+        return static_cast<BSDynamicTriShape*>(memory)->BSDynamicTriShape_ctor();
     }
     return 0;
 }

@@ -2,9 +2,67 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSTArray.h"
-#include "NiPoint3.h"
+#include <intrin.h>
+#include <cstdlib>
 #include <new>
+#include "BSTArray.h"
+#include "NiObject.h"
+#include <stdlib.h>
+#include "NiPoint3.h"
+
+// @f4 0x141cc66d0
+namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName {
+class BSFixedString
+{
+public:
+    explicit BSFixedString(const char* text);
+
+private:
+    const void* entry;
+};
+
+enum FurnitureAnimationFilterTypes : unsigned int
+{
+    FirstFurnitureAnimationFilter = 1
+};
+
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern BSFixedString BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[];
+extern unsigned int BSFixedString_QEmptyString_local_static_guard;
+extern const char str_empty[];
+
+extern "C" void atexit_BSFixedString_QEmptyString_empty();
+
+namespace BSFurnitureMarkerUtils
+{
+// src: PC_PDB_2019 0x141cc66d0
+const BSFixedString& GetFurnitureAnimationFilterName(FurnitureAnimationFilterTypes filterType)
+{
+    const unsigned int filterCount = 5;
+    unsigned int index = 0;
+    unsigned int filter = FirstFurnitureAnimationFilter;
+    do
+    {
+        if (filter == filterType)
+            break;
+        filter = _rotl(filter, 1);
+        ++index;
+    } while (index < filterCount);
+
+    if (index < filterCount)
+        return BSFurnitureMarkerUtils_FurnitureAnimationFilterNames[index];
+
+    const unsigned int initialized = BSFixedString_QEmptyString_local_static_guard;
+    if (!(initialized & 1))
+    {
+        BSFixedString_QEmptyString_local_static_guard = initialized | 1;
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        std::atexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+    return BSFixedString_QEmptyString_empty;
+}
+}
+}   // namespace ns_BSFurnitureMarkerUtils_GetFurnitureAnimationFilterName
 
 // @f4 0x141cc6860
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")

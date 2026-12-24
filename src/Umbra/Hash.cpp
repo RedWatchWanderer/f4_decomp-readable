@@ -332,10 +332,10 @@ void Umbra_Hash_unsigned_int_int_get_2(void)
 }   // namespace ns_Umbra_Hash_unsigned_int_int_get_2
 
 // @f4 0x1428ec1b0
-namespace ns_Umbra_Hash_unsigned_int_int_get_u_int_int {
+namespace ns_Umbra_Hash_unsigned_int_int_get_3 {
 void *Umbra_Hash_unsigned_int_int_get(void *first, void *second);
 
-bool Umbra_Hash_unsigned_int_int_get_u_int_int(void *first, void *second, uint32_t *output) {
+bool Umbra_Hash_unsigned_int_int_get_3(void *first, void *second, uint32_t *output) {
   void *result = Umbra_Hash_unsigned_int_int_get(first, second);
   if (!result) {
     return false;
@@ -343,7 +343,7 @@ bool Umbra_Hash_unsigned_int_int_get_u_int_int(void *first, void *second, uint32
   *output = *reinterpret_cast<const uint32_t *>(result);
   return true;
 }
-}   // namespace ns_Umbra_Hash_unsigned_int_int_get_u_int_int
+}   // namespace ns_Umbra_Hash_unsigned_int_int_get_3
 
 // @f4 0x1428ec580
 namespace ns_Umbra_Hash_int_int_getDefault {

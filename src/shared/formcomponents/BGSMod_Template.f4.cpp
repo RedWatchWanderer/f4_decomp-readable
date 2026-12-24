@@ -1,12 +1,18 @@
 // Functions of shared/formcomponents/BGSMod_Template in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
+#include "BSTArray_inst.h"
+#include "BSScrapArray.h"
+#include "BSSpinLock.h"
+#include "BSExtraData.h"
 
 // @f4 0x140050720
-namespace ns_BGSMod_Template_Item_ctor_BGSMod_Template_Item_BGSMod_Template_Item_Data {
+namespace ns_BGSMod_Template_Item_ctor_Data {
 // src: PC_PDB_2019 0x140050720
 // Shared/FormComponents/BGSMod_Template.cpp
 
@@ -107,14 +113,14 @@ namespace BGSMod
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:
@@ -139,43 +145,7 @@ BGSMod::Template::Item::Item(const Item& arItem, Data& arData)
     BSMemoryContext context(kContextItemCopy);
     cName.SetString(pFullName);
 }
-}   // namespace ns_BGSMod_Template_Item_ctor_BGSMod_Template_Item_BGSMod_Template_Item_Data
-
-// @f4 0x140051060
-namespace ns_BGSMod_Template_Items_dtor {
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent() {}
-};
-extern void BSTArrayBase_dtor(BSTArrayBase* elements);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-struct ModItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-    ~ModItemArray() {
-        if (allocator.data) {
-            allocator.Deallocate();
-            elements.size = 0;
-        }
-        BSTArrayBase_dtor(&elements);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-};
-namespace BGSMod { namespace Template {
-class Items : public BaseFormComponent {
-public:
-    virtual ~Items();
-    ModItemArray items;
-};
-}}
-extern void BGSMod_Template_Items_ClearDataComponent(BGSMod::Template::Items* items);
-
-// src: RTTI for BGSMod::Template::Items; destroys its item contents and storage.
-BGSMod::Template::Items::~Items()
-{
-    BGSMod_Template_Items_ClearDataComponent(this);
-}
-}   // namespace ns_BGSMod_Template_Items_dtor
+}   // namespace ns_BGSMod_Template_Item_ctor_Data
 
 // @f4 0x140051400
 namespace ns_BGSMod_Template_Items_Load {
@@ -208,7 +178,7 @@ class Unknown_File {
 public:
     uint32_t TESFile_GetTESChunk();
     bool TESFile_NextChunk();
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);
 };
 
 static const uint32_t kUnknown_ObjectCount = 0x4554424f;
@@ -217,17 +187,17 @@ static const uint32_t kUnknown_Stop = 0x504f5453;
 class Unknown;
 
 // TESFullName and BGSMod::Template::Item vtables.  src: f4decomp_symbols.json
-extern const void* TESFullName_vftable_2[];
+extern const void* TESFullName_vftable[];
 extern const void* BGSMod_Template_Item_vftable[];
 
-void BGSLocalizedString_ctor_void(void* name) throw();
+void BGSLocalizedString_ctor(void* name) throw();
 
 // The name component.  src: RTTI (TESFullName)
 struct Unknown_FullName {
     Unknown_FullName()
     {
-        vtable = TESFullName_vftable_2;
-        BGSLocalizedString_ctor_void(&name);
+        vtable = TESFullName_vftable;
+        BGSLocalizedString_ctor(&name);
     }
 
     const void* const* vtable;
@@ -329,7 +299,7 @@ void Unknown::BGSMod_Template_Items_Load(Unknown_File* file)
         switch (type) {
         case kUnknown_ObjectCount: {
             uint32_t count;
-            file->TESFile_GetChunkData_void_u_int(&count, 4);
+            file->TESFile_GetChunkData_uint(&count, 4);
             file->TESFile_NextChunk();
             if (!count) {
                 return;
@@ -453,14 +423,14 @@ namespace BGSMod
 class BSMemoryContext
 {
 public:
-    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS_2)
+    BSMemoryContext(uint32_t auiContext) : m_uiPrevious(etMemContextS)
     {
-        etMemContextS_2 = auiContext;
+        etMemContextS = auiContext;
     }
 
     ~BSMemoryContext()
     {
-        etMemContextS_2 = m_uiPrevious;
+        etMemContextS = m_uiPrevious;
     }
 
 private:
@@ -488,15 +458,356 @@ bool BGSMod::Template::Items::CreateInstanceDataForReference(TESObjectREFR* apRe
 }
 }   // namespace ns_BGSMod_Template_Items_CreateInstanceDataForReference
 
+// @f4 0x1400517b0
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+class BGSKeyword;
+class TESBoundObject;
+class TESForm;
+struct INSTANCE_FILTER;
+class TBO_InstanceData;
+
+namespace BGSMod
+{
+namespace Template
+{
+class Item;
+class Items;
+}
+}
+
+// src: PDB 1.10.155 (the pair of members)
+template <class TFirst, class TSecond>
+struct BSTTuple
+{
+    TFirst First;
+    TSecond Second;
+};
+
+// src: PDB 1.10.155 (the two members, the four lock methods used and the size, 0x8)
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void LockForWrite();
+    void UnlockRead();
+    void UnlockWrite();
+
+    unsigned int uiWriterThread;
+    volatile unsigned int uiLock;
+};
+
+// src: PDB 1.10.155 (the read lock policy of the scoped lock: its two static calls)
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& lock) { lock.LockForRead(); }
+    static void Unlock(T& lock) { lock.UnlockRead(); }
+};
+
+// src: PDB 1.10.155 (the write lock policy of the scoped lock: its two static calls)
+template <class T>
+struct BSAutoLockWriteLockPolicy
+{
+    static void Lock(T& lock) { lock.LockForWrite(); }
+    static void Unlock(T& lock) { lock.UnlockWrite(); }
+};
+
+// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator used here)
+enum MEM_CONTEXT
+{
+    MC_GAME_MISC = 0x57
+};
+
+// src: PDB 1.10.155 (the member and the four methods)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext()
+    {
+        Leave();
+    }
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = static_cast<uint32_t>(memContext);
+    }
+    void Leave()
+    {
+        etMemContextS = static_cast<uint32_t>(iOldMemContext);
+    }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+// src: PDB 1.10.155 (the scrap array over the kit's allocator and base: the counting constructor, Add, element access and the destructor)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray() {}
+    BSScrapArray(unsigned int count)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        BSTArrayBase::InitialReserve(functor, count, sizeof(T));
+    }
+    ~BSScrapArray()
+    {
+        if (this->data)
+        {
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
+
+    unsigned int QSize() const { return this->size; }
+    bool QEmpty() const { return this->size == 0; }
+    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
+    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
+
+    unsigned int Add(const T& item)
+    {
+        unsigned int index;
+        {
+            BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+            index = BSTArrayBase::AddUninitialized(functor, this->capacity, sizeof(T));
+        }
+        if (index != UINT32_MAX)
+        {
+            T* slot = static_cast<T*>(this->data) + index;
+            if (slot)
+                *slot = item;
+        }
+        return index;
+    }
+};
+
+// src: PDB 1.10.155 (the members and the size, 0x28)
+struct INSTANCE_FILTER
+{
+    INSTANCE_FILTER()
+        : uiLevelOverride(0), cTierStartLevel(0), cAltLevelsPerTier(0), bEpic(false), KeywordChanceA()
+    {
+    }
+
+    unsigned int uiLevelOverride;
+    unsigned char cTierStartLevel;
+    unsigned char cAltLevelsPerTier;
+    bool bEpic;
+    BSScrapArray<BSTTuple<BGSKeyword*, unsigned int> > KeywordChanceA;
+};
+
+// src: PDB 1.10.155 (HasExtra, AddExtra and the head, tail and flags members)
+class BaseExtraList
+{
+public:
+    bool HasExtra(unsigned char type) const;
+    BSExtraData* AddExtra(BSExtraData* extra);
+
+    BSExtraData* pHead;
+    BSExtraData** ppTail;
+    unsigned char* pFlags;
+};
+
+// src: PDB 1.10.155 (the extra list at 0x8, the lock and CreateInstanceData)
+class ExtraDataList
+{
+public:
+    TBO_InstanceData* CreateInstanceData(TESBoundObject* object, bool useDefault);
+
+    uint8_t unknown000[0x8];
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
+};
+
+// src: PDB 1.10.155 (the size, 0x20)
+class TESForm
+{
+public:
+    uint8_t unknown000[0x20];
+};
+
+// src: PDB 1.10.155 (the base and the size, 0x68)
+class TESBoundObject : public TESForm
+{
+public:
+    uint8_t unknown020[0x48];
+};
+
+// src: PDB 1.10.155 (the base, the constructor, the values pointer and the item index)
+class BGSObjectInstanceExtra : public BSExtraData
+{
+public:
+    BGSObjectInstanceExtra(const BGSMod::Template::Item* item, TESForm* form, const INSTANCE_FILTER* filter);
+
+    const void* pValues;
+    unsigned short usItemIndex;
+};
+
+namespace BSRandom
+{
+    unsigned int UnsignedInt(unsigned int count);
+}
+
+BGSMod::Template::Items* TESForm_GetFormComponent_2(TESForm* form, unsigned int componentType); // TESForm::GetFormComponent
+
+namespace BGSMod
+{
+namespace Template
+{
+// src: PDB 1.10.155 (the filter and level methods, the parent, level, tier and default members, the size, 0x38)
+class Item
+{
+public:
+    bool PassesFilter(const INSTANCE_FILTER& filter) const;
+    bool CheckLevel(unsigned char level) const;
+    bool QDefault() const { return bDefault; }
+
+    uint8_t unknown000[0x30];
+    unsigned short usParent;
+    unsigned char cLevelMin;
+    unsigned char cLevelMax;
+    unsigned char cKeywords;
+    unsigned char cTierStartLevel;
+    unsigned char cAltLevelsPerTier;
+    bool bDefault : 1;
+    bool bFullNameEditorOnly : 1;
+};
+
+// src: PDB 1.10.155 (the item array at 0x8, the count and indexing, CreateInstanceDataForObjectAndExtra)
+class Items
+{
+public:
+    static bool CreateInstanceDataForObjectAndExtra(TESBoundObject& object, ExtraDataList& extra, const INSTANCE_FILTER* filter, bool useDefault);
+
+    unsigned int QCount() const { return ItemA.size; }
+    Item* operator[](unsigned int index) const { return static_cast<Item**>(ItemA.data)[index]; }
+
+    uint8_t unknown000[0x8];
+    BSTArray<Item*, BSTArrayHeapAllocator> ItemA;
+};
+}
+}
+
+// src: PC_PDB_2019 0x1400517b0
+bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject& arObject, ExtraDataList& arExtra, const INSTANCE_FILTER* apInstanceFilter, bool abUseDefault)
+{
+    AutoMemContext autoMemContext(MC_GAME_MISC, true, __FILE__, __LINE__); // Q14: the memory-context guard, kept for the bytes (the PDB lists no such local); 1049 B with it (exact), 1021 B without it
+    bool result = false;
+
+    bool hasExtra = false;
+    {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(arExtra.ExtraRWLock);
+        hasExtra = arExtra.ExtraData.HasExtra(0x35);
+    }
+
+    if (!hasExtra)
+    {
+        Items* pItems = TESForm_GetFormComponent_2(&arObject, 0x544a424f);
+        if (pItems)
+        {
+            const unsigned int& uiCount = pItems->QCount(); // the item count, held by reference
+            if (uiCount)
+            {
+                BSScrapArray<unsigned int> validItemsA(uiCount);
+                BSScrapArray<unsigned int> defaultItemsA(uiCount);
+
+                for (unsigned int i = 0; i < uiCount; ++i)
+                {
+                    Item* pItem = (*pItems)[i];
+                    if (pItem)
+                    {
+                        if (pItem->QDefault())
+                        {
+                            defaultItemsA.Add(i);
+                        }
+                        else if (!abUseDefault)
+                        {
+                            bool bPassesFilter = false;
+                            if (apInstanceFilter)
+                            {
+                                bPassesFilter = pItem->PassesFilter(*apInstanceFilter);
+                            }
+                            else
+                            {
+                                INSTANCE_FILTER tempfilter;
+                                bPassesFilter = pItem->PassesFilter(tempfilter);
+                            }
+
+                            if (bPassesFilter)
+                            {
+                                if (apInstanceFilter)
+                                    bPassesFilter = pItem->CheckLevel(static_cast<unsigned char>(apInstanceFilter->uiLevelOverride));
+                                if (bPassesFilter)
+                                    validItemsA.Add(i);
+                            }
+                        }
+                    }
+                }
+
+                unsigned int uiSelectedItem;
+                if (abUseDefault)
+                {
+                    if (defaultItemsA.QEmpty())
+                        uiSelectedItem = 0;
+                    else
+                        uiSelectedItem = defaultItemsA[BSRandom::UnsignedInt(defaultItemsA.QSize())];
+                }
+                else
+                {
+                    if (validItemsA.QEmpty())
+                    {
+                        if (defaultItemsA.QEmpty())
+                            uiSelectedItem = 0;
+                        else
+                            uiSelectedItem = defaultItemsA[BSRandom::UnsignedInt(defaultItemsA.QSize())];
+                    }
+                    else
+                        uiSelectedItem = validItemsA[BSRandom::UnsignedInt(validItemsA.QSize())];
+                }
+
+                Item* pSelectedItem = (*pItems)[uiSelectedItem];
+                void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSObjectInstanceExtra), 0, false);
+                if (pMemory)
+                {
+                    BGSObjectInstanceExtra* pExtra = new (pMemory) BGSObjectInstanceExtra(pSelectedItem, &arObject, apInstanceFilter);
+                    if (pExtra)
+                    {
+                        result = true;
+                        {
+                            BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(arExtra.ExtraRWLock);
+                            arExtra.ExtraData.AddExtra(pExtra);
+                        }
+                        arExtra.CreateInstanceData(&arObject, true);
+                    }
+                }
+            }
+        }
+    }
+
+    return result;
+}
+}   // namespace ns_BGSMod_Template_Items_CreateInstanceDataForObjectAndExtra
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x140052af0
 namespace ns_TESFullName_SetFullName {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

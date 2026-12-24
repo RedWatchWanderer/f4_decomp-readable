@@ -22,12 +22,12 @@ namespace BGSAudio {
 float QDefaultSpeedOfSound();
 }
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -349,8 +349,8 @@ public:
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
 
-    bool BSTScatterTableKernel_SetAt_RadioManager_6(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor);
-    bool BSTScatterTableKernel_SetAt_RadioManager_7(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor);
+    bool BSTScatterTableKernel_SetAt_RadioManager_3(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor);
+    bool BSTScatterTableKernel_SetAt_RadioManager_4(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor);
 
     template <class F>
     __forceinline bool ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
@@ -448,14 +448,14 @@ __forceinline bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned i
 
 // @f4-second-body 0x140ccc850
 template <class Traits>
-bool BSTScatterTableKernel<Traits>::BSTScatterTableKernel_SetAt_RadioManager_6(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor)
+bool BSTScatterTableKernel<Traits>::BSTScatterTableKernel_SetAt_RadioManager_3(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor)
 {
     return SetAt(table, hash, key, value, functor);
 }
 
 // @f4-second-body 0x140ccc9c0
 template <class Traits>
-bool BSTScatterTableKernel<Traits>::BSTScatterTableKernel_SetAt_RadioManager_7(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor)
+bool BSTScatterTableKernel<Traits>::BSTScatterTableKernel_SetAt_RadioManager_4(Entry* table, unsigned int hash, const Key& key, const Value& value, NoOpPreviousValueFunctor& functor)
 {
     return SetAt(table, hash, key, value, functor);
 }
@@ -510,20 +510,20 @@ public:
     {
         unsigned int hash = Traits::Hasher::Hash(key);
         typename Kernel::NoOpPreviousValueFunctor functor;
-        while (!Kernel::BSTScatterTableKernel_SetAt_RadioManager_6(this->entries, hash, key, value, functor))
-            BSTScatterTableBase_Rehash_RadioManager_6();
+        while (!Kernel::BSTScatterTableKernel_SetAt_RadioManager_3(this->entries, hash, key, value, functor))
+            BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData();
     }
 
     __forceinline void SetAtTransmitter(const typename Kernel::Key& key, const typename Kernel::Value& value)
     {
         unsigned int hash = Traits::Hasher::Hash(key);
         typename Kernel::NoOpPreviousValueFunctor functor;
-        while (!Kernel::BSTScatterTableKernel_SetAt_RadioManager_7(this->entries, hash, key, value, functor))
-            BSTScatterTableBase_Rehash_RadioManager_7();
+        while (!Kernel::BSTScatterTableKernel_SetAt_RadioManager_4(this->entries, hash, key, value, functor))
+            BSTScatterTableBase_Rehash_TransmitterData();
     }
 
-    void BSTScatterTableBase_Rehash_RadioManager_6();
-    void BSTScatterTableBase_Rehash_RadioManager_7();
+    void BSTScatterTableBase_Rehash_BSPointerHandle_RepeaterData();
+    void BSTScatterTableBase_Rehash_TransmitterData();
 
     __forceinline bool RemoveAt(const typename Kernel::Key& key)
     {
@@ -578,7 +578,7 @@ public:
     void ForEach(const F& functor) const
     {
         SetForEachConstShimFunctor<F> shim(functor);
-        table.BSTScatterTableBase_ForEachImpl_RadioManager_3(shim);
+        table.BSTScatterTableBase_ForEachImpl_lambda_5013f851(shim);
     }
 
     __forceinline bool Insert(const K& key) { table.SetAt(key, key); return true; }
@@ -587,7 +587,7 @@ public:
     uint64_t unk00;
     struct Table : BSTScatterTableBase<BSTScatterTableTraits<K, K, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<K>,
         BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, K, BSTSetKeyValuePolicy> >, 8> > {
-        void BSTScatterTableBase_ForEachImpl_RadioManager_3(SetForEachConstShimFunctor<RegisterRepeatedLambda>& shim) const;
+        void BSTScatterTableBase_ForEachImpl_lambda_5013f851(SetForEachConstShimFunctor<RegisterRepeatedLambda>& shim) const;
     } table;
 };
 
@@ -734,10 +734,10 @@ using namespace A0xa30a2e76;
 extern BSTHashMap<ObjectRefHandle, TransmitterData*, BSTDefaultScatterTable> TransmitterMap_2; // TransmitterMap
 extern BSTHashMap<ObjectRefHandle, ReceiverData*, BSTDefaultScatterTable> ReceiverMap_2; // ReceiverMap
 extern BSTHashMap<ObjectRefHandle, RepeaterData*, BSTDefaultScatterTable> RepeaterMap_2; // RepeaterMap
-extern ReceiverData* pPipboyReceiver_2; // pPipboyReceiver
-extern StaticObjectCache<TransmitterData, 64> TransmitterDataCache_2; // TransmitterDataCache
-extern BSReadWriteLock RadioStateLock_2; // RadioStateLock
-extern StaticObjectCache<RepeaterData, 16> RepeaterDataCache_2; // RepeaterDataCache
+extern ReceiverData* pPipboyReceiver; // pPipboyReceiver
+extern StaticObjectCache<TransmitterData, 64> TransmitterDataCache; // TransmitterDataCache
+extern BSReadWriteLock RadioStateLock; // RadioStateLock
+extern StaticObjectCache<RepeaterData, 16> RepeaterDataCache; // RepeaterDataCache
 
 // src: PC_PDB_2019 0x140cc7010
 void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int auiQuestID, TESObjectREFR* apTransmitterToRepeat, bool aUpdateReceivers)
@@ -753,12 +753,12 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
 
     ObjectRefHandle hnewTransRef = arTransmitterRef.GetHandle();
     BSUntypedPointerHandle<21, 5> hrepeatRef = apTransmitterToRepeat ? apTransmitterToRepeat->GetHandle() : BSUntypedPointerHandle<21, 5>::hNull;
-    BSAutoWriteLock kLocker(RadioStateLock_2);
+    BSAutoWriteLock kLocker(RadioStateLock);
     if (apTransmitterToRepeat) {
         {
           RepeaterData* pnewRepeaterData;
           if (!RepeaterMap_2.GetAt(hrepeatRef, pnewRepeaterData)) {
-              pnewRepeaterData = RepeaterDataCache_2.StaticObjectCache_RepeaterData_16_Acquire();
+              pnewRepeaterData = RepeaterDataCache.StaticObjectCache_RepeaterData_16_Acquire();
               RepeaterMap_2.SetAtRepeater(hrepeatRef, pnewRepeaterData);
           }
           pnewRepeaterData->kTransmitters.Insert(hnewTransRef);
@@ -778,7 +778,7 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
                 poldRepeaterData->kTransmitters.RemoveAt(hnewTransRef);
         }
     } else {
-        pnewTransData = TransmitterDataCache_2.StaticObjectCache_TransmitterData_64_Acquire();
+        pnewTransData = TransmitterDataCache.StaticObjectCache_TransmitterData_64_Acquire();
         pnewTransData->hTransRef = hnewTransRef;
         pnewTransData->fFrequency = ffrequency;
         TransmitterMap_2.SetAtTransmitter(hnewTransRef, pnewTransData);
@@ -794,9 +794,9 @@ void RegisterRadioTransmitterImpl(TESObjectREFR& arTransmitterRef, unsigned int 
     if (RepeaterMap_2.Lookup(hnewTransRef, prepeaterData)) {
         RegisterRepeatedLambda kRegister = { arTransmitterRef };
         prepeaterData->kTransmitters.ForEach(kRegister);
-    } else if (apTransmitterToRepeat && pPipboyReceiver_2) {
+    } else if (apTransmitterToRepeat && pPipboyReceiver) {
         RangeInfo* pinfo;
-        if (pPipboyReceiver_2->RangeMap.GetAt(hrepeatRef, pinfo)) {
+        if (pPipboyReceiver->RangeMap.GetAt(hrepeatRef, pinfo)) {
             pinfo->fTimeToUpdate = 0.0f;
             pinfo->uiTransSpace = 0;
         }

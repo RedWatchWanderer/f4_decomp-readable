@@ -1,11 +1,11 @@
 #include "f4_common.h"
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
-struct ScopedMemoryContext_1409fd0c0
+struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext_1409fd0c0(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_1409fd0c0() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -29,18 +29,18 @@ public:
     char pad[0x1f8];
 };
 
-extern PipboyCompanionService* BSTSingletonSDMBase_pinstanceS_122;   // pinstanceS
+extern PipboyCompanionService* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;   // pinstanceS
 extern char BSTSingletonSDMOpStaticBuffer_PipboyCompanionService_QBuffer_cBuffer;                      // cBuffer
 
 // src: PC_PDB_2019 0x1409fd0c0
 void PipboyCompanionService::InitSDM()
 {
-    ScopedMemoryContext_1409fd0c0 scope(0);
-    PipboyCompanionService* instance = BSTSingletonSDMBase_pinstanceS_122;
+    ScopedMemoryContext scope(0);
+    PipboyCompanionService* instance = BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
     if (!instance)
     {
         instance = new (&BSTSingletonSDMOpStaticBuffer_PipboyCompanionService_QBuffer_cBuffer) PipboyCompanionService();
-        BSTSingletonSDMBase_pinstanceS_122 = instance;
+        BSTSingletonSDMBase_pinstanceS_PipboyCompanionService = instance;
     }
     instance->Initialize();
 }

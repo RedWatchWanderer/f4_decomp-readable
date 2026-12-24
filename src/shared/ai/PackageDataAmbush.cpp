@@ -44,7 +44,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESAmbushPackageData_RTTI_Type_Descriptor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void* PackageLocation_ctor_void(void*);
+void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -72,7 +72,7 @@ void TESAmbushPackageData_Copy(Object* apArg1, void* apArg2)
             void* value6 = 0;
             if (result4 != 0)
             {
-                void* result5 = PackageLocation_ctor_void(result4);
+                void* result5 = PackageLocation_ctor(result4);
                 value6 = result5;
             }
             apArg1->m8 = (Object2*)value6;
@@ -219,7 +219,7 @@ void TESAmbushPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 // @f4 0x14071fc50
 namespace ns_TESAmbushPackageData_LoadGame {
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* source, void* destination, uint32_t size, uint32_t count);
-extern "C" void* PackageLocation_ctor_void(void* object);
+extern "C" void* PackageLocation_ctor(void* object);
 extern "C" void PackageLocation_LoadGame(void* object, void* source);
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 
@@ -247,7 +247,7 @@ void TESAmbushPackageData_LoadGame(Holder* self, void* source)
 
     void* object = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
     if (object)
-        object = PackageLocation_ctor_void(object);
+        object = PackageLocation_ctor(object);
 
     self->m_pField08 = object;
     PackageLocation_LoadGame(object, source);

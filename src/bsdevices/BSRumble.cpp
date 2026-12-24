@@ -61,14 +61,14 @@ void Rumble_InitSDM()
 namespace ns_Rumble_KillSDM {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
 
-extern "C" BSSpinLock RumbleLock_2;
+extern "C" BSSpinLock RumbleLock;
 extern "C" BSTArrayHeapAllocator BigMotorDiscreteA;
 extern "C" uint32_t BigMotorDiscreteA_iSize;
 extern "C" BSTArrayHeapAllocator SmallMotorDiscreteA;
 extern "C" uint32_t SmallMotorDiscreteA_iSize;
 extern "C" BSTArrayHeapAllocator BigMotorContinuousA;
 extern "C" uint32_t BigMotorContinuousA_iSize;
-extern "C" BSTArrayHeapAllocator SmallMotorContinuousA_2;
+extern "C" BSTArrayHeapAllocator SmallMotorContinuousA;
 extern "C" uint32_t SmallMotorContinuousA_iSize;
 extern "C" BSTArrayHeapAllocator BigMotorPatternA;
 extern "C" uint32_t BigMotorPatternA_iSize;
@@ -78,7 +78,7 @@ extern "C" volatile long RumbleLock_uiLockCount;
 
 extern "C" void Rumble_KillSDM()
 {
-    BSSpinLock_Lock(&RumbleLock_2, 0);
+    BSSpinLock_Lock(&RumbleLock, 0);
 
     if (BigMotorDiscreteA.data != nullptr) {
         BigMotorDiscreteA.Deallocate();
@@ -92,8 +92,8 @@ extern "C" void Rumble_KillSDM()
         BigMotorContinuousA.Deallocate();
         BigMotorContinuousA_iSize = 0;
     }
-    if (SmallMotorContinuousA_2.data != nullptr) {
-        SmallMotorContinuousA_2.Deallocate();
+    if (SmallMotorContinuousA.data != nullptr) {
+        SmallMotorContinuousA.Deallocate();
         SmallMotorContinuousA_iSize = 0;
     }
     if (BigMotorPatternA.data != nullptr) {
@@ -107,7 +107,7 @@ extern "C" void Rumble_KillSDM()
 
     long expected = RumbleLock_uiLockCount;
     if (expected - 1 == 0) {
-        RumbleLock_2.owningThread = 0;
+        RumbleLock.owningThread = 0;
         _mm_mfence();
         _InterlockedCompareExchange(&RumbleLock_uiLockCount, 0, expected);
     } else {
@@ -128,21 +128,21 @@ struct Arr_1b25f50 {
     BSTArrayBase base;
 };
 
-extern BSSpinLock RumbleLock_2;
+extern BSSpinLock RumbleLock;
 extern uint32_t uiCurrentContinuous;
-extern Arr_1b25f50 SmallMotorContinuousA_2;
+extern Arr_1b25f50 SmallMotorContinuousA;
 extern Arr_1b25f50 BigMotorContinuousA;
 
 uint32_t __fastcall target(uint32_t kind, float val) {
-    RumbleLock_2.Lock();
+    RumbleLock.Lock();
     uint32_t id = uiCurrentContinuous;
     Entry_1b25f50 entry = { val, id };
     Entry_1b25f50* slot = 0;
     if (kind == 1) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&SmallMotorContinuousA_2.alloc);
-        uint32_t idx = SmallMotorContinuousA_2.base.AddUninitialized(functor, SmallMotorContinuousA_2.alloc.capacity, sizeof(Entry_1b25f50));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&SmallMotorContinuousA.alloc);
+        uint32_t idx = SmallMotorContinuousA.base.AddUninitialized(functor, SmallMotorContinuousA.alloc.capacity, sizeof(Entry_1b25f50));
         if (idx != static_cast<uint32_t>(-1)) {
-            slot = static_cast<Entry_1b25f50*>(SmallMotorContinuousA_2.alloc.data) + idx;
+            slot = static_cast<Entry_1b25f50*>(SmallMotorContinuousA.alloc.data) + idx;
         }
     } else {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&BigMotorContinuousA.alloc);
@@ -155,7 +155,7 @@ uint32_t __fastcall target(uint32_t kind, float val) {
         *slot = entry;
     }
     ++uiCurrentContinuous;
-    RumbleLock_2.Unlock();
+    RumbleLock.Unlock();
     return id;
 }
 }   // namespace ns_Rumble_AddContinuousRumble
@@ -200,7 +200,7 @@ struct Object
 
 extern "C" uint32_t uiLeftMotorMax;
 extern "C" uint32_t uiRightMotorMax;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_116;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern "C" Object* BSInputDeviceManager_QGamepad(void* global);
 
 // Scales the two inputs and forwards them to the looked-up object.
@@ -209,14 +209,14 @@ extern "C" void PlatformRumble(float x, float y)
     uint16_t a = (uint16_t)((float)uiLeftMotorMax * x);
     uint16_t b = (uint16_t)((float)uiRightMotorMax * y);
 
-    Object* object = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116);
+    Object* object = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     if (object != 0)
         ((void (*)(Object*, float, float))object->vtable[6])(object, (float)a, (float)b);
 }
 }   // namespace ns_PlatformRumble
 
 // @f4 0x141b26c50
-namespace ns_lambda_586e44e5_operator_call {
+namespace ns_BSRumble_lambda_586e44e5_operator_call {
 struct Pair
 {
     float value;    // 0x00
@@ -250,7 +250,7 @@ struct PairArray
 };
 
 // Tracks the maximum value and ages every entry, dropping the ones that run out.
-void lambda_586e44e5_operator_call(const float* decay, float* maxValue, PairArray* array)
+void BSRumble_lambda_586e44e5_operator_call(const float* decay, float* maxValue, PairArray* array)
 {
     Pair* it = array->base.size == 0 ? 0 : array->data;
     while (it != (array->base.size == 0 ? 0 : array->data + array->base.size))
@@ -268,7 +268,7 @@ void lambda_586e44e5_operator_call(const float* decay, float* maxValue, PairArra
         }
     }
 }
-}   // namespace ns_lambda_586e44e5_operator_call
+}   // namespace ns_BSRumble_lambda_586e44e5_operator_call
 
 // @f4 0x141b26e00
 namespace ns_BSTArray_Continuous_BSTArrayHeapAllocator_ctor {
@@ -670,7 +670,7 @@ void Anonymous_namespace_PatternArray::MoveItems(uint32_t destIndex, uint32_t sr
 }   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x141b27480
-namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Discrete {
+namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Iterator {
     Iterator(void** p) : ptr(p) {}
     Iterator(const Iterator& other) : ptr(other.ptr) {}
@@ -680,7 +680,7 @@ struct Iterator {
 };
 
 struct PointerArray {
-    Iterator BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Discrete(Iterator pos);
+    Iterator BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
 
     uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
@@ -689,7 +689,7 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Discrete(Iterator pos)
+Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos)
 {
     uint32_t index = IndexOf(pos);
     uint32_t count = base.size - index - 1;
@@ -703,11 +703,11 @@ Iterator PointerArray::BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArr
     }
     return Iterator(Data() + index);
 }
-}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Discrete
+}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141b27510
-namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
-void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint {
+void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -720,10 +720,10 @@ void BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* storag
                               moved, 8);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_Discrete_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x141b27570
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Pattern {
+namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct Item {
     uint8_t unk00[0x14];
 };
@@ -735,7 +735,7 @@ struct Arr {
     BSTArrayBase base;
 };
 
-Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Pattern(Arr* arr, Item** out, Item** pos) {
+Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Arr* arr, Item** out, Item** pos) {
     uint32_t size = arr->base.size;
     intptr_t idx = *pos - arr->data;
     uint32_t moveCount = 1;
@@ -751,11 +751,11 @@ Item** BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Patter
     }
     return out;
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_Pattern
+}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141b27620
-namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
-void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* storage, uint32_t first, uint32_t count)
+namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint {
+void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
 {
     struct ArrayStorage {
         BSTArrayHeapAllocator allocator;
@@ -768,7 +768,7 @@ void BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* storage
                               moved, 20);
     array->elements.size -= count;
 }
-}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+}   // namespace ns_BSTArray_Pattern_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x142aed060
 namespace ns_init_BigMotorContinuousA {
@@ -835,7 +835,7 @@ void init_RumbleLock()
 namespace ns_init_SmallMotorContinuousA {
 // anonymous namespace dynamic initializer for 'SmallMotorContinuousA'  // src: PDB 1.10.155
 
-extern unsigned char SmallMotorContinuousA_2[];
+extern unsigned char SmallMotorContinuousA[];
 extern unsigned char SmallMotorContinuousA_iSize[];
 
 void BSTArrayBase_ctor(__int64);    // BSTArrayBase::BSTArrayBase
@@ -845,7 +845,7 @@ void atexit_SmallMotorContinuousA();           // dynamic atexit destructor for 
 
 __int64 init_SmallMotorContinuousA()
 {
-    BSTArrayHeapAllocator_ctor((__int64)SmallMotorContinuousA_2);
+    BSTArrayHeapAllocator_ctor((__int64)SmallMotorContinuousA);
     BSTArrayBase_ctor((__int64)SmallMotorContinuousA_iSize);
     return atexit_atonexit((__int64)atexit_SmallMotorContinuousA);
 }
@@ -974,7 +974,7 @@ struct GlobalArray {
     BSTArrayBase base;
 };
 
-extern GlobalArray SmallMotorContinuousA_2;
+extern GlobalArray SmallMotorContinuousA;
 void BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems(GlobalArray* array, uint32_t first, uint32_t count);
 // The array halves' destructors.  src: BSTArray.h note
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -983,13 +983,13 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 // Exit: destroys the elements, frees the block and tears the array down.
 void atexit_SmallMotorContinuousA()
 {
-    if (SmallMotorContinuousA_2.heap.data) {
-        BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems(&SmallMotorContinuousA_2, 0, SmallMotorContinuousA_2.base.size);
-        SmallMotorContinuousA_2.heap.Deallocate();
-        SmallMotorContinuousA_2.base.size = 0;
+    if (SmallMotorContinuousA.heap.data) {
+        BSTArray_Continuous_BSTArrayHeapAllocator_DestructItems(&SmallMotorContinuousA, 0, SmallMotorContinuousA.base.size);
+        SmallMotorContinuousA.heap.Deallocate();
+        SmallMotorContinuousA.base.size = 0;
     }
-    BSTArrayBase_dtor(&SmallMotorContinuousA_2.base);
-    BSTArrayHeapAllocator_dtor(&SmallMotorContinuousA_2.heap);
+    BSTArrayBase_dtor(&SmallMotorContinuousA.base);
+    BSTArrayHeapAllocator_dtor(&SmallMotorContinuousA.heap);
 }
 }   // namespace ns_atexit_SmallMotorContinuousA
 
@@ -1061,18 +1061,18 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fBigVibrationFactor_2;
+extern void* fBigVibrationFactor;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fBigVibrationFactor:Controls" (the key of the setting at fBigVibrationFactor_2)
+// src: STRING "fBigVibrationFactor:Controls" (the key of the setting at fBigVibrationFactor)
 void DestroyINISetting_fBigVibrationFactor_Controls()
 {
-	fBigVibrationFactor_2 = SettingT_INISettingCollection_vftable;
+	fBigVibrationFactor = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fBigVibrationFactor_2));
-	Setting_dtor(&fBigVibrationFactor_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fBigVibrationFactor));
+	Setting_dtor(&fBigVibrationFactor);
 }
 }   // namespace ns_atexit_fBigVibrationFactor
 
@@ -1090,17 +1090,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fSmallVibrationFactor_2;
+extern void* fSmallVibrationFactor;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fSmallVibrationFactor:Controls" (the key of the setting at fSmallVibrationFactor_2)
+// src: STRING "fSmallVibrationFactor:Controls" (the key of the setting at fSmallVibrationFactor)
 void DestroyINISetting_fSmallVibrationFactor_Controls()
 {
-	fSmallVibrationFactor_2 = SettingT_INISettingCollection_vftable;
+	fSmallVibrationFactor = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSmallVibrationFactor_2));
-	Setting_dtor(&fSmallVibrationFactor_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fSmallVibrationFactor));
+	Setting_dtor(&fSmallVibrationFactor);
 }
 }   // namespace ns_atexit_fSmallVibrationFactor

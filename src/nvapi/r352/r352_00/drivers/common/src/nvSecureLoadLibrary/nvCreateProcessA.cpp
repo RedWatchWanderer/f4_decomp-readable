@@ -1,15 +1,15 @@
 #include "f4_common.h"
 
-struct SECURITY_ATTRIBUTES_14296bfb0;
-struct STARTUPINFOA_14296bfb0;
-struct PROCESS_INFORMATION_14296bfb0;
+struct SECURITY_ATTRIBUTES;
+struct STARTUPINFOA;
+struct PROCESS_INFORMATION;
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
 extern "C" __declspec(dllimport) int __stdcall CreateProcessA(const char* lpApplicationName, char* lpCommandLine,
-    SECURITY_ATTRIBUTES_14296bfb0* lpProcessAttributes, SECURITY_ATTRIBUTES_14296bfb0* lpThreadAttributes,
+    SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const char* lpCurrentDirectory,
-    STARTUPINFOA_14296bfb0* lpStartupInfo, PROCESS_INFORMATION_14296bfb0* lpProcessInformation);
+    STARTUPINFOA* lpStartupInfo, PROCESS_INFORMATION* lpProcessInformation);
 
 // Checks that the executable named by the application name or command line may be started
 int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, wchar_t* lpCommandLine, unsigned long dwSecureFlags);
@@ -18,9 +18,9 @@ wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 
 // src: PC_PDB_2019 0x14296bfb0 (CreateProcessA after the secure-load checks)
 extern "C" int __cdecl nvCreateProcessA(const char* lpApplicationName, char* lpCommandLine,
-    SECURITY_ATTRIBUTES_14296bfb0* lpProcessAttributes, SECURITY_ATTRIBUTES_14296bfb0* lpThreadAttributes,
+    SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const char* lpCurrentDirectory,
-    STARTUPINFOA_14296bfb0* lpStartupInfo, unsigned long dwSecureFlags, PROCESS_INFORMATION_14296bfb0* lpProcessInformation)
+    STARTUPINFOA* lpStartupInfo, unsigned long dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
 {
     wchar_t* pszWideApplicationName = 0;
     wchar_t* pszWideCommandLine = 0;

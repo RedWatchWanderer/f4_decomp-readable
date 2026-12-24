@@ -108,22 +108,22 @@ void bnet_impl_StdAllocator_bnet_UniquePtr_bnet_BaseCallback_destroy(void* conte
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UniquePtr_bnet_BaseCallback_destroy
 
 // @f4 0x142610040
-namespace ns_bnet_impl_StdAllocator_construct {
+namespace ns_bnet_impl_StdAllocator_construct_HttpHeader {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_impl_detail_FixedString_ctor_9(void* self, const void* other); // copy-constructs the base part
-void bnet_impl_detail_FixedString_ctor_10(void* self, const void* other);  // copy-constructs the member
+void bnet_impl_detail_FixedString_ctor_wchar_t_48(void* self, const void* other); // copy-constructs the base part
+void bnet_impl_detail_FixedString_ctor_wchar_t_4048(void* self, const void* other);  // copy-constructs the member
 
 struct Base
 {
     char data[0x80];
-    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_9(this, &other); }
+    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_wchar_t_48(this, &other); }
     ~Base();
 };
 
 struct Member
 {
     void* data[2];
-    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_10(this, &other); }
+    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_wchar_t_4048(this, &other); }
     ~Member();
 };
 
@@ -137,34 +137,34 @@ struct Value : Base
 
 struct Allocator
 {
-    void bnet_impl_StdAllocator_construct(Value* p, const Value& value);
+    void bnet_impl_StdAllocator_construct_HttpHeader(Value* p, const Value& value);
 };
 
-void Allocator::bnet_impl_StdAllocator_construct(Value* p, const Value& value)
+void Allocator::bnet_impl_StdAllocator_construct_HttpHeader(Value* p, const Value& value)
 {
     ::new ((void*)p) Value(value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct
+}   // namespace ns_bnet_impl_StdAllocator_construct_HttpHeader
 
 // @f4 0x1426101e0
-namespace ns_bnet_impl_StdAllocator_destroy {
+namespace ns_bnet_impl_StdAllocator_destroy_HttpHeader {
 extern "C" void (__fastcall *bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
-struct _Vec_1426101e0 {
+struct Vec {
     void* ptr;
     void* end;
     void* cap;
 };
 
-struct _Pair_1426101e0 {
-    _Vec_1426101e0 a;
+struct Pair {
+    Vec a;
     uint8_t pad18[0x68];
-    _Vec_1426101e0 b;
+    Vec b;
 };
 
 // Releases both vector buffers in the pair if non-null and zeroes their bounds.
 // src: reasoned name
-void FreePair(void* unused, _Pair_1426101e0* p) {
+void FreePair(void* unused, Pair* p) {
     if (p) {
         if (p->b.ptr) {
             bnet_impl_detail_ToValue_ctor_helper(p->b.ptr);
@@ -180,7 +180,7 @@ void FreePair(void* unused, _Pair_1426101e0* p) {
         }
     }
 }
-}   // namespace ns_bnet_impl_StdAllocator_destroy
+}   // namespace ns_bnet_impl_StdAllocator_destroy_HttpHeader
 
 // @f4 0x142624830
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_destroy {
@@ -291,7 +291,7 @@ void bnet_impl_StdAllocator_bnet_MediaLink_destroy(void* unused, Owner* owner)
 }   // namespace ns_bnet_impl_StdAllocator_bnet_MediaLink_destroy
 
 // @f4 0x1426271c0
-namespace ns_bnet_impl_StdAllocator_construct_2 {
+namespace ns_bnet_impl_StdAllocator_construct_Count {
 namespace bnet { namespace _impl {
 template <class T> class StdAllocator {};
 namespace _detail {
@@ -313,17 +313,17 @@ struct Entry
     uint32_t value;
 };
 
-void bnet_impl_StdAllocator_construct_2(void* alloc, Entry* dest, Entry* src)
+void bnet_impl_StdAllocator_construct_Count(void* alloc, Entry* dest, Entry* src)
 {
     new (dest) Entry((Entry&&)*src);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_2
+}   // namespace ns_bnet_impl_StdAllocator_construct_Count
 
 // @f4 0x142627280
-namespace ns_bnet_impl_StdAllocator_destroy_2 {
+namespace ns_bnet_impl_StdAllocator_destroy_Count {
 extern void* bnet_impl_detail_ToValue_ctor_helper_address;
 
-void bnet_impl_StdAllocator_destroy(void* apArg1, void* apArg2)
+void bnet_impl_StdAllocator_destroy_Count(void* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -339,39 +339,39 @@ void bnet_impl_StdAllocator_destroy(void* apArg1, void* apArg2)
         }
     }
 }
-}   // namespace ns_bnet_impl_StdAllocator_destroy_2
+}   // namespace ns_bnet_impl_StdAllocator_destroy_Count
 
 // @f4 0x142632bf0
-namespace ns_bnet_impl_StdAllocator_construct_3 {
-// src: placeholder name bnet_impl_StdAllocator_construct_3 (no PDB entry for this address)
+namespace ns_bnet_impl_StdAllocator_construct_FixedString_32 {
+// src: placeholder name bnet_impl_StdAllocator_construct_FixedString_32 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_impl_detail_FixedString_ctor_11(void *dst, void *src);
+void bnet_impl_detail_FixedString_ctor_char_32(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_impl_detail_FixedString_ctor_11(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_impl_detail_FixedString_ctor_char_32(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_3(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void bnet_impl_StdAllocator_construct_FixedString_32(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_3
+}   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_32
 
 // @f4 0x142636940
-namespace ns_bnet_impl_StdAllocator_construct_4 {
-// src: placeholder name bnet_impl_StdAllocator_construct_4 (no PDB entry for this address)
+namespace ns_bnet_impl_StdAllocator_construct_FixedString_128 {
+// src: placeholder name bnet_impl_StdAllocator_construct_FixedString_128 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_impl_detail_FixedString_ctor_13(void *dst, void *src);
+void bnet_impl_detail_FixedString_ctor_char_128(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_impl_detail_FixedString_ctor_13(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_impl_detail_FixedString_ctor_char_128(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_4(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void bnet_impl_StdAllocator_construct_FixedString_128(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_4
+}   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_128
 
 // @f4 0x142638110
 namespace ns_bnet_impl_StdAllocator_bnet_UgcAuthor_destroy {
@@ -396,21 +396,21 @@ void bnet_impl_StdAllocator_bnet_UgcAuthor_destroy(void* apArg1, void* apArg2)
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UgcAuthor_destroy
 
 // @f4 0x14263c3e0
-namespace ns_bnet_impl_StdAllocator_construct_5 {
+namespace ns_bnet_impl_StdAllocator_construct_FixedString_10 {
 // src: PC_PDB_2019 0x14263c3e0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_impl_detail_FixedString_ctor_12(void *destination, const void *source);
+void bnet_impl_detail_FixedString_ctor_char_10(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_12(this, &other); }
+    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_char_10(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_5(void *allocator, Element *where, const Element &value)
+void bnet_impl_StdAllocator_construct_FixedString_10(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_5
+}   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_10
 
 // @f4 0x1426477e0
 namespace ns_bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_construct {
@@ -422,10 +422,10 @@ public:
     char data[0xa68];
 };
 
-class Member_bnet_HttpConnection_ctor_bnet_HttpConnection
+class Member_bnet_HttpConnection_ctor
 {
 public:
-    Member_bnet_HttpConnection_ctor_bnet_HttpConnection(const Member_bnet_HttpConnection_ctor_bnet_HttpConnection& other);
+    Member_bnet_HttpConnection_ctor(const Member_bnet_HttpConnection_ctor& other);
     char data[0x20];
 };
 
@@ -433,7 +433,7 @@ class Object : public Base_bnet_ConnectionInfo_Server_ctor
 {
 public:
     Object(const Object& other) : Base_bnet_ConnectionInfo_Server_ctor(other), member(other.member) {}
-    Member_bnet_HttpConnection_ctor_bnet_HttpConnection member;    // 0xa68
+    Member_bnet_HttpConnection_ctor member;    // 0xa68
 };
 
 void bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_construct(void* unused, Object* dest, const Object& source)
@@ -490,7 +490,7 @@ void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_construct(void *allocator
 namespace ns_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
+struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
     void* unk00;
     void* unk08;
@@ -506,7 +506,7 @@ struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
     void* unk58;
 };
 
-extern "C" void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy(std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* obj)
+extern "C" void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
 {
     if (obj == nullptr)
         return;
@@ -533,10 +533,10 @@ extern "C" void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_destroy(std_Wr
 
 // @f4 0x142672350
 namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Item_construct {
-void bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(void* dest, void* src);
+void bnet_Entitlements_Item_ctor(void* dest, void* src);
 
 struct EntitlementItem {
-    EntitlementItem(void* src) { bnet_Entitlements_Item_ctor_bnet_Entitlements_Item(this, src); }
+    EntitlementItem(void* src) { bnet_Entitlements_Item_ctor(this, src); }
 };
 
 void bnet_impl_StdAllocator_bnet_Entitlements_Item_construct(void*, void* dest, void* src) {
@@ -545,27 +545,27 @@ void bnet_impl_StdAllocator_bnet_Entitlements_Item_construct(void*, void* dest, 
 }   // namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Item_construct
 
 // @f4 0x14268a250
-namespace ns_bnet_impl_StdAllocator_construct_6 {
+namespace ns_bnet_impl_StdAllocator_construct_32_0 {
 // src: PC_PDB_2019 0x14268a250 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_impl_detail_FixedString_ctor_22(void *destination, const void *source);
+void bnet_impl_detail_FixedString_ctor_32_0(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_22(this, &other); }
+    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_32_0(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_6(void *allocator, Element *where, const Element &value)
+void bnet_impl_StdAllocator_construct_32_0(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_6
+}   // namespace ns_bnet_impl_StdAllocator_construct_32_0
 
 // @f4 0x14268a300
-namespace ns_bnet_impl_StdAllocator_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
+namespace ns_bnet_impl_StdAllocator_destroy_32_0 {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_StdAllocator_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(void* apArg1, void* apArg2)
+void bnet_impl_StdAllocator_destroy_32_0(void* apArg1, void* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -581,13 +581,13 @@ void bnet_impl_StdAllocator_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAl
         }
     }
 }
-}   // namespace ns_bnet_impl_StdAllocator_destroy_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
+}   // namespace ns_bnet_impl_StdAllocator_destroy_32_0
 
 // @f4 0x14268d080
-namespace ns_bnet_impl_StdAllocator_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData {
+namespace ns_bnet_impl_StdAllocator_destroy_VCCS {
 extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
+struct std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct
 {
     void* unk00;
     void* unk08;
@@ -603,7 +603,7 @@ struct std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct
     void* unk58;
 };
 
-extern "C" void bnet_impl_StdAllocator_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData(std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_bnet_ExternalIdAccountInfo_Struct* obj)
+extern "C" void bnet_impl_StdAllocator_destroy_VCCS(std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* self, std_Wrap_alloc_destroy_ExternalIdAccountInfo_Struct* obj)
 {
     if (obj == nullptr)
         return;
@@ -626,7 +626,7 @@ extern "C" void bnet_impl_StdAllocator_destroy_bnet_VCCS_Catalog_LocalizationDat
         obj->unk10 = nullptr;
     }
 }
-}   // namespace ns_bnet_impl_StdAllocator_destroy_bnet_VCCS_Catalog_LocalizationData_FieldData
+}   // namespace ns_bnet_impl_StdAllocator_destroy_VCCS
 
 // @f4 0x14268d0e0
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_destroy {
@@ -699,7 +699,7 @@ void bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct(void* unused, S_
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct
 
 // @f4 0x1426922a0
-namespace ns_bnet_impl_StdAllocator_construct_7 {
+namespace ns_bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData {
 // src: PC_PDB_2019 0x1426922a0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(void *destination, const void *source);
 
@@ -708,21 +708,21 @@ struct Element {
     Element(const Element &other) { bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_7(void *allocator, Element *where, const Element &value)
+void bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
     ::new (static_cast<void *>(where)) Element(value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_7
+}   // namespace ns_bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData
 
 // @f4 0x1426922d0
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Catalog_Item_construct {
 // src: PC_PDB_2019 0x1426922d0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(void *destination, const void *source);
+void bnet_VCCS_Catalog_Item_ctor_2(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item(this, &other); }
+    Element(const Element &other) { bnet_VCCS_Catalog_Item_ctor_2(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_VCCS_Catalog_Item_construct(void *allocator, Element *where, const Element &value)
@@ -752,10 +752,10 @@ void bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct(void *allocator
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Price_construct {
 // src: placeholder name bnet_impl_StdAllocator_bnet_VCCS_Price_construct (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_VCCS_Price_ctor_bnet_VCCS_Price(void *dst, void *src);
+void bnet_VCCS_Price_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_VCCS_Price_ctor(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_VCCS_Price_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
@@ -768,10 +768,10 @@ void bnet_impl_StdAllocator_bnet_VCCS_Price_construct(void *allocator, FixedStri
 namespace ns_bnet_impl_StdAllocator_bnet_CMS_Message_construct {
 // src: placeholder name bnet_impl_StdAllocator_bnet_CMS_Message_construct (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_CMS_Message_ctor_bnet_CMS_Message(void *dst, void *src);
+void bnet_CMS_Message_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_CMS_Message_ctor_bnet_CMS_Message(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_CMS_Message_ctor(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_CMS_Message_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
@@ -781,7 +781,7 @@ void bnet_impl_StdAllocator_bnet_CMS_Message_construct(void *allocator, FixedStr
 }   // namespace ns_bnet_impl_StdAllocator_bnet_CMS_Message_construct
 
 // @f4 0x142696d20
-namespace ns_bnet_impl_StdAllocator_construct_8 {
+namespace ns_bnet_impl_StdAllocator_construct_Status {
 namespace bnet { namespace Status {
 class ExtServerStatusResult {
 public:
@@ -809,27 +809,27 @@ template <>
 void bnet::_impl::StdAllocator<StatusEntry>::construct(StatusEntry* p, const StatusEntry& val) {
     ::new (static_cast<void*>(p)) StatusEntry(val);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_8
+}   // namespace ns_bnet_impl_StdAllocator_construct_Status
 
 // @f4 0x142696d90
-namespace ns_bnet_impl_StdAllocator_destroy_bnet_Status_ExtServerStatusResult_StatusEntry {
+namespace ns_bnet_impl_StdAllocator_destroy_Status {
 extern "C" void (__fastcall *bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
-struct _Vec_142696d90 {
+struct Vec {
     void* ptr;
     void* end;
     void* cap;
 };
 
-struct _Pair_142696d90 {
-    _Vec_142696d90 a;
+struct Pair {
+    Vec a;
     uint8_t pad18[0x48];
-    _Vec_142696d90 b;
+    Vec b;
 };
 
 // Releases both vector buffers in the pair if non-null and zeroes their bounds.
 // src: reasoned name
-void FreePair(void* unused, _Pair_142696d90* p) {
+void FreePair(void* unused, Pair* p) {
     if (p) {
         if (p->b.ptr) {
             bnet_impl_detail_ToValue_ctor_helper(p->b.ptr);
@@ -845,7 +845,7 @@ void FreePair(void* unused, _Pair_142696d90* p) {
         }
     }
 }
-}   // namespace ns_bnet_impl_StdAllocator_destroy_bnet_Status_ExtServerStatusResult_StatusEntry
+}   // namespace ns_bnet_impl_StdAllocator_destroy_Status
 
 // @f4 0x14269c3d0
 namespace ns_bnet_impl_StdAllocator_bnet_CdpChunk_construct {
@@ -861,7 +861,7 @@ public:
     FixedString(FixedString&& other);
 };
 
-void bnet_impl_detail_FixedString_ctor_BSModsManager(void* dst, void* src);
+void bnet_impl_detail_FixedString_ctor_char_64(void* dst, void* src);
 
 class CdpChunk
 {
@@ -877,7 +877,7 @@ public:
             m_second = other.m_second;
             void* d = &m_text;
             void* s = &other.m_text;
-            bnet_impl_detail_FixedString_ctor_BSModsManager(d, s);
+            bnet_impl_detail_FixedString_ctor_char_64(d, s);
         }
     }
 };
@@ -916,10 +916,10 @@ void bnet_impl_StdAllocator_bnet_CdpChunk_destroy(void* self, Object* object)
 // @f4 0x1426b2c00
 namespace ns_bnet_impl_StdAllocator_bnet_MediaImage_construct {
 // bnet_impl_StdAllocator_bnet_MediaImage_construct: allocator construct of a (FixedString, vector) pair by move
-struct FixedString_1426a9130
+struct LocalFixedString
 {
-    FixedString_1426a9130(FixedString_1426a9130&& arOther);
-    ~FixedString_1426a9130();
+    LocalFixedString(LocalFixedString&& arOther);
+    ~LocalFixedString();
     char data[0x68];
 };
 
@@ -936,9 +936,9 @@ struct Vector : VectorVal
 {
     Vector(Vector&& arOther) : pEnd(0)
     {
-        bnet_impl_FixedVector_operator_assign_16(arOther);
+        bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(arOther);
     }
-    void bnet_impl_FixedVector_operator_assign_16(Vector& arOther); // _Assign_rv
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(Vector& arOther); // _Assign_rv
 
     void* pEnd;
 };
@@ -946,7 +946,7 @@ struct Vector : VectorVal
 struct Pair
 {
     Pair(Pair&& arOther) : first(std::move(arOther.first)), second(std::move(arOther.second)) {}
-    FixedString_1426a9130 first;   // +0x00
+    LocalFixedString first;   // +0x00
     Vector second;       // +0x68
 };
 
@@ -997,20 +997,20 @@ void bnet_impl_StdAllocator_bnet_MediaImageFile_construct_2(void *allocator, Fix
 // @f4 0x1426b2cd0
 namespace ns_bnet_impl_StdAllocator_bnet_MediaLink_construct {
 // std::allocator-style construct: copy-constructs a bnet value in place.
-void bnet_impl_detail_FixedString_ctor_29(void* self, const void* other); // copy-constructs the base part
-void bnet_impl_detail_FixedString_ctor_24(void* self, const void* other);  // copy-constructs the member
+void bnet_impl_detail_FixedString_ctor_char_70(void* self, const void* other); // copy-constructs the base part
+void bnet_impl_detail_FixedString_ctor_char_300(void* self, const void* other);  // copy-constructs the member
 
 struct Base
 {
     char data[0x68];
-    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_29(this, &other); }
+    Base(const Base& other) { bnet_impl_detail_FixedString_ctor_char_70(this, &other); }
     ~Base();
 };
 
 struct Member
 {
     void* data[2];
-    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_24(this, &other); }
+    Member(const Member& other) { bnet_impl_detail_FixedString_ctor_char_300(this, &other); }
     ~Member();
 };
 
@@ -1038,10 +1038,10 @@ void Allocator::bnet_impl_StdAllocator_bnet_MediaLink_construct(Value* p, const 
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Price_construct_2 {
 // src: placeholder name bnet_impl_StdAllocator_bnet_VCCS_Price_construct_2 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_VCCS_Price_ctor_bnet_VCCS_Price(void *dst, void *src);
+void bnet_VCCS_Price_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_VCCS_Price_ctor_bnet_VCCS_Price(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_VCCS_Price_ctor(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_VCCS_Price_construct_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
@@ -1053,11 +1053,11 @@ void bnet_impl_StdAllocator_bnet_VCCS_Price_construct_2(void *allocator, FixedSt
 // @f4 0x1426b2d60
 namespace ns_bnet_impl_StdAllocator_bnet_UgcAuthor_construct {
 // src: PC_PDB_2019 0x1426b2d60 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_impl_detail_FixedString_ctor_28(void *destination, const void *source);
+void bnet_impl_detail_FixedString_ctor_char_40(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_28(this, &other); }
+    Element(const Element &other) { bnet_impl_detail_FixedString_ctor_char_40(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_UgcAuthor_construct(void *allocator, Element *where, const Element &value)
@@ -1071,10 +1071,10 @@ void bnet_impl_StdAllocator_bnet_UgcAuthor_construct(void *allocator, Element *w
 namespace ns_bnet_impl_StdAllocator_bnet_UgcComment_construct {
 // src: placeholder name bnet_impl_StdAllocator_bnet_UgcComment_construct (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
-void bnet_UgcComment_ctor_bnet_UgcComment(void *dst, void *src);
+void bnet_UgcComment_ctor(void *dst, void *src);
 
 struct FixedString64 {
-	FixedString64(FixedString64 &other) { bnet_UgcComment_ctor_bnet_UgcComment(this, &other); }
+	FixedString64(FixedString64 &other) { bnet_UgcComment_ctor(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_UgcComment_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
@@ -1086,11 +1086,11 @@ void bnet_impl_StdAllocator_bnet_UgcComment_construct(void *allocator, FixedStri
 // @f4 0x1426b2dc0
 namespace ns_bnet_impl_StdAllocator_bnet_UgcContent_construct {
 // src: PC_PDB_2019 0x1426b2dc0 (a std allocator construct<T> instantiation that copy-constructs in place; the PDB gives each one's exact name)
-void bnet_UgcContent_ctor_bnet_UgcContent(void *destination, const void *source);
+void bnet_UgcContent_ctor_2(void *destination, const void *source);
 
 struct Element {
     char storage[1];
-    Element(const Element &other) { bnet_UgcContent_ctor_bnet_UgcContent(this, &other); }
+    Element(const Element &other) { bnet_UgcContent_ctor_2(this, &other); }
 };
 
 void bnet_impl_StdAllocator_bnet_UgcContent_construct(void *allocator, Element *where, const Element &value)
@@ -1139,15 +1139,15 @@ void bnet_impl_StdAllocator_bnet_UgcReleaseNote_construct(void* self, T* dst, vo
 
 // @f4 0x1426d01e0
 namespace ns_bnet_impl_StdAllocator_bnet_Entitlements_Mapping_construct {
-struct Base_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping
+struct Base_bnet_EntitlementsType_BaseMapping_ctor_2
 {
-    Base_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(const Base_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping& src);
+    Base_bnet_EntitlementsType_BaseMapping_ctor_2(const Base_bnet_EntitlementsType_BaseMapping_ctor_2& src);
     char data[0x728];
 };
 
-struct Item : Base_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping
+struct Item : Base_bnet_EntitlementsType_BaseMapping_ctor_2
 {
-    Item(const Item& src) : Base_bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(src), extra(src.extra) {}
+    Item(const Item& src) : Base_bnet_EntitlementsType_BaseMapping_ctor_2(src), extra(src.extra) {}
     uint64_t extra;     // 0x728
 };
 
@@ -1175,8 +1175,8 @@ void bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct_2(void* unused, 
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_AssociatedMedia_construct_2
 
 // @f4 0x1426d2da0
-namespace ns_bnet_impl_StdAllocator_construct_9 {
-// src: placeholder name bnet_impl_StdAllocator_construct_9 (no PDB entry for this address)
+namespace ns_bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData_2 {
+// src: placeholder name bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData_2 (no PDB entry for this address)
 // allocator_traits<...>::construct for a 64-character fixed string: move-construct in place.
 void bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(void *dst, void *src);
 
@@ -1184,11 +1184,11 @@ struct FixedString64 {
 	FixedString64(FixedString64 &other) { bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(this, &other); }
 };
 
-void bnet_impl_StdAllocator_construct_9(void *allocator, FixedString64 *ptr, FixedString64 *value)
+void bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
 	::new (static_cast<void *>(ptr)) FixedString64(*value);
 }
-}   // namespace ns_bnet_impl_StdAllocator_construct_9
+}   // namespace ns_bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData_2
 
 // @f4 0x1426d2dd0
 namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct_2 {
@@ -1208,7 +1208,7 @@ void bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct_2(void *allocat
 
 // @f4 0x1426dba50
 namespace ns_bnet_impl_StdAllocator_bnet_LegalDocument_construct {
-void bnet_LegalDocument_ctor_bnet_LegalDocument(void* self, void* arg);
+void bnet_LegalDocument_ctor(void* self, void* arg);
 
 class T
 {
@@ -1216,7 +1216,7 @@ public:
     T(void* arg, T* target)
     {
         if (target)
-            bnet_LegalDocument_ctor_bnet_LegalDocument(this, arg);
+            bnet_LegalDocument_ctor(this, arg);
     }
 };
 
@@ -1253,7 +1253,7 @@ void bnet_impl_StdAllocator_deallocate(void* context, void* argument)
 }   // namespace ns_bnet_impl_StdAllocator_deallocate
 
 // @f4 0x1426dd490
-namespace ns_bnet_impl_StdAllocator_destroy_3 {
+namespace ns_bnet_impl_StdAllocator_destroy_Ref_count_obj_alloc {
 class Object {
 public:
     virtual void Unk00();
@@ -1262,10 +1262,10 @@ public:
 };
 
 // Calls slot 2 of the object (if any) with null.
-void bnet_impl_StdAllocator_destroy_2(void* context, Object* object)
+void bnet_impl_StdAllocator_destroy_Ref_count_obj_alloc(void* context, Object* object)
 {
     if (object) {
         object->Release(0);
     }
 }
-}   // namespace ns_bnet_impl_StdAllocator_destroy_3
+}   // namespace ns_bnet_impl_StdAllocator_destroy_Ref_count_obj_alloc

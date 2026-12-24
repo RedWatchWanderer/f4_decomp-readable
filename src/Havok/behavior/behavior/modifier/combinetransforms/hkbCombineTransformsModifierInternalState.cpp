@@ -84,7 +84,7 @@ void hkbCombineTransformsModifier_setInternalState(hkbCombineTransformsModifier 
 }   // namespace ns_hkbCombineTransformsModifier_setInternalState
 
 // @f4 0x141fca150
-namespace ns_hkbCombineTransformsModifierInternalState_ctor_void {
+namespace ns_hkbCombineTransformsModifierInternalState_ctor {
 struct Object;
 
 struct Object
@@ -95,16 +95,16 @@ struct Object
 
 extern unsigned char hkbCombineTransformsModifierInternalState_vftable[];
 
-Object* hkbCombineTransformsModifierInternalState_ctor_void(Object* apArg1)
+Object* hkbCombineTransformsModifierInternalState_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbCombineTransformsModifierInternalState_vftable;
     return apArg1;
 }
-}   // namespace ns_hkbCombineTransformsModifierInternalState_ctor_void
+}   // namespace ns_hkbCombineTransformsModifierInternalState_ctor
 
 // @f4 0x141fca170
-namespace ns_hkbCombineTransformsModifierInternalState_operator_new_u_int64 {
+namespace ns_hkbCombineTransformsModifierInternalState_operator_new_2 {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -126,9 +126,9 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCombineTransformsModifierInternalState_operator_new_u_int64(unsigned long long value)
+void hkbCombineTransformsModifierInternalState_operator_new_2(unsigned long long value)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbCombineTransformsModifierInternalState_operator_new_u_int64
+}   // namespace ns_hkbCombineTransformsModifierInternalState_operator_new_2

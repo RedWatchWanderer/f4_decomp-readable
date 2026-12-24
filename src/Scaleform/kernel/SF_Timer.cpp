@@ -6,7 +6,7 @@
 
 // @f4 0x142122800
 namespace ns_Scaleform_Timer_GetProfileSeconds {
-extern uint64_t StartTime_SF_Timer;
+extern uint64_t StartTime;
 extern uint32_t S1_SF_Timer;
 extern double real_3eb0c6f7a0b5ed8d;
 
@@ -17,9 +17,9 @@ double Scaleform_Timer_GetProfileSeconds()
     if ((S1_SF_Timer & 1) == 0)
     {
         S1_SF_Timer |= 1;
-        StartTime_SF_Timer = Scaleform_Timer_GetProfileTicks();
+        StartTime = Scaleform_Timer_GetProfileTicks();
     }
-    uint64_t elapsed = Scaleform_Timer_GetProfileTicks() - StartTime_SF_Timer;
+    uint64_t elapsed = Scaleform_Timer_GetProfileTicks() - StartTime;
     return (double)elapsed * real_3eb0c6f7a0b5ed8d;
 }
 }   // namespace ns_Scaleform_Timer_GetProfileSeconds

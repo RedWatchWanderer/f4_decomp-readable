@@ -292,7 +292,7 @@ uint64_t bhkNPCollisionObject_SaveBinary(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x141d7eb20
 namespace ns_bhkNPCollisionObject_CreateObject {
-extern __declspec(thread) uint32_t etMemContextS_2; // per-thread memory context id
+extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
@@ -326,12 +326,12 @@ public:
     uint32_t bodyId;
 };
 
-void NiCollisionObject_ctor_void(bhkNPCollisionObject* object) throw();
+void NiCollisionObject_ctor(bhkNPCollisionObject* object) throw();
 
 // Switches the per-thread memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -344,7 +344,7 @@ bhkNPCollisionObject* bhkNPCollisionObject_CreateObject()
     }
     void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, false);
     if (memory) {
-        NiCollisionObject_ctor_void(static_cast<bhkNPCollisionObject*>(memory));
+        NiCollisionObject_ctor(static_cast<bhkNPCollisionObject*>(memory));
         return new (memory) bhkNPCollisionObject;
     }
     return 0;
@@ -431,7 +431,7 @@ void bhkNPCollisionObject::ForceNoSync()
 }   // namespace ns_bhkNPCollisionObject_ForceNoSync
 
 // @f4 0x141d7eff0
-namespace ns_bhkNPCollisionObject_ctor_u_int_bhkPhysicsSystem {
+namespace ns_bhkNPCollisionObject_ctor_uint {
 struct Object;
 struct Object2;
 
@@ -453,11 +453,11 @@ struct Object2
 
 
 extern unsigned char bhkNPCollisionObject_vftable[];
-void NiCollisionObject_ctor_void(void*, int, void*);
+void NiCollisionObject_ctor(void*, int, void*);
 
 void* bhkNPCollisionObject_ctor(Object* apArg1, int apArg2, Object2* apArg3)
 {
-    NiCollisionObject_ctor_void(apArg1, apArg2, apArg3);
+    NiCollisionObject_ctor(apArg1, apArg2, apArg3);
     apArg1->m18 = 0;
     apArg1->m0 = bhkNPCollisionObject_vftable;
     (&apArg1->m20)[0] = apArg3;
@@ -470,4 +470,4 @@ void* bhkNPCollisionObject_ctor(Object* apArg1, int apArg2, Object2* apArg3)
     apArg1->m18 |= 0x80;
     return apArg1;
 }
-}   // namespace ns_bhkNPCollisionObject_ctor_u_int_bhkPhysicsSystem
+}   // namespace ns_bhkNPCollisionObject_ctor_uint

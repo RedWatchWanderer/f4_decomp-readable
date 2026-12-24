@@ -55,11 +55,11 @@ void* hkbStateMachine_ActiveTransitionInfo_staticClass()
 
 // @f4 0x141de71f0
 namespace ns_hkbStateMachine_ProspectiveTransitionInfo_staticClass {
-extern unsigned char hkbStateMachineProspectiveTransitionInfoClass_2[];
+extern unsigned char hkbStateMachineProspectiveTransitionInfoClass[];
 
 void* hkbStateMachine_ProspectiveTransitionInfo_staticClass()
 {
-    return hkbStateMachineProspectiveTransitionInfoClass_2;
+    return hkbStateMachineProspectiveTransitionInfoClass;
 }
 }   // namespace ns_hkbStateMachine_ProspectiveTransitionInfo_staticClass
 
@@ -510,13 +510,13 @@ void hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentCl
                    int numDeclaredMembers, const void* defaults, const hkCustomAttributes* attributes,
                    uint32_t flags, uint32_t version);
 
-extern hkClass hkbStateMachineProspectiveTransitionInfoClass_2;                // hkbStateMachineProspectiveTransitionInfoClass
+extern hkClass hkbStateMachineProspectiveTransitionInfoClass;                // hkbStateMachineProspectiveTransitionInfoClass
 extern const hkClassMember hkbStateMachine_ProspectiveTransitionInfoClass_Members[]; // its member table
 
 // src: STRING "hkbStateMachineProspectiveTransitionInfo" (static construction of its reflection class)
 void InitHkbStateMachineProspectiveTransitionInfoClass()
 {
-    hkClass_ctor(&hkbStateMachineProspectiveTransitionInfoClass_2, "hkbStateMachineProspectiveTransitionInfo", 0, 0x10, 0, 0, 0, 0, hkbStateMachine_ProspectiveTransitionInfoClass_Members, 3, 0, 0,
+    hkClass_ctor(&hkbStateMachineProspectiveTransitionInfoClass, "hkbStateMachineProspectiveTransitionInfo", 0, 0x10, 0, 0, 0, 0, hkbStateMachine_ProspectiveTransitionInfoClass_Members, 3, 0, 0,
                   0, 2);
 }
 }   // namespace ns_init_hkbStateMachineProspectiveTransitionInfoClass
@@ -544,17 +544,17 @@ extern void (*hkbStateMachineStateInfoTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*hkbStateMachineStateInfoTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbStateMachineStateInfoTypeInfo_m_vtable;
 extern unsigned __int64 hkbStateMachineStateInfoTypeInfo_m_size;
-extern char string_1598[];
-extern char string_2058[];
-void* getVtablehkbStateMachineStateInfo_hkbStateMachineReflection();
+extern char str_hkbStateMachineStateInfo[];
+extern char str_hkbStateMachine_StateInfo[];
+void* getVtablehkbStateMachineStateInfo();
 void finishLoadedObjecthkbStateMachineStateInfo();
 void cleanupLoadedObjecthkbStateMachineStateInfo();
 
 void init_hkbStateMachineStateInfoTypeInfo()
 {
-	void* pResult = getVtablehkbStateMachineStateInfo_hkbStateMachineReflection();
-	hkbStateMachineStateInfoTypeInfo = string_1598;
-	hkbStateMachineStateInfoTypeInfo_m_scopedName = string_2058;
+	void* pResult = getVtablehkbStateMachineStateInfo();
+	hkbStateMachineStateInfoTypeInfo = str_hkbStateMachineStateInfo;
+	hkbStateMachineStateInfoTypeInfo_m_scopedName = str_hkbStateMachine_StateInfo;
 	hkbStateMachineStateInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateMachineStateInfo;
 	hkbStateMachineStateInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateMachineStateInfo;
 	hkbStateMachineStateInfoTypeInfo_m_vtable = pResult;
@@ -599,7 +599,7 @@ extern void (*hkbStateMachineTransitionInfoArrayTypeInfo_m_finishLoadedObjectFun
 extern void (*hkbStateMachineTransitionInfoArrayTypeInfo_m_cleanupLoadedObjectFunction)();
 
 void* getVtablehkbStateMachineTransitionInfoArray();
-void finishLoadedObjecthkbStateMachineTransitionInfoArray_hkbStateMachineReflection();
+void finishLoadedObjecthkbStateMachineTransitionInfoArray();
 void cleanupLoadedObjecthkbStateMachineTransitionInfoArray();
 
 // Fills a global class descriptor record.
@@ -609,7 +609,7 @@ void init_hkbStateMachineTransitionInfoArrayTypeInfo()
     hkbStateMachineTransitionInfoArrayTypeInfo_m_size = 0x28;
     hkbStateMachineTransitionInfoArrayTypeInfo = "hkbStateMachineTransitionInfoArray";
     hkbStateMachineTransitionInfoArrayTypeInfo_m_scopedName = "!hkbStateMachine::TransitionInfoArray";
-    hkbStateMachineTransitionInfoArrayTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateMachineTransitionInfoArray_hkbStateMachineReflection;
+    hkbStateMachineTransitionInfoArrayTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateMachineTransitionInfoArray;
     hkbStateMachineTransitionInfoArrayTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateMachineTransitionInfoArray;
     hkbStateMachineTransitionInfoArrayTypeInfo_m_vtable = parent;
 }

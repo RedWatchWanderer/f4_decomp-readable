@@ -3,16 +3,16 @@
 // src: symbol map
 struct BSTArrayBase;
 
-struct ArrayPart_141add440
+struct ArrayPart
 {
     BSTArrayHeapAllocator storage;
     BSTArrayBase base;
 };
 
-struct Array_141add440
+struct LocalArray
 {
     uint32_t unk00;
-    ArrayPart_141add440 part;
+    ArrayPart part;
 };
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -20,10 +20,10 @@ void* BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
                    uint32_t capacity, uint32_t elementSize);
 
-Array_141add440* SyncedSeekInfo_ctor(Array_141add440* object, uint32_t capacity)
+LocalArray* SyncedSeekInfo_ctor(LocalArray* object, uint32_t capacity)
 {
     object->unk00 = 0;
-    ArrayPart_141add440* part = &object->part;
+    ArrayPart* part = &object->part;
     BSTArrayHeapAllocator_ctor(&part->storage);
     BSTArrayBase_ctor(&part->base);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(&part->storage);

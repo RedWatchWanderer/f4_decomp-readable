@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorAvoidThreat in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -11,6 +13,7 @@
 #include "NiPoint3.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
+#include <type_traits>
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include <new>
@@ -218,7 +221,7 @@ struct TargetingState {
   char state[0x90];
   Actor *target;
 };
-extern TargetingState *BSTSingletonSDMBase_pinstanceS_57;
+extern TargetingState *BSTSingletonSDMBase_pinstanceS_VATS;
 
 template <class T> class CombatBehaviorContext {};
 class CombatBehaviorContextAvoidThreat : public CombatBehaviorContext<CombatBehaviorContextAvoidThreat> {
@@ -239,7 +242,7 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldEvade() const {
         Actor_IsPathing(spattacker) && (spattacker->flyState == 0 || spattacker->flyState == 5) &&
         !Actor_IsStartingMeleeAttack(spattacker) && !CombatUtilities::IsTargetIncapacitated(spattacker) &&
         !CombatCoverActorUtilities::IsActorUsingCover(*spattacker)) {
-      if (spattacker != BSTSingletonSDMBase_pinstanceS_57->target) bShouldEvade = true;
+      if (spattacker != BSTSingletonSDMBase_pinstanceS_VATS->target) bShouldEvade = true;
     }
   }
   return bShouldEvade;
@@ -753,7 +756,7 @@ struct ActorRef {
   }
 };
 
-extern void BSPathingLocation_ctor_void(void *);
+extern void BSPathingLocation_ctor(void *);
 extern void BSPathingLocation_dtor(void *);
 class BSPathingLocation {
 public:
@@ -763,7 +766,7 @@ public:
   void *spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
-  BSPathingLocation() { BSPathingLocation_ctor_void(this); }
+  BSPathingLocation() { BSPathingLocation_ctor(this); }
   ~BSPathingLocation() { BSPathingLocation_dtor(this); }
 };
 
@@ -1032,8 +1035,657 @@ void CombatBehaviorAvoidThreat::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) co
 }
 }   // namespace ns_CombatBehaviorAvoidThreat_SaveGame
 
+// @f4 0x1410e3900
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_CombatBehaviorAvoidThreatCover_Enter {
+// src: PC_PDB_2019 0x1410e3900
+// CombatBehaviorAvoidThreatCover::Enter
+// Unit: Game/AI/Combat/CombatBehaviorAvoidThreat.cpp (CombatBehaviorAvoidThreat.obj)
+//
+// Entering the "wait behind cover" step of avoiding a threat: the attacker's cover edge decides
+// where the threat will land, and whether that impact point is one the edge already blocks.  When
+// the edge blocks a projectile there is nothing left to do; when the cover and the threat agree the
+// actor drops behind the edge (or is already hiding there) and the step waits out its timer.
+// Anything else fails the behaviour and ascends.
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+// gamebryo/corelibs/nimain/nirefobject.h
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    unsigned int m_uiRefCount;
+};
+
+// The reference counted object behind a pointer handle: the low bits of the count are the count,
+// the rest belongs to the handle manager.
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    __forceinline unsigned int DecRefCount()
+    {
+        const unsigned int uiCount = static_cast<unsigned int>(
+            _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
+
+        if ((uiCount & 0x3ff) == 0)
+            DeleteThis();
+
+        return uiCount;
+    }
+};
+
+// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() { }
+
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+
+// NiPoint3::ZERO.
+extern const NiPoint3 NiPoint3_ZERO;
+
+// src: PC_PDB_2019 0x141b8f780 (NiPoint3::GetZAngleFromVector, not declared by the shared header)
+float NiPoint3_GetZAngleFromVector(const NiPoint3* apVector);
+
+class Actor;
+class HandleManager;
+
+// src: PC_PDB_2019 BSUntypedPointerHandle<21,5>  (bscore/bspointerhandlemanager.h)
+template <unsigned int FREE_LIST_BITS, unsigned int AGE_SHIFT>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() { }
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) { }
+    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle)
+    {
+        iBits = arHandle.iBits;
+        return *this;
+    }
+
+    unsigned int iBits;
+};
+
+template <class T, class H>
+class BSPointerHandle : public H
+{
+public:
+    BSPointerHandle() { }
+    BSPointerHandle(const BSPointerHandle& arHandle) : H(arHandle) { }
+    BSPointerHandle& operator=(const BSPointerHandle& arHandle)
+    {
+        H::operator=(arHandle);
+        return *this;
+    }
+};
+
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+template <class T, class M>
+class BSPointerHandleManagerInterface
+{
+public:
+    __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
+                                NiPointer<T>& arspOut);
+};
+
+// The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+
+// src: modding community form layout
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    void* pSourceFiles;
+    unsigned int uiFormFlags;
+    unsigned int uiFormID;
+    unsigned short usInGameFormFlags;
+    unsigned char ucFormType;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: PC_PDB_2019 IMovementState  (bspathfinding/imovementstate.h)
+class IMovementInterface
+{
+public:
+    virtual ~IMovementInterface();
+};
+
+class IMovementState : public IMovementInterface
+{
+};
+
+// src: PC_PDB_2019 ActorState  (game/ai/actorstate.h)
+class ActorState : public IMovementState
+{
+public:
+    bool IsHidingBehindCover() const;
+
+    unsigned int nMoveMode : 14;
+    unsigned int nFlyState : 3;
+    unsigned int nLifeState : 4;
+    unsigned int nKnockState : 4;
+    unsigned int nMeleeAttackState : 3;
+    unsigned int bTalkingToPlayer : 1;
+    unsigned int bForceRun : 1;
+    unsigned int bForceSneak : 1;
+    unsigned int bHeadTracking : 1;
+    unsigned int uiStateFlags;
+};
+
+// src: PC_PDB_2019 Actor  (game/ai/actor.h)
+class Actor : public TESObjectREFR
+{
+public:
+    std::aligned_storage<0xf8, 8>::type ActorData;              // +0x030
+    ActorState State;                                           // +0x128
+};
+
+// src: PC_PDB_2019 CombatObjectBase  (game/ai/combat/combatobject.h)
+class CombatObjectBase
+{
+public:
+    virtual ~CombatObjectBase();
+    virtual void DeleteThis();
+    virtual unsigned int GetClassType() const;
+
+    unsigned int m_uiRefCount;                                  // +0x008
+    unsigned int uiObjectID;                                    // +0x00c
+};
+
+// src: PC_PDB_2019 AITimeStamp  (game/ai/aitimer.h)
+typedef float AITimeStamp;
+
+// src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
+class AITimer
+{
+public:
+    __forceinline void Reset(float afTargetTime);
+
+    float fStartTime;
+    float fTargetTime;
+};
+
+// The current AI time (AITimer::fTimer).
+extern float AITimer_fTimer;
+
+inline void AITimer::Reset(float afTargetTime)
+{
+    const float fNow = AITimer_fTimer;
+    fTargetTime = afTargetTime;
+    fStartTime = fNow;
+}
+
+// src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
+template <class T>
+class CombatFlagsT
+{
+public:
+    CombatFlagsT(T aFlags) : Flags(aFlags) { }
+
+    T Flags;
+};
+
+// src: PC_PDB_2019 CombatThreat  (game/ai/combat/combatthreatmap.h)
+class CombatThreat : public CombatObjectBase
+{
+public:
+    unsigned int iThreatID;                                     // +0x010
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hThreatRef;  // +0x014
+    NiPoint3 ThreatLocation;                                    // +0x018
+    NiPoint3 ThreatAngle;                                       // +0x024
+    float fRadius;                                              // +0x030
+    float fDamage;                                              // +0x034
+    float fLength;                                              // +0x038
+    float fHeight;                                              // +0x03c
+    float fAngle;                                               // +0x040
+    float fGravity;                                             // +0x044
+    AITimeStamp fStartTimeStamp;                                // +0x048
+    AITimeStamp fEndTimeStamp;                                  // +0x04c
+    CombatFlagsT<int> Flags;                                    // +0x050
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOwner;      // +0x054
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;     // +0x058
+    NiPoint3 CachedLinearVelocity;                              // +0x05c
+    AITimer CachedLinearVelocityTimer;                          // +0x068
+};
+
+// CombatThreatProjectile::GetClassType and CombatThreatLOF::GetClassType: the shared symbol map has
+// no name for these two addresses.
+unsigned int CombatThreatProjectile_GetClassType();
+unsigned int CombatThreatExplosion_GetClassType();
+
+// src: PC_PDB_2019 BSNavmeshEdgeHandle  (bspathfinding/bsnavmesh.h)
+class BSNavmeshEdgeHandle
+{
+public:
+    uint64_t uiNavmeshID;                                       // +0x000
+    uint32_t uiTriangleIndex;                                   // +0x008
+    uint32_t uiEdgeIndex;                                       // +0x00c
+    uint64_t uiNavmeshInfo;                                     // +0x010
+};
+
+// src: PC_PDB_2019 CombatCoverEdge  (game/ai/combat/combatcoverutilities.h)
+class CombatCoverEdge
+{
+public:
+    bool CheckLocationBlocked(const NiPoint3& arLocation) const;
+
+    BSNavmeshEdgeHandle hEdge;                                  // +0x000
+    NiPoint3 VertexArray[2];                                    // +0x018
+    NiPoint3 Normal;                                            // +0x030
+    NiPoint3 EdgeVector;                                        // +0x03c
+    float fLength;                                              // +0x048
+    unsigned int uiCoverKey;                                    // +0x04c
+    unsigned short usCoverEdgeIndexArray[4];                    // +0x050
+};
+
+// src: PC_PDB_2019 CombatCoverEdgeSegment  (game/ai/combat/combatcoverutilities.h)
+class CombatCoverEdgeSegment
+{
+public:
+    NiPoint3 StartLocation;                                     // +0x000
+    NiPoint3 EndLocation;                                       // +0x00c
+};
+
+// src: PC_PDB_2019 ACTOR_STANCE  (game/ai/actorstate.h)
+typedef unsigned int ACTOR_STANCE;
+
+// src: PC_PDB_2019 CombatCoverLocation  (game/ai/combat/combatcoverutilities.h)
+class CombatCoverLocation : public CombatObjectBase
+{
+public:
+    CombatCoverEdge CoverEdge;                                  // +0x010
+    CombatCoverEdgeSegment CoverEdgeSegment;                    // +0x068
+    NiPoint3 CoverLocation;                                     // +0x080
+    NiPoint3 AttackLocation;                                    // +0x08c
+    NiPoint3 ThreatLocation;                                    // +0x098
+    ActorHandle hActor;                                         // +0x0a4
+    ACTOR_STANCE eActorStance;                                  // +0x0a8
+    CombatFlagsT<int> Flags;                                    // +0x0ac
+    float fCoverOffset;                                         // +0x0b0
+    float fAttackOffset;                                        // +0x0b4
+    unsigned char ucMinHeight;                                  // +0x0b8
+    unsigned char ucMaxHeight;                                  // +0x0b9
+};
+
+namespace CombatCoverActorUtilities
+{
+    CombatCoverLocation* GetCoverLocation(const Actor& arActor);
+    bool DodgeBehindCover(Actor& arActor);
+}
+
+class CombatUtilities
+{
+public:
+    static bool CalculateProjectileTrajectory(const NiPoint3& arStartLocation,
+                                              const NiPoint3& arVelocity, float afGravity,
+                                              const NiPoint3& arTargetLocation, float afZAngle,
+                                              NiPoint3& arImpactLocation);
+};
+
+class CombatState;
+class CombatInventory;
+class CombatBehaviorController;
+class TESCombatStyle;
+
+// src: PC_PDB_2019 CombatController  (game/ai/combat/combatcontroller.h)
+class CombatController
+{
+public:
+    uint64_t EventSource[8];                         // +0x000
+    uint64_t pCombatGroup;                           // +0x040
+    CombatState* pCombatState;                       // +0x048
+    CombatInventory* pCombatInventory;               // +0x050
+    uint64_t pCombatBlackboard;                      // +0x058
+    CombatBehaviorController* pBehaviorController;   // +0x060
+    ActorHandle hAttacker;                           // +0x068
+    ActorHandle hTarget;                             // +0x06c
+    ActorHandle hLastTarget;                         // +0x070
+    unsigned int eCurrentStance;                     // +0x074
+    unsigned int eDesiredStance;                     // +0x078
+    unsigned int unk07c;
+    TESCombatStyle* pCurrentCombatStyle;             // +0x080
+    AITimer UpdateTimer;                             // +0x088
+    float fLowMovementDelta;                         // +0x090
+    unsigned int unk094;
+    uint64_t AimControllerArray[3];                  // +0x098
+    uint64_t pActiveAimController;                   // +0x0b0
+    uint64_t pCurrentAimController;                  // +0x0b8
+    uint64_t ViewControllerArray[3];                 // +0x0c0
+    uint64_t pActiveViewController;                  // +0x0d8
+    uint64_t CombatAreaArray[3];                     // +0x0e0
+    uint64_t pActiveCombatArea;                      // +0x0f8
+    uint64_t TargetSelectorArray[3];                 // +0x100
+    uint64_t spDefaultTargetSelector;                // +0x118
+    uint64_t pActiveTargetSelector;                  // +0x120
+    uint64_t CombatObjectArray[3];                   // +0x128
+    uint64_t BehaviorTreeMap[6];                     // +0x140
+    unsigned int uiCacheCount;                       // +0x170
+    unsigned int unk174;
+    NiPointer<Actor> spCachedAttacker;               // +0x178
+    NiPointer<Actor> spCachedTarget;                 // +0x180
+    bool bFirstUpdate;                               // +0x188
+};
+
+// src: PC_PDB_2019 CombatBehaviorStack  (game/ai/combat/combatbehaviorstack.h)
+class CombatBehaviorStack
+{
+public:
+    unsigned char* pBuffer;
+    unsigned int uiBufferSize;
+    unsigned int uiSize;
+};
+
+// src: PC_PDB_2019 BSTTuple<T1,T2>  (bscore/bsttuple.h)
+template <class T1, class T2>
+class BSTTuple
+{
+public:
+    T1 First;
+    T2 Second;
+};
+
+// The small array's block: its own storage while the capacity fits, a heap block after that.
+template <class T, unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    T* QBuffer() const
+    {
+        return bLocal ? reinterpret_cast<T*>(const_cast<char*>(aLocal)) : pHeap;
+    }
+
+    unsigned int uiCapacity : 31;
+    unsigned int bLocal : 1;
+    unsigned int uiPad;
+    union
+    {
+        T* pHeap;
+        char aLocal[N * sizeof(T)];
+    };
+};
+
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<T, N>
+{
+public:
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+
+    unsigned int uiSize;
+};
+
+class CombatBehaviorTreeNode;
+
+// src: PC_PDB_2019 CombatBehaviorThread  (game/ai/combat/combatbehaviorthread.h)
+class CombatBehaviorThread
+{
+public:
+    class ObjectPtr
+    {
+    public:
+        unsigned char* GetObject() const;
+
+        CombatBehaviorThread* pThread;
+        uint64_t uiStackIndex;
+    };
+
+    static CombatBehaviorThread* GetCurrentThread();
+
+    void SetFailed(bool abFailed);
+    void Ascend();
+
+    CombatBehaviorStack Stack;                                                      // +0x000
+    BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, 16>
+        StackFrameArray;                                                            // +0x010
+    unsigned int uiStackPosition;                                                   // +0x120
+    unsigned int unk124;
+    ObjectPtr ContextPtr;                                                           // +0x128
+    const CombatBehaviorTreeNode* pCurrentNode;                                     // +0x138
+    const CombatBehaviorTreeNode* pPreviousNode;                                    // +0x140
+    int eStatus;                                                                    // +0x148
+    int eState;                                                                     // +0x14c
+    CombatFlagsT<int> Flags;                                                        // +0x150
+    unsigned int uiThreadID;                                                        // +0x154
+    CombatBehaviorController* pController;                                          // +0x158
+    CombatBehaviorThread* pParentThread;                                            // +0x160
+    BSTSmallArray<CombatBehaviorThread*, 4> ChildThreadArray;                       // +0x168
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+inline CombatBehaviorThread* CombatBehaviorThread::GetCurrentThread()
+{
+    return CombatBehaviorController_pCurrentThread;
+}
+
+inline unsigned char* CombatBehaviorThread::ObjectPtr::GetObject() const
+{
+    const uint64_t uiContext = uiStackIndex;
+    return pThread->Stack.pBuffer +
+           pThread->StackFrameArray[static_cast<unsigned int>(uiContext)].Second;
+}
+
+// src: PC_PDB_2019 CombatBehaviorController  (game/ai/combat/combatbehaviorcontroller.h)
+class CombatBehaviorController
+{
+public:
+    uint64_t ResourceMap[6];                     // +0x000
+    uint64_t ThreadArray[3];                     // +0x030
+    uint64_t CurrentThreadStack[3];              // +0x048
+    CombatBehaviorThread* pDefaultThread;        // +0x060
+    CombatController* pCombatController;         // +0x068
+    unsigned int uiNextThreadID;                 // +0x070
+};
+
+// An actor named by the combat controller: its cached pointer, and the handle to resolve when
+// there is none.
+struct CombatActorRef
+{
+    Actor* pActor;
+    ActorHandle hActor;
+};
+
+// An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
+// alive, and the pointer to use (the resolved one, or the controller's cached one).
+struct CombatActorPtr
+{
+    NiPointer<Actor> spActor;
+    Actor* pActor;
+};
+
+
+class CombatBehaviorAccessors
+{
+public:
+    static CombatController* GetCombatController()
+    {
+        return CombatBehaviorThread::GetCurrentThread()->pController->pCombatController;
+    }
+
+    // src: PC_PDB_2019 0x1410ecfd0
+    static ActorHandle GetAttackerHandle() { return GetCombatController()->hAttacker; }
+    static Actor* GetCachedAttacker()
+    {
+        return GetCombatController()->spCachedAttacker.m_pObject;
+    }
+
+    // src: PC_PDB_2019 0x140870280
+    static void Fail()
+    {
+        CombatBehaviorThread* const pThread = CombatBehaviorThread::GetCurrentThread();
+        pThread->SetFailed(true);
+        pThread->Ascend();
+    }
+};
+
+// game/ai/combat/combatbehaviorcontext.h
+class CombatBehaviorAction
+{
+};
+
+template <class TContext, class TParent>
+class CombatBehaviorContextChild : public TParent
+{
+public:
+    TContext& GetContext() const
+    {
+        return *reinterpret_cast<TContext*>(
+            CombatBehaviorThread::GetCurrentThread()->ContextPtr.GetObject());
+    }
+};
+
+template <class TContext>
+class CombatBehaviorContextAction
+    : public CombatBehaviorContextChild<TContext, CombatBehaviorAction>
+{
+};
+
+// src: PC_PDB_2019 CombatBehaviorContextAvoidThreat  (game/ai/combat/combatbehavioravoidthreat.h)
+class CombatBehaviorContextAvoidThreat
+{
+public:
+    NiPointer<CombatThreat> spThreat;                                               // +0x000
+};
+
+class CombatPath;
+class BSPathingRequest;
+
+// src: PC_PDB_2019 BSTSmartPointer<T,M>  (bscore/bstsmartpointer.h)
+template <class T, class M>
+class BSTSmartPointer
+{
+public:
+    T* pObject;
+};
+
+class BSTSmartPointerIntrusiveRefCount;
+
+// src: PC_PDB_2019 CombatBehaviorAvoidThreatBase  (game/ai/combat/combatbehavioravoidthreat.h)
+class CombatBehaviorAvoidThreatBase
+    : public CombatBehaviorContextAction<CombatBehaviorContextAvoidThreat>
+{
+public:
+    NiPointer<CombatPath> spPath;                                                   // +0x000
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>
+        spInterruptedPath;                                                          // +0x008
+};
+
+// src: PC_PDB_2019 CombatBehaviorAvoidThreatCover  (game/ai/combat/combatbehavioravoidthreat.h)
+class CombatBehaviorAvoidThreatCover : public CombatBehaviorAvoidThreatBase
+{
+public:
+    void Enter();
+
+    AITimer WaitTimer;                                                              // +0x010
+};
+
+// The time the step waits behind cover: the longer one when the actor still has to get there.
+extern const float fCombatAvoidThreatCoverWaitTime_uValue_str;
+extern const float fCombatAvoidThreatCoverHideWaitTime_uValue_str;
+
+// src: PC_PDB_2019 0x1410e3900
+
+template <class T>
+class CombatHandlePtrProxy
+{
+public:
+    CombatHandlePtrProxy(T* apPointer, BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > ahHandle)
+        : pPointer(apPointer), hHandle(apPointer ? BSUntypedPointerHandle_21_5_hNull : ahHandle) {}
+
+    T* pPointer;
+    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > hHandle;
+};
+
+template <class T>
+class CombatHandlePtr
+{
+public:
+    CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
+    {
+        spPointer.m_pObject = 0;
+        if (arProxy.hHandle.iBits)
+        {
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
+            pPointer = spPointer.m_pObject;
+        }
+        else
+        {
+            pPointer = arProxy.pPointer;
+        }
+    }
+    ~CombatHandlePtr()
+    {
+        if (spPointer.m_pObject)
+            spPointer.m_pObject->DecRefCount();
+    }
+
+    NiPointer<T> spPointer;
+    T* pPointer;
+};
+
+static __forceinline CombatHandlePtrProxy<Actor> GetAttackerProxy()
+{
+    CombatController* pController = CombatBehaviorAccessors::GetCombatController();
+    return CombatHandlePtrProxy<Actor>(pController->spCachedAttacker.m_pObject, pController->hAttacker);
+}
+
+void CombatBehaviorAvoidThreatCover::Enter()
+{
+    CombatHandlePtr<Actor> spattacker(GetAttackerProxy());
+    Actor* pattacker = spattacker.pPointer;
+
+    CombatCoverLocation* pCoverLocation = CombatCoverActorUtilities::GetCoverLocation(*pattacker);
+    CombatBehaviorContextAvoidThreat& rContext = GetContext();
+    if (rContext.spThreat.m_pObject && pCoverLocation)
+    {
+        NiPoint3 impactLocation = NiPoint3_ZERO;
+        const NiPoint3 kThreatDirection = -pCoverLocation->CoverEdge.Normal;
+        const float fThreatZAngle = NiPoint3_GetZAngleFromVector(&kThreatDirection);
+        if (CombatUtilities::CalculateProjectileTrajectory(
+                rContext.spThreat->ThreatLocation, rContext.spThreat->CachedLinearVelocity,
+                rContext.spThreat->fGravity, pCoverLocation->CoverEdge.VertexArray[0],
+                fThreatZAngle, impactLocation))
+        {
+            const bool bBlocked = pCoverLocation->CoverEdge.CheckLocationBlocked(impactLocation);
+            if (bBlocked && rContext.spThreat->GetClassType() == CombatThreatProjectile_GetClassType())
+            {
+                CombatBehaviorThread::GetCurrentThread()->Ascend();
+                return;
+            }
+            if (bBlocked == (rContext.spThreat->GetClassType() == CombatThreatExplosion_GetClassType()))
+            {
+                const bool bHiding = pattacker->State.IsHidingBehindCover();
+                if (bHiding || CombatCoverActorUtilities::DodgeBehindCover(*pattacker))
+                {
+                    WaitTimer.Reset(bHiding ? fCombatAvoidThreatCoverHideWaitTime_uValue_str : fCombatAvoidThreatCoverWaitTime_uValue_str);
+                    return;
+                }
+            }
+        }
+    }
+    CombatBehaviorAccessors::Fail();
+}
+}   // namespace ns_CombatBehaviorAvoidThreatCover_Enter
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
 // @f4 0x1410e4c40
-namespace ns_lambda_627558ed_operator_call {
+namespace ns_CombatBehaviorAvoidThreat_lambda_627558ed_operator_call {
 extern unsigned int CombatThreatExplosion_GetClassType_uiclassType;
 extern unsigned int CombatThreatExplosion_GetClassType_local_static_guard;
 
@@ -1169,10 +1821,10 @@ BSContainer::ForEachResult lambda_627558ed2f36f2814ba651d21ffb7052::operator()(c
                     : arspThreat;
     return rspTarget ? BSContainer::kAbort : BSContainer::kContinue;
 }
-}   // namespace ns_lambda_627558ed_operator_call
+}   // namespace ns_CombatBehaviorAvoidThreat_lambda_627558ed_operator_call
 
 // @f4 0x1410e5550
-namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorAvoidThreat {
+namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidThreat {
 struct BSFixedString {
     const char* data;
     BSFixedString(const char* text);
@@ -1185,23 +1837,23 @@ struct Node {
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorAvoidThreat(void* owner, bool flag);
-void BSFixedString_operator_assign_BSFixedString_2(void* destination, const BSFixedString& source);
+Node* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextAvoidThreat(void* owner, bool flag);
+void BSFixedString_operator_assign_2(void* destination, const BSFixedString& source);
 void CombatBehaviorTreeNode_AddChild(Node* node, void* context);
 void CombatBehaviorTree_AddNode(void* result, void* name, void* context);
 
 // Creates a named node, labels it and registers it.
-void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorAvoidThreat(void* result, void* name, void* owner, void* context)
+void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidThreat(void* result, void* name, void* owner, void* context)
 {
-    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorAvoidThreat(owner, true);
+    Node* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextAvoidThreat(owner, true);
     char buffer[260];
     FormatTextBuffer(buffer, 260, "ConditionalNode - %s", name);
-    BSFixedString_operator_assign_BSFixedString_2(node->name, BSFixedString(buffer));
+    BSFixedString_operator_assign_2(node->name, BSFixedString(buffer));
     CombatBehaviorTreeNode_AddChild(node, context);
     CombatBehaviorTree_AddNode(result, name, context);
     return result;
 }
-}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorAvoidThreat
+}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410e5f10
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorAvoidThreat {
@@ -1374,7 +2026,7 @@ template CombatPath* CombatPathUtilities::CreateGenericPath<CombatPathingGoalPol
 }   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410e8190
-namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorAvoidThreat_2 {
+namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -1460,10 +2112,10 @@ typedef CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSe
 
 // src: PC_PDB_2019 0x1410e8190
 template CombatNavmeshSearchAvoidThreat::CombatNavmeshSearchT(CombatPathBuilder* apBuilder, const BSTSmartPointer<CombatPathingRequest>& arspRequest);
-}   // namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorAvoidThreat_2
+}   // namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard
 
 // @f4 0x1410eb600
-namespace ns_CombatPathRequest_Build_CombatBehaviorAvoidThreat {
+namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -1542,7 +2194,7 @@ struct Queue;
 struct Handler;
 
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-extern Handler* BSTSingletonSDMBase_pinstanceS_112;
+extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
@@ -1550,19 +2202,19 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatBehaviorAvoidThreat(Source* source, void* argument)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat(Source* source, void* argument)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
     RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool queued = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_112, argument, source->target, request) : false;
+    return queued ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, argument, source->target, request) : false;
 }
-}   // namespace ns_CombatPathRequest_Build_CombatBehaviorAvoidThreat
+}   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410eb770
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorAvoidThreat {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -1631,13 +2283,13 @@ struct Owner {
     char member[8];
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatBehaviorAvoidThreat();
+int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorAvoidThreat(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat(Owner* owner, const CountedPointer& holder, SharedPointer& shared)
 {
     bool result;
-    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatBehaviorAvoidThreat()) {
+    if (holder.object && holder.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat()) {
         CountedPointer local(holder);
         result = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), shared);
     } else {
@@ -1646,10 +2298,10 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorAvoidThreat(Owner* o
     shared.Release();
     return result;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatBehaviorAvoidThreat
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410eba60
-namespace ns_BSTDerivedCreator_Create_CombatBehaviorAvoidThreat {
+namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1680,7 +2332,7 @@ class __declspec(novtable) CombatCoveredPath : public CombatPath {
     void* spSuppressiveFireBehavior;
     AITimer CoverTimer;
 };
-extern void CombatSharedPathT_CombatCoveredPath_ctor_void(void*);
+extern void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
 template<class Path> class __declspec(novtable) CombatSharedPathT : public Path {
     void* spPath;
     Path* spMeetPartnerPath;
@@ -1692,7 +2344,7 @@ template<class Path> class __declspec(novtable) CombatSharedPathT : public Path 
     AITimer UpdateTimer;
     float fPathLength, fFollowPathLength;
 public:
-    CombatSharedPathT() { CombatSharedPathT_CombatCoveredPath_ctor_void(this); }
+    CombatSharedPathT() { CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(this); }
     virtual ~CombatSharedPathT();
 };
 class CombatPathingRequest;
@@ -1751,10 +2403,10 @@ CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() cons
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(SharedPath), 0, false);
     return new (storage) SharedPath;
 }
-}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorAvoidThreat
+}   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorAvoidThreat
 
 // @f4 0x1410ebaf0
-namespace ns_BSTDerivedCreator_Create_CombatBehaviorAvoidThreat_2 {
+namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorAvoidThreat {
 class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1776,7 +2428,7 @@ class __declspec(novtable) CombatPath : public CombatObjectBase {
     void* spPathController;
     int Flags;
 };
-extern void CombatSharedPathT_CombatPath_ctor_void(void*);
+extern void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void*);
 template<class Path> class __declspec(novtable) CombatSharedPathT : public Path {
     void* spPath;
     Path* spMeetPartnerPath;
@@ -1788,7 +2440,7 @@ template<class Path> class __declspec(novtable) CombatSharedPathT : public Path 
     AITimer UpdateTimer;
     float fPathLength, fFollowPathLength;
 public:
-    CombatSharedPathT() { CombatSharedPathT_CombatPath_ctor_void(this); }
+    CombatSharedPathT() { CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(this); }
     virtual ~CombatSharedPathT();
 };
 class CombatPathingRequest;
@@ -1847,10 +2499,10 @@ CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() cons
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(SharedPath), 0, false);
     return new (storage) SharedPath;
 }
-}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorAvoidThreat_2
+}   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatBehaviorAvoidThreat
 
 // @f4 0x1410ec780
-namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorAvoidThreat {
+namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAvoidThreat {
 // The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
 class CombatBehaviorStack {
 public:
@@ -1889,7 +2541,7 @@ public:
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
-    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    void CombatBehaviorThread_Descend_uint(uint32_t child);
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x108];
@@ -1934,18 +2586,18 @@ class BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> 
 public:
     // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...CombatBehaviorContextAvoidThreat...>>::QInstance(void)  // src: modding
     // community (Buffout 4 PDB)
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorAvoidThreat();
-    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorAvoidThreat(); }
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat();
+    static CombatStaticBlackboardMemberArray<ContextBlackboard>* QInstance() { return BSTSingletonImplicit_QInstance_CombatBehaviorContextAvoidThreat(); }
 };
 
 // The blackboard part of a context.  src: modding community (Buffout 4 PDB)
 template <class Blackboard>
 class CombatStaticBlackboard {
 public:
-    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorAvoidThreat(); }
+    CombatStaticBlackboard() { CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat(); }
 
     // CombatStaticBlackboard<...AvoidThreat...>::CombatStaticBlackboard(void)  // src: modding community (Buffout 4 PDB)
-    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorAvoidThreat();
+    CombatStaticBlackboard* CombatStaticBlackboard_ctor_CombatBehaviorContextAvoidThreat();
 };
 
 // The context CombatBehaviorContextAvoidThreat behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
@@ -1981,7 +2633,7 @@ public:
         if (node == thread->activeNode) {
             context->Update();
             if (thread->state != 1) {
-                thread->CombatBehaviorThread_Descend_u_int(0);
+                thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
     }
@@ -2000,10 +2652,10 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Ente
     new (thread->stack.buffer + object.offset) CombatBehaviorContextAvoidThreat();
     EnterContext(thread, object);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorAvoidThreat
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410ef160
-namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorAvoidThreat {
+namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAvoidThreat {
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();
@@ -2058,7 +2710,7 @@ public:
     CombatThreat* GetThreat(uint32_t auiThreatID);
 };
 
-extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_46;
+extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
@@ -2099,7 +2751,7 @@ public:
         CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat, CombatBehaviorContextBase> >::LoadGame(apBuffer);
         uint32_t uiThreatID = 0;
         apBuffer->LoadFormID(uiThreatID);
-        spThreat.Set(BSTSingletonSDMBase_pinstanceS_46->GetThreat(uiThreatID));
+        spThreat.Set(BSTSingletonSDMBase_pinstanceS_CombatThreatMap->GetThreat(uiThreatID));
     }
 };
 
@@ -2160,7 +2812,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Load
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
 }
-}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorAvoidThreat
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAvoidThreat
 
 // @f4 0x1410ef470
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_LoadGame {
@@ -2387,7 +3039,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDodgeThreat>::LoadGame(Comba
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDodgeThreat_LoadGame
 
 // @f4 0x1410ef610
-namespace ns_CombatPathRequest_LoadGame_CombatBehaviorAvoidThreat {
+namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyAvoidThreat {
 struct RefCounted;
 
 struct RefCountedVtable
@@ -2458,17 +3110,17 @@ struct SourceScope
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
-void CombatPathRequest_LoadGame_CombatBehaviorAvoidThreat(RefPtr* destination)
+void CombatPathRequest_LoadGame_CombatPathingGoalPolicyAvoidThreat(RefPtr* destination)
 {
     SourceScope scope;
     RefPtr fetched;
     scope.source.vtable->fetch(&scope.source, &fetched);
     *destination = fetched;
 }
-}   // namespace ns_CombatPathRequest_LoadGame_CombatBehaviorAvoidThreat
+}   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyAvoidThreat
 
 // @f4 0x1410f1130
-namespace ns_CombatPathRequest_Start_CombatBehaviorAvoidThreat {
+namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat {
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -2677,4 +3329,4 @@ bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyAvoidT
         bSuccess = false;
     return bSuccess;
 }
-}   // namespace ns_CombatPathRequest_Start_CombatBehaviorAvoidThreat
+}   // namespace ns_CombatPathRequest_Start_CombatPathingGoalPolicyAvoidThreat

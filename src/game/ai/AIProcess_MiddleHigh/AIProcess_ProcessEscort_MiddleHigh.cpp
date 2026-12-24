@@ -147,7 +147,7 @@ struct TESObjectCELL_Fields
 
 extern float fAIEscortWaitDistanceExterior_uValue_str;
 extern float fAIEscortWaitDistanceInterior_uValue_str;
-extern TESForm* pXMarker_2;
+extern TESForm* pXMarker;
 extern Actor* pPlayer_2;
 
 bool TESObjectREFR_HasObjectId(const TESObjectREFR* apRef, unsigned int auiFormID, bool abA);
@@ -504,7 +504,7 @@ void AIProcess::ProcessEscort_MiddleHigh(Actor* apActor)
                             pMarker = spgeneric;
                         if (pMarker) {
                             TESForm* pBase = pMarker->data.pObjectReference;
-                            if (pBase == pXMarker_2 || pBase->IsHeadingMarker())
+                            if (pBase == pXMarker || pBase->IsHeadingMarker())
                                 pDropPos = &pMarker->data.Location;
                         }
                     }

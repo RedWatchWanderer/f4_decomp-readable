@@ -44,7 +44,7 @@ public:
     bool flag55;
 };
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 class IMenu
 {
@@ -71,16 +71,16 @@ public:
 void DialogueMenu::HandleEvent(const ButtonEvent* apEvent)
 {
     IMenu::HandleEvent(apEvent);
-    if (apEvent->eventType != 2 && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f && buttonsShown && !BSTSingletonSDMBase_pinstanceS_7->flag55)
+    if (apEvent->eventType != 2 && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f && buttonsShown && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->flag55)
     {
         if (apEvent->userEvent == UserEvents::QPrimaryAttack() || apEvent->QUserEvent() == UserEvents::QMultiActivateA())
-            BSTSingletonSDMBase_pinstanceS_7->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x71);
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x71);
         else if (apEvent->QUserEvent() == UserEvents::QMultiActivateB())
-            BSTSingletonSDMBase_pinstanceS_7->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x72);
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x72);
         else if (apEvent->QUserEvent() == UserEvents::QMultiActivateX())
-            BSTSingletonSDMBase_pinstanceS_7->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x73);
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x73);
         else if (apEvent->QUserEvent() == UserEvents::QMultiActivateY())
-            BSTSingletonSDMBase_pinstanceS_7->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x74);
+            BSTSingletonSDMBase_pinstanceS_MenuTopicManager->TryToInterruptDialogueLine((DIALOGUE_SUBTYPE)0x74);
     }
 }
 }   // namespace ns_DialogueMenu_HandleEvent_ButtonEvent

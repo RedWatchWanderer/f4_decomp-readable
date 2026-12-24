@@ -73,13 +73,13 @@ public:
 
 class bhkCharRigidBodyController;
 class bhkCharRigidBodyControllerIndexTable;
-void BSTScatterTableBase_dtor_bhkWorld_2(bhkCharRigidBodyControllerIndexTable* table);
+void BSTScatterTableBase_dtor_bhkCharRigidBodyController(bhkCharRigidBodyControllerIndexTable* table);
 
 // The scatter table behind BSTHashMap<bhkCharRigidBodyController*, unsigned int>; destructor out of line.
 class bhkCharRigidBodyControllerIndexTable
 {
 public:
-    ~bhkCharRigidBodyControllerIndexTable() { BSTScatterTableBase_dtor_bhkWorld_2(this); }
+    ~bhkCharRigidBodyControllerIndexTable() { BSTScatterTableBase_dtor_bhkCharRigidBodyController(this); }
 
     unsigned int uiSize;
     unsigned int uiFree;
@@ -128,7 +128,7 @@ bhkCharRigidBodyManager::~bhkCharRigidBodyManager()
 }   // namespace ns_bhkCharRigidBodyManager_dtor
 
 // @f4 0x141dd4ce0
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyManager {
+namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController {
 struct ScatterEntry {
     uint64_t key;
     uint32_t value;
@@ -138,8 +138,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyManager(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -169,10 +169,10 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyManager(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharRigidBodyController(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, *value, entry->next);
@@ -192,4 +192,4 @@ int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const 
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyManager
+}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_bhkCharRigidBodyController

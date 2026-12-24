@@ -72,12 +72,12 @@ DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject
 }   // namespace ns_hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e01170
-namespace ns_hclSimpleWindAction_operator_new_u_int64_void {
-void* hclSimpleWindAction_operator_new_u_int64_void(const void* context, void* value)
+namespace ns_hclSimpleWindAction_operator_new_hclSimpleWindActionReflection {
+void* hclSimpleWindAction_operator_new_hclSimpleWindActionReflection(const void* context, void* value)
 {
     return value;
 }
-}   // namespace ns_hclSimpleWindAction_operator_new_u_int64_void
+}   // namespace ns_hclSimpleWindAction_operator_new_hclSimpleWindActionReflection
 
 // @f4 0x141e01180
 namespace ns_hclAction_operator_delete {
@@ -208,3 +208,43 @@ void* DeletehclSimpleWindAction(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace ns_hclSimpleWindAction_scalar_deleting_dtor
+
+// @f4 0x142b0e4f0
+namespace ns_init_hclSimpleWindActionClass {
+extern unsigned char hclSimpleWindAction_Members[];
+extern unsigned char hclActionClass[];
+extern unsigned char hclSimpleWindActionClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclSimpleWindActionClass()
+{
+    hkClass_ctor(hclSimpleWindActionClass, "hclSimpleWindAction", hclActionClass, 80, 0, 0, 0, 0, hclSimpleWindAction_Members, 7, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclSimpleWindActionClass
+
+// @f4 0x142b0e560
+namespace ns_init_hclSimpleWindActionTypeInfo {
+extern const void* hclSimpleWindActionTypeInfo;
+extern const void* hclSimpleWindActionTypeInfo_m_scopedName;
+extern void (*hclSimpleWindActionTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclSimpleWindActionTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclSimpleWindActionTypeInfo_m_vtable;
+extern unsigned __int64 hclSimpleWindActionTypeInfo_m_size;
+extern char str_hclSimpleWindAction[];
+extern char str_hclSimpleWindAction_2[];
+void* getVtablehclSimpleWindAction();
+void finishLoadedObjecthclSimpleWindAction();
+void cleanupLoadedObjecthclSimpleWindAction();
+
+void init_hclSimpleWindActionTypeInfo()
+{
+	void* pResult = getVtablehclSimpleWindAction();
+	hclSimpleWindActionTypeInfo = str_hclSimpleWindAction;
+	hclSimpleWindActionTypeInfo_m_scopedName = str_hclSimpleWindAction_2;
+	hclSimpleWindActionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclSimpleWindAction;
+	hclSimpleWindActionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclSimpleWindAction;
+	hclSimpleWindActionTypeInfo_m_vtable = pResult;
+	hclSimpleWindActionTypeInfo_m_size = 0x50;
+}
+}   // namespace ns_init_hclSimpleWindActionTypeInfo

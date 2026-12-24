@@ -50,7 +50,7 @@ DelegatedFile::DelegatedFile(File* pfile)
 }   // namespace ns_Scaleform_DelegatedFile_ctor
 
 // @f4 0x14235e830
-namespace ns_Scaleform_SysFile_ctor_void {
+namespace ns_Scaleform_SysFile_ctor_SF_SysFile {
 // src: PC_PDB_2019 0x14235e830
 
 namespace Scaleform
@@ -136,4 +136,4 @@ namespace Scaleform
 		pFile = *(memory ? ConstructUnopenedFile(memory) : 0);
 	}
 }
-}   // namespace ns_Scaleform_SysFile_ctor_void
+}   // namespace ns_Scaleform_SysFile_ctor_SF_SysFile

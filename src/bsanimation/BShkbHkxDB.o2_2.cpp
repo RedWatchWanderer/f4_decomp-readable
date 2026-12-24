@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x1414ae0b0
-namespace ns_BSTIntrusiveRBTree_Search_BShkbHkxDB {
+namespace ns_BSTIntrusiveRBTree_Search_BSAnimationDBData {
 struct TreeKey {
     uint64_t high;
     uint64_t low;
@@ -37,24 +37,24 @@ struct TreeNode {
     TreeNode* right;  // +0x18
 };
 
-extern TreeKey BSResource_StreamerTraits_MaxKeyValue_3;
+extern TreeKey BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;
 
 struct KeyRef {
     KeyRef(const TreeKey* key) : key(key) {}
     const TreeKey* key;
 };
 
-TreeNode* BSTIntrusiveRBTree_Search_BShkbHkxDB(TreeNode* node, const TreeKey* const& keyRef)
+TreeNode* BSTIntrusiveRBTree_Search_BSAnimationDBData(TreeNode* node, const TreeKey* const& keyRef)
 {
     TreeNode* result = 0;
-    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_3);
+    KeyRef best(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
     while (node) {
         const TreeKey& key = *keyRef;
         bool sameHigh = best.key->high == key.high;
         bool sameLow = best.key->low == key.low;
         if (sameHigh & sameLow)
             break;
-        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_3);
+        const KeyRef& ref = node ? KeyRef(&node->key) : KeyRef(&BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData);
         if (!(*ref.key < key) && *ref.key < *best.key) {
             result = node;
             best = ref;
@@ -66,10 +66,10 @@ TreeNode* BSTIntrusiveRBTree_Search_BShkbHkxDB(TreeNode* node, const TreeKey* co
     }
     return result;
 }
-}   // namespace ns_BSTIntrusiveRBTree_Search_BShkbHkxDB
+}   // namespace ns_BSTIntrusiveRBTree_Search_BSAnimationDBData
 
 // @f4 0x1414ae1e0
-namespace ns_BSResource_REntryCache_Search_BShkbHkxDB {
+namespace ns_BSResource_REntryCache_Search_BSAnimationDBData {
 struct HashKey
 {
     unsigned int low;    // 00
@@ -89,7 +89,7 @@ static unsigned long long CombineKey(const HashKey* key)
     return ((unsigned long long)key->high << 32) | key->low;
 }
 
-HashKey** BSResource_REntryCache_Search_BShkbHkxDB(HashTable* table, const HashKey* key, HashKey* removed)
+HashKey** BSResource_REntryCache_Search_BSAnimationDBData(HashTable* table, const HashKey* key, HashKey* removed)
 {
     unsigned int probes = table->capacity;
     unsigned int mask = probes - 1;
@@ -121,10 +121,10 @@ HashKey** BSResource_REntryCache_Search_BShkbHkxDB(HashTable* table, const HashK
     } while (--probes != 0);
     return result;
 }
-}   // namespace ns_BSResource_REntryCache_Search_BShkbHkxDB
+}   // namespace ns_BSResource_REntryCache_Search_BSAnimationDBData
 
 // @f4 0x1414ae2b0
-namespace ns_BSTScatterTableKernel_SetAt_BShkbHkxDB_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
 struct ScatterEntry
 {
     uint64_t key;
@@ -141,11 +141,11 @@ struct ScatterTable
     ScatterEntry* chainEnd;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BShkbHkxDB(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BShkbHkxDB_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
 {
     bool inserted = false;
     if (entries) {
@@ -156,9 +156,9 @@ bool BSTScatterTableKernel_SetAt_BShkbHkxDB_2(ScatterTable* table, ScatterEntry*
             --table->freeCount;
             inserted = true;
         } else {
-            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BShkbHkxDB(table, entries);
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAnimationDBData(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
             ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
@@ -178,14 +178,14 @@ bool BSTScatterTableKernel_SetAt_BShkbHkxDB_2(ScatterTable* table, ScatterEntry*
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BShkbHkxDB_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
 
 // @f4 0x1414ae400
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BSAnimationDBData {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2 {
 // Engine helpers, bound by address.
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(void* result, void* key, bool flag);
-extern bool BSTScatterTableKernel_SetAt_BShkbHkxDB(void* self, void* list, uint32_t value, void* arg2, void* arg3, uint8_t* out);
-extern void BSTScatterTableBase_Rehash_BShkbHkxDB(void* self);
+extern void BSCRC32_GenerateCRC_uint64(void* result, void* key, bool flag);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(void* self, void* list, uint32_t value, void* arg2, void* arg3, uint8_t* out);
+extern void BSTScatterTableBase_Rehash_BSAnimationDBData(void* self);
 
 // The owning object: it keeps a list handle at 0x318.
 struct Object {
@@ -193,19 +193,19 @@ struct Object {
     void* list;
 };
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BSAnimationDBData(Object* self, void** arg2, void* arg3)
+void BSTScatterTableBase_SetAtImpl_BSAnimationDBData(Object* self, void** arg2, void* arg3)
 {
     uint32_t scratch;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&scratch, *arg2, false);
+    BSCRC32_GenerateCRC_uint64(&scratch, *arg2, false);
     uint32_t value = scratch;
     uint8_t out;
-    while (!BSTScatterTableKernel_SetAt_BShkbHkxDB(self, self->list, value, arg2, arg3, &out))
-        BSTScatterTableBase_Rehash_BShkbHkxDB(self);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(self, self->list, value, arg2, arg3, &out))
+        BSTScatterTableBase_Rehash_BSAnimationDBData(self);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_BSAnimationDBData
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB_2
 
 // @f4 0x1414ae500
-namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BShkbHkxDB {
+namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData {
 // addr: 0x1414ae500
 // src: reasoned
 
@@ -226,7 +226,7 @@ struct REntryCache
     CtrlValue ctrl;
 };
 
-bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BShkbHkxDB(REntryCache* cache, BSSafeSleep& sleep)
+bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData(REntryCache* cache, BSSafeSleep& sleep)
 {
     CtrlValue writeCtrl = { LONG_MIN };
     CtrlValue soleReaderCtrl = { 1 };
@@ -251,7 +251,7 @@ bool BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BShkbHkxDB(REntryCache* c
     }
     return acquired;
 }
-}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BShkbHkxDB
+}   // namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BSAnimationDBData
 
 // @f4 0x1414ae5c0
 namespace ns_BSResource_EntryDB_BShkbHkxDB_DBTraits_UserFlush {

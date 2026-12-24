@@ -100,7 +100,7 @@ public:
 };
 
 // src: PC_PDB_2019 TESForm::GetFormComponent (0x140154b60, private, not in the map)
-BaseFormComponent* TESForm_GetFormComponent_TESForm_2(TESForm* apForm, unsigned int auiComponentType);   // src: reasoned (local/parameter name)
+BaseFormComponent* TESForm_GetFormComponent_2(TESForm* apForm, unsigned int auiComponentType);   // src: reasoned (local/parameter name)
 
 enum {
     EXTRA_LOCATION_REF_TYPE = 0x8b   // src: reasoned (the extra type GetLocRefTypeArray asks for)
@@ -113,7 +113,7 @@ public:
     // src: PC_PDB_2019 TESObjectREFR::GetBaseLocationRefType (map 0x140480c40); body from its disassembly
     BGSLocationRefType* GetBaseLocationRefType() const {
         BGSLocationRefType* pType = 0;   // src: reasoned (local name); Q14: set before the lookup, as the game zeroes it before the call
-        BGSForcedLocRefType* pForced = static_cast<BGSForcedLocRefType*>(TESForm_GetFormComponent_TESForm_2(data.pObjectReference, BGSForcedLocRefType::uiComponentType));   // src: reasoned (local/parameter name)
+        BGSForcedLocRefType* pForced = static_cast<BGSForcedLocRefType*>(TESForm_GetFormComponent_2(data.pObjectReference, BGSForcedLocRefType::uiComponentType));   // src: reasoned (local/parameter name)
         if (pForced)
             pType = pForced->pForcedType;
         return pType;

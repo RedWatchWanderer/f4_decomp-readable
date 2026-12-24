@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x1407124b0
-namespace ns_lambda_36a9ba64_operator_call {
+namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call {
 // <lambda_36a9ba64d93d9b07b73d77ce660cc4c0>::operator()  // src: PC_PDB_2019 0x1407124b0
 // Aim-target predicate of BGSProcedureUseWeapon::ProcessHigh.
 
@@ -141,4 +141,4 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
 
     return result;
 }
-}   // namespace ns_lambda_36a9ba64_operator_call
+}   // namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call

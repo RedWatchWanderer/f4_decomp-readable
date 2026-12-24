@@ -81,7 +81,7 @@ public:
 class BGSImpactManager {
   void DoFootstepFX(const BGSImpactData &, Actor &, const char *);
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern PlayerCharacter *pPlayer_2;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern const __m128 hkVector4fComparison_maskToComparison_4_BGSImpactManager, hkVector4fComparison_maskToComparison_8_BGSImpactManager, hkVector4fComparison_maskToComparison_16_BGSImpactManager;
@@ -136,10 +136,10 @@ static inline bool withinParticleDistance(const BGSImpactData &impact,
 
 struct MemoryContext {
   unsigned saved;
-  explicit MemoryContext(unsigned id) : saved(etMemContextS_2) {
-    etMemContextS_2 = id;
+  explicit MemoryContext(unsigned id) : saved(etMemContextS) {
+    etMemContextS = id;
   }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 // src: PC_PDB_2019 0x140d1b560
 void BGSImpactManager::DoFootstepFX(const BGSImpactData &arImpactData,

@@ -1,77 +1,926 @@
 // Functions of gamebryo/corelibs/nianimation/NiControllerSequence in the original source (src: PDB 1.10.155).
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
-#define NIREFOBJECTDECREF_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
-#include <new>
+#include <float.h>
+#include <intrin.h>
+#include "BSTArray_inst.h"
 #include <stdlib.h>
+#include <new>
+#include <string.h>
+#include <stddef.h>
 
-// @f4 0x141c18270
-#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-#pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
-namespace ns_NiControllerSequence_ResolveTransformInterpolators {
-#define BSFIXEDSTRING_SPECIAL_MEMBERS
-#define NIREFOBJECTDECREF_SPECIAL_MEMBERS
+// @f4 0x141c121f0
+namespace ns_NiControllerSequence_LoadBinary {
+class BSFixedString {
+public:
+    BSFixedString(const char* pcString);
+    ~BSFixedString();
 
-// src: fnv_decomp (CC0) nicontrollersequence.cpp:2297 (NiControllerSequence::ResolveTransformInterpolators, structure)
-// src: PC_PDB_2019 0x141c18270 (names, layouts); src: Gamebryo 2.2 structure per fnv_decomp (CC0)
+    void* pData;
+};
 
 template <class T>
-class NiPtr {
+class NiPointer {
 public:
-    NiPtr() : m_p(0) {}
-    NiPtr(T* a_p) : m_p(a_p) { if (m_p) m_p->IncRefCount(); }
-    ~NiPtr() { if (m_p) Release(m_p); }
-    static void Release(T* a_p) { a_p->DecRefCount(); }
-    NiPtr& operator=(T* a_p)
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
     {
-        if (m_p != a_p) {
-            T* old = m_p;
-            if (a_p)
-                a_p->IncRefCount();
-            m_p = a_p;
-            if (old)
-                Release(old);
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* pObject)
+    {
+        if (m_pObject != pObject) {
+            T* pOld = m_pObject;
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
         }
         return *this;
     }
-    NiPtr& operator=(const NiPtr& a_o) { return *this = a_o.m_p; }
-    operator T*() const { return m_p; }
-    T* operator->() const { return m_p; }
-    T* m_p;
+
+    static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+    static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
+
+    T* m_pObject;
 };
+
+class NiObject;
+
+class NiBinaryStream {
+public:
+    virtual ~NiBinaryStream();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual unsigned __int64 DoRead(void* pvBuffer, unsigned int uiBytes);
+
+    void BinaryRead(void* pvBuffer, unsigned int uiBytes) { m_uiAbsoluteCurrentPos += DoRead(pvBuffer, uiBytes); }
+
+    unsigned __int64 m_uiAbsoluteCurrentPos;
+};
+
+class BSStreamHeader {
+public:
+    unsigned int m_uiVersion;
+    char m_acAuthor[64];
+    char m_acProcessScript[64];
+    char m_acExportScript[64];
+    char m_acMaxFilePath[260];
+};
+
+class NiObjectGroup;
+class NiSearchPath;
+
+// stand-in for BSTSmallArray<NiObjectGroup*, 4>
+class NiObjectGroupSmallArray {
+public:
+    unsigned int m_uiCapacityAndLocal;
+    NiObjectGroup* m_apLocal[4];
+    unsigned int m_uiSize;
+};
+
+template <class T>
+class NiTLargeArray {
+public:
+    virtual ~NiTLargeArray();
+
+    T* m_pBase;
+    unsigned int m_uiMaxSize;
+    unsigned int m_uiSize;
+    unsigned int m_uiESize;
+    unsigned int m_uiGrowBy;
+};
+
+class NiStream {
+public:
+    virtual ~NiStream();
+
+    void LoadFixedString(BSFixedString& kString);
+    void ReadLinkID();
+    NiBinaryStream& Istr() { return *m_pkIstr; }
+
+    BSStreamHeader m_BSStreamHeader;
+    NiObjectGroupSmallArray m_kGroups;
+    unsigned int m_uiNifFileVersion;
+    unsigned int m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
+    bool m_bSaveLittleEndian;
+    bool m_bSourceIsLittleEndian;
+    NiSearchPath* m_pkSearchPath;
+    NiTLargeArray<NiPointer<NiObject> > m_kObjects;
+    NiTLargeArray<unsigned int> m_kObjectSizes;
+    NiTLargeArray<NiPointer<NiObject> > m_kTopObjects;
+    NiTLargeArray<BSFixedString> m_kFixedStrings;
+    NiBinaryStream* m_pkIstr;
+};
+
+template <class T>
+inline void NiStreamLoadBinary(NiStream& kStream, T& kValue)
+{
+    kStream.Istr().BinaryRead(&kValue, sizeof(T));
+}
+
+class NiObject : public NiRefObject {
+};
+class NiInterpolator : public NiObject {
+};
+class NiBlendInterpolator : public NiInterpolator {
+};
+class NiInterpController : public NiObject {
+};
+class NiTextKeyExtraData : public NiObject {
+};
+class NiStringPalette : public NiObject {
+};
+class BSAnimNote : public NiRefObject {
+};
+class NiControllerManager;
+class NiAVObject;
+
+void NiObject_LoadBinary(NiObject* pkThis, NiStream& kStream);
+
+// Q14: NiBlendInterpolator::INVALID_INDEX has no name in the symbol map
+extern const unsigned char NiBlendInterpolator_INVALID_INDEX;
+
+class NiControllerSequence : public NiObject {
+public:
+    class InterpArrayItem {
+    public:
+        InterpArrayItem() : m_pkBlendInterp(0), m_ucBlendIdx(NiBlendInterpolator_INVALID_INDEX), m_ucPriority(0xff) {}
+        void LoadBinary(NiStream& kStream);
+
+        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+        static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
+
+        NiPointer<NiInterpolator> m_spInterpolator;
+        NiPointer<NiInterpController> m_spInterpCtlr;
+        NiBlendInterpolator* m_pkBlendInterp;
+        unsigned char m_ucBlendIdx;
+        unsigned char m_ucPriority;
+    };
+
+    class IDTag {
+    public:
+        IDTag(const BSFixedString& kAVObjectName = 0, const BSFixedString& kPropertyType = 0, const BSFixedString& kCtlrType = 0,
+            const BSFixedString& kCtlrID = 0, const BSFixedString& kInterpolatorID = 0);
+        void LoadBinary(NiStream& kStream)
+        {
+            kStream.LoadFixedString(m_kAVObjectName);
+            kStream.LoadFixedString(m_kPropertyType);
+            kStream.LoadFixedString(m_kCtlrType);
+            kStream.LoadFixedString(m_kCtlrID);
+            kStream.LoadFixedString(m_kInterpolatorID);
+        }
+
+        static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+        static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
+
+        BSFixedString m_kAVObjectName;
+        BSFixedString m_kPropertyType;
+        BSFixedString m_kCtlrType;
+        BSFixedString m_kCtlrID;
+        BSFixedString m_kInterpolatorID;
+    };
+
+    virtual void LoadBinary(NiStream& kStream);
+
+    BSFixedString m_kName;
+    unsigned int m_uiArraySize;
+    unsigned int m_uiArrayGrowBy;
+    InterpArrayItem* m_pkInterpArray;
+    IDTag* m_pkIDTagArray;
+    float m_fSeqWeight;
+    NiPointer<NiTextKeyExtraData> m_spTextKeys;
+    int m_eCycleType;
+    float m_fFrequency;
+    float m_fBeginKeyTime;
+    float m_fEndKeyTime;
+    float m_fLastTime;
+    float m_fWeightedLastTime;
+    float m_fLastScaledTime;
+    NiControllerManager* m_pkOwner;
+    int m_eState;
+    float m_fOffset;
+    float m_fStartTime;
+    float m_fEndTime;
+    float m_fDestFrame;
+    NiControllerSequence* m_pkPartnerSequence;
+    BSFixedString m_kAccumRootName;
+    NiAVObject* m_pkAccumRoot;
+    NiPointer<NiStringPalette> m_spDeprecatedStringPalette;
+    short ssCurAnimNIdx;
+    NiPointer<BSAnimNote>* spAnimNotesA;
+    unsigned short usNumNotes;
+    bool bRemovableObjects;
+};
+
+// src: PC_PDB_2019 0x141c121f0
+void NiControllerSequence::LoadBinary(NiStream& kStream)
+{
+    NiObject_LoadBinary(this, kStream);
+    kStream.LoadFixedString(m_kName);
+    NiStreamLoadBinary(kStream, m_uiArraySize);
+    NiStreamLoadBinary(kStream, m_uiArrayGrowBy);
+    m_pkInterpArray = new InterpArrayItem[m_uiArraySize];
+    m_pkIDTagArray = new IDTag[m_uiArraySize];
+    for (unsigned int ui = 0; ui < m_uiArraySize; ui++) {
+        m_pkInterpArray[ui].LoadBinary(kStream);
+        m_pkIDTagArray[ui].LoadBinary(kStream);
+    }
+    NiStreamLoadBinary(kStream, m_fSeqWeight);
+    kStream.ReadLinkID();
+    NiStreamLoadBinary(kStream, m_eCycleType);
+    NiStreamLoadBinary(kStream, m_fFrequency);
+    NiStreamLoadBinary(kStream, m_fBeginKeyTime);
+    NiStreamLoadBinary(kStream, m_fEndKeyTime);
+    kStream.ReadLinkID();
+    kStream.LoadFixedString(m_kAccumRootName);
+    m_spDeprecatedStringPalette = 0;
+    if (kStream.m_BSStreamHeader.m_uiVersion >= 22 && kStream.m_BSStreamHeader.m_uiVersion <= 28)
+        kStream.ReadLinkID();
+    if (kStream.m_BSStreamHeader.m_uiVersion > 28) {
+        NiStreamLoadBinary(kStream, usNumNotes);
+        if (usNumNotes)
+            spAnimNotesA = new NiPointer<BSAnimNote>[usNumNotes];
+        for (unsigned short us = 0; us < usNumNotes; us++)
+            kStream.ReadLinkID();
+    }
+}
+}   // namespace ns_NiControllerSequence_LoadBinary
+
+// @f4 0x141c132b0
+namespace ns_NiControllerSequence_CreateSequenceFromFile_NiStream {
+class NiRTTI
+{
+public:
+    const char* m_pcName;
+    NiRTTI* m_pkParent;
+    unsigned int m_uiVersion;
+    unsigned int m_uiPad;
+};
+
+class NiObject : public NiRefObject
+{
+public:
+    virtual const NiRTTI* GetRTTI() const;
+
+    bool IsKindOf(const NiRTTI* pkRTTI) const
+    {
+        const NiRTTI* pkThisRTTI = GetRTTI();
+        while (pkThisRTTI)
+        {
+            if (pkThisRTTI == pkRTTI)
+                return true;
+            pkThisRTTI = pkThisRTTI->m_pkParent;
+        }
+        return false;
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    NiPointer(T* pObject) : m_pObject(pObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+
+    NiPointer(const NiPointer& rhs) : m_pObject(rhs.m_pObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+
+    NiPointer& operator=(const NiPointer& rhs)
+    {
+        T* pOld = m_pObject;
+        T* pNew = rhs.m_pObject;
+        if (pOld != pNew)
+        {
+            if (pNew)
+                pNew->IncRefCount();
+            m_pObject = pNew;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    NiPointer& operator=(T* pObject)
+    {
+        if (m_pObject != pObject)
+        {
+            if (pObject)
+                pObject->IncRefCount();
+            T* pOld = m_pObject;
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+
+class NiControllerSequence;
+
+template<class T>
+class NiTLargeObjectArray
+{
+public:
+    virtual ~NiTLargeObjectArray();
+    T* m_pBase;
+    unsigned int m_uiMaxSize;
+    unsigned int m_uiSize;
+    unsigned int m_uiESize;
+    unsigned int m_uiGrowBy;
+};
+
+class NiStream
+{
+public:
+    const NiTLargeObjectArray<NiPointer<NiObject> >& GetTopObjects() const
+    {
+        // m_kTopObjects is at 0x358 in the PC layout; NiStream has no shared header yet.
+        return *reinterpret_cast<const NiTLargeObjectArray<NiPointer<NiObject> >*>(
+            reinterpret_cast<const char*>(this) + 0x358);
+    }
+};
+extern NiRTTI NiControllerSequence_ms_RTTI;
+
+class NiControllerSequence : public NiObject
+{
+public:
+    static void CreateSequenceFromFile(const NiStream& kStream, unsigned int uiIndex,
+        NiPointer<NiControllerSequence>& aspControllerSequence);
+};
+
+// src: PC_PDB_2019 0x141c132b0
+void NiControllerSequence::CreateSequenceFromFile(const NiStream& kStream,
+    unsigned int uiIndex, NiPointer<NiControllerSequence>& aspControllerSequence)
+{
+    if (uiIndex >= kStream.GetTopObjects().m_uiSize)
+    {
+        aspControllerSequence = 0;
+        return;
+    }
+
+    NiObject* pkObject = kStream.GetTopObjects().m_pBase[uiIndex].m_pObject;
+    NiControllerSequence* pkSequence;
+    if (!pkObject)
+        pkSequence = 0;
+    else
+    {
+        bool bIsSequence = pkObject->IsKindOf(&NiControllerSequence_ms_RTTI);
+        pkSequence = bIsSequence ? static_cast<NiControllerSequence*>(pkObject) : 0;
+    }
+    aspControllerSequence = NiPointer<NiControllerSequence>(pkSequence);
+}
+}   // namespace ns_NiControllerSequence_CreateSequenceFromFile_NiStream
+
+// @f4 0x141c13420
+namespace ns_NiControllerSequence_CreateAllSequencesFromFile_NiStream {
+class BSFixedString;
+class NiObjectGroup;
+class NiSearchPath;
+class NiBinaryStream;
+
+class NiRTTI
+{
+public:
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
+};
+
+// src: PC_PDB_2019 BSTSmallArrayHeapAllocator<32> (size 40, ExtendedBuffer)
+template<> class BSTSmallArrayHeapAllocator<32>
+{
+public:
+    __declspec(align(8)) unsigned char ExtendedBuffer[0x28];
+};
+
+// src: PC_PDB_2019 BSTSmallArray<NiObjectGroup *,4> (size 48)
+template<class T0, int V1> class BSTSmallArray;
+template<> class BSTSmallArray<NiObjectGroup *,4> : public BSTArray<NiObjectGroup *,BSTSmallArrayHeapAllocator<32> >
+{
+};
+
+// src: PC_PDB_2019 NiObject (base NiRefObject)
+class NiObject : public NiRefObject
+{
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: PC_PDB_2019 NiPointer<T> (size 8, m_pObject)
+template<class T> class NiPointer
+{
+public:
+    NiPointer(T* pObject = 0) : m_pObject(pObject) { if (m_pObject) m_pObject->IncRefCount(); }
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    NiPointer<T>& operator=(T* pObject)
+    {
+        if (m_pObject != pObject)
+        {
+            T* pOld = m_pObject;
+            m_pObject = pObject;
+            if (pObject)
+                pObject->IncRefCount();
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    NiPointer<T>& operator=(const NiPointer<T>& ptr)
+    {
+        if (m_pObject != ptr.m_pObject)
+        {
+            if (ptr.m_pObject)
+                ptr.m_pObject->IncRefCount();
+            if (m_pObject)
+                m_pObject->DecRefCount();
+            m_pObject = ptr.m_pObject;
+        }
+        return *this;
+    }
+    bool operator==(const NiPointer<T>& ptr) const { return m_pObject == ptr.m_pObject; }
+    bool operator!=(const NiPointer<T>& ptr) const { return m_pObject != ptr.m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template<class T> class NiTNewInterface;
+template<class T> class NiTMallocInterface;
+
+// src: PC_PDB_2019 NiTArray<T,TAlloc> (size 24, vtable)
+template<class T, class TAlloc> class NiTArray
+{
+public:
+    virtual ~NiTArray();
+    void SetSize(unsigned int uiMaxSize);
+    void SetAt(unsigned int uiIndex, const T& element);
+
+    void RemoveAll()
+    {
+        for (unsigned short i = 0; i < m_usSize; i++)
+            m_pBase[i] = 0;
+        m_usSize = 0;
+        m_usESize = 0;
+    }
+
+    unsigned int Add(const T& element)
+    {
+        unsigned int uiIndex = m_usSize;
+        if (uiIndex >= m_usMaxSize)
+            SetSize(uiIndex + m_usGrowBy);
+        SetAt(uiIndex, element);
+        return uiIndex;
+    }
+
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> >
+{
+};
+
+// src: PC_PDB_2019 NiTLargeArray<T,TAlloc> (size 32, vtable)
+template<class T, class TAlloc> class NiTLargeArray
+{
+public:
+    virtual ~NiTLargeArray();
+
+    T* m_pBase;
+    unsigned int m_uiMaxSize;
+    unsigned int m_uiSize;
+    unsigned int m_uiESize;
+    unsigned int m_uiGrowBy;
+};
+
+template<class T> class NiTLargeObjectArray : public NiTLargeArray<T, NiTNewInterface<T> >
+{
+};
+
+template<class T> class NiTLargePrimitiveArray : public NiTLargeArray<T, NiTMallocInterface<T> >
+{
+};
+
+// src: PC_PDB_2019 BSStreamHeader (size 456)
+class BSStreamHeader
+{
+public:
+    unsigned int uiVersion;
+    char pAuthor[64];
+    char pProcessScript[64];
+    char pExportScript[64];
+    char pMaxFilePath[260];
+};
+
+// src: PC_PDB_2019 NiStream (size up to m_pkOstr, vtable)
+class NiStream
+{
+public:
+    virtual ~NiStream();
+
+    unsigned int GetObjectCount() const { return m_kTopObjects.m_uiSize; }
+    NiObject* GetObjectAt(unsigned int uiIndex) const;
+
+    BSStreamHeader m_BSStreamHeader;
+    BSTSmallArray<NiObjectGroup *,4> m_kGroups;
+    unsigned int m_uiNifFileVersion;
+    unsigned int m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
+    bool m_bSaveLittleEndian;
+    bool m_bSourceIsLittleEndian;
+    NiSearchPath* m_pkSearchPath;
+    NiTLargeObjectArray<NiPointer<NiObject> > m_kObjects;
+    NiTLargePrimitiveArray<unsigned int> m_kObjectSizes;
+    NiTLargeObjectArray<NiPointer<NiObject> > m_kTopObjects;
+    NiTLargeObjectArray<BSFixedString> m_kFixedStrings;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
+};
+
+// src: PC_PDB_2019 NiControllerSequence (base NiObject)
+class NiControllerSequence : public NiObject
+{
+public:
+    static const NiRTTI ms_RTTI;
+
+    static void CreateSequenceFromFile(const NiStream& kStream, unsigned int uiIndex,
+        NiPointer<NiControllerSequence>& spSequence);
+    static bool CreateAllSequencesFromFile(const NiStream& kStream,
+        NiTObjectArray<NiPointer<NiControllerSequence> >& kSequences);
+};
+
+template<class T, class TAlloc>
+void NiTArray<T, TAlloc>::SetAt(unsigned int uiIndex, const T& element)
+{
+    static const T kNull(0);
+    if (uiIndex >= m_usSize)
+    {
+        m_usSize = static_cast<unsigned short>(uiIndex + 1);
+        if (element != kNull)
+            m_usESize++;
+    }
+    else
+    {
+        if (element != kNull)
+        {
+            if (m_pBase[uiIndex] == kNull)
+                m_usESize++;
+        }
+        else if (m_pBase[uiIndex] != kNull)
+        {
+            m_usESize--;
+        }
+    }
+    m_pBase[uiIndex] = element;
+}
+
+// Companion static member in NiControllerSequence.cpp (0x141c132b0)
+void NiControllerSequence::CreateSequenceFromFile(const NiStream& kStream, unsigned int uiIndex,
+    NiPointer<NiControllerSequence>& spSequence)
+{
+    static const NiPointer<NiControllerSequence> kNull(0);
+    if (uiIndex >= kStream.GetObjectCount())
+    {
+        spSequence = kNull;
+        return;
+    }
+    NiObject* pkObject = kStream.GetObjectAt(uiIndex);
+    if (!pkObject)
+    {
+        spSequence = kNull;
+        return;
+    }
+    for (const NiRTTI* pkRTTI = pkObject->GetRTTI(); pkRTTI; pkRTTI = pkRTTI->m_pkBaseRTTI)
+    {
+        if (pkRTTI == &NiControllerSequence::ms_RTTI)
+        {
+            spSequence = static_cast<NiControllerSequence*>(pkObject);
+            return;
+        }
+    }
+    spSequence = kNull;
+}
+
+// src: PC_PDB_2019 0x141c13420
+bool NiControllerSequence::CreateAllSequencesFromFile(const NiStream& kStream,
+    NiTObjectArray<NiPointer<NiControllerSequence> >& kSequences)
+{
+    kSequences.RemoveAll();
+    for (unsigned int ui = 0; ui < kStream.GetObjectCount(); ui++)
+    {
+        NiPointer<NiControllerSequence> spSequence;
+        CreateSequenceFromFile(kStream, ui, spSequence);
+        if (spSequence)
+            kSequences.Add(spSequence);
+    }
+    return true;
+}
+}   // namespace ns_NiControllerSequence_CreateAllSequencesFromFile_NiStream
+
+// @f4 0x141c13520
+namespace ns_NiControllerSequence_ConvertOldSequence {
+class BSFixedString {
+public:
+    BSFixedString(const char* apString);
+    ~BSFixedString();
+    BSFixedString& operator=(const BSFixedString& arOther);
+    static const BSFixedString& QEmptyString();
+
+    void* pData;
+};
+
+// The function-local static of QEmptyString ("empty", its guard and its atexit destructor) at the game's addresses.
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern uint32_t BSFixedString_QEmptyString_local_static_guard;
+extern const char str_empty[];
+void atexit_BSFixedString_QEmptyString_empty();
+
+inline const BSFixedString& BSFixedString::QEmptyString()
+{
+    if (!(BSFixedString_QEmptyString_local_static_guard & 1))
+    {
+        BSFixedString_QEmptyString_local_static_guard |= 1;
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
+        atexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+    return BSFixedString_QEmptyString_empty;
+}
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer(T* pObject = 0) : m_pObject(pObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(const NiPointer& kPtr)
+    {
+        T* pObject = kPtr.m_pObject;
+        T* pOld = m_pObject;
+        if (pOld != pObject) {
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    NiPointer& operator=(T* pObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != pObject) {
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiObject : public NiRefObject {
+public:
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+    static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
+};
+
+class NiTextKeyExtraData : public NiObject {
+};
+
+class NiObjectNET;
+
+class NiTimeController : public NiObject {
+public:
+    enum CycleType { LOOP, REVERSE, CLAMP, MAX_CYCLE_TYPES };
+    CycleType GetCycleType() const { return static_cast<CycleType>((m_uFlags >> 1) & 3); }
+    float GetFrequency() const { return m_fFrequency; }
+    float GetBeginKeyTime() const { return m_fLoKeyTime; }
+    float GetEndKeyTime() const { return m_fHiKeyTime; }
+
+    unsigned short m_uFlags;
+    float m_fFrequency;
+    float m_fPhase;
+    float m_fLoKeyTime;
+    float m_fHiKeyTime;
+    float m_fStartTime;
+    float m_fLastTime;
+    float m_fWeightedLastTime;
+    float m_fScaledTime;
+    NiObjectNET* m_pkTarget;
+    void* m_spNext;
+};
+
+class NiTransformController : public NiTimeController {
+};
+
+template <class T>
+class NiTArray {
+public:
+    virtual ~NiTArray();
+    unsigned int GetSize() const { return m_usSize; }
+    const T& GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
+
+    T* m_pBase;
+    unsigned short m_usMaxSize;
+    unsigned short m_usSize;
+    unsigned short m_usESize;
+    unsigned short m_usGrowBy;
+};
+
+class NiSequence : public NiObject {
+public:
+    const char* GetName() const { return m_pcName; }
+    unsigned int GetNumControllers() const { return m_kObjectName.GetSize(); }
+    const char* GetObjectName(unsigned int uiIndex) const { return m_kObjectName.GetAt(uiIndex); }
+    NiTimeController* GetController(unsigned int uiIndex) const { return m_kCtrl.GetAt(uiIndex); }
+    NiTextKeyExtraData* GetTextKeys() const { return m_spTextKeys; }
+
+    char* m_pcName;
+    NiTArray<char*> m_kObjectName;
+    NiTArray<NiPointer<NiTransformController> > m_kCtrl;
+    NiPointer<NiTextKeyExtraData> m_spTextKeys;
+    unsigned int m_uiTextKeyReference;
+};
+
+class NiControllerManager;
+class NiAVObject;
+
+class NiControllerSequence : public NiObject {
+public:
+    NiControllerSequence(const BSFixedString& kName, unsigned int uiArraySize, unsigned int uiArrayGrowBy);
+    bool AddNameControllerPair(const char* pcName, NiTimeController* pkCtlr);
+    void SetTextKeys(NiTextKeyExtraData* pkKeys) { m_spTextKeys = pkKeys; }
+    bool SetCycleType(NiTimeController::CycleType eCycleType)
+    {
+        if (eCycleType == NiTimeController::CLAMP || eCycleType == NiTimeController::LOOP) {
+            m_eCycleType = eCycleType;
+            return true;
+        }
+        return false;
+    }
+    void SetAccumRootName(const BSFixedString& kAccumRootName) { m_kAccumRootName = kAccumRootName; }
+    static void ConvertOldSequence(NiSequence* pkOldSequence, NiPointer<NiControllerSequence>& aspControllerSequence);
+
+    BSFixedString m_kName;
+    unsigned int m_uiArraySize;
+    unsigned int m_uiArrayGrowBy;
+    void* m_pkInterpArray;
+    void* m_pkIDTagArray;
+    float m_fSeqWeight;
+    NiPointer<NiTextKeyExtraData> m_spTextKeys;
+    NiTimeController::CycleType m_eCycleType;
+    float m_fFrequency;
+    float m_fBeginKeyTime;
+    float m_fEndKeyTime;
+    float m_fLastTime;
+    float m_fWeightedLastTime;
+    float m_fLastScaledTime;
+    NiControllerManager* m_pkOwner;
+    int m_eState;
+    float m_fOffset;
+    float m_fStartTime;
+    float m_fEndTime;
+    float m_fDestFrame;
+    NiControllerSequence* m_pkPartnerSequence;
+    BSFixedString m_kAccumRootName;
+    NiAVObject* m_pkAccumRoot;
+    void* m_spDeprecatedStringPalette;
+    short ssCurAnimNIdx;
+    void* spAnimNotesA;
+    unsigned short usNumNotes;
+    bool bRemovableObjects;
+};
+
+// src: PC_PDB_2019 0x141c13520
+void NiControllerSequence::ConvertOldSequence(NiSequence* pkOldSequence, NiPointer<NiControllerSequence>& aspControllerSequence)
+{
+    NiPointer<NiControllerSequence> spNewSequence = new NiControllerSequence(BSFixedString(pkOldSequence->GetName()),
+        pkOldSequence->GetNumControllers(), pkOldSequence->GetNumControllers());
+    bool bFirstController = true;
+    for (unsigned int ui = 0; ui < pkOldSequence->GetNumControllers(); ui++) {
+        const char* pcName = pkOldSequence->GetObjectName(ui);
+        NiTimeController* pkCtlr = pkOldSequence->GetController(ui);
+        if (pcName && pkCtlr) {
+            if (bFirstController) {
+                NiTimeController::CycleType eCycleType = pkCtlr->GetCycleType();
+                if (eCycleType != NiTimeController::CLAMP && eCycleType != NiTimeController::LOOP)
+                    eCycleType = NiTimeController::LOOP;
+                spNewSequence->SetCycleType(eCycleType);
+                spNewSequence->m_fFrequency = pkCtlr->GetFrequency();
+                spNewSequence->m_fBeginKeyTime = pkCtlr->GetBeginKeyTime();
+                spNewSequence->m_fEndKeyTime = pkCtlr->GetEndKeyTime();
+                bFirstController = false;
+            }
+            spNewSequence->AddNameControllerPair(pcName, pkCtlr);
+        }
+    }
+    spNewSequence->SetTextKeys(pkOldSequence->GetTextKeys());
+    spNewSequence->SetAccumRootName(BSFixedString::QEmptyString());
+    aspControllerSequence = spNewSequence;
+}
+}   // namespace ns_NiControllerSequence_ConvertOldSequence
+
+// @f4 0x141c17790
+namespace ns_NiControllerSequence_ConvertOldNameControllerPair {
+class BSFixedString {
+public:
+    BSFixedString();
+    BSFixedString(const char* apString);
+    ~BSFixedString();
+    BSFixedString& operator=(const BSFixedString& arOther);
+    BSFixedString& operator=(BSFixedString&& arOther);
+    static const BSFixedString& QEmptyString();
+
+    void* pData;
+};
+
+// QEmptyString's function-local static: the object, its guard and its atexit thunk
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern unsigned int BSFixedString_QEmptyString_local_static_guard;
+void __cdecl atexit_BSFixedString_QEmptyString_empty();
+
+inline const BSFixedString& BSFixedString::QEmptyString()
+{
+    if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
+        BSFixedString_QEmptyString_local_static_guard |= 1;
+        ::new (&BSFixedString_QEmptyString_empty) BSFixedString("");
+        atexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+    return BSFixedString_QEmptyString_empty;
+}
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer& operator=(T* pObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != pObject) {
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+
+inline int NiStrcpy(char* pcDest, size_t stDestSize, const char* pcSrc)
+{
+    return strcpy_s(pcDest, stDestSize, pcSrc);
+}
 
 class NiRTTI {
 public:
-    const char* name;
-    NiRTTI* base;
+    const char* GetName() const { return m_pcName; }
+
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
 };
 
-extern NiRTTI NiMultiTargetTransformController_ms_RTTI;   // NiMultiTargetTransformController
-extern NiRTTI BSMultiTargetTreadTransfController_ms_RTTI;   // BSMultiTargetTreadTransfController
-extern NiRTTI NiDefaultAVObjectPalette_ms_RTTI;   // NiDefaultAVObjectPalette
-extern NiRTTI NiTransformController_ms_RTTI;   // interpolator controller on a transform node
-extern unsigned short NiInterpController_INVALID_INDEX;
-extern BSFixedString NiControllerSequence_IDTag_IsTreadController_pc;
-extern unsigned int NiControllerSequence_IDTag_IsTreadController_local_static_guard;
-extern void atexit_NiControllerSequence_IDTag_IsTreadController_pc();
-
-class NiAVObject;
-class NiTimeController;
-
-class NiObjectNET : public NiRefObject {
+class NiObject : public NiRefObject {
 public:
-    NiTimeController* GetController(const NiRTTI* a_rtti) const;
-    void RemoveController(NiTimeController* a_ctrl);
-    unsigned char pad_10[0xf8];
-    unsigned long long flags;   // 0x108
-};
-
-class NiTimeController : public NiRefObject {
-public:
-    virtual void v02();
+    virtual const NiRTTI* GetRTTI() const;
     virtual void v03();
     virtual void v04();
     virtual void v05();
@@ -109,314 +958,129 @@ public:
     virtual void v37();
     virtual void v38();
     virtual void v39();
+};
+
+class NiInterpolator : public NiObject {
+};
+class NiBlendInterpolator : public NiInterpolator {
+};
+
+class NiTimeController : public NiObject {
+public:
     virtual void v40();
     virtual void v41();
     virtual void v42();
-    virtual void SetTarget(NiObjectNET* a_target);   // 0x158
-
-    unsigned short m_usFlags;   // 0x10
-    unsigned char pad_12[0x2e];
-    NiPtr<NiTimeController> m_spNext;   // 0x40
-};
-
-struct BlendInterp {
-    unsigned char pad[0x18];
-    unsigned char flags;   // 0x18
-    unsigned char pad2[0x2f];
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
 };
 
 class NiInterpController : public NiTimeController {
+public:
+    virtual void v48();
+    virtual void v49();
+    virtual unsigned short GetInterpolatorCount() const;
+    virtual const char* GetInterpolatorID(unsigned short usIndex);
+    virtual void v52();
+    virtual void v53();
+    virtual NiInterpolator* GetInterpolator(unsigned short usIndex) const;
+    virtual void v55();
+    virtual void v56();
+    virtual const char* GetCtlrID();
+};
+
+class NiControllerSequence : public NiObject {
+public:
+    class InterpArrayItem {
+    public:
+        NiPointer<NiInterpolator> m_spInterpolator;
+        NiPointer<NiInterpController> m_spInterpCtlr;
+        NiBlendInterpolator* m_pkBlendInterp;
+        unsigned char m_ucBlendIdx;
+        unsigned char m_ucPriority;
+    };
+
+    class IDTag {
+    public:
+        IDTag(const BSFixedString& kAVObjectName = BSFixedString::QEmptyString(),
+            const BSFixedString& kPropertyType = BSFixedString::QEmptyString(),
+            const BSFixedString& kCtlrType = BSFixedString::QEmptyString(),
+            const BSFixedString& kCtlrID = BSFixedString::QEmptyString(),
+            const BSFixedString& kInterpolatorID = BSFixedString::QEmptyString())
+        {
+            ClearValues();
+            SetAVObjectName(kAVObjectName);
+            SetPropertyType(kPropertyType);
+            SetCtlrType(kCtlrType);
+            SetCtlrID(kCtlrID);
+            SetInterpolatorID(kInterpolatorID);
+        }
+        void ClearValues()
+        {
+            m_kAVObjectName = BSFixedString(static_cast<const char*>(0));
+            m_kPropertyType = BSFixedString(static_cast<const char*>(0));
+            m_kCtlrType = BSFixedString(static_cast<const char*>(0));
+            m_kCtlrID = BSFixedString(static_cast<const char*>(0));
+            m_kInterpolatorID = BSFixedString(static_cast<const char*>(0));
+        }
+        void SetAVObjectName(const BSFixedString& kAVObjectName) { m_kAVObjectName = kAVObjectName; }
+        void SetPropertyType(const BSFixedString& kPropertyType) { m_kPropertyType = kPropertyType; }
+        void SetCtlrType(const BSFixedString& kCtlrType) { m_kCtlrType = kCtlrType; }
+        void SetCtlrID(const BSFixedString& kCtlrID) { m_kCtlrID = kCtlrID; }
+        void SetInterpolatorID(const BSFixedString& kInterpolatorID) { m_kInterpolatorID = kInterpolatorID; }
+
+        BSFixedString m_kAVObjectName;
+        BSFixedString m_kPropertyType;
+        BSFixedString m_kCtlrType;
+        BSFixedString m_kCtlrID;
+        BSFixedString m_kInterpolatorID;
+    };
+
+    unsigned int AddInterpolator(NiInterpolator* pkInterpolator, const IDTag& kIDTag, unsigned char ucPriority);
+
 protected:
-    NiInterpController();
-};
+    bool ConvertOldNameControllerPair(const char* pcObjectName, NiInterpController* pkController);
 
-class NiMultiTargetTransformController : public NiInterpController {
 public:
-    NiMultiTargetTransformController(unsigned short a_count)
-    {
-        blends = 0;
-        targets = 0;
-        count = 0;
-        AllocateStorage(a_count);
+    BSFixedString m_kName;
+    unsigned int m_uiArraySize;
+    unsigned int m_uiArrayGrowBy;
+    InterpArrayItem* m_pkInterpArray;
+    IDTag* m_pkIDTagArray;
+};
+
+// src: PC_PDB_2019 0x141c17790
+bool NiControllerSequence::ConvertOldNameControllerPair(const char* pcObjectName, NiInterpController* pkController)
+{
+    char acTargetType[260];
+    char acTargetName[260];
+    char acObjectName[260];
+    NiStrcpy(acObjectName, 260, pcObjectName);
+    acTargetType[0] = 0;
+    acTargetName[0] = 0;
+    char* pcPtr = strchr(acObjectName, '\n');
+    if (pcPtr) {
+        NiStrcpy(acTargetType, 260, pcPtr + 1);
+        *pcPtr = 0;
+        pcPtr = strchr(acTargetType, '\n');
+        NiStrcpy(acTargetName, 260, pcPtr + 1);
+        *pcPtr = 0;
     }
-    void AllocateStorage(unsigned short a_count);
-    BlendInterp* blends;   // 0x48 (72-byte elements)
-    NiAVObject** targets;   // 0x50
-    unsigned short count;   // 0x58
-};
-
-class BSTreadTransfInterpolator {
-public:
-    struct LinkInfo;
-};
-typedef BSTreadTransfInterpolator::LinkInfo LinkInfo;
-
-class BSMultiTargetTreadTransfController : public NiTimeController {
-public:
-    BSMultiTargetTreadTransfController(unsigned short a_a, unsigned short a_b);
-    unsigned short GetInterpolatorTargetIndex(NiAVObject* a_obj);
-    unsigned short AddInterpolatorTarget(NiAVObject* a_obj, unsigned short a_idx, LinkInfo* a_info);
-    void SetInterpolatorTarget(unsigned short a_slot, NiAVObject* a_obj, unsigned short a_idx, LinkInfo* a_info);
-};
-BlendInterp* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* a_ctrl, unsigned short a_idx);
-
-class NiAVObject : public NiObjectNET {
-};
-
-struct TagEntry {
-    unsigned char pad[0x10];
-    BSFixedString name;   // 0x10
-    unsigned char pad2[0x10];
-};
-
-struct InterpItem {
-    unsigned char pad[0x40];
-    unsigned char name[8];   // 0x40 (passed by address)
-};
-
-struct InterpData : public NiRefObject {
-    unsigned char pad[0x8];
-    InterpItem* items;   // 0x18
-    unsigned int itemCount;   // 0x20
-};
-
-struct SeqEntry {
-    InterpData* interp;   // 0x0
-    NiPtr<NiTimeController> ctrl;   // 0x8
-    BlendInterp* blend;   // 0x10
-    void* pad;
-};
-
-class NiDefaultAVObjectPalette {
-public:
-    unsigned int GetObjectCount();
-};
-
-class NiAVObjectPalette {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual const NiRTTI* GetRTTI();   // 0x10
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual NiAVObject* FindObject(TagEntry* a_tag);   // 0x140
-};
-
-struct Manager {
-    unsigned char pad[0x38];
-    NiAVObject* root;   // 0x38
-    NiPtr<NiTimeController> controller;   // 0x40
-    unsigned char pad2[0x60];
-    bool skipAccum;   // 0xa8
-};
-
-class NiControllerSequence : public NiRefObject {
-public:
-    bool ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, int a_count);
-
-    unsigned char pad_10[0x8];
-    unsigned int numBlocks;   // 0x18
-    SeqEntry* entries;   // 0x20
-    TagEntry* tags;   // 0x28
-    unsigned char pad_30[0x30];
-    Manager* manager;   // 0x60
-    unsigned char pad_68[0x28];
-    NiAVObject* accumRoot;   // 0x90
-};
-
-static inline const BSFixedString& TreadName()
-{
-    if (!(NiControllerSequence_IDTag_IsTreadController_local_static_guard & 1)) {
-        NiControllerSequence_IDTag_IsTreadController_local_static_guard |= 1;
-        new (&NiControllerSequence_IDTag_IsTreadController_pc) BSFixedString("BSTreadTransfController");
-        atexit(atexit_NiControllerSequence_IDTag_IsTreadController_pc);
-    }
-    return NiControllerSequence_IDTag_IsTreadController_pc;
-}
-
-static inline bool IsTransformTag(const BSFixedString& a_name)
-{
-    const char* s;
-    return a_name.QString() && (s = a_name.QString()) && s[2] == 'T' && s[7] == 'f';
-}
-
-static inline bool IsTreadTag(const BSFixedString& a_name)
-{
-    return a_name.QString() && TreadName().pData == a_name.pData;
-}
-
-inline bool IsPaletteKind(NiAVObjectPalette* a_palette)
-{
-    for (const NiRTTI* r = a_palette->GetRTTI(); r; r = r->base) {
-        if (r == &NiDefaultAVObjectPalette_ms_RTTI)
-            return true;
-    }
-    return false;
-}
-
-inline unsigned short FindTarget(NiMultiTargetTransformController* a_ctrl, NiAVObject* a_obj)
-{
-    for (unsigned short i = 0; i < a_ctrl->count; i++) {
-        if (a_ctrl->targets[i] == a_obj)
-            return i;
-    }
-    return NiInterpController_INVALID_INDEX;
-}
-
-inline unsigned short AddTarget(NiMultiTargetTransformController* a_ctrl, NiAVObject* a_obj)
-{
-    for (unsigned short i = 0; i < a_ctrl->count; i++) {
-        if (!a_ctrl->targets[i]) {
-            a_ctrl->targets[i] = a_obj;
-            a_obj->flags |= 0x80;
-            return i;
-        }
-    }
-    return NiInterpController_INVALID_INDEX;
-}
-
-bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, int a_count)
-{
-    bool bAdded = false;
-    NiPtr<NiMultiTargetTransformController> spCtlr((NiMultiTargetTransformController*)a_target->GetController(&NiMultiTargetTransformController_ms_RTTI));
-    NiPtr<BSMultiTargetTreadTransfController> spTread((BSMultiTargetTreadTransfController*)a_target->GetController(&BSMultiTargetTreadTransfController_ms_RTTI));
-
-    unsigned short treadEntries = 0;
-    unsigned short treadTargets = 0;
-    for (unsigned int i = 0; i < numBlocks; i++) {
-        if (IsTreadTag(tags[i].name)) {
-            treadTargets += (unsigned short)entries[i].interp->itemCount;
-            treadEntries++;
-        }
-    }
-
-    if (!spCtlr || (!spTread && treadEntries)) {
-        unsigned short xformCount = 0;
-        NiDefaultAVObjectPalette* pal = 0;
-        if (a_palette)
-            pal = IsPaletteKind(a_palette) ? (NiDefaultAVObjectPalette*)a_palette : 0;
-        if (pal) {
-            xformCount = (unsigned short)(pal->GetObjectCount() - treadTargets);
-        } else {
-            for (unsigned int i = 0; i < numBlocks; i++) {
-                if (IsTransformTag(tags[i].name))
-                    xformCount++;
-            }
-        }
-        if (!xformCount && !treadEntries) {
+    for (unsigned short us = 0; us < pkController->GetInterpolatorCount(); us++) {
+        IDTag kIDTag;
+        kIDTag.SetAVObjectName(BSFixedString(acObjectName));
+        if (strcmp(acTargetType, "PROP") == 0)
+            kIDTag.SetPropertyType(BSFixedString(acTargetName));
+        kIDTag.SetCtlrType(BSFixedString(pkController->GetRTTI()->GetName()));
+        kIDTag.SetCtlrID(BSFixedString(pkController->GetCtlrID()));
+        kIDTag.SetInterpolatorID(BSFixedString(pkController->GetInterpolatorID(us)));
+        unsigned int uiIndex = AddInterpolator(pkController->GetInterpolator(us), kIDTag, 0xff);
+        if (uiIndex == 0xffffffff)
             return false;
-        }
-        if (xformCount && !spCtlr) {
-            void* mem = MemoryManager::Instance().Allocate(0x60, 0, false);
-            if (mem) {
-                NiMultiTargetTransformController* p = new (mem) NiMultiTargetTransformController(xformCount);
-                spCtlr = p;
-            }
-            spCtlr->SetTarget(a_target);
-            spCtlr->m_usFlags |= 0x20;
-            bAdded = true;
-            if (a_target == manager->root) {
-                a_target->RemoveController(spCtlr);
-                spCtlr->m_spNext = manager->controller;
-                manager->controller = spCtlr;
-            }
-        }
-        if (treadEntries && !spTread) {
-            void* mem = MemoryManager::Instance().Allocate(0x68, 0, false);
-            BSMultiTargetTreadTransfController* p = 0;
-            if (mem)
-                p = new (mem) BSMultiTargetTreadTransfController(treadEntries, treadTargets);
-            if (p) {
-                spTread = p;
-            }
-            spTread->SetTarget(a_target);
-            spTread->m_usFlags |= 0x20;
-            bAdded = true;
-            if (a_target == manager->root) {
-                a_target->RemoveController(spTread);
-                spTread->m_spNext = manager->controller;
-                manager->controller = spTread;
-            }
-        }
+        m_pkInterpArray[uiIndex].m_spInterpCtlr = pkController;
     }
-
-    unsigned short idx = 0;
-    for (unsigned int i = 0; i < numBlocks; i++) {
-        SeqEntry& entry = entries[i];
-        TagEntry& tag = tags[i];
-        if (IsTransformTag(tag.name)) {
-            NiAVObject* obj = a_palette->FindObject(&tag);
-            if (!obj || (accumRoot == obj && manager->skipAccum))
-                continue;
-            NiTimeController* z = obj->GetController(&NiTransformController_ms_RTTI);
-            unsigned short s = FindTarget(spCtlr, obj);
-            if (s == NiInterpController_INVALID_INDEX) {
-                s = AddTarget(spCtlr, obj);
-                if (s == NiInterpController_INVALID_INDEX)
-                    continue;
-            } else {
-                spCtlr->targets[s] = obj;
-                obj->flags |= 0x80;
-            }
-            obj->RemoveController(z);
-            entry.ctrl = spCtlr;
-            entry.blend = &spCtlr->blends[s];
-            entry.blend->flags |= 1;
-        } else if (IsTreadTag(tag.name)) {
-            InterpData* interp = entry.interp;
-            for (unsigned int j = 0; j < interp->itemCount; j++) {
-                InterpItem* item = &interp->items[j];
-                NiAVObject* obj = a_palette->FindObject((TagEntry*)item->name);
-                unsigned short slot = spTread->GetInterpolatorTargetIndex(obj);
-                if (slot == NiInterpController_INVALID_INDEX)
-                    spTread->AddInterpolatorTarget(obj, idx, (LinkInfo*)item);
-                else
-                    spTread->SetInterpolatorTarget(slot, obj, idx, (LinkInfo*)item);
-            }
-            entry.ctrl = spTread;
-            entry.blend = BSMultiTargetTreadTransfController_GetBlendInterpolator(spTread, idx);
-            idx++;
-            entry.blend->flags |= 1;
-        }
-    }
-
-    return bAdded;
+    return true;
 }
-}   // namespace ns_NiControllerSequence_ResolveTransformInterpolators
-#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-#pragma pop_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
+}   // namespace ns_NiControllerSequence_ConvertOldNameControllerPair

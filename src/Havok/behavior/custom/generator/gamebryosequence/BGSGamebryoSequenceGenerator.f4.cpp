@@ -5,7 +5,7 @@
 #include <float.h>
 
 // @f4 0x14171d710
-namespace ns_BGSGamebryoSequenceTrigger_ctor_float_int_char {
+namespace ns_BGSGamebryoSequenceTrigger_ctor_char {
 // src: PC_PDB_2019 0x14171d710
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void slot2();virtual void DeleteThis();PackedReferenceCount count;hkReferencedObject(){count.bits=(long)0xffff0001;}void Add(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}void Drop(){if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
@@ -15,7 +15,7 @@ class hkbStringEventPayload:public hkReferencedObject{public:hkStringPtr m_data;
 class hkbEventProperty{public:int m_id;hkReferencedObject*m_payload;hkbEventProperty(int id):m_id(id),m_payload(0){}void SetPayload(hkReferencedObject*value){if(value)value->Add();if(m_payload)m_payload->Drop();m_payload=value;}};
 class BGSGamebryoSequenceTrigger{public:float m_fTime;hkbEventProperty m_Event;BGSGamebryoSequenceTrigger(float,int,const char*);};
 BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger(float afTime,int aiEventID,const char*apPayload):m_fTime(afTime),m_Event(aiEventID){hkbStringEventPayload*payload=new hkbStringEventPayload;payload->m_data=apPayload;if(payload)payload->Add();if(m_Event.m_payload)m_Event.m_payload->Drop();m_Event.m_payload=payload;payload->Drop();}
-}   // namespace ns_BGSGamebryoSequenceTrigger_ctor_float_int_char
+}   // namespace ns_BGSGamebryoSequenceTrigger_ctor_char
 
 // @f4 0x14171d980
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

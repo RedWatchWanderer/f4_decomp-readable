@@ -42,9 +42,9 @@ struct MemoryManagerFields
 	void* pThreadScrapHeap;
 };
 
-extern __declspec(thread) ThreadScrapHeap* pthreadScrapHeap_MemoryManager;
+extern __declspec(thread) ThreadScrapHeap* pthreadScrapHeap;
 extern __declspec(thread) uint8_t threadScrapHeapBuff[sizeof(ThreadScrapHeap)];
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -52,13 +52,13 @@ struct AllocationContextScope
 
 	void Enter(int32_t aiContext)
 	{
-		iPreviousContext = etMemContextS_2;
-		etMemContextS_2 = aiContext;
+		iPreviousContext = etMemContextS;
+		etMemContextS = aiContext;
 	}
 
 	void Leave()
 	{
-		etMemContextS_2 = iPreviousContext;
+		etMemContextS = iPreviousContext;
 	}
 };
 
@@ -66,7 +66,7 @@ struct AllocationContextScope
 ScrapHeap* MemoryManager::GetThreadScrapHeap()
 {
 	ScrapHeap* pResult = 0;
-	if (!pthreadScrapHeap_MemoryManager)
+	if (!pthreadScrapHeap)
 	{
 		AllocationContextScope scope;
 		scope.Enter(0);
@@ -75,21 +75,21 @@ ScrapHeap* MemoryManager::GetThreadScrapHeap()
 
 		MemoryManagerFields* pSelf = reinterpret_cast<MemoryManagerFields*>(this);
 		void* pHead = pSelf->pThreadScrapHeap;
-		pthreadScrapHeap_MemoryManager = pNewHeap;
+		pthreadScrapHeap = pNewHeap;
 		void* pOld;
 		do
 		{
 			pOld = pHead;
-			pthreadScrapHeap_MemoryManager->pNext = static_cast<ThreadScrapHeap*>(pHead);
-			pHead = _InterlockedCompareExchangePointer(&pSelf->pThreadScrapHeap, pthreadScrapHeap_MemoryManager, pOld);
+			pthreadScrapHeap->pNext = static_cast<ThreadScrapHeap*>(pHead);
+			pHead = _InterlockedCompareExchangePointer(&pSelf->pThreadScrapHeap, pthreadScrapHeap, pOld);
 		} while (pHead != pOld);
 
 		scope.Leave();
 	}
 
-	if (pthreadScrapHeap_MemoryManager)
+	if (pthreadScrapHeap)
 	{
-		pResult = &pthreadScrapHeap_MemoryManager->Heap;
+		pResult = &pthreadScrapHeap->Heap;
 	}
 	return pResult;
 }

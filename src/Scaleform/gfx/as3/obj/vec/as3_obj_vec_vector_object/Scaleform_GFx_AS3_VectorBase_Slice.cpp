@@ -141,7 +141,7 @@ public:
 using namespace Scaleform::GFx::AS3;
 
 // Value::Pick bound by address; its member spelling is not resolvable by the checker.
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(Value* self, Instances::fl::Object* obj) throw();
+void Scaleform_GFx_AS3_Value_Pick_Object(Value* self, Instances::fl::Object* obj) throw();
 
 template <> template <>
 // src: PC_PDB_2019 0x1422b43d0
@@ -155,7 +155,7 @@ void VectorBase<Value>::Slice<Instances::fl_vec::Vector_object>(Value& result, u
         vec = new (mem) Instances::fl_vec::Vector_object(*traits);
     else
         vec = 0;
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(&result, vec);
+    Scaleform_GFx_AS3_Value_Pick_Object(&result, vec);
 
     long startIndex = 0;
     long endIndex = 0xffffff;

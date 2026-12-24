@@ -166,7 +166,7 @@ class VATS
     unsigned char pad00[0x40];
     int iMode;
 };
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern float fWeaponTwoHandedAnimationSpeedMult_uValue_str;
 extern float fVATSBoltActionAnimSpeedMult_uValue_str;
 
@@ -223,7 +223,7 @@ float CombatFormulas::CalcWeaponAnimationSpeed(const Actor *apActor,
         if (apActor == TESObjectREFR::pPlayerRefr)
         {
             bool bFlag = pData ? static_cast<bool>(pData->bFlag22) : static_cast<bool>(arWeapon.pObject->bFlag22);
-            if (bFlag && BSTSingletonSDMBase_pinstanceS_57->iMode == 1)
+            if (bFlag && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 1)
             {
                 fResult *= fVATSBoltActionAnimSpeedMult_uValue_str;
             }
@@ -382,7 +382,7 @@ struct R09C0Context {
 extern int32_t iCombatExplodePartChance_uValue_str;  // the bonus added to the first chance's skill
 extern int32_t iCombatDismemberPartChance_uValue_str;  // the bonus added to the second chance
 
-uint32_t BSRandom_UnsignedInt_u_int(int32_t range);  // a random number
+uint32_t BSRandom_UnsignedInt_uint(int32_t range);  // a random number
 
 // src: reasoned name (rolls for two outcomes; the real name is not known yet).
 // Rolls 0-99 against the first chance (the flat sum, or the base scaled by skill per cent) and then the second
@@ -392,7 +392,7 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
 {
     *second = false;
     *first = false;
-    const uint32_t roll = BSRandom_UnsignedInt_u_int(-1) % 100;
+    const uint32_t roll = BSRandom_UnsignedInt_uint(-1) % 100;
     const int32_t firstChance = flat ? skill + firstBase
                                      : static_cast<int32_t>(static_cast<float>(skill + iCombatExplodePartChance_uValue_str) * (static_cast<float>(firstBase) * 0.01f));
     if (static_cast<float>(static_cast<int32_t>(roll)) < static_cast<float>(firstChance) * scale) {
@@ -717,7 +717,7 @@ struct CalcLimbDamageLambda
     Actor& rTarget;
 
     // src: PC_PDB_2019 0x140662580 (the lambda's operator())
-    float lambda_a0c20160_operator_call(float afDamage, const ActorValueInfo* apResistance) const;
+    float CombatFormulas_lambda_a0c20160_operator_call(float afDamage, const ActorValueInfo* apResistance) const;
 };
 
 // src: reasoned name (the player character)
@@ -743,14 +743,14 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
     float farmorResist = ActorUtils::GetEquippedArmorDamageResistance(arTarget, arBodyPart.Data.pActorValue);
     CalcLimbDamageLambda calcLimbDamage = { farmorResist, arTarget };
 
-    float fDamage = calcLimbDamage.lambda_a0c20160_operator_call(afPhysicalDamage, BSTSingletonImplicit<ActorValue>::QInstance().pDamageResist);
+    float fDamage = calcLimbDamage.CombatFormulas_lambda_a0c20160_operator_call(afPhysicalDamage, BSTSingletonImplicit<ActorValue>::QInstance().pDamageResist);
     if (apDamageTypes) {
         for (BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& rEntry : *apDamageTypes) {
             BGSTypedFormValuePair::SharedVal value = rEntry.second;
             TESForm* pForm = rEntry.first;
             if (pForm && pForm->formType == ENUM_FORM_ID_DMGT) {
                 const ActorValueInfo* pResistance = static_cast<BGSDamageType*>(pForm)->pResistance;
-                fDamage += pResistance ? calcLimbDamage.lambda_a0c20160_operator_call(value.f, pResistance) : value.f;
+                fDamage += pResistance ? calcLimbDamage.CombatFormulas_lambda_a0c20160_operator_call(value.f, pResistance) : value.f;
             }
         }
     }
@@ -858,7 +858,7 @@ float CombatFormulas::CalcWeaponRangeDamageMult(
 }   // namespace ns_CombatFormulas_CalcWeaponRangeDamageMult
 
 // @f4 0x140662580
-namespace ns_lambda_a0c20160_operator_call {
+namespace ns_CombatFormulas_lambda_a0c20160_operator_call {
 class ActorValueInfo;
 
 class ActorValueOwner
@@ -894,11 +894,11 @@ struct CombatFormulasResistanceLambda
 	const float& rfResistanceBonus;
 	TESObjectREFR* pTarget;
 
-	float lambda_a0c20160_operator_call(float afPreResistDamage, const ActorValueInfo& arResistanceActorValue) const;
+	float CombatFormulas_lambda_a0c20160_operator_call(float afPreResistDamage, const ActorValueInfo& arResistanceActorValue) const;
 };
 
 // src: PC_PDB_2019 0x140662580 (lambda operator() in CombatFormulas.cpp)
-float CombatFormulasResistanceLambda::lambda_a0c20160_operator_call(float afPreResistDamage, const ActorValueInfo& arResistanceActorValue) const
+float CombatFormulasResistanceLambda::CombatFormulas_lambda_a0c20160_operator_call(float afPreResistDamage, const ActorValueInfo& arResistanceActorValue) const
 {
 	const float fScale = fLimbArmorFactor_uValue_str;
 	const float fOffset = fLimbArmorBase_uValue_str;
@@ -917,4 +917,4 @@ float CombatFormulasResistanceLambda::lambda_a0c20160_operator_call(float afPreR
 	}
 	return fResult;
 }
-}   // namespace ns_lambda_a0c20160_operator_call
+}   // namespace ns_CombatFormulas_lambda_a0c20160_operator_call

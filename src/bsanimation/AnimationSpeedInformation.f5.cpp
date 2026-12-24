@@ -27,7 +27,7 @@ typedef TupleUtils::FirstObjectSortingFunctor<float, RequestedSpeed> SpeedOrder;
 extern const float real_40490fdb, real_c0490fdb, real_40c90fdb, fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 // AreDirectionsAligned uses the tighter angle tolerance.
 // @f4-second-body 0x1416ec020
-bool AreDirectionsAligned_float_float(float afDirection1C, float afDirection2C) {
+bool AreDirectionsAligned(float afDirection1C, float afDirection2C) {
   float difference = afDirection1C - afDirection2C;
   if (difference > real_40490fdb)
     difference = fmodf(difference - real_c0490fdb, real_40c90fdb) - real_40490fdb;
@@ -36,20 +36,20 @@ bool AreDirectionsAligned_float_float(float afDirection1C, float afDirection2C) 
   return fabsf(difference) < fMaxDirectionAngleDifferenceToDetermineAlignedSC_AnimationSpeedInformation;
 }
 
-extern const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC_AnimationSpeedInformation;
+extern const float fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 // AreDirectionsCloseEnough uses the interpolation tolerance.
 // @f4-second-body 0x1416ebf90
-bool AreDirectionsCloseEnough_float_float(float afDirection1C, float afDirection2C) {
+bool AreDirectionsCloseEnough(float afDirection1C, float afDirection2C) {
   float difference = afDirection1C - afDirection2C;
   if (difference > real_40490fdb)
     difference = fmodf(difference - real_c0490fdb, real_40c90fdb) - real_40490fdb;
   else if (difference < real_c0490fdb)
     difference = fmodf(difference - real_c0490fdb, real_40c90fdb) + real_40490fdb;
-  return fabsf(difference) < fMaxDirectionAngleDifferenceToConsiderForSpeedSC_AnimationSpeedInformation;
+  return fabsf(difference) < fMaxDirectionAngleDifferenceToConsiderForSpeedSC;
 }
 
 // The copy constructor takes the destination scrap array first.
-extern void BSTArray_ctor_AnimationSpeedInformation(ScrapDirections *, const HeapDirections &);
+extern void BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(ScrapDirections *, const HeapDirections &);
 // The final destructor call receives the array base subobject.
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 template <class T, class F, class A>
@@ -59,7 +59,7 @@ void ArrayQuickSortRecursive(BSTArray<T, A> &, const F &, unsigned, unsigned);
 
 class SortedDirections : public ScrapDirections {
 public:
-  SortedDirections(const HeapDirections &original) { BSTArray_ctor_AnimationSpeedInformation(this, original); }
+  SortedDirections(const HeapDirections &original) { BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(this, original); }
   ~SortedDirections() {
     if (data) {
       Deallocate();
@@ -119,7 +119,7 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
   bool found = false;
   if (arDirectionAC.size == 1) {
     const Entry &only = *static_cast<const Entry *>(arDirectionAC.data);
-    if (AreDirectionsAligned_float_float(afDirectionC, only.first)) {
+    if (AreDirectionsAligned(afDirectionC, only.first)) {
       arDirectionalSpeed = only.second;
       found = true;
     }
@@ -146,18 +146,18 @@ bool ComputeSpeedForDirection(const HeapDirections &arDirectionAC, float afDirec
     const Entry *entries = buffer;
     if (upper == count) {
       const Entry &last = entries[unsigned(previous)];
-      if (AreDirectionsAligned_float_float(afDirectionC, last.first)) {
+      if (AreDirectionsAligned(afDirectionC, last.first)) {
         arDirectionalSpeed = last.second;
         found = true;
       }
-    } else if (previous < 0 && AreDirectionsAligned_float_float(afDirectionC, entries[upper].first)) {
+    } else if (previous < 0 && AreDirectionsAligned(afDirectionC, entries[upper].first)) {
       arDirectionalSpeed = entries[upper].second;
       found = true;
     } else {
       unsigned lower = unsigned(previous) % count;
-      bool lowerClose = AreDirectionsCloseEnough_float_float(afDirectionC, entries[lower].first);
+      bool lowerClose = AreDirectionsCloseEnough(afDirectionC, entries[lower].first);
       float upperDirection = entries[upper].first;
-      bool upperClose = AreDirectionsCloseEnough_float_float(afDirectionC, upperDirection);
+      bool upperClose = AreDirectionsCloseEnough(afDirectionC, upperDirection);
       if (lowerClose && upperClose) {
         float span = upperDirection - entries[lower].first;
         wrapPositive(span, period);

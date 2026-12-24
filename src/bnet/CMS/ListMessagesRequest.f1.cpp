@@ -83,25 +83,25 @@ struct BNetHandler {
 
 extern "C" {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-void bnet_HttpRequest_SetResponseInfo_19(BNetHandler* self, BNetHttpResponse* resp);
+void bnet_HttpRequest_SetResponseInfo_CMS(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int bnet_ElementNode_GetNode(void* json, const char* key, void** outNode);
 extern uint8_t bnet_CMS_Converter_ConvertMessage;
-__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_59(BNetScopedData* self, void* ptr) throw(...);
-void bnet_ConversionUtil_ConvertArrayT_operator_call_2(BNetParseCtx* ctx, const char* key, void* converter, void* dst, bool flag);
-void bnet_impl_UniquePtrFactory_StaticCast_80(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
+__declspec(noalias) void bnet_impl_UniquePtrFactory_Create_CMS_Message_5(BNetScopedData* self, void* ptr) throw(...);
+void bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2(BNetParseCtx* ctx, const char* key, void* converter, void* dst, bool flag);
+void bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_5(bnet::UniquePtr<bnet::BaseCallback>* out, BNetResponseData** src) throw(...);
 }
 template <class T>
 inline bnet::UniquePtr<T>::UniquePtr(const bnet::UniquePtr<T>& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_80(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_CMS_Message_5(this, (BNetResponseData**)&other);
 }
 
 
 inline BNetScopedData::BNetScopedData(BNetPayload* p) {
-    bnet_impl_UniquePtrFactory_Create_59(this, p);
+    bnet_impl_UniquePtrFactory_Create_CMS_Message_5(this, p);
 }
 
 static inline BNetPayload* AllocPayload() {
@@ -120,7 +120,7 @@ static inline BNetPayload* AllocPayload() {
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_19(this, resp);
+    bnet_HttpRequest_SetResponseInfo_CMS(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -140,7 +140,7 @@ bnet::UniquePtr<bnet::BaseCallback> BNetHandler::HandleResponse(BNetHttpResponse
     ctx.errCode = &parseErr;
     ctx.errBuf = &errBuf;
     BNetPayload* payload = holder.ptr;
-    bnet_ConversionUtil_ConvertArrayT_operator_call_2(&ctx, "platform.response", &bnet_CMS_Converter_ConvertMessage, payload, false);
+    bnet_ConversionUtil_ConvertArrayT_operator_call_CMS_Message_5_2(&ctx, "platform.response", &bnet_CMS_Converter_ConvertMessage, payload, false);
     if (parseErr != 0) {
         this->LogError(errBuf.msg);
         return this->MakeError(parseErr);

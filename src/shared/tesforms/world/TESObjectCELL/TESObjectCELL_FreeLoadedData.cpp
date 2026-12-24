@@ -760,7 +760,7 @@ enum MEM_CONTEXT
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the
 // shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters):
 // the thread's memory context is set for the scope and the old one put back at its end; the
@@ -776,10 +776,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -792,7 +792,7 @@ extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUn
 extern IOManager* pIOManager_2;
 
 // a .data global with no name in the shared map: the multi-cell visibility data instance (src: PDB 1.10.155)
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 // src: PC_PDB_2019 0x1403c4ce0
 void TESObjectCELL::FreeLoadedData()
@@ -842,7 +842,7 @@ void TESObjectCELL::FreeLoadedData()
             for (const NiPointer<NiNode>& spNode : pLoadedData->AttachedTransitionCellA)
             {
                 if (spNode)
-                    BSTSingletonSDMBase_pinstanceS_31->UnregisterDynamicObject(spNode);
+                    BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(spNode);
             }
         }
         if (pLoadedData->spCell3D)

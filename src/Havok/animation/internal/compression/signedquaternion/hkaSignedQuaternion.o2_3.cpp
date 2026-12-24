@@ -1,154 +1,134 @@
 // Functions of Havok/animation/internal/compression/signedquaternion/hkaSignedQuaternion in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
-extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaSignedQuaternion[16 * 4]; }
+extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_hkaSignedQuaternion[16*4]; }
 
-// @f4 0x141fbf210
+// @f4 0x141fbf580
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-#pragma push_macro("hkVector4Comparison_maskToLastIndex")
-namespace ns_hkaSignedQuaternion_packSignedQuaternion40 {
-// this unit's copies of the comparison tables (hkaSignedQuaternion.obj)
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
-#define hkVector4Comparison_maskToLastIndex hkVector4Comparison_maskToLastIndex_2
+namespace ns_hkaSignedQuaternion_unpackSignedQuaternion24 {
+// hkaSignedQuaternion::unpackSignedQuaternion24  // src: PC_PDB_2019 0x141fbf580
+// Written after the Havok 2014.1.0 SDK (Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h).
+// Unpacks a quaternion stored in 24 bits: the three smallest components, 7 bits each, and the index of the largest
+// one (2 bits), rebuilt from the unit length; the largest component's sign bit says whether it is negative.
+#define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion   // this unit's float comparison mask table, as the shared header asks
+// src: Havok 2014.1.0 SDK, Common/Base/Math/Vector/Sse/hkSseVector4Comparison.inl: each unit holds its own
+// hkVector4fComparison_maskToComparison table, declared HK_ALIGN16 (hkInt32 is int)
 
+
+// src: Havok 2014.1.0 SDK, Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h (the member this
+// file defines); a private stand-in until include/ has the class
 class hkaSignedQuaternion
 {
 public:
-    static void packSignedQuaternion40(const hkQuaternionf* in, hkUint8* out);
+    static void unpackSignedQuaternion24(const hkUint8* in, hkQuaternionf* out);
 };
 
-// src: PC_PDB_2019 0x141fbf210
-void hkaSignedQuaternion::packSignedQuaternion40(const hkQuaternionf* in, hkUint8* out)
+void hkaSignedQuaternion::unpackSignedQuaternion24(const hkUint8* in, hkQuaternionf* out)
 {
-    const int largest = in->m_vec.getIndexOfMaxAbsComponent<4>();
-
-    hkVector4f scaled;
-    scaled.setMul(in->m_vec, hkSimdFloat32::fromFloat(hkFloat32(2047.0 * 1.4142135623730950488)));
-
-    hkIntVector intQuat;
-    intQuat.setConvertF32toS32(scaled);
-    hkIntVector offset;
-    offset.setAll(2047);
-    intQuat.setAddS32(intQuat, offset);
-    intQuat.setConvertSaturateS32ToS16(intQuat, intQuat);
+    // the stored components lie in [-1/sqrt(2), 1/sqrt(2)], in 7-bit steps around res
+    const hkSimdReal res = hkSimdReal::fromFloat(63.0f);
+    const hkSimdReal scale = hkSimdReal::fromFloat(0.70710678f / 63.0f);
 
     hkInt16 quantized[3];
-    int j = 0;
-    for (int i = 0; i < 3; i++, j++)
+    quantized[0] = in[0] & 0x7f;
+    quantized[1] = in[1] & 0x7f;
+    quantized[2] = in[2] & 0x7f;
+
+    const int maxi = (in[0] >> 7) | ((in[1] >> 6) & 2);
+
+    // the three stored components go around the largest one, which is rebuilt below; iquat is 16-byte aligned as in
+    // the SDK's compiled library (its source file is not shipped)
+    int i = 0;
+    __declspec(align(16)) hkInt32 iquat[4] = { 63, 63, 63, 63 };
+    i += (i == maxi); iquat[i++] = quantized[0];
+    i += (i == maxi); iquat[i++] = quantized[1];
+    i += (i == maxi); iquat[i] = quantized[2];
+
+    hkIntVector iquatv; iquatv.load<4>((const hkUint32*)&iquat[0]);
+
+    hkVector4f quat;
+    iquatv.convertS32ToF32(quat);
+    quat.setSub(quat, res);
+    quat.mul(scale);
+
+    hkSimdReal maxLen = (hkSimdReal::getConstant<HK_QUADREAL_1>() - quat.lengthSquared<4>()).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+    if (in[2] & 0x80)
     {
-        j += (j == largest);
-        quantized[i] = intQuat.m_quad.m128i_i16[j];
+        maxLen = -maxLen;
     }
 
-    const int negative = in->m_vec.getComponent(largest).isLessZero() ? 1 : 0;
-
-    out[0] = hkUint8(quantized[0]);
-    out[1] = hkUint8((quantized[0] >> 8) | (quantized[1] << 4));
-    out[2] = hkUint8(quantized[1] >> 4);
-    out[3] = hkUint8(quantized[2]);
-    out[4] = hkUint8((((negative << 2) | largest) << 4) | (quantized[2] >> 8));
+    quat.setComponent(maxi, maxLen);
+    out->m_vec = quat;
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion40
+}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion24
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")
-#pragma pop_macro("hkVector4Comparison_maskToLastIndex")
 
-// @f4 0x141fbf380
+// @f4 0x141fbfc40
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_packSignedQuaternion48 {
-// this unit's copies of the comparison tables (hkaSignedQuaternion.obj)
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
+namespace ns_hkaSignedQuaternion_unpackSignedQuaternion48 {
+// hkaSignedQuaternion::unpackSignedQuaternion48  // src: PC_PDB_2019 0x141fbfc40
+// Written after the Havok 2014.1.0 SDK (Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h).
+// Unpacks a quaternion stored in 48 bits: the three smallest components, 15 bits each, and the index of the largest
+// one in the top bits of the first two words, rebuilt from the unit length; the third word's top bit is its sign.
+#define HK_DISABLE_MATH_CONSTRUCTORS   // this unit's own setting; the shared header asks such a unit to define it first
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion   // this unit's float comparison mask table, as the shared header asks
+// src: Havok 2014.1.0 SDK, Common/Base/Math/Vector/Sse/hkSseVector4Comparison.inl: each unit holds its own
+// hkVector4fComparison_maskToComparison table, declared HK_ALIGN16 (hkInt32 is int)
 
+
+// src: Havok 2014.1.0 SDK, Animation/Internal/Compression/SignedQuaternion/hkaSignedQuaternion.h (the member this
+// file defines); a private stand-in until include/ has the class
 class hkaSignedQuaternion
 {
 public:
-    static void packSignedQuaternion48(const hkQuaternionf* in, hkUint8* out8);
+    static void unpackSignedQuaternion48(const hkUint8* in8, hkQuaternionf* out);
 };
 
-// src: PC_PDB_2019 0x141fbf380
-void hkaSignedQuaternion::packSignedQuaternion48(const hkQuaternionf* in, hkUint8* out8)
+void hkaSignedQuaternion::unpackSignedQuaternion48(const hkUint8* in8, hkQuaternionf* out)
 {
-    hkInt16* out = reinterpret_cast<hkInt16*>(out8);
+    // the stored components lie in [-1/sqrt(2), 1/sqrt(2)], in 15-bit steps around res
+    const hkSimdReal res = hkSimdReal::fromFloat(16383.0f);
+    const hkSimdReal scale = hkSimdReal::fromFloat(0.70710678f / 16383.0f);
 
-    const int largest = in->m_vec.getIndexOfMaxAbsComponent<4>();
+    const hkUint16* in = (const hkUint16*)in8;
 
-    hkVector4f scaled;
-    scaled.setMul(in->m_vec, hkSimdFloat32::fromFloat(hkFloat32(16383.0 * 1.4142135623730950488)));
+    hkInt16 quantized[3];
+    quantized[0] = in[0] & 0x7fff;
+    quantized[1] = in[1] & 0x7fff;
+    quantized[2] = in[2] & 0x7fff;
 
-    hkIntVector intQuat;
-    intQuat.setConvertF32toS32(scaled);
-    hkIntVector offset;
-    offset.setAll(16383);
-    intQuat.setAddS32(intQuat, offset);
-    intQuat.setConvertSaturateS32ToS16(intQuat, intQuat);
+    const int maxi = ((in[0] & 0x8000) >> 15) | ((in[1] & 0x8000) >> 14);
 
-    hkUint16 quantized[3];
-    int j = 0;
-    for (int i = 0; i < 3; i++, j++)
+    // the three stored components go around the largest one, which is rebuilt below; iquat is 16-byte aligned as in
+    // the SDK's compiled library (its source file is not shipped)
+    int i = 0;
+    __declspec(align(16)) hkInt32 iquat[4] = { 0x3fff, 0x3fff, 0x3fff, 0x3fff };
+    i += (i == maxi); iquat[i++] = quantized[0];
+    i += (i == maxi); iquat[i++] = quantized[1];
+    i += (i == maxi); iquat[i] = quantized[2];
+
+    hkIntVector iquatv; iquatv.load<4>((const hkUint32*)&iquat[0]);
+
+    hkVector4f quat;
+    iquatv.convertS32ToF32(quat);
+    quat.setSub(quat, res);
+    quat.mul(scale);
+
+    hkSimdReal maxLen = (hkSimdReal::getConstant<HK_QUADREAL_1>() - quat.lengthSquared<4>()).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
+    if (in[2] & 0x8000)
     {
-        j += (j == largest);
-        quantized[i] = intQuat.m_quad.m128i_u16[j];
+        maxLen = -maxLen;
     }
 
-    const int negative = in->m_vec.getComponent(largest).isLessZero() ? 1 : 0;
-
-    out[0] = hkInt16(((largest & 1) << 15) | quantized[0]);
-    out[1] = hkInt16(((largest >> 1) << 15) | quantized[1]);
-    out[2] = hkInt16((negative << 15) | quantized[2]);
+    quat.setComponent(maxi, maxLen);
+    out->m_vec = quat;
 }
-}   // namespace ns_hkaSignedQuaternion_packSignedQuaternion48
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141fbf6d0
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_hkaSignedQuaternion_unpackSignedQuaternion32 {
-// The float comparison mask table (hkVector4fComparison_maskToComparison) is 16-byte aligned.
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkaSignedQuaternion
-
-
-class hkaSignedQuaternion
-{
-public:
-    static void unpackSignedQuaternion32(const hkUint8* in8, hkQuaternionf* out);
-};
-
-// src: PC_PDB_2019 0x141fbf6d0
-// Layout of the 32 bits: bits 0-17 pack the two angles, bits 18-27 the real part, bits 28-31 the component signs.
-void hkaSignedQuaternion::unpackSignedQuaternion32(const hkUint8* in8, hkQuaternionf* out)
-{
-    const hkSimdReal wScale = hkSimdReal::fromFloat(1.0f / 1023.0f);
-    const hkUint32 packed = *reinterpret_cast<const hkUint32*>(in8);
-    const hkInt32 wBits = (packed >> 18) & 0x3ff;
-    const hkInt32 angleBits = packed & 0x3ffff;
-
-    hkSimdReal wIn; wIn.setFromInt32(wBits);
-    const hkSimdReal w = hkSimdReal::getConstant<HK_QUADREAL_1>() - (wIn * wScale) * (wIn * wScale);
-
-    hkSimdReal root; root.setFromInt32(angleBits);
-    root = root.sqrt<HK_ACC_FULL, HK_SQRT_SET_ZERO>();
-    hkInt32 thetaBits; root.storeSaturateInt32(&thetaBits);
-    const hkInt32 phiBits = angleBits - thetaBits * thetaBits;
-
-    hkSimdReal thetaIn; thetaIn.setFromInt32(thetaBits);
-    const hkSimdReal theta = hkSimdReal::fromFloat(1.0f / 511.0f) * thetaIn * hkSimdReal::getConstant<HK_QUADREAL_PI_HALF>();
-    hkSimdReal invTwoTheta; invTwoTheta.setReciprocal<HK_ACC_12_BIT, HK_DIV_SET_MAX>(thetaIn + thetaIn);
-    hkSimdReal phiIn; phiIn.setFromInt32(phiBits);
-    hkSimdReal phi = phiIn * invTwoTheta * hkSimdReal::getConstant<HK_QUADREAL_PI_HALF>();
-    phi.zeroIfTrue(invTwoTheta.equalZero());
-
-    hkVector4f angles; angles.set(theta, theta, phi, phi);
-    hkVector4f sinCos; hkVector4UtilImpl<hkFloat32>::sinCos(angles, sinCos);
-
-    hkVector4f q;
-    q.set(sinCos.getComponent<3>() * sinCos.getComponent<0>(), sinCos.getComponent<2>() * sinCos.getComponent<0>(),
-          sinCos.getComponent<1>(), hkSimdReal::getConstant<HK_QUADREAL_1>());
-    const hkSimdReal axisLength = (hkSimdReal::getConstant<HK_QUADREAL_1>() - w * w).sqrt<HK_ACC_12_BIT, HK_SQRT_SET_ZERO>();
-    q.mul(axisLength);
-    q.setComponent<3>(w);
-
-    const hkInt32 signBits = packed >> 28;
-    hkVector4fComparison signs; signs.set(static_cast<hkVector4ComparisonMask::Mask>(signBits));
-    out->m_vec.setFlipSign(q, signs);
-}
-}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion32
+}   // namespace ns_hkaSignedQuaternion_unpackSignedQuaternion48
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_MASKTOCMP_F")

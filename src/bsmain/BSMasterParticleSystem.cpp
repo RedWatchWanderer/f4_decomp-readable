@@ -307,7 +307,7 @@ BSMasterParticleSystem::~BSMasterParticleSystem() throw()
 // @f4 0x141cfa270
 namespace ns_BSMasterParticleSystem_UpdateSelectedDownwardPass {
 bool BSMasterParticleSystem_ChildHasActiveParticles(void* a1);
-void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(void* a1, void* a2, bool a3);
+void BSTArray_ConditionalRemove_NiAVObject(void* a1, void* a2, bool a3);
 void NiNode_UpdateSelectedDownwardPass(void* a1, void* a2, int a3);
 
 struct Data {
@@ -323,7 +323,7 @@ void BSMasterParticleSystem_UpdateSelectedDownwardPass(Data* data, float* value,
 {
     uint64_t scratch;
     void* buffer = (uint8_t*)data + 0x140;
-    BSTArray_ConditionalRemove_lambda_48f64aaa_bool(buffer, &scratch, true);
+    BSTArray_ConditionalRemove_NiAVObject(buffer, &scratch, true);
     uint32_t f = data->field150;
     uint16_t cnt = data->maxCount;
     if ((uint16_t)f < cnt) {
@@ -362,7 +362,7 @@ public:
 };
 
 struct StalePredicate {};
-void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(void* emitters, const StalePredicate* predicate, bool abRemove) throw();
+void BSTArray_ConditionalRemove_NiAVObject(void* emitters, const StalePredicate* predicate, bool abRemove) throw();
 
 class BSMasterParticleSystem : public NiNode {
 public:
@@ -385,7 +385,7 @@ protected:
 void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags)
 {
     StalePredicate predicate;
-    BSTArray_ConditionalRemove_lambda_48f64aaa_bool(&lEmitterObjListData, &predicate, true);
+    BSTArray_ConditionalRemove_NiAVObject(&lEmitterObjListData, &predicate, true);
     uint32_t count = lEmitterObjListSize;
     usActiveEmitterObjCount = (uint16_t)count < usMaxEmitterObj ? (uint16_t)count : usMaxEmitterObj;
     if (usActiveEmitterObjCount != 0 || ChildHasActiveParticles()) {
@@ -428,7 +428,7 @@ struct RefObj {
     long m_o8;
 };
 
-struct BSTArray_141cfa3f0 {
+struct LocalBSTArray {
     RefObj** m_o0;
     uint32_t m_o8;
     uint32_t m_oc;
@@ -441,7 +441,7 @@ struct Functor {
 };
 
 void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
-    BSTArray_141cfa3f0* pArray = (BSTArray_141cfa3f0*)((char*)pThis + 0x140);
+    LocalBSTArray* pArray = (LocalBSTArray*)((char*)pThis + 0x140);
     uint32_t foundIdx = 0xFFFFFFFF;
     uint32_t size = pArray->m_o10;
     for (uint32_t i = 0; i < size; ++i) {
@@ -658,17 +658,17 @@ extern SceneObject *BSShaderManager_spMainCamera;
 struct ObjectArray {
   SceneObject **data;
   unsigned capacity, state, size;
-  unsigned ArrayPartitionRecursive_BSMasterParticleSystem(const NiPoint3 &, unsigned, unsigned);
-  void ArrayQuickSortRecursive_BSMasterParticleSystem(const NiPoint3 &, unsigned, unsigned);
+  unsigned ArrayPartitionRecursive_NiPointer_SortFunctor(const NiPoint3 &, unsigned, unsigned);
+  void ArrayQuickSortRecursive_NiPointer_SortFunctor(const NiPoint3 &, unsigned, unsigned);
   void sort(const NiPoint3 &origin) {
     if (size > 1) {
       unsigned end = size - 1;
       if (end) {
-        unsigned pivot = ArrayPartitionRecursive_BSMasterParticleSystem(origin, 0, end);
+        unsigned pivot = ArrayPartitionRecursive_NiPointer_SortFunctor(origin, 0, end);
         if (pivot)
-          ArrayQuickSortRecursive_BSMasterParticleSystem(origin, 0, pivot - 1);
+          ArrayQuickSortRecursive_NiPointer_SortFunctor(origin, 0, pivot - 1);
         if (pivot < size - 1)
-          ArrayQuickSortRecursive_BSMasterParticleSystem(origin, pivot + 1, end);
+          ArrayQuickSortRecursive_NiPointer_SortFunctor(origin, pivot + 1, end);
       }
     }
   }
@@ -984,7 +984,7 @@ bool BSMasterParticleSystem::IsMasterParticleSystem(NiParticles* apSystem)
 
 // @f4 0x141cfa9d0
 namespace ns_BSMasterParticleSystem_ClearUnreferencedEmitters {
-extern "C" void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(void* self, void* out, bool flag);
+extern "C" void BSTArray_ConditionalRemove_NiAVObject(void* self, void* out, bool flag);
 
 struct Cls {
     uint8_t unk00[0x140];
@@ -999,7 +999,7 @@ struct Cls {
 extern "C" void BSMasterParticleSystem_ClearUnreferencedEmitters(Cls* self)
 {
     uint8_t local[8];
-    BSTArray_ConditionalRemove_lambda_48f64aaa_bool(reinterpret_cast<uint8_t*>(self) + 0x140, local, true);
+    BSTArray_ConditionalRemove_NiAVObject(reinterpret_cast<uint8_t*>(self) + 0x140, local, true);
     uint32_t a = self->unk150;
     uint16_t b = self->unk17a;
     uint16_t m = (static_cast<uint16_t>(a) < b) ? static_cast<uint16_t>(a) : b;
@@ -1104,7 +1104,7 @@ void CreateNS_BSMasterParticleSystem_Create(void)
 }   // namespace ns_CreateNS_BSMasterParticleSystem_Create
 
 // @f4 0x141cfab20
-namespace ns_ArrayPartitionRecursive_BSMasterParticleSystem {
+namespace ns_ArrayPartitionRecursive_NiPointer_SortFunctor {
 class NiAVObject;
 
 namespace {
@@ -1162,23 +1162,23 @@ unsigned ArrayPartitionRecursive<ItemPtr, ItemOrder, BSTArrayHeapAllocator>(
     first.Swap(end);
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_BSMasterParticleSystem
+}   // namespace ns_ArrayPartitionRecursive_NiPointer_SortFunctor
 
 // @f4 0x141cfac30
-namespace ns_ArrayQuickSortRecursive_BSMasterParticleSystem {
+namespace ns_ArrayQuickSortRecursive_NiPointer_SortFunctor {
 struct SortedRange {
     char pad[0x10];
     unsigned int count;
 };
 
-unsigned int ArrayPartitionRecursive_BSMasterParticleSystem(SortedRange* range, void* items, unsigned int low, unsigned int high);
+unsigned int ArrayPartitionRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high);
 
-void ArrayQuickSortRecursive_BSMasterParticleSystem(SortedRange* range, void* items, unsigned int low, unsigned int high)
+void ArrayQuickSortRecursive_NiPointer_SortFunctor(SortedRange* range, void* items, unsigned int low, unsigned int high)
 {
     while (low < high) {
-        unsigned int split = ArrayPartitionRecursive_BSMasterParticleSystem(range, items, low, high);
+        unsigned int split = ArrayPartitionRecursive_NiPointer_SortFunctor(range, items, low, high);
         if (split != 0) {
-            ArrayQuickSortRecursive_BSMasterParticleSystem(range, items, low, split - 1);
+            ArrayQuickSortRecursive_NiPointer_SortFunctor(range, items, low, split - 1);
         }
         if (split >= range->count - 1) {
             break;
@@ -1186,11 +1186,11 @@ void ArrayQuickSortRecursive_BSMasterParticleSystem(SortedRange* range, void* it
         low = split + 1;
     }
 }
-}   // namespace ns_ArrayQuickSortRecursive_BSMasterParticleSystem
+}   // namespace ns_ArrayQuickSortRecursive_NiPointer_SortFunctor
 
 // @f4 0x141cfacc0
-namespace ns_BSTArray_ConditionalRemove_lambda_48f64aaa_bool {
-// BSTArray_ConditionalRemove_lambda_48f64aaa_bool: removes NiAVObject pointers that nothing else holds or that are hidden, from a BSTArray of them.
+namespace ns_BSTArray_ConditionalRemove_NiAVObject {
+// BSTArray_ConditionalRemove_NiAVObject: removes NiAVObject pointers that nothing else holds or that are hidden, from a BSTArray of them.
 
 template <class T>
 class NiPointer {
@@ -1311,7 +1311,7 @@ struct UnusedObjectPredicate {
 };
 
 // src: PC_PDB_2019 0x141cfacc0 (BSTArray<NiPointer<NiAVObject>>::ConditionalRemove<lambda>)
-void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(NiAVObjectArray* apArray, const UnusedObjectPredicate& aFunctor, bool abRemoveFast)
+void BSTArray_ConditionalRemove_NiAVObject(NiAVObjectArray* apArray, const UnusedObjectPredicate& aFunctor, bool abRemoveFast)
 {
     NiAVObjectArray::Iterator curr = apArray->begin();
     while (curr.CanCompare() && BSTArrayConstIterator<NiPointer<NiAVObject> >(curr) != apArray->EndPosition()) {
@@ -1323,7 +1323,7 @@ void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(NiAVObjectArray* apArray, c
             curr = apArray->RemoveAt(curr);
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_48f64aaa_bool
+}   // namespace ns_BSTArray_ConditionalRemove_NiAVObject
 
 // @f4 0x141cfae20
 namespace ns_QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator {
@@ -1334,20 +1334,20 @@ struct CountedList {
     uint32_t count;
 };
 
-uint32_t ArrayPartitionRecursive_BSMasterParticleSystem(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_BSMasterParticleSystem(CountedList* list, void* key, uint32_t first, uint32_t last);
+uint32_t ArrayPartitionRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_NiPointer_SortFunctor(CountedList* list, void* key, uint32_t first, uint32_t last);
 
 void QuickSort_NiPointer_NiAVObject_SortFunctor_BSTArrayHeapAllocator(CountedList* list, void* key) {
     uint32_t count = list->count;
     if (count > 1) {
         uint32_t last = count - 1;
         if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive_BSMasterParticleSystem(list, key, 0, last);
+            uint32_t found = ArrayPartitionRecursive_NiPointer_SortFunctor(list, key, 0, last);
             if (found != 0) {
-                ArrayQuickSortRecursive_BSMasterParticleSystem(list, key, 0, found - 1);
+                ArrayQuickSortRecursive_NiPointer_SortFunctor(list, key, 0, found - 1);
             }
             if (found < list->count - 1) {
-                ArrayQuickSortRecursive_BSMasterParticleSystem(list, key, found + 1, last);
+                ArrayQuickSortRecursive_NiPointer_SortFunctor(list, key, found + 1, last);
             }
         }
     }
@@ -1768,7 +1768,7 @@ template BSTArrayIterator<NiPointer<NiAVObject> > BSTArray<NiPointer<NiAVObject>
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x141cfb4f0
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_NiAVObject {
+namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
 struct RefCounted;
 
 struct ReferenceDispatch
@@ -1817,10 +1817,10 @@ struct ReferenceArray
         return static_cast<uint32_t>(position.entry - entries);
     }
 
-    EntryIterator BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_NiAVObject(const EntryIterator& position);
+    EntryIterator BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& position);
 };
 
-EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_NiAVObject(const EntryIterator& position)
+EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& position)
 {
     uint32_t index = IndexOf(position);
     uint32_t following = count - index - 1;
@@ -1832,7 +1832,7 @@ EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocato
         return EntryIterator(0);
     return EntryIterator(entries + index);
 }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_NiPointer_NiAVObject
+}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x141cfb5c0
 namespace ns_BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize {

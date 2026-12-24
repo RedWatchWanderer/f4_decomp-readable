@@ -13,8 +13,8 @@ inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Al
 inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 inline void operator delete[](void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
-extern uint32_t BSTScatterTableKernel_deadbeef_127;
-extern uint32_t BSTScatterTableKernel_deadbeef_128;
+extern uint32_t BSTScatterTableKernel_deadbeef_Transform;
+extern uint32_t BSTScatterTableKernel_deadbeef_uint_float;
 
 enum SEX
 {
@@ -173,8 +173,8 @@ template <class Key, class Value, class Storage, class Hash, class Allocator, un
 
 // Q14: the sentinel entry of each table instance
 template <class Traits> void* ScatterTableSentinel();
-template <> inline void* ScatterTableSentinel<BSTScatterTableTraits<unsigned int, float, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, float, BSTScatterTableDefaultKVStorage> >, 8> >() { return &BSTScatterTableKernel_deadbeef_128; }
-template <> inline void* ScatterTableSentinel<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Transform, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Transform, BSTScatterTableDefaultKVStorage> >, 8> >() { return &BSTScatterTableKernel_deadbeef_127; }
+template <> inline void* ScatterTableSentinel<BSTScatterTableTraits<unsigned int, float, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, float, BSTScatterTableDefaultKVStorage> >, 8> >() { return &BSTScatterTableKernel_deadbeef_uint_float; }
+template <> inline void* ScatterTableSentinel<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Transform, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Transform, BSTScatterTableDefaultKVStorage> >, 8> >() { return &BSTScatterTableKernel_deadbeef_Transform; }
 
 template <class Traits>
 class BSTScatterTableKernel
@@ -339,7 +339,7 @@ public:
     BGSCharacterTint::Entries* pTintingData;                                               // 300
 };
 
-void BSTScatterTableKernel_NoOpFunctor_TESNPC(const unsigned int& arKey, const float& arValue);
+void BSTScatterTableKernel_NoOpFunctor_uint_float(const unsigned int& arKey, const float& arValue);
 
 // src: PC_PDB_2019 0x1405bd020
 void TESNPC::LoadSharedPlayerData(const BSStreamer::BGSFormStreamer& arStreamer)
@@ -377,7 +377,7 @@ void TESNPC::LoadSharedPlayerData(const BSStreamer::BGSFormStreamer& arStreamer)
     {
         if (pMorphSliderValues)
             // Q14: the game calls its folded copy of the no-op release functor here
-            pMorphSliderValues->Clear(BSTScatterTableKernel_NoOpFunctor_TESNPC);
+            pMorphSliderValues->Clear(BSTScatterTableKernel_NoOpFunctor_uint_float);
         else
             pMorphSliderValues = new BSTHashMap<unsigned int, float, BSTDefaultScatterTable>;
         unsigned int uisliderCount = 0;

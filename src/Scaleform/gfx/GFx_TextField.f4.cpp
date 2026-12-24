@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 // @f4 0x14228e9c0
-namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_String {
+namespace ns_Scaleform_HashSetBase_RemoveAlt_StringLH_HashNode {
 extern uintptr_t Scaleform_String_BernsteinHashFunctionCIS(const void* pdata, uintptr_t size, uintptr_t seed);
 
 struct StrDesc {
@@ -37,18 +37,18 @@ struct HashNode {
 };
 
 struct Entry;
-extern void Scaleform_HashsetCachedNodeEntry_Clear_GFx_TextField(Entry* self);
-extern void Scaleform_HashsetCachedNodeEntry_ctor_GFx_TextField(Entry* dst, const Entry& src);
+extern void Scaleform_HashsetCachedNodeEntry_Clear_Text(Entry* self);
+extern void Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode(Entry* dst, const Entry& src);
 
 struct Entry {
     intptr_t NextInChain;
     uintptr_t CachedHash;
     HashNode Value;
 
-    __forceinline Entry(const Entry& e) { Scaleform_HashsetCachedNodeEntry_ctor_GFx_TextField(this, e); }
+    __forceinline Entry(const Entry& e) { Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode(this, e); }
     __forceinline bool IsEmpty() const { return NextInChain == -2; }
     __forceinline uintptr_t GetCachedHash(uintptr_t) const { return CachedHash; }
-    __forceinline void Clear() { Scaleform_HashsetCachedNodeEntry_Clear_GFx_TextField(this); }
+    __forceinline void Clear() { Scaleform_HashsetCachedNodeEntry_Clear_Text(this); }
 };
 
 struct TableType { uintptr_t EntryCount; uintptr_t SizeMask; };
@@ -90,10 +90,10 @@ void HashSetBase::RemoveAlt(const String& key) {
     e->Clear();
     pTable->EntryCount--;
 }
-}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_Scaleform_String
+}   // namespace ns_Scaleform_HashSetBase_RemoveAlt_StringLH_HashNode
 
 // @f4 0x14228ebe0
-namespace ns_Scaleform_HashSetBase_add_GFx_TextField_2 {
+namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField {
 struct RefObj {
     uint64_t unk00;
     uint32_t refCount;
@@ -107,7 +107,7 @@ struct StringLH {
 };
 
 extern void Scaleform_StringLH_CopyConstructHelper(StringLH* dst, const StringLH& src);
-extern void Scaleform_String_operator_assign_Scaleform_String(StringLH* dst, const StringLH& src);
+extern void Scaleform_String_operator_assign_SF_String(StringLH* dst, const StringLH& src);
 
 struct Ptr {
     RefObj* pObject;
@@ -145,19 +145,19 @@ struct HashNode {
         Second.pObject = o.pSecond->pObject;
     }
     __forceinline HashNode& operator=(const HashNode& o) {
-        Scaleform_String_operator_assign_Scaleform_String(&First, o.First);
+        Scaleform_String_operator_assign_SF_String(&First, o.First);
         Second = o.Second;
         return *this;
     }
     __forceinline HashNode& operator=(const NodeRef& o) {
-        Scaleform_String_operator_assign_Scaleform_String(&First, *o.pFirst);
+        Scaleform_String_operator_assign_SF_String(&First, *o.pFirst);
         Second = *o.pSecond;
         return *this;
     }
 };
 
 struct Entry;
-extern void Scaleform_HashsetCachedNodeEntry_ctor_GFx_TextField(Entry* dst, const Entry& src);
+extern void Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode(Entry* dst, const Entry& src);
 
 struct Entry {
     intptr_t NextInChain;
@@ -165,7 +165,7 @@ struct Entry {
     HashNode Value;
 
     __forceinline Entry(const Entry& e) {
-        Scaleform_HashsetCachedNodeEntry_ctor_GFx_TextField(this, e);
+        Scaleform_HashsetCachedNodeEntry_ctor_StringLH_HashNode(this, e);
     }
     template<class K>
     __forceinline Entry(const K& k, intptr_t next) : NextInChain(next), Value(k) {}
@@ -187,11 +187,11 @@ struct HashSetBase {
     void add(void* pmemAddr, const HashNode& key, uintptr_t hashValue);
 };
 
-extern void Scaleform_HashSetBase_CheckExpand_GFx_TextField(HashSetBase* self, void* pmemAddr);
+extern void Scaleform_HashSetBase_CheckExpand_ImageDesc(HashSetBase* self, void* pmemAddr);
 
 // src: PC_PDB_2019 0x14228ebe0
 void HashSetBase::add(void* pmemAddr, const HashNode& key, uintptr_t hashValue) {
-    Scaleform_HashSetBase_CheckExpand_GFx_TextField(this, pmemAddr);
+    Scaleform_HashSetBase_CheckExpand_ImageDesc(this, pmemAddr);
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
 
@@ -227,10 +227,10 @@ void HashSetBase::add(void* pmemAddr, const HashNode& key, uintptr_t hashValue) 
     }
     naturalEntry->SetCachedHash(hashValue);
 }
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_TextField_2
+}   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField
 
 // @f4 0x14228ed70
-namespace ns_Scaleform_HashSetBase_add_GFx_TextField_3 {
+namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField_2 {
 // src: Scaleform GFx 4.3.28, Src/GFx/GFx_TextField.cpp (the library text, preprocessed with the Shipping x64 defines and reduced to what
 //      this one function needs)
 // src: PC_PDB_2019 0x14228ed70
@@ -802,7 +802,7 @@ typedef StringLH_HashNode<Ptr<Text::ImageDesc>, String::NoCaseHashFunctor>::Node
 }}
 template void Scaleform::GFx::ImageDescHashBase::add<Scaleform::GFx::ImageDescNodeRef>(void*, const Scaleform::GFx::ImageDescNodeRef&, Scaleform::UPInt);
 
-}   // namespace ns_Scaleform_HashSetBase_add_GFx_TextField_3
+}   // namespace ns_Scaleform_HashSetBase_add_StringLH_HashNode_Ptr_Render_GFx_TextField_2
 
 // @f4 0x14228f8b0
 namespace ns_Scaleform_GFx_TextField_TextDocumentListener_ctor {
@@ -1649,10 +1649,10 @@ public:
 }
 }
 
-extern unsigned char string_1585[];
-extern const char string_2535[];
-extern const char string_2534[];
-extern const char string_2533[];
+extern unsigned char str_a[];
+extern const char str_a_hover[];
+extern const char str_a_active[];
+extern const char str_a_link[];
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 namespace Scaleform {
@@ -1799,7 +1799,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
         {
             if (purlZone->GetData().HitCount++ == 0)
             {
-                styleName = string_2534;
+                styleName = str_a_active;
             }
             else
                 return needsUpdate;
@@ -1822,7 +1822,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
                 if (purlZone->GetData().HitCount != 0)
                     return needsUpdate;
                 if (purlZone->GetData().OverCount > 0)
-                    styleName = string_2535;
+                    styleName = str_a_hover;
             }
         }
         break;
@@ -1861,7 +1861,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
         {
             if (purlZone->GetData().HitCount == 0 && purlZone->GetData().OverCount++ == 0)
             {
-                styleName = string_2535;
+                styleName = str_a_hover;
             }
             else
                 return needsUpdate;
@@ -1887,7 +1887,7 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
                 if (purlZone->GetData().OverCount != 0)
                     return needsUpdate;
                 if (purlZone->GetData().HitCount > 0)
-                    styleName = string_2534;
+                    styleName = str_a_active;
             }
         }
         break;
@@ -1909,10 +1909,10 @@ bool Scaleform::GFx::TextField::ChangeUrlFormat(LinkEvent event, unsigned mouseI
         if (pstyle && purlZone)
         {
             const Style* pAstyle =
-                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, (const char*)string_1585);
+                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, (const char*)str_a);
 
             const Style* pALinkStyle =
-                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, string_2533);
+                self->pCSSData->GetTextStyleManager()->GetStyle(StyleManagerBase::CSS_Tag, str_a_link);
 
             TextFormat fmt(Scaleform_Memory_pGlobalHeap->GetHeapByAddress(this));
             if (pAstyle)
@@ -1952,9 +1952,9 @@ struct StringData {
   char text[1];
 };
 struct UrlString;
-extern void Scaleform_String_ctor_void(UrlString *);
+extern void Scaleform_String_ctor_SF_String_2(UrlString *);
 extern void Scaleform_String_Clear(UrlString *);
-extern void Scaleform_String_operator_assign_Scaleform_String(UrlString *, const UrlString &);
+extern void Scaleform_String_operator_assign_SF_String(UrlString *, const UrlString &);
 extern size_t Scaleform_String_GetLength(const UrlString *);
 struct UrlString {
   size_t value;
@@ -2011,7 +2011,7 @@ struct StyledText : RefObject {
   Paragraph **paragraphs;
   unsigned count;
 };
-extern StyledText *Scaleform_Render_Text_StyledText_CopyStyledText_u_int64_u_int64(StyledText *, size_t, size_t);
+extern StyledText *Scaleform_Render_Text_StyledText_CopyStyledText(StyledText *, size_t, size_t);
 struct UrlRange {
   size_t start, length;
   StyledText *text;
@@ -2025,8 +2025,8 @@ struct ZoneArray {
   void *data;
   size_t size, capacity;
 };
-extern void Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_TextField(ZoneArray *, const void *, size_t);
-extern void Scaleform_RangeDataArray_ExpandRange_GFx_TextField(ZoneArray *, __int64, size_t);
+extern void Scaleform_ArrayDataBase_ResizeNoConstruct_TextField(ZoneArray *, const void *, size_t);
+extern void Scaleform_RangeDataArray_ExpandRange_GFx(ZoneArray *, __int64, size_t);
 extern void Scaleform_RangeDataArray_SetRange_GFx_TextField(ZoneArray *, const UrlRange &);
 struct Holder {
   void *methods;
@@ -2053,10 +2053,10 @@ void Scaleform_GFx_TextField_CollectUrlZones(TextField *field) {
     return;
   memset(field->css->MouseState, 0, sizeof(field->css->MouseState));
   ZoneArray &zones = field->css->zones;
-  Scaleform_ArrayDataBase_ResizeNoConstruct_GFx_TextField(&zones, &zones, 0);
+  Scaleform_ArrayDataBase_ResizeNoConstruct_TextField(&zones, &zones, 0);
   StyledText *doc = field->doc->GetStyledText();
   UrlString current;
-  Scaleform_String_ctor_void(&current);
+  Scaleform_String_ctor_SF_String_2(&current);
   size_t start = 0, length = 0;
   unsigned count = doc->count;
   for (unsigned i = 0; i < count; ++i) {
@@ -2075,9 +2075,9 @@ void Scaleform_GFx_TextField_CollectUrlZones(TextField *field) {
           length += Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
         else {
           StyledText *copy =
-              Scaleform_Render_Text_StyledText_CopyStyledText_u_int64_u_int64(field->doc->GetStyledText(), start, start + length);
+              Scaleform_Render_Text_StyledText_CopyStyledText(field->doc->GetStyledText(), start, start + length);
           ZoneArray &zones = field->css->zones;
-          Scaleform_RangeDataArray_ExpandRange_GFx_TextField(&zones, start, length);
+          Scaleform_RangeDataArray_ExpandRange_GFx(&zones, start, length);
           {
             UrlRange range;
             range.start = start;
@@ -2097,15 +2097,15 @@ void Scaleform_GFx_TextField_CollectUrlZones(TextField *field) {
       if (current.empty()) {
         start = pos;
         length = Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).length;
-        Scaleform_String_operator_assign_Scaleform_String(&current, Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url);
+        Scaleform_String_operator_assign_SF_String(&current, Scaleform_Render_Text_Paragraph_FormatRunIterator_operator_mul(&it).format->url);
       }
     }
   }
   if (!current.empty()) {
     StyledText *copy =
-        Scaleform_Render_Text_StyledText_CopyStyledText_u_int64_u_int64(field->doc->GetStyledText(), start, start + length);
+        Scaleform_Render_Text_StyledText_CopyStyledText(field->doc->GetStyledText(), start, start + length);
     ZoneArray &zones = field->css->zones;
-    Scaleform_RangeDataArray_ExpandRange_GFx_TextField(&zones, start, length);
+    Scaleform_RangeDataArray_ExpandRange_GFx(&zones, start, length);
     {
       UrlRange range;
       range.start = start;
@@ -2372,7 +2372,7 @@ Ptr<Text::EditorKit> TextField::CreateEditorKit()
 }   // namespace ns_Scaleform_GFx_TextField_CreateEditorKit
 
 // @f4 0x142292a20
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Text_StyledText_HTMLImageTagInfo_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo {
 // src: PDB 1.10.155
 
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
@@ -2425,7 +2425,7 @@ void CtorMov::DestructArray(Elem* p, size_t count) {
         p->~Elem();
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Render_Text_StyledText_HTMLImageTagInfo_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_HTMLImageTagInfo
 
 // @f4 0x142293aa0
 namespace ns_Scaleform_GFx_TextField_GetFontResource {
@@ -3910,16 +3910,16 @@ struct Provider {
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(void* state, void* source);
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void* state, void* source);
 void Scaleform_Render_Text_TextFormat_dtor(void* state);
 void Scaleform_Render_Text_DocView_SetTextFormat(Component* component, void* state, uint32_t arg3, int64_t arg4);
 void Scaleform_Render_Text_TextFormat_operator_assign(void* state, void* data);
-void Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText(SubComponent* sub, void* state);
+void Scaleform_Render_Text_StyledText_SetDefaultTextFormat(SubComponent* sub, void* state);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
 struct ColorState {
-    ColorState(void* source) { Scaleform_Render_Text_TextFormat_ctor_Scaleform_MemoryHeap(this, source); }
+    ColorState(void* source) { Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(this, source); }
     ~ColorState() { Scaleform_Render_Text_TextFormat_dtor(this); }
 
     uint64_t unk00;
@@ -3953,7 +3953,7 @@ void Scaleform_GFx_TextField_SetTextColor(MainObject* object, uint32_t rgb)
     Scaleform_Render_Text_TextFormat_operator_assign(&state, object->component->sub->data);
 
     UpdateColor(&state, rgb);
-    Scaleform_Render_Text_StyledText_SetDefaultTextFormat_Text_StyledText(object->component->sub, &state);
+    Scaleform_Render_Text_StyledText_SetDefaultTextFormat(object->component->sub, &state);
 
     object->flags |= 0x10000;
     Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(reinterpret_cast<Outer*>(object)));
@@ -4552,7 +4552,7 @@ bool Derived::DoLoad(void* unused, void* a3, void* a4, void* a5, void* a6, void*
 }   // namespace ns_Scaleform_GFx_TextField_TextDocumentListener_View_PrepareBidiText
 
 // @f4 0x14229b7d0
-namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_TextField {
+namespace ns_Scaleform_HashSetBase_setRawCapacity_ImageDesc {
 struct AllocInfo {
     uint32_t StatId;
 };
@@ -4802,4 +4802,4 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
     pTable = newHash.pTable;
 }
 }
-}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_GFx_TextField
+}   // namespace ns_Scaleform_HashSetBase_setRawCapacity_ImageDesc

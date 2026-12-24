@@ -9,7 +9,7 @@
 
 // @f4 0x14035c540
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
-namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType {
+namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 template <class T> struct BSTAtomicValue {
@@ -81,8 +81,8 @@ using BGSCombinedCellGeometryDB::ModelDB::DBTraits;
 struct EntryQueue {
   char queue[24];
 };
-extern void BSResource_EntryQueue_Push_ModelLoader_2(EntryQueue *, EntryBase *);
-extern EntryBase BSResource_REntryCache_deadbeef_9;
+extern void BSResource_EntryQueue_Push_ModelDB(EntryQueue *, EntryBase *);
+extern EntryBase BSResource_REntryCache_deadbeef_ModelDB;
 struct Cache {
   BSTAtomicValue<volatile long> Ctrl;
   EntryBase **ppTable;
@@ -110,7 +110,7 @@ struct Cache {
         if (!result)
           result = slot;
         left = 1;
-      } else if (*slot == &BSResource_REntryCache_deadbeef_9) {
+      } else if (*slot == &BSResource_REntryCache_deadbeef_ModelDB) {
         if (!result)
           result = slot;
         i = (i * 5 + 1) & mask;
@@ -128,7 +128,7 @@ struct Cache {
     EntryBase *e = 0;
     EntryBase **slot = findSlot(id);
     EntryBase *old = slot ? *slot : 0;
-    if (old && old != &BSResource_REntryCache_deadbeef_9 && old->id == id) {
+    if (old && old != &BSResource_REntryCache_deadbeef_ModelDB && old->id == id) {
       old->Ctrl.increment();
       e = old;
       _mm_mfence();
@@ -152,11 +152,11 @@ struct EntryDB {
     void Push(EntryBase *e, unsigned delay) {
       delay += step;
       delay &= 3;
-      BSResource_EntryQueue_Push_ModelLoader_2(&queues[delay], e);
+      BSResource_EntryQueue_Push_ModelDB(&queues[delay], e);
     }
   } releaseQueue;
 };
-extern EntryDB *BSTSingletonSDMBase_pinstanceS_28;
+extern EntryDB *BSTSingletonSDMBase_pinstanceS_ModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase *);
 struct Handle {
   EntryBase *entry;
@@ -164,7 +164,7 @@ struct Handle {
   Handle(Handle &&other) : entry(other.entry) { other.entry = 0; }
   static void Release(EntryBase *entry) {
     if (entry) {
-      EntryDB *db = BSTSingletonSDMBase_pinstanceS_28;
+      EntryDB *db = BSTSingletonSDMBase_pinstanceS_ModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         db->releaseQueue.Push(entry, 3);
     }
@@ -226,9 +226,9 @@ struct HandleArray {
   }
 };
 extern unsigned BSTArray_Add_BGSCombinedCellGeometryDB(HandleArray *, HandleEntry &&);
-extern EntryBase *BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_2(Cache *, const ID &,
+extern EntryBase *BSResource_REntryCache_Acquire_ModelDB_StorageType(Cache *, const ID &,
                                 void (&)(const EntryBase &));
-extern void BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB_2(const EntryBase &);
+extern void BSResource_REntryCache_NoOpFunctor_ModelDB(const EntryBase &);
 
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
 // The directory returns a reader handle containing a single cursor.
@@ -243,7 +243,7 @@ struct CursorInitializer {
   Reader &reader;
   explicit CursorInitializer(Reader &r) : reader(r) {}
 };
-extern EntryBase *BSResource_REntryCache_Acquire_BSResource_ID_lambda_34deed59(Cache *, const ID &, const CursorInitializer &);
+extern EntryBase *BSResource_REntryCache_Acquire_lambda_34deed59(Cache *, const ID &, const CursorInitializer &);
 enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(const EntryDBBase *, EntryBase *,
                                RequestAction &, unsigned);
@@ -272,13 +272,13 @@ class QueuedHandles : public ResourceCollection {
     ErrorCode result = NotFound;
     EntryBase *e;
     if (errorStream)
-      e = BSResource_REntryCache_Acquire_BGSCombinedCellGeometryDB_2(&db->cache, aID, BSResource_REntryCache_NoOpFunctor_BGSCombinedCellGeometryDB_2);
+      e = BSResource_REntryCache_Acquire_ModelDB_StorageType(&db->cache, aID, BSResource_REntryCache_NoOpFunctor_ModelDB);
     else {
       e = db->cache.find(aID);
       if (!e) {
         Reader reader = BSResource_SDirectory2_GetReader();
         if (BSResource_SDirectory2_Exists(*reader.cursor, aID)) {
-          e = BSResource_REntryCache_Acquire_BSResource_ID_lambda_34deed59(&db->cache, aID, CursorInitializer(reader));
+          e = BSResource_REntryCache_Acquire_lambda_34deed59(&db->cache, aID, CursorInitializer(reader));
         }
       }
     }
@@ -330,7 +330,7 @@ ErrorCode QueuedHandles::AddRequest(const char *apNameText,
   ErrorCode result;
   do {
     result =
-        request(&BSTSingletonSDMBase_pinstanceS_28->base, id, arArgs, h, priority, errorStream);
+        request(&BSTSingletonSDMBase_pinstanceS_ModelDB->base, id, arArgs, h, priority, errorStream);
     // Q14: A word-sized status keeps the callback and cache miss on the same
     // dispatch.
     const size_t status = result;
@@ -350,5 +350,5 @@ ErrorCode QueuedHandles::AddRequest(const char *apNameText,
 }
 } // namespace ModelDB
 } // namespace BGSCombinedCellGeometryDB
-}   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType
+}   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_AddRequest_char
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")

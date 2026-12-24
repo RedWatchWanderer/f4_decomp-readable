@@ -36,8 +36,8 @@ enum PLAYER_ACTION {};
 
 // Restore the thread's previous allocation context on every exit.
 struct BSMemoryContextScope {
-    explicit BSMemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~BSMemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit BSMemoryContextScope(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~BSMemoryContextScope() { etMemContextS = uiPrevious; }
     unsigned int uiPrevious;
 };
 
@@ -413,7 +413,7 @@ inline float GetAV(const ActorValueOwner* apOwner, const ActorValueInfo& arInfo)
 class AIProcessCalls {
 public:
     ObjectRefHandle AIProcess_GetOccupiedFurniture() const;   // AIProcess::GetOccupiedFurniture
-    ObjectRefHandle AIProcess_GetCurrentHeadTrackTarget_void() const;   // AIProcess::GetCurrentHeadTrackTarget
+    ObjectRefHandle AIProcess_GetCurrentHeadTrackTarget_AIProcess_High() const;   // AIProcess::GetCurrentHeadTrackTarget
 };
 inline const AIProcessCalls* Calls(const AIProcess* apProcess) { return reinterpret_cast<const AIProcessCalls*>(apProcess); }
 
@@ -435,7 +435,7 @@ struct PlayerControlsData {
     char pad[0x44];
     NiPoint2 MoveInput;   // +0x44
 };
-extern PlayerControlsData* BSTSingletonSDMBase_pinstanceS_85;   // PlayerControls
+extern PlayerControlsData* BSTSingletonSDMBase_pinstanceS_PlayerControls;   // PlayerControls
 
 struct MenuTopicManagerData {
     char pad[0x14];
@@ -445,16 +445,16 @@ struct MenuTopicManagerData {
     char pad3[0x51 - 0x4d];
     bool bDialogueMenuOpen;   // +0x51
 };
-extern MenuTopicManagerData* BSTSingletonSDMBase_pinstanceS_7;   // MenuTopicManager
+extern MenuTopicManagerData* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager
 struct PlayerCameraData {
     char pad[0x1a5];
     bool bBowZoom;   // +0x1a5
 };
-extern PlayerCameraData* BSTSingletonSDMBase_pinstanceS_6;   // PlayerCamera
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
-extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_38;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern PlayerCameraData* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCamera
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
+extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern bool TES_bCollisionDisable;
 extern unsigned int iActorsDismemberedThisFrame;
 
@@ -465,12 +465,12 @@ public:
     float fDelta;
     float fRealTimeDelta;
 };
-extern BSTimer appTimer_2;
+extern BSTimer appTimer;
 extern float AITimer_fTimer;   // current game time stamp
 extern float BSTimer_fGlobalTimeMultiplierTarget;   // the time scale divisor (1.0)
-inline float GetRealFrameDelta() { return appTimer_2.fRealTimeDelta; }
-inline float GetFrameDelta() { return appTimer_2.fDelta; }
-inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_26; }   // UI::GetSingleton
+inline float GetRealFrameDelta() { return appTimer.fRealTimeDelta; }
+inline float GetFrameDelta() { return appTimer.fDelta; }
+inline UI* GetUI() { return BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer; }   // UI::GetSingleton
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern BGSEquipIndex BGSEquipIndex_INVALID;
 extern BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;   // the null handle
@@ -491,7 +491,7 @@ extern void Actor_SetActionSoundValue(Actor* self, int aiValue);   // Actor::Set
 extern void AIProcess_CalculateLightValue(AIProcess* self, Actor* apActor, bool abIgnoreTorch);   // AIProcess::CalculateLightValue
 extern bool Actor_IsOnMount(const Actor* self);   // Actor::IsOnMount
 extern bool TESObjectREFR_IsActivationBlocked(const TESObjectREFR* self);   // TESObjectREFR::IsActivationBlocked
-extern bool BSInputEnableManager_UserEventEnabled_u_int(const BSInputEnableManager* self, unsigned int auiUserEventFlags);   // UserEventEnabled
+extern bool BSInputEnableManager_UserEventEnabled(const BSInputEnableManager* self, unsigned int auiUserEventFlags);   // UserEventEnabled
 extern bool TESObjectREFR_ActivateRef(TESObjectREFR* self, TESObjectREFR* apActionRef, TESBoundObject* apObjecttoGet, int aiCount,
                           bool abDefaultProcessingOnly, bool abFromScript, bool abLooping);   // TESObjectREFR::ActivateRef
 extern void Actor_InitiateLeaveWorkstationPackage(Actor* self, TESObjectREFR* apWorkstation);   // Actor::InitiateLeaveWorkstationPackage
@@ -503,7 +503,7 @@ extern bool Actor_IsAttacking(const Actor* self, BGSEquipIndex aEquipIndex);   /
 extern float TESObjectWEAP_QDefaultFOVMult();   // TESObjectWEAP::QDefaultFOVMult
 extern float TESObjectWEAP_GetIronSightFOV(const TESObjectWEAP* self, const TESObjectWEAP::InstanceData* apData);   // GetIronSightFOV
 extern bool BGSEntryPoint_HandleEntryPoint(int aeEntryPoint, Actor* apPerkOwner, ...);   // BGSEntryPoint::HandleEntryPoint
-extern bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(IAnimationGraphManagerHolder* self, const BSFixedString& arVariable, float afValue);
+extern bool IAnimationGraphManagerHolder_SetGraphVariable_float(IAnimationGraphManagerHolder* self, const BSFixedString& arVariable, float afValue);
 extern void SubtitleManager_UpdateSubtitles(SubtitleManager* self);   // SubtitleManager::UpdateSubtitles
 extern int AIProcess_GetFadeState(const AIProcess* self);   // AIProcess::GetFadeState
 extern bool AIProcess_FadeUpdate(AIProcess* self, Actor* apActor, float afFadeDuration);   // AIProcess::FadeUpdate
@@ -514,7 +514,7 @@ extern TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess*
 extern void AIProcess_ClearRunOncePackage(AIProcess* self, Actor& arActor);   // AIProcess::ClearRunOncePackage
 extern bool AIProcess_GetGreetingFlag(const AIProcess* self);   // AIProcess::GetGreetingFlag
 extern bool AIProcess_IsPCapLineFired(const AIProcess* self);   // AIProcess::IsPCapLineFired
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess* self, Actor* apActor, TESTopic* apGreetTopic, TESTopicInfo* apGreetTopicInfo,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess* self, Actor* apActor, TESTopic* apGreetTopic, TESTopicInfo* apGreetTopicInfo,
                           bool abForceSub, bool abStop, bool abQue, bool abSayCallBack);   // AIProcess::ProcessGreet
 extern void Actor_UpdateVoiceTimer(Actor* self, bool abForce);   // Actor::UpdateVoiceTimer
 extern bool AIProcess_GetGreetingsQueued(const AIProcess* self);   // AIProcess::GetGreetingsQueued
@@ -523,7 +523,7 @@ extern const BSSoundHandle& AIProcess_GetSoundHandle(const AIProcess* self, int 
 // The validity test uses only the low byte returned by GetSoundType.
 extern bool BSSoundHandle_IsValid(const BSSoundHandle* self);
 extern bool BSSoundHandle_IsPlaying(const BSSoundHandle* self);   // BSSoundHandle::IsPlaying
-extern void AIProcess_UpdateDetection_Actor(AIProcess* self, Actor* apOwner);   // AIProcess::UpdateDetection
+extern void AIProcess_UpdateDetection_AIProcess_High(AIProcess* self, Actor* apOwner);   // AIProcess::UpdateDetection
 extern void AIProcess_SetRegenDelay(AIProcess* self, const ActorValueInfo& arInfo, float afValue);   // AIProcess::SetRegenDelay
 extern void ExtraDataList_RemoveTrespassPackage(ExtraDataList* self);   // ExtraDataList::RemoveTrespassPackage
 extern void AIProcess_UpdateKnockState(AIProcess* self, Actor& arActor);   // AIProcess::UpdateKnockState
@@ -563,7 +563,7 @@ static inline NiPointer<TESObjectREFR> ResolveReference(const ObjectRefHandle &h
 void PlayerCharacter::Update(float afDelta) {
     BSMemoryContextScope kMemoryContext(0x66);
     UpdateHighSpeedLoadingFlag();
-    if (!BSTSingletonSDMBase_pinstanceS_7->bDialogueMenuOpen)
+    if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueMenuOpen)
         pPlayer_2->UpdateDialogueMenuFOV(true);
     Actor_CalculateEssentialProtected(this);
     iActorsDismemberedThisFrame = 0;
@@ -601,9 +601,9 @@ void PlayerCharacter::Update(float afDelta) {
     if (!Actor_IsOnMount(this) && DoGetSitSleepState(this) == 3) {
         NiPointer<TESObjectREFR> spcurrFurniture = ResolveReference(Calls(pCurrentProcess)->AIProcess_GetOccupiedFurniture());
         if (spcurrFurniture) {
-            if ((NiPoint2_ZERO.x != BSTSingletonSDMBase_pinstanceS_85->MoveInput.x || NiPoint2_ZERO.y != BSTSingletonSDMBase_pinstanceS_85->MoveInput.y) &&
+            if ((NiPoint2_ZERO.x != BSTSingletonSDMBase_pinstanceS_PlayerControls->MoveInput.x || NiPoint2_ZERO.y != BSTSingletonSDMBase_pinstanceS_PlayerControls->MoveInput.y) &&
                 spcurrFurniture->data.pObjectReference->cFormType != 0x37 && !TESObjectREFR_IsActivationBlocked(this) &&
-                BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 4)) {
+                BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 4)) {
                 spcurrFurniture->AddChange(0x80000000);
                 TESObjectREFR_ActivateRef(spcurrFurniture, this, 0, 1, false, false, false);
             }
@@ -638,19 +638,19 @@ void PlayerCharacter::Update(float afDelta) {
         BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
         if (Actor_GetRagdollPenetrationUtil(this, spragdollPenUtil))
             bhkRagdollPenetrationUtil_Update(spragdollPenUtil.pPtr);
-        VATS_Update(BSTSingletonSDMBase_pinstanceS_57);
+        VATS_Update(BSTSingletonSDMBase_pinstanceS_VATS);
         TryDialogueCamera(false, false);
         UpdateDialogueRotation();
         BGSObjectInstanceT<TESObjectWEAP> weapon = Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         if (weapon.pObject && weapon.GetObject()->eWeaponType == 7 && Actor_IsAttacking(this, BGSEquipIndex_INVALID)) {
             float fbowZoom = TESObjectWEAP_QDefaultFOVMult();
-            if (BSTSingletonSDMBase_pinstanceS_6->bBowZoom) {
+            if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoom) {
                 fbowZoom = TESObjectWEAP_GetIronSightFOV(weapon.GetObject(), weapon.GetInstanceData());
                 BGSEntryPoint_HandleEntryPoint(0x14, this, &weapon, &fbowZoom);
             }
-            IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(this, FixedStrings_strBowZoom, fbowZoom);
+            IAnimationGraphManagerHolder_SetGraphVariable_float(this, FixedStrings_strBowZoom, fbowZoom);
         }
-        SubtitleManager_UpdateSubtitles(BSTSingletonSDMBase_pinstanceS_38);
+        SubtitleManager_UpdateSubtitles(BSTSingletonSDMBase_pinstanceS_SubtitleManager);
         if (AIProcess_GetFadeState(pCurrentProcess) && AIProcess_FadeUpdate(pCurrentProcess, this, 0.0f)) {
             if (GrabSpringA.size)
                 DestroyMouseSprings();
@@ -669,7 +669,7 @@ void PlayerCharacter::Update(float afDelta) {
             AIProcess_ClearRunOncePackage(pCurrentProcess, *pPlayer_2);
         if (AIProcess_GetGreetingFlag(pCurrentProcess)) {
             if (!AIProcess_IsPCapLineFired(pCurrentProcess))
-                AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(pCurrentProcess, this, 0, 0, false, false, true, false);
+                AIProcess_ProcessGreet_TESTopic(pCurrentProcess, this, 0, 0, false, false, true, false);
             Actor_UpdateVoiceTimer(this, false);
             UpdateSoundCallBack(true);
         } else if (AIProcess_GetGreetingsQueued(pCurrentProcess)) {
@@ -683,14 +683,14 @@ void PlayerCharacter::Update(float afDelta) {
                     fVoiceTimer = 0.0f;
             }
         }
-        AIProcess_UpdateDetection_Actor(pCurrentProcess, this);
+        AIProcess_UpdateDetection_AIProcess_High(pCurrentProcess, this);
         if (bGreetingPlayer)
-            fGreetTimer += appTimer_2.fDelta;
+            fGreetTimer += appTimer.fDelta;
         CheckPlayerGreetFlag();
         const NiPoint3& kPosition = data.Location;
         NiPoint3 kOldPosition = kPosition;
         HavokActivateDroppedReference();
-        if (BSTSingletonSDMBase_pinstanceS_6->bBowZoom && !IsInvulnerable(this)) {
+        if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bBowZoom && !IsInvulnerable(this)) {
             float fActionPoints = GetAV(this, *ActorValue::QInstance().pACTION_POINTS);
             float fdrainMult = fBowZoomActionPointsDrainMult.uValue.f;
             BGSEntryPoint_HandleEntryPoint(0x1b, this, &weapon, &fdrainMult);
@@ -742,9 +742,9 @@ void PlayerCharacter::Update(float afDelta) {
         ShowStealthMeter(afDelta);
     CheckOverEncumbered(false);
     {
-        ObjectRefHandle hspeaker = BSTSingletonSDMBase_pinstanceS_7->hSpeaker;
-        if (PlayerCamera_QCameraEquals(reinterpret_cast<const PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_6), 0) && BSTSingletonSDMBase_pinstanceS_7->bIsInDialogue &&
-            hspeaker.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && hspeaker.iBits != Calls(pCurrentProcess)->AIProcess_GetCurrentHeadTrackTarget_void().iBits) {
+        ObjectRefHandle hspeaker = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
+        if (PlayerCamera_QCameraEquals(reinterpret_cast<const PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera), 0) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bIsInDialogue &&
+            hspeaker.iBits != BSUntypedPointerHandle_21_5_hNull.iBits && hspeaker.iBits != Calls(pCurrentProcess)->AIProcess_GetCurrentHeadTrackTarget_AIProcess_High().iBits) {
             NiPointer<TESObjectREFR> spspeaker;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hspeaker, spspeaker);
             if (spspeaker) {
@@ -762,7 +762,7 @@ void PlayerCharacter::Update(float afDelta) {
         fYieldTimer = fYieldTimer > 0.0f ? fYieldTimer : 0.0f;
     }
     if (fDrawSheatheSafetyTimer > 0.0f) {
-        fDrawSheatheSafetyTimer -= VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_57) * GetFrameDelta();
+        fDrawSheatheSafetyTimer -= VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * GetFrameDelta();
         if (!(fDrawSheatheSafetyTimer > 0.0f)) {
             ::SetWeaponState(this, WEAPON_STATE(3));
             BGSDefaultObjectManager& rDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();

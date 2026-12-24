@@ -226,12 +226,12 @@ public:
 };
 
 class AIProcess;
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self) throw();
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self) throw();
 
 class AIProcess {
 public:
   void SetUpdateEditorDeadActorModel(bool abVal) throw();
-  TESPackage *GetPackageThatIsRunning() throw() { return AIProcess_GetPackageThatIsRunning_AIProcess_2(this); }
+  TESPackage *GetPackageThatIsRunning() throw() { return AIProcess_GetPackageThatIsRunning_2(this); }
   void ClearCurrentPackage(Actor &arActor) throw();
 };
 

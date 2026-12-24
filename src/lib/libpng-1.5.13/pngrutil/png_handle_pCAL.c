@@ -181,16 +181,16 @@ PNG_EXPORTA(96, png_voidp, png_malloc_warn, (png_structp png_ptr,
     png_alloc_size_t size), PNG_ALLOCATED);
 PNG_EXPORT(97, void, png_free, (png_structp png_ptr, png_voidp ptr));
 
-// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error_2: the shared symbol map does not name it
-PNG_EXPORTA(102, void, png_error_2,
+// png_error (src: libpng 1.5.13 png.h), declared and called through its placeholder png_error: the shared symbol map does not name it
+PNG_EXPORTA(102, void, png_error,
     (png_structp png_ptr, png_const_charp error_message),
     PNG_NORETURN);
 
 PNG_EXPORT(105, void, png_warning, (png_structp png_ptr,
     png_const_charp warning_message));
 
-// png_set_pCAL (src: libpng 1.5.13 png.h), declared and called through its placeholder png_set_pCAL_2: the shared symbol map does not name it
-PNG_EXPORT(148, void, png_set_pCAL_2, (png_structp png_ptr,
+// png_set_pCAL (src: libpng 1.5.13 png.h), declared and called through its placeholder png_set_pCAL: the shared symbol map does not name it
+PNG_EXPORT(148, void, png_set_pCAL, (png_structp png_ptr,
     png_infop info_ptr,
     png_const_charp purpose, png_int_32 X0, png_int_32 X1, int type,
     int nparams, png_const_charp units, png_charpp params));
@@ -689,7 +689,7 @@ png_handle_pCAL(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    png_debug(1, "in png_handle_pCAL");
 
    if (!(png_ptr->mode & PNG_HAVE_IHDR))
-      png_error_2(png_ptr, "Missing IHDR before pCAL");
+      png_error(png_ptr, "Missing IHDR before pCAL");
 
    else if (png_ptr->mode & PNG_HAVE_IDAT)
    {
@@ -809,7 +809,7 @@ png_handle_pCAL(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
       }
    }
 
-   png_set_pCAL_2(png_ptr, info_ptr, png_ptr->chunkdata, X0, X1, type, nparams,
+   png_set_pCAL(png_ptr, info_ptr, png_ptr->chunkdata, X0, X1, type, nparams,
       units, params);
 
    png_free(png_ptr, png_ptr->chunkdata);

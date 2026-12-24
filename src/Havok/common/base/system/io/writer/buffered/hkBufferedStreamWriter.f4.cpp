@@ -6,7 +6,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141897170
-namespace ns_hkBufferedStreamWriter_ctor_hkStreamWriter_int {
+namespace ns_hkBufferedStreamWriter_ctor_hkStreamWriter {
 
 // Havok 2014.1 hkBufferedStreamWriter.h
 class hkBufferedStreamWriter : public hkStreamWriter
@@ -43,4 +43,4 @@ hkBufferedStreamWriter::hkBufferedStreamWriter(hkStreamWriter* s, int bufSize)
 	m_bufSize = 0;
 	m_bufCapacity = bufSize;
 }
-}   // namespace ns_hkBufferedStreamWriter_ctor_hkStreamWriter_int
+}   // namespace ns_hkBufferedStreamWriter_ctor_hkStreamWriter

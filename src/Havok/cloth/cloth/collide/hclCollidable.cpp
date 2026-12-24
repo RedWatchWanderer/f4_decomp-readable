@@ -12,7 +12,7 @@
 namespace ns_hclCollidable_createCopy {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* hclCollidable_ctor_hclCollidable(void* mem, void* arg);
+extern "C" void* hclCollidable_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -29,12 +29,12 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x90);
-    return mem ? hclCollidable_ctor_hclCollidable(mem, arg) : 0;
+    return mem ? hclCollidable_ctor(mem, arg) : 0;
 }
 }   // namespace ns_hclCollidable_createCopy
 
 // @f4 0x141ec3370
-namespace ns_hclCollidable_implicitSet_hkTransformf_hkVector4f_hkVector4f_float {
+namespace ns_hclCollidable_implicitSet_hkVector4f {
 class hclShape;
 
 class hclCollidable : public hkReferencedObject
@@ -82,13 +82,13 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkVector4f& line
     m_linearVelocity = linearVelocity;
     m_angularVelocity = angularVelocity;
 }
-}   // namespace ns_hclCollidable_implicitSet_hkTransformf_hkVector4f_hkVector4f_float
+}   // namespace ns_hclCollidable_implicitSet_hkVector4f
 
 // @f4 0x141ec3520
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatHalf")
 #pragma push_macro("hkSse_floatThree")
-namespace ns_hclCollidable_implicitSet_hkTransformf_hkTransformf_float_bool {
+namespace ns_hclCollidable_implicitSet_bool {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
@@ -126,13 +126,13 @@ void hclCollidable::implicitSet(const hkTransformf& goal, const hkTransformf& tr
     inverseTimeStep.setAll(1.0f / timeStep);
     m_linearVelocity.mul(inverseTimeStep);
 }
-}   // namespace ns_hclCollidable_implicitSet_hkTransformf_hkTransformf_float_bool
+}   // namespace ns_hclCollidable_implicitSet_bool
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
 
 // @f4 0x141ec3770
-namespace ns_hclCollidable_ctor_hclCollidable {
+namespace ns_hclCollidable_ctor {
 struct Object;
 struct Object2;
 
@@ -175,8 +175,8 @@ struct Object2
 };
 
 extern unsigned char hclCollidable_vftable[];
-void hkStringPtr_ctor_void(void*);
-void hkStringPtr_operator_assign_hkStringPtr(void*, void*);
+void hkStringPtr_ctor(void*);
+void hkStringPtr_operator_assign(void*, void*);
 
 struct HkReferencedObject
 {
@@ -202,11 +202,11 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hclCollidable_ctor_hclCollidable(Object* apArg1, Object2* apArg2)
+void* hclCollidable_ctor(Object* apArg1, Object2* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hclCollidable_vftable;
-    hkStringPtr_ctor_void(&apArg1->m10);
+    hkStringPtr_ctor(&apArg1->m10);
     void* handle = apArg2->m88;
     apArg1->m88 = handle;
     HkAddReference(handle);
@@ -216,10 +216,10 @@ void* hclCollidable_ctor_hclCollidable(Object* apArg1, Object2* apArg2)
     apArg1->m50 = apArg2->m50;
     apArg1->m60 = apArg2->m60;
     apArg1->m70 = apArg2->m70;
-    hkStringPtr_operator_assign_hkStringPtr(&apArg1->m10, &apArg2->m10);
+    hkStringPtr_operator_assign(&apArg1->m10, &apArg2->m10);
     apArg1->m80 = apArg2->m80;
     apArg1->m81 = apArg2->m81;
     apArg1->m84 = apArg2->m84;
     return apArg1;
 }
-}   // namespace ns_hclCollidable_ctor_hclCollidable
+}   // namespace ns_hclCollidable_ctor

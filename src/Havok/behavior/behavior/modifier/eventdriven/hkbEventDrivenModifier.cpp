@@ -5,7 +5,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x141ed36e0
-namespace ns_hkbEventDrivenModifier_ctor_void {
+namespace ns_hkbEventDrivenModifier_ctor {
 struct Object;
 
 struct Object
@@ -22,7 +22,7 @@ struct Object
 extern unsigned char hkbEventDrivenModifier_vftable[];
 void hkbModifierWrapper_ctor_hkbNodeType(void*, int);
 
-void* hkbEventDrivenModifier_ctor_void(Object* apArg1)
+void* hkbEventDrivenModifier_ctor(Object* apArg1)
 {
     hkbModifierWrapper_ctor_hkbNodeType(apArg1, 0x4b);
     apArg1->m60 = -1;
@@ -32,16 +32,16 @@ void* hkbEventDrivenModifier_ctor_void(Object* apArg1)
     apArg1->m30 |= 1;
     return apArg1;
 }
-}   // namespace ns_hkbEventDrivenModifier_ctor_void
+}   // namespace ns_hkbEventDrivenModifier_ctor
 
 // @f4 0x141ed3720
-namespace ns_hkbEventDrivenModifier_ctor_hkbEventDrivenModifier {
+namespace ns_hkbEventDrivenModifier_ctor_2 {
 extern uint8_t hkbEventDrivenModifier_vftable[];
-extern void hkbModifierWrapper_ctor_hkbModifierWrapper(void);
+extern void hkbModifierWrapper_ctor(void);
 
-uint64_t * hkbEventDrivenModifier_ctor_hkbEventDrivenModifier(uint64_t *argument1,int64_t argument2)
+uint64_t * hkbEventDrivenModifier_ctor_2(uint64_t *argument1,int64_t argument2)
 {
-  hkbModifierWrapper_ctor_hkbModifierWrapper();
+  hkbModifierWrapper_ctor();
   *argument1 = reinterpret_cast<uint64_t>(hkbEventDrivenModifier_vftable);
   *(uint32_t *)(argument1 + 0xc) = *(uint32_t *)(argument2 + 0x60);
   *(uint32_t *)((int64_t)argument1 + 100) = *(uint32_t *)(argument2 + 100);
@@ -50,7 +50,7 @@ uint64_t * hkbEventDrivenModifier_ctor_hkbEventDrivenModifier(uint64_t *argument
   argument1[6] = argument1[6] | 1;
   return argument1;
 }
-}   // namespace ns_hkbEventDrivenModifier_ctor_hkbEventDrivenModifier
+}   // namespace ns_hkbEventDrivenModifier_ctor_2
 
 // @f4 0x141ed3770
 namespace ns_hkbEventDrivenModifier_activate {
@@ -203,7 +203,7 @@ namespace ns_hkbEventDrivenModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbEventDrivenModifier_ctor_hkbEventDrivenModifier(uint64_t, uint64_t);
+extern void hkbEventDrivenModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbEventDrivenModifier_cloneNode(uint64_t argument1)
 {
@@ -214,7 +214,7 @@ void hkbEventDrivenModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbEventDrivenModifier_ctor_hkbEventDrivenModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbEventDrivenModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbEventDrivenModifier_cloneNode
@@ -231,17 +231,17 @@ struct Object
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(void*, void*, __int64, int);
+void hkMapBase_insert_uint64(void*, void*, __int64, int);
 
 void hkbEventDrivenModifier_getActiveEvents(Object* apArg1, void* apArg2)
 {
     if (apArg1->m60 >= 0)
     {
-        hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m60, 1);
+        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m60, 1);
     }
     if (apArg1->m64 >= 0)
     {
-        hkMapBase_insert_hkMemoryAllocator_u_int64_u_int64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m64, 1);
+        hkMapBase_insert_uint64(apArg2, hkContainerHeapAllocator_s_alloc, (__int64)apArg1->m64, 1);
     }
 }
 }   // namespace ns_hkbEventDrivenModifier_getActiveEvents

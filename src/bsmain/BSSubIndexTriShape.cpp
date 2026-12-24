@@ -12,7 +12,7 @@
 // @f4 0x141cd4c90
 namespace ns_BSSubIndexTriShape_CopyMembers {
 uint64_t BSTriShape_CopyMembers();
-uint64_t NiObject_Clone_void(uint64_t);
+uint64_t NiObject_Clone(uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -27,7 +27,7 @@ uint64_t BSSubIndexTriShape_CopyMembers(uint64_t arg1, uint64_t arg2)
 {
     BSTriShape_CopyMembers();
     const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x170);
-    const uint64_t callResult281 = NiObject_Clone_void(value211);
+    const uint64_t callResult281 = NiObject_Clone(value211);
     const uint64_t value331 = *reinterpret_cast<const uint64_t*>(arg2 + 0x170);
     if (!(value331 == callResult281)) {
         if (!(callResult281 == 0)) {
@@ -120,7 +120,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometrySegmentSharedData_LoadSSF(void*, void*, void*);
-Object2* BSGeometrySegmentData_ctor_void(void*);
+Object2* BSGeometrySegmentData_ctor(void*);
 void BSGeometrySegmentData_EnableAllSegments(void*);
 void* BSTriShape_LoadBinary(void*, void*);
 
@@ -135,7 +135,7 @@ void BSSubIndexTriShape_LoadBinary(Object* apArg1, Object4* apArg2)
     Object2* value5 = (Object2*)result3;
     if (result3 != 0)
     {
-        Object2* result4 = (Object2*)BSGeometrySegmentData_ctor_void(result3);
+        Object2* result4 = (Object2*)BSGeometrySegmentData_ctor(result3);
         value5 = result4;
     }
     if ((void*)apArg1->m170 != (void*)value5)
@@ -294,19 +294,19 @@ enum MEM_CONTEXT : int
     kParticles = 0x3b
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -382,7 +382,7 @@ NiObject* BSSubIndexTriShape::CreateObject()
 }   // namespace ns_BSSubIndexTriShape_CreateObject
 
 // @f4 0x141cd4fd0
-namespace ns_BSSubIndexTriShape_ctor_u_int_u_int_u_int {
+namespace ns_BSSubIndexTriShape_ctor_uint {
 struct MemoryManager;
 struct GeometryBuffers;
 struct VertexDescription;
@@ -422,9 +422,9 @@ extern const GeometryVTable BSSubIndexTriShape_vftable;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-BSSubIndexTriShape* BSTriShape_ctor_void_u_int64_u_int_u_int(BSSubIndexTriShape* shape, GeometryBuffers* buffers,
+BSSubIndexTriShape* BSTriShape_ctor_uint64(BSSubIndexTriShape* shape, GeometryBuffers* buffers,
     VertexDescription* description, uint32_t vertexCount, uint32_t triangleCount);
-GeometrySegmentData* BSGeometrySegmentData_ctor_u_int_u_int(void* storage, uint32_t segmentCount, uint32_t triangleCount);
+GeometrySegmentData* BSGeometrySegmentData_ctor_uint(void* storage, uint32_t segmentCount, uint32_t triangleCount);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
@@ -435,14 +435,14 @@ inline void* AllocateSegments()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
 }
 
-BSSubIndexTriShape* BSSubIndexTriShape_ctor_u_int_u_int_u_int(BSSubIndexTriShape* shape, uint32_t triangleCount,
+BSSubIndexTriShape* BSSubIndexTriShape_ctor_uint(BSSubIndexTriShape* shape, uint32_t triangleCount,
     uint32_t segmentCount, uint32_t vertexCount)
 {
-    BSTriShape_ctor_void_u_int64_u_int_u_int(shape, 0, 0, vertexCount, triangleCount);
+    BSTriShape_ctor_uint64(shape, 0, 0, vertexCount, triangleCount);
     shape->vtable = &BSSubIndexTriShape_vftable;
 
     void* storage = AllocateSegments();
-    GeometrySegmentData* data = storage ? BSGeometrySegmentData_ctor_u_int_u_int(storage, segmentCount, triangleCount) : 0;
+    GeometrySegmentData* data = storage ? BSGeometrySegmentData_ctor_uint(storage, segmentCount, triangleCount) : 0;
     shape->Segments().data = data;
     if (data)
         _InterlockedIncrement(&data->referenceCount);
@@ -451,11 +451,11 @@ BSSubIndexTriShape* BSSubIndexTriShape_ctor_u_int_u_int_u_int(BSSubIndexTriShape
     shape->GeometryType() = 8;
     return shape;
 }
-}   // namespace ns_BSSubIndexTriShape_ctor_u_int_u_int_u_int
+}   // namespace ns_BSSubIndexTriShape_ctor_uint
 
 // @f4 0x141cd5100
 namespace ns_BSSubIndexTriShape_KillCustomIndexBuffer {
-extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void* self, void* ptr);
+extern "C" void BSGraphics_Renderer_DecRef_IndexBuffer(void* self, void* ptr);
 extern "C" void* BSGraphics_gRenderer;
 
 struct BSSubIndexTriShape_KillCustomIndexBuffer_Struct {
@@ -468,7 +468,7 @@ extern "C" void BSSubIndexTriShape_KillCustomIndexBuffer(BSSubIndexTriShape_Kill
 {
     void* ptr = self->unk178;
     if (ptr != nullptr) {
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, ptr);
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, ptr);
         self->unk178 = nullptr;
         self->unk180 = 0;
     }
@@ -506,7 +506,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSSegmentDataStorage_TagS[];
 Object2* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*, int, int);
-Object2* BSGeometrySegmentData_ctor_void(Object2*);
+Object2* BSGeometrySegmentData_ctor(Object2*);
 void* BSGeometrySegmentData_CopyFrom(Object2*, void*);
 void* BSGeometrySegmentData_AdjustSegmentData(Object2*, int, int, int, unsigned char);
 void* NiObjectNET_GetOrCreateExtraData_lambda_015c1785(Object*, void*, void*);
@@ -523,7 +523,7 @@ void BSSubIndexTriShape_AdjustSegmentData(Object* apArg1, int apArg2, int apArg3
         Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
         if (result2 != 0)
         {
-            value7 = BSGeometrySegmentData_ctor_void(result2);
+            value7 = BSGeometrySegmentData_ctor(result2);
             if (value7 != 0)
             {
                 _InterlockedIncrement((long*)&value7->m8);
@@ -573,7 +573,7 @@ namespace ns_BSSubIndexTriShape_CreateCustomIndexBuffer {
 extern char BSGraphics_gRenderer;
 
 // Releases the reference held on a previously installed block.
-extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void* allocator, void* block);
+extern "C" void BSGraphics_Renderer_DecRef_IndexBuffer(void* allocator, void* block);
 // Installs a block described by a count and a payload pointer; returns the block.
 extern "C" void* BSGraphics_Renderer_CreateIndexBuffer(void* allocator, uint32_t count, void* payload);
 
@@ -597,7 +597,7 @@ struct Source {
 
 void BSSubIndexTriShape_CreateCustomIndexBuffer(Target* target, Source* source) {
     if (target->block) {
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, target->block);
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, target->block);
         target->block = 0;
         target->count = 0;
     }
@@ -618,34 +618,34 @@ struct Object
 };
 
 extern char BSGraphics_gRenderer[];
-void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void*, unsigned __int64);
-unsigned __int64 BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(void*, unsigned __int64);
+void BSGraphics_Renderer_DecRef_IndexBuffer(void*, unsigned __int64);
+unsigned __int64 BSGraphics_Renderer_IncRef_IndexBuffer(void*, unsigned __int64);
 
 void BSSubIndexTriShape_SetCustomIndexBuffer(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
 {
 	unsigned __int64 v0 = apThis->u178;
 	if (v0)
 	{
-	BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(BSGraphics_gRenderer, v0);
+	BSGraphics_Renderer_DecRef_IndexBuffer(BSGraphics_gRenderer, v0);
 	apThis->u178 = 0;
 	apThis->u180 = 0;
 	}
 	apThis->u178 = auiArg2;
-	unsigned __int64 r1 = BSGraphics_Renderer_IncRef_BSGraphics_IndexBuffer(BSGraphics_gRenderer, auiArg2);
+	unsigned __int64 r1 = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, auiArg2);
 	unsigned __int64 v1 = r1;
 	apThis->u180 = (unsigned int)auiArg1;
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer
 
 // @f4 0x141cd5340
-namespace ns_BSSubIndexTriShape_ctor_void {
+namespace ns_BSSubIndexTriShape_ctor {
 extern uint8_t BSSubIndexTriShape_vftable[];
-void BSTriShape_ctor_void();
+void BSTriShape_ctor();
 
-uint64_t * BSSubIndexTriShape_ctor_void(uint64_t *argument1)
+uint64_t * BSSubIndexTriShape_ctor(uint64_t *argument1)
 
 {
-  BSTriShape_ctor_void();
+  BSTriShape_ctor();
   *argument1 = (uint64_t)BSSubIndexTriShape_vftable;
   argument1[0x2e] = 0;
   argument1[0x2f] = 0;
@@ -653,7 +653,7 @@ uint64_t * BSSubIndexTriShape_ctor_void(uint64_t *argument1)
   *(uint8_t *)(argument1 + 0x2b) = 8;
   return argument1;
 }
-}   // namespace ns_BSSubIndexTriShape_ctor_void
+}   // namespace ns_BSSubIndexTriShape_ctor
 
 // @f4 0x141cd5440
 namespace ns_CreateNS_BSSubIndexTriShape_Create {
@@ -684,7 +684,7 @@ extern "C" void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(SubMap
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock);
 extern "C" void NiExtraDataContainer_GetOrCreate_lambda_015c1785(SubMap* sub, void* a2, void* a3);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 static inline void* GetMemMgr() {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -708,11 +708,11 @@ struct AutoWriteLock {
 struct AutoTag {
     uint32_t prev;
     AutoTag(uint32_t v) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
     ~AutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -889,7 +889,7 @@ struct BSSubIndexTriShape_scalar_deleting_dtor_Object {
     uint32_t segmentCount;
 };
 
-void BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(void* pool, void* segments);
+void BSGraphics_Renderer_DecRef_IndexBuffer(void* pool, void* segments);
 void BSTriShape_dtor(BSSubIndexTriShape_scalar_deleting_dtor_Object* object);
 void MemoryManager_UpdateInitState(void* pool, void* flag);
 void MemoryManager_Deallocate(void* pool, void* block, bool aligned);
@@ -904,7 +904,7 @@ BSSubIndexTriShape_scalar_deleting_dtor_Object* BSSubIndexTriShape_scalar_deleti
 {
     object->vtable = BSSubIndexTriShape_vftable;
     if (object->segments) {
-        BSGraphics_Renderer_DecRef_BSGraphics_IndexBuffer(&BSGraphics_gRenderer, object->segments);
+        BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, object->segments);
         object->segments = 0;
         object->segmentCount = 0;
     }

@@ -1,9 +1,9 @@
 #include "f4_common.h"
 
-struct SECURITY_ATTRIBUTES_14296cb40;
+struct SECURITY_ATTRIBUTES;
 
 extern "C" __declspec(dllimport) void* __stdcall CreateFileW(const wchar_t* lpFileName, unsigned long dwDesiredAccess,
-    unsigned long dwShareMode, SECURITY_ATTRIBUTES_14296cb40* lpSecurityAttributes, unsigned long dwCreationDisposition,
+    unsigned long dwShareMode, SECURITY_ATTRIBUTES* lpSecurityAttributes, unsigned long dwCreationDisposition,
     unsigned long dwFlagsAndAttributes, void* hTemplateFile);
 
 // src: reasoned name unknown; kept as the placeholder (opens an existing file for shared reading)

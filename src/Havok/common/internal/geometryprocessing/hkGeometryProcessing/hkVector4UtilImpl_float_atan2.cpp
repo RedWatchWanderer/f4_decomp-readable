@@ -89,7 +89,7 @@ static __forceinline __m128 unitQuadAtan2(const __m128& y, const __m128& x)
 	}
 
 // src: PC_PDB_2019 0x14180dd60
-hkSimdFloat32 hkVector4UtilImpl_float_atan2_hkVector4f(hkVector4fParameter v)
+hkSimdFloat32 hkVector4UtilImpl_float_atan2_hkGeometryProcessing(hkVector4fParameter v)
 {
     hkSimdFloat32 result;
     __m128 x = _mm_shuffle_ps(v.m_quad, v.m_quad, 0x00);

@@ -99,7 +99,7 @@ public:
     unsigned char pad10[0x18];
 };
 
-extern void NiObjectNET_SetName_NiObjectNET(NiObjectNET *self, const BSFixedString *amName);
+extern void NiObjectNET_SetName(NiObjectNET *self, const BSFixedString *amName);
 extern BSFixedString FixedStrings_strDecal;
 
 class NiProperty : public NiObjectNET {};
@@ -330,7 +330,7 @@ struct AddVertLambda {
     __m128 **ppprojverts;
 };
 
-class GeometryDecalLambda_1407334a0 {
+class GeometryDecalLambda {
 public:
     BSGeometrySegmentData **ppsegdata;
     unsigned short **ppindices;
@@ -482,7 +482,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     addvertfn.pThis = this;
     addvertfn.ppprojverts = &pprojverts.pPtr;
 
-    GeometryDecalLambda_1407334a0 processSegmentfn;
+    GeometryDecalLambda processSegmentfn;
     processSegmentfn.ppsegdata = &psegdata;
     processSegmentfn.ppindices = &pindices;
     processSegmentfn.ppskinnedverts = &pskinnedverts.pPtr;
@@ -583,7 +583,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
         pDecalShape->GetSegmentData()->EnableAllSegments();
         pDecalShape->SetSkinInstance(spGeometry->pSkinInstance);
-        NiObjectNET_SetName_NiObjectNET(pDecalShape, &FixedStrings_strDecal);
+        NiObjectNET_SetName(pDecalShape, &FixedStrings_strDecal);
         iNumVerts = pDecalShape->usNumVertices;
     }
 

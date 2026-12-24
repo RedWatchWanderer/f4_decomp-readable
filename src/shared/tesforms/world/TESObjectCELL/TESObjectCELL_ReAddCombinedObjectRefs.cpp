@@ -105,7 +105,7 @@ struct BSTScatterTableTraits
 };
 
 // The unsigned-int map's shared empty terminator entry
-extern unsigned int BSTScatterTableKernel_deadbeef_4;
+extern unsigned int BSTScatterTableKernel_deadbeef;
 
 // src: PDB 1.10.155 (class template BSTScatterTableKernel: the hash-policy base, NoOpFunctor, the members)
 template <class TTraits>
@@ -189,7 +189,7 @@ BSTScatterTableBase<TTraits>::BSTScatterTableBase(unsigned int auiSize)
     this->uiSize = uiSize;
     this->uiFree = uiSize;
     this->uiLastFree = uiSize;
-    this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_4);
+    this->pTerminator = reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef);
     EntryType* pNew = 0;
     if (auiSize)
         pNew = static_cast<EntryType*>(MemoryManager::Instance().Allocate(uiSize * sizeof(EntryType), 0, false));

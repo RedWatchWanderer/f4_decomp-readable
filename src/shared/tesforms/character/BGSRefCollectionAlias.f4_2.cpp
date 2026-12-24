@@ -7,7 +7,7 @@
 
 // @f4 0x1402ac170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_1a7bc838_operator_call {
+namespace ns_BGSRefCollectionAlias_lambda_1a7bc838_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // src: PDB 1.10.155 0x1402ac170 (function name and parameters)
@@ -130,5 +130,5 @@ BSContainer::ForEachResult lambda_1a7bc838b5939b7a77752ed2eebda932::operator()(
 
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_1a7bc838_operator_call
+}   // namespace ns_BGSRefCollectionAlias_lambda_1a7bc838_operator_call
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

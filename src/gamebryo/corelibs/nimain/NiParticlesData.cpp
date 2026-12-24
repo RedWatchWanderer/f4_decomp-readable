@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <stdint.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bd2b30
 namespace ns_NiParticlesData_LinkObject {
@@ -76,7 +77,7 @@ struct NiColorA { float r, g, b, a; };
 
 void NiObject_SaveBinary(NiObject*, NiStream&);
 void NiBound_SaveBinary(const NiBound*, NiStream&);
-void NiColorA_SaveBinary_NiStream(const NiPoint4*, NiStream&);
+void NiColorA_SaveBinary(const NiPoint4*, NiStream&);
 
 class NiParticlesData : public NiObject {
 public:
@@ -140,7 +141,7 @@ void NiParticlesData::SaveBinary(NiStream& stream)
     stream.output->Write(hasTextureIndices);
     stream.output->Write(numSubtextureOffsets);
     for (uint32_t i = 0; i < numSubtextureOffsets; ++i)
-        NiColorA_SaveBinary_NiStream(&subtextureOffsets[i], stream);
+        NiColorA_SaveBinary(&subtextureOffsets[i], stream);
     stream.output->Write(aspectRatio);
     stream.output->Write(aspectFlags);
     stream.output->Write(speedToAspect2);
@@ -164,7 +165,7 @@ namespace ns_NiParticlesData_CreateObject {
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
 void* MemoryManager_Allocate(HeapManager* manager, size_t size, uint32_t alignment, bool aligned);
@@ -183,23 +184,23 @@ public:
 // Allocates and constructs a NiParticlesData under memory context 0x3b.
 NiParticlesData* NiParticlesData_CreateObject()
 {
-    SavedContext saved = {etMemContextS_2};
-    etMemContextS_2 = 0x3b;
+    SavedContext saved = {etMemContextS};
+    etMemContextS = 0x3b;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
     if (memory) {
         NiParticlesData* object = static_cast<NiParticlesData*>(memory)->NiParticlesData_ctor();
-        etMemContextS_2 = saved.context;
+        etMemContextS = saved.context;
         return object;
     }
-    etMemContextS_2 = saved.context;
+    etMemContextS = saved.context;
     return 0;
 }
 }   // namespace ns_NiParticlesData_CreateObject
 
 // @f4 0x141bd2f40
-namespace ns_NiParticlesData_ctor_u_short {
+namespace ns_NiParticlesData_ctor_ushort {
 struct NiPoint3 {
     float x;
     float y;
@@ -214,7 +215,7 @@ struct NiPoint3 {
 };
 
 extern "C" void* NiParticlesData_vftable;
-extern "C" NiPoint3 NiPoint3_ZERO_2;
+extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" void NiObject_ctor(void*);
 
 struct NiObject {
@@ -232,7 +233,7 @@ struct NiBound {
     float m_fRadius;
 
     NiBound()
-        : m_kCenter(NiPoint3_ZERO_2)
+        : m_kCenter(NiPoint3_ZERO)
         , m_fRadius(0.0f)
     {
     }
@@ -286,10 +287,10 @@ NiParticlesData::NiParticlesData(uint16_t usVertices)
 {
     m_bIsOldRotatingParticlesObject = false;
 }
-}   // namespace ns_NiParticlesData_ctor_u_short
+}   // namespace ns_NiParticlesData_ctor_ushort
 
 // @f4 0x141bd3000
-namespace ns_NiParticlesData_ctor_void {
+namespace ns_NiParticlesData_ctor {
 struct Object2;
 
 struct NiParticlesData {
@@ -321,7 +322,7 @@ struct NiParticlesData {
     uint16_t usFlags;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern int8_t NiParticlesData_vftable[];
@@ -334,7 +335,7 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
     (t2)[0] = NiParticlesData_vftable;
     auto t1 = (int8_t*)self;
     *(int32_t*)(0x12 + (t1)) = 0;
-    self->boundX = NiPoint3_ZERO_2;
+    self->boundX = NiPoint3_ZERO;
     self->boundY = NiPoint3_ZERO_y;
     self->boundZ = NiPoint3_ZERO_z;
     (&self->boundRadius)[0] = 0.0f;
@@ -356,11 +357,11 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
     self->fSpeedToAspectSpeed2 = 1.0f;
     return self;
 }
-}   // namespace ns_NiParticlesData_ctor_void
+}   // namespace ns_NiParticlesData_ctor
 
 // @f4 0x141bd30b0
 namespace ns_NiParticlesData_dtor {
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* NiParticlesData_vftable;
@@ -386,11 +387,11 @@ struct Cls {
 extern "C" void NiParticlesData_dtor(Cls* self)
 {
     self->vtable = &NiParticlesData_vftable;
-    NiFree_void(self->unk38);
-    NiFree_void(self->unk40);
-    NiFree_void(self->unk48);
-    NiFree_void(self->unk50);
-    NiFree_void(self->unk58);
+    NiFree_NiMemoryDefines(self->unk38);
+    NiFree_NiMemoryDefines(self->unk40);
+    NiFree_NiMemoryDefines(self->unk48);
+    NiFree_NiMemoryDefines(self->unk50);
+    NiFree_NiMemoryDefines(self->unk58);
 
     void* p30 = self->unk30;
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -405,10 +406,10 @@ extern "C" void NiParticlesData_dtor(Cls* self)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p60, false);
 
     if (self->unk70 != nullptr) {
-        NiFree_void(self->unk70);
+        NiFree_NiMemoryDefines(self->unk70);
     }
     if (self->unk68 != nullptr) {
-        NiFree_void(self->unk68);
+        NiFree_NiMemoryDefines(self->unk68);
     }
 
     self->vtable = &NiRefObject_vftable;
@@ -533,7 +534,7 @@ void NiParticlesData::SortData::Sort(unsigned int auiActive, const NiPoint3* apV
 
 // @f4 0x141bd3580
 namespace ns_NiParticlesData_ReplaceRadii {
-void NiFree_void(void* memory);  // NiFree
+void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
 struct Object {
     char unk00[0x48];
@@ -543,14 +544,14 @@ struct Object {
 // src: reasoned; frees the old +0x48 buffer (NiFree) and takes the new one. Name unknown.
 void NiParticlesData_ReplaceRadii(Object* object, void* buffer)
 {
-    NiFree_void(object->buffer);
+    NiFree_NiMemoryDefines(object->buffer);
     object->buffer = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceRadii
 
 // @f4 0x141bd35b0
 namespace ns_NiParticlesData_ReplaceSizes {
-void NiFree_void(void* memory);  // NiFree
+void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
 struct Object {
     char unk00[0x50];
@@ -560,7 +561,7 @@ struct Object {
 // src: reasoned; frees the old +0x50 buffer (NiFree) and takes the new one. Name unknown.
 void NiParticlesData_ReplaceSizes(Object* object, void* buffer)
 {
-    NiFree_void(object->buffer);
+    NiFree_NiMemoryDefines(object->buffer);
     object->buffer = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceSizes
@@ -590,7 +591,7 @@ extern "C" void NiParticlesData_ReplaceRotations(Cls* self, void* value)
 
 // @f4 0x141bd3650
 namespace ns_NiParticlesData_ReplaceRotationAngles {
-void NiFree_void(void* memory);  // NiFree
+void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
 struct Object {
     char unk00[0x58];
@@ -600,7 +601,7 @@ struct Object {
 // src: reasoned; frees the old +0x58 buffer (NiFree) and takes the new one. Name unknown.
 void NiParticlesData_ReplaceRotationAngles(Object* object, void* buffer)
 {
-    NiFree_void(object->buffer);
+    NiFree_NiMemoryDefines(object->buffer);
     object->buffer = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAngles
@@ -633,7 +634,7 @@ void NiParticlesData_ReplaceRotationAxes(Object* apThis, unsigned __int64 auiArg
 
 // @f4 0x141bd36f0
 namespace ns_NiParticlesData_ReplaceTextureIndices {
-void NiFree_void(void* memory);  // NiFree
+void NiFree_NiMemoryDefines(void* memory);  // NiFree
 
 struct Object {
     char unk00[0x70];
@@ -643,7 +644,7 @@ struct Object {
 // src: reasoned; frees the old +0x70 buffer (NiFree) and takes the new one. Name unknown.
 void NiParticlesData_ReplaceTextureIndices(Object* object, void* buffer)
 {
-    NiFree_void(object->buffer);
+    NiFree_NiMemoryDefines(object->buffer);
     object->buffer = buffer;
 }
 }   // namespace ns_NiParticlesData_ReplaceTextureIndices
@@ -680,7 +681,7 @@ struct NiQuaternion
     float m_fW, m_fX, m_fY, m_fZ;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -712,7 +713,7 @@ void NiParticlesData_RemoveParticle(NiParticlesData *thisPtr, unsigned short usP
         {
             thisPtr->pPositions[usParticle] = thisPtr->pPositions[last];
             NiPoint3 *positions = thisPtr->pPositions;
-            positions[last].x = NiPoint3_ZERO_2;
+            positions[last].x = NiPoint3_ZERO;
             positions[last].y = NiPoint3_ZERO_y;
             positions[last].z = NiPoint3_ZERO_z;
 
@@ -925,3 +926,18 @@ bool UshortArrayScrap::SetSize(uint32_t newSize)
     return result;
 }
 }   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_SetSize
+
+// @f4 0x142aeff70
+namespace ns_init_NiParticlesData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiParticlesData_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiParticlesData type by name.  src: STRING "NiParticlesData"
+void init_NiParticlesData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiParticlesData_ms_RTTI, "NiParticlesData", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiParticlesData_ms_RTTI

@@ -151,7 +151,7 @@ struct ActorViewPad {
 };
 struct ActorView : ActorViewPad, ActorStateVirt {};
 
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern void Actor_DoDeathStuff(Actor* self);
 extern void AIProcess_FinishDying(AIProcess* self, Actor* apActor);
 extern void PlayerCharacter_ResetPlayerGreetFlag(PlayerCharacter* self);
@@ -191,7 +191,7 @@ extern TESPackage* Actor_GetCurrentPackage(const Actor* self);
 extern float TESPackage_GetPackageRadiusActorToLocation(TESPackage* self, Actor* apMobileObject, bool abSecondLoc);
 extern TESWorldSpace* TESPackage_GetLocationWorld(TESPackage* self, Actor* apActor);
 extern TESObjectCELL* TESPackage_GetLocationCell(TESPackage* self, Actor* apActor);
-extern bool Actor_SetPathfindingGoal_Actor_2(Actor* self, const NiPoint3& aGoalLocation, TESObjectCELL* apCell,
+extern bool Actor_SetPathfindingGoal_NiPoint3(Actor* self, const NiPoint3& aGoalLocation, TESObjectCELL* apCell,
                           TESWorldSpace* apWorldSpace, float afTargetRadius, BSPathingAvoidNodeArray* apAvoidNodes);
 extern int Actor_GetProcessLevel(const Actor* self);
 extern void AIProcess_ProcessAvoidArea_High(AIProcess* self, Actor* apActor);
@@ -221,7 +221,7 @@ extern void AIProcess_ComputeLastTimeProcessed(AIProcess* self);
 extern void Actor_RemoveExtraArrows3D(Actor* self);
 
 extern PlayerCharacter* pPlayer_2;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 // procedure lists per package procedure type
 extern int* Procedure_Action[];
@@ -260,7 +260,7 @@ static __forceinline void RemoveAll(BSSimpleList<TESObjectREFR*>& arList) {
 // AIProcess::UpdateHigh as a free function taking this (departs from the PDB member): the kit AIProcess declares
 // no member functions; the bytes are the same.
 // src: PC_PDB_2019 0x140e4ddd0
-void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afTimeDelta) {
+void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDelta) {
     // Q14: the listing sign-extends the state once (+0x4e), copies it to another register in front of the loop
     // (+0x20b) and tests the 64-bit copy (+0x3d0); an int local with a 64-bit conversion at each test gives that,
     // a 64-bit local or a plain int test does not
@@ -268,7 +268,7 @@ void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afT
     self->pHigh->fGreetingTimer = 0.0f;
     self->pHigh->fDyingTimer = 0.0f;
     self->pHigh->fDelayTimer = 0.0f;
-    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+    TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(self);
     if (apActor->nLifeState != 1) {
         SetGreetingTimer(self, 0.0f);
     } else {
@@ -280,16 +280,16 @@ void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afT
     UpdateHeadTrackTargets(*self->pHigh, *self->pMiddleHigh, apActor, AIProcess_GetFaceAnimationData(self, *apActor));
     if (TESObjectREFR_GetRefPersists(apActor)) {
         if (self->pHigh->fScriptPackageEndTime != 0.0f) {
-            if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - self->CurrentPackage.fPackageStartTime) * 100.0f >=
+            if (fabsf(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - self->CurrentPackage.fPackageStartTime) * 100.0f >=
                 self->pHigh->fScriptPackageEndTime) {
                 self->pHigh->fPackageEvalTimer = 0.0f;
                 AIProcess_AddToProcedureIndexRunning(self, apActor, 3);
                 if (pPackage && TESPackage_GetOncePerDay(pPackage))
-                    Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                    Actor_SetRunOnceExtraPackage(apActor, pPackage, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             }
         }
         bool bNewPackage = AIProcess_CheckforNewPackage(self, apActor, true);
-        pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+        pPackage = AIProcess_GetPackageThatIsRunning_2(self);
         if (pPackage) {
             if (bNewPackage)
                 self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(pPackage);
@@ -297,7 +297,7 @@ void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afT
                 NiPointer<TESObjectREFR> spgeneric;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hGenericLocation, spgeneric);
                 while (bContinue) {
-                    TESPackage* pRunning = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+                    TESPackage* pRunning = AIProcess_GetPackageThatIsRunning_2(self);
                     if (!pRunning)
                         break;
                     int eProcedureType = pRunning->ePROCEDURE_TYPE;
@@ -383,7 +383,7 @@ void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afT
                             if (static_cast<__int64>(eSitSleepState) &&
                                 !Actor_GetCurrentPackage(apActor)->IsActorAtLocation(apActor, false, -1.0f, false))
                                 AIProcess_ProcessGetUpOneHour(self, apActor);
-                            Actor_SetPathfindingGoal_Actor_2(apActor, pRunning->GetLocationCoord(apActor), TESPackage_GetLocationCell(pRunning, apActor),
+                            Actor_SetPathfindingGoal_NiPoint3(apActor, pRunning->GetLocationCoord(apActor), TESPackage_GetLocationCell(pRunning, apActor),
                                           TESPackage_GetLocationWorld(pRunning, apActor), TESPackage_GetPackageRadiusActorToLocation(pRunning, apActor, false), 0);
                             if (Actor_GetProcessLevel(apActor) == 0 &&
                                 pRunning->IsActorAtLocation(apActor, false, -1.0f, false)) {
@@ -490,7 +490,7 @@ void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afT
         }
     }
     if (Actor_GetCurrentProcessType(apActor) == 0) {
-        TESPackage* pDone = AIProcess_GetPackageThatIsRunning_AIProcess_2(self);
+        TESPackage* pDone = AIProcess_GetPackageThatIsRunning_2(self);
         if (pDone && AIProcess_CanProcessPackage(self, apActor, pDone)) {
             int eDoneType = pDone->ePROCEDURE_TYPE;
             if (Procedure_Action[eDoneType][AIProcess_GetProcedureIndexRunning(self)] == 0x37) {
@@ -512,7 +512,7 @@ void AIProcess_UpdateHigh_Actor_float(AIProcess* self, Actor* apActor, float afT
                     return;
                 }
                 if (TESPackage_GetOncePerDay(pDone))
-                    Actor_SetRunOnceExtraPackage(apActor, pDone, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                    Actor_SetRunOnceExtraPackage(apActor, pDone, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                 if (pDone->packSched.psData.iDuration == 0) {
                     AIProcess_ClearTarget(self);
                     if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) && !GetContinuingPackageforPC(self)) {

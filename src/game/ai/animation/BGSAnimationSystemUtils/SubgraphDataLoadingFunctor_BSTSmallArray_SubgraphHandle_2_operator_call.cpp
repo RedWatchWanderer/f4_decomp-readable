@@ -33,8 +33,8 @@ struct SubgraphIdentifier
 };
 
 // The default constructors (they clear the 64-bit value); not bound in the symbol map.
-void SubgraphHandle_ctor_void(SubgraphHandle* apHandle);
-void SubgraphIdentifier_ctor_void(SubgraphIdentifier* apIdentifier);
+void SubgraphHandle_ctor_BSSubGraphDataTypes(SubgraphHandle* apHandle);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apIdentifier);
 
 // The block of a small array: bit 31 of the capacity is set while the items sit in the object itself.
 template <unsigned int N>
@@ -318,7 +318,7 @@ public:
 };
 
 // The swap singleton's instance pointer (not named in the symbols).
-extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_100;
+extern BSBehaviorGraphSwapSingleton* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 
 namespace BSBehaviorGraphSwapUtils
 {
@@ -357,13 +357,13 @@ namespace
             for (const SubGraphData& rData : rSubGraphDataA)
             {
                 SubgraphHandle subgraphHandle;
-                SubgraphHandle_ctor_void(&subgraphHandle);
+                SubgraphHandle_ctor_BSSubGraphDataTypes(&subgraphHandle);
                 BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> unusedDynamicAnimationsToLoadA;
                 if (rData.bFirst == bFirst)
                 {
                     BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> animationPathA;
                     rData.AnimationPathA.CopyTo(animationPathA);
-                    if (BSTSingletonSDMBase_pinstanceS_100->InitializeSubGraph(arAnimGraph, rData.GraphName, animationPathA,
+                    if (BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->InitializeSubGraph(arAnimGraph, rData.GraphName, animationPathA,
                                                           unusedDynamicAnimationsToLoadA, eTaskPriority, subgraphHandle))
                     {
                         bAnyInitialized = true;
@@ -371,7 +371,7 @@ namespace
                         if (pProcess)
                         {
                             SubgraphIdentifier identifierForProcess;
-                            SubgraphIdentifier_ctor_void(&identifierForProcess);
+                            SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifierForProcess);
                             BSBehaviorGraphSwapUtils::ConvertFromSubGraphHandleToID(subgraphHandle, identifierForProcess);
                             pProcess->AddSubGraphIdleManagerRoot(rData.GraphName, bFirst, identifierForProcess);
                         }

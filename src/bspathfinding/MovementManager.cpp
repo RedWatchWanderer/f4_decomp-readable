@@ -229,7 +229,7 @@ void MovementManager_dtor(Object* apThis)
 // @f4 0x1425188e0
 namespace ns_BSTSmartPointer_ctor_NullMovementSelectIdleResult {
 extern "C" {
-    void BSTSmartPointer_ctor_IMovementPlayIdleResult_Callee(void* param);
+    void BSTSmartPointer_ctor_IMovementPlayIdleResult_BSTSmartPointerIntrusiveRefCount_Callee(void* param);
 }
 
 struct TargetObject {

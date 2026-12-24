@@ -50,7 +50,7 @@ namespace ns_NiBSplinePoint3Interpolator_LoadBinary {
 // NiBSplinePoint3Interpolator, virtual function slot 27.  src: RTTI (owner field)
 // Helpers are bound to their addresses in the shared symbol map.
 void NiBSplineInterpolator_LoadBinary(void* a1, void* a2);
-void NiPoint3_LoadBinary_NiStream(void* a1, void* a2);
+void NiPoint3_LoadBinary(void* a1, void* a2);
 
 // The spline basis object stored on a data source at +0x398.  src: RTTI + executable offsets
 struct BSplineBasis {
@@ -79,7 +79,7 @@ struct NiBSplinePoint3Interpolator {
 void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, SplineDataSource* data)
 {
     NiBSplineInterpolator_LoadBinary(self, data);
-    NiPoint3_LoadBinary_NiStream(self->_controlPoints, data);
+    NiPoint3_LoadBinary(self->_controlPoints, data);
 
     BSplineBasis* basis = data->basis;
     basis->m_accumulated += basis->AccumulateControlPoints(&self->m_value, 4);
@@ -235,7 +235,7 @@ public:
 class NiPoint3
 {
 public:
-    void NiPoint3_SaveBinary_NiStream(NiStream& stream);   // writes the point
+    void NiPoint3_SaveBinary(NiStream& stream);   // writes the point
 
     float x;
     float y;
@@ -256,7 +256,7 @@ public:
 void NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_SaveBinary(NiStream& stream)
 {
     NiBSplineInterpolator::NiBSplineInterpolator_SaveBinary(stream);
-    value.NiPoint3_SaveBinary_NiStream(stream);
+    value.NiPoint3_SaveBinary(stream);
     stream.ostr->Write(&handle, sizeof(handle));
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_SaveBinary
@@ -289,19 +289,19 @@ enum MEM_CONTEXT : int
     kBSplinePoint3Interpolator = 0x74
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -364,7 +364,7 @@ NiObject* NiBSplinePoint3Interpolator::CreateObject()
 }   // namespace ns_NiBSplinePoint3Interpolator_CreateObject
 
 // @f4 0x141c38f00
-namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData {
+namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData {
 extern void* NiBSplinePoint3Interpolator_vftable[]; // ??_7NiBSplinePoint3Interpolator@@6B@
 
 struct NiBSplinePoint3Interpolator;
@@ -373,7 +373,7 @@ void NiBSplineInterpolator_ctor(NiBSplinePoint3Interpolator* object, void* data,
 // src: RTTI
 struct NiBSplinePoint3Interpolator
 {
-    NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(void* data, uint32_t handle, void* basis); // constructor
+    NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiBSplineData(void* data, uint32_t handle, void* basis); // constructor
 
     void**   vtable; // 0x00
     uint8_t  unk08[0x28];
@@ -392,7 +392,7 @@ struct NiBSplinePoint3Interpolator
     uint32_t handle; // 0x3c
 };
 
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(void* data, uint32_t h, void* basis)
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData(void* data, uint32_t h, void* basis)
 {
     NiBSplineInterpolator_ctor(this, data, basis);
     vtable = NiBSplinePoint3Interpolator_vftable;
@@ -400,7 +400,7 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpo
     handle = h;
     return this;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData
+}   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData
 
 // @f4 0x141c38f50
 namespace ns_NiBSplinePoint3Interpolator_ctor_NiPoint3 {
@@ -706,59 +706,59 @@ const NiRTTI* NiBSplinePoint3Interpolator::GetRTTI() const
 }   // namespace ns_NiBSplinePoint3Interpolator_GetRTTI
 
 // @f4 0x141c39230
-namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBSplinePoint3Interpolator_Update {
+void NiInterpolator_Update();
 
-void NiBSplinePoint3Interpolator_Update_float_NiObjectNET_float(void)
+void NiBSplinePoint3Interpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBSplinePoint3Interpolator_Update
 
 // @f4 0x141c39240
-namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBSplinePoint3Interpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBSplinePoint3Interpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBSplinePoint3Interpolator_Update_NiColorA
 
 // @f4 0x141c39250
-namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBSplinePoint3Interpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBSplinePoint3Interpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBSplinePoint3Interpolator_Update_NiQuatTransform
 
 // @f4 0x141c39260
-namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBSplinePoint3Interpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBSplinePoint3Interpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBSplinePoint3Interpolator_Update_NiQuaternion
 
 // @f4 0x141c39270
-namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBSplinePoint3Interpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBSplinePoint3Interpolator_Update_float_NiObjectNET_bool(void)
+void NiBSplinePoint3Interpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBSplinePoint3Interpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBSplinePoint3Interpolator_Update_bool
 
 // @f4 0x142af1720
 namespace ns_init_NiBSplinePoint3Interpolator_ms_RTTI {

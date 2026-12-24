@@ -23,11 +23,11 @@ void hkStringMap_void_hkContainerHeapAllocator_getCapacity(void)
 
 // @f4 0x141ac5360
 namespace ns_hkStringMap_void_hkContainerHeapAllocator_getIterator {
-void hkCachedHashMap_getIterator_hkStringMap();
+void hkCachedHashMap_getIterator_hkContainerHeapAllocator();
 
 void hkStringMap_void_hkContainerHeapAllocator_getIterator(void)
 {
-    hkCachedHashMap_getIterator_hkStringMap();
+    hkCachedHashMap_getIterator_hkContainerHeapAllocator();
     return;
 }
 }   // namespace ns_hkStringMap_void_hkContainerHeapAllocator_getIterator

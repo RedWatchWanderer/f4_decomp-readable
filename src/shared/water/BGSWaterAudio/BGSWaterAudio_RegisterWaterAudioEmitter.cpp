@@ -307,11 +307,11 @@ enum MEM_CONTEXT
 {
     MEM_CONTEXT_WaterAudio = 0x2f
 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 struct AutoMemContext
 {
-    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS_2) { etMemContextS_2 = aeContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+    explicit AutoMemContext(MEM_CONTEXT aeContext) : iOldMemContext(etMemContextS) { etMemContextS = aeContext; }
+    ~AutoMemContext() { etMemContextS = iOldMemContext; }
     const MEM_CONTEXT iOldMemContext;
 };
 class BGSWaterAudio : public BSTSingletonSDM<BGSWaterAudio, BSTSingletonSDMOpStaticBuffer>

@@ -12,20 +12,20 @@
 #include "BSTArray.h"
 
 // @f4 0x140f51e40
-namespace ns_lambda_3917b636_operator_call_CustomPackage {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CustomPackage_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CustomPackage(unsigned int* apValue, void** appObject)
+bool CustomPackage_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CustomPackage
+}   // namespace ns_CustomPackage_lambda_3917b636_operator_call
 
 // @f4 0x140f51e90
-namespace ns_lambda_4b841932_operator_call_CustomPackage {
+namespace ns_CustomPackage_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -33,23 +33,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_CustomPackage(void* context, ManagedObject* const& object)
+bool CustomPackage_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CustomPackage
+}   // namespace ns_CustomPackage_lambda_4b841932_operator_call
 
 // @f4 0x140f51ee0
 namespace ns_CustomActorPackageData_ctor {
@@ -163,7 +163,7 @@ struct VersionSink
     volatile unsigned int value;
 };
 
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 unsigned char TESForm_IsCreated(void*);
 void BGSPackageDataList_SaveGame(void*, void*, void*);
@@ -206,7 +206,7 @@ void CustomActorPackageData_SaveGame(char* thisPtr, Buffer* buffer)
     }
     else
     {
-        BGSSaveGameBuffer_SaveString(buffer, (const char*)string_2, 0);
+        BGSSaveGameBuffer_SaveString(buffer, (const char*)str_empty, 0);
     }
 }
 }   // namespace ns_CustomActorPackageData_SaveGame
@@ -283,7 +283,7 @@ struct InitLoadGameData
     TESPackage* package;  // 0x08
 };
 
-extern const char string_858[];
+extern const char str_Resetting_out_of_date_exec_state_data_fr[];
 
 void* LinkedNode_GetFinalValue(LinkedNode* node);
 void SaveGameWarning(const char* fmt, ...);
@@ -314,7 +314,7 @@ void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, InitLoadG
             if (!((AcceptStateFn)value->vtable->fn[17])(value, self->execState))
             {
                 uint32_t formID = package->formID;
-                SaveGameWarning(string_858,
+                SaveGameWarning(str_Resetting_out_of_date_exec_state_data_fr,
                                 ((GetFormNameFn)package->vtable->fn[58])(package), formID);
                 BGSProcedureTreeExecStateFactory::DestroySafe(self->execState);
                 self->execState = 0;
@@ -388,8 +388,8 @@ public:
 };
 
 class CustomPackageRegistry;
-CustomPackageRegistry* BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();                                          // the handler registry
-CustomPackageHandler* BSTFactoryManager_GetFactory_BGSPackageProcedureSDM(CustomPackageRegistry* registry, void* key);  // finds the handler for a key
+CustomPackageRegistry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                          // the handler registry
+CustomPackageHandler* BSTFactoryManager_GetFactory_IProcedureTreeExecState(CustomPackageRegistry* registry, void* key);  // finds the handler for a key
 
 // src: RTTI (.?AVCustomActorPackageData@@); fields from this function
 struct CustomActorPackageDataView {
@@ -404,7 +404,7 @@ void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageDataView* 
     CustomPackageObject* object = data->object;
     if (object) {
         void* key = object->v05();
-        CustomPackageHandler* handler = BSTFactoryManager_GetFactory_BGSPackageProcedureSDM(BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM(), key);
+        CustomPackageHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
         if (handler) {
             handler->v02(object);
         }
@@ -414,59 +414,59 @@ void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageDataView* 
 }   // namespace ns_CustomActorPackageData_ClearProcedureExecState
 
 // @f4 0x140f52410
-namespace ns_lambda_d0851694_operator_call {
+namespace ns_CustomPackage_lambda_d0851694_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_d0851694_operator_call(Target** slot)
+int CustomPackage_lambda_d0851694_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_d0851694_operator_call
+}   // namespace ns_CustomPackage_lambda_d0851694_operator_call
 
 // @f4 0x140f52440
-namespace ns_lambda_82631637_operator_call {
+namespace ns_CustomPackage_lambda_82631637_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_82631637_operator_call(Target** slot)
+int CustomPackage_lambda_82631637_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_82631637_operator_call
+}   // namespace ns_CustomPackage_lambda_82631637_operator_call
 
 // @f4 0x140f52470
-namespace ns_lambda_9f491239_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CustomPackage_lambda_9f491239_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_9f491239_operator_call(unsigned int* apValue, void** appObject)
+bool CustomPackage_lambda_9f491239_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_9f491239_operator_call
+}   // namespace ns_CustomPackage_lambda_9f491239_operator_call
 
 // @f4 0x140f524f0
-namespace ns_lambda_07d9a14d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CustomPackage_lambda_07d9a14d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_07d9a14d_operator_call(unsigned int* apValue, void** appObject)
+bool CustomPackage_lambda_07d9a14d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_07d9a14d_operator_call
+}   // namespace ns_CustomPackage_lambda_07d9a14d_operator_call
 
 // @f4 0x140f52580
-namespace ns_lambda_6d721d22_operator_call {
+namespace ns_CustomPackage_lambda_6d721d22_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -474,26 +474,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6d721d22_operator_call(void* context, ManagedObject* const& object)
+bool CustomPackage_lambda_6d721d22_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6d721d22_operator_call
+}   // namespace ns_CustomPackage_lambda_6d721d22_operator_call
 
 // @f4 0x140f525d0
-namespace ns_lambda_6d721d22_helper_func_cdecl {
+namespace ns_CustomPackage_lambda_6d721d22_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -501,51 +501,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_6d721d22_helper_func_cdecl(ManagedObject* const& object)
+bool CustomPackage_lambda_6d721d22_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_6d721d22_helper_func_cdecl
+}   // namespace ns_CustomPackage_lambda_6d721d22_helper_func_cdecl
 
 // @f4 0x140f52650
-namespace ns_lambda_c50e543d_operator_call {
+namespace ns_CustomPackage_lambda_c50e543d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_c50e543d_operator_call(void*, void** handle)
+bool CustomPackage_lambda_c50e543d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_c50e543d_operator_call
+}   // namespace ns_CustomPackage_lambda_c50e543d_operator_call
 
 // @f4 0x140f52670
-namespace ns_lambda_c50e543d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CustomPackage_lambda_c50e543d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_c50e543d_helper_func_cdecl(void* entry)
+bool CustomPackage_lambda_c50e543d_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_c50e543d_helper_func_cdecl
+}   // namespace ns_CustomPackage_lambda_c50e543d_helper_func_cdecl
 
 // @f4 0x140f526e0
-namespace ns_lambda_ba67d884_operator_call {
+namespace ns_CustomPackage_lambda_ba67d884_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -563,28 +563,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_ba67d884_operator_call(TypeMatcher* matcher, Form** slot)
+int CustomPackage_lambda_ba67d884_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_ba67d884_operator_call
+}   // namespace ns_CustomPackage_lambda_ba67d884_operator_call
 
 // @f4 0x140f52720
-namespace ns_lambda_705d8f51_operator_call {
+namespace ns_CustomPackage_lambda_705d8f51_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_705d8f51_operator_call(void* apArg1)
+int CustomPackage_lambda_705d8f51_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_705d8f51_operator_call
+}   // namespace ns_CustomPackage_lambda_705d8f51_operator_call
 
 // @f4 0x140f52760
-namespace ns_lambda_f1ff24dc_operator_call {
+namespace ns_CustomPackage_lambda_f1ff24dc_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -614,11 +614,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_f1ff24dc_operator_call(Functor* self, Form** form)
+uint32_t CustomPackage_lambda_f1ff24dc_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_f1ff24dc_operator_call
+}   // namespace ns_CustomPackage_lambda_f1ff24dc_operator_call
 
 // @f4 0x140f52790
 namespace ns_CustomActorPackageData_scalar_deleting_dtor {
@@ -686,48 +686,48 @@ unsigned int TESCustomPackageData_QVersion(UnkObject* self) {
 }   // namespace ns_TESCustomPackageData_QVersion
 
 // @f4 0x142ab1920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage
 
 // @f4 0x142ab1930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage
 
 // @f4 0x142ab1940
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage
 
 // @f4 0x142ab1950
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage
 
 // @f4 0x142ab1960
 namespace ns_init_DEG_15_CustomPackage {
@@ -755,11 +755,11 @@ void init_DEG_1_CustomPackage()
 // @f4 0x142ab19a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage {
 extern unsigned char EmptyIdentifierSC_CustomPackage[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CustomPackage, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CustomPackage, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CustomPackage
 
@@ -775,37 +775,37 @@ void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDeter
 }   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_CustomPackage
 
 // @f4 0x142be6630
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CustomPackage
 
 // @f4 0x142be6640
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CustomPackage
 
 // @f4 0x142be6650
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CustomPackage
 
 // @f4 0x142be6660
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CustomPackage_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CustomPackage

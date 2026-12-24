@@ -975,7 +975,7 @@ public:
     return *this;
   }
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
   NiPoint3A() {}
@@ -1112,12 +1112,12 @@ public:
   NiPoint3 Location;
   float fAngle;
   CombatAcquireObject()
-      : Object(0, 0), fRadius(-1.0f), Location(NiPoint3_ZERO_2),
+      : Object(0, 0), fRadius(-1.0f), Location(NiPoint3_ZERO),
         fAngle(-3.402823466e+38f) {}
   CombatAcquireObject(const ObjectHandle &ahRef, float afRadius,
                       const BGSObjectInstance &arObject)
       : hRef(ahRef), Object(arObject), fRadius(afRadius),
-        Location(NiPoint3_ZERO_2), fAngle(-3.402823466e+38f) {}
+        Location(NiPoint3_ZERO), fAngle(-3.402823466e+38f) {}
   bool IsValid() const { return hRef.value != 0; }
 };
 
@@ -1181,13 +1181,13 @@ public:
   T &operator[](unsigned i) const { return begin()[i]; }
 };
 extern void BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_dtor(void *self) throw();
-extern void FindObjectIterator_ctor_TESBoundObject_TESObjectREFR_NiPoint3_float(void *self, TESForm *apForm, TESObjectREFR *apRef,
+extern void FindObjectIterator_ctor_TESBoundObject(void *self, TESForm *apForm, TESObjectREFR *apRef,
                           const NiPoint3 &arLocation, float afRadius) throw();
 class FindObjectIterator {
 public:
   __forceinline FindObjectIterator(TESForm *apForm, TESObjectREFR *apRef,
                                    const NiPoint3 &arLocation, float afRadius) {
-    FindObjectIterator_ctor_TESBoundObject_TESObjectREFR_NiPoint3_float(this, apForm, apRef, arLocation, afRadius);
+    FindObjectIterator_ctor_TESBoundObject(this, apForm, apRef, arLocation, afRadius);
   }
   ~FindObjectIterator() throw() { BSTArray_FindObjectIterator_ObjectData_BSScrapArrayAllocator_dtor(&ObjectArray); }
   char iteratorState[0x20];
@@ -1239,7 +1239,7 @@ public:
   };
   class ObjectArrayT : public BSTArrayHeapAllocator, public BSTArrayBase {
   public:
-    unsigned BSTArray_Add_CombatAcquireObject_CombatAcquireObject_float(CombatAcquireObject aP0, CombatAcquireObject aP1,
+    unsigned BSTArray_Add_CombatBehaviorFindObject(CombatAcquireObject aP0, CombatAcquireObject aP1,
                            float aP2) throw();
   };
   ObjectArrayT ObjectArray;
@@ -1333,6 +1333,6 @@ void CombatBehaviorFindObject::EvaluateWeapon(
     return;
   CombatAcquireObject weaponItem(apWeaponRef->GetHandle(),
                                  apWeaponRef->GetModelBoundXYSize(), arWeapon);
-  ObjectArray.BSTArray_Add_CombatAcquireObject_CombatAcquireObject_float(weaponItem, ammoItem, score);
+  ObjectArray.BSTArray_Add_CombatBehaviorFindObject(weaponItem, ammoItem, score);
 }
 }   // namespace ns_CombatBehaviorFindObject_EvaluateWeapon

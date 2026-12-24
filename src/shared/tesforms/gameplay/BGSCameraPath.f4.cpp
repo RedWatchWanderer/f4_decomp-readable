@@ -41,7 +41,7 @@ public:
     char formState[0x100d];
     bool isLoading;
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSCameraPathManager* pCameraPathManager;
 extern void BSSimpleList_BGSCameraShot_dtor(BSSimpleList<BGSCameraShot*>* self);
 class BGSCameraPath : public TESForm {
@@ -59,7 +59,7 @@ public:
 BGSCameraPath::~BGSCameraPath()
 {
     BGSCameraPath_ClearData(this);
-    if (!BSTSingletonSDMBase_pinstanceS_17->isLoading) {
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->isLoading) {
         BGSCameraPath* parent = pParentPath;
         if (parent) {
             if (parent->pChildPaths)
@@ -181,7 +181,7 @@ public:
 // src: PC_PDB_2019 0x14049fd10 (BGSCameraPathManager singleton pointer)
 extern BGSCameraPathManager* pCameraPathManager;
 // src: PC_PDB_2019 (TLS allocation tag)
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // src: PC_PDB_2019 0x140153690 TESForm::GetFile
 TESFile* TESForm_GetFile(const TESForm* self, int aiIndex);
@@ -193,10 +193,10 @@ TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 struct AllocationTagScope {
     int previous;
     AllocationTagScope(int tag) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = tag;
+        previous = etMemContextS;
+        etMemContextS = tag;
     }
-    ~AllocationTagScope() { etMemContextS_2 = previous; }
+    ~AllocationTagScope() { etMemContextS = previous; }
 };
 
 bool BGSCameraPath::InitParents(bool abForcePrevOnNext)
@@ -317,11 +317,11 @@ public:
     BGSCameraPath *pPrevPath;
     void FixNextPaths(NiFormArray *apArray);
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 7; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 7; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 extern void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void *self);
 extern void NiFormArray_InsertFormAt(NiFormArray *self, unsigned aiIndex, TESForm *apForm);
@@ -421,8 +421,8 @@ public:
 
 class TESObjectREFR;
 class TESCondition { void* head; };
-extern bool TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(TESCondition const*, TESObjectREFR*, TESObjectREFR*);
-extern unsigned BSRandom_UnsignedInt_u_int(unsigned);
+extern bool TESCondition_IsTrue_TESObjectREFR(TESCondition const*, TESObjectREFR*, TESObjectREFR*);
+extern unsigned BSRandom_UnsignedInt_uint(unsigned);
 class TESForm {
 public:
     virtual ~TESForm();
@@ -456,7 +456,7 @@ public:
 // src: PC_PDB_2019 0x1404a0420
 BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) {
     BGSCameraPath* result = 0;
-    if (!IsDeleted() && TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(&Conditions, apActionRef, apTargetRef)) {
+    if (!IsDeleted() && TESCondition_IsTrue_TESObjectREFR(&Conditions, apActionRef, apTargetRef)) {
         if ((data & 0x80) || !IsEmpty(ShotList))
             result = this;
         unsigned count = pChildPaths ? pChildPaths->count : 0;
@@ -468,7 +468,7 @@ BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(TESObjectREFR* apActionRef, TE
                 CameraPathsA.append(i);
             if ((data & 0x40) && CameraPathsA.size() > 1) {
                 for (unsigned i = CameraPathsA.size() - 1; i > 0; --i) {
-                    unsigned j = BSRandom_UnsignedInt_u_int(i + 1);
+                    unsigned j = BSRandom_UnsignedInt_uint(i + 1);
                     unsigned& a = CameraPathsA[i];
                     unsigned& b = CameraPathsA[j];
                     unsigned tmp = a;
@@ -485,7 +485,7 @@ BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(TESObjectREFR* apActionRef, TE
                     ShotNode* node = &descendant->ShotList;
                     while (node && !IsEmpty(*node)) {
                         BGSCameraShot* shot = node->m_item;
-                        if (shot && TESCondition_IsTrue_TESObjectREFR_TESObjectREFR(&shot->Conditions, apActionRef, apTargetRef))
+                        if (shot && TESCondition_IsTrue_TESObjectREFR(&shot->Conditions, apActionRef, apTargetRef))
                             break;
                         node = node->m_pkNext;
                     }

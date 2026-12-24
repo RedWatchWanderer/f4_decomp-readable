@@ -40,8 +40,8 @@ ImageCreator::ImageCreator(TextureManager* textureManager)
 // @f4 0x1422fcc80
 namespace ns_Scaleform_GFx_ImageFileHandlerRegistry_ctor {
 // vftables of GFx::ImageFileHandlerRegistry (State part, Render::ImageFileHandlerRegistry part)
-extern const void* const Scaleform_GFx_ImageFileHandlerRegistry_vftable[];
-extern const void* const Scaleform_GFx_ImageFileHandlerRegistry_vftable_2[];
+extern const void* const Scaleform_GFx_ImageFileHandlerRegistry_vftable_State[];
+extern const void* const Scaleform_GFx_ImageFileHandlerRegistry_vftable_Render[];
 
 namespace Scaleform
 {
@@ -128,7 +128,7 @@ namespace Scaleform
             StateType SType;
         };
 
-        // The game's vftables for this class (Scaleform_GFx_ImageFileHandlerRegistry_vftable / Scaleform_GFx_ImageFileHandlerRegistry_vftable_2) have no
+        // The game's vftables for this class (Scaleform_GFx_ImageFileHandlerRegistry_vftable_State / Scaleform_GFx_ImageFileHandlerRegistry_vftable_Render) have no
         // symbol-map names, so the ctor stores them by hand.
         class __declspec(novtable) ImageFileHandlerRegistry : public State, public Render::ImageFileHandlerRegistry
         {
@@ -145,8 +145,8 @@ namespace Scaleform
         // src: PC_PDB_2019 0x1422fcc80
         ImageFileHandlerRegistry::ImageFileHandlerRegistry(InitType init) : State(State_ImageFileHandlerRegistry), Render::ImageFileHandlerRegistry(0)
         {
-            *reinterpret_cast<const void* const**>(static_cast<State*>(this)) = Scaleform_GFx_ImageFileHandlerRegistry_vftable;
-            *reinterpret_cast<const void* const**>(static_cast<Render::ImageFileHandlerRegistry*>(this)) = Scaleform_GFx_ImageFileHandlerRegistry_vftable_2;
+            *reinterpret_cast<const void* const**>(static_cast<State*>(this)) = Scaleform_GFx_ImageFileHandlerRegistry_vftable_State;
+            *reinterpret_cast<const void* const**>(static_cast<Render::ImageFileHandlerRegistry*>(this)) = Scaleform_GFx_ImageFileHandlerRegistry_vftable_Render;
             switch (init)
             {
             case InitDefault:

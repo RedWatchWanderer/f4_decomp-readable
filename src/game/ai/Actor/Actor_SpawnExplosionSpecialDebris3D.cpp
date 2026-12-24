@@ -204,8 +204,8 @@ public:
 };
 
 extern const NiPoint3 NiPoint3_UNIT_ALL;   // NiPoint3::UNIT_ALL
-extern char BSTScatterTableKernel_deadbeef_38;
-extern char BSTScatterTableKernel_deadbeef_39;
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern NiObjectNET::CopyType NiObjectNET_ms_eCopyType;   // NiObjectNET::ms_eCopyType
 extern char NiObjectNET_ms_cAppendCharacter;   // NiObjectNET::ms_cAppendCharacter
 
@@ -218,12 +218,12 @@ public:
         m_kCloneMap.scatterTable.unknown004 = 0;
         m_kCloneMap.scatterTable.unknown008 = 0;
         m_kCloneMap.scatterTable.unknown00c = 0;
-        m_kCloneMap.scatterTable.unknown010 = &BSTScatterTableKernel_deadbeef_38;
+        m_kCloneMap.scatterTable.unknown010 = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
         m_kCloneMap.scatterTable.unknown020 = 0;
         m_kProcessMap.scatterTable.unknown004 = 0;
         m_kProcessMap.scatterTable.unknown008 = 0;
         m_kProcessMap.scatterTable.unknown00c = 0;
-        m_kProcessMap.scatterTable.unknown010 = &BSTScatterTableKernel_deadbeef_39;
+        m_kProcessMap.scatterTable.unknown010 = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
         m_kProcessMap.scatterTable.unknown020 = 0;
         m_eCopyType = NiObjectNET_ms_eCopyType;
         m_cAppendChar = NiObjectNET_ms_cAppendCharacter;

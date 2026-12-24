@@ -53,7 +53,7 @@ struct Point3 {
     return Point3(x - v.x, y - v.y, z - v.z);
   }
 };
-extern const Point3 NiPoint3_ZERO_2;
+extern const Point3 NiPoint3_ZERO;
 struct __declspec(align(16)) BoundVector {
   float x, y, z, w;
   __m128 packed() const { return _mm_load_ps(&x); }
@@ -65,7 +65,7 @@ struct NiBound {
     int radiusBits;
   };
   NiBound()
-      : center(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y, NiPoint3_ZERO_2.z),
+      : center(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
         radiusBits(0) {}
 };
 struct BSMultiBoundShape;

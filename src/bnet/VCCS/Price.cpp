@@ -10,7 +10,7 @@
 // @f4 0x142622850
 namespace ns_bnet_VCCS_Price_dtor {
 // Destructor of a bnet object: resets an optional member (0x630, engaged flag at 0x708), destroys the member at
-// 0x118 (bnet_impl_FixedVector_dtor_11) and frees the buffer at 0x20 with the bnet free.
+// 0x118 (bnet_impl_FixedVector_dtor_AssociatedMedia) and frees the buffer at 0x20 with the bnet free.
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* p); // bnet free
 
 struct Buffer
@@ -32,8 +32,8 @@ struct Buffer
 
 struct Member118
 {
-    ~Member118() { bnet_impl_FixedVector_dtor_11(this); }
-    static void bnet_impl_FixedVector_dtor_11(Member118* self); // destructor body
+    ~Member118() { bnet_impl_FixedVector_dtor_AssociatedMedia(this); }
+    static void bnet_impl_FixedVector_dtor_AssociatedMedia(Member118* self); // destructor body
     char data[0x518];
 };
 
@@ -74,7 +74,7 @@ void bnet_VCCS_Price_dtor(Object* p)
 }   // namespace ns_bnet_VCCS_Price_dtor
 
 // @f4 0x14268f600
-namespace ns_bnet_VCCS_Price_ctor_bnet_VCCS_Price {
+namespace ns_bnet_VCCS_Price_ctor {
 // src: reasoned name from the inline character buffer and its allocation state
 // The heap block of a string, freed when copying the text fails.
 struct StringAllocation
@@ -105,14 +105,14 @@ private:
     char inlineText[200];
 };
 
-void bnet_impl_detail_FixedString_Append_52(InlineString* destination, const char* text, size_t length);
+void bnet_impl_detail_FixedString_Append_200_uint64(InlineString* destination, const char* text, size_t length);
 
 inline InlineString::InlineString(const InlineString& source)
     : length(0)
 {
     inlineText[0] = 0;
     block.end = block.begin;
-    bnet_impl_detail_FixedString_Append_52(this, source.Data(), source.length);
+    bnet_impl_detail_FixedString_Append_200_uint64(this, source.Data(), source.length);
 }
 
 // src: reasoned name from the inline storage and allocation state
@@ -139,12 +139,12 @@ private:
     std::aligned_storage<0x4f8, 8>::type inlineRecords;
 };
 
-void bnet_impl_FixedVector_operator_assign_7(InlineRecordArray* destination, const InlineRecordArray* source);
+void bnet_impl_FixedVector_operator_assign_AssociatedMedia(InlineRecordArray* destination, const InlineRecordArray* source);
 
 inline InlineRecordArray::InlineRecordArray(const InlineRecordArray& source)
     : count(0)
 {
-    bnet_impl_FixedVector_operator_assign_7(this, &source);
+    bnet_impl_FixedVector_operator_assign_AssociatedMedia(this, &source);
 }
 
 // src: reasoned name from the string record copy constructor
@@ -214,7 +214,7 @@ RequestRecord::RequestRecord(const RequestRecord& source)
       details(source.details)
 {
 }
-}   // namespace ns_bnet_VCCS_Price_ctor_bnet_VCCS_Price
+}   // namespace ns_bnet_VCCS_Price_ctor
 
 // @f4 0x142690aa0
 namespace ns_bnet_VCCS_Price_operator_assign {
@@ -222,8 +222,8 @@ struct BNetString;
 struct SubPayload;
 struct StringRecord;
 
-void bnet_impl_detail_FixedString_Append_52(BNetString* self, const char* str, size_t len);
-void bnet_impl_FixedVector_operator_assign_7(SubPayload* self, const SubPayload* rhs);
+void bnet_impl_detail_FixedString_Append_200_uint64(BNetString* self, const char* str, size_t len);
+void bnet_impl_FixedVector_operator_assign_AssociatedMedia(SubPayload* self, const SubPayload* rhs);
 void bnet_VCCS_Currency_Info_operator_assign(StringRecord* self, const StringRecord* rhs);
 void bnet_VCCS_Currency_Info_dtor(StringRecord* self);
 
@@ -242,7 +242,7 @@ struct BNetString {
         uiLength = 0;
         szInline[0] = '\0';
         pHeapEnd = pHeapBegin;
-        bnet_impl_detail_FixedString_Append_52(this, rhs.Data(), rhs.uiLength);
+        bnet_impl_detail_FixedString_Append_200_uint64(this, rhs.Data(), rhs.uiLength);
     }
 };
 
@@ -250,7 +250,7 @@ struct SubPayload {
     uint8_t storage[0x518];
 
     void Assign(const SubPayload& rhs) {
-        bnet_impl_FixedVector_operator_assign_7(this, &rhs);
+        bnet_impl_FixedVector_operator_assign_AssociatedMedia(this, &rhs);
     }
 };
 
@@ -314,7 +314,7 @@ UgcRecord& UgcRecord::bnet_VCCS_Price_operator_assign(const UgcRecord& rhs) {
 }   // namespace ns_bnet_VCCS_Price_operator_assign
 
 // @f4 0x1426a99b0
-namespace ns_bnet_VCCS_Price_ctor_void {
+namespace ns_bnet_VCCS_Price_ctor_2 {
 // The large object being cleared.  src: reasoned name
 struct LargeObject
 {
@@ -341,7 +341,7 @@ struct LargeObject
 };
 
 // src: reasoned name — clears every member of the object.
-LargeObject* bnet_VCCS_Price_ctor_void(LargeObject* self)
+LargeObject* bnet_VCCS_Price_ctor_2(LargeObject* self)
 {
     self->m_uField00 = 0;
     self->m_pField08 = NULL;
@@ -365,4 +365,4 @@ LargeObject* bnet_VCCS_Price_ctor_void(LargeObject* self)
     self->m_bField708 = 0;
     return self;
 }
-}   // namespace ns_bnet_VCCS_Price_ctor_void
+}   // namespace ns_bnet_VCCS_Price_ctor_2

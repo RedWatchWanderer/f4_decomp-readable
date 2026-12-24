@@ -141,7 +141,7 @@ extern void* Scaleform_RefCountWeakSupportImpl_vftable;
 extern void* Scaleform_RefCountNTSImplCore_vftable;
 extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void operator_delete_void(void* block);
+extern "C" void operator_delete_BGSAIWorldLocation(void* block);
 
 namespace Scaleform {
 
@@ -172,7 +172,7 @@ void* RefCountWeakSupportImpl::Scaleform_RefCountWeakSupportImpl_scalar_deleting
     }
     vtable = &Scaleform_RefCountNTSImplCore_vftable;
     if (flags & 1) {
-        operator_delete_void(this);
+        operator_delete_BGSAIWorldLocation(this);
     }
     return this;
 }

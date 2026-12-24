@@ -4,8 +4,8 @@
 
 // @f4 0x141b32360
 namespace ns_BSMouseDevice_ctor {
-extern char BSTScatterTableKernel_deadbeef_358;
-extern int8_t BSTScatterTableKernel_deadbeef_359;
+extern char BSTScatterTableKernel_deadbeef_BSInputDevice;
+extern int8_t BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
 extern uint64_t MouseMapString;
 extern void* __restrict BSMouseDevice_vftable;
 
@@ -15,7 +15,7 @@ struct Stream {
     Stream() {}
 };
 
-void NiMemStream_ctor_void_u_int64(Stream*, const void*, uint32_t) throw();
+void NiMemStream_ctor_uint64(Stream*, const void*, uint32_t) throw();
 void BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(void*, Stream*);
 void NiMemStream_dtor(Stream*) throw();
 struct BSMouseDevice {
@@ -47,10 +47,10 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
 
       ((uint64_t*)&self->f1c)[0] = 0;
       (&self->f08)[0] = 0x1;
-      (&self->f28)[0] = &BSTScatterTableKernel_deadbeef_358;
+      (&self->f28)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
       (&self->f24)[0] = 0;
       (&self->f38)[0] = 0;
-      (&self->f58)[0] = &BSTScatterTableKernel_deadbeef_359;
+      (&self->f58)[0] = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
       ((uint64_t*)&self->f4c)[0] = 0;
       ((uint32_t*)&self->f54)[0] = 0;
       (&self->f68)[0] = 0;
@@ -59,7 +59,7 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
       auto t1 = (void**)self;
       (((((t1)))))[0] = &BSMouseDevice_vftable;
 
-      NiMemStream_ctor_void_u_int64(&s, &MouseMapString, 0x9cu);
+      NiMemStream_ctor_uint64(&s, &MouseMapString, 0x9cu);
       BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, &s);
       NiMemStream_dtor(&s);
     }
@@ -74,8 +74,8 @@ extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice(void* p);
+    void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
+    void BSTScatterTableBase_dtor_BSInputDevice(void* p);
     void MemoryManager_UpdateInitState(void* a, void* b);
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
@@ -90,8 +90,8 @@ struct Obj {
 Obj* BSMouseDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
-    BSTScatterTableBase_dtor_BSGamepadDevice_2(&self->m48);
-    BSTScatterTableBase_dtor_BSGamepadDevice(&self->m18);
+    BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
+    BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

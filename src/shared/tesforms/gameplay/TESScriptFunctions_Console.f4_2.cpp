@@ -1,542 +1,811 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "MemoryManager.h"
-#include "NiRefObject.h"
-#include <new>
+#include "TESObjectREFR.h"
 #include "BSTArray.h"
-#include "TESForm.h"
 #include <intrin.h>
+#include <new>
+#include "BSSpinLock.h"
 
-// @f4 0x140520230
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_Script_SetTargetRefractionFire {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x140528520
+namespace ns_Script_CallPapyrusFunction {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-template<class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-    typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> Functor;
+// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class BSScrapArrayAllocator {
 public:
-    explicit BSScrapArray(unsigned count) { InitialReserve(Functor(this), count, sizeof(T)); }
-    ~BSScrapArray() {
-        if (data) {
-            Deallocate();
-            size = 0;
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
+};
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// The BSTArrayBase constructor, destructor and InitialReserve.  src: f4decomp_symbols.json
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+    BSFixedString& operator=(const char* apString);
+
+    const char* pData;
+};
+
+// A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
+class Unknown_StringArray {
+public:
+    explicit Unknown_StringArray(uint32_t auiCount)
+    {
+        BSTArrayBase_ctor(&base);
+        base.size = 0;
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = &allocator;
+        bool reserved = BSTArrayBase_InitialReserve(&base, functor, auiCount, sizeof(BSFixedString));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (reserved) {
+            BSFixedString* item = static_cast<BSFixedString*>(allocator.pBuffer);
+            for (uint32_t i = 0; i < auiCount; ++i) {
+                if (item) {
+                    new (item) BSFixedString();
+                }
+                ++item;
+            }
+            base.size = auiCount;
         }
     }
-    void Add(T object) {
-        unsigned index = AddUninitialized(Functor(this), capacity, sizeof(T));
-        new (static_cast<T*>(data) + index) T(object);
+    ~Unknown_StringArray()
+    {
+        if (allocator.pBuffer) {
+            BSFixedString* item = static_cast<BSFixedString*>(allocator.pBuffer);
+            uint32_t count = base.size;
+            for (uint32_t i = 0; i < count; ++i) {
+                item->~BSFixedString();
+                ++item;
+            }
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
     }
-};
 
-class NiNode;
-class BSTriShape;
-class NiObject {
-public:
-    struct VTable {
-        void* beforeIsNode[6];
-        NiNode* (*IsNode)(NiObject*);
-        void* beforeIsTriShape[3];
-        BSTriShape* (*IsTriShape)(NiObject*);
-    };
-    const VTable* methods;
-};
-class NiAVObject : public NiObject {
-public:
-    char sceneState[0x100];
-    unsigned long long m_uFlags;
-    bool TestFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
-    char renderState[0x10];
-};
-class NiNode : public NiAVObject {
-public:
-    struct Children {
-        void* allocator;
-        NiAVObject** data;
-    } m_kChildren;
-    void DetachAllChildren();
-};
-class TESObjectREFR {
-public:
-    struct VTable {
-        void* beforeGet3D[140];
-        NiAVObject* (*Get3D)(TESObjectREFR*);
-    };
-    const VTable* methods;
-};
-class BSShaderUtil {
-public:
-    static void CombineObjects(NiNode*, BSScrapArray<BSTriShape*>&, unsigned, bool, unsigned);
-};
+    BSFixedString& operator[](uint32_t auiIndex) { return static_cast<BSFixedString*>(allocator.pBuffer)[auiIndex]; }
 
-class NiStream {
-public:
-    NiStream();
-    virtual ~NiStream();
-    void InsertObject(NiObject*);
-    char streamState[0x6f8 - 8];
+    BSScrapArrayAllocator allocator;
+    BSTArrayBase base;
 };
-
-extern void BSTScatterTableBase_dtor_TESScriptFunctions_Console(void* table);
-struct BSStreamObjectRefMap {
-    void* traits;
-    char table[0x30];
-    ~BSStreamObjectRefMap() { BSTScatterTableBase_dtor_TESScriptFunctions_Console(table); }
-    static void operator delete(void* object) { MemoryManager::Instance().Deallocate(object, false); }
-};
-template<class T> struct NiPointer {
-    T* m_pObject;
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
-};
-class BSStream : public NiStream {
-public:
-    BSStream() { pObjectRefMap = 0; }
-    virtual ~BSStream() { delete pObjectRefMap; pObjectRefMap = 0; }
-    virtual bool Save(const char* apFileName);
-    BSStreamObjectRefMap* pObjectRefMap;
-    NiPointer<NiRefObject> spNodeReferences;
-};
-extern bool bon_TESScriptFunctions_Console;
 
 struct SCRIPT_PARAMETER;
 class ScriptLocals;
+
+// A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
 class Script {
 public:
-    static bool SetTargetRefractionFire(const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*,
-                                        Script*, ScriptLocals*, float&, unsigned&);
+    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, uint32_t& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, ...);
+    static bool CallGlobalPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset);
+    static bool CallPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset);
 };
 
-// src: PC_PDB_2019 0x140520230
-bool Script::SetTargetRefractionFire(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-    TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
-    float& afReturnValue, unsigned& auiOffset) {
-    if (apRefObject) {
-        BSScrapArray<BSTriShape*> apShapes(4);
-        NiAVObject* root = apRefObject->methods->Get3D(apRefObject);
-        NiNode* node = root->TestFlag(14) ? root->methods->IsNode(root) : 0;
-        for (unsigned i = 0; i < 4; ++i) {
-            NiAVObject* child = node->m_kChildren.data[i];
-            apShapes.Add(child->methods->IsTriShape(child));
-        }
-        node->DetachAllChildren();
-        BSShaderUtil::CombineObjects(node, apShapes, 4, true, 0);
-        BSStream s;
-        s.InsertObject(node);
-        s.Save("Data\\Meshes\\TestSave.nif");
-        bon_TESScriptFunctions_Console = !bon_TESScriptFunctions_Console;
-    }
-    return true;
-}
-}   // namespace ns_Script_SetTargetRefractionFire
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
-
-// @f4 0x140535cb0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_b72aea2c_operator_call {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-namespace BSContainer {
-    enum ForEachResult {
-        kStop = 0,
-        kContinue = 1
-    };
-}
-
-// The game's BSTArray over the scrap heap: the allocator, then the count.
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+// The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
+class ConsoleLog {
 public:
-    BSScrapArray(uint32_t auiInitialCount)
+    void PrintLine(const char* apFormat, ...);
+};
+
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+
+// The handle policy of the script virtual machine.  src: PC_PDB_2019 BSScript::IObjectHandlePolicy
+class Unknown_HandlePolicy {
+public:
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void Unk28();
+    virtual uint64_t EmptyHandle();
+    virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject);
+};
+
+// The script virtual machine, an intrusively ref-counted object.  src: PC_PDB_2019 BSScript::IVirtualMachine
+class Unknown_VirtualMachine {
+public:
+    virtual ~Unknown_VirtualMachine();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void Unk058();
+    virtual void Unk060();
+    virtual void Unk068();
+    virtual void Unk070();
+    virtual void Unk078();
+    virtual void Unk080();
+    virtual void Unk088();
+    virtual void Unk090();
+    virtual void Unk098();
+    virtual void Unk0a0();
+    virtual void Unk0a8();
+    virtual void Unk0b0();
+    virtual void Unk0b8();
+    virtual void Unk0c0();
+    virtual void Unk0c8();
+    virtual void Unk0d0();
+    virtual void Unk0d8();
+    virtual void Unk0e0();
+    virtual void Unk0e8();
+    virtual void Unk0f0();
+    virtual void Unk0f8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual void Unk170();
+    virtual void Unk178();
+    virtual void Unk180();
+    virtual void Unk188();
+    virtual void Unk190();
+    virtual Unknown_HandlePolicy& GetObjectHandlePolicy();
+
+    uint32_t uiRefCount;
+};
+
+// BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>.
+class Unknown_VMPtr {
+public:
+    Unknown_VMPtr(Unknown_VirtualMachine* apObject) : pObject(nullptr)
     {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        InitialReserve(functor, auiInitialCount, sizeof(T));
+        if (apObject) {
+            pObject = apObject;
+            _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount));
+        }
     }
-    ~BSScrapArray()
+    ~Unknown_VMPtr()
     {
-        if (QBuffer()) {
-            T* pItem = static_cast<T*>(QBuffer());
-            uint32_t uiCount = size;
-            for (uint32_t i = 0; i < uiCount; ++i) {
-                pItem->~T();
-                ++pItem;
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0) {
+            delete pObject;
+        }
+    }
+
+    Unknown_VirtualMachine* operator->() const { return pObject; }
+
+    Unknown_VirtualMachine* pObject;
+};
+
+// The game's script machine holder; its virtual machine at 0xb0.  src: PC_PDB_2019 GameVM
+struct Unknown_GameVM {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    Unknown_VirtualMachine* spVirtualMachine;
+};
+
+extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+
+// Calls a global papyrus function by its "script.function" name.  src: PC_PDB_2019 0x140533d20
+// (`anonymous namespace'::DispatchPapyrusFunction)
+bool DispatchPapyrusFunction(uint64_t aHandle, const char* const apCurParamString, const Unknown_StringArray& arParams, const Script* const apScript, const ScriptLocals* const apScriptLocals);
+
+// src: PC_PDB_2019 0x140528520
+bool Script::CallPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
+{
+    char papyrusFunctionAndScriptName[512] = "";
+    char papyrusArgs[10][512] = { "", "", "", "", "", "", "", "", "", "" };
+    bool result = false;
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, papyrusFunctionAndScriptName,
+            papyrusArgs[0], papyrusArgs[1], papyrusArgs[2], papyrusArgs[3], papyrusArgs[4], papyrusArgs[5], papyrusArgs[6], papyrusArgs[7], papyrusArgs[8], papyrusArgs[9])) {
+        if (apRefObject && papyrusFunctionAndScriptName[0] != '\0') {
+            Unknown_StringArray kparams(10);
+            for (uint32_t i = 0; i < 10; ++i) {
+                kparams[i] = papyrusArgs[i];
             }
-            BSScrapArrayAllocator::Deallocate();
-            size = 0;
+            Unknown_VMPtr spvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVirtualMachine);
+            result = DispatchPapyrusFunction(spvm->GetObjectHandlePolicy().GetHandleForObject(apRefObject->cFormType, apRefObject), papyrusFunctionAndScriptName, kparams, apScript, apScriptLocals);
+        } else {
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No reference selected or no function given");
         }
     }
-    void push_back(const T& aItem)
-    {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        uint32_t uiIndex = AddUninitialized(functor, QAllocSize(), sizeof(T));
-        if (uiIndex != 0xFFFFFFFF) {
-            T* pSlot = static_cast<T*>(QBuffer()) + uiIndex;
-            if (pSlot)
-                new (pSlot) T(aItem);
-        }
-    }
-};
-
-template <unsigned int N>
-class BSStaticStringT {
-public:
-    ~BSStaticStringT()
-    {
-        if (pString)
-            pString = 0;
-    }
-
-    char cBuffer[N];
-    char* pString;
-    uint32_t uiLength;
-};
-
-class BSHandleRefObject : public NiRefObject {
-public:
-    uint32_t GetIndex() const { return m_uiRefCount >> 11; }
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRef()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& aPtr) : m_pObject(aPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRef();
-        m_pObject = aPtr.m_pObject;
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRef();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject) {
-            if (apObject)
-                apObject->IncRef();
-            T* pOld = m_pObject;
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRef();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-template <int INDEX_BITS, int AGE_BITS>
-class BSUntypedPointerHandle {
-public:
-    uint32_t iHandle;
-};
-
-template <class T, class HANDLE = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public HANDLE {
-};
-
-class HandleManager;
-
-template <class T, class MANAGER>
-class BSPointerHandleManagerInterface {
-public:
-    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointerOut);
-};
-
-class BSTEventSinkBase {
-public:
-    virtual ~BSTEventSinkBase();
-};
-
-class IAnimationStreamWrite;
-
-namespace {
-    class ForceReloadLoadingTask;
+    return result;
 }
+}   // namespace ns_Script_CallPapyrusFunction
 
-class IAnimationGraphManagerHolder {
+// @f4 0x1405288f0
+namespace ns_Script_CallQuestPapyrusFunction {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class BSScrapArrayAllocator {
 public:
-    virtual ~IAnimationGraphManagerHolder();
-    bool HasAnimationGraphManager() const;
-    bool SaveAnimationGraphManager(IAnimationStreamWrite& arStream, bool abSaveState) const;
-protected:
-    void ClearAnimationGraphManager();
-    friend class ForceReloadLoadingTask;
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
-class BGSLoadGameSubBuffer;
-class ExtraDataList {
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// The BSTArrayBase constructor, destructor and InitialReserve.  src: f4decomp_symbols.json
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
+class BSFixedString {
 public:
-    void SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer);
+    BSFixedString();
+    ~BSFixedString();
+    BSFixedString& operator=(const char* apString);
+
+    const char* pData;
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSinkBase {
+// A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
+class Unknown_StringArray {
 public:
-    virtual void unresolved_vfunc_74();
-    virtual void unresolved_vfunc_75();
-    virtual void unresolved_vfunc_76();
-    virtual void unresolved_vfunc_77();
-    virtual void unresolved_vfunc_78();
-    virtual void unresolved_vfunc_79();
-    virtual void unresolved_vfunc_80();
-    virtual void unresolved_vfunc_81();
-    virtual void unresolved_vfunc_82();
-    virtual void unresolved_vfunc_83();
-    virtual void unresolved_vfunc_84();
-    virtual void unresolved_vfunc_85();
-    virtual void unresolved_vfunc_86();
-    virtual void unresolved_vfunc_87();
-    virtual void unresolved_vfunc_88();
-    virtual void unresolved_vfunc_89();
-    virtual void unresolved_vfunc_90();
-    virtual void unresolved_vfunc_91();
-    virtual void unresolved_vfunc_92();
-    virtual void unresolved_vfunc_93();
-    virtual void unresolved_vfunc_94();
-    virtual void unresolved_vfunc_95();
-    virtual void unresolved_vfunc_96();
-    virtual void unresolved_vfunc_97();
-    virtual void unresolved_vfunc_98();
-    virtual void unresolved_vfunc_99();
-    virtual void unresolved_vfunc_100();
-    virtual void unresolved_vfunc_101();
-    virtual void unresolved_vfunc_102();
-    virtual void unresolved_vfunc_103();
-    virtual void unresolved_vfunc_104();
-    virtual void unresolved_vfunc_105();
-    virtual void unresolved_vfunc_106();
-    virtual void unresolved_vfunc_107();
-    virtual void unresolved_vfunc_108();
-    virtual void unresolved_vfunc_109();
-    virtual void unresolved_vfunc_110();
-    virtual void unresolved_vfunc_111();
-    virtual void unresolved_vfunc_112();
-    virtual void unresolved_vfunc_113();
-    virtual void unresolved_vfunc_114();
-    virtual void unresolved_vfunc_115();
-    virtual void unresolved_vfunc_116();
-    virtual void unresolved_vfunc_117();
-    virtual void unresolved_vfunc_118();
-    virtual void unresolved_vfunc_119();
-    virtual void unresolved_vfunc_120();
-    virtual void unresolved_vfunc_121();
-    virtual void unresolved_vfunc_122();
-    virtual void unresolved_vfunc_123();
-    virtual void unresolved_vfunc_124();
-    virtual void unresolved_vfunc_125();
-    virtual void unresolved_vfunc_126();
-    virtual void unresolved_vfunc_127();
-    virtual void unresolved_vfunc_128();
-    virtual void unresolved_vfunc_129();
-    virtual void unresolved_vfunc_130();
-    virtual void unresolved_vfunc_131();
-    virtual void unresolved_vfunc_132();
-    virtual void unresolved_vfunc_133();
-    virtual void unresolved_vfunc_134();
-    virtual void unresolved_vfunc_135();
-    virtual void unresolved_vfunc_136();
-    virtual void unresolved_vfunc_137();
-    virtual void unresolved_vfunc_138();
-    virtual void unresolved_vfunc_139();
-    virtual void unresolved_vfunc_140();
-    virtual void unresolved_vfunc_141();
-    virtual void unresolved_vfunc_142();
-    // slot 143 (+0x478): fills the animation graph project paths to load for this reference
-    virtual bool GetAnimationGraphProjects(bool abForceDefault, BSScrapArray<BSStaticStringT<260> >& arProjects);
-
-    BSTEventSinkBase* pAnimGraphEventSink;      // 0x38
-    BSTEventSinkBase* pInventoryEventSink;      // 0x40
-    IAnimationGraphManagerHolder animGraphHolder;   // 0x48
-    void* pKeywordFormBase;                     // 0x50
-    void* pActorValueOwner;                     // 0x58
-    uint8_t cReferenceData[0xa0];               // 0x60
-    ExtraDataList* pExtraList;                  // 0x100
-};
-
-class Actor : public TESObjectREFR {
-};
-uint32_t Actor_GetProcessLevel(const Actor* apActor);
-
-class BGSChangeFlags {
-public:
-    BGSChangeFlags(uint32_t auiFlags) : uiFlags(auiFlags) {}
-    uint32_t uiFlags;
-};
-
-class BGSSaveGameBuffer {
-public:
-    virtual ~BGSSaveGameBuffer();
-
-    char* pBuffer;                  // 0x8
-    uint32_t uiBufferSize;          // 0x10
-    uint32_t uiBufferPosition;      // 0x14
-};
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    void SetHeader(uint32_t auiFormID, BGSChangeFlags aChangeFlags, ENUM_FORM_ID aeFormType, uint8_t acVersion);
-
-    uint32_t uiFormID;              // 0x18
-    uint32_t uiChangeFlags;         // 0x1c
-    uint32_t uiDataLength;          // 0x20
-    TESForm* pForm;                 // 0x28
-};
-
-class BGSSaveLoadManager {
-public:
-    uint8_t GetMinorVersion();
-};
-extern BGSSaveLoadManager* pSaveLoadManager_2;
-
-class BGSLoadGameSubBuffer {
-public:
-    BGSLoadGameSubBuffer(BGSSaveFormBuffer& arBuffer);
-
-    char* pBuffer;
-};
-
-class IAnimationStreamWrite {
-public:
-    virtual ~IAnimationStreamWrite();
-};
-
-class AnimationStreamSaveGame : public IAnimationStreamWrite {
-public:
-    AnimationStreamSaveGame(BGSSaveFormBuffer& arBuffer) : rBuffer(arBuffer) {}
-    virtual ~AnimationStreamSaveGame();
-
-    BGSSaveFormBuffer& rBuffer;
-};
-
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 3
-};
-
-class QueuedFile {
-public:
-    virtual ~QueuedFile();
-    __forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-    void IncRef() { _InterlockedIncrement(&iRefCount); }
-
-    uint8_t cTaskData[0x28];        // 0x8
-    long iRefCount;                 // 0x30
-    uint8_t cFileData[0x2c];        // 0x34
-};
-
-namespace BSResource {
-    class IEntryDB {
-    public:
-        class PostFlushNotify {
-        public:
-            virtual ~PostFlushNotify();
-        };
-    };
-}
-
-class IAnimationGraphManagerLoadingTask : public QueuedFile, public BSResource::IEntryDB::PostFlushNotify {
-protected:
-    IAnimationGraphManagerLoadingTask(const BSScrapArray<BSStaticStringT<260> >& arProjects, IO_TASK_PRIORITY aePriority);
-public:
-    virtual ~IAnimationGraphManagerLoadingTask();
-
-    uint8_t cLoadData[0x2b0];       // 0x68
-};
-
-namespace {
-    class ForceReloadLoadingTask : public IAnimationGraphManagerLoadingTask {
-    public:
-        ForceReloadLoadingTask(const BSScrapArray<BSStaticStringT<260> >& arProjects, Actor* apActor)
-            : IAnimationGraphManagerLoadingTask(arProjects, IO_TASK_PRIORITY_LOW), pActor(apActor)
-        {
-            apActor->animGraphHolder.ClearAnimationGraphManager();
+    explicit Unknown_StringArray(uint32_t auiCount)
+    {
+        BSTArrayBase_ctor(&base);
+        base.size = 0;
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = &allocator;
+        bool reserved = BSTArrayBase_InitialReserve(&base, functor, auiCount, sizeof(BSFixedString));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (reserved) {
+            BSFixedString* item = static_cast<BSFixedString*>(allocator.pBuffer);
+            for (uint32_t i = 0; i < auiCount; ++i) {
+                if (item) {
+                    new (item) BSFixedString();
+                }
+                ++item;
+            }
+            base.size = auiCount;
         }
-        virtual ~ForceReloadLoadingTask();
+    }
+    ~Unknown_StringArray()
+    {
+        if (allocator.pBuffer) {
+            BSFixedString* item = static_cast<BSFixedString*>(allocator.pBuffer);
+            uint32_t count = base.size;
+            for (uint32_t i = 0; i < count; ++i) {
+                item->~BSFixedString();
+                ++item;
+            }
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
 
-        Actor* pActor;              // 0x318
-    };
-}
+    BSFixedString& operator[](uint32_t auiIndex) { return static_cast<BSFixedString*>(allocator.pBuffer)[auiIndex]; }
 
-// One slot of the handle manager's table: the in-use and age bits, and the object.
-struct HandleEntry {
-    uint32_t iBits;
-    BSHandleRefObject* pPointer;
+    BSScrapArrayAllocator allocator;
+    BSTArrayBase base;
 };
-extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-// @f4-second-body 0x140023740
-template <class T, class MANAGER>
-bool BSPointerHandleManagerInterface<T, MANAGER>::GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointerOut)
+struct SCRIPT_PARAMETER;
+class TESObjectREFR;
+class ScriptLocals;
+
+// A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
+class Script {
+public:
+    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, uint32_t& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, ...);
+    static bool CallQuestPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset);
+};
+
+// The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
+class ConsoleLog {
+public:
+    void PrintLine(const char* apFormat, ...);
+};
+
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+
+// The handle policy of the script virtual machine.  src: PC_PDB_2019 BSScript::IObjectHandlePolicy
+class Unknown_HandlePolicy {
+public:
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void Unk28();
+    virtual uint64_t EmptyHandle();
+    virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject);
+};
+
+// The script virtual machine, an intrusively ref-counted object.  src: PC_PDB_2019 BSScript::IVirtualMachine
+class Unknown_VirtualMachine {
+public:
+    virtual ~Unknown_VirtualMachine();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void Unk058();
+    virtual void Unk060();
+    virtual void Unk068();
+    virtual void Unk070();
+    virtual void Unk078();
+    virtual void Unk080();
+    virtual void Unk088();
+    virtual void Unk090();
+    virtual void Unk098();
+    virtual void Unk0a0();
+    virtual void Unk0a8();
+    virtual void Unk0b0();
+    virtual void Unk0b8();
+    virtual void Unk0c0();
+    virtual void Unk0c8();
+    virtual void Unk0d0();
+    virtual void Unk0d8();
+    virtual void Unk0e0();
+    virtual void Unk0e8();
+    virtual void Unk0f0();
+    virtual void Unk0f8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual void Unk170();
+    virtual void Unk178();
+    virtual void Unk180();
+    virtual void Unk188();
+    virtual void Unk190();
+    virtual Unknown_HandlePolicy& GetObjectHandlePolicy();
+
+    uint32_t uiRefCount;
+};
+
+// BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>.
+class Unknown_VMPtr {
+public:
+    Unknown_VMPtr(Unknown_VirtualMachine* apObject) : pObject(nullptr)
+    {
+        if (apObject) {
+            pObject = apObject;
+            _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount));
+        }
+    }
+    ~Unknown_VMPtr()
+    {
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0) {
+            delete pObject;
+        }
+    }
+
+    Unknown_VirtualMachine* operator->() const { return pObject; }
+
+    Unknown_VirtualMachine* pObject;
+};
+
+// The game's script machine holder; its virtual machine at 0xb0.  src: PC_PDB_2019 GameVM
+struct Unknown_GameVM {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    Unknown_VirtualMachine* spVirtualMachine;
+};
+
+extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+
+// Calls a global papyrus function by its "script.function" name.  src: PC_PDB_2019 0x140533d20
+// (`anonymous namespace'::DispatchPapyrusFunction)
+bool DispatchPapyrusFunction(uint64_t aHandle, const char* const apCurParamString, const Unknown_StringArray& arParams, const Script* const apScript, const ScriptLocals* const apScriptLocals);
+
+// A quest form; its form type byte at 0x1a.  src: PC_PDB_2019 TESForm
+class Unknown_Quest {
+public:
+    virtual ~Unknown_Quest();
+
+    void* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+};
+
+// src: PC_PDB_2019 0x1405288f0
+bool Script::CallQuestPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    uint32_t uiHandle = arHandle.iHandle;
-    if (uiHandle) {
-        uint32_t uiIndex = uiHandle & 0x1FFFFF;
-        uint32_t uiAge = uiHandle & 0x3E00000;
-        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arSmartPointerOut = static_cast<T*>(rEntry.pPointer);
-        if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge || arSmartPointerOut->GetIndex() != uiIndex) {
-            arHandle.iHandle = 0;
-            arSmartPointerOut = 0;
+    Unknown_Quest* pquest = nullptr;
+    char papyrusFunctionAndScriptName[512] = "";
+    char papyrusArgs[10][512] = { "", "", "", "", "", "", "", "", "", "" };
+    bool result = false;
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pquest, papyrusFunctionAndScriptName,
+            papyrusArgs[0], papyrusArgs[1], papyrusArgs[2], papyrusArgs[3], papyrusArgs[4], papyrusArgs[5], papyrusArgs[6], papyrusArgs[7], papyrusArgs[8], papyrusArgs[9])) {
+        if (pquest && papyrusFunctionAndScriptName[0] != '\0') {
+            Unknown_StringArray kparams(10);
+            for (uint32_t i = 0; i < 10; ++i) {
+                kparams[i] = papyrusArgs[i];
+            }
+            Unknown_VMPtr spvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVirtualMachine);
+            result = DispatchPapyrusFunction(spvm->GetObjectHandlePolicy().GetHandleForObject(pquest->formType, pquest), papyrusFunctionAndScriptName, kparams, apScript, apScriptLocals);
+        } else {
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No quest or function given");
         }
-    } else {
-        arSmartPointerOut = 0;
     }
-    return arSmartPointerOut != 0;
+    return result;
 }
+}   // namespace ns_Script_CallQuestPapyrusFunction
 
-// The closure of the console command's lambda: everything is captured by reference.
-struct ForceReloadAnimationsSaver {
-    BGSSaveFormBuffer& rSaveBuffer;
-    BSScrapArray<ForceReloadLoadingTask*>& rTasks;
-    BSScrapArray<NiPointer<Actor> >& rActors;
+// @f4 0x140528cd0
+namespace ns_Script_CallGlobalPapyrusFunction {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-    BSContainer::ForEachResult operator()(BSPointerHandle<Actor>& arhActorHandle) const;
+// The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class BSScrapArrayAllocator {
+public:
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
+    void Deallocate();
+
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
-// src: PC_PDB_2019 0x140535cb0
-BSContainer::ForEachResult ForceReloadAnimationsSaver::operator()(BSPointerHandle<Actor>& arhActorHandle) const
-{
-    NiPointer<Actor> spactor;
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arhActorHandle, spactor);
-    if (spactor && Actor_GetProcessLevel(spactor) <= 1 && spactor->animGraphHolder.HasAnimationGraphManager()) {
-        rSaveBuffer.uiBufferPosition = 0;
-        ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(spactor->cFormType);
-        const BGSChangeFlags& changeFlags = BGSChangeFlags(0);
-        uint32_t uiFormID = spactor->iFormID;
-        rSaveBuffer.SetHeader(uiFormID, changeFlags, eFormType, pSaveLoadManager_2->GetMinorVersion());
-        rSaveBuffer.pForm = spactor;
-        AnimationStreamSaveGame saveStream(rSaveBuffer);
-        spactor->animGraphHolder.SaveAnimationGraphManager(saveStream, true);
-        BSScrapArray<BSStaticStringT<260> > projectsToLoad(2);
-        if (spactor->GetAnimationGraphProjects(false, projectsToLoad)) {
-            BGSLoadGameSubBuffer subBuffer(rSaveBuffer);
-            spactor->pExtraList->SetSavedAnimation(subBuffer);
-            ForceReloadLoadingTask* ptask = new ForceReloadLoadingTask(projectsToLoad, spactor);
-            ptask->IncRef();
-            rTasks.push_back(ptask);
-            rActors.push_back(spactor);
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSScrapArrayAllocator* allocator;
+};
+
+// The BSTArrayBase constructor, destructor and InitialReserve.  src: f4decomp_symbols.json
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+    BSFixedString& operator=(const char* apString);
+
+    const char* pData;
+};
+
+// A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
+class Unknown_StringArray {
+public:
+    explicit Unknown_StringArray(uint32_t auiCount)
+    {
+        BSTArrayBase_ctor(&base);
+        base.size = 0;
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = &allocator;
+        bool reserved = BSTArrayBase_InitialReserve(&base, functor, auiCount, sizeof(BSFixedString));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (reserved) {
+            BSFixedString* item = static_cast<BSFixedString*>(allocator.pBuffer);
+            for (uint32_t i = 0; i < auiCount; ++i) {
+                if (item) {
+                    new (item) BSFixedString();
+                }
+                ++item;
+            }
+            base.size = auiCount;
         }
     }
-    return BSContainer::kContinue;
+    ~Unknown_StringArray()
+    {
+        if (allocator.pBuffer) {
+            BSFixedString* item = static_cast<BSFixedString*>(allocator.pBuffer);
+            uint32_t count = base.size;
+            for (uint32_t i = 0; i < count; ++i) {
+                item->~BSFixedString();
+                ++item;
+            }
+            allocator.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
+
+    BSFixedString& operator[](uint32_t auiIndex) { return static_cast<BSFixedString*>(allocator.pBuffer)[auiIndex]; }
+
+    BSScrapArrayAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct SCRIPT_PARAMETER;
+class TESObjectREFR;
+class ScriptLocals;
+
+// A script.  src: PC_PDB_2019 Script, f4decomp_symbols.json
+class Script {
+public:
+    static bool ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, uint32_t& auiOffset, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, ...);
+    static bool CallGlobalPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset);
+};
+
+// The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
+class ConsoleLog {
+public:
+    void PrintLine(const char* apFormat, ...);
+};
+
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+
+// The handle policy of the script virtual machine.  src: PC_PDB_2019 BSScript::IObjectHandlePolicy
+class Unknown_HandlePolicy {
+public:
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual void Unk20();
+    virtual void Unk28();
+    virtual uint64_t EmptyHandle();
+};
+
+// The script virtual machine, an intrusively ref-counted object.  src: PC_PDB_2019 BSScript::IVirtualMachine
+class Unknown_VirtualMachine {
+public:
+    virtual ~Unknown_VirtualMachine();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void Unk058();
+    virtual void Unk060();
+    virtual void Unk068();
+    virtual void Unk070();
+    virtual void Unk078();
+    virtual void Unk080();
+    virtual void Unk088();
+    virtual void Unk090();
+    virtual void Unk098();
+    virtual void Unk0a0();
+    virtual void Unk0a8();
+    virtual void Unk0b0();
+    virtual void Unk0b8();
+    virtual void Unk0c0();
+    virtual void Unk0c8();
+    virtual void Unk0d0();
+    virtual void Unk0d8();
+    virtual void Unk0e0();
+    virtual void Unk0e8();
+    virtual void Unk0f0();
+    virtual void Unk0f8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual void Unk170();
+    virtual void Unk178();
+    virtual void Unk180();
+    virtual void Unk188();
+    virtual void Unk190();
+    virtual Unknown_HandlePolicy& GetObjectHandlePolicy();
+
+    uint32_t uiRefCount;
+};
+
+// BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>.
+class Unknown_VMPtr {
+public:
+    Unknown_VMPtr(Unknown_VirtualMachine* apObject) : pObject(nullptr)
+    {
+        if (apObject) {
+            pObject = apObject;
+            _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount));
+        }
+    }
+    ~Unknown_VMPtr()
+    {
+        if (pObject && _InterlockedDecrement(reinterpret_cast<long*>(&pObject->uiRefCount)) == 0) {
+            delete pObject;
+        }
+    }
+
+    Unknown_VirtualMachine* operator->() const { return pObject; }
+
+    Unknown_VirtualMachine* pObject;
+};
+
+// The game's script machine holder; its virtual machine at 0xb0.  src: PC_PDB_2019 GameVM
+struct Unknown_GameVM {
+    uint64_t unk00[22];
+    Unknown_VirtualMachine* spVirtualMachine;
+};
+
+extern Unknown_GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
+
+// Calls a global papyrus function by its "script.function" name.  src: PC_PDB_2019 0x140533d20
+// (`anonymous namespace'::DispatchPapyrusFunction)
+bool DispatchPapyrusFunction(uint64_t aHandle, const char* const apCurParamString, const Unknown_StringArray& arParams, const Script* const apScript, const ScriptLocals* const apScriptLocals);
+
+// src: PC_PDB_2019 0x140528cd0
+bool Script::CallGlobalPapyrusFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
+{
+    char papyrusFunctionAndScriptName[512] = "";
+    char papyrusArgs[10][512] = { "", "", "", "", "", "", "", "", "", "" };
+    bool result = false;
+    if (ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, papyrusFunctionAndScriptName,
+            papyrusArgs[0], papyrusArgs[1], papyrusArgs[2], papyrusArgs[3], papyrusArgs[4], papyrusArgs[5], papyrusArgs[6], papyrusArgs[7], papyrusArgs[8], papyrusArgs[9])) {
+        if (papyrusFunctionAndScriptName[0] != '\0') {
+            Unknown_StringArray kparams(10);
+            for (uint32_t i = 0; i < 10; ++i) {
+                kparams[i] = papyrusArgs[i];
+            }
+            Unknown_VMPtr spvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVirtualMachine);
+            result = DispatchPapyrusFunction(spvm->GetObjectHandlePolicy().EmptyHandle(), papyrusFunctionAndScriptName, kparams, apScript, apScriptLocals);
+        } else {
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("No function given");
+        }
+    }
+    return result;
 }
-}   // namespace ns_lambda_b72aea2c_operator_call
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_Script_CallGlobalPapyrusFunction
+
+// @f4 0x14053c6c0
+namespace ns_UIMessageQueue_AddMessage_ConsoleData {
+template <uint32_t Size>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity;
+    union {
+        void* heapData;
+        char localData[Size];
+    };
+};
+
+struct Object {
+    virtual ~Object();
+};
+
+struct SmallArray {
+    BSTSmallArrayHeapAllocator<512> allocator;
+    BSTArrayBase base;
+};
+
+struct Container {
+    char field_000[8];
+    SmallArray array;
+    BSSpinLock lock;
+};
+
+void BSSpinLock_Lock(BSSpinLock* lock, int spin);
+void UIMessage_SetMenuAndType(Object* object, void* source, int count);
+
+struct SpinLockGuard {
+    BSSpinLock* lock;
+    SpinLockGuard(BSSpinLock* target) : lock(target) { BSSpinLock_Lock(lock, 0); }
+    ~SpinLockGuard()
+    {
+        if (lock) {
+            lock->Unlock();
+        }
+    }
+};
+
+// Hands an object to a helper, then appends it to the container's array under the lock.
+void UIMessageQueue_AddMessage_ConsoleData(Container* self, void* source, int count, Object** objectSlot)
+{
+    SpinLockGuard guard(&self->lock);
+    UIMessage_SetMenuAndType(*objectSlot, source, count);
+    Object* object = *objectSlot;
+    *objectSlot = 0;
+    SmallArray* array = &self->array;
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
+    Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);
+    Object** slot = &data[index];
+    if (slot)
+        *slot = object;
+    else if (object)
+        delete object;
+}
+}   // namespace ns_UIMessageQueue_AddMessage_ConsoleData

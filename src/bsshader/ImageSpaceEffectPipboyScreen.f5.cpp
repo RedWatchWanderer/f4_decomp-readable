@@ -11,7 +11,7 @@ SettingT<INISettingCollection> fPAEffectColorG("fPAEffectColorG:Pipboy", 0.82f);
 
 // @f4 0x142b4ebf0
 namespace ns_init_fPAEffectColorR {
-extern __declspec(thread) uint32_t etMemContextS_2; // per-thread memory context id
+extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
 
 class StaticObjectRegistry
 {
@@ -21,7 +21,7 @@ public:
 };
 
 extern StaticObjectRegistry* SettingT_INISettingCollection_pCollection;
-extern char fPAEffectColorR_2[];
+extern char fPAEffectColorR[];
 
 void SettingT_INISettingCollection_InitCollection();
 void DestroyINISetting_fPAEffectColorR_Pipboy();
@@ -31,11 +31,11 @@ int atexit_atonexit(void (*function)());
 // src: STRING "fPAEffectColorR:Pipboy" (the setting's key, at setting+0x10); collection INISettingCollection
 void InitINISetting_fPAEffectColorR_Pipboy()
 {
-    uint32_t savedContext = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t savedContext = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Register(fPAEffectColorR_2);
-    etMemContextS_2 = savedContext;
+    SettingT_INISettingCollection_pCollection->Register(fPAEffectColorR);
+    etMemContextS = savedContext;
     atexit_atonexit(DestroyINISetting_fPAEffectColorR_Pipboy);
 }
 }   // namespace ns_init_fPAEffectColorR

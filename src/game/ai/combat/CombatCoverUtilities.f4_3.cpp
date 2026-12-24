@@ -132,7 +132,7 @@ public:
     }
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern float fCombatCoverMantleHeightDeltaAbove_uValue_str;
 extern float fCombatCoverMantleHeightDeltaBelow_uValue_str;
 
@@ -429,7 +429,7 @@ public:
     BSPathingLocation MakePathingLocation(const NiPoint3& arLocation, TESObjectREFR* apRef);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 namespace CombatCoverActorUtilities
 {
@@ -450,7 +450,7 @@ bool CombatCoverActorUtilities::CalculateMantleLocation(Actor* apActor, BSPathin
     {
         if (spcurrentCoverLocation->IsLowCover() || (spcurrentCoverLocation->uiFlags & 0x60))
         {
-            NiPoint3 mantleTranslation = NiPoint3_ZERO_2;
+            NiPoint3 mantleTranslation = NiPoint3_ZERO;
             CombatAnimation mantleAnimation(apActor, CombatAnimation::ANIM_MANTLE);
             if (mantleAnimation.Check() && mantleAnimation.GetTranslation(mantleTranslation))
             {
@@ -465,7 +465,7 @@ bool CombatCoverActorUtilities::CalculateMantleLocation(Actor* apActor, BSPathin
                     float fHeading = rEdge.GetHeading();
                     BSUtilities::RotateVector(mantleTranslation, -fHeading, 2);
                     FindTriangleForLocationTraversableFilter filter(apActor->GetTraversalFlags(), 0.0f, fCombatCoverMantleHeightDeltaBelow_uValue_str);
-                    BSPathingLocation mantleLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(
+                    BSPathingLocation mantleLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(
                         apActor->Location + NiPoint3A(mantleTranslation), apActor);
                     if (mantleLocation.ResolveNavMeshLocation(filter)
                         && !(apActor->Location.z - mantleLocation.Location.z >= fCombatCoverMantleHeightDeltaAbove_uValue_str))

@@ -14,7 +14,7 @@
 #include "Setting.h"
 
 // @f4 0x141307f50
-namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent_BSTEventSource_TESPerkEntryRunEvent {
+namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
 class BSFixedString {
   const char *data;
 
@@ -32,24 +32,24 @@ enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnEntryRunEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
 public:
   AutoMemContext(MEM_CONTEXT ctx, bool, const char *, int)
-      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-    etMemContextS_2 = ctx;
+      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(void *);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct FunctionMethods;
 struct FunctionBody {
   FunctionMethods *methods;
@@ -58,7 +58,7 @@ struct FunctionMethods {
   void *callMethods[4];
   void (*Delete)(FunctionBody *, bool);
 };
-extern FunctionMethods std_Func_impl_vftable_71, std_Func_impl_vftable_70;
+extern FunctionMethods std_Func_impl_vftable_lambda_443487bc, std_Func_impl_vftable_lambda_74a5677d;
 class GameVM;
 namespace GameScript {
 class FragmentEventHandler;
@@ -86,7 +86,7 @@ public:
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return static_cast<T *>(
-        ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
+        ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
   }
   void deallocate(T *, size_t);
 };
@@ -104,10 +104,10 @@ public:
 struct EventArguments;
 struct QuestSetter;
 static inline FunctionMethods *tableOf(const EventArguments &) {
-  return &std_Func_impl_vftable_71;
+  return &std_Func_impl_vftable_lambda_443487bc;
 }
 static inline FunctionMethods *tableOf(const Captures &) {
-  return &std_Func_impl_vftable_70;
+  return &std_Func_impl_vftable_lambda_74a5677d;
 }
 template <class F> struct BoundFunction {
   union {
@@ -241,10 +241,10 @@ FragmentEventHandler::ProcessEvent(const TESPerkEntryRunEvent &aEvt,
   return kContinue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent_BSTEventSource_TESPerkEntryRunEvent
+}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent
 
 // @f4 0x1413081b0
-namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent_BSTEventSource_TESQuestStageEvent {
+namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent {
 class BSFixedString {
   const char *data;
 
@@ -264,17 +264,17 @@ enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnStageSetEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
 public:
   AutoMemContext(MEM_CONTEXT ctx, bool, const char *, int)
-      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-    etMemContextS_2 = ctx;
+      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 struct FunctionMethods;
 struct FunctionBody {
@@ -284,7 +284,7 @@ struct FunctionMethods {
   void *callMethods[4];
   void (*Delete)(FunctionBody *, bool);
 };
-extern FunctionMethods std_Func_impl_vftable_21, std_Func_impl_vftable_72;
+extern FunctionMethods std_Func_impl_vftable_Callable_fun_BSScrapArray, std_Func_impl_vftable_lambda_eaa26a7c;
 class GameVM;
 namespace BSScript {
 class Variable;
@@ -304,17 +304,17 @@ struct QuestStageArguments {
   bool operator()(EventArray &) const;
 };
 static inline FunctionMethods *tableOf(const ArgumentFiller &) {
-  return &std_Func_impl_vftable_21;
+  return &std_Func_impl_vftable_Callable_fun_BSScrapArray;
 }
 static inline FunctionMethods *tableOf(const QuestStageArguments &) {
-  return &std_Func_impl_vftable_72;
+  return &std_Func_impl_vftable_lambda_eaa26a7c;
 }
 class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(void *);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:
   template <class U> struct rebind {
@@ -328,7 +328,7 @@ public:
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return static_cast<T *>(
-        ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
+        ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
   }
   void deallocate(T *, size_t);
 };
@@ -454,10 +454,10 @@ FragmentEventHandler::ProcessEvent(const TESQuestStageEvent &aEvt,
   return kContinue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent_BSTEventSource_TESQuestStageEvent
+}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESQuestStageEvent
 
 // @f4 0x1413083a0
-namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent_BSTEventSource_TESSceneActionEvent {
+namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent {
 class BSFixedString {
   const char *data;
 
@@ -488,24 +488,24 @@ public:
 };
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnActionEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
 public:
   AutoMemContext(MEM_CONTEXT ctx, bool, const char *, int)
-      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-    etMemContextS_2 = ctx;
+      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(void *);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct FunctionMethods;
 struct FunctionBody {
   FunctionMethods *methods;
@@ -514,7 +514,7 @@ struct FunctionMethods {
   void *callMethods[4];
   void (*Delete)(FunctionBody *, bool);
 };
-extern FunctionMethods std_Func_impl_vftable_75, std_Func_impl_vftable_74, std_Func_impl_vftable_73;
+extern FunctionMethods std_Func_impl_vftable_lambda_c7271046, std_Func_impl_vftable_lambda_672a9e28, std_Func_impl_vftable_lambda_53c4cd4f;
 class GameVM;
 namespace GameScript {
 class FragmentEventHandler;
@@ -542,7 +542,7 @@ public:
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return static_cast<T *>(
-        ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
+        ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
   }
   void deallocate(T *, size_t);
 };
@@ -560,13 +560,13 @@ public:
 struct EventArguments;
 struct QuestSetter;
 static inline FunctionMethods *tableOf(const EventArguments &) {
-  return &std_Func_impl_vftable_74;
+  return &std_Func_impl_vftable_lambda_672a9e28;
 }
 static inline FunctionMethods *tableOf(const Captures &) {
-  return &std_Func_impl_vftable_73;
+  return &std_Func_impl_vftable_lambda_53c4cd4f;
 }
 static inline FunctionMethods *tableOf(const QuestSetter &) {
-  return &std_Func_impl_vftable_75;
+  return &std_Func_impl_vftable_lambda_c7271046;
 }
 template <class F> struct BoundFunction {
   union {
@@ -692,10 +692,10 @@ FragmentEventHandler::ProcessEvent(const TESSceneActionEvent &aEvt,
   return kContinue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent_BSTEventSource_TESSceneActionEvent
+}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneActionEvent
 
 // @f4 0x141308610
-namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent_BSTEventSource_TESSceneEvent {
+namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent {
 class BSFixedString {
   const char *data;
 
@@ -727,18 +727,18 @@ public:
   TESQuest *pParentQuest;
 };
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
-extern BSFixedString OnBeginEventC_BGSGameScriptFragmentEventHandler, OnEndEventC_BGSGameScriptFragmentEventHandler;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern BSFixedString OnBeginEventC, OnEndEventC;
+extern __declspec(thread) unsigned etMemContextS;
 enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
 public:
   AutoMemContext(MEM_CONTEXT ctx, bool, const char *, int)
-      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-    etMemContextS_2 = ctx;
+      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 struct FunctionMethods;
 struct FunctionBody {
@@ -748,7 +748,7 @@ struct FunctionMethods {
   void *callMethods[4];
   void (*Delete)(FunctionBody *, bool);
 };
-extern FunctionMethods std_Func_impl_vftable_21, std_Func_impl_vftable_76;
+extern FunctionMethods std_Func_impl_vftable_Callable_fun_BSScrapArray, std_Func_impl_vftable_lambda_5b7ab3e5;
 class GameVM;
 namespace BSScript {
 class Variable;
@@ -764,17 +764,17 @@ struct QuestSetter {
   void operator()(BSFixedString &) const;
 };
 static inline FunctionMethods *tableOf(const ArgumentFiller &) {
-  return &std_Func_impl_vftable_21;
+  return &std_Func_impl_vftable_Callable_fun_BSScrapArray;
 }
 static inline FunctionMethods *tableOf(const QuestSetter &) {
-  return &std_Func_impl_vftable_76;
+  return &std_Func_impl_vftable_lambda_5b7ab3e5;
 }
 class ScrapHeap;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(void *);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 template <class T> class BSTThreadScrapSTLAllocator : public std::allocator<T> {
 public:
   template <class U> struct rebind {
@@ -788,7 +788,7 @@ public:
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return static_cast<T *>(
-        ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
+        ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), n * sizeof(T), 8));
   }
   void deallocate(T *, size_t);
 };
@@ -910,11 +910,11 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
   }
   BSFixedString objName, funcName, eventName;
   if (aEvt.eType == 0) {
-    eventName = OnBeginEventC_BGSGameScriptFragmentEventHandler;
+    eventName = OnBeginEventC;
     rFragmentSystem.GetSceneBeginFragment(aEvt.uiSceneFormID, objName,
                                           funcName);
   } else {
-    eventName = OnEndEventC_BGSGameScriptFragmentEventHandler;
+    eventName = OnEndEventC;
     rFragmentSystem.GetSceneEndFragment(aEvt.uiSceneFormID, objName, funcName);
   }
   ArgumentFiller zero = BSScript::ZeroFunctionArguments;
@@ -925,10 +925,10 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
   return kContinue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent_BSTEventSource_TESSceneEvent
+}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESSceneEvent
 
 // @f4 0x141308820
-namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent_BSTEventSource_TESScenePhaseEvent {
+namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent {
 class MemoryManager;
 class ScrapHeap {
 public:
@@ -938,7 +938,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *buffer, uint32_t *initFence);
 extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *manager);
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *heap, uint64_t size, uint64_t alignment);
+extern void *ScrapHeap_Allocate(ScrapHeap *heap, uint64_t size, uint64_t alignment);
 class MemoryManager {
 public:
   static MemoryManager &Instance() {
@@ -960,7 +960,7 @@ public:
   ~BSTThreadScrapSTLAllocator() {}
   T *allocate(size_t count) {
     return static_cast<T *>(
-        ScrapHeap_Allocate_u_int64_u_int64(MemoryManager::Instance().GetThreadScrapHeap(),
+        ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(),
                       count * sizeof(T), __alignof(T)));
   }
   void deallocate(T *p, size_t) {
@@ -1029,7 +1029,7 @@ struct EventSinks {
   virtual ~EventSinks();
   char otherSinks[40];
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 extern const unsigned short TESQuestStage_usInvalidStageIndexC;
 extern const BSFixedString OnPhaseBeginEventC, OnPhaseEndEventC;
 namespace BSScript {
@@ -1054,9 +1054,9 @@ struct SceneNameFunction {
     }
   }
 };
-extern SceneNameFunction::Methods std_Func_impl_vftable_78;
+extern SceneNameFunction::Methods std_Func_impl_vftable_lambda_10a9a02b;
 inline SceneNameFunction::SceneNameFunction(const TESScenePhaseEvent &e) {
-  local.ops = &std_Func_impl_vftable_78;
+  local.ops = &std_Func_impl_vftable_lambda_10a9a02b;
   local.event = &e;
   impl = &local;
 }
@@ -1092,8 +1092,8 @@ FragmentEventHandler::ProcessEvent(const TESScenePhaseEvent &aEvt,
                                    BSTEventSource<TESScenePhaseEvent> *) {
   struct ScopedMemoryContext {
     unsigned saved;
-    ScopedMemoryContext() : saved(etMemContextS_2) { etMemContextS_2 = 0x12; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext() : saved(etMemContextS) { etMemContextS = 0x12; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
   } context;
   {
     TESQuest *quest = 0;
@@ -1126,39 +1126,39 @@ FragmentEventHandler::ProcessEvent(const TESScenePhaseEvent &aEvt,
   return Continue;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent_BSTEventSource_TESScenePhaseEvent
+}   // namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESScenePhaseEvent
 
 // @f4 0x1413090f0
-namespace ns_lambda_79fdf6b8_operator_call {
+namespace ns_BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call {
 struct ScriptTypeInfo {
     union { uint64_t raw; unsigned int type; };
     ScriptTypeInfo& operator=(const ScriptTypeInfo& other) { raw = other.raw; return *this; }
 };
-struct _141309ec0_Variable {
+struct Variable {
     ScriptTypeInfo typeInfo;
     uint64_t value;
 };
-struct _141309ec0_VM;
-_141309ec0_Variable* BindScriptObject(_141309ec0_Variable*, void*, _141309ec0_VM*);
-extern __declspec(thread) unsigned int etMemContextS_2;
+struct LocalVM;
+Variable* BindScriptObject(Variable*, void*, LocalVM*);
+extern __declspec(thread) unsigned int etMemContextS;
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
-extern _141309ec0_Variable BSScript_Variable_QNoneValue_noneVar;
+extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
-void BSScript_Variable_Cleanup(_141309ec0_Variable*);
-void BSScript_Variable_Assign(_141309ec0_Variable*, const _141309ec0_Variable*);
+void BSScript_Variable_Cleanup(Variable*);
+void BSScript_Variable_Assign(Variable*, const Variable*);
 struct ScriptResultArray {
     void* heap;
-    _141309ec0_Variable* values;
+    Variable* values;
 };
 bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(ScriptResultArray*, unsigned int);
 struct ScriptBindingProvider {
-    _141309ec0_VM* GetVM() const { return *reinterpret_cast<_141309ec0_VM* const*>(reinterpret_cast<const char*>(this) + 0x60); }
+    LocalVM* GetVM() const { return *reinterpret_cast<LocalVM* const*>(reinterpret_cast<const char*>(this) + 0x60); }
 };
 class ScriptContextGuard {
     unsigned int previous;
 public:
-    ScriptContextGuard(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScriptContextGuard() { etMemContextS_2 = previous; }
+    ScriptContextGuard(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScriptContextGuard() { etMemContextS = previous; }
 };
 template<class T> inline void SwapBindingValue(T& first, T& second) {
     T saved = first;
@@ -1170,13 +1170,13 @@ struct PackageScriptBinding {
     ScriptBindingProvider* provider;
 };
 // src: PC_PDB_2019 0x1413090f0
-bool lambda_79fdf6b8_operator_call(const PackageScriptBinding* binding, ScriptResultArray* results) {
+bool BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call(const PackageScriptBinding* binding, ScriptResultArray* results) {
     ScriptContextGuard context(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(results, 1);
     if (*binding->package) {
-        _141309ec0_Variable value;
+        Variable value;
         BindScriptObject(&value, *binding->package, binding->provider->GetVM());
-        _141309ec0_Variable* result = results->values;
+        Variable* result = results->values;
         SwapBindingValue(value.typeInfo, result->typeInfo);
         SwapBindingValue(value.value, result->value);
         BSScript_Variable_Cleanup(&value);
@@ -1193,17 +1193,17 @@ bool lambda_79fdf6b8_operator_call(const PackageScriptBinding* binding, ScriptRe
 
     return true;
 }
-}   // namespace ns_lambda_79fdf6b8_operator_call
+}   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_79fdf6b8_operator_call
 
 // @f4 0x141309210
-namespace ns_lambda_74a5677d_operator_call {
-extern __declspec(thread) int etMemContextS_2;
+namespace ns_BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call {
+extern __declspec(thread) int etMemContextS;
 
 // inline TLS memory-context guard (same form as verified 0x14005c1d0)
 struct AutoMemContext
 {
-    AutoMemContext(int aiContext) : iOld(etMemContextS_2) { etMemContextS_2 = aiContext; }
-    ~AutoMemContext() { etMemContextS_2 = iOld; }
+    AutoMemContext(int aiContext) : iOld(etMemContextS) { etMemContextS = aiContext; }
+    ~AutoMemContext() { etMemContextS = iOld; }
     int iOld;
 };
 
@@ -1316,7 +1316,7 @@ struct Closure
 
 // src: PC_PDB_2019 0x141309210
 // <lambda_74a5677d8445429941d2931>::operator()(BSScrapArray<BSScript::Variable>& arArgs)
-bool lambda_74a5677d_operator_call(const Closure* apClosure, BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs)
+bool BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call(const Closure* apClosure, BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs)
 {
     AutoMemContext kContext(0x12);
     arArgs.SetSize(2);
@@ -1336,10 +1336,10 @@ bool lambda_74a5677d_operator_call(const Closure* apClosure, BSTArray<BSScript::
     }
     return true;
 }
-}   // namespace ns_lambda_74a5677d_operator_call
+}   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_74a5677d_operator_call
 
 // @f4 0x141309620
-namespace ns_lambda_53c4cd4f_operator_call {
+namespace ns_BGSGameScriptFragmentEventHandler_lambda_53c4cd4f_operator_call {
 // A pooled string: two strings are equal when they share the same pool entry.
 class BSFixedString {
 public:
@@ -1524,8 +1524,8 @@ struct TlsData {
 // Name guessed.
 class ScopedMemoryContext {
 public:
-    ScopedMemoryContext(uint32_t auiContext) : uiPrevContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevContext; }
+    ScopedMemoryContext(uint32_t auiContext) : uiPrevContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevContext; }
 
 private:
     uint32_t uiPrevContext;
@@ -1568,49 +1568,49 @@ bool SceneActionAliasArgument::operator()(BSScrapArray<BSScript::Variable>& arAr
     }
     return true;
 }
-}   // namespace ns_lambda_53c4cd4f_operator_call
+}   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_53c4cd4f_operator_call
 
 // @f4 0x141309ec0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler {
-struct _141309ec0_TypeInfo {
+struct TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long refCount;
 };
 
-struct _141309ec0_TypePtr {
-    _141309ec0_TypeInfo* ptr;
-    _141309ec0_TypePtr() : ptr(0) {}
-    ~_141309ec0_TypePtr() {
-        _141309ec0_TypeInfo* p = ptr;
+struct TypePtr {
+    TypeInfo* ptr;
+    TypePtr() : ptr(0) {}
+    ~TypePtr() {
+        TypeInfo* p = ptr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->DeleteThis(1);
         }
     }
 };
 
-struct _141309ec0_VarType {
+struct VarType {
     union {
         uint64_t raw64;
         uint32_t raw;
     };
 };
 
-struct _141309ec0_Variable {
-    _141309ec0_VarType type;
+struct Variable {
+    VarType type;
     uint64_t value;
 };
 
-struct _141309ec0_Policy {
+struct Policy {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct _141309ec0_VM {
+struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _141309ec0_TypeInfo** out);
+    virtual bool ResolveType(uint32_t kind, TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -1624,19 +1624,19 @@ struct _141309ec0_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _141309ec0_Policy* GetPolicy();
+    virtual Policy* GetPolicy();
 };
 
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-_141309ec0_VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(_141309ec0_VarType* out, _141309ec0_TypePtr* ptr, bool arr);
-uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(_141309ec0_VarType* vt);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(void** objPtr, void* obj, _141309ec0_Policy* pol, _141309ec0_VM* vm);
-_141309ec0_VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(_141309ec0_VarType* out, uint8_t* info, bool arr);
-void BSScript_Variable_Cleanup(_141309ec0_Variable* v);
-void BSScript_Variable_FromObject_BSScriptVariable(_141309ec0_Variable* dst, void** objPtr);
+void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
+void BSScript_Variable_Cleanup(Variable* v);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
 void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
@@ -1650,10 +1650,10 @@ static inline void* GetMemMgr() {
     return &MemoryManager_Instance_cbuffer;
 }
 
-struct _141309ec0_ObjPtr {
+struct ObjPtr {
     void* ptr;
-    _141309ec0_ObjPtr() : ptr(0) {}
-    ~_141309ec0_ObjPtr() {
+    ObjPtr() : ptr(0) {}
+    ~ObjPtr() {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
@@ -1662,13 +1662,13 @@ struct _141309ec0_ObjPtr {
     }
 };
 
-static inline void InitType(_141309ec0_VarType* t) {
+static inline void InitType(VarType* t) {
     t->raw64 = 0;
     t->raw = 0;
 }
 
-static inline void ResetVar(_141309ec0_Variable* v, const _141309ec0_VarType& t) {
-    _141309ec0_Variable old;
+static inline void ResetVar(Variable* v, const VarType& t) {
+    Variable old;
     old.type = v->type;
     v->type = t;
     old.value = v->value;
@@ -1678,18 +1678,18 @@ static inline void ResetVar(_141309ec0_Variable* v, const _141309ec0_VarType& t)
 
 // Binds a script object of VM type 0x52 and stores it in the output variable.
 // src: reasoned name
-_141309ec0_Variable* BindScriptObject(_141309ec0_Variable* out, void* obj, _141309ec0_VM* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
-        _141309ec0_VarType vt;
+        VarType vt;
         {
-            _141309ec0_TypePtr tp;
-            _141309ec0_VarType tmp;
-            _141309ec0_VarType def;
-            _141309ec0_VarType* p;
+            TypePtr tp;
+            VarType tmp;
+            VarType def;
+            VarType* p;
             if (vm->ResolveType(0x52, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -1698,7 +1698,7 @@ _141309ec0_Variable* BindScriptObject(_141309ec0_Variable* out, void* obj, _1413
             vt = *p;
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
-        _141309ec0_ObjPtr objPtr;
+        ObjPtr objPtr;
         void* handle = vm->GetPolicy()->GetHandle(0x52, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
@@ -1707,8 +1707,8 @@ _141309ec0_Variable* BindScriptObject(_141309ec0_Variable* out, void* obj, _1413
             }
         }
         if (objPtr.ptr) {
-            _141309ec0_VarType tmp2;
-            ResetVar(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            VarType tmp2;
+            ResetVar(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }
@@ -1752,7 +1752,7 @@ struct Policy {
     virtual void* GetHandle(uint32_t kind, void* obj);
 };
 
-struct VM_14130a0f0 {
+struct LocalVM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
@@ -1776,11 +1776,11 @@ struct VM_14130a0f0 {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSScriptTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
-void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(void** objPtr, void* obj, Policy* pol, VM_14130a0f0* vm);
-VarType* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(VarType* out, uint8_t* info, bool arr);
+void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(void** objPtr, void* obj, Policy* pol, LocalVM* vm);
+VarType* BSScript_TypeInfo_ctor_ObjectTypeInfo(VarType* out, uint8_t* info, bool arr);
 void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
@@ -1824,7 +1824,7 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 
 // Binds a script object of VM type 0x41 and stores it in the output variable.
 // src: PC_PDB_2019 0x14130a0f0
-Variable* BindScriptObject(Variable* out, void* obj, VM_14130a0f0* vm) {
+Variable* BindScriptObject(Variable* out, void* obj, LocalVM* vm) {
     InitType(&out->type);
     out->value = 0;
     if (obj) {
@@ -1835,7 +1835,7 @@ Variable* BindScriptObject(Variable* out, void* obj, VM_14130a0f0* vm) {
             VarType def;
             VarType* p;
             if (vm->ResolveType(0x41, &tp.ptr)) {
-                p = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&tmp, &tp, false);
+                p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
                 def.raw = 1;
@@ -1854,7 +1854,7 @@ Variable* BindScriptObject(Variable* out, void* obj, VM_14130a0f0* vm) {
         }
         if (objPtr.ptr) {
             VarType tmp2;
-            ResetVar(out, *BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&tmp2, info, false));
+            ResetVar(out, *BSScript_TypeInfo_ctor_ObjectTypeInfo(&tmp2, info, false));
             BSScript_Variable_FromObject_BSScriptVariable(out, &objPtr.ptr);
         }
     }

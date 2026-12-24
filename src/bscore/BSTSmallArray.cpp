@@ -172,7 +172,7 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* apThis)
 namespace ns_BSTSmallArrayHeapAllocatorCore_Adopt {
 struct InlineBuffer;
 
-void ourFree_void(void* data);
+void ourFree_BGSProcedureRange(void* data);
 void BSTSmallArrayHeapAllocatorCore_Reallocate(InlineBuffer* buffer, uint32_t count, size_t size, uint32_t alignment,
                    uint32_t options, uint32_t stride, uint32_t inlineCapacity);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(InlineBuffer* buffer);
@@ -198,7 +198,7 @@ void InlineBuffer::BSTSmallArrayHeapAllocatorCore_Adopt(InlineBuffer& source, ui
     if (!(source.capacityAndFlags & usingInlineStorage) && count * stride > inlineCapacity)
     {
         if (!(capacityAndFlags & usingInlineStorage))
-            ourFree_void(allocation);
+            ourFree_BGSProcedureRange(allocation);
         capacityAndFlags = source.capacityAndFlags & ~usingInlineStorage;
         allocation = source.allocation;
         source.capacityAndFlags = usingInlineStorage;
@@ -313,7 +313,7 @@ void SmallArray::BSTSmallArray_float_3_dtor()
 }   // namespace ns_BSTSmallArray_float_3_dtor
 
 // @f4 0x141b12590
-namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArray {
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_12 {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -329,14 +329,14 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArray(void** self, uint32_t flags) {
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_12(void** self, uint32_t flags) {
     *self = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArray
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_12
 
 // @f4 0x141b125e0
 namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_12_Add {

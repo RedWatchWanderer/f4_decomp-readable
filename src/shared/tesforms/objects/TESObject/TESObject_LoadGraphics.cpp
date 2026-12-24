@@ -16,7 +16,7 @@ struct MaterialHolder
 class TESWaterForm;
 template <class T> class NiPointer;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern bool bLoadMarkers_uValue_str;
 extern bool bShowMarkersGame_uValue_str;
 extern int iNumScaledModelsCloned;
@@ -25,8 +25,8 @@ extern const float real_3a83126f;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -161,7 +161,7 @@ struct ModelEntry
     NiNode* pValue;
 };
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* apEntry);
-extern void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void* self, void* apEntry);
+extern void BSResource_EntryQueue_Push_NiNode(void* self, void* apEntry);
 struct EntryQueue
 {
     char pad00[0x18];
@@ -173,7 +173,7 @@ struct EntryBucketQueue
     void Push(ModelEntry* apEntry)
     {
         unsigned step = uiStep + 511;
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[static_cast<size_t>(step) & 511], apEntry);
+        BSResource_EntryQueue_Push_NiNode(&Buckets[static_cast<size_t>(step) & 511], apEntry);
     }
 };
 struct ModelDatabase
@@ -181,7 +181,7 @@ struct ModelDatabase
     char pad[0x88700];
     EntryBucketQueue ReleaseQueue;
 };
-extern ModelDatabase* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 class ModelHandle
 {
   public:
@@ -199,7 +199,7 @@ class ModelHandle
         ModelEntry* entry = pEntry;
         if (entry)
         {
-            ModelDatabase* db = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDatabase* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
                 db->ReleaseQueue.Push(entry);
         }
@@ -258,11 +258,11 @@ struct LOADED_REF_DATA
     BSModelDB::HandleListHead HandleList;
 };
 extern bool BSModelDB_GetCached(char const* apNameText, void* arResult);
-extern int BSModelDB_Demand_BSModelDB(char const* apNameText, void* arResult, void* arArgs);
+extern int BSModelDB_Demand_BSResource(char const* apNameText, void* arResult, void* arArgs);
 extern bool TESObjectREFR_IsMarker(TESObjectREFR const* self);
 extern float TESObjectREFR_GetScale(TESObjectREFR const* self);
 extern void TESObjectREFR_GetTransform(TESObjectREFR const* self, NiTransform& arOutTransform);
-extern int BSsprintf_char_u_int64_char(char* apDest, unsigned __int64 auiSize, char const* apFormat, ...);
+extern int BSsprintf_char_uint64(char* apDest, unsigned __int64 auiSize, char const* apFormat, ...);
 extern int TES_GetLODMult(TESObject* apObj);
 
 extern bool BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(NiNode* apNode, NiTransform const& aObjectWorldTrans, BSMaterialObject* apMaterial,
@@ -316,7 +316,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             {
                 char pscaledFilename[260];
                 const char* name = GetModelFileName(apRef);
-                BSsprintf_char_u_int64_char(pscaledFilename, sizeof(pscaledFilename), "%s.%.2f", name,
+                BSsprintf_char_uint64(pscaledFilename, sizeof(pscaledFilename), "%s.%.2f", name,
                               TESObjectREFR_GetScale(apRef));
                 if (bHasMaterial)
                 {
@@ -373,7 +373,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             args.bUseErrorMarker = true;
             args.bPerformProcess = true;
             args.bLoadTextures = true;
-            if (BSModelDB_Demand_BSModelDB(pFilename, &modelHandle, &args) == 0)
+            if (BSModelDB_Demand_BSResource(pFilename, &modelHandle, &args) == 0)
             {
                 pResult = modelHandle.pEntry ? modelHandle.pEntry->pValue : pCached;
             }

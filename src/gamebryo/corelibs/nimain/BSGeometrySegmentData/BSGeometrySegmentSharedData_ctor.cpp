@@ -13,17 +13,17 @@ inline void *operator new[](size_t aSize) {
 }
 
 class BSFixedString;
-extern void BSFixedString_ctor_void(BSFixedString *self) throw();
-extern void BSFixedString_ctor_BSFixedString(BSFixedString *self, const BSFixedString &aRhs) throw();
+extern void BSFixedString_ctor(BSFixedString *self) throw();
+extern void BSFixedString_ctor_2(BSFixedString *self, const BSFixedString &aRhs) throw();
 class BSFixedString {
   const char *pString;
 
 public:
-  BSFixedString() { BSFixedString_ctor_void(this); }
-  BSFixedString(const BSFixedString &aRhs) { BSFixedString_ctor_BSFixedString(this, aRhs); }
+  BSFixedString() { BSFixedString_ctor(this); }
+  BSFixedString(const BSFixedString &aRhs) { BSFixedString_ctor_2(this, aRhs); }
 };
 extern const BSFixedString BSGeometrySegmentFlagData_SegmentBoneDisabledC;
-extern const unsigned char BSTScatterTableKernel_deadbeef_45;
+extern const unsigned char BSTScatterTableKernel_deadbeef_uint_BSFixedString;
 
 struct SegmentMap {
   unsigned allocatorState;
@@ -31,7 +31,7 @@ struct SegmentMap {
   const void *sentinel;
   void *allocator;
   void *entries;
-  SegmentMap() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_45), entries(0) {}
+  SegmentMap() : capacity(0), freeCount(0), freeOffset(0), sentinel(&BSTScatterTableKernel_deadbeef_uint_BSFixedString), entries(0) {}
 };
 
 class BSGeometrySegmentFlagData {

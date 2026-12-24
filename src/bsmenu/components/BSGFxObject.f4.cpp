@@ -9,7 +9,7 @@
 #include <new>
 
 // @f4 0x1420f07f0
-namespace ns_BSGFxObject_ctor_Scaleform_GFx_Movie_char {
+namespace ns_BSGFxObject_ctor_Movie_char {
 namespace Scaleform {
 namespace GFx {
 class Movie;
@@ -74,7 +74,7 @@ protected:
 // src: PC_PDB_2019 0x1420f07f0
 BSGFxObject::BSGFxObject(const Scaleform::GFx::Movie& movie, const char* path)
     : Value(AcquireFlashObjectByName(movie, path)) {}
-}   // namespace ns_BSGFxObject_ctor_Scaleform_GFx_Movie_char
+}   // namespace ns_BSGFxObject_ctor_Movie_char
 
 // @f4 0x1420f08d0
 namespace ns_BSGFxObject_CreateManagedString {
@@ -919,7 +919,7 @@ public:
 int FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 // The format of an element's name ("%u").  src: reasoned
-extern const char string_6[];
+extern const char str_u[];
 
 // An element of the object: from the array, or else the member named by the index.
 Scaleform::GFx::Value BSGFxObject::GetElement(uint32_t index)
@@ -929,7 +929,7 @@ Scaleform::GFx::Value BSGFxObject::GetElement(uint32_t index)
         Value::GetElement(index, &result);
     } else {
         char name[11];
-        FormatTextBuffer(name, sizeof(name), string_6, index);
+        FormatTextBuffer(name, sizeof(name), str_u, index);
         GetMember(name, &result);
     }
     return result;

@@ -64,7 +64,7 @@ public:
         const char* a_button4, bool a_ensureUnique);
 };
 
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;      // the message menu manager's instance
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;      // the message menu manager's instance
 
 enum UI_MESSAGE_TYPE
 {
@@ -79,7 +79,7 @@ public:
     void AddMessage(const BSFixedString& a_message, UI_MESSAGE_TYPE a_type);
 };
 
-extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;          // the UI message queue's instance
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;          // the UI message queue's instance
 
 namespace InterfaceStrings
 {
@@ -374,12 +374,12 @@ public:
 
 inline MessageMenuManager& MessageMenuManager::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_39;
+    return *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 }
 
 inline UIMessageQueue& UIMessageQueue::QInstance()
 {
-    return *BSTSingletonSDMBase_pinstanceS_35;
+    return *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 }
 
 namespace

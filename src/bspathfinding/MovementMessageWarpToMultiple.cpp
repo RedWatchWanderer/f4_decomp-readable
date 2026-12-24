@@ -80,13 +80,13 @@ void MovementMessageWarpToMultiple_dtor(Object* apThis)
 // @f4 0x142535de0
 namespace ns_MovementMessageWarpToMultiple_GetType {
 extern int icrc_MovementMessageWarpToMultiple;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageWarpToMultiple_GetType()
 {
     if (icrc_MovementMessageWarpToMultiple == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
     }
     return icrc_MovementMessageWarpToMultiple;
 }
@@ -95,13 +95,13 @@ int MovementMessageWarpToMultiple_GetType()
 // @f4 0x142535e20
 namespace ns_MovementMessageWarpToMultiple_GetClassType {
 extern int icrc_MovementMessageWarpToMultiple;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageWarpToMultiple_GetClassType()
 {
     if (icrc_MovementMessageWarpToMultiple == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
     }
     return icrc_MovementMessageWarpToMultiple;
 }
@@ -173,8 +173,8 @@ struct Obj {
     char m_arr[1];
 };
 
-extern "C" void BSPathingStream_Trait_Read_MovementMessageWarpToMultiple(unsigned __int64, void*);
-void MovementMessageWarpToMultiple_Read(Obj* self, unsigned __int64 a) { BSPathingStream_Trait_Read_MovementMessageWarpToMultiple(a, self->m_arr); }
+extern "C" void BSPathingStream_Trait_Read_MovementMessageWarpToLocation(unsigned __int64, void*);
+void MovementMessageWarpToMultiple_Read(Obj* self, unsigned __int64 a) { BSPathingStream_Trait_Read_MovementMessageWarpToLocation(a, self->m_arr); }
 }   // namespace ns_MovementMessageWarpToMultiple_Read
 
 // @f4 0x142535f00
@@ -187,18 +187,18 @@ void MovementMessageWarpToMultiple_FixupNumericID(MovementMessageWarpToMultiple*
 }   // namespace ns_MovementMessageWarpToMultiple_FixupNumericID
 
 // @f4 0x142535f10
-namespace ns_BSTArray_Add_MovementMessageWarpToMultiple {
+namespace ns_BSTArray_Add_MovementMessageWarpToLocation {
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 extern void* BSTArrayBase_IAllocatorFunctor_vftable;
 extern uint32_t __fastcall BSTArrayBase_AddUninitialized(void* a1, void* a2, uint32_t a3, uint32_t a4);
-extern void __fastcall MovementMessageWarpToLocation_ctor_BSPathingLocation_NiPoint3(void* a1, void* a2, void* a3);
+extern void __fastcall MovementMessageWarpToLocation_ctor_BSPathingLocation(void* a1, void* a2, void* a3);
 
 struct Functor {
     void* m_o0;
     void* m_o8;
 };
 
-uint32_t __fastcall BSTArray_Add_MovementMessageWarpToMultiple(void* pThis, void* a2, void* a3) {
+uint32_t __fastcall BSTArray_Add_MovementMessageWarpToLocation(void* pThis, void* a2, void* a3) {
     Functor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = pThis;
@@ -207,16 +207,16 @@ uint32_t __fastcall BSTArray_Add_MovementMessageWarpToMultiple(void* pThis, void
     if (idx != static_cast<uint32_t>(-1)) {
         uint8_t* elem = *reinterpret_cast<uint8_t**>(pThis) + static_cast<uint64_t>(idx) * 0x50;
         if (elem) {
-            MovementMessageWarpToLocation_ctor_BSPathingLocation_NiPoint3(elem, a2, a3);
+            MovementMessageWarpToLocation_ctor_BSPathingLocation(elem, a2, a3);
         }
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_MovementMessageWarpToMultiple
+}   // namespace ns_BSTArray_Add_MovementMessageWarpToLocation
 
 // @f4 0x142535fa0
-namespace ns_BSTArray_ConstructItems_MovementMessageWarpToMultiple {
-void MovementMessageWarpToLocation_ctor_BSPathingLocation_NiPoint3(void* entry, void* arg1, void* arg2);
+namespace ns_BSTArray_ConstructItems_MovementMessageWarpToLocation {
+void MovementMessageWarpToLocation_ctor_BSPathingLocation(void* entry, void* arg1, void* arg2);
 
 struct Entry50
 {
@@ -228,20 +228,20 @@ struct Owner50
     Entry50* entries;
 };
 
-void BSTArray_ConstructItems_MovementMessageWarpToMultiple(Owner50* owner, uint32_t index, uint32_t count, void* arg1, void* arg2)
+void BSTArray_ConstructItems_MovementMessageWarpToLocation(Owner50* owner, uint32_t index, uint32_t count, void* arg1, void* arg2)
 {
     Entry50* entry = &owner->entries[index];
     for (uint32_t i = 0; i < count; ++i)
     {
         if (entry)
-            MovementMessageWarpToLocation_ctor_BSPathingLocation_NiPoint3(entry, arg1, arg2);
+            MovementMessageWarpToLocation_ctor_BSPathingLocation(entry, arg1, arg2);
         ++entry;
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_MovementMessageWarpToMultiple
+}   // namespace ns_BSTArray_ConstructItems_MovementMessageWarpToLocation
 
 // @f4 0x142536020
-namespace ns_BSPathingStreamWrite_Write_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator {
+namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation {
 // src: PDB 1.10.155  BSPathingStreamWrite_vtbl (first five slots)
 struct BSPathingStreamWrite {
     virtual void DoWrite(const void* value) = 0;
@@ -264,7 +264,7 @@ struct MovementMessageWarpToLocationArray : BSTArrayHeapAllocator, BSTArrayBase 
 
 // BSPathingStreamWrite::Write<BSTArray<MovementMessageWarpToLocation,BSTArrayHeapAllocator> >
 // src: PDB 1.10.155
-char BSPathingStreamWrite_Write_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator(BSPathingStreamWrite* self, const MovementMessageWarpToLocationArray* arVal) {
+char BSPathingStreamWrite_Write_MovementMessageWarpToLocation(BSPathingStreamWrite* self, const MovementMessageWarpToLocationArray* arVal) {
     uint64_t iSize = arVal->size;
     self->DoWrite_5((uint32_t)iSize);
     if ((uint32_t)iSize != 0) {
@@ -279,14 +279,14 @@ char BSPathingStreamWrite_Write_BSTArray_MovementMessageWarpToLocation_BSTArrayH
     }
     return 1;
 }
-}   // namespace ns_BSPathingStreamWrite_Write_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator
+}   // namespace ns_BSPathingStreamWrite_Write_MovementMessageWarpToLocation
 
 // @f4 0x142536080
 namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_576[];
-extern const void* const AutoRegisterCreator_vftable_254[];
+extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple[];
+extern const void* const AutoRegisterCreator_vftable_MovementMessageWarpToMultiple[];
 
 struct FixedString {
     const char* data;
@@ -297,24 +297,24 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator142536080 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator142536080* AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator142536080* AutoRegisterCreator142536080::AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementMessageWarpToMultiple(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_576;
+    vftable = AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(BSTSingletonImplicit_QInstance_MovementControllerNPC()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_254;
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(BSTSingletonImplicit_QInstance_MovementMessage()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_MovementMessageWarpToMultiple;
     return this;
 }
 }   // namespace ns_AutoRegisterCreator_ctor_MovementMessageWarpToMultiple
@@ -323,28 +323,28 @@ AutoRegisterCreator142536080* AutoRegisterCreator142536080::AutoRegisterCreator_
 namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToMultiple {
 // vtable of AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>,
 // BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>
-extern const void* const AutoRegisterFactory_vftable_576;
+extern const void* const AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
 
 class BSFixedString;
 
-void* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(void* creators, const BSFixedString* name, const void* const* creator);
+void* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(void* creators, const BSFixedString* name, const void* const* creator);
 
 // src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>, ...> (constructor):
 // registers the creator under its name with the pathing factory manager.
 const void** AutoRegisterFactory_MovementMessageWarpToMultiple(const void** creator, const BSFixedString* name)
 {
-    *creator = &AutoRegisterFactory_vftable_576;
+    *creator = &AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
     const void* self = creator;
-    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementControllerNPC()) + 8, name, &self);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementMessage()) + 8, name, &self);
     return creator;
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementMessageWarpToMultiple
 
 // @f4 0x142536120
 namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple {
-extern const uint8_t AutoRegisterFactory_vftable_576;
-extern const uint8_t AutoRegisterPathing_vftable_8;
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessageWarpToMultiple;
 
 struct Factory {
     const void* vtable;
@@ -360,11 +360,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(Factory* factory, uint32_t id)
@@ -375,14 +375,14 @@ Factory* AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(Factory* factory
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_576;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessageWarpToMultiple;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_8;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessageWarpToMultiple;
     return factory;
 }
 }   // namespace ns_AutoRegisterPathing_ctor_MovementMessageWarpToMultiple
@@ -612,7 +612,7 @@ void* MovementMessageWarpToMultiple_scalar_deleting_dtor(void** self, uint32_t f
 }   // namespace ns_MovementMessageWarpToMultiple_scalar_deleting_dtor
 
 // @f4 0x142536480
-namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToMultiple {
+namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation {
 struct MovementMessageWarpToLocation;  // MovementMessageWarpToLocation
 
 // BSTArray<MovementMessageWarpToLocation, BSTArrayHeapAllocator>
@@ -627,7 +627,7 @@ uint32_t MovementMessageWarpToLocationArray::AddUninitialized()
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 80  /* sizeof(MovementMessageWarpToLocation) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToMultiple
+}   // namespace ns_BSTArray_AddUninitialized_MovementMessageWarpToLocation
 
 // @f4 0x1425364c0
 namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear {
@@ -675,11 +675,11 @@ void ElementArray50::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_Clear
 
 // @f4 0x142536530
-namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToMultiple {
+namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation {
 // MovementMessageWarpToLocation (80 bytes)
 struct MovementMessageWarpToLocation {
     // MovementMessageWarpToLocation::MovementMessageWarpToLocation  // src: modding community (Buffout 4 PDB)
-    void MovementMessageWarpToLocation_ctor_void();
+    void MovementMessageWarpToLocation_ctor();
 
     uint8_t bytes[80];
 };
@@ -695,12 +695,12 @@ void MovementMessageWarpToLocationArray::ConstructDefaultItems(uint32_t start, u
     MovementMessageWarpToLocation* item = &static_cast<MovementMessageWarpToLocation*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->MovementMessageWarpToLocation_ctor_void();
+            item->MovementMessageWarpToLocation_ctor();
         }
         ++item;
     }
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToMultiple
+}   // namespace ns_BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation
 
 // @f4 0x142536600
 #pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
@@ -723,7 +723,7 @@ void BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_Destroy(voi
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
 
 // @f4 0x142536620
-namespace ns_BSTArray_DestructItems_MovementMessageWarpToMultiple {
+namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation {
 struct Element
 {
     virtual void unk00(int flags);
@@ -736,7 +736,7 @@ struct ElementArray
     Element* elements;
 };
 
-void BSTArray_DestructItems_MovementMessageWarpToMultiple(ElementArray* array, uint32_t start, uint32_t count)
+void BSTArray_DestructItems_MovementMessageWarpToLocation(ElementArray* array, uint32_t start, uint32_t count)
 {
     Element* element = &array->elements[start];
     for (uint32_t i = 0; i < count; ++i)
@@ -745,10 +745,10 @@ void BSTArray_DestructItems_MovementMessageWarpToMultiple(ElementArray* array, u
         ++element;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_MovementMessageWarpToMultiple
+}   // namespace ns_BSTArray_DestructItems_MovementMessageWarpToLocation
 
 // @f4 0x142536660
-namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToMultiple {
+namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation {
 extern "C" void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
 struct Cls {
@@ -763,7 +763,7 @@ struct Arr {
     Elem* data;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToMultiple(Cls* self, Arr* arr)
+extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToLocation(Cls* self, Arr* arr)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
@@ -781,7 +781,7 @@ extern "C" bool BSPathingStream_Trait_Read_MovementMessageWarpToMultiple(Cls* se
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToMultiple
+}   // namespace ns_BSPathingStream_Trait_Read_MovementMessageWarpToLocation
 
 // @f4 0x1425366d0
 namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Read {
@@ -806,8 +806,8 @@ namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSiz
 extern "C" {
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-void __fastcall BSTArray_ConstructDefaultItems_MovementMessageWarpToMultiple(void*, uint32_t, uint32_t);
-void __fastcall BSTArray_DestructItems_MovementMessageWarpToMultiple(void*, uint32_t, uint32_t);
+void __fastcall BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(void*, uint32_t, uint32_t);
+void __fastcall BSTArray_DestructItems_MovementMessageWarpToLocation(void*, uint32_t, uint32_t);
 }
 
 typedef void (*ElemDtorFn)(void*, uint32_t);
@@ -861,12 +861,12 @@ bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetS
             ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(ArrElem));
         }
         if (ok) {
-            BSTArray_ConstructDefaultItems_MovementMessageWarpToMultiple(this, size, newSize - size);
+            BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, newSize - size);
         }
     } else if (newSize < size) {
-        BSTArray_DestructItems_MovementMessageWarpToMultiple(this, newSize, size - newSize);
+        BSTArray_DestructItems_MovementMessageWarpToLocation(this, newSize, size - newSize);
     } else {
-        BSTArray_ConstructDefaultItems_MovementMessageWarpToMultiple(this, size, newSize - size);
+        BSTArray_ConstructDefaultItems_MovementMessageWarpToLocation(this, size, newSize - size);
     }
     if (ok) {
         size = newSize;
@@ -876,7 +876,7 @@ bool DynArray::BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetS
 }   // namespace ns_BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_SetSize
 
 // @f4 0x1425367e0
-namespace ns_BSPathingStream_Trait_Write_MovementMessageWarpToMultiple {
+namespace ns_BSPathingStream_Trait_Write_MovementMessageWarpToLocation {
 // One element of the array.  src: reasoned name
 struct Element;
 
@@ -910,7 +910,7 @@ struct ElementArray {
 };
 
 // Applies every element of the array.  src: reasoned name
-bool BSPathingStream_Trait_Write_MovementMessageWarpToMultiple(Owner* self, ElementArray* array)
+bool BSPathingStream_Trait_Write_MovementMessageWarpToLocation(Owner* self, ElementArray* array)
 {
     uint32_t count = array->count;
     self->vtable->reserve(self, count);
@@ -926,7 +926,7 @@ bool BSPathingStream_Trait_Write_MovementMessageWarpToMultiple(Owner* self, Elem
     }
     return true;
 }
-}   // namespace ns_BSPathingStream_Trait_Write_MovementMessageWarpToMultiple
+}   // namespace ns_BSPathingStream_Trait_Write_MovementMessageWarpToLocation
 
 // @f4 0x142536840
 namespace ns_BSPathingStream_Trait_MovementMessageWarpToLocation_Write {
@@ -949,7 +949,7 @@ bool BSPathingStream_Trait_MovementMessageWarpToLocation_Write(void* object, Vis
 namespace ns_init_autoRegisterMovementMessageWarpToMultiple {
 extern int icrc_MovementMessageWarpToMultiple;
 extern unsigned char autoRegisterMovementMessageWarpToMultiple[];
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(void*, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterMovementMessageWarpToMultiple();
@@ -958,7 +958,7 @@ void init_autoRegisterMovementMessageWarpToMultiple()
 {
     if (icrc_MovementMessageWarpToMultiple == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageWarpToMultiple, "MovementMessageWarpToMultiple", 0, 0);
     }
     AutoRegisterPathing_ctor_MovementMessageWarpToMultiple(autoRegisterMovementMessageWarpToMultiple, icrc_MovementMessageWarpToMultiple);
     atexit_atonexit(atexit_autoRegisterMovementMessageWarpToMultiple);

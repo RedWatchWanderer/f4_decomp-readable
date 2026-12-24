@@ -1,35 +1,106 @@
 // Functions of bnet/SuspendFlow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <intrin.h>
 #include <stdint.h>
-#include <algorithm>
+#include <windows.h>
+#include <assert.h>
 #include <atomic>
+#include <new>
+#include <intrin.h>
+#include <algorithm>
 #include "BSSpinLock.h"
 
-// @f4 0x1425fc040
-namespace ns_bnet_SuspendFlow_dtor {
-extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
-extern void bnet_ProducerConsumerQueue_QueueInternal_dtor(void*);
-extern void eh_vector_destructor_iterator(void*,unsigned __int64,int,void(*)(void*));
-namespace bnet { class Job; template<class T> class UniquePtr; template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; }; }
-struct JobStorage { virtual ~JobStorage(); unsigned __int64 field08,field10; };
-struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; };
-struct JobBase_bnet_detail_Composite_dtor : JobStorage, JobCollectionStorage { virtual ~JobBase_bnet_detail_Composite_dtor(); };
-struct QueueEntry { unsigned __int64 field00,field08,field10; };
-struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){eh_vector_destructor_iterator(entries,sizeof(QueueEntry),2,bnet_ProducerConsumerQueue_QueueInternal_dtor);} };
-// Never final classes, so they have no tables of their own.
-struct __declspec(novtable) FlowStorage : JobBase_bnet_detail_Composite_dtor { virtual ~FlowStorage() {} };
-struct __declspec(novtable) ImplStorage : FlowStorage { Queue queue; virtual ~ImplStorage() {} };
-struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
-struct ObservableStorage : public AsyncOperationStorage {
-    unsigned __int64 field08, field10, field18, field20;
-    virtual ~ObservableStorage() { bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(this); }
+// @f4 0x1425fbde0
+namespace ns_bnet_SuspendFlow_ctor {
+// src: RTTI — bnet::SuspendFlow constructor (vtable symbols in binary).
+extern "C" void bnet_SuspendFlow_PushSuspendSteps(void* self, void* arg1) throw(...);
+extern "C" long _InterlockedExchange(volatile long* target, long value);
+
+struct ResultSlot {
+    void* pad00;
+    void* field_08;
 };
-struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;} };
-class bnet_SuspendFlow_dtor : public ImplStorage, public ObservableStorage { public: CallbackHandle callback; virtual ~bnet_SuspendFlow_dtor(); };
-// src: RTTI SuspendFlow destructor and its Job, IJobCollection and operation vtables, 0x1425fc040
-bnet_SuspendFlow_dtor::~bnet_SuspendFlow_dtor(){bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(static_cast<ObservableStorage*>(this));}
-}   // namespace ns_bnet_SuspendFlow_dtor
+
+struct Result148 {
+    ResultSlot* ptr;
+    void (*del)(void*);
+    ~Result148() throw(...);
+};
+
+struct Arg3 {
+    virtual void f0();
+    virtual void f1();
+    virtual void f2();
+    virtual void f3();
+    virtual Result148 f4();
+};
+
+namespace bnet {
+namespace ta {
+    struct NonThreadSafe {};
+    struct ErrorPropagation {};
+}
+struct Job {
+    char pad08[0x10];
+    virtual void j0() = 0;
+};
+struct IJobCollection {
+    virtual void c0() = 0;
+};
+namespace _impl {
+    class AsyncOperation {
+        virtual ~AsyncOperation() throw(...) {}
+    };
+    template<class T, class E>
+    struct Observable {
+        Observable() throw(...);
+        virtual ~Observable() throw(...);
+        void* field_08;
+        char pad10[0x18];
+    };
+}
+enum BNetError {};
+}
+
+namespace bnet_Composite_bnet_ta_NonThreadSafe_ctor {
+struct Composite : bnet::Job, bnet::IJobCollection {
+    char pad_rest[0x100];
+    Composite();
+    virtual ~Composite() throw(...);
+};
+}
+
+namespace bnet {
+template<class T, class E>
+struct Sequence : bnet_Composite_bnet_ta_NonThreadSafe_ctor::Composite {
+    virtual ~Sequence() throw(...);
+};
+
+struct SuspendFlow
+    : Sequence<ta::NonThreadSafe, ta::ErrorPropagation>
+    , _impl::Observable<_impl::AsyncOperation, BNetError>
+{
+    Result148 result_148;
+    void* src_158;
+    unsigned long long scale_160;
+    long flags_168;
+    SuspendFlow(void* arg1, void** arg2, Arg3* arg3);
+};
+
+SuspendFlow::SuspendFlow(void* arg1, void** arg2, Arg3* arg3)
+    : Sequence<ta::NonThreadSafe, ta::ErrorPropagation>()
+    , _impl::Observable<_impl::AsyncOperation, BNetError>()
+    , result_148(arg3->f4())
+{
+    src_158 = *arg2;
+    scale_160 = 0;
+    _InterlockedExchange(&flags_168, 0);
+    void* srcField = field_08;
+    ResultSlot* dst = result_148.ptr;
+    dst->field_08 = srcField;
+    bnet_SuspendFlow_PushSuspendSteps(this, arg1);
+}
+}
+}   // namespace ns_bnet_SuspendFlow_ctor
 
 // @f4 0x1425fc610
 namespace ns_bnet_SuspendFlow_Cancel {
@@ -147,7 +218,7 @@ struct LogoutHandler {
 };
 
 extern "C" void bnet_Sequence_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump(void* self);
-LogoutGuard bnet_impl_UniquePtrFactory_StaticCast_6(LogoutResult** ppResult);
+LogoutGuard bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(LogoutResult** ppResult);
 
 class LogoutFlow {
 public:
@@ -181,7 +252,7 @@ void LogoutFlow::Update() {
             m_logoutResult->m_status = 0x3000000000008ULL;
         }
         m_result = m_logoutResult->GetResult();
-        Dispatch(bnet_impl_UniquePtrFactory_StaticCast_6(&m_logoutResult));
+        Dispatch(bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(&m_logoutResult));
     }
 }
 

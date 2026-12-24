@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 // @f4 0x141450840
-namespace ns_BSScript_NativeFunction1_ctor_BGSTESWeatherBindings {
+namespace ns_BSScript_NativeFunction1_ctor_TESWeather {
 // src: PC_PDB_2019 0x141450840
 
 struct BSIntrusiveRefCounted {
@@ -49,12 +49,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -285,10 +285,10 @@ template NativeFunction1<StaticFunctionTag, TESWeather*, unsigned int>::NativeFu
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_ctor_BGSTESWeatherBindings
+}   // namespace ns_BSScript_NativeFunction1_ctor_TESWeather
 
 // @f4 0x141450d40
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int {
 // src: PC_PDB_2019 0x141450d40
 
 class BSFixedString {
@@ -752,10 +752,10 @@ template bool NativeFunction0<TESWeather, int>::StubHandler<int, false, NativeFu
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_TESWeather_int
 
 // @f4 0x1414513d0
-namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSTESWeatherBindings {
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESWeather {
 // src: PC_PDB_2019 0x1414513d0
 
 struct BSIntrusiveRefCounted {
@@ -1111,4 +1111,4 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, TESWeather*, unsigned
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSTESWeatherBindings
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESWeather

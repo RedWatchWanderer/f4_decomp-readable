@@ -295,22 +295,22 @@ extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
                            unsigned int auiAlignment, bool abAlignmentRequired);
 extern class TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
-extern void Actor_BuildRequest_Actor_2(Actor *self, void *aspRequest,
+extern void Actor_BuildRequest_TESObjectCELL(Actor *self, void *aspRequest,
                           class NiPoint3 const &aGoalLocation,
                           class TESObjectCELL *apCell,
                           class TESWorldSpace *apWorldSpace,
                           float afTargetRadius,
                           class BSPathingAvoidNodeArray *apAvoidNodes,
                           bool bWalkingExitsOnly);
-extern bool Actor_SetPathfindingGoal_Actor(Actor *self, void *aspPathingRequest);
-extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_92;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *self, void *aspPathingRequest);
+extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
+extern __declspec(thread) unsigned etMemContextS;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 extern SettingT<GameSettingCollection> fIdleMarkerAngleTolerance;
 extern SettingT<GameSettingCollection> fAIMarkerDestinationRadius;
@@ -318,7 +318,7 @@ extern float fIdleMarkerAngleTolerance_uValue_str, DEG_TO_RAD_BGSProcedureUseIdl
 // src: PC_PDB_2019 0x14070a300
 void BGSProcedureUseIdleMarkerExecState::StartMoving(
     BGSProcessContext &arContext) {
-  if (!BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_92))
+  if (!BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter))
     return;
   MemoryContext context(74);
   Actor *actor = arContext.pData->pActor;
@@ -341,7 +341,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
         RequestPtr request(spPathRequest);
         TESObjectREFR *target = sptarget.m_pObject;
         TESObjectCELL *cell = target->parentCell;
-        Actor_BuildRequest_Actor_2(actor, &request, target->location, cell,
+        Actor_BuildRequest_TESObjectCELL(actor, &request, target->location, cell,
                       TESObjectREFR_GetWorldSpace(target),
                       fAIMarkerDestinationRadius.uValue.f, 0, false);
       }
@@ -354,7 +354,7 @@ void BGSProcedureUseIdleMarkerExecState::StartMoving(
       request->SetAngleToFace(angle, tolerance);
       {
         RequestPtr goal(spPathRequest);
-        Actor_SetPathfindingGoal_Actor(actor, &goal);
+        Actor_SetPathfindingGoal_BSTSmartPointer(actor, &goal);
       }
       pCurrentIdle = 0;
     }

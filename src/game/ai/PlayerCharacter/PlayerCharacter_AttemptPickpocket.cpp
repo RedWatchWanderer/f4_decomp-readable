@@ -114,7 +114,7 @@ inline unsigned int BGSStoryEventManager::AddEvent(const BGSPickPocket& arEvent)
     return AddEvent(BGSPickPocket_uiIndex, &arEvent);
 }
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern SettingT<GameSettingCollection> sPickpocketFail;
 
@@ -132,7 +132,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* apContainerRef, const Inv
     Actor* pTarget = (apContainerRef && (apContainerRef->cFormType == actorFormType ? apContainerRef : 0))
         ? static_cast<Actor*>(apContainerRef) : 0;
 
-    const unsigned int uiSteal = BSTSingletonSDMBase_pinstanceS_49->GetStealValue(
+    const unsigned int uiSteal = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetStealValue(
         arEntry.hInvHandle.id, arEntry.usStackIndexA[0], apContainerRef, aiNumber, abFromContainer);
     const unsigned int uiValue = uiSteal > 1 ? uiSteal : 1;
 

@@ -21,12 +21,12 @@ namespace BSContainer
 }
 
 // The thread's current task, restored on scope exit.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct TaskScope
 {
-    explicit TaskScope(uint32_t auiTask) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiTask; }
-    ~TaskScope() { etMemContextS_2 = uiSaved; }
+    explicit TaskScope(uint32_t auiTask) : uiSaved(etMemContextS) { etMemContextS = auiTask; }
+    ~TaskScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -130,7 +130,7 @@ public:
     char cPad000[0x950];
     BSTArray<BGSPerk*> Perks;   // 950
 };
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 template <class Event>
 class BSTEventSink
@@ -188,8 +188,8 @@ public:
 struct AddPerkFunctor
 {
     AddPerkFunctor(BSTScrapSet<const BGSPerk*>& arAdded, PipboyPerksData* apData) : rAdded(arAdded), pData(apData) {}
-    __forceinline BSContainer::ForEachResult operator()(BGSPerk* apPerk) const { return lambda_81c2fc9a_operator_call(apPerk); }
-    BSContainer::ForEachResult lambda_81c2fc9a_operator_call(BGSPerk* apPerk) const;
+    __forceinline BSContainer::ForEachResult operator()(BGSPerk* apPerk) const { return PipboyPerksData_lambda_81c2fc9a_operator_call(apPerk); }
+    BSContainer::ForEachResult PipboyPerksData_lambda_81c2fc9a_operator_call(BGSPerk* apPerk) const;
 
     BSTScrapSet<const BGSPerk*>& rAdded;
     PipboyPerksData* pData;
@@ -206,13 +206,13 @@ void PipboyPerksData::Populate(bool)
     BSTScrapSet<const BGSPerk*> kAdded;
     {
         AddPerkFunctor kFunctor(kAdded, this);
-        BSTSingletonSDMBase_pinstanceS_17->Perks.ForEach(kFunctor);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->Perks.ForEach(kFunctor);
     }
 }
 }   // namespace ns_PipboyPerksData_Populate
 
 // @f4 0x140c33930
-namespace ns_lambda_81c2fc9a_operator_call {
+namespace ns_PipboyPerksData_lambda_81c2fc9a_operator_call {
 class BSFixedStringCS {
   public:
     BSFixedStringCS(const char*);
@@ -253,7 +253,7 @@ class PipboyPerksData {
 extern Actor* pPlayer_2;
 extern BSFixedString PipboyPerksData_PerkChainNameKeySC, PipboyPerksData_PerkChainRankKeySC, PipboyPerksData_PerkChainMaxRankKeySC, PipboyPerksData_PerkChainClipKeySC, PipboyPerksData_PerkChainSWFFileKeySC,
     PipboyPerksData_PerkChainPerksKeySC, PipboyPerksData_PerkChainListVisibilityKeySC, PipboyPerksData_PerkDescriptionKeySC;
-extern const char string_2[];
+extern const char str_empty[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 class ActorValueInfo;
 extern unsigned char Actor_GetPerkRank(Actor*, const BGSPerk*);
@@ -290,7 +290,7 @@ PipboyPrimitiveValue<unsigned>* PipboyObject_CreateMember_unsigned_int(PipboyObj
     PipboyObject_AddMember(self, arName, member);
     return member;
 }
-extern PipboyPrimitiveValue<bool>& PipboyObject_CreateMember_bool_BSFixedString_bool(PipboyObject*, const BSFixedString&, const bool&);
+extern PipboyPrimitiveValue<bool>& PipboyObject_CreateMember_bool_PipboyInventoryData(PipboyObject*, const BSFixedString&, const bool&);
 extern PipboyArray& PipboyObject_CreateMember_PipboyArray(PipboyObject*, const BSFixedString&);
 struct PerkDescription;
 extern void TESDescription_GetDescription(const TESDescription*, PerkDescription*, const TESForm*);
@@ -339,7 +339,7 @@ struct PerkSet {
         return false;
     }
 };
-extern bool BSTBTreePolicy_SetAtImpl_BGSPerk_BGSPerk(PerkSet*, const BGSPerk* const&, const BGSPerk* const&);
+extern bool BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet(PerkSet*, const BGSPerk* const&, const BGSPerk* const&);
 
 template <class T>
 static inline void appendPerk(BSTArray<T, BSTArrayHeapAllocator>& array, T const& item,
@@ -413,7 +413,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     }
     PipboyObject_CreateMember_unsigned_int(chain, PipboyPerksData_PerkChainClipKeySC, prootPerk->GetFormID());
     PipboyObject_CreateMember_BSFixedStringCS(chain, PipboyPerksData_PerkChainSWFFileKeySC, prootPerk->SWFFile);
-    PipboyObject_CreateMember_bool_BSFixedString_bool(chain, PipboyPerksData_PerkChainListVisibilityKeySC, !basePerk);
+    PipboyObject_CreateMember_bool_PipboyInventoryData(chain, PipboyPerksData_PerkChainListVisibilityKeySC, !basePerk);
     PipboyObject_CreateMember_unsigned_int(chain, PipboyPerksData_PerkChainRankKeySC, highestPlayerPerkRank);
 
     PipboyArray& ranks = PipboyObject_CreateMember_PipboyArray(chain, PipboyPerksData_PerkChainPerksKeySC);
@@ -423,13 +423,13 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
         PerkDescription description;
         TESDescription_GetDescription(&current->description, &description, 0);
         PipboyObject_CreateMember_BSStringT_char_1_DynamicMemoryManagementPol(&entry, PipboyPerksData_PerkDescriptionKeySC,
-                      PerkDescription(description.pString ? description.pString : string_2));
+                      PerkDescription(description.pString ? description.pString : str_empty));
         appendPerk(data->PerksArray, &entry, false);
         if (current->pNextPerk)
             current = current->pNextPerk;
     }
-    BSTBTreePolicy_SetAtImpl_BGSPerk_BGSPerk(&visited, prootPerk, prootPerk);
+    BSTBTreePolicy_SetAtImpl_BGSPerk_BSTScrapSet(&visited, prootPerk, prootPerk);
     appendPerk(data->PerkChainRoots, prootPerk, true);
     return true;
 }
-}   // namespace ns_lambda_81c2fc9a_operator_call
+}   // namespace ns_PipboyPerksData_lambda_81c2fc9a_operator_call

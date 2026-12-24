@@ -12,27 +12,27 @@
 #include <emmintrin.h>
 
 // @f4 0x1405f8d70
-namespace ns_lambda_3917b636_operator_call_TESQuestStage {
+namespace ns_TESQuestStage_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_TESQuestStage(uint32_t* key, uint64_t* value) {
+bool TESQuestStage_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESQuestStage
+}   // namespace ns_TESQuestStage_lambda_3917b636_operator_call
 
 // @f4 0x1405f8dc0
-namespace ns_lambda_4b841932_operator_call_TESQuestStage {
+namespace ns_TESQuestStage_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -52,21 +52,21 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_TESQuestStage(void* unused, Record** recordSlot) {
+bool TESQuestStage_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESQuestStage
+}   // namespace ns_TESQuestStage_lambda_4b841932_operator_call
 
 // @f4 0x1405f8e10
 namespace ns_TESQuestStage_ctor {
@@ -238,7 +238,7 @@ struct IndexedForm
 };
 
 uint32_t TESFile_GetTESChunk(PluginFile* file);
-bool TESFile_GetChunkData_void_u_int(PluginFile* file, void* data, uint32_t size);
+bool TESFile_GetChunkData_uint(PluginFile* file, void* data, uint32_t size);
 
 void IndexedForm::TESQuestStage_Load(PluginFile* file)
 {
@@ -246,7 +246,7 @@ void IndexedForm::TESQuestStage_Load(PluginFile* file)
     if (file && TESFile_GetTESChunk(file) == indexChunk)
     {
         if (file->FormatVersion() > 23)
-            return static_cast<void>(TESFile_GetChunkData_void_u_int(file, &indexRecord, sizeof(indexRecord)));
+            return static_cast<void>(TESFile_GetChunkData_uint(file, &indexRecord, sizeof(indexRecord)));
 
         {
             struct LegacyIndex
@@ -257,7 +257,7 @@ void IndexedForm::TESQuestStage_Load(PluginFile* file)
             LegacyIndex legacy;
             legacy.index = 0;
             legacy.variation = 0;
-            TESFile_GetChunkData_void_u_int(file, &legacy, sizeof(legacy));
+            TESFile_GetChunkData_uint(file, &legacy, sizeof(legacy));
             indexRecord.index = legacy.index;
             indexRecord.variation = legacy.variation;
         }
@@ -281,8 +281,8 @@ extern "C" void TESQuestStage_InitItem(void* self, void* arg2)
 // @f4 0x1405f9050
 namespace ns_TESQuestStage_RemoveStageItem {
 // Reference: saved FNV ReleaseObject/FindOrAdd wrapper. Target passes its copied node pointer parameter by reference.
-struct Node;struct Object {void RemoveFirstEqual_TESQuestStage_2(Node* const&);void TESQuestStage_RemoveStageItem(Node*);};
-void Object::TESQuestStage_RemoveStageItem(Node* node){RemoveFirstEqual_TESQuestStage_2(node);}
+struct Node;struct Object {void RemoveFirstEqual_TESQuestStageItem(Node* const&);void TESQuestStage_RemoveStageItem(Node*);};
+void Object::TESQuestStage_RemoveStageItem(Node* node){RemoveFirstEqual_TESQuestStageItem(node);}
 }   // namespace ns_TESQuestStage_RemoveStageItem
 
 // @f4 0x1405f9070
@@ -421,7 +421,7 @@ public:
 };
 
 // BGSStoryTeller::pinstanceS
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 struct QUEST_STAGE_DATA
 {
@@ -462,7 +462,7 @@ bool TESQuestStage::SetDone(TESQuest* apQuest, bool abAllItems)
         {
             if (bNotifyStoryTeller)
             {
-                BSTSingletonSDMBase_pinstanceS_19->AddWaitingStageForQuest(apQuest->uiFormID, m_Data.sIndex, pItem->cItemIndex);
+                BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->AddWaitingStageForQuest(apQuest->uiFormID, m_Data.sIndex, pItem->cItemIndex);
             }
             pItem->Resolve(abAllItems);
         }
@@ -535,7 +535,7 @@ struct Local10
 };
 
 unsigned int TESFile_GetTESChunk(unsigned __int64);
-void TESFile_GetChunkData_void_u_int(unsigned __int64, void*, unsigned int);
+void TESFile_GetChunkData_uint(unsigned __int64, void*, unsigned int);
 unsigned char TESFile_NextChunk(unsigned __int64);
 
 unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
@@ -548,7 +548,7 @@ unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
 	unsigned int r0 = TESFile_GetTESChunk(auiArg1);
 	if ((unsigned int)r0 == 0x54445351)
 	{
-	TESFile_GetChunkData_void_u_int(auiArg1, &apThis->k14, 1);
+	TESFile_GetChunkData_uint(auiArg1, &apThis->k14, 1);
 	}
 	unsigned char r2 = TESFile_NextChunk(auiArg1);
 	if (!(unsigned char)r2)
@@ -560,7 +560,7 @@ unsigned char TESQuestStageItem_Load(Object* apThis, unsigned __int64 auiArg1)
 	v0 = r3;
 	if ((unsigned int)r3 == 0x304d414e)
 	{
-	TESFile_GetChunkData_void_u_int(auiArg1, &kLocal10, 4);
+	TESFile_GetChunkData_uint(auiArg1, &kLocal10, 4);
 	apThis->u8 = (unsigned __int64)kLocal10.u0;
 	unsigned char r5 = TESFile_NextChunk(auiArg1);
 	if (!(unsigned char)r5)
@@ -819,7 +819,7 @@ done:
 }   // namespace ns_TESQuestStageItem_Resolve
 
 // @f4 0x1405f9880
-namespace ns_lambda_e2870bf5_operator_call {
+namespace ns_TESQuestStage_lambda_e2870bf5_operator_call {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable21e {
     virtual void open();
@@ -832,17 +832,17 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int lambda_e2870bf5_operator_call(void* self, Closable21e* target)
+int TESQuestStage_lambda_e2870bf5_operator_call(void* self, Closable21e* target)
 {
     if (target != NULL) {
         target->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_e2870bf5_operator_call
+}   // namespace ns_TESQuestStage_lambda_e2870bf5_operator_call
 
 // @f4 0x1405f98b0
-namespace ns_lambda_e2870bf5_helper_func_cdecl {
+namespace ns_TESQuestStage_lambda_e2870bf5_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -855,17 +855,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_e2870bf5_helper_func_cdecl(Closable221* self)
+int TESQuestStage_lambda_e2870bf5_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_e2870bf5_helper_func_cdecl
+}   // namespace ns_TESQuestStage_lambda_e2870bf5_helper_func_cdecl
 
 // @f4 0x1405f9930
-namespace ns_lambda_aaceff5c_operator_call {
+namespace ns_TESQuestStage_lambda_aaceff5c_operator_call {
 struct Object;
 
 struct Object
@@ -876,18 +876,18 @@ struct Object
 
 void TESQuestStageItem_InitItem(unsigned __int64, unsigned __int64, unsigned __int64);
 
-unsigned int lambda_aaceff5c_operator_call(Object* apThis, unsigned __int64 auiArg1)
+unsigned int TESQuestStage_lambda_aaceff5c_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	TESQuestStageItem_InitItem(auiArg1, apThis->u8, apThis->u0);
 	return 1;
 }
-}   // namespace ns_lambda_aaceff5c_operator_call
+}   // namespace ns_TESQuestStage_lambda_aaceff5c_operator_call
 
 // @f4 0x1405f99c0
-namespace ns_lambda_fd7e2e76_operator_call {
+namespace ns_TESQuestStage_lambda_fd7e2e76_operator_call {
 extern "C" void BGSStoryTeller_AddWaitingStageForQuest(void* a, uint32_t b, uint32_t c, uint32_t d);
 extern "C" void TESQuestStageItem_Resolve(void* self, uint32_t value);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_19;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 struct Cls {
     void* ptr00;
@@ -901,7 +901,7 @@ struct Cls_arg {
     uint8_t unk15;
 };
 
-extern "C" int lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* arg)
+extern "C" int TESQuestStage_lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* arg)
 {
     if (self->unk10 != 0) {
         void* p = self->ptr00;
@@ -909,51 +909,51 @@ extern "C" int lambda_fd7e2e76_operator_call(Cls* self, Cls_arg* arg)
         uint32_t r8 = *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
         void* p2 = self->ptr08;
         uint32_t edx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p2) + 0x14);
-        BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_19, edx, r8, r9);
+        BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, edx, r8, r9);
     }
     TESQuestStageItem_Resolve(arg, self->unk11);
     return 1;
 }
-}   // namespace ns_lambda_fd7e2e76_operator_call
+}   // namespace ns_TESQuestStage_lambda_fd7e2e76_operator_call
 
 // @f4 0x1405f9a30
-namespace ns_lambda_f11da5da_operator_call {
+namespace ns_TESQuestStage_lambda_f11da5da_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_f11da5da_operator_call(uint32_t* key, uint64_t* value) {
+bool TESQuestStage_lambda_f11da5da_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_f11da5da_operator_call
+}   // namespace ns_TESQuestStage_lambda_f11da5da_operator_call
 
 // @f4 0x1405f9ab0
-namespace ns_lambda_28a45d4a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESQuestStage_lambda_28a45d4a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_28a45d4a_operator_call(const uint32_t& key, void* const& item)
+bool TESQuestStage_lambda_28a45d4a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_28a45d4a_operator_call
+}   // namespace ns_TESQuestStage_lambda_28a45d4a_operator_call
 
 // @f4 0x1405f9b40
-namespace ns_lambda_c4500a11_operator_call {
+namespace ns_TESQuestStage_lambda_c4500a11_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -973,24 +973,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_c4500a11_operator_call(void* unused, Record** recordSlot) {
+bool TESQuestStage_lambda_c4500a11_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_c4500a11_operator_call
+}   // namespace ns_TESQuestStage_lambda_c4500a11_operator_call
 
 // @f4 0x1405f9b90
-namespace ns_lambda_c4500a11_helper_func_cdecl {
+namespace ns_TESQuestStage_lambda_c4500a11_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -998,49 +998,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c4500a11_helper_func_cdecl(ManagedObject* const& object)
+bool TESQuestStage_lambda_c4500a11_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c4500a11_helper_func_cdecl
+}   // namespace ns_TESQuestStage_lambda_c4500a11_helper_func_cdecl
 
 // @f4 0x1405f9c10
-namespace ns_lambda_fcf00974_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESQuestStage_lambda_fcf00974_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_fcf00974_operator_call(void*, void* entry)
+bool TESQuestStage_lambda_fcf00974_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_fcf00974_operator_call
+}   // namespace ns_TESQuestStage_lambda_fcf00974_operator_call
 
 // @f4 0x1405f9c30
-namespace ns_lambda_fcf00974_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESQuestStage_lambda_fcf00974_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_fcf00974_helper_func_cdecl(void* const& item)
+bool TESQuestStage_lambda_fcf00974_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_fcf00974_helper_func_cdecl
+}   // namespace ns_TESQuestStage_lambda_fcf00974_helper_func_cdecl
 
 // @f4 0x1405f9c80
 namespace ns_ClearArray_TESQuestStageItem_BSTArrayHeapAllocator {
@@ -1111,13 +1111,13 @@ void RecordArray::ClearArray_TESQuestStageItem_BSTArrayHeapAllocator(bool releas
 }   // namespace ns_ClearArray_TESQuestStageItem_BSTArrayHeapAllocator
 
 // @f4 0x1405f9d80
-namespace ns_Find_TESQuestStage {
+namespace ns_Find_TESQuestStageItem_ArrayEqualFunctor {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_TESQuestStage(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESQuestStageItem_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -1126,10 +1126,10 @@ int32_t Find_TESQuestStage(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_TESQuestStage
+}   // namespace ns_Find_TESQuestStageItem_ArrayEqualFunctor
 
 // @f4 0x1405f9dd0
-namespace ns_Find_TESQuestStage_2 {
+namespace ns_Find_lambda_97a20c06 {
 struct Entry
 {
     uint8_t unknown000[0x15];
@@ -1143,7 +1143,7 @@ struct SearchArray
     uint32_t count;
 };
 
-int Find_TESQuestStage_2(SearchArray* object, const uint8_t* key, uint32_t startIndex)
+int Find_lambda_97a20c06(SearchArray* object, const uint8_t* key, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -1157,11 +1157,11 @@ int Find_TESQuestStage_2(SearchArray* object, const uint8_t* key, uint32_t start
     }
     return result;
 }
-}   // namespace ns_Find_TESQuestStage_2
+}   // namespace ns_Find_lambda_97a20c06
 
 // @f4 0x1405f9e20
-namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStageItem {
-// BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStageItem: destroys every item an array points to with TESCondition_dtor and returns its memory to the heap;
+namespace ns_BSTArray_ForEach_TESQuestStageItem {
+// BSTArray_ForEach_TESQuestStageItem: destroys every item an array points to with TESCondition_dtor and returns its memory to the heap;
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
@@ -1191,7 +1191,7 @@ struct ItemArray
     BSTArrayBase base;
 };
 
-uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStageItem(ItemArray* items)
+uint32_t BSTArray_ForEach_TESQuestStageItem(ItemArray* items)
 {
     for (Item* item : *items)
     {
@@ -1203,7 +1203,7 @@ uint32_t BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStageItem(Item
     }
     return 1;
 }
-}   // namespace ns_BSTArray_ForEach_BSContainer_ArrayElementDeleter_TESQuestStageItem
+}   // namespace ns_BSTArray_ForEach_TESQuestStageItem
 
 // @f4 0x1405f9f10
 namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aaceff5c {
@@ -1348,7 +1348,7 @@ struct Arr {
     Item15** end() { return count == 0 ? 0 : data + count; }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_19;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern void BGSStoryTeller_AddWaitingStageForQuest(void* g, unsigned int a, unsigned int b, unsigned int c);
 extern void TESQuestStageItem_Resolve(Item15* item, unsigned int arg);
 
@@ -1359,7 +1359,7 @@ int BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_fd7e2e76(Arr
     for (; it != end; ++it) {
         Item15* item = *it;
         if (args->flag)
-            BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_19, args->b->v, args->a->v, item->b);
+            BGSStoryTeller_AddWaitingStageForQuest(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, args->b->v, args->a->v, item->b);
         TESQuestStageItem_Resolve(item, args->arg);
     }
     return 1;
@@ -1383,7 +1383,7 @@ uint32_t BSStorage_Read_unsigned_char(char* arg0, char* arg1)
 }   // namespace ns_BSStorage_Read_unsigned_char
 
 // @f4 0x1405fa150
-namespace ns_RemoveFirstEqual_TESQuestStage {
+namespace ns_RemoveFirstEqual_TESQuestStageItem_ArrayEqualFunctor {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1391,7 +1391,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESQuestStage(PointerArray* array, void** target)
+bool RemoveFirstEqual_TESQuestStageItem_ArrayEqualFunctor(PointerArray* array, void** target)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
@@ -1412,10 +1412,10 @@ bool RemoveFirstEqual_TESQuestStage(PointerArray* array, void** target)
     }
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqual_TESQuestStage
+}   // namespace ns_RemoveFirstEqual_TESQuestStageItem_ArrayEqualFunctor
 
 // @f4 0x1405fa1f0
-namespace ns_RemoveFirstEqual_TESQuestStage_2 {
+namespace ns_RemoveFirstEqual_TESQuestStageItem {
 // A pointer array laid out as the engine's arrays are.
 struct PointerArray {
     BSTArrayHeapAllocator allocator;
@@ -1423,7 +1423,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESQuestStage_2(PointerArray* array, void** target)
+bool RemoveFirstEqual_TESQuestStageItem(PointerArray* array, void** target)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < array->base.size && index == 0xFFFFFFFF; ++i) {
@@ -1444,7 +1444,7 @@ bool RemoveFirstEqual_TESQuestStage_2(PointerArray* array, void** target)
     }
     return index != 0xFFFFFFFF;
 }
-}   // namespace ns_RemoveFirstEqual_TESQuestStage_2
+}   // namespace ns_RemoveFirstEqual_TESQuestStageItem
 
 // @f4 0x1405fa290
 namespace ns_BSStorage_Write_unsigned_char {
@@ -1500,20 +1500,20 @@ Obj* BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ctor
 
 // @f4 0x1405fa340
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TESQuestStage {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback {
 uint64_t REFREventCallbacks_IEventCallbackFactory_RegisterFactory(uint64_t);
 
-extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4[];
+extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 
-uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TESQuestStage(uint64_t arg1, uint64_t arg2)
+uint64_t REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback(uint64_t arg1, uint64_t arg2)
 {
     *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback);
     static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>((arg1 + 8)), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x4f) + 0x1)), reinterpret_cast<const char*>(arg2), static_cast<size_t>(0x4f)));
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(arg1);
     return arg1;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_StageItemFinishedCallback
 
 // @f4 0x1405fa400
 namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_dtor {
@@ -1541,18 +1541,18 @@ void TESQuestStageItemPtrArray::BSTArray_TESQuestStageItem_BSTArrayHeapAllocator
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1405fa450
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TESQuestStage {
-extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4[];
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_StageItemFinishedCallback {
+extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* apThis);
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* apThis);
 
-void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TESQuestStage(void** apThis)
+void REFREventCallbacks_ConcreteEventCallbackFactory_dtor_StageItemFinishedCallback(void** apThis)
 {
-	*apThis = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4;
+	*apThis = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback;
 	REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(apThis);
 	REFREventCallbacks_IEventCallbackFactory_dtor(apThis);
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_StageItemFinishedCallback
 
 // @f4 0x1405fa4c0
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestStageItem_operator_call {
@@ -1601,9 +1601,9 @@ void StageItemFinishedCallback::StageItemFinishedCallback_operator_call()
 }   // namespace ns_StageItemFinishedCallback_operator_call
 
 // @f4 0x1405fa540
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_TESQuestStage {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_StageItemFinishedCallback {
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
-extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4[];
+extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
@@ -1612,7 +1612,7 @@ void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfStageItemFinishedCallback; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object, uint32_t flags) {
-    *static_cast<const void* const**>(object) = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4;
+    *static_cast<const void* const**>(object) = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
@@ -1623,7 +1623,7 @@ void* DeleteConcreteEventCallbackFactoryOfStageItemFinishedCallback(void* object
     }
     return object;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dtor_StageItemFinishedCallback
 
 // @f4 0x1405fa5b0
 namespace ns_StageItemFinishedCallback_scalar_deleting_dtor {
@@ -1736,7 +1736,7 @@ void TESQuestStageItemPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1405fa750
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TESQuestStage {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_StageItemFinishedCallback {
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern const void* const StageItemFinishedCallback_vftable[];
@@ -1848,19 +1848,19 @@ void ConcreteEventCallbackFactory<StageItemFinishedCallback>::Create(
 }
 
 } // namespace REFREventCallbacks
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_StageItemFinishedCallback
 
 // @f4 0x1405fa800
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TESQuestStage {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_StageItemFinishedCallback {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TESQuestStage(UnkObject* self) {
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_StageItemFinishedCallback(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_StageItemFinishedCallback
 
 // @f4 0x1405fa810
 namespace ns_TESQuestStageItem_GetFailQuest {
@@ -1881,7 +1881,7 @@ uint32_t Object::TESQuestStageItem_GetFailQuest() const
 }   // namespace ns_TESQuestStageItem_GetFailQuest
 
 // @f4 0x1405fa820
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TESQuestStage {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_StageItemFinishedCallback {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -1897,10 +1897,10 @@ struct UnkObject {
     void* unk58;
 };
 
-void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TESQuestStage(UnkObject* self) {
+void* REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_StageItemFinishedCallback(UnkObject* self) {
     return self->unk58;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_StageItemFinishedCallback
 
 // @f4 0x1405fa830
 namespace ns_StageItemFinishedCallback_GetType {
@@ -2118,7 +2118,7 @@ bool StageItemFinishedCallback_Save(SourcePacket* source, StreamWriter* writer)
 }   // namespace ns_StageItemFinishedCallback_Save
 
 // @f4 0x1405faad0
-namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TESQuestStage {
+namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback {
 struct StateNode;
 
 struct StateNodeDispatch
@@ -2137,17 +2137,17 @@ struct StateOwner
     uint8_t ownerState[0x58];
     StateNode* current;
 
-    void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TESQuestStage(StateNode* replacement);
+    void REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback(StateNode* replacement);
 };
 
-void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TESQuestStage(StateNode* replacement)
+void StateOwner::REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback(StateNode* replacement)
 {
     StateNode* previous = current;
     if (previous)
         replacement->dispatch->InheritState(replacement, previous);
     current = replacement;
 }
-}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_TESQuestStage
+}   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_SetNext_StageItemFinishedCallback
 
 // @f4 0x1429d7540
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage {
@@ -2180,34 +2180,34 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESQuestStage
 
 // @f4 0x1429d7580
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage
 
 // @f4 0x1429d7590
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage
 
 // @f4 0x1429d75a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage
 
 // @f4 0x1429d75b0
 namespace ns_init_StageItemFinishedCallback_sCallbackTypeC {
@@ -2251,11 +2251,11 @@ void init_DEG_1_TESQuestStage()
 // @f4 0x1429d7620
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestStage {
 extern unsigned char EmptyIdentifierSC_TESQuestStage[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestStage()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESQuestStage, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESQuestStage, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESQuestStage
 
@@ -2327,13 +2327,13 @@ extern char StageItemFinishedCallback_sCallbackTypeC;
 extern void* sQuestStageCallbackFactory;
 extern char sQuestStageCallbackFactory_pType_0[0x50];
 extern void* sQuestStageCallbackFactory_pNext;
-extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4[];
+extern void* REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 
 // Static initializer: sets up the terminal-run-results callback factory with its event name and registers an exit handler.
 void init_sQuestStageCallbackFactory()
 {
     const char* name = BSFixedString_QString(&StageItemFinishedCallback_sCallbackTypeC);
-    sQuestStageCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4;
+    sQuestStageCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback;
     sQuestStageCallbackFactory_pNext = 0;
     strncpy_s(sQuestStageCallbackFactory_pType_0, 0x50, name, 0x4f);
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(&sQuestStageCallbackFactory);
@@ -2384,12 +2384,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2401,31 +2401,31 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuestStage
 
 // @f4 0x142b6f2a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESQuestStage
 
 // @f4 0x142b6f2b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESQuestStage
 
 // @f4 0x142b6f2c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESQuestStage_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESQuestStage
 
 // @f4 0x142b6f2d0
 namespace ns_atexit_StageItemFinishedCallback_sCallbackTypeC {
@@ -2463,7 +2463,7 @@ void atexit_LogEntryS()
 
 // @f4 0x142b6f340
 namespace ns_atexit_sQuestStageCallbackFactory {
-extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4[];
+extern unsigned char REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback[];
 extern void* sQuestStageCallbackFactory;
 
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
@@ -2471,7 +2471,7 @@ void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
 
 void atexit_sQuestStageCallbackFactory()
 {
-    sQuestStageCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_4;
+    sQuestStageCallbackFactory = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_StageItemFinishedCallback;
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(&sQuestStageCallbackFactory);
     REFREventCallbacks_IEventCallbackFactory_dtor(&sQuestStageCallbackFactory);
 }

@@ -8,8 +8,8 @@
 // @f4 0x140df6c50
 namespace ns_Actor_GetActorValue {
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -237,12 +237,12 @@ void Actor::WeapReloadSpeedModifiedCallback(Actor* apActor, const ActorValueInfo
 
 // @f4 0x140dfb4f0
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440 {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemTagGuard {
     uint32_t oldTag;
-    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~MemTagGuard() { etMemContextS_2 = oldTag; }
+    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS) { etMemContextS = tag; }
+    ~MemTagGuard() { etMemContextS = oldTag; }
 };
 
 struct LockGuard {
@@ -274,7 +274,7 @@ struct Obj {
 
 extern "C" void* FixedStrings_strReloadSpeedMult;
 
-extern "C" bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(void* graph, void* name, float val);
+extern "C" bool BShkbAnimationGraph_SetVariableImpl_float(void* graph, void* name, float val);
 
 void Obj::TargetFunc(float** valPtr) {
     MemTagGuard tag(0x73);
@@ -282,7 +282,7 @@ void Obj::TargetFunc(float** valPtr) {
     for (uint32_t i = 0; i < arr40.size; ++i) {
         void* graph = arr40.Data()[i];
         if (graph) {
-            BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(graph, &FixedStrings_strReloadSpeedMult, **valPtr);
+            BShkbAnimationGraph_SetVariableImpl_float(graph, &FixedStrings_strReloadSpeedMult, **valPtr);
         }
     }
 }

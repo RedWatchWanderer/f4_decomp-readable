@@ -1,9 +1,11 @@
 // Functions of bsscript/BSScriptObjectTypeInfo in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <new>
 #include "BSTArray.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 #include <string.h>
 #include "BSScrapArray.h"
@@ -11,8 +13,8 @@
 // @f4 0x1426f45d0
 namespace ns_BSScript_ObjectTypeInfo_ConstructObjectMemberVars {
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -66,7 +68,7 @@ public:
 
     template <class F>
     BSContainer::ForEachResult ForEachVariable(F& arFunctor, ParentTraversalOrder aeOrder) const;
-    BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo(InitObjectMembersFunctor& arFunctor, ParentTraversalOrder aeOrder) const;
+    BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachVariable_InitObjectMembersFunctor(InitObjectMembersFunctor& arFunctor, ParentTraversalOrder aeOrder) const;
 
     void ConstructObjectMemberVars(Variable* apVars) const;
 
@@ -110,7 +112,7 @@ __forceinline BSContainer::ForEachResult ObjectTypeInfo::ForEachVariable(F& arFu
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (eLinkedValid == kLinkedValid) {
         if (pParentTypeInfo)
-            eResult = pParentTypeInfo->BSScript_ObjectTypeInfo_ForEachVariable_BSScriptObjectTypeInfo(arFunctor, aeOrder);
+            eResult = pParentTypeInfo->BSScript_ObjectTypeInfo_ForEachVariable_InitObjectMembersFunctor(arFunctor, aeOrder);
         uint64_t uiFlagIndex = 0;
         VariableInfo* pIter = GetVariableIter();
         VariableInfo* pEnd = pIter + uiVariableCount;
@@ -182,11 +184,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -273,8 +275,338 @@ unsigned int ObjectTypeInfo::GetVariableIndex(const BSFixedString& asName) const
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_GetVariableIndex
 
+// @f4 0x1426f74e0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSScript_ObjectTypeInfo_MergePropertyGroupsImpl {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BSFixedString {
+public:
+    ~BSFixedString();
+    static const BSFixedString& QEmptyString();
+    void* pData;
+};
+
+namespace BSContainer {
+    enum ForEachResult { kStop = 0, kContinue = 1 };
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    ~BSTArray()
+    {
+        T* pData = static_cast<T*>(this->data);
+        if (pData) {
+            for (uint32_t i = 0, n = size; i < n; ++i)
+                pData[i].~T();
+            this->Deallocate();
+            size = 0;
+        }
+    }
+    uint32_t GetSize() const { return size; }
+    T* begin() const { if (!size) return 0; return static_cast<T*>(this->data); }
+    T* end() const { if (!size) return 0; return static_cast<T*>(this->data) + size; }
+    uint32_t Add(const T& arItem);
+    template <class U, class A2>
+    bool AppendTo(BSTArray<U, A2>& arDest) const;
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* p = pPtr;
+        if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0) {
+            p->~T();
+            MemoryManager::Instance().Deallocate(p, false);
+        }
+    }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+    T* pPtr;
+};
+
+// sort order for the ungrouped property names
+struct lambda_129f45fbfa233876f9cae43da2d1e7ac {
+    bool operator()(const BSFixedString& arA, const BSFixedString& arB) const;
+};
+
+uint32_t ArrayPartitionRecursive_lambda_6288de46(BSTArray<BSFixedString, BSTArrayHeapAllocator>& arArray, const lambda_129f45fbfa233876f9cae43da2d1e7ac& arCmp, uint32_t auiLo, uint32_t auiHi);
+void ArrayQuickSortRecursive_lambda_6288de46(BSTArray<BSFixedString, BSTArrayHeapAllocator>& arArray, const lambda_129f45fbfa233876f9cae43da2d1e7ac& arCmp, uint32_t auiLo, uint32_t auiHi);
+
+namespace BSScript { struct PropertyInfo; }
+
+struct lambda_97faa5deb677ac3050ba9713194352dc {
+    BSTArray<BSFixedString, BSTArrayHeapAllocator>& kmyProperties;
+    BSContainer::ForEachResult operator()(const BSScript::PropertyInfo& arInfo) const;
+};
+
+namespace BSScript {
+
+class PropertyGroupInfo {
+public:
+    ~PropertyGroupInfo();
+    uint32_t uiRefCount;
+    BSFixedString sGroupName;
+    BSFixedString sDocString;
+    uint32_t uiUserFlags;
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> kPropertyNames;   // 0x20
+};
+
+struct PropertyGroupData;
+
+class IComplexType {
+public:
+    virtual ~IComplexType();
+    uint32_t uiRefCount;
+};
+
+struct UserFlagInfo { BSFixedString sName; };
+struct VariableInfo { BSFixedString sName; uint64_t uiType; uint64_t uiPad; };
+struct InitialValue { uint32_t uiVariableIndex; uint64_t uiType; uint64_t uiValue; };
+struct PropertyInfo { BSFixedString sName; char cRest[0x40]; };
+
+class ObjectTypeInfo : public IComplexType {
+public:
+    enum LinkValidState { kNotLinked = 0, kCurrentlyLinking = 1, kLinkedInvalid = 2, kLinkedValid = 3 };
+    enum ParentTraversalOrder { kParentsFirst = 0, kNoParents = 1, kParentsLast = 2 };
+
+    struct MergePropertyGroupLambda {
+        MergePropertyGroupLambda(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arMerged,
+                                 BSTSmartPointer<PropertyGroupInfo>& arUngrouped, ParentTraversalOrder aeOrder)
+            : rMerged(arMerged), rUngrouped(arUngrouped), eOrder(aeOrder) {}
+        int operator()(PropertyGroupData* const& apData) const;
+        BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& rMerged;
+        BSTSmartPointer<PropertyGroupInfo>& rUngrouped;
+        ParentTraversalOrder eOrder;
+    };
+
+    template <class F>
+    BSContainer::ForEachResult ForEachProperty(F& arFunctor, ParentTraversalOrder aeTraverseParents) const;
+
+private:
+    void MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arkMergedGroupInfos, ParentTraversalOrder aeTraverseParents) const;
+    static void FindOrCreatePropertyGroupForMerge(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arkGroups,
+                                                  const BSFixedString& arName, const BSFixedString& arDoc,
+                                                  BSTSmartPointer<PropertyGroupInfo>& arGroup);
+
+    BSFixedString sName;
+    BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;
+    BSFixedString sDocString;
+    BSTArray<PropertyGroupData*, BSTArrayHeapAllocator> kPropertyGroups;
+    unsigned int eLinkedValid : 2;
+    unsigned int bConst : 1;
+    unsigned int uiUserFlagCount : 5;
+    unsigned int uiVariableCount : 10;
+    unsigned int uiVariableUserFlagCount : 6;
+    unsigned int uiInitialValueCount : 10;
+    unsigned int uiPropertyCount : 10;
+    unsigned int uiStaticFunctionCount : 9;
+    unsigned int uiEmptyStateMemberFunctionCount : 11;
+    unsigned int uiNamedStateCount : 7;
+    unsigned int uiInitialState : 7;
+    void* pData;
+};
+
+extern BSFixedString sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo;   // sUngroupedPropertyGroupNameC
+
+}
+
+inline BSContainer::ForEachResult lambda_97faa5deb677ac3050ba9713194352dc::operator()(const BSScript::PropertyInfo& arInfo) const
+{
+    kmyProperties.Add(arInfo.sName);
+    return BSContainer::kContinue;
+}
+
+namespace BSScript {
+
+template <class F>
+inline BSContainer::ForEachResult ObjectTypeInfo::ForEachProperty(F& arFunctor, ParentTraversalOrder aeTraverseParents) const
+{
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    if (eLinkedValid == kLinkedValid) {
+        if (aeTraverseParents == kParentsFirst && pParentTypeInfo)
+            eResult = pParentTypeInfo->ForEachProperty(arFunctor, aeTraverseParents);
+        // the property records follow the user flags, variables and initial values in pData
+        const VariableInfo* pVariables = reinterpret_cast<const VariableInfo*>(static_cast<const UserFlagInfo*>(pData) + uiUserFlagCount);
+        const InitialValue* pInitialValues = reinterpret_cast<const InitialValue*>(pVariables + uiVariableCount);
+        const PropertyInfo* pIter = reinterpret_cast<const PropertyInfo*>(pInitialValues + uiInitialValueCount);
+        const PropertyInfo* pEnd = pIter + uiPropertyCount;
+        for (; pIter != pEnd && eResult == BSContainer::kContinue; ++pIter)
+            eResult = arFunctor(*pIter);
+        if (aeTraverseParents == kParentsLast && pParentTypeInfo && eResult == BSContainer::kContinue)
+            eResult = pParentTypeInfo->ForEachProperty(arFunctor, aeTraverseParents);
+    }
+    return eResult;
+}
+
+// src: reasoned (thin wrapper over ArrayQuickSortRecursive)
+template <class T, class Sorter, class Allocator>
+inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Sorter& arCmp)
+{
+    uint32_t uiSize = arArray.GetSize();
+    if (uiSize > 1) {
+        uint32_t uiHi = uiSize - 1;
+        if (0 < uiHi) {
+            uint32_t uiPivot = ArrayPartitionRecursive_lambda_6288de46(arArray, arCmp, 0, uiHi);
+            if (uiPivot > 0)
+                ArrayQuickSortRecursive_lambda_6288de46(arArray, arCmp, 0, uiPivot - 1);
+            if (uiPivot < arArray.GetSize() - 1)
+                ArrayQuickSortRecursive_lambda_6288de46(arArray, arCmp, uiPivot + 1, uiHi);
+        }
+    }
+}
+
+// src: PC_PDB_2019 0x1426f74e0
+void ObjectTypeInfo::MergePropertyGroupsImpl(BSTArray<BSTSmartPointer<PropertyGroupInfo>, BSTArrayHeapAllocator>& arkMergedGroupInfos, ParentTraversalOrder aeTraverseParents) const
+{
+    if (pParentTypeInfo && aeTraverseParents == kParentsFirst)
+        pParentTypeInfo->MergePropertyGroupsImpl(arkMergedGroupInfos, aeTraverseParents);
+
+    BSTSmartPointer<PropertyGroupInfo> kungroupedGroup;
+    if (kPropertyGroups.GetSize() > 0) {
+        MergePropertyGroupLambda kLambda(arkMergedGroupInfos, kungroupedGroup, aeTraverseParents);
+        for (PropertyGroupData** pIter = kPropertyGroups.begin(), **pEnd = kPropertyGroups.end(); pIter != pEnd; ++pIter) {
+            if (kLambda(*pIter) != BSContainer::kContinue)
+                break;
+        }
+    } else if (uiPropertyCount > 0) {
+        BSTArray<BSFixedString, BSTArrayHeapAllocator> kmyProperties;
+        lambda_97faa5deb677ac3050ba9713194352dc kFunctor = { kmyProperties };
+        ForEachProperty(kFunctor, kNoParents);
+        FindOrCreatePropertyGroupForMerge(arkMergedGroupInfos, sUngroupedPropertyGroupNameC_BSScriptObjectTypeInfo, BSFixedString::QEmptyString(), kungroupedGroup);
+        kmyProperties.AppendTo(kungroupedGroup->kPropertyNames);
+    }
+
+    if (kungroupedGroup) {
+        ArrayQuickSort(kungroupedGroup->kPropertyNames, lambda_129f45fbfa233876f9cae43da2d1e7ac());
+    }
+
+    if (pParentTypeInfo && aeTraverseParents == kParentsLast)
+        pParentTypeInfo->MergePropertyGroupsImpl(arkMergedGroupInfos, aeTraverseParents);
+}
+
+}
+}   // namespace ns_BSScript_ObjectTypeInfo_MergePropertyGroupsImpl
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x1426f7790
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSScript_ObjectTypeInfo_FindOrCreatePropertyGroupForMerge {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+namespace BSStringPool {
+class Entry;
+}
+
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& other);
+    BSStringPool::Entry* pData;
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    const BSTSmartPointer& operator=(T* object);
+
+    void Reset()
+    {
+        if (T* previous = pPtr) {
+            pPtr = 0;
+            if (_InterlockedDecrement(&previous->iRefCount) == 0)
+                delete previous;
+        }
+    }
+
+    T* get() const { return pPtr; }
+
+private:
+    T* pPtr;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    uint32_t Add(const T& item);
+    ~BSTArray();
+};
+
+namespace BSScript {
+class PropertyGroupInfo {
+    friend class ObjectTypeInfo;
+
+    PropertyGroupInfo(const BSFixedString& name, const BSFixedString& docString, uint32_t userFlags)
+        : iRefCount(0), sGroupName(name), sDocString(docString), uiUserFlags(userFlags)
+    {}
+
+public:
+    ~PropertyGroupInfo();
+
+    static void* operator new(size_t size) throw()
+    {
+        return MemoryManager::Instance().Allocate(size, 0, false);
+    }
+
+    static void operator delete(void* memory)
+    {
+        MemoryManager::Instance().Deallocate(memory, false);
+    }
+
+    long iRefCount;
+
+private:
+    BSFixedString sGroupName;
+    BSFixedString sDocString;
+    uint32_t uiUserFlags;
+    BSTArray<BSFixedString> kProperties;
+};
+
+typedef BSTSmartPointer<PropertyGroupInfo> PropertyGroupInfoPtr;
+typedef BSTArray<PropertyGroupInfoPtr> PropertyGroupInfoArray;
+
+struct FindPropertyGroup {
+    const BSFixedString& groupName;
+    PropertyGroupInfoPtr& output;
+};
+
+class ObjectTypeInfo {
+    static void FindOrCreatePropertyGroupForMerge(PropertyGroupInfoArray& arkMergedGroupInfos,
+        const BSFixedString& asGroupName, const BSFixedString& asDocString,
+        PropertyGroupInfoPtr& arkOutput);
+};
+}
+
+extern "C" void BSTArray_ForEach_lambda_9091a531(BSScript::PropertyGroupInfoArray& groups,
+    const BSScript::FindPropertyGroup& find);
+
+// src: PC_PDB_2019 0x1426f7790
+void BSScript::ObjectTypeInfo::FindOrCreatePropertyGroupForMerge(PropertyGroupInfoArray& arkMergedGroupInfos,
+    const BSFixedString& asGroupName, const BSFixedString& asDocString,
+    PropertyGroupInfoPtr& arkOutput)
+{
+    arkOutput.Reset();
+
+    const FindPropertyGroup find = { asGroupName, arkOutput };
+    BSTArray_ForEach_lambda_9091a531(arkMergedGroupInfos, find);
+    if (!arkOutput.get()) {
+        arkOutput = new PropertyGroupInfo(asGroupName, asDocString, 0);
+        arkMergedGroupInfos.Add(arkOutput);
+    }
+}
+}   // namespace ns_BSScript_ObjectTypeInfo_FindOrCreatePropertyGroupForMerge
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
 // @f4 0x1426f7b60
-namespace ns_lambda_dfe4d123_operator_call {
+namespace ns_BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call {
 extern char MemoryManager_Instance_cbuffer[];          // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
 
@@ -436,7 +768,93 @@ int ObjectTypeInfo::MergePropertyGroupLambda::operator()(PropertyGroupData* cons
 }
 
 }
-}   // namespace ns_lambda_dfe4d123_operator_call
+}   // namespace ns_BSScriptObjectTypeInfo_lambda_dfe4d123_operator_call
+
+// @f4 0x1426f7e90
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_AppendTo_BSScriptObjectTypeInfo {
+// src: PC_PDB_2019 0x1426f7e90
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& arSource);
+
+    void* pData;
+};
+
+template <class T>
+class BSTArrayConstIterator {
+public:
+    __forceinline BSTArrayConstIterator(const T* apElement) : pElement(apElement) {}
+    __forceinline bool operator!=(const BSTArrayConstIterator& arOther) const { return pElement != arOther.pElement; }
+    __forceinline BSTArrayConstIterator& operator++()
+    {
+        ++pElement;
+        return *this;
+    }
+    __forceinline const T& operator*() const { return *pElement; }
+
+    const T* pElement;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDestArray) const;
+
+    __forceinline bool Reserve(unsigned int auiCount)
+    {
+        if (this->capacity < auiCount)
+            return SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, auiCount, sizeof(T));
+        return true;
+    }
+
+    __forceinline unsigned int Grow()
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        return AddUninitialized(kFunctor, this->capacity, sizeof(T));
+    }
+
+    __forceinline void Add(const T& arValue)
+    {
+        unsigned int uiIndex = Grow();
+        if (uiIndex != 0xffffffff)
+            new (static_cast<T*>(this->Allocator::data) + uiIndex) T(arValue);
+    }
+
+    __forceinline const T* begin() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data);
+    }
+    __forceinline const T* end() const
+    {
+        if (!size)
+            return 0;
+        return static_cast<const T*>(this->Allocator::data) + size;
+    }
+};
+
+template <class T, class Allocator>
+template <class U, class A>
+bool BSTArray<T, Allocator>::AppendTo(BSTArray<U, A>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.Reserve(size + arDestArray.size)) {
+        bResult = true;
+        for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray.Add(*it);
+    }
+    return bResult;
+}
+
+template bool BSTArray<BSFixedString, BSTArrayHeapAllocator>::AppendTo<BSFixedString, BSTArrayHeapAllocator>(
+    BSTArray<BSFixedString, BSTArrayHeapAllocator>&) const;
+}   // namespace ns_BSTArray_AppendTo_BSScriptObjectTypeInfo
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1426f81a0
 namespace ns_BSSwap_BSScript_ObjectTypeInfo_PropertyInfo {
@@ -516,7 +934,7 @@ template void BSSwap<BSScript::ObjectTypeInfo::PropertyInfo>(
 }   // namespace ns_BSSwap_BSScript_ObjectTypeInfo_PropertyInfo
 
 // @f4 0x1426f9290
-namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScript_ObjectTypeInfo_NamedStateInfo_u_int {
+namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_NamedStateInfo {
 class BSFixedString {
     const char* data;
 public:
@@ -575,10 +993,10 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::NamedStateInfo >(NamedS
         QuickSortRecursive(apBase + partition + 1, auiCount - partition - 1);
 }
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScript_ObjectTypeInfo_NamedStateInfo_u_int
+}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_NamedStateInfo
 
 // @f4 0x1426f95e0
-namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScript_ObjectTypeInfo_VariableInfo_u_int {
+namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_VariableInfo {
 class BSFixedString {
     const char* data;
 public:
@@ -637,7 +1055,7 @@ void ObjectTypeInfo::QuickSortRecursive< ObjectTypeInfo::VariableInfo >(Variable
         QuickSortRecursive(apBase + partition + 1, auiCount - partition - 1);
 }
 }
-}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_BSScript_ObjectTypeInfo_VariableInfo_u_int
+}   // namespace ns_BSScript_ObjectTypeInfo_QuickSortRecursive_VariableInfo
 
 // @f4 0x1426fa200
 namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_dtor {
@@ -697,7 +1115,7 @@ ObjectTypeInfo::PropertyInfo::~PropertyInfo() {
 }   // namespace ns_BSScript_ObjectTypeInfo_PropertyInfo_dtor
 
 // @f4 0x1426fab10
-namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_void {
+namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BSScriptObjectTypeInfo {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -738,4 +1156,4 @@ uint32_t BSTArray<BSFixedString, BSScrapArrayAllocator>::Add()
     }
     return index;
 }
-}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_void
+}   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BSScriptObjectTypeInfo

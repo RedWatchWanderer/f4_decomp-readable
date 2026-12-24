@@ -7,13 +7,13 @@
 namespace ns_GetMatchingSyncEvent_BGSSynchronizedAnimationManager {
 struct BSFixedString {
   const void *entry;
-  BSFixedString() { BSFixedString_ctor_void(); }
+  BSFixedString() { BSFixedString_ctor(); }
   ~BSFixedString() { BSFixedString_dtor(); }
-  void BSFixedString_ctor_void();
+  void BSFixedString_ctor();
   void BSFixedString_dtor();
-  void BSFixedString_operator_assign_BSFixedString(const BSFixedString &) throw();
+  void BSFixedString_operator_assign(const BSFixedString &) throw();
   BSFixedString &operator=(const BSFixedString &s) throw() {
-    BSFixedString_operator_assign_BSFixedString(s);
+    BSFixedString_operator_assign(s);
     return *this;
   }
 };
@@ -91,7 +91,7 @@ struct PlacementEntry {
   PlacementList *items;
   PlacementEntry *next;
 };
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *, const void *, unsigned) throw();
+extern void BSCRC32_GenerateCRC_uint64(unsigned *, const void *, unsigned) throw();
 struct PlacementTable {
   unsigned storagePolicy, capacity, freeCount, lastFree;
   PlacementEntry *sentinel;
@@ -99,7 +99,7 @@ struct PlacementTable {
   PlacementEntry *entries;
   bool findList(const BSFixedString &key, PlacementList *&list) const {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.entry, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, key.entry, 0);
     PlacementEntry *found = 0;
     if (entries) {
       PlacementEntry *entry = &entries[(capacity - 1) & hash];
@@ -121,7 +121,7 @@ struct PlacementTable {
 };
 extern PlacementTable SyncAnimData_at_8;
 static inline PlacementTable *GetPlacementTable() { return &SyncAnimData_at_8; }
-bool GetMatchingSyncEvent_BGSSynchronizedAnimationManager(const BSFixedString &key, const Placement &reference,
+bool GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(const BSFixedString &key, const Placement &reference,
                    BSFixedString &result) {
   Placement fallback;
   PlacementList *placements;

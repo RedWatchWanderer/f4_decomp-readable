@@ -13,11 +13,11 @@ class IFormFactory;
 class NiAVObject;
 class TBO_InstanceData;
 
-extern void PerceptionConditionModified_Actor_bool_float(class Actor *apActor, bool abCrippleStatusChanged,
+extern void PerceptionConditionModified(class Actor *apActor, bool abCrippleStatusChanged,
                           float afNewValue);
 extern void BrainConditionModified(class Actor &arActor, bool abCrippleStatusChanged,
                           float afNewValue);
-extern void MobilityConditionModified_Actor_ActorValueInfo_bool(class Actor *apActor,
+extern void MobilityConditionModified(class Actor *apActor,
                           class ActorValueInfo const &arInfo,
                           bool abCrippleStatusChanged);
 extern void AttackConditionModified(class Actor *apActor,
@@ -26,7 +26,7 @@ extern void AttackConditionModified(class Actor *apActor,
 extern void AIProcess_SetLastCrippledValue(AIProcess *self,
                           class ActorValueInfo const *apActorValue);
 // The greeting takes a pair of 32-bit dialogue identifiers.
-extern bool AIProcess_ProcessGreet_AIProcess_High(AIProcess *self, class Actor *apActor, int aeType,
+extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor *apActor, int aeType,
                           int aeSubtype, class TESObjectREFR *apTarget,
                           class BGSDialogueBranch *apBranch, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
@@ -36,7 +36,7 @@ extern const MovementPtr &Actor_QMovementControllerNPC(Actor const *self);
 extern void MovementControllerNPC_SetCrippled(MovementControllerNPC *self, bool abCrippled);
 extern class BGSBodyPartData *Actor_GetBodyPartData(Actor const *self);
 // The limb index advances as a signed integer through 26 slots.
-extern class BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(BGSBodyPartData const *self, int aType);
+extern class BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(BGSBodyPartData const *self, int aType);
 extern void BGSBodyPart_HideOnCrippleGeometry(unsigned int auIndex, class NiAVObject *apObj);
 extern void BGSBodyPart_RemoveOnCrippleArtObject(BGSBodyPart *self, class Actor *apActor);
 extern class BSExtraData *BaseExtraList_GetExtraData(BaseExtraList const *self,
@@ -49,7 +49,7 @@ extern class IFormFactory *IFormFactory_GetFormFactory(unsigned char aucType);
 extern bool BGSObjectInstanceExtra_RemoveModsOnLimb(BGSObjectInstanceExtra *self, class Actor &arActor,
                           class ActorValueInfo const &arActorValue,
                           unsigned int &arModsRemaining, void *apModsRemoved);
-extern bool BaseExtraList_RemoveExtra_u_char(BaseExtraList *self, unsigned char acType);
+extern bool BaseExtraList_RemoveExtra_uchar(BaseExtraList *self, unsigned char acType);
 extern class TBO_InstanceData *ExtraDataList_CreateInstanceData(ExtraDataList *self,
                                              class TESBoundObject *apObject,
                                              bool abGenerateName);
@@ -80,7 +80,7 @@ public:
   }
   void Remove(unsigned char t) {
     BSAutoLock<BSReadWriteLock, WritePolicy> write(ExtraRWLock);
-    BaseExtraList_RemoveExtra_u_char(&ExtraData, t);
+    BaseExtraList_RemoveExtra_uchar(&ExtraData, t);
   }
 };
 
@@ -171,9 +171,9 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
       AttackConditionModified(apActor, arInfo, changed);
     else if (&arInfo == ActorValue::QInstance().pLEFT_MOBILITY_CONDITION ||
              &arInfo == ActorValue::QInstance().pRIGHT_MOBILITY_CONDITION)
-      MobilityConditionModified_Actor_ActorValueInfo_bool(apActor, arInfo, changed);
+      MobilityConditionModified(apActor, arInfo, changed);
     else if (&arInfo == ActorValue::QInstance().pPERCEPTION_CONDITION)
-      PerceptionConditionModified_Actor_bool_float(apActor, changed, afOriginalValue + afDelta);
+      PerceptionConditionModified(apActor, changed, afOriginalValue + afDelta);
     else if (&arInfo == ActorValue::QInstance().pBRAIN_CONDITION)
       BrainConditionModified(*apActor, changed, afOriginalValue + afDelta);
     else
@@ -184,7 +184,7 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
       if (crippled && !ActorMethods(apActor).IsDead(apActor, false) &&
           apActor->pCurrentProcess) {
         AIProcess_SetLastCrippledValue(apActor->pCurrentProcess, &arInfo);
-        AIProcess_ProcessGreet_AIProcess_High(apActor->pCurrentProcess, apActor, 3, 44, apActorSource,
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, 3, 44, apActorSource,
                       0, false, false, false, false);
       }
       bool impaired =
@@ -197,7 +197,7 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
         BGSBodyPartData *parts = Actor_GetBodyPartData(apActor);
         if (parts)
           for (int i = 0; i < 26; ++i) {
-            BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(parts, i);
+            BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, i);
             if (part && part->actorValue == &arInfo) {
               unsigned index = part->hideIndex;
               BGSBodyPart_HideOnCrippleGeometry(index, ActorMethods(apActor).Get3D(apActor));

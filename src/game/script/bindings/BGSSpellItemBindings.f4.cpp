@@ -534,7 +534,7 @@ public:
     bool QueueRenderSafeCall(const BSTSmartPointer<GameScript::DelayFunctor>& aspFunctor);
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;   // the game's script VM
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;   // the game's script VM
 
 namespace GameScript
 {
@@ -544,7 +544,7 @@ namespace GameScript
         bool latentMem_Spell_Cast(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, SpellItem* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2)
         {
             BSTSmartPointer<DelayFunctor> spFunctor(new CastFunctor(apVM, auiStackID, apSelf, arg1->GetHandle(), arg2->GetHandle(), BSUntypedPointerHandle_21_5_hNull));
-            return BSTSingletonSDMBase_pinstanceS_45->QueueRenderSafeCall(spFunctor);
+            return BSTSingletonSDMBase_pinstanceS_GameVM->QueueRenderSafeCall(spFunctor);
         }
     }
 }
@@ -598,12 +598,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -838,7 +838,7 @@ template NativeFunction2<SpellItem, bool, TESObjectREFR*, TESObjectREFR*>::Nativ
 }   // namespace ns_BSScript_NativeFunction2_SpellItem_bool_TESObjectREFR_TESObjectREFR_ctor
 
 // @f4 0x1413e82e0
-namespace ns_BSScript_NativeFunction3_ctor_BGSSpellItemBindings {
+namespace ns_BSScript_NativeFunction3_ctor_SpellItem {
 // src: PC_PDB_2019 0x1413e82e0
 
 struct BSIntrusiveRefCounted {
@@ -882,12 +882,12 @@ struct BSAutoMemContext {
     uint32_t prev;
     explicit BSAutoMemContext(uint32_t ctx)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        prev = etMemContextS;
+        etMemContextS = ctx;
     }
     ~BSAutoMemContext()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -1120,10 +1120,10 @@ template NativeFunction3<SpellItem, bool, TESObjectREFR*, Actor*, TESObjectREFR*
     const BSTSmartPointer<IVirtualMachine>&);
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction3_ctor_BGSSpellItemBindings
+}   // namespace ns_BSScript_NativeFunction3_ctor_SpellItem
 
 // @f4 0x1413e8ae0
-namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSSpellItemBindings {
+namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_SpellItem {
 // src: PC_PDB_2019 0x1413e8ae0
 
 class BSFixedString {
@@ -1587,4 +1587,4 @@ template bool NativeFunction3<SpellItem, bool, TESObjectREFR *, Actor *, TESObje
 
 
 } // namespace BSScript
-}   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_BGSSpellItemBindings
+}   // namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_SpellItem

@@ -5,11 +5,11 @@
 #include <math.h>
 
 // @f4 0x142918bb0
-namespace ns_Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_AABB {
+namespace ns_Umbra_ShadowUtils_getAABB {
 struct Box { float x0, y0, z0, x1, y1, z1; };
-void Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_Vector3_int(void* a, void* b, const float* pts, int n);
+void Umbra_ShadowUtils_getAABB_Vector3(void* a, void* b, const float* pts, int n);
 // src: PC_PDB_2019 0x142918bb0
-void Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_AABB(void* a, void* b, const Box* box)
+void Umbra_ShadowUtils_getAABB(void* a, void* b, const Box* box)
 {
     float p[8][3];
     const float* m = &box->x0;
@@ -21,9 +21,9 @@ void Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_AABB(void* a, vo
         p[i][1] = (i & 2) ? m[4] : yy;
         p[i][2] = (i & 4) ? m[5] : zz;
     }
-    Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_Vector3_int(a, b, &p[0][0], 8);
+    Umbra_ShadowUtils_getAABB_Vector3(a, b, &p[0][0], 8);
 }
-}   // namespace ns_Umbra_ShadowUtils_getAABB_Umbra_AABB_Umbra_Matrix4x4_Umbra_AABB
+}   // namespace ns_Umbra_ShadowUtils_getAABB
 
 // @f4 0x142919750
 namespace ns_Umbra_ShadowUtils_getLightSpaceAABB {

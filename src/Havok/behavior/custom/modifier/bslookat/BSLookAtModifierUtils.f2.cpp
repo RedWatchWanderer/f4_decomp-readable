@@ -1,8 +1,618 @@
 // Functions of Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <intrin.h>
+
+// @f4 0x14200a250
+namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetFwd {
+class hkVector4f
+{
+public:
+	float getComponent2() const { return m_quad.m128_f32[2]; }
+
+	__m128 m_quad;
+};
+
+class hkQuaternionf
+{
+public:
+	hkVector4f m_vec;
+};
+
+class hkQsTransformf
+{
+public:
+	hkVector4f m_translation;
+	hkQuaternionf m_rotation;
+	hkVector4f m_scale;
+};
+
+struct BSLookAtModifierBoneData
+{
+	void GetFwdAxisMS(const hkQsTransformf& arBoneMS, hkVector4f& arAxisMS) const;
+	void GetUpAxisMS(const hkQsTransformf& arBoneMS, hkVector4f& arAxisMS) const;
+	void GetSideAxisMS(const hkQsTransformf& arBoneMS, hkVector4f& arAxisMS) const;
+};
+
+class BSLookAtModifierUtils
+{
+public:
+	static float GetFwdPlaneAngleToTarget_hkVector4f(const hkVector4f& arFwd, const hkVector4f& arUp, const hkVector4f& arSide, const hkVector4f& arAxis);
+	static void GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData& arBoneC, const hkQsTransformf& arBoneMSC,
+	                                  const BSLookAtModifierBoneData& arParentBoneC, const hkQsTransformf& arParentBoneMSC,
+	                                  float& arAngleOffsetFwd);
+};
+
+// src: PC_PDB_2019 0x14200a250
+void BSLookAtModifierUtils::GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData& arBoneC, const hkQsTransformf& arBoneMSC,
+                                                  const BSLookAtModifierBoneData& arParentBoneC, const hkQsTransformf& arParentBoneMSC,
+                                                  float& arAngleOffsetFwd)
+{
+	hkVector4f upAxisMS;
+	hkVector4f fwdAxisMS;
+	hkVector4f parentUpAxisMS;
+	hkVector4f parentSideAxisMS;
+	hkVector4f parentFwdAxisMS;
+	arParentBoneC.GetFwdAxisMS(arParentBoneMSC, parentFwdAxisMS);
+	arParentBoneC.GetUpAxisMS(arParentBoneMSC, parentUpAxisMS);
+	arParentBoneC.GetSideAxisMS(arParentBoneMSC, parentSideAxisMS);
+	arBoneC.GetFwdAxisMS(arBoneMSC, fwdAxisMS);
+	arBoneC.GetUpAxisMS(arBoneMSC, upAxisMS);
+	arAngleOffsetFwd = GetFwdPlaneAngleToTarget_hkVector4f(parentFwdAxisMS, parentUpAxisMS, parentSideAxisMS, fwdAxisMS);
+	if (upAxisMS.getComponent2() < 0.0f)
+		arAngleOffsetFwd = -arAngleOffsetFwd;
+}
+}   // namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetFwd
+
+// @f4 0x14200a320
+namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetVert {
+struct Node;
+
+struct WorkData {
+    uint64_t unk00;
+    float value;
+    uint32_t unk0c;
+};
+
+void BSLookAtModifierBoneData_GetFwdAxisMS(Node* obj, Node* other, WorkData* out);
+void BSLookAtModifierBoneData_GetUpAxisMS(Node* obj, Node* other, WorkData* out);
+float GetVerticalPlaneAngleToTarget_hkVector4f(WorkData* a, WorkData* b);
+
+void BSLookAtModifierUtils_GetBoneAngleOffsetVert(Node* obj1, Node* obj2, Node* obj3, Node* obj4, float* out)
+{
+    WorkData a;
+    WorkData b;
+    WorkData c;
+    WorkData d;
+
+    BSLookAtModifierBoneData_GetFwdAxisMS(obj3, obj4, &d);
+    BSLookAtModifierBoneData_GetUpAxisMS(obj3, obj4, &b);
+    BSLookAtModifierBoneData_GetFwdAxisMS(obj1, obj2, &a);
+    BSLookAtModifierBoneData_GetUpAxisMS(obj1, obj2, &c);
+
+    float result = GetVerticalPlaneAngleToTarget_hkVector4f(&b, &a);
+    *out = result;
+    if (c.value < 0.0f)
+        *out = -result;
+}
+}   // namespace ns_BSLookAtModifierUtils_GetBoneAngleOffsetVert
+
+// @f4 0x14200a3e0
+namespace ns_BSLookAtModifierUtils_ApplyLookToBone {
+extern const unsigned int hkColor_YELLOW;
+extern const unsigned int hkColor_BLACK;
+
+struct BSLookAtModifierBoneData
+{
+	void GetFwdAxisMS(const hkQsTransformf& boneMS, hkVector4f& fwdMS) const;
+	void GetUpAxisMS(const hkQsTransformf& boneMS, hkVector4f& upMS) const;
+	void GetSideAxisMS(const hkQsTransformf& boneMS, hkVector4f& sideMS) const;
+
+	short m_index;                     // 0x00
+	hkVector4f m_fwdAxisLS;            // 0x10
+	hkVector4f m_upAxisLS;             // 0x20
+	hkBool m_specifyAxesByColor;       // 0x30
+	signed char m_forwardAxisColor;    // 0x31
+	signed char m_upAxisColor;         // 0x32
+	float m_limitAngleDegrees;         // 0x34
+	float m_limitAngleDegreesLeft;     // 0x38
+	float m_limitAngleDegreesRight;    // 0x3c
+	float m_limitAngleDegreesUp;       // 0x40
+	float m_limitAngleDegreesDown;     // 0x44
+	float m_onGain;                    // 0x48
+	float m_offGain;                   // 0x4c
+	float m_onLeadIn;                  // 0x50
+	float m_offLeadIn;                 // 0x54
+	hkBool m_rotateAboutAxes;          // 0x58
+	hkBool m_enabled;                  // 0x59
+	hkBool m_drawDebugInfo;            // 0x5a
+	hkVector4f m_axisFwdLS;            // 0x60
+	hkVector4f m_axisUpLS;             // 0x70
+	hkVector4f m_axisSideLS;           // 0x80
+	hkVector4f m_currentFwdAxisLS;     // 0x90
+	hkQuaternionf m_currentRotMS;      // 0xa0
+	float m_currentGain;               // 0xb0
+	hkQsTransformf m_defaultRefTransformMS;  // 0xc0
+	hkQsTransformf m_defaultRefTransformLS;  // 0xf0
+	float m_defaultOffsetFwd;          // 0x120
+	float m_defaultOffsetVert;         // 0x124
+	hkQsTransformf m_customRefTransformMS;   // 0x130
+	hkQsTransformf m_customRefTransformLS;   // 0x160
+	float m_customOffsetFwd;           // 0x190
+	float m_customOffsetVert;          // 0x194
+	hkQsTransformf m_currentRefTransformMS;  // 0x1a0
+	hkQsTransformf m_currentRefTransformLS;  // 0x1d0
+	float m_currentOffsetFwd;          // 0x200
+	float m_currentOffsetVert;         // 0x204
+};
+
+// stand-in for the behaviour modifier base: its fields are not read here
+class hkbModifier
+{
+public:
+	void* m_vtable;                    // 0x00
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	uint64_t unk20;
+	uint64_t unk28;
+	uint64_t unk30;
+	uint64_t unk38;
+	uint64_t unk40;
+	uint64_t unk48;
+	uint64_t unk50;
+};
+
+// stand-in for the event property: an event id and its payload
+struct hkbEventProperty
+{
+	int m_id;                          // 0x00
+	void* m_payload;                   // 0x08
+};
+
+class BSLookAtModifier : public hkbModifier
+{
+public:
+	hkBool m_additive;                       // 0x58
+	hkBool m_clampAdditive;                  // 0x59
+	signed char m_target;                    // 0x5a
+	hkBool m_HeadTrackingOn1;                // 0x5b
+	hkBool m_HeadTrackingOn2;                // 0x5c
+	signed char m_characterType;             // 0x5d
+	BSLookAtModifierBoneData m_rootBone;     // 0x60
+	hkArray<BSLookAtModifierBoneData, hkContainerHeapAllocator> m_bones;     // 0x270
+	hkArray<BSLookAtModifierBoneData, hkContainerHeapAllocator> m_eyeBones;  // 0x280
+	hkBool m_useIndividualLimitAngles;       // 0x290
+	float m_limitAngleThresholdDegrees;      // 0x294
+	hkBool m_continueLookOutsideOfLimit;     // 0x298
+	float m_onGain;                          // 0x29c
+	float m_offGain;                         // 0x2a0
+	float m_onLeadIn;                        // 0x2a4
+	float m_offLeadIn;                       // 0x2a8
+	hkBool m_useBoneGains;                   // 0x2ac
+	float m_refPoseBlendGain;                // 0x2b0
+	int m_restoreDefaultRefPosEventId;       // 0x2b4
+	hkVector4f m_targetLocation;             // 0x2c0
+	hkBool m_targetOutsideLimits;            // 0x2d0
+	hkbEventProperty m_targetOutOfLimitEvent;  // 0x2d8
+	int m_snapToTargetEventId;               // 0x2e8
+	hkBool m_lookActive;                     // 0x2ec
+	hkBool m_modificationActive;             // 0x2ed
+	float m_lookAtCameraX;                   // 0x2f0
+	float m_lookAtCameraY;                   // 0x2f4
+	float m_lookAtCameraZ;                   // 0x2f8
+	hkBool m_drawDebugInfo;                  // 0x2fc
+	hkBool m_prevLookAtTarget;               // 0x2fd
+	hkBool m_targetOutsideLimitsPrev;        // 0x2fe
+	hkBool m_buseCustomRefPose;              // 0x2ff
+	float m_refPoseGain;                     // 0x300
+	hkBool m_snapToTarget;                   // 0x304
+	float m_timeStep;                        // 0x308
+	hkBool m_curLookAtTarget;                // 0x30c
+	hkVector4f m_curTargetLocation;          // 0x310
+	hkBool m_ballBonesValid;                 // 0x320
+};
+
+class hkaPose
+{
+public:
+	enum PropagateOrNot
+	{
+		DONT_PROPAGATE = 0,
+		PROPAGATE = 1
+	};
+
+	hkQsTransformf& accessBoneModelSpace(int boneIndex, PropagateOrNot propagateOrNot);
+};
+
+namespace BSCustomUtils
+{
+	float CalcTimeDeltaAdjustedGain(float gain, float timeStep);
+	void DrawDebugTripod(const hkQsTransformf& transform, float size);
+	void DrawDebugVector(const hkVector4f& vector, const hkVector4f& origin, float length, int color);
+	void Slerp(const hkQuaternionf& from, const hkQuaternionf& to, float t, hkQuaternionf& result);
+}
+
+class BSLookAtModifierUtils
+{
+public:
+	struct TargetAngles
+	{
+		float ForwardPlane;
+		float VerticalPlane;
+	};
+
+protected:
+	static void ApplyLookToBone(BSLookAtModifier& arLookAtModifier, const hkQsTransformf& arCharacterWorldFromModelC, BSLookAtModifierBoneData& arBone, hkQsTransformf& arBoneMS, hkaPose& arPose, hkBool wantLookAt, const hkVector4f& targetLocationMS, TargetAngles& arBoneTargetAngles, hkBool& arBoneAtTargetAngle);
+	static void DrawDebugBoneAxis(const hkQsTransformf& characterWorldFromModel, const hkQsTransformf& boneMS, const hkVector4f& axis, int color);
+	static void DrawDebugBoneLimitCone(const hkQsTransformf& characterWorldFromModel, const hkQsTransformf& boneMS, const hkVector4f& boneFwdMS, const hkVector4f& cross, float angle);
+};
+
+namespace
+{
+	void DrawDebugBoneLimitsCone(const BSLookAtModifierBoneData& bone, const hkQsTransformf& characterWorldFromModel, const hkQsTransformf& boneMS);
+	// @f4-second-body 0x14200c6b0
+	void ValidateBoneTargetRotationAngle(float limitAngle, float& angle)
+	{
+		angle = hkMath::clamp(angle, hkMath::min2(limitAngle, 0.0f), hkMath::max2(limitAngle, 0.0f));
+	}
+
+	// @f4-second-body 0x14200b560
+	float GetFwdPlaneAngleToTarget(const hkVector4f& fwdMS, const hkVector4f& upMS, const hkVector4f& sideMS, const hkVector4f& vecToTargetMS)
+	{
+		hkVector4f inPlane;
+		inPlane.setSubMul(vecToTargetMS, upMS, vecToTargetMS.dot3(upMS));
+		inPlane.normalize3();
+		float angle = hkMath::acos(fwdMS.dot3(inPlane).getReal());
+		if (sideMS.dot3(inPlane).getReal() > 0.0f)
+			angle = -angle;
+		return angle;
+	}
+
+	// @f4-second-body 0x14200b750
+	float GetVerticalPlaneAngleToTarget(const hkVector4f& upMS, const hkVector4f& vecToTargetMS)
+	{
+		return 1.57079637f - hkMath::acos(upMS.dot3(vecToTargetMS).getReal());
+	}
+
+	// @f4-second-body 0x14200c710
+	void GetBoneTargetRotation(const BSLookAtModifierBoneData& bone, const hkQsTransformf& boneMS, BSLookAtModifierUtils::TargetAngles& boneTargetAngles, const hkVector4f& vecToTargetMS, hkQuaternionf& targetRotMS)
+	{
+		hkVector4f fwdMS;
+		hkVector4f upMS;
+		hkVector4f sideMS;
+		bone.GetFwdAxisMS(boneMS, fwdMS);
+		bone.GetUpAxisMS(boneMS, upMS);
+		bone.GetSideAxisMS(boneMS, sideMS);
+		float fwdAngle = GetFwdPlaneAngleToTarget(fwdMS, upMS, sideMS, vecToTargetMS);
+		ValidateBoneTargetRotationAngle(boneTargetAngles.ForwardPlane, fwdAngle);
+		boneTargetAngles.ForwardPlane = fwdAngle;
+		hkVector4f axis = bone.m_rotateAboutAxes ? upMS : hkVector4f(0.0f, 0.0f, upMS(2) < 0.0f ? -1.0f : 1.0f);
+		targetRotMS.setAxisAngle(axis, fwdAngle);
+		fwdMS.setRotatedDir(targetRotMS, fwdMS);
+		fwdMS.normalize3();
+		sideMS.setRotatedDir(targetRotMS, sideMS);
+		sideMS.normalize3();
+		if (!bone.m_rotateAboutAxes)
+		{
+			upMS.setRotatedDir(targetRotMS, upMS);
+			upMS.normalize3();
+		}
+		float verticalAngle = GetVerticalPlaneAngleToTarget(upMS, vecToTargetMS);
+		ValidateBoneTargetRotationAngle(boneTargetAngles.VerticalPlane, verticalAngle);
+		boneTargetAngles.VerticalPlane = verticalAngle;
+		hkQuaternionf verticalRot;
+		verticalRot.setAxisAngle(sideMS, verticalAngle);
+		targetRotMS.setMul(verticalRot, targetRotMS);
+	}
+}
+
+// Q14: cross operands passed by value; chosen for the bytes (the two register copies come out in the original order only through by-value operands)
+static inline void CrossOf(hkVector4f a, hkVector4f b, hkVector4f& out)
+{
+	out.setCross(a, b);
+}
+
+// src: PC_PDB_2019 0x14200a3e0
+void BSLookAtModifierUtils::ApplyLookToBone(BSLookAtModifier& arLookAtModifier, const hkQsTransformf& arCharacterWorldFromModelC, BSLookAtModifierBoneData& arBone, hkQsTransformf& arBoneMS, hkaPose& arPose, hkBool wantLookAt, const hkVector4f& targetLocationMS, TargetAngles& arBoneTargetAngles, hkBool& arBoneAtTargetAngle)
+{
+	arBoneAtTargetAngle = false;
+	if (arBone.m_index == -1)
+		return;
+	if (arBone.m_drawDebugInfo)
+	{
+		if (arLookAtModifier.m_useIndividualLimitAngles)
+			BSCustomUtils::DrawDebugTripod(arBoneMS, 15.0f);
+		else
+			DrawDebugBoneAxis(arCharacterWorldFromModelC, arBoneMS, arBone.m_axisFwdLS, 0xff000000);
+	}
+
+	hkVector4f boneFwdMS;
+	arBone.GetFwdAxisMS(arBoneMS, boneFwdMS);
+	hkQuaternionf rotationToApply;
+	hkQuaternionf targetRotMS;
+	hkVector4f boneTargetFwdMS;
+	boneTargetFwdMS = boneFwdMS;
+	targetRotMS = hkQuaternionf::getIdentity();
+
+	if (arBone.m_enabled)
+	{
+		if (wantLookAt)
+		{
+			hkVector4f vecToTargetMS;
+			vecToTargetMS.setSub(targetLocationMS, arBoneMS.m_translation);
+			vecToTargetMS.normalize3();
+			if (arLookAtModifier.m_useIndividualLimitAngles)
+			{
+				if (arBone.m_drawDebugInfo)
+					DrawDebugBoneLimitsCone(arBone, arCharacterWorldFromModelC, arBoneMS);
+				GetBoneTargetRotation(arBone, arBoneMS, arBoneTargetAngles, vecToTargetMS, targetRotMS);
+			}
+			else
+			{
+				hkVector4f cross;
+				CrossOf(boneFwdMS, vecToTargetMS, cross);
+				cross.normalize3();
+				if (arBone.m_drawDebugInfo)
+					DrawDebugBoneLimitCone(arCharacterWorldFromModelC, arBoneMS, boneFwdMS, cross, arBone.m_limitAngleDegrees * 0.017453292f);
+				if (hkMath::fabs(cross.length3().getReal() - 1.0f) < 0.01f)
+				{
+					hkQuaternionf q;
+					float angle = hkMath::acos(boneFwdMS.dot3(vecToTargetMS).getReal());
+					angle = hkMath::clamp(angle, 0.0f, arBoneTargetAngles.ForwardPlane);
+					q.setAxisAngle(cross, angle);
+					hkVector4f targetFwdMS; // Q14: rotated into its own local, then copied, so the target direction stays in a register
+					targetFwdMS.setRotatedDir(q, boneFwdMS);
+					targetFwdMS.normalize3();
+					boneTargetFwdMS = targetFwdMS;
+				}
+			}
+		}
+	}
+
+	float adjustedGain;
+	if (wantLookAt)
+	{
+		if (arLookAtModifier.m_useBoneGains)
+			adjustedGain = arBone.m_onGain;
+		else
+			adjustedGain = arLookAtModifier.m_onGain;
+	}
+	else
+	{
+		if (arLookAtModifier.m_useBoneGains)
+			adjustedGain = arBone.m_offGain;
+		else
+			adjustedGain = arLookAtModifier.m_offGain;
+	}
+	adjustedGain = BSCustomUtils::CalcTimeDeltaAdjustedGain(adjustedGain, arLookAtModifier.m_timeStep);
+	float adjustedLeadIn;
+	if (wantLookAt)
+	{
+		if (arLookAtModifier.m_useBoneGains)
+			adjustedLeadIn = arBone.m_onLeadIn;
+		else
+			adjustedLeadIn = arLookAtModifier.m_onLeadIn;
+	}
+	else
+	{
+		if (arLookAtModifier.m_useBoneGains)
+			adjustedLeadIn = arBone.m_offLeadIn;
+		else
+			adjustedLeadIn = arLookAtModifier.m_offLeadIn;
+	}
+	adjustedLeadIn = BSCustomUtils::CalcTimeDeltaAdjustedGain(adjustedLeadIn, arLookAtModifier.m_timeStep);
+	adjustedGain = arBone.m_currentGain + (adjustedGain - arBone.m_currentGain) * adjustedLeadIn;
+	arBone.m_currentGain = adjustedGain;
+	if (arLookAtModifier.m_snapToTarget)
+		adjustedGain = 1.0f;
+
+	hkBool haveRotationToApply = false; // Q14: whether a rotation was computed to apply (no such local in the debug info)
+	if (arLookAtModifier.m_useIndividualLimitAngles)
+	{
+		BSCustomUtils::Slerp(arBone.m_currentRotMS, targetRotMS, adjustedGain, arBone.m_currentRotMS);
+		hkVector4f currentFwdMS;
+		currentFwdMS.setRotatedDir(arBone.m_currentRotMS, boneFwdMS);
+		hkVector4f targetFwdMS;
+		targetFwdMS.setRotatedDir(targetRotMS, boneFwdMS);
+		float angle = hkMath::acos(currentFwdMS.dot3(targetFwdMS).getReal());
+		arBoneAtTargetAngle = angle < 0.004363323f;
+		if (arBone.m_drawDebugInfo)
+			BSCustomUtils::DrawDebugVector(currentFwdMS, arBoneMS.m_translation, 10.0f, arBoneAtTargetAngle ? hkColor_YELLOW : hkColor_BLACK);
+		haveRotationToApply = true; // Q14: flag set before the rotation is stored
+		rotationToApply = arBone.m_currentRotMS;
+	}
+	else
+	{
+		hkVector4f currentFwdMS;
+		currentFwdMS.setRotatedDir(arBoneMS.m_rotation, arBone.m_currentFwdAxisLS);
+		currentFwdMS.normalize3();
+		currentFwdMS.setInterpolate(currentFwdMS, boneTargetFwdMS, adjustedGain);
+		currentFwdMS.normalize3();
+		hkQuaternionf boneMSInv;
+		boneMSInv.setInverse(arBoneMS.m_rotation);
+		arBone.m_currentFwdAxisLS.setRotatedDir(boneMSInv, currentFwdMS);
+		arBone.m_currentFwdAxisLS.normalize3();
+		float angle = hkMath::acos(currentFwdMS.dot3(boneFwdMS).getReal());
+		arBoneAtTargetAngle = angle < 0.004363323f;
+		if (arBone.m_drawDebugInfo)
+			DrawDebugBoneAxis(arCharacterWorldFromModelC, arBoneMS, arBone.m_currentFwdAxisLS, arBoneAtTargetAngle ? 0xff49b84b : 0xffb84949);
+		if (!arBoneAtTargetAngle)
+		{
+			hkVector4f cross;
+			cross.setCross(boneFwdMS, currentFwdMS);
+			cross.normalize3();
+			if (hkMath::fabs(cross.length3().getReal() - 1.0f) < 0.01f)
+			{
+				haveRotationToApply = true; // Q14: flag set before the rotation is built
+				rotationToApply.setAxisAngle(cross, angle);
+			}
+		}
+	}
+
+	if (arBoneAtTargetAngle)
+		arBone.m_currentGain = 0.0f;
+	if (haveRotationToApply)
+	{
+		if (arLookAtModifier.m_additive)
+			arBoneMS.m_rotation.setMul(rotationToApply, arBoneMS.m_rotation);
+		hkQsTransformf& boneTransformMS = arPose.accessBoneModelSpace(arBone.m_index, hkaPose::PROPAGATE);
+		boneTransformMS.m_rotation.setMul(rotationToApply, boneTransformMS.m_rotation);
+	}
+}
+}   // namespace ns_BSLookAtModifierUtils_ApplyLookToBone
+
+// @f4 0x14200b910
+namespace ns_GetBoneLimitsFwd {
+class hkaPose;
+extern const hkQsTransformf &hkaPose_calculateBoneModelSpace(const hkaPose *, int);
+class hkaPose {
+  char skeletonAndLocalPose[24];
+  hkQsTransformf *modelPose;
+  int modelSize, modelCapacity;
+  unsigned *boneFlags;
+
+public:
+  const hkQsTransformf &getBoneModelSpace(int bone) const {
+    if (!(boneFlags[bone] & 2))
+      return modelPose[bone];
+    return hkaPose_calculateBoneModelSpace(this, bone);
+  }
+};
+struct BSLookAtModifierBoneData {
+  short boneIndex;
+  char axes[54];
+  float limitUp, limitDown;
+  char trackingData[448];
+  float angleOffset;
+};
+class BSLookAtModifier {
+public:
+  char modifierState[89];
+  bool adjustLimits;
+};
+extern void BSLookAtModifierBoneData_GetUpAxisMS(const BSLookAtModifierBoneData *,
+                          const hkQsTransformf &, hkVector4f &);
+extern const BSLookAtModifierBoneData &
+GetBoneParent(const BSLookAtModifier &, const BSLookAtModifierBoneData &);
+extern void BSLookAtModifierUtils_GetBoneAngleOffsetFwd(const BSLookAtModifierBoneData &,
+                          const hkQsTransformf &,
+                          const BSLookAtModifierBoneData &,
+                          const hkQsTransformf &, float &);
+
+void GetBoneLimitsFwd(const BSLookAtModifier &modifier, const hkaPose &pose,
+                   int boneCount, const BSLookAtModifierBoneData &bone,
+                   float &upper, float &lower) {
+  hkVector4f up;
+  BSLookAtModifierBoneData_GetUpAxisMS(&bone, pose.getBoneModelSpace(bone.boneIndex), up);
+  float upAngle = bone.limitUp * 0.01745329252f;
+  float downAngle = bone.limitDown * 0.01745329252f;
+  bool inverted = up(2) < 0;
+  upper = inverted ? downAngle : upAngle;
+  lower = inverted ? upAngle : downAngle;
+  if (modifier.adjustLimits) {
+    if (bone.angleOffset > 0)
+      upper = hkMath::max2(upper - hkMath::fabs(bone.angleOffset), 0.0f);
+    else if (bone.angleOffset < 0)
+      lower = hkMath::max2(lower - hkMath::fabs(bone.angleOffset), 0.0f);
+    float offset = 0;
+    const BSLookAtModifierBoneData &parent = GetBoneParent(modifier, bone);
+    if (parent.boneIndex >= 0 && parent.boneIndex < boneCount) {
+      BSLookAtModifierUtils_GetBoneAngleOffsetFwd(bone, pose.getBoneModelSpace(bone.boneIndex), parent,
+                    pose.getBoneModelSpace(parent.boneIndex), offset);
+      if (offset > 0)
+        upper = hkMath::max2(upper - hkMath::fabs(offset), 0.0f);
+      else if (offset < 0)
+        lower = hkMath::max2(lower - hkMath::fabs(offset), 0.0f);
+    }
+  }
+}
+}   // namespace ns_GetBoneLimitsFwd
+
+// @f4 0x14200bb90
+namespace ns_GetBoneLimitsVert {
+class hkaPose {
+public:
+  char localPose[0x18];
+  hkQsTransformf *modelPose;
+  char count[8];
+  unsigned *flags;
+  const hkQsTransformf &getBoneModelSpace(int index) const;
+};
+struct BSLookAtModifierBoneData {
+  short boneIndex;
+  char axisData[0x3e];
+  float limitUp, limitDown;
+  char boneData[0x200 - 0x48];
+  float angleHorz, angleVert;
+};
+class BSLookAtModifier {
+public:
+  char modifierData[0x59];
+  bool useBoneGains;
+};
+extern class hkQsTransformf const &hkaPose_calculateBoneModelSpace(hkaPose const *self,
+                                                 int theBoneIdx);
+extern void BSLookAtModifierBoneData_GetUpAxisMS(BSLookAtModifierBoneData const *self,
+                          class hkQsTransformf const &arBoneMS,
+                          class hkVector4f &arOut);
+extern struct BSLookAtModifierBoneData const &
+GetBoneParent(class BSLookAtModifier const &arModifierC,
+              struct BSLookAtModifierBoneData const &arBoneC);
+extern void BSLookAtModifierUtils_GetBoneAngleOffsetVert(struct BSLookAtModifierBoneData const &arBoneC,
+                          class hkQsTransformf const &arBoneMSC,
+                          struct BSLookAtModifierBoneData const &arParentBoneC,
+                          class hkQsTransformf const &arParentBoneMSC,
+                          float &arAngleOffsetVert);
+
+inline const hkQsTransformf &hkaPose::getBoneModelSpace(int i) const {
+  if (!(flags[i] & 2))
+    return modelPose[i];
+  return hkaPose_calculateBoneModelSpace(this, i);
+}
+inline float reduceAngle(float limit, float offset) {
+  __m128i bits = _mm_castps_si128(_mm_load_ss(&offset));
+  __m128 magnitude =
+      _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(bits, 1), 1));
+  float zero = 0;
+  float difference = limit - _mm_cvtss_f32(magnitude);
+  return _mm_cvtss_f32(
+      _mm_max_ss(_mm_load_ss(&difference), _mm_load_ss(&zero)));
+}
+// src: PC_PDB_2019 0x14200bb90
+void GetBoneLimitsVert(const BSLookAtModifier &arModifierC,
+                       const hkaPose &arPoseC, int aiBoneCountC,
+                       const BSLookAtModifierBoneData &arBoneC,
+                       float &aVertPlaneLimitPos, float &aVertPlaneLimitNeg) {
+  hkVector4f up;
+  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), up);
+  float hi = arBoneC.limitUp * 0.017453292f,
+        lo = arBoneC.limitDown * 0.017453292f;
+  bool inverted = up.m_quad.m128_f32[2] < 0;
+  aVertPlaneLimitPos = inverted ? lo : hi;
+  aVertPlaneLimitNeg = inverted ? hi : lo;
+  if (arModifierC.useBoneGains) {
+    if (arBoneC.angleVert > 0)
+      aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, arBoneC.angleVert);
+    else if (arBoneC.angleHorz < 0)
+      aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, arBoneC.angleVert);
+    float offset = 0;
+    const BSLookAtModifierBoneData &parent =
+        GetBoneParent(arModifierC, arBoneC);
+    if (parent.boneIndex >= 0 && parent.boneIndex < aiBoneCountC) {
+      BSLookAtModifierUtils_GetBoneAngleOffsetVert(arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex),
+                    parent, arPoseC.getBoneModelSpace(parent.boneIndex),
+                    offset);
+      if (offset > 0)
+        aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, offset);
+      else if (offset < 0)
+        aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, offset);
+    }
+  }
+}
+}   // namespace ns_GetBoneLimitsVert
 
 // @f4 0x14200c1e0
 namespace ns_GetTargetInLimits {
@@ -164,9 +774,9 @@ struct LimitAngles {
 };
 } // namespace BSLookAtModifierUtils
 using namespace BSLookAtModifierUtils;
-extern void GetBoneLimitsFwd_BSLookAtModifierUtils(const BSLookAtModifier &, const hkaPose &, int,
+extern void GetBoneLimitsFwd(const BSLookAtModifier &, const hkaPose &, int,
                           const BSLookAtModifierBoneData &, float &, float &);
-extern void GetBoneLimitsVert_BSLookAtModifierUtils(const BSLookAtModifier &, const hkaPose &, int,
+extern void GetBoneLimitsVert(const BSLookAtModifier &, const hkaPose &, int,
                           const BSLookAtModifierBoneData &, float &, float &);
 
 // src: PC_PDB_2019 0x14200c340
@@ -186,7 +796,7 @@ void GetBoneTargetAngles(const BSLookAtModifier &arModifierC,
                                    : arLimitAnglesTotalC.FwdNeg;
       if (limit != 0.0f) {
         float fwdPlaneLimitPos, fwdPlaneLimitNeg;
-        GetBoneLimitsFwd_BSLookAtModifierUtils(arModifierC, arPoseC, aiBoneCountC, bone,
+        GetBoneLimitsFwd(arModifierC, arPoseC, aiBoneCountC, bone,
                       fwdPlaneLimitPos, fwdPlaneLimitNeg);
         float scale =
             (forward > 0.0f ? fwdPlaneLimitPos : fwdPlaneLimitNeg) / limit;
@@ -197,7 +807,7 @@ void GetBoneTargetAngles(const BSLookAtModifier &arModifierC,
                               : arLimitAnglesTotalC.VertNeg;
       if (limit != 0.0f) {
         float vertPlaneLimitPos, vertPlaneLimitNeg;
-        GetBoneLimitsVert_BSLookAtModifierUtils(arModifierC, arPoseC, aiBoneCountC, bone,
+        GetBoneLimitsVert(arModifierC, arPoseC, aiBoneCountC, bone,
                       vertPlaneLimitPos, vertPlaneLimitNeg);
         float scale =
             (vertical > 0.0f ? vertPlaneLimitPos : vertPlaneLimitNeg) / limit;
@@ -233,12 +843,12 @@ public:
   void GetUpAxisMS(const hkQsTransformf &, hkVector4f &) const;
   void GetSideAxisMS(const hkQsTransformf &, hkVector4f &) const;
 };
-extern float GetFwdPlaneAngleToTarget_hkVector4f_hkVector4f_hkVector4f_hkVector4f(class hkVector4f const &arBoneFwdMSC,
+extern float GetFwdPlaneAngleToTarget_hkVector4f(class hkVector4f const &arBoneFwdMSC,
                            class hkVector4f const &arBoneUpMSC,
                            class hkVector4f const &arBoneSideMSC,
                            class hkVector4f const &arVecToTargetMSC);
-extern void ValidateBoneTargetRotationAngle_float_float(float aTargetAngle, float &arActualAngle);
-extern float GetVerticalPlaneAngleToTarget_hkVector4f_hkVector4f(class hkVector4f const &arBoneUpMSC,
+extern void ValidateBoneTargetRotationAngle(float aTargetAngle, float &arActualAngle);
+extern float GetVerticalPlaneAngleToTarget_hkVector4f(class hkVector4f const &arBoneUpMSC,
                            class hkVector4f const &arVecToTargetMSC);
 namespace BSLookAtModifierUtils {
 struct TargetAngles {
@@ -256,8 +866,8 @@ void GetBoneTargetRotation(
   arBoneC.GetUpAxisMS(arBoneMSC, boneUpMS);
   arBoneC.GetSideAxisMS(arBoneMSC, boneSideMS);
   float angleFwdPlane =
-      GetFwdPlaneAngleToTarget_hkVector4f_hkVector4f_hkVector4f_hkVector4f(boneFwdMS, boneUpMS, boneSideMS, arVecToTargetMSC);
-  ValidateBoneTargetRotationAngle_float_float(arBoneTargetAngles.ForwardPlane, angleFwdPlane);
+      GetFwdPlaneAngleToTarget_hkVector4f(boneFwdMS, boneUpMS, boneSideMS, arVecToTargetMSC);
+  ValidateBoneTargetRotationAngle(arBoneTargetAngles.ForwardPlane, angleFwdPlane);
   arBoneTargetAngles.ForwardPlane = angleFwdPlane;
   hkVector4f upMSC = arBoneC.m_rotateAboutAxes
                          ? boneUpMS
@@ -272,8 +882,8 @@ void GetBoneTargetRotation(
     boneUpMS.normalize<3>();
   }
   {
-    float angleVertPlane = GetVerticalPlaneAngleToTarget_hkVector4f_hkVector4f(boneUpMS, arVecToTargetMSC);
-    ValidateBoneTargetRotationAngle_float_float(arBoneTargetAngles.VerticalPlane, angleVertPlane);
+    float angleVertPlane = GetVerticalPlaneAngleToTarget_hkVector4f(boneUpMS, arVecToTargetMSC);
+    ValidateBoneTargetRotationAngle(arBoneTargetAngles.VerticalPlane, angleVertPlane);
     arBoneTargetAngles.VerticalPlane = angleVertPlane;
   }
   hkQuaternionf q;

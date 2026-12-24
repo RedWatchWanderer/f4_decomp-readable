@@ -10,7 +10,7 @@
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 #pragma push_macro("NDEBUG")
-namespace ns_hkgpIndexedMesh_collapseEdge_hkgpIndexedMesh_2 {
+namespace ns_hkgpIndexedMesh_collapseEdge_hkArray {
 #define NDEBUG
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
@@ -18,9 +18,9 @@ namespace ns_hkgpIndexedMesh_collapseEdge_hkgpIndexedMesh_2 {
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
 // src: PC_PDB_2019 0x141978aa0, 0x141979a20, 0x14197c560, 0x14197d810 (Mathisto edec9b8).
-extern "C" unsigned hkgpTopology_Edge_local_static_guard_4;
+extern "C" unsigned hkgpTopology_Edge_local_static_guard_hkgpIndexedMeshDefinitions;
 namespace hkgpIndexedMeshDefinitions { struct Edge; }
-extern "C" hkgpIndexedMeshDefinitions::Edge hkgpTopology_Edge_e_4;
+extern "C" hkgpIndexedMeshDefinitions::Edge hkgpTopology_Edge_e_hkgpIndexedMeshDefinitions;
 namespace hkGeometryProcessing
 {
     template<class T, int N, class Alloc> struct PoolAllocator
@@ -125,13 +125,13 @@ namespace hkgpIndexedMeshDefinitions
         static const Edge& nullEdge()
         {
             // One-time initialization of the boundary edge sentinel.
-            if (!(hkgpTopology_Edge_local_static_guard_4 & 1))
+            if (!(hkgpTopology_Edge_local_static_guard_hkgpIndexedMeshDefinitions & 1))
             {
-                hkgpTopology_Edge_local_static_guard_4 |= 1;
-                hkgpTopology_Edge_e_4.m_triangle = 0;
-                hkgpTopology_Edge_e_4.m_index = 0;
+                hkgpTopology_Edge_local_static_guard_hkgpIndexedMeshDefinitions |= 1;
+                hkgpTopology_Edge_e_hkgpIndexedMeshDefinitions.m_triangle = 0;
+                hkgpTopology_Edge_e_hkgpIndexedMeshDefinitions.m_index = 0;
             }
-            return hkgpTopology_Edge_e_4;
+            return hkgpTopology_Edge_e_hkgpIndexedMeshDefinitions;
         }
     };
 }
@@ -261,7 +261,7 @@ void hkgpIndexedMesh::collapseEdge(const hkArray<Triangle*>& inRing, Edge edge, 
         }
     }
 }
-}   // namespace ns_hkgpIndexedMesh_collapseEdge_hkgpIndexedMesh_2
+}   // namespace ns_hkgpIndexedMesh_collapseEdge_hkArray
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

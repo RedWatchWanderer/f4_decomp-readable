@@ -49,7 +49,7 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int prolog2_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* prolog2 */
+int prolog2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* prolog2 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
 
 /* src: Expat 2.1.0 xmlrole.c */
@@ -63,7 +63,7 @@ int doctype5(PROLOG_STATE *state,
   case XML_TOK_PROLOG_S:
     return XML_ROLE_DOCTYPE_NONE;
   case XML_TOK_DECL_CLOSE:
-    state->handler = prolog2_2;
+    state->handler = prolog2;
     return XML_ROLE_DOCTYPE_CLOSE;
   }
   return xmlrole_common(state, tok);

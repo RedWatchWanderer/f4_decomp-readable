@@ -293,7 +293,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int  MemoryManager_Instance_uiinitFence;
 
 extern void  MemoryManager_UpdateInitState(MemoryManager* manager, unsigned int* state);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, unsigned __int64 size, unsigned __int64 alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, unsigned __int64 size, unsigned __int64 alignment);
 extern bool  BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(ListNode** slot);
 
 // src: unnamed in the executable's symbol table, it reads no string, and its only
@@ -306,7 +306,7 @@ bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_AddBack(ListNode** slot, void* 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* block = ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), sizeof(ListNode), __alignof(ListNode));
+    void* block = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), sizeof(ListNode), __alignof(ListNode));
     if (block != 0)
     {
         unsigned char* bytes = static_cast<unsigned char*>(block);
@@ -338,7 +338,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 class ScrapHeap;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTListScrapAllocator_BSNavmeshInfo_Allocate()
 {
@@ -346,7 +346,7 @@ void* BSTListScrapAllocator_BSNavmeshInfo_Allocate()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, 24, 8);
+    return ScrapHeap_Allocate(heap, 24, 8);
 }
 }   // namespace ns_BSTListScrapAllocator_BSNavmeshInfo_Allocate
 
@@ -396,7 +396,7 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_Clear(List* self)
 namespace ns_BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList {
 extern "C" void MemoryManager_UpdateInitState(void* self, void* name);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, uint32_t size, uint32_t align);
+extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
@@ -411,7 +411,7 @@ extern "C" bool BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateList(List* sel
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    void* node = ScrapHeap_Allocate_u_int64_u_int64(heap, 0x18, 8);
+    void* node = ScrapHeap_Allocate(heap, 0x18, 8);
     self->head = node;
     if (node != nullptr) {
         *(void**)node = node;
@@ -428,7 +428,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
-void* ScrapHeap_Allocate_u_int64_u_int64(void*, int, int);
+void* ScrapHeap_Allocate(void*, int, int);
 
 void* BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode(void* apArg1, void* apArg2)
 {
@@ -437,7 +437,7 @@ void* BSTList_BSNavmeshInfo_BSTListScrapAllocator_CreateNode(void* apArg1, void*
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    void* result = ScrapHeap_Allocate_u_int64_u_int64(heap, 0x18, 0x8);
+    void* result = ScrapHeap_Allocate(heap, 0x18, 0x8);
     if (result != 0)
     {
         void* ptr = (char*)result + 0x10;

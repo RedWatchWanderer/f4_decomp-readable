@@ -102,7 +102,7 @@ NiControllerSequence::~NiControllerSequence() {
 }   // namespace ns_NiControllerSequence_dtor
 
 // @f4 0x141c15860
-namespace ns_NiControllerSequence_StartBlend_NiControllerSequence {
+namespace ns_NiControllerSequence_StartBlend_char {
 // src: PC_PDB_2019 0x141c15860 (function name)
 // src: PDB 1.10.155 (class, method and parameter names, layouts)
 
@@ -147,4 +147,4 @@ bool NiControllerSequence::StartBlend(NiControllerSequence* pkDestSequence, floa
 
     return StartBlend(pkDestSequence, fDuration, destFrame, iPriority, fSourceWeight, fDestWeight, pkTimeSyncSeq);
 }
-}   // namespace ns_NiControllerSequence_StartBlend_NiControllerSequence
+}   // namespace ns_NiControllerSequence_StartBlend_char

@@ -138,9 +138,9 @@ struct Unknown {
     virtual void unk10(void* out);
 };
 
-void Json_Value_ctor_Json_ValueType(void* out, uint32_t index);
-void* Json_Value_ctor_Json_Value(void* out, void* out2);
-void* Json_Value_operator_index_jsoncpp(void* array, uint32_t index);
+void Json_Value_ctor_ValueType(void* out, uint32_t index);
+void* Json_Value_ctor_jsoncpp(void* out, void* out2);
+void* Json_Value_operator_index_uint_jsoncpp(void* array, uint32_t index);
 void Json_Value_operator_assign(void* array, void* value);
 void Json_Value_dtor(void* out);
 
@@ -151,13 +151,13 @@ void PipboyArray_Serialize(Source* source, void* output)
 
     for (uint32_t i = 0; i < source->count; ++i)
     {
-        Json_Value_ctor_Json_ValueType(parsed, 0);
+        Json_Value_ctor_ValueType(parsed, 0);
 
         Unknown* item = (Unknown*)source->items[i];
         item->unk10(parsed);
 
-        void* value = Json_Value_ctor_Json_Value(other, parsed);
-        Json_Value_operator_assign(Json_Value_operator_index_jsoncpp(output, i), value);
+        void* value = Json_Value_ctor_jsoncpp(other, parsed);
+        Json_Value_operator_assign(Json_Value_operator_index_uint_jsoncpp(output, i), value);
         Json_Value_dtor(parsed);
     }
 }
@@ -539,7 +539,7 @@ class BSTSetTable
 public:
     typedef BSTSetEntry<Key> entry_type;
 
-    void BSTScatterTableBase_Rehash_ExtraDataList();   // Rehash
+    void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();   // Rehash
 
     // Adds the key unless it is already there; false if it was.
     __forceinline bool Insert(const Key& kKey)
@@ -600,7 +600,7 @@ public:
                     return true;
                 }
             }
-            BSTScatterTableBase_Rehash_ExtraDataList();
+            BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();
         }
     }
 
@@ -727,7 +727,7 @@ class BSTSetTable
 public:
     typedef BSTSetEntry<Key> entry_type;
 
-    void BSTScatterTableBase_Rehash_ExtraDataList();   // Rehash
+    void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();   // Rehash
 
     // Adds the key unless it is already there; false if it was.
     __forceinline bool Insert(const Key& kKey)
@@ -788,7 +788,7 @@ public:
                     return true;
                 }
             }
-            BSTScatterTableBase_Rehash_ExtraDataList();
+            BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();
         }
     }
 
@@ -975,24 +975,24 @@ void PipboyArray::RecordRemovedElement(unsigned id)
 
 // @f4 0x140c04cb0
 namespace ns_BSBinarySerializer_Serialize_unsigned_short {
-void BSByteBuffer_Write_void_u_int64(void* target, void* argument, uint32_t mode);
+void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
-// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write_void_u_int64 with mode 2, then answers 2).
+// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 2, then answers 2).
 uint32_t BSBinarySerializer_Serialize_unsigned_short(void** holder, void* argument)
 {
-    BSByteBuffer_Write_void_u_int64(*holder, argument, 2);
+    BSByteBuffer_Write(*holder, argument, 2);
     return 2;
 }
 }   // namespace ns_BSBinarySerializer_Serialize_unsigned_short
 
 // @f4 0x140c04cd0
 namespace ns_BSBinarySerializer_Serialize_unsigned_int {
-void BSByteBuffer_Write_void_u_int64(void* target, void* argument, uint32_t mode);
+void BSByteBuffer_Write(void* target, void* argument, uint32_t mode);
 
-// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write_void_u_int64 with mode 4, then answers 4).
+// src: reasoned name (passes the object held at offset 0 and its argument to BSByteBuffer_Write with mode 4, then answers 4).
 uint32_t BSBinarySerializer_Serialize_unsigned_int(void** holder, void* argument)
 {
-    BSByteBuffer_Write_void_u_int64(*holder, argument, 4);
+    BSByteBuffer_Write(*holder, argument, 4);
     return 4;
 }
 }   // namespace ns_BSBinarySerializer_Serialize_unsigned_int

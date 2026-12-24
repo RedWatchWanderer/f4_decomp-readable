@@ -74,13 +74,13 @@ struct CdpKeyRequest : HttpRequest<Callback<UniquePtr<CdpKeyResult>, HttpRespons
 
 StrNode bnet_CdpKeyRequest_GetEndpoint(const void* a, const void* b);
 void bnet_CdpUtil_AddCommonHeaders(void* self, const void* a, unsigned int b);
-void bnet_impl_detail_FixedString_Append_25(FixedWString* s, const wchar_t* p, unsigned long long n);
+void bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(FixedWString* s, const wchar_t* p, unsigned long long n);
 void AppendKV(Container* c, const void* k, const void* v);
-extern char string_2949[];
+extern char str_Authorization[];
 
 inline void AppendValue(FixedWString& dst, const FixedWString& v)
 {
-    bnet_impl_detail_FixedString_Append_25(&dst, v.chars(), v.length);
+    bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(&dst, v.chars(), v.length);
 }
 
 // src: RTTI (bnet::CdpKeyRequest vtable); constructor at 0x14269d010
@@ -92,7 +92,7 @@ bnet::CdpKeyRequest::CdpKeyRequest(const void* url, SessionInfo* session, const 
     const char* token = session->tokenData;
     if (session->tokenMarker == token) token = session->tokenInline;
     AppendValue(header, WideTemp(token));
-    AppendKV((Container*)this, string_2949, &header);
+    AppendKV((Container*)this, str_Authorization, &header);
 }
 }   // namespace ns_bnet_CdpKeyRequest_ctor
 
@@ -262,7 +262,7 @@ struct Unknown_Bytes {
         } else {
             size_t uiCount = m_uiSize + 1;
             if (uiCount > 32) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_24(uiCount);
+                bnet_impl_FixedVector_CopyStaticToDynamic_uchar_32(uiCount);
                 m_kVector.push_back(arValue);
                 m_uiSize = m_kVector._Mylast - m_kVector._Myfirst;
             } else {
@@ -284,7 +284,7 @@ struct Unknown_Bytes {
         } else {
             size_t uiCount = m_uiSize + 1;
             if (uiCount > 32) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_24(uiCount);
+                bnet_impl_FixedVector_CopyStaticToDynamic_uchar_32(uiCount);
                 m_kVector.std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_push_back(arValue);
                 m_uiSize = m_kVector._Mylast - m_kVector._Myfirst;
             } else {
@@ -298,7 +298,7 @@ struct Unknown_Bytes {
     }
 
     // Moves the inline bytes into the heap vector, with room for the count.
-    void bnet_impl_FixedVector_CopyStaticToDynamic_24(size_t auiCount);
+    void bnet_impl_FixedVector_CopyStaticToDynamic_uchar_32(size_t auiCount);
 
     uchar_bnet_impl_StdAllocator_uchar_Vector m_kVector;    // 00
     size_t m_uiSize;                                        // 18
@@ -354,14 +354,14 @@ struct HttpResp {
 // The bnet result of an HTTP status.  src: f4decomp_symbols.json
 uint64_t HttpStatusToResult(int aiStatus, int aiError, int aiKind);
 // The result of a finished request.
-bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_83(Unknown_Callback** appCallback);
+bnet::UniquePtr<bnet::BaseCallback> bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult(Unknown_Callback** appCallback);
 
 // The "not one element" message, "ex_info_A" and "ex_info_B" with their "not found" messages.
-extern const char string_3000[];
-extern const char string_3001[];
-extern const char string_3002[];
-extern const char string_3003[];
-extern const char string_3004[];
+extern const char str_No_depot_or_more_than_one_depots_found_f[];
+extern const char str_ex_info_A[];
+extern const char str_ex_info_A_not_found_in_Json[];
+extern const char str_ex_info_B[];
+extern const char str_ex_info_B_not_found_in_Json[];
 
 // A request handler.  src: f4decomp_symbols.json (ReqHandler::OnHttpError)
 class ReqHandler {
@@ -394,12 +394,12 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpKeyRequest_ApplyResponse
         return MakeResult(uiResult);
     }
     if (apResp->bnet_HttpResponse_GetData()->m_uiChildCount != 1) {
-        SetError(string_3000);
+        SetError(str_No_depot_or_more_than_one_depots_found_f);
         return MakeResult(0x0017000000000004ull);
     }
     bnet::ElementNode::UIntArray kInfoA;
-    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray(string_3001, kInfoA) != bnet::ElementNode::kOK) {
-        SetError(string_3002);
+    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray(str_ex_info_A, kInfoA) != bnet::ElementNode::kOK) {
+        SetError(str_ex_info_A_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     bnet::UniquePtrTemp_bnet_impl_UniquePtrFactory_Create_bnet_CdpKeyResult<Unknown_ExInfo> spInfo(bnet_impl_Memory_New_bnet_CdpKeyResult());
@@ -408,8 +408,8 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpKeyRequest_ApplyResponse
         spInfo.m_pObject->kInfoA.std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_push_back_(cValue);
     }
     bnet::ElementNode::UIntArray kInfoB;
-    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray(string_3003, kInfoB) != bnet::ElementNode::kOK) {
-        SetError(string_3004);
+    if (apResp->bnet_HttpResponse_GetData()->m_pChildren->GetIntegerArray(str_ex_info_B, kInfoB) != bnet::ElementNode::kOK) {
+        SetError(str_ex_info_B_not_found_in_Json);
         return MakeResult(0x0002000000000005ull);
     }
     for (const unsigned int* pValue = kInfoB.begin(), * pEnd = kInfoB.end(); pValue != pEnd; ++pValue) {
@@ -418,6 +418,6 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpKeyRequest_ApplyResponse
     }
     m_pCallback->uiResult = uiResult;
     m_pCallback->kData = static_cast<bnet::UniquePtr<Unknown_ExInfo>&&>(spInfo);
-    return bnet_impl_UniquePtrFactory_StaticCast_83(&m_pCallback);
+    return bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult(&m_pCallback);
 }
 }   // namespace ns_bnet_CdpKeyRequest_ApplyResponse

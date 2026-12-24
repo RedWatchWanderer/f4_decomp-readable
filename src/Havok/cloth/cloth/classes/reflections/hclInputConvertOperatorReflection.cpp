@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 #include <new>
+#include <stdint.h>
 
 // @f4 0x141dfbe40
 namespace ns_cleanupLoadedObjecthclInputConvertOperator {
@@ -167,3 +168,43 @@ void* DeletehclInputConvertOperator(void* object, uint32_t flags) {
     return object;
 }
 }   // namespace ns_hclInputConvertOperator_scalar_deleting_dtor
+
+// @f4 0x142b0c830
+namespace ns_init_hclInputConvertOperatorClass {
+extern unsigned char hclInputConvertOperatorClass_Members[];
+extern unsigned char hclOperatorClass[];
+extern unsigned char hclInputConvertOperatorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hclInputConvertOperatorClass()
+{
+    hkClass_ctor(hclInputConvertOperatorClass, "hclInputConvertOperator", hclOperatorClass, 88, 0, 0, 0, 0, hclInputConvertOperatorClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hclInputConvertOperatorClass
+
+// @f4 0x142b0c8a0
+namespace ns_init_hclInputConvertOperatorTypeInfo {
+extern const void* hclInputConvertOperatorTypeInfo;
+extern const void* hclInputConvertOperatorTypeInfo_m_scopedName;
+extern void (*hclInputConvertOperatorTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hclInputConvertOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hclInputConvertOperatorTypeInfo_m_vtable;
+extern unsigned __int64 hclInputConvertOperatorTypeInfo_m_size;
+extern char str_hclInputConvertOperator[];
+extern char str_hclInputConvertOperator_2[];
+void* getVtablehclInputConvertOperator();
+void finishLoadedObjecthclInputConvertOperator();
+void cleanupLoadedObjecthclInputConvertOperator();
+
+void init_hclInputConvertOperatorTypeInfo()
+{
+	void* pResult = getVtablehclInputConvertOperator();
+	hclInputConvertOperatorTypeInfo = str_hclInputConvertOperator;
+	hclInputConvertOperatorTypeInfo_m_scopedName = str_hclInputConvertOperator_2;
+	hclInputConvertOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclInputConvertOperator;
+	hclInputConvertOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclInputConvertOperator;
+	hclInputConvertOperatorTypeInfo_m_vtable = pResult;
+	hclInputConvertOperatorTypeInfo_m_size = 0x58;
+}
+}   // namespace ns_init_hclInputConvertOperatorTypeInfo

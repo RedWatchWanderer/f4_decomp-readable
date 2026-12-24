@@ -228,7 +228,7 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor(TargetArray* array)
 }   // namespace ns_hkArray_hclSimClothPose_hkContainerHeapAllocator_dtor
 
 // @f4 0x141e003f0
-namespace ns_hkArray_dtor_hclSimClothDataReflection {
+namespace ns_hkArray_dtor_hclSimClothData {
 struct ScratchAllocator
 {
     virtual ~ScratchAllocator();
@@ -246,7 +246,7 @@ struct ScratchArray
     uint32_t size;
     int32_t capacityAndFlags;
 
-    void hkArray_dtor_hclSimClothDataReflection();
+    void hkArray_dtor_hclSimClothData();
 };
 
 inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
@@ -255,7 +255,7 @@ inline void ReleaseScratchBuffer(void* buffer, uint32_t bytes)
     allocator->Release(buffer, bytes);
 }
 
-void ScratchArray::hkArray_dtor_hclSimClothDataReflection()
+void ScratchArray::hkArray_dtor_hclSimClothData()
 {
     int32_t capacity = capacityAndFlags;
     size = 0;
@@ -266,7 +266,7 @@ void ScratchArray::hkArray_dtor_hclSimClothDataReflection()
     entries = 0;
     capacityAndFlags = INT32_MIN;
 }
-}   // namespace ns_hkArray_dtor_hclSimClothDataReflection
+}   // namespace ns_hkArray_dtor_hclSimClothData
 
 // @f4 0x141e00450
 namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_dtor {
@@ -719,7 +719,7 @@ void hkArray_hclSimClothPose_hkContainerHeapAllocator_clearAndDeallocate(Physics
 }   // namespace ns_hkArray_hclSimClothPose_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141e009a0
-namespace ns_hkArray_clearAndDeallocate_hclSimClothDataReflection {
+namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData {
 // The engine's memory manager virtual table; Deallocate is its fifth slot.  src: reasoned name
 struct MemoryManagerVtbl {
     void (*unknown00)();  // 0x00
@@ -752,10 +752,10 @@ void Buffer_Clear(Buffer* self)
     self->data = NULL;
     self->capacity = (int32_t)0x80000000u;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclSimClothDataReflection
+}   // namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData
 
 // @f4 0x141e00a00
-namespace ns_hkArray_clearAndDeallocate_hclSimClothDataReflection_2 {
+namespace ns_hkArray_clearAndDeallocate_ParticleData {
 struct Allocator
 {
     virtual void unk00();
@@ -775,7 +775,7 @@ inline Allocator& GetAllocator()
 // An array of 16-byte items.
 struct Array
 {
-    void hkArray_clearAndDeallocate_hclSimClothDataReflection();
+    void hkArray_clearAndDeallocate_hclSimClothData();
 
     void*   data;             // 0x00
     int32_t size;             // 0x08
@@ -783,7 +783,7 @@ struct Array
 };
 
 // Empties the array and frees its storage.
-void Array::hkArray_clearAndDeallocate_hclSimClothDataReflection()
+void Array::hkArray_clearAndDeallocate_hclSimClothData()
 {
     size = 0;
     if (capacityAndFlags >= 0)
@@ -793,7 +793,7 @@ void Array::hkArray_clearAndDeallocate_hclSimClothDataReflection()
     data = NULL;
     capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclSimClothDataReflection_2
+}   // namespace ns_hkArray_clearAndDeallocate_ParticleData
 
 // @f4 0x142b0dd80
 namespace ns_init_hclSimClothDataClass {

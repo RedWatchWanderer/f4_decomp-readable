@@ -1,9 +1,9 @@
 #include "f4_common.h"
 
-struct HINSTANCE_14296b520;
+struct HINSTANCE;
 
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long dwErrCode);
-extern "C" __declspec(dllimport) HINSTANCE_14296b520* __stdcall GetModuleHandleW(const wchar_t* lpModuleName);
+extern "C" __declspec(dllimport) HINSTANCE* __stdcall GetModuleHandleW(const wchar_t* lpModuleName);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void* hMem);
 
 // True when a path contains a backslash or slash
@@ -12,9 +12,9 @@ int ContainsPathSeparator(const wchar_t* pszPath);
 wchar_t* CreateSystemFilePath(const wchar_t* pszModuleName);
 
 // src: PC_PDB_2019 0x14296b520 (handle of an already loaded system-directory module)
-extern "C" HINSTANCE_14296b520* __cdecl nvGetSystemModuleHandleW(const wchar_t* pszModuleName)
+extern "C" HINSTANCE* __cdecl nvGetSystemModuleHandleW(const wchar_t* pszModuleName)
 {
-    HINSTANCE_14296b520* hModule = 0;
+    HINSTANCE* hModule = 0;
 
     SetLastError(0);
 

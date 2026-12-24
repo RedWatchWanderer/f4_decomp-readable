@@ -8,7 +8,7 @@
 #include <new>
 
 // @f4 0x14280f330
-namespace ns_ShadowSceneNode_AddLight_NiLight_ShadowSceneNode_LIGHT_CREATE_PARAMS {
+namespace ns_ShadowSceneNode_AddLight_LIGHT_CREATE_PARAMS {
 // src: PC_PDB_2019 0x14280f330
 // src: PDB 1.10.155 (base layouts and virtual slots)
 
@@ -215,7 +215,7 @@ public:
     BSPortalGraph* pBSPortalGraph;
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern const NiRTTI NiDirectionalLight_ms_RTTI, NiPointLight_ms_RTTI;
 extern const float ShadowSceneNode_HEMISPHERE_FOV_RAD, ShadowSceneNode_OMNI_FOV_RAD, DEG_TO_RAD_ShadowSceneNode;
 
@@ -236,8 +236,8 @@ private:
 };
 class ContextScope {
 public:
-    ContextScope() : saved(etMemContextS_2) { etMemContextS_2 = 0x1b; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope() : saved(etMemContextS) { etMemContextS = 0x1b; }
+    ~ContextScope() { etMemContextS = saved; }
 
 private:
     unsigned int saved;
@@ -330,4 +330,4 @@ BSLight* ShadowSceneNode::AddLight(NiLight* apLight, const LIGHT_CREATE_PARAMS& 
     light->pPortalGraph = pBSPortalGraph;
     return light;
 }
-}   // namespace ns_ShadowSceneNode_AddLight_NiLight_ShadowSceneNode_LIGHT_CREATE_PARAMS
+}   // namespace ns_ShadowSceneNode_AddLight_LIGHT_CREATE_PARAMS

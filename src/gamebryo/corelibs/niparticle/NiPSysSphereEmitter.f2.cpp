@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "NiObject.h"
 #include <xmmintrin.h>
+#include <cmath>
+#include <math.h>
 
 // @f4 0x141c795e0
 namespace ns_NiPSysSphereEmitter_IsEqual {
@@ -119,12 +121,12 @@ struct NiPSysSphereEmitter {
 extern float BSRandom_Float0To1();
 extern float NI_TWO_PI_NiPSysSphereEmitter;
 extern const float real_44000000;
-extern float s_fSinTableA_2[512], s_fCosTableA_2[512];
+extern float s_fSinTableA[512], s_fCosTableA[512];
 
 inline void sinCos(float angle, float &sine, float &cosine) {
     const int index = int((real_44000000 / NI_TWO_PI_NiPSysSphereEmitter) * angle) & 511;
-    sine = s_fSinTableA_2[index];
-    cosine = s_fCosTableA_2[index];
+    sine = s_fSinTableA[index];
+    cosine = s_fCosTableA[index];
 }
 
 void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSphereEmitter &emitter, const Transform &transform, Point3 &position,
@@ -145,3 +147,42 @@ void NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity(const NiPSysSph
     velocity = transform.rotation.rotate(velocity);
 }
 }   // namespace ns_NiPSysSphereEmitter_ComputeVolumeInitialPositionAndVelocity
+
+// @f4 0x142af3d50
+namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter {
+extern "C" float real_3f758559;
+extern "C" float real_3f800a31;
+extern "C" float ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter;
+
+void init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter()
+{
+    float val1 = real_3f758559;
+    float val2 = real_3f800a31;
+
+    float sqrt_val = std::sqrt(val1);
+    float result = val2 / sqrt_val;
+
+    ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter = result;
+}
+}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiPSysSphereEmitter
+
+// @f4 0x142af3d70
+namespace ns_init_ISQRT_FACTOR_NiPSysSphereEmitter {
+extern "C" float real_3f758559;
+extern "C" float real_bf000000;
+extern "C" float real_3f800a31;
+extern "C" float ISQRT_FACTOR_NiPSysSphereEmitter;
+
+void init_ISQRT_FACTOR_NiPSysSphereEmitter()
+{
+    float val1 = real_3f758559;
+    float val2 = real_bf000000;
+    float val3 = real_3f800a31;
+
+    float sqrt_val = std::sqrt(val1);
+    float product = sqrt_val * val1;
+    float result = (val2 / product) * val3;
+
+    ISQRT_FACTOR_NiPSysSphereEmitter = result;
+}
+}   // namespace ns_init_ISQRT_FACTOR_NiPSysSphereEmitter

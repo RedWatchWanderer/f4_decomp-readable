@@ -12,7 +12,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x1428a8120
-namespace ns_Umbra_Query_ctor_Umbra_Query {
+namespace ns_Umbra_Query_ctor {
 namespace Umbra
 {
 class QueryState
@@ -38,10 +38,10 @@ Query::Query(const Query& other)
     memcpy(state, source, sizeof(QueryState));
 }
 }
-}   // namespace ns_Umbra_Query_ctor_Umbra_Query
+}   // namespace ns_Umbra_Query_ctor
 
 // @f4 0x1428a8200
-namespace ns_Umbra_Query_ctor_Umbra_Tome {
+namespace ns_Umbra_Query_ctor_Tome {
 namespace Umbra_QueryState_ctor
 {
 struct Arena
@@ -55,7 +55,7 @@ struct Arena
 
 void Umbra_QueryState_setQueryData(Umbra_QueryState_ctor::Arena* arena, void* context, uint64_t options);
 
-void* Umbra_Query_ctor_Umbra_Tome(void* buffer, void* context)
+void* Umbra_Query_ctor_Tome(void* buffer, void* context)
 {
     const uintptr_t start = reinterpret_cast<uintptr_t>(buffer);
     const uintptr_t aligned = !start ? 0 : ((start + 7) & ~7ull);
@@ -66,21 +66,21 @@ void* Umbra_Query_ctor_Umbra_Tome(void* buffer, void* context)
     Umbra_QueryState_setQueryData(arena, context, 0);
     return buffer;
 }
-}   // namespace ns_Umbra_Query_ctor_Umbra_Tome
+}   // namespace ns_Umbra_Query_ctor_Tome
 
 // @f4 0x1428a8280
-namespace ns_Umbra_Query_ctor_Umbra_TomeCollection {
-void Umbra_Query_init_Umbra_TomeCollection(void* apThis);
+namespace ns_Umbra_Query_ctor_TomeCollection {
+void Umbra_Query_init_TomeCollection(void* apThis);
 
-void* Umbra_Query_ctor_Umbra_TomeCollection(void* apThis)
+void* Umbra_Query_ctor_TomeCollection(void* apThis)
 {
-	Umbra_Query_init_Umbra_TomeCollection(apThis);
+	Umbra_Query_init_TomeCollection(apThis);
 	return apThis;
 }
-}   // namespace ns_Umbra_Query_ctor_Umbra_TomeCollection
+}   // namespace ns_Umbra_Query_ctor_TomeCollection
 
 // @f4 0x1428a82a0
-namespace ns_Umbra_Query_ctor_void {
+namespace ns_Umbra_Query_ctor_2 {
 namespace Umbra
 {
 class ImpTome;
@@ -105,7 +105,7 @@ struct Arena : public Umbra::QueryState
 }
 
 // src: PC_PDB_2019 0x1428a82a0
-void* Umbra_Query_ctor_void(void* buffer)
+void* Umbra_Query_ctor(void* buffer)
 {
     const uintptr_t start = reinterpret_cast<uintptr_t>(buffer);
     const uintptr_t aligned = !start ? 0 : ((start + 7) & ~7ull);
@@ -116,7 +116,7 @@ void* Umbra_Query_ctor_void(void* buffer)
     arena->setTome(0, 0);
     return buffer;
 }
-}   // namespace ns_Umbra_Query_ctor_void
+}   // namespace ns_Umbra_Query_ctor_2
 
 // @f4 0x1428a8a70
 namespace ns_Umbra_Query_dtor {
@@ -128,8 +128,8 @@ void Umbra_Query_dtor()
 
 // @f4 0x1428a92d0
 namespace ns_Umbra_Query_operator_assign {
-extern "C" void Umbra_Query_init_Umbra_TomeCollection(void* self, void* ptr);
-extern "C" void Umbra_Query_init_Umbra_Tome(void* self, void* ptr);
+extern "C" void Umbra_Query_init_TomeCollection(void* self, void* ptr);
+extern "C" void Umbra_Query_init_Tome(void* self, void* ptr);
 
 extern "C" void* Umbra_Query_operator_assign(void* self, void* param)
 {
@@ -139,13 +139,51 @@ extern "C" void* Umbra_Query_operator_assign(void* self, void* param)
     }
     void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 8);
     if (value != nullptr) {
-        Umbra_Query_init_Umbra_TomeCollection(self, value);
+        Umbra_Query_init_TomeCollection(self, value);
     } else {
-        Umbra_Query_init_Umbra_Tome(self, *reinterpret_cast<void**>(p));
+        Umbra_Query_init_Tome(self, *reinterpret_cast<void**>(p));
     }
     return self;
 }
 }   // namespace ns_Umbra_Query_operator_assign
+
+// @f4 0x1428af3e0
+namespace ns_Umbra_Query_init_Tome {
+class _Umbra_QueryState_ctor {public:_Umbra_QueryState_ctor(void*,size_t);};
+extern void* Umbra_QueryState_setQueryData(_Umbra_QueryState_ctor*,void*,unsigned);
+// src: aligned arena construction and setup, 0x1428af3e0
+void* Umbra_Query_init_Tome(void* memory,void* state){void* aligned=!memory?0:reinterpret_cast<void*>((reinterpret_cast<size_t>(memory)+7)&~size_t(7));void* data=reinterpret_cast<void*>((reinterpret_cast<size_t>(aligned)+0xef)&~size_t(15));size_t capacity=reinterpret_cast<size_t>(memory)-reinterpret_cast<size_t>(data)+0x19000;_Umbra_QueryState_ctor* arena=new(aligned) _Umbra_QueryState_ctor(data,capacity);return Umbra_QueryState_setQueryData(arena,state,0);}
+}   // namespace ns_Umbra_Query_init_Tome
+
+// @f4 0x1428af450
+namespace ns_Umbra_Query_init_TomeCollection {
+// src: reasoned name / Umbra 0x1428af450
+
+struct _Umbra_QueryState_ctor {
+    _Umbra_QueryState_ctor(void* mem, size_t memSize);
+};
+
+extern "C" void Umbra_QueryState_setQueryData(void* ctx, void* p1, void* p2);
+
+void Umbra_Query_init_TomeCollection(void* buffer, void* collection)
+{
+    if (!collection)
+        return;
+
+    void* aligned;
+    if (!buffer) {
+        aligned = (void*)0;
+    } else {
+        aligned = (void*)(((uintptr_t)buffer + 7) & ~7);
+    }
+
+    void* mem = (void*)(((uintptr_t)aligned + 0xef) & ~0xf);
+    size_t memSize = ((uintptr_t)buffer - (uintptr_t)mem) + 0x19000;
+
+    _Umbra_QueryState_ctor* ctx = new (aligned) _Umbra_QueryState_ctor(mem, memSize);
+    Umbra_QueryState_setQueryData(ctx, nullptr, collection);
+}
+}   // namespace ns_Umbra_Query_init_TomeCollection
 
 // @f4 0x1428b85f0
 namespace ns_Umbra_Query_setGateStates {

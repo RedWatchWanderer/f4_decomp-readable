@@ -1,23 +1,26 @@
 // Functions of shared/misc/BGSAttachTechniques in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include <string.h>
 #include <new>
-#include "NiRefObject.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
+#include "NiRefObject.h"
+#include "TESForm.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
 
 // @f4 0x140171470
 namespace ns_BGSAttachTechniques_AttachItem {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -128,7 +131,7 @@ struct Util
 };
 
 void BGSAttachTechniquesUtil_ProcessAttachTechniques(Util* self, BGSAttachTechniquesUtil::AttachTechniquesFunctor* functor);
-void BGSAttachTechniques_AddLightsAndAddonNodes_NiAVObject(Item* item);
+void BGSAttachTechniques_AddLightsAndAddonNodes(Item* item);
 void* NiControllerManager_GetNiControllerManager(Item* item);
 
 bool Util::BGSAttachTechniques_AttachItem()
@@ -147,11 +150,197 @@ bool Util::BGSAttachTechniques_AttachItem()
             if (found)
                 owner->Attach(item, true);
         }
-        BGSAttachTechniques_AddLightsAndAddonNodes_NiAVObject(item);
+        BGSAttachTechniques_AddLightsAndAddonNodes(item);
     }
     return true;
 }
 }   // namespace ns_BGSAttachTechniques_AttachItem
+
+// @f4 0x140171780
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_BGSAttachTechniquesUtil_ProcessAttachTechniques {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+extern BSFixedString attachTag;
+extern BSFixedString AttachPrefix;
+
+class BSFadeNode;
+class NiNode;
+class NiRTTI;
+class NiSwitchNode;
+class NiObject : public NiRefObject {
+public:
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiNode *IsNode();
+    virtual const NiNode *IsNode() const;
+    virtual NiSwitchNode *IsSwitchNode();
+    virtual BSFadeNode *IsFadeNode();
+};
+class NiStringsExtraData : public NiExtraData {
+public:
+    unsigned m_uiSize;
+    char **m_ppcValue;
+};
+class NiObjectNET : public NiObject {
+public:
+    NiExtraData *GetExtraData(const BSFixedString &kKey) const;
+    BSFixedString m_kName;
+    void *m_spControllers;
+    void *pExtra;
+};
+class NiAVObject : public NiObjectNET {
+public:
+    NiNode *m_pkParent;
+    char transformsAndBound[0xd0];
+    void *m_spCollisionObject;
+    unsigned long long m_uFlags;
+
+    bool TestFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
+};
+class NiNode : public NiAVObject {};
+class BSFadeNode : public NiNode {
+public:
+    static BSFadeNode *FindParentFadeNode(NiAVObject *apObject);
+};
+
+class BGSKeywordForm {
+public:
+    template<class F> void ForEachKeyword(F &arFunc) const;
+};
+class TESRace : public TESForm {
+public:
+    char raceComponents[0x58];
+    BGSKeywordForm keywords;
+};
+
+namespace BSAttachTechniques {
+    class BSAttachTechnique;
+    BSAttachTechnique *GetTechnique(BSFixedString &arTag);
+    struct AttachTechniqueInput {
+        virtual ~AttachTechniqueInput();
+        NiNode *spRoot;
+        NiAVObject *spAttaching;
+        unsigned uiAttachPoint;
+    };
+}
+
+class TESObjectREFR;
+class bhkWorld;
+struct RefAttachTechniqueInput : BSAttachTechniques::AttachTechniqueInput {
+    TESObjectREFR *pObject;
+    TESRace *pRace;
+    bhkWorld *pHavokWorld;
+    unsigned uiCollisionGroup;
+    BSFixedString TechniqueSuffix;
+};
+
+namespace BGSAttachTechniquesUtil {
+    struct ProcessTechniquesFunctor {
+        virtual ~ProcessTechniquesFunctor();
+        virtual bool operator()(RefAttachTechniqueInput& arData, BSAttachTechniques::BSAttachTechnique* apTechnique);
+    };
+    struct AttachTechniqueKeywordFinder {
+        char pKeywordA[256];
+        char* pResult;
+        unsigned uiLen;
+        AttachTechniqueKeywordFinder(const char* prefix) {
+            strcpy_s(pKeywordA, prefix);
+            uiLen = static_cast<unsigned>(strlen(pKeywordA));
+            pKeywordA[uiLen++] = '_';
+            pKeywordA[uiLen] = 0;
+        }
+        void Append(const char* technique) {
+            strcat_s(pKeywordA, technique);
+            uiLen = static_cast<unsigned>(strlen(pKeywordA));
+            pResult = 0;
+        }
+    };
+    bool ProcessAttachTechniques(RefAttachTechniqueInput& arData, ProcessTechniquesFunctor& arFunctor);
+}
+
+// src: PC_PDB_2019 0x140171780
+bool BGSAttachTechniquesUtil::ProcessAttachTechniques(RefAttachTechniqueInput& arData, ProcessTechniquesFunctor& arFunctor) {
+    bool result = false;
+    NiStringsExtraData* extra = arData.spAttaching
+        ? static_cast<NiStringsExtraData*>(arData.spAttaching->GetExtraData(attachTag))
+        : 0;
+    if (extra) {
+        extra->IncRefCount();
+        unsigned count = extra->m_uiSize;
+        char** names = extra->m_ppcValue;
+
+        AttachTechniqueKeywordFinder finder(AttachPrefix.QString());
+        char empty[256];
+        empty[0] = 0;
+        finder.Append(empty);
+        for (unsigned i = 0; i < count; ++i, ++names) {
+            char ctechniqueNameA[256];
+            strcpy_s(ctechniqueNameA, *names);
+            if (arData.pRace) {
+                new (&finder) AttachTechniqueKeywordFinder(AttachPrefix.QString());
+                char encoded[256];
+                size_t n = strlen(ctechniqueNameA);
+                unsigned out = 0;
+                for (unsigned j = 0; j < n; ++j) {
+                    switch (ctechniqueNameA[j]) {
+                    case ' ':
+                        encoded[out++] = '%';
+                        encoded[out++] = 'S';
+                        encoded[out++] = 'P';
+                        encoded[out++] = 'C';
+                        break;
+                    case '[':
+                        encoded[out++] = '%';
+                        encoded[out++] = 'L';
+                        encoded[out++] = 'B';
+                        encoded[out++] = 'R';
+                        break;
+                    case ']':
+                        encoded[out++] = '%';
+                        encoded[out++] = 'R';
+                        encoded[out++] = 'B';
+                        encoded[out++] = 'R';
+                        break;
+                    default:
+                        encoded[out++] = ctechniqueNameA[j];
+                        continue;
+                    }
+                    encoded[out++] = '%';
+                }
+                encoded[out] = 0;
+                finder.Append(encoded);
+                arData.pRace->keywords.ForEachKeyword(finder);
+                if (finder.pResult)
+                    strcpy_s(ctechniqueNameA, finder.pResult + (finder.uiLen + 1));
+            }
+            if (ctechniqueNameA[0]) {
+                char* amp = strchr(ctechniqueNameA, '&');
+                if (amp && strlen(amp) > 1) {
+                    // Copy the suffix and release its temporary before splitting the name.
+                    arData.TechniqueSuffix = static_cast<const BSFixedString&>(BSFixedString(amp + 1));
+                    *amp = 0;
+                }
+            }
+            BSFixedString technique(ctechniqueNameA);
+            result |= arFunctor(arData, BSAttachTechniques::GetTechnique(technique));
+        }
+        if (count > 0) {
+            BSFadeNode* fade = 0;
+            if (arData.spRoot && arData.spRoot->TestFlag(14))
+                fade = arData.spRoot->IsFadeNode();
+            if (!fade)
+                fade = BSFadeNode::FindParentFadeNode(arData.spAttaching);
+            if (fade)
+                fade->m_uFlags &= ~0x40000000ull;
+        }
+        extra->DecRefCount();
+    } else {
+        result = arFunctor(arData, 0);
+    }
+    return result;
+}
+}   // namespace ns_BGSAttachTechniquesUtil_ProcessAttachTechniques
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x140171c30
 namespace ns_BGSParticleArrayAttach_Attach {
@@ -248,17 +437,17 @@ struct AttachArgs
     void* node;
 };
 
-void BSVisit_TraverseScenegraphAVObjects_NiAVObject_BGSParticleArrayAttach_EmitterVisitor(void* a_node, PolicyRef* a_ref) throw();
-void BSVisit_TraverseScenegraphAVObjects_NiAVObject_BGSParticleArrayAttach_AttachNodeVisitor(void* a_root, PolicyRef* a_ref) throw();
+void BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(void* a_node, PolicyRef* a_ref) throw();
+void BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(void* a_root, PolicyRef* a_ref) throw();
 
 bool BGSParticleArrayAttach::Attach(void* a_args)
 {
     AttachArgs* args = static_cast<AttachArgs*>(a_args);
     CollectEmitterPolicy policy;
     PolicyRef nodeRef = { &policy };
-    BSVisit_TraverseScenegraphAVObjects_NiAVObject_BGSParticleArrayAttach_EmitterVisitor(args->node, &nodeRef);
+    BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(args->node, &nodeRef);
     PolicyRef rootRef = { &policy };
-    BSVisit_TraverseScenegraphAVObjects_NiAVObject_BGSParticleArrayAttach_AttachNodeVisitor(args->source->emitterRoot, &rootRef);
+    BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(args->source->emitterRoot, &rootRef);
     nodeRef.policy->Finish();
     return true;
 }
@@ -277,7 +466,7 @@ struct Unknown_Functor {
 };
 
 // The separators between the names of the list.
-extern const char string_60[];
+extern const char str_empty_14[];
 
 // The game setting sParticleArrayAttachExcludeList.  src: f4decomp_symbols.json
 extern SettingT<GameSettingCollection> BGSParticleArrayAttach_sParticleArrayAttachExcludeList;
@@ -367,14 +556,14 @@ void BGSParticleArrayAttach::Init()
     strcpy_s(text, length, setting);
     BGSParticleArrayAttach_ExcludeListA.Clear();
     char* ptokContext = nullptr;
-    for (char* token = strtok_s(text, string_60, &ptokContext); token; token = strtok_s(nullptr, string_60, &ptokContext)) {
+    for (char* token = strtok_s(text, str_empty_14, &ptokContext); token; token = strtok_s(nullptr, str_empty_14, &ptokContext)) {
         BGSParticleArrayAttach_ExcludeListA.Add(BSFixedString(token));
     }
 }
 }   // namespace ns_BGSParticleArrayAttach_Init
 
 // @f4 0x1401723f0
-namespace ns_lambda_7639f01d_operator_call {
+namespace ns_BGSAttachTechniques_lambda_7639f01d_operator_call {
 namespace BSContainer {
     enum ForEachResult {
         STOP = 0,
@@ -575,7 +764,7 @@ inline void SetBoneEntry(BoneAttachData* pData, uint32_t uiIndex, NiAVObject* pO
 }
 
 // src: PC_PDB_2019 0x1401723f0
-BSContainer::ForEachResult lambda_7639f01d_operator_call(AttachBoneClosure* pThis, const NiPointer<NiAVObject>& apBone) {
+BSContainer::ForEachResult BGSAttachTechniques_lambda_7639f01d_operator_call(AttachBoneClosure* pThis, const NiPointer<NiAVObject>& apBone) {
     BSFlattenedBoneRef foundBone;
     if (BSFlattenedBoneTree::GetBoneByName(*pThis->m_ppRoot, apBone->m_name, foundBone)) {
         if (foundBone.iBoneIndex < 0) {
@@ -590,7 +779,7 @@ BSContainer::ForEachResult lambda_7639f01d_operator_call(AttachBoneClosure* pThi
     ++(*pThis->m_pIndex);
     return BSContainer::CONTINUE;
 }
-}   // namespace ns_lambda_7639f01d_operator_call
+}   // namespace ns_BGSAttachTechniques_lambda_7639f01d_operator_call
 
 // @f4 0x140172f50
 namespace ns_BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator {
@@ -605,7 +794,7 @@ struct Unknown_Functor {
 };
 
 // The empty string.
-extern const char string_2[];
+extern const char str_empty[];
 
 // The engine heap.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer members)
 class MemoryManager {
@@ -677,7 +866,7 @@ void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(const char* apS
     strcpy_s(text, length, apString);
     arSplitStrings.Clear();
     if (abAllowEmptyFields && length > 1 && apSplitOn && *apString == *apSplitOn) {
-        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(string_2));
+        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(str_empty));
     }
     char* ptokContext = nullptr;
     for (char* token = strtok_s(text, apSplitOn, &ptokContext); token; token = strtok_s(nullptr, apSplitOn, &ptokContext)) {
@@ -691,7 +880,7 @@ void BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator(const char* apS
         }
     }
     if (abAllowEmptyFields && length > 1 && strchr(apSplitOn, apString[length - 2])) {
-        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(string_2));
+        arSplitStrings.BSTArray_BSFixedString_BSTArrayHeapAllocator_Add_BGSAttachTechniques(BSFixedString(str_empty));
     }
 }
 }   // namespace ns_BSStringUtilities_Split_BSFixedString_BSTArrayHeapAllocator
@@ -785,7 +974,7 @@ class NiMatrix3 {
 public:
   NiPoint4 m_pEntry[3];
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 struct NiTransform {
   NiMatrix3 m_Rotate;
@@ -904,7 +1093,7 @@ void BGSMultiTechniqueAttach::PerformMultiAttach(
       BGSAttachTechniquesUtil::AttachTechniquesFunctor attachFunctor;
       if (BGSAttachTechniquesUtil::ProcessAttachTechniques(arData,
                                                            attachFunctor)) {
-        child.m_pObject->m_kLocal.m_Translate = NiPoint3_ZERO_2;
+        child.m_pObject->m_kLocal.m_Translate = NiPoint3_ZERO;
         child.m_pObject->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
         child.m_pObject->m_kLocal.m_fScale = static_cast<float>(fabs(1.0));
         if (!arAttachObjsA.contains(child))

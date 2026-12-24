@@ -50,7 +50,7 @@ hknpBodyQualityLibraryCinfo::hknpBodyQualityLibraryCinfo()
 }   // namespace ns_hknpBodyQualityLibraryCinfo_ctor
 
 // @f4 0x14176f460
-namespace ns_hknpBodyQualityLibrary_ctor_void {
+namespace ns_hknpBodyQualityLibrary_ctor {
 struct Object;
 
 struct Object
@@ -66,7 +66,7 @@ struct Object
 extern unsigned char hknpBodyQualityLibrary_vftable[];
 void hknpBodyQuality_ctor(void*);
 
-Object* hknpBodyQualityLibrary_ctor_void(Object* apArg1)
+Object* hknpBodyQualityLibrary_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hknpBodyQualityLibrary_vftable;
@@ -81,7 +81,7 @@ Object* hknpBodyQualityLibrary_ctor_void(Object* apArg1)
     } while ((cur2) >= 0);
     return apArg1;
 }
-}   // namespace ns_hknpBodyQualityLibrary_ctor_void
+}   // namespace ns_hknpBodyQualityLibrary_ctor
 
 // @f4 0x14176f520
 namespace ns_hknpBodyQualityLibrary_initialize {

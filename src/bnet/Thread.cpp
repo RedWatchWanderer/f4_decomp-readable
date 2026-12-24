@@ -41,8 +41,8 @@ extern "C" void bnet_Thread_dtor(Cls* self)
 }   // namespace ns_bnet_Thread_dtor
 
 // @f4 0x1425ed840
-namespace ns_bnet_Thread_Create_void {
-// bnet_Thread_Create_void: starts the worker thread (2 MB stack) running bnet_Thread_ThreadFunction on this object
+namespace ns_bnet_Thread_Create {
+// bnet_Thread_Create: starts the worker thread (2 MB stack) running bnet_Thread_ThreadFunction on this object
 // and records its handle and id; returns 0, or the last-error result when either step fails.
 
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* a_attributes, unsigned long long a_stackSize,
@@ -56,14 +56,14 @@ int bnet_WindowsToSDKError_GetLastError();
 
 struct WorkerThread
 {
-    int bnet_Thread_Create_void();
+    int bnet_Thread_Create();
 
     void* unk00;
     void* handle;
     unsigned long id;
 };
 
-int WorkerThread::bnet_Thread_Create_void()
+int WorkerThread::bnet_Thread_Create()
 {
     handle = CreateThread(0, 0x200000, bnet_Thread_ThreadFunction, this, 0, 0);
     if (!handle) {
@@ -75,10 +75,10 @@ int WorkerThread::bnet_Thread_Create_void()
     }
     return 0;
 }
-}   // namespace ns_bnet_Thread_Create_void
+}   // namespace ns_bnet_Thread_Create
 
 // @f4 0x1425ed8a0
-namespace ns_bnet_Thread_Create_u_int64_int {
+namespace ns_bnet_Thread_Create_uint64 {
 extern "C" {
 typedef unsigned long (__stdcall* ThreadStartRoutine)(void*);
 __declspec(dllimport) void* __stdcall CreateThread(
@@ -104,10 +104,10 @@ struct ThreadObject {
     void* handle;
     uint32_t threadId;
 
-    uint64_t bnet_Thread_Create_u_int64_int(size_t affinityMask, int priority);
+    uint64_t bnet_Thread_Create_uint64(size_t affinityMask, int priority);
 };
 
-uint64_t ThreadObject::bnet_Thread_Create_u_int64_int(size_t affinityMask, int priority) {
+uint64_t ThreadObject::bnet_Thread_Create_uint64(size_t affinityMask, int priority) {
     handle = CreateThread(nullptr, 0x200000, &bnet_Thread_ThreadFunction, this, 0, nullptr);
     if (!handle || (threadId = GetThreadId(handle)) == 0) {
         uint64_t err = bnet_WindowsToSDKError_GetLastError();
@@ -129,7 +129,7 @@ uint64_t ThreadObject::bnet_Thread_Create_u_int64_int(size_t affinityMask, int p
     }
     return 0;
 }
-}   // namespace ns_bnet_Thread_Create_u_int64_int
+}   // namespace ns_bnet_Thread_Create_uint64
 
 // @f4 0x1425ed960
 namespace ns_bnet_Thread_Shutdown {
@@ -189,8 +189,8 @@ extern "C" void bnet_Thread_join(bnet_Thread_Shutdown_Struct* self)
 }   // namespace ns_bnet_Thread_join
 
 // @f4 0x1425eda60
-namespace ns_bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int {
-extern "C" void* bnet_Thread_Create_u_int64_int(void* self, void* a, uint32_t b);
+namespace ns_bnet_Thread_ctor_NetworkLoop {
+extern "C" void* bnet_Thread_Create_uint64(void* self, void* a, uint32_t b);
 extern "C" void* bnet_impl_Memory_s_allocator;
 extern "C" void* bnet_Caller_void_cdecl_bnet_NetworkLoop_bnet_NetworkLoop_vftable;
 
@@ -202,7 +202,7 @@ struct Cls {
     void* unk18;
 };
 
-extern "C" Cls* bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int(Cls* self, void* a, void* b, void* c, uint32_t d)
+extern "C" Cls* bnet_Thread_ctor_NetworkLoop(Cls* self, void* a, void* b, void* c, uint32_t d)
 {
     void* rsi = a;
     void* rdi = b;
@@ -220,41 +220,41 @@ extern "C" Cls* bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_
     self->unk08 = nullptr;
     self->unk10 = 0;
     self->unk00 = obj;
-    self->unk18 = bnet_Thread_Create_u_int64_int(self, rbp, d);
+    self->unk18 = bnet_Thread_Create_uint64(self, rbp, d);
     return self;
 }
-}   // namespace ns_bnet_Thread_ctor_void_bnet_NetworkLoop_bnet_NetworkLoop_u_int64_int
+}   // namespace ns_bnet_Thread_ctor_NetworkLoop
 
 // @f4 0x1425f8a50
-namespace ns_bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet {
+namespace ns_bnet_Thread_ctor_InternalBNet {
 extern void* bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_vftable[];
 
-struct bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Caller {
-    bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Caller(void* callback, void* argument) : callback(callback), argument(argument) { vtable = bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_vftable; }
+struct bnet_Thread_ctor_InternalBNet_Caller {
+    bnet_Thread_ctor_InternalBNet_Caller(void* callback, void* argument) : callback(callback), argument(argument) { vtable = bnet_Caller_void_cdecl_bnet_InternalBNet_bnet_InternalBNet_vftable; }
 
     void** vtable;
     void* callback;
     void* argument;
 };
 
-struct bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Handler {
-    bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Caller* caller;
+struct bnet_Thread_ctor_InternalBNet_Handler {
+    bnet_Thread_ctor_InternalBNet_Caller* caller;
     uint64_t reserved;
     uint32_t state;
     void* owner;
 };
 
-void* bnet_Thread_Create_void(bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Handler* handler);
+void* bnet_Thread_Create(bnet_Thread_ctor_InternalBNet_Handler* handler);
 
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 // Constructor: allocates a caller bound to the callback and argument, and initialises the handler state.
-bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Handler* bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet(bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Handler* handler, void* callback, void* argument)
+bnet_Thread_ctor_InternalBNet_Handler* bnet_Thread_ctor_InternalBNet(bnet_Thread_ctor_InternalBNet_Handler* handler, void* callback, void* argument)
 {
-    handler->caller = new (bnet_impl_Memory_s_allocator(0x18)) bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet_Caller(callback, argument);
+    handler->caller = new (bnet_impl_Memory_s_allocator(0x18)) bnet_Thread_ctor_InternalBNet_Caller(callback, argument);
     handler->reserved = 0;
     handler->state = 0;
-    handler->owner = bnet_Thread_Create_void(handler);
+    handler->owner = bnet_Thread_Create(handler);
     return handler;
 }
-}   // namespace ns_bnet_Thread_ctor_void_bnet_InternalBNet_bnet_InternalBNet
+}   // namespace ns_bnet_Thread_ctor_InternalBNet

@@ -125,8 +125,8 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;            // PlayerCharacter singleton
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;     // PlayerCamera::pinstanceS
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;             // VATS::pinstanceS
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // PlayerCamera::pinstanceS
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;             // VATS::pinstanceS
 
 namespace
 {
@@ -137,7 +137,7 @@ namespace
         kData.fData = 0.0f;
         TESActionData getUpAction(ActionInput::ACTIONPRIORITY_TRY_NOW, (TESObjectREFR*)&arActor, kDefaults.pActionGetUp, 0, kData);
         getUpAction.DoIt();
-        if (&arActor == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(11))
-            BSTSingletonSDMBase_pinstanceS_57->SetMagicTimeSlowdown(0.0f, 0.0f);
+        if (&arActor == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(11))
+            BSTSingletonSDMBase_pinstanceS_VATS->SetMagicTimeSlowdown(0.0f, 0.0f);
     }
 }

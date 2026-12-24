@@ -6,20 +6,20 @@
 #include <intrin.h>
 
 // @f4 0x140b9b0b0
-namespace ns_lambda_3917b636_operator_call_PipboyRadioMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyRadioMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PipboyRadioMenu(unsigned int* apValue, void** appObject)
+bool PipboyRadioMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyRadioMenu
+}   // namespace ns_PipboyRadioMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b9b100
-namespace ns_lambda_4b841932_operator_call_PipboyRadioMenu {
+namespace ns_PipboyRadioMenu_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -27,23 +27,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PipboyRadioMenu(void* context, ManagedObject* const& object)
+bool PipboyRadioMenu_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyRadioMenu
+}   // namespace ns_PipboyRadioMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b9b150
 namespace ns_PipboyRadioMenu_ctor {
@@ -61,101 +61,101 @@ char* PipboyRadioMenu_ctor(char* arg0)
 }   // namespace ns_PipboyRadioMenu_ctor
 
 // @f4 0x140b9b660
-namespace ns_lambda_035a00d6_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyRadioMenu_lambda_035a00d6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_035a00d6_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyRadioMenu_lambda_035a00d6_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_035a00d6_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_035a00d6_operator_call
 
 // @f4 0x140b9b6e0
-namespace ns_lambda_62a103a0_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyRadioMenu_lambda_62a103a0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_62a103a0_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyRadioMenu_lambda_62a103a0_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_62a103a0_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_62a103a0_operator_call
 
 // @f4 0x140b9b760
-namespace ns_lambda_877fedcc_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyRadioMenu_lambda_877fedcc_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_877fedcc_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyRadioMenu_lambda_877fedcc_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_877fedcc_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_877fedcc_operator_call
 
 // @f4 0x140b9b7e0
-namespace ns_lambda_da8f90c3_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyRadioMenu_lambda_da8f90c3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_da8f90c3_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyRadioMenu_lambda_da8f90c3_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_da8f90c3_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_da8f90c3_operator_call
 
 // @f4 0x140b9b860
-namespace ns_lambda_b196c100_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyRadioMenu_lambda_b196c100_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_b196c100_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyRadioMenu_lambda_b196c100_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_b196c100_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_b196c100_operator_call
 
 // @f4 0x140b9b8f0
-namespace ns_lambda_53472681_operator_call {
+namespace ns_PipboyRadioMenu_lambda_53472681_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_53472681_operator_call(void*, void** handle)
+bool PipboyRadioMenu_lambda_53472681_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_53472681_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_53472681_operator_call
 
 // @f4 0x140b9b910
-namespace ns_lambda_53472681_helper_func_cdecl {
+namespace ns_PipboyRadioMenu_lambda_53472681_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_53472681_helper_func_cdecl(EventSink* sink)
+bool PipboyRadioMenu_lambda_53472681_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_53472681_helper_func_cdecl
+}   // namespace ns_PipboyRadioMenu_lambda_53472681_helper_func_cdecl
 
 // @f4 0x140b9b960
-namespace ns_lambda_b9cfeb5f_operator_call {
+namespace ns_PipboyRadioMenu_lambda_b9cfeb5f_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -163,26 +163,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b9cfeb5f_operator_call(void* context, ManagedObject* const& object)
+bool PipboyRadioMenu_lambda_b9cfeb5f_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b9cfeb5f_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_b9cfeb5f_operator_call
 
 // @f4 0x140b9b9b0
-namespace ns_lambda_b9cfeb5f_helper_func_cdecl {
+namespace ns_PipboyRadioMenu_lambda_b9cfeb5f_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -190,26 +190,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_b9cfeb5f_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyRadioMenu_lambda_b9cfeb5f_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_b9cfeb5f_helper_func_cdecl
+}   // namespace ns_PipboyRadioMenu_lambda_b9cfeb5f_helper_func_cdecl
 
 // @f4 0x140b9ba10
-namespace ns_lambda_d70823ec_operator_call {
+namespace ns_PipboyRadioMenu_lambda_d70823ec_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -221,27 +221,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_d70823ec_operator_call(void* context, Entry** item)
+bool PipboyRadioMenu_lambda_d70823ec_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_d70823ec_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_d70823ec_operator_call
 
 // @f4 0x140b9ba60
-namespace ns_lambda_d70823ec_helper_func_cdecl {
+namespace ns_PipboyRadioMenu_lambda_d70823ec_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -249,85 +249,85 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d70823ec_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyRadioMenu_lambda_d70823ec_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d70823ec_helper_func_cdecl
+}   // namespace ns_PipboyRadioMenu_lambda_d70823ec_helper_func_cdecl
 
 // @f4 0x140b9bac0
-namespace ns_lambda_a8f9c4c7_operator_call {
+namespace ns_PipboyRadioMenu_lambda_a8f9c4c7_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a8f9c4c7_operator_call(void*, void** handle)
+bool PipboyRadioMenu_lambda_a8f9c4c7_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a8f9c4c7_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_a8f9c4c7_operator_call
 
 // @f4 0x140b9bae0
-namespace ns_lambda_a8f9c4c7_helper_func_cdecl {
+namespace ns_PipboyRadioMenu_lambda_a8f9c4c7_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_a8f9c4c7_helper_func_cdecl(EventSink* sink)
+bool PipboyRadioMenu_lambda_a8f9c4c7_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_a8f9c4c7_helper_func_cdecl
+}   // namespace ns_PipboyRadioMenu_lambda_a8f9c4c7_helper_func_cdecl
 
 // @f4 0x140b9bb10
-namespace ns_lambda_73831e6f_operator_call {
+namespace ns_PipboyRadioMenu_lambda_73831e6f_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_73831e6f_operator_call(void*, void** handle)
+bool PipboyRadioMenu_lambda_73831e6f_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_73831e6f_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_73831e6f_operator_call
 
 // @f4 0x140b9bb30
-namespace ns_lambda_73831e6f_helper_func_cdecl {
+namespace ns_PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_73831e6f_helper_func_cdecl(EventSink* sink)
+bool PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_73831e6f_helper_func_cdecl
+}   // namespace ns_PipboyRadioMenu_lambda_73831e6f_helper_func_cdecl
 
 // @f4 0x140b9bf90
 namespace ns_PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -342,7 +342,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -466,59 +466,59 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyRadioMenu
 
 // @f4 0x142a88c10
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu
 
 // @f4 0x142a88c20
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu
 
 // @f4 0x142a88c30
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu
 
 // @f4 0x142a88c40
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu
 
 // @f4 0x142a88c50
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu
 
 // @f4 0x142a88c60
 namespace ns_init_DEG_15_PipboyRadioMenu {
@@ -546,11 +546,11 @@ void init_DEG_1_PipboyRadioMenu()
 // @f4 0x142a88ca0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioMenu {
 extern unsigned char EmptyIdentifierSC_PipboyRadioMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyRadioMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyRadioMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyRadioMenu
 
@@ -667,46 +667,46 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyRadioMenu
 
 // @f4 0x142bcf540
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyRadioMenu
 
 // @f4 0x142bcf550
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyRadioMenu
 
 // @f4 0x142bcf560
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyRadioMenu
 
 // @f4 0x142bcf570
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyRadioMenu
 
 // @f4 0x142bcf580
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyRadioMenu_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyRadioMenu

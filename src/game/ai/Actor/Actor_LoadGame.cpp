@@ -141,18 +141,18 @@ public:
   BSScrapArray<PathingMapEntry<PathingVirtualPointer>> requests;
 };
 
-extern const char BSTScatterTableKernel_deadbeef_224;
+extern const char BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase;
 struct CombatObjectTable {
   CombatObjectTable()
-      : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_224), entries(0) {}
+      : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase), entries(0) {}
   unsigned flags, capacity, freeCount, lastFree;
   const void *sentinel;
   void *allocator;
   void *entries;
 };
-extern void BSTScatterTableBase_dtor_BGSSaveLoadManager_2(CombatObjectTable *self);
+extern void BSTScatterTableBase_dtor_uint64_CombatObjectBase(CombatObjectTable *self);
 struct CombatObjectMap {
-  ~CombatObjectMap() { BSTScatterTableBase_dtor_BGSSaveLoadManager_2(&table); }
+  ~CombatObjectMap() { BSTScatterTableBase_dtor_uint64_CombatObjectBase(&table); }
   void *state;
   CombatObjectTable table;
 };
@@ -228,7 +228,7 @@ public:
   virtual ~MovementControllerNPC();
   volatile long refCount;
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // The process level travels as a four-byte integer. The handle call takes the address of its bits.
 extern bool Actor_ChangeProcessLevel_PROCESS_TYPE(Actor *self, int aeProcessLevel);
@@ -577,7 +577,7 @@ void Actor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fVoiceTimer, 4, 4);
   SetLifeState(lifeState);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fLastUpdate, 4, 4);
-  fLastUpdate = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_15) - fLastUpdate;
+  fLastUpdate = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists) - fLastUpdate;
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fCheckMyDeadBodyTimer, 4, 4);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iActionValue, 4, 4);
   BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fTimeronAction, 4, 4);

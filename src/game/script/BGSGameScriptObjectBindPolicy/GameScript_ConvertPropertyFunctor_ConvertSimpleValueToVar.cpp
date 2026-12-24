@@ -204,7 +204,7 @@ struct BSTScatterTableTraits
 };
 
 // The scatter tables' shared empty terminator entry (deadbeef in the PDB).
-extern unsigned __int64 BSTScatterTableKernel_deadbeef_288;
+extern unsigned __int64 BSTScatterTableKernel_deadbeef_SimpleValue;
 
 // src: PDB 1.10.155 (class template kernel: the traits and hash policy bases, the counters and pTerminator)
 template <class TTraits>
@@ -214,7 +214,7 @@ public:
     typedef typename TTraits::EntryType EntryType;
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_288))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_SimpleValue))
     {
     }
 
@@ -871,10 +871,10 @@ namespace GameScript
 }
 
 // The array lambda's call operator (0x141320500), with the closure first.
-BSContainer::ForEachResult lambda_db77b269_operator_call(const GameScript::lambda_db77b26963b319c5bbc31ae3cbf1c8d3* apClosure,
+BSContainer::ForEachResult BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call(const GameScript::lambda_db77b26963b319c5bbc31ae3cbf1c8d3* apClosure,
                                          const BSScript::BoundScript::SimpleValue& aValue);
 // The struct lambda's call operator (0x141320a90), with the closure first.
-BSContainer::ForEachResult lambda_6431ab12_operator_call(const GameScript::lambda_6431ab121f50d37dcf41edb9deea62fc* apClosure, const BSFixedString& asName,
+BSContainer::ForEachResult BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(const GameScript::lambda_6431ab121f50d37dcf41edb9deea62fc* apClosure, const BSFixedString& asName,
                                          const BSScript::BoundScript::SimpleValue& aValue);
 
 namespace GameScript
@@ -884,14 +884,14 @@ namespace GameScript
         inline BSContainer::ForEachResult lambda_db77b26963b319c5bbc31ae3cbf1c8d3::operator()(const BSScript::BoundScript::SimpleValue& aValue) const
         {
             // Q14: the call operator is the game's out-of-line copy.
-            return lambda_db77b269_operator_call(this, aValue);
+            return BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call(this, aValue);
         }
 
         inline BSContainer::ForEachResult lambda_6431ab121f50d37dcf41edb9deea62fc::operator()(
             const BSFixedString& asName, const BSScript::BoundScript::SimpleValue& aValue) const
         {
             // Q14: the call operator is the game's out-of-line copy.
-            return lambda_6431ab12_operator_call(this, asName, aValue);
+            return BGSGameScriptObjectBindPolicy_lambda_6431ab12_operator_call(this, asName, aValue);
         }
 
         // src: PC_PDB_2019 0x14131f870

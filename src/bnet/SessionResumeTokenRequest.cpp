@@ -11,31 +11,31 @@
 namespace ns_bnet_SessionResumeTokenRequest_ctor {
 namespace bnet {
 
-struct HttpRequestBase_bnet_HttpRequest_ctor_12
+struct HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40
 {
-    HttpRequestBase_bnet_HttpRequest_ctor_12(int kind, void* a, const char* path, int flag, void* extra, bool c);
+    HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40(int kind, void* a, const char* path, int flag, void* extra, bool c);
     virtual void v0();
-    virtual ~HttpRequestBase_bnet_HttpRequest_ctor_12();
+    virtual ~HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40();
     char pad[0x215d8 - 8];
 };
 
 void bnet_BaseHttpRequest_AddBNETKey(void* r);
 void bnet_BaseHttpRequest_AddFingerprint(void* r);
-void bnet_BaseHttpRequest_AddUserToken_bnet_User(void* r, void* x);
+void bnet_BaseHttpRequest_AddUserToken_User(void* r, void* x);
 
 // src: PC_PDB_2019 (vtable ??_7SessionResumeTokenRequest@bnet@@6B@)
-struct SessionResumeTokenRequest : HttpRequestBase_bnet_HttpRequest_ctor_12
+struct SessionResumeTokenRequest : HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40
 {
     SessionResumeTokenRequest(void* a, void* b, void* extra);
     virtual void v0();
 };
 
 SessionResumeTokenRequest::SessionResumeTokenRequest(void* a, void* b, void* extra)
-    : HttpRequestBase_bnet_HttpRequest_ctor_12(2, a, "/get-login-token", 0, extra, false)
+    : HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40(2, a, "/get-login-token", 0, extra, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(this, b);
+    bnet_BaseHttpRequest_AddUserToken_User(this, b);
 }
 
 }

@@ -7,8 +7,8 @@
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -25,7 +25,7 @@ public:
     T* pPtr;
 };
 
-extern const char BSTScatterTableKernel_deadbeef_288[];   // the scatter tables' end-of-chain sentinel
+extern const char BSTScatterTableKernel_deadbeef_SimpleValue[];   // the scatter tables' end-of-chain sentinel
 
 struct BSTScatterTableDefaultKVStorage;
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
@@ -57,7 +57,7 @@ class BSTScatterTableBase<BSTScatterTableTraits<Key, Value, Storage, HashPolicy,
 protected:
     typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
 
-    BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(BSTScatterTableKernel_deadbeef_288)) {}
+    BSTScatterTableBase() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(BSTScatterTableKernel_deadbeef_SimpleValue)) {}
     ~BSTScatterTableBase();
 
     unsigned int uiPad00;          // 0x00

@@ -8,7 +8,7 @@
 #include <emmintrin.h>
 
 // @f4 0x1419b0560
-namespace ns_hkbExpressionCondition_ctor_void {
+namespace ns_hkbExpressionCondition_ctor {
 struct Object;
 
 struct Object
@@ -22,27 +22,27 @@ struct Object
 };
 
 extern unsigned char hkbExpressionCondition_vftable[];
-void hkStringPtr_ctor_void(void*);
+void hkStringPtr_ctor(void*);
 
 void* hkbExpressionCondition_ctor(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbExpressionCondition_vftable;
-    hkStringPtr_ctor_void(&apArg1->m10);
+    hkStringPtr_ctor(&apArg1->m10);
     apArg1->m18 = 0;
     return apArg1;
 }
-}   // namespace ns_hkbExpressionCondition_ctor_void
+}   // namespace ns_hkbExpressionCondition_ctor
 
 // @f4 0x1419b0690
 namespace ns_hkbExpressionCondition_compile {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() throw() { return hkContainerTempAllocator_s_alloc; }
-extern const char string_2[], string_362[], string_35[];
+extern const char str_empty[], str_empty_25[], str_empty_12[];
 
 class StrBuf;
 extern void hkStringBuf_ctor_hkStringPtr(StrBuf *self, const hkStringPtr &s) throw();
-extern unsigned int hkStringBuf_replace_hkStringBuf_2(StrBuf *self, const char *from, const char *to, int rtype) throw();
+extern unsigned int hkStringBuf_replace_2(StrBuf *self, const char *from, const char *to, int rtype) throw();
 class StrBuf {
 public:
   StrBuf() throw() {
@@ -142,8 +142,8 @@ void hkbExpressionCondition::compile(const hkbContext &context) throw() {
         characterPropertyNameToIdMap.insert(stringData->m_characterPropertyNames[i].cString(), i);
     }
     StrBuf expression(m_expression);
-    hkStringBuf_replace_hkStringBuf_2(&expression, string_362, string_2, 1);
-    hkStringBuf_replace_hkStringBuf_2(&expression, string_35, string_2, 1);
+    hkStringBuf_replace_2(&expression, str_empty_25, str_empty, 1);
+    hkStringBuf_replace_2(&expression, str_empty_12, str_empty, 1);
     StrBuf errorStr;
     m_compiledExpressionSet->addExpression(expression.cString(), &variableNameToIdMap, &characterPropertyNameToIdMap,
                                            errorStr);
@@ -190,7 +190,7 @@ hkRefPtr::~hkRefPtr() {
 }   // namespace ns_hkRefPtr_hkbCompiledExpressionSet_dtor
 
 // @f4 0x1419b09e0
-namespace ns_hkbCompiledExpressionSet_operator_new_u_int64 {
+namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition {
 // Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
@@ -212,12 +212,12 @@ struct ThreadData
     Handler* handler;
 };
 
-void hkbCompiledExpressionSet_operator_new_u_int64(unsigned long long value)
+void hkbCompiledExpressionSet_operator_new_hkbExpressionCondition(unsigned long long value)
 {
     ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     data->handler->Handle(static_cast<uint32_t>(value));
 }
-}   // namespace ns_hkbCompiledExpressionSet_operator_new_u_int64
+}   // namespace ns_hkbCompiledExpressionSet_operator_new_hkbExpressionCondition
 
 // @f4 0x1419b0a10
 namespace ns_hkbCondition_operator_delete {

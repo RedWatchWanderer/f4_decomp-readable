@@ -166,7 +166,7 @@ public:
 	hkRefPtr<VertexStorage> m_vertices;
 };
 
-extern const char string_2343[];
+extern const char str_DataStructures_Planar_Geometry_hkcdPlana[];
 
 // src: PC_PDB_2019 0x141f11bf0 (names: polyId, vPlaneIds, splitPlane, supportPlane, boundPrev, boundCrt, reportBuf, ostr; line map 1181-1216)
 // src: Havok 2014.1.0 hkcdPlanarGeometry.h:141 (declaration); body rebuilt from the listing, laid out as classify (Havok 2013.2 hkcdPlanarGeometry.cpp:369-421)
@@ -202,7 +202,7 @@ void hkcdPlanarGeometry::checkPolygonConvexity(const PolygonId& polyId)
 					char reportBuf[512];
 					hkErrStream ostr(reportBuf, sizeof(reportBuf));
 					ostr << "Polygon not convex!!!!";
-					hkError::messageReport(-1, reportBuf, string_2343, 1208);
+					hkError::messageReport(-1, reportBuf, str_DataStructures_Planar_Geometry_hkcdPlana, 1208);
 				}
 				__debugbreak();
 			}

@@ -195,7 +195,7 @@ public:
                                             float &afReturnValue);
 };
 extern const float real_3f800000;
-extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor *pPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 class CombatUtilities {
@@ -219,7 +219,7 @@ bool FOScriptFunctions::GetVATSValueConditionFunction(
   afReturnValue = 0;
   bool handled = false;
   BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spvatsCommand;
-  if (BSTSingletonSDMBase_pinstanceS_57->GetConditionFunctionAction(spvatsCommand)) {
+  if (BSTSingletonSDMBase_pinstanceS_VATS->GetConditionFunctionAction(spvatsCommand)) {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(spvatsCommand->hTarget, spref);
     TESObjectREFR *target = spref;

@@ -7,8 +7,8 @@
 // the message queue as an owned pointer.
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) unsigned int etMemContextS_2;
-extern class UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern __declspec(thread) unsigned int etMemContextS;
+extern class UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 class BSFixedString
 {
@@ -58,13 +58,13 @@ inline void* operator new(size_t uiSize)
 class ThreadScrapHeapScope
 {
 public:
-    explicit ThreadScrapHeapScope(unsigned int auiHeapID) : m_uiSavedHeapID(etMemContextS_2)
+    explicit ThreadScrapHeapScope(unsigned int auiHeapID) : m_uiSavedHeapID(etMemContextS)
     {
-        etMemContextS_2 = auiHeapID;
+        etMemContextS = auiHeapID;
     }
     ~ThreadScrapHeapScope()
     {
-        etMemContextS_2 = m_uiSavedHeapID;
+        etMemContextS = m_uiSavedHeapID;
     }
 
 private:
@@ -105,7 +105,7 @@ class UIMessageQueue
 public:
     static UIMessageQueue* GetSingleton()
     {
-        return BSTSingletonSDMBase_pinstanceS_35;
+        return BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     }
 
     // UIMessageQueue::AddMessage<HUDData> in the original; the shared headers

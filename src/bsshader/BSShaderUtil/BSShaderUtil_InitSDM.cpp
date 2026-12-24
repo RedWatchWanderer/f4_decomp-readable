@@ -18,7 +18,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint64_t BSShaderUtil_pConvertedTextureName;
 extern uint64_t BSShaderUtil_pBGConvertedTextureName;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t BSFixedString_ctor_char(uint8_t *, char *);
 
@@ -30,8 +30,8 @@ void BSShaderUtil::InitSDM()
     bool v4;
 
     v4 = MemoryManager_Instance_uiinitFence != 2;
-    w_v1.v = etMemContextS_2;
-    etMemContextS_2 = 0x18;
+    w_v1.v = etMemContextS;
+    etMemContextS = 0x18;
     if (v4) {
         ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
     }
@@ -48,10 +48,10 @@ void BSShaderUtil::InitSDM()
     v2 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
     if (v2 != (uint8_t *)0x0) {
         BSShaderUtil_pBGConvertedTextureName = BSFixedString_ctor_char(v2,"BackgroundConvertedTexture");
-        etMemContextS_2 = w_v1.v;
+        etMemContextS = w_v1.v;
         return;
     }
-    etMemContextS_2 = w_v1.v;
+    etMemContextS = w_v1.v;
     BSShaderUtil_pBGConvertedTextureName = 0;
     return;
 }

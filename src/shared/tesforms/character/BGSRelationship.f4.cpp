@@ -3,7 +3,7 @@
 #include "Setting.h"
 
 // @f4 0x140588910
-namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC_TESNPC_BGSRelationship_RELATIONSHIP_LEVEL {
+namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC {
 class TESFile;
 class TESNPC;
 class TESDataHandler {
@@ -118,19 +118,19 @@ struct RelationMap {
 };
 
 extern RelationMap BGSRelationship_RelationshipMap_at_8;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern __declspec(thread) unsigned etMemContextS_2;
-extern bool BSTScatterTableKernel_SetAt_BGSRelationship(RelationMap *, RelationMap::Entry *, unsigned,
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern __declspec(thread) unsigned etMemContextS;
+extern bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(RelationMap *, RelationMap::Entry *, unsigned,
                           const unsigned __int64 &, BGSRelationship *const &,
                           RelationMap::NoOp &);
 extern void BSTScatterTableBase_Rehash_BGSRelationship(RelationMap *);
 
 struct MemoryContext {
   unsigned previous;
-  explicit MemoryContext(unsigned category) : previous(etMemContextS_2) {
-    etMemContextS_2 = category;
+  explicit MemoryContext(unsigned category) : previous(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 static __forceinline void SetLevel(BGSRelationship *p, unsigned level) {
@@ -166,14 +166,14 @@ BGSRelationship::SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,
         result->pNPC2 = apNPC2;
         unsigned hash = RelationMap::Hash(key);
         RelationMap::NoOp noop;
-        while (!BSTScatterTableKernel_SetAt_BGSRelationship(&BGSRelationship_RelationshipMap_at_8, BGSRelationship_RelationshipMap_at_8.entries, hash,
+        while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(&BGSRelationship_RelationshipMap_at_8, BGSRelationship_RelationshipMap_at_8.entries, hash,
                               uikey, prelation, noop))
           BSTScatterTableBase_Rehash_BGSRelationship(&BGSRelationship_RelationshipMap_at_8);
-        BSTSingletonSDMBase_pinstanceS_17->AddFormToDataHandler(result);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->AddFormToDataHandler(result);
       }
     } else if (aeLevel == 4) {
       if (!result->GetFile(-1)) {
-        BSTSingletonSDMBase_pinstanceS_17->ReleaseForm(result);
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->ReleaseForm(result);
         BGSRelationship_RelationshipMap_at_8.Erase(key);
         delete result;
         result = 0;
@@ -191,7 +191,7 @@ BGSRelationship::SetRelationshipLevel(TESNPC *apNPC1, TESNPC *apNPC2,
   }
   return result;
 }
-}   // namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC_TESNPC_BGSRelationship_RELATIONSHIP_LEVEL
+}   // namespace ns_BGSRelationship_SetRelationshipLevel_TESNPC
 
 // @f4 0x1405899c0
 namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_ctor {
@@ -201,21 +201,21 @@ namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_ctor {
 class BGSRelationship;  // src: RTTI
 
 // The base of every form factory: holds the factory's name.  src: RTTI (IFormFactory)
-class __declspec(novtable) IFormFactory_1405899c0 {
+class __declspec(novtable) LocalIFormFactory {
 public:
-    IFormFactory_1405899c0(const char* a_name) : name(a_name) {}
-    virtual ~IFormFactory_1405899c0();
+    LocalIFormFactory(const char* a_name) : name(a_name) {}
+    virtual ~LocalIFormFactory();
 
     const char* name;  // 08
 };
 
-void IFormFactory_RegisterFormFactory(uint8_t a_formType, IFormFactory_1405899c0* a_factory);  // registers the factory for a form type
+void IFormFactory_RegisterFormFactory(uint8_t a_formType, LocalIFormFactory* a_factory);  // registers the factory for a form type
 
 // The factory for one form class and its form type.  src: RTTI
 template <class T, uint32_t FORM_TYPE>
-class ConcreteFormFactory : public IFormFactory_1405899c0 {
+class ConcreteFormFactory : public LocalIFormFactory {
 public:
-    ConcreteFormFactory(const char* a_name) : IFormFactory_1405899c0(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
+    ConcreteFormFactory(const char* a_name) : LocalIFormFactory(a_name) { IFormFactory_RegisterFormFactory(FORM_TYPE, this); }
     virtual ~ConcreteFormFactory();
 };
 

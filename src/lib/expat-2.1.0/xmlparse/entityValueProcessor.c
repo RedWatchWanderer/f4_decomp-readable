@@ -467,9 +467,9 @@ typedef enum XML_Error PTRCALL Processor(XML_Parser parser,
                                          const char **endPtr);
 
 /* expat declares storeEntityValue static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// storeEntityValue (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder storeEntityValue_2: the shared symbol map does not name it
+// storeEntityValue (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder storeEntityValue: the shared symbol map does not name it
 enum XML_Error
-storeEntityValue_2(XML_Parser parser, const ENCODING *enc, const char *start,
+storeEntityValue(XML_Parser parser, const ENCODING *enc, const char *start,
                  const char *end);
 
 struct XML_ParserStruct {
@@ -604,7 +604,7 @@ entityValueProcessor(XML_Parser parser,
         break;
       }
       /* found end of entity value - can store it now */
-      return storeEntityValue_2(parser, enc, s, end);
+      return storeEntityValue(parser, enc, s, end);
     }
     start = next;
   }

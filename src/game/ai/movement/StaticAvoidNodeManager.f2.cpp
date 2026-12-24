@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x140f4e4b0
-namespace ns_Find_StaticAvoidNodeManager {
+namespace ns_Find_StaticAvoidNode {
 struct AvoidPoint {
     float x, y, z;
     unsigned nodeData;
@@ -16,7 +16,7 @@ struct AvoidPointList {
     unsigned size;
 };
 
-int Find_StaticAvoidNodeManager(const AvoidPointList& points, const AvoidPoint& target, unsigned start, const float& distanceSquared) {
+int Find_StaticAvoidNode(const AvoidPointList& points, const AvoidPoint& target, unsigned start, const float& distanceSquared) {
     int found = -1;
     unsigned size = points.size;
     for (unsigned i = start; i < size && found == -1; ++i) {
@@ -31,4 +31,4 @@ int Find_StaticAvoidNodeManager(const AvoidPointList& points, const AvoidPoint& 
     }
     return found;
 }
-}   // namespace ns_Find_StaticAvoidNodeManager
+}   // namespace ns_Find_StaticAvoidNode

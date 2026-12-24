@@ -9,31 +9,31 @@
 #include <stdlib.h>
 
 // @f4 0x1428a2ec0
-namespace ns_Umbra_DataPtr_ctor_u_int {
+namespace ns_Umbra_DataPtr_ctor_uint {
 struct Self {
     int value;
 };
 
 // src: reasoned - stores a dword and returns the object
-Self* Umbra_DataPtr_ctor_u_int(Self* self, int value)
+Self* Umbra_DataPtr_ctor_uint(Self* self, int value)
 {
     self->value = value;
     return self;
 }
-}   // namespace ns_Umbra_DataPtr_ctor_u_int
+}   // namespace ns_Umbra_DataPtr_ctor_uint
 
 // @f4 0x1428a2ed0
-namespace ns_Umbra_DataPtr_ctor_void {
+namespace ns_Umbra_DataPtr_ctor {
 struct Integer {
     int value;
 };
 
-Integer* Umbra_DataPtr_ctor_void(Integer* integer)
+Integer* Umbra_DataPtr_ctor(Integer* integer)
 {
     integer->value = 0;
     return integer;
 }
-}   // namespace ns_Umbra_DataPtr_ctor_void
+}   // namespace ns_Umbra_DataPtr_ctor
 
 // @f4 0x1428a3250
 namespace ns_Umbra_DataPtr_operator_not {

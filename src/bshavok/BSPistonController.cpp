@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include <windows.h>
 #include <new>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141dce330
 namespace ns_BSPistonController_CreateClone {
@@ -15,7 +17,7 @@ class NiCloningProcess;
 class BSPistonController;
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 class NiObject
 {
@@ -62,8 +64,8 @@ NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData)
 
     struct Ctx { unsigned int saved; };
     Ctx c;
-    c.saved = etMemContextS_2;
-    etMemContextS_2 = 0x74;
+    c.saved = etMemContextS;
+    etMemContextS = 0x74;
 
     if (needInit)
         MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -75,14 +77,14 @@ NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData)
         pkClone = 0;
 
     CopyMembers(pkClone, arCloneData);
-    etMemContextS_2 = c.saved;
+    etMemContextS = c.saved;
     return pkClone;
 }
 }   // namespace ns_BSPistonController_CreateClone
 
 // @f4 0x141dce410
 namespace ns_BSPistonController_CopyMembers {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope
 {
@@ -90,13 +92,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -213,7 +215,7 @@ void BSPistonController::CopyMembers(BSPistonController* pDest, NiCloningProcess
 }   // namespace ns_BSPistonController_CopyMembers
 
 // @f4 0x141dce510
-namespace ns_BSPistonController_ctor_void {
+namespace ns_BSPistonController_ctor {
 struct Object;
 
 struct Object
@@ -239,7 +241,7 @@ Object* BSPistonController_ctor(Object* apThis)
 	apThis->u28 = 0;
 	return apThis;
 }
-}   // namespace ns_BSPistonController_ctor_void
+}   // namespace ns_BSPistonController_ctor
 
 // @f4 0x141dcecb0
 namespace ns_BSPistonController_scalar_deleting_dtor {
@@ -334,3 +336,18 @@ void BSPistonController_SetEnabled(UnknownRecord* record, unsigned char value)
     record->unk30 = value;
 }
 }   // namespace ns_BSPistonController_SetEnabled
+
+// @f4 0x142af9270
+namespace ns_init_BSPistonController_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSPistonController_ms_RTTI;
+extern TypeInfo NiCollisionObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSPistonController type by name.  src: STRING "BSPistonController"
+void init_BSPistonController_ms_RTTI()
+{
+    NiRTTI_ctor(&BSPistonController_ms_RTTI, "BSPistonController", &NiCollisionObject_ms_RTTI);
+}
+}   // namespace ns_init_BSPistonController_ms_RTTI

@@ -268,12 +268,12 @@ void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream&
 }   // namespace ns_NiBSplineColorInterpolator_SaveBinary
 
 // @f4 0x141c36660
-namespace ns_NiBSplineColorInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData {
+namespace ns_NiBSplineColorInterpolator_ctor_NiBSplineData {
 extern uint8_t NiBSplineColorInterpolator_vftable[];
 void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
 
 uint64_t *
-NiBSplineColorInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(uint64_t *argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
+NiBSplineColorInterpolator_ctor_NiBSplineData(uint64_t *argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
 
 {
   NiBSplineInterpolator_ctor((uint64_t)(argument1),(uint64_t)(argument2),(uint64_t)(argument4));
@@ -283,7 +283,7 @@ NiBSplineColorInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData(uint64_t 
   *(uint32_t *)(argument1 + 8) = argument3;
   return argument1;
 }
-}   // namespace ns_NiBSplineColorInterpolator_ctor_NiBSplineData_u_int_NiBSplineBasisData
+}   // namespace ns_NiBSplineColorInterpolator_ctor_NiBSplineData
 
 // @f4 0x141c366b0
 namespace ns_NiBSplineColorInterpolator_ctor_NiColorA {
@@ -364,7 +364,7 @@ struct Rect {
 };
 
 // Stand-in: a cached object at +0x20, a rectangle at +0x30 and an index at +0x40.
-struct Stand141c36810 {
+struct LocalStand {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -377,7 +377,7 @@ struct Stand141c36810 {
     void NiBSplineColorInterpolator_SetPoseValue(const Rect& value);
 };
 
-void Stand141c36810::NiBSplineColorInterpolator_SetPoseValue(const Rect& value)
+void LocalStand::NiBSplineColorInterpolator_SetPoseValue(const Rect& value)
 {
     rect.left = value.left;
     rect.right = value.right;
@@ -549,7 +549,7 @@ void NiBSplineColorInterpolator_dtor(void)
 }   // namespace ns_NiBSplineColorInterpolator_dtor
 
 // @f4 0x141c36950
-namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineData {
+namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -565,7 +565,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineData(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -583,7 +583,7 @@ RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineData(RefCell42a* se
 
     return self;
 }
-}   // namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineData
+}   // namespace ns_NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator
 
 // @f4 0x141c369c0
 namespace ns_NiBSplineColorInterpolator_scalar_deleting_dtor {
@@ -653,59 +653,59 @@ void Object::NiPointer_NiBSplineData_Release(Inner* a_object)
 }   // namespace ns_NiPointer_NiBSplineData_Release
 
 // @f4 0x141c36a60
-namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBSplineColorInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiBSplineColorInterpolator_Update_float_NiObjectNET_float(void)
+void NiBSplineColorInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBSplineColorInterpolator_Update
 
 // @f4 0x141c36a70
-namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiBSplineColorInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiBSplineColorInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiBSplineColorInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBSplineColorInterpolator_Update_NiPoint3
 
 // @f4 0x141c36a80
-namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBSplineColorInterpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBSplineColorInterpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBSplineColorInterpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBSplineColorInterpolator_Update_NiQuatTransform
 
 // @f4 0x141c36a90
-namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBSplineColorInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBSplineColorInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBSplineColorInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBSplineColorInterpolator_Update_NiQuaternion
 
 // @f4 0x141c36aa0
-namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBSplineColorInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBSplineColorInterpolator_Update_float_NiObjectNET_bool(void)
+void NiBSplineColorInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBSplineColorInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBSplineColorInterpolator_Update_bool
 
 // @f4 0x142af1610
 namespace ns_init_NiBSplineColorInterpolator_ms_RTTI {

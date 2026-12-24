@@ -36,7 +36,7 @@ enum FutErrorCodeE { FutReadError = 1, FutInvalidId = 2 };
 extern void futSetLastError(FutErrorCodeE err, std::string txt);
 typedef std::vector<char>::const_iterator BufferIterator;
 // @f4-second-body 0x142931af0
-bool readBuffer_FanFgFile(void* out, unsigned unitSize, unsigned numUnits,
+bool readBuffer(void* out, unsigned unitSize, unsigned numUnits,
                    BufferIterator& itr, BufferIterator eof) {
     if (static_cast<unsigned>(eof - itr) < unitSize * numUnits) {
         futSetLastError(FutReadError, "string buffer");
@@ -59,7 +59,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
     std::vector<char> fid;
     fid.resize(9);
     memset(fid.data(), 0, 9);
-    if (!readBuffer_FanFgFile(fid.data(), 1, 8, itr, eof))
+    if (!readBuffer(fid.data(), 1, 8, itr, eof))
         return false;
     if (strcmp(fid.data(), "FRFG0001") != 0) {
         futSetLastError(FutInvalidId, "string buffer");
@@ -67,21 +67,21 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
     }
 
     unsigned numGs, numGa, numTs, numTa, numResiduals, detailTexture;
-    if (!readBuffer_FanFgFile(&fgData.egmKey, 4, 1, itr, eof))
+    if (!readBuffer(&fgData.egmKey, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&fgData.egtKey, 4, 1, itr, eof))
+    if (!readBuffer(&fgData.egtKey, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&numGs, 4, 1, itr, eof))
+    if (!readBuffer(&numGs, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&numGa, 4, 1, itr, eof))
+    if (!readBuffer(&numGa, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&numTs, 4, 1, itr, eof))
+    if (!readBuffer(&numTs, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&numTa, 4, 1, itr, eof))
+    if (!readBuffer(&numTa, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&numResiduals, 4, 1, itr, eof))
+    if (!readBuffer(&numResiduals, 4, 1, itr, eof))
         return false;
-    if (!readBuffer_FanFgFile(&detailTexture, 4, 1, itr, eof))
+    if (!readBuffer(&detailTexture, 4, 1, itr, eof))
         return false;
     fgData.coord[0][0].resize(numGs, 1);
     fgData.coord[0][1].resize(numGa, 1);
@@ -91,28 +91,28 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
     std::vector<short> tmpVect;
     if (numGs) {
         tmpVect.resize(numGs);
-        if (!readBuffer_FanFgFile(tmpVect.data(), 2, numGs, itr, eof))
+        if (!readBuffer(tmpVect.data(), 2, numGs, itr, eof))
             return false;
         for (unsigned j = 0; j < numGs; ++j)
             fgData.coord[0][0](j, 0) = static_cast<float>(tmpVect.begin()[j] * 0.001);
     }
     if (numGa) {
         tmpVect.resize(numGa);
-        if (!readBuffer_FanFgFile(tmpVect.data(), 2, numGa, itr, eof))
+        if (!readBuffer(tmpVect.data(), 2, numGa, itr, eof))
             return false;
         for (unsigned j = 0; j < numGa; ++j)
             fgData.coord[0][1](j, 0) = static_cast<float>(tmpVect.begin()[j] * 0.001);
     }
     if (numTs) {
         tmpVect.resize(numTs);
-        if (!readBuffer_FanFgFile(tmpVect.data(), 2, numTs, itr, eof))
+        if (!readBuffer(tmpVect.data(), 2, numTs, itr, eof))
             return false;
         for (unsigned j = 0; j < numTs; ++j)
             fgData.coord[1][0](j, 0) = static_cast<float>(tmpVect.begin()[j] * 0.001);
     }
     if (numTa) {
         tmpVect.resize(numTa);
-        if (!readBuffer_FanFgFile(tmpVect.data(), 2, numTa, itr, eof))
+        if (!readBuffer(tmpVect.data(), 2, numTa, itr, eof))
             return false;
         for (unsigned j = 0; j < numTa; ++j)
             fgData.coord[1][1](j, 0) = static_cast<float>(tmpVect.begin()[j] * 0.001);
@@ -129,7 +129,7 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
                     FR2MatrixVTC<float>& mode = fgData.residualCtrls[i].resMode[row][col];
                     mode.resize(1, count);
                     tmpVect.resize(count);
-                    if (!readBuffer_FanFgFile(tmpVect.data(), 2, count, itr, eof))
+                    if (!readBuffer(tmpVect.data(), 2, count, itr, eof))
                         return false;
                     for (unsigned j = 0; j < count; ++j)
                         (&fgData.residualCtrls[i].resMode[row][col].data.begin()[0])[j] = static_cast<float>(tmpVect[j] * 0.001);
@@ -137,17 +137,17 @@ bool fanReadFgFromBuffer(const std::vector<char>& buffer, FanFgFileDataS& fgData
                 }
             }
             fgData.residualCtrls[i].resScale = 1.0f / sum;
-            if (!readBuffer_FanFgFile(&fgData.residualCtrls[i].resOffset, 4, 1, itr, eof))
+            if (!readBuffer(&fgData.residualCtrls[i].resOffset, 4, 1, itr, eof))
                 return false;
         }
     }
     fgData.detailTexJpeg.clear();
     if (detailTexture == 1) {
         unsigned bufSz;
-        if (!readBuffer_FanFgFile(&bufSz, 4, 1, itr, eof))
+        if (!readBuffer(&bufSz, 4, 1, itr, eof))
             return false;
         fgData.detailTexJpeg.resize(bufSz);
-        if (!readBuffer_FanFgFile(fgData.detailTexJpeg.data(), 1, bufSz, itr, eof))
+        if (!readBuffer(fgData.detailTexJpeg.data(), 1, bufSz, itr, eof))
             return false;
     }
     return true;

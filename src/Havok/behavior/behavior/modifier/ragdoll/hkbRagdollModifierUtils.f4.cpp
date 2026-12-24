@@ -39,7 +39,7 @@ public:
     int m_size;
 };
 
-extern void hkMapBase_ctor_hkMap(void* self, void* buffer, int sizeInBytes) throw();
+extern void hkMapBase_ctor_uint64(void* self, void* buffer, int sizeInBytes) throw();
 
 class hkInfoIndexMap : public hkPointerMap<int, int>
 {
@@ -166,7 +166,7 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
             hkLocalBuffer<char> mapStorage(mapBytes);
             char* mapBuffer = mapStorage.m_data;
             hkInfoIndexMap infoIndexOfBone;
-            hkMapBase_ctor_hkMap(&infoIndexOfBone, mapBuffer, mapBytes);
+            hkMapBase_ctor_uint64(&infoIndexOfBone, mapBuffer, mapBytes);
             hkLocalArray<int> boneIndices(numPalette);
             for (int i = 0; i < numKeyframed; i++)
             {

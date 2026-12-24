@@ -5,15 +5,18 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "Setting.h"
+#include <windows.h>
+#include <intrin.h>
+#include <io.h>
 
 // @f4 0x141b503d0
 namespace ns_BSJobs_JobList_AddJob {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -100,11 +103,11 @@ __forceinline void bsfree(void *p) throw() {
   GetMemoryManager().Deallocate(p, false);
 }
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned n) : previous(etMemContextS_2) { etMemContextS_2 = n; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned n) : previous(etMemContextS) { etMemContextS = n; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 namespace BSJobs {
@@ -185,12 +188,12 @@ bool GetCPUInfo(cpuInfo_t &cpuInfo) {
 
 // @f4 0x141b50a90
 namespace ns_BSJobs_JobListLocal_AddJob {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -226,8 +229,8 @@ namespace ns_BSJobs_JobListLocal_InsertSyncPoint {
 class ScopedMemoryContext_
 {
 public:
-    explicit ScopedMemoryContext_(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext_() { etMemContextS_2 = uiOldContext; }
+    explicit ScopedMemoryContext_(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext_() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };
@@ -365,8 +368,8 @@ namespace ns_BSJobs_JobListLocal_AddTerminator {
 class ScopedMemoryContext_
 {
 public:
-    explicit ScopedMemoryContext_(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext_() { etMemContextS_2 = uiOldContext; }
+    explicit ScopedMemoryContext_(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext_() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };
@@ -471,7 +474,7 @@ void BSJobs::JobListLocal::AddTerminator()
 }   // namespace ns_BSJobs_JobListLocal_AddTerminator
 
 // @f4 0x141b51720
-namespace ns_BSTArray_ConditionalRemove_lambda_dd306f09_bool {
+namespace ns_BSTArray_ConditionalRemove_BSJobs {
 namespace BSJobs {
 class JobList;
 }
@@ -594,7 +597,175 @@ void BSTArray<T, Allocator>::ConditionalRemove(const RemoveJobListFunctor& aFunc
 }
 
 template void BSTArray<BSJobs::JobList*, BSTArrayHeapAllocator>::ConditionalRemove(const RemoveJobListFunctor& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_dd306f09_bool
+}   // namespace ns_BSTArray_ConditionalRemove_BSJobs
+
+// @f4 0x141b53f00
+namespace ns_BSJobs_JobThread_ThreadProc {
+extern void (*BSJobs_pThreadEntryCallback)(); // the per-thread start callback, if any
+
+class BSEventFlag
+{
+public:
+	BSEventFlag() { hEvent = CreateEventA(NULL, FALSE, FALSE, NULL); }
+	~BSEventFlag() { CloseHandle(hEvent); }
+
+	HANDLE hEvent;
+};
+
+class BSSemaphore
+{
+public:
+	void Wait() { WaitForSingleObject(hSemaphore, INFINITE); }
+
+	HANDLE hSemaphore;
+};
+
+namespace BSSystemFileStreamer
+{
+	BSEventFlag* SetThreadEventFlag(BSEventFlag* apFlag);
+	void WaitInactive(unsigned int auiTimeout);
+}
+
+class BSThread
+{
+public:
+	virtual ~BSThread();
+	virtual unsigned int ThreadProc() = 0;
+
+	char pad08[0x50 - 0x8];
+};
+
+namespace BSJobs
+{
+	class JobThread : public BSThread
+	{
+	private:
+		virtual unsigned int ThreadProc();
+		void RunJob();
+
+		char pad050[0xa50 - 0x50];
+		BSSemaphore* pSemaphore;
+		char pada58[0xa74 - 0xa58];
+		volatile bool bShutDown;
+	};
+
+	// src: PC_PDB_2019 0x141b53f00 (BSSystem/BSJobs.cpp)
+	unsigned int JobThread::ThreadProc()
+	{
+		if (BSJobs_pThreadEntryCallback)
+			BSJobs_pThreadEntryCallback();
+		BSEventFlag ioEventFlag;
+		BSSystemFileStreamer::SetThreadEventFlag(&ioEventFlag);
+		while (!bShutDown)
+		{
+			pSemaphore->Wait();
+			if (!bShutDown)
+				RunJob();
+		}
+		BSSystemFileStreamer::WaitInactive(0xffffffff);
+		return 0;
+	}
+}
+}   // namespace ns_BSJobs_JobThread_ThreadProc
+
+// @f4 0x141b54110
+namespace ns_BSJobs_JobListLocal_TryWait {
+extern "C" __declspec(dllimport) int __stdcall SwitchToThread();
+extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void* hHandle, unsigned long dwMilliseconds, int bAlertable);
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    class iterator
+    {
+    public:
+        iterator(T* apElem) : m_pElem(apElem) {}
+        ~iterator() {}
+        T* operator->() const { return m_pElem; }
+
+    private:
+        T* m_pElem;
+    };
+
+    bool empty() const { return size == 0; }
+    iterator back() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + (size - 1)); }
+};
+
+template <class T>
+class BSTAtomicValue
+{
+public:
+    T value;
+};
+
+class BSEventFlag
+{
+public:
+    void* hEvent;
+};
+
+namespace BSJobs {
+
+class JobListLocal
+{
+public:
+    struct JobInstance;
+
+    bool TryWait();
+    void Wait();
+    void Reset();
+    bool IsDone() const { return (Flags >> 1) & 1; }
+
+    BSTArray<JobInstance, BSTArrayHeapAllocator> JobA;
+    BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator> SignalJobCountA;
+    BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator> SignalJobCountAStatic;
+    BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator> StalledJobCountA;
+    BSFixedString Name;
+    BSEventFlag ThreadSignOffEvent;
+    BSTAtomicValue<__int64> lDoneGuards[4];
+    BSTAtomicValue<__int64> CurrentJob;
+    BSTAtomicValue<__int64> lNumThreadsSignedUp;
+    BSTAtomicValue<__int64> lVersion;
+    BSTAtomicValue<__int64>* lpWaitForGuard;
+    BSEventFlag* pEventFlag;
+    unsigned int NumSyncs;
+    unsigned int LastSignalJob;
+    unsigned int CurrentDoneGuard;
+    unsigned int UsedThreads;
+    unsigned int Flags;
+    unsigned char OverallPriority;
+};
+
+inline void JobListLocal::Wait()
+{
+    if (!JobA.empty())
+    {
+        if (IsDone())
+            return;
+        if (SignalJobCountA.empty())
+            return;
+        while (SignalJobCountA.back()->value > 0)
+            SwitchToThread();
+        _InterlockedIncrement64(&lVersion.value);
+        while (lNumThreadsSignedUp.value > 0)
+            WaitForSingleObjectEx(ThreadSignOffEvent.hEvent, 0xffffffff, 0);
+        Reset();
+    }
+    Flags |= 2;
+}
+
+// src: PC_PDB_2019 0x141b54110
+bool JobListLocal::TryWait()
+{
+    if (!JobA.empty() && SignalJobCountA.back()->value > 0)
+        return false;
+    Wait();
+    return true;
+}
+
+}
+}   // namespace ns_BSJobs_JobListLocal_TryWait
 
 // @f4 0x142aee240
 namespace ns_init_BSJobs_JobThread_ThreadA {

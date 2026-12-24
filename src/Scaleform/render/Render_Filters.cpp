@@ -10,7 +10,7 @@
 #include <new>
 
 // @f4 0x1423276e0
-namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter {
+namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -18,18 +18,18 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Filter_ctor_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter(const ObjectPtr& other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter(const ObjectPtr& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Filter_ctor_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter(const ObjectPtr& other)
 {
     if (other.object)
         Scaleform_RefCountImpl_AddRef(other.object);
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_ctor_CacheAsBitmapFilter
 
 // @f4 0x1423277a0
 namespace ns_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_ctor {
@@ -54,7 +54,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_ctor(Ob
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_ctor
 
 // @f4 0x142327810
-namespace ns_Scaleform_Render_BevelFilter_ctor_Scaleform_Render_BlurFilterParams_float_float {
+namespace ns_Scaleform_Render_BevelFilter_ctor_BlurFilterParams {
 // The virtual function tables of the two filter classes; the shared symbols do not name them.
 extern const void* const Scaleform_Render_BlurFilterImpl_vftable[];
 extern const void* const Scaleform_Render_BevelFilter_vftable[];
@@ -158,7 +158,7 @@ BevelFilter::BevelFilter(const BlurFilterParams& params, float angle, float dist
 
 } // namespace Render
 } // namespace Scaleform
-}   // namespace ns_Scaleform_Render_BevelFilter_ctor_Scaleform_Render_BlurFilterParams_float_float
+}   // namespace ns_Scaleform_Render_BevelFilter_ctor_BlurFilterParams
 
 // @f4 0x142327a50
 namespace ns_Scaleform_Render_ColorMatrixFilter_ctor {
@@ -184,7 +184,7 @@ struct ColorMatrixFilter
 };
 
 
-extern __m128 ColorMatrix_Identity_Render_Filters;
+extern __m128 ColorMatrix_Identity;
 extern __m128 ColorMatrix_Identity_4;
 extern __m128 ColorMatrix_Identity_8;
 extern __m128 ColorMatrix_Identity_12;
@@ -199,7 +199,7 @@ ColorMatrixFilter* Scaleform_Render_ColorMatrixFilter_ctor(ColorMatrixFilter* ap
     (&apThis->m0)[0] = Scaleform_RefCountImplCore_vftable;
     apThis->m8 = 1;
     apThis->m0 = Scaleform_Render_ColorMatrixFilter_vftable;
-    _mm_storeu_ps(&apThis->m18, ColorMatrix_Identity_Render_Filters);
+    _mm_storeu_ps(&apThis->m18, ColorMatrix_Identity);
     _mm_storeu_ps(&apThis->m28, ColorMatrix_Identity_4);
     _mm_storeu_ps(&apThis->m38, ColorMatrix_Identity_8);
     _mm_storeu_ps(&apThis->m48, ColorMatrix_Identity_12);
@@ -358,7 +358,7 @@ FilterSet::FilterSet(Filter* filter)
 }   // namespace ns_Scaleform_Render_FilterSet_ctor
 
 // @f4 0x142327c40
-namespace ns_Scaleform_Render_ShadowFilter_ctor_Scaleform_Render_BlurFilterParams_float_float {
+namespace ns_Scaleform_Render_ShadowFilter_ctor_BlurFilterParams {
 // Scaleform::RefCountImplCore vftable
 extern const void* const Scaleform_RefCountImplCore_vftable[];
 // Scaleform::Render::BlurFilterImpl vftable
@@ -570,10 +570,10 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_ShadowFilter_ctor_Scaleform_Render_BlurFilterParams_float_float
+}   // namespace ns_Scaleform_Render_ShadowFilter_ctor_BlurFilterParams
 
 // @f4 0x142327d20
-namespace ns_Scaleform_Array_dtor_Render_Filters {
+namespace ns_Scaleform_Array_dtor_Filter {
 void Scaleform_RefCountImpl_Release(void* element);
 
 struct PointerArray
@@ -601,7 +601,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Array_dtor_Render_Filters(PointerArray* array)
+void Scaleform_Array_dtor_Filter(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -616,10 +616,10 @@ void Scaleform_Array_dtor_Render_Filters(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_Array_dtor_Render_Filters
+}   // namespace ns_Scaleform_Array_dtor_Filter
 
 // @f4 0x142327d90
-namespace ns_Scaleform_ArrayBase_dtor_Render_Filters {
+namespace ns_Scaleform_ArrayBase_dtor_Filter {
 // Scaleform::Render::Filter; the array stores Ptr<Filter> elements. // src: PDB 1.10.155
 struct Filter;
 
@@ -652,7 +652,7 @@ extern unsigned __int64 Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlo
 extern void Scaleform_RefCountImpl_Release(Filter* pObject); // Scaleform::RefCountImpl::Release // src: PDB 1.10.155
 
 // Scaleform::ArrayBase<ArrayData<Ptr<Filter>, ...> >::~ArrayBase // src: PDB 1.10.155
-void Scaleform_ArrayBase_dtor_Render_Filters(FilterArrayData* self)
+void Scaleform_ArrayBase_dtor_Filter(FilterArrayData* self)
 {
     size_t size = self->Size;
     FilterPtr* data = self->Data;
@@ -669,10 +669,10 @@ void Scaleform_ArrayBase_dtor_Render_Filters(FilterArrayData* self)
         heap->vtable->Free(heap, self->Data);
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_dtor_Render_Filters
+}   // namespace ns_Scaleform_ArrayBase_dtor_Filter
 
 // @f4 0x142327e00
-namespace ns_Scaleform_ArrayData_dtor_Render_Filters {
+namespace ns_Scaleform_ArrayData_dtor_Filter {
 void Scaleform_RefCountImpl_Release(void* element);
 
 struct PointerArray
@@ -700,7 +700,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayData_dtor_Render_Filters(PointerArray* array)
+void Scaleform_ArrayData_dtor_Filter(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -715,10 +715,10 @@ void Scaleform_ArrayData_dtor_Render_Filters(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_ArrayData_dtor_Render_Filters
+}   // namespace ns_Scaleform_ArrayData_dtor_Filter
 
 // @f4 0x142327e70
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_Filters {
+namespace ns_Scaleform_ArrayDataBase_dtor_Filter {
 void Scaleform_RefCountImpl_Release(void* element);
 
 struct PointerArray
@@ -746,7 +746,7 @@ struct VirtualObject
 
 extern VirtualObject* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayDataBase_dtor_Render_Filters(PointerArray* array)
+void Scaleform_ArrayDataBase_dtor_Filter(PointerArray* array)
 {
     uint64_t remaining = array->count;
     void** current = array->elements + (remaining - 1);
@@ -761,7 +761,7 @@ void Scaleform_ArrayDataBase_dtor_Render_Filters(PointerArray* array)
     if (array->elements)
         Scaleform_Memory_pGlobalHeap->unknown060(array->elements);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_Filters
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_Filter
 
 // @f4 0x142327f30
 namespace ns_Scaleform_Render_DisplacementMapFilter_dtor {
@@ -904,7 +904,7 @@ ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_CacheAsBitmapFilter_operato
 // @f4 0x1423280a0
 namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
-extern "C" void operator_delete_void(void* ptr);
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
 struct Cls {
     void* unk00;
@@ -916,7 +916,7 @@ extern "C" Cls* Scaleform_Ptr_Scaleform_Render_Filter_scalar_deleting_dtor(Cls* 
         Scaleform_RefCountImpl_Release(self->unk00);
     }
     if ((flags & 1) != 0) {
-        operator_delete_void(self);
+        operator_delete_BGSAIWorldLocation(self);
     }
     return self;
 }
@@ -1136,7 +1136,7 @@ struct ValueArray
     uint64_t count;             // 0x08
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(ValueArray* array, ValueArray* same, uint64_t newCount);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(ValueArray* array, ValueArray* same, uint64_t newCount);
 
 struct Owner
 {
@@ -1163,7 +1163,7 @@ void Owner::Scaleform_Render_FilterSet_AddFilter(Value* value)
     }
     if (value)
         Scaleform_RefCountImpl_AddRef(value);
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(&values, &values, values.count + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(&values, &values, values.count + 1);
     Value** last = values.data + (values.count - 1);
     if (last)
     {
@@ -1263,14 +1263,14 @@ extern "C" bool Scaleform_Render_ShadowFilter_CanCacheAcrossTransform(void* arg1
 }   // namespace ns_Scaleform_Render_ShadowFilter_CanCacheAcrossTransform
 
 // @f4 0x142328430
-namespace ns_Scaleform_ArrayBase_Clear_Render_Filters {
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(void*, void*, int);
+namespace ns_Scaleform_ArrayBase_Clear_Ptr {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(void*, void*, int);
 
-void Scaleform_ArrayBase_Clear_Render_Filters(void* apArg1)
+void Scaleform_ArrayBase_Clear_Ptr(void* apArg1)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(apArg1, apArg1, 0);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(apArg1, apArg1, 0);
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Render_Filters
+}   // namespace ns_Scaleform_ArrayBase_Clear_Ptr
 
 // @f4 0x142328440
 namespace ns_Scaleform_Render_BevelFilter_Clone {
@@ -1322,7 +1322,7 @@ struct GeometryDesc {
     float height;
 };
 
-void Scaleform_Render_BevelFilter_ctor_Scaleform_Render_BlurFilterParams_float_float(void* object, uint8_t* shape, float height, float radius);
+void Scaleform_Render_BevelFilter_ctor_BlurFilterParams(void* object, uint8_t* shape, float height, float radius);
 
 // Creates the geometry object for the description.
 void GeometryDesc::Scaleform_Render_BevelFilter_Clone(ShaderAllocator* allocator) {
@@ -1331,7 +1331,7 @@ void GeometryDesc::Scaleform_Render_BevelFilter_Clone(ShaderAllocator* allocator
     }
     void* memory = allocator->Allocate(0x48, 0);
     if (memory) {
-        Scaleform_Render_BevelFilter_ctor_Scaleform_Render_BlurFilterParams_float_float(memory, shape, height, radius * 0.05f);
+        Scaleform_Render_BevelFilter_ctor_BlurFilterParams(memory, shape, height, radius * 0.05f);
     }
 }
 }   // namespace ns_Scaleform_Render_BevelFilter_Clone
@@ -1424,7 +1424,7 @@ namespace Scaleform
 
         // ShadowFilter placement constructor: builds the clone from the source
         // filter's parameters, angle and scaled distance.  // src: PDB 1.10.155
-        extern ShadowFilter* Scaleform_Render_ShadowFilter_ctor_Scaleform_Render_BlurFilterParams_float_float(
+        extern ShadowFilter* Scaleform_Render_ShadowFilter_ctor_BlurFilterParams(
             void* mem, void* params, float angle, float scaledDistance);
 
         extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1435,7 +1435,7 @@ namespace Scaleform
                 heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
             ShadowFilter* clone = reinterpret_cast<ShadowFilter*>(heap->Alloc(0x48, 0));
             if (clone != nullptr)
-                return Scaleform_Render_ShadowFilter_ctor_Scaleform_Render_BlurFilterParams_float_float(clone, Params, Angle, Distance * 0.05f);
+                return Scaleform_Render_ShadowFilter_ctor_BlurFilterParams(clone, Params, Angle, Distance * 0.05f);
             return clone;
         }
     }
@@ -1460,11 +1460,11 @@ extern "C" void Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_C
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_Construct
 
 // @f4 0x142328aa0
-namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Filter_u_int64 {
+namespace ns_Scaleform_ConstructorMov_DestructArray_Filter {
 // Releases a counted array of referenced objects in reverse order, skipping empty slots.
 void Scaleform_RefCountImpl_Release(void* object);
 
-void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Filter_u_int64(void** items, size_t count)
+void Scaleform_ConstructorMov_DestructArray_Filter(void** items, size_t count)
 {
     void** entry = items + count - 1;
     while (count != 0) {
@@ -1475,7 +1475,7 @@ void Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Filte
         --count;
     }
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Scaleform_Ptr_Scaleform_Render_Filter_u_int64
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Filter
 
 // @f4 0x142328b00
 namespace ns_Scaleform_Render_FilterSet_Freeze {
@@ -1524,7 +1524,7 @@ bool Unknown::Scaleform_Render_FilterSet_GetCacheAsBitmap()
 }   // namespace ns_Scaleform_Render_FilterSet_GetCacheAsBitmap
 
 // @f4 0x142328b50
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Filters {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_Filter {
 // Owner of an 8-byte pointer at 0x10; the class is not identified yet.
 class Unknown {
 public:
@@ -1532,15 +1532,15 @@ public:
     void* unk08;
     void* unk10;
 
-    void* Scaleform_ArrayDataBase_GetCapacity_Render_Filters();
+    void* Scaleform_ArrayDataBase_GetCapacity_Filter();
 };
 
 // Returns the pointer stored at 0x10.
-void* Unknown::Scaleform_ArrayDataBase_GetCapacity_Render_Filters()
+void* Unknown::Scaleform_ArrayDataBase_GetCapacity_Filter()
 {
     return unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_Filters
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Filter
 
 // @f4 0x142328b60
 namespace ns_Scaleform_Render_FilterSet_GetFilter {
@@ -1585,8 +1585,8 @@ uint64_t Scaleform_Ptr_Scaleform_Render_Filter_GetPtr(const Object* object)
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Filter_GetPtr
 
 // @f4 0x142328b90
-namespace ns_Scaleform_ArrayBase_GetSize_Render_Filters {
-// Scaleform_ArrayBase_GetSize_Render_Filters: returns the pointer field at offset 8 of the object.
+namespace ns_Scaleform_ArrayBase_GetSize_Filter {
+// Scaleform_ArrayBase_GetSize_Filter: returns the pointer field at offset 8 of the object.
 // The owning class is not declared by the pack, so a stand-in type is used.
 struct Struct
 {
@@ -1594,11 +1594,11 @@ struct Struct
     void * ptr08;
 };
 
-void * Scaleform_ArrayBase_GetSize_Render_Filters(Struct * a)
+void * Scaleform_ArrayBase_GetSize_Filter(Struct * a)
 {
     return a->ptr08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_Filters
+}   // namespace ns_Scaleform_ArrayBase_GetSize_Filter
 
 // @f4 0x142328c70
 namespace ns_Scaleform_Render_FilterSet_InsertFilterAt {
@@ -1621,7 +1621,7 @@ struct Slot
     Object* ptr;
 };
 
-void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Ptr_Scaleform_Render_Filter(void* list, uint64_t key, Ref* ref) throw();
+void Scaleform_ArrayBase_InsertAt_Filter(void* list, uint64_t key, Ref* ref) throw();
 
 struct Holder
 {
@@ -1650,7 +1650,7 @@ void Holder::Scaleform_Render_FilterSet_InsertFilterAt(uint64_t key, Object* val
     if (value)
         Scaleform_RefCountImpl_AddRef(value);
     Ref ref = { value };
-    Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Ptr_Scaleform_Render_Filter(&slots, key, &ref);
+    Scaleform_ArrayBase_InsertAt_Filter(&slots, key, &ref);
     if (value)
         Scaleform_RefCountImpl_Release(value);
 }
@@ -1728,11 +1728,11 @@ bool Scaleform_Render_CacheAsBitmapFilter_IsContributing()
 namespace ns_Scaleform_Render_ColorMatrixFilter_IsContributing {
 uint64_t memcmp_2(uint64_t, uint64_t, uint32_t, uint64_t);
 
-extern unsigned char ColorMatrix_Identity_Render_Filters[];
+extern unsigned char ColorMatrix_Identity[];
 
 bool Scaleform_Render_ColorMatrixFilter_IsContributing(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = memcmp_2((arg1 + 0x18), reinterpret_cast<uintptr_t>(ColorMatrix_Identity_Render_Filters), 0x50, arg4);
+    const uint64_t value1 = memcmp_2((arg1 + 0x18), reinterpret_cast<uintptr_t>(ColorMatrix_Identity), 0x50, arg4);
     return static_cast<uint32_t>(value1) != 0;
 }
 }   // namespace ns_Scaleform_Render_ColorMatrixFilter_IsContributing
@@ -1836,19 +1836,19 @@ bool Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_IsMovable()
 }   // namespace ns_Scaleform_ConstructorMov_Scaleform_Ptr_Scaleform_Render_Filter_IsMovable
 
 // @f4 0x142328e70
-namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Filter {
+namespace ns_Scaleform_ArrayBase_PushBack_Filter {
 struct Object
 {
     void** items;
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Filter(Object* object, void* const& source)
+void Scaleform_ArrayBase_PushBack_Filter(Object* object, void* const& source)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(object, object, object->count + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
@@ -1857,22 +1857,22 @@ void Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Filter(Object* 
         *last = source;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_PushBack_Scaleform_Ptr_Scaleform_Render_Filter
+}   // namespace ns_Scaleform_ArrayBase_PushBack_Filter
 
 // @f4 0x142328ed0
-namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Filter {
+namespace ns_Scaleform_ArrayData_PushBack_Filter {
 struct Object
 {
     void** items;
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(Object* object, Object* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Filter(Object* object, void* const& source)
+void Scaleform_ArrayData_PushBack_Filter(Object* object, void* const& source)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(object, object, object->count + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, object->count + 1);
     void** last = &object->items[object->count - 1];
     if (last != NULL)
     {
@@ -1881,10 +1881,10 @@ void Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Filter(Object* 
         *last = source;
     }
 }
-}   // namespace ns_Scaleform_ArrayData_PushBack_Scaleform_Ptr_Scaleform_Render_Filter
+}   // namespace ns_Scaleform_ArrayData_PushBack_Filter
 
 // @f4 0x142328f30
-namespace ns_Scaleform_ArrayBase_RemoveAt_Render_Filters {
+namespace ns_Scaleform_ArrayBase_RemoveAt_Filter {
 // The block move from the C runtime; declared here so it binds to this image.
 extern "C" void* memmove(void* dst, const void* src, size_t count);
 
@@ -1895,14 +1895,14 @@ struct PtrList {
 };
 
 extern "C" void Scaleform_RefCountImpl_Release(void* object);
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(PtrList* list, PtrList* source, size_t index);
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(PtrList* list, PtrList* source, size_t index);
 
 // Removes the element at index: releases it, shifts the rest down and drops the count.
 // src: reasoned name
 void RemovePointerAt(PtrList* self, size_t index)
 {
     if (self->count == 1)
-        return Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(self, self, 0);
+        return Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(self, self, 0);
     void* item = self->data[index];
     if (item)
         Scaleform_RefCountImpl_Release(item);
@@ -1910,10 +1910,10 @@ void RemovePointerAt(PtrList* self, size_t index)
             (self->count - index - 1) * sizeof(void*));
     --self->count;
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveAt_Render_Filters
+}   // namespace ns_Scaleform_ArrayBase_RemoveAt_Filter
 
 // @f4 0x142329250
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Filters {
+namespace ns_Scaleform_ArrayDataBase_Reserve_Filter {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -2014,22 +2014,22 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Filters
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Filter
 
 // @f4 0x1423292f0
-namespace ns_Scaleform_ArrayData_Resize_Render_Filters {
+namespace ns_Scaleform_ArrayData_Resize_Filter {
 struct Object
 {
     void** elements;
     uint64_t count;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Render_Filters(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_Filter(Object* object, uint64_t count)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(object, object, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(object, object, count);
     if (count > oldCount)
     {
         void** element = object->elements + oldCount;
@@ -2042,14 +2042,14 @@ void Scaleform_ArrayData_Resize_Render_Filters(Object* object, uint64_t count)
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Filters
+}   // namespace ns_Scaleform_ArrayData_Resize_Filter
 
 // @f4 0x142329350
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Filter {
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct PointerArray;
-extern void Scaleform_ArrayDataBase_Reserve_Render_Filters(PointerArray* arr, void* allocator, size_t newCapacity);
+extern void Scaleform_ArrayDataBase_Reserve_Filter(PointerArray* arr, void* allocator, size_t newCapacity);
 
 struct PointerItem {
     void* ptr;
@@ -2074,26 +2074,26 @@ static void DestructArray(PointerItem* p, size_t count) {
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters(PointerArray* arr, void* allocator, size_t newSize) {
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Filter(PointerArray* arr, void* allocator, size_t newSize) {
     size_t oldSize = arr->size;
     if (newSize < oldSize) {
         DestructArray(arr->data + newSize, oldSize - newSize);
         if (newSize < (arr->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Render_Filters(arr, allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_Filter(arr, allocator, newSize);
         }
     } else if (newSize > arr->capacity) {
-        Scaleform_ArrayDataBase_Reserve_Render_Filters(arr, allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_Filter(arr, allocator, newSize + (newSize >> 2));
     }
     arr->size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Filters
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Filter
 
 // @f4 0x142329400
 namespace ns_Scaleform_Render_FilterSet_SetCacheAsBitmap {
 extern "C" {
 void Scaleform_RefCountImpl_Release(void* oldObject);
 void Scaleform_Render_FilterSet_AddFilter(void* self, void* object);
-void Scaleform_ArrayBase_RemoveAt_Render_Filters(void* self, void* arg);
+void Scaleform_ArrayBase_RemoveAt_Filter(void* self, void* arg);
 }
 
 extern char Scaleform_RefCountImplCore_vftable;
@@ -2183,7 +2183,7 @@ void Scaleform_Render_FilterSet_SetCacheAsBitmap(Handler* self, bool enable) {
     Wrapper* wrapper = self->holder.wrapper;
     if (wrapper->obj->typeId != 11)
         return;
-    return Scaleform_ArrayBase_RemoveAt_Render_Filters(&self->holder, 0);
+    return Scaleform_ArrayBase_RemoveAt_Filter(&self->holder, 0);
 }
 }   // namespace ns_Scaleform_Render_FilterSet_SetCacheAsBitmap
 

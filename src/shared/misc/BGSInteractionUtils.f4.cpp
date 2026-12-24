@@ -1,735 +1,570 @@
 // Functions of shared/misc/BGSInteractionUtils in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <new>
 #include "BSScrapArray.h"
+#include "TESForm.h"
+#include <new>
+#include "NiPoint3.h"
 #include "Setting.h"
 
-// @f4 0x140199410
-namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData {
-class BSFixedString {
-public:
-  ~BSFixedString() throw();
-  const char *data;
-};
+// @f4 0x140198e80
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_InteractionUtils_CollectInteractionData_IKeywordFormBase {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-class BSScrapArrayAllocator {
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
 public:
-  BSScrapArrayAllocator() throw() : pScrapHeap(0), data(0), capacity(0) {}
-  void Deallocate() throw();
-  void *pScrapHeap;
-  void *data;
-  unsigned int capacity;
-};
-
-extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
-extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, const BSTArrayBase::IAllocatorFunctor &arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize) throw();
-
-template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-  BSScrapArray(unsigned int auiReserveSize) throw() {
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(T));
-  }
-  void DestructItems(unsigned aiStartIndex, unsigned aiCount) throw() {
-    T *item = static_cast<T *>(data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-      item->~T();
-  }
-  ~BSScrapArray() throw() {
-    if (data) {
-      DestructItems(0, size);
-      Deallocate();
-      size = 0;
+    BSTArray() {}
+    explicit BSTArray(uint32_t auiReserve)
+    {
+        const BSTArrayAllocatorFunctor<Allocator> kAllocator(this);
+        InitialReserve(kAllocator, auiReserve, sizeof(T));
     }
-    BSTArrayBase_dtor(this);
-  }
+    ~BSTArray()
+    {
+        if (Allocator::QBuffer())
+        {
+            Allocator::Deallocate();
+            size = 0;
+        }
+    }
+
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
+
+    // Appends a copy of the item.
+    void Add(const T& arItem)
+    {
+        const BSTArrayAllocatorFunctor<Allocator> kAllocator(this);
+        const uint32_t uiIndex = AddUninitialized(kAllocator, Allocator::capacity, sizeof(T));
+        if (uiIndex != uint32_t(-1))
+            new (&static_cast<T*>(Allocator::data)[uiIndex]) T(arItem);
+    }
 };
 
-struct SubgraphIdentifier {
-  unsigned __int64 identifier;
+// src: PC_PDB_2019 (BSScrapArray)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
 };
-struct BGSBehaviorRootData {
-  BSFixedString BehaviorRootFilename;
-  BSFixedString BehaviorRootName;
-  SubgraphIdentifier Identifier;
-  bool bActive;
-};
-struct CollectQualifyingIdlesHelperData {
-  void *pIdle;
-  BSFixedString First;
-  BSFixedString Second;
-  void *pExtra;
-};
-namespace InteractionUtils {
-struct InteractionData;
-}
 
-class TESForm {
+class BGSKeyword;
+class TBO_InstanceData;
+
+// src: PC_PDB_2019 (IKeywordFormBase: the keyword holder interface of forms and references)
+class IKeywordFormBase
+{
 public:
-  virtual ~TESForm();
-  void *sourceFiles;
-  unsigned int formFlags, formID;
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
+    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apInstanceData) const;
 };
-class TESRace : public TESForm {};
-class TESObjectREFR {
+
+// src: PC_PDB_2019 (TESObjectREFR: its IKeywordFormBase base at 0x50)
+class TESObjectREFR
+{
 public:
-  virtual void v000() const;
-  virtual void v001() const;
-  virtual void v002() const;
-  virtual void v003() const;
-  virtual void v004() const;
-  virtual void v005() const;
-  virtual void v006() const;
-  virtual void v007() const;
-  virtual void v008() const;
-  virtual void v009() const;
-  virtual void v00a() const;
-  virtual void v00b() const;
-  virtual void v00c() const;
-  virtual void v00d() const;
-  virtual void v00e() const;
-  virtual void v00f() const;
-  virtual void v010() const;
-  virtual void v011() const;
-  virtual void v012() const;
-  virtual void v013() const;
-  virtual void v014() const;
-  virtual void v015() const;
-  virtual void v016() const;
-  virtual void v017() const;
-  virtual void v018() const;
-  virtual void v019() const;
-  virtual void v01a() const;
-  virtual void v01b() const;
-  virtual void v01c() const;
-  virtual void v01d() const;
-  virtual void v01e() const;
-  virtual void v01f() const;
-  virtual void v020() const;
-  virtual void v021() const;
-  virtual void v022() const;
-  virtual void v023() const;
-  virtual void v024() const;
-  virtual void v025() const;
-  virtual void v026() const;
-  virtual void v027() const;
-  virtual void v028() const;
-  virtual void v029() const;
-  virtual void v02a() const;
-  virtual void v02b() const;
-  virtual void v02c() const;
-  virtual void v02d() const;
-  virtual void v02e() const;
-  virtual void v02f() const;
-  virtual void v030() const;
-  virtual void v031() const;
-  virtual void v032() const;
-  virtual void v033() const;
-  virtual void v034() const;
-  virtual void v035() const;
-  virtual void v036() const;
-  virtual void v037() const;
-  virtual void v038() const;
-  virtual void v039() const;
-  virtual void v03a() const;
-  virtual void v03b() const;
-  virtual void v03c() const;
-  virtual void v03d() const;
-  virtual void v03e() const;
-  virtual void v03f() const;
-  virtual void v040() const;
-  virtual void v041() const;
-  virtual void v042() const;
-  virtual void v043() const;
-  virtual void v044() const;
-  virtual void v045() const;
-  virtual void v046() const;
-  virtual void v047() const;
-  virtual void v048() const;
-  virtual void v049() const;
-  virtual void v04a() const;
-  virtual void v04b() const;
-  virtual void v04c() const;
-  virtual void v04d() const;
-  virtual void v04e() const;
-  virtual void v04f() const;
-  virtual void v050() const;
-  virtual void v051() const;
-  virtual void v052() const;
-  virtual void v053() const;
-  virtual void v054() const;
-  virtual void v055() const;
-  virtual void v056() const;
-  virtual void v057() const;
-  virtual void v058() const;
-  virtual void v059() const;
-  virtual void v05a() const;
-  virtual void v05b() const;
-  virtual void v05c() const;
-  virtual void v05d() const;
-  virtual void v05e() const;
-  virtual void v05f() const;
-  virtual void v060() const;
-  virtual void v061() const;
-  virtual void v062() const;
-  virtual void v063() const;
-  virtual void v064() const;
-  virtual void v065() const;
-  virtual void v066() const;
-  virtual void v067() const;
-  virtual void v068() const;
-  virtual void v069() const;
-  virtual void v06a() const;
-  virtual void v06b() const;
-  virtual void v06c() const;
-  virtual void v06d() const;
-  virtual void v06e() const;
-  virtual void v06f() const;
-  virtual void v070() const;
-  virtual void v071() const;
-  virtual void v072() const;
-  virtual void v073() const;
-  virtual void v074() const;
-  virtual void v075() const;
-  virtual void v076() const;
-  virtual void v077() const;
-  virtual void v078() const;
-  virtual void v079() const;
-  virtual void v07a() const;
-  virtual void v07b() const;
-  virtual void v07c() const;
-  virtual void v07d() const;
-  virtual void v07e() const;
-  virtual void v07f() const;
-  virtual void v080() const;
-  virtual void v081() const;
-  virtual void v082() const;
-  virtual void v083() const;
-  virtual void v084() const;
-  virtual void v085() const;
-  virtual void v086() const;
-  virtual void v087() const;
-  virtual void v088() const;
-  virtual void v089() const;
-  virtual void v08a() const;
-  virtual void v08b() const;
-  virtual void v08c() const;
-  virtual void v08d() const;
-  virtual void v08e() const;
-  virtual void v08f() const;
-  virtual void v090() const;
-  virtual TESRace *GetVisualsRace() const throw();
-  virtual void v092() const;
-  virtual void v093() const;
-  virtual void v094() const;
-  virtual void v095() const;
-  virtual void v096() const;
-  virtual bool GetBehaviorRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData> &arBehaviorRoots) const throw();
+    char cRefrData[0x50];
+    IKeywordFormBase kKeywordFormBase;   // 0x50
 };
-enum DEFAULT_OBJECT : int {};
+
+// src: PC_PDB_2019 (TESRace)
+class TESRace : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (SEX)
+enum SEX
+{
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
+};
+
 struct EVENT_COLLECT_FILTER;
+struct SubGraphData;
 
-extern bool CollectQualifyingIdlesForBehaviors_BGSInteractionUtils(const BSScrapArray<BGSBehaviorRootData> &arRootA, const unsigned int &arRaceIDC, DEFAULT_OBJECT eAction, const TESObjectREFR *apActionRef, const TESObjectREFR *apActivatedRef, const EVENT_COLLECT_FILTER *apFilter, bool abIgnoreConditionsC, BSScrapArray<CollectQualifyingIdlesHelperData> &arIdleA) throw();
-extern bool CreateInteractionDataForIdles_BGSInteractionUtils(const BSScrapArray<CollectQualifyingIdlesHelperData> &arIdleA, BSScrapArray<InteractionUtils::InteractionData> &arEntryDataA) throw();
-
-namespace InteractionUtils {
-bool CollectActionIdlesAndInteractionData(const TESObjectREFR &arActorC, const TESObjectREFR *apTargetRefrC, unsigned int auiAction, bool abOnlyCollectActiveRoots, BSScrapArray<InteractionData> &arIdleDataA);
-
-// src: PC_PDB_2019 0x140199410
-bool CollectActionIdlesAndInteractionData(const TESObjectREFR &arActorC, const TESObjectREFR *apTargetRefrC, unsigned int auiAction, bool abOnlyCollectActiveRoots, BSScrapArray<InteractionData> &arIdleDataA) {
-  bool bresult = false;
-  BSScrapArray<BGSBehaviorRootData> rootDataA(16);
-  BSScrapArray<CollectQualifyingIdlesHelperData> idleDataA(32);
-  TESRace *prace = arActorC.GetVisualsRace();
-  if (arActorC.GetBehaviorRootData(abOnlyCollectActiveRoots, rootDataA) && prace) {
-    unsigned int uiRaceID = prace->formID;
-    if (CollectQualifyingIdlesForBehaviors_BGSInteractionUtils(rootDataA, uiRaceID, static_cast<DEFAULT_OBJECT>(auiAction), &arActorC, apTargetRefrC, 0, false, idleDataA))
-      bresult = CreateInteractionDataForIdles_BGSInteractionUtils(idleDataA, arIdleDataA);
-  }
-  return bresult;
-}
-}
-}   // namespace ns_InteractionUtils_CollectActionIdlesAndInteractionData
-
-// @f4 0x140199b60
-namespace ns_InteractionUtils_GetInteractionDataForIdle {
-// src: PC_PDB_2019 0x140199b60
-
-extern "C" {
-    void BSTArrayBase_ctor(void* arrayBase);
-    bool BSTArrayBase_InitialReserve(void* arrayBase, void const* functor, uint32_t count, uint32_t itemSize);
-    bool BSTArrayBase_SetAllocSize(void* arrayBase, void const* functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
-    void BSTArrayBase_dtor(void* arrayBase);
-    bool CreateInteractionDataForIdles_BGSInteractionUtils(void const* interactionIdleA, void* arIdleDataA);
-}
-
-class TESIdleForm;
-
-class BSFixedString {
-public:
-    void* pData;
-    ~BSFixedString();
-};
-
-struct SubgraphIdentifier {
-    void* pData;
-};
-
-struct BGSBehaviorRootData {
-    BSFixedString str0;
-    BSFixedString str8;
-    SubgraphIdentifier subGraphId;
-    bool bFlag;
-};
-
-struct CollectQualifyingIdlesHelperData {
-    SubgraphIdentifier subGraphId;
-    BSFixedString str08;
-    BSFixedString str10;
-    const TESIdleForm* pIdle;
-};
-
-namespace InteractionUtils {
-    struct InteractionData {
-        char pad[0x38];
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kContinue = 0,
+        kStop = 1
     };
 }
 
-class BSScrapArrayAllocator {
-public:
-    void* scrapHeap;
-    void* data;
-    uint32_t capacity;
-
-    BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
-    void Deallocate();
+// src: PC_PDB_2019 (IRaceSubGraphDataFunctor)
+class IRaceSubGraphDataFunctor
+{
+private:
+    virtual BSContainer::ForEachResult ForEachOperator(const SubGraphData& arData) = 0;
 };
 
-template <class T>
-class BSTArrayIterator {
-public:
-    T* ptr;
-    BSTArrayIterator(T* p = 0) : ptr(p) {}
-    T& operator*() const { return *ptr; }
-    T* operator->() const { return ptr; }
-    BSTArrayIterator& operator++() { ++ptr; return *this; }
-    bool operator!=(const BSTArrayIterator& o) const { return ptr != o.ptr; }
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArray(uint32_t a_capacity = 0) {
-        BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this));
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(this), &functor, a_capacity, sizeof(T));
-    }
-
-    ~BSTArray() {
-        if (this->data) {
-            DestructItems(0, this->size);
-            this->Deallocate();
-            this->size = 0;
-        }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-    }
-
-    void DestructItems(uint32_t a_start, uint32_t a_count) {
-        T* p = (T*)this->data + a_start;
-        for (uint32_t i = 0; i < a_count; ++i) {
-            p[i].~T();
-        }
-    }
-    void Reserve(uint32_t a_count) {
-        if (this->size + a_count > this->capacity) {
-            BSTArrayAllocatorFunctor<Allocator> functor(this);
-            BSTArrayBase_SetAllocSize(static_cast<BSTArrayBase*>(this), &functor, this->capacity, this->size + a_count, sizeof(T));
-        }
-    }
-
-    T* begin() {
-        T* p = (T*)this->data;
-        if (this->size == 0) {
-            p = 0;
-        }
-        return p;
-    }
-
-    T* end() {
-        if (!this->size) {
-            return 0;
-        }
-        return (T*)this->data + this->size;
-    }
-
-    const T* begin() const {
-        const T* p = (const T*)this->data;
-        if (this->size == 0) {
-            p = 0;
-        }
-        return p;
-    }
-
-    const T* end() const {
-        if (!this->size) {
-            return 0;
-        }
-        return (const T*)this->data + this->size;
-    }
-
-    template <class A1, class A2, class A3, class A4>
-    uint32_t Add(A1&& a1, A2&& a2, A3&& a3, A4&& a4);
-};
-
-template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
-public:
-    BSScrapArray(uint32_t a_capacity = 0) : BSTArray<T, BSScrapArrayAllocator>(a_capacity) {}
-};
-
-class TESObjectREFR {
-public:
-    virtual void dummy_0();
-    virtual void dummy_1();
-    virtual void dummy_2();
-    virtual void dummy_3();
-    virtual void dummy_4();
-    virtual void dummy_5();
-    virtual void dummy_6();
-    virtual void dummy_7();
-    virtual void dummy_8();
-    virtual void dummy_9();
-    virtual void dummy_10();
-    virtual void dummy_11();
-    virtual void dummy_12();
-    virtual void dummy_13();
-    virtual void dummy_14();
-    virtual void dummy_15();
-    virtual void dummy_16();
-    virtual void dummy_17();
-    virtual void dummy_18();
-    virtual void dummy_19();
-    virtual void dummy_20();
-    virtual void dummy_21();
-    virtual void dummy_22();
-    virtual void dummy_23();
-    virtual void dummy_24();
-    virtual void dummy_25();
-    virtual void dummy_26();
-    virtual void dummy_27();
-    virtual void dummy_28();
-    virtual void dummy_29();
-    virtual void dummy_30();
-    virtual void dummy_31();
-    virtual void dummy_32();
-    virtual void dummy_33();
-    virtual void dummy_34();
-    virtual void dummy_35();
-    virtual void dummy_36();
-    virtual void dummy_37();
-    virtual void dummy_38();
-    virtual void dummy_39();
-    virtual void dummy_40();
-    virtual void dummy_41();
-    virtual void dummy_42();
-    virtual void dummy_43();
-    virtual void dummy_44();
-    virtual void dummy_45();
-    virtual void dummy_46();
-    virtual void dummy_47();
-    virtual void dummy_48();
-    virtual void dummy_49();
-    virtual void dummy_50();
-    virtual void dummy_51();
-    virtual void dummy_52();
-    virtual void dummy_53();
-    virtual void dummy_54();
-    virtual void dummy_55();
-    virtual void dummy_56();
-    virtual void dummy_57();
-    virtual void dummy_58();
-    virtual void dummy_59();
-    virtual void dummy_60();
-    virtual void dummy_61();
-    virtual void dummy_62();
-    virtual void dummy_63();
-    virtual void dummy_64();
-    virtual void dummy_65();
-    virtual void dummy_66();
-    virtual void dummy_67();
-    virtual void dummy_68();
-    virtual void dummy_69();
-    virtual void dummy_70();
-    virtual void dummy_71();
-    virtual void dummy_72();
-    virtual void dummy_73();
-    virtual void dummy_74();
-    virtual void dummy_75();
-    virtual void dummy_76();
-    virtual void dummy_77();
-    virtual void dummy_78();
-    virtual void dummy_79();
-    virtual void dummy_80();
-    virtual void dummy_81();
-    virtual void dummy_82();
-    virtual void dummy_83();
-    virtual void dummy_84();
-    virtual void dummy_85();
-    virtual void dummy_86();
-    virtual void dummy_87();
-    virtual void dummy_88();
-    virtual void dummy_89();
-    virtual void dummy_90();
-    virtual void dummy_91();
-    virtual void dummy_92();
-    virtual void dummy_93();
-    virtual void dummy_94();
-    virtual void dummy_95();
-    virtual void dummy_96();
-    virtual void dummy_97();
-    virtual void dummy_98();
-    virtual void dummy_99();
-    virtual void dummy_100();
-    virtual void dummy_101();
-    virtual void dummy_102();
-    virtual void dummy_103();
-    virtual void dummy_104();
-    virtual void dummy_105();
-    virtual void dummy_106();
-    virtual void dummy_107();
-    virtual void dummy_108();
-    virtual void dummy_109();
-    virtual void dummy_110();
-    virtual void dummy_111();
-    virtual void dummy_112();
-    virtual void dummy_113();
-    virtual void dummy_114();
-    virtual void dummy_115();
-    virtual void dummy_116();
-    virtual void dummy_117();
-    virtual void dummy_118();
-    virtual void dummy_119();
-    virtual void dummy_120();
-    virtual void dummy_121();
-    virtual void dummy_122();
-    virtual void dummy_123();
-    virtual void dummy_124();
-    virtual void dummy_125();
-    virtual void dummy_126();
-    virtual void dummy_127();
-    virtual void dummy_128();
-    virtual void dummy_129();
-    virtual void dummy_130();
-    virtual void dummy_131();
-    virtual void dummy_132();
-    virtual void dummy_133();
-    virtual void dummy_134();
-    virtual void dummy_135();
-    virtual void dummy_136();
-    virtual void dummy_137();
-    virtual void dummy_138();
-    virtual void dummy_139();
-    virtual void dummy_140();
-    virtual void dummy_141();
-    virtual void dummy_142();
-    virtual void dummy_143();
-    virtual void dummy_144();
-    virtual void dummy_145();
-    virtual void dummy_146();
-    virtual void dummy_147();
-    virtual void dummy_148();
-    virtual void dummy_149();
-    virtual void dummy_150();
-    virtual bool GetBehaviorRootData(bool, BSScrapArray<BGSBehaviorRootData>&) const;
-};
-
-namespace InteractionUtils {
-    bool GetInteractionDataForIdle(
-        const TESObjectREFR& arActorC,
-        const TESIdleForm& arIdleForm,
-        const BSFixedString& arDynamicAnimationName,
-        BSScrapArray<InteractionUtils::InteractionData>& arIdleDataA
-    )
-    {
-        bool result = false;
-        BSScrapArray<BGSBehaviorRootData> rootDataA(16);
-        BSScrapArray<CollectQualifyingIdlesHelperData> interactionIdleA(32);
-
-        if (arActorC.GetBehaviorRootData(true, rootDataA)) {
-            for (const auto& rootData : rootDataA) {
-                interactionIdleA.Add(arIdleForm, rootData.str8, arDynamicAnimationName, rootData.subGraphId);
-            }
-
-            arIdleDataA.Reserve(interactionIdleA.size);
-            result = CreateInteractionDataForIdles_BGSInteractionUtils(&interactionIdleA, &arIdleDataA);
-        }
-
-        return result;
-    }
-}
-}   // namespace ns_InteractionUtils_GetInteractionDataForIdle
-
-// @f4 0x140199fd0
-namespace ns_InteractionUtils_CollectCombatData_BGSInteractionUtils_2 {
-class BSScrapArrayAllocator
+// src: PC_PDB_2019 (BGSAnimationSubGraphDataSingleton)
+class BGSAnimationSubGraphDataSingleton
 {
 public:
-    void Deallocate();
+    enum Role
+    {
+    };
 
-    void* pHeap;
-    void* pBuffer;
-    uint32_t uiBufferSize;
+    void ForEachDataOfRace(uint32_t auiRaceID, const Role& arRole, bool abIncludeShared, IRaceSubGraphDataFunctor& arFunctor) const;
 };
 
-void BSTArrayBase_ctor(BSTArrayBase* apArray);
-void BSTArrayBase_dtor(BSTArrayBase* apArray);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& aFunctor, uint32_t auiCount, uint32_t auiItemSize);
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& aFunctor, uint32_t auiOldCapacity, uint32_t auiNewCapacity, uint32_t auiItemSize);
+extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;   // the singleton
 
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-public:
-    BSScrapArray()
-    {
-        pHeap = 0;
-        pBuffer = 0;
-        uiBufferSize = 0;
-        BSTArrayBase_ctor(this);
-    }
-    BSScrapArray(uint32_t auiCount)
-    {
-        pHeap = 0;
-        pBuffer = 0;
-        uiBufferSize = 0;
-        BSTArrayBase_ctor(this);
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        BSTArrayBase_InitialReserve(this, functor, auiCount, sizeof(T));
-    }
-    ~BSScrapArray()
-    {
-        T* pItems = (T*)pBuffer;
-        if (pItems)
-        {
-            if (size) { uint64_t i = size; do { pItems->~T(); ++pItems; } while (--i); }
-            BSScrapArrayAllocator::Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-    T& operator[](uint32_t auiIndex) { return ((T*)pBuffer)[auiIndex]; }
-
-    void push_back(const T& arItem)
-    {
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        uint32_t uiIndex = AddUninitialized(functor, uiBufferSize, sizeof(T));
-        if (uiIndex != (uint32_t)-1)
-        {
-            T* pItem = &((T*)pBuffer)[uiIndex];
-            new (pItem) T(arItem);
-        }
-    }
-
-    void reserve(uint32_t auiCount)
-    {
-        if (auiCount > uiBufferSize)
-        {
-            BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-            BSTArrayBase_SetAllocSize(this, functor, uiBufferSize, auiCount, sizeof(T));
-        }
-    }
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* data;
-};
-
-class TESRace;
-enum SEX { SEX_MALE = 0, SEX_FEMALE = 1 };
-
+// src: PC_PDB_2019 (SubgraphIdentifier: 8 bytes)
 struct SubgraphIdentifier
 {
-    uint64_t ulIdentifier;
+    unsigned __int64 uiID;
 };
 
-struct Unknown_SubGraphArray;
-struct Unknown_RootArray;
-
-bool CreateIdleRootArray(const TESRace& arRace, SEX aeSex, const Unknown_SubGraphArray& arSubGraphs, Unknown_RootArray& arRoots);
-
-struct IdleRootData
+// src: PC_PDB_2019 (CollectQualifyingSubgraphsHelperData: 0x30 bytes, the subgraph at 0x20)
+struct CollectQualifyingSubgraphsHelperData
 {
-    BSFixedString strRoot;
-    BSFixedString strProject;
-    void* pData;
-    uint64_t uiFlags;
+    char cKeywordData[0x20];
+    SubgraphIdentifier kSubgraph;   // 0x20
+    char cData28[8];
 };
 
-class AnimationEventDataFunctor_IAnimationEventDataForEachFunctor_dtor
-{
-public:
-    virtual void Visit();
-    ~AnimationEventDataFunctor_IAnimationEventDataForEachFunctor_dtor();
-};
+template <>
+BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>::~BSTArray();
 
-class IAnimationEventDataForEachFunctor : public AnimationEventDataFunctor_IAnimationEventDataForEachFunctor_dtor
-{
+uint32_t AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(BSScrapArray<SubgraphIdentifier>* apArray, const SubgraphIdentifier& arSubgraph);   // BSScrapArray<SubgraphIdentifier>::AddUnique
 
-};
-
-namespace AnimationEventLookupSingleton
+namespace InteractionUtils
 {
-    bool ForEachImportantEventData(const BSFixedString& arProject, IAnimationEventDataForEachFunctor& arFunctor);
+    struct InteractionData;
+}
+
+bool GetIdlesAndCreateInteractionData(const TESRace& arRace, SEX aeSex, uint32_t auiFlags, const TESObjectREFR* apTarget, const TESObjectREFR* apOther, const EVENT_COLLECT_FILTER* apFilter, const BSScrapArray<SubgraphIdentifier>& arSubgraphs, BSScrapArray<InteractionUtils::InteractionData>& arInteractions);   // (anon)::GetIdlesAndCreateInteractionData
+
+namespace
+{
+    // src: PC_PDB_2019 (CollectQualifyingSubgraphsFunctor)
+    class CollectQualifyingSubgraphsFunctor : public IRaceSubGraphDataFunctor
+    {
+    public:
+        CollectQualifyingSubgraphsFunctor(const IKeywordFormBase* apKeywordBase, const BSScrapArray<const IKeywordFormBase*>& arKeywordForms, BSScrapArray<SubgraphIdentifier>& arSubgraphs) :
+            pKeywordBase(apKeywordBase),
+            kKeywords(32),
+            pKeywordForms(&arKeywordForms),
+            pSubgraphs(&arSubgraphs),
+            uiBestScore(0),
+            bFound(false)
+        {
+            if (pKeywordBase)
+                pKeywordBase->CollectAllKeywords(kKeywords, 0);
+        }
+
+        // Adds each qualifying subgraph once.
+        void CollateData()
+        {
+            for (uint32_t i = 0; i < kData.size; ++i)
+                AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(pSubgraphs, kData[i].kSubgraph);
+        }
+
+    private:
+        BSContainer::ForEachResult ForEachOperator(const SubGraphData& arData);
+
+        const IKeywordFormBase* pKeywordBase;                                          // 0x08
+        BSScrapArray<const BGSKeyword*> kKeywords;                                      // 0x10
+        const BSScrapArray<const IKeywordFormBase*>* pKeywordForms;                     // 0x30
+        BSScrapArray<SubgraphIdentifier>* pSubgraphs;                                   // 0x38
+        BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator> kData;    // 0x40
+        uint32_t uiBestScore;                                                           // 0x60
+        bool bFound;                                                                    // 0x64
+    };
 }
 
 namespace InteractionUtils
 {
-    struct InteractionCombatData
+    // Collects the interactions of the race's subgraphs that qualify for the keywords of the action reference and the interaction keywords.
+    // src: PC_PDB_2019 0x140198e80
+    bool CollectInteractionData(const TESRace& arRaceC, SEX aeSexC, bool abFirstC, BGSAnimationSubGraphDataSingleton::Role aeRoleC, uint32_t auiActionC, const TESObjectREFR* apActionRefrC, const IKeywordFormBase* apInteractionKeywordsC, const EVENT_COLLECT_FILTER* apFilterC, BSScrapArray<InteractionData>& arEntryDataA)
     {
-        char pad00[0x28];
-    };
-
-    bool CollectCombatData(const TESRace& arRace, SEX aeSex, const SubgraphIdentifier& arIdentifierC, BSScrapArray<InteractionCombatData>& arCombatData);
-}
-
-struct InteractionCombatDataCollectFunctor : public IAnimationEventDataForEachFunctor
-{
-    InteractionCombatDataCollectFunctor(void* const& apData, BSScrapArray<InteractionUtils::InteractionCombatData>& arCombatData)
-        : pData(apData), pCombatData(&arCombatData), bFound(false) {}
-    virtual void Visit();
-
-    void* pData;
-    BSScrapArray<InteractionUtils::InteractionCombatData>* pCombatData;
-    bool bFound;
-};
-
-// src: PC_PDB_2019 0x140199fd0
-bool InteractionUtils::CollectCombatData(const TESRace& arRace, SEX aeSex, const SubgraphIdentifier& arIdentifierC, BSScrapArray<InteractionCombatData>& arCombatData)
-{
-    bool bResult = false;
-    BSScrapArray<SubgraphIdentifier> subGraphIDA(16);
-    BSScrapArray<IdleRootData> rootDataA(16);
-    subGraphIDA.push_back(arIdentifierC);
-    if (CreateIdleRootArray(arRace, aeSex, (const Unknown_SubGraphArray&)subGraphIDA, (Unknown_RootArray&)rootDataA))
-    {
-        arCombatData.reserve(arCombatData.size + 32);
-        for (uint32_t i = 0; i < rootDataA.size; ++i)
+        BSScrapArray<SubgraphIdentifier> subGraphIDA(16);
         {
-            IdleRootData& rData = rootDataA[i];
-            InteractionCombatDataCollectFunctor collectFunctor(rData.pData, arCombatData);
-            AnimationEventLookupSingleton::ForEachImportantEventData(rData.strProject, collectFunctor);
-            bResult = collectFunctor.bFound || bResult;
+            BSScrapArray<const IKeywordFormBase*> targetA(1);
+            targetA.Add(apInteractionKeywordsC);
+            const IKeywordFormBase* pTargetKeywords = apActionRefrC ? &apActionRefrC->kKeywordFormBase : 0;
+            const uint32_t uiRaceID = arRaceC.iFormID;
+            const BGSAnimationSubGraphDataSingleton::Role eRole = aeRoleC;
+            CollectQualifyingSubgraphsFunctor kFunctor(pTargetKeywords, targetA, subGraphIDA);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->ForEachDataOfRace(uiRaceID, eRole, abFirstC, kFunctor);
+            kFunctor.CollateData();
+        }
+        return GetIdlesAndCreateInteractionData(arRaceC, aeSexC, auiActionC, apActionRefrC, 0, apFilterC, subGraphIDA, arEntryDataA);
+    }
+}
+}   // namespace ns_InteractionUtils_CollectInteractionData_IKeywordFormBase
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x140199140
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_InteractionUtils_CollectInteractionData_BGSInteractionUtils {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// src: modding community (BSTArray over the shared allocator and base)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() {}
+    explicit BSTArray(uint32_t auiReserve)
+    {
+        const BSTArrayAllocatorFunctor<Allocator> kAllocator(this);
+        InitialReserve(kAllocator, auiReserve, sizeof(T));
+    }
+    ~BSTArray()
+    {
+        if (Allocator::QBuffer())
+        {
+            Allocator::Deallocate();
+            size = 0;
         }
     }
-    return bResult;
+
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::data)[auiIndex]; }
+
+    // Appends an item made from the argument.
+    template <class Arg>
+    void Add(const Arg& arArg)
+    {
+        const BSTArrayAllocatorFunctor<Allocator> kAllocator(this);
+        const uint32_t uiIndex = AddUninitialized(kAllocator, Allocator::capacity, sizeof(T));
+        if (uiIndex != uint32_t(-1))
+            new (&static_cast<T*>(Allocator::data)[uiIndex]) T(arArg);
+    }
+};
+
+// src: PC_PDB_2019 (BSScrapArray)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    explicit BSScrapArray(uint32_t auiReserve) : BSTArray<T, BSScrapArrayAllocator>(auiReserve) {}
+};
+
+class BGSKeyword;
+class TBO_InstanceData;
+
+// src: PC_PDB_2019 (IKeywordFormBase: the keyword holder interface of forms and references)
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
+    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arKeywords, const TBO_InstanceData* apInstanceData) const;
+};
+
+// The bases of TESObjectREFR between TESForm and IKeywordFormBase (BSHandleRefObject, three event sinks,
+// IAnimationGraphManagerHolder): 0x30 bytes.
+struct TESObjectREFRBases
+{
+    virtual ~TESObjectREFRBases();
+
+    char cData[0x28];
+};
+
+// src: PC_PDB_2019 (TESObjectREFR: its IKeywordFormBase base at 0x50)
+class TESObjectREFR : public TESForm, public TESObjectREFRBases, public IKeywordFormBase
+{
+};
+
+// src: PC_PDB_2019 (TESRace)
+class TESRace : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (SEX)
+enum SEX
+{
+    SEX_MALE = 0,
+    SEX_FEMALE = 1
+};
+
+struct EVENT_COLLECT_FILTER;
+struct SubGraphData;
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kContinue = 0,
+        kStop = 1
+    };
 }
-}   // namespace ns_InteractionUtils_CollectCombatData_BGSInteractionUtils_2
+
+// src: PC_PDB_2019 (IRaceSubGraphDataFunctor)
+class IRaceSubGraphDataFunctor
+{
+private:
+    virtual BSContainer::ForEachResult ForEachOperator(const SubGraphData& arData) = 0;
+};
+
+// src: PC_PDB_2019 (BGSAnimationSubGraphDataSingleton)
+class BGSAnimationSubGraphDataSingleton
+{
+public:
+    enum Role
+    {
+    };
+
+    void ForEachDataOfRace(uint32_t auiRaceID, const Role& arRole, bool abIncludeShared, IRaceSubGraphDataFunctor& arFunctor) const;
+};
+
+extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;   // the singleton
+
+// src: PC_PDB_2019 (SubgraphIdentifier: 8 bytes)
+struct SubgraphIdentifier
+{
+    unsigned __int64 uiID;
+};
+
+// src: PC_PDB_2019 (CollectQualifyingSubgraphsHelperData: 0x30 bytes, the subgraph at 0x20)
+struct CollectQualifyingSubgraphsHelperData
+{
+    char cKeywordData[0x20];
+    SubgraphIdentifier kSubgraph;   // 0x20
+    char cData28[8];
+};
+
+template <>
+BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>::~BSTArray();
+
+uint32_t AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(BSScrapArray<SubgraphIdentifier>* apArray, const SubgraphIdentifier& arSubgraph);   // BSScrapArray<SubgraphIdentifier>::AddUnique
+
+namespace InteractionUtils
+{
+    struct InteractionData;
+}
+
+bool GetIdlesAndCreateInteractionData(const TESRace& arRace, SEX aeSex, uint32_t auiFlags, const TESObjectREFR* apTarget, const TESObjectREFR* apOther, const EVENT_COLLECT_FILTER* apFilter, const BSScrapArray<SubgraphIdentifier>& arSubgraphs, BSScrapArray<InteractionUtils::InteractionData>& arInteractions);   // (anon)::GetIdlesAndCreateInteractionData
+
+namespace
+{
+    // src: PC_PDB_2019 (CollectQualifyingSubgraphsFunctor)
+    class CollectQualifyingSubgraphsFunctor : public IRaceSubGraphDataFunctor
+    {
+    public:
+        CollectQualifyingSubgraphsFunctor(const IKeywordFormBase* apKeywordBase, const BSScrapArray<const IKeywordFormBase*>& arKeywordForms, BSScrapArray<SubgraphIdentifier>& arSubgraphs) :
+            pKeywordBase(apKeywordBase),
+            kKeywords(32),
+            pKeywordForms(&arKeywordForms),
+            pSubgraphs(&arSubgraphs),
+            uiBestScore(0),
+            bFound(false)
+        {
+            if (pKeywordBase)
+                pKeywordBase->CollectAllKeywords(kKeywords, 0);
+        }
+
+        // Adds each qualifying subgraph once.
+        void CollateData()
+        {
+            for (uint32_t i = 0; i < kData.size; ++i)
+                AddUnique_SubgraphIdentifier_BSScrapArrayAllocator(pSubgraphs, kData[i].kSubgraph);
+        }
+
+    private:
+        BSContainer::ForEachResult ForEachOperator(const SubGraphData& arData);
+
+        const IKeywordFormBase* pKeywordBase;                                          // 0x08
+        BSScrapArray<const BGSKeyword*> kKeywords;                                      // 0x10
+        const BSScrapArray<const IKeywordFormBase*>* pKeywordForms;                     // 0x30
+        BSScrapArray<SubgraphIdentifier>* pSubgraphs;                                   // 0x38
+        BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator> kData;    // 0x40
+        uint32_t uiBestScore;                                                           // 0x60
+        bool bFound;                                                                    // 0x64
+    };
+}
+
+namespace InteractionUtils
+{
+    // Collects the interactions of the race's subgraphs that qualify for the keywords of the action reference and the interaction reference.
+    // src: PC_PDB_2019 0x140199140
+    bool CollectInteractionData(const TESRace& arRaceC, SEX aeSexC, bool abFirstC, BGSAnimationSubGraphDataSingleton::Role aeRoleC, uint32_t auiActionC, const TESObjectREFR* apActionRefrC, const TESObjectREFR& arInteractionRefrC, const EVENT_COLLECT_FILTER* apFilterC, BSScrapArray<InteractionData>& arEntryDataA)
+    {
+        BSScrapArray<SubgraphIdentifier> subGraphIDA(16);
+        {
+            BSScrapArray<const IKeywordFormBase*> targetA(1);
+            targetA.Add(&arInteractionRefrC);
+            const IKeywordFormBase* pTargetKeywords = apActionRefrC;
+            const uint32_t uiRaceID = arRaceC.iFormID;
+            const BGSAnimationSubGraphDataSingleton::Role eRole = aeRoleC;
+            CollectQualifyingSubgraphsFunctor kFunctor(pTargetKeywords, targetA, subGraphIDA);
+            BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->ForEachDataOfRace(uiRaceID, eRole, abFirstC, kFunctor);
+            kFunctor.CollateData();
+        }
+        return GetIdlesAndCreateInteractionData(arRaceC, aeSexC, auiActionC, apActionRefrC, &arInteractionRefrC, apFilterC, subGraphIDA, arEntryDataA);
+    }
+}
+}   // namespace ns_InteractionUtils_CollectInteractionData_BGSInteractionUtils
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// @f4 0x14019bb20
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_InteractionUtils_GetFurnitureExitTranslation_TESFurniture {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class TESObjectREFR { public: float GetScale() const; };
+class TESRace;
+enum SEX : int;
+class BGSKeyword : public TESForm {};
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
+};
+class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
+namespace BSStringPool { class Entry; }
+class BSFixedString {
+public:
+    BSStringPool::Entry* pData;
+    ~BSFixedString();
+};
+template<class T, class A> class BSTArray : public A, public BSTArrayBase {
+public:
+    explicit BSTArray(unsigned reserve) {
+        InitialReserve(BSTArrayAllocatorFunctor<A>(this), reserve, sizeof(T));
+    }
+    ~BSTArray() { Clear(true); }
+    void Clear(bool freeMemory) {
+        if (data) {
+            DestructItems(0, size);
+            if (freeMemory)
+                Deallocate();
+            size = 0;
+        }
+    }
+    void DestructItems(unsigned start, unsigned count) {
+        T* item = static_cast<T*>(data) + start;
+        for (unsigned i = 0; i < count; ++i, ++item)
+            item->~T();
+    }
+};
+namespace BGSMod { namespace Template {
+struct Item;
+class Items : public BaseFormComponent { BSTArray<Item*, BSTArrayHeapAllocator> ItemA; };
+}}
+class BGSPreviewTransform : public BaseFormComponent { class BGSTransform* pTransform; };
+class BGSSoundTagComponent : public BaseFormComponent {};
+class TESBoundObject : public TESForm {
+    struct { short BoundMin[3], BoundMax[3]; } BoundData;
+    BGSMod::Template::Items ObjectTemplate;
+    BGSPreviewTransform PreviewTransform;
+    BGSSoundTagComponent SoundTagComponent;
+};
+class TESFullName : public BaseFormComponent { BSFixedString strFullName; };
+class TESModel : public BaseFormComponent {
+    BSFixedString cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    unsigned* pAddonsA;
+    unsigned char uiNumTextures, uiNumTexturesSRGB, uiNumAddons, NumMaterials, cFlags;
+};
+class BGSModelMaterialSwap : public TESModel {
+    class BGSMaterialSwap* pSwapForm;
+    float fColorRemappingIndex;
+};
+class BGSDestructibleObjectForm : public BaseFormComponent { class DestructibleObjectData* pData; };
+class BGSOpenCloseForm { public: virtual ~BGSOpenCloseForm(); };
+class TESObjectACTI : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap,
+                      public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm {};
+class TESFurniture : public TESObjectACTI {};
+template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
+class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
+public:
+    TESForm* pObjectArray[394];
+};
+
+struct EVENT_COLLECT_FILTER {
+    unsigned AnimationFilter;
+    bool bDefaultCheckConditions;
+    EVENT_COLLECT_FILTER();
+};
+
+template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+public:
+    explicit BSScrapArray(unsigned reserve) : BSTArray<T, BSScrapArrayAllocator>(reserve) {}
+};
+
+namespace AnimationSystemUtils {
+struct UtilsClipData {
+    const struct ClipGeneratorData* pClipData;
+    const struct BoundAnimationData* pAnimData;
+    float fPlaybackSpeed, fMotionWeight, fCurrentTime;
+    ~UtilsClipData();
+};
+bool GetAnimationEndpoint(float, const BSScrapArray<UtilsClipData>&, NiPoint3&,
+                          NiPoint3&, float&, NiPoint3&, NiPoint3&, NiPoint3&, NiPoint3&);
+}
+class TESIdleForm;
+struct SubgraphIdentifier { uint64_t ulIdentifier; };
+namespace BGSAnimationSubGraphDataSingleton { enum Role : int; }
+extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
+namespace InteractionUtils {
+struct InteractionData {
+    BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;
+    SubgraphIdentifier Identifier;
+    const BSFixedString DynamicAnimationFilename;
+    const TESIdleForm& rIdleToPlay;
+};
+bool CollectInteractionData(const TESRace&, SEX, bool, BGSAnimationSubGraphDataSingleton::Role,
+                            unsigned, const TESObjectREFR*, const IKeywordFormBase*,
+                            const EVENT_COLLECT_FILTER*, BSScrapArray<InteractionData>&);
+
+// src: PC_PDB_2019 0x14019bb20
+bool GetFurnitureExitTranslation(const TESObjectREFR& arInteractingRef, const TESRace& arInteractingRace,
+                                 SEX aInteractingSex, bool abForPlayer, TESFurniture& arFurniture,
+                                 NiPoint3& arTranslationOUT) {
+    bool result = false;
+    BSScrapArray<InteractionData> exitData(9);
+    EVENT_COLLECT_FILTER filter;
+    bool usePlayerKeyword = false;
+    if (abForPlayer) {
+        BGSDefaultObjectManager& manager = BGSDefaultObjectManager::QInstance();
+        usePlayerKeyword = arFurniture.HasKeyword(static_cast<BGSKeyword*>(manager.pObjectArray[222]), 0);
+    }
+    CollectInteractionData(arInteractingRace, aInteractingSex, usePlayerKeyword,
+                           static_cast<BGSAnimationSubGraphDataSingleton::Role>(2), 0x8b,
+                           &arInteractingRef, &arFurniture, &filter, exitData);
+    if (exitData.size) {
+        NiPoint3 endRotation(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        NiPoint3 startVelocity(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        NiPoint3 endVelocity(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        NiPoint3 startRotationSpeed(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        NiPoint3 endRotationSpeed(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
+        float fendTime = 0.0f;
+        float scale = arInteractingRef.GetScale();
+        if (AnimationSystemUtils::GetAnimationEndpoint(scale, static_cast<InteractionData*>(exitData.data)->ClipData,
+                arTranslationOUT, endRotation, fendTime, startVelocity, endVelocity, startRotationSpeed, endRotationSpeed))
+            result = true;
+    }
+    return result;
+}
+}
+}   // namespace ns_InteractionUtils_GetFurnitureExitTranslation_TESFurniture
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x14019c380
 namespace ns_CreateIdleRootArray {
@@ -802,7 +637,7 @@ public:
     bool RetrieveSubGraphData(uint32_t auiRaceID, const SubgraphIdentifier& arIdentifier, BSFixedString& arBehaviorRoot, BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arAnimationPaths) const;
 };
 
-extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_12;
+extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
 // A race.  src: PC_PDB_2019 TESForm (iFormID at 0x14)
 class TESRace {
@@ -849,7 +684,7 @@ bool CreateIdleRootArray(const TESRace& arRace, SEX aeSex, const Unknown_SubGrap
     for (uint32_t i = 0; i < arSubGraphA.base.size; ++i) {
         BSFixedString subBehaviorRoot;
         const SubgraphIdentifier* subGraphs = static_cast<const SubgraphIdentifier*>(arSubGraphA.allocator.data);
-        if (BSTSingletonSDMBase_pinstanceS_12->RetrieveSubGraphData(arRace.iFormID, subGraphs[i], subBehaviorRoot, animationPathA)) {
+        if (BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(arRace.iFormID, subGraphs[i], subBehaviorRoot, animationPathA)) {
             BSFixedString idleRootName(subBehaviorRoot);
             BehaviorNameRemappingSingleton::GetRemappedBehaviorName(idleRootName);
             const SubgraphIdentifier* subGraphIds = static_cast<const SubgraphIdentifier*>(arSubGraphA.allocator.data);
@@ -867,6 +702,224 @@ bool CreateIdleRootArray(const TESRace& arRace, SEX aeSex, const Unknown_SubGrap
     return result;
 }
 }   // namespace ns_CreateIdleRootArray
+
+// @f4 0x14019c530
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_CollectQualifyingIdlesForBehaviors {
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+
+// The engine's interned string handle, with the members this needs.  src: PC_PDB_2019 (BSFixedString)
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& arOther);
+    ~BSFixedString();
+    const char* QString() const;
+    unsigned int QLength() const;
+
+    void* pData;
+};
+
+// The engine array template, with the members this needs.  src: PC_PDB_2019 (BSTArray)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    ~BSTArray() { Clear(); }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
+
+    void DestructItems(unsigned int auiStart, unsigned int auiCount)
+    {
+        T* pItem = static_cast<T*>(data) + auiStart;
+        for (unsigned int i = 0; i < auiCount; ++i)
+            pItem[i].~T();
+    }
+
+    void Clear(bool abFreeMemory = true)
+    {
+        if (data) {
+            DestructItems(0, size);
+            if (abFreeMemory)
+                Deallocate();
+            size = 0;
+        }
+    }
+
+    template <class A0, class A1>
+    unsigned int Add(A0 a0, A1 a1)
+    {
+        unsigned int uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), capacity, sizeof(T));
+        if (uiIndex != 0xffffffff)
+            new (&static_cast<T*>(data)[uiIndex]) T(a0, a1);
+        return uiIndex;
+    }
+
+    template <class A0, class A1, class A2, class A3>
+    unsigned int Add(A0 a0, A1 a1, A2 a2, A3 a3)
+    {
+        unsigned int uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), capacity, sizeof(T));
+        if (uiIndex != 0xffffffff)
+            new (&static_cast<T*>(data)[uiIndex]) T(a0, a1, a2, a3);
+        return uiIndex;
+    }
+
+    template <class T2, class A2>
+    bool CopyTo(BSTArray<T2, A2>& arDest) const;
+};
+
+// A scrap-heap array.  src: PC_PDB_2019 (BSScrapArray)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    BSScrapArray(unsigned int auiInitialSize)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
+        this->InitialReserve(kFunctor, auiInitialSize, sizeof(T));
+    }
+};
+
+// src: PC_PDB_2019 (BSTTuple)
+template <class T1, class T2>
+struct BSTTuple
+{
+    BSTTuple(T1 aFirst, T2 aSecond) : first(aFirst), second(aSecond) {}
+
+    T1 first;
+    T2 second;
+};
+
+// src: PC_PDB_2019 (SubgraphIdentifier)
+struct SubgraphIdentifier
+{
+    unsigned __int64 ulIdentifier;
+};
+
+// src: PC_PDB_2019 (BGSBehaviorRootData)
+struct BGSBehaviorRootData
+{
+    BSFixedString IdleManagerRootToUse;   // 0x0
+    BSFixedString BehaviorRootFilename;   // 0x8
+    SubgraphIdentifier Identifier;        // 0x10
+    bool bFirstPerson;                    // 0x18
+};
+
+class TESIdleForm;
+class TESObjectREFR;
+class IDLE_ANIM_ROOT;
+class TESIdleManager;
+
+// src: PC_PDB_2019 (CollectQualifyingIdlesHelperData)
+struct CollectQualifyingIdlesHelperData
+{
+    CollectQualifyingIdlesHelperData(const TESIdleForm& arIdleForm, const BSFixedString& arGraph, const BSFixedString& arFilename, const SubgraphIdentifier& arIdentifier)
+        : IdentifierC(arIdentifier), GraphForIdentifierC(arGraph), DynamicAnimationFilenameC(arFilename), rIdleFormC(arIdleForm)
+    {
+    }
+
+    const SubgraphIdentifier IdentifierC;            // 0x0
+    const BSFixedString GraphForIdentifierC;         // 0x8
+    const BSFixedString DynamicAnimationFilenameC;   // 0x10
+    const TESIdleForm& rIdleFormC;                   // 0x18
+};
+
+// src: PC_PDB_2019 (TESIdleForm)
+class TESIdleForm
+{
+public:
+    unsigned char pad_000[0x10];
+    unsigned int iFormFlags;        // 0x10
+    unsigned char pad_014[0x44];
+    BSFixedString AnimFileName;     // 0x58
+};
+
+// src: PC_PDB_2019 (EVENT_COLLECT_FILTER)
+struct EVENT_COLLECT_FILTER
+{
+    unsigned int AnimationFilter;    // 0x0
+    bool bDefaultCheckConditions;    // 0x4
+};
+
+enum DEFAULT_OBJECT
+{
+    DEFAULT_OBJECT_NONE = 0
+};
+
+extern TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
+
+// src: PC_PDB_2019 (TESIdleManager)
+class TESIdleManager
+{
+public:
+    IDLE_ANIM_ROOT* GetIdleAnimRoot(const char* apName) const;
+    static bool CollectActionIdlesForRoot(unsigned int aeAction, const IDLE_ANIM_ROOT& arRoot, const TESObjectREFR* apActionRef, const TESObjectREFR* apActivatedRef, BSScrapArray<const TESIdleForm*>& arIdleA, const EVENT_COLLECT_FILTER* apFilter, bool abIgnoreConditions);
+};
+
+namespace BSSubBehaviorUtils {
+bool IDValidForSubGraphData(const SubgraphIdentifier& arIdentifier);
+}
+
+namespace AnimationSystemUtils {
+bool GetDynamicAnimationFilenameForSubgraphOnly(const BSFixedString& arFilename, const unsigned int& arRaceID, const SubgraphIdentifier& arIdentifier, BSFixedString& arOut);
+}
+
+// Makes room for a number of further entries.  src: PC_PDB_2019 AllocateSufficient
+template <class T, class Allocator>
+inline void AllocateSufficient(BSTArray<T, Allocator>& arArray, unsigned int auiNumToAdd)
+{
+    if (arArray.size + auiNumToAdd > arArray.capacity)
+        arArray.SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(&arArray), arArray.capacity, arArray.size + auiNumToAdd, sizeof(T));
+}
+
+namespace {
+
+// src: PC_PDB_2019 0x14019c530
+bool CollectQualifyingIdlesForBehaviors(const BSScrapArray<BGSBehaviorRootData>& arRootA, const unsigned int& arRaceIDC, DEFAULT_OBJECT eAction, const TESObjectREFR* apActionRef, const TESObjectREFR* apActivatedRef, const EVENT_COLLECT_FILTER* apFilter, bool abIgnoreConditionsC, BSScrapArray<CollectQualifyingIdlesHelperData>& arIdleA)
+{
+    BSScrapArray<BSTTuple<IDLE_ANIM_ROOT*, unsigned int> > idleRootA(arRootA.size);
+    for (unsigned int i = 0; i < arRootA.size; ++i)
+        idleRootA.Add(BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleAnimRoot(arRootA[i].IdleManagerRootToUse.QString()), i);
+
+    bool bResult = idleRootA.size != 0;
+    if (idleRootA.size) {
+        BSScrapArray<const TESIdleForm*> collectedRootIdleA(8);
+        bResult = idleRootA[0].first && TESIdleManager::CollectActionIdlesForRoot(eAction, *idleRootA[0].first, apActionRef, apActivatedRef, collectedRootIdleA, apFilter, abIgnoreConditionsC);
+        AllocateSufficient(arIdleA, 32);
+        BSScrapArray<const TESIdleForm*> collectedIdleA(32);
+        for (unsigned int j = 0; j < idleRootA.size; ++j) {
+            collectedRootIdleA.CopyTo(collectedIdleA);
+            if (j) {
+                IDLE_ANIM_ROOT* pRoot = idleRootA[j].first;
+                if (pRoot)
+                    bResult = TESIdleManager::CollectActionIdlesForRoot(eAction, *pRoot, apActionRef, apActivatedRef, collectedIdleA, apFilter, abIgnoreConditionsC) || bResult;
+            }
+            for (unsigned int k = 0; k < collectedIdleA.size; ++k) {
+                const TESIdleForm* pIdle = collectedIdleA[k];
+                // Q14: the deleted flag (bit 5) is spelled as a shifted bit test; the game tests it with shr/test.
+                if (pIdle && !static_cast<bool>((pIdle->iFormFlags >> 5) & 1)) {
+                    BSFixedString matchedFilename(pIdle->AnimFileName);
+                    if (!matchedFilename.QLength() || !BSSubBehaviorUtils::IDValidForSubGraphData(arRootA[idleRootA[j].second].Identifier) ||
+                        AnimationSystemUtils::GetDynamicAnimationFilenameForSubgraphOnly(collectedIdleA[k]->AnimFileName, arRaceIDC, arRootA[idleRootA[j].second].Identifier, matchedFilename)) {
+                        // Q14: Add is given reference argument types so the helper data is built in place from the
+                        // originals, as the game does (no BSFixedString copies before the call).
+                        arIdleA.Add<const TESIdleForm&, const BSFixedString&, const BSFixedString&, const SubgraphIdentifier&>(*collectedIdleA[k], arRootA[idleRootA[j].second].BehaviorRootFilename, matchedFilename, arRootA[idleRootA[j].second].Identifier);
+                    }
+                }
+            }
+            collectedIdleA.Clear(false);
+        }
+    }
+    return bResult;
+}
+
+}  // namespace
+}   // namespace ns_CollectQualifyingIdlesForBehaviors
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x14019cba0
 namespace ns_CreateRootIdleArray {
@@ -938,7 +991,7 @@ public:
 
 // CreateRootIdleArray (anonymous namespace): adds the project's behavior root, when there is one, and then the idle
 // manager root.  src: PC_PDB_2019 0x14019cba0
-void CreateRootIdleArray_BGSInteractionUtils(const char* apIdleManagerRootNameC, const char* apProjectBehaviorRootC, const SubgraphIdentifier& arIdentifierC, bool abFirstPersonC, Unknown_Array& arCreatedRootDataA)
+void CreateRootIdleArray(const char* apIdleManagerRootNameC, const char* apProjectBehaviorRootC, const SubgraphIdentifier& arIdentifierC, bool abFirstPersonC, Unknown_Array& arCreatedRootDataA)
 {
     if (apProjectBehaviorRootC) {
         BSFixedString projectRoot(apProjectBehaviorRootC);
@@ -950,7 +1003,7 @@ void CreateRootIdleArray_BGSInteractionUtils(const char* apIdleManagerRootNameC,
 }   // namespace ns_CreateRootIdleArray
 
 // @f4 0x14019e140
-namespace ns_BSTArray_Add_BGSInteractionUtils {
+namespace ns_BSTArray_Add_InteractionCombatData {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1025,7 +1078,7 @@ public:
     // Appends an item built from the arguments and returns its index, or -1 when the array could not grow.
     // src: PC_PDB_2019 0x14019e140 (BSTArray<InteractionUtils::InteractionCombatData,BSScrapArrayAllocator>::Add)
     template <class A0, class A1, class A2, class A3>
-    uint32_t BSTArray_Add_BGSInteractionUtils(A0 aP0, A1 aP1, A2 aP2, A3 aP3)
+    uint32_t BSTArray_Add_InteractionCombatData(A0 aP0, A1 aP1, A2 aP2, A3 aP3)
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1039,13 +1092,13 @@ public:
     }
 };
 
-template uint32_t Unknown_Array<InteractionUtils::InteractionCombatData>::BSTArray_Add_BGSInteractionUtils<
+template uint32_t Unknown_Array<InteractionUtils::InteractionCombatData>::BSTArray_Add_InteractionCombatData<
     const AnimationClipDataSingleton::AnimationClipData&, const SubgraphIdentifier&, const BSFixedString&, bool>(
     const AnimationClipDataSingleton::AnimationClipData& aP0, const SubgraphIdentifier& aP1, const BSFixedString& aP2, bool aP3);
-}   // namespace ns_BSTArray_Add_BGSInteractionUtils
+}   // namespace ns_BSTArray_Add_InteractionCombatData
 
 // @f4 0x14019e200
-namespace ns_BSTArray_Add_BGSInteractionUtils_2 {
+namespace ns_BSTArray_Add_BGSInteractionUtils {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1094,10 +1147,10 @@ uint32_t BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<const BSFixed
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSInteractionUtils_2
+}   // namespace ns_BSTArray_Add_BGSInteractionUtils
 
 // @f4 0x14019e340
-namespace ns_BSTArray_Add_BGSInteractionUtils_4 {
+namespace ns_BSTArray_Add_BGSInteractionUtils_3 {
 // The engine's pooled string handle.  src: f4decomp_symbols.json
 class BSFixedString {
 public:
@@ -1139,7 +1192,7 @@ class Unknown_Array : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     // BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Add<const BSFixedString&, const BSFixedString&, SubgraphIdentifier, const bool>.
     // src: PC_PDB_2019 0x14019e340
-    uint32_t BSTArray_Add_BGSInteractionUtils_3(const BSFixedString& aP0, const BSFixedString& aP1, SubgraphIdentifier aP2, const bool aP3);
+    uint32_t BSTArray_Add_BGSInteractionUtils_2(const BSFixedString& aP0, const BSFixedString& aP1, SubgraphIdentifier aP2, const bool aP3);
 
     void ConstructItem(uint32_t index, const BSFixedString& aP0, const BSFixedString& aP1, SubgraphIdentifier aP2, bool aP3)
     {
@@ -1147,7 +1200,7 @@ public:
     }
 };
 
-uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_3(const BSFixedString& aP0, const BSFixedString& aP1, SubgraphIdentifier aP2, const bool aP3)
+uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_2(const BSFixedString& aP0, const BSFixedString& aP1, SubgraphIdentifier aP2, const bool aP3)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -1159,10 +1212,10 @@ uint32_t Unknown_Array::BSTArray_Add_BGSInteractionUtils_3(const BSFixedString& 
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSInteractionUtils_4
+}   // namespace ns_BSTArray_Add_BGSInteractionUtils_3
 
 // @f4 0x14019eb30
-namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_2 {
+namespace ns_BSTArray_ConstructItems_InteractionCombatData {
 class ScrapHeap;
 class BSFixedString {
     const void* pData;
@@ -1214,10 +1267,10 @@ void BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>::C
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) InteractionUtils::InteractionCombatData(aP0, aP1, aP2, aP3);
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_2
+}   // namespace ns_BSTArray_ConstructItems_InteractionCombatData
 
 // @f4 0x14019ee20
-namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_6 {
+namespace ns_BSTArray_ConstructItems_CollectQualifyingIdlesHelperData {
 class TESIdleForm;
 class ScrapHeap;
 class BSFixedString {
@@ -1257,69 +1310,7 @@ void BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::Construc
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) CollectQualifyingIdlesHelperData(aP0, aP1, aP2, aP3);
 }
-}   // namespace ns_BSTArray_ConstructItems_BGSInteractionUtils_6
-
-// @f4 0x1401a1e60
-namespace ns_BSTArray_DestructItems_BGSInteractionUtils_3 {
-class ScrapHeap;
-extern void BSTArrayBase_dtor(BSTArrayBase*);
-
-template<class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
-public:
-    ~BSTArray() {
-        if (this->data) {
-            DestructItems(0, size);
-            this->Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-class ClipGeneratorData;
-class BoundAnimationData;
-namespace AnimationSystemUtils {
-    struct UtilsClipData;
-}
-extern void AnimationSystemUtils_UtilsClipData_dtor(AnimationSystemUtils::UtilsClipData*);
-namespace AnimationSystemUtils {
-    struct UtilsClipData {
-        const ClipGeneratorData* pClipData;
-        const BoundAnimationData* pAnimData;
-        float playbackParameters[3];
-        ~UtilsClipData() { AnimationSystemUtils_UtilsClipData_dtor(this); }
-    };
-}
-
-class TESIdleForm;
-class BSFixedString {
-    const char* data;
-public:
-    ~BSFixedString();
-};
-struct SubgraphIdentifier { unsigned __int64 value; };
-namespace InteractionUtils {
-    struct InteractionData {
-        BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator> clips;
-        SubgraphIdentifier subgraph;
-        BSFixedString event;
-        const TESIdleForm* idle;
-    };
-}
-
-template<class T, class Allocator>
-// src: PC_PDB_2019 0x1401a1e60
-void BSTArray<T, Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
-{
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~T();
-}
-
-template void BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator>::DestructItems(unsigned, unsigned);
-}   // namespace ns_BSTArray_DestructItems_BGSInteractionUtils_3
+}   // namespace ns_BSTArray_ConstructItems_CollectQualifyingIdlesHelperData
 
 // @f4 0x142b594a0
 namespace ns_atexit_fFurnitureCurbHeightPerc {

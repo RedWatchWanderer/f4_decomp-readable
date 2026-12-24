@@ -178,7 +178,7 @@ public:
 };
 }
 
-extern TerrainDB* BSTSingletonSDMBase_pinstanceS_96;
+extern TerrainDB* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 namespace BSResource {
 template <class T, class Database> class RHandleType {
@@ -193,7 +193,7 @@ public:
             other.entry = 0;
             entry = incoming;
             if (old)
-                BSTSingletonSDMBase_pinstanceS_96->Release(old);
+                BSTSingletonSDMBase_pinstanceS_BGSBtrDB->Release(old);
         }
     }
 };
@@ -269,10 +269,10 @@ struct ResourceRetirementManager
     RetirementBuckets& Releases() { return retirement; }
 };
 
-extern ResourceRetirementManager* BSTSingletonSDMBase_pinstanceS_96;
+extern ResourceRetirementManager* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(DeferredResource* resource);
-void BSResource_EntryQueue_Push_TES_3(RetirementList* bucket, DeferredResource* resource);
+void BSResource_EntryQueue_Push_BGSTerrainChunk(RetirementList* bucket, DeferredResource* resource);
 
 struct ResourceSet
 {
@@ -295,13 +295,13 @@ void ResourceSet::BGSQueuedTerrainUpgrade_Cancel()
         if (resource)
         {
             *slot = 0;
-            ResourceRetirementManager* manager = BSTSingletonSDMBase_pinstanceS_96;
+            ResourceRetirementManager* manager = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(resource))
             {
                 RetirementBuckets& releases = manager->Releases();
                 uint32_t previous = releases.currentBucket + 127;
                 previous &= 127;
-                BSResource_EntryQueue_Push_TES_3(&releases.buckets[previous], resource);
+                BSResource_EntryQueue_Push_BGSTerrainChunk(&releases.buckets[previous], resource);
             }
         }
         ++slot;
@@ -400,13 +400,13 @@ struct Downgrade
 };
 
 void BGSTerrainChunk_Attach(void* handle);
-void BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager_2(void* inner, void* owner);
+void BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(void* inner, void* owner);
 void BGSTerrainNode_UnloadDataRecurse(Cell* cell, int arg);
 
 void BGSQueuedTerrainDowngrade_Perform(Downgrade* self)
 {
     BGSTerrainChunk_Attach(self->owner->handle);
-    BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager_2((uint8_t*)self->inner + 8, &self->owner);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((uint8_t*)self->inner + 8, &self->owner);
     Inner* inner = self->inner;
     inner->flags &= 0xffffffe5;
     inner->flags |= 4;
@@ -477,7 +477,7 @@ char BGSQueuedTerrainInitialLoad_QReady(QueuedTerrainInitialLoad* self)
 // @f4 0x1407c8a30
 namespace ns_BGSQueuedTerrainInitialLoad_Perform {
 uint64_t BGSTerrainChunk_Attach(uint64_t);
-uint64_t BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager_2(uint64_t, uint64_t);
+uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(uint64_t, uint64_t);
 
 void BGSQueuedTerrainInitialLoad_Perform(uint64_t arg1)
 {
@@ -485,7 +485,7 @@ void BGSQueuedTerrainInitialLoad_Perform(uint64_t arg1)
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131 + 0x20);
     BGSTerrainChunk_Attach(value171);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager_2((value261 + 8), arg1 + 0x18);
+    BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((value261 + 8), arg1 + 0x18);
     const uint64_t value431 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) & 0xffffffe5u);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) | 4);
@@ -715,7 +715,7 @@ struct BtoEntryQueue
     void* pLock;   // 0x10
 };
 
-void BSResource_EntryQueue_Push_TES(BtoEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
+void BSResource_EntryQueue_Push_BGSDistantObjectBlock(BtoEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
 
 // The database's ring of release queues and the index of the one in use.
 struct BtoEntryQueueRing
@@ -729,7 +729,7 @@ struct BtoEntryQueueRing
         // keeps the add and the wrap as two separate steps.
         unsigned int uiIndex = uiCurrentQueue + (QUEUE_COUNT - 1);
         __assume(uiIndex < 2 * QUEUE_COUNT);
-        BSResource_EntryQueue_Push_TES(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
+        BSResource_EntryQueue_Push_BGSDistantObjectBlock(&aQueues[uiIndex % QUEUE_COUNT], apEntry);
     }
 
     BtoEntryQueue aQueues[QUEUE_COUNT];   // 0x000
@@ -743,7 +743,7 @@ struct BtoEntryDB
     BtoEntryQueueRing kReleaseQueues;     // 0x14700
 };
 
-extern BtoEntryDB* BSTSingletonSDMBase_pinstanceS_94;   // BSResource::EntryDB<BGSBtoDB::DBTraits> instance pointer
+extern BtoEntryDB* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;   // BSResource::EntryDB<BGSBtoDB::DBTraits> instance pointer
 
 // BSResource::RHandleType<Entry<BGSDistantObjectBlock*>, EntryDB<BGSBtoDB::DBTraits>>:
 // a counted reference to an object block database entry.
@@ -752,7 +752,7 @@ class BtoHandle
 public:
     static void Release(BSResource::EntryBase* apEntry)
     {
-        BtoEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_94;
+        BtoEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(apEntry))
             pDB->kReleaseQueues.PushReleased(apEntry);
     }
@@ -890,7 +890,7 @@ namespace BSResource {
     };
 }
 
-extern "C" BtoDB* BSTSingletonSDMBase_pinstanceS_94;
+extern "C" BtoDB* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
 namespace BSResource {
     template <class T, class DB> class RHandleType {
@@ -901,7 +901,7 @@ namespace BSResource {
             T* pOld = pEntry;
             if (pOld) {
                 pEntry = 0;
-                DB* pDB = BSTSingletonSDMBase_pinstanceS_94;
+                DB* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)pOld))
                     pDB->ReleaseQueue.Push(pOld);
             }
@@ -983,7 +983,7 @@ struct Holder
 };
 
 void BGSDistantObjectBlock_Attach(void* p);
-void BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager(void* a, void* b);
+void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(void* a, void* b);
 void BGSTerrainNode_StartFade(void* a, uint32_t b);
 void BGSTerrainNode_StartFadeRecurse(void* a, uint32_t b);
 
@@ -1002,7 +1002,7 @@ public:
 void BGSQueuedObjectDowngrade::Perform()
 {
     BGSDistantObjectBlock_Attach(holder->handle);
-    BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager(&target->sub10, &holder);
+    BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(&target->sub10, &holder);
     Target* t = target;
     t->flags &= 0xfffffe9f;
     t->flags |= 0x80;
@@ -1031,11 +1031,11 @@ struct Object
 	Member18_Object k18;
 };
 
-unsigned __int64 BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(void*, unsigned int);
+unsigned __int64 BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void*, unsigned int);
 
 void BGSQueuedObjectDowngrade_Cancel(Object* apThis)
 {
-	unsigned __int64 r0 = BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(&apThis->k18, 0);
+	unsigned __int64 r0 = BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&apThis->k18, 0);
 	unsigned __int64 v0 = r0;
 	apThis->u14 = 1;
 }
@@ -1072,14 +1072,14 @@ char BGSQueuedObjectInitialLoad_QReady(QueuedObjectInitialLoad* self)
 
 // @f4 0x1407c90b0
 namespace ns_BGSQueuedObjectInitialLoad_Perform {
-uint64_t BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager(uint64_t, uint64_t);
+uint64_t BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(uint64_t, uint64_t);
 uint64_t BGSDistantObjectBlock_Attach(uint64_t);
 uint64_t BGSTerrainNode_StartFade(uint64_t, uint32_t);
 
 void BGSQueuedObjectInitialLoad_Perform(uint64_t arg1)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager((value131 + 16), arg1 + 0x18);
+    BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager((value131 + 16), arg1 + 0x18);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) & 0xfffffe9fu);
     *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) | 0x80);
@@ -1283,9 +1283,9 @@ public:
   static EntryDB *Instance();
 };
 } // namespace BSResource
-extern BSResource::BtrDB *BSTSingletonSDMBase_pinstanceS_96;
+extern BSResource::BtrDB *BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 inline BSResource::BtrDB *BSResource::BtrDB::Instance() {
-  return BSTSingletonSDMBase_pinstanceS_96;
+  return BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 }
 namespace BSResource {
 template <class T, class DB> class RHandleType {
@@ -1424,7 +1424,7 @@ bool BGSTerrainUpdateManager::RequestTerrainExistence(
          node && node->level() <= apNode->pManager->iMaxLevel;
          node = node->pParent)
       node->UnloadData(BGSTerrainNode::Terrain);
-    BSTSingletonSDMBase_pinstanceS_96->cache.Flush();
+    BSTSingletonSDMBase_pinstanceS_BGSBtrDB->cache.Flush();
   }
   BGSTerrainNode *parent = apNode->pParent;
   if (parent && !parent->stateBit(2)) {
@@ -1657,7 +1657,7 @@ struct SlotRing {
     uint32_t cursor;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_TES_2(void* context, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(void* context, QueueNode* node, uint32_t index);
 
 inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 {
@@ -1701,7 +1701,7 @@ void BSResource_EntryBucketQueue_Process_lambda_54adc901(SlotRing* ring, Owner* 
         if (!found) {
             return;
         }
-        BSResource_EntryDBBase_ReleaseEntry_TES_2(owner->context, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(owner->context, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_54adc901
@@ -1718,9 +1718,9 @@ namespace ns_BGSQueuedObjectDowngrade_dtor {
 struct Entry;
 
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry *apEntry);
-extern "C" void BSResource_EntryQueue_Push_TES(void *apBucket, Entry *apEntry);
+extern "C" void BSResource_EntryQueue_Push_BGSDistantObjectBlock(void *apBucket, Entry *apEntry);
 
-extern "C" void *BSTSingletonSDMBase_pinstanceS_94;
+extern "C" void *BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 extern "C" char  BGSQueuedTerrainUpdate_vftable;
 
 struct Bucket
@@ -1755,7 +1755,7 @@ EntryDB::~EntryDB()
 
     if (entry)
     {
-        EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_94;
+        EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         {
@@ -1765,7 +1765,7 @@ EntryDB::~EntryDB()
             a[0] = queue.m_uiCount + 127;
 
             Bucket *bucket = &queue.m_Buckets[a[0] & 127];
-            BSResource_EntryQueue_Push_TES(bucket, entry);
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock(bucket, entry);
         }
     }
 
@@ -1785,9 +1785,9 @@ namespace ns_BGSQueuedObjectInitialLoad_dtor {
 struct Entry;
 
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry *apEntry);
-extern "C" void BSResource_EntryQueue_Push_TES(void *apBucket, Entry *apEntry);
+extern "C" void BSResource_EntryQueue_Push_BGSDistantObjectBlock(void *apBucket, Entry *apEntry);
 
-extern "C" void *BSTSingletonSDMBase_pinstanceS_94;
+extern "C" void *BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 extern "C" char  BGSQueuedTerrainUpdate_vftable;
 
 struct Bucket
@@ -1822,7 +1822,7 @@ EntryDB_A::~EntryDB_A()
 
     if (entry)
     {
-        EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_94;
+        EntryDBBase *db = (EntryDBBase *)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
         {
@@ -1832,7 +1832,7 @@ EntryDB_A::~EntryDB_A()
             a[0] = queue.m_uiCount + 127;
 
             Bucket *bucket = &queue.m_Buckets[a[0] & 127];
-            BSResource_EntryQueue_Push_TES(bucket, entry);
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock(bucket, entry);
         }
     }
 
@@ -1854,7 +1854,7 @@ struct ReleaseQueue
     uint32_t size;
     uint32_t unk14;
 
-    void BSResource_EntryQueue_Push_TES(TerrainResource* resource);
+    void BSResource_EntryQueue_Push_BGSDistantObjectBlock(TerrainResource* resource);
 };
 
 struct ReleaseQueues
@@ -1868,7 +1868,7 @@ struct TerrainManager
     ReleaseQueues& GetReleaseQueues() { return *reinterpret_cast<ReleaseQueues*>(reinterpret_cast<uint8_t*>(this) + 0x14700); }
 };
 
-extern TerrainManager* BSTSingletonSDMBase_pinstanceS_94;
+extern TerrainManager* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 extern const void* BGSQueuedTerrainUpdate_vftable[];
 
 struct QueuedTerrainUpdate
@@ -1892,14 +1892,14 @@ void QueuedTerrainUpdate::BGSQueuedObjectUpgrade_dtor()
         TerrainResource* resource = *slot;
         if (resource)
         {
-            TerrainManager* manager = BSTSingletonSDMBase_pinstanceS_94;
+            TerrainManager* manager = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(resource))
             {
                 // Defer the release to the previous frame's queue.
                 ReleaseQueues& release = manager->GetReleaseQueues();
                 uint32_t previous = release.frame + 127;
                 const uint32_t* index = &previous;
-                release.queues[*index & 127].BSResource_EntryQueue_Push_TES(resource);
+                release.queues[*index & 127].BSResource_EntryQueue_Push_BGSDistantObjectBlock(resource);
             }
         }
     } while (--remaining >= 0);
@@ -1911,8 +1911,8 @@ void QueuedTerrainUpdate::BGSQueuedObjectUpgrade_dtor()
 namespace ns_BGSQueuedTerrainDowngrade_dtor {
 // src: PC_PDB_2019 0x1407ca0e0
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-extern "C" void BSResource_EntryQueue_Push_TES_3(void* queue, void* entry);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_96;
+extern "C" void BSResource_EntryQueue_Push_BGSTerrainChunk(void* queue, void* entry);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 extern "C" uint8_t BGSQueuedTerrainUpdate_vftable[];
 struct Mgr {
     uint8_t pad[0x14300];
@@ -1923,13 +1923,13 @@ void BGSQueuedTerrainDowngrade_dtor(Obj* self)
 {
     void* e = self->entry;
     if (e) {
-        Mgr* m = (Mgr*)BSTSingletonSDMBase_pinstanceS_96;
+        Mgr* m = (Mgr*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(e)) {
             uint32_t idx = m->count + 0x7f;
             idx &= 0x7f;
             uint64_t k = (uint64_t)idx;
             void* queue = (uint8_t*)m + (k + 0x26e0 + k * 2) * 8;
-            BSResource_EntryQueue_Push_TES_3(queue, e);
+            BSResource_EntryQueue_Push_BGSTerrainChunk(queue, e);
         }
     }
     self->vtable = BGSQueuedTerrainUpdate_vftable;
@@ -1940,8 +1940,8 @@ void BGSQueuedTerrainDowngrade_dtor(Obj* self)
 namespace ns_BGSQueuedTerrainInitialLoad_dtor {
 // src: PC_PDB_2019 0x1407ca160
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-extern "C" void BSResource_EntryQueue_Push_TES_3(void* queue, void* entry);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_96;
+extern "C" void BSResource_EntryQueue_Push_BGSTerrainChunk(void* queue, void* entry);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 extern "C" uint8_t BGSQueuedTerrainUpdate_vftable[];
 struct Mgr {
     uint8_t pad[0x14300];
@@ -1952,13 +1952,13 @@ void BGSQueuedTerrainInitialLoad_dtor(Obj* self)
 {
     void* e = self->entry;
     if (e) {
-        Mgr* m = (Mgr*)BSTSingletonSDMBase_pinstanceS_96;
+        Mgr* m = (Mgr*)BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(e)) {
             uint32_t idx = m->count + 0x7f;
             idx &= 0x7f;
             uint64_t k = (uint64_t)idx;
             void* queue = (uint8_t*)m + (k + 0x26e0 + k * 2) * 8;
-            BSResource_EntryQueue_Push_TES_3(queue, e);
+            BSResource_EntryQueue_Push_BGSTerrainChunk(queue, e);
         }
     }
     self->vtable = BGSQueuedTerrainUpdate_vftable;
@@ -2028,7 +2028,7 @@ namespace BSResource
 
 }
 
-extern BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_96;
+extern BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 namespace BSResource
 {
@@ -2041,7 +2041,7 @@ namespace BSResource
             E* entry = pEntry;
             if (entry)
             {
-                DB* db = BSTSingletonSDMBase_pinstanceS_96;
+                DB* db = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction(entry))
                 {
                     typename DB::ReleaseQueues& release = db->GetReleaseQueues();
@@ -2087,73 +2087,73 @@ void BGSQueuedTerrainUpgrade::BGSQueuedTerrainUpgrade_dtor()
 }   // namespace ns_BGSQueuedTerrainUpgrade_dtor
 
 // @f4 0x1407ca290
-namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager {
+namespace ns_BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager {
 // addr: 0x1407ca290
 // src: PC_PDB_2019 0x1407ca290
 // src: public symbol name, PC_PDB_2019 0x1407ca290
 
 // BSResource::EntryBase
-struct EntryBase_1407ca290;
+struct LocalEntryBase;
 
 // BSResource::EntryDBBaseUtil::ReleaseEntryAction
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase_1407ca290* apEntry) throw();
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(LocalEntryBase* apEntry) throw();
 
 // BSResource::EntryQueue
-struct EntryQueue_1407ca290
+struct LocalEntryQueue
 {
-    EntryBase_1407ca290* pHead;
-    EntryBase_1407ca290* pTail;
+    LocalEntryBase* pHead;
+    LocalEntryBase* pTail;
     uint32_t uiCount;
     uint32_t uiPad;
 
     // Push
-    void BSResource_EntryQueue_Push_TES(EntryBase_1407ca290* apEntry) throw();
+    void BSResource_EntryQueue_Push_BGSDistantObjectBlock(LocalEntryBase* apEntry) throw();
 };
 
 // BSResource::EntryDB for distant object blocks
-struct EntryDB_1407ca290
+struct LocalEntryDB
 {
     uint8_t pad00000[0x14700];
-    EntryQueue_1407ca290 queues[128];
+    LocalEntryQueue queues[128];
     uint32_t uiQueueIndex;
 };
 
-extern EntryDB_1407ca290* BSTSingletonSDMBase_pinstanceS_94;
+extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 
 // BSResource::RHandleType
 struct RHandle
 {
-    EntryBase_1407ca290* pEntry;
+    LocalEntryBase* pEntry;
 
     // operator=
-    RHandle* BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager(RHandle* apRhs);
+    RHandle* BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(RHandle* apRhs);
 };
 
-RHandle* RHandle::BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager(RHandle* apRhs)
+RHandle* RHandle::BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(RHandle* apRhs)
 {
-    EntryBase_1407ca290* pNew = apRhs->pEntry;
-    EntryBase_1407ca290* pOld = pEntry;
+    LocalEntryBase* pNew = apRhs->pEntry;
+    LocalEntryBase* pOld = pEntry;
     if (pNew != pOld)
     {
         apRhs->pEntry = 0;
         pEntry = pNew;
         if (pOld)
         {
-            EntryDB_1407ca290* pDB = BSTSingletonSDMBase_pinstanceS_94;
+            LocalEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pOld))
             {
                 uint32_t uiPrev = pDB->uiQueueIndex + 127;
                 uint64_t uiSlot = uiPrev ^ (uiPrev & ~127u);
-                ((EntryQueue_1407ca290*)&((void**)pDB->queues)[uiSlot + uiSlot * 2])->BSResource_EntryQueue_Push_TES(pOld);
+                ((LocalEntryQueue*)&((void**)pDB->queues)[uiSlot + uiSlot * 2])->BSResource_EntryQueue_Push_BGSDistantObjectBlock(pOld);
             }
         }
     }
     return this;
 }
-}   // namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager
+}   // namespace ns_BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager
 
 // @f4 0x1407ca320
-namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager_2 {
+namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager {
 // src: PC_PDB_2019 0x1407ca320
 
 class BGSTerrainChunk;
@@ -2235,7 +2235,7 @@ public:
 
 } // namespace BSResource
 
-extern "C" BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_96;
+extern "C" BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 namespace BSResource {
 
@@ -2254,7 +2254,7 @@ RHandleType<
         arRhs.pEntry = nullptr;
         pEntry = rhs;
         if (old) {
-            EntryDB<BGSBtrDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_96;
+            EntryDB<BGSBtrDB::DBTraits>* db = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
             if (EntryDBBaseUtil::ReleaseEntryAction(old)) {
                 db->ReleaseQueue.Push(old);
             }
@@ -2264,7 +2264,7 @@ RHandleType<
 }
 
 } // namespace BSResource
-}   // namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainUpdateManager_2
+}   // namespace ns_BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager
 
 // @f4 0x1407ca3c0
 namespace ns_BGSQueuedObjectDowngrade_scalar_deleting_dtor {
@@ -2457,11 +2457,11 @@ uint32_t BGSQueuedTerrainUpdatePtrArray::AddUninitialized()
 
 // @f4 0x1407ca690
 namespace ns_BGSQueuedObjectInitialLoad_Cancel {
-void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(unsigned __int64, unsigned int);
+void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(unsigned __int64, unsigned int);
 
 void BGSQueuedObjectInitialLoad_Cancel(unsigned __int64 auiArg0)
 {
-	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock(auiArg0 + 0x18, 0);
+	BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(auiArg0 + 0x18, 0);
 }
 }   // namespace ns_BGSQueuedObjectInitialLoad_Cancel
 

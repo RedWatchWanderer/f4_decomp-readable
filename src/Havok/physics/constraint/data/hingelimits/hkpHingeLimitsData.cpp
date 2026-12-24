@@ -8,7 +8,7 @@
 
 // @f4 0x14192cb80
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkpHingeLimitsData_ctor_void {
+namespace ns_hkpHingeLimitsData_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -532,7 +532,7 @@ hkpHingeLimitsData::hkpHingeLimitsData()
     m_atoms.m_angLimit.m_maxAngle = 3.14159265358979f;
     m_atoms.m_angLimit.m_angularLimitsTauFactor = 1.0f;
 }
-}   // namespace ns_hkpHingeLimitsData_ctor_void
+}   // namespace ns_hkpHingeLimitsData_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14192cc40

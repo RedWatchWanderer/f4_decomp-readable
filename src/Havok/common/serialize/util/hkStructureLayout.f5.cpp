@@ -23,9 +23,9 @@ public:
 };
 
 extern "C" hkClass* hkClassMember_getStructClass(const hkClassMember* m);
-extern "C" hkClass* hkClass_getParent_hkClass(hkClass* c);
+extern "C" hkClass* hkClass_getParent(hkClass* c);
 extern "C" int hkClass_getNumDeclaredMembers(const hkClass* c);
-extern "C" int getLayoutAlignment_hkStructureLayout(const hkClassMember* m, int type, int bytesInPtr);
+extern "C" int getLayoutAlignment(const hkClassMember* m, int type, int bytesInPtr);
 extern "C" void s_setOffset(const hkClassMember* m, int offset);
 extern "C" void hkClass_setObjectSize(hkClass* c, int size);
 
@@ -54,7 +54,7 @@ extern "C" void retargetClassInplace(hkClass* klass, const hkStructureLayout::La
 
     hkArray<hkClass*, hkContainerTempAllocator> hierarchy;
     hierarchy.reserve(16);
-    for (hkClass* c = klass; c != 0; c = hkClass_getParent_hkClass(c)) {
+    for (hkClass* c = klass; c != 0; c = hkClass_getParent(c)) {
         hkClass* tmp = c;
         hierarchy.insertAt(0, tmp);
     }
@@ -76,7 +76,7 @@ extern "C" void retargetClassInplace(hkClass* klass, const hkStructureLayout::La
             if (offset == 0 && hi != 0 && rules->m_emptyBaseClassOptimization == 0) {
                 offset = 1;
             }
-            int align = getLayoutAlignment_hkStructureLayout(&m, m.getType(), rules->m_bytesInPointer);
+            int align = getLayoutAlignment(&m, m.getType(), rules->m_bytesInPointer);
             if (align > maxAlign) {
                 maxAlign = align;
             }

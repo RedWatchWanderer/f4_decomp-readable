@@ -8,7 +8,7 @@
 #include "Setting.h"
 
 // @f4 0x140a65800
-namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent_BSTEventSource_HUDNotificationEvent {
+namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent {
 // What an event sink tells its source after an event.  src: PC_PDB_2019 (BSEventNotifyControl)
 enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
@@ -76,8 +76,8 @@ struct Unknown_Captures {
 class Unknown_NotificationArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // ForEachReverse<lambda> and Add<HUDNotificationEvent>.  src: PC_PDB_2019 0x140a68d70, f4decomp_symbols.json 0x140a67da0
-    void BSTArray_ForEachReverse_lambda_f971ccf4(const Unknown_Captures& arFunctor);
-    uint32_t BSTArray_Add_HUDNotificationsModel(HUDNotificationEvent aItem);
+    void BSTArray_ForEachReverse_nsHUDTypes(const Unknown_Captures& arFunctor);
+    uint32_t BSTArray_Add_NotificationInfo(HUDNotificationEvent aItem);
 };
 
 // A BSTArray<HUDModeType> on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
@@ -130,14 +130,14 @@ BSEventNotifyControl HUDNotificationsModel::ProcessEvent(const HUDNotificationEv
     bool bHandled = false;
     if (nsHUDNotifications::IsObjectiveNotification(arEvent.MessageType)) {
         Unknown_Captures captures = { this, &arEvent, &bHandled };
-        NotificationsA.BSTArray_ForEachReverse_lambda_f971ccf4(captures);
+        NotificationsA.BSTArray_ForEachReverse_nsHUDTypes(captures);
     }
     if (!bHandled) {
-        NotificationsA.BSTArray_Add_HUDNotificationsModel(arEvent);
+        NotificationsA.BSTArray_Add_NotificationInfo(arEvent);
     }
     return BSEventNotify_Continue;
 }
-}   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent_BSTEventSource_HUDNotificationEvent
+}   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDNotificationEvent
 
 // @f4 0x140a66380
 namespace ns_HUDNotificationsModel_UpdateLocationVignette {
@@ -441,7 +441,7 @@ void HUDNotificationsModel::ClearSyncedXPUpdate()
 }   // namespace ns_HUDNotificationsModel_ClearSyncedXPUpdate
 
 // @f4 0x140a67da0
-namespace ns_BSTArray_Add_HUDNotificationsModel {
+namespace ns_BSTArray_Add_NotificationInfo {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -554,7 +554,7 @@ public:
     // Appends an item built from the argument and returns its index, or -1 when the array could not grow.
     // src: PC_PDB_2019 0x140a67da0 (BSTArray<nsHUDTypes::NotificationInfo>::Add<HUDNotificationEvent>)
     template <class A>
-    uint32_t BSTArray_Add_HUDNotificationsModel(A aP0)
+    uint32_t BSTArray_Add_NotificationInfo(A aP0)
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -568,11 +568,11 @@ public:
     }
 };
 
-template uint32_t Unknown_Array<nsHUDTypes::NotificationInfo>::BSTArray_Add_HUDNotificationsModel<HUDNotificationEvent>(HUDNotificationEvent aP0);
-}   // namespace ns_BSTArray_Add_HUDNotificationsModel
+template uint32_t Unknown_Array<nsHUDTypes::NotificationInfo>::BSTArray_Add_NotificationInfo<HUDNotificationEvent>(HUDNotificationEvent aP0);
+}   // namespace ns_BSTArray_Add_NotificationInfo
 
 // @f4 0x140a67e80
-namespace ns_BSTArray_Add_HUDNotificationsModel_2 {
+namespace ns_BSTArray_Add_ObjectiveData {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -669,7 +669,7 @@ public:
     // Appends an item built from the argument and returns its index, or -1 when the array could not grow.
     // src: PC_PDB_2019 0x140a67e80 (BSTArray<nsHUDTypes::ObjectiveData>::Add<HUDNotificationEvent>)
     template <class A>
-    uint32_t BSTArray_Add_HUDNotificationsModel_2(A aP0)
+    uint32_t BSTArray_Add_ObjectiveData(A aP0)
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -683,12 +683,12 @@ public:
     }
 };
 
-template uint32_t Unknown_Array<nsHUDTypes::ObjectiveData>::BSTArray_Add_HUDNotificationsModel_2<HUDNotificationEvent>(HUDNotificationEvent aP0);
+template uint32_t Unknown_Array<nsHUDTypes::ObjectiveData>::BSTArray_Add_ObjectiveData<HUDNotificationEvent>(HUDNotificationEvent aP0);
 
-}   // namespace ns_BSTArray_Add_HUDNotificationsModel_2
+}   // namespace ns_BSTArray_Add_ObjectiveData
 
 // @f4 0x140a68450
-namespace ns_BSTArray_ConstructItems_HUDNotificationsModel {
+namespace ns_BSTArray_ConstructItems_NotificationInfo {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -718,13 +718,13 @@ struct ScriptParam {
 void nsHUDTypes_NotificationInfo_ctor(ScriptParam* dest, const ScriptParam& source);
 
 struct ParamArray {
-    void BSTArray_ConstructItems_u_int_u_int_HUDNotificationEvent(uint32_t start, uint32_t count, ScriptParam& value);
+    void BSTArray_ConstructItems_nsHUDTypes(uint32_t start, uint32_t count, ScriptParam& value);
 
     ScriptParam* data;
 };
 
 // Copies value into count slots from start, then destroys the by-value argument.
-void ParamArray::BSTArray_ConstructItems_u_int_u_int_HUDNotificationEvent(uint32_t start, uint32_t count, ScriptParam& value) {
+void ParamArray::BSTArray_ConstructItems_nsHUDTypes(uint32_t start, uint32_t count, ScriptParam& value) {
     ScriptParam* item = &data[start];
     if (count) {
         uint64_t remaining = count;
@@ -737,7 +737,7 @@ void ParamArray::BSTArray_ConstructItems_u_int_u_int_HUDNotificationEvent(uint32
     }
     value.~ScriptParam();
 }
-}   // namespace ns_BSTArray_ConstructItems_HUDNotificationsModel
+}   // namespace ns_BSTArray_ConstructItems_NotificationInfo
 
 // @f4 0x140a6b6f0
 namespace ns_BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor {
@@ -764,7 +764,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDNotificationEvent>* BSTSingletonSDMBase_pinstanceS_193;
+extern BSTGlobalEvent::EventSource<HUDNotificationEvent>* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -806,7 +806,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_193 = static_cast<BSTGlobalEvent::EventSource<HUDNotificationEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = static_cast<BSTGlobalEvent::EventSource<HUDNotificationEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -816,7 +816,7 @@ BSTGlobalEvent::EventSource<HUDNotificationEvent>::EventSource(void* manager) {
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor
 
 // @f4 0x140a6b7a0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel {
+namespace ns_BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -841,7 +841,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective> >* BSTSingletonSDMBase_pinstanceS_199;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -883,17 +883,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_199 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDObjective> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective
 
 // @f4 0x140a6b850
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -918,7 +918,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_196;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -960,17 +960,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_196 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDNotificationDisplayEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationDisplayEvent
 
 // @f4 0x140a6b900
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_3 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -995,7 +995,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_195;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1037,17 +1037,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_195 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_3
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDObjectiveDisplayEvent
 
 // @f4 0x140a6b9b0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1072,7 +1072,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* BSTSingletonSDMBase_pinstanceS_194;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1114,17 +1114,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_194 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_4
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDTutorialTextEvent
 
 // @f4 0x140a6ba60
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_5 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -1149,7 +1149,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent> >* BSTSingletonSDMBase_pinstanceS_197;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1191,14 +1191,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_197 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingExperienceEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDNotificationsModel_5
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingExperienceEvent
 
 // @f4 0x140a6bb10
 namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDObjective_ctor {
@@ -1225,7 +1225,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>* BSTSingletonSDMBase_pinstanceS_198;
+extern BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1267,7 +1267,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_198 = static_cast<BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective = static_cast<BSTGlobalEvent::EventSource<CanDisplayNextHUDObjective>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1301,7 +1301,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>* BSTSingletonSDMBase_pinstanceS_192;
+extern BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>* BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1343,7 +1343,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_192 = static_cast<BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent = static_cast<BSTGlobalEvent::EventSource<HUDExperienceUpdateEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1377,7 +1377,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>* BSTSingletonSDMBase_pinstanceS_202;
+extern BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1419,7 +1419,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_202 = static_cast<BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent = static_cast<BSTGlobalEvent::EventSource<HUDNotificationDisplayEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1453,7 +1453,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>* BSTSingletonSDMBase_pinstanceS_201;
+extern BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1495,7 +1495,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_201 = static_cast<BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent = static_cast<BSTGlobalEvent::EventSource<HUDObjectiveDisplayEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1529,7 +1529,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDTutorialTextEvent>* BSTSingletonSDMBase_pinstanceS_200;
+extern BSTGlobalEvent::EventSource<HUDTutorialTextEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1571,7 +1571,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_200 = static_cast<BSTGlobalEvent::EventSource<HUDTutorialTextEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent = static_cast<BSTGlobalEvent::EventSource<HUDTutorialTextEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1605,7 +1605,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ShowingExperienceEvent>* BSTSingletonSDMBase_pinstanceS_203;
+extern BSTGlobalEvent::EventSource<ShowingExperienceEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -1647,7 +1647,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_203 = static_cast<BSTGlobalEvent::EventSource<ShowingExperienceEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent = static_cast<BSTGlobalEvent::EventSource<ShowingExperienceEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -1726,9 +1726,9 @@ struct ValueRequestEventSourceLayout
 	void* m_sinks;
 };
 
-extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_196;
+extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent;
 
-void BSTEventSource_UnregisterSink_HUDNotificationsModel_2(void* a_sinks, void* a_sink);
+void BSTEventSource_UnregisterSink_HUDNotificationDisplayEvent(void* a_sinks, void* a_sink);
 void BSTValueEventSource_HUDNotificationDisplayEvent_ClearValue(void* a_source);
 
 // A value event source: answers value requests for T with the value it holds (the lock after the value).
@@ -1748,8 +1748,8 @@ public:
 template <>
 BSTValueEventSource<HUDNotificationDisplayEvent>::~BSTValueEventSource()
 {
-	if (BSTSingletonSDMBase_pinstanceS_196)
-		BSTEventSource_UnregisterSink_HUDNotificationsModel_2(&BSTSingletonSDMBase_pinstanceS_196->m_sinks, this);
+	if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent)
+		BSTEventSource_UnregisterSink_HUDNotificationDisplayEvent(&BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDNotificationDisplayEvent->m_sinks, this);
 	BSTValueEventSource_HUDNotificationDisplayEvent_ClearValue(this);
 }
 }   // namespace ns_BSTValueEventSource_HUDNotificationDisplayEvent_dtor
@@ -1826,25 +1826,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -1933,14 +1933,14 @@ public:
 };
 
 // The global source of value requests for HUDObjectiveDisplayEvent, when it exists.  src: reasoned
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_195;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
 
 // Stops answering requests and announces that the value is gone.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSource<HUDObjectiveDisplayEvent>::~BSTValueEventSource()
 {
-    if (BSTSingletonSDMBase_pinstanceS_195) {
-        BSTSingletonSDMBase_pinstanceS_195->source.UnregisterSink(this);
+    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent) {
+        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent->source.UnregisterSink(this);
     }
     ClearValue();
 }
@@ -2205,12 +2205,12 @@ class BSTValueRequestEvent
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >'s singleton pointer
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_195;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >* BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDObjectiveDisplayEvent> >::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_195;
+    return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDObjectiveDisplayEvent;
 }
 
 template <class Event>
@@ -2369,12 +2369,12 @@ class BSTValueRequestEvent
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >'s singleton pointer
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* BSTSingletonSDMBase_pinstanceS_163;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;
 
 template <>
 inline BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >* BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_163;
+    return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;
 }
 
 template <class Event>
@@ -2533,12 +2533,12 @@ class BSTValueRequestEvent
 };
 
 // BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >'s singleton pointer
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* BSTSingletonSDMBase_pinstanceS_194;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >* BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDTutorialTextEvent> >::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_194;
+    return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDTutorialTextEvent;
 }
 
 template <class Event>
@@ -2613,11 +2613,11 @@ namespace BSTGlobalEvent
 	};
 }
 
-extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* BSTSingletonSDMBase_pinstanceS_153;
-extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_53;
-extern char* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
+extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent> BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent;
+extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-struct Event_140a6f7e0
+struct LocalEvent
 {
 	uint32_t a;
 	uint32_t b;
@@ -2625,7 +2625,7 @@ struct Event_140a6f7e0
 	bool d;
 };
 
-void BSTEventSource_ExperienceMeterDisplayEvent_Notify(void* sinks, Event_140a6f7e0* ev);
+void BSTEventSource_ExperienceMeterDisplayEvent_Notify(void* sinks, LocalEvent* ev);
 
 struct Meter
 {
@@ -2642,10 +2642,10 @@ struct Meter
 
 static BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* GetSource()
 {
-	BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* src = BSTSingletonSDMBase_pinstanceS_153;
+	BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>* src = BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
 	if (!src) {
-		src = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_53) BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
-		BSTSingletonSDMBase_pinstanceS_153 = src;
+		src = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ExperienceMeterDisplayEvent) BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
+		BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = src;
 	}
 	return src;
 }
@@ -2654,14 +2654,14 @@ void Meter::BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent()
 {
 	BSAutoLock guard(&lock);
 	if (active) {
-		Event_140a6f7e0 ev;
+		LocalEvent ev;
 		ev.a = a;
 		ev.b = b;
 		ev.c = c;
 		ev.d = true;
 		BSTEventSource_ExperienceMeterDisplayEvent_Notify(GetSource()->sinks, &ev);
 	} else {
-		Event_140a6f7e0 ev;
+		LocalEvent ev;
 		ev.d = false;
 		BSTEventSource_ExperienceMeterDisplayEvent_Notify(GetSource()->sinks, &ev);
 	}
@@ -2750,11 +2750,11 @@ public:
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -2907,25 +2907,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3173,25 +3173,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3349,25 +3349,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3798,25 +3798,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -3970,25 +3970,25 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
-    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_BSFixedString(other); }
+    BSFixedStringCS(BSFixedStringCS& other) { BSFixedStringCS_ctor_2(other); }
     ~BSFixedStringCS() { BSFixedStringCS_dtor(); }
-    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign_BSFixedString(other); }
+    BSFixedStringCS& operator=(BSFixedStringCS& other) { return BSFixedStringCS_operator_assign(other); }
 
     // BSFixedStringCS::operator=(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCS& BSFixedStringCS_operator_assign_BSFixedString(BSFixedStringCS& other);
+    BSFixedStringCS& BSFixedStringCS_operator_assign(BSFixedStringCS& other);
 
     // BSFixedStringCS::BSFixedStringCS(BSFixedStringCS&)  // src: modding community (Buffout 4 PDB)
-    void BSFixedStringCS_ctor_BSFixedString(BSFixedStringCS& other);
+    void BSFixedStringCS_ctor_2(BSFixedStringCS& other);
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
@@ -4136,11 +4136,11 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
     bool operator==(const BSFixedString& other) const { return data == other.data; }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };
@@ -4276,11 +4276,11 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign_BSFixedString(other); }
+    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
     bool operator==(const BSFixedString& other) const { return data == other.data; }
 
     // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign_BSFixedString(const BSFixedString& other);
+    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
 
     void* data;
 };

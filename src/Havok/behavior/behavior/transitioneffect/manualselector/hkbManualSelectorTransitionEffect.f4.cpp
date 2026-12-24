@@ -107,7 +107,7 @@ hkbManualSelectorTransitionEffect::~hkbManualSelectorTransitionEffect() {
 
 // @f4 0x141eee610
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbManualSelectorTransitionEffect_ctor_hkbManualSelectorTransitionEffect {
+namespace ns_hkbManualSelectorTransitionEffect_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -303,7 +303,7 @@ hkbManualSelectorTransitionEffect::hkbManualSelectorTransitionEffect(const hkbMa
             m_transitionEffects[i]->addReference();
     }
 }
-}   // namespace ns_hkbManualSelectorTransitionEffect_ctor_hkbManualSelectorTransitionEffect
+}   // namespace ns_hkbManualSelectorTransitionEffect_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141eeeca0

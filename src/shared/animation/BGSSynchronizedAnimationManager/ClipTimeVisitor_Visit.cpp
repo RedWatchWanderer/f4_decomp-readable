@@ -17,7 +17,7 @@ struct SubgraphIdentifier {
     unsigned __int64 value;
 };
 
-void SubgraphIdentifier_ctor_void(SubgraphIdentifier* identifier) throw();
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* identifier) throw();
 
 class hkbCharacter;
 class hkbBehaviorGraph;
@@ -89,7 +89,7 @@ public:
     bool GetClipInformation(const SubgraphIdentifier&, const BSFixedString&, AnimationClipData&) const throw();
 };
 
-extern "C" AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_18;
+extern "C" AnimationClipDataSingleton* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 namespace AnimationSystemUtils {
 struct UtilsClipData {
@@ -150,10 +150,10 @@ BSAnimGraphVisit::BSVisitControl ClipTimeVisitor::Visit(hkbNode* apNode) throw()
             if (pClip->m_animationControl) {
                 pContext->m_behavior = apNode->m_nodeInfo->m_behavior;
                 SubgraphIdentifier identifier;
-                SubgraphIdentifier_ctor_void(&identifier);
+                SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
                 BSBehaviorGraphSwapUtils::GetIDForContext(*pContext, identifier);
                 AnimationClipDataSingleton::AnimationClipData clipData;
-                AnimationClipDataSingleton* pSingleton = BSTSingletonSDMBase_pinstanceS_18;
+                AnimationClipDataSingleton* pSingleton = BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
                 if (pSingleton->GetClipInformation(identifier,
                         BSFixedString(GetStringBytes(apNode->m_name)), clipData))
                     pClipDataA->Add(clipData.pClipData, clipData.pAnimData, 1.0f, 1.0f,

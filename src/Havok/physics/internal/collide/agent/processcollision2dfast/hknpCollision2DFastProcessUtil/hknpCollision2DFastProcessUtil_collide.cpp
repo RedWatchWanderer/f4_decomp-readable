@@ -57,8 +57,8 @@ static __forceinline int hknpCollision2DFastProcessUtil_calcAttachedPointIndex(i
     }
 }
 
-extern const hkVector4f hknpFullManifoldUtil_onePlusEpsilon_hknpCollision2DFastProcessUtil;   // hknpFullManifoldUtil_onePlusEpsilon: upper clamp of the entry fractions
-extern const hkVector4f hknpFullManifoldUtil_minusEpsilon_hknpCollision2DFastProcessUtil;   // hknpFullManifoldUtil_minusEpsilon: lower clamp of the exit fractions
+extern const hkVector4f hknpFullManifoldUtil_onePlusEpsilon;   // hknpFullManifoldUtil_onePlusEpsilon: upper clamp of the entry fractions
+extern const hkVector4f hknpFullManifoldUtil_minusEpsilon;   // hknpFullManifoldUtil_minusEpsilon: lower clamp of the exit fractions
 extern const hkVector4f hknpFullManifoldUtil_QuadRealEdgeDistance;   // hknpFullManifoldUtil::QuadRealEdgeDistance
 
 // src: PC_PDB_2019 (hknpfullmanifoldutil.inl:183-197, computeMinMax, 0x1419134d0)
@@ -176,8 +176,8 @@ __forceinline void hknpFullManifoldUtil::faceFaceIntersect_2D_4(hknpManifoldUtil
     hkVector4f minDistA;
     computeMinMax4(vertsA, vertsB, edgesA, edgeDirectionsB4, minFractions, maxFractions, minDistA);
 
-    const hkVector4f onePlusEps = hknpFullManifoldUtil_onePlusEpsilon_hknpCollision2DFastProcessUtil;
-    const hkVector4f minusEps = hknpFullManifoldUtil_minusEpsilon_hknpCollision2DFastProcessUtil;
+    const hkVector4f onePlusEps = hknpFullManifoldUtil_onePlusEpsilon;
+    const hkVector4f minusEps = hknpFullManifoldUtil_minusEpsilon;
     minFractions.setMin(minFractions, onePlusEps);
     maxFractions.setMax(maxFractions, minusEps);
 
@@ -340,8 +340,8 @@ __forceinline void hknpFullManifoldUtil::faceFaceIntersect_2D(hknpManifoldUtilVe
             while (i_div4 < numVerticesA_div4);
         }
 
-        const hkVector4f onePlusEps = hknpFullManifoldUtil_onePlusEpsilon_hknpCollision2DFastProcessUtil;
-        const hkVector4f minusEps = hknpFullManifoldUtil_minusEpsilon_hknpCollision2DFastProcessUtil;
+        const hkVector4f onePlusEps = hknpFullManifoldUtil_onePlusEpsilon;
+        const hkVector4f minusEps = hknpFullManifoldUtil_minusEpsilon;
         minFractions.setMin(minFractions, onePlusEps);
         maxFractions.setMax(maxFractions, minusEps);
 
@@ -1069,14 +1069,14 @@ static __forceinline void hknpCollision2DFastProcessUtil_setFaceIndices(hknpGskC
 	}
 }
 
-extern const hkUint8 hkMath_g_popcount_table8_2[256];   // hkMath_g_popcount_table8 (hkmathfuncs.h:1086)
+extern const hkUint8 hkMath_g_popcount_table8[256];   // hkMath_g_popcount_table8 (hkmathfuncs.h:1086)
 
 // src: PC_PDB_2019 (hkMath::countBitsSet8, hkmathfuncs.h:1086, sig int (int))
 namespace hkMath
 {
 	__forceinline static int __cdecl countBitsSet8(int v)
 	{
-		return hkMath_g_popcount_table8_2[v];
+		return hkMath_g_popcount_table8[v];
 	}
 }
 

@@ -68,7 +68,7 @@ public:
 
     void bnet_BaseHttpRequest_AddBNETorBEAMKey();
     void bnet_BaseHttpRequest_AddFingerprint();
-    void bnet_BaseHttpRequest_AddUserToken_bnet_User(const RequestOptions* apOptions);
+    void bnet_BaseHttpRequest_AddUserToken_User(const RequestOptions* apOptions);
     void bnet_BaseHttpRequest_AddBEAMPlatform();
 };
 
@@ -78,7 +78,7 @@ IsAccountLinkableRequest::IsAccountLinkableRequest(const void* apContext, const 
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey();
     bnet_BaseHttpRequest_AddFingerprint();
-    bnet_BaseHttpRequest_AddUserToken_bnet_User(apOptions);
+    bnet_BaseHttpRequest_AddUserToken_User(apOptions);
     bnet_BaseHttpRequest_AddBEAMPlatform();
 }
 
@@ -123,7 +123,7 @@ struct BNetJsonVal {
     uint64_t f0;
     uint64_t f8;
     BNetJsonVal() : f0(0), f8(0) {}
-    BNetParsed bnet_JsonSubString_str_3() throw(...);
+    BNetParsed bnet_JsonSubString_str() throw(...);
 };
 
 struct BNetResponseData {
@@ -153,24 +153,24 @@ struct BNetHandler {
 };
 
 extern "C" {
-void __fastcall bnet_HttpRequest_SetResponseInfo_9(BNetHandler* self, BNetHttpResponse* resp);
+void __fastcall bnet_HttpRequest_SetResponseInfo_bool(BNetHandler* self, BNetHttpResponse* resp);
 uint32_t __fastcall bnet_HttpResponse_GetCode(BNetHttpResponse* resp);
 uint64_t __fastcall bnet_StatusCodeToUslError(uint32_t status, uint32_t sub);
 bool __fastcall bnet_HttpResponse_HasError(BNetHttpResponse* resp);
 void* __fastcall bnet_HttpResponse_GetData(BNetHttpResponse* resp);
 int __fastcall bnet_ElementNode_GetBool(void* json, const char* key, uint8_t* outBool);
 int __fastcall bnet_ElementNode_GetString(void* json, const char* key, BNetJsonVal* outVal);
-void __fastcall bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(BNetResultPtr* out, BNetResponseData** src) throw(...);
+void __fastcall bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(BNetResultPtr* out, BNetResponseData** src) throw(...);
 }
 
 inline BNetResultPtr::BNetResultPtr(const BNetResultPtr& other) {
-    bnet_impl_UniquePtrFactory_StaticCast_bnet_UniquePtr_bnet_Callback_bool_bnet_HttpResponseInfo(this, (BNetResponseData**)&other);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_bool(this, (BNetResponseData**)&other);
 }
 
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
 // src: reasoned name
 BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
-    bnet_HttpRequest_SetResponseInfo_9(this, resp);
+    bnet_HttpRequest_SetResponseInfo_bool(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);
     uint64_t errCode = bnet_StatusCodeToUslError(status, sub);
@@ -189,7 +189,7 @@ BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
 
     BNetJsonVal val;
     if (bnet_ElementNode_GetString(bnet_HttpResponse_GetData(resp), "message", &val) == 0) {
-        this->LogError(val.bnet_JsonSubString_str_3().CStr());
+        this->LogError(val.bnet_JsonSubString_str().CStr());
     }
 
     BNetResponseData* res = this->result;

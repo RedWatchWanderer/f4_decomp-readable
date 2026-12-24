@@ -5,7 +5,7 @@
 
 // @f4 0x140affb60
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BSTArray_ConditionalRemove_lambda_43a0c523_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_43a0c523 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSContainer
@@ -165,7 +165,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& auiHandleID) const;
 };
 
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;   // the inventory interface singleton
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // the inventory interface singleton
 
 // The lambda that takes a stack out of the entries showing an inventory item; entries left without stacks are removed.
 class lambda_43a0c523f7231f874fb6efc64b264a3c
@@ -173,7 +173,7 @@ class lambda_43a0c523f7231f874fb6efc64b264a3c
 public:
     BSContainer::ForEachResult operator()(InventoryUserUIInterfaceEntry& arEntry, bool& rbRemove) const
     {
-        if (BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.invHandle.uiID) == pItem)
+        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.invHandle.uiID) == pItem)
         {
             arEntry.RemoveStackID(*puiStackID);
             rbRemove = arEntry.stackIndex.size == 0;
@@ -212,5 +212,5 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 }
 
 template void BSTArray<InventoryUserUIInterfaceEntry>::ConditionalRemove<lambda_43a0c523f7231f874fb6efc64b264a3c>(const lambda_43a0c523f7231f874fb6efc64b264a3c& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_43a0c523_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_43a0c523
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

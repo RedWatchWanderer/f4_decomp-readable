@@ -258,7 +258,7 @@ void hkbSequence::setInternalState(const hkReferencedObject& internalStateIn)
 }   // namespace ns_hkbSequence_setInternalState
 
 // @f4 0x141a7ab50
-namespace ns_hkbSequenceInternalState_operator_new_u_int64 {
+namespace ns_hkbSequenceInternalState_operator_new {
 // src: PC_PDB_2019 0x141a7ab50
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -285,7 +285,7 @@ void* hkbSequenceInternalState::operator new(unsigned __int64 nbytes) {
     hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     return router->m_heap->blockAlloc(static_cast<int>(nbytes));
 }
-}   // namespace ns_hkbSequenceInternalState_operator_new_u_int64
+}   // namespace ns_hkbSequenceInternalState_operator_new
 
 // @f4 0x141a7ab80
 namespace ns_hkbSequenceInternalState_operator_delete {

@@ -10,13 +10,13 @@
 
 // @f4 0x140c77730
 namespace ns_NonActorMagicCaster_Manager_Add {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern BSSpinLock ListDataLock;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -28,7 +28,7 @@ struct Key
 };
 
 Key* TESObjectREFR_GetHandle(Source* source, Key* out) throw();
-void AddUnique_Workshop_2(void* table, Key* key) throw();
+void AddUnique_BSPointerHandle_TESObjectREFR(void* table, Key* key) throw();
 
 struct Owner
 {
@@ -45,7 +45,7 @@ void Owner::NonActorMagicCaster_Manager_Add(Source* source)
     {
         ListDataLock.Lock();
         Key key;
-        AddUnique_Workshop_2(table, TESObjectREFR_GetHandle(source, &key));
+        AddUnique_BSPointerHandle_TESObjectREFR(table, TESObjectREFR_GetHandle(source, &key));
         ListDataLock.Unlock();
     }
 }
@@ -58,7 +58,7 @@ class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > ObjectRefHandle;   // src: reasoned (short name for the PDB handle type)
 
 // the thread's memory-context word (.tls offset 0x9c0); the symbol map has no name for it
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // the managers' lock; the symbol map has no name for it
 extern BSSpinLock ListDataLock;
 
@@ -67,8 +67,8 @@ void* TESObjectREFR_GetHandle(TESObjectREFR* ref, ObjectRefHandle* out);
 
 // sets the thread's memory context for a scope and puts the old one back at exit
 struct MemoryContextScope {   // src: reasoned (save/set/restore of the context word)
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -268,11 +268,11 @@ public:
   }
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned previous;
-  MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 namespace BSJobs {
@@ -289,7 +289,7 @@ public:
 
 extern bool TESObjectREFR_GetRefPersists(const TESObjectREFR *self);
 extern bool TESObjectREFR_IsCellAttached(const TESObjectREFR *self);
-extern void UpdateNonActorMagicCasterJob_void(void *apData);
+extern void UpdateNonActorMagicCasterJob(void *apData);
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern float appTimer_fDelta;
 extern BSSpinLock ListDataLock;
@@ -317,7 +317,7 @@ struct CasterUpdater {
     if (spCaster != 0) {
       if ((!spCaster->GetFlag(5) || TESObjectREFR_GetRefPersists(spCaster)) && TESObjectREFR_IsCellAttached(spCaster)) {
         if (rpJobList)
-          rpJobList->AddJob(UpdateNonActorMagicCasterJob_void, reinterpret_cast<void *>(static_cast<unsigned __int64>(aHandle.iBits)), 0);
+          rpJobList->AddJob(UpdateNonActorMagicCasterJob, reinterpret_cast<void *>(static_cast<unsigned __int64>(aHandle.iBits)), 0);
         else
           TaskQueueInterface_pInstance->QueueNonActorMagicCasterUpdate(*spCaster, rfSecondsElapsed);
       }
@@ -675,11 +675,11 @@ class NonActorMagicCaster : public ExtraMagicCaster {
 extern float appTimer_fDelta;
 
 // `anonymous namespace'::UpdateNonActorMagicCasterJob.  src: PC_PDB_2019 0x140c77b50
-void UpdateNonActorMagicCasterJob_void(void* apData);
+void UpdateNonActorMagicCasterJob(void* apData);
 
 // Updates the magic caster of the reference whose handle is the job's data, if the reference is loaded.
 // src: PC_PDB_2019 0x140c77b50 (`anonymous namespace'::UpdateNonActorMagicCasterJob)
-void UpdateNonActorMagicCasterJob_void(void* apData)
+void UpdateNonActorMagicCasterJob(void* apData)
 {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hcasterRef;
     hcasterRef.iBits = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(apData));
@@ -695,7 +695,7 @@ void UpdateNonActorMagicCasterJob_void(void* apData)
 }   // namespace ns_UpdateNonActorMagicCasterJob
 
 // @f4 0x140c77c70
-namespace ns_lambda_ada12217_operator_call {
+namespace ns_NonActorMagicCaster_lambda_ada12217_operator_call {
 class HandleManager;
 
 class BSHandleRefObject : public NiRefObject
@@ -833,7 +833,7 @@ public:
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 bool TESObjectREFR_GetRefPersists(TESObjectREFR*);  // TESObjectREFR::GetPersistFlagValue
 bool TESObjectREFR_IsCellAttached(TESObjectREFR*);  // TESObjectREFR::IsCellAttached
-void UpdateNonActorMagicCasterJob_void(void*);
+void UpdateNonActorMagicCasterJob(void*);
 
 namespace BSContainer
 {
@@ -858,16 +858,16 @@ BSContainer::ForEachResult lambda_ada1221760370fee7fc2d726353515a2::operator()(
     if (ref && (!ref->IsDeleted() || TESObjectREFR_GetRefPersists(ref)) && TESObjectREFR_IsCellAttached(ref))
     {
         if (jobList)
-            jobList->AddJob(UpdateNonActorMagicCasterJob_void, reinterpret_cast<void*>(uintptr_t(arhItem.iHandle)), 0);
+            jobList->AddJob(UpdateNonActorMagicCasterJob, reinterpret_cast<void*>(uintptr_t(arhItem.iHandle)), 0);
         else
             TaskQueueInterface_pInstance->QueueNonActorMagicCasterUpdate(*ref, deltaTime);
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_ada12217_operator_call
+}   // namespace ns_NonActorMagicCaster_lambda_ada12217_operator_call
 
 // @f4 0x140c780d0
-namespace ns_BSTArray_ConditionalRemove_lambda_78559810_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_78559810 {
 class TESObjectREFR;  // src: PC_PDB_2019 0x140c780d0
 
 // src: PC_PDB_2019 0x140c780d0
@@ -951,4 +951,4 @@ void BSTArray<ReferenceHandle, BSTArrayHeapAllocator>::ConditionalRemove(
         result = aFunctor(*it);
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_78559810_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_78559810

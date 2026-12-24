@@ -22,7 +22,7 @@ public:
   void UnlockWrite();
 };
 extern BSReadWriteLock MetaMapLock;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &, unsigned, unsigned);
 }
@@ -69,19 +69,19 @@ template <class T> struct ScatterTable {
 };
 extern ScatterTable<SpecialRefMetaData> BGSLocation_MetaDataMap_at_8;
 extern ScatterTable<PairArray *> BGSLocation_LocLinkMap_at_8;
-extern bool BSTScatterTableKernel_SetAt_BGSLocation_3(void *, void *, unsigned, unsigned const &,
+extern bool BSTScatterTableKernel_SetAt_SpecialRefMetaData_NoOpPreviousValueFunctor(void *, void *, unsigned, unsigned const &,
                           SpecialRefMetaData const &, void *);
-extern void BSTScatterTableBase_Rehash_BGSLocation_3(void *);
-extern void BSTScatterTableBase_Rehash_BGSLocation(void *);
+extern void BSTScatterTableBase_Rehash_SpecialRefMetaData(void *);
+extern void BSTScatterTableBase_Rehash_BSTArray_BSTTuple(void *);
 extern "C" __declspec(dllimport) int __cdecl
 memcpy_s(void *, size_t, const void *, size_t) throw();
 
 struct ScopedMemoryContext {
   unsigned saved;
-  ScopedMemoryContext(unsigned tag) : saved(etMemContextS_2) {
-    etMemContextS_2 = tag;
+  ScopedMemoryContext(unsigned tag) : saved(etMemContextS) {
+    etMemContextS = tag;
   }
-  ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+  ~ScopedMemoryContext() { etMemContextS = saved; }
 };
 __forceinline bool SetAt(unsigned hash, const unsigned &uikeyID,
                          PairArray *pairs) {
@@ -163,9 +163,9 @@ void BGSLocation::LoadGameStaticData(
       BSCRC32::GenerateCRC(hash, uirefID, 0);
       char handler;
       unsigned bucketHash = hash;
-      while (!BSTScatterTableKernel_SetAt_BGSLocation_3(&BGSLocation_MetaDataMap_at_8, BGSLocation_MetaDataMap_at_8.entries, bucketHash,
+      while (!BSTScatterTableKernel_SetAt_SpecialRefMetaData_NoOpPreviousValueFunctor(&BGSLocation_MetaDataMap_at_8, BGSLocation_MetaDataMap_at_8.entries, bucketHash,
                             uirefID, metadata, &handler))
-        BSTScatterTableBase_Rehash_BGSLocation_3(&BGSLocation_MetaDataMap_at_8);
+        BSTScatterTableBase_Rehash_SpecialRefMetaData(&BGSLocation_MetaDataMap_at_8);
     } while (--remaining);
   }
   MetaMapLock.UnlockWrite();
@@ -187,7 +187,7 @@ void BGSLocation::LoadGameStaticData(
       }
       unsigned hash = Hash(uikeyID);
       while (!SetAt(hash, uikeyID, pairs))
-        BSTScatterTableBase_Rehash_BGSLocation(&BGSLocation_LocLinkMap_at_8);
+        BSTScatterTableBase_Rehash_BSTArray_BSTTuple(&BGSLocation_LocLinkMap_at_8);
 
     } while (--remaining);
   }

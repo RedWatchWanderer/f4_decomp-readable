@@ -17,14 +17,14 @@
 
 // @f4 0x140080160
 namespace ns_BaseExtraList_RemoveAll {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -72,12 +72,12 @@ void BaseExtraList_RemoveAll(List* list, bool destroy)
 
 // @f4 0x140080230
 namespace ns_BaseExtraList_RemoveAllDefault {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -144,7 +144,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
@@ -160,10 +160,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -261,15 +261,15 @@ void ExtraDataList::RemoveAllCopyableExtra(bool abDelete)
 
 // @f4 0x1400809d0
 namespace ns_ExtraDataList_RemoveNonPersistentCellData {
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned saved;
 
 public:
-  explicit MemoryContext(unsigned context) : saved(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit MemoryContext(unsigned context) : saved(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 class BSReadWriteLock {
 public:
@@ -328,8 +328,8 @@ public:
   char mainState[0x25];
   bool bResetGame;
 };
-extern BGSSaveLoadGame *pSaveLoadGame_2;
-extern Main *appMain_2;
+extern BGSSaveLoadGame *pSaveLoadGame;
+extern Main *appMain;
 enum CellExtraType {
   kHavok = 1,
   kCell3D = 2,
@@ -368,7 +368,7 @@ void ExtraDataList::RemoveNonPersistentCellData() {
       remove = false;
       break;
     case kCellDetachTime:
-      remove = pSaveLoadGame_2->TestFlag(1) || appMain_2->bResetGame;
+      remove = pSaveLoadGame->TestFlag(1) || appMain->bResetGame;
       break;
     default:
       remove = true;
@@ -398,16 +398,16 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave
 {
     void Enter(uint32_t context)
     {
-        old = etMemContextS_2;
-        etMemContextS_2 = context;
+        old = etMemContextS;
+        etMemContextS = context;
     }
-    void Restore() { etMemContextS_2 = old; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 
@@ -632,10 +632,10 @@ struct Pair
     void* b;
 };
 
-class TextCopy_BSCurrent_ActionArray_ctor_m128_u_int_u_int : public GameHeap
+class TextCopy_BSCurrent_ActionArray_ctor_m128 : public GameHeap
 {
 public:
-    TextCopy_BSCurrent_ActionArray_ctor_m128_u_int_u_int(void* text, uint32_t used, uint32_t limit) throw();
+    TextCopy_BSCurrent_ActionArray_ctor_m128(void* text, uint32_t used, uint32_t limit) throw();
     uint64_t body[3];
 };
 
@@ -673,7 +673,7 @@ template <class T> static inline T& At(void* p, size_t off)
 
 bool ExtraDataList_IsCopyableExtra(BSExtraData* src);
 BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-void ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* entry);
 
 BSExtraData* ExtraEditorRefMoveData_ctor(void* mem, void* arg);
@@ -681,17 +681,17 @@ BSExtraData* ExtraActivateRef_ctor(void* mem);
 BSExtraData* ExtraReflectedRefs_ctor(void* mem);
 BSExtraData* ExtraReflectorRefs_ctor(void* mem);
 BSExtraData* ExtraKeywords_ctor(void* mem);
-BSExtraData* ExtraInstanceData_ctor_void(void* mem);
-BSExtraData* ExtraCulledBone_ctor_void(void* mem);
+BSExtraData* ExtraInstanceData_ctor_ExtraDataObjects(void* mem);
+BSExtraData* ExtraCulledBone_ctor_ExtraDataList(void* mem);
 BSExtraData* ExtraWaterData_ctor(void* mem, void* arg);
-BSExtraData* ExtraTextDisplayData_ctor_BGSMessage_TESQuest_u_int(void* mem, void* a, void* b, uint32_t c);
+BSExtraData* ExtraTextDisplayData_ctor_BGSMessage(void* mem, void* a, void* b, uint32_t c);
 void* DoorTeleportData_ctor(void* mem);
 void DoorTeleportData_Copy(void* obj, void* from);
 void* MapMarkerData_ctor(void* mem);
 void MapMarkerData_Copy(void* obj, void* from);
 void* MultiBoundMarkerData_ctor(void* mem);
 void MultiBoundMarkerData_Copy(void* obj, void* from);
-void* PatrolRefData_ctor_void(void* mem);
+void* PatrolRefData_ctor_PackageDataPatrol(void* mem);
 void PatrolRefData_Copy(void* obj, void* from);
 void BSCurrent_ActionArray_dtor(void* obj);
 void ExtraActivateRef_Copy(BSExtraData* to, BSExtraData* from);
@@ -701,7 +701,7 @@ void ExtraLitWaterRefs_Copy(BSExtraData* to, BSExtraData* from);
 void ExtraWaterLightRefs_Copy(BSExtraData* to, BSExtraData* from);
 void ExtraKeywords_Copy(BSExtraData* to, BSExtraData* from);
 void ExtraInstanceData_Copy(BSExtraData* to, BSExtraData* from);
-void ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData(BSExtraData* to, BSExtraData* from);
+void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(BSExtraData* to, BSExtraData* from);
 void ExtraCulledBone_AddCulledBone(BSExtraData* to, void** a, void** b);
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(RefNode* node, void* a, void* b);
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_AddTail(RefNode* list, RefNode* from, void* a, void* b);
@@ -1006,7 +1006,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     case 0x8b:
     {
-        ExtraDataList_RemoveExtra_u_char(list, 0x8b);
+        ExtraDataList_RemoveExtra_uchar(list, 0x8b);
         ArrayView<void*>* refs = &At<ArrayView<void*> >(src, 0x18);
         for (void** it = refs->begin(), **last = refs->end(); it != last; ++it)
             ExtraDataList_AddLocationRefType(list, *it);
@@ -1078,7 +1078,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         ExtraDataList_SetRandomTeleportMarker(list, At<void*>(src, 0x18));
         break;
     case 0x50:
-        ExtraDataList_RemoveExtra_u_char(list, 0x50);
+        ExtraDataList_RemoveExtra_uchar(list, 0x50);
         if (At<uint32_t>(src, 0x30) != 0 || At<uint8_t>(src, 0x38) != 0)
         {
             ExtraDataList* target = list;
@@ -1226,7 +1226,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         void* made = 0;
         void* mem = AllocateDefaultAlignedBytes(0x20);
         if (mem)
-            made = PatrolRefData_ctor_void(mem);
+            made = PatrolRefData_ctor_PackageDataPatrol(mem);
         PatrolRefData_Copy(made, At<void*>(src, 0x18));
         ExtraDataList_SetPatrolRefData(list, made);
         break;
@@ -1333,7 +1333,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         break;
     }
     case 0x88:
-        ExtraDataList_RemoveExtra_u_char(list, 0x88);
+        ExtraDataList_RemoveExtra_uchar(list, 0x88);
         for (uint32_t i = 0; i < At<uint32_t>(src, 0x28); ++i)
         {
             Triple* item = &At<Triple*>(src, 0x18)[i];
@@ -1346,7 +1346,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         if (e)
         {
             CopyLinkFields(e, src);
-            ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData(e, src);
+            ExtraTextDisplayData_SetCustomName_ExtraDataObjects(e, src);
             goto merge_flags;
         merge_flags:
             e->flags |= src->flags;
@@ -1356,8 +1356,8 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
             BSExtraData* made = 0;
             void* mem = AllocateDefaultAlignedBytes(0x48);
             if (mem)
-                made = ExtraTextDisplayData_ctor_BGSMessage_TESQuest_u_int(mem, At<void*>(src, 0x20), At<void*>(src, 0x28), At<uint32_t>(src, 0x30));
-            ExtraTextDisplayData_SetCustomName_ExtraTextDisplayData(made, src);
+                made = ExtraTextDisplayData_ctor_BGSMessage(mem, At<void*>(src, 0x20), At<void*>(src, 0x28), At<uint32_t>(src, 0x30));
+            ExtraTextDisplayData_SetCustomName_ExtraDataObjects(made, src);
             made->flags |= src->flags;
             ExtraDataList_AddExtra(list, made);
         }
@@ -1442,7 +1442,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         void* copy = 0;
         if (At<TextData*>(src, 0x20) && At<TextData*>(src, 0x20)->used != 0)
         {
-            copy = new TextCopy_BSCurrent_ActionArray_ctor_m128_u_int_u_int(At<TextData*>(src, 0x20)->c_str(), At<TextData*>(src, 0x20)->length(), 0x400);
+            copy = new TextCopy_BSCurrent_ActionArray_ctor_m128(At<TextData*>(src, 0x20)->c_str(), At<TextData*>(src, 0x20)->length(), 0x400);
         }
         At<void*>(e, 0x20) = copy;
         break;
@@ -1476,7 +1476,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         {
             void* mem = AllocateDefaultAlignedBytes(0x28);
             if (mem)
-                e = ExtraInstanceData_ctor_void(mem);
+                e = ExtraInstanceData_ctor_ExtraDataObjects(mem);
             else
                 e = 0;
             ExtraDataList_AddExtra(list, e);
@@ -1535,7 +1535,7 @@ void ExtraDataList_AddExtraCopy(ExtraDataList* list, BSExtraData* src)
         {
             void* mem = AllocateDefaultAlignedBytes(0x30);
             if (mem)
-                e = ExtraCulledBone_ctor_void(mem);
+                e = ExtraCulledBone_ctor_ExtraDataList(mem);
             else
                 e = 0;
             ExtraDataList_AddExtra(list, e);
@@ -1590,7 +1590,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
@@ -1606,10 +1606,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -1702,13 +1702,13 @@ namespace ns_ExtraDataList_DuplicateExtraListForContainer {
 // data of apCopy that an item keeps when it moves into a container, holding apCopy's lock for reading and this list's
 // lock for writing, with the extra-data memory context set.
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiSaved; }
 
     uint32_t uiSaved;
 };
@@ -1847,7 +1847,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
@@ -1863,10 +1863,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -2116,8 +2116,8 @@ namespace ns_ExtraDataList_SetStartingPositionPtr {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -2247,15 +2247,15 @@ ExtraStartingPosition* ExtraDataList::SetStartingPositionPtr(TESObjectREFR* apOb
 // @f4 0x140086640
 namespace ns_ExtraDataList_SetRadioData {
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit (the
 // game wraps these context switches in a scope object; the name is reasoned).
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -2346,12 +2346,12 @@ void ExtraDataList::SetRadioData(RADIO_DATA* apData)
 // @f4 0x140086740
 namespace ns_ExtraDataList_SetOwnership {
 // The thread's current memory context.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker {
-    explicit MemoryContextTracker(int context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextTracker() { etMemContextS_2 = savedContext; }
+    explicit MemoryContextTracker(int context) : savedContext(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextTracker() { etMemContextS = savedContext; }
 
     int savedContext;
 };
@@ -2457,8 +2457,8 @@ namespace ns_ExtraDataList_SetShouldWear {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -2589,8 +2589,8 @@ namespace ns_ExtraDataList_SetCanNotWear {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -2722,7 +2722,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -2744,8 +2744,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -2825,14 +2825,14 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraTimeLeft_ctor(uint8_t *, float);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140087090
@@ -2881,14 +2881,14 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraSoul_ctor(uint8_t *, uint32_t);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140087230
@@ -2918,12 +2918,12 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
 
 // @f4 0x140087740
 namespace ns_ExtraDataList_EndCreatureAwakeSound {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext_140087740
 {
-    explicit ScopedMemoryContext_140087740(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_140087740() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_140087740(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_140087740() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -2995,12 +2995,12 @@ void ExtraDataList_EndCreatureAwakeSound(ExtraDataList* list)
 // @f4 0x140087ab0
 namespace ns_ExtraDataList_SetPackageStartLocation {
 // The thread's current memory context.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker {
-    explicit MemoryContextTracker(int context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextTracker() { etMemContextS_2 = savedContext; }
+    explicit MemoryContextTracker(int context) : savedContext(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextTracker() { etMemContextS = savedContext; }
 
     int savedContext;
 };
@@ -3095,7 +3095,7 @@ void ExtraDataList::SetPackageStartLocation(TESWorldSpace* apWorld, TESObjectCEL
 // @f4 0x1400881a0
 namespace ns_ExtraDataList_AddToPlayerCrimeList {
 // the per-thread memory context id
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class BSExtraData
 {
@@ -3121,8 +3121,8 @@ public:
 
 struct MemoryContextGuard
 {
-    MemoryContextGuard(int iContext) : iOld(etMemContextS_2) { etMemContextS_2 = iContext; }
-    ~MemoryContextGuard() { etMemContextS_2 = iOld; }
+    MemoryContextGuard(int iContext) : iOld(etMemContextS) { etMemContextS = iContext; }
+    ~MemoryContextGuard() { etMemContextS = iOld; }
 
     int iOld;
 };
@@ -3220,12 +3220,12 @@ public:
 class ScopedMemoryContext {
 public:
     explicit ScopedMemoryContext(uint32_t context)
-        : previousContext(etMemContextS_2)
+        : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
-    ~ScopedMemoryContext() { etMemContextS_2 = previousContext; }
+    ~ScopedMemoryContext() { etMemContextS = previousContext; }
 
     uint32_t previousContext;
 };
@@ -3317,7 +3317,7 @@ void ExtraDataList::ClearMatchingTextData(BGSMessage* apDisplayNameText,
 namespace ns_ExtraDataList_RemoveLargeRefOwnerCell {
 // src: PC_PDB_2019 0x140089910
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class TESForm {
 public:
@@ -3383,8 +3383,8 @@ public:
 
 struct AutoAllocContext {
     uint32_t prev;
-    explicit AutoAllocContext(uint32_t ctx) : prev(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~AutoAllocContext() { etMemContextS_2 = prev; }
+    explicit AutoAllocContext(uint32_t ctx) : prev(etMemContextS) { etMemContextS = ctx; }
+    ~AutoAllocContext() { etMemContextS = prev; }
 };
 
 void ExtraDataList::RemoveLargeRefOwnerCell(TESObjectCELL* apCell)
@@ -3408,8 +3408,8 @@ namespace ns_ExtraDataList_AddKeywordOverride {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -3749,7 +3749,7 @@ bool ExtraDataList::GetKeywordOverride(const BGSKeyword& arKeyword, bool& arKeyw
 }   // namespace ns_ExtraDataList_GetKeywordOverride
 
 // @f4 0x140089c70
-namespace ns_ExtraDataList_ApplyKeywordOverrides_BGSKeyword_bool {
+namespace ns_ExtraDataList_ApplyKeywordOverrides_bool {
 class BGSKeyword;
 
 // src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
@@ -3861,16 +3861,16 @@ bool ExtraDataList::ApplyKeywordOverrides(const BGSKeyword& arKeyword, bool aAlr
 	}
 	return false;
 }
-}   // namespace ns_ExtraDataList_ApplyKeywordOverrides_BGSKeyword_bool
+}   // namespace ns_ExtraDataList_ApplyKeywordOverrides_bool
 
 // @f4 0x14008a260
 namespace ns_ExtraDataList_CreateInstanceData {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct AllocatorContext
 {
-    AllocatorContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AllocatorContext() { etMemContextS_2 = saved; }
+    AllocatorContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~AllocatorContext() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -3973,7 +3973,7 @@ public:
 };
 
 class ExtraDataList;
-ExtraBA* ExtraInstanceData_ctor_TESBoundObject_TBO_InstanceData(void* memory, void* owner, RefCountedObject* object);
+ExtraBA* ExtraInstanceData_ctor_TESBoundObject(void* memory, void* owner, RefCountedObject* object);
 void BaseExtraList_AddExtra(BaseExtraList* list, BSExtraData* data);
 void ExtraDataList_SetDisplayNameFromInstanceData(ExtraDataList* list, BSExtraData* source, void* owner, ObjectPtr* object);
 
@@ -3999,7 +3999,7 @@ void* ExtraDataList::ExtraDataList_CreateInstanceData(void* owner, bool notify)
             DispatchIfValid(source, owner, &object);
             if (object.ptr) {
                 void* memory = AllocateDefaultAlignedBytes(sizeof(ExtraBA));
-                extra = memory ? ExtraInstanceData_ctor_TESBoundObject_TBO_InstanceData(memory, owner, object.ptr) : 0;
+                extra = memory ? ExtraInstanceData_ctor_TESBoundObject(memory, owner, object.ptr) : 0;
                 BaseExtraList_AddExtra(&extraData, extra);
             }
             if (notify)
@@ -4200,7 +4200,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -4222,8 +4222,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -4307,8 +4307,8 @@ namespace ns_ExtraDataList_AddEnableStateChild {
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -4433,14 +4433,14 @@ public:
     BSExtraData * GetExtraData(unsigned char) const;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSimpleList_Remove(uint8_t *, uint8_t *, vfunc_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *a2)
@@ -4476,15 +4476,15 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,uint8_t *a2)
 // @f4 0x14008c560
 namespace ns_ExtraDataList_SetAttachRef {
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
     extern char MemoryManager_Instance_cbuffer[];
     extern uint32_t MemoryManager_Instance_uiinitFence;
 }
 
 struct ScopedContextGuard {
     uint32_t saved;
-    ScopedContextGuard(uint32_t ctx) : saved(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~ScopedContextGuard() { etMemContextS_2 = saved; }
+    ScopedContextGuard(uint32_t ctx) : saved(etMemContextS) { etMemContextS = ctx; }
+    ~ScopedContextGuard() { etMemContextS = saved; }
 };
 
 class TESObjectREFR;
@@ -4578,12 +4578,12 @@ void ExtraDataList::SetAttachRef(BSPointerHandle<TESObjectREFR, BSUntypedPointer
 // @f4 0x14008c760
 namespace ns_ExtraDataList_SetAttachNodeInitialTransform {
 // The thread's current memory context.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker {
-    explicit MemoryContextTracker(int context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextTracker() { etMemContextS_2 = savedContext; }
+    explicit MemoryContextTracker(int context) : savedContext(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextTracker() { etMemContextS = savedContext; }
 
     int savedContext;
 };
@@ -4715,7 +4715,7 @@ void ExtraDataList::SetAttachNodeInitialTransform(const NiTransform& arTrans)
 
 // @f4 0x14008cdf0
 namespace ns_ExtraDataList_RemoveDroppedItem {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct BSIntrusiveRefCounted {
     uint64_t refCount;
@@ -4824,8 +4824,8 @@ public:
 
 struct AutoAllocContext {
     uint32_t prev;
-    explicit AutoAllocContext(uint32_t ctx) : prev(etMemContextS_2) { etMemContextS_2 = ctx; }
-    ~AutoAllocContext() { etMemContextS_2 = prev; }
+    explicit AutoAllocContext(uint32_t ctx) : prev(etMemContextS) { etMemContextS = ctx; }
+    ~AutoAllocContext() { etMemContextS = prev; }
 };
 
 // src: PC_PDB_2019 0x14008cdf0
@@ -4851,13 +4851,13 @@ void ExtraDataList::RemoveDroppedItem(DroppedItemHandle ahItem)
 
 // @f4 0x14008dda0
 namespace ns_ExtraDataList_AddLinkedRefChild {
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 private:
     unsigned int uiPrevious;
 };
@@ -5035,17 +5035,17 @@ void ExtraDataList::AddLinkedRefChild(BSPointerHandle<TESObjectREFR, BSUntypedPo
 
 // @f4 0x14008e630
 namespace ns_ExtraDataList_RemovePowerLink {
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 // Saves the thread's allocation context, switches it, and restores it.
 struct ScopedAllocationContext
 {
     void Enter(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
-    void Leave() { etMemContextS_2 = iPrevious; }
+    void Leave() { etMemContextS = iPrevious; }
 
     int32_t iPrevious;
 };
@@ -5138,7 +5138,7 @@ class ExtraDataList
 {
 public:
     BSExtraData* ExtraDataList_GetExtraData(uint8_t aucType);   // GetByType
-    bool ExtraDataList_RemoveExtra_u_char(uint8_t aucType);           // RemoveExtra
+    bool ExtraDataList_RemoveExtra_uchar(uint8_t aucType);           // RemoveExtra
 
     void ExtraDataList_RemovePowerLink(TESObjectREFR& arChild);
 
@@ -5164,7 +5164,7 @@ void ExtraDataList::ExtraDataList_RemovePowerLink(TESObjectREFR& arChild)
                 ++it;
         }
         if (pLinks->Links.size == 0)
-            ExtraDataList_RemoveExtra_u_char(0xd0);
+            ExtraDataList_RemoveExtra_uchar(0xd0);
         context.Leave();
     }
 }
@@ -5176,7 +5176,7 @@ class TESObjectREFR;
 struct REF_ACTIVATE_DATA;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The memory contexts allocations are filed under. Only the one this function uses is listed; its enumerator name
 // is reasoned.
@@ -5191,11 +5191,11 @@ enum MEM_CONTEXT
 class AutoMemContext
 {
 public:
-    AutoMemContext(MEM_CONTEXT aeContext, bool = false, const char* = 0, int = 0) : uiPreviousContext(etMemContextS_2)
+    AutoMemContext(MEM_CONTEXT aeContext, bool = false, const char* = 0, int = 0) : uiPreviousContext(etMemContextS)
     {
-        etMemContextS_2 = aeContext;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = uiPreviousContext; }
+    ~AutoMemContext() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -5284,13 +5284,13 @@ inline MemoryManager& MemoryManager::GetSingleton() {
 }
 
 // The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -5387,8 +5387,8 @@ namespace ns_ExtraDataList_SetEncounterZone {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -5528,12 +5528,12 @@ void ExtraDataList::SetEncounterZone(BGSEncounterZone* apZone)
 // @f4 0x1400904a0
 namespace ns_ExtraDataList_SetEditorLocation {
 // The thread's current memory context.
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 // Switches the thread's memory context for the lifetime of the object.
 struct MemoryContextTracker {
-    explicit MemoryContextTracker(int context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextTracker() { etMemContextS_2 = savedContext; }
+    explicit MemoryContextTracker(int context) : savedContext(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextTracker() { etMemContextS = savedContext; }
 
     int savedContext;
 };
@@ -5570,7 +5570,7 @@ public:
 };
 
 // NiPoint3::ZERO
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class BGSLocation;
 
@@ -5597,7 +5597,7 @@ class ExtraStartingPosition : public BSExtraData {
 public:
     ExtraStartingPosition(BGSLocation* apLoc)
     {
-        kPosition = kRotation = NiPoint3_ZERO_2;
+        kPosition = kRotation = NiPoint3_ZERO;
         pLocation = apLoc;
     }
     virtual ~ExtraStartingPosition();
@@ -5924,7 +5924,7 @@ class ExtraDataList
 {
 public:
     BSExtraData* GetByType(unsigned char aucType) throw();
-    unsigned int* GetOrCreatePortalLinkedRefData_ExtraDataList() throw();   // (anonymous namespace)::GetOrCreatePortalLinkedRefData
+    unsigned int* GetOrCreatePortalLinkedRefData() throw();   // (anonymous namespace)::GetOrCreatePortalLinkedRefData
     BSPortal* GetPortal() throw();
     BSPointerHandle<TESObjectREFR> ExtraDataList_GetMasterRoom() throw();   // ExtraDataList::GetMasterRoom (the map files it under another name)
     BSMultiBoundRoom* GetRoom() throw();
@@ -5948,8 +5948,8 @@ public:
 class ScopedMemoryContext
 {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPreviousContext; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPreviousContext; }
 
     uint32_t uiPreviousContext;
 };
@@ -5961,7 +5961,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int aiWhich, BSPointerHandle<TESObjec
     ScopedMemoryContext kContext(0x5e);
     unsigned int* pLinkedRefs;
     if (ahRef.kHandle.uiBits != BSUntypedPointerHandle_21_5_hNull.kHandle.uiBits)
-        pLinkedRefs = GetOrCreatePortalLinkedRefData_ExtraDataList();
+        pLinkedRefs = GetOrCreatePortalLinkedRefData();
     else
     {
         BSExtraData* pData = GetByType(0x73);
@@ -6071,14 +6071,14 @@ enum MEM_CONTEXT { kRoomLinkMemoryContext = 94 }; // src: reasoned from the room
 class AutoMemContext {
 public:
     explicit AutoMemContext(MEM_CONTEXT context, bool = false, const char* = nullptr, int = 0)
-        : previousContext(etMemContextS_2)
+        : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -6137,7 +6137,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -6159,8 +6159,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -6288,14 +6288,14 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern char MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 struct PortalLockGuard
 {
-    PortalLockGuard() : saved(etMemContextS_2) { etMemContextS_2 = 0x5e; }
-    ~PortalLockGuard() { etMemContextS_2 = saved; }
+    PortalLockGuard() : saved(etMemContextS) { etMemContextS = 0x5e; }
+    ~PortalLockGuard() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -6325,15 +6325,15 @@ void ExtraDataList::SetPortalLinkedRefData(PortalLinkedRefData* apData)
 namespace ns_ExtraDataList_SetLitWaterRef {
 class TESObjectREFR;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned saved;
 
 public:
-  explicit MemoryContext(unsigned context) : saved(etMemContextS_2) {
-    etMemContextS_2 = context;
+  explicit MemoryContext(unsigned context) : saved(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 class BSReadWriteLock {
 public:
@@ -6446,7 +6446,7 @@ void ExtraDataList::SetLitWaterRef(TESObjectREFR *apRef, bool bValue) {
 // @f4 0x140093cb0
 namespace ns_ExtraDataList_SetExtraSayTopicInfoOnceADayExtra {
 // the per-thread memory context id
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class BSExtraData
 {
@@ -6472,8 +6472,8 @@ public:
 
 struct MemoryContextGuard
 {
-    MemoryContextGuard(int iContext) : iOld(etMemContextS_2) { etMemContextS_2 = iContext; }
-    ~MemoryContextGuard() { etMemContextS_2 = iOld; }
+    MemoryContextGuard(int iContext) : iOld(etMemContextS) { etMemContextS = iContext; }
+    ~MemoryContextGuard() { etMemContextS = iOld; }
 
     int iOld;
 };
@@ -6552,8 +6552,8 @@ namespace ns_ExtraDataList_SetPatrolRefInUse {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -6719,7 +6719,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
@@ -6735,10 +6735,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -6857,7 +6857,7 @@ bool ExtraDataList::GetPatrolRefCanBeUsedBy(const TESObjectREFR* apUser)
 
 // @f4 0x140094cc0
 namespace ns_ExtraDataList_SetCell3D {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class NiRefObject {
 public:
@@ -6891,15 +6891,15 @@ struct SavedContext {
 struct ExtraDataList {
     BSExtraData* GetByType(unsigned char type);
     void ExtraDataList_AddExtra(BSExtraData* extra);
-    void ExtraDataList_RemoveExtra_u_char(unsigned char type);
+    void ExtraDataList_RemoveExtra_uchar(unsigned char type);
     void ExtraDataList_SetCell3D(NiRefObject* object);
 };
 
 // Sets the cell's 3D on its ExtraCell3D, adding one when missing; a null object removes it.
 void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
 {
-    SavedContext saved = { etMemContextS_2 };
-    etMemContextS_2 = 0x5e;
+    SavedContext saved = { etMemContextS };
+    etMemContextS = 0x5e;
     if (object) {
         ExtraCell3D* extra = static_cast<ExtraCell3D*>(GetByType(2));
         if (extra) {
@@ -6921,9 +6921,9 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
             ExtraDataList_AddExtra(created);
         }
     } else {
-        ExtraDataList_RemoveExtra_u_char(2);
+        ExtraDataList_RemoveExtra_uchar(2);
     }
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
 }
 }   // namespace ns_ExtraDataList_SetCell3D
 
@@ -7008,7 +7008,7 @@ NiNode* ExtraDataList::GetCell3D()
 
 // @f4 0x140094e80
 namespace ns_ExtraDataList_SetbhkWorld {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 
@@ -7032,12 +7032,12 @@ struct AutoMemContext
     int saved;
     AutoMemContext(int ctx)
     {
-        saved = etMemContextS_2;
-        etMemContextS_2 = ctx;
+        saved = etMemContextS;
+        etMemContextS = ctx;
     }
     ~AutoMemContext()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 
@@ -7051,7 +7051,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 ExtraHavok* ExtraHavok_ctor(void* memory, bhkWorld* apWorld);
 ExtraHavok* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
-uint8_t ExtraDataList_RemoveExtra_u_char(ExtraDataList* list, uint8_t type);
+uint8_t ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 void* ExtraDataList_AddExtra(ExtraDataList* list, ExtraHavok* extra);
 
 void ExtraDataList::ExtraDataList_SetbhkWorld(bhkWorld* apWorld)
@@ -7086,7 +7086,7 @@ void ExtraDataList::ExtraDataList_SetbhkWorld(bhkWorld* apWorld)
     }
     else
     {
-        ExtraDataList_RemoveExtra_u_char(this, 1);
+        ExtraDataList_RemoveExtra_uchar(this, 1);
     }
 }
 }   // namespace ns_ExtraDataList_SetbhkWorld
@@ -7243,14 +7243,14 @@ CellHfCollision* ExtraDataList::GetCellHfCollision() const
 
 // @f4 0x1400951e0
 namespace ns_ExtraDataList_SetRegionList {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext_1400951e0
 {
-    explicit ScopedMemoryContext_1400951e0(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_1400951e0() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_1400951e0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_1400951e0() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7318,15 +7318,15 @@ void ExtraDataList::SetRegionList(TESRegionList* apList)
 
 // @f4 0x140095ab0
 namespace ns_ExtraDataList_SetSavedAnimation {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern const char string_28[];
+extern const char str_SetSavedAnimation_is_being_called_when_t[];
 
 struct ScopedMemoryContext_140095ab0
 {
-    explicit ScopedMemoryContext_140095ab0(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext_140095ab0() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext_140095ab0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext_140095ab0() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -7378,7 +7378,7 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
     ExtraSavedAnimation* extra = (ExtraSavedAnimation*)GetExtraData(0x41);
     if (extra)
     {
-        SaveGameWarning(string_28);
+        SaveGameWarning(str_SetSavedAnimation_is_being_called_when_t);
         extra->DeleteBuffer();
     }
     else
@@ -7424,12 +7424,12 @@ public:
     BGSLocation* location;
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(unsigned context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 private:
     unsigned previous;
 };
@@ -7783,7 +7783,7 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
 }   // namespace ns_ExtraDataList_SetActionAndRef
 
 // @f4 0x140096c10
-namespace ns_ExtraDataList_AddFactionChangesExtra_void {
+namespace ns_ExtraDataList_AddFactionChangesExtra {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -7798,14 +7798,14 @@ public:
 extern "C" {
 BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-void* ExtraFactionChanges_ctor_void(void* object);
+void* ExtraFactionChanges_ctor_ExtraDataObjects(void* object);
 }
 
 
 struct ContextGuard {
     uint32_t saved;
-    ContextGuard() : saved(etMemContextS_2) { etMemContextS_2 = 94; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard() : saved(etMemContextS) { etMemContextS = 94; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 // src: PC_PDB_2019 0x140096c10
@@ -7820,18 +7820,18 @@ void ExtraDataList::AddFactionChangesExtra()
 
         BSExtraData* extra = reinterpret_cast<BSExtraData*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
         if (extra)
-            extra = reinterpret_cast<BSExtraData*>(ExtraFactionChanges_ctor_void(extra));
+            extra = reinterpret_cast<BSExtraData*>(ExtraFactionChanges_ctor_ExtraDataObjects(extra));
         ExtraDataList_AddExtra(this, extra);
     }
 }
-}   // namespace ns_ExtraDataList_AddFactionChangesExtra_void
+}   // namespace ns_ExtraDataList_AddFactionChangesExtra
 
 // @f4 0x140096dd0
 namespace ns_ExtraDataList_AddCrimeFaction {
 class TESFaction;
 
 // The thread's memory context (declared the same way in Setting.h): allocations are filed under its current value.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The memory contexts allocations are filed under. Only the one this function uses is listed; its enumerator name
 // is reasoned.
@@ -7846,11 +7846,11 @@ enum MEM_CONTEXT
 class AutoMemContext
 {
 public:
-    AutoMemContext(MEM_CONTEXT aeContext, bool = false, const char* = 0, int = 0) : uiPreviousContext(etMemContextS_2)
+    AutoMemContext(MEM_CONTEXT aeContext, bool = false, const char* = 0, int = 0) : uiPreviousContext(etMemContextS)
     {
-        etMemContextS_2 = aeContext;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = uiPreviousContext; }
+    ~AutoMemContext() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -7921,8 +7921,8 @@ namespace ns_ExtraDataList_SetActorCauseExtra {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -8098,7 +8098,7 @@ extern char MemoryManager_Instance_cbuffer[];          // the memory manager's s
 extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
 
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // src: PC_PDB_2019 (MemoryManager)
 class MemoryManager
@@ -8120,8 +8120,8 @@ protected:
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -8190,8 +8190,8 @@ namespace ns_ExtraDataList_AddGuard {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -8334,7 +8334,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
 // context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
@@ -8350,10 +8350,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -8478,8 +8478,8 @@ namespace ns_ExtraDataList_SetExtraFlag {
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -9278,14 +9278,14 @@ protected:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraCellGrassData_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
@@ -9387,11 +9387,11 @@ void ExtraDataList_GetAddGrassTask(void* self, TaskPtr& arTask)
 
 // @f4 0x1400995b0
 namespace ns_ExtraDataList_SetInteraction {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -10482,7 +10482,7 @@ RoomRefData* GetOrCreateRoomRefData(ExtraDataList* list) {
 }   // namespace ns_GetOrCreateRoomRefData
 
 // @f4 0x1400a2db0
-namespace ns_lambda_64c9473d_operator_call {
+namespace ns_ExtraDataList_lambda_64c9473d_operator_call {
 class BGSKeyword;
 class BSExtraData;
 class ExtraDataList;
@@ -10491,7 +10491,7 @@ struct SmartPtr;
 class TESForm;
 class TESObjectREFR;
 bool ResolveHandle(unsigned int const *, SmartPtr &);
-uint64_t lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2);
+uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2);
 class ExtraDataList {
 public:
     BSExtraData * GetExtraData(unsigned char) const;
@@ -10503,12 +10503,12 @@ public:
     static bool IsTransientLinkedRefKeyword(BGSKeyword const *);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // Drops one reference of a reference-counted object and deletes it when none are left.
@@ -10519,7 +10519,7 @@ static __forceinline void DecRefCount(uint8_t *obj)
     }
 }
 
-uint64_t lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2)
+uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2)
 {
     uint8_t *self;
     uint8_t *v4;
@@ -10547,10 +10547,10 @@ uint64_t lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *a2)
     }
     return 1;
 }
-}   // namespace ns_lambda_64c9473d_operator_call
+}   // namespace ns_ExtraDataList_lambda_64c9473d_operator_call
 
 // @f4 0x1400a3e70
-namespace ns_BSTArray_AppendTo_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 {
+namespace ns_BSTArray_AppendTo_SubGraphData {
 // src: PC_PDB_2019 0x1400a3e70
 
 struct SubGraphData {
@@ -10695,10 +10695,10 @@ bool BSTArray<T, Allocator>::AppendTo(BSTObjectArena<U, Alloc, N>& arDestObjectA
 
 template bool BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112> >::AppendTo<SubGraphData, BSTObjectArenaScrapAlloc, 32>(
     BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>&) const;
-}   // namespace ns_BSTArray_AppendTo_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32
+}   // namespace ns_BSTArray_AppendTo_SubGraphData
 
 // @f4 0x1400a43c0
-namespace ns_BSTArray_ConditionalRemove_lambda_6f104f8f_bool {
+namespace ns_BSTArray_ConditionalRemove_ExtraPowerLinks {
 struct Elem { uint32_t id; uint32_t pad; };
 struct Inner { uint8_t pad00[0x14]; uint32_t targetId; };
 struct Ctx {
@@ -10761,10 +10761,10 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_6f104f8f_bool
+}   // namespace ns_BSTArray_ConditionalRemove_ExtraPowerLinks
 
 // @f4 0x1400a4510
-namespace ns_BSTArray_ConditionalRemove_lambda_d55fd5ce_bool {
+namespace ns_BSTArray_ConditionalRemove_RefrInteraction {
 namespace BSContainer
 {
     enum ForEachResult
@@ -10929,10 +10929,10 @@ void BSTArray<T, Allocator>::ConditionalRemove(const Functor& aFunctor, bool abR
 }
 
 template void BSTArray<InteractionPtr, BSTArrayHeapAllocator>::ConditionalRemove(const lambda_d55fd5cec22e87b015e1b64071368245& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_d55fd5ce_bool
+}   // namespace ns_BSTArray_ConditionalRemove_RefrInteraction
 
 // @f4 0x1400a46d0
-namespace ns_BSTArray_ConditionalRemove_lambda_ff71207a_bool {
+namespace ns_BSTArray_ConditionalRemove_lambda_ff71207a {
 struct Elem { void* ptr; uint64_t pad; };
 struct Ctx {
     int operator()(const Elem& e, bool& remove) const {
@@ -10992,7 +10992,7 @@ void Array::ForEachRemovable(Ctx& ctx, bool fastRemove) {
         }
     }
 }
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_ff71207a_bool
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_ff71207a
 
 // @f4 0x1400a5650
 namespace ns_BSTArray_ForEach_ForEachLinkedRefChildFunctor {
@@ -11474,7 +11474,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void WORLD_LOCATION_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void* a_target)
@@ -11482,7 +11482,7 @@ bool TESFile_GetChunkDataStructStream_WORLD_LOCATION(SaveSource* a_source, void*
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         WORLD_LOCATION_LoadFrom(a_target, &buffer);
     }
@@ -11616,7 +11616,7 @@ struct SaveSource
     uint32_t dataSize;   // 2B8
 };
 
-bool TESFile_GetChunkData_void_u_int(SaveSource* a_source, void* a_data, uint32_t a_size);
+bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
 void ExtraInteriorLODWorldspace_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 
 bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_source, void* a_target)
@@ -11624,7 +11624,7 @@ bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_s
     VersionedBuffer buffer(a_source->dataSize);
     buffer.current = buffer.buffer.data;
     buffer.version = a_source->version;
-    const bool result = TESFile_GetChunkData_void_u_int(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool result = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
     if (result) {
         ExtraInteriorLODWorldspace_LoadFrom(a_target, &buffer);
     }
@@ -11633,7 +11633,7 @@ bool TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace(SaveSource* a_s
 }   // namespace ns_TESFile_GetChunkDataStructStream_ExtraInteriorLODWorldspace
 
 // @f4 0x1400a8db0
-namespace ns_ExtraAttachedArrows3D_ctor_void {
+namespace ns_ExtraAttachedArrows3D_ctor_ExtraDataList {
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
 struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
@@ -11644,16 +11644,16 @@ struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short f
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
 struct ExtraAttachedArrows3D : BSExtraData { Arr arr; unsigned int extra; ExtraAttachedArrows3D(); virtual ~ExtraAttachedArrows3D(); };
 ExtraAttachedArrows3D::ExtraAttachedArrows3D() : BSExtraData(0x98), extra(0) {}
-}   // namespace ns_ExtraAttachedArrows3D_ctor_void
+}   // namespace ns_ExtraAttachedArrows3D_ctor_ExtraDataList
 
 // @f4 0x1400a8fe0
 namespace ns_ExtraCombinedRefs_ctor {
 void BSTArrayHeapAllocator_ctor(void* self) throw();
 void BSTArrayBase_ctor(void* self) throw();
-void BSTScatterTableBase_ctor_ExtraDataList(void* self, uint32_t initialCount);
+void BSTScatterTableBase_ctor_uint_BSTScatterTableHeapAllocator(void* self, uint32_t initialCount);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
-extern char BSTScatterTableKernel_deadbeef_11;
+extern char BSTScatterTableKernel_deadbeef_TESObjectREFR_BSTSetKeyValuePolicy;
 
 class __declspec(novtable) BSExtraData
 {
@@ -11668,13 +11668,13 @@ public:
 
 struct ScatterTable
 {
-    ScatterTable(uint32_t count) { BSTScatterTableBase_ctor_ExtraDataList(this, count); }
+    ScatterTable(uint32_t count) { BSTScatterTableBase_ctor_uint_BSTScatterTableHeapAllocator(this, count); }
     char data[0x28];
 };
 
-struct CombinedRefIDMap_1400a8fe0
+struct LocalCombinedRefIDMap
 {
-    CombinedRefIDMap_1400a8fe0(uint32_t count) : table(count) {}
+    LocalCombinedRefIDMap(uint32_t count) : table(count) {}
     char pad00[8];
     ScatterTable table;       // 0x08
 };
@@ -11698,7 +11698,7 @@ public:
     ExtraCombinedRefs(uint32_t auiInitialRefCount, uint32_t auiInitialKeyCount);
     virtual ~ExtraCombinedRefs();
 
-    CombinedRefIDMap_1400a8fe0 CombinedRefIDMap;    // 0x18
+    LocalCombinedRefIDMap CombinedRefIDMap;    // 0x18
     UIntArray KeyA;                       // 0x48
     char pad60[0x6c - 0x60];
     uint32_t setCount;                              // 0x6c
@@ -11716,7 +11716,7 @@ ExtraCombinedRefs::ExtraCombinedRefs(uint32_t auiInitialRefCount, uint32_t auiIn
     setCount = 0;
     setFree = 0;
     setIndex = 0;
-    setSentinel = &BSTScatterTableKernel_deadbeef_11;
+    setSentinel = &BSTScatterTableKernel_deadbeef_TESObjectREFR_BSTSetKeyValuePolicy;
     setEntries = 0;
 }
 }   // namespace ns_ExtraCombinedRefs_ctor
@@ -11877,8 +11877,8 @@ void BSTArrayBase_ctor(void*);
 struct A1 : BSTArrayHeapAllocator { A1() { BSTArrayHeapAllocator_ctor(this); } };
 struct B1 : BSTArrayBase { B1() { BSTArrayBase_ctor(this); } };
 struct Arr : A1, B1 {};
-void BSFixedString_ctor_void(void*);
-struct Unk { void* p; Unk() { BSFixedString_ctor_void(this); } };
+void BSFixedString_ctor(void*);
+struct Unk { void* p; Unk() { BSFixedString_ctor(this); } };
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
 struct ExtraObjectSavedDynamicIdles : BSExtraData { Arr arr; Unk u; ExtraObjectSavedDynamicIdles(); virtual ~ExtraObjectSavedDynamicIdles(); };
@@ -12005,7 +12005,7 @@ ExtraReflectorRefs::ExtraReflectorRefs() : BSExtraData(0x62) {}
 namespace ns_ExtraCombinedRefs_dtor {
 // addr: 0x1400abea0
 
-extern void BSTScatterTableBase_dtor_ExtraDataList_2(void *p);
+extern void BSTScatterTableBase_dtor_TESObjectREFR_BSTSetKeyValuePolicy(void *p);
 extern void BSTArrayBase_dtor(void *p);
 extern void BSTArrayHeapAllocator_dtor(void *p);
 extern void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *p);
@@ -12038,7 +12038,7 @@ struct ArrayStorage {
 };
 
 struct Obj68 {
-  ~Obj68() { BSTScatterTableBase_dtor_ExtraDataList_2(this); }
+  ~Obj68() { BSTScatterTableBase_dtor_TESObjectREFR_BSTSetKeyValuePolicy(this); }
   uint8_t data[8];
 };
 
@@ -12205,12 +12205,12 @@ BSContainer::ForEachResult ForEachLinkedRefChildFunctor::operator()(const ExtraL
 }   // namespace ns_ForEachLinkedRefChildFunctor_operator_call
 
 // @f4 0x1400b2970
-namespace ns_BSTArray_DestructItems_ExtraDataList {
+namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString {
 struct BSFixedString { ~BSFixedString(); void* data; };
 struct StringPair { BSFixedString key; BSFixedString value; };
 struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
 void StringPairArray::DestroyRange(uint32_t index, uint32_t count) { StringPair* p = data + index; for (uint32_t i = 0; i < count; i++) p[i].~StringPair(); }
-}   // namespace ns_BSTArray_DestructItems_ExtraDataList
+}   // namespace ns_BSTArray_DestructItems_BSTTuple_BSFixedString
 
 // @f4 0x1400b2a20
 namespace ns_BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_DestructItems {
@@ -12290,12 +12290,12 @@ void BSTArray<SubGraphData, BSTSmallArrayHeapAllocator<112> >::DestructItems(uns
 // @f4 0x1400b6840
 namespace ns_TESTexture_SetTextureName {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for its lifetime.  src: reasoned
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 

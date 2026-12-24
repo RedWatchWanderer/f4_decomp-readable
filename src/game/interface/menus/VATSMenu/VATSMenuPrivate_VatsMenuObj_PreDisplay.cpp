@@ -148,12 +148,12 @@ public:
 };
 extern BGSKeyword* DogmeatKeyword_pForm;
 
-extern void BSPathingLocation_ctor_void(BSPathingLocation* self);
+extern void BSPathingLocation_ctor(BSPathingLocation* self);
 extern void BSPathingLocation_dtor(BSPathingLocation* self);
 extern BSPathingLocation& BSPathingLocation_operator_assign(BSPathingLocation* self, const BSPathingLocation& arLoc);
 class PathingLocation : public BSPathingLocation {
 public:
-    PathingLocation() { BSPathingLocation_ctor_void(this); }
+    PathingLocation() { BSPathingLocation_ctor(this); }
     ~PathingLocation() { BSPathingLocation_dtor(this); }
     PathingLocation& operator=(const PathingLocation& arLoc) {
         BSPathingLocation_operator_assign(this, arLoc);
@@ -165,7 +165,7 @@ public:
     PathingLocation MakePathingLocation(const NiPoint3& arLocation, TESObjectREFR* apRef);
     PathingLocation MakePathingLocation(const Actor* apActor);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern bool BSPathing_ComputeApproximatePathingDistance(BSPathing* self, BSPathingLocation& aStartLocation, BSPathingLocation& aGoalLocation,
                           BSPathingAvoidNodeArray* apAvoidNodeArray, float* apReturnDistance, void* apReturnNodes);
@@ -234,11 +234,11 @@ class BGSSynchronizedAnimationManager {
 public:
     bool FindSceneCharacters(const ObjectRefHandle& ahRef, BSScrapArray<ObjectRefHandle>& arCharacterArray) const;
 };
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
-extern Setting fVATSPartChanceUpdateSec_2;
-extern Setting fVATSPlayerCachedNavmeshLocationMaxDistance_2;
-extern Setting fVATSMeleeMaxDistancePathMult_2;
+extern Setting fVATSPartChanceUpdateSec;
+extern Setting fVATSPlayerCachedNavmeshLocationMaxDistance;
+extern Setting fVATSMeleeMaxDistancePathMult;
 
 template <class T, int N> class BSTSmallArray {
 public:
@@ -306,7 +306,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
     if (eStateIndex >= 5)
         return;
     bool bupdateChance = false;
-    if (fPartChanceUpdateTimer >= fVATSPartChanceUpdateSec_2.uValue.f) {
+    if (fPartChanceUpdateTimer >= fVATSPartChanceUpdateSec.uValue.f) {
         fPartChanceUpdateTimer = 0.0f;
         bupdateChance = true;
     }
@@ -324,20 +324,20 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                 targetPos.z = fnavmeshZ;
                 PathingLocation playerLoc;
                 PlayerCharacter* pplayer = pPlayer_2;
-                float fradiusSq = fVATSPlayerCachedNavmeshLocationMaxDistance_2.uValue.f * fVATSPlayerCachedNavmeshLocationMaxDistance_2.uValue.f;
+                float fradiusSq = fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f * fVATSPlayerCachedNavmeshLocationMaxDistance.uValue.f;
                 const NiPoint3& rplayerPos = Actor_GetLocationOnActor(pplayer);
-                Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_3;
+                Pathing* ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                 float fdx = rplayerPos.x - pplayer->PathingPosition.x;
                 float fdy = rplayerPos.y - pplayer->PathingPosition.y;
                 if (fdy * fdy + fdx * fdx < fradiusSq)
                     playerLoc = ppathing->MakePathingLocation(pPlayer_2->PathingPosition, pPlayer_2);
                 else
                     playerLoc = ppathing->MakePathingLocation(pPlayer_2);
-                PathingLocation targetLoc(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(targetPos, spcurrentTarget));
+                PathingLocation targetLoc(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetPos, spcurrentTarget));
                 float fpathingDistance = FLT_MAX;
                 if (!BSPathing_ComputeApproximatePathingDistance(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, playerLoc, targetLoc, nullptr, &fpathingDistance, nullptr))
                     fpathingDistance = FLT_MAX;
-                bvalidMeleeTarget = fpathingDistance <= fVATSMeleeMaxDistancePathMult_2.uValue.f * MeleeMaxStraightLineDist;
+                bvalidMeleeTarget = fpathingDistance <= fVATSMeleeMaxDistancePathMult.uValue.f * MeleeMaxStraightLineDist;
             }
         }
     }
@@ -376,7 +376,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                         ? pPlayer_2->Calls()->GetCurrentWeapon()
                         : pPlayer_2->Calls()->Actor_GetUnarmedWeapon());
                 BSScrapArray<ObjectRefHandle> syncSceneCharsA;
-                const BGSSynchronizedAnimationManager* psyncManager = BSTSingletonSDMBase_pinstanceS_73;
+                const BGSSynchronizedAnimationManager* psyncManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
                 if (psyncManager->FindSceneCharacters(
                         reinterpret_cast<ActorCalls*>(spcurrentTarget.m_pObject)->TESObjectREFR_GetHandle(), syncSceneCharsA)) {
                     for (ObjectRefHandle handle : syncSceneCharsA) {

@@ -1,14 +1,390 @@
 // Functions of bsresource/BSResource in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include <windows.h>
+#include <utility>
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
 #include <string.h>
 
+// @f4 0x141b7d350
+namespace ns_BSResource_RegisterDBForExtension {
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+
+private:
+    uint32_t writerThread;
+    volatile uint32_t lockState;
+};
+
+namespace BSResource {
+class IEntryDB;
+namespace Hash {
+template <class T> struct HPol;
+}
+}
+
+struct BSTScatterTableDefaultKVStorage;
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry;
+template <class Key, class Value, class Storage, class Hash, class Allocator, unsigned int Capacity>
+struct BSTScatterTableTraits {
+    typedef Key KeyType;
+    typedef Value ValueType;
+};
+
+template <class Traits> struct BSTScatterTableKernel {
+    struct NoOpPreviousValueFunctor {};
+};
+
+template <class Traits> class BSTScatterTableBase {
+protected:
+    template <class PreviousValue>
+    bool SetAtImpl(const typename Traits::KeyType& key, const typename Traits::ValueType& value,
+                   PreviousValue& previousValue);
+};
+
+template <class Key, class Value, unsigned int Capacity, template <class> class Hash>
+struct BSTStaticHashMapBase {
+    template <class Entry> struct Allocator;
+};
+
+template <class Traits, class Key, class Value> class ExtensionMap : private BSTScatterTableBase<Traits> {
+public:
+    void SetAt(const Key& key, const Value& value)
+    {
+        typename BSTScatterTableKernel<Traits>::NoOpPreviousValueFunctor previousValue;
+        this->SetAtImpl(key, value, previousValue);
+    }
+};
+
+namespace BSResource {
+typedef BSTScatterTableDefaultKVStorage ExtensionStorage;
+typedef BSTScatterTableEntry<unsigned int, IEntryDB*, ExtensionStorage> ExtensionEntry;
+typedef BSTStaticHashMapBase<unsigned int, IEntryDB*, 128, Hash::HPol> ExtensionMapBase;
+typedef BSTScatterTableTraits<unsigned int, IEntryDB*, ExtensionStorage, Hash::HPol<unsigned int>,
+                              ExtensionMapBase::Allocator<ExtensionEntry>, 128> ExtensionTraits;
+
+struct ResourceRegistry {
+    unsigned int state;
+    BSReadWriteLock extensionLock;
+    unsigned char precedingState[12];
+    ExtensionMap<ExtensionTraits, unsigned int, IEntryDB*> extensions;
+
+    void RegisterDBForExtension(unsigned int extension, IEntryDB* database);
+};
+
+template <class LockType> struct BSAutoLockWriteLockPolicy {
+    static void Lock(LockType& lock) { lock.LockForWrite(); }
+    static void Unlock(LockType& lock) { lock.UnlockWrite(); }
+};
+
+inline void ResourceRegistry::RegisterDBForExtension(unsigned int extension, IEntryDB* database)
+{
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extensionLock);
+    extensions.SetAt(extension, database);
+}
+
+void RegisterDBForExtension(unsigned int extension, IEntryDB* database);
+}
+
+extern "C" BSResource::ResourceRegistry* BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
+
+// src: PC_PDB_2019 0x141b7d350
+void BSResource::RegisterDBForExtension(unsigned int extension, IEntryDB* database)
+{
+    BSTSingletonSDMBase_pinstanceS_ExtensionToDB->RegisterDBForExtension(extension, database);
+}
+}   // namespace ns_BSResource_RegisterDBForExtension
+
+// @f4 0x141b7d3f0
+namespace ns_BSResource_GetStream {
+struct Service;
+void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Service* service);
+
+// Holds the service for as long as it lives and gives it back afterwards.
+struct ServiceHandle {
+    ~ServiceHandle() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(service); }
+
+    Service* service;
+};
+
+ServiceHandle BSResource_SDirectory2_GetReader();
+
+struct Request;
+struct Reply;
+bool BSResource_SDirectory2_Retrieve_ID_Stream(Service* service, Request* request, Reply* reply);
+
+// Runs the request through the service; returns 1 when the service did not handle it, 0 when it did.
+uint32_t BSResource_GetStream(Request* request, Reply* reply)
+{
+    return !BSResource_SDirectory2_Retrieve_ID_Stream(BSResource_SDirectory2_GetReader().service, request, reply);
+}
+}   // namespace ns_BSResource_GetStream
+
+// @f4 0x141b7d4b0
+namespace ns_BSResource_GetInfoAndLocation {
+// src: RTTI (BSResource::Location; BSResource::(anonymous)::LocationTree, whose anonymous-namespace vtable can only be
+// referenced as data here). Runs one request through a stack LocationTree rooted at the given location and the
+// global root (BSTSingletonSDMBase_pinstanceS_GlobalPaths), using its slot-6 handler, then lets the Location part unmount if it was mounted.
+
+struct LocationData;
+extern LocationData* BSTSingletonSDMBase_pinstanceS_GlobalPaths;   // global root location
+
+typedef uint32_t (*LocationTreeHandler)(void* tree, void* a, void* b, void* c);
+typedef void (*LocationUnmount)(void* location);
+
+extern const void* const BSResource_LocationTree_vftable[];   // ??_7LocationTree@?A0xf274e698@BSResource@@6B@
+extern const void* const BSResource_Location_vftable[];   // ??_7Location@BSResource@@6B@
+
+struct LocalLocationTree
+{
+    LocalLocationTree(LocationData* parent)
+        : vtable(BSResource_LocationTree_vftable), mounted(false), parent(parent), root(BSTSingletonSDMBase_pinstanceS_GlobalPaths) {}
+    ~LocalLocationTree() throw()
+    {
+        vtable = BSResource_Location_vftable;
+        if (mounted)
+            Unmount();
+    }
+
+    void Unmount() throw() { ((LocationUnmount)BSResource_Location_vftable[2])(this); }
+    uint32_t Handle(void* a, void* b, void* c) throw() { return ((LocationTreeHandler)BSResource_LocationTree_vftable[6])(this, a, b, c); }
+
+    const void* const* vtable;       // 00
+    bool mounted;                    // 08
+    LocationData* parent;   // 10
+    LocationData* root;     // 18
+};
+
+uint32_t BSResource_GetInfoAndLocation(void* a, void* b, void* c, LocationData* parent)
+{
+    LocalLocationTree tree(parent);
+    return tree.Handle(a, b, c);
+}
+}   // namespace ns_BSResource_GetInfoAndLocation
+
+// @f4 0x141b7d520
+namespace ns_BSResource_RescanFor {
+
+template<class T> struct BSTSmartPointerIntrusiveRefCount;
+template<class T, template<class> class Policy>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+    T& operator*() const { return *pPtr; }
+    ~BSTSmartPointer() { Policy<T>::ReleaseReader(pPtr); }
+};
+
+namespace BSResource {
+    // Field names of the resource ID and the file metadata are inferred.
+    enum ErrorCode { kNone = 0 };
+    struct ID {
+        explicit ID(const char*);
+        uint32_t uiFile, uiExtension, uiDirectory;
+    };
+    struct Timestamp {
+        uint32_t low;
+        uint32_t high;
+    };
+    struct Info {
+        Timestamp creationTime;
+        Timestamp modificationTime;
+        uint64_t fileSize;
+        Info() : creationTime(), modificationTime() {}
+    };
+    namespace SDirectory2 {
+        class Cursor;
+        struct HandlePolicy {
+            static void ReleaseReader(Cursor*);
+        };
+        template<class T> struct ReaderHandlePolicy : HandlePolicy {};
+        BSTSmartPointer<Cursor, ReaderHandlePolicy> GetReader();
+        bool Exists(Cursor&, const ID&);
+    }
+
+    class Location;
+    class Stream;
+    class AsyncStream;
+    class LocationTraverser {
+    public:
+        virtual ~LocationTraverser() {}
+        virtual void ProcessName(const char*, Location&) = 0;
+    };
+    class Location {
+    public:
+        bool bMounted;
+        Location() : bMounted(false) {}
+        virtual ~Location() { Unmount(); }
+        void Unmount() { if (bMounted) DoUnmount(); }
+        ErrorCode GetInfo(const char* path, Info& info, LocationTraverser* scan) {
+            return DoGetInfo(path, info, scan);
+        }
+        virtual ErrorCode DoMount();
+        virtual void DoUnmount();
+        virtual ErrorCode DoCreateStream(const char*, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>&, Location*&, bool, LocationTraverser*);
+        virtual ErrorCode DoCreateAsyncStream(const char*, BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount>&, Location*&, bool, LocationTraverser*);
+        virtual ErrorCode DoTraversePrefix(const char*, LocationTraverser&);
+        virtual ErrorCode DoGetInfo(const char*, Info&, LocationTraverser*);
+        virtual ErrorCode DoGetInfo(const char*, Info&, Location*&);
+    };
+    namespace {
+        class LocationTree : public Location {
+        public:
+            Location* start;
+            Location* root; // inferred from the resource singleton
+            explicit LocationTree(Location* aRoot) : root(aRoot) {}
+            virtual ErrorCode DoGetInfo(const char*, Info&, LocationTraverser*);
+        };
+        class RegisterFoundStreamTraverser : public LocationTraverser {
+        public:
+            const ID& key;
+            RegisterFoundStreamTraverser(const ID& aKey) : key(aKey) {}
+            virtual void ProcessName(const char*, Location&);
+        };
+    }
+}
+extern BSResource::Location* BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+namespace BSResource {
+    // src: PC_PDB_2019 0x141b7d520
+    ErrorCode RescanFor(const char* apNameText, Location* apOptionalStart, bool abForceLooseScan)
+    {
+        ID id(apNameText);
+        if (abForceLooseScan || !SDirectory2::Exists(*SDirectory2::GetReader(), id)) {
+            Info scratch;
+            LocationTree locs(BSTSingletonSDMBase_pinstanceS_GlobalPaths);
+            scratch.fileSize = 0; // Q14: split the scratch and tree initializations, preserving store order.
+            locs.start = apOptionalStart;
+            RegisterFoundStreamTraverser traverser(id);
+            return locs.GetInfo(apNameText, scratch, &traverser);
+        }
+        return kNone;
+    }
+}
+}   // namespace ns_BSResource_RescanFor
+
+// @f4 0x141b7d750
+namespace ns_BSResource_ReplicateAt {
+class BSFixedString {
+public:
+    const char* QString() const;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+template<class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(BSTSmartPointer&& rhs) : pPtr(rhs.pPtr) { rhs.pPtr = nullptr; }
+    ~BSTSmartPointer() { Policy::Release(pPtr); }
+    T& operator*() const { return *pPtr; }
+private:
+    T* pPtr;
+};
+
+namespace BSResource {
+enum ErrorCode { kNone, kNotFound }; // Names inferred from results.
+struct FileID {
+    unsigned int fileHash, extension; // Names inferred from path hashing.
+};
+struct ID : FileID {
+    explicit ID(const char*);
+    unsigned int uiDir;
+};
+struct Info {
+    Info() : ModifyTime(), CreateTime(), uiFileSize(0) {}
+    FILETIME ModifyTime, CreateTime;
+    uint64_t uiFileSize;
+};
+class Location;
+class LocationTraverser {
+public:
+    virtual ~LocationTraverser() {}
+    virtual void Visit(const char*, Location&) = 0; // Name inferred from callback use.
+};
+class Stream;
+class AsyncStream;
+class Location {
+public:
+    Location() : bMounted(false) {}
+    virtual ~Location() { if (bMounted) Unmount(); }
+    void Unmount() { DoUnmount(); }
+    ErrorCode GetInfo(const char* path, Info& info, LocationTraverser* traverser) {
+        return DoGetInfo(path, info, traverser);
+    }
+    virtual ErrorCode DoMount();
+    virtual void DoUnmount();
+    virtual ErrorCode DoCreateStream(const char*, BSTSmartPointer<Stream>&, Location*&, bool, LocationTraverser*);
+    virtual ErrorCode DoCreateAsyncStream(const char*, BSTSmartPointer<AsyncStream>&, Location*&, bool, LocationTraverser*);
+    virtual ErrorCode DoTraversePrefix(const char*, LocationTraverser&);
+    virtual ErrorCode DoGetInfo(const char*, Info&, LocationTraverser*);
+    virtual ErrorCode DoGetInfo(const char*, Info&, Location*&);
+    bool bMounted;
+};
+
+namespace SDirectory2 {
+class Cursor;
+class HandlePolicy {
+public:
+    static void ReleaseWriter(Cursor*);
+};
+struct WriterHandlePolicy {
+    static void Release(Cursor* cursor) { HandlePolicy::ReleaseWriter(cursor); }
+};
+typedef BSTSmartPointer<Cursor, WriterHandlePolicy> Writer;
+Writer GetWriter();
+bool Exists(Cursor&, const ID&);
+void ReplicateTo(const Writer&, const ID&);
+void Register(const Writer&, const ID&, const char*, Location*);
+}
+
+extern Location* BSTSingletonSDMBase_pinstanceS_GlobalPaths; // pinstanceS
+}
+extern "C" const void* const BSResource_LocationTree_vftable[];
+namespace BSResource {
+struct LocationTree : Location {
+    LocationTree(Location* start) : pStart(start) { *reinterpret_cast<const void* const**>(this) = BSResource_LocationTree_vftable; pFallback = BSTSingletonSDMBase_pinstanceS_GlobalPaths; }
+
+    Location* pStart;
+    Location* pFallback;
+};
+
+
+// src: PC_PDB_2019 0x141b7d750
+ErrorCode ReplicateAt(const BSFixedString& aSourceNameText, const ID& aTargetNameID,
+                      bool abRescanIfMissing, Location* apOptionalStart)
+{
+    ID id(aSourceNameText.QString());
+    SDirectory2::Writer hw = SDirectory2::GetWriter();
+    ErrorCode result = kNotFound;
+    if (SDirectory2::Exists(*hw, id)) {
+        SDirectory2::ReplicateTo(hw, aTargetNameID);
+        result = kNone;
+    } else if (abRescanIfMissing) {
+        Info scratch;
+        LocationTree locs(apOptionalStart);
+        struct ReplicateFoundFunctor : LocationTraverser {
+            ReplicateFoundFunctor(const ID& source, const ID& target, SDirectory2::Writer& hw)
+                : source(source), target(target), writer(std::move(hw)) {}
+            virtual void Visit(const char* path, Location& location) {
+                SDirectory2::Register(writer, source, path, &location);
+                SDirectory2::ReplicateTo(writer, target);
+            }
+            const ID& source;
+            const ID& target;
+            SDirectory2::Writer writer;
+        } functor(id, aTargetNameID, hw);
+        result = locs.GetInfo(aSourceNameText.QString(), scratch, &functor);
+    }
+    return result;
+}
+}
+}   // namespace ns_BSResource_ReplicateAt
+
 // @f4 0x141b7ee80
-namespace ns_BSResource_GlobalLocations_Traverse_BSResource {
+namespace ns_BSResource_GlobalLocations_Traverse_AsyncStream {
 // Holds the spin lock for its scope.
 struct BSAutoLock
 {
@@ -59,17 +435,17 @@ struct Node
     Location* location;   // 0x08
 };
 
-struct GlobalLocations_141b7ee80
+struct LocalGlobalLocations
 {
     uint8_t pad00[0x14];
     BSSpinLock lock;            // 0x14
     Node* head;       // 0x20
 
-    int BSResource_GlobalLocations_Traverse_BSResource(const char* apPath, Functor& arFunctor);
+    int BSResource_GlobalLocations_Traverse_AsyncStream(const char* apPath, Functor& arFunctor);
 };
 
 // src: PC_PDB_2019 0x141b7ee80 (GlobalLocations::Traverse<TCreateStreamFunctor<...>>)
-int GlobalLocations_141b7ee80::BSResource_GlobalLocations_Traverse_BSResource(const char* apPath, Functor& arFunctor)
+int LocalGlobalLocations::BSResource_GlobalLocations_Traverse_AsyncStream(const char* apPath, Functor& arFunctor)
 {
     BSAutoLock guard(&lock);
     int result = 1;
@@ -77,10 +453,10 @@ int GlobalLocations_141b7ee80::BSResource_GlobalLocations_Traverse_BSResource(co
         result = arFunctor(node->location, apPath);
     return result;
 }
-}   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource
+}   // namespace ns_BSResource_GlobalLocations_Traverse_AsyncStream
 
 // @f4 0x141b7f0f0
-namespace ns_BSResource_GlobalLocations_Traverse_BSResource_2 {
+namespace ns_BSResource_GlobalLocations_Traverse_Stream {
 struct BSTSmartPointerIntrusiveRefCount {
 };
 
@@ -158,7 +534,7 @@ ErrorCode GlobalLocations::Traverse<TCreateStreamFunctor<BSTSmartPointer<Stream>
     return eResult;
 }
 }
-}   // namespace ns_BSResource_GlobalLocations_Traverse_BSResource_2
+}   // namespace ns_BSResource_GlobalLocations_Traverse_Stream
 
 // @f4 0x141b7f4f0
 namespace ns_BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor {
@@ -202,7 +578,7 @@ struct S_LockGuard
     }
 };
 
-struct S_141b7f4f0
+struct LocalS
 {
     uint64_t m_o0;
     uint64_t m_o8;
@@ -212,7 +588,7 @@ struct S_141b7f4f0
     S_Node* m_o20;
 };
 
-uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(S_141b7f4f0* self, void* arg2, S_Arg3* arg3)
+uint32_t BSResource_GlobalLocations_Traverse_BSResource_GetInfoFunctor(LocalS* self, void* arg2, S_Arg3* arg3)
 {
     S_LockGuard guard(&self->m_o14);
     uint32_t result = 1;
@@ -276,7 +652,7 @@ extern uint8_t BSResource_LocationTree_vftable[];
 extern uint8_t BSResource_RegisterPrefix_Traverser_vftable[];
 extern uint8_t BSResource_LocationTraverser_vftable[];
 extern uint8_t BSResource_Location_vftable[];
-extern void* BSTSingletonSDMBase_pinstanceS_338;
+extern void* BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 extern void (__cdecl *lambda_b53adc36_operator_call_data)(void*);
 void BSResource_RegisterPrefix(const char* prefix, void* a, void* b);
 void BSResource_SDirectory2_GetWriter(void* outWriter);
@@ -292,7 +668,7 @@ struct PrefixStream {
     void* allocator;
 
     PrefixStream(void* ctx)
-        : vftable(BSResource_LocationTree_vftable), opened(0), context(ctx), allocator(BSTSingletonSDMBase_pinstanceS_338) {}
+        : vftable(BSResource_LocationTree_vftable), opened(0), context(ctx), allocator(BSTSingletonSDMBase_pinstanceS_GlobalPaths) {}
 
     ~PrefixStream() {
         vftable = BSResource_Location_vftable;
@@ -414,7 +790,7 @@ namespace BSResource
 }
 
 // a .data pointer with no name in the shared map: a Location* the game's LocationTree construction reads (src: PDB 1.10.155)
-extern BSResource::Location* BSTSingletonSDMBase_pinstanceS_338;
+extern BSResource::Location* BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 
 namespace BSResource
 {
@@ -485,7 +861,7 @@ namespace BSResource
     public:
         void operator()(const char* apPath) const
         {
-            LocationTree locs(apOptionalStart, BSTSingletonSDMBase_pinstanceS_338);
+            LocationTree locs(apOptionalStart, BSTSingletonSDMBase_pinstanceS_GlobalPaths);
             Archive2::Register(apPath, &locs, apCB);
         }
 
@@ -583,7 +959,7 @@ namespace BSResource
 }
 
 // a .data pointer with no name in the shared map: a Location* the game's LocationTree construction reads (src: PDB 1.10.155)
-extern BSResource::Location* BSTSingletonSDMBase_pinstanceS_338;
+extern BSResource::Location* BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 
 namespace BSResource
 {
@@ -658,7 +1034,7 @@ namespace BSResource
             lambda_b84b2d7c5718d0dd3dbbd6fa14dd7d62 a = { apOptionalStart, apCB };
             if (*apPath)
             {
-                LocationTree locs(a.apOptionalStart, BSTSingletonSDMBase_pinstanceS_338);
+                LocationTree locs(a.apOptionalStart, BSTSingletonSDMBase_pinstanceS_GlobalPaths);
                 Archive2::Register(apPath, &locs, a.apCB);
             }
         }
@@ -732,7 +1108,7 @@ namespace ns_BSResource_DevNull_dtor {
 // BSResource::`anonymous namespace'::DevNull::~DevNull() (BSResource/BSResource.cpp): releases the two null streams,
 // clears the singleton instance and unmounts the base location.
 
-extern void* BSTSingletonSDMBase_pinstanceS_339;   // DevNull's singleton instance pointer (src: PC_PDB_2019 data name)
+extern void* BSTSingletonSDMBase_pinstanceS_DevNull;   // DevNull's singleton instance pointer (src: PC_PDB_2019 data name)
 extern const void* const BSResource_DevNull_vftable[];   // DevNull's vtable (anonymous-namespace name, not reproducible)
 
 namespace BSResource
@@ -808,7 +1184,7 @@ namespace BSResource
         // src: PC_PDB_2019 (BSTSingletonSDM<DevNull>, reduced to the instance it clears)
         struct DevNullSingleton : public DevNullTraits, public DevNullBuffer
         {
-            ~DevNullSingleton() { BSTSingletonSDMBase_pinstanceS_339 = 0; }
+            ~DevNullSingleton() { BSTSingletonSDMBase_pinstanceS_DevNull = 0; }
         };
 
         // src: PC_PDB_2019 (BSResource::`anonymous namespace'::DevNull)
@@ -878,7 +1254,7 @@ uint32_t BSResource_GlobalLocations_DoDelete(Obj* self, void* arg1) {
 }   // namespace ns_BSResource_GlobalLocations_DoDelete
 
 // @f4 0x141b81ae0
-namespace ns_BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_Location {
+namespace ns_BSResource_GlobalLocations_DoGetInfo_Location {
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
 inline void UnlockSpinLock(BSSpinLock* lock) {
@@ -939,7 +1315,7 @@ struct SinkNode {
 };
 
 struct EventSource {
-    uint32_t BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_Location(void* event, void* source, void* extra);
+    uint32_t BSResource_GlobalLocations_DoGetInfo_Location(void* event, void* source, void* extra);
 
     uint8_t unk00[0x14];
     BSSpinLock lock;
@@ -948,7 +1324,7 @@ struct EventSource {
 };
 
 // Dispatches the event to every sink until one stops it.
-uint32_t EventSource::BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_Location(void* event, void* source, void* extra) {
+uint32_t EventSource::BSResource_GlobalLocations_DoGetInfo_Location(void* event, void* source, void* extra) {
     LockGuard guard(&lock);
     uint32_t result = 1;
     for (SinkNode* node = sinks; node && result; node = node->next) {
@@ -956,10 +1332,10 @@ uint32_t EventSource::BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_
     }
     return result;
 }
-}   // namespace ns_BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_Location
+}   // namespace ns_BSResource_GlobalLocations_DoGetInfo_Location
 
 // @f4 0x141b81b90
-namespace ns_BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser {
+namespace ns_BSResource_GlobalLocations_DoGetInfo_LocationTraverser {
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
         target->Lock();
@@ -995,7 +1371,7 @@ struct Obj {
     Node* head;
 };
 
-uint32_t BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser(Obj* self, void* arg1, void* arg2, void* arg3) {
+uint32_t BSResource_GlobalLocations_DoGetInfo_LocationTraverser(Obj* self, void* arg1, void* arg2, void* arg3) {
     LockGuard guard(&self->lock);
     uint32_t ok = 1;
     for (Node* n = self->head; n && ok; n = n->next) {
@@ -1003,7 +1379,7 @@ uint32_t BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_Lo
     }
     return ok;
 }
-}   // namespace ns_BSResource_GlobalLocations_DoGetInfo_char_BSResource_Info_BSResource_LocationTraverser
+}   // namespace ns_BSResource_GlobalLocations_DoGetInfo_LocationTraverser
 
 // @f4 0x141b81d70
 namespace ns_BSResource_GlobalLocations_DoMount {
@@ -1183,7 +1559,7 @@ struct S_Node {
     uint32_t m_o10;
 };
 
-struct S_141b82040 {
+struct LocalS {
     uint64_t m_o00;
     uint64_t m_o08;
     uint32_t m_o10;
@@ -1206,9 +1582,9 @@ struct LockGuard {
     }
 };
 
-extern void BSResource_GlobalLocations_Insert(S_141b82040* a1, void* a2, uint32_t a3);
+extern void BSResource_GlobalLocations_Insert(LocalS* a1, void* a2, uint32_t a3);
 
-void BSResource_GlobalLocations_FlushPendingMounts(S_141b82040* a1) {
+void BSResource_GlobalLocations_FlushPendingMounts(LocalS* a1) {
     if (!a1->m_o28) {
         return;
     }

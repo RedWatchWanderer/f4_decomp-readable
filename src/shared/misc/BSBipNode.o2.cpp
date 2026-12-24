@@ -133,7 +133,7 @@ struct AnimationTargets;
 extern uint16_t NiInterpController_INVALID_INDEX;
 
 uint16_t BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(AnimationTargets* targets, NiAVObject* object);
-void BSMultiTargetTreadTransfController_SetInterpolatorTarget_u_short_NiAVObject(AnimationTargets* targets, uint16_t index, NiAVObject* replacement);
+void BSMultiTargetTreadTransfController_SetInterpolatorTarget(AnimationTargets* targets, uint16_t index, NiAVObject* replacement);
 
 void BSTransCon_RemoveTreadControlledItems(AnimationTargets* targets, NiAVObject* object)
 {
@@ -141,7 +141,7 @@ void BSTransCon_RemoveTreadControlledItems(AnimationTargets* targets, NiAVObject
     {
         const uint16_t index = BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex(targets, object);
         if (index != NiInterpController_INVALID_INDEX)
-            BSMultiTargetTreadTransfController_SetInterpolatorTarget_u_short_NiAVObject(targets, index, 0);
+            BSMultiTargetTreadTransfController_SetInterpolatorTarget(targets, index, 0);
 
         if (NiNode* node = object->IsNode())
         {

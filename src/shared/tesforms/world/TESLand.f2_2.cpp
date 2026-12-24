@@ -94,7 +94,7 @@ struct TerrainTile {
 struct TES;
 struct WorldSpace;
 struct TerrainManager;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern NiPoint2 NiPoint2_ZERO;
 extern TexCoord NiColorA_BLACK;
 extern TES *tes_2;
@@ -107,7 +107,7 @@ extern NiTexture *BGSTerrainChunk_QNoiseTexture();
 extern NiTexture *BGSTerrainChunk_QDetailNormalTexture();
 
 void TESObjectLAND_InitDistantTextureBlending(TESObjectLAND *land) {
-  NiPoint3 center = NiPoint3_ZERO_2;
+  NiPoint3 center = NiPoint3_ZERO;
   center.x = (land->data->cellX + 0.5f) * 4096.0f;
   center.y = (land->data->cellY + 0.5f) * 4096.0f;
   TerrainManager *manager =
@@ -183,13 +183,13 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
   unsigned previous;
-  AutoMemContext(unsigned context) throw() : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  AutoMemContext(unsigned context) throw() : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~AutoMemContext() throw() { etMemContextS_2 = previous; }
+  ~AutoMemContext() throw() { etMemContextS = previous; }
 };
 static inline MemoryManager *GetMemoryManager() throw() {
   if (MemoryManager_Instance_uiinitFence != 2)
@@ -244,7 +244,7 @@ struct NiColorA {
       : r(fr), g(fg), b(fb), a(fa) {}
   static void *operator new[](size_t size) throw() { return Allocate(size); }
 };
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...) throw();
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...) throw();
 extern void BGSTextureSet_SetBGSTextureFilename(BGSTextureSet *, int, const char *) throw();
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 extern const char *TESObjectLAND_sDefaultLandDiffuseTexture_uValue_str, *TESObjectLAND_sDefaultLandNormalTexture_uValue_str, *TESObjectLAND_sDefaultLandSpecularTexture_uValue_str;
@@ -272,11 +272,11 @@ void TESObjectLAND::LoadedLandData::InitSDM() throw() {
   if (!pDefText) {
     char strname[260];
     pDefTextTexSet = new BGSTextureSet;
-    BSsprintf_char_u_int64_char(strname, 260, "Landscape\\%s", TESObjectLAND_sDefaultLandDiffuseTexture_uValue_str);
+    BSsprintf_char_uint64(strname, 260, "Landscape\\%s", TESObjectLAND_sDefaultLandDiffuseTexture_uValue_str);
     BGSTextureSet_SetBGSTextureFilename(pDefTextTexSet, 0, strname);
-    BSsprintf_char_u_int64_char(strname, 260, "Landscape\\%s", TESObjectLAND_sDefaultLandNormalTexture_uValue_str);
+    BSsprintf_char_uint64(strname, 260, "Landscape\\%s", TESObjectLAND_sDefaultLandNormalTexture_uValue_str);
     BGSTextureSet_SetBGSTextureFilename(pDefTextTexSet, 1, strname);
-    BSsprintf_char_u_int64_char(strname, 260, "Landscape\\%s", TESObjectLAND_sDefaultLandSpecularTexture_uValue_str);
+    BSsprintf_char_uint64(strname, 260, "Landscape\\%s", TESObjectLAND_sDefaultLandSpecularTexture_uValue_str);
     BGSTextureSet_SetBGSTextureFilename(pDefTextTexSet, 7, strname);
     pDefText = new TESLandTexture;
     pDefText->pTextureSet = pDefTextTexSet;
@@ -351,7 +351,7 @@ void TESObjectLAND::LoadedLandData::InitSDM() throw() {
 }   // namespace ns_TESObjectLAND_LoadedLandData_InitSDM
 
 // @f4 0x1403a9250
-namespace ns_lambda_1dca6b4e_operator_call {
+namespace ns_TESLand_lambda_1dca6b4e_operator_call {
 // addr: 0x1403a9250
 // src: reasoned, PC_PDB_2019 0x1403a9250
 // TESLand height loading lambda, accumulates deltas into the height grid and tracks min and max
@@ -364,7 +364,7 @@ struct LoadedLandData
     float fMaxHeight;         // 0x63bc
 };
 
-class TESLand_1403a9250
+class LocalTESLand
 {
 public:
     char pad00[0x40];
@@ -373,16 +373,16 @@ public:
 
 struct HeightLambda
 {
-    TESLand_1403a9250* pThis;   // 0x00
+    LocalTESLand* pThis;   // 0x00
     uint32_t* puiIndex;         // 0x08
     float* pfHeight;            // 0x10
     const char** ppData;        // 0x18
     float* pfValue;             // 0x20
 
-    void lambda_1dca6b4e_operator_call(uint32_t auiCount) const;
+    void TESLand_lambda_1dca6b4e_operator_call(uint32_t auiCount) const;
 };
 
-void HeightLambda::lambda_1dca6b4e_operator_call(uint32_t auiCount) const
+void HeightLambda::TESLand_lambda_1dca6b4e_operator_call(uint32_t auiCount) const
 {
     float* pDest = &pThis->pLoadedData->fHeights[*puiIndex];
     for (uint32_t i = 0; i < auiCount; ++i)
@@ -398,4 +398,4 @@ void HeightLambda::lambda_1dca6b4e_operator_call(uint32_t auiCount) const
         pDest[i] = *pfValue;
     }
 }
-}   // namespace ns_lambda_1dca6b4e_operator_call
+}   // namespace ns_TESLand_lambda_1dca6b4e_operator_call

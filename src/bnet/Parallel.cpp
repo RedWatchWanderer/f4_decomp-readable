@@ -9,6 +9,10 @@
 #include <stdarg.h>
 #include <string.h>
 #include <atomic>
+#include <utility>
+#include <windows.h>
+#include <winhttp.h>
+#include <memory>
 #include <vector>
 
 // @f4 0x1425af850
@@ -29,15 +33,15 @@ public:
 };
 }
 
-struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor {
+struct _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job {
     uint8_t pad[0x40];
-    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor();
+    ~_bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job();
 };
 
 class JobQueueImpl : public bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> {
 public:
     uint64_t pad_08;
-    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor m_buffers[2];
+    _bnet_ProducerConsumerQueue_QueueInternal_ThreadSafe_dtor_Job m_buffers[2];
 };
 
 class _bnet_detail_Composite_dtor {
@@ -66,15 +70,15 @@ JobQueueHolder::~JobQueueHolder()
 
 // @f4 0x1425f9610
 namespace ns_bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_ctor {
-extern void* bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable[];
-extern void* bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_2[];
+extern void* bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_Job[];
+extern void* bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_IJobCollection[];
 void bnet_Composite_bnet_ta_ThreadSafe_ctor(void* apThis);
 
 void** bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_ctor(void** apThis)
 {
 	bnet_Composite_bnet_ta_ThreadSafe_ctor(apThis);
-	apThis[0] = bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable;
-	apThis[3] = bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_2;
+	apThis[0] = bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_Job;
+	apThis[3] = bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_vftable_IJobCollection;
 	return apThis;
 }
 }   // namespace ns_bnet_Parallel_bnet_ta_ThreadSafe_bnet_ta_NoErrorPropagation_ctor
@@ -173,13 +177,62 @@ void Parallel<ta::NonThreadSafe, ta::ErrorPropagation>::Execute() {
 } // namespace bnet
 }   // namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_DoPump
 
+// @f4 0x142620320
+namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError {
+// src: PDB 1.10.155
+// bnet::ta::Sequence<bnet::ta::NonThreadSafe, bnet::ta::ErrorPropagation>::OnError(Job*, ErrorPropagation)
+//
+// Reads the job's 64-bit state word twice under a full barrier: the first read decides whether the
+// error has to be reported at all, the second hands the observed value to the sequence's error handler.
+// Reproducing the two hand-written barrier loops (an interlocked OR with an empty mask) is what keeps
+// the compare-exchange shape and the handler call's vtable slot.
+
+namespace bnet
+{
+namespace ta
+{
+
+struct NonThreadSafe { };
+struct ErrorPropagation { };
+
+class Job
+{
+public:
+    long long pad0;
+    volatile __int64 state;     // 0x08
+};
+
+class Sequence
+{
+public:
+    virtual void OnJobStarted();
+    virtual void OnJobFinished();
+    virtual void OnJobCancelled();
+    virtual void OnJobSucceeded();
+    virtual void OnErrorReported(__int64 state);
+};
+
+} // namespace ta
+} // namespace bnet
+
+void bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError(bnet::ta::Sequence* self, bnet::ta::Job* job, bnet::ta::ErrorPropagation propagation)
+{
+    const __int64 state = _InterlockedOr64(&job->state, 0);
+    if (state != 0)
+    {
+        const __int64 flags = _InterlockedOr64(&job->state, 0);
+        self->OnErrorReported(flags);
+    }
+}
+}   // namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_OnError
+
 // @f4 0x14269e400
 namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor {
 extern "C" void bnet_Composite_bnet_ta_NonThreadSafe_ctor(void* self);
 
 // The primary and secondary virtual tables of the parallel job collection.  src: RTTI (class key)
-extern "C" uint8_t bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable[];
-extern "C" uint8_t bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2[];
+extern "C" uint8_t bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job[];
+extern "C" uint8_t bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection[];
 
 // The parallel job collection: its own state first, the second base's vtable at 0x18.  src: RTTI (class key)
 struct ParallelJobCollection {
@@ -192,8 +245,8 @@ struct ParallelJobCollection {
 ParallelJobCollection* ParallelJobCollection_Init(ParallelJobCollection* self)
 {
     bnet_Composite_bnet_ta_NonThreadSafe_ctor(self);
-    self->vtable = bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable;
-    self->secondaryVtable = bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_2;
+    self->vtable = bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_Job;
+    self->secondaryVtable = bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_vftable_IJobCollection;
     return self;
 }
 }   // namespace ns_bnet_Parallel_bnet_ta_NonThreadSafe_bnet_ta_ErrorPropagation_ctor

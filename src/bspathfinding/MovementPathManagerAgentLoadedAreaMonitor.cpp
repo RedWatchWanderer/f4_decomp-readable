@@ -15,15 +15,15 @@ struct Object
 	unsigned __int64 u28;
 	unsigned __int64 u30;
 };
-extern void* MovementPathManagerAgentLoadedAreaMonitor_vftable[];
+extern void* MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent[];
 void MovementPathManagerAgent_ctor(Object* apThis);
-extern void* MovementPathManagerAgentLoadedAreaMonitor_vftable_2[];
+extern void* MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent[];
 
 Object* MovementPathManagerAgentLoadedAreaMonitor_ctor(Object* apThis)
 {
 	MovementPathManagerAgent_ctor(apThis);
-	apThis->pVtable = MovementPathManagerAgentLoadedAreaMonitor_vftable;
-	apThis->pVtable18 = MovementPathManagerAgentLoadedAreaMonitor_vftable_2;
+	apThis->pVtable = MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
+	apThis->pVtable18 = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
 	apThis->u30 = 0;
@@ -37,8 +37,8 @@ extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void MovementPathManagerAgent_dtor(void* self);
-extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable;
-extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable_2;
+extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
+extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
@@ -63,8 +63,8 @@ struct RefCounted2 {
 extern "C" void MovementPathManagerAgentLoadedAreaMonitor_dtor(Cls* self)
 {
     void* rdi = self->unk30;
-    self->vtbl0 = &MovementPathManagerAgentLoadedAreaMonitor_vftable;
-    self->vtbl18 = &MovementPathManagerAgentLoadedAreaMonitor_vftable_2;
+    self->vtbl0 = &MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
+    self->vtbl18 = &MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
     if (rdi != nullptr) {
         RefCounted* rc = static_cast<RefCounted*>(rdi);
         if (_InterlockedDecrement(&rc->refCount) == 0) {
@@ -165,7 +165,7 @@ unsigned char MovementPathManagerAgentLoadedAreaMonitor_QClassAgentSaveType()
 
 // @f4 0x14253f300
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath {
-extern "C" void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(void* self, void* ptr);
+extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* self, void* ptr);
 
 struct RefCounted {
     virtual void Release(uint32_t flags);
@@ -193,7 +193,7 @@ extern "C" void MovementPathManagerAgentLoadedAreaMonitor_SetNewPath(Cls* self, 
             }
         }
     }
-    BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(&self->unk18, arg);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&self->unk18, arg);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SetNewPath
 
@@ -349,7 +349,7 @@ void LoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(Pathi
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame
 
 // @f4 0x14253f7e0
-namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -373,7 +373,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -383,7 +383,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -398,7 +398,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -417,10 +417,10 @@ AutoRegisterCreator<MovementPathManagerAgentLoadedAreaMonitor, BSTCreateFactoryM
     : AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentLoadedAreaMonitor, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253f830
-namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentLoadedAreaMonitor {
 class BSFixedString;
 template <class T0, class T1, uint32_t N2>
 class BSTCreateFactoryManager;
@@ -444,7 +444,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -454,7 +454,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -468,15 +468,15 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentLoadedAreaMonitor, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253f880
-namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_583;
-extern void* AutoRegisterMovementAgentCreator_vftable_17;
+extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentLoadedAreaMonitor;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentLoadedAreaMonitor;
 
 struct FactoryBase {
     void* field_00;
@@ -488,26 +488,26 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonito(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_583;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPathManagerAgentLoadedAreaMonitor;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_17;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentLoadedAreaMonitor;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253f950
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor {
 class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
@@ -538,10 +538,10 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentLoadedAr
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253f9a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -558,11 +558,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito(unsigned int flags)
+void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -572,10 +572,10 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253f9f0
-namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -592,11 +592,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito(unsigned int flags);
+	void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito(unsigned int flags)
+void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -606,10 +606,10 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253fa40
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor {
 class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
@@ -640,19 +640,19 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentLoadedArea
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253fa90
 namespace ns_MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dtor {
-struct MemoryManager14253fa90;
+struct LocalMemoryManager;
 struct LoadedAreaMonitor;
 
-extern MemoryManager14253fa90 MemoryManager_Instance_cbuffer;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MovementPathManagerAgentLoadedAreaMonitor_dtor(LoadedAreaMonitor* monitor);
-void MemoryManager_UpdateInitState(MemoryManager14253fa90* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager14253fa90* manager, void* memory, bool aligned);
+void MemoryManager_UpdateInitState(LocalMemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(LocalMemoryManager* manager, void* memory, bool aligned);
 
 // Destroys the monitor and, when asked to, frees its memory.
 LoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dtor(LoadedAreaMonitor* monitor, uint32_t flags)
@@ -668,7 +668,7 @@ LoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dto
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_scalar_deleting_dtor
 
 // @f4 0x14253faf0
-namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentLoadedAreaMonitor {
 extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
 
@@ -676,9 +676,9 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: RTTI vtable ??_7MovementPathManagerAgentLoadedAreaMonitor@@6B@
-extern const void* const MovementPathManagerAgentLoadedAreaMonitor_vftable[];
+extern const void* const MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementPathManagerAgentLoadedAreaMonitor@@6BIMovementPathManagerAgent@@@
-extern const void* const MovementPathManagerAgentLoadedAreaMonitor_vftable_2[];
+extern const void* const MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent[];
 
 // MovementPathManagerAgentLoadedAreaMonitor (src: RTTI), 0x38 bytes
 struct MovementPathManagerAgentLoadedAreaMonitor {
@@ -702,8 +702,8 @@ MovementPathManagerAgentLoadedAreaMonitor* CreateMovementPathManagerAgentLoadedA
     MovementPathManagerAgentLoadedAreaMonitor* object = static_cast<MovementPathManagerAgentLoadedAreaMonitor*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementPathManagerAgentLoadedAreaMonitor), 0, false));
     if (object) {
         MovementPathManagerAgent_ctor(object);
-        object->vtable = MovementPathManagerAgentLoadedAreaMonitor_vftable;
-        object->vtableIMovementPathManagerAgent = MovementPathManagerAgentLoadedAreaMonitor_vftable_2;
+        object->vtable = MovementPathManagerAgentLoadedAreaMonitor_vftable_MovementAgent;
+        object->vtableIMovementPathManagerAgent = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
         object->field20 = 0;
         object->field28 = 0;
         object->field30 = 0;
@@ -711,11 +711,11 @@ MovementPathManagerAgentLoadedAreaMonitor* CreateMovementPathManagerAgentLoadedA
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_BSTDerivedCreator_Create_MovementPathManagerAgentLoadedAreaMonitor
 
 // @f4 0x14253fb70
 #pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
-namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonito {
+namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor {
 // src: BSTDerivedCreator RTTI identifies the product's base interface.
 
 #ifndef MovementAgent_DESTRUCTOR_DECLARED
@@ -726,11 +726,11 @@ public:
 };
 #endif
 
-void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonito(void*, MovementAgent* product)
+void BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor(void*, MovementAgent* product)
 {
     delete product;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonito
+}   // namespace ns_BSTDerivedCreator_Destroy_MovementPathManagerAgentLoadedAreaMonitor
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142b3cf40

@@ -28,7 +28,7 @@ public:
 }
 }
 
-int64_t Scaleform_HashSetBase_findIndexAlt_u_int64(uint8_t *, uint64_t *);
+int64_t Scaleform_HashSetBase_findIndexAlt_uint64(uint8_t *, uint64_t *);
 
 // src: PC_PDB_2019 0x142176500
 void Scaleform::GFx::AS3::Instances::fl::Array::AS3lastIndexOf(long & result, ::Scaleform::GFx::AS3::Value const & searchElement, long fromIndex)
@@ -58,7 +58,7 @@ void Scaleform::GFx::AS3::Instances::fl::Array::AS3lastIndexOf(long & result, ::
             if (v5 < *(uint64_t *)(self + 0x80)) {
                 v3 = (uint8_t *)(*(int64_t *)(self + 0x78) + v6);
             }
-            else if ((((v5 < *(uint64_t *)(self + 0x48)) || (v5 > *(uint64_t *)(self + 0x50))) || (_Var2 = Scaleform_HashSetBase_findIndexAlt_u_int64 ((uint8_t *)(self + 0x98),&home_8), _Var2 < 0)) || ((v4 = *(int64_t *)(self + 0x98) + 0x20 + _Var2 * 0x38, v4 == 0 || (v3 = (uint8_t *)(v4 + 8), v3 == (uint8_t *)0x0)))) {
+            else if ((((v5 < *(uint64_t *)(self + 0x48)) || (v5 > *(uint64_t *)(self + 0x50))) || (_Var2 = Scaleform_HashSetBase_findIndexAlt_uint64 ((uint8_t *)(self + 0x98),&home_8), _Var2 < 0)) || ((v4 = *(int64_t *)(self + 0x98) + 0x20 + _Var2 * 0x38, v4 == 0 || (v3 = (uint8_t *)(v4 + 8), v3 == (uint8_t *)0x0)))) {
                 v3 = self + 0x58;
             }
             v1 = ::Scaleform::GFx::AS3::StrictEqual(*(::Scaleform::GFx::AS3::Value const *)((uint8_t *)v3), *(::Scaleform::GFx::AS3::Value const *)(a2));

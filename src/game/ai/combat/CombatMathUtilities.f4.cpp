@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x14094ce70
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_80 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -192,10 +192,10 @@ bool CheckIntersection<SweptShape<SweptShape<Cone>>, Point>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_80
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_3
 
 // @f4 0x140950090
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_99 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -398,10 +398,10 @@ bool CheckIntersection<SweptShape<SweptShape<HalfSpace>>, Point>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_99
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_3
 
 // @f4 0x1409532b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_118 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_3 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -524,10 +524,10 @@ bool CheckIntersection<SweptShape<SweptShape<Point> >, Point>(const SweptShape<S
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_118
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_3
 
 // @f4 0x14095d230
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_175 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_6 {
 class NiPoint3 {
 public:
   union {
@@ -692,10 +692,10 @@ bool CheckIntersection<SweptShape<Box>, Point>(const SweptShape<Box> &arShape1, 
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_175
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Box_Point_6
 
 // @f4 0x140963140
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_211 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_6 {
 // src: PC_PDB_2019 0x140963140
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -776,18 +776,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_207(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_7(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_204(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_5(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_207(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Cone_7(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_207(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Cone_7(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -795,10 +795,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_204(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_211
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_6
 
 // @f4 0x1409633d0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_212 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6 {
 // src: PC_PDB_2019 0x1409633d0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -879,18 +879,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_208(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_205(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_208(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_208(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -898,10 +898,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_205(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_212
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6
 
 // @f4 0x140963660
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_213 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1075,10 +1075,10 @@ bool CheckIntersection<SweptShape<Cone>, Point>(const SweptShape<Cone> &arShape1
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_213
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6
 
 // @f4 0x1409639e0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_214 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4 {
 // src: PC_PDB_2019 0x1409639e0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1159,18 +1159,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_211(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_5(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_207(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_211(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_5(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_211(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_5(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1178,10 +1178,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_207(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_214
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4
 
 // @f4 0x140963c70
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_215 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4 {
 // src: PC_PDB_2019 0x140963c70
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1262,18 +1262,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_212(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_4(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_208(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_212(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_4(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_212(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_4(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1281,10 +1281,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_208(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_215
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_4
 
 // @f4 0x140963f00
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_216 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4 {
 // src: PC_PDB_2019 0x140963f00
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1365,18 +1365,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_213(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_4(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_209(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_213(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_4(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_213(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_4(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1384,10 +1384,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_209(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_216
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_4
 
 // @f4 0x140966050
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_229 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6 {
 // src: PC_PDB_2019 0x140966050
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1468,18 +1468,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_226(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_222(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_226(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_226(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1487,10 +1487,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_222(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_229
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6
 
 // @f4 0x1409662e0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_230 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6 {
 // src: PC_PDB_2019 0x1409662e0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1571,18 +1571,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_227(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_223(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_227(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_227(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1590,10 +1590,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_223(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_230
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6
 
 // @f4 0x140966570
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_231 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6 {
 // src: PC_PDB_2019 0x140966570
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1674,18 +1674,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_228(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_224(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_228(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_228(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1693,10 +1693,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_224(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_231
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6
 
 // @f4 0x140966800
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_232 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1888,10 +1888,10 @@ bool CheckIntersection<SweptShape<HalfSpace>, Point>(const SweptShape<HalfSpace>
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_232
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6
 
 // @f4 0x140966b80
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_233 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_4 {
 // src: PC_PDB_2019 0x140966b80
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -1972,18 +1972,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_230(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_4(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_226(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_Point_4(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_230(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Point_4(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_230(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Point_4(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -1991,10 +1991,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_226(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_233
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_4
 
 // @f4 0x140966e10
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_234 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4 {
 // src: PC_PDB_2019 0x140966e10
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -2075,18 +2075,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_231(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_4(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_227(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_231(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_4(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_231(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_4(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -2094,10 +2094,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_227(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_234
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_4
 
 // @f4 0x1409690b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_247 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6 {
 class NiPoint3 {
 public:
   union {
@@ -2281,10 +2281,10 @@ bool CheckIntersection<SweptShape<Point>, Box>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_247
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6
 
 // @f4 0x140969930
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_249 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6 {
 class NiPoint3 {
 public:
   union {
@@ -2490,10 +2490,10 @@ bool CheckIntersection<SweptShape<Point>, Cone>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_249
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6
 
 // @f4 0x140969cf0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_250 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6 {
 class NiPoint3 {
 public:
   union {
@@ -2568,7 +2568,7 @@ public:
     }
   }
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern NiPoint3 NiPoint3_UNIT_Z;
 extern float real_46200000;
 namespace CombatMathUtilities {
@@ -2609,7 +2609,7 @@ inline float Sign(float afValue) {
   return afValue > 0.0f ? 1.0f : afValue < 0.0f ? -1.0f : 0.0f;
 }
 inline NiPoint3 CalculateSupport(const HalfSpace &arHalfSpace, const NiPoint3 &arDirection) {
-  NiPoint3 result = NiPoint3_ZERO_2;
+  NiPoint3 result = NiPoint3_ZERO;
   const NiPoint3 &normal = arHalfSpace.m_PlaneNormal;
   if (!(arDirection.dot(normal) >= 0.0f)) {
     result = arHalfSpace.Point + arDirection * (real_46200000 / sqrtf(arDirection.dot(arDirection)));
@@ -2712,10 +2712,10 @@ bool CheckIntersection<SweptShape<Point>, HalfSpace>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_250
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6
 
 // @f4 0x14096a0b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_251 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_6 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -2878,10 +2878,10 @@ bool CheckIntersection<SweptShape<Point>, Point>(const SweptShape<Point> &arShap
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_251
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_6
 
 // @f4 0x14096a480
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_252 {
+namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2 {
 // src: PC_PDB_2019 0x14096a480
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -2962,18 +2962,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_248(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_245(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_248(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_248(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_SweptShape_Sphere_3(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -2981,10 +2981,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_245(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_252
+}   // namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Sphere_2
 
 // @f4 0x14096a710
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_253 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape {
 // src: PC_PDB_2019 0x14096a710
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -3065,18 +3065,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_249(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_246(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_AABB_SweptShape(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_249(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_249(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -3084,10 +3084,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_246(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_253
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape
 
 // @f4 0x14096a9a0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_254 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box {
 // src: PC_PDB_2019 0x14096a9a0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -3168,18 +3168,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_250(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_Box(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_247(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_250(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Box(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_250(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Box(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -3187,10 +3187,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_247(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_254
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Box
 
 // @f4 0x14096ac30
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_255 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule {
 // src: PC_PDB_2019 0x14096ac30
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -3271,18 +3271,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_251(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_Capsule(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_248(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_251(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Capsule(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_251(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Capsule(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -3290,10 +3290,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_248(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_255
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Capsule
 
 // @f4 0x14096aec0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_256 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone {
 // src: PC_PDB_2019 0x14096aec0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -3374,18 +3374,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_252(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_249(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_252(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_252(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -3393,10 +3393,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_249(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_256
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone
 
 // @f4 0x14096c0b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_263 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14096c0b0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -3477,18 +3477,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_259(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_256(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_259(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_259(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_Cone_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -3496,10 +3496,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_256(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_263
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Cone_2
 
 // @f4 0x14096c340
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_264 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x14096c340
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -3580,18 +3580,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_260(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_AABB_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_257(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_260(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_HalfSpace_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_260(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_AABB_SweptShape_HalfSpace_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -3599,10 +3599,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_257(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_264
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2
 
 // @f4 0x14096c5d0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_265 {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -3773,10 +3773,10 @@ bool CheckIntersection<AABB, SweptShape<Point> >(const AABB &arShape1, const Swe
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_265
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2
 
 // @f4 0x14096c9d0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_Box {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -3946,7 +3946,7 @@ template <class A, class B> NiPoint3 CalculateSupport(const A &arShape1, const B
 }
 }
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Box(const CombatMathUtilities::AABB &arShape1, const CombatMathUtilities::Box &arShape2) {
+bool CombatMathUtilities_CheckIntersection_AABB_Box(const CombatMathUtilities::AABB &arShape1, const CombatMathUtilities::Box &arShape2) {
   using CombatMathUtilities::CalculateSupport;
   Simplex simplex;
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
@@ -3964,10 +3964,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUt
   } while (result == -1);
   return result == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_Box
 
 // @f4 0x14096d1b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4136,10 +4136,10 @@ bool CheckIntersection<AABB, Cone>(const AABB &arShape1, const Cone &arShape2) {
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_Cone
 
 // @f4 0x14096d520
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CheckIntersection_AABB_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4326,10 +4326,10 @@ bool CheckIntersection<AABB, HalfSpace>(const AABB &arShape1, const HalfSpace &a
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_AABB_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CheckIntersection_AABB_HalfSpace
 
 // @f4 0x14096d890
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CheckIntersection_Box {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -4508,7 +4508,7 @@ NiPoint3 CalculateSupport(const A& first, const B& second, const NiPoint3& dir) 
 }
 }
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Box(const CombatMathUtilities::Box &arShape1, const CombatMathUtilities::Box &arShape2) {
+bool CombatMathUtilities_CheckIntersection_Box(const CombatMathUtilities::Box &arShape1, const CombatMathUtilities::Box &arShape2) {
   using CombatMathUtilities::CalculateSupport;
   Simplex simplex;
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
@@ -4526,10 +4526,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUti
   } while (result == -1);
   return result == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box
 
 // @f4 0x14096dc00
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_266 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB {
 // src: PC_PDB_2019 0x14096dc00
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -4610,18 +4610,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_262(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_AABB(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_259(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_262(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_AABB(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_262(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_AABB(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -4629,10 +4629,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_259(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_266
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_AABB
 
 // @f4 0x14096de90
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_267 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape {
 // src: PC_PDB_2019 0x14096de90
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -4713,18 +4713,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_263(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_260(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Box_SweptShape(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_263(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_263(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -4732,10 +4732,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_260(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_267
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape
 
 // @f4 0x14096f080
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_274 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_2 {
 // src: PC_PDB_2019 0x14096f080
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -4816,18 +4816,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_270(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_267(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Box_SweptShape_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_270(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_270(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -4835,10 +4835,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_267(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_274
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_2
 
 // @f4 0x14096f310
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_275 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x14096f310
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -4919,18 +4919,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_271(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_268(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_271(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_271(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_Capsule_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -4938,10 +4938,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_268(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_275
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Capsule_2
 
 // @f4 0x14096f5a0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_276 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14096f5a0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -5022,18 +5022,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_272(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_269(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_272(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_272(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_Cone_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -5041,10 +5041,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_269(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_276
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Cone_2
 
 // @f4 0x14096f830
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_277 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x14096f830
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -5125,18 +5125,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_273(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_270(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_273(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_273(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Box_SweptShape_HalfSpace_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -5144,10 +5144,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_270(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_277
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2
 
 // @f4 0x14096fac0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_278 {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -5358,10 +5358,10 @@ bool CheckIntersection<Box, SweptShape<Point>>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_278
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2
 
 // @f4 0x14096fe80
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_AABB {
 class NiPoint3 {
 public:
   union {
@@ -5517,10 +5517,10 @@ bool CheckIntersection<Box, AABB>(const Box &arShape1, const AABB &arShape2) {
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_AABB
 
 // @f4 0x1409706c0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_Cone {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -5715,7 +5715,7 @@ NiPoint3 CalculateSupport(const A& first, const B& second, const NiPoint3& dir) 
 }
 }
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Cone(const CombatMathUtilities::Box &arShape1, const CombatMathUtilities::Cone &arShape2) {
+bool CombatMathUtilities_CheckIntersection_Box_Cone(const CombatMathUtilities::Box &arShape1, const CombatMathUtilities::Cone &arShape2) {
   using CombatMathUtilities::CalculateSupport;
   Simplex simplex;
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
@@ -5733,10 +5733,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUti
   } while (result == -1);
   return result == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_Cone
 
 // @f4 0x140970a30
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CheckIntersection_Box_HalfSpace {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -5935,10 +5935,10 @@ bool CheckIntersection<Box, HalfSpace>(const Box &arShape1, const HalfSpace &arS
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Box_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Box_HalfSpace
 
 // @f4 0x140974d50
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6098,10 +6098,10 @@ bool CheckIntersection<Cone, Cone>(const Cone &arShape1, const Cone &arShape2) {
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone
 
 // @f4 0x140976020
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_300 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere {
 // src: PC_PDB_2019 0x140976020
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -6182,18 +6182,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_298(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Sphere(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_291(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_298(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_Sphere(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_298(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_Sphere(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -6201,10 +6201,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_291(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_300
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Sphere
 
 // @f4 0x1409762b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_301 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2 {
 // src: PC_PDB_2019 0x1409762b0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -6285,18 +6285,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_299(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_AABB_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_292(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_299(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_AABB_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_299(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_AABB_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -6304,10 +6304,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_292(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_301
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_AABB_2
 
 // @f4 0x140976540
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_302 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2 {
 // src: PC_PDB_2019 0x140976540
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -6388,18 +6388,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_300(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_293(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_300(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_300(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_Box_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -6407,10 +6407,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_293(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_302
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Box_2
 
 // @f4 0x1409767d0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_303 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x1409767d0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -6491,18 +6491,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_301(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_294(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_301(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_301(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_Capsule_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -6510,10 +6510,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_294(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_303
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Capsule_2
 
 // @f4 0x140976a60
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_304 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_2 {
 // src: PC_PDB_2019 0x140976a60
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -6594,18 +6594,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_302(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_295(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_302(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_302(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -6613,10 +6613,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_295(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_304
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_2
 
 // @f4 0x140976cf0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_305 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x140976cf0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -6697,18 +6697,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_303(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_296(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_303(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_303(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Cone_SweptShape_HalfSpace_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -6716,10 +6716,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_296(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_305
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2
 
 // @f4 0x140976f80
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_306 {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -6910,10 +6910,10 @@ bool CheckIntersection<Cone, SweptShape<Point>>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_306
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point_2
 
 // @f4 0x140977340
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7080,10 +7080,10 @@ bool CheckIntersection<Cone, AABB>(const Cone &arShape1, const AABB &arShape2) {
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_AABB
 
 // @f4 0x1409776c0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_Box {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -7270,10 +7270,10 @@ bool CheckIntersection<Cone, Box>(const Cone &arShape1, const Box &arShape2) {
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_Box
 
 // @f4 0x140977ef0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CheckIntersection_Cone_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7467,10 +7467,10 @@ bool CheckIntersection<Cone, HalfSpace>(const Cone &arShape1, const HalfSpace &a
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Cone_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Cone_HalfSpace
 
 // @f4 0x140978640
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_HalfSpace {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -7650,10 +7650,10 @@ bool CheckIntersection<HalfSpace, HalfSpace>(const HalfSpace &arShape1, const Ha
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_HalfSpace
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace
 
 // @f4 0x1409789b0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_308 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB {
 // src: PC_PDB_2019 0x1409789b0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -7734,18 +7734,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_307(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_AABB(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_298(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_307(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_AABB(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_307(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_AABB(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -7753,10 +7753,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_298(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_308
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_AABB
 
 // @f4 0x140978c40
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_309 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box {
 // src: PC_PDB_2019 0x140978c40
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -7837,18 +7837,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_308(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_299(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_308(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_308(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Box(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -7856,10 +7856,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_299(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_309
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Box
 
 // @f4 0x140978ed0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_310 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule {
 // src: PC_PDB_2019 0x140978ed0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -7940,18 +7940,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_309(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_300(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_309(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_309(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -7959,10 +7959,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_300(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_310
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule
 
 // @f4 0x14097a0c0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_317 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x14097a0c0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -8043,18 +8043,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_316(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_307(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_316(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_316(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -8062,10 +8062,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_307(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_317
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Capsule_2
 
 // @f4 0x14097a350
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_318 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14097a350
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -8146,18 +8146,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_317(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_308(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_317(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_317(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -8165,10 +8165,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_308(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_318
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Cone_2
 
 // @f4 0x14097a5e0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_319 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2 {
 // src: PC_PDB_2019 0x14097a5e0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -8249,18 +8249,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_318(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_309(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_318(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_318(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -8268,10 +8268,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_309(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_319
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2
 
 // @f4 0x14097a870
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_320 {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8495,10 +8495,10 @@ bool CheckIntersection<HalfSpace, SweptShape<Point>>(
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_320
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point_2
 
 // @f4 0x14097ac30
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_AABB {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_AABB {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -8683,10 +8683,10 @@ bool CheckIntersection<HalfSpace, AABB>(const HalfSpace &arShape1, const AABB &a
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_AABB
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_AABB
 
 // @f4 0x14097afb0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Box {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Box {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -8865,7 +8865,7 @@ NiPoint3 CalculateSupport(const A& first, const B& second, const NiPoint3& dir) 
 }
 }
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Box(const CombatMathUtilities::HalfSpace &arShape1, const CombatMathUtilities::Box &arShape2) {
+bool CombatMathUtilities_CheckIntersection_HalfSpace_Box(const CombatMathUtilities::HalfSpace &arShape1, const CombatMathUtilities::Box &arShape2) {
   using CombatMathUtilities::CalculateSupport;
   Simplex simplex;
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
@@ -8883,10 +8883,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatM
   } while (result == -1);
   return result == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Box
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Box
 
 // @f4 0x14097b7e0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Cone {
+namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Cone {
 class NiPoint3 {
 public:
   union { struct { float x, y, z; }; float component[3]; };
@@ -9081,7 +9081,7 @@ NiPoint3 CalculateSupport(const A& first, const B& second, const NiPoint3& dir) 
 }
 }
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Cone(const CombatMathUtilities::HalfSpace &arShape1, const CombatMathUtilities::Cone &arShape2) {
+bool CombatMathUtilities_CheckIntersection_HalfSpace_Cone(const CombatMathUtilities::HalfSpace &arShape1, const CombatMathUtilities::Cone &arShape2) {
   using CombatMathUtilities::CalculateSupport;
   Simplex simplex;
   simplex.Push(CalculateSupport(arShape1, arShape2, NiPoint3_UNIT_X));
@@ -9099,10 +9099,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatM
   } while (result == -1);
   return result == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_HalfSpace_CombatMathUtilities_Cone
+}   // namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_Cone
 
 // @f4 0x14097bb50
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Point_CombatMathUtilities_Point {
+namespace ns_CombatMathUtilities_CheckIntersection_Point {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -9214,10 +9214,10 @@ bool CheckIntersection<Point, Point>(const Point &arShape1,
   return result == 1;
 }
 } // namespace CombatMathUtilities
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_Point_CombatMathUtilities_Point
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point
 
 // @f4 0x14097bde0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_321 {
+namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB {
 // src: PC_PDB_2019 0x14097bde0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -9297,18 +9297,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_323(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_311(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_323(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_323(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -9316,10 +9316,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_311(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_321
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_AABB
 
 // @f4 0x14097d260
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_329 {
+namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2 {
 // src: PC_PDB_2019 0x14097d260
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -9400,18 +9400,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_331(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_319(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_331(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_331(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -9419,10 +9419,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_319(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_329
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Box_2
 
 // @f4 0x14097d4f0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_330 {
+namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2 {
 // src: PC_PDB_2019 0x14097d4f0
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -9503,18 +9503,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_332(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_320(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_332(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_332(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -9522,10 +9522,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_320(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_330
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Capsule_2
 
 // @f4 0x14097d780
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_331 {
+namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2 {
 // src: PC_PDB_2019 0x14097d780
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -9606,18 +9606,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_333(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_321(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_333(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_333(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -9625,10 +9625,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_321(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_331
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_Cone_2
 
 // @f4 0x14097da10
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_332 {
+namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2 {
 // src: PC_PDB_2019 0x14097da10
 
 inline void* operator new(unsigned __int64, void* apWhere) throw() { return apWhere; }
@@ -9709,18 +9709,18 @@ struct Shape2;
 
 extern NiPoint3 NiPoint3_UNIT_X;
 
-__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_CombatMathUtilities_334(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
+__declspec(noalias) NiPoint3 CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2, const NiPoint3& arDirection);
 bool CombatMathUtilities_UpdateSimplex(BSTSmallArray<NiPoint3, 4>& arSimplex, NiPoint3& arDirection);
 
-bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_322(const Shape1& arShape1, const Shape2& arShape2)
+bool CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2(const Shape1& arShape1, const Shape2& arShape2)
 {
 	BSTSmallArray<NiPoint3, 4> simplex;
-	simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_334(arShape1, arShape2, NiPoint3_UNIT_X));
+	simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2(arShape1, arShape2, NiPoint3_UNIT_X));
 	NiPoint3 dir = -simplex.back();
 	char cResult = -1;
 	for (unsigned int i = 0; cResult == -1 && i < 20; ++i)
 	{
-		simplex.push_back(CombatMathUtilities_CalculateSupport_CombatMathUtilities_334(arShape1, arShape2, dir));
+		simplex.push_back(CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2(arShape1, arShape2, dir));
 		if (!(simplex.back().Dot(dir) >= 0.0f))
 			cResult = 0;
 		else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
@@ -9728,10 +9728,10 @@ bool CombatMathUtilities_CheckIntersection_CombatMathUtilities_322(const Shape1&
 	}
 	return cResult == 1;
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_332
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2
 
 // @f4 0x14097dca0
-namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_333 {
+namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_2 {
 class NiPoint3 {
 public:
   float x, y, z;
@@ -9893,117 +9893,4 @@ bool CheckIntersection<Point, SweptShape<Point> >(const Point &arShape1, const S
   return result == 1;
 }
 }
-}   // namespace ns_CombatMathUtilities_CheckIntersection_CombatMathUtilities_333
-
-// @f4 0x1409b33d0
-namespace ns_BSTArray_RemoveAt_BSTArrayIterator_CombatMathUtilities_GenericShape {
-// src: PC_PDB_2019 0x1409b33d0
-
-// Private stand-ins until include/ has the types.
-
-namespace CombatMathUtilities
-{
-// src: PDB 1.10.155 (the size, 0xA0)
-class GenericShape
-{
-public:
-    uint8_t unknown000[0xA0];
-};
-}
-
-// src: PDB 1.10.155 (members; QBuffer): the buffer is the allocator's own storage while uiUsingInternalBuffer is set,
-// else the heap block it points to
-class BSTSmallArrayHeapAllocatorCore
-{
-public:
-    void* QBuffer()
-    {
-        if (uiUsingInternalBuffer)
-            return Buffer.InternalA;
-        return Buffer.pExternal;
-    }
-
-    unsigned int uiAllocSize : 31;
-    unsigned int uiUsingInternalBuffer : 1;
-    union
-    {
-        unsigned char InternalA[8];
-        void* pExternal;
-    } Buffer;
-};
-
-// src: PDB 1.10.155 (the buffer union and QBuffer); the union's byte view is not used here
-template <unsigned int BufferBytes>
-class BSTSmallArrayHeapAllocator
-{
-public:
-    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
-
-    union
-    {
-        BSTSmallArrayHeapAllocatorCore Core;
-        uint8_t unknown000[BufferBytes + 0x8];
-    } ExtendedBuffer;
-};
-
-// src: PDB 1.10.155 (member, the constructors and the destructor with their parameters); the copy constructor
-// member-wise and the destructor empty
-template <class T>
-class BSTArrayConstIterator
-{
-public:
-    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
-    BSTArrayConstIterator(const BSTArrayConstIterator& aIt) : pCurrent(aIt.pCurrent) {}
-    ~BSTArrayConstIterator() {}
-
-protected:
-    const T* pCurrent;
-};
-
-// src: PDB 1.10.155 (base, the constructors, the destructor and dereference with their parameters); the copy
-// constructor member-wise and the destructor empty
-template <class T>
-class BSTArrayIterator : public BSTArrayConstIterator<T>
-{
-public:
-    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
-    BSTArrayIterator(const BSTArrayIterator& aIt) : BSTArrayConstIterator<T>(aIt) {}
-    ~BSTArrayIterator() {}
-
-    T& operator*() const { return const_cast<T&>(*this->pCurrent); }
-};
-
-// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QEmpty, end, GetIndex, Remove and RemoveAt with
-// their parameters); the inline members with their bodies as the template defines them; an empty array gives a null
-// iterator
-template <class T, class BlockAllocator>
-class BSTArray : protected BlockAllocator, public BSTArrayBase
-{
-public:
-    // BSTArrayBase's QEmpty in the PDB, which the shared header does not declare
-    bool QEmpty() const { return size == 0; }
-
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-
-    unsigned int GetIndex(BSTArrayIterator<T> aWhere)
-    {
-        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
-    }
-
-    void Remove(unsigned int aiIndex, unsigned int aiHowMany);
-
-    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aWhere);
-};
-
-// src: PDB 1.10.155
-template <>
-BSTArrayIterator<CombatMathUtilities::GenericShape> BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::RemoveAt(
-    BSTArrayIterator<CombatMathUtilities::GenericShape> aWhere)
-{
-    const unsigned int uiIndex = GetIndex(aWhere);
-    Remove(uiIndex, 1);
-    if (QEmpty())
-        return end();
-    return BSTArrayIterator<CombatMathUtilities::GenericShape>(static_cast<CombatMathUtilities::GenericShape*>(QBuffer()) + uiIndex);
-}
-}   // namespace ns_BSTArray_RemoveAt_BSTArrayIterator_CombatMathUtilities_GenericShape
+}   // namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_2

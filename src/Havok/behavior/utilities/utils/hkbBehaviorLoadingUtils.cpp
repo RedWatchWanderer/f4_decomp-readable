@@ -316,11 +316,11 @@ template class hkArray<hkRefPtr<Unnamed>, hkContainerHeapAllocator>;
 
 // @f4 0x1418b8b60
 namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_remove {
-void hkMapBase_remove_u_int64(void*, void*);
+void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
 
 void* hkPointerMap_void_int_hkContainerHeapAllocator_remove(void* apArg1, void* apArg2)
 {
-    hkMapBase_remove_u_int64(apArg1, apArg2);
+    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_remove

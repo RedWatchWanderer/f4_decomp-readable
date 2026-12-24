@@ -7,7 +7,7 @@
 #include <string.h>
 
 // @f4 0x141b40260
-namespace ns_NiMemStream_ctor_void_u_int64 {
+namespace ns_NiMemStream_ctor_uint64 {
 // NiMemStream constructor. src: RTTI (vtable ??_7NiMemStream@@6B@ and base ??_7NiBinaryStream@@6B@)
 
 void NiBinaryStream_ctor(void* p);
@@ -39,33 +39,33 @@ NiMemStream::NiMemStream(void* buffer, uint64_t size) : NiBinaryStream((void*)th
     this->field30 = true;
     this->field31 = false;
 }
-}   // namespace ns_NiMemStream_ctor_void_u_int64
+}   // namespace ns_NiMemStream_ctor_uint64
 
 // @f4 0x141b402c0
-namespace ns_NiMemStream_ctor_void {
+namespace ns_NiMemStream_ctor {
 uint64_t NiBinaryStream_ctor();
-uint64_t NiMalloc_u_int64(uint32_t);
+uint64_t NiMalloc_uint64(uint32_t);
 
 extern unsigned char NiMemStream_vftable[];
 
-uint64_t NiMemStream_ctor_void(uint64_t arg1)
+uint64_t NiMemStream_ctor(uint64_t arg1)
 {
     NiBinaryStream_ctor();
     *reinterpret_cast<uint64_t*>(arg1 + 0x28) = 0x400;
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(NiMemStream_vftable);
-    const uint64_t callResult2 = NiMalloc_u_int64(0x400);
+    const uint64_t callResult2 = NiMalloc_uint64(0x400);
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = callResult2;
     *reinterpret_cast<uint64_t*>(arg1 + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(arg1 + 0x30) = static_cast<uint16_t>(0);
     return arg1;
 }
-}   // namespace ns_NiMemStream_ctor_void
+}   // namespace ns_NiMemStream_ctor
 
 // @f4 0x141b40310
 namespace ns_NiMemStream_dtor {
 extern "C" void* NiMemStream_vftable;
-extern "C" void NiFree_void(void* ptr);
+extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiBinaryStream_dtor(void* self);
 
 struct NiMemStream {
@@ -83,7 +83,7 @@ extern "C" void NiMemStream_dtor(NiMemStream* self)
 {
     self->vtable = &NiMemStream_vftable;
     if (self->unk30 == 0 && self->unk31 == 0) {
-        NiFree_void(self->buffer);
+        NiFree_NiMemoryDefines(self->buffer);
     }
     NiBinaryStream_dtor(self);
 }
@@ -308,7 +308,7 @@ namespace ns_NiMemStream_scalar_deleting_dtor {
 extern const void* const NiMemStream_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
-void NiFree_void(void* buffer);
+void NiFree_NiMemoryDefines(void* buffer);
 void NiBinaryStream_dtor(void* stream);
 void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
 void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
@@ -318,7 +318,7 @@ void* DeleteNiMemStream(unsigned char* stream, uint32_t flags) {
     const bool releaseBuffer = stream[0x30] == 0;
     *reinterpret_cast<const void* const**>(stream) = NiMemStream_vftable;
     if (releaseBuffer && !stream[0x31]) {
-        NiFree_void(*reinterpret_cast<void**>(stream + 0x10));
+        NiFree_NiMemoryDefines(*reinterpret_cast<void**>(stream + 0x10));
     }
     NiBinaryStream_dtor(stream);
     if (flags & 1) {

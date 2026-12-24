@@ -17,8 +17,8 @@ namespace ns_PlayerRegionState_DetermineRegionStateFromLocation {
 
 struct RegionContext {
     unsigned previous;
-    RegionContext() : previous(etMemContextS_2) { etMemContextS_2 = 102; }
-    ~RegionContext() { etMemContextS_2 = previous; }
+    RegionContext() : previous(etMemContextS) { etMemContextS = 102; }
+    ~RegionContext() { etMemContextS = previous; }
 };
 
 class TESRegionPoint {

@@ -162,9 +162,9 @@ extern void bhkNPCollisionObject_ResetSim(NiAVObject *apObject, bool) throw();
 extern void NiAVObject_Update(NiAVObject *self, NiUpdateData &arData) throw();
 extern bool bhkWorld_SetMotion(NiAVObject *apObject, int aeType, bool abRecurse,
                           bool abForce, bool abAllowActivate) throw();
-extern void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor(BSAnimationGraphManager *self, RagdollFlag &arFunctor) throw();
-extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor(BSAnimationGraphManager *self, RagdollFlag &arFunctor) throw();
-extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(BSAnimationGraphManager *self, RagdollFlag &arFunctor) throw();
+extern void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(BSAnimationGraphManager *self, RagdollFlag &arFunctor) throw();
+extern void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(BSAnimationGraphManager *self, RagdollFlag &arFunctor) throw();
+extern void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(BSAnimationGraphManager *self, RagdollFlag &arFunctor) throw();
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(NiAVObject *self, const RagdollFlag &arFlag) throw();
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 
@@ -224,21 +224,21 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
         bool found;
         ManagerPtr spManager(apRef->animationHolder, found);
         if (found)
-          BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils_SyncFromTargetFunctor(spManager.ptr, syncTransfFunc);
+          BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(spManager.ptr, syncTransfFunc);
       }
       RagdollFlag initRagdollFunc = {false};
       {
         bool found;
         ManagerPtr spManager(apRef->animationHolder, found);
         if (found)
-          BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_InitRagdollFunctor(spManager.ptr, initRagdollFunc);
+          BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(spManager.ptr, initRagdollFunc);
       }
       RagdollFlag hasRagdollFunc = {false};
       {
         bool found;
         ManagerPtr spManager(apRef->animationHolder, found);
         if (found)
-          BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(spManager.ptr, hasRagdollFunc);
+          BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(spManager.ptr, hasRagdollFunc);
       }
       if (hasRagdollFunc.value) {
         BSVisit_TraverseScenegraphNPCollision_lambda_10e70517(Get3DOf(apRef), RagdollFlag());
@@ -251,7 +251,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR *apRef) {
 
 // @f4 0x1401e3f50
 namespace ns_RagDollData_UpdateBip01NodeFromRagdollData {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -275,7 +275,7 @@ public:
     TESObjectREFRVtbl* vtbl;
 };
 
-void ApplyRotationToFirstChild_NiAVObject_NiMatrix3(TESObjectREFR* node, NiMatrix3* rot);
+void ApplyRotationToFirstChild(TESObjectREFR* node, NiMatrix3* rot);
 void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3* rot, float x, float y, float z);
 
 class RagDollData {
@@ -299,7 +299,7 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef)
         }
     }
 
-    if (Bip01Rot.x == NiPoint3_ZERO_2 && Bip01Rot.y == NiPoint3_ZERO_y &&
+    if (Bip01Rot.x == NiPoint3_ZERO && Bip01Rot.y == NiPoint3_ZERO_y &&
         Bip01Rot.z == NiPoint3_ZERO_z) {
         return;
     }
@@ -307,7 +307,7 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* apRef)
     if (node) {
         NiMatrix3 rot;
         NiMatrix3_FromEulerAnglesXYZ(&rot, Bip01Rot.x, Bip01Rot.y, Bip01Rot.z);
-        ApplyRotationToFirstChild_NiAVObject_NiMatrix3(node, &rot);
+        ApplyRotationToFirstChild(node, &rot);
     }
 }
 }   // namespace ns_RagDollData_UpdateBip01NodeFromRagdollData

@@ -20,7 +20,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 struct FilePool : BSTArrayHeapAllocator, BSTArrayBase {};
-extern FilePool ArrayA_2;
+extern FilePool ArrayA;
 
 template <class T> struct BSStaticArray {
   T *data;
@@ -54,8 +54,8 @@ const TESFileArray *TESFileArray::Remove(TESFile *apFile) const {
     break;
   case 1: {
     found = 0;
-    TESFileArray **entries = static_cast<TESFileArray **>(ArrayA_2.data);
-    for (unsigned i = 0; !found && i < ArrayA_2.size; ++i) {
+    TESFileArray **entries = static_cast<TESFileArray **>(ArrayA.data);
+    for (unsigned i = 0; !found && i < ArrayA.size; ++i) {
       TESFileArray *item = entries[i];
       bool same = item->size == count - 1;
       for (unsigned j = 0; same && j < item->size; ++j)
@@ -80,11 +80,11 @@ const TESFileArray *TESFileArray::Remove(TESFile *apFile) const {
           created->data[i] = this->data[i];
       } else
         created = 0;
-      BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&ArrayA_2);
-      unsigned index = ArrayA_2.AddUninitialized(
-          allocator, ArrayA_2.capacity, sizeof(created));
+      BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&ArrayA);
+      unsigned index = ArrayA.AddUninitialized(
+          allocator, ArrayA.capacity, sizeof(created));
       if (index != -1)
-        new (static_cast<TESFileArray **>(ArrayA_2.data) + index)
+        new (static_cast<TESFileArray **>(ArrayA.data) + index)
             TESFileArray *(created);
       found = created;
     }

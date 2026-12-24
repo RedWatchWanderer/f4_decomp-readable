@@ -107,10 +107,10 @@ struct AttenEntry
 };
 
 class BSMultisound;
-void GetSortedAttenArray_BSMultisound(BSScrapArray<AttenEntry>& arArray, const BSMultisound& arMultisound, float afDistance);
+void GetSortedAttenArray_BSScrapArray_AttenIndexPair(BSScrapArray<AttenEntry>& arArray, const BSMultisound& arMultisound, float afDistance);
 inline void GetSortedAttenArray(BSScrapArray<AttenEntry>& arArray, const BSMultisound& arMultisound, float afDistance)
 {
-    GetSortedAttenArray_BSMultisound(arArray, arMultisound, afDistance);
+    GetSortedAttenArray_BSScrapArray_AttenIndexPair(arArray, arMultisound, afDistance);
 }
 
 class BSMultisound

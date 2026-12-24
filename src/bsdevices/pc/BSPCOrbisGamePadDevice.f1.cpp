@@ -465,7 +465,7 @@ struct PositionCodec {
     unsigned int resetCount;
 };
 
-int gbeUpdate_GyroBiasEstimatePrm_short_short_short_GyroValF_GyroValF(void* table, unsigned short a, unsigned short b, unsigned short c, float* out1, float* out2);
+int gbeUpdate(void* table, unsigned short a, unsigned short b, unsigned short c, float* out1, float* out2);
 
 // libpadUpdateMotion
 void libpadUpdateMotion(PositionCodec* codec, PacketSink* sink, const PacketSource* src)
@@ -474,7 +474,7 @@ void libpadUpdateMotion(PositionCodec* codec, PacketSink* sink, const PacketSour
     if ((codec->flags & 1) && ready) {
         float result[4];
         float extra[4];
-        if (gbeUpdate_GyroBiasEstimatePrm_short_short_short_GyroValF_GyroValF(codec->table, src->posX, src->posY, src->posZ, result, extra)) {
+        if (gbeUpdate(codec->table, src->posX, src->posY, src->posZ, result, extra)) {
             codec->baseX = result[0];
             codec->baseY = result[1];
             codec->baseZ = result[2];
@@ -657,7 +657,7 @@ extern "C" long HidP_GetCaps(PreparsedData *, HidCaps *);
 extern "C" unsigned char HidD_GetFeature(void *, void *, unsigned long);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 // hasCrcErrorOnBtHid returns the error flag in the low byte.
-extern bool hasCrcErrorOnBtHid_2(unsigned char reportID, const void *report, unsigned length);
+extern bool hasCrcErrorOnBtHid(unsigned char reportID, const void *report, unsigned length);
 
 enum ReportStatus {
   reportOk = 0,
@@ -705,7 +705,7 @@ int _libpadReceiveFeatureReport(int deviceID, unsigned char *report, unsigned sh
           status = HidD_GetFeature(handle, buffer, requested) ? reportOk : reportFailed;
           GetLastError();
           if (!status) {
-            if (checkCrc && hasCrcErrorOnBtHid_2(0xa3, buffer, requested))
+            if (checkCrc && hasCrcErrorOnBtHid(0xa3, buffer, requested))
               status = reportFailed;
             else {
               memset(report, 0, length);

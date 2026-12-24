@@ -6,7 +6,7 @@
 #include <string.h>
 
 // @f4 0x14226af00
-namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_Scaleform_GFx_MovieDef {
+namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite {
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 struct ObjectSlot
@@ -14,14 +14,14 @@ struct ObjectSlot
     void* object;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_Scaleform_GFx_MovieDef(ObjectSlot* slot, void* replacement)
+ObjectSlot* Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite(ObjectSlot* slot, void* replacement)
 {
     if (replacement)
         Scaleform_GFx_Resource_AddRef(replacement);
     slot->object = replacement;
     return slot;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_Scaleform_GFx_MovieDef
+}   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDef_ctor_GFx_Sprite
 
 // @f4 0x14226af40
 namespace ns_Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor {
@@ -42,10 +42,10 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor(ObjectSlot* slot, void*
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_TimelineDef_ctor
 
 // @f4 0x14226afc0
-namespace ns_Scaleform_GFx_FontHandle_ctor_GFx_Sprite {
+namespace ns_Scaleform_GFx_FontHandle_ctor_Render {
 extern uint8_t Scaleform_GFx_FontHandle_vftable;
 
-void Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite(void* self, void* a2, void* a3, void* a4, uint32_t a5);
+void Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(void* self, void* a2, void* a3, void* a4, uint32_t a5);
 void Scaleform_GFx_Resource_AddRef(void* object);
 
 struct Constructed
@@ -60,9 +60,9 @@ struct Constructed
     void* unk38;
 };
 
-Constructed* Scaleform_GFx_FontHandle_ctor_GFx_Sprite(Constructed* self, void* a2, void* a3, void* a4, uint32_t a5, void* a6)
+Constructed* Scaleform_GFx_FontHandle_ctor_Render(Constructed* self, void* a2, void* a3, void* a4, uint32_t a5, void* a6)
 {
-    Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite(self, a2, a3, a4, a5);
+    Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(self, a2, a3, a4, a5);
 
     self->vtable = &Scaleform_GFx_FontHandle_vftable;
 
@@ -72,16 +72,16 @@ Constructed* Scaleform_GFx_FontHandle_ctor_GFx_Sprite(Constructed* self, void* a
     self->unk38 = a6;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_FontHandle_ctor_GFx_Sprite
+}   // namespace ns_Scaleform_GFx_FontHandle_ctor_Render
 
 // @f4 0x14226b010
-namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite {
+namespace ns_Scaleform_Render_Text_FontHandle_ctor_FontManagerBase {
 // src: PC_PDB_2019 0x14226b010 (declaration types; members are read and written at byte offsets)
 
 extern uint8_t Scaleform_RefCountImplCore_vftable[];
 extern uint8_t Scaleform_Render_Text_FontHandle_vftable[];
-int32_t Scaleform_String_CompareNoCase_char_char(uint8_t*, uint8_t*);
-uint8_t* Scaleform_StringLH_ctor_void(uint8_t*);
+int32_t Scaleform_String_CompareNoCase_SF_String(uint8_t*, uint8_t*);
+uint8_t* Scaleform_StringLH_ctor_SF_String(uint8_t*);
 void Scaleform_RefCountImpl_AddRef(uint8_t*);
 void Scaleform_String_operator_assign_char(uint8_t*, uint8_t*);
 
@@ -90,7 +90,7 @@ struct Vol_0_uint64_t
     uint64_t volatile f;
 };
 
-uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3, uint32_t a4)
+uint64_t Scaleform_Render_Text_FontHandle_ctor_FontManagerBase(uint8_t* a0, uint64_t a1, uint64_t a2, uint64_t a3, uint32_t a4)
 {
     uint64_t v0;
     uint64_t v1;
@@ -103,7 +103,7 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite(uint8_t* a0, uint64_t 
     *(uint32_t*)(a0 + 0x8) = 1;
     *(uint64_t*)(a0) = (uint64_t)Scaleform_Render_Text_FontHandle_vftable;
     *(uint32_t*)((a0 + 0x20) - 0x8) = a4;
-    Scaleform_StringLH_ctor_void((a0 + 0x20));
+    Scaleform_StringLH_ctor_SF_String((a0 + 0x20));
     *(uint32_t*)(a0 + 0x28) = 0x3f800000;
     if ((a2 != (uint64_t)0)) {
         Scaleform_RefCountImpl_AddRef((uint8_t*)a2);
@@ -116,7 +116,7 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite(uint8_t* a0, uint64_t 
         t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v0);
         r1 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8))(v0);
         t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
-        r3 = Scaleform_String_CompareNoCase_char_char((uint8_t*)r1, (uint8_t*)a3);
+        r3 = Scaleform_String_CompareNoCase_SF_String((uint8_t*)r1, (uint8_t*)a3);
         if (((uint32_t)r3 != 0)) {
             Scaleform_String_operator_assign_char((a0 + 0x20), (uint8_t*)a3);
         }
@@ -126,10 +126,10 @@ uint64_t Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite(uint8_t* a0, uint64_t 
     }
     return (uint64_t)a0;
 }
-}   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_GFx_Sprite
+}   // namespace ns_Scaleform_Render_Text_FontHandle_ctor_FontManagerBase
 
 // @f4 0x14226b360
-namespace ns_Scaleform_ListAllocBase_dtor_GFx_Sprite {
+namespace ns_Scaleform_ListAllocBase_dtor_GFx {
 struct Node
 {
     uint8_t unknown000[0x15e0];
@@ -155,7 +155,7 @@ struct Interface
 
 extern Interface* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ListAllocBase_dtor_GFx_Sprite(Node** object)
+void Scaleform_ListAllocBase_dtor_GFx(Node** object)
 {
     Node* current = *object;
     if (current == NULL)
@@ -170,7 +170,7 @@ void Scaleform_ListAllocBase_dtor_GFx_Sprite(Node** object)
             break;
     }
 }
-}   // namespace ns_Scaleform_ListAllocBase_dtor_GFx_Sprite
+}   // namespace ns_Scaleform_ListAllocBase_dtor_GFx
 
 // @f4 0x14226b3a0
 namespace ns_Scaleform_ListAllocDH_dtor {
@@ -395,8 +395,8 @@ struct Object3
 };
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
-extern unsigned char Scaleform_GFx_Sprite_vftable[];
-extern unsigned char Scaleform_GFx_Sprite_vftable_2[];
+extern unsigned char Scaleform_GFx_Sprite_vftable_RefCountBaseWeakSupport[];
+extern unsigned char Scaleform_GFx_Sprite_vftable_LogBase[];
 void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_GFx_Resource_Release(void*);
 void Scaleform_GFx_CharacterHandle_dtor(void*);
@@ -406,8 +406,8 @@ void Scaleform_GFx_DisplayObjContainer_dtor(void*);
 
 void Scaleform_GFx_Sprite_dtor(Object* apArg1)
 {
-    apArg1->m0 = Scaleform_GFx_Sprite_vftable;
-    apArg1->m18 = Scaleform_GFx_Sprite_vftable_2;
+    apArg1->m0 = Scaleform_GFx_Sprite_vftable_RefCountBaseWeakSupport;
+    apArg1->m18 = Scaleform_GFx_Sprite_vftable_LogBase;
     Scaleform_GFx_DisplayList_Clear(&apArg1->md8, apArg1);
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(apArg1);
     void* value6 = apArg1->m128;
@@ -543,7 +543,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_FontHandle_operator_assign_GFx_Sprite
 
 // @f4 0x14226b6d0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_Sprite {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FontHandle {
 struct Object;
 
 struct Object
@@ -566,7 +566,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_Sprite(void* apArg1, int apArg2)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_FontHandle(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -575,10 +575,10 @@ void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_Sprite(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_Sprite
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_FontHandle
 
 // @f4 0x14226b710
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_Sprite {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74 {
 struct Object;
 
 struct Object
@@ -601,7 +601,7 @@ struct Object
 extern Object* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void*, int);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_Sprite(void* apArg1, int apArg2)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74(void* apArg1, int apArg2)
 {
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -610,7 +610,7 @@ void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_Sprite(void* apArg
     }
     return apArg1;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_GFx_Sprite
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImpl_74
 
 // @f4 0x14226b750
 namespace ns_Scaleform_GFx_FontHandle_scalar_deleting_dtor {
@@ -711,12 +711,12 @@ Object* Scaleform_Render_Text_FontHandle_scalar_deleting_dtor(Object* self, int 
 
 // @f4 0x14226b800
 namespace ns_Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor {
-extern void operator_delete_void(void);
+extern void operator_delete_BGSAIWorldLocation(void);
 
 uint64_t Scaleform_GFx_TimelineSnapshot_SnapshotElement_scalar_deleting_dtor(uint64_t argument1,uint8_t argument2)
 {
   if ((argument2 & 1) != 0) {
-    operator_delete_void();
+    operator_delete_BGSAIWorldLocation();
   }
   return argument1;
 }
@@ -918,7 +918,7 @@ public:
     virtual void ve0();
     virtual void ve8();
     virtual void vf0();
-    virtual bool vf8_14226b950(); // slot 31
+    virtual bool LocalVf8(); // slot 31
 };
 
 class AvmDisplayObjBase
@@ -1077,12 +1077,12 @@ int Sprite::CheckAdvanceStatus(bool playingNow)
     }
     else if (playingNow)
     {
-        if (advanceDisabled || !AvmObjOffset || !GetAvmObjImpl()->ToAvmSpriteBase()->vf8_14226b950())
+        if (advanceDisabled || !AvmObjOffset || !GetAvmObjImpl()->ToAvmSpriteBase()->LocalVf8())
             rv = -1;
     }
     else
     {
-        if (!advanceDisabled && AvmObjOffset && GetAvmObjImpl()->ToAvmSpriteBase()->vf8_14226b950())
+        if (!advanceDisabled && AvmObjOffset && GetAvmObjImpl()->ToAvmSpriteBase()->LocalVf8())
             rv = 1;
     }
     return rv;
@@ -5851,7 +5851,7 @@ void Sprite::SetHitArea(Sprite* phitArea)
 }   // namespace ns_Scaleform_GFx_Sprite_SetHitArea
 
 // @f4 0x14226d820
-namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_Scaleform_GFx_FontHandle {
+namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_FontHandle {
 namespace Scaleform { namespace GFx {
 class FontHandle;
 class FontManager { public: void SetIMECandidateFont(FontHandle* pfont); };
@@ -5911,7 +5911,7 @@ void Scaleform::GFx::Sprite::SetIMECandidateListFont(FontHandle* pfontHandle) {
     if (pfontHandle)
         pRootNode->pFontManager->SetIMECandidateFont(pfontHandle);
 }
-}   // namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_Scaleform_GFx_FontHandle
+}   // namespace ns_Scaleform_GFx_Sprite_SetIMECandidateListFont_FontHandle
 
 // @f4 0x14226da00
 namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately {
@@ -6013,7 +6013,7 @@ struct Object
     uint32_t unk118;
 };
 
-void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_AS3_All(Object* object);
+void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(Object* object);
 
 void Scaleform_GFx_Sprite_SetPlayState(Object* object, uint32_t value)
 {
@@ -6025,7 +6025,7 @@ void Scaleform_GFx_Sprite_SetPlayState(Object* object, uint32_t value)
     if (object->unk2c < -1)
         return;
     if (((uint8_t)(flags >> 4) & 1) == 0)
-        Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_AS3_All(object);
+        Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(object);
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetPlayState
 
@@ -6271,7 +6271,7 @@ void Sprite::SetVisible(bool visible)
 }   // namespace ns_Scaleform_GFx_Sprite_SetVisible
 
 // @f4 0x14226dc00
-namespace ns_Scaleform_ListAllocBase_freeMem_GFx_Sprite {
+namespace ns_Scaleform_ListAllocBase_freeMem_GFx {
 struct Node
 {
     uint8_t unknown000[0x15e0];
@@ -6297,7 +6297,7 @@ struct Interface
 
 extern Interface* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ListAllocBase_freeMem_GFx_Sprite(Node** object)
+void Scaleform_ListAllocBase_freeMem_GFx(Node** object)
 {
     Node* current = *object;
     if (current == NULL)
@@ -6312,7 +6312,7 @@ void Scaleform_ListAllocBase_freeMem_GFx_Sprite(Node** object)
             break;
     }
 }
-}   // namespace ns_Scaleform_ListAllocBase_freeMem_GFx_Sprite
+}   // namespace ns_Scaleform_ListAllocBase_freeMem_GFx
 
 // @f4 0x142b21290
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GFx_Sprite {

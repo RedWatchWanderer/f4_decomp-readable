@@ -5,6 +5,9 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include <stdint.h>
+#include <emmintrin.h>
+#include "BSTArray.h"
 
 // @f4 0x1417696d0
 namespace ns_hkBlockStreamCommandWriter_ctor {
@@ -224,9 +227,9 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct hkRefPtr_141769950 {
+struct LocalHkRefPtr {
     // Takes the new reference, drops the old one.
-    __forceinline hkRefPtr_141769950& operator=(hkReferencedObject* pointer)
+    __forceinline LocalHkRefPtr& operator=(hkReferencedObject* pointer)
     {
         if (pointer)
             pointer->addReference();
@@ -239,7 +242,7 @@ struct hkRefPtr_141769950 {
 };
 
 // src: reasoned name (stores a reference-counted pointer at an index)
-void SetHavokReference(hkRefPtr_141769950* references, int index, hkReferencedObject* pointer)
+void SetHavokReference(LocalHkRefPtr* references, int index, hkReferencedObject* pointer)
 {
     references[index] = pointer;
 }
@@ -334,14 +337,14 @@ Pointer* hkBlockStream_Writer_ctor(Pointer* ptr)
 
 // @f4 0x141769a50
 namespace ns_ErrorCommandDispatcher_dtor {
-struct C141769a50 {
+struct LocalC {
     char* vptr;               // 0x00
 };
 
 // src: reasoned - constructor/destructor step that installs a vtable
 extern "C" char hkBaseObject_vftable;
 
-void ErrorCommandDispatcher_dtor(C141769a50* self)
+void ErrorCommandDispatcher_dtor(LocalC* self)
 {
     self->vptr = &hkBaseObject_vftable;
 }
@@ -555,3 +558,29 @@ void* hkBlockStream_Writer_reserve(Buffer* buffer, int size)
     return hkBlockStreamBase_Writer_allocateAndAccessNewBlock(buffer, size);
 }
 }   // namespace ns_hkBlockStream_Writer_reserve
+
+// @f4 0x142ae1a40
+namespace ns_init_g_errorDispatcher {
+void atexit_g_errorDispatcher();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object g_errorDispatcher is statically initialised with the ErrorCommandDispatcher vtable)
+// Registers the exit-time destructor of that ErrorCommandDispatcher object.
+int RegisterExitDestructor_ErrorCommandDispatcher()
+{
+    return atexit_atonexit(atexit_g_errorDispatcher);
+}
+}   // namespace ns_init_g_errorDispatcher
+
+// @f4 0x142bfca80
+namespace ns_atexit_g_errorDispatcher {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char hkBaseObject_vftable;
+extern void* g_errorDispatcher;
+
+void atexit_g_errorDispatcher()
+{
+    g_errorDispatcher = &hkBaseObject_vftable;
+}
+}   // namespace ns_atexit_g_errorDispatcher

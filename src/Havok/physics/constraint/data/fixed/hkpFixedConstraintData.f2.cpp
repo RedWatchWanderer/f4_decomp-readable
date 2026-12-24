@@ -18,7 +18,7 @@ private:
     unsigned char m_state[0x18];    // 0x08, state of the base constraint data
 };
 
-class hkpFixedConstraintData_14192b750 : public hkpConstraintData
+class LocalHkpFixedConstraintData : public hkpConstraintData
 {
 public:
     struct Atoms
@@ -35,7 +35,7 @@ public:
     Atoms m_atoms;                // 0x20
 };
 
-void hkpFixedConstraintData_setMaximumLinearImpulse(hkpFixedConstraintData_14192b750* self, float maxLinearImpulse)
+void hkpFixedConstraintData_setMaximumLinearImpulse(LocalHkpFixedConstraintData* self, float maxLinearImpulse)
 {
     self->m_atoms.m_maximumLinearImpulse = maxLinearImpulse;
     self->m_atoms.m_limitValid = 3.40282e38f > maxLinearImpulse;

@@ -34,7 +34,7 @@ public:
     }
     bool Set(const char* apString, uint64_t auiMinSize);
     BSStringT& operator+=(const char* string);
-    const char* GetString() const { return this->pString ? this->pString : string_2; }
+    const char* GetString() const { return this->pString ? this->pString : str_empty; }
 };
 
 // @f4-second-body 0x140044040
@@ -246,13 +246,13 @@ const char* TESObjectREFR_GetBaseFullName(const TESObjectREFR* refr);
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* refr);
 DifficultyLevel PlayerCharacter_GetDifficultyLevel(const TESObjectREFR* refr);
 unsigned short Actor_GetLevel(const TESObjectREFR* refr);
-void TranslatePlayerIDToPlayerNameSuffix_u_int64_BSFixedString(uint64_t playerID, BSFixedString& suffix);
+void TranslatePlayerIDToPlayerNameSuffix(uint64_t playerID, BSFixedString& suffix);
 
 extern TESObjectREFR* pPlayer_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char* sDefaultPlayerName_uValue_str;
-extern char string_2[];
-extern char string_786[];
+extern char str_empty[];
+extern char str_empty_38[];
 
 class BGSSaveLoadManager
 {
@@ -337,7 +337,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
         if (playername.QLength() != 0 && playername.pData != BSFixedString(sDefaultPlayerName_uValue_str).pData)
         {
             BSFixedString suffix;
-            TranslatePlayerIDToPlayerNameSuffix_u_int64_BSFixedString(CurrentPlayerID, suffix);
+            TranslatePlayerIDToPlayerNameSuffix(CurrentPlayerID, suffix);
             if (suffix.QLength() != 0)
             {
                 char ptemp[260] = "\0";
@@ -394,7 +394,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
     {
         psuffix[suffixLength++] = 'S';
     }
-    if (BSTSingletonSDMBase_pinstanceS_17->CheckModsLoaded(true))
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(true))
     {
         psuffix[suffixLength++] = 'M';
     }
@@ -421,7 +421,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* apSaveFileName, bool abDispl
             {
                 apSaveFileName[i] = ' ';
             }
-            else if (strchr(string_786, apSaveFileName[i]) != 0)
+            else if (strchr(str_empty_38, apSaveFileName[i]) != 0)
             {
                 apSaveFileName[i] = apSaveFileName[i] == '"' ? '\'' : ' ';
             }

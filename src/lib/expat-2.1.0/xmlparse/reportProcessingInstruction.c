@@ -63,7 +63,7 @@ __declspec(dllexport) void normalizeLines(char *s)
   *p = 0;
 }
 
-int reportProcessingInstruction_2(void *parserObject, const Encoding *encoding,
+int reportProcessingInstruction(void *parserObject, const Encoding *encoding,
                                   const char *start, const char *end)
 {
    Parser *parser = (Parser *)parserObject;

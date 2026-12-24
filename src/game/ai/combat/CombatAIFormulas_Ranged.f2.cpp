@@ -15,7 +15,7 @@ extern float fCombatRangedTargetCloseDistanceMin_uValue_str;
 extern float fCombatRangedTargetCloseDistanceMax_uValue_str;
 
 extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(void* actor);
-extern "C" float CombatAIFormulas_Interpolate_float_float_float_float_float(float value, float min, float max, float weight, float base);
+extern "C" float CombatAIFormulas_Interpolate_2(float value, float min, float max, float weight, float base);
 extern "C" float CombatAIFormulas_Approach(float from, float to, float t);
 
 struct CombatInventory
@@ -48,7 +48,7 @@ float CombatAIFormulas_CalcRangedModifiedOffensiveMult(Actor* arActor)
         else
             effectiveMin = real_7f7fffff;
 
-        float closeFactor = CombatAIFormulas_Interpolate_float_float_float_float_float(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, real_3f800000, 0.0f);
+        float closeFactor = CombatAIFormulas_Interpolate_2(effectiveMin, fCombatRangedTargetCloseDistanceMin_uValue_str, fCombatRangedTargetCloseDistanceMax_uValue_str, real_3f800000, 0.0f);
         return CombatAIFormulas_Approach(result, fCombatRangedTargetCloseOffsensiveMult_uValue_str, closeFactor);
     }
     return result;
@@ -100,7 +100,7 @@ float CombatAIFormulas::CalcRangedBowAttackHoldTime(Actor* apActor, Actor* apTar
 }   // namespace ns_CombatAIFormulas_CalcRangedBowAttackHoldTime
 
 // @f4 0x141240b20
-namespace ns_lambda_c794d273_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call {
 // Stand-ins for the owner and its collaborators (Q5 flagged until include/ has them).
 struct Node {
     void* f00;              // +0x00
@@ -118,22 +118,22 @@ public:
     Node* root;    // +0x00
     float* pval;            // +0x08
 
-    int lambda_c794d273_operator_call(Other* o);
+    int CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* o);
 };
 
-extern float CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex(void*, Other*, uint32_t);
+extern float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(void*, Other*, uint32_t);
 
-int Owner::lambda_c794d273_operator_call(Other* o)
+int Owner::CombatAIFormulas_Ranged_lambda_c794d273_operator_call(Other* o)
 {
-    float r = CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex(root->f00, o, o->f18);
+    float r = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(root->f00, o, o->f18);
     float cur = *pval;
     *pval = (cur < r) ? cur : r;
     return 1;
 }
-}   // namespace ns_lambda_c794d273_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_c794d273_operator_call
 
 // @f4 0x141240e60
-namespace ns_lambda_4a42bf54_operator_call {
+namespace ns_CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call {
 struct Actor;
 
 struct WeaponEntry {
@@ -154,14 +154,14 @@ struct Functor {
     Context* pContext;
 };
 
-float CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex(Actor* apActor, const WeaponEntry& arWeapon, uint32_t auiEquipIndex);
+float CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(Actor* apActor, const WeaponEntry& arWeapon, uint32_t auiEquipIndex);
 
-int32_t lambda_4a42bf54_operator_call(const Functor* apFunctor, const WeaponEntry& arWeapon)
+int32_t CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call(const Functor* apFunctor, const WeaponEntry& arWeapon)
 {
     Context* pContext = apFunctor->pContext;
-    float fTime = CombatAIFormulas_CalcTimeUntilReload_Actor_BGSObjectInstanceT_TESObjectWEAP_BGSEquipIndex(pContext->pActorHolder->pActor, arWeapon, arWeapon.uiEquipIndex);
+    float fTime = CombatAIFormulas_CalcTimeUntilReload_BGSObjectInstanceT(pContext->pActorHolder->pActor, arWeapon, arWeapon.uiEquipIndex);
     float* pMinTime = pContext->pMinTime;
     *pMinTime = (*pMinTime < fTime) ? *pMinTime : fTime;
     return 1;
 }
-}   // namespace ns_lambda_4a42bf54_operator_call
+}   // namespace ns_CombatAIFormulas_Ranged_lambda_4a42bf54_operator_call

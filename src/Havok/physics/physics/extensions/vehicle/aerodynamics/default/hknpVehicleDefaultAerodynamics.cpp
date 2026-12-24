@@ -226,7 +226,7 @@ float hknpVehicleDefaultAerodynamics_calcAerodynamicLift(const RatioSource* self
 }   // namespace ns_hknpVehicleDefaultAerodynamics_calcAerodynamicLift
 
 // @f4 0x141f95a50
-namespace ns_hknpVehicleAerodynamics_ctor_void {
+namespace ns_hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics {
 struct Object;
 
 struct Object
@@ -237,10 +237,10 @@ struct Object
 
 extern unsigned char hknpVehicleAerodynamics_vftable[];
 
-Object* hknpVehicleAerodynamics_ctor_void(Object* apArg1)
+Object* hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics(Object* apArg1)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hknpVehicleAerodynamics_vftable;
     return apArg1;
 }
-}   // namespace ns_hknpVehicleAerodynamics_ctor_void
+}   // namespace ns_hknpVehicleAerodynamics_ctor_hknpVehicleDefaultAerodynamics

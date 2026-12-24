@@ -73,7 +73,7 @@ extern unsigned char BSSceneGraph_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*);
+void* NiFree_NiMemoryDefines(void*);
 void NiNode_dtor(void*);
 
 void BSSceneGraph_dtor(Object* apArg1)
@@ -97,7 +97,7 @@ void BSSceneGraph_dtor(Object* apArg1)
     if (apArg1->m148 != 0)
     {
         void* value4 = apArg1->m148;
-        NiFree_void(apArg1->m148->m0);
+        NiFree_NiMemoryDefines(apArg1->m148->m0);
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -290,7 +290,7 @@ struct StorageOwner
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void NiFree_void(void* storage);
+void NiFree_NiMemoryDefines(void* storage);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
@@ -303,7 +303,7 @@ inline void ReleaseMemory(void* memory)
 
 StorageOwner* NiVisibleArray_scalar_deleting_dtor(StorageOwner* owner, uint32_t deleteFlags)
 {
-    NiFree_void(owner->storage);
+    NiFree_NiMemoryDefines(owner->storage);
     if (deleteFlags & 1)
         ReleaseMemory(owner);
     return owner;
@@ -316,7 +316,7 @@ class NiRTTI;
 class BSSceneGraph;
 extern const NiRTTI BSSceneGraph_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSSceneGraph_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSSceneGraph_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSSceneGraph_GetRTTI(const BSSceneGraph*)
 {
     return &BSSceneGraph_ms_RTTI;

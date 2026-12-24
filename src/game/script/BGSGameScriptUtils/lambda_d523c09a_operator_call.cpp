@@ -76,24 +76,24 @@ struct GameVM
 extern unsigned __int64 GameScript_HandlePolicy_GetHandleForInventoryID(unsigned short ausHandleType, unsigned int auiHandleID);
 // BSStringT<char,520,FixedLengthMemoryManagementPol>::SPrintF // src: PDB 1.10.155
 extern int BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(StaticString520* apThis, const char* apFormat, ...);
-extern void BSFixedString_ctor_void(BSFixedString* apThis);
+extern void BSFixedString_ctor(BSFixedString* apThis);
 extern void BSFixedString_dtor(BSFixedString* apThis);
 extern void BSFixedString_operator_shl(BSFixedString* apThis, const char* apString);
 // BSFixedString::QString // src: PDB 1.10.155
 extern const char* BSFixedString_QString(BSFixedString* apThis);
 
-extern const char string_2[];   // the empty string the message falls back to
-extern const char string_1093[];   // "%s: %s."
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;        // the cached GameVM instance
+extern const char str_empty[];   // the empty string the message falls back to
+extern const char str_s_s_12[];   // "%s: %s."
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;        // the cached GameVM instance
 
-void lambda_d523c09a_operator_call(BSFixedString* arMessage, BSFixedString* apResult)
+void BGSGameScriptUtils_lambda_d523c09a_operator_call(BSFixedString* arMessage, BSFixedString* apResult)
 {
     BSFixedString objectName;
 
-    BSFixedString_ctor_void(&objectName);
+    BSFixedString_ctor(&objectName);
 
     BSStringPool::Entry* pEntry = arMessage->pData;
-    GameVM* pGameVM = BSTSingletonSDMBase_pinstanceS_45;
+    GameVM* pGameVM = BSTSingletonSDMBase_pinstanceS_GameVM;
     BSScript::IObjectHandlePolicy* pHandlePolicy = &pGameVM->kHandlePolicy;
     BSStringPool::Entry* pFullEntry = pEntry->pLeft;
 
@@ -109,9 +109,9 @@ void lambda_d523c09a_operator_call(BSFixedString* arMessage, BSFixedString* apRe
 
     StaticString520 messageBuffer;
     const char* pObjectName = BSFixedString_QString(&objectName);
-    BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(&messageBuffer, string_1093, pObjectName, errorBuffer);
+    BSStringT_char_520_FixedLengthMemoryManagementPol_SPrintF(&messageBuffer, str_s_s_12, pObjectName, errorBuffer);
 
-    BSFixedString_operator_shl(apResult, messageBuffer.pString ? messageBuffer.pString : string_2);
+    BSFixedString_operator_shl(apResult, messageBuffer.pString ? messageBuffer.pString : str_empty);
     messageBuffer.pString = 0;
     BSFixedString_dtor(&objectName);
 }

@@ -857,7 +857,7 @@ private:
   bool collectComments_;
 };
 }
-extern "C" const char string_1349[];
+extern "C" const char str_Line_d_Column_d[];
 namespace Json {
 inline void OurReader::getLocationLineAndColumn(Location location, int& line, int& column) const {
   Location current = begin_;
@@ -883,7 +883,7 @@ std::string OurReader::getLocationLineAndColumn(Location location) const {
   int line, column;
   getLocationLineAndColumn(location, line, column);
   char buffer[18 + 16 + 16 + 1];
-  sprintf_s(buffer, sizeof(buffer), string_1349, line, column);
+  sprintf_s(buffer, sizeof(buffer), str_Line_d_Column_d, line, column);
   return buffer;
 }
 }

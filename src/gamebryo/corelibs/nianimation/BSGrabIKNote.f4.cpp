@@ -30,11 +30,11 @@ public:
 class NiObject { protected: NiObject(); public: virtual ~NiObject(); uint64_t refCount; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 struct AllocationCategory {
     unsigned int previous;
-    AllocationCategory(unsigned int category) : previous(etMemContextS_2) { etMemContextS_2 = category; }
-    ~AllocationCategory() { etMemContextS_2 = previous; }
+    AllocationCategory(unsigned int category) : previous(etMemContextS) { etMemContextS = category; }
+    ~AllocationCategory() { etMemContextS = previous; }
 };
 class BSAnimNote : public NiObject {
 public:

@@ -331,7 +331,7 @@ public:
     virtual void unknown248();
 
     Actor* IsActor();
-    void* TESForm_GetFormComponent_TESForm_2(unsigned int componentId);
+    void* TESForm_GetFormComponent_2(unsigned int componentId);
 
     uint8_t unknown008[0x8];
     unsigned int iFormFlags;
@@ -928,9 +928,9 @@ public:
 };
 
 // the pathing singleton's instance pointer, read through its placeholder (src: PDB 1.10.155)
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 // the heading-marker base object, read through its placeholder (pXMarker, src: PDB 1.10.155)
-extern TESObjectSTAT* pXMarker_2;
+extern TESObjectSTAT* pXMarker;
 
 // src: PC_PDB_2019 0x140e30a70
 static_assert(sizeof(AIProcess)==232, "process");
@@ -1012,7 +1012,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                         if (!pGenericLocRef)
                             pGenericLocRef = static_cast<TESObjectREFR*>(spgenicloc);
                         if (pGenericLocRef &&
-                            (pGenericLocRef->data.pObjectReference == pXMarker_2 ||
+                            (pGenericLocRef->data.pObjectReference == pXMarker ||
                              pGenericLocRef->data.pObjectReference->IsHeadingMarker()))
                             pDropLocation = &pGenericLocRef->data.Location;
                     }
@@ -1044,11 +1044,11 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
             TESObjectCELL* pDestCell = pPackage->GetLocationCell(apActor);
             TESWorldSpace* pDestWorld = pPackage->GetLocationWorld(apActor);
             {
-                BSPathingLocation pl1 = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(apActor);
-                BSPathingLocation pl2 = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(destcoord, pDestCell, pDestWorld);
-                BSTSingletonSDMBase_pinstanceS_3->ComputeLowPathDistance(pl1, pl2, &fMydistance);
-                BSPathingLocation pl3 = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(pTargetActor);
-                BSTSingletonSDMBase_pinstanceS_3->ComputeLowPathDistance(pl3, pl2, &ftargdistance);
+                BSPathingLocation pl1 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor);
+                BSPathingLocation pl2 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pDestCell, pDestWorld);
+                BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(pl1, pl2, &fMydistance);
+                BSPathingLocation pl3 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pTargetActor);
+                BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(pl3, pl2, &ftargdistance);
             }
             if (apActor->GetDistanceSqFromReference(sptarget, false, false, true) >=
                     static_cast<float>(iRadius * iRadius) &&

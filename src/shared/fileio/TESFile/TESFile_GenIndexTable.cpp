@@ -1,15 +1,10 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <string.h>
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // The engine heap.  src: modding community (MemoryManager)
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -30,13 +25,13 @@ inline void operator delete[](void* block, MemoryManager& manager)
     manager.Deallocate(block, false);
 }
 
-struct Unknown14012f7e0ContextScope {
-    Unknown14012f7e0ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown14012f7e0ContextScope() { etMemContextS_2 = saved; }
+struct Unknown_ContextScope {
+    Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-class Unknown14012f7e0Item {
+class Unknown_Item {
 public:
     uint64_t unk00;
     uint64_t unk08;
@@ -55,17 +50,17 @@ public:
     char unk70[8];
 };
 
-struct Unknown14012f7e0ItemNode {
-    Unknown14012f7e0Item* item;
-    Unknown14012f7e0ItemNode* next;
+struct Unknown_ItemNode {
+    Unknown_Item* item;
+    Unknown_ItemNode* next;
 };
 
-struct Unknown14012f7e0NameNode {
+struct Unknown_NameNode {
     const char* item;
-    Unknown14012f7e0NameNode* next;
+    Unknown_NameNode* next;
 };
 
-class Unknown14012f7e0 {
+class Unknown {
 public:
     uint64_t unk00;
     uint64_t unk08;
@@ -170,20 +165,20 @@ public:
     uint64_t unk320;
     uint64_t unk328;
     uint64_t unk330;
-    Unknown14012f7e0NameNode unk338;
+    Unknown_NameNode unk338;
     uint64_t unk348;
     uint64_t unk350;
     uint32_t unk358;
     uint32_t unk35C;
-    Unknown14012f7e0Item** unk360;
+    Unknown_Item** unk360;
 
-    bool TESFile_GenIndexTable(Unknown14012f7e0ItemNode* items);
+    bool TESFile_GenIndexTable(Unknown_ItemNode* items);
 };
 
-bool Unknown14012f7e0::TESFile_GenIndexTable(Unknown14012f7e0ItemNode* items)
+bool Unknown::TESFile_GenIndexTable(Unknown_ItemNode* items)
 {
-    Unknown14012f7e0ContextScope context(0x61);
-    Unknown14012f7e0NameNode* names = &unk338;
+    Unknown_ContextScope context(0x61);
+    Unknown_NameNode* names = &unk338;
     uint32_t count = unk358;
     if (unk360) {
         operator delete[](unk360, MemoryManager_Instance_cbuffer);
@@ -192,14 +187,14 @@ bool Unknown14012f7e0::TESFile_GenIndexTable(Unknown14012f7e0ItemNode* items)
     if (!count) {
         return true;
     }
-    Unknown14012f7e0Item** found = new (MemoryManager_Instance_cbuffer) Unknown14012f7e0Item*[count];
+    Unknown_Item** found = new (MemoryManager_Instance_cbuffer) Unknown_Item*[count];
     uint32_t index = 0;
     bool result = true;
     unk360 = found;
     for (; names && names->item; names = names->next, ++index) {
-        Unknown14012f7e0ItemNode* node = items;
+        Unknown_ItemNode* node = items;
         while (node && node->item) {
-            Unknown14012f7e0Item* item = node->item;
+            Unknown_Item* item = node->item;
             if (!_stricmp(names->item, item->unk70)) {
                 found[index] = item;
                 break;

@@ -12,35 +12,35 @@ namespace ns_UIBlurManager_dtor {
 uint64_t DefaultObjectsReadyEvent_UnregisterSink();
 uint64_t BSTEventSource_BlurEvent_UnregisterSink(uint64_t, uint64_t);
 
-extern unsigned char UIBlurManager_vftable[];
-extern unsigned char UIBlurManager_vftable_2[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_309;
+extern unsigned char UIBlurManager_vftable_DefaultObjectsReadyEvent[];
+extern unsigned char UIBlurManager_vftable_BlurEvent[];
+extern uint64_t BSTSingletonSDMBase_pinstanceS_BlurEvent;
 extern unsigned char BSTEventSink_BlurEvent_vftable[];
 extern unsigned char BSTEventSink_DefaultObjectsReadyEvent_Event_vftable[];
-extern uint64_t BSTSingletonSDMBase_pinstanceS_270;
+extern uint64_t BSTSingletonSDMBase_pinstanceS_UIBlurManager;
 
 uint64_t UIBlurManager_dtor(uint64_t arg1)
 {
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_DefaultObjectsReadyEvent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(UIBlurManager_vftable_BlurEvent);
     DefaultObjectsReadyEvent_UnregisterSink();
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_309;
+    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BlurEvent;
     if (value4 == 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
         *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
-        BSTSingletonSDMBase_pinstanceS_270 = 0;
+        BSTSingletonSDMBase_pinstanceS_UIBlurManager = 0;
         return reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
     }
     BSTEventSource_BlurEvent_UnregisterSink((value4 + 16), arg1 + 0x8);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_BlurEvent_vftable);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
-    BSTSingletonSDMBase_pinstanceS_270 = 0;
+    BSTSingletonSDMBase_pinstanceS_UIBlurManager = 0;
     return reinterpret_cast<uintptr_t>(BSTEventSink_DefaultObjectsReadyEvent_Event_vftable);
 }
 }   // namespace ns_UIBlurManager_dtor
 
 // @f4 0x1412b8360
-namespace ns_UIBlurManager_ProcessEvent_UIBlurManager {
+namespace ns_UIBlurManager_ProcessEvent_DefaultObjectsReadyEvent {
 char* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(char*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
@@ -51,10 +51,10 @@ uint32_t UIBlurManager_ProcessEvent(char* p0)
     *reinterpret_cast<char**>((p0 + 0x18)) = v2;
     return 0;
 }
-}   // namespace ns_UIBlurManager_ProcessEvent_UIBlurManager
+}   // namespace ns_UIBlurManager_ProcessEvent_DefaultObjectsReadyEvent
 
 // @f4 0x1412b8390
-namespace ns_UIBlurManager_ProcessEvent_BlurEvent_BSTEventSource_BlurEvent {
+namespace ns_UIBlurManager_ProcessEvent_BlurEvent {
 struct BlurEvent {
     enum BlurEventType : int {
         kStart = 0,
@@ -111,7 +111,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEv
 
     return kBSEventNotifyControl_Continue;
 }
-}   // namespace ns_UIBlurManager_ProcessEvent_BlurEvent_BSTEventSource_BlurEvent
+}   // namespace ns_UIBlurManager_ProcessEvent_BlurEvent
 
 // @f4 0x1412b83f0
 namespace ns_UIBlurManager_StartSaveGame {
@@ -174,13 +174,13 @@ void UIBlurManager_IncrementBlurCount(NestedCounterOwner* owner)
 }   // namespace ns_UIBlurManager_IncrementBlurCount
 
 // @f4 0x1412b84d0
-namespace ns_Find_UIBlurManager {
+namespace ns_Find_BlurEvent {
 struct BSTPointerArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-int32_t Find_UIBlurManager(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BlurEvent(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -189,7 +189,7 @@ int32_t Find_UIBlurManager(BSTPointerArray* array, void* const* key, uint32_t st
     }
     return index;
 }
-}   // namespace ns_Find_UIBlurManager
+}   // namespace ns_Find_BlurEvent
 
 // @f4 0x1412b8520
 namespace ns_Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent {
@@ -212,37 +212,37 @@ int32_t Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent
 }   // namespace ns_Find_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_BSTEventSink_BlurEvent
 
 // @f4 0x1412b8570
-namespace ns_BSTSingletonSDM_InitSDM_UIBlurManager {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_184[];
-extern void* BSTSingletonSDMBase_pinstanceS_309;
+namespace ns_BSTSingletonSDM_InitSDM_BlurEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 void* BSTGlobalEvent_EventSource_BlurEvent_ctor(void*, void*);
 
-void BSTSingletonSDM_InitSDM_UIBlurManager(void* apArg1)
+void BSTSingletonSDM_InitSDM_BlurEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_309 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BlurEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_309 = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_184, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BlurEvent = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDM_InitSDM_UIBlurManager
+}   // namespace ns_BSTSingletonSDM_InitSDM_BlurEvent
 
 // @f4 0x1412b85a0
-namespace ns_BSTSingletonSDMBase_InitSDM_UIBlurManager {
-extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_184[];
-extern void* BSTSingletonSDMBase_pinstanceS_309;
+namespace ns_BSTSingletonSDMBase_InitSDM_BlurEvent {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent[];
+extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 void* BSTGlobalEvent_EventSource_BlurEvent_ctor(void*, void*);
 
-void BSTSingletonSDMBase_InitSDM_UIBlurManager(void* apArg1)
+void BSTSingletonSDMBase_InitSDM_BlurEvent(void* apArg1)
 {
-    if (BSTSingletonSDMBase_pinstanceS_309 == 0)
+    if (BSTSingletonSDMBase_pinstanceS_BlurEvent == 0)
     {
-        BSTSingletonSDMBase_pinstanceS_309 = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_184, apArg1);
+        BSTSingletonSDMBase_pinstanceS_BlurEvent = BSTGlobalEvent_EventSource_BlurEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BlurEvent, apArg1);
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_InitSDM_UIBlurManager
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BlurEvent
 
 // @f4 0x1412b85d0
-namespace ns_IsInArray_UIBlurManager {
+namespace ns_IsInArray_BlurEvent_ArrayEqualFunctor {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
 // BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>
@@ -266,10 +266,10 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& array, BSTEventSinkBlurEvent*& key
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_UIBlurManager
+}   // namespace ns_IsInArray_BlurEvent_ArrayEqualFunctor
 
 // @f4 0x1412b8630
-namespace ns_IsInArray_UIBlurManager_2 {
+namespace ns_IsInArray_BSTEventSink_BlurEvent {
 struct BSTEventSinkBlurEvent;  // BSTEventSink<BlurEvent>
 
 // BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>
@@ -288,7 +288,7 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& array, BSTEventSinkBlurEvent*& key
     }
     return index != (uint32_t)-1;
 }
-}   // namespace ns_IsInArray_UIBlurManager_2
+}   // namespace ns_IsInArray_BSTEventSink_BlurEvent
 
 // @f4 0x1412b8700
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_ctor {
@@ -421,9 +421,9 @@ namespace ns_BSTGlobalEvent_EventSource_BlurEvent_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_309;
+extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 
-struct EventSource1412b8aa0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10
@@ -434,11 +434,11 @@ struct EventSource1412b8aa0 {
 void BSTEventSource_BlurEvent_dtor(void* source);
 
 // BSTGlobalEvent::EventSource<...> destructor: destroy the source, become a KillSDMEvent sink, clear the singleton.
-void EventSource1412b8aa0::BSTGlobalEvent_EventSource_BlurEvent_dtor()
+void LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_dtor()
 {
     BSTEventSource_BlurEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_309 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BlurEvent = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BlurEvent_dtor
 
@@ -523,25 +523,25 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
-extern void* BSTSingletonSDMBase_pinstanceS_309;
+extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
 
-struct EventSource1412b8ba0 {
+struct LocalEventSource {
     const void* const* vftable;  // 00
     char pad08[8];
     char source[0x50];           // 10 (BSTEventSource)
 
-    EventSource1412b8ba0* BSTGlobalEvent_EventSource_BlurEvent_scalar_deleting_dtor(uint32_t flags);
+    LocalEventSource* BSTGlobalEvent_EventSource_BlurEvent_scalar_deleting_dtor(uint32_t flags);
 };
 // BSTEventSource destructor.
 void BSTEventSource_BlurEvent_dtor(void* source);
 
 // src: RTTI - BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExperienceMeterDisplayEvent> >, virtual function
 // slot 0: scalar deleting destructor; clears the singleton.
-EventSource1412b8ba0* EventSource1412b8ba0::BSTGlobalEvent_EventSource_BlurEvent_scalar_deleting_dtor(uint32_t flags)
+LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_scalar_deleting_dtor(uint32_t flags)
 {
     BSTEventSource_BlurEvent_dtor(source);
     vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_309 = NULL;
+    BSTSingletonSDMBase_pinstanceS_BlurEvent = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -637,14 +637,14 @@ void BSTEventSinkBlurEventPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1412b8d60
-namespace ns_BSTSingletonSDM_KillSDM_UIBlurManager {
+namespace ns_BSTSingletonSDM_KillSDM_BlurEvent {
 // BSTGlobalEvent::EventSource<BlurEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBlurEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBlurEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBlurEvent* BSTSingletonSDMBase_pinstanceS_309_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBlurEvent* BSTSingletonSDMBase_pinstanceS_BlurEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDM<BSTGlobalEvent::EventSource<BlurEvent>,BSTSingletonSDMOpStaticBuffer>
 struct BSTGlobalEvent_EventSourceBlurEventSDM {
@@ -655,22 +655,22 @@ struct BSTGlobalEvent_EventSourceBlurEventSDM {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBlurEventSDM::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_309_global) {
-        BSTSingletonSDMBase_pinstanceS_309_global->~BSTGlobalEvent_EventSourceBlurEvent();
-        BSTSingletonSDMBase_pinstanceS_309_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BlurEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BlurEvent_global->~BSTGlobalEvent_EventSourceBlurEvent();
+        BSTSingletonSDMBase_pinstanceS_BlurEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDM_KillSDM_UIBlurManager
+}   // namespace ns_BSTSingletonSDM_KillSDM_BlurEvent
 
 // @f4 0x1412b8d90
-namespace ns_BSTSingletonSDMBase_KillSDM_UIBlurManager {
+namespace ns_BSTSingletonSDMBase_KillSDM_BlurEvent {
 // BSTGlobalEvent::EventSource<BlurEvent>: the singleton object (destroyed through its virtual destructor).
 class BSTGlobalEvent_EventSourceBlurEvent {
 public:
     virtual ~BSTGlobalEvent_EventSourceBlurEvent();
 };
 
-extern BSTGlobalEvent_EventSourceBlurEvent* BSTSingletonSDMBase_pinstanceS_309_global;  // the singleton, constructed in a static buffer
+extern BSTGlobalEvent_EventSourceBlurEvent* BSTSingletonSDMBase_pinstanceS_BlurEvent_global;  // the singleton, constructed in a static buffer
 
 // BSTSingletonSDMBase<BSTSDMTraits<BSTGlobalEvent::EventSource<BlurEvent>,BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<BlurEvent>>>>
 struct BSTGlobalEvent_EventSourceBlurEventSDMBase {
@@ -681,12 +681,12 @@ struct BSTGlobalEvent_EventSourceBlurEventSDMBase {
 // Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
 void BSTGlobalEvent_EventSourceBlurEventSDMBase::KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_309_global) {
-        BSTSingletonSDMBase_pinstanceS_309_global->~BSTGlobalEvent_EventSourceBlurEvent();
-        BSTSingletonSDMBase_pinstanceS_309_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BlurEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BlurEvent_global->~BSTGlobalEvent_EventSourceBlurEvent();
+        BSTSingletonSDMBase_pinstanceS_BlurEvent_global = nullptr;
     }
 }
-}   // namespace ns_BSTSingletonSDMBase_KillSDM_UIBlurManager
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BlurEvent
 
 // @f4 0x1412b8dc0
 namespace ns_BSTArray_BSTEventSink_BlurEvent_BSTArrayHeapAllocator_MoveItems {
@@ -748,7 +748,7 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BlurEvent >* BSTSingletonSDMBase_pinstanceS_309_global;  // the singleton, in a static buffer
+extern BSTGlobalEvent::EventSource<BlurEvent >* BSTSingletonSDMBase_pinstanceS_BlurEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -756,9 +756,9 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BlurEvent >::ProcessEvent(KillS
                                                                      BSTEventSource<KillSDMEvent>* source)
 {
     source->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_309_global) {
-        BSTSingletonSDMBase_pinstanceS_309_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_309_global = nullptr;
+    if (BSTSingletonSDMBase_pinstanceS_BlurEvent_global) {
+        BSTSingletonSDMBase_pinstanceS_BlurEvent_global->~EventSource();
+        BSTSingletonSDMBase_pinstanceS_BlurEvent_global = nullptr;
     }
     return BSEventNotifyControl_Continue;
 }

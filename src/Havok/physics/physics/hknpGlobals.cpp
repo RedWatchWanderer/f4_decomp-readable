@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <windows.h>
+#include <stdint.h>
+#include <emmintrin.h>
 
 // @f4 0x141802e10
 namespace ns_hknpGlobalscreate {
@@ -183,3 +185,18 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hknpGlobals_scalar_deleting_dtor
+
+// @f4 0x142ae1f10
+namespace ns_init_hkSingletonRegisterhknpGlobals {
+extern "C" {
+    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonRegisterhknpGlobals_m_next;
+    extern float hkSingletonRegisterhknpGlobals;
+}
+
+void init_hkSingletonRegisterhknpGlobals() {
+    void* temp = hkSingletonInitList_2;
+    hkSingletonRegisterhknpGlobals_m_next = temp;
+    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhknpGlobals;
+}
+}   // namespace ns_init_hkSingletonRegisterhknpGlobals

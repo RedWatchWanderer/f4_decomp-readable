@@ -1,8 +1,13 @@
 // Functions of bspathfinding/MovementPostUpdateArbiter in the original source (src: PDB 1.10.155).
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
 #include <type_traits>
+#include "NiMatrix3.h"
+#include "BSIntrusiveRefCounted.h"
+#include "IMovementState.h"
 #include <string.h>
 #include "BSTArray.h"
 
@@ -34,7 +39,7 @@ void IMovementDeltaStore_dtor(DispatchObject* self)
 
 // @f4 0x142539210
 namespace ns_MovementPostUpdateArbiter_ctor {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -75,7 +80,7 @@ struct DeltaState_MovementPostUpdateArbiter_StateData_ctor
 
 struct Vec3
 {
-    Vec3() throw() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    Vec3() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
     float x, y, z;
 };
 
@@ -104,9 +109,9 @@ MovementPostUpdateArbiter::MovementPostUpdateArbiter() throw()
 namespace ns_MovementPostUpdateArbiter_dtor {
 // Target vftable and the subobject vtables used during teardown.  src: RTTI / vtable layout
 extern "C" {
-extern char MovementPostUpdateArbiter_vftable[];
-extern char MovementPostUpdateArbiter_vftable_2[];
-extern char MovementPostUpdateArbiter_vftable_3[];
+extern char MovementPostUpdateArbiter_vftable_MovementArbiter[];
+extern char MovementPostUpdateArbiter_vftable_IMovementQueryDeltas[];
+extern char MovementPostUpdateArbiter_vftable_IMovementDeltaStore[];
 extern char IMovementQueryDeltas_vftable[];
 extern char IMovementDeltaStore_vftable[];
 extern char IMovementQueryDeltas_TypeString[];
@@ -136,9 +141,9 @@ struct Arbiter {
 // MovementPostUpdateArbiter teardown: release the observer, destroy the two interface subobjects, then the base.
 // src: RTTI (??_R0?AVMovementPostUpdateArbiter@@@8) and the vtable it owns
 void MovementPostUpdateArbiter_teardown(Arbiter* self) {
-    self->vtable = (VTable*)MovementPostUpdateArbiter_vftable;
-    self->query.vtable = (VTable*)MovementPostUpdateArbiter_vftable_2;
-    self->store.vtable = (VTable*)MovementPostUpdateArbiter_vftable_3;
+    self->vtable = (VTable*)MovementPostUpdateArbiter_vftable_MovementArbiter;
+    self->query.vtable = (VTable*)MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;
+    self->store.vtable = (VTable*)MovementPostUpdateArbiter_vftable_IMovementDeltaStore;
 
     if (self->observer) {
         Polymorphic* observer = self->observer;
@@ -394,7 +399,7 @@ struct MovementSource
     virtual void GetRotation(Point3& rotation);
 };
 
-extern Point3 NiPoint3_ZERO_2;
+extern Point3 NiPoint3_ZERO;
 
 struct MovementPostUpdateArbiter
 {
@@ -421,8 +426,8 @@ struct MovementPostUpdateArbiter
 
 void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& id)
 {
-    pendingPosition.CopyFrom(NiPoint3_ZERO_2);
-    pendingRotation.CopyFrom(NiPoint3_ZERO_2);
+    pendingPosition.CopyFrom(NiPoint3_ZERO);
+    pendingRotation.CopyFrom(NiPoint3_ZERO);
     positionBlend = 0.0f;
     rotationBlend = 0.0f;
     pendingUpdate = false;
@@ -541,7 +546,7 @@ public:
     NiPoint3 LastDeltaRequested;
     bool bLastDeltaRequestedStored;
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // src: PC_PDB_2019 0x1425397e0
 void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
@@ -551,7 +556,7 @@ void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
     arStream.ReadPoint(State.previousDelta);
     arStream.Read(State.previousTime);
     arStream.ReadPoint(State.previousAngle);
-    LastDeltaRequested = NiPoint3_ZERO_2;
+    LastDeltaRequested = NiPoint3_ZERO;
     arStream.ReadFlag(bLastDeltaRequestedStored);
     if (bLastDeltaRequestedStored) arStream.ReadPoint(LastDeltaRequested);
 }
@@ -597,6 +602,115 @@ void* MovementPostUpdateArbiter_GetRotationSpeed(UnkObject* self) {
 }
 }   // namespace ns_MovementPostUpdateArbiter_GetRotationSpeed
 
+// @f4 0x142539980
+#pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_MovementPostUpdateArbiter_GetPredictedLocation {
+#define NIPOINT3A_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+
+static inline __m128 loadRow(const NiPoint4 &row) { return _mm_load_ps(row.m_pt); }
+
+// Q14: The last column weights Y before X. All three sums use the same grouping.
+template <int first, int second> static inline __m128 rotate(const __m128 *axes, __m128 row) {
+    NiMatrix3 scaled;
+    _mm_store_ps(scaled.m_pEntry[first].m_pt,
+                 _mm_mul_ps(_mm_shuffle_ps(row, row, first * 0x55), axes[first]));
+    _mm_store_ps(scaled.m_pEntry[second].m_pt,
+                 _mm_mul_ps(_mm_shuffle_ps(row, row, second * 0x55), axes[second]));
+    _mm_store_ps(scaled.m_pEntry[2].m_pt, _mm_mul_ps(_mm_shuffle_ps(row, row, 0xaa), axes[2]));
+    return _mm_add_ps(_mm_add_ps(loadRow(scaled.m_pEntry[0]), loadRow(scaled.m_pEntry[1])),
+                      loadRow(scaled.m_pEntry[2]));
+}
+static inline NiMatrix3 multiply(const NiMatrix3 &a, const NiMatrix3 &b) {
+    const __m128 axes[] = {loadRow(a.m_pEntry[0]), loadRow(a.m_pEntry[1]), loadRow(a.m_pEntry[2])};
+    NiMatrix3 result;
+    NiPoint4 first = b.m_pEntry[0];
+    NiPoint4 second = b.m_pEntry[1];
+    _mm_store_ps(result.m_pEntry[0].m_pt, rotate<0, 1>(axes, loadRow(first)));
+    NiPoint4 third = b.m_pEntry[2];
+    _mm_store_ps(result.m_pEntry[1].m_pt, rotate<0, 1>(axes, loadRow(second)));
+    _mm_store_ps(result.m_pEntry[2].m_pt, rotate<1, 0>(axes, loadRow(third)));
+    return result;
+}
+
+static inline NiPoint3A project(const NiMatrix3 &m, const NiPoint3 &v) {
+    NiPoint3A result;
+    result.x = m.m_pEntry[0].v.x * v.x + m.m_pEntry[1].v.x * v.y + m.m_pEntry[2].v.x * v.z;
+    result.y = m.m_pEntry[0].v.y * v.x + m.m_pEntry[1].v.y * v.y + m.m_pEntry[2].v.y * v.z;
+    result.z = m.m_pEntry[0].v.z * v.x + m.m_pEntry[1].v.z * v.y + m.m_pEntry[2].v.z * v.z;
+    return result;
+}
+
+namespace MovementUtils {
+void ComputeRotationFromEulerAngles(float afZAngle, float afXAngle, float afYAngle,
+                                    NiMatrix3 &arOutRotation);
+}
+extern const NiPoint3 WorldForwardS_MovementPostUpdateArbiter;
+
+class MovementArbiter : public BSIntrusiveRefCounted {
+  public:
+    virtual ~MovementArbiter();
+    const IMovementState *pMovementState;
+};
+class IMovementQueryDeltas {
+  public:
+    virtual void GetPredictedLocation(NiPoint3 &) const = 0;
+};
+class IMovementDeltaStore {
+  public:
+    virtual ~IMovementDeltaStore();
+};
+struct MovementData {
+    __declspec(align(16)) NiPoint3A MovementRotation, RotationSpeed;
+    float fMovementSpeed;
+};
+struct MovementHandlerOutputDataSmallDelta : MovementData {
+    float fTimeDelta;
+};
+class MovementPostUpdateArbiter : public MovementArbiter,
+                                  public IMovementQueryDeltas,
+                                  public IMovementDeltaStore {
+  public:
+    struct StateData {
+        MovementHandlerOutputDataSmallDelta LastOutputData;
+        NiPoint3 LastLocation, LastOrientation;
+        float fLastFrameDelta;
+    } State;
+    NiPoint3 LastDeltaRequested;
+    bool bLastDeltaRequestedStored;
+    class IMovementControllerRegisterInterface *pRegisterInterface;
+    virtual void GetPredictedLocation(NiPoint3 &arRetLocation) const;
+};
+
+// src: PC_PDB_2019 0x142539980
+void MovementPostUpdateArbiter::GetPredictedLocation(NiPoint3 &arRetLocation) const {
+    arRetLocation = State.LastLocation;
+    NiMatrix3 actorCCRot;
+    const NiPoint3 &angles = State.LastOrientation;
+    MovementUtils::ComputeRotationFromEulerAngles(angles.z, angles.x, angles.y, actorCCRot);
+    if (bLastDeltaRequestedStored) {
+        NiPoint3 delta = actorCCRot * LastDeltaRequested;
+        arRetLocation += delta;
+    } else {
+        NiMatrix3 moveRot;
+        const NiPoint3 &movement = State.LastOutputData.MovementRotation;
+        MovementUtils::ComputeRotationFromEulerAngles(movement.z, movement.x, movement.y, moveRot);
+        NiMatrix3 combined = multiply(actorCCRot, moveRot);
+        __declspec(align(16)) NiPoint3A direction = project(combined, WorldForwardS_MovementPostUpdateArbiter);
+        __m128 speed = _mm_set1_ps(State.LastOutputData.fMovementSpeed);
+        // Q14: Keep the scaled direction in an aligned point before applying frame time.
+        NiPoint4 velocity;
+        _mm_store_ps(velocity.m_pt, _mm_mul_ps(direction, speed));
+        __m128 frameTime = _mm_set1_ps(State.fLastFrameDelta);
+        NiPoint3A delta = _mm_mul_ps(loadRow(velocity), frameTime);
+        arRetLocation += delta;
+    }
+}
+}   // namespace ns_MovementPostUpdateArbiter_GetPredictedLocation
+#pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+
 // @f4 0x142539c30
 namespace ns_MovementPostUpdateArbiter_StoreLastRequestedDelta {
 // src: REASONED copies three fields and sets the accompanying marker.
@@ -633,7 +747,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -643,7 +757,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -658,7 +772,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementArbiter>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(key, creator);
+        BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
     }
 };
 
@@ -704,7 +818,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -714,7 +828,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -728,14 +842,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementArbiter>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(key, creator);
+    BSTSingletonImplicit_QInstance_MovementArbiter()->creators.BSTScatterTableBase_SetAtImpl_MovementArbiter(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPostUpdateArbiter
 
 // @f4 0x142539cf0
 namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_581;
+extern void* AutoRegisterFactory_vftable_MovementPostUpdateArbiter;
 extern void* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
 
 struct FactoryBase {
@@ -748,18 +862,18 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementControllerNPC_2(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementArbiter(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementArbiter(void* subobject, void* manager, CreatorObject** owner);
 void MovementArbiter_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_581;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPostUpdateArbiter;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementControllerNPC_2(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(&base->field_08, manager, &self);
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementArbiter(object);
+    BSTScatterTableBase_SetAtImpl_MovementArbiter(&base->field_08, manager, &self);
     object->vtable = &AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
     MovementArbiter_RegisterSaveType(flag, manager);
     return object;
@@ -793,31 +907,31 @@ struct Object
     int m58; // +0x58
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 Object* MovementPostUpdateArbiter_StateData_ctor(Object* apArg1)
 {
-    apArg1->m0 = NiPoint3_ZERO_2;
+    apArg1->m0 = NiPoint3_ZERO;
     apArg1->m4 = NiPoint3_ZERO_y;
     apArg1->m8 = NiPoint3_ZERO_z;
-    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m10 = NiPoint3_ZERO;
     apArg1->m14 = NiPoint3_ZERO_y;
     (&apArg1->m18)[0] = NiPoint3_ZERO_z;
     apArg1->m20 = 0;
     apArg1->m30 = 0;
-    apArg1->m40 = NiPoint3_ZERO_2;
+    apArg1->m40 = NiPoint3_ZERO;
     apArg1->m44 = NiPoint3_ZERO_y;
     apArg1->m48 = NiPoint3_ZERO_z;
-    apArg1->m4c = NiPoint3_ZERO_2;
+    apArg1->m4c = NiPoint3_ZERO;
     apArg1->m50 = NiPoint3_ZERO_y;
     apArg1->m54 = NiPoint3_ZERO_z;
     (&apArg1->m58)[0] = 0;
-    apArg1->m0 = NiPoint3_ZERO_2;
+    apArg1->m0 = NiPoint3_ZERO;
     apArg1->m4 = NiPoint3_ZERO_y;
     apArg1->m8 = NiPoint3_ZERO_z;
-    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m10 = NiPoint3_ZERO;
     apArg1->m14 = NiPoint3_ZERO_y;
     (&apArg1->m18)[0] = NiPoint3_ZERO_z;
     apArg1->m20 = 0;

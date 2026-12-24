@@ -119,7 +119,7 @@ public:
 };
 
 extern void ImageSpaceTexture_SetFilterMode(ImageSpaceTexture* self, int aiMode);
-extern void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
+extern void ImageSpaceShaderParam_SetPixelConstant_2(ImageSpaceShaderParam* self, int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
 extern int ImageSpaceTexture_GetRenderTarget(const ImageSpaceTexture* self);
 
 struct CameraState {
@@ -152,14 +152,14 @@ bool ImageSpaceEffectSunbeams::UpdateParams(ImageSpaceEffectParam*)
     float fNear = BSShaderManager_spCamera->fNear;
     float fFar = BSShaderManager_spCamera->fFar;
     ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.m_pBase[1]);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 1, -100000000.0f, fNear, fFar - fNear, fFar * fNear);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, -100000000.0f, fNear, fFar - fNear, fFar * fNear);
     int target = ImageSpaceTexture_GetRenderTarget(pTextures.m_pBase[0]);
     float fWidth = static_cast<float>(static_cast<unsigned>(BSGraphics_gRenderTargetManager[target].width * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
     float fHeight = static_cast<float>(static_cast<unsigned>(BSGraphics_gRenderTargetManager[target].height * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
     NiPoint2 kInvSize = { 1.0f / fWidth, 1.0f / fHeight };
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 0, kInvSize.x, kInvSize.y, fWidth, fHeight);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 2, ImageSpaceEffectSunbeams_SunPos.x, ImageSpaceEffectSunbeams_SunPos.y, ImageSpaceEffectSunbeams_fIntensity, 0.0f);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(pparam, 3, ImageSpaceEffectSunbeams_GlareColor.r, ImageSpaceEffectSunbeams_GlareColor.g, ImageSpaceEffectSunbeams_GlareColor.b, 0.0f);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, kInvSize.x, kInvSize.y, fWidth, fHeight);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, ImageSpaceEffectSunbeams_SunPos.x, ImageSpaceEffectSunbeams_SunPos.y, ImageSpaceEffectSunbeams_fIntensity, 0.0f);
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, ImageSpaceEffectSunbeams_GlareColor.r, ImageSpaceEffectSunbeams_GlareColor.g, ImageSpaceEffectSunbeams_GlareColor.b, 0.0f);
     ImageSpaceTexture_SetFilterMode(pTextures.m_pBase[3], 1);
     return true;
 }
@@ -179,17 +179,17 @@ void ImageSpaceEffectSunbeams::ReturnTextures()
 }   // namespace ns_ImageSpaceEffectSunbeams_ReturnTextures
 
 // @f4 0x142871420
-namespace ns_lambda_006046ef_ctor {
+namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_006046ef_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ImageSpaceEffectSunbeams_lambda_006046ef_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_006046ef_ctor
+}   // namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_ctor
 
 // @f4 0x142871430
-namespace ns_lambda_006046ef_operator_call {
+namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -200,46 +200,46 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_006046ef_operator_call(HandleOwner* owner, void** handle)
+bool ImageSpaceEffectSunbeams_lambda_006046ef_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiTexture((char*)BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_006046ef_operator_call
+}   // namespace ns_ImageSpaceEffectSunbeams_lambda_006046ef_operator_call
 
 // @f4 0x1428714c0
-namespace ns_lambda_a3af64d0_operator_call {
+namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_a3af64d0_operator_call(void*, void** handle)
+bool ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_a3af64d0_operator_call
+}   // namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_operator_call
 
 // @f4 0x1428714e0
-namespace ns_lambda_a3af64d0_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_a3af64d0_helper_func_cdecl(void* apArg)
+bool ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_a3af64d0_helper_func_cdecl
+}   // namespace ns_ImageSpaceEffectSunbeams_lambda_a3af64d0_helper_func_cdecl
 
 // @f4 0x142871510
 namespace ns_ImageSpaceEffectSunbeams_scalar_deleting_dtor {

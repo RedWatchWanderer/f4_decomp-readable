@@ -1509,7 +1509,7 @@ typedef hkHandle<unsigned short,65535,hknpIslandIdDiscriminant> hknpIslandId;
 typedef hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> hknpConstraintId;
 
 extern "C" const unsigned char hknpSpaceSplitter_s_cellPairToLinkIdlookup[];   // hknpSpaceSplitter::s_cellPairToLinkIdlookup (17x17)
-extern const char string_92[];                // "Et" (HK_TIMER_END)
+extern const char str_Et[];                // "Et" (HK_TIMER_END)
 
 __forceinline int hknpSpaceSplitter::getLinkIdx(int cellA, int cellB)
 {
@@ -1618,7 +1618,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::init(const hknpWorld* worl
         if (mStream.memoryAvailable())
         {
             hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = string_92;
+            h->m_commandAndMonitor = str_Et;
             h->setTime();
             mStream.setEnd(reinterpret_cast<char*>(h + 1));
         }
@@ -1626,3 +1626,76 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::init(const hknpWorld* worl
 }
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_init
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x1418f83f0
+namespace ns_hknpConstraintAtomSolverSetup_buildJacobianMt {
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);   // 0x20
+};
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get();
+};
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+inline hkMemoryAllocator& hkContainerHeapAllocator::get() { return hkContainerHeapAllocator_s_alloc; }
+
+template <class T, class A>
+class hkArray
+{
+public:
+    ~hkArray()
+    {
+        m_size = 0;
+        if (m_capacityAndFlags >= 0)
+            A::get().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * (int)sizeof(T));
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hknpSimulationThreadContext;
+class hknpWorld;
+class hknpConstraint;
+class hknpCsAtomJacGrid;
+class hknpCdPairStream;
+template <class T> class hkBlockStream;
+
+namespace hknpConstraintAtomSolverSetup
+{
+    struct ConstraintState { void* p; };
+
+    struct ConstraintStates : public hkArray<ConstraintState, hkContainerHeapAllocator>
+    {
+        ConstraintStates();
+        char m_pad[8];
+        void init(const hknpWorld* world, const hknpConstraint* constraint, int numSteps);
+    };
+
+    void buildJacobiansMt(const hknpSimulationThreadContext& tl, hknpWorld* world, hknpConstraint* constraint,
+                          const hkArray<ConstraintState, hkContainerHeapAllocator>& states, int first, int last,
+                          hknpCsAtomJacGrid& grid, hkBlockStream<unsigned char>* stream,
+                          hkBlockStream<unsigned char>* tempsStream, hknpCdPairStream* activeStream);
+
+    void buildJacobianMt(const hknpSimulationThreadContext& tl, hknpWorld* world, hknpConstraint* constraint,
+                         hknpCsAtomJacGrid& grid, hkBlockStream<unsigned char>* stream,
+                         hkBlockStream<unsigned char>* tempsStream, hknpCdPairStream* activeStream);
+}
+
+// src: PC_PDB_2019 0x1418f83f0
+void hknpConstraintAtomSolverSetup::buildJacobianMt(const hknpSimulationThreadContext& tl, hknpWorld* world, hknpConstraint* constraint,
+                                                    hknpCsAtomJacGrid& grid, hkBlockStream<unsigned char>* stream,
+                                                    hkBlockStream<unsigned char>* tempsStream, hknpCdPairStream* activeStream)
+{
+    ConstraintStates states;
+    states.init(world, constraint, 1);
+    buildJacobiansMt(tl, world, constraint, states, 0, states.m_size - 1, grid, stream, tempsStream, activeStream);
+}
+}   // namespace ns_hknpConstraintAtomSolverSetup_buildJacobianMt

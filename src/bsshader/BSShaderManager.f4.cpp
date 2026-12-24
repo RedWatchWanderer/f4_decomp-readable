@@ -17,7 +17,7 @@ namespace ns_BSShaderManager_Initialize {
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 void MemoryManager_UpdateInitState(MemoryManager*, int*);
 
 static inline void* HeapAllocate(size_t size)
@@ -58,7 +58,7 @@ struct ShaderStream {
 extern bool BSShaderManager_bInitialized;
 extern unsigned BSShaderManager_uiGlobalShaderVersion;
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
-void BSIStream_ctor_char_BSResource_Location_bool(ShaderStream*, const char*, void*, bool);
+void BSIStream_ctor_char(ShaderStream*, const char*, void*, bool);
 void BSIStream_dtor(ShaderStream*);
 void BSShader_Load(RefObject*, ShaderStream*);
 RefObject* BSBloodSplatterShader_ctor(void*);
@@ -157,8 +157,8 @@ void BSTextureDB_Demand(const char*, RefObject**, bool, bool, int, bool, bool, b
 extern RefObject* BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
 
 // One texture file name of a texture set.
-struct TextureName_BSFixedString_ctor_void {
-    TextureName_BSFixedString_ctor_void();
+struct TextureName_BSFixedString_ctor {
+    TextureName_BSFixedString_ctor();
     const char* name;
 };
 
@@ -218,7 +218,7 @@ public:
 class BSShaderTextureSet : public BSTextureSet_NiObject_ctor {
 public:
     BSShaderTextureSet() {}
-    TextureName_BSFixedString_ctor_void textures[10];
+    TextureName_BSFixedString_ctor textures[10];
 };
 
 extern BSTArrayHeapAllocator BSShaderManager_DismembermentTextureArray;
@@ -226,8 +226,8 @@ extern BSTArrayBase BSShaderManager_DismembermentTextureArray_iSize;
 
 struct AllocationContext {
     int previous;
-    void Enter(int context) { previous = etMemContextS_2; etMemContextS_2 = context; }
-    void Leave() { etMemContextS_2 = previous; }
+    void Enter(int context) { previous = etMemContextS; etMemContextS = context; }
+    void Leave() { etMemContextS = previous; }
 };
 
 class BSShaderManager {
@@ -244,7 +244,7 @@ void BSShaderManager::Initialize()
         char filename[260];
         FormatTextBuffer(filename, sizeof(filename), "SHADERSFX/Shaders%03u.fxp", BSShaderManager_uiGlobalShaderVersion);
         ShaderStream stream;
-        BSIStream_ctor_char_BSResource_Location_bool(&stream, filename, 0, true);
+        BSIStream_ctor_char(&stream, filename, 0, true);
         void* storage;
         storage = HeapAllocate(0x120);
         Assign(BSShaderManager_pspShader_9_m_pObject, storage ? BSBloodSplatterShader_ctor(storage) : 0);

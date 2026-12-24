@@ -41,50 +41,50 @@ void ActorValueOwner_GetClampedActorValue_Object::ActorValueOwner_GetClampedActo
 }   // namespace ns_ActorValueOwner_GetClampedActorValue
 
 // @f4 0x1406a1fb0
-namespace ns_lambda_1252c717_operator_call {
+namespace ns_ActorValueOwner_lambda_1252c717_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_1252c717_operator_call(uint32_t* key, uint64_t* value) {
+bool ActorValueOwner_lambda_1252c717_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_1252c717_operator_call
+}   // namespace ns_ActorValueOwner_lambda_1252c717_operator_call
 
 // @f4 0x1406a2040
-namespace ns_lambda_eed14540_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActorValueOwner_lambda_eed14540_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_eed14540_operator_call(void*, void* entry)
+bool ActorValueOwner_lambda_eed14540_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_eed14540_operator_call
+}   // namespace ns_ActorValueOwner_lambda_eed14540_operator_call
 
 // @f4 0x1406a2060
-namespace ns_lambda_eed14540_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActorValueOwner_lambda_eed14540_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_eed14540_helper_func_cdecl(void* const& item)
+bool ActorValueOwner_lambda_eed14540_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_eed14540_helper_func_cdecl
+}   // namespace ns_ActorValueOwner_lambda_eed14540_helper_func_cdecl
 
 // @f4 0x142a55a60
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorValueOwner {

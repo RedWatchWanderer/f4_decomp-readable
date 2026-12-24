@@ -94,8 +94,8 @@ struct DialogueState {
   char state[0x40];
   unsigned mode;
 };
-extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_73;
-extern DialogueState *BSTSingletonSDMBase_pinstanceS_57;
+extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+extern DialogueState *BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerCharacter *pPlayer_2;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str;
@@ -172,7 +172,7 @@ extern bool BGSAnimationSystemUtils_RunActionOnActorGetFile(class Actor &arActor
                           class BSFixedString &arDynamicAnimationFilename,
                           bool abAllowActiveButReleasedRoots);
 // The greeting passes both dialogue enums as integers.
-extern bool AIProcess_ProcessGreet_AIProcess_High(AIProcess *self, class Actor *apActor, int aeType,
+extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess *self, class Actor *apActor, int aeType,
                           int aeSubtype, class TESObjectREFR *apTarget,
                           class BGSDialogueBranch *apBranch, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
@@ -232,11 +232,11 @@ public:
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *);
 class BSPathingAvoidNodeArray;
 // A converting smart pointer temporary holds the request for each call.
-extern void Actor_BuildRequest_Actor_2(Actor *, const RequestPtr<BSPathingRequest> &,
+extern void Actor_BuildRequest_TESObjectCELL(Actor *, const RequestPtr<BSPathingRequest> &,
                           const NiPoint3 &, TESObjectCELL *, TESWorldSpace *,
                           float, BSPathingAvoidNodeArray *, bool);
 // The goal setter receives the same base request by reference.
-extern bool Actor_SetPathfindingGoal_Actor(Actor *,
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *,
                           const RequestPtr<BSPathingRequest> &);
 static inline bool IsAnimationBlocked(const Actor *actor) {
   return (*reinterpret_cast<const unsigned *>(actor->m_uFlags) >> 31) & 1;
@@ -258,9 +258,9 @@ void ProcessGuardWarn(AIProcess *process, Actor *apActor, Actor *apWarnActor) {
   if (!process->pHigh)
     goto greet; // Idle data is unavailable.
   greeting.player = pPlayer_2;
-  if (apActor == greeting.player && BSTSingletonSDMBase_pinstanceS_57->mode == 1)
+  if (apActor == greeting.player && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1)
     goto checkGreeting; // Skip the idle and join the greeting.
-  manager = BSTSingletonSDMBase_pinstanceS_73;
+  manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
   if (BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(manager, TESObjectREFR_GetHandle(apActor, &sceneHandle)))
     goto greet; // A synchronized scene bypasses idle selection.
   switch (GetSitSleepState(reinterpret_cast<ActorMovementView *>(apActor)->state)) {
@@ -326,7 +326,7 @@ checkGreeting:
     return;
   TESObjectCELL *playerCell = greeting.player->pParentCell;
   Script_pCrimeVictim = TESObjectCELL_GetOwner(playerCell);
-  AIProcess_ProcessGreet_AIProcess_High(process, apActor, 3, 0x39, apWarnActor, 0, false, false, true,
+  AIProcess_ProcessGreet_DIALOGUE_TYPE(process, apActor, 3, 0x39, apWarnActor, 0, false, false, true,
                 false);
   Script_pCrimeVictim = 0;
   if (TESAIForm_GetNoSlowApproachAggroRadius(&Actor_GetNPC(apActor)->ai))
@@ -352,12 +352,12 @@ checkGreeting:
     {
       RequestPtr<BSPathingRequest> build(request);
       TESObjectCELL *cell = apWarnActor->pParentCell;
-      Actor_BuildRequest_Actor_2(apActor, build, apWarnActor->data.Location, cell,
+      Actor_BuildRequest_TESObjectCELL(apActor, build, apWarnActor->data.Location, cell,
                     TESObjectREFR_GetWorldSpace(apWarnActor), fGuardWarnApproachDistance_uValue_str, 0, false);
     }
     BSPathingLocation &location = request.ptr->Goal.Location;
     location.uiClientData &= ~1;
     location.uiClientData |= 2;
-    Actor_SetPathfindingGoal_Actor(apActor, request);
+    Actor_SetPathfindingGoal_BSTSmartPointer(apActor, request);
   }
 }

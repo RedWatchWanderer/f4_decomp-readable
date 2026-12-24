@@ -83,15 +83,15 @@ template<class Config, class DataRun> struct hkcdStaticMeshTree : hkcdStaticMesh
 typedef hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned, hkUint64, 11, 21>,
                            hknpCompressedMeshShapeTreeDataRun> MeshTree;
 
-extern const hkQuadReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2;
-extern const hkQuadReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3;
+extern const hkQuadReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;
+extern const hkQuadReal hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskZ;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskX;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decode_maskZ;
-extern const char string_1398[];
+extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 
 // Packed vertices are stored in 64-bit words. Narrower vertices run in reverse order within each word.
 static __forceinline int swap16(int i) { return (i & 0xfffffffc) - (i & 3) + 3; }
@@ -211,7 +211,7 @@ void MeshTree::CustomGeometryConverter::appendCustomPrimitiveToGeometry(const Me
     case 1: {
         hkVector4f scale;
         scale.setSub(maximum, origin);
-        scale.m_quad = _mm_mul_ps(scale.m_quad, _mm_load_ps(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_2.m128_f32));
+        scale.m_quad = _mm_mul_ps(scale.m_quad, _mm_load_ps(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint.m128_f32));
         const hkUint32* packed =
             reinterpret_cast<const hkUint32*>(decoder.m_sharedVertices + firstPackedVertex);
         int i = 0;
@@ -227,7 +227,7 @@ void MeshTree::CustomGeometryConverter::appendCustomPrimitiveToGeometry(const Me
     case 2: {
         hkVector4f scale;
         scale.setSub(maximum, origin);
-        scale.m_quad = _mm_mul_ps(scale.m_quad, _mm_load_ps(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_3.m128_f32));
+        scale.m_quad = _mm_mul_ps(scale.m_quad, _mm_load_ps(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort.m128_f32));
         const hkUint16* packed =
             reinterpret_cast<const hkUint16*>(decoder.m_sharedVertices + firstPackedVertex);
         int i = 0;
@@ -246,7 +246,7 @@ void MeshTree::CustomGeometryConverter::appendCustomPrimitiveToGeometry(const Me
         ostr << "Compression method #"
              << ((decoder.m_sharedVerticesIndex[decoder.m_primitives[primitiveIndex].m_indices[0]] >> 4) & 3)
              << " not implemented";
-        if (hkError::messageError(0x902f09ed, assertBuf, string_1398, 499)) {
+        if (hkError::messageError(0x902f09ed, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti, 499)) {
             __debugbreak();
         }
     } break;

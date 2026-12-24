@@ -437,7 +437,7 @@ public:
     void* pData;
 };
 
-bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(TESObjectREFR* apRef, const BSFixedString& arName, bool abValue);   // sets a graph variable
+bool BShkbAnimationGraph_SetVariableImpl_bool(TESObjectREFR* apRef, const BSFixedString& arName, bool abValue);   // sets a graph variable
 
 class BGSEntryPointFunctionData
 {
@@ -494,7 +494,7 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR* apPer
             if (pRef && strlen(pData->GetText()))
             {
                 BSFixedString name(pData->GetText());
-                BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(pRef, name, true);
+                BShkbAnimationGraph_SetVariableImpl_bool(pRef, name, true);
             }
         }
     }
@@ -503,7 +503,7 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR* apPer
 
 // @f4 0x140562800
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 bool TESFile_GetChunkData_char(void*, char*) throw();
@@ -519,14 +519,14 @@ struct MemoryContextScope
     int iSaved;
 
     MemoryContextScope(int aiContext) throw()
-        : iSaved(etMemContextS_2)
+        : iSaved(etMemContextS)
     {
-        etMemContextS_2 = aiContext;
+        etMemContextS = aiContext;
     }
 
     ~MemoryContextScope() throw()
     {
-        etMemContextS_2 = iSaved;
+        etMemContextS = iSaved;
     }
 };
 
@@ -548,12 +548,12 @@ bool BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBoo
 
 // @f4 0x140563000
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ApplyOnAddAnimationGraphVisitor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemTagGuard {
     uint32_t oldTag;
-    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS_2) { etMemContextS_2 = tag; }
-    ~MemTagGuard() { etMemContextS_2 = oldTag; }
+    explicit MemTagGuard(uint32_t tag) : oldTag(etMemContextS) { etMemContextS = tag; }
+    ~MemTagGuard() { etMemContextS = oldTag; }
 };
 
 struct LockGuard {

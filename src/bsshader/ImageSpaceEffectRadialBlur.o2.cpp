@@ -4,6 +4,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
 
 // @f4 0x142899dc0
 namespace ns_ImageSpaceEffectRadialBlur_ctor {
@@ -117,7 +118,7 @@ struct ImageSpaceEffectRadialBlurView {
     void** shaders;  // 30 the effect's shader list (first entry used)
 };
 
-void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(void* shader, int index, float x, float y, float z, float w);  // sets a four-float shader constant
+void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, float y, float z, float w);  // sets a four-float shader constant
 
 // src: RTTI (slot 9 of ImageSpaceEffectRadialBlur's vtable); the function's name is not known. Copies the radial-blur
 // parameters into the first shader's constants 0 and 1 and reports success.
@@ -128,15 +129,14 @@ bool ImageSpaceEffectRadialBlur_UpdateParams(ImageSpaceEffectRadialBlurView* eff
     float z = blur->constant1Z;
     float x = blur->constant1X;
     float y = blur->constant1Y;
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(shader, 0, blur->constant0X, blur->constant0Y, blur->constant0Z, blur->constant0W);
-    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(shader, 1, x, y, z, BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
+    ImageSpaceShaderParam_SetPixelConstant_2(shader, 0, blur->constant0X, blur->constant0Y, blur->constant0Z, blur->constant0W);
+    ImageSpaceShaderParam_SetPixelConstant_2(shader, 1, x, y, z, BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     return true;
 }
 }   // namespace ns_ImageSpaceEffectRadialBlur_UpdateParams
 
 // @f4 0x14289a420
 namespace ns_ImageSpaceEffectRadialBlur_scalar_deleting_dtor {
-struct MemoryManager;
 struct ImageSpaceEffectRadialBlur
 {
     ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur_scalar_deleting_dtor(uint32_t flags);

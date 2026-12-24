@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 class hkMonitorStream {
 public:
   struct TimerCommand {
@@ -257,7 +257,7 @@ int hkbCpuUtils::computeSpuBytes(hkbGenerator *gen, hkbNodeType gt, hkbBehaviorG
     hkbModifier* modifier = static_cast<hkbModifierGenerator*>(gen)->m_modifier;
     flattenModifiers(static_cast<hkbModifier *>(data.m_behaviorGraph.getNodeClone(modifier)),
                      data.m_behaviorGraph, modifiersLeafFirst);
-    hkMonitorStream::getInstance()->timer(string_92);
+    hkMonitorStream::getInstance()->timer(str_Et);
     int i = 0;
     bytes = ROUND_UP_FOR_SPU(modifiersLeafFirst.getSize() * 16);
     if (modifiersLeafFirst.getSize() > 0) {
@@ -297,6 +297,6 @@ int hkbCpuUtils::computeSpuBytes(hkbGenerator *gen, hkbNodeType gt, hkbBehaviorG
     bytes = 256;
     break;
   }
-  hkMonitorStream::getInstance()->timer(string_92);
+  hkMonitorStream::getInstance()->timer(str_Et);
   return bytes;
 }

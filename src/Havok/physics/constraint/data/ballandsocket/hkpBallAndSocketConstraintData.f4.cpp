@@ -3,7 +3,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x14192d360
-namespace ns_hkpBallAndSocketConstraintData_ctor_void {
+namespace ns_hkpBallAndSocketConstraintData_ctor {
 class hkVector4f
 {
 public:
@@ -55,4 +55,4 @@ hkpBallAndSocketConstraintData::hkpBallAndSocketConstraintData()
 	m_atoms.m_translationA.setZero();
 	m_atoms.m_translationB.setZero();
 }
-}   // namespace ns_hkpBallAndSocketConstraintData_ctor_void
+}   // namespace ns_hkpBallAndSocketConstraintData_ctor

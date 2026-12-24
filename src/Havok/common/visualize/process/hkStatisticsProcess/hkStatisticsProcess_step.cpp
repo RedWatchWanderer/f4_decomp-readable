@@ -79,13 +79,13 @@ struct hkMonitorStreamStringMap
 };
 
 // Symbol map lacks ??0StringMap@hkMonitorStreamStringMap@@QEAA@XZ (ICF-folded with FinishLoaded ctor at 0x141a9e430).
-extern "C" void hkMonitorStreamStringMap_StringMap_ctor_void(hkMonitorStreamStringMap::StringMap* self);
+extern "C" void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(hkMonitorStreamStringMap::StringMap* self);
 template<> __forceinline void hkArrayUtil::construct<hkMonitorStreamStringMap::StringMap>(hkMonitorStreamStringMap::StringMap* t, int n, hkTrait::TypeIsClass)
 {
     for (int i = 0; i < n; ++i)
     {
         if (t + i)
-            hkMonitorStreamStringMap_StringMap_ctor_void(t + i);
+            hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(t + i);
     }
 }
 
@@ -153,7 +153,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream::ThreadLocalIndex
 extern unsigned int hkStatisticsProcess_protocolVersion;   // hkStatisticsProcess::protocolVersion (Havok 2014 SDK hkStatisticsProcess.h:37)
 extern const hkStructureLayout::LayoutRules hkStructureLayout_MsvcWin32LayoutRules;   // hkStructureLayout::MsvcWin32LayoutRules
-extern const hkClass hkMonitorStreamStringMapClass_2;   // hkMonitorStreamStringMapClass
+extern const hkClass hkMonitorStreamStringMapClass;   // hkMonitorStreamStringMapClass
 
 // src: Havok 2013.2 Common/Base/Monitor/hkMonitorStream.h:48-150
 struct hkMonitorStream
@@ -252,7 +252,7 @@ void hkStatisticsProcess::step(float frameTimeInMs)
         }
 
         hkArrayStreamWriter strWriter(&m_strBuffer, hkArrayStreamWriter::ARRAY_BORROW);
-        hkObjectSerialize::writeObject(&strWriter, hkStructureLayout_MsvcWin32LayoutRules, 0x1, &strMap, hkMonitorStreamStringMapClass_2, globalFixups, 0, hkFlags<hkObjectCopier::ObjectCopierFlagBits, unsigned int>(2));
+        hkObjectSerialize::writeObject(&strWriter, hkStructureLayout_MsvcWin32LayoutRules, 0x1, &strMap, hkMonitorStreamStringMapClass, globalFixups, 0, hkFlags<hkObjectCopier::ObjectCopierFlagBits, unsigned int>(2));
     }
 
     if (totalMonLen < 1)

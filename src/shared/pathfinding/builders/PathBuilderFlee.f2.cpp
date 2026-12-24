@@ -77,24 +77,24 @@ class Pathing {
 public:
     bool GetPathingCell(const NiPoint3 &,TESObjectCELL *,TESWorldSpace *,BSTSmartPointer<BSPathingCell> &) throw();
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
-extern NiPoint3 NiPoint3_UNIT_Y, NiPoint3_UNIT_X, NiPoint3_ZERO_2;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
+extern NiPoint3 NiPoint3_UNIT_Y, NiPoint3_UNIT_X, NiPoint3_ZERO;
 class VirtualPathNodeArray {
 public:
     char storage[0x88];
-    unsigned BSTArray_Add_QuestPathingRequest(BSPathingLocation) throw();
+    unsigned BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(BSPathingLocation) throw();
 };
 class PathNodeArray {
 public:
-    unsigned BSTArray_Add_PathBuilderClosePoint(BSPathingLocation,NiPoint3) throw();
+    unsigned BSTArray_Add_BSPathingNode(BSPathingLocation,NiPoint3) throw();
 };
 class BSPathingSolution {
 public:
     void *base;
     VirtualPathNodeArray virtualNodes;
     PathNodeArray nodes;
-    void AddVirtual(const BSPathingLocation &p) { virtualNodes.BSTArray_Add_QuestPathingRequest(p); }
-    void AddNode(const BSPathingLocation &p, const NiPoint3 &d) { nodes.BSTArray_Add_PathBuilderClosePoint(p,d); }
+    void AddVirtual(const BSPathingLocation &p) { virtualNodes.BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(p); }
+    void AddNode(const BSPathingLocation &p, const NiPoint3 &d) { nodes.BSTArray_Add_BSPathingNode(p,d); }
     void SetLoadedVirtualNodeIndices(int,int) throw();
 };
 namespace PathBuilderFlee {
@@ -119,14 +119,14 @@ bool BuildFleePathNoNavMesh(const BSTSmartPointer<PathingRequestFlee> &aspReques
     float height;
     if (cell && TESObjectCELL_GetLandHeight(cell,fleeToPoint,height)) fleeToPoint.z=height;
     BSTSmartPointer<BSPathingCell> spstartCell,spfleeToCell;
-    bool success = BSTSingletonSDMBase_pinstanceS_3->GetPathingCell(start,cell,world,spstartCell) &&
-        BSTSingletonSDMBase_pinstanceS_3->GetPathingCell(fleeToPoint,cell,world,spfleeToCell);
+    bool success = BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(start,cell,world,spstartCell) &&
+        BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(fleeToPoint,cell,world,spfleeToCell);
     if (success) {
         BSPathingLocation startLoc(start,spstartCell),fleeToLoc(fleeToPoint,spfleeToCell);
         aspSolution->AddVirtual(startLoc);
         aspSolution->AddVirtual(fleeToLoc);
-        aspSolution->AddNode(startLoc,NiPoint3_ZERO_2);
-        aspSolution->AddNode(fleeToLoc,NiPoint3_ZERO_2);
+        aspSolution->AddNode(startLoc,NiPoint3_ZERO);
+        aspSolution->AddNode(fleeToLoc,NiPoint3_ZERO);
         aspSolution->SetLoadedVirtualNodeIndices(0,1);
     }
     return success;

@@ -981,7 +981,7 @@ public:
     BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> highActorHandles;   // 0x40
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class MenuTopicManager
 {
@@ -992,7 +992,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSpeaker;   // 0x14
 };
 
-extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 class PlayerCamera
 {
@@ -1001,7 +1001,7 @@ public:
     bool GetCameraPosition(NiPoint3& arPosition, bool abArg);
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 class Projectile
 {
@@ -1564,10 +1564,10 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
         && (pProjectile = weapon.pObject->GetProjectile(GetCurrentAmmo(BGSEquipIndex_DEFAULT), weapon.GetInstanceData())) != 0
         && pProjectile->SeeksAimTarget();
 
-    for (unsigned int i = 0; i < BSTSingletonSDMBase_pinstanceS_15->highActorHandles.size; ++i)
+    for (unsigned int i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size; ++i)
     {
         NiPointer<Actor> sptestActor;
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(BSTSingletonSDMBase_pinstanceS_15->highActorHandles.data)[i], sptestActor);
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.data)[i], sptestActor);
         if (sptestActor && !sptestActor->IsDead(false) && sptestActor->GetCurrentProcessType() == PROCESS_TYPE_HIGH && sptestActor->Get3D()
             && (afMaxDistanceOverride == 0.0f || !sptestActor->Get3D()->GetAppCulled()))
         {
@@ -1604,7 +1604,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
                         && !(npcMinY.y > fScreenMax && npcMaxY.y > fScreenMax)
                         && (pPlayer->RequestLOS(sptestActor, DETECTION_PRIORITY_VERY_HIGH) || afMaxDistanceOverride > 0.0f)
                         && (sptestActor->GetHostileToActor(pPlayer) || CanActivateAtADistance(sptestActor)
-                            || BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSTSingletonSDMBase_pinstanceS_7->hSpeaker) == sptestActor->GetHandle()
+                            || BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker) == sptestActor->GetHandle()
                             || (bSpecialProjectile && !sptestActor->QFlag26())))
                     {
                         pBestActor = sptestActor;
@@ -1646,7 +1646,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
     }
 
     NiPoint3 pickEnd;
-    if (BSTSingletonSDMBase_pinstanceS_6->QFreeRotationMode())
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QFreeRotationMode())
     {
         origPoint.z += fEyeHeight;
         NiMatrix3 playerRot;
@@ -1660,7 +1660,7 @@ void PlayerCharacter::UpdateAutoAimActor(float afMaxDistanceOverride, bool abScr
         const NiMatrix3 worldRot = GetWorldRotate(*pCamera);
         NiMatrix3 cameraRot = GetZeroMatrix();
         cameraRot = worldRot;
-        BSTSingletonSDMBase_pinstanceS_6->GetCameraPosition(origPoint, true);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraPosition(origPoint, true);
         pickEnd = AlignedPoint3A(MultiplyPointXZY(cameraRot, NiPoint3(fpickDistance, 0.0f, 0.0f))) + AlignedPoint3A(origPoint);
     }
 

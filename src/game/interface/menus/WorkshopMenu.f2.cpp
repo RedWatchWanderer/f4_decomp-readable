@@ -192,13 +192,13 @@ extern unsigned short Workshop_uiCurrentRow;         // Workshop::uiCurrentRow
 extern unsigned __int64 appTimer_uiLastTime;       // appTimer.uiLastTime
 extern float fWorkshopAnimTime_uValue_str;                  // fWorkshopAnimTime
 extern const char* sWorkshopCanBuildNoMore_uValue_str;            // sWorkshopCanBuildNoMore.uValue.str
-extern const char* pAnimVarNames_2[4];         // pAnimVarNames
-extern const char string_742[];           // "filter"
-extern const char string_743[];           // "UIWorkshopModeMenuVerticalForward"
+extern const char* pAnimVarNames[4];         // pAnimVarNames
+extern const char str_filter[];           // "filter"
+extern const char str_UIWorkshopModeMenuVerticalForward[];           // "UIWorkshopModeMenuVerticalForward"
 
 extern "C" void* BSFixedString_ctor_char(void* pStorage, const char* apString);
 extern "C" void BSFixedString_dtor(void* pStorage);
-extern "C" void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(void* pHolder, const void* pName, float afValue);
+extern "C" void IAnimationGraphManagerHolder_SetGraphVariable_float(void* pHolder, const void* pName, float afValue);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_SetMember(void* pObjectInterface, void* pData, const char* pName, const void* pValue, bool bIsDisplayObject);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectInterface, void* pValue, void* pData);
 
@@ -358,7 +358,7 @@ void WorkshopMenu::DPadUp()
         value.pObjectInterface = nullptr;
         value.mValue.UIValue = 2;
         value.Type = kUInt;
-        Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue.pData, string_742, &value,
+        Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue.pData, str_filter, &value,
                       (MenuObj.Type & kTypeMask) == kDisplayObject);
         unsigned int valueType = value.Type;
         if ((unsigned char)(valueType >> 6) & 1)
@@ -371,7 +371,7 @@ void WorkshopMenu::DPadUp()
             // BSFixedString for the animation graph variable, built and released around the set
             void* nameStorage[1];
             WorkshopMenuGeometry* pGeometry = spDisplayGeometry;
-            IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(pGeometry, BSFixedString_ctor_char(nameStorage, pAnimVarNames_2[i]), 0.0f);
+            IAnimationGraphManagerHolder_SetGraphVariable_float(pGeometry, BSFixedString_ctor_char(nameStorage, pAnimVarNames[i]), 0.0f);
             BSFixedString_dtor(nameStorage);
         }
 
@@ -382,7 +382,7 @@ void WorkshopMenu::DPadUp()
             SendHUDMessage::ShowHUDMessage(sWorkshopCanBuildNoMore_uValue_str, nullptr, true, true);
     }
 
-    UIUtils::PlayMenuSound(string_743);
+    UIUtils::PlayMenuSound(str_UIWorkshopModeMenuVerticalForward);
     UpdateRequirements(false);
     UpdateDisplayName();
 }
@@ -434,7 +434,7 @@ void WorkshopMenu::ConvertToPlacedRowColumn(unsigned short auiRow, unsigned shor
 }   // namespace ns_WorkshopMenu_ConvertToPlacedRowColumn
 
 // @f4 0x140bf7e60
-namespace ns_lambda_09f6a210_operator_call {
+namespace ns_WorkshopMenu_lambda_09f6a210_operator_call {
 // src: PC_PDB_2019 0x140bf7e60
 
 extern const float real_3f800000;
@@ -483,7 +483,7 @@ struct RowPredicate
 
 void* Workshop_GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int& auiOut);
 
-bool lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedInventoryModel* aDisplayItem, uint16_t auiRow)
+bool WorkshopMenu_lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedInventoryModel* aDisplayItem, uint16_t auiRow)
 {
     WorkshopDisplayState* state = self->state;
     uint16_t first = *self->firstValue;
@@ -534,17 +534,17 @@ bool lambda_09f6a210_operator_call(RowPredicate* self, BaseLoadedInventoryModel*
     aDisplayItem->~BaseLoadedInventoryModel();
     return result;
 }
-}   // namespace ns_lambda_09f6a210_operator_call
+}   // namespace ns_WorkshopMenu_lambda_09f6a210_operator_call
 
 // @f4 0x140bf7f90
-namespace ns_lambda_1292e8de_operator_call {
+namespace ns_WorkshopMenu_lambda_1292e8de_operator_call {
 struct TESForm {
   char formFields[0x1a];
   unsigned char formType;
 };
 struct FormManager;
 extern bool TESForm_IsCreated(TESForm *);
-extern FormManager *BSTSingletonSDMBase_pinstanceS_21;
+extern FormManager *BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void BGSCreatedObjectManager_IncrementRef(FormManager *, TESForm *);
 struct SceneObject {
   void *methods;
@@ -574,14 +574,14 @@ struct DisplayVisitor {
   ItemDisplay *display;
   unsigned *selected;
 };
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 extern void WorkshopMenu_SetPositionRotationAndStoredItemCount(ItemDisplay *, void *, SceneObject *, unsigned,
                           unsigned, float);
 extern void BaseLoadedInventoryModel_dtor(DisplayItem *);
 extern float TWOPI_WorkshopMenu, fWorkshopRotateSpeed_uValue_str, appTimer_fDelta;
-int lambda_1292e8de_operator_call(DisplayVisitor *visit, const DisplayItem &item) {
+int WorkshopMenu_lambda_1292e8de_operator_call(DisplayVisitor *visit, const DisplayItem &item) {
   char name[260] = "\0";
-  BSsprintf_char_u_int64_char(name, sizeof(name), "Row%u_%02u", (unsigned)item.row,
+  BSsprintf_char_uint64(name, sizeof(name), "Row%u_%02u", (unsigned)item.row,
                 (unsigned)item.column);
   bool shifted = fabsf(visit->display->scroll) > 0.01f;
   unsigned row = item.row;
@@ -596,7 +596,7 @@ int lambda_1292e8de_operator_call(DisplayVisitor *visit, const DisplayItem &item
       TESForm *sourceForm = o.form;
       if (sourceForm && TESForm_IsCreated(sourceForm) &&
           sourceForm->formType == 0x30)
-        BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_21, sourceForm);
+        BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, sourceForm);
       current.model = o.model;
       current.scene = o.scene;
       SceneObject *instance = o.scene;
@@ -635,10 +635,10 @@ int lambda_1292e8de_operator_call(DisplayVisitor *visit, const DisplayItem &item
   }
   return 1;
 }
-}   // namespace ns_lambda_1292e8de_operator_call
+}   // namespace ns_WorkshopMenu_lambda_1292e8de_operator_call
 
 // @f4 0x140bf9460
-namespace ns_lambda_433b68d9_operator_call {
+namespace ns_WorkshopMenu_lambda_433b68d9_operator_call {
 class TESForm;
 
 namespace BSContainer
@@ -724,10 +724,10 @@ BSContainer::ForEachResult lambda_433b68d9b9a2d8f3d384ee7d2f831cca::operator()(
                        !Workshop::GetAvailableCount(uitotal, auiRow, auiColumn) ? 1 : uitotal, auiColumn, auiUniqueIndex);
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_433b68d9_operator_call
+}   // namespace ns_WorkshopMenu_lambda_433b68d9_operator_call
 
 // @f4 0x140bf9720
-namespace ns_lambda_75145c06_operator_call {
+namespace ns_WorkshopMenu_lambda_75145c06_operator_call {
 class BaseLoadedInventoryModel;
 void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apModel) throw(); // BaseLoadedInventoryModel::~BaseLoadedInventoryModel
 // Workshop::GetSelectedWorkshopMenuNode: the selected node of a menu row, and its index in the row.
@@ -772,7 +772,7 @@ public:
 // The captures of the lambda in WorkshopMenu.cpp that tests whether an entry is the one at a row's selection.
 class WorkshopMenuEntryTest {
 public:
-    bool lambda_75145c06_operator_call(BaseLoadedInventoryModel aDisplayItem, uint16_t auiRow) const;
+    bool WorkshopMenu_lambda_75145c06_operator_call(BaseLoadedInventoryModel aDisplayItem, uint16_t auiRow) const;
 
     WorkshopMenu* pMenu;          // this of the enclosing function
     const uint16_t* puiFirstEntry; // captured by reference
@@ -781,7 +781,7 @@ public:
 
 // src: PC_PDB_2019 0x140bf9720
 // True when the entry sits at the selected position of the given row and holds the captured form.
-bool WorkshopMenuEntryTest::lambda_75145c06_operator_call(BaseLoadedInventoryModel aDisplayItem, uint16_t auiRow) const
+bool WorkshopMenuEntryTest::WorkshopMenu_lambda_75145c06_operator_call(BaseLoadedInventoryModel aDisplayItem, uint16_t auiRow) const
 {
     WorkshopMenu* pWorkshopMenu = pMenu;
     uint16_t uiFirstEntry = *puiFirstEntry;
@@ -798,7 +798,7 @@ bool WorkshopMenuEntryTest::lambda_75145c06_operator_call(BaseLoadedInventoryMod
         && aDisplayItem.uiColumn == (uint16_t)(uiCenter - uiSelectedIndex + uiFirstEntry)
         && aDisplayItem.uiFormID == (*ppForm)->uiID;
 }
-}   // namespace ns_lambda_75145c06_operator_call
+}   // namespace ns_WorkshopMenu_lambda_75145c06_operator_call
 
 // @f4 0x140bff3a0
 namespace ns_EaseOutInterpolator_operator_call {

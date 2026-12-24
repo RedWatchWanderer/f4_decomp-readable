@@ -37,7 +37,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSTalkingActivatorBindings()
 
 // @f4 0x142ad8280
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSTalkingActivatorBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -45,7 +45,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings()
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSTalkingActivatorBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSTalkingActivatorBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSTalkingActivatorBindings
@@ -84,7 +84,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSTalkingActivatorBindings()
 
 // @f4 0x142ad8310
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -92,7 +92,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivat
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSTalkingActivatorBindings

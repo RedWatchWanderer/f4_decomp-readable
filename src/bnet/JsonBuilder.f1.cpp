@@ -35,14 +35,14 @@ struct Buffer
 void bnet_impl_JsonBuilder_AddSeparator(void* object, void* data, void* source, void* extra);
 void bnet_impl_JsonBuilder_AddKey(void* object, void* data);
 Buffer bnet_impl_detail_ToValue_ctor_nullptr_t(void* source);
-void bnet_impl_detail_FixedString_Append_16(void* object, void* value);
+void bnet_impl_detail_FixedString_Append_char_4096(void* object, void* value);
 
 void bnet_impl_JsonBuilder_AddKeyValue_std_nullptr_t(void* object, void* data, void* source, void* extra)
 {
     bnet_impl_JsonBuilder_AddSeparator(object, data, source, extra);
     bnet_impl_JsonBuilder_AddKey(object, data);
 
-    bnet_impl_detail_FixedString_Append_16(object, bnet_impl_detail_ToValue_ctor_nullptr_t(source).Get());
+    bnet_impl_detail_FixedString_Append_char_4096(object, bnet_impl_detail_ToValue_ctor_nullptr_t(source).Get());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_std_nullptr_t
 
@@ -52,7 +52,7 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
 
 void bnet_impl_JsonBuilder_AddSeparator(void* self);
 void bnet_impl_JsonBuilder_AddKey(void* self, void* a);
-void bnet_impl_detail_FixedString_Append_16(void* self, const char* s);
+void bnet_impl_detail_FixedString_Append_char_4096(void* self, const char* s);
 
 struct Text;
 Text bnet_impl_detail_ToValue_ctor_char(__int64 v);
@@ -77,7 +77,7 @@ void bnet_impl_JsonBuilder_AddKeyValue_char(void* self, void* a, __int64 v)
 {
     bnet_impl_JsonBuilder_AddSeparator(self);
     bnet_impl_JsonBuilder_AddKey(self, a);
-    bnet_impl_detail_FixedString_Append_16(self, bnet_impl_detail_ToValue_ctor_char(v).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(self, bnet_impl_detail_ToValue_ctor_char(v).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_char
 
@@ -87,10 +87,10 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
 
 void bnet_impl_JsonBuilder_AddSeparator(void* self);
 void bnet_impl_JsonBuilder_AddKey(void* self, void* a);
-void bnet_impl_detail_FixedString_Append_16(void* self, const char* s);
+void bnet_impl_detail_FixedString_Append_char_4096(void* self, const char* s);
 
 struct Text;
-Text bnet_impl_detail_ToValue_ctor_bnet_Product_BILoggingPlatform_void(int v, int b);
+Text bnet_impl_detail_ToValue_ctor_Product(int v, int b);
 
 // Temporary text buffer (bnet fixed-capacity string layout)
 struct Text
@@ -112,7 +112,7 @@ void bnet_impl_JsonBuilder_AddKeyValue_bnet_Product_BILoggingPlatform(void* self
 {
     bnet_impl_JsonBuilder_AddSeparator(self);
     bnet_impl_JsonBuilder_AddKey(self, a);
-    bnet_impl_detail_FixedString_Append_16(self, bnet_impl_detail_ToValue_ctor_bnet_Product_BILoggingPlatform_void(v, 0).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(self, bnet_impl_detail_ToValue_ctor_Product(v, 0).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bnet_Product_BILoggingPlatform
 
@@ -122,7 +122,7 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
 
 void bnet_impl_JsonBuilder_AddSeparator(void* self);
 void bnet_impl_JsonBuilder_AddKey(void* self, void* a);
-void bnet_impl_detail_FixedString_Append_16(void* self, const char* s);
+void bnet_impl_detail_FixedString_Append_char_4096(void* self, const char* s);
 
 struct Text;
 Text bnet_impl_detail_ToValue_ctor_int64(__int64 v);
@@ -147,7 +147,7 @@ void bnet_impl_JsonBuilder_AddKeyValue_int64(void* self, void* a, __int64 v)
 {
     bnet_impl_JsonBuilder_AddSeparator(self);
     bnet_impl_JsonBuilder_AddKey(self, a);
-    bnet_impl_detail_FixedString_Append_16(self, bnet_impl_detail_ToValue_ctor_int64(v).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(self, bnet_impl_detail_ToValue_ctor_int64(v).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_int64
 
@@ -157,10 +157,10 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
 
 void bnet_impl_JsonBuilder_AddSeparator(void* self);
 void bnet_impl_JsonBuilder_AddKey(void* self, void* a);
-void bnet_impl_detail_FixedString_Append_16(void* self, const char* s);
+void bnet_impl_detail_FixedString_Append_char_4096(void* self, const char* s);
 
 struct Text;
-Text bnet_impl_detail_ToValue_ctor_u_int64(__int64 v);
+Text bnet_impl_detail_ToValue_ctor_uint64(__int64 v);
 
 // Temporary text buffer (bnet fixed-capacity string layout)
 struct Text
@@ -182,7 +182,7 @@ void bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(void* self, void* a, __int
 {
     bnet_impl_JsonBuilder_AddSeparator(self);
     bnet_impl_JsonBuilder_AddKey(self, a);
-    bnet_impl_detail_FixedString_Append_16(self, bnet_impl_detail_ToValue_ctor_u_int64(v).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(self, bnet_impl_detail_ToValue_ctor_uint64(v).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64
 
@@ -204,14 +204,14 @@ struct Result
 void bnet_impl_JsonBuilder_AddSeparator(void* object, void* data);
 void bnet_impl_JsonBuilder_AddKey(void* object, void* data);
 Result bnet_impl_detail_ToValue_ctor_bool(uint8_t flag);
-void bnet_impl_detail_FixedString_Append_16(void* object, void* value);
+void bnet_impl_detail_FixedString_Append_char_4096(void* object, void* value);
 
 void bnet_impl_JsonBuilder_AddKeyValue_bool(void* object, void* data, uint8_t flag)
 {
     bnet_impl_JsonBuilder_AddSeparator(object, data);
     bnet_impl_JsonBuilder_AddKey(object, data);
 
-    bnet_impl_detail_FixedString_Append_16(object, bnet_impl_detail_ToValue_ctor_bool(flag).Get());
+    bnet_impl_detail_FixedString_Append_char_4096(object, bnet_impl_detail_ToValue_ctor_bool(flag).Get());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bool
 
@@ -240,13 +240,13 @@ struct FixedString1800 {
 };
 
 FixedString1800 bnet_impl_detail_ToValue_ctor_char(const void* key);
-void bnet_impl_detail_FixedString_Append_16(void* ctx, const char* path);
+void bnet_impl_detail_FixedString_Append_char_4096(void* ctx, const char* path);
 
 // src: reasoned name 0x14262b890
 void BnetFetchByKey(void* ctx, const void* key)
 {
     bnet_impl_JsonBuilder_AddSeparator(ctx);
-    bnet_impl_detail_FixedString_Append_16(ctx, bnet_impl_detail_ToValue_ctor_char(key).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(ctx, bnet_impl_detail_ToValue_ctor_char(key).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_Push_char
 
@@ -276,14 +276,14 @@ struct FormatBuffer {
 FormatBuffer bnet_impl_detail_ToValue_ctor_int(int aiValue);
 void bnet_impl_JsonBuilder_AddSeparator(void* apSelf, void* apArg, int aiValue);
 void bnet_impl_JsonBuilder_AddKey(void* apSelf, void* apArg);
-void bnet_impl_detail_FixedString_Append_16(void* apSelf, const char* apText);
+void bnet_impl_detail_FixedString_Append_char_4096(void* apSelf, const char* apText);
 
 // src: inferred 0x14262df80 (bnet region, no symbol)
 void bnet_impl_JsonBuilder_AddKeyValue_int(void* apSelf, void* apArg, int aiValue)
 {
     bnet_impl_JsonBuilder_AddSeparator(apSelf, apArg, aiValue);
     bnet_impl_JsonBuilder_AddKey(apSelf, apArg);
-    bnet_impl_detail_FixedString_Append_16(apSelf, bnet_impl_detail_ToValue_ctor_int(aiValue).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(apSelf, bnet_impl_detail_ToValue_ctor_int(aiValue).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_int
 
@@ -312,13 +312,13 @@ struct FixedString1800 {
 };
 
 FixedString1800 bnet_impl_detail_ToValue_ctor_int(uint32_t id);
-void bnet_impl_detail_FixedString_Append_16(void* ctx, const char* path);
+void bnet_impl_detail_FixedString_Append_char_4096(void* ctx, const char* path);
 
 // src: reasoned name 0x142667600
 void BnetFetchById(void* ctx, uint32_t id)
 {
     bnet_impl_JsonBuilder_AddSeparator(ctx);
-    bnet_impl_detail_FixedString_Append_16(ctx, bnet_impl_detail_ToValue_ctor_int(id).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(ctx, bnet_impl_detail_ToValue_ctor_int(id).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_Push_int
 
@@ -328,10 +328,10 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free
 
 void bnet_impl_JsonBuilder_AddSeparator(void* self);
 void bnet_impl_JsonBuilder_AddKey(void* self, void* a);
-void bnet_impl_detail_FixedString_Append_16(void* self, const char* s);
+void bnet_impl_detail_FixedString_Append_char_4096(void* self, const char* s);
 
 struct Text;
-Text bnet_impl_detail_ToValue_ctor_bnet_VCCS_Price_Id_void(int v, int b);
+Text bnet_impl_detail_ToValue_ctor_VCCS(int v, int b);
 
 // Temporary text buffer (bnet fixed-capacity string layout)
 struct Text
@@ -353,7 +353,7 @@ void bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(void* self, void* a, i
 {
     bnet_impl_JsonBuilder_AddSeparator(self);
     bnet_impl_JsonBuilder_AddKey(self, a);
-    bnet_impl_detail_FixedString_Append_16(self, bnet_impl_detail_ToValue_ctor_bnet_VCCS_Price_Id_void(v, 0).c_str());
+    bnet_impl_detail_FixedString_Append_char_4096(self, bnet_impl_detail_ToValue_ctor_VCCS(v, 0).c_str());
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id
 
@@ -393,23 +393,23 @@ namespace bnet
         char     m_acBuffer[0x710];// 20
     };
 
-    UrlString bnet_impl_detail_ToValue_ctor_bnet_SecretQuestion_void(int aiId, int aiFlags);
+    UrlString bnet_impl_detail_ToValue_ctor_SecretQuestion(int aiId, int aiFlags);
 
-    class HttpRequest_1426c3b50
+    class LocalHttpRequest
     {
     public:
         void Setup(const Session* apSession, int aiId);
     };
 
-    void bnet_impl_JsonBuilder_AddSeparator(HttpRequest_1426c3b50* apThis);
-    void bnet_impl_JsonBuilder_AddKey(HttpRequest_1426c3b50* apThis, const Session* apSession);
-    void bnet_impl_detail_FixedString_Append_16(HttpRequest_1426c3b50* apThis, const char* apUrl);
+    void bnet_impl_JsonBuilder_AddSeparator(LocalHttpRequest* apThis);
+    void bnet_impl_JsonBuilder_AddKey(LocalHttpRequest* apThis, const Session* apSession);
+    void bnet_impl_detail_FixedString_Append_char_4096(LocalHttpRequest* apThis, const char* apUrl);
 
-    void HttpRequest_1426c3b50::Setup(const Session* apSession, int aiId)
+    void LocalHttpRequest::Setup(const Session* apSession, int aiId)
     {
         bnet_impl_JsonBuilder_AddSeparator(this);
         bnet_impl_JsonBuilder_AddKey(this, apSession);
-        bnet_impl_detail_FixedString_Append_16(this, bnet_impl_detail_ToValue_ctor_bnet_SecretQuestion_void(aiId, 0).c_str());
+        bnet_impl_detail_FixedString_Append_char_4096(this, bnet_impl_detail_ToValue_ctor_SecretQuestion(aiId, 0).c_str());
     }
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue_bnet_SecretQuestion

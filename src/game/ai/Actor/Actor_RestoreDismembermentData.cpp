@@ -136,7 +136,7 @@ public:
 };
 
 // The queue destructor identifies this specialization of the 32-entry limb arena.
-class ChunkQueue_140de4380 : private BSTObjectArenaScrapAllocBase {
+class ChunkQueue : private BSTObjectArenaScrapAllocBase {
 public:
     struct Page {
         int entries[32];
@@ -149,8 +149,8 @@ public:
     int *endPos;
     int *beginPos;
     unsigned size;
-    ChunkQueue_140de4380() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
-    ~ChunkQueue_140de4380();
+    ChunkQueue() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
+    ~ChunkQueue();
     struct Iterator {
         int *value;
         Page *page;
@@ -199,16 +199,16 @@ extern Actor *pPlayer_2;
 class BGSDismembermentManager {
 public:
     // The handle returned by the getter is passed directly by address.
-    void GatherQueuedBodyPartsForDismemberment(const ActorHandle &, ChunkQueue_140de4380 &);
+    void GatherQueuedBodyPartsForDismemberment(const ActorHandle &, ChunkQueue &);
     void QueueDismemberment(const DISMEMBERMENT_CREATION_DATA &);
 };
-extern BGSDismembermentManager *BSTSingletonSDMBase_pinstanceS_50;
+extern BGSDismembermentManager *BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
 extern ExtraDismemberedLimbs *ExtraDataList_GetDismembermentExtra(ExtraDataList *);
-extern BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(const BGSBodyPartData *, BGSBodyPartDefs::LIMB_ENUM);
+extern BGSBodyPart *BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData *, BGSBodyPartDefs::LIMB_ENUM);
 extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *, const BSFixedString &, bool, bool);
-extern bool BSDismember_GetReferencePoseForBone_Actor_BSFixedString_NiTransform(Actor *, const BSFixedString &, NiTransform &);
-extern void BSDismember_CalculateBoneOriginOffset_Actor(Actor *);
-extern NiAVObject *TESObjectREFR_Get3D_void(const TESObjectREFR *);
+extern bool BSDismember_GetReferencePoseForBone_Actor(Actor *, const BSFixedString &, NiTransform &);
+extern void BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(Actor *);
+extern NiAVObject *TESObjectREFR_Get3D(const TESObjectREFR *);
 extern const BGSTextureSet *TESRace_GetMeatCapTextureSet(const TESRace *, BGSBodyPartDefs::LIMB_ENUM);
 extern const BGSTextureSet *TESRace_GetMeatCollarTextureSet(const TESRace *, BGSBodyPartDefs::LIMB_ENUM);
 // Each texture getter returns a const set passed unchanged to the factory.
@@ -228,7 +228,7 @@ void RestoreDismembermentData(Actor *actor) {
     for (unsigned i = 0; i < extra->DismemberedLimbs.size; ++i) {
         DismemberedLimb *limb = static_cast<DismemberedLimb **>(extra->DismemberedLimbs.data)[i];
         BGSBodyPartDefs::LIMB_ENUM type = static_cast<BGSBodyPartDefs::LIMB_ENUM>(limb->cLimb);
-        BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(parts, type);
+        BGSBodyPart *part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(parts, type);
         NiAVObject *root = (*methods)->get3D(actor);
         NiAVObject *bone = BSUtilities_GetObjectByName(root, limb->DismemberRoot, true, true);
         if (!bone || !bone->AsNode() || (extra->AppliedTo3D & (1u << type)))
@@ -236,15 +236,15 @@ void RestoreDismembermentData(Actor *actor) {
         (*reinterpret_cast<SceneMethods **>(bone))->setAppCulled(bone, false);
         NiTransform referencePoseTransform;
         referencePoseTransform.m_fScale = 1.0f;
-        BSDismember_GetReferencePoseForBone_Actor_BSFixedString_NiTransform(actor, bone->m_kName, referencePoseTransform);
-        BSDismember_CalculateBoneOriginOffset_Actor(actor);
-        ChunkQueue_140de4380 queuedBodyParts;
-        BGSDismembermentManager *manager = BSTSingletonSDMBase_pinstanceS_50;
+        BSDismember_GetReferencePoseForBone_Actor(actor, bone->m_kName, referencePoseTransform);
+        BSDismember_CalculateBoneOriginOffset_BSDismemberUtils(actor);
+        ChunkQueue queuedBodyParts;
+        BGSDismembermentManager *manager = BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;
         ActorHandle handle;
         manager->GatherQueuedBodyPartsForDismemberment(Actor_GetActorHandle(actor, handle), queuedBodyParts);
         if (part && !queuedBodyParts.Contains(part->Data.cType)) {
             DISMEMBERMENT_CREATION_DATA data;
-            data.spModelRoot = static_cast<NiNode *>(TESObjectREFR_Get3D_void(actor));
+            data.spModelRoot = static_cast<NiNode *>(TESObjectREFR_Get3D(actor));
             data.spDismemberBone = static_cast<NiNode *>(bone);
 
             data.fCutOffset = limb->fOffset;
@@ -286,7 +286,7 @@ void RestoreDismembermentData(Actor *actor) {
                 data.fTessellationFactor = 32.0f;
             else if (data.fTessellationFactor < 1.0f)
                 data.fTessellationFactor = 1.0f;
-            BSTSingletonSDMBase_pinstanceS_50->QueueDismemberment(data);
+            BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->QueueDismemberment(data);
         }
     }
 }

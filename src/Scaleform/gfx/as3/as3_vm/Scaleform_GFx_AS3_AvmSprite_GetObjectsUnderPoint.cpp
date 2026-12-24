@@ -1,8 +1,8 @@
 #include "f4_common.h"
 typedef uint64_t vfunc_t(...);
 
-class ArrBase_1420b1420;
-struct Ptr_1420b1420;
+class ArrBase;
+struct Ptr;
 namespace Scaleform {
 class RefCountNTSImpl;
 }
@@ -13,9 +13,9 @@ public:
     void Release() const;
 };
 }
-class ArrBase_1420b1420 {
+class ArrBase {
 public:
-    void InsertAt_1420b1420(unsigned __int64, ::Ptr_1420b1420 const &);
+    void InsertAt(unsigned __int64, ::Ptr const &);
 };
 
 bool Scaleform_GFx_AS3_AvmDisplayObjContainer_GetObjectsUnderPoint(uint8_t *, uint8_t *, uint8_t *);
@@ -39,7 +39,7 @@ bool Scaleform_GFx_AS3_AvmSprite_GetObjectsUnderPoint(uint8_t *self, uint8_t *a1
                 *(int *)(this_00 + 8) = *(int *)(this_00 + 8) + 1;
             }
             home_20 = this_00;
-            ((::ArrBase_1420b1420 *)((uint8_t *)a1))->InsertAt_1420b1420(0, *(::Ptr_1420b1420 const *)((uint8_t *)&home_20));
+            ((::ArrBase *)((uint8_t *)a1))->InsertAt(0, *(::Ptr const *)((uint8_t *)&home_20));
             if (this_00 != (uint8_t *)0x0) {
                 ((::Scaleform::RefCountNTSImpl *)(this_00))->Release();
             }

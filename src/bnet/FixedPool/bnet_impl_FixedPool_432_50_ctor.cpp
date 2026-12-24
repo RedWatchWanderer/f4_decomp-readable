@@ -8,7 +8,7 @@ namespace bnet {
 class Allocator;
 
 // bnet::Allocator::Allocator(const bnet::Allocator&) - the SDK's copy constructor.
-void bnet_Allocator_ctor_bnet_Allocator(void* dst, const Allocator& src);
+void bnet_Allocator_ctor(void* dst, const Allocator& src);
 
 namespace _impl {
 
@@ -40,7 +40,7 @@ private:
 template <int ElemSize, int Count>
 FixedPool<ElemSize, Count>::FixedPool(const Allocator& a)
 {
-    bnet_Allocator_ctor_bnet_Allocator(m_Allocator, a);
+    bnet_Allocator_ctor(m_Allocator, a);
 
     m_Count = 0;
     m_Pad = 0;

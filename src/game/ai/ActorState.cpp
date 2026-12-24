@@ -315,30 +315,30 @@ bool ActorState::DoClearMoveModeBits(uint16_t bits)
 }   // namespace ns_ActorState_DoClearMoveModeBits
 
 // @f4 0x140e23040
-namespace ns_ActorState_DoGetMoveMode_void {
+namespace ns_ActorState_DoGetMoveMode {
 struct Self {
     void* f00;
     unsigned int value;
 };
 
 // src: reasoned — 14-bit field read
-unsigned int ActorState_DoGetMoveMode_void(Self* self)
+unsigned int ActorState_DoGetMoveMode(Self* self)
 {
     return self->value & 0x3fff;
 }
-}   // namespace ns_ActorState_DoGetMoveMode_void
+}   // namespace ns_ActorState_DoGetMoveMode
 
 // @f4 0x140e23050
-namespace ns_ActorState_DoGetMoveMode_u_short {
+namespace ns_ActorState_DoGetMoveMode_ushort {
 struct FlaggedObject {
     uint64_t field_0;
     uint32_t flags;
 };
 
-bool ActorState_DoGetMoveMode_u_short(FlaggedObject* object, uint16_t mask) {
+bool ActorState_DoGetMoveMode_ushort(FlaggedObject* object, uint16_t mask) {
     return (object->flags & mask & 0x3fff) != 0;
 }
-}   // namespace ns_ActorState_DoGetMoveMode_u_short
+}   // namespace ns_ActorState_DoGetMoveMode_ushort
 
 // @f4 0x140e23070
 namespace ns_ActorState_DoGetMoveModeBits {

@@ -8,12 +8,12 @@ namespace ns_bnet_UgcNotificationAcknowledgeRequest_ctor {
 extern void* bnet_UgcNotificationAcknowledgeRequest_ENDPOINT;
 extern "C" void* bnet_UgcNotificationAcknowledgeRequest_vftable[];
 
-extern void bnet_HttpRequest_ctor(void* self, int type, void* arg3, void* global, int count, uint64_t value, bool flag);
+extern void bnet_HttpRequest_ctor_bnet_std(void* self, int type, void* arg3, void* global, int count, uint64_t value, bool flag);
 extern void bnet_BaseHttpRequest_AddBNETKey(void* self);
 extern void bnet_BaseHttpRequest_AddFingerprint(void* self);
-extern void bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(void* self, void* target, bool enabled);
+extern void bnet_BaseHttpRequest_AddUserToken_User_bool(void* self, void* target, bool enabled);
 extern void bnet_BaseHttpRequest_AddContentType(void* self, const char* contentType);
-extern void bnet_impl_JsonBuilder_ObjectBegin_void(void* builder);
+extern void bnet_impl_JsonBuilder_ObjectBegin(void* builder);
 extern void bnet_impl_JsonBuilder_AddKeyValue_char(void* builder, const char* key, void* value);
 extern void bnet_impl_JsonBuilder_ObjectEnd(void* builder);
 
@@ -25,7 +25,7 @@ class UgcRequestBase
 public:
     UgcRequestBase(int type, void* arg3, void* global, int count, uint64_t value, bool flag)
     {
-        bnet_HttpRequest_ctor(this, type, arg3, global, count, value, flag);
+        bnet_HttpRequest_ctor_bnet_std(this, type, arg3, global, count, value, flag);
     }
     ~UgcRequestBase();
 
@@ -47,9 +47,9 @@ UgcNotificationAcknowledgeRequest::UgcNotificationAcknowledgeRequest(void* targe
     m_vtable = bnet_UgcNotificationAcknowledgeRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_User_bool(this, target, true);
+    bnet_BaseHttpRequest_AddUserToken_User_bool(this, target, true);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
-    bnet_impl_JsonBuilder_ObjectBegin_void(&m_params);
+    bnet_impl_JsonBuilder_ObjectBegin(&m_params);
     bnet_impl_JsonBuilder_AddKeyValue_char(&m_params, "content_id", contentId);
     bnet_impl_JsonBuilder_ObjectEnd(&m_params);
 }
@@ -111,16 +111,16 @@ struct Owner
     Target* target;
 };
 
-void bnet_HttpRequest_SetResponseInfo(Owner* owner, Input* input, Input* again, void* extra, int flags);
+void bnet_HttpRequest_SetResponseInfo_bnet_std(Owner* owner, Input* input, Input* again, void* extra, int flags);
 uint32_t bnet_HttpResponse_GetCode(Input* input);
 void* bnet_StatusCodeToUslError(uint32_t first, uint32_t second);
 char bnet_HttpResponse_HasError(Input* input);
-void bnet_impl_UniquePtrFactory_StaticCast_6(void* output, Target** target);
+void bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* output, Target** target);
 
 // Reads an input record, derives a value from it, then hands it to a virtual call or stores it in the target.
 void* bnet_UgcNotificationAcknowledgeRequest_ApplyResponse(Owner* owner, void* output, Input* input, void* extra)
 {
-    bnet_HttpRequest_SetResponseInfo(owner, input, input, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(owner, input, input, extra, 0);
     uint32_t first = input->field_4;
     uint32_t second = bnet_HttpResponse_GetCode(input);
     void* value = bnet_StatusCodeToUslError(first, second);
@@ -131,7 +131,7 @@ void* bnet_UgcNotificationAcknowledgeRequest_ApplyResponse(Owner* owner, void* o
     else
     {
         owner->target->field_18 = value;
-        bnet_impl_UniquePtrFactory_StaticCast_6(output, &owner->target);
+        bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(output, &owner->target);
     }
     return output;
 }

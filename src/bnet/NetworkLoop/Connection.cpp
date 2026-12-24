@@ -7,7 +7,7 @@
 #include <atomic>
 
 // @f4 0x1426462f0
-namespace ns_bnet_NetworkLoop_Connection_ctor_bnet_NetworkLoop_Connection {
+namespace ns_bnet_NetworkLoop_Connection_ctor {
 namespace bnet
 {
     // First member (0xA68 bytes), moved by its own move constructor.
@@ -22,7 +22,7 @@ namespace bnet
     };
 
     // Second member: an owned buffer {begin, end, flag} whose move leaves the source empty.
-    namespace bnet_HttpConnection_ctor_bnet_HttpConnection
+    namespace bnet_HttpConnection_ctor
     {
         struct OwnedBuffer
         {
@@ -34,7 +34,7 @@ namespace bnet
             bool m_owned;       // 10
         };
     }
-    typedef bnet_HttpConnection_ctor_bnet_HttpConnection::OwnedBuffer OwnedBuffer_1426462f0;
+    typedef bnet_HttpConnection_ctor::OwnedBuffer LocalOwnedBuffer;
 
     // src: reasoned name (unknown bnet record: move constructor of its two members)
     struct Record
@@ -42,19 +42,19 @@ namespace bnet
         Record(Record&& arOther);
 
         Payload m_payload;        // 000
-        OwnedBuffer_1426462f0 m_buffer;     // A68
+        LocalOwnedBuffer m_buffer;     // A68
     };
 
     Record::Record(Record&& arOther)
         : m_payload(static_cast<Payload&&>(arOther.m_payload)),
-          m_buffer(static_cast<OwnedBuffer_1426462f0&&>(arOther.m_buffer))
+          m_buffer(static_cast<LocalOwnedBuffer&&>(arOther.m_buffer))
     {
     }
 }
-}   // namespace ns_bnet_NetworkLoop_Connection_ctor_bnet_NetworkLoop_Connection
+}   // namespace ns_bnet_NetworkLoop_Connection_ctor
 
 // @f4 0x142646340
-namespace ns_bnet_NetworkLoop_Connection_ctor_bnet_ConnectionInfo_Server {
+namespace ns_bnet_NetworkLoop_Connection_ctor_ConnectionInfo {
 unsigned char* InitializeFields0And8And10(unsigned char* p);
 
 struct Base_bnet_ConnectionInfo_Server_ctor_2
@@ -74,7 +74,7 @@ Derived_bnet_NetworkLoop_Connection_ctor::Derived_bnet_NetworkLoop_Connection_ct
 {
     InitializeFields0And8And10(fields);
 }
-}   // namespace ns_bnet_NetworkLoop_Connection_ctor_bnet_ConnectionInfo_Server
+}   // namespace ns_bnet_NetworkLoop_Connection_ctor_ConnectionInfo
 
 // @f4 0x142646530
 namespace ns_bnet_NetworkLoop_Connection_dtor {

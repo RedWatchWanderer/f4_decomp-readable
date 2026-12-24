@@ -195,16 +195,16 @@ struct SortPred {};
 float EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &arEdgeStart, const VertexData &arEdgeEnd, VertexData &arIntersection);
 }
 
-extern unsigned ArrayPartitionRecursive_BSDismemberUtils(BSScrapArray<BSDismember::SortedBoneData> &, const BSDismember::SortPred &, unsigned, unsigned);
-extern void ArrayQuickSortRecursive_BSDismemberUtils(BSScrapArray<BSDismember::SortedBoneData> &, const BSDismember::SortPred &, unsigned, unsigned);
+extern unsigned ArrayPartitionRecursive_BSDismember(BSScrapArray<BSDismember::SortedBoneData> &, const BSDismember::SortPred &, unsigned, unsigned);
+extern void ArrayQuickSortRecursive_BSDismember(BSScrapArray<BSDismember::SortedBoneData> &, const BSDismember::SortPred &, unsigned, unsigned);
 
 template <class T, class P> inline void ArrayQuickSortRecursive(BSScrapArray<T> &arr, const P &pred, unsigned lo, unsigned hi) {
   if (lo < hi) {
-    unsigned pivot = ArrayPartitionRecursive_BSDismemberUtils(arr, pred, lo, hi);
+    unsigned pivot = ArrayPartitionRecursive_BSDismember(arr, pred, lo, hi);
     if (pivot != 0)
-      ArrayQuickSortRecursive_BSDismemberUtils(arr, pred, lo, pivot - 1);
+      ArrayQuickSortRecursive_BSDismember(arr, pred, lo, pivot - 1);
     if (pivot < arr.size() - 1)
-      ArrayQuickSortRecursive_BSDismemberUtils(arr, pred, pivot + 1, hi);
+      ArrayQuickSortRecursive_BSDismember(arr, pred, pivot + 1, hi);
   }
 }
 template <class T, class P> inline void ArrayQuickSort(BSScrapArray<T> &arr, const P &pred) {

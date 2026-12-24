@@ -36,19 +36,19 @@ enum MEM_CONTEXT : int
     kCamera = 0x3b
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -182,7 +182,7 @@ NiObject* BSSubIndexTriShape::CreateClone(NiCloningProcess& kCloning)
 }   // namespace ns_BSSubIndexTriShape_CreateClone
 
 // @f4 0x141cd4f20
-namespace ns_BSSubIndexTriShape_ctor_void_u_int64_u_int_u_int_u_int {
+namespace ns_BSSubIndexTriShape_ctor_uint64 {
 // src: PC_PDB_2019 0x141cd4f20
 //
 // Builds an indexed triangle shape: the base shape takes the vertex data, then the segment records
@@ -293,7 +293,7 @@ BSSubIndexTriShape::BSSubIndexTriShape(void* apRendererData, unsigned __int64 au
 }
 
 
-}   // namespace ns_BSSubIndexTriShape_ctor_void_u_int64_u_int_u_int_u_int
+}   // namespace ns_BSSubIndexTriShape_ctor_uint64
 
 // @f4 0x141cd5090
 namespace ns_BSSubIndexTriShape_dtor {
@@ -365,7 +365,7 @@ BSSubIndexTriShape::~BSSubIndexTriShape()
 }   // namespace ns_BSSubIndexTriShape_dtor
 
 // @f4 0x141cd53a0
-namespace ns_lambda_015c1785_operator_call {
+namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitFence);
@@ -445,15 +445,15 @@ struct SegmentStorageCreator
 {
     BSSubIndexTriShape* m_pShape;
 
-    BSSegmentDataStorage* lambda_015c1785_operator_call() const;
+    BSSegmentDataStorage* BSSubIndexTriShape_lambda_015c1785_operator_call() const;
 };
 
 // src: PC_PDB_2019 0x141cd53a0
-BSSegmentDataStorage* SegmentStorageCreator::lambda_015c1785_operator_call() const
+BSSegmentDataStorage* SegmentStorageCreator::BSSubIndexTriShape_lambda_015c1785_operator_call() const
 {
     return new BSSegmentDataStorage(m_pShape->m_pSegmentData);
 }
-}   // namespace ns_lambda_015c1785_operator_call
+}   // namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call
 
 // @f4 0x141cd5450
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_015c1785 {
@@ -494,7 +494,7 @@ struct SortedEntryList
 int NiExtraDataContainer_FindIndex(SortedEntryList* list, void* key);
 void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(SortedEntryList* list, void* entry);
 void NiExtraDataContainer_CheckLargeSize(SortedEntryList* list);
-void* lambda_015c1785_operator_call(void* data);
+void* BSSubIndexTriShape_lambda_015c1785_operator_call(void* data);
 
 void* NiExtraDataContainer_GetOrCreate_lambda_015c1785(SortedEntryList* list, void* key, void* data)
 {
@@ -507,7 +507,7 @@ void* NiExtraDataContainer_GetOrCreate_lambda_015c1785(SortedEntryList* list, vo
     }
     else
     {
-        entry = lambda_015c1785_operator_call(data);
+        entry = BSSubIndexTriShape_lambda_015c1785_operator_call(data);
         if (entry)
         {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(list, entry);

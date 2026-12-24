@@ -123,7 +123,7 @@ void Scaleform_Render_TextLayout_dtor(Object* apThis)
 }   // namespace ns_Scaleform_Render_TextLayout_dtor
 
 // @f4 0x1423e60c0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_TextLayout {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_TextLayout {
 class MemoryHeap
 {
 public:
@@ -145,14 +145,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_TextLayout(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_TextLayout(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_TextLayout
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_TextLayout
 
 // @f4 0x1423e6100
 namespace ns_Scaleform_Render_TextLayout_scalar_deleting_dtor {
@@ -1171,22 +1171,22 @@ void TextLayout::Builder::ChangeFont(Font* f, float size)
 }   // namespace ns_Scaleform_Render_TextLayout_Builder_ChangeFont
 
 // @f4 0x1423e66f0
-namespace ns_Scaleform_ArrayBase_Clear_Render_TextLayout {
+namespace ns_Scaleform_ArrayBase_Clear_uchar_74 {
 struct Buffer {
     void* data;
     uint64_t length;
     uint64_t capacity;
 };
 
-void Scaleform_ArrayDataBase_Reserve_Render_TextLayout(Buffer* self, Buffer* other, uint64_t flag);
+void Scaleform_ArrayDataBase_Reserve_uchar_74(Buffer* self, Buffer* other, uint64_t flag);
 
-void Scaleform_ArrayBase_Clear_Render_TextLayout(Buffer* self)
+void Scaleform_ArrayBase_Clear_uchar_74(Buffer* self)
 {
     if (self->length > 0 && (self->capacity & ~1ULL) > 0)
-        Scaleform_ArrayDataBase_Reserve_Render_TextLayout(self, self, 0);
+        Scaleform_ArrayDataBase_Reserve_uchar_74(self, self, 0);
     self->length = 0;
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Render_TextLayout
+}   // namespace ns_Scaleform_ArrayBase_Clear_uchar_74
 
 // @f4 0x1423e6740
 namespace ns_Scaleform_Render_TextLayout_Clear {
@@ -1649,7 +1649,7 @@ void ArrayStaticBuffPOD::PushBack(const ElemT& val) {
 
 // @f4 0x1423e7060
 namespace ns_Scaleform_Render_TextLayout_ReadNext {
-extern "C" uint32_t TextLayout_RecordSizes_Render_TextLayout[];
+extern "C" uint32_t TextLayout_RecordSizes[];
 
 struct Cls {
     uint8_t unk00[0x70];
@@ -1668,7 +1668,7 @@ extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(Cls* self, uint64_t ind
     *dest = c;
     ++dest;
     ++index;
-    uint32_t count = TextLayout_RecordSizes_Render_TextLayout[c] - 1;
+    uint32_t count = TextLayout_RecordSizes[c] - 1;
     if (count != 0) {
         do {
             src = self->data;
@@ -1686,7 +1686,7 @@ extern "C" uint64_t Scaleform_Render_TextLayout_ReadNext(Cls* self, uint64_t ind
 // @f4 0x1423e70c0
 namespace ns_Scaleform_AllocatorBaseLH_74_Realloc {
 // src: Scaleform MemoryHeap (Realloc is virtual 0x58)
-class MemoryHeap_1423e70c0
+class LocalMemoryHeap
 {
 public:
     virtual void Unk000();
@@ -1702,7 +1702,7 @@ public:
     virtual void Unk00A();    virtual void* Realloc(void* block, uint64_t newSize); // 0x58
 };
 
-extern MemoryHeap_1423e70c0* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
+extern LocalMemoryHeap* Scaleform_Memory_pGlobalHeap; // Scaleform::Memory::pGlobalHeap
 
 // Reasoned: Scaleform::Memory::Realloc on the global heap.
 void* Scaleform_AllocatorBaseLH_74_Realloc(void* block, uint64_t newSize)
@@ -1712,59 +1712,59 @@ void* Scaleform_AllocatorBaseLH_74_Realloc(void* block, uint64_t newSize)
 }   // namespace ns_Scaleform_AllocatorBaseLH_74_Realloc
 
 // @f4 0x1423e7190
-namespace ns_Scaleform_ArrayData_Resize_Render_TextLayout {
+namespace ns_Scaleform_ArrayData_Resize_uchar_74 {
 struct ByteArray
 {
     uint8_t* data;
     size_t size;
     size_t capacity;
 
-    void Scaleform_ArrayData_Resize_Render_TextLayout(size_t newSize);
+    void Scaleform_ArrayData_Resize_uchar_74(size_t newSize);
 };
 
-void Scaleform_ArrayDataBase_Reserve_Render_TextLayout(ByteArray* array, const void* heapOwner, size_t capacity);
+void Scaleform_ArrayDataBase_Reserve_uchar_74(ByteArray* array, const void* heapOwner, size_t capacity);
 
-void ByteArray::Scaleform_ArrayData_Resize_Render_TextLayout(size_t newSize)
+void ByteArray::Scaleform_ArrayData_Resize_uchar_74(size_t newSize)
 {
     if (newSize < size)
     {
         if (newSize < capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_Render_TextLayout(this, this, newSize);
+            Scaleform_ArrayDataBase_Reserve_uchar_74(this, this, newSize);
     }
     else if (newSize > capacity)
     {
-        Scaleform_ArrayDataBase_Reserve_Render_TextLayout(this, this, newSize + newSize / 4);
+        Scaleform_ArrayDataBase_Reserve_uchar_74(this, this, newSize + newSize / 4);
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_TextLayout
+}   // namespace ns_Scaleform_ArrayData_Resize_uchar_74
 
 // @f4 0x1423e7210
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextLayout {
-extern "C" void Scaleform_ArrayDataBase_Reserve_Render_TextLayout(void* self, void* alloc, size_t cap);
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74 {
+extern "C" void Scaleform_ArrayDataBase_Reserve_uchar_74(void* self, void* alloc, size_t cap);
 struct GArr {
     void* data;
     size_t size;
     size_t cap;
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextLayout(void* alloc, size_t newSize);
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextLayout(void* alloc, size_t newSize) {
+void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74(void* alloc, size_t newSize) {
     if (newSize < size) {
         if (newSize >= (cap >> 1)) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_TextLayout(this, alloc, newSize);
+        Scaleform_ArrayDataBase_Reserve_uchar_74(this, alloc, newSize);
     } else {
         if (newSize <= cap) {
             size = newSize;
             return;
         }
-        Scaleform_ArrayDataBase_Reserve_Render_TextLayout(this, alloc, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_uchar_74(this, alloc, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_TextLayout
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_uchar_74
 
 // @f4 0x1423e7350
 namespace ns_Scaleform_Render_TextLayout_Builder_recordData {
@@ -1798,7 +1798,7 @@ public:
 }
 
 extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern "C" const unsigned TextLayout_RecordSizes_Render_TextLayout[];
+extern "C" const unsigned TextLayout_RecordSizes[];
 
 namespace Scaleform
 {
@@ -1906,7 +1906,7 @@ public:
 // src: PC_PDB_2019 0x1423e7350
 void TextLayout::Builder::recordData(const unsigned char* data)
 {
-    unsigned size = TextLayout_RecordSizes_Render_TextLayout[*data];
+    unsigned size = TextLayout_RecordSizes[*data];
     while (size--)
         Data.PushBack(*data++);
 }

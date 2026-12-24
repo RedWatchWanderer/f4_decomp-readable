@@ -90,7 +90,7 @@ public:
   }
 };
 typedef BSTSmartPointer<BSAnimationGraphChannel> ChannelPtr;
-extern bool ChannelFindFunctor_BSAnimationGraphManager(ChannelPtr, const BSFixedString &);
+extern bool ChannelFindFunctor(ChannelPtr, const BSFixedString &);
 typedef BSTArray<ChannelPtr, BSTArrayHeapAllocator> Channels;
 
 static __forceinline ChannelPtr &At(const Channels &channels, unsigned i) {
@@ -157,7 +157,7 @@ static __forceinline unsigned FindChannel(const Channels &spBoundChannelA,
   unsigned index = ~0u;
   unsigned count = spBoundChannelA.size;
   for (unsigned j = 0; j < count && index == ~0u; ++j)
-    if (ChannelFindFunctor_BSAnimationGraphManager(At(spBoundChannelA, j), channel->name))
+    if (ChannelFindFunctor(At(spBoundChannelA, j), channel->name))
       index = j;
   return index;
 }

@@ -1,13 +1,771 @@
 // Functions of Havok/physics/physics/collide/shape/composite/compound/hknpCompoundShape in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "hkPlanarPrelude.h"
 #include <intrin.h>
+#include "havok_base.h"
 #include <xmmintrin.h>
-#include <windows.h>
+#include <emmintrin.h>
 #include <new>
+#include <atomic>
+#include <windows.h>
 #include <string.h>
 #include <cstdint>
-#include "hkPlanarPrelude.h"
 #include <stdint.h>
+
+// @f4 0x141659f80
+namespace ns_hknpCompoundShapeCinfo_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    unsigned char m10; // +0x10
+    uint8_t pad11[0x7];
+    void* m18; // +0x18
+    void* m20; // +0x20
+};
+
+
+Object* hknpCompoundShapeCinfo_ctor(Object* apArg1)
+{
+    apArg1->m0 = 0;
+    apArg1->m8 = 0;
+    apArg1->m10 = 0;
+    apArg1->m18 = 0;
+    apArg1->m20 = 0;
+    return apArg1;
+}
+}   // namespace ns_hknpCompoundShapeCinfo_ctor
+
+// @f4 0x141659fa0
+namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    int m8; // +0x8
+    int mc; // +0xc
+    unsigned char m10; // +0x10
+    uint8_t pad11[0x7];
+    void* m18; // +0x18
+    void* m20; // +0x20
+};
+
+
+Object* hknpCompoundShapeCinfo_ctor_hknpShapeInstance(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
+{
+    apArg1->m0 = apArg2;
+    apArg1->m8 = apArg3;
+    apArg1->mc = 0;
+    apArg1->m10 = 0;
+    apArg1->m20 = 0;
+    apArg1->m18 = apArg4;
+    return apArg1;
+}
+}   // namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance
+
+// @f4 0x141659fd0
+namespace ns_hknpCompoundShape_setInstanceEnabled {
+typedef uint64_t vfunc_t(...);
+
+void hkSignal1_unsigned_char_fire(uint8_t *, uint8_t);
+
+void hknpCompoundShape_setInstanceEnabled(uint8_t *self,short a2,uint8_t a3)
+{
+    char v1;
+    struct { uint8_t v; } w_v2;
+    uint32_t v3;
+    int64_t v4;
+
+    v4 = (int64_t)a2 * 0x80 + *(int64_t *)(self + 0x60);
+    v3 = *(uint32_t *)(v4 + 0xc);
+    if (((uint8_t)(v3 >> 6) & 1) != a3) {
+        if (a3 != 0) {
+            v3 = v3 & 0xc0ffffff | 0x40;
+        }
+        else {
+            v3 = v3 & 0xc0ffffbf;
+        }
+        *(uint32_t *)(v4 + 0xc) = v3 | 0x3f000000;
+        v1 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0xf0)))(self));
+        w_v2.v = '\x02';
+        if (v1 != '\0') {
+            w_v2.v = '\x03';
+        }
+        hkSignal1_unsigned_char_fire((uint8_t *)(self + 0xa8),w_v2.v);
+    }
+    return;
+}
+}   // namespace ns_hknpCompoundShape_setInstanceEnabled
+
+// @f4 0x14165a050
+namespace ns_hknpCompoundShape_setInstanceShapeTag {
+// src: PC_PDB_2019 0x14165a050
+
+struct hknpShapeInstanceIdDiscriminant
+{
+};
+
+template <typename T, int MAXIMUM, typename DISCRIMINANT>
+struct hkHandle
+{
+    T m_value;
+};
+
+struct hkVector4
+{
+    float m_quad[4];
+};
+
+struct hkAabb
+{
+    hkVector4 m_min;
+    hkVector4 m_max;
+};
+
+struct hkBool
+{
+    char m_value;
+};
+
+template <typename T>
+class hkSignal1
+{
+public:
+    void fire(T value);
+
+    void* m_slots;
+    int m_size;
+    int m_capacity;
+};
+
+class hknpShapeInstance
+{
+public:
+    unsigned char m_padding0[88];
+    unsigned short m_shapeTag;
+    unsigned char m_padding1[38];
+};
+
+struct hkFreeListArray
+{
+    hknpShapeInstance* m_data;
+    int m_size;
+    int m_capacityAllocated;
+    long long m_freeList[2];
+};
+
+class hknpCompositeShape
+{
+public:
+    unsigned char m_compositeShapeData[96];
+};
+
+class hknpCompoundShape : public hknpCompositeShape
+{
+public:
+    void setInstanceShapeTag(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> instanceId, unsigned short tag);
+
+    hkFreeListArray m_instances;
+    hkAabb m_aabb;
+    hkBool m_isMutable;
+    hkSignal1<unsigned char> m_mutationSignals;
+};
+
+void hknpCompoundShape::setInstanceShapeTag(hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> instanceId, unsigned short tag)
+{
+    hknpShapeInstance& instance = m_instances.m_data[instanceId.m_value];
+    if (instance.m_shapeTag != tag)
+    {
+        instance.m_shapeTag = tag;
+        m_mutationSignals.fire(4);
+    }
+}
+}   // namespace ns_hknpCompoundShape_setInstanceShapeTag
+
+// @f4 0x14165a300
+namespace ns_hknpCompoundShape_postFinish {
+struct Object;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+};
+
+
+void hknpCompoundShape_postFinish(Object* apArg1)
+{
+    apArg1->vf30();
+}
+}   // namespace ns_hknpCompoundShape_postFinish
+
+// @f4 0x14165a310
+namespace ns_hknpCompoundShape_calcAabb {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x80];
+    unsigned char m80; // +0x80
+};
+
+void hkAabbUtil_calcAabb_hkTransformf(void*, void*);
+
+void hknpCompoundShape_calcAabb(Object* apArg1, void* apArg2)
+{
+    hkAabbUtil_calcAabb_hkTransformf(apArg2, &apArg1->m80);
+}
+}   // namespace ns_hknpCompoundShape_calcAabb
+
+// @f4 0x14165a330
+#pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpCompoundShape_getLeafShapes {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_ALL_MATH_CONSTRUCTORS
+struct hknpShapeCollector;
+// The constructor clears two pointer-sized slots. The destructor calls hkSignal::destroy
+// for each slot, and the deleting destructor frees a 16-byte object.
+class hknpShapeSignals
+{
+public:
+    hknpShapeSignals();
+    ~hknpShapeSignals();
+private:
+    void* m_slotHeads[2];
+};
+struct hknpShapeKeyMask;
+struct hknpCdBody;
+class hknpShapeProperties;
+class hkcdVertex;
+template <typename T>
+class hkBlockStream
+{
+public:
+    class Writer;
+};
+struct hknpShapeType
+{
+    enum Enum : int;
+};
+struct hkcdGsk
+{
+    struct Cache;
+};
+class __declspec(align(16)) hknpShape : public hkReferencedObject
+{
+public:
+    enum ScaleMode
+    {
+        SCALE_SURFACE,
+        SCALE_VERTICES
+    };
+    enum DispatchType
+    {
+        DISPATCH_CONVEX = 1,
+        DISPATCH_COMPOSITE = 2
+    };
+    enum Flags
+    {
+        IS_CONVEX_SHAPE = 1
+    };
+    struct SdfQuery;
+    struct SdfContactPoint;
+    struct GetShapeKeysConfig;
+    virtual hknpShapeType::Enum getType() const;
+    virtual int calcSize() const;
+    virtual void calcAabb(const hkTransformf&, hkAabb&) const;
+    virtual hknpShapeSignals* getMutationSignals();
+    virtual int getNumberOfSupportVertices() const;
+    virtual const hkcdVertex* getSupportVertices(hkcdVertex*, int) const;
+    virtual void getSupportingVertex(const hkVector4f&, hkcdVertex*) const;
+    virtual void convertVertexIdsToVertices(const unsigned char*, int, hkcdVertex*) const;
+    virtual int getNumberOfFaces() const;
+    virtual void getFaceInfo(int, hkVector4f&, int&) const;
+    virtual int getFaceVertices(int, hkVector4f&, hkcdVertex*) const;
+    virtual int getSupportingFace(const hkVector4f&, const hkVector4f&, const hkcdGsk::Cache*, bool,
+        unsigned int, hkVector4f&, int&) const;
+    virtual float calcMinAngleBetweenFaces() const;
+    virtual void getSignedDistances(const SdfQuery&, SdfContactPoint*) const;
+    virtual int getSignedDistanceContacts(const hknpCdBody&, float, int, hkBlockStream<SdfContactPoint>::Writer&) const;
+    virtual hknpShapeKeyMask* createShapeKeyMask() const;
+    virtual int getShapeKeys(unsigned int*, int, unsigned int, const GetShapeKeysConfig&) const;
+    virtual int getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const;
+    unsigned short m_flags;
+    unsigned char m_numShapeKeyBits;
+    unsigned char m_dispatchType;
+    float m_convexRadius;
+    hkUint64 m_userData;
+    hkRefPtr<hknpShapeProperties> m_properties;
+};
+class hknpCompositeShape : public hknpShape
+{
+    hkPointerMap<unsigned int, unsigned char> m_edgeWeldingMap;
+    hkArray<unsigned char, hkContainerHeapAllocator> m_edgeWeldingInfo;
+    hkArray<unsigned int, hkContainerHeapAllocator> m_shapeTagTable;
+    unsigned int m_shapeTagCodecInfo;
+};
+struct hknpShapeInstance
+{
+    enum Flags
+    {
+        HAS_TRANSLATION = 2,
+        HAS_ROTATION = 4,
+        SCALE_SURFACE = 32
+    };
+    hkTransformf m_transform;
+    hkVector4f m_scale;
+    const hknpShape* m_shape;
+    unsigned short m_shapeTag;
+    unsigned short m_destructionTag;
+    hkAabb m_aabb;
+};
+template <typename T, typename Handle, int BlockSize, typename FreeListOps>
+class hkFreeListArray
+{
+public:
+    const T& operator[](Handle handle) const
+    {
+        return m_elements[handle.value()];
+    }
+private:
+    hkArray<T, hkContainerHeapAllocator> m_elements;
+    int m_firstFree;
+    int m_peakIndex;
+};
+struct hknpShapeInstanceIdDiscriminant;
+typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
+class hknpCompoundShape : public hknpCompositeShape
+{
+public:
+    virtual int getLeafShapes(const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const;
+    hkFreeListArray<hknpShapeInstance, hknpShapeInstanceId, 8, hknpShapeInstance> m_instances;
+    hkAabb m_aabb;
+    hkBool m_isMutable;
+    hknpShapeSignals m_mutationSignals;
+};
+class hknpConvexShape : public hknpShape
+{
+};
+class hknpScaledConvexShapeBase : public hknpShape
+{
+public:
+    hknpScaledConvexShapeBase(const hknpConvexShape*, const hkVector4f&, hknpShape::ScaleMode) throw();
+    virtual ~hknpScaledConvexShapeBase();
+};
+class hknpTriangleShape;
+extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[33];
+struct hknpShapeKeyPath
+{
+    void appendSubKey(unsigned int instanceIndex, int numSubKeyBits)
+    {
+        // The mask keeps the high bits of the path. The new suffix ends in all ones.
+        // Q14: Saving both fields before composing the child keeps the width loads in order.
+        const unsigned int oldKey = m_key;
+        const int oldLen = m_numBits;
+        const unsigned char shift = static_cast<unsigned char>(sizeof(unsigned int) * 8 - (numSubKeyBits + oldLen));
+        const unsigned int child = ((instanceIndex + 1) << shift) - 1;
+        m_key = (oldKey & hknpShapeKeyPath_usedBitsMaskTable[oldLen]) | child;
+        m_numBits = numSubKeyBits + oldLen;
+    }
+    unsigned int m_key;
+    int m_numBits;
+};
+struct hknpShapeTagPathEntry
+{
+    unsigned short m_shapeTag;
+    const hknpShape* m_parentShape;
+    unsigned int m_shapeKey;
+    const hknpShape* m_shape;
+};
+template <typename T, int Capacity>
+class hkFixedInplaceArray
+{
+public:
+    T& expandOne()
+    {
+        return m_elements[m_size++];
+    }
+private:
+    T m_elements[Capacity];
+    int m_size;
+};
+struct hknpShapeCollector
+{
+    enum Flags
+    {
+        TRANSFORM_IS_IDENTITY = 1,
+        TRANSFORM_MODIFIED = 2,
+        ROTATION_IS_IDENTITY = 4,
+        COLLECTOR_HAS_BEEN_RESET = 8
+    };
+    __forceinline void transformBy(const hkTransformf& transform)
+    {
+        const unsigned int flags = m_flags;
+        if (flags & TRANSFORM_IS_IDENTITY)
+        {
+            m_transformOut = transform;
+        }
+        else if (flags & ROTATION_IS_IDENTITY)
+        {
+            m_transformOut.setRotation(transform.getRotation());
+            m_transformOut.getTranslation().add(transform.getTranslation());
+        }
+        else
+        {
+            hkTransformf instanceToWorld;
+            hkVector4Util::rotatePoints(m_transformOut.getRotation(),
+                &transform.getColumn<0>(), 4, &instanceToWorld.getColumn(0));
+            instanceToWorld.getTranslation().add(m_transformOut.getTranslation());
+            m_transformOut = instanceToWorld;
+        }
+    }
+    __forceinline void translateBy(const hkVector4f& translation)
+    {
+        if (m_flags & ROTATION_IS_IDENTITY)
+        {
+            m_transformOut.getTranslation().add(translation);
+        }
+        else
+        {
+            hkVector4f rotated;
+            rotated._setRotatedDir(m_transformOut.getRotation(), translation);
+            m_transformOut.getTranslation().add(rotated);
+        }
+    }
+    hkTransformf m_transformOut;
+    hkVector4f m_scaleOut;
+    unsigned int m_flags;
+    const hknpShape* m_shapeOut;
+    unsigned short m_shapeTagOut;
+    hknpTriangleShape* m_triangleShapePrototype;
+    const hknpShape* m_parentShape;
+    hknpShapeKeyPath m_parentShapeKeyPath;
+    hkFixedInplaceArray<hknpShapeTagPathEntry, 8> m_shapeTagPath;
+    hkVector4f m_vertices[40];
+    unsigned short m_shapeTags[10];
+    unsigned short m_trianglesFlags[10];
+    float m_convexRadius;
+    __declspec(align(16)) unsigned char m_shapeBuffer[2048];
+    int m_debugNumShapesStored;
+};
+// src: PC_PDB_2019 0x14165a330
+int hknpCompoundShape::getLeafShapes(
+    const unsigned int* keys, int numKeys, hknpShapeCollector* collector) const
+{
+    unsigned int subKeys[10];
+    // Q14: The width is promoted to int before the size_t shift calculation.
+    const int keyWidth = m_numShapeKeyBits;
+    const size_t instanceKeyShift = static_cast<size_t>(sizeof(unsigned int) * 8 - keyWidth);
+    const unsigned int index = keys[0] >> instanceKeyShift;
+    const hknpShapeInstanceId instanceId(static_cast<short>(index));
+    const hknpShapeInstance* instance = &m_instances[instanceId];
+    const int flags = instance->m_transform.getColumn<0>().getInt24W();
+    const hknpShape* shape = instance->m_shape;
+    unsigned char* const shapeBuffer = collector->m_shapeBuffer;
+    bool transformed = true;
+    unsigned int transformFlags;
+    if (flags & hknpShapeInstance::HAS_ROTATION)
+    {
+        hkTransformf instanceToCompound;
+        instanceToCompound.setRotation(instance->m_transform.getRotation());
+        instanceToCompound.getTranslation().setMul(instance->m_transform.getTranslation(), collector->m_scaleOut);
+        collector->transformBy(instanceToCompound);
+        transformFlags = collector->m_flags & ~(hknpShapeCollector::TRANSFORM_IS_IDENTITY | hknpShapeCollector::ROTATION_IS_IDENTITY);
+    }
+    else if (flags & hknpShapeInstance::HAS_TRANSLATION)
+    {
+        hkVector4f translation;
+        translation.setMul(instance->m_transform.getTranslation(), collector->m_scaleOut);
+        collector->translateBy(translation);
+        transformFlags = collector->m_flags & ~hknpShapeCollector::TRANSFORM_IS_IDENTITY;
+    }
+    else
+    {
+        transformed = false;
+    }
+    if (transformed)
+    {
+        collector->m_flags = transformFlags | hknpShapeCollector::TRANSFORM_MODIFIED;
+    }
+    hkVector4f scale;
+    scale.setMul(instance->m_scale, collector->m_scaleOut);
+    collector->m_parentShape = this;
+    collector->m_scaleOut = scale;
+    if (shape->m_dispatchType == hknpShape::DISPATCH_COMPOSITE)
+    {
+        int numSubKeys = 1;
+        hknpShapeKeyPath& path = collector->m_parentShapeKeyPath;
+        path.appendSubKey(static_cast<unsigned int>(instanceId.value()), m_numShapeKeyBits);
+        hkFixedInplaceArray<hknpShapeTagPathEntry, 8>& tagPath = collector->m_shapeTagPath;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        hknpShapeTagPathEntry& entry = tagPath.expandOne();
+        const size_t numShapeKeyBits = m_numShapeKeyBits;
+        entry.m_shapeTag = instance->m_shapeTag;
+        entry.m_shapeKey = path.m_key;
+        const unsigned int firstSubKey = keys[0] << numShapeKeyBits;
+        entry.m_parentShape = this;
+        entry.m_shape = shape;
+        subKeys[0] = firstSubKey;
+        const int maxKeys = hkMath::min2(numKeys, 10);
+        for (int i = numSubKeys; i < maxKeys; ++i)
+        {
+            const unsigned int key = keys[i];
+            if (hknpShapeInstanceId(key >> (static_cast<size_t>(32) - numShapeKeyBits)) != instanceId)
+            {
+                break;
+            }
+            subKeys[numSubKeys++] = key << static_cast<unsigned int>(numShapeKeyBits);
+        }
+        return shape->getLeafShapes(subKeys, numSubKeys, collector);
+    }
+    if (!collector->m_scaleOut.equal(hkVector4f::getConstant<HK_QUADREAL_1>())
+            .allAreSet<hkVector4ComparisonMask::MASK_XYZ>() &&
+        shape->m_dispatchType == hknpShape::DISPATCH_CONVEX)
+    {
+        const hknpShape::ScaleMode scaleMode = (flags & hknpShapeInstance::SCALE_SURFACE) ? hknpShape::SCALE_SURFACE : hknpShape::SCALE_VERTICES;
+        collector->m_shapeOut = reinterpret_cast<hknpScaledConvexShapeBase*>(shapeBuffer);
+        // Q14: Initialize the optional convex view before the placement constructor.
+        const hknpConvexShape* convex = 0;
+        if (shape->m_flags & hknpShape::IS_CONVEX_SHAPE)
+            convex = static_cast<const hknpConvexShape*>(shape);
+        hknpScaledConvexShapeBase* scaled = new (shapeBuffer)
+            hknpScaledConvexShapeBase(convex, collector->m_scaleOut, scaleMode);
+        scaled->setMemorySizeAndFlags(0);
+        collector->m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
+    }
+    else
+    {
+        collector->m_shapeOut = shape;
+    }
+    collector->m_shapeTags[0] = instance->m_shapeTag;
+    collector->m_flags &= ~hknpShapeCollector::COLLECTOR_HAS_BEEN_RESET;
+    return 1;
+}
+static_assert(sizeof(hknpCompoundShape) == 192, "compound size");
+static_assert(sizeof(hknpShapeCollector) == 3152, "collector size");
+static_assert(sizeof(hknpShapeSignals) == 0x10, "mutation signals");
+static_assert(offsetof(hknpCompoundShape, m_aabb) == 0x80, "compound bounds");
+static_assert(offsetof(hknpCompoundShape, m_isMutable) == 0xa0, "mutable");
+static_assert(offsetof(hknpCompoundShape, m_mutationSignals) == 0xa8, "signals");
+static_assert(offsetof(hknpShapeCollector, m_debugNumShapesStored) == 0xc40, "stored count");
+static_assert(offsetof(hknpShape, m_dispatchType)==0x13, "dispatch");
+static_assert(offsetof(hknpShape, m_numShapeKeyBits)==0x12, "key width");
+static_assert(offsetof(hknpCompoundShape, m_instances)==0x60, "instances");
+static_assert(sizeof(hknpShapeInstance)==0x80, "instance stride");
+static_assert(offsetof(hknpShapeInstance, m_scale)==0x40, "instance scale");
+static_assert(offsetof(hknpShapeInstance, m_shape)==0x50, "instance shape");
+static_assert(offsetof(hknpShapeInstance, m_shapeTag)==0x58, "instance tag");
+static_assert(offsetof(hknpShapeCollector, m_scaleOut)==0x40, "scale");
+static_assert(offsetof(hknpShapeCollector, m_flags)==0x50, "collector flags");
+static_assert(offsetof(hknpShapeCollector, m_shapeOut)==0x58, "leaf");
+static_assert(offsetof(hknpShapeCollector, m_parentShape)==0x70, "parent");
+static_assert(offsetof(hknpShapeCollector, m_parentShapeKeyPath)==0x78, "key path");
+static_assert(offsetof(hknpShapeCollector, m_shapeTagPath)==0x80, "tag path");
+static_assert(offsetof(hknpShapeCollector, m_shapeTags)==0x410, "shape tags");
+static_assert(offsetof(hknpShapeCollector, m_shapeBuffer)==0x440, "shape buffer");
+static_assert(sizeof(hknpShapeTagPathEntry)==0x20, "tag stride");
+}   // namespace ns_hknpCompoundShape_getLeafShapes
+#pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x14165a6c0
+namespace ns_hknpCompoundShape_getMutationSignals {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xa0];
+    unsigned char ma0; // +0xa0
+    uint8_t pada1[0x7];
+    unsigned char ma8; // +0xa8
+};
+
+
+void* hknpCompoundShape_getMutationSignals(Object* apArg1)
+{
+    if (apArg1->ma0 != 0)
+    {
+        return &apArg1->ma8;
+    }
+    return 0;
+}
+}   // namespace ns_hknpCompoundShape_getMutationSignals
+
+// @f4 0x14165a6e0
+#pragma push_macro("g_vectorfConstants")
+namespace ns_hknpCompoundShape_getShapeKeys {
+#define g_vectorfConstants g_vectorfConstants_2
+
+struct hknpShapeCollector;
+namespace hknpShapeType { enum Enum : int; }
+class hknpShapeSignals;
+class hkcdVertex;
+struct hkcdGsk { struct Cache; };
+template<class T> class hkBlockStream { public: class Writer; };
+struct __declspec(align(16)) hknpShape : hkReferencedObject {
+    unsigned short m_flags;
+    unsigned char m_numShapeKeyBits, m_dispatchType;
+    float m_convexRadius;
+    hkUint64 m_userData;
+    void* m_properties;
+    struct SdfQuery; struct SdfContactPoint; struct GetShapeKeysConfig;
+    virtual hknpShapeType::Enum getType(void) const;
+    virtual int calcSize(void) const;
+    virtual void calcAabb(hkTransformf const &,hkAabb &) const;
+    virtual hknpShapeSignals * getMutationSignals(void);
+    virtual int getNumberOfSupportVertices(void) const;
+    virtual hkcdVertex const * getSupportVertices(hkcdVertex *,int) const;
+    virtual void getSupportingVertex(hkVector4f const &,hkcdVertex *) const;
+    virtual void convertVertexIdsToVertices(unsigned char const *,int,hkcdVertex *) const;
+    virtual int getNumberOfFaces(void) const;
+    virtual void getFaceInfo(int,hkVector4f &,int &) const;
+    virtual int getFaceVertices(int,hkVector4f &,hkcdVertex * const) const;
+    virtual int getSupportingFace(hkVector4f const &,hkVector4f const &,hkcdGsk::Cache const *,bool,unsigned int,hkVector4f &,int &) const;
+    virtual float calcMinAngleBetweenFaces(void) const;
+    virtual void getSignedDistances(SdfQuery const &,SdfContactPoint *) const;
+    virtual int getSignedDistanceContacts(struct hknpCdBody const &,float,int,hkBlockStream<SdfContactPoint>::Writer &) const;
+    virtual struct hknpShapeKeyMask * createShapeKeyMask(void) const;
+    virtual int getShapeKeys(unsigned int *,int,unsigned int,GetShapeKeysConfig const &) const;
+};
+class hknpCompositeShape : public hknpShape {
+    char m_edgeWeldingMap[40];
+    unsigned m_shapeTagCodecInfo;
+};
+
+struct hknpShapeKeyMask : hkBaseObject {
+    virtual void setShapeKeyEnabled(unsigned, bool);
+    virtual bool commitChanges();
+    virtual bool isShapeKeyEnabled(unsigned) const;
+    virtual int calcSize() const;
+};
+typedef hkHandle<short, 32767, struct hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
+struct hknpCompoundShapeKeyMask : hknpShapeKeyMask {
+    virtual unsigned isInstanceEnabled(hknpShapeInstanceId) const;
+};
+struct hknpShapeInstance {
+    hkTransformf m_transform;
+    hkVector4f m_scale;
+    hkRefPtr<const hknpShape> m_shape;
+    unsigned short m_shapeTag, m_destructionTag;
+    unsigned char m_padding[30];
+};
+extern const unsigned hknpShapeKeyPath_usedBitsMaskTable[];
+struct hknpShapeKeyPath {
+    unsigned m_key;
+    int m_size;
+    void append(unsigned key, int bits) {
+        unsigned suffix = ((key + 1) << (hkUlong(32) - (m_size + bits))) - 1;
+        m_key = (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]) | suffix;
+        m_size += bits;
+    }
+};
+struct hknpShape::GetShapeKeysConfig {
+    hknpShapeKeyPath m_parentShapeKeyPath;
+    const hknpShapeKeyMask *m_mask;
+    int m_levelOfDetail;
+};
+class hknpCompoundShape : public hknpCompositeShape {
+    struct Instances {
+        hkArray<hknpShapeInstance> m_elements;
+        int m_firstFree;
+        int getSize() const { return m_elements.getSize(); }
+        const hknpShapeInstance &operator[](short id) const { return m_elements[id]; }
+    } m_instances;
+public:
+    virtual int getShapeKeys(unsigned *, int, unsigned, const GetShapeKeysConfig &) const;
+};
+
+// src: 0x14165a6e0 compound shape virtual method symbol
+int hknpCompoundShape::getShapeKeys(unsigned *keys, int maxKeys, unsigned previousKey,
+                                    const GetShapeKeysConfig &config) const {
+    GetShapeKeysConfig child = config;
+    int numKeys = 0;
+    int i;
+    if (previousKey == ~0u) {
+        i = 0;
+    } else {
+        i = previousKey >> (hkUlong(32) - m_numShapeKeyBits);
+        previousKey <<= m_numShapeKeyBits;
+    }
+    const int count = m_instances.getSize();
+    for (; i < count; ++i, previousKey = ~0u) {
+        hknpShapeInstanceId id(i);
+        if (m_instances[id.m_value].m_padding[4])
+            continue;
+        const hknpShapeInstance &instance = m_instances[id.m_value];
+        if (!(instance.m_transform.getColumn<0>().getInt16W() & 64))
+            continue;
+        if (config.m_mask && !static_cast<const hknpCompoundShapeKeyMask *>(config.m_mask)->isInstanceEnabled(id))
+            continue;
+        child.m_parentShapeKeyPath = config.m_parentShapeKeyPath;
+        child.m_parentShapeKeyPath.append(i, m_numShapeKeyBits);
+        child.m_mask = 0;
+        numKeys += instance.m_shape->getShapeKeys(keys + numKeys, maxKeys - numKeys, previousKey, child);
+        if (numKeys == maxKeys)
+            return maxKeys;
+    }
+    return numKeys;
+}
+}   // namespace ns_hknpCompoundShape_getShapeKeys
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x14165ae70
+namespace ns_hknpCompoundShape_checkConsistency {
+// src: PC_PDB_2019 (hknpCompoundShape), 192 bytes
+class hknpCompoundShape {
+public:
+    virtual void checkConsistency() const;
+};
+
+// src: PC_PDB_2019 0x14165ae70
+void hknpCompoundShape::checkConsistency() const
+{
+}
+}   // namespace ns_hknpCompoundShape_checkConsistency
+
+// @f4 0x14165ae80
+namespace ns_hknpCompoundShape_getClassType {
+extern unsigned char hknpCompoundShapeClass[];
+
+void* hknpCompoundShape_getClassType()
+{
+    return hknpCompoundShapeClass;
+}
+}   // namespace ns_hknpCompoundShape_getClassType
 
 // @f4 0x14165b090
 namespace ns_hknpCompoundShape_ctor_hkFinishLoadedObjectFlag {
@@ -214,7 +972,7 @@ void hkDeallocateStack_hkMassElement(hkbGeneratorOutput* ptr, int n) {
 
 // @f4 0x14165b530
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hknpShapeInstance_ctor_hknpShapeInstance {
+namespace ns_hknpShapeInstance_ctor_hknpCompoundShape {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -396,7 +1154,7 @@ hknpShapeInstance::hknpShapeInstance(const hknpShapeInstance& other) :
 {
     memcpy(m_padding, other.m_padding, sizeof(m_padding));
 }
-}   // namespace ns_hknpShapeInstance_ctor_hknpShapeInstance
+}   // namespace ns_hknpShapeInstance_ctor_hknpCompoundShape
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x14165b5e0
@@ -419,7 +1177,7 @@ Object* hknpShapeSignals_ctor(Object* apArg1)
 }   // namespace ns_hknpShapeSignals_ctor
 
 // @f4 0x14165b5f0
-namespace ns_hkArray_dtor_hknpCompoundShape {
+namespace ns_hkArray_dtor_hknpShapeInstance {
 // src: PC_PDB_2019 0x140060630 (twin 0x14165b5f0)
 
 struct hkMemoryAllocator {
@@ -454,10 +1212,10 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_dtor_hknpCompoundShape
+}   // namespace ns_hkArray_dtor_hknpShapeInstance
 
 // @f4 0x14165b660
-namespace ns_hkFreeListArray_dtor_hknpCompoundShape {
+namespace ns_hkFreeListArray_dtor_hknpShapeInstance {
 struct HkAllocator
 {
     void** m_vtbl;
@@ -504,7 +1262,7 @@ static inline void HkRemoveReference(hkReferencedObject* object)
 }
 
 // src: PC_PDB_2019 0x14165b660
-void hkFreeListArray_dtor_hknpCompoundShape(hkFreeListArray* array)
+void hkFreeListArray_dtor_hknpShapeInstance(hkFreeListArray* array)
 {
     int index = 0;
     if (array->m_size > 0)
@@ -538,7 +1296,7 @@ void hkFreeListArray_dtor_hknpCompoundShape(hkFreeListArray* array)
     (&array->m_capacityAndFlags)[0] = 0x80000000;
     array->m_data = 0;
 }
-}   // namespace ns_hkFreeListArray_dtor_hknpCompoundShape
+}   // namespace ns_hkFreeListArray_dtor_hknpShapeInstance
 
 // @f4 0x14165b840
 namespace ns_hknpShapeSignals_dtor {
@@ -674,7 +1432,7 @@ void* hknpCompoundShape_scalar_deleting_dtor(hknpCompoundShape* self, unsigned i
 }   // namespace ns_hknpCompoundShape_scalar_deleting_dtor
 
 // @f4 0x14165b940
-namespace ns_hkFreeListArray_clear_hkTrait_TraitBool_1_hknpCompoundShape {
+namespace ns_hkFreeListArray_clear_hknpShapeInstance_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_8_hkTrait {
 // src: PC_PDB_2019 0x14165b940
 class hkReferencedObject
 {
@@ -746,7 +1504,7 @@ void ShapeList::_clear()
 	}
 	m_size = 0;
 }
-}   // namespace ns_hkFreeListArray_clear_hkTrait_TraitBool_1_hknpCompoundShape
+}   // namespace ns_hkFreeListArray_clear_hknpShapeInstance_hkHandle_short_32767_hknpShapeInstanceIdDiscriminant_8_hkTrait
 
 // @f4 0x14165ba00
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_clearAndDeallocate {
@@ -952,7 +1710,7 @@ HashSlot* hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly(Ha
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly
 
 // @f4 0x14165bc50
-namespace ns_hkFreeListArray_allocate_hknpShapeInstance {
+namespace ns_hkFreeListArray_allocate_hknpCompoundShape {
 struct Node
 {
     uint64_t unk00;
@@ -977,25 +1735,25 @@ struct Pool
     int32_t freeHead;
 };
 
-void hkFreeListArray_grow_hknpCompoundShape(Pool* pool, int32_t size);
-void hknpShapeInstance_ctor_hknpShapeInstance(Node* node, void* arg);
+void hkFreeListArray_grow_hknpShapeInstance(Pool* pool, int32_t size);
+void hknpShapeInstance_ctor_hknpCompoundShape(Node* node, void* arg);
 
 uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIndex, void* arg)
 {
     if (pool->freeHead < 0)
-        hkFreeListArray_grow_hknpCompoundShape(pool, 8);
+        hkFreeListArray_grow_hknpShapeInstance(pool, 8);
 
     int32_t index = pool->freeHead;
     Node* node = (Node*)((char*)pool->nodes + ((int64_t)(int16_t)index << 7));
     pool->freeHead = node->nextFree;
-    hknpShapeInstance_ctor_hknpShapeInstance(node, arg);
+    hknpShapeInstance_ctor_hknpCompoundShape(node, arg);
     *outIndex = (uint16_t)index;
     return outIndex;
 }
-}   // namespace ns_hkFreeListArray_allocate_hknpShapeInstance
+}   // namespace ns_hkFreeListArray_allocate_hknpCompoundShape
 
 // @f4 0x14165bcc0
-namespace ns_hkGeometry_appendGeometry_hkGeometry_hkTransformf {
+namespace ns_hkGeometry_appendGeometry_hkTransformf {
 struct hkGeometry
 {
     hkResult appendGeometry(const hkGeometry& geometry, const hkMatrix4f* transform);
@@ -1008,10 +1766,10 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkTransfor
     transformMatrix.set(transform);
     return appendGeometry(geometry, &transformMatrix);
 }
-}   // namespace ns_hkGeometry_appendGeometry_hkGeometry_hkTransformf
+}   // namespace ns_hkGeometry_appendGeometry_hkTransformf
 
 // @f4 0x14165bd70
-namespace ns_hkFreeListArray_clear_void_hknpCompoundShape {
+namespace ns_hkFreeListArray_clear_hknpCompoundShape {
 // src: PC_PDB_2019 0x14165bd70
 class hkReferencedObject
 {
@@ -1083,10 +1841,10 @@ void ShapeList::clear()
 	}
 	m_size = 0;
 }
-}   // namespace ns_hkFreeListArray_clear_void_hknpCompoundShape
+}   // namespace ns_hkFreeListArray_clear_hknpCompoundShape
 
 // @f4 0x14165be30
-namespace ns_hkArray_clearAndDeallocate_hknpCompoundShape {
+namespace ns_hkArray_clearAndDeallocate_hknpShapeInstance {
 // src: PC_PDB_2019 0x140060630 (twin 0x14165be30)
 
 struct hkMemoryAllocator {
@@ -1121,7 +1879,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hknpCompoundShape
+}   // namespace ns_hkArray_clearAndDeallocate_hknpShapeInstance
 
 // @f4 0x14165be90
 namespace ns_hknpScaledConvexShapeBase_createInPlace {
@@ -1130,13 +1888,13 @@ struct Object {
     uint32_t unk08;
 };
 
-Object* hknpScaledConvexShapeBase_ctor_hknpConvexShape_hkVector4f_hknpShape_ScaleMode(void* first, void* second, void* third, uint32_t fourth);
+Object* hknpScaledConvexShapeBase_ctor_hknpConvexShape(void* first, void* second, void* third, uint32_t fourth);
 
 Object* hknpScaledConvexShapeBase_createInPlace(void* arg1, void* arg2, uint32_t arg3, void* arg4)
 {
     Object* obj;
     if (arg4 != 0)
-        obj = hknpScaledConvexShapeBase_ctor_hknpConvexShape_hkVector4f_hknpShape_ScaleMode(arg4, arg1, arg2, arg3);
+        obj = hknpScaledConvexShapeBase_ctor_hknpConvexShape(arg4, arg1, arg2, arg3);
     else
         obj = 0;
 
@@ -1238,3 +1996,97 @@ void hkSignal0_fire_hknpCompoundShape_2(uint64_t* head)
     *head &= ~(uint64_t)3;
 }
 }   // namespace ns_hkSignal0_fire_hknpCompoundShape_2
+
+// @f4 0x14165c240
+namespace ns_hkArray_reserveExactly_hknpShapeInstance {
+struct HashSlot;
+struct HashTable;
+
+struct SourceStruct
+{
+    uint64_t unk00;
+    uint32_t unk08;
+    int field;
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc;
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
+
+uint32_t* hkArray_reserveExactly_hknpShapeInstance(SourceStruct* src, uint32_t* out, int value)
+{
+    if ((src->field & 0x3fffffff) < value)
+        hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)src, value, 0x80);
+    else
+        *out = 0;
+    return out;
+}
+}   // namespace ns_hkArray_reserveExactly_hknpShapeInstance
+
+// @f4 0x14165c360
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpShapeInstance_setEmpty {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?setEmpty@hknpShapeInstance@@SAXAEAU1@I@Z
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuPhysics/Physics/hknpPhysics.h -Gd -TP
+// source: Havok/Physics/Physics/Collide/Shape/Composite/Compound/hknpCompoundShape.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+#ifndef HK_DISABLE_MATH_CONSTRUCTORS
+#define HK_DISABLE_MATH_CONSTRUCTORS   // as the unit was built
+#endif
+class hkRefCountedProperties;
+struct hknpCollisionDispatchType;
+class hknpShape;
+struct hknpShapeInstance;
+struct hknpShapeInstance
+{
+	static void setEmpty(hknpShapeInstance & shapeInstance, unsigned int next);
+	hkTransformf m_transform;
+	hkVector4f m_scale;
+	hkRefPtr<hknpShape const > m_shape;
+	unsigned short m_shapeTag;
+	unsigned short m_destructionTag;
+	unsigned char m_padding[30];
+};
+struct hknpCollisionDispatchType
+{
+	enum Enum {};
+};
+class hknpShape : public hkReferencedObject
+{
+public:
+	enum FlagsEnum {};
+	hkFlags<hknpShape::FlagsEnum,unsigned short> m_flags;
+	unsigned char m_numShapeKeyBits;
+	hkEnum<hknpCollisionDispatchType::Enum,unsigned char> m_dispatchType;
+	float m_convexRadius;
+	unsigned __int64 m_userData;
+	hkRefCountedProperties* m_properties;
+	unsigned char pad_0028[0x8];
+};
+extern "C" int hkString_memSet(void const * buf1, void const * buf2, int n);
+extern __declspec(align(16)) const hkVector4f g_vectorfConstants_29_m128_f32_0;
+extern __declspec(align(16)) const hkVector4f g_vectorfConstants_30_m128_f32_0;
+extern __declspec(align(16)) const hkVector4f g_vectorfConstants_31_m128_f32_0;
+extern __declspec(align(16)) const hkVector4f g_vectorfConstants_32_m128_f32_0;
+extern __declspec(align(16)) const hkVector4f g_vectorfConstants_3_m128_f32_0;
+
+void hknpShapeInstance::setEmpty(hknpShapeInstance& shapeInstance, unsigned int next)
+{
+    hknpShapeInstance* p = &shapeInstance;
+    if (p)
+    {
+        _mm_storeu_ps((float*)p, g_vectorfConstants_29_m128_f32_0.m_quad);
+        _mm_storeu_ps((float*)p + 4, g_vectorfConstants_30_m128_f32_0.m_quad);
+        _mm_storeu_ps((float*)p + 8, g_vectorfConstants_31_m128_f32_0.m_quad);
+        _mm_storeu_ps((float*)p + 12, g_vectorfConstants_32_m128_f32_0.m_quad);
+        _mm_storeu_ps((float*)p + 16, g_vectorfConstants_3_m128_f32_0.m_quad);
+        *(void**)&p->m_shape = 0;
+        p->m_shapeTag = 0xffff;
+        p->m_destructionTag = 0xffff;
+        ((hkVector4f*)p)->m_quad.m128_u32[3] = 0x3f000040;
+        hkString_memSet(p->m_padding, 0, 30);
+    }
+    p->m_padding[4] = 0xff;
+    *(unsigned int*)p->m_padding = next;
+}
+}   // namespace ns_hknpShapeInstance_setEmpty
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

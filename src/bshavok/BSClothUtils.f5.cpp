@@ -3,7 +3,7 @@
 
 // @f4 0x142af8200
 namespace ns_init_BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness();
@@ -13,18 +13,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness);
 }
 }   // namespace ns_init_BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness
 
 // @f4 0x142af8270
 namespace ns_init_BSClothUtils_fMaxRootAngleBeforeTeleport {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSClothUtils_fMaxRootAngleBeforeTeleport();
@@ -34,18 +34,18 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSClothUtils_fMaxRootAngleBeforeTeleport);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxRootAngleBeforeTeleport);
 }
 }   // namespace ns_init_BSClothUtils_fMaxRootAngleBeforeTeleport
 
 // @f4 0x142af82e0
 namespace ns_init_BSClothUtils_fMaxRootDistanceBeforeTeleport {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_BSClothUtils_fMaxRootDistanceBeforeTeleport();
@@ -55,11 +55,11 @@ extern "C" void** SettingT_INISettingCollection_pCollection;
 // Initializes and registers the static INISetting entry.
 // src: reasoned name
 void RegisterINISetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_INISettingCollection_pCollection[0])[1])(SettingT_INISettingCollection_pCollection, &BSClothUtils_fMaxRootDistanceBeforeTeleport);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_BSClothUtils_fMaxRootDistanceBeforeTeleport);
 }
 }   // namespace ns_init_BSClothUtils_fMaxRootDistanceBeforeTeleport

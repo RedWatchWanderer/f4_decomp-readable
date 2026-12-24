@@ -52,7 +52,7 @@ public:
 
 namespace BSScript {
 
-struct ScrapBot_142776d80;
+struct ScrapBot;
 namespace Internal { class CodeTasklet; }
 
 class Struct {
@@ -97,7 +97,7 @@ public:
 };
 
 class Variable {
-    friend struct ScrapBot_142776d80;
+    friend struct ScrapBot;
     friend class VariableRaw;
     friend class Internal::CodeTasklet;
 
@@ -232,7 +232,7 @@ public:
 
 }  // namespace BSScript
 
-struct CachedMessage_142776d80 {
+struct CachedMessage {
     const void* vtable;
     const void* captured;
     char textBuf[8];
@@ -240,10 +240,10 @@ struct CachedMessage_142776d80 {
 
 namespace BSScript {
 
-struct ScrapBot_142776d80 {
+struct ScrapBot {
     TypeInfo structType;
     Variable* ptarget;
-    CachedMessage_142776d80 kMsg;
+    CachedMessage kMsg;
     const void* pCap;
     VariableRaw kTemp;
     BSTThreadScrapFunction<void(Variable&)> sf2;
@@ -323,7 +323,7 @@ void BSScript::Internal::CodeTasklet::HandleStructCreate(BSBitReader& arArgStrea
     if (ByteCode::Argument::ReadBitStream(destStructArg, arArgStream, ubLocalVarBitCount, ubMemberVarBitCount) == 0)
         return;
 
-    ScrapBot_142776d80 bot;
+    ScrapBot bot;
     bot.ptarget = 0;
     bool bisState;
     bool bisSelf;

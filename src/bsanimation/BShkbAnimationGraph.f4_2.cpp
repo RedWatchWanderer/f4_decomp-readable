@@ -1,846 +1,589 @@
 // Functions of bsanimation/BShkbAnimationGraph in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <new>
-#include <intrin.h>
-#include <xmmintrin.h>
+#include "BSFixedString.h"
 #include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
 
-// @f4 0x141634190
-namespace ns_hkaSkeleton_ctor_hkaSkeleton {
-// hkaSkeleton copy constructor (src: RTTI vtable ??_7hkaSkeleton@@6B@).
-// Havok container code written out from the game: every hkArray member is
-// copied with the POD or non-POD hkArray copy rules.
+// @f4 0x14161c1b0
+namespace ns_BShkbAnimationGraph_PushSpeedContour {
+class hkbContext;
+class hkbStateMachine;
+struct ContourID;
+extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(ContourID *) throw();
+struct ContourID {
+  unsigned __int64 value;
+  ContourID() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
+};
+extern void BSFixedString_ctor(BSFixedString *) throw();
+extern void BSFixedString_ctor_2(BSFixedString *, const BSFixedString &) throw();
+extern void BSFixedString_dtor(BSFixedString *) throw();
+extern unsigned BSFixedString_QLength(const BSFixedString *) throw();
+struct ContourName : BSFixedString {
+  ContourName() { BSFixedString_ctor(this); }
+  ContourName(const ContourName &rhs) { BSFixedString_ctor_2(this, rhs); }
+  ~ContourName() { BSFixedString_dtor(this); }
+};
 
-class hkMemoryAllocator
-{
+template <unsigned N> class BSTSmallArrayHeapAllocator {
+protected:
+  unsigned capacity : 31;
+  unsigned localBuffer : 1;
+  union {
+    void *heap;
+    unsigned char local[N];
+  };
+  void *buffer() { return localBuffer ? local : heap; }
+};
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
 public:
-	virtual ~hkMemoryAllocator();
-	virtual void* blockAlloc(int numBytes);
-	virtual void blockFree(void* p, int numBytes);
-	virtual void* bufAlloc(int& reqNumBytesInOut);
-	virtual void bufFree(void* p, int numBytes);
+  T *data() { return static_cast<T *>(this->buffer()); }
+  T *begin() { return size ? data() : 0; }
+  unsigned Add(const T &) throw();
+  bool Insert(unsigned, const T &) throw();
+  bool Insert(T *position, const T &value) {
+    return Insert(static_cast<unsigned>(position - data()), value);
+  }
+  void Clear() {
+    if (data()) {
+      unsigned count = size;
+      T *first = data();
+      for (unsigned i = 0; i < count; ++i)
+        first[i].~T();
+      size = 0;
+    }
+  }
 };
-
-// hkContainerHeapAllocator::s_alloc
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-static inline hkMemoryAllocator& ContainerHeap() { return hkContainerHeapAllocator_s_alloc; }
-
-struct hkResult { int m_enum; };
-
-void hkArrayUtil_reserve(hkResult* out, hkMemoryAllocator* alloc, void* array, int numElements, int sizeElem);
-
-class hkStringPtr
-{
+struct BSMovementDataChangedEvent {};
+template <class E> class BSTEventSource {
 public:
-	hkStringPtr() { hkStringPtr_ctor_void(); }
-	hkStringPtr(const hkStringPtr& s) { hkStringPtr_ctor_hkStringPtr(s); }
-	~hkStringPtr() { hkStringPtr_dtor(); }
-	hkStringPtr& operator=(const hkStringPtr& s) { hkStringPtr_operator_assign_hkStringPtr(s); return *this; }
-
-	void hkStringPtr_ctor_void();
-	void hkStringPtr_ctor_hkStringPtr(const hkStringPtr& s);
-	void hkStringPtr_dtor();
-	void hkStringPtr_operator_assign_hkStringPtr(const hkStringPtr& s);
-
-	const char* m_stringAndFlag;
+  void Notify(const E &) throw();
 };
-
-class hkReferencedObject
-{
+class BShkbAnimationGraph {
 public:
-	hkReferencedObject(const hkReferencedObject&) { m_memSizeAndRefCount = 0xffff0001; }
-	virtual ~hkReferencedObject();
-	virtual void unk08();
-	virtual void unk10();
-	virtual void deleteThisReferencedObject();
+  struct PushedSpeedContourInfo {
+    ContourID stateMachine;
+    ContourName name;
+    bool active;
+    bool operator!=(const PushedSpeedContourInfo &rhs) const {
+      return stateMachine.value != rhs.stateMachine.value ||
+             name.pData != rhs.name.pData;
+    }
+    PushedSpeedContourInfo() : active(true) {}
+  };
+  char graphBase[0xc0];
+  BSTEventSource<BSMovementDataChangedEvent> movementEvents;
+  char characterState[0x328 - 0xc1];
+  BSTArray<PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24>>
+      SpeedContourQueueA;
+  char graphState[0x3c3 - 0x350];
+  bool bIsInLoad;
+  void PushSpeedContour(const hkbContext &arContextC,
+                        const hkbStateMachine &arStateMachineC);
 
-	void addReference()
-	{
-		if (m_memSize != 0)
-		{
-			long oldValue;
-			long newValue;
-			do
-			{
-				oldValue = m_refCountValue;
-				newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
-			} while (_InterlockedCompareExchange(&m_refCountValue, newValue, oldValue) != oldValue);
-		}
-	}
-
-	void removeReference()
-	{
-		if (m_memSize != 0)
-		{
-			long oldValue;
-			long newValue;
-			do
-			{
-				oldValue = m_refCountValue;
-				newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
-			} while (_InterlockedCompareExchange(&m_refCountValue, newValue, oldValue) != oldValue);
-			if ((uint16_t)newValue == 0)
-				deleteThisReferencedObject();
-		}
-	}
-
-	union
-	{
-		uint32_t m_memSizeAndRefCount;
-		long m_refCountValue;
-		struct
-		{
-			uint16_t m_refCount;
-			uint16_t m_memSize;
-		};
-	};
+private:
+  bool RemoveStateMachineFromContourQueue(const hkbContext &,
+                                          const hkbStateMachine &,
+                                          PushedSpeedContourInfo &) throw();
 };
 
-template <class T>
-class hkRefPtr
-{
-public:
-	hkRefPtr(const hkRefPtr& rp)
-	{
-		if (rp.m_pntr)
-			rp.m_pntr->addReference();
-		m_pntr = rp.m_pntr;
-	}
-	~hkRefPtr()
-	{
-		if (m_pntr)
-			m_pntr->removeReference();
-		m_pntr = 0;
-	}
-	T* m_pntr;
-};
-
-class hkLocalFrame : public hkReferencedObject
-{
-};
-
-class hkVector4
-{
-public:
-	hkVector4& operator=(const hkVector4& v) { m_quad = v.m_quad; return *this; }
-	__m128 m_quad;
-};
-
-class hkQuaternion
-{
-public:
-	hkQuaternion& operator=(const hkQuaternion& q) { m_vec = q.m_vec; return *this; }
-	hkVector4 m_vec;
-};
-
-struct hkQsTransform
-{
-	hkVector4 m_translation;
-	hkQuaternion m_rotation;
-	hkVector4 m_scale;
-};
-
-struct hkaBone
-{
-	hkaBone(const hkaBone& b) { *this = b; }
-	hkaBone& operator=(const hkaBone& b)
-	{
-		if (this != &b)
-		{
-			m_name = b.m_name;
-			m_lockTranslation = b.m_lockTranslation;
-		}
-		return *this;
-	}
-	hkStringPtr m_name;
-	bool m_lockTranslation;
-};
-
-struct hkaSkeletonLocalFrameOnBone
-{
-	hkaSkeletonLocalFrameOnBone& operator=(const hkaSkeletonLocalFrameOnBone& o) { hkaSkeleton_LocalFrameOnBone_operator_assign(o); return *this; }
-	void hkaSkeleton_LocalFrameOnBone_operator_assign(const hkaSkeletonLocalFrameOnBone& o);
-
-	hkRefPtr<hkLocalFrame> m_localFrame;
-	int16_t m_boneIndex;
-};
-
-struct hkaSkeletonPartition
-{
-	hkStringPtr m_name;
-	int16_t m_startBoneIndex;
-	int16_t m_numBones;
-};
-
-template <class T>
-class hkArray
-{
-public:
-	enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-	hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
-
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-class hkaSkeleton : public hkReferencedObject
-{
-public:
-	hkaSkeleton(const hkaSkeleton& skel);
-	virtual ~hkaSkeleton();
-
-	hkStringPtr m_name;
-	hkArray<int16_t> m_parentIndices;
-	hkArray<hkaBone> m_bones;
-	hkArray<hkQsTransform> m_referencePose;
-	hkArray<float> m_referenceFloats;
-	hkArray<hkStringPtr> m_floatSlots;
-	hkArray<hkaSkeletonLocalFrameOnBone> m_localFrames;
-	hkArray<hkaSkeletonPartition> m_partitions;
-};
-
-
-hkaSkeleton::hkaSkeleton(const hkaSkeleton& skel) : hkReferencedObject(skel)
-{
-	m_name = skel.m_name;
-
-	// parent indices (plain data)
-	{
-		hkArray<int16_t>& a = m_parentIndices;
-		const hkArray<int16_t>& s = skel.m_parentIndices;
-		int capacity = a.getCapacity();
-		if (capacity < s.m_size)
-		{
-			if ((a.m_capacityAndFlags & 0x80000000) == 0)
-				ContainerHeap().bufFree(a.m_data, capacity * int(sizeof(int16_t)));
-			int numBytes = s.m_size * int(sizeof(int16_t));
-			a.m_data = (int16_t*)ContainerHeap().bufAlloc(numBytes);
-			a.m_capacityAndFlags = numBytes / int(sizeof(int16_t));
-		}
-		a.m_size = s.m_size;
-		{
-			int n = a.m_size;
-			const int16_t* src = s.m_data;
-			int16_t* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-	}
-
-	// bones
-	{
-		hkArray<hkaBone>& a = m_bones;
-		const hkArray<hkaBone>& s = skel.m_bones;
-		int oldSize = a.m_size;
-		int newSize = s.m_size;
-		int copiedSize = newSize;
-		if (newSize > oldSize)
-			copiedSize = oldSize;
-		int capacity = a.getCapacity();
-		if (capacity < newSize)
-		{
-			int cap2 = 2 * capacity;
-			hkResult res;
-			hkArrayUtil_reserve(&res, &ContainerHeap(), &a, newSize < cap2 ? cap2 : newSize, sizeof(hkaBone));
-		}
-		{
-			hkaBone* p = a.m_data + newSize;
-			int n = oldSize - newSize;
-			for (int i = n - 1; i >= 0; --i)
-				p[i].~hkaBone();
-		}
-		{
-			int n = copiedSize;
-			const hkaBone* src = s.m_data;
-			hkaBone* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-		{
-			const hkaBone* src = s.m_data + copiedSize;
-			int n = newSize - copiedSize;
-			hkaBone* p = a.m_data + copiedSize;
-			for (int i = 0; i < n; ++i)
-				new (&p[i]) hkaBone(src[i]);
-		}
-		a.m_size = newSize;
-	}
-
-	// reference pose (plain data)
-	{
-		hkArray<hkQsTransform>& a = m_referencePose;
-		const hkArray<hkQsTransform>& s = skel.m_referencePose;
-		int capacity = a.getCapacity();
-		if (capacity < s.m_size)
-		{
-			if ((a.m_capacityAndFlags & 0x80000000) == 0)
-				ContainerHeap().bufFree(a.m_data, capacity * int(sizeof(hkQsTransform)));
-			int numBytes = s.m_size * int(sizeof(hkQsTransform));
-			a.m_data = (hkQsTransform*)ContainerHeap().bufAlloc(numBytes);
-			a.m_capacityAndFlags = numBytes / int(sizeof(hkQsTransform));
-		}
-		a.m_size = s.m_size;
-		{
-			int n = a.m_size;
-			const hkQsTransform* src = s.m_data;
-			hkQsTransform* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-	}
-
-	// reference floats (plain data)
-	{
-		hkArray<float>& a = m_referenceFloats;
-		const hkArray<float>& s = skel.m_referenceFloats;
-		int capacity = a.getCapacity();
-		if (capacity < s.m_size)
-		{
-			if ((a.m_capacityAndFlags & 0x80000000) == 0)
-				ContainerHeap().bufFree(a.m_data, capacity * int(sizeof(float)));
-			int numBytes = s.m_size * int(sizeof(float));
-			a.m_data = (float*)ContainerHeap().bufAlloc(numBytes);
-			a.m_capacityAndFlags = numBytes / int(sizeof(float));
-		}
-		a.m_size = s.m_size;
-		{
-			int n = a.m_size;
-			const float* src = s.m_data;
-			float* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-	}
-
-	// float slot names
-	{
-		hkArray<hkStringPtr>& a = m_floatSlots;
-		const hkArray<hkStringPtr>& s = skel.m_floatSlots;
-		int oldSize = a.m_size;
-		int newSize = s.m_size;
-		int copiedSize = newSize > oldSize ? oldSize : newSize;
-		int capacity = a.getCapacity();
-		if (capacity < newSize)
-		{
-			int cap2 = 2 * capacity;
-			hkResult res;
-			hkArrayUtil_reserve(&res, &ContainerHeap(), &a, newSize < cap2 ? cap2 : newSize, sizeof(hkStringPtr));
-		}
-		{
-			hkStringPtr* p = a.m_data + newSize;
-			int n = oldSize - newSize;
-			for (int i = n - 1; i >= 0; --i)
-				p[i].~hkStringPtr();
-		}
-		{
-			int n = copiedSize;
-			const hkStringPtr* src = s.m_data;
-			hkStringPtr* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-		{
-			const hkStringPtr* src = s.m_data + copiedSize;
-			hkStringPtr* p = a.m_data + copiedSize;
-			int n = newSize - copiedSize;
-			for (int i = 0; i < n; ++i)
-				new (&p[i]) hkStringPtr(src[i]);
-		}
-		a.m_size = newSize;
-	}
-
-	// local frames
-	{
-		hkArray<hkaSkeletonLocalFrameOnBone>& a = m_localFrames;
-		const hkArray<hkaSkeletonLocalFrameOnBone>& s = skel.m_localFrames;
-		int oldSize = a.m_size;
-		int newSize = s.m_size;
-		int copiedSize = newSize > oldSize ? oldSize : newSize;
-		int capacity = a.getCapacity();
-		if (capacity < newSize)
-		{
-			int cap2 = 2 * capacity;
-			hkResult res;
-			hkArrayUtil_reserve(&res, &ContainerHeap(), &a, newSize < cap2 ? cap2 : newSize, sizeof(hkaSkeletonLocalFrameOnBone));
-		}
-		{
-			hkaSkeletonLocalFrameOnBone* p = a.m_data + newSize;
-			int n = oldSize - newSize;
-			for (int i = n - 1; i >= 0; --i)
-				p[i].~hkaSkeletonLocalFrameOnBone();
-		}
-		{
-			int n = copiedSize;
-			const hkaSkeletonLocalFrameOnBone* src = s.m_data;
-			hkaSkeletonLocalFrameOnBone* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-		{
-			const hkaSkeletonLocalFrameOnBone* src = s.m_data + copiedSize;
-			int n = newSize - copiedSize;
-			hkaSkeletonLocalFrameOnBone* p = a.m_data + copiedSize;
-			for (int i = 0; i < n; ++i)
-				new (&p[i]) hkaSkeletonLocalFrameOnBone(src[i]);
-		}
-		a.m_size = newSize;
-	}
-
-	// partitions
-	{
-		hkArray<hkaSkeletonPartition>& a = m_partitions;
-		const hkArray<hkaSkeletonPartition>& s = skel.m_partitions;
-		int oldSize = a.m_size;
-		int newSize = s.m_size;
-		int copiedSize = newSize > oldSize ? oldSize : newSize;
-		int capacity = a.getCapacity();
-		if (capacity < newSize)
-		{
-			int cap2 = 2 * capacity;
-			hkResult res;
-			hkArrayUtil_reserve(&res, &ContainerHeap(), &a, newSize < cap2 ? cap2 : newSize, sizeof(hkaSkeletonPartition));
-		}
-		{
-			hkaSkeletonPartition* p = a.m_data + newSize;
-			int n = oldSize - newSize;
-			for (int i = n - 1; i >= 0; --i)
-				p[i].~hkaSkeletonPartition();
-		}
-		{
-			int n = copiedSize;
-			const hkaSkeletonPartition* src = s.m_data;
-			hkaSkeletonPartition* dst = a.m_data;
-			for (int i = 0; i < n; ++i)
-				dst[i] = src[i];
-		}
-		{
-			const hkaSkeletonPartition* src = s.m_data + copiedSize;
-			int n = newSize - copiedSize;
-			hkaSkeletonPartition* p = a.m_data + copiedSize;
-			for (int i = 0; i < n; ++i)
-				new (&p[i]) hkaSkeletonPartition(src[i]);
-		}
-		a.m_size = newSize;
-	}
+// src: PC_PDB_2019 0x14161c1b0
+void BShkbAnimationGraph::PushSpeedContour(
+    const hkbContext &arContextC, const hkbStateMachine &arStateMachineC) {
+  PushedSpeedContourInfo currentContour(SpeedContourQueueA.size
+                                            ? SpeedContourQueueA.data()[0]
+                                            : PushedSpeedContourInfo());
+  PushedSpeedContourInfo contourInfo;
+  if (RemoveStateMachineFromContourQueue(arContextC, arStateMachineC,
+                                         contourInfo)) {
+    if (SpeedContourQueueA.size == 1 && !SpeedContourQueueA.data()[0].active)
+      SpeedContourQueueA.Clear();
+    if (!SpeedContourQueueA.size)
+      SpeedContourQueueA.Add(contourInfo);
+    else
+      SpeedContourQueueA.Insert(SpeedContourQueueA.begin(), contourInfo);
+    if (!currentContour.stateMachine.value ||
+        !BSFixedString_QLength(&currentContour.name) ||
+        currentContour != SpeedContourQueueA.data()[0]) {
+      if (!bIsInLoad) {
+        BSMovementDataChangedEvent event;
+        movementEvents.Notify(event);
+      }
+    }
+  }
 }
-}   // namespace ns_hkaSkeleton_ctor_hkaSkeleton
+}   // namespace ns_BShkbAnimationGraph_PushSpeedContour
 
-// @f4 0x141634e60
-namespace ns_BSTArray_BShkbUtils_SavedActiveTransitionInfo_BSScrapArrayAllocator_dtor {
-// An interned string.  src: RTTI / modding community
+// @f4 0x14162bbb0
+namespace ns_BSTScatterTableBase_KillTable_SavedLookAtModifierData {
+// src: reasoned name unknown; kept as the placeholder.
+
 class BSFixedString {
 public:
     ~BSFixedString();
-
-    const char* data;
+    void* pString;
 };
 
-// A 72-byte record with four strings.
-struct StringRecord {
-    uint64_t unk00;
-    BSFixedString unk08;
-    uint64_t unk10;
-    BSFixedString unk18;
-    uint64_t unk20;
-    BSFixedString unk28;
-    BSFixedString unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+class ScrapHeap {
+public:
+    void Deallocate(void* apMemory);
 };
 
-// The block of a BSScrapArray, taken from a scrap heap.  src: modding community
-struct BSScrapArrayAllocator {
-    void* heap;
+// The heap block of a scrap-heap array.
+class BSScrapArrayAllocator {
+public:
+    void Deallocate();
+
+    ScrapHeap* pHeap;
+    void* pBuffer;
+    uint32_t uiCapacity;
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* apArray);
+
+// A scrap-heap array: frees its block when destroyed.
+template <class T>
+class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    ~ScrapArray()
+    {
+        if (pBuffer) {
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+// Saved look-at modifier state: two arrays of saved values.
+struct SavedLookAtData {
+    uint8_t unk00[0x10];
+    ScrapArray<uint32_t> First;
+    ScrapArray<uint32_t> Second;
+};
+
+// One slot: key, value and the chain link (null when the slot is empty).
+struct Entry {
+    BSFixedString key;
+    SavedLookAtData value;
+    Entry* pNext;
+};
+
+typedef void Visitor(const BSFixedString&, const SavedLookAtData&);
+
+// A scatter table of saved look-at data on the scrap heap.
+struct Table {
+    uint32_t unk00;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pSentinel;
+    ScrapHeap* pHeap;
+    Entry* pEntries;
+
+    void BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& arFunctor, bool abFreeMemory);
+};
+
+// Calls the functor on every entry and destroys it; optionally frees the entry block. The table ends up empty.
+void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& arFunctor, bool abFreeMemory)
+{
+    Entry* pEntry = pEntries;
+    if (pEntry) {
+        uint32_t uiCount = uiSize;
+        while (uiCount) {
+            --uiCount;
+            if (pEntry->pNext) {
+                arFunctor(pEntry->key, pEntry->value);
+                pEntry->pNext = 0;
+                pEntry->~Entry();
+            }
+            ++pEntry;
+        }
+        if (abFreeMemory) {
+            pHeap->Deallocate(pEntries);
+            uiSize = 0;
+            pEntries = 0;
+        }
+    } else {
+        uiSize = 0;
+    }
+    uiFree = uiSize;
+    uiLastFree = uiSize;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_SavedLookAtModifierData
+
+// @f4 0x141635cf0
+namespace ns_BSTObjectArena_dtor_SavedLookAtModifierData {
+// src: PC_PDB_2019 0x141635cf0
+
+extern "C" void BSTArrayBase_dtor(BSTArrayBase* self);
+
+class BSFixedString {
+public:
     void* data;
-    uint32_t capacity;
+    ~BSFixedString();
 };
 
-void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
+class BSScrapArrayAllocator {
+public:
+    void* pScrapHeap;
+    void* pData;
+    uint32_t uiCap;
+    void Deallocate();
+};
+
+struct BSTArrayBaseWithDtor : public BSTArrayBase {
+    __forceinline ~BSTArrayBaseWithDtor() {
+        BSTArrayBase_dtor(this);
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBaseWithDtor {
+public:
+    __forceinline ~BSScrapArray() {
+        if (pData) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+
+namespace BShkbUtils {
+struct SavedLookAtModifierBoneData;
+struct SavedLookAtModifierData {
+    bool bPrevLookAtTarget;
+    bool bTargetOutsideLimitsPrev;
+    bool bUseCustomRefPose;
+    float fRefPoseGain;
+    bool bSnapToTarget;
+    BSScrapArray<SavedLookAtModifierBoneData> bonesA;
+    BSScrapArray<SavedLookAtModifierBoneData> eyeBonesA;
+};
+}
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+};
+
+class ScrapHeap {
+public:
+    void* Allocate(size_t size, size_t align);
+    void Deallocate(void* p);
+};
+
+class BSTObjectArenaScrapAllocBase {
+public:
+    ScrapHeap* pScrapHeap;
+    ~BSTObjectArenaScrapAllocBase();
+};
+
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
+    void* Allocate(uint32_t auiSize) const;
+    void Deallocate(void* apMemory) const;
+};
+
+template <uint32_t Align>
+struct BSTObjectArenaScrapAlignAlloc : public BSTObjectArenaScrapAllocBase {
+    __forceinline void Deallocate(void* apMemory) const {
+        pScrapHeap->Deallocate(apMemory);
+    }
+};
+
+struct BSTObjectArenaHeapAlloc {
+    void* Allocate(uint32_t auiSize) const;
+    void Deallocate(void* apMemory) const;
+};
+
+template <class T, class AllocT, uint32_t PageCount>
+class BSTObjectArena : public AllocT {
+public:
+    static const size_t BufferSizeC = PageCount * sizeof(T);
+
+    struct Page {
+        char cBuffer[BufferSizeC];
+        Page* pNext;
+    };
+
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
+
+    __forceinline void FreeHeadPage(bool abFreeMemory) {
+        Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
+        } else {
+            pCurrHeadPos = next->cBuffer;
+        }
+        if (abFreeMemory) {
+            this->Deallocate(pHead);
+        } else {
+            pHead->pNext = pAvail;
+            pAvail = pHead;
+        }
+        pHead = next;
+    }
+
+    __forceinline void PopFront(bool abFreeMemory = false) {
+        reinterpret_cast<T*>(pCurrHeadPos)->~T();
+        pCurrHeadPos += sizeof(T);
+        char* endBuf = pHead->cBuffer + BufferSizeC;
+        if (pCurrHeadPos >= endBuf) {
+            FreeHeadPage(abFreeMemory);
+        }
+        --Size;
+    }
+
+    __forceinline void ClearImpl(bool abFreeMemory) {
+        while (Size != 0) {
+            PopFront(abFreeMemory);
+        }
+        while (pHead != 0) {
+            FreeHeadPage(abFreeMemory);
+        }
+        ppTail = &pHead;
+        pCurr = 0;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        if (abFreeMemory) {
+            while (pAvail != 0) {
+                Page* next = pAvail->pNext;
+                this->Deallocate(pAvail);
+                pAvail = next;
+            }
+        }
+    }
+
+    void Clear(bool abFreeMemory = false);
+
+    __forceinline char* ObtainAddPosition() {
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + BufferSizeC) {
+            Page* page = pAvail;
+            if (page) {
+                pAvail = page->pNext;
+            } else {
+                page = static_cast<Page*>(this->Allocate(sizeof(Page)));
+            }
+            if (page) {
+                page->pNext = 0;
+                *ppTail = page;
+                ppTail = &page->pNext;
+            } else {
+                page = 0;
+            }
+            pCurr = page;
+            pCurrAddPos = reinterpret_cast<char*>(page);
+            if (!pCurrHeadPos) {
+                pCurrHeadPos = reinterpret_cast<char*>(page);
+            }
+        }
+        char* pos = pCurrAddPos;
+        ++Size;
+        pCurrAddPos = pos + sizeof(T);
+        return pos;
+    }
+
+    __forceinline void AddInline(const T& arItem) {
+        char* pos = ObtainAddPosition();
+        if (pos) {
+            ::new (pos) T(arItem);
+        }
+    }
+
+    ~BSTObjectArena();
+};
+
+typedef BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData> LookAtTuple;
+
+template <>
+BSTObjectArena<LookAtTuple, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena() {
+    ClearImpl(true);
+}
+}   // namespace ns_BSTObjectArena_dtor_SavedLookAtModifierData
+
+// @f4 0x141637550
+namespace ns_BSTScatterTableEntry_dtor_SavedLookAtModifierData {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
-// A scrap-heap array of string records.  src: modding community (BSScrapArray)
-struct StringRecordArray : BSScrapArrayAllocator, BSTArrayBase {
-    ~StringRecordArray();
+// BSTArrayBase with its out-of-line destructor (not declared in the shared header yet).
+struct BSTArrayBaseOwner : BSTArrayBase
+{
+    ~BSTArrayBaseOwner() { BSTArrayBase_dtor(this); }
 };
 
-// src: reasoned name (the destructor of a BSScrapArray of these records)
-// Destroys every record, returns the block to the scrap heap and empties the array.
-StringRecordArray::~StringRecordArray()
+class ScrapHeap;
+
+class BSScrapArrayAllocator
 {
-    if (data) {
-        StringRecord* records = static_cast<StringRecord*>(data);
-        uint32_t count = size;
-        for (uint32_t i = 0; i < count; ++i) {
-            records[i].~StringRecord();
+public:
+    void Deallocate();
+
+    ScrapHeap* pAllocator;
+    void* data;
+    unsigned int capacity;
+};
+
+template <class T>
+class BSScrapArray
+{
+public:
+    ~BSScrapArray()
+    {
+        if (allocator.data)
+        {
+            allocator.Deallocate();
+            base.size = 0;
         }
-        BSScrapArrayAllocator_Deallocate(this);
-        size = 0;
+    }
+
+    BSScrapArrayAllocator allocator;
+    BSTArrayBaseOwner base;
+};
+
+class BSFixedString
+{
+public:
+    ~BSFixedString();
+
+    void* pData;
+};
+
+template <class Key, class Value>
+struct BSTTuple
+{
+    Key first;
+    Value second;
+};
+
+template <class Key, class Value>
+struct BSTScatterTableDefaultKVStorage
+{
+    BSTTuple<Key, Value> Value;
+};
+
+template <class Key, class Value, template <class, class> class Storage>
+struct BSTScatterTableEntry : Storage<Key, Value>
+{
+    ~BSTScatterTableEntry() { pNext = 0; }
+
+    BSTScatterTableEntry* pNext;
+};
+
+namespace BShkbUtils {
+
+struct SavedLookAtModifierData
+{
+    unsigned __int64 uiModifierKey;
+    unsigned __int64 uiTargetKey;
+    BSScrapArray<float> TargetGainsA;
+    BSScrapArray<float> BoneGainsA;
+};
+
+}
+
+// src: PC_PDB_2019 0x141637550
+template struct BSTScatterTableEntry<BSFixedString, BShkbUtils::SavedLookAtModifierData, BSTScatterTableDefaultKVStorage>;
+}   // namespace ns_BSTScatterTableEntry_dtor_SavedLookAtModifierData
+
+// @f4 0x141638540
+namespace ns_GraphPhysicsStepListener_dtor {
+
+// Tears down a world-step listener that keeps a fixed table of animation-graph references and two arrays.
+
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Reference-count policy of BSTSmartPointer.  src: PC_PDB_2019
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Release(T* object)
+    {
+        if (object->DecRef() == 0) {
+            object->DeleteThis(1);
+        }
+    }
+};
+
+// A reference-counted pointer.  src: PC_PDB_2019
+template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    ~BSTSmartPointer()
+    {
+        if (object) {
+            RefCountPolicy::Release(object);
+        }
+    }
+
+    T* object;
+};
+
+// A Havok behavior graph wrapper.  src: PC_PDB_2019
+class BShkbAnimationGraph {
+public:
+    virtual void DeleteThis(uint32_t flags);
+
+    uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+
+    long refCount;
+};
+
+// The engine's dynamic array.  src: PC_PDB_2019
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    ~BSTArray();
+};
+
+template <class T, class Allocator>
+BSTArray<T, Allocator>::~BSTArray()
+{
+    T* items = static_cast<T*>(this->data);
+    if (items) {
+        uint32_t count = this->size;
+        for (uint32_t i = 0; i < count; ++i) {
+            items[i].~T();
+        }
+        this->Deallocate();
+        this->size = 0;
     }
     BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
 }
-}   // namespace ns_BSTArray_BShkbUtils_SavedActiveTransitionInfo_BSScrapArrayAllocator_dtor
 
-// @f4 0x141634ef0
-namespace ns_BSTArray_dtor_BShkbAnimationGraph_6 {
-class BSFixedString {
+// Notified by the physics world on every step.  src: RTTI
+class bhkIWorldStepListener {
 public:
-    ~BSFixedString();
-
-    const char* data;
+    virtual ~bhkIWorldStepListener() {}
 };
 
-struct NamePair {
-    BSFixedString first;
-    BSFixedString second;
+// src: reasoned name (an animation-graph step listener; the class is not identified yet)
+class Unknown {
+public:
+    ~Unknown();
+
+    bhkIWorldStepListener listener;
+    uint64_t unk08;
     uint64_t unk10;
+    BSTSmartPointer<BShkbAnimationGraph> graphs[30];
+    BSTArray<BSTSmartPointer<BShkbAnimationGraph>, BSTArrayHeapAllocator> graphArray;
+    uint64_t unk120;
+    BSTArray<uint32_t, BSTArrayHeapAllocator> values;
 };
 
-struct ScrapAllocator;
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-struct NamePairArray {
-    void BSTArray_dtor_BShkbAnimationGraph_6();
-
-    void* heap;
-    NamePair* data;
-    uint32_t capacity;
-    uint32_t unk14;
-    BSTArrayBase base;
-};
-
-// Destroys every pair and releases the storage.
-void NamePairArray::BSTArray_dtor_BShkbAnimationGraph_6() {
-    NamePair* items = data;
-    if (items) {
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count; ++i) {
-            items[i].~NamePair();
-        }
-        BSScrapArrayAllocator_Deallocate(reinterpret_cast<ScrapAllocator*>(this));
-        base.size = 0;
-    }
-    BSTArrayBase_dtor(&base);
-}
-}   // namespace ns_BSTArray_dtor_BShkbAnimationGraph_6
-
-// @f4 0x1416498b0
-namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
-
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
-class hkaSkeleton {
-public:
-    struct Partition {
-        hkStringPtr m_name;
-        int16_t m_startBoneIndex;
-        int16_t m_numBones;
-    };
-};
-
-// src: PC_PDB_2019 0x1416498b0
-template <>
-hkArrayBase<hkaSkeleton::Partition>&
-hkArrayBase<hkaSkeleton::Partition>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkaSkeleton::Partition>& other,
-    hkTrait::TraitBool<false>)
+Unknown::~Unknown()
 {
-    int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaSkeleton::Partition));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
 }
-}   // namespace ns_hkArrayBase_hkaSkeleton_Partition_copyFromArray
-
-// @f4 0x141649ae0
-namespace ns_hkArrayBase_hkStringPtr_copyFromArray {
-// Allocator interface used by the array below.
-class IMemoryAllocator {
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void* Allocate(uint32_t* size);
-    virtual void Free(void* data, uint32_t size);
-    virtual void* Reallocate(void* data, uint32_t oldSize, uint32_t* size);
-};
-
-// Status returned by the array growth helper.
-struct ArrayResult {
-    ArrayResult() : failed(0) {}
-    int32_t failed;
-};
-
-struct ArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacity;
-};
-
-ArrayResult hkArrayUtil_reserve(IMemoryAllocator* allocator, ArrayStorage* array, int32_t capacity, int32_t itemSize);
-
-// Reference-counted string handle; the low bit of the stored pointer is a tag.
-// The out-of-line bodies live at the FUN_ addresses below.
-struct StringHandle {
-    StringHandle(const StringHandle& other) { hkStringPtr_ctor_hkStringPtr(other); }
-    ~StringHandle() { hkStringPtr_dtor(); }
-    StringHandle& operator=(const StringHandle& other) { return hkStringPtr_operator_assign_hkStringPtr(other); }
-
-    StringHandle* hkStringPtr_ctor_hkStringPtr(const StringHandle& other);
-    void hkStringPtr_dtor();
-    StringHandle& hkStringPtr_operator_assign_hkStringPtr(const StringHandle& other);
-
-    void* data;
-};
-
-template <class T>
-void DestroyRange(T* items, int32_t count)
-{
-    for (int32_t i = count - 1; i >= 0; --i) {
-        items[i].~T();
-    }
-}
-
-template <class T>
-void AssignRange(T* dst, const T* src, int32_t count)
-{
-    for (int32_t i = 0; i < count; ++i) {
-        dst[i] = src[i];
-    }
-}
-
-template <class T>
-void CopyConstructRange(T* dst, const T* src, int32_t count)
-{
-    for (int32_t i = 0; i < count; ++i) {
-        new (&dst[i]) T(src[i]);
-    }
-}
-
-// Array whose capacity carries flags in its top bits.
-template <class T>
-struct FlaggedArray {
-    int32_t GetCapacity() const { return storage.capacity & 0x3FFFFFFF; }
-    T* GetData() const { return static_cast<T*>(storage.data); }
-
-    void Reserve(IMemoryAllocator* allocator, int32_t count)
-    {
-        int32_t current = GetCapacity();
-        if (current < count) {
-            int32_t grown = current * 2;
-            hkArrayUtil_reserve(allocator, &storage, count < grown ? grown : count, sizeof(T));
-        }
-    }
-
-    ArrayStorage storage;
-};
-
-struct StringHandleArray : FlaggedArray<StringHandle> {
-    StringHandleArray& hkArrayBase_hkStringPtr_copyFromArray(IMemoryAllocator* allocator, const StringHandleArray& other);
-};
-
-StringHandleArray& StringHandleArray::hkArrayBase_hkStringPtr_copyFromArray(IMemoryAllocator* allocator, const StringHandleArray& other)
-{
-    int32_t newSize = other.storage.size;
-    int32_t oldSize = storage.size;
-    int32_t common = newSize > oldSize ? oldSize : newSize;
-    Reserve(allocator, newSize);
-    StringHandle* tail = GetData() + newSize;
-    DestroyRange(tail, oldSize - newSize);
-    AssignRange(GetData(), other.GetData(), common);
-    const StringHandle* src = other.GetData() + common;
-    StringHandle* dst = GetData() + common;
-    CopyConstructRange(dst, src, newSize - common);
-    storage.size = newSize;
-    return *this;
-}
-}   // namespace ns_hkArrayBase_hkStringPtr_copyFromArray
-
-// @f4 0x141649bf0
-namespace ns_hkArrayBase_hkaBone_copyFromArray {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-    virtual void blockFree(void* p, int32_t numBytes) = 0;
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int32_t numBytes) = 0;
-};
-
-struct hkResult {
-    int32_t m_enum;
-    hkResult() {}
-};
-
-struct hkArrayUtil {
-    static hkResult __cdecl _reserve(hkMemoryAllocator& a, void* array, int32_t reqElem, int32_t sizeElem);
-};
-
-class hkStringPtr {
-public:
-    const char* m_stringAndFlag;
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& other);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& other);
-};
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
-class hkaBone {
-public:
-    hkStringPtr m_name;
-    uint8_t m_lockTranslation;
-    __forceinline hkaBone(const hkaBone& other) { *this = other; }
-    __forceinline hkaBone& operator=(const hkaBone& other)
-    {
-        if (this != &other) {
-            m_name = other.m_name;
-            m_lockTranslation = other.m_lockTranslation;
-        }
-        return *this;
-    }
-};
-
-// src: PC_PDB_2019 0x141649bf0
-template <>
-hkArrayBase<hkaBone>&
-hkArrayBase<hkaBone>::copyFromArray(
-    hkMemoryAllocator& a,
-    const hkArrayBase<hkaBone>& other,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = other.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(a, this, nextCap, sizeof(hkaBone));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, other.m_data, common);
-    construct(m_data + common, other.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
-}   // namespace ns_hkArrayBase_hkaBone_copyFromArray
+}   // namespace ns_GraphPhysicsStepListener_dtor

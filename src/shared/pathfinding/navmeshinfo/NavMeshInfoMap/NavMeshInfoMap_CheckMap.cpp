@@ -428,7 +428,7 @@ public:
     const BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>* FindNavMeshInfoForCellKey(TESWorldSpace* worldSpace, int cellKey);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern BSNavmeshInfoMap* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 inline BSNavmeshInfoMap* QNavmeshInfoMap() { return BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS; }
@@ -436,13 +436,13 @@ inline BSNavmeshInfoMap* QNavmeshInfoMap() { return BSTSingletonExplicit_BSNavme
 class NavMeshMemoryContext
 {
 public:
-    explicit NavMeshMemoryContext(unsigned int context) : previousContext(etMemContextS_2)
+    explicit NavMeshMemoryContext(unsigned int context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
     ~NavMeshMemoryContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:

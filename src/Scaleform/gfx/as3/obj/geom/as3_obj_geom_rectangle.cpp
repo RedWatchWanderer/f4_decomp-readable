@@ -11,7 +11,7 @@
 #include <string.h>
 
 // @f4 0x1423bd4b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
 struct RefObject
 {
     uint64_t unk00;
@@ -56,10 +56,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_635;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_159;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -70,7 +70,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -81,7 +81,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All(void* unused, Context* c
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_635(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_159, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -89,15 +89,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All(void* unused, Context* c
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11
 
 // @f4 0x1423bd560
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -133,7 +133,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_660;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -151,18 +151,18 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_660)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4
 
 // @f4 0x1423bd5d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_3 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_657)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_175;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7 {
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7)(void* target, void* slot);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* target, void* slot);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct RefObject {
@@ -203,22 +203,22 @@ struct Frame {
     RefObject* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_2(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7(void* owner, SceneObject* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
     ++frame.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_657(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_part_175, &frame.ref);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7_at_8, &frame.ref);
     if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(frame.target, &frame.ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
     frame.ref->Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7
 
 // @f4 0x1423bd640
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_19 {
 struct AS3Value {
     uint32_t Flags;
     uint32_t unk04;
@@ -241,7 +241,7 @@ struct ThunkInfo {
     void* obj;
 };
 
-struct VM_1423bd640 {
+struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -251,19 +251,19 @@ struct MemberFnPtr {
     int32_t adj;
 };
 
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_25;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19;
 
 struct UnboxArgV0 {
-    VM_1423bd640* vm;
+    LocalVM* vm;
     AS3Value* result;
 
-    UnboxArgV0(VM_1423bd640& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(VM_1423bd640& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -275,7 +275,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(VM_1423bd640& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.ExceptionThrown && argc > 1) {
             CheckResult cr;
@@ -287,7 +287,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(VM_1423bd640& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.ExceptionThrown && argc > 2) {
             CheckResult cr;
@@ -297,9 +297,9 @@ struct UnboxArgV3 : public UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1423bd640
-void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All(
+void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_19(
     const void*,
-    VM_1423bd640& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     AS3Value& result,
     uint32_t argc,
@@ -311,14 +311,14 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All(
     double d1 = Scaleform_GFx_NumberUtil_NaN();
     UnboxArgV3 args(vm, result, argc, argv, d1, d2, d3);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_25.adj;
-        Scaleform_GFx_AS3_ThunkFunc3_Method_25.fn(self, *args.result, args.v1, args.v2, args.v3);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19.adj;
+        Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_19.fn(self, *args.result, args.v1, args.v2, args.v3);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_19
 
 // @f4 0x1423bd8b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -337,11 +337,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_133;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_445)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -353,10 +353,10 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All(void* first, Object* obj
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_445(Scaleform_GFx_AS3_ThunkFunc1_Method_part_133 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5
 
 // @f4 0x1423bd940
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits {
@@ -442,7 +442,7 @@ MovieInstance* MovieInstance::Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeC
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits
 
 // @f4 0x1423bda20
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_20 {
 struct AS3Value {
     uint32_t Flags;
     uint32_t unk04;
@@ -465,7 +465,7 @@ struct ThunkInfo {
     void* obj;
 };
 
-struct VM_1423bda20 {
+struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -475,19 +475,19 @@ struct MemberFnPtr {
     int32_t adj;
 };
 
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_26;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20;
 
 struct UnboxArgV0 {
-    VM_1423bda20* vm;
+    LocalVM* vm;
     AS3Value* result;
 
-    UnboxArgV0(VM_1423bda20& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(VM_1423bda20& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -499,7 +499,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(VM_1423bda20& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.ExceptionThrown && argc > 1) {
             CheckResult cr;
@@ -511,7 +511,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(VM_1423bda20& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.ExceptionThrown && argc > 2) {
             CheckResult cr;
@@ -521,9 +521,9 @@ struct UnboxArgV3 : public UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1423bda20
-void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_2(
+void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_20(
     const void*,
-    VM_1423bda20& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     AS3Value& result,
     uint32_t argc,
@@ -535,14 +535,14 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_2(
     double d1 = Scaleform_GFx_NumberUtil_NaN();
     UnboxArgV3 args(vm, result, argc, argv, d1, d2, d3);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_26.adj;
-        Scaleform_GFx_AS3_ThunkFunc3_Method_26.fn(self, *args.result, args.v1, args.v2, args.v3);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20.adj;
+        Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_20.fn(self, *args.result, args.v1, args.v2, args.v3);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_20
 
 // @f4 0x1423bdb50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -578,7 +578,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_661;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -596,14 +596,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_661)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6
 
 // @f4 0x1423bdc70
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -622,11 +622,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_134;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_446)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_3(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -638,13 +638,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_3(void* first, Object* o
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_446(Scaleform_GFx_AS3_ThunkFunc1_Method_part_134 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7
 
 // @f4 0x1423bdf10
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_5 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point {
 struct RefObject
 {
     uint64_t unk00;
@@ -689,10 +689,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_662;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_177;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -703,7 +703,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_3(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -714,7 +714,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_3(void* unused, Context*
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_662(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_177, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -722,15 +722,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_3(void* unused, Context*
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point
 
 // @f4 0x1423be2d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_23 {
 struct Object
 {
     uint8_t unknown000[0xa8];
@@ -757,25 +757,25 @@ struct Aux
     uint64_t unknown008;
 };
 
-void Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_4(Result* result, Object* object, uint64_t value, int32_t count, uint64_t extra, Aux* aux);
+void Scaleform_GFx_AS3_UnboxArgV2_ctor_Vector_double(Result* result, Object* object, uint64_t value, int32_t count, uint64_t extra, Aux* aux);
 
-extern int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_part_107;
-extern void (*Scaleform_GFx_AS3_ThunkFunc2_Method_188)(uint8_t*, uint64_t, uint64_t, uint64_t);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23)(uint8_t*, uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All(void* context, Object* object, Source* source, uint64_t value, int32_t count, uint64_t extra)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D(void* context, Object* object, Source* source, uint64_t value, int32_t count, uint64_t extra)
 {
     uint8_t* data = source->unknown010;
     Result result;
     Aux aux = {};
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_4(&result, object, value, count, extra, &aux);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_Vector_double(&result, object, value, count, extra, &aux);
     if (object->unknown0a8 != 0)
         return;
-    Scaleform_GFx_AS3_ThunkFunc2_Method_188(data + Scaleform_GFx_AS3_ThunkFunc2_Method_part_107, result.unknown008, result.unknown010, result.unknown018);
+    Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23(data + Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix3D_23_at_8, result.unknown008, result.unknown010, result.unknown018);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_23
 
 // @f4 0x1423be400
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_6 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_10 {
 struct NumericCallContext;
 struct NumericCallArguments {
     void* values;
@@ -795,8 +795,8 @@ struct NumericCallResult {
 };
 
 extern double Scaleform_GFx_NumberUtil_NaN();
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_663)(void* receiver, double* value);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_178;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10)(void* receiver, double* value);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10_at_8;
 
 struct NumericInvocation {
     NumericCallContext* context;
@@ -813,7 +813,7 @@ void InvokeBoundNumericValue(void* environment, NumericCallContext* context,
     (void)environment;
     void* receiver = arguments->receiver;
     NumericInvocation invocation(context, output);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_663(static_cast<char*>(receiver) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_178, &invocation.value);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10(static_cast<char*>(receiver) + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10_at_8, &invocation.value);
     if (!reinterpret_cast<const uint8_t*>(invocation.context)[0xa8]) {
         NumericCallResult* result = invocation.output;
         NumericPayload payload;
@@ -822,21 +822,21 @@ void InvokeBoundNumericValue(void* environment, NumericCallContext* context,
         result->payload = payload;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_6
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_10
 
 // @f4 0x1423be470
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_7 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_167;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_646)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_4(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_646(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_167, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_7
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24
 
 // @f4 0x1423be5f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_9 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -855,11 +855,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_136;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_448)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_6(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -871,24 +871,24 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_6(void* first, Object* o
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_448(Scaleform_GFx_AS3_ThunkFunc1_Method_part_136 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_9
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11
 
 // @f4 0x1423be680
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_8 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_160;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_636)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_5(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_636(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_160, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_8
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18
 
 // @f4 0x1423be6a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_9 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point {
 struct RefObject
 {
     uint64_t unk00;
@@ -933,10 +933,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_664;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_179;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -947,7 +947,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_6(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -958,7 +958,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_6(void* unused, Context*
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_664(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_179, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -966,15 +966,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_6(void* unused, Context*
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_9
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point
 
 // @f4 0x1423be750
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_10 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -1010,7 +1010,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_637;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -1028,25 +1028,25 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_637)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_10
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19
 
 // @f4 0x1423be930
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_11 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_161;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_638)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_7(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_638(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_161, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_11
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20
 
 // @f4 0x1423be950
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_12 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14 {
 struct RefObject
 {
     uint64_t unk00;
@@ -1091,10 +1091,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_665;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_180;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -1105,7 +1105,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_8(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -1116,7 +1116,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_8(void* unused, Context*
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_665(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_180, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -1124,15 +1124,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_8(void* unused, Context*
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_12
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14
 
 // @f4 0x1423beb70
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_11 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -1151,11 +1151,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_113;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_423)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_8(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -1167,10 +1167,10 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_8(void* first, Object* o
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_423(Scaleform_GFx_AS3_ThunkFunc1_Method_part_113 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_11
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21
 
 // @f4 0x1423befe0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_MakeClassTraits {
@@ -1350,11 +1350,11 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits(Constru
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits
 
 // @f4 0x1423bf2a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_13 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_639)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_162;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23 {
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23)(void* target, void* slot);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* target, void* slot);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct RefObject {
@@ -1395,22 +1395,22 @@ struct Frame {
     RefObject* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_9(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, SceneObject* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
     ++frame.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_639(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_part_162, &frame.ref);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23_at_8, &frame.ref);
     if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(frame.target, &frame.ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
     frame.ref->Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_13
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23
 
 // @f4 0x1423bf310
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_14 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17 {
 // Bound native method taking one handle argument; the target object derives from two bases, so the stored member
 // pointer carries a this adjustment.
 struct NativeBaseA
@@ -1427,7 +1427,7 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc1_Method_451)(bool& result, uint64_t handle);
+extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(bool& result, uint64_t handle);
 
 struct CallState
 {
@@ -1516,7 +1516,7 @@ struct CallContext
     uint64_t handle;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_9(void* self, CallState* state, CallArgs* args, ResultSlot* out,
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17(void* self, CallState* state, CallArgs* args, ResultSlot* out,
                    uint32_t argCount, void* extra)
 {
     NativeTarget* target = args->target;
@@ -1528,7 +1528,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_9(void* self, CallState*
         context.handle = arg.handle;
     }
     if (!state->failed)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_451)(context.result, context.handle);
+        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(context.result, context.handle);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -1537,7 +1537,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_9(void* self, CallState*
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_14
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17
 
 // @f4 0x1423bf4f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_MakeClassTraits {
@@ -1643,7 +1643,7 @@ Pickable<ClassTraits::fl_geom::PerspectiveProjection> ClassTraits::fl_geom::Pers
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_MakeClassTraits
 
 // @f4 0x1423bf5d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_14 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_0_ColorTransform {
 struct RefObject
 {
     uint64_t unk00;
@@ -1688,10 +1688,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_669;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_183;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -1702,7 +1702,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_10(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_ColorTransform(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -1713,7 +1713,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_10(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_669(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_183, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -1721,15 +1721,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_10(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_14
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_0_ColorTransform
 
 // @f4 0x1423bf680
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_7 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19 {
 struct CallContext;
 
 struct Machine
@@ -1761,13 +1761,13 @@ struct CallArguments
     double second;
 };
 
-extern int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_part_108;
-extern void (*Scaleform_GFx_AS3_ThunkFunc2_Method_194)(void* object, CallContext* context, double first, double second);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19)(void* object, CallContext* context, double first, double second);
 
 double Scaleform_GFx_NumberUtil_NaN();
 bool* Scaleform_GFx_AS3_Value_Convert2Number(const Value* value, bool* converted, double* result);
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_2(void* binding, Machine* machine, const ObjectValue* receiver, CallContext* context,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19(void* binding, Machine* machine, const ObjectValue* receiver, CallContext* context,
                    uint32_t argumentCount, const Value* values)
 {
     uint8_t* object = receiver->object;
@@ -1793,20 +1793,20 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_2(void* binding, Machine
             defaultSecond = arguments.second;
         }
         if (!machine->parsing)
-            Scaleform_GFx_AS3_ThunkFunc2_Method_194(object + Scaleform_GFx_AS3_ThunkFunc2_Method_part_108, arguments.context, arguments.first, defaultSecond);
+            Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19(object + Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_19_at_8, arguments.context, arguments.first, defaultSecond);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_7
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19
 
 // @f4 0x1423bf800
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_17 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point {
 extern "C" void Scaleform_GFx_AS3_Impl_CoerceInternal(void* manager, void* table, void* out, void* arg);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* handle);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void* handle);
 
 extern "C" char Scaleform_GFx_AS3_fl_geom_PointTI[];
-extern "C" int Scaleform_GFx_AS3_ThunkFunc1_Method_part_138;
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_453)(void*, void*, void*);
+extern "C" int Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point_at_8;
+extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point)(void*, void*, void*);
 
 // A value handle filled by the lookup: a type tag followed by object pointers.  src: layout of the released handle
 struct Handle {
@@ -1831,7 +1831,7 @@ struct Holder {
 };
 
 // Looks up a handle, releases it when required, then dispatches to the callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_11(void* unused, Manager* manager, Holder* holder, void* arg4,
+void Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point(void* unused, Manager* manager, Holder* holder, void* arg4,
                    uint32_t count, void* arg6)
 {
     void* base = holder->tableBase;
@@ -1852,12 +1852,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_11(void* unused, Manager
         }
     }
     if (manager->dispatchFlag == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_453((char*)base + Scaleform_GFx_AS3_ThunkFunc1_Method_part_138, arg4, payload);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point((char*)base + Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point_at_8, arg4, payload);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_17
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point
 
 // @f4 0x1423bf8b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_15 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point {
 struct ScriptObject
 {
     const void* dispatch;
@@ -1921,28 +1921,28 @@ struct ScriptCallbackState
     ScriptReference result;
 };
 
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_651)(void* receiver, ScriptReference* result);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_172;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point)(void* receiver, ScriptReference* result);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(ResultReceiver* receiver, ScriptObject* object);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ResultReceiver* receiver, ScriptObject* object);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_11(void* unusedContext, LoadState* load, const ScriptSource* source, ResultReceiver* receiver)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point(void* unusedContext, LoadState* load, const ScriptSource* source, ResultReceiver* receiver)
 {
     ScriptCallbackState callback = { load, receiver, { 0 } };
-    Scaleform_GFx_AS3_ThunkFunc0_Method_651(source->object + Scaleform_GFx_AS3_ThunkFunc0_Method_part_172, &callback.result);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point(source->object + Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point_at_8, &callback.result);
     if (!callback.load->cancelled)
     {
         ResultReceiver* destination = callback.receiver;
         ScriptReference result = callback.result.Copy();
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(destination, result.object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(destination, result.object);
         result.Release();
     }
     callback.result.Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_15
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point
 
 // @f4 0x1423bf960
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_16 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_2_ColorTransform {
 struct RefObject
 {
     uint64_t unk00;
@@ -1987,10 +1987,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_670;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_184;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -2001,7 +2001,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_12(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_2_ColorTransform(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -2012,7 +2012,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_12(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_670(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_184, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -2020,15 +2020,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_12(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_16
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_2_ColorTransform
 
 // @f4 0x1423bfc00
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_17 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix {
 struct RefObject
 {
     uint64_t unk00;
@@ -2073,10 +2073,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_671;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_185;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -2087,7 +2087,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_13(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -2098,7 +2098,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_13(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_671(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_185, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -2106,15 +2106,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_13(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_17
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix
 
 // @f4 0x1423bfda0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_18 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_PerspectiveProjection {
 class __multiple_inheritance Listener;
 
 struct MovieContext
@@ -2152,9 +2152,9 @@ struct CallbackArguments
 };
 
 double Scaleform_GFx_NumberUtil_NaN();
-extern void (Listener::*Scaleform_GFx_AS3_ThunkFunc0_Method_652)(double*);
+extern void (Listener::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection)(double*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_14(void* handler, MovieContext* context, const CallbackTarget* target,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_double(void* handler, MovieContext* context, const CallbackTarget* target,
                   ActionValue* result)
 {
     Listener* listener = target->listener;
@@ -2163,7 +2163,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_14(void* handler, MovieC
     callback.result.value = result;
     callback.number = Scaleform_GFx_NumberUtil_NaN();
 
-    (listener->*Scaleform_GFx_AS3_ThunkFunc0_Method_652)(&callback.number);
+    (listener->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection)(&callback.number);
     if (!callback.context->blockCallbacks)
     {
         ActionValue* value = callback.result.value;
@@ -2173,10 +2173,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_14(void* handler, MovieC
         value->auxiliary = callback.result.storage;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_18
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_PerspectiveProjection
 
 // @f4 0x1423bfe10
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_19 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix {
 struct RefObject
 {
     uint64_t unk00;
@@ -2221,10 +2221,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_672;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_186;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -2235,7 +2235,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_15(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -2246,7 +2246,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_15(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_672(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_186, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -2254,15 +2254,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_15(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_19
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix
 
 // @f4 0x1423bfec0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_20 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23 {
 // Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
 struct NativeBaseA
 {
@@ -2278,7 +2278,7 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_666)(bool& result);
+extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(bool& result);
 
 struct CallState
 {
@@ -2337,10 +2337,10 @@ struct CallContext
     bool result;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_16(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23(void* self, CallState* state, CallArgs* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_666)(context.result);
+    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -2349,10 +2349,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_16(void* self, CallState
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_20
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23
 
 // @f4 0x1423bff30
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_21 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_3 {
 // The object whose flag decides whether the value is passed on.  src: reasoned
 // name (call site; flag byte at +0xA8)
 struct SampleTarget {
@@ -2371,8 +2371,8 @@ extern "C" double Scaleform_GFx_NumberUtil_NaN(void* a, void* b, void* c, void* 
 extern "C" void* Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* value);
 
 // Function hook used for the sampled value, with its base offset next to it.
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_437)(intptr_t address, void* userData, double value);
-extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_part_126;
+extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3)(intptr_t address, void* userData, double value);
+extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3_at_8;
 
 // Samples a value and passes it to the engine hook when the target has not
 // disabled sampling.  src: reasoned name (call site; hook pair in .data)
@@ -2392,12 +2392,12 @@ void Sample_InvokeHook(void* owner, SampleTarget* target, SampleRecord* record,
     if (count > 0)
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &call.value);
     if (target->enabled == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_437(offset + Scaleform_GFx_AS3_ThunkFunc1_Method_part_126, call.userData, call.value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3(offset + Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3_at_8, call.userData, call.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_21
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_3
 
 // @f4 0x1423bffc0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_21 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix {
 struct RefObject
 {
     uint64_t unk00;
@@ -2442,10 +2442,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_647;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_168;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -2456,7 +2456,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_17(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -2467,7 +2467,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_17(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_647(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_168, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -2475,15 +2475,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_17(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_21
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix
 
 // @f4 0x1423c0120
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_8 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24 {
 // The result of a value conversion (a class with a constructor, so it is returned through a hidden pointer).
 class CheckResult {
 public:
@@ -2520,7 +2520,7 @@ struct Instance : InstanceBase, InstanceInterface {
 
 double Scaleform_GFx_NumberUtil_NaN();
 
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_195)(Value& result, double a0, double a1);
+extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24)(Value& result, double a0, double a1);
 
 struct DefaultArgs {
     DefaultArgs(double first, double second) : a0(first), a1(second) {}
@@ -2556,17 +2556,17 @@ struct UnboxArgs2 : UnboxArgs1 {
 
 // Native method thunk taking two Numbers: unboxes the arguments (NaN when missing) and, unless the VM has a pending
 // exception, calls the bound method with the result value and both numbers.
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_3(const ThunkInfo& info, VM& vm, const Value& self, Value& result, unsigned argc, const Value* argv)
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24(const ThunkInfo& info, VM& vm, const Value& self, Value& result, unsigned argc, const Value* argv)
 {
     Instance* object = static_cast<Instance*>(self.object);
     UnboxArgs2 args(vm, result, argc, argv, DefaultArgs(Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN()));
     if (!vm.IsException())
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_195)(args.result, args.a0, args.a1);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Rectangle_24)(args.result, args.a0, args.a1);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_8
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24
 
 // @f4 0x1423c01f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_22 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -2602,7 +2602,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_653;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -2620,14 +2620,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_653)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_22
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4
 
 // @f4 0x1423c0310
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_23 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -2663,7 +2663,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_640;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -2681,14 +2681,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_640)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_23
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D
 
 // @f4 0x1423c0380
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_24 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D {
 struct RefObject
 {
     uint64_t unk00;
@@ -2733,10 +2733,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_673;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_187;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -2747,7 +2747,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_18(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -2758,7 +2758,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_18(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_673(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_187, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -2766,12 +2766,12 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_18(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_24
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D
 
 // @f4 0x1423c04e0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_MakeClassTraits {
@@ -2877,7 +2877,7 @@ Pickable<ClassTraits::fl_geom::Vector3D> ClassTraits::fl_geom::Vector3D::MakeCla
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_MakeClassTraits
 
 // @f4 0x1423c05c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_25 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -2896,11 +2896,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_127;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_438)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_17(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -2912,13 +2912,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_17(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_438(Scaleform_GFx_AS3_ThunkFunc1_Method_part_127 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5(Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_25
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5
 
 // @f4 0x1423c0650
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_25 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D {
 struct RefObject
 {
     uint64_t unk00;
@@ -2963,10 +2963,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_641;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_163;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -2977,7 +2977,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_19(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -2988,7 +2988,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_19(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_641(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_163, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -2996,21 +2996,21 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_19(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_25
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D
 
 // @f4 0x1423c07b0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct CheckResult { bool result; };
 struct Value;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 
-struct VU_1423c07b0 {
+struct LocalVU {
     union {
         bool vbool;
         int32_t vint;
@@ -3028,11 +3028,11 @@ struct Value {
     uint32_t flags;
     uint32_t unk04;
     void* bonus;
-    VU_1423c07b0 value;
+    LocalVU value;
 
 };
 
-struct VM_1423c07b0 {
+struct LocalVM {
     uint8_t unk00[0xA8];
     bool handleException;
 };
@@ -3042,19 +3042,19 @@ struct BaseB { uint64_t b; };
 struct Target : BaseA, BaseB {};
 
 typedef void (Target::*MethodPtr)(Value&, double, double, double, double, double);
-extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_6;
+extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2;
 
 struct UnboxBase {
-    VM_1423c07b0* vm;
+    LocalVM* vm;
     Value* result;
 
-    __forceinline UnboxBase(VM_1423c07b0& v, Value& res)
+    __forceinline UnboxBase(LocalVM& v, Value& res)
         : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(VM_1423c07b0& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -3064,7 +3064,7 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     double a2;
 
-    __forceinline UnboxArgV2(VM_1423c07b0& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
+    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
         if (!v.handleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &cr, a2);
@@ -3074,7 +3074,7 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     double a3;
 
-    __forceinline UnboxArgV3(VM_1423c07b0& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, double d3)
+    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, double d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
         if (!v.handleException && argc > 2) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[2], &cr, a3);
@@ -3084,7 +3084,7 @@ struct UnboxArgV3 : UnboxArgV2 {
 struct UnboxArgV4 : UnboxArgV3 {
     double a4;
 
-    __forceinline UnboxArgV4(VM_1423c07b0& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, double d3, double d4)
+    __forceinline UnboxArgV4(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, double d3, double d4)
         : UnboxArgV3(v, res, argc, argv, d1, d2, d3), a4(d4) {
         if (!v.handleException && argc > 3) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[3], &cr, a4);
@@ -3094,7 +3094,7 @@ struct UnboxArgV4 : UnboxArgV3 {
 struct UnboxArgV5 : UnboxArgV4 {
     double a5;
 
-    __forceinline UnboxArgV5(VM_1423c07b0& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, double d3, double d4, double d5)
+    __forceinline UnboxArgV5(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, double d3, double d4, double d5)
         : UnboxArgV4(v, res, argc, argv, d1, d2, d3, d4), a5(d5) {
         if (!v.handleException && argc > 4) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[4], &cr, a5);
@@ -3105,32 +3105,32 @@ struct UnboxArgV5 : UnboxArgV4 {
 struct ThunkInfo {};
 
 struct ThunkFunc5 {
-    static void Func(const ThunkInfo& ti, VM_1423c07b0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423c07b0
-void ThunkFunc5::Func(const ThunkInfo& ti, VM_1423c07b0& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc5::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV5 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), 0.0, 0.0, 0.0);
     if (!vm.handleException) {
-        (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_6)(*args.result, args.a1, args.a2, args.a3, args.a4, args.a5);
+        (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_2)(*args.result, args.a1, args.a2, args.a3, args.a4, args.a5);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2
 
 // @f4 0x1423c0940
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_26 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_181;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_667)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_20(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_667(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_181, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_26
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26
 
 // @f4 0x1423c0960
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_27 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D {
 struct RefObject
 {
     uint64_t unk00;
@@ -3175,10 +3175,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_654;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_173;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -3189,7 +3189,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_21(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -3200,7 +3200,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_21(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_654(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_173, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -3208,15 +3208,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_21(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_27
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D
 
 // @f4 0x1423c0ac0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_28 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection {
 struct RefObject
 {
     uint64_t unk00;
@@ -3261,10 +3261,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_674;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_188;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -3275,7 +3275,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_22(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -3286,7 +3286,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_22(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_674(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_188, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -3294,19 +3294,19 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_22(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_28
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection
 
 // @f4 0x1423c0b70
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_29 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_668)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_182;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27 {
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27)(void* target, void* slot);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* target, void* slot);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct RefObject {
@@ -3347,22 +3347,22 @@ struct Frame {
     RefObject* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_23(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27(void* owner, SceneObject* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
     ++frame.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_668(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_part_182, &frame.ref);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27_at_8, &frame.ref);
     if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(frame.target, &frame.ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
     frame.ref->Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_29
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27
 
 // @f4 0x1423c0be0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_3 {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -3398,7 +3398,7 @@ struct VM {
 using namespace Scaleform::GFx::AS3;
 
 extern double Scaleform_GFx_NumberUtil_NaN();
-extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc5_Method_7)(Value&, double, double, double, double, double);
+extern void (Instance::*Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3)(Value&, double, double, double, double, double);
 
 // src: reasoned from converting up to five numeric arguments and invoking the bound method.
 void InvokeFiveNumberThunk(const ThunkInfo&, VM& vm, const Value& receiver, Value& result,
@@ -3438,14 +3438,14 @@ void InvokeFiveNumberThunk(const ThunkInfo&, VM& vm, const Value& receiver, Valu
         if (supplied > 4)
             values[4].Scaleform_GFx_AS3_Value_Convert2Number(args.fifth);
         if (!vm.handlingException)
-            (instance->*Scaleform_GFx_AS3_ThunkFunc5_Method_7)(*args.result, args.first, args.second, args.third,
+            (instance->*Scaleform_GFx_AS3_ThunkFunc5_Method_Matrix_3)(*args.result, args.first, args.second, args.third,
                                      args.fourth, args.fifth);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_3
 
 // @f4 0x1423c0d70
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_30 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double {
 struct RefObject
 {
     uint64_t unk00;
@@ -3490,10 +3490,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_642;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_164;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -3504,7 +3504,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_24(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -3515,7 +3515,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_24(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_642(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_164, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -3523,15 +3523,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_24(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_30
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double
 
 // @f4 0x1423c1200
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_31 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle {
 struct RefObject
 {
     uint64_t unk00;
@@ -3576,10 +3576,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_675;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_189;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -3590,7 +3590,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_25(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -3601,7 +3601,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_25(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_675(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_189, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -3609,37 +3609,37 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_25(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_31
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle
 
 // @f4 0x1423c1370
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_32 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_169;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_648)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_26(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_648(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_169, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_32
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5
 
 // @f4 0x1423c1640
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_33 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_170;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_649)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_27(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_649(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_170, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_33
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6
 
 // @f4 0x1423c17c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_34 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7 {
 struct Obj {
     char pad[0xa8];
     uint8_t disabled;
@@ -3658,10 +3658,10 @@ struct Args {
 
 extern double Scaleform_GFx_NumberUtil_NaN(void* a);
 extern void Scaleform_GFx_AS3_Value_Convert2Number(void* ctx, uint32_t* count, double* value);
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_434)(int64_t index, void* key, double value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_123;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7)(int64_t index, void* key, double value);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7_at_8;
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_23(void* a, Obj* self, Rec* rec, void* key, uint32_t count, void* ctx) {
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7(void* a, Obj* self, Rec* rec, void* key, uint32_t count, void* ctx) {
     int64_t index = rec->index;
     Args args;
     args.value = Scaleform_GFx_NumberUtil_NaN(a);
@@ -3671,13 +3671,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_23(void* a, Obj* self, R
         Scaleform_GFx_AS3_Value_Convert2Number(ctx, &count, &args.value);
     }
     if (!self->disabled) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_434(Scaleform_GFx_AS3_ThunkFunc1_Method_part_123 + index, args.key, args.value);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7_at_8 + index, args.key, args.value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_34
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7
 
 // @f4 0x1423c1850
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_7 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_7 {
 struct AS3Value {
     uint32_t Flags;
     uint32_t unk04;
@@ -3700,7 +3700,7 @@ struct ThunkInfo {
     void* obj;
 };
 
-struct VM_1423c1850 {
+struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -3710,19 +3710,19 @@ struct MemberFnPtr {
     int32_t adj;
 };
 
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_20;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7;
 
 struct UnboxArgV0 {
-    VM_1423c1850* vm;
+    LocalVM* vm;
     AS3Value* result;
 
-    UnboxArgV0(VM_1423c1850& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(VM_1423c1850& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -3734,7 +3734,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(VM_1423c1850& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.ExceptionThrown && argc > 1) {
             CheckResult cr;
@@ -3746,7 +3746,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(VM_1423c1850& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.ExceptionThrown && argc > 2) {
             CheckResult cr;
@@ -3756,9 +3756,9 @@ struct UnboxArgV3 : public UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1423c1850
-void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_3(
+void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_7(
     const void*,
-    VM_1423c1850& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     AS3Value& result,
     uint32_t argc,
@@ -3770,17 +3770,17 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_3(
     double d1 = Scaleform_GFx_NumberUtil_NaN();
     UnboxArgV3 args(vm, result, argc, argv, d1, d2, d3);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_20.adj;
-        Scaleform_GFx_AS3_ThunkFunc3_Method_20.fn(self, *args.result, args.v1, args.v2, args.v3);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7.adj;
+        Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7.fn(self, *args.result, args.v1, args.v2, args.v3);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_7
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_7
 
 // @f4 0x1423c1980
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_11 {
-// Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_4: the script-side entry of a native method that takes two numbers: reads the first two arguments as
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8 {
+// Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8: the script-side entry of a native method that takes two numbers: reads the first two arguments as
 // numbers (Scaleform_GFx_NumberUtil_NaN's value for each that is missing), stopping once the call has raised an exception, and
-// unless it has, calls the method held in Scaleform_GFx_AS3_ThunkFunc2_Method_189 on the target object. Written after the Scaleform GFx source
+// unless it has, calls the method held in Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8 on the target object. Written after the Scaleform GFx source
 // (private reference); every type is a private stand-in with names of our own.
 
 class __multiple_inheritance ScriptObject;
@@ -3808,7 +3808,7 @@ struct ScriptMachine
 
 struct CallInfo;
 
-extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_189)(ScriptValue& result, double first, double second);
+extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8)(ScriptValue& result, double first, double second);
 
 double Scaleform_GFx_NumberUtil_NaN();
 
@@ -3842,18 +3842,18 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_4(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
                    uint32_t count, const ScriptValue* arguments)
 {
     ScriptObject* object = self.object;
     TwoNumberArguments values(machine, result, count, arguments, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN());
     if (!machine.exceptionPending)
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_189)(values.result, values.first, values.second);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8)(values.result, values.first, values.second);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_11
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8
 
 // @f4 0x1423c1a50
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_8 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_8 {
 struct AS3Value {
     uint32_t Flags;
     uint32_t unk04;
@@ -3876,7 +3876,7 @@ struct ThunkInfo {
     void* obj;
 };
 
-struct VM_1423c1a50 {
+struct LocalVM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -3886,19 +3886,19 @@ struct MemberFnPtr {
     int32_t adj;
 };
 
-extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_21;
+extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8;
 
 struct UnboxArgV0 {
-    VM_1423c1a50* vm;
+    LocalVM* vm;
     AS3Value* result;
 
-    UnboxArgV0(VM_1423c1a50& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(LocalVM& v, AS3Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(VM_1423c1a50& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -3910,7 +3910,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(VM_1423c1a50& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.ExceptionThrown && argc > 1) {
             CheckResult cr;
@@ -3922,7 +3922,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(VM_1423c1a50& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(LocalVM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.ExceptionThrown && argc > 2) {
             CheckResult cr;
@@ -3932,9 +3932,9 @@ struct UnboxArgV3 : public UnboxArgV2 {
 };
 
 // src: PC_PDB_2019 0x1423c1a50
-void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_4(
+void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_8(
     const void*,
-    VM_1423c1a50& vm,
+    LocalVM& vm,
     const ThunkInfo& ti,
     AS3Value& result,
     uint32_t argc,
@@ -3946,18 +3946,18 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_4(
     double d1 = Scaleform_GFx_NumberUtil_NaN();
     UnboxArgV3 args(vm, result, argc, argv, d1, d2, d3);
     if (!vm.ExceptionThrown) {
-        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_21.adj;
-        Scaleform_GFx_AS3_ThunkFunc3_Method_21.fn(self, *args.result, args.v1, args.v2, args.v3);
+        uint8_t* self = static_cast<uint8_t*>(obj) + Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8.adj;
+        Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8.fn(self, *args.result, args.v1, args.v2, args.v3);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_8
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_8
 
 // @f4 0x1423c1b80
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_34 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_650)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_171;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9 {
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9)(void* target, void* slot);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* target, void* slot);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct RefObject {
@@ -3998,22 +3998,22 @@ struct Frame {
     RefObject* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_28(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9(void* owner, SceneObject* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
     ++frame.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_650(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_part_171, &frame.ref);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9_at_8, &frame.ref);
     if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(frame.target, &frame.ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
     frame.ref->Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_34
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9
 
 // @f4 0x1423c1bf0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_35 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -4049,7 +4049,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_629;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -4067,16 +4067,16 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_629)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_35
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D
 
 // @f4 0x1423c1c60
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_36 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_157;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_627)(long long, unsigned int*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_ulong {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong)(long long, unsigned int*);
 
 struct Context {
     unsigned char field_00[0xa8];
@@ -4109,13 +4109,13 @@ struct Lookup {
 };
 
 // Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_29(void* unused, Context* context, Source* source, Record* record)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_ColorTransform(void* unused, Context* context, Source* source, Record* record)
 {
     Lookup lookup;
     lookup.context = context;
     lookup.record = record;
     lookup.code = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_627(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_part_157) + source->offset, &lookup.code);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong_at_8) + source->offset, &lookup.code);
     if (lookup.context->disabled == 0) {
         Record* target = lookup.record;
         unsigned int code = lookup.code;
@@ -4126,7 +4126,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_29(void* unused, Context
         target->value = result;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_36
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_ulong
 
 // @f4 0x1423c1cd0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits {
@@ -4201,7 +4201,7 @@ Handle* Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits(Handle* 
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits
 
 // @f4 0x1423c1db0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_37 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9 {
 struct RefObject
 {
     uint64_t unk00;
@@ -4246,10 +4246,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_643;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_165;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -4260,7 +4260,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_30(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -4271,7 +4271,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_30(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_643(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_165, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -4279,15 +4279,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_30(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_37
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9
 
 // @f4 0x1423c1fa0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_38 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -4323,7 +4323,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_630;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -4341,14 +4341,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_630)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_38
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1
 
 // @f4 0x1423c2130
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_37 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -4367,11 +4367,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_105;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_415)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_24(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -4383,16 +4383,16 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_24(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_415(Scaleform_GFx_AS3_ThunkFunc1_Method_part_105 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_37
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2
 
 // @f4 0x1423c21c0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_12 {
-// Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_5: the script-side entry of a native method that takes two numbers: reads the first two arguments as
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11 {
+// Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11: the script-side entry of a native method that takes two numbers: reads the first two arguments as
 // numbers (Scaleform_GFx_NumberUtil_NaN's value for each that is missing), stopping once the call has raised an exception, and
-// unless it has, calls the method held in Scaleform_GFx_AS3_ThunkFunc2_Method_190 on the target object. Written after the Scaleform GFx source
+// unless it has, calls the method held in Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11 on the target object. Written after the Scaleform GFx source
 // (private reference); every type is a private stand-in with names of our own.
 
 class __multiple_inheritance ScriptObject;
@@ -4420,7 +4420,7 @@ struct ScriptMachine
 
 struct CallInfo;
 
-extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_190)(ScriptValue& result, double first, double second);
+extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11)(ScriptValue& result, double first, double second);
 
 double Scaleform_GFx_NumberUtil_NaN();
 
@@ -4454,18 +4454,18 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_5(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
                    uint32_t count, const ScriptValue* arguments)
 {
     ScriptObject* object = self.object;
     TwoNumberArguments values(machine, result, count, arguments, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN());
     if (!machine.exceptionPending)
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_190)(values.result, values.first, values.second);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11)(values.result, values.first, values.second);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_12
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11
 
 // @f4 0x1423c2290
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_38 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong {
 
 struct ConvertResult
 {
@@ -4494,7 +4494,7 @@ struct Handler : public HandlerBaseA, public HandlerBaseB
 
 typedef void (Handler::*HandlerMethod)(void* data, uint32_t value);
 
-extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_413;
+extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong;
 
 struct Owner
 {
@@ -4536,7 +4536,7 @@ struct CallArgs
     uint32_t value;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_25(void* self, Caller* caller, Owner* owner, void* data, uint32_t argCount, const GFxValue* args)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong(void* self, Caller* caller, Owner* owner, void* data, uint32_t argCount, const GFxValue* args)
 {
     Handler* handler = owner->handler;
     CallArgs call = { caller, data, 0 };
@@ -4546,13 +4546,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_25(void* self, Caller* c
     }
     if (!caller->disabled)
     {
-        (handler->*Scaleform_GFx_AS3_ThunkFunc1_Method_413)(call.data, call.value);
+        (handler->*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong)(call.data, call.value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_38
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong
 
 // @f4 0x1423c2440
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_39 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -4588,7 +4588,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_631;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -4606,11 +4606,11 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_631)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_39
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3
 
 // @f4 0x1423c2560
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits {
@@ -4689,18 +4689,18 @@ Result* Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits(Result* _
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits
 
 // @f4 0x1423c2640
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_40 {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_part_166;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_644)(void*, void*);
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12 {
+extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_31(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12(void* apA, void* apB, char* apC, void* apD)
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_644(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_part_166, apD);
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8, apD);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_40
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12
 
 // @f4 0x1423c2660
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_41 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -4736,7 +4736,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_655;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -4754,14 +4754,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_655)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_41
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0
 
 // @f4 0x1423c26d0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_41 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -4780,11 +4780,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_106;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_416)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_27(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -4796,17 +4796,17 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_27(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_416(Scaleform_GFx_AS3_ThunkFunc1_Method_part_106 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_41
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4
 
 // @f4 0x1423c2760
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_42 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_628)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_158;
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3 {
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3)(void* target, void* slot);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(void* target, void* slot);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
 void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
 
 struct RefObject {
@@ -4847,22 +4847,22 @@ struct Frame {
     RefObject* ref;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_32(void* owner, SceneObject* object, AnimationContext* context, void* target) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3(void* owner, SceneObject* object, AnimationContext* context, void* target) {
     char* anchor = context->anchor;
     Frame frame;
     frame.object = object;
     frame.target = target;
     frame.ref = &frame.object->node->attachment->object;
     ++frame.ref->refCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_628(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_part_158, &frame.ref);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3_at_8, &frame.ref);
     if (!frame.object->visible)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_ASString(frame.target, &frame.ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(frame.target, &frame.ref);
     frame.ref->Release();
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_42
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3
 
 // @f4 0x1423c2910
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_43 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -4898,7 +4898,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_632;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -4916,14 +4916,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_632)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_43
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5
 
 // @f4 0x1423c2980
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_9 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_13_SPtr {
 struct Counted {
     char pad00[0x20];
     uint32_t refBits;
@@ -4965,13 +4965,13 @@ struct Pair {
 
 typedef void (*ApplyFn)(char* where, Counted** object, uint64_t extra0, uint64_t extra1, double stamp);
 
-extern int32_t Scaleform_GFx_AS3_ThunkFunc3_Method_part_3;
-extern ApplyFn Scaleform_GFx_AS3_ThunkFunc3_Method_22;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr_at_8;
+extern ApplyFn Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr;
 
 double Scaleform_GFx_NumberUtil_NaN();
-void Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_5(Result* out, Target* target, void* arg, uint32_t mode, Holder* holder, Pair* pair);
+void Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Matrix3D(Result* out, Target* target, void* arg, uint32_t mode, Holder* holder, Pair* pair);
 void Scaleform_GFx_AS3_Value_Convert2Number(char* slots, Target** target, double* stamp);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* link, Counted* object);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* link, Counted* object);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* object);
 
 inline bool IsPointerTagged(const void* p) { return ((uintptr_t)p & 1) != 0; }
@@ -4984,7 +4984,7 @@ inline void ReleaseRef(Counted* object)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_5(void* context, Target* target, Region* region, void* arg, uint32_t mode, Holder* holder)
+void Scaleform_GFx_AS3_ThunkFunc3_Func_SPtr(void* context, Target* target, Region* region, void* arg, uint32_t mode, Holder* holder)
 {
     char* base = region->base;
     Pair pair = { 0, 0 };
@@ -4992,7 +4992,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_5(void* context, Target*
     frame.now = Scaleform_GFx_NumberUtil_NaN();
     double stamp = frame.now;
     Result& result = frame.result;
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_5(&result, target, arg, mode, holder, &pair);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_SPtr_Matrix3D(&result, target, arg, mode, holder, &pair);
     frame.stamp = stamp;
     if (!target->locked) {
         if (mode > 2) {
@@ -5001,7 +5001,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_5(void* context, Target*
             stamp = frame.stamp;
         }
         if (!target->locked)
-            Scaleform_GFx_AS3_ThunkFunc3_Method_22(base + Scaleform_GFx_AS3_ThunkFunc3_Method_part_3, &result.object, result.extra0, result.extra1, stamp);
+            Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr(base + Scaleform_GFx_AS3_ThunkFunc3_Method_13_SPtr_at_8, &result.object, result.extra0, result.extra1, stamp);
     }
     if (!result.target->locked) {
         Counted* object = result.object;
@@ -5010,7 +5010,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_5(void* context, Target*
             object->refBits = object->refBits + 1;
             object->refBits &= 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(link, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(link, object);
         if (object && !IsPointerTagged(object) && (object->refBits & 0x3fffff) != 0) {
             object->refBits = object->refBits - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
@@ -5018,10 +5018,10 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_5(void* context, Target*
     }
     ReleaseRef(result.object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_9
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_13_SPtr
 
 // @f4 0x1423c2af0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_44 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_2 {
 struct RefObject
 {
     uint64_t unk00;
@@ -5066,10 +5066,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_656;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_174;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -5080,7 +5080,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_33(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_2(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -5091,7 +5091,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_33(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_656(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_174, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -5099,15 +5099,15 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_33(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_44
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_2
 
 // @f4 0x1423c2ba0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_43 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6 {
 struct CallbackObject;
 struct ScriptValue;
 struct NativeCallback;
@@ -5134,10 +5134,10 @@ struct CallbackInvocation
 
 double Scaleform_GFx_NumberUtil_NaN();
 bool* Scaleform_GFx_AS3_Value_Convert2Number(const ScriptValue* value, bool* converted, double* number);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_part_107;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_417)(void* receiver, CallbackObject* callback, double number);
+extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6)(void* receiver, CallbackObject* callback, double number);
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_28(NativeCallback*, MovieContext* movie, const CallbackTarget* target,
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6(NativeCallback*, MovieContext* movie, const CallbackTarget* target,
                    CallbackObject* callback, uint32_t argumentCount, const ScriptValue* arguments)
 {
     char* receiver = target->object;
@@ -5149,12 +5149,12 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_28(NativeCallback*, Movi
         Scaleform_GFx_AS3_Value_Convert2Number(arguments, &converted, &invocation.number);
     }
     if (!movie->suppressCallback)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_417(receiver + Scaleform_GFx_AS3_ThunkFunc1_Method_part_107, invocation.callback, invocation.number);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6(receiver + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6_at_8, invocation.callback, invocation.number);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_43
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6
 
 // @f4 0x1423c2e30
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_45 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -5190,7 +5190,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_633;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -5208,14 +5208,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_633)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_45
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7
 
 // @f4 0x1423c2ea0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_46 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -5251,7 +5251,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_658;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -5269,14 +5269,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_658)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_46
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle
 
 // @f4 0x1423c2f10
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_47 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15 {
 // Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
 struct NativeBaseA
 {
@@ -5292,7 +5292,7 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_645)(bool& result);
+extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(bool& result);
 
 struct CallState
 {
@@ -5351,10 +5351,10 @@ struct CallContext
     bool result;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_34(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15(void* self, CallState* state, CallArgs* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_645)(context.result);
+    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -5363,10 +5363,10 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_34(void* self, CallState
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_47
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15
 
 // @f4 0x1423c2f80
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_45 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -5385,11 +5385,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_129;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_441)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_30(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -5401,13 +5401,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_30(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_441(Scaleform_GFx_AS3_ThunkFunc1_Method_part_129 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4(Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_45
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4
 
 // @f4 0x1423c3010
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_46 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -5426,11 +5426,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_108;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_418)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_31(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -5442,13 +5442,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_31(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_418(Scaleform_GFx_AS3_ThunkFunc1_Method_part_108 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_46
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8
 
 // @f4 0x1423c30a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_47 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_1 {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -5467,11 +5467,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_131;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_443)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_32(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Rectangle(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -5483,13 +5483,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_32(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_443(Scaleform_GFx_AS3_ThunkFunc1_Method_part_131 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Geom_All_47
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_1
 
 // @f4 0x1423c3130
-namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_10 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_16_Vector3D {
 // src: PC_PDB_2019 0x1423c3130
 
 struct Value
@@ -5562,10 +5562,10 @@ struct __declspec(align(16)) UnboxArgV2
 };
 
 extern const unsigned char Scaleform_GFx_AS3_fl_geom_Vector3DTI[];   // Vector3D type info
-extern void (*Scaleform_GFx_AS3_ThunkFunc3_Method_23)(void* self, Value* result, void* arg0, void* arg1, void* arg2);
-extern int Scaleform_GFx_AS3_ThunkFunc3_Method_part_4;                     // this-adjust delta for the method
+extern void (*Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D)(void* self, Value* result, void* arg0, void* arg1, void* arg2);
+extern int Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D_at_8;                     // this-adjust delta for the method
 
-void Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_3(UnboxArgV2* self, VM* vm, Value* result, unsigned int argc, const Value* argv,
+void Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_geom_Vector3D(UnboxArgV2* self, VM* vm, Value* result, unsigned int argc, const Value* argv,
                    const DefArgs3* defaults);
 void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* vm, const void* type, Value* out, const Value* in);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* value);
@@ -5575,7 +5575,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* value);
 //     Scaleform::GFx::AS3::Value const, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*,
 //     Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*,
 //     Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>::Func
-void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_6(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int argc,
+void Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int argc,
                    const Value* argv)
 {
     void* instance = obj->value.VS.VStr;
@@ -5584,7 +5584,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_6(const void* formal, VM
     UnboxArgV2 args;
     {
         DefArgs3 defaults = { 0, 0, 0 };
-        Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_3(&args, vm, result, argc, argv, &defaults);
+        Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_geom_Vector3D(&args, vm, result, argc, argv, &defaults);
     }
 
     if (!vm->HandleException && argc > 2)
@@ -5606,12 +5606,12 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_6(const void* formal, VM
     }
 
     if (!vm->HandleException)
-        Scaleform_GFx_AS3_ThunkFunc3_Method_23((char*)instance + Scaleform_GFx_AS3_ThunkFunc3_Method_part_4, args.Result, args.Arg0, args.Arg1, extra);
+        Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D((char*)instance + Scaleform_GFx_AS3_ThunkFunc3_Method_16_Vector3D_at_8, args.Result, args.Arg0, args.Arg1, extra);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_AS3_Obj_Geom_All_10
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_16_Vector3D
 
 // @f4 0x1423c3230
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_48 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9 {
 struct ScaleformVMState
 {
     char unk00[0xa8];
@@ -5647,7 +5647,7 @@ struct ScaleformValue
 class __multiple_inheritance ScaleformNumberSetter;
 typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
 
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_634;
+extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9;
 double Scaleform_GFx_NumberUtil_NaN(void* context);
 
 struct ScaleformNumberResult
@@ -5665,14 +5665,14 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, ScaleformValue* 
     out.vm = vm;
     out.result = result;
     out.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_634)(&out.value);
+    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9)(&out.value);
     if (!out.vm->exceptionRaised)
         out.result->SetNumber(out.value);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_48
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9
 
 // @f4 0x1423c32a0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_49 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle_Point {
 struct RefObject
 {
     uint64_t unk00;
@@ -5717,10 +5717,10 @@ struct Context
 
 typedef void (*LookupFn)(char* base, RefObject** out);
 
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_659;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_part_176;
+extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point;
+extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point_at_8;
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, RefObject* obj);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, RefObject* obj);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* obj);
 
 static inline void ReleaseRef(RefObject* obj)
@@ -5731,7 +5731,7 @@ static inline void ReleaseRef(RefObject* obj)
     }
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_35(void* unused, Context* ctx, Holder* holder, void* target)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_2_Point(void* unused, Context* ctx, Holder* holder, void* target)
 {
     struct Locals
     {
@@ -5742,7 +5742,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_35(void* unused, Context
     l.ctx = ctx;
     l.target = target;
     l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_659(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_part_176, &l.obj);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point_at_8, &l.obj);
     if (!l.ctx->unkA8) {
         void* t = l.target;
         RefObject* arg = l.obj;
@@ -5750,18 +5750,18 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_35(void* unused, Context
             arg->refCount++;
             arg->refCount &= 0x8FBFFFFF;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(t, arg);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
         ReleaseRef(arg);
     }
     ReleaseRef(l.obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Geom_All_49
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle_Point
 
 // @f4 0x1423c3350
-namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_14 {
-// Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_6: the script-side entry of a native method that takes two numbers: reads the first two arguments as
+namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_5 {
+// Scaleform_GFx_AS3_ThunkFunc2_Func_Point: the script-side entry of a native method that takes two numbers: reads the first two arguments as
 // numbers (Scaleform_GFx_NumberUtil_NaN's value for each that is missing), stopping once the call has raised an exception, and
-// unless it has, calls the method held in Scaleform_GFx_AS3_ThunkFunc2_Method_191 on the target object. Written after the Scaleform GFx source
+// unless it has, calls the method held in Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5 on the target object. Written after the Scaleform GFx source
 // (private reference); every type is a private stand-in with names of our own.
 
 class __multiple_inheritance ScriptObject;
@@ -5789,7 +5789,7 @@ struct ScriptMachine
 
 struct CallInfo;
 
-extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_191)(ScriptValue& result, double first, double second);
+extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5)(ScriptValue& result, double first, double second);
 
 double Scaleform_GFx_NumberUtil_NaN();
 
@@ -5823,15 +5823,15 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_6(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Point(const CallInfo& info, ScriptMachine& machine, const ScriptValue& self, ScriptValue& result,
                    uint32_t count, const ScriptValue* arguments)
 {
     ScriptObject* object = self.object;
     TwoNumberArguments values(machine, result, count, arguments, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN());
     if (!machine.exceptionPending)
-        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_191)(values.result, values.first, values.second);
+        (object->*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_5)(values.result, values.first, values.second);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_AS3_Obj_Geom_All_14
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_5
 
 // @f4 0x1423c36c0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_MakeClassTraits {
@@ -5937,139 +5937,139 @@ Pickable<ClassTraits::fl_geom::ColorTransform> ClassTraits::fl_geom::ColorTransf
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_MakeClassTraits
 
 // @f4 0x1423c38e0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ColorTransform {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_ColorTransform(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_ColorTransform
 
 // @f4 0x1423c3900
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_2 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Matrix3D {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_2(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_Matrix3D(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Matrix3D
 
 // @f4 0x1423c3920
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_3 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Matrix {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_3(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_Matrix(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Matrix
 
 // @f4 0x1423c3940
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_4 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_PerspectiveProjection {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_4(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_PerspectiveProjection(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_PerspectiveProjection
 
 // @f4 0x1423c3960
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_geom_Point {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Point {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_geom_Point(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_Point(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_geom_Point
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Point
 
 // @f4 0x1423c3980
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_5 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Rectangle {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_5(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_Rectangle(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Rectangle
 
 // @f4 0x1423c39a0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_6 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Transform {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_6(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_Transform(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_6
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Transform
 
 // @f4 0x1423c39c0
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_7 {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Vector3D {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_7(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_Vector3D(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Geom_All_7
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_Vector3D
 
 // @f4 0x1423c3a20
-namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All {
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
+namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D {
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 	return auiArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix3D
 
 // @f4 0x1423c3a50
-namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_2 {
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
+namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix {
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 	return auiArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Matrix
 
 // @f4 0x1423c3a80
-namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_3 {
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
+namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point {
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_3(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 	return auiArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Point
 
 // @f4 0x1423c3ab0
-namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_4 {
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
+namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D {
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_4(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+unsigned __int64 Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
+	Scaleform_GFx_AS3_VM_constructBuiltinObject(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 	return auiArg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_VM_ConstructBuiltinObject_Vector3D
 
 // @f4 0x1423c3b40
-namespace ns_Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Convert_Matrix3D {
 struct ScriptContext;
 struct PropertyName;
 struct ScriptValue;
@@ -6102,16 +6102,16 @@ struct ScriptValue
     }
 };
 
-void Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All(ScriptContext* context, uint64_t& payload, const ScriptValue* argument)
+void Scaleform_GFx_AS3_Convert_Matrix3D(ScriptContext* context, uint64_t& payload, const ScriptValue* argument)
 {
     ScriptValue value;
     Scaleform_GFx_AS3_Impl_CoerceInternal(context, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &value, argument);
     payload = value.payload;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Convert_Matrix3D
 
 // @f4 0x1423c3ba0
-namespace ns_Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_Convert_PerspectiveProjection {
 extern const unsigned char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI[];
 
 // src: PDB 1.10.155 - Scaleform::GFx::AS3::Value
@@ -6138,7 +6138,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(AS3Value* value);
 
 // Scaleform::GFx::AS3::Convert<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection *,Scaleform::GFx::AS3::Value>
 // src: PDB 1.10.155
-void Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All_2(void* vm, void** to, const AS3Value* from)
+void Scaleform_GFx_AS3_Convert_PerspectiveProjection(void* vm, void** to, const AS3Value* from)
 {
     AS3Value v;
     v.Flags = 0;
@@ -6154,10 +6154,10 @@ void Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All_2(void* vm, void** to, const AS3
             Scaleform_GFx_AS3_Value_ReleaseInternal(&v);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Convert_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Convert_PerspectiveProjection
 
 // @f4 0x1423c3c00
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ColorTransform {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -6196,7 +6196,7 @@ class ColorTransform : public RefCountBaseGC
 } // namespace Instances
 
 // Value::AssignUnsafe  // src: PDB 1.10.155
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(Value* to, RefCountBaseGC* pobject);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* to, RefCountBaseGC* pobject);
 
 // RefCountBaseGC<328>::ReleaseInternal  // src: PDB 1.10.155
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCountBaseGC* self);
@@ -6209,7 +6209,7 @@ void ConvertUnsafe(Value* to, const SPtr<Instances::fl_geom::ColorTransform>* fr
     if (pObject != nullptr)
         pObject->RefCount = (pObject->RefCount + 1) & 0x8FBFFFFF;
 
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(to, pObject);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, pObject);
 
     if (pObject != nullptr && ((uintptr_t)pObject & 1) == 0)
     {
@@ -6225,10 +6225,10 @@ void ConvertUnsafe(Value* to, const SPtr<Instances::fl_geom::ColorTransform>* fr
 } // namespace AS3
 } // namespace GFx
 } // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_ColorTransform
 
 // @f4 0x1423c3c50
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix3D {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
 
@@ -6267,18 +6267,18 @@ struct GCPtr {
 };
 
 struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(GCHolder* holder, GCObject* object) throw();
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
 void GCHolder_Set(GCHolder* holder, const GCPtr& value)
 {
     GCPtr held(value);
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(holder, held.object);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(holder, held.object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix3D
 
 // @f4 0x1423c3ca0
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
 
@@ -6317,18 +6317,18 @@ struct GCPtr {
 };
 
 struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(GCHolder* holder, GCObject* object) throw();
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
 void GCHolder_Set(GCHolder* holder, const GCPtr& value)
 {
     GCPtr held(value);
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(holder, held.object);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(holder, held.object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_Matrix
 
 // @f4 0x1423c3cf0
-namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_PerspectiveProjection {
 struct GCObject;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GCObject* object) throw();
 
@@ -6367,34 +6367,34 @@ struct GCPtr {
 };
 
 struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(GCHolder* holder, GCObject* object) throw();
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
 void GCHolder_Set(GCHolder* holder, const GCPtr& value)
 {
     GCPtr held(value);
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(holder, held.object);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(holder, held.object);
 }
-}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_PerspectiveProjection
 
 // @f4 0x1423c3e80
-namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_10 {
 uint64_t Scaleform_GFx_ASStringManager_CreateConstStringNode(uint64_t, uint64_t, uint32_t, uint32_t);
 
-extern unsigned char string_2481[];
+extern unsigned char str_eulerAngles[];
 
-uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_Geom_All(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x208);
-    const uint64_t callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>(string_2481), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
+    const uint64_t callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>(str_eulerAngles), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
     *reinterpret_cast<uint64_t*>(arg1) = callResult1;
     *reinterpret_cast<uint32_t*>(callResult1 + 0x18) = (*reinterpret_cast<const uint32_t*>(callResult1 + 0x18) + 1);
     return arg1;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_10
 
 // @f4 0x1423c3f90
-namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_21 {
 // Reference-counted modifier produced by the factory; +0x18 is its count.
 struct Modifier {
     uint64_t unk00;
@@ -6425,80 +6425,80 @@ EulerAngleModifierHolder* CreateEulerAngleModifier(EulerAngleModifierHolder* sel
     ++modifier->refCount;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom_Matrix3D_21
 
 // @f4 0x1423c4570
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_ColorTransform {
+// Scaleform_GFx_AS3_Value_Pick_ColorTransform: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_ColorTransform(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_ColorTransform
 
 // @f4 0x1423c4580
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_2 {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_2: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_Matrix3D {
+// Scaleform_GFx_AS3_Value_Pick_Matrix3D: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_2(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_Matrix3D(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Matrix3D
 
 // @f4 0x1423c4590
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix {
-// Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+// Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
 
 // @f4 0x1423c45a0
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_3 {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_3: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection {
+// Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_3(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_PerspectiveProjection
 
 // @f4 0x1423c45b0
 namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Point {
 // Sets a handle's payload pointer and the value that goes with it.
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* handle, void* value);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* handle, void* value);
 
 // The pointer a payload record carries; the whole record is passed by value.
 struct HandlePayload
@@ -6509,60 +6509,60 @@ struct HandlePayload
 // Rebinds a handle to the payload record and value it is given.
 void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Point(HandlePayload payload, void* value)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(payload.pointer, value);
+    Scaleform_GFx_AS3_Value_Pick_Object(payload.pointer, value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Instances_fl_geom_Point
 
 // @f4 0x1423c45c0
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_4 {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_4: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_Rectangle {
+// Scaleform_GFx_AS3_Value_Pick_Rectangle: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_4(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_Rectangle(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Rectangle
 
 // @f4 0x1423c45d0
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_5 {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_5: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_Transform {
+// Scaleform_GFx_AS3_Value_Pick_Transform: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_5(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_Transform(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Transform
 
 // @f4 0x1423c45e0
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_6 {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_6: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_Vector3D {
+// Scaleform_GFx_AS3_Value_Pick_Vector3D: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_6(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_Vector3D(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Geom_All_6
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_Vector3D
 
 // @f4 0x1423c45f0
 namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D {
@@ -6603,7 +6603,7 @@ void Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D(void
 }   // namespace ns_Scaleform_GFx_AS3_ReadArg_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D
 
 // @f4 0x1423c4660
-namespace ns_Scaleform_GFx_AS3_ReadArg_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_ReadArg_PerspectiveProjection {
 // A 32-byte script value: flags (the kind in the low five bits), a spare word, and the value itself.
 struct Value {
     // The kinds of value; kinds above KIND_LAST_PLAIN hold a reference.
@@ -6639,12 +6639,12 @@ extern TypeTraits Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI;
 
 struct ScriptObject {
     void Scaleform_GFx_AS3_Impl_CoerceInternal(TypeTraits* traits, Value* result, const Value* source) throw();
-    void Scaleform_GFx_AS3_ReadArg_AS3_Obj_Geom_All(uint32_t index, void** object, uint32_t argCount, const Value* args);
+    void Scaleform_GFx_AS3_ReadArg_PerspectiveProjection(uint32_t index, void** object, uint32_t argCount, const Value* args);
 };
 
 // Reads the argument at `index`, when the call has that many, as an object of the fixed type and stores it in
 // `object`.
-void ScriptObject::Scaleform_GFx_AS3_ReadArg_AS3_Obj_Geom_All(uint32_t index, void** object, uint32_t argCount, const Value* args)
+void ScriptObject::Scaleform_GFx_AS3_ReadArg_PerspectiveProjection(uint32_t index, void** object, uint32_t argCount, const Value* args)
 {
     if (argCount > index) {
         Value converted;
@@ -6652,10 +6652,10 @@ void ScriptObject::Scaleform_GFx_AS3_ReadArg_AS3_Obj_Geom_All(uint32_t index, vo
         *object = converted.object;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ReadArg_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_ReadArg_PerspectiveProjection
 
 // @f4 0x1423c46d0
-namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 class Value;
@@ -6701,10 +6701,10 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Val
 
 struct ObjectSlot
 {
-    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All(Object* object, void** result);
+    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result);
 };
 
-ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All(Object* object, void** result)
+ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result)
 {
     Value value;
     Scaleform_GFx_AS3_Impl_CoerceInternal(object, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, value);
@@ -6713,10 +6713,10 @@ ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All(Obje
 }
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D
 
 // @f4 0x1423c4750
-namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection {
 // Reads a named weak-handle variant member into an output slot; the temporary variant releases its value on scope exit.
 
 struct Variant;
@@ -6746,17 +6746,17 @@ struct Variant
 extern const char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI[];
 void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Variant* out) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All_2(void* self, void* source, unsigned __int64* out)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* source, unsigned __int64* out)
 {
     Variant value;
     Scaleform_GFx_AS3_Impl_CoerceInternal(source, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &value);
     *out = value.aux;
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection
 
 // @f4 0x1423c47d0
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
 struct HandleEntry
@@ -6768,7 +6768,7 @@ struct HandleEntry
     unsigned int refCount;
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, HandleEntry* entry) throw();
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, HandleEntry* entry) throw();
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleEntry* entry);
 
 struct TaggedHandle
@@ -6796,18 +6796,18 @@ struct TaggedHandle
 
 struct HandleSink
 {
-    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All(void* target, TaggedHandle handle);
+    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform(void* target, TaggedHandle handle);
 };
 
-HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All(void* target, TaggedHandle handle)
+HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform(void* target, TaggedHandle handle)
 {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, handle.entry);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, handle.entry);
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_ColorTransform
 
 // @f4 0x1423c4840
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
 struct HandleEntry
@@ -6819,7 +6819,7 @@ struct HandleEntry
     unsigned int refCount;
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, HandleEntry* entry) throw();
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, HandleEntry* entry) throw();
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleEntry* entry);
 
 struct TaggedHandle
@@ -6847,18 +6847,18 @@ struct TaggedHandle
 
 struct HandleSink
 {
-    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_2(void* target, TaggedHandle handle);
+    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D(void* target, TaggedHandle handle);
 };
 
-HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_2(void* target, TaggedHandle handle)
+HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D(void* target, TaggedHandle handle)
 {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, handle.entry);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, handle.entry);
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix3D
 
 // @f4 0x1423c48b0
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix {
 // Forwards a tagged handle to a setter, then releases the by-value handle.
 
 struct HandleEntry
@@ -6870,7 +6870,7 @@ struct HandleEntry
     unsigned int refCount;
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, HandleEntry* entry) throw();
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, HandleEntry* entry) throw();
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(HandleEntry* entry);
 
 struct TaggedHandle
@@ -6898,18 +6898,18 @@ struct TaggedHandle
 
 struct HandleSink
 {
-    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_3(void* target, TaggedHandle handle);
+    HandleSink* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix(void* target, TaggedHandle handle);
 };
 
-HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_3(void* target, TaggedHandle handle)
+HandleSink* HandleSink::Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix(void* target, TaggedHandle handle)
 {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, handle.entry);
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, handle.entry);
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_Matrix
 
 // @f4 0x1423c4920
-namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_PerspectiveProjection {
 struct GcObject {
     void* dispatch;
     uintptr_t collectorAndFlags;
@@ -6941,14 +6941,14 @@ struct GcPointer {
 struct ScriptValue;
 struct ScriptBinding;
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(ScriptValue* value, GcPointer object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ScriptValue* value, GcPointer object);
 
-ScriptBinding* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_4(ScriptBinding* binding, ScriptValue* value, GcPointer* object) {
-    Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(value, *object);
+ScriptBinding* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_PerspectiveProjection(ScriptBinding* binding, ScriptValue* value, GcPointer* object) {
+    Scaleform_GFx_AS3_Value_AssignUnsafe_Object(value, *object);
     object->Release();
     return binding;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_PerspectiveProjection
 
 // @f4 0x1423c4c70
 namespace ns_Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All {
@@ -6962,10 +6962,10 @@ void* Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All(void* apThis)
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All
 
 // @f4 0x1423c4de0
-namespace ns_Scaleform_Render_Matrix4x4_double_ctor_void {
+namespace ns_Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All_2 {
 uint64_t memset_2(uint64_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_Render_Matrix4x4_double_ctor_void(uint64_t arg1)
+uint64_t Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All_2(uint64_t arg1)
 {
     memset_2(arg1, 0, 0x80);
     *reinterpret_cast<uint64_t*>(arg1) = 0x3ff0000000000000ULL;
@@ -6974,10 +6974,10 @@ uint64_t Scaleform_Render_Matrix4x4_double_ctor_void(uint64_t arg1)
     *reinterpret_cast<uint64_t*>(arg1 + 0x78) = 0x3ff0000000000000ULL;
     return arg1;
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_double_ctor_void
+}   // namespace ns_Scaleform_Render_Matrix4x4_double_ctor_AS3_Obj_Geom_All_2
 
 // @f4 0x1423c5070
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ColorTransform {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
     uint64_t first;
@@ -6999,7 +6999,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_ColorTransform(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
     self->first = first;
     self->second = second;
     self->third = *source;
@@ -7020,10 +7020,10 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All(Record* self, uint64_
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_ColorTransform
 
 // @f4 0x1423c5100
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Matrix3D {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
     uint64_t first;
@@ -7045,7 +7045,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_2(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_geom_Matrix3D(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
     self->first = first;
     self->second = second;
     self->third = *source;
@@ -7066,10 +7066,10 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_2(Record* self, uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Matrix3D
 
 // @f4 0x1423c5190
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
     uint64_t first;
@@ -7091,7 +7091,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_3(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
     self->first = first;
     self->second = second;
     self->third = *source;
@@ -7112,10 +7112,10 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_3(Record* self, uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix
 
 // @f4 0x1423c5220
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_PerspectiveProjection {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
     uint64_t first;
@@ -7137,7 +7137,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_4(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_PerspectiveProjection(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
     self->first = first;
     self->second = second;
     self->third = *source;
@@ -7158,10 +7158,10 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_4(Record* self, uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_PerspectiveProjection
 
 // @f4 0x1423c52b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_5 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Point {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
     uint64_t first;
@@ -7183,7 +7183,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_5(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_geom_Point(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
     self->first = first;
     self->second = second;
     self->third = *source;
@@ -7204,10 +7204,10 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_5(Record* self, uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Point
 
 // @f4 0x1423c5340
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_6 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Vector3D {
 extern const unsigned char Scaleform_GFx_AS3_fl_geom_Vector3DTI[];
 
 // src: PDB 1.10.155 - Scaleform::GFx::AS3::Value
@@ -7246,7 +7246,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(AS3Value* value);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(AS3Value* value);
 
 // Scaleform::GFx::AS3::UnboxArgV1<Value const, Vector3D*>::UnboxArgV1  // src: PDB 1.10.155
-UnboxArgV1_Vector3DPtr* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_6(UnboxArgV1_Vector3DPtr* this_ptr,
+UnboxArgV1_Vector3DPtr* Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_geom_Vector3D(UnboxArgV1_Vector3DPtr* this_ptr,
                                        void* vm,
                                        AS3Value* result,
                                        unsigned int argc,
@@ -7274,10 +7274,10 @@ UnboxArgV1_Vector3DPtr* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_6(Unb
     }
     return this_ptr;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_6
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Instances_fl_geom_Vector3D
 
 // @f4 0x1423c53d0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_7 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_double {
 // Generic stand-in layouts: a three-word record and a small result filled by a callee.
 struct Record {
     uint64_t first;
@@ -7299,7 +7299,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Result* result);
 
 // Fills the record from its arguments; when the flag is set, asks a callee for a result and
 // reports it through the second callee when its low flag bits are high.
-Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_7(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
+Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_double(Record* self, uint64_t first, uint64_t second, int flag, uint64_t extra, uint64_t* source) {
     self->first = first;
     self->second = second;
     self->third = *source;
@@ -7320,10 +7320,10 @@ Record* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_7(Record* self, uint6
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_7
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_double
 
 // @f4 0x1423c5510
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_9 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_Vector3D {
 class TypeInfo;
 class Instance;
 
@@ -7386,10 +7386,10 @@ UnboxArgs::UnboxArgs(VM& machine, Value& returnValue, uint32_t argc, const Value
         converted.Release();
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_9
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_double_Vector3D
 
 // @f4 0x1423c55c0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_10 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject {
 // Result of a lookup: a flags word (low 5 bits: kind; bit 9: owned flag), then two pointers.
 struct LookupResult {
     int flags;
@@ -7411,7 +7411,7 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, void* key, LookupResult*
 void Scaleform_GFx_AS3_Value_ReleaseInternal(LookupResult* result);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(LookupResult* result);
 
-LookupRecord* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_8(LookupRecord* self, void* owner, void* reference, int resolve, void* extra,
+LookupRecord* Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject(LookupRecord* self, void* owner, void* reference, int resolve, void* extra,
                             void** outValue)
 {
     self->owner = owner;
@@ -7434,10 +7434,10 @@ LookupRecord* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_8(LookupRecord*
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_10
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Matrix3D_DisplayObject
 
 // @f4 0x1423c5650
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_11 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_fl_geom_Matrix3D {
 struct Value
 {
     uint32_t flags;         // 0x00
@@ -7461,7 +7461,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v);
 extern const char Scaleform_GFx_AS3_fl_geom_Matrix3DTI[];
 
-Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_9(Node* self, void* a, void* b, int enable, void* e, const uint64_t* d)
+Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_Matrix3D(Node* self, void* a, void* b, int enable, void* e, const uint64_t* d)
 {
     self->a = a;
     self->b = b;
@@ -7483,10 +7483,10 @@ Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_9(Node* self, void* a, 
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_11
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_SPtr_fl_geom_Matrix3D
 
 // @f4 0x1423c56e0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_12 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Point_double {
 void Scaleform_GFx_AS3_Value_Convert2Number(void* target, uint32_t* result, uint64_t* value);
 
 struct Node
@@ -7497,7 +7497,7 @@ struct Node
     uint64_t d;         // 0x18
 };
 
-Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_10(Node* self, void* a, void* b, uint32_t flag, void* target, uint64_t* d)
+Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_Point_double(Node* self, void* a, void* b, uint32_t flag, void* target, uint64_t* d)
 {
     self->b = b;
     self->a = a;
@@ -7510,10 +7510,10 @@ Node* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_10(Node* self, void* a,
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_12
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_Point_double
 
 // @f4 0x1423c57c0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_14 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_vec_Vector_object_ASString {
 struct ASStringNode;
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
@@ -7588,10 +7588,10 @@ StringConverter::StringConverter(void* a, void* b, int convert, const Value& val
             value.Convert2String(str);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_14
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_fl_vec_Vector_object_ASString
 
 // @f4 0x1423c5870
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_15 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle {
 struct ScriptValue {
     uint32_t flags;
     void* data;
@@ -7610,7 +7610,7 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, char* table, ScriptValue
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ScriptValue* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value);
 
-ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_11(ScriptResult* result, void* owner, void* name, int hasValue, void* argument, void** source)
+ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle(ScriptResult* result, void* owner, void* name, int hasValue, void* argument, void** source)
 {
     result->owner = owner;
     result->name = name;
@@ -7633,10 +7633,10 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_11(ScriptResult
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_15
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Rectangle
 
 // @f4 0x1423c5900
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_16 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D {
 struct ScriptValue {
     uint32_t flags;
     void* data;
@@ -7655,7 +7655,7 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, char* table, ScriptValue
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ScriptValue* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value);
 
-ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_12(ScriptResult* result, void* owner, void* name, int hasValue, void* argument, void** source)
+ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D(ScriptResult* result, void* owner, void* name, int hasValue, void* argument, void** source)
 {
     result->owner = owner;
     result->name = name;
@@ -7678,10 +7678,10 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_12(ScriptResult
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_16
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_Vector3D
 
 // @f4 0x1423c5990
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_17 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_fl_vec_Vector_object {
 struct ScriptValue {
     uint32_t flags;
     void* data;
@@ -7700,7 +7700,7 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* owner, char* table, ScriptValue
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ScriptValue* value);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(ScriptValue* value);
 
-ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_13(ScriptResult* result, void* owner, void* name, int hasValue, void* argument, void** source)
+ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_Vector_object(ScriptResult* result, void* owner, void* name, int hasValue, void* argument, void** source)
 {
     result->owner = owner;
     result->name = name;
@@ -7723,10 +7723,10 @@ ScriptResult* Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_13(ScriptResult
     }
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_AS3_Obj_Geom_All_17
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_ctor_bool_fl_vec_Vector_object
 
 // @f4 0x1423c5af0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double {
 struct Machine
 {
     uint8_t executionState[0xa8];
@@ -7768,7 +7768,7 @@ bool* Scaleform_GFx_AS3_Value_Convert2Number(const Value* argument, bool* conver
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* value);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* value);
 
-Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_2(Binding* binding, Machine* machine, void* receiver, uint32_t argumentCount,
+Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double(Binding* binding, Machine* machine, void* receiver, uint32_t argumentCount,
                        const Arguments* arguments, const Defaults* defaults)
 {
     binding->machine = machine;
@@ -7799,13 +7799,13 @@ Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_2(Binding* binding, 
     }
     return binding;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Matrix3D_double
 
 // @f4 0x1423c6180
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_8 {
-struct Slot_1423c94a0;
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double {
+struct LocalSlot;
 
-struct Slot_1423c6180 {
+struct Slot {
     uint8_t unk00[0x20];
 };
 
@@ -7821,10 +7821,10 @@ struct Result {
     uint64_t value18;
     uint64_t value20;
 };
-uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(Slot_1423c94a0*,uint32_t*,uint64_t*);
+uint8_t* Scaleform_GFx_AS3_Value_Convert2Number(LocalSlot*,uint32_t*,uint64_t*);
 
-Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_6(Result* result, uint64_t a, uint64_t b, uint32_t count,
-                                Slot_1423c6180* slots, uint64_t* source)
+Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double(Result* result, uint64_t a, uint64_t b, uint32_t count,
+                                Slot* slots, uint64_t* source)
 {
     uint32_t scratch;
     result->value08 = b;
@@ -7832,16 +7832,16 @@ Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_6(Result* result, uin
     result->value10 = 0;
     result->value18 = source[0];
     if (count != 0)
-        Scaleform_GFx_AS3_Value_Convert2Number((Slot_1423c94a0*)(&slots[0]), &scratch, &result->value18);
+        Scaleform_GFx_AS3_Value_Convert2Number((LocalSlot*)(&slots[0]), &scratch, &result->value18);
     result->value20 = source[1];
     if (*(uint8_t*)((uint8_t*)a + 0xa8) == 0 && count > 1)
-        Scaleform_GFx_AS3_Value_Convert2Number((Slot_1423c94a0*)(&slots[1]), &scratch, &result->value20);
+        Scaleform_GFx_AS3_Value_Convert2Number((LocalSlot*)(&slots[1]), &scratch, &result->value20);
     return result;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_8
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double
 
 // @f4 0x1423c6400
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_11 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Vector3D {
 extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 
 struct Variable
@@ -7886,10 +7886,10 @@ struct Binding
     void* value;                // 0x18
     uint8_t option;             // 0x20
 
-    Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_8(Owner* ownerIn, void* secondIn, uint32_t count, Extra* extra, Settings* settings);
+    Binding* Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(Owner* ownerIn, void* secondIn, uint32_t count, Extra* extra, Settings* settings);
 };
 
-Binding* Binding::Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_8(Owner* ownerIn, void* secondIn, uint32_t count, Extra* extra, Settings* settings)
+Binding* Binding::Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_fl_geom_Vector3D(Owner* ownerIn, void* secondIn, uint32_t count, Extra* extra, Settings* settings)
 {
     owner = ownerIn;
     second = secondIn;
@@ -7917,10 +7917,10 @@ Binding* Binding::Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_8(Owner* ow
         option = Scaleform_GFx_AS3_Value_Convert2Boolean(extra->member);
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_11
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Vector3D
 
 // @f4 0x1423c6600
-namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D {
 // src: reasoned name
 struct Result {
     uint64_t unk00;
@@ -7985,7 +7985,7 @@ struct Variant {
     inline void Release();
 };
 
-Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All(Result* self, Context* context, void* arg3, uint32_t count, Frame* frame, Source* source);
+Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Vector3D(Result* self, Context* context, void* arg3, uint32_t count, Frame* frame, Source* source);
 void Scaleform_GFx_AS3_Impl_CoerceInternal(Context* context, const void* name, Variant* out, uint64_t* slot);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
@@ -8002,9 +8002,9 @@ inline void Variant::Release()
     }
 }
 
-Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All(Result* self, Context* context, void* arg3, uint32_t count, Frame* frame, Source* source)
+Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D(Result* self, Context* context, void* arg3, uint32_t count, Frame* frame, Source* source)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All(self, context, arg3, count, frame, source);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_double_Vector3D(self, context, arg3, count, frame, source);
     self->unk20 = source->unk10;
     if (context->flag == 0 && count > 2) {
         Variant variant;
@@ -8016,10 +8016,10 @@ Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All(Result* self, Context
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_double_Vector3D
 
 // @f4 0x1423c66d0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D {
 struct PropertyName;
 struct ScriptContext;
 struct CallReceiver;
@@ -8072,20 +8072,20 @@ struct ScriptCall
     const ScriptValue* arguments;
     void* member;
 
-    ScriptCall* Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_2(ScriptContext* context, CallReceiver* receiver,
+    ScriptCall* Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D(ScriptContext* context, CallReceiver* receiver,
                            uint32_t argumentCount, const ScriptValue* arguments,
                            const ScriptValue* defaultMember);
 };
 
-void Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_3(ScriptCall* call, ScriptContext* context, CallReceiver* receiver,
+void Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_geom_Vector3D(ScriptCall* call, ScriptContext* context, CallReceiver* receiver,
                    uint32_t argumentCount, const ScriptValue* arguments,
                    const ScriptValue* defaultMember);
 
-ScriptCall* ScriptCall::Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_2(ScriptContext* context, CallReceiver* receiver,
+ScriptCall* ScriptCall::Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D(ScriptContext* context, CallReceiver* receiver,
                                     uint32_t argumentCount, const ScriptValue* arguments,
                                     const ScriptValue* defaultMember)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_3(this, context, receiver, argumentCount, arguments, defaultMember);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_geom_Vector3D(this, context, receiver, argumentCount, arguments, defaultMember);
     member = defaultMember->payload;
     if (!context->PropertyReadDisabled() && argumentCount > 2)
     {
@@ -8095,10 +8095,10 @@ ScriptCall* ScriptCall::Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_2(Scr
     }
     return this;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_fl_geom_Vector3D
 
 // @f4 0x1423c67a0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Matrix3D {
 extern "C" void* Scaleform_GFx_AS3_Value_Convert2Number(const void* apValue, void* apCheckResult, double* apdValue);
 
 namespace Scaleform
@@ -8228,10 +8228,10 @@ template class UnboxArgV3<SPtr<Instances::fl_geom::Matrix3D>, Instances::fl_geom
 }
 
 // src: PC_PDB_2019 0x1423c67a0
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Matrix3D
 
 // @f4 0x1423c6830
-namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_double {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
 class VM
@@ -8299,10 +8299,10 @@ UnboxArgV3<T0, T1, T2, T3>::UnboxArgV3(VM& vm, Value& result, unsigned int argc,
 template class UnboxArgV3<SPtr<Instances::fl_geom::Point>, Instances::fl_geom::Point*, Instances::fl_geom::Point*, double>;
 
 }}}
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Point_double
 
 // @f4 0x1423c68c0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_5 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double {
 // src: PDB 1.10.155
 struct Value
 {
@@ -8330,18 +8330,18 @@ struct UnboxArgV3
     bool a2;
 };
 
-extern "C" void Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_7(UnboxArgV3* self, VM* vm, Value* result, unsigned int argc, const Value* argv, const DefArgs3* da);
+extern "C" void Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Vector3D_double(UnboxArgV3* self, VM* vm, Value* result, unsigned int argc, const Value* argv, const DefArgs3* da);
 extern "C" bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* value);
 
-extern "C" UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_3(UnboxArgV3* self, VM* vm, Value* result, unsigned int argc, const Value* argv, const DefArgs3* da)
+extern "C" UnboxArgV3* Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double(UnboxArgV3* self, VM* vm, Value* result, unsigned int argc, const Value* argv, const DefArgs3* da)
 {
-    Scaleform_GFx_AS3_UnboxArgV2_ctor_AS3_Obj_Geom_All_7(self, vm, result, argc, argv, da);
+    Scaleform_GFx_AS3_UnboxArgV2_ctor_bool_Vector3D_double(self, vm, result, argc, argv, da);
     self->a2 = da->_2;
     if (!vm->HandleException && argc > 2)
         self->a2 = Scaleform_GFx_AS3_Value_Convert2Boolean(argv + 2);
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_ctor_Vector3D_double
 
 // @f4 0x1423c6940
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_ctor {
@@ -8402,12 +8402,12 @@ struct Object
 	unsigned __int64 u70;
 	unsigned __int64 u78;
 };
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable[];
 
 Object* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_ctor(Object* apThis)
 {
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apThis);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
 	apThis->u70 = 0x3ff0000000000000;
 	apThis->u60 = 0x3ff0000000000000;
@@ -8495,12 +8495,12 @@ struct Object {
     Object* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor();
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* object);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* object);
 
 // Constructor: identity matrix, no extra data.
 Object* Object::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor()
 {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(this);
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(this);
     vftable = Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_vftable;
     matrix.SetIdentity();
     extra = NULL;
@@ -8566,11 +8566,11 @@ struct Object
 	unsigned __int64 u68;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
 
 Object* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_ctor(Object* apThis)
 {
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apThis);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable;
 	apThis->u40 = 0;
 	apThis->u48 = 0;
@@ -8628,7 +8628,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_ge
 
 // @f4 0x1423c6bc0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor {
-uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits();
+uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
 double tan_2(double);
 
 extern double real_3fdeb7c166fdfe3a;
@@ -8637,7 +8637,7 @@ extern double real_406f400000000000;
 
 uint64_t Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor(uint64_t arg1)
 {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits();
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
     const double value2 = real_3fdeb7c166fdfe3a;
     *reinterpret_cast<uint64_t*>(arg1 + 0x58) = 0;
     *reinterpret_cast<uint32_t*>(arg1 + 0x40) = 0x437a0000;
@@ -8727,11 +8727,11 @@ struct Object
 	unsigned __int64 u48;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
 
 Object* Scaleform_GFx_AS3_Instances_fl_geom_Point_ctor(Object* apThis)
 {
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apThis);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable;
 	apThis->u40 = 0;
 	apThis->u48 = 0;
@@ -8795,11 +8795,11 @@ struct Object
 	unsigned __int64 u58;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
 
 Object* Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_ctor(Object* apThis)
 {
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apThis);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable;
 	apThis->u40 = 0;
 	apThis->u48 = 0;
@@ -8862,11 +8862,11 @@ struct Object
 	unsigned __int64 uiValue;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Object* apThis);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object* apThis);
 
 Object* Scaleform_GFx_AS3_Instances_fl_geom_Transform_ctor(Object* apThis)
 {
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(apThis);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable;
 	apThis->uiValue = 0;
 	return apThis;
@@ -8925,7 +8925,7 @@ extern "C" void* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void Scaleform_GFx_AS3_Class_ctor(void*) throw();
 void* Scaleform_GFx_AS3_Traits_Alloc(void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void*, void*);
 
 static inline void release_ref(Object4*& ref, void* __restrict newValue)
 {
@@ -8968,7 +8968,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
     void* value;
     if (nullptr != inst)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(inst, traits);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(inst, traits);
         ((void**)inst)[0] = (void*)&Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         ((Object3*)inst)->m40 = 0;
         ((Object3*)inst)->m48 = 0;
@@ -8985,7 +8985,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
     inst = Scaleform_GFx_AS3_Traits_Alloc(traits);
     if (inst)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(inst, traits);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(inst, traits);
         (((void**)inst))[0] = (void*)&Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         ((Object3*)inst)->m40 = 0;
         ((Object3*)inst)->m48 = 0;
@@ -9001,7 +9001,7 @@ void* Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_ctor(void* __restrict apArg1)
 
     inst = Scaleform_GFx_AS3_Traits_Alloc(traits);
     if (0 != inst) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(inst, traits);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(inst, traits);
         ((void**)inst)[0] = (void*)&Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         ((Object3*)inst)->m40 = 0;
         ((((Object3*)inst)))->m48 = 0;
@@ -9059,11 +9059,11 @@ struct Listener : ListenerBase
 };
 
 extern const void* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(ListenerBase* listener);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ListenerBase* listener);
 
 Listener* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ctor(Listener* listener)
 {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(listener);
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(listener);
     listener->dispatch = Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
     listener->source = 0;
     listener->target = 0;
@@ -9074,7 +9074,7 @@ Listener* Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ctor(Listener* listener)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_ctor
 
 // @f4 0x1423c7160
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ColorTransform {
 // Tagged reference: bit 0 set marks a non-refcounted reference; clear marks a heap
 // object whose packed reference count lives at offset 0x20.
 struct RefCounted {
@@ -9095,10 +9095,10 @@ struct Owner {
     uintptr_t reference;  // +0x10
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(Manager* mgr, uintptr_t ref);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Manager* mgr, uintptr_t ref);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uintptr_t ref);
 
-void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All(Owner* self) {  // flagged: Q9
+void Scaleform_GFx_AS3_UnboxArgV0_dtor_ColorTransform(Owner* self) {  // flagged: Q9
     if (self->obj->flag == 0) {
         Manager* mgr = self->manager;
         uintptr_t ref = self->reference;
@@ -9106,7 +9106,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All(Owner* self) {  // flagg
             RefCounted* p = (RefCounted*)ref;
             p->refCount = (p->refCount + 1) & 0x8fbfffffu;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(mgr, ref);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(mgr, ref);
         if (ref) {
             if (!(ref & 1)) {
                 RefCounted* p = (RefCounted*)ref;
@@ -9130,10 +9130,10 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All(Owner* self) {  // flagg
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_ColorTransform
 
 // @f4 0x1423c7200
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix3D {
 struct Context
 {
     char field_00[0xa8];
@@ -9153,7 +9153,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -9173,7 +9173,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_2(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix3D(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -9181,7 +9181,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_2(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -9197,10 +9197,10 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_2(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix3D
 
 // @f4 0x1423c72a0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix {
 struct Context
 {
     char field_00[0xa8];
@@ -9220,7 +9220,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -9240,7 +9240,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_3(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -9248,7 +9248,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_3(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -9264,10 +9264,10 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_3(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_Matrix
 
 // @f4 0x1423c7340
-namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_PerspectiveProjection {
 // Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> >::~UnboxArgV0
 // src: PDB 1.10.155
 
@@ -9308,7 +9308,7 @@ struct UnboxArgV0
 };
 
 // src: PDB 1.10.155
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(Value* pResult, GcObject* pObject);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* pResult, GcObject* pObject);
 // src: PDB 1.10.155
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* pObject);
 
@@ -9320,7 +9320,7 @@ enum
 
 // Stores the held reference into the result value, then drops the reference the
 // helper owns.
-void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_4(UnboxArgV0* self)
+void Scaleform_GFx_AS3_UnboxArgV0_dtor_PerspectiveProjection(UnboxArgV0* self)
 {
     if (!self->Vm->HandleException)
     {
@@ -9328,7 +9328,7 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_4(UnboxArgV0* self)
         GcObject* pObject = self->r;
         if (pObject != nullptr)
             pObject->RefCount = (pObject->RefCount + 1) & Mask_AddRef;
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(pResult, pObject);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(pResult, pObject);
         if (pObject != nullptr && ((uintptr_t)pObject & 1) == 0)
         {
             unsigned int refCount = pObject->RefCount;
@@ -9358,10 +9358,10 @@ void Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_4(UnboxArgV0* self)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_PerspectiveProjection
 
 // @f4 0x1423c7450
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_double_Point {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -9451,10 +9451,10 @@ UnboxArgV1<double, Instances::fl_geom::Point*>::~UnboxArgV1()
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_double_Point
 
 // @f4 0x1423c7490
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_double_Vector3D {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -9544,10 +9544,10 @@ UnboxArgV1<double, Instances::fl_geom::Vector3D*>::~UnboxArgV1()
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_double_Vector3D
 
 // @f4 0x1423c74d0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Matrix3D_DisplayObject {
 struct Context
 {
     char field_00[0xa8];
@@ -9567,7 +9567,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -9587,7 +9587,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Matrix3D_DisplayObject(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -9595,7 +9595,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -9611,10 +9611,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Matrix3D_DisplayObject
 
 // @f4 0x1423c7570
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Matrix3D {
 struct Context
 {
     char field_00[0xa8];
@@ -9634,7 +9634,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -9654,7 +9654,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_2(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_SPtr_fl_geom_Matrix3D(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -9662,7 +9662,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_2(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -9678,10 +9678,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_2(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Matrix3D
 
 // @f4 0x1423c7610
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_5 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Point_double {
 struct Context
 {
     char field_00[0xa8];
@@ -9701,7 +9701,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -9721,7 +9721,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_3(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_Point(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -9729,7 +9729,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_3(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -9745,10 +9745,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_3(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_Point_double
 
 // @f4 0x1423c76b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_6 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Vector3D {
 struct Context
 {
     char field_00[0xa8];
@@ -9768,7 +9768,7 @@ struct Holder
     Object* object;
 };
 
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(void* target, Object* object);
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Object* object);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Object* object);
 
 inline bool IsTagged(Object* object)
@@ -9788,7 +9788,7 @@ inline void Release(Object* object)
 }
 
 // Passes the held object to a handler, then releases the holder's reference.
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_4(Holder* holder)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_SPtr_fl_geom_Vector3D(Holder* holder)
 {
     if (!holder->context->skip) {
         void* target = holder->target;
@@ -9796,7 +9796,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_4(Holder* holder)
         if (object) {
             object->refs = (object->refs + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(target, object);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(target, object);
         Release(object);
     }
     Object* held = holder->object;
@@ -9812,10 +9812,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_4(Holder* holder)
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_6
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Vector3D
 
 // @f4 0x1423c7750
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_7 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_vec_Vector_object_ASString {
 struct RefCounted {
     uint64_t field_00;
     uint64_t field_08;
@@ -9844,10 +9844,10 @@ struct TargetObject {
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(SharedCounter* counter);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(uint64_t arg1, RefCounted* refObject);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(uint64_t arg1, RefCounted* refObject);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted* refObject);
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_5(TargetObject* target) {
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_vec_Vector_object_ASString(TargetObject* target) {
     SharedCounter* counter = target->counter;
     counter->count -= 1;
     if (counter->count == 0) {
@@ -9861,7 +9861,7 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_5(TargetObject* target) 
         if (refObject) {
             refObject->refCountAndFlags = (refObject->refCountAndFlags + 1) & 0x8fbfffff;
         }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Scaleform_GFx_AS3_Object(arg1, refObject);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(arg1, refObject);
         if (refObject) {
             if (!(reinterpret_cast<uintptr_t>(refObject) & 1)) {
                 uint32_t count = refObject->refCountAndFlags;
@@ -9886,10 +9886,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_5(TargetObject* target) 
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_7
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_vec_Vector_object_ASString
 
 // @f4 0x1423c7800
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_8 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_Rectangle {
 struct Config
 {
     char pad00[0xa8];
@@ -9915,10 +9915,10 @@ struct Source
     Dest* dest;       // 0x08
     uint8_t value;              // 0x10
 
-    void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_6();
+    void Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Rectangle();
 };
 
-void Source::Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_6()
+void Source::Scaleform_GFx_AS3_UnboxArgV1_dtor_fl_geom_Rectangle()
 {
     if (!config->locked)
     {
@@ -9930,10 +9930,10 @@ void Source::Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_6()
         d->payload = p;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_8
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_Rectangle
 
 // @f4 0x1423c7840
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_9 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_Vector3D {
 // Stores a boolean into a typed value slot unless the owner is locked (reasoned name kept as FUN_).
 
 struct ValueOwner
@@ -9976,7 +9976,7 @@ inline void StoreBool(ValueSlot* slot, bool value)
     slot->payload = p;
 }
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_7(SetBoolContext* ctx)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_fl_geom_Vector3D(SetBoolContext* ctx)
 {
     if (!ctx->owner->locked)
     {
@@ -9985,10 +9985,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_7(SetBoolContext* ctx)
         StoreBool(slot, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_9
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_Vector3D
 
 // @f4 0x1423c7880
-namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_10 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_fl_vec_Vector_object {
 // Stores a boolean into a typed value slot unless the owner is locked (reasoned name kept as FUN_).
 
 struct ValueOwner
@@ -10031,7 +10031,7 @@ inline void StoreBool(ValueSlot* slot, bool value)
     slot->payload = p;
 }
 
-void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_8(SetBoolContext* ctx)
+void Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_fl_vec_Vector_object(SetBoolContext* ctx)
 {
     if (!ctx->owner->locked)
     {
@@ -10040,10 +10040,10 @@ void Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_8(SetBoolContext* ctx)
         StoreBool(slot, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_AS3_Obj_Geom_All_10
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV1_dtor_bool_fl_vec_Vector_object
 
 // @f4 0x1423c7900
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_double_Point {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10146,10 +10146,10 @@ UnboxArgV2<double, Instances::fl_geom::Point*, Instances::fl_geom::Point*>::~Unb
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_double_Point
 
 // @f4 0x1423c7940
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_double_Vector3D {
 namespace Scaleform {
 namespace GFx {
 namespace AS3 {
@@ -10252,10 +10252,10 @@ UnboxArgV2<double, Instances::fl_geom::Vector3D*, Instances::fl_geom::Vector3D*>
 }  // namespace AS3
 }  // namespace GFx
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_double_Vector3D
 
 // @f4 0x1423c79b0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_Vector3D_double {
 // Stores a boolean into a typed value slot unless the owner is locked (reasoned name kept as FUN_).
 
 struct ValueOwner
@@ -10298,7 +10298,7 @@ inline void StoreBool(ValueSlot* slot, bool value)
     slot->payload = p;
 }
 
-void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All(SetBoolContext* ctx)
+void Scaleform_GFx_AS3_UnboxArgV2_dtor_double(SetBoolContext* ctx)
 {
     if (!ctx->owner->locked)
     {
@@ -10307,10 +10307,10 @@ void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All(SetBoolContext* ctx)
         StoreBool(slot, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_Vector3D_double
 
 // @f4 0x1423c79f0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_bool_Vector3D {
 // Stores a boolean into a typed value slot unless the owner is locked (reasoned name kept as FUN_).
 
 struct ValueOwner
@@ -10353,7 +10353,7 @@ inline void StoreBool(ValueSlot* slot, bool value)
     slot->payload = p;
 }
 
-void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_2(SetBoolContext* ctx)
+void Scaleform_GFx_AS3_UnboxArgV2_dtor_bool_Vector3D(SetBoolContext* ctx)
 {
     if (!ctx->owner->locked)
     {
@@ -10362,10 +10362,10 @@ void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_2(SetBoolContext* ctx)
         StoreBool(slot, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_bool_Vector3D
 
 // @f4 0x1423c7a30
-namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_5 {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_fl_vec {
 // Scaleform::GFx::AS3::UnboxArgV2<bool,Scaleform::GFx::AS3::Instances::fl_vec::Vector_object *,Scaleform::GFx::ASString const &>::~UnboxArgV2  // src: PDB 1.10.155
 
 namespace Scaleform {
@@ -10430,7 +10430,7 @@ namespace Scaleform {
 
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform::GFx::ASStringNode* pNode);
 
-void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_3(Scaleform::GFx::AS3::UnboxArgV2* thisPtr)
+void Scaleform_GFx_AS3_UnboxArgV2_dtor_fl_vec(Scaleform::GFx::AS3::UnboxArgV2* thisPtr)
 {
     Scaleform::GFx::ASStringNode* pNode = thisPtr->a1.pNode;
     if (--pNode->refCount == 0)
@@ -10446,10 +10446,10 @@ void Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_3(Scaleform::GFx::AS3::U
         result->value.VS = vs;
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_fl_vec
 
 // @f4 0x1423c7ad0
-namespace ns_Scaleform_GFx_AS3_UnboxArgV3_dtor_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_UnboxArgV3_dtor_Vector3D {
 // Stores a boolean into a typed value slot unless the owner is locked (reasoned name kept as FUN_).
 
 struct ValueOwner
@@ -10492,7 +10492,7 @@ inline void StoreBool(ValueSlot* slot, bool value)
     slot->payload = p;
 }
 
-void Scaleform_GFx_AS3_UnboxArgV3_dtor_AS3_Obj_Geom_All(SetBoolContext* ctx)
+void Scaleform_GFx_AS3_UnboxArgV3_dtor_Vector3D(SetBoolContext* ctx)
 {
     if (!ctx->owner->locked)
     {
@@ -10501,7 +10501,7 @@ void Scaleform_GFx_AS3_UnboxArgV3_dtor_AS3_Obj_Geom_All(SetBoolContext* ctx)
         StoreBool(slot, value);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_dtor_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_UnboxArgV3_dtor_Vector3D
 
 // @f4 0x1423c7b10
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_dtor {
@@ -10846,7 +10846,7 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Cls* self)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor
 
 // @f4 0x1423c8080
-namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform {
 // Object whose reference count and flag bits share one word at offset 0x20.
 struct CountedObject {
     uint64_t field_00;
@@ -10865,7 +10865,7 @@ struct CountedHandle {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All(CountedHandle* destination, const CountedHandle* source) {
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform(CountedHandle* destination, const CountedHandle* source) {
     if (source != destination) {
         CountedObject* newObject = source->object;
         if (newObject) {
@@ -10887,10 +10887,10 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All(CountedHa
     }
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_ColorTransform
 
 // @f4 0x1423c80f0
-namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D {
 // Object whose reference count and flag bits share one word at offset 0x20.
 struct CountedObject {
     uint64_t field_00;
@@ -10909,7 +10909,7 @@ struct CountedHandle {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_2(CountedHandle* destination, const CountedHandle* source) {
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D(CountedHandle* destination, const CountedHandle* source) {
     if (source != destination) {
         CountedObject* newObject = source->object;
         if (newObject) {
@@ -10931,10 +10931,10 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_2(Counted
     }
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Matrix3D
 
 // @f4 0x1423c8160
-namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_3 {
+namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Matrix {
 // Object whose reference count and flag bits share one word at offset 0x20.
 struct CountedObject {
     uint64_t field_00;
@@ -10953,7 +10953,7 @@ struct CountedHandle {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_3(CountedHandle* destination, const CountedHandle* source) {
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Matrix(CountedHandle* destination, const CountedHandle* source) {
     if (source != destination) {
         CountedObject* newObject = source->object;
         if (newObject) {
@@ -10975,10 +10975,10 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_3(Counted
     }
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_3
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Matrix
 
 // @f4 0x1423c81d0
-namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_4 {
+namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection {
 // Object whose reference count and flag bits share one word at offset 0x20.
 struct CountedObject {
     uint64_t field_00;
@@ -10997,7 +10997,7 @@ struct CountedHandle {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_4(CountedHandle* destination, const CountedHandle* source) {
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection(CountedHandle* destination, const CountedHandle* source) {
     if (source != destination) {
         CountedObject* newObject = source->object;
         if (newObject) {
@@ -11019,10 +11019,10 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_4(Counted
     }
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_4
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_PerspectiveProjection
 
 // @f4 0x1423c8240
-namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_5 {
+namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle {
 // Object whose reference count and flag bits share one word at offset 0x20.
 struct CountedObject {
     uint64_t field_00;
@@ -11041,7 +11041,7 @@ struct CountedHandle {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_5(CountedHandle* destination, const CountedHandle* source) {
+CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle(CountedHandle* destination, const CountedHandle* source) {
     if (source != destination) {
         CountedObject* newObject = source->object;
         if (newObject) {
@@ -11063,10 +11063,10 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_5(Counted
     }
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_5
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Rectangle
 
 // @f4 0x1423c82b0
-namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_6 {
+namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Vector3D {
 namespace Scaleform
 {
 	typedef uintptr_t UPInt;
@@ -11158,23 +11158,23 @@ namespace Scaleform
 		}
 	}
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_AS3_Obj_Geom_All_6
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_operator_assign_Vector3D
 
 // @f4 0x1423c8430
-namespace ns_Scaleform_Render_operator_mul_AS3_Obj_Geom_All {
-void Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Render_Matrix3x4(void* apThis);
+namespace ns_Scaleform_Render_operator_mul_Matrix3x4 {
+void Scaleform_Render_Matrix3x4_float_MultiplyMatrix(void* apThis);
 
-void* Scaleform_Render_operator_mul_AS3_Obj_Geom_All(void* apThis)
+void* Scaleform_Render_operator_mul_Matrix3x4(void* apThis)
 {
-	Scaleform_Render_Matrix3x4_float_MultiplyMatrix_Render_Matrix3x4(apThis);
+	Scaleform_Render_Matrix3x4_float_MultiplyMatrix(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_Render_operator_mul_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_Render_operator_mul_Matrix3x4
 
 // @f4 0x1423c8490
-namespace ns_Scaleform_operator_add_Scaleform_String_Scaleform_GFx_ASString {
-uint64_t Scaleform_String_ctor_char_u_int64(uint64_t, uint64_t, uint32_t);
-uint64_t Scaleform_String_operator_add_Scaleform_String(uint64_t, uint64_t, uint64_t);
+namespace ns_Scaleform_operator_add_String_GFx {
+uint64_t Scaleform_String_ctor_uint64(uint64_t, uint64_t, uint32_t);
+uint64_t Scaleform_String_operator_add_SF_String(uint64_t, uint64_t, uint64_t);
 class DispatchInterface_4b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11194,14 +11194,14 @@ public:
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
 
-uint64_t Scaleform_operator_add_Scaleform_String_Scaleform_GFx_ASString(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     uint64_t outputValue1;
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg3);
     const uint32_t value191 = *reinterpret_cast<const uint32_t*>(value101 + 0x20);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value101);
-    const uint64_t callResult311 = Scaleform_String_ctor_char_u_int64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
-    Scaleform_String_operator_add_Scaleform_String(arg2, arg1, callResult311);
+    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
+    Scaleform_String_operator_add_SF_String(arg2, arg1, callResult311);
     const uint64_t value501 = outputValue1;
     const uint32_t atomicValue591 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1);
     if (!(atomicValue591 != 0)) {
@@ -11211,7 +11211,7 @@ uint64_t Scaleform_operator_add_Scaleform_String_Scaleform_GFx_ASString(uint64_t
     }
     return arg1;
 }
-}   // namespace ns_Scaleform_operator_add_Scaleform_String_Scaleform_GFx_ASString
+}   // namespace ns_Scaleform_operator_add_String_GFx
 
 // @f4 0x1423c84f0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_ColorTransform_scalar_deleting_dtor {
@@ -13236,7 +13236,7 @@ void Scaleform_Render_Matrix4x4_double_Invert_Object::Scaleform_Render_Matrix4x4
 // @f4 0x1423ca8f0
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeInstance {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* self, void* arg);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* arg);
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
 
 struct Cls {
@@ -13255,7 +13255,7 @@ extern "C" void** Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeIn
 {
     void* rbx = Scaleform_GFx_AS3_Traits_Alloc(arg);
     if (rbx != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(rbx, arg);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(rbx, arg);
         void* vtbl = &Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
         *out = rbx;
         *reinterpret_cast<void**>(rbx) = vtbl;
@@ -13312,12 +13312,12 @@ struct OutHolder {
 
 extern void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable;
 TargetObj* Scaleform_GFx_AS3_Traits_Alloc(void* arg);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(TargetObj* obj, void* arg);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(TargetObj* obj, void* arg);
 
 OutHolder Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeInstance(void* arg) {
     TargetObj* obj = Scaleform_GFx_AS3_Traits_Alloc(arg);
     if (obj) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(obj, arg);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(obj, arg);
         obj->vtable = &Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable;
         obj->unk_40 = 0;
         obj->unk_48 = 0;
@@ -13333,7 +13333,7 @@ OutHolder Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeInstance(void* arg
 // @f4 0x1423caa60
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
-uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(uint64_t, uint64_t);
+uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
 double tan_2(double);
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable[];
@@ -13344,7 +13344,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInst
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
     if (!(callResult1 == 0)) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(callResult1, arg2);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x58) = 0;
         const double value4 = real_3fdeb7c166fdfe3a;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
@@ -13489,7 +13489,7 @@ public:
 }
 
 void* Scaleform_GFx_AS3_Traits_Alloc(void* t);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* obj, void* t);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* obj, void* t);
 
 extern const uint8_t Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable[];
 
@@ -13505,7 +13505,7 @@ Pickable_3cab80<Instances::fl_geom::Rectangle> Rectangle::MakeInstance(Rectangle
     Instances::fl_geom::Rectangle* instance = (Instances::fl_geom::Rectangle*)Scaleform_GFx_AS3_Traits_Alloc(&t);
     if (instance != 0)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(instance, &t);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(instance, &t);
         *(const uint8_t**)instance = Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable;
         *(uint64_t*)((uint8_t*)instance + 0x40) = 0;
         *(uint64_t*)((uint8_t*)instance + 0x48) = 0;
@@ -13525,7 +13525,7 @@ Pickable_3cab80<Instances::fl_geom::Rectangle> Rectangle::MakeInstance(Rectangle
 // @f4 0x1423cac00
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeInstance {
 uint64_t Scaleform_GFx_AS3_Traits_Alloc(uint64_t);
-uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(uint64_t, uint64_t);
+uint64_t Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(uint64_t, uint64_t);
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable[];
 
@@ -13533,7 +13533,7 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeInstance(uint64_
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
     if (!(callResult1 == 0)) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(callResult1, arg2);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x40) = 0;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable);
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
@@ -13665,12 +13665,12 @@ struct ColorTransform {
 extern const void* const Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable[];
 
 ColorTransform* Scaleform_GFx_AS3_Traits_Alloc(ScriptHeap* heap);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(ColorTransform* transform, ScriptHeap* heap);
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(TransformOwner* owner, ColorTransform* transform);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(ColorTransform* transform, ScriptHeap* heap);
+void Scaleform_GFx_AS3_Value_Pick_Object(TransformOwner* owner, ColorTransform* transform);
 
 // Constructs an identity colour transform in memory.
 inline ColorTransform* InitIdentity(ColorTransform* transform, ScriptHeap* heap) {
-    Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(transform, heap);
+    Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(transform, heap);
     transform->vtable = Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_vftable;
     transform->alpha.scale = 1.0;
     transform->blue.scale = 1.0;
@@ -13687,7 +13687,7 @@ inline ColorTransform* InitIdentity(ColorTransform* transform, ScriptHeap* heap)
 void Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeObject(void* unused, TransformOwner* owner, ScriptHeap* heap) {
     ColorTransform* memory = Scaleform_GFx_AS3_Traits_Alloc(heap);
     ColorTransform* transform = memory ? InitIdentity(memory, heap) : 0;
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(owner, transform);
+    Scaleform_GFx_AS3_Value_Pick_Object(owner, transform);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeObject
 
@@ -13695,14 +13695,14 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_ColorTransform_MakeObject(void* un
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject {
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(void* object, void* source);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* destination, void* value);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject(void* object, void* destination, void* source)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_ctor(found, source);
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(destination, found);
+    return Scaleform_GFx_AS3_Value_Pick_Object(destination, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix3D_MakeObject
 
@@ -13723,15 +13723,15 @@ struct CreatedObject
 };
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* context);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(CreatedObject* object, void* context);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* source, CreatedObject* object);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* context);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* source, CreatedObject* object);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, void* source, void* context)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(context);
     if (created != NULL)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(created, context);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(created, context);
         created->unknown000 = Scaleform_GFx_AS3_Instances_fl_geom_Matrix_vftable;
         created->unknown040 = 0;
         created->unknown048 = 0;
@@ -13744,16 +13744,16 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject(void* output, v
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(source, created);
+    return Scaleform_GFx_AS3_Value_Pick_Object(source, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Matrix_MakeObject
 
 // @f4 0x1423cae50
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeObject {
 extern "C" void* Scaleform_GFx_AS3_Traits_Alloc(void* self);
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* self, void* a);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, void* a);
 extern "C" double tan_2(double x);
-extern "C" void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* self, void* a);
+extern "C" void Scaleform_GFx_AS3_Value_Pick_Object(void* self, void* a);
 extern "C" double real_3fdeb7c166fdfe3a;
 extern "C" double real_406f400000000000;
 extern "C" float Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable[];
@@ -13772,7 +13772,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_M
 {
     void* rbx = Scaleform_GFx_AS3_Traits_Alloc(b);
     if (rbx != nullptr) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(rbx, b);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(rbx, b);
         Cls* obj = static_cast<Cls*>(rbx);
         obj->unk58 = 0;
         double xmm0 = real_3fdeb7c166fdfe3a;
@@ -13785,7 +13785,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_M
     } else {
         rbx = nullptr;
     }
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a, rbx);
+    Scaleform_GFx_AS3_Value_Pick_Object(a, rbx);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeObject
 
@@ -13803,8 +13803,8 @@ struct Result0
 
 extern char Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable[];
 Result0* Scaleform_GFx_AS3_Traits_Alloc(unsigned __int64);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Result0*, unsigned __int64);
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(unsigned __int64, Result0*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Result0*, unsigned __int64);
+void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
@@ -13812,7 +13812,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject(void*, unsigned _
 	Result0* v0;
 	if (r0)
 	{
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(r0, auiArg2);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(r0, auiArg2);
 	r0->u40 = 0;
 	r0->p0 = Scaleform_GFx_AS3_Instances_fl_geom_Point_vftable;
 	r0->u48 = 0;
@@ -13822,7 +13822,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject(void*, unsigned _
 	{
 	v0 = 0;
 	}
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(auiArg1, v0);
+	Scaleform_GFx_AS3_Value_Pick_Object(auiArg1, v0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Point_MakeObject
 
@@ -13841,15 +13841,15 @@ struct CreatedObject
 };
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(CreatedObject* object, void* source);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* output, CreatedObject* object);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* context, void* output, void* source)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (created != NULL)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(created, source);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(created, source);
         created->unknown000 = &Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_vftable;
         created->unknown040 = 0;
         created->unknown048 = 0;
@@ -13860,7 +13860,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject(void* contex
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(output, created);
+    return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Rectangle_MakeObject
 
@@ -13877,8 +13877,8 @@ struct Result0
 
 extern char Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable[];
 Result0* Scaleform_GFx_AS3_Traits_Alloc(unsigned __int64);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(Result0*, unsigned __int64);
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(unsigned __int64, Result0*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Result0*, unsigned __int64);
+void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
@@ -13886,7 +13886,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject(void*, unsign
 	Result0* v0;
 	if (r0)
 	{
-	Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(r0, auiArg2);
+	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(r0, auiArg2);
 	r0->u40 = 0;
 	r0->p0 = Scaleform_GFx_AS3_Instances_fl_geom_Transform_vftable;
 	v0 = r0;
@@ -13895,7 +13895,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject(void*, unsign
 	{
 	v0 = 0;
 	}
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(auiArg1, v0);
+	Scaleform_GFx_AS3_Value_Pick_Object(auiArg1, v0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Transform_MakeObject
 
@@ -13914,15 +13914,15 @@ struct CreatedObject
 };
 
 CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(CreatedObject* object, void* source);
-void* Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* output, CreatedObject* object);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
+void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context, void* output, void* source)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (created != NULL)
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(created, source);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(created, source);
         created->unknown000 = &Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         created->unknown040 = 0;
         created->unknown048 = 0;
@@ -13933,7 +13933,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject(void* context
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(output, created);
+    return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_geom_Vector3D_MakeObject
 
@@ -14138,7 +14138,7 @@ extern "C" Matrix* Scaleform_Render_Matrix2x4_double_Rotation(Matrix* result, do
 }   // namespace ns_Scaleform_Render_Matrix2x4_double_Rotation
 
 // @f4 0x1423cb890
-namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_double_Scaleform_Render_Point3_double {
+namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_AS3_Obj_Geom_All_2 {
 // src: PC_PDB_2019 0x1423cb890 (function name, class names)
 // src: PDB 1.10.155 (members, parameter and helper names, layouts, base classes, template arguments)
 namespace Scaleform
@@ -14217,7 +14217,7 @@ namespace Scaleform
         }
     }
 }
-}   // namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_double_Scaleform_Render_Point3_double
+}   // namespace ns_Scaleform_Render_Matrix4x4_double_Rotation_AS3_Obj_Geom_All_2
 
 // @f4 0x1423cba10
 namespace ns_Scaleform_Render_Matrix4x4_double_Scaling {
@@ -14243,7 +14243,7 @@ Transform128* Scaleform_Render_Matrix4x4_double_Scaling(Transform128* transform,
 }   // namespace ns_Scaleform_Render_Matrix4x4_double_Scaling
 
 // @f4 0x1423cbb10
-namespace ns_Scaleform_GFx_AS3_SPtr_Set_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_SPtr_Set_ColorTransform {
 // A reference-counted object: the intrusive counter lives at offset 0x20.
 struct RefCounted {
     void* vtable;
@@ -14286,7 +14286,7 @@ Handle* RefCountedHandle_Assign(Handle* self, const Handle* other)
     }
     return self;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_ColorTransform
 
 // @f4 0x1423cbb80
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_Set {
@@ -14377,7 +14377,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_Set
 
 // @f4 0x1423cbc60
-namespace ns_Scaleform_GFx_AS3_SPtr_Set_AS3_Obj_Geom_All_2 {
+namespace ns_Scaleform_GFx_AS3_SPtr_Set_PerspectiveProjection {
 // Object whose reference count and flag bits share one word at offset 0x20.
 struct CountedObject {
     uint64_t field_00;
@@ -14396,7 +14396,7 @@ struct CountedHandle {
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(CountedObject* object);
 
 // Copy-assigns a handle: retains the new object, releases the old one unless it is tagged, then stores the new pointer.
-CountedHandle* Scaleform_GFx_AS3_SPtr_Set_AS3_Obj_Geom_All(CountedHandle* destination, const CountedHandle* source) {
+CountedHandle* Scaleform_GFx_AS3_SPtr_Set_fl_geom(CountedHandle* destination, const CountedHandle* source) {
     if (source != destination) {
         CountedObject* newObject = source->object;
         if (newObject) {
@@ -14418,7 +14418,7 @@ CountedHandle* Scaleform_GFx_AS3_SPtr_Set_AS3_Obj_Geom_All(CountedHandle* destin
     }
     return destination;
 }
-}   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_AS3_Obj_Geom_All_2
+}   // namespace ns_Scaleform_GFx_AS3_SPtr_Set_PerspectiveProjection
 
 // @f4 0x1423cbcd0
 namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_Set {
@@ -14817,7 +14817,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_add {
 // src: PC_PDB_2019 0x1423cc760
 
 extern "C" char Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* obj, void* traits) throw();
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* obj, void* traits) throw();
 
 namespace Scaleform {
 namespace GFx {
@@ -14934,7 +14934,7 @@ void Vector3D::add(SPtr<Vector3D>& result, Vector3D* v) throw()
     void* mem = traits->Alloc();
     Vector3D* res;
     if (mem) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(mem, traits);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(mem, traits);
         *((void**)mem) = Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         res = (Vector3D*)mem;
         res->x = 0.0;
@@ -15007,16 +15007,16 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet(const Record* self,
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomGet
 
 // @f4 0x1423cd3d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_void {
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_void(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightGet_AS3_Obj_Geom_All
 
 // @f4 0x1423cd4b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet {
@@ -15159,9 +15159,9 @@ struct Holder {
     double y;
 };
 
-extern "C" char string_2427;
+extern "C" char str_flash_geom_Point;
 
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(void* obj, void* output, void* arg, const char* className, uint32_t count, Value* values);
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* obj, void* output, void* arg, const char* className, uint32_t count, Value* values);
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Point_clone(Holder* holder, void* arg)
 {
@@ -15174,7 +15174,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Point_clone(Holder* holder, void* arg)
     values[1].number = holder->y;
 
     void* result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(holder->inner->target, &result, arg, &string_2427, 2, values);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(holder->inner->target, &result, arg, &str_flash_geom_Point, 2, values);
 
     Value* p = values + 2;
     for (int i = 1; i >= 0; --i) {
@@ -15270,16 +15270,16 @@ void ColorTransform::colorSet(const Value&, UInt32 value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorSet
 
 // @f4 0x1423cdb50
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_void {
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_void(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_colorTransformGet_AS3_Obj_Geom_All
 
 // @f4 0x1423ce080
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat {
@@ -15330,28 +15330,28 @@ void ColorTransform::concat(const Value&, fl_geom::ColorTransform* second)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_concat
 
 // @f4 0x1423ce290
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_void {
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_void(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedColorTransformGet_AS3_Obj_Geom_All
 
 // @f4 0x1423ce6d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_void {
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_void(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_concatenatedMatrixGet_AS3_Obj_Geom_All
 
 // @f4 0x1423cea70
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_contains {
@@ -15809,7 +15809,7 @@ public:
     double x, y, z, w;
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* obj, const InstanceTraits::Traits& t) throw();
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* obj, const InstanceTraits::Traits& t) throw();
 extern const void* const Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
 
 // src: PC_PDB_2019 0x1423ceed0
@@ -15821,7 +15821,7 @@ void Vector3D::crossProduct(SPtr<Vector3D>& result, Vector3D* v) throw()
     InstanceTraits::Traits& tr = *pTraits;
     Pickable<Vector3D> r = (Vector3D*)tr.Alloc();
     if (r.pObject) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(r.pObject, tr);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(r.pObject, tr);
         *(const void**&)r.pObject = Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         r->x = 0;
         r->y = 0;
@@ -15844,7 +15844,7 @@ void Vector3D::crossProduct(SPtr<Vector3D>& result, Vector3D* v) throw()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_crossProduct
 
 // @f4 0x1423cf090
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr {
 struct RefObj {
     char pad[0x18];
     int refCount;
@@ -15869,7 +15869,7 @@ Status* Scaleform_GFx_AS3_VM_Error_ctor(Status* out, int code, void* obj);
 void Scaleform_GFx_AS3_VM_ThrowError(void* a, Status* b);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj* obj);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All(Source* src) {
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr(Source* src) {
     Status st;
     void* o = ((Holder*)src->ptr)->obj;
     Scaleform_GFx_AS3_VM_ThrowError(o, Scaleform_GFx_AS3_VM_Error_ctor(&st, 1001, o));
@@ -15877,7 +15877,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All(Sou
     if (--obj->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(obj);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_SPtr
 
 // @f4 0x1423cf0e0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy {
@@ -15930,31 +15930,31 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy(Obj* obj, void* un
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy
 
 // @f4 0x1423cf170
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_Scaleform_GFx_AS3_Instances_fl_geom_Point {
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_Scaleform_GFx_AS3_Instances_fl_geom_Point(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_Scaleform_GFx_AS3_Instances_fl_geom_Point
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All
 
 // @f4 0x1423cf2c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D {
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All
 
 // @f4 0x1423cf2e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr {
 extern const void* const Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
 
 namespace Scaleform
@@ -16207,7 +16207,7 @@ void Matrix3D::deltaTransformVector(SPtr<Vector3D>& result, Vector3D* v)
 }
 }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr
 
 // @f4 0x1423cf550
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet {
@@ -16322,7 +16322,7 @@ void Scaleform_GFx_AS3_VM_ThrowTypeError(void* pVM, VMError* error);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* pNode);
 }
 
-struct Vector3D_1423cf600
+struct LocalVector3D
 {
 	char pad[0x28];
 	Traits* pTraits;
@@ -16331,10 +16331,10 @@ struct Vector3D_1423cf600
 	double y;
 	double z;
 
-	void dotProduct(double* result, Vector3D_1423cf600* a);
+	void dotProduct(double* result, LocalVector3D* a);
 };
 
-void Vector3D_1423cf600::dotProduct(double* result, Vector3D_1423cf600* a)
+void LocalVector3D::dotProduct(double* result, LocalVector3D* a)
 {
 	if (!a)
 	{
@@ -16530,16 +16530,16 @@ void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet(co
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet
 
 // @f4 0x1423cfa30
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject {
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut);
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All {
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut);
 	return apOut;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All
 
 // @f4 0x1423cfed0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity {
@@ -16982,34 +16982,34 @@ double Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet(Object* apA
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_lengthSquaredGet
 
 // @f4 0x1423d08d0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrix3DGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d0ea0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_matrixGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d1420
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_nearEquals {
@@ -17305,34 +17305,34 @@ void ScriptPosition::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint(v
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint
 
 // @f4 0x1423d1750
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_perspectiveProjectionGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d1d50
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Transform_pixelBoundsGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d24a0
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_polar {
@@ -17377,7 +17377,7 @@ struct Owner
     Holder* movie;    // 0x28
 };
 
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(void* holder, Dummy* result, void* out, const char* name, uint32_t count, Value* args) throw();
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* holder, Dummy* result, void* out, const char* name, uint32_t count, Value* args) throw();
 
 void Scaleform_GFx_AS3_Classes_fl_geom_Point_polar(Owner* self, void* out, double scale, double angle)
 {
@@ -17388,7 +17388,7 @@ void Scaleform_GFx_AS3_Classes_fl_geom_Point_polar(Owner* self, void* out, doubl
     args[1].Init();
     args[1].number = sin(angle) * scale;
     Dummy result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(self->movie->holder, &result, out, "flash.geom.Point", 2, args);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(self->movie->holder, &result, out, "flash.geom.Point", 2, args);
     Value* p = args + 2;
     for (int i = 1; i >= 0; --i)
     {
@@ -17399,19 +17399,19 @@ void Scaleform_GFx_AS3_Classes_fl_geom_Point_polar(Owner* self, void* out, doubl
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_polar
 
 // @f4 0x1423d25a0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d31f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project {
@@ -17442,22 +17442,22 @@ double Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project(Object* apArg1)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project
 
 // @f4 0x1423d3220
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d3240
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr {
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* object);
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void* object);
 extern "C" void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point_SetPtr(void* destination, void* source);
@@ -17500,7 +17500,7 @@ struct SourceObject {
 
 typedef void (*QueryFn)(void*, LocalValue*, uint32_t, LocalValue*, bool);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All(SourceObject* self, void* destination) {
+void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr(SourceObject* self, void* destination) {
     LocalValue inputs[2];
     LocalValue result;
     inputs[0].type = 4;
@@ -17538,7 +17538,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterG
         }
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr
 
 // @f4 0x1423d3340
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet {
@@ -17599,19 +17599,19 @@ void PerspectiveProjection::projectionCenterSet(const Value&, Point* value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterSet
 
 // @f4 0x1423d33b0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d3a60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose {
@@ -17853,22 +17853,22 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty
 
 // @f4 0x1423d3c40
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d3c60
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr {
 struct Value;
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* v) throw();
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* v) throw();
@@ -17912,12 +17912,12 @@ struct Rectangle
     double height;              // 0x40
     double width;               // 0x48
 
-    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All(void* result);
+    void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr(void* result);
 };
 
-void Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(void* holder, Dummy* result, void* out, const char* name, uint32_t count, Value* args) throw();
+void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* holder, Dummy* result, void* out, const char* name, uint32_t count, Value* args) throw();
 
-void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All(void* out)
+void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr(void* out)
 {
     Value args[2];
     args[0].Init();
@@ -17925,7 +17925,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Ge
     args[1].Init();
     args[1].number = height;
     Dummy result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject_AS3_All_2(movie->holder, &result, out, "flash.geom.Point", 2, args);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(movie->holder, &result, out, "flash.geom.Point", 2, args);
     Value* p = args + 2;
     for (int i = 1; i >= 0; --i)
     {
@@ -17933,7 +17933,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Ge
         p->Destroy();
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeGet_SPtr
 
 // @f4 0x1423d3d20
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_sizeSet {
@@ -18053,7 +18053,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract {
 // src: PC_PDB_2019 0x1423d3eb0
 
 extern "C" char Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable[];
-extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* obj, void* traits) throw();
+extern "C" void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* obj, void* traits) throw();
 
 namespace Scaleform {
 namespace GFx {
@@ -18170,7 +18170,7 @@ void Vector3D::subtract(SPtr<Vector3D>& result, Vector3D* v) throw()
     void* mem = traits->Alloc();
     Vector3D* res;
     if (mem) {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(mem, traits);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(mem, traits);
         *((void**)mem) = Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         res = (Vector3D*)mem;
         res->x = 0.0;
@@ -18202,19 +18202,19 @@ void Vector3D::subtract(SPtr<Vector3D>& result, Vector3D* v) throw()
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_subtract
 
 // @f4 0x1423d3fe0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_toMatrix3D_AS3_Obj_Geom_All
 
 // @f4 0x1423d4290
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_toString {
@@ -18235,9 +18235,9 @@ struct Node {
 };
 struct Text {
     Node* node;
-    Text* Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(Text* result, const Text& suffix) const;
+    Text* Scaleform_GFx_ASString_operator_add(Text* result, const Text& suffix) const;
     Text() {}
-    void Scaleform_GFx_ASString_Append_Scaleform_GFx_ASString(const Text& source);
+    void Scaleform_GFx_ASString_Append(const Text& source);
     template<size_t N> Text(StringManager* manager, const char (&label)[N]) {
         node = Scaleform_GFx_ASStringManager_CreateConstStringNode(manager, label, N - 1, 0);
         ++node->references;
@@ -18357,29 +18357,29 @@ void ColorTransform::toString(Text& result)
     Text alphaOffsetPrefix;
     Text alphaOffsetField;
     Text complete;
-    result.Scaleform_GFx_ASString_Append_Scaleform_GFx_ASString(*redMultiplierLabel.Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&redMultiplierField, *redMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&redMultiplierText, redMultiplierValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&greenMultiplierStart, greenMultiplierSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&greenMultiplierPrefix, greenMultiplierLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&greenMultiplierField, *greenMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&greenMultiplierText, greenMultiplierValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&blueMultiplierStart, blueMultiplierSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&blueMultiplierPrefix, blueMultiplierLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&blueMultiplierField, *blueMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&blueMultiplierText, blueMultiplierValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&alphaMultiplierStart, alphaMultiplierSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&alphaMultiplierPrefix, alphaMultiplierLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&alphaMultiplierField, *alphaMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&alphaMultiplierText, alphaMultiplierValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&redOffsetStart, redOffsetSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&redOffsetPrefix, redOffsetLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&redOffsetField, *redOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&redOffsetText, redOffsetValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&greenOffsetStart, greenOffsetSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&greenOffsetPrefix, greenOffsetLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&greenOffsetField, *greenOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&greenOffsetText, greenOffsetValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&blueOffsetStart, blueOffsetSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&blueOffsetPrefix, blueOffsetLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&blueOffsetField, *blueOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&blueOffsetText, blueOffsetValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&alphaOffsetStart, alphaOffsetSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&alphaOffsetPrefix, alphaOffsetLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&alphaOffsetField, *alphaOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&alphaOffsetText, alphaOffsetValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&complete, close));
+    result.Scaleform_GFx_ASString_Append(*redMultiplierLabel.Scaleform_GFx_ASString_operator_add(&redMultiplierField, *redMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&redMultiplierText, redMultiplierValue))
+        ->Scaleform_GFx_ASString_operator_add(&greenMultiplierStart, greenMultiplierSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&greenMultiplierPrefix, greenMultiplierLabel)
+        ->Scaleform_GFx_ASString_operator_add(&greenMultiplierField, *greenMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&greenMultiplierText, greenMultiplierValue))
+        ->Scaleform_GFx_ASString_operator_add(&blueMultiplierStart, blueMultiplierSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&blueMultiplierPrefix, blueMultiplierLabel)
+        ->Scaleform_GFx_ASString_operator_add(&blueMultiplierField, *blueMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&blueMultiplierText, blueMultiplierValue))
+        ->Scaleform_GFx_ASString_operator_add(&alphaMultiplierStart, alphaMultiplierSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&alphaMultiplierPrefix, alphaMultiplierLabel)
+        ->Scaleform_GFx_ASString_operator_add(&alphaMultiplierField, *alphaMultiplierFormatter->Scaleform_GFx_AS3_VM_AsString(&alphaMultiplierText, alphaMultiplierValue))
+        ->Scaleform_GFx_ASString_operator_add(&redOffsetStart, redOffsetSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&redOffsetPrefix, redOffsetLabel)
+        ->Scaleform_GFx_ASString_operator_add(&redOffsetField, *redOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&redOffsetText, redOffsetValue))
+        ->Scaleform_GFx_ASString_operator_add(&greenOffsetStart, greenOffsetSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&greenOffsetPrefix, greenOffsetLabel)
+        ->Scaleform_GFx_ASString_operator_add(&greenOffsetField, *greenOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&greenOffsetText, greenOffsetValue))
+        ->Scaleform_GFx_ASString_operator_add(&blueOffsetStart, blueOffsetSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&blueOffsetPrefix, blueOffsetLabel)
+        ->Scaleform_GFx_ASString_operator_add(&blueOffsetField, *blueOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&blueOffsetText, blueOffsetValue))
+        ->Scaleform_GFx_ASString_operator_add(&alphaOffsetStart, alphaOffsetSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&alphaOffsetPrefix, alphaOffsetLabel)
+        ->Scaleform_GFx_ASString_operator_add(&alphaOffsetField, *alphaOffsetFormatter->Scaleform_GFx_AS3_VM_AsString(&alphaOffsetText, alphaOffsetValue))
+        ->Scaleform_GFx_ASString_operator_add(&complete, close));
     complete.Release();
     alphaOffsetField.Release();
     alphaOffsetPrefix.Release();
@@ -18457,9 +18457,9 @@ struct Node {
 };
 struct Text {
     Node* node;
-    Text* Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(Text* result, const Text& suffix) const;
+    Text* Scaleform_GFx_ASString_operator_add(Text* result, const Text& suffix) const;
     Text() {}
-    void Scaleform_GFx_ASString_Append_Scaleform_GFx_ASString(const Text& source);
+    void Scaleform_GFx_ASString_Append(const Text& source);
     template<size_t N> Text(StringManager* manager, const char (&label)[N]) {
         node = Scaleform_GFx_ASStringManager_CreateConstStringNode(manager, label, N - 1, 0);
         ++node->references;
@@ -18563,23 +18563,23 @@ void Matrix::toString(Text& result)
     Text tyPrefix;
     Text tyField;
     Text complete;
-    result.Scaleform_GFx_ASString_Append_Scaleform_GFx_ASString(*aLabel.Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&aField, *aFormatter->Scaleform_GFx_AS3_VM_AsString(&aText, aValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&bStart, bSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&bPrefix, bLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&bField, *bFormatter->Scaleform_GFx_AS3_VM_AsString(&bText, bValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&cStart, cSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&cPrefix, cLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&cField, *cFormatter->Scaleform_GFx_AS3_VM_AsString(&cText, cValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&dStart, dSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&dPrefix, dLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&dField, *dFormatter->Scaleform_GFx_AS3_VM_AsString(&dText, dValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&txStart, txSeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&txPrefix, txLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&txField, *txFormatter->Scaleform_GFx_AS3_VM_AsString(&txText, txValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&tyStart, tySeparator)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&tyPrefix, tyLabel)
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&tyField, *tyFormatter->Scaleform_GFx_AS3_VM_AsString(&tyText, tyValue))
-        ->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&complete, close));
+    result.Scaleform_GFx_ASString_Append(*aLabel.Scaleform_GFx_ASString_operator_add(&aField, *aFormatter->Scaleform_GFx_AS3_VM_AsString(&aText, aValue))
+        ->Scaleform_GFx_ASString_operator_add(&bStart, bSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&bPrefix, bLabel)
+        ->Scaleform_GFx_ASString_operator_add(&bField, *bFormatter->Scaleform_GFx_AS3_VM_AsString(&bText, bValue))
+        ->Scaleform_GFx_ASString_operator_add(&cStart, cSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&cPrefix, cLabel)
+        ->Scaleform_GFx_ASString_operator_add(&cField, *cFormatter->Scaleform_GFx_AS3_VM_AsString(&cText, cValue))
+        ->Scaleform_GFx_ASString_operator_add(&dStart, dSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&dPrefix, dLabel)
+        ->Scaleform_GFx_ASString_operator_add(&dField, *dFormatter->Scaleform_GFx_AS3_VM_AsString(&dText, dValue))
+        ->Scaleform_GFx_ASString_operator_add(&txStart, txSeparator)
+        ->Scaleform_GFx_ASString_operator_add(&txPrefix, txLabel)
+        ->Scaleform_GFx_ASString_operator_add(&txField, *txFormatter->Scaleform_GFx_AS3_VM_AsString(&txText, txValue))
+        ->Scaleform_GFx_ASString_operator_add(&tyStart, tySeparator)
+        ->Scaleform_GFx_ASString_operator_add(&tyPrefix, tyLabel)
+        ->Scaleform_GFx_ASString_operator_add(&tyField, *tyFormatter->Scaleform_GFx_AS3_VM_AsString(&tyText, tyValue))
+        ->Scaleform_GFx_ASString_operator_add(&complete, close));
     complete.Release();
     tyField.Release();
     tyPrefix.Release();
@@ -18643,9 +18643,9 @@ struct Node {
 };
 struct Text {
     Node* node;
-    Text* Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(Text* result, const Text& suffix) const;
+    Text* Scaleform_GFx_ASString_operator_add(Text* result, const Text& suffix) const;
     Text() {}
-    void Scaleform_GFx_ASString_Append_Scaleform_GFx_ASString(const Text& source);
+    void Scaleform_GFx_ASString_Append(const Text& source);
     template<size_t N> Text(StringManager* manager, const char (&label)[N]) {
         node = Scaleform_GFx_ASStringManager_CreateConstStringNode(manager, label, N - 1, 0);
         ++node->references;
@@ -18727,28 +18727,28 @@ void Rectangle::toString(Text& result)
     Text xText;
     Text* xResult = xFormatter->Scaleform_GFx_AS3_VM_AsString(&xText, xValue);
     Text xField;
-    Text* joined = xLabel.Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&xField, *xResult);
+    Text* joined = xLabel.Scaleform_GFx_ASString_operator_add(&xField, *xResult);
     Text afterX;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&afterX, ySeparator);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&afterX, ySeparator);
     Text yPrefix;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&yPrefix, yLabel);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&yPrefix, yLabel);
     Text yField;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&yField, *yResult);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&yField, *yResult);
     Text afterY;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&afterY, widthSeparator);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&afterY, widthSeparator);
     Text widthPrefix;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&widthPrefix, widthLabel);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&widthPrefix, widthLabel);
     Text widthField;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&widthField, *widthResult);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&widthField, *widthResult);
     Text afterWidth;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&afterWidth, heightSeparator);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&afterWidth, heightSeparator);
     Text heightPrefix;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&heightPrefix, heightLabel);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&heightPrefix, heightLabel);
     Text heightField;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&heightField, *heightResult);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&heightField, *heightResult);
     Text complete;
-    joined = joined->Scaleform_GFx_ASString_operator_add_Scaleform_GFx_ASString(&complete, close);
-    result.Scaleform_GFx_ASString_Append_Scaleform_GFx_ASString(*joined);
+    joined = joined->Scaleform_GFx_ASString_operator_add(&complete, close);
+    result.Scaleform_GFx_ASString_Append(*joined);
     complete.Release();
     heightField.Release();
     heightPrefix.Release();
@@ -18794,19 +18794,19 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet(const Record* self, un
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topGet
 
 // @f4 0x1423d5fd0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_void {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_void(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_void
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftGet_AS3_Obj_Geom_All
 
 // @f4 0x1423d60b0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topLeftSet {
@@ -18889,22 +18889,22 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet(Bounds* self, void*, d
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet
 
 // @f4 0x1423d6160
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_Scaleform_GFx_AS3_Instances_fl_geom_Point {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_Scaleform_GFx_AS3_Instances_fl_geom_Point(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_Scaleform_GFx_AS3_Instances_fl_geom_Point
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All
 
 // @f4 0x1423d6180
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr {
 class VM;
 
 // Script value: kind in the low 5 bits of flags, weak-reference bit 9.
@@ -19003,10 +19003,10 @@ public:
     double ty;
 
     VM& GetVM() const { return **reinterpret_cast<VM**>(reinterpret_cast<uint8_t*>(traits) + 0x80); }
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(void* result, PointInstance* point);
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(void* result, PointInstance* point);
 };
 
-void MatrixInstance::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(void* result, PointInstance* point)
+void MatrixInstance::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(void* result, PointInstance* point)
 {
     if (point == 0) {
         VM& vm = GetVM();
@@ -19025,26 +19025,26 @@ void MatrixInstance::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_A
         item->Release();
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr
 
 // @f4 0x1423d62c0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D {
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All {
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Self* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Self* self, Result** out)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out);
     return out;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All
 
 // @f4 0x1423d62e0
-namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All {
-struct VM_1423d62e0;
+namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr {
+struct LocalVM;
 struct Object;
 
 // Reference-counted string node.
@@ -19059,17 +19059,17 @@ struct StringNode
 };
 
 // Error raised by the script machine: an id and its message.
-struct Error_1423d62e0
+struct LocalError
 {
     int32_t ID;
     StringNode* Message;
 };
 
 void* Scaleform_GFx_AS3_Traits_Alloc(void*);
-Error_1423d62e0* Scaleform_GFx_AS3_VM_Error_ctor(Error_1423d62e0* self, int32_t id, VM_1423d62e0* vm);
-void Scaleform_GFx_AS3_VM_ThrowTypeError(VM_1423d62e0* vm, const Error_1423d62e0& e);
+LocalError* Scaleform_GFx_AS3_VM_Error_ctor(LocalError* self, int32_t id, LocalVM* vm);
+void Scaleform_GFx_AS3_VM_ThrowTypeError(LocalVM* vm, const LocalError& e);
 void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(void* self, Object* traits);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(void* self, Object* traits);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
@@ -19084,7 +19084,7 @@ inline void StringNode::Release()
 struct TraitsHeader
 {
     char pad00[0x80];
-    VM_1423d62e0* pVM;   // 80
+    LocalVM* pVM;   // 80
 };
 
 // Script object carrying a 3-D vector.
@@ -19103,7 +19103,7 @@ struct Vector3D
 
     Vector3D(Object* t) throw()
     {
-        Scaleform_GFx_AS3_Instances_fl_Object_ctor_Scaleform_GFx_AS3_InstanceTraits_Traits(this, t);
+        Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(this, t);
         vtbl = &Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_vftable;
         x = 0;
         y = 0;
@@ -19152,11 +19152,11 @@ struct Matrix3D
 };
 
 // Transforms v by the matrix (rotation, scale and translation) into a new vector object.
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Matrix3D* self, Object2& result, Vector3D* v)
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Matrix3D* self, Object2& result, Vector3D* v)
 {
     if (!v) {
-        VM_1423d62e0* vm = self->pTraits->pVM;
-        Error_1423d62e0 err;
+        LocalVM* vm = self->pTraits->pVM;
+        LocalError err;
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, *Scaleform_GFx_AS3_VM_Error_ctor(&err, 1009, vm));
         err.Message->Release();
         return;
@@ -19175,7 +19175,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_A
     res->z = nz;
     result.Set(res);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All
+}   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr
 
 // @f4 0x1423d6490
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors {
@@ -19200,8 +19200,8 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(Value*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value*);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(VM*, const RangeError*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode*);
-void Scaleform_ArrayDataDH_Resize_AS3_Obj_Vec_All_2(ArrayData*, size_t);
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthGet_u_long(Vector_double*, int*);
+void Scaleform_ArrayDataDH_Resize_double(ArrayData*, size_t);
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthGet_ulong(Vector_double*, int*);
 }
 
 // Value, Matrix3D, Vector_double and member names: src: PDB 1.10.155
@@ -19301,7 +19301,7 @@ struct ArrayData {
     __forceinline void Resize(size_t size)
     {
         const size_t oldSize = Size;
-        Scaleform_ArrayDataDH_Resize_AS3_Obj_Vec_All_2(this, size);
+        Scaleform_ArrayDataDH_Resize_double(this, size);
         for (size_t index = oldSize; index < size; ++index)
             Data[index] = 0.0;
     }
@@ -19398,7 +19398,7 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVectors(co
 {
     Value xValue, yValue, zValue;
     int length;
-    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthGet_u_long(vin, &length);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_lengthGet_ulong(vin, &length);
     const Traits* numberTraits = vout->pTraits->pVM->TraitsNumber;
     for (unsigned int index = 0; static_cast<int>(index) < length; index += 3) {
         double x, z, y;
@@ -19576,7 +19576,7 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Geom_All
 
 // @f4 0x142b33b40
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3 {
 class PmfBaseA
 {
 public:
@@ -19596,17 +19596,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_toString();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_628)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_628 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_toString;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_toString;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3
 
 // @f4 0x142b33b70
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -19614,16 +19614,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorGet(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_627)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_2() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_627 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorGet;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_ColorTransform_colorGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong
 
 // @f4 0x142b33ba0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_3 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D {
 class PmfBaseA
 {
 public:
@@ -19640,20 +19640,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_641)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_3()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_641 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_3
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D
 
 // @f4 0x142b33bd0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_4 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double {
 class PmfBaseA
 {
 public:
@@ -19670,20 +19670,20 @@ public:
 class PmfOwner : public PmfBaseA, public PmfBaseB
 {
 public:
-    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All();
+    void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_SPtr();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_642)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_4()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_642 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_AS3_Obj_Geom_All;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_rawDataGet_SPtr;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_4
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double
 
 // @f4 0x142b33c00
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_5 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9 {
 class PmfBaseA
 {
 public:
@@ -19703,17 +19703,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_clone();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_643)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_5()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_643 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_clone;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_clone;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_5
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9
 
 // @f4 0x142b33c30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_6 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D {
 class PmfBaseA
 {
 public:
@@ -19733,17 +19733,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_640)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_6()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_640 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_determinantGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_6
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D
 
 // @f4 0x142b33c60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_7 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24 {
 class PmfBaseA
 {
 public:
@@ -19763,17 +19763,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transpose();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_646)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_7()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_646 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transpose;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transpose;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_7
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24
 
 // @f4 0x142b33c90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_8 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12 {
 class PmfBaseA
 {
 public:
@@ -19793,17 +19793,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_identity();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_644)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_8()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_644 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_identity;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_identity;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_8
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12
 
 // @f4 0x142b33cc0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_9 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15 {
 class PmfBaseA
 {
 public:
@@ -19823,17 +19823,17 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_invert();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_645)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_9()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_645 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_invert;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_invert;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_9
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15
 
 // @f4 0x142b33cf0
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_10 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5 {
 struct StaticDispatchReceiver_State {};
 struct StaticDispatchReceiver_Target {};
 class StaticDispatchReceiver : public StaticDispatchReceiver_State, public StaticDispatchReceiver_Target {
@@ -19841,16 +19841,16 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity(void* event);
 };
 
-extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_648)(void* event);
+extern void (StaticDispatchReceiver::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5)(void* event);
 
 // src: REASONED; installs the member callback in the static dispatch slot.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_10() {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_648 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity;
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5() {
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5 = &StaticDispatchReceiver::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_identity;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_10
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5
 
 // @f4 0x142b33d20
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_11 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6 {
 class PmfBaseA
 {
 public:
@@ -19870,11 +19870,11 @@ public:
     void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert();
 };
 
-extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_649)();
+extern void (PmfOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6)();
 
 // stores a pointer to member
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_11()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6()
 {
-    Scaleform_GFx_AS3_ThunkFunc0_Method_649 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert;
+    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6 = &PmfOwner::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_invert;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Geom_All_11
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6

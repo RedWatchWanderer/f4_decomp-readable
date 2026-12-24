@@ -21,16 +21,16 @@ struct ErrBox { ErrorDetail* p; };
 struct ErrorState { char pad0[0xc60]; ErrorDetail detail; };
 struct Account { char pad0[0x1f0]; unsigned __int64 clientIdLen; char clientId[8]; };
 
-extern "C" char const string_2[];
-extern "C" char const string_2930[];
-extern "C" char const string_2931[];
+extern "C" char const str_empty[];
+extern "C" char const str_xb1[];
+extern "C" char const str_ps4[];
 extern "C" bool bnet_BaseHttpRequest_HasBNETKey(void*);
 extern "C" Account* bnet_GlobalInfo_GetProduct(void const*);
 extern "C" char const* bnet_impl_StringUtil_CodePointLength_char(char const*);
-extern "C" void bnet_impl_detail_FixedString_Append_14(ErrorDetail*, char const*, char const*);
+extern "C" void bnet_impl_detail_FixedString_Append_char_512_0_uint64(ErrorDetail*, char const*, char const*);
 extern "C" void bnet_BaseHttpRequest_AddBEAMKey(void*);
-extern "C" void bnet_BaseHttpRequest_AddPlatform_void(void*);
-extern "C" void bnet_BaseHttpRequest_AddUserToken_char_bool(void*, void const*, int);
+extern "C" void bnet_BaseHttpRequest_AddPlatform(void*);
+extern "C" void bnet_BaseHttpRequest_AddUserToken_char(void*, void const*, int);
 extern "C" void bnet_impl_JsonBuilder_AddKeyValue_char(JsonWriter*, char const*, void const*);
 extern "C" char const* bnet_User_GetSessionId(void const*);
 extern "C" void bnet_impl_JsonBuilder_ObjectEnd(JsonWriter*);
@@ -61,7 +61,7 @@ GameAccountLinkRequest::GameAccountLinkRequest(GlobalInfo const& info, User cons
         {
             eb.p->errorCode = 0;
             eb.p->flag = 0;
-            bnet_impl_detail_FixedString_Append_14(eb.p, "Missing OAuth client id", bnet_impl_StringUtil_CodePointLength_char("Missing OAuth client id"));
+            bnet_impl_detail_FixedString_Append_char_512_0_uint64(eb.p, "Missing OAuth client id", bnet_impl_StringUtil_CodePointLength_char("Missing OAuth client id"));
         }
     }
     else
@@ -69,16 +69,16 @@ GameAccountLinkRequest::GameAccountLinkRequest(GlobalInfo const& info, User cons
         flag = 1;
         if (!bnet_BaseHttpRequest_HasBNETKey(this))
             bnet_BaseHttpRequest_AddBEAMKey(this);
-        bnet_BaseHttpRequest_AddPlatform_void(this);
-        bnet_BaseHttpRequest_AddUserToken_char_bool(this, token, 0);
+        bnet_BaseHttpRequest_AddPlatform(this);
+        bnet_BaseHttpRequest_AddUserToken_char(this, token, 0);
         writer.BeginObject();
         char const* s;
         switch (scheme) {
-            case AUTH_UNKNOWN: s = string_2930; break;
-            case AUTH_1: s = string_2931; break;
+            case AUTH_UNKNOWN: s = str_xb1; break;
+            case AUTH_1: s = str_ps4; break;
             case AUTH_2: s = "steam"; break;
             case AUTH_3: s = "google"; break;
-            default: s = string_2; break;
+            default: s = str_empty; break;
         }
         bnet_impl_JsonBuilder_AddKeyValue_char(&writer, "scheme", s);
         bnet_impl_JsonBuilder_AddKeyValue_char(&writer, "target_session_token", bnet_User_GetSessionId(&user));

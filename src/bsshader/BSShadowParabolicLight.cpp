@@ -221,42 +221,42 @@ void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t mask)
 }   // namespace ns_BSShadowParabolicLight_Render
 
 // @f4 0x1428db7d0
-namespace ns_lambda_0bcdae91_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_0bcdae91_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowParabolicLight_lambda_0bcdae91_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_0bcdae91_operator_call
+}   // namespace ns_BSShadowParabolicLight_lambda_0bcdae91_operator_call
 
 // @f4 0x1428db860
-namespace ns_lambda_5837d9fb_operator_call {
+namespace ns_BSShadowParabolicLight_lambda_5837d9fb_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5837d9fb_operator_call(void*, void** handle)
+bool BSShadowParabolicLight_lambda_5837d9fb_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5837d9fb_operator_call
+}   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_operator_call
 
 // @f4 0x1428db880
-namespace ns_lambda_5837d9fb_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_5837d9fb_helper_func_cdecl(void* apArg)
+bool BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_5837d9fb_helper_func_cdecl
+}   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl
 
 // @f4 0x1428db8d0
 namespace ns_BSShadowParabolicLight_scalar_deleting_dtor {

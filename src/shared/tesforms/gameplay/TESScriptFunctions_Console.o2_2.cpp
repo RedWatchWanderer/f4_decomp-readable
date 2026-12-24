@@ -1,13 +1,13 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "BSScrapArray.h"
+#include "BSTArray.h"
 #include "MemoryManager.h"
 #include <string.h>
-#include "BSTArray.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include <functional>
-#include "BSScrapArray.h"
 #include <new>
 #include <stdint.h>
 #include "NiObject.h"
@@ -20,8 +20,604 @@
 #include <stdio.h>
 #include <xutility>
 
+// @f4 0x140549c10
+namespace ns_BSScrapArray_BSScript_Variable_dtor {
+struct Entry
+{
+    uint8_t unknown000[0x10];
+};
+
+struct Object
+{
+    uint8_t unknown000[8];
+    Entry* entries;
+    uint8_t unknown010[8];
+    uint32_t count;
+};
+
+void BSScript_Variable_Cleanup(Entry* entry);
+void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSTArrayBase_dtor(uint32_t* count);
+
+void BSScrapArray_BSScript_Variable_dtor(Object* object)
+{
+    Entry* entry = object->entries;
+    if (entry != NULL)
+    {
+        uint32_t count = object->count;
+        if (count != 0)
+        {
+            uint64_t remaining = count;
+            do
+            {
+                BSScript_Variable_Cleanup(entry);
+                ++entry;
+                --remaining;
+            } while (remaining != 0);
+        }
+        BSScrapArrayAllocator_Deallocate(object);
+        object->count = 0;
+    }
+    BSTArrayBase_dtor(&object->count);
+}
+}   // namespace ns_BSScrapArray_BSScript_Variable_dtor
+
+// @f4 0x140549c70
+namespace ns_BSSimpleList_TESQuestStageItem_dtor {
+struct ListNode {
+    void* field_0;
+    ListNode* next;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, int flags);
+
+// Releases every node of a singly linked list, recursively releasing each node's own list.
+void BSSimpleList_TESQuestStageItem_dtor(ListNode* list)
+{
+    while (list->next) {
+        ListNode* next = list->next->next;
+        list->next->next = 0;
+        ListNode* node = list->next;
+        if (node) {
+            BSSimpleList_TESQuestStageItem_dtor(node);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+        }
+        list->next = next;
+    }
+    list->field_0 = 0;
+}
+}   // namespace ns_BSSimpleList_TESQuestStageItem_dtor
+
+// @f4 0x140549d90
+namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_dtor {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSTArray_BSTriShape_BSScrapArrayAllocator_dtor();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_BSTriShape_BSScrapArrayAllocator_dtor()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_dtor
+
+// @f4 0x140549dc0
+namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_dtor {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_dtor();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_dtor()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_dtor
+
+// @f4 0x140549df0
+namespace ns_BSTArray_dtor_float_TESObjectREFR {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSTArray_dtor_float_TESObjectREFR();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_dtor_float_TESObjectREFR()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_dtor_float_TESObjectREFR
+
+// @f4 0x140549e20
+namespace ns_BSTArray_dtor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
+extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
+extern "C" void BSTArrayBase_dtor(void* self);
+
+typedef void (*FUN_VTABLE_DTOR)(void*);
+
+struct RefCounted {
+    void** vtable;
+    volatile long refCount;
+    uint32_t unk0c;
+};
+
+struct Element {
+    RefCounted* ptr;
+};
+
+struct Array {
+    uint64_t unk00;
+    Element* data;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t size;
+};
+
+extern "C" void BSTArray_dtor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(Array* self)
+{
+    Element* data = self->data;
+    if (data != nullptr) {
+        uint32_t size = self->size;
+        if (size != 0) {
+            Element* p = data;
+            for (uint32_t i = 0; i < size; ++i) {
+                RefCounted* obj = p->ptr;
+                if (obj != nullptr) {
+                    RefCounted* inner = reinterpret_cast<RefCounted*>(
+                        reinterpret_cast<uint8_t*>(obj) + 0x20);
+                    long prev = _InterlockedExchangeAdd(&inner->refCount, -1);
+                    if ((prev - 1) & 0x3ff) {
+                    } else {
+                        FUN_VTABLE_DTOR dtor =
+                            reinterpret_cast<FUN_VTABLE_DTOR>(inner->vtable[1]);
+                        dtor(inner);
+                    }
+                }
+                ++p;
+            }
+        }
+        BSScrapArrayAllocator_Deallocate(self);
+        self->size = 0;
+    }
+    BSTArrayBase_dtor(&self->size);
+}
+}   // namespace ns_BSTArray_dtor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager
+
+// @f4 0x140549ea0
+namespace ns_BSTArray_dtor_TESScriptFunctions_Console {
+void BSTArray_Clear_TESScriptFunctions_Console(void*, unsigned char);
+void BSTArrayBase_dtor(unsigned char*);
+void BSTArrayHeapAllocator_dtor(void*);
+
+void BSTArray_dtor_TESScriptFunctions_Console(void* apArg1)
+{
+    BSTArray_Clear_TESScriptFunctions_Console(apArg1, 1);
+    BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
+    BSTArrayHeapAllocator_dtor(apArg1);
+}
+}   // namespace ns_BSTArray_dtor_TESScriptFunctions_Console
+
+// @f4 0x140549ed0
+namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_dtor {
+struct ResourceValue
+{
+    uint32_t type;
+    uintptr_t payload;
+};
+
+struct ResourceValueArray;
+void BSScript_Variable_Cleanup(ResourceValue* value);
+void BSScrapArrayAllocator_Deallocate(ResourceValueArray* array);
+void BSTArrayBase_dtor(uint32_t* count);
+
+struct ResourceValueArray
+{
+    void* scrapHeap;
+    ResourceValue* entries;
+    size_t capacity;
+    uint32_t count;
+
+    void BSTArray_BSScript_Variable_BSScrapArrayAllocator_dtor();
+};
+
+void ResourceValueArray::BSTArray_BSScript_Variable_BSScrapArrayAllocator_dtor()
+{
+    ResourceValue* cursor = entries;
+    if (cursor)
+    {
+        if (count)
+        {
+            size_t remaining = count;
+            do
+            {
+                BSScript_Variable_Cleanup(cursor);
+                ++cursor;
+            }
+            while (--remaining);
+        }
+        BSScrapArrayAllocator_Deallocate(this);
+        count = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_dtor
+
+// @f4 0x14054a010
+namespace ns_BSTObjectArena_dtor_BSInputEnableManager {
+extern "C" void BSFixedString_dtor(void* str);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
+
+struct Item { uint64_t pad00; void* str; uint64_t pad10; ~Item() { BSFixedString_dtor(&str); } };
+struct Page { Item items[32]; Page* next; };
+struct ChunkQueue {
+    uint64_t unk00; Page* head; Page** tailNext; Page* tail;
+    Page* freeList; Item* headPtr; Item* curItem; uint32_t count;
+    void PopFrontPage(Page* cur, Page* next) {
+        if (cur == tail) { headPtr = NULL; curItem = NULL; tailNext = &head; tail = NULL; }
+        else { curItem = next->items; }
+        BSTObjectArenaScrapAlloc_Deallocate(this, cur); head = next;
+    }
+    ~ChunkQueue();
+};
+
+// Destroys remaining items and releases active and free-list pages.
+// src: reasoned name
+ChunkQueue::~ChunkQueue() {
+    while (count != 0) { curItem->~Item(); Page* cur = head; ++curItem; if (curItem >= &cur->items[32]) PopFrontPage(cur, cur->next); --count; }
+    while (head != NULL) { PopFrontPage(head, head->next); }
+    tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
+    while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
+    BSTObjectArenaScrapAllocBase_dtor(this);
+}
+}   // namespace ns_BSTObjectArena_dtor_BSInputEnableManager
+
+// @f4 0x14054a150
+namespace ns_BSTScatterTableBase_dtor_NiObjectNET {
+struct ResourceKey;
+struct ResourceValue;
+struct ResourceEntry
+{
+    ResourceKey* key;
+    ResourceValue* value;
+    void* occupancy;
+
+    void Clear()
+    {
+        if (occupancy)
+        {
+            ResourceValue* storedValue = value;
+            ResourceKey* storedKey = key;
+            BSTScatterTableKernel_NoOpFunctor_NiObjectNET(storedKey, storedValue);
+            occupancy = 0;
+        }
+    }
+
+    static void BSTScatterTableKernel_NoOpFunctor_NiObjectNET(ResourceKey* const& key, ResourceValue* const& value);
+};
+
+struct ResourceTable
+{
+    uint32_t policy;
+    uint32_t capacity;
+    uint32_t available;
+    uint32_t nextFree;
+    void* sentinel;
+    void* allocator;
+    ResourceEntry* entries;
+
+    void ResetCounters()
+    {
+        capacity = 0;
+        available = 0;
+        nextFree = 0;
+    }
+};
+
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
+{
+    ResourceEntry* entry = table->entries;
+    if (entry)
+    {
+        uint32_t remaining = table->capacity;
+        if (remaining)
+        {
+            do
+            {
+                --remaining;
+                entry->Clear();
+                ++entry;
+            }
+            while (remaining);
+        }
+
+        ResourceEntry* storage = table->entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        table->capacity = 0;
+        table->available = 0;
+        table->entries = 0;
+        table->nextFree = 0;
+    }
+    else
+    {
+        table->ResetCounters();
+    }
+}
+}   // namespace ns_BSTScatterTableBase_dtor_NiObjectNET
+
+// @f4 0x14054a210
+namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy {
+extern "C" void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(void* a, void* b);
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
+
+struct Cls {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint8_t unk10[0x10];
+    void* unk20;
+};
+
+struct Elem {
+    uint8_t unk00[8];
+    void* unk08;
+};
+
+extern "C" void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(Cls* self)
+{
+    void* rbx = self->unk20;
+    if (rbx != nullptr) {
+        uint32_t edi = self->unk04;
+        if (edi != 0) {
+            do {
+                --edi;
+                Elem* elem = static_cast<Elem*>(rbx);
+                if (elem->unk08 != nullptr) {
+                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
+                    elem->unk08 = nullptr;
+                    BSFixedString_dtor(elem);
+                }
+                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
+            } while (edi != 0);
+        }
+        void* blk = self->unk20;
+        if (MemoryManager_Instance_uiinitFence != 2U) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, blk, false);
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
+        self->unk20 = nullptr;
+        self->unk0c = 0;
+        return;
+    }
+    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
+    self->unk0c = 0;
+}
+}   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy
+
+// @f4 0x14054a460
+namespace ns_BSTSmartPointer_dtor_PropertyGroupInfo {
+// Allocator instance used for the block and the lock word that guards it.
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+// Intrusive reference count of the block released below.
+struct RefCountedBlock
+{
+    volatile long refCount;
+};
+
+void BSScript_PropertyGroupInfo_dtor(RefCountedBlock* object);
+void MemoryManager_UpdateInitState(void* allocator, int* lockState);
+void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
+
+// Drops the count of the held block; the last owner runs its finaliser and
+// hands the block to the default allocator.
+void BSTSmartPointer_dtor_PropertyGroupInfo(RefCountedBlock** slot)
+{
+    RefCountedBlock* object = *slot;
+    if (object == nullptr)
+        return;
+
+    if (_InterlockedDecrement(&object->refCount) != 0)
+        return;
+
+    BSScript_PropertyGroupInfo_dtor(object);
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+}
+}   // namespace ns_BSTSmartPointer_dtor_PropertyGroupInfo
+
+// @f4 0x14054a4c0
+namespace ns_BSTThreadScrapFunction_dtor_uint {
+struct RefStub
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void Release(bool fromOther);
+};
+
+struct ObjectStub
+{
+    void *unk00;
+    void *unk08;
+    void *unk10;
+    RefStub *ref;
+
+    // src: reasoned name - releases the stored reference twice, clearing it after each release.
+    void BSTThreadScrapFunction_dtor_uint();
+};
+
+void ObjectStub::BSTThreadScrapFunction_dtor_uint()
+{
+    RefStub *held = this->ref;
+    if (held != 0) {
+        held->Release(held != (RefStub *)this);
+        this->ref = 0;
+    }
+
+    held = this->ref;
+    if (held != 0) {
+        held->Release(held != (RefStub *)this);
+        this->ref = 0;
+    }
+}
+}   // namespace ns_BSTThreadScrapFunction_dtor_uint
+
+// @f4 0x14054a510
+namespace ns_BSTThreadScrapFunction_void_cdecl_void_dtor {
+struct ScriptCallable
+{
+    virtual void Copy();
+    virtual void Move();
+    virtual void Invoke();
+    virtual const void* TargetType() const;
+    virtual void Destroy(bool deallocate);
+};
+
+struct ScriptVisitor
+{
+    void* inlineStorage[3];
+    ScriptCallable* callable;
+
+    void Reset()
+    {
+        if (callable)
+        {
+            callable->Destroy(callable != reinterpret_cast<ScriptCallable*>(inlineStorage));
+            callable = nullptr;
+        }
+    }
+
+    ~ScriptVisitor()
+    {
+        Reset();
+    }
+};
+
+void BSTThreadScrapFunction_void_cdecl_void_dtor(ScriptVisitor& visitor)
+{
+    visitor.Reset();
+    visitor.~ScriptVisitor();
+}
+}   // namespace ns_BSTThreadScrapFunction_void_cdecl_void_dtor
+
+// @f4 0x14054a560
+namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_dtor {
+struct RefStub
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void Release(bool fromOther);
+};
+
+struct ObjectStub
+{
+    void *unk00;
+    void *unk08;
+    void *unk10;
+    RefStub *ref;
+
+    // src: reasoned name - releases the stored reference twice, clearing it after each release.
+    void BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_dtor();
+};
+
+void ObjectStub::BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_dtor()
+{
+    RefStub *held = this->ref;
+    if (held != 0) {
+        held->Release(held != (RefStub *)this);
+        this->ref = 0;
+    }
+
+    held = this->ref;
+    if (held != 0) {
+        held->Release(held != (RefStub *)this);
+        this->ref = 0;
+    }
+}
+}   // namespace ns_BSTThreadScrapFunction_bool_cdecl_BSScrapArray_BSScript_Variable_dtor
+
 // @f4 0x14054a6f0
-namespace ns_BSResource_Entry_dtor_TESScriptFunctions_Console {
+namespace ns_BSResource_Entry_dtor_NiTexture {
 extern "C" {
     void BSResource_EntryBase_dtor(void* param);
 }
@@ -45,7 +641,7 @@ struct TargetObject {
     RefCounted* refCounted;
 };
 
-void BSResource_Entry_dtor_TESScriptFunctions_Console(TargetObject* self) {
+void BSResource_Entry_dtor_NiTexture(TargetObject* self) {
     RefCounted* rc = self->refCounted;
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
@@ -55,7 +651,7 @@ void BSResource_Entry_dtor_TESScriptFunctions_Console(TargetObject* self) {
     }
     BSResource_EntryBase_dtor(self);
 }
-}   // namespace ns_BSResource_Entry_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSResource_Entry_dtor_NiTexture
 
 // @f4 0x14054a7a0
 namespace ns_std_Callable_base_SetPapyrusVarFunctor_0_dtor {
@@ -118,6 +714,105 @@ void std_Callable_obj_SetPapyrusVarFunctor_0_dtor(Object* object)
 }   // namespace ns_std_Callable_obj_SetPapyrusVarFunctor_0_dtor
 
 // @f4 0x14054a870
+namespace ns_std_Func_class_dtor_BSContainer_uint {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void releaseOwner(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct OwnerBlock239D {
+    char pad0000[0x18];
+    OwnedBlock239D* owned;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_BSContainer_uint(OwnerBlock239D* self)
+{
+    OwnedBlock239D* block = self->owned;
+
+    if (block != NULL) {
+        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        self->owned = NULL;
+    }
+}
+}   // namespace ns_std_Func_class_dtor_BSContainer_uint
+
+// @f4 0x14054a8a0
+namespace ns_std_Func_class_dtor_Interface3D {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void releaseOwner(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct OwnerBlock239D {
+    char pad0000[0x18];
+    OwnedBlock239D* owned;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_Interface3D(OwnerBlock239D* self)
+{
+    OwnedBlock239D* block = self->owned;
+
+    if (block != NULL) {
+        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        self->owned = NULL;
+    }
+}
+}   // namespace ns_std_Func_class_dtor_Interface3D
+
+// @f4 0x14054a8d0
+namespace ns_std_Func_class_dtor_char {
+// Private stand-in (Q5 debt): block released through its vft slot 4.
+struct OwnedBlock239D {
+    virtual void open();     // 0x00
+    virtual void close();    // 0x08
+    virtual void sync();     // 0x10
+    virtual void query();    // 0x18
+    virtual void releaseOwner(bool keep);   // 0x20
+    unsigned long long f08;
+    unsigned long long f10;
+    unsigned long long back;  // 0x18 — owner link, cleared after release
+    unsigned long long f20;
+};
+
+struct OwnerBlock239D {
+    char pad0000[0x18];
+    OwnedBlock239D* owned;    // 0x18
+};
+
+// Gives up the owned block: ask it to release itself (it keeps its own
+// memory when it is not the owner record), then detach it from this owner.
+void std_Func_class_dtor_char(OwnerBlock239D* self)
+{
+    OwnedBlock239D* block = self->owned;
+
+    if (block != NULL) {
+        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
+        self->owned = NULL;
+    }
+}
+}   // namespace ns_std_Func_class_dtor_char
+
+// @f4 0x14054a900
 namespace ns_std_Func_class_dtor_TESScriptFunctions_Console {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
@@ -150,107 +845,8 @@ void std_Func_class_dtor_TESScriptFunctions_Console(OwnerBlock239D* self)
 }
 }   // namespace ns_std_Func_class_dtor_TESScriptFunctions_Console
 
-// @f4 0x14054a8a0
-namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_2 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_TESScriptFunctions_Console_2(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_2
-
-// @f4 0x14054a8d0
-namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_3 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_TESScriptFunctions_Console_3(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_3
-
-// @f4 0x14054a900
-namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_4 {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct OwnerBlock239D {
-    char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_TESScriptFunctions_Console_4(OwnerBlock239D* self)
-{
-    OwnedBlock239D* block = self->owned;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
-        self->owned = NULL;
-    }
-}
-}   // namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_4
-
 // @f4 0x14054a930
-namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_5 {
+namespace ns_std_Func_class_dtor_BSScrapArray {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -271,7 +867,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_TESScriptFunctions_Console_5(OwnerBlock239D* self)
+void std_Func_class_dtor_BSScrapArray(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -280,40 +876,40 @@ void std_Func_class_dtor_TESScriptFunctions_Console_5(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_TESScriptFunctions_Console_5
+}   // namespace ns_std_Func_class_dtor_BSScrapArray
 
 // @f4 0x14054aab0
-namespace ns_std_Func_impl_dtor_TESScriptFunctions_Console {
+namespace ns_std_Func_impl_dtor_SetPapyrusVarFunctor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void* std_Func_impl_vftable_20;
-extern "C" void* std_Func_base_vftable_4;
+extern "C" void* std_Func_impl_vftable_SetPapyrusVarFunctor;
+extern "C" void* std_Func_base_vftable_BSContainer_ForEachResult;
 
-struct std_Func_impl_dtor_TESScriptFunctions_Console_RefCounted {
+struct std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted {
     void** vtable;
     volatile long refCount;
 };
 
-struct std_Func_impl_dtor_TESScriptFunctions_Console_Struct {
+struct std_Func_impl_dtor_SetPapyrusVarFunctor_Struct {
     void* vtable;
-    std_Func_impl_dtor_TESScriptFunctions_Console_RefCounted* unk08;
+    std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted* unk08;
     uint64_t unk10;
 };
 
-extern "C" void std_Func_impl_dtor_TESScriptFunctions_Console(std_Func_impl_dtor_TESScriptFunctions_Console_Struct* self)
+extern "C" void std_Func_impl_dtor_SetPapyrusVarFunctor(std_Func_impl_dtor_SetPapyrusVarFunctor_Struct* self)
 {
-    self->vtable = &std_Func_impl_vftable_20;
+    self->vtable = &std_Func_impl_vftable_SetPapyrusVarFunctor;
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
-    std_Func_impl_dtor_TESScriptFunctions_Console_RefCounted* ref = self->unk08;
+    std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted* ref = self->unk08;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            typedef void (*ReleaseFunc)(std_Func_impl_dtor_TESScriptFunctions_Console_RefCounted*, int);
+            typedef void (*ReleaseFunc)(std_Func_impl_dtor_SetPapyrusVarFunctor_RefCounted*, int);
             ReleaseFunc func = reinterpret_cast<ReleaseFunc>(ref->vtable[0]);
             func(ref, 1);
         }
     }
-    self->vtable = &std_Func_base_vftable_4;
+    self->vtable = &std_Func_base_vftable_BSContainer_ForEachResult;
 }
-}   // namespace ns_std_Func_impl_dtor_TESScriptFunctions_Console
+}   // namespace ns_std_Func_impl_dtor_SetPapyrusVarFunctor
 
 // @f4 0x14054ab00
 namespace ns_std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_dtor {
@@ -817,8 +1413,8 @@ void* BSStaticStringT_1024_operator_assign(void* apArg1, void* apArg2)
 }   // namespace ns_BSStaticStringT_1024_operator_assign
 
 // @f4 0x14054b200
-namespace ns_BSTSmartPointer_operator_assign_TESScriptFunctions_Console {
-// BSTSmartPointer_operator_assign_TESScriptFunctions_Console: smart pointer assignment. Takes a reference to the new object and releases the
+namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console {
+// BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console: smart pointer assignment. Takes a reference to the new object and releases the
 // old one, deleting it with the last reference.
 
 class RefCountedObject
@@ -831,12 +1427,12 @@ public:
 
 struct RefCountedPtr
 {
-    RefCountedPtr& BSTSmartPointer_operator_assign_TESScriptFunctions_Console(const RefCountedPtr& a_rhs);
+    RefCountedPtr& BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const RefCountedPtr& a_rhs);
 
     RefCountedObject* object;
 };
 
-RefCountedPtr& RefCountedPtr::BSTSmartPointer_operator_assign_TESScriptFunctions_Console(const RefCountedPtr& a_rhs)
+RefCountedPtr& RefCountedPtr::BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console(const RefCountedPtr& a_rhs)
 {
     RefCountedObject* newObject = a_rhs.object;
     RefCountedObject* oldObject = object;
@@ -851,10 +1447,10 @@ RefCountedPtr& RefCountedPtr::BSTSmartPointer_operator_assign_TESScriptFunctions
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_TESScriptFunctions_Console
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_IFunction_TESScriptFunctions_Console
 
 // @f4 0x14054b260
-namespace ns_BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2 {
+namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console {
 class ScrapHeap;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -873,14 +1469,14 @@ public:
 // src: modding community (BSTSmartPointer with an intrusive count: assignment takes the new reference first)
 class SharedBlockPtr {
 public:
-    SharedBlockPtr& BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2(const SharedBlockPtr& other);
+    SharedBlockPtr& BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(const SharedBlockPtr& other);
 
     SharedBlock* object;  // 00
 };
 
 // Points at other's object: takes its reference, then drops the old one, destroying and freeing it when it was
 // the last.
-SharedBlockPtr& SharedBlockPtr::BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2(const SharedBlockPtr& other)
+SharedBlockPtr& SharedBlockPtr::BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console(const SharedBlockPtr& other)
 {
     SharedBlock* incoming = other.object;
     SharedBlock* old = object;
@@ -899,7 +1495,7 @@ SharedBlockPtr& SharedBlockPtr::BSTSmartPointer_operator_assign_TESScriptFunctio
     }
     return *this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_TESScriptFunctions_Console_2
+}   // namespace ns_BSTSmartPointer_operator_assign_BSScript_PropertyGroupInfo_TESScriptFunctions_Console
 
 // @f4 0x14054b2e0
 namespace ns_SettingT_INIPrefSettingCollection_operator_assign_int {
@@ -956,11 +1552,11 @@ FlaggedObject* SettingT_INIPrefSettingCollection_operator_assign_bool(FlaggedObj
 
 // @f4 0x14054b350
 namespace ns_BSScript_PropertyTypeInfo_operator_assign {
-// Stand-in for BSFixedString; its assignment operator is BSFixedString_operator_assign_BSFixedString.
-class BSFixedString_operator_assign_BSFixedString_
+// Stand-in for BSFixedString; its assignment operator is BSFixedString_operator_assign.
+class BSFixedString_operator_assign_
 {
 public:
-    BSFixedString_operator_assign_BSFixedString_& operator=(const BSFixedString_operator_assign_BSFixedString_& other);
+    BSFixedString_operator_assign_& operator=(const BSFixedString_operator_assign_& other);
 
     const char* data;
 };
@@ -975,8 +1571,8 @@ public:
 
 struct Settings
 {
-    BSFixedString_operator_assign_BSFixedString_ name;       // 0x00
-    BSFixedString_operator_assign_BSFixedString_ group;      // 0x08
+    BSFixedString_operator_assign_ name;       // 0x00
+    BSFixedString_operator_assign_ group;      // 0x08
     uint64_t value;                         // 0x10
     uint32_t flags;                         // 0x18
     uint32_t pad1c;
@@ -984,7 +1580,7 @@ struct Settings
     RefObject* second;            // 0x28
     uint32_t extraA;                        // 0x30
     uint32_t extraB;                        // 0x34
-    BSFixedString_operator_assign_BSFixedString_ tail;       // 0x38
+    BSFixedString_operator_assign_ tail;       // 0x38
 
     Settings& BSScript_PropertyTypeInfo_operator_assign(const Settings& other);
 };
@@ -1083,59 +1679,59 @@ int32_t std_basic_istream_sentry_operator_int_std_Bool_struct_ptr64_Object::std_
 }   // namespace ns_std_basic_istream_sentry_operator_int_std_Bool_struct_ptr64
 
 // @f4 0x14054b6f0
-namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console {
+namespace ns_BSTSmartPointer_operator_arrow_ActiveEffect {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_TESScriptFunctions_Console(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console
+uint64_t BSTSmartPointer_operator_arrow_ActiveEffect(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_ActiveEffect
 
 // @f4 0x14054b700
-namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_2 {
+namespace ns_BSTSmartPointer_operator_arrow_IFunction {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_2(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_2
+uint64_t BSTSmartPointer_operator_arrow_IFunction(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_IFunction
 
 // @f4 0x14054b710
-namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_3 {
+namespace ns_BSTSmartPointer_operator_arrow_MovementControllerNPC {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_3(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_3
+uint64_t BSTSmartPointer_operator_arrow_MovementControllerNPC(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_MovementControllerNPC
 
 // @f4 0x14054b720
-namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_4 {
+namespace ns_BSTSmartPointer_operator_arrow_Object {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_4(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_4
+uint64_t BSTSmartPointer_operator_arrow_Object(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_Object
 
 // @f4 0x14054b730
-namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_5 {
+namespace ns_BSTSmartPointer_operator_arrow_PropertyGroupInfo {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_5(Owner* p) { return p->value; }
-}   // namespace ns_BSTSmartPointer_operator_arrow_TESScriptFunctions_Console_5
+uint64_t BSTSmartPointer_operator_arrow_PropertyGroupInfo(Owner* p) { return p->value; }
+}   // namespace ns_BSTSmartPointer_operator_arrow_PropertyGroupInfo
 
 // @f4 0x14054b740
 namespace ns_NiPointer_ActorKnowledge_operator_arrow {
@@ -1248,37 +1844,37 @@ uint64_t BSTArrayIterator_TESQuestTarget_operator_mul(Owner* p) { return p->valu
 }   // namespace ns_BSTArrayIterator_TESQuestTarget_operator_mul
 
 // @f4 0x14054b7e0
-namespace ns_BSTArrayIterator_operator_mul_TESScriptFunctions_Console {
+namespace ns_BSTArrayIterator_operator_mul_BSTTuple {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTArrayIterator_operator_mul_TESScriptFunctions_Console(Owner* p) { return p->value; }
-}   // namespace ns_BSTArrayIterator_operator_mul_TESScriptFunctions_Console
+uint64_t BSTArrayIterator_operator_mul_BSTTuple(Owner* p) { return p->value; }
+}   // namespace ns_BSTArrayIterator_operator_mul_BSTTuple
 
 // @f4 0x14054b7f0
-namespace ns_BSTArrayIterator_operator_mul_TESScriptFunctions_Console_2 {
+namespace ns_BSTArrayIterator_operator_mul_ActiveEffect {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTArrayIterator_operator_mul_TESScriptFunctions_Console_2(Owner* p) { return p->value; }
-}   // namespace ns_BSTArrayIterator_operator_mul_TESScriptFunctions_Console_2
+uint64_t BSTArrayIterator_operator_mul_ActiveEffect(Owner* p) { return p->value; }
+}   // namespace ns_BSTArrayIterator_operator_mul_ActiveEffect
 
 // @f4 0x14054b800
-namespace ns_BSTArrayIterator_operator_mul_TESScriptFunctions_Console_3 {
+namespace ns_BSTArrayIterator_operator_mul_BSScript {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint64_t value;
 };
 
 // Reads the value through argument 1.
-uint64_t BSTArrayIterator_operator_mul_TESScriptFunctions_Console_3(Owner* p) { return p->value; }
-}   // namespace ns_BSTArrayIterator_operator_mul_TESScriptFunctions_Console_3
+uint64_t BSTArrayIterator_operator_mul_BSScript(Owner* p) { return p->value; }
+}   // namespace ns_BSTArrayIterator_operator_mul_BSScript
 
 // @f4 0x14054b810
 namespace ns_std_unique_ptr_ConsoleData_std_default_delete_ConsoleData_operator_mul {
@@ -1292,7 +1888,7 @@ uint64_t std_unique_ptr_ConsoleData_std_default_delete_ConsoleData_operator_mul(
 }   // namespace ns_std_unique_ptr_ConsoleData_std_default_delete_ConsoleData_operator_mul
 
 // @f4 0x14054b820
-namespace ns_operator_mul_float_NiColor {
+namespace ns_operator_mul_NiColor {
 struct Vector3
 {
     float x;
@@ -1300,7 +1896,7 @@ struct Vector3
     float z;
 };
 
-Vector3* operator_mul_float_NiColor(Vector3* object, float scale, const Vector3* source)
+Vector3* operator_mul_NiColor(Vector3* object, float scale, const Vector3* source)
 {
     *object = *source;
     object->x *= scale;
@@ -1308,7 +1904,7 @@ Vector3* operator_mul_float_NiColor(Vector3* object, float scale, const Vector3*
     object->z *= scale;
     return object;
 }
-}   // namespace ns_operator_mul_float_NiColor
+}   // namespace ns_operator_mul_NiColor
 
 // @f4 0x14054b860
 namespace ns_NiColor_operator_mul {
@@ -1377,41 +1973,41 @@ uintptr_t BSTArrayIterator_TESQuestTarget_operator_inc(Object* obj)
 }   // namespace ns_BSTArrayIterator_TESQuestTarget_operator_inc
 
 // @f4 0x14054b8e0
-namespace ns_BSTArrayIterator_operator_inc_TESScriptFunctions_Console {
+namespace ns_BSTArrayIterator_operator_inc_BSTTuple {
 struct Obj {
     unsigned __int64 m_value;
 };
-Obj* BSTArrayIterator_operator_inc_TESScriptFunctions_Console(Obj* self) { self->m_value += 0x10; return self; }
-}   // namespace ns_BSTArrayIterator_operator_inc_TESScriptFunctions_Console
+Obj* BSTArrayIterator_operator_inc_BSTTuple(Obj* self) { self->m_value += 0x10; return self; }
+}   // namespace ns_BSTArrayIterator_operator_inc_BSTTuple
 
 // @f4 0x14054b8f0
-namespace ns_BSTArrayIterator_operator_inc_TESScriptFunctions_Console_2 {
+namespace ns_BSTArrayIterator_operator_inc_ActiveEffect {
 struct Object {
     uintptr_t value;
 };
 
-uintptr_t BSTArrayIterator_operator_inc_TESScriptFunctions_Console_2(Object* obj)
+uintptr_t BSTArrayIterator_operator_inc_ActiveEffect(Object* obj)
 {
     obj->value += 8;
     return reinterpret_cast<uintptr_t>(obj);
 }
-}   // namespace ns_BSTArrayIterator_operator_inc_TESScriptFunctions_Console_2
+}   // namespace ns_BSTArrayIterator_operator_inc_ActiveEffect
 
 // @f4 0x14054b900
-namespace ns_BSTArrayIterator_operator_inc_TESScriptFunctions_Console_3 {
+namespace ns_BSTArrayIterator_operator_inc_BSScript {
 struct Object {
     uintptr_t value;
 };
 
-uintptr_t BSTArrayIterator_operator_inc_TESScriptFunctions_Console_3(Object* obj)
+uintptr_t BSTArrayIterator_operator_inc_BSScript(Object* obj)
 {
     obj->value += 8;
     return reinterpret_cast<uintptr_t>(obj);
 }
-}   // namespace ns_BSTArrayIterator_operator_inc_TESScriptFunctions_Console_3
+}   // namespace ns_BSTArrayIterator_operator_inc_BSScript
 
 // @f4 0x14054b910
-namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESQuest {
 struct Entry
 {
     uint8_t unknown000[0x10];
@@ -1424,7 +2020,7 @@ struct Iterator
     uint8_t* end;
 };
 
-Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console(Iterator* object)
+Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESQuest(Iterator* object)
 {
     uint8_t* end = object->end;
     do
@@ -1433,10 +2029,10 @@ Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Cons
     } while (object->current < end && ((Entry*)object->current)->unknown010 == 0);
     return object;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESQuest
 
 // @f4 0x14054b930
-namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESForm {
 struct Entry
 {
     uint8_t unknown000[0x10];
@@ -1449,7 +2045,7 @@ struct Iterator
     uint8_t* end;
 };
 
-Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_2(Iterator* object)
+Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESForm(Iterator* object)
 {
     uint8_t* end = object->end;
     do
@@ -1458,35 +2054,35 @@ Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Cons
     } while (object->current < end && ((Entry*)object->current)->unknown010 == 0);
     return object;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_2
+}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESForm
 
 // @f4 0x14054b950
-namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3 {
+namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_NiPointer {
 // One entry in the stride-0x18 table walked by this iterator.
-struct BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Entry {
+struct BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Entry {
     char reserved[0x10];
     void* target;
 };
 
 // Iterator holding a cursor and the end of the table.
-struct BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Iter {
-    BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Entry* current;
-    BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Entry* end;
+struct BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Iter {
+    BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Entry* current;
+    BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Entry* end;
 };
 
 // Advances the cursor one entry at a time, skipping entries whose target
 // pointer is null, and returns the iterator.
-BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Iter* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3(BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Iter* self) {
-    BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3_Entry* end = self->end;
+BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Iter* BSTScatterTableBase_ConstIterator_operator_inc_NiPointer(BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Iter* self) {
+    BSTScatterTableBase_ConstIterator_operator_inc_NiPointer_Entry* end = self->end;
     do {
         ++self->current;
     } while (self->current < end && self->current->target == nullptr);
     return self;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_3
+}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_NiPointer
 
 // @f4 0x14054b970
-namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_4 {
+namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_uint64 {
 struct Entry
 {
     uint8_t unknown000[0x10];
@@ -1499,7 +2095,7 @@ struct Iterator
     uint8_t* end;
 };
 
-Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_4(Iterator* object)
+Iterator* BSTScatterTableBase_ConstIterator_operator_inc_uint64(Iterator* object)
 {
     uint8_t* end = object->end;
     do
@@ -1508,7 +2104,7 @@ Iterator* BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Cons
     } while (object->current < end && ((Entry*)object->current)->unknown010 == 0);
     return object;
 }
-}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_TESScriptFunctions_Console_4
+}   // namespace ns_BSTScatterTableBase_ConstIterator_operator_inc_uint64
 
 // @f4 0x14054b990
 namespace ns_NiColor_operator_div {
@@ -1651,7 +2247,7 @@ struct FORM_ENUM_STRING
     unsigned int formCode;
 };
 
-extern FORM_ENUM_STRING formEnumString_2[];
+extern FORM_ENUM_STRING formEnumString[];
 
 class TESForm
 {
@@ -1733,8 +2329,8 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
 {
     int iRet = 0;
     if (ap1 && ap2) {
-        unsigned int type1 = formEnumString_2[ap1->cFormType].formCode;
-        unsigned int type2 = formEnumString_2[ap2->cFormType].formCode;
+        unsigned int type1 = formEnumString[ap1->cFormType].formCode;
+        unsigned int type2 = formEnumString[ap2->cFormType].formCode;
         if (type1 == type2) {
             int cmp = _stricmp(ap1->GetFormEditorID(), ap2->GetFormEditorID());
             if (cmp == 0) {
@@ -1756,7 +2352,7 @@ int TESForm::FormSortFunc::operator()(const TESForm* ap1, const TESForm* ap2) co
 
 // @f4 0x14054bca0
 namespace ns_OutputFaceGenModelsToFile_operator_call {
-extern const char string_312[];
+extern const char str_3u_s[];
 
 class BSFixedString
 {
@@ -1826,7 +2422,7 @@ BSContainer::ForEachResult anonymous_namespace::OutputFaceGenModelsToFile::opera
         if (aspEntry.m_pObject)
         {
             const char* name = aName.QString();
-            FormatTextBuffer(buffer, sizeof(buffer), string_312, aspEntry.m_pObject->detail->count - 1, name);
+            FormatTextBuffer(buffer, sizeof(buffer), str_3u_s, aspEntry.m_pObject->detail->count - 1, name);
             pStream->PutS(buffer);
         }
         eResult = BSContainer::kContinue;
@@ -1862,7 +2458,7 @@ struct SettingFilter
 };
 
 struct Console;
-extern Console* BSTSingletonSDMBase_pinstanceS_54;
+extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 const char* BSstristr_BGSModelMaterialSwap(const char* name, const char* filter);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 
@@ -1871,7 +2467,7 @@ uint32_t ShowGlobalHelp_operator_call(const SettingFilter* filter, Setting* sett
     const char* nameFilter = filter->name;
     if (nameFilter && BSstristr_BGSModelMaterialSwap(setting->dispatch->GetName(setting), nameFilter))
     {
-        Console* console = BSTSingletonSDMBase_pinstanceS_54;
+        Console* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         const double value = setting->value;
         const char* name = setting->dispatch->GetName(setting);
         ConsoleLog_PrintLine(console, "%s = %0.2f", name, value);
@@ -1893,7 +2489,7 @@ enum ForEachResult
 }
 
 class ConsoleLog;
-extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_54;      // the console log singleton
+extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;      // the console log singleton
 
 // src: PC_PDB_2019 (ConsoleLog::PrintLine 0x141262e90)
 class ConsoleLog
@@ -1901,11 +2497,11 @@ class ConsoleLog
 public:
     void PrintLine(const char* apFormat, ...);
     // src: reasoned name (the singleton accessor; the caller reads the pointer before evaluating the arguments)
-    static ConsoleLog* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_54; }
+    static ConsoleLog* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_ConsoleLog; }
 };
 
-extern const char string_315[];     // the quest line format (takes the editor ID)
-extern const char string_316[];     // the target count line format
+extern const char str_Current_quest_s[];     // the quest line format (takes the editor ID)
+extern const char str_u_current_targets[];     // the target count line format
 
 // src: PC_PDB_2019 (TESQuest : BGSStoryManagerTreeForm : TESForm; only the form's virtuals are used here)
 class TESQuest : public TESForm
@@ -1972,8 +2568,8 @@ struct lambda_f10b88618cc2265bb8643bf0b2249100
 {
     explicit lambda_f10b88618cc2265bb8643bf0b2249100(int& ariTargetCount) : riTargetCount(ariTargetCount) {}
 
-    BSContainer::ForEachResult lambda_f10b8861_operator_call(TESQuestTarget* apTarget) const;
-    BSContainer::ForEachResult operator()(TESQuestTarget* apTarget) const { return lambda_f10b8861_operator_call(apTarget); }
+    BSContainer::ForEachResult TESScriptFunctions_Console_lambda_f10b8861_operator_call(TESQuestTarget* apTarget) const;
+    BSContainer::ForEachResult operator()(TESQuestTarget* apTarget) const { return TESScriptFunctions_Console_lambda_f10b8861_operator_call(apTarget); }
 
     int& riTargetCount;
 };
@@ -1992,8 +2588,8 @@ BSContainer::ForEachResult ShowQuestTargetsFunctor::operator()(TESQuest* const& 
 {
     if (arpTargetList)
     {
-        ConsoleLog::GetSingleton()->PrintLine(string_315, arQuest->GetFormEditorID());
-        ConsoleLog::GetSingleton()->PrintLine(string_316, arpTargetList->size);
+        ConsoleLog::GetSingleton()->PrintLine(str_Current_quest_s, arQuest->GetFormEditorID());
+        ConsoleLog::GetSingleton()->PrintLine(str_u_current_targets, arpTargetList->size);
         int iTargetCount = 1;
         QuestTargetArray::iterator it = arpTargetList->begin();
         QuestTargetArray::iterator itEnd = arpTargetList->end();
@@ -2191,7 +2787,7 @@ void std_basic_stringstream_vector_deleting_dtor(void* p)
 }   // namespace ns_std_basic_stringstream_vector_deleting_dtor
 
 // @f4 0x14054c650
-namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_Actor {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -2208,7 +2804,7 @@ struct NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct {
     RefCounted* ptr;
 };
 
-extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* BSPointerHandleSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
+extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* BSPointerHandleSmartPointer_scalar_deleting_dtor_Actor(NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* self, int flags)
 {
     RefCounted* obj = self->ptr;
     if (obj != nullptr) {
@@ -2229,7 +2825,7 @@ extern "C" NiPointer_TESObjectREFR_scalar_deleting_dtor_Struct* BSPointerHandleS
     }
     return self;
 }
-}   // namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_Actor
 
 // @f4 0x14054c6d0
 namespace ns_BSSimpleList_TESQuestStageItem_scalar_deleting_dtor {
@@ -2261,16 +2857,16 @@ Cls* Cls::BSSimpleList_TESQuestStageItem_scalar_deleting_dtor(int flags)
 }   // namespace ns_BSSimpleList_TESQuestStageItem_scalar_deleting_dtor
 
 // @f4 0x14054c730
-namespace ns_BSTHashMap_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_BSTHashMap_scalar_deleting_dtor_char {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void BSTScatterTableBase_dtor_TESScriptFunctions_Console(void*, int);
+void BSTScatterTableBase_dtor_NiObjectNET(void*, int);
 
-void* BSTHashMap_scalar_deleting_dtor_TESScriptFunctions_Console(void* apArg1, int apArg2)
+void* BSTHashMap_scalar_deleting_dtor_char(void* apArg1, int apArg2)
 {
-    BSTScatterTableBase_dtor_TESScriptFunctions_Console((char*)apArg1 + 8, apArg2);
+    BSTScatterTableBase_dtor_NiObjectNET((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2281,10 +2877,10 @@ void* BSTHashMap_scalar_deleting_dtor_TESScriptFunctions_Console(void* apArg1, i
     }
     return apArg1;
 }
-}   // namespace ns_BSTHashMap_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSTHashMap_scalar_deleting_dtor_char
 
 // @f4 0x14054c790
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2299,17 +2895,17 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Console(void** self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET(void** self, uint32_t flags) {
     self[2] = nullptr;
     if (flags & 1) {
         HeapFree(self);
     }
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiObjectNET
 
 // @f4 0x14054c7e0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSetKeyValuePolicy {
 struct FixedString
 {
     const char* text;
@@ -2329,7 +2925,7 @@ void BSFixedString_dtor(FixedString* name);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-NamedRecord* BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Console_2(NamedRecord* record, uint32_t flags)
+NamedRecord* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSetKeyValuePolicy(NamedRecord* record, uint32_t flags)
 {
     record->record = 0;
     BSFixedString_dtor(&record->name);
@@ -2344,10 +2940,10 @@ NamedRecord* BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Consol
     }
     return record;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESScriptFunctions_Console_2
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054c840
-namespace ns_BSTSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo {
 // Releases the object held by a smart pointer and reports the release to the
 // allocation tracker.  The tracker is bypassed while its state is 2.
 
@@ -2368,10 +2964,10 @@ struct RefCounted {
 struct ManagedPointer {
     RefCounted* object;
 
-    ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console(unsigned int flags);
+    ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo(unsigned int flags);
 };
 
-ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console(unsigned int flags) {
+ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo(unsigned int flags) {
     RefCounted* object = this->object;
     if (object) {
         if (_InterlockedDecrement(&object->refCount) == 0) {
@@ -2390,10 +2986,10 @@ ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_TESScriptFu
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSTSmartPointer_scalar_deleting_dtor_PropertyGroupInfo
 
 // @f4 0x14054c8e0
-namespace ns_BSResource_Entry_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_BSResource_Entry_scalar_deleting_dtor_NiTexture {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -2409,7 +3005,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSResource_Entry_scalar_deleting_dtor_TESScriptFunctions_Console(void** self, uint32_t flags) {
+void* BSResource_Entry_scalar_deleting_dtor_NiTexture(void** self, uint32_t flags) {
     void** ref = static_cast<void**>(self[4]);
     if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
         typedef void (*ReleaseFn)(void*);
@@ -2421,14 +3017,113 @@ void* BSResource_Entry_scalar_deleting_dtor_TESScriptFunctions_Console(void** se
     }
     return self;
 }
-}   // namespace ns_BSResource_Entry_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSResource_Entry_scalar_deleting_dtor_NiTexture
 
 // @f4 0x14054c950
+namespace ns_std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char std_Func_base_vftable_BSContainer_uint;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSContainer_ForEachResult_float
+
+// @f4 0x14054c9a0
+namespace ns_std_Func_base_scalar_deleting_dtor_Interface3D {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char std_Func_base_vftable_Interface3D;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* std_Func_base_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &std_Func_base_vftable_Interface3D;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_Interface3D
+
+// @f4 0x14054c9f0
+namespace ns_std_Func_base_scalar_deleting_dtor_char {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char std_Func_base_vftable_char;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* std_Func_base_scalar_deleting_dtor_char(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &std_Func_base_vftable_char;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_char
+
+// @f4 0x14054ca40
 namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2440,7 +3135,7 @@ struct PolymorphicObject {
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable;
 
     if ((flags & 1) != 0)
     {
@@ -2456,111 +3151,12 @@ void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicO
 }
 }   // namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console
 
-// @f4 0x14054c9a0
-namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_2 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_7;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_2(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &std_Func_base_vftable_7;
-
-    if ((flags & 1) != 0)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
-    }
-
-    return object;
-}
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_2
-
-// @f4 0x14054c9f0
-namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_3 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_8;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_3(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &std_Func_base_vftable_8;
-
-    if ((flags & 1) != 0)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
-    }
-
-    return object;
-}
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_3
-
-// @f4 0x14054ca40
-namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_4 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_6;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_4(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &std_Func_base_vftable_6;
-
-    if ((flags & 1) != 0)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
-    }
-
-    return object;
-}
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_4
-
 // @f4 0x14054ca90
-namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_5 {
+namespace ns_std_Func_base_scalar_deleting_dtor_BSScrapArray {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_9;
+extern char std_Func_base_vftable_BSScrapArray;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2570,9 +3166,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_5(PolymorphicObject* object, uint32_t flags)
+void* std_Func_base_scalar_deleting_dtor_BSScrapArray(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_9;
+    object->vtable = &std_Func_base_vftable_BSScrapArray;
 
     if ((flags & 1) != 0)
     {
@@ -2586,14 +3182,14 @@ void* std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_5(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_base_scalar_deleting_dtor_TESScriptFunctions_Console_5
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSScrapArray
 
 // @f4 0x14054cae0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_9;
+extern char std_Func_base_vftable_BSScrapArray;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2603,9 +3199,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_9;
+    object->vtable = &std_Func_base_vftable_BSScrapArray;
 
     if ((flags & 1) != 0)
     {
@@ -2619,14 +3215,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console(PolymorphicO
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_fun_BSScrapArray
 
 // @f4 0x14054cb30
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_2 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_13e98d26 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2636,9 +3232,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_2(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_13e98d26(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -2652,10 +3248,10 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_2(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_2
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_13e98d26
 
 // @f4 0x14054cb80
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_3 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0 {
 // The function object's virtual table base; its slot 5 is the deleting destructor.
 // src: RTTI (std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, ...>)
 namespace BSContainer {
@@ -2681,10 +3277,10 @@ void MemoryManager_Deallocate(void *heap, void *memory, char aligned);
 
 // src: RTTI (the std::function implementation object)
 struct FuncImpl : FuncBase {
-    FuncImpl *std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_3(unsigned char dealloc);
+    FuncImpl *std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0(unsigned char dealloc);
 };
 
-FuncImpl *FuncImpl::std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_3(unsigned char dealloc)
+FuncImpl *FuncImpl::std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0(unsigned char dealloc)
 {
     this->FuncImpl::~FuncImpl();
     if (dealloc & 1) {
@@ -2694,14 +3290,14 @@ FuncImpl *FuncImpl::std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Consol
     }
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_3
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_2d6b8ee0
 
 // @f4 0x14054cbd0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_4 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_9;
+extern char std_Func_base_vftable_BSScrapArray;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2711,9 +3307,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_4(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_9;
+    object->vtable = &std_Func_base_vftable_BSScrapArray;
 
     if ((flags & 1) != 0)
     {
@@ -2727,14 +3323,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_4(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_4
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_3265f8f8
 
 // @f4 0x14054cc20
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_5 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2744,9 +3340,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_5(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -2760,14 +3356,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_5(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_5
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_37beb9fc
 
 // @f4 0x14054cc70
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_6 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_48efb91e {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2777,9 +3373,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_6(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_48efb91e(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -2793,14 +3389,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_6(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_6
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_48efb91e
 
 // @f4 0x14054ccc0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_7 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_4;
+extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2810,9 +3406,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_7(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_4;
+    object->vtable = &std_Func_base_vftable_BSContainer_ForEachResult;
 
     if ((flags & 1) != 0)
     {
@@ -2826,14 +3422,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_7(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_7
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_4ebcbf81
 
 // @f4 0x14054cd10
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_8 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_Interface3D {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_7;
+extern char std_Func_base_vftable_Interface3D;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2843,9 +3439,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_8(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_Interface3D(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_7;
+    object->vtable = &std_Func_base_vftable_Interface3D;
 
     if ((flags & 1) != 0)
     {
@@ -2859,14 +3455,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_8(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_8
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_Interface3D
 
 // @f4 0x14054cd60
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_9 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8011a55e {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2876,9 +3472,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_9(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_8011a55e(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -2892,14 +3488,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_9(Polymorphi
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_9
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8011a55e
 
 // @f4 0x14054cdb0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_10 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_80b87164 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2909,9 +3505,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_10(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_80b87164(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -2925,25 +3521,25 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_10(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_10
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_80b87164
 
 // @f4 0x14054ce00
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_11 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8698aa50 {
 struct MemoryManager;
 struct CallableBase
 {
     const void* vtable;
 };
 
-extern const void* std_Func_base_vftable_6[];
+extern const void* std_Func_base_vftable[];
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-CallableBase* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_11(CallableBase* callable, uint32_t flags)
+CallableBase* std_Func_impl_scalar_deleting_dtor_lambda_8698aa50(CallableBase* callable, uint32_t flags)
 {
-    callable->vtable = std_Func_base_vftable_6;
+    callable->vtable = std_Func_base_vftable;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2952,14 +3548,14 @@ CallableBase* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_11(C
     }
     return callable;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_11
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_8698aa50
 
 // @f4 0x14054ce50
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_12 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -2969,9 +3565,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_12(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -2985,16 +3581,16 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_12(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_12
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_9ef11ac1
 
 // @f4 0x14054cea0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_13 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_a268fc89 {
 struct HeapManager;
 
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 // std::_Func_base<BSContainer::ForEachResult, unsigned int, float, ...> vtable.  src: RTTI
-extern const void* std_Func_base_vftable_10[];
+extern const void* std_Func_base_vftable_BSContainer_uint[];
 
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
@@ -3003,12 +3599,12 @@ void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 struct ForEachFunctionImpl {
     const void* const* vtable;
 
-    ForEachFunctionImpl* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_13(uint32_t flags);
+    ForEachFunctionImpl* std_Func_impl_scalar_deleting_dtor_lambda_a268fc89(uint32_t flags);
 };
 
 // Scalar deleting destructor: restores the base vtable and frees the object when bit 0 is set.
-ForEachFunctionImpl* ForEachFunctionImpl::std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_13(uint32_t flags) {
-    vtable = std_Func_base_vftable_10;
+ForEachFunctionImpl* ForEachFunctionImpl::std_Func_impl_scalar_deleting_dtor_lambda_a268fc89(uint32_t flags) {
+    vtable = std_Func_base_vftable_BSContainer_uint;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3017,14 +3613,14 @@ ForEachFunctionImpl* ForEachFunctionImpl::std_Func_impl_scalar_deleting_dtor_TES
     }
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_13
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_a268fc89
 
 // @f4 0x14054cef0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_14 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3034,9 +3630,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_14(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -3050,10 +3646,10 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_14(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_14
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_b0b33eca
 
 // @f4 0x14054cf40
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_15 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ba9be308 {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -3068,29 +3664,29 @@ inline void FreeAllocation(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
 }
 
-extern const void* std_Func_base_vftable_4[];
+extern const void* std_Func_base_vftable_BSContainer_ForEachResult[];
 
 struct ScriptObjectVisitorFunction
 {
     const void* dispatch;
-    ScriptObjectVisitorFunction* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_15(uint32_t flags);
+    ScriptObjectVisitorFunction* std_Func_impl_scalar_deleting_dtor_lambda_ba9be308(uint32_t flags);
 };
 
-ScriptObjectVisitorFunction* ScriptObjectVisitorFunction::std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_15(uint32_t flags)
+ScriptObjectVisitorFunction* ScriptObjectVisitorFunction::std_Func_impl_scalar_deleting_dtor_lambda_ba9be308(uint32_t flags)
 {
-    dispatch = std_Func_base_vftable_4;
+    dispatch = std_Func_base_vftable_BSContainer_ForEachResult;
     if (flags & 1)
         FreeAllocation(this);
     return this;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_15
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_ba9be308
 
 // @f4 0x14054cf90
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_16 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_8;
+extern char std_Func_base_vftable_char;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3100,9 +3696,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_16(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_8;
+    object->vtable = &std_Func_base_vftable_char;
 
     if ((flags & 1) != 0)
     {
@@ -3116,14 +3712,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_16(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_16
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_bddc1f6b
 
 // @f4 0x14054cfe0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_17 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_beab7441 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3133,9 +3729,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_17(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_beab7441(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -3149,14 +3745,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_17(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_17
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_beab7441
 
 // @f4 0x14054d030
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_18 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_d628282d {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_4;
+extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3166,9 +3762,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_18(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_d628282d(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_4;
+    object->vtable = &std_Func_base_vftable_BSContainer_ForEachResult;
 
     if ((flags & 1) != 0)
     {
@@ -3182,14 +3778,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_18(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_18
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_d628282d
 
 // @f4 0x14054d080
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_19 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_4;
+extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3199,9 +3795,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_19(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_4;
+    object->vtable = &std_Func_base_vftable_BSContainer_ForEachResult;
 
     if ((flags & 1) != 0)
     {
@@ -3215,14 +3811,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_19(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_19
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_de5fa4cf
 
 // @f4 0x14054d0d0
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_20 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07 {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_4;
+extern char std_Func_base_vftable_BSContainer_ForEachResult;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3232,9 +3828,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_20(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_4;
+    object->vtable = &std_Func_base_vftable_BSContainer_ForEachResult;
 
     if ((flags & 1) != 0)
     {
@@ -3248,14 +3844,14 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_20(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_20
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_e6a7dd07
 
 // @f4 0x14054d120
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_21 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_eea0087e {
 // Heap singleton and its initialisation state.
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
-extern char std_Func_base_vftable_10;
+extern char std_Func_base_vftable_BSContainer_uint;
 
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
@@ -3265,9 +3861,9 @@ struct PolymorphicObject {
 };
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_21(PolymorphicObject* object, uint32_t flags)
+void* std_Func_impl_scalar_deleting_dtor_lambda_eea0087e(PolymorphicObject* object, uint32_t flags)
 {
-    object->vtable = &std_Func_base_vftable_10;
+    object->vtable = &std_Func_base_vftable_BSContainer_uint;
 
     if ((flags & 1) != 0)
     {
@@ -3281,10 +3877,10 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_21(Polymorph
 
     return object;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_21
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_eea0087e
 
 // @f4 0x14054d170
-namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_22 {
+namespace ns_std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor {
 struct Object;
 struct Object2;
 
@@ -3303,16 +3899,16 @@ struct Object2
 
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char std_Func_base_vftable_4[];
-extern unsigned char std_Func_impl_vftable_20[];
+extern unsigned char std_Func_base_vftable_BSContainer_ForEachResult[];
+extern unsigned char std_Func_impl_vftable_SetPapyrusVarFunctor[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
-void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_22(Object* apArg1, int apArg2)
+void* std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = std_Func_impl_vftable_20;
+    apArg1->m0 = std_Func_impl_vftable_SetPapyrusVarFunctor;
     BSFixedString_dtor(&apArg1->m10, apArg2);
     if (apArg1->m8 != 0)
     {
@@ -3322,7 +3918,7 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_22(Object* a
             value2->vf0(1);
         }
     }
-    apArg1->m0 = std_Func_base_vftable_4;
+    apArg1->m0 = std_Func_base_vftable_BSContainer_ForEachResult;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3333,7 +3929,7 @@ void* std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_22(Object* a
     }
     return apArg1;
 }
-}   // namespace ns_std_Func_impl_scalar_deleting_dtor_TESScriptFunctions_Console_22
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_SetPapyrusVarFunctor
 
 // @f4 0x14054d200
 namespace ns_std_basic_stringbuf_scalar_deleting_dtor {
@@ -3516,7 +4112,7 @@ void* ForceReloadLoadingTask_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_ForceReloadLoadingTask_scalar_deleting_dtor
 
 // @f4 0x14054d490
-namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_TESScriptFunctions_Console {
+namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB {
 // src: PC_PDB_2019 0x14054d490
 
 class BSFixedString
@@ -3592,18 +4188,18 @@ struct HandleEntry
 
 class MemoryManager
 {
-    friend void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_TESScriptFunctions_Console(HandleEntry* apThis, unsigned int auiFlags);
+    friend void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(HandleEntry* apThis, unsigned int auiFlags);
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 public:
     void Deallocate(void* apMem, bool abArg);
 };
 
-extern "C" AnimDB* BSTSingletonSDMBase_pinstanceS;
+extern "C" AnimDB* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
-void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_TESScriptFunctions_Console(HandleEntry* apThis, unsigned int auiFlags)
+void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB(HandleEntry* apThis, unsigned int auiFlags)
 {
     HandleEntry* self = apThis;
 
@@ -3611,7 +4207,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_TESScriptFunct
 
     AnimEntry* entry = self->Handle;
     if (entry) {
-        AnimDB* db = BSTSingletonSDMBase_pinstanceS;
+        AnimDB* db = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry)) {
             struct { unsigned int b : 32; } v;
             v.b = db->m_queueIndex;
@@ -3628,7 +4224,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_TESScriptFunct
     }
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BShkbHkxDB
 
 // @f4 0x14054d540
 namespace ns_IUIMessageData_scalar_deleting_dtor {
@@ -3932,7 +4528,7 @@ uint32_t BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add(ScrapPointerA
 }   // namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add
 
 // @f4 0x14054d950
-namespace ns_BSTArray_Add_TESScriptFunctions_Console_2 {
+namespace ns_BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console {
 // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
 struct BSPointerHandleActorBSUntypedPointerHandle215 {
     BSPointerHandleActorBSUntypedPointerHandle215(const BSPointerHandleActorBSUntypedPointerHandle215& other)
@@ -3958,10 +4554,10 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(BSPointerH
     new (&static_cast<BSPointerHandleActorBSUntypedPointerHandle215*>(data)[index]) BSPointerHandleActorBSUntypedPointerHandle215(static_cast<BSPointerHandleActorBSUntypedPointerHandle215&&>(item));
     return index;
 }
-}   // namespace ns_BSTArray_Add_TESScriptFunctions_Console_2
+}   // namespace ns_BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console
 
 // @f4 0x14054d9b0
-namespace ns_BSTArray_Add_TESScriptFunctions_Console_3 {
+namespace ns_BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console_2 {
 // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
 struct BSPointerHandleActorBSUntypedPointerHandle215 {
     BSPointerHandleActorBSUntypedPointerHandle215(const BSPointerHandleActorBSUntypedPointerHandle215& other)
@@ -3989,10 +4585,10 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(const BSPo
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_TESScriptFunctions_Console_3
+}   // namespace ns_BSTArray_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_TESScriptFunctions_Console_2
 
 // @f4 0x14054da10
-namespace ns_BSTArray_Add_TESScriptFunctions_Console_4 {
+namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
 struct SceneObject
 {
     void* dispatch;
@@ -4038,10 +4634,10 @@ uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, ScrapAllocatorFunctor* al
 struct ObjectArray : BSScrapArrayAllocator
 {
     uint32_t size;
-    uint32_t BSTArray_Add_TESScriptFunctions_Console_4(const ObjectPointer& source);
+    uint32_t BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const ObjectPointer& source);
 };
 
-uint32_t ObjectArray::BSTArray_Add_TESScriptFunctions_Console_4(const ObjectPointer& source)
+uint32_t ObjectArray::BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager(const ObjectPointer& source)
 {
     ScrapAllocatorFunctor allocator = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this };
     uint32_t index = BSTArrayBase_AddUninitialized(&size, &allocator, capacity, sizeof(ObjectPointer));
@@ -4053,10 +4649,10 @@ uint32_t ObjectArray::BSTArray_Add_TESScriptFunctions_Console_4(const ObjectPoin
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_TESScriptFunctions_Console_4
+}   // namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager
 
 // @f4 0x14054da80
-namespace ns_BSTArray_Add_unique_ptr_UIMessage_default_delete_UIMessage {
+namespace ns_BSTArray_Add_unique_ptr_TESScriptFunctions_Console {
 // The inline-or-heap block of a BSTSmallArray: bit 31 of the capacity word says the items live in the local buffer.
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
@@ -4085,11 +4681,11 @@ struct OwnedPointer {
 struct OwnedPointerSmallArray : BSTSmallArrayHeapAllocator<0x200>, BSTArrayBase {
     OwnedPointer* GetData() { return (capacity & 0x80000000) ? reinterpret_cast<OwnedPointer*>(local) : static_cast<OwnedPointer*>(heap); }
 
-    uint32_t BSTArray_Add_unique_ptr_UIMessage_default_delete_UIMessage(OwnedPointer& item);
+    uint32_t BSTArray_Add_unique_ptr_TESScriptFunctions_Console(OwnedPointer& item);
 };
 
 // Appends an item, taking its object over, and returns the new item's index.
-uint32_t OwnedPointerSmallArray::BSTArray_Add_unique_ptr_UIMessage_default_delete_UIMessage(OwnedPointer& item)
+uint32_t OwnedPointerSmallArray::BSTArray_Add_unique_ptr_TESScriptFunctions_Console(OwnedPointer& item)
 {
     uint32_t currentCapacity = capacity & 0x7FFFFFFF;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(this);
@@ -4097,7 +4693,7 @@ uint32_t OwnedPointerSmallArray::BSTArray_Add_unique_ptr_UIMessage_default_delet
     new (GetData() + index) OwnedPointer(item);
     return index;
 }
-}   // namespace ns_BSTArray_Add_unique_ptr_UIMessage_default_delete_UIMessage
+}   // namespace ns_BSTArray_Add_unique_ptr_TESScriptFunctions_Console
 
 // @f4 0x14054db00
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_Add {
@@ -4183,7 +4779,7 @@ uint32_t Anonymous_namespace_ForceReloadLoadingTaskPtrArrayScrap::AddUninitializ
 }   // namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x14054dc20
-namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console {
+namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_TESObjectREFR {
 struct BSTTupleFloatBSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>
 class ScrapHeap;
 
@@ -4199,10 +4795,10 @@ uint32_t BSTTupleFloatBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console
+}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_TESObjectREFR
 
 // @f4 0x14054dc60
-namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console_2 {
+namespace ns_BSTArray_AddUninitialized_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 struct BSPointerHandleActorBSUntypedPointerHandle215;  // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
 class ScrapHeap;
 
@@ -4218,10 +4814,10 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::AddUninitializ
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console_2
+}   // namespace ns_BSTArray_AddUninitialized_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
 // @f4 0x14054dca0
-namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console_3 {
+namespace ns_BSTArray_AddUninitialized_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor {
 struct BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceActorHandleManager;  // BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor,HandleManager>>
 class ScrapHeap;
 
@@ -4237,10 +4833,10 @@ uint32_t BSPointerHandleSmartPointerBSPointerHandleManagerInterfaceActorHandleMa
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor,HandleManager>>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console_3
+}   // namespace ns_BSTArray_AddUninitialized_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor
 
 // @f4 0x14054dce0
-namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console_4 {
+namespace ns_BSTArray_AddUninitialized_UIMessage {
 // The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
 // src: RTTI (class key and template argument); layout: modding community
 template <uint32_t N>
@@ -4254,17 +4850,17 @@ public:
 // src: modding community (BSTSmallArray layout)
 class Array : public BSTSmallArrayHeapAllocator<0x200>, public BSTArrayBase {
 public:
-    uint32_t BSTArray_AddUninitialized_TESScriptFunctions_Console();
+    uint32_t BSTArray_AddUninitialized_UIMessage();
 };
 
 // Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_TESScriptFunctions_Console()
+uint32_t Array::BSTArray_AddUninitialized_UIMessage()
 {
     uint32_t oldCapacity = capacity & 0x7fffffff;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x200> > functor(this);
     return AddUninitialized(functor, oldCapacity, 8);
 }
-}   // namespace ns_BSTArray_AddUninitialized_TESScriptFunctions_Console_4
+}   // namespace ns_BSTArray_AddUninitialized_UIMessage
 
 // @f4 0x14054dd20
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized {
@@ -4286,7 +4882,7 @@ uint32_t BSScript_VariableArrayScrap::AddUninitialized()
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_AddUninitialized
 
 // @f4 0x14054dd60
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -4296,7 +4892,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_TESScriptFunctions_Console(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4304,7 +4900,7 @@ void* BSTScatterTableHeapAllocator_Allocate_TESScriptFunctions_Console(ArrayAllo
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054df20
 namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_Clear {
@@ -4359,7 +4955,7 @@ void NiCamera::BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear(bool 
 }   // namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Clear
 
 // @f4 0x14054df80
-namespace ns_BSTArray_Clear_TESScriptFunctions_Console {
+namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_TESObjectREFR {
 class NiAVObject {
 public:
     uint8_t pad0[0x8];
@@ -4370,10 +4966,10 @@ void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
 
 class NiCamera : public NiAVObject {
 public:
-    void BSTArray_Clear_TESScriptFunctions_Console(bool enable);
+    void BSTArray_Clear_BSTTuple_float(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_TESScriptFunctions_Console(bool enable)
+void NiCamera::BSTArray_Clear_BSTTuple_float(bool enable)
 {
     if (unk08) {
         if (enable) {
@@ -4382,10 +4978,10 @@ void NiCamera::BSTArray_Clear_TESScriptFunctions_Console(bool enable)
         *((uint32_t*)this + 6) = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESScriptFunctions_Console
+}   // namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_TESObjectREFR
 
 // @f4 0x14054e080
-namespace ns_BSTArray_Clear_TESScriptFunctions_Console_3 {
+namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
 struct RefCountedObject {
     virtual void vslot_0();
     virtual void vslot_1();
@@ -4406,7 +5002,7 @@ struct ItemContainer {
 
 void BSScrapArrayAllocator_Deallocate(ItemContainer* container);
 
-void BSTArray_Clear_TESScriptFunctions_Console_3(ItemContainer* container, bool releaseContainer) {
+void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(ItemContainer* container, bool releaseContainer) {
     if (container->items != nullptr) {
         if (container->count != 0) {
             ContainedItem** item = container->items;
@@ -4427,10 +5023,10 @@ void BSTArray_Clear_TESScriptFunctions_Console_3(ItemContainer* container, bool 
         container->count = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESScriptFunctions_Console_3
+}   // namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager
 
 // @f4 0x14054e110
-namespace ns_BSTArray_Clear_TESScriptFunctions_Console_4 {
+namespace ns_BSTArray_Clear_TESScriptFunctions_Console {
 // An array element carries its reference count at +0 and is destroyed by a
 // plain (non-virtual) routine.  src: reasoned from the call site
 class RefCountedElement {
@@ -4447,7 +5043,7 @@ extern void MemoryManager_Deallocate(unsigned char* heap, void* block, void* fla
 extern unsigned char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTArray_Clear_TESScriptFunctions_Console_4(ElementArray* self, bool freeMemory)
+void BSTArray_Clear_TESScriptFunctions_Console(ElementArray* self, bool freeMemory)
 {
     RefCountedElement** items = static_cast<RefCountedElement**>(self->data);
     if (items != nullptr) {
@@ -4474,7 +5070,7 @@ void BSTArray_Clear_TESScriptFunctions_Console_4(ElementArray* self, bool freeMe
         self->size = 0;
     }
 }
-}   // namespace ns_BSTArray_Clear_TESScriptFunctions_Console_4
+}   // namespace ns_BSTArray_Clear_TESScriptFunctions_Console
 
 // @f4 0x14054e1c0
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_Clear {
@@ -4512,7 +5108,7 @@ void BSTArray_BSScript_Variable_BSScrapArrayAllocator_Clear(Arr* arr, bool freeM
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_Clear
 
 // @f4 0x14054e230
-namespace ns_BSTObjectArena_Clear_TESScriptFunctions_Console {
+namespace ns_BSTObjectArena_Clear_BSInputEnableManager {
 extern "C" void BSFixedString_dtor(void* str);
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
@@ -4589,12 +5185,12 @@ void ChunkQueue::Clear(bool freePages) {
         }
     }
 }
-}   // namespace ns_BSTObjectArena_Clear_TESScriptFunctions_Console
+}   // namespace ns_BSTObjectArena_Clear_BSInputEnableManager
 
 // @f4 0x14054e390
-namespace ns_BSTObjectArena_ClearFront_TESScriptFunctions_Console {
+namespace ns_BSTObjectArena_ClearFront_BSInputEnableManager {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSTObjectArena_RemoveHeadPage_TESScriptFunctions_Console(void* self, uint8_t flag);
+extern "C" void BSTObjectArena_RemoveHeadPage_BSInputEnableManager(void* self, uint8_t flag);
 
 struct Cls {
     uint8_t unk00[8];
@@ -4604,24 +5200,24 @@ struct Cls {
     int32_t f38;
 };
 
-extern "C" void BSTObjectArena_ClearFront_TESScriptFunctions_Console(Cls* self, uint8_t flag)
+extern "C" void BSTObjectArena_ClearFront_BSInputEnableManager(Cls* self, uint8_t flag)
 {
     BSFixedString_dtor(static_cast<uint8_t*>(self->f30) + 8);
     uint8_t* end = static_cast<uint8_t*>(self->f08) + 0x300;
     self->f30 = static_cast<uint8_t*>(self->f30) + 0x18;
     if (self->f30 >= end) {
-        BSTObjectArena_RemoveHeadPage_TESScriptFunctions_Console(self, flag);
+        BSTObjectArena_RemoveHeadPage_BSInputEnableManager(self, flag);
     }
     --self->f38;
 }
-}   // namespace ns_BSTObjectArena_ClearFront_TESScriptFunctions_Console
+}   // namespace ns_BSTObjectArena_ClearFront_BSInputEnableManager
 
 // @f4 0x14054e3f0
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ConstructDefaultItems {
 // BSFixedString (8 bytes)
 struct BSFixedString {
     // BSFixedString::BSFixedString  // src: modding community (Buffout 4 PDB)
-    void BSFixedString_ctor_void();
+    void BSFixedString_ctor();
 
     uint8_t bytes[8];
 };
@@ -4638,7 +5234,7 @@ void BSFixedStringArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t cou
     BSFixedString* item = &static_cast<BSFixedString*>(data)[start];
     for (uint32_t i = 0; i < count; i++) {
         if (item) {
-            item->BSFixedString_ctor_void();
+            item->BSFixedString_ctor();
         }
         ++item;
     }
@@ -4646,9 +5242,9 @@ void BSFixedStringArrayScrap::ConstructDefaultItems(uint32_t start, uint32_t cou
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_ConstructDefaultItems
 
 // @f4 0x14054e470
-namespace ns_BSTScatterTableKernel_ConstructEntry_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSetKeyValuePolicy {
 // The fixed-string copy constructor.  src: RTTI (BSFixedString)
-extern "C" void BSFixedString_ctor_BSFixedString(void* pDest, const void* pSource);
+extern "C" void BSFixedString_ctor_2(void* pDest, const void* pSource);
 
 // The object holding a fixed string and a pointer.  src: reasoned name
 struct Object {
@@ -4657,15 +5253,15 @@ struct Object {
 };
 
 // Initialises the object when it is present.  src: reasoned name
-void BSTScatterTableKernel_ConstructEntry_TESScriptFunctions_Console(Object* self, void* pField08, const void* pName)
+void BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSetKeyValuePolicy(Object* self, void* pField08, const void* pName)
 {
     if (self == NULL)
         return;
 
-    BSFixedString_ctor_BSFixedString(self->m_kField00, pName);
+    BSFixedString_ctor_2(self->m_kField00, pName);
     self->m_pField08 = pField08;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054e570
 namespace ns_BSScript_TypeTraits_BSFixedString_CreateVarFromValue_TESScriptFunctions_Console {
@@ -4821,7 +5417,7 @@ TaggedValue BSScript_TypeTraits_bool_CreateVarFromValue(bool flag) {
 }   // namespace ns_BSScript_TypeTraits_bool_CreateVarFromValue
 
 // @f4 0x14054e6f0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4830,17 +5426,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESScriptFunctions_Console(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_NiObjectNET(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObjectNET
 
 // @f4 0x14054e730
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTSetKeyValuePolicy {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4849,17 +5445,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_TESScriptFunctions_Console_2(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTSetKeyValuePolicy(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESScriptFunctions_Console_2
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054e7f0
-namespace ns_BSResource_REntryCache_Destroy_TESScriptFunctions_Console {
+namespace ns_BSResource_REntryCache_Destroy_NiTexture {
 extern "C" void BSResource_EntryBase_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -4876,7 +5472,7 @@ struct Cls {
     RefCounted* unk20;
 };
 
-extern "C" void BSResource_REntryCache_Destroy_TESScriptFunctions_Console(void* self, Cls* obj)
+extern "C" void BSResource_REntryCache_Destroy_NiTexture(void* self, Cls* obj)
 {
     if (obj == nullptr) {
         return;
@@ -4894,10 +5490,10 @@ extern "C" void BSResource_REntryCache_Destroy_TESScriptFunctions_Console(void* 
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
 }
-}   // namespace ns_BSResource_REntryCache_Destroy_TESScriptFunctions_Console
+}   // namespace ns_BSResource_REntryCache_Destroy_NiTexture
 
 // @f4 0x14054e8a0
-namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console {
+namespace ns_BSTArray_DestructItems_BShkbHkxDB_2 {
 class BSFixedString {
 public:
     void* pData;
@@ -4951,7 +5547,7 @@ namespace BSResource {
     };
 }
 
-extern "C" BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS;
+extern "C" BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
@@ -4991,7 +5587,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(ui
         pItem->strName.~BSFixedString();
         HkxEntry* pEntry = pItem->pEntry;
         if (pEntry) {
-            BSResource::EntryDB<BShkbHkxDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS;
+            BSResource::EntryDB<BShkbHkxDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
             if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry)) {
                 // The ring slot before the current one; kept as add/and like the shipped code.
                 const uint64_t& ruiPrev = pDB->ReleaseQueue.uiStep + 31;
@@ -5000,10 +5596,10 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(ui
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console
+}   // namespace ns_BSTArray_DestructItems_BShkbHkxDB_2
 
 // @f4 0x14054e940
-namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console_2 {
+namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor {
 struct NiRef {
     virtual void Vfn0();
     virtual void Vfn8();
@@ -5016,10 +5612,10 @@ struct Elem {
 struct Container {
     uint64_t unk00;
     Elem** items;
-    void BSTArray_DestructItems_TESScriptFunctions_Console(uint32_t startIdx, uint32_t count);
+    void BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(uint32_t startIdx, uint32_t count);
 };
 
-void Container::BSTArray_DestructItems_TESScriptFunctions_Console(uint32_t startIdx, uint32_t count) {
+void Container::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor(uint32_t startIdx, uint32_t count) {
     Elem** p = items + startIdx;
     for (uint32_t i = 0; i < count; ++i) {
         Elem* obj = p[i];
@@ -5031,10 +5627,10 @@ void Container::BSTArray_DestructItems_TESScriptFunctions_Console(uint32_t start
         }
     }
 }
-}   // namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console_2
+}   // namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor
 
 // @f4 0x14054e9a0
-namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console_3 {
+namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5086,13 +5682,13 @@ struct SharedDataPointer {
 
 // The storage of an array of the pointers.
 struct SharedDataArray {
-    void BSTArray_DestructItems_TESScriptFunctions_Console_2(uint32_t index, uint32_t count);
+    void BSTArray_DestructItems_PropertyGroupInfo(uint32_t index, uint32_t count);
 
     SharedDataPointer* data;
 };
 
 // Ends count elements starting at an index, dropping their references.
-void SharedDataArray::BSTArray_DestructItems_TESScriptFunctions_Console_2(uint32_t index, uint32_t count)
+void SharedDataArray::BSTArray_DestructItems_PropertyGroupInfo(uint32_t index, uint32_t count)
 {
     SharedDataPointer* item = &data[index];
     for (uint32_t i = 0; i < count; ++i) {
@@ -5100,7 +5696,7 @@ void SharedDataArray::BSTArray_DestructItems_TESScriptFunctions_Console_2(uint32
         ++item;
     }
 }
-}   // namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console_3
+}   // namespace ns_BSTArray_DestructItems_TESScriptFunctions_Console
 
 // @f4 0x14054ea20
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_DestructItems {
@@ -5130,28 +5726,28 @@ void BSScript_VariableArrayScrap::DestructItems(uint32_t start, uint32_t count)
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14054ea60
-namespace ns_BSQueuedResourceCollection_DoClearHandles_TESScriptFunctions_Console {
-void BSTArray_Clear_TESScriptFunctions_Console_2(void *adjusted, bool value);
+namespace ns_BSQueuedResourceCollection_DoClearHandles_BShkbHkxDB {
+void BSTArray_Clear_BShkbHkxDB_48(void *adjusted, bool value);
 
-void BSQueuedResourceCollection_DoClearHandles_TESScriptFunctions_Console(void *object) {
-  BSTArray_Clear_TESScriptFunctions_Console_2(static_cast<char *>(object) + 0x88, true);
+void BSQueuedResourceCollection_DoClearHandles_BShkbHkxDB(void *object) {
+  BSTArray_Clear_BShkbHkxDB_48(static_cast<char *>(object) + 0x88, true);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BShkbHkxDB
 
 // @f4 0x14054ea70
-namespace ns_BSQueuedResourceCollection_DoForceLoad_TESScriptFunctions_Console {
+namespace ns_BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_DoForceLoad_TESScriptFunctions_Console(char* apThis)
+void BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BShkbHkxDB
 
 // @f4 0x14054ea90
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_TESScriptFunctions_Console {
+namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BShkbHkxDB {
 // State word of a resource entry. // src: PDB 1.10.155
 struct ResourceEntry
 {
@@ -5244,18 +5840,18 @@ uint32_t BSQueuedResourceCollection::DoGetBusyHandleCount(void* aUnused)
         return this->uiBusyCount;
     }
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BShkbHkxDB
 
 // @f4 0x14054eb30
-namespace ns_BSQueuedResourceCollection_DoOnRequeue_TESScriptFunctions_Console {
+namespace ns_BSQueuedResourceCollection_DoOnRequeue_BShkbHkxDB {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(void* apThis, int* apValue);
 
-void BSQueuedResourceCollection_DoOnRequeue_TESScriptFunctions_Console(void* apThis, void* apUnused, int aiValue)
+void BSQueuedResourceCollection_DoOnRequeue_BShkbHkxDB(void* apThis, void* apUnused, int aiValue)
 {
 	int iValue = aiValue;
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_02dfc106(apThis, &iValue);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BShkbHkxDB
 
 // @f4 0x14054eb50
 namespace ns_OutputInfoStream_DoRead {
@@ -5267,7 +5863,7 @@ int OutputInfoStream_DoRead()
 }   // namespace ns_OutputInfoStream_DoRead
 
 // @f4 0x14054eb60
-namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_TESScriptFunctions_Console {
+namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BShkbHkxDB {
 struct Object
 {
     uint8_t unknown000[0xf];
@@ -5276,16 +5872,16 @@ struct Object
     uint8_t unknown060;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_IEntryDB_RegisterPostFlushNotify(void* manager, void* field, uint8_t flag);
 
-void BSQueuedResourceCollection_DoRegisterPostFlush_TESScriptFunctions_Console(Object* object)
+void BSQueuedResourceCollection_DoRegisterPostFlush_BShkbHkxDB(Object* object)
 {
     void* field = object ? &object->unknown060 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS, field, object->unknown00f);
+    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB, field, object->unknown00f);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BShkbHkxDB
 
 // @f4 0x14054eb80
 namespace ns_OutputInfoStream_DoWrite {
@@ -5364,15 +5960,15 @@ void EventQueue::OutputInfoStream_FlushBuffer() {
 }   // namespace ns_OutputInfoStream_FlushBuffer
 
 // @f4 0x14054ed90
-namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_TESScriptFunctions_Console {
+namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSTextureDB {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_f0b46634(void* arg1, void* arg2);
 
-extern "C" void BSResource_EntryDBBase_FlushReleaseQueue_TESScriptFunctions_Console(void* self)
+extern "C" void BSResource_EntryDBBase_FlushReleaseQueue_BSTextureDB(void* self)
 {
     void* ptr = self;
     BSResource_EntryBucketQueue_Process_lambda_f0b46634((uint8_t*)self + 0x22600, &ptr);
 }
-}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_TESScriptFunctions_Console
+}   // namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSTextureDB
 
 // @f4 0x14054edb0
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool {
@@ -5396,16 +5992,16 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool
 
 // @f4 0x14054ee40
-namespace ns_BSQueuedResourceCollection_ForceLoad_TESScriptFunctions_Console {
+namespace ns_BSQueuedResourceCollection_ForceLoad_BShkbHkxDB {
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(void* apThis, void* apOut);
 
-void BSQueuedResourceCollection_ForceLoad_TESScriptFunctions_Console(char* apThis)
+void BSQueuedResourceCollection_ForceLoad_BShkbHkxDB(char* apThis)
 {
 	char acBuffer[8];
 	BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(apThis, acBuffer);
 	*reinterpret_cast<int*>(apThis + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_ForceLoad_TESScriptFunctions_Console
+}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BShkbHkxDB
 
 // @f4 0x14054ee60
 namespace ns_BSScript_Variable_FromBool {
@@ -5459,8 +6055,8 @@ void BSScript_Variable_FromInt(void* apArg1, uint32_t aValue)
 }   // namespace ns_BSScript_Variable_FromInt
 
 // @f4 0x14054ef20
-namespace ns_BSTHashMapBase_GetAt_TESScriptFunctions_Console {
-void BSFixedString_operator_assign_BSFixedString(void* source, void* target);
+namespace ns_BSTHashMapBase_GetAt_TESForm_BSTScatterTableHeapAllocator {
+void BSFixedString_operator_assign(void* source, void* target);
 
 struct TargetData
 {
@@ -5473,19 +6069,19 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTHashMapBase_GetAt_TESScriptFunctions_Console(void* object, HandleData* handle, void* source, void** result)
+void BSTHashMapBase_GetAt_TESForm_BSTScatterTableHeapAllocator(void* object, HandleData* handle, void* source, void** result)
 {
     if (handle->target != NULL)
     {
-        BSFixedString_operator_assign_BSFixedString(source, handle->target);
+        BSFixedString_operator_assign(source, handle->target);
         *result = handle->target->unknown008;
     }
 }
-}   // namespace ns_BSTHashMapBase_GetAt_TESScriptFunctions_Console
+}   // namespace ns_BSTHashMapBase_GetAt_TESForm_BSTScatterTableHeapAllocator
 
 // @f4 0x14054ef60
-namespace ns_BSTScatterTableBase_GetAtImpl_TESScriptFunctions_Console {
-void BSFixedString_operator_assign_BSFixedString(void* source, void* target);
+namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator {
+void BSFixedString_operator_assign(void* source, void* target);
 
 struct TargetData
 {
@@ -5498,15 +6094,15 @@ struct HandleData
     TargetData* target;
 };
 
-void BSTScatterTableBase_GetAtImpl_TESScriptFunctions_Console(void* object, HandleData* handle, void* source, void** result)
+void BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator(void* object, HandleData* handle, void* source, void** result)
 {
     if (handle->target != NULL)
     {
-        BSFixedString_operator_assign_BSFixedString(source, handle->target);
+        BSFixedString_operator_assign(source, handle->target);
         *result = handle->target->unknown008;
     }
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESForm_ConstIterator
 
 // @f4 0x14054f000
 namespace ns_ForceReloadLoadingTask_GetGraphManagerToLoad {
@@ -5547,14 +6143,14 @@ uint64_t BGSTerrainManager_GetLODLandRoot()
 }   // namespace ns_BGSTerrainManager_GetLODLandRoot
 
 // @f4 0x14054f040
-namespace ns_BSTArray_GetLast_TESScriptFunctions_Console {
-uint64_t BSTArray_GetLast_TESScriptFunctions_Console(uint64_t arg1)
+namespace ns_BSTArray_GetLast_BSPointerHandle {
+uint64_t BSTArray_GetLast_BSPointerHandle(uint64_t arg1)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     return value2 + (static_cast<uint64_t>((value1 - 1)) * 4);
 }
-}   // namespace ns_BSTArray_GetLast_TESScriptFunctions_Console
+}   // namespace ns_BSTArray_GetLast_BSPointerHandle
 
 // @f4 0x14054f050
 namespace ns_NiTexture_GetListHead {
@@ -5650,13 +6246,13 @@ void* NiTexture_GetName(UnkObject* self) {
 }   // namespace ns_NiTexture_GetName
 
 // @f4 0x14054f0b0
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console {
-struct BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Entry {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy {
+struct BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry {
     uint64_t key;
     uint64_t next;
 };
 
-struct BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Table {
+struct BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Table {
     uint32_t reserved;
     uint32_t capacity;
     uint32_t freeCount;
@@ -5664,14 +6260,14 @@ struct BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Table {
 };
 
 // Takes a free slot from the table by walking its free cursor backwards; returns null when none are free.
-BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Entry* BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console(BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Table* table, BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Entry* entries)
+BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy(BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Table* table, BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* entries)
 {
-    BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Entry* result = 0;
+    BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* result = 0;
     if (table->freeCount) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Entry* entry = &entries[table->freeCursor];
+            BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy_Entry* entry = &entries[table->freeCursor];
             if (entry->next == 0) {
                 result = entry;
             }
@@ -5680,7 +6276,7 @@ BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console_Entry* BSTScatterTa
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054f100
 namespace ns_BSSimpleList_TESQuestStageItem_GetNext {
@@ -5695,7 +6291,7 @@ void* BSSimpleList_TESQuestStageItem_GetNext(UnkObject* self) {
 }   // namespace ns_BSSimpleList_TESQuestStageItem_GetNext
 
 // @f4 0x14054f110
-namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableKernel_GetOccupied_QuestTargetArray {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -5704,7 +6300,7 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_QuestTargetArray(Node* cur, Node* end)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
@@ -5713,10 +6309,10 @@ Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console(Node* cur, No
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_QuestTargetArray
 
 // @f4 0x14054f130
-namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableKernel_GetOccupied_BSFixedString_TESForm {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -5725,7 +6321,7 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_2(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_BSFixedString_TESForm(Node* cur, Node* end)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
@@ -5734,10 +6330,10 @@ Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_2(Node* cur, 
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_2
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFixedString_TESForm
 
 // @f4 0x14054f150
-namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_3 {
+namespace ns_BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -5746,7 +6342,7 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_3(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap(Node* cur, Node* end)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
@@ -5755,10 +6351,10 @@ Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_3(Node* cur, 
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_3
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_BSFaceGenModelMap
 
 // @f4 0x14054f170
-namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_4 {
+namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSFixedString {
 // addr: 0x140cd2190
 // src: reasoned name
 
@@ -5767,7 +6363,7 @@ struct Node {
     void* field10;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_4(Node* cur, Node* end)
+Node* BSTScatterTableKernel_GetOccupied_uint64_BSFixedString(Node* cur, Node* end)
 {
     auto keepGoing = [](Node* c, Node* e) {
         return c < e && c->field10 == nullptr;
@@ -5776,7 +6372,7 @@ Node* BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_4(Node* cur, 
         cur = (Node*)((char*)cur + 0x18);
     return cur;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESScriptFunctions_Console_4
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSFixedString
 
 // @f4 0x14054f190
 namespace ns_TESQuestStageItem_GetOwner {
@@ -5915,8 +6511,8 @@ void* BGSTerrainManager_GetWaterNode()
 }   // namespace ns_BGSTerrainManager_GetWaterNode
 
 // @f4 0x14054f250
-namespace ns_BSTScatterTableKernel_HashToEntry_TESScriptFunctions_Console {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESScriptFunctions_Console(void* rcx, uint64_t rdx, uint32_t r8)
+namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_BSTSetKeyValuePolicy {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTSetKeyValuePolicy(void* rcx, uint64_t rdx, uint32_t r8)
 {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
     uint64_t result = static_cast<uint64_t>(val - 1);
@@ -5926,19 +6522,19 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_TESScriptFunctions_Console
 
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054f270
-namespace ns_BSTScatterTableKernel_HashToIndex_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_BSTSetKeyValuePolicy {
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_TESScriptFunctions_Console(unsigned int* ring, unsigned int index)
+unsigned int BSTScatterTableKernel_HashToIndex_BSFixedString_BSTSetKeyValuePolicy(unsigned int* ring, unsigned int index)
 {
     return (ring[1] - 1) & index;
 }
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_HashToIndex_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054f280
-namespace ns_VatsEffectTarget_HighlightPart_u_int {
+namespace ns_VatsEffectTarget_HighlightPart_TESScriptFunctions_Console {
 struct EventBinding
 {
     uint64_t state[13];
@@ -5959,7 +6555,7 @@ extern EventHandler BSGeometrySegmentFlagData_SegmentBoneDefaultC;
 void BSGeometrySegmentFlagData_SetAllSegmentBoneNames(EventBinding* binding, EventSource* source);
 void BSGeometrySegmentFlagData_SetSegmentBoneName(EventBinding* binding, uint32_t eventCode, EventHandler* handler);
 
-void VatsEffectTarget_HighlightPart_u_int(EventRegistration* registration, uint32_t event)
+void VatsEffectTarget_HighlightPart_TESScriptFunctions_Console(EventRegistration* registration, uint32_t event)
 {
     if (!registration->registered)
         BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&registration->binding, &BSGeometrySegmentFlagData_SegmentBoneDisabledC);
@@ -5968,7 +6564,7 @@ void VatsEffectTarget_HighlightPart_u_int(EventRegistration* registration, uint3
                   &BSGeometrySegmentFlagData_SegmentBoneDefaultC);
     registration->registered = true;
 }
-}   // namespace ns_VatsEffectTarget_HighlightPart_u_int
+}   // namespace ns_VatsEffectTarget_HighlightPart_TESScriptFunctions_Console
 
 // @f4 0x14054f3c0
 namespace ns_BSTArray_BSTriShape_BSScrapArrayAllocator_InitialReserve {
@@ -6005,7 +6601,7 @@ void BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve(void* 
 }   // namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_InitialReserve
 
 // @f4 0x14054f440
-namespace ns_BSTArray_InitialReserve_TESScriptFunctions_Console {
+namespace ns_BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle {
 // Reserve the first block through the allocator functor.
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 
@@ -6014,19 +6610,19 @@ struct ScrapPointerArray {
     BSScrapArrayAllocator allocator;  // 00
     BSTArrayBase base;                // 18
 
-    bool BSTArray_InitialReserve_TESScriptFunctions_Console(uint32_t capacity);
+    bool BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle(uint32_t capacity);
 };
 
 // Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_TESScriptFunctions_Console(uint32_t capacity)
+bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle(uint32_t capacity)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_InitialReserve_TESScriptFunctions_Console
+}   // namespace ns_BSTArray_InitialReserve_BSTTuple_float_BSPointerHandle
 
 // @f4 0x14054f480
-namespace ns_BSTArray_InitialReserve_TESScriptFunctions_Console_2 {
+namespace ns_BSTArray_InitialReserve_BSPointerHandle_Actor {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 class BSScrapArrayAllocator {
 public:
@@ -6041,31 +6637,31 @@ struct Array {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    void BSTArray_InitialReserve_TESScriptFunctions_Console_2(uint32_t count);
+    void BSTArray_InitialReserve_BSPointerHandle_Actor(uint32_t count);
 };
 
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 
 // Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_TESScriptFunctions_Console_2(uint32_t count)
+void Array::BSTArray_InitialReserve_BSPointerHandle_Actor(uint32_t count)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     BSTArrayBase_InitialReserve(&base, functor, count, 4);
 }
-}   // namespace ns_BSTArray_InitialReserve_TESScriptFunctions_Console_2
+}   // namespace ns_BSTArray_InitialReserve_BSPointerHandle_Actor
 
 // @f4 0x14054f4c0
-namespace ns_BSTArray_InitialReserve_TESScriptFunctions_Console_3 {
+namespace ns_BSTArray_InitialReserve_BSPointerHandleSmartPointer {
 struct DispatchView { const void* dispatch; void* receiver; };
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
 
-void BSTArray_InitialReserve_TESScriptFunctions_Console_3(void* self, uint32_t index)
+void BSTArray_InitialReserve_BSPointerHandleSmartPointer(void* self, uint32_t index)
 {
     DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
     BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, index, 8);
 }
-}   // namespace ns_BSTArray_InitialReserve_TESScriptFunctions_Console_3
+}   // namespace ns_BSTArray_InitialReserve_BSPointerHandleSmartPointer
 
 // @f4 0x14054f500
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_InitialReserve {
@@ -6135,7 +6731,7 @@ namespace ns_BSStream_KillObjectRefMap {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-void BSTScatterTableBase_dtor_TESScriptFunctions_Console(void* ptr);
+void BSTScatterTableBase_dtor_NiObjectNET(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
@@ -6150,7 +6746,7 @@ static inline void HeapFree(void* ptr) {
 void BSStream_KillObjectRefMap(void** self) {
     uint8_t* ptr = static_cast<uint8_t*>(self[0x6f8 / 8]);
     if (ptr != nullptr) {
-        BSTScatterTableBase_dtor_TESScriptFunctions_Console(ptr + 8);
+        BSTScatterTableBase_dtor_NiObjectNET(ptr + 8);
         HeapFree(ptr);
         self[0x6f8 / 8] = nullptr;
         return;
@@ -6160,20 +6756,20 @@ void BSStream_KillObjectRefMap(void** self) {
 }   // namespace ns_BSStream_KillObjectRefMap
 
 // @f4 0x14054f720
-namespace ns_BSTScatterTableKernel_NoOpFunctor_char_NiObjectNET {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObjectNET {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_char_NiObjectNET()
+void BSTScatterTableKernel_NoOpFunctor_NiObjectNET()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_char_NiObjectNET
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObjectNET
 
 // @f4 0x14054f730
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console()
+void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054f740
 namespace ns_BGSActionData_OnlyRun {
@@ -6193,7 +6789,7 @@ void Object::BGSActionData_OnlyRun()
 }   // namespace ns_BGSActionData_OnlyRun
 
 // @f4 0x14054f750
-namespace ns_SettingCollection_Setting_Open_char_bool {
+namespace ns_SettingCollection_Setting_Open_char {
 extern "C" __declspec(dllimport) int __stdcall strcpy_s(char* dest, size_t destSize, const char* src);
 
 struct Cls {
@@ -6201,7 +6797,7 @@ struct Cls {
     char buf[0x104];
 };
 
-extern "C" void SettingCollection_Setting_Open_char_bool(Cls* self, const char* src, uint8_t flag)
+extern "C" void SettingCollection_Setting_Open_char(Cls* self, const char* src, uint8_t flag)
 {
     if (src != nullptr) {
         if (src != self->buf) {
@@ -6215,10 +6811,10 @@ extern "C" void SettingCollection_Setting_Open_char_bool(Cls* self, const char* 
     Fn fn = reinterpret_cast<Fn>(vt[5]);
     fn(self, flag);
 }
-}   // namespace ns_SettingCollection_Setting_Open_char_bool
+}   // namespace ns_SettingCollection_Setting_Open_char
 
 // @f4 0x14054f7d0
-namespace ns_BSResource_EntryQueue_Pop_TESScriptFunctions_Console {
+namespace ns_BSResource_EntryQueue_Pop_NiTexture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
 struct QueueNode {
@@ -6234,7 +6830,7 @@ struct LockedQueue {
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_TESScriptFunctions_Console(LockedQueue* queue, QueueNode** out)
+bool BSResource_EntryQueue_Pop_NiTexture(LockedQueue* queue, QueueNode** out)
 {
     unsigned int spins = 0;
     while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
@@ -6262,7 +6858,7 @@ bool BSResource_EntryQueue_Pop_TESScriptFunctions_Console(LockedQueue* queue, Qu
     _InterlockedExchange(&queue->lock, 0);
     return popped;
 }
-}   // namespace ns_BSResource_EntryQueue_Pop_TESScriptFunctions_Console
+}   // namespace ns_BSResource_EntryQueue_Pop_NiTexture
 
 // @f4 0x14054f930
 namespace ns_IUIMessageData_QData_TESScriptFunctions_Console {
@@ -6294,21 +6890,21 @@ float BSGraphics_RenderTargetManager_QDecreaseSpeed(void* object)
 }   // namespace ns_BSGraphics_RenderTargetManager_QDecreaseSpeed
 
 // @f4 0x14054f960
-namespace ns_BSTObjectArena_QEmpty_TESScriptFunctions_Console {
+namespace ns_BSTObjectArena_QEmpty_BSInputEnableManager {
 class NiAVObject {
 public:
-    bool BSTObjectArena_QEmpty_TESScriptFunctions_Console();
+    bool BSTObjectArena_QEmpty_BSInputEnableManager();
 
     void* vtable;
     uint8_t pad8[0x30];
     uint32_t flags;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_TESScriptFunctions_Console()
+bool NiAVObject::BSTObjectArena_QEmpty_BSInputEnableManager()
 {
     return flags == 0;
 }
-}   // namespace ns_BSTObjectArena_QEmpty_TESScriptFunctions_Console
+}   // namespace ns_BSTObjectArena_QEmpty_BSInputEnableManager
 
 // @f4 0x14054f970
 namespace ns_BSScript_ObjectTypeInfo_QEmptyStateMemberFunctions {
@@ -6507,331 +7103,331 @@ uint64_t BSScript_ObjectTypeInfo_QInitialValues(uint64_t arg1)
 }   // namespace ns_BSScript_ObjectTypeInfo_QInitialValues
 
 // @f4 0x14054fad0
-namespace ns_BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console {
-extern void* BSTSingletonSDMBase_pinstanceS_80;
+namespace ns_BSTSingletonSDMBase_QInitialized_BGSLOSGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 
-bool BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console()
+bool BSTSingletonSDMBase_QInitialized_BGSLOSGenerator()
 {
-    return BSTSingletonSDMBase_pinstanceS_80 != 0;
+    return BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator != 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console
+}   // namespace ns_BSTSingletonSDMBase_QInitialized_BGSLOSGenerator
 
 // @f4 0x14054fae0
-namespace ns_BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_82;
+namespace ns_BSTSingletonSDMBase_QInitialized_CombatDebugManager {
+extern void* BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 
-bool BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console_2()
+bool BSTSingletonSDMBase_QInitialized_CombatDebugManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_82 != 0;
+    return BSTSingletonSDMBase_pinstanceS_CombatDebugManager != 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console_2
+}   // namespace ns_BSTSingletonSDMBase_QInitialized_CombatDebugManager
 
 // @f4 0x14054faf0
-namespace ns_BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_81;
+namespace ns_BSTSingletonSDMBase_QInitialized_NavMeshCoverGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 
-bool BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console_3()
+bool BSTSingletonSDMBase_QInitialized_NavMeshCoverGenerator()
 {
-    return BSTSingletonSDMBase_pinstanceS_81 != 0;
+    return BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator != 0;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInitialized_TESScriptFunctions_Console_3
+}   // namespace ns_BSTSingletonSDMBase_QInitialized_NavMeshCoverGenerator
 
 // @f4 0x14054fb00
 namespace ns_BSTSingletonSDM_BGSLOSGenerator_BSTSingletonSDMOpStaticBuffer_QInstance {
-extern void* BSTSingletonSDMBase_pinstanceS_80;
+extern void* BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da1f0.
 void* BSTSingletonSDM_BGSLOSGenerator_BSTSingletonSDMOpStaticBuffer_QInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_80;
+    return BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 }
 }   // namespace ns_BSTSingletonSDM_BGSLOSGenerator_BSTSingletonSDMOpStaticBuffer_QInstance
 
 // @f4 0x14054fb10
-namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console {
-extern void* BSTSingletonSDMBase_pinstanceS_82;
+namespace ns_BSTSingletonSDM_QInstance_CombatDebugManager {
+extern void* BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da200.
-void* BSTSingletonSDM_QInstance_TESScriptFunctions_Console()
+void* BSTSingletonSDM_QInstance_CombatDebugManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_82;
+    return BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console
+}   // namespace ns_BSTSingletonSDM_QInstance_CombatDebugManager
 
 // @f4 0x14054fb20
 namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_QInstance {
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da210.
 void* BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_QInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_84;
+    return BSTSingletonSDMBase_pinstanceS_ControlMap;
 }
 }   // namespace ns_BSTSingletonSDM_ControlMap_BSTSingletonSDMOpStaticBuffer_QInstance
 
 // @f4 0x14054fb30
-namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_86;
+namespace ns_BSTSingletonSDM_QInstance_DistanceEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da220.
-void* BSTSingletonSDM_QInstance_TESScriptFunctions_Console_2()
+void* BSTSingletonSDM_QInstance_DistanceEventHandler()
 {
-    return BSTSingletonSDMBase_pinstanceS_86;
+    return BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_2
+}   // namespace ns_BSTSingletonSDM_QInstance_DistanceEventHandler
 
 // @f4 0x14054fb40
-namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_87;
+namespace ns_BSTSingletonSDM_QInstance_LOSEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da228.
-void* BSTSingletonSDM_QInstance_TESScriptFunctions_Console_3()
+void* BSTSingletonSDM_QInstance_LOSEventHandler()
 {
-    return BSTSingletonSDMBase_pinstanceS_87;
+    return BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_3
+}   // namespace ns_BSTSingletonSDM_QInstance_LOSEventHandler
 
 // @f4 0x14054fb50
-namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_4 {
-extern void* BSTSingletonSDMBase_pinstanceS_81;
+namespace ns_BSTSingletonSDM_QInstance_NavMeshCoverGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da1f8.
-void* BSTSingletonSDM_QInstance_TESScriptFunctions_Console_4()
+void* BSTSingletonSDM_QInstance_NavMeshCoverGenerator()
 {
-    return BSTSingletonSDMBase_pinstanceS_81;
+    return BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_4
+}   // namespace ns_BSTSingletonSDM_QInstance_NavMeshCoverGenerator
 
 // @f4 0x14054fb60
 namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_QInstance {
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da218.
 void* BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_QInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_85;
+    return BSTSingletonSDMBase_pinstanceS_PlayerControls;
 }
 }   // namespace ns_BSTSingletonSDM_PlayerControls_BSTSingletonSDMOpStaticBuffer_QInstance
 
 // @f4 0x14054fb70
-namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_5 {
-extern void* BSTSingletonSDMBase_pinstanceS_88;
+namespace ns_BSTSingletonSDM_QInstance_TimerEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da230.
-void* BSTSingletonSDM_QInstance_TESScriptFunctions_Console_5()
+void* BSTSingletonSDM_QInstance_TimerEventHandler()
 {
-    return BSTSingletonSDMBase_pinstanceS_88;
+    return BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_5
+}   // namespace ns_BSTSingletonSDM_QInstance_TimerEventHandler
 
 // @f4 0x14054fb80
-namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_6 {
-extern void* BSTSingletonSDMBase_pinstanceS_83;
+namespace ns_BSTSingletonSDM_QInstance_UISaveLoadManager {
+extern void* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da208.
-void* BSTSingletonSDM_QInstance_TESScriptFunctions_Console_6()
+void* BSTSingletonSDM_QInstance_UISaveLoadManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_83;
+    return BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 }
-}   // namespace ns_BSTSingletonSDM_QInstance_TESScriptFunctions_Console_6
+}   // namespace ns_BSTSingletonSDM_QInstance_UISaveLoadManager
 
 // @f4 0x14054fb90
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console {
-extern void* BSTSingletonSDMBase_pinstanceS_80;
+namespace ns_BSTSingletonSDMBase_QInstance_BGSLOSGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da1f0.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console()
+void* BSTSingletonSDMBase_QInstance_BGSLOSGenerator()
 {
-    return BSTSingletonSDMBase_pinstanceS_80;
+    return BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console
+}   // namespace ns_BSTSingletonSDMBase_QInstance_BGSLOSGenerator
 
 // @f4 0x14054fba0
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_82;
+namespace ns_BSTSingletonSDMBase_QInstance_CombatDebugManager {
+extern void* BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da200.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_2()
+void* BSTSingletonSDMBase_QInstance_CombatDebugManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_82;
+    return BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_2
+}   // namespace ns_BSTSingletonSDMBase_QInstance_CombatDebugManager
 
 // @f4 0x14054fbb0
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+namespace ns_BSTSingletonSDMBase_QInstance_ControlMap {
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da210.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_3()
+void* BSTSingletonSDMBase_QInstance_ControlMap()
 {
-    return BSTSingletonSDMBase_pinstanceS_84;
+    return BSTSingletonSDMBase_pinstanceS_ControlMap;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_3
+}   // namespace ns_BSTSingletonSDMBase_QInstance_ControlMap
 
 // @f4 0x14054fbc0
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_4 {
-extern void* BSTSingletonSDMBase_pinstanceS_86;
+namespace ns_BSTSingletonSDMBase_QInstance_DistanceEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da220.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_4()
+void* BSTSingletonSDMBase_QInstance_DistanceEventHandler()
 {
-    return BSTSingletonSDMBase_pinstanceS_86;
+    return BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_4
+}   // namespace ns_BSTSingletonSDMBase_QInstance_DistanceEventHandler
 
 // @f4 0x14054fbd0
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_5 {
-extern void* BSTSingletonSDMBase_pinstanceS_87;
+namespace ns_BSTSingletonSDMBase_QInstance_LOSEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da228.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_5()
+void* BSTSingletonSDMBase_QInstance_LOSEventHandler()
 {
-    return BSTSingletonSDMBase_pinstanceS_87;
+    return BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_5
+}   // namespace ns_BSTSingletonSDMBase_QInstance_LOSEventHandler
 
 // @f4 0x14054fbe0
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_6 {
-extern void* BSTSingletonSDMBase_pinstanceS_81;
+namespace ns_BSTSingletonSDMBase_QInstance_NavMeshCoverGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da1f8.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_6()
+void* BSTSingletonSDMBase_QInstance_NavMeshCoverGenerator()
 {
-    return BSTSingletonSDMBase_pinstanceS_81;
+    return BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_6
+}   // namespace ns_BSTSingletonSDMBase_QInstance_NavMeshCoverGenerator
 
 // @f4 0x14054fbf0
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_7 {
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+namespace ns_BSTSingletonSDMBase_QInstance_PlayerControls {
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da218.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_7()
+void* BSTSingletonSDMBase_QInstance_PlayerControls()
 {
-    return BSTSingletonSDMBase_pinstanceS_85;
+    return BSTSingletonSDMBase_pinstanceS_PlayerControls;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_7
+}   // namespace ns_BSTSingletonSDMBase_QInstance_PlayerControls
 
 // @f4 0x14054fc00
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_8 {
-extern void* BSTSingletonSDMBase_pinstanceS_88;
+namespace ns_BSTSingletonSDMBase_QInstance_TimerEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da230.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_8()
+void* BSTSingletonSDMBase_QInstance_TimerEventHandler()
 {
-    return BSTSingletonSDMBase_pinstanceS_88;
+    return BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_8
+}   // namespace ns_BSTSingletonSDMBase_QInstance_TimerEventHandler
 
 // @f4 0x14054fc10
-namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_9 {
-extern void* BSTSingletonSDMBase_pinstanceS_83;
+namespace ns_BSTSingletonSDMBase_QInstance_UISaveLoadManager {
+extern void* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the pointer stored in global 0x1459da208.
-void* BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_9()
+void* BSTSingletonSDMBase_QInstance_UISaveLoadManager()
 {
-    return BSTSingletonSDMBase_pinstanceS_83;
+    return BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstance_TESScriptFunctions_Console_9
+}   // namespace ns_BSTSingletonSDMBase_QInstance_UISaveLoadManager
 
 // @f4 0x14054fc20
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console {
-extern void* BSTSingletonSDMBase_pinstanceS_80;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSLOSGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da1f0.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console()
+void* BSTSingletonSDMBase_QInstancePtr_BGSLOSGenerator()
 {
-    return &BSTSingletonSDMBase_pinstanceS_80;
+    return &BSTSingletonSDMBase_pinstanceS_BGSLOSGenerator;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_BGSLOSGenerator
 
 // @f4 0x14054fc30
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_2 {
-extern void* BSTSingletonSDMBase_pinstanceS_82;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatDebugManager {
+extern void* BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da200.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_2()
+void* BSTSingletonSDMBase_QInstancePtr_CombatDebugManager()
 {
-    return &BSTSingletonSDMBase_pinstanceS_82;
+    return &BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_2
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_CombatDebugManager
 
 // @f4 0x14054fc40
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_3 {
-extern void* BSTSingletonSDMBase_pinstanceS_84;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_ControlMap {
+extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da210.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_3()
+void* BSTSingletonSDMBase_QInstancePtr_ControlMap()
 {
-    return &BSTSingletonSDMBase_pinstanceS_84;
+    return &BSTSingletonSDMBase_pinstanceS_ControlMap;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_3
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_ControlMap
 
 // @f4 0x14054fc50
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_4 {
-extern void* BSTSingletonSDMBase_pinstanceS_86;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_DistanceEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da220.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_4()
+void* BSTSingletonSDMBase_QInstancePtr_DistanceEventHandler()
 {
-    return &BSTSingletonSDMBase_pinstanceS_86;
+    return &BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_4
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_DistanceEventHandler
 
 // @f4 0x14054fc60
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_5 {
-extern void* BSTSingletonSDMBase_pinstanceS_87;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_LOSEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da228.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_5()
+void* BSTSingletonSDMBase_QInstancePtr_LOSEventHandler()
 {
-    return &BSTSingletonSDMBase_pinstanceS_87;
+    return &BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_5
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_LOSEventHandler
 
 // @f4 0x14054fc70
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_6 {
-extern void* BSTSingletonSDMBase_pinstanceS_81;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_NavMeshCoverGenerator {
+extern void* BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da1f8.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_6()
+void* BSTSingletonSDMBase_QInstancePtr_NavMeshCoverGenerator()
 {
-    return &BSTSingletonSDMBase_pinstanceS_81;
+    return &BSTSingletonSDMBase_pinstanceS_NavMeshCoverGenerator;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_6
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_NavMeshCoverGenerator
 
 // @f4 0x14054fc80
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_7 {
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_PlayerControls {
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da218.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_7()
+void* BSTSingletonSDMBase_QInstancePtr_PlayerControls()
 {
-    return &BSTSingletonSDMBase_pinstanceS_85;
+    return &BSTSingletonSDMBase_pinstanceS_PlayerControls;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_7
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_PlayerControls
 
 // @f4 0x14054fc90
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_8 {
-extern void* BSTSingletonSDMBase_pinstanceS_88;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_TimerEventHandler {
+extern void* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da230.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_8()
+void* BSTSingletonSDMBase_QInstancePtr_TimerEventHandler()
 {
-    return &BSTSingletonSDMBase_pinstanceS_88;
+    return &BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_8
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TimerEventHandler
 
 // @f4 0x14054fca0
-namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_9 {
-extern void* BSTSingletonSDMBase_pinstanceS_83;
+namespace ns_BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager {
+extern void* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1459da208.
-void* BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_9()
+void* BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager()
 {
-    return &BSTSingletonSDMBase_pinstanceS_83;
+    return &BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 }
-}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_TESScriptFunctions_Console_9
+}   // namespace ns_BSTSingletonSDMBase_QInstancePtr_UISaveLoadManager
 
 // @f4 0x14054fcb0
 namespace ns_BSScript_PropertyTypeInfo_QIsAutoProp {
@@ -6858,10 +7454,10 @@ void* BSTScatterTableDefaultKVStorage_TESQuest_QuestTargetArray_QKey(void* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESQuest_QuestTargetArray_QKey
 
 // @f4 0x14054fce0
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFaceGenModelMap {
 // Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_QKey_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_TESScriptFunctions_Console
+void* BSTScatterTableDefaultKVStorage_QKey_BSFaceGenModelMap(void* self) { return self; }
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSFaceGenModelMap
 
 // @f4 0x14054fcf0
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_QKey {
@@ -6870,10 +7466,10 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_QKey(void* se
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_QKey
 
 // @f4 0x14054fd00
-namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableEntry_QKey_QuestTargetArray {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESScriptFunctions_Console(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console
+void* BSTScatterTableEntry_QKey_QuestTargetArray(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_QuestTargetArray
 
 // @f4 0x14054fd10
 namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_QKey {
@@ -6887,22 +7483,22 @@ uint64_t BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_QKey(
 }   // namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_QKey
 
 // @f4 0x14054fd20
-namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BSTSetKeyValuePolicy {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESScriptFunctions_Console_2(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console_2
+void* BSTScatterTableEntry_QKey_BSFixedString_BSTSetKeyValuePolicy(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x14054fd30
-namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console_3 {
+namespace ns_BSTScatterTableEntry_QKey_BSFaceGenModelMap {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESScriptFunctions_Console_3(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console_3
+void* BSTScatterTableEntry_QKey_BSFaceGenModelMap(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_BSFaceGenModelMap
 
 // @f4 0x14054fd40
-namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console_4 {
+namespace ns_BSTScatterTableEntry_QKey_uint64_BSFixedString {
 // Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESScriptFunctions_Console_4(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_TESScriptFunctions_Console_4
+void* BSTScatterTableEntry_QKey_uint64_BSFixedString(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QKey_uint64_BSFixedString
 
 // @f4 0x14054fd50
 namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_QKey {
@@ -7212,7 +7808,7 @@ uint32_t bhkCharacterController_QShapeType(bhkCharacterController_QShapeType_Obj
 }   // namespace ns_bhkCharacterController_QShapeType
 
 // @f4 0x14054ffe0
-namespace ns_BSTObjectArena_QSize_TESScriptFunctions_Console {
+namespace ns_BSTObjectArena_QSize_BSInputEnableManager {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
@@ -7220,8 +7816,8 @@ struct Owner {
 };
 
 // Reads the value through argument 1.
-int BSTObjectArena_QSize_TESScriptFunctions_Console(Owner* p) { return p->value; }
-}   // namespace ns_BSTObjectArena_QSize_TESScriptFunctions_Console
+int BSTObjectArena_QSize_BSInputEnableManager(Owner* p) { return p->value; }
+}   // namespace ns_BSTObjectArena_QSize_BSInputEnableManager
 
 // @f4 0x14054fff0
 namespace ns_FixedStrings_QSpecialIdle_AreaEffect {
@@ -7269,23 +7865,23 @@ unsigned __int64 BSScript_ObjectTypeInfo_QStaticFunctions(Object* apThis)
 
 // @f4 0x140550060
 namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 uint64_t BSStringT_char_512_FixedLengthMemoryManagementPol_QString(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x200);
-    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(string_2);
+    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty);
 }
 }   // namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x140550080
 namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
 uint64_t BSStringT_char_1024_FixedLengthMemoryManagementPol_QString(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x400);
-    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(string_2);
+    return (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(str_empty);
 }
 }   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_QString
 
@@ -7302,15 +7898,15 @@ void* ActionOutput_QTargetAnimEvent(UnkObject* self) {
 }   // namespace ns_ActionOutput_QTargetAnimEvent
 
 // @f4 0x1405500b0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESScriptFunctions_Console {
-extern void* BSTScatterTableKernel_deadbeef_107;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTSetKeyValuePolicy {
+extern void* BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f1284.
-void* BSTScatterTableKernel_QTerminatorAddr_TESScriptFunctions_Console()
+void* BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTSetKeyValuePolicy()
 {
-    return &BSTScatterTableKernel_deadbeef_107;
+    return &BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x1405500c0
 namespace ns_BSMeshCombinerComputeShader_QThreadsPerGroup {
@@ -7325,12 +7921,12 @@ unsigned int GetGlobalBitMask()
 
 // @f4 0x1405500d0
 namespace ns_BSResource_REntryCache_QTombstone {
-extern void* BSResource_REntryCache_deadbeef_14;
+extern void* BSResource_REntryCache_deadbeef_NiTexture;
 
 // src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1436f10c8.
 void* BSResource_REntryCache_QTombstone()
 {
-    return &BSResource_REntryCache_deadbeef_14;
+    return &BSResource_REntryCache_deadbeef_NiTexture;
 }
 }   // namespace ns_BSResource_REntryCache_QTombstone
 
@@ -7509,16 +8105,16 @@ void* BSTScatterTableDefaultKVStorage_TESQuest_QuestTargetArray_QValue(UnkObject
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESQuest_QuestTargetArray_QValue
 
 // @f4 0x1405501f0
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFaceGenModelMap {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableDefaultKVStorage_QValue_TESScriptFunctions_Console(UnkObject* self) {
+void* BSTScatterTableDefaultKVStorage_QValue_BSFaceGenModelMap(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFaceGenModelMap
 
 // @f4 0x140550200
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_QValue {
@@ -7533,16 +8129,16 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_QValue(UnkObj
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_BSFixedString_QValue
 
 // @f4 0x140550210
-namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableEntry_QValue_QuestTargetArray {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESScriptFunctions_Console(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_QuestTargetArray(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableEntry_QValue_QuestTargetArray
 
 // @f4 0x140550220
 namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_QValue {
@@ -7557,34 +8153,34 @@ void* BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_QValue(U
 }   // namespace ns_BSTScatterTableEntry_char_NiObjectNET_BSStreamObjectRefMap_KVSPol_QValue
 
 // @f4 0x140550230
-namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableEntry_QValue_BSFixedString_BSTSetKeyValuePolicy {
 // Returns the object itself.
-void* BSTScatterTableEntry_QValue_TESScriptFunctions_Console_2(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console_2
+void* BSTScatterTableEntry_QValue_BSFixedString_BSTSetKeyValuePolicy(void* self) { return self; }
+}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140550240
-namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console_3 {
+namespace ns_BSTScatterTableEntry_QValue_BSFaceGenModelMap {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESScriptFunctions_Console_3(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_BSFaceGenModelMap(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console_3
+}   // namespace ns_BSTScatterTableEntry_QValue_BSFaceGenModelMap
 
 // @f4 0x140550250
-namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console_4 {
+namespace ns_BSTScatterTableEntry_QValue_uint64_BSFixedString {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* BSTScatterTableEntry_QValue_TESScriptFunctions_Console_4(UnkObject* self) {
+void* BSTScatterTableEntry_QValue_uint64_BSFixedString(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_BSTScatterTableEntry_QValue_TESScriptFunctions_Console_4
+}   // namespace ns_BSTScatterTableEntry_QValue_uint64_BSFixedString
 
 // @f4 0x140550260
 namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_QValue {
@@ -7826,7 +8422,7 @@ uint64_t BSBitReader_Read(BitCursor* cursor, uint64_t bitCount)
 }   // namespace ns_BSBitReader_Read
 
 // @f4 0x1405504b0
-namespace ns_BSTScatterTableBase_Rehash_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -7837,15 +8433,15 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* hash, unsigned __int64 key, unsigned int seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console
+struct Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy
 {
     unsigned __int64 key;
-    Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* next;
+    Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_TESScriptFunctions_Console
+struct Table_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -7853,20 +8449,20 @@ struct Table_BSTScatterTableBase_Rehash_TESScriptFunctions_Console
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* entries;
+    Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* entries;
 };
 
-void BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2(Table_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* table, Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* source);
+void BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* table, Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* source);
 
-void BSTScatterTableBase_Rehash_TESScriptFunctions_Console(Table_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* table)
+void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* entries = (Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* entries = (Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -7883,15 +8479,15 @@ void BSTScatterTableBase_Rehash_TESScriptFunctions_Console(Table_BSTScatterTable
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_TESScriptFunctions_Console* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, e->key, 0);
-                BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC_uint64(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -7900,7 +8496,7 @@ void BSTScatterTableBase_Rehash_TESScriptFunctions_Console(Table_BSTScatterTable
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140550620
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_PropertyGroupInfo_Release {
@@ -7931,7 +8527,7 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorage* resource)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_PropertyGroupInfo_Release
 
 // @f4 0x1405506b0
-namespace ns_BSResource_EntryDBBase_ReleaseEntry_TESScriptFunctions_Console {
+namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSTextureDB {
 // src: RTTI and the reference-counted texture payload.
 class NiTexture : public NiObject {};
 
@@ -8073,7 +8669,7 @@ struct DBTraits {
 typedef BSResource::EntryDBTraits<BSTextureDB::DBTraits,
                                  BSResource::EntryDB<BSTextureDB::DBTraits> > TextureEntryDBTraits;
 
-extern "C" BSResource::EntryBase BSResource_REntryCache_deadbeef_14;
+extern "C" BSResource::EntryBase BSResource_REntryCache_deadbeef_NiTexture;
 
 // src: PC_PDB_2019 0x1405506b0
 template <>
@@ -8104,7 +8700,7 @@ void BSResource::EntryDBBase<TextureEntryDBTraits>::ReleaseEntry(EntryType* apEn
                 do {
                     EntryType* current = entries[slot];
                     if (current == apEntry) {
-                        entries[slot] = static_cast<EntryType*>(&BSResource_REntryCache_deadbeef_14);
+                        entries[slot] = static_cast<EntryType*>(&BSResource_REntryCache_deadbeef_NiTexture);
                         ++ECache.deletedCount;
                         --ECache.liveCount;
                         result = kReleased;
@@ -8129,7 +8725,7 @@ void BSResource::EntryDBBase<TextureEntryDBTraits>::ReleaseEntry(EntryType* apEn
 deferRelease:
     ReleaseQueue.buckets[(auiStep - 1) & 63].Push(apEntry);
 }
-}   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_TESScriptFunctions_Console
+}   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSTextureDB
 
 // @f4 0x140550860
 namespace ns_BSSimpleList_TESQuestStageItem_RemoveAll {
@@ -8167,7 +8763,7 @@ void ListNode::BSSimpleList_TESQuestStageItem_RemoveAll(void (*a_func)(ListNode*
 }   // namespace ns_BSSimpleList_TESQuestStageItem_RemoveAll
 
 // @f4 0x140550930
-namespace ns_NiTPointerListBase_RemoveAll_TESScriptFunctions_Console {
+namespace ns_NiTPointerListBase_RemoveAll_BSOcclusionShape {
 struct ListNode
 {
     ListNode* next;
@@ -8184,7 +8780,7 @@ struct Object
 
 void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
 
-void NiTPointerListBase_RemoveAll_TESScriptFunctions_Console(Object* object)
+void NiTPointerListBase_RemoveAll_BSOcclusionShape(Object* object)
 {
     ListNode* node = object->first;
     while (node)
@@ -8198,7 +8794,7 @@ void NiTPointerListBase_RemoveAll_TESScriptFunctions_Console(Object* object)
     object->first = nullptr;
     object->unknown008 = 0;
 }
-}   // namespace ns_NiTPointerListBase_RemoveAll_TESScriptFunctions_Console
+}   // namespace ns_NiTPointerListBase_RemoveAll_BSOcclusionShape
 
 // @f4 0x140550990
 namespace ns_BSPortalGraph_RemoveAllOccluders {
@@ -8236,7 +8832,7 @@ void BSPortalGraph_RemoveAllOccluders(Object* object)
 }   // namespace ns_BSPortalGraph_RemoveAllOccluders
 
 // @f4 0x1405509f0
-namespace ns_BSTObjectArena_RemoveHeadPage_TESScriptFunctions_Console {
+namespace ns_BSTObjectArena_RemoveHeadPage_BSInputEnableManager {
 struct Node
 {
     uint8_t unknown000[0x300];
@@ -8256,7 +8852,7 @@ struct Object
 
 void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_TESScriptFunctions_Console(Object* object, bool removeNow)
+void BSTObjectArena_RemoveHeadPage_BSInputEnableManager(Object* object, bool removeNow)
 {
     Node* node = object->head;
     Node* next = node->unknown300;
@@ -8284,7 +8880,7 @@ void BSTObjectArena_RemoveHeadPage_TESScriptFunctions_Console(Object* object, bo
         object->unknown020 = previousHead;
     }
 }
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_TESScriptFunctions_Console
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSInputEnableManager
 
 // @f4 0x140550a70
 namespace ns_ForceReloadLoadingTask_ReportTaskFinished {
@@ -8306,12 +8902,12 @@ struct Object
 	unsigned int u0;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_20;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_ResetLayer(unsigned __int64, unsigned int);
 
 void BSInputEnableLayer_Reset(Object* apThis)
 {
-	BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_20, apThis->u0);
+	BSInputEnableManager_ResetLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apThis->u0);
 }
 }   // namespace ns_BSInputEnableLayer_Reset
 
@@ -8324,8 +8920,8 @@ void BSPerformanceTimerManager_ResetAllTimers()
 }   // namespace ns_BSPerformanceTimerManager_ResetAllTimers
 
 // @f4 0x140550aa0
-namespace ns_BSTScatterTableKernel_RoundUp_TESScriptFunctions_Console {
-uint32_t BSTScatterTableKernel_RoundUp_TESScriptFunctions_Console(uint32_t count)
+namespace ns_BSTScatterTableKernel_RoundUp_BSTSetKeyValuePolicy {
+uint32_t BSTScatterTableKernel_RoundUp_BSTSetKeyValuePolicy(uint32_t count)
 {
     uint32_t result = 1;
     uint32_t attempts = result + 30;
@@ -8337,7 +8933,7 @@ uint32_t BSTScatterTableKernel_RoundUp_TESScriptFunctions_Console(uint32_t count
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_RoundUp_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableKernel_RoundUp_BSTSetKeyValuePolicy
 
 // @f4 0x140550ad0
 namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_SPrintF {
@@ -8638,7 +9234,7 @@ void BSScript_VariableArrayScrap::SetAllocSize(uint32_t newSize)
 }   // namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetAllocSize
 
 // @f4 0x140550e70
-namespace ns_BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct SetEntry
 {
     uint64_t key;
@@ -8654,7 +9250,7 @@ struct SetTable
     SetEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 {
@@ -8673,7 +9269,7 @@ inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
 {
     if (entries) {
     SetEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
@@ -8685,7 +9281,7 @@ bool BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2(SetTable* table, S
     }
     SetEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+    BSCRC32_GenerateCRC_uint64(&residentHash, bucket->key, 0);
     SetEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
     if (bucket == home) {
         memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
@@ -8704,10 +9300,10 @@ bool BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2(SetTable* table, S
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESScriptFunctions_Console_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x140551010
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -8717,20 +9313,20 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESScriptFunctions_Console(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESScriptFunctions_Console(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESScriptFunctions_Console(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_TESScriptFunctions_Console(map);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSFixedString_TESScriptFunctions_Console
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x140551440
 namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize {
@@ -8906,12 +9502,12 @@ void BSFaceGenManager_SetUseProceduralEyeBlinking(Obj* self, unsigned char v) { 
 }   // namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking
 
 // @f4 0x140551630
-namespace ns_BSTScatterTableEntry_SetValue_BSFixedString {
+namespace ns_BSTScatterTableEntry_SetValue_BSFixedString_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
-void BSTScatterTableEntry_SetValue_BSFixedString()
+void BSTScatterTableEntry_SetValue_BSFixedString_BSTSetKeyValuePolicy()
 {
 }
-}   // namespace ns_BSTScatterTableEntry_SetValue_BSFixedString
+}   // namespace ns_BSTScatterTableEntry_SetValue_BSFixedString_BSTSetKeyValuePolicy
 
 // @f4 0x140551640
 namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_SetValue {
@@ -8987,13 +9583,13 @@ void* SettingCollection_Setting_SettingFile(UnkObject* self) {
 }   // namespace ns_SettingCollection_Setting_SettingFile
 
 // @f4 0x1405516a0
-namespace ns_BSTArray_Swap_TESScriptFunctions_Console {
+namespace ns_BSTArray_Swap_BSPointerHandle {
 struct PointerArray {
     void* unk00;
     void** data;
 };
 
-void BSTArray_Swap_TESScriptFunctions_Console(PointerArray* array, uint32_t firstIndex, uint32_t secondIndex)
+void BSTArray_Swap_BSPointerHandle(PointerArray* array, uint32_t firstIndex, uint32_t secondIndex)
 {
     void** items = array->data;
 
@@ -9006,7 +9602,7 @@ void BSTArray_Swap_TESScriptFunctions_Console(PointerArray* array, uint32_t firs
     *firstSlot = secondValue;
     *secondSlot = firstValue;
 }
-}   // namespace ns_BSTArray_Swap_TESScriptFunctions_Console
+}   // namespace ns_BSTArray_Swap_BSPointerHandle
 
 // @f4 0x1405516c0
 namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Swap {
@@ -9029,462 +9625,3 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_Swap(PointerArray* array, uint
     *secondSlot = firstValue;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Swap
-
-// @f4 0x1405516e0
-namespace ns_BSTArrayInternal_SwapItems_Swap_TESScriptFunctions_Console {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-void BSTArrayInternal_SwapItems_Swap_TESScriptFunctions_Console(Object* apThis, Arg1* apArg1)
-{
-	unsigned __int64 v0 = apThis->u0;
-	unsigned __int64 v1 = apArg1->u0;
-	apThis->u0 = v1;
-	apArg1->u0 = v0;
-}
-}   // namespace ns_BSTArrayInternal_SwapItems_Swap_TESScriptFunctions_Console
-
-// @f4 0x1405516f0
-namespace ns_BSTArrayInternal_SwapItems_BSFixedString_8_Swap {
-struct Arg1;
-struct Object;
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-void BSTArrayInternal_SwapItems_BSFixedString_8_Swap(Object* apThis, Arg1* apArg1)
-{
-	unsigned __int64 v0 = apThis->u0;
-	unsigned __int64 v1 = apArg1->u0;
-	apThis->u0 = v1;
-	apArg1->u0 = v0;
-}
-}   // namespace ns_BSTArrayInternal_SwapItems_BSFixedString_8_Swap
-
-// @f4 0x140551700
-namespace ns_BSScript_Variable_Swap {
-namespace BSScript {
-class TypeInfo { public: unsigned __int64 type; };
-class Variable { public: TypeInfo VarType; unsigned __int64 uiValue; void Swap(Variable& other); };
-// src: PC_PDB_2019 0x140551700
-void Variable::Swap(Variable& other) {
- std::swap(other.VarType,VarType);
- std::swap(other.uiValue,uiValue);
-}
-}
-}   // namespace ns_BSScript_Variable_Swap
-
-// @f4 0x140551720
-namespace ns_CombatController_ToggleCombatAI {
-extern uint8_t CombatController_bProcessCombat;
-
-bool CombatController_ToggleCombatAI()
-{
-    bool result = CombatController_bProcessCombat == 0;
-    CombatController_bProcessCombat = result;
-    return result;
-}
-}   // namespace ns_CombatController_ToggleCombatAI
-
-// @f4 0x140551740
-namespace ns_CombatDebugManager_ToggleDebug {
-// Does nothing (an empty override or callback).
-void CombatDebugManager_ToggleDebug()
-{
-}
-}   // namespace ns_CombatDebugManager_ToggleDebug
-
-// @f4 0x140551750
-namespace ns_UI_ToggleMenuSystemVisible {
-void UI_ToggleMenuSystemVisible(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x248);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x248) = static_cast<uint8_t>(value1 == 0);
-}
-}   // namespace ns_UI_ToggleMenuSystemVisible
-
-// @f4 0x140551770
-namespace ns_BSShaderAccumulator_ToggleRefractionDebugTexture {
-extern bool BSShaderAccumulator_bShowRefractionDebugTexture;
-
-// src: reasoned - toggles the global Boolean setting.
-void ToggleGlobalSetting()
-{
-    BSShaderAccumulator_bShowRefractionDebugTexture = !BSShaderAccumulator_bShowRefractionDebugTexture;
-}
-}   // namespace ns_BSShaderAccumulator_ToggleRefractionDebugTexture
-
-// @f4 0x140551780
-namespace ns_ShadowSceneNode_ToggleWireframe {
-void ShadowSceneNode_ToggleWireframe(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x226);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x227) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x226) = static_cast<uint8_t>(value1 == 0);
-}
-}   // namespace ns_ShadowSceneNode_ToggleWireframe
-
-// @f4 0x1405517a0
-namespace ns_Atmosphere_UpdateFogDistance {
-// Stand-in for the owner class until include/ defines it.
-struct Owner {
-    uint8_t unknown0[48];
-    bool value;
-};
-
-// Stores the incoming value into the object's field.
-void Atmosphere_UpdateFogDistance(Owner* p, bool value) { p->value = value; }
-}   // namespace ns_Atmosphere_UpdateFogDistance
-
-// @f4 0x1405517b0
-namespace ns_BSResource_EntryBucketQueue_UpdateStep {
-struct Object
-{
-    uint8_t unknown000[0x600];
-    long unknown600;
-};
-
-uint32_t BSResource_EntryBucketQueue_UpdateStep(Object* object)
-{
-    long oldValue;
-    do
-    {
-        oldValue = object->unknown600;
-    } while (_InterlockedCompareExchange(&object->unknown600, (oldValue + 1) & 0x3f, oldValue) != oldValue);
-    return oldValue;
-}
-}   // namespace ns_BSResource_EntryBucketQueue_UpdateStep
-
-// @f4 0x1405517e0
-namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_VSPrintF {
-struct _1405517e0_BSString {
-    uint8_t inlineBuf[0x200];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
-
-    // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    // src: reasoned name
-    int Format(char* fmt, va_list args);
-};
-
-int _1405517e0_BSString::Format(char* fmt, va_list args) {
-    char buf[0x1000];
-    if (strlen(fmt) > 0x1000) {
-        fmt[0xfff] = '\0';
-    }
-    int r = vsprintf_s(buf, 0x1000, fmt, args);
-    size_t slen = strlen(buf);
-    size_t needed = slen + 1;
-    if (needed > cap) {
-        size_t target = 0x200;
-        data = (char*)this;
-        cap = (uint16_t)target;
-        if (needed > target) {
-            needed = target;
-        }
-    }
-    if (needed <= slen) {
-        slen = needed - 1;
-    }
-    if (data) {
-        if (cap >= 1) {
-            size_t dstSize = (cap < slen) ? cap : slen;
-            if (buf + slen > data && data + dstSize > buf) {
-                memmove_s(data, dstSize, buf, slen);
-            } else {
-                memcpy_s(data, dstSize, buf, slen);
-            }
-            data[slen] = '\0';
-            len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
-        } else {
-            len = 0;
-        }
-    }
-    return r;
-}
-}   // namespace ns_BSStringT_char_512_FixedLengthMemoryManagementPol_VSPrintF
-
-// @f4 0x140551910
-namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_VSPrintF {
-struct _140551910_BSString {
-    uint8_t inlineBuf[0x400];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
-
-    // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
-    // src: reasoned name
-    int Format(char* fmt, va_list args);
-};
-
-int _140551910_BSString::Format(char* fmt, va_list args) {
-    char buf[0x1000];
-    if (strlen(fmt) > 0x1000) {
-        fmt[0xfff] = '\0';
-    }
-    int r = vsprintf_s(buf, 0x1000, fmt, args);
-    size_t slen = strlen(buf);
-    size_t needed = slen + 1;
-    if (needed > cap) {
-        size_t target = 0x400;
-        data = (char*)this;
-        cap = (uint16_t)target;
-        if (needed > target) {
-            needed = target;
-        }
-    }
-    if (needed <= slen) {
-        slen = needed - 1;
-    }
-    if (data) {
-        if (cap >= 1) {
-            size_t dstSize = (cap < slen) ? cap : slen;
-            if (buf + slen > data && data + dstSize > buf) {
-                memmove_s(data, dstSize, buf, slen);
-            } else {
-                memcpy_s(data, dstSize, buf, slen);
-            }
-            data[slen] = '\0';
-            len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
-        } else {
-            len = 0;
-        }
-    }
-    return r;
-}
-}   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_VSPrintF
-
-// @f4 0x140551a40
-namespace ns_SettingCollection_Setting_WriteSettingsToFile_char {
-struct NamedObject {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual bool Begin(bool flag);
-    virtual void End();
-    virtual void Slot7();
-    virtual bool Run();
-
-    char name[0x104];
-};
-
-bool SettingCollection_Setting_WriteSettingsToFile(NamedObject* self, const char* text) {
-    if (text) {
-        if (text != self->name)
-            strcpy_s(self->name, 0x104, text);
-    } else {
-        self->name[0] = 0;
-    }
-    bool ok = self->Begin(true);
-    if (ok) {
-        ok = self->Run();
-        self->End();
-    }
-    return ok;
-}
-}   // namespace ns_SettingCollection_Setting_WriteSettingsToFile_char
-
-// @f4 0x140551ab8
-namespace ns_std_basic_ostream_char_std_char_traits_char_Add_vtordisp2_2 {
-// The stream classes the run-time library supplies, laid out the way the executable uses them (the layout is the one
-// the constructor of the string stream at 0x140549340 stores its tables at).
-namespace std
-{
-    template <class E> struct char_traits;
-    template <class E> class allocator;
-
-    // flags and settings that every stream shares
-    class ios_base
-    {
-    public:
-        virtual ~ios_base();
-
-        unsigned long long _Stdstr;   // 0x08
-        int _Mystate;                 // 0x10
-        int _Except;                  // 0x14
-        int _Fmtfl;                   // 0x18
-        unsigned long long _Prec;     // 0x20
-        unsigned long long _Wide;     // 0x28
-        void* _Arr;                   // 0x30
-        void* _Calls;                 // 0x38
-        void* _Ploc;                  // 0x40
-    };
-
-    // the state an input stream and an output stream share
-    template <class E, class T>
-    class basic_ios : public ios_base
-    {
-    public:
-        virtual ~basic_ios();
-        virtual void _Add_vtordisp1();
-        virtual void _Add_vtordisp2();
-
-        void* _Mystrbuf;   // 0x48
-        void* _Tiestr;     // 0x50
-        E _Fillch;         // 0x58
-    };
-
-    // a stream buffer
-    template <class E>
-    class basic_streambuf
-    {
-    public:
-        basic_streambuf()
-        {
-        }
-
-        virtual ~basic_streambuf();
-
-        E* _Gfirst;      // 0x08
-        E* _Pfirst;      // 0x10
-        E** _IGfirst;    // 0x18
-        E** _IPfirst;    // 0x20
-        E* _Gnext;       // 0x28
-        E* _Pnext;       // 0x30
-        E** _IGnext;     // 0x38
-        E** _IPnext;     // 0x40
-        int _Gcount;     // 0x48
-        int _Pcount;     // 0x4c
-        int* _IGcount;   // 0x50
-        int* _IPcount;   // 0x58
-        void* _Plocale;  // 0x60
-    };
-
-    // the input half of a stream pair: it replaces the first of the two shared helpers
-    template <class E, class T>
-    class basic_istream : virtual public basic_ios<E, T>
-    {
-    public:
-        virtual ~basic_istream();
-        __declspec(dllimport) virtual void _Add_vtordisp1();
-
-    protected:
-        unsigned long long _Chcount;   // 0x08
-    };
-
-    // the output half of a stream pair: it replaces the second of the two shared helpers
-    template <class E, class T>
-    class basic_ostream : virtual public basic_ios<E, T>
-    {
-    public:
-        virtual ~basic_ostream();
-        __declspec(dllimport) virtual void _Add_vtordisp2();
-    };
-
-    // the stream buffer as the library's stream pair sees it
-    namespace imp_0_basic_iostream_DU_char_traits_D_std_std_QEAA_PEAV_basic_streambuf_DU_char_traits_D_std_1_Z
-    {
-        struct streambuf;
-    }
-
-    // each half of a pair overrides a different helper of the shared state, so the pair inherits both by dominance
-#pragma warning(push)
-#pragma warning(disable: 4250)
-
-    // a stream that reads and writes; its constructor is the library's
-    template <class E, class T>
-    class basic_iostream : public basic_istream<E, T>, public basic_ostream<E, T>
-    {
-    public:
-        __declspec(dllimport) basic_iostream(imp_0_basic_iostream_DU_char_traits_D_std_std_QEAA_PEAV_basic_streambuf_DU_char_traits_D_std_1_Z::streambuf* _Strbuf);
-
-        virtual ~basic_iostream();
-    };
-
-    // a stream buffer that keeps its characters in a string of its own
-    template <class E>
-    class basic_stringbuf : public basic_streambuf<E>
-    {
-    public:
-        basic_stringbuf(int)
-        {
-        }
-
-        virtual ~basic_stringbuf();
-
-        unsigned long long _Seekhigh;   // 0x68
-        int _Mystate;                   // 0x70
-    };
-
-    // a stream over a string of its own; its table for the shared state holds the input half's and the output half's
-    // helper, each reached from the shared state by a compiler-written entry (0x140551aa4 and 0x140551ab8)
-    template <class E, class T, class A>
-    class basic_stringstream : public basic_iostream<E, T>
-    {
-    public:
-        basic_stringstream(int _Mode)
-            : basic_iostream<E, T>((imp_0_basic_iostream_DU_char_traits_D_std_std_QEAA_PEAV_basic_streambuf_DU_char_traits_D_std_1_Z::streambuf*)&_Stringbuffer), _Stringbuffer(_Mode)
-        {
-        }
-
-        virtual ~basic_stringstream();
-
-        basic_stringbuf<E> _Stringbuffer;   // 0x18
-    };
-
-#pragma warning(pop)
-}
-
-// The table of the string stream is built where its constructor is used.
-template std::basic_stringstream<char, std::char_traits<char>, std::allocator<char>>::basic_stringstream(int);
-}   // namespace ns_std_basic_ostream_char_std_char_traits_char_Add_vtordisp2_2
-
-// @f4 0x140551ad0
-namespace ns_std_Func_impl_Copy_TESScriptFunctions_Console {
-class ScrapHeap;
-class MemoryManager { public: ScrapHeap* GetThreadScrapHeap(); };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
-extern void* std_Func_impl_vftable_21[];
-inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return ScrapHeap_Allocate_u_int64_u_int64(apHeap, static_cast<unsigned int>(auiSize), 8); }
-void operator delete(void*, ScrapHeap*);
-inline void* operator new(unsigned __int64, void* p) { return p; }
-inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
-struct Allocator
-{
-	Allocator() {}
-	~Allocator() {}
-};
-struct Lambda
-{
-	void* f0;
-};
-struct FuncImpl
-{
-	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_21), kCallable(a) {}
-};
-
-void* std_Func_impl_Copy_TESScriptFunctions_Console(FuncImpl* apThis, void* apWhere)
-{
-	if (!apWhere)
-		apWhere = ScrapHeap_Allocate_u_int64_u_int64(Heap(), sizeof(FuncImpl), 8);
-	new (apWhere) FuncImpl(apThis->kCallable, Allocator());
-	return apWhere;
-}
-}   // namespace ns_std_Func_impl_Copy_TESScriptFunctions_Console

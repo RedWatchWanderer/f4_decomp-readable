@@ -1,236 +1,375 @@
 // Functions of game/script/eventhandlers/BGSGameScriptSoundCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include <intrin.h>
-#include "MemoryManager.h"
 #include "BSSpinLock.h"
+#include "MemoryManager.h"
+#include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141356070
-namespace ns_GameScript_SoundCallbackMgr_LoadGame {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSScript_Variable_Cleanup(void *self);
+// @f4 0x141355ba0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_GameScript_SoundCallbackMgr_WaitForSoundFinished {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+extern char BSTScatterTableKernel_deadbeef_CallbackList[];
+
+template <class T0, class T1>
+struct BSTDefaultScatterTable;
+
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+}
 
 namespace BSScript {
-class TypeInfo {
-public:
-  enum RawType { kNone, kObject, kString, kInt, kFloat, kBool };
-  union {
-    size_t bits;
-    unsigned raw;
-  };
-  explicit TypeInfo(RawType aType) {
-    bits = 0;
-    raw = aType;
-  }
-  RawType GetRawType() const;
-};
-class Variable {
-public:
-  TypeInfo VarType;
-  size_t uiValue;
-  explicit Variable(const TypeInfo &type) : VarType(type), uiValue(0) {}
-  ~Variable() { BSScript_Variable_Cleanup(this); }
-  void SetBool(bool abValue) {
-    if (VarType.GetRawType() == TypeInfo::kBool)
-      uiValue = abValue;
-  }
-};
-class IVirtualMachine {
-public:
-  virtual ~IVirtualMachine();
-  long refCount;
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual void v8();
-  virtual void v9();
-  virtual void v10();
-  virtual void v11();
-  virtual void v12();
-  virtual void v13();
-  virtual void v14();
-  virtual void v15();
-  virtual void v16();
-  virtual void v17();
-  virtual void v18();
-  virtual void v19();
-  virtual void v20();
-  virtual void v21();
-  virtual void v22();
-  virtual void v23();
-  virtual void v24();
-  virtual void v25();
-  virtual void v26();
-  virtual void v27();
-  virtual void v28();
-  virtual void v29();
-  virtual void v30();
-  virtual void v31();
-  virtual void v32();
-  virtual void v33();
-  virtual void v34();
-  virtual void v35();
-  virtual void v36();
-  virtual void v37();
-  virtual void v38();
-  virtual void v39();
-  virtual void v40();
-  virtual void v41();
-  virtual void v42();
-  virtual void v43();
-  virtual void v44();
-  virtual void v45();
-  virtual void v46();
-  virtual void v47();
-  virtual void v48();
-  virtual void ReturnFromLatent(unsigned auiStackID, const Variable &aReturn);
-};
+class IVirtualMachine;
 }
 
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+extern __declspec(thread) unsigned int etMemContextS;
+
+class AutoMemContext {
+public:
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+
+    uint32_t previous;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    BSTArray() {}
+    ~BSTArray();
+};
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Acquire(T* object) { object->IncRef(); }
+    template <class T>
+    static void Release(T* object)
+    {
+        if (!object->DecRef())
+            delete object;
+    }
+};
+
+template <class T, class Manager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  BSTSmartPointer() : ptr(0) {}
-  BSTSmartPointer &operator=(const BSTSmartPointer &o) {
-    T *old = ptr;
-    T *next = o.ptr;
-    if (old != next) {
-      ptr = next;
-      if (next)
-        _InterlockedIncrement(&next->refCount);
-      if (old && _InterlockedDecrement(&old->refCount) == 0)
-        delete old;
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object)
+            Manager::Release(object);
     }
-    return *this;
-  }
-  ~BSTSmartPointer() {
-    T *object = ptr;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
-      delete object;
-  }
-  T *operator->() const { return ptr; }
-  T *ptr;
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* previous = pPtr;
+        if (previous != other.pPtr) {
+            T* object = other.pPtr;
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    BSTSmartPointer& operator=(T* object)
+    {
+        T* previous = pPtr;
+        if (object != previous) {
+            if (object)
+                Manager::Acquire(object);
+            pPtr = object;
+            if (previous)
+                Manager::Release(previous);
+        }
+        return *this;
+    }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
 };
 
-namespace GameScript {
-struct SuspendedScript {
-  unsigned uiStackID;
-  BSTSmartPointer<BSScript::IVirtualMachine> pVM;
+class BSIntrusiveRefCounted {
+public:
+    BSIntrusiveRefCounted() : uiRefCount(0) {}
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
+
+    long uiRefCount;
 };
+
+struct BSTScatterTableDefaultKVStorage {
+    template <class E>
+    static auto GetKey(const E& entry) -> decltype((entry.first)) { return entry.first; }
+    template <class E>
+    static auto GetValue(E& entry) -> decltype((entry.second)) { return entry.second; }
+    template <class E, class K, class V>
+    static void Construct(E& entry, const K& key, const V& value)
+    {
+        entry.first = key;
+        entry.second = value;
+    }
+};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    bool IsEmpty() const { return !next; }
+    const K& GetKey() const { return Storage::GetKey(*this); }
+    V& GetValue() { return Storage::GetValue(*this); }
+    BSTScatterTableEntry* GetNext() const { return next; }
+    void SetNext(BSTScatterTableEntry* entry) { next = entry; }
+    void Construct(const K& key, const V& value, BSTScatterTableEntry* nextEntry)
+    {
+        Storage::Construct(*this, key, value);
+        next = nextEntry;
+    }
+    void Relocate(const BSTScatterTableEntry& other) { memcpy_s(this, sizeof(BSTScatterTableEntry), &other, sizeof(other)); }
+
+    K first;
+    V second;
+    BSTScatterTableEntry* next;
+};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {
+    static bool Equal(const K& left, const K& right) { return left == right; }
+    static unsigned int Hash(const K& key)
+    {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, key, 0);
+        return hash;
+    }
+};
+
+template <class E>
+struct BSTScatterTableHeapAllocator {
+    uint64_t unk00;
+    E* entries;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K Key;
+    typedef V Value;
+    typedef Allocator AllocatorType;
+    typedef HashPolicy Hasher;
+    typedef BSTScatterTableEntry<K, V, Storage> Entry;
+};
+
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::Key Key;
+    typedef typename Traits::Value Value;
+    typedef typename Traits::Entry Entry;
+
+    struct NoOpPreviousValueFunctor {
+        void operator()(const Value&) const {}
+    };
+
+    Entry* GetEntry(Entry* table, unsigned int hash) const { return table + (hash & (size - 1)); }
+
+    const Entry* GetAt(const Entry* table, unsigned int hash, const Key& key) const
+    {
+        const Entry* found = 0;
+        if (table) {
+            const Entry* entry = table + (hash & (size - 1));
+            if (entry && entry->next) {
+                do {
+                    if (entry->first == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return found;
+    }
+
+    template <class T>
+    bool GetAt(const Entry* table, unsigned int hash, const Key& key, T& value) const
+    {
+        const Entry* entry = GetAt(table, hash, key);
+        bool found = entry != 0;
+        if (found)
+            value = entry->second;
+        return found;
+    }
+
+    Entry* GetNewEntry();
+
+    template <class F>
+    bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
+
+    BSTScatterTableKernel(Entry* marker) : size(0), freeCount(0), lastFree(0), sentinel(marker) {}
+
+    uint32_t unk00;
+    uint32_t size;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// @f4-second-body 0x1413569e0
+template <class Traits>
+template <class F>
+bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
+{
+    if (table) {
+        Entry* entry = GetEntry(table, hash);
+        if (entry->IsEmpty()) {
+            entry->Construct(key, value, sentinel);
+            --freeCount;
+            return true;
+        }
+
+        Entry* current = entry;
+        do {
+            if (Traits::Hasher::Equal(current->GetKey(), key)) {
+                functor(current->GetValue());
+                current->GetValue() = value;
+                return true;
+            }
+            current = current->GetNext();
+        } while (current != sentinel);
+
+        Entry* fresh = GetNewEntry();
+        if (fresh) {
+            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
+            if (entry == home) {
+                fresh->Construct(key, value, entry->GetNext());
+                entry->SetNext(fresh);
+            } else {
+                while (home->GetNext() != entry)
+                    home = home->GetNext();
+                fresh->Relocate(*entry);
+                home->SetNext(fresh);
+                entry->Construct(key, value, sentinel);
+            }
+            return true;
+        }
+        return false;
+    }
+    return false;
 }
 
-template <class T, class Allocator> class BSTArray;
-template <>
-class BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator,
-      public BSTArrayBase {
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::AllocatorType {
 public:
-  typedef GameScript::SuspendedScript Item;
-  BSTArray() {
-    BSTArrayHeapAllocator_ctor(this);
-    BSTArrayBase_ctor(this);
-  }
-  ~BSTArray();
-  Item &operator[](unsigned i) { return static_cast<Item *>(data)[i]; }
-  void clear() {
-    Item *items = static_cast<Item *>(data);
-    if (items) {
-      const unsigned total = size;
-      for (unsigned i = 0; i < total; ++i)
-        items[i].~Item();
-      Deallocate();
-      size = 0;
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_CallbackList)) { this->entries = 0; }
+
+    bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        return Kernel::GetAt(this->entries, hash, key, value);
     }
-  }
+
+    __forceinline void SetAt(const typename Kernel::Key& key, const typename Kernel::Value& value)
+    {
+        unsigned int hash = Traits::Hasher::Hash(key);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->entries, hash, key, value, functor))
+            Rehash();
+    }
+
+private:
+    void Rehash();
 };
 
-class BSStorage {
+template <class K, class V, template <class, class> class Table>
+class BSTHashMap {
 public:
-  virtual ~BSStorage();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual int Read(unsigned __int64 auiBytes, unsigned char *apBuffer) const;
+    bool GetAt(const K& key, V& value) const { return table.GetAtImpl(key, value); }
+    void SetAt(const K& key, const V& value) { table.SetAt(key, value); }
+
+    uint64_t unk00;
+    BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<K>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 8> > table;
 };
+
+class BSSoundHandle {
+public:
+    void SetCompletionCallback(void (*apCallback)(void*, bool), void* apContext);
+
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
+
+void GameScript_SoundCallbackMgr_SoundCompletionCallback(void* apContext, bool abCompleted);
 
 namespace GameScript {
-bool LoadSuspendedScriptArray(
-    const BSStorage &akStorage,
-    BSTArray<SuspendedScript, BSTArrayHeapAllocator> &arkSuspendedScripts);
+struct SuspendedScript;
 
 namespace SoundMgrInternal {
-struct BSIntrusiveRefCounted {
-  unsigned uiRefCount;
-  BSIntrusiveRefCounted() : uiRefCount(0) {}
-};
-struct WaitingOnSoundScripts : public BSIntrusiveRefCounted {
-  BSTArray<SuspendedScript, BSTArrayHeapAllocator> SuspendedScripts;
-};
-}
 
-class GameVM {
+class WaitingOnSoundScripts : public BSIntrusiveRefCounted {
 public:
-  char pad0[0xb0];
-  BSTSmartPointer<BSScript::IVirtualMachine> spVM;
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
+
+    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kWaitingScripts;
 };
+
+}
 
 class SoundCallbackMgr {
 public:
-  bool LoadGame(const BSStorage &akStorage);
-};
-}
-extern GameScript::GameVM *BSTSingletonSDMBase_pinstanceS_45;
+    bool WaitForSoundFinished(BSSoundHandle& arHandle, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
 
-namespace GameScript {
-// src: PC_PDB_2019 0x141356070
-bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
-  BSTSmartPointer<BSScript::IVirtualMachine> spVM;
-  spVM = BSTSingletonSDMBase_pinstanceS_45->spVM;
-  unsigned uiCount;
-  const int iError = akStorage.Read(4, (unsigned char *)&uiCount);
-  unsigned uiNumSounds = iError == 0 ? uiCount : 0;
-  bool bResult = iError == 0;
-  for (unsigned i = 0; i < uiNumSounds && bResult; ++i) {
-    unsigned uiSoundID;
-    bResult = akStorage.Read(4, (unsigned char *)&uiSoundID) == 0;
-    if (bResult) {
-      SoundMgrInternal::WaitingOnSoundScripts tempCallbacks;
-      bResult = LoadSuspendedScriptArray(akStorage, tempCallbacks.SuspendedScripts);
-      if (bResult) {
-        BSScript::Variable kReturn((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
-        kReturn.SetBool(false);
-        for (unsigned j = 0; j < tempCallbacks.SuspendedScripts.size; ++j) {
-          SuspendedScript &kScript = tempCallbacks.SuspendedScripts[j];
-          kScript.pVM->ReturnFromLatent(kScript.uiStackID, kReturn);
-        }
-        tempCallbacks.SuspendedScripts.clear();
-      }
+private:
+    uint64_t unk00;
+    uint32_t unk08;
+    BSSpinLock kWaitingOnSoundFinishedLock;
+    BSTHashMap<unsigned int, BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kWaitingOnSoundFinished;
+};
+
+// src: PC_PDB_2019 0x141355ba0
+bool SoundCallbackMgr::WaitForSoundFinished(BSSoundHandle& arHandle, unsigned int auiStackID, BSScript::IVirtualMachine* apVM)
+{
+    AutoMemContext context(0x12);
+    bool bResult = false;
+    unsigned int uihandleID = arHandle.iSoundID;
+    BSAutoLock<BSSpinLock> lock(kWaitingOnSoundFinishedLock);
+    BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts, BSTSmartPointerIntrusiveRefCount> pwaitingScripts;
+    if (!kWaitingOnSoundFinished.GetAt(uihandleID, pwaitingScripts) || !pwaitingScripts.pPtr) {
+        pwaitingScripts = new SoundMgrInternal::WaitingOnSoundScripts;
+        kWaitingOnSoundFinished.SetAt(uihandleID, pwaitingScripts);
     }
-  }
-  return bResult;
+    if (pwaitingScripts.pPtr) {
+        bResult = true;
+        pwaitingScripts->AddWaitingScript(auiStackID, apVM);
+        arHandle.SetCompletionCallback(GameScript_SoundCallbackMgr_SoundCompletionCallback, reinterpret_cast<void*>(static_cast<uintptr_t>(uihandleID)));
+    }
+    return bResult;
 }
+
 }
-}   // namespace ns_GameScript_SoundCallbackMgr_LoadGame
+}   // namespace ns_GameScript_SoundCallbackMgr_WaitForSoundFinished
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141356240
 namespace ns_GameScript_SoundCallbackMgr_DropAllRunningData {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 
 struct TLSAutoTag {
     uint32_t prev;
     inline TLSAutoTag(uint32_t tag) {
-        prev = etMemContextS_2;
-        etMemContextS_2 = tag;
+        prev = etMemContextS;
+        etMemContextS = tag;
     }
     inline ~TLSAutoTag() {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -247,7 +386,7 @@ struct Entry {
 };
 
 extern "C" {
-    void __fastcall BSTScatterTableKernel_NoOpFunctor_BGSGameScriptSoundCallbackMgr(Entry* e, WaitingObj** p); // NoOpFunctor
+    void __fastcall BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(Entry* e, WaitingObj** p); // NoOpFunctor
     void __fastcall BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* arr); // ~BSTArray<SuspendedScript>
     void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* tlsIdx);
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -277,7 +416,7 @@ void SoundCallbackMgr::DropAllRunningData() {
         while (n != 0) {
             --n;
             if (e->m_10) {
-                BSTScatterTableKernel_NoOpFunctor_BGSGameScriptSoundCallbackMgr(e, &e->m_08);
+                BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(e, &e->m_08);
                 WaitingObj* obj = e->m_08;
                 e->m_10 = 0;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
@@ -297,290 +436,3 @@ void SoundCallbackMgr::DropAllRunningData() {
     m_2c = m_24;
 }
 }   // namespace ns_GameScript_SoundCallbackMgr_DropAllRunningData
-
-// @f4 0x141356380
-namespace ns_GameScript_SoundCallbackMgr_HandleSoundCompletion {
-class MemoryManager {
-public:
-    void Deallocate(void* pMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-// The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
-
-// Sets the thread's memory context for the lifetime of the scope.
-class MemoryContextScope {
-public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
-
-    uint32_t uiPrevious;
-};
-
-namespace BSCRC32 {
-    void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
-}
-
-struct BSTSmartPointerIntrusiveRefCount {
-    template <class T>
-    static void Acquire(T* apPtr) { apPtr->IncRef(); }
-    template <class T>
-    static void Release(T* apPtr) { apPtr->DecRef(); }
-};
-
-template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    BSTSmartPointer() : pPtr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& arRhs) {
-        T* p = arRhs.pPtr;
-        pPtr = 0;
-        if (p) {
-            pPtr = p;
-            RefManager::Acquire(p);
-        }
-    }
-    ~BSTSmartPointer()
-    {
-        T* p = pPtr;
-        if (p)
-            RefManager::Release(p);
-    }
-    BSTSmartPointer& operator=(const BSTSmartPointer& arRhs)
-    {
-        T* pNew = arRhs.pPtr;
-        if (pPtr != pNew) {
-            if (pNew)
-                RefManager::Acquire(pNew);
-            T* pOld = pPtr;
-            pPtr = pNew;
-            if (pOld)
-                RefManager::Release(pOld);
-        }
-        return *this;
-    }
-    T* operator->() const { return pPtr; }
-    operator bool() const { return pPtr != 0; }
-
-    T* pPtr;
-};
-
-namespace BSScript {
-
-class TypeInfo {
-public:
-    enum RawType { kNone = 0, kObject = 1, kString = 2, kInt = 3, kFloat = 4, kBool = 5 };
-
-    TypeInfo(RawType aType) : data(0) { rawType = aType; }
-
-    RawType GetRawType() const;
-
-    union {
-        RawType rawType;
-        uint64_t data;
-    };
-};
-
-class Variable {
-public:
-    Variable(const TypeInfo& aType) : varType(aType), uiValue(0) {}
-    ~Variable() { Cleanup(); }
-
-    void SetBool(bool abValue)
-    {
-        if (varType.GetRawType() == TypeInfo::kBool)
-            uiValue = abValue ? 1 : 0;
-    }
-
-private:
-    void Cleanup();
-
-public:
-    TypeInfo varType;
-    uint64_t uiValue;
-};
-
-class IVirtualMachine {
-public:
-    virtual ~IVirtualMachine();
-
-    void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            delete this;
-    }
-
-    uint32_t uiRefCount;
-};
-
-}
-
-class GameVM {
-public:
-    char pad00[0xb0];
-    BSTSmartPointer<BSScript::IVirtualMachine> spVirtualMachine;
-};
-
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
-
-template <class Key, class Value>
-struct BSTScatterTableEntry {
-    Key key;
-    Value value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct AlwaysMatchFunctor {
-};
-
-template <class Key, class Value>
-class BSTScatterTableKernel {
-public:
-    typedef BSTScatterTableEntry<Key, Value> Entry;
-
-    const Entry* GetAt(const Entry* apTable, unsigned int aHashValue, const Key& aKey) const
-    {
-        const Entry* result = 0;
-        if (apTable) {
-            const Entry* entry = &apTable[aHashValue & (uiSize - 1)];
-            if (entry && entry->pNext) {
-                do {
-                    if (entry->key == aKey) {
-                        result = entry;
-                        break;
-                    }
-                    entry = entry->pNext;
-                } while (entry && entry != pTerminator);
-            }
-        }
-        return result;
-    }
-    bool ConditionalRemoveAt(Entry* apTable, unsigned int aHashValue, const Key& aKey, AlwaysMatchFunctor& arFunctor);
-
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;
-    uint64_t unk18;
-    Entry* pTable;
-};
-
-template <class Key, class Value>
-class BSTScatterTable : public BSTScatterTableKernel<Key, Value> {
-public:
-    typedef BSTScatterTableKernel<Key, Value> Kernel;
-
-    static unsigned int CalculateHash(const Key& aKey)
-    {
-        unsigned int hash;
-        BSCRC32::GenerateCRC(hash, aKey, 0);
-        return hash;
-    }
-    bool GetAt(Key aKey, Value& arValue) const
-    {
-        unsigned int hash = CalculateHash(aKey);
-        const typename Kernel::Entry* entry = Kernel::GetAt(this->pTable, hash, aKey);
-        bool found = entry != 0;
-        if (found)
-            arValue = entry->value;
-        return found;
-    }
-    bool RemoveAt(const Key& aKey)
-    {
-        unsigned int hash = CalculateHash(aKey);
-        AlwaysMatchFunctor functor;
-        return this->ConditionalRemoveAt(this->pTable, hash, aKey, functor);
-    }
-};
-
-struct BSTHashMapHeader {
-    uint64_t unk00;
-};
-
-template <class Key, class Value>
-class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
-};
-
-template <class T, class Buffer>
-struct BSTSingletonSDM {
-    uint32_t unk00;
-};
-
-struct BSTSingletonSDMOpStaticBuffer;
-
-namespace GameScript {
-
-struct SuspendedScript;
-
-void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* apArray);
-
-namespace SoundMgrInternal {
-
-class WaitingOnSoundScripts {
-public:
-    ~WaitingOnSoundScripts() { BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(&kScripts); }
-    void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
-
-    void IncRef() { _InterlockedIncrement((long*)&uiRefCount); }
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&uiRefCount) == 0)
-            delete this;
-    }
-
-    void ResumeAllScripts(const BSScript::Variable& akResult);
-
-    uint32_t uiRefCount;
-    BSTArrayHeapAllocator kScripts;
-    BSTArrayBase kScriptsBase;
-};
-
-}
-
-class SoundCallbackMgr : public BSTSingletonSDM<SoundCallbackMgr, BSTSingletonSDMOpStaticBuffer> {
-public:
-    virtual ~SoundCallbackMgr();
-
-private:
-    void HandleSoundCompletion(unsigned int auiSoundHandleID, bool abSucceeded);
-
-    BSSpinLock kWaitingOnSoundFinishedLock;
-    BSTHashMap<unsigned int, BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts> > kWaitingOnSoundFinished;
-};
-
-// src: PC_PDB_2019 0x141356380
-void SoundCallbackMgr::HandleSoundCompletion(unsigned int auiSoundHandleID, bool abSucceeded)
-{
-    const unsigned int uiID = auiSoundHandleID;
-    BSAutoLock<BSSpinLock> lock(kWaitingOnSoundFinishedLock);
-    BSTSmartPointer<SoundMgrInternal::WaitingOnSoundScripts> spscripts;
-    if (kWaitingOnSoundFinished.GetAt(uiID, spscripts) && spscripts) {
-        MemoryContextScope context(0x12);
-        BSTSmartPointer<BSScript::IVirtualMachine> spvm(BSTSingletonSDMBase_pinstanceS_45->spVirtualMachine);
-        {
-            BSScript::Variable kresult((BSScript::TypeInfo(BSScript::TypeInfo::kBool)));
-            kresult.SetBool(abSucceeded);
-            spscripts->ResumeAllScripts(kresult);
-        }
-        kWaitingOnSoundFinished.RemoveAt(auiSoundHandleID);
-    }
-}
-
-}
-}   // namespace ns_GameScript_SoundCallbackMgr_HandleSoundCompletion

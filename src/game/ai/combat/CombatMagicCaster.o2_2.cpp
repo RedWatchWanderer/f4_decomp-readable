@@ -10,29 +10,29 @@
 #include <new>
 
 // @f4 0x1410679c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_116 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_32[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_78();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_78()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_32;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_116
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm
 
 // @f4 0x1410679f0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_117 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_CombatMagicCaster_2 {
 // Default constructor of a CombatInventoryItemMagicT specialization (its RTTI
 // vtable binds CombatInventoryItemScroll to CombatMagicCasterLight).  Only the
 // offsets this constructor writes are modelled.  src: RTTI
@@ -55,30 +55,30 @@ struct CombatInventoryItemMagic_ScrollLight
 
 extern "C" void* NiRefObject_vftable[];  // src: RTTI - NiRefObject vtable
 extern "C" void* CombatInventoryItem_vftable[];  // src: RTTI - CombatInventoryItem vtable
-extern "C" void* CombatInventoryItemMagicT_vftable_32[];  // src: RTTI - CombatInventoryItemMagicT<Scroll, Light> vtable
+extern "C" void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight[];  // src: RTTI - CombatInventoryItemMagicT<Scroll, Light> vtable
 extern long NiRefObject_ms_uiObjects;         // live reference-counted object counter
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* object, void* first, void* second);
+extern "C" void BGSObjectInstance_ctor_TESForm(void* object, void* first, void* second);
 
-extern "C" void* CombatInventoryItemMagicT_ctor_CombatMagicCaster_79(CombatInventoryItemMagic_ScrollLight* self)
+extern "C" void* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(CombatInventoryItemMagic_ScrollLight* self)
 {
     self->vtable = NiRefObject_vftable;
     self->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&self->field10, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&self->field10, 0, 0);
     self->field24 = 0;
     self->field28 = 0;
     self->field30 = 0;
     self->field4c = 0;
-    self->vtable = CombatInventoryItemMagicT_vftable_32;
+    self->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
     return self;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_117
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_CombatMagicCaster_2
 
 // @f4 0x141067a60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_118 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_39 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -87,7 +87,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -140,34 +140,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_118
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_39
 
 // @f4 0x141067ac0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_119 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_4[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_80();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_80()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_4;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_119
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive_TESForm
 
 // @f4 0x141067b60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_121 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_41 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -176,7 +176,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -229,34 +229,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_121
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_41
 
 // @f4 0x141067bc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_122 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_60[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_82();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_82()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_60;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_122
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze_TESForm
 
 // @f4 0x141067c60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_124 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_43 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -265,7 +265,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -318,34 +318,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_124
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_43
 
 // @f4 0x141067cc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_125 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_56[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_84();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_84()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_56;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_125
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate_TESForm
 
 // @f4 0x141067d60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_127 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_45 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -354,7 +354,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -407,34 +407,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_127
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_45
 
 // @f4 0x141067dc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_128 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_12[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_86();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_86()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_12;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_128
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore_TESForm
 
 // @f4 0x141067e60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_130 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -443,7 +443,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -496,34 +496,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_130
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_CombatMagicCaster
 
 // @f4 0x141067ec0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_131 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_64[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_88();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_88()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_64;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_131
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript_TESForm
 
 // @f4 0x141067f60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_133 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_47 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -532,7 +532,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -585,34 +585,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_133
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_47
 
 // @f4 0x141067fc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_134 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_20[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_90();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_90()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_20;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_134
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger_TESForm
 
 // @f4 0x141068060
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_136 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -621,7 +621,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -674,34 +674,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_136
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_CombatMagicCaster
 
 // @f4 0x1410680c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_137 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_16[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_92();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_92()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_16;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_137
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon_TESForm
 
 // @f4 0x141068160
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_139 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_49 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -710,7 +710,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -763,36 +763,36 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_139
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_49
 
 // @f4 0x1410681c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_140 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_52[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_94();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_94()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_52;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_140
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect_TESForm
 
 // @f4 0x141068260
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_142 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster {
 struct MagicItem;
 
 extern const void* CombatInventoryItemMagic_vftable;
-extern const void* CombatInventoryItemMagicT_vftable_8;
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 
 struct MagicItemParameters
 {
@@ -811,48 +811,48 @@ struct MagicItem
     MagicItemParameters parameters;
 };
 
-void CombatInventoryItem_ctor_CombatInventoryItem(MagicItem* item, const MagicItem* source);
+void CombatInventoryItem_ctor(MagicItem* item, const MagicItem* source);
 
-MagicItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_96(MagicItem* item, const MagicItem* source)
+MagicItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster(MagicItem* item, const MagicItem* source)
 {
-    CombatInventoryItem_ctor_CombatInventoryItem(item, source);
+    CombatInventoryItem_ctor(item, source);
     item->dispatch = &CombatInventoryItemMagic_vftable;
     item->spell = source->spell;
     item->castingType = source->castingType;
     item->deliveryType = source->deliveryType;
     item->cost = source->cost;
     item->parameters = source->parameters;
-    item->dispatch = &CombatInventoryItemMagicT_vftable_8;
+    item->dispatch = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
     return item;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_142
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster
 
 // @f4 0x1410682c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_143 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_8[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_97();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_97()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_8;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_143
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_TESForm
 
 // @f4 0x141068360
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_145 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -861,7 +861,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -914,34 +914,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_145
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_CombatMagicCaster
 
 // @f4 0x1410683c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_146 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_46[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_99();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_99()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_46;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_146
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor_TESForm
 
 // @f4 0x141068460
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_148 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_51 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -950,7 +950,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1003,34 +1003,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_148
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_51
 
 // @f4 0x1410684c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_149 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_42[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_101();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_101()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_42;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_149
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem_TESForm
 
 // @f4 0x141068560
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_151 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_53 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1039,7 +1039,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1092,34 +1092,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_151
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_53
 
 // @f4 0x1410685c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_152 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_38[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_103();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_103()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_38;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_152
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon_TESForm
 
 // @f4 0x141068660
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_154 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1128,7 +1128,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1181,34 +1181,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_154
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_CombatMagicCaster
 
 // @f4 0x1410686c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_155 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_26[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_105();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_105()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_26;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_155
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak_TESForm
 
 // @f4 0x141068760
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_157 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1217,7 +1217,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1270,34 +1270,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_157
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_CombatMagicCaster
 
 // @f4 0x1410687c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_158 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_22[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_107();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_107()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_22;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_158
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm_TESForm
 
 // @f4 0x141068860
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_160 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_55 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1306,7 +1306,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1359,33 +1359,33 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_160
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_55
 
 // @f4 0x1410688c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_161 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm {
 struct StaffForm;
 struct InvisibilityStaffItem
 {
     const void* const* dispatch;
 
-    InvisibilityStaffItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_109(StaffForm* form, float score);
+    InvisibilityStaffItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm(StaffForm* form, float score);
 };
 
-extern const void* const CombatInventoryItemMagicT_vftable_34[];
-InvisibilityStaffItem* CombatInventoryItemMagic_ctor_TESForm_float(InvisibilityStaffItem* item, StaffForm* form, float score);
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility[];
+InvisibilityStaffItem* CombatInventoryItemMagic_ctor_TESForm(InvisibilityStaffItem* item, StaffForm* form, float score);
 
-InvisibilityStaffItem* InvisibilityStaffItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_109(StaffForm* form, float score)
+InvisibilityStaffItem* InvisibilityStaffItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm(StaffForm* form, float score)
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this, form, score);
-    dispatch = CombatInventoryItemMagicT_vftable_34;
+    CombatInventoryItemMagic_ctor_TESForm(this, form, score);
+    dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_161
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility_TESForm
 
 // @f4 0x141068960
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_163 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1394,7 +1394,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1447,34 +1447,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_163
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_CombatMagicCaster
 
 // @f4 0x1410689c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_164 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_30[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_111();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_111()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_30;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_164
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight_TESForm
 
 // @f4 0x141068a60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_166 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_57 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1483,7 +1483,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1536,10 +1536,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_166
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_57
 
 // @f4 0x141068ac0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_167 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive_TESForm {
 // The constructor of CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>:
 // builds the staff base, then sets this class's vtable.  src: RTTI (the vtable it stores)
 
@@ -1548,10 +1548,10 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_167 {
 // so the constructor here only forwards to it.
 class __declspec(novtable) CombatInventoryItemStaff {
 public:
-    CombatInventoryItemStaff() { CombatInventoryItemMagic_ctor_TESForm_float(); }
+    CombatInventoryItemStaff() { CombatInventoryItemMagic_ctor_TESForm(); }
     virtual ~CombatInventoryItemStaff();
 
-    void CombatInventoryItemMagic_ctor_TESForm_float();  // the staff's default constructor body
+    void CombatInventoryItemMagic_ctor_TESForm();  // the staff's default constructor body
 };
 
 class CombatMagicCasterOffensive;  // src: RTTI
@@ -1570,10 +1570,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT()
 }
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>::CombatInventoryItemMagicT();
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_167
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive_TESForm
 
 // @f4 0x141068af0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_168 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_58 {
 struct ItemForm;
 struct ItemInstanceData;
 
@@ -1614,33 +1614,33 @@ struct OffensiveStaffItem
         return *reinterpret_cast<CastTiming*>(reinterpret_cast<char*>(this) + castTimingOffset);
     }
 
-    OffensiveStaffItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_113();
+    OffensiveStaffItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive();
 };
 
 extern const void* NiRefObject_vftable[];
 extern const void* CombatInventoryItem_vftable[];
-extern const void* CombatInventoryItemMagicT_vftable_2[];
+extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive[];
 extern long NiRefObject_ms_uiObjects;
-ObjectInstance* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
+ObjectInstance* BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
-OffensiveStaffItem* OffensiveStaffItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_113()
+OffensiveStaffItem* OffensiveStaffItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
     dispatch = NiRefObject_vftable;
     references = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     dispatch = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&instance, 0, 0);
     selection.InventorySelection::InventorySelection();
     GetCastTiming().CastTiming::CastTiming();
-    dispatch = CombatInventoryItemMagicT_vftable_2;
+    dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_168
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_58
 
 // @f4 0x141068b60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_169 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_59 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1649,7 +1649,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1702,34 +1702,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_169
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_59
 
 // @f4 0x141068bc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_170 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_58[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_114();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_114()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_58;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_170
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze_TESForm
 
 // @f4 0x141068c60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_172 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_61 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1738,7 +1738,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1791,32 +1791,32 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_172
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_61
 
 // @f4 0x141068cc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_173 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_54[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_116();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_116()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_54;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_173
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate_TESForm
 
 // @f4 0x141068d60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_175 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster {
 struct MagicEffect;
 struct ChargeRange
 {
@@ -1836,50 +1836,50 @@ struct MagicInventoryItem
 };
 
 extern const void* const CombatInventoryItemMagic_vftable[];
-extern const void* const CombatInventoryItemMagicT_vftable_10[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore[];
 
-void CombatInventoryItem_ctor_CombatInventoryItem(MagicInventoryItem* destination, const MagicInventoryItem* source);
+void CombatInventoryItem_ctor(MagicInventoryItem* destination, const MagicInventoryItem* source);
 
-MagicInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_118(MagicInventoryItem* destination, const MagicInventoryItem* source)
+MagicInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster(MagicInventoryItem* destination, const MagicInventoryItem* source)
 {
-    CombatInventoryItem_ctor_CombatInventoryItem(destination, source);
+    CombatInventoryItem_ctor(destination, source);
     destination->dispatchTable = CombatInventoryItemMagic_vftable;
     destination->effect = source->effect;
     destination->castingFlags = source->castingFlags;
     destination->castingCost = source->castingCost;
     destination->charge = source->charge;
     destination->chargeRange = source->chargeRange;
-    destination->dispatchTable = CombatInventoryItemMagicT_vftable_10;
+    destination->dispatchTable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
     return destination;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_175
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster
 
 // @f4 0x141068dc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_176 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_10[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_119();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_119()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_10;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_176
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_TESForm
 
 // @f4 0x141068e60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_178 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -1888,7 +1888,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -1941,10 +1941,10 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_178
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_CombatMagicCaster
 
 // @f4 0x141068ec0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_179 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_TESForm {
 // The constructor of CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>:
 // builds its base part, then sets its own vtable.  src: RTTI (the vtable it stores)
 
@@ -1952,10 +1952,10 @@ namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_179 {
 // yet, so this stand-in only forwards to it.
 class __declspec(novtable) Base {
 public:
-    Base() { CombatInventoryItemMagic_ctor_TESForm_float(); }
+    Base() { CombatInventoryItemMagic_ctor_TESForm(); }
     virtual ~Base();
 
-    void CombatInventoryItemMagic_ctor_TESForm_float();  // the base part's constructor body
+    void CombatInventoryItemMagic_ctor_TESForm();  // the base part's constructor body
 };
 
 class CombatInventoryItemStaff;    // src: RTTI
@@ -1975,14 +1975,14 @@ CombatInventoryItemMagicT<A, B>::CombatInventoryItemMagicT()
 }
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>::CombatInventoryItemMagicT();
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_179
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_TESForm
 
 // @f4 0x141068ef0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_180 {
-extern "C" void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void* self, uint32_t a, uint32_t b);
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_CombatMagicCaster_2 {
+extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 extern "C" uint8_t NiRefObject_vftable[];
 extern "C" uint8_t CombatInventoryItem_vftable[];
-extern "C" uint8_t CombatInventoryItemMagicT_vftable_62[];
+extern "C" uint8_t CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct Cls {
@@ -1997,27 +1997,27 @@ struct Cls {
     uint8_t unk4c[8];
 };
 
-extern "C" Cls* CombatInventoryItemMagicT_ctor_CombatMagicCaster_121(Cls* self)
+extern "C" Cls* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(Cls* self)
 {
     self->vtable = NiRefObject_vftable;
     self->unk08 = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     self->vtable = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&self->unk10, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&self->unk10, 0, 0);
     self->unk24 = 0;
     *reinterpret_cast<void**>(&self->unk28[0]) = nullptr;
     self->unk30 = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *reinterpret_cast<void**>(&self->unk4c[0]) = nullptr;
-    self->vtable = CombatInventoryItemMagicT_vftable_62;
+    self->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
     return self;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_180
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript_CombatMagicCaster_2
 
 // @f4 0x141068f60
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_181 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -2026,7 +2026,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -2079,34 +2079,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_181
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_CombatMagicCaster
 
 // @f4 0x141068fc0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_182 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_18[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_122();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_122()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_18;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_182
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger_TESForm
 
 // @f4 0x141069060
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_184 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -2115,7 +2115,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -2168,34 +2168,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_184
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_CombatMagicCaster
 
 // @f4 0x1410690c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_185 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_14[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_124();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_124()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_14;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_185
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon_TESForm
 
 // @f4 0x141069160
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_187 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_63 {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -2204,7 +2204,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -2257,34 +2257,34 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_187
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_63
 
 // @f4 0x1410691c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_188 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_50[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_126();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_126()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_50;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_188
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect_TESForm
 
 // @f4 0x141069260
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_190 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -2293,7 +2293,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -2346,32 +2346,32 @@ CombatInventoryItemMagicT<Item, Caster>::CombatInventoryItemMagicT(const CombatI
 
 template CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>::CombatInventoryItemMagicT(
     const CombatInventoryItemMagicT&);
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_190
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_CombatMagicCaster
 
 // @f4 0x1410692c0
-namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_191 {
+namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
-extern const void* const CombatInventoryItemMagicT_vftable_6[];
+extern const void* const CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatMagicCaster_128();
+    CombatInventoryItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatMagicCaster_128()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
-    vftable = CombatInventoryItemMagicT_vftable_6;
+    CombatInventoryItemMagic_ctor_TESForm(this);
+    vftable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
     return this;
 }
-}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatMagicCaster_191
+}   // namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard_TESForm
 
 // @f4 0x1410693d0
-namespace ns_CombatInventoryItemMagic_ctor_CombatInventoryItemMagic {
+namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster {
 struct Object;
 struct Arg1;
 
@@ -2401,11 +2401,11 @@ struct Arg1
 #pragma pack(pop)
 
 extern void* CombatInventoryItemMagic_vftable[];
-void CombatInventoryItem_ctor_CombatInventoryItem();
+void CombatInventoryItem_ctor();
 
-Object* CombatInventoryItemMagic_ctor_CombatInventoryItemMagic(Object* apThis, Arg1* apArg1)
+Object* CombatInventoryItemMagic_ctor_CombatMagicCaster(Object* apThis, Arg1* apArg1)
 {
-	CombatInventoryItem_ctor_CombatInventoryItem();
+	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemMagic_vftable;
 	apThis->u38 = apArg1->u38;
 	apThis->u40 = apArg1->u40;
@@ -2414,12 +2414,12 @@ Object* CombatInventoryItemMagic_ctor_CombatInventoryItemMagic(Object* apThis, A
 	apThis->u4c = apArg1->u4c;
 	return apThis;
 }
-}   // namespace ns_CombatInventoryItemMagic_ctor_CombatInventoryItemMagic
+}   // namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster
 
 // @f4 0x141069490
-namespace ns_CombatInventoryItemPotion_ctor_CombatInventoryItemPotion {
+namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -2428,7 +2428,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -2469,32 +2469,32 @@ CombatInventoryItemPotion::CombatInventoryItemPotion(const CombatInventoryItemPo
     CombatInventoryItemMagic(other)
 {
 }
-}   // namespace ns_CombatInventoryItemPotion_ctor_CombatInventoryItemPotion
+}   // namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster
 
 // @f4 0x1410694f0
-namespace ns_CombatInventoryItemPotion_ctor_TESForm_float {
+namespace ns_CombatInventoryItemPotion_ctor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemPotion_vftable[];
 
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatInventoryItemPotion_ctor_TESForm_float();
+    CombatInventoryItem* CombatInventoryItemPotion_ctor_TESForm();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatInventoryItemPotion_ctor_TESForm_float()
+CombatInventoryItem* CombatInventoryItem::CombatInventoryItemPotion_ctor_TESForm()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
+    CombatInventoryItemMagic_ctor_TESForm(this);
     vftable = CombatInventoryItemPotion_vftable;
     return this;
 }
-}   // namespace ns_CombatInventoryItemPotion_ctor_TESForm_float
+}   // namespace ns_CombatInventoryItemPotion_ctor_TESForm
 
 // @f4 0x141069520
-namespace ns_CombatInventoryItemPotion_ctor_void {
+namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster_2 {
 struct ItemForm;
 struct ItemInstanceData;
 
@@ -2535,33 +2535,33 @@ struct CombatInventoryItemPotion
         return *reinterpret_cast<PotionTiming*>(reinterpret_cast<char*>(this) + potionTimingOffset);
     }
 
-    CombatInventoryItemPotion* CombatInventoryItemPotion_ctor_void();
+    CombatInventoryItemPotion* CombatInventoryItemPotion_ctor_CombatMagicCaster();
 };
 
 extern const void* NiRefObject_vftable[];
 extern const void* CombatInventoryItem_vftable[];
 extern const void* CombatInventoryItemPotion_vftable[];
 extern long NiRefObject_ms_uiObjects;
-ObjectInstance* BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
+ObjectInstance* BGSObjectInstance_ctor_TESForm(ObjectInstance* instance, ItemForm* form, ItemInstanceData* data);
 
-CombatInventoryItemPotion* CombatInventoryItemPotion::CombatInventoryItemPotion_ctor_void()
+CombatInventoryItemPotion* CombatInventoryItemPotion::CombatInventoryItemPotion_ctor_CombatMagicCaster()
 {
     dispatch = NiRefObject_vftable;
     references = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     dispatch = CombatInventoryItem_vftable;
-    BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&instance, 0, 0);
+    BGSObjectInstance_ctor_TESForm(&instance, 0, 0);
     selection.InventorySelection::InventorySelection();
     GetPotionTiming().PotionTiming::PotionTiming();
     dispatch = CombatInventoryItemPotion_vftable;
     return this;
 }
-}   // namespace ns_CombatInventoryItemPotion_ctor_void
+}   // namespace ns_CombatInventoryItemPotion_ctor_CombatMagicCaster_2
 
 // @f4 0x141069590
-namespace ns_CombatInventoryItemScroll_ctor_CombatInventoryItemScroll {
+namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster {
 // CombatInventoryItem::CombatInventoryItem(const CombatInventoryItem&)
-void CombatInventoryItem_ctor_CombatInventoryItem(void* item, const void* other) throw();
+void CombatInventoryItem_ctor(void* item, const void* other) throw();
 
 class MagicItem;
 class TESForm;
@@ -2570,7 +2570,7 @@ class TESForm;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
-    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor_CombatInventoryItem(this, &other); }
+    CombatInventoryItem(const CombatInventoryItem& other) { CombatInventoryItem_ctor(this, &other); }
     virtual ~CombatInventoryItem();
 
     unsigned int refCount;  // 08
@@ -2611,10 +2611,10 @@ CombatInventoryItemScroll::CombatInventoryItemScroll(const CombatInventoryItemSc
     CombatInventoryItemMagic(other)
 {
 }
-}   // namespace ns_CombatInventoryItemScroll_ctor_CombatInventoryItemScroll
+}   // namespace ns_CombatInventoryItemScroll_ctor_CombatMagicCaster
 
 // @f4 0x1410695f0
-namespace ns_CombatInventoryItemScroll_ctor_TESForm_float {
+namespace ns_CombatInventoryItemScroll_ctor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemScroll_vftable[];
 
@@ -2624,25 +2624,25 @@ struct CombatInventoryItem {
     CombatInventoryItem* CombatInventoryItemScroll_ctor();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemScroll_ctor()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
+    CombatInventoryItemMagic_ctor_TESForm(this);
     vftable = CombatInventoryItemScroll_vftable;
     return this;
 }
-}   // namespace ns_CombatInventoryItemScroll_ctor_TESForm_float
+}   // namespace ns_CombatInventoryItemScroll_ctor_TESForm
 
 // @f4 0x141069690
-namespace ns_CombatInventoryItemStaff_ctor_CombatInventoryItemStaff {
-// Stand-in for CombatInventoryItem (src: RTTI); its copy constructor is CombatInventoryItem_ctor_CombatInventoryItem.
-class CombatInventoryItem_ctor_CombatInventoryItem_
+namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster {
+// Stand-in for CombatInventoryItem (src: RTTI); its copy constructor is CombatInventoryItem_ctor.
+class CombatInventoryItem_ctor_
 {
 public:
-    CombatInventoryItem_ctor_CombatInventoryItem_(const CombatInventoryItem_ctor_CombatInventoryItem_& other);
-    virtual ~CombatInventoryItem_ctor_CombatInventoryItem_();
+    CombatInventoryItem_ctor_(const CombatInventoryItem_ctor_& other);
+    virtual ~CombatInventoryItem_ctor_();
 
     char pad08[0x38 - 0x8];
 };
@@ -2654,7 +2654,7 @@ struct CombatMagicPair
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
-class CombatInventoryItemMagic : public CombatInventoryItem_ctor_CombatInventoryItem_
+class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
 public:
     virtual ~CombatInventoryItemMagic();
@@ -2677,10 +2677,10 @@ public:
 CombatInventoryItemStaff::CombatInventoryItemStaff(const CombatInventoryItemStaff& other) : CombatInventoryItemMagic(other)
 {
 }
-}   // namespace ns_CombatInventoryItemStaff_ctor_CombatInventoryItemStaff
+}   // namespace ns_CombatInventoryItemStaff_ctor_CombatMagicCaster
 
 // @f4 0x1410696f0
-namespace ns_CombatInventoryItemStaff_ctor_TESForm_float {
+namespace ns_CombatInventoryItemStaff_ctor_TESForm {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const CombatInventoryItemStaff_vftable[];
 
@@ -2690,16 +2690,16 @@ struct CombatInventoryItem {
     CombatInventoryItem* CombatInventoryItemStaff_ctor();
 };
 // Base class constructor.
-void CombatInventoryItemMagic_ctor_TESForm_float(CombatInventoryItem* item);
+void CombatInventoryItemMagic_ctor_TESForm(CombatInventoryItem* item);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
 CombatInventoryItem* CombatInventoryItem::CombatInventoryItemStaff_ctor()
 {
-    CombatInventoryItemMagic_ctor_TESForm_float(this);
+    CombatInventoryItemMagic_ctor_TESForm(this);
     vftable = CombatInventoryItemStaff_vftable;
     return this;
 }
-}   // namespace ns_CombatInventoryItemStaff_ctor_TESForm_float
+}   // namespace ns_CombatInventoryItemStaff_ctor_TESForm
 
 // @f4 0x141069a00
 namespace ns_CombatMagicCasterDisarm_ctor {
@@ -2897,7 +2897,7 @@ void* CombatMagicCasterWard_ctor(Object* apArg1, Object2* apArg2)
 }   // namespace ns_CombatMagicCasterWard_ctor
 
 // @f4 0x14106b680
-namespace ns_BSTScatterTableBase_dtor_CombatMagicCaster {
+namespace ns_BSTScatterTableBase_dtor_CombatMagicEffectData {
 struct Entry {
     void* value;
     void* owner;
@@ -2914,21 +2914,21 @@ struct Collection {
     Entry* entries;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int64_CombatMagicEffectData(Entry* entry, void** owner);
+void BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData(Entry* entry, void** owner);
 extern char MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_CombatMagicCaster(Collection* object)
+void BSTScatterTableBase_dtor_CombatMagicEffectData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
         uint32_t count = object->size;
         while (count-- != 0) {
             if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_u_int64_CombatMagicEffectData(entry, &entry->owner);
+                BSTScatterTableKernel_NoOpFunctor_CombatMagicEffectData(entry, &entry->owner);
                 entry->data = 0;
             }
             ++entry;
@@ -2947,11 +2947,11 @@ void BSTScatterTableBase_dtor_CombatMagicCaster(Collection* object)
     object->capacity = 0;
     object->flags = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_CombatMagicCaster
+}   // namespace ns_BSTScatterTableBase_dtor_CombatMagicEffectData
 
 // @f4 0x14106b7a0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -2964,7 +2964,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -2972,7 +2972,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -2980,11 +2980,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x14106b7d0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_2 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_2: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -2997,7 +2997,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_2();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3005,7 +3005,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_2()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3013,11 +3013,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_2()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_2
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x14106b800
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_3 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_3: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3030,7 +3030,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_3();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3038,7 +3038,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_3()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3046,11 +3046,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_3()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_3
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x14106b830
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_4 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_4: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3063,7 +3063,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_4();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3071,7 +3071,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_4()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3079,11 +3079,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_4()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_4
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x14106b860
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_5 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_5: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3096,7 +3096,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_5();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3104,7 +3104,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_5()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3112,11 +3112,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_5()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_5
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x14106b890
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_6 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_6: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3129,7 +3129,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_6();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3137,7 +3137,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_6()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3145,11 +3145,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_6()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_6
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x14106b8c0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_7 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_7: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3162,7 +3162,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_7();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3170,7 +3170,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_7()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3178,11 +3178,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_7()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_7
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x14106b8f0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_8 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_8: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3195,7 +3195,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_8();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3203,7 +3203,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_8()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3211,11 +3211,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_8()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_8
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x14106b920
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_9 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_9: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3228,7 +3228,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_9();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3236,7 +3236,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_9()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3244,11 +3244,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_9()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_9
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x14106b950
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_10 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_10: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3261,7 +3261,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_10();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3269,7 +3269,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_10()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3277,11 +3277,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_10()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_10
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x14106b980
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_11 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_11: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3294,7 +3294,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_11();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3302,7 +3302,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_11()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3310,11 +3310,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_11()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_11
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x14106b9b0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_12 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_12: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3327,7 +3327,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_12();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3335,7 +3335,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_12()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3343,11 +3343,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_12()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_12
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x14106b9e0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_13 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_13: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3360,7 +3360,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_13();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3368,7 +3368,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_13()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3376,11 +3376,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_13()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_13
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x14106ba10
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_14 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_14: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3393,7 +3393,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_14();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3401,7 +3401,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_14()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3409,11 +3409,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_14()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_14
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x14106ba40
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_15 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_15: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3426,7 +3426,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_15();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3434,7 +3434,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_15()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3442,11 +3442,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_15()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_15
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x14106ba70
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_16 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_16: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3459,7 +3459,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_16();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3467,7 +3467,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_16()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3475,11 +3475,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_16()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_16
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x14106baa0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_17 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_17: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3492,7 +3492,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_17();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3500,7 +3500,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_17()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3508,11 +3508,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_17()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_17
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x14106bad0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_18 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_18: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3525,7 +3525,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_18();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3533,7 +3533,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_18()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3541,11 +3541,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_18()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_18
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x14106bb00
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_19 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_19: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3558,7 +3558,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_19();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3566,7 +3566,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_19()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3574,11 +3574,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_19()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_19
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x14106bb30
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_20 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_20: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3591,7 +3591,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_20();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3599,7 +3599,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_20()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3607,11 +3607,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_20()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_20
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x14106bb60
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_21 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_21: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3624,7 +3624,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_21();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3632,7 +3632,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_21()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3640,11 +3640,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_21()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_21
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x14106bb90
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_22 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_22: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3657,7 +3657,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_22();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3665,7 +3665,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_22()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3673,11 +3673,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_22()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_22
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x14106bbc0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_23 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_23: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3690,7 +3690,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_23();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3698,7 +3698,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_23()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3706,11 +3706,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_23()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_23
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14106bbf0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_24 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_24: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3723,7 +3723,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_24();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3731,7 +3731,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_24()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3739,11 +3739,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_24()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_24
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14106bc20
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_25 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_25: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3756,7 +3756,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_25();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3764,7 +3764,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_25()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3772,11 +3772,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_25()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_25
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x14106bc50
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_26 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_26: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3789,7 +3789,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_26();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3797,7 +3797,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_26()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3805,11 +3805,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_26()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_26
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x14106bc80
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_27 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_27: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3822,7 +3822,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_27();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3830,7 +3830,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_27()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3838,11 +3838,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_27()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_27
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x14106bcb0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_28 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_28: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3855,7 +3855,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_28();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3863,7 +3863,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_28()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3871,11 +3871,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_28()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_28
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x14106bce0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_29 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_29: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3888,7 +3888,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_29();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3896,7 +3896,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_29()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3904,11 +3904,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_29()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_29
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x14106bd10
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_30 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_30: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3921,7 +3921,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_30();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3929,7 +3929,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_30()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3937,11 +3937,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_30()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_30
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x14106bd40
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_31 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_31: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3954,7 +3954,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_31();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3962,7 +3962,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_31()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -3970,11 +3970,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_31()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_31
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x14106bd70
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_32 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_32: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -3987,7 +3987,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_32();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -3995,7 +3995,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_32()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4003,11 +4003,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_32()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_32
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x14106bda0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_33 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_33: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4020,7 +4020,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_33();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4028,7 +4028,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_33()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4036,11 +4036,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_33()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_33
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x14106bdd0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_34 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_34: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4053,7 +4053,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_34();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4061,7 +4061,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_34()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4069,11 +4069,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_34()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_34
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x14106be00
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_35 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_35: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4086,7 +4086,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_35();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4094,7 +4094,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_35()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4102,11 +4102,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_35()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_35
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x14106be30
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_36 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_36: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4119,7 +4119,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_36();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4127,7 +4127,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_36()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4135,11 +4135,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_36()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_36
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x14106be60
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_37 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_37: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4152,7 +4152,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_37();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4160,7 +4160,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_37()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4168,11 +4168,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_37()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_37
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x14106be90
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_38 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_38: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4185,7 +4185,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_38();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4193,7 +4193,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_38()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4201,11 +4201,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_38()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_38
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x14106bec0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_39 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_39: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4218,7 +4218,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_39();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4226,7 +4226,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_39()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4234,11 +4234,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_39()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_39
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x14106bef0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_40 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_40: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4251,7 +4251,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_40();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4259,7 +4259,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_40()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4267,11 +4267,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_40()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_40
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x14106bf20
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_41 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_41: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4284,7 +4284,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_41();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4292,7 +4292,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_41()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4300,11 +4300,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_41()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_41
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x14106bf50
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_42 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_42: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4317,7 +4317,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_42();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4325,7 +4325,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_42()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4333,11 +4333,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_42()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_42
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x14106bf80
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_43 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_43: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4350,7 +4350,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_43();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4358,7 +4358,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_43()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4366,10 +4366,10 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_43()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_43
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x14106bfb0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_44 {
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
 class RefObject
 {
 public:
@@ -4385,18 +4385,18 @@ struct Object
 
 void CombatObjectBase_dtor(Object* object) throw();
 
-void CombatInventoryItemMagicT_dtor_CombatMagicCaster_44(Object* object)
+void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(Object* object)
 {
     RefObject* held = object->held;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         held->Destroy(1);
     CombatObjectBase_dtor(object);
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_44
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x14106bfe0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_45 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_45: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4409,7 +4409,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_45();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4417,7 +4417,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_45()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4425,11 +4425,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_45()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_45
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x14106c010
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_46 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_46: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4442,7 +4442,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_46();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4450,7 +4450,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_46()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4458,11 +4458,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_46()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_46
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x14106c040
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_47 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_47: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4475,7 +4475,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_47();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4483,7 +4483,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_47()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4491,11 +4491,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_47()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_47
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x14106c070
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_48 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_48: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4508,7 +4508,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_48();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4516,7 +4516,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_48()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4524,11 +4524,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_48()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_48
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x14106c0a0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_49 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_49: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4541,7 +4541,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_49();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4549,7 +4549,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_49()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4557,11 +4557,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_49()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_49
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x14106c0d0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_50 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_50: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4574,7 +4574,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_50();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4582,7 +4582,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_50()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4590,11 +4590,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_50()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_50
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x14106c100
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_51 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_51: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4607,7 +4607,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_51();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4615,7 +4615,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_51()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4623,11 +4623,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_51()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_51
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x14106c130
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_52 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_52: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4640,7 +4640,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_52();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4648,7 +4648,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_52()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4656,11 +4656,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_52()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_52
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x14106c160
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_53 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_53: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4673,7 +4673,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_53();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4681,7 +4681,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_53()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4689,11 +4689,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_53()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_53
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x14106c190
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_54 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_54: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4706,7 +4706,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_54();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4714,7 +4714,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_54()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4722,11 +4722,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_54()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_54
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x14106c1c0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_55 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_55: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4739,7 +4739,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_55();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4747,7 +4747,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_55()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4755,11 +4755,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_55()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_55
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x14106c1f0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_56 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_56: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4772,7 +4772,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_56();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4780,7 +4780,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_56()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4788,11 +4788,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_56()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_56
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x14106c220
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_57 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_57: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4805,7 +4805,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_57();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4813,7 +4813,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_57()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4821,10 +4821,10 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_57()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_57
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x14106c250
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_58 {
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // A reference-counted object: its first virtual method disposes of it and its
 // thread-safe count lives just after the vtable pointer.
 struct RefCountedObject {
@@ -4840,7 +4840,7 @@ struct RefCountOwner {
 
 void CombatObjectBase_dtor(RefCountOwner* owner);
 
-void CombatInventoryItemMagicT_dtor_CombatMagicCaster_58(RefCountOwner* owner)
+void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(RefCountOwner* owner)
 {
     RefCountedObject* object = owner->object;
     if (object != nullptr) {
@@ -4849,11 +4849,11 @@ void CombatInventoryItemMagicT_dtor_CombatMagicCaster_58(RefCountOwner* owner)
     }
     CombatObjectBase_dtor(owner);
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_58
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x14106c280
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_59 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_59: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4866,7 +4866,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_59();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4874,7 +4874,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_59()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4882,11 +4882,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_59()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_59
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x14106c2b0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_60 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_60: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4899,7 +4899,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_60();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4907,7 +4907,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_60()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4915,11 +4915,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_60()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_60
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x14106c2e0
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_61 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_61: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4932,7 +4932,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_61();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -4940,7 +4940,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_61()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -4948,10 +4948,10 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_61()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_61
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x14106c310
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_62 {
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 // Reference-counted object with a virtual deleting destructor.
 class NiRefObject
 {
@@ -4970,22 +4970,22 @@ struct CountedHolder
     uint8_t pad00[0x18];
     NiRefObject* reference;  // 0x18
 
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_62();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon();
 };
 
 // Destructor: drops the reference, then destroys the base part.
-void CountedHolder::CombatInventoryItemMagicT_dtor_CombatMagicCaster_62()
+void CountedHolder::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon()
 {
     NiRefObject* held = reference;
     if (held && _InterlockedDecrement(&held->refCount) == 0)
         held->DeleteThis(1);
     CombatObjectBase_dtor(this);
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_62
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x14106c340
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_63 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_63: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -4998,7 +4998,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_63();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -5006,7 +5006,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_63()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -5014,11 +5014,11 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_63()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_63
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x14106c370
-namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_64 {
-// CombatInventoryItemMagicT_dtor_CombatMagicCaster_64: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
+namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
+// CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard: a destructor body: drops its reference to the object held at +0x18 (deleting that object when it was
 // the last one), then runs the base destructor (CombatObjectBase_dtor).
 // src: reasoned (the shape of a smart pointer member's release)
 
@@ -5031,7 +5031,7 @@ public:
 
 struct Object {
     void CombatObjectBase_dtor();  // the base destructor
-    void CombatInventoryItemMagicT_dtor_CombatMagicCaster_64();
+    void CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard();
 
     uint64_t          unk00;   // 00
     uint64_t          unk08;   // 08
@@ -5039,7 +5039,7 @@ struct Object {
     Shared* shared;  // 18
 };
 
-void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_64()
+void Object::CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard()
 {
     Shared* object = shared;
     if (object && _InterlockedDecrement(&object->refCount) == 0) {
@@ -5047,7 +5047,7 @@ void Object::CombatInventoryItemMagicT_dtor_CombatMagicCaster_64()
     }
     CombatObjectBase_dtor();
 }
-}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatMagicCaster_64
+}   // namespace ns_CombatInventoryItemMagicT_dtor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x14106c3c0
 namespace ns_CombatInventoryItemPotion_dtor {
@@ -5659,7 +5659,7 @@ void DestroyCombatMagicCaster(CombatMagicCaster* caster)
 }   // namespace ns_CombatMagicCasterWard_dtor
 
 // @f4 0x14106c810
-namespace ns_CombatHandlePtr_Actor_operator_assign_CombatHandlePtr_Actor {
+namespace ns_CombatHandlePtr_Actor_operator_assign_CombatMagicCaster {
 class Sub {
 public:
     virtual void FUN_slot0();
@@ -5677,7 +5677,7 @@ struct Holder {
     void* q;
 };
 
-Holder* CombatHandlePtr_Actor_operator_assign_CombatHandlePtr_Actor(Holder* self, Holder* other)
+Holder* CombatHandlePtr_Actor_operator_assign_CombatMagicCaster(Holder* self, Holder* other)
 {
     Target* n = other->p;
     Target* old = self->p;
@@ -5692,7 +5692,7 @@ Holder* CombatHandlePtr_Actor_operator_assign_CombatHandlePtr_Actor(Holder* self
     self->q = other->q;
     return self;
 }
-}   // namespace ns_CombatHandlePtr_Actor_operator_assign_CombatHandlePtr_Actor
+}   // namespace ns_CombatHandlePtr_Actor_operator_assign_CombatMagicCaster
 
 // @f4 0x14106c870
 namespace ns_NiPointer_CombatInventoryItemMagic_operator_assign {
@@ -5732,7 +5732,7 @@ RefCell42a* NiPointer_CombatInventoryItemMagic_operator_assign(RefCell42a* self,
 }   // namespace ns_NiPointer_CombatInventoryItemMagic_operator_assign
 
 // @f4 0x14106cc20
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterArmor {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -5750,7 +5750,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterArmor(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -5770,10 +5770,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster(Multi
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterArmor
 
 // @f4 0x14106cc80
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_2 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterBoundItem {
 // Deleting destructor of the bound-item combat magic caster auto-registration creator.
 // Restores the base creator vtable on every subobject, then releases the instance
 // through the memory manager when the destructor flags ask for it.
@@ -5796,7 +5796,7 @@ struct CombatMagicCasterBoundItemCreator
     void** baseVftable4;  // +0x20
 };
 
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_2(CombatMagicCasterBoundItemCreator* self, int flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterBoundItem(CombatMagicCasterBoundItemCreator* self, int flags)
 {
     void** baseVftable = IBSTCreator_CombatObjectBase_vftable;
     self->baseVftable4 = baseVftable;
@@ -5813,10 +5813,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_2(Com
     }
     return self;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterBoundItem
 
 // @f4 0x14106cce0
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_3 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterChameleon {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -5834,7 +5834,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_3(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterChameleon(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -5854,10 +5854,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_3(Mul
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterChameleon
 
 // @f4 0x14106cd40
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_4 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterCloak {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -5875,7 +5875,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_4(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterCloak(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -5895,10 +5895,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_4(Mul
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterCloak
 
 // @f4 0x14106cda0
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_5 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterDisarm {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -5916,7 +5916,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_5(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterDisarm(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -5936,10 +5936,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_5(Mul
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterDisarm
 
 // @f4 0x14106ce00
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterInvisibility {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -5957,7 +5957,7 @@ struct CombatMagicCasterObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_6(CombatMagicCasterObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterInvisibility(CombatMagicCasterObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -5977,10 +5977,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_6(Com
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterInvisibility
 
 // @f4 0x14106ce60
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_7 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterLight {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -5998,7 +5998,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_7(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterLight(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6018,10 +6018,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_7(Mul
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterLight
 
 // @f4 0x14106cec0
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_8 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterOffensive {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6039,7 +6039,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_8(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterOffensive(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6059,10 +6059,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_8(Mul
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterOffensive
 
 // @f4 0x14106cf20
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_9 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterParalyze {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -6088,10 +6088,10 @@ struct CombatCreatorRegistration
 
     ~CombatCreatorRegistration() {}
 
-    CombatCreatorRegistration* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_9(uint32_t flags);
+    CombatCreatorRegistration* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterParalyze(uint32_t flags);
 };
 
-CombatCreatorRegistration* CombatCreatorRegistration::AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_9(uint32_t flags)
+CombatCreatorRegistration* CombatCreatorRegistration::AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterParalyze(uint32_t flags)
 {
     this->CombatCreatorRegistration::~CombatCreatorRegistration();
 
@@ -6103,10 +6103,10 @@ CombatCreatorRegistration* CombatCreatorRegistration::AutoRegisterCombatMagicCas
     }
     return this;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterParalyze
 
 // @f4 0x14106cf80
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_10 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterReanimate {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6124,7 +6124,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_10(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterReanimate(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6144,10 +6144,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_10(Mu
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterReanimate
 
 // @f4 0x14106cfe0
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_11 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterRestore {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6165,7 +6165,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_11(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterRestore(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6185,10 +6185,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_11(Mu
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterRestore
 
 // @f4 0x14106d040
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_12 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterScript {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6206,7 +6206,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_12(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterScript(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6226,10 +6226,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_12(Mu
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterScript
 
 // @f4 0x14106d0a0
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_13 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterStagger {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6247,7 +6247,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_13(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterStagger(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6267,10 +6267,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_13(Mu
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterStagger
 
 // @f4 0x14106d100
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_14 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterSummon {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
@@ -6288,7 +6288,7 @@ struct MultiSlotObject {
 };
 
 // Stores the vtable pointer into every slot, then frees the object when the low flag bit is set.
-void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_14(MultiSlotObject* object, uint32_t flags)
+void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterSummon(MultiSlotObject* object, uint32_t flags)
 {
     object->field_20 = &IBSTCreator_CombatObjectBase_vftable;
     object->field_18 = &IBSTCreator_CombatObjectBase_vftable;
@@ -6308,10 +6308,10 @@ void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_14(Mu
 
     return object;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterSummon
 
 // @f4 0x14106d160
-namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_15 {
+namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterTargetEffect {
 // src: RTTI -- IBSTCreator<CombatObjectBase> vftable is the vtable installed into the created object.
 class CombatObjectBase {};
 template <class T> class IBSTCreator {
@@ -6325,7 +6325,7 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* a, void* b, int c);
 
 // src: RTTI -- ?$AutoRegisterCombatMagicCaster@VCombatMagicCasterTargetEffect@@@?A0x359f1483, virtual slot 0.
-extern "C" void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_15(char* self, int reg)
+extern "C" void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterTargetEffect(char* self, int reg)
 {
     IBSTCreator<CombatObjectBase> tmp;
     void* vt = *(void**)&tmp;
@@ -6342,7 +6342,7 @@ extern "C" void* AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicC
     }
     return self;
 }
-}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterCombatMagicCaster_scalar_deleting_dtor_CombatMagicCasterTargetEffect
 
 // @f4 0x14106d1c0
 namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterWard_scalar_deleting_dtor {
@@ -6386,7 +6386,7 @@ void* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_scalar_deleting_dtor(M
 }   // namespace ns_AutoRegisterCombatMagicCaster_CombatMagicCasterWard_scalar_deleting_dtor
 
 // @f4 0x14106d220
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6460,10 +6460,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x14106d270
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_2 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6537,10 +6537,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x14106d2c0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_3 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6614,10 +6614,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x14106d310
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_4 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6691,10 +6691,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x14106d360
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_5 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6768,10 +6768,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x14106d3b0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6845,10 +6845,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x14106d400
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_7 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6922,10 +6922,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x14106d450
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_8 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -6999,10 +6999,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x14106d4a0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_9 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7076,10 +7076,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x14106d4f0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_10 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7153,10 +7153,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x14106d540
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_11 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7230,10 +7230,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x14106d590
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_12 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7307,10 +7307,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x14106d5e0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_13 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7384,10 +7384,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x14106d630
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_14 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7461,10 +7461,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x14106d680
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_15 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7538,10 +7538,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x14106d6d0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_16 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7615,10 +7615,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_16
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x14106d720
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_17 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7692,10 +7692,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_17
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x14106d770
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_18 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7769,10 +7769,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_18
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x14106d7c0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_19 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7846,10 +7846,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_19
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x14106d810
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_20 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -7923,10 +7923,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_20
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x14106d860
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_21 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8000,10 +8000,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_21
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x14106d8b0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_22 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster {
 class CombatObjectBase;
 
 template <class Object>
@@ -8021,7 +8021,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-IBSTCreator<CombatObjectBase>* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster(IBSTCreator<CombatObjectBase>* creator,
+IBSTCreator<CombatObjectBase>* AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemMagicT(IBSTCreator<CombatObjectBase>* creator,
                                            uint32_t deletionFlags) {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (deletionFlags & 1) {
@@ -8031,10 +8031,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCombatObject_scalar_deleting_dtor_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_22
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster
 
 // @f4 0x14106d900
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_23 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8108,10 +8108,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_23
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14106d950
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_24 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8185,10 +8185,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_24
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14106d9a0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_25 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8262,10 +8262,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_25
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x14106d9f0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_26 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8339,10 +8339,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_26
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x14106da40
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_27 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8416,10 +8416,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_27
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x14106da90
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_28 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8493,10 +8493,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_28
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x14106dae0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_29 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8570,10 +8570,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_29
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x14106db30
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_30 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
 struct MemoryManager;
 class CombatObjectBase;
 
@@ -8590,7 +8590,7 @@ public:
     virtual ~IBSTCreator() {}
     virtual T* Create() = 0;
 
-    IBSTCreator* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_2(uint32_t flags);
+    IBSTCreator* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterSummon(uint32_t flags);
 };
 
 inline void FreeMemory(void* memory)
@@ -8604,7 +8604,7 @@ inline void FreeMemory(void* memory)
 
 // Scalar deleting destructor: destroys the creator and frees it when bit 0 of the flags is set.
 template <class T>
-IBSTCreator<T>* IBSTCreator<T>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_2(uint32_t flags)
+IBSTCreator<T>* IBSTCreator<T>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterSummon(uint32_t flags)
 {
     this->IBSTCreator<T>::~IBSTCreator();
     if (flags & 1)
@@ -8615,10 +8615,10 @@ IBSTCreator<T>* IBSTCreator<T>::AutoRegisterCombatObject_scalar_deleting_dtor_Co
 }
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_30
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x14106db80
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_31 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_2 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8692,10 +8692,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_31
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_2
 
 // @f4 0x14106dbd0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_32 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8769,10 +8769,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_32
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x14106dc20
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_33 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8846,10 +8846,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_33
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x14106dc70
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_34 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -8923,10 +8923,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_34
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x14106dcc0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_35 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9000,10 +9000,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_35
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x14106dd10
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_36 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9077,10 +9077,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_36
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x14106dd60
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_37 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9154,10 +9154,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_37
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x14106ddb0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_38 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_3 {
 class CombatObjectBase;
 struct MemoryManager;
 
@@ -9173,7 +9173,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_3(uint8_t flags)
+    IBSTCreator* AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll(uint8_t flags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (flags & 1)
@@ -9187,10 +9187,10 @@ public:
 };
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_38
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_3
 
 // @f4 0x14106de00
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_39 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9264,10 +9264,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_39
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x14106de50
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_40 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9341,10 +9341,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_40
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x14106dea0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_41 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9418,10 +9418,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_41
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x14106def0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_42 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9495,10 +9495,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_42
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x14106df40
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_43 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9572,10 +9572,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_43
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x14106df90
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_44 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9649,10 +9649,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_44
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x14106dfe0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_45 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9726,10 +9726,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_45
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x14106e030
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_46 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9803,10 +9803,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_46
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x14106e080
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_47 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_4 {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9880,10 +9880,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_47
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_4
 
 // @f4 0x14106e0d0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_48 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -9957,10 +9957,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_48
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x14106e120
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_49 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10034,10 +10034,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_49
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x14106e170
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_50 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -10050,10 +10050,10 @@ struct StaffCombatItemRegistration
 {
     const void* dispatch;
 
-    StaffCombatItemRegistration* AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_4(uint32_t flags);
+    StaffCombatItemRegistration* AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff(uint32_t flags);
 };
 
-StaffCombatItemRegistration* StaffCombatItemRegistration::AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_4(uint32_t flags)
+StaffCombatItemRegistration* StaffCombatItemRegistration::AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff(uint32_t flags)
 {
     dispatch = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1)
@@ -10065,10 +10065,10 @@ StaffCombatItemRegistration* StaffCombatItemRegistration::AutoRegisterCombatObje
     }
     return this;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_50
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x14106e1c0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_51 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10142,10 +10142,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_51
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x14106e210
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_52 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10219,10 +10219,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_52
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x14106e260
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_53 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10296,10 +10296,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_53
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x14106e2b0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_54 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10373,10 +10373,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_54
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x14106e300
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_55 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10450,10 +10450,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_55
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x14106e350
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_56 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10527,10 +10527,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_56
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x14106e3a0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_57 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10604,10 +10604,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_57
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x14106e3f0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_58 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10681,10 +10681,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_58
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x14106e440
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_59 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10758,10 +10758,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_59
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x14106e490
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_60 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10835,10 +10835,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_60
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x14106e4e0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_61 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10912,10 +10912,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_61
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x14106e530
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_62 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -10989,10 +10989,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_62
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x14106e580
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_63 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11066,10 +11066,10 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_63
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x14106e5d0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_64 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11143,7 +11143,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMagic
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_64
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x14106e620
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterArmor_scalar_deleting_dtor {
@@ -11511,7 +11511,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterDisarm>
 }   // namespace ns_AutoRegisterCombatObject_CombatMagicCasterDisarm_scalar_deleting_dtor
 
 // @f4 0x14106e7b0
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_65 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterInvisibility {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -11581,7 +11581,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterInvisib
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_65
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterInvisibility
 
 // @f4 0x14106e800
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterLight_scalar_deleting_dtor {
@@ -12168,7 +12168,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterSummon>
 }   // namespace ns_AutoRegisterCombatObject_CombatMagicCasterSummon_scalar_deleting_dtor
 
 // @f4 0x14106ea80
-namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_66 {
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterTargetEffect {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12238,7 +12238,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterTargetE
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCaster_66
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMagicCasterTargetEffect
 
 // @f4 0x14106ead0
 namespace ns_AutoRegisterCombatObject_CombatMagicCasterWard_scalar_deleting_dtor {
@@ -12314,7 +12314,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMagicCasterWard>* 
 }   // namespace ns_AutoRegisterCombatObject_CombatMagicCasterWard_scalar_deleting_dtor
 
 // @f4 0x14106eb20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12379,10 +12379,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x14106eb70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12447,10 +12447,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x14106ebc0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_3 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12515,10 +12515,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x14106ec10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_4 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12583,10 +12583,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x14106ec60
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_5 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 // Self-registration helper for the combat-object create factories: the object registers itself
 // with its factory manager on construction and unregisters when it is released.
 // src: RTTI (?$AutoRegisterCreator@... and its IBSTCreator<CombatObjectBase> base vtable).
@@ -12619,13 +12619,13 @@ void MemoryManager_Deallocate(void* manager, void* creator, bool remove);
 template <class T, class TManager>
 class AutoRegisterCreator : public IBSTCreator<CombatObjectBase> {
 public:
-    void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster(uint32_t a_flags);
+    void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic(uint32_t a_flags);
 };
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm> DisarmItemMagic;
 typedef BSTCreateFactoryManager<CombatObjectBase, 0xCAA> CombatObjectFactoryManager;
 
-void* AutoRegisterCreator<DisarmItemMagic, CombatObjectFactoryManager>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster(uint32_t a_flags)
+void* AutoRegisterCreator<DisarmItemMagic, CombatObjectFactoryManager>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic(uint32_t a_flags)
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
@@ -12636,10 +12636,10 @@ void* AutoRegisterCreator<DisarmItemMagic, CombatObjectFactoryManager>::AutoRegi
     }
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x14106ecb0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12704,10 +12704,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x14106ed00
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_7 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12772,10 +12772,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x14106ed50
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_8 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12840,10 +12840,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x14106eda0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_9 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12908,10 +12908,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x14106edf0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_10 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -12976,10 +12976,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x14106ee40
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_11 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13044,10 +13044,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x14106ee90
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_12 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13112,10 +13112,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x14106eee0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_13 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13180,10 +13180,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x14106ef30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_14 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13248,10 +13248,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x14106ef80
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_15 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13316,10 +13316,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x14106efd0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_16 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13384,10 +13384,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_16
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x14106f020
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_17 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13452,10 +13452,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_17
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x14106f070
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_18 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13520,10 +13520,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_18
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x14106f0c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_19 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13588,10 +13588,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_19
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x14106f110
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_20 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13656,10 +13656,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_20
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x14106f160
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_21 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13724,10 +13724,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_21
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x14106f1b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_22 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13792,10 +13792,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_22
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x14106f200
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_23 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13860,10 +13860,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_23
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14106f250
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_24 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13928,10 +13928,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_24
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x14106f2a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_25 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -13996,10 +13996,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_25
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x14106f2f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_26 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14064,10 +14064,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_26
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x14106f340
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_27 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14132,10 +14132,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_27
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x14106f390
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_28 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14200,10 +14200,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_28
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x14106f3e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_29 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14268,10 +14268,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_29
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x14106f430
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_30 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14336,10 +14336,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_30
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x14106f480
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_31 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14404,10 +14404,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_31
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x14106f4d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_32 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14472,10 +14472,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_32
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x14106f520
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_33 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14540,10 +14540,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_33
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x14106f570
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_34 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14608,10 +14608,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_34
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x14106f5c0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_35 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14676,10 +14676,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_35
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x14106f610
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_36 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14744,10 +14744,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_36
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x14106f660
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_37 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14812,10 +14812,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_37
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x14106f6b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_38 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14880,10 +14880,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_38
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x14106f700
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_39 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -14948,10 +14948,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_39
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x14106f750
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_40 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15016,10 +15016,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_40
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x14106f7a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_41 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15084,10 +15084,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_41
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x14106f7f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_42 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
@@ -15152,10 +15152,10 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMagicT<Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_42
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x14106f840
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_43 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
@@ -15186,10 +15186,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_43
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x14106f890
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_44 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15220,10 +15220,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_44
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x14106f8e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_45 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15240,11 +15240,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_2(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterStagger(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_2(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterStagger(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15254,10 +15254,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_45
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x14106f930
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_46 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15274,11 +15274,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_3(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_3(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15288,10 +15288,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_46
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x14106f980
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_47 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 class CombatObjectBase;
 
 template <class Object>
@@ -15309,7 +15309,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-IBSTCreator<CombatObjectBase>* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_4(IBSTCreator<CombatObjectBase>* creator,
+IBSTCreator<CombatObjectBase>* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(IBSTCreator<CombatObjectBase>* creator,
                                            uint32_t deletionFlags) {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (deletionFlags & 1) {
@@ -15319,10 +15319,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_scalar_deleting_dtor_CombatMa
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_47
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x14106f9d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_48 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15339,11 +15339,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_5(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_5(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15353,10 +15353,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_48
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x14106fa20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_49 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15373,11 +15373,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_6(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterArmor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_6(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterArmor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15387,10 +15387,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_49
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x14106fa70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_50 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15421,10 +15421,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_50
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x14106fac0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_51 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15455,21 +15455,21 @@ public:
 class CombatObjectCreator : public IBSTCreator<CombatObjectBase>
 {
 public:
-    CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_7(uint32_t flags);
+    CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the creator interface and frees the object when asked to.
-CombatObjectCreator* CombatObjectCreator::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_7(uint32_t flags)
+CombatObjectCreator* CombatObjectCreator::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon(uint32_t flags)
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_51
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x14106fb10
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_52 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15486,11 +15486,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_8(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterCloak(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_8(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterCloak(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15500,10 +15500,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_52
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x14106fb60
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_53 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15534,10 +15534,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_53
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x14106fbb0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_54 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15554,11 +15554,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_9(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterInvisibility(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_9(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterInvisibility(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15568,10 +15568,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_54
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x14106fc00
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_55 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
@@ -15602,10 +15602,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_55
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x14106fc50
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_56 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15636,10 +15636,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_56
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x14106fca0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_57 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15656,11 +15656,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_10(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_10(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15670,10 +15670,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_57
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x14106fcf0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_58 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15690,11 +15690,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_11(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_11(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15704,10 +15704,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_58
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x14106fd40
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_59 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15724,11 +15724,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_12(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_12(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15738,10 +15738,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_59
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x14106fd90
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_60 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
 class CombatObjectBase;
 struct MemoryManager;
 
@@ -15767,7 +15767,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_13(uint8_t deleteFlags)
+    IBSTCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -15779,10 +15779,10 @@ public:
 };
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_60
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x14106fde0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_61 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15813,10 +15813,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_61
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x14106fe30
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_62 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15847,10 +15847,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_62
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x14106fe80
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_63 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -15867,11 +15867,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_14(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_14(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -15881,10 +15881,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_63
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x14106fed0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_64 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
@@ -15915,10 +15915,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatInventoryItemMagicT_Com
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_64
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x14106ff20
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_65 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -15949,10 +15949,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterArmor_Scalar
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_65
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase
 
 // @f4 0x14106ff70
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_66 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T0.
@@ -15983,10 +15983,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterBoundItem_Sc
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_66
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase
 
 // @f4 0x14106ffc0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_67 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16003,11 +16003,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_15(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_15(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16017,10 +16017,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_67
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase
 
 // @f4 0x141070010
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_68 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -16051,10 +16051,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterCloak_Scalar
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_68
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase
 
 // @f4 0x141070060
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_69 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16071,11 +16071,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_16(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_16(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16085,10 +16085,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_69
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase
 
 // @f4 0x1410700b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_70 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -16119,10 +16119,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterInvisibility
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_70
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase
 
 // @f4 0x141070100
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_71 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16139,11 +16139,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_17(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterLight(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_17(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterLight(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16153,10 +16153,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_71
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase
 
 // @f4 0x141070150
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_72 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -16187,10 +16187,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterOffensive_Sc
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_72
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase
 
 // @f4 0x1410701a0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_73 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16207,11 +16207,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_18(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_18(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16221,10 +16221,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_73
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase
 
 // @f4 0x1410701f0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_74 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16241,11 +16241,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_19(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_19(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16255,10 +16255,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_74
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase
 
 // @f4 0x141070240
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_75 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
 struct MemoryManager;
 struct CombatObjectCreator
 {
@@ -16272,7 +16272,7 @@ extern const void* IBSTCreator_CombatObjectBase_vftable[];
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_20(CombatObjectCreator* creator, uint32_t flags)
+CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase(CombatObjectCreator* creator, uint32_t flags)
 {
     creator->vtable = IBSTCreator_CombatObjectBase_vftable;
     if (flags & 1)
@@ -16283,10 +16283,10 @@ CombatObjectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_75
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase
 
 // @f4 0x141070290
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_76 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16303,11 +16303,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_21(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_21(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16317,10 +16317,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_76
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase
 
 // @f4 0x1410702e0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_77 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -16351,11 +16351,11 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatMagicCasterStagger_Scal
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_77
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase
 
 // @f4 0x141070330
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_78 {
-// AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_22: deleting destructor of a creator for CombatObjectBase
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase {
+// AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase: deleting destructor of a creator for CombatObjectBase
 // objects. Unwinds to IBSTCreator<CombatObjectBase>, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
 
@@ -16387,10 +16387,10 @@ public:
 class CombatObjectBaseDerivedCreator : public IBSTCreator<CombatObjectBase>
 {
 public:
-    CombatObjectBaseDerivedCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_22(unsigned int a_flags);
+    CombatObjectBaseDerivedCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase(unsigned int a_flags);
 };
 
-CombatObjectBaseDerivedCreator* CombatObjectBaseDerivedCreator::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_22(unsigned int a_flags)
+CombatObjectBaseDerivedCreator* CombatObjectBaseDerivedCreator::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase(unsigned int a_flags)
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
@@ -16401,10 +16401,10 @@ CombatObjectBaseDerivedCreator* CombatObjectBaseDerivedCreator::AutoRegisterCrea
     }
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_78
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase
 
 // @f4 0x141070380
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_79 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterTargetEffect_CombatObjectBase {
 extern const unsigned char IBSTCreator_CombatObjectBase_vftable[]; // IBSTCreator<CombatObjectBase> vftable // src: RTTI
 extern unsigned char MemoryManager_Instance_cbuffer[];       // MemoryManager init buffer // src: PDB 1.10.155
 extern unsigned int MemoryManager_Instance_uiinitFence;          // MemoryManager init fence // src: PDB 1.10.155
@@ -16420,7 +16420,7 @@ struct CombatMagicCasterTargetEffectCreator {
 
 // Scalar deleting destructor of AutoRegisterCreator<CombatMagicCasterTargetEffect,
 // BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>. // src: PDB 1.10.155
-CombatMagicCasterTargetEffectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_23(CombatMagicCasterTargetEffectCreator* apCreator, unsigned char aFlags)
+CombatMagicCasterTargetEffectCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterTargetEffect_CombatObjectBase(CombatMagicCasterTargetEffectCreator* apCreator, unsigned char aFlags)
 {
     apCreator->vfptr = const_cast<void*>(static_cast<const void*>(IBSTCreator_CombatObjectBase_vftable));
     if (aFlags & 1) {
@@ -16430,10 +16430,10 @@ CombatMagicCasterTargetEffectCreator* AutoRegisterCreator_scalar_deleting_dtor_C
     }
     return apCreator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_79
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterTargetEffect_CombatObjectBase
 
 // @f4 0x1410703d0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_80 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16450,11 +16450,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_24(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_24(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16464,10 +16464,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCreator_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCaster_80
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase
 
 // @f4 0x141070420
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16484,11 +16484,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16498,10 +16498,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor
 
 // @f4 0x141070470
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16518,11 +16518,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_2(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_2(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16532,10 +16532,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
 // @f4 0x1410704c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_3 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16552,11 +16552,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_3(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_3(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16566,10 +16566,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_3
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
 // @f4 0x141070510
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_4 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16586,11 +16586,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_4(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_4(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16600,10 +16600,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_4
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak
 
 // @f4 0x141070560
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_5 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16620,11 +16620,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_5(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_5(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16634,10 +16634,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_5
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm
 
 // @f4 0x1410705b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_6 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16654,11 +16654,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_6(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_6(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16668,10 +16668,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_6
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
 // @f4 0x141070600
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_7 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16688,11 +16688,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_7(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_7(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16702,10 +16702,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_7
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x141070650
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_8 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16722,11 +16722,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_8(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_8(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16736,10 +16736,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_8
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive
 
 // @f4 0x1410706a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_9 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
 class CombatObjectBase;
 struct MemoryManager;
 
@@ -16765,7 +16765,7 @@ class IBSTCreator
 public:
     virtual ~IBSTCreator() {}
 
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_9(uint8_t deleteFlags)
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(uint8_t deleteFlags)
     {
         this->IBSTCreator::~IBSTCreator();
         if (deleteFlags & 1)
@@ -16777,10 +16777,10 @@ public:
 };
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_9
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
 // @f4 0x1410706f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_10 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16797,11 +16797,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_10(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_10(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16811,10 +16811,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_10
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate
 
 // @f4 0x141070740
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_11 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16831,11 +16831,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_11(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_11(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16845,10 +16845,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_11
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore
 
 // @f4 0x141070790
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_12 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16865,11 +16865,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_12(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_12(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16879,10 +16879,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_12
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript
 
 // @f4 0x1410707e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_13 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16916,21 +16916,21 @@ class CombatObjectCreator : public IBSTCreator<CombatObjectBase>
 public:
     CombatObjectBase* Create();
 
-    CombatObjectCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_13(uint32_t flags);
+    CombatObjectCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the creator interface and frees the object when asked to.
-CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_13(uint32_t flags)
+CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger(uint32_t flags)
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_13
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger
 
 // @f4 0x141070830
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_14 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16947,11 +16947,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_14(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_14(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16961,10 +16961,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_14
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon
 
 // @f4 0x141070880
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_15 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16981,11 +16981,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_15(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_15(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -16995,10 +16995,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_15
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
 // @f4 0x1410708d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_16 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17015,11 +17015,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_16(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_16(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17029,10 +17029,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_16
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard
 
 // @f4 0x141070920
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_17 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17049,11 +17049,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_17(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_17(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17063,10 +17063,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_17
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor
 
 // @f4 0x141070970
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_18 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17083,11 +17083,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_18(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_18(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17097,10 +17097,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_18
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
 // @f4 0x1410709c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_19 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17117,11 +17117,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_19(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_19(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17131,10 +17131,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_19
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
 // @f4 0x141070a10
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_20 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17151,11 +17151,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_20(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_20(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17165,10 +17165,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_20
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak
 
 // @f4 0x141070a60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_21 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17185,11 +17185,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_21(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_21(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17199,10 +17199,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_21
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
 // @f4 0x141070ab0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_22 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17219,11 +17219,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_22(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_22(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17233,10 +17233,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_22
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
 // @f4 0x141070b00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_23 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17253,11 +17253,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_23(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_23(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17267,10 +17267,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_23
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x141070b50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_24 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17287,11 +17287,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_24(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_24(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17301,10 +17301,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_24
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive
 
 // @f4 0x141070ba0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_25 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -17333,10 +17333,10 @@ IBSTCreator<CombatObjectBase>* CombatObjectBaseCreator_ScalarDeletingDestructor(
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_25
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
 // @f4 0x141070bf0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_26 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17353,11 +17353,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_25(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_25(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17367,10 +17367,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_26
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate
 
 // @f4 0x141070c40
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_27 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17387,11 +17387,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_26(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_26(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17401,10 +17401,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_27
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore
 
 // @f4 0x141070c90
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_28 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17421,11 +17421,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_27(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_27(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17435,10 +17435,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_28
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript
 
 // @f4 0x141070ce0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_29 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -17451,10 +17451,10 @@ struct CombatObjectCreator
 {
     const void* dispatch;
 
-    CombatObjectCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_28(uint8_t deletionFlags);
+    CombatObjectCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger(uint8_t deletionFlags);
 };
 
-CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_28(uint8_t deletionFlags)
+CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger(uint8_t deletionFlags)
 {
     dispatch = IBSTCreator_CombatObjectBase_vftable;
     if (deletionFlags & 1)
@@ -17465,10 +17465,10 @@ CombatObjectCreator* CombatObjectCreator::AutoRegisterFactory_scalar_deleting_dt
     }
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_29
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger
 
 // @f4 0x141070d30
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_30 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
 class CombatObjectBase;
 
 // Interface for factory creators producing objects of type T.
@@ -17486,7 +17486,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 // src: reasoned name (a combat-object creator scalar deleting destructor; the base IBSTCreator destructor is inline)
-IBSTCreator<CombatObjectBase>* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_29(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+IBSTCreator<CombatObjectBase>* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
@@ -17497,10 +17497,10 @@ IBSTCreator<CombatObjectBase>* AutoRegisterFactory_scalar_deleting_dtor_CombatMa
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_30
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon
 
 // @f4 0x141070d80
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_31 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17517,11 +17517,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_30(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_30(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17531,10 +17531,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_31
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
 // @f4 0x141070dd0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_32 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17551,11 +17551,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_31(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_31(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17565,10 +17565,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_32
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard
 
 // @f4 0x141070e20
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_33 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17585,11 +17585,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_32(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_32(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17599,10 +17599,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_33
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor
 
 // @f4 0x141070e70
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_34 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
 // IBSTCreator<CombatObjectBase>'s scalar deleting destructor: frees the creator on the engine heap when asked.
 // src: RTTI (??_7?$IBSTCreator@VCombatObjectBase@@@@6B@)
 
@@ -17629,10 +17629,10 @@ public:
 };
 
 template class IBSTCreator<CombatObjectBase>;
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_34
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
 // @f4 0x141070ec0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_35 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17649,11 +17649,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_33(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_33(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17663,10 +17663,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_35
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
 // @f4 0x141070f10
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_36 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17683,11 +17683,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_34(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_34(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17697,10 +17697,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_36
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak
 
 // @f4 0x141070f60
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_37 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17717,11 +17717,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_35(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_35(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17731,10 +17731,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_37
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm
 
 // @f4 0x141070fb0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_38 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17751,11 +17751,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_36(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_36(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17765,10 +17765,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_38
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
 // @f4 0x141071000
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_39 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17785,11 +17785,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_37(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_37(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17799,10 +17799,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_39
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight
 
 // @f4 0x141071050
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_40 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17819,11 +17819,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_38(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_38(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17833,10 +17833,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_40
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
 // @f4 0x1410710a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_41 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
 // Deleting destructor of the auto-registering combat object factory for paralysis scrolls: resets the object to the
 // creator interface and frees it when asked to.  src: RTTI (class names)
 
@@ -17887,10 +17887,10 @@ public:
 template AutoRegisterFactory<
 	BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>,
 	BSTCreateFactoryManager<uint32_t, CombatObjectBase, 0x200> >::AutoRegisterFactory();
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_41
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
 // @f4 0x1410710f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_42 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17907,11 +17907,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_39(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_39(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17921,10 +17921,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_42
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate
 
 // @f4 0x141071140
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_43 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17941,11 +17941,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_40(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_40(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17955,10 +17955,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_43
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore
 
 // @f4 0x141071190
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_44 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -17975,11 +17975,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_41(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_41(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -17989,10 +17989,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_44
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript
 
 // @f4 0x1410711e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_45 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18009,11 +18009,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_42(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_42(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18023,10 +18023,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_45
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger
 
 // @f4 0x141071230
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_46 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18043,11 +18043,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_43(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_43(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18057,10 +18057,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_46
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon
 
 // @f4 0x141071280
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_47 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18077,11 +18077,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_44(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_44(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18091,10 +18091,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_47
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
 // @f4 0x1410712d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_48 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18111,11 +18111,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_45(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_45(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18125,10 +18125,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_48
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard
 
 // @f4 0x141071320
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_49 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18145,11 +18145,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_46(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_46(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18159,10 +18159,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_49
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor
 
 // @f4 0x141071370
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_50 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18179,11 +18179,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_47(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_47(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18193,10 +18193,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_50
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
 // @f4 0x1410713c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_51 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
 extern const void* IBSTCreator_CombatObjectBase_vftable[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer;
@@ -18213,10 +18213,10 @@ void* DeleteCombatObjectCreator(void* creator, unsigned int flags)
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_51
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x141071410
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_52 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18233,11 +18233,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_48(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_48(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18247,10 +18247,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_52
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak
 
 // @f4 0x141071460
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_53 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18267,11 +18267,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_49(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_49(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18281,10 +18281,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_53
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm
 
 // @f4 0x1410714b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_54 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18301,11 +18301,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_50(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_50(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18315,10 +18315,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_54
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
 // @f4 0x141071500
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_55 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18335,11 +18335,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_51(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_51(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18349,10 +18349,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_55
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight
 
 // @f4 0x141071550
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_56 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18369,11 +18369,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_52(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_52(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18383,10 +18383,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_56
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive
 
 // @f4 0x1410715a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_57 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18403,11 +18403,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_53(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_53(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18417,10 +18417,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_57
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
 // @f4 0x1410715f0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_58 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18437,11 +18437,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_54(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_54(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18451,10 +18451,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_58
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate
 
 // @f4 0x141071640
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_59 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18471,11 +18471,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_55(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_55(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18485,10 +18485,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_59
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore
 
 // @f4 0x141071690
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_60 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18505,11 +18505,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_56(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_56(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18519,10 +18519,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_60
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript
 
 // @f4 0x1410716e0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_61 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18539,11 +18539,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_57(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_57(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18553,10 +18553,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_61
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger
 
 // @f4 0x141071730
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_62 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18573,11 +18573,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_58(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_58(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18587,10 +18587,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_62
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon
 
 // @f4 0x141071780
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_63 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18607,11 +18607,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_59(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_59(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18621,10 +18621,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_63
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect
 
 // @f4 0x1410717d0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_64 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -18639,11 +18639,11 @@ class IBSTCreator
 {
 public:
     virtual ~IBSTCreator() {}
-    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_60(uint32_t deletionFlags);
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard(uint32_t deletionFlags);
 };
 
 template <>
-IBSTCreator<CombatObjectBase>* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_60(uint32_t deletionFlags)
+IBSTCreator<CombatObjectBase>* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard(uint32_t deletionFlags)
 {
     this->IBSTCreator::~IBSTCreator();
     if (deletionFlags & 1)
@@ -18654,10 +18654,10 @@ IBSTCreator<CombatObjectBase>* IBSTCreator<CombatObjectBase>::AutoRegisterFactor
     }
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_64
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard
 
 // @f4 0x141071820
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_65 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18674,11 +18674,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_61(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_61(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18688,10 +18688,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_65
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase
 
 // @f4 0x141071870
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_66 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18708,11 +18708,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_62(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_62(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18722,10 +18722,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_66
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase
 
 // @f4 0x1410718c0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_67 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18742,11 +18742,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_63(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_63(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18756,10 +18756,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_67
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase
 
 // @f4 0x141071910
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_68 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18776,11 +18776,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_64(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_64(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18790,10 +18790,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_68
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase
 
 // @f4 0x141071960
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_69 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18810,11 +18810,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_65(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_65(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18824,10 +18824,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_69
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase
 
 // @f4 0x1410719b0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_70 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18844,11 +18844,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_66(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_66(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18858,10 +18858,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_70
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase
 
 // @f4 0x141071a00
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_71 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18878,11 +18878,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_67(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_67(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18892,10 +18892,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_71
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase
 
 // @f4 0x141071a50
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_72 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase {
 class CombatObjectBase;
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -18924,21 +18924,21 @@ IBSTCreator<T>::IBSTCreator(uint8_t flags) throw()
 }
 
 // Stand-in for the creator object (Q5 flagged until include/ has the class).
-class Creator141071a50 {
+class LocalCreator {
 public:
-    void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_68(uint8_t flags);
+    void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase(uint8_t flags);
 };
 
-void* Creator141071a50::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_68(uint8_t flags)
+void* LocalCreator::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase(uint8_t flags)
 {
     __assume(this != 0);
     new (this) IBSTCreator<CombatObjectBase>(flags);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_72
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase
 
 // @f4 0x141071aa0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_73 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18955,11 +18955,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_69(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_69(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -18969,10 +18969,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_73
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase
 
 // @f4 0x141071af0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_74 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -18989,11 +18989,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_70(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_70(unsigned int flags)
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -19003,4 +19003,4 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCaster_74
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase

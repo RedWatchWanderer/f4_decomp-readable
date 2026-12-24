@@ -527,7 +527,7 @@ struct SubgraphIdentifier
     unsigned __int64 ulIdentifier;
 };
 
-void SubgraphIdentifier_ctor_void(SubgraphIdentifier* pSubgraph);
+void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* pSubgraph);
 
 namespace InteractionUtils
 {
@@ -855,17 +855,17 @@ extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* apAVObjectIn)
 extern bool TESObjectREFR_IsSpline(const TESObjectREFR* self);
 extern BGSKeyword* PowerArmor_GetFurnitureKeyword();
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContextScope
 {
     unsigned previous;
-    explicit MemoryContextScope(unsigned context) : previous(etMemContextS_2)
+    explicit MemoryContextScope(unsigned context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
     ~MemoryContextScope()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 struct WorldReadLock
@@ -1160,7 +1160,7 @@ BSContainer::ForEachResult CollectMarkerDataFunctor::operator()(unsigned int aiI
         markerAnimXForm.m_Rotate.ToEulerAnglesZXY(fangleZ, fangleX, fangleY);
 
         InteractionUtils::EntryPoint entry;
-        SubgraphIdentifier_ctor_void(&entry.SubGraphID);
+        SubgraphIdentifier_ctor_BSSubGraphDataTypes(&entry.SubGraphID);
         entry.Position = markerAnimXForm.m_Translate;
         entry.fRotation = fangleZ;
         entry.pIdle = &markerData[i].rIdleToPlay;

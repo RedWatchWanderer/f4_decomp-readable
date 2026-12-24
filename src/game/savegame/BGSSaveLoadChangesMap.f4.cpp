@@ -103,14 +103,14 @@ struct LockedTable {
     uint8_t lock[8];            // 0x30
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
 static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -165,7 +165,7 @@ struct LockedTable {
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-bool BSTScatterTableBase_GetAtImpl_BGSSaveLoadChangesMap(void* inner, uint32_t* key, SlotValue* value);
+bool BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(void* inner, uint32_t* key, SlotValue* value);
 
 struct ReadGuard {
     void* lock;
@@ -176,7 +176,7 @@ struct ReadGuard {
 bool BGSSaveLoadChangesMap_GetChanges(LockedTable* table, uint32_t key, SlotValue* value)
 {
     ReadGuard guard(table->lock);
-    return BSTScatterTableBase_GetAtImpl_BGSSaveLoadChangesMap(table->inner, &key, value);
+    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(table->inner, &key, value);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChanges
 
@@ -208,7 +208,7 @@ struct LockedTable {
     uint64_t lock;              // 0x30
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -217,7 +217,7 @@ static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
 
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -288,14 +288,14 @@ struct LockedTable {
     uint8_t lock[8];            // 0x30
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
 static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -366,14 +366,14 @@ struct LockedTable {
     uint8_t lock[8];            // 0x30
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
 static inline bool Find(LockedTable* table, uint32_t key, SlotValue* value)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
 
     Slot* found = 0;
     if (table->slots) {
@@ -422,12 +422,12 @@ class BSTHashMap;
 template <class T0, class T1>
 struct BSTDefaultScatterTable;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class AutoMemContext {
 public:
-    AutoMemContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    AutoMemContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
     uint32_t previous;
 };
@@ -871,17 +871,17 @@ class BSReadWriteLock;
 class MemoryManager;
 class TESDataHandler;
 extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *self);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int & aiCRC, unsigned int auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_2(unsigned int & aiCRC, unsigned int auiData, unsigned int aInitialValue);
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *self, unsigned int aiFormID);
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadChangesMap(void *self, void * apTable, unsigned int auiHashValue, unsigned int const & arKey, void * arFunctor);
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(void *self, void * apTable, unsigned int auiHashValue, unsigned int const & arKey, void * arFunctor);
 extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
 extern void MemoryManager_Deallocate(MemoryManager *self, void * apMem, bool abAlignmentRequired);
-extern bool BSTScatterTableKernel_SetAt_BGSSaveLoadChangesMap(void *self, void * apTable, unsigned int auiHashValue, unsigned int const & aKey, class BGSFormChanges const & aValue, void * arPreviousValueHandler);
-extern void BSTScatterTableBase_Rehash_BGSSaveLoadChangesMap(void *self);
+extern bool BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(void *self, void * apTable, unsigned int auiHashValue, unsigned int const & aKey, class BGSFormChanges const & aValue, void * arPreviousValueHandler);
+extern void BSTScatterTableBase_Rehash_uint_BGSFormChanges(void *self);
 extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock *self);
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 struct ScopedWriteLock {
     BSReadWriteLock* lock;
@@ -906,7 +906,7 @@ struct FormChangeTable {
 
     static unsigned Hash(unsigned key) {
         unsigned crc;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
+        BSCRC32_GenerateCRC_2(crc, key, 0);
         return crc;
     }
     bool Find(unsigned key, BGSFormChanges& value) const {
@@ -927,8 +927,8 @@ struct FormChangeTable {
     }
     void SetAt(unsigned hash, const unsigned& key, const BGSFormChanges& value) {
         struct NoOpPreviousValueFunctor {} handler;
-        while (!BSTScatterTableKernel_SetAt_BGSSaveLoadChangesMap(this, entries, hash, key, value, &handler))
-            BSTScatterTableBase_Rehash_BGSSaveLoadChangesMap(this);
+        while (!BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor(this, entries, hash, key, value, &handler))
+            BSTScatterTableBase_Rehash_uint_BGSFormChanges(this);
     }
 };
 
@@ -950,11 +950,11 @@ bool BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned aiFormID, BGSChangeFlags 
     FormChangeTable &map = table;
     if (map.Find(key, changes) && !changes.pUnloadedFormBuffer) {
         changes.iChangeFlags.flags &= ~aiChangeFlags.flags;
-        if (!changes.iChangeFlags.flags && !TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, key)) {
+        if (!changes.iChangeFlags.flags && !TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, key)) {
             removed = true;
             unsigned hash = FormChangeTable::Hash(key);
             BGSFormChanges *extract = &changes;
-            if (BSTScatterTableKernel_ConditionalRemoveAt_BGSSaveLoadChangesMap(&map, map.entries, hash, aiFormID, &extract)) {
+            if (BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchExtractValueFunctor(&map, map.entries, hash, aiFormID, &extract)) {
                 void *buffer = changes.pUnloadedFormBuffer;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -970,7 +970,7 @@ bool BGSSaveLoadChangesMap::RemoveChangeFlags(unsigned aiFormID, BGSChangeFlags 
 }   // namespace ns_BGSSaveLoadChangesMap_RemoveChangeFlags
 
 // @f4 0x140cd8f10
-namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadChangesMap {
+namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor {
 typedef uint32_t ScatterKey;
 
 struct ScatterSubVal {
@@ -995,8 +995,8 @@ struct ScatterEntry {
 };
 
 extern "C" {
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSSaveLoadChangesMap(void* table, ScatterEntry* entries);
-    void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, ScatterKey key, uint32_t seed);
+    ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(void* table, ScatterEntry* entries);
+    void BSCRC32_GenerateCRC_2(uint32_t* outHash, ScatterKey key, uint32_t seed);
 }
 
 struct ScatterTable {
@@ -1035,10 +1035,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
             if (found) {
                 inserted = true;
             } else {
-                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_BGSSaveLoadChangesMap(this, entries);
+                ScatterEntry* spare = BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(this, entries);
                 if (spare) {
                     uint32_t homeHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&homeHash, slot->key, 0);
+                    BSCRC32_GenerateCRC_2(&homeHash, slot->key, 0);
                     ScatterEntry* home = &entries[(capacity - 1) & homeHash];
                     if (slot == home) {
                         new (spare) ScatterEntry(key, val, slot->next);
@@ -1059,4 +1059,4 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
     }
     return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSSaveLoadChangesMap
+}   // namespace ns_BSTScatterTableKernel_SetAt_BGSFormChanges_NoOpPreviousValueFunctor

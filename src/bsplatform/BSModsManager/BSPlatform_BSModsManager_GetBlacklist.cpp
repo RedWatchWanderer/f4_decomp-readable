@@ -64,10 +64,10 @@ namespace BSPlatform {
 
 enum BNetResult { kBNetResult_OK = 0 };
 
-typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> Fn_142582560;
+typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>&)> LocalFn;
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142582560 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 
 namespace BSPlatform {
 

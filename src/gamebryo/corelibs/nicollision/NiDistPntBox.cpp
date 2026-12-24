@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x141bfc9c0
-namespace ns_NiSqrDistance_Compute_NiPoint3_NiBox_float_float_float {
+namespace ns_NiSqrDistance_Compute_NiPoint3_NiBox {
 class NiBox {
 public:
     NiPoint3 m_kCenter;
@@ -66,4 +66,4 @@ float NiSqrDistance::Compute(const NiPoint3& kPoint, const NiBox& kBox, float& f
     fBoxParam2 = p2;
     return fSqrDistance;
 }
-}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiBox_float_float_float
+}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiBox

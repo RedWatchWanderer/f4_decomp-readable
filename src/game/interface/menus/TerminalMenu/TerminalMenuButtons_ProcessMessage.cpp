@@ -62,7 +62,7 @@ public:
 }
 }
 
-extern const char string_2[1];
+extern const char str_empty[1];
 
 class DynamicMemoryManagementPol
 {
@@ -87,7 +87,7 @@ public:
 
     __declspec(noalias) bool Set(const T* apString, unsigned __int64 auiLength);
     __declspec(noalias) int SPrintF(const T* apFormat, ...);
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
 
     T* pString;
     uint16_t sLen;

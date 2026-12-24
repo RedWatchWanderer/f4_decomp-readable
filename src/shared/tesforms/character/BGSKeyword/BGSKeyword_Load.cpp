@@ -49,11 +49,11 @@ class Items {
 };
 } // namespace Template
 } // namespace BGSMod
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class BGSKeyword : public TESForm {
   public:
@@ -84,17 +84,17 @@ typedef BSTArray<BGSKeyword *, BSTArrayHeapAllocator> KeywordArray;
 extern KeywordArray BGSKeyword_pTypedKeywordsA[];
 // The last reference is passed to SetAt but never read on replacement.
 struct NoOpPreviousValueFunctor {};
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void BSTScatterTableBase_Rehash_BGSKeyword(RuleMap *);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
+extern void BSTScatterTableBase_Rehash_BGSAttractionRule(RuleMap *);
 extern void TESForm_LoadForm(TESForm *, TESFile *);
 extern void TESForm_LoadVMData(const TESForm *, TESFile *);
 extern void TESForm_LoadSoundTagComponent(TESForm *, TESFile *);
 extern void TESForm_SetInGameFormFlags(TESForm *, unsigned short, bool);
 // The free slot belongs to the same table and receives the displaced entry.
-extern RuleEntry *BSTScatterTableKernel_GetNewEntry_BGSKeyword(RuleMap *, RuleEntry *);
+extern RuleEntry *BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(RuleMap *, RuleEntry *);
 
 // @f4-second-body 0x1405695f0
-bool BSTScatterTableKernel_SetAt_BGSKeyword(RuleMap *self, RuleEntry *apTable, unsigned auiHashValue, const BGSKeyword *const &aKey,
+bool BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(RuleMap *self, RuleEntry *apTable, unsigned auiHashValue, const BGSKeyword *const &aKey,
                    BGSAttractionRule *const &aValue, NoOpPreviousValueFunctor &arPreviousValueHandler) {
     bool result = false;
     if (apTable) {
@@ -114,10 +114,10 @@ bool BSTScatterTableKernel_SetAt_BGSKeyword(RuleMap *self, RuleEntry *apTable, u
                 current = current->next;
             } while (current != self->sentinel);
             if (!result) {
-                RuleEntry *available = BSTScatterTableKernel_GetNewEntry_BGSKeyword(self, apTable);
+                RuleEntry *available = BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(self, apTable);
                 if (available) {
                     unsigned hash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(slot->key), 0);
+                    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(slot->key), 0);
                     RuleEntry *head = &apTable[(self->capacity - 1) & size_t(hash)];
                     if (slot == head) {
                         available->Set(aKey, aValue, slot->next);
@@ -153,7 +153,7 @@ static __forceinline unsigned AppendKeyword(KeywordArray &arArray, BGSKeyword *c
 }
 
 // @f4-second-body 0x1405690e0
-unsigned AddUnique_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(KeywordArray &arArray, BGSKeyword *const &arValue) {
+unsigned AddUnique_BGSKeyword_BSTArrayHeapAllocator(KeywordArray &arArray, BGSKeyword *const &arValue) {
     unsigned index = FindKeyword(arArray, arValue);
     if (index == -1) {
         index = AppendKeyword(arArray, arValue);
@@ -189,10 +189,10 @@ bool BGSKeyword::Load(TESFile *apFile) {
             RuleMap &map = KeywordToRuleMap_at_8;
             NoOpPreviousValueFunctor previous;
             unsigned hash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+            BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
             unsigned keyHash = hash;
-            while (!BSTScatterTableKernel_SetAt_BGSKeyword(&map, map.entries, keyHash, key, pformIDAsRule, previous))
-                BSTScatterTableBase_Rehash_BGSKeyword(&map);
+            while (!BSTScatterTableKernel_SetAt_BGSKeyword_BGSAttractionRule_NoOpPreviousValueFunctor(&map, map.entries, keyHash, key, pformIDAsRule, previous))
+                BSTScatterTableBase_Rehash_BGSAttractionRule(&map);
             break;
         }
         case kTNAM: {
@@ -202,7 +202,7 @@ bool BGSKeyword::Load(TESFile *apFile) {
                 if (etype == 10)
                     TESForm_SetInGameFormFlags(this, 32, true);
                 BGSKeyword *ptemp = this;
-                AddUnique_BGSKeyword_BSTArrayHeapAllocator_BGSKeyword(BGSKeyword_pTypedKeywordsA[etype], ptemp);
+                AddUnique_BGSKeyword_BSTArrayHeapAllocator(BGSKeyword_pTypedKeywordsA[etype], ptemp);
             }
             break;
         }

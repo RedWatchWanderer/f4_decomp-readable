@@ -8,7 +8,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(std::string *, size_t, size_t);
-extern const char string_1041[];
+extern const char str_x_2[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
 
@@ -53,7 +53,7 @@ void ControlMap::ParseInputKey(const char *apKeys, KeyArray &arKeys, INPUT_DEVIC
       keys = keys.substr(pos + 1);
     else
       keys.clear();
-    sscanf_s(token.c_str(), string_1041, &value);
+    sscanf_s(token.c_str(), str_x_2, &value);
     KeyFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = &arKeys.allocator;

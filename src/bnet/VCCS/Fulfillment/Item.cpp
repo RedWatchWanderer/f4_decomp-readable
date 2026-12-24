@@ -32,7 +32,7 @@ struct Sub {
     }
 };
 
-struct S14268c140 {
+struct LocalS {
     uint64_t pad0;
     Buf buf;
     uint8_t pad20[0x18];
@@ -40,10 +40,10 @@ struct S14268c140 {
     uint8_t pad39[0x257];
     uint8_t flag;
 
-    ~S14268c140();
+    ~LocalS();
 };
 
-S14268c140::~S14268c140() {
+LocalS::~LocalS() {
     if (flag) {
         flag = 0;
     }
@@ -65,7 +65,7 @@ struct CharBlock
 
 struct DynFixedString;
 
-void bnet_impl_detail_FixedString_Append_28(DynFixedString* str, const char* text, size_t length);
+void bnet_impl_detail_FixedString_Append_16_0(DynFixedString* str, const char* text, size_t length);
 
 struct DynFixedString {
     CharBlock m_data;
@@ -78,7 +78,7 @@ struct DynFixedString {
         const char* src = (other.m_data.pEnd == other.m_data.pFirst)
             ? other.m_inline
             : other.m_data.pFirst;
-        bnet_impl_detail_FixedString_Append_28(this, src, other.m_length);
+        bnet_impl_detail_FixedString_Append_16_0(this, src, other.m_length);
     }
     ~DynFixedString();
 };
@@ -163,7 +163,7 @@ struct Object3
 };
 
 void bnet_VCCS_Fulfillment_Details_operator_assign_2(void*, void*);
-void bnet_impl_detail_FixedString_Append_28(Object3*, void*, void*);
+void bnet_impl_detail_FixedString_Append_16_0(Object3*, void*, void*);
 
 void* bnet_VCCS_Fulfillment_Item_operator_assign(Object2* apArg1, Object* apArg2)
 {
@@ -177,7 +177,7 @@ void* bnet_VCCS_Fulfillment_Item_operator_assign(Object2* apArg1, Object* apArg2
     {
         value3 = &apArg2->m28;
     }
-    bnet_impl_detail_FixedString_Append_28(sub, value3, apArg2->m20);
+    bnet_impl_detail_FixedString_Append_16_0(sub, value3, apArg2->m20);
     bnet_VCCS_Fulfillment_Details_operator_assign_2(&apArg1->m38, &apArg2->m38);
     apArg1->m278 = apArg2->m278;
     (&apArg1->m280)[0] = apArg2->m280;

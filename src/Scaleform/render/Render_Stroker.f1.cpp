@@ -4,7 +4,7 @@
 #include <math.h>
 
 // @f4 0x1423856c0
-namespace ns_Scaleform_Alg_QuickSortSliced_Render_Stroker {
+namespace ns_Scaleform_Alg_QuickSortSliced_StrokeSorter {
 namespace Scaleform {
 namespace Alg {
 struct SortedPathType {
@@ -119,7 +119,7 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_Render_Stroker
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_StrokeSorter
 
 // @f4 0x142386ad0
 namespace ns_Scaleform_Render_StrokeSorter_GenerateDashes {

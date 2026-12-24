@@ -10,7 +10,7 @@
 #include "NiPoint3.h"
 
 // @f4 0x140e20ea0
-namespace ns_lambda_3917b636_operator_call_ActorMediator {
+namespace ns_ActorMediator_lambda_3917b636_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -21,29 +21,29 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_3917b636_operator_call_ActorMediator(HandleOwner* owner, void** handle)
+bool ActorMediator_lambda_3917b636_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_ActorMediator
+}   // namespace ns_ActorMediator_lambda_3917b636_operator_call
 
 // @f4 0x140e20ef0
-namespace ns_lambda_4b841932_operator_call_ActorMediator {
+namespace ns_ActorMediator_lambda_4b841932_operator_call {
 // Model database singleton pointer.
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_4;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // Force-loads a resource entry through the model database.  // src: PDB 1.10.155
-extern void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* database, void* entry);
+extern void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* database, void* entry);
 
 struct ResourceEntryControl {
     volatile unsigned int Value;
@@ -55,19 +55,19 @@ struct ModelResourceEntry {
 };
 
 // Lambda closure that force-loads eligible model entries (ActorMediator).  // src: PDB 1.10.155
-char lambda_4b841932_operator_call_ActorMediator(void* aHandle, ModelResourceEntry** aEntry)
+char ActorMediator_lambda_4b841932_operator_call(void* aHandle, ModelResourceEntry** aEntry)
 {
     ModelResourceEntry* entry = *aEntry;
-    unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_4;
+    unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     unsigned int state = entry->Ctrl.Value & 0x70000000u;
     state += 0xF0000000u;
     if ((state & 0xEFFFFFFFu) == 0) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((void*)(instance + 0x100), entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB((void*)(instance + 0x100), entry);
         (void)entry->Ctrl.Value;
     }
     return 1;
 }
-}   // namespace ns_lambda_4b841932_operator_call_ActorMediator
+}   // namespace ns_ActorMediator_lambda_4b841932_operator_call
 
 // @f4 0x140e20f40
 namespace ns_ActorMediator_ctor {
@@ -81,15 +81,15 @@ struct ActorMediator
     uint64_t unk10;
 };
 
-extern ActorMediator* BSTSingletonSDMBase_pinstanceS_287;
+extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 ActorMediator* ActorMediator_ctor(ActorMediator* object)
 {
     ActorMediator* self = (ActorMediator*)((uint8_t*)object + 8);
     if (self != 0)
-        BSTSingletonSDMBase_pinstanceS_287 = (ActorMediator*)((uint8_t*)self - 8);
+        BSTSingletonSDMBase_pinstanceS_ActorMediator = (ActorMediator*)((uint8_t*)self - 8);
     else
-        BSTSingletonSDMBase_pinstanceS_287 = 0;
+        BSTSingletonSDMBase_pinstanceS_ActorMediator = 0;
     object->unk10 = 0;
     object->vtable = ActorMediator_vftable;
     return object;
@@ -105,13 +105,13 @@ struct Object
 	void** pVtable;
 };
 
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_287;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorMediator;
 extern void* BSTEventSink_BSAnimationGraphEvent_vftable[];
 
 void ActorMediator_dtor(Object* apThis)
 {
 	apThis->pVtable = BSTEventSink_BSAnimationGraphEvent_vftable;
-	BSTSingletonSDMBase_pinstanceS_287 = 0;
+	BSTSingletonSDMBase_pinstanceS_ActorMediator = 0;
 }
 }   // namespace ns_ActorMediator_dtor
 
@@ -213,7 +213,7 @@ class BGSSynchronizedAnimationManager {
 public:
     bool InspectAction(BGSActionData&);
 };
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 class ActorMediator {
     bool DoActionGetEvent(BGSActionData&);
 };
@@ -229,7 +229,7 @@ bool ActorMediator::DoActionGetEvent(BGSActionData& action)
             success = false;
         else if (success && !ActorStateManager::TestInterpretedAction(action))
             success = false;
-        success &= BSTSingletonSDMBase_pinstanceS_73->InspectAction(action);
+        success &= BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->InspectAction(action);
     }
     return success;
 }
@@ -289,8 +289,8 @@ namespace ActorStateManager
     void SetStatesAfterAction(BGSActionData& arData, bool abSucceeded);
 }
 
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
-extern AnimationGraph* BSTSingletonSDMBase_pinstanceS_296;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+extern AnimationGraph* BSTSingletonSDMBase_pinstanceS_AnimationGraph;
 
 class ActorMediator
 {
@@ -305,13 +305,13 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
         bRunAgain = arData.kOutput.eSequenceType == 2;
 
     bool bSynchronized = false;
-    bool bResult = BSTSingletonSDMBase_pinstanceS_73->EvaluateAction(arData, bSynchronized);
+    bool bResult = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->EvaluateAction(arData, bSynchronized);
     ActorStateManager::SetStatesBeforeAction(arData);
     if (bResult)
-        bResult = BSTSingletonSDMBase_pinstanceS_296->ProcessEvent(arData);
+        bResult = BSTSingletonSDMBase_pinstanceS_AnimationGraph->ProcessEvent(arData);
     ActorStateManager::SetStatesAfterAction(arData, bResult);
     if (bSynchronized)
-        BSTSingletonSDMBase_pinstanceS_73->PostEvaluateAction(arData, bResult);
+        BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->PostEvaluateAction(arData, bResult);
 
     if (bRunAgain)
     {
@@ -324,33 +324,33 @@ bool ActorMediator::DoActionRunEvent(BGSActionData& arData)
 }   // namespace ns_ActorMediator_DoActionRunEvent
 
 // @f4 0x140e21280
-namespace ns_lambda_1e4f6a86_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorMediator_lambda_1e4f6a86_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_1e4f6a86_operator_call(unsigned int* apValue, void** appObject)
+bool ActorMediator_lambda_1e4f6a86_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_1e4f6a86_operator_call
+}   // namespace ns_ActorMediator_lambda_1e4f6a86_operator_call
 
 // @f4 0x140e21300
-namespace ns_lambda_a2de5a3f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ActorMediator_lambda_a2de5a3f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a2de5a3f_operator_call(unsigned int* apValue, void** appObject)
+bool ActorMediator_lambda_a2de5a3f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a2de5a3f_operator_call
+}   // namespace ns_ActorMediator_lambda_a2de5a3f_operator_call
 
 // @f4 0x140e21390
-namespace ns_lambda_e38a322b_operator_call {
+namespace ns_ActorMediator_lambda_e38a322b_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -358,26 +358,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e38a322b_operator_call(void* context, ManagedObject* const& object)
+bool ActorMediator_lambda_e38a322b_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e38a322b_operator_call
+}   // namespace ns_ActorMediator_lambda_e38a322b_operator_call
 
 // @f4 0x140e213e0
-namespace ns_lambda_e38a322b_helper_func_cdecl {
+namespace ns_ActorMediator_lambda_e38a322b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -385,48 +385,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_e38a322b_helper_func_cdecl(ManagedObject* const& object)
+bool ActorMediator_lambda_e38a322b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_e38a322b_helper_func_cdecl
+}   // namespace ns_ActorMediator_lambda_e38a322b_helper_func_cdecl
 
 // @f4 0x140e21460
-namespace ns_lambda_7b8d9b5c_operator_call {
+namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_7b8d9b5c_operator_call(void*, void** handle)
+bool ActorMediator_lambda_7b8d9b5c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_7b8d9b5c_operator_call
+}   // namespace ns_ActorMediator_lambda_7b8d9b5c_operator_call
 
 // @f4 0x140e21480
-namespace ns_lambda_7b8d9b5c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ActorMediator_lambda_7b8d9b5c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_7b8d9b5c_helper_func_cdecl(void* apArg)
+bool ActorMediator_lambda_7b8d9b5c_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_7b8d9b5c_helper_func_cdecl
+}   // namespace ns_ActorMediator_lambda_7b8d9b5c_helper_func_cdecl
 
 // @f4 0x140e21550
 namespace ns_ActorMediator_scalar_deleting_dtor {
@@ -447,12 +447,12 @@ public:
     virtual int ProcessEvent(const Event* event, void* source) = 0;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_287;     // the singleton pointer
+extern void* BSTSingletonSDMBase_pinstanceS_ActorMediator;     // the singleton pointer
 
 // Clears the singleton pointer when the instance goes away.
 struct Singleton
 {
-    ~Singleton() { BSTSingletonSDMBase_pinstanceS_287 = 0; }
+    ~Singleton() { BSTSingletonSDMBase_pinstanceS_ActorMediator = 0; }
 };
 
 // src: RTTI (ActorMediator, slot 0)
@@ -480,75 +480,75 @@ void* ActorMediator::ActorMediator_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_ActorMediator_scalar_deleting_dtor
 
 // @f4 0x142aa7670
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator
 
 // @f4 0x142aa7680
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator
 
 // @f4 0x142aa7690
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator
 
 // @f4 0x142aa76a0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMediator {
 extern unsigned char EmptyIdentifierSC_ActorMediator[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ActorMediator()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ActorMediator, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ActorMediator, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorMediator
 
 // @f4 0x142bdf100
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorMediator
 
 // @f4 0x142bdf110
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorMediator
 
 // @f4 0x142bdf120
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorMediator_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorMediator

@@ -135,7 +135,7 @@ struct List {
     Node* head;
 };
 
-List* std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI(List* list, void* payload);
+List* std_unique_ptr_operator_assign_InitActionI_unique_ptr(List* list, void* payload);
 List* InitActionI_ForEach_lambda_660a9935(Node* head, Node*** where);
 
 void InitActionI_Remove(List* self, Node* node)
@@ -143,7 +143,7 @@ void InitActionI_Remove(List* self, Node* node)
     Node* head = self->head;
     if (head && node) {
         if (node == head) {
-            std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI(self, node->payload);
+            std_unique_ptr_operator_assign_InitActionI_unique_ptr(self, node->payload);
         } else {
             Node** p = &node;
             InitActionI_ForEach_lambda_660a9935(head, &p);
@@ -297,10 +297,10 @@ void ExtraInitActions_Prepend(Self* self, Obj** a2)
 namespace ns_ExtraInitActions_Remove {
 struct InitActionI;
 void InitActionI_ForEach_lambda_660a9935(InitActionI*, void*);
-void std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI(void*, void*);
+void std_unique_ptr_operator_assign_InitActionI_unique_ptr(void*, void*);
 struct UniquePtr {
     InitActionI* p;
-    UniquePtr& operator=(UniquePtr&& o) { std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI(this, &o); return *this; }
+    UniquePtr& operator=(UniquePtr&& o) { std_unique_ptr_operator_assign_InitActionI_unique_ptr(this, &o); return *this; }
 };
 struct InitActionI { uint64_t pad; UniquePtr upNext; void ForEach(void* fn) { InitActionI_ForEach_lambda_660a9935(this, fn); } };
 struct ExtraInitActions { uint8_t pad[0x18]; UniquePtr upHead; bool Remove(InitActionI*); };
@@ -698,40 +698,40 @@ void ExtraInitActions::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }   // namespace ns_ExtraInitActions_LoadGame
 
 // @f4 0x1400450a0
-namespace ns_lambda_71855aa1_operator_call {
-bool lambda_71855aa1_operator_call(void* a, void* b) {
+namespace ns_ExtraInitActions_lambda_71855aa1_operator_call {
+bool ExtraInitActions_lambda_71855aa1_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
     void* arg = *(void**)a;
     ((void(*)(void*, void*))vt[1])(self, arg);
     return true;
 }
-}   // namespace ns_lambda_71855aa1_operator_call
+}   // namespace ns_ExtraInitActions_lambda_71855aa1_operator_call
 
 // @f4 0x1400450d0
-namespace ns_lambda_6bf93371_operator_call {
-bool lambda_6bf93371_operator_call(void* a, void* b) {
+namespace ns_ExtraInitActions_lambda_6bf93371_operator_call {
+bool ExtraInitActions_lambda_6bf93371_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
     void* arg = *(void**)a;
     ((void(*)(void*, void*))vt[2])(self, arg);
     return true;
 }
-}   // namespace ns_lambda_6bf93371_operator_call
+}   // namespace ns_ExtraInitActions_lambda_6bf93371_operator_call
 
 // @f4 0x140045100
-namespace ns_lambda_1cdaeed7_operator_call {
-bool lambda_1cdaeed7_operator_call(void* a, void* b) {
+namespace ns_ExtraInitActions_lambda_1cdaeed7_operator_call {
+bool ExtraInitActions_lambda_1cdaeed7_operator_call(void* a, void* b) {
     void** vt = *(void***)b;
     void* self = b;
     void* arg = *(void**)a;
     ((void(*)(void*, void*))vt[5])(self, arg);
     return true;
 }
-}   // namespace ns_lambda_1cdaeed7_operator_call
+}   // namespace ns_ExtraInitActions_lambda_1cdaeed7_operator_call
 
 // @f4 0x140045130
-namespace ns_lambda_0d0705f6_operator_call {
+namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call {
 // A reference-counted object: the vtable slot 0 deletes it, the count is at +0x08.
 // src: reasoned name
 class RefObject {
@@ -784,7 +784,7 @@ struct DestHolder {
 
 // Moves the source pointer into the destination slot when it is still empty.
 // src: reasoned name
-bool lambda_0d0705f6_operator_call(SourceHolder* pSource, DestHolder* pDest)
+bool ExtraInitActions_lambda_0d0705f6_operator_call(SourceHolder* pSource, DestHolder* pDest)
 {
     if (pDest->m_sp8.m_pObject == NULL)
     {
@@ -797,10 +797,10 @@ bool lambda_0d0705f6_operator_call(SourceHolder* pSource, DestHolder* pDest)
 
     return true;
 }
-}   // namespace ns_lambda_0d0705f6_operator_call
+}   // namespace ns_ExtraInitActions_lambda_0d0705f6_operator_call
 
 // @f4 0x1400451d0
-namespace ns_lambda_660a9935_operator_call {
+namespace ns_ExtraInitActions_lambda_660a9935_operator_call {
 // src: PC_PDB_2019 0x1400451d0
 // A node of the ExtraInitActions action list. Each node owns the next one.
 class InitActionI
@@ -817,13 +817,13 @@ public:
 class InitActionMatcher
 {
 public:
-    bool lambda_660a9935_operator_call(InitActionI* arTest);
+    bool ExtraInitActions_lambda_660a9935_operator_call(InitActionI* arTest);
 
 private:
     std::unique_ptr<InitActionI>* m_action;
 };
 
-bool InitActionMatcher::lambda_660a9935_operator_call(InitActionI* arTest)
+bool InitActionMatcher::ExtraInitActions_lambda_660a9935_operator_call(InitActionI* arTest)
 {
     if (arTest->m_next.get() == m_action->get())
     {
@@ -834,10 +834,10 @@ bool InitActionMatcher::lambda_660a9935_operator_call(InitActionI* arTest)
 
     return true;
 }
-}   // namespace ns_lambda_660a9935_operator_call
+}   // namespace ns_ExtraInitActions_lambda_660a9935_operator_call
 
 // @f4 0x140045280
-namespace ns_lambda_363e0d7d_operator_call {
+namespace ns_ExtraInitActions_lambda_363e0d7d_operator_call {
 struct B {
     void** vtbl;
 };
@@ -847,17 +847,17 @@ struct A {
     void** out;
 };
 
-bool lambda_363e0d7d_operator_call(A* a, B* b)
+bool ExtraInitActions_lambda_363e0d7d_operator_call(A* a, B* b)
 {
     uint32_t v = ((uint32_t (*)(B*))b->vtbl[6])(b);
     if (v == *(uint32_t*)a->p)
         *a->out = b;
     return *a->out == nullptr;
 }
-}   // namespace ns_lambda_363e0d7d_operator_call
+}   // namespace ns_ExtraInitActions_lambda_363e0d7d_operator_call
 
 // @f4 0x1400452e0
-namespace ns_lambda_6acc13bd_operator_call {
+namespace ns_ExtraInitActions_lambda_6acc13bd_operator_call {
 struct I {
     virtual void vf0();
     virtual void vf1();
@@ -866,48 +866,48 @@ struct I {
 };
 struct Holder { void* ptr; };
 
-bool lambda_6acc13bd_operator_call(Holder* a, I* b)
+bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* b)
 {
     void* x = **(void***)a;
     b->vf3(x);
     return true;
 }
-}   // namespace ns_lambda_6acc13bd_operator_call
+}   // namespace ns_ExtraInitActions_lambda_6acc13bd_operator_call
 
 // @f4 0x140045320
-namespace ns_lambda_b222343c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_ExtraInitActions_lambda_b222343c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_b222343c_operator_call(const uint32_t& key, void* const& item)
+bool ExtraInitActions_lambda_b222343c_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_b222343c_operator_call
+}   // namespace ns_ExtraInitActions_lambda_b222343c_operator_call
 
 // @f4 0x1400453a0
-namespace ns_lambda_bb11393c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ExtraInitActions_lambda_bb11393c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_bb11393c_operator_call(const uint32_t& key, void* const& item)
+bool ExtraInitActions_lambda_bb11393c_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_bb11393c_operator_call
+}   // namespace ns_ExtraInitActions_lambda_bb11393c_operator_call
 
 // @f4 0x140045430
-namespace ns_lambda_d1e6bd98_operator_call {
+namespace ns_ExtraInitActions_lambda_d1e6bd98_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -915,26 +915,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1e6bd98_operator_call(void* context, ManagedObject* const& object)
+bool ExtraInitActions_lambda_d1e6bd98_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d1e6bd98_operator_call
+}   // namespace ns_ExtraInitActions_lambda_d1e6bd98_operator_call
 
 // @f4 0x140045480
-namespace ns_lambda_d1e6bd98_helper_func_cdecl {
+namespace ns_ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -942,51 +942,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1e6bd98_helper_func_cdecl(ManagedObject* const& object)
+bool ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d1e6bd98_helper_func_cdecl
+}   // namespace ns_ExtraInitActions_lambda_d1e6bd98_helper_func_cdecl
 
 // @f4 0x140045500
-namespace ns_lambda_17289d9e_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ExtraInitActions_lambda_17289d9e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_17289d9e_operator_call(void* context, void* const& item)
+bool ExtraInitActions_lambda_17289d9e_operator_call(void* context, void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_17289d9e_operator_call
+}   // namespace ns_ExtraInitActions_lambda_17289d9e_operator_call
 
 // @f4 0x140045520
-namespace ns_lambda_17289d9e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_ExtraInitActions_lambda_17289d9e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_17289d9e_helper_func_cdecl(void* const& item)
+bool ExtraInitActions_lambda_17289d9e_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_17289d9e_helper_func_cdecl
+}   // namespace ns_ExtraInitActions_lambda_17289d9e_helper_func_cdecl
 
 // @f4 0x1400455e0
 namespace ns_InitActionI_ForEach_lambda_363e0d7d {
@@ -1043,7 +1043,7 @@ void InitActionI_ForEach_lambda_6acc13bd(ChainedListener* a_first, EventPayload*
 }   // namespace ns_InitActionI_ForEach_lambda_6acc13bd
 
 // @f4 0x140045720
-namespace ns_BSTScatterTableKernel_GetAt_ExtraInitActions {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions {
 struct TableEntry
 {
 	uint32_t key;
@@ -1060,7 +1060,7 @@ struct TableHeader
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_ExtraInitActions(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
 {
 	TableEntry* found = NULL;
 	if (entries)
@@ -1084,10 +1084,10 @@ bool BSTScatterTableKernel_GetAt_ExtraInitActions(TableHeader* table, TableEntry
 		*value = found->value;
 	return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExtraInitActions
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions
 
 // @f4 0x140045790
-namespace ns_BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_InitActionI_bool {
+namespace ns_BSTScatterTableBase_KillTable_InitActionI {
 struct MapEntry {
     void* key;
     void* value;
@@ -1112,7 +1112,7 @@ struct ExtendedMap {
 
 typedef void (*EntryCallback)(MapEntry* entry, void** value);
 
-void BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_InitActionI_bool(ExtendedMap* map, EntryCallback callback, bool freeBuckets)
+void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback callback, bool freeBuckets)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
@@ -1137,10 +1137,10 @@ void BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_InitActionI_bool(Exten
     map->unk08 = map->count;
     map->unk0c = map->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_IBSTCreator_InitActionI_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_InitActionI
 
 // @f4 0x140045a90
-namespace ns_BSTScatterTableBase_dtor_ExtraInitActions {
+namespace ns_BSTScatterTableBase_dtor_InitActionI {
 struct Entry
 {
     uint64_t key;                     // 0x00
@@ -1158,10 +1158,10 @@ struct Table
     Entry* entries;         // 0x198
 };
 
-void BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_InitActionI(Entry* entry, void* value);
+void BSTScatterTableKernel_NoOpFunctor_InitActionI(Entry* entry, void* value);
 
 // Destroys every used entry and resets the table to empty.
-void BSTScatterTableBase_dtor_ExtraInitActions(Table* table)
+void BSTScatterTableBase_dtor_InitActionI(Table* table)
 {
     Entry* entry = table->entries;
     if (entry)
@@ -1171,7 +1171,7 @@ void BSTScatterTableBase_dtor_ExtraInitActions(Table* table)
         {
             if (entry->next)
             {
-                BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_InitActionI(entry, entry->value);
+                BSTScatterTableKernel_NoOpFunctor_InitActionI(entry, entry->value);
                 entry->next = 0;
             }
             ++entry;
@@ -1187,14 +1187,14 @@ void BSTScatterTableBase_dtor_ExtraInitActions(Table* table)
     }
     table->grow = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_ExtraInitActions
+}   // namespace ns_BSTScatterTableBase_dtor_InitActionI
 
 // @f4 0x140045b90
-namespace ns_std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI {
+namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr {
 struct I { virtual void vf0(uint32_t); };
 struct S { I* ptr; };
 
-S* std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI(S* self, S* other)
+S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* other)
 {
     if (self != other) {
         I* p = other->ptr;
@@ -1208,14 +1208,14 @@ S* std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActi
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_unique_ptr_InitActionI_default_delete_InitActionI
+}   // namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr
 
 // @f4 0x140045be0
-namespace ns_std_unique_ptr_operator_assign_ExtraInitActions {
+namespace ns_std_unique_ptr_operator_assign_InitActionI_nullptr_t {
 struct I { virtual void vf0(uint32_t); };
 struct S { I* obj; };
 
-S* std_unique_ptr_operator_assign_ExtraInitActions(S* self)
+S* std_unique_ptr_operator_assign_InitActionI_nullptr_t(S* self)
 {
     if (self->obj) {
         self->obj->vf0(1);
@@ -1223,10 +1223,10 @@ S* std_unique_ptr_operator_assign_ExtraInitActions(S* self)
     }
     return self;
 }
-}   // namespace ns_std_unique_ptr_operator_assign_ExtraInitActions
+}   // namespace ns_std_unique_ptr_operator_assign_InitActionI_nullptr_t
 
 // @f4 0x140045c60
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ExtraInitActions {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InitActionI {
 // MemoryManager: the game's heap.
 class MemoryManager {
 public:
@@ -1254,11 +1254,11 @@ struct UintIBSTCreatorInitActionIEntry {
     UintIBSTCreatorInitActionIEntry* next;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorInitActionIEntry* BSTScatterTableEntry_scalar_deleting_dtor_ExtraInitActions(uint32_t flags);
+    UintIBSTCreatorInitActionIEntry* BSTScatterTableEntry_scalar_deleting_dtor_InitActionI(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntry::BSTScatterTableEntry_scalar_deleting_dtor_ExtraInitActions(uint32_t flags)
+UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntry::BSTScatterTableEntry_scalar_deleting_dtor_InitActionI(uint32_t flags)
 {
     next = nullptr;
     if (flags & 1) {
@@ -1266,7 +1266,7 @@ UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntry::BSTScatterTabl
     }
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ExtraInitActions
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_InitActionI
 
 // @f4 0x140045cb0
 namespace ns_ExtraInitActions_scalar_deleting_dtor {
@@ -1356,14 +1356,14 @@ public:
     virtual void* Create();
 };
 
-FactoryManager* BSTSingletonImplicit_QInstance_ExtraInitActions();
-FactoryCreator* BSTFactoryManager_GetFactory_ExtraInitActions(FactoryManager* manager, const BSFixedString& name);
+FactoryManager* BSTSingletonImplicit_QInstance_InitActionI();
+FactoryCreator* BSTFactoryManager_GetFactory_InitActionI(FactoryManager* manager, const BSFixedString& name);
 
 // src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
 void* CreateByName(const BSFixedString& name)
 {
     void* result = 0;
-    FactoryCreator* creator = BSTFactoryManager_GetFactory_ExtraInitActions(BSTSingletonImplicit_QInstance_ExtraInitActions(), name);
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_InitActionI(BSTSingletonImplicit_QInstance_InitActionI(), name);
     if (creator)
         result = creator->Create();
     return result;
@@ -1371,7 +1371,7 @@ void* CreateByName(const BSFixedString& name)
 }   // namespace ns_BSTCreateFactoryManager_unsigned_int_InitActionI_16_Create
 
 // @f4 0x140045de0
-namespace ns_BSTScatterTableKernel_GetAt_ExtraInitActions_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2 {
 // One entry of the hash map: key, value, chain link.
 struct Entry {
     uint32_t key;            // 00
@@ -1386,11 +1386,11 @@ struct ScatterTable {
     char pad08[8];
     Entry* sentinel;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_ExtraInitActions_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2(Entry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_ExtraInitActions_2(Entry* entries, uint32_t hash, const uint32_t& key)
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2(Entry* entries, uint32_t hash, const uint32_t& key)
 {
     Entry* result = NULL;
     if (entries != NULL)
@@ -1411,11 +1411,11 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_ExtraInitActions_2(Entry* entri
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExtraInitActions_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2
 
 // @f4 0x140045e40
-namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_InitActionI {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_InitActionI {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Entry { uint32_t key; void* value; Entry* next; };
 
@@ -1430,7 +1430,7 @@ struct Table {
     __forceinline Entry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -1454,11 +1454,11 @@ bool ScatterTableGet(Table* table, const uint32_t& key, void*& value)
         value = entry->value;
     return found;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_InitActionI
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_InitActionI
 
 // @f4 0x140045f40
-namespace ns_BSTFactoryManager_GetFactory_ExtraInitActions {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+namespace ns_BSTFactoryManager_GetFactory_InitActionI {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 struct Entry { uint32_t key; void* value; Entry* next; };
 
@@ -1473,7 +1473,7 @@ struct Table {
     __forceinline Entry* find(const uint32_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -1502,15 +1502,15 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& key)
         value = e->value;
     return value;
 }
-}   // namespace ns_BSTFactoryManager_GetFactory_ExtraInitActions
+}   // namespace ns_BSTFactoryManager_GetFactory_InitActionI
 
 // @f4 0x140046000
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_InitActionI {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_InitActionI {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_InitActionI()
+void BSTScatterTableKernel_NoOpFunctor_InitActionI()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IBSTCreator_InitActionI
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InitActionI
 
 // @f4 0x140046010
 namespace ns_ExtraInitActions_QEmpty {
@@ -1530,7 +1530,7 @@ bool NiRefObject::ExtraInitActions_QEmpty()
 }   // namespace ns_ExtraInitActions_QEmpty
 
 // @f4 0x140046020
-namespace ns_BSTSingletonImplicit_QInstance_ExtraInitActions {
+namespace ns_BSTSingletonImplicit_QInstance_InitActionI {
 // src: PC_PDB_2019 0x140046020
 // BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<InitActionI>,64,BSTSingletonImplicit> >::QInstance
 
@@ -1556,7 +1556,7 @@ struct FactoryMapEntry
 };
 
 // The scatter tables' shared end-of-chain sentinel ("deadbeef").
-extern char BSTScatterTableKernel_deadbeef_7;
+extern char BSTScatterTableKernel_deadbeef_InitActionI;
 
 // src: PC_PDB_2019 (BSTFactoryManager: a BSTStaticHashMap<Key, const Creator*, N>, reduced)
 template <class Key, class Creator, int N, template <class> class Singleton>
@@ -1565,7 +1565,7 @@ class BSTFactoryManager
 public:
     typedef FactoryMapEntry<Key, Creator> Entry;
 
-    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_7), pEntries(0) {}
+    BSTFactoryManager() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((Entry*)&BSTScatterTableKernel_deadbeef_InitActionI), pEntries(0) {}
     ~BSTFactoryManager();
 
     uint64_t uiHashPad;                 // 00
@@ -1587,19 +1587,19 @@ public:
 
 typedef BSTFactoryManager<unsigned int, IBSTCreator<InitActionI>, 16, BSTSingletonImplicit> InitActionFactory;
 
-extern unsigned int BSTSingletonImplicit_initBarrier_3;
-extern uint32_t BSTSingletonImplicit_local_static_guard_3;
-extern InitActionFactory BSTSingletonImplicit_instance_3;
-void atexit_BSTSingletonImplicit_instance_ExtraInitActions();
+extern unsigned int BSTSingletonImplicit_initBarrier_InitActionI;
+extern uint32_t BSTSingletonImplicit_local_static_guard_InitActionI;
+extern InitActionFactory BSTSingletonImplicit_instance_InitActionI;
+void atexit_BSTSingletonImplicit_instance_InitActionI();
 
 template <>
 InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
 {
     struct SpinCounter { unsigned int uiCount; };
-    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_3;
+    unsigned int uiBarrier = BSTSingletonImplicit_initBarrier_InitActionI;
     if (uiBarrier != 2)
     {
-        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_3, 1, 0);
+        uiBarrier = (unsigned int)_InterlockedCompareExchange((long*)&BSTSingletonImplicit_initBarrier_InitActionI, 1, 0);
         if (uiBarrier == 1)
         {
             SpinCounter spin = { 0 };
@@ -1614,29 +1614,29 @@ InitActionFactory& BSTSingletonImplicit<InitActionFactory>::QInstance()
                 {
                     Sleep(1);
                 }
-                uiBarrier = BSTSingletonImplicit_initBarrier_3;
+                uiBarrier = BSTSingletonImplicit_initBarrier_InitActionI;
             } while (uiBarrier == 1);
         }
     }
 
-    if (!(BSTSingletonImplicit_local_static_guard_3 & 1))
+    if (!(BSTSingletonImplicit_local_static_guard_InitActionI & 1))
     {
-        BSTSingletonImplicit_local_static_guard_3 |= 1;
-        new (&BSTSingletonImplicit_instance_3) InitActionFactory;
-        atexit(atexit_BSTSingletonImplicit_instance_ExtraInitActions);
+        BSTSingletonImplicit_local_static_guard_InitActionI |= 1;
+        new (&BSTSingletonImplicit_instance_InitActionI) InitActionFactory;
+        atexit(atexit_BSTSingletonImplicit_instance_InitActionI);
     }
 
     if (uiBarrier == 0)
     {
         _mm_mfence();
-        BSTSingletonImplicit_initBarrier_3 = 2;
+        BSTSingletonImplicit_initBarrier_InitActionI = 2;
     }
-    return BSTSingletonImplicit_instance_3;
+    return BSTSingletonImplicit_instance_InitActionI;
 }
-}   // namespace ns_BSTSingletonImplicit_QInstance_ExtraInitActions
+}   // namespace ns_BSTSingletonImplicit_QInstance_InitActionI
 
 // @f4 0x140046150
-namespace ns_ExtraDataList_RemoveExtra_BSExtraData_bool {
+namespace ns_ExtraDataList_RemoveExtra_BSExtraData {
 // src: PC_PDB_2019 0x140046150
 struct BSReadWriteLock
 {
@@ -1683,7 +1683,7 @@ void ExtraDataList::RemoveExtra(BSExtraData* extra, bool deleteIt)
     BSAutoWriteLock guard(&extraLock);
     extraData.RemoveExtra(extra, deleteIt);
 }
-}   // namespace ns_ExtraDataList_RemoveExtra_BSExtraData_bool
+}   // namespace ns_ExtraDataList_RemoveExtra_BSExtraData
 
 // @f4 0x140046280
 namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset {
@@ -1705,64 +1705,64 @@ void std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset(VirtualObje
 }   // namespace ns_std_unique_ptr_InitActionI_std_default_delete_InitActionI_reset
 
 // @f4 0x1429a2760
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions
 
 // @f4 0x1429a2770
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions
 
 // @f4 0x1429a2780
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions {
 extern unsigned char EmptyIdentifierSC_ExtraInitActions[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ExtraInitActions, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ExtraInitActions, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions
 
 // @f4 0x142b52740
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions
 
 // @f4 0x142b52750
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ExtraInitActions_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions
 
 // @f4 0x142b52760
-namespace ns_atexit_BSTSingletonImplicit_instance_ExtraInitActions {
+namespace ns_atexit_BSTSingletonImplicit_instance_InitActionI {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char instance_at_8_ExtraInitActions;
-void BSTScatterTableBase_dtor_ExtraInitActions(void *object);
+void BSTScatterTableBase_dtor_InitActionI(void *object);
 
-void atexit_BSTSingletonImplicit_instance_ExtraInitActions() { BSTScatterTableBase_dtor_ExtraInitActions(&instance_at_8_ExtraInitActions); }
-}   // namespace ns_atexit_BSTSingletonImplicit_instance_ExtraInitActions
+void atexit_BSTSingletonImplicit_instance_InitActionI() { BSTScatterTableBase_dtor_InitActionI(&instance_at_8_ExtraInitActions); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_InitActionI

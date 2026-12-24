@@ -21,8 +21,8 @@ void InitIdentityMatrix()
 namespace ns_init_g_TitleSequenceMenuFactory {
 // dynamic initializer for 'g_TitleSequenceMenuFactory'  // src: PDB 1.10.155
 
-extern const char g_pTitleSequenceMenuNameA_2[];     // g_pTitleSequenceMenuNameA  // src: STRING "TitleSequenceMenu"
-extern void* BSTSingletonSDMBase_pinstanceS_26;            // the shared UI instance (pinstanceS)
+extern const char g_pTitleSequenceMenuNameA[];     // g_pTitleSequenceMenuNameA  // src: STRING "TitleSequenceMenu"
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;            // the shared UI instance (pinstanceS)
 extern unsigned char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[];  // static buffer backing the UI instance
 
 // TMenuFactory<TitleSequenceMenu>::CreateMenu  // src: PDB 1.10.155
@@ -37,11 +37,11 @@ void UI_RegisterMenu(void* ui, const char* menuName, CreateMenuFn factory, void*
 
 void init_g_TitleSequenceMenuFactory()
 {
-    void* ui = BSTSingletonSDMBase_pinstanceS_26;
+    void* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui == NULL) {
         ui = UI_ctor(BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-        BSTSingletonSDMBase_pinstanceS_26 = ui;
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = ui;
     }
-    UI_RegisterMenu(ui, g_pTitleSequenceMenuNameA_2, TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, NULL);
+    UI_RegisterMenu(ui, g_pTitleSequenceMenuNameA, TMenuFactory_TitleSequenceMenu_g_pTitleSequenceMenuNameA_CreateMenu, NULL);
 }
 }   // namespace ns_init_g_TitleSequenceMenuFactory

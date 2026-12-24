@@ -28,7 +28,7 @@ extern "C" __declspec(dllimport) int vsprintf(char* buffer, const char* format, 
 
 struct Log;
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 void ConsoleLog_AddString(Log* log, const char* text);
 
 struct AllocationScope
@@ -37,13 +37,13 @@ struct AllocationScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -64,7 +64,7 @@ void ConsoleLog_Print(Log* log, const char* format, va_list arguments)
 }   // namespace ns_ConsoleLog_Print
 
 // @f4 0x1412630f0
-namespace ns_lambda_e7d996b3_operator_call {
+namespace ns_ConsoleLog_lambda_e7d996b3_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -75,37 +75,37 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_e7d996b3_operator_call(HandleOwner* owner, void** handle)
+bool ConsoleLog_lambda_e7d996b3_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_e7d996b3_operator_call
+}   // namespace ns_ConsoleLog_lambda_e7d996b3_operator_call
 
 // @f4 0x141263170
-namespace ns_lambda_ede23807_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ConsoleLog_lambda_ede23807_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ede23807_operator_call(unsigned int* apValue, void** appObject)
+bool ConsoleLog_lambda_ede23807_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ede23807_operator_call
+}   // namespace ns_ConsoleLog_lambda_ede23807_operator_call
 
 // @f4 0x141263200
-namespace ns_lambda_8ef1e549_operator_call {
+namespace ns_ConsoleLog_lambda_8ef1e549_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -113,26 +113,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8ef1e549_operator_call(void* context, ManagedObject* const& object)
+bool ConsoleLog_lambda_8ef1e549_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8ef1e549_operator_call
+}   // namespace ns_ConsoleLog_lambda_8ef1e549_operator_call
 
 // @f4 0x141263250
-namespace ns_lambda_8ef1e549_helper_func_cdecl {
+namespace ns_ConsoleLog_lambda_8ef1e549_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -140,51 +140,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8ef1e549_helper_func_cdecl(ManagedObject* const& object)
+bool ConsoleLog_lambda_8ef1e549_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8ef1e549_helper_func_cdecl
+}   // namespace ns_ConsoleLog_lambda_8ef1e549_helper_func_cdecl
 
 // @f4 0x1412632d0
-namespace ns_lambda_4e2f05b5_operator_call {
+namespace ns_ConsoleLog_lambda_4e2f05b5_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_4e2f05b5_operator_call(void*, void** handle)
+bool ConsoleLog_lambda_4e2f05b5_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_4e2f05b5_operator_call
+}   // namespace ns_ConsoleLog_lambda_4e2f05b5_operator_call
 
 // @f4 0x1412632f0
-namespace ns_lambda_4e2f05b5_helper_func_cdecl {
+namespace ns_ConsoleLog_lambda_4e2f05b5_helper_func_cdecl {
 // The engine-wide object the registration is sent to.
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
 
 // Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_4e2f05b5_helper_func_cdecl(void* item)
+bool ConsoleLog_lambda_4e2f05b5_helper_func_cdecl(void* item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_4e2f05b5_helper_func_cdecl
+}   // namespace ns_ConsoleLog_lambda_4e2f05b5_helper_func_cdecl
 
 // @f4 0x142ac7690
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog {
@@ -234,28 +234,28 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleLog
 
 // @f4 0x142ac7720
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog
 
 // @f4 0x142ac7730
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog();
 void atexit_atonexit(void (*cleanup)());
 
 // Registers the static object's teardown with the engine atexit helper.
-void init_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog
 
 // @f4 0x142ac7740
 namespace ns_init_AddStringLock {
@@ -270,11 +270,11 @@ void init_AddStringLock()
 // @f4 0x142ac7750
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConsoleLog {
 extern unsigned char EmptyIdentifierSC_ConsoleLog[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_ConsoleLog()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ConsoleLog, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_ConsoleLog, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConsoleLog
 
@@ -291,12 +291,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -308,19 +308,19 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConsoleLog
 
 // @f4 0x142bf0ef0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ConsoleLog
 
 // @f4 0x142bf0f00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConsoleLog_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ConsoleLog

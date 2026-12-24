@@ -26,7 +26,7 @@ public:
 
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;      // guard of the shared empty string
 extern BSFixedString BSFixedString_QEmptyString_empty;     // the shared empty string
-extern const char string_2[];      // ""
+extern const char str_empty[];      // ""
 void atexit_BSFixedString_QEmptyString_empty();                   // destroys the shared empty string at exit
 
 // The shared empty string, made on first use.
@@ -35,7 +35,7 @@ inline const BSFixedString& QEmptyString()
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new (&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;
@@ -179,7 +179,7 @@ public:
 
 extern BSAudio* tPlatformInstanceS;   // BSAudio::_tPlatformInstanceS, the platform audio
 
-void ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor_Resolution(BSGameSound* apSound, const BSISoundDescriptor::Resolution& arResolution);   // (anon)::ApplyResolutionToGameSound
+void ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor(BSGameSound* apSound, const BSISoundDescriptor::Resolution& arResolution);   // (anon)::ApplyResolutionToGameSound
 
 namespace BSContainer
 {
@@ -219,7 +219,7 @@ BSContainer::ForEachResult SourceInvalidator::operator()(const unsigned int&, BS
         BSISoundDescriptor::Resolution res;
         if (rDescriptor.Resolve(res, fDistance, 0))
         {
-            ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor_Resolution(apSound, res);
+            ApplyResolutionToGameSound_BSGameSound_BSISoundDescriptor(apSound, res);
             apSound->CalcInitialFrequency();
             apSound->UpdateAfterResolve();
         }

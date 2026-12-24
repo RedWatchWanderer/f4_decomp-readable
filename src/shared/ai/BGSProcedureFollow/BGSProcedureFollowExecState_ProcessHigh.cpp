@@ -488,11 +488,11 @@ public:
 };
 
 class Pathing;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;                       // Pathing::pInstanceS
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;                       // Pathing::pInstanceS
 class Pathing
 {
 public:
-    static Pathing* QInstance() { return BSTSingletonSDMBase_pinstanceS_3; }
+    static Pathing* QInstance() { return BSTSingletonSDMBase_pinstanceS_Pathing; }
     BSPathingLocation MakePathingLocation(const Actor* apActor);
     BSPathingLocation MakePathingLocation(const NiPoint3& arLocation, TESObjectREFR* apReference);
     BSPathingLocation MakePathingLocation(const NiPoint3& arLocation, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace);
@@ -954,11 +954,11 @@ public:
 };
 
 class BGSAIOperationsMeter;
-extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_92;          // BGSAIOperationsMeter::pInstanceS
+extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;          // BGSAIOperationsMeter::pInstanceS
 class BGSAIOperationsMeter
 {
 public:
-    static BGSAIOperationsMeter* QInstance() { return BSTSingletonSDMBase_pinstanceS_92; }
+    static BGSAIOperationsMeter* QInstance() { return BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter; }
     bool CheckAndLogPermissionForPathing();
 };
 
@@ -974,11 +974,11 @@ public:
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
 enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_TRESPASS = 0x56 };
 class BGSStoryTeller;
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;                // BGSStoryTeller::pInstanceS
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;                // BGSStoryTeller::pInstanceS
 class BGSStoryTeller
 {
 public:
-    static BGSStoryTeller* QInstance() { return BSTSingletonSDMBase_pinstanceS_19; }
+    static BGSStoryTeller* QInstance() { return BSTSingletonSDMBase_pinstanceS_BGSStoryTeller; }
     TESTopicInfo* GetRunningQuestTopicInfo(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget, TESTopic* apTopic, BGSDialogueBranch* apBranch, BGSKeyword* apKeyword);
 };
 
@@ -987,8 +987,8 @@ enum MEM_CONTEXT { MC_PATHING = 0x4a };              // the memory context of pa
 // Puts the thread's allocations into a memory context for a scope
 struct AutoMemContext
 {
-    AutoMemContext(unsigned int auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~AutoMemContext() { etMemContextS_2 = uiOldContext; }
+    AutoMemContext(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~AutoMemContext() { etMemContextS = uiOldContext; }
 
     unsigned int uiOldContext;
 };
@@ -1102,9 +1102,9 @@ struct EnterIntoCombatToProtectLeaderFunctor
 };
 }
 
-extern "C" void CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor_Actor(void* apManager, EnterIntoCombatToProtectLeaderFunctor& arFunctor, Actor* apActor);   // CombatManager::ForEachCombatGroupTargetingActor
+extern "C" void CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(void* apManager, EnterIntoCombatToProtectLeaderFunctor& arFunctor, Actor* apActor);   // CombatManager::ForEachCombatGroupTargetingActor
 
-extern void* BSTSingletonSDMBase_pinstanceS_75;                          // CombatManager::pInstanceS
+extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;                          // CombatManager::pInstanceS
 
 extern const float TWOPI_BGSProcedureFollow;                    // TWO_PI
 
@@ -1330,7 +1330,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         if (pLeader && pLeader->IsPlayerRef() && pLeader == TESObjectREFR::QPlayerRef())
         {
             EnterIntoCombatToProtectLeaderFunctor functor(pActor, pProcess);
-            CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor_Actor(BSTSingletonSDMBase_pinstanceS_75, functor, pLeader);
+            CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(BSTSingletonSDMBase_pinstanceS_CombatManager, functor, pLeader);
             if (functor.bEnteredCombat)
                 return;
         }

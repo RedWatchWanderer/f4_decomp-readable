@@ -6,9 +6,9 @@
 
 // @f4 0x14262fa70
 namespace ns_bnet_UgcListCategoriesResult_dtor {
-void bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_3(void* self);
-void std_vector_clear_BSModsManager_3(void* self);
-void std_vector_Tidy_BSModsManager_3(void* self);
+void bnet_impl_FixedVector_ClearStaticBuffer_64_40(void* self);
+void std_vector_clear_FixedString_64(void* self);
+void std_vector_Tidy_FixedString_64(void* self);
 
 namespace bnet {
 
@@ -18,7 +18,7 @@ class VectorBase {
 public:
     ~VectorBase()
     {
-        std_vector_Tidy_BSModsManager_3(this);
+        std_vector_Tidy_FixedString_64(this);
     }
 
     void* m_begin;
@@ -31,9 +31,9 @@ public:
     ~FixedVector()
     {
         if (m_begin == m_end)
-            bnet_impl_FixedVector_ClearStaticBuffer_BSModsManager_3(this);
+            bnet_impl_FixedVector_ClearStaticBuffer_64_40(this);
         else
-            std_vector_clear_BSModsManager_3(this);
+            std_vector_clear_FixedString_64(this);
         m_pStaticBuffer = 0;
     }
 

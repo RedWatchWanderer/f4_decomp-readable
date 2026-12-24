@@ -1,127 +1,109 @@
 // Functions of shared/misc/BGSInventoryList in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSSpinLock.h"
 #include "BSTArray.h"
-#include <new>
+#include "BSSimpleList.h"
+#include "BSSpinLock.h"
+#include "TESForm.h"
+#include <intrin.h>
 
-// @f4 0x1401abe70
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSInventoryList_ProcessShouldEquipItems {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class TESBoundObject;
-class ExtraDataList;
-class TESObjectREFR;
-class ScrapHeap;
-class BSTSmartPointerIntrusiveRefCount;
-
-template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-public:
-    T* pPtr;
-};
-
-struct BSIntrusiveRefCounted {
-    unsigned uiRefCount;
-};
-
-class BGSInventoryItem {
-public:
-    class Stack : public BSIntrusiveRefCounted {
-    public:
-        virtual ~Stack();
-        bool ShouldEquip() const { return (usFlags & 0x10) != 0; } // inferred name
-        BSTSmartPointer<Stack> spNextStack;
-        BSTSmartPointer<ExtraDataList> spExtra;
-        unsigned uiCount;
-        unsigned short usFlags;
-    };
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack> spStackData;
-};
-
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* pScrapHeap; // inferred name
-    void* data;
-    unsigned capacity;
-};
-
-template<class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
-};
-
-template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
-template<class T, class U> struct BSTTuple {
-    BSTTuple(T a, U b) : first(a), second(b) {}
-    T first;
-    U second;
-};
-
-namespace BGSInventoryListEvent { class Event; }
-template<class T> class BSTEventSink;
-template<class T> class BSTEventSource {
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink<T>*> pSinksA;
-    BSTArray<BSTEventSink<T>*> pPendingRegistersA;
-    BSTArray<BSTEventSink<T>*> pPendingUnregistersA;
-    unsigned char cNotifying;
-};
-
-template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
-    unsigned uiHandle; // inferred name
-};
-template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle {};
-
+// @f4 0x1401abb40
+namespace ns_BGSInventoryList_GetCount {
+// The engine's reader/writer lock.  src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the owning thread's id,
+// then the lock count). LockForRead is 0x141b10930 and UnlockRead is 0x141b10bf0.
 class BSReadWriteLock {
 public:
     void LockForRead();
     void UnlockRead();
-private:
-    unsigned owningThread;
-    volatile unsigned lockCount;
+
+    uint32_t owningThread;
+    volatile uint32_t lockCount;
 };
-template<class T> struct BSAutoLockReadLockPolicy {
+
+// The scoped guard policy that takes the reader side of the lock.
+// src: PC_PDB_2019 (BSAutoLockReadLockPolicy<BSReadWriteLock>; the game inlines both halves at the call site,
+// its out-of-line forms are 0x14000af90-style entries in the symbol registry).
+template <class T>
+struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
-class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
-    BSTArray<BGSInventoryItem> DataA;
-    float fCachedWeight;
-    BSPointerHandle<TESObjectREFR> hOwner;
-    BSReadWriteLock RWLock;
+// src: PC_PDB_2019 (class TESBoundObject, 104 bytes, base TESObject)
+class TESBoundObject;
+
+// One entry of an actor's inventory.  src: PC_PDB_2019 (class BGSInventoryItem, 16 bytes)
+class BGSInventoryItem {
 public:
-    void ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, unsigned> >& arItemsToReEquipOUT);
+    unsigned int SumStackCounts() const;  // 0x1401a61d0
+
+    class TESBoundObject* object;
+    uint32_t count;
+    uint32_t flags;
 };
 
-// src: PC_PDB_2019 0x1401abe70
-void BGSInventoryList::ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned, unsigned> >& arItemsToReEquipOUT)
+// The engine's dynamic array: the allocator's block first, then the shared element count.
+// src: PC_PDB_2019 (class BSTArray<T, Allocator>, base BSTArrayHeapAllocator at 0, BSTArrayBase at 0x10)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* begin() const { return static_cast<T*>(this->data); }
+    T& operator[](uint32_t index) const { return begin()[index]; }
+};
+
+// src: PC_PDB_2019 (struct BGSInventoryListEvent, nested Event)
+struct BGSInventoryListEvent {
+    struct Event {
+        enum EventID id;
+    };
+
+    enum EventID { kAdd, kRemove, kMove, kEquip, kUnk };
+};
+
+// The engine's event dispatcher.  src: PC_PDB_2019 (class BSTEventSource<T>, 0x58 bytes: the lock at +0,
+// the sink list at +8, the pending registers at +0x20, the pending unregisters at +0x38, the notify depth at +0x50)
+template <class Event>
+class BSTEventSource {
+public:
+    BSSpinLock kLock;
+    BSSimpleList<Event*> sinks;
+    BSSimpleList<Event*>* reg;
+    BSSimpleList<Event*> pendingSinks;
+    BSSimpleList<Event*>* unreg;
+    BSSimpleList<Event*> pendingUnreg;
+    BSSimpleList<Event*>* pendingUnregTail;
+    uint8_t notifyDepth;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, 4 bytes)
+template <class T, class Base>
+class BSPointerHandle {
+public:
+    uint32_t id;
+};
+
+// src: PC_PDB_2019 (class BGSInventoryList, 128 bytes, base BSTEventSource<BGSInventoryListEvent::Event>)
+class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
+public:
+    // src: PC_PDB_2019 0x1401abb40
+    unsigned int GetCount(const TESBoundObject* apObject) const;
+
+    unsigned int FindItemIndex(const TESBoundObject* apObject) const;  // 0x1401abc40
+
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;
+    float fCachedWeight;
+    BSPointerHandle<class TESObjectREFR, class BSUntypedPointerHandle> hOwner;
+    mutable BSReadWriteLock RWLock;
+};
+
+// The total stack count of one object in the inventory, read under the lock's reader side.
+// src: PC_PDB_2019 0x1401abb40
+unsigned int BGSInventoryList::GetCount(const TESBoundObject* apObject) const
 {
-    typedef BSTTuple<unsigned, unsigned> IndexPair;
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(RWLock);
-    for (unsigned itemIndex = 0; itemIndex < DataA.size; ++itemIndex) {
-        unsigned stackIndex = 0;
-        for (BGSInventoryItem::Stack* stack = DataA[itemIndex].spStackData.pPtr;
-             stack; stack = stack->spNextStack.pPtr, ++stackIndex) {
-            if (stack->ShouldEquip()) {
-                unsigned flags = stack->usFlags & ~0x10u;
-                stack->usFlags = static_cast<unsigned short>(flags);
-                if (!(flags & 7)) {
-                    unsigned index = arItemsToReEquipOUT.AddUninitialized(
-                        BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&arItemsToReEquipOUT),
-                        arItemsToReEquipOUT.capacity, sizeof(IndexPair));
-                    if (index != unsigned(-1)) {
-                        new (static_cast<IndexPair*>(arItemsToReEquipOUT.data) + index) IndexPair(itemIndex, stackIndex);
-                    }
-                }
-            }
-        }
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(RWLock);
+    const uint32_t index = FindItemIndex(apObject);
+    if (index < DataA.size) {
+        return DataA[index].SumStackCounts();
     }
+    return 0;
 }
-}   // namespace ns_BGSInventoryList_ProcessShouldEquipItems
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_BGSInventoryList_GetCount

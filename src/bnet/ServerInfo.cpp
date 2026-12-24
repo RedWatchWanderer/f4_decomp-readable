@@ -8,7 +8,7 @@
 #include <windows.h>
 
 // @f4 0x1425ad310
-namespace ns_bnet_ServerInfo_ctor_char_u_short {
+namespace ns_bnet_ServerInfo_ctor_char {
 const char* bnet_impl_StringUtil_FindString_2(const char* apString, const char* apFind);
 
 namespace bnet {
@@ -41,11 +41,11 @@ bnet::ServerInfo::ServerInfo(const char* apHost, uint16_t ausPort)
 	bnet_ServerInfo_SetAllServers(apHost, ausPort);
 	bnet_ServerInfo_SetAllRootPaths(IsBethesdaHost(apHost));
 }
-}   // namespace ns_bnet_ServerInfo_ctor_char_u_short
+}   // namespace ns_bnet_ServerInfo_ctor_char
 
 // @f4 0x1425ad3c0
-namespace ns_bnet_ServerInfo_ctor_bnet_Gateway {
-extern const char string_2[];
+namespace ns_bnet_ServerInfo_ctor_Gateway {
+extern const char str_empty[];
 
 namespace bnet {
     // src: PDB 1.10.155
@@ -104,11 +104,11 @@ namespace bnet {
         const unsigned short port = 443;
         bnet_ServerInfo_SetAllServers(this, bnet_Gateway_Url(&gateway), port);
         const char* url = bnet_Gateway_NotificationUrl(&gateway);
-        SetServer(8, url, string_2, port, Optional<Protocol, 0>(), true);
+        SetServer(8, url, str_empty, port, Optional<Protocol, 0>(), true);
         bnet_ServerInfo_SetAllRootPaths(this, true);
     }
 }
-}   // namespace ns_bnet_ServerInfo_ctor_bnet_Gateway
+}   // namespace ns_bnet_ServerInfo_ctor_Gateway
 
 // @f4 0x1425ad620
 namespace ns_bnet_ServerInfo_SetAllServers {
@@ -133,7 +133,7 @@ extern int bnet_Logger_s_minSeverity;
 extern int bnet_Logger_s_maxDetail;
 extern void* bnet_Logger_s_logFct;
 void* bnet_Logger_Log_bnet_BdkMemoryLogT(int, const char*, const char*);
-void* bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(void*, void*, void*);
+void* bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(void*, void*, void*);
 void* bnet_impl_StringUtil_CodePointLength_char(void*);
 
 void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short apArg3)
@@ -160,7 +160,7 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
         else
         {
             result2 = bnet_impl_StringUtil_CodePointLength_char(apArg2);
-            result3 = bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2((uint8_t*)cur - 0x10, apArg2, result2);
+            result3 = bnet_impl_detail_FixedString_Append_char_256_0_1_uint64((uint8_t*)cur - 0x10, apArg2, result2);
         }
         L_86: ;
         ((Object2*)((uint8_t*)cur - 0x8))->m218 = apArg3;
@@ -171,8 +171,8 @@ void bnet_ServerInfo_SetAllServers(Object* apArg1, void* apArg2, unsigned short 
 }   // namespace ns_bnet_ServerInfo_SetAllServers
 
 // @f4 0x1425ad840
-namespace ns_bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short {
-extern const char string_2[];
+namespace ns_bnet_ServerInfo_SetServer {
+extern const char str_empty[];
 
 // An output record whose flag starts false.
 struct Result
@@ -181,24 +181,24 @@ struct Result
     bool     flag; // 0x04
 };
 
-void bnet_ServerInfo_SetServer(void* a, void* b, void* c, const char* text, uint16_t d, Result* result, bool e);
+void bnet_ServerInfo_SetServer_Optional(void* a, void* b, void* c, const char* text, uint16_t d, Result* result, bool e);
 
 // Calls the general form with the default text, a fresh result record and true.
-void bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short(void* a, void* b, void* c, uint16_t d)
+void bnet_ServerInfo_SetServer(void* a, void* b, void* c, uint16_t d)
 {
     Result result;
     result.flag = false;
-    bnet_ServerInfo_SetServer(a, b, c, string_2, d, &result, true);
+    bnet_ServerInfo_SetServer_Optional(a, b, c, str_empty, d, &result, true);
 }
-}   // namespace ns_bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short
+}   // namespace ns_bnet_ServerInfo_SetServer
 
 // @f4 0x1425ad870
-namespace ns_bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short_bnet_ServerInfo_Protocol {
-uint64_t bnet_ServerInfo_SetServer(uint64_t, uint64_t, uint64_t, uint64_t, uint16_t, uint64_t, uint8_t);
+namespace ns_bnet_ServerInfo_SetServer_Protocol {
+uint64_t bnet_ServerInfo_SetServer_Optional(uint64_t, uint64_t, uint64_t, uint64_t, uint16_t, uint64_t, uint8_t);
 
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 
-uint64_t bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short_bnet_ServerInfo_Protocol(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
+uint64_t bnet_ServerInfo_SetServer_Protocol(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -207,7 +207,7 @@ uint64_t bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short_bnet_ServerInfo_
     LocalHelperState1 localState1;
     localState1.value2 = 1;
     localState1.value1 = static_cast<uint32_t>(arg5);
-    const uint64_t callResult1 = bnet_ServerInfo_SetServer(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(string_2), static_cast<uint16_t>(arg4), reinterpret_cast<uintptr_t>(&localState1), 1);
+    const uint64_t callResult1 = bnet_ServerInfo_SetServer_Optional(arg1, arg2, arg3, reinterpret_cast<uintptr_t>(str_empty), static_cast<uint16_t>(arg4), reinterpret_cast<uintptr_t>(&localState1), 1);
     return callResult1;
 }
-}   // namespace ns_bnet_ServerInfo_SetServer_bnet_BNetServer_char_u_short_bnet_ServerInfo_Protocol
+}   // namespace ns_bnet_ServerInfo_SetServer_Protocol

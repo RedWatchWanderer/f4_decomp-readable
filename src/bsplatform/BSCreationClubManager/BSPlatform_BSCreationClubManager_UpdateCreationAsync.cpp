@@ -9,13 +9,13 @@
 #include <functional>
 #include <new>
 
-extern const char string_2[];
-extern const char string_2734[];
+extern const char str_empty[];
+extern const char str_bnet_Ugc_EditContent[];
 
 struct CreationString {
   char *text;
   unsigned short length, capacity;
-  const char *c_str() const { return text ? text : string_2; }
+  const char *c_str() const { return text ? text : str_empty; }
 };
 
 struct CategoryIterator {
@@ -86,11 +86,11 @@ public:
 } // namespace bnet
 static_assert(offsetof(bnet::UgcEditInfo, platforms) == 0x1fa8, "platforms");
 static_assert(sizeof(bnet::UgcEditInfo) == 0x2048, "edit size");
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_11(void *, const char *);
-extern void bnet_impl_detail_FixedString_Append_BSModsManager_5(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
+extern void bnet_impl_detail_FixedString_Append_char_512_1_0(void *, const char *);
 extern int BSPlatform_GetBDKPlatform(int);
 extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(void *, const int *);
-extern void bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(void *, size_t);
+extern void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(void *, size_t);
 
 namespace bnet_std {
 struct void_t {};
@@ -122,11 +122,11 @@ public:
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
-extern void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(Operation *, const Operation *);
+extern void bnet_AsyncOperationProxy_ctor(Operation *, const Operation *);
 struct Operation {
   void *observer[3];
   uint64_t id;
-  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &o); }
+  Operation(const Operation &o) { bnet_AsyncOperationProxy_ctor(this, &o); }
   ~Operation() { bnet_impl_Observer_Release(this); }
 };
 class BSAsyncRequestBase {
@@ -217,11 +217,11 @@ uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &creation,
     bnet::UgcEditInfo edit;
     const char *text = creation.title.c_str();
     edit.title.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_11(&edit.title, text);
+    bnet_impl_detail_FixedString_Append_char_128(&edit.title, text);
     edit.hasTitle = true;
     text = creation.description.c_str();
     edit.description.clear();
-    bnet_impl_detail_FixedString_Append_BSModsManager_5(&edit.description, text);
+    bnet_impl_detail_FixedString_Append_char_512_1_0(&edit.description, text);
     edit.hasDescription = true;
     {
       int platform = BSPlatform_GetBDKPlatform(creation.platform);
@@ -232,7 +232,7 @@ uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &creation,
       } else {
         size_t newSize = p.count + 1;
         if (newSize > 10) {
-          bnet_impl_FixedVector_CopyStaticToDynamic_BSModsManager_2(&p, newSize);
+          bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(&p, newSize);
           std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager_2(&p, &platform);
           p.count = p.last - p.first;
         } else {
@@ -260,7 +260,7 @@ uint64_t BSCreationClubManager::UpdateCreationAsync(const BSCreation &creation,
       typedef BSAsyncRequest<Completion> Request;
       Request *request = new Request(op, std::move(callback));
       BSPlatform_BSBethesdaPlatform_AddRequest(pParent, id, request);
-      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, string_2734);
+      BSPlatform_BSBNetLogger_SubmitRequestForLogging(id, str_bnet_Ugc_EditContent);
     }
   }
   return id;

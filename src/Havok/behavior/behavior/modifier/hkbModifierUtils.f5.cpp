@@ -6,7 +6,7 @@
 // @f4 0x1418e0990
 namespace ns_hkbModifierUtils_modify {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 class hkMonitorStream {
   struct TimerCommand {
     const char *m_command;
@@ -125,7 +125,7 @@ void hkbModifierUtils::modify(const hkbContext &context, hkbModifier &modifier,
     hkbModifier *modifierClone =
         static_cast<hkbModifier *>(context.root()->getNodeClone(&modifier));
     if (modifier.m_userData & 2) {
-      hkMonitorStream::getInstance().timer(string_92);
+      hkMonitorStream::getInstance().timer(str_Et);
       return;
     }
     hkbVariableBindingSet *bindingSet = modifierClone->m_variableBindingSet;
@@ -156,9 +156,9 @@ void hkbModifierUtils::modify(const hkbContext &context, hkbModifier &modifier,
                                               *context.root(), true);
       }
     }
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
   } else {
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
   }
 }
 }   // namespace ns_hkbModifierUtils_modify

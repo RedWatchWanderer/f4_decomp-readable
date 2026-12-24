@@ -20,7 +20,7 @@ bool NiBSplineFloatInterpolator_IsEqual(const NiBSplineFloatInterpolator* self, 
 }   // namespace ns_NiBSplineFloatInterpolator_IsEqual
 
 // @f4 0x141c38930
-namespace ns_NiBSplineFloatInterpolator_Update_float_NiObjectNET_float {
+namespace ns_NiBSplineFloatInterpolator_Update {
 struct Spline {
     void NiBSplineData_GetValueDegree3(float time,float* output,int dimension,void* data,unsigned int start);
 };
@@ -36,9 +36,9 @@ struct Interpolator {
     unsigned int startIndex;
 
 
-    bool NiBSplineFloatInterpolator_Update_float_NiObjectNET_float(float time,void* object,float* output);
+    bool NiBSplineFloatInterpolator_Update(float time,void* object,float* output);
 };
-bool Interpolator::NiBSplineFloatInterpolator_Update_float_NiObjectNET_float(float time,void*,float* output)
+bool Interpolator::NiBSplineFloatInterpolator_Update(float time,void*,float* output)
 {
     if(lastTime==time){*output=cached;return true;}
     if(startIndex!=0xffff) {
@@ -48,4 +48,4 @@ bool Interpolator::NiBSplineFloatInterpolator_Update_float_NiObjectNET_float(flo
     lastTime=time;
     return true;
 }
-}   // namespace ns_NiBSplineFloatInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBSplineFloatInterpolator_Update

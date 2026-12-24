@@ -1,10 +1,83 @@
 // Functions of game/interface/hud/HUDActiveEffectsModel in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSTArray.h"
+#include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
 #include <string.h>
-#include "BSTArray.h"
 #include <intrin.h>
+#include "MemoryManager.h"
+#include "BSTEventSink.h"
+#include "TESForm.h"
+#include <new>
+
+// @f4 0x140a0a030
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_PlayerActiveEffectIcons_GetIconArray {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    uint32_t Add(const T& arItem)
+    {
+        uint32_t uiIndex = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::capacity, sizeof(T));
+        if (uiIndex != 0xFFFFFFFF)
+        {
+            T* pItem = static_cast<T*>(Allocator::data) + uiIndex;
+            if (pItem)
+                *pItem = arItem;
+        }
+        return uiIndex;
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+struct ActiveEffectIcon
+{
+    uint32_t uiIcon;     // the icon's bit index
+    uint32_t eSource;    // which of the four icon sets holds it
+};
+
+class PlayerActiveEffectIcons
+{
+public:
+    void GetIconArray(BSScrapArray<ActiveEffectIcon>& arIcons) const;
+
+    uint64_t uiIconFlags[4];
+};
+
+// src: PC_PDB_2019 0x140a0a030
+void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arIcons) const
+{
+    uint64_t uiAll = 0;
+    for (uint32_t i = 0; i < 4; ++i)
+        uiAll |= uiIconFlags[i];
+    ActiveEffectIcon kIcon;
+    for (uint32_t i = 0; i < 64; ++i)
+    {
+        uint64_t uiBit = 1ull << i;
+        if (uiAll & uiBit)
+        {
+            kIcon.uiIcon = i;
+            for (uint32_t j = 0; j < 4; ++j)
+            {
+                if (uiIconFlags[j] & uiBit)
+                    kIcon.eSource = j;
+            }
+            arIcons.Add(kIcon);
+        }
+    }
+}
+}   // namespace ns_PlayerActiveEffectIcons_GetIconArray
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140a0a2c0
 namespace ns_HUDActiveEffectsModel_UpdateHUDModel {
@@ -107,8 +180,8 @@ struct EffectsVisitor
     HUDActiveEffectsModel** model;
     HUDActiveEffectsModel* owner;
 };
-extern unsigned lambda_f09adf5e_operator_call(const EffectsVisitor* visitor, PlayerActiveEffectData* effect, bool* erase);
-extern void BSTArray_RemoveFast_HUDActiveEffectsModel(EffectArray* self, unsigned aiIndex, unsigned aiHowMany);
+extern unsigned HUDActiveEffectsModel_lambda_f09adf5e_operator_call(const EffectsVisitor* visitor, PlayerActiveEffectData* effect, bool* erase);
+extern void BSTArray_RemoveFast_PlayerActiveEffectData(EffectArray* self, unsigned aiIndex, unsigned aiHowMany);
 void HUDActiveEffectsModel_UpdateHUDModel(HUDActiveEffectsModel* model)
 {
     BSAutoLock<BSSpinLock> update(model->PlayerActiveEffectsLock);
@@ -120,11 +193,11 @@ void HUDActiveEffectsModel_UpdateHUDModel(HUDActiveEffectsModel* model)
     while (iter != model->PlayerActiveEffectsA.end() && action == 1)
     {
         bool erase = false;
-        action = lambda_f09adf5e_operator_call(&visit, iter.current, &erase);
+        action = HUDActiveEffectsModel_lambda_f09adf5e_operator_call(&visit, iter.current, &erase);
         if (erase)
         {
             unsigned position = static_cast<unsigned>(iter.current - model->PlayerActiveEffectsA.data());
-            BSTArray_RemoveFast_HUDActiveEffectsModel(&model->PlayerActiveEffectsA, position, 1);
+            BSTArray_RemoveFast_PlayerActiveEffectData(&model->PlayerActiveEffectsA, position, 1);
             iter = EffectIterator(model->PlayerActiveEffectsA, position);
         }
         else
@@ -135,6 +208,323 @@ void HUDActiveEffectsModel_UpdateHUDModel(HUDActiveEffectsModel* model)
     model->CurrentActiveEffectIcons.SetValue(summary);
 }
 }   // namespace ns_HUDActiveEffectsModel_UpdateHUDModel
+
+// @f4 0x140a0a740
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_HUDActiveEffectsModel_PopulateActiveEffects {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
+inline void operator delete(void* apPtr)
+{
+    MemoryManager::Instance().Deallocate(apPtr, false);
+}
+
+// src: PC_PDB_2019 0x140a0a740 (function name and the local)
+// src: PDB 1.10.155 (class, struct, member and layout of the stand-in types; untouched ranges are gaps named by their offset)
+
+namespace BSContainer
+{
+    enum ForEachResult : int
+    {
+        Stop = 0,
+        Continue = 1,
+        SkipChildren = 2
+    };
+}
+
+// src: PDB 1.10.155 (member, IncRef and DecRef)
+struct BSIntrusiveRefCounted
+{
+public:
+    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+
+private:
+    unsigned int uiRefCount;
+};
+
+// src: PDB 1.10.155 (Acquire and Release with their parameters)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static T* Acquire(T* apPtr)
+    {
+        if (apPtr) apPtr->IncRef();
+        return apPtr;
+    }
+
+    static void Release(T* apPtr)
+    {
+        if (apPtr && !apPtr->DecRef()) delete apPtr;
+    }
+};
+
+// src: PDB 1.10.155 (member, the constructors, the destructor)
+template <class T, template <class> class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& arspOther) : pPtr(arspOther.pPtr) { RefCountPolicy<T>::Acquire(arspOther.pPtr); }
+    ~BSTSmartPointer() { RefCountPolicy<T>::Release(pPtr); }
+
+    T* operator->() const { return pPtr; }
+    bool operator==(const BSTSmartPointer& arspOther) const { return pPtr == arspOther.pPtr; }
+    bool operator!=(const T* apOther) const { return pPtr != apOther; }
+
+private:
+    T* pPtr;
+};
+
+// src: PDB 1.10.155 (class template, member, the destructor, the comparison and the dereference)
+template <class T>
+class BSTArrayConstIterator
+{
+    template <class, class> friend class BSTArray;
+
+public:
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& aCIt) const { return pCurrent != aCIt.pCurrent; }
+
+protected:
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template, the dereference and the increment)
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T>
+{
+    template <class, class> friend class BSTArray;
+
+public:
+    ~BSTArrayIterator() {}
+
+    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
+    BSTArrayIterator& operator++()
+    {
+        ++this->pCurrent;
+        return *this;
+    }
+
+protected:
+    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
+};
+
+// src: PC_PDB_2019 0x141b11be0 (Deallocate); src: PDB 1.10.155 (members, QAllocSize and QBuffer)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    unsigned int QAllocSize() const { return uiAllocSize; }
+    const void* QBuffer() const { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+
+private:
+    unsigned int uiAllocSize : 31;
+    unsigned int uiUsingInternalBuffer : 1;
+    union
+    {
+        unsigned char InternalA[8];
+        void* pExternal;
+    } Buffer;
+};
+
+// src: PDB 1.10.155 (the buffer union, QAllocSize and QBuffer)
+template <int SIZE>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    unsigned int QAllocSize() const { return ExtendedBuffer.Core.QAllocSize(); }
+    const void* QBuffer() const { return ExtendedBuffer.Core.QBuffer(); }
+    void* QBuffer() { return ExtendedBuffer.Core.QBuffer(); }
+
+private:
+    union
+    {
+        BSTSmallArrayHeapAllocatorCore Core;
+        unsigned char BufferSpaceExtension[8 + SIZE];
+    } ExtendedBuffer;
+};
+
+class ActiveEffect;
+
+// src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: begin, end and the member template ForEach)
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(QBuffer())); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(QBuffer()) + size); }
+
+    template <class TCallback>
+    BSContainer::ForEachResult ForEach(TCallback& functor);
+};
+
+// src: PDB 1.10.155 (class ActiveEffect: its reference-counted base and flags)
+class ActiveEffect : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~ActiveEffect();
+
+private:
+    uint8_t unknown00c[0x78];
+    unsigned int uiFlags;   // 84
+};
+
+// src: PDB 1.10.155 (class ActiveEffectList: members and the member template ForEach)
+class ActiveEffectList
+{
+public:
+    template <class TCallback>
+    void ForEach(TCallback& arFunctor)
+    {
+        ++ucIterating;
+        DataA.ForEach(arFunctor);
+        --ucIterating;
+    }
+
+private:
+    BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DataA;   // 0
+    unsigned char ucIterating;                                                                               // 18
+};
+
+class TESObjectREFR;
+
+// src: PDB 1.10.155 (class MagicTarget: virtual slots and the member template ForEachActiveEffect)
+class MagicTarget
+{
+public:
+    struct AddTargetData;
+
+    virtual ~MagicTarget();
+    virtual bool AddTarget(AddTargetData& arData);
+    virtual TESObjectREFR* GetTargetStatsObject();
+    virtual bool MagicTargetIsActor();
+    virtual bool IsInvulnerable() const;
+    virtual void InvalidateCommandedActorEffect(ActiveEffect*);
+    virtual bool CanAddActiveEffect() const = 0;
+    virtual ActiveEffectList* GetActiveEffectList() = 0;
+
+    template <class TCallback>
+    void ForEachActiveEffect(TCallback& arFunc)
+    {
+        ActiveEffectList* pList = GetActiveEffectList();
+        if (pList)
+            pList->ForEach(arFunc);
+    }
+
+private:
+    uint8_t unknown08[0x10];
+};
+
+// src: PDB 1.10.155 (base; the size, 0x110)
+class TESObjectREFR : public TESForm
+{
+protected:
+    virtual ~TESObjectREFR();
+
+private:
+    uint8_t unknown020[0xf0];
+};
+
+// src: PDB 1.10.155 (bases)
+class Actor : public TESObjectREFR, public MagicTarget
+{
+public:
+    virtual ~Actor();
+};
+
+// src: PDB 1.10.155 (base)
+class PlayerCharacter : public Actor
+{
+public:
+    virtual ~PlayerCharacter();
+};
+
+// src: PDB 1.10.155 (member, the conversion and the dereference)
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+protected:
+    T* m_pObject;
+};
+
+// a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
+extern NiPointer<PlayerCharacter> pPlayer_2;
+
+namespace PlayerActiveEffectChanged
+{
+    struct Event;
+}
+
+struct EndLoadGameEvent;
+
+namespace nsUIDebug
+{
+    // src: PDB 1.10.155 (class)
+    class UIDebugLogger_NoOp
+    {
+    };
+}
+
+// src: PDB 1.10.155 (bases, the member function; the size, 0x460)
+class HUDActiveEffectsModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>, public nsUIDebug::UIDebugLogger_NoOp
+{
+public:
+    virtual ~HUDActiveEffectsModel();
+
+private:
+    void PopulateActiveEffects();
+
+    uint8_t unknown010[0x450];
+};
+
+// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
+// src: PDB 1.10.155 (the lambda of PopulateActiveEffects: its captured this)
+struct AddActiveRadiationEffectsVisit
+{
+    HUDActiveEffectsModel* pThis;
+
+    // <lambda_7136aa7daa797b028adedcd7ff014b98>::operator() (src: PDB 1.10.155): the shared map has no name at this address.
+    BSContainer::ForEachResult HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect) const;
+};
+
+// src: PDB 1.10.155 (BSTArray::ForEach, the instance for this function's lambda; the game inlines it)
+template <>
+template <>
+inline BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<AddActiveRadiationEffectsVisit>(
+    AddActiveRadiationEffectsVisit& functor)
+{
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
+    for (BSTArrayIterator<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>> iter = begin(), iterEnd = end(); iter != iterEnd; ++iter)
+    {
+        eResult = functor.HUDActiveEffectsModel_lambda_7136aa7d_operator_call(*iter);
+        if (eResult != BSContainer::Continue)
+            break;
+    }
+    return eResult;
+}
+
+void HUDActiveEffectsModel::PopulateActiveEffects()
+{
+    if (pPlayer_2)
+    {
+        AddActiveRadiationEffectsVisit addActiveRadiationEffectsFunc = { this };
+        pPlayer_2->ForEachActiveEffect(addActiveRadiationEffectsFunc);
+    }
+}
+}   // namespace ns_HUDActiveEffectsModel_PopulateActiveEffects
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140a0a8a0
 namespace ns_HUDActiveEffectsModel_RemoveActiveEffect {
@@ -243,7 +633,7 @@ void HUDActiveEffectsModel::RemoveActiveEffect(const PlayerActiveEffectData& arE
 }   // namespace ns_HUDActiveEffectsModel_RemoveActiveEffect
 
 // @f4 0x140a0ac00
-namespace ns_lambda_7136aa7d_operator_call {
+namespace ns_HUDActiveEffectsModel_lambda_7136aa7d_operator_call {
 class RefCountedBase
 {
 public:
@@ -305,7 +695,7 @@ struct EntityRecord
 	explicit EntityRecord(const BSTSmartPointer<Entity>& a_entity) : entity(a_entity) {}
 
 	uint32_t nsPipboyStatsData_GetEffectIconID();
-	bool nsPipboyStatsData_ShouldStoreEffectData_PipboyStatsData(uint32_t a_value);
+	bool nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(uint32_t a_value);
 	bool nsPipboyStatsData_ShouldDisplayEffect(float a_value);
 
 	BSTSmartPointer<Entity> entity;  // 00
@@ -322,17 +712,17 @@ struct RecordSink
 
 struct RecordVisitor
 {
-	uint32_t lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& a_entity);
+	uint32_t HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& a_entity);
 
 	RecordSink* sink;  // 00
 };
 
-uint32_t RecordVisitor::lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& a_entity)
+uint32_t RecordVisitor::HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& a_entity)
 {
 	EntityRecord record(a_entity);
 	record.first = record.nsPipboyStatsData_GetEffectIconID();
 	record.second = nsHUDActiveEffects_CalculateIconColor(a_entity);
-	if (record.nsPipboyStatsData_ShouldStoreEffectData_PipboyStatsData(record.first)) {
+	if (record.nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(record.first)) {
 		float total = 0.0f;
 		if (record.entity.ptr && record.entity.ptr->holder) {
 			ValueHolder* holder = record.entity.ptr->holder;
@@ -344,10 +734,10 @@ uint32_t RecordVisitor::lambda_7136aa7d_operator_call(const BSTSmartPointer<Enti
 	}
 	return 1;
 }
-}   // namespace ns_lambda_7136aa7d_operator_call
+}   // namespace ns_HUDActiveEffectsModel_lambda_7136aa7d_operator_call
 
 // @f4 0x140a0b090
-namespace ns_BSTArray_ConditionalRemove_lambda_f09adf5e_bool {
+namespace ns_BSTArray_ConditionalRemove_PlayerActiveEffectData {
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -461,93 +851,17 @@ struct PlayerActiveEffectData
 // address).
 struct lambda_f09adf5ee9c8e1133c65616dc07da57a
 {
-    BSContainer::ForEachResult lambda_f09adf5e_operator_call(PlayerActiveEffectData& arData, bool& arbShouldDelete);
+    BSContainer::ForEachResult HUDActiveEffectsModel_lambda_f09adf5e_operator_call(PlayerActiveEffectData& arData, bool& arbShouldDelete);
     BSContainer::ForEachResult operator()(PlayerActiveEffectData& arData, bool& arbShouldDelete)
     {
-        return lambda_f09adf5e_operator_call(arData, arbShouldDelete);
+        return HUDActiveEffectsModel_lambda_f09adf5e_operator_call(arData, arbShouldDelete);
     }
 };
 
 // src: PC_PDB_2019 0x140a0b090
 template void BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024> >::ConditionalRemove<lambda_f09adf5ee9c8e1133c65616dc07da57a>(
     lambda_f09adf5ee9c8e1133c65616dc07da57a& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_f09adf5e_bool
-
-// @f4 0x140a0ba50
-namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
-
-namespace BSTGlobalEvent {
-    struct KillSDMEvent;
-    template <class T> class EventSource;
-}
-struct EndLoadGameEvent;
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-    virtual int ProcessEvent(const Event& event, void* source);
-};
-
-struct EventSourceSingleton {
-    EventSourceSingleton();
-
-    uint8_t unk08;
-};
-
-extern BSTGlobalEvent::EventSource<EndLoadGameEvent>* BSTSingletonSDMBase_pinstanceS_133;
-
-struct EventSinkArray {
-    EventSinkArray() {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct EventSourceLock {
-    EventSourceLock() {
-        lock.owningThread = 0;
-        lock.lockCount = 0;
-    }
-
-    volatile BSSpinLock lock;
-};
-
-template <class Event>
-struct BSTEventSource {
-    BSTEventSource() : notifying(false) {}
-
-    EventSourceLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-namespace BSTGlobalEvent {
-    template <>
-    class EventSource<EndLoadGameEvent> : public EventSourceSingleton, public BSTEventSink<KillSDMEvent>, public BSTEventSource<EndLoadGameEvent> {
-    public:
-        EventSource(void* manager);
-        virtual ~EventSource();
-    };
-}
-
-inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_133 = static_cast<BSTGlobalEvent::EventSource<EndLoadGameEvent>*>(this);
-}
-
-// src: RTTI (vtable)
-BSTGlobalEvent::EventSource<EndLoadGameEvent>::EventSource(void* manager) {
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
-}
-}   // namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor
+}   // namespace ns_BSTArray_ConditionalRemove_PlayerActiveEffectData
 
 // @f4 0x140a0cb60
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_ProcessEvent {

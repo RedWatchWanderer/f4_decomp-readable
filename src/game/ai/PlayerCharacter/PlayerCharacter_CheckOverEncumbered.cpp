@@ -35,8 +35,8 @@ namespace SendHUDMessage
     void ShowHUDMessage(const char* apMessage, const char* apSound, bool abThrottle, bool abWarning);
 }
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern float appTimer_fDelta;
 extern SettingT<GameSettingCollection> sOverEncumbered;
 extern SettingT<INISettingCollection> fEncumberedReminderTimer;
@@ -60,14 +60,14 @@ public:
 // src: PC_PDB_2019 0x140ea74d0
 void PlayerCharacter::CheckOverEncumbered(bool abInventoryChange)
 {
-    if (BSTSingletonSDMBase_pinstanceS_17->IsLoading())
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsLoading())
         return;
     char cState = GetExtraList()->GetPowerArmorState();
     if (cState == 0 || cState == 2 || cState == 7)
     {
         if (!abInventoryChange)
         {
-            if (BSTSingletonSDMBase_pinstanceS_26->GetMenuModeCount() > 0)
+            if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->GetMenuModeCount() > 0)
                 return;
             EncumberedTimer() += appTimer_fDelta;
             if (!(EncumberedTimer() >= fEncumberedReminderTimer.uValue.f))
@@ -76,7 +76,7 @@ void PlayerCharacter::CheckOverEncumbered(bool abInventoryChange)
         }
         if (IsOverEncumbered())
         {
-            UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+            UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (!pUI->GetMenuOpen(InterfaceStrings::QPowerArmorModMenu()))
                 SendHUDMessage::ShowHUDMessage(sOverEncumbered.uValue.str, 0, true, true);
         }

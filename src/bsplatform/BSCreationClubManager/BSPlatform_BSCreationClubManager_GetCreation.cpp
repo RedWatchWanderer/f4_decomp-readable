@@ -63,7 +63,7 @@ protected:
 };
 
 // vftable of the _Func_impl holding GetCreation's lambda
-extern const void* const std_Func_impl_vftable_169[];
+extern const void* const std_Func_impl_vftable_lambda_0334f482[];
 
 // the allocator of the _Func_impl: the game's operator new
 struct GetCreationLambdaAllocator
@@ -82,7 +82,7 @@ class __declspec(novtable) GetCreationLambdaImpl : public GetCreationFunctionImp
 {
 public:
     GetCreationLambdaImpl(const GetCreationLambda& arLambda, const GetCreationLambdaAllocator& arAllocator)
-        : GetCreationFunctionImplBase(std_Func_impl_vftable_169), kLambda(arLambda), kAllocator(arAllocator)
+        : GetCreationFunctionImplBase(std_Func_impl_vftable_lambda_0334f482), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 

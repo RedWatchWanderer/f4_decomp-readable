@@ -450,7 +450,7 @@ static inline void *ScrapAllocate(size_t aSize) { return GetMemoryManager().GetT
 static inline void ScrapDeallocate(void *apMem) { GetMemoryManager().GetThreadScrapHeap()->Deallocate(apMem); }
 
 extern void *operator_new(size_t aSize);
-extern void operator_delete_void(void *apMem);
+extern void operator_delete_BGSAIWorldLocation(void *apMem);
 extern void NVGodrays_Initialize();
 
 struct RendererResourceList {
@@ -594,7 +594,7 @@ void CreateD3DAndSwapChain() {
   ID3D11Device *pDevice11 = 0;
   GFSDK_SSAO_CustomHeap CustomHeap;
   CustomHeap.new_ = operator_new;
-  CustomHeap.delete_ = operator_delete_void;
+  CustomHeap.delete_ = operator_delete_BGSAIWorldLocation;
   BSGraphics_pContext->GetDevice(&pDevice11);
   int status = GFSDK_SSAO_CreateContext_D3D11(BSGraphics_pDevice, &NVHBAO_pAOContext, &CustomHeap);
   if (pDevice11)
@@ -633,8 +633,8 @@ void CreateD3DAndSwapChain() {
 }   // namespace ns_BSGraphics_CreateD3DAndSwapChain
 
 // @f4 0x141d1dce0
-namespace ns_operator_eq_D3D11_VIEWPORT_D3D11_VIEWPORT {
-extern "C" bool operator_eq_D3D11_VIEWPORT_D3D11_VIEWPORT(const float* self, const float* other)
+namespace ns_operator_eq_D3D11_VIEWPORT {
+extern "C" bool operator_eq_D3D11_VIEWPORT(const float* self, const float* other)
 {
     if (self[0] == other[0] &&
         self[1] == other[1] &&
@@ -647,7 +647,7 @@ extern "C" bool operator_eq_D3D11_VIEWPORT_D3D11_VIEWPORT(const float* self, con
     }
     return false;
 }
-}   // namespace ns_operator_eq_D3D11_VIEWPORT_D3D11_VIEWPORT
+}   // namespace ns_operator_eq_D3D11_VIEWPORT
 
 // @f4 0x142af5b80
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_BSGraphicsRenderer {

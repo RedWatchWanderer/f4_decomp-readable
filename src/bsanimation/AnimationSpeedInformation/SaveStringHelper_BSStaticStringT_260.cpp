@@ -18,7 +18,7 @@ public:
     unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
-extern const char string_2[];   // the empty string
+extern const char str_empty[];   // the empty string
 
 template <class T, int N>
 class FixedLengthMemoryManagementPol
@@ -32,7 +32,7 @@ class BSStringT : public Policy<T, N>
 {
 public:
     unsigned int length() const { if (sLen == 0xFFFF) return static_cast<unsigned int>(strlen(pString)); return sLen; }
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
     T* pString;
     unsigned short sLen;
     unsigned short sMaxLen;

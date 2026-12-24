@@ -18,7 +18,7 @@ namespace ns_bhkQuadOrientationController_FindSupportPoint {
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_bhkQuadOrientationController
 
-extern Setting bUseCastFromOffset_2; // bUseCastFromOffset:Havok
+extern Setting bUseCastFromOffset; // bUseCastFromOffset:Havok
 extern float bhkCharacterController_fMoveLimitMass; // collector size (src: PC_PDB_2019 0x141e173f0)
 
 class bhkWorld;
@@ -385,7 +385,7 @@ bool bhkQuadOrientationController::FindSupportPoint(bhkCharacterController& arCh
 		pickRes.SetClosestCollector(&collector);
 
 		arPos = SupportQueryPosA_WS[aiSupportIdx];
-		if (arContact.getComponent(2) != 1.175494351e-38f && bUseCastFromOffset_2.uValue.b)
+		if (arContact.getComponent(2) != 1.175494351e-38f && bUseCastFromOffset.uValue.b)
 		{
 			// Q14: take the paired position by value so both coordinates use the same load.
 			hkVector4f otherPos;

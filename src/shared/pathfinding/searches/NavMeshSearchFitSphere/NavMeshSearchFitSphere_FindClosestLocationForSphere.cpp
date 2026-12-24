@@ -78,8 +78,8 @@ struct BSFastNavmeshTriLocation {
 
 template <class T, class U> class AStarNode;
 
-bool BSPathingLocation_ResolveNavMeshInfo_void(BSPathingLocation* apLoc);
-bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation* apLoc, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>& arspMesh, unsigned short& arusTri);
+bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* apLoc);
+bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation* apLoc, BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>& arspMesh, unsigned short& arusTri);
 void BSPathingLocation_ctor_BSFastNavmeshTriLocation(BSPathingLocation* apThis, const BSFastNavmeshTriLocation& arLoc);
 void BSPathingLocation_operator_assign(BSPathingLocation* apThis, const BSPathingLocation& arLoc);
 void BSPathingLocation_dtor(BSPathingLocation* apThis);
@@ -166,10 +166,10 @@ bool NavMeshSearchFitSphere::FindClosestLocationForSphere(BSPathingLocation& arS
     fSphereRadius = afSphereRadius;
     ucActorTraversalFlags = aucActorTraversalFlags;
     bAllowWaterTriangles = abAllowWaterTriangles;
-    if (BSPathingLocation_ResolveNavMeshInfo_void(&arSearchStart)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(&arSearchStart)) {
         BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount> spstartMesh;
         unsigned short usstartTri;
-        if (BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&arSearchStart, spstartMesh, usstartTri)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arSearchStart, spstartMesh, usstartTri)) {
             keepMeshesAround.Add(spstartMesh);
             unsigned short usTri = usstartTri;
             BSFastNavmeshTriLocation startLoc(spstartMesh.pPtr, usTri, SearchCenter);

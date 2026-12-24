@@ -46,17 +46,17 @@ void* getVtablehkbStateMachineInternalState()
 }   // namespace ns_getVtablehkbStateMachineInternalState
 
 // @f4 0x141de7640
-namespace ns_hkArray_ctor_hkbStateMachineInternalStateReflection {
+namespace ns_hkArray_ctor_DelayedTransitionInfo {
 struct Obj
 {
-    void* hkArray_ctor_hkbStateMachineInternalStateReflection();
+    void* hkArray_ctor_DelayedTransitionInfo();
 };
 
-void* Obj::hkArray_ctor_hkbStateMachineInternalStateReflection()
+void* Obj::hkArray_ctor_DelayedTransitionInfo()
 {
     return this;
 }
-}   // namespace ns_hkArray_ctor_hkbStateMachineInternalStateReflection
+}   // namespace ns_hkArray_ctor_DelayedTransitionInfo
 
 // @f4 0x141de7650
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_ctor {
@@ -90,7 +90,7 @@ Object* hkbStateMachineInternalState_ctor(Object* apArg1)
 }   // namespace ns_hkbStateMachineInternalState_ctor
 
 // @f4 0x141de7670
-namespace ns_hkbStateMachineInternalState_operator_new_u_int64_void {
+namespace ns_hkbStateMachineInternalState_operator_new_hkbStateMachineInternalStateReflection {
 // src: PC_PDB_2019 0x141de7670
 class hkbStateMachineInternalState {
 public:
@@ -101,7 +101,7 @@ void * hkbStateMachineInternalState::operator new(unsigned __int64, void * arg1)
 {
     return arg1;
 }
-}   // namespace ns_hkbStateMachineInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbStateMachineInternalState_operator_new_hkbStateMachineInternalStateReflection
 
 // @f4 0x142affb50
 namespace ns_init_hkbStateMachineInternalStateClass {
@@ -125,8 +125,8 @@ extern void (*hkbStateMachineInternalStateTypeInfo_m_finishLoadedObjectFunction)
 extern void (*hkbStateMachineInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hkbStateMachineInternalStateTypeInfo_m_vtable;
 extern unsigned __int64 hkbStateMachineInternalStateTypeInfo_m_size;
-extern char string_2059[];
-extern char string_2060[];
+extern char str_hkbStateMachineInternalState[];
+extern char str_hkbStateMachineInternalState_2[];
 void* getVtablehkbStateMachineInternalState();
 void finishLoadedObjecthkbStateMachineInternalState();
 void cleanupLoadedObjecthkbStateMachineInternalState();
@@ -134,8 +134,8 @@ void cleanupLoadedObjecthkbStateMachineInternalState();
 void init_hkbStateMachineInternalStateTypeInfo()
 {
 	void* pResult = getVtablehkbStateMachineInternalState();
-	hkbStateMachineInternalStateTypeInfo = string_2059;
-	hkbStateMachineInternalStateTypeInfo_m_scopedName = string_2060;
+	hkbStateMachineInternalStateTypeInfo = str_hkbStateMachineInternalState;
+	hkbStateMachineInternalStateTypeInfo_m_scopedName = str_hkbStateMachineInternalState_2;
 	hkbStateMachineInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStateMachineInternalState;
 	hkbStateMachineInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStateMachineInternalState;
 	hkbStateMachineInternalStateTypeInfo_m_vtable = pResult;

@@ -11,15 +11,15 @@
 #include <string.h>
 
 // @f4 0x1426fd360
-namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue {
+namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript {
 class BSFixedString;
-extern void BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString&);
-extern BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString *, const BSFixedString&);
+extern void BSFixedString_ctor_2(BSFixedString *, const BSFixedString&);
+extern BSFixedString& BSFixedString_operator_assign(BSFixedString *, const BSFixedString&);
 class BSFixedString {
 public:
     const char *data;
-    BSFixedString(const BSFixedString& rhs) { BSFixedString_ctor_BSFixedString(this, rhs); }
-    BSFixedString& operator=(const BSFixedString& rhs) { return BSFixedString_operator_assign_BSFixedString(this, rhs); }
+    BSFixedString(const BSFixedString& rhs) { BSFixedString_ctor_2(this, rhs); }
+    BSFixedString& operator=(const BSFixedString& rhs) { return BSFixedString_operator_assign(this, rhs); }
 };
 
 namespace BSScript {
@@ -118,7 +118,7 @@ BoundScript::SimpleValue::SimpleValue(const SimpleValue& arOther)
     }
 }
 }
-}   // namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScript_BoundScript_SimpleValue
+}   // namespace ns_BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript
 
 // @f4 0x1426fd800
 namespace ns_BSScript_BoundScript_SimpleValue_FromArray {
@@ -699,19 +699,19 @@ void SimpleValue::AsArray(BSScrapArray<SimpleValue> &arkValue) const {
 }   // namespace ns_BSScript_BoundScript_SimpleValue_AsArray
 
 // @f4 0x1426fe730
-namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+namespace ns_BSScript_BoundScript_Create_uint {
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Ref_BSScript_BoundScript_ctor {long count;Ref_BSScript_BoundScript_ctor(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
 struct Source {char fields[0x10];unsigned packed;char unknown[4];char entries;};
 struct Owner {Ref_BSScript_BoundScript_ctor* ref;void BSScript_BoundScript_Create(void*,unsigned,unsigned,void*);};
 void Owner::BSScript_BoundScript_Create(void* arg,unsigned value,unsigned n,void* entries){Context scope(0x16);Ref_BSScript_BoundScript_ctor* result=new(n) Ref_BSScript_BoundScript_ctor(arg,value,n,entries);Ref_BSScript_BoundScript_ctor* old=ref;if(result!=old){if(result)_InterlockedIncrement(&result->count);ref=result;if(old&&!_InterlockedDecrement(&old->count))old->BSScript_BoundScript_scalar_deleting_dtor(1);}}
-}   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript
+}   // namespace ns_BSScript_BoundScript_Create_uint
 
 // @f4 0x1426fe820
-namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_2 {
+namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript {
 // src: PC_PDB_2019 0x1426fe820
 
 namespace BSStringPool { class Entry; }
@@ -758,8 +758,8 @@ namespace BSScript { class BoundScript; }
 void* BSScript_BoundScript_scalar_deleting_dtor(BSScript::BoundScript* p, unsigned int f);
 
 struct MemoryContextScope {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -814,10 +814,10 @@ void BoundScript::Create(BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRe
     arOutResult = new BoundScript(asType, aeDiffType);
 }
 }
-}   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_2
+}   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript
 
 // @f4 0x1426fe960
-namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_3 {
+namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_2 {
 struct PropertySetting { char data[32]; };
 struct BoundScript {
     int refCount;
@@ -842,8 +842,8 @@ void BoundScript_Create(BoundScriptPtr& arOutResult, const BSFixedString& asType
 {
     struct ScopedContext {
         uint32_t previous;
-        ScopedContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-        ~ScopedContext() { etMemContextS_2 = previous; }
+        ScopedContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+        ~ScopedContext() { etMemContextS = previous; }
     } scoped(22);
     unsigned int count = arCopyFrom.uiPropertyCount;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -859,12 +859,12 @@ void BoundScript_Create(BoundScriptPtr& arOutResult, const BSFixedString& asType
             BSScript_BoundScript_scalar_deleting_dtor(old, 1);
     }
 }
-}   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_3
+}   // namespace ns_BSScript_BoundScript_Create_BSScriptBoundScript_2
 
 // @f4 0x1426fec80
 namespace ns_BSScript_BoundScript_Copy {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Ref_BSScript_BoundScript_ctor {long count;Ref_BSScript_BoundScript_ctor(void*,unsigned,unsigned,void*);static void* operator new(size_t,unsigned n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate((size_t)n*32+24,0,false);}void BSScript_BoundScript_scalar_deleting_dtor(unsigned);};
@@ -876,12 +876,12 @@ void Owner::BSScript_BoundScript_Copy(Source* source){Context scope(0x16);unsign
 // @f4 0x1426fee70
 namespace ns_BSScript_BoundScript_MakeDiff {
 // The memory context of the current thread.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct Unknown_ContextScope {
-    Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1031,7 +1031,7 @@ void BoundScript::MakeDiff(BSTSmartPointer<BoundScript>& arOutDiff, const BoundS
 }   // namespace ns_BSScript_BoundScript_MakeDiff
 
 // @f4 0x1427001f0
-namespace ns_BSTBTreePolicy_InsertEntry_BSScriptBoundScript {
+namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect {
 class BSFixedString {
 public:
   const void *entry;
@@ -1182,10 +1182,10 @@ bool StringScrapTree::InsertEntry(
   }
   return ok;
 }
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSScriptBoundScript
+}   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_PreviousValueInvokedDetect
 
 // @f4 0x142700560
-namespace ns_BSTBTreePolicy_InsertEntry_BSScriptBoundScript_2 {
+namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet {
 // Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
 
 class BSFixedString
@@ -1302,7 +1302,7 @@ bool BSTBTreePolicy<Key, Value, Entry, Allocator, NodeSize, Flags>::InsertEntry(
 typedef BSTBTreePolicy<BSFixedString, BSFixedString, BSTScrapSet<BSFixedString>::Entry, BSTObjectArenaScrapAlloc, 128, 0> FixedStringTreePolicy;
 
 template bool FixedStringTreePolicy::InsertEntry<FixedStringTreePolicy::NoOpFunctor>(FixedStringTreePolicy::Node*&, const BSFixedString&, const BSFixedString&, FixedStringTreePolicy::NoOpFunctor&, bool);
-}   // namespace ns_BSTBTreePolicy_InsertEntry_BSScriptBoundScript_2
+}   // namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet
 
 // @f4 0x1427011f0
 namespace ns_BSTArray_BSScript_BoundScript_PropertySetting_BSScrapArrayAllocator_Add {

@@ -90,7 +90,7 @@ struct LOADED_REF_DATA
 
 namespace BSResource
 {
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ModelEntryQueue* apQueue, ModelEntry* apEntry);
+void BSResource_EntryQueue_Push_NiNode(ModelEntryQueue* apQueue, ModelEntry* apEntry);
 
 template <unsigned int BUCKETS>
 struct ModelEntryBucketQueue
@@ -98,7 +98,7 @@ struct ModelEntryBucketQueue
     void Push(ModelEntry* apEntry)
     {
         size_t uiSlot = uiStep + (BUCKETS - 1U);
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&Buckets[uiSlot & (BUCKETS - 1U)], apEntry);
+        BSResource_EntryQueue_Push_NiNode(&Buckets[uiSlot & (BUCKETS - 1U)], apEntry);
     }
 
     ModelEntryQueue Buckets[BUCKETS];
@@ -165,11 +165,11 @@ public:
 }
 }
 
-extern unsigned char BSTScatterTableKernel_deadbeef_38;
-extern unsigned char BSTScatterTableKernel_deadbeef_39;
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern unsigned char BSTScatterTableKernel_deadbeef_NiObject_bool_256;
 extern unsigned int NiObjectNET_ms_eCopyType;
 extern char NiObjectNET_ms_cAppendCharacter;
-extern ModelDBState* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDBState* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
@@ -177,11 +177,11 @@ void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 bool TESModelDB_ExistsIn(const char* apPath);
 bool BGSMod_Attachment_Mod_GetHighResLODModel(const BGSMod::Attachment::Mod* apMod, char* apBuffer, unsigned int auiSize);
 bool BGSMod_Attachment_Mod_GetFirstPersonModel(const BGSMod::Attachment::Mod* apMod, char* apBuffer, unsigned int auiSize);
-int BSModelDB_Demand_BSModelDB(const char* apPath, ModelHandle* apHandle, void* apArgs);
+int BSModelDB_Demand_BSResource(const char* apPath, ModelHandle* apHandle, void* apArgs);
 float TESObjectREFR_GetScale(const TESObjectREFR* apReference);
 NiObject* NiObject_Clone_NiCloningProcess(NiObject* apObject, NiCloningProcess* apProcess);
-void BSTScatterTableBase_dtor_BGSGrassManager_2(CloneScatterTable* apTable);
-void BSTScatterTableBase_dtor_BGSGrassManager(CloneScatterTable* apTable);
+void BSTScatterTableBase_dtor_NiObject_bool_256(CloneScatterTable* apTable);
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(CloneScatterTable* apTable);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::ModelEntry* apEntry);
 
 // src: PC_PDB_2019 0x1402f2f80
@@ -204,7 +204,7 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(LoadData& arData, bool abHighResLODMod
 
         ModelHandle hres;
 
-        if (BSModelDB_Demand_BSModelDB(pModel, &hres, arData.pArgs) == 0)
+        if (BSModelDB_Demand_BSResource(pModel, &hres, arData.pArgs) == 0)
         {
             spResult = hres.pEntry->spData;
 
@@ -240,11 +240,11 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(LoadData& arData, bool abHighResLODMod
             }
 
             NiCloningProcess cloneData;
-            cloneData.CloneMap.pSentinel = &BSTScatterTableKernel_deadbeef_38;
+            cloneData.CloneMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
             cloneData.kScale.z = fScale;
             cloneData.kScale.y = fScale;
             cloneData.kScale.x = fScale;
-            cloneData.ProcessMap.pSentinel = &BSTScatterTableKernel_deadbeef_39;
+            cloneData.ProcessMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
             cloneData.CloneMap.uiSize = 0;
             cloneData.CloneMap.uiFree = 0;
             cloneData.eCopyType = NiObjectNET_ms_eCopyType;
@@ -258,15 +258,15 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(LoadData& arData, bool abHighResLODMod
 
             spResult = static_cast<NiNode*>(NiObject_Clone_NiCloningProcess(spResult, &cloneData));
 
-            BSTScatterTableBase_dtor_BGSGrassManager_2(&cloneData.ProcessMap);
-            BSTScatterTableBase_dtor_BGSGrassManager(&cloneData.CloneMap);
+            BSTScatterTableBase_dtor_NiObject_bool_256(&cloneData.ProcessMap);
+            BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneData.CloneMap);
         }
 
         arData.NodeStack[arData.uiNodeCount++] = spResult;
 
         if (hres.pEntry != nullptr)
         {
-            ModelDBState* pDB = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDBState* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             BSResource::ModelEntry* pEntry = hres.pEntry;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
                 pDB->ReleaseQueue.Push(pEntry);

@@ -9,14 +9,14 @@
 namespace ns_HUDScreenModel_dtor {
 extern "C" void* HUDScreenModel_vftable;
 extern "C" void* BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_vftable;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_125;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_4;
-extern "C" void* BSTSingletonSDMBase_pinstanceS_126;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_HUDScreenModel;
 extern "C" void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink(void* source, void* sink);
 extern "C" void* Interface3D_Renderer_GetByName(void* name);
 extern "C" void Interface3D_Renderer_Release(void* renderer);
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-extern "C" void BSResource_EntryQueue_Push_BGSDeferredPathHelper(void* queue, void* entry);
+extern "C" void BSResource_EntryQueue_Push_NiNode(void* queue, void* entry);
 extern "C" void BSFixedString_dtor(void* str);
 
 // src: PC_PDB_2019 0x140a02f50
@@ -24,7 +24,7 @@ void HUDScreenModel_dtor(void* self)
 {
     *(void**)self = &HUDScreenModel_vftable;
 
-    void* source = BSTSingletonSDMBase_pinstanceS_125;
+    void* source = BSTSingletonSDMBase_pinstanceS_UIAdvanceMenusFunctionCompleteEvent;
     if (source)
         BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink((char*)source + 0x10, self);
 
@@ -35,19 +35,19 @@ void HUDScreenModel_dtor(void* self)
 
     void* entry = *(void**)((char*)self + 0x18);
     if (entry) {
-        void* db = BSTSingletonSDMBase_pinstanceS_4;
+        void* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
             uint32_t current = *(uint32_t*)((char*)db + 0x8b700);
             const uint32_t* pCurrent = &current;
             const uint32_t& previous = *pCurrent + 0x1ff;
             void* queue = (char*)db + 0x88700 + (size_t)(previous % 0x200) * 24;
-            BSResource_EntryQueue_Push_BGSDeferredPathHelper(queue, entry);
+            BSResource_EntryQueue_Push_NiNode(queue, entry);
         }
     }
 
     BSFixedString_dtor(name);
     *(void**)self = &BSTEventSink_UIAdvanceMenusFunctionCompleteEvent_vftable;
-    BSTSingletonSDMBase_pinstanceS_126 = 0;
+    BSTSingletonSDMBase_pinstanceS_HUDScreenModel = 0;
 }
 }   // namespace ns_HUDScreenModel_dtor
 
@@ -56,7 +56,7 @@ namespace ns_HUDScreenModel_ProcessEvent {
 struct HUDItem;
 struct HUDItemTable;
 
-extern HUDItemTable* BSTSingletonSDMBase_pinstanceS_26;
+extern HUDItemTable* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
 HUDItem* Interface3D_Renderer_GetByName(HUDItemTable* table);
 bool UI_CustomRendererHasQuads(HUDItemTable* table, HUDItemTable* screenData);
@@ -83,7 +83,7 @@ int HUDScreenModel_ProcessEvent(HUDScreenModel* self)
     HUDItem* item = Interface3D_Renderer_GetByName(data);
     if (item == nullptr)
         return 0;
-    bool state = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_26, data);
+    bool state = UI_CustomRendererHasQuads(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, data);
     if (state == item->enabled)
         return 0;
     if (state)

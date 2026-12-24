@@ -74,7 +74,7 @@ extern void HackingGame_Update(unsigned __int64 auiTime);
 extern bool TerminalMenu_IsTextAnimating(TerminalMenu *self);
 extern void TerminalMenu_SetResponseText(TerminalMenu *self, char const *apText, unsigned int auiHowLongMS);
 extern void TerminalMenu_SetMode(TerminalMenu *self, TerminalMenu::Mode aeNewMode);
-extern BGSNote *TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(RefHandle &arhHolotapeOriginalRef, unsigned int &aruiCurrentHolotapeBaseID,
+extern BGSNote *TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(RefHandle &arhHolotapeOriginalRef, unsigned int &aruiCurrentHolotapeBaseID,
                               unsigned short &arusCurrentHolotapeRefID);
 extern BGSTerminal *BGSNote_GetNoteTerminal(BGSNote const *self);
 extern BGSTerminal *TerminalMenuUtils_GetTopLevel();
@@ -113,7 +113,7 @@ static __forceinline BGSNote *currentHolotape() {
   RefHandle handle;
   unsigned baseID;
   unsigned short refID;
-  return TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(handle, baseID, refID);
+  return TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(handle, baseID, refID);
 }
 
 static __forceinline BGSTerminal *GetBaseObject(const TESObjectREFR *ref) {

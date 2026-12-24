@@ -182,7 +182,7 @@ public:
     float GetPlayerUpdateMult() const;
 };
 extern bool bForceAutoVanityMode_G_uValue_str;
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta, fBS2HkScaleSC_PlayerCamera, bhkWorld_fPhysicsUpdateTimeS;
 
 // src: PC_PDB_2019 0x141249690
@@ -214,7 +214,7 @@ void PlayerCamera::UpdateCamera() throw() {
     if (IsInState(Transition))
         static_cast<ThirdPersonState*>(CameraStatesA[ThirdPerson].pPtr)->UpdateTranslation();
     float seconds = appTimer_fDelta;
-    float step = BSTSingletonSDMBase_pinstanceS_57->GetPlayerUpdateMult();
+    float step = BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerUpdateMult();
     step *= seconds * fFOVAdjustPerSec;
     if (fabsf(step) > fabsf(fFOVAdjustTarget - fFOVAdjustCurrent))
         fFOVAdjustCurrent = fFOVAdjustTarget;

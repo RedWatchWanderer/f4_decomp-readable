@@ -6,7 +6,7 @@
 
 // @f4 0x1419cd1d0
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbSequence_ctor_hkbSequence {
+namespace ns_hkbSequence_ctor_2 {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -301,7 +301,7 @@ hkbSequence::hkbSequence(const hkbSequence& seq) :
         data->addReference();
     }
 }
-}   // namespace ns_hkbSequence_ctor_hkbSequence
+}   // namespace ns_hkbSequence_ctor_2
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1419cd5d0

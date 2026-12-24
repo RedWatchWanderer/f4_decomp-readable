@@ -83,7 +83,7 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 // The elements: the storage part has its own cleanup, which also runs when clearing them fails.
 struct ElementStorage;
-void bnet_impl_FixedVector_ClearStaticBuffer_24(ElementStorage* range);
+void bnet_impl_FixedVector_ClearStaticBuffer_CdpChunk(ElementStorage* range);
 void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(ElementStorage* range);
 void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Tidy(ElementStorage* range);
 
@@ -101,7 +101,7 @@ struct CdpChunkVector
     __forceinline ~CdpChunkVector()
     {
         if (storage.first == storage.last)
-            bnet_impl_FixedVector_ClearStaticBuffer_24(&storage);
+            bnet_impl_FixedVector_ClearStaticBuffer_CdpChunk(&storage);
         else
             std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(&storage);
         size = 0;

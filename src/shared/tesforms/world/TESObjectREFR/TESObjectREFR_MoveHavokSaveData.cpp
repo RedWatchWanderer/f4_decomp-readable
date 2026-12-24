@@ -164,7 +164,7 @@ class BGSSaveLoadManager {
 public:
   unsigned char GetMinorVersion();
 };
-extern BGSSaveLoadManager *pSaveLoadManager_2;
+extern BGSSaveLoadManager *pSaveLoadManager;
 
 class ScrapHeap {
 public:
@@ -175,7 +175,7 @@ public:
 static inline void InitHeader(BGSSaveFormBuffer &buffer, unsigned aiFormID,
                               unsigned char acFormType) {
   buffer.SetHeader(aiFormID, BGSChangeFlags(4), static_cast<ENUM_FORM_ID>(acFormType),
-                   pSaveLoadManager_2->GetMinorVersion());
+                   pSaveLoadManager->GetMinorVersion());
 }
 
 struct HavokSaveEntry {

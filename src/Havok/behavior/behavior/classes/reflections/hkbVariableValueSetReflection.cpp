@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <cstdint>
 #include <windows.h>
+#include <stdint.h>
 
 // @f4 0x1419b4400
 namespace ns_finishLoadedObjecthkbVariableValueSet {
@@ -90,10 +91,24 @@ Object* hkbVariableValueSet_ctor(Object* apArg1)
 }   // namespace ns_hkbVariableValueSet_ctor
 
 // @f4 0x1419b4470
-namespace ns_hkbVariableValueSet_operator_new_u_int64_void {
+namespace ns_hkbVariableValueSet_operator_new_hkbVariableValueSetReflection {
 // src: PC_PDB_2019 0x1419b4470  static void* hkbVariableValueSet::operator new(unsigned __int64, void* p)
-void* hkbVariableValueSet_operator_new_u_int64_void(unsigned __int64 size, void* p)
+void* hkbVariableValueSet_operator_new_hkbVariableValueSetReflection(unsigned __int64 size, void* p)
 {
     return p;
 }
-}   // namespace ns_hkbVariableValueSet_operator_new_u_int64_void
+}   // namespace ns_hkbVariableValueSet_operator_new_hkbVariableValueSetReflection
+
+// @f4 0x142ae51c0
+namespace ns_init_hkbVariableValueSetClass {
+extern unsigned char hkbVariableValueSet_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbVariableValueSetClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbVariableValueSetClass()
+{
+    hkClass_ctor(hkbVariableValueSetClass, "hkbVariableValueSet", hkReferencedObjectClass_2, 64, 0, 0, 0, 0, hkbVariableValueSet_Members, 3, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbVariableValueSetClass

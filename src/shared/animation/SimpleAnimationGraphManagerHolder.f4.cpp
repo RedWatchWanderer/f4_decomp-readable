@@ -7,7 +7,7 @@
 #include <cstring>
 
 // @f4 0x1408217b0
-namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray_BSStaticStringT_260_IO_TASK_PRIORITY {
+namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 class MemoryManager {
@@ -27,11 +27,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -186,12 +186,12 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(
     }
     return false;
 }
-}   // namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray_BSStaticStringT_260_IO_TASK_PRIORITY
+}   // namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray
 
 // @f4 0x1408218e0
-namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY {
+namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject {
 extern "C" unsigned tls_index;                    // _tls_index
-extern "C" __declspec(thread) int etMemContextS_2;      // src: PDB 1.10.155
+extern "C" __declspec(thread) int etMemContextS;      // src: PDB 1.10.155
 
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];       // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];       // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable  // src: PDB 1.10.155
@@ -233,28 +233,28 @@ struct ScrapAllocatorFunctor
 struct TagGuard
 {
     int saved;
-    TagGuard() : saved(etMemContextS_2) { etMemContextS_2 = 0x73; }
-    ~TagGuard() { etMemContextS_2 = saved; }
+    TagGuard() : saved(etMemContextS) { etMemContextS = 0x73; }
+    ~TagGuard() { etMemContextS = saved; }
 };
 
-extern "C" void BSFixedString_ctor_void(BSFixedString* str);                       // BSFixedString::BSFixedString  // src: PDB 1.10.155
+extern "C" void BSFixedString_ctor(BSFixedString* str);                       // BSFixedString::BSFixedString  // src: PDB 1.10.155
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);                       // BSTArrayBase::BSTArrayBase  // src: PDB 1.10.155
 extern "C" bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(void* ar3DForInfo, int, BSFixedString* strPath);  // AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D  // src: PDB 1.10.155
 extern "C" const char* BSFixedString_QString(BSFixedString* str);                // BSFixedString::QString  // src: PDB 1.10.155
 extern "C" void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(StaticString260* dest, const char* src, int);  // BSStringT::Set  // src: PDB 1.10.155
-extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray_BSStaticStringT_260_IO_TASK_PRIORITY(void* holder, StaticStringArray* paths, int priority);  // CreateBackgroundSimpleManager  // src: PDB 1.10.155
+extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray(void* holder, StaticStringArray* paths, int priority);  // CreateBackgroundSimpleManager  // src: PDB 1.10.155
 extern "C" void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);        // BSScrapArrayAllocator::Deallocate  // src: PDB 1.10.155
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);                       // BSTArrayBase::~BSTArrayBase  // src: PDB 1.10.155
 extern "C" void BSFixedString_dtor(BSFixedString* str);                       // BSFixedString::~BSFixedString  // src: PDB 1.10.155
 
 // SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager  src: PDB 1.10.155
-bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY(void* holder, void* ar3DForInfo, int priority)
+bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(void* holder, void* ar3DForInfo, int priority)
 {
     TagGuard guard;
     bool result = false;
 
     BSFixedString strPath;
-    BSFixedString_ctor_void(&strPath);
+    BSFixedString_ctor(&strPath);
 
     StaticStringArray filePathA;
     filePathA.pScrapHeap = nullptr;
@@ -282,7 +282,7 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_
             }
         }
 
-        result = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray_BSStaticStringT_260_IO_TASK_PRIORITY(holder, &filePathA, priority);
+        result = SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray(holder, &filePathA, priority);
     }
 
     if (filePathA.pBuffer != nullptr)
@@ -307,4 +307,4 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_
     BSFixedString_dtor(&strPath);
     return result;
 }
-}   // namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject_IO_TASK_PRIORITY
+}   // namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject

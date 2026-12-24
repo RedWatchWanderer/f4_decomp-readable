@@ -1,256 +1,387 @@
 // Functions of bshavok/bhkCharacterController in the original source (src: PDB 1.10.155).
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "BSScrapArray.h"
-#include "NiExtraData.h"
-#include "NiRefObject.h"
-#include "BSFixedString.h"
-#include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+#include "BSTArray.h"
 
-// @f4 0x141d9b8d0
-#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_bhkCharacterController_RemoveCharConWorldObjFrom3D {
-#define BSTARRAY_SPECIAL_MEMBERS
-#define BSSCRAPARRAY_SPECIAL_MEMBERS
+// @f4 0x141d9ab20
+#pragma push_macro("g_vectorfConstants")
+#pragma push_macro("hkSse_floatTwo")
+namespace ns_bhkCharacterController_CheckInsideOfObject {
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
+#define g_vectorfConstants g_vectorfConstants_2
+#define hkSse_floatTwo hkMath_hkSse_floatTwo
 
-template <class T> class NiPointer {
+struct hkcdRay {
+  hkVector4f m_origin, m_direction, m_invDirection;
+  void setOriginDirection(const hkVector4f &start, const hkVector4f &direction,
+                          const hkSimdFloat32 &fraction) {
+    hkVector4f dir;
+    dir.setXYZ_W(direction, fraction);
+    dir.m_quad =
+        _mm_andnot_ps(_mm_cmpeq_ps(_mm_setzero_ps(), dir.m_quad), dir.m_quad);
+    hkVector4f inv;
+    inv.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(dir);
+    inv.setInt24W(int(
+        dir.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>()));
+    m_direction = dir;
+    m_invDirection = inv;
+    m_origin = start;
+  }
+};
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+
+extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
+
+struct TimerRecord {
+  const char *name;
+  unsigned ticks;
+};
+struct Monitor {
+  void *start;
+  char *end;
+  void *capacity;
+  char *limit;
+  void timer(const char *name) {
+    char *cursor = end;
+    char *cap = limit;
+    TimerRecord *command = reinterpret_cast<TimerRecord *>(cursor);
+    if (cursor < cap) {
+      command->name = name;
+      const unsigned ticks = static_cast<unsigned>(__rdtsc());
+      command->ticks = ticks;
+      end = reinterpret_cast<char *>(command + 1);
+    }
+  }
+};
+
+struct hknpQueryFilterData {
+  hknpQueryFilterData()
+      : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
+  unsigned short m_materialId;
+  unsigned m_collisionFilterInfo;
+  void *m_userData;
+};
+struct hknpCollisionQuery {
+  hknpCollisionQuery() {
+    m_filter = 0;
+    m_levelOfDetail = 0;
+  }
+  const void *m_filter;
+  hknpQueryFilterData m_filterData;
+  unsigned char m_levelOfDetail;
+};
+struct hknpShape;
+struct hknpShapeKeyPath {
+  hknpShapeKeyPath() : m_key(0xffffffff), m_size(0) {}
+  unsigned m_key;
+  unsigned m_size;
+};
+struct hknpShapeQueryInfo {
+  hknpShapeQueryInfo() : m_body(0), m_rootShape(0), m_shapeToWorld(0) {
+    m_parentShape = 0;
+    m_shapeKeyMask = 0;
+    m_shapeIsScaled = 0;
+    m_shapeScaleMode = 0;
+    m_shapeConvexRadius = 0.0f;
+    m_shapeScale = xmm_3f8000003f8000003f8000003f800000;
+    m_shapeScaleOffset.setZero();
+  }
+  hkPadSpu<const void *> m_body;
+  hkPadSpu<const hknpShape *> m_rootShape;
+  hkPadSpu<const hknpShape *> m_parentShape;
+  hknpShapeKeyPath m_shapeKeyPath;
+  hkPadSpu<const hkTransformf *> m_shapeToWorld;
+  hkPadSpu<const void *> m_shapeKeyMask;
+  hkPadSpu<float> m_shapeConvexRadius;
+  hkPadSpu<unsigned> m_shapeIsScaled, m_shapeScaleMode;
+  hkVector4f m_shapeScale, m_shapeScaleOffset;
+};
+struct hknpCollisionResult {
+  struct BodyInfo {
+    unsigned m_bodyId;
+    unsigned short m_shapeMaterialId;
+    unsigned m_shapeKey;
+    unsigned m_shapeCollisionFilterInfo;
+    unsigned __int64 m_shapeUserData;
+  };
+  hkVector4f m_position;
+  hkVector4f m_normal;
+  float m_fraction;
+  BodyInfo m_queryBodyInfo;
+  BodyInfo m_hitBodyInfo;
+  unsigned m_queryType;
+  unsigned m_hitResult;
+};
+class hknpCollisionQueryCollector {
 public:
-  T *m_pObject;
-  NiPointer(T *object = 0) : m_pObject(object) {
-    if (object)
-      object->IncRefCount();
+  virtual void reset();
+  virtual void addHit(const hknpCollisionResult &hit);
+  unsigned m_hints;
+  hkSimdFloat32 m_earlyOutThreshold;
+};
+class hknpClosestHitCollector : public hknpCollisionQueryCollector {
+public:
+  hknpClosestHitCollector() {
+    m_hints = 0;
+    reset();
   }
-  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) {
-    if (m_pObject)
-      m_pObject->IncRefCount();
-  }
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *operator->() const { return m_pObject; }
-  bool operator!=(const NiPointer &rhs) const {
-    return m_pObject != rhs.m_pObject;
-  }
-  operator T *() const { return m_pObject; }
   void reset() {
-    T *old = m_pObject;
-    if (old) {
-      m_pObject = 0;
-      old->DecRefCount();
-    }
+    m_hit.m_queryType = 0;
+    m_hit.m_hitResult = 0;
+    m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hit.m_position.setZero();
+    m_hit.m_normal.setZero();
+    m_hit.m_fraction = 3.40282e38f;
+    m_hit.m_queryBodyInfo.m_bodyId = 0x7fffffff;
+    m_hit.m_queryBodyInfo.m_shapeKey = 0xffffffff;
+    m_hit.m_queryBodyInfo.m_shapeMaterialId = 0xffff;
+    m_hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
+    m_hit.m_queryBodyInfo.m_shapeUserData = 0;
+    m_hit.m_hitBodyInfo.m_bodyId = 0x7fffffff;
+    m_hit.m_hitBodyInfo.m_shapeKey = 0xffffffff;
+    m_hit.m_hitBodyInfo.m_shapeMaterialId = 0xffff;
+    m_hit.m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
+    m_hit.m_hitBodyInfo.m_shapeUserData = 0;
+    m_hasHit = false;
+  }
+  hknpCollisionResult m_hit;
+  hkBool m_hasHit;
+};
+struct hknpRayCastQuery : hknpCollisionQuery {
+  hkcdRay m_ray;
+  unsigned m_flags;
+  hknpRayCastQuery() : m_flags(0) {}
+  void setEndPoints(const hkVector4f &start, const hkVector4f &end) {
+    hkVector4f direction;
+    direction.setSub(end, start);
+    m_ray.setOriginDirection(start, direction,
+                             hkSimdFloat32::getConstant<HK_QUADREAL_1>());
   }
 };
-class NiNode;
-class NiAVObject;
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiControllerManager;
-class NiGeometry;
-class NiLight;
-class NiNode;
-class NiObjectGroup;
-class NiParticleSystem;
-class NiParticles;
-class NiRTTI;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-struct bhkBlendCollisionObject;
-struct bhkLimitedHingeConstraint;
-class bhkNPCollisionObject;
-struct bhkNiCollisionObject;
-struct bhkRigidBody;
+class hknpInplaceTriangleShape {
+  __declspec(align(16)) unsigned char m_buffer[240];
 
-class NiObject : public NiRefObject {
 public:
-  virtual ~NiObject();
-  virtual NiRTTI const *GetRTTI() const;
-  virtual NiNode *IsNode();
-  virtual NiNode const *IsNode() const;
-  virtual NiSwitchNode *IsSwitchNode();
-  virtual BSFadeNode *IsFadeNode();
-  virtual BSMultiBoundNode *IsMultiBoundNode();
-  virtual BSGeometry *IsGeometry();
-  virtual NiTriStrips *IsTriStrips();
-  virtual BSTriShape *IsTriShape();
-  virtual BSDynamicTriShape *IsDynamicTriShape();
-  virtual BSSegmentedTriShape *IsSegmentedTriShape();
-  virtual BSSubIndexTriShape *IsSubIndexTriShape();
-  virtual NiGeometry *IsNiGeometry();
-  virtual NiTriBasedGeom *IsNiTriBasedGeom();
-  virtual NiTriShape *IsNiTriShape();
-  virtual NiParticles *IsParticlesGeom();
-  virtual NiParticleSystem *IsParticleSystem();
-  virtual BSLines *IsLinesGeom();
-  virtual NiLight *IsLight();
-  virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-  virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-  virtual bhkRigidBody *IsBhkRigidBody() const;
-  virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-  virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
-  virtual NiObject *CreateClone(NiCloningProcess &__formal);
-  virtual void LinkObject(NiStream &__formal);
-  virtual void unresolved_vfunc_28();
-  virtual bool RegisterStreamables(NiStream &stream);
-  virtual void SaveBinary(NiStream &__formal);
-  virtual bool IsEqual(NiObject *pObject);
-  virtual void ProcessClone(NiCloningProcess &kCloning);
-  virtual unsigned int GetBlockAllocationSize() const;
-  virtual void PostLinkObject(NiStream &__formal);
-  virtual NiRTTI const *GetStreamableRTTI() const;
-  virtual void SetGroup(NiObjectGroup *__formal);
-  virtual NiObjectGroup *GetGroup() const;
-  virtual NiControllerManager *IsNiControllerManager();
-  virtual void unresolved_vfunc_39();
-};
-class NiObjectNET : public NiObject {
-public:
-  BSFixedString m_kName;
-  void *m_spControllers;
-  void *pExtra;
-  NiExtraData *GetExtraData(const BSFixedString &) const;
-};
-class NiCollisionObject : public NiObject {
-public:
-  virtual void SetSceneGraphObject(NiAVObject *apSceneObject);
-  NiAVObject *m_pkSceneObject;
-};
-class NiAVObject : public NiObjectNET {
-public:
-  NiNode *m_pkParent;
-  char m_kLocal[0x40], m_kWorld[0x40], m_kWorldBound[0x10],
-      m_kPreviousWorld[0x40];
-  NiPointer<NiCollisionObject> m_spCollisionObject;
-  void DetachFromScenegraph();
-};
-template <class T> class NiTNewInterface {};
-template <class T, class Policy = NiTNewInterface<T>> class NiTArray {
-public:
-  virtual ~NiTArray();
-  void Compact();
-  T *m_pBase;
-  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-};
-class NiNode : public NiAVObject {
-public:
-  unsigned __int64 m_uFlags, uiUserData;
-  float fFadeAmount;
-  unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel,
-      ucPreviousMeshLODLevel;
-  NiTArray<NiPointer<NiAVObject>> m_kChildren;
-};
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-  typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> AllocatorFunctor;
-  BSScrapArray() {}
-  explicit BSScrapArray(unsigned count) {
-    InitialReserve(AllocatorFunctor(this), count, sizeof(T));
+  hknpInplaceTriangleShape(float radius);
+  hkReferencedObject *getTriangle() {
+    return reinterpret_cast<hkReferencedObject *>(m_buffer);
   }
-  ~BSScrapArray() {
-    T *first = static_cast<T *>(data);
-    if (first) {
-      if (size) {
-        size_t count = size;
-        do {
-          first->~T();
-          ++first;
-        } while (--count);
-      }
-      Deallocate();
-      size = 0;
+};
+struct hknpCollisionQueryContext {
+  const hknpCollisionQueryDispatcherBase *m_dispatcher;
+  const hknpShapeTagCodec *m_shapeTagCodec;
+  hkReferencedObject *m_queryTriangle, *m_targetTriangle;
+  unsigned m_externallyAllocatedTriangles;
+  ~hknpCollisionQueryContext() {
+    if (!m_externallyAllocatedTriangles) {
+      m_queryTriangle->removeReference();
+      m_targetTriangle->removeReference();
     }
   }
-  T &operator[](unsigned index) { return static_cast<T *>(data)[index]; }
-  template <class U> void append(U *object) {
-    unsigned index;
-    {
-      AllocatorFunctor allocator(this);
-      index = AddUninitialized(allocator, capacity, sizeof(T));
-    }
-    if (index != ~0u)
-      new (&(*this)[index]) T(object);
+  hknpCollisionQueryContext(hkReferencedObject *target)
+      : m_dispatcher(0), m_shapeTagCodec(0), m_queryTriangle(0),
+        m_targetTriangle(target), m_externallyAllocatedTriangles(1) {}
+};
+extern const char str_TtCastRay[];
+struct hknpShape {
+  void **m_methods;
+  char shapeData[12];
+  float m_convexRadius;
+  int getType() const {
+    typedef int (*Fn)(const hknpShape *);
+    return reinterpret_cast<Fn>(m_methods[4])(this);
   }
 };
-struct FindCharacterWorldObjFunctor {
-  BSScrapArray<NiPointer<NiCollisionObject>> worldObjects;
-  NiPointer<NiCollisionObject> character;
-  bool foundCharacter, foundWorld;
-  FindCharacterWorldObjFunctor() : foundCharacter(false), foundWorld(false) {
-    worldObjects.SetAllocSize(
-        BSScrapArray<NiPointer<NiCollisionObject>>::AllocatorFunctor(
-            &worldObjects),
-        worldObjects.capacity, 15, sizeof(character));
+struct hknpBody {
+  hkTransformf m_transform;
+  unsigned m_flags, m_collisionFilterInfo;
+  const hknpShape *m_shape;
+};
+class BSScrapArrayAllocator {
+public:
+  void *scrapHeap;
+  const hknpBody **data;
+  unsigned capacity;
+};
+struct ScrapBodyArray : BSScrapArrayAllocator {
+  BSTArrayBase base;
+  ScrapBodyArray(unsigned);
+  ~ScrapBodyArray();
+  const hknpBody *operator[](unsigned i) const { return data[i]; }
+};
+extern void BSTArrayBase_ctor(BSTArrayBase *);
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned);
+extern void BSTArrayBase_dtor(BSTArrayBase *);
+extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *);
+extern const void *const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+inline ScrapBodyArray::ScrapBodyArray(unsigned capacityToReserve) {
+  scrapHeap = 0;
+  data = 0;
+  capacity = 0;
+  BSTArrayBase_ctor(&base);
+  struct Allocation {
+    const void *methods;
+    BSScrapArrayAllocator *allocator;
+  } f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
+  BSTArrayBase_InitialReserve(&base, &f, capacityToReserve, sizeof(*data));
+}
+inline ScrapBodyArray::~ScrapBodyArray() {
+  if (data) {
+    BSScrapArrayAllocator_Deallocate(this);
+    base.size = 0;
   }
-};
-class BSBoneMap : public NiExtraData {
-public:
-  bool RemoveBone(const BSFixedString &);
-};
-class BSFlattenedBoneTree {
-public:
-  static bool RemoveAVObjectFromScenegraph(NiNode *, NiAVObject *);
-};
-extern int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(NiAVObject *, FindCharacterWorldObjFunctor &);
-extern BSFixedString BSBoneMap_TagS;
+  BSTArrayBase_dtor(&base);
+}
+extern void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f *, const hkMatrix3f &, const hkVector4f &);
+extern void hkVector4f_setTransformedInversePos_hkTransformf(hkVector4f *, const hkTransformf &,
+                          const hkVector4f &);
+extern float fCheckDistanceSC;
+
 class bhkCharacterController {
 public:
-  static void RemoveCharConWorldObjFrom3D(NiAVObject &ar3d);
+  void **methods;
+  char controllerState[0x348 - 8];
+  float fActorHeight;
+  char shapeState[0x360 - 0x34c];
+  hknpShape *spShapes[2];
+  float fRadius;
+  bool CheckInsideOfObject();
+  bool GetCurrentCollisionsImpl(ScrapBodyArray &cols) {
+    typedef bool (*Fn)(bhkCharacterController *, ScrapBodyArray &);
+    return reinterpret_cast<Fn>(methods[0x45])(this, cols);
+  }
+  void GetPositionImpl(hkVector4f &pos, bool center) {
+    typedef void (*Fn)(bhkCharacterController *, hkVector4f &, bool);
+    reinterpret_cast<Fn>(methods[0x33])(this, pos, center);
+  }
+  void GetTransformImpl(hkTransformf &t) {
+    typedef void (*Fn)(bhkCharacterController *, hkTransformf &);
+    reinterpret_cast<Fn>(methods[0x37])(this, t);
+  }
 };
-// src: PC_PDB_2019 0x141d9b8d0
-void bhkCharacterController::RemoveCharConWorldObjFrom3D(NiAVObject &ar3d) {
-  FindCharacterWorldObjFunctor functor;
-  BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(&ar3d, functor);
-  const unsigned count = functor.worldObjects.size;
-  BSScrapArray<NiPointer<NiAVObject>> controllerAvObjA(count + 1);
-  if (functor.character)
-    controllerAvObjA.append(functor.character->m_pkSceneObject);
-  for (unsigned i = 0; i < functor.worldObjects.size; ++i)
-    if (functor.worldObjects[i])
-      controllerAvObjA.append(functor.worldObjects[i]->m_pkSceneObject);
-
-  NiNode *root = ar3d.IsNode();
-  BSBoneMap *boneMap =
-      static_cast<BSBoneMap *>(ar3d.GetExtraData(BSBoneMap_TagS));
-  for (unsigned i = 0; i < controllerAvObjA.size; ++i) {
-    unsigned index = i;
-    if (controllerAvObjA[index]->m_pkParent) {
-      if (boneMap)
-        boneMap->RemoveBone(controllerAvObjA[index]->m_kName);
-      BSFlattenedBoneTree::RemoveAVObjectFromScenegraph(
-          root, controllerAvObjA[index]);
-      controllerAvObjA[index]->DetachFromScenegraph();
-    } else {
-      controllerAvObjA[index]->m_spCollisionObject->SetSceneGraphObject(0);
-      NiAVObject *object = controllerAvObjA[index];
-      object->m_spCollisionObject.reset();
-      if (object->m_spCollisionObject &&
-          object->m_spCollisionObject->m_pkSceneObject != object)
-        object->m_spCollisionObject->SetSceneGraphObject(object);
+// src: PC_PDB_2019 0x141d9ab20
+bool bhkCharacterController::CheckInsideOfObject() {
+  ScrapBodyArray colA(20);
+  GetCurrentCollisionsImpl(colA);
+  float heightAdjustment = 0.25f * fActorHeight;
+  hkTransformf charTransf;
+  GetTransformImpl(charTransf);
+  float radius = fRadius;
+  if (spShapes[0] && spShapes[0]->getType() == 3)
+    radius = spShapes[0]->m_convexRadius;
+  hkVector4f posOffset;
+  posOffset.set(0, fCheckDistanceSC + radius, 0, 0);
+  hkVector4f_setRotatedDir_hkMatrix3f(&posOffset, charTransf.getRotation(), posOffset);
+  hkVector4f worldStart, worldEnd;
+  GetPositionImpl(worldStart, true);
+  worldEnd.setAdd(worldStart, posOffset);
+  bool inside = false;
+  for (unsigned i = 0; i < colA.base.size && !inside; ++i) {
+    if (!colA[i])
+      continue;
+    bool testLayer = true;
+    switch (static_cast<int>(colA[i]->m_collisionFilterInfo & 0x7f)) {
+    case 2:
+    case 10:
+      testLayer = (colA[i]->m_flags & 5) != 0;
+      break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 11:
+    case 12:
+    case 16:
+    case 17:
+    case 22:
+    case 23:
+    case 24:
+    case 29:
+    case 30:
+    case 32:
+      testLayer = false;
+      break;
+    }
+    if (!testLayer)
+      continue;
+    hkVector4f from, to;
+    hkVector4f_setTransformedInversePos_hkTransformf(&from, colA[i]->m_transform, worldStart);
+    hkVector4f_setTransformedInversePos_hkTransformf(&to, colA[i]->m_transform, worldEnd);
+    hknpRayCastQuery query;
+    query.setEndPoints(from, to);
+    hknpClosestHitCollector collector;
+    bool hit = false;
+    for (unsigned j = 0; j < 3 && !hit; ++j) {
+      collector.reset();
+      from(2) += heightAdjustment;
+      to(2) += heightAdjustment;
+      query.setEndPoints(from, to);
+      {
+        const hknpBody *body = colA[i];
+        const hknpShape *shape = body->m_shape;
+        Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
+        monitor->timer(str_TtCastRay);
+        {
+          hknpInplaceTriangleShape triangle(0.0f);
+          hknpCollisionQueryContext context(triangle.getTriangle());
+          hknpQueryFilterData filter;
+          hknpShapeQueryInfo info;
+          info.m_shapeToWorld = &body->m_transform;
+          collector.m_earlyOutThreshold.setMin(
+              collector.m_earlyOutThreshold,
+              query.m_ray.m_direction.getComponent<3>());
+          typedef void (*Fn)(
+              const hknpShape *, hknpCollisionQueryContext *,
+              const hknpRayCastQuery &, const hknpQueryFilterData &,
+              const hknpShapeQueryInfo &, hknpClosestHitCollector *);
+          reinterpret_cast<Fn>(shape->m_methods[22])(shape, &context, query,
+                                                     filter, info, &collector);
+        }
+        monitor->timer(str_Et);
+      }
+      hit = collector.m_hasHit;
+    }
+    hkVector4f_setTransformedInversePos_hkTransformf(&from, colA[i]->m_transform, worldEnd);
+    hkVector4f_setTransformedInversePos_hkTransformf(&to, colA[i]->m_transform, worldStart);
+    if (!hit) {
+      for (unsigned j = 0; j < 3 && !inside; ++j) {
+        collector.reset();
+        from(2) += heightAdjustment;
+        to(2) += heightAdjustment;
+        query.setEndPoints(from, to);
+        {
+          const hknpBody *body = colA[i];
+          const hknpShape *shape = body->m_shape;
+          Monitor *monitor = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
+          monitor->timer(str_TtCastRay);
+          {
+            hknpInplaceTriangleShape triangle(0.0f);
+            hknpCollisionQueryContext context(triangle.getTriangle());
+            hknpQueryFilterData filter;
+            hknpShapeQueryInfo info;
+            info.m_shapeToWorld = &body->m_transform;
+            collector.m_earlyOutThreshold.setMin(
+                collector.m_earlyOutThreshold,
+                query.m_ray.m_direction.getComponent<3>());
+            typedef void (*Fn)(
+                const hknpShape *, hknpCollisionQueryContext *,
+                const hknpRayCastQuery &, const hknpQueryFilterData &,
+                const hknpShapeQueryInfo &, hknpClosestHitCollector *);
+            reinterpret_cast<Fn>(shape->m_methods[22])(
+                shape, &context, query, filter, info, &collector);
+          }
+          monitor->timer(str_Et);
+        }
+        inside = collector.m_hasHit;
+      }
     }
   }
-  if (root) {
-    NiTArray<NiPointer<NiAVObject>> &children = root->m_kChildren;
-    children.Compact();
-    while (children.m_usSize > 0) {
-      if (children.m_pBase[children.m_usSize - 1] != NiPointer<NiAVObject>(0))
-        break;
-      --children.m_usSize;
-    }
-  }
+  return inside;
 }
-}   // namespace ns_bhkCharacterController_RemoveCharConWorldObjFrom3D
-#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_bhkCharacterController_CheckInsideOfObject
+#pragma pop_macro("g_vectorfConstants")
+#pragma pop_macro("hkSse_floatTwo")

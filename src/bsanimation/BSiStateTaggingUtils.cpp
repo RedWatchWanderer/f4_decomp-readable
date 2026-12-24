@@ -57,7 +57,7 @@ bool BSiStateTaggingUtils_TagStateMachinesForiState(void* arCharacterToLink)
 }   // namespace ns_BSiStateTaggingUtils_TagStateMachinesForiState
 
 // @f4 0x1418b1070
-namespace ns_lambda_32d618c3_operator_call {
+namespace ns_BSiStateTaggingUtils_lambda_32d618c3_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -68,24 +68,24 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_32d618c3_operator_call(HandleOwner* owner, void** handle)
+bool BSiStateTaggingUtils_lambda_32d618c3_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_32d618c3_operator_call
+}   // namespace ns_BSiStateTaggingUtils_lambda_32d618c3_operator_call
 
 // @f4 0x1418b1100
-namespace ns_lambda_fc4d154b_operator_call {
+namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -97,27 +97,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_fc4d154b_operator_call(void* context, Entry** item)
+bool BSiStateTaggingUtils_lambda_fc4d154b_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_fc4d154b_operator_call
+}   // namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_operator_call
 
 // @f4 0x1418b1150
-namespace ns_lambda_fc4d154b_helper_func_cdecl {
+namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -125,23 +125,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fc4d154b_helper_func_cdecl(ManagedObject* const& object)
+bool BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fc4d154b_helper_func_cdecl
+}   // namespace ns_BSiStateTaggingUtils_lambda_fc4d154b_helper_func_cdecl
 
 // @f4 0x1418b11d0
 namespace ns_hkRefPtr_BSiStateTaggingStateListener_dtor {
@@ -371,10 +371,10 @@ void hkRefPtr_BSiStateTaggingStateListener_setAndDontIncrementRefCount(RefCounte
 // @f4 0x142ae2240
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingUtils {
 extern unsigned char EmptyIdentifierSC_BSiStateTaggingUtils[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingUtils()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSiStateTaggingUtils, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BSiStateTaggingUtils, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSiStateTaggingUtils

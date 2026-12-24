@@ -51,16 +51,16 @@ void* getVtablehkbExtrapolatingTransitionEffect()
 // @f4 0x141de35e0
 namespace ns_hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag {
 extern uint8_t hkbExtrapolatingTransitionEffect_vftable[];
-extern void hkbGeneratorPartitionInfo_ctor_void(uint64_t);
-extern void hkbGeneratorSyncInfo_ctor_void(uint64_t);
+extern void hkbGeneratorPartitionInfo_ctor(uint64_t);
+extern void hkbGeneratorSyncInfo_ctor(uint64_t);
 extern void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void);
 
 uint64_t * hkbExtrapolatingTransitionEffect_ctor_hkFinishLoadedObjectFlag(uint64_t *argument1)
 {
   hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag();
   *argument1 = reinterpret_cast<uint64_t>(hkbExtrapolatingTransitionEffect_vftable);
-  hkbGeneratorSyncInfo_ctor_void((uint64_t)(argument1 + 0x28));
-  hkbGeneratorPartitionInfo_ctor_void((uint64_t)(argument1 + 0x3d));
+  hkbGeneratorSyncInfo_ctor((uint64_t)(argument1 + 0x28));
+  hkbGeneratorPartitionInfo_ctor((uint64_t)(argument1 + 0x3d));
   *(uint32_t *)((int64_t)argument1 + 0x27c) = 0x80000000;
   argument1[0x4e] = 0;
   *(uint32_t *)(argument1 + 0x4f) = 0;
@@ -223,3 +223,41 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_scalar_deleting_dtor
+
+// @f4 0x142afc240
+namespace ns_init_hkbExtrapolatingTransitionEffectClass {
+extern unsigned char hkbExtrapolatingTransitionEffect_Members[];
+extern unsigned char hkbBlendingTransitionEffectClass[];
+extern unsigned char hkbExtrapolatingTransitionEffectClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbExtrapolatingTransitionEffectClass()
+{
+    hkClass_ctor(hkbExtrapolatingTransitionEffectClass, "hkbExtrapolatingTransitionEffect", hkbBlendingTransitionEffectClass, 688, 0, 0, 0, 0, hkbExtrapolatingTransitionEffect_Members, 11, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbExtrapolatingTransitionEffectClass
+
+// @f4 0x142afc2b0
+namespace ns_init_hkbExtrapolatingTransitionEffectTypeInfo {
+extern const char* hkbExtrapolatingTransitionEffectTypeInfo;
+extern const char* hkbExtrapolatingTransitionEffectTypeInfo_m_scopedName;
+extern void* hkbExtrapolatingTransitionEffectTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbExtrapolatingTransitionEffectTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbExtrapolatingTransitionEffectTypeInfo_m_vtable;
+extern unsigned __int64 hkbExtrapolatingTransitionEffectTypeInfo_m_size;
+void* getVtablehkbExtrapolatingTransitionEffect();
+void finishLoadedObjecthkbExtrapolatingTransitionEffect(void* apObject);
+void cleanupLoadedObjecthkbExtrapolatingTransitionEffect(void* apObject);
+
+void init_hkbExtrapolatingTransitionEffectTypeInfo()
+{
+	void* pType = getVtablehkbExtrapolatingTransitionEffect();
+	hkbExtrapolatingTransitionEffectTypeInfo = "hkbExtrapolatingTransitionEffect";
+	hkbExtrapolatingTransitionEffectTypeInfo_m_scopedName = "!hkbExtrapolatingTransitionEffect";
+	hkbExtrapolatingTransitionEffectTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbExtrapolatingTransitionEffect;
+	hkbExtrapolatingTransitionEffectTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbExtrapolatingTransitionEffect;
+	hkbExtrapolatingTransitionEffectTypeInfo_m_vtable = pType;
+	hkbExtrapolatingTransitionEffectTypeInfo_m_size = 0x2b0;
+}
+}   // namespace ns_init_hkbExtrapolatingTransitionEffectTypeInfo

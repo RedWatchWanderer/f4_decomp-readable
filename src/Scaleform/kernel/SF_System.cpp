@@ -32,7 +32,7 @@ void Scaleform_System_Destroy()
 }   // namespace ns_Scaleform_System_Destroy
 
 // @f4 0x142040960
-namespace ns_Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase {
+namespace ns_Scaleform_System_Init_MemoryHeap {
 struct Object;
 
 struct Object
@@ -44,7 +44,7 @@ struct Object
 extern void* System_pSysAlloc;
 void Scaleform_Timer_initializeTimerSystem(void*, void*);
 
-void Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase(void* apArg1, Object* apArg2)
+void Scaleform_System_Init_MemoryHeap(void* apArg1, Object* apArg2)
 {
     if (System_pSysAlloc == 0)
     {
@@ -53,4 +53,4 @@ void Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase(
         System_pSysAlloc = apArg2;
     }
 }
-}   // namespace ns_Scaleform_System_Init_Scaleform_MemoryHeap_HeapDesc_Scaleform_SysAllocBase
+}   // namespace ns_Scaleform_System_Init_MemoryHeap

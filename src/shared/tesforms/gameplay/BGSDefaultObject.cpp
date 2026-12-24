@@ -76,10 +76,10 @@ void BGSDefaultObject_ClearDataComponent(Obj* self) { self->m_value = 0; }
 }   // namespace ns_BGSDefaultObject_ClearDataComponent
 
 // @f4 0x1402d2030
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSDefaultObject {
+namespace ns_BSTArray_ConstructItems_BGSDefaultObject {
 // Fills count consecutive pointer slots of an array's heap block, starting at index, with a copy of *value.
 
-void BSTArray_ConstructItems_u_int_u_int_BGSDefaultObject(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
+void BSTArray_ConstructItems_BGSDefaultObject(BSTArrayHeapAllocator* block, uint32_t index, uint32_t count, void* const* value)
 {
     void** slot = static_cast<void**>(block->data) + index;
     if (count != 0)
@@ -92,7 +92,7 @@ void BSTArray_ConstructItems_u_int_u_int_BGSDefaultObject(BSTArrayHeapAllocator*
         } while (--remaining != 0);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BGSDefaultObject
+}   // namespace ns_BSTArray_ConstructItems_BGSDefaultObject
 
 // @f4 0x1402d2060
 namespace ns_Find_BGSDefaultObject {
@@ -318,7 +318,7 @@ uint32_t BGSDefaultObjectPtrArray::AddUninitialized()
 
 // @f4 0x1402d2400
 namespace ns_DefaultObjectFormFactory_Create {
-extern const char string_2[];
+extern const char str_empty[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -333,7 +333,7 @@ void DefaultObjectFormFactory_Create()
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 56, 0, 0);
     if (result != 0) {
-        BGSDefaultObject_ctor(result, string_2, 0, string_2);
+        BGSDefaultObject_ctor(result, str_empty, 0, str_empty);
     }
 }
 }   // namespace ns_DefaultObjectFormFactory_Create
@@ -450,13 +450,13 @@ void BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_Remove(void* storage, uint3
 // @f4 0x1402d2550
 namespace ns_BGSDefaultObject_SetFormEditorID {
 extern "C" void* BSFixedString_ctor_char(void* string, const char* str);
-extern "C" void  BSFixedString_operator_assign_BSFixedString_2(void* a, void* b);
+extern "C" void  BSFixedString_operator_assign_2(void* a, void* b);
 extern "C" void  BSFixedString_dtor(void* string);
 bool BGSDefaultObject_SetFormEditorID(void* self, const char* str)
 {
     uint8_t buffer[8];
     void* temp = BSFixedString_ctor_char(buffer, str);
-    BSFixedString_operator_assign_BSFixedString_2((char*)self + 0x30, temp);
+    BSFixedString_operator_assign_2((char*)self + 0x30, temp);
     BSFixedString_dtor(buffer);
     return true;
 }

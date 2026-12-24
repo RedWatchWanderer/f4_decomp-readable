@@ -257,10 +257,10 @@ extern const uschar pcre_OP_lengths[];
 const uschar*
 first_significant_code(const uschar *code, BOOL skipassert);
 
-// is_anchored (src: PCRE 8.21 pcre_compile.c): the shared symbol map does not name this function, so it is written under its placeholder is_anchored_2
+// is_anchored (src: PCRE 8.21 pcre_compile.c): the shared symbol map does not name this function, so it is written under its placeholder is_anchored
 /* PCRE declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 BOOL
-is_anchored_2(register const uschar *code, unsigned int bracket_map,
+is_anchored(register const uschar *code, unsigned int bracket_map,
   unsigned int backref_map)
 {
 do {
@@ -273,7 +273,7 @@ do {
    if (op == OP_BRA  || op == OP_BRAPOS ||
        op == OP_SBRA || op == OP_SBRAPOS)
      {
-     if (!is_anchored_2(scode, bracket_map, backref_map)) return FALSE;
+     if (!is_anchored(scode, bracket_map, backref_map)) return FALSE;
      }
 
    /* Capturing brackets */
@@ -283,7 +283,7 @@ do {
      {
      int n = GET2(scode, 1+LINK_SIZE);
      int new_map = bracket_map | ((n < 32)? (1 << n) : 1);
-     if (!is_anchored_2(scode, new_map, backref_map)) return FALSE;
+     if (!is_anchored(scode, new_map, backref_map)) return FALSE;
      }
 
    /* Other brackets */
@@ -291,7 +291,7 @@ do {
    else if (op == OP_ASSERT || op == OP_ONCE || op == OP_ONCE_NC ||
             op == OP_COND)
      {
-     if (!is_anchored_2(scode, bracket_map, backref_map)) return FALSE;
+     if (!is_anchored(scode, bracket_map, backref_map)) return FALSE;
      }
 
    /* .* is not anchored unless DOTALL is set (which generates OP_ALLANY) and

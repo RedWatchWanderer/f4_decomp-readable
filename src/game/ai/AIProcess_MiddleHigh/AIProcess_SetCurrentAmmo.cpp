@@ -433,7 +433,7 @@ class PlayerCharacter : public Actor
 class TESContainer;
 extern NiPointer<PlayerCharacter> pPlayer;
 
-void DeferredDeleter_Add_NiPointer_QueuedFile(const NiPointer<QueuedFile>& projectilePreload);
+void DeferredDeleter_Add_QueuedFile(const NiPointer<QueuedFile>& projectilePreload);
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* reference);
 BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_b0ccfa3f(TESContainer* container, const FindAmmoInContainer& visitor);
 bool AIProcess_GetEquippedWeaponData(const AIProcess* process, BGSEquipIndex equipIndex,
@@ -459,7 +459,7 @@ void AIProcess_SetCurrentAmmo(AIProcess* process, BGSEquipIndex aEquipIndex, TES
         EquippedWeaponData* const& weaponData = static_cast<EquippedWeaponData*>(spequippedWeaponData);
         if (weaponData->spProjectilePreload)
         {
-            DeferredDeleter_Add_NiPointer_QueuedFile(weaponData->spProjectilePreload);
+            DeferredDeleter_Add_QueuedFile(weaponData->spProjectilePreload);
             weaponData->spProjectilePreload = static_cast<QueuedFile*>(nullptr);
         }
 

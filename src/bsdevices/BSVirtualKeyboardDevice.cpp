@@ -23,8 +23,8 @@ extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice(void* p);
+    void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
+    void BSTScatterTableBase_dtor_BSInputDevice(void* p);
     void MemoryManager_UpdateInitState(void* a, void* b);
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
@@ -39,8 +39,8 @@ struct Obj {
 Obj* BSVirtualKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
-    BSTScatterTableBase_dtor_BSGamepadDevice_2(&self->m48);
-    BSTScatterTableBase_dtor_BSGamepadDevice(&self->m18);
+    BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
+    BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

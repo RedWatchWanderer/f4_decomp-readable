@@ -28,11 +28,11 @@ void* bnet_VCCS_Fulfillment_Entitlement_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142612800
 namespace ns_bnet_VCCS_Fulfillment_StatusStringToEnum {
-int bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char* str, const char* ref);
+int bnet_impl_StringUtil_AsciiCaseCompare(const char* str, const char* ref);
 
-extern const char string_2625[];
-extern const char string_144[];
-extern const char string_578[];
+extern const char str_A[];
+extern const char str_I[];
+extern const char str_All[];
 
 struct Match {
     int result;
@@ -53,21 +53,21 @@ void* bnet_VCCS_Fulfillment_StatusStringToEnum(void* self, const char* ref)
     s.v = 0;
     int r;
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(string_2625, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare(str_A, ref);
     if (r == 0) {
         match->matched = 1;
         (&match->result)[0] = r;
         return match;
     }
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(string_144, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare(str_I, ref);
     if (r == 0) {
         (&match->matched)[0] = 1;
         match->result = 1;
         return match;
     }
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare_char_char(string_578, ref);
+    r = bnet_impl_StringUtil_AsciiCaseCompare(str_All, ref);
     if (r == 0) {
         (&match->matched)[0] = 1;
         match->result = 2;
@@ -80,7 +80,7 @@ void* bnet_VCCS_Fulfillment_StatusStringToEnum(void* self, const char* ref)
 }   // namespace ns_bnet_VCCS_Fulfillment_StatusStringToEnum
 
 // @f4 0x1426128e0
-namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements {
+namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_ExternalAuthInfo {
 void operator delete(void*, void*) throw();
 
 namespace bnet {
@@ -140,9 +140,9 @@ extern Service* bnet_g_bnet;
 
 uint32_t bnet_GetCurrentPlatform();
 void* bnet_User_GetSessionId(void* source);
-JobHolder bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest(UpdateFirstPartyEntitlementRequest* job);
+JobHolder bnet_impl_UniquePtrFactory_Create_Fulfillment(UpdateFirstPartyEntitlementRequest* job);
 
-bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements(void* source, void* data, void* data2)
+bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_ExternalAuthInfo(void* source, void* data, void* data2)
 {
     Tag tag;
     char* base = tag.bnet_GlobalInfo_GetProduct();
@@ -150,12 +150,12 @@ bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements(voi
     uint32_t id = bnet_GetCurrentPlatform();
     void* target = bnet_User_GetSessionId(source);
     void* memory = bnet_impl_Memory_s_allocator(sizeof(UpdateFirstPartyEntitlementRequest));
-    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest(new (memory) UpdateFirstPartyEntitlementRequest(target, &tag, id, data, context, data2)));
+    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_Fulfillment(new (memory) UpdateFirstPartyEntitlementRequest(target, &tag, id, data, context, data2)));
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements
+}   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_ExternalAuthInfo
 
 // @f4 0x142612a10
-namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_2 {
+namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements {
 void operator delete(void*, void*) throw();
 
 namespace bnet {
@@ -215,9 +215,9 @@ extern Service* bnet_g_bnet;
 
 uint32_t bnet_GetCurrentPlatform();
 void* bnet_User_GetSessionId(void* source);
-JobHolder bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest(Job_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor* job);
+JobHolder bnet_impl_UniquePtrFactory_Create_Fulfillment(Job_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor* job);
 
-bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_2(void* source, void* data)
+bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements(void* source, void* data)
 {
     Tag tag;
     char* base = tag.bnet_GlobalInfo_GetProduct();
@@ -225,14 +225,14 @@ bnet::AsyncOperationProxy bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_2(v
     uint32_t id = bnet_GetCurrentPlatform();
     void* target = bnet_User_GetSessionId(source);
     void* memory = bnet_impl_Memory_s_allocator(sizeof(Job_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor));
-    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest(new (memory) Job_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor(target, tag, id, context, data)));
+    return bnet_g_bnet->bnet_Network_Push(bnet_impl_UniquePtrFactory_Create_Fulfillment(new (memory) Job_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor(target, tag, id, context, data)));
 }
-}   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements_2
+}   // namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlements
 
 // @f4 0x14268a8a0
 namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_scalar_deleting_dtor {
 extern "C" {
-    void operator_delete_void(void* p);
+    void operator_delete_BGSAIWorldLocation(void* p);
 }
 
 struct Member {
@@ -262,7 +262,7 @@ struct HttpRequest : public Base {
 void* scalar_dtor(HttpRequest* p, unsigned int flags) {
     p->HttpRequest::~HttpRequest();
     if (flags & 1) {
-        operator_delete_void(p);
+        operator_delete_BGSAIWorldLocation(p);
     }
     return p;
 }
@@ -270,7 +270,7 @@ void* scalar_dtor(HttpRequest* p, unsigned int flags) {
 
 // @f4 0x1426e2070
 namespace ns_bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum {
-extern "C" int bnet_impl_StringUtil_AsciiCaseCompare_char_char(const char*, const char*);
+extern "C" int bnet_impl_StringUtil_AsciiCaseCompare(const char*, const char*);
 
 struct Result {
     int value;
@@ -289,21 +289,21 @@ void* bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum(Result* result, const ch
     Scratch scratch;
     scratch.v = 0;
 
-    int cmp = bnet_impl_StringUtil_AsciiCaseCompare_char_char(ref, "ENTITLEMENT_BY_BUSINESS");
+    int cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "ENTITLEMENT_BY_BUSINESS");
     if (cmp == 0) {
         result->valid = 1;
         (&result->value)[0] = cmp;
         return result;
     }
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare_char_char(ref, "ENTITLEMENT_BY_ID");
+    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "ENTITLEMENT_BY_ID");
     if (cmp == 0) {
         result->valid = 1;
         (&result->value)[0] = 0;
         return result;
     }
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare_char_char(ref, "CURRENCY");
+    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "CURRENCY");
     if (cmp == 0) {
         result->valid = 1;
         (&result->value)[0] = 1;

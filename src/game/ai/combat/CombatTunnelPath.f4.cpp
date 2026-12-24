@@ -90,8 +90,8 @@ struct CombatPtr {
     unsigned int uiOffset;
     CombatPtr(CombatTunnelPathController* apController);
 };
-extern void CombatPtr_ctor_void(CombatPtr* self, CombatTunnelPathController* apController);
-inline CombatPtr::CombatPtr(CombatTunnelPathController* apController) { CombatPtr_ctor_void(this, apController); }
+extern void CombatPtr_ctor(CombatPtr* self, CombatTunnelPathController* apController);
+inline CombatPtr::CombatPtr(CombatTunnelPathController* apController) { CombatPtr_ctor(this, apController); }
 
 extern unsigned int CombatEventT_CombatPathTeleportEvent_uiEventID;
 extern unsigned int CombatEventT_CombatPathStartedEvent_uiEventID;
@@ -913,7 +913,7 @@ public:
 };
 
 class CombatTunnelPathController;
-CombatPtr* CombatPtr_ctor_void(CombatPtr*, CombatTunnelPathController*);
+CombatPtr* CombatPtr_ctor(CombatPtr*, CombatTunnelPathController*);
 
 class CombatDelegateBase {
 public:
@@ -921,7 +921,7 @@ public:
     template<class Event>
     CombatDelegateBase(CombatTunnelPathController* object, void (*callback)(const CombatPtr&, const Event&))
     {
-        CombatPtr_ctor_void(&Object, object);
+        CombatPtr_ctor(&Object, object);
         pCallback = reinterpret_cast<Callback>(callback);
     }
 
@@ -930,9 +930,9 @@ public:
 };
 
 class CombatPathTeleportEvent;
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent(const CombatPtr&, const CombatPathTeleportEvent&);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent(const CombatPtr&, const CombatPathTeleportEvent&);
 class CombatPathStartedEvent;
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath(const CombatPtr&, const CombatPathStartedEvent&);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController(const CombatPtr&, const CombatPathStartedEvent&);
 extern unsigned int CombatEventT_CombatPathTeleportEvent_uiEventID;  // CombatPathTeleportEvent
 extern unsigned int CombatEventT_CombatPathStartedEvent_uiEventID;  // CombatPathStartedEvent
 
@@ -977,8 +977,8 @@ void CombatTunnelPathController::Start(CombatPath*)
 {
     CombatHandlePtr<Actor> spactor(hActor);
     if (spactor && spactor->pCombatController) {
-        spactor->pCombatController->Register(CombatEventT_CombatPathTeleportEvent_uiEventID, CombatDelegateBase(this, CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent));
-        spactor->pCombatController->Register(CombatEventT_CombatPathStartedEvent_uiEventID, CombatDelegateBase(this, CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath));
+        spactor->pCombatController->Register(CombatEventT_CombatPathTeleportEvent_uiEventID, CombatDelegateBase(this, CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent));
+        spactor->pCombatController->Register(CombatEventT_CombatPathStartedEvent_uiEventID, CombatDelegateBase(this, CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController));
         Flags.flags |= 1;
     }
 }
@@ -1291,7 +1291,7 @@ struct EventSource
     void CombatEventSource_Register(uint32_t event, const CombatDelegate* delegate);
 };
 
-struct Actor_1409ba070
+struct LocalActor
 {
     uint8_t unk00[0x20];
     RefCountedMember pathRef;
@@ -1328,12 +1328,12 @@ struct CombatFlagsObj
     uint32_t flags;
 };
 
-__declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, Actor_1409ba070** actor);
+__declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, LocalActor** actor);
 
 struct ActorPtr
 {
-    Actor_1409ba070* p;
-    Actor_1409ba070* cached;
+    LocalActor* p;
+    LocalActor* cached;
 
     ActorPtr(uint32_t handle)
     {
@@ -1367,10 +1367,10 @@ void AITimer_LoadGame(uint64_t* timer, BGSLoadGameBuffer* buffer);
 void CombatFlagsT_int_LoadGame(CombatFlagsObj* flags, BGSLoadGameBuffer* buffer);
 void PathingStreamLoadGame_ctor(PathingStream* stream, BGSLoadGameBuffer* buffer);
 void PathingStreamLoadGame_dtor(PathingStream* stream);
-CombatObject* CombatObjectT_Load_CombatObject(BGSLoadGameBuffer* buffer);
-void CombatPtr_ctor_void(CombatDelegate* delegate, void* controller);
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent();
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath();
+CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* buffer);
+void CombatPtr_ctor(CombatDelegate* delegate, void* controller);
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent();
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController();
 
 // src: PC_PDB_2019 0x1409ba070
 void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* buffer)
@@ -1391,7 +1391,7 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* buffer)
     PathingStreamLoadGame_ctor(&pathStream, stream);
     pathStream.vftable[14](&pathStream, &spPath);
 
-    CombatObject* loaded = CombatObjectT_Load_CombatObject(stream);
+    CombatObject* loaded = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(stream);
     CombatObject* previous = spTargetSelector;
     if (previous != loaded)
     {
@@ -1409,13 +1409,13 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* buffer)
         if (spactor.p && spactor.p->pCombatController)
         {
             CombatDelegate first;
-            CombatPtr_ctor_void(&first, this);
-            first.pFunction = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPtr_CombatPathTeleportEvent;
+            CombatPtr_ctor(&first, this);
+            first.pFunction = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent;
             spactor.p->pCombatController->CombatEventSource_Register(CombatEventT_CombatPathTeleportEvent_uiEventID, &first);
 
             CombatDelegate second;
-            CombatPtr_ctor_void(&second, this);
-            second.pFunction = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPath;
+            CombatPtr_ctor(&second, this);
+            second.pFunction = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController;
             spactor.p->pCombatController->CombatEventSource_Register(CombatEventT_CombatPathStartedEvent_uiEventID, &second);
         }
     }

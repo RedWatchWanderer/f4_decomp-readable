@@ -8,7 +8,7 @@
 
 // @f4 0x141be24a0
 namespace ns_NiBoxBV_CreateFromStream {
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_UNIT_Y;
 extern const NiPoint3 NiPoint3_UNIT_Z;
@@ -33,7 +33,7 @@ union NiBoxExtents {
 class NiBox {
 public:
     NiBox() {
-        CopyPoint3(m_kCenter, NiPoint3_ZERO_2);
+        CopyPoint3(m_kCenter, NiPoint3_ZERO);
         memset(m_akAxis, 0, sizeof(m_akAxis));
         m_afExtent.bits.low = 0;
         m_afExtent.bits.high = 0;
@@ -56,7 +56,7 @@ public:
 class NiBoxBV : public NiBoundingVolume {
 public:
     NiBoxBV(const NiPoint3& kExtents = NiPoint3_UNIT_ALL,
-            const NiPoint3& kCenter = NiPoint3_ZERO_2,
+            const NiPoint3& kCenter = NiPoint3_ZERO,
             const NiPoint3& kXAxis = NiPoint3_UNIT_X,
             const NiPoint3& kYAxis = NiPoint3_UNIT_Y,
             const NiPoint3& kZAxis = NiPoint3_UNIT_Z) {
@@ -110,18 +110,18 @@ void NiBoxBV_SaveBinary(void* param, void* param2) {
 }   // namespace ns_NiBoxBV_SaveBinary
 
 // @f4 0x141be26a0
-namespace ns_NiBoxBV_ctor_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3 {
+namespace ns_NiBoxBV_ctor_NiPoint3 {
 // src: PC_PDB_2019 0x141be26a0 (declaration types; members are read and written at byte offsets)
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern uint8_t NiBoxBV_vftable[];
 
-uint64_t NiBoxBV_ctor_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3(uint8_t* a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint64_t a4, uint64_t a5)
+uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* a0, uint8_t* a1, uint8_t* a2, uint8_t* a3, uint64_t a4, uint64_t a5)
 {
     *(uint64_t*)(a0) = (uint64_t)NiBoxBV_vftable;
-    *(float*)(a0 + 0x8) = NiPoint3_ZERO_2;
+    *(float*)(a0 + 0x8) = NiPoint3_ZERO;
     *(float*)(a0 + 0xc) = NiPoint3_ZERO_y;
     ((float*)(a0 + 0x10))[0] = NiPoint3_ZERO_z;
     *(uint64_t*)(a0 + 0x14) = (uint64_t)0;
@@ -148,7 +148,7 @@ uint64_t NiBoxBV_ctor_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3(uint8_t* a0, 
     *(uint32_t*)(a0 + 0x34) = *(uint32_t*)((uint8_t*)(uint8_t*)a5 + 0x8);
     return (uint64_t)a0;
 }
-}   // namespace ns_NiBoxBV_ctor_NiPoint3_NiPoint3_NiPoint3_NiPoint3_NiPoint3
+}   // namespace ns_NiBoxBV_ctor_NiPoint3
 
 // @f4 0x141be2770
 namespace ns_NiBoxBV_UpdateWorldData {
@@ -254,7 +254,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void* MemoryManager_Allocate(void*, int, int, int);
 void MemoryManager_UpdateInitState(void*, void*);
-void NiBoxBV_ctor_NiBoxBV(void*, void*);
+void NiBoxBV_ctor(void*, void*);
 
 void NiBoxBV_Clone(void* object)
 {
@@ -263,7 +263,7 @@ void NiBoxBV_Clone(void* object)
     }
     void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 72, 0, 0);
     if (result != 0) {
-        NiBoxBV_ctor_NiBoxBV(result, object);
+        NiBoxBV_ctor(result, object);
     }
 }
 }   // namespace ns_NiBoxBV_Clone
@@ -405,7 +405,7 @@ public:
     }
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class NiBox
 {
@@ -469,12 +469,12 @@ void NiBoxBV::RefinePoint(float maxTime, const NiBoxBV* firstBox, const NiPoint3
                           const NiBoxBV* secondBox, const NiPoint3* secondVelocity,
                           float& contactTime, NiPoint3& contactPoint)
 {
-    NiSphereBV probe(1.0f, NiPoint3_ZERO_2);
+    NiSphereBV probe(1.0f, NiPoint3_ZERO);
     probe.sphere.SetCenter(contactPoint);
     probe.sphere.SetRadius(0.01f);
 
     // Both tests use the initial contact point, even if the first box moves it.
-    if (!BoxSphereTestIntersect(maxTime, *firstBox, *firstVelocity, probe, NiPoint3_ZERO_2))
+    if (!BoxSphereTestIntersect(maxTime, *firstBox, *firstVelocity, probe, NiPoint3_ZERO))
     {
         const NiBox& box = firstBox->box;
         const float time = contactTime;
@@ -501,7 +501,7 @@ void NiBoxBV::RefinePoint(float maxTime, const NiBoxBV* firstBox, const NiPoint3
         axis *= local.z;
         contactPoint += axis;
     }
-    if (!BoxSphereTestIntersect(maxTime, *secondBox, *secondVelocity, probe, NiPoint3_ZERO_2))
+    if (!BoxSphereTestIntersect(maxTime, *secondBox, *secondVelocity, probe, NiPoint3_ZERO))
     {
         const NiBox& box = secondBox->box;
         const float time = contactTime;
@@ -532,10 +532,10 @@ void NiBoxBV::RefinePoint(float maxTime, const NiBoxBV* firstBox, const NiPoint3
 }   // namespace ns_NiBoxBV_RefinePoint
 
 // @f4 0x141bec4e0
-namespace ns_NiBoxBV_ctor_NiBoxBV {
+namespace ns_NiBoxBV_ctor {
 // src: PC_PDB_2019 0x141bec4e0
 
-extern const float NiPoint3_ZERO_2;
+extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
@@ -561,7 +561,7 @@ private:
 
 NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
 {
-    m_kData.m_kCenter.x = NiPoint3_ZERO_2;
+    m_kData.m_kCenter.x = NiPoint3_ZERO;
     m_kData.m_kCenter.y = NiPoint3_ZERO_y;
     m_kData.m_kCenter.z = NiPoint3_ZERO_z;
     for (int i = 0; i < 8; ++i)
@@ -572,7 +572,7 @@ NiBoxBV::NiBoxBV(const NiBoxBV& arOther)
 
     m_kData = arOther.m_kData;
 }
-}   // namespace ns_NiBoxBV_ctor_NiBoxBV
+}   // namespace ns_NiBoxBV_ctor
 
 // @f4 0x141bec590
 namespace ns_NiSegment_ctor {
@@ -588,16 +588,16 @@ struct Object
 	float f14;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 Object* NiSegment_ctor(Object* apThis)
 {
-	apThis->f0 = NiPoint3_ZERO_2;
+	apThis->f0 = NiPoint3_ZERO;
 	apThis->f4 = NiPoint3_ZERO_y;
 	apThis->f8 = NiPoint3_ZERO_z;
-	apThis->fc = NiPoint3_ZERO_2;
+	apThis->fc = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
 	apThis->f10 = v0;
 	apThis->f14 = NiPoint3_ZERO_z;
@@ -818,7 +818,7 @@ public:
     float z;
 };
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_UNIT_X;
 extern const NiPoint3 NiPoint3_UNIT_Y;
 extern const NiPoint3 NiPoint3_UNIT_Z;
@@ -826,7 +826,7 @@ extern const NiPoint3 NiPoint3_UNIT_ALL;
 
 class NiBox {
 public:
-    NiBox() : center(NiPoint3_ZERO_2), axes()
+    NiBox() : center(NiPoint3_ZERO), axes()
     {
         const uint64_t zero = 0;
         memcpy(extents.components, &zero, sizeof(zero));
@@ -848,7 +848,7 @@ class NiBoxBV : public NiBoundingVolume {
 public:
     __forceinline NiBoxBV() throw()
     {
-        box.center = NiPoint3_ZERO_2;
+        box.center = NiPoint3_ZERO;
         box.extents.components[0] = NiPoint3_UNIT_ALL.x;
         box.extents.components[1] = NiPoint3_UNIT_ALL.y;
         box.extents.components[2] = NiPoint3_UNIT_ALL.z;

@@ -3,10 +3,10 @@
 #include <new>
 
 // @f4 0x14149a2c0
-namespace ns_std_deque_pop_front_jsoncpp {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_deque_pop_front_OurReader {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct std_deque_pop_front_jsoncpp_Struct
+struct std_deque_pop_front_OurReader_Struct
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -15,7 +15,7 @@ struct std_deque_pop_front_jsoncpp_Struct
     uint64_t unk20;
 };
 
-struct std_deque_pop_front_jsoncpp_Entry
+struct std_deque_pop_front_OurReader_Entry
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -26,17 +26,17 @@ struct std_deque_pop_front_jsoncpp_Entry
     uint64_t unk30;
 };
 
-extern "C" void std_deque_pop_front_jsoncpp(std_deque_pop_front_jsoncpp_Struct* self)
+extern "C" void std_deque_pop_front_OurReader(std_deque_pop_front_OurReader_Struct* self)
 {
     if (self->unk20 == 0)
         return;
 
     uint64_t index = (self->unk10 - 1) & self->unk18;
-    std_deque_pop_front_jsoncpp_Entry* entry = reinterpret_cast<std_deque_pop_front_jsoncpp_Entry*>(
+    std_deque_pop_front_OurReader_Entry* entry = reinterpret_cast<std_deque_pop_front_OurReader_Entry*>(
         reinterpret_cast<uint64_t*>(self->unk08)[index]);
 
     if (entry->unk30 >= 0x10)
-        operator_delete_void(reinterpret_cast<void*>(entry->unk18));
+        operator_delete_BGSAIWorldLocation(reinterpret_cast<void*>(entry->unk18));
 
     entry->unk30 = 0xF;
     entry->unk28 = 0;
@@ -49,13 +49,13 @@ extern "C" void std_deque_pop_front_jsoncpp(std_deque_pop_front_jsoncpp_Struct* 
     }
     ++self->unk18;
 }
-}   // namespace ns_std_deque_pop_front_jsoncpp
+}   // namespace ns_std_deque_pop_front_OurReader
 
 // @f4 0x14149a330
-namespace ns_std_deque_pop_front_jsoncpp_2 {
-extern "C" void operator_delete_void(void* ptr);
+namespace ns_std_deque_pop_front_Reader {
+extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct std_deque_pop_front_jsoncpp_Struct
+struct std_deque_pop_front_OurReader_Struct
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -64,7 +64,7 @@ struct std_deque_pop_front_jsoncpp_Struct
     uint64_t unk20;
 };
 
-struct std_deque_pop_front_jsoncpp_Entry
+struct std_deque_pop_front_OurReader_Entry
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -75,17 +75,17 @@ struct std_deque_pop_front_jsoncpp_Entry
     uint64_t unk30;
 };
 
-extern "C" void std_deque_pop_front_jsoncpp_2(std_deque_pop_front_jsoncpp_Struct* self)
+extern "C" void std_deque_pop_front_Reader(std_deque_pop_front_OurReader_Struct* self)
 {
     if (self->unk20 == 0)
         return;
 
     uint64_t index = (self->unk10 - 1) & self->unk18;
-    std_deque_pop_front_jsoncpp_Entry* entry = reinterpret_cast<std_deque_pop_front_jsoncpp_Entry*>(
+    std_deque_pop_front_OurReader_Entry* entry = reinterpret_cast<std_deque_pop_front_OurReader_Entry*>(
         reinterpret_cast<uint64_t*>(self->unk08)[index]);
 
     if (entry->unk30 >= 0x10)
-        operator_delete_void(reinterpret_cast<void*>(entry->unk18));
+        operator_delete_BGSAIWorldLocation(reinterpret_cast<void*>(entry->unk18));
 
     entry->unk30 = 0xF;
     entry->unk28 = 0;
@@ -98,10 +98,10 @@ extern "C" void std_deque_pop_front_jsoncpp_2(std_deque_pop_front_jsoncpp_Struct
     }
     ++self->unk18;
 }
-}   // namespace ns_std_deque_pop_front_jsoncpp_2
+}   // namespace ns_std_deque_pop_front_Reader
 
 // @f4 0x14149a900
-namespace ns_std_deque_push_back_Json_OurReader_ErrorInfo {
+namespace ns_std_deque_push_back_OurReader {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc();
 }
@@ -184,7 +184,7 @@ void ErrorInfoDeque::push_back(const ErrorInfo& _Val)
     _Getal().construct(_Map[_Block] + _Newoff % _DEQUESIZ, _Val);
     ++_Mysize;
 }
-}   // namespace ns_std_deque_push_back_Json_OurReader_ErrorInfo
+}   // namespace ns_std_deque_push_back_OurReader
 
 // @f4 0x14149aa80
 namespace ns_std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back_jsoncpp {

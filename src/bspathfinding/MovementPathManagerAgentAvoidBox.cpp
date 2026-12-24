@@ -2,6 +2,11 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
+#include "NiPoint3.h"
+#include "NiMatrix3.h"
+#include "NiTransform.h"
+#include "IMovementInterface.h"
+#include <DirectXMath.h>
 
 // @f4 0x14254b2c0
 namespace ns_MovementPathManagerAgentAvoidBox_dtor {
@@ -61,8 +66,8 @@ struct Object6
 
 
 extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MovementPathManagerAgentAvoidBox_vftable[];
-extern unsigned char MovementPathManagerAgentAvoidBox_vftable_2[];
+extern unsigned char MovementPathManagerAgentAvoidBox_vftable_MovementAgent[];
+extern unsigned char MovementPathManagerAgentAvoidBox_vftable_IMovementPathManagerAgent[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -74,9 +79,9 @@ void* MovementPathManagerAgentAvoidBox_ClearPath(Object2*);
 // src: PC_PDB_2019 0x14254b2c0
 MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox()
 {
-    this->m0 = MovementPathManagerAgentAvoidBox_vftable;
+    this->m0 = MovementPathManagerAgentAvoidBox_vftable_MovementAgent;
     Object2* sub = (Object2*)&this->m18;
-    sub->m0 = MovementPathManagerAgentAvoidBox_vftable_2;
+    sub->m0 = MovementPathManagerAgentAvoidBox_vftable_IMovementPathManagerAgent;
     MovementPathManagerAgentAvoidBox_ClearPath(sub);
     if (this->m28 != 0)
     {
@@ -340,7 +345,7 @@ struct AvoidBoxPathRef {
 extern bool bUseActorAvoidBox_uValue_str;
 extern const float real_40000000;
 
-void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(void* dest, void* source) throw();
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* dest, void* source) throw();
 
 struct MovementPathManagerAgentAvoidBox {
     virtual void Unk00();
@@ -369,7 +374,7 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& ref, void* 
     if (bUseActorAvoidBox_uValue_str) {
         BSWriteLocker locker(&lock);
         Reset();
-        BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(path, source);
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(path, source);
         AvoidBoxShape* shape = ref.data->shape;
         radius = shape ? shape->GetRadius() : real_40000000;
         active = (ref.data->flags & 0xc) != 8;
@@ -562,8 +567,8 @@ struct MovementPathManagerAgentAvoidBoxLoadView {
 };
 
 void MovementAvoidBoxQuery_Read(void* value, AvoidBoxLoadStream* stream);   // loads the member at +0x38
-void BSTPathingFactoryManager_Read_BSNavmeshInfo(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0x98
-void BSTPathingFactoryManager_Read_MovementPathManagerAgentAvoidBox(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0xA0
+void BSTPathingFactoryManager_Read_BSPathingDoor(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0x98
+void BSTPathingFactoryManager_Read_BSPathingLockData(AvoidBoxLoadStream* stream, void* value);   // loads the member at +0xA0
 
 // src: RTTI (slot 12 of MovementPathManagerAgentAvoidBox's vtable); the function's name is not known. Resets the
 // interface at +0x18, then loads the agent's values (a loaded 1 at +0x30 becomes 0) and members.
@@ -581,8 +586,8 @@ void MovementPathManagerAgentAvoidBox_LoadGame(MovementPathManagerAgentAvoidBoxL
         agent->unk30 = 0;
     }
     stream->ReadBool(&agent->unkB0);
-    BSTPathingFactoryManager_Read_BSNavmeshInfo(stream, agent->unk98);
-    BSTPathingFactoryManager_Read_MovementPathManagerAgentAvoidBox(stream, agent->unkA0);
+    BSTPathingFactoryManager_Read_BSPathingDoor(stream, agent->unk98);
+    BSTPathingFactoryManager_Read_BSPathingLockData(stream, agent->unkA0);
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_LoadGame
 
@@ -662,7 +667,7 @@ extern void* IsTeleportDoorOnPath_vftable[];   // IsTeleportDoorOnPath vtable
 extern char IMovementMessageInterface_TypeString[];    // IMovementMessageInterface::TypeString
 extern void IMovementQueryPathFollowing_INodeVisitor_dtor(void* pVisitor);  // IMovementQueryPathFollowing::INodeVisitor::~INodeVisitor
 extern MovementMessageActivateDoor* MovementMessageActivateDoor_ctor(void* pMem, BSTSmartPointer<BSPathingDoor>* aspDoor);  // MovementMessageActivateDoor::MovementMessageActivateDoor
-extern void BSTSmartPointer_operator_assign_NavMesh_2(BSTSmartPointer<BSPathingDoor>* spThis, BSTSmartPointer<BSPathingDoor>* aspDoor);  // BSTSmartPointer<BSPathingDoor,...>::operator=
+extern void BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(BSTSmartPointer<BSPathingDoor>* spThis, BSTSmartPointer<BSPathingDoor>* aspDoor);  // BSTSmartPointer<BSPathingDoor,...>::operator=
 extern void* operator_new(unsigned __int64 uiSize);  // operator new
 
 bool MovementPathManagerAgentAvoidBox_ProcessDoorOnPath(MovementPathManagerAgentAvoidBox* this_,
@@ -725,7 +730,7 @@ bool MovementPathManagerAgentAvoidBox_ProcessDoorOnPath(MovementPathManagerAgent
                         MovementMessageActivateDoor* pSent = spMessage.pPtr;
                         if (pSent != nullptr && _InterlockedDecrement(&pSent->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pSent->__vftable[0])(pSent, 1);
-                        BSTSmartPointer_operator_assign_NavMesh_2(&this_->spLastDoor, aspDoor);
+                        BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(&this_->spLastDoor, aspDoor);
                         bResult = true;
                         if (pMessage != nullptr && _InterlockedDecrement(&pMessage->uiRefCount) == 0)
                             ((void(__fastcall*)(MovementMessageActivateDoor*, int))pMessage->__vftable[0])(pMessage, 1);
@@ -807,8 +812,8 @@ void* BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE(Source
 }   // namespace ns_BSPathingStreamRead_ReadEnum_MovementPathManagerAgentAvoidBox_STATE
 
 // @f4 0x14254c700
-namespace ns_BSPathingStreamWrite_Write_MovementPathManagerAgentAvoidBox {
-// BSPathingStreamWrite_Write_MovementPathManagerAgentAvoidBox: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
+namespace ns_BSPathingStreamWrite_Write_BSTSmartPointer {
+// BSPathingStreamWrite_Write_BSTSmartPointer: writes an object to a stream: its 32-bit type (the object's virtual at +8) through the stream's
 // virtual at +0x20, then the object itself (its virtual at +0x18); for no object only a 0 is written. Always returns
 // true. The stream and the object are private stand-ins with their virtuals named by offset.
 
@@ -831,7 +836,7 @@ public:
     virtual void unknown018(SaveStream& stream);   // writes the object
 };
 
-bool BSPathingStreamWrite_Write_MovementPathManagerAgentAvoidBox(SaveStream& stream, SavedObject* const& object)
+bool BSPathingStreamWrite_Write_BSTSmartPointer(SaveStream& stream, SavedObject* const& object)
 {
     if (object)
     {
@@ -845,7 +850,7 @@ bool BSPathingStreamWrite_Write_MovementPathManagerAgentAvoidBox(SaveStream& str
     }
     return true;
 }
-}   // namespace ns_BSPathingStreamWrite_Write_MovementPathManagerAgentAvoidBox
+}   // namespace ns_BSPathingStreamWrite_Write_BSTSmartPointer
 
 // @f4 0x14254c770
 namespace ns_AutoRegisterCreator_ctor_MovementPathManagerAgentAvoidBox {
@@ -872,7 +877,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -882,7 +887,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -897,7 +902,7 @@ public:
     AutoRegisterFactory(BSFixedString& key)
     {
         IBSTCreator<MovementAgent>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+        BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
     }
 };
 
@@ -943,7 +948,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -953,7 +958,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -967,15 +972,15 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
 {
     IBSTCreator<MovementAgent>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    BSTSingletonImplicit_QInstance_MovementAgent()->creators.BSTScatterTableBase_SetAtImpl_MovementAgent(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254c810
 namespace ns_AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_593;
-extern void* AutoRegisterMovementAgentCreator_vftable_23;
+extern void* AutoRegisterFactory_vftable_MovementPathManagerAgentAvoidBox;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentAvoidBox;
 
 struct FactoryBase {
     void* field_00;
@@ -987,28 +992,28 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
 CreatorObject* AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_593;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPathManagerAgentAvoidBox;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_23;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPathManagerAgentAvoidBox;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
 }   // namespace ns_AutoRegisterMovementAgentCreator_MovementPathManagerAgentAvoidBox_ctor
 
 // @f4 0x14254c940
-namespace ns_MovementAvoidBoxQuery_ctor_void {
+namespace ns_MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox {
 // Base constructor.  src: reasoned name
-void BSPathingLocation_ctor_void(void* self);
+void BSPathingLocation_ctor(void* self);
 
 // Bounds object with a per-axis limit.  src: reasoned name
 struct AxisBounds {
@@ -1019,25 +1024,25 @@ struct AxisBounds {
 };
 
 // Initialises the bounds with an unclamped limit on every axis.  src: reasoned name
-AxisBounds* MovementAvoidBoxQuery_ctor_void(AxisBounds* self)
+AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBounds* self)
 {
-    BSPathingLocation_ctor_void(self);
+    BSPathingLocation_ctor(self);
     self->limitX = 3.402823466e+38F;
     self->limitY = 3.402823466e+38F;
     self->limitZ = 3.402823466e+38F;
     return self;
 }
-}   // namespace ns_MovementAvoidBoxQuery_ctor_void
+}   // namespace ns_MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254ca60
-namespace ns_BSTSmartPointer_operator_assign_BSPathingLockData {
+namespace ns_BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox {
 struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	long iRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_BSPathingLockData(RefCounted** apThis, RefCounted* apObject)
+RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(RefCounted** apThis, RefCounted* apObject)
 {
 	RefCounted* pOld = *apThis;
 	if (apObject != pOld)
@@ -1050,7 +1055,7 @@ RefCounted** BSTSmartPointer_operator_assign_BSPathingLockData(RefCounted** apTh
 	}
 	return apThis;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_BSPathingLockData
+}   // namespace ns_BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox
 
 // @f4 0x14254cc90
 namespace ns_IsTeleportDoorOnPath_operator_call {
@@ -1320,6 +1325,469 @@ void* MovementPathManagerAgentAvoidBox_scalar_deleting_dtor(void* apArg1, int ap
 }
 }   // namespace ns_MovementPathManagerAgentAvoidBox_scalar_deleting_dtor
 
+// @f4 0x14254d020
+namespace ns_SkipJumpNode_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void IMovementQueryPathFollowing_INodeVisitor_dtor(void*, int);
+
+void* SkipJumpNode_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    IMovementQueryPathFollowing_INodeVisitor_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_SkipJumpNode_scalar_deleting_dtor
+
+// @f4 0x14254d080
+namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingLockData_64_Create {
+class BSFixedString;
+class FactoryManager;
+
+class FactoryCreator
+{
+public:
+    virtual ~FactoryCreator();
+    virtual void* Create();
+};
+
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingLockData();
+FactoryCreator* BSTFactoryManager_GetFactory_BSPathingLockData(FactoryManager* manager, const BSFixedString& name);
+
+// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
+void* CreateByName(const BSFixedString& name)
+{
+    void* result = 0;
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BSPathingLockData(BSTSingletonImplicit_QInstance_BSPathingLockData(), name);
+    if (creator)
+        result = creator->Create();
+    return result;
+}
+}   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSPathingLockData_64_Create
+
+// @f4 0x14254d0c0
+namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Create {
+class MemoryManager {
+public:
+    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
+};
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class MovementAgent;
+
+class MovementPathManagerAgentAvoidBox;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
+MovementAgent* MovementPathManagerAgentAvoidBox_ctor(void* memory);  // MovementPathManagerAgentAvoidBox's constructor; returns the new object
+
+// src: RTTI (slot 1 of BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>'s vtable, shared by the factory classes built on it). Makes a new MovementPathManagerAgentAvoidBox on the
+// engine heap for this creator.
+MovementAgent* Create(BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>* creator)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);
+    if (memory) {
+        return MovementPathManagerAgentAvoidBox_ctor(memory);
+    }
+    return 0;
+}
+}   // namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Create
+
+// @f4 0x14254d110
+#pragma push_macro("MovementAgent_DESTRUCTOR_DECLARED")
+namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy {
+// src: BSTDerivedCreator RTTI identifies the product's base interface.
+
+#ifndef MovementAgent_DESTRUCTOR_DECLARED
+#define MovementAgent_DESTRUCTOR_DECLARED
+class MovementAgent {
+public:
+    virtual ~MovementAgent();
+};
+#endif
+
+void BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy(void*, MovementAgent* product)
+{
+    delete product;
+}
+}   // namespace ns_BSTDerivedCreator_MovementPathManagerAgentAvoidBox_MovementAgent_Destroy
+#pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
+
+// @f4 0x14254d130
+namespace ns_BSTHashMapBase_GetAt_BSPathingLockData {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_GetAtImpl_BSPathingLockData(void*);
+
+void BSTHashMapBase_GetAt_BSPathingLockData(Object* apArg1)
+{
+    BSTScatterTableBase_GetAtImpl_BSPathingLockData(&apArg1->m8);
+}
+}   // namespace ns_BSTHashMapBase_GetAt_BSPathingLockData
+
+// @f4 0x14254d140
+namespace ns_BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2 {
+// One entry of the hash map: key, value, chain link.
+struct Entry {
+    uint32_t key;            // 00
+    void* value;             // 08
+    Entry* next;    // 10 (null when the slot is empty)
+};
+
+// A BSTScatterTable keyed by uint32_t.
+struct ScatterTable {
+    char pad00[4];
+    uint32_t capacity;          // 04
+    char pad08[8];
+    Entry* sentinel;   // 10 (end of chain)
+
+    Entry* BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(Entry* entries, uint32_t hash, const uint32_t& key);
+};
+
+// BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
+Entry* ScatterTable::BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2(Entry* entries, uint32_t hash, const uint32_t& key)
+{
+    Entry* result = NULL;
+    if (entries != NULL)
+    {
+        Entry* entry = &entries[hash & (capacity - 1)];
+        if (entry != NULL && entry->next != NULL)
+        {
+            do
+            {
+                if (entry->key == key)
+                {
+                    result = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry != NULL && entry != sentinel);
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_MovementPathManagerAgentAvoidBox_2
+
+// @f4 0x14254d1a0
+namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLockData {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+
+struct Entry { uint32_t key; void* value; Entry* next; };
+
+struct Table {
+    uint8_t pad0[0x4];
+    uint32_t capacity;
+    uint8_t pad8[0x8];
+    Entry* sentinel;
+    uint8_t pad18[0x600];
+    Entry* entries;
+
+    __forceinline Entry* find(const uint32_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
+        Entry* result = 0;
+        if (entries) {
+            Entry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+// src: reasoned name (hash-table get: copies the mapped value out when the key is present)
+bool ScatterTableGet(Table* table, const uint32_t& key, void*& value)
+{
+    Entry* entry = table->find(key);
+    bool found = entry != 0;
+    if (found)
+        value = entry->value;
+    return found;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathingLockData
+
+// @f4 0x14254d240
+namespace ns_BSTFactoryManager_GetFactory_BSPathingLockData {
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
+
+struct ScatterEntry { uint32_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[0x600];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint32_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x8];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint32_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_BSTFactoryManager_GetFactory_BSPathingLockData
+
+// @f4 0x14254d320
+namespace ns_BSTPathingFactoryManager_Read_BSPathingLockData {
+struct BSStream {
+    void (**vtbl)(void);
+    __forceinline void ReadU32(uint32_t& out) {
+        ((void (*)(BSStream*, uint32_t&))vtbl[4])(this, out);
+    }
+};
+
+struct PathingObj {
+    void (**vtbl)(void);
+    volatile long refCount;
+
+    __forceinline void Read(BSStream* stream) {
+        ((void (*)(PathingObj*, BSStream*))vtbl[6])(this, stream);
+    }
+    __forceinline void Delete() {
+        ((void (*)(PathingObj*, int32_t))vtbl[0])(this, 1);
+    }
+};
+
+struct Creator {
+    void (**vtbl)(void);
+    __forceinline PathingObj* Create() {
+        return ((PathingObj* (*)(Creator*))vtbl[1])(this);
+    }
+};
+
+struct FactoryEntry {
+    uint32_t key;
+    uint32_t unk04;
+    Creator* creator;
+    FactoryEntry* next;
+};
+
+struct FactoryManager {
+    uint8_t unk00[0x0c];
+    uint32_t capacity;
+    uint8_t unk10[0x08];
+    FactoryEntry* sentinel;
+    uint8_t unk20[0x600];
+    FactoryEntry* entries;
+
+    __forceinline FactoryEntry* Find(uint32_t key, uint32_t hash) {
+        FactoryEntry* found = 0;
+        if (entries != 0) {
+            FactoryEntry* e = &entries[hash & (capacity - 1)];
+            if (e != 0 && e->next != 0) {
+                do {
+                    if (e->key == key) {
+                        found = e;
+                        break;
+                    }
+                    e = e->next;
+                } while (e != 0 && e != sentinel);
+            }
+        }
+        return found;
+    }
+};
+
+struct SmartPtr {
+    PathingObj* ptr;
+
+    __forceinline void Assign(PathingObj* p) {
+        PathingObj* old = ptr;
+        if (p != old) {
+            if (p) {
+                _InterlockedIncrement(&p->refCount);
+            }
+            ptr = p;
+            if (old) {
+                if (_InterlockedDecrement(&old->refCount) == 0) {
+                    old->Delete();
+                }
+            }
+        }
+    }
+
+    __forceinline void Clear() {
+        if (ptr != 0) {
+            PathingObj* old = ptr;
+            ptr = 0;
+            if (old && (_InterlockedExchangeAdd(&old->refCount, -1) - 1) == 0) {
+                old->Delete();
+            }
+        }
+    }
+};
+
+extern "C" {
+FactoryManager& BSTSingletonImplicit_QInstance_BSPathingLockData();
+void BSCRC32_GenerateCRC_2(uint32_t& outCrc, uint32_t val, uint32_t seed);
+}
+
+// src: PC_PDB_2019 0x14254d320
+bool LocalRead(BSStream* stream, SmartPtr& outPtr) {
+    uint32_t typeId;
+    stream->ReadU32(typeId);
+    if (typeId != 0) {
+        PathingObj* created = 0;
+        FactoryManager& mgr = BSTSingletonImplicit_QInstance_BSPathingLockData();
+        uint32_t crc;
+        BSCRC32_GenerateCRC_2(crc, typeId, 0);
+        FactoryEntry* e = mgr.Find(typeId, crc);
+        if (e != 0 && e->creator != 0) {
+            created = e->creator->Create();
+        }
+        outPtr.Assign(created);
+        outPtr.ptr->Read(stream);
+    } else {
+        outPtr.Clear();
+    }
+    return true;
+}
+}   // namespace ns_BSTPathingFactoryManager_Read_BSPathingLockData
+
+// @f4 0x14254d460
+namespace ns_MovementAvoidBoxResultSignal_TryGet {
+// A reference-counted object whose first virtual slot destroys it.  src: reasoned name
+struct RefCounted {
+    virtual void DeleteThis(uint32_t flags);
+    int32_t refCount;   // +0x08
+};
+
+// A slot carrying a small id and a reference-counted object.  src: reasoned name
+struct Slot {
+    uint32_t id;            // +0x00
+    uint32_t pad04;         // +0x04
+    RefCounted* object;     // +0x08
+};
+
+// The source slot also owns the hand-off state word.  src: reasoned name
+struct SourceSlot {
+    uint32_t id;            // +0x00
+    uint32_t pad04;         // +0x04
+    RefCounted* object;     // +0x08
+    uint32_t state;         // +0x10
+};
+
+// Copies the slot while its state word is free, returning whether it did.
+// src: reasoned name
+bool MovementAvoidBoxResultSignal_TryGet(SourceSlot* self, Slot* result)
+{
+    bool taken = _InterlockedCompareExchange((long*)&self->state, -1, 1) == 1;
+
+    if (taken) {
+        result->id = self->id;
+
+        RefCounted* object = self->object;
+        RefCounted* previous = result->object;
+        if (object != previous) {
+            if (object != NULL)
+                _InterlockedIncrement((long*)&object->refCount);
+
+            result->object = object;
+
+            if (previous != NULL && _InterlockedDecrement((long*)&previous->refCount) == 0)
+                previous->DeleteThis(1);
+        }
+
+        _InterlockedExchange((long*)&self->state, 0);
+    }
+
+    return taken;
+}
+}   // namespace ns_MovementAvoidBoxResultSignal_TryGet
+
+// @f4 0x14254d630
+namespace ns_BSTPathingFactoryManager_Write_BSPathingLockData {
+class Stream
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void WriteCount(uint32_t count);   // 0x20
+    bool BSTPathingFactoryManager_Write_BSPathingLockData(class Item** item);
+};
+
+class Item
+{
+public:
+    virtual void v0();
+    virtual uint32_t GetCount();               // 0x08
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void Save(Stream* stream);   // 0x28
+};
+
+bool Stream::BSTPathingFactoryManager_Write_BSPathingLockData(Item** item)
+{
+    if (*item)
+    {
+        uint32_t count = (*item)->GetCount();
+        WriteCount(count);
+        (*item)->Save(this);
+        return true;
+    }
+    WriteCount(0);
+    return true;
+}
+}   // namespace ns_BSTPathingFactoryManager_Write_BSPathingLockData
+
 // @f4 0x142b3eae0
 namespace ns_init_DEG_15_MovementPathManagerAgentAvoidBox {
 extern float DEG_1_MovementPathManagerAgentAvoidBox;
@@ -1416,11 +1884,11 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPathManagerAgentAvoidBox(
 namespace ns_init_fValidDoorAngleRangeC {
 extern float DEG_90_MovementPathManagerAgentAvoidBox;
 extern float DEG_45_MovementPathManagerAgentAvoidBox;
-extern float fValidDoorAngleRangeC_MovementPathManagerAgentAvoidBox;
+extern float fValidDoorAngleRangeC;
 
 float init_fValidDoorAngleRangeC()
 {
-    fValidDoorAngleRangeC_MovementPathManagerAgentAvoidBox = DEG_90_MovementPathManagerAgentAvoidBox - DEG_45_MovementPathManagerAgentAvoidBox;
+    fValidDoorAngleRangeC = DEG_90_MovementPathManagerAgentAvoidBox - DEG_45_MovementPathManagerAgentAvoidBox;
     return DEG_90_MovementPathManagerAgentAvoidBox - DEG_45_MovementPathManagerAgentAvoidBox;
 }
 }   // namespace ns_init_fValidDoorAngleRangeC

@@ -1565,7 +1565,7 @@ SettingT<GameSettingCollection> fNecksUnderwaterThreshold("fNeckUnderwaterThresh
 
 // @f4 0x142a300a0
 namespace ns_init_PowerArmor_fNewBatteryCapacity {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_PowerArmor_fNewBatteryCapacity();
@@ -1575,11 +1575,11 @@ extern "C" void** SettingT_GameSettingCollection_pCollection;
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &PowerArmor_fNewBatteryCapacity);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_PowerArmor_fNewBatteryCapacity);
 }
 }   // namespace ns_init_PowerArmor_fNewBatteryCapacity
@@ -2132,28 +2132,28 @@ SettingT<GameSettingCollection> fPotionT3RetMagMult("fPotionT3RetMagMult", 0.005
 
 // @f4 0x142a32b80
 namespace ns_init_fPowerArmorLowBatterySoundThreshold {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fPowerArmorLowBatterySoundThreshold();
-extern "C" uint8_t fPowerArmorLowBatterySoundThreshold_2[];
+extern "C" uint8_t fPowerArmorLowBatterySoundThreshold[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
-    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fPowerArmorLowBatterySoundThreshold_2);
-    etMemContextS_2 = prev;
+    ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &fPowerArmorLowBatterySoundThreshold);
+    etMemContextS = prev;
     atexit_atonexit(atexit_fPowerArmorLowBatterySoundThreshold);
 }
 }   // namespace ns_init_fPowerArmorLowBatterySoundThreshold
 
 // @f4 0x142a32bf0
 namespace ns_init_PowerArmor_fPowerArmorNPCArmorDamageMultiplier {
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void SettingT_GameSettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_PowerArmor_fPowerArmorNPCArmorDamageMultiplier();
@@ -2163,18 +2163,18 @@ extern "C" void** SettingT_GameSettingCollection_pCollection;
 // Initializes and registers the static GameSetting entry.
 // src: reasoned name
 void RegisterGameSetting() {
-    uint32_t prev = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    uint32_t prev = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     ((void (__fastcall *)(void*, void*))((void**)SettingT_GameSettingCollection_pCollection[0])[1])(SettingT_GameSettingCollection_pCollection, &PowerArmor_fPowerArmorNPCArmorDamageMultiplier);
-    etMemContextS_2 = prev;
+    etMemContextS = prev;
     atexit_atonexit(atexit_PowerArmor_fPowerArmorNPCArmorDamageMultiplier);
 }
 }   // namespace ns_init_PowerArmor_fPowerArmorNPCArmorDamageMultiplier
 
 // @f4 0x142a32c60
 namespace ns_init_PowerArmor_fPowerArmorPCArmorDamageMultiplier {
-extern __declspec(thread) int32_t etMemContextS_2;  // allocation context
+extern __declspec(thread) int32_t etMemContextS;  // allocation context
 
 class SettingCollection
 {
@@ -2193,11 +2193,11 @@ int atexit_atonexit(void (*a_func)());
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
 int init_PowerArmor_fPowerArmorPCArmorDamageMultiplier()
 {
-	int32_t saved = etMemContextS_2;
-	etMemContextS_2 = 99;
+	int32_t saved = etMemContextS;
+	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
 	SettingT_GameSettingCollection_pCollection->Register(&PowerArmor_fPowerArmorPCArmorDamageMultiplier);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	return atexit_atonexit(SettingDestructor_fPowerArmorPCArmorDamageMultiplier);
 }
 }   // namespace ns_init_PowerArmor_fPowerArmorPCArmorDamageMultiplier

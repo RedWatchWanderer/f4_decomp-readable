@@ -49,7 +49,7 @@ extern uint32_t UserEvents_QCancel_local_static_guard;
 extern BSFixedString UserEvents_QCancel_CancelStr;
 extern uint8_t atexit_UserEvents_QCancel_CancelStr;
 extern float fTerminalHoldButtonClose_uValue_str;
-extern void* BSTSingletonSDMBase_pinstanceS_35;
+extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 extern "C" void BSFixedString_ctor_char(BSFixedString* str, const char* text);
 extern "C" void atexit_atonexit(void* obj);
@@ -107,7 +107,7 @@ retry:
         return;
 
 finish:
-    void* target = BSTSingletonSDMBase_pinstanceS_35;
+    void* target = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     void* handle = InterfaceStrings_QTerminalMenu();
     UIMessageQueue_AddMessage(target, handle, 3);
 }
@@ -118,7 +118,7 @@ namespace ns_TerminalMenuUtils_IsCloseMenuButtonEvent {
 extern int32_t UserEvents_QCancel_local_static_guard;
 extern void* UserEvents_QCancel_CancelStr;
 extern uint8_t atexit_UserEvents_QCancel_CancelStr;
-extern char string_428;
+extern char str_Cancel;
 extern float fTerminalHoldButtonClose_uValue_str;
 
 void BSFixedString_ctor_char(void* target, const char* text);
@@ -143,7 +143,7 @@ bool TerminalMenuUtils_IsCloseMenuButtonEvent(ActionState* state)
     if ((UserEvents_QCancel_local_static_guard & 1) == 0)
     {
         UserEvents_QCancel_local_static_guard |= 1;
-        BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, &string_428);
+        BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, &str_Cancel);
         atexit_atonexit(&atexit_UserEvents_QCancel_CancelStr);
     }
 

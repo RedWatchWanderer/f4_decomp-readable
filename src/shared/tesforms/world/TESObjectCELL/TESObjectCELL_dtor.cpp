@@ -95,16 +95,16 @@ struct TESWaterSystem {
   char state[0x110];
   TESObjectCELL *pCell;
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TES *tes_2;
-extern BGSGrassManager *BSTSingletonSDMBase_pinstanceS_29;
+extern BGSGrassManager *BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern TESObjectCELL *pLastCheckedPointCell;
-extern TESWaterSystem *BSTSingletonSDMBase_pinstanceS_32;
-extern VisibilityDB *BSTSingletonSDMBase_pinstanceS_64;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern TESWaterSystem *BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
+extern VisibilityDB *BSTSingletonSDMBase_pinstanceS_BSVisDB;
+extern __declspec(thread) unsigned etMemContextS;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
-extern void BSTScatterTableBase_dtor_TESObjectCELL_7(void *);
+extern void BSTScatterTableBase_dtor_BGSWaterCollisionManager(void *);
 extern void ExtraDataList_dtor(ExtraDataList *);
 struct CellExtraListPtr {
   ExtraDataList *ptr;
@@ -119,10 +119,10 @@ struct CellExtraListPtr {
 };
 struct MemoryContext {
   unsigned saved;
-  MemoryContext(unsigned category) : saved(etMemContextS_2) {
-    etMemContextS_2 = category;
+  MemoryContext(unsigned category) : saved(etMemContextS) {
+    etMemContextS = category;
   }
-  ~MemoryContext() { etMemContextS_2 = saved; }
+  ~MemoryContext() { etMemContextS = saved; }
 };
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
@@ -159,12 +159,12 @@ public:
 TESObjectCELL::~TESObjectCELL() {
   {
     MemoryContext context(103);
-    if (!(sCellFlags & 1) && !BSTSingletonSDMBase_pinstanceS_17->bClearingData)
+    if (!(sCellFlags & 1) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
       tes_2->pGridCellA->ReleaseCell(this);
     ClearPortalGraph();
     BSTArray<CellGrassData *> *grass = spExtraList->GetGrassHandleArray(false);
     if (grass && grass->size) {
-      BSTSingletonSDMBase_pinstanceS_29->RemoveCellGrass(*this);
+      BSTSingletonSDMBase_pinstanceS_BGSGrassManager->RemoveCellGrass(*this);
       spExtraList->ClearGrassHandleArray();
     }
     if (!HasFormFlag(14)) {
@@ -184,20 +184,20 @@ TESObjectCELL::~TESObjectCELL() {
         delete regions;
       }
     }
-    if (!BSTSingletonSDMBase_pinstanceS_17->bClearingData && !(sCellFlags & 1) && pWorldSpace)
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData && !(sCellFlags & 1) && pWorldSpace)
       pWorldSpace->ReleaseCell(this);
     FreeLoadedData();
     pLastCheckedPointCell = (this == pLastCheckedPointCell) ? 0 : pLastCheckedPointCell;
-    if (BSTSingletonSDMBase_pinstanceS_32->pCell == this)
-      BSTSingletonSDMBase_pinstanceS_32->pCell = 0;
+    if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem->pCell == this)
+      BSTSingletonSDMBase_pinstanceS_TESWaterSystem->pCell = 0;
     ClearData();
   }
   if (void *entry = hVisibilityData) {
-    VisibilityDB *db = BSTSingletonSDMBase_pinstanceS_64;
+    VisibilityDB *db = BSTSingletonSDMBase_pinstanceS_BSVisDB;
     if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
       db->ReleaseQueueData.Push(entry, 31);
   }
-  BSTScatterTableBase_dtor_TESObjectCELL_7(WaterSet.table);
+  BSTScatterTableBase_dtor_BGSWaterCollisionManager(WaterSet.table);
   AutoWater *water = spAutoWater;
   if (water && !_InterlockedDecrement(&water->refCount))
     delete water;

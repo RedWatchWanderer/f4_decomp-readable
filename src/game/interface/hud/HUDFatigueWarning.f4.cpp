@@ -277,7 +277,7 @@ HUDFatigueWarning::HUDFatigueWarning(const Scaleform::GFx::Value& arFlashObject,
 }   // namespace ns_HUDFatigueWarning_ctor
 
 // @f4 0x140a356b0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning {
+namespace ns_BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -302,7 +302,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent> >* BSTSingletonSDMBase_pinstanceS_158;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -344,14 +344,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_158 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<DisplayFatigueWarningEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDFatigueWarning
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent
 
 // @f4 0x140a35760
 namespace ns_BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor {
@@ -378,7 +378,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>* BSTSingletonSDMBase_pinstanceS_157;
+extern BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -420,7 +420,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_157 = static_cast<BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent = static_cast<BSTGlobalEvent::EventSource<DisplayFatigueWarningEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -469,11 +469,11 @@ struct GlobalEventSource {
     BSTEventSource<Event> source;
 };
 
-extern GlobalEventSource<ShowingWideSubtitleEvent>* BSTSingletonSDMBase_pinstanceS_129;
-extern GlobalEventSource<DisplayFatigueWarningEvent>* BSTSingletonSDMBase_pinstanceS_157;
+extern GlobalEventSource<ShowingWideSubtitleEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;
+extern GlobalEventSource<DisplayFatigueWarningEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
 
-inline GlobalEventSource<ShowingWideSubtitleEvent>* GetGlobalEventSource(const ShowingWideSubtitleEvent*) { return BSTSingletonSDMBase_pinstanceS_129; }
-inline GlobalEventSource<DisplayFatigueWarningEvent>* GetGlobalEventSource(const DisplayFatigueWarningEvent*) { return BSTSingletonSDMBase_pinstanceS_157; }
+inline GlobalEventSource<ShowingWideSubtitleEvent>* GetGlobalEventSource(const ShowingWideSubtitleEvent*) { return BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent; }
+inline GlobalEventSource<DisplayFatigueWarningEvent>* GetGlobalEventSource(const DisplayFatigueWarningEvent*) { return BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent; }
 
 template <class T>
 class BSTOptional {

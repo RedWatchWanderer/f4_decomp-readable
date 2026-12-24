@@ -57,10 +57,10 @@ public:
     void Clear();
 };
 
-typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> Fn_1425b5aa0;
+typedef std::function<void(BNetResult, uint64_t, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>&)> LocalFn;
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_1425b5aa0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 
 namespace BSPlatform {
 

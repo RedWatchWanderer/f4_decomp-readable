@@ -1,839 +1,451 @@
 // Functions of game/interface/menus/HolotapeMenu in the original source (src: PDB 1.10.155).
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
 #include "BSTArray.h"
-#include "BSHandleRefObject.h"
-#include "BSSpinLock.h"
-#include "TESForm.h"
 #include <new>
+#include <memory>
 
-// @f4 0x140b828a0
-#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_HolotapeMenu_Call {
-#define BSTARRAYHEAP_SPECIAL_MEMBERS
-#define BSTARRAY_SPECIAL_MEMBERS
+// @f4 0x140b822a0
+#pragma push_macro("SF_INLINE")
+namespace ns_HolotapeMenu_ctor {
+// Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
+#define SF_INLINE __forceinline
 
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
-// src: PC_PDB_2019 0x140b828a0 (function name, parameter and the locals)
-// src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-namespace Scaleform
-{
-    namespace GFx
-    {
-        // src: PDB 1.10.155 (class Value: the script value, its layout and the members the code uses)
-        class Value
-        {
-        protected:
-            enum ValueTypeControl
-            {
-                VTC_ManagedBit = 0x40,
-                VTC_TypeMask = 0x8f
-            };
-
-            class ObjectInterface
-            {
-            public:
-                void ObjectRelease(Value* apValue, void* apData);
-                bool Invoke(void* apData, Value* apResult, const char* apName, const Value* apArgs, unsigned __int64 auiArgCount,
-                            bool abDisplayObject);
-            };
-
-        public:
-            enum ValueType
-            {
-                VT_Undefined = 0x00,
-                VT_Int = 0x03,
-                VT_UInt = 0x04,
-                VT_Number = 0x05,
-                VT_String = 0x06,
-                VT_DisplayObject = 0x0a
-            };
-
-            Value(unsigned long auiValue) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = auiValue; }
-            Value(const char* apString) : pObjectInterface(0), Type(VT_String) { mValue.pString = apString; }
-
-            ~Value()
-            {
-                if (IsManagedValue()) ReleaseManagedValue();
-                Type = VT_Undefined;
-            }
-
-            __forceinline ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-            __forceinline bool IsInt() const { return GetType() == VT_Int; }
-            __forceinline bool IsUInt() const { return GetType() == VT_UInt; }
-            __forceinline bool IsNumber() const { return GetType() == VT_Number; }
-            __forceinline bool IsString() const { return GetType() == VT_String; }
-            __forceinline bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-
-            __forceinline long GetInt() const { return mValue.IValue; }
-            __forceinline unsigned long GetUInt() const { return mValue.UIValue; }
-            __forceinline double GetNumber() const { return mValue.NValue; }
-            __forceinline const char* GetString() const
-            {
-                return IsManagedValue() ? *mValue.pStringManaged : mValue.pString;
-            }
-
-            __forceinline bool Invoke(const char* apName, Value* apResult, const Value* apArgs, unsigned __int64 auiArgCount)
-            {
-                return pObjectInterface->Invoke(mValue.pData, apResult, apName, apArgs, auiArgCount, IsDisplayObject());
-            }
-
-        protected:
-            ObjectInterface* pObjectInterface;
-
-            union ValueUnion
-            {
-                long IValue;
-                unsigned long UIValue;
-                double NValue;
-                bool BValue;
-                const char* pString;
-                const char** pStringManaged;
-                const wchar_t* pStringW;
-                void* pData;
-            };
-
-            ValueType Type;
-            ValueUnion mValue;
-            unsigned __int64 DataAux;
-
-            __forceinline bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-            void ReleaseManagedValue()
-            {
-                pObjectInterface->ObjectRelease(this, mValue.pData);
-                pObjectInterface = 0;
-            }
-        };
-
-        class Movie;
-
-        // src: PDB 1.10.155 (class FunctionHandler and its Params: the arguments of a call from the script)
-        class FunctionHandler
-        {
-        public:
-            struct Params
-            {
-                Value* pRetVal;
-                Movie* pMovie;
-                Value* pThis;
-                Value* pArgsWithThisRef;
-                Value* pArgs;
-                unsigned int ArgCount;
-                void* pUserData;
-            };
-        };
-    }
-}
-
-// src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        Stop = 0,
-        Continue = 1,
-        SkipChildren = 2
+namespace Scaleform {
+// A counted pointer of Scaleform objects.  src: PC_PDB_2019 (class name)
+template <class T>
+class Ptr {
+public:
+    T* pObject;
+};
+namespace GFx {
+// A Scaleform movie.  src: PC_PDB_2019 (class name)
+class Movie {
+public:
+    // How a movie fills its view.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
+    enum ScaleModeType {
+        kNoScale = 0,
+        kShowAll = 1,
+        kExactFit = 2,
+        kNoBorder = 3,
     };
-}
+};
 
-namespace BSStringPool
-{
-    class Entry;
-}
 
-// src: PC_PDB_2019 0x141b41ca0, 0x141b41d40, 0x141b41e60, 0x141b41ed0, 0x141b41fe0; src: PDB 1.10.155 (its member)
-class BSFixedString
-{
+// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
+class Value {
 public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
+    enum ValueType {
+        VT_Undefined = 0,
+        VT_Boolean = 2,
+        VT_Int = 3,
+        VT_UInt = 4,
+        VT_Number = 5,
+        VT_String = 6,
+        VT_Array = 9,
+        VT_DisplayObject = 10,
+        VTC_ManagedBit = 0x40,
+        VTC_ConvertBit = 0x80,
+        VTC_TypeMask = VTC_ConvertBit | 0x0F,
+    };
 
-    BSFixedString& operator=(const BSFixedString& arString);
+    union ValueUnion {
+        double NValue;
+        bool BValue;
+        int IValue;
+        unsigned int UIValue;
+        const char* pString;
+        const char** pStringManaged;
+        void* pData;
+    };
 
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
-
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0; src: PDB 1.10.155 (its members)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
-// src: PDB 1.10.155 (the read-lock policy: its two static members)
-template <class T>
-struct BSAutoLockReadLockPolicy
-{
-    static void Lock(T& arLock) { arLock.LockForRead(); }
-    static void Unlock(T& arLock) { arLock.UnlockRead(); }
-};
-
-struct HolotapeCallVisit;
-
-// src: PDB 1.10.155 (class BSTArray over the kit's allocator and base: QSize, operator[], AddUninitialized, Add and the
-// member template ForEach)
-template <class T, class TAllocator>
-class BSTArray : protected TAllocator, public BSTArrayBase
-{
-public:
-    // BSTArrayBase's QSize in the PDB, which the shared header does not declare
-    unsigned int QSize() const { return size; }
-
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-
-    unsigned int AddUninitialized()
-    {
-        return BSTArrayBase::AddUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), this->QAllocSize(), sizeof(T));
-    }
-
-    unsigned int Add(const T& arItem)
-    {
-        const unsigned int uiIndex = AddUninitialized();
-        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(arItem);
-        return uiIndex;
-    }
-
-    template <class TFunctor>
-    BSContainer::ForEachResult ForEach(const TFunctor& arFunctor) const;
-
-    // BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach over the closure of HolotapeMenu::Call's lambda (src: PDB 1.10.155): the
-    // one instance this unit calls; the shared map has no name for it.
-    BSContainer::ForEachResult ForEach(const HolotapeCallVisit& arFunctor) const;
-};
-
-// src: PDB 1.10.155 (members, the constructor); Play, Pause and Stop
-class BSISoundOutputModel;
-
-class BSSoundHandle
-{
-public:
-    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
-
-    // src: PC_PDB_2019 0x141ac8040
-    bool Play();
-    // BSSoundHandle::Pause (src: PDB 1.10.155): the shared map has no name at this address.
-    bool Pause();
-    // BSSoundHandle::Stop (src: PDB 1.10.155): the shared map has no name at this address.
-    bool Stop();
-    // src: PC_PDB_2019 0x141ac8360
-    void SetOutputModel(const BSISoundOutputModel* apOutputModel);
-
-    unsigned int iSoundID;
-    bool bAssumeSuccess;
-    unsigned char eState;
-};
-
-// src: PDB 1.10.155 (the sound descriptor interface, its nested resolution data)
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-
-    virtual ~BSISoundDescriptor();
-};
-
-// src: PDB 1.10.155 (the output model interface)
-class BSISoundOutputModel
-{
-public:
-    virtual ~BSISoundOutputModel();
-};
-
-// src: PDB 1.10.155 (bases)
-class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
-{
-};
-
-// src: PDB 1.10.155 (bases)
-class BGSSoundOutput : public TESForm, public BSISoundOutputModel
-{
-};
-
-// src: PC_PDB_2019 0x141aca5d0 (GetSoundHandle)
-class BSAudioManager
-{
-public:
-    // BSAudioManager::QInstance (src: PDB 1.10.155): the shared map has no name at this address.
-    static BSAudioManager& QInstance();
-
-    bool GetSoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& arDescriptor, float afVolume, unsigned int auiFlags,
-                        BSISoundDescriptor::ExtraResolutionData* apExtraData);
-};
-
-namespace BGSAudio
-{
-    // src: PC_PDB_2019 0x14082f700
-    BGSSoundDescriptorForm* GetSoundDescriptor(const char* apName);
-    // BGSAudio::QUIOutputModel (src: PDB 1.10.155): the shared map has no name at this address.
-    const BGSSoundOutput* QUIOutputModel();
-}
-
-// src: PDB 1.10.155 (base, size)
-class TESBoundObject : public TESForm
-{
-public:
-    uint8_t unknown020[0x48];
-};
-
-// src: PDB 1.10.155 (base)
-class BGSNote : public TESBoundObject
-{
-};
-
-// src: PDB 1.10.155 (members, the copy constructor)
-template <int IndexBits, int AgeBits>
-class BSUntypedPointerHandle
-{
-public:
-    unsigned int iBits;
-};
-
-// src: PDB 1.10.155 (base)
-template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
-class BSPointerHandle : public Handle
-{
-};
-
-class TESObjectREFR;
-
-// src: PDB 1.10.155 (the handle manager's interface: GetSmartPointer)
-template <class T, class Manager>
-class BSPointerHandleManagerInterface
-{
-public:
-    // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer (src: PDB 1.10.155): the shared map's
-    // only name at this address is a placeholder.
-    static bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arSmartPointer);
-};
-
-class HandleManager;
-
-// src: PDB 1.10.155 (class, referenced only by the stack data)
-class ExtraDataList
-{
-};
-
-// src: PDB 1.10.155 (member, the dereference)
-template <class T>
-class BSTSmartPointer
-{
-public:
-    T* operator->() const { return pPtr; }
-
-    T* pPtr;
-};
-
-// src: PC_PDB_2019 0x1401a5f80 (GetScratchItem); src: PDB 1.10.155 (members, the nested stack data class with its members)
-class BGSInventoryItem
-{
-public:
-    class Stack
-    {
+    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
+    class ObjectInterface {
     public:
-        virtual ~Stack();
+        virtual ~ObjectInterface();
+        // src: PC_PDB_2019 (bound names)
+        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
+        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
+        bool GetElement(void* data, unsigned int index, Value* value) const;
+        unsigned int GetArraySize(void* data) const;
+        bool RemoveElements(void* data, unsigned int index, int count);
+        bool PushBack(void* data, const Value& value);
+        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
+        // src: PC_PDB_2019 (bound name)
+        void ObjectAddRef(Value* value, void* data);
+        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
+        void ObjectRelease(Value* value, void* data);
 
-        unsigned int uiRefCount;
-        uint8_t unknown00C[4];
-        BSTSmartPointer<Stack> spNextStack;
-        BSTSmartPointer<ExtraDataList> spExtra;
-        unsigned int uiCount;
-        unsigned short usFlags;
+        // The movie the values belong to.  src: modding community (Scaleform SDK: pMovieRoot)
+        class Movie* pMovieRoot;
     };
 
-    static BGSInventoryItem& GetScratchItem();
-
-    TESBoundObject* pObject;
-    BSTSmartPointer<Stack> spStackData;
-};
-
-class ContainerItemExtra;
-
-// src: PDB 1.10.155 (members)
-class ContainerObject
-{
-public:
-    int i_count;
-    TESBoundObject* pObj;
-    ContainerItemExtra* pItemExtra;
-};
-
-// The closure of TESObjectREFR::ForEachInventoryItem's lambda, named as the shared map names the game's lambda type for the
-// ForEachContainerObject instance below (the PDB's lambda is local to ForEachInventoryItem); its call operator is declared only.
-struct lambda_34c92a667274eb1602739241884cb969
-{
-    BGSInventoryItem& rScratchItem;
-    const HolotapeCallVisit& arFunctor;
-
-    BSContainer::ForEachResult operator()(ContainerObject* apContObj) const;
-};
-
-// src: PDB 1.10.155 (the member template ForEachContainerObject)
-class TESContainer
-{
-public:
-    template <class TFunctor>
-    BSContainer::ForEachResult ForEachContainerObject(const TFunctor& arFunc);
-};
-
-// src: PDB 1.10.155 (members, the member template ForEach)
-class BGSInventoryList
-{
-public:
-    template <class TFunctor>
-    void ForEach(const TFunctor& arFunctor) const
+    Value() : pObjectInterface(0), Type(VT_Undefined) {}
+    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
+    Value(int v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
+    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
+    Value(double v) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = v; }
+    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
+    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(RWLock);
-        DataA.ForEach(arFunctor);
-    }
-
-    uint8_t unknown000[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;  // 58
-    float fCachedWeight;  // 70
-    BSPointerHandle<TESObjectREFR> hOwner;  // 74
-    mutable BSReadWriteLock RWLock;  // 78
-};
-
-// src: PDB 1.10.155 (bases, the member, HasContainer and the member template ForEachInventoryItem)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // TESObjectREFR::HasContainer (src: PDB 1.10.155): the shared map has no name at this address.
-    TESContainer* HasContainer() const;
-
-    template <class TFunctor>
-    void ForEachInventoryItem(const TFunctor& arFunctor, bool abSkipIfOriginalContainer) const
-    {
-        if (pInventoryList)
-        {
-            pInventoryList->ForEach(arFunctor);
-        }
-        else if (!abSkipIfOriginalContainer)
-        {
-            TESContainer* pContainer = HasContainer();
-            if (pContainer)
-            {
-                BGSInventoryItem& rScratchItem = BGSInventoryItem::GetScratchItem();
-                const lambda_34c92a667274eb1602739241884cb969 itemVisit = { rScratchItem, arFunctor };
-                pContainer->ForEachContainerObject(itemVisit);
-            }
+        if (src.IsManagedValue()) {
+            AcquireManagedValue(src);
         }
     }
-
-    uint8_t unknown030[0xc8];
-    BGSInventoryList* pInventoryList;  // f8
-    uint8_t unknown100[0x10];
-};
-
-// src: PDB 1.10.155 (base, member)
-class PlayerCharacter : public TESObjectREFR
-{
-public:
-    uint8_t unknown110[0x930];
-    BGSNote* pCurrHolotape;  // a40
-};
-
-namespace TESObjectREFR_Events
-{
-    // src: PC_PDB_2019 0x1404362d0
-    void SendHolotapeChatter(const NiPointer<TESObjectREFR>& arspSpeaker, const NiPointer<TESObjectREFR>& arspTape,
-                             unsigned int auiBaseID, unsigned short ausUniqueID, const char* apTopic, float afDelay);
-}
-
-// src: PC_PDB_2019 0x14125b4a0
-class Console
-{
-public:
-    static void ExecuteCommand(const char* apCommand);
-};
-
-namespace UIUtils
-{
-    // src: PC_PDB_2019 0x1412be320
-    void PlayMenuSound(const char* apSoundName);
-}
-
-namespace MiscStatManager
-{
-    // src: PDB 1.10.155 (enumeration, the enumerator the code passes)
-    enum MISC_STAT_TYPE
+    // src: PC_PDB_2019 (bound name; the game keeps it out of line)
+    const Value& operator=(const Value& src);
+    void AcquireManagedValue(const Value& src)
     {
-        MST_MINIGAME = 7
-    };
-
-    // src: PC_PDB_2019 0x1401e1440
-    bool QueryStat(const BSFixedString& arStatName, int& ariValue);
-    // MiscStatManager::SetStat (src: PDB 1.10.155): the shared map has no name at this address.
-    void SetStat(MISC_STAT_TYPE aeType, const BSFixedString& arStatName, const char* apDisplayName, int aiValue,
-                       bool abSendEvent);
-    // src: PC_PDB_2019 0x1401e13e0
-    void SendStatUpdateEvent(const BSFixedString& arStatName);
-}
-
-// src: PDB 1.10.155 (members)
-struct HolotapeSaveData
-{
-    BSFixedString strKey;
-    BSFixedString strValue;
-};
-
-// src: PC_PDB_2019 0x140b81e30, 0x140b81e90; src: PDB 1.10.155 (the virtual destructor, member)
-class HolotapeDataManager
-{
-public:
-    virtual ~HolotapeDataManager();
-
-    bool QueryHolotapeData(const BSFixedString& astrKey, BSFixedString& val);
-    void SetHolotapeData(const BSFixedString& astrKey, BSFixedString& astrValue);
-
-    uint8_t unknown008[0x8];
-    BSTArray<HolotapeSaveData, BSTArrayHeapAllocator> HolotapesDataA;  // 10
-};
-
-// src: PDB 1.10.155 (enumeration DEFAULT_OBJECT: the enumerators the code passes)
-enum DEFAULT_OBJECT
-{
-    DO_ACTION_PIPBOY_TAB = 0x82,
-    DO_ACTION_PIPBOY_TAB_PREVIOUS = 0x83,
-    DO_ACTION_PIPBOY_SELECT = 0x84
-};
-
-namespace ActionInput
-{
-    // src: PDB 1.10.155 (enumeration)
-    enum ACTIONPRIORITY
+        pObjectInterface = src.pObjectInterface;
+        pObjectInterface->ObjectAddRef(this, mValue.pData);
+    }
+    ~Value()
     {
-        AP_IMPERATIVE = 0,
-        AP_QUEUE = 1,
-        AP_TRY = 2
-    };
-}
+        if (IsManagedValue()) {
+            ReleaseManagedValue();
+        }
+        Type = VT_Undefined;
+    }
 
-// src: PC_PDB_2019 0x140f42fe0
-class PlayerControls
-{
-public:
-    bool DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORITY aePriority);
+    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
+    bool IsBool() const { return GetType() == VT_Boolean; }
+    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
+    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
+
+    bool IsString() const { return GetType() == VT_String; }
+    bool IsUInt() const { return GetType() == VT_UInt; }
+    bool IsInt() const { return GetType() == VT_Int; }
+    bool IsNumber() const { return GetType() == VT_Number; }
+    bool IsArray() const { return GetType() == VT_Array; }
+    bool GetBool() const { return mValue.BValue; }
+    int GetInt() const { return mValue.IValue; }
+    unsigned int GetUInt() const { return mValue.UIValue; }
+    double GetNumber() const { return mValue.NValue; }
+    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
+
+    bool GetMember(const char* name, Value* value) const
+    {
+        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
+    }
+    bool SetMember(const char* name, const Value& value)
+    {
+        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
+    }
+
+    bool GetElement(unsigned int index, Value* value) const
+    {
+        return pObjectInterface->GetElement(mValue.pData, index, value);
+    }
+    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
+    bool RemoveElements(unsigned int index, int count = -1)
+    {
+        return pObjectInterface->RemoveElements(mValue.pData, index, count);
+    }
+    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
+    SF_INLINE void SetNumber(double v)
+    {
+        if (IsManagedValue()) {
+            ReleaseManagedValue();
+        }
+        Type = VT_Number;
+        mValue.NValue = v;
+    }
+    SF_INLINE void SetBoolean(bool v)
+    {
+        if (IsManagedValue()) {
+            ReleaseManagedValue();
+        }
+        Type = VT_Boolean;
+        mValue.BValue = v;
+    }
+    SF_INLINE void SetString(const char* v)
+    {
+        if (IsManagedValue()) {
+            ReleaseManagedValue();
+        }
+        Type = VT_String;
+        mValue.pString = v;
+    }
+    bool PushBack(const Value& value) { return pObjectInterface->PushBack(mValue.pData, value); }
+    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
+    {
+        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
+    }
+
+    void ReleaseManagedValue()
+    {
+        pObjectInterface->ObjectRelease(this, mValue.pData);
+        pObjectInterface = 0;
+    }
+
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
+    ValueUnion mValue;
+    uint64_t DataAux;
 };
 
-class ButtonEvent;
+}  // namespace GFx
+}  // namespace Scaleform
+
+// The engine's shared string.  src: PC_PDB_2019 (class name)
+class BSFixedString {
+public:
+    // src: PC_PDB_2019 (bound names)
+    const char* QString() const;
+    BSFixedString& operator=(const BSFixedString& other);
+    const char* data;
+};
+
+// The colours of the HUD.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
+enum HUDColorTypes {
+    kNoColorMultiplier = 0,
+    kMenuNoColorBackground = 1,
+    kGameplayHUDColor = 2,
+    kHUDColor3 = 3,
+};
+// The colours of a shaded background.  src: PC_PDB_2019 (enum name); values src: reasoned
+enum BackgroundColorTypes {
+    kBackgroundColor_Normal = 0,
+    kBackgroundColor_HUD = 1,
+};
+// A colour.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
+class NiColor {
+public:
+    NiColor(float r, float g, float b) : r(r), g(g), b(b) {}
+    float r;
+    float g;
+    float b;
+};
+
+// A display object drawn with the game's shader effects.  src: PC_PDB_2019 (class name)
+class BSGFxShaderFXTarget {
+public:
+    // src: PC_PDB_2019 (bound names)
+    void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
+    void EnableShadedBackground(BackgroundColorTypes type, float alpha);
+    void EnableShadedBackground(const NiColor& color, float alpha);
+};
+
+// A movie object the game holds.  src: PC_PDB_2019 (class name)
+class BSGFxObject {
+public:
+    // Makes a T from the arguments and gives it to the pointer.  src: PC_PDB_2019 (bound names)
+    template <class T, class A>
+    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument);
+    template <class T, class A, class B>
+    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument1, B& argument2);
+    // Makes a T, held through its base.  src: PC_PDB_2019 (bound name)
+    template <class T, class Base, class A>
+    static void make_unique_ptr(std::unique_ptr<Base>& pointer, A& argument);
+};
+
+// A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)
+template <class T>
+struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void push_back(T item)
+    {
+        uint32_t currentCapacity = capacity;
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+        uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
+        new (&static_cast<T*>(data)[index]) T(item);
+    }
+    // Adds an item when there is room.  src: reasoned
+    uint32_t Add(T item)
+    {
+        uint32_t currentCapacity = capacity;
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+        uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
+        if (index != uint32_t(-1)) {
+            new (&static_cast<T*>(data)[index]) T(item);
+        }
+        return index;
+    }
+};
+
+// A rectangle.  src: PC_PDB_2019 (struct name); layout src: modding community (CommonLibF4)
+template <class T>
+struct NiRect {
+    T left;
+    T right;
+    T top;
+    T bottom;
+};
+
 class UIMessage;
-template <class T> class NiRect;
-enum MENU_RENDER_CONTEXT
-{
-};
-enum UI_MESSAGE_RESULTS
-{
-};
+class IMenu;
+class HUDModeType;
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x10)
-class BSInputEventUser
-{
+// Loads the menus' movies.  src: PC_PDB_2019 (class name)
+class BSScaleformManager {
 public:
-    virtual ~BSInputEventUser();
-
-    uint8_t unknown008[0x8];
+    // src: PC_PDB_2019 (bound name)
+    bool LoadMovie(IMenu& menu, Scaleform::Ptr<Scaleform::GFx::Movie>& movie, const char* name, const char* rootPath,
+        Scaleform::GFx::Movie::ScaleModeType scaleMode, float backgroundAlpha);
 };
+// The Scaleform manager singleton.  src: PC_PDB_2019 (BSScaleformManager* pinstanceS)
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 
-// src: PDB 1.10.155 (virtual slots 0 to 2; the size, 0x10)
-class SWFToCodeFunctionHandler
-{
+// What a message to a menu asks.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
+enum UI_MESSAGE_TYPE {
+    kMessage_Update = 0,
+    kMessage_Show = 1,
+    kMessage_Reshow = 2,
+    kMessage_Hide = 3,
+};
+// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
+class UIMessageQueue {
+public:
+    // src: PC_PDB_2019 (bound name)
+    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
+};
+// The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+
+// The alpha of the shaded objects.  src: reasoned
+extern float real_3f800000;
+
+// The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name)
+class SWFToCodeFunctionHandler {
 public:
     virtual ~SWFToCodeFunctionHandler();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params& aParams);
-    virtual void MapCodeObjectFunctions();
-
-    uint8_t unknown008[0x8];
+    uint8_t pad08[8];
 };
-
-// src: PDB 1.10.155 (bases, member, virtual slots 3 to 18)
-class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
-{
+// An object that takes input events.  src: PC_PDB_2019 (class name)
+class BSInputEventUser {
 public:
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
-    virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    virtual void PreDisplay();
-    virtual void PostDisplay();
-    virtual bool PassesRenderConditionText(MENU_RENDER_CONTEXT eContext, const BSFixedString& aText) const;
-    virtual void SetIsTopButtonBar(bool abIsTop);
-    virtual void OnMenuStackChanged(const BSFixedString& aTopMenuName, bool abPassesTopMenuTest);
-    virtual void OnMenuDisplayStateChanged();
-    virtual void OnAddedToMenuStack();
-    virtual void OnRemovedFromMenuStack();
-    virtual bool CanAdvanceMovie(bool abPauseMenuShowing) const;
-    virtual bool CanHandleWhenDisabled(const ButtonEvent* apEvent);
-    virtual bool OnButtonEventRelease(const BSFixedString& aEventName);
-    virtual bool CacheShaderFXQuadsForRenderer_Impl();
-    virtual void TransferCachedShaderFXQuadsForRenderer(const BSFixedString& aRendererName);
-    virtual void SetViewportRect(const NiRect<float>& aViewportRect);
-
-    Scaleform::GFx::Value MenuObj;  // 20
-    uint8_t unknown040[0x30];
+    virtual ~BSInputEventUser();
+    bool inputEventHandlingEnabled;
 };
+// A menu.  src: PC_PDB_2019 (class name, bases and field names)
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
+public:
+    // src: PC_PDB_2019 (bound name)
+    void SetMenuCanBeVisible(bool canBeVisible);
 
-// src: PDB 1.10.155 (base, virtual slot 19; the size, 0xE0)
-class GameMenuBase : public IMenu
-{
-private:
-    virtual void unknown098();
+    Scaleform::GFx::Value MenuObj;                         // +20
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;        // +40
+    BSFixedString CustomRendererName;                      // +48
+    BSFixedString MenuName;                                // +50
+    unsigned int uiMenuFlags;                              // +58
+    uint8_t pad5C[8];
+    unsigned char ucDepthPriority;                         // +64
+    uint8_t pad65[3];
+    unsigned int eInputContext;                            // +68
+    uint8_t pad6C[4];
+};
+// A menu with shader-effect objects and a button bar.  src: PC_PDB_2019 (class name)
+class GameMenuBase : public IMenu {
+protected:
+    // src: PC_PDB_2019 (bound names)
+    GameMenuBase();
+    void SetUpButtonBar(BSGFxShaderFXTarget& buttonBar, const char* name, HUDColorTypes colorType);
+    void SetMenuHUDMode(const HUDModeType& mode);
 
 public:
-    uint8_t unknown070[0x70];
+    // src: PC_PDB_2019 (bound name)
+    void SetViewportRect(const NiRect<float>& rect);
+
+    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;    // +70
+    std::unique_ptr<BSGFxShaderFXTarget> filterHolder;     // +88  src: modding community (CommonLibF4)
+    uint8_t pad90[0x50];
 };
 
-struct MenuOpenCloseEvent;
-
-// src: PDB 1.10.155 (the event sink: the virtual destructor and the event slot)
-template <class T>
-class BSTEventSink
-{
+// A receiver of one kind of event.  src: PC_PDB_2019 (class name)
+template <class Event>
+class BSTEventSink {
 public:
     virtual ~BSTEventSink();
-    virtual void unknown008();
 };
 
-// src: PC_PDB_2019 0x140b828a0, 0x140b835d0, 0x140b83650; src: PDB 1.10.155 (bases, members, virtual slots 20 and 21)
-class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent>
-{
+// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
+extern __declspec(thread) uint32_t etMemContextS;
+// Sets the thread's memory context for its lifetime.  src: reasoned
+class MemoryContextScope {
 public:
-    virtual void ProcessCancel() = 0;
-    virtual void ProcessChatterImpl(const Scaleform::GFx::FunctionHandler::Params& aParams) const;
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
+    uint32_t saved;
+};
 
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params& params);
 
-protected:
-    void GetTextReplaceFormID(const char* apText, Scaleform::GFx::Value* apResult);
-    void GetTextReplaceValue(const char* apText, Scaleform::GFx::Value* apResult);
-
+// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_ctor(void* allocator);
+// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_ctor(void* array);
+// The engine's dynamic array.  src: PC_PDB_2019 (class name)
+template <class T, class Allocator>
+class BSTArray {
 public:
-    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> RegisteredSoundsA;  // e8
-    bool bUseOwnCursor;
-    bool bIsMinigame;
+    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
+    Allocator allocator;
+    BSTArrayBase base;
 };
 
-// a .data global with no name in the shared map: the player (pPlayer, src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+// A source of one event.  src: PC_PDB_2019 (class name)
+template <class Event>
+class BSTEventSource {
+public:
+    // src: PC_PDB_2019 (bound name)
+    void RegisterSink(BSTEventSink<Event>* sink);
+};
+class MenuOpenCloseEvent;
+// The menu system.  src: PC_PDB_2019 (class name); layout src: reasoned (the menu open/close source at +18)
+class UI {
+public:
+    uint8_t pad00[0x18];
+    BSTEventSource<MenuOpenCloseEvent> menuOpenCloseEventSource;   // +18
+};
+// The menu system singleton.  src: PC_PDB_2019 (UI* pinstanceS)
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+// The mouse cursor of the menus.  src: PC_PDB_2019 (class name)
+class MenuCursor {
+public:
+    // src: PC_PDB_2019 (bound name)
+    void RegisterCursor();
+};
+// The menu cursor singleton.  src: PC_PDB_2019 (MenuCursor* pinstanceS)
+extern MenuCursor* BSTSingletonSDMBase_pinstanceS_MenuCursor;
+// The holotape menu's name.  src: reasoned
+extern BSFixedString HolotapeMenu_strHolotapePath;
 
-// The two singletons' instance pointers, each read at its use through its placeholder because the checker binds only
-// placeholders: the zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr, one per
-// instance (src: PDB 1.10.155), which the game reads where the code calls QInstance().
-extern HolotapeDataManager* BSTSingletonSDMBase_pinstanceS_257;  // HolotapeDataManager's pinstanceS (src: PDB 1.10.155)
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;       // PlayerControls's pinstanceS (src: PDB 1.10.155)
-
-// src: PC_PDB_2019 0x140b81e30
-// @f4-second-body 0x140b81e30
-bool HolotapeDataManager::QueryHolotapeData(const BSFixedString& astrKey, BSFixedString& val)
-{
-    for (unsigned int uiIndex = 0; uiIndex < HolotapesDataA.QSize(); ++uiIndex)
-    {
-        if (HolotapesDataA[uiIndex].strKey.pData == astrKey.pData)
-        {
-            val = HolotapesDataA[uiIndex].strValue;
-            return true;
-        }
-    }
-    return false;
-}
-
-// src: PC_PDB_2019 0x140b828a0
-// The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the
-// checker binds only placeholders. The closure of HolotapeMenu::Call's lambda (its captures in the compiler's order and kind), at namespace scope. Its call operator is
-// declared only: it runs only inside the declared-only ForEach instance (it reads the held tape's extra data and looks up
-// the original reference's smart pointer), so it is not part of this function's bytes.
-struct HolotapeCallVisit
-{
-    unsigned short& ustapeuniqueID;
-    unsigned int& uitapebaseID;
-    NiPointer<TESObjectREFR>& sptaperef;
-
-    BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const;
+// A playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
+struct BSSoundHandle {
+    uint32_t soundID;
+    bool assumeSuccess;
+    int8_t state;
 };
 
-void HolotapeMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
+// The menu that plays a holotape program.  src: PC_PDB_2019 (class name, bases and field names)
+class HolotapeMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
+public:
+    // src: PC_PDB_2019 (bound name)
+    HolotapeMenu(const UIMessage& arMessage);
+    virtual ~HolotapeMenu();
+
+    BSTArray<BSSoundHandle, BSTArrayHeapAllocator> RegisteredSoundsA;   // +E8
+    bool bUseOwnCursor;                                 // +100
+    bool bIsMinigame;                                   // +101
+};
+
+// Builds the holotape menu: loads the movie, starts the program and reads whether it has its own cursor and is a
+// mini game; registers the cursor and the menu open/close event.
+// src: PC_PDB_2019 0x140b822a0
+HolotapeMenu::HolotapeMenu(const UIMessage&)
 {
-    switch ((int)params.pUserData)
-    {
-    case 0:  // run a console command
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-            Console::ExecuteCommand(params.pArgs[0].GetString());
-        break;
-
-    case 1:  // the holotape's chatter
-        if (params.ArgCount >= 1 && params.pArgs[0].IsString())
-        {
-            NiPointer<TESObjectREFR> sptaperef;
-            unsigned int uitapebaseID = 0;
-            unsigned short ustapeuniqueID = 0;
-            if (pPlayer_2->pCurrHolotape)
-            {
-                const HolotapeCallVisit itemVisit = { ustapeuniqueID, uitapebaseID, sptaperef };
-                pPlayer_2->ForEachInventoryItem(itemVisit, false);
-            }
-
-            if (params.ArgCount == 1)
-            {
-                TESObjectREFR_Events::SendHolotapeChatter(static_cast<TESObjectREFR*>(pPlayer_2), sptaperef, uitapebaseID,
-                                                          ustapeuniqueID, params.pArgs[0].GetString(), 0.0f);
-            }
-            else if (params.ArgCount == 2 && params.pArgs[1].IsNumber())
-            {
-                TESObjectREFR_Events::SendHolotapeChatter(static_cast<TESObjectREFR*>(pPlayer_2), sptaperef, uitapebaseID,
-                                                          ustapeuniqueID, params.pArgs[0].GetString(),
-                                                          (float)params.pArgs[1].GetNumber());
-            }
-        }
-        ProcessChatterImpl(params);
-        break;
-
-    case 2:  // cancel
-        ProcessCancel();
-        break;
-
-    case 3:  // play a menu sound
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-            UIUtils::PlayMenuSound(params.pArgs[0].GetString());
-        break;
-
-    case 4:  // register a sound
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-        {
-            BGSSoundDescriptorForm* pDescriptor = BGSAudio::GetSoundDescriptor(params.pArgs[0].GetString());
-            if (pDescriptor)
-            {
-                BSSoundHandle sndHandle;
-                BSAudioManager::QInstance().GetSoundHandle(sndHandle, *pDescriptor, 0.0f, 0, 0);
-                sndHandle.SetOutputModel(BGSAudio::QUIOutputModel());
-                RegisteredSoundsA.Add(sndHandle);
-            }
-        }
-        break;
-
-    case 5:  // play a registered sound
-        if (params.ArgCount == 1 && params.pArgs[0].IsUInt() && params.pArgs[0].GetUInt() < RegisteredSoundsA.QSize())
-            RegisteredSoundsA[params.pArgs[0].GetUInt()].Play();
-        break;
-
-    case 6:  // pause a registered sound
-        if (params.ArgCount == 1 && params.pArgs[0].IsUInt() && params.pArgs[0].GetUInt() < RegisteredSoundsA.QSize())
-            RegisteredSoundsA[params.pArgs[0].GetUInt()].Pause();
-        break;
-
-    case 7:  // stop a registered sound
-        if (params.ArgCount == 1 && params.pArgs[0].IsUInt() && params.pArgs[0].GetUInt() < RegisteredSoundsA.QSize())
-            RegisteredSoundsA[params.pArgs[0].GetUInt()].Stop();
-        break;
-
-    case 8:  // a text replacement's form ID
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-            GetTextReplaceFormID(params.pArgs[0].GetString(), params.pRetVal);
-        break;
-
-    case 9:  // a text replacement's value
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-            GetTextReplaceValue(params.pArgs[0].GetString(), params.pRetVal);
-        break;
-
-    case 10:  // send the stored high score to the movie
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-        {
-            int highscoreValue = 0;
-            MiscStatManager::QueryStat(BSFixedString(params.pArgs[0].GetString()), highscoreValue);
-            Scaleform::GFx::Value highscoreScaleformValue((unsigned long)highscoreValue);
-            MenuObj.Invoke("SetHighscore", 0, &highscoreScaleformValue, 1);
-        }
-        break;
-
-    case 11:  // store a new high score
-        if (params.ArgCount == 2 && params.pArgs[0].IsString() && params.pArgs[1].IsInt())
-        {
-            const int iNewScore = params.pArgs[1].GetInt();
-            int oldScore = 0;
-            MiscStatManager::QueryStat(BSFixedString(params.pArgs[0].GetString()), oldScore);
-            if (iNewScore > oldScore)
-            {
-                BSFixedString statID(params.pArgs[0].GetString());
-                MiscStatManager::SetStat(MiscStatManager::MST_MINIGAME, statID, statID.QString(), iNewScore, true);
-                MiscStatManager::SendStatUpdateEvent(statID);
-            }
-        }
-        break;
-
-    case 12:  // send the saved data to the movie
-        if (params.ArgCount == 1 && params.pArgs[0].IsString())
-        {
-            BSFixedString saveDataValue;
-            BSFixedString saveDataKey(params.pArgs[0].GetString());
-            Scaleform::GFx::Value saveDataScaleformValue(
-                BSTSingletonSDMBase_pinstanceS_257->QueryHolotapeData(saveDataKey, saveDataValue) ? saveDataValue.QString() : "");
-            MenuObj.Invoke("SetSaveData", 0, &saveDataScaleformValue, 1);
-        }
-        break;
-
-    case 13:  // save data
-        if (params.ArgCount == 2 && params.pArgs[0].IsString() && params.pArgs[1].IsString())
-        {
-            BSFixedString saveDataKey(params.pArgs[0].GetString());
-            BSFixedString saveDataValue(params.pArgs[1].GetString());
-            BSTSingletonSDMBase_pinstanceS_257->SetHolotapeData(saveDataKey, saveDataValue);
-        }
-        break;
-
-    case 14:
-        BSTSingletonSDMBase_pinstanceS_85->DoAction(DO_ACTION_PIPBOY_SELECT, ActionInput::AP_TRY);
-        break;
-
-    case 15:
-        BSTSingletonSDMBase_pinstanceS_85->DoAction(DO_ACTION_PIPBOY_TAB_PREVIOUS, ActionInput::AP_TRY);
-        break;
-
-    case 16:
-        BSTSingletonSDMBase_pinstanceS_85->DoAction(DO_ACTION_PIPBOY_TAB, ActionInput::AP_TRY);
-        break;
+    MemoryContextScope context(66);
+    uiMenuFlags |= 0x8208009;
+    ucDepthPriority = 9;
+    const char* name = HolotapeMenu_strHolotapePath.QString();
+    if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::kShowAll, 0.0f)) {
+        MenuObj.Invoke("InitProgram", 0, 0, 0);
+        Scaleform::GFx::Value useOwnCursor;
+        bUseOwnCursor = MenuObj.GetMember("UseOwnCursor", &useOwnCursor) && useOwnCursor.GetBool();
+        Scaleform::GFx::Value isMinigame;
+        bIsMinigame = MenuObj.GetMember("IsMiniGame", &isMinigame) && isMinigame.GetBool();
     }
+    if (bUseOwnCursor) {
+        BSTSingletonSDMBase_pinstanceS_MenuCursor->RegisterCursor();
+    }
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuOpenCloseEventSource.RegisterSink(this);
 }
-}   // namespace ns_HolotapeMenu_Call
-#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace ns_HolotapeMenu_ctor
+#pragma pop_macro("SF_INLINE")

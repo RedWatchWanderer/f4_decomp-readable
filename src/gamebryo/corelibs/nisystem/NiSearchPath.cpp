@@ -4,6 +4,8 @@
 #include "MemoryManager.h"
 #include <new>
 #include <string.h>
+#include <windows.h>
+#include <stddef.h>
 
 // @f4 0x141b3fd70
 namespace ns_NiSearchPath_ctor {
@@ -67,7 +69,7 @@ void NiSearchPath_SetFilePath(uint64_t arg1, uint64_t arg2)
 namespace ns_NiSearchPath_SetReferencePath {
 extern int (__cdecl *imp_strcpy_s)(char* dst, uint64_t size, const char* src);
 
-extern char string_2;
+extern char str_empty;
 void NiFilename_ctor(void*);
 void NiFilename_GetFullPath(void*, void*, int);
 void NiPath_Standardize(void*);
@@ -83,8 +85,8 @@ void NiSearchPath_SetReferencePath(Object* obj, const char* name)
     {
         uint8_t buf[0x410];
         NiFilename_ctor(buf);
-        imp_strcpy_s((char*)buf + 0x203, 0x100, &string_2);
-        imp_strcpy_s((char*)buf + 0x103, 0x100, &string_2);
+        imp_strcpy_s((char*)buf + 0x203, 0x100, &str_empty);
+        imp_strcpy_s((char*)buf + 0x103, 0x100, &str_empty);
         NiFilename_GetFullPath(buf, obj->path, 0x104);
         NiPath_Standardize(obj->path);
     }
@@ -114,7 +116,7 @@ void Object::NiSearchPath_Reset()
 
 // @f4 0x141b3fec0
 namespace ns_NiSearchPath_GetNextSearchPath {
-extern const char string_2[];
+extern const char str_empty[];
 extern char NiSearchPath_ms_acDefPath[];
 
 // src: PDB 1.10.155
@@ -154,24 +156,24 @@ bool NiSearchPath_GetNextSearchPath(NiSearchPath* pThis, char* pcPath, unsigned 
     case 0:
         break;
     case 1:
-        strcpy_s(kFullPath.m_acDrive, 3, string_2);
-        strcpy_s(kFullPath.m_acDir, 0x100, string_2);
+        strcpy_s(kFullPath.m_acDrive, 3, str_empty);
+        strcpy_s(kFullPath.m_acDir, 0x100, str_empty);
         break;
     case 2:
-        strcpy_s(kFullPath.m_acDrive, 3, string_2);
+        strcpy_s(kFullPath.m_acDrive, 3, str_empty);
         strcpy_s(kFullPath.m_acDir, 0x100, pThis->m_acReferencePath);
         NiFilename_ctor(&inputURL, pThis->m_acFilePath);
         strcpy_s(kFullPath.m_acSubDir, 0x100, inputURL.m_acDir);
         break;
     case 3:
-        strcpy_s(kFullPath.m_acDrive, 3, string_2);
+        strcpy_s(kFullPath.m_acDrive, 3, str_empty);
         strcpy_s(kFullPath.m_acDir, 0x100, pThis->m_acReferencePath);
-        strcpy_s(kFullPath.m_acSubDir, 0x100, string_2);
+        strcpy_s(kFullPath.m_acSubDir, 0x100, str_empty);
         break;
     case 4:
         if (NiSearchPath_ms_acDefPath[0] != 0)
         {
-            strcpy_s(kFullPath.m_acDrive, 3, string_2);
+            strcpy_s(kFullPath.m_acDrive, 3, str_empty);
             strcpy_s(kFullPath.m_acDir, 0x100, NiSearchPath_ms_acDefPath);
             break;
         }
@@ -185,3 +187,31 @@ bool NiSearchPath_GetNextSearchPath(NiSearchPath* pThis, char* pcPath, unsigned 
     return true;
 }
 }   // namespace ns_NiSearchPath_GetNextSearchPath
+
+// @f4 0x141b40050
+namespace ns_NiSearchPath_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// src: RTTI (.?AVNiSearchPath@@)
+class NiSearchPath {
+public:
+    virtual ~NiSearchPath() {}
+};
+
+// src: RTTI (slot 0 of NiSearchPath's vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(NiSearchPath* object, unsigned int flags)
+{
+    object->NiSearchPath::~NiSearchPath();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_NiSearchPath_scalar_deleting_dtor

@@ -198,8 +198,8 @@ template <class T, unsigned N> struct FactoryManager {
         return found;
     }
 };
-extern FactoryManager<ExecStateCreator, 256> &BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();
-extern BSFixedString BGSProcedureTyped_ProcedureTypeName_10;
+extern FactoryManager<ExecStateCreator, 256> &BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+extern BSFixedString BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes;
 
 struct BGSTopicSubtypeUnion {
     unsigned int uiType;
@@ -237,11 +237,11 @@ class BGSDialogueEvent {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hActor2;
 };
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
 extern void BGSProcedureDialogueExecState_Process(BGSProcedureDialogueExecState *self, BGSProcessContext &arContext);
@@ -255,18 +255,18 @@ extern bool Actor_GetCurrentPathfindingGoal_NiPoint3(Actor *self, NiPoint3 &arRe
 extern bool Actor_IsInSittingSleepingState(Actor *self, bool abIncludeMount);
 extern void *operator_new(unsigned __int64 aSize);
 extern BSPathingRequest *BSPathingRequest_ctor(void *self);
-extern BSPathingRequest *PathingRequest_ctor_void(void *self);
-extern void Actor_BuildRequest_Actor(Actor *self, const PathingRequestPtr &aspRequest, BSPathingLocation &aGoalLocation,
+extern BSPathingRequest *PathingRequest_ctor(void *self);
+extern void Actor_BuildRequest_BSPathingLocation(Actor *self, const PathingRequestPtr &aspRequest, BSPathingLocation &aGoalLocation,
                           float afTargetRadius, BSPathingAvoidNodeArray *apAvoidNodes,
                           bool abWalkingExitsOnly);
 extern void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(BSPathingRequest *self, unsigned int aiActorID);
-extern bool Actor_SetPathfindingGoal_Actor(Actor *self, const PathingRequestPtr &aspPathingRequest);
+extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor *self, const PathingRequestPtr &aspPathingRequest);
 extern bool Actor_ShouldRotateToTrack(Actor *self);
-extern bool Actor_RequestRotate_NiPoint3_float(Actor *self, NiPoint3 aTargetPoint, float afAngleTolerance);
+extern bool Actor_RequestRotate_NiPoint3(Actor *self, NiPoint3 aTargetPoint, float afAngleTolerance);
 extern float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR const *self, TESObjectREFR const *apRef, bool abDisabled,
                            bool abSameSpace, bool abDiffZHeight);
 extern bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter *self);
-extern const PathingRequestPtr &BSTSmartPointer_operator_assign_BSPathingRequest(PathingRequestPtr *self, BSPathingRequest *apRhs);
+extern const PathingRequestPtr &BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(PathingRequestPtr *self, BSPathingRequest *apRhs);
 extern bool Actor_IsPathing(Actor const *self);
 extern TESPackage *Actor_GetCurrentPackage(Actor const *self);
 extern void Actor_EndInterruptPackage(Actor *self, bool bNotRunOnceDialogue);
@@ -278,8 +278,8 @@ extern void BGSDialogueEvent_ctor(BGSDialogueEvent *self, BGSLocation *apLocatio
                           TESObjectREFR *apActor2);
 
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
-extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_92;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
+extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 extern unsigned int BGSDialogueEvent_uiIndex;
 extern float fAIDialogueDistance_uValue_str;
@@ -348,27 +348,27 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                     MemoryContext context(0x4a);
                     void *pMemory = operator_new(0x140);
                     PathingRequestPtr sprequest(pMemory ? BSPathingRequest_ctor(pMemory) : 0);
-                    Pathing *pPathing = BSTSingletonSDMBase_pinstanceS_3;
+                    Pathing *pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                     GoalLocation targetLoc =
                         pPathing->MakePathingLocation(pWaitLocation->GetPosition(), pWaitLocation->GetCell(),
                                                 pWaitLocation->GetWorldSpace());
-                    Actor_BuildRequest_Actor(pActor, sprequest, targetLoc, pWaitLocation->GetRadius(), 0, false);
+                    Actor_BuildRequest_BSPathingLocation(pActor, sprequest, targetLoc, pWaitLocation->GetRadius(), 0, false);
                     unsigned char &clientData = sprequest->Goal.Location.uiClientData;
                     clientData &= ~1u;
                     clientData |= 2;
                     BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(sprequest.ptr, sptargetActor->iFormID);
-                    Actor_SetPathfindingGoal_Actor(pActor, sprequest);
+                    Actor_SetPathfindingGoal_BSTSmartPointer(pActor, sprequest);
                 }
             } else if (bArrived) {
                 if (!pTargetTriggerLocation || pTargetTriggerLocation->IsRefAtLocation(sptargetActor)) {
                     if (bHeadTrackTarget) {
                         if (Actor_ShouldRotateToTrack(sptargetActor) && GetKnockState(sptargetActor) == 0)
-                            Actor_RequestRotate_NiPoint3_float(sptargetActor, pActor->data.Location, 1.17549435e-38f);
+                            Actor_RequestRotate_NiPoint3(sptargetActor, pActor->data.Location, 1.17549435e-38f);
                         if (Actor_ShouldRotateToTrack(pActor) && GetKnockState(pActor) == 0)
-                            Actor_RequestRotate_NiPoint3_float(pActor, sptargetActor->data.Location, 1.17549435e-38f);
+                            Actor_RequestRotate_NiPoint3(pActor, sptargetActor->data.Location, 1.17549435e-38f);
                     }
                     IProcedureTreeExecState *pState = 0;
-                    Entry<ExecStateCreator> *it = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM().Find(BGSProcedureTyped_ProcedureTypeName_10);
+                    Entry<ExecStateCreator> *it = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().Find(BGSProcedureTyped_ProcedureTypeName_kProcedureDialogueParamTypes);
                     if (it && it->value)
                         pState = it->value->Create();
                     pDialogueExecState = static_cast<BGSProcedureDialogueExecState *>(pState);
@@ -403,22 +403,22 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(BGSProcessContext &arCon
                         if (bFar) {
                             if (Actor_IsInSittingSleepingState(pActor, false)) {
                                 StandUp(pActor);
-                            } else if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_92)) {
+                            } else if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter)) {
                                 MemoryContext context(0x4a);
                                 void *pMemory = operator_new(0x140);
-                                BSTSmartPointer_operator_assign_BSPathingRequest(&spPathRequest, pMemory ? PathingRequest_ctor_void(pMemory) : 0);
-                                GoalLocation targetLoc = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(sptargetActor);
-                                Actor_BuildRequest_Actor(pActor, spPathRequest, targetLoc, fDistance, 0, false);
+                                BSTSmartPointer_operator_assign_BSPathingRequest_BSTSmartPointerIntrusiveRefCount_BGSDeferredPathHelper_2(&spPathRequest, pMemory ? PathingRequest_ctor(pMemory) : 0);
+                                GoalLocation targetLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(sptargetActor);
+                                Actor_BuildRequest_BSPathingLocation(pActor, spPathRequest, targetLoc, fDistance, 0, false);
                                 unsigned char &clientData = spPathRequest->Goal.Location.uiClientData;
                                 clientData &= ~1u;
                                 clientData |= 2;
                                 BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(spPathRequest.ptr, sptargetActor->iFormID);
-                                Actor_SetPathfindingGoal_Actor(pActor, spPathRequest);
+                                Actor_SetPathfindingGoal_BSTSmartPointer(pActor, spPathRequest);
                             }
                         } else if (!Actor_IsPathing(pActor)) {
                             if (sptargetActor != pActor) {
-                                Actor_RequestRotate_NiPoint3_float(sptargetActor, pActor->data.Location, 1.17549435e-38f);
-                                Actor_RequestRotate_NiPoint3_float(pActor, sptargetActor->data.Location, 1.17549435e-38f);
+                                Actor_RequestRotate_NiPoint3(sptargetActor, pActor->data.Location, 1.17549435e-38f);
+                                Actor_RequestRotate_NiPoint3(pActor, sptargetActor->data.Location, 1.17549435e-38f);
                             }
                             pScene->uiFlags &= ~4;
                             bScenePlaying = true;

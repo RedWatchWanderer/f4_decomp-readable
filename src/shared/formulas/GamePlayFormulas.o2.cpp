@@ -7,27 +7,27 @@
 #include <intrin.h>
 
 // @f4 0x1406639d0
-namespace ns_lambda_3917b636_operator_call_GamePlayFormulas {
+namespace ns_GamePlayFormulas_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_GamePlayFormulas(uint32_t* key, uint64_t* value) {
+bool GamePlayFormulas_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_GamePlayFormulas
+}   // namespace ns_GamePlayFormulas_lambda_3917b636_operator_call
 
 // @f4 0x140663a20
-namespace ns_lambda_4b841932_operator_call_GamePlayFormulas {
+namespace ns_GamePlayFormulas_lambda_4b841932_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -47,24 +47,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_4b841932_operator_call_GamePlayFormulas(void* unused, Record** recordSlot) {
+bool GamePlayFormulas_lambda_4b841932_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_GamePlayFormulas
+}   // namespace ns_GamePlayFormulas_lambda_4b841932_operator_call
 
 // @f4 0x140663a90
-namespace ns_lambda_b4f61d57_operator_call_GamePlayFormulas {
+namespace ns_GamePlayFormulas_lambda_b4f61d57_operator_call {
 struct MaskResponder14b5 {
     virtual void open();
     virtual void close();
@@ -77,7 +77,7 @@ struct FlagHolder14b5 {
     MaskResponder14b5* consulted;    // 0x08
 };
 
-int lambda_b4f61d57_operator_call_GamePlayFormulas(FlagHolder14b5* self, void* unused, void* arg)
+int GamePlayFormulas_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
@@ -88,11 +88,11 @@ int lambda_b4f61d57_operator_call_GamePlayFormulas(FlagHolder14b5* self, void* u
     }
     return true;
 }
-}   // namespace ns_lambda_b4f61d57_operator_call_GamePlayFormulas
+}   // namespace ns_GamePlayFormulas_lambda_b4f61d57_operator_call
 
 // @f4 0x140663af0
-namespace ns_lambda_8070c6ed_operator_call_GamePlayFormulas {
-// lambda_8070c6ed_operator_call_GamePlayFormulas: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+namespace ns_GamePlayFormulas_lambda_8070c6ed_operator_call {
+// GamePlayFormulas_lambda_8070c6ed_operator_call: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
 // answer into the result flag at +0x00. Always asks to continue (returns 1).
 // src: reasoned (name unknown)
 
@@ -111,17 +111,17 @@ struct Callback {
     bool*              result;   // 00
     Checker* checker;  // 08
 
-    uint32_t lambda_8070c6ed_operator_call_GamePlayFormulas(void* a_key, Item* a_item);
+    uint32_t GamePlayFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
 
-uint32_t Callback::lambda_8070c6ed_operator_call_GamePlayFormulas(void* a_key, Item* a_item)
+uint32_t Callback::GamePlayFormulas_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
         *result &= checker->Unk04(a_item);
     }
     return 1;
 }
-}   // namespace ns_lambda_8070c6ed_operator_call_GamePlayFormulas
+}   // namespace ns_GamePlayFormulas_lambda_8070c6ed_operator_call
 
 // @f4 0x140663b30
 namespace ns_GamePlayFormulas_GetMovementSpeedBase {
@@ -996,133 +996,133 @@ float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner,
 }   // namespace ns_GamePlayFormulas_CalculateVATSCriticalChargeReward
 
 // @f4 0x140665520
-namespace ns_lambda_ee28a736_operator_call {
+namespace ns_GamePlayFormulas_lambda_ee28a736_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_ee28a736_operator_call(uint32_t* key, uint64_t* value) {
+bool GamePlayFormulas_lambda_ee28a736_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_ee28a736_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_ee28a736_operator_call
 
 // @f4 0x1406655a0
-namespace ns_lambda_8add289a_operator_call {
+namespace ns_GamePlayFormulas_lambda_8add289a_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_8add289a_operator_call(uint32_t* key, uint64_t* value) {
+bool GamePlayFormulas_lambda_8add289a_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_8add289a_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_8add289a_operator_call
 
 // @f4 0x140665620
-namespace ns_lambda_a70f166c_operator_call {
+namespace ns_GamePlayFormulas_lambda_a70f166c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_a70f166c_operator_call(uint32_t* key, uint64_t* value) {
+bool GamePlayFormulas_lambda_a70f166c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_a70f166c_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_a70f166c_operator_call
 
 // @f4 0x1406656a0
-namespace ns_lambda_3397413c_operator_call {
+namespace ns_GamePlayFormulas_lambda_3397413c_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3397413c_operator_call(uint32_t* key, uint64_t* value) {
+bool GamePlayFormulas_lambda_3397413c_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES_2(&BSTSingletonSDMBase_pinstanceS_23->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiTexture(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3397413c_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_3397413c_operator_call
 
 // @f4 0x140665720
-namespace ns_lambda_22602310_operator_call {
+namespace ns_GamePlayFormulas_lambda_22602310_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_22602310_operator_call(uint32_t* key, uint64_t* value) {
+bool GamePlayFormulas_lambda_22602310_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_TES(&BSTSingletonSDMBase_pinstanceS_16->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSShaderData(&BSTSingletonSDMBase_pinstanceS_BSMaterialDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_22602310_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_22602310_operator_call
 
 // @f4 0x1406657b0
-namespace ns_lambda_e0316cb8_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_GamePlayFormulas_lambda_e0316cb8_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_e0316cb8_operator_call(void*, void* entry)
+bool GamePlayFormulas_lambda_e0316cb8_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e0316cb8_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_e0316cb8_operator_call
 
 // @f4 0x1406657d0
-namespace ns_lambda_e0316cb8_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_GamePlayFormulas_lambda_e0316cb8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_e0316cb8_helper_func_cdecl(void* const& item)
+bool GamePlayFormulas_lambda_e0316cb8_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_e0316cb8_helper_func_cdecl
+}   // namespace ns_GamePlayFormulas_lambda_e0316cb8_helper_func_cdecl
 
 // @f4 0x140665840
-namespace ns_lambda_ec161006_operator_call {
+namespace ns_GamePlayFormulas_lambda_ec161006_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1142,24 +1142,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_ec161006_operator_call(void* unused, Record** recordSlot) {
+bool GamePlayFormulas_lambda_ec161006_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_ec161006_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_ec161006_operator_call
 
 // @f4 0x140665890
-namespace ns_lambda_ec161006_helper_func_cdecl {
+namespace ns_GamePlayFormulas_lambda_ec161006_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1167,26 +1167,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_ec161006_helper_func_cdecl(ManagedObject* const& object)
+bool GamePlayFormulas_lambda_ec161006_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_ec161006_helper_func_cdecl
+}   // namespace ns_GamePlayFormulas_lambda_ec161006_helper_func_cdecl
 
 // @f4 0x1406658f0
-namespace ns_lambda_8c3fbd09_operator_call {
+namespace ns_GamePlayFormulas_lambda_8c3fbd09_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -1206,24 +1206,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record* record);
 
-bool lambda_8c3fbd09_operator_call(void* unused, Record** recordSlot) {
+bool GamePlayFormulas_lambda_8c3fbd09_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_8c3fbd09_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_8c3fbd09_operator_call
 
 // @f4 0x140665940
-namespace ns_lambda_8c3fbd09_helper_func_cdecl {
+namespace ns_GamePlayFormulas_lambda_8c3fbd09_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1231,73 +1231,73 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_8c3fbd09_helper_func_cdecl(ManagedObject* const& object)
+bool GamePlayFormulas_lambda_8c3fbd09_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_8c3fbd09_helper_func_cdecl
+}   // namespace ns_GamePlayFormulas_lambda_8c3fbd09_helper_func_cdecl
 
 // @f4 0x1406659a0
-namespace ns_lambda_1e7dba1c_operator_call {
+namespace ns_GamePlayFormulas_lambda_1e7dba1c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1e7dba1c_operator_call(void*, void** handle)
+bool GamePlayFormulas_lambda_1e7dba1c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1e7dba1c_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_1e7dba1c_operator_call
 
 // @f4 0x1406659c0
-namespace ns_lambda_1e7dba1c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_GamePlayFormulas_lambda_1e7dba1c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_1e7dba1c_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, object);
+bool GamePlayFormulas_lambda_1e7dba1c_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, object);
     return true;
 }
-}   // namespace ns_lambda_1e7dba1c_helper_func_cdecl
+}   // namespace ns_GamePlayFormulas_lambda_1e7dba1c_helper_func_cdecl
 
 // @f4 0x1406659f0
-namespace ns_lambda_2810fcd9_operator_call {
+namespace ns_GamePlayFormulas_lambda_2810fcd9_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2810fcd9_operator_call(void*, void** handle)
+bool GamePlayFormulas_lambda_2810fcd9_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2810fcd9_operator_call
+}   // namespace ns_GamePlayFormulas_lambda_2810fcd9_operator_call
 
 // @f4 0x140665a10
-namespace ns_lambda_2810fcd9_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_16;
+namespace ns_GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_2810fcd9_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, object);
+bool GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, object);
     return true;
 }
-}   // namespace ns_lambda_2810fcd9_helper_func_cdecl
+}   // namespace ns_GamePlayFormulas_lambda_2810fcd9_helper_func_cdecl
 
 // @f4 0x140665a80
 namespace ns_ActorValue_QEXPERIENCE {
@@ -1444,64 +1444,64 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_GamePlayFormulas
 
 // @f4 0x142a29870
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas
 
 // @f4 0x142a29880
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas
 
 // @f4 0x142a29890
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas
 
 // @f4 0x142a298a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas
 
 // @f4 0x142a298b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas
 
 // @f4 0x142a298c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas
 
 // @f4 0x142a298d0
 namespace ns_init_DEG_15_GamePlayFormulas {
@@ -1529,11 +1529,11 @@ void init_DEG_1_GamePlayFormulas()
 // @f4 0x142a29910
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GamePlayFormulas {
 extern unsigned char EmptyIdentifierSC_GamePlayFormulas[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_GamePlayFormulas()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_GamePlayFormulas, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_GamePlayFormulas, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_GamePlayFormulas
 
@@ -1666,58 +1666,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Gam
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_GamePlayFormulas
 
 // @f4 0x142b9e210
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas
 
 // @f4 0x142b9e220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas
 
 // @f4 0x142b9e230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas
 
 // @f4 0x142b9e240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas
 
 // @f4 0x142b9e250
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas
 
 // @f4 0x142b9e260
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_GamePlayFormulas_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas
 
 // @f4 0x142ba1d70
 namespace ns_atexit_PowerArmor_fNewBatteryCapacity {
@@ -1764,16 +1764,16 @@ extern "C" SettingCollection *SettingT_GameSettingCollection_pCollection;
 
 // src: STRING "fPowerArmorLowBatterySoundThreshold" - the setting object's key; resets its vptr, removes it from its collection
 // and tail-calls the setting destructor.
-extern "C" void *fPowerArmorLowBatterySoundThreshold_2;
+extern "C" void *fPowerArmorLowBatterySoundThreshold;
 
 void SettingDestructor_fPowerArmorLowBatterySoundThreshold()
 {
-    fPowerArmorLowBatterySoundThreshold_2 = &SettingT_GameSettingCollection_vftable;
+    fPowerArmorLowBatterySoundThreshold = &SettingT_GameSettingCollection_vftable;
 
     SettingT_GameSettingCollection_InitCollection();
-    SettingT_GameSettingCollection_pCollection->Remove(&fPowerArmorLowBatterySoundThreshold_2);
+    SettingT_GameSettingCollection_pCollection->Remove(&fPowerArmorLowBatterySoundThreshold);
 
-    Setting_dtor(&fPowerArmorLowBatterySoundThreshold_2);
+    Setting_dtor(&fPowerArmorLowBatterySoundThreshold);
 }
 }   // namespace ns_atexit_fPowerArmorLowBatterySoundThreshold
 

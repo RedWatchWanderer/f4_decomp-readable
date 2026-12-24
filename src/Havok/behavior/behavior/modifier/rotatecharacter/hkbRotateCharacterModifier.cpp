@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x141ef26b0
-namespace ns_hkbRotateCharacterModifier_ctor_void {
+namespace ns_hkbRotateCharacterModifier_ctor {
 struct Object;
 
 struct Object
@@ -26,7 +26,7 @@ extern __m128 xmm_0000000000000000000000003f800000;
 extern unsigned char hkbRotateCharacterModifier_vftable[];
 void hkbNode_ctor_hkbNodeType(void*, int);
 
-void* hkbRotateCharacterModifier_ctor_void(Object* __restrict apArg1)
+void* hkbRotateCharacterModifier_ctor(Object* __restrict apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 0x57);
     apArg1->m50 = 1;
@@ -37,10 +37,10 @@ void* hkbRotateCharacterModifier_ctor_void(Object* __restrict apArg1)
     (&apArg1->m70)[0] = 0;
     return apArg1;
 }
-}   // namespace ns_hkbRotateCharacterModifier_ctor_void
+}   // namespace ns_hkbRotateCharacterModifier_ctor
 
 // @f4 0x141ef2700
-namespace ns_hkbRotateCharacterModifier_ctor_hkbRotateCharacterModifier {
+namespace ns_hkbRotateCharacterModifier_ctor_2 {
 // Havok behaviour-graph value types (names and layouts from the 2019-10-20 PC build).
 // src: PC_PDB_2019 0x141ef2700
 struct hkStringPtr
@@ -141,7 +141,7 @@ hkbRotateCharacterModifier::hkbRotateCharacterModifier(hkbRotateCharacterModifie
     m_axisOfRotation = that.m_axisOfRotation;
     m_angle = 0.0f;
 }
-}   // namespace ns_hkbRotateCharacterModifier_ctor_hkbRotateCharacterModifier
+}   // namespace ns_hkbRotateCharacterModifier_ctor_2
 
 // @f4 0x141ef2760
 namespace ns_hkbRotateCharacterModifier_activate {
@@ -197,7 +197,7 @@ namespace ns_hkbRotateCharacterModifier_cloneNode {
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbRotateCharacterModifier_ctor_hkbRotateCharacterModifier(uint64_t, uint64_t);
+extern void hkbRotateCharacterModifier_ctor_2(uint64_t, uint64_t);
 
 void hkbRotateCharacterModifier_cloneNode(uint64_t argument1)
 {
@@ -208,7 +208,7 @@ void hkbRotateCharacterModifier_cloneNode(uint64_t argument1)
   if (value1 == 0) {
     return;
   }
-  hkbRotateCharacterModifier_ctor_hkbRotateCharacterModifier((uint64_t)(value1), (uint64_t)(argument1));
+  hkbRotateCharacterModifier_ctor_2((uint64_t)(value1), (uint64_t)(argument1));
   return;
 }
 }   // namespace ns_hkbRotateCharacterModifier_cloneNode

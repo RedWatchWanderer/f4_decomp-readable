@@ -483,7 +483,7 @@ public:
     bool IsFormIDCreated(unsigned int aiFormID);
 };
 
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;  // TESDataHandler::singleton (src: CommonLibF4 id 711558)
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;  // TESDataHandler::singleton (src: CommonLibF4 id 711558)
 
 // the change flag each extra type is saved under, by type (a table the shared map does not name)
 extern const int iExtraChangeFlags[];
@@ -1484,7 +1484,7 @@ void ExtraDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
     unsigned int uiposition = apSaveGameBuffer->StartVariableSizedValue();
     TESObjectREFR* pref = apSaveGameBuffer->GetReference();
     Actor* pactor = apSaveGameBuffer->GetActor();
-    bool bcreated = pref ? BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(pref->iFormID) : false;
+    bool bcreated = pref ? BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(pref->iFormID) : false;
 
     for (BSExtraData* pextra = ExtraData.pHead; pextra; pextra = pextra->pNext)
     {

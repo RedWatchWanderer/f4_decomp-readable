@@ -51,11 +51,11 @@ uint64_t Scaleform_HeapPT_Starter_VisitMem(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x14241d580
 namespace ns_Scaleform_HeapPT_Starter_VisitSegments {
-void* Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int(void* a, void* b, uint32_t c, uint32_t d);
+void* Scaleform_HeapPT_Granulator_VisitSegments(void* a, void* b, uint32_t c, uint32_t d);
 
-// Reasoned: Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int with its fixed arguments (2, 0x82).
+// Reasoned: Scaleform_HeapPT_Granulator_VisitSegments with its fixed arguments (2, 0x82).
 void* Scaleform_HeapPT_Starter_VisitSegments(void* a, void* b)
 {
-    return Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int(a, b, 2, 0x82);
+    return Scaleform_HeapPT_Granulator_VisitSegments(a, b, 2, 0x82);
 }
 }   // namespace ns_Scaleform_HeapPT_Starter_VisitSegments

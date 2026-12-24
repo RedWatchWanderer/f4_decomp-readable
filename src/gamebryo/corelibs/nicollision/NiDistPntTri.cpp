@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x141c02b40
-namespace ns_NiSqrDistance_Compute_NiPoint3_NiTrigon_float_float {
+namespace ns_NiSqrDistance_Compute_NiPoint3_NiTrigon {
 struct TriangleVector
 {
     float x, y, z;
@@ -16,7 +16,7 @@ struct EdgeTriangle
     TriangleVector origin, edge0, edge1;
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiTrigon_float_float(const TriangleVector& point, const EdgeTriangle& tri, float& s, float& t)
+float NiSqrDistance_Compute_NiPoint3_NiTrigon(const TriangleVector& point, const EdgeTriangle& tri, float& s, float& t)
 {
     TriangleVector offset(tri.origin);
     offset.x -= point.x;
@@ -163,4 +163,4 @@ float NiSqrDistance_Compute_NiPoint3_NiTrigon_float_float(const TriangleVector& 
         }
     }
 }
-}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiTrigon_float_float
+}   // namespace ns_NiSqrDistance_Compute_NiPoint3_NiTrigon

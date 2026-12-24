@@ -283,7 +283,7 @@ extern BSFixedString BSConnectPoint_Parents_TagS;
 // Q14: GetSpecialSnapPoint lives in Workshop.cpp right above CalcPreferredGrabPtWS; its body lets VC++ 2012
 // prove sprecenterPt does not escape across GetTransform and Get3D, hoisting its pointer load into rbx.
 // @f4-second-body 0x1401fe3e0
-bool GetSpecialSnapPoint_Workshop(const TESObjectREFR& arRef, const BSFixedString& arName, BSTSmartPointer<BSConnectPoint::Parent>& arOut)
+bool GetSpecialSnapPoint(const TESObjectREFR& arRef, const BSFixedString& arName, BSTSmartPointer<BSConnectPoint::Parent>& arOut)
 {
     bool bFound = false;
     NiAVObject* p3D = arRef.Get3D();
@@ -309,7 +309,7 @@ namespace
     void CalcPreferredGrabPtWS(const TESObjectREFR& arRef, NiPoint3& arOutGrabPt)
     {
         BSTSmartPointer<BSConnectPoint::Parent> sprecenterPt;
-        if (GetSpecialSnapPoint_Workshop(arRef, FixedStrings_strRotationPointString, sprecenterPt))
+        if (GetSpecialSnapPoint(arRef, FixedStrings_strRotationPointString, sprecenterPt))
         {
             NiTransform krefrTransform;
             arRef.GetTransform(krefrTransform);

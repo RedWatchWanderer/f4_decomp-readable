@@ -4,7 +4,7 @@
 // @f4 0x140b349b0
 namespace ns_FlashLocationText_UpdateDisplayObject {
 typedef uint64_t (*Callback0R)(void);
-extern uint8_t string_27[];
+extern uint8_t str_empty_11[];
 extern float appTimer_fRealTimeDelta;
 extern void HUDComponentBase_UpdateDisplayObject(uint64_t);
 extern void HUDComponentBase_DisableWidgetDisplay(uint64_t);
@@ -24,7 +24,7 @@ void FlashLocationText_UpdateDisplayObject(int64_t *argument1)
     }
     if (((char)argument1[0x20] != '\0') && (*(float *)(argument1 + 0x1f) == 0.0)) {
       *(uint8_t *)(argument1 + 0x20) = 0;
-      BSGFxDisplayObject_SetText((uint64_t)(argument1), (uint64_t)(string_27));
+      BSGFxDisplayObject_SetText((uint64_t)(argument1), (uint64_t)(str_empty_11));
       HUDComponentBase_DisableWidgetDisplay((uint64_t)(argument1));
     }
   }

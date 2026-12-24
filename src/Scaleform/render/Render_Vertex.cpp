@@ -311,7 +311,7 @@ namespace Scaleform
             ConvertVertexDataFunc pConvertFunc;
         };
 
-        extern ConvertTarget* VertexConvertTable_Render_Vertex[6];
+        extern ConvertTarget* VertexConvertTable[6];
 
         void ConvertVertices(const VertexFormat& sourceFormat, void* psource, const VertexFormat& destFormat,
                              void* pdest, unsigned count, void** pargs)
@@ -326,7 +326,7 @@ namespace Scaleform
                     continue;
                 }
 
-                ConvertTarget* pconvert = VertexConvertTable_Render_Vertex[(pdestElement->Attribute & VET_Usage_Mask) >> VET_Usage_Shift];
+                ConvertTarget* pconvert = VertexConvertTable[(pdestElement->Attribute & VET_Usage_Mask) >> VET_Usage_Shift];
 
                 const VertexElement* psourceElement;
                 for (psourceElement = sourceFormat.pElements; psourceElement->Attribute != VET_None; psourceElement++)
@@ -366,11 +366,11 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ConvertVertices
 
 // @f4 0x14233ed50
-namespace ns_Scaleform_Render_ConvertVertices_Buffered_Render_Vertex_2 {
-// Scaleform_Render_ConvertVertices_Buffered_Render_Vertex_2: 125 bytes.
+namespace ns_Scaleform_Render_ConvertVertices_Buffered_uchar {
+// Scaleform_Render_ConvertVertices_Buffered_uchar: 125 bytes.
 extern "C" void Scaleform_Render_ConvertVertices(void* a, uint64_t b, void* c, void* d, uint32_t e, void* f);
 
-uint32_t Scaleform_Render_ConvertVertices_Buffered_Render_Vertex_2(uint32_t* p1, uint64_t* p2, uint32_t* p3, void* p4, uint64_t stack1, uint32_t* p6, void* p7)
+uint32_t Scaleform_Render_ConvertVertices_Buffered_uchar(uint32_t* p1, uint64_t* p2, uint32_t* p3, void* p4, uint64_t stack1, uint32_t* p6, void* p7)
 {
     uint32_t ebp = *p3;
     uint32_t quotient = (uint32_t)(stack1 / ebp);
@@ -385,7 +385,7 @@ uint32_t Scaleform_Render_ConvertVertices_Buffered_Render_Vertex_2(uint32_t* p1,
     esi *= ebp;
     return esi;
 }
-}   // namespace ns_Scaleform_Render_ConvertVertices_Buffered_Render_Vertex_2
+}   // namespace ns_Scaleform_Render_ConvertVertices_Buffered_uchar
 
 // @f4 0x14233edd0
 namespace ns_Scaleform_Render_CopyVertexElements {
@@ -476,7 +476,7 @@ void InitializeVertices(const VertexFormat& format, void* pvertices, unsigned in
 } // namespace Scaleform
 
 // VertexConvertTable  // src: PC_PDB_2019 data name
-extern Scaleform::Render::VertexConvertEntry* VertexConvertTable_Render_Vertex[];
+extern Scaleform::Render::VertexConvertEntry* VertexConvertTable[];
 
 // src: PC_PDB_2019 0x14233eec0
 void Scaleform::Render::InitializeVertices(const VertexFormat& format, void* pvertices, unsigned int count, void** pargs)
@@ -486,7 +486,7 @@ void Scaleform::Render::InitializeVertices(const VertexFormat& format, void* pve
         unsigned int attribute = pelement->Attribute;
         if (attribute & 0x10000)
         {
-            for (VertexConvertEntry* pentry = VertexConvertTable_Render_Vertex[(pelement->Attribute & 0xf00) >> 8]; pentry->Used != 0; ++pentry)
+            for (VertexConvertEntry* pentry = VertexConvertTable[(pelement->Attribute & 0xf00) >> 8]; pentry->Used != 0; ++pentry)
             {
                 if ((pentry->Mask & attribute) == pentry->Value)
                 {

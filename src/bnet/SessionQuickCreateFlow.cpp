@@ -105,9 +105,9 @@ struct JobOptions {
 extern OwnedJob bnet_TransportFactory_Create(OwnedJob &&, JobOptions);
 extern void bnet_detail_Composite_Push(IJobCollection *, const JobHandle_bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport &);
 extern void bnet_SessionAuthResult_dtor(void *);
-extern void bnet_SessionAuthResult_ctor_void(SessionAuthResult *);
+extern void bnet_SessionAuthResult_ctor_2(SessionAuthResult *);
 template <class Result, class Info> Callback<Result, Info>::Callback() : id(-1), enabled(false) {
-    bnet_SessionAuthResult_ctor_void(&result);
+    bnet_SessionAuthResult_ctor_2(&result);
     request = 0;
     httpStatus = -1;
     resultCode = -1;

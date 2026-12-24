@@ -49,7 +49,7 @@ struct MovementArbitrationVectorAdd
 
 extern "C"
 {
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 float atan2f_2(float aY, float aX);
@@ -66,7 +66,7 @@ bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, 
     modifier.fWeight = 0.0f;
     modifier.Value.fSpeed = 0.0f;
     modifier.Value.EulerAngles.z = z;
-    float x = NiPoint3_ZERO_2;
+    float x = NiPoint3_ZERO;
     float y = NiPoint3_ZERO_y;
     modifier.Value.EulerAngles.y = y;
     modifier.Value.EulerAngles.x = x;
@@ -87,7 +87,7 @@ bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, 
                 }
                 else
                 {
-                    dx = NiPoint3_ZERO_2;
+                    dx = NiPoint3_ZERO;
                     dy = NiPoint3_ZERO_y;
                     dz = NiPoint3_ZERO_z;
                 }
@@ -101,7 +101,7 @@ bool MovementArbitrationVectorAdd::Arbitrate(WeightedModifierVisitor* aVisitor, 
         } while (aVisitor->vtable->GetNext(aVisitor, &modifier));
     }
 
-    if (x == NiPoint3_ZERO_2 && y == NiPoint3_ZERO_y && z == NiPoint3_ZERO_z)
+    if (x == NiPoint3_ZERO && y == NiPoint3_ZERO_y && z == NiPoint3_ZERO_z)
         return MovementArbitrationMaxWeight_MovementVector_DoArbitrate(aVisitor, aRetValue);
 
     float horizontal = x * x;

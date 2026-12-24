@@ -14,20 +14,20 @@
 #include <intrin.h>
 
 // @f4 0x140c35000
-namespace ns_lambda_3917b636_operator_call_PipboyQuestData {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PipboyQuestData(unsigned int* apValue, void** appObject)
+bool PipboyQuestData_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyQuestData
+}   // namespace ns_PipboyQuestData_lambda_3917b636_operator_call
 
 // @f4 0x140c35050
-namespace ns_lambda_4b841932_operator_call_PipboyQuestData {
+namespace ns_PipboyQuestData_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -35,23 +35,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_PipboyQuestData(void* context, ManagedObject* const& object)
+bool PipboyQuestData_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyQuestData
+}   // namespace ns_PipboyQuestData_lambda_4b841932_operator_call
 
 // @f4 0x140c350a0
 namespace ns_PipboyQuestData_ctor {
@@ -59,10 +59,10 @@ namespace ns_PipboyQuestData_ctor {
 // src: reasoned constructor of the pipboy quest data group (class layout and vtables from the symbol map)
 
 extern void PipboyDataGroup_ctor(void* self, void* arThrottleManager, void* arValue);
-extern void* PipboyQuestData_vftable[];
-extern void* PipboyQuestData_vftable_2[];
-extern void* PipboyQuestData_vftable_3[];
-extern char BSTScatterTableKernel_deadbeef_198[];
+extern void* PipboyQuestData_vftable_PipboyDataGroup[];
+extern void* PipboyQuestData_vftable_PlayerCharacterQuestEvent[];
+extern void* PipboyQuestData_vftable_TESQuestEvent[];
+extern char BSTScatterTableKernel_deadbeef_BGSInstancedQuestObjective[];
 
 struct PipboyDataGroup
 {
@@ -77,7 +77,7 @@ struct PipboyDataGroup
 
 struct ObjectiveMap
 {
-    ObjectiveMap() : uiSize(0), uiFree(0), uiAvail(0), pSentinel(BSTScatterTableKernel_deadbeef_198), pEntries(0) {}
+    ObjectiveMap() : uiSize(0), uiFree(0), uiAvail(0), pSentinel(BSTScatterTableKernel_deadbeef_BGSInstancedQuestObjective), pEntries(0) {}
 
     uint8_t pad00[0xc];
     uint32_t uiSize;     // 0C
@@ -100,7 +100,7 @@ struct PipboyQuestData : public PipboyDataGroup
 };
 
 PipboyQuestData::PipboyQuestData(void* arThrottleManager, void* arQuestArray)
-    : PipboyDataGroup(arThrottleManager, arQuestArray, PipboyQuestData_vftable), vftablePlayerQuestEventSink(PipboyQuestData_vftable_2), vftableQuestEventSink(PipboyQuestData_vftable_3), uiSortIndex(0), pQuestArray(arQuestArray)
+    : PipboyDataGroup(arThrottleManager, arQuestArray, PipboyQuestData_vftable_PipboyDataGroup), vftablePlayerQuestEventSink(PipboyQuestData_vftable_PlayerCharacterQuestEvent), vftableQuestEventSink(PipboyQuestData_vftable_TESQuestEvent), uiSortIndex(0), pQuestArray(arQuestArray)
 {
 }
 }   // namespace ns_PipboyQuestData_ctor
@@ -108,8 +108,8 @@ PipboyQuestData::PipboyQuestData(void* arThrottleManager, void* arQuestArray)
 // @f4 0x140c35300
 namespace ns_PipboyQuestData_DoClearData {
 extern "C" void PipboyArray_Clear(void* self);
-extern "C" void BSTScatterTableBase_ForEachImpl_lambda_4a972eba(void* self, void* out);
-extern "C" void BSTScatterTableKernel_NoOpFunctor_PipboyDataManager(void* self, void* out);
+extern "C" void BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective(void* self, void* out);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(void* self, void* out);
 
 struct Cls {
     uint8_t unk00[0xa8];
@@ -142,7 +142,7 @@ extern "C" void PipboyQuestData_DoClearData(Cls* self)
     Sub* sub = reinterpret_cast<Sub*>(reinterpret_cast<uint8_t*>(self) + 0xc0);
     self->unk_a8 = 0xfffffffeU;
     uint8_t out[8];
-    BSTScatterTableBase_ForEachImpl_lambda_4a972eba(sub, out);
+    BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective(sub, out);
     Node* node = static_cast<Node*>(sub->unk20);
     if (node != nullptr) {
         uint32_t count = sub->unk04;
@@ -151,7 +151,7 @@ extern "C" void PipboyQuestData_DoClearData(Cls* self)
             do {
                 --count;
                 if (node->unk18 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_PipboyDataManager(node, &node->unk10);
+                    BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(node, &node->unk10);
                     node->unk18 = zero;
                 }
                 node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x20);
@@ -202,7 +202,7 @@ PipboyQuestData_GetQuestFromInfo_Form* PipboyQuestData_GetQuestFromInfo(uint32_t
 }   // namespace ns_PipboyQuestData_GetQuestFromInfo
 
 // @f4 0x140c35420
-namespace ns_PipboyQuestData_ProcessEvent_PipboyQuestData {
+namespace ns_PipboyQuestData_ProcessEvent_PlayerCharacterQuestEvent {
 class TESQuest : public TESForm {
 public:
   unsigned char questState[0xd7];
@@ -337,7 +337,7 @@ BSEventNotifyControl PipboyQuestData::ProcessEvent(
   PipboyDataGroup_UnlockDataGroup(this);
   return Continue;
 }
-}   // namespace ns_PipboyQuestData_ProcessEvent_PipboyQuestData
+}   // namespace ns_PipboyQuestData_ProcessEvent_PlayerCharacterQuestEvent
 
 // @f4 0x140c36480
 namespace ns_PipboyQuestData_PopulateObjectivesData {
@@ -695,7 +695,7 @@ extern "C" void* pPlayer_2;
 extern "C" void PlayerCharacter_GetQuestTargetArray(void* table, void* key, void** out);
 
 // Reads the query result for the object.  src: traced callee
-extern "C" void BGSQuestObjective_VisitTargets_nsQuestMenuUtils_GetQuestTargetInfoFunctor(void* object, void* result);
+extern "C" void BGSQuestObjective_VisitTargets_nsQuestMenuUtils(void* object, void* result);
 
 // The lookup key resolved for the object.  src: reasoned name
 struct LookupKey {
@@ -734,7 +734,7 @@ bool QueryOwner_GetValue(QueryOwner* self, uint32_t* out)
             query.object = target;
             query.found = 0;
             query.value = 0;
-            BGSQuestObjective_VisitTargets_nsQuestMenuUtils_GetQuestTargetInfoFunctor(self->object, &query);
+            BGSQuestObjective_VisitTargets_nsQuestMenuUtils(self->object, &query);
 
             if (query.found != 0) {
                 *out = query.value;
@@ -812,7 +812,7 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void* PipboyQuestData_GetQuest(void* self, PipboyKey key);
 PipboyChildList* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(void* entry, void* name);
 void PlayerCharacter_GetQuestTargetArray(void* map, RefForm** key, void** item);
-void BGSQuestObjective_VisitTargets_nsQuestMenuUtils_GetQuestTargetInfoFunctor(RefHolder* holder, CountQuery* query);
+void BGSQuestObjective_VisitTargets_nsQuestMenuUtils(RefHolder* holder, CountQuery* query);
 uint32_t PipboyArray_GetSize(PipboyChildList* list);
 void PipboyValue_ctor(PipboyIntValue* value, void* parent);
 void PipboyObject_AddMember(void* child, void* name, PipboyIntValue* value);
@@ -838,7 +838,7 @@ inline bool GetCount(RefEntry* entry, int32_t& value)
             query.item = item;
             query.found = false;
             query.count = 0;
-            BGSQuestObjective_VisitTargets_nsQuestMenuUtils_GetQuestTargetInfoFunctor(entry->holder, &query);
+            BGSQuestObjective_VisitTargets_nsQuestMenuUtils(entry->holder, &query);
             if (query.found)
             {
                 value = query.count;
@@ -914,13 +914,13 @@ struct QuestKey {
 };
 extern const QuestKey PipboyQuestData_MiscQuestKeySC;
 extern const unsigned __int64 PipboyQuestData_ObjectiveArrayKeySC;
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(unsigned &, const void *, unsigned, unsigned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
+extern void BSCRC32_GenerateCRC(unsigned &, const void *, unsigned, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 static inline void Hash(unsigned &h, const QuestKey &k) {
-  BSCRC32_GenerateCRC_u_int_void_u_int_u_int(h, &k, sizeof(k), 0);
+  BSCRC32_GenerateCRC(h, &k, sizeof(k), 0);
 }
 static inline void Hash(unsigned &h, const unsigned __int64 &k) {
-  BSCRC32_GenerateCRC_u_int_u_int64_u_int(h, k, 0);
+  BSCRC32_GenerateCRC_uint64(h, k, 0);
 }
 template <class K, class V> class ScatterMap {
 public:
@@ -1075,7 +1075,7 @@ BSTTuple PipboyQuestData::PipboyQuestData_GetQuestKey(const BGSInstancedQuestObj
 }   // namespace ns_PipboyQuestData_GetQuestKey
 
 // @f4 0x140c381f0
-namespace ns_lambda_66d059c1_operator_call {
+namespace ns_PipboyQuestData_lambda_66d059c1_operator_call {
 struct Owner6 {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
@@ -1086,16 +1086,16 @@ struct Owner6 {
     virtual void Notify() = 0;
 };
 
-// lambda_66d059c1_operator_call: notify the optional object, then report success.
-int lambda_66d059c1_operator_call(void* self, Owner6* obj)
+// PipboyQuestData_lambda_66d059c1_operator_call: notify the optional object, then report success.
+int PipboyQuestData_lambda_66d059c1_operator_call(void* self, Owner6* obj)
 {
     if (obj) obj->Notify();
     return 1;
 }
-}   // namespace ns_lambda_66d059c1_operator_call
+}   // namespace ns_PipboyQuestData_lambda_66d059c1_operator_call
 
 // @f4 0x140c38220
-namespace ns_lambda_66d059c1_helper_func_cdecl {
+namespace ns_PipboyQuestData_lambda_66d059c1_helper_func_cdecl {
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
 struct Closable221 {
     virtual void open();
@@ -1108,17 +1108,17 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int lambda_66d059c1_helper_func_cdecl(Closable221* self)
+int PipboyQuestData_lambda_66d059c1_helper_func_cdecl(Closable221* self)
 {
     if (self != NULL) {
         self->close();
     }
     return 1;
 }
-}   // namespace ns_lambda_66d059c1_helper_func_cdecl
+}   // namespace ns_PipboyQuestData_lambda_66d059c1_helper_func_cdecl
 
 // @f4 0x140c38250
-namespace ns_lambda_4a972eba_operator_call {
+namespace ns_PipboyQuestData_lambda_4a972eba_operator_call {
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
@@ -1135,7 +1135,7 @@ struct Alloc {
     uint32_t unk14;
 };
 
-extern "C" int lambda_4a972eba_operator_call(Alloc* self, void* unused, Alloc* obj)
+extern "C" int PipboyQuestData_lambda_4a972eba_operator_call(Alloc* self, void* unused, Alloc* obj)
 {
     if (obj != nullptr) {
         if (obj->data != nullptr) {
@@ -1151,10 +1151,10 @@ extern "C" int lambda_4a972eba_operator_call(Alloc* self, void* unused, Alloc* o
     }
     return 1;
 }
-}   // namespace ns_lambda_4a972eba_operator_call
+}   // namespace ns_PipboyQuestData_lambda_4a972eba_operator_call
 
 // @f4 0x140c382d0
-namespace ns_lambda_4a972eba_helper_func_cdecl {
+namespace ns_PipboyQuestData_lambda_4a972eba_helper_func_cdecl {
 class MemoryManager {
 public:
     void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
@@ -1170,7 +1170,7 @@ void BSTArrayBase_dtor(char*);
 void BSTArrayHeapAllocator_dtor(char*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_4a972eba_helper_func_cdecl(char* arg0, char* arg1)
+uint32_t PipboyQuestData_lambda_4a972eba_helper_func_cdecl(char* arg0, char* arg1)
 {
     if (arg1 != 0) {
         char* value1 = *reinterpret_cast<char**>(arg1);
@@ -1188,65 +1188,65 @@ uint32_t lambda_4a972eba_helper_func_cdecl(char* arg0, char* arg1)
     }
     return 1;
 }
-}   // namespace ns_lambda_4a972eba_helper_func_cdecl
+}   // namespace ns_PipboyQuestData_lambda_4a972eba_helper_func_cdecl
 
 // @f4 0x140c384f0
-namespace ns_lambda_8e574ebf_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyQuestData_lambda_8e574ebf_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_8e574ebf_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestData_lambda_8e574ebf_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_8e574ebf_operator_call
+}   // namespace ns_PipboyQuestData_lambda_8e574ebf_operator_call
 
 // @f4 0x140c38570
-namespace ns_lambda_6b2b2052_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyQuestData_lambda_6b2b2052_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6b2b2052_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyQuestData_lambda_6b2b2052_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6b2b2052_operator_call
+}   // namespace ns_PipboyQuestData_lambda_6b2b2052_operator_call
 
 // @f4 0x140c38600
-namespace ns_lambda_5520b104_operator_call {
+namespace ns_PipboyQuestData_lambda_5520b104_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_5520b104_operator_call(void*, void** handle)
+bool PipboyQuestData_lambda_5520b104_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_5520b104_operator_call
+}   // namespace ns_PipboyQuestData_lambda_5520b104_operator_call
 
 // @f4 0x140c38620
-namespace ns_lambda_5520b104_helper_func_cdecl {
+namespace ns_PipboyQuestData_lambda_5520b104_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_5520b104_helper_func_cdecl(EventSink* sink)
+bool PipboyQuestData_lambda_5520b104_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_5520b104_helper_func_cdecl
+}   // namespace ns_PipboyQuestData_lambda_5520b104_helper_func_cdecl
 
 // @f4 0x140c38670
-namespace ns_lambda_f4960b50_operator_call {
+namespace ns_PipboyQuestData_lambda_f4960b50_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1258,27 +1258,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_f4960b50_operator_call(void* context, Entry** item)
+bool PipboyQuestData_lambda_f4960b50_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f4960b50_operator_call
+}   // namespace ns_PipboyQuestData_lambda_f4960b50_operator_call
 
 // @f4 0x140c386c0
-namespace ns_lambda_f4960b50_helper_func_cdecl {
+namespace ns_PipboyQuestData_lambda_f4960b50_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1286,23 +1286,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f4960b50_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyQuestData_lambda_f4960b50_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f4960b50_helper_func_cdecl
+}   // namespace ns_PipboyQuestData_lambda_f4960b50_helper_func_cdecl
 
 // @f4 0x140c38760
 namespace ns_BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64 {
@@ -1312,13 +1312,13 @@ struct Handle {
 };
 
 struct Object;
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(Handle* handle, Object* object, int kind, uint32_t value);
+void BSCRC32_GenerateCRC(Handle* handle, Object* object, int kind, uint32_t value);
 
 // The kind-16 handle for the object and value.
 uint32_t BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64(Object* object, uint32_t value)
 {
     Handle handle;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&handle, object, 16, value);
+    BSCRC32_GenerateCRC(&handle, object, 16, value);
     return handle.value;
 }
 }   // namespace ns_BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64
@@ -1336,7 +1336,7 @@ struct BSTTupleTESQuestUInt64;
 // CRC-32 checksums of objects.  src: modding community (Buffout 4 PDB)
 struct BSCRC32 {
     // BSCRC32::GenerateCRC(uint&, void*, uint, uint)  // src: modding community (Buffout 4 PDB)
-    static void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t& result, void* data, uint32_t size, uint32_t seed);
+    static void BSCRC32_GenerateCRC(uint32_t& result, void* data, uint32_t size, uint32_t seed);
 
     template <class T, uint32_t N>
     static uint32_t CRC(T& data, uint32_t seed, BSIntToType<N>);
@@ -1347,13 +1347,13 @@ template <>
 uint32_t BSCRC32::CRC<BSTTupleTESQuestUInt64, 16>(BSTTupleTESQuestUInt64& data, uint32_t seed, BSIntToType<16>)
 {
     uint32_t result;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(result, &data, 16, seed);
+    BSCRC32_GenerateCRC(result, &data, 16, seed);
     return result;
 }
 }   // namespace ns_BSCRC32_CRC_BSTTuple_TESQuest_unsigned_int64_BSIntToType_16
 
 // @f4 0x140c387c0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective {
 struct EntryKey
 {
     const void* owner;
@@ -1376,7 +1376,7 @@ struct LookupTable
     Entry* chainEnd;
 };
 
-uint32_t BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(LookupTable* table, Entry* entries, uint32_t hash,
+uint32_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(LookupTable* table, Entry* entries, uint32_t hash,
     const EntryKey& key, void** const& removedValue)
 {
     bool removed = false;
@@ -1419,7 +1419,7 @@ uint32_t BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(LookupTable* 
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective
 
 // @f4 0x140c38900
 namespace ns_PipboyArray_CreateElementAt_PipboyObject {
@@ -1474,7 +1474,7 @@ void* PipboyObject_AddMember(void*, void*, Object*);
 void* PipboyValue_ctor(Object*, void*);
 Object* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*, void*);
-void* BSFixedString_ctor_BSFixedString(void*, void*);
+void* BSFixedString_ctor_2(void*, void*);
 void* BSFixedString_dtor(void*);
 
 Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void* apArg1)
@@ -1488,10 +1488,10 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
     Object* value8;
     if (result2 != 0)
     {
-        void* result3 = BSFixedString_ctor_BSFixedString(&tmp, apArg1);
+        void* result3 = BSFixedString_ctor_2(&tmp, apArg1);
         PipboyValue_ctor(result2, arName);
         result2->m0 = PipboyPrimitiveValue_BSFixedString_vftable;
-        BSFixedString_ctor_BSFixedString(&result2->m18, result3);
+        BSFixedString_ctor_2(&result2->m18, result3);
         BSFixedString_dtor(result3);
         value8 = result2;
     }
@@ -1505,7 +1505,7 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
 }   // namespace ns_PipboyObject_CreateMember_BSFixedString
 
 // @f4 0x140c38a70
-namespace ns_Find_PipboyQuestData {
+namespace ns_Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator {
 struct SearchEntry
 {
     void* value;
@@ -1527,7 +1527,7 @@ struct SearchValue
     uint32_t key;
 };
 
-int Find_PipboyQuestData(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
 {
     uint32_t count = object->count;
     int result = -1;
@@ -1541,10 +1541,10 @@ int Find_PipboyQuestData(SearchArray* object, SearchValue* target, uint32_t star
     }
     return result;
 }
-}   // namespace ns_Find_PipboyQuestData
+}   // namespace ns_Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator
 
 // @f4 0x140c38ad0
-namespace ns_Find_PipboyQuestData_2 {
+namespace ns_Find_BSTTuple_TESQuest_uint_BSScrapArrayAllocator {
 struct HandleKey {
     void* object;
     uint32_t id;
@@ -1557,7 +1557,7 @@ struct HandleEntry {
 };
 
 struct HandleTable {
-    int32_t Find_PipboyQuestData_2(const HandleKey& key);
+    int32_t Find_BSTTuple_TESQuest_uint_BSScrapArrayAllocator(const HandleKey& key);
 
     uint64_t unk00;
     HandleEntry* entries;
@@ -1566,7 +1566,7 @@ struct HandleTable {
 };
 
 // Index of the matching entry, or -1.
-int32_t HandleTable::Find_PipboyQuestData_2(const HandleKey& key) {
+int32_t HandleTable::Find_BSTTuple_TESQuest_uint_BSScrapArrayAllocator(const HandleKey& key) {
     int32_t result = -1;
     for (uint32_t i = 0; i < count; ++i) {
         if (result != -1) {
@@ -1578,10 +1578,10 @@ int32_t HandleTable::Find_PipboyQuestData_2(const HandleKey& key) {
     }
     return result;
 }
-}   // namespace ns_Find_PipboyQuestData_2
+}   // namespace ns_Find_BSTTuple_TESQuest_uint_BSScrapArrayAllocator
 
 // @f4 0x140c38e40
-namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a972eba {
+namespace ns_BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
@@ -1621,7 +1621,7 @@ static bool IsEmpty(const QuestScatterEntry* cur, const QuestScatterEntry* end)
     return cur < end && cur->next == 0;
 }
 
-void BSTScatterTableBase_ForEachImpl_lambda_4a972eba(BSTScatterTableBase* self, const void* functor)
+void BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective(BSTScatterTableBase* self, const void* functor)
 {
     (void)functor;
 
@@ -1657,10 +1657,10 @@ void BSTScatterTableBase_ForEachImpl_lambda_4a972eba(BSTScatterTableBase* self, 
         } while (it < pEnd && !it->next);
     }
 }
-}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4a972eba
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSInstancedQuestObjective
 
 // @f4 0x140c38fa0
-namespace ns_IsInObjectArena_PipboyQuestData {
+namespace ns_IsInObjectArena_BGSQuestObjective {
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
@@ -1721,12 +1721,12 @@ bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* v
     }
     return false;
 }
-}   // namespace ns_IsInObjectArena_PipboyQuestData
+}   // namespace ns_IsInObjectArena_BGSQuestObjective
 
 // @f4 0x140c39220
-namespace ns_BSTScatterTableBase_SetAtImpl_PipboyQuestData {
-// BSTScatterTableBase_SetAtImpl_PipboyQuestData: inserts a 16-byte key and its value into a scatter table, growing the table until the insertion
-// succeeds. The key is hashed over its bytes (BSCRC32_GenerateCRC_u_int_void_u_int_u_int).
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData {
+// BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData: inserts a 16-byte key and its value into a scatter table, growing the table until the insertion
+// succeeds. The key is hashed over its bytes (BSCRC32_GenerateCRC).
 
 typedef unsigned int uint32_t;
 typedef unsigned long long uint64_t;
@@ -1736,12 +1736,12 @@ struct TableKey
     unsigned char unknown000[0x10];
 };
 
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* hash, const void* data, uint32_t size, uint32_t seed);  // the engine's hash of a block
+void BSCRC32_GenerateCRC(uint32_t* hash, const void* data, uint32_t size, uint32_t seed);  // the engine's hash of a block
 
 inline uint32_t HashKey(const TableKey& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, &key, sizeof(TableKey), 0);
+    BSCRC32_GenerateCRC(&hash, &key, sizeof(TableKey), 0);
     return hash;
 }
 
@@ -1757,21 +1757,21 @@ public:
     };
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag.
-    bool BSTScatterTableKernel_SetAt_PipboyQuestData(Entry* table, uint32_t hash, const TableKey& key, const uint64_t& value, bool& flag);
-    void BSTScatterTableBase_Rehash_PipboyQuestData();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_PipboyQuestData(const TableKey& key, const uint64_t& value, bool& flag);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(Entry* table, uint32_t hash, const TableKey& key, const uint64_t& value, bool& flag);
+    void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective();  // grows the table
+    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(const TableKey& key, const uint64_t& value, bool& flag);
 
     unsigned char unknown000[0x20];
     Entry* entries;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_PipboyQuestData(const TableKey& key, const uint64_t& value, bool& flag)
+void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(const TableKey& key, const uint64_t& value, bool& flag)
 {
     uint32_t hash = HashKey(key);
-    while (!BSTScatterTableKernel_SetAt_PipboyQuestData(entries, hash, key, value, flag))
-        BSTScatterTableBase_Rehash_PipboyQuestData();
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(entries, hash, key, value, flag))
+        BSTScatterTableBase_Rehash_BGSInstancedQuestObjective();
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_PipboyQuestData
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData
 
 // @f4 0x140c39490
 namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_ctor {
@@ -1867,7 +1867,7 @@ void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
 // @f4 0x140c39700
 namespace ns_PipboyPrimitiveValue_BSFixedString_ctor {
 void PipboyValue_ctor(char*, void*);
-void BSFixedString_ctor_BSFixedString(char*, void*);
+void BSFixedString_ctor_2(char*, void*);
 void BSFixedString_dtor(void*);
 extern char PipboyPrimitiveValue_BSFixedString_vftable[];
 
@@ -1876,7 +1876,7 @@ char* PipboyPrimitiveValue_BSFixedString_ctor(char* arg0, void* arg1, void* arg2
 {
     PipboyValue_ctor(arg0, arg2);
     *reinterpret_cast<char**>(arg0) = PipboyPrimitiveValue_BSFixedString_vftable;
-    BSFixedString_ctor_BSFixedString((arg0 + 0x18), arg1);
+    BSFixedString_ctor_2((arg0 + 0x18), arg1);
     BSFixedString_dtor(arg1);
     return arg0;
 }
@@ -2119,7 +2119,7 @@ template PipboyQuestData::PipboyQuestData(PipboyThrottleManager&, PipboyArray&);
 }   // namespace ns_PipboyQuestData_vector_deleting_dtor_2
 
 // @f4 0x140c39c00
-namespace ns_BSTArray_scalar_deleting_dtor_PipboyQuestData {
+namespace ns_BSTArray_scalar_deleting_dtor_BGSInstancedQuestObjective {
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
@@ -2136,7 +2136,7 @@ struct ArrayObject {
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_scalar_deleting_dtor_PipboyQuestData(ArrayObject* object, uint32_t flags)
+void* BSTArray_scalar_deleting_dtor_BGSInstancedQuestObjective(ArrayObject* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
@@ -2151,7 +2151,7 @@ void* BSTArray_scalar_deleting_dtor_PipboyQuestData(ArrayObject* object, uint32_
     }
     return object;
 }
-}   // namespace ns_BSTArray_scalar_deleting_dtor_PipboyQuestData
+}   // namespace ns_BSTArray_scalar_deleting_dtor_BGSInstancedQuestObjective
 
 // @f4 0x140c39c80
 namespace ns_PipboyPrimitiveValue_BSFixedString_scalar_deleting_dtor {
@@ -2228,13 +2228,13 @@ extern unsigned char BSTEventSink_PlayerCharacterQuestEvent_Event_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
 void* BSTEventSource_PipboyValueChangedEvent_dtor(void*);
-void* BSTScatterTableBase_dtor_PipboyDataManager_6(void*, int);
+void* BSTScatterTableBase_dtor_BGSInstancedQuestObjective(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PipboyQuestData_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    BSTScatterTableBase_dtor_PipboyDataManager_6(&apArg1->mc0, apArg2);
+    BSTScatterTableBase_dtor_BGSInstancedQuestObjective(&apArg1->mc0, apArg2);
     apArg1->ma0 = BSTEventSink_TESQuestEvent_Event_vftable;
     apArg1->m98 = BSTEventSink_PlayerCharacterQuestEvent_Event_vftable;
     apArg1->m0 = PipboyDataGroup_vftable;
@@ -2307,7 +2307,7 @@ uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBloc
 }   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140c39e80
-namespace ns_BSTArray_AddUninitialized_PipboyQuestData {
+namespace ns_BSTArray_AddUninitialized_TESQuest {
 class BGSKeyword;
 class ScrapHeap;
 
@@ -2323,16 +2323,16 @@ struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
 
 // Makes room for one more item at the end, growing the block when needed;
 // returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_PipboyQuestData(BSTTupleBGSKeywordUintArrayScrap* array)
+uint32_t BSTArray_AddUninitialized_TESQuest(BSTTupleBGSKeywordUintArrayScrap* array)
 {
     uint32_t currentCapacity = array->capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
     return array->AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
 }
-}   // namespace ns_BSTArray_AddUninitialized_PipboyQuestData
+}   // namespace ns_BSTArray_AddUninitialized_TESQuest
 
 // @f4 0x140c39ec0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyQuestData {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2342,7 +2342,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_PipboyQuestData(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2350,7 +2350,7 @@ void* BSTScatterTableHeapAllocator_Allocate_PipboyQuestData(ArrayAllocator*, uin
     const size_t elementSize = 32;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyQuestData
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInstancedQuestObjective
 
 // @f4 0x140c39f50
 namespace ns_BSTArray_BSTTuple_TESQuest_unsigned_int_BSScrapArrayAllocator_Clear {
@@ -2530,7 +2530,7 @@ void SlotPool::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ClearFron
 }   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x140c3a290
-namespace ns_BSTScatterTableBase_GetAtImpl_PipboyQuestData {
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSInstancedQuestObjective {
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& aCRC, const void* __restrict apData, unsigned int auiSize, unsigned int auiSeed);
 }  // namespace BSCRC32
@@ -2640,10 +2640,10 @@ bool BSTScatterTableBase<QuestObjectiveTraits>::GetAtImpl(const key_type& aKey, 
         aValue = pFound->value;
     return bFound;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_PipboyQuestData
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSInstancedQuestObjective
 
 // @f4 0x140c3a340
-namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyQuestData {
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective {
 struct Entry {
     uint64_t u0, u8, u10;
     Entry* next;
@@ -2654,7 +2654,7 @@ struct Table {
     uint32_t freeCount;
     uint32_t cursor;
 };
-Entry* BSTScatterTableKernel_GetNewEntry_PipboyQuestData(Table* t, Entry* entries) {
+Entry* BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(Table* t, Entry* entries) {
     Entry* found = 0;
     if (t->freeCount) {
         uint32_t mask = t->cap - 1;
@@ -2669,11 +2669,11 @@ Entry* BSTScatterTableKernel_GetNewEntry_PipboyQuestData(Table* t, Entry* entrie
     }
     return found;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyQuestData
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective
 
 // @f4 0x140c3a390
-namespace ns_BSTScatterTableKernel_GetOccupied_PipboyQuestData {
-// BSTScatterTableKernel_GetOccupied_PipboyQuestData: the first entry in [a_begin, a_end) whose pointer at +0x18 is set (a_end when none is).
+namespace ns_BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective {
+// BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective: the first entry in [a_begin, a_end) whose pointer at +0x18 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
 struct Entry {
     uint64_t unk00;  // 00
@@ -2688,14 +2688,14 @@ static bool IsEmpty(const Entry* a_it, const Entry* a_end)
     return a_it < a_end && a_it->value == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_PipboyQuestData(Entry* a_begin, Entry* a_end)
+Entry* BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective(Entry* a_begin, Entry* a_end)
 {
     while (IsEmpty(a_begin, a_end)) {
         ++a_begin;
     }
     return a_begin;
 }
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_PipboyQuestData
+}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective
 
 // @f4 0x140c3a3b0
 namespace ns_PipboyPrimitiveValue_BSFixedString_GetType {
@@ -2721,12 +2721,12 @@ unsigned int nsQuestMenuUtils_GetQuestTargetInfoFunctor_HasFoundFormId(UnkObject
 
 // @f4 0x140c3a3d0
 namespace ns_BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash {
-uint64_t BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint64_t, uint64_t, uint32_t, uint32_t);
+uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
 
 uint32_t BSTScatterTableDefaultHashPolicy_BSTTuple_TESQuest_unsigned_int64_Hash(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(reinterpret_cast<uintptr_t>(&outputValue1), arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
+    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
     return value2;
 }
@@ -2767,24 +2767,24 @@ bool BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert(ElementArr
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert
 
 // @f4 0x140c3a4e0
-namespace ns_BSTArray_InsertUninitialized_PipboyQuestData {
+namespace ns_BSTArray_InsertUninitialized_BGSInstancedQuestObjective {
 // An array: the allocator, then the count.  src: modding community (BSTArray layout)
 class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void BSTArray_InsertUninitialized_PipboyQuestData(uint32_t count);
+    void BSTArray_InsertUninitialized_BGSInstancedQuestObjective(uint32_t count);
 };
 
 void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
 
 // Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_PipboyQuestData(uint32_t count)
+void Array::BSTArray_InsertUninitialized_BGSInstancedQuestObjective(uint32_t count)
 {
     uint32_t oldCapacity = capacity;
     void* oldData = data;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
     BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, count, 16);
 }
-}   // namespace ns_BSTArray_InsertUninitialized_PipboyQuestData
+}   // namespace ns_BSTArray_InsertUninitialized_BGSInstancedQuestObjective
 
 // @f4 0x140c3a520
 namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_MoveItems {
@@ -2894,23 +2894,23 @@ int BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize(SizedObject *s
 }   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize
 
 // @f4 0x140c3a5c0
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyQuestData {
-extern char BSTScatterTableKernel_deadbeef_198;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective {
+extern char BSTScatterTableKernel_deadbeef_BGSInstancedQuestObjective;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_PipboyQuestData() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PipboyQuestData() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective() const
 {
-    return &BSTScatterTableKernel_deadbeef_198;
+    return &BSTScatterTableKernel_deadbeef_BGSInstancedQuestObjective;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyQuestData
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective
 
 // @f4 0x140c3a5d0
-namespace ns_BSTScatterTableBase_Rehash_PipboyQuestData {
+namespace ns_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective {
 // Hash table grow: doubles the slot count (8 when empty), makes a new slot
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
@@ -2921,16 +2921,16 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(unsigned int* hash, const void* data, unsigned int size, unsigned int seed);
+void BSCRC32_GenerateCRC(unsigned int* hash, const void* data, unsigned int size, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_PipboyQuestData
+struct Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective
 {
     unsigned int key[4];
     void* value[1];
-    Entry_BSTScatterTableBase_Rehash_PipboyQuestData* next;
+    Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* next;
 };
 
-struct Table_BSTScatterTableBase_Rehash_PipboyQuestData
+struct Table_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective
 {
     unsigned int pad00;
     unsigned int capacity;
@@ -2938,20 +2938,20 @@ struct Table_BSTScatterTableBase_Rehash_PipboyQuestData
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_PipboyQuestData* entries;
+    Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* entries;
 };
 
-void BSTScatterTableKernel_SetAt_PipboyQuestData_2(Table_BSTScatterTableBase_Rehash_PipboyQuestData* table, Entry_BSTScatterTableBase_Rehash_PipboyQuestData* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_PipboyQuestData* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(Table_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* table, Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* source);
 
-void BSTScatterTableBase_Rehash_PipboyQuestData(Table_BSTScatterTableBase_Rehash_PipboyQuestData* table)
+void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Table_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* table)
 {
     unsigned int oldCapacity = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_PipboyQuestData* oldEntries = table->entries;
+    Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* oldEntries = table->entries;
     unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_PipboyQuestData* entries = (Entry_BSTScatterTableBase_Rehash_PipboyQuestData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_PipboyQuestData), 0, false);
+    Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* entries = (Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -2968,15 +2968,15 @@ void BSTScatterTableBase_Rehash_PipboyQuestData(Table_BSTScatterTableBase_Rehash
 
     if (oldEntries)
     {
-        Entry_BSTScatterTableBase_Rehash_PipboyQuestData* e = oldEntries;
+        Entry_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective* e = oldEntries;
         while (oldCapacity)
         {
             --oldCapacity;
             if (e->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, e->key, sizeof(e->key), 0);
-                BSTScatterTableKernel_SetAt_PipboyQuestData_2(table, table->entries, hash, e);
+                BSCRC32_GenerateCRC(&hash, e->key, sizeof(e->key), 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(table, table->entries, hash, e);
             }
             ++e;
         }
@@ -2985,7 +2985,7 @@ void BSTScatterTableBase_Rehash_PipboyQuestData(Table_BSTScatterTableBase_Rehash
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_PipboyQuestData
+}   // namespace ns_BSTScatterTableBase_Rehash_BGSInstancedQuestObjective
 
 // @f4 0x140c3a6f0
 namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove {
@@ -3008,35 +3008,35 @@ void BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove(ArrayStora
 }   // namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Remove
 
 // @f4 0x140c3a750
-namespace ns_BSTHashMapBase_RemoveAt_PipboyQuestData {
-void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* hash, const void* key, uint32_t size, uint32_t seed);
+namespace ns_BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective {
+void BSCRC32_GenerateCRC(uint32_t* hash, const void* key, uint32_t size, uint32_t seed);
 
 struct Table {
-    void BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(void* buckets, uint32_t hash, const void* key, void** value);
+    void BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(void* buckets, uint32_t hash, const void* key, void** value);
 
     uint8_t unk00[0x20];
     void* buckets;
 };
 
 struct Registry {
-    void BSTHashMapBase_RemoveAt_PipboyQuestData(const void* key, void* value);
+    void BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective(const void* key, void* value);
 
     uint64_t unk00;
     Table table;
 };
 
 // Inserts value under the 16-byte key.
-void Registry::BSTHashMapBase_RemoveAt_PipboyQuestData(const void* key, void* value) {
+void Registry::BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective(const void* key, void* value) {
     Table* target = &table;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&hash, key, 0x10, 0);
+    BSCRC32_GenerateCRC(&hash, key, 0x10, 0);
     void* stored = value;
-    target->BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(target->buckets, hash, key, &stored);
+    target->BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(target->buckets, hash, key, &stored);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_PipboyQuestData
+}   // namespace ns_BSTHashMapBase_RemoveAt_BGSInstancedQuestObjective
 
 // @f4 0x140c3a7b0
-namespace ns_BSTScatterTableKernel_RemoveAt_PipboyQuestData {
+namespace ns_BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -3044,34 +3044,34 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_PipboyQuestData(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_PipboyQuestData
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSInstancedQuestObjective
 
 // @f4 0x140c3a7e0
-namespace ns_BSTScatterTableBase_RemoveAtImpl_PipboyQuestData {
-uint64_t BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint64_t, uint64_t, uint32_t, uint32_t);
-uint64_t BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
+namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective {
+uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
+uint64_t BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t BSTScatterTableBase_RemoveAtImpl_PipboyQuestData(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     uint32_t outputValue1;
     uint64_t outputValue2;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(reinterpret_cast<uintptr_t>(&outputValue1), arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
+    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), arg2, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x10), 0);
     const uint32_t value2 = outputValue1;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
     outputValue2 = arg3;
-    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_PipboyQuestData(arg1, value3, value2, arg2, reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint64_t callResult2 = BSTScatterTableKernel_ConditionalRemoveAt_BGSInstancedQuestObjective(arg1, value3, value2, arg2, reinterpret_cast<uintptr_t>(&outputValue2));
     return callResult2;
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_PipboyQuestData
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective
 
 // @f4 0x140c3a840
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
@@ -3194,12 +3194,12 @@ void PipboyPrimitiveValue_BSFixedString_SerialiseString_BSBinarySerializer(Objec
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_BSBinarySerializer
 
 // @f4 0x140c3a9a0
-namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_Json_Value {
+namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_Json {
 // Resolves the owner's sub-object value.  src: reasoned name
 extern "C" void* BSFixedString_QString(void* aSub);
 
 // Builds the value record from the pointer.  src: reasoned name
-extern "C" void* Json_Value_ctor_Json_StaticString(void* aOut, void** aValue);
+extern "C" void* Json_Value_ctor_StaticString(void* aOut, void** aValue);
 
 // Moves the record into the destination.  src: reasoned name
 extern "C" void Json_Value_operator_assign(void* aDest, void* aValue);
@@ -3212,14 +3212,14 @@ struct Value
 
 // Builds a value from the owner's sub-object and moves it to the destination.
 // src: reasoned name
-void PipboyPrimitiveValue_BSFixedString_SerialiseString_Json_Value(void* self, void* a2)
+void PipboyPrimitiveValue_BSFixedString_SerialiseString_Json(void* self, void* a2)
 {
     void* value = BSFixedString_QString((char*)self + 0x18);
     Value local;
-    Value* record = (Value*)Json_Value_ctor_Json_StaticString(&local, &value);
+    Value* record = (Value*)Json_Value_ctor_StaticString(&local, &value);
     Json_Value_operator_assign(a2, record);
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_Json_Value
+}   // namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_Json
 
 // @f4 0x140c3a9e0
 namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_BSBinarySerializer {
@@ -3241,12 +3241,12 @@ void PipboyPrimitiveValue_BSFixedString_Serialize_BSBinarySerializer(ObjectData*
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_BSBinarySerializer
 
 // @f4 0x140c3aa30
-namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_Json_Value {
+namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_Json {
 // Resolves the owner's sub-object value.  src: reasoned name
 extern "C" void* BSFixedString_QString(void* aSub);
 
 // Builds the value record from the pointer.  src: reasoned name
-extern "C" void* Json_Value_ctor_Json_StaticString(void* aOut, void** aValue);
+extern "C" void* Json_Value_ctor_StaticString(void* aOut, void** aValue);
 
 // Moves the record into the destination.  src: reasoned name
 extern "C" void Json_Value_operator_assign(void* aDest, void* aValue);
@@ -3259,14 +3259,14 @@ struct Value
 
 // Builds a value from the owner's sub-object and moves it to the destination.
 // src: reasoned name
-void PipboyPrimitiveValue_BSFixedString_Serialize_Json_Value(void* self, void* a2)
+void PipboyPrimitiveValue_BSFixedString_Serialize_Json(void* self, void* a2)
 {
     void* value = BSFixedString_QString((char*)self + 0x18);
     Value local;
-    Value* record = (Value*)Json_Value_ctor_Json_StaticString(&local, &value);
+    Value* record = (Value*)Json_Value_ctor_StaticString(&local, &value);
     Json_Value_operator_assign(a2, record);
 }
-}   // namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_Json_Value
+}   // namespace ns_PipboyPrimitiveValue_BSFixedString_Serialize_Json
 
 // @f4 0x140c3aa70
 namespace ns_PipboyPrimitiveValue_BSFixedString_SerializeChanges {
@@ -3292,7 +3292,7 @@ extern "C" void PipboyPrimitiveValue_BSFixedString_SerializeChanges(Obj* self, v
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_SerializeChanges
 
 // @f4 0x140c3aad0
-namespace ns_BSTScatterTableKernel_SetAt_PipboyQuestData_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2 {
 struct HashEntry
 {
     uint32_t key;
@@ -3311,10 +3311,10 @@ struct HashTable
     HashEntry* chainEnd;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, const HashEntry* key, uint32_t size, uint32_t seed);
+extern void BSCRC32_GenerateCRC(uint32_t* result, const HashEntry* key, uint32_t size, uint32_t seed);
 
 // Inserts an entry into a chained scatter table that uses a free-slot cursor.
-bool BSTScatterTableKernel_SetAt_PipboyQuestData_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     if (entries) {
         uint32_t mask = table->capacity - 1;
@@ -3337,7 +3337,7 @@ bool BSTScatterTableKernel_SetAt_PipboyQuestData_2(HashTable* table, HashEntry* 
             table->freeCount = count - 1;
         }
         uint32_t residentHash;
-        BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&residentHash, bucket, 0x10, 0);
+        BSCRC32_GenerateCRC(&residentHash, bucket, 0x10, 0);
         HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
         if (bucket == home) {
             memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
@@ -3355,10 +3355,10 @@ bool BSTScatterTableKernel_SetAt_PipboyQuestData_2(HashTable* table, HashEntry* 
     }
     return false;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyQuestData_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2
 
 // @f4 0x140c3ac70
-namespace ns_BSTScatterTableBase_SetAtImpl_PipboyQuestData_2 {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2 {
 struct Owner {
     uint64_t field_00;
     uint64_t field_08;
@@ -3367,24 +3367,24 @@ struct Owner {
     void* field_20;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, void* key, uint32_t size, void* extra);
-extern void BSTScatterTableBase_Rehash_PipboyQuestData(Owner* owner);
-extern bool BSTScatterTableKernel_SetAt_PipboyQuestData(Owner* owner, void* link, uint32_t checksum, void* key, void* buffer, void* out);
+extern void BSCRC32_GenerateCRC(uint32_t* result, void* key, uint32_t size, void* extra);
+extern void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(Owner* owner);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(Owner* owner, void* link, uint32_t checksum, void* key, void* buffer, void* out);
 
 // The transform fills a local checksum; the discarded out-value is a byte.
-bool BSTScatterTableBase_SetAtImpl_PipboyQuestData_2(Owner* owner, void* key, void* buffer) {
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2(Owner* owner, void* key, void* buffer) {
     uint32_t checksum;
-    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&checksum, key, 16, 0);
+    BSCRC32_GenerateCRC(&checksum, key, 16, 0);
     const uint32_t value = checksum;
     uint8_t result;
-    bool done = BSTScatterTableKernel_SetAt_PipboyQuestData(owner, owner->field_20, value, key, buffer, &result);
+    bool done = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(owner, owner->field_20, value, key, buffer, &result);
     while (!done) {
-        BSTScatterTableBase_Rehash_PipboyQuestData(owner);
-        done = BSTScatterTableKernel_SetAt_PipboyQuestData(owner, owner->field_20, value, key, buffer, &result);
+        BSTScatterTableBase_Rehash_BGSInstancedQuestObjective(owner);
+        done = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData(owner, owner->field_20, value, key, buffer, &result);
     }
     return done;
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_PipboyQuestData_2
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData_2
 
 // @f4 0x142a920b0
 namespace ns_init_PipboyQuestData_ActiveKeySC {
@@ -3645,11 +3645,11 @@ void init_DEG_1_PipboyQuestData()
 // @f4 0x142a92400
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestData {
 extern unsigned char EmptyIdentifierSC_PipboyQuestData[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestData()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyQuestData, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyQuestData, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyQuestData
 

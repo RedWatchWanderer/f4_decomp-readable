@@ -327,11 +327,11 @@ size_t hkFindUniquePositionsUtil_getSizeInBytesFor(int count)
 
 // @f4 0x141ffc990
 namespace ns_hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor {
-void hkMapBase_ctor_hkMap(void*);
+void hkMapBase_ctor_uint64(void*);
 
 void* hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor(void* apArg1)
 {
-    hkMapBase_ctor_hkMap(apArg1);
+    hkMapBase_ctor_uint64(apArg1);
     return apArg1;
 }
 }   // namespace ns_hkPointerMap_unsigned_int_int_hkContainerHeapAllocator_ctor
@@ -386,24 +386,24 @@ template class hkArrayBase<hkFindUniquePositionsUtil::Entry>;
 
 // @f4 0x141ffca30
 namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve {
-struct HashSlot_141ff0bf0;
-struct HashTable_141ff0bf0;
+struct HashSlot;
+struct HashTable;
 
-struct HashSlot_141ffca30
+struct LocalHashSlot
 {
     uint32_t value;
 };
 
-struct HashTable_141ffca30
+struct LocalHashTable
 {
     int unk00;
     int unk04;
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141ff0bf0*,void*,HashTable_141ff0bf0*,int,int);
+void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlot_141ffca30* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(HashTable_141ffca30* table, HashSlot_141ffca30* slot, void* key, int capacity)
+LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
     const int count = table->count & 0x3FFFFFFF;
     if (count < capacity)
@@ -411,7 +411,7 @@ HashSlot_141ffca30* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(HashTabl
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141ff0bf0*)slot, key, (HashTable_141ff0bf0*)table, capacity, 8);
+        hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, capacity, 8);
     }
     else
     {
@@ -423,21 +423,21 @@ HashSlot_141ffca30* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(HashTabl
 
 // @f4 0x141ffcab0
 namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil {
-struct QwordArray_141ff0e30;
+struct QwordArray;
 
-struct QwordArray_141ffcab0 {
+struct LocalQwordArray {
     uint64_t* data;
     int32_t size;
     uint32_t flags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,QwordArray_141ff0e30*,uint32_t);
+void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(QwordArray_141ffcab0* array)
+uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(LocalQwordArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray_141ff0e30*)array, 8);
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
 
     uint64_t* slot = &array->data[array->size];
     array->size++;
@@ -456,7 +456,7 @@ struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
 extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct Alloc_141ffcba0 {
+struct LocalAlloc {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
 struct Elem {
@@ -477,12 +477,12 @@ public:
 
 // src: PC_PDB_2019 0x141ffcba0
 template <>
-hkResult hkArray<Elem, Alloc_141ffcba0>::reserve(int n) {
+hkResult hkArray<Elem, LocalAlloc>::reserve(int n) {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = 2 * cap;
         int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(Alloc_141ffcba0::get(), this, newCap, static_cast<int>(sizeof(Elem)));
+        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
     }
     return hkResult(0);
 }

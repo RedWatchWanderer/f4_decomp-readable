@@ -321,7 +321,7 @@ void init_DEG_90_BSBNetEnvironment()
 namespace ns_init_iBethesdaEntitlementsProductId {
 // src: placeholder name init_iBethesdaEntitlementsProductId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42390)
 
-extern SettingT<INISettingCollection> iBethesdaEntitlementsProductId_2;
+extern SettingT<INISettingCollection> iBethesdaEntitlementsProductId;
 extern void atexit_iBethesdaEntitlementsProductId();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -334,8 +334,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -346,13 +346,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&iBethesdaEntitlementsProductId_2);
+        IniSettingAccess::AddToCollection(&iBethesdaEntitlementsProductId);
     }
 };
 
 int init_iBethesdaEntitlementsProductId()
 {
-    reinterpret_cast<SettingInit &>(iBethesdaEntitlementsProductId_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(iBethesdaEntitlementsProductId).SettingInit::SettingInit();
     return atexit(atexit_iBethesdaEntitlementsProductId);
 }
 }   // namespace ns_init_iBethesdaEntitlementsProductId
@@ -361,7 +361,7 @@ int init_iBethesdaEntitlementsProductId()
 namespace ns_init_iBethesdaLoggingProductId {
 // src: placeholder name init_iBethesdaLoggingProductId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42400)
 
-extern SettingT<INISettingCollection> iBethesdaLoggingProductId_2;
+extern SettingT<INISettingCollection> iBethesdaLoggingProductId;
 extern void atexit_iBethesdaLoggingProductId();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -374,8 +374,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -386,13 +386,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&iBethesdaLoggingProductId_2);
+        IniSettingAccess::AddToCollection(&iBethesdaLoggingProductId);
     }
 };
 
 int init_iBethesdaLoggingProductId()
 {
-    reinterpret_cast<SettingInit &>(iBethesdaLoggingProductId_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(iBethesdaLoggingProductId).SettingInit::SettingInit();
     return atexit(atexit_iBethesdaLoggingProductId);
 }
 }   // namespace ns_init_iBethesdaLoggingProductId
@@ -414,8 +414,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -454,8 +454,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -481,7 +481,7 @@ int init_iEnableEventLogging()
 namespace ns_init_iEnableLogging {
 // src: placeholder name init_iEnableLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42550)
 
-extern SettingT<INISettingCollection> iEnableLogging_2;
+extern SettingT<INISettingCollection> iEnableLogging;
 extern void atexit_iEnableLogging();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -494,8 +494,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -506,13 +506,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&iEnableLogging_2);
+        IniSettingAccess::AddToCollection(&iEnableLogging);
     }
 };
 
 int init_iEnableLogging()
 {
-    reinterpret_cast<SettingInit &>(iEnableLogging_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(iEnableLogging).SettingInit::SettingInit();
     return atexit(atexit_iEnableLogging);
 }
 }   // namespace ns_init_iEnableLogging
@@ -521,7 +521,7 @@ int init_iEnableLogging()
 namespace ns_init_iIsLiveEventLogging {
 // src: placeholder name init_iIsLiveEventLogging (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b425c0)
 
-extern SettingT<INISettingCollection> iIsLiveEventLogging_2;
+extern SettingT<INISettingCollection> iIsLiveEventLogging;
 extern void atexit_iIsLiveEventLogging();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -534,8 +534,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -546,13 +546,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&iIsLiveEventLogging_2);
+        IniSettingAccess::AddToCollection(&iIsLiveEventLogging);
     }
 };
 
 int init_iIsLiveEventLogging()
 {
-    reinterpret_cast<SettingInit &>(iIsLiveEventLogging_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(iIsLiveEventLogging).SettingInit::SettingInit();
     return atexit(atexit_iIsLiveEventLogging);
 }
 }   // namespace ns_init_iIsLiveEventLogging
@@ -574,8 +574,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -614,8 +614,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -641,7 +641,7 @@ int init_sAccountsURL()
 namespace ns_init_sBethesdaBeamKey {
 // src: placeholder name init_sBethesdaBeamKey (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42710)
 
-extern SettingT<INISettingCollection> sBethesdaBeamKey_2;
+extern SettingT<INISettingCollection> sBethesdaBeamKey;
 extern void atexit_sBethesdaBeamKey();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -654,8 +654,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -666,13 +666,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&sBethesdaBeamKey_2);
+        IniSettingAccess::AddToCollection(&sBethesdaBeamKey);
     }
 };
 
 int init_sBethesdaBeamKey()
 {
-    reinterpret_cast<SettingInit &>(sBethesdaBeamKey_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(sBethesdaBeamKey).SettingInit::SettingInit();
     return atexit(atexit_sBethesdaBeamKey);
 }
 }   // namespace ns_init_sBethesdaBeamKey
@@ -681,7 +681,7 @@ int init_sBethesdaBeamKey()
 namespace ns_init_sBethesdaLoggingKey {
 // src: placeholder name init_sBethesdaLoggingKey (dynamic initializer for 'sBethesdaLoggingKey', PC_PDB_2019 0x142b42780)
 
-extern SettingT<INISettingCollection> sBethesdaLoggingKey_2;
+extern SettingT<INISettingCollection> sBethesdaLoggingKey;
 extern void atexit_sBethesdaLoggingKey();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -694,8 +694,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -706,13 +706,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&sBethesdaLoggingKey_2);
+        IniSettingAccess::AddToCollection(&sBethesdaLoggingKey);
     }
 };
 
 int init_sBethesdaLoggingKey()
 {
-    reinterpret_cast<SettingInit &>(sBethesdaLoggingKey_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(sBethesdaLoggingKey).SettingInit::SettingInit();
     return atexit(atexit_sBethesdaLoggingKey);
 }
 }   // namespace ns_init_sBethesdaLoggingKey
@@ -721,7 +721,7 @@ int init_sBethesdaLoggingKey()
 namespace ns_init_sBethesdaOAuthId {
 // src: placeholder name init_sBethesdaOAuthId (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b427f0)
 
-extern SettingT<INISettingCollection> sBethesdaOAuthId_2;
+extern SettingT<INISettingCollection> sBethesdaOAuthId;
 extern void atexit_sBethesdaOAuthId();
 
 struct IniSettingAccess : SettingT<INISettingCollection> {
@@ -734,8 +734,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -746,13 +746,13 @@ struct SettingInit : SettingLifetime {
     __forceinline SettingInit()
     {
         ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&sBethesdaOAuthId_2);
+        IniSettingAccess::AddToCollection(&sBethesdaOAuthId);
     }
 };
 
 int init_sBethesdaOAuthId()
 {
-    reinterpret_cast<SettingInit &>(sBethesdaOAuthId_2).SettingInit::SettingInit();
+    reinterpret_cast<SettingInit &>(sBethesdaOAuthId).SettingInit::SettingInit();
     return atexit(atexit_sBethesdaOAuthId);
 }
 }   // namespace ns_init_sBethesdaOAuthId
@@ -774,8 +774,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {
@@ -802,11 +802,11 @@ namespace ns_atexit_iBethesdaEntitlementsProductId {
 // `dynamic atexit destructor for 'iBethesdaEntitlementsProductId'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04750
 // The object (key "iBethesdaEntitlementsProductId:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> iBethesdaEntitlementsProductId_2;
+extern SettingT<INISettingCollection> iBethesdaEntitlementsProductId;
 
 void atexit_iBethesdaEntitlementsProductId()
 {
-    iBethesdaEntitlementsProductId_2.~SettingT<INISettingCollection>();
+    iBethesdaEntitlementsProductId.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_iBethesdaEntitlementsProductId
 
@@ -815,11 +815,11 @@ namespace ns_atexit_iBethesdaLoggingProductId {
 // `dynamic atexit destructor for 'iBethesdaLoggingProductId'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c047a0
 // The object (key "iBethesdaLoggingProductId:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> iBethesdaLoggingProductId_2;
+extern SettingT<INISettingCollection> iBethesdaLoggingProductId;
 
 void atexit_iBethesdaLoggingProductId()
 {
-    iBethesdaLoggingProductId_2.~SettingT<INISettingCollection>();
+    iBethesdaLoggingProductId.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_iBethesdaLoggingProductId
 
@@ -848,11 +848,11 @@ namespace ns_atexit_iEnableLogging {
 // `dynamic atexit destructor for 'iEnableLogging'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04890
 // The object (key "iEnableLogging:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> iEnableLogging_2;
+extern SettingT<INISettingCollection> iEnableLogging;
 
 void atexit_iEnableLogging()
 {
-    iEnableLogging_2.~SettingT<INISettingCollection>();
+    iEnableLogging.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_iEnableLogging
 
@@ -861,11 +861,11 @@ namespace ns_atexit_iIsLiveEventLogging {
 // `dynamic atexit destructor for 'iIsLiveEventLogging'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c048e0
 // The object (key "iIsLiveEventLogging:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> iIsLiveEventLogging_2;
+extern SettingT<INISettingCollection> iIsLiveEventLogging;
 
 void atexit_iIsLiveEventLogging()
 {
-    iIsLiveEventLogging_2.~SettingT<INISettingCollection>();
+    iIsLiveEventLogging.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_iIsLiveEventLogging
 
@@ -899,11 +899,11 @@ namespace ns_atexit_sBethesdaBeamKey {
 // `dynamic atexit destructor for 'sBethesdaBeamKey'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c049d0
 // The object (key "sBethesdaBeamKey:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sBethesdaBeamKey_2;
+extern SettingT<INISettingCollection> sBethesdaBeamKey;
 
 void atexit_sBethesdaBeamKey()
 {
-    sBethesdaBeamKey_2.~SettingT<INISettingCollection>();
+    sBethesdaBeamKey.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_sBethesdaBeamKey
 
@@ -912,11 +912,11 @@ namespace ns_atexit_sBethesdaLoggingKey {
 // `dynamic atexit destructor for 'sBethesdaLoggingKey'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04a20
 // The object (key "sBethesdaLoggingKey:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sBethesdaLoggingKey_2;
+extern SettingT<INISettingCollection> sBethesdaLoggingKey;
 
 void atexit_sBethesdaLoggingKey()
 {
-    sBethesdaLoggingKey_2.~SettingT<INISettingCollection>();
+    sBethesdaLoggingKey.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_sBethesdaLoggingKey
 
@@ -925,11 +925,11 @@ namespace ns_atexit_sBethesdaOAuthId {
 // `dynamic atexit destructor for 'sBethesdaOAuthId'' (BSModsManager.cpp)
 // src: PC_PDB_2019 0x142c04a70
 // The object (key "sBethesdaOAuthId:Bethesda.net") is not in the shared symbol map yet, so it is referenced by address.
-extern SettingT<INISettingCollection> sBethesdaOAuthId_2;
+extern SettingT<INISettingCollection> sBethesdaOAuthId;
 
 void atexit_sBethesdaOAuthId()
 {
-    sBethesdaOAuthId_2.~SettingT<INISettingCollection>();
+    sBethesdaOAuthId.~SettingT<INISettingCollection>();
 }
 }   // namespace ns_atexit_sBethesdaOAuthId
 

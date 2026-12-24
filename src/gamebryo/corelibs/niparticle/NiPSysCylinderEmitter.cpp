@@ -65,7 +65,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysCylinderEmitter
 {
 	char pad00[0x78];
@@ -177,7 +177,7 @@ void SaveBinary(NiPSysCylinderEmitterView* object, PairStream& stream)
 }   // namespace ns_NiPSysCylinderEmitter_SaveBinary
 
 // @f4 0x141c624b0
-namespace ns_NiPSysCylinderEmitter_ctor_NiPSysCylinderEmitter {
+namespace ns_NiPSysCylinderEmitter_ctor_char {
 class NiAVObject;
 
 struct NiColorA
@@ -190,7 +190,7 @@ struct NiColorA
 
 extern uint8_t NiPSysCylinderEmitter_vftable[];
 
-void NiPSysVolumeEmitter_ctor_NiPSysVolumeEmitter(void* object, char const* pcName, NiAVObject* pkEmitterObj,
+void NiPSysVolumeEmitter_ctor_char(void* object, char const* pcName, NiAVObject* pkEmitterObj,
     float fSpeed, float fSpeedVar, float fDeclination, float fDeclinationVar,
     float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor,
     float fInitialRadius, float fLifeSpan, float fLifeSpanVar, float fRadiusVar);
@@ -216,14 +216,14 @@ NiPSysCylinderEmitter::NiPSysCylinderEmitter(char const* pcName, NiAVObject* pkE
     float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius,
     float fLifeSpan, float fLifeSpanVar, float fRadiusVar)
 {
-    NiPSysVolumeEmitter_ctor_NiPSysVolumeEmitter(this, pcName, pkEmitterObj, fSpeed, fSpeedVar, fDeclination,
+    NiPSysVolumeEmitter_ctor_char(this, pcName, pkEmitterObj, fSpeed, fSpeedVar, fDeclination,
         fDeclinationVar, fPlanarAngle, fPlanarAngleVar, kInitialColor,
         fInitialRadius, fLifeSpan, fLifeSpanVar, fRadiusVar);
     *(void**)this = NiPSysCylinderEmitter_vftable;
     m_fEmitterRadius = fEmitterRadius;
     m_fEmitterHeight = fEmitterHeight;
 }
-}   // namespace ns_NiPSysCylinderEmitter_ctor_NiPSysCylinderEmitter
+}   // namespace ns_NiPSysCylinderEmitter_ctor_char
 
 // @f4 0x141c625b0
 namespace ns_NiPSysCylinderEmitter_ProcessClone {
@@ -237,9 +237,9 @@ void NiPSysCylinderEmitter_ProcessClone(void)
 }   // namespace ns_NiPSysCylinderEmitter_ProcessClone
 
 // @f4 0x141c625c0
-namespace ns_NiPSysCylinderEmitter_ctor_void {
+namespace ns_NiPSysCylinderEmitter_ctor {
 // The base class constructor.  src: traced callee
-extern "C" void NiPSysVolumeEmitter_ctor_void(void* self);
+extern "C" void NiPSysVolumeEmitter_ctor(void* self);
 
 // The derived class vtable.  src: RTTI (??_7NiPSysCylinderEmitter@@6B@)
 extern "C" char NiPSysCylinderEmitter_vftable[];
@@ -260,7 +260,7 @@ struct NiPSysCylinderEmitter {
 // Constructs the cylinder emitter.  src: RTTI (NiPSysCylinderEmitter)
 NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 {
-    NiPSysVolumeEmitter_ctor_void(self);
+    NiPSysVolumeEmitter_ctor(self);
 
     self->m_pVtable = NiPSysCylinderEmitter_vftable;
     self->m_kShape78.m_fRadius = 0.0f;
@@ -268,7 +268,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter_ctor(NiPSysCylinderEmitter* self)
 
     return self;
 }
-}   // namespace ns_NiPSysCylinderEmitter_ctor_void
+}   // namespace ns_NiPSysCylinderEmitter_ctor
 
 // @f4 0x141c627f0
 namespace ns_CreateNS_NiPSysCylinderEmitter_Create {

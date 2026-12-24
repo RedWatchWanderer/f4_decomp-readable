@@ -16,7 +16,7 @@ namespace ns_StartMenuBase_InitialGetBlacklistCallback {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 
-extern void BSFixedString_ctor_BSFixedString(BSFixedString *, const BSFixedString *);
+extern void BSFixedString_ctor_2(BSFixedString *, const BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 extern const char *BSFixedString_QString(const BSFixedString *);
 inline bool operator==(const BSFixedString &lhs, const BSFixedString &rhs) { return lhs.pData == rhs.pData; }
@@ -28,7 +28,7 @@ template <> struct ArrayElement<BSFixedString> {
   static void Destroy(BSFixedString *item) { BSFixedString_dtor(item); }
   static void Construct(BSFixedString *item, const BSFixedString &value) {
     if (item)
-      BSFixedString_ctor_BSFixedString(item, &value);
+      BSFixedString_ctor_2(item, &value);
   }
 };
 class DynamicMemoryManagementPol;
@@ -132,7 +132,7 @@ class TESDataHandler {
 public:
   TESFile *GetListFile(const char *);
 };
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const char *sModsDownloadDirectory_uValue_str;
 namespace PluginsFile {
 void CollectFiles(BSTArray<BSFixedString> &, bool);
@@ -156,7 +156,7 @@ public:
 } // namespace ModManager
 
 class MessageMenuManager;
-extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 enum WARNING_TYPES { ChangedModsWarning = 20 };
 class MessageMenuManager {
 public:
@@ -199,7 +199,7 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
     ModManager_BlacklistedPluginFiles.AddUnique(name);
   PluginsFile::CollectFiles(filenameA, false);
   for (const auto &name : filenameA) {
-    TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     TESFile *file = handler->GetListFile(BSFixedString_QString(&name));
     for (const auto &disabled : pluginToDisableA) {
       if (!_stricmp(BSFixedString_QString(&name), BSFixedString_QString(&disabled)) && file && file->GetChecked()) {
@@ -213,7 +213,7 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
   if (changed) {
     PluginsFile::WriteOut(pluginsToWriteA);
     IMessageBoxCallback *callback = new ModManager::ModsChanged_ConfirmResetCallback;
-    BSTSingletonSDMBase_pinstanceS_39->CreateOKMessage("", "$ChangedMods_ConfirmReset", callback, ChangedModsWarning, false);
+    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", "$ChangedMods_ConfirmReset", callback, ChangedModsWarning, false);
   }
 }
 }   // namespace ns_StartMenuBase_InitialGetBlacklistCallback
@@ -223,7 +223,7 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
 // @f4 0x140b74330
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_lambda_9caea990_operator_call {
+namespace ns_MainMenu_ModManager_lambda_9caea990_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 namespace Scaleform {
@@ -362,7 +362,7 @@ struct ManifestSearch {
   ManifestName &manifestName;
 };
 // src: PC_PDB_2019 0x140b74330
-unsigned lambda_9caea990_operator_call(ManifestSearch *search, const char *apFilePath) throw() {
+unsigned MainMenu_ModManager_lambda_9caea990_operator_call(ManifestSearch *search, const char *apFilePath) throw() {
   const char *name = strrchr(apFilePath, '/') + 1;
   const char *suffix = strrchr(apFilePath, '-');
   const char *extension = strrchr(apFilePath, '.');
@@ -390,6 +390,6 @@ unsigned lambda_9caea990_operator_call(ManifestSearch *search, const char *apFil
   }
   return !search->found;
 }
-}   // namespace ns_lambda_9caea990_operator_call
+}   // namespace ns_MainMenu_ModManager_lambda_9caea990_operator_call
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

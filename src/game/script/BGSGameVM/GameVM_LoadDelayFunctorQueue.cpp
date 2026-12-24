@@ -4,11 +4,11 @@
 
 class GameVM;
 struct BSFixedString;
-void BSFixedString_ctor_void(BSFixedString *);
+void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 struct BSFixedString {
   const char *entry;
-  BSFixedString() { BSFixedString_ctor_void(this); }
+  BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
 

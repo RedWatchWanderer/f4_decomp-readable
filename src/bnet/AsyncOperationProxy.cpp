@@ -8,7 +8,7 @@
 #include <windows.h>
 
 // @f4 0x1425ada40
-namespace ns_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy {
+namespace ns_bnet_AsyncOperationProxy_ctor {
 struct TargetObject {
     uint64_t unk00;
     uint64_t unk08;
@@ -20,15 +20,15 @@ extern "C" {
     void bnet_impl_Observer_ctor(TargetObject* self);
 }
 
-TargetObject* bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(TargetObject* self, TargetObject* source) {
+TargetObject* bnet_AsyncOperationProxy_ctor(TargetObject* self, TargetObject* source) {
     bnet_impl_Observer_ctor(self);
     self->unk18 = source->unk18;
     return self;
 }
-}   // namespace ns_bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy
+}   // namespace ns_bnet_AsyncOperationProxy_ctor
 
 // @f4 0x1425ada70
-namespace ns_bnet_AsyncOperationProxy_ctor {
+namespace ns_bnet_AsyncOperationProxy_ctor_Observable {
 // src: reasoned name 0x1425ada70 (no symbol or RTTI names it)
 // Binds a handle to its source: the handle shares the source's reference-counted block, takes a reference on it,
 // and caches the data of the locked source.
@@ -107,19 +107,19 @@ Handle::Handle(Source* apSource)
     : HandleBase(this, apSource), pValue(apSource ? bnet_impl_Observer_Get().pSource->pData : 0)
 {
 }
-}   // namespace ns_bnet_AsyncOperationProxy_ctor
+}   // namespace ns_bnet_AsyncOperationProxy_ctor_Observable
 
 // @f4 0x1425adae0
-namespace ns_bnet_AsyncOperationProxy_ctor_void {
+namespace ns_bnet_AsyncOperationProxy_ctor_2 {
 struct Ptr
 {
     Ptr() throw() : p(0) {}
     void* p;
 };
 
-struct Obj_bnet_AsyncOperationProxy_ctor_void
+struct Obj_bnet_AsyncOperationProxy_ctor_2
 {
-    Obj_bnet_AsyncOperationProxy_ctor_void() throw();
+    Obj_bnet_AsyncOperationProxy_ctor_2() throw();
 
     Ptr a;    // 0x00
     uint64_t pad;       // 0x08
@@ -127,10 +127,10 @@ struct Obj_bnet_AsyncOperationProxy_ctor_void
     int64_t c;          // 0x18
 };
 
-Obj_bnet_AsyncOperationProxy_ctor_void::Obj_bnet_AsyncOperationProxy_ctor_void() throw() : c(-1)
+Obj_bnet_AsyncOperationProxy_ctor_2::Obj_bnet_AsyncOperationProxy_ctor_2() throw() : c(-1)
 {
 }
-}   // namespace ns_bnet_AsyncOperationProxy_ctor_void
+}   // namespace ns_bnet_AsyncOperationProxy_ctor_2
 
 // @f4 0x1425adbc0
 namespace ns_bnet_AsyncOperationProxy_operator_assign {

@@ -191,7 +191,7 @@ public:
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;           // the player
 extern PlayerCharacter* pPlayer_2;           // the player character singleton
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;              // the player camera
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;              // the player camera
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;    // the invalid actor handle
 
 // The handle of an actor; one that is already being destroyed (no handle references left) gets the invalid handle.
@@ -268,13 +268,13 @@ void WeaponHandlerHelper::WeaponSheatheHandler(Actor& arActor)
         if (&arActor == TESObjectREFR_pPlayerRefr)
             pPlayer_2->EnableTorchLight();
     }
-    if (GetActorHandle(arActor) == BSTSingletonSDMBase_pinstanceS_6->hCameraTarget || arActor.IsOnMount())
-        BSTSingletonSDMBase_pinstanceS_6->ProcessWeaponDrawnChange(false);
+    if (GetActorHandle(arActor) == BSTSingletonSDMBase_pinstanceS_PlayerCamera->hCameraTarget || arActor.IsOnMount())
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->ProcessWeaponDrawnChange(false);
 }
 }   // namespace ns_WeaponHandlerHelper_WeaponSheatheHandler
 
 // @f4 0x140d6ed80
-namespace ns_Actor_ctor_Actor {
+namespace ns_Actor_ctor_BSTSmartPointer {
 extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
@@ -614,7 +614,7 @@ Actor::Actor(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> as
     , RadsModifiers() {
     ConstructorInitialize(abAddToProcessList);
 }
-}   // namespace ns_Actor_ctor_Actor
+}   // namespace ns_Actor_ctor_BSTSmartPointer
 
 // @f4 0x140d6fa70
 namespace ns_Actor_Set3D {
@@ -711,7 +711,7 @@ public:
 	void RemoveReference(ActorHandle aHandle, PROCESS_TYPE aeType);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 class AIProcess
 {
@@ -758,7 +758,7 @@ struct MiscSettingsT
 	uint8_t unk00[0x360];
 	uint32_t uiFlags;
 };
-extern MiscSettingsT* pSaveLoadGame_2;
+extern MiscSettingsT* pSaveLoadGame;
 
 inline bool IsBitSet(uint32_t auiFlags, int aiBit) { return ((auiFlags >> aiBit) & 1) != 0; }
 
@@ -1098,7 +1098,7 @@ void Actor::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 	if (!apObject)
 	{
 		if (GetEditorDead())
-			BSTSingletonSDMBase_pinstanceS_15->RemoveReference(GetHandle(), HIGH);
+			BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(GetHandle(), HIGH);
 
 		if (bHad3D)
 		{
@@ -1108,7 +1108,7 @@ void Actor::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 					pMagicCastersA[i]->ClearMagicNode();
 			}
 
-			if (!IsBitSet(pSaveLoadGame_2->uiFlags, 1))
+			if (!IsBitSet(pSaveLoadGame->uiFlags, 1))
 				ClearAnimationStates();
 			ClearCached3DData();
 
@@ -1244,11 +1244,11 @@ namespace {
         uint32_t unk58;
     };
 
-    extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments(GraphObject* manager, ChangeMotionFunctor* functor);
-    extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor(GraphObject* manager, BoneConstraintFunctor* functor);
-    extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(GraphObject* manager, RagdollFunctor* functor);
+    extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(GraphObject* manager, ChangeMotionFunctor* functor);
+    extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(GraphObject* manager, BoneConstraintFunctor* functor);
+    extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(GraphObject* manager, RagdollFunctor* functor);
     extern "C" DefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    extern "C" void BSFixedString_ctor_void(BSFixedString* str);
+    extern "C" void BSFixedString_ctor(BSFixedString* str);
     extern "C" void BSFixedString_dtor(BSFixedString* str);
     extern "C" void ActionInput_ctor(ActionData* action, uint32_t priority, Actor* actor,
                        void* actionObject, void* target, ActionInputData data);
@@ -1270,7 +1270,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
         GraphHandle motionGraph;
         motionGraph.object = 0;
         if (actor->graphManager.getGraph(motionGraph))
-            BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments(motionGraph.object, &motionFunctor);
+            BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(motionGraph.object, &motionFunctor);
     }
 
     if (data.unlockBones != 0)
@@ -1280,7 +1280,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
         GraphHandle boneGraph;
         boneGraph.object = 0;
         if (actor->graphManager.getGraph(boneGraph))
-            BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetUnlockedBoneConstraintsEnabledFunctor(boneGraph.object, &boneFunctor);
+            BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(boneGraph.object, &boneFunctor);
     }
 
     DefaultObjectManager* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -1289,8 +1289,8 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
     ActionData action;
     ActionInputData* pInput = &inputData;
     ActionInput_ctor(&action, 2, actor, defaults->action, data.target, *pInput);
-    BSFixedString_ctor_void(&action.firstString);
-    BSFixedString_ctor_void(&action.secondString);
+    BSFixedString_ctor(&action.firstString);
+    BSFixedString_ctor(&action.secondString);
     action.unk40 = _mm_castps_si128(_mm_setzero_ps());
     action.vtable = &TESActionData_vftable;
     action.unk38 = 0;
@@ -1307,7 +1307,7 @@ void Actor_RagdollInstant(Actor* actor, const RagdollInstantData& data)
         GraphHandle ragdollGraph;
         ragdollGraph.object = 0;
         if (actor->graphManager.getGraph(ragdollGraph))
-            BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(ragdollGraph.object, &ragdollFunctor);
+            BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(ragdollGraph.object, &ragdollFunctor);
     }
     action.vtable = &BGSActionData_vftable;
     BSFixedString_dtor(&action.secondString);
@@ -1426,7 +1426,7 @@ public:
     IDLE_ANIM_ROOT* GetIdleAnimRoot(const char* name) const;
 };
 
-extern "C" TESIdleManager* BSTSingletonSDMBase_pinstanceS_30;
+extern "C" TESIdleManager* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
 
 class Actor {
 public:
@@ -1450,7 +1450,7 @@ bool Actor::CanUseIdle(TESIdleForm* idle) const
 {
     IdleRoots roots;
     const SEX sex = baseNPC->GetSex();
-    const IDLE_ANIM_ROOT* raceRoot = BSTSingletonSDMBase_pinstanceS_30->GetIdleAnimRoot(GetRace()->idleRootNames[sex].QString());
+    const IDLE_ANIM_ROOT* raceRoot = BSTSingletonSDMBase_pinstanceS_TESIdleManager->GetIdleAnimRoot(GetRace()->idleRootNames[sex].QString());
     if (idle) {
         if (raceRoot && idle->rootName == raceRoot->name)
             return true;
@@ -1567,11 +1567,11 @@ struct Unknown_Ref {
     Unknown_Data* data;
 };
 
-class Unknown140d744b0;
+class Unknown;
 
 // What the visit at 0x140dd6f10 hands to its callback.
 struct Unknown_Context {
-    Unknown140d744b0* owner;
+    Unknown* owner;
     Unknown_Ref* first;
     Unknown_Ref* second;
 };
@@ -1580,11 +1580,11 @@ struct Unknown_Visitor {
     Unknown_Context* context;
 };
 
-class Unknown140dd6f10;
-void AIProcess_ForEachEquippedItem_lambda_345806c1(Unknown140dd6f10* target, uint8_t kind, Unknown_Visitor* visitor);
+class LocalUnknown;
+void AIProcess_ForEachEquippedItem_lambda_345806c1(LocalUnknown* target, uint8_t kind, Unknown_Visitor* visitor);
 
 // The owner; the class is not identified yet.
-class Unknown140d744b0 {
+class Unknown {
 public:
     virtual void Unk000();
     virtual void Unk008();
@@ -1885,13 +1885,13 @@ public:
     uint64_t unk2e8;
     uint64_t unk2f0;
     uint64_t unk2f8;
-    Unknown140dd6f10* unk300;
+    LocalUnknown* unk300;
 
     void Actor_UpdateWeaponState();
 };
 
 // Notifies itself of states 1 and 4, then visits the object at 0x300 with both of its references.
-void Unknown140d744b0::Actor_UpdateWeaponState()
+void Unknown::Actor_UpdateWeaponState()
 {
     uint32_t state = (unk134 >> 1) & 7;
     if (state == 1 || state == 4) {
@@ -1951,7 +1951,7 @@ public:
 };
 
 extern TES* tes_2;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class TESNPC {
 public:
@@ -2069,7 +2069,7 @@ void Actor::RemoveFarSkinObject() {
         }
         currentProcess->SetFarGeometry(false);
         if (farSkin && Get3D()) {
-            ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_14;
+            ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
             IO_TASK_PRIORITY priority = tes_2->GetCellPriority(parentCell, nullptr);
             loader->QueueReference(this, priority, true);
             currentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(kResetModel | kResetSkin));
@@ -2785,8 +2785,8 @@ public:
     unsigned int iLastSeenTime;
 };
 
-extern BGSSaveLoadGame* pSaveLoadGame_2;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern BGSSaveLoadGame* pSaveLoadGame;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
 inline BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > Actor::GetHandle()
@@ -2815,13 +2815,13 @@ void Actor::HandleActorReset(bool abForce)
     if (bReset || bRecalced)
     {
 
-        pSaveLoadGame_2->ClearSubBuffersForForm(this);
+        pSaveLoadGame->ClearSubBuffersForForm(this);
         spExtraList->RemoveSavedAnimation();
         spExtraList->RemoveSavedHavokData();
         if (!pCurrentProcess)
         {
             pCurrentProcess = new AIProcess;
-            BSTSingletonSDMBase_pinstanceS_15->AddReference(GetHandle(), PROCESS_TYPE_LOW);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(GetHandle(), PROCESS_TYPE_LOW);
         }
 
         if (GetEditorDead())
@@ -3182,11 +3182,11 @@ bool Actor::GetIgnoreCrime(PackageNS::CRIME_TYPE aeType, Actor *apCriminal,
 
 // @f4 0x140d759f0
 namespace ns_Actor_RemoveCharController {
-extern __declspec(thread) uint32_t etMemContextS_2;  // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;  // thread memory context
 
 struct ScopedMemoryContext {
-  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+  ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
   uint32_t saved;
 };
@@ -3281,7 +3281,7 @@ public:
 
 class Actor;
 
-extern hknpCharacterState::hknpCharacterStateType GetCCWantState_Actor(const Actor &arActor);  // GetCCWantState
+extern hknpCharacterState::hknpCharacterStateType GetCCWantState(const Actor &arActor);  // GetCCWantState
 extern void BSTEventSource_bhkCharacterStateChangeEvent_Notify(void *self, const bhkCharacterStateChangeEvent &arEvent);  // BSTEventSource<bhkCharacterStateChangeEvent>::Notify
 extern void BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(void *self, void *pSink);  // BSTEventSource<bhkCharacterMoveFinishEvent>::UnregisterSink
 extern void BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(void *self, void *pSink);  // BSTEventSource<bhkCharacterStateChangeEvent>::UnregisterSink
@@ -3316,7 +3316,7 @@ bool Actor::RemoveCharController() {
         pSceneObject->SetCollisionObject(0);
       pController->SetSceneGraphObject(0);
       hknpCharacterState::hknpCharacterStateType eFromState = pController->Context.getState();
-      hknpCharacterState::hknpCharacterStateType eToState = GetCCWantState_Actor(*this);
+      hknpCharacterState::hknpCharacterStateType eToState = GetCCWantState(*this);
       if (eFromState != eToState) {
         bhkCharacterStateChangeEvent stateChange;
         stateChange.eFromState = eFromState;
@@ -4065,7 +4065,7 @@ public:
     void AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> ahActor);
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 (Actor)
 class Actor : public TESObjectREFR
@@ -4120,7 +4120,7 @@ bool Actor::InitializeChairBedQuickAnim(TESObjectREFR& arFurniture, unsigned int
                     }
                 }
                 if (abQueueQuickPosition)
-                    BSTSingletonSDMBase_pinstanceS_15->AddActorToInitAnimPositionQueue(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(this));
+                    BSTSingletonSDMBase_pinstanceS_ProcessLists->AddActorToInitAnimPositionQueue(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(this));
             }
         }
         if (!bResult)
@@ -4323,7 +4323,7 @@ namespace ns_Actor_StartFurnitureScaleAnim {
 
 class NiRTTI;
 extern const NiRTTI BSSimpleScaleController_ms_RTTI;
-extern const float fCellAppTime_2;
+extern const float fCellAppTime;
 extern const float fFurnitureScaleAnimDurationPlayer_uValue_str;
 extern const float fFurnitureScaleAnimDurationNPC_uValue_str;
 
@@ -4421,9 +4421,9 @@ void Actor::StartFurnitureScaleAnim(float afTargetScale)
     }
     pCtrl->fStartScale = Get3D()->scale;
     pCtrl->fEndScale = afTargetScale;
-    pCtrl->m_fLoKeyTime = fCellAppTime_2;
-    pCtrl->fEndTime = fCellAppTime_2 + (this == pPlayer_2 ? fFurnitureScaleAnimDurationPlayer_uValue_str : fFurnitureScaleAnimDurationNPC_uValue_str);
-    pCtrl->Start(fCellAppTime_2);
+    pCtrl->m_fLoKeyTime = fCellAppTime;
+    pCtrl->fEndTime = fCellAppTime + (this == pPlayer_2 ? fFurnitureScaleAnimDurationPlayer_uValue_str : fFurnitureScaleAnimDurationNPC_uValue_str);
+    pCtrl->Start(fCellAppTime);
 }
 }   // namespace ns_Actor_StartFurnitureScaleAnim
 #pragma pop_macro("VPAD10")
@@ -4665,18 +4665,18 @@ public:
 };
 
 extern Actor* pPlayer_2;
-extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_58;
+extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern bool bBackgroundLoadLipFiles_uValue_str;
 
 class ScopedMemoryContext {
     uint32_t savedContext;
 
 public:
-    explicit ScopedMemoryContext(uint32_t context) : savedContext(etMemContextS_2)
+    explicit ScopedMemoryContext(uint32_t context) : savedContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = savedContext; }
+    ~ScopedMemoryContext() { etMemContextS = savedContext; }
 };
 
 inline BSPointerHandle<Actor> GetActorHandle(Actor* actor)
@@ -4729,7 +4729,7 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* topicInfo, bool playerActivated)
                     activeScene->EvaluateOutsideActorAction(this, kGreeting, false);
 
                 if (proximityGreeting) {
-                    const ResolvedReference pickedReference(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef().GetNativeHandle());
+                    const ResolvedReference pickedReference(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef().GetNativeHandle());
                     if (pickedReference.pointer != this && pPlayer_2->GetCurrentScene())
                         pPlayer_2->GetCurrentScene();
                 }
@@ -5134,14 +5134,14 @@ public:
     bool IsReferenceInSynchronizedScene(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
 };
 
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 
 inline BGSSynchronizedAnimationManager* BGSSynchronizedAnimationManager::GetSingleton()
 {
-    return BSTSingletonSDMBase_pinstanceS_73;
+    return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 }
 // ManualGraphChange.
-extern BSFixedString ManualGraphChange_Actor;
+extern BSFixedString ManualGraphChange;
 
 // AnimationSystemUtils::GetDefaultObjectForAction (archetype change).
 BGSAction* AnimationSystemUtils_GetDefaultObjectForActionChangeAnimFlavor();
@@ -5176,7 +5176,7 @@ void Actor::HandleDefaultAnimationsSwitch()
         pCurrentProcess->ClearUnusedDefaultAnimationSet(*this);
         bool bManualChange = false;
         if (kActorState.GetWeaponState() < WEAPON_STATE_DRAWN && !kActorState.nInteractingState && !ShouldBeRagdolled() &&
-            !BGSSynchronizedAnimationManager::GetSingleton()->IsReferenceInSynchronizedScene(GetHandle()) && !(GetGraphVariableImpl(ManualGraphChange_Actor, bManualChange) && bManualChange))
+            !BGSSynchronizedAnimationManager::GetSingleton()->IsReferenceInSynchronizedScene(GetHandle()) && !(GetGraphVariableImpl(ManualGraphChange, bManualChange) && bManualChange))
         {
             ArchetypePendingChangeType eChangeType = pCurrentProcess->GetArchetypeChangeType();
             if (eChangeType != ARCHETYPE_CHANGE_NONE)
@@ -5248,7 +5248,7 @@ extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern void ExtraAnimGraphPreload_ReloadWeaponGraph(void* e, ObjD7eb20* self);
 
 // src: PC_PDB_2019 0x140d7eb20
-void fn_140d7eb20(ObjD7eb20* self, uint8_t flag) {
+void LocalFn(ObjD7eb20* self, uint8_t flag) {
     if (!self->ptr300 || !IAnimationGraphManagerHolder_HasAnimationGraphManager(self->sub48)) {
         return;
     }
@@ -5899,13 +5899,13 @@ bool HasOptionalByteAt8Offset4B8(const unsigned char* const*);
 extern "C" float Calendar_GetHour(Calendar*);
 extern "C" unsigned* AIProcess_GetTarget(AIProcess*, unsigned*);
 extern "C" void AIProcess_SetNumberOfItemsActivated(AIProcess*, int);
-extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess*);
+extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern __declspec(thread) Actor* TESObjectREFR_pBackgroundLoadingRef;
 
 static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "reference count layout");
@@ -5948,7 +5948,7 @@ void Actor::EvaluatePackage(bool immediate, bool resetAI)
         packageFlags.QueueEvaluation(resetAI);
         if (!currentProcess)
             return;
-        return currentProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - 1.0f, false);
+        return currentProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, false);
     }
 
     if (stateFlags.IsPackageEvaluationDeferred()) {
@@ -5975,7 +5975,7 @@ void Actor::EvaluatePackage(bool immediate, bool resetAI)
             TESPackage* activePackage = currentProcess->currentPackage;
             if (activePackage && activePackage->GetUnlockDoorsAtEnd()) {
                 const float radius = 5000.0f;
-                BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(parentCell, position, radius, position, radius,
+                BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(parentCell, position, radius, position, radius,
                                                            AIProcessUtils::UnLockDoorsatLocation,
                                                            reinterpret_cast<__int64>(this));
             }
@@ -6019,7 +6019,7 @@ void Actor::EvaluatePackage(bool immediate, bool resetAI)
         }
 
         if (currentProcess && currentProcess->GetProcessLevel() != kHighProcess) {
-            const float time = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+            const float time = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
             currentProcess->SetLastTimeProcessed(time - 1.0f, false);
         }
         if (currentProcess && currentProcess->currentPackage && currentProcess->currentPackage->target) {
@@ -6031,7 +6031,7 @@ void Actor::EvaluatePackage(bool immediate, bool resetAI)
             return;
         if (!currentProcess)
             goto clearSandbox;
-        TESPackage* activePackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(currentProcess);
+        TESPackage* activePackage = AIProcess_GetPackageThatIsRunning_2(currentProcess);
         if ((activePackage && activePackage->packageType == preservedPackageType) ||
             (currentProcess->currentPackage && currentProcess->currentPackage->IsInterruptPackage()))
             goto clearSandbox;
@@ -6040,7 +6040,7 @@ void Actor::EvaluatePackage(bool immediate, bool resetAI)
         if (!currentProcess->CheckforNewPackage(this, true))
             currentProcess->SetProcedureEvalTimer(0.0f);
         if (GetProcessLevel() != kHighProcess) {
-            const float time = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+            const float time = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
             currentProcess->SetLastTimeProcessed(time - 1.0f, false);
         }
     }
@@ -6054,7 +6054,7 @@ clearSandbox:
 
 // @f4 0x140d80050
 namespace ns_Actor_InitiateUseWeaponPackage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_ACTOR = 0x6d };
 
@@ -6063,10 +6063,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -6471,11 +6471,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -7102,7 +7102,7 @@ void Actor::InitiateAggroRadiusGuardPackage(BSPointerHandle<Actor> ahActorToWarn
 
 // @f4 0x140d806e0
 namespace ns_Actor_InitiateImmediateWarningGuardPackage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_AI = 0x6d };
 
@@ -7111,10 +7111,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext, bool abForce, const char* apFile, int aiLine)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -7691,13 +7691,13 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
 
 // @f4 0x140d80b30
 namespace ns_Actor_InitiateSurfacePackage {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 void* TESPackage_CreatePackage(int packType);
 void TESPackage_SetPackType(void* package, int packType);
 void TESPackage_SetPackageLocation(void* package, void* location);
 void TESPackage_CalculateProcedureType(void* package, void* unused);
-void PackageLocation_ctor_void(void* location);
+void PackageLocation_ctor(void* location);
 void PackageLocation_dtor(void* location);
 void PackageLocation_SetLocReference(void* location, void* actor);
 void* Actor_GetCurrentActorMover(void* actor);
@@ -7715,8 +7715,8 @@ struct ActorVTable {
 
 struct ActionScope {
     int previous;
-    ActionScope(int value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ActionScope() { etMemContextS_2 = previous; }
+    ActionScope(int value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ActionScope() { etMemContextS = previous; }
 };
 
 struct Actor {
@@ -7730,7 +7730,7 @@ void Actor::InitiateSurfacePackage()
     TESPackage_SetPackType(package, 0x1d);
     ((TESPackage*)package)->iPackFlags |= 6;
     char loc[0x20];
-    PackageLocation_ctor_void(loc);
+    PackageLocation_ctor(loc);
     PackageLocation_SetLocReference(loc, this);
     TESPackage_SetPackageLocation(package, loc);
     TESPackage_CalculateProcedureType(package, nullptr);
@@ -7755,10 +7755,10 @@ class AutoMemContext {
 public:
     AutoMemContext(MEM_CONTEXT context, bool, const char*, int)
     {
-        previousContext = etMemContextS_2;
-        etMemContextS_2 = context;
+        previousContext = etMemContextS;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+    ~AutoMemContext() { etMemContextS = previousContext; }
 
 private:
     uint32_t previousContext;
@@ -7871,7 +7871,7 @@ bool Actor::InitiateAvoidPackage(TESObjectREFR* obstacle, float waitTime)
 
 // @f4 0x140d80dc0
 namespace ns_Actor_InitiateBumpReactionPackage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_ACTOR = 0x6d };
 
@@ -7880,10 +7880,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -7905,10 +7905,10 @@ enum PLAYER_ACTION { PLAYER_ACTION_NONE = 0 };
 class PackageTarget
 {
 public:
-    PackageTarget() { PackageTarget_ctor_void(); }
+    PackageTarget() { PackageTarget_ctor(); }
     ~PackageTarget();
 
-    void PackageTarget_ctor_void();
+    void PackageTarget_ctor();
     void SetTargType(PACK_TARG_TYPE aeType);
     void SetTargReference(TESObjectREFR* apRef);
 
@@ -7966,7 +7966,7 @@ public:
     TESTopicInfo* GetRunningQuestTopicInfo(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apSpeaker, TESObjectREFR* apTarget, TESTopic* apTopic, BGSDialogueBranch* apBranch, BGSKeyword* apKeyword);
 };
 
-extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_19;
+extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 class IMovementState
 {
@@ -8296,7 +8296,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* apRef, bool abBigBump, bo
                 pCurrentProcess->SetPickNewIdle(true);
                 pCurrentProcess->SetupSpecialIdle(*this, DEFAULT_OBJECT_BUMP_IDLE, 0, true, 0);
             }
-            if (!abWorkBench && BSTSingletonSDMBase_pinstanceS_19->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_BUMP, this, apRef, 0, 0, 0)) {
+            if (!abWorkBench && BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_BUMP, this, apRef, 0, 0, 0)) {
                 Slot097(false);
                 pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_BUMP, apRef, 0, false, false, false, false);
             }
@@ -8308,7 +8308,7 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* apRef, bool abBigBump, bo
 
 // @f4 0x140d81060
 namespace ns_Actor_InitiateMovementBlockedPackage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_ACTOR = 0x6d };
 
@@ -8317,10 +8317,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -8378,7 +8378,7 @@ public:
     bool ProcessGreet(Actor* apSpeaker, DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apTarget, BGSDialogueBranch* apBranch, bool abForceSub, bool abComplete, bool abCheckTopics, bool abForce);
     void SetCommandType(COMMAND_TYPE aeType);
     bool IsRunningRunOnce() const;
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2();
+    TESPackage* AIProcess_GetPackageThatIsRunning_2();
 
     char pad00[0x20];
     TESPackage* pCurrentPackage;
@@ -8698,7 +8698,7 @@ void Actor::InitiateMovementBlockedPackage()
                 return;
             if (currentProcess)
             {
-                TESPackage* pRunning = currentProcess->AIProcess_GetPackageThatIsRunning_AIProcess_2();
+                TESPackage* pRunning = currentProcess->AIProcess_GetPackageThatIsRunning_2();
                 if (pRunning && pRunning->cPackageType == PTYPE_COMMAND)
                     return;
             }
@@ -8724,13 +8724,13 @@ void Actor::InitiateMovementBlockedPackage()
 // @f4 0x140d812f0
 namespace ns_Actor_InitiateLandingPackage {
 // The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -9150,12 +9150,12 @@ class Actor;
 class PackageLocation;
 
 enum MEM_CONTEXT { kActorPackageMemory = 0x6d };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 private:
     MEM_CONTEXT previous;
 };
@@ -9298,12 +9298,12 @@ class IPackageDataAIWorldLocationHandle;
 class TESCustomPackageData;
 class TESPackage;
 
-extern "C" __declspec(thread) unsigned int etMemContextS_2;
+extern "C" __declspec(thread) unsigned int etMemContextS;
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(unsigned int context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+    explicit ScopedMemoryContext(unsigned int context) : previous(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = previous; }
 
 private:
     unsigned int previous;
@@ -9407,13 +9407,13 @@ class TESCustomPackageData;
 class HandleManager;
 class TESCombatStyle;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 class MemoryContext {
 public:
-    explicit MemoryContext(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -9582,7 +9582,7 @@ TESPackage* Actor::InitiateEscortFollowerPackage(Actor& escorted, const IPackage
 namespace ns_Actor_InitiateDeadReaction {
 extern float fCheckDeadBodyTimer_uValue_str;
 extern uint32_t BGSDiscoverDeadBodyEvent_uiIndex;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 uint8_t * BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 uint8_t * TESObjectCELL_GetLocation(uint8_t *);
 uint8_t * TESObjectREFR_GetHandle(uint8_t *, uint8_t *);
@@ -9594,15 +9594,15 @@ void TESPackage_SetIsCreated(uint8_t *, bool);
 void TESPackage_SetPackageLocation(uint8_t *, uint8_t *);
 void TESPackage_SetPackageTarget(uint8_t *, uint8_t *);
 void TESPackage_InitializeChosenPackage(uint8_t *, uint8_t *);
-void PackageLocation_ctor_void(uint8_t *);
+void PackageLocation_ctor(uint8_t *);
 void PackageLocation_dtor(uint8_t *);
 void PackageLocation_SetLocType(uint8_t *, uint32_t);
 void PackageLocation_SetRadius(uint8_t *, uint32_t);
 void PackageLocation_SetLocReference(uint8_t *, uint8_t *);
-void PackageTarget_ctor_void(uint8_t *);
+void PackageTarget_ctor(uint8_t *);
 void PackageTarget_dtor(uint8_t *);
 void PackageTarget_SetTargType(uint8_t *, uint32_t);
-void PackageTarget_SetTargReference_TESObjectREFR(uint8_t *, uint8_t *);
+void PackageTarget_SetTargReference(uint8_t *, uint8_t *);
 void BGSDiscoverDeadBodyEvent_ctor(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 uint32_t BGSStoryEventManager_AddEvent(uint8_t *, uint32_t, uint8_t *);
 void Actor_EndInterruptPackage(uint8_t *, bool);
@@ -9612,8 +9612,8 @@ void AIProcess_SetGreetingFlag(uint8_t *, bool);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *a1)
@@ -9647,16 +9647,16 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *a1)
         else {
             v6 = TESPackage_CreatePackage(0x19);
             *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 0x400006;
-            PackageLocation_ctor_void(s40);
+            PackageLocation_ctor(s40);
             PackageLocation_SetLocType(s40,0);
             PackageLocation_SetLocReference(s40,(uint8_t *)a1);
             PackageLocation_SetRadius(s40,100);
             TESPackage_SetPackageLocation(v6,s40);
-            PackageTarget_ctor_void((uint8_t *)s58);
+            PackageTarget_ctor((uint8_t *)s58);
             TESPackage_SetPackageTarget(v6,s58);
             *(uint32_t *)(v6 + 0xc0) = 0x10;
             PackageTarget_SetTargType(*(uint8_t **)(v6 + 0x40),0);
-            PackageTarget_SetTargReference_TESObjectREFR(*(uint8_t **)(v6 + 0x40),(uint8_t *)a1);
+            PackageTarget_SetTargReference(*(uint8_t **)(v6 + 0x40),(uint8_t *)a1);
             TESPackage_SetIsCreated(v6,true);
             AIProcess_ComputeLastTimeProcessed(*(uint8_t **)(self + 0x300));
             if (*(uint8_t **)(*(int64_t *)(self + 0x300) + 0x20) != (uint8_t *)0x0) {
@@ -9677,7 +9677,7 @@ void Actor_InitiateDeadReaction(uint8_t *self,uint8_t *a1)
 
 // @f4 0x140d81f50
 namespace ns_Actor_InitiateFavorPackage {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 enum MEM_CONTEXT { MEM_CONTEXT_ACTOR = 0x6d, MEM_CONTEXT_MOVEMENT = 0x4a };
 
@@ -9686,10 +9686,10 @@ class AutoMemContext
 public:
     AutoMemContext(MEM_CONTEXT aeContext)
     {
-        ePrevious = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = aeContext;
+        ePrevious = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = aeContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = ePrevious; }
+    ~AutoMemContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -10195,13 +10195,13 @@ class ActorValueInfo;
 class TESObjectREFR;
 class HandleManager;
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // thread memory context
+extern __declspec(thread) unsigned int etMemContextS;   // thread memory context
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;                      // null handle bits
 
 class MemoryContext {
 public:
-  explicit MemoryContext(unsigned int context) throw() : previous(etMemContextS_2) { etMemContextS_2 = context; }
-  ~MemoryContext() throw() { etMemContextS_2 = previous; }
+  explicit MemoryContext(unsigned int context) throw() : previous(etMemContextS) { etMemContextS = context; }
+  ~MemoryContext() throw() { etMemContextS = previous; }
   unsigned int previous;
 };
 
@@ -10365,13 +10365,13 @@ namespace ns_Actor_InitiateLeaveWorkstationPackage {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 enum MEM_CONTEXT { kActorMoverContext = 0x4a, kPackageContext = 0x6d };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
-    void Set(MEM_CONTEXT context) { etMemContextS_2 = context; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
+    void Set(MEM_CONTEXT context) { etMemContextS = context; }
 
 private:
     MEM_CONTEXT previous;
@@ -10712,7 +10712,7 @@ struct FindActorsToRespondToCrimeinHighListVisitor {
   RefSmartPointer spVictim;
 };
 extern void ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(ProcessLists *self, FindActorsToRespondToCrimeinHighListVisitor &aVisitor);
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 namespace AssaultCrime {
 struct Event {
@@ -10756,7 +10756,7 @@ public:
 };
 
 class Calendar;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(Calendar const *self);
 
 class BGSAssualtActorEvent {
@@ -11049,7 +11049,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
     if (IsCriminalAlive(pCrime)) {
       ActorHandleScrapArray actorarray;
       FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor(actorarray, pCrime);
-      ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_15, CrimeVisitor);
+      ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, CrimeVisitor);
       TESFaction *pOtherFaction = 0;
       bool bGuardFaction = false;
       for (unsigned i = 0; i < actorarray.size; ++i) {
@@ -11083,7 +11083,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
     }
     RefSmartPointer spcrimeRef(pCrime->GetVictim());
     ActorSmartPointer spcriminal(pCrime->GetCriminal());
-    ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_15, pCrime);
+    ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pCrime);
     Actor_SayCrimeDialogue(this, PackageNS::CRIME_ATTACK, spcriminal, spcrimeRef, 0x32);
     if (bAlarm || (!IsDead(true) && Actor_RequestDetectionLevel(this, spcriminal, 3) > 0)) {
       Actor_AddCrimeTrackingFactionCrimeGold(this, pCrime);
@@ -11091,7 +11091,7 @@ void Actor::AttackAlarm(Actor *apAttacker, bool abMinor) {
       if (apAttacker == pPlayer_2) {
         pCrime->AddtoActorKnowList(GetActorHandle());
         ExtraDataList *pList = pExtraList;
-        ExtraDataList_AddToPlayerCrimeList(pList, pCrime, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34));
+        ExtraDataList_AddToPlayerCrimeList(pList, pCrime, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar));
         TESFaction *pCrimeFaction = pCrime->pFaction;
         if (pCrimeFaction) {
           TESFaction_SetPCAnEnemy(pCrimeFaction, true, true);
@@ -11305,7 +11305,7 @@ extern void AIProcess_SetEndAlarm(AIProcess *self, bool abFlag);
 extern void AIProcess_SetArrested(AIProcess *self, bool abFlag);
 extern void TESFaction_SetUpResistArrestTimeStamp(TESFaction *self);
 extern void AIProcess_CallforHelp(AIProcess *self, Actor *apActor, Crime *apCrime);
-extern int BGSRelationship_GetRelationshipLevel_TESNPC_TESNPC(TESNPC const *apNPC1, TESNPC const *apNPC2);
+extern int BGSRelationship_GetRelationshipLevel_TESNPC(TESNPC const *apNPC1, TESNPC const *apNPC2);
 extern BGSLocation *TESObjectREFR_GetCurrentLocation(TESObjectREFR const *self);
 
 class MemoryManager {
@@ -11378,7 +11378,7 @@ struct FindActorsToRespondToCrimeinHighListVisitor {
   RefSmartPointer spVictim;
 };
 extern void ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(ProcessLists *self, FindActorsToRespondToCrimeinHighListVisitor &aVisitor);
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 namespace MurderCrime {
 struct Event {
@@ -11429,7 +11429,7 @@ public:
 };
 
 class Calendar;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float Calendar_GetHour(Calendar const *self);
 
 class BGSKillActorEvent {
@@ -11712,11 +11712,11 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
           if (pKiller->avOwner.GetActorValue(*rActorValue.pSneak) >= 100.0f && Actor_IsSneaking(pKiller))
             return;
         }
-        if (ProcessLists_GetAlarmRunningOnPlayer(BSTSingletonSDMBase_pinstanceS_15))
+        if (ProcessLists_GetAlarmRunningOnPlayer(BSTSingletonSDMBase_pinstanceS_ProcessLists))
           bAlarm = true;
       }
       Crime *pCrime = new Crime(PackageNS::CRIME_MURDER, RefManager::GetHandle(this), ActorManager::GetHandle(pKiller), 0, 0, 0);
-      ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_15, pCrime);
+      ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pCrime);
       if (apRef == pPlayer_2) {
         ++pPlayer_2->iMurders;
         MurderCrime::Event murderEvent = {};
@@ -11729,7 +11729,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
       if (IsCriminalAlive(pCrime)) {
         ActorHandleScrapArray actorarray;
         FindActorsToRespondToCrimeinHighListVisitor CrimeVisitor(actorarray, pCrime);
-        ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_15, CrimeVisitor);
+        ProcessLists_ForHighProcessArray_FindActorsToRespondToCrimeinHighListVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, CrimeVisitor);
         TESFaction *pOtherFaction = 0;
         bool bGuardFaction = false;
         for (unsigned i = 0; i < actorarray.size; ++i) {
@@ -11778,7 +11778,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
         Actor_AddFactionMajorCrime(this, 1);
         if (apRef == pPlayer_2) {
           ExtraDataList *pList = pExtraList;
-          ExtraDataList_AddToPlayerCrimeList(pList, pCrime, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34));
+          ExtraDataList_AddToPlayerCrimeList(pList, pCrime, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar));
         }
         Actor_AddCrimeTrackingFactionCrimeGold(this, pCrime);
         TESFaction *pCrimeFaction = pCrime->pFaction;
@@ -11799,7 +11799,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
     return;
   int iRelationshipRank = 0;
   if (pKiller)
-    iRelationshipRank = BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel_TESNPC_TESNPC(pKiller->pBaseObject, pBaseObject)];
+    iRelationshipRank = BGSRelationship_iNumericValueForRelationShip[BGSRelationship_GetRelationshipLevel_TESNPC(pKiller->pBaseObject, pBaseObject)];
   BGSKillActorEvent killActorEvent(this, apRef, TESObjectREFR_GetCurrentLocation(this), bAlarm ? 2 : 1, iRelationshipRank);
   BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSKillActorEvent_uiIndex, &killActorEvent);
 }
@@ -12075,7 +12075,7 @@ extern void* ExtraDataList_AddDismembermentExtra(Inner100* inner);
 extern EntryD87950* ExtraDataList_GetDismembermentExtra(Inner100* inner);
 
 // src: PC_PDB_2019 0x140d87950
-void fn_140d87950(ObjD87950* self, uint8_t val) {
+void LocalFn(ObjD87950* self, uint8_t val) {
     if (!self->vfn600(0)) {
         return;
     }
@@ -12182,7 +12182,7 @@ public:
     uint32_t procedureType;  // C0
 };
 
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* process);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);
 bool AIProcess_IsTargetActivated(const AIProcess* process);
 
 class AIProcess
@@ -12488,7 +12488,7 @@ public:
     {
         TESPackage* package = nullptr;
         if (currentProcess) {
-            package = AIProcess_GetPackageThatIsRunning_AIProcess_2(currentProcess);
+            package = AIProcess_GetPackageThatIsRunning_2(currentProcess);
         }
         return package;
     }
@@ -12793,7 +12793,7 @@ void Actor::CollectPickNodes()
 }   // namespace ns_Actor_CollectPickNodes
 
 // @f4 0x140d88a50
-namespace ns_Actor_InitPackageLocations_Actor {
+namespace ns_Actor_InitPackageLocations_BSTSmartPointer {
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
@@ -12998,15 +12998,15 @@ static_assert(offsetof(PathingRequestClosePoint, traversalFlags) == 0xdc, "Trave
 static_assert(offsetof(Actor, currentProcess) == 0x300, "Actor process");
 static_assert(offsetof(Actor, race) == 0x418, "Actor race");
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(int context) : previousContext(etMemContextS_2)
+    explicit ScopedMemoryContext(int context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~ScopedMemoryContext() { etMemContextS_2 = previousContext; }
+    ~ScopedMemoryContext() { etMemContextS = previousContext; }
 
 private:
     int previousContext;
@@ -13021,8 +13021,8 @@ extern const float real_bf800000;
 extern const unsigned char BGSVisitProceduresInitActorLocation_vftable[];
 extern const unsigned char BSPathfindingTemporary_PathingRequestClosePoint_vftable[];
 extern const float real_459c4000;
-extern void* BSTSingletonSDMBase_pinstanceS_3;
-extern Main* appMain_2;
+extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
+extern Main* appMain;
 extern float appTimer_fDelta;
 
 void* operator_new(size_t);
@@ -13035,20 +13035,20 @@ void* TESPackage_GetLocationWorld(TESPackage*, Actor*);
 void* TESPackage_GetLocationCell(TESPackage*, Actor*);
 const NiPoint3* TESPackage_GetLocationCoord(TESPackage*, NiPoint3*, Actor*);
 void* PackageLocation_GetAsInteriorCell(void*, Actor*);
-BSPathingLocation* Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(void*, BSPathingLocation*, const NiPoint3&, void*, void*);
+BSPathingLocation* Pathing_MakePathingLocation_TESWorldSpace(void*, BSPathingLocation*, const NiPoint3&, void*, void*);
 void Pathing_FindClosePoint(void*, const ClosePointPtr&, NiPoint3&);
 void PathingRequest_dtor(PathingRequestClosePoint*);
-PathingRequestClosePoint* PathingRequestClosePoint_ctor_void(PathingRequestClosePoint*);
+PathingRequestClosePoint* PathingRequestClosePoint_ctor(PathingRequestClosePoint*);
 unsigned char Actor_GetTraversalFlags(Actor*);
 void Actor_UnlockLockDoorsProcedure(Actor*);
-void Actor_WarpActorAndFollowers_Actor(Actor*, const NiPoint3&, float, float, void*, void*, bool, bool, bool);
-void Actor_WarpActorAndFollowers_TESObjectREFR_bool_bool_bool(Actor*, TESObjectREFR*, bool, bool, bool);
+void Actor_WarpActorAndFollowers_NiPoint3(Actor*, const NiPoint3&, float, float, void*, void*, bool, bool, bool);
+void Actor_WarpActorAndFollowers_TESObjectREFR(Actor*, TESObjectREFR*, bool, bool, bool);
 float Actor_GetPathingRadius(Actor*);
 float Actor_GetHeight(Actor*);
 float Actor_GetFloatHeight(Actor*);
 void Actor_FinalizeInitPackageLocationsFromPathing(Actor*, const NiPoint3&, float, void*, void*);
 void Actor_UpdatePackageStartLocation(Actor*);
-void BSTSmartPointer_operator_assign_PathingRequestClosePoint(ClosePointPtr*, PathingRequestClosePoint*);
+void BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor(ClosePointPtr*, PathingRequestClosePoint*);
 void AIProcess_UpdateMissedPackages(AIProcess*, Actor*, bool);
 void AIProcess_VisitProcedureTree(AIProcess*, Actor*, void*, BGSVisitProceduresInitActorLocation*, float, bool, bool, bool);
 void AIProcess_CheckforNewPackage(AIProcess*, Actor*, bool);
@@ -13063,7 +13063,7 @@ void FindTriangleForLocationTraversableFilter_ctor(FindTriangleForLocationTraver
 }
 
 // Actor::InitPackageLocations  // src: PC_PDB_2019 0x140d88a50
-void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, ClosePointPtr* aspRequest)
+void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitialPackage, ClosePointPtr* aspRequest)
 {
     ScopedMemoryContext memoryContext(109);
     if (!pActor->currentProcess || (static_cast<unsigned char>(pActor->formFlags >> 11) & 1))
@@ -13085,7 +13085,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
     }
     AIProcess* process = pActor->currentProcess;
     TESPackage* package = process->currentPackage;
-    if (!appMain_2->onIdle)
+    if (!appMain->onIdle)
         pActor->initialPackage = package;
     if (abUseInitialPackage && pActor->currentProcess) {
         package = pActor->initialPackage;
@@ -13113,7 +13113,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                 bool pendingPath = false;
                 if ((visitor.randomizeLocationInInterior || visitor.randomizeLocationAtPerimeter) && (cell || world)) {
                     BSPathingLocation pathLoc;
-                    Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_3, &pathLoc, location, cell, world);
+                    Pathing_MakePathingLocation_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, &pathLoc, location, cell, world);
                     FindTriangleForLocationTraversableFilter filter;
                     FindTriangleForLocationTraversableFilter_ctor(&filter, Actor_GetTraversalFlags(pActor), 0.0f, real_42800000);
                     const float heightAbove = initialLocation->GetHeight();
@@ -13121,7 +13121,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                     filter.maxDistBelow = heightAbove;
                     if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&pathLoc, &filter)) {
                         PathingRequestClosePoint temporaryRequest;
-                        PathingRequestClosePoint_ctor_void(&temporaryRequest);
+                        PathingRequestClosePoint_ctor(&temporaryRequest);
                         temporaryRequest.methods = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
                         _InterlockedIncrement(&temporaryRequest.refCount);
 
@@ -13134,8 +13134,8 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                                 PathingRequestClosePoint* allocated = nullptr;
                                 void* storage = operator_new(sizeof(PathingRequestClosePoint));
                                 if (storage)
-                                    allocated = PathingRequestClosePoint_ctor_void(static_cast<PathingRequestClosePoint*>(storage));
-                                BSTSmartPointer_operator_assign_PathingRequestClosePoint(aspRequest, allocated);
+                                    allocated = PathingRequestClosePoint_ctor(static_cast<PathingRequestClosePoint*>(storage));
+                                BSTSmartPointer_operator_assign_PathingRequestClosePoint_Actor(aspRequest, allocated);
                                 request = *aspRequest;
                             }
 
@@ -13154,7 +13154,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                             current = request.pPtr;
                             {
                                 BSPathingLocation result;
-                                const BSPathingLocation* start = Pathing_MakePathingLocation_NiPoint3_TESObjectCELL_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_3, &result, location, cell, world);
+                                const BSPathingLocation* start = Pathing_MakePathingLocation_TESWorldSpace(BSTSingletonSDMBase_pinstanceS_Pathing, &result, location, cell, world);
                                 BSPathingLocation& destination = current->startLocation;
                                 const unsigned char clientData = destination.clientData;
                                 BSPathingLocation_operator_assign(&destination, start);
@@ -13170,7 +13170,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                                 current->nonPreferredTrisOnly = false;
                             pendingPath = aspRequest != nullptr;
                             if (!pendingPath)
-                                Pathing_FindClosePoint(BSTSingletonSDMBase_pinstanceS_3, request, location);
+                                Pathing_FindClosePoint(BSTSingletonSDMBase_pinstanceS_Pathing, request, location);
                         }
                         temporaryRequest.methods = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
                         _InterlockedDecrement(&temporaryRequest.refCount);
@@ -13198,7 +13198,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                 void* world = location->GetWorldSpace();
                 ExtraDataList_AddBadPositionExtra(pActor->extraList);
                 if (cell || world)
-                    Actor_WarpActorAndFollowers_Actor(pActor, coordinates, heading, 0.0f, cell, world, true, false, false);
+                    Actor_WarpActorAndFollowers_NiPoint3(pActor, coordinates, heading, 0.0f, cell, world, true, false, false);
                 BGSAIWorldLocationFactory_DestroySafe(location);
                 Actor_UpdatePackageStartLocation(pActor);
             } else {
@@ -13206,7 +13206,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                 TESObjectREFR* reference = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &reference);
                 if (TESObjectREFR* object = reference) {
-                    Actor_WarpActorAndFollowers_TESObjectREFR_bool_bool_bool(pActor, object, true, false, false);
+                    Actor_WarpActorAndFollowers_TESObjectREFR(pActor, object, true, false, false);
                     Actor_UpdatePackageStartLocation(pActor);
                     BSHandleRefObject* handleRef = &object->handleRef;
                     if ((_InterlockedDecrement(&handleRef->refCount) & 0x3ff) == 0)
@@ -13223,7 +13223,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
                 if (location && !PackageLocation_GetAsInteriorCell(location, pActor)) {
                     NiPoint3 coordinates;
                     const NiPoint3* destination = TESPackage_GetLocationCoord(package, &coordinates, pActor);
-                    Actor_WarpActorAndFollowers_Actor(pActor, *destination, 0.0f, 0.0f, cell, world, true, false, false);
+                    Actor_WarpActorAndFollowers_NiPoint3(pActor, *destination, 0.0f, 0.0f, cell, world, true, false, false);
                     Actor_UpdatePackageStartLocation(pActor);
                 }
             }
@@ -13231,7 +13231,7 @@ void Actor_InitPackageLocations_Actor(Actor* pActor, bool abUseInitialPackage, C
     }
     Actor_UnlockLockDoorsProcedure(pActor);
 }
-}   // namespace ns_Actor_InitPackageLocations_Actor
+}   // namespace ns_Actor_InitPackageLocations_BSTSmartPointer
 
 // @f4 0x140d892e0
 namespace ns_Actor_EndInterruptPackage {
@@ -13634,13 +13634,13 @@ void SetByteBitAtDEMask8(unsigned char* bits, bool abSet);
 
 extern PlayerCharacter* pPlayer_2;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern ProcessListsFlags* BSTSingletonSDMBase_pinstanceS_17;
+extern ProcessListsFlags* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Sets the thread's memory context for the scope.
 struct ScopedMemoryContext
 {
-    ScopedMemoryContext(uint32_t context) : savedContext(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = savedContext; }
+    ScopedMemoryContext(uint32_t context) : savedContext(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = savedContext; }
 
     uint32_t savedContext;
 };
@@ -13716,7 +13716,7 @@ void Actor::EndInterruptPackage(bool abKeepScenePackage)
             SetupPackage(false);
             currentProcess->ClearCurrentPackage(*this);
             currentProcess->LoadPackageFromExtraData(this);
-            if (!currentProcess->pCurrentPackage && !BSTSingletonSDMBase_pinstanceS_17->bPackagesFrozen)
+            if (!currentProcess->pCurrentPackage && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bPackagesFrozen)
                 currentProcess->CheckforNewPackage(this, false);
             if (type == 0x18)
             {
@@ -14219,15 +14219,15 @@ private:
 };
 
 enum MEM_CONTEXT { kActorMovementMemory = 0x4a };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     MEM_CONTEXT previous;
@@ -14588,7 +14588,7 @@ public:
     void SetCurrentRetrieveTarget(TESForm* apTarget, Actor* apActor);
 };
 
-struct GameFlags_pSaveLoadGame_2 {
+struct GameFlags_pSaveLoadGame {
     char pad[0x360];
     uint32_t uiFlags;
 };
@@ -14597,7 +14597,7 @@ inline bool TestBit(uint32_t auiFlags, int aiBit) { return (auiFlags >> aiBit) &
 
 extern const BSFixedString FixedStrings_strDogNose;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern GameFlags_pSaveLoadGame_2* pSaveLoadGame_2;
+extern GameFlags_pSaveLoadGame* pSaveLoadGame;
 extern Actor* pPlayer_2;
 
 class Actor : public TESObjectREFR {
@@ -14640,7 +14640,7 @@ void Actor::DropDogItems()
             iCount += pItem->GetStackAt(uiStacks)->iCount;
         }
 
-        if (!TestBit(pSaveLoadGame_2->uiFlags, 1)) {
+        if (!TestBit(pSaveLoadGame->uiFlags, 1)) {
             RemoveItemData data(pBound, iCount ? iCount : 1, ITEM_REMOVE_DROPPING, 0);
             NiPointer<TESObjectREFR> pref = GetRefSmartPointer(RemoveItem(data));
             if (pref) {
@@ -15240,10 +15240,10 @@ struct QueueEntry
     uint64_t unknown08;
     uint64_t unknown10;
 };
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(QueueEntry* apQueue, ModelEntry* apEntry);
+void BSResource_EntryQueue_Push_NiNode(QueueEntry* apQueue, ModelEntry* apEntry);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry* apEntry);
 bool BSModelDB_GetCached(const char* apName, ModelEntry** appEntry);
-int BSModelDB_Demand_BSModelDB(const char* apName, ModelEntry** appEntry, const LoadArgs& arArgs);
+int BSModelDB_Demand_BSResource(const char* apName, ModelEntry** appEntry, const LoadArgs& arArgs);
 
 struct ModelQueue
 {
@@ -15254,9 +15254,9 @@ struct ModelDB
     uint8_t unknown00[0x88700];   // 0x0
     ModelQueue kQueue;   // 0x88700
     volatile unsigned int uiPos;
-    void Push(ModelEntry* apEntry) { size_t uiSlot = uiPos + 511U; BSResource_EntryQueue_Push_BGSDeferredPathHelper(&kQueue.kEntries[uiSlot & 511U], apEntry); }   // 0x8b700
+    void Push(ModelEntry* apEntry) { size_t uiSlot = uiPos + 511U; BSResource_EntryQueue_Push_NiNode(&kQueue.kEntries[uiSlot & 511U], apEntry); }   // 0x8b700
 };
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_4;
+extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 
 class ModelHandle
@@ -15266,7 +15266,7 @@ public:
     ~ModelHandle() {
         if (entry) {
             ModelEntry* pEntry = entry;
-            ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_4;
+            ModelDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
                 pDB->Push(pEntry);
         }
@@ -15511,7 +15511,7 @@ void Actor::DoCommand(TESObjectREFR* apRef)
         NiAVObject* pModel = 0;
         if (BSModelDB_GetCached(TESObject_GetModelFileName(pItem, 0), &handle.entry))
             pModel = handle.entry->pModel;
-        if (!pModel && BSModelDB_Demand_BSModelDB(TESObject_GetModelFileName(pItem, 0), &handle.entry, LoadArgs(7)) == 0 && handle.entry)
+        if (!pModel && BSModelDB_Demand_BSResource(TESObject_GetModelFileName(pItem, 0), &handle.entry, LoadArgs(7)) == 0 && handle.entry)
             pModel = handle.entry->pModel;
         if (pModel)
             QueueAttachDogObject((ENUM_FORM_ID)apRef->pObjectReference->cFormType, pModel, pItem);
@@ -15918,14 +15918,14 @@ public:
     bool EquipObject(Actor* apActor, const BGSObjectInstance& arObject, uint32_t auiStackID, uint32_t auiNumber, const BGSEquipSlot* apSlot, bool abQueueEquip, bool abForceEquip, bool abPlaySounds, bool abApplyNow, bool abLocked);
 };
 
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // src: PC_PDB_2019 0x140d8e290
 void Actor::EquipBestWeapon()
 {
     BGSObjectInstanceT<TESObjectWEAP> bestWeapon = GetBestWeapon(static_cast<COMBAT_WEAPON_TYPE>(7), static_cast<WEAPON_TYPE>(-1), false, 0);
     if (bestWeapon.pObject && !WearingObject(bestWeapon.pObject, 0)) {
-        ActorEquipManager* manager = BSTSingletonSDMBase_pinstanceS_71;
+        ActorEquipManager* manager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         manager->EquipObject(this, bestWeapon, GetInventoryItemStack(bestWeapon), 1, 0, false, false, true, false, false);
     }
 }
@@ -16130,7 +16130,7 @@ public:
                          const BGSEquipSlot* slot, bool equip, bool silent);
 };
 
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 class Actor : public TESObjectREFR {
 public:
@@ -16143,7 +16143,7 @@ void Actor::ReEquipAll() {  // src: reasoned (re-equips inventory entries marked
         inventoryList->ProcessShouldEquipItems(items);
         for (uint32_t index = 0; index < items.GetSize(); ++index) {
             InventoryInterface::Handle item(GetHandle(), items[index].first);
-            BSTSingletonSDMBase_pinstanceS_71->ToggleEquipItem(this, item, items[index].second, 0, true, false);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->ToggleEquipItem(this, item, items[index].second, 0, true, false);
         }
     }
 }
@@ -16326,7 +16326,7 @@ public:
                        bool abQueueEquip, bool abForceEquip, bool abPlaySounds, bool abApplyNow, const BGSEquipSlot* apSlotBeingReplaced);
 };
 
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 class TESObjectREFR
 {
@@ -16363,7 +16363,7 @@ void Actor::RemoveAllObjectsWorn()
         CollectWornFunctor collect = { &unequipA };
         ForEachInventoryItem(collect);
         for (BGSObjectInstance instance : unequipA)
-            BSTSingletonSDMBase_pinstanceS_71->UnequipObject(this, instance, 1, 0, (uint32_t)-1, false, false, true, false, 0);
+            BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(this, instance, 1, 0, (uint32_t)-1, false, false, true, false, 0);
     }
     TESObjectREFR::RemoveAllObjectsWorn();
     AIProcess* pProcess = pCurrentProcess;
@@ -17150,7 +17150,7 @@ public:
 };
 
 // AIProcess::GetPackageThatIsRunning (PC_PDB_2019 name; not bound in the shared map yet)
-TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* apProcess);
+TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* apProcess);
 
 // src: PC_PDB_2019 (class TESObjectREFR, 0x110 bytes: base BSHandleRefObject at 0x20, pExtraList at 0x100)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -17190,7 +17190,7 @@ void Actor::AlertAccompanyToPackageChange()
 			BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pFollowers->FollowerArray[i].hActor, spact);
 			if (spact && spact->pCurrentProcess)
 			{
-				TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(spact->pCurrentProcess);
+				TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(spact->pCurrentProcess);
 				if (pPackage && pPackage->Data.cPackType == PACKAGE_TYPE_ACCOMPANY)
 					spact->pCurrentProcess->SetProcedureIndexRunning(0);
 			}
@@ -17243,7 +17243,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (class AutoMemContext: the member, the constructor, the destructor, Enter and Leave with their parameters)
 class AutoMemContext
@@ -17254,10 +17254,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -17279,7 +17279,7 @@ namespace LipSynchAnimDB
 // The lip-synch entry database's instance pointer, read at its use through its placeholder because the checker binds only
 // placeholders: the zero-initialised instance pointer of the database's singleton base (src: PDB 1.10.155), which the game
 // reads where the code releases a handle.
-extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource
 {
@@ -17408,7 +17408,7 @@ namespace BSResource
         static void Release(EntryType* apEntry)
         {
             if (apEntry)
-                BSTSingletonSDMBase_pinstanceS_22->Release(apEntry);
+                BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Release(apEntry);
         }
 
         EntryType* GetPtr() const { return pEntry; }
@@ -17775,15 +17775,15 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESPackage;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct BSHandleRefObject {
@@ -17890,7 +17890,7 @@ extern void TESPackage_SetPackageSecondLocation(TESPackage *self,
 extern void TESPackage_SetPackageTarget(TESPackage *self,
                           class PackageTarget *apPackTarg) throw();
 extern void PackageTarget_SetTargType(PackageTarget *self, int aeType) throw();
-extern void PackageTarget_SetTargReference_TESObjectREFR(PackageTarget *self,
+extern void PackageTarget_SetTargReference(PackageTarget *self,
                           class TESObjectREFR *apRef) throw();
 extern class ActorMover *Actor_GetCurrentActorMover(Actor const *self) throw();
 extern bool ActorMover_IsPathing(ActorMover const *self) throw();
@@ -17911,8 +17911,8 @@ extern bool TESObjectREFR_SetMarkerReserved(TESObjectREFR *self, unsigned int ai
 extern void AIProcess_ResetDelayTimer(AIProcess *self) throw();
 extern void AIProcess_ResetTalkTimer(AIProcess *self) throw();
 extern void ActorMover_ClearPath(ActorMover *self) throw();
-extern PackageLocation *PackageLocation_ctor_void(PackageLocation *self) throw();
-extern PackageTarget *PackageTarget_ctor_void(PackageTarget *self) throw();
+extern PackageLocation *PackageLocation_ctor(PackageLocation *self) throw();
+extern PackageTarget *PackageTarget_ctor(PackageTarget *self) throw();
 extern void PackageTarget_dtor(PackageTarget *self) throw();
 extern void PackageLocation_dtor(PackageLocation *self) throw();
 
@@ -17920,14 +17920,14 @@ class PackageLocation {
 public:
   void *vtable;
   char data[0x18];
-  PackageLocation() { PackageLocation_ctor_void(this); }
+  PackageLocation() { PackageLocation_ctor(this); }
   ~PackageLocation() { PackageLocation_dtor(this); }
 };
 
 class PackageTarget {
 public:
   char data[0x18];
-  PackageTarget() { PackageTarget_ctor_void(this); }
+  PackageTarget() { PackageTarget_ctor(this); }
   ~PackageTarget() { PackageTarget_dtor(this); }
 };
 
@@ -18359,7 +18359,7 @@ bool Actor::InitiateDialogue(Actor *apTarget, PackageLocation *apPackLoc,
     package->SetFlag(0x800000, nWeaponState != 0);
     package->eProcedureType = 10;
     PackageTarget_SetTargType(package->pPackTarg, 0);
-    PackageTarget_SetTargReference_TESObjectREFR(package->pPackTarg, apTarget);
+    PackageTarget_SetTargReference(package->pPackTarg, apTarget);
     int distance = iAISocialDistanceToTriggerEvent_uValue_str;
     if (!ActorMover_IsPathing(Actor_GetCurrentActorMover(this))) {
       DetectionState *state = 0;
@@ -18413,15 +18413,15 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESPackage;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct BSHandleRefObject {
@@ -18541,7 +18541,7 @@ extern TESFaction *Actor_GetCrimeTrackingFaction(Actor const *self);
 extern bool Crime_IsCrimeViolent(Crime *self);
 extern bool TESObjectREFR_GetRefPersists(TESObjectREFR const *self);
 extern bool Actor_IsFleeing(Actor *self);
-extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern void FleePackage_AddAvoidedRef(FleePackage *self, ObjectRefHandle ahRef);
 extern int AIProcess_GetNumberGuardsArresting(AIProcess const *self);
 extern bool TESFaction_IsPlayerResistingArrest(TESFaction *self);
@@ -18563,8 +18563,8 @@ extern void PackageLocation_SetLocReference(PackageLocation *self, TESObjectREFR
 extern void TESPackage_SetPackageLocation(TESPackage *self, PackageLocation const *apPackLoc);
 extern void TESPackage_SetPackageTarget(TESPackage *self, PackageTarget *apPackTarg);
 extern void PackageTarget_SetTargType(PackageTarget *self, int aeType);
-extern void PackageTarget_SetTargReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(PackageTarget *self, ObjectRefHandle ahRef);
-extern void PackageTarget_SetTargReference_TESObjectREFR(PackageTarget *self, TESObjectREFR *apRef);
+extern void PackageTarget_SetTargReference_BSPointerHandle(PackageTarget *self, ObjectRefHandle ahRef);
+extern void PackageTarget_SetTargReference(PackageTarget *self, TESObjectREFR *apRef);
 extern void AIProcess_ComputeLastTimeProcessed(AIProcess *self);
 extern void AIProcess_SavePackageToExtraData(AIProcess *self, Actor *apMob);
 extern void AIProcess_SetTarget(AIProcess *self, Actor *apActor,
@@ -18572,8 +18572,8 @@ extern void AIProcess_SetTarget(AIProcess *self, Actor *apActor,
 extern void Crime_AddtoActorKnowList(Crime *self, ActorHandle ahActor);
 extern void AIProcess_SetProcedureIndexRunning(AIProcess *self, int ainumb);
 extern AlarmPackage *AlarmPackage_ctor_Crime(AlarmPackage *self, Crime *apCrime);
-extern PackageLocation *PackageLocation_ctor_void(PackageLocation *self);
-extern PackageTarget *PackageTarget_ctor_void(PackageTarget *self);
+extern PackageLocation *PackageLocation_ctor(PackageLocation *self);
+extern PackageTarget *PackageTarget_ctor(PackageTarget *self);
 extern void PackageTarget_dtor(PackageTarget *self);
 extern void PackageLocation_dtor(PackageLocation *self);
 
@@ -18609,14 +18609,14 @@ class PackageLocation {
 public:
   void *vtable;
   char data[0x18];
-  PackageLocation() { PackageLocation_ctor_void(this); }
+  PackageLocation() { PackageLocation_ctor(this); }
   ~PackageLocation() { PackageLocation_dtor(this); }
 };
 
 class PackageTarget {
 public:
   char data[0x18];
-  PackageTarget() { PackageTarget_ctor_void(this); }
+  PackageTarget() { PackageTarget_ctor(this); }
   ~PackageTarget() { PackageTarget_dtor(this); }
 };
 
@@ -18993,7 +18993,7 @@ public:
   TESPackage *GetCurrentPackage() const {
     TESPackage *pPackage = 0;
     if (pCurrentProcess)
-      pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(pCurrentProcess);
+      pPackage = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
     return pPackage;
   }
   void InitiateAlarm(Crime *apCrime, int aiProcedureIndex, bool abSendAlarm,
@@ -19125,9 +19125,9 @@ void Actor::InitiateAlarm(Crime *apCrime, int aiProcedureIndex,
   alarm->eProcedureType = 0xb;
   PackageTarget_SetTargType(alarm->pPackTarg, 0);
   if (apCrime)
-    PackageTarget_SetTargReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(alarm->pPackTarg, apCrime->GetCriminal());
+    PackageTarget_SetTargReference_BSPointerHandle(alarm->pPackTarg, apCrime->GetCriminal());
   else
-    PackageTarget_SetTargReference_TESObjectREFR(alarm->pPackTarg, apActor);
+    PackageTarget_SetTargReference(alarm->pPackTarg, apActor);
   AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
   AIProcess_SavePackageToExtraData(pCurrentProcess, this);
   PutCreatedPackage(alarm, false, true, false);
@@ -19144,7 +19144,7 @@ void Actor::InitiateAlarm(Crime *apCrime, int aiProcedureIndex,
 // @f4 0x140d95a50
 namespace ns_Actor_InitiateNewFlee {
 // The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct TESObjectREFR;
 struct TESQuest;
@@ -19182,8 +19182,8 @@ void TESCustomPackageData_InitFleePackageData(TESCustomPackageData* data, TESObj
 
 // Switches the thread's allocation context for one scope.  src: reasoned
 struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
 
     int32_t saved;
 };
@@ -19268,22 +19268,22 @@ public:
 };
 
 extern uint64_t pPlayer_2;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t PackageLocation_ctor_void(uint8_t *);
+uint8_t PackageLocation_ctor(uint8_t *);
 void PackageLocation_dtor(uint8_t *);
 
 void PackageTarget_dtor(uint8_t *);
 
-int64_t AIProcess_GetPackageThatIsRunning_AIProcess_2(int64_t);
+int64_t AIProcess_GetPackageThatIsRunning_2(int64_t);
 
 uint8_t PlayerCharacter_ModPickPocketWarning(uint64_t);
 inline bool bit_21(uint32_t f) { return (f >> 21) & 1; }
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140d95e40
@@ -19307,11 +19307,11 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         v5 = *(int64_t *)(self + 0x300);
         v2 = *(int64_t *)(v5 + 0x20);
         if (v5 > 0) {
-            v5 = AIProcess_GetPackageThatIsRunning_AIProcess_2(v5);
+            v5 = AIProcess_GetPackageThatIsRunning_2(v5);
             if (v5 != 0) {
                 v6 = (uint8_t *)0x0;
                 if (*(int64_t *)(self + 0x300) != 0) {
-                    v6 = (uint8_t *)AIProcess_GetPackageThatIsRunning_AIProcess_2(*(int64_t *)(self + 0x300));
+                    v6 = (uint8_t *)AIProcess_GetPackageThatIsRunning_2(*(int64_t *)(self + 0x300));
                 }
                 v4 = ((TESPackage *)(v6))->IsInterruptPackage();
                 if (v4) {
@@ -19322,7 +19322,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         v6 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x23))));
         ((TESPackage *)(v6))->SetPackType((PTYPE)(0x23));
         *(uint32_t *)(v6 + 0x20) = *(uint32_t *)(v6 + 0x20) | 6;
-        PackageLocation_ctor_void(s40);
+        PackageLocation_ctor(s40);
         ((PackageLocation *)(s40))->SetLocReference((TESObjectREFR *)((uint8_t *)a1));
         ((TESPackage *)(v6))->SetPackageLocation((PackageLocation const *)(s40));
         InitializeFields0And8And10((uint8_t *)s58);
@@ -19467,7 +19467,7 @@ public:
     BSTArray<BSPointerHandle<Actor> > highActorHandles;
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern PlayerCharacter* pPlayer_2;
 
 // Whether the player's auto-aim target is this reference.
@@ -19479,8 +19479,8 @@ inline bool IsAutoAimActor(const PlayerCharacter* player, TESObjectREFR* referen
 // src: PC_PDB_2019 0x140d96340
 void Actor::CleanUpOtherMobileObjects()
 {
-    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_15->highActorHandles.GetSize(); i++) {
-        NiPointer<Actor> spactor(GetSmartPointer(BSTSingletonSDMBase_pinstanceS_15->highActorHandles[i]));
+    for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.GetSize(); i++) {
+        NiPointer<Actor> spactor(GetSmartPointer(BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles[i]));
         if (spactor && spactor != this) {
             spactor->pCurrentProcess->RemoveHeadTrackTarget(spactor, this);
         }
@@ -19508,15 +19508,15 @@ class TESObjectCELL;
 class TESObjectREFR;
 class TESPackage;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct BSHandleRefObject {
@@ -19604,12 +19604,12 @@ extern TESPackage *TESPackage_CreatePackage(int aPackageType) throw();
 extern void PackageLocation_SetLocReference(PackageLocation *self, TESObjectREFR *apRef) throw();
 extern void TESPackage_SetPackageLocation(TESPackage *self, const PackageLocation *apPackLoc) throw();
 extern void PackageTarget_SetTargType(PackageTarget *self, int aeType) throw();
-extern void PackageTarget_SetTargReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(PackageTarget *self, ObjectRefHandle ahRef) throw();
+extern void PackageTarget_SetTargReference_BSPointerHandle(PackageTarget *self, ObjectRefHandle ahRef) throw();
 extern void TESPackage_SetPackageTarget(TESPackage *self, PackageTarget *apPackTarg) throw();
 extern void AIProcess_ComputeLastTimeProcessed(AIProcess *self) throw();
 extern void Actor_StopInteractingQuick(Actor *self, bool abInstant, bool abMoveActor, bool abUpdate3d) throw();
-extern PackageLocation *PackageLocation_ctor_void(PackageLocation *self) throw();
-extern PackageTarget *PackageTarget_ctor_void(PackageTarget *self) throw();
+extern PackageLocation *PackageLocation_ctor(PackageLocation *self) throw();
+extern PackageTarget *PackageTarget_ctor(PackageTarget *self) throw();
 extern void PackageTarget_dtor(PackageTarget *self) throw();
 extern void PackageLocation_dtor(PackageLocation *self) throw();
 
@@ -19617,14 +19617,14 @@ class PackageLocation {
 public:
   void *vtable;
   char data[0x18];
-  PackageLocation() { PackageLocation_ctor_void(this); }
+  PackageLocation() { PackageLocation_ctor(this); }
   ~PackageLocation() { PackageLocation_dtor(this); }
 };
 
 class PackageTarget {
 public:
   char data[0x18];
-  PackageTarget() { PackageTarget_ctor_void(this); }
+  PackageTarget() { PackageTarget_ctor(this); }
   ~PackageTarget() { PackageTarget_dtor(this); }
 };
 
@@ -20023,7 +20023,7 @@ void Actor::InitiateGetUpPackage() {
     TESPackage_SetPackageLocation(package, &loc);
     PackageTarget target;
     PackageTarget_SetTargType(&target, 0);
-    PackageTarget_SetTargReference_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(&target, pCurrentProcess->GetOccupiedFurniture());
+    PackageTarget_SetTargReference_BSPointerHandle(&target, pCurrentProcess->GetOccupiedFurniture());
     TESPackage_SetPackageTarget(package, &target);
     package->eProcedureType = 0x13;
     AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
@@ -20096,7 +20096,7 @@ int Actor::GetDispositionForEmotions()
 }   // namespace ns_Actor_GetDispositionForEmotions
 
 // @f4 0x140d97050
-namespace ns_Actor_CalcArmorRating_void {
+namespace ns_Actor_CalcArmorRating {
 // src: PC_PDB_2019 0x140d97050
 
 class Actor;
@@ -20211,7 +20211,7 @@ float Actor::CalcArmorRating()
     }
     return fArmorRating;
 }
-}   // namespace ns_Actor_CalcArmorRating_void
+}   // namespace ns_Actor_CalcArmorRating
 
 // @f4 0x140d972a0
 namespace ns_Actor_SetTrespassing {
@@ -20232,7 +20232,7 @@ class TESObjectCELL;
 class BGSStoryEventManager;
 
 extern bool TESObjectCELL_IsActorTrespassing(TESObjectCELL *self, TESObjectREFR *apActor);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize, const char *apFormat, ...);
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize, const char *apFormat, ...);
 extern void SendHUDMessage_ShowHUDMessage(const char *apcMessageA, const char *apcSoundA, bool abThrottle, bool abWarning);
 extern TrespassPackage *ExtraDataList_GetTrespassPackage(ExtraDataList *self);
 extern TESForm *TESObjectCELL_GetOwner(const TESObjectCELL *self);
@@ -20538,7 +20538,7 @@ public:
 };
 
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern const char string_50[];
+extern const char str_s[];
 extern const char *sTrespassing_uValue_str;
 extern int iTrespassWarnings_uValue_str;
 extern unsigned int BGSTrespassEvent_uiIndex;
@@ -20555,7 +20555,7 @@ void Actor::SetTrespassing() {
     uiFlags |= 0x1000;
     if (!IsInCombat() && !bWasTrespassing) {
       char strTemp[260];
-      BSsprintf_char_u_int64_char(strTemp, 260, string_50, sTrespassing_uValue_str);
+      BSsprintf_char_uint64(strTemp, 260, str_s, sTrespassing_uValue_str);
       SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
     } else if (bWasTrespassing && ExtraDataList_GetTrespassPackage(extraList)) {
       return;
@@ -20681,7 +20681,7 @@ extern SettingT<INISettingCollection> fPlayerMaxLookUp;
 extern const float real_42b40000;       // default max pitch, degrees
 extern float DEG_TO_RAD_Actor;             // degrees to radians
 extern float DEG_1_Actor;             // degrees to radians (runtime copy)
-extern void* BSTSingletonSDMBase_pinstanceS_6;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // The handle-counted base of a reference (at +0x20 of the reference).
 class HandleRef
@@ -20778,7 +20778,7 @@ void Actor::Actor_SetLooking(float newPitch)
             maxDown = fMountedMaxLookingDown.uValue.f * DEG_1_Actor;
         maxUp = -(fHorseMaxUpwardPitch.uValue.f * DEG_1_Actor);
     }
-    else if (!PlayerCamera_IsCameraDrivingLooking(BSTSingletonSDMBase_pinstanceS_6))
+    else if (!PlayerCamera_IsCameraDrivingLooking(BSTSingletonSDMBase_pinstanceS_PlayerCamera))
     {
         uint32_t state = actorState.GetSitSleepState();
         if (state >= 3 && state <= 4)
@@ -21139,7 +21139,7 @@ class TESPackage;
 class AIProcess;
 class Actor;
 extern Actor* pPlayer_2;
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* aHandle, void* spSmartPointerOut);
 extern float Actor_GetMaxHeadTrackDistance(const Actor* self);
 extern float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR* self, const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace, bool abDiffZHeight);
@@ -21207,7 +21207,7 @@ BSPointerHandle<TESObjectREFR> Actor::GetHeadingTarget()
         result = pCurrentProcess->GetCurrentHeadTrackTarget();
         if (result.bits)
             return result;
-        if (pCurrentProcess && AIProcess_GetPackageThatIsRunning_AIProcess_2(pCurrentProcess) && this != pPlayer_2) {
+        if (pCurrentProcess && AIProcess_GetPackageThatIsRunning_2(pCurrentProcess) && this != pPlayer_2) {
             BSPointerHandle<TESObjectREFR> target;
             if (pCurrentProcess)
                 target = pCurrentProcess->target;
@@ -21244,15 +21244,15 @@ class bhkWorld;
 struct BSTDefaultScatterTable;
 template <class K, class V, class Table> class BSTHashMap;
 
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
   unsigned previous;
 
 public:
-  MemoryContext(unsigned context) : previous(etMemContextS_2) {
-    etMemContextS_2 = context;
+  MemoryContext(unsigned context) : previous(etMemContextS) {
+    etMemContextS = context;
   }
-  ~MemoryContext() { etMemContextS_2 = previous; }
+  ~MemoryContext() { etMemContextS = previous; }
 };
 
 struct BSHandleRefObject {
@@ -21378,20 +21378,20 @@ public:
   void AddReferenceUnique(ActorHandle ahActor, PROCESS_TYPE aWhichList);
   void AddActorToTempChangeList(Actor *apActor);
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
-inline ProcessLists *GetProcessLists() { return BSTSingletonSDMBase_pinstanceS_15; }
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
+inline ProcessLists *GetProcessLists() { return BSTSingletonSDMBase_pinstanceS_ProcessLists; }
 
 struct GameState {
   char data[0x360];
   unsigned uiFlags;
   bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
-extern GameState *pSaveLoadGame_2;
+extern GameState *pSaveLoadGame;
 struct GameUpdateState {
   char data[0x100d];
   bool bSuspended;
 };
-extern GameUpdateState *BSTSingletonSDMBase_pinstanceS_17;
+extern GameUpdateState *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern PlayerCharacter *pPlayer_2;
 inline PlayerCharacter *GetPlayer() { return pPlayer_2; }
 
@@ -21400,7 +21400,7 @@ public:
   unsigned GetHoursPassed() const;
   float GetHour() const;
 };
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 class ActorValue {
 public:
@@ -22062,7 +22062,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
       PowerArmor::HandleLeaveHigh(*this, (PROCESS_TYPE)3);
   }
   if (pCurrentProcess && pCurrentProcess->cProcessLevel <= 1)
-    SetLastSeenTime(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed());
+    SetLastSeenTime(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed());
   if (!(0.0f >= fVoiceTimer))
     UpdateVoiceTimer(true);
   ActorMethod288(0);
@@ -22158,8 +22158,8 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
   }
   if (!bInCombat && bContinuing)
     pCurrentProcess->CheckforNewPackage(this, false);
-  if (BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->bSuspended &&
-      !pSaveLoadGame_2->GetFlag(1)) {
+  if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bSuspended &&
+      !pSaveLoadGame->GetFlag(1)) {
     if (bContinuing)
       pCurrentProcess->CheckforNewPackage(this, false);
     HandleCombatProcessLevelChange((PROCESS_TYPE)eOldLevel, (PROCESS_TYPE)3);
@@ -22167,7 +22167,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
         ((GetQuestObject() && GetFlag(13)) ||
          pPlayer_2->IsActorFollowingEscortingPlayer(this))) {
       pCurrentProcess->SetLastTimeProcessed(
-          BSTSingletonSDMBase_pinstanceS_34->GetHour() - 1.0f, false);
+          BSTSingletonSDMBase_pinstanceS_Calendar->GetHour() - 1.0f, false);
       GetProcessLists()->AddReferenceUnique(GetActorHandle(), (PROCESS_TYPE)3);
     }
     m_uFlags |= 0x2000;
@@ -22528,25 +22528,25 @@ struct ProcessTransitionState {
 };
 
 extern bool RemoveSayToTopicInfoExtraData(ExtraDataList* extraData);
-extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* process);  // Effective package, including the interrupt package.
+extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* process);  // Effective package, including the interrupt package.
 extern ActiveEffectList* AIProcess_GetActiveEffectList(AIProcess* process);
 extern float Calendar_GetHour(const Calendar* calendar);
 extern bool HasOptionalByteAt10Offset574(const unsigned char* const* process);
 extern bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
 
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern ProcessTransitionState* BSTSingletonSDMBase_pinstanceS_17;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern ProcessTransitionState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern PlayerCharacter* pPlayer_2;
-__declspec(thread) extern unsigned int etMemContextS_2;  // Current thread's memory context.
+__declspec(thread) extern unsigned int etMemContextS;  // Current thread's memory context.
 
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(unsigned int context) : savedContext(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit ScopedMemoryContext(unsigned int context) : savedContext(etMemContextS) {
+        etMemContextS = context;
     }
 
-    ~ScopedMemoryContext() { etMemContextS_2 = savedContext; }
+    ~ScopedMemoryContext() { etMemContextS = savedContext; }
 
 private:
     unsigned int savedContext;
@@ -22570,7 +22570,7 @@ bool Actor::MovetoMiddleLow() {
     }
 
     if (static_cast<unsigned int>(GetProcessLevel()) <= kMiddleHighProcess) {
-        lastSeenTime = BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed();
+        lastSeenTime = BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed();
         if (HasLocationRefType(0)) {
             unsigned int seenTime = lastSeenTime;
             BGSEncounterZone* zone = GetEncounterZone();
@@ -22582,7 +22582,7 @@ bool Actor::MovetoMiddleLow() {
 
     if (currentProcess) {
         currentProcess->ActivateLastDoor(this);
-        TESPackage* package = AIProcess_GetPackageThatIsRunning_AIProcess_2(currentProcess);
+        TESPackage* package = AIProcess_GetPackageThatIsRunning_2(currentProcess);
         if (package &&
             ((package->type == kDoNothingPackage &&
               HasOptionalByteAt10Offset574(reinterpret_cast<const unsigned char* const*>(currentProcess))) ||
@@ -22608,12 +22608,12 @@ bool Actor::MovetoMiddleLow() {
         SetHavokDeath(true);
     }
 
-    BSTSingletonSDMBase_pinstanceS_15->RemoveReference(MakeProcessListHandle(), oldLevel);
-    BSTSingletonSDMBase_pinstanceS_15->RemoveAliveActor(MakeProcessListHandle());
-    BSTSingletonSDMBase_pinstanceS_15->RemoveIdleChatterActorList(MakeProcessListHandle());
-    BSTSingletonSDMBase_pinstanceS_15->RemoveRandomDialogueActorList(MakeProcessListHandle());
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(MakeProcessListHandle(), oldLevel);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveAliveActor(MakeProcessListHandle());
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveIdleChatterActorList(MakeProcessListHandle());
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveRandomDialogueActorList(MakeProcessListHandle());
 
-    if (!BSTSingletonSDMBase_pinstanceS_17->suppressProcessUpdates && currentProcess && currentProcess->currentPackage &&
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->suppressProcessUpdates && currentProcess && currentProcess->currentPackage &&
         currentProcess->currentPackage->type == kSleepPackage) {
         currentProcess->SetProcedureIndexRunning(0);
     }
@@ -22660,17 +22660,17 @@ bool Actor::MovetoMiddleLow() {
     if (currentProcess && currentProcess->GetCurrentFurniture().handle.value != 0)
         currentProcess->ClearFurniture(*this, kPreserveSitSleepState);
 
-    BSTSingletonSDMBase_pinstanceS_15->AddReference(MakeProcessListHandle(), kMiddleLowProcess);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(MakeProcessListHandle(), kMiddleLowProcess);
     if (!inCombat && reevaluatePackage)
         currentProcess->CheckforNewPackage(this, false);
 
-    if (BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->suppressProcessUpdates) {
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->suppressProcessUpdates) {
         if (reevaluatePackage)
             currentProcess->CheckforNewPackage(this, false);
         HandleCombatProcessLevelChange(oldLevel, kMiddleLowProcess);
         if (!inCombat && ((GetQuestObject() && NeedsProcessUpdate()) || pPlayer_2->IsActorFollowingPlayer(this))) {
-            currentProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - 1.0f, false);
-            ProcessLists* processLists = BSTSingletonSDMBase_pinstanceS_15;
+            currentProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, false);
+            ProcessLists* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             processLists->AddReferenceUnique(GetActorHandle(), kMiddleLowProcess);
         }
         processFlags |= 1u << 13;
@@ -22876,7 +22876,7 @@ public:
 class AIProcess {
 public:
     bool ActivateLastDoor(Actor* actor);
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2();  // Current interrupt package, falling back to the regular package.
+    TESPackage* AIProcess_GetPackageThatIsRunning_2();  // Current interrupt package, falling back to the regular package.
     TESPackage* GetRunOncePackage();  // Current interrupt package.
     void FinishDying(Actor* actor);
     void ProcessGetUpOneHour(Actor* actor);
@@ -23037,7 +23037,7 @@ private:
     {
         TESPackage* package = nullptr;
         if (currentProcess)
-            package = currentProcess->AIProcess_GetPackageThatIsRunning_AIProcess_2();
+            package = currentProcess->AIProcess_GetPackageThatIsRunning_2();
         return package;
     }
 
@@ -23132,24 +23132,24 @@ bool HasOptionalByteAt10Offset574(const unsigned char* const* process);
 bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
 unsigned int* AIProcess_GetCurrentFurnitureHandle(void* process, unsigned int* handle);
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
-extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_89;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
+extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
 extern PlayerCharacter* pPlayer_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
-extern TES* pSaveLoadGame_2;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TES* pSaveLoadGame;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 
 enum ThreadTask { kMoveToMiddleHigh = 110 };
 
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class ScopedThreadTask {
 public:
-    explicit ScopedThreadTask(ThreadTask task) : previousTask(etMemContextS_2)
+    explicit ScopedThreadTask(ThreadTask task) : previousTask(etMemContextS)
     {
-        etMemContextS_2 = task;
+        etMemContextS = task;
     }
-    ~ScopedThreadTask() { etMemContextS_2 = previousTask; }
+    ~ScopedThreadTask() { etMemContextS = previousTask; }
 
 private:
     int previousTask;
@@ -23176,7 +23176,7 @@ bool Actor::MovetoMiddleHigh()
     }
 
     currentProcess->ActivateLastDoor(this);
-    TESPackage* package = currentProcess->AIProcess_GetPackageThatIsRunning_AIProcess_2();
+    TESPackage* package = currentProcess->AIProcess_GetPackageThatIsRunning_2();
     if (package && package->type == PACKAGE_GET_UP)
         package = currentProcess->currentPackage.package;
     if (package &&
@@ -23236,12 +23236,12 @@ bool Actor::MovetoMiddleHigh()
 
     AnimationGraphPtr animationGraph;
     if (animationGraphHolder.GetAnimationGraphManagerImpl(animationGraph))
-        BSTSingletonSDMBase_pinstanceS_89->CancelAllLoadingIdlesForGraphManager(animationGraph);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton->CancelAllLoadingIdlesForGraphManager(animationGraph);
 
-    BSTSingletonSDMBase_pinstanceS_15->RemoveReference(MakeActorHandle(), oldLevel);
-    BSTSingletonSDMBase_pinstanceS_15->RemoveAliveActor(MakeActorHandle());
-    BSTSingletonSDMBase_pinstanceS_15->RemoveIdleChatterActorList(MakeActorHandle());
-    BSTSingletonSDMBase_pinstanceS_15->RemoveRandomDialogueActorList(MakeActorHandle());
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveReference(MakeActorHandle(), oldLevel);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveAliveActor(MakeActorHandle());
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveIdleChatterActorList(MakeActorHandle());
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->RemoveRandomDialogueActorList(MakeActorHandle());
 
     if (actorState.lifeState == LIFE_BLEEDOUT) {
         functions->SetLifeState(this, LIFE_ALIVE);
@@ -23270,9 +23270,9 @@ bool Actor::MovetoMiddleHigh()
     currentProcess->MoveToMiddleHigh();
     if (currentProcess->GetAlert())
         functions->DrawWeaponMagicHands(this, true);
-    BSTSingletonSDMBase_pinstanceS_15->AddReference(MakeActorHandle(), PROCESS_MIDDLE_HIGH);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->AddReference(MakeActorHandle(), PROCESS_MIDDLE_HIGH);
 
-    if (BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->updatingForms && !pSaveLoadGame_2->IsChangingCell()) {
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->updatingForms && !pSaveLoadGame->IsChangingCell()) {
         if (reevaluatePackage)
             currentProcess->CheckforNewPackage(this, false);
 
@@ -23280,8 +23280,8 @@ bool Actor::MovetoMiddleHigh()
         if (!functions->HasActiveCombatController(this) &&
             (pPlayer_2->IsActorFollowingEscortingPlayer(this) ||
              (GetQuestObject() && HasChangedProcess()))) {
-            currentProcess->SetLastTimeProcessed(BSTSingletonSDMBase_pinstanceS_34->Calendar_GetHour() - 1.0f, false);
-            ProcessLists* const processLists = BSTSingletonSDMBase_pinstanceS_15;
+            currentProcess->SetLastTimeProcessed(BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour() - 1.0f, false);
+            ProcessLists* const processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             processLists->AddReferenceUnique(GetActorHandle(), PROCESS_MIDDLE_HIGH);
         }
         processFlags |= 1u << kHasChangedProcessBit;
@@ -23295,7 +23295,7 @@ bool Actor::MovetoMiddleHigh()
                 if (alarmTarget && !alarmTarget->ShouldKeepTrespassPackage()) {
                     EndInterruptPackage(false);
                     const float radius = 5000.0f;
-                    BSTSingletonSDMBase_pinstanceS_17->EnumReferencesCloseToPoint(parentCell, position, radius, position, radius,
+                    BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(parentCell, position, radius, position, radius,
                         AIProcessUtils::LockDoorsatLocation, reinterpret_cast<__int64>(this));
                 }
             }
@@ -23493,7 +23493,7 @@ public:
     void AddDismembermentVelocityToLimb(const Actor& arActor, NiAVObject& arLimb);
 };
 
-extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_50;   // pinstanceS
+extern BGSDismembermentManager* BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager;   // pinstanceS
 extern BSFixedString BSDismembermentLimbExtraData_sTag;
 
 class Actor
@@ -23552,7 +23552,7 @@ void Actor::UpdateDismemberedLimbVel()
             }
         }
         if (pLimbNode)
-            BSTSingletonSDMBase_pinstanceS_50->AddDismembermentVelocityToLimb(*this, *pLimbNode);
+            BSTSingletonSDMBase_pinstanceS_BGSDismembermentManager->AddDismembermentVelocityToLimb(*this, *pLimbNode);
     }
 }
 }   // namespace ns_Actor_UpdateDismemberedLimbVel
@@ -23588,7 +23588,7 @@ extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int
 extern void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer *self, void const *apData,
                           unsigned int auiSize, unsigned int auiElementSize,
                           unsigned int aiUnusuedMetaDataArg);
-extern void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(BGSSaveGameBuffer *self, class TESForm const *apForm,
+extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer *self, class TESForm const *apForm,
                           unsigned int aiUnusuedMetaDataArg);
 class BGSSaveGameBuffer {
 public:
@@ -23728,19 +23728,19 @@ public:
   BSScrapArray<PathingMapEntry<PathingVirtualPointer> > requests;
 };
 
-extern const char BSTScatterTableKernel_deadbeef_224;
+extern const char BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase;
 struct CombatObjectTable {
   CombatObjectTable()
-      : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_224),
+      : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase),
         entries(0) {}
   unsigned flags, capacity, freeCount, lastFree;
   const void *sentinel;
   void *allocator;
   void *entries;
 };
-extern void BSTScatterTableBase_dtor_BGSSaveLoadManager_2(CombatObjectTable *self);
+extern void BSTScatterTableBase_dtor_uint64_CombatObjectBase(CombatObjectTable *self);
 struct CombatObjectMap {
-  ~CombatObjectMap() { BSTScatterTableBase_dtor_BGSSaveLoadManager_2(&table); }
+  ~CombatObjectMap() { BSTScatterTableBase_dtor_uint64_CombatObjectBase(&table); }
   void *state;
   CombatObjectTable table;
 };
@@ -23804,8 +23804,8 @@ struct MovementSettings {
   unsigned flags;
   bool SaveMovement() const { return ((flags >> 2) & 1) != 0; }
 };
-extern MovementSettings *pSaveLoadGame_2;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern MovementSettings *pSaveLoadGame;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 extern bool AIProcess_QFarGeometry(AIProcess const *self);
 extern void Actor_RemoveFarSkinObject(Actor *self);
@@ -23915,7 +23915,7 @@ __forceinline Actor *ResolveActor(const ActorHandle &source) {
 __forceinline void SaveActorHandle(BGSSaveGameBuffer *buffer,
                             const ActorHandle &handle) {
   ActorHolder holder(ResolveActor(handle));
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(buffer, (const TESForm *)holder.ref, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(buffer, (const TESForm *)holder.ref, 0);
 }
 
 // src: PC_PDB_2019 0x140d9efb0
@@ -23939,7 +23939,7 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   apSaveGameBuffer->SaveData(&cSoundCallBackSet, sizeof(cSoundCallBackSet));
   apSaveGameBuffer->SaveData(&fUpdateTargetTimer, sizeof(fUpdateTargetTimer));
   apSaveGameBuffer->SaveData(&fVoiceTimer, sizeof(fVoiceTimer));
-  float flastUpdateDelta = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_15) - fLastUpdate;
+  float flastUpdateDelta = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists) - fLastUpdate;
   apSaveGameBuffer->SaveData(&flastUpdateDelta, sizeof(flastUpdateDelta));
   apSaveGameBuffer->SaveData(&fCheckMyDeadBodyTimer,
                              sizeof(fCheckMyDeadBodyTimer));
@@ -23963,8 +23963,8 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   ForEachMagicCaster(visitor);
 
   for (unsigned i = 0; i < 4; ++i)
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pSelectedSpell[i], 0);
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pSelectedPower, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pSelectedSpell[i], 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pSelectedPower, 0);
   Modifiers_SaveGame(&HealthModifiers, apSaveGameBuffer);
   Modifiers_SaveGame(&ActionPointsModifiers, apSaveGameBuffer);
   Modifiers_SaveGame(&StaminaModifiers, apSaveGameBuffer);
@@ -23974,10 +23974,10 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   unsigned iaddedSpellCount = AddedSpellsA.count.size;
   apSaveGameBuffer->SaveData(&iaddedSpellCount, sizeof(iaddedSpellCount));
   for (unsigned i = 0; i < iaddedSpellCount; ++i)
-    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, (const TESForm *)AddedSpellsA[i], 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, (const TESForm *)AddedSpellsA[i], 0);
 
   bool bhasMovementController =
-      spMovementController && pSaveLoadGame_2->SaveMovement();
+      spMovementController && pSaveLoadGame->SaveMovement();
   apSaveGameBuffer->SaveData(&bhasMovementController,
                              sizeof(bhasMovementController));
   if (bhasMovementController)
@@ -23991,7 +23991,7 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   apSaveGameBuffer->SaveData(&iIntimidateBribeDayStamp,
                              sizeof(iIntimidateBribeDayStamp));
   apSaveGameBuffer->SaveData(&fUnderWaterTimer, sizeof(fUnderWaterTimer));
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pExclusiveBranch, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pExclusiveBranch, 0);
   bool btemp = bRaceSwitchPending;
   apSaveGameBuffer->SaveData(&btemp, sizeof(btemp));
   unsigned uisaveFlags2 = uiMoreFlags & ~0x20u;
@@ -24000,7 +24000,7 @@ void Actor::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   apSaveGameBuffer->SaveData(&bhasPerks, sizeof(bhasPerks));
   if (bhasPerks)
     Perks_SaveGame(pPerks, apSaveGameBuffer);
-  BGSSaveGameBuffer_SaveFormID_TESForm_u_int(apSaveGameBuffer, pSpeakingAnimArchType, 0);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pSpeakingAnimArchType, 0);
 }
 }   // namespace ns_Actor_SaveGame
 
@@ -25145,7 +25145,7 @@ public:
     void ForHighProcessArray(F& arFunctor) const;
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 class Actor
 {
@@ -25177,7 +25177,7 @@ void Actor::ClearCachedFactionFightReaction(bool abClearOtherActors)
             {
                 ClearActorCachedFightReactionFunctor kFunctor;
                 kFunctor.pActor = this;
-                BSTSingletonSDMBase_pinstanceS_15->ForHighProcessArray(kFunctor);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(kFunctor);
             }
             Actor* pPlayer = pPlayer_2;
             if (pPlayer->currentProcess)
@@ -25359,7 +25359,7 @@ extern unsigned short Actor_CalculateCrimeGold(Actor *self, int aeType,
                                     unsigned int aiValue);
 extern bool Crime_IsCrimeViolent(Crime *self);
 extern void TESFaction_SetPCAnEnemy(TESFaction *self, bool abVal, bool abClearCrime);
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize,
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          char const *apFormat, ...);
 extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *apcSoundA,
                           bool abThrottle, bool abWarning);
@@ -25492,7 +25492,7 @@ public:
   ActorHandle GetActorRefInHigh(TESNPC *, bool);
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern const char *sAddCrimeGold_uValue_str;
 struct HandleEntry {
@@ -25594,12 +25594,12 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Crime *apCrime) {
     NiPointer<Actor> ownerActor = invalid.get();
     if (owner->formType == 14) {
       faction = static_cast<TESFaction *>(owner);
-      ownerActor = BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(faction, false, true).get();
+      ownerActor = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(faction, false, true).get();
       if (ownerActor)
         faction = Actor_GetCrimeTrackingFaction(ownerActor);
     } else {
       TESNPC *npc = static_cast<TESNPC *>(owner);
-      ownerActor = BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(npc, false).get();
+      ownerActor = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(npc, false).get();
       if (!ownerActor)
         faction = npc->pCrimeFaction;
       else
@@ -25626,7 +25626,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Crime *apCrime) {
       if (gold) {
         char strTemp[260];
         const char *name = faction->fullName.GetFullName();
-        BSsprintf_char_u_int64_char(strTemp, sizeof(strTemp), "%u %s %s", gold, sAddCrimeGold_uValue_str,
+        BSsprintf_char_uint64(strTemp, sizeof(strTemp), "%u %s %s", gold, sAddCrimeGold_uValue_str,
                       name ? name : "");
         SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
       }
@@ -25742,7 +25742,7 @@ extern void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uin
 extern void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* sub, MsgDa6400* msg);
 
 // src: PC_PDB_2019 0x140da6400
-void fn_140da6400(ObjDa6400* self, void* arg2) {
+void LocalFn(ObjDa6400* self, void* arg2) {
     ScopedWriteLock guard(&self->lock434);
     if (!self->p420) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -26115,7 +26115,7 @@ struct StaggerBlockState
 // The default stagger action, the player and the camera state.
 extern BGSAction* StumbleStartAction_pForm;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern StaggerBlockState* BSTSingletonSDMBase_pinstanceS_57;
+extern StaggerBlockState* BSTSingletonSDMBase_pinstanceS_VATS;
 // The stagger graph variables.
 extern BSFixedString FixedStrings_strStaggerMagnitude;
 extern BSFixedString FixedStrings_strDirection;
@@ -26127,7 +26127,7 @@ void Actor::Stagger(STAGGER_MAGNITUDE aeMagnitude, BGSAction* apAction, const Hi
     if (Get3D() && pCurrentProcess && !static_cast<bool>((kActorState.uiFlags2 >> 9) & 1) && kActorState.nLifeState != 6 && !ShouldBeRagdolled())
     {
         bool bDirectional = apAction == StumbleStartAction_pForm && !IsMovementAnimationDriven();
-        if ((aeMagnitude > STAGGER_NONE || bDirectional) && apAction && !(this == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_57->iState == 1))
+        if ((aeMagnitude > STAGGER_NONE || bDirectional) && apAction && !(this == TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_VATS->iState == 1))
         {
             float fMagnitude = static_cast<float>(aeMagnitude);
             pCurrentProcess->SetStaggerMagnitude(fMagnitude);
@@ -26156,7 +26156,7 @@ void Actor::Stagger(STAGGER_MAGNITUDE aeMagnitude, BGSAction* apAction, const Hi
 }   // namespace ns_Actor_Stagger
 
 // @f4 0x140da6f10
-namespace ns_Actor_IsFollowing_Actor {
+namespace ns_Actor_IsFollowing_2 {
 class BSHandleRefObject
 {
 public:
@@ -26283,7 +26283,7 @@ bool Actor::IsFollowing(Actor* pTarget)
     }
     return bFollowing;
 }
-}   // namespace ns_Actor_IsFollowing_Actor
+}   // namespace ns_Actor_IsFollowing_2
 
 // @f4 0x140daa8d0
 namespace ns_Actor_ForceDetectEvent {
@@ -26461,12 +26461,12 @@ public:
     static PathingRequestFlyTakeOff* Create();
 };
 static_assert(sizeof(PathingRequestFlyTakeOff) == 0x160, "Takeoff request layout");
-extern "C" PathingRequestFlyTakeOff* PathingRequestFlyTakeOff_ctor_void(void* storage);
+extern "C" PathingRequestFlyTakeOff* PathingRequestFlyTakeOff_ctor(void* storage);
 
 inline PathingRequestFlyTakeOff* PathingRequestFlyTakeOff::Create()
 {
     void* storage = MemoryManager::GetSingleton().Allocate(sizeof(PathingRequestFlyTakeOff), 0, false);
-    return storage ? PathingRequestFlyTakeOff_ctor_void(storage) : nullptr;
+    return storage ? PathingRequestFlyTakeOff_ctor(storage) : nullptr;
 }
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -26522,7 +26522,7 @@ class Pathing {
 public:
     BSPathingLocation MakePathingLocation(const Actor* actor);
 };
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern const float real_7f7fffff; // Maximum pathing radius.
 
 class BSPathingAvoidNodeArray;
@@ -26538,7 +26538,7 @@ void Actor::RequestFlight()
     if (!HasRequestedFlight()) {
         BSTSmartPointer<PathingRequestFlyTakeOff> request = PathingRequestFlyTakeOff::Create();
         request->hConditionSubject = GetHandle();
-        ActorMover::BuildRequest(this, request, BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(this), real_7f7fffff, nullptr, false);
+        ActorMover::BuildRequest(this, request, BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this), real_7f7fffff, nullptr, false);
         SetPathfindingGoal(request);
     }
 }
@@ -26755,7 +26755,7 @@ public:
     bool DoAction(BGSActionData& actionData);
 };
 
-extern ActorMediator* BSTSingletonSDMBase_pinstanceS_287;
+extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 class ActorMover {
 public:
@@ -26805,7 +26805,7 @@ void Actor::StartFlight(FLY_STATE newState)
 
     __declspec(align(16)) NiPoint3 targetRotation = {0.0f, 0.0f, angle.z};
     SetupGraphTweener(position, targetRotation);
-    BSTSingletonSDMBase_pinstanceS_287->DoAction(actionData);
+    BSTSingletonSDMBase_pinstanceS_ActorMediator->DoAction(actionData);
 }
 }   // namespace ns_Actor_StartFlight
 
@@ -27199,7 +27199,7 @@ public:
     bool DoAction(BGSActionData&);
 };
 
-extern ActorMediator* BSTSingletonSDMBase_pinstanceS_287;
+extern ActorMediator* BSTSingletonSDMBase_pinstanceS_ActorMediator;
 
 class ActorMover {
 public:
@@ -27235,19 +27235,19 @@ void Actor::StopHover()
     targetRotation.z = angle.z;
     targetRotation.x = targetRotation.y = 0.0f;
     SetupGraphTweener(position, targetRotation);
-    BSTSingletonSDMBase_pinstanceS_287->DoAction(actionData);
+    BSTSingletonSDMBase_pinstanceS_ActorMediator->DoAction(actionData);
 }
 }   // namespace ns_Actor_StopHover
 
 // @f4 0x140dadc00
 namespace ns_Actor_CreateMovementController {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 // Sets the thread's memory context for its scope.
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -27421,13 +27421,13 @@ public:
                    bool abForceEquip, bool abPlaySounds, bool abApplyNow,
                    bool abLocked);
 };
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 struct QueueSettings {
   char pad[0x1e0];
   unsigned uiCount;
   bool IsActive() const { return uiCount > 0; }
 };
-extern QueueSettings *BSTSingletonSDMBase_pinstanceS_26;
+extern QueueSettings *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 class TESObjectREFR : public TESForm {
 public:
   struct RemoveItemData {
@@ -27720,9 +27720,9 @@ ObjectRefHandle Actor::RemoveItem(RemoveItemData &arData) {
       BGSObjectInstanceT<TESObjectWEAP> bestWeapon =
           GetBestWeapon(COMBAT_WEAPON_TYPE_7, WEAPON_TYPE_NONE, false, 0);
       if (bestWeapon.pObject && !WearingObject(static_cast<TESBoundObject *>(bestWeapon.pObject), 0)) {
-        ActorEquipManager *pequipManager = BSTSingletonSDMBase_pinstanceS_71;
+        ActorEquipManager *pequipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         pequipManager->EquipObject(this, bestWeapon, GetInventoryItemStack(bestWeapon), 1, 0,
-                                   !BSTSingletonSDMBase_pinstanceS_26->IsActive(), false, true, false, false);
+                                   !BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->IsActive(), false, true, false, false);
       }
     }
   }
@@ -27848,7 +27848,7 @@ class TESNPC;
 class AIProcess;
 class TaskQueueInterface;
 
-extern char BSTScatterTableKernel_deadbeef_79[];                 // empty BSTScatterTable sentinel
+extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3[];                 // empty BSTScatterTable sentinel
 extern Actor* pPlayer_2;                 // PlayerCharacter singleton
 extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterface singleton
 
@@ -27877,7 +27877,7 @@ protected:
         : uiCapacity(0)
         , uiFree(0)
         , uiLastFree(0)
-        , pSentinel(BSTScatterTableKernel_deadbeef_79)
+        , pSentinel(BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3)
         , pEntries(nullptr)
     {}
 
@@ -28134,7 +28134,7 @@ void Actor::ScaleSkinBones(NiAVObject* apRoot, const BoneScaleMap* apScaleMap)
 }   // namespace ns_Actor_ScaleSkinBones
 
 // @f4 0x140dae240
-namespace ns_Actor_SetPathfindingGoal_BSPathingLocation_float_BSPathingAvoidNodeArray {
+namespace ns_Actor_SetPathfindingGoal_BSPathingLocation {
 // src: PC_PDB_2019 0x140dae240
 // Sets the actor's pathfinding goal from a pathing location.
 
@@ -28193,11 +28193,11 @@ public:
 // previous one back when the scope ends.
 struct ThreadMemoryContextScope
 {
-    explicit ThreadMemoryContextScope(uint32_t aContext) : m_savedContext(etMemContextS_2)
+    explicit ThreadMemoryContextScope(uint32_t aContext) : m_savedContext(etMemContextS)
     {
-        etMemContextS_2 = aContext;
+        etMemContextS = aContext;
     }
-    ~ThreadMemoryContextScope() { etMemContextS_2 = m_savedContext; }
+    ~ThreadMemoryContextScope() { etMemContextS = m_savedContext; }
 
     uint32_t m_savedContext;
 };
@@ -28213,19 +28213,19 @@ bool Actor::SetPathfindingGoal(BSPathingLocation& aGoalLocation, float afTargetR
     return GetCurrentActorMover()->SetGoal(aGoalLocation.Location, l_pCellObj, l_pWorldSpace,
         afTargetRadius, apAvoidNodes);
 }
-}   // namespace ns_Actor_SetPathfindingGoal_BSPathingLocation_float_BSPathingAvoidNodeArray
+}   // namespace ns_Actor_SetPathfindingGoal_BSPathingLocation
 
 // @f4 0x140dae310
-namespace ns_Actor_SetPathfindingGoal_Actor {
+namespace ns_Actor_SetPathfindingGoal_BSTSmartPointer {
 // addr: 0x140dae310
 // src: reasoned; PC_PDB_2019 0x140dae310 (Actor::SetPathfindingGoal)
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct Scope
 {
-    Scope(unsigned int c) : saved(etMemContextS_2) /* enter */ { etMemContextS_2 = c; }
-    ~Scope() /* leave */ { etMemContextS_2 = saved; }
+    Scope(unsigned int c) : saved(etMemContextS) /* enter */ { etMemContextS = c; }
+    ~Scope() /* leave */ { etMemContextS = saved; }
     unsigned int saved;
 };
 
@@ -28250,16 +28250,16 @@ struct Mover;
 struct Ref;
 bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray* p);
 
-struct Actor140dae310
+struct LocalActor
 {
     char Unk000[0x300];
     void* pCurrentProcess;
 };
 
-Mover* Actor_GetCurrentActorMover(Actor140dae310* self);
-bool ActorMover_SetGoal_ActorMover(Mover* mover, const Ref& req);
+Mover* Actor_GetCurrentActorMover(LocalActor* self);
+bool ActorMover_SetGoal_BSTSmartPointer(Mover* mover, const Ref& req);
 
-bool Actor_SetPathfindingGoal_Actor(Actor140dae310* self, const Ref& aspPathingRequest)
+bool Actor_SetPathfindingGoal_BSTSmartPointer(LocalActor* self, const Ref& aspPathingRequest)
 {
     Scope scope(0x4a);
     if (aspPathingRequest.pPtr && self->pCurrentProcess)
@@ -28280,9 +28280,9 @@ bool Actor_SetPathfindingGoal_Actor(Actor140dae310* self, const Ref& aspPathingR
         if (p)
             BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(p);
     }
-    return ActorMover_SetGoal_ActorMover(Actor_GetCurrentActorMover(self), aspPathingRequest);
+    return ActorMover_SetGoal_BSTSmartPointer(Actor_GetCurrentActorMover(self), aspPathingRequest);
 }
-}   // namespace ns_Actor_SetPathfindingGoal_Actor
+}   // namespace ns_Actor_SetPathfindingGoal_BSTSmartPointer
 
 // @f4 0x140dae740
 namespace ns_Actor_SetPathfindingRequestAndPath {
@@ -28308,8 +28308,8 @@ enum MEM_CONTEXT { kPathingContext = 0x4a };
 
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS) { etMemContextS = context; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -28469,21 +28469,21 @@ bool Actor::SetPathfindingRequestAndPath(const BSTSmartPointer<BSPathingRequest>
 }   // namespace ns_Actor_SetPathfindingRequestAndPath
 
 // @f4 0x140daf160
-namespace ns_Actor_BuildRequest_Actor_3 {
+namespace ns_Actor_BuildRequest_TESForm {
 // src: PC_PDB_2019 0x140daf160
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocationContextScope {
     int32_t iPrevious;
 
     AllocationContextScope(int32_t aiContext) {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
 
     ~AllocationContextScope() {
-        etMemContextS_2 = iPrevious;
+        etMemContextS = iPrevious;
     }
 };
 
@@ -28606,17 +28606,17 @@ void Actor::BuildRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointer
     GetControllingActor(spactor);
     spactor.m_pObject->BuildRequest(aspRequest, aGoalLocation, pCell, pWorld, afTargetRadius, apAvoidNodes, abWalkingExitsOnly);
 }
-}   // namespace ns_Actor_BuildRequest_Actor_3
+}   // namespace ns_Actor_BuildRequest_TESForm
 
 // @f4 0x140daf390
 namespace ns_Actor_BuildRequestForAnalysisOnly {
-extern __declspec(thread) uint32_t etMemContextS_2;   // this thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // this thread's memory context
 
 // Switches the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -28733,7 +28733,7 @@ public:
     BSPathingLocation MakePathingLocation(const Actor* apActor);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class TESObjectREFR {
 public:
@@ -28755,7 +28755,7 @@ public:
 bool Actor::IsOnWaterTriangle() const {
     bool bResult = false;
     if (GetRelevantWaterHeight() > fPositionZ) {
-        BSPathingLocation pathingLocation = BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(this);
+        BSPathingLocation pathingLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this);
         FindTriangleForLocationWaterFilter filter(GetRelevantWaterHeight(), GetTraversalFlags(), 0.0f, 64.0f);
         BSFastNavmeshTriLocation navmeshLocation;
         if (pathingLocation.ResolveNavMeshInfo(filter) && pathingLocation.GetFastNavMeshTriLocation(navmeshLocation))
@@ -28817,11 +28817,11 @@ struct LocationFinder
     Location Pathing_MakePathingLocation_Actor(Actor* actor);
 };
 
-extern LocationFinder* BSTSingletonSDMBase_pinstanceS_3;
+extern LocationFinder* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint8_t Actor_GetTraversalFlags(Actor* actor);
 void FindTriangleForLocationTraversableFilter_ctor(SearchParams* params, uint8_t flags, float minDistance, float maxDistance);
-Location BSPathingLocation_ctor_NiPoint3_BSPathingLocation_FindTriangleForLocationFilter(void* position, const Location& start, const SearchParams& params);
+Location BSPathingLocation_ctor_FindTriangleForLocationFilter(void* position, const Location& start, const SearchParams& params);
 bool BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(Location* location, const SearchParams& params);
 bool BSPathingLocation_GetFastNavMeshTriLocation(Location* location, TriangleRef* triangle);
 
@@ -28846,12 +28846,12 @@ bool Actor::Actor_IsOnInvalidTriangle()
     bool result = false;
     if ((uint8_t)(process->flags >> 11) & 1)
     {
-        Location current = BSTSingletonSDMBase_pinstanceS_3->Pathing_MakePathingLocation_Actor(this);
+        Location current = BSTSingletonSDMBase_pinstanceS_Pathing->Pathing_MakePathingLocation_Actor(this);
         if (current.triangle == 0xffff)
         {
             SearchParams params;
             FindTriangleForLocationTraversableFilter_ctor(&params, Actor_GetTraversalFlags(this) & 0xef, 0.0f, real_42800000);
-            Location nearest = BSPathingLocation_ctor_NiPoint3_BSPathingLocation_FindTriangleForLocationFilter(position, current, params);
+            Location nearest = BSPathingLocation_ctor_FindTriangleForLocationFilter(position, current, params);
             TriangleRef triangle;
             if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&nearest, params) && BSPathingLocation_GetFastNavMeshTriLocation(&nearest, &triangle))
                 result = triangle.navMesh->triangles[triangle.index].flags & 1;
@@ -29097,11 +29097,11 @@ public:
 
 class Actor;
 
-struct Lambda_lambda_21e7ff94_operator_call {
+struct Lambda_Actor_lambda_21e7ff94_operator_call {
     BSPathingLocation* pDest;
     const MovementMessageWarpToLocation* pWarp;
     PathingCell** ppCell;
-    Lambda_lambda_21e7ff94_operator_call(BSPathingLocation& d, const MovementMessageWarpToLocation& w, PathingCell*& c) : pDest(&d), pWarp(&w), ppCell(&c) {}
+    Lambda_Actor_lambda_21e7ff94_operator_call(BSPathingLocation& d, const MovementMessageWarpToLocation& w, PathingCell*& c) : pDest(&d), pWarp(&w), ppCell(&c) {}
     BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction> spInteraction) const;
 };
 
@@ -29127,7 +29127,7 @@ BSContainer::ForEachResult Actor::OnWarpActor(const MovementMessageWarpToLocatio
         PathingCell* ppathingCell = static_cast<PathingCell*>(spCell.pPtr);
         WarpTo(dest.Location, arWarpToLocation.EulerAngles.z, arWarpToLocation.EulerAngles.x, ppathingCell->GetCell(), ppathingCell->GetWorldSpace(), false, false, false);
         if (IsBeingRidden()) {
-            ForEachRefrInteraction(Lambda_lambda_21e7ff94_operator_call(dest, arWarpToLocation, ppathingCell));
+            ForEachRefrInteraction(Lambda_Actor_lambda_21e7ff94_operator_call(dest, arWarpToLocation, ppathingCell));
         }
         WarpFollowers(dest.Location, arWarpToLocation.EulerAngles.z, arWarpToLocation.EulerAngles.x, ppathingCell->GetCell(), ppathingCell->GetWorldSpace(), false, false);
     }
@@ -29294,12 +29294,12 @@ public:
     void SetLocObject(TESObjectCELL* apObject) { PackageLocation_SetLocCell(apObject); }
 };
 
-extern void* BGSPackageDataLocation_vftable;
-extern void* BGSPackageDataLocation_vftable_2;
+extern void* BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
+extern void* BGSPackageDataLocation_vftable_IPackageData;
 extern void* BGSPackageDataPointerTemplate_vftable;
 extern void* BGSPackageDataPointerTemplate_vftable_2;
-extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
-extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2;
+extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
+extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
 
 class IPackageDataAIWorldLocationHandle
 {
@@ -29313,8 +29313,8 @@ class BGSNamedPackageData : public IPackageDataAIWorldLocationHandle
 public:
     ~BGSNamedPackageData()
     {
-        pVTable = &BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
-        pVTablePackageData = &BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_2;
+        pVTable = &BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle;
+        pVTablePackageData = &BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
     }
 
     BSFixedString sName;
@@ -29323,7 +29323,7 @@ public:
 class BGSPackageDataPointerTemplate : public BGSNamedPackageData
 {
 public:
-    void BGSPackageDataPointerTemplate_ctor_BGSPackageData_2();
+    void BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle();
     ~BGSPackageDataPointerTemplate()
     {
         pVTable = &BGSPackageDataPointerTemplate_vftable;
@@ -29341,9 +29341,9 @@ class BGSPackageDataLocation : public BGSPackageDataPointerTemplate
 public:
     BGSPackageDataLocation()
     {
-        BGSPackageDataPointerTemplate_ctor_BGSPackageData_2();
-        pVTable = &BGSPackageDataLocation_vftable;
-        pVTablePackageData = &BGSPackageDataLocation_vftable_2;
+        BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle();
+        pVTable = &BGSPackageDataLocation_vftable_IAIWorldLocationHandle;
+        pVTablePackageData = &BGSPackageDataLocation_vftable_IPackageData;
     }
 };
 
@@ -29395,7 +29395,7 @@ public:
     bool GetPathingCell(TESObjectCELL* apCell, BSTSmartPointer<BSPathingCell>& arCell);
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class PlayerCharacter
 {
@@ -29412,7 +29412,7 @@ struct GameFlags
     bool Bit1() const { return (uiFlags >> 1) & 1; }
 };
 
-extern GameFlags* pSaveLoadGame_2;
+extern GameFlags* pSaveLoadGame;
 
 class CombatPathStartedEvent
 {
@@ -29525,7 +29525,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
 
         if (pParentCell && (pParentCell->cCellFlags & 1) && pParentCell->GetActorInLockList(*this)) {
             BSTSmartPointer<BSPathingCell> spparentPathingCell;
-            if (BSTSingletonSDMBase_pinstanceS_3->GetPathingCell(pParentCell, spparentPathingCell) && spparentPathingCell
+            if (BSTSingletonSDMBase_pinstanceS_Pathing->GetPathingCell(pParentCell, spparentPathingCell) && spparentPathingCell
                 && sprequest->kStart.GetCell() != spparentPathingCell
                 && pParentCell->IsLastLockListActorLeaving(*this)) {
                 pParentCell->SetWarnToLeave(true);
@@ -29550,7 +29550,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
         }
 
         if (pCurrentProcess && pCurrentProcess->cProcessLevel && (uiFormFlags & 0xc0000) == 0x80000 && sprequest->bFlag139
-            && !pSaveLoadGame_2->Bit1())
+            && !pSaveLoadGame->Bit1())
             StopInteractingQuick(true, true, true);
     }
 
@@ -29710,7 +29710,7 @@ struct Self_140db1db0
 };
 
 extern char IMovementSetWarp_TypeString;
-extern void* BSTSingletonSDMBase_pinstanceS_285;
+extern void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
 void* Actor_GetCurrentActorMover();
 void ActorMover_GetCurrentRequest(void* token, Ref_140db1db0* ref);
@@ -29768,7 +29768,7 @@ int Actor_OnPathComplete(Self_140db1db0* self, Arg_140db1db0* arg)
     if (found != 0)
         found->unk18(&arg->target);
 
-    BSPathEventManager_TriggerEvents(BSTSingletonSDMBase_pinstanceS_285, arg->target, true);
+    BSPathEventManager_TriggerEvents(BSTSingletonSDMBase_pinstanceS_BSPathEventManager, arg->target, true);
 
     return 1;
 }
@@ -29861,7 +29861,7 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 
     // SetGraphVariable, int value form (not bound in the symbol map)
-    bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(const BSFixedString& arName, int aiValue);
+    bool IAnimationGraphManagerHolder_SetGraphVariable_int(const BSFixedString& arName, int aiValue);
 };
 
 class IKeywordFormBase
@@ -30147,7 +30147,7 @@ BSContainer::ForEachResult Actor::OnFreezeDirection(const MovementMessageFreezeD
         unsigned int uiDirection = CalculateIntegerDirection(arFreezeDirectionMessage.fDirection);
         if (arFreezeDirectionMessage.eFreeze == MovementMessageFreezeDirection::kFreeze)
         {
-            IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(syncFreezeDirection, uiDirection);
+            IAnimationGraphManagerHolder_SetGraphVariable_int(syncFreezeDirection, uiDirection);
             actionData.strEvent = freezeEventSC;
             actionData.DoIt();
             if (arFreezeDirectionMessage.eFreeze == MovementMessageFreezeDirection::kFreeze && pCurrentProcess)
@@ -30155,7 +30155,7 @@ BSContainer::ForEachResult Actor::OnFreezeDirection(const MovementMessageFreezeD
         }
         else
         {
-            IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(syncBlendDirection, uiDirection);
+            IAnimationGraphManagerHolder_SetGraphVariable_int(syncBlendDirection, uiDirection);
             actionData.strEvent = blendEventSC;
             actionData.DoIt();
             if (pCurrentProcess)
@@ -30511,7 +30511,7 @@ public:
     void ForHighProcessArray(Functor& arFunctor) const;
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;  // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // ProcessLists::pinstanceS
 
 // src: PC_PDB_2019 0x140db50f0
 void Actor::FindHorsetoRideOnLoad()
@@ -30530,7 +30530,7 @@ void Actor::FindHorsetoRideOnLoad()
         else
         {
             FindHorsetoRideFunctor functor(this);
-            BSTSingletonSDMBase_pinstanceS_15->ForHighProcessArray(functor);
+            BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(functor);
             if (!functor.pHorse)
                 return;
             sphorse = functor.pHorse;
@@ -30558,11 +30558,11 @@ class TBO_InstanceData;
 enum MEM_CONTEXT { kClearPathMemory = 0x4a, kActorPackageMemory = 0x6d };
 class AutoMemContext {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -30839,8 +30839,8 @@ const BGSKeyword* GetPassengerSeatKeyword();
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
 extern "C" PlayerCharacter* pPlayer_2;
-extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: PC_PDB_2019 0x140db5250
 bool Actor::InitiateMountPackage(Actor* requestedMount)
@@ -30866,7 +30866,7 @@ bool Actor::InitiateMountPackage(Actor* requestedMount)
                 if (!Get3D())
                     goto checkMount;
                 FindHorsetoRideFunctor findHorse(this);
-                BSTSingletonSDMBase_pinstanceS_15->ForHighProcessArray(findHorse);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->ForHighProcessArray(findHorse);
                 if (!findHorse.GetHorse())
                     goto checkMount;
                 findHorse.GetHorse()->IncRefCount();
@@ -30898,7 +30898,7 @@ bool Actor::InitiateMountPackage(Actor* requestedMount)
                     } else if (pCurrentProcess->CalculateMountPosition(*this, *mount, 0.0f, 0.0f, 0.0f)) {
                         if (this == TESObjectREFR_pPlayerRefr) {
                             if (mount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
-                                BSTSingletonSDMBase_pinstanceS_6->StartFurnitureMode(mount);
+                                BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartFurnitureMode(mount);
                             pPlayer_2->GetCurrentActorMover()->IsPathingComplete();
                             pPlayer_2->SetAIControlledToPosition(true);
                             mount->DisableInputForPlayer("BeginMountState", 0x964);
@@ -30990,17 +30990,17 @@ public:
     void SetPackageTarget(PackageTarget *);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t PackageLocation_ctor_void(uint8_t *);
+uint8_t PackageLocation_ctor(uint8_t *);
 void PackageLocation_dtor(uint8_t *);
 
 void PackageTarget_dtor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x140db5b90
@@ -31015,7 +31015,7 @@ void Actor::InitiateClearMountPosition()
     if (*(int64_t *)(self + 0x300) != 0) {
         this_00 = ((uint8_t *)(TESPackage::CreatePackage((PTYPE)(0x2b))));
         *(uint32_t *)(this_00 + 0x20) = *(uint32_t *)(this_00 + 0x20) & 0xfffffff9;
-        PackageLocation_ctor_void(s30);
+        PackageLocation_ctor(s30);
         ((PackageLocation *)(s30))->SetLocReference((TESObjectREFR *)((uint8_t *)self));
         ((TESPackage *)(this_00))->SetPackageLocation((PackageLocation const *)(s30));
         InitializeFields0And8And10((uint8_t *)s48);
@@ -31037,12 +31037,12 @@ void Actor::InitiateClearMountPosition()
 
 // @f4 0x140db5cc0
 namespace ns_Actor_InitiateClearPowerArmorExit {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's context value for the lifetime of the scope.
 struct ContextScope {
-    ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -31461,21 +31461,21 @@ public:
 };
 
 Unknown_Message* TESPackage_CreatePackage(uint32_t kind);
-void PackageLocation_ctor_void(Unknown_Temp1* temp);
+void PackageLocation_ctor(Unknown_Temp1* temp);
 void PackageLocation_SetLocReference(Unknown_Temp1* temp, Unknown* object);
 void PackageLocation_dtor(Unknown_Temp1* temp);
 void TESPackage_SetPackageLocation(Unknown_Message* message, Unknown_Temp1* temp);
-void PackageTarget_ctor_void(Unknown_Temp2* temp);
+void PackageTarget_ctor(Unknown_Temp2* temp);
 void PackageTarget_dtor(Unknown_Temp2* temp);
 void TESPackage_SetPackageTarget(Unknown_Message* message, Unknown_Temp2* temp);
 void PackageTarget_SetTargType(Unknown_Part* part, uint32_t value);
-void PackageTarget_SetTargReference_TESObjectREFR(Unknown_Part* part, Unknown* object);
+void PackageTarget_SetTargReference(Unknown_Part* part, Unknown* object);
 void TESPackage_CopyAllFlags(Unknown_Message* message, void* value);
 void AIProcess_ComputeLastTimeProcessed(Unknown_Inner* inner);
 bool AIProcess_GetIgnoringCombat(Unknown_Inner* inner);
 void AIProcess_SetIgnoringCombat(Unknown_Inner* inner, bool value);
 void CombatController_PauseCombat(Unknown_Other* other);
-void Actor_PerformAction_u_int_TESObjectREFR(Unknown* object, uint32_t id, uint32_t arg);
+void Actor_PerformAction_uint(Unknown* object, uint32_t id, uint32_t arg);
 
 // Builds a message for the object, hands it to the object and finishes the inner state.
 void Unknown::Actor_InitiateClearPowerArmorExit()
@@ -31486,15 +31486,15 @@ void Unknown::Actor_InitiateClearPowerArmorExit()
         message->flags &= ~6u;
         message->flags |= 0x100000;
         Unknown_Temp1 temp1;
-        PackageLocation_ctor_void(&temp1);
+        PackageLocation_ctor(&temp1);
         PackageLocation_SetLocReference(&temp1, this);
         TESPackage_SetPackageLocation(message, &temp1);
         Unknown_Temp2 temp2;
-        PackageTarget_ctor_void(&temp2);
+        PackageTarget_ctor(&temp2);
         TESPackage_SetPackageTarget(message, &temp2);
         message->unkC0 = 0x33;
         PackageTarget_SetTargType(message->unk40, 0);
-        PackageTarget_SetTargReference_TESObjectREFR(message->unk40, this);
+        PackageTarget_SetTargReference(message->unk40, this);
         if (unk300->unk20) {
             TESPackage_CopyAllFlags(message, unk300->unk20);
         }
@@ -31504,7 +31504,7 @@ void Unknown::Actor_InitiateClearPowerArmorExit()
             AIProcess_SetIgnoringCombat(unk300, true);
             if (unk328) {
                 CombatController_PauseCombat(unk328);
-                Actor_PerformAction_u_int_TESObjectREFR(this, 0x95, 0);
+                Actor_PerformAction_uint(this, 0x95, 0);
             }
         }
         PackageTarget_dtor(&temp2);
@@ -31524,7 +31524,7 @@ public:
 };
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
-void BaseExtraList_RemoveExtra_u_char(void* list, uint8_t flags);
+void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
 
 // Holds a write lock for its lifetime.
 struct WriteLocker
@@ -31560,7 +31560,7 @@ void Object::Actor_RemoveExtraArrows3D()
 {
     Data* d = data;
     WriteLocker locker(&d->lock);
-    BaseExtraList_RemoveExtra_u_char(d->list, 0x98);
+    BaseExtraList_RemoveExtra_uchar(d->list, 0x98);
 }
 }   // namespace ns_Actor_RemoveExtraArrows3D
 
@@ -31759,11 +31759,11 @@ public:
   ExtraDataList *spExtraList;
   void PreloadRaceData(TESRace *apRace);
 };
-extern void BSFixedString_ctor_void(BSFixedString *);
+extern void BSFixedString_ctor(BSFixedString *);
 extern void BSFixedString_dtor(BSFixedString *);
 class LocalFixedString : public BSFixedString {
 public:
-  LocalFixedString() { BSFixedString_ctor_void(this); }
+  LocalFixedString() { BSFixedString_ctor(this); }
   ~LocalFixedString() { BSFixedString_dtor(this); }
 };
 namespace AnimationSystemUtils {
@@ -31813,7 +31813,7 @@ public:
 };
 
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock); // LockForWrite
-void BaseExtraList_RemoveExtra_u_char(void* list, uint8_t flags);
+void BaseExtraList_RemoveExtra_uchar(void* list, uint8_t flags);
 
 // Holds a write lock for its lifetime.
 struct WriteLocker
@@ -31849,7 +31849,7 @@ void Object::Actor_UnloadRaceData()
 {
     Data* d = data;
     WriteLocker locker(&d->lock);
-    BaseExtraList_RemoveExtra_u_char(d->list, 0xb1);
+    BaseExtraList_RemoveExtra_uchar(d->list, 0xb1);
 }
 }   // namespace ns_Actor_UnloadRaceData
 
@@ -31947,146 +31947,146 @@ void Actor::ForceUpdateCachedMovementType()
 }   // namespace ns_Actor_ForceUpdateCachedMovementType
 
 // @f4 0x140db7eb0
-#pragma push_macro("ActorVtbl_140db7eb0")
-#pragma push_macro("Actor_140db7eb0")
-#pragma push_macro("BGSMovementType_140db7eb0")
-#pragma push_macro("BSAnimationGraphManager_140db7eb0")
-#pragma push_macro("BSFixedString_140db7eb0")
-#pragma push_macro("BSTSmartPointer_AnimGraph_140db7eb0")
-#pragma push_macro("BaseMoveType_140db7eb0")
-#pragma push_macro("GetMotionStateFunctor_140db7eb0")
-#pragma push_macro("IAnimationGraphManagerHolder_140db7eb0")
-#pragma push_macro("TESRace_140db7eb0")
+#pragma push_macro("LocalActorVtbl")
+#pragma push_macro("LocalActor")
+#pragma push_macro("LocalBGSMovementType")
+#pragma push_macro("LocalBSAnimationGraphManager")
+#pragma push_macro("LocalBSFixedString")
+#pragma push_macro("LocalBSTSmartPointer_AnimGraph")
+#pragma push_macro("LocalBaseMoveType")
+#pragma push_macro("LocalGetMotionStateFunctor")
+#pragma push_macro("LocalIAnimationGraphManagerHolder")
+#pragma push_macro("LocalTESRace")
 namespace ns_Actor_GetMovementType {
 // addr: 0x140db7eb0
 // src: Fallout Actor::GetMovementType (PC_PDB_2019 0x140db7eb0)
 
-#define BSFixedString_140db7eb0 BSFixedString
-#define BGSMovementType_140db7eb0 BGSMovementType
-#define BaseMoveType_140db7eb0 BaseMoveType
-#define GetMotionStateFunctor_140db7eb0 GetMotionStateFunctor
-#define BSAnimationGraphManager_140db7eb0 BSAnimationGraphManager
-#define IAnimationGraphManagerHolder_140db7eb0 IAnimationGraphManagerHolder
-#define TESRace_140db7eb0 TESRace
-#define Actor_140db7eb0 Actor
-#define ActorVtbl_140db7eb0 ActorVtbl
-#define BSTSmartPointer_AnimGraph_140db7eb0 BSTSmartPointer_AnimGraph
+#define LocalBSFixedString BSFixedString
+#define LocalBGSMovementType BGSMovementType
+#define LocalBaseMoveType BaseMoveType
+#define LocalGetMotionStateFunctor GetMotionStateFunctor
+#define LocalBSAnimationGraphManager BSAnimationGraphManager
+#define LocalIAnimationGraphManagerHolder IAnimationGraphManagerHolder
+#define LocalTESRace TESRace
+#define LocalActor Actor
+#define LocalActorVtbl ActorVtbl
+#define LocalBSTSmartPointer_AnimGraph BSTSmartPointer_AnimGraph
 
-class BSFixedString_140db7eb0
+class LocalBSFixedString
 {
 public:
-    BSFixedString_140db7eb0();
-    ~BSFixedString_140db7eb0();
+    LocalBSFixedString();
+    ~LocalBSFixedString();
     void* data;
 };
 
-class BGSMovementType_140db7eb0
+class LocalBGSMovementType
 {
 public:
-    enum BaseMoveType_140db7eb0
+    enum LocalBaseMoveType
     {
         BMT_WALK = 0
     };
-    static BGSMovementType_140db7eb0* GetMovementTypeFromID(const BSFixedString_140db7eb0& id);
-    static BGSMovementType_140db7eb0* GetDefaultMovementType(BaseMoveType_140db7eb0 type);
+    static LocalBGSMovementType* GetMovementTypeFromID(const LocalBSFixedString& id);
+    static LocalBGSMovementType* GetDefaultMovementType(LocalBaseMoveType type);
 };
 
 namespace AnimationSystemUtils
 {
-    struct GetMotionStateFunctor_140db7eb0
+    struct LocalGetMotionStateFunctor
     {
-        BSFixedString_140db7eb0* pString;
+        LocalBSFixedString* pString;
         bool bFound;
     };
 }
 
-class BSAnimationGraphManager_140db7eb0
+class LocalBSAnimationGraphManager
 {
 public:
-    virtual ~BSAnimationGraphManager_140db7eb0();
+    virtual ~LocalBSAnimationGraphManager();
     long uiRefCount;
     template <class T> void VisitActiveGraph(const T& functor) const;
 };
 
-struct BSTSmartPointer_AnimGraph_140db7eb0
+struct LocalBSTSmartPointer_AnimGraph
 {
-    BSAnimationGraphManager_140db7eb0* pPtr;
+    LocalBSAnimationGraphManager* pPtr;
 };
 
-class IAnimationGraphManagerHolder_140db7eb0
+class LocalIAnimationGraphManagerHolder
 {
 public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_AnimGraph_140db7eb0& arManager) const;
+    virtual bool GetAnimationGraphManagerImpl(LocalBSTSmartPointer_AnimGraph& arManager) const;
 };
 
-class TESRace_140db7eb0
+class LocalTESRace
 {
 public:
-    BGSMovementType_140db7eb0* GetBaseMovementType(BGSMovementType_140db7eb0::BaseMoveType_140db7eb0 type) const;
+    LocalBGSMovementType* GetBaseMovementType(LocalBGSMovementType::LocalBaseMoveType type) const;
 };
 
-class Actor_140db7eb0
+class LocalActor
 {
 public:
     virtual void Vfn000();
     uint8_t pad08[0x40];
-    IAnimationGraphManagerHolder_140db7eb0 graphHolder;
-    BGSMovementType_140db7eb0::BaseMoveType_140db7eb0 GetCurrentMovementType() const;
+    LocalIAnimationGraphManagerHolder graphHolder;
+    LocalBGSMovementType::LocalBaseMoveType GetCurrentMovementType() const;
 };
 
-struct ActorVtbl_140db7eb0
+struct LocalActorVtbl
 {
     void* slots[145];
-    TESRace_140db7eb0* (*GetVisualsRace)(const Actor_140db7eb0*);
+    LocalTESRace* (*GetVisualsRace)(const LocalActor*);
 };
 
-BGSMovementType_140db7eb0* Actor_GetMovementType(const Actor_140db7eb0* actor)
+LocalBGSMovementType* Actor_GetMovementType(const LocalActor* actor)
 {
-    BGSMovementType_140db7eb0* result = 0;
-    BSFixedString_140db7eb0 currentMovementStateString;
+    LocalBGSMovementType* result = 0;
+    LocalBSFixedString currentMovementStateString;
     bool found = false;
     {
-        BSTSmartPointer_AnimGraph_140db7eb0 manager;
+        LocalBSTSmartPointer_AnimGraph manager;
         manager.pPtr = 0;
         if (actor->graphHolder.GetAnimationGraphManagerImpl(manager))
         {
-            AnimationSystemUtils::GetMotionStateFunctor_140db7eb0 functor;
+            AnimationSystemUtils::LocalGetMotionStateFunctor functor;
             functor.pString = &currentMovementStateString;
             functor.bFound = false;
             manager.pPtr->VisitActiveGraph(functor);
             found = functor.bFound;
         }
-        BSAnimationGraphManager_140db7eb0* p = manager.pPtr;
+        LocalBSAnimationGraphManager* p = manager.pPtr;
         if (p)
         {
             if (_InterlockedDecrement(&p->uiRefCount) == 0)
                 delete p;
         }
     }
-    if (!found || (result = BGSMovementType_140db7eb0::GetMovementTypeFromID(currentMovementStateString)) == 0)
+    if (!found || (result = LocalBGSMovementType::GetMovementTypeFromID(currentMovementStateString)) == 0)
     {
-        BGSMovementType_140db7eb0::BaseMoveType_140db7eb0 type = actor->GetCurrentMovementType();
-        TESRace_140db7eb0* race = (*(ActorVtbl_140db7eb0* const*)actor)->GetVisualsRace(actor);
+        LocalBGSMovementType::LocalBaseMoveType type = actor->GetCurrentMovementType();
+        LocalTESRace* race = (*(LocalActorVtbl* const*)actor)->GetVisualsRace(actor);
         if (!race || (result = race->GetBaseMovementType(type)) == 0)
-            BGSMovementType_140db7eb0::GetDefaultMovementType(type);
+            LocalBGSMovementType::GetDefaultMovementType(type);
     }
     return result;
 }
 }   // namespace ns_Actor_GetMovementType
-#pragma pop_macro("ActorVtbl_140db7eb0")
-#pragma pop_macro("Actor_140db7eb0")
-#pragma pop_macro("BGSMovementType_140db7eb0")
-#pragma pop_macro("BSAnimationGraphManager_140db7eb0")
-#pragma pop_macro("BSFixedString_140db7eb0")
-#pragma pop_macro("BSTSmartPointer_AnimGraph_140db7eb0")
-#pragma pop_macro("BaseMoveType_140db7eb0")
-#pragma pop_macro("GetMotionStateFunctor_140db7eb0")
-#pragma pop_macro("IAnimationGraphManagerHolder_140db7eb0")
-#pragma pop_macro("TESRace_140db7eb0")
+#pragma pop_macro("LocalActorVtbl")
+#pragma pop_macro("LocalActor")
+#pragma pop_macro("LocalBGSMovementType")
+#pragma pop_macro("LocalBSAnimationGraphManager")
+#pragma pop_macro("LocalBSFixedString")
+#pragma pop_macro("LocalBSTSmartPointer_AnimGraph")
+#pragma pop_macro("LocalBaseMoveType")
+#pragma pop_macro("LocalGetMotionStateFunctor")
+#pragma pop_macro("LocalIAnimationGraphManagerHolder")
+#pragma pop_macro("LocalTESRace")
 
 // @f4 0x140db90f0
 namespace ns_Actor_RewardExperience {
@@ -32431,7 +32431,7 @@ public:
 };
 extern unsigned char BGSKeyword_pTypedKeywordsA_15_iSize;
 extern const char *sexName_1;
-extern int BSsprintf_char_u_int64_char(char *, size_t, const char *, ...);
+extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 
 namespace DynamicIdleDataSingleton {
 const BSFixedString &QDefaultArchetype();
@@ -32460,7 +32460,7 @@ void Actor::SetFaceToArchetypeExpression() {
       }
       if (found != ~0u && pCurrentProcess) {
         if (pObjectReference->GetSex() == 1) {
-          BSsprintf_char_u_int64_char(buffer, sizeof(buffer), "%s%s", sexName_1,
+          BSsprintf_char_uint64(buffer, sizeof(buffer), "%s%s", sexName_1,
                         key->methods->GetFormEditorID(key));
           {
             AIProcess *process = pCurrentProcess;
@@ -32479,7 +32479,7 @@ void Actor::SetFaceToArchetypeExpression() {
   }
   if (!success && pCurrentProcess) {
     if (pObjectReference->GetSex() == 1) {
-      BSsprintf_char_u_int64_char(buffer, sizeof(buffer), "%s%s%s", sexName_1,
+      BSsprintf_char_uint64(buffer, sizeof(buffer), "%s%s%s", sexName_1,
                     DynamicIdleDataSingleton::QFaceArchetypePrefix().QString(),
                     DynamicIdleDataSingleton::QDefaultArchetype().QString());
       {
@@ -32488,7 +32488,7 @@ void Actor::SetFaceToArchetypeExpression() {
       }
     }
     if (!success) {
-      BSsprintf_char_u_int64_char(buffer, sizeof(buffer), "%s%s",
+      BSsprintf_char_uint64(buffer, sizeof(buffer), "%s%s",
                     DynamicIdleDataSingleton::QFaceArchetypePrefix().QString(),
                     DynamicIdleDataSingleton::QDefaultArchetype().QString());
       AIProcess *process = pCurrentProcess;
@@ -32881,9 +32881,9 @@ protected:
 };
 
 extern __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;   // per-thread flag word; this function holds bit 0 set while changes are not allowed
-extern BGSSaveLoadGame* pSaveLoadGame_2;                   // BGSSaveLoadGame::pSaveLoadGame
+extern BGSSaveLoadGame* pSaveLoadGame;                   // BGSSaveLoadGame::pSaveLoadGame
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;                      // the default equip index
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;                 // ActorEquipManager::pinstanceS
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;                 // ActorEquipManager::pinstanceS
 extern Actor* TESObjectREFR_pPlayerRefr;                             // the player
 extern bool bDisableGearedUp_uValue_str;                               // when set, an actor gears up with one weapon only
 
@@ -32908,7 +32908,7 @@ void Actor::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
         BGSOutfit* poutfit = pnpc->pDefOutfit;
         if (poutfit)
         {
-            if (!HasOutfitItems(poutfit) && !(IsDead(false) && pSaveLoadGame_2->GetChange(this, CHANGE_REFR_INVENTORY))
+            if (!HasOutfitItems(poutfit) && !(IsDead(false) && pSaveLoadGame->GetChange(this, CHANGE_REFR_INVENTORY))
                 && !pCurrentProcess->Get3DUpdateFlag(RESET_3D_DONT_ADD_OUTFIT))
             {
                 AddOutfitFunctor addOutfit(this, poutfit, pObjectReference->actorData.GetLevel());
@@ -32990,7 +32990,7 @@ void Actor::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
 
                     if (!bequipped)
                     {
-                        ActorEquipManager* pequipManager = BSTSingletonSDMBase_pinstanceS_71;
+                        ActorEquipManager* pequipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
                         pequipManager->EquipObject(this, rweapon, GetInventoryItemStack(rweapon), GetInventoryObjectCount(rweapon.GetObject()), 0, false, false, false, false, false);
                         bequipped = true;
                         if (this == TESObjectREFR_pPlayerRefr)
@@ -33184,8 +33184,8 @@ void Actor::RemoveTorch(BGSEquipIndex index)
 
 // @f4 0x140dbb400
 namespace ns_Actor_ConstructAnimationGraph {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 struct Config{char fields[0x1a0];unsigned flags;bool HasFlag()const{return(flags>>7)&1;}};struct Provider{char fields[0x1b8];Config* config;};
@@ -33225,16 +33225,16 @@ extern BSFixedString FixedStrings_strWeaponSpeed;
 extern BSFixedString FixedStrings_strLeftWeaponSpeed;
 extern BSFixedString FixedStrings_strDirectionDegrees;
 
-extern "C" const char string_829[];  // "Pitch"
-extern "C" const char string_830[];  // "Roll"
-extern "C" const char string_831[];  // "PitchDelta"
-extern "C" const char string_832[];  // "iWantBlock"
-extern "C" const char string_833[];  // "TimeDelta"
-extern "C" const char string_834[];  // "bCCSupport"
-extern "C" const char string_835[];  // "fCCNormDotUp"
-extern "C" const char string_836[];  // "bCCOnStairs"
-extern "C" const char string_75[];  // "TurnDeltaSmoothed"
-extern "C" const char string_76[];  // "SpeedSmoothed"
+extern "C" const char str_Pitch[];  // "Pitch"
+extern "C" const char str_Roll[];  // "Roll"
+extern "C" const char str_PitchDelta[];  // "PitchDelta"
+extern "C" const char str_iWantBlock[];  // "iWantBlock"
+extern "C" const char str_TimeDelta[];  // "TimeDelta"
+extern "C" const char str_bCCSupport[];  // "bCCSupport"
+extern "C" const char str_fCCNormDotUp[];  // "fCCNormDotUp"
+extern "C" const char str_bCCOnStairs[];  // "bCCOnStairs"
+extern "C" const char str_TurnDeltaSmoothed[];  // "TurnDeltaSmoothed"
+extern "C" const char str_SpeedSmoothed[];  // "SpeedSmoothed"
 
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
@@ -33363,26 +33363,26 @@ bool Actor::CreateAnimationChannels(ChannelArray& channels) {
     channels.Reserve(0x20);
     channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorDirectionChannel>(FixedStrings_strDirection, this, 0.0f));
     channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorSpeedChannel>(FixedStrings_strSpeed, this, 0.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>(BSFixedString(string_829), this, 0.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorRollChannel>(BSFixedString(string_830), this, 0.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchChannel>(BSFixedString(str_Pitch), this, 0.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorRollChannel>(BSFixedString(str_Roll), this, 0.0f));
     channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaChannel>(FixedStrings_strTurnDelta, this, 0.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>(BSFixedString(string_831), this, 0.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorPitchDeltaChannel>(BSFixedString(str_PitchDelta), this, 0.0f));
     channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorWeaponSpeedChannel>(FixedStrings_strWeaponSpeed, this, 1.0f));
     channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorLeftWeaponSpeedChannel>(FixedStrings_strLeftWeaponSpeed, this, 1.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, int32_t, ActorWantBlockChannel>(BSFixedString(string_832), this, 0));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTimeDeltaChannel>(BSFixedString(string_833), this, 0.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCSuportChannel>(BSFixedString(string_834), this, true));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>(BSFixedString(string_835), this, 1.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>(BSFixedString(string_836), this, false));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaSmoothedChannel>(BSFixedString(string_75), this, 0.0f));
-    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorSpeedSmoothedChannel>(BSFixedString(string_76), this, 0.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, int32_t, ActorWantBlockChannel>(BSFixedString(str_iWantBlock), this, 0));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTimeDeltaChannel>(BSFixedString(str_TimeDelta), this, 0.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCSuportChannel>(BSFixedString(str_bCCSupport), this, true));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorCCNormDotUpChannel>(BSFixedString(str_fCCNormDotUp), this, 1.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, bool, ActorCCOnStairsChannel>(BSFixedString(str_bCCOnStairs), this, false));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorTurnDeltaSmoothedChannel>(BSFixedString(str_TurnDeltaSmoothed), this, 0.0f));
+    channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorSpeedSmoothedChannel>(BSFixedString(str_SpeedSmoothed), this, 0.0f));
     channels.PushBack(new BSTAnimationGraphDataChannel<Actor, float, ActorDirectionDegreesChannel>(FixedStrings_strDirectionDegrees, this, 0.0f));
     return true;
 }
 }   // namespace ns_Actor_CreateAnimationChannels
 
 // @f4 0x140dbd4a0
-namespace ns_Actor_ProcessEvent_BSAnimationGraphEvent_BSTEventSource_BSAnimationGraphEvent {
+namespace ns_Actor_ProcessEvent_BSAnimationGraphEvent {
 class BSFixedString
 {
 public:
@@ -33524,7 +33524,7 @@ public:
     bool IsFootstepEvent(const BSAnimationGraphEvent& arEvent) const;
     bool IsValidMidairFootstep(const BSFixedString& arEvent) const;
 };
-extern "C" BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_288;
+extern "C" BGSFootstepManager* BSTSingletonSDMBase_pinstanceS_BGSFootstepManager;
 
 class TESObjectREFR : public TESForm, public DummySink, public BSTEventSink<BSAnimationGraphEvent>
 {
@@ -33538,7 +33538,7 @@ class AnimationObjects
 public:
     void CheckEvent(BSPointerHandle<TESObjectREFR> aHandle, const BSFixedString& arEvent);
 };
-extern "C" AnimationObjects* BSTSingletonSDMBase_pinstanceS_70;
+extern "C" AnimationObjects* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 class CombatAnimationEvent
 {
@@ -33600,17 +33600,17 @@ BSEventNotifyControl Actor::ProcessEvent(const BSAnimationGraphEvent& arEventC, 
         if (!pCurrentProcess || !pCurrentProcess->GetAnimationEventResponse(spresponseMap) ||
             !spresponseMap->HandleEvent(arEventC.TagC, *this, arEventC.PayloadC))
         {
-            if (BSTSingletonSDMBase_pinstanceS_288->IsFootstepEvent(arEventC))
+            if (BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->IsFootstepEvent(arEventC))
             {
-                if (this != TESObjectREFR_pPlayerRefr || (pPlayer_2->m_flagsdfe & 0x10) || !IsInAir() || BSTSingletonSDMBase_pinstanceS_288->IsValidMidairFootstep(arEventC.TagC))
+                if (this != TESObjectREFR_pPlayerRefr || (pPlayer_2->m_flagsdfe & 0x10) || !IsInAir() || BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->IsValidMidairFootstep(arEventC.TagC))
                 {
-                    BSTSingletonSDMBase_pinstanceS_288->m_source.Notify(BGSFootstepEvent(MakeActorHandle(this), arEventC.TagC));
+                    BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->m_source.Notify(BGSFootstepEvent(MakeActorHandle(this), arEventC.TagC));
                 }
             }
 
             if (arEventC.TagC.QLength() > 0)
             {
-                AnimationObjects* pAnim = BSTSingletonSDMBase_pinstanceS_70;
+                AnimationObjects* pAnim = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
                 pAnim->CheckEvent(GetHandle(), arEventC.TagC);
             }
         }
@@ -33620,7 +33620,7 @@ BSEventNotifyControl Actor::ProcessEvent(const BSAnimationGraphEvent& arEventC, 
     }
     return ctrl;
 }
-}   // namespace ns_Actor_ProcessEvent_BSAnimationGraphEvent_BSTEventSource_BSAnimationGraphEvent
+}   // namespace ns_Actor_ProcessEvent_BSAnimationGraphEvent
 
 // @f4 0x140dc0530
 namespace ns_Actor_AddWornItem {
@@ -33814,7 +33814,7 @@ extern NiAVObject *BSUtilities_GetObjectByName(NiAVObject *apScene,
 extern void AIProcess_SetCurrentRetrieveTarget(AIProcess *self, TESForm *apTarget, Actor *apActor);
 extern void TaskQueueInterface_QueueNodeRemoveAllChildren(TaskQueueInterface *self, NiNode *apNode);
 extern void AIProcess_ClearCurrentPackage(AIProcess *self, Actor &arActor);
-extern BGSBipedObjectForm const *BGSBipedObjectForm_GetFormAsBipedObject_BGSBipedObjectForm(TESForm const *apForm);
+extern BGSBipedObjectForm const *BGSBipedObjectForm_GetFormAsBipedObject(TESForm const *apForm);
 extern TESObjectARMO *TESNPC_GetSkin(TESNPC const *self);
 extern BGSInventoryItem const *BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface const *self,
                                              unsigned int const &arHandleID);
@@ -33828,7 +33828,7 @@ extern bool ActorEquipManager_UnequipObject(ActorEquipManager *self, Actor *apAc
                           bool abForceEquip, bool abPlaySounds,
                           bool abApplyNow,
                           BGSEquipSlot const *apSlotBeingReplaced);
-extern void BipedAnim_RemovePart_TESModel_bool(BipedAnim *self, TESModel *apModel,
+extern void BipedAnim_RemovePart_TESModel(BipedAnim *self, TESModel *apModel,
                           bool abQueue3DTasks);
 extern TESAmmo *AIProcess_GetCurrentAmmo(AIProcess const *self, BGSEquipIndex aEquipIndex);
 extern BGSEquipSlot const *TESObjectREFR_GetEquipSlot(TESObjectREFR const *self,
@@ -33864,7 +33864,7 @@ extern void AIProcess_Set3DUpdateFlag(AIProcess *self, int aeFlag);
 extern bool PowerArmor_QActorInPowerArmor(Actor const &arActor);
 extern void PowerArmor_HandleAddWornItem(Actor &arWearer, TESObjectARMO const &arArmor,
                           ExtraDataList const &arExtra);
-extern NiAVObject *TESObjectREFR_Get3D_void(TESObjectREFR const *self);
+extern NiAVObject *TESObjectREFR_Get3D(TESObjectREFR const *self);
 extern void Actor_InitLightingPropertyPtr(Actor *self, NiAVObject *apObject);
 extern bool Actor_IsRefractive(Actor *self);
 extern void TESEnchantableForm_ForEachEnchantingOnForm_lambda_7ec0060f(TESForm *apObject, ExtraDataList *apExtra,
@@ -33874,13 +33874,13 @@ extern void TESEnchantableForm_ForEachEnchantingOnForm_lambda_56ca07aa(TESForm *
 
 extern BSFixedString FixedStrings_strDogNose;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
-extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_49;
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern Actor *pPlayer_2;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern ModelLoader *BSTSingletonSDMBase_pinstanceS_14;
-extern bool bSkipRemovePart_2;
+extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern bool bSkipRemovePart;
 extern __declspec(thread) Actor *TESObjectREFR_pBackgroundLoadingRef;
 
 class TESObjectWEAP : public TESForm {
@@ -34321,7 +34321,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
   }
   const BSTSmartPointer<BipedAnim> &rspBiped = GetBiped(false);
   bool bresult = true;
-  if (BGSBipedObjectForm_GetFormAsBipedObject_BGSBipedObjectForm(apObject) && rspBiped.p) {
+  if (BGSBipedObjectForm_GetFormAsBipedObject(apObject) && rspBiped.p) {
     TESObjectARMO *pskin = TESNPC_GetSkin(pBaseObject);
     for (int i = 0; i < 32; ++i) {
       TESObjectARMO *parmor =
@@ -34341,7 +34341,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
             InventoryInterface::Handle hequippedItem(
                 GetHandle(), static_cast<TESBoundObject *>(pequipped));
             const BGSInventoryItem *pinventoryItem =
-                BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, hequippedItem.uiID);
+                BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, hequippedItem.uiID);
             if (pinventoryItem && !abForceEquip &&
                 BGSInventoryItem_IsAnyStackFlagged(pinventoryItem, 3)) {
               bresult = false;
@@ -34350,16 +34350,16 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
               if (pinventoryItem) {
                 TBO_InstanceData *pdata =
                     aspExtra.p ? ExtraDataList_GetInstanceData(aspExtra.p) : 0;
-                if (!ActorEquipManager_IsSlotCurrentlyBeingReplaced(BSTSingletonSDMBase_pinstanceS_71, pequipped, pdata)) {
+                if (!ActorEquipManager_IsSlotCurrentlyBeingReplaced(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, pequipped, pdata)) {
                   BGSObjectInstance object(pequipped, 0);
-                  ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_71, this, object, 1, 0, 0xffffffff,
+                  ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, this, object, 1, 0, 0xffffffff,
                                 false, abForceEquip, true, false, 0);
                 }
                 for (int k = 0; k < 32; ++k) {
                   const BIPOBJECT &rbipObject = rspBiped.p->Object[k];
                   if (pitem == rbipObject.pItem &&
                       pbipedForm->FillsBipedSlot(k))
-                    BipedAnim_RemovePart_TESModel_bool(rspBiped.p, rbipObject.pPart, true);
+                    BipedAnim_RemovePart_TESModel(rspBiped.p, rbipObject.pPart, true);
                 }
               }
             }
@@ -34373,7 +34373,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
       TESAmmo *pammo = AIProcess_GetCurrentAmmo(pCurrentProcess, aEquipIndex);
       if (pammo && static_cast<void *>(pammo) != apObject) {
         BGSObjectInstance object(reinterpret_cast<TESForm *>(pammo), 0);
-        ActorEquipManager *pequipManager = BSTSingletonSDMBase_pinstanceS_71;
+        ActorEquipManager *pequipManager = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
         ActorEquipManager_UnequipObject(pequipManager, this, object, 0xffffffff,
                       TESObjectREFR_GetEquipSlot(this, aEquipIndex), 0xffffffff, false,
                       false, true, false, 0);
@@ -34395,7 +34395,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
             static_cast<unsigned char>(
                 reinterpret_cast<TESWeaponForm *>(weapon.pObject)->cWeaponType -
                 10) > 1) {
-          if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_14, this)) {
+          if (!ModelLoader_IsReferenceQueued(BSTSingletonSDMBase_pinstanceS_ModelLoader, this)) {
             if (this != TESObjectREFR_pBackgroundLoadingRef) {
               TaskQueueInterface_QueueAttachWeapon(TaskQueueInterface_pInstance, this, weapon, aEquipIndex);
             } else if (pCurrentProcess && !AIProcess_Get3DUpdateFlag(pCurrentProcess, 1)) {
@@ -34434,7 +34434,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
           AIProcess_Set3DUpdateFlag(pCurrentProcess, 0x10);
         }
         BGSObjectInstance object(GetEquippedObject(apObject));
-        WornArmorChanged(bSkipRemovePart_2 ? BGSObjectInstance(0, 0) : object);
+        WornArmorChanged(bSkipRemovePart ? BGSObjectInstance(0, 0) : object);
         bool bunused;
         TESEnchantableForm_ForEachEnchantingOnForm_lambda_56ca07aa(object.pObject, aspExtra.p, object.spInstanceData.p,
                       bunused);
@@ -34444,7 +34444,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
                             static_cast<TESForm *>(apObject)),
                         *aspExtra.p);
       }
-      Actor_InitLightingPropertyPtr(this, TESObjectREFR_Get3D_void(this));
+      Actor_InitLightingPropertyPtr(this, TESObjectREFR_Get3D(this));
       if (Actor_IsRefractive(this))
         SetRefraction(true, ExtraDataList_GetRefractionPropertyExtra(spExtraList.p)->fRefraction);
       NiAVObject *p3D = GetCurrent3D();
@@ -35382,7 +35382,7 @@ namespace BGSEntryPoint
     bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apActor, ...);
 }
 
-extern "C" bool BGSInventoryItem_IsEquipped_u_int(const BGSInventoryItem* apItem, uint32_t auiStackID);
+extern "C" bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t auiStackID);
 
 struct BGSInventoryListEventSource
 {
@@ -35543,7 +35543,7 @@ public:
             BSTArray<BGSInventoryItem>::const_iterator itEnd = pList->aData.end();
             for (; it != itEnd; ++it)
             {
-                if (BGSInventoryItem_IsEquipped_u_int(&*it, 0) && arFunctor(*it) != BSContainer::FER_CONTINUE)
+                if (BGSInventoryItem_IsEquipped_uint(&*it, 0) && arFunctor(*it) != BSContainer::FER_CONTINUE)
                     break;
             }
         }
@@ -35730,13 +35730,13 @@ public:
 };
 class BSTSingletonImplicit;
 typedef BSTFactoryManager<unsigned int, IBSTCreator<BSPathingRequest>, 64, BSTSingletonImplicit> PathingRequestFactory;
-extern PathingRequestFactory &BSTSingletonImplicit_QInstance_QuestPathingRequest() throw();
+extern PathingRequestFactory &BSTSingletonImplicit_QInstance_BSPathingRequest() throw();
 
 class Pathing {
 public:
     BSPathingLocation MakePathingLocation(const Actor *apActor) throw();
 };
-extern Pathing *BSTSingletonSDMBase_pinstanceS_3;
+extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 
 class ActorMover {
 public:
@@ -35770,12 +35770,12 @@ void Actor::Repath(bool aSkipIfComplete) {
         }
         unsigned int type = sprequest->GetType();
         BSPathingRequest *created = 0;
-        CreatorEntry *it = BSTSingletonImplicit_QInstance_QuestPathingRequest().Find(type);
+        CreatorEntry *it = BSTSingletonImplicit_QInstance_BSPathingRequest().Find(type);
         if (it && it->value)
             created = it->value->Create();
         BSTSmartPointer<BSPathingRequest> spnewRequest(created);
         sprequest->CopyTo(spnewRequest.get());
-        spnewRequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_3->MakePathingLocation(this));
+        spnewRequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(this));
         pActorMover->SetGoal(spnewRequest);
     }
 }
@@ -35788,8 +35788,8 @@ namespace ns_Actor_ForceMovementControllerActive {
 // Switches the thread's memory context for the lifetime of the scope.
 class ScopedMemoryContext {
 public:
-    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+    explicit ScopedMemoryContext(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiPrevious; }
 
 private:
     uint32_t uiPrevious;
@@ -35921,7 +35921,7 @@ void Actor::ForceMovementControllerActive(bool abActive)
 }   // namespace ns_Actor_ForceMovementControllerActive
 
 // @f4 0x140dc7390
-namespace ns_lambda_f6f6bef4_operator_call {
+namespace ns_Actor_lambda_f6f6bef4_operator_call {
 namespace BSContainer
 {
     enum ForEachResult
@@ -36117,10 +36117,10 @@ BSContainer::ForEachResult lambda_f6f6bef4e601fc8f5ec9f5bc6ca152f9::operator()(c
     }
     return rbDropped ? BSContainer::Stop : BSContainer::Continue;
 }
-}   // namespace ns_lambda_f6f6bef4_operator_call
+}   // namespace ns_Actor_lambda_f6f6bef4_operator_call
 
 // @f4 0x140dc8ed0
-namespace ns_lambda_05b5fd17_operator_call {
+namespace ns_Actor_lambda_05b5fd17_operator_call {
 // src: PC_PDB_2019 0x140dc8ed0 (<lambda_05b5fd17427c33d7929c150ba39f9616>::operator(), Actor.cpp; local "weap")
 // The body of a lambda that visits the actor's equipped items. For a charging weapon
 // (weapon type 7, or a positive charge time) it pushes the item's charge progress into the weapon graph variable of
@@ -36213,7 +36213,7 @@ struct ChargeCaptures
     BipedAnim** ppFirstPersonBiped;  // 10
 };
 
-BSContainer::ForEachResult lambda_05b5fd17_operator_call(const ChargeCaptures* apCaptures, const EquippedItem& arItem)
+BSContainer::ForEachResult Actor_lambda_05b5fd17_operator_call(const ChargeCaptures* apCaptures, const EquippedItem& arItem)
 {
     BGSObjectInstance kInstance(arItem.kItem);
     if (kInstance.pObject) {
@@ -36229,7 +36229,7 @@ BSContainer::ForEachResult lambda_05b5fd17_operator_call(const ChargeCaptures* a
     }
     return BSContainer::kContinue;
 }
-}   // namespace ns_lambda_05b5fd17_operator_call
+}   // namespace ns_Actor_lambda_05b5fd17_operator_call
 
 // @f4 0x140dc9790
 namespace ns_CheckLimbExplodeOrDismember {
@@ -36446,7 +36446,7 @@ void CheckLimbExplodeOrDismember(
 }   // namespace ns_CheckLimbExplodeOrDismember
 
 // @f4 0x140dcce40
-namespace ns_lambda_21e7ff94_operator_call {
+namespace ns_Actor_lambda_21e7ff94_operator_call {
 // src: PDB 1.10.155 (function name, parameter and local)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
 // types; untouched ranges are gaps named by their offset)
@@ -37000,7 +37000,7 @@ BSContainer::ForEachResult lambda_21e7ff9429fc3ac37ba801338dcf7df0::operator()(B
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_21e7ff94_operator_call
+}   // namespace ns_Actor_lambda_21e7ff94_operator_call
 
 // @f4 0x140dcd3c0
 namespace ns_GetFurnitureStopsAwakeSound {
@@ -37215,7 +37215,7 @@ bool GetFurnitureStopsAwakeSound(const Actor& arActor)
 }   // namespace ns_GetFurnitureStopsAwakeSound
 
 // @f4 0x140dd0400
-namespace ns_BSTArray_Add_Actor_12 {
+namespace ns_BSTArray_Add_Actor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 struct BSHandleRefObject
@@ -37293,10 +37293,10 @@ uint32_t BSTArray<T, Allocator>::Add(U item)
 
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > RefSmartPtr;
 template uint32_t BSTArray<TESObjectREFR*, BSScrapArrayAllocator>::Add<RefSmartPtr>(RefSmartPtr);
-}   // namespace ns_BSTArray_Add_Actor_12
+}   // namespace ns_BSTArray_Add_Actor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager
 
 // @f4 0x140dd0640
-namespace ns_BSTArray_ConditionalRemove_lambda_3a187f85_bool {
+namespace ns_BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY {
 namespace BSContainer
 {
     enum ForEachResult
@@ -37446,7 +37446,7 @@ void BSTArray<T, Allocator>::ConditionalRemove(const F& aFunctor, bool abRemoveF
 
 template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16> >::ConditionalRemove<
     lambda_3a187f85786f259f601429cac6e2f37b>(const lambda_3a187f85786f259f601429cac6e2f37b& aFunctor, bool abRemoveFast);
-}   // namespace ns_BSTArray_ConditionalRemove_lambda_3a187f85_bool
+}   // namespace ns_BSTArray_ConditionalRemove_IDLE_REPLAY_DELAY
 
 // @f4 0x140dd2c20
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_47a53347 {
@@ -37923,10 +37923,10 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
-uint32_t lambda_45bbf941_operator_call(void* context, Element* element);
+uint32_t Actor_lambda_45bbf941_operator_call(void* context, Element* element);
 
 struct AutoLock {
     BSSpinLock* lock;
@@ -37942,8 +37942,8 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
@@ -37954,13 +37954,13 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941(Container* co
         AutoLock guard(&container->lock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < container->list.base.size && result == 1; ++index)
-            result = lambda_45bbf941_operator_call(context, &container->list.begin()[index]);
+            result = Actor_lambda_45bbf941_operator_call(context, &container->list.begin()[index]);
     }
 }
 }   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_lambda_45bbf941
 
 // @f4 0x140dd4f80
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments {
 struct Element { void* item; };
 
 struct ElementList {
@@ -37978,7 +37978,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(void* context, Element* element);
@@ -37997,12 +37997,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38012,10 +38012,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMoti
             result = RagdollSystemUtils_ChangeMotionOnAttachments_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_ChangeMotionOnAttachments
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_ChangeMotionOnAttachments
 
 // @f4 0x140dd50b0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RagdollInstanceCreated {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38033,7 +38033,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_RagdollInstanceCreated_operator_call(void* context, Element* element);
@@ -38052,12 +38052,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RagdollInstanceCreated(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38067,10 +38067,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RagdollIns
             result = RagdollSystemUtils_RagdollInstanceCreated_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RagdollInstanceCreated
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollInstanceCreated
 
 // @f4 0x140dd51e0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38088,7 +38088,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(void* context, Element* element);
@@ -38107,12 +38107,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38122,10 +38122,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveAtta
             result = RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveAttachmentsFromWorldFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveAttachmentsFromWorldFunctor
 
 // @f4 0x140dd5310
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveRagdollFromWorldFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38143,7 +38143,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(void* context, Element* element);
@@ -38162,12 +38162,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveRagdollFromWorldFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38177,10 +38177,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveRagd
             result = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_RemoveRagdollFromWorldFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RemoveRagdollFromWorldFunctor
 
 // @f4 0x140dd5440
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38198,7 +38198,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(void* context, Element* element);
@@ -38217,12 +38217,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38232,10 +38232,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdoll
             result = RagdollSystemUtils_SetRagdollGraphSyncFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor
 
 // @f4 0x140dd5570
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollInWorldCacheValue {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38253,7 +38253,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(void* context, Element* element);
@@ -38272,12 +38272,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollInWorldCacheValue(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38287,10 +38287,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdoll
             result = RagdollSystemUtils_SetRagdollInWorldCacheValue_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollInWorldCacheValue
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollInWorldCacheValue
 
 // @f4 0x140dd56a0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38308,7 +38308,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(void* context, Element* element);
@@ -38327,12 +38327,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38342,10 +38342,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagd
             result = RagdollSystemUtils_UpdateRagdollConstraintStateFunctor_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraintStateFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraintStateFunctor
 
 // @f4 0x140dd57d0
-namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints {
+namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints {
 struct Element { void* item; };
 
 struct ElementList {
@@ -38363,7 +38363,7 @@ struct Container {
     BSSpinLock lock;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 uint32_t RagdollSystemUtils_UpdateRagdollConstraints_operator_call(void* context, Element* element);
@@ -38382,12 +38382,12 @@ struct AutoLock {
 
 struct TagScope {
     uint32_t previous;
-    TagScope(uint32_t value) { previous = etMemContextS_2; etMemContextS_2 = value; }
-    ~TagScope() { etMemContextS_2 = previous; }
+    TagScope(uint32_t value) { previous = etMemContextS; etMemContextS = value; }
+    ~TagScope() { etMemContextS = previous; }
 };
 
 // Visits each element of a locked list until a visit reports failure.
-void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints(Container* container, void* context)
+void BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints(Container* container, void* context)
 {
     TagScope tag(0x73);
     {
@@ -38397,7 +38397,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagd
             result = RagdollSystemUtils_UpdateRagdollConstraints_operator_call(context, &container->list.begin()[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints
+}   // namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_UpdateRagdollConstraints
 
 // @f4 0x140dd5ee0
 namespace ns_NiNode_ForEachChild_lambda_b643950f {
@@ -38491,21 +38491,21 @@ struct ScatterTableBase {
     void* entries;
 };
 
-extern char BSTScatterTableKernel_deadbeef_38[];
-extern char BSTScatterTableKernel_deadbeef_39[];
-extern void BSTScatterTableBase_dtor_BGSGrassManager_2(ScatterTableBase* self);
-extern void BSTScatterTableBase_dtor_BGSGrassManager(ScatterTableBase* self);
+extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256[];
+extern char BSTScatterTableKernel_deadbeef_NiObject_bool_256[];
+extern void BSTScatterTableBase_dtor_NiObject_bool_256(ScatterTableBase* self);
+extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(ScatterTableBase* self);
 
 struct CloneMap {
-    CloneMap() : table(BSTScatterTableKernel_deadbeef_38) {}
-    ~CloneMap() { BSTScatterTableBase_dtor_BGSGrassManager(&table); }
+    CloneMap() : table(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256) {}
+    ~CloneMap() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&table); }
     void* pad;
     ScatterTableBase table;
 };
 
 struct ProcessMap {
-    ProcessMap() : table(BSTScatterTableKernel_deadbeef_39) {}
-    ~ProcessMap() { BSTScatterTableBase_dtor_BGSGrassManager_2(&table); }
+    ProcessMap() : table(BSTScatterTableKernel_deadbeef_NiObject_bool_256) {}
+    ~ProcessMap() { BSTScatterTableBase_dtor_NiObject_bool_256(&table); }
     void* pad;
     ScatterTableBase table;
 };
@@ -40292,7 +40292,7 @@ struct Holder {
 
 void BSReadWriteLock_LockForRead(Lock* lock);
 void BSReadWriteLock_UnlockRead(Lock* lock);
-void BSTArray_ForEach_BGSInventoryList_IsQuestObjectFunctor(Inner* target, void* value);
+void BSTArray_ForEach_IsQuestObjectFunctor(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_2e089f5d(Manager* manager, Pair* pair);
@@ -40314,7 +40314,7 @@ void TESObjectREFR_ForEachInventoryItem_BGSInventoryList_IsQuestObjectFunctor(Ho
     Owner* owner = holder->owner;
     if (owner) {
         LockHold hold(&owner->lock);
-        BSTArray_ForEach_BGSInventoryList_IsQuestObjectFunctor(&owner->inner, value);
+        BSTArray_ForEach_IsQuestObjectFunctor(&owner->inner, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
@@ -40473,17 +40473,17 @@ int32_t Host::Run(void* arg) {
 }   // namespace ns_AIProcess_ForEachMuzzleFlash_lambda_866ea7a0
 
 // @f4 0x140dd9ee0
-namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_SetSubGraphFloatVariableFunctor {
+namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_Actor {
 template <class T0, class T1> class BSTArray;
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under a memory context and restores the previous one at scope exit.
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPreviousContext; }
 
 private:
     uint32_t uiPreviousContext;
@@ -40626,7 +40626,7 @@ void BSAnimationGraphManager::ForEachSubGraphManager(SetSubGraphFloatVariableFun
             arFunctor(*curr.QManager());
     }
 }
-}   // namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_SetSubGraphFloatVariableFunctor
+}   // namespace ns_BSAnimationGraphManager_ForEachSubGraphManager_Actor
 
 // @f4 0x140dda160
 namespace ns_ProcessLists_ForHighProcessArray_ClearActorCachedFightReactionFunctor {
@@ -40729,7 +40729,7 @@ void ProcessLists::ForHighProcessArray<ClearActorCachedFightReactionFunctor>(Cle
 // @f4 0x140ddb550
 namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor {
 // CombatEventSource_IsRegistered_CombatAnimationEvent_Actor: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatAnimationEvent_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -40766,12 +40766,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -40826,7 +40826,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -40844,7 +40844,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(Argu
     uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor
@@ -40852,7 +40852,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(Argu
 // @f4 0x140ddb640
 namespace ns_CombatEventSource_IsRegistered_CombatNonSupportContactEvent {
 // CombatEventSource_IsRegistered_CombatNonSupportContactEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatNonSupportContactEvent_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -40889,12 +40889,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -40949,7 +40949,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -40967,7 +40967,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatNonSupportContactEvent(Ar
     uint32_t key = CombatEventT_CombatNonSupportContactEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatNonSupportContactEvent
@@ -40975,7 +40975,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatNonSupportContactEvent(Ar
 // @f4 0x140ddb730
 namespace ns_CombatEventSource_IsRegistered_CombatPathStartedEvent {
 // CombatEventSource_IsRegistered_CombatPathStartedEvent: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatPathStartedEvent_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -41012,12 +41012,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -41072,7 +41072,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -41090,7 +41090,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatPathStartedEvent(Argument
     uint32_t key = CombatEventT_CombatPathStartedEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatPathStartedEvent
@@ -41098,7 +41098,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatPathStartedEvent(Argument
 // @f4 0x140ddb820
 namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2 {
 // CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2: under the object's spin lock, looks up the entry for the key in CombatEventT_CombatAnimationEvent_uiEventID and, when there is
-// one, returns what IsInArray_CombatController_2 says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
+// one, returns what IsInArray_CombatDelegateBase says for its value and the argument; false otherwise. The shared BSSpinLock (scoped
 // lock and unlock after CommonLibF4's BSAutoLock); BSTScatterTable after CommonLibF4; the object, the table and the
 // value are private stand-ins.
 
@@ -41135,12 +41135,12 @@ private:
     BSSpinLock* lock;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // CalculateCRC32_32 (src: F4SE 0.6.23 GameUtilities.cpp)
 
 inline uint32_t HashKey(const uint32_t& key)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
 
@@ -41195,7 +41195,7 @@ class Argument;
 
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 
-bool IsInArray_CombatController_2(Value* value, Argument* argument);
+bool IsInArray_CombatDelegateBase(Value* value, Argument* argument);
 
 struct LockedTable
 {
@@ -41213,7 +41213,7 @@ bool LockedTable::CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(Ar
     uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
     Value* value;
     if (table.GetAt(key, value))
-        result = IsInArray_CombatController_2(value, argument);
+        result = IsInArray_CombatDelegateBase(value, argument);
     return result;
 }
 }   // namespace ns_CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2
@@ -41224,11 +41224,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
@@ -41352,13 +41352,13 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor(CallbackTable* 
         uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
@@ -41379,11 +41379,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatNonSupportContactEvent(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;
@@ -41507,13 +41507,13 @@ bool CombatEventSource_NotifyInternal_CombatNonSupportContactEvent(CallbackTable
         uint32_t key = CombatEventT_CombatNonSupportContactEvent_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
@@ -41534,11 +41534,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatPathStartedEvent(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
@@ -41662,13 +41662,13 @@ bool CombatEventSource_NotifyInternal_CombatPathStartedEvent(CallbackTable* tabl
         uint32_t key = CombatEventT_CombatPathStartedEvent_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
@@ -41689,11 +41689,11 @@ struct Callback;
 struct CallbackTable;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
-void BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(void* list, void* array);
+void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
 bool CombatEventSource_IsRegistered_CombatAnimationEvent_Actor_2(CallbackTable* table, Callback* callback);
 
 extern uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
@@ -41817,13 +41817,13 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CallbackTable
         uint32_t key = CombatEventT_CombatAnimationEvent_uiEventID;
         uint32_t stamp = table->stamp;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_2(&hash, key, 0);
 
         TableLookup found = table->find(key, hash);
         if (found.found) {
             void* list = found.entry->value;
             CallbackArray callbacks;
-            BSTArray_CopyTo_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384(list, &callbacks);
+            BSTArray_CopyTo_CombatDelegateBase(list, &callbacks);
 
             for (uint32_t i = 0; i < callbacks.base.size; ++i) {
                 Callback* callback = &callbacks.data()[i];
@@ -41839,7 +41839,7 @@ bool CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2(CallbackTable
 }   // namespace ns_CombatEventSource_NotifyInternal_CombatAnimationEvent_Actor_2
 
 // @f4 0x140ddd590
-namespace ns_BSResource_Replicate_Actor {
+namespace ns_BSResource_Replicate_LipSynchAnim {
 class LipSynchAnim;
 
 
@@ -41940,14 +41940,14 @@ namespace BSResource
     };
 }
 
-extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_22;
+extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
 
 namespace BSResource
 {
     template <class T_DBTraits>
     EntryDB<T_DBTraits>* EntryDB<T_DBTraits>::QInstance()
     {
-        return BSTSingletonSDMBase_pinstanceS_22;
+        return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
     }
 
     template <class T_Entry, class T_EntryDB>
@@ -42005,7 +42005,7 @@ namespace BSResource
         arDest.Swap(arSource.pEntry ? TexHandle(arSource.pEntry) : TexHandle());
     }
 }
-}   // namespace ns_BSResource_Replicate_Actor
+}   // namespace ns_BSResource_Replicate_LipSynchAnim
 
 // @f4 0x140dde860
 namespace ns_BGSInventoryItem_Unequip_UnequipObjectFunctor {
@@ -42025,7 +42025,7 @@ class BGSObjectInstance;
 // The singleton's instance pointer, read at its use through its placeholder because the shared map gives it no name:
 // the zero-initialised function-local static pinstanceS of the ActorEquipManager singleton base's QInstancePtr
 // (src: PDB 1.10.155), which the game reads where the code calls QInstance().
-extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // src: PDB 1.10.155 (IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -42199,7 +42199,7 @@ void BGSInventoryItem::Unequip<UnequipObjectFunctor>(UnequipObjectFunctor& arPos
                 if (equipSlots.QSlot(i))
                 {
                     const BGSEquipSlot* pSlot = BGSEquipType::GetEquipSlot(object, i);
-                    BSTSingletonSDMBase_pinstanceS_71->UnequipObject(arPostProcessFunc.pActor, object, 1, pSlot, 0xffffffff, false, false, true, false, 0);
+                    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipObject(arPostProcessFunc.pActor, object, 1, pSlot, 0xffffffff, false, false, true, false, 0);
                 }
             }
             ClearEquipFlagsFunctor clearFlags;
@@ -42297,13 +42297,13 @@ void BGSInventoryList::UnequipAll(UnequipObjectFunctor& arFunc)
 }   // namespace ns_BGSInventoryList_UnequipAll_UnequipObjectFunctor
 
 // @f4 0x140ddfbd0
-namespace ns_BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_GetMotionStateFunctor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor {
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void AnimationSystemUtils_GetMotionStateFunctor_operator_call(void* target, uint64_t* entry);
 
-struct Owner_140ddfbd0 {
+struct Owner {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -42339,15 +42339,15 @@ struct Owner_140ddfbd0 {
     uint32_t currentIndex;
 };
 
-struct ContextScope_140ddfbd0 {
-    ContextScope_140ddfbd0(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope_140ddfbd0() { etMemContextS_2 = saved; }
+struct ContextScope {
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-struct Locker_140ddfbd0 {
-    Locker_140ddfbd0(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_140ddfbd0()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -42364,26 +42364,26 @@ struct Locker_140ddfbd0 {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_GetMotionStateFunctor(Owner_140ddfbd0* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor(Owner* self, void* target)
 {
-    ContextScope_140ddfbd0 context(0x73);
-    Locker_140ddfbd0 locker(&self->lock);
+    ContextScope context(0x73);
+    Locker locker(&self->lock);
     uint32_t index = self->currentIndex;
     if (index < self->entryCount) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
         AnimationSystemUtils_GetMotionStateFunctor_operator_call(target, &entries[index]);
     }
 }
-}   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_AnimationSystemUtils_GetMotionStateFunctor
+}   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_GetMotionStateFunctor
 
 // @f4 0x140ddfc90
 namespace ns_BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 void RemoveSinksVisitor_operator_call(void* target, uint64_t* entry);
 
-struct Owner_140ddfc90 {
+struct Owner {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -42419,15 +42419,15 @@ struct Owner_140ddfc90 {
     uint32_t currentIndex;
 };
 
-struct ContextScope_140ddfc90 {
-    ContextScope_140ddfc90(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope_140ddfc90() { etMemContextS_2 = saved; }
+struct ContextScope {
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
-struct Locker_140ddfc90 {
-    Locker_140ddfc90(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
-    ~Locker_140ddfc90()
+struct Locker {
+    Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~Locker()
     {
         if (lock) {
             uint32_t count = lock->lockCount;
@@ -42444,10 +42444,10 @@ struct Locker_140ddfc90 {
     BSSpinLock* lock;
 };
 
-void BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(Owner_140ddfc90* self, void* target)
+void BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(Owner* self, void* target)
 {
-    ContextScope_140ddfc90 context(0x73);
-    Locker_140ddfc90 locker(&self->lock);
+    ContextScope context(0x73);
+    Locker locker(&self->lock);
     uint32_t index = self->currentIndex;
     if (index < self->entryCount) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->heapEntries;
@@ -42457,7 +42457,7 @@ void BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor(Owner_140ddfc90
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_RemoveSinksVisitor
 
 // @f4 0x140de0110
-namespace ns_BSTAnimationGraphDataChannel_ctor_Actor {
+namespace ns_BSTAnimationGraphDataChannel_ctor_ActorDirectionDegreesChannel {
 // BSFixedString: one pooled string pointer.  src: symbol map (copy constructor name)
 class BSFixedString {
 public:
@@ -42515,7 +42515,7 @@ public:
 // src: RTTI (constructor of the BSTAnimationGraphDataChannel whose vtable it stores)
 template BSTAnimationGraphDataChannel<Actor, float, ActorDirectionDegreesChannel>::BSTAnimationGraphDataChannel(
     const BSFixedString& name, Actor* ref, const float& initial);
-}   // namespace ns_BSTAnimationGraphDataChannel_ctor_Actor
+}   // namespace ns_BSTAnimationGraphDataChannel_ctor_ActorDirectionDegreesChannel
 
 // @f4 0x140de0300
 namespace ns_BSTAnimationGraphDataChannel_Actor_float_ActorSpeedChannel_ctor {
@@ -42721,7 +42721,7 @@ namespace BSTArrayBase_dtor
     };
 }
 
-namespace BSTArray_dtor_Actor_4
+namespace BSTArray_dtor_BSPathingRequest
 {
     // BSTArray<BSTTuple<BSPathingRequest*, BSTSmartPointer<BSPathingRequest>>, BSScrapArrayAllocator>
     struct RequestArray
@@ -42734,7 +42734,7 @@ namespace BSTArray_dtor_Actor_4
     };
 }
 
-namespace BSTArray_dtor_Actor_6
+namespace BSTArray_dtor_IMovementPlayIdleResult
 {
     // BSTArray<BSTTuple<IMovementPlayIdleResult*, BSTSmartPointer<IMovementPlayIdleResult>>, BSScrapArrayAllocator>
     struct PlayIdleResultArray
@@ -42758,8 +42758,8 @@ struct ScrapAllocator
 // BSTArray<BSTTuple<BSPathingSolution*, BSTSmartPointer<BSPathingSolution>>, BSScrapArrayAllocator>
 struct SolutionArray
 {
-    ~SolutionArray() { BSTArray_Clear_Actor_3(true); }
-    void BSTArray_Clear_Actor_3(bool abFreeMemory);
+    ~SolutionArray() { BSTArray_Clear_BSTTuple_BSPathingSolution(true); }
+    void BSTArray_Clear_BSTTuple_BSPathingSolution(bool abFreeMemory);
 
     ScrapAllocator kAllocator;           // +0x00
     BSTArrayBase_dtor::ArrayCount base;      // +0x18
@@ -42767,7 +42767,7 @@ struct SolutionArray
 
 struct PathingRequestMap
 {
-    BSTArray_dtor_Actor_4::RequestArray kArray;  // +0x00
+    BSTArray_dtor_BSPathingRequest::RequestArray kArray;  // +0x00
     void* pFactory;                      // +0x18
 };
 
@@ -42778,7 +42778,7 @@ struct PathingSolutionMap
 
 struct PlayIdleResultMap
 {
-    BSTArray_dtor_Actor_6::PlayIdleResultArray kArray;  // +0x00
+    BSTArray_dtor_IMovementPlayIdleResult::PlayIdleResultArray kArray;  // +0x00
     void* pFactory;                             // +0x18
 };
 

@@ -33,19 +33,19 @@ enum MEM_CONTEXT : int
     kCamera = 0x3b
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previousContext(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previousContext;
+        etMemContextS = previousContext;
     }
 
 private:
@@ -81,7 +81,7 @@ public:
     virtual void LinkObjectNiStream();
 };
 
-extern char BSTScatterTableKernel_deadbeef_363[];
+extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];
 
 class NiDefaultAVObjectPalette : public NiAVObjectPalette
 {
@@ -100,7 +100,7 @@ public:
             break;
         }
 
-        void* dat = BSTScatterTableKernel_deadbeef_363;
+        void* dat = BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
         f28 = cap;
         f32 = cap;
         f40 = dat;
@@ -303,13 +303,13 @@ struct NameEntry {
 struct NoOpPreviousValueFunctor {
 };
 
-extern unsigned char BSTScatterTableKernel_deadbeef_364[];
-void BSFixedString_ctor_void(BSFixedString*);
+extern unsigned char BSTScatterTableKernel_deadbeef_BSFixedString_char[];
+void BSFixedString_ctor(BSFixedString*);
 void BSFixedString_ctor_char(BSFixedString*, const char*);
-void BSFixedString_ctor_BSFixedString(BSFixedString*, const BSFixedString*);
+void BSFixedString_ctor_2(BSFixedString*, const BSFixedString*);
 void BSFixedString_dtor(BSFixedString*);
-void BSFixedString_operator_assign_BSFixedString(BSFixedString*, const BSFixedString*);
-void BSTScatterTableBase_Rehash_NiDefaultAVObjectPalette(struct ObjTable*);
+void BSFixedString_operator_assign(BSFixedString*, const BSFixedString*);
+void BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(struct ObjTable*);
 void NiAVObjectPalette_LinkObject(void*, NiStream&);
 
 static inline unsigned int HashKey(const BSFixedString& key)
@@ -355,7 +355,7 @@ struct ObjTable {
 };
 
 struct NameTable;
-void BSTScatterTableBase_dtor_NiDefaultAVObjectPalette_2(NameTable* t);
+void BSTScatterTableBase_dtor_BSFixedString_char(NameTable* t);
 
 // BSTScatterTableKernel<BSFixedString, const char*>
 struct NameTableKernel {
@@ -367,20 +367,20 @@ struct NameTableKernel {
     unsigned __int64 pad18;     // +0x18
     NameEntry* entries;         // +0x20
 
-    NameTableKernel() : capacity(0), free(0), good(0), sentinel((NameEntry*)BSTScatterTableKernel_deadbeef_364), entries(0) {}
-    bool BSTScatterTableKernel_SetAt_NiDefaultAVObjectPalette_2(NameEntry* table, unsigned int hash, const BSFixedString& key, const char* const& value, NoOpPreviousValueFunctor& functor);
+    NameTableKernel() : capacity(0), free(0), good(0), sentinel((NameEntry*)BSTScatterTableKernel_deadbeef_BSFixedString_char), entries(0) {}
+    bool BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(NameEntry* table, unsigned int hash, const BSFixedString& key, const char* const& value, NoOpPreviousValueFunctor& functor);
 };
 
 // BSTScatterTableBase<BSFixedString, const char*>
 struct NameTable : public NameTableKernel {
 private:
-    void BSTScatterTableBase_Rehash_NiDefaultAVObjectPalette_2();
+    void BSTScatterTableBase_Rehash_BSFixedString_char();
 public:
     inline bool SetAt(const BSFixedString& key, const char* const& value) {
         unsigned int hash = HashKey(key);
         NoOpPreviousValueFunctor functor;
-        while (!this->BSTScatterTableKernel_SetAt_NiDefaultAVObjectPalette_2(this->entries, hash, key, value, functor))
-            BSTScatterTableBase_Rehash_NiDefaultAVObjectPalette_2();
+        while (!this->BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(this->entries, hash, key, value, functor))
+            BSTScatterTableBase_Rehash_BSFixedString_char();
         return true;
     }
     inline TableIter<NameEntry> begin() {
@@ -493,10 +493,10 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
         end = 0;
     while (it != end) {
         BSFixedString key;
-        BSFixedString_ctor_void(&key);
+        BSFixedString_ctor(&key);
         NiAVObject* obj = 0;
         if (it) {
-            BSFixedString_operator_assign_BSFixedString(&key, &it->key);
+            BSFixedString_operator_assign(&key, &it->key);
             obj = it->value;
         }
         if (key.QString() && obj && obj->m_name.QString()
@@ -512,11 +512,11 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
     // Re-key each of them under the object's current name.
     for (TableIter<NameEntry> swapIt = swapThese.begin(), swapEnd = swapThese.end(); swapIt != swapEnd; ) {
         BSFixedString badKey;
-        BSFixedString_ctor_void(&badKey);
+        BSFixedString_ctor(&badKey);
         const char* gk = 0;
         NiAVObject* obj = 0;
         if (swapIt.cur) {
-            BSFixedString_operator_assign_BSFixedString(&badKey, &swapIt->key);
+            BSFixedString_operator_assign(&badKey, &swapIt->key);
             gk = swapIt->value;
         }
         if (badKey.QString() && gk) {
@@ -535,7 +535,7 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
                     ObjEntry* slot = &entries[hash & mask];
                     if (slot->next == 0) {
                         ObjEntry* sentinel = kHash.sentinel;
-                        BSFixedString_ctor_BSFixedString(&slot->key, &key);
+                        BSFixedString_ctor_2(&slot->key, &key);
                         slot->value = obj;
                         slot->next = sentinel;
                         --kHash.free;
@@ -554,7 +554,7 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
                         ObjEntry* home = &entries[HashKey(slot->key) & (kHash.capacity - 1)];
                         if (slot == home) {
                             ObjEntry* next = slot->next;
-                            BSFixedString_ctor_BSFixedString(&freeEntry->key, &key);
+                            BSFixedString_ctor_2(&freeEntry->key, &key);
                             freeEntry->value = obj;
                             freeEntry->next = next;
                             slot->next = freeEntry;
@@ -564,14 +564,14 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
                             memcpy_s(freeEntry, sizeof(ObjEntry), slot, sizeof(ObjEntry));
                             home->next = freeEntry;
                             ObjEntry* sentinel = kHash.sentinel;
-                            BSFixedString_ctor_BSFixedString(&slot->key, &key);
+                            BSFixedString_ctor_2(&slot->key, &key);
                             slot->value = obj;
                             slot->next = sentinel;
                         }
                         break;
                     }
                 }
-                BSTScatterTableBase_Rehash_NiDefaultAVObjectPalette(&kHash);
+                BSTScatterTableBase_Rehash_BSFixedString_NiAVObject(&kHash);
             }
 inserted:
 
@@ -610,10 +610,10 @@ removed:
         ++swapIt;
         BSFixedString_dtor(&badKey);
     }
-    BSTScatterTableBase_dtor_NiDefaultAVObjectPalette_2(&swapThese.table);
+    BSTScatterTableBase_dtor_BSFixedString_char(&swapThese.table);
 }
 
-bool NameTableKernel::BSTScatterTableKernel_SetAt_NiDefaultAVObjectPalette_2(NameEntry* entries, unsigned int hash, const BSFixedString& key, const char* const& value, NoOpPreviousValueFunctor& functor)
+bool NameTableKernel::BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(NameEntry* entries, unsigned int hash, const BSFixedString& key, const char* const& value, NoOpPreviousValueFunctor& functor)
 {
     if (!entries)
         return false;
@@ -664,7 +664,7 @@ bool NameTableKernel::BSTScatterTableKernel_SetAt_NiDefaultAVObjectPalette_2(Nam
     return true;
 }
 
-void NameTable::BSTScatterTableBase_Rehash_NiDefaultAVObjectPalette_2()
+void NameTable::BSTScatterTableBase_Rehash_BSFixedString_char()
 {
     unsigned int newCap = capacity ? capacity * 2 : 8;
     NameEntry* oldEntries = entries;
@@ -679,14 +679,14 @@ void NameTable::BSTScatterTableBase_Rehash_NiDefaultAVObjectPalette_2()
         for (unsigned int i = 0; i < oldCap; ++i) {
             if (oldEntries[i].next != 0) {
                 NoOpPreviousValueFunctor f;
-                BSTScatterTableKernel_SetAt_NiDefaultAVObjectPalette_2(entries, HashKey(oldEntries[i].key), oldEntries[i].key, oldEntries[i].value, f);
+                BSTScatterTableKernel_SetAt_BSFixedString_char_NoOpPreviousValueFunctor(entries, HashKey(oldEntries[i].key), oldEntries[i].key, oldEntries[i].value, f);
             }
         }
         delete[] oldEntries;
     }
 }
 
-void BSTScatterTableBase_dtor_NiDefaultAVObjectPalette_2(NameTable* t)
+void BSTScatterTableBase_dtor_BSFixedString_char(NameTable* t)
 {
     if (t->entries) {
         for (unsigned int i = 0; i < t->capacity; ++i) {
@@ -1123,7 +1123,7 @@ public:
   long m_uiRefCount;
 };
 
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
+extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
 public:
@@ -1140,7 +1140,7 @@ public:
 
   static unsigned Hash(NiObject* key) {
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     return hash;
   }
   Node *Find(NiObject *const &key, unsigned hash) const {
@@ -1175,7 +1175,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 };
-extern class BSFixedString & BSFixedString_operator_assign_BSFixedString(BSFixedString *self, class BSFixedString const & aRhs);
+extern class BSFixedString & BSFixedString_operator_assign(BSFixedString *self, class BSFixedString const & aRhs);
 extern char const * BSFixedString_QString(BSFixedString const *self);
 struct PaletteMap {
   struct Entry { BSFixedString name; NiAVObject* value; Entry* next; };
@@ -1234,7 +1234,7 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
     NiObject_ProcessClone(this, kCloning);
     NiObject* clone = 0;
     unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(this), 0);
+    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(this), 0);
     NiCloningProcess::Node* entry = kCloning.Find(this, hash);
     if (entry)
         clone = entry->value;
@@ -1250,7 +1250,7 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
             BSFixedString key;
             NiAVObject* value = 0;
             if (iter.current) {
-                BSFixedString_operator_assign_BSFixedString(&key, iter.current->name);
+                BSFixedString_operator_assign(&key, iter.current->name);
                 value = iter.current->value;
             }
             if (BSFixedString_QString(&key) && value) {
@@ -1283,7 +1283,7 @@ struct NiDefaultAVObjectPaletteMember {
 };
 
 // destructor of the member
-void BSTScatterTableBase_dtor_NiDefaultAVObjectPalette(NiDefaultAVObjectPaletteMember* member);
+void BSTScatterTableBase_dtor_BSFixedString_NiAVObject(NiDefaultAVObjectPaletteMember* member);
 
 // src: RTTI (NiDefaultAVObjectPalette)
 class NiDefaultAVObjectPalette : public NiRefObject {
@@ -1296,6 +1296,6 @@ public:
 // src: RTTI (NiDefaultAVObjectPalette vtable, then NiRefObject's)
 NiDefaultAVObjectPalette::~NiDefaultAVObjectPalette()
 {
-    BSTScatterTableBase_dtor_NiDefaultAVObjectPalette(&member);
+    BSTScatterTableBase_dtor_BSFixedString_NiAVObject(&member);
 }
 }   // namespace ns_NiDefaultAVObjectPalette_dtor

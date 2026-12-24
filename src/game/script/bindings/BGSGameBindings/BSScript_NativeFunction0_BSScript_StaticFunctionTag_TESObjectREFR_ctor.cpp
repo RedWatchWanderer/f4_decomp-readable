@@ -3,13 +3,13 @@
 #include <new>
 
 // The thread's current memory context id.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -60,7 +60,7 @@ namespace BSScript
     };
 
     // Builds the type info of an object type (or an array of it) in place; returns it.
-    TypeInfo* BSScript_TypeInfo_ctor_BSScriptTypeInfo(TypeInfo* typeInfo, const BSTSmartPointer<ObjectTypeInfo>& objectType, bool isArray) throw();
+    TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* typeInfo, const BSTSmartPointer<ObjectTypeInfo>& objectType, bool isArray) throw();
 
     // src: RTTI (BSScript::IVirtualMachine)
     class IVirtualMachine
@@ -80,7 +80,7 @@ namespace BSScript
 
     namespace NF_util
     {
-        void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* function, const BSFixedString& name, const BSFixedString& objectName, bool isStatic, uint32_t paramCount) throw();
+        void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(void* function, const BSFixedString& name, const BSFixedString& objectName, bool isStatic, uint32_t paramCount) throw();
 
         // src: RTTI (BSScript::NF_util::NativeFunctionBase)
         class __declspec(novtable) NativeFunctionBase
@@ -88,7 +88,7 @@ namespace BSScript
         public:
             NativeFunctionBase(const BSFixedString& name, const BSFixedString& objectName, bool isStatic, uint32_t paramCount)
             {
-                BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(this, name, objectName, isStatic, paramCount);
+                BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, name, objectName, isStatic, paramCount);
             }
             virtual ~NativeFunctionBase() throw();
 
@@ -104,7 +104,7 @@ namespace BSScript
         BSTSmartPointer<ObjectTypeInfo> objectType;
         TypeInfo objectTypeInfo;
         TypeInfo noneTypeInfo;
-        TypeInfo result = *(vm.GetScriptObjectType(formType, objectType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(&objectTypeInfo, objectType, false) : new (&noneTypeInfo) TypeInfo(TypeInfo::kObject));
+        TypeInfo result = *(vm.GetScriptObjectType(formType, objectType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&objectTypeInfo, objectType, false) : new (&noneTypeInfo) TypeInfo(TypeInfo::kObject));
         return result;
     }
 

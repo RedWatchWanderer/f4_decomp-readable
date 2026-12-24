@@ -3,7 +3,7 @@
 #include <string.h>
 
 // @f4 0x142423f10
-namespace ns_Scaleform_Alg_QuickSortSliced_GFx_FontCompactor {
+namespace ns_Scaleform_Alg_QuickSortSliced_ArrayPagedPOD {
 namespace Scaleform {
 namespace Alg {
 struct KerningPairType { uint64_t a; };
@@ -127,11 +127,11 @@ void QuickSortSliced(
 
 }  // namespace Alg
 }  // namespace Scaleform
-}   // namespace ns_Scaleform_Alg_QuickSortSliced_GFx_FontCompactor
+}   // namespace ns_Scaleform_Alg_QuickSortSliced_ArrayPagedPOD
 
 // @f4 0x142425ea0
 namespace ns_Scaleform_GFx_FontCompactor_ComputePathHash {
-extern "C" const unsigned char Scaleform_GFx_PathDataDecoder_Sizes[];
+extern "C" const unsigned char Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[];
 
 namespace Scaleform {
 template <class T, int PageShift, int PageTableIncrement, int Stat>
@@ -160,7 +160,7 @@ public:
     {
         unsigned char header = (*Data)[position++];
         *output++ = header;
-        const unsigned int extraBytes = Scaleform_GFx_PathDataDecoder_Sizes[header & 0xF];
+        const unsigned int extraBytes = Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[header & 0xF];
         for (unsigned int i = 0; i < extraBytes; ++i)
             *output++ = (*Data)[position++];
         return extraBytes + 1;
@@ -229,7 +229,7 @@ namespace Scaleform
 
     namespace GFx
     {
-        extern const unsigned char Scaleform_GFx_PathDataDecoder_Sizes[16];   // PathDataDecoder<...>::Sizes (src: PDB 1.10.155)
+        extern const unsigned char Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[16];   // PathDataDecoder<...>::Sizes (src: PDB 1.10.155)
 
         // src: PDB 1.10.155 (member, ReadUInt30, ReadRawEdge)
         template <class Storage>
@@ -241,7 +241,7 @@ namespace Scaleform
             unsigned int ReadRawEdge(unsigned int pos, unsigned char* data) const
             {
                 *data = Data->ValueAt(pos++);
-                unsigned int count = Scaleform_GFx_PathDataDecoder_Sizes[*data & 0xF];
+                unsigned int count = Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[*data & 0xF];
                 ++data;
                 for (unsigned int i = 0; i < count; ++i)
                 {
@@ -295,7 +295,7 @@ namespace Scaleform
 
 // @f4 0x142429c40
 namespace ns_Scaleform_GFx_FontCompactor_navigateToEndGlyph {
-extern "C" const unsigned char Scaleform_GFx_PathDataDecoder_Sizes[];
+extern "C" const unsigned char Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[];
 
 namespace Scaleform {
 template <class T, int PageShift = 12, int PageSize = 256, int Stat = 261>
@@ -338,7 +338,7 @@ public:
 
         unsigned int ReadRawEdge(unsigned int pos, unsigned char* data) const {
             *data = getByte(pos++);
-            unsigned int nb = Scaleform_GFx_PathDataDecoder_Sizes[*data & 0xF];
+            unsigned int nb = Scaleform_GFx_PathDataDecoder_Sizes_ArrayPagedLH_POD[*data & 0xF];
             unsigned int i;
             ++data;
             for (i = 0; i < nb; i++) *data++ = getByte(pos++);

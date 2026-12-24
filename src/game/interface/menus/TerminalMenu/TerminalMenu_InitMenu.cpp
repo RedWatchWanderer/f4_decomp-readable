@@ -58,7 +58,7 @@ extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
                           NiPointer<TESObjectREFR> &spSmartPointerOut);
 extern BGSTerminal *BGSNote_GetNoteTerminal(BGSNote const *self);
 extern TESContainer *TESFurniture_GetContainer(TESFurniture *self);
-extern BGSNote *TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(RefHandle &arhHolotapeOriginalRef,
+extern BGSNote *TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(RefHandle &arhHolotapeOriginalRef,
                               unsigned int &aruiCurrentHolotapeBaseID,
                               unsigned short &arusCurrentHolotapeRefID);
 extern void BGSTerminal_MenuItem_SetDisplayResult(BGSTerminal::MenuItem *self, BGSNote *apHolotape);
@@ -144,7 +144,7 @@ extern BGSTerminal *TerminalMenuUtils_pTerminalObj;
 extern bool TerminalMenuUtils_bHolotapeButtonEnabled, TerminalMenuUtils_bHolotapeButtonVisible;
 extern BGSTerminal::MenuItem TerminalMenuUtils_holotapeMenuItemHandler;
 extern const char *sPlayTape_uValue_str;
-extern PipboyManager *BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern BGSKeyword *IsCircularTerminal_DO_pForm;
 extern BGSKeyword *AutoLoadHolotape_DO_pForm;
 template <class T> struct NiRect {
@@ -206,7 +206,7 @@ static inline BGSNote *CurrentHolotape() {
   RefHandle handle;
   unsigned baseId;
   unsigned short refId;
-  return TerminalMenuUtils_GetCurrentHolotape_TerminalMenu(handle, baseId, refId);
+  return TerminalMenuUtils_GetCurrentHolotape_BSPointerHandle(handle, baseId, refId);
 }
 
 static __forceinline void SetHolotape(BGSNote *note) {
@@ -247,7 +247,7 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
     BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler.displayText, sPlayTape_uValue_str);
   } else
     SetHolotape(0);
-  rendererName = TerminalMenuUtils_spTerminalRef ? InterfaceStrings_QTerminalMenu() : PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_76);
+  rendererName = TerminalMenuUtils_spTerminalRef ? InterfaceStrings_QTerminalMenu() : PipboyManager_Get3DRendererName(BSTSingletonSDMBase_pinstanceS_PipboyManager);
   Renderer *renderer = Interface3D_Renderer_GetByName(rendererName);
   if (!renderer) {
     renderer = Interface3D_Renderer_Create(rendererName, 6, 0, false);

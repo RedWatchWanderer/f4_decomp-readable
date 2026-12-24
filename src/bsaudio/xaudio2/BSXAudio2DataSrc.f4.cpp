@@ -1,4 +1,5 @@
 // Functions of bsaudio/xaudio2/BSXAudio2DataSrc in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -105,7 +106,7 @@ enum MEM_CONTEXT
 };
 
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters)
 class AutoMemContext
@@ -119,10 +120,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = etMemContextS_2;
-        etMemContextS_2 = memContext;
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
 private:
     MEM_CONTEXT iOldMemContext;
@@ -359,296 +360,37 @@ public:
     AsyncOpenState eAsyncState;
 };
 
-extern BSSpinLock PacketLock_2;  // (anonymous namespace)::PacketLock (src: PDB 1.10.155; no map name)
-extern BSTArray<BSXAudio2DataSrc::StreamPacket*, BSTSmallArrayHeapAllocator<32> > PacketPool_2;  // (anonymous namespace)::PacketPool, a BSTSmallArray<StreamPacket*, 4> in the PDB, read through its array base (src: PDB 1.10.155; no map name)
+extern BSSpinLock PacketLock;  // (anonymous namespace)::PacketLock (src: PDB 1.10.155; no map name)
+extern BSTArray<BSXAudio2DataSrc::StreamPacket*, BSTSmallArrayHeapAllocator<32> > PacketPool;  // (anonymous namespace)::PacketPool, a BSTSmallArray<StreamPacket*, 4> in the PDB, read through its array base (src: PDB 1.10.155; no map name)
 
 // src: PC_PDB_2019 0x141af5810
 void BSXAudio2DataSrc::ReleaseStreamPacket(StreamPacket* apPacket)
 {
     AutoMemContext memContext(MC_AUDIO_MUSIC, false, __FILE__, __LINE__);
-    BSAutoLock<BSSpinLock> lock(&PacketLock_2);
+    BSAutoLock<BSSpinLock> lock(&PacketLock);
 
-    if (PacketPool_2.size >= 8)
+    if (PacketPool.size >= 8)
     {
         if (apPacket)
             MemoryManager::Instance().Deallocate(apPacket, false);
     }
     else
     {
-        PacketPool_2.Add(apPacket);
+        PacketPool.Add(apPacket);
     }
 }
 }   // namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket
 
-// @f4 0x141af5b10
-namespace ns_BSXAudio2DataSrc_ctor {
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-template <class T>
-class BSTArray
-{
-public:
-    BSTArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace RiffFile {
-
-struct XAudio2CompatibleFormat
-{
-    unsigned char formatData[0x38];
-};
-
-struct RiffMetaData
-{
-    RiffMetaData(XAudio2CompatibleFormat* apFormat)
-        : pFormat(apFormat), uiDataOffset(0), uiDataSize(0), uiSeekOffset(0), uiSeekCount(0)
-    {
-    }
-
-    XAudio2CompatibleFormat* pFormat;
-    BSTArray<unsigned int> SeekTable;
-    unsigned __int64 uiDataOffset;
-    unsigned __int64 uiDataSize;
-    unsigned __int64 uiSeekOffset;
-    unsigned int uiSeekCount;
-};
-
-}
-
-namespace BSResource {
-namespace AsyncStream {
-
-struct PacketAlignedBuffer
-{
-    PacketAlignedBuffer() : uiResultOffset(0), uiBufferSize(0), pAllocated(0), uiDataRequestSize(0), uiDataSize(0) {}
-
-    unsigned __int64 uiResultOffset;
-    unsigned int uiBufferSize;
-    void* pAllocated;
-    unsigned __int64 uiDataRequestSize;
-    unsigned __int64 uiDataSize;
-};
-
-}
-}
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pObject(0) {}
-
-    T* pObject;
-};
-
-class BSAudioStream;
-
-template <class T>
-class BSAudioDataSrc
-{
-public:
-    BSAudioDataSrc() : uiStreamPos(0) {}
-    virtual ~BSAudioDataSrc();
-
-    BSTSmartPointer<BSAudioStream> spStream;
-    BSTSmartPointer<BSAudioStream> spAsyncStream;
-    unsigned __int64 uiStreamPos;
-};
-
-class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc>
-{
-public:
-    struct XAud2SoundBuffer
-    {
-        XAud2SoundBuffer() : uiSize(0), pData(0) {}
-
-        unsigned int uiSize;
-        void* pData;
-    };
-
-    enum AsyncOpenState
-    {
-        ASYNC_OPEN_NONE
-    };
-
-    BSXAudio2DataSrc();
-    virtual ~BSXAudio2DataSrc();
-
-    RiffFile::XAudio2CompatibleFormat XA2Format;
-    RiffFile::RiffMetaData RiffData;
-    BSResource::AsyncStream::PacketAlignedBuffer AsyncBuffer;
-    unsigned int* pDPDSArray;
-    XAud2SoundBuffer LeadBuff;
-    AsyncOpenState eAsyncState;
-};
-
-// src: PC_PDB_2019 0x141af5b10
-BSXAudio2DataSrc::BSXAudio2DataSrc() : RiffData(&XA2Format), pDPDSArray(0), eAsyncState(ASYNC_OPEN_NONE)
-{
-}
-}   // namespace ns_BSXAudio2DataSrc_ctor
-
-// @f4 0x141af5bd0
-namespace ns_BSXAudio2DataSrc_dtor {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-extern void BSTArrayBase_dtor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
-
-extern __declspec(thread) unsigned etMemContextS_2;
-struct MemoryContext {
-    unsigned previous;
-    MemoryContext(unsigned value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
-};
-
-static __forceinline void MemFree(void* apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), apMem, false);
-}
-
-namespace BSResource {
-class Stream {
-public:
-    virtual ~Stream();
-    virtual int DoOpen();
-    virtual void DoClose();
-    unsigned totalSize;
-    long flags;
-
-    void Close() {
-        long expected;
-        do {
-            expected = flags;
-        } while (_InterlockedCompareExchange(&flags, expected & ~0xe, expected) != expected);
-        DoClose();
-    }
-    void DecRef() {
-        long observed = flags;
-        long previous;
-        long updated;
-        do {
-            previous = observed;
-            updated = previous - 0x1000;
-            observed = _InterlockedCompareExchange(&flags, updated, previous);
-        } while (observed != previous);
-        if ((updated & 0xfffff000u) == 0)
-            delete this;
-    }
-};
-}
-
-template <class T>
-class BSTSmartPointer {
-public:
-    T* pPtr;
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
-    void Reset() {
-        T* outgoing = pPtr;
-        if (outgoing) {
-            pPtr = 0;
-            outgoing->DecRef();
-        }
-    }
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    ~BSTArray() {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-        BSTArrayHeapAllocator_dtor(this);
-    }
-};
-
-class BSAudioDataSrcBase {
-public:
-    virtual ~BSAudioDataSrcBase() {}
-    unsigned uiRefCount;
-};
-
-template <class T>
-class BSAudioDataSrc : public BSAudioDataSrcBase {
-public:
-    virtual ~BSAudioDataSrc() {
-        if (spStream)
-            spStream->DecRef();
-    }
-    BSTSmartPointer<BSResource::Stream> spStream;
-    volatile long* pSharedCount;
-};
-
-struct RiffMetaData {
-    void* pHeader;
-    BSTArray<unsigned int> Chunks;
-    char rest[0x40 - 0x20];
-};
-
-struct PacketAlignedBuffer {
-    char head[0x10];
-    void* pBuffer;
-    char rest[0x28 - 0x18];
-};
-
-class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc> {
-public:
-    struct XAud2SoundBuffer {
-        unsigned uiSize;
-        void* pData;
-    };
-    virtual ~BSXAudio2DataSrc();
-
-    char XA2Format[0x38];
-    RiffMetaData RiffData;
-    PacketAlignedBuffer AsyncBuffer;
-    unsigned int* pDPDSArray;
-    XAud2SoundBuffer LeadBuff;
-    int eAsyncState;
-};
-
-// src: PC_PDB_2019 0x141af5bd0
-BSXAudio2DataSrc::~BSXAudio2DataSrc()
-{
-    MemoryContext context(48);
-    if (spStream) {
-        spStream->Close();
-        spStream.Reset();
-    }
-    if (pSharedCount)
-        _InterlockedDecrement(pSharedCount);
-    else
-        MemFree(AsyncBuffer.pBuffer ? AsyncBuffer.pBuffer : LeadBuff.pData);
-    MemFree(pDPDSArray);
-}
-}   // namespace ns_BSXAudio2DataSrc_dtor
-
 // @f4 0x141af5f40
 namespace ns_BSXAudio2DataSrc_DoQueuedSyncOpen {
 // The memory context of the calling thread: allocations are tagged with it.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for the lifetime of the scope.
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -973,13 +715,13 @@ done:;
 namespace ns_BSXAudio2DataSrc_DoStartAsyncOpen {
 // src: PC_PDB_2019 0x141af63c0
 
-extern __declspec(thread) uint32_t etMemContextS_2;   // the thread's memory context
+extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 
 // Files the allocations of a scope under one memory context.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };
@@ -1200,11 +942,11 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& arFileID)
 namespace ns_BSXAudio2DataSrc_DoTestAsyncOpenReady {
 class BSXAudio2DataSrc;
 extern void* operator_new(size_t);
-extern void* ourMalloc_u_int64(size_t);
-extern void ourFree_void(void*);
-extern void operator_delete_void(void*);
+extern void* ourMalloc(size_t);
+extern void ourFree_BGSProcedureRange(void*);
+extern void operator_delete_BGSAIWorldLocation(void*);
 extern unsigned RiffFile_QRiffChunkHeaderSize();
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned&, unsigned __int64, unsigned);
+extern void BSCRC32_GenerateCRC_uint64(unsigned&, unsigned __int64, unsigned);
 
 namespace BSResource {
 class AsyncStream {
@@ -1218,7 +960,7 @@ class AsyncStream {
         // A failed allocation skips construction and yields a null buffer.
         static void* operator new(size_t size) throw() { return operator_new(size); }
         __forceinline explicit PacketAlignedBuffer(unsigned bytes) {
-            void* buffer = ourMalloc_u_int64(bytes);
+            void* buffer = ourMalloc(bytes);
             resultOffset = 0;
             bufferSize = bytes;
             packetBuffer = buffer;
@@ -1267,7 +1009,7 @@ struct AudioPacketMap {
     Entry* entries;
     __forceinline bool get(const BSXAudio2DataSrc* key, PacketBuffer*& out) const {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
         Entry* found = 0;
         if (entries) {
             Entry* e = entries + (static_cast<size_t>(hash) & (capacity - 1));
@@ -1288,7 +1030,7 @@ struct AudioPacketMap {
     }
     __forceinline void remove(const BSXAudio2DataSrc* key) {
         unsigned hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+        BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
         if (!entries)
             return;
         Entry* e = entries + (static_cast<size_t>(hash) & (capacity - 1));
@@ -1333,7 +1075,7 @@ extern AudioPacketMap::Entry* BSTScatterTableKernel_GetNewEntry_BSXAudio2DataSrc
 
 // The map receiver precedes the entry table, hash and key. The value is passed by reference.
 // @f4-second-body 0x141af8380
-bool BSTScatterTableKernel_SetAt_BSXAudio2DataSrc(AudioPacketMap* self, AudioPacketMap::Entry* apTable, unsigned auiHashValue,
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(AudioPacketMap* self, AudioPacketMap::Entry* apTable, unsigned auiHashValue,
                    const BSXAudio2DataSrc* const& aKey, PacketBuffer* const& aValue,
                    PreviousValueHandler& arPreviousValueHandler) {
     typedef AudioPacketMap::Entry Entry;
@@ -1358,7 +1100,7 @@ bool BSTScatterTableKernel_SetAt_BSXAudio2DataSrc(AudioPacketMap* self, AudioPac
                 Entry* spare = BSTScatterTableKernel_GetNewEntry_BSXAudio2DataSrc(self, apTable);
                 if (spare) {
                     unsigned hash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(slot->key), 0);
+                    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(slot->key), 0);
                     Entry* home = apTable + (size_t(hash) & (self->capacity - 1));
                     if (slot == home) {
                         // The resident owns this bucket. Chain the new entry behind it.
@@ -1430,16 +1172,16 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
                     BSAutoLock<BSSpinLock> guard(TailReadMapLock);
                     const BSXAudio2DataSrc* const key = this;
                     unsigned hash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(key), 0);
+                    BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
                     const unsigned hashValue = hash;
                     PreviousValueHandler handler;
                     while (
-                        !BSTScatterTableKernel_SetAt_BSXAudio2DataSrc(&TailReadMap_at_8, TailReadMap_at_8.entries, hashValue, key, pbuf, handler))
+                        !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResource_BSXAudio2DataSrc(&TailReadMap_at_8, TailReadMap_at_8.entries, hashValue, key, pbuf, handler))
                         BSTScatterTableBase_Rehash_BSXAudio2DataSrc(&TailReadMap_at_8);
                     eAsyncState = ReadTail;
                 } else {
-                    ourFree_void(pbuf->packetBuffer);
-                    operator_delete_void(pbuf);
+                    ourFree_BGSProcedureRange(pbuf->packetBuffer);
+                    operator_delete_BGSAIWorldLocation(pbuf);
                     RiffData.invalidate();
                 }
             }
@@ -1452,8 +1194,8 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
                 unsigned uitailBytesParsed;
                 RiffFile_ScanRiff(pbuf->dataStart, pbuf->dataRequestSize,
                               spAsyncStream->totalSize - pbuf->dataRequestSize, RiffData, uitailBytesParsed);
-                ourFree_void(pbuf->packetBuffer);
-                operator_delete_void(pbuf);
+                ourFree_BGSProcedureRange(pbuf->packetBuffer);
+                operator_delete_BGSAIWorldLocation(pbuf);
                 TailReadMap_at_8.remove(this);
             } else {
                 RiffData.invalidate();
@@ -1466,6 +1208,126 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
     return eAsyncState == Ready;
 }
 }   // namespace ns_BSXAudio2DataSrc_DoTestAsyncOpenReady
+
+// @f4 0x141af74a0
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSXAudio2StreamState_GetActivePackets {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+class ScrapHeap;
+
+class BSScrapArrayAllocator {
+public:
+    ScrapHeap* pScrapHeap;      // name guessed
+    void* data;
+    uint32_t capacity;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    void Clear()
+    {
+        if (data)
+            size = 0;
+    }
+
+    bool SetAllocSize(uint32_t auiCapacity)
+    {
+        return BSTArrayBase::SetAllocSize(BSTArrayAllocatorFunctor<Allocator>(this), capacity, auiCapacity, sizeof(T));
+    }
+
+    bool Insert(uint32_t auiIndex, const T& arItem)
+    {
+        if (!InsertUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), data, capacity, auiIndex, sizeof(T)))
+            return false;
+        new (static_cast<T*>(data) + auiIndex) T(arItem);
+        return true;
+    }
+
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+};
+
+class BSXAudio2DataSrc {
+public:
+    struct StreamPacket {
+        uint32_t uiUnknown00;       // meaning unknown; the packet counts as active while uiUnknown10 is below it
+        uint32_t uiUnknown04;       // meaning unknown
+        uint32_t uiUnknown08;       // meaning unknown
+        uint32_t uiFlags;           // name guessed
+        uint32_t uiUnknown10;       // meaning unknown
+        int32_t iSubmitOrdinal;     // name guessed: the sort key
+
+    };
+};
+
+class BSIntrusiveRefCounted {
+public:
+    volatile uint32_t uiRefCount;
+};
+
+class BSXAudio2StreamEvent;
+
+template <class T>
+class BSTEventSink;
+
+template <class T>
+class BSTEventSource {
+public:
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pSinksA;
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingRegistersA;
+    BSTArray<BSTEventSink<T>*, BSTArrayHeapAllocator> pPendingUnregistersA;
+    unsigned char cNotifying;
+};
+
+class BSXAudio2StreamState : public BSIntrusiveRefCounted, public BSTEventSource<BSXAudio2StreamEvent> {
+public:
+    void GetActivePackets(BSScrapArray<BSXAudio2DataSrc::StreamPacket*>& arOutArray) const;
+
+    BSXAudio2DataSrc::StreamPacket* pStreamPacketA[3];
+};
+
+// src: PC_PDB_2019 0x141af74a0
+void BSXAudio2StreamState::GetActivePackets(BSScrapArray<BSXAudio2DataSrc::StreamPacket*>& arOutArray) const
+{
+    arOutArray.Clear();
+    arOutArray.SetAllocSize(3);
+
+    for (BSXAudio2DataSrc::StreamPacket* pPacket : pStreamPacketA) {
+        const bool bInUse = (pPacket->uiFlags & 2) != 0;
+        if (bInUse && pPacket->uiUnknown10 < pPacket->uiUnknown00) {
+            // sorted insert by submit ordinal
+            uint32_t uiIndex = (uint32_t)-1;
+            if (arOutArray.size == 0) {
+                uiIndex = 0;
+            } else {
+                int32_t iLow = 0;
+                int32_t iHigh = arOutArray.size - 1;
+                while (iLow <= iHigh && uiIndex == (uint32_t)-1) {
+                    int32_t iMid = iLow + ((iHigh - iLow) >> 1);
+                    int32_t iCompare = pPacket->iSubmitOrdinal - arOutArray[iMid]->iSubmitOrdinal;
+                    if (iCompare > 0)
+                        iLow = iMid + 1;
+                    else if (iCompare < 0)
+                        iHigh = iMid - 1;
+                    else
+                        uiIndex = iMid;
+                }
+                if (uiIndex == (uint32_t)-1)
+                    uiIndex = iLow;
+            }
+            if (uiIndex != (uint32_t)-1)
+                arOutArray.Insert(uiIndex, pPacket);
+        }
+    }
+}
+}   // namespace ns_BSXAudio2StreamState_GetActivePackets
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x141af8b10
 namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_dtor {

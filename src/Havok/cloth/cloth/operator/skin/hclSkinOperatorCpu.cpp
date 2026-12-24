@@ -1,81 +1,261 @@
 // Functions of Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu in the original source (src: PDB 1.10.155).
-#define HKMASKALIGN_SPECIAL_MEMBERS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include <emmintrin.h>
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <windows.h>
 
-// @f4 0x141e397b0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
+// @f4 0x141e36a60
+namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu {
+// src: PC_PDB_2019 0x141e36a60 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t hclOperator_vftable[];
+extern uint8_t hclSkinOperator_vftable[];
+extern uint8_t str_Skin_Operator[];
+uint8_t* hkStringPtr_ctor_char(uint8_t*, uint8_t*);
+uint8_t* hkStringPtr_operator_assign_char(uint8_t*, uint8_t*);
+
+uint64_t hclSkinOperator_ctor(uint8_t* a0)
+{
+    *(uint32_t*)(a0 + 0x8) = 0xffff0001u;
+    *(uint64_t*)(a0) = (uint64_t)hclOperator_vftable;
+    hkStringPtr_ctor_char((a0 + 0x10), 0);
+    *(uint32_t*)(a0 + 0x18) = 8;
+    *(uint64_t*)(a0) = (uint64_t)hclSkinOperator_vftable;
+    ((uint16_t*)((uint8_t*)(a0 + 0x2c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(a0 + 0x2c))[0] = (uint16_t)0x0;
+    *(uint64_t*)(a0 + 0x20) = (uint64_t)0;
+    *(uint32_t*)(a0 + 0x28) = 0;
+    *(uint64_t*)(a0 + 0x30) = (uint64_t)0;
+    *(uint32_t*)(a0 + 0x38) = 0;
+    ((uint16_t*)((uint8_t*)(a0 + 0x3c) + 2))[0] = (uint16_t)0x8000; ((uint16_t*)(a0 + 0x3c))[0] = (uint16_t)0x0;
+    *(uint64_t*)(a0 + 0x40) = (uint64_t)0;
+    *(uint32_t*)(a0 + 0x48) = 0;
+    *(uint32_t*)(a0 + 0x4c) = 0x80000000u;
+    *(uint64_t*)(a0 + 0x50) = (uint64_t)0;
+    *(uint32_t*)(a0 + 0x58) = 0;
+    ((uint16_t*)(a0 + 0x5c))[0] = (uint16_t)0x0; ((uint16_t*)((uint8_t*)(a0 + 0x5c) + 2))[0] = (uint16_t)0x8000;
+    *(uint64_t*)(a0 + 0x64) = (uint64_t)0;
+    *(uint32_t*)(a0 + 0x6c) = 0;
+    hkStringPtr_operator_assign_char((a0 + 0x10), str_Skin_Operator);
+    *(uint32_t*)(a0 + 0x60) = 0x1010101;
+    return (uint64_t)a0;
+}
+}   // namespace ns_hclSkinOperator_ctor_hclSkinOperatorCpu
+
+// @f4 0x141e36c30
+namespace ns_hclSkinOperator_spuElfsSupported {
+class hclSkinOperator;
+
+unsigned int hclSkinOperator_spuElfsSupported(const hclSkinOperator*)
+{
+    return 0x1u;
+}
+}   // namespace ns_hclSkinOperator_spuElfsSupported
+
+// @f4 0x141e36c40
+namespace ns_hclSkinOperator_spuSupported {
+unsigned char* hclSkinOperator_spuSupported(const void* context, unsigned char* value)
+{
+    *value = 0x1u;
+    return value;
+}
+}   // namespace ns_hclSkinOperator_spuSupported
+
+// @f4 0x141e36c50
+namespace ns_hclSkinOperator_getBufferUsage {
+struct hclBufferUsage {
+    enum Component : int { POSITION, NORMAL, TANGENT, BITANGENT };
+};
+
+class hclBufferUsageTracker {
+public:
+    void flagVertexRead(unsigned int buffer, unsigned int vertex, hclBufferUsage::Component component);
+    void flagVertexWritten(unsigned int buffer, unsigned int vertex, hclBufferUsage::Component component);
+};
+
+class hclOperator : public hkReferencedObject {
+public:
+    virtual void getBufferUsage(hclBufferUsageTracker&) const = 0;
+
+private:
+    hkStringPtr m_name;
+    unsigned int m_type;
+    unsigned int m_operatorID;
+};
+
+class hclSkinOperator : public hclOperator {
+public:
+    virtual void getBufferUsage(hclBufferUsageTracker&) const;
+
+private:
+    struct BoneInfluence {
+        hkUint16 m_boneIndex;
+        hkUint16 m_weight;
+    };
+
+    hkArray<BoneInfluence> m_boneInfluences;
+    hkArray<hkUint16> m_boneInfluenceStartPerVertex;
+    hkArray<hkUint16> m_transformSubset;
+    hkArray<hkMatrix4f> m_inverseBindPose;
+    hkBool m_skinPositions;
+    hkBool m_skinNormals;
+    hkBool m_skinTangents;
+    hkBool m_skinBitangents;
+    unsigned int m_inputBufferIdx;
+    unsigned int m_outputBufferIdx;
+    unsigned int m_transformSetIndex;
+    hkUint16 m_startVertex;
+    hkUint16 m_endVertex;
+};
+
+// src: PC_PDB_2019 0x141e36c50
+void hclSkinOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
+{
+    for (hkUint16 vertex = m_startVertex; vertex < m_endVertex + 1; ++vertex) {
+        const hkLong offset = static_cast<hkLong>(vertex) - m_startVertex;
+        const hkUint16* influenceStarts = m_boneInfluenceStartPerVertex.begin();
+        const int influenceCount = influenceStarts[offset + 1] - influenceStarts[offset];
+        if (influenceCount == 0)
+            continue;
+        if (m_skinPositions) {
+            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::POSITION);
+            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::POSITION);
+        }
+        if (m_skinNormals) {
+            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::NORMAL);
+            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::NORMAL);
+        }
+        if (m_skinTangents) {
+            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::TANGENT);
+            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::TANGENT);
+        }
+        if (m_skinBitangents) {
+            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::BITANGENT);
+            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::BITANGENT);
+        }
+    }
+}
+}   // namespace ns_hclSkinOperator_getBufferUsage
+
+// @f4 0x141e36d80
+namespace ns_hclSkinOperator_getTransformSetUsage {
+struct Owner
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint8_t* codes;
+    int count;
+    uint32_t unk2c;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint32_t unk68;
+    uint32_t unk6c;
+};
+
+void hclTransformSetUsageTracker_flagTransformRead(void* context, uint32_t value, uint32_t code, uint8_t flag);
+
+void hclSkinOperator_getTransformSetUsage(Owner* owner, void* context)
+{
+    for (int index = 0; index < owner->count; ++index)
+    {
+        uint8_t code = owner->codes[index * 2];
+        hclTransformSetUsageTracker_flagTransformRead(context, owner->unk6c, code, 0);
+    }
+}
+}   // namespace ns_hclSkinOperator_getTransformSetUsage
+
+// @f4 0x141e37f70
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_2 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e397b0, 0x141e59860
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
+namespace ns_convertTransformToDualQuaternion {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
 
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+extern const hkVector4f g_vectorfConstants_18_m128_f32_0;
 
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
+struct hclDualQuaternion {
+  hkQuaternionf m_nondualQuaternion;
+  hkQuaternionf m_dualQuaternion;
+};
+
+// The three input columns form the rotation and the fourth holds the
+// translation. src: PC_PDB_2019 0x141e37f70
+void _convertTransformToDualQuaternion(
+    const hkMatrix4f &boneTransform, hclDualQuaternion &dualQuaternion,
+    const hkQuaternionf &firstBoneOrientation) {
+  hkRotationf R;
+  boneTransform.getCols(R.getColumn<0>(), R.getColumn<1>(), R.getColumn<2>(),
+                        dualQuaternion.m_dualQuaternion.m_vec);
+  dualQuaternion.m_nondualQuaternion.set(R);
+  hkVector4f referenceOrientation;
+  referenceOrientation.m_quad = _mm_load_ps(&firstBoneOrientation.m_vec(0));
+  hkVector4f alignment;
+  alignment.setDot<4>(referenceOrientation,
+                      dualQuaternion.m_nondualQuaternion.m_vec);
+  hkVector4f opposite;
+  opposite.setNeg<4>(dualQuaternion.m_nondualQuaternion.m_vec);
+  dualQuaternion.m_nondualQuaternion.m_vec.setSelect(
+      alignment.lessZero(), opposite, dualQuaternion.m_nondualQuaternion.m_vec);
+  dualQuaternion.m_dualQuaternion.m_vec.mul(g_vectorfConstants_18_m128_f32_0);
+  dualQuaternion.m_dualQuaternion.m_vec.zeroComponent<3>();
+  dualQuaternion.m_dualQuaternion.mul(dualQuaternion.m_nondualQuaternion);
+}
+}   // namespace ns_convertTransformToDualQuaternion
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
+// @f4 0x141e4eaf0
+namespace ns_hclSkinOperator_executeCpu_DualQuaternionSkinning {
+extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
+extern char str_Et[];          // timer end command string
+
 class hkMonitorStream
 {
 public:
-    struct Command
+    struct TimerCommand
     {
         const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
         hkUint32 m_time0;
         hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
     };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
 
     char* m_start;
     char* m_end;
     char* m_capacity;
     char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
+// src: reasoned (Havok Cloth operator base, 32 bytes)
+class hclOperator : public hkReferencedObject
+{
+public:
+    const char* m_name;
+    unsigned int m_operatorID;
+    unsigned int m_type;
+};
+
+// src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
 {
-    void* m_bufferStart;
-    hkUint32 m_numElements;
+    void* m_vectors;
+    int m_numVectors;
     hkUint8 m_stride;
-    hkUint32 m_flags;
+    hkUint32 m_flags;   // bit 0: SIMD-aligned vectors
 };
 
+// src: reasoned (16 bytes)
 struct hclTriangleBuffer
 {
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
+    void* m_triangles;
+    int m_numTriangles;
     hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
 };
 
 class hclBuffer : public hkReferencedObject
@@ -88,3185 +268,39 @@ public:
     hclVectorBuffer m_biTangents;
     hkMatrix4f m_worldFromMesh;
     hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
+    unsigned int m_currentShadowIndex;
 };
 
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e59860
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* boneMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f inv255; inv255.setAll(1.0f/255.0f);
-        hkMatrix4f blended; blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex]; inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                const hkMatrix4f& m7 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                w7.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7; t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e397b0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, FloatSkinOutput,
-                        SimdSkinInput, FloatSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_2
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e3ae50
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_3 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e3ae50, 0x141e59860
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4a(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e59860
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* boneMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f inv255; inv255.set(1.0f/255.0f, 1.0f/255.0f, 1.0f/255.0f, 1.0f/255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended; blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex]; inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                // Q14: declare w0..w4 before m0 and t1..t3 before m1 (exact same locals, count-preserving) to match case 5 col0 mulps operand order (without this: 20 diff bytes / 1 mulps flip at +0x07b5/+0x07c7).
-                hkVector4f w0, w1, w2, w3, w4;
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                hkMatrix4f t1, t2, t3;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                t1.setMul(w1.getComponent<0>(), m1);
-                t2.setMul(w2.getComponent<0>(), m2);
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                const hkMatrix4f& m7 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                w7.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7; t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e3ae50
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + *currentStartInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_3
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e3c4e0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_4 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e3c4e0, 0x141e4f8d0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e4f8d0
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* boneMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f inv255; inv255.setAll(1.0f/255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended; blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex]; inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                const hkMatrix4f& m7 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                w7.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7; t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e3c4e0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_4
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e3dbc0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_5 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e3dbc0, 0x141e56ac0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e56ac0
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* boneMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f inv255; inv255.setAll(1.0f/255.0f);
-        hkMatrix4f blended; blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex]; inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                const hkMatrix4f& m7 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                w7.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7; t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e3dbc0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_5
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e3f170
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_6 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e3f170, 0x141e5af60
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4a(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5af60
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* boneMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f inv255; inv255.set(1.0f/255.0f, 1.0f/255.0f, 1.0f/255.0f, 1.0f/255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended; blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex]; inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hkMatrix4f& m1 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-                const hkMatrix4f& m2 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight; inf++;
-                const hkMatrix4f& m3 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight; inf++;
-                const hkMatrix4f& m4 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight; inf++;
-                const hkMatrix4f& m5 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight; inf++;
-                const hkMatrix4f& m6 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight; inf++;
-                const hkMatrix4f& m7 = boneMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight; inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-                w4.mul4(inv255);
-                w5.mul4(inv255);
-                w6.mul4(inv255);
-                w7.mul4(inv255);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1; t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2; t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3; t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4; t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5; t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6; t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7; t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e3f170
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_6
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e40790
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_7 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e40790, 0x141e51010
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            m_time0 = static_cast<hkUint32>(__rdtsc());
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
+struct hclSkinningParameters;
+class hclTransformSet;
+class hclWorld;
 struct hclDualQuaternion;
 
-class hclSkinOperator
+class hclSkinOperator : public hclOperator
 {
 public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
+    struct BoneInfluence;
+
+    template <class SKINNING>
+    void executeCpu(hclSkinningParameters& parameters, hclBuffer const& bufferIn, hclTransformSet const& transformSetIn,
+                    hclBuffer const& bufferOut, hclWorld const* world) const;
+
+    hkArray<BoneInfluence, hkContainerHeapAllocator> m_boneInfluences;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_boneInfluenceStartPerVertex;
+    hkArray<hkMatrix4f, hkContainerHeapAllocator> m_boneFromSkinMeshTransforms;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_usedBoneGroupIds;
+    hkBool m_skinPositions;
+    hkBool m_skinNormals;
+    hkBool m_skinTangents;
+    hkBool m_skinBiTangents;
+    unsigned int m_inputBufferIndex;
+    unsigned int m_outputBufferIndex;
+    unsigned int m_transformSetIndex;
+    unsigned short m_startVertex;
+    unsigned short m_endVertex;
+    hkBool m_partialSkinning;
+    hkBool m_dualQuaternionSkinning;
+    unsigned char m_boneGroupSize;
 };
 
 struct hclSkinningParameters
@@ -3274,671 +308,216 @@ struct hclSkinningParameters
     const hkMatrix4f* m_compositeMatrices;
     const hclDualQuaternion* m_dualQuaternions;
     const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
+    const unsigned short* m_startInfluencePerVertex;
     hclBuffer m_bufferIn;
     hclBuffer m_bufferOut;
     int m_numBones;
 };
 
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
+class DualQuaternionSkinning;
+
+void hclBuffer_operator_assign(hclBuffer* buffer, hclBuffer const& other);
+void skinBatch_hclSkinOperatorCpu_5(hclSkinningParameters& parameters);
+void skinBatch_DualQuaternionSkinning_SimdSkinInput_SimdSkinOutput_FloatSkinOutput(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_6(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_7(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_8(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_9(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_10(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_11(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_12(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_13(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_14(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_15(hclSkinningParameters& parameters);
+
+// src: PC_PDB_2019 0x141e4eaf0
+template <>
+void hclSkinOperator::executeCpu<DualQuaternionSkinning>(hclSkinningParameters& parameters, hclBuffer const& bufferIn,
+                                                      hclTransformSet const& transformSetIn, hclBuffer const& bufferOut,
+                                                      hclWorld const* world) const
 {
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
+    hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+    if (stream.m_end < stream.m_capacityMinus16)
     {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
+        h->m_commandAndMonitor = "TtSkin";
+        h->m_time0 = hkUint32(__rdtsc());
+        stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
+    const bool skinPositions = m_skinPositions && bufferIn.m_positions.m_vectors && bufferOut.m_positions.m_vectors;
+    const bool skinNormals = m_skinNormals && bufferIn.m_normals.m_vectors && bufferOut.m_normals.m_vectors;
+    const bool skinTangents = m_skinTangents && bufferIn.m_tangents.m_vectors && bufferOut.m_tangents.m_vectors;
+    const bool skinBiTangents = m_skinBiTangents && bufferIn.m_biTangents.m_vectors && bufferOut.m_biTangents.m_vectors;
+
+    const bool simdPositions = (bufferIn.m_positions.m_flags & 1) && (bufferOut.m_positions.m_flags & 1);
+    const bool simdNormals = (bufferIn.m_normals.m_flags & 1) && (bufferOut.m_normals.m_flags & 1);
+    const bool simdTangents = (bufferIn.m_tangents.m_flags & 1) && (bufferOut.m_tangents.m_flags & 1);
+    const bool simdBiTangents = (bufferIn.m_biTangents.m_flags & 1) && (bufferOut.m_biTangents.m_flags & 1);
+
+    const int numVertices = m_endVertex - m_startVertex + 1;
+
+    parameters.m_boneInfluences = m_boneInfluences.begin();
+    parameters.m_startInfluencePerVertex = m_boneInfluenceStartPerVertex.begin();
+
     {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
+        const hkUint32 startVertex = m_startVertex;
+        hclBuffer& buffer = parameters.m_bufferIn;
+        hclBuffer_operator_assign(&buffer, bufferIn);
+        buffer.m_positions.m_vectors = static_cast<char*>(bufferIn.m_positions.m_vectors) + bufferIn.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_vectors = static_cast<char*>(bufferIn.m_normals.m_vectors) + bufferIn.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_vectors = static_cast<char*>(bufferIn.m_tangents.m_vectors) + bufferIn.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferIn.m_biTangents.m_vectors) + bufferIn.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numVectors = numVertices;
+        buffer.m_normals.m_numVectors = numVertices;
+        buffer.m_tangents.m_numVectors = numVertices;
+        buffer.m_biTangents.m_numVectors = numVertices;
     }
 
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
     {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
+        const hkUint32 startVertex = m_startVertex;
+        hclBuffer& buffer = parameters.m_bufferOut;
+        hclBuffer_operator_assign(&buffer, bufferOut);
+        buffer.m_positions.m_vectors = static_cast<char*>(bufferOut.m_positions.m_vectors) + bufferOut.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_vectors = static_cast<char*>(bufferOut.m_normals.m_vectors) + bufferOut.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_vectors = static_cast<char*>(bufferOut.m_tangents.m_vectors) + bufferOut.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferOut.m_biTangents.m_vectors) + bufferOut.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numVectors = numVertices;
+        buffer.m_normals.m_numVectors = numVertices;
+        buffer.m_tangents.m_numVectors = numVertices;
+        buffer.m_biTangents.m_numVectors = numVertices;
     }
 
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
+    // Q14: the stream combinations are chained through named flags (the game tests the positions+normals flag as a
+    // materialized value before falling back to positions only).
+    const bool skinTwoStreams = skinPositions && skinNormals;
+    const bool skinThreeStreams = skinTwoStreams && skinTangents;
+    const bool skinFourStreams = skinThreeStreams && skinBiTangents;
+    if (skinFourStreams)
     {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        const hkReal* vsReal = reinterpret_cast<const hkReal*>(current);
-        vectorOut.load4(vsReal);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        hkReal* v = reinterpret_cast<hkReal*>(current);
-        blended.store3(v);
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 (LinearBlendSkinning) 0x141e51010
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* compositeMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f oneOver255Vec;
-        oneOver255Vec.setAll(1.0f / 255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended;
-        blended.setZero();
-
-        switch (numEntries)
+        if (simdPositions && simdNormals)
         {
-        case 1:
+            if (simdTangents && simdBiTangents)
             {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                inf++;
-                blended = m0;
+                skinBatch_hclSkinOperatorCpu_5(parameters);
             }
-            break;
-        case 2:
+            else if ((bufferIn.m_tangents.m_flags & 1) && (bufferIn.m_biTangents.m_flags & 1))
             {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
+                skinBatch_DualQuaternionSkinning_SimdSkinInput_SimdSkinOutput_FloatSkinOutput(parameters);
             }
-            break;
-        case 3:
+            else
             {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
+                skinBatch_hclSkinOperatorCpu_6(parameters);
             }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m7 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                w7.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7;
-                t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
         }
-
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e40790
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
+        else
         {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
+            skinBatch_hclSkinOperatorCpu_7(parameters);
+        }
+    }
+    else if (skinThreeStreams)
+    {
+        if (simdPositions && simdNormals)
+        {
+            if (simdTangents)
+            {
+                skinBatch_hclSkinOperatorCpu_8(parameters);
+            }
+            else
+            {
+                skinBatch_hclSkinOperatorCpu_9(parameters);
+            }
+        }
+        else
+        {
+            skinBatch_hclSkinOperatorCpu_10(parameters);
+        }
+    }
+    else if (skinTwoStreams)
+    {
+        if (simdPositions)
+        {
+            if (simdNormals)
+            {
+                skinBatch_hclSkinOperatorCpu_11(parameters);
+            }
+            else
+            {
+                skinBatch_hclSkinOperatorCpu_12(parameters);
+            }
+        }
+        else
+        {
+            skinBatch_hclSkinOperatorCpu_13(parameters);
+        }
+    }
+    else if (skinPositions)
+    {
+        if (simdPositions)
+        {
+            skinBatch_hclSkinOperatorCpu_14(parameters);
+        }
+        else
+        {
+            skinBatch_hclSkinOperatorCpu_15(parameters);
         }
     }
 
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
+    if (stream.m_end < stream.m_capacityMinus16)
     {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
+        h->m_commandAndMonitor = str_Et;
+        h->m_time0 = hkUint32(__rdtsc());
+        stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 }
+}   // namespace ns_hclSkinOperator_executeCpu_DualQuaternionSkinning
 
-template void skinBatch<LinearBlendSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_7
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
+// @f4 0x141e4ee90
+namespace ns_hclSkinOperator_executeCpu_LinearBlendSkinning {
+extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
+extern char str_Et[];          // timer end command string
 
-// @f4 0x141e41dd0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_8 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e41dd0, 0x141e58110
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
 class hkMonitorStream
 {
 public:
-    struct Command
+    struct TimerCommand
     {
         const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
         hkUint32 m_time0;
         hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
     };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
 
     char* m_start;
     char* m_end;
     char* m_capacity;
     char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
 };
 
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
+// src: reasoned (Havok Cloth operator base, 32 bytes)
+class hclOperator : public hkReferencedObject
+{
+public:
+    const char* m_name;
+    unsigned int m_operatorID;
+    unsigned int m_type;
+};
+
+// src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
 {
-    void* m_bufferStart;
-    hkUint32 m_numElements;
+    void* m_vectors;
+    int m_numVectors;
     hkUint8 m_stride;
-    hkUint32 m_flags;
+    hkUint32 m_flags;   // bit 0: SIMD-aligned vectors
 };
 
+// src: reasoned (16 bytes)
 struct hclTriangleBuffer
 {
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
+    void* m_triangles;
+    int m_numTriangles;
     hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
 };
 
 class hclBuffer : public hkReferencedObject
@@ -3951,19 +530,39 @@ public:
     hclVectorBuffer m_biTangents;
     hkMatrix4f m_worldFromMesh;
     hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
+    unsigned int m_currentShadowIndex;
 };
 
+struct hclSkinningParameters;
+class hclTransformSet;
+class hclWorld;
 struct hclDualQuaternion;
 
-class hclSkinOperator
+class hclSkinOperator : public hclOperator
 {
 public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
+    struct BoneInfluence;
+
+    template <class SKINNING>
+    void executeCpu(hclSkinningParameters& parameters, hclBuffer const& bufferIn, hclTransformSet const& transformSetIn,
+                    hclBuffer const& bufferOut, hclWorld const* world) const;
+
+    hkArray<BoneInfluence, hkContainerHeapAllocator> m_boneInfluences;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_boneInfluenceStartPerVertex;
+    hkArray<hkMatrix4f, hkContainerHeapAllocator> m_boneFromSkinMeshTransforms;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_usedBoneGroupIds;
+    hkBool m_skinPositions;
+    hkBool m_skinNormals;
+    hkBool m_skinTangents;
+    hkBool m_skinBiTangents;
+    unsigned int m_inputBufferIndex;
+    unsigned int m_outputBufferIndex;
+    unsigned int m_transformSetIndex;
+    unsigned short m_startVertex;
+    unsigned short m_endVertex;
+    hkBool m_partialSkinning;
+    hkBool m_dualQuaternionSkinning;
+    unsigned char m_boneGroupSize;
 };
 
 struct hclSkinningParameters
@@ -3971,9063 +570,1124 @@ struct hclSkinningParameters
     const hkMatrix4f* m_compositeMatrices;
     const hclDualQuaternion* m_dualQuaternions;
     const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
+    const unsigned short* m_startInfluencePerVertex;
     hclBuffer m_bufferIn;
     hclBuffer m_bufferOut;
     int m_numBones;
 };
 
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
+class LinearBlendSkinning;
+
+void hclBuffer_operator_assign(hclBuffer* buffer, hclBuffer const& other);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_FloatSkinOutput(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_2(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_3(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_4(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_2(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_5(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_6(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_3(hclSkinningParameters& parameters);
+void skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_7(hclSkinningParameters& parameters);
+void skinBatch_hclSkinOperatorCpu_4(hclSkinningParameters& parameters);
+
+// src: PC_PDB_2019 0x141e4ee90
+template <>
+void hclSkinOperator::executeCpu<LinearBlendSkinning>(hclSkinningParameters& parameters, hclBuffer const& bufferIn,
+                                                      hclTransformSet const& transformSetIn, hclBuffer const& bufferOut,
+                                                      hclWorld const* world) const
 {
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
+    hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+    if (stream.m_end < stream.m_capacityMinus16)
     {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
+        h->m_commandAndMonitor = "TtSkin";
+        h->m_time0 = hkUint32(__rdtsc());
+        stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
+    const bool skinPositions = m_skinPositions && bufferIn.m_positions.m_vectors && bufferOut.m_positions.m_vectors;
+    const bool skinNormals = m_skinNormals && bufferIn.m_normals.m_vectors && bufferOut.m_normals.m_vectors;
+    const bool skinTangents = m_skinTangents && bufferIn.m_tangents.m_vectors && bufferOut.m_tangents.m_vectors;
+    const bool skinBiTangents = m_skinBiTangents && bufferIn.m_biTangents.m_vectors && bufferOut.m_biTangents.m_vectors;
+
+    const bool simdPositions = (bufferIn.m_positions.m_flags & 1) && (bufferOut.m_positions.m_flags & 1);
+    const bool simdNormals = (bufferIn.m_normals.m_flags & 1) && (bufferOut.m_normals.m_flags & 1);
+    const bool simdTangents = (bufferIn.m_tangents.m_flags & 1) && (bufferOut.m_tangents.m_flags & 1);
+    const bool simdBiTangents = (bufferIn.m_biTangents.m_flags & 1) && (bufferOut.m_biTangents.m_flags & 1);
+
+    const int numVertices = m_endVertex - m_startVertex + 1;
+
+    parameters.m_boneInfluences = m_boneInfluences.begin();
+    parameters.m_startInfluencePerVertex = m_boneInfluenceStartPerVertex.begin();
+
     {
-        vectorOut.load4a(reinterpret_cast<const hkReal*>(current));
+        const hkUint32 startVertex = m_startVertex;
+        hclBuffer& buffer = parameters.m_bufferIn;
+        hclBuffer_operator_assign(&buffer, bufferIn);
+        buffer.m_positions.m_vectors = static_cast<char*>(bufferIn.m_positions.m_vectors) + bufferIn.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_vectors = static_cast<char*>(bufferIn.m_normals.m_vectors) + bufferIn.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_vectors = static_cast<char*>(bufferIn.m_tangents.m_vectors) + bufferIn.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferIn.m_biTangents.m_vectors) + bufferIn.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numVectors = numVertices;
+        buffer.m_normals.m_numVectors = numVertices;
+        buffer.m_tangents.m_numVectors = numVertices;
+        buffer.m_biTangents.m_numVectors = numVertices;
     }
 
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
     {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
+        const hkUint32 startVertex = m_startVertex;
+        hclBuffer& buffer = parameters.m_bufferOut;
+        hclBuffer_operator_assign(&buffer, bufferOut);
+        buffer.m_positions.m_vectors = static_cast<char*>(bufferOut.m_positions.m_vectors) + bufferOut.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_vectors = static_cast<char*>(bufferOut.m_normals.m_vectors) + bufferOut.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_vectors = static_cast<char*>(bufferOut.m_tangents.m_vectors) + bufferOut.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferOut.m_biTangents.m_vectors) + bufferOut.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numVectors = numVertices;
+        buffer.m_normals.m_numVectors = numVertices;
+        buffer.m_tangents.m_numVectors = numVertices;
+        buffer.m_biTangents.m_numVectors = numVertices;
     }
 
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
+    // Q14: the stream combinations are chained through named flags (the game tests the positions+normals flag as a
+    // materialized value before falling back to positions only).
+    const bool skinTwoStreams = skinPositions && skinNormals;
+    const bool skinThreeStreams = skinTwoStreams && skinTangents;
+    const bool skinFourStreams = skinThreeStreams && skinBiTangents;
+    if (skinFourStreams)
     {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 (LinearBlendSkinning) 0x141e58110
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* compositeMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f oneOver255Vec;
-        oneOver255Vec.setAll(1.0f / 255.0f);
-        hkMatrix4f blended;
-        blended.setZero();
-
-        switch (numEntries)
+        if (simdPositions && simdNormals)
         {
-        case 1:
+            if (simdTangents && simdBiTangents)
             {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                blended = m0;
-                inf++;
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu(parameters);
             }
-            break;
-        case 2:
+            else if ((bufferIn.m_tangents.m_flags & 1) && (bufferIn.m_biTangents.m_flags & 1))
             {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_FloatSkinOutput(parameters);
             }
-            break;
-        case 3:
+            else
             {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_2(parameters);
             }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                w5.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                w5.mul(oneOver255Vec);
-                w6.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m7 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                w5.mul(oneOver255Vec);
-                w6.mul(oneOver255Vec);
-                w7.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7;
-                t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
         }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e41dd0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
+        else
         {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
+            skinBatch_hclSkinOperatorCpu(parameters);
+        }
+    }
+    else if (skinThreeStreams)
+    {
+        if (simdPositions && simdNormals)
+        {
+            if (simdTangents)
+            {
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_3(parameters);
+            }
+            else
+            {
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_4(parameters);
+            }
+        }
+        else
+        {
+            skinBatch_hclSkinOperatorCpu_2(parameters);
+        }
+    }
+    else if (skinTwoStreams)
+    {
+        if (simdPositions)
+        {
+            if (simdNormals)
+            {
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_5(parameters);
+            }
+            else
+            {
+                skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_6(parameters);
+            }
+        }
+        else
+        {
+            skinBatch_hclSkinOperatorCpu_3(parameters);
+        }
+    }
+    else if (skinPositions)
+    {
+        if (simdPositions)
+        {
+            skinBatch_LinearBlendSkinning_SimdSkinInput_SimdSkinOutput_hclSkinOperatorCpu_7(parameters);
+        }
+        else
+        {
+            skinBatch_hclSkinOperatorCpu_4(parameters);
         }
     }
 
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
+    if (stream.m_end < stream.m_capacityMinus16)
     {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);
+        h->m_commandAndMonitor = str_Et;
+        h->m_time0 = hkUint32(__rdtsc());
+        stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 }
+}   // namespace ns_hclSkinOperator_executeCpu_LinearBlendSkinning
 
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_8
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
+// @f4 0x141e4f230
+namespace ns_hkAllocateStack_hclDualQuaternion {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
-// @f4 0x141e433c0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
+struct hkLifoAllocator {
+    uint64_t unk00[2];
+    int32_t m_maxAllocSize;
+    uint32_t pad14;
+    uint8_t* m_cur;
+    uint8_t* m_end;
+};
+
+struct hkMemoryRouter {
+    hkLifoAllocator m_stack;
+};
+
+struct Elem { uint64_t d[4]; };
+
+Elem* hkAllocateStack_hclDualQuaternion(int numElems) {
+    hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int bytes = ((numElems * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
+    uint8_t* cur = r->m_stack.m_cur;
+    uint8_t* next = cur + bytes;
+    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+        r->m_stack.m_cur = next;
+        return (Elem*)cur;
+    }
+    return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
+}
+}   // namespace ns_hkAllocateStack_hclDualQuaternion
+
+// @f4 0x141e4f280
+namespace ns_hkDeallocateStack_hclDualQuaternion {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
+
+struct Stack
+{
+    char pad00[0x10];
+    int limit;                  // 0x10
+    int pad14;
+    char* top;                  // 0x18
+    char pad20[0x08];
+    char* base;                 // 0x28
+};
+
+void hkLifoAllocator_slowBlockFree(Stack* stack, void* block, int size);
+
+void hkDeallocateStack_hclDualQuaternion(char* block, int count)
+{
+    int size = (count * 32 + 0x7f) & 0xffffff80;
+    Stack* stack = (Stack*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int aligned = (size + 0xf) & 0xfffffff0;
+    if (size <= stack->limit && block + aligned == stack->top && stack->base != block)
+    {
+        stack->top = block;
+        return;
+    }
+    hkLifoAllocator_slowBlockFree(stack, block, aligned);
+}
+}   // namespace ns_hkDeallocateStack_hclDualQuaternion
+
+// @f4 0x141e5ed30
+namespace ns_hkLocalArray_hclDualQuaternion_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* allocateFromNewSlab(int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+inline T* hkAllocateStack(int numElements)
+{
+    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// class key unknown (no RTTI)
+struct hclDualQuaternion {
+    uint8_t data[0x20];  // src: reasoned (the size the code uses)
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArray {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalArray : public hkArray<T> {
+public:
+    hkLocalArray(int capacity);
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// Reserves room for capacity items on the thread's Havok stack.  src: modding community (Buffout 4 PDB)
+template <>
+hkLocalArray<hclDualQuaternion>::hkLocalArray(int capacity)
+{
+    m_initialCapacity = capacity;
+    m_data = capacity ? hkAllocateStack<hclDualQuaternion>(capacity) : 0;
+    m_localMemory = m_data;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkLocalArray_hclDualQuaternion_ctor
+
+// @f4 0x141e5edb0
+namespace ns_hkLocalArray_hkMatrix4f_ctor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+// Havok's per-thread last-in-first-out allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
+class hkLifoAllocator {
+public:
+    // hkLifoAllocator::slowBlockAlloc  // src: modding community (Buffout 4 PDB)
+    void* allocateFromNewSlab(int numBytes);
+
+    // Takes a block from the top of the current slab, or asks for a new slab.  src: reasoned
+    void* blockAlloc(int numBytes)
+    {
+        void* block = current;
+        char* end = static_cast<char*>(block) + numBytes;
+        if (numBytes <= slabSize && end <= slabEnd) {
+            current = end;
+            return block;
+        }
+        return allocateFromNewSlab(numBytes);
+    }
+
+    uint8_t pad00[0x10];
+    // Field names: src: reasoned
+    int slabSize;
+    void* current;
+    void* slabEnd;
+};
+
+// The thread-local slot of the thread's memory router (its stack allocator comes first).  src: reasoned
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+// Takes numElements Ts from the thread's Havok stack allocator (blocks are 128-byte multiples).
+// src: modding community (Buffout 4 PDB)
+template <class T>
+inline T* hkAllocateStack(int numElements)
+{
+    hkLifoAllocator& allocator = *static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
+    return static_cast<T*>(allocator.blockAlloc(numBytes));
+}
+
+// class key unknown (no RTTI)
+struct hkMatrix4f {
+    uint8_t data[0x40];  // src: reasoned (the size the code uses)
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArray {
+public:
+    enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// An hkArray whose first block comes from the thread's stack allocator.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkLocalArray : public hkArray<T> {
+public:
+    hkLocalArray(int capacity);
+
+    T* m_localMemory;
+    int m_initialCapacity;
+};
+
+// Reserves room for capacity items on the thread's Havok stack.  src: modding community (Buffout 4 PDB)
+template <>
+hkLocalArray<hkMatrix4f>::hkLocalArray(int capacity)
+{
+    m_initialCapacity = capacity;
+    m_data = capacity ? hkAllocateStack<hkMatrix4f>(capacity) : 0;
+    m_localMemory = m_data;
+    m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG;
+}
+}   // namespace ns_hkLocalArray_hkMatrix4f_ctor
+
+// @f4 0x141e5ee30
+namespace ns_hclSkinningParameters_ctor {
+struct Member20
+{
+	char data[0x110];
+};
+
+struct Member130
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x20];
+	Member20 k20;
+	Member130 k130;
+};
+void hclBuffer_ctor(void* apThis);
+
+Object* hclSkinningParameters_ctor(Object* apThis)
+{
+	hclBuffer_ctor(&apThis->k20);
+	hclBuffer_ctor(&apThis->k130);
+	return apThis;
+}
+}   // namespace ns_hclSkinningParameters_ctor
+
+// @f4 0x141e5ee60
+namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor
+
+// @f4 0x141e5ef90
+namespace ns_hkLocalArray_hkMatrix4f_dtor {
+extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t index);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+
+// The per-thread scrap heap: the small-block threshold, the bump pointer and
+// the block that must not be collapsed.  src: reasoned name (ScrapHeap vtable)
+struct ScrapHeap
+{
+    uint8_t m_auGap00[8];      // 0x00
+    void* m_pOwner;            // 0x08
+    int32_t m_iThreshold;      // 0x10
+    uint8_t m_auGap14[4];      // 0x14
+    void* m_pBump;             // 0x18
+    uint8_t m_auGap20[8];      // 0x20
+    void* m_pKeepBlock;        // 0x28
+};
+
+// The heap allocator the large blocks come from.  src: reasoned name
+struct MainAllocator
+{
+    virtual void Unused00();
+    virtual void Unused08();
+    virtual void Unused10();
+    virtual void Unused18();
+    virtual void Free(void* block, uint32_t size);  // 0x20
+};
+
+extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
+extern "C" void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, uint32_t size);
+
+// A two-buffer block: a scrap-heap array and, when it outgrows the heap, a
+// large array from the main allocator.  src: reasoned name
+struct ScrapBuffer
+{
+    void* m_pLarge;        // 0x00
+    uint32_t m_uiSize;     // 0x08
+    uint32_t m_uiCapacity; // 0x0c (bit 31: no large array)
+    void* m_pScrap;        // 0x10
+    uint32_t m_uiCount;    // 0x18
+};
+
+// src: reasoned name — returns both arrays and resets the block to empty.
+void ScrapBuffer_Release(ScrapBuffer* self)
+{
+    void* pScrap = self->m_pScrap;
+    if (pScrap == self->m_pLarge)
+        self->m_uiSize = 0;
+
+    int32_t size = (self->m_uiCount * 64 + 0x7f) & ~0x7f;
+
+    ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int32_t aligned = (size + 0xf) & ~0xf;
+    if (size > heap->m_iThreshold
+        || (char*)pScrap + aligned != (char*)heap->m_pBump
+        || heap->m_pKeepBlock == pScrap)
+    {
+        hkLifoAllocator_slowBlockFree(heap, pScrap, aligned);
+    }
+    else
+    {
+        heap->m_pBump = pScrap;
+    }
+
+    self->m_uiSize = 0;
+
+    if ((int32_t)self->m_uiCapacity >= 0)
+        ((MainAllocator*)hkContainerHeapAllocator_s_alloc)->Free(self->m_pLarge, (uint32_t)((uint64_t)(self->m_uiCapacity & 0x3fffffff) * 64));
+
+    self->m_pLarge = 0;
+    self->m_uiCapacity = 0x80000000;
+}
+}   // namespace ns_hkLocalArray_hkMatrix4f_dtor
+
+// @f4 0x141e5f050
+namespace ns_hclSkinningParameters_dtor {
+// src: reasoned name
+struct First {
+    char unknown000[1];
+};
+
+struct Second {
+    char unknown000[1];
+};
+
+// An object with members at +0x20 and +0x130.  src: reasoned name
+struct Owner {
+    char unknown000[0x20];
+    First first;
+    char unknown021[0x10f];
+    Second second;
+
+    void hclSkinningParameters_dtor();
+};
+
+void hclBuffer_dtor(Second* second);
+void hclBuffer_dtor(First* first);
+
+// Tears the members down, last first.
+void Owner::hclSkinningParameters_dtor()
+{
+    hclBuffer_dtor(&second);
+    hclBuffer_dtor(&first);
+}
+}   // namespace ns_hclSkinningParameters_dtor
+
+// @f4 0x141e5f080
+namespace ns_hclBuffer_operator_assign {
+struct Cls {
+    uint8_t unk00[0x10];
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    __m128 unk80;
+    __m128 unk90;
+    __m128 unk_a0;
+    __m128 unk_b0;
+    __m128 unk_c0;
+    __m128 unk_d0;
+    __m128 unk_e0;
+    __m128 unk_f0;
+    uint32_t unk100;
+};
+
+extern "C" Cls* hclBuffer_operator_assign(Cls* self, const Cls* other)
+{
+    self->unk10 = other->unk10;
+    self->unk18 = other->unk18;
+    self->unk20 = other->unk20;
+    self->unk28 = other->unk28;
+    self->unk30 = other->unk30;
+    self->unk38 = other->unk38;
+    self->unk40 = other->unk40;
+    self->unk48 = other->unk48;
+    self->unk50 = other->unk50;
+    self->unk58 = other->unk58;
+    self->unk60 = other->unk60;
+    self->unk68 = other->unk68;
+    self->unk70 = other->unk70;
+    self->unk78 = other->unk78;
+    self->unk80 = other->unk80;
+    self->unk90 = other->unk90;
+    self->unk_a0 = other->unk_a0;
+    self->unk_b0 = other->unk_b0;
+    self->unk_c0 = other->unk_c0;
+    self->unk_d0 = other->unk_d0;
+    self->unk_e0 = other->unk_e0;
+    self->unk_f0 = other->unk_f0;
+    self->unk100 = other->unk100;
+    return self;
+}
+}   // namespace ns_hclBuffer_operator_assign
+
+// @f4 0x141e5f170
+namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_operator_index {
+// Returns the address of 16-bit entry `index` of the array the object points to.
+int16_t* hkArrayBase_hclSkinOperator_BoneInfluence_operator_index(int16_t** array, int index)
+{
+    return *array + index;
+}
+}   // namespace ns_hkArrayBase_hclSkinOperator_BoneInfluence_operator_index
+
+// @f4 0x141e5f180
+namespace ns_hkMatrix4f_add_hclSkinOperatorCpu {
+// src: Havok 2014.1.0 SDK, Common/Base/Math/Matrix/hkMatrix4f.h and hkMatrix4f.inl,
+// Common/Base/Math/Vector/hkVector4f.h and hkVector4f.inl, Common/Base/Math/Vector/Sse/hkSseVector4.inl,
+// Common/Base/Math/Types/Sse/hkSseMathTypes.h
+
+typedef __m128 hkQuadFloat32;
+
+class hkVector4f;
+typedef const hkVector4f& hkVector4fParameter;
+
+class hkVector4f
+{
+public:
+    void setAdd(hkVector4fParameter v0, hkVector4fParameter v1) { m_quad = _mm_add_ps(v0.m_quad, v1.m_quad); }
+    void add(hkVector4fParameter a) { setAdd(*this, a); }
+
+    hkQuadFloat32 m_quad;
+};
+
+class hkMatrix4f
+{
+public:
+    template <int I>
+    const hkVector4f& getColumn() const;
+
+    // src: PC_PDB_2019 0x141e5f180
+    void _add(const hkMatrix4f& a);
+
+protected:
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_col3;
+};
+
+template <>
+inline const hkVector4f& hkMatrix4f::getColumn<0>() const
+{
+    return m_col0;
+}
+
+template <>
+inline const hkVector4f& hkMatrix4f::getColumn<1>() const
+{
+    return m_col1;
+}
+
+template <>
+inline const hkVector4f& hkMatrix4f::getColumn<2>() const
+{
+    return m_col2;
+}
+
+template <>
+inline const hkVector4f& hkMatrix4f::getColumn<3>() const
+{
+    return m_col3;
+}
+
+// src: PC_PDB_2019 0x141e5f180 (function name)
+void hkMatrix4f::_add(const hkMatrix4f& a)
+{
+    m_col0.add(a.getColumn<0>());
+    m_col1.add(a.getColumn<1>());
+    m_col2.add(a.getColumn<2>());
+    m_col3.add(a.getColumn<3>());
+}
+}   // namespace ns_hkMatrix4f_add_hclSkinOperatorCpu
+
+// @f4 0x141e5f1b0
+namespace ns_hkArrayBase_hclDualQuaternion_clearAndDeallocate {
+struct Element { const char* name; int type; const char* valueClass; int flags; };
+struct Allocator {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void ReturnMemory(void*, int);
+};
+struct Array {
+    Element* data;
+    int count;
+    int capacity;
+    void hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator);
+};
+// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
+void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator) {
+    count = 0;
+    if ((capacity & 0x80000000) == 0)
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkArrayBase_hclDualQuaternion_clearAndDeallocate
+
+// @f4 0x141e5f230
+#pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_9 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e433c0, 0x141e5db40
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
+#pragma push_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+#pragma push_macro("NDEBUG")
+namespace ns_hclSkinOperator_buildCompositeMatrices {
+#define NDEBUG
 #define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
+#define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
+#define HK_DISABLE_OLD_VECTOR4_INTERFACE
 
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+extern unsigned int hkMonitorStream_m_instance;
+extern const char str_Et[];
 
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
+// src: PC_PDB_2019 hkMonitorStream, TimerCommand
 class hkMonitorStream
 {
 public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return getEnd() < getCapacityMinus16();
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline char* getCapacityMinus16() const { return m_capacityMinus16; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion;
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4a(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        const hkReal* vsReal = reinterpret_cast<const hkReal*>(current);
-        vectorOut.load4(vsReal);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        hkReal* v = reinterpret_cast<hkReal*>(current);
-        blended.store3(v);
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 (LinearBlendSkinning) 0x141e5db40
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* compositeMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f oneOver255Vec;
-        oneOver255Vec.set(1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended;
-        blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m7 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                w7.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7;
-                t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e433c0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* startInfluencePerVertex = parameters.m_startInfluencePerVertex;
-    const hkUint16* currentStartInfluence = startInfluencePerVertex;
-    const hkUint16 firstInfluence = startInfluencePerVertex[0];
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_9
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e44900
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_10 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e44900, 0x141e526a0
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return getEnd() < getCapacityMinus16();
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline char* getCapacityMinus16() const { return m_capacityMinus16; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion;
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        const hkReal* vsReal = reinterpret_cast<const hkReal*>(current);
-        vectorOut.load4(vsReal);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        hkReal* v = reinterpret_cast<hkReal*>(current);
-        blended.store3(v);
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 (LinearBlendSkinning) 0x141e526a0
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* compositeMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f oneOver255Vec;
-        oneOver255Vec.setAll(1.0f / 255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended;
-        blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m7 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                w7.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7;
-                t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e44900
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_10
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e45e30
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_11 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e45e30, 0x141e5c530
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end.val() < m_capacityMinus16.val();
-    }
-
-    __forceinline char* getEnd() const { return m_end.val(); }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion;
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4a(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store4a(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 (LinearBlendSkinning) 0x141e5c530
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* compositeMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f oneOver255Vec;
-        oneOver255Vec.setAll(1.0f / 255.0f);
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        hkMatrix4f blended;
-        blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                w5.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                w5.mul(oneOver255Vec);
-                w6.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m7 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul(oneOver255Vec);
-                w1.mul(oneOver255Vec);
-                w2.mul(oneOver255Vec);
-                w3.mul(oneOver255Vec);
-                w4.mul(oneOver255Vec);
-                w5.mul(oneOver255Vec);
-                w6.mul(oneOver255Vec);
-                w7.mul(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7;
-                t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e45e30
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + firstInfluence;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_11
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e47210
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_12 {
-// Linear-blend batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e47210, 0x141e53c70
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return getEnd() < getCapacityMinus16();
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline char* getCapacityMinus16() const { return m_capacityMinus16; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion;
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        const hkReal* vsReal = reinterpret_cast<const hkReal*>(current);
-        vectorOut.load4(vsReal);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::forcePrefetch<64>(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformPosition(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformPosition(original, transformedOut);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkMatrix4f& boneTransform, hkVector4f& transformedOut)
-    {
-        boneTransform.transformDirection(original, transformedOut);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        hkReal* v = reinterpret_cast<hkReal*>(current);
-        blended.store3(v);
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformPosition(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkMatrix4f&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 (LinearBlendSkinning) 0x141e53c70
-class LinearBlendSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_compositeMatrices);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_compositeMatrices;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hkMatrix4f* compositeMatrices = static_cast<const hkMatrix4f*>(bones);
-        hkVector4f oneOver255Vec;
-        oneOver255Vec.setAll(1.0f / 255.0f);
-        hkMatrix4f blended;
-        blended.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                inf++;
-                blended = m0;
-            }
-            break;
-        case 2:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                blended._add(t1);
-            }
-            break;
-        case 3:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                blended._add(t1);
-                blended._add(t2);
-            }
-            break;
-        case 4:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-            }
-            break;
-        case 5:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-            }
-            break;
-        case 6:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-            }
-            break;
-        case 7:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-            }
-            break;
-        case 8:
-            {
-                const hkMatrix4f& m0 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m1 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m2 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w2i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m3 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w3i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m4 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w4i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m5 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w5i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m6 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w6i = inf->m_weight;
-                inf++;
-                const hkMatrix4f& m7 = compositeMatrices[inf->m_boneIndex];
-                const hkUint8& w7i = inf->m_weight;
-                inf++;
-                hkVector4f w0, w1, w2, w3, w4, w5, w6, w7;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                loadUCharToVector4(&w4i, w4);
-                loadUCharToVector4(&w5i, w5);
-                loadUCharToVector4(&w6i, w6);
-                loadUCharToVector4(&w7i, w7);
-                w0.mul4(oneOver255Vec);
-                w1.mul4(oneOver255Vec);
-                w2.mul4(oneOver255Vec);
-                w3.mul4(oneOver255Vec);
-                w4.mul4(oneOver255Vec);
-                w5.mul4(oneOver255Vec);
-                w6.mul4(oneOver255Vec);
-                w7.mul4(oneOver255Vec);
-                blended.setMul(w0.getComponent<0>(), m0);
-                hkMatrix4f t1;
-                t1.setMul(w1.getComponent<0>(), m1);
-                hkMatrix4f t2;
-                t2.setMul(w2.getComponent<0>(), m2);
-                hkMatrix4f t3;
-                t3.setMul(w3.getComponent<0>(), m3);
-                hkMatrix4f t4;
-                t4.setMul(w4.getComponent<0>(), m4);
-                hkMatrix4f t5;
-                t5.setMul(w5.getComponent<0>(), m5);
-                hkMatrix4f t6;
-                t6.setMul(w6.getComponent<0>(), m6);
-                hkMatrix4f t7;
-                t7.setMul(w7.getComponent<0>(), m7);
-                blended._add(t1);
-                blended._add(t2);
-                blended._add(t3);
-                blended._add(t4);
-                blended._add(t5);
-                blended._add(t6);
-                blended._add(t7);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformPosition(Pin, blended, blendedPosition);
-        NormalOutput::transformDirection(Nin, blended, blendedNormal);
-        TangentOutput::transformDirection(Tin, blended, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, blended, blendedBiTangent);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0, hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e47210
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + firstInfluence;
-    hkMath::forcePrefetch<64>(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = *currentStartInfluence;
-        const hkUint16 endEntry = *(++currentStartInfluence);
-        hkMath::forcePrefetch<64>(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::forcePrefetch<64>(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<LinearBlendSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_12
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e48660
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_13 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e48660, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
+    struct Command { const char* m_commandAndMonitor; };
+    struct TimerCommand : Command { unsigned int m_time0, m_time1; };
     char* m_start;
     char* m_end;
     char* m_capacity;
     char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
+
+    static void timer(const char* label)
+    {
+        hkMonitorStream* stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+        if (stream->m_end < stream->m_capacityMinus16)
+        {
+            TimerCommand* event = reinterpret_cast<TimerCommand*>(stream->m_end);
+            event->m_commandAndMonitor = label;
+            event->m_time0 = static_cast<unsigned int>(__rdtsc());
+            stream->m_end = reinterpret_cast<char*>(event + 1);
+        }
+    }
 };
 
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
 struct hclVectorBuffer
 {
     void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
+    unsigned int m_numElements;
+    unsigned char m_stride;
+    unsigned int m_flags;
 };
-
 struct hclTriangleBuffer
 {
     const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
+    unsigned int m_numElements;
+    unsigned char m_stride;
     hkBool m_use16BitsIndices;
 };
-
 class hclBuffer : public hkReferencedObject
 {
 public:
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
+    hclVectorBuffer m_normals, m_tangents, m_biTangents;
+    hkMatrix4f m_worldFromMesh, m_meshFromWorld;
+    unsigned int m_currentShadowIndex;
 };
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
+class hclTransformSet : public hkReferencedObject
 {
 public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
+    hkArray<hkMatrix4f> m_transforms, m_inverseTransposes;
 };
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
+class hclOperator : public hkReferencedObject
 {
 public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
+    const char* m_name;
+    unsigned int m_type;
 };
-
-class SimdSkinOutput
+class hclSkinOperator : public hclOperator
 {
 public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
+    struct BoneInfluence { unsigned char m_boneIndex, m_weight; };
+    hkArray<BoneInfluence> m_boneInfluences;
+    hkArray<unsigned short> m_boneInfluenceStartPerVertex;
+    hkArray<hkMatrix4f> m_boneFromSkinMeshTransforms;
+    hkArray<unsigned short> m_usedBoneGroupIds;
+    hkBool m_skinPositions, m_skinNormals, m_skinTangents, m_skinBiTangents;
+    unsigned int m_inputBufferIndex, m_outputBufferIndex, m_transformSetIndex;
+    unsigned short m_startVertex, m_endVertex;
+    hkBool m_partialSkinning, m_dualQuaternionSkinning;
+    unsigned char m_boneGroupSize;
 
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul4(two);
-        transformedOut.setAdd4(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
+    void buildCompositeMatrices(hkArray<hkMatrix4f>& compositeMatrices,
+        const hclTransformSet& transformSetIn, const hclBuffer& bufferOut) const;
 };
 
-class FloatSkinInput
+static_assert(offsetof(hclBuffer,m_meshFromWorld)==192, "mesh transform");
+static_assert(offsetof(hclSkinOperator,m_boneGroupSize)==118, "group width");
+
+namespace
 {
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
+    inline void prefetchNext(const hkMatrix4f* matrix)
     {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
+        _mm_prefetch(reinterpret_cast<const char*>(matrix + 1), _MM_HINT_NTA);
     }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
+    __forceinline void compose(hkMatrix4f& out, const hkMatrix4f& boneFromMesh,
+                        const hkMatrix4f& worldFromBone, const hkMatrix4f& meshFromWorld)
     {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul4(two);
-        transformedOut.setAdd4(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero4();
-        dual.m_vec.setZero4();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul4(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul4(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.m_vec, dual.m_vec);
-        trans.subMul4(dual.m_vec.getSimdAt(3), nonDual.m_vec);
-        trans.addMul4(nonDual.m_vec.getSimdAt(3), dual.m_vec);
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul4(two);
-        blendedPosition.add4(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e48660
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* startInfluencePerVertex = parameters.m_startInfluencePerVertex;
-    const hkUint16* currentStartInfluence = startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
+        hkMatrix4f worldFromSkin;
+        worldFromSkin.setMulAffine(worldFromBone, boneFromMesh);
+        out.setMulAffine(meshFromWorld, worldFromSkin);
     }
 }
 
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_13
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
+// src: PC_PDB_2019 0x141e5f230
+void hclSkinOperator::buildCompositeMatrices(hkArray<hkMatrix4f>& compositeMatrices,
+    const hclTransformSet& transformSetIn, const hclBuffer& bufferOut) const
+{
+    hkMonitorStream::timer("TtBuild composite matrices");
+    const int groups = m_usedBoneGroupIds.getSize();
+    if (groups > 0)
+    {
+        compositeMatrices.setSizeUnchecked(groups * m_boneGroupSize);
+        const unsigned int count = transformSetIn.m_transforms.getSize();
+        const hkMatrix4f* bind = m_boneFromSkinMeshTransforms.begin();
+        hkMatrix4f* out = compositeMatrices.begin();
+        for (unsigned int i = 0; i < static_cast<unsigned int>(groups); ++i)
+        {
+            const hkMatrix4f* pose = transformSetIn.m_transforms.begin()
+                + m_usedBoneGroupIds[i] * m_boneGroupSize;
+            for (unsigned int j = 0; j < m_boneGroupSize; ++j, ++bind, ++pose, ++out)
+            {
+                prefetchNext(bind);
+                prefetchNext(pose);
+                prefetchNext(out);
+                // The final group may extend beyond the pose array.
+                if (m_usedBoneGroupIds[i] * m_boneGroupSize + j < count)
+                    compose(*out, *bind, *pose, bufferOut.m_meshFromWorld);
+            }
+        }
+    }
+    else
+    {
+        const int count = transformSetIn.m_transforms.getSize();
+        compositeMatrices.setSizeUnchecked(count);
+        const hkMatrix4f* bind = m_boneFromSkinMeshTransforms.begin();
+        const hkMatrix4f* pose = transformSetIn.m_transforms.begin();
+        hkMatrix4f* out = compositeMatrices.begin();
+        for (unsigned int i = 0; i < static_cast<unsigned int>(count); ++i, ++bind, ++pose, ++out)
+        {
+            prefetchNext(bind);
+            prefetchNext(pose);
+            prefetchNext(out);
+            compose(*out, *bind, *pose, bufferOut.m_meshFromWorld);
+        }
+    }
+    hkMonitorStream::timer(str_Et);
+}
+}   // namespace ns_hclSkinOperator_buildCompositeMatrices
+#pragma pop_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
+#pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
+#pragma pop_macro("NDEBUG")
 
-// @f4 0x141e48fe0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
+// @f4 0x141e5f790
+#pragma push_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_14 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e48fe0, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
+namespace ns_hclSkinOperator_buildDualQuaternions {
 #define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
+#define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+extern unsigned long hkMonitorStream_m_instance;   // hkMonitorStream TLS slot
 
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
 class hkMonitorStream
 {
 public:
-    struct Command
+    struct TimerCommand
     {
-        const char* m_commandAndMonitor;
+        const char* uiUnknown00; // meaning unknown
+        hkUint32 uiUnknown08; // meaning unknown
     };
 
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
+    char* uiUnknown00; // meaning unknown
+    char* uiUnknown08; // meaning unknown
+    char* uiUnknown10; // meaning unknown
+    char* uiUnknown18; // meaning unknown
 };
 
 struct hclDualQuaternion
 {
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
+    hkQuaternionf uiUnknown00; // meaning unknown
+    hkQuaternionf uiUnknown10; // meaning unknown
 };
 
-class hclSkinOperator
+enum hclOperatorType : int;
+
+class hclOperator : public hkReferencedObject
 {
 public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
+    hkStringPtr uiUnknown10; // meaning unknown
+    hclOperatorType uiUnknown18; // meaning unknown
 };
 
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
+class hclTransformSet : public hkReferencedObject
 {
 public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
+    hkArray<hkMatrix4f, hkContainerHeapAllocator> m_transforms;
 };
 
-class SimdSkinOutput
+class hclSkinOperator : public hclOperator
 {
 public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
+    struct BoneInfluence;
 
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul4(two);
-        transformedOut.setAdd4(original, t2);
-    }
+    void buildDualQuaternions(hkArray<hclDualQuaternion, hkContainerHeapAllocator>& dualQuaternions,
+                              hkArray<hkMatrix4f, hkContainerHeapAllocator> const& compositeMatrices,
+                              hclTransformSet const& transformSetIn) const;
 
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
+    hkArray<BoneInfluence, hkContainerHeapAllocator> m_boneInfluences;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_boneInfluenceStartPerVertex;
+    hkArray<hkMatrix4f, hkContainerHeapAllocator> m_boneFromSkinMeshTransforms;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_usedBoneGroupIds;
+    hkBool m_skinPositions;
+    hkBool m_skinNormals;
+    hkBool m_skinTangents;
+    hkBool m_skinBiTangents;
+    unsigned int m_inputBufferIndex;
+    unsigned int m_outputBufferIndex;
+    unsigned int m_transformSetIndex;
+    unsigned short m_startVertex;
+    unsigned short m_endVertex;
+    hkBool m_partialSkinning;
+    hkBool m_dualQuaternionSkinning;
+    unsigned char m_boneGroupSize;
 };
 
-class FloatSkinInput
+// src: PC_PDB_2019 0x141e5f790
+void hclSkinOperator::buildDualQuaternions(hkArray<hclDualQuaternion, hkContainerHeapAllocator>& dualQuaternions,
+                                           hkArray<hkMatrix4f, hkContainerHeapAllocator> const& compositeMatrices,
+                                           hclTransformSet const& transformSetIn) const
 {
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
     {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul4(two);
-        transformedOut.setAdd4(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero4();
-        dual.m_vec.setZero4();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
+        hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+        if (stream.uiUnknown08 < stream.uiUnknown18)
         {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul4(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul4(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.m_vec, dual.m_vec);
-        trans.subMul4(dual.m_vec.getSimdAt(3), nonDual.m_vec);
-        trans.addMul4(nonDual.m_vec.getSimdAt(3), dual.m_vec);
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul4(two);
-        blendedPosition.add4(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e48fe0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
+            hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.uiUnknown08);
+            command->uiUnknown00 = "TtBuild dual quaternions";
+            command->uiUnknown08 = hkUint32(__rdtsc());
+            stream.uiUnknown08 = reinterpret_cast<char*>(command + 1);
         }
     }
 
-    const hkUint16* startInfluencePerVertex = parameters.m_startInfluencePerVertex;
-    const hkUint16* currentStartInfluence = startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
+    hkUint32 numTransforms;
+    if (m_usedBoneGroupIds.getSize() > 0)
     {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
+        numTransforms = m_boneGroupSize * m_usedBoneGroupIds.getSize();
+    }
+    else
+    {
+        numTransforms = transformSetIn.m_transforms.getSize();
+    }
 
-        const hkUint16 startEntry = endEntry;
-        endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
+    dualQuaternions.setSizeUnchecked(numTransforms);
 
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
+    hclDualQuaternion* dualQuaternion = dualQuaternions.begin();
+    const hkMatrix4f* matrix = compositeMatrices.begin();
 
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
+    hkVector4f alignment = hkVector4f::getConstant<HK_QUADREAL_1>();
+    const hkMatrix4f* nextMatrix = matrix + 1;
+    hkMath::prefetch128(nextMatrix);
+    hclDualQuaternion* nextDualQuaternion = dualQuaternion + 1;
+    hkMath::prefetch128(nextDualQuaternion);
 
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
+    {
+        hkRotationf rotation;
+        rotation.getColumn<0>() = matrix->getColumn<0>();
+        rotation.getColumn<1>() = matrix->getColumn<1>();
+        rotation.getColumn<2>() = matrix->getColumn<2>();
+        dualQuaternion->uiUnknown10.m_vec = matrix->getColumn<3>();
+        dualQuaternion->uiUnknown00.set(rotation);
 
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
+        alignment.mul(dualQuaternion->uiUnknown00.m_vec);
+        const hkSimdFloat32 dot = alignment.horizontalAdd<4>();
+        hkVector4f negated;
+        negated.setNeg<4>(dualQuaternion->uiUnknown00.m_vec);
+        dualQuaternion->uiUnknown00.m_vec.setSelect(dot.lessZero(), negated, dualQuaternion->uiUnknown00.m_vec);
 
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
+        dualQuaternion->uiUnknown10.m_vec.mul(hkVector4f::getConstant<HK_QUADREAL_INV_2>());
+        dualQuaternion->uiUnknown10.m_vec.zeroComponent<3>();
+        dualQuaternion->uiUnknown10.setMul(dualQuaternion->uiUnknown10, dualQuaternion->uiUnknown00);
+    }
+
+    const hkVector4f referenceOrientation = dualQuaternion->uiUnknown00.m_vec;
+
+    for (hkUint32 i = 1; i < numTransforms; ++i)
+    {
+        hkMath::prefetch128(nextMatrix + 1);
+        hkMath::prefetch128(nextDualQuaternion + 1);
+
+        hkRotationf rotation;
+        rotation.getColumn<0>() = nextMatrix->getColumn<0>();
+        rotation.getColumn<1>() = nextMatrix->getColumn<1>();
+        rotation.getColumn<2>() = nextMatrix->getColumn<2>();
+        nextDualQuaternion->uiUnknown10.m_vec = nextMatrix->getColumn<3>();
+        nextDualQuaternion->uiUnknown00.set(rotation);
+
+        const hkVector4f orientation = nextDualQuaternion->uiUnknown00.m_vec;
+        hkVector4f aligned;
+        aligned.setMul(orientation, referenceOrientation);
+        const hkSimdFloat32 dot = aligned.horizontalAdd<4>();
+        hkVector4f negated;
+        negated.setNeg<4>(orientation);
+        nextDualQuaternion->uiUnknown00.m_vec.setSelect(dot.lessZero(), negated, orientation);
+
+        nextDualQuaternion->uiUnknown10.m_vec.mul(hkVector4f::getConstant<HK_QUADREAL_INV_2>());
+        nextDualQuaternion->uiUnknown10.m_vec.zeroComponent<3>();
+        nextDualQuaternion->uiUnknown10.setMul(nextDualQuaternion->uiUnknown10, nextDualQuaternion->uiUnknown00);
+        ++nextMatrix;
+        ++nextDualQuaternion;
     }
 
     {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
+        hkMonitorStream& stream = *static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));
+        if (stream.uiUnknown08 < stream.uiUnknown18)
         {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
+            hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.uiUnknown08);
+            command->uiUnknown00 = "Et";
+            command->uiUnknown08 = hkUint32(__rdtsc());
+            stream.uiUnknown08 = reinterpret_cast<char*>(command + 1);
         }
     }
 }
-
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, FloatSkinOutput,
-                        SimdSkinInput, FloatSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_14
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
+}   // namespace ns_hclSkinOperator_buildDualQuaternions
+#pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
 
-// @f4 0x141e499a0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_15 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e499a0, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
+// @f4 0x141e5fad0
+namespace ns_hclBufferUtils_clampBuffer {
+struct Object;
+struct Object2;
 
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
+struct Object
 {
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
+    uint8_t pad0[0x10];
+    void* m10; // +0x10
+    uint8_t pad18[0x4];
+    unsigned char m1c; // +0x1c
+    uint8_t pad1d[0x1b];
+    void* m38; // +0x38
+    uint8_t pad40[0x4];
+    unsigned char m44; // +0x44
+    uint8_t pad45[0xb];
+    void* m50; // +0x50
+    uint8_t pad58[0x4];
+    unsigned char m5c; // +0x5c
+    uint8_t pad5d[0xb];
+    void* m68; // +0x68
+    uint8_t pad70[0x4];
+    unsigned char m74; // +0x74
 };
 
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
+struct Object2
 {
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
+    uint8_t pad0[0x10];
+    void* m10; // +0x10
+    int m18; // +0x18
+    uint8_t pad1c[0x1c];
+    void* m38; // +0x38
+    int m40; // +0x40
+    uint8_t pad44[0xc];
+    void* m50; // +0x50
+    int m58; // +0x58
+    uint8_t pad5c[0xc];
+    void* m68; // +0x68
+    int m70; // +0x70
 };
 
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
+void hclBuffer_operator_assign(void*, void*, int, void*);
 
-class hclBuffer : public hkReferencedObject
+void hclBufferUtils_clampBuffer(Object* apArg1, int apArg2, int apArg3, Object2* apArg4)
 {
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-__forceinline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
+    hclBuffer_operator_assign(apArg4, apArg1, apArg3, apArg4);
+    apArg4->m10 = ((uint8_t*)apArg1->m10 + ((unsigned __int64)(unsigned int)(apArg1->m1c * apArg2)));
+    apArg4->m38 = ((uint8_t*)apArg1->m38 + ((unsigned __int64)(unsigned int)(apArg1->m44 * apArg2)));
+    apArg4->m50 = ((uint8_t*)apArg1->m50 + ((unsigned __int64)(unsigned int)(apArg1->m5c * apArg2)));
+    void* value3 = (uint8_t*)apArg1->m68 + ((unsigned __int64)(unsigned int)(apArg1->m74 * apArg2));
+    apArg4->m18 = apArg3;
+    apArg4->m40 = apArg3;
+    apArg4->m58 = apArg3;
+    apArg4->m70 = apArg3;
+    apArg4->m68 = value3;
 }
+}   // namespace ns_hclBufferUtils_clampBuffer
 
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
+// @f4 0x141e5fb70
+namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
 };
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getComponent(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getComponent(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero();
-        dual.m_vec.setZero();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(inv255);
-                w1.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-                w3.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        trans.subMul(nonDual.getImag(), dual.m_vec.getComponent(3));
-        trans.addMul(dual.getImag(), nonDual.m_vec.getComponent(3));
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul(two);
-        blendedPosition.add(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e499a0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
 }
-
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_15
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4a360
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_16 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4a360, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end.val() < m_capacityMinus16.val();
-    }
-
-    __forceinline char* getEnd() const { return m_end.val(); }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-__forceinline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4a(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        transformedOut.setAddMul4(original, t2, hkSimdFloat32(2.0f));
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        transformedOut.setAddMul4(original, t2, hkSimdFloat32(2.0f));
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store3(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setConstant<HK_QUADREAL_0>();
-        dual.m_vec.setConstant<HK_QUADREAL_0>();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                // Q14: bind dual-quaternion references before weight pointers and declare w0, w1 between influences to match addps operand order.
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                const hkUint8* w0i = &inf->m_weight; inf++;
-                hkVector4f w0, w1;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex];
-                const hkUint8* w1i = &inf->m_weight; inf++;
-
-                loadUCharToVector4(w0i, w0);
-                loadUCharToVector4(w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8* w0i = &inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8* w1i = &inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8* w2i = &inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(w0i, w0);
-                loadUCharToVector4(w1i, w1);
-                loadUCharToVector4(w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8* w0i = &inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8* w1i = &inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8* w2i = &inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8* w3i = &inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(w0i, w0);
-                loadUCharToVector4(w1i, w1);
-                loadUCharToVector4(w2i, w2);
-                loadUCharToVector4(w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul4(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul4(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        hkVector4f dw;
-        dw.setBroadcast(3, dual.m_vec);
-        trans.subMul4(dw, nonDual.getImag());
-        hkVector4f ndw;
-        ndw.setBroadcast(3, nonDual.m_vec);
-        trans.addMul4(ndw, dual.getImag());
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul4(two);
-        blendedPosition.add4(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4a360
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* startInfluencePerVertex = parameters.m_startInfluencePerVertex;
-    const hkUint16* currentStartInfluence = startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    hkUint16 endEntry = firstInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_16
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4ad30
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_17 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4ad30, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkVector4f qw;
-        qw.setBroadcast(3, q.m_vec);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        transformedOut.setMul4(two, t2);
-        transformedOut.add4(original);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(hkAddByteOffsetConst(current, stride));
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkVector4f qw;
-        qw.setBroadcast(3, q.m_vec);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        transformedOut.setMul4(two, t2);
-        transformedOut.add4(original);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store3(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-        nonDual.m_vec.setZero4();
-        dual.m_vec.setZero4();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul4(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul4(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        hkVector4f dw;
-        dw.setBroadcast(dual.m_vec, 3);
-        trans.subMul4(nonDual.getImag(), dw);
-        hkVector4f ndw;
-        ndw.setBroadcast(nonDual.m_vec, 3);
-        trans.addMul4(dual.getImag(), ndw);
-        trans.mul4(hkSimdFloat32(2.0f));
-        blendedPosition.add4(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4ad30
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            hkUint64 ticks = __rdtsc();
-            h->m_time0 = hkUint32(ticks);
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* startInfluencePerVertex = parameters.m_startInfluencePerVertex;
-    const hkUint16* currentStartInfluence = startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    hkUint16 endEntry = firstInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    // Q14: bind const hclVectorBuffer& stream references before cursor reads to match andps operand order.
-    const hclVectorBuffer& posInBuf     = inputBuffer.m_positions;
-    const hclVectorBuffer& posOutBuf    = outputBuffer.m_positions;
-    const void* __restrict positionsIn  = posInBuf.m_bufferStart;
-    void*       __restrict positionsOut = posOutBuf.m_bufferStart;
-    const hkUint32 positionsInStride    = posInBuf.m_stride;
-    const hkUint32 positionsOutStride   = posOutBuf.m_stride;
-
-    const hclVectorBuffer& normInBuf    = inputBuffer.m_normals;
-    const hclVectorBuffer& normOutBuf   = outputBuffer.m_normals;
-    const void* __restrict normalsIn    = normInBuf.m_bufferStart;
-    void*       __restrict normalsOut   = normOutBuf.m_bufferStart;
-    const hkUint32 normalsInStride      = normInBuf.m_stride;
-    const hkUint32 normalsOutStride     = normOutBuf.m_stride;
-
-    const hclVectorBuffer& tanInBuf     = inputBuffer.m_tangents;
-    const hclVectorBuffer& tanOutBuf    = outputBuffer.m_tangents;
-    const void* __restrict tangentsIn   = tanInBuf.m_bufferStart;
-    void*       __restrict tangentsOut  = tanOutBuf.m_bufferStart;
-    const hkUint32 tangentsInStride     = tanInBuf.m_stride;
-    const hkUint32 tangentsOutStride    = tanOutBuf.m_stride;
-
-    const hclVectorBuffer& biTanInBuf    = inputBuffer.m_biTangents;
-    const hclVectorBuffer& biTanOutBuf   = outputBuffer.m_biTangents;
-    const void* __restrict biTangentsIn  = biTanInBuf.m_bufferStart;
-    void*       __restrict biTangentsOut = biTanOutBuf.m_bufferStart;
-    const hkUint32 biTangentsInStride    = biTanInBuf.m_stride;
-    const hkUint32 biTangentsOutStride   = biTanOutBuf.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            hkUint64 ticks = __rdtsc();
-            h->m_time0 = hkUint32(ticks);
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_17
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4b5b0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_18 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4b5b0, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end.val() < m_capacityMinus16.val();
-    }
-
-    __forceinline char* getEnd() const { return m_end.val(); }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul4(two);
-        transformedOut.setAdd4(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getSimdAt(3);
-        t.addMul4(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul4(two);
-        transformedOut.setAdd4(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store3(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero4();
-        dual.m_vec.setZero4();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul4(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul4(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared4();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        trans.subMul4(dual.m_vec.getSimdAt(3), nonDual.getImag());
-        trans.addMul4(nonDual.m_vec.getSimdAt(3), dual.getImag());
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul4(two);
-        blendedPosition.add4(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4b5b0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_18
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4be70
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_19 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4be70, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end.val() < m_capacityMinus16.val();
-    }
-
-    __forceinline char* getEnd() const { return m_end.val(); }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        transformedOut.setAddMul(original, t2, two);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store4a(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.m_vec, original);
-        hkSimdFloat32 qw = q.m_vec.getSimdAt(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.m_vec, t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        transformedOut.setAddMul(original, t2, two);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero();
-        dual.m_vec.setZero();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(inv255);
-                w1.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-                w3.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.m_vec, dual.m_vec);
-        trans.subMul(nonDual.m_vec, dual.m_vec.getSimdAt(3));
-        trans.addMul(dual.m_vec, nonDual.m_vec.getSimdAt(3));
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul(two);
-        blendedPosition.add(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4be70
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    const hkUint16 firstInfluence = *currentStartInfluence;
-    hkUint16 endEntry = firstInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_19
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4c700
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_20 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4c700, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getSimdAt(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getSimdAt(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-        nonDual.m_vec.setZero();
-        dual.m_vec.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                // Q14: bind dual-quaternion references before weight references to match addps operand order.
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(inv255);
-                w1.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-                w3.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        trans.subMul(nonDual.getImag(), dual.m_vec.getSimdAt(3));
-        trans.addMul(dual.getImag(), nonDual.m_vec.getSimdAt(3));
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul(two);
-        blendedPosition.add(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4c700
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.m_end < mStream.m_capacityMinus16)
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.m_end = reinterpret_cast<char*>(h + 1);
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.m_end < mStream.m_capacityMinus16)
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.m_end = reinterpret_cast<char*>(h + 1);
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        SimdSkinInput, SimdSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_20
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4d620
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_22 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4d620, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end.val() < m_capacityMinus16.val();
-    }
-
-    __forceinline char* getEnd() const { return m_end.val(); }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    hkPadSpu<char*> m_start;
-    hkPadSpu<char*> m_end;
-    hkPadSpu<char*> m_capacity;
-    hkPadSpu<char*> m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        t.addMul4(q.getImag().getComponent(3), original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        transformedOut.setAddMul4(original, t2, two);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load4(reinterpret_cast<const hkReal*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        t.addMul4(q.getImag().getComponent(3), original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        transformedOut.setAddMul4(original, t2, two);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store3(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero4();
-        dual.m_vec.setZero4();
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.getImag(), w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.getImag(), w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.getImag(), w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.getImag(), w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.getImag(), w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.getImag(), w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.getImag(), w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.getImag(), w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.getImag(), w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.getImag(), w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul4(inv255);
-                w1.mul4(inv255);
-                w2.mul4(inv255);
-                w3.mul4(inv255);
-
-                nonDual.m_vec.setMul4(dq0.m_nondualQuaternion.getImag(), w0);
-                dual.m_vec.setMul4(dq0.m_dualQuaternion.getImag(), w0);
-                nonDual.m_vec.addMul4(dq1.m_nondualQuaternion.getImag(), w1);
-                dual.m_vec.addMul4(dq1.m_dualQuaternion.getImag(), w1);
-                nonDual.m_vec.addMul4(dq2.m_nondualQuaternion.getImag(), w2);
-                dual.m_vec.addMul4(dq2.m_dualQuaternion.getImag(), w2);
-                nonDual.m_vec.addMul4(dq3.m_nondualQuaternion.getImag(), w3);
-                dual.m_vec.addMul4(dq3.m_dualQuaternion.getImag(), w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul4(invLen);
-                dual.m_vec.mul4(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.m_vec, dual.m_vec);
-        hkVector4f dw;
-        dw.setBroadcast(3, dual.m_vec);
-        trans.subMul4(nonDual.m_vec, dw);
-        hkVector4f ndw;
-        ndw.setBroadcast(3, nonDual.m_vec);
-        trans.addMul4(dual.m_vec, ndw);
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul4(two);
-        blendedPosition.add4(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4d620
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        endEntry = *(++currentStartInfluence);
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.memoryAvailable())
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-            h->m_commandAndMonitor = "Et";
-            h->m_time0 = static_cast<hkUint32>(__rdtsc());
-            mStream.setEnd(reinterpret_cast<char*>(h + 1));
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_22
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4ddc0
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_23 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4ddc0, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getSimdAt(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        *(reinterpret_cast<hkVector4f*>(current)) = blended;
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkSimdFloat32 qw = q.getImag().getSimdAt(3);
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        hkVector4f inv255;
-        inv255.setAll(1.0f / 255.0f);
-        nonDual.m_vec.setZero();
-        dual.m_vec.setZero();
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                // Q14: bind dual-quaternion references before weight references to match addps operand order.
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                const hkUint8& w0i = inf->m_weight; inf++;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex];
-                const hkUint8& w1i = inf->m_weight; inf++;
-
-                hkVector4f w0, w1;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(inv255);
-                w1.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-                w3.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        trans.subMul(nonDual.getImag(), dual.m_vec.getSimdAt(3));
-        trans.addMul(dual.getImag(), nonDual.m_vec.getSimdAt(3));
-        hkVector4f two;
-        two.setAll(2.0f);
-        trans.mul(two);
-        blendedPosition.add(trans);
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4ddc0
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.m_end < mStream.m_capacityMinus16)
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.m_end = reinterpret_cast<char*>(h + 1);
-        }
-    }
-
-    const hkUint16* currentStartInfluence = parameters.m_startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = parameters.m_boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hclBuffer& inputBuffer = parameters.m_bufferIn;
-    const hclBuffer& outputBuffer = parameters.m_bufferOut;
-    const hkUint32 numVertices = inputBuffer.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = inputBuffer.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = outputBuffer.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = inputBuffer.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = outputBuffer.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = inputBuffer.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = outputBuffer.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = inputBuffer.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = outputBuffer.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = inputBuffer.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = outputBuffer.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = inputBuffer.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = outputBuffer.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = inputBuffer.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = outputBuffer.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = inputBuffer.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = outputBuffer.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; i++)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride * 4);
-        NormalInput::prefetchNext(normalsIn, normalsInStride * 4);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride * 4);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride * 4);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride * 4);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride * 4);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride * 4);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride * 4);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.m_end < mStream.m_capacityMinus16)
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.m_end = reinterpret_cast<char*>(h + 1);
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        SimdSkinInput, SimdSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_23
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
-
-// @f4 0x141e4e430
-#pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma push_macro("HK_MASKTOCMP_F")
-namespace ns_skinBatch_hclSkinOperatorCpu_24 {
-// Dual-quaternion batch skinning for Havok Cloth (hclSkinOperator).
-// src: PC_PDB_2019 0x141e4e430, 0x141e5c0f0
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-#define HK_DISABLE_MATH_CONSTRUCTORS
-#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclSkinOperatorCpu
-#define HKMASKALIGN_SPECIAL_MEMBERS
-
-class hkMonitorStream;
-extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
-
-// src: Havok 2014.1.0 SDK hkMonitorStream.h, hkMonitorStream.inl
-class hkMonitorStream
-{
-public:
-    struct Command
-    {
-        const char* m_commandAndMonitor;
-    };
-
-    struct TimerCommand : Command
-    {
-        hkUint32 m_time0;
-        hkUint32 m_time1;
-
-        __forceinline void setTime()
-        {
-            hkUint64 ticks = __rdtsc();
-            m_time0 = hkUint32(ticks);
-        }
-    };
-
-    __forceinline static hkMonitorStream& getInstance()
-    {
-        return *hkMonitorStream__m_instance.getData();
-    }
-
-    __forceinline hkBool memoryAvailable() const
-    {
-        return m_end < m_capacityMinus16;
-    }
-
-    __forceinline char* getEnd() const { return m_end; }
-    __forceinline void setEnd(char* p) { m_end = p; }
-
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinus16;
-    hkBool m_isBufferAllocatedOnTheHeap;
-};
-
-// src: PC_PDB_2019 (hclVectorBuffer, hclTriangleBuffer, hclBuffer, hclDualQuaternion, hclSkinOperator, hclSkinningParameters)
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
-struct hclTriangleBuffer
-{
-    const void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkBool m_use16BitsIndices;
-};
-
-class hclBuffer : public hkReferencedObject
-{
-public:
-    hclVectorBuffer m_positions;
-    hclTriangleBuffer m_triangles;
-    hclVectorBuffer m_normals;
-    hclVectorBuffer m_tangents;
-    hclVectorBuffer m_biTangents;
-    hkMatrix4f m_worldFromMesh;
-    hkMatrix4f m_meshFromWorld;
-    hkUint32 m_currentShadowIndex;
-};
-
-struct hclDualQuaternion
-{
-    hkQuaternionf m_nondualQuaternion;
-    hkQuaternionf m_dualQuaternion;
-};
-
-class hclSkinOperator
-{
-public:
-    struct BoneInfluence
-    {
-        hkUint8 m_boneIndex;
-        hkUint8 m_weight;
-    };
-};
-
-struct hclSkinningParameters
-{
-    const hkMatrix4f* m_compositeMatrices;
-    const hclDualQuaternion* m_dualQuaternions;
-    const hclSkinOperator::BoneInfluence* m_boneInfluences;
-    const hkUint16* m_startInfluencePerVertex;
-    hclBuffer m_bufferIn;
-    hclBuffer m_bufferOut;
-    int m_numBones;
-};
-
-// src: Havok 2010.2.0 SDK hkSkinOperatorGeneric.inl
-inline void loadUCharToVector4(const hkUint8* c, hkVector4f& v)
-{
-    v.setAll(hkReal(*c));
-}
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl
-// src: PC_PDB_2019 (SimdSkinInput, SimdSkinOutput, FloatSkinInput, FloatSkinOutput, EmptySkinInputOutput)
-class SimdSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut = *reinterpret_cast<const hkVector4f*>(current);
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class SimdSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkVector4f qw;
-        qw.setBroadcast(3, q.getImag());
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store4a(reinterpret_cast<hkReal*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class FloatSkinInput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void getCurrentVector(const void* __restrict current, hkVector4f& vectorOut)
-    {
-        vectorOut.load<4, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<const hkFloat32*>(current));
-    }
-
-    __forceinline static void next(const void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffsetConst(current, stride);
-    }
-};
-
-class FloatSkinOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict current, hkUint32 stride)
-    {
-        hkMath::prefetch128(reinterpret_cast<const char*>(current) + stride);
-    }
-
-    __forceinline static void transformDirection(const hkVector4f& original, const hkQuaternionf& q, hkVector4f& transformedOut)
-    {
-        hkVector4f t;
-        t.setCross(q.getImag(), original);
-        hkVector4f qw;
-        qw.setBroadcast(3, q.getImag());
-        t.addMul(qw, original);
-        hkVector4f t2;
-        t2.setCross(q.getImag(), t);
-        hkVector4f two;
-        two.setAll(2.0f);
-        t2.mul(two);
-        transformedOut.setAdd(original, t2);
-    }
-
-    __forceinline static void storeBlend(void* __restrict current, const hkVector4f& blended)
-    {
-        blended.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkFloat32*>(current));
-    }
-
-    __forceinline static void next(void* __restrict& current, hkUint32 stride)
-    {
-        current = hkAddByteOffset(current, stride);
-    }
-};
-
-class EmptySkinInputOutput
-{
-public:
-    __forceinline static void prefetchNext(const void* __restrict, hkUint32) {}
-    __forceinline static void getCurrentVector(const void* __restrict, hkVector4f&) {}
-    __forceinline static void next(const void* __restrict&, hkUint32) {}
-    __forceinline static void transformDirection(const hkVector4f&, const hkQuaternionf&, hkVector4f&) {}
-    __forceinline static void storeBlend(void* __restrict, const hkVector4f&) {}
-    __forceinline static void next(void* __restrict&, hkUint32) {}
-};
-
-// src: PC_PDB_2019 0x141e5c0f0
-class DualQuaternionSkinning
-{
-public:
-    __forceinline static void prefetchBones(const hclSkinningParameters& parameters)
-    {
-        hkMath::forcePrefetch<256>(parameters.m_dualQuaternions);
-    }
-
-    __forceinline static const void* getBones(const hclSkinningParameters& parameters)
-    {
-        return parameters.m_dualQuaternions;
-    }
-
-    template <class PositionOutput, class NormalOutput, class TangentOutput, class BiTangentOutput>
-    __forceinline static void skinVertex(
-        const hkUint16& numEntries,
-        const hclSkinOperator::BoneInfluence* __restrict& inf,
-        const void* __restrict bones,
-        const hkVector4f& Pin,
-        const hkVector4f& Nin,
-        const hkVector4f& Tin,
-        const hkVector4f& Bin,
-        void* __restrict Pout,
-        void* __restrict Nout,
-        void* __restrict Tout,
-        void* __restrict Bout)
-    {
-        const hclDualQuaternion* dualQuats = static_cast<const hclDualQuaternion*>(bones);
-        hkQuaternionf nonDual;
-        hkQuaternionf dual;
-        nonDual.m_vec.setZero();
-        dual.m_vec.setZero();
-        hkVector4f inv255;
-        inv255.setAll(hkSimdFloat32(1.0f / 255.0f));
-
-        switch (numEntries)
-        {
-        case 1:
-            {
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex];
-                nonDual = dq0.m_nondualQuaternion;
-                dual = dq0.m_dualQuaternion;
-                inf++;
-            }
-            break;
-        case 2:
-            {
-                // Q14: declare w0, w1 before influence bindings to match addps operand order.
-                hkVector4f w0, w1;
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                w0.mul(inv255);
-                w1.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 3:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        case 4:
-            {
-                const hkUint8& w0i = inf->m_weight;
-                const hclDualQuaternion& dq0 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w1i = inf->m_weight;
-                const hclDualQuaternion& dq1 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w2i = inf->m_weight;
-                const hclDualQuaternion& dq2 = dualQuats[inf->m_boneIndex]; inf++;
-                const hkUint8& w3i = inf->m_weight;
-                const hclDualQuaternion& dq3 = dualQuats[inf->m_boneIndex]; inf++;
-
-                hkVector4f w0, w1, w2, w3;
-                loadUCharToVector4(&w0i, w0);
-                loadUCharToVector4(&w1i, w1);
-                loadUCharToVector4(&w2i, w2);
-                loadUCharToVector4(&w3i, w3);
-                w0.mul(inv255);
-                w1.mul(inv255);
-                w2.mul(inv255);
-                w3.mul(inv255);
-
-                nonDual.m_vec.setMul(dq0.m_nondualQuaternion.m_vec, w0);
-                dual.m_vec.setMul(dq0.m_dualQuaternion.m_vec, w0);
-                nonDual.m_vec.addMul(dq1.m_nondualQuaternion.m_vec, w1);
-                dual.m_vec.addMul(dq1.m_dualQuaternion.m_vec, w1);
-                nonDual.m_vec.addMul(dq2.m_nondualQuaternion.m_vec, w2);
-                dual.m_vec.addMul(dq2.m_dualQuaternion.m_vec, w2);
-                nonDual.m_vec.addMul(dq3.m_nondualQuaternion.m_vec, w3);
-                dual.m_vec.addMul(dq3.m_dualQuaternion.m_vec, w3);
-
-                hkSimdFloat32 lenSq = nonDual.m_vec.lengthSquared<4>();
-                hkSimdFloat32 invLen = lenSq.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_SET_ZERO>();
-                nonDual.m_vec.mul(invLen);
-                dual.m_vec.mul(invLen);
-            }
-            break;
-        }
-
-        hkVector4f blendedPosition, blendedNormal, blendedTangent, blendedBiTangent;
-        PositionOutput::transformDirection(Pin, nonDual, blendedPosition);
-        NormalOutput::transformDirection(Nin, nonDual, blendedNormal);
-        TangentOutput::transformDirection(Tin, nonDual, blendedTangent);
-        BiTangentOutput::transformDirection(Bin, nonDual, blendedBiTangent);
-
-        hkVector4f trans;
-        trans.setCross(nonDual.getImag(), dual.getImag());
-        hkVector4f dw;
-        dw.setBroadcast(3, dual.m_vec);
-        trans.subMul(nonDual.getImag(), dw);
-        hkVector4f ndw;
-        ndw.setBroadcast(3, nonDual.m_vec);
-        trans.addMul(dual.getImag(), ndw);
-        blendedPosition.addMul(trans, hkSimdFloat32(2.0f));
-
-        PositionOutput::storeBlend(Pout, blendedPosition);
-        NormalOutput::storeBlend(Nout, blendedNormal);
-        TangentOutput::storeBlend(Tout, blendedTangent);
-        BiTangentOutput::storeBlend(Bout, blendedBiTangent);
-    }
-};
-
-// src: Havok 2010.2.0 / 2014.1.0 SDK hkSkinOperatorGeneric.inl (_skinGeneric)
-// src: PC_PDB_2019 0x141e4e430
-template <class Skinning,
-          class PositionInput,  class PositionOutput,
-          class NormalInput,    class NormalOutput,
-          class TangentInput,   class TangentOutput,
-          class BiTangentInput, class BiTangentOutput>
-void skinBatch(const hclSkinningParameters& parameters)
-{
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.m_end < mStream.m_capacityMinus16)
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
-            h->m_commandAndMonitor = "TtSkinBatch";
-            h->setTime();
-            mStream.m_end = reinterpret_cast<char*>(h + 1);
-        }
-    }
-
-    const hclSkinOperator::BoneInfluence* boneInfluences = parameters.m_boneInfluences;
-    const hkUint16* startInfluencePerVertex = parameters.m_startInfluencePerVertex;
-    const hkUint16* currentStartInfluence = startInfluencePerVertex;
-
-    hkUint16 endEntry = *currentStartInfluence;
-    const hclSkinOperator::BoneInfluence* __restrict currentInfluence = boneInfluences + endEntry;
-    hkMath::prefetch128(currentInfluence);
-    Skinning::prefetchBones(parameters);
-    const void* __restrict bones = Skinning::getBones(parameters);
-
-    const hkUint32 numVertices = parameters.m_bufferIn.m_positions.m_numElements;
-
-    const void* __restrict positionsIn  = parameters.m_bufferIn.m_positions.m_bufferStart;
-    void*       __restrict positionsOut = parameters.m_bufferOut.m_positions.m_bufferStart;
-    const hkUint32 positionsInStride    = parameters.m_bufferIn.m_positions.m_stride;
-    const hkUint32 positionsOutStride   = parameters.m_bufferOut.m_positions.m_stride;
-
-    const void* __restrict normalsIn    = parameters.m_bufferIn.m_normals.m_bufferStart;
-    void*       __restrict normalsOut   = parameters.m_bufferOut.m_normals.m_bufferStart;
-    const hkUint32 normalsInStride      = parameters.m_bufferIn.m_normals.m_stride;
-    const hkUint32 normalsOutStride     = parameters.m_bufferOut.m_normals.m_stride;
-
-    const void* __restrict tangentsIn   = parameters.m_bufferIn.m_tangents.m_bufferStart;
-    void*       __restrict tangentsOut  = parameters.m_bufferOut.m_tangents.m_bufferStart;
-    const hkUint32 tangentsInStride     = parameters.m_bufferIn.m_tangents.m_stride;
-    const hkUint32 tangentsOutStride    = parameters.m_bufferOut.m_tangents.m_stride;
-
-    const void* __restrict biTangentsIn  = parameters.m_bufferIn.m_biTangents.m_bufferStart;
-    void*       __restrict biTangentsOut = parameters.m_bufferOut.m_biTangents.m_bufferStart;
-    const hkUint32 biTangentsInStride    = parameters.m_bufferIn.m_biTangents.m_stride;
-    const hkUint32 biTangentsOutStride   = parameters.m_bufferOut.m_biTangents.m_stride;
-
-    for (hkUint32 i = 0; i < numVertices; ++i)
-    {
-        PositionInput::prefetchNext(positionsIn, positionsInStride << 2);
-        NormalInput::prefetchNext(normalsIn, normalsInStride << 2);
-        TangentInput::prefetchNext(tangentsIn, tangentsInStride << 2);
-        BiTangentInput::prefetchNext(biTangentsIn, biTangentsInStride << 2);
-        PositionOutput::prefetchNext(positionsOut, positionsOutStride << 2);
-        NormalOutput::prefetchNext(normalsOut, normalsOutStride << 2);
-        TangentOutput::prefetchNext(tangentsOut, tangentsOutStride << 2);
-        BiTangentOutput::prefetchNext(biTangentsOut, biTangentsOutStride << 2);
-
-        const hkUint16 startEntry = endEntry;
-        currentStartInfluence++;
-        endEntry = *currentStartInfluence;
-        hkMath::prefetch128(currentStartInfluence + 1);
-
-        if (endEntry > startEntry)
-        {
-            const hkUint16 numEntries = endEntry - startEntry;
-            hkMath::prefetch128(currentInfluence + numEntries);
-
-            hkVector4f originalPosition, originalNormal, originalTangent, originalBiTangent;
-            PositionInput::getCurrentVector(positionsIn, originalPosition);
-            NormalInput::getCurrentVector(normalsIn, originalNormal);
-            TangentInput::getCurrentVector(tangentsIn, originalTangent);
-            BiTangentInput::getCurrentVector(biTangentsIn, originalBiTangent);
-
-            Skinning::template skinVertex<PositionOutput, NormalOutput, TangentOutput, BiTangentOutput>(
-                numEntries, currentInfluence, bones,
-                originalPosition, originalNormal, originalTangent, originalBiTangent,
-                positionsOut, normalsOut, tangentsOut, biTangentsOut);
-        }
-
-        PositionInput::next(positionsIn, positionsInStride);
-        NormalInput::next(normalsIn, normalsInStride);
-        TangentInput::next(tangentsIn, tangentsInStride);
-        BiTangentInput::next(biTangentsIn, biTangentsInStride);
-
-        PositionOutput::next(positionsOut, positionsOutStride);
-        NormalOutput::next(normalsOut, normalsOutStride);
-        TangentOutput::next(tangentsOut, tangentsOutStride);
-        BiTangentOutput::next(biTangentsOut, biTangentsOutStride);
-    }
-
-    {
-        hkMonitorStream& mStream = hkMonitorStream::getInstance();
-        if (mStream.m_end < mStream.m_capacityMinus16)
-        {
-            hkMonitorStream::TimerCommand* __restrict h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.m_end);
-            h->m_commandAndMonitor = "Et";
-            h->setTime();
-            mStream.m_end = reinterpret_cast<char*>(h + 1);
-        }
-    }
-}
-
-template void skinBatch<DualQuaternionSkinning,
-                        FloatSkinInput, FloatSkinOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput,
-                        EmptySkinInputOutput, EmptySkinInputOutput>(const hclSkinningParameters& parameters);
-}   // namespace ns_skinBatch_hclSkinOperatorCpu_24
-#pragma pop_macro("HKMASKALIGN_SPECIAL_MEMBERS")
-#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-#pragma pop_macro("HK_MASKTOCMP_F")
+}   // namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate

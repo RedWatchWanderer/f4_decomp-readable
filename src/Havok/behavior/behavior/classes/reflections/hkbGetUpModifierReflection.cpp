@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <cstdint>
+#include <stdint.h>
 
 // @f4 0x141de4220
 namespace ns_finishLoadedObjecthkbGetUpModifier {
@@ -65,3 +66,44 @@ void* getVtablehkbGetUpModifier()
 	return *(void**)(&obj);
 }
 }   // namespace ns_getVtablehkbGetUpModifier
+
+// @f4 0x142afcad0
+namespace ns_init_hkbGetUpModifierClass {
+extern unsigned char hkbGetUpModifier_Members[];
+extern const char hkbGetUpModifier_Default[];
+extern unsigned char hkbModifierClass[];
+extern unsigned char hkbGetUpModifierClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, uint32_t);
+
+void init_hkbGetUpModifierClass()
+{
+    hkClass_ctor(hkbGetUpModifierClass, "hkbGetUpModifier", hkbModifierClass, 144, 0, 0, 0, 0, hkbGetUpModifier_Members, 9, hkbGetUpModifier_Default, 0, 0, 2);
+}
+}   // namespace ns_init_hkbGetUpModifierClass
+
+// @f4 0x142afcb40
+namespace ns_init_hkbGetUpModifierTypeInfo {
+extern const void* hkbGetUpModifierTypeInfo;
+extern const void* hkbGetUpModifierTypeInfo_m_scopedName;
+extern void (*hkbGetUpModifierTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbGetUpModifierTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbGetUpModifierTypeInfo_m_vtable;
+extern unsigned __int64 hkbGetUpModifierTypeInfo_m_size;
+extern char str_hkbGetUpModifier[];
+extern char str_hkbGetUpModifier_2[];
+void* getVtablehkbGetUpModifier();
+void finishLoadedObjecthkbGetUpModifier();
+void cleanupLoadedObjecthkbGetUpModifier();
+
+void init_hkbGetUpModifierTypeInfo()
+{
+	void* pResult = getVtablehkbGetUpModifier();
+	hkbGetUpModifierTypeInfo = str_hkbGetUpModifier;
+	hkbGetUpModifierTypeInfo_m_scopedName = str_hkbGetUpModifier_2;
+	hkbGetUpModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbGetUpModifier;
+	hkbGetUpModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbGetUpModifier;
+	hkbGetUpModifierTypeInfo_m_vtable = pResult;
+	hkbGetUpModifierTypeInfo_m_size = 0x90;
+}
+}   // namespace ns_init_hkbGetUpModifierTypeInfo

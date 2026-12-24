@@ -15,7 +15,7 @@ struct AnimationStateAdjustment {
 }
 
 // Add receives the destination array as its object and the current entry by reference.
-extern unsigned int BSTArray_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment(
+extern unsigned int BSTArray_Add_AnimationStateAdjustment(
     BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator>* array,
     const AnimationSpeedInformationTypes::AnimationStateAdjustment& value);
 
@@ -84,7 +84,7 @@ bool BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment,
     Iterator it = begin();
     Iterator last = end();
     for (; it.pEntry != last.pEntry; it.Next())
-      BSTArray_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment(&arDestArray, *it.pEntry);
+      BSTArray_Add_AnimationStateAdjustment(&arDestArray, *it.pEntry);
   }
   return appended;
 }

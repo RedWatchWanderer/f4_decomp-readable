@@ -194,7 +194,7 @@ public:
   }
 };
 
-extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize,
+extern int BSsprintf_char_uint64(char *apDest, unsigned __int64 auiSize,
                          const char *apFormat, ...);
 
 class BGSStoryEventMember {
@@ -282,7 +282,7 @@ void BGSStoryEventManager::BuildDisplayStringsForEvent(
     }
     case 3: {
       char pvalue[16];
-      BSsprintf_char_u_int64_char(pvalue, 16, "%u", arEvent.QValue(i));
+      BSsprintf_char_uint64(pvalue, 16, "%u", arEvent.QValue(i));
       strcat_s(apBuffer[i], pvalue);
       break;
     }

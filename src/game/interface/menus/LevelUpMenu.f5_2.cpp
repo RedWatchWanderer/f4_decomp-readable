@@ -219,7 +219,7 @@ public:
     uint32_t perkCount;       // +960
 };
 // The data handler singleton.  src: PC_PDB_2019 (TESDataHandler* pinstanceS)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // The player.  src: PC_PDB_2019 (class name); layout src: reasoned (the unspent perk points at +CF1)
 class PlayerCharacter {
@@ -261,8 +261,8 @@ void LevelUpMenu::PopulateGrid()
         GridObj.GetMember("gridEntries", &dataArray);
         if (dataArray.IsArray()) {
             PerkAccumulatorFunc accumFunc(dataArray);
-            TESForm** it = BSTSingletonSDMBase_pinstanceS_17->perkCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_17->perks;
-            TESForm** end = BSTSingletonSDMBase_pinstanceS_17->perkCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_17->perks + BSTSingletonSDMBase_pinstanceS_17->perkCount;
+            TESForm** it = BSTSingletonSDMBase_pinstanceS_TESDataHandler->perkCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_TESDataHandler->perks;
+            TESForm** end = BSTSingletonSDMBase_pinstanceS_TESDataHandler->perkCount == 0 ? 0 : BSTSingletonSDMBase_pinstanceS_TESDataHandler->perks + BSTSingletonSDMBase_pinstanceS_TESDataHandler->perkCount;
             for (; it != end; ++it) {
                 if (*it && accumFunc(*it) == BSContainer::kStop) {
                     break;

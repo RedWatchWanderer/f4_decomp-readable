@@ -766,7 +766,7 @@ namespace UIUtils
 // reference. A lambda's compiler-made name cannot be spelled, so its body is the game's function at that address,
 // declared with the closure first, and operator() forwards to it.
 struct lambda_7802e7d6555e5c3b926681972d0f9a60;
-extern BSContainer::ForEachResult lambda_7802e7d6_operator_call(const lambda_7802e7d6555e5c3b926681972d0f9a60* apClosure, TESForm* apForm, unsigned int auiCount);
+extern BSContainer::ForEachResult WorkshopMenu_lambda_7802e7d6_operator_call(const lambda_7802e7d6555e5c3b926681972d0f9a60* apClosure, TESForm* apForm, unsigned int auiCount);
 
 struct lambda_7802e7d6555e5c3b926681972d0f9a60
 {
@@ -774,7 +774,7 @@ struct lambda_7802e7d6555e5c3b926681972d0f9a60
         : spworkshopsharedcont(arWorkshopSharedCont), result(arResult) {}
     BSContainer::ForEachResult operator()(TESForm* apForm, unsigned int auiCount) const
     {
-        return lambda_7802e7d6_operator_call(this, apForm, auiCount);
+        return WorkshopMenu_lambda_7802e7d6_operator_call(this, apForm, auiCount);
     }
 
     ObjectRefSmartPtr& spworkshopsharedcont;
@@ -792,8 +792,8 @@ extern SettingT<GameSettingCollection> sWorkshopNPCCaravanFail;
 extern SettingT<GameSettingCollection> sWorkshopNotEnoughCopper;
 
 extern BSInputEnableLayer* nsWorkshopMenu_spInputLayer;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern float flastHeldLeft;
 extern float flastHeldRight;
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
@@ -869,7 +869,7 @@ void WorkshopMenu::HandleEvent(const ButtonEvent* apEvent)
         if (apEvent->QJustPressed() || apEvent->QReleased())
         {
             bUseMovementAsDirectional = apEvent->QJustPressed();
-            BSTSingletonSDMBase_pinstanceS_20->EnableUserEvent(nsWorkshopMenu_spInputLayer->uiLayerID, 1, !bUseMovementAsDirectional, UserEvents::SENDER_MENU);
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableUserEvent(nsWorkshopMenu_spInputLayer->uiLayerID, 1, !bUseMovementAsDirectional, UserEvents::SENDER_MENU);
             DPadInput = BSFixedString::QEmptyString();
             flastHeldLeft = 0.0f;
             flastHeldRight = 0.0f;
@@ -989,7 +989,7 @@ void WorkshopMenu::HandleEvent(const ButtonEvent* apEvent)
         Actor* pCommandActor = pPlayer->GetActorDoingPlayerCommand();
         if (Workshop::IsPlacementItemWire())
         {
-            BSTSingletonSDMBase_pinstanceS_84->PopInputContext(UserEvents::ICI_WORKSHOP_ADDENDUM);
+            BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::ICI_WORKSHOP_ADDENDUM);
         }
         if (pCommandActor)
         {

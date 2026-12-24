@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141941100
-namespace ns_hkIArchive_ctor_hkStreamReader_hkBool {
+namespace ns_hkIArchive_ctor_hkStreamReader {
 // src: PC_PDB_2019 0x141941100
 class hkBool
 {
@@ -72,10 +72,10 @@ public:
 hkIArchive::hkIArchive(hkStreamReader* sb, hkBool bs) : hkReferencedObject(&hkIArchive_vftable), m_streamReader(sb), m_byteSwap(bs)
 {
 }
-}   // namespace ns_hkIArchive_ctor_hkStreamReader_hkBool
+}   // namespace ns_hkIArchive_ctor_hkStreamReader
 
 // @f4 0x141941200
-namespace ns_hkIArchive_ctor_void_int_hkBool {
+namespace ns_hkIArchive_ctor_int {
 struct Object;
 struct Object2;
 struct Object3;
@@ -135,7 +135,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkIArchive_ctor_void_int_hkBool(Object* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+Object* hkIArchive_ctor_int(Object* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkIArchive_vftable;
@@ -156,7 +156,7 @@ Object* hkIArchive_ctor_void_int_hkBool(Object* apArg1, void* apArg2, int apArg3
     apArg1->m10 = value4;
     return apArg1;
 }
-}   // namespace ns_hkIArchive_ctor_void_int_hkBool
+}   // namespace ns_hkIArchive_ctor_int
 
 // @f4 0x141941360
 namespace ns_hkIArchive_readArrayFloat32 {
@@ -331,7 +331,7 @@ void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
 // @f4 0x141941560
 namespace ns_hkIArchive_getStreamReader {
 // hkIArchive_getStreamReader: returns the 64-bit value stored at offset 0x10 of its object.
-struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
+struct Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object
 {
     int unk00;
     int unk04;
@@ -340,7 +340,7 @@ struct Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object
     uint64_t unk10;
 };
 
-uint64_t hkIArchive_getStreamReader(Scaleform_ArrayDataBase_GetCapacity_GFx_ButtonDef_Object *object)
+uint64_t hkIArchive_getStreamReader(Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object *object)
 {
     return object->unk10;
 }

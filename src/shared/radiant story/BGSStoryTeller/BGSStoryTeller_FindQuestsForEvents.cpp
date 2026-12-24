@@ -55,7 +55,7 @@ static inline void Lock(BSSpinLock &lock) {
 
 extern BSSpinLock FindQuestLock;
 enum MEM_CONTEXT { MC_QUEST = 0x6c };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern float fStoryTellerQuestFindTime_uValue_str, BSPrecisionTimer_fFrequencyMS;
 extern bool bUseTimedFind;
 extern unsigned BGSStartQuestEvent_uiIndex;
@@ -68,11 +68,11 @@ public:
     Enter(memContext, overridable, apFile, aiLine);
   }
   void Enter(MEM_CONTEXT memContext, bool, const char *, int) {
-    iOldMemContext = etMemContextS_2;
-    etMemContextS_2 = memContext;
+    iOldMemContext = etMemContextS;
+    etMemContextS = memContext;
   }
   ~AutoMemContext() { Leave(); }
-  void Leave() { etMemContextS_2 = iOldMemContext; }
+  void Leave() { etMemContextS = iOldMemContext; }
 };
 class BSPrecisionTimer {
 public:
@@ -156,7 +156,7 @@ public:
   void GetQuestsForEvent(const BGSStoryEvent *, PeriodicUpdateTimer *, bool &, bool &, bool &,
                          BSScrapArray<TESQuest *> &);
 };
-extern BGSStoryManager *BSTSingletonSDMBase_pinstanceS_43;
+extern BGSStoryManager *BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 namespace TESObjectREFR_Events {
 void SendQuestStartStop(unsigned, bool, bool);
 void SendEventProcessed(unsigned, bool);
@@ -184,7 +184,7 @@ void BGSStoryTeller::FindQuestsForEvents() {
     unsigned index = ImmediateEventsA.items()->uiIndex;
     const BGSRegisteredStoryEvent *info = BSTSingletonImplicit_BGSStoryEventManager_QInstance().GetEventData(index);
     if (!info || !info->bImmediate) {
-      BSTSingletonSDMBase_pinstanceS_43->Revert();
+      BSTSingletonSDMBase_pinstanceS_BGSStoryManager->Revert();
       TESQuest::ClearPartialQuestData();
       BGSStoryEvent currevent(ImmediateEventsA.items()[0]);
       ImmediateEventsA.popFront();
@@ -206,7 +206,7 @@ void BGSStoryTeller::FindQuestsForEvents() {
           TESObjectREFR_Events::SendQuestStartStop(quest->iFormID, true, true);
       }
     } else {
-      BSTSingletonSDMBase_pinstanceS_43->GetQuestsForEvent(event, bUseTimedFind ? &timer : 0, btimedout, bsharedEvent,
+      BSTSingletonSDMBase_pinstanceS_BGSStoryManager->GetQuestsForEvent(event, bUseTimedFind ? &timer : 0, btimedout, bsharedEvent,
                                        bstillLooking, startquestsA);
     }
     bool started = false;

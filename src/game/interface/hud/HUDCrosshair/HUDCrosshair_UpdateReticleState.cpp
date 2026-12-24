@@ -135,7 +135,7 @@ public:
     BSFixedStringCS CurrentReticleState;
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* pPlayer_2;
 extern BSFixedStringCS requestedStateStr;
 extern unsigned int S20_HUDCrosshair;
@@ -146,7 +146,7 @@ extern "C" int atexit(void (*)(void));
 void HUDCrosshair::UpdateReticleState() throw()
 {
     BSFixedStringCS requestedState(CurrentReticleState);
-    bool currentCrosshairMode = BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(0);
+    bool currentCrosshairMode = BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(0);
 
     BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData crosshairModeData;
     {

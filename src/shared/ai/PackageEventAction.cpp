@@ -82,7 +82,7 @@ void BGSTopicSubtypeUnion_SetTopic(BGSTopicSubtypeUnion* aUnion, TESTopic* aTopi
 void BGSTopicSubtypeUnion_Load(BGSTopicSubtypeUnion* aUnion, TESFile* aFile);
 int TESFile_GetTESChunk(TESFile* aFile);
 void TESFile_NextChunk(TESFile* aFile);
-void TESFile_GetChunkData_void_u_int(TESFile* aFile, unsigned int* outData, unsigned int aSize);
+void TESFile_GetChunkData_uint(TESFile* aFile, unsigned int* outData, unsigned int aSize);
 
 // src: PDB 1.10.155
 struct BGSTopicSubtypeUnion
@@ -111,11 +111,11 @@ void PackageEventAction_Load(PackageEventAction* aAction, TESFile* apFile)
     switch (chunk)
     {
     case 0x4d414e49:
-      TESFile_GetChunkData_void_u_int(apFile, &iid, 4);
+      TESFile_GetChunkData_uint(apFile, &iid, 4);
       aAction->pIdle = reinterpret_cast<TESIdleForm*>(static_cast<size_t>(iid));
       break;
     case 0x4d414e54:
-      TESFile_GetChunkData_void_u_int(apFile, &iid, 4);
+      TESFile_GetChunkData_uint(apFile, &iid, 4);
       BGSTopicSubtypeUnion_SetTopic(&aAction->topicSubtype, reinterpret_cast<TESTopic*>(static_cast<size_t>(iid)));
       return;
     case 0x4f544450:

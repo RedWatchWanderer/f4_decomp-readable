@@ -87,8 +87,8 @@ void NiBezRotKey_SaveToStream(void* target, Entry36* entries, uint32_t count)
 // @f4 0x141c4c8a0
 namespace ns_NiBezRotKey_Copy {
 // Same code as 0x1402a2c30 (matched). Original name unknown.
-struct S_141c4c8a0 { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
-void NiBezRotKey_Copy(S_141c4c8a0* self, S_141c4c8a0* src)
+struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
+void NiBezRotKey_Copy(LocalS* self, LocalS* src)
 {
     self->f0 = src->f0; self->f1 = src->f1; self->f2 = src->f2;
     self->f3 = src->f3; self->f4 = src->f4; self->f5 = src->f5;

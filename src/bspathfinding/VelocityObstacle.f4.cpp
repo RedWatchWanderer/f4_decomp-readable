@@ -6,7 +6,7 @@
 #include <float.h>
 
 // @f4 0x142564d50
-namespace ns_BSTArray_AppendTo_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator {
+namespace ns_BSTArray_AppendTo_BSFastNavmeshVertHandle {
 extern const void* const BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // BSTArrayBase::SetAllocSize
@@ -110,10 +110,10 @@ bool BSTArray<T, Allocator>::AppendTo(BSTArray<T2, Allocator2>& arDestArray) con
 }
 
 template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::AppendTo<BSFastNavmeshVertHandle, BSScrapArrayAllocator>(BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>&) const;
-}   // namespace ns_BSTArray_AppendTo_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator
+}   // namespace ns_BSTArray_AppendTo_BSFastNavmeshVertHandle
 
 // @f4 0x142567120
-namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle {
+namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
 struct NiPoint3 {
@@ -162,10 +162,10 @@ void BSTArray<VelocityObstacle::ObstaclePolygon, BSScrapArrayAllocator>::Constru
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Item;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle
+}   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator
 
 // @f4 0x1425671c0
-namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_2 {
+namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
 struct NiPoint3 {
@@ -213,4 +213,4 @@ void BSTArray<VelocityObstacle::ObstaclePolygon, BSTArrayHeapAllocator>::Constru
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) Item;
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_2
+}   // namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle

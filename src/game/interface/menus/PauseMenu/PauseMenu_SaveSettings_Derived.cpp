@@ -134,7 +134,7 @@ public:
 };
 
 // the MessageMenuManager singleton instance (src: PDB 1.10.155), a static the shared map does not name
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 namespace
 {
@@ -172,12 +172,12 @@ void PauseMenu::SaveSettings_Derived()
         DifficultyLevel eCurrent = pPlayer_2->GetDifficultyLevel();
         if (eCurrent <= DIFFICULTY_VERY_HARD && eDisplayed == DIFFICULTY_TRUE_SURVIVAL)
         {
-            BSTSingletonSDMBase_pinstanceS_39->Create("", "$SetToSurvivalConfirmMessage", new DefaultMessageBoxCallback(SetToSurvivalConfirm),
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SetToSurvivalConfirmMessage", new DefaultMessageBoxCallback(SetToSurvivalConfirm),
                                   WARN_MENUS, "$No", "$Yes", 0, 0, false);
         }
         else if (eCurrent == DIFFICULTY_TRUE_SURVIVAL && eDisplayed <= DIFFICULTY_VERY_HARD)
         {
-            BSTSingletonSDMBase_pinstanceS_39->Create("", "$ExitSurvivalConfirmMessage", new ExitSurvivalModeCallback(eDisplayed),
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$ExitSurvivalConfirmMessage", new ExitSurvivalModeCallback(eDisplayed),
                                   WARN_MENUS, "$No", "$Yes", 0, 0, false);
         }
         else

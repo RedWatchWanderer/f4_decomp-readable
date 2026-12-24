@@ -5,7 +5,7 @@
 // 115 bytes.
 
 // bnet::AsyncOperationProxy's move constructor is not in the shared symbol map yet.
-extern "C" void bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(void* pThis, void* pOther);
+extern "C" void bnet_AsyncOperationProxy_ctor(void* pThis, void* pOther);
 
 // src: msvcr110 __imp__Xtime_get_ticks 0x142c17808
 extern "C" __declspec(dllimport) __int64 __cdecl _Xtime_get_ticks(void);
@@ -25,7 +25,7 @@ namespace bnet
     class AsyncOperationProxy
     {
     public:
-        AsyncOperationProxy(AsyncOperationProxy&& aOther) { bnet_AsyncOperationProxy_ctor_bnet_AsyncOperationProxy(this, &aOther); }
+        AsyncOperationProxy(AsyncOperationProxy&& aOther) { bnet_AsyncOperationProxy_ctor(this, &aOther); }
         ~AsyncOperationProxy();
 
         char m_kUnknown[0x20];

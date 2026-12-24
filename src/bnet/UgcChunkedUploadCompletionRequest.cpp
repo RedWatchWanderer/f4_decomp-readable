@@ -10,24 +10,24 @@ namespace ns_bnet_UgcChunkedUploadCompletionRequest_ctor {
 extern void* bnet_UgcChunkedUploadCompletionRequest_ENDPOINT;
 extern void bnet_BaseHttpRequest_AddBNETKey(void* req);
 extern void bnet_BaseHttpRequest_AddFingerprint(void* req);
-extern void bnet_BaseHttpRequest_AddUserToken_bnet_InternalUser(void* req, void* url);
+extern void bnet_BaseHttpRequest_AddUserToken_InternalUser(void* req, void* url);
 extern void bnet_BaseHttpRequest_AddContentType(void* req, const char* contentType);
-extern void bnet_impl_JsonBuilder_ObjectBegin_void(void* json);
+extern void bnet_impl_JsonBuilder_ObjectBegin(void* json);
 extern void bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(void* json, const char* key, void* value);
 extern void bnet_impl_JsonBuilder_AddKeyValue_char(void* json, const char* key, void* value);
 extern void bnet_impl_JsonBuilder_ObjectEnd(void* json);
 
-namespace bnet_HttpRequest_ctor {
+namespace bnet_HttpRequest_ctor_bnet_std {
 struct HttpRequestBase {
     uint8_t data[0x215d0];
     HttpRequestBase(int method, void* arg2, void* host, int flag1, void* arg5, bool flag2);
     virtual ~HttpRequestBase();
 };
-} // namespace bnet_HttpRequest_ctor
+} // namespace bnet_HttpRequest_ctor_bnet_std
 
 namespace bnet {
 
-class UgcChunkedUploadCompletionRequest : public bnet_HttpRequest_ctor::HttpRequestBase {
+class UgcChunkedUploadCompletionRequest : public bnet_HttpRequest_ctor_bnet_std::HttpRequestBase {
 public:
     uint8_t jsonBuilder[0x10];
 
@@ -50,9 +50,9 @@ UgcChunkedUploadCompletionRequest::UgcChunkedUploadCompletionRequest(
     : HttpRequestBase(6, context, bnet_UgcChunkedUploadCompletionRequest_ENDPOINT, 1, callback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddUserToken_bnet_InternalUser(this, url);
+    bnet_BaseHttpRequest_AddUserToken_InternalUser(this, url);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
-    bnet_impl_JsonBuilder_ObjectBegin_void(jsonBuilder);
+    bnet_impl_JsonBuilder_ObjectBegin(jsonBuilder);
     bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(jsonBuilder, "upload_id", uploadId);
     bnet_impl_JsonBuilder_AddKeyValue_char(jsonBuilder, "checksum", checksum);
     bnet_impl_JsonBuilder_ObjectEnd(jsonBuilder);
@@ -115,16 +115,16 @@ struct Owner
     Target* target;
 };
 
-void bnet_HttpRequest_SetResponseInfo(Owner* owner, Input* input, Input* again, void* extra, int flags);
+void bnet_HttpRequest_SetResponseInfo_bnet_std(Owner* owner, Input* input, Input* again, void* extra, int flags);
 uint32_t bnet_HttpResponse_GetCode(Input* input);
 void* bnet_StatusCodeToUslError(uint32_t first, uint32_t second);
 char bnet_HttpResponse_HasError(Input* input);
-void bnet_impl_UniquePtrFactory_StaticCast_6(void* output, Target** target);
+void bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(void* output, Target** target);
 
 // Reads an input record, derives a value from it, then hands it to a virtual call or stores it in the target.
 void* bnet_UgcChunkedUploadCompletionRequest_ApplyResponse(Owner* owner, void* output, Input* input, void* extra)
 {
-    bnet_HttpRequest_SetResponseInfo(owner, input, input, extra, 0);
+    bnet_HttpRequest_SetResponseInfo_bnet_std(owner, input, input, extra, 0);
     uint32_t first = input->field_4;
     uint32_t second = bnet_HttpResponse_GetCode(input);
     void* value = bnet_StatusCodeToUslError(first, second);
@@ -135,7 +135,7 @@ void* bnet_UgcChunkedUploadCompletionRequest_ApplyResponse(Owner* owner, void* o
     else
     {
         owner->target->field_18 = value;
-        bnet_impl_UniquePtrFactory_StaticCast_6(output, &owner->target);
+        bnet_impl_UniquePtrFactory_StaticCast_bnet_std_void_t(output, &owner->target);
     }
     return output;
 }

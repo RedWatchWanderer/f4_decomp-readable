@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x140fc6ef0
-namespace ns_MuzzleFlash_ctor_Projectile_TESObjectREFR {
+namespace ns_MuzzleFlash_ctor_Projectile {
 class NiAVObject {
 public:
   virtual ~NiAVObject();
@@ -160,4 +160,4 @@ MuzzleFlash::MuzzleFlash(Projectile *apProjectile, TESObjectREFR *apParentRef) {
   spAVObject = apProjectile ? apProjectile->spMuzzleFlashArt : 0;
   Init(apParentRef);
 }
-}   // namespace ns_MuzzleFlash_ctor_Projectile_TESObjectREFR
+}   // namespace ns_MuzzleFlash_ctor_Projectile

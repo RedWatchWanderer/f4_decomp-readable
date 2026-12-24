@@ -830,12 +830,12 @@ class Actor : public TESObjectREFR
     AIProcess *pCurrentProcess;
 };
 extern unsigned char TESObjectREFR_bPrimitivesOn_uValue_str;
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_41;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern unsigned char FixedStrings_strArrowQuiver[];
 extern unsigned __int64 pDoorMarker;
 extern unsigned __int64 pCollisionMarker;
 extern unsigned __int64 pTravelMarker;
-extern BSFixedString GOBO_TESObjectREFR;
+extern BSFixedString GOBO;
 extern unsigned S43_TESObjectREFR;
 extern unsigned __int64 PlayerChildKeyword_pForm;
 extern unsigned __int64 tes_2;
@@ -855,7 +855,7 @@ bool Workshop_IsWorkshopItem(TESObjectREFR *apRef);
 void Workshop_HandleLoad3DForSpline(TESObjectREFR *apRef, NiAVObject *ap3D);
 void TESObjectREFR_GetSplineGenerationParams(TESObjectREFR *apRef, GenerationParams *apParams);
 void *BGSTextureSet_GetAsShaderTextureSet(BGSTextureSet *apTextureSet);
-void BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry(NiNode *apNode, const GenerationParams *apParams, void *apTexture, uint32 auiFlags, bool abUnk);
+void BSProceduralGeometry_BendableSpline_CreateInstance(NiNode *apNode, const GenerationParams *apParams, void *apTexture, uint32 auiFlags, bool abUnk);
 bool TESObjectREFR_HasAddonFlags(NiNode *apNode);
 void *BGSDestructibleObjectForm_GetDestructionForm(TESBoundObject *apObject);
 float ExtraDataList_GetObjectHealth(ExtraDataList *apExtraList);
@@ -876,10 +876,10 @@ int atexit_atonexit(void (*apCleanup)());
 void *operator_new(unsigned __int64 auiSize);
 void *BSTextureExtra_ctor(void *apMemory, NiTexture *apTexture);
 void NiExtraData_SetName(NiExtraData *apExtra, BSFixedString *apName);
-void NiObjectNET_AddExtraData_NiExtraData(NiAVObject *apObject, NiExtraData *apExtra);
-uint32 BSRandom_UnsignedInt_u_int(uint32 auiMax);
+void NiObjectNET_AddExtraData(NiAVObject *apObject, NiExtraData *apExtra);
+uint32 BSRandom_UnsignedInt_uint(uint32 auiMax);
 void TESObjectREFR_RandomizeAddons(NiNode *apNode, float afAmount);
-bool RemoveScabbard_NiNode(NiAVObject *apObject);
+bool RemoveScabbard(NiAVObject *apObject);
 void *BSUtilities_GetObjectByName(NiAVObject *apObject, BSFixedString *apName, bool abUnk, bool abUnk2);
 NiMatrix3 *TESObjectREFR_GetOrientation(TESObjectREFR *apRef, NiMatrix3 *apRotate);
 float TESObjectREFR_GetScale(TESObjectREFR *apRef);
@@ -910,7 +910,7 @@ extern "C" bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject *apObject)
 void TESObjectREFR_RestoreRagDollData(TESObjectREFR *apRef, void *apData);
 void ExtraDataList_RestoreSavedAnimation(ExtraDataList *apExtraList, TESObjectREFR *apRef);
 BGSMaterialSwap *ExtraDataList_GetMaterialSwap(ExtraDataList *apExtraList);
-void BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap(NiAVObject *ap3D, const BGSModelMaterialSwap *apModel, const BGSMaterialSwap *apSwap,
+void BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(NiAVObject *ap3D, const BGSModelMaterialSwap *apModel, const BGSMaterialSwap *apSwap,
                    TBO_InstanceData *apInstanceData, void *apUnk);
 void BSFaceGenUtils_ApplyBlendedSkinTintToObject(NiAVObject *ap3D);
 void NavMeshObstacleManager_AddObstacleForReference(NavMeshObstacleManager *apManager, TESObjectREFR *apRef);
@@ -1035,7 +1035,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
 
                         BGSBendableSpline *pSpline = static_cast<BGSBendableSpline *>(pBoundObj);
                         void *pTexture = pSpline->pTextureSet ? BGSTextureSet_GetAsShaderTextureSet(pSpline->pTextureSet) : nullptr;
-                        BSProceduralGeometry_BendableSpline_CreateInstance_BSProceduralGeometry(sp3D->IsNode(), &params, pTexture, 0, false);
+                        BSProceduralGeometry_BendableSpline_CreateInstance(sp3D->IsNode(), &params, pTexture, 0, false);
                     }
                     else
                     {
@@ -1149,26 +1149,26 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                             if ((uiGuard & 1) == 0)
                             {
                                 S43_TESObjectREFR = uiGuard | 1;
-                                BSFixedString_ctor_char(&GOBO_TESObjectREFR, "GOBO");
+                                BSFixedString_ctor_char(&GOBO, "GOBO");
                                 atexit_atonexit(atexit_TESObjectREFR_Load3D_GOBO);
                             }
                             void *pMemory = operator_new(0x20);
                             NiExtraData *pExtra =
                                 pMemory ? (NiExtraData *)BSTextureExtra_ctor(pMemory, spgobo) : nullptr;
-                            NiExtraData_SetName(pExtra, &GOBO_TESObjectREFR);
-                            NiObjectNET_AddExtraData_NiExtraData(sp3D, pExtra);
+                            NiExtraData_SetName(pExtra, &GOBO);
+                            NiObjectNET_AddExtraData(sp3D, pExtra);
                         }
                     }
                 }
 
                 if (vf028())
                 {
-                    float fAmount = (float)(BSRandom_UnsignedInt_u_int(0xFFFFFFFF) % 0x3E8) * 0.01f;
+                    float fAmount = (float)(BSRandom_UnsignedInt_uint(0xFFFFFFFF) % 0x3E8) * 0.01f;
                     TESObjectREFR_RandomizeAddons(sp3D->IsNode(), fAmount);
                 }
 
                 if (pObjectReference->cFormType == 0x2B)
-                    RemoveScabbard_NiNode(sp3D);
+                    RemoveScabbard(sp3D);
 
                 if (sp3D != nullptr && pObjectReference->cFormType == 0x33)
                 {
@@ -1299,7 +1299,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                 if (pFadeNode != nullptr)
                 {
                     BGSModelMaterialSwap *pModel = GetTESModel() ? GetTESModel()->GetMaterialSwap() : nullptr;
-                    BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap(sp3D, pModel, ExtraDataList_GetMaterialSwap(spExtraList), spInstanceData, nullptr);
+                    BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap(sp3D, pModel, ExtraDataList_GetMaterialSwap(spExtraList), spInstanceData, nullptr);
                 }
             }
         }
@@ -1312,7 +1312,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
     }
 
     if (vf034())
-        NavMeshObstacleManager_AddObstacleForReference((NavMeshObstacleManager *)BSTSingletonSDMBase_pinstanceS_41, this);
+        NavMeshObstacleManager_AddObstacleForReference((NavMeshObstacleManager *)BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, this);
 
     if (!vf036())
         BSShaderProperty_SetFlagRecurse(sp3D, 0x32, true, false, 0x40);

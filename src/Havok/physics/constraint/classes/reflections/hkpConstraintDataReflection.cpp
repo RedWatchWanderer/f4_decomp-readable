@@ -15,3 +15,19 @@ void* hkpConstraintData_staticClass()
     return hkpConstraintDataClass;
 }
 }   // namespace ns_hkpConstraintData_staticClass
+
+// @f4 0x142ae9190
+namespace ns_init_hkpConstraintDataClass {
+extern unsigned char hkpConstraintDataEnums[];
+extern unsigned char hkpConstraintDataClass_Members[];
+extern unsigned char hkpConstraintData_Default[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkpConstraintDataClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, int);
+
+void init_hkpConstraintDataClass()
+{
+    hkClass_ctor(hkpConstraintDataClass, "hkpConstraintData", hkReferencedObjectClass_2, 24, 0, 0, hkpConstraintDataEnums, 1, hkpConstraintDataClass_Members, 1, hkpConstraintData_Default, 0, 0, 0);
+}
+}   // namespace ns_init_hkpConstraintDataClass

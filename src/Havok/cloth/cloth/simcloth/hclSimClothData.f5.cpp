@@ -5,7 +5,7 @@
 
 // @f4 0x141ec23e0
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
-namespace ns_hclSimClothData_addPerInstanceCollidable_hclSimClothData {
+namespace ns_hclSimClothData_addPerInstanceCollidable_hkArray {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 class hclCollidable : public hkReferencedObject { public: hkStringPtr m_name; };
@@ -67,5 +67,5 @@ void hclSimClothData::addPerInstanceCollidable(const hclCollidable* templateColl
         }
     }
 }
-}   // namespace ns_hclSimClothData_addPerInstanceCollidable_hclSimClothData
+}   // namespace ns_hclSimClothData_addPerInstanceCollidable_hkArray
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

@@ -113,8 +113,8 @@ namespace ns_Scaleform_GFx_LogState_ctor {
 // src: PC_PDB_2019 0x142129bb0
 
 extern "C" char Scaleform_RefCountImplCore_vftable[]; // ??_7RefCountImplCore@Scaleform@@6B@
-extern "C" char Scaleform_GFx_LogState_vftable[];
-extern "C" char Scaleform_GFx_LogState_vftable_2[];
+extern "C" char Scaleform_GFx_LogState_vftable_State[];
+extern "C" char Scaleform_GFx_LogState_vftable_LogBase[];
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 
 namespace Scaleform {
@@ -138,9 +138,9 @@ LogState::LogState(Log* log)
 {
     vptr_State = Scaleform_RefCountImplCore_vftable;
     RefCount = 1;
-    vptr_State = Scaleform_GFx_LogState_vftable;
+    vptr_State = Scaleform_GFx_LogState_vftable_State;
     SType = 2;
-    vptr_LogBase = Scaleform_GFx_LogState_vftable_2;
+    vptr_LogBase = Scaleform_GFx_LogState_vftable_LogBase;
     if (log)
         Scaleform_RefCountImpl_AddRef(log);
     pLog = log;
@@ -164,15 +164,15 @@ struct Object
 
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable[];
-extern unsigned char Scaleform_GFx_LogState_vftable[];
-extern unsigned char Scaleform_GFx_LogState_vftable_2[];
+extern unsigned char Scaleform_GFx_LogState_vftable_State[];
+extern unsigned char Scaleform_GFx_LogState_vftable_LogBase[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
 void Scaleform_GFx_LogState_dtor(Object* apArg1)
 {
-    apArg1->m0 = Scaleform_GFx_LogState_vftable;
-    apArg1->m18 = Scaleform_GFx_LogState_vftable_2;
+    apArg1->m0 = Scaleform_GFx_LogState_vftable_State;
+    apArg1->m18 = Scaleform_GFx_LogState_vftable_LogBase;
     if (apArg1->m20 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m20);
@@ -185,7 +185,7 @@ void Scaleform_GFx_LogState_dtor(Object* apArg1)
 
 // @f4 0x142129c90
 namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable;
 
@@ -198,7 +198,7 @@ UnkObject *Scaleform_GFx_LogBase_Scaleform_GFx_LogState_scalar_deleting_dtor(Unk
 {
     object->vftable = &Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_LogBase_Scaleform_GFx_LogState_scalar_deleting_dtor
@@ -236,15 +236,15 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_GFx_State_vftable[];
 extern unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable[];
-extern unsigned char Scaleform_GFx_LogState_vftable[];
-extern unsigned char Scaleform_GFx_LogState_vftable_2[];
+extern unsigned char Scaleform_GFx_LogState_vftable_State[];
+extern unsigned char Scaleform_GFx_LogState_vftable_LogBase[];
 void Scaleform_RefCountImplCore_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
 void* Scaleform_GFx_LogState_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
-    apArg1->m0 = Scaleform_GFx_LogState_vftable;
-    apArg1->m18 = Scaleform_GFx_LogState_vftable_2;
+    apArg1->m0 = Scaleform_GFx_LogState_vftable_State;
+    apArg1->m18 = Scaleform_GFx_LogState_vftable_LogBase;
     if (apArg1->m20 != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->m20, apArg2);
@@ -261,7 +261,7 @@ void* Scaleform_GFx_LogState_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_Scaleform_GFx_LogState_scalar_deleting_dtor
 
 // @f4 0x142129f30
-namespace ns_Scaleform_GFx_Format_char_u_int64_Scaleform_Render_Cxform {
+namespace ns_Scaleform_GFx_Format_Cxform {
 namespace Scaleform {
 
 namespace MsgFormat
@@ -290,7 +290,7 @@ namespace Render
 
 namespace GFx {
 
-extern const char string_2449[];
+extern const char str_0_4_4_1_4_4_2_4_4_3_4_4_4_4_4[];
 
 // src: PC_PDB_2019 0x142129f30
 char* Format(char* buf, uint64_t bufSize, const Render::Cxform& cxform)
@@ -299,14 +299,14 @@ char* Format(char* buf, uint64_t bufSize, const Render::Cxform& cxform)
     sink.Kind = 2;
     sink.pBuffer = buf;
     sink.BufferSize = bufSize;
-    Scaleform::Format(sink, string_2449, cxform.M[0][0], cxform.M[1][0], cxform.M[0][1], cxform.M[1][1],
+    Scaleform::Format(sink, str_0_4_4_1_4_4_2_4_4_3_4_4_4_4_4, cxform.M[0][0], cxform.M[1][0], cxform.M[0][1], cxform.M[1][1],
                       cxform.M[0][2], cxform.M[1][2], cxform.M[0][3], cxform.M[1][3]);
     return buf;
 }
 
 }
 }
-}   // namespace ns_Scaleform_GFx_Format_char_u_int64_Scaleform_Render_Cxform
+}   // namespace ns_Scaleform_GFx_Format_Cxform
 
 // @f4 0x142129fc0
 namespace ns_Scaleform_GFx_StateBag_GetLog {

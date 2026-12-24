@@ -379,7 +379,7 @@ void CreateNS_NiColorData_Create(void)
 }   // namespace ns_CreateNS_NiColorData_Create
 
 // @f4 0x141c1eb00
-namespace ns_NiPointer_NiColorData_operator_assign_NiPointer_NiColorData {
+namespace ns_NiPointer_NiColorData_operator_assign {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -388,7 +388,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiColorData_operator_assign_NiPointer_NiColorData(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_NiColorData_operator_assign(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -402,7 +402,7 @@ OwnedRef** NiPointer_NiColorData_operator_assign_NiPointer_NiColorData(OwnedRef*
     }
     return destination;
 }
-}   // namespace ns_NiPointer_NiColorData_operator_assign_NiPointer_NiColorData
+}   // namespace ns_NiPointer_NiColorData_operator_assign
 
 // @f4 0x142af0a60
 namespace ns_init_NiColorData_ms_RTTI {

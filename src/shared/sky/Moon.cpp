@@ -7,7 +7,7 @@
 // @f4 0x140646eb0
 namespace ns_Moon_UpdatePhase {
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_34;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern "C" uint32_t Moon_eCurrentPhase;
 
 struct Cls {
@@ -22,7 +22,7 @@ extern "C" bool Moon_UpdatePhase(Cls* self)
         uint8_t cl = rax[0x85];
         if ((cl & 0x3f) != 0) {
             uint32_t ebx = cl & 0x3f;
-            uint32_t v = Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_34);
+            uint32_t v = Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar);
             uint32_t q = v / (ebx * 8);
             uint32_t r = v % (ebx * 8);
             uint32_t res = r / ebx;
@@ -85,11 +85,11 @@ struct Moon : SkyObject {
     float angleFadeStart, angleFadeEnd, shadowEarlyFade, speed, zOffset;
     unsigned size, currentPhase;
 };
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MoonMemoryScope {
     unsigned previous;
-    MoonMemoryScope() : previous(etMemContextS_2) { etMemContextS_2 = 90; }
-    ~MoonMemoryScope() { etMemContextS_2 = previous; }
+    MoonMemoryScope() : previous(etMemContextS) { etMemContextS = 90; }
+    ~MoonMemoryScope() { etMemContextS = previous; }
 };
 
 Moon::Moon(const char* name,
@@ -390,15 +390,15 @@ struct FixedString {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
+extern char str_empty;
 extern uint64_t atexit_BSFixedString_QEmptyString_empty;
 
 void BSFixedString_ctor_char(FixedString* destination, const char* text);
 void atexit_atonexit(void* target);
-void BSFixedString_operator_assign_BSFixedString(void* destination, const FixedString* string);
+void BSFixedString_operator_assign(void* destination, const FixedString* string);
 
 struct RefObject {
-    virtual void unk00_1406483a0() = 0;
+    virtual void LocalUnk00() = 0;
     virtual void release() = 0;
     long refCount;
 
@@ -411,7 +411,7 @@ struct RefObject {
 };
 
 struct Holder {
-    virtual void unk00_1406483a0() = 0;
+    virtual void LocalUnk00() = 0;
     virtual void unk08() = 0;
     virtual TypeNode* unk10() = 0;
     uint8_t unk08Data[0x78];
@@ -447,7 +447,7 @@ static __forceinline void EnsureMarkerString()
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 }
@@ -463,7 +463,7 @@ static __forceinline void ProcessHolder(Holder* holder)
                 ref->DecRef();
             }
             EnsureMarkerString();
-            BSFixedString_operator_assign_BSFixedString((FixedString*)&selected->unk98, &BSFixedString_QEmptyString_empty);
+            BSFixedString_operator_assign((FixedString*)&selected->unk98, &BSFixedString_QEmptyString_empty);
         }
     }
 }
@@ -477,43 +477,43 @@ void Moon_RemoveTextures(Object* object)
 }   // namespace ns_Moon_RemoveTextures
 
 // @f4 0x140648550
-namespace ns_lambda_d26ee4a9_operator_call {
+namespace ns_Moon_lambda_d26ee4a9_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_d26ee4a9_operator_call(uint32_t* key, uint64_t* value) {
+bool Moon_lambda_d26ee4a9_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_d26ee4a9_operator_call
+}   // namespace ns_Moon_lambda_d26ee4a9_operator_call
 
 // @f4 0x1406485d0
-namespace ns_lambda_a28fefef_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Moon_lambda_a28fefef_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_a28fefef_operator_call(const uint32_t& key, void* const& item)
+bool Moon_lambda_a28fefef_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_a28fefef_operator_call
+}   // namespace ns_Moon_lambda_a28fefef_operator_call
 
 // @f4 0x140648660
-namespace ns_lambda_1e0d3821_operator_call {
+namespace ns_Moon_lambda_1e0d3821_operator_call {
 // Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
 // dispatcher's sink, then reports success.
 
@@ -533,24 +533,24 @@ struct Dispatcher {
     DispatchSink sink;
 };
 
-extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record* record);
 
-bool lambda_1e0d3821_operator_call(void* unused, Record** recordSlot) {
+bool Moon_lambda_1e0d3821_operator_call(void* unused, Record** recordSlot) {
     Record* record = *recordSlot;
-    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     uint32_t kind = record->flags & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
         record->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_1e0d3821_operator_call
+}   // namespace ns_Moon_lambda_1e0d3821_operator_call
 
 // @f4 0x1406486b0
-namespace ns_lambda_1e0d3821_helper_func_cdecl {
+namespace ns_Moon_lambda_1e0d3821_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -558,49 +558,49 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& object)
+bool Moon_lambda_1e0d3821_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1e0d3821_helper_func_cdecl
+}   // namespace ns_Moon_lambda_1e0d3821_helper_func_cdecl
 
 // @f4 0x140648730
-namespace ns_lambda_4dbb3a10_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Moon_lambda_4dbb3a10_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_4dbb3a10_operator_call(void*, void* entry)
+bool Moon_lambda_4dbb3a10_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_4dbb3a10_operator_call
+}   // namespace ns_Moon_lambda_4dbb3a10_operator_call
 
 // @f4 0x140648750
-namespace ns_lambda_4dbb3a10_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_Moon_lambda_4dbb3a10_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
 
 // Hands the item to the global manager; always returns true.
-bool lambda_4dbb3a10_helper_func_cdecl(void* const& item)
+bool Moon_lambda_4dbb3a10_helper_func_cdecl(void* const& item)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, item);
     return true;
 }
-}   // namespace ns_lambda_4dbb3a10_helper_func_cdecl
+}   // namespace ns_Moon_lambda_4dbb3a10_helper_func_cdecl
 
 // @f4 0x1406487b0
 namespace ns_NiBillboardNode_ctor {
@@ -1100,11 +1100,11 @@ void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int v) { self->m_value = v;
 // @f4 0x1429da370
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Moon {
 extern unsigned char EmptyIdentifierSC_Moon[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_Moon()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_Moon, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_Moon, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_Moon
 
@@ -1121,12 +1121,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

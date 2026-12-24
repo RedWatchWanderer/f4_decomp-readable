@@ -628,7 +628,7 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCommandingActor() const;
     bool IsRunningRunOnce() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > AIProcess_GetTarget() const;   // GetIdleTarget
-    TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2() const;   // GetPackageThatIsRunning
+    TESPackage* AIProcess_GetPackageThatIsRunning_2() const;   // GetPackageThatIsRunning
     bool AIProcess_GetCommandState() const;   // GetCommandWorkShopState
     ActorPackage* GetActorPackageThatIsRunning();
     void SetCurrentPackage(TESPackage* apPackage, Actor* apActor);
@@ -1373,7 +1373,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_ff58aef5(NiAV
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_c16cb036(NiAVObject* apObject, CollisionGroupVisitor& arVisitor);   // TraverseScenegraphNPCollision
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_4f954974(NiAVObject* apObject, KeyframedVisitor& arVisitor);   // TraverseScenegraphNPCollision
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_bfcd35c4(NiAVObject* apObject, RagdollVisitor& arVisitor);   // TraverseScenegraphNPCollision
-hknpCharacterState::hknpCharacterStateType GetCCWantState_Actor(const Actor& arActor);   // GetCCWantState
+hknpCharacterState::hknpCharacterStateType GetCCWantState(const Actor& arActor);   // GetCCWantState
 void hknpBSWorld_markForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
@@ -1485,7 +1485,7 @@ void Actor::MoveHavok(bool abForceRec)
             }
         }
 
-        pcharController->eWantState = GetCCWantState_Actor(*this);
+        pcharController->eWantState = GetCCWantState(*this);
         const float fwaterHeight = pcell ? pcell->GetExteriorWaterHeight() : -FLT_MAX;
         pcharController->fWaterHeight = fwaterHeight * fBS2HkScaleSC_Actor;
 

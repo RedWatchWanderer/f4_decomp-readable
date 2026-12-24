@@ -13,10 +13,10 @@ public:
     void* Allocate(size_t, size_t);
     void Deallocate(void*);
 };
-extern void BSFixedString_ctor_void(BSFixedString*);
+extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
-extern const char string_1088[], string_1087[];
+extern const char str_Obj_s[], str_Logs_Script_Profiling[];
 int FormatTextBuffer(char*, size_t, const char*, ...);
 namespace BSScript {
 struct IObjectHandlePolicy {
@@ -106,7 +106,7 @@ struct GameVM {
     char eventSinks[0xb0];
     BSScript::IVirtualMachine* impl;
 };
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 }
@@ -118,9 +118,9 @@ struct ObjectLogKernelEntry {
 };
 struct ObjectLogKernelNoOp {};
 struct ObjectLogKernel;
-extern bool BSTScatterTableKernel_SetAt_BGSGameScriptProfiler_3(ObjectLogKernel *, struct ObjectLogKernelEntry *, unsigned,
+extern bool BSTScatterTableKernel_SetAt_uint64_BSLog_NoOpPreviousValueFunctor(ObjectLogKernel *, struct ObjectLogKernelEntry *, unsigned,
                           const unsigned __int64 &, BSLog *const &, struct ObjectLogKernelNoOp &);
-extern void BSTScatterTableBase_Rehash_BGSGameScriptProfiler_3(ObjectLogKernel *);
+extern void BSTScatterTableBase_Rehash_uint64_BSLog(ObjectLogKernel *);
 
 struct ObjectLogKernel {
   typedef ObjectLogKernelEntry Entry;
@@ -156,8 +156,8 @@ struct ObjectLogKernel {
   }
   __forceinline void Insert(const unsigned __int64& key, BSLog *const &value, unsigned hash) {
     NoOp noop;
-    while (!BSTScatterTableKernel_SetAt_BGSGameScriptProfiler_3(this, entries, hash, key, value, noop))
-      BSTScatterTableBase_Rehash_BGSGameScriptProfiler_3(this);
+    while (!BSTScatterTableKernel_SetAt_uint64_BSLog_NoOpPreviousValueFunctor(this, entries, hash, key, value, noop))
+      BSTScatterTableBase_Rehash_uint64_BSLog(this);
   }
 
 };
@@ -174,25 +174,25 @@ public:
 };
 // src: PC_PDB_2019 0x141343300
 void Profiler::RegisterObjectForProfile(unsigned __int64 ahCObj) {
-    VMRef vm(BSTSingletonSDMBase_pinstanceS_45->impl);
+    VMRef vm(BSTSingletonSDMBase_pinstanceS_GameVM->impl);
     const unsigned __int64 handle = ahCObj;
     if (handle != vm->GetObjectHandlePolicy()->EmptyHandle()) {
         BSAutoLock<BSSpinLock> lock(kDataLock);
         BSLog* plog;
         if (!kWatchedObjects.kernel.Get(handle, plog) || !plog) {
             BSFixedString sobjName;
-            BSFixedString_ctor_void(&sobjName);
+            BSFixedString_ctor(&sobjName);
             vm->GetObjectHandlePolicy()->GetHandleName(handle, sobjName);
             unsigned bytes = static_cast<unsigned>(strlen(BSFixedString_QString(&sobjName))) + 5;
             char* name = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(bytes,8));
-            FormatTextBuffer(name,bytes,string_1088,BSFixedString_QString(&sobjName));
+            FormatTextBuffer(name,bytes,str_Obj_s,BSFixedString_QString(&sobjName));
             unsigned length = bytes - 1;
             if (length >= 36) { name[36] = 0; length = 36; }
             for (unsigned i = 0; i < length; ++i) {
                 char c = name[i];
                 if (c != '_' && !isalnum(c)) name[i] = '_';
             }
-            plog = new BSLog(name,string_1087,false,4,2048);
+            plog = new BSLog(name,str_Logs_Script_Profiling,false,4,2048);
             kWatchedObjects.kernel.Insert(ahCObj,plog,ObjectLogKernel::Hash(handle));
             MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(name);
             BSFixedString_dtor(&sobjName);

@@ -6,7 +6,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x141d82040
-namespace ns_lambda_d0384080_helper_func_cdecl {
+namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl {
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" void* bhkNPCollisionObject_AccessBody(void* self);
 
@@ -39,7 +39,7 @@ struct Obj {
     void* unk20;
 };
 
-extern "C" int lambda_d0384080_helper_func_cdecl(Obj* self)
+extern "C" int bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl(Obj* self)
 {
     void* p = self->unk20;
     if (p != nullptr && *(void**)((uint8_t*)p + 0x18) != nullptr) {
@@ -50,35 +50,35 @@ extern "C" int lambda_d0384080_helper_func_cdecl(Obj* self)
     }
     return 1;
 }
-}   // namespace ns_lambda_d0384080_helper_func_cdecl
+}   // namespace ns_bhkNPCollisionObject_lambda_d0384080_helper_func_cdecl
 
 // @f4 0x141d820a0
-namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_NiPointer_bhkNPCollisionObjectUnlinked_u_int {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t& crc, const void* key, uint32_t seed);
+namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked {
+void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
 // Returns the CRC32 of a pointer key, starting from seed.
-uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_NiPointer_bhkNPCollisionObjectUnlinked_u_int(const void* const& key, uint32_t seed)
+uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked(const void* const& key, uint32_t seed)
 {
     uint32_t crc;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(crc, key, seed);
+    BSCRC32_GenerateCRC_uint64(crc, key, seed);
     return crc;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_NiPointer_bhkNPCollisionObjectUnlinked_u_int
+}   // namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d820c0
-namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_NiPointer_bhkNPCollisionObjectUnlinked_u_int_BSIntToType_8 {
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType {
+void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
-uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_NiPointer_bhkNPCollisionObjectUnlinked_u_int_BSIntToType_8(uint64_t* source, uint32_t scale, uint32_t count)
+uint32_t BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType(uint64_t* source, uint32_t scale, uint32_t count)
 {
     uint32_t value;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    BSCRC32_GenerateCRC_uint64(&value, *source, scale);
     return value;
 }
-}   // namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_NiPointer_bhkNPCollisionObjectUnlinked_u_int_BSIntToType_8
+}   // namespace ns_BSCRC32_CRC_NiPointer_bhkNPCollisionObjectUnlinked_BSIntToType
 
 // @f4 0x141d820e0
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked {
 struct RefObj {
     virtual ~RefObj();
     virtual void DeleteThis();
@@ -152,7 +152,7 @@ bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, con
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d82270
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_d0384080 {
@@ -265,7 +265,7 @@ void bhkPhysicsSystem_ForEachBody_lambda_d0384080(bhkPhysicsSystem* arSystem)
 }   // namespace ns_bhkPhysicsSystem_ForEachBody_lambda_d0384080
 
 // @f4 0x141d823f0
-namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject {
+namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked {
 struct Object;
 struct Object2;
 struct Object3;
@@ -298,7 +298,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
-void BSTScatterTableBase_KillTable_bhkNPCollisionObject(Object* apArg1, void* apArg2, unsigned char apArg3)
+void BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     Object2* pTable = (Object2*)apArg1->m20;
     void* zero = nullptr;
@@ -347,7 +347,7 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObject(Object* apArg1, void* ap
     apArg1->m8 = value;
     apArg1->mc = value;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject
+}   // namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d824c0
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
@@ -550,8 +550,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, NiGeom* key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiGeom* key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -581,10 +581,10 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key)
                 cur = cur->next;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key.ptr, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.ptr, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         new (freeEntry) ScatterEntry(*key, entry->next);
@@ -616,18 +616,18 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_bhkNPCollisionObject(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
+void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
 void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
     while (!BSTScatterTableKernel_SetAt_bhkNPCollisionObject(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_bhkNPCollisionObject(table);
+        BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(table);
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject
@@ -724,15 +724,15 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* object, Vi
 // @f4 0x141d82980
 namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_ctor {
 extern void* bhkNPCollisionObjectUnlinked_LinkExtraData_vftable[]; // ??_7LinkExtraData@bhkNPCollisionObjectUnlinked@@6B@
-extern uint8_t BSTScatterTableKernel_deadbeef_375[];
+extern uint8_t BSTScatterTableKernel_deadbeef_bhkNPCollisionObjectUnlinked[];
 
-void NiExtraData_ctor_void(void* object); // base constructor
+void NiExtraData_ctor(void* object); // base constructor
 
 #pragma pack(push, 4)
 // src: RTTI (bhkNPCollisionObjectUnlinked::LinkExtraData)
-struct LinkExtraData_141d82980
+struct LocalLinkExtraData
 {
-    LinkExtraData_141d82980* bhkNPCollisionObjectUnlinked_LinkExtraData_ctor(); // constructor
+    LocalLinkExtraData* bhkNPCollisionObjectUnlinked_LinkExtraData_ctor(); // constructor
 
     void**   vtable; // 0x00
     uint8_t  unk08[0x1c];
@@ -741,7 +741,7 @@ struct LinkExtraData_141d82980
         void Init()
         {
             unk00 = 0;
-            unk0C = BSTScatterTableKernel_deadbeef_375;
+            unk0C = BSTScatterTableKernel_deadbeef_bhkNPCollisionObjectUnlinked;
             unk08 = 0;
             unk1C = 0;
         }
@@ -755,9 +755,9 @@ struct LinkExtraData_141d82980
 };
 #pragma pack(pop)
 
-LinkExtraData_141d82980* LinkExtraData_141d82980::bhkNPCollisionObjectUnlinked_LinkExtraData_ctor()
+LocalLinkExtraData* LocalLinkExtraData::bhkNPCollisionObjectUnlinked_LinkExtraData_ctor()
 {
-    NiExtraData_ctor_void(this);
+    NiExtraData_ctor(this);
     vtable = bhkNPCollisionObjectUnlinked_LinkExtraData_vftable;
     link.Init();
     return this;
@@ -765,13 +765,13 @@ LinkExtraData_141d82980* LinkExtraData_141d82980::bhkNPCollisionObjectUnlinked_L
 }   // namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_ctor
 
 // @f4 0x141d829c0
-namespace ns_bhkNPCollisionObject_ctor_void {
+namespace ns_bhkNPCollisionObject_ctor {
 // src: PC_PDB_2019 0x141d829c0 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
 extern char bhkNPCollisionObject_vftable[];
 
-void* NiCollisionObject_ctor_void(void* self);
+void* NiCollisionObject_ctor(void* self);
 
 class bhkNPCollisionObject
 {
@@ -787,24 +787,24 @@ public:
 
 bhkNPCollisionObject::bhkNPCollisionObject()
 {
-    NiCollisionObject_ctor_void(this);
+    NiCollisionObject_ctor(this);
     unk18 = 0;
     ((void**)this)[0] = (void*)bhkNPCollisionObject_vftable;
     spSystem.unk00 = 0;
     uiSystemBodyIdx = (unsigned int)0xffffffff;
 }
-}   // namespace ns_bhkNPCollisionObject_ctor_void
+}   // namespace ns_bhkNPCollisionObject_ctor
 
 // @f4 0x141d82a00
 namespace ns_bhkNPCollisionObjectBase_ctor {
 // Reference: saved FNV base-constructor/derived-vtable/zero-word constructor pattern; reference names are not target identities.
 extern const unsigned char bhkNPCollisionObjectBase_vftable[];
-struct Object {const void* vtable;void* field8;void* field10;unsigned short flags;void NiCollisionObject_ctor_void();Object* bhkNPCollisionObjectBase_ctor();};
-Object* Object::bhkNPCollisionObjectBase_ctor(){NiCollisionObject_ctor_void();vtable=bhkNPCollisionObjectBase_vftable;flags=0;return this;}
+struct Object {const void* vtable;void* field8;void* field10;unsigned short flags;void NiCollisionObject_ctor();Object* bhkNPCollisionObjectBase_ctor();};
+Object* Object::bhkNPCollisionObjectBase_ctor(){NiCollisionObject_ctor();vtable=bhkNPCollisionObjectBase_vftable;flags=0;return this;}
 }   // namespace ns_bhkNPCollisionObjectBase_ctor
 
 // @f4 0x141d82a40
-namespace ns_BSTScatterTableBase_dtor_bhkNPCollisionObject {
+namespace ns_BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked {
 struct Object3
 {
     virtual void vf0();
@@ -830,11 +830,11 @@ struct Object
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject(void*, void*);
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(void*, void*);
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
-void BSTScatterTableBase_dtor_bhkNPCollisionObject(Object* apArg1)
+void BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked(Object* apArg1)
 {
     Object2* pTable = (Object2*)apArg1->m20;
     void* zero = nullptr;
@@ -848,7 +848,7 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObject(Object* apArg1)
                 --count;
                 if (pTable->m8 != zero)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject(pTable, pTable);
+                    BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObjectUnlinked(pTable, pTable);
                     Object3* value = pTable->m0;
                     pTable->m8 = zero;
                     if (value != nullptr)
@@ -877,7 +877,7 @@ void BSTScatterTableBase_dtor_bhkNPCollisionObject(Object* apArg1)
     *(void**)((uint8_t*)apArg1 + 4) = zero;
     apArg1->mc = 0;
 }
-}   // namespace ns_BSTScatterTableBase_dtor_bhkNPCollisionObject
+}   // namespace ns_BSTScatterTableBase_dtor_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d82bf0
 namespace ns_bhkNPCollisionProxyObject_dtor {
@@ -917,7 +917,7 @@ void bhkNPCollisionProxyObject_dtor(TargetObject* self) {
 }   // namespace ns_bhkNPCollisionProxyObject_dtor
 
 // @f4 0x141d82c20
-namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_bhkPhysicsSystem {
+namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
@@ -933,7 +933,7 @@ struct RefCell42a {
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkPhysicsSystem(RefCell42a* self, RefCounted42a* next)
+RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, RefCounted42a* next)
 {
     RefCounted42a* prev = self->held;
 
@@ -951,10 +951,10 @@ RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkPhysicsSystem(RefCell4
 
     return self;
 }
-}   // namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_bhkPhysicsSystem
+}   // namespace ns_NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject
 
 // @f4 0x141d82d10
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObjectUnlinked {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
@@ -973,7 +973,7 @@ struct Object
 };
 
 
-Object* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject(Object* apThis, unsigned int auiFlags)
+Object* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObjectUnlinked(Object* apThis, unsigned int auiFlags)
 {
 	apThis->u8 = 0;
 	if (NiRefObject* p0 = apThis->p0)
@@ -989,7 +989,7 @@ Object* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject(Object* a
 	}
 	return apThis;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d82d80
 namespace ns_bhkNPCollisionObjectUnlinked_LinkExtraData_scalar_deleting_dtor {
@@ -1115,7 +1115,7 @@ void* bhkNPCollisionProxyObject_scalar_deleting_dtor(void** self, uint32_t flags
 }   // namespace ns_bhkNPCollisionProxyObject_scalar_deleting_dtor
 
 // @f4 0x141d82f90
-namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -1125,7 +1125,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1133,4 +1133,4 @@ void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject(ArrayAllocator*
     const size_t elementSize = 16;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObjectUnlinked

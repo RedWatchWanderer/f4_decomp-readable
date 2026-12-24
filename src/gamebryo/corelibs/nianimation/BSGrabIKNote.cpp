@@ -265,7 +265,7 @@ void BSGrabIKNote_CopyMembers(Object* apThis, Arg1* apArg1)
 }   // namespace ns_BSGrabIKNote_CopyMembers
 
 // @f4 0x141c48750
-namespace ns_BSGrabIKNote_ctor_BSGrabIKNote {
+namespace ns_BSGrabIKNote_ctor_GRABIK_ARM {
 struct Object;
 
 struct Object
@@ -282,7 +282,7 @@ struct Object
 extern void* BSGrabIKNote_vftable[];
 void NiObject_ctor();
 
-Object* BSGrabIKNote_ctor_BSGrabIKNote(Object* apThis, float afArg1, unsigned int auiArg2, float afArg3, unsigned int auiArg4)
+Object* BSGrabIKNote_ctor_GRABIK_ARM(Object* apThis, float afArg1, unsigned int auiArg2, float afArg3, unsigned int auiArg4)
 {
 	NiObject_ctor();
 	apThis->f14 = afArg1;
@@ -293,7 +293,7 @@ Object* BSGrabIKNote_ctor_BSGrabIKNote(Object* apThis, float afArg1, unsigned in
 	apThis->u10 = 1;
 	return apThis;
 }
-}   // namespace ns_BSGrabIKNote_ctor_BSGrabIKNote
+}   // namespace ns_BSGrabIKNote_ctor_GRABIK_ARM
 
 // @f4 0x141c487c0
 namespace ns_BSGrabIKNote_ctor_float {
@@ -312,7 +312,7 @@ struct Object
 extern void* BSGrabIKNote_vftable[];
 void NiObject_ctor();
 
-Object* BSGrabIKNote_ctor_float(Object* apThis, float afArg1)
+Object* BSGrabIKNote_ctor(Object* apThis, float afArg1)
 {
 	NiObject_ctor();
 	apThis->u10 = 1;
@@ -325,7 +325,7 @@ Object* BSGrabIKNote_ctor_float(Object* apThis, float afArg1)
 }   // namespace ns_BSGrabIKNote_ctor_float
 
 // @f4 0x141c48810
-namespace ns_BSGrabIKNote_ctor_void {
+namespace ns_BSGrabIKNote_ctor {
 struct BSGrabIKNote;
 
 struct BSGrabIKNote
@@ -349,7 +349,7 @@ BSGrabIKNote::BSGrabIKNote()
     (&this->m10)[0] = 1;
     this->m20 = 0;
 }
-}   // namespace ns_BSGrabIKNote_ctor_void
+}   // namespace ns_BSGrabIKNote_ctor
 
 // @f4 0x141c489b0
 namespace ns_CreateNS_BSGrabIKNote_Create {

@@ -219,7 +219,7 @@ enum XML_ParamEntityParsing {
 
 // src: expat 2.1.0 xmlparse.c
 #define XML_ENCODE_MAX XML_UTF8_ENCODE_MAX
-#define XmlEncode XmlUtf8Encode_2
+#define XmlEncode XmlUtf8Encode
 typedef char ICHAR;
 
 // src: expat 2.1.0 internal.h
@@ -313,8 +313,8 @@ typedef struct {
   ENCODING initEnc;
   const ENCODING **encPtr;
 } INIT_ENCODING;
-// XmlUtf8Encode (src: expat 2.1.0 xmltok.h), declared and used through its placeholder XmlUtf8Encode_2: the shared symbol map does not name it
-int FASTCALL XmlUtf8Encode_2(int charNumber, char *buf);
+// XmlUtf8Encode (src: expat 2.1.0 xmltok.h), declared and used through its placeholder XmlUtf8Encode: the shared symbol map does not name it
+int FASTCALL XmlUtf8Encode(int charNumber, char *buf);
 
 // src: expat 2.1.0 xmlrole.h
 typedef struct prolog_state {
@@ -493,9 +493,9 @@ NAMED *
 lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize);
 
 /* expat declares poolAppend static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
-// poolAppend (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolAppend_2: the shared symbol map does not name it
+// poolAppend (src: expat 2.1.0 xmlparse.c), declared and called through its placeholder poolAppend: the shared symbol map does not name it
 XML_Char *
-poolAppend_2(STRING_POOL *pool, const ENCODING *enc,
+poolAppend(STRING_POOL *pool, const ENCODING *enc,
            const char *ptr, const char *end);
 
 /* expat declares poolStoreString static (file-local); the game calls it out of line, so it is declared here without static, because C cannot declare a static function without its body. */
@@ -613,10 +613,10 @@ struct XML_ParserStruct {
 #define tempPool (parser->m_tempPool)
 #define isParamEntity (parser->m_isParamEntity)
 
-// storeEntityValue (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder storeEntityValue_2
+// storeEntityValue (src: expat 2.1.0 xmlparse.c): the shared symbol map does not name this function, so it is written under its placeholder storeEntityValue
 /* expat declares this function static (file-local); it is written here with external linkage, because the checker cannot see a static function that nothing in this file calls. */
 enum XML_Error
-storeEntityValue_2(XML_Parser parser,
+storeEntityValue(XML_Parser parser,
                  const ENCODING *enc,
                  const char *entityTextPtr,
                  const char *entityTextEnd)
@@ -692,7 +692,7 @@ storeEntityValue_2(XML_Parser parser,
         }
         else {
           entity->open = XML_TRUE;
-          result = storeEntityValue_2(parser,
+          result = storeEntityValue(parser,
                                     internalEncoding,
                                     (char *)entity->textPtr,
                                     (char *)(entity->textPtr
@@ -714,7 +714,7 @@ storeEntityValue_2(XML_Parser parser,
       goto endEntityValue;
     case XML_TOK_ENTITY_REF:
     case XML_TOK_DATA_CHARS:
-      if (!poolAppend_2(pool, enc, entityTextPtr, next)) {
+      if (!poolAppend(pool, enc, entityTextPtr, next)) {
         result = XML_ERROR_NO_MEMORY;
         goto endEntityValue;
       }

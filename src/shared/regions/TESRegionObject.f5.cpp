@@ -7,10 +7,10 @@
 #include <new>
 
 // @f4 0x140294790
-namespace ns_TESRegionObject_ctor_TESRegionObject_TESForm_short {
-extern float flastXDim_TESRegionObject;  // flastXDim
-extern float flastYDim_TESRegionObject;  // flastYDim
-extern float fLastDiagonalDim_TESRegionObject;  // fLastDiagonalDim
+namespace ns_TESRegionObject_ctor_TESForm {
+extern float flastXDim;  // flastXDim
+extern float flastYDim;  // flastYDim
+extern float fLastDiagonalDim;  // fLastDiagonalDim
 
 class TESBoundObject : public TESForm {};
 
@@ -92,13 +92,13 @@ TESRegionObject::TESRegionObject(TESRegionObject* apParent, TESForm* apForm, sho
         {
             float fXDim = 0.0f;
             float fYDim = 0.0f;
-            if (fXDim != flastXDim_TESRegionObject || fYDim != flastYDim_TESRegionObject)
+            if (fXDim != flastXDim || fYDim != flastYDim)
             {
-                flastXDim_TESRegionObject = fXDim;
-                flastYDim_TESRegionObject = fYDim;
-                fLastDiagonalDim_TESRegionObject = sqrtf(fXDim * fXDim + fYDim * fYDim);
+                flastXDim = fXDim;
+                flastYDim = fYDim;
+                fLastDiagonalDim = sqrtf(fXDim * fXDim + fYDim * fYDim);
             }
-            diagonal = fLastDiagonalDim_TESRegionObject;
+            diagonal = fLastDiagonalDim;
         }
         Data.sUnknown1A = static_cast<uint16_t>(diagonal * 0.5f);
     }
@@ -118,4 +118,4 @@ TESRegionObject::TESRegionObject(TESRegionObject* apParent, TESForm* apForm, sho
     for (; node && node->m_item; node = node->m_pkNext)
         node->m_item->ConstrainData();
 }
-}   // namespace ns_TESRegionObject_ctor_TESRegionObject_TESForm_short
+}   // namespace ns_TESRegionObject_ctor_TESForm

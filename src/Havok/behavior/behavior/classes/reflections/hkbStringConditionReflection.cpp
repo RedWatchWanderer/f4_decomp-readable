@@ -278,7 +278,7 @@ extern void* hkbStringConditionTypeInfo_m_cleanupLoadedObjectFunction;
 extern void* hkbStringConditionTypeInfo_m_vtable;
 extern unsigned __int64 hkbStringConditionTypeInfo_m_size;
 void* getVtablehkbStringCondition();
-void finishLoadedObjecthkbStringCondition_hkbStringConditionReflection(void* apObject);
+void finishLoadedObjecthkbStringCondition(void* apObject);
 void cleanupLoadedObjecthkbStringCondition(void* apObject);
 
 void init_hkbStringConditionTypeInfo()
@@ -286,7 +286,7 @@ void init_hkbStringConditionTypeInfo()
 	void* pType = getVtablehkbStringCondition();
 	hkbStringConditionTypeInfo = "hkbStringCondition";
 	hkbStringConditionTypeInfo_m_scopedName = "!hkbStringCondition";
-	hkbStringConditionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStringCondition_hkbStringConditionReflection;
+	hkbStringConditionTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbStringCondition;
 	hkbStringConditionTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbStringCondition;
 	hkbStringConditionTypeInfo_m_vtable = pType;
 	hkbStringConditionTypeInfo_m_size = 0x18;

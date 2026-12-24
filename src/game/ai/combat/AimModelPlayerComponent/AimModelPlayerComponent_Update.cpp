@@ -105,7 +105,7 @@ class TESCamera {
 public:
   bool GetCameraRoot(NiPointer<NiNode> &aspRoot);
 };
-extern TESCamera *BSTSingletonSDMBase_pinstanceS_6; // the player camera
+extern TESCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera; // the player camera
 
 class CombatUtilities {
 public:
@@ -284,11 +284,11 @@ public:
   struct : BSTArrayHeapAllocator, BSTArrayBase {
   } highActorHandles; // 0x40
 };
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-extern Setting fAimModelPlayerSnapHeightPercent_2; // fAimModelPlayerSnapHeightPercent:Combat
-extern Setting fAimModelPlayerSnapTimeSec_2; // fAimModelPlayerSnapTimeSec:Combat
-extern Setting fAimModelPlayerSnapSpeedDeg_2; // fAimModelPlayerSnapSpeedDeg:Combat
+extern Setting fAimModelPlayerSnapHeightPercent; // fAimModelPlayerSnapHeightPercent:Combat
+extern Setting fAimModelPlayerSnapTimeSec; // fAimModelPlayerSnapTimeSec:Combat
+extern Setting fAimModelPlayerSnapSpeedDeg; // fAimModelPlayerSnapSpeedDeg:Combat
 extern float DEG_TO_RAD_AimModelPlayerComponent;   // degrees to radians
 
 class AimModel {
@@ -344,7 +344,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
   if (!bPrevInIronSights && inIronSights) {
     ActorTargetCollector &collector = TargetCollector;
     collector.Initialize();
-    BSTSingletonSDMBase_pinstanceS_15->ForEachHighActor(collector);
+    BSTSingletonSDMBase_pinstanceS_ProcessLists->ForEachHighActor(collector);
     if (!TargetCollector.Targets.QEmpty()) {
       for (unsigned i = 0; i < collector.Targets.QSize(); ++i) {
         ActorTargetCollector::Target &target = collector.Targets[i];
@@ -354,7 +354,7 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
         if (sptorso) {
           static_cast<NiPoint3 &>(raycastTo) = sptorso->m_kWorldTranslate;
         } else {
-          float fpercent = fAimModelPlayerSnapHeightPercent_2.uValue.f;
+          float fpercent = fAimModelPlayerSnapHeightPercent.uValue.f;
           Actor *targetActor = target.spActor;
           raycastTo = targetActor->data.Location;
           raycastTo.z += fpercent * Actor_GetHeight(targetActor);
@@ -417,16 +417,16 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
       NiPoint3 half = HavokToNi(halfExtents);
       targetAimVec.x += half.x;
       targetAimVec.y += half.y;
-      targetAimVec.z += half.z * 2.0f * fAimModelPlayerSnapHeightPercent_2.uValue.f;
+      targetAimVec.z += half.z * 2.0f * fAimModelPlayerSnapHeightPercent.uValue.f;
     } else {
-      float fpercent = fAimModelPlayerSnapHeightPercent_2.uValue.f;
+      float fpercent = fAimModelPlayerSnapHeightPercent.uValue.f;
       targetAimVec = spSnapTarget->data.Location;
       targetAimVec.z += fpercent * Actor_GetHeight(spSnapTarget);
     }
     __declspec(align(16)) NiPoint3A playerAimPos;
     {
       NiPointer<NiNode> spcameraRoot;
-      BSTSingletonSDMBase_pinstanceS_6->GetCameraRoot(spcameraRoot);
+      BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraRoot(spcameraRoot);
       NiNode *root = spcameraRoot;
       if (root)
         static_cast<NiPoint3 &>(playerAimPos) = root->m_kWorldTranslate;
@@ -443,14 +443,14 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
     SnapAimAdjustRad.y = -SnapAimAdjustRad.y;
     const NiPoint2 &adjust = SnapAimAdjustRad;
     float degToRad = DEG_TO_RAD_AimModelPlayerComponent;
-    float maxSnap = fAimModelPlayerSnapSpeedDeg_2.uValue.f * degToRad * afDeltaSec;
+    float maxSnap = fAimModelPlayerSnapSpeedDeg.uValue.f * degToRad * afDeltaSec;
     float length = sqrtf(adjust.SqrLength());
     if (length > maxSnap) {
       float scale = maxSnap / length;
       SnapAimAdjustRad.x = scale * adjust.x;
       SnapAimAdjustRad.y = scale * adjust.y;
     }
-    if (length <= maxSnap || fSnapTimer >= fAimModelPlayerSnapTimeSec_2.uValue.f) {
+    if (length <= maxSnap || fSnapTimer >= fAimModelPlayerSnapTimeSec.uValue.f) {
       spSnapTarget = 0;
       fSnapTimer = 0.0f;
     }

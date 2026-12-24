@@ -42,13 +42,13 @@ void BGSPreviewTransform_ClearDataComponent()
 
 // @f4 0x140054a20
 namespace ns_BGSPreviewTransform_Load {
-extern "C" void TESFile_GetChunkData_void_u_int(void* a, uint32_t* out, uint32_t n);
+extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
 
 void BGSPreviewTransform_Load(char* self, void* p)
 {
     if (p) {
         uint32_t out = 0;
-        TESFile_GetChunkData_void_u_int(p, &out, 4);
+        TESFile_GetChunkData_uint(p, &out, 4);
         *(uint64_t*)(self + 8) = out;
     }
 }
@@ -86,7 +86,7 @@ void BGSPreviewTransform_InitComponent(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_BGSPreviewTransform_InitComponent
 
 // @f4 0x140054ae0
-namespace ns_BGSPreviewTransform_CopyComponent_BaseFormComponent_TESForm {
+namespace ns_BGSPreviewTransform_CopyComponent_TESForm {
 struct FormComponent {
     virtual void Initialize();
     virtual uint32_t GetComponentType() const;
@@ -94,10 +94,10 @@ struct FormComponent {
 
 struct PreviewTransform : FormComponent {
     void* transform;
-    void BGSPreviewTransform_CopyComponent_BaseFormComponent_TESForm(const FormComponent* source);
+    void BGSPreviewTransform_CopyComponent_TESForm(const FormComponent* source);
 };
 
-void PreviewTransform::BGSPreviewTransform_CopyComponent_BaseFormComponent_TESForm(const FormComponent* source)
+void PreviewTransform::BGSPreviewTransform_CopyComponent_TESForm(const FormComponent* source)
 {
     if (source) {
         const uint32_t sourceType = source->GetComponentType();
@@ -105,7 +105,7 @@ void PreviewTransform::BGSPreviewTransform_CopyComponent_BaseFormComponent_TESFo
             transform = static_cast<const PreviewTransform*>(source)->transform;
     }
 }
-}   // namespace ns_BGSPreviewTransform_CopyComponent_BaseFormComponent_TESForm
+}   // namespace ns_BGSPreviewTransform_CopyComponent_TESForm
 
 // @f4 0x140054b40
 namespace ns_BGSPreviewTransform_GetPreviewTransform {
@@ -172,7 +172,7 @@ void BGSPreviewTransform_ApplyPreviewTransform(EventOwner* owner, Event* event)
 // @f4 0x140054bf0
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSTransform_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSTransform_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSTransform {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -192,7 +192,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSTransform_u_int_TESForm(FormReference<BGSTransform>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSTransform(FormReference<BGSTransform>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -204,7 +204,7 @@ bool TESForm_InitItemTT_BGSTransform_u_int_TESForm(FormReference<BGSTransform>& 
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSTransform_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSTransform
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSTransform_DEFINED")
 
@@ -252,12 +252,12 @@ BaseFormComponent* BGSPreviewTransform_scalar_deleting_dtor(BaseFormComponent* o
 #pragma pop_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 
 // @f4 0x140054d00
-namespace ns_BGSPreviewTransform_CopyComponent_BaseFormComponent {
+namespace ns_BGSPreviewTransform_CopyComponent {
 // Does nothing (an empty override or callback).
-void BGSPreviewTransform_CopyComponent_BaseFormComponent()
+void BGSPreviewTransform_CopyComponent()
 {
 }
-}   // namespace ns_BGSPreviewTransform_CopyComponent_BaseFormComponent
+}   // namespace ns_BGSPreviewTransform_CopyComponent
 
 // @f4 0x140054d10
 namespace ns_BGSPreviewTransform_GetFormComponentType {
@@ -283,3 +283,27 @@ uint64_t BGSPreviewTransform_QTransform(const Object* object)
     return object->value;
 }
 }   // namespace ns_BGSPreviewTransform_QTransform
+
+// @f4 0x1429a2a00
+namespace ns_init_DefaultPreviewTransform {
+extern unsigned char DefaultPreviewTransform[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_DefaultPreviewTransform();
+
+void init_DefaultPreviewTransform()
+{
+    BGSDefaultObject_ctor(DefaultPreviewTransform, "DefaultPreviewTransform_DO", 7, "This transform is the one used for preview on all forms which do not have a hand tagged transform.");
+    atexit_atonexit(atexit_DefaultPreviewTransform);
+}
+}   // namespace ns_init_DefaultPreviewTransform
+
+// @f4 0x142b52960
+namespace ns_atexit_DefaultPreviewTransform {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char DefaultPreviewTransform;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_DefaultPreviewTransform() { BGSDefaultObject_dtor(&DefaultPreviewTransform); }
+}   // namespace ns_atexit_DefaultPreviewTransform

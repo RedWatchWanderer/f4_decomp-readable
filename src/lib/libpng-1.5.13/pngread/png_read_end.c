@@ -688,19 +688,19 @@ struct png_struct_def
 #define png_tIME PNG_CHUNK(116,  73,  77,  69)
 #define png_tRNS PNG_CHUNK(116,  82,  78,  83)
 #define png_zTXt PNG_CHUNK(122,  84,  88, 116)
-// png_read_chunk_header (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_chunk_header_2: the shared symbol map does not name it
-PNG_EXTERN png_uint_32 png_read_chunk_header_2 PNGARG((png_structp png_ptr));
+// png_read_chunk_header (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_read_chunk_header: the shared symbol map does not name it
+PNG_EXTERN png_uint_32 png_read_chunk_header PNGARG((png_structp png_ptr));
 PNG_EXTERN int png_crc_finish PNGARG((png_structp png_ptr, png_uint_32 skip));
 
 PNG_EXTERN void png_handle_IHDR PNGARG((png_structp png_ptr, png_infop info_ptr,
     png_uint_32 length));
 
-// png_handle_PLTE (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_handle_PLTE_2: the shared symbol map does not name it
-PNG_EXTERN void png_handle_PLTE_2 PNGARG((png_structp png_ptr, png_infop info_ptr,
+// png_handle_PLTE (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_handle_PLTE: the shared symbol map does not name it
+PNG_EXTERN void png_handle_PLTE PNGARG((png_structp png_ptr, png_infop info_ptr,
     png_uint_32 length));
 
-// png_handle_IEND (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_handle_IEND_2: the shared symbol map does not name it
-PNG_EXTERN void png_handle_IEND_2 PNGARG((png_structp png_ptr, png_infop info_ptr,
+// png_handle_IEND (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_handle_IEND: the shared symbol map does not name it
+PNG_EXTERN void png_handle_IEND PNGARG((png_structp png_ptr, png_infop info_ptr,
     png_uint_32 length));
 
 PNG_EXTERN void png_handle_bKGD PNGARG((png_structp png_ptr, png_infop info_ptr,
@@ -751,8 +751,8 @@ PNG_EXTERN void png_handle_tIME PNGARG((png_structp png_ptr, png_infop info_ptr,
 PNG_EXTERN void png_handle_tRNS PNGARG((png_structp png_ptr, png_infop info_ptr,
     png_uint_32 length));
 
-// png_handle_zTXt (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_handle_zTXt_2: the shared symbol map does not name it
-PNG_EXTERN void png_handle_zTXt_2 PNGARG((png_structp png_ptr, png_infop info_ptr,
+// png_handle_zTXt (src: libpng 1.5.13 pngpriv.h), declared and called through its placeholder png_handle_zTXt: the shared symbol map does not name it
+PNG_EXTERN void png_handle_zTXt PNGARG((png_structp png_ptr, png_infop info_ptr,
     png_uint_32 length));
 
 PNG_EXTERN void png_handle_unknown PNGARG((png_structp png_ptr,
@@ -788,14 +788,14 @@ png_read_end(png_structp png_ptr, png_infop info_ptr)
 
    do
    {
-      png_uint_32 length = png_read_chunk_header_2(png_ptr);
+      png_uint_32 length = png_read_chunk_header(png_ptr);
       png_uint_32 chunk_name = png_ptr->chunk_name;
 
       if (chunk_name == png_IHDR)
          png_handle_IHDR(png_ptr, info_ptr, length);
 
       else if (chunk_name == png_IEND)
-         png_handle_IEND_2(png_ptr, info_ptr, length);
+         png_handle_IEND(png_ptr, info_ptr, length);
 
 #ifdef PNG_HANDLE_AS_UNKNOWN_SUPPORTED
       else if (png_chunk_unknown_handling(png_ptr, chunk_name) !=
@@ -823,7 +823,7 @@ png_read_end(png_structp png_ptr, png_infop info_ptr)
          png_crc_finish(png_ptr, length);
       }
       else if (chunk_name == png_PLTE)
-         png_handle_PLTE_2(png_ptr, info_ptr, length);
+         png_handle_PLTE(png_ptr, info_ptr, length);
 
 #ifdef PNG_READ_bKGD_SUPPORTED
       else if (chunk_name == png_bKGD)
@@ -902,7 +902,7 @@ png_read_end(png_structp png_ptr, png_infop info_ptr)
 
 #ifdef PNG_READ_zTXt_SUPPORTED
       else if (chunk_name == png_zTXt)
-         png_handle_zTXt_2(png_ptr, info_ptr, length);
+         png_handle_zTXt(png_ptr, info_ptr, length);
 #endif
 
 #ifdef PNG_READ_iTXt_SUPPORTED

@@ -8,12 +8,12 @@
 #include <sspi.h>
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void bnet_impl_FixedVector_push_back_bnet_BNetErrorResult(void* log, void* error);
+void bnet_impl_FixedVector_push_back_BNetErrorResult(void* log, void* error);
 void bnet_impl_Mutex_lock(void* mutex);
 void bnet_impl_Mutex_unlock(void* mutex);
 
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-extern char string_2801[];
+extern char str_Secur32_dll_InitSecurityInterface_Functi[];
 
 namespace bnet { namespace _impl {
 
@@ -79,17 +79,17 @@ struct ModuleFree {
 class ModuleHandle : public std::_Ptr_base<HMODULE> {
 public:
     explicit ModuleHandle(HMODULE* apModule) { std_shared_ptr_HINSTANCE_Resetp_HINSTANCE(apModule); }
-    ModuleHandle(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator) { std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_void(apModule, akFree, akAllocator); }
+    ModuleHandle(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator) { std_shared_ptr_Resetp_ModuleDeleter(apModule, akFree, akAllocator); }
     ModuleHandle(ModuleHandle&& arOther) throw() : std::_Ptr_base<HMODULE>(std::move(arOther)) {}
     ~ModuleHandle() throw() { this->_Decref(); }
 
 private:
     void std_shared_ptr_HINSTANCE_Resetp_HINSTANCE(HMODULE* apModule);   // _Resetp
-    void std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_void(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator);   // _Resetp with deleter and allocator
+    void std_shared_ptr_Resetp_ModuleDeleter(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator);   // _Resetp with deleter and allocator
 };
 
 // Takes ownership of the module with a control block that holds the deleter and the allocator.
-void ModuleHandle::std_shared_ptr_Resetp_HINSTANCE_bnet_ModuleDeleter_bnet_impl_StdAllocator_void(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator)
+void ModuleHandle::std_shared_ptr_Resetp_ModuleDeleter(HMODULE* apModule, ModuleFree akFree, bnet::_impl::StdAllocator<HMODULE> akAllocator)
 {
     typedef std::_Ref_count_del_alloc<HMODULE, ModuleFree, bnet::_impl::StdAllocator<HMODULE> > Refd;
     bnet::_impl::StdAllocator<Refd> kAllocator = akAllocator;
@@ -121,7 +121,7 @@ ModuleHandle SecurityContext::LoadSecurityModule()
         ErrorInfo error(0x17000000000003, "Secur32.dll not found");
         {
             MutexLock lock(errorMutex);
-            bnet_impl_FixedVector_push_back_bnet_BNetErrorResult(errorLog, &error);
+            bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);
         }
         return ModuleHandle(static_cast<HMODULE*>(0));
     }
@@ -135,17 +135,17 @@ ModuleHandle SecurityContext::LoadSecurityModule()
         ErrorInfo error(0x17000000000003, "Secur32.dll InitSecurityInterface not found");
         {
             MutexLock lock(errorMutex);
-            bnet_impl_FixedVector_push_back_bnet_BNetErrorResult(errorLog, &error);
+            bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);
         }
         return ModuleHandle(static_cast<HMODULE*>(0));
     }
 
     PSecurityFunctionTableA table = init();
     if (!table) {
-        ErrorInfo error(0x17000000000003, string_2801);
+        ErrorInfo error(0x17000000000003, str_Secur32_dll_InitSecurityInterface_Functi);
         {
             MutexLock lock(errorMutex);
-            bnet_impl_FixedVector_push_back_bnet_BNetErrorResult(errorLog, &error);
+            bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);
         }
         return ModuleHandle(static_cast<HMODULE*>(0));
     }

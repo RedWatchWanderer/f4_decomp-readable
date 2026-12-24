@@ -1,11 +1,726 @@
 // Functions of Havok/behavior/behavior/attachment/hkbAttachmentManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include <cstdint>
-#include <windows.h>
 #include <stdint.h>
+#include <windows.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
 #include <emmintrin.h>
+
+// @f4 0x1418c6890
+namespace ns_hkbAttachmentManager_ctor {
+extern void* (__stdcall *imp_TlsGetValue)(unsigned long index);   // TlsGetValue import slot
+extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+class hkMemoryRouter
+{
+public:
+    static hkMemoryRouter& getInstance() { return *(hkMemoryRouter*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter); }
+    hkMemoryAllocator& heap() { return *m_heap; }
+    char pad00[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+class hkCriticalSection
+{
+public:
+    hkCriticalSection(int spinCount) throw();
+    static void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes); }
+    static void operator delete(void*) {}
+    char data[0x28];
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+
+    void addReference()
+    {
+        if (m_memSizeAndFlags)
+        {
+            long expected;
+            long updated;
+            do
+            {
+                expected = m_refAndSize;
+                updated = (((expected + 1) ^ expected) & 0xffff) ^ expected;
+            } while (_InterlockedCompareExchange(&m_refAndSize, updated, expected) != expected);
+        }
+    }
+
+    union
+    {
+        volatile long m_refAndSize;
+        struct
+        {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+    };
+};
+
+class hkbPhysicsInterface : public hkReferencedObject
+{
+public:
+    char pad[0x10];
+};
+
+class hkbAttachmentManager
+{
+public:
+    hkbAttachmentManager(hkbPhysicsInterface* physicsInterface);
+
+    void* m_data;                       // 0x00
+    int m_size;                         // 0x08
+    int m_capacityAndFlags;             // 0x0c
+    hkbPhysicsInterface* m_physicsInterface;   // 0x10
+    hkCriticalSection* m_criticalSection;      // 0x18
+};
+
+// src: PC_PDB_2019 0x1418c6890
+hkbAttachmentManager::hkbAttachmentManager(hkbPhysicsInterface* physicsInterface)
+{
+    m_data = 0;
+    m_size = 0;
+    m_capacityAndFlags = 0x80000000;
+    if (physicsInterface)
+        physicsInterface->addReference();
+    m_physicsInterface = physicsInterface;
+    m_criticalSection = new hkCriticalSection(0);
+}
+}   // namespace ns_hkbAttachmentManager_ctor
+
+// @f4 0x1418c6930
+namespace ns_hkbAttachmentManager_dtor {
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+
+void hkbAttachmentManager_detach(void* owner, int mode, bool present);
+
+class TlsAllocator {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void Free(void* block, uint32_t size);
+};
+
+class GlobalAllocator {
+public:
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void Free(void* block, uint32_t size);
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc[];
+
+struct TlsData {
+    uint8_t pad0[0x58];
+    TlsAllocator* allocator;
+};
+
+union TokenState {
+    long value;
+    struct Parts {
+        uint16_t count;
+        uint16_t flag;
+    } parts;
+};
+
+struct Token {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void release();
+    TokenState state;
+};
+
+struct hkbAttachmentManager {
+    void** data;
+    uint32_t size;
+    uint32_t capacity;
+    Token* token;
+    CRITICAL_SECTION* criticalSection;
+
+    ~hkbAttachmentManager();
+};
+
+// src: PC_PDB_2019 0x1418c6930
+hkbAttachmentManager::~hkbAttachmentManager()
+{
+    for (int index = (int)size - 1; index >= 0; --index) {
+        hkbAttachmentManager_detach(this, 0, data[index] != 0);
+    }
+
+    CRITICAL_SECTION* critical = criticalSection;
+    if (critical != 0) {
+        DeleteCriticalSection(critical);
+        TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        tls->allocator->Free(critical, 0x28);
+    }
+
+    Token* tok = token;
+    if (tok != 0) {
+        if (tok->state.parts.flag != 0) {
+            long current;
+            long next;
+            do {
+                current = tok->state.value;
+                next = current ^ (((current - 1) ^ current) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&tok->state.value, next, current) != current);
+            if ((uint16_t)next == 0)
+                tok->release();
+        }
+    }
+    (&token)[0] = 0;
+
+    int cap = (int)capacity;
+    (&size)[0] = 0;
+    if (cap >= 0)
+        reinterpret_cast<GlobalAllocator*>(hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 8);
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkbAttachmentManager_dtor
+
+// @f4 0x1418c6b40
+namespace ns_hkbAttachmentManager_detach {
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
+
+struct hkbRefCounted {
+  void **methods;
+  union {
+    volatile long count;
+    struct {
+      unsigned short refs, allocationFlags;
+    };
+  };
+  __forceinline void Release() {
+    if (!allocationFlags)
+      return;
+    long expected;
+    long updated;
+    do {
+      expected = count;
+      updated = expected ^ (((expected - 1) ^ expected) & 0xffff);
+    } while (_InterlockedCompareExchange(&count, updated, expected) != expected);
+    if ((updated & 0xffff) == 0) {
+      typedef void (*Destroy)(hkbRefCounted *);
+      reinterpret_cast<Destroy>(methods[3])(this);
+    }
+  }
+};
+class hkbAttachmentSetup;
+struct hkbAttachmentInstance {
+  hkbAttachmentSetup *m_setup;
+};
+extern void *hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentInstance *self, unsigned int flags);
+class hkbPhysicsInterface;
+class hkbAttachmentManager {
+public:
+  unsigned int detach(hkbAttachmentInstance *attachment, bool deleteAttachment);
+  hkArray<hkbAttachmentInstance *> m_attachments;
+  hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
+  void *m_criticalSection;
+
+private:
+  void removeConstraint(hkbAttachmentInstance *attachment);
+};
+
+// src: PC_PDB_2019 0x1418c6b40
+unsigned int hkbAttachmentManager::detach(hkbAttachmentInstance *attachment, bool deleteAttachment) {
+  EnterCriticalSection(m_criticalSection);
+  int index = m_attachments.indexOf(attachment);
+  if (index >= 0) {
+    removeConstraint(attachment);
+    m_attachments.removeAtAndCopy(index);
+    reinterpret_cast<hkbRefCounted *>(attachment->m_setup)->Release();
+  }
+  if (deleteAttachment && attachment) {
+    hkbAttachmentInstance_scalar_deleting_dtor(attachment, 1);
+  }
+  LeaveCriticalSection(m_criticalSection);
+  return index >= 0;
+}
+}   // namespace ns_hkbAttachmentManager_detach
+
+// @f4 0x1418c6e70
+namespace ns_hkbAttachmentManager_update {
+// src: PC_PDB_2019 0x1418c6e70
+// hkbAttachmentManager::update: advance every attachment and drive the physics side of it.
+
+template <typename T>
+struct hkArray
+{
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+};
+
+template <typename ENUM, typename STORAGE>
+struct hkEnum
+{
+    STORAGE m_storage;
+
+    operator ENUM() const { return static_cast<ENUM>(m_storage); }
+};
+
+struct hkbAttachmentSetup
+{
+    enum AttachmentType
+    {
+        ATTACHMENT_TYPE_KEYFRAME_RIGID_BODY = 0,
+        ATTACHMENT_TYPE_BALL_SOCKET_CONSTRAINT = 1,
+        ATTACHMENT_TYPE_RAGDOLL_CONSTRAINT = 2,
+        ATTACHMENT_TYPE_SET_WORLD_FROM_MODEL = 3,
+        ATTACHMENT_TYPE_NONE = 4
+    };
+
+    char m_header[0x2c];
+    hkEnum<AttachmentType, signed char> m_attachmentType;
+};
+
+struct hkbAttachmentInstance
+{
+    hkbAttachmentSetup* m_setup;
+    char m_handles[0x60];
+    float m_timeElapsed;
+};
+
+struct hkbSceneCharacters;
+struct hkbPhysicsInterface;
+struct hkCriticalSection;
+
+class hkbAttachmentManager
+{
+public:
+    void update(float timestep, hkbSceneCharacters& sceneCharacters, bool fixup);
+
+private:
+    void updateKeyframeRigidBody(float timestep, hkbAttachmentInstance* attachment, hkbSceneCharacters& sceneCharacters);
+    void updateSetWorldFromModel(float timestep, hkbAttachmentInstance* attachment, hkbSceneCharacters& sceneCharacters, bool fixup);
+
+    hkArray<hkbAttachmentInstance*> m_attachments;
+    hkbPhysicsInterface* m_physicsInterface;
+    hkCriticalSection* m_criticalSection;
+};
+
+void hkbAttachmentManager::update(float timestep, hkbSceneCharacters& sceneCharacters, bool fixup)
+{
+    const int numAttachments = m_attachments.getSize();
+    for (int i = 0; i < numAttachments; i++)
+    {
+        hkbAttachmentInstance* attachment = m_attachments[i];
+
+        if (!fixup)
+        {
+            attachment->m_timeElapsed += timestep;
+        }
+
+        switch (attachment->m_setup->m_attachmentType)
+        {
+        case hkbAttachmentSetup::ATTACHMENT_TYPE_KEYFRAME_RIGID_BODY:
+            if (timestep > 0.0f && !fixup)
+            {
+                updateKeyframeRigidBody(timestep, attachment, sceneCharacters);
+            }
+            break;
+        case hkbAttachmentSetup::ATTACHMENT_TYPE_SET_WORLD_FROM_MODEL:
+            if (timestep > 0.0f || fixup)
+            {
+                updateSetWorldFromModel(timestep, attachment, sceneCharacters, fixup);
+            }
+            break;
+        }
+    }
+}
+}   // namespace ns_hkbAttachmentManager_update
+
+// @f4 0x1418c6f50
+namespace ns_hkbAttachmentManager_setPhysicsInterface {
+typedef uint16_t hkUint16;
+typedef uint32_t hkUint32;
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
+
+    // The low 16 bits are the reference count; objects without a memory size are not counted.
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline void addReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+        }
+    }
+
+    __forceinline void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+            if ((newValue & 0xffff) == 0)
+            {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    mutable hkUint32 m_memSizeAndRefCount;
+};
+
+template<typename T>
+class hkRefPtr
+{
+public:
+    __forceinline void operator=(T* e)
+    {
+        if (e)
+        {
+            e->addReference();
+        }
+        if (m_pntr)
+        {
+            m_pntr->removeReference();
+        }
+        m_pntr = e;
+    }
+
+    T* m_pntr;
+};
+
+class hkbPhysicsInterface : public hkReferencedObject
+{
+};
+
+class hkbAttachmentManager : public hkReferencedObject
+{
+public:
+    void setPhysicsInterface(hkbPhysicsInterface* physicsInterface);
+
+
+    hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
+};
+
+// src: PC_PDB_2019 0x1418c6f50
+void hkbAttachmentManager::setPhysicsInterface(hkbPhysicsInterface* physicsInterface)
+{
+    m_physicsInterface = physicsInterface;
+}
+}   // namespace ns_hkbAttachmentManager_setPhysicsInterface
+
+// @f4 0x1418c7090
+namespace ns_hkbAttachmentManager_updateKeyframeRigidBody {
+// src: PDB facts (Mathisto, PC_PDB_2019 dev build) via Geiger-1 hklayout
+// target: ?updateKeyframeRigidBody@hkbAttachmentManager@@AEAAXMPEAUhkbAttachmentInstance@@AEAUhkbSceneCharacters@@@Z
+// unit:   -Zi -W4 -WX- -Ox -Ob1 -Oi -Ot -GF -Gm- -MD -GS- -fp:fast -Zc:wchar_t -Zc:forScope -GR -YuBehavior/Behavior/hkbBehavior.h -Gd -TP
+// source: Havok/Behavior/Behavior/Attachment/hkbAttachmentManager.cpp (submit form: comments, line map and layout checks left out; full header: hklayout.h)
+template<class T0> class hkBitFieldBase;
+template<class T0> struct hkBitFieldStorage;
+template<class T0, class T1> class hkCachedHashMap;
+template<class T0> class hkQueue;
+template<class T0, class T1> class hkStorageStringMap;
+template<class T0, class T1> class hkStringMap;
+struct _LIST_ENTRY;
+struct _RTL_CRITICAL_SECTION;
+struct _RTL_CRITICAL_SECTION_DEBUG;
+class hkBitField;
+class hkCriticalSection;
+class hkLocalFrame;
+class hkPseudoRandomGenerator;
+struct hkStringMapOperations;
+class hkaBoneAttachment;
+class hkaMirroredSkeleton;
+class hkaRaycastInterface;
+class hkaSkeleton;
+class hkaSkeletonMapper;
+class hkbAnimationBindingSet;
+class hkbAnimationBindingWithTriggers;
+class hkbAssetBundle;
+class hkbAssetLoader;
+struct hkbAttachmentInstance;
+class hkbAttachmentManager;
+class hkbAttachmentSetup;
+struct hkbAttachmentTargets;
+class hkbBehaviorGraph;
+class hkbBehaviorGraphData;
+class hkbBindable;
+class hkbCharacter;
+class hkbCharacterController;
+class hkbCharacterControllerDriver;
+class hkbCharacterData;
+class hkbCharacterSetup;
+class hkbContext;
+class hkbDockingDriver;
+class hkbDockingTarget;
+class hkbEvent;
+class hkbEventBase;
+class hkbEventPayload;
+class hkbEventQueue;
+class hkbFootIkDriver;
+class hkbGenerateNodesJob;
+class hkbGenerator;
+class hkbGeneratorOutput;
+class hkbGeneratorPartitionInfo;
+class hkbGeneratorSyncInfo;
+class hkbHandIkDriver;
+class hkbHandle;
+class hkbNode;
+struct hkbNodeInfo;
+struct hkbNodePartitionInfo;
+class hkbPhysicsInterface;
+class hkbPhysicsUtils;
+class hkbProjectAssetManager;
+class hkbProjectData;
+class hkbProjectStringData;
+class hkbRagdollController;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+struct hkbSceneCharacters;
+class hkbSceneModifier;
+class hkbScriptAssetLoader;
+class hkbSharedEventQueue;
+class hkbSpatialQueryInterface;
+class hkbStateListener;
+class hkbStateMachine;
+class hkbSymbolIdMap;
+class hkbSymbolLinker;
+class hkbTransitionEffect;
+class hkbUnloadedAnimationListener;
+class hkbVariableBindingSet;
+class hkbVariableValueSet;
+class hkbWorld;
+struct hkbWorldEnums;
+struct hkbWorldFromModelModeData;
+class hkbWorldListener;
+enum hkbNodeType {};
+class hkbAttachmentManager
+{
+public:
+private:
+	void updateKeyframeRigidBody(float timestep, hkbAttachmentInstance * attachment, hkbSceneCharacters & sceneCharacters);
+public:
+	hkArray<hkbAttachmentInstance *,hkContainerHeapAllocator> m_attachments;
+	hkRefPtr<hkbPhysicsInterface> m_physicsInterface;
+	hkCriticalSection* m_criticalSection;
+};
+class hkbHandle : public hkReferencedObject
+{
+public:
+	void getWorldFromHandleTransform(hkbPhysicsInterface * physicsInterface, hkTransformf & worldFromHandle, hkPointerMap<hkbCharacter *,hkbGeneratorOutput *,hkContainerHeapAllocator> const * characterOutputs) const;
+	const hkLocalFrame* m_frame;
+	hkRefPtr<hkReferencedObject> m_rigidBody;
+	hkbCharacter* m_character;
+	short m_animationBoneIndex;
+};
+struct hkbAttachmentTargets
+{
+	hkbHandle m_attacherHandle;
+	hkbHandle m_attacheeHandle;
+};
+struct hkbAttachmentInstance
+{
+	hkbAttachmentSetup* m_setup;
+	hkbAttachmentTargets m_targets;
+	float m_timeAttached;
+	hkRefPtr<hkReferencedObject> m_constraint;
+};
+class hkbAttachmentSetup : public hkReferencedObject
+{
+public:
+	enum AttachmentType {};
+	float m_blendInTime;
+	float m_moveAttacherFraction;
+	float m_gain;
+	float m_extrapolationTimeStep;
+	float m_fixUpGain;
+	float m_maxLinearDistance;
+	float m_maxAngularDistance;
+	hkEnum<hkbAttachmentSetup::AttachmentType,signed char> m_attachmentType;
+};
+class hkLocalFrame : public hkReferencedObject
+{
+public:
+	void getTransformToRoot(hkTransformf & transform) const;
+};
+class hkbCharacter : public hkReferencedObject
+{
+public:
+	hkArray<hkbCharacter *,hkContainerHeapAllocator> m_nearbyCharacters;
+	unsigned __int64 m_userData;
+	short m_currentLod;
+	short m_numTracksInLod;
+	hkbGeneratorOutput* m_generatorOutput;
+	hkStringPtr m_name;
+	hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
+	hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
+	hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;
+	hkRefPtr<hkbFootIkDriver> m_footIkDriver;
+	hkRefPtr<hkbHandIkDriver> m_handIkDriver;
+	hkRefPtr<hkbDockingDriver> m_dockingDriver;
+	hkRefPtr<hkReferencedObject> m_aiControlDriver;
+	hkRefPtr<hkbCharacterSetup> m_setup;
+	hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
+	hkRefPtr<hkbProjectData> m_projectData;
+	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
+	hkbSpatialQueryInterface* m_spatialQueryInterface;
+	hkbWorld* m_world;
+	hkArray<hkaBoneAttachment *,hkContainerHeapAllocator> m_boneAttachments;
+	hkbEventQueue* m_eventQueue;
+	void* m_characterLuaState;
+	hkbProjectAssetManager* m_assetManager;
+	int m_capabilities;
+	int m_effectiveCapabilities;
+};
+class hkaRaycastInterface
+{
+public:
+	virtual ~hkaRaycastInterface();
+};
+class hkbSpatialQueryInterface : public hkaRaycastInterface
+{
+public:
+};
+class hkRootLevelContainer;
+class hkbCharacterController;
+struct hkbCharacterControllerSetup;
+struct hkbCharacterControllerInstanceSetup;
+class hkbRagdollController;
+struct hkbRagdollControllerSetup;
+struct hkbRagdollControllerInstanceSetup;
+class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
+{
+public:
+    virtual hkbRagdollInterface* createRagdollInterface(const hkbCharacterSetup* setup, const hkRootLevelContainer& container) const = 0;
+    virtual hkbCharacterController* createCharacterController(const hkbCharacterControllerSetup& setup, const hkbCharacterControllerInstanceSetup& instanceSetup) const = 0;
+    virtual hkbRagdollController* createRagdollController(const hkbRagdollControllerSetup& setup, const hkbRagdollControllerInstanceSetup& instanceSetup) const = 0;
+    virtual hkBool isRigidBodyInWorld(hkReferencedObject* rigidBody) const = 0;
+    virtual hkBool isCollisionEnabled(unsigned int filterInfoA, unsigned int filterInfoB) const = 0;
+    virtual void getGravity(hkVector4f& gravity) const = 0;
+    virtual void step(float timestep) = 0;
+    virtual void endFrame() = 0;
+    virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject* rigidBody, hkVector4f& centerOfMass) const = 0;
+    virtual void setRigidBodyTransformImpl(hkReferencedObject* rigidBody, const hkQsTransformf& transform) const = 0;
+    virtual void getRigidBodyTransformImpl(hkReferencedObject* rigidBody, hkQsTransformf& transform) const = 0;
+};
+class hkbGeneratorOutput
+{
+public:
+	struct Tracks;
+	hkbGeneratorOutput::Tracks* m_tracks;
+	bool m_deleteTracks;
+};
+class hkbCharacterSetup : public hkReferencedObject
+{
+public:
+	hkArray<hkRefPtr<hkaSkeletonMapper const >,hkContainerHeapAllocator> m_retargetingSkeletonMappers;
+	hkRefPtr<hkaSkeleton const > m_animationSkeleton;
+	hkRefPtr<hkaSkeletonMapper const > m_ragdollToAnimationSkeletonMapper;
+	hkRefPtr<hkaSkeletonMapper const > m_animationToRagdollSkeletonMapper;
+	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
+	hkRefPtr<hkbCharacterData> m_data;
+	hkRefPtr<hkaSkeleton const > m_unscaledAnimationSkeleton;
+	hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton;
+	hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
+	hkCriticalSection* m_criticalSection;
+};
+struct hkbSceneCharacters
+{
+	struct SceneCharacterInfo;
+	hkPointerMap<hkbCharacter *,hkbGeneratorOutput *,hkContainerHeapAllocator> m_characterOutputs;
+	hkArray<hkbSceneCharacters::SceneCharacterInfo *,hkContainerHeapAllocator> m_characterInfos;
+	bool m_isPhysicsUpdated;
+};
+class hkbPhysicsUtils
+{
+public:
+	static void applyHardKeyFrame(hkbPhysicsInterface * physicsInterface, hkVector4f const & nextPosition, hkQuaternionf const & nextOrientation, float invDeltaTime, hkReferencedObject * rigidBody);
+};
+// Drives a keyframed attachee body toward the attacher's frame, blending in over the setup's blend-in time.
+void hkbAttachmentManager::updateKeyframeRigidBody(float timestep, hkbAttachmentInstance * attachment, hkbSceneCharacters & sceneCharacters)
+{
+    hkbAttachmentSetup* setup = attachment->m_setup;
+    hkbAttachmentTargets& targets = attachment->m_targets;
+    if ((targets.m_attacherHandle.m_rigidBody.val() || targets.m_attacherHandle.m_character) &&
+        targets.m_attacheeHandle.m_rigidBody.val() && m_physicsInterface.val())
+    {
+        hkTransformf worldFromAttacherFrame;
+        targets.m_attacherHandle.getWorldFromHandleTransform(m_physicsInterface.val(), worldFromAttacherFrame, &sceneCharacters.m_characterOutputs);
+
+        hkReferencedObject* attacheeBody = targets.m_attacheeHandle.m_rigidBody.val();
+        const hkLocalFrame* attacheeFrame = targets.m_attacheeHandle.m_frame;
+        hkVector4f pos;
+        hkQuaternionf goalRot;
+        if (attacheeFrame)
+        {
+            hkTransformf bodyFromAttacheeFrame;
+            attacheeFrame->getTransformToRoot(bodyFromAttacheeFrame);
+            hkTransformf worldFromBody;
+            worldFromBody.setMulMulInverse(worldFromAttacherFrame, bodyFromAttacheeFrame);
+            pos = worldFromBody.getTranslation();
+            goalRot.set(worldFromBody.getRotation());
+        }
+        else
+        {
+            pos = worldFromAttacherFrame.getTranslation();
+            goalRot.set(worldFromAttacherFrame.getRotation());
+        }
+
+        hkVector4f nextPos;
+        hkQuaternionf nextRot;
+        if (!(setup->m_blendInTime >= attachment->m_timeAttached))
+        {
+            nextPos = pos;
+            nextRot = goalRot;
+        }
+        else
+        {
+            hkQsTransformf transform;
+            m_physicsInterface.val()->getRigidBodyTransformImpl(attacheeBody, transform);
+            const float t = hkMath::min2(1.0f, timestep / (setup->m_blendInTime - attachment->m_timeAttached));
+            nextPos.setMul(hkSimdFloat32(1.0f - t), transform.m_translation);
+            nextPos.addMul(hkSimdFloat32(t), pos);
+            nextRot.setSlerp(transform.m_rotation, goalRot, hkSimdFloat32(t));
+        }
+        hkbPhysicsUtils::applyHardKeyFrame(m_physicsInterface.val(), nextPos, nextRot, 1.0f / timestep, attacheeBody);
+    }
+}
+}   // namespace ns_hkbAttachmentManager_updateKeyframeRigidBody
 
 // @f4 0x1418c8180
 namespace ns_hkbAttachmentManager_addConstraint {
@@ -781,7 +1496,7 @@ template void hkArrayBase<hkbAttachmentInstance*>::_pushBack(hkMemoryAllocator& 
 }   // namespace ns_hkArrayBase_hkbAttachmentInstance_pushBack
 
 // @f4 0x1418c8ce0
-namespace ns_hkArray_clearAndDeallocate_hkbAttachmentManager {
+namespace ns_hkArray_clearAndDeallocate_hkbAttachmentInstance {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418c8ce0)
 
 struct hkMemoryAllocator {
@@ -816,7 +1531,7 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkbAttachmentManager
+}   // namespace ns_hkArray_clearAndDeallocate_hkbAttachmentInstance
 
 // @f4 0x1418c8dc0
 namespace ns_hkArray_hkbAttachmentInstance_hkContainerHeapAllocator_pushBack {

@@ -164,10 +164,10 @@ class ProcessLists
 public:
     void AddTempEffect(SummonPlacementEffect* apEffect);
 };
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 Actor* MagicTarget_GetTargetAsActor(MagicTarget* apTarget);   // MagicTarget::GetTargetAsActor
 
-extern const NiPoint3 NiPoint3_ZERO_2;   // all-zero point
+extern const NiPoint3 NiPoint3_ZERO;   // all-zero point
 extern SettingT<GameSettingCollection> fSummonDistanceCheckThreshold;
 
 // src: PC_PDB_2019 (ActiveEffect: the reference effect controller at 0x10, the target at 0x58)
@@ -211,11 +211,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -242,7 +242,7 @@ void SummonCreatureEffect::Start()
             if (!bfound)
             {
                 NiPoint3& rlocation = AppearLocation;
-                if (rlocation.x == NiPoint3_ZERO_2.x && rlocation.y == NiPoint3_ZERO_2.y && rlocation.z == NiPoint3_ZERO_2.z)
+                if (rlocation.x == NiPoint3_ZERO.x && rlocation.y == NiPoint3_ZERO.y && rlocation.z == NiPoint3_ZERO.z)
                 {
                     if (!GetBestSummonLocation(sptarget, rlocation))
                         rlocation = sptarget->data.Location;
@@ -270,7 +270,7 @@ void SummonCreatureEffect::Start()
             spSummonVisual = pMemory ? new (pMemory) SummonPlacementEffect(AppearLocation, kController) : 0;
             if (spSummonVisual)
             {
-                BSTSingletonSDMBase_pinstanceS_15->AddTempEffect(spSummonVisual);
+                BSTSingletonSDMBase_pinstanceS_ProcessLists->AddTempEffect(spSummonVisual);
                 spSummonVisual->StartPlacement();
             }
         }

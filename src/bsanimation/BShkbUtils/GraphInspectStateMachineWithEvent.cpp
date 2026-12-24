@@ -260,7 +260,7 @@ private:
 };
 
 // `anonymous namespace'::GetInformationFromTransitionInfoHelper
-extern "C" bool GetInformationFromTransitionInfoHelper_BShkbUtils(hkbStateMachine& stateMachine, const hkbBehaviorGraph& rootBehavior, const hkbBehaviorGraph* behavior, const hkbStateMachine::TransitionInfo* transition, BShkbUtils::StateMachineActivated& activated);
+extern "C" bool GetInformationFromTransitionInfoHelper(hkbStateMachine& stateMachine, const hkbBehaviorGraph& rootBehavior, const hkbBehaviorGraph* behavior, const hkbStateMachine::TransitionInfo* transition, BShkbUtils::StateMachineActivated& activated);
 
 namespace
 {
@@ -322,7 +322,7 @@ namespace
                     transition = &arStateMachine.m_states[info.m_transitionInfoReference.m_fromStateIndex]->m_transitions->m_transitions[info.m_transitionInfoReference.m_transitionIndex];
                 }
 
-                if (transition != nullptr && GetInformationFromTransitionInfoHelper_BShkbUtils(arStateMachine, *rootBehavior, arContext.m_behavior, transition, transitionData))
+                if (transition != nullptr && GetInformationFromTransitionInfoHelper(arStateMachine, *rootBehavior, arContext.m_behavior, transition, transitionData))
                 {
                     new (arActivatedA.Reserve()) BShkbUtils::StateMachineActivated(transitionData);
                     found = true;

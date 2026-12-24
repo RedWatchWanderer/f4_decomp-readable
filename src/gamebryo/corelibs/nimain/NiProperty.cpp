@@ -5,6 +5,10 @@
 #include "MemoryManager.h"
 #include <string.h>
 #include <new>
+#include <windows.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
 
 // @f4 0x141baaee0
 namespace ns_NiProperty_CopyMembers {
@@ -107,3 +111,18 @@ extern "C" void NiProperty_Update(List* self, void* arg)
     }
 }
 }   // namespace ns_NiProperty_Update
+
+// @f4 0x142aeefa0
+namespace ns_init_NiProperty_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiProperty_ms_RTTI;
+extern TypeInfo NiObjectNET_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiProperty type by name.  src: STRING "NiProperty"
+void init_NiProperty_ms_RTTI()
+{
+    NiRTTI_ctor(&NiProperty_ms_RTTI, "NiProperty", &NiObjectNET_ms_RTTI);
+}
+}   // namespace ns_init_NiProperty_ms_RTTI

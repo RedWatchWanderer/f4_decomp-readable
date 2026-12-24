@@ -7,7 +7,7 @@
 // @f4 0x141f78270
 namespace ns_hclConstraintSet_ctor_hclConstraintSetType {
 extern "C" void* hclConstraintSet_vftable;
-extern "C" const char string_410[];
+extern "C" const char str_Unnamed[];
 extern "C" void hkStringPtr_ctor_char(void* self, const char* name);
 
 struct hclConstraintSet_141f78270 {
@@ -22,7 +22,7 @@ extern "C" hclConstraintSet_141f78270* hclConstraintSet_ctor_hclConstraintSetTyp
 {
     self->unk08 = 0xFFFF0001;
     self->vtable = &hclConstraintSet_vftable;
-    hkStringPtr_ctor_char(reinterpret_cast<uint8_t*>(self) + 0x10, string_410);
+    hkStringPtr_ctor_char(reinterpret_cast<uint8_t*>(self) + 0x10, str_Unnamed);
     self->unk18 = value;
     return self;
 }

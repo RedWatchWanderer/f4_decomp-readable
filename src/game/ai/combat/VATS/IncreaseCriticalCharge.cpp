@@ -203,7 +203,7 @@ namespace SendHUDMessage
     void ShowVATSCritBarFilledAnimation();
 }
 
-void IncreaseCriticalCharge_float_bool(float afReward, bool abFillCrit);  // `anonymous namespace'::IncreaseCriticalCharge(float, bool)
+void IncreaseCriticalCharge_float(float afReward, bool abFillCrit);  // `anonymous namespace'::IncreaseCriticalCharge(float, bool)
 
 extern PlayerCharacter* pPlayer_2;  // the player
 
@@ -225,7 +225,7 @@ namespace
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModVATSCriticalFillChance, pPlayer_2, &weapon, &pPlayer_2, &ffillCrit);
         float foldCharge = pPlayer_2->fVATSCriticalCharge;
         uint32_t uiOldCount = pPlayer_2->uiVATSCriticalCount;
-        IncreaseCriticalCharge_float_bool(freward, ffillCrit > 0.0f);
+        IncreaseCriticalCharge_float(freward, ffillCrit > 0.0f);
         if (ffillCrit > 0.0f && (pPlayer_2->fVATSCriticalCharge > foldCharge || pPlayer_2->uiVATSCriticalCount > uiOldCount))
             SendHUDMessage::ShowVATSCritBarFilledAnimation();
     }

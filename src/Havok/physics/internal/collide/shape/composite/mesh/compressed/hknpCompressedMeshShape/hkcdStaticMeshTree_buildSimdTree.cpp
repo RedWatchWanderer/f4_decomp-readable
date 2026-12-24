@@ -7,7 +7,7 @@ extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int_11_11_decod
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskZ;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskY;
 extern const __m128i hkcdStaticMeshTreeBase_VertexCODEC_unsigned_int64_21_21_decode_maskX;
-extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer;
+extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 
 namespace hkcdDynamicTree {
 template <class Index> struct CodecRaw {
@@ -270,7 +270,7 @@ template <class Config, class DataRun> struct hkcdStaticMeshTree : hkcdStaticMes
       m_nodeSectionIndex = -1;
       m_sharedParms.offset = mesh->m_domain.m_min;
       m_sharedParms.scale.setSub(mesh->m_domain.m_max, mesh->m_domain.m_min);
-      m_sharedParms.scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer);
+      m_sharedParms.scale.mul(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
     }
     __forceinline void setSection(int sectionIndex) {
       if (sectionIndex != m_sectionIndex || m_nodeSectionIndex != sectionIndex) {

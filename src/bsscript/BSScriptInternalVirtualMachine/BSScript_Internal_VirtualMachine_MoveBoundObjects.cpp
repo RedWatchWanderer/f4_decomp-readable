@@ -65,7 +65,7 @@ inline void operator delete(void* apPtr)
 // src: PC_PDB_2019 0x142734110 (function name, parameters and the locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
 
-extern unsigned int BSTScatterTableKernel_deadbeef_413;
+extern unsigned int BSTScatterTableKernel_deadbeef_TargetList;
 
 namespace BSCRC32
 {
@@ -256,7 +256,7 @@ public:
     static void NoOpFunctor(const KeyType& aKey, const ValueType& aValue);
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_413))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_TargetList))
     {
     }
 

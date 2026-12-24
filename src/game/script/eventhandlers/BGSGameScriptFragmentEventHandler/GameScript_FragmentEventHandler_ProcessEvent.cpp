@@ -3,7 +3,7 @@
 #include <functional>
 #include <memory>
 #include <new>
-extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 class TESObjectREFR;
 namespace REFREventCallbacks {
@@ -22,20 +22,20 @@ enum BSEventNotifyControl { kContinue };
 class TESQuest;
 extern unsigned short TESQuestStage_usInvalidStageIndexC;
 extern BSFixedString OnMenuItemRunEventC;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 enum MEM_CONTEXT { kScript = 18 };
 class AutoMemContext {
   MEM_CONTEXT iOldMemContext;
 
 public:
   AutoMemContext(MEM_CONTEXT ctx, bool, const char *, int)
-      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS_2)) {
-    etMemContextS_2 = ctx;
+      : iOldMemContext(static_cast<MEM_CONTEXT>(etMemContextS)) {
+    etMemContextS = ctx;
   }
-  ~AutoMemContext() { etMemContextS_2 = iOldMemContext; }
+  ~AutoMemContext() { etMemContextS = iOldMemContext; }
 };
 class ScrapHeap;
-extern void *ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap *, size_t, size_t);
+extern void *ScrapHeap_Allocate(ScrapHeap *, size_t, size_t);
 struct FunctionMethods;
 struct FunctionBody {
   FunctionMethods *methods;
@@ -44,7 +44,7 @@ struct FunctionMethods {
   void *callMethods[4];
   void (*Delete)(FunctionBody *, bool);
 };
-extern FunctionMethods std_Func_impl_vftable_67, std_Func_impl_vftable_66;
+extern FunctionMethods std_Func_impl_vftable_lambda_099db766, std_Func_impl_vftable_lambda_44d85ecd;
 class GameVM;
 namespace GameScript {
 class FragmentEventHandler;
@@ -69,7 +69,7 @@ public:
   BSTThreadScrapSTLAllocator(const BSTThreadScrapSTLAllocator<U> &) {}
   ~BSTThreadScrapSTLAllocator() {}
   T *allocate(size_t n) {
-    return static_cast<T *>(ScrapHeap_Allocate_u_int64_u_int64(
+    return static_cast<T *>(ScrapHeap_Allocate(
         MemoryManager::Instance().GetThreadScrapHeap(), n * sizeof(T), 8));
   }
   void deallocate(T *, size_t);
@@ -88,10 +88,10 @@ public:
 struct EventArguments;
 struct QuestSetter;
 static inline FunctionMethods *tableOf(const EventArguments &) {
-  return &std_Func_impl_vftable_67;
+  return &std_Func_impl_vftable_lambda_099db766;
 }
 static inline FunctionMethods *tableOf(const Captures &) {
-  return &std_Func_impl_vftable_66;
+  return &std_Func_impl_vftable_lambda_44d85ecd;
 }
 template <class F> struct BoundFunction {
   union {
@@ -200,8 +200,8 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
     BSTEventSource<TerminalMenuItemRunEvent> *) throw() {
   AutoMemContext current(kScript, true, 0, 0);
   BSFixedString objName, funcName;
-  BSFixedString_ctor_void(&objName);
-  BSFixedString_ctor_void(&funcName);
+  BSFixedString_ctor(&objName);
+  BSFixedString_ctor(&funcName);
   rFragmentSystem.GetTerminalMenuItemFragment(
       aEvt.uiTerminalFormID, aEvt.usMenuItemID, objName, funcName);
   {

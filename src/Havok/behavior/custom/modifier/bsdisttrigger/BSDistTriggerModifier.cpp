@@ -8,7 +8,7 @@
 #include <type_traits>
 
 // @f4 0x141f664a0
-namespace ns_BSDistTriggerModifier_ctor_void {
+namespace ns_BSDistTriggerModifier_ctor {
 // src: RTTI (BSDistTriggerModifier : hkbModifier : hkbNode) and Havok's class shape. Constructor: the node part for
 // node type 0x6b, modifier enabled, zero target position and distances, an empty event (id -1), and bit 0 of the
 // node flags at +0x30 set.
@@ -38,17 +38,17 @@ public:
 };
 
 // src: Havok (hkVector4)
-struct hkVector4141f664a0
+struct LocalHkVector4
 {
-    hkVector4141f664a0() { m_quad = _mm_setzero_ps(); }
+    LocalHkVector4() { m_quad = _mm_setzero_ps(); }
 
     __m128 m_quad;
 };
 
 // src: Havok (hkbEventProperty)
-struct hkbEventProperty141f664a0
+struct LocalHkbEventProperty
 {
-    hkbEventProperty141f664a0() : m_id(-1), m_payload(0) {}
+    LocalHkbEventProperty() : m_id(-1), m_payload(0) {}
 
     int32_t m_id;        // 00
     void* m_payload;     // 08
@@ -61,16 +61,16 @@ public:
     BSDistTriggerModifier();
     virtual ~BSDistTriggerModifier();
 
-    hkVector4141f664a0 targetPosition;            // 60
+    LocalHkVector4 targetPosition;            // 60
     uint64_t distances;                           // 70
-    hkbEventProperty141f664a0 triggerEvent;       // 78
+    LocalHkbEventProperty triggerEvent;       // 78
 };
 
 BSDistTriggerModifier::BSDistTriggerModifier() : hkbModifier(0x6b), distances(0)
 {
     flags |= 1;
 }
-}   // namespace ns_BSDistTriggerModifier_ctor_void
+}   // namespace ns_BSDistTriggerModifier_ctor
 
 // @f4 0x141f664f0
 namespace ns_BSDistTriggerModifier_ctor_hkFinishLoadedObjectFlag {
@@ -138,7 +138,7 @@ bool BSDistTriggerModifier_isValid(const BSDistTriggerModifier*)
 namespace ns_BSDistTriggerModifier_cloneNode {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSDistTriggerModifier_ctor_BSDistTriggerModifier(void* mem, void* arg);
+extern "C" void* BSDistTriggerModifier_ctor(void* mem, void* arg);
 
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
@@ -155,7 +155,7 @@ struct hkMemoryRouter {
 void* AllocAndConstruct(void* arg) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* mem = router->m_heap->blockAlloc(0x90);
-    return mem ? BSDistTriggerModifier_ctor_BSDistTriggerModifier(mem, arg) : 0;
+    return mem ? BSDistTriggerModifier_ctor(mem, arg) : 0;
 }
 }   // namespace ns_BSDistTriggerModifier_cloneNode
 

@@ -173,7 +173,7 @@ struct PlayerPointer {
     Actor* pPlayer;   // 0x0
 };
 extern PlayerPointer pPlayer_2;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern SettingT<INISettingCollection> bDisableAutoVanityMode_G;
 
 class PlayerCamera : public TESCamera {
@@ -251,7 +251,7 @@ void PlayerCamera::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 
     if (spCurrentState && spCurrentState == CameraStatesA[3]) {
-        BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::kVATS);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kVATS);
     }
 
     if (IsInThirdPerson()) {

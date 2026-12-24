@@ -4,20 +4,20 @@
 
 // @f4 0x14260b1f0
 namespace ns_bnet_EventLog_CollectErrorRequest_ctor {
-extern const char string_1553[];          // "error"
-extern const char string_2808[];          // "product_id"
-extern const char string_2809[];          // "application/json"
-extern const unsigned char string_2[]; // request options handed to the HTTP request base // CollectErrorRequest vftable
+extern const char str_error[];          // "error"
+extern const char str_product_id[];          // "product_id"
+extern const char str_application_json[];          // "application/json"
+extern const unsigned char str_empty[]; // request options handed to the HTTP request base // CollectErrorRequest vftable
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);        // deallocator
 
 void bnet_BaseHttpRequest_AddBNETKey(void* request);
 void bnet_BaseHttpRequest_AddContentType(void* request, const char* contentType);
 void bnet_impl_JsonBuilder_ObjectEnd(void* writer);
-void bnet_impl_JsonBuilder_ObjectBegin_void(void* writer);
+void bnet_impl_JsonBuilder_ObjectBegin(void* writer);
 void bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(void* writer, const char* key, unsigned __int64 value);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void* writer, const char* key, const char* value);
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(void* body, const char* text, unsigned __int64 length);
+void bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(void* body, const char* text, unsigned __int64 length);
 
 namespace bnet_std
 {
@@ -83,7 +83,7 @@ struct FixedString : FixedStringBase<Char, Capacity>
     void Set(const FixedStringBase<char, 4016>& text)
     {
         const char* characters = text.c_str();
-        bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(this, characters, bnet_impl_StringUtil_CodePointLength_char(characters) + 1);
+        bnet_impl_FixedWString_2000_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(this, characters, bnet_impl_StringUtil_CodePointLength_char(characters) + 1);
     }
 
     ~FixedString()
@@ -153,17 +153,17 @@ public:
 CollectErrorRequest::CollectErrorRequest(GlobalInfo& globalInfo, unsigned __int64 productId,
                                          char* platform, char* error,
                                          Callback<bnet_std::void_t, HttpResponseInfo>& callback)
-    : HttpRequest(14, &globalInfo, string_2, 1, &callback, false)
+    : HttpRequest(14, &globalInfo, str_empty, 1, &callback, false)
 {
 
 
     bnet_BaseHttpRequest_AddBNETKey(this);
-    bnet_BaseHttpRequest_AddContentType(this, string_2809);
+    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
 
-    bnet_impl_JsonBuilder_ObjectBegin_void(&writer);
+    bnet_impl_JsonBuilder_ObjectBegin(&writer);
     if (productId)
-        bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(&writer, string_2808, productId);
-    bnet_impl_JsonBuilder_AddKeyValue_char(&writer, string_1553, error);
+        bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(&writer, str_product_id, productId);
+    bnet_impl_JsonBuilder_AddKeyValue_char(&writer, str_error, error);
     bnet_impl_JsonBuilder_ObjectEnd(&writer);
 
     requestBody.Set(_impl::bnet_EventLog_CollectErrorRequest_BuildUrl(

@@ -21,8 +21,8 @@ enum MEM_CONTEXT
 // Sets the thread's memory context for the scope and restores it on exit.
 struct MemoryContextScope
 {
-    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS_2) { etMemContextS_2 = c; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t c) : uiPrevious(etMemContextS) { etMemContextS = c; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 
@@ -65,12 +65,12 @@ public:
     void* pData;
 };
 
-extern BSFixedString sOnContainerChangedEventC_BGSGameScriptInventoryEventHandler; // sOnContainerChangedEventC
-extern BSFixedString sOnItemAddedEventC_BGSGameScriptInventoryEventHandler; // sOnItemAddedEventC
-extern BSFixedString sOnItemRemovedEventC_BGSGameScriptInventoryEventHandler; // sOnItemRemovedEventC
+extern BSFixedString sOnContainerChangedEventC; // sOnContainerChangedEventC
+extern BSFixedString sOnItemAddedEventC; // sOnItemAddedEventC
+extern BSFixedString sOnItemRemovedEventC; // sOnItemRemovedEventC
 
-extern void* std_Func_impl_vftable_83; // container-changed args functor vtable
-extern void* std_Func_impl_vftable_85; // item-filter functor vtable
+extern void* std_Func_impl_vftable_lambda_3786e970; // container-changed args functor vtable
+extern void* std_Func_impl_vftable_lambda_fde5815b; // item-filter functor vtable
 
 template <class T, class BlockAllocator>
 class BSTArray : protected BlockAllocator, public BSTArrayBase
@@ -212,7 +212,7 @@ struct Closure2
     TESObjectREFR*& pitemReference;
 };
 
-// Q14: functor matching the item-argument lambda bound via std::bind before calling std_Func_class_Do_alloc_BGSGameScriptInventoryEventHandler.
+// Q14: functor matching the item-argument lambda bound via std::bind before calling std_Func_class_Do_alloc_TESObjectREFR.
 struct ItemArgsFunctor
 {
     ItemArgsFunctor(GameScript::InventoryEventHandler* apThis, TESForm* const& arBaseObj, const TESContainerChangedEvent& arEvt, TESObjectREFR*& arItemRef)
@@ -277,7 +277,7 @@ struct Lambda1Impl
 {
     template <class C>
     Lambda1Impl(C&& arC, const BSTThreadScrapSTLAllocator<Lambda1Impl>& aAl = BSTThreadScrapSTLAllocator<Lambda1Impl>())
-        : vftable(&std_Func_impl_vftable_83)
+        : vftable(&std_Func_impl_vftable_lambda_3786e970)
         , kC(std::forward<C>(arC))
         , myAl(aAl)
     {}
@@ -292,7 +292,7 @@ struct Lambda2Impl
 {
     template <class C>
     Lambda2Impl(C&& arC, const BSTThreadScrapSTLAllocator<Lambda2Impl>& aAl = BSTThreadScrapSTLAllocator<Lambda2Impl>())
-        : vftable(&std_Func_impl_vftable_85)
+        : vftable(&std_Func_impl_vftable_lambda_fde5815b)
         , kC(std::forward<C>(arC))
         , myAl(aAl)
     {}
@@ -314,7 +314,7 @@ struct BoundArgsLambda
 };
 
 // std::_Func_class<bool, BSScrapArray<BSScript::Variable>&>::_Do_alloc<..., std::_Bind<...>, BSTThreadScrapSTLAllocator<void>>
-void std_Func_class_Do_alloc_BGSGameScriptInventoryEventHandler(void* apFunc, const BoundArgsLambda* apBound, BSTThreadScrapSTLAllocator<void> aAlloc);
+void std_Func_class_Do_alloc_TESObjectREFR(void* apFunc, const BoundArgsLambda* apBound, BSTThreadScrapSTLAllocator<void> aAlloc);
 
 template <class T>
 class BSTThreadScrapFunction
@@ -361,7 +361,7 @@ public:
     template <class Fx>
     BSTThreadScrapFunction(Fx aBound, int)
     {
-        std_Func_class_Do_alloc_BGSGameScriptInventoryEventHandler(this, reinterpret_cast<const BoundArgsLambda*>(&aBound), BSTThreadScrapSTLAllocator<void>());
+        std_Func_class_Do_alloc_TESObjectREFR(this, reinterpret_cast<const BoundArgsLambda*>(&aBound), BSTThreadScrapSTLAllocator<void>());
     }
 
     ~BSTThreadScrapFunction()
@@ -539,7 +539,7 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         // Q14: named locals keep kArgs destroyed before kFilter.
         BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
         BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(kContainerArgs);
-        pVM->SendEvent(uiNewHandle, sOnContainerChangedEventC_BGSGameScriptInventoryEventHandler, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+        pVM->SendEvent(uiNewHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
     }
 
     if (uiReferenceHandle != rHandlePolicy.EmptyHandle())
@@ -548,13 +548,13 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         {
             BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
             BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(kContainerArgs);
-            rGameVM.SendEventToRelated(uiReferenceHandle, sOnContainerChangedEventC_BGSGameScriptInventoryEventHandler, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+            rGameVM.SendEventToRelated(uiReferenceHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
         }
         else
         {
             BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
             BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(kContainerArgs);
-            rGameVM.SendEventToObjectAndRelated(uiReferenceHandle, sOnContainerChangedEventC_BGSGameScriptInventoryEventHandler, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+            rGameVM.SendEventToObjectAndRelated(uiReferenceHandle, sOnContainerChangedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
         }
     }
 
@@ -567,7 +567,7 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         unsigned __int64 uiOldHandle = rHandlePolicy.GetHandleForObject(poldContainer->cFormType, poldContainer);
         BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter(kItemFilter);
         BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(std::bind(kItemArgs, std::placeholders::_1, pnewContainer), 0);
-        rGameVM.SendEventToObjectAndRelated(uiOldHandle, sOnItemRemovedEventC_BGSGameScriptInventoryEventHandler, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+        rGameVM.SendEventToObjectAndRelated(uiOldHandle, sOnItemRemovedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
     }
 
     if (pnewContainer)
@@ -575,7 +575,7 @@ BSEventNotifyControl GameScript::InventoryEventHandler::ProcessEvent(const TESCo
         unsigned __int64 uiNewContHandle = rHandlePolicy.GetHandleForObject(pnewContainer->cFormType, pnewContainer);
         BSTThreadScrapFunction<bool __cdecl(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter(kItemFilter2);
         BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable>&)> kArgs(std::bind(kItemArgs, std::placeholders::_1, poldContainer), 0);
-        rGameVM.SendEventToObjectAndRelated(uiNewContHandle, sOnItemAddedEventC_BGSGameScriptInventoryEventHandler, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
+        rGameVM.SendEventToObjectAndRelated(uiNewContHandle, sOnItemAddedEventC, kArgs, kFilter, BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>());
     }
 
     return kContinue;

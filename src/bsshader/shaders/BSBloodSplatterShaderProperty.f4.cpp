@@ -7,8 +7,8 @@
 // @f4 0x1428325e0
 namespace ns_BSBloodSplatterShaderProperty_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-extern __declspec(thread) unsigned etMemContextS_2;
-struct TagScope{unsigned old;TagScope(unsigned tag):old(etMemContextS_2){etMemContextS_2=tag;}~TagScope(){etMemContextS_2=old;}};
+extern __declspec(thread) unsigned etMemContextS;
+struct TagScope{unsigned old;TagScope(unsigned tag):old(etMemContextS){etMemContextS=tag;}~TagScope(){etMemContextS=old;}};
 struct Clone;
 struct __declspec(novtable) Base_BSShaderProperty_ctor {virtual void slot0();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Base_BSShaderProperty_ctor() throw();};
 struct BSBloodSplatterShaderProperty:Base_BSShaderProperty_ctor{void* field70;void* field78;void* field80;unsigned field88;void* field90;BSBloodSplatterShaderProperty() throw():field70(0),field78(0),field80(0),field88(0),field90(0){}void CopyMembers(BSBloodSplatterShaderProperty*,Clone*);BSBloodSplatterShaderProperty* CreateClone(Clone*);};

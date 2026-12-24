@@ -65,7 +65,7 @@ void NiBlendPoint3Interpolator_RegisterStreamables(void)
 namespace ns_NiBlendPoint3Interpolator_SaveBinary {
 extern "C" {
     void NiBlendInterpolator_SaveBinary(void* param1, void* param2);
-    void NiPoint3_SaveBinary_NiStream(void* param1, void* param2);
+    void NiPoint3_SaveBinary(void* param1, void* param2);
 }
 
 void NiBlendPoint3Interpolator_SaveBinary(void* param_rcx, void* param_rdx) {
@@ -77,17 +77,17 @@ void NiBlendPoint3Interpolator_SaveBinary(void* param_rcx, void* param_rdx) {
     void* arg_rcx = (uint8_t*)rbx + 0x48;
     void* arg_rdx = rdi;
 
-    NiPoint3_SaveBinary_NiStream(arg_rcx, arg_rdx);
+    NiPoint3_SaveBinary(arg_rcx, arg_rdx);
 }
 }   // namespace ns_NiBlendPoint3Interpolator_SaveBinary
 
 // @f4 0x141c32640
-namespace ns_NiBlendPoint3Interpolator_ctor_bool_float_u_char {
-class NiBlendInterpolator_ctor_bool_float_u_char_
+namespace ns_NiBlendPoint3Interpolator_ctor_bool {
+class NiBlendInterpolator_ctor_bool_
 {
 public:
-    NiBlendInterpolator_ctor_bool_float_u_char_() throw();
-    virtual ~NiBlendInterpolator_ctor_bool_float_u_char_() throw();
+    NiBlendInterpolator_ctor_bool_() throw();
+    virtual ~NiBlendInterpolator_ctor_bool_() throw();
 
     char pad08[0x48 - 8];
 };
@@ -101,7 +101,7 @@ struct NiPoint3
 
 extern NiPoint3 NiInterpolator_INVALID_POINT3;  // NiPoint3::INVALID_POINT
 
-class NiBlendPoint3Interpolator : public NiBlendInterpolator_ctor_bool_float_u_char_
+class NiBlendPoint3Interpolator : public NiBlendInterpolator_ctor_bool_
 {
 public:
     NiBlendPoint3Interpolator() throw();
@@ -115,10 +115,10 @@ NiBlendPoint3Interpolator::NiBlendPoint3Interpolator() throw()
     : m_kPoint3Value(NiInterpolator_INVALID_POINT3), m_bValidValue(false)
 {
 }
-}   // namespace ns_NiBlendPoint3Interpolator_ctor_bool_float_u_char
+}   // namespace ns_NiBlendPoint3Interpolator_ctor_bool
 
 // @f4 0x141c326a0
-namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiPoint3 {
+namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3 {
 class NiObjectNET;
 struct NiPoint3;
 
@@ -151,7 +151,7 @@ bool Update(NiBlendPoint3InterpolatorUpdateView* interpolator, float time, NiObj
     interpolator->lastTime = time;
     return result;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiBlendPoint3Interpolator_Update_NiPoint3
 
 // @f4 0x141c32720
 namespace ns_NiBlendPoint3Interpolator_IsPoint3ValueSupported {
@@ -164,7 +164,7 @@ bool NiBlendPoint3Interpolator_IsPoint3ValueSupported(const NiBlendPoint3Interpo
 }   // namespace ns_NiBlendPoint3Interpolator_IsPoint3ValueSupported
 
 // @f4 0x141c32730
-namespace ns_NiBlendPoint3Interpolator_ctor_void {
+namespace ns_NiBlendPoint3Interpolator_ctor {
 // src: PC_PDB_2019 0x141c32730 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
@@ -202,7 +202,7 @@ NiBlendPoint3Interpolator::NiBlendPoint3Interpolator()
     : NiBlendInterpolator(), m_kPoint3Value(NiInterpolator_INVALID_POINT3), m_bValidValue(false)
 {
 }
-}   // namespace ns_NiBlendPoint3Interpolator_ctor_void
+}   // namespace ns_NiBlendPoint3Interpolator_ctor
 
 // @f4 0x141c32790
 namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType {
@@ -327,59 +327,59 @@ const NiRTTI* NiBlendPoint3Interpolator::GetRTTI() const
 }   // namespace ns_NiBlendPoint3Interpolator_GetRTTI
 
 // @f4 0x141c32b10
-namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiBlendPoint3Interpolator_Update {
+void NiInterpolator_Update();
 
-void NiBlendPoint3Interpolator_Update_float_NiObjectNET_float(void)
+void NiBlendPoint3Interpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiBlendPoint3Interpolator_Update
 
 // @f4 0x141c32b20
-namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiBlendPoint3Interpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiBlendPoint3Interpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiBlendPoint3Interpolator_Update_NiColorA
 
 // @f4 0x141c32b30
-namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiQuatTransform {
-void NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+namespace ns_NiBlendPoint3Interpolator_Update_NiQuatTransform {
+void NiInterpolator_Update_NiQuatTransform();
 
-void NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiQuatTransform(void)
+void NiBlendPoint3Interpolator_Update_NiQuatTransform(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuatTransform();
+    NiInterpolator_Update_NiQuatTransform();
     return;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiQuatTransform
+}   // namespace ns_NiBlendPoint3Interpolator_Update_NiQuatTransform
 
 // @f4 0x141c32b40
-namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiBlendPoint3Interpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiBlendPoint3Interpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiBlendPoint3Interpolator_Update_NiQuaternion
 
 // @f4 0x141c32b50
-namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiBlendPoint3Interpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiBlendPoint3Interpolator_Update_float_NiObjectNET_bool(void)
+void NiBlendPoint3Interpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiBlendPoint3Interpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiBlendPoint3Interpolator_Update_bool
 
 // @f4 0x142af14e0
 namespace ns_init_NiBlendPoint3Interpolator_ms_RTTI {

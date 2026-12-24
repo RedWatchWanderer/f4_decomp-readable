@@ -36,7 +36,7 @@ HttpRequest::~HttpRequest() {
 namespace ns_bnet_UsernameValidationRequest_GetAdditionalInfo {
 // The text returned for the special message kind.
 // src: string in the executable ("Possible causes:")
-extern "C" char string_2927[];
+extern "C" char str_Possible_causes_Invalid_or_missing_X_Cli_3[];
 
 // Looks up the message text of a child object.
 // src: reasoned name
@@ -61,7 +61,7 @@ struct MessageOwner {
 char* MessageOwner_GetText(MessageOwner* self, int32_t kind)
 {
     if (kind == 0x191)
-        return string_2927;
+        return str_Possible_causes_Invalid_or_missing_X_Cli_3;
 
     ChildText* child = self->child;
     if (child != NULL) {

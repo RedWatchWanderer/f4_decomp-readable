@@ -1,5 +1,7 @@
 // Functions of bsshader/shaders/BSEffectShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <DirectXMath.h>
+#include <math.h>
 #include <string.h>
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -8,16 +10,16 @@
 // @f4 0x142885410
 namespace ns_BSEffectShader_ctor {
 extern "C" void BSShader_ctor(void* self, const char* name);
-extern "C" void* BSEffectShader_vftable;
-extern "C" void* BSEffectShader_vftable_2;
+extern "C" void* BSEffectShader_vftable_NiRefObject;
+extern "C" void* BSEffectShader_vftable_BSReloadShaderI;
 extern "C" void* BSEffectShader_pInstance;
 
 extern "C" void* BSEffectShader_ctor(void* self)
 {
     BSShader_ctor(self, "Effect");
-    *reinterpret_cast<void**>(self) = &BSEffectShader_vftable;
+    *reinterpret_cast<void**>(self) = &BSEffectShader_vftable_NiRefObject;
     *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x18) = 0;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = &BSEffectShader_vftable_2;
+    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x10) = &BSEffectShader_vftable_BSReloadShaderI;
     BSEffectShader_pInstance = self;
     return self;
 }
@@ -141,6 +143,501 @@ void ClearBoundRendererResource()
 }
 }   // namespace ns_BSEffectShader_RestoreMaterial
 
+// @f4 0x142887ca0
+namespace ns_BSEffectShader_RestoreGeometry {
+struct RenderPassState {
+    unsigned int dirty;
+    unsigned char renderBindings[0xa4];
+    unsigned int depthMode;
+    unsigned int stencilMode;
+    unsigned int stencilState;
+    unsigned int stencilReference;
+    unsigned int rasterState;
+    unsigned int cullMode;
+    unsigned int depthBias;
+    unsigned int rasterOptions;
+    unsigned int blendMode;
+    unsigned int blendOptions;
+    unsigned int writeMode;
+};
+
+struct RenderPassContext {
+    unsigned char contextData[0x1b70];
+    RenderPassState state;
+};
+
+extern __declspec(thread) RenderPassContext* BSGraphics_pCurContext;
+extern RenderPassContext* BSGraphics_pDefaultContext;
+
+inline RenderPassState& CurrentPassState()
+{
+    return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
+}
+
+struct BSEffectShader {
+    unsigned char propertyData[0x118];
+    unsigned int flags;
+};
+
+struct PassMaterial {
+    unsigned char materialData[0x30];
+    unsigned __int64 flags;
+};
+
+struct RenderPassInfo {
+    unsigned char passData[0x10];
+    PassMaterial* material;
+    unsigned char geometryData[0x34];
+    unsigned char type;
+};
+
+void BSEffectShader_RestoreGeometry(const BSEffectShader* shader, const RenderPassInfo* pass)
+{
+    const PassMaterial* material = pass->material;
+    if (((material->flags & (1ULL << 32)) <= 0) && pass->type != 3) {
+        RenderPassState& depth = CurrentPassState();
+        if (depth.depthMode != 3) {
+            depth.dirty |= 4;
+            depth.depthMode = 3;
+        }
+    }
+    if (((material->flags & (1ULL << 31)) <= 0)) {
+        RenderPassState& depth = CurrentPassState();
+        if (depth.depthMode != 3) {
+            depth.dirty |= 4;
+            depth.depthMode = 3;
+        }
+    }
+    if ((material->flags & (1ULL << 48)) > 0) {
+        RenderPassState& raster = CurrentPassState();
+        if (raster.rasterState != 0) {
+            raster.dirty |= 8;
+            raster.rasterState = 0;
+        }
+    }
+    if (shader->flags & (1u << 9)) {
+        RenderPassState& blend = CurrentPassState();
+        if (blend.blendMode != 0) {
+            blend.dirty |= 16;
+            blend.blendMode = 0;
+        }
+        RenderPassState& raster = CurrentPassState();
+        if (raster.depthBias != 0) {
+            raster.dirty |= 8;
+            raster.depthBias = 0;
+        }
+        RenderPassState& depth = CurrentPassState();
+        if (depth.depthMode != 3) {
+            depth.dirty |= 4;
+            depth.depthMode = 3;
+        }
+    }
+    if ((pass->material->flags & (1ULL << 45)) > 0) {
+        RenderPassState& raster = CurrentPassState();
+        if (raster.depthBias != 0) {
+            raster.dirty |= 8;
+            raster.depthBias = 0;
+        }
+        RenderPassState& blend = CurrentPassState();
+        if (blend.blendMode != 0) {
+            blend.dirty |= 16;
+            blend.blendMode = 0;
+        }
+    }
+    if (shader->flags & (1u << 30)) {
+        RenderPassState& blend = CurrentPassState();
+        if (blend.blendMode != 0) {
+            blend.dirty |= 16;
+            blend.blendMode = 0;
+        }
+    }
+    if (shader->flags & (3u << 24)) {
+        RenderPassState& blend = CurrentPassState();
+        if (blend.blendMode != 0) {
+            blend.dirty |= 16;
+            blend.blendMode = 0;
+        }
+        RenderPassState& raster = CurrentPassState();
+        if (raster.cullMode != 1) {
+            raster.dirty |= 8;
+            raster.cullMode = 1;
+        }
+    }
+}
+}   // namespace ns_BSEffectShader_RestoreGeometry
+
+// @f4 0x142887f70
+namespace ns_BSEffectShader_SetupGeometryMembrane {
+extern float BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+
+// Private stand-ins until include/ has the types; layouts from the game's
+// own accesses in this function and the PDB records.
+
+struct PixelConstantIndices
+{
+    uint8_t pad00[0x58];
+    uint8_t constantOffsets[4];
+};
+
+struct VertexConstantIndices
+{
+    uint8_t pad00[0x68];
+    uint8_t constantOffsets[12];
+};
+
+extern PixelConstantIndices* BSShader_pCurrentPixelShader;
+extern VertexConstantIndices* BSShader_pCurrentVertexShader;
+
+struct RendererTexture
+{
+    void* pResource;
+    uint8_t pad08[0x34];
+    uint8_t ucMinLod;
+};
+
+struct FormHolder
+{
+    uint8_t pad00[0x38];
+    RendererTexture* pRendererTexture;
+};
+
+struct RenderState
+{
+    uint32_t uiStateUpdateFlags;
+    uint8_t pad04[0x10];
+    uint32_t uiPSTextureDirtyBits;
+    uint32_t uiPSSamplerDirtyBits;
+    uint8_t pad1C[0x8C];
+    uint32_t setting0A8;
+    uint8_t padAC[0x10];
+    uint32_t setting0BC;
+    uint32_t setting0C0;
+    uint32_t unknown0C4;
+    uint32_t eAlphaBlendMode;
+    uint8_t padCC[0x294];
+    uint32_t ePSTextureAddressMode[16];
+    uint32_t ePSTextureFilterMode[16];
+    void* pPSTexture[16];
+    uint32_t uiPSTextureMinLodMode[16];
+    uint8_t pad4A0[0x218];
+    uint32_t value6B8;
+};
+
+struct RenderContext
+{
+    uint8_t pad00[0x1B70];
+    RenderState state;
+};
+
+extern RenderContext* BSGraphics_pDefaultContext;
+extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
+
+static RenderState* QRenderState()
+{
+    RenderContext* context = BSGraphics_pCurContext;
+    if (!context)
+        return &BSGraphics_pDefaultContext->state;
+    return &context->state;
+}
+
+// Stand-in for the renderer's pixel shader texture setter.
+static void SetPSTexture(unsigned int auiSlot, RendererTexture* apTexture)
+{
+    void* resource = apTexture ? apTexture->pResource : 0;
+    RenderState* state = QRenderState();
+    if (state->pPSTexture[auiSlot] != resource) {
+        state->uiPSTextureDirtyBits |= 1 << auiSlot;
+        state->pPSTexture[auiSlot] = resource;
+        if (apTexture) {
+            uint32_t minLod = apTexture->ucMinLod;
+            if (state->uiPSTextureMinLodMode[auiSlot] != minLod) {
+                state->uiPSTextureMinLodMode[auiSlot] = minLod;
+                state->uiPSSamplerDirtyBits |= 1 << auiSlot;
+            }
+        }
+    }
+}
+
+// Stand-in for the renderer's texture address mode setter.
+static void SetPSTextureAddressMode(unsigned int auiSlot, uint32_t aeMode)
+{
+    RenderState* state = QRenderState();
+    if (state->ePSTextureAddressMode[auiSlot] != aeMode) {
+        state->uiPSSamplerDirtyBits |= 1 << auiSlot;
+        state->ePSTextureAddressMode[auiSlot] = aeMode;
+    }
+}
+
+// Stand-in for the renderer's texture filter mode setter.
+static void SetPSTextureFilterMode(unsigned int auiSlot, uint32_t aeMode)
+{
+    RenderState* state = QRenderState();
+    if (state->ePSTextureFilterMode[auiSlot] != aeMode) {
+        state->uiPSSamplerDirtyBits |= 1 << auiSlot;
+        state->ePSTextureFilterMode[auiSlot] = aeMode;
+    }
+}
+
+// Stand-in for the renderer's alpha blend mode setter.
+static void SetAlphaBlendMode(uint32_t aeMode)
+{
+    RenderState* state = QRenderState();
+    if (state->eAlphaBlendMode != aeMode) {
+        state->eAlphaBlendMode = aeMode;
+        state->uiStateUpdateFlags |= 0x10;
+    }
+}
+
+class NiColorA
+{
+public:
+    float r;
+    float g;
+    float b;
+    float a;
+
+    NiColorA operator*(float afScalar) const
+    {
+        NiColorA result = *this;
+        result.r *= afScalar;
+        result.g *= afScalar;
+        result.b *= afScalar;
+        result.a *= afScalar;
+        return result;
+    }
+};
+
+// Converts an sRGB/gamma color to linear space, preserving alpha.
+static NiColorA LinearizeColor(const NiColorA& arColor)
+{
+    NiColorA result;
+    result.r = powf(arColor.r, 2.2f);
+    result.g = powf(arColor.g, 2.2f);
+    result.b = powf(arColor.b, 2.2f);
+    result.a = arColor.a;
+    return result;
+}
+
+struct BSEffectShaderData
+{
+    void* pNodeFilterFunction;
+    uint64_t unk08;
+    FormHolder* spBaseTexture;
+    FormHolder* spPaletteTexture;
+    FormHolder* spBlockOutTexture;
+    uint32_t eTextureClampMode;
+    NiColorA FillColor;
+    NiColorA RimColor;
+    float fBaseFillScale;
+    float fBaseFillAlpha;
+    float fBaseRimAlpha;
+    float fUOffset;
+    float fVOffset;
+    float fUScale;
+    float fVScale;
+    float fEdgeExponent;
+    float fBoundDiameter;
+    uint32_t eSrcBlendMode;
+    uint32_t eDestBlendMode;
+    uint32_t eZTestFunc;
+    uint8_t ucAlphaTestRef;
+};
+
+struct BSFadeNode
+{
+    uint8_t pad00[0xB8];
+    float value0B8;
+    float value0BC;
+};
+
+class BSShaderProperty
+{
+public:
+    uint8_t pad00[0x28];
+    float fAlpha;
+    int iLastRenderPassState;
+    unsigned __int64 ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    BSFadeNode* pFadeNode;
+    BSEffectShaderData* pEffectData;
+    void* pMaterial;
+    unsigned int uiLastAccumTime;
+    float fLODFade;
+    uint64_t ClearRenderPassesLock;
+};
+
+class NiAlphaProperty
+{
+public:
+    uint8_t pad00[0x28];
+    uint16_t m_uFlags;
+    uint8_t m_ucAlphaTestRef;
+    uint8_t pad2B[5];
+};
+
+namespace BSGraphics
+{
+    class ConstantGroup
+    {
+    public:
+        void* pBuffer;
+        float* pData;
+        bool DataIsCpuWorkBuffer;
+        uint8_t pad11[7];
+    };
+}
+
+// Constant group accessor: an unused constant maps to a scratch buffer.
+template <class T>
+T& PixelConstant(BSGraphics::ConstantGroup* apGroup, unsigned int auiIndex)
+{
+    uint8_t offset = BSShader_pCurrentPixelShader->constantOffsets[auiIndex];
+    if (offset != 0xff)
+        return *reinterpret_cast<T*>(apGroup->pData + offset);
+    return *reinterpret_cast<T*>(&BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
+}
+
+class BSShaderAccumulator
+{
+public:
+    uint8_t pad00[0x570];
+    __m128 unknown570;
+};
+
+// Returns the current BSShaderAccumulator.
+BSShaderAccumulator* BSShaderManager_GetCurrentAccumulator();
+
+class BSEffectShader
+{
+public:
+    void SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XMMATRIX& aWorld, DirectX::XMMATRIX& aInvworld, NiAlphaProperty* apAlpha, BSGraphics::ConstantGroup* apVertexGroup, BSGraphics::ConstantGroup* apPixelGroup);
+
+    uint8_t pad00[0x118];
+    unsigned int uiCurrentTechniqueID;
+    unsigned int uiCurrentDecl;
+};
+
+// src: PC_PDB_2019 0x142887f70
+void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XMMATRIX& aWorld, DirectX::XMMATRIX& aInvworld, NiAlphaProperty* apAlpha, BSGraphics::ConstantGroup* apVertexGroup, BSGraphics::ConstantGroup* apPixelGroup)
+{
+    BSEffectShaderData* data = apProp->pEffectData;
+
+    NiColorA* __restrict color = &PixelConstant<NiColorA>(apPixelGroup, 0);
+    float* __restrict extra = &PixelConstant<float>(apPixelGroup, 3);
+    extra[0] = data->fEdgeExponent;
+
+    if (uiCurrentTechniqueID & 0x2000) {
+        *color = LinearizeColor(data->FillColor);
+        extra[2] = data->fBaseFillScale;
+    } else {
+        float scale = data->fBaseFillScale;
+        *color = LinearizeColor(data->FillColor) * scale;
+    }
+
+    NiColorA* __restrict rimColor = &PixelConstant<NiColorA>(apPixelGroup, 2);
+    *rimColor = LinearizeColor(data->RimColor);
+
+    uint8_t worldOffset = BSShader_pCurrentVertexShader->constantOffsets[1];
+    if (worldOffset != 0xff) {
+        DirectX::XMMATRIX& world = *reinterpret_cast<DirectX::XMMATRIX*>(apVertexGroup->pData + worldOffset);
+        world = DirectX::XMMatrixTranspose(aWorld);
+    }
+
+    uint8_t texCoordOffset = BSShader_pCurrentVertexShader->constantOffsets[8];
+    if (texCoordOffset != 0xff) {
+        float* __restrict texCoord = apVertexGroup->pData + texCoordOffset;
+        texCoord[0] = data->fUOffset;
+        texCoord[1] = data->fVOffset;
+        texCoord[2] = data->fUScale;
+        texCoord[3] = data->fVScale;
+    }
+
+    uint8_t eyeOffset = BSShader_pCurrentVertexShader->constantOffsets[4];
+    if (eyeOffset != 0xff) {
+        DirectX::XMVECTOR& eye = *reinterpret_cast<DirectX::XMVECTOR*>(apVertexGroup->pData + eyeOffset);
+        eye = DirectX::XMVector3TransformCoord(BSShaderManager_GetCurrentAccumulator()->unknown570, aInvworld);
+    }
+
+    uint8_t fadeOffset = BSShader_pCurrentVertexShader->constantOffsets[10];
+    if (fadeOffset != 0xff) {
+        float* vertex = apVertexGroup->pData + fadeOffset;
+        BSFadeNode* fade = apProp->pFadeNode;
+        float fadeEnd = fade->value0BC;
+        vertex[0] = fade->value0B8 - fadeEnd;
+        vertex[1] = fadeEnd * 2.0f;
+        RenderState* state = QRenderState();
+        *reinterpret_cast<uint32_t*>(&vertex[2]) = state->value6B8;
+    }
+
+    SetPSTexture(0, data->spBaseTexture ? data->spBaseTexture->pRendererTexture : 0);
+    SetPSTextureAddressMode(0, 3);
+
+    if ((uiCurrentTechniqueID & 0x2000) || (uiCurrentTechniqueID & 0x4000)) {
+        SetPSTexture(4, data->spPaletteTexture ? data->spPaletteTexture->pRendererTexture : 0);
+        SetPSTextureAddressMode(4, 0);
+        SetPSTextureFilterMode(4, 1);
+    }
+
+    if (BSShader_pCurrentPixelShader->constantOffsets[1] != 0xff) {
+        float* alpha = apPixelGroup->pData + BSShader_pCurrentPixelShader->constantOffsets[1];
+        if (uiCurrentTechniqueID & 0x20000) {
+            if (apAlpha) {
+                float value = static_cast<float>(apAlpha->m_ucAlphaTestRef) * (1.0f / 255.0f) + 0.00392152928f;
+                if (apAlpha->m_ucAlphaTestRef == 4)
+                    value += (1.0f / 255.0f);
+                alpha[0] = value;
+            }
+        } else {
+            alpha[0] = 1.0f;
+        }
+        if (data->spBlockOutTexture) {
+            alpha[1] = static_cast<float>(data->ucAlphaTestRef) * (1.0f / 255.0f) + 0.00392152928f;
+            SetPSTexture(0, data->spBlockOutTexture ? data->spBlockOutTexture->pRendererTexture : 0);
+            SetPSTextureAddressMode(0, 3);
+        } else {
+            alpha[1] = 1.0f;
+        }
+    }
+
+    if (data->spBlockOutTexture) {
+        SetPSTexture(0, data->spBlockOutTexture->pRendererTexture);
+        SetPSTextureAddressMode(0, 3);
+    }
+
+    if (data->eSrcBlendMode == 6 && data->eDestBlendMode == 7)
+        SetAlphaBlendMode(1);
+    else if (data->eSrcBlendMode == 6 && data->eDestBlendMode == 0)
+        SetAlphaBlendMode(2);
+    else if (data->eSrcBlendMode == 4 && data->eDestBlendMode == 1)
+        SetAlphaBlendMode(3);
+    else if (data->eSrcBlendMode == 0 && data->eDestBlendMode == 7)
+        SetAlphaBlendMode(4);
+
+    {
+        RenderState* state = QRenderState();
+        if (state->setting0C0 != 1) {
+            state->uiStateUpdateFlags |= 8;
+            state->setting0C0 = 1;
+        }
+    }
+    {
+        RenderState* state = QRenderState();
+        if (state->setting0BC != 1) {
+            state->uiStateUpdateFlags |= 8;
+            state->setting0BC = 1;
+        }
+    }
+    {
+        RenderState* state = QRenderState();
+        if (state->setting0A8 != 1) {
+            state->uiStateUpdateFlags |= 4;
+            state->setting0A8 = 1;
+        }
+    }
+}
+}   // namespace ns_BSEffectShader_SetupGeometryMembrane
+
 // @f4 0x1428887a0
 namespace ns_BSEffectShader_GetTechniqueName {
 void BSEffectShader_GetTechniqueName(const void* shader, unsigned int flags, char* name, unsigned int capacity)
@@ -244,52 +741,52 @@ unsigned int BSEffectShader_GetBonesVertexConstant(const BSEffectShader*)
 }   // namespace ns_BSEffectShader_GetBonesVertexConstant
 
 // @f4 0x142888b30
-namespace ns_lambda_438ac3e3_ctor {
+namespace ns_BSEffectShader_lambda_438ac3e3_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_438ac3e3_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSEffectShader_lambda_438ac3e3_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_438ac3e3_ctor
+}   // namespace ns_BSEffectShader_lambda_438ac3e3_ctor
 
 // @f4 0x142888b40
-namespace ns_lambda_438ac3e3_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSEffectShader_lambda_438ac3e3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_438ac3e3_operator_call(unsigned int* apValue, void** appObject)
+bool BSEffectShader_lambda_438ac3e3_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_438ac3e3_operator_call
+}   // namespace ns_BSEffectShader_lambda_438ac3e3_operator_call
 
 // @f4 0x142888bd0
-namespace ns_lambda_ec22a14b_operator_call {
+namespace ns_BSEffectShader_lambda_ec22a14b_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ec22a14b_operator_call(void*, void** handle)
+bool BSEffectShader_lambda_ec22a14b_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ec22a14b_operator_call
+}   // namespace ns_BSEffectShader_lambda_ec22a14b_operator_call
 
 // @f4 0x142888bf0
-namespace ns_lambda_ec22a14b_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSEffectShader_lambda_ec22a14b_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_ec22a14b_helper_func_cdecl(void* apArg)
+bool BSEffectShader_lambda_ec22a14b_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_ec22a14b_helper_func_cdecl
+}   // namespace ns_BSEffectShader_lambda_ec22a14b_helper_func_cdecl
 
 // @f4 0x142888c20
 namespace ns_BSEffectShader_scalar_deleting_dtor {
@@ -306,17 +803,17 @@ struct BSEffectShader {
 };
 
 // src: RTTI vtable ??_7BSEffectShader@@6B@
-extern const void* const BSEffectShader_vftable[];
+extern const void* const BSEffectShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSEffectShader@@6BBSReloadShaderI@@@
-extern const void* const BSEffectShader_vftable_2[];
+extern const void* const BSEffectShader_vftable_BSReloadShaderI[];
 extern void* BSEffectShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSEffectShader vtable)
 BSEffectShader* BSEffectShader_ScalarDeletingDestructor(BSEffectShader* object, uint32_t flags)
 {
-    object->vtable = BSEffectShader_vftable;
-    object->vtableBSReloadShaderI = BSEffectShader_vftable_2;
+    object->vtable = BSEffectShader_vftable_NiRefObject;
+    object->vtableBSReloadShaderI = BSEffectShader_vftable_BSReloadShaderI;
     BSEffectShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
@@ -329,7 +826,7 @@ BSEffectShader* BSEffectShader_ScalarDeletingDestructor(BSEffectShader* object, 
 }   // namespace ns_BSEffectShader_scalar_deleting_dtor
 
 // @f4 0x142888e20
-namespace ns_BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture_u_int {
+namespace ns_BSGraphics_Renderer_SetTexture_BSEffectShader {
 struct Source {
     void* handle;               // 0x0
     char pad08[0x3c - 0x8];
@@ -353,7 +850,7 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture_u_int(void* unused, uint32_t index, Source* source, uint32_t minSlot)
+void BSGraphics_Renderer_SetTexture_BSEffectShader(void* unused, uint32_t index, Source* source, uint32_t minSlot)
 {
     void* pointer = source ? source->handle : 0;
     RenderState& s = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
@@ -371,7 +868,7 @@ void BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture_u_int(void* unused,
         s.dirtyB |= 1 << index;
     }
 }
-}   // namespace ns_BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture_u_int
+}   // namespace ns_BSGraphics_Renderer_SetTexture_BSEffectShader
 
 // @f4 0x142b4e240
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader {

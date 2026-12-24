@@ -299,7 +299,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<CompanionMenuEnabled>* BSTSingletonSDMBase_pinstanceS_123;
+extern BSTGlobalEvent::EventSource<CompanionMenuEnabled>* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -341,7 +341,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_123 = static_cast<BSTGlobalEvent::EventSource<CompanionMenuEnabled>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = static_cast<BSTGlobalEvent::EventSource<CompanionMenuEnabled>*>(this);
 }
 
 // src: RTTI (vtable)

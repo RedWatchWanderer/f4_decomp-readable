@@ -4,7 +4,7 @@
 #include "havok_base.h"
 
 // @f4 0x1418a6420
-namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbLodUtils {
+namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkbGeneratorPartitionInfo {
 // src: PC_PDB_2019 0x1418a6420 (names, params, local tempBoneWeights; layouts via Geiger-1 hklayout, hkbLodUtils.cpp:91-101)
 // src: Project Anarchy 2013 Source/Behavior/Behavior/Generator/hkbGeneratorOutput.inl (inline accessors, as in our verified 0x1418a6340)
 // src: Havok 2014.1.0 SDK Common/Base/Container/LocalArray/hkLocalArray.h (hkLocalArray)
@@ -138,10 +138,10 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(hkbGeneratorOutput const & output
             partitionInfo, poseLocalOut, numPoseLocalOut, tempBoneWeights.begin(), true);
     }
 }
-}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbLodUtils
+}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbGeneratorOutput_hkbGeneratorPartitionInfo
 
 // @f4 0x1418a6620
-namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbLodUtils_2 {
+namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkQsTransformf_float {
 class hkaSkeleton;
 class hkbGeneratorPartitionInfo;
 
@@ -239,4 +239,4 @@ void hkbLodUtils::initPoseFromPartialPoseLocal(const hkQsTransform* poseLocalIn,
     initPoseFromPartialPoseLocal(poseLocalIn, numPoseLocal, boneWeightsIn, skeleton, partitionInfo, poseLocalOut,
                                  numPoseLocalOut, boneWeightsOut.begin(), true);
 }
-}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkbLodUtils_2
+}   // namespace ns_hkbLodUtils_initPoseFromPartialPoseLocal_hkQsTransformf_float

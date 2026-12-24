@@ -10,13 +10,13 @@ class MemoryManager;
 
 void MemoryManager_UpdateInitState(void* buffer, uint32_t* initFence);
 ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* mgr);
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t size, size_t align);
+void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t align);
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 
 class ScrapHeap {
 public:
     void* Allocate(size_t size, size_t align) {
-        return ScrapHeap_Allocate_u_int64_u_int64(this, size, align);
+        return ScrapHeap_Allocate(this, size, align);
     }
 };
 
@@ -57,7 +57,7 @@ public:
     BSScrapArray() throw() : BSTArray<T, BSScrapArrayAllocator>() {}
 };
 
-void std_default_delete_operator_call_BGSGameVM(void* deleter, void* ptr);
+void std_default_delete_operator_call_BSScrapArray(void* deleter, void* ptr);
 
 template <class T>
 class SimpleUniquePtr {
@@ -65,7 +65,7 @@ public:
     void reset(T* ptr) {
         if (ptr != m_ptr) {
             if (m_ptr != 0) {
-                std_default_delete_operator_call_BGSGameVM(this, m_ptr);
+                std_default_delete_operator_call_BSScrapArray(this, m_ptr);
             }
             m_ptr = ptr;
         }

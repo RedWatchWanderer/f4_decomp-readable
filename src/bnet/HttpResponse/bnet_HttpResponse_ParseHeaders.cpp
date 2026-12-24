@@ -25,17 +25,17 @@ struct HttpHeaderView {
       : name(n), value(v) {}
 };
 typedef std::vector<HttpHeaderView> Headers;
-extern void std_vector_Reallocate_18(Headers *, size_t);
-extern void std_vector_Reserve_20(Headers *, size_t);
+extern void std_vector_Reallocate_HttpHeader_BasicSubString(Headers *, size_t);
+extern void std_vector_Reserve_HttpHeader(Headers *, size_t);
 namespace std {
 template <> inline void vector<HttpHeaderView>::_Reallocate(size_t count) {
-  std_vector_Reallocate_18(this, count);
+  std_vector_Reallocate_HttpHeader_BasicSubString(this, count);
 }
 template <> inline void vector<HttpHeaderView>::_Reserve(size_t count) {
-  std_vector_Reserve_20(this, count);
+  std_vector_Reserve_HttpHeader(this, count);
 }
 } // namespace std
-struct DynArray_1426824e0 {
+struct DynArray {
   Headers dynamic;
   size_t count;
   unsigned char storage[32 * sizeof(HttpHeaderView)];
@@ -75,15 +75,15 @@ struct DynArray_1426824e0 {
 };
 struct HttpResponse {
   char responseState[0x230];
-  DynArray_1426824e0 headers;
+  DynArray headers;
   void fallback(const char *);
 };
 extern size_t bnet_impl_StringUtil_Count(const char *, signed char);
-extern const char *FindSignedCharacter_14259b880(const char *, signed char);
+extern const char *FindSignedCharacter(const char *, signed char);
 extern const char *bnet_impl_StringUtil_FindString_2(const char *, const char *);
-extern const char string_140[];
+extern const char str_empty_20[];
 extern void bnet_HttpResponse_OnHeaderParseError(HttpResponse *, const char *);
-extern void std_Sort_2(HttpHeaderView *, HttpHeaderView *, ptrdiff_t);
+extern void std_Sort_HttpHeader(HttpHeaderView *, HttpHeaderView *, ptrdiff_t);
 
 inline void HttpResponse::fallback(const char *text) {
   headers.clear();
@@ -93,15 +93,15 @@ void bnet_HttpResponse_ParseHeaders(HttpResponse *response, const char *text) {
   if (!text)
     return;
   size_t required = bnet_impl_StringUtil_Count(text, '\n') + 1;
-  DynArray_1426824e0 &headers = response->headers;
+  DynArray &headers = response->headers;
   headers.reserve(required);
   const char *cursor = text;
   while (cursor) {
     HttpTextView rawName(cursor, 0);
     if (!*cursor ||
-        (cursor[0] == string_140[0] && cursor[1] == string_140[1]))
+        (cursor[0] == str_empty_20[0] && cursor[1] == str_empty_20[1]))
       break;
-    const char *value = FindSignedCharacter_14259b880(cursor, ':');
+    const char *value = FindSignedCharacter(cursor, ':');
     // The delimiter may be null. Only subtract pointers after validating it.
     rawName.length = reinterpret_cast<uintptr_t>(value) -
                      reinterpret_cast<uintptr_t>(cursor);
@@ -111,7 +111,7 @@ void bnet_HttpResponse_ParseHeaders(HttpResponse *response, const char *text) {
     }
     size_t nameLength = value - rawName.text;
     ++value;
-    cursor = bnet_impl_StringUtil_FindString_2(value, string_140);
+    cursor = bnet_impl_StringUtil_FindString_2(value, str_empty_20);
     if (!cursor) {
       response->fallback(text);
       return;
@@ -125,5 +125,5 @@ void bnet_HttpResponse_ParseHeaders(HttpResponse *response, const char *text) {
     headers.append(HttpHeaderView(key, field));
   }
   HttpHeaderView *last = headers.end(), *first = headers.begin();
-  std_Sort_2(first, last, last - first);
+  std_Sort_HttpHeader(first, last, last - first);
 }

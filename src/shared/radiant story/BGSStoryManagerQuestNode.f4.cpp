@@ -154,8 +154,8 @@ struct BSTHashMap {
     void* entries;
 };
 // The end marks of the quest node's two maps (both hold 0xDEADBEEF).  src: reasoned
-extern uint32_t BSTScatterTableKernel_deadbeef_167;
-extern uint32_t BSTScatterTableKernel_deadbeef_168;
+extern uint32_t BSTScatterTableKernel_deadbeef_TESQuest_uint;
+extern uint32_t BSTScatterTableKernel_deadbeef_TESQuest_float;
 
 // A node of the story manager's tree.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSStoryManagerTreeForm : public TESForm {
@@ -185,8 +185,8 @@ public:
     virtual ~BGSStoryManagerQuestNode();
 
     NodeArray Children;                              // +48  (of TESQuest pointers)
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_167> PerQuestFlags;        // +60  (TESQuest* to uint32_t)
-    BSTHashMap<&BSTScatterTableKernel_deadbeef_168> PerQuestHoursUntilReset; // +90  (TESQuest* to float)
+    BSTHashMap<&BSTScatterTableKernel_deadbeef_TESQuest_uint> PerQuestFlags;        // +60  (TESQuest* to uint32_t)
+    BSTHashMap<&BSTScatterTableKernel_deadbeef_TESQuest_float> PerQuestHoursUntilReset; // +90  (TESQuest* to float)
     uint32_t uiNumQuestsToStart;                     // +C0
     NodeArray ChildrenLastRunA;                      // +C8  (of float)
 };

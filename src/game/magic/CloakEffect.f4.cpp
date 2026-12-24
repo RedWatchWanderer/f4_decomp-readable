@@ -47,7 +47,7 @@ struct NiPoint3 {
     z = p.z;
   }
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern float real_41aaaaab;
 extern float fCloakEffectUpdateInterval_uValue_str;
 
@@ -298,7 +298,7 @@ public:
 };
 
 class ProcessLists;
-extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void BSTArrayBase_ctor(BSTArrayBase *self);
 extern void BSTArrayBase_dtor(BSTArrayBase *self);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *self, void *arFunctor,
@@ -391,7 +391,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
       Actor *targetActor =
           target->formType == 0x41 ? static_cast<Actor *>(target) : 0;
       ActorArray ActorsInRange;
-      ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_15;
+      ProcessLists *processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
       ProcessLists_GetActorsWithinRangeOfReference(processLists, target, GetMagnitude() * real_41aaaaab,
                     &ActorsInRange);
       for (unsigned i = 0; i < ActorsInRange.size; ++i) {
@@ -414,7 +414,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
             data.pMagicItem = magicItem;
             data.pCallback = 0;
             data.pUnused = 0;
-            data.location = NiPoint3_ZERO_2;
+            data.location = NiPoint3_ZERO;
             data.fMagnitude = 1.0f;
             data.eDelivery = 3;
             data.bFlagA = false;

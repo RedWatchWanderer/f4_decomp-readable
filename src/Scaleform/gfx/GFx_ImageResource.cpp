@@ -139,7 +139,7 @@ Holder* Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign(Holder* holder
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageFileInfo_operator_assign
 
 // @f4 0x1423a1c40
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_ImageResource {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ImageFileInfoKeyData {
 class MemoryHeap
 {
 public:
@@ -161,14 +161,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_GFx_ImageResource(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_ImageFileInfoKeyData(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_GFx_ImageResource
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ImageFileInfoKeyData
 
 // @f4 0x1423a1c80
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor {
@@ -236,7 +236,7 @@ Object* Scaleform_GFx_ImageFileInfoKeyData_scalar_deleting_dtor(Object* apThis, 
 
 // @f4 0x1423a1cf0
 namespace ns_Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 
@@ -249,7 +249,7 @@ UnkObject *Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor(UnkObject *o
 {
     object->vftable = &Scaleform_GFx_ResourceKey_KeyInterface_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_ImageFileKeyInterface_scalar_deleting_dtor
@@ -295,7 +295,7 @@ struct MovieImpl {
 
 struct MoviePtr {
     MoviePtr(const MoviePtr& other);
-    MoviePtr* Scaleform_GFx_ResourceKey_ctor_Scaleform_GFx_ResourceKey_KeyInterface_void(const void* type, MovieImpl* movie);
+    MoviePtr* Scaleform_GFx_ResourceKey_ctor_KeyInterface(const void* type, MovieImpl* movie);
 
     __forceinline MoviePtr() {}
 
@@ -308,7 +308,7 @@ MoviePtr Scaleform_GFx_ImageResource_CreateImageFileKey(MovieDef* def, LoadConte
     void* memory = target->Alloc(0x30, 0);
     MovieImpl* movie = memory ? static_cast<MovieImpl*>(memory)->Scaleform_GFx_ImageFileInfoKeyData_ctor(def, context, options, heap) : 0;
     MoviePtr result;
-    result.Scaleform_GFx_ResourceKey_ctor_Scaleform_GFx_ResourceKey_KeyInterface_void(ImageFileKeyInterface_Instance, movie);
+    result.Scaleform_GFx_ResourceKey_ctor_KeyInterface(ImageFileKeyInterface_Instance, movie);
     if (movie) {
         movie->Scaleform_RefCountImpl_Release();
     }

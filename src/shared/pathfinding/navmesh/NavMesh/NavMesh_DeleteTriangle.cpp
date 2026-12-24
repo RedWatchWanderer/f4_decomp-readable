@@ -111,10 +111,10 @@ struct CoverEntry {
 struct NoOpPreviousValueFunctor {};
 struct CoverTable;
 // The cover insertion passes the table, entry buffer and hash before the two word references.
-extern bool BSTScatterTableKernel_SetAt_NavMesh(CoverTable*, CoverEntry*, unsigned int, const unsigned short&,
+extern bool BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(CoverTable*, CoverEntry*, unsigned int, const unsigned short&,
                           const unsigned short&, NoOpPreviousValueFunctor&);
 // Rehash receives the same cover table as the insertion.
-extern void BSTScatterTableBase_Rehash_NavMesh(CoverTable*);
+extern void BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(CoverTable*);
 
 struct CoverTable {
     unsigned int growSize, capacity, freeCount, lastFree;
@@ -160,8 +160,8 @@ struct CoverTable {
     __forceinline void SetAt(const unsigned short& key, const unsigned short& value) {
         unsigned int hash = Hash(key);
         NoOpPreviousValueFunctor previous;
-        while (!BSTScatterTableKernel_SetAt_NavMesh(this, entries, hash, key, value, previous))
-            BSTScatterTableBase_Rehash_NavMesh(this);
+        while (!BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(this, entries, hash, key, value, previous))
+            BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(this);
     }
 };
 
@@ -171,7 +171,7 @@ struct PrecutUpdate {
 };
 typedef BSTArray<unsigned short, BSTArrayHeapAllocator> TriangleIndices;
 // The callback receives the two captured indices by reference, then the key and triangle list.
-extern int lambda_fcdff03b_operator_call(PrecutUpdate*, unsigned int, TriangleIndices*);
+extern int NavMesh_lambda_fcdff03b_operator_call(PrecutUpdate*, unsigned int, TriangleIndices*);
 struct PrecutTable {
     struct Entry { unsigned int key; TriangleIndices* value; Entry* next; };
     void* policy;
@@ -193,7 +193,7 @@ struct PrecutTable {
         Entry* end = entries ? entries + capacity : 0;
         int result = 1;
         while (it != end && result == 1) {
-            result = lambda_fcdff03b_operator_call(&update, it->key, it->value);
+            result = NavMesh_lambda_fcdff03b_operator_call(&update, it->key, it->value);
             do {
                 ++it;
             } while (it < limit && !it->next);

@@ -284,7 +284,7 @@ public:
         if (uiIndex != 0xFFFFFFFF) {
             BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>& rHandles = static_cast<BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1>*>(hAliasedHandlesA.data)[uiIndex];
             for (BSPointerHandle<TESObjectREFR>* pIter = rHandles.begin(), *pEnd = rHandles.end(); pIter != pEnd; ++pIter) {
-                if (lambda_23e71211_operator_call(aFunctor, *pIter) != BSContainer::Continue)
+                if (TESQuestTarget_lambda_23e71211_operator_call(aFunctor, *pIter) != BSContainer::Continue)
                     break;
             }
         }
@@ -325,7 +325,7 @@ struct RefUpdater
     bool abForceRepath;
 };
 
-BSContainer::ForEachResult lambda_23e71211_operator_call(RefUpdater& arUpdater, BSPointerHandle<TESObjectREFR> ahRef);
+BSContainer::ForEachResult TESQuestTarget_lambda_23e71211_operator_call(RefUpdater& arUpdater, BSPointerHandle<TESObjectREFR> ahRef);
 
 struct lambda_RemoveTargets
 {

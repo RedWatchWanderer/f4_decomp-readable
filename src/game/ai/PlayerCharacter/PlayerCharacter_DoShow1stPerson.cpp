@@ -23,9 +23,9 @@ class PlayerControls;
 extern const __m128 DirectX_g_XMIdentityR2;
 extern const __m128 DirectX_g_XMNegateX;
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;      // src: PC_PDB_2019 PlayerCamera::pinstanceS
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;     // src: PC_PDB_2019 PipboyManager::pinstanceS
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;    // src: PC_PDB_2019 PlayerControls::pinstanceS
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;      // src: PC_PDB_2019 PlayerCamera::pinstanceS
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;     // src: PC_PDB_2019 PipboyManager::pinstanceS
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;    // src: PC_PDB_2019 PlayerControls::pinstanceS
 
 struct XMMATRIX_Local
 {
@@ -229,7 +229,7 @@ struct SceneGraphFunctor
 extern "C"
 {
     bool Actor_ShouldBeRagdolled(Actor* self);                                                                  // Actor::ShouldBeRagdolled
-    void SwapPlayerFollowObjects_NiAVObject_NiAVObject(NiAVObject* apFollowTo, NiAVObject* apFollowFrom);                             // SwapPlayerFollowObjects
+    void SwapPlayerFollowObjects(NiAVObject* apFollowTo, NiAVObject* apFollowFrom);                             // SwapPlayerFollowObjects
     BSSoundHandle* AIProcess_GetSoundHandle(AIProcess* self, int aiIndex);                                       // AIProcess::GetSoundHandle
     bool BSSoundHandle_IsValid(BSSoundHandle* self);                                                          // BSSoundHandle::IsValid
     void ActorSounds_ApplyVoiceEffects(Actor* self, BSSoundHandle* pVoice, bool abFirstPerson);                       // ActorSounds::ApplyVoiceEffects
@@ -380,7 +380,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
 
     NiAVObject* pFollowTo = abFirstPerson ? pThirdPerson3D : pFirstPerson3D;
     NiAVObject* pFollowFrom = abFirstPerson ? pFirstPerson3D : pThirdPerson3D;
-    SwapPlayerFollowObjects_NiAVObject_NiAVObject(pFollowTo, pFollowFrom);
+    SwapPlayerFollowObjects(pFollowTo, pFollowFrom);
 
     // src: reasoned. The voice and both directional events belong to one switch.
     struct PerspectiveChange
@@ -445,7 +445,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
         PlayerCharacter_SwitchBehaviorGraph(this);
         AIProcess_ClearMuzzleFlashes(pCurrentProcess);
         if (bReloading)
-            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x6c, 2);
+            PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x6c, 2);
 
         BehaviorRootArray subgraphArray;
         if (AIProcess_GetSubGraphRootData(pCurrentProcess, true, &subgraphArray, false) && subgraphArray.size == 2)
@@ -486,7 +486,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
         }
     }
 
-    BSPrecomputedVisibility_EnableCameraBufferZone(!abFirstPerson && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_6, 12));
+    BSPrecomputedVisibility_EnableCameraBufferZone(!abFirstPerson && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12));
 
     if (abFirstPerson)
         TESObjectREFR_UnregisterFromPrecomputedVisibility(this);
@@ -509,5 +509,5 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
 
     bSwitchingPerspectives = false;
     if (bSwitching && !abFirstPerson)
-        PipboyManager_PlayItemAnimOnClose(BSTSingletonSDMBase_pinstanceS_76);
+        PipboyManager_PlayItemAnimOnClose(BSTSingletonSDMBase_pinstanceS_PipboyManager);
 }

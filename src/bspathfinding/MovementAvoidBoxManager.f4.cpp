@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementAvoidBoxManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -72,7 +74,7 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 class Host {
 public:
-    void Clear_142530c50(uint32_t val);
+    void LocalClear(uint32_t val);
 
     uint32_t m_unk00;
     BSSpinLock m_lock;
@@ -80,7 +82,7 @@ public:
     Array m_arr;
 };
 
-void Host::Clear_142530c50(uint32_t val) {
+void Host::LocalClear(uint32_t val) {
     BSAutoLock<BSSpinLock> guard(m_lock);
     for (uint32_t i = 0; i < m_arr.size; ++i) {
         Sub* s = static_cast<Elem*>(m_arr.data)[i].m_sub;
@@ -96,7 +98,7 @@ void Host::Clear_142530c50(uint32_t val) {
 
 // @f4 0x142530d80
 namespace ns_MovementAvoidBoxManager_Update {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 extern unsigned int iMaxAvoidBoxCheckPerFrame_uValue_str;
 
 void BSPathingLocation_dtor(BSPathingLocation* apLocation);
@@ -194,8 +196,8 @@ public:
 };
 
 struct ScopedMemoryContext {
-    __forceinline ScopedMemoryContext(int aiContext) { iSaved = etMemContextS_2; etMemContextS_2 = aiContext; }
-    __forceinline ~ScopedMemoryContext() { etMemContextS_2 = iSaved; }
+    __forceinline ScopedMemoryContext(int aiContext) { iSaved = etMemContextS; etMemContextS = aiContext; }
+    __forceinline ~ScopedMemoryContext() { etMemContextS = iSaved; }
     int iSaved;
 };
 
@@ -235,7 +237,7 @@ void MovementAvoidBoxManager::Update()
 }   // namespace ns_MovementAvoidBoxManager_Update
 
 // @f4 0x1425315d0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_MovementAvoidBoxOperation {
+namespace ns_BSTArray_ConstructItems_MovementAvoidBoxOperation {
 class MovementAvoidBoxResultSignal;
 
 struct BSNavmeshInfo;
@@ -252,9 +254,9 @@ struct BSPathingLocation {
     ~BSPathingLocation() { BSPathingLocation_dtor(this); }
     BSPathingLocation(const BSPathingLocation& other);
 };
-void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* query, const BSPathingLocation& other);
+void BSPathingLocation_ctor_2(BSPathingLocation* query, const BSPathingLocation& other);
 inline BSPathingLocation::BSPathingLocation(const BSPathingLocation& other) {
-    BSPathingLocation_ctor_BSPathingLocation(this, other);
+    BSPathingLocation_ctor_2(this, other);
 }
 struct MovementAvoidBoxQuery {
     BSPathingLocation data;
@@ -284,4 +286,108 @@ void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::ConstructItems<
         } while (--remaining);
     }
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_MovementAvoidBoxOperation
+}   // namespace ns_BSTArray_ConstructItems_MovementAvoidBoxOperation
+
+// @f4 0x142531a00
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// The shared header's own switch: it declares the allocator functor's virtual destructor and const members, which
+// the game's code uses (the functor's vtable reset after the addition).
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x142531a00 (function name, parameter name)
+// src: PDB 1.10.155 (class, member, method and parameter names, layouts)
+
+// The heap allocator's accessors, which BSTArray.h declares, with the bodies of the game's own copies
+// (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the copy constructor and its parameter; the size, 0x30, with the alignment of its pointer
+// members); a private stand-in until include/ has it
+class BSPathingLocation
+{
+public:
+    BSPathingLocation(const BSPathingLocation& arLoc);
+
+private:
+    uint64_t unknown000[0x6];
+};
+
+// src: PDB 1.10.155 (members, the copy constructor and its parameter, with the body of the game's own copy
+// 0x1425317e0); a private stand-in until include/ has it
+class MovementAvoidBoxQuery
+{
+public:
+    MovementAvoidBoxQuery(const MovementAvoidBoxQuery& arAvoidBoxQuery)
+        : Location(arAvoidBoxQuery.Location),
+          fRadius(arAvoidBoxQuery.fRadius),
+          fHeightOffset(arAvoidBoxQuery.fHeightOffset),
+          fZAngle(arAvoidBoxQuery.fZAngle)
+    {
+    }
+
+private:
+    BSPathingLocation Location;
+    float fRadius;
+    float fHeightOffset;
+    float fZAngle;
+};
+
+class MovementAvoidBoxResultSignal;
+
+// src: PDB 1.10.155 (members, the copy constructor and its parameter, with the body of the game's own copy
+// 0x142531710); a private stand-in until include/ has it
+class MovementAvoidBoxOperation
+{
+public:
+    MovementAvoidBoxOperation(const MovementAvoidBoxOperation& arOperation)
+        : iSenderID(arOperation.iSenderID),
+          Query(arOperation.Query),
+          pResult(arOperation.pResult)
+    {
+    }
+
+private:
+    unsigned int iSenderID;
+    MovementAvoidBoxQuery Query;
+    MovementAvoidBoxResultSignal* pResult;
+};
+
+// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: QAllocSize and Add with its parameter); the
+// inline member with its body as the template defines it
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    unsigned int QAllocSize() const { return BlockAllocator::QAllocSize(); }
+
+    unsigned int Add(const T& aValue);
+
+private:
+    template <class ItemArgument>
+    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, ItemArgument aP0)
+    {
+        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        for (unsigned int i = 0; i < aiCount; ++i)
+        {
+            new (item) T(aP0);
+            ++item;
+        }
+    }
+};
+
+// The instance is written as its explicit specialization, because the checker binds no explicit instantiation of a
+// class template's member; the body is the template's for this element. A slot is added at the end (growing the
+// block when it is full) and a copy of the given operation is built in it; the slot's index is returned, or
+// 0xFFFFFFFF when nothing could be added.
+template <>
+unsigned int BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::Add(const MovementAvoidBoxOperation& aValue)
+{
+    unsigned int index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), QAllocSize(),
+                                          sizeof(MovementAvoidBoxOperation));
+    if (index != 0xFFFFFFFF)
+        ConstructItems<const MovementAvoidBoxOperation&>(index, 1, aValue);
+    return index;
+}
+}   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

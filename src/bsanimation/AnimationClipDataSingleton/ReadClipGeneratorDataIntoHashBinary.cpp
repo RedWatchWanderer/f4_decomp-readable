@@ -107,25 +107,25 @@ struct BSTScatterTableEntry : protected TStorage<TLookup, TStored>
 class ScrapHeap;
 
 // src: PDB 1.10.155 (class template BSTScatterTableScrapAllocator: pThreadScrapHeap)
-extern void* BSTScatterTableBase_ctor_AnimationClipDataSingleton_scrap(ScrapHeap*, unsigned __int64);
-extern void BSTScatterTableBase_dtor_AnimationClipDataSingleton_5_scrapfree(ScrapHeap*, void*);
-extern void* BSTScatterTableBase_Rehash_AnimationClipDataSingleton_4_heap(unsigned __int64);
-extern void BSTScatterTableBase_Rehash_AnimationClipDataSingleton_4_heapfree(void*);
+extern void* BSTScatterTableBase_ctor_BSTTuple_float_scrap(ScrapHeap*, unsigned __int64);
+extern void BSTScatterTableBase_dtor_BSTTuple_float_scrapfree(ScrapHeap*, void*);
+extern void* BSTScatterTableBase_Rehash_ClipGeneratorData_heap(unsigned __int64);
+extern void BSTScatterTableBase_Rehash_ClipGeneratorData_heapfree(void*);
 
 template <class TEntry>
 class BSTScatterTableScrapAllocator
 {
 public:
-    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(BSTScatterTableBase_ctor_AnimationClipDataSingleton_scrap(pThreadScrapHeap, count * sizeof(TEntry))); }
-    void FreeEntries(TEntry* p) { BSTScatterTableBase_dtor_AnimationClipDataSingleton_5_scrapfree(pThreadScrapHeap, p); }
+    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(BSTScatterTableBase_ctor_BSTTuple_float_scrap(pThreadScrapHeap, count * sizeof(TEntry))); }
+    void FreeEntries(TEntry* p) { BSTScatterTableBase_dtor_BSTTuple_float_scrapfree(pThreadScrapHeap, p); }
     ScrapHeap* pThreadScrapHeap;    // 00
 };
 
 template <class TEntry>
 struct BSTScatterTableHeapAllocator
 {
-    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(BSTScatterTableBase_Rehash_AnimationClipDataSingleton_4_heap(count * sizeof(TEntry))); }
-    void FreeEntries(TEntry* p) { BSTScatterTableBase_Rehash_AnimationClipDataSingleton_4_heapfree(p); }
+    TEntry* AllocEntries(unsigned int count) { return static_cast<TEntry*>(BSTScatterTableBase_Rehash_ClipGeneratorData_heap(count * sizeof(TEntry))); }
+    void FreeEntries(TEntry* p) { BSTScatterTableBase_Rehash_ClipGeneratorData_heapfree(p); }
 };
 
 // src: PDB 1.10.155 (struct template BSTScatterTableTraits; the typedef names are ours)
@@ -464,12 +464,12 @@ public:
 };
 
 
-extern unsigned int BSTScatterTableBase_ctor_AnimationClipDataSingleton_pow2(unsigned int);
+extern unsigned int BSTScatterTableBase_ctor_BSTTuple_float_pow2(unsigned int);
 extern char DAT_sentinel[24];
 template <>
 BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTTuple<float, bool>, BSTScatterTableDefaultKVStorage> >, 8>>::BSTScatterTableBase(unsigned int aSize)
 {
-    unsigned int sz = aSize ? BSTScatterTableBase_ctor_AnimationClipDataSingleton_pow2(aSize) : 8;
+    unsigned int sz = aSize ? BSTScatterTableBase_ctor_BSTTuple_float_pow2(aSize) : 8;
     if (sz < 8) sz = 8;
     uiSize = sz; uiFree = sz; uiLastFree = 0;
     pTerminator = reinterpret_cast<EntryType*>(DAT_sentinel);

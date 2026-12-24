@@ -205,7 +205,7 @@ void hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate(ValueBuffer* buffe
 }   // namespace ns_hkArrayBase_hkcdStaticPvs_BlockHeader_clearAndDeallocate
 
 // @f4 0x141def370
-namespace ns_hkArray_clearAndDeallocate_InternalhkcdPvsReflection {
+namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs {
 // src: PC_PDB_2019 0x140060630 (twin 0x141def370)
 
 struct hkMemoryAllocator {
@@ -240,4 +240,30 @@ struct hkArray {
 };
 
 template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_InternalhkcdPvsReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs
+
+// @f4 0x142b05040
+namespace ns_init_hkcdStaticPvsBlockHeaderClass {
+extern const char hkcdStaticPvs_BlockHeaderClass_Members[];
+extern unsigned char hkcdStaticPvsBlockHeaderClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkcdStaticPvsBlockHeaderClass()
+{
+    hkClass_ctor(hkcdStaticPvsBlockHeaderClass, "hkcdStaticPvsBlockHeader", 0, 8, 0, 0, 0, 0, hkcdStaticPvs_BlockHeaderClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkcdStaticPvsBlockHeaderClass
+
+// @f4 0x142b050a0
+namespace ns_init_hkcdStaticPvsClass {
+extern unsigned char hkcdStaticPvsClass_Members[];
+extern unsigned char hkcdStaticPvsClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkcdStaticPvsClass()
+{
+    hkClass_ctor(hkcdStaticPvsClass, "hkcdStaticPvs", 0, 112, 0, 0, 0, 0, hkcdStaticPvsClass_Members, 6, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkcdStaticPvsClass

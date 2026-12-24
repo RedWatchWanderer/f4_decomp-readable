@@ -15,11 +15,11 @@ class String {
 public:
     const char* value;
     void BSFixedString_ctor_char(const char* text);
-    void BSFixedString_operator_assign_BSFixedString(const String& other);
+    void BSFixedString_operator_assign(const String& other);
 };
 extern "C" String BSFixedString_QEmptyString_empty;
 extern "C" unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern "C" const char string_2[];
+extern "C" const char str_empty[];
 extern "C" void atexit_BSFixedString_QEmptyString_empty();
 extern "C" int atexit(void (*)());
 
@@ -27,7 +27,7 @@ struct Ref {
     virtual void v0();
     virtual void DeleteThis();
     long count;
-    Ref* NiObject_Clone_void();
+    Ref* NiObject_Clone();
 };
 struct Ptr {
     Ref* value;
@@ -83,14 +83,14 @@ void NiLookAtInterpolator::CopyMembers(NiLookAtInterpolator* dest, NiCloningProc
     dest->field20 = field20;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString_ctor_char(str_empty);
         atexit(&atexit_BSFixedString_QEmptyString_empty);
     }
-    dest->name.BSFixedString_operator_assign_BSFixedString(BSFixedString_QEmptyString_empty);
+    dest->name.BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);
     dest->transform = transform;
     for (int i = 0; i < 3; ++i)
         if (refs[i].value)
-            dest->refs[i] = refs[i].value->NiObject_Clone_void();
+            dest->refs[i] = refs[i].value->NiObject_Clone();
 }
 }   // namespace ns_NiLookAtInterpolator_CopyMembers
 
@@ -689,7 +689,7 @@ namespace ns_NiLookAtInterpolator_ProcessClone {
 
 struct NiObject;
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiObject_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -702,7 +702,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];
@@ -1036,11 +1036,11 @@ struct Object
     unsigned char m28; // +0x28
 };
 
-void BSFixedString_operator_assign_BSFixedString(void*);
+void BSFixedString_operator_assign(void*);
 
 void NiLookAtInterpolator_SetLookAtName(Object* apArg1)
 {
-    BSFixedString_operator_assign_BSFixedString(&apArg1->m28);
+    BSFixedString_operator_assign(&apArg1->m28);
 }
 }   // namespace ns_NiLookAtInterpolator_SetLookAtName
 
@@ -1235,59 +1235,59 @@ long long NiLookAtInterpolator_GetTranslateInterpolator(C* self)
 }   // namespace ns_NiLookAtInterpolator_GetTranslateInterpolator
 
 // @f4 0x141c3f640
-namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_float {
-void NiInterpolator_Update_float_NiObjectNET_float();
+namespace ns_NiLookAtInterpolator_Update {
+void NiInterpolator_Update();
 
-void NiLookAtInterpolator_Update_float_NiObjectNET_float(void)
+void NiLookAtInterpolator_Update(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_float();
+    NiInterpolator_Update();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiLookAtInterpolator_Update
 
 // @f4 0x141c3f650
-namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_NiColorA {
-void NiInterpolator_Update_float_NiObjectNET_NiColorA();
+namespace ns_NiLookAtInterpolator_Update_NiColorA {
+void NiInterpolator_Update_NiColorA();
 
-void NiLookAtInterpolator_Update_float_NiObjectNET_NiColorA(void)
+void NiLookAtInterpolator_Update_NiColorA(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiColorA();
+    NiInterpolator_Update_NiColorA();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_NiColorA
+}   // namespace ns_NiLookAtInterpolator_Update_NiColorA
 
 // @f4 0x141c3f660
-namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_NiPoint3 {
-void NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+namespace ns_NiLookAtInterpolator_Update_NiPoint3 {
+void NiInterpolator_Update_NiPoint3();
 
-void NiLookAtInterpolator_Update_float_NiObjectNET_NiPoint3(void)
+void NiLookAtInterpolator_Update_NiPoint3(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiPoint3();
+    NiInterpolator_Update_NiPoint3();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_NiPoint3
+}   // namespace ns_NiLookAtInterpolator_Update_NiPoint3
 
 // @f4 0x141c3f670
-namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_NiQuaternion {
-void NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+namespace ns_NiLookAtInterpolator_Update_NiQuaternion {
+void NiInterpolator_Update_NiQuaternion();
 
-void NiLookAtInterpolator_Update_float_NiObjectNET_NiQuaternion(void)
+void NiLookAtInterpolator_Update_NiQuaternion(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_NiQuaternion();
+    NiInterpolator_Update_NiQuaternion();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_NiQuaternion
+}   // namespace ns_NiLookAtInterpolator_Update_NiQuaternion
 
 // @f4 0x141c3f680
-namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_bool {
-void NiInterpolator_Update_float_NiObjectNET_bool();
+namespace ns_NiLookAtInterpolator_Update_bool {
+void NiInterpolator_Update_bool();
 
-void NiLookAtInterpolator_Update_float_NiObjectNET_bool(void)
+void NiLookAtInterpolator_Update_bool(void)
 {
-    NiInterpolator_Update_float_NiObjectNET_bool();
+    NiInterpolator_Update_bool();
     return;
 }
-}   // namespace ns_NiLookAtInterpolator_Update_float_NiObjectNET_bool
+}   // namespace ns_NiLookAtInterpolator_Update_bool
 
 // @f4 0x142af1a40
 namespace ns_init_NiLookAtInterpolator_ms_RTTI {

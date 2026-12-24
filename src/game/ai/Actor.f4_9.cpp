@@ -24,7 +24,7 @@ public:
   hknpBSWorld *world;
 };
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern const NiPoint3 NiPoint3_ZERO_2, NiPoint3_UNIT_Y;
+extern const NiPoint3 NiPoint3_ZERO, NiPoint3_UNIT_Y;
 extern SettingT<GameSettingCollection> fDeathForceForceMin;
 class BSAnimationGraphManager {
 public:
@@ -82,15 +82,15 @@ public:
   virtual void KillDying();
 };
 extern class BGSKeyword const *InteractionUtils_GetStayInFurnitureOnDeathKeyword();
-extern class NiAVObject *TESObjectREFR_Get3D_void(TESObjectREFR const *self);
-extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(void *self, void *arFunctor);
+extern class NiAVObject *TESObjectREFR_Get3D(TESObjectREFR const *self);
+extern void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(void *self, void *arFunctor);
 extern bool TESHavokUtilities_NotifyReferenceOfDynamicMovement(class TESObjectREFR const &arRefr, bool aEnable);
 extern class bhkWorld *TESObjectCELL_GetbhkWorld(TESObjectCELL const *self);
 extern void hknpBSWorld_markForWrite(hknpBSWorld const *self);
 extern bool bhkWorld_SetMotion(class NiAVObject *apObject, int aeType,
                           bool abRecurse, bool abForce, bool abAllowActivate);
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value);
-extern void bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(class NiAVObject *apObject,
+extern void bhkUtilFunctions_AddVelocity_NiPoint3(class NiAVObject *apObject,
                           class NiPoint3 const &aVelocity, bool abReset);
 extern void hknpBSWorld_unmarkForRead(hknpBSWorld const *self);
 extern void hknpBSWorld_unmarkForWrite(hknpBSWorld const *self);
@@ -180,14 +180,14 @@ void Actor::KillDying() {
       static_cast<IKeywordFormBase *>(&keywords)->HasKeyword(InteractionUtils_GetStayInFurnitureOnDeathKeyword(),
                                                              0))
     return;
-  NiAVObject *model = TESObjectREFR_Get3D_void(this);
+  NiAVObject *model = TESObjectREFR_Get3D(this);
   if (model) {
     RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct = {false};
     {
       BSTSmartPointer<BSAnimationGraphManager> manager;
       if (static_cast<IAnimationGraphManagerHolder *>(&animHolder)
               ->GetAnimationGraphManagerImpl(manager))
-        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(manager.ptr, &hasRagdollFunct);
+        BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(manager.ptr, &hasRagdollFunct);
     }
     if (!hasRagdollFunct.bHasRagdoll)
       TESHavokUtilities_NotifyReferenceOfDynamicMovement(*this, true);
@@ -195,7 +195,7 @@ void Actor::KillDying() {
     if (world) {
       WorldLock lock(world);
       bhkWorld_SetMotion(model, 1, true, true, true);
-      NiPoint3 direction = NiPoint3_ZERO_2;
+      NiPoint3 direction = NiPoint3_ZERO;
       NiMatrix3 rotation;
       XMStoreFloat3x4A(
           &rotation,
@@ -206,7 +206,7 @@ void Actor::KillDying() {
       direction.x = aligned.x * scale;
       direction.y = aligned.y * scale;
       direction.z = aligned.z * scale;
-      bhkUtilFunctions_AddVelocity_NiAVObject_NiPoint3_bool(model, direction, false);
+      bhkUtilFunctions_AddVelocity_NiPoint3(model, direction, false);
     }
     AddChange(4);
   }

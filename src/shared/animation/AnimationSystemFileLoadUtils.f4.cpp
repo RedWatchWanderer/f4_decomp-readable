@@ -6,7 +6,7 @@
 #include <intrin.h>
 
 // @f4 0x1407fecd0
-namespace ns_AnimationSystemUtils_QueueAnimationsForProject_char_BShkbHkxDB_QueuedHandles_BSFixedString {
+namespace ns_AnimationSystemUtils_QueueAnimationsForProject_AnimationSystemFileLoadUtils {
 namespace BSStringPool { class Entry; }
 
 class BSFixedString {
@@ -99,17 +99,17 @@ bool QueueAnimationsForProject(const char* pBehaviorProjectPath,
     return true;
 }
 }
-}   // namespace ns_AnimationSystemUtils_QueueAnimationsForProject_char_BShkbHkxDB_QueuedHandles_BSFixedString
+}   // namespace ns_AnimationSystemUtils_QueueAnimationsForProject_AnimationSystemFileLoadUtils
 
 // @f4 0x1407feeb0
 namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_DoOnCollectionFinished {
 class NiAVObject;
-extern void BSFixedString_ctor_void(BSFixedString*);
+extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
 class LocalFixedString : public BSFixedString {
 public:
-    LocalFixedString() { BSFixedString_ctor_void(this); }
+    LocalFixedString() { BSFixedString_ctor(this); }
     ~LocalFixedString() { BSFixedString_dtor(this); }
 };
 enum IO_TASK_PRIORITY {};

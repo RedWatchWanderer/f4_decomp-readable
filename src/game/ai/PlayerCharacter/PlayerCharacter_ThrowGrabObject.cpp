@@ -101,7 +101,7 @@ class TESCamera {
 public:
   bool GetCameraRoot(NiPointer<NiNode> &);
 };
-extern TESCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern TESCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 struct hknpBSMouseSpringAction {
   char action[24];
   hknpBodyId m_bodyId;
@@ -195,7 +195,7 @@ void PlayerCharacter::ThrowGrabObject(float aStrength) {
     speed = (speed < fPlayerGrabThrowImpulseMax_uValue_str ? speed : fPlayerGrabThrowImpulseMax_uValue_str) + fPlayerGrabThrowImpulseBase_uValue_str;
     NiPoint3 dir = NiPoint3_UNIT_Z;
     NiPointer<NiNode> spcameraRoot;
-    if (BSTSingletonSDMBase_pinstanceS_6->GetCameraRoot(spcameraRoot)) {
+    if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraRoot(spcameraRoot)) {
       dir = spcameraRoot->m_world.m_Rotate * NiPoint3_UNIT_Y;
     }
     hkVector4f throwLinVel;

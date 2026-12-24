@@ -27,12 +27,12 @@ class ShowingPerkVaultBoyState:public BSTValueEvent<bool> {};
 template<class T>class BSTEventSink {public:virtual ~BSTEventSink() {}};
 template<class T>class BSTEventSource {public:void UnregisterSink(BSTEventSink<T>*);};
 namespace BSTGlobalEvent {template<class T>class EventSource {unsigned char base[16];public:BSTEventSource<T> source;};}
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_205;
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 template<class T>class BSTValueEventSink:public BSTEventSink<T> {
 public:
     struct BSTEventValueData {BSTOptional<HUDPerkVaultBoyData> OptionalValue;bool EventReceived;} EventDataStruct;
     BSSpinLock DataLock;
-    virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_205)BSTSingletonSDMBase_pinstanceS_205->source.UnregisterSink(this);}
+    virtual ~BSTValueEventSink() {if(BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent)BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent->source.UnregisterSink(this);}
 };
 template<class T>class BSTValueEventSource {unsigned char storage[16];public:virtual ~BSTValueEventSource();};
 struct ApplyColorUpdateEvent;
@@ -363,32 +363,32 @@ void HUDPerkVaultBoy::onLastFrame(const Scaleform::GFx::FunctionHandler::Params&
 }   // namespace ns_HUDPerkVaultBoy_onLastFrame
 
 // @f4 0x140a76cb0
-#pragma push_macro("BSFixedStringCS_140a76cb0")
-#pragma push_macro("BSGFxFunctionBase_140a76cb0")
-#pragma push_macro("BSTFunction_140a76cb0")
-#pragma push_macro("FunctionHandler_140a76cb0")
-#pragma push_macro("HUDPerkVaultBoy_140a76cb0")
-#pragma push_macro("MemoryManager_140a76cb0")
-#pragma push_macro("Params_140a76cb0")
-#pragma push_macro("UsesBSGFXFunctionHandler_140a76cb0")
-#pragma push_macro("Value_140a76cb0")
+#pragma push_macro("LocalBSFixedStringCS")
+#pragma push_macro("LocalBSGFxFunctionBase")
+#pragma push_macro("LocalBSTFunction")
+#pragma push_macro("LocalFunctionHandler")
+#pragma push_macro("LocalHUDPerkVaultBoy")
+#pragma push_macro("LocalMemoryManager")
+#pragma push_macro("LocalParams")
+#pragma push_macro("LocalUsesBSGFXFunctionHandler")
+#pragma push_macro("LocalValue")
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy {
 // addr: 0x140a76cb0
 // src: Fallout UsesBSGFXFunctionHandler AddFunction for HUDPerkVaultBoy (PC_PDB_2019 0x140a76cb0)
 
-#define MemoryManager_140a76cb0 MemoryManager
-#define Value_140a76cb0 Value
-#define Params_140a76cb0 Params
-#define FunctionHandler_140a76cb0 FunctionHandler
-#define BSFixedStringCS_140a76cb0 BSFixedStringCS
-#define BSGFxFunctionBase_140a76cb0 BSGFxFunctionBase
-#define UsesBSGFXFunctionHandler_140a76cb0 UsesBSGFXFunctionHandler
-#define HUDPerkVaultBoy_140a76cb0 HUDPerkVaultBoy
-#define BSTFunction_140a76cb0 BSTFunction
+#define LocalMemoryManager MemoryManager
+#define LocalValue Value
+#define LocalParams Params
+#define LocalFunctionHandler FunctionHandler
+#define LocalBSFixedStringCS BSFixedStringCS
+#define LocalBSGFxFunctionBase BSGFxFunctionBase
+#define LocalUsesBSGFXFunctionHandler UsesBSGFXFunctionHandler
+#define LocalHUDPerkVaultBoy HUDPerkVaultBoy
+#define LocalBSTFunction BSTFunction
 
-class MemoryManager_140a76cb0
+class LocalMemoryManager
 {
-    friend class BSGFxFunctionBase_140a76cb0;
+    friend class LocalBSGFxFunctionBase;
 protected:
     static void UpdateInitState(char* aManager, unsigned int* aState);
 public:
@@ -396,22 +396,22 @@ public:
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager_140a76cb0 MemoryManager_Instance_cbuffer;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 
 namespace Scaleform
 {
     namespace GFx
     {
-        class Value_140a76cb0
+        class LocalValue
         {
         public:
             char pad00[0x18];
         };
 
-        class FunctionHandler_140a76cb0
+        class LocalFunctionHandler
         {
         public:
-            struct Params_140a76cb0
+            struct LocalParams
             {
                 char pad00[0x8];
             };
@@ -419,25 +419,25 @@ namespace Scaleform
     }
 }
 
-class BSFixedStringCS_140a76cb0
+class LocalBSFixedStringCS
 {
 public:
     void* pData;
 };
 
-class UsesBSGFXFunctionHandler_140a76cb0;
+class LocalUsesBSGFXFunctionHandler;
 
-class BSGFxFunctionBase_140a76cb0
+class LocalBSGFxFunctionBase
 {
 public:
-    BSGFxFunctionBase_140a76cb0(UsesBSGFXFunctionHandler_140a76cb0& arHandler, const BSFixedStringCS_140a76cb0& arName, const Scaleform::GFx::Value_140a76cb0& arValue);
-    virtual ~BSGFxFunctionBase_140a76cb0();
-    virtual void Call(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0& arParams);
+    LocalBSGFxFunctionBase(LocalUsesBSGFXFunctionHandler& arHandler, const LocalBSFixedStringCS& arName, const Scaleform::GFx::LocalValue& arValue);
+    virtual ~LocalBSGFxFunctionBase();
+    virtual void Call(const Scaleform::GFx::LocalFunctionHandler::LocalParams& arParams);
 
     static void* operator new(unsigned __int64 auiSize)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_140a76cb0::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            LocalMemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
     }
 
@@ -451,20 +451,20 @@ struct UniquePtr
     T* pPtr;
 };
 
-class UsesBSGFXFunctionHandler_140a76cb0
+class LocalUsesBSGFXFunctionHandler
 {
 public:
     template <class T>
-    void UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&), const BSFixedStringCS_140a76cb0& arFuncName);
+    void UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS& arFuncName);
 
-    void PushFunction(BSGFxFunctionBase_140a76cb0* apFunction)
+    void PushFunction(LocalBSGFxFunctionBase* apFunction)
     {
         unsigned int capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        unsigned int index = base.AddUninitialized(functor, capacity, sizeof(UniquePtr<BSGFxFunctionBase_140a76cb0>));
+        unsigned int index = base.AddUninitialized(functor, capacity, sizeof(UniquePtr<LocalBSGFxFunctionBase>));
         if (index != 0xffffffff)
         {
-            UniquePtr<BSGFxFunctionBase_140a76cb0>* pSlot = (UniquePtr<BSGFxFunctionBase_140a76cb0>*)allocator.data + index;
+            UniquePtr<LocalBSGFxFunctionBase>* pSlot = (UniquePtr<LocalBSGFxFunctionBase>*)allocator.data + index;
             if (pSlot)
                 pSlot->pPtr = apFunction;
         }
@@ -479,51 +479,51 @@ class HUDPerkVaultBoyBase
 public:
     virtual ~HUDPerkVaultBoyBase();
 
-    Scaleform::GFx::Value_140a76cb0 value;
+    Scaleform::GFx::LocalValue value;
     char pad20[0x8];
 };
 
-class HUDPerkVaultBoy_140a76cb0 : public HUDPerkVaultBoyBase, public UsesBSGFXFunctionHandler_140a76cb0
+class LocalHUDPerkVaultBoy : public HUDPerkVaultBoyBase, public LocalUsesBSGFXFunctionHandler
 {
 };
 
 template <class T>
-class BSTFunction_140a76cb0 : public BSGFxFunctionBase_140a76cb0
+class LocalBSTFunction : public LocalBSGFxFunctionBase
 {
 public:
-    typedef void (T::*MemberFunc)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&);
+    typedef void (T::*MemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&);
 
-    BSTFunction_140a76cb0(T* apOwner, MemberFunc apFunc, const BSFixedStringCS_140a76cb0& arName)
-        : BSGFxFunctionBase_140a76cb0(*apOwner, arName, apOwner->value)
+    LocalBSTFunction(T* apOwner, MemberFunc apFunc, const LocalBSFixedStringCS& arName)
+        : LocalBSGFxFunctionBase(*apOwner, arName, apOwner->value)
     {
         pOwner = apOwner;
         pFunc = apFunc;
     }
-    virtual ~BSTFunction_140a76cb0();
-    virtual void Call(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0& arParams);
+    virtual ~LocalBSTFunction();
+    virtual void Call(const Scaleform::GFx::LocalFunctionHandler::LocalParams& arParams);
 
     MemberFunc pFunc;
     T* pOwner;
 };
 
 template <class T>
-void UsesBSGFXFunctionHandler_140a76cb0::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&), const BSFixedStringCS_140a76cb0& arFuncName)
+void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS& arFuncName)
 {
-    BSGFxFunctionBase_140a76cb0* pFunction = new BSTFunction_140a76cb0<T>(&arOwner, pMemberFunc, arFuncName);
+    LocalBSGFxFunctionBase* pFunction = new LocalBSTFunction<T>(&arOwner, pMemberFunc, arFuncName);
     PushFunction(pFunction);
 }
 
-template void UsesBSGFXFunctionHandler_140a76cb0::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy<HUDPerkVaultBoy_140a76cb0>(HUDPerkVaultBoy_140a76cb0&, void (HUDPerkVaultBoy_140a76cb0::*)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&), const BSFixedStringCS_140a76cb0&);
+template void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy<LocalHUDPerkVaultBoy>(LocalHUDPerkVaultBoy&, void (LocalHUDPerkVaultBoy::*)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS&);
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy
-#pragma pop_macro("BSFixedStringCS_140a76cb0")
-#pragma pop_macro("BSGFxFunctionBase_140a76cb0")
-#pragma pop_macro("BSTFunction_140a76cb0")
-#pragma pop_macro("FunctionHandler_140a76cb0")
-#pragma pop_macro("HUDPerkVaultBoy_140a76cb0")
-#pragma pop_macro("MemoryManager_140a76cb0")
-#pragma pop_macro("Params_140a76cb0")
-#pragma pop_macro("UsesBSGFXFunctionHandler_140a76cb0")
-#pragma pop_macro("Value_140a76cb0")
+#pragma pop_macro("LocalBSFixedStringCS")
+#pragma pop_macro("LocalBSGFxFunctionBase")
+#pragma pop_macro("LocalBSTFunction")
+#pragma pop_macro("LocalFunctionHandler")
+#pragma pop_macro("LocalHUDPerkVaultBoy")
+#pragma pop_macro("LocalMemoryManager")
+#pragma pop_macro("LocalParams")
+#pragma pop_macro("LocalUsesBSGFXFunctionHandler")
+#pragma pop_macro("LocalValue")
 
 // @f4 0x140a77da0
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ctor {
@@ -585,19 +585,19 @@ struct HeapLayout
 	void* m_unk10;
 };
 
-extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_204;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_103[];
-extern HeapLayout* BSTSingletonSDMBase_pinstanceS_8;
+extern ValueRequestEventSourceLayout* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState[];
+extern HeapLayout* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
-ValueRequestEventSourceLayout* BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(void* a_storage, void* a_heap);
-void BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(void* a_sinks, void* a_sink);
+ValueRequestEventSourceLayout* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(void* a_storage, void* a_heap);
+void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(void* a_sinks, void* a_sink);
 void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(void* a_source);
 
 inline ValueRequestEventSourceLayout* GetRequestSource()
 {
-	if (!BSTSingletonSDMBase_pinstanceS_204)
-		BSTSingletonSDMBase_pinstanceS_204 = BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2(BSTSingletonSDMOpStaticBuffer_cBuffer_103, &BSTSingletonSDMBase_pinstanceS_8->m_unk10);
-	return BSTSingletonSDMBase_pinstanceS_204;
+	if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState)
+		BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->m_unk10);
+	return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 }
 
 template <class T>
@@ -615,13 +615,13 @@ template <>
 BSTValueEventSource<ShowingPerkVaultBoyState>::BSTValueEventSource(const ShowingPerkVaultBoyState& a_value) :
 	m_value(a_value)
 {
-	BSTEventSource_RegisterSink_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(&GetRequestSource()->m_sinks, this);
+	BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(&GetRequestSource()->m_sinks, this);
 	BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(this);
 }
 }   // namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_ctor
 
 // @f4 0x140a77e30
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy {
+namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -646,7 +646,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_206;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -688,17 +688,17 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_206 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a77ee0
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2 {
+namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -723,7 +723,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState> >* BSTSingletonSDMBase_pinstanceS_204;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -765,14 +765,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_204 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingPerkVaultBoyState> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDPerkVaultBoy_2
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState
 
 // @f4 0x140a77f90
 namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoySwfDisplayEvent_ctor {
@@ -799,7 +799,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_205;
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -841,7 +841,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_205 = static_cast<BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent = static_cast<BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -875,7 +875,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>* BSTSingletonSDMBase_pinstanceS_207;
+extern BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -917,7 +917,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_207 = static_cast<BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = static_cast<BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -927,7 +927,7 @@ BSTGlobalEvent::EventSource<ShowingPerkVaultBoyState>::EventSource(void* manager
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor
 
 // @f4 0x140a780f0
-namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDPerkVaultBoy {
+namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDPerkVaultBoySwfDisplayEvent {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1028,7 +1028,7 @@ BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData::BSTEventVa
     : optionalValue(other.optionalValue), eventReceived(other.eventReceived)
 {
 }
-}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDPerkVaultBoy
+}   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a78af0
 namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_scalar_deleting_dtor {
@@ -1167,12 +1167,12 @@ public:
 };
 
 // BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>'s singleton pointer
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_205;
+extern BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 
 template <>
 inline BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>* BSTGlobalEvent::EventSource<HUDPerkVaultBoySwfDisplayEvent>::GetInstance()
 {
-    return BSTSingletonSDMBase_pinstanceS_205;
+    return BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent;
 }
 
 template <class Event>
@@ -1310,7 +1310,7 @@ BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::CopyEventData(CopyEventDataAc
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData_CopyEventDataAction
 
 // @f4 0x140a793f0
-namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData_void {
+namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData {
 // BSSpinLock::Lock  // src: modding community (Buffout 4 PDB)
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
@@ -1411,7 +1411,7 @@ BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::BSTEventValueData BSTValueEve
     BSAutoLock locker(dataLock);
     return eventData;
 }
-}   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData_void
+}   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_CopyEventData
 
 // @f4 0x140a794a0
 namespace ns_BSTOptional_HUDPerkVaultBoyData_Create {

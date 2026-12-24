@@ -8,11 +8,11 @@
 #include "BSTArray.h"
 
 // @f4 0x1409c3110
-namespace ns_AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_142[];
-extern const void* const AutoRegisterCreator_vftable_90[];
+extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
+extern const void* const AutoRegisterCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper[];
 
 struct FixedString {
     const char* data;
@@ -23,34 +23,34 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1409c3110 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1409c3110* AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1409c3110* AutoRegisterCreator1409c3110::AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_142;
+    vftable = AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_90;
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c3160
-namespace ns_AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // vftables (src: RTTI): AutoRegisterFactory<BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedString>>,
 // BSTCreateFactoryManager<...>> and AutoRegisterCreator<ZeroPitchHandler, BSTCreateFactoryManager<...>>.
-extern const void* const AutoRegisterFactory_vftable_143[];
-extern const void* const AutoRegisterCreator_vftable_91[];
+extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
+extern const void* const AutoRegisterCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 
 struct FixedString {
     const char* data;
@@ -61,33 +61,33 @@ struct FactoryManager {
     char factories[1];   // 08 (map name -> creator)
 };
 // BSTCreateFactoryManager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a name.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* factories, const FixedString& name, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const FixedString& name, void* const& creator);
 
 // Stand-in for AutoRegisterCreator<ZeroPitchHandler, ...>.
-struct AutoRegisterCreator1409c3160 {
+struct LocalAutoRegisterCreator {
     const void* const* vftable;
 
-    AutoRegisterCreator1409c3160* AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility_2(const FixedString& name);
+    LocalAutoRegisterCreator* AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const FixedString& name);
 };
 
 // src: RTTI - AutoRegisterCreator<ZeroPitchHandler, ...> constructor: register this creator under `name`.
-AutoRegisterCreator1409c3160* AutoRegisterCreator1409c3160::AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility_2(const FixedString& name)
+LocalAutoRegisterCreator* LocalAutoRegisterCreator::AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const FixedString& name)
 {
-    vftable = AutoRegisterFactory_vftable_143;
+    vftable = AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->factories, name, self);
-    vftable = AutoRegisterCreator_vftable_91;
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, name, self);
+    vftable = AutoRegisterCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
     return this;
 }
-}   // namespace ns_AutoRegisterCreator_ctor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_AutoRegisterCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c31b0
-namespace ns_AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
 // The factory vtable this constructor installs; src: RTTI vtable symbol
 // ??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@V?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterCloak@@@@VCombatObjectBase@@@@V?$BSTCreateFactoryManager@IVCombatObjectBase@@$0CAA@@@@@6B@
-extern void *AutoRegisterFactory_vftable_142;
+extern void *AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
 
 // The object being registered.
 struct RegisterObject {
@@ -100,24 +100,24 @@ struct RegisterManager {
     uint64_t unk008;
 };
 
-RegisterManager *BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void *manager, void *creator, RegisterObject **registered);
+RegisterManager *BSTSingletonImplicit_QInstance_MovementAgent();
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void *manager, void *creator, RegisterObject **registered);
 
-void *AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility(RegisterObject *self, void *creator)
+void *AutoRegisterFactory_ctor_MovementPlannerAgentHorseControlsLoadScrapper(RegisterObject *self, void *creator)
 {
-    self->vtable = &AutoRegisterFactory_vftable_142;
+    self->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
 
     RegisterObject *registered = self;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->unk008, creator, &registered);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&BSTSingletonImplicit_QInstance_MovementAgent()->unk008, creator, &registered);
 
     return self;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c3200
-namespace ns_AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // vftable (src: RTTI): the AutoRegisterFactory.
-extern const void* const AutoRegisterFactory_vftable_143[];
+extern const void* const AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper[];
 
 struct Key {
     const void* data;
@@ -128,32 +128,32 @@ struct FactoryManager {
     char factories[1];   // 08 (map key -> creator)
 };
 // The factory manager singleton.
-FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementAgent();
 // Register a creator under a key.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* factories, const Key& key, void* const& creator);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* factories, const Key& key, void* const& creator);
 
 // Stand-in for the AutoRegisterFactory.
-struct AutoRegisterFactory1409c3200 {
+struct LocalAutoRegisterFactory {
     const void* const* vftable;
 
-    AutoRegisterFactory1409c3200* AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility_2(const Key& key);
+    LocalAutoRegisterFactory* AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const Key& key);
 };
 
 // src: RTTI - AutoRegisterFactory constructor: register this factory under `key`.
-AutoRegisterFactory1409c3200* AutoRegisterFactory1409c3200::AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility_2(const Key& key)
+LocalAutoRegisterFactory* LocalAutoRegisterFactory::AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(const Key& key)
 {
-    vftable = AutoRegisterFactory_vftable_143;
+    vftable = AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
     void* self = this;
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->factories, key, self);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(BSTSingletonImplicit_QInstance_MovementAgent()->factories, key, self);
     return this;
 }
-}   // namespace ns_AutoRegisterFactory_ctor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_AutoRegisterFactory_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c3250
-namespace ns_AutoRegisterMovementAgentCreator_ctor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_142;
-extern void* AutoRegisterMovementAgentCreator_vftable_4;
+extern void* AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
 
 struct FactoryBase {
     void* field_00;
@@ -165,29 +165,29 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_GameMovementAgentSaveLoadCompatibility(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_142;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_4;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentHorseControlsLoadScrapper;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c32c0
-namespace ns_AutoRegisterMovementAgentCreator_ctor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // Vtables stored into the object during construction.
-extern void* AutoRegisterFactory_vftable_143;
-extern void* AutoRegisterMovementAgentCreator_vftable_5;
+extern void* AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
+extern void* AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
 
 struct FactoryBase {
     void* field_00;
@@ -199,23 +199,23 @@ struct CreatorObject {
     void* vtable;
 };
 
-FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
-void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+FactoryBase* BSTSingletonImplicit_QInstance_MovementAgent(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
 void MovementAgent_RegisterSaveType(bool flag, void* manager);
 
 // Constructs the creator: registers it with the factory manager
 // under the factory vtable, then switches to the creator's own vtable and finishes the registration.
-CreatorObject* AutoRegisterMovementAgentCreator_ctor_GameMovementAgentSaveLoadCompatibility_2(CreatorObject* object, void* manager, bool flag)
+CreatorObject* AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper(CreatorObject* object, void* manager, bool flag)
 {
-    object->vtable = &AutoRegisterFactory_vftable_143;
+    object->vtable = &AutoRegisterFactory_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
     CreatorObject* self = object;
-    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
-    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
-    object->vtable = &AutoRegisterMovementAgentCreator_vftable_5;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementAgent(object);
+    BSTScatterTableBase_SetAtImpl_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_MovementPlannerAgentKeepOffsetLoadScrapper;
     MovementAgent_RegisterSaveType(flag, manager);
     return object;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_AutoRegisterMovementAgentCreator_ctor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c3360
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_ctor {
@@ -256,7 +256,7 @@ VtableObject* MovementPlannerAgentKeepOffsetLoadScrapper_ctor(VtableObject* obje
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_ctor
 
 // @f4 0x1409c3460
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -273,11 +273,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags);
+	void* AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags)
+void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -287,10 +287,10 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_GameM
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c34b0
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper {
 class MovementAgent;
 
 // Interface for factory creators producing objects of type T0.
@@ -321,10 +321,10 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentKeepOffsetLo
     }
     return object;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c3500
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -341,11 +341,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags)
+void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -355,10 +355,10 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_GameM
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c3550
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -375,11 +375,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2(unsigned int flags)
+void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -389,10 +389,10 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_GameM
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c35a0
-namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -409,11 +409,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags);
+	void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags)
+void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -423,10 +423,10 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c35f0
-namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper {
 struct HeapManager;
 
 extern HeapManager MemoryManager_Instance_cbuffer;
@@ -440,11 +440,11 @@ void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 struct MovementAgentCreator {
     const void* const* vtable;
 
-    MovementAgentCreator* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2(uint32_t flags);
+    MovementAgentCreator* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper(uint32_t flags);
 };
 
 // Deleting destructor: restores the interface vtable and frees the object when bit 0 is set.
-MovementAgentCreator* MovementAgentCreator::AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2(uint32_t flags)
+MovementAgentCreator* MovementAgentCreator::AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper(uint32_t flags)
 {
     vtable = IBSTCreator_MovementAgent_vftable;
     if (flags & 1) {
@@ -454,10 +454,10 @@ MovementAgentCreator* MovementAgentCreator::AutoRegisterMovementAgentCreator_sca
     }
     return this;
 }
-}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c3640
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -474,11 +474,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* BSTDerivedCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags);
+	void* BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility(unsigned int flags)
+void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -488,10 +488,10 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_GameMov
 	}
 	return this;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c3690
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper {
 class MovementAgent;
 
 // Interface for factory creators producing objects of type T.
@@ -522,7 +522,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentKeepOffsetLoad
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c36e0
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_scalar_deleting_dtor {
@@ -571,7 +571,7 @@ void* DeleteMovementPlannerAgentKeepOffsetLoadScrapper(void* object, uint32_t fl
 }   // namespace ns_MovementPlannerAgentKeepOffsetLoadScrapper_scalar_deleting_dtor
 
 // @f4 0x1409c37a0
-namespace ns_BSTDerivedCreator_Create_GameMovementAgentSaveLoadCompatibility {
+namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -589,7 +589,7 @@ void MovementAgent_ctor(MovementPlannerAgentScrapper* scrapper) throw();
 // MovementPlannerAgentHorseControlsLoadScrapper vtable.
 extern const void* MovementPlannerAgentHorseControlsLoadScrapper_vftable[];
 
-MovementPlannerAgentScrapper* BSTDerivedCreator_Create_GameMovementAgentSaveLoadCompatibility()
+MovementPlannerAgentScrapper* BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -603,10 +603,10 @@ MovementPlannerAgentScrapper* BSTDerivedCreator_Create_GameMovementAgentSaveLoad
     }
     return 0;
 }
-}   // namespace ns_BSTDerivedCreator_Create_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c3810
-namespace ns_BSTDerivedCreator_Create_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void MovementAgent_ctor(void* self);
@@ -618,7 +618,7 @@ struct MovementPlannerAgentKeepOffsetLoadScrapper {
     void* vtable;
 };
 
-extern "C" MovementPlannerAgentKeepOffsetLoadScrapper* BSTDerivedCreator_Create_GameMovementAgentSaveLoadCompatibility_2()
+extern "C" MovementPlannerAgentKeepOffsetLoadScrapper* BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper()
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -633,10 +633,10 @@ extern "C" MovementPlannerAgentKeepOffsetLoadScrapper* BSTDerivedCreator_Create_
     }
     return nullptr;
 }
-}   // namespace ns_BSTDerivedCreator_Create_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_BSTDerivedCreator_Create_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c3880
-namespace ns_BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility {
+namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper {
 // src: reasoned name. Any object deleted through its virtual destructor.
 class DeletableObject {
 public:
@@ -645,17 +645,17 @@ public:
 
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
-    void BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility(DeletableObject* object) const;
+    void BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper(DeletableObject* object) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper(DeletableObject* object) const
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility
+}   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentHorseControlsLoadScrapper
 
 // @f4 0x1409c38a0
-namespace ns_BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility_2 {
+namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper {
 // src: reasoned name. Any object deleted through its virtual destructor.
 class DeletableObject {
 public:
@@ -664,14 +664,14 @@ public:
 
 // src: reasoned name (one instance of a deleter functor template). Deletes the object, if any.
 struct ObjectDeleter {
-    void BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility_2(DeletableObject* object) const;
+    void BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper(DeletableObject* object) const;
 };
 
-void ObjectDeleter::BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility_2(DeletableObject* object) const
+void ObjectDeleter::BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper(DeletableObject* object) const
 {
     delete object;
 }
-}   // namespace ns_BSTDerivedCreator_Destroy_GameMovementAgentSaveLoadCompatibility_2
+}   // namespace ns_BSTDerivedCreator_Destroy_MovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x1409c38c0
 namespace ns_MovementPlannerAgentHorseControlsLoadScrapper_GetAgentSaveType {

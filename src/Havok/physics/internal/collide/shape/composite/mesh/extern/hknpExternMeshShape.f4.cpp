@@ -1,4 +1,5 @@
 // Functions of Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShape in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -8,8 +9,306 @@
 #include <intrin.h>
 #include <string.h>
 
+// @f4 0x14165d860
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hknpExternMeshShape_rebuild {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+extern const char str_Not_enough_bits_reserved_for_shape_keys[];
+extern const char str_Collide_Shape_Composite_Mesh_Extern_hknp[];
+
+class hkMonitorStream;
+extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream__m_instance;
+
+class hkMonitorStream
+{
+public:
+    struct Command
+    {
+        const char* m_commandAndMonitor;
+    };
+
+    struct TimerCommand : public Command
+    {
+        hkUint32 m_time0;
+
+        __forceinline void setTime()
+        {
+            hkUint64 ticks = __rdtsc();
+            m_time0 = hkUint32(ticks);
+        }
+    };
+
+    static __forceinline hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+
+    __forceinline void addTimer(const char* name)
+    {
+        if (memoryAvailable())
+        {
+            TimerCommand* h = reinterpret_cast<TimerCommand*>(getEnd());
+            h->m_commandAndMonitor = name;
+            h->setTime();
+            setEnd(reinterpret_cast<char*>(h + 1));
+        }
+    }
+
+    char* m_start;
+    char* m_end;
+    char* m_capacity;
+    char* m_capacityMinusReserve;
+    hkBool m_isBufferAllocatedOnTheHeap;
+};
+
+class hkTimeBlock
+{
+public:
+    __forceinline hkTimeBlock(hkMonitorStream*& stream) : m_stream(stream) {}
+    __forceinline ~hkTimeBlock() { m_stream->addTimer("Et"); }
+
+    hkMonitorStream*& m_stream;
+};
+
+// Q14: the Prepare block keeps its own copy of the stream pointer (taken by const reference)
+class hkTimeBlockCopy
+{
+public:
+    __forceinline hkTimeBlockCopy(hkMonitorStream* const& stream) : m_stream(stream) {}
+    __forceinline ~hkTimeBlockCopy() { m_stream->addTimer("Et"); }
+
+    hkMonitorStream* m_stream;
+};
+
+template <typename T>
+class hkSignal1
+{
+public:
+    void fire(T value);
+
+    void* m_slots;
+};
+
+class hkcdSimdTree
+{
+public:
+    struct Node
+    {
+        hkVector4 m_lx;
+        hkVector4 m_hx;
+        hkVector4 m_ly;
+        hkVector4 m_hy;
+        hkVector4 m_lz;
+        hkVector4 m_hz;
+        hkUint32 m_data[4];
+    };
+
+    struct BuildContext
+    {
+        hkUint64 m_unk00;
+        hkUint64 m_unk08;
+        hkUint64 m_unk10;
+        hkUint32 m_unk18;
+        hkBool m_fitOnly;
+        hkArray<hkVector4> m_points;
+    };
+
+    void clear();
+    void buildFromAabbs(BuildContext& context, const hkAabb* aabbs);
+
+    hkUint64 m_unk00;
+    hkArray<Node> m_nodes;
+};
+
+namespace hkcdTriangleUtil
+{
+    hkBool32 __cdecl isDegenerate(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, const hkSimdFloat32& tolerance);
+}
+
+struct hknpExternMeshShapeBuildContext : public hkcdSimdTree::BuildContext
+{
+    hkcdSimdTree m_tree;
+    hkSignal1<hkUint8> m_treeChangedSignal;
+};
+
+struct hknpExternMeshShapeData : public hkReferencedObject
+{
+    hkUint64 m_unk10;
+    hkUint64 m_unk18;
+    hkUint64 m_unk20;
+    hkUint64 m_unk28;
+    hkUint64 m_unk30;
+    hkUint64 m_unk38;
+    hkcdSimdTree m_simdTree;
+    hknpExternMeshShapeBuildContext* m_buildContext;
+};
+
+class hknpExternMeshShapeGeometry : public hkReferencedObject
+{
+public:
+    virtual int getNumTriangles() const = 0;
+    virtual void getTriangleVertices(int index, hkVector4* verticesOut) const = 0;
+};
+
+class hknpShape : public hkReferencedObject
+{
+public:
+    hkUint16 m_flags;
+    hkUint8 m_numShapeKeyBits;
+    hkUint8 m_dispatchType;
+    hkReal m_convexRadius;
+    hkUint64 m_userData;
+    const void* m_properties;
+};
+
+class hknpCompositeShape : public hknpShape
+{
+public:
+    hkUint64 m_unk28;
+    hkUint64 m_unk30;
+    hkUint64 m_unk38;
+    hkUint64 m_unk40;
+    hkUint64 m_unk48;
+    hkUint64 m_unk50;
+    hkUint64 m_unk58;
+};
+
+class hknpExternMeshShape : public hknpCompositeShape
+{
+public:
+    enum RebuildFlagsEnum
+    {
+        REBUILD_TREE_INCREMENTAL = 1,
+        REBUILD_KEEP_POINTS = 2,
+    };
+
+    hkResult rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags, hkReal degenerateTriangleTolerance);
+
+    const hknpExternMeshShapeGeometry* m_geometry;
+    const hknpExternMeshShapeData* m_boundingVolumeData;
+};
+
+// src: PC_PDB_2019 0x14165d860
+hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags, hkReal degenerateTriangleTolerance)
+{
+    // Q14: restrict-qualified timer stream pointers, as the library's timer macro declares them
+    hkMonitorStream* __restrict _timerStreamPtr76 = hkMonitorStream::getInstancePtr();
+    _timerStreamPtr76->addTimer("TthknpExternMeshShape::rebuild");
+    hkTimeBlock timer76(_timerStreamPtr76);
+
+    hknpExternMeshShapeData* data = const_cast<hknpExternMeshShapeData*>(m_boundingVolumeData);
+    hknpExternMeshShapeBuildContext& buildContext = *data->m_buildContext;
+    buildContext.m_fitOnly = flags.anyIsSet(REBUILD_KEEP_POINTS) != 0;
+
+    const int numTriangles = m_geometry->getNumTriangles();
+    const int shapeKeyMask = (1 << m_numShapeKeyBits) - 1;
+    const int maxTriangleIndex = numTriangles - 1;
+    if (!(maxTriangleIndex <= shapeKeyMask))
+    {
+        char assertBuf[512];
+        hkErrStream ostr(assertBuf, sizeof(assertBuf));
+        ostr << str_Not_enough_bits_reserved_for_shape_keys;
+        if (hkError::messageError(0xcccbf76d, assertBuf, str_Collide_Shape_Composite_Mesh_Extern_hknp, 94))
+        {
+            __debugbreak();
+        }
+    }
+
+    if (numTriangles != buildContext.m_points.getSize())
+    {
+        buildContext.m_points.setSize(numTriangles);
+        for (int i = 0; i < numTriangles; i++)
+        {
+            buildContext.m_points[i].setInt24W(i);
+        }
+        buildContext.m_fitOnly = false;
+    }
+
+    hkArray<hkAabb, hkContainerTempAllocator> tempAabbs(numTriangles);
+
+    {
+        hkMonitorStream* __restrict _timerStreamPtr110 = hkMonitorStream::getInstancePtr();
+        _timerStreamPtr110->addTimer("TtGather AABBs");
+        hkTimeBlock timer110(_timerStreamPtr110);
+
+        const bool checkAndInvalidateDegeneratedTriangles = degenerateTriangleTolerance > 0.0f;
+        const hkSimdReal tolerance = hkSimdReal::fromFloat(degenerateTriangleTolerance);
+        const hkSimdReal invalidTriangleMargin = hkSimdReal::getConstant<HK_QUADREAL_EPS>() * hkSimdReal::getConstant<HK_QUADREAL_2>();
+
+        for (int triangleIndex = 0; triangleIndex < numTriangles; triangleIndex++)
+        {
+            hkVector4 vertices[3];
+            m_geometry->getTriangleVertices(triangleIndex, vertices);
+
+            // Q14: restrict-qualified AABB pointer: the max corner is stored before the min corner
+            hkAabb* __restrict aabb = &tempAabbs[triangleIndex];
+            aabb->setFromTriangle(vertices[0], vertices[1], vertices[2]);
+
+            if (vertices[0].equal(vertices[1]).allAreSet<hkVector4ComparisonMask::MASK_XYZ>() ||
+                (checkAndInvalidateDegeneratedTriangles &&
+                 hkcdTriangleUtil::isDegenerate(vertices[0], vertices[1], vertices[2], tolerance)))
+            {
+                hkVector4 centroid;
+                centroid.setInterpolate(aabb->m_min, aabb->m_max, hkSimdReal::getConstant<HK_QUADREAL_INV_2>());
+                aabb->m_min.setAdd(centroid, invalidTriangleMargin);
+                aabb->m_max.setSub(centroid, invalidTriangleMargin);
+            }
+        }
+    }
+
+    if (!buildContext.m_fitOnly)
+    {
+        hkMonitorStream* __restrict _timerStreamPtr132 = hkMonitorStream::getInstancePtr();
+        // Q14: the command pointer is read before the space check in this block
+        hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(_timerStreamPtr132->getEnd());
+        if (_timerStreamPtr132->memoryAvailable())
+        {
+            h->m_commandAndMonitor = "TtPrepare";
+            h->setTime();
+            _timerStreamPtr132->setEnd(reinterpret_cast<char*>(h + 1));
+        }
+        hkTimeBlockCopy timer132(_timerStreamPtr132);
+
+        // Q14: restrict-qualified point pointer lets the half constant and the stream limit stay in registers
+        hkVector4* __restrict points = buildContext.m_points.begin();
+        for (int i = 0; i < numTriangles; i++)
+        {
+            hkVector4 centroid;
+            tempAabbs[points[i].getInt24W()].getCenter(centroid);
+            points[i].setXYZ(centroid);
+        }
+    }
+
+    {
+        hkMonitorStream* __restrict _timerStreamPtr144 = hkMonitorStream::getInstancePtr();
+        _timerStreamPtr144->addTimer("TtRebuild");
+        hkTimeBlock timer144(_timerStreamPtr144);
+
+        if (flags.anyIsSet(REBUILD_TREE_INCREMENTAL))
+        {
+            if (buildContext.m_fitOnly)
+            {
+                buildContext.m_tree.m_nodes.clear();
+                buildContext.m_tree.m_nodes.append(data->m_simdTree.m_nodes);
+            }
+            buildContext.m_tree.buildFromAabbs(buildContext, tempAabbs.begin());
+        }
+        else
+        {
+            buildContext.m_tree.clear();
+            data->m_simdTree.buildFromAabbs(buildContext, tempAabbs.begin());
+            buildContext.m_treeChangedSignal.fire(3);
+        }
+    }
+
+    return HK_SUCCESS;
+}
+}   // namespace ns_hknpExternMeshShape_rebuild
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x14165e0a0
-namespace ns_hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape {
+namespace ns_hknpExternMeshShape_queryAabbImpl_hkArray {
 // src: RTTI
 struct hkcdSimdTree {
   struct Node {
@@ -47,12 +346,12 @@ struct MeshQuery {
   const void *queryInfo, *targetInfo, *codec, *filter;
   void *collector;
 };
-extern void hkcdSimdTree_aabbOverlapsNearMiss_hknpExternMeshShape(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
+extern void hkcdSimdTree_aabbOverlapsNearMiss_hkArray(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
                           hkAabb &, unsigned);
-extern void hkcdSimdTree_aabbOverlaps_hknpExternMeshShape_2(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
+extern void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
                           unsigned);
-extern void hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(const void *, const hkAabb &, MeshQuery *, hkAabb &);
-extern void hkcdTreeQueries_unary_hknpExternMeshShape_4(const void *, void *, void *);
+extern void hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(const void *, const hkAabb &, MeshQuery *, hkAabb &);
+extern void hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(const void *, void *, void *);
 struct TreeSlot {
   hkAabb m_bounds;
   int m_index;
@@ -81,7 +380,7 @@ struct OverlapWrapper {
   hkAabb m_aabb;
 };
 
-void hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape(const Shape *shape, Context *context, const AabbQuery &query,
+void hknpExternMeshShape_queryAabbImpl_hkArray(const Shape *shape, Context *context, const AabbQuery &query,
                    const void *queryInfo, const void *filter,
                    const void *targetInfo, void *collector, hkAabb *nearMiss) {
   MeshTree *tree = shape->tree;
@@ -90,21 +389,21 @@ void hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape(const Shape *shape, C
   if (_mm_movemask_ps(_mm_cmple_ps(tree->simdTree.m_nodes->lx,
                                    tree->simdTree.m_nodes->hx))) {
     if (nearMiss)
-      hkcdSimdTree_aabbOverlapsNearMiss_hknpExternMeshShape(&tree->simdTree, query.bounds, &callback, *nearMiss, 1);
+      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&tree->simdTree, query.bounds, &callback, *nearMiss, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hknpExternMeshShape_2(&tree->simdTree, query.bounds, &callback, 1);
+      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&tree->simdTree, query.bounds, &callback, 1);
   } else if (nearMiss)
-    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(tree->staticTree, query.bounds, &callback, *nearMiss);
+    hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree->staticTree, query.bounds, &callback, *nearMiss);
   else {
     OverlapWrapper wrapper = {callback, query.bounds};
     hkLocalArray<TreeSlot> stack(64);
-    hkcdTreeQueries_unary_hknpExternMeshShape_4(tree->staticTree, &stack, &wrapper);
+    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(tree->staticTree, &stack, &wrapper);
   }
 }
-}   // namespace ns_hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape
+}   // namespace ns_hknpExternMeshShape_queryAabbImpl_hkArray
 
 // @f4 0x14165e2c0
-namespace ns_hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape_2 {
+namespace ns_hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
 struct hkcdSimdTree {
   struct Node {
     char bounds[112];
@@ -141,12 +440,12 @@ struct MeshQuery {
   const void *queryInfo, *targetInfo, *codec, *filter;
   void *collector;
 };
-extern void hkcdSimdTree_aabbOverlapsNearMiss_hknpExternMeshShape_2(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
+extern void hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
                           hkAabb &, unsigned);
-extern void hkcdSimdTree_aabbOverlaps_hknpExternMeshShape_4(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
+extern void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
                           unsigned);
-extern void hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape_2(const void *, const hkAabb &, MeshQuery *, hkAabb &);
-extern void hkcdTreeQueries_unary_hknpExternMeshShape_5(const void *, void *, void *);
+extern void hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(const void *, const hkAabb &, MeshQuery *, hkAabb &);
+extern void hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(const void *, void *, void *);
 struct TreeSlot {
   hkAabb m_bounds;
   int m_index;
@@ -172,7 +471,7 @@ struct OverlapWrapper {
   hkAabb m_aabb;
 };
 
-void hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape_2(const Shape *shape, Context *context, const AabbQuery &query,
+void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const Shape *shape, Context *context, const AabbQuery &query,
                    const void *queryInfo, const void *filter,
                    const void *targetInfo, void *collector, hkAabb *nearMiss) {
   MeshTree *tree = shape->tree;
@@ -181,21 +480,21 @@ void hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape_2(const Shape *shape,
   if (_mm_movemask_ps(_mm_cmple_ps(tree->simdTree.m_nodes->lx,
                                    tree->simdTree.m_nodes->hx))) {
     if (nearMiss)
-      hkcdSimdTree_aabbOverlapsNearMiss_hknpExternMeshShape_2(&tree->simdTree, query.bounds, &callback, *nearMiss, 1);
+      hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(&tree->simdTree, query.bounds, &callback, *nearMiss, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hknpExternMeshShape_4(&tree->simdTree, query.bounds, &callback, 1);
+      hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(&tree->simdTree, query.bounds, &callback, 1);
   } else if (nearMiss)
-    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape_2(tree->staticTree, query.bounds, &callback, *nearMiss);
+    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(tree->staticTree, query.bounds, &callback, *nearMiss);
   else {
     OverlapWrapper wrapper = {callback, query.bounds};
     hkLocalArray<TreeSlot> stack(64);
-    hkcdTreeQueries_unary_hknpExternMeshShape_5(tree->staticTree, &stack, &wrapper);
+    hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(tree->staticTree, &stack, &wrapper);
   }
 }
-}   // namespace ns_hknpExternMeshShape_queryAabbImpl_hknpExternMeshShape_2
+}   // namespace ns_hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector
 
 // @f4 0x1416730d0
-namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpExternMeshShape_2 {
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector {
 struct hknpCpuFeatures {
     unsigned int m_words[5];
     unsigned int m_flags;
@@ -207,7 +506,7 @@ extern "C" {
     extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
     extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
     extern const unsigned int hknpShapeKeyPath_usedBitsMaskTable[32];
-    extern const char string_1401[];
+    extern const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2[];
 }
 
 static __forceinline void splitOverlap(hkVector4fComparison ov, const hkVector4fComparison& isInt, hkVector4fComparison& ovInt, hkVector4fComparison& ovLeaf) {
@@ -642,109 +941,16 @@ namespace hkcdSimdTreeUtils {
             char assertBuf[0x200];
             hkErrStream ostr(assertBuf, 0x200);
             ostr << "Stack overflow";
-            if (hkError::messageError((int)0xca3f6c0f, assertBuf, string_1401, 0x2f3)) {
+            if (hkError::messageError((int)0xca3f6c0f, assertBuf, str_P_P4_Other_DevRel_Clients_Bethesda_Insti_2, 0x2f3)) {
                 __debugbreak();
             }
         }
     }
 }
-}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpExternMeshShape_2
-
-// @f4 0x14167bbc0
-#pragma push_macro("g_vectorfConstants")
-namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32 {
-#define g_vectorfConstants g_vectorfConstants_2
-
-namespace hkcdDynamicTree {
-struct CodecRawUint {
-  hkAabb m_aabb;
-  unsigned m_parent, m_children[2];
-};
-struct DynamicStorage32 {
-  hkArray<CodecRawUint> m_nodes;
-  unsigned m_firstFree;
-  DynamicStorage32() : m_firstFree(0) {}
-};
-template <class Storage> struct Tree : Storage {
-  unsigned m_numLeaves, m_path, m_root;
-  Tree() {
-    m_nodes.clearAndDeallocate();
-    m_firstFree = 0;
-    m_root = 0;
-    m_path = 0;
-    m_numLeaves = 0;
-  }
-  template <class Other> void copyTo(Other &output) const;
-};
-} // namespace hkcdDynamicTree
-namespace hkcdStaticTree {
-struct Codec3Axis {
-  unsigned char m_xyz[3];
-  static void pack(const hkAabb &, const hkAabb &, Codec3Axis &);
-  static void unpack(const hkAabb &, const Codec3Axis &, hkAabb &);
-};
-struct Codec3Axis6 : Codec3Axis {
-  unsigned char m_hiData;
-  unsigned short m_loData;
-  void setData(int data) {
-    m_hiData = static_cast<unsigned char>((data >> 16) & 0x7f);
-    m_loData = static_cast<unsigned short>(data);
-  }
-  void setDelta(int delta) {
-    int data = delta >> 1;
-    m_hiData = static_cast<unsigned char>((data >> 16) | 0x80);
-    m_loData = static_cast<unsigned short>(data);
-  }
-};
-class DynamicStorage6 {
-public:
-  hkArray<Codec3Axis6> m_nodes;
-};
-template <class Storage> struct Tree : Storage {
-  hkAabb m_domain;
-  template <class DynamicTree>
-  void convertFromDynamicTree(const DynamicTree &dTree);
-};
-
-typedef hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> DynamicTree;
-template <>
-template <>
-// src: PC_PDB_2019 0x14167bbc0
-void Tree<DynamicStorage6>::convertFromDynamicTree<DynamicTree>(
-    const DynamicTree &dTree) {
-  m_nodes.clear();
-  m_domain.setEmpty();
-  if (!dTree.m_numLeaves)
-    return;
-  DynamicTree tree;
-  dTree.copyTo(tree);
-  const int count = tree.m_numLeaves * 2 - 1;
-  hkArray<hkAabb> bounds(count + 1);
-  bounds[0] = tree.m_nodes[1].m_aabb;
-  m_nodes.setSize(count);
-  m_domain = bounds[0];
-  Codec3Axis6 *nodes = m_nodes.begin();
-  const hkcdDynamicTree::CodecRawUint *next = tree.m_nodes.begin();
-  for (int i = 0; i < count; ++i) {
-    const hkcdDynamicTree::CodecRawUint &node = next[i + 1];
-    hkAabb child = node.m_aabb;
-    const hkAabb &parent = bounds[node.m_parent];
-    int data = node.m_children[1];
-    Codec3Axis6 &out = nodes[i];
-    Codec3Axis::pack(parent, child, out);
-    Codec3Axis::unpack(parent, out, bounds[i + 1]);
-    if (node.m_children[0])
-      nodes[i].setDelta(data - i - 1);
-    else
-      nodes[i].setData(data);
-  }
-}
-} // namespace hkcdStaticTree
-}   // namespace ns_hkcdStaticTree_Tree_convertFromDynamicTree_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32
-#pragma pop_macro("g_vectorfConstants")
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector
 
 // @f4 0x14167be80
-namespace ns_hkcdDynamicTree_Tree_copyTo_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32 {
+namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStorage32 {
 namespace hkcdDynamicTree
 {
 struct AnisotropicMetric;
@@ -868,4 +1074,241 @@ void Tree<Storage>::copyTo(Destination& destination) const
 
 template void Tree<DynamicStorage32>::copyTo(Tree<DynamicStorage32>&) const;
 }
-}   // namespace ns_hkcdDynamicTree_Tree_copyTo_hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32
+}   // namespace ns_hkcdDynamicTree_Tree_copyTo_DynamicStorage32
+
+// @f4 0x141684ff0
+namespace ns_hkcdTreeQueries_unary_hknpExternMeshShape_3 {
+extern "C" {
+    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+    extern unsigned long hkMemoryRouter_s_memoryRouter;
+}
+
+struct hkMemoryAllocator {
+    virtual void unused0();
+    virtual void unused1();
+    virtual void unused2();
+    virtual void unused3();
+    virtual void blockFree(void* p, int numBytes);
+};
+
+struct hkContainerHeapAllocatorObj : public hkMemoryAllocator {};
+extern "C" hkContainerHeapAllocatorObj hkContainerHeapAllocator_s_alloc;
+
+struct hkLifoAllocator {
+    void* m_vtable;
+    void* m_slabAllocator;
+    int m_slabSize;
+    int m_pad0;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
+
+protected:
+    void* allocateFromNewSlab(int numBytes);
+    void slowBlockFree(void* p, int numBytes);
+
+public:
+    __forceinline void* fastBlockAlloc(int numBytes) {
+        int aligned = (numBytes + 0x7f) & ~0x7f;
+        char* next = m_cur + aligned;
+        if (aligned <= m_slabSize && next <= m_end) {
+            void* ret = m_cur;
+            m_cur = next;
+            return ret;
+        }
+        return allocateFromNewSlab(aligned);
+    }
+
+    __forceinline void fastBlockFree(void* p, int numBytes) {
+        int aligned = (numBytes + 0xf) & ~0xf;
+        if (numBytes <= m_slabSize && (char*)p + aligned == m_cur && m_firstNonLifoEnd != p) {
+            m_cur = (char*)p;
+        } else {
+            slowBlockFree(p, aligned);
+        }
+    }
+};
+
+struct hkContainerHeapAllocator {};
+
+template <typename T, typename Allocator = hkContainerHeapAllocator>
+class hkArray {
+public:
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+namespace hknpExternMeshShapeInternals {
+    template <typename T>
+    struct AabbOverlaps {};
+}
+
+namespace hkcdStaticTree {
+    class DefaultTreeStorage6 {};
+    class DynamicStorage6 {};
+
+    template <typename Storage>
+    struct Tree {
+        struct Slot {
+            unsigned int m_data[12];
+        };
+    };
+}
+
+namespace hkcdTreeQueriesStacks {
+    template <int SIZE, typename T>
+    struct Dynamic {
+        T* m_data;
+        int m_size;
+        int m_capacityAndFlags;
+        void* m_initialMemory;
+        int m_initialCapacity;
+
+        __forceinline Dynamic() {
+            m_data = 0;
+            m_size = 0;
+            m_capacityAndFlags = (int)0x80000000;
+            m_initialCapacity = SIZE;
+            hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            void* mem = alloc->fastBlockAlloc(SIZE * (int)sizeof(T));
+            m_data = (T*)mem;
+            m_initialMemory = mem;
+            m_capacityAndFlags = (int)(0x80000000 | SIZE);
+        }
+
+        __forceinline ~Dynamic() {
+            void* p = m_initialMemory;
+            if (p == m_data) {
+                m_size = 0;
+            }
+            int numBytes = ((m_initialCapacity * (int)sizeof(T)) + 0x7f) & ~0x7f;
+            hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            alloc->fastBlockFree(p, numBytes);
+            m_size = 0;
+            if ((m_capacityAndFlags & (int)0x80000000) == 0) {
+                ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->blockFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(T));
+            }
+        }
+    };
+}
+
+template <template <int, typename> class STACK, int STACK_SIZE, int FLAGS>
+struct hkcdTreeQueries {
+    template <typename QUERY>
+    struct AabbOverlapsNoEarlyExitWrapper {};
+
+    template <typename TREE, typename STACK_TYPE, typename QUERY>
+    static void unary(const TREE& tree, STACK_TYPE& stack, QUERY& query);
+
+    template <typename TREE, typename QUERY>
+    static void unary(const TREE& tree, QUERY& query);
+};
+
+// src: PC_PDB_2019 0x141684ff0
+template <>
+template <>
+void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::unary<
+    hkcdStaticTree::DefaultTreeStorage6,
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<
+        hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> > > >(
+    const hkcdStaticTree::DefaultTreeStorage6& tree,
+    hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<
+        hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator> > >& query)
+{
+    hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
+    unary(tree, stack, query);
+}
+}   // namespace ns_hkcdTreeQueries_unary_hknpExternMeshShape_3
+
+// @f4 0x14168d660
+namespace ns_hknpExternMeshShapeData_ctor {
+// Havok's g_vectorfConstants[HK_QUADREAL_MAX] (the table itself is not in the shared symbol map).
+extern const hkQuadFloat32 g_vectorfConstants_33_m128_f32_0;
+
+class hknpExternMeshShapeBuildContext;
+
+namespace hkcdStaticTree {
+    // A compressed tree node (6-byte AABB encoding).  src: PC_PDB_2019 (struct name).  Reasoned layout.
+    struct Codec3Axis6 {
+        hkUint8 m_xyz[3];
+        hkUint8 m_hiData;
+        hkUint16 m_loData;
+    };
+
+    // The nodes of a static tree and the domain they are quantized in.  src: PC_PDB_2019 (struct layout)
+    struct DefaultTreeStorage6 {
+        DefaultTreeStorage6()
+        {
+            // hkAabb::setEmpty(), with the HK_QUADREAL_MAX constant named as data.
+            m_domain.m_min.m_quad = g_vectorfConstants_33_m128_f32_0;
+            m_domain.m_max.setNeg<4>(m_domain.m_min);
+        }
+
+        hkArray<Codec3Axis6> m_nodes;
+        hkAabb m_domain;
+    };
+}
+
+// A SIMD-friendly AABB tree.  src: PC_PDB_2019 (class name and member)
+class hkcdSimdTree {
+public:
+    struct Node {
+        hkVector4 m_lx;
+    };
+
+    hkcdSimdTree() { clear(); }
+    virtual ~hkcdSimdTree();
+
+    void clear();
+
+    hkArray<Node> m_nodes;
+};
+
+// src: PC_PDB_2019 (struct layout)
+struct hknpExternMeshShapeData : public hkReferencedObject {
+    hknpExternMeshShapeData();
+
+    hkcdStaticTree::DefaultTreeStorage6 m_aabbTree;
+    hkcdSimdTree m_simdTree;
+    hknpExternMeshShapeBuildContext* m_buildContext;
+};
+
+// src: PC_PDB_2019 0x14168d660
+hknpExternMeshShapeData::hknpExternMeshShapeData() : m_buildContext(nullptr)
+{
+}
+}   // namespace ns_hknpExternMeshShapeData_ctor
+
+// @f4 0x14168dc70
+namespace ns_hknpExternMeshShapeBuildContext_dtor {
+class hkSignal {
+public:
+    void destroy();
+    void* slots;
+};
+struct OwnedShapeSignal : public hkSignal { ~OwnedShapeSignal() { destroy(); } };
+class hknpShapeSignals {
+public:
+    OwnedShapeSignal m_shapeMutated,m_shapeDestroyed;
+};
+struct hkcdSimdTree : public hkBaseObject {
+    struct Node { unsigned char storage[112]; };
+    struct BuildContext {
+        virtual ~BuildContext();
+        void* m_parallel;
+        int m_numLevelToUnfold,m_log2ClusterSize,m_singlePassThreshold;
+        bool m_refitOnly;
+        hkArray<hkVector4f> m_points;
+    };
+    virtual ~hkcdSimdTree() {}
+    hkArray<Node> m_nodes;
+};
+struct __declspec(novtable) hknpExternMeshShapeBuildContext : public hkcdSimdTree::BuildContext {
+    virtual ~hknpExternMeshShapeBuildContext();
+    hkcdSimdTree m_backBuffer;
+    hknpShapeSignals m_signals;
+};
+// src: PC_PDB_2019 0x14168dc70
+hknpExternMeshShapeBuildContext::~hknpExternMeshShapeBuildContext() {}
+}   // namespace ns_hknpExternMeshShapeBuildContext_dtor

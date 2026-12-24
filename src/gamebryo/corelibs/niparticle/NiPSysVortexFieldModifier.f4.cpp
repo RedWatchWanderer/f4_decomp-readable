@@ -4,7 +4,7 @@
 // @f4 0x141c7bd40
 namespace ns_NiPSysVortexFieldModifier_CreateObject {
 // The thread's current memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // MemoryManager::GetSingleton's storage and its initialization fence.
 extern char MemoryManager_Instance_cbuffer[];
@@ -42,7 +42,7 @@ public:
 };
 
 // NiPoint3::UNIT_X
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class NiMemObject
 {
@@ -77,7 +77,7 @@ public:
     static NiObject* CreateObject();
 
 protected:
-    NiPSysVortexFieldModifier() : m_kDirection(NiPoint3_ZERO_2) {}
+    NiPSysVortexFieldModifier() : m_kDirection(NiPoint3_ZERO) {}
 
     NiPoint3 m_kDirection;
 };
@@ -86,8 +86,8 @@ protected:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    explicit MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
 };

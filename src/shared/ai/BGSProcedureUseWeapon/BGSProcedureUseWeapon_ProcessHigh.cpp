@@ -593,13 +593,13 @@ public:
 };
 typedef BSScrapArray<AttackChance> PotentialAttackArray;
 // BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>,BSScrapArrayAllocator>::Add<NiPointer<BGSAttackData>,float>
-extern unsigned int BSTArray_Add_NiPointer_BGSAttackData_float(PotentialAttackArray *self, NiPointer<BGSAttackData> aP0, float aP1);
+extern unsigned int BSTArray_Add_NiPointer_BGSAttackData(PotentialAttackArray *self, NiPointer<BGSAttackData> aP0, float aP1);
 // BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>,BSScrapArrayAllocator>::RemoveFast
-extern void BSTArray_RemoveFast_BGSProcedureUseWeapon(PotentialAttackArray *self, unsigned int aiIndex, unsigned int aiHowMany);
+extern void BSTArray_RemoveFast_BGSAttackData(PotentialAttackArray *self, unsigned int aiIndex, unsigned int aiHowMany);
 typedef BSScrapArray<InteractionUtils::InteractionCombatData> AttackAnimationArray;
 
 // BGSAttackData::GetAttackClipData
-extern bool BGSAttackData_GetAttackClipData_BGSAttackData(const InteractionUtils::InteractionCombatData &arAttackAnimation, float &arfHitFrameTime,
+extern bool BGSAttackData_GetAttackClipData_InteractionUtils(const InteractionUtils::InteractionCombatData &arAttackAnimation, float &arfHitFrameTime,
                           NiPoint3 &arHitFrameTranslation, NiPoint3 &arClipTranslation);
 
 // The ActionInput family, as in the matched sibling 0x140711700.
@@ -745,7 +745,7 @@ extern bool ActorEquipManager_UnequipObject(ActorEquipManager *self, Actor *apAc
                           const BGSEquipSlot *apSlotBeingReplaced);
 // ActorEquipManager::UnequipFormType
 extern void ActorEquipManager_UnequipFormType(ActorEquipManager *self, Actor &arActor, ENUM_FORM_ID aeFormType, bool abMultiple);
-extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_71;
+extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 // The Actor and TESObjectREFR members that return a class by value keep the member calling convention.
 class ActorCalls {
@@ -770,7 +770,7 @@ extern bool Actor_IsInSittingSleepingState(Actor *self, bool abIncludeMount);   
 enum ATTACK_STATE_ENUM {};
 extern ATTACK_STATE_ENUM Actor_GetAttackState(const Actor *self, BGSEquipIndex aEquipIndex); // Actor::GetAttackState
 extern bool Actor_IsInActiveCombat(const Actor *self);                         // Actor::IsInActiveCombat
-extern void Actor_SetLookAtTarget_NiPoint3_float_float_float(Actor *self, const NiPoint3 &arPoint, float afAngleTolerance, float afRotationSpeed,
+extern void Actor_SetLookAtTarget_NiPoint3(Actor *self, const NiPoint3 &arPoint, float afAngleTolerance, float afRotationSpeed,
                           float afRotationAcceleration); // Actor::SetLookAtTarget
 extern void Actor_ClearLookAtTarget(Actor *self);                  // Actor::ClearLookAtTarget
 extern bool Actor_HasObjects(const Actor *self, TESBoundObject *apObj, int aeFormID, int ainumber, unsigned int aId,
@@ -809,14 +809,14 @@ extern bool AIProcess_GetEquippedWeapon(const AIProcess *self, BGSEquipIndex aEq
 
 extern float CombatFormulas_CalcWeaponPower(const EquippedWeapon &arEquippedWeapon, const Actor &arFiringActor,
                            bool abPreviousPower); // CombatFormulas::CalcWeaponPower
-extern int ActorUtils_GetAttackAction_BGSObjectInstanceT_TESObjectWEAP(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon); // ActorUtils::GetAttackAction
+extern int ActorUtils_GetAttackAction_BGSObjectInstanceT(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon); // ActorUtils::GetAttackAction
 extern float CombatFormulas_CalcAttackActionPointsDrain(ActorValueOwner *apActor, BGSAttackData *apAttackData,
                            const BGSObjectInstanceT<TESObjectWEAP> &arWeapon); // CalcAttackActionPointsDrain
 extern float CombatAIFormulas_CalcAttackChance(Actor *apActor, Actor *apTarget, BGSAttackData *apAttackData); // CalcAttackChance
 extern bool RandomBool_float(float afPercentTrue);                                          // RandomBool
-extern bool CombatUtilities_IsTargetWithinStrikeAngle_Actor_TESObjectREFR_BGSAttackData_float_float_bool(Actor *apAttacker, TESObjectREFR *apTarget, BGSAttackData *apAttackData, float afAngleMult,
+extern bool CombatUtilities_IsTargetWithinStrikeAngle(Actor *apAttacker, TESObjectREFR *apTarget, BGSAttackData *apAttackData, float afAngleMult,
                           float *afDelta, bool abStriking); // CombatUtilities::IsTargetWithinStrikeAngle
-extern int BSRandom_Int_int_int(int aMin, int aMax);              // BSRandom::Int
+extern int BSRandom_Int_2(int aMin, int aMax);              // BSRandom::Int
 extern float BSRandom_Float(float aMin, float aMax);        // BSRandom::Float
 extern float BSRandom_Float0To1();                              // BSRandom::Float0To1
 
@@ -906,11 +906,11 @@ public:
 typedef BSTFactoryManager<BSFixedString, ExecStateCreator, 256> ExecStateFactoryManager;
 static_assert(offsetof(ExecStateFactoryManager, Creators.uiSize) == 0xc, "factory map size");
 static_assert(offsetof(ExecStateFactoryManager, Creators.pTable) == 0x1820, "factory map table");
-extern ExecStateFactoryManager &BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM();
-extern BSFixedString BGSTypedItem_TypeName_10;
+extern ExecStateFactoryManager &BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureTravelExecState;
 inline IProcedureTreeExecState *BGSProcedureTreeExecStateFactory::Create(const BSFixedString &arType) {
   IProcedureTreeExecState *pexecState = 0;
-  if (ExecStateCreator *pfactory = BSTSingletonImplicit_QInstance_BGSPackageProcedureSDM().GetFactory(arType))
+  if (ExecStateCreator *pfactory = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().GetFactory(arType))
     pexecState = pfactory->Create();
   return pexecState;
 }
@@ -969,7 +969,7 @@ public:
 };
 
 // BGSProcedureBase::ParameterArray::GetParam
-extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const void *self, unsigned int aiIndex, BGSPackageDataList &aPackageDataList);
+extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(const void *self, unsigned int aiIndex, BGSPackageDataList &aPackageDataList);
 // Q14: Keep GetSmartPointer visible to the compiler. HandleEntry is our name.
 struct HandleEntry {
     unsigned iHandleEntryBits;
@@ -1084,11 +1084,11 @@ public:
 class BGSProcedureUseWeapon : public BGSProcedureBase {
 protected:
   bool GetBoolParam(const BGSProcessContext &arContext, unsigned int auiIndex, bool aDefault) const {
-    BGSPackageDataBool *pdata = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, auiIndex, arContext.QPackageData()));
+    BGSPackageDataBool *pdata = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, auiIndex, arContext.QPackageData()));
     return pdata ? pdata->bData : aDefault;
   }
   float GetFloatParam(const BGSProcessContext &arContext, unsigned int auiIndex, float aDefault) const {
-    BGSPackageDataFloat *pdata = static_cast<BGSPackageDataFloat *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, auiIndex, arContext.QPackageData()));
+    BGSPackageDataFloat *pdata = static_cast<BGSPackageDataFloat *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, auiIndex, arContext.QPackageData()));
     return pdata ? pdata->GetValue() : aDefault;
   }
   void ProcessHigh(BGSProcessContext &arContext) const;
@@ -1142,7 +1142,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   NiPointer<TESObjectREFR> spattackTarget;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(pexecState->hAttackTarget, spattackTarget);
   AITargetContext targContext(actor, arContext.rParams.pQuest);
-  if (IAITarget *ptargets = static_cast<BGSPackageDataTargetSelector *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 2, data))) {
+  if (IAITarget *ptargets = static_cast<BGSPackageDataTargetSelector *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 2, data))) {
     ObjectRefHandle hupdatedTarget = ptargets->GetTargetHandle(targContext);
     NiPointer<TESObjectREFR> spupdatedTarget;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hupdatedTarget, spupdatedTarget);
@@ -1163,7 +1163,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   AIProcess_SetTarget(pproc, actor, ObjectRefHandle(pexecState->hAttackTarget));
   int eaimLocation = 3;
   if (spattackTarget) {
-    bool bforceTarget = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 3, data))->bData;
+    bool bforceTarget = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 3, data))->bData;
     if (bforceTarget) {
       ExtraDataList_SetForcedTarget(actor->spExtraList.pPtr, ObjectRefHandle(pexecState->hAttackTarget));
       actor->AddChange(0x80000000);
@@ -1175,7 +1175,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     if (!pexecState->pTravelExecState) {
       BGSProcedureTreeExecStateFactory::DestroySafe(pexecState->pTravelExecState);
       pexecState->pTravelExecState =
-          static_cast<BGSProcedureTravelExecState *>(BGSProcedureTreeExecStateFactory::Create(BGSTypedItem_TypeName_10));
+          static_cast<BGSProcedureTravelExecState *>(BGSProcedureTreeExecStateFactory::Create(BGSTypedItem_TypeName_BGSProcedureTravelExecState));
       pexecState->pTravelExecState->Init(pexecState->pLocation);
     }
     bool barrived = false;
@@ -1193,7 +1193,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   if (spattackTarget && !Actor_IsInActiveCombat(actor)) {
     bool bheadTrack = GetBoolParam(arContext, 4, false);
     // Q14: Put the conversion factor first to keep the two angle loads in order.
-    Actor_SetLookAtTarget_NiPoint3_float_float_float(actor, spattackTarget->data.Location, DEG_TO_RAD_BGSProcedureUseWeapon * fCombatAngleTolerance_uValue_str, 1.0f, 1.0f);
+    Actor_SetLookAtTarget_NiPoint3(actor, spattackTarget->data.Location, DEG_TO_RAD_BGSProcedureUseWeapon * fCombatAngleTolerance_uValue_str, 1.0f, 1.0f);
     if (bheadTrack)
       AIProcess_SetProcedureHeadTrackTarget(pproc, actor, spattackTarget);
   } else {
@@ -1236,14 +1236,14 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     }
     // Q14: Keep the two equip paths separate and return early on an empty inventory search.
     if (pexecState->pWeaponObject) {
-      if (ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, actor, pexecState->pWeaponObject, 0, 1, 0, true, false, true, false, false))
+      if (ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, pexecState->pWeaponObject, 0, 1, 0, true, false, true, false, false))
         pexecState->eUseWeaponStatus = 4;
     } else {
       GetObjectbyPackObjTypeFunctor functor(eweapPackObjType);
       ForEachInventoryItem(actor, functor, false);
       if (!functor.pFound)
         return;
-      if (ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, actor, functor.pFound, 0, 1, 0, true, false, true, false, false))
+      if (ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, functor.pFound, 0, 1, 0, true, false, true, false, false))
         pexecState->eUseWeaponStatus = 4;
     }
     return;
@@ -1251,16 +1251,16 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   // two-handed melee and bows (types 5..7)
   if (currentWeapon.pObject && IsBow5(static_cast<int>(currentWeapon.GetObject()->WeaponData.eType))) {
     AIProcess_SetTorchEvalTimer(pproc, fTorchEvaluationTimer_uValue_str);
-    ActorEquipManager_UnequipFormType(BSTSingletonSDMBase_pinstanceS_71, *actor, static_cast<ENUM_FORM_ID>(0x22), false);
+    ActorEquipManager_UnequipFormType(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, *actor, static_cast<ENUM_FORM_ID>(0x22), false);
   }
-  BGSPackageDataBool *prandomShots = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 5, data));
-  BGSPackageDataBool *pdoNoDamage = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 7, data));
-  BGSPackageDataBool *pcheckDistance = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 8, data));
-  BGSPackageDataInt *pvolleys = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 11, data));
-  BGSPackageDataBool *pallowCombat = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 14, data));
-  BGSPackageDataBool *pholdFire = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 15, data));
-  BGSPackageDataBool *pcheckClip = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 16, data));
-  BGSPackageDataInt *paimLocation = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 19, data));
+  BGSPackageDataBool *prandomShots = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 5, data));
+  BGSPackageDataBool *pdoNoDamage = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 7, data));
+  BGSPackageDataBool *pcheckDistance = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 8, data));
+  BGSPackageDataInt *pvolleys = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 11, data));
+  BGSPackageDataBool *pallowCombat = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 14, data));
+  BGSPackageDataBool *pholdFire = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 15, data));
+  BGSPackageDataBool *pcheckClip = static_cast<BGSPackageDataBool *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 16, data));
+  BGSPackageDataInt *paimLocation = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 19, data));
   bool brandomShots = prandomShots->bData;
   bool bdoNoDamage = pdoNoDamage->bData;
   bool bcheckDistance = pcheckDistance->bData;
@@ -1286,8 +1286,8 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   if (pexecState->sShotsToFire <= 0 && (currentWeapon.pObject || !bneedWeaponOrTarget)) {
     pexecState->sShotsToFire = 1;
     if (brandomShots) {
-      BGSPackageDataInt *pminShots = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 12, data));
-      BGSPackageDataInt *pmaxShots = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 13, data));
+      BGSPackageDataInt *pminShots = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 12, data));
+      BGSPackageDataInt *pmaxShots = static_cast<BGSPackageDataInt *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 13, data));
       int iminShots = pminShots->iData;
       int imaxShots = pmaxShots->iData;
       if (iminShots > imaxShots) {
@@ -1296,7 +1296,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         imaxShots = iminShots;
         iminShots = itemp;
       }
-      int ishots = BSRandom_Int_int_int(iminShots < 1 ? 1 : iminShots, imaxShots < 1 ? 1 : imaxShots);
+      int ishots = BSRandom_Int_2(iminShots < 1 ? 1 : iminShots, imaxShots < 1 ? 1 : imaxShots);
       pexecState->sShotsToFire = ishots > 0 ? ishots : pexecState->sShotsToFire;
     }
   }
@@ -1308,11 +1308,11 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         (currentWeapon.GetObject()->WeaponData.eType == 10 || currentWeapon.GetObject()->WeaponData.eType == 11) &&
         !bunlimitedVolleys && pexecState->sVolleysFired >= inumVolleys) {
       DrawWeaponMagicHands(actor, false);
-      if (ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_71, actor, currentWeapon, 1, 0, 0xffffffff, true, false, true, false, 0))
+      if (ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, currentWeapon, 1, 0, 0xffffffff, true, false, true, false, 0))
         pexecState->fUseItemTimer = 0.0f;
     } else if (brandomShots) {
-      BGSPackageDataFloat *pminTime = static_cast<BGSPackageDataFloat *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 9, data));
-      BGSPackageDataFloat *pmaxTime = static_cast<BGSPackageDataFloat *>(BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(&Parameters, 10, data));
+      BGSPackageDataFloat *pminTime = static_cast<BGSPackageDataFloat *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 9, data));
+      BGSPackageDataFloat *pmaxTime = static_cast<BGSPackageDataFloat *>(BGSProcedureBase_ParameterArray_GetParam_2(&Parameters, 10, data));
       float fminTime = pminTime->fData;
       float fmaxTime = pmaxTime->fData;
       if (fminTime > fmaxTime) {
@@ -1334,7 +1334,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
   }
   if (eweapPackObjType == 18) {
     if (currentWeapon.pObject) {
-      ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_71, actor, currentWeapon, 1, 0, 0xffffffff, true, false, true, false, 0);
+      ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, currentWeapon, 1, 0, 0xffffffff, true, false, true, false, 0);
       pexecState->eUseWeaponStatus = 4;
       return;
     }
@@ -1345,7 +1345,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
       ForEachInventoryItem(actor, functor, false);
       pweapon = functor.pFound;
     }
-    bool bequipped = pweapon && ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_71, actor, pweapon, 0, 1, 0, true,
+    bool bequipped = pweapon && ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, pweapon, 0, 1, 0, true,
                                            false, true, false, false);
     if (!bequipped) {
       arContext.SetNodeFailed();
@@ -1436,7 +1436,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         if (Actor_CanRangedAttack(actor, weaponEquipIndex) && bcanFire) {
           if (GetBoolParam(arContext, 6, false) && Actor_IsSneaking(actor))
             actor->bForceSneak = 0;
-          int iattackAction = ActorUtils_GetAttackAction_BGSObjectInstanceT_TESObjectWEAP(currentWeapon);
+          int iattackAction = ActorUtils_GetAttackAction_BGSObjectInstanceT(currentWeapon);
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
           TESActionData actionData(ActionInput::Normal, actor, rdefaults.QDefaultAction(iattackAction), spattackTarget,
                                    ActionInput::Data(weaponEquipIndex.uiIndex));
@@ -1483,7 +1483,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         breleaseTrigger = pexecState->sShotsFired >= pexecState->sShotsToFire;
       if ((bchargingAttack && (eweaponAttackState != 15 || breleaseTrigger)) ||
           (bautomatic && (!(eweaponAttackState == 15 || eweaponAttackState == 16) || breleaseTrigger))) {
-        int iattackAction = breleaseTrigger ? 39 : ActorUtils_GetAttackAction_BGSObjectInstanceT_TESObjectWEAP(currentWeapon);
+        int iattackAction = breleaseTrigger ? 39 : ActorUtils_GetAttackAction_BGSObjectInstanceT(currentWeapon);
         BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
         TESActionData actionData(ActionInput::Normal, actor, rdefaults.QDefaultAction(iattackAction), spattackTarget,
                                  ActionInput::Data(weaponEquipIndex.uiIndex));
@@ -1527,7 +1527,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         ++pexecState->ucPowerAttacks;
       pexecState->ucNormalAttacks = 20 - pexecState->ucPowerAttacks;
     }
-    int irandomAttack = BSRandom_Int_int_int(0, pexecState->ucNormalAttacks + pexecState->ucPowerAttacks);
+    int irandomAttack = BSRandom_Int_2(0, pexecState->ucNormalAttacks + pexecState->ucPowerAttacks);
     bool bpowerAttack = irandomAttack < pexecState->ucPowerAttacks;
     PotentialAttackArray potentialAttackArray(spattackDataMap->AttackDataMap.Size());
     AttackAnimationArray attackAnimationArray;
@@ -1556,7 +1556,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         float attackTime;
         NiPoint3 attackVector;
         NiPoint3 attackTranslation;
-        BGSAttackData_GetAttackClipData_BGSAttackData(attackAnimationArray[uianimIndex], attackTime, attackVector, attackTranslation);
+        BGSAttackData_GetAttackClipData_InteractionUtils(attackAnimationArray[uianimIndex], attackTime, attackVector, attackTranslation);
         // Q14: Use the vector dot product to compute squared displacement.
         if (attackVector.Dot(attackVector) > 0.001f)
           continue;
@@ -1566,7 +1566,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
           CombatFormulas_CalcAttackActionPointsDrain(actor, spattackData, currentWeapon) <= 0.0f) {
         float fattackChance = ptargetActor ? CombatAIFormulas_CalcAttackChance(actor, ptargetActor, spattackData) : 10.0f;
         if (fattackChance > 0.0f) {
-          BSTArray_Add_NiPointer_BGSAttackData_float(&potentialAttackArray, spattackData, fattackChance);
+          BSTArray_Add_NiPointer_BGSAttackData(&potentialAttackArray, spattackData, fattackChance);
           ftotalChance += fattackChance;
         }
       }
@@ -1597,7 +1597,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
       }
       if (RandomBool_float(potentialAttackArray[uiattackIndex].second)) {
         NiPointer<BGSAttackData> spattack = potentialAttackArray[uiattackIndex].first;
-        if (CombatUtilities_IsTargetWithinStrikeAngle_Actor_TESObjectREFR_BGSAttackData_float_float_bool(actor, spattackTarget, spattack, fCombatAttackStrikeAngleMult_uValue_str, 0, false)) {
+        if (CombatUtilities_IsTargetWithinStrikeAngle(actor, spattackTarget, spattack, fCombatAttackStrikeAngleMult_uValue_str, 0, false)) {
           bool bpower = AFLAG(spattack, 2);
           BGSDefaultObjectManager &rdefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
           TESActionData actionData(ActionInput::Normal, actor, rdefaults.QDefaultAction(bpower ? 59 : 37),
@@ -1616,7 +1616,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
         }
       }
       ftotalChance -= potentialAttackArray[uiattackIndex].second;
-      BSTArray_RemoveFast_BGSProcedureUseWeapon(&potentialAttackArray, uiattackIndex, 1);
+      BSTArray_RemoveFast_BGSAttackData(&potentialAttackArray, uiattackIndex, 1);
     }
     if (!battacked) {
       if (Actor_GetBlocking(actor)) {

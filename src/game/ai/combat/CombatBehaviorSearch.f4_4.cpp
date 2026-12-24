@@ -162,7 +162,7 @@ extern void CombatEnterCoverPathController_SetDisableAimController(CombatEnterCo
                           CombatAimController *);
 extern void CombatPath_AddPathController(CombatPath *, CombatPathController *);
 extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *, bool);
-extern void CombatBehaviorThread_Ascend_void(CombatBehaviorThread *);
+extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *);
 extern bool CombatCoverActorUtilities_StartAttackFromCover(Actor *);
 extern float BSRandom_Float(float, float);
 extern float AITimer_fTimer, fCombatSearchTakeCoverWaitTimeMin_uValue_str, fCombatSearchTakeCoverWaitTimeMax_uValue_str, fCombatSearchTakeCoverPeekTimeMin_uValue_str,
@@ -186,7 +186,7 @@ void CombatBehaviorSearchTakeCover::Update() {
     if (path->eState == 6) {
       CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
       CombatBehaviorThread_SetFailed(thread, true);
-      CombatBehaviorThread_Ascend_void(thread);
+      CombatBehaviorThread_Ascend(thread);
       return;
     }
     if (spCoverSearchResult.ptr &&
@@ -222,7 +222,7 @@ void CombatBehaviorSearchTakeCover::Update() {
       WaitTimer.fStartTime = AITimer_fTimer;
       WaitTimer.fTargetTime = wait;
     } else
-      CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+      CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
   }
 }
 }   // namespace ns_CombatBehaviorSearchTakeCover_Update

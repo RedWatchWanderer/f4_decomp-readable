@@ -1,6 +1,6 @@
 #include "f4_common.h"
 
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(void* data, uint64_t pageIndex);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* data, uint64_t pageIndex);
 
 namespace Scaleform
 {
@@ -37,7 +37,7 @@ unsigned int Scaleform::GFx::PathDataEncoder<PagedBytes>::WriteSInt15(int v)  //
         uint64_t pageIndex = data->Size >> 12;
         unsigned char encoded = (unsigned char)(v << 1);
         if (pageIndex >= data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(data, pageIndex);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(data, pageIndex);
         data->Pages[pageIndex][data->Size & 0xFFF] = encoded;
         result = 1;
     }
@@ -46,7 +46,7 @@ unsigned int Scaleform::GFx::PathDataEncoder<PagedBytes>::WriteSInt15(int v)  //
         uint64_t pageIndex = data->Size >> 12;
         unsigned char first = (unsigned char)((v << 1) | 1);
         if (pageIndex >= data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(data, pageIndex);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(data, pageIndex);
         data->Pages[pageIndex][data->Size & 0xFFF] = first;
         int second = v >> 7;
         ++data->Size;
@@ -54,7 +54,7 @@ unsigned int Scaleform::GFx::PathDataEncoder<PagedBytes>::WriteSInt15(int v)  //
         data = this->Data;
         uint64_t nextIndex = data->Size >> 12;
         if (nextIndex >= data->NumPages)
-            Scaleform_ArrayPagedBase_allocatePage_GFx_FontCompactor(data, nextIndex);
+            Scaleform_ArrayPagedBase_allocatePage_uchar(data, nextIndex);
         data->Pages[nextIndex][data->Size & 0xFFF] = (unsigned char)second;
         result = 2;
     }

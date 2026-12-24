@@ -25,7 +25,7 @@ struct Object
     void* m28; // +0x28
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern unsigned char PathFollowerStateKeepLastDirection_vftable[];
@@ -35,7 +35,7 @@ void* PathFollowerStateKeepLastDirection_ctor(Object* apArg1)
 {
     IPathFollowerState_ctor(apArg1);
     apArg1->m0 = PathFollowerStateKeepLastDirection_vftable;
-    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m10 = NiPoint3_ZERO;
     apArg1->m14 = NiPoint3_ZERO_y;
     (&apArg1->m18)[0] = NiPoint3_ZERO_z;
     apArg1->m20 = 0;
@@ -58,7 +58,7 @@ void PathFollowerStateKeepLastDirection_dtor(DispatchObject* self)
 }   // namespace ns_PathFollowerStateKeepLastDirection_dtor
 
 // @f4 0x142569060
-namespace ns_PathFollowerStateKeepLastDirection_Init_NiPoint3A_float_ICheckEndReachedFunctor {
+namespace ns_PathFollowerStateKeepLastDirection_Init_float {
 struct QueryState
 {
     void* owner;
@@ -67,26 +67,26 @@ struct QueryState
     float distance;
     const void* context;
 
-    void PathFollowerStateKeepLastDirection_Init_NiPoint3A_float_ICheckEndReachedFunctor(const __m128& direction, float distance, const void* context);
+    void PathFollowerStateKeepLastDirection_Init_float(const __m128& direction, float distance, const void* context);
 };
 
-void QueryState::PathFollowerStateKeepLastDirection_Init_NiPoint3A_float_ICheckEndReachedFunctor(const __m128& queryDirection, float queryDistance,
+void QueryState::PathFollowerStateKeepLastDirection_Init_float(const __m128& queryDirection, float queryDistance,
                               const void* queryContext)
 {
     _mm_store_ps(direction.m128_f32, _mm_load_ps(queryDirection.m128_f32));
     distance = queryDistance;
     context = queryContext;
 }
-}   // namespace ns_PathFollowerStateKeepLastDirection_Init_NiPoint3A_float_ICheckEndReachedFunctor
+}   // namespace ns_PathFollowerStateKeepLastDirection_Init_float
 
 // @f4 0x142569080
-namespace ns_PathFollowerStateKeepLastDirection_Init_NiPoint3A {
+namespace ns_PathFollowerStateKeepLastDirection_Init {
 // Stores a 16-byte vector into the object's member at offset 0x10.
-void PathFollowerStateKeepLastDirection_Init_NiPoint3A(void* object, const __m128* value)
+void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* value)
 {
     *reinterpret_cast<__m128*>(static_cast<char*>(object) + 0x10) = *value;
 }
-}   // namespace ns_PathFollowerStateKeepLastDirection_Init_NiPoint3A
+}   // namespace ns_PathFollowerStateKeepLastDirection_Init
 
 // @f4 0x142569210
 namespace ns_PathFollowerStateKeepLastDirection_SaveGame {
@@ -239,3 +239,59 @@ void* PathFollowerStateKeepLastDirection::PathFollowerStateKeepLastDirection_sca
 	return this;
 }
 }   // namespace ns_PathFollowerStateKeepLastDirection_scalar_deleting_dtor
+
+// @f4 0x142b408e0
+namespace ns_init_DEG_15_PathFollowerStateKeepLastDirection {
+extern float DEG_1_PathFollowerStateKeepLastDirection;
+extern float DEG_15_PathFollowerStateKeepLastDirection;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_PathFollowerStateKeepLastDirection()
+{
+    DEG_15_PathFollowerStateKeepLastDirection = DEG_1_PathFollowerStateKeepLastDirection * 15.0f;
+}
+}   // namespace ns_init_DEG_15_PathFollowerStateKeepLastDirection
+
+// @f4 0x142b40900
+namespace ns_init_DEG_1_PathFollowerStateKeepLastDirection {
+extern float DEG_TO_RAD_PathFollowerStateKeepLastDirection;
+extern float DEG_1_PathFollowerStateKeepLastDirection;
+
+void init_DEG_1_PathFollowerStateKeepLastDirection()
+{
+    DEG_1_PathFollowerStateKeepLastDirection = DEG_TO_RAD_PathFollowerStateKeepLastDirection;
+}
+}   // namespace ns_init_DEG_1_PathFollowerStateKeepLastDirection
+
+// @f4 0x142b40920
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection {
+extern float DEG_15_PathFollowerStateKeepLastDirection;
+extern float fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection()
+{
+    fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection = DEG_15_PathFollowerStateKeepLastDirection;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PathFollowerStateKeepLastDirection
+
+// @f4 0x142b40940
+namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateKeepLastDirection {
+extern float DEG_1_PathFollowerStateKeepLastDirection;
+extern float fSmallAngleS_PathFollowerStateKeepLastDirection;
+
+void init_Movement_Constants_fSmallAngleS_PathFollowerStateKeepLastDirection()
+{
+    fSmallAngleS_PathFollowerStateKeepLastDirection = DEG_1_PathFollowerStateKeepLastDirection;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_PathFollowerStateKeepLastDirection
+
+// @f4 0x142b40960
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateKeepLastDirection {
+extern float DEG_1_PathFollowerStateKeepLastDirection;
+extern float fSmallAngleSpeedS_PathFollowerStateKeepLastDirection;
+
+void init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateKeepLastDirection()
+{
+    fSmallAngleSpeedS_PathFollowerStateKeepLastDirection = DEG_1_PathFollowerStateKeepLastDirection;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathFollowerStateKeepLastDirection

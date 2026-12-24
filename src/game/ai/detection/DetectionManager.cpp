@@ -1,4 +1,5 @@
 // Functions of game/ai/detection/DetectionManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -10,24 +11,25 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
 // @f4 0x140f5f9b0
-namespace ns_lambda_3917b636_operator_call_DetectionManager {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DetectionManager_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_DetectionManager(unsigned int* apValue, void** appObject)
+bool DetectionManager_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_DetectionManager
+}   // namespace ns_DetectionManager_lambda_3917b636_operator_call
 
 // @f4 0x140f5fa00
-namespace ns_lambda_4b841932_operator_call_DetectionManager {
+namespace ns_DetectionManager_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -35,30 +37,30 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_DetectionManager(void* context, ManagedObject* const& object)
+bool DetectionManager_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_DetectionManager
+}   // namespace ns_DetectionManager_lambda_4b841932_operator_call
 
 // @f4 0x140f5fa80
 namespace ns_DetectionManager_Create {
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 struct MemoryScope {
-    explicit MemoryScope(uint32_t value) throw() : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~MemoryScope() throw() { etMemContextS_2 = saved; }
+    explicit MemoryScope(uint32_t value) throw() : saved(etMemContextS) { etMemContextS = value; }
+    ~MemoryScope() throw() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -299,9 +301,9 @@ struct __declspec(align(16)) bhkPickData {
 extern "C" {
 extern TES* tes_2;
 CFilter* Actor_GetCollisionFilter(TESObjectREFR* ref, CFilter* outFilter);
-bhkPickData* bhkPickData_ctor_CFilter_NiPoint3_NiPoint3(bhkPickData* self, uint32_t filterInfo, const NiPoint3* from, const NiPoint3* to);
+bhkPickData* bhkPickData_ctor_NiPoint3(bhkPickData* self, uint32_t filterInfo, const NiPoint3* from, const NiPoint3* to);
 SpecificItemCollector* SpecificItemCollector_ctor(SpecificItemCollector* self, TESObjectREFR* target);
-NiAVObject* TES_Pick_bhkPickData(TES* tes, bhkPickData* pickData);
+NiAVObject* TES_Pick(TES* tes, bhkPickData* pickData);
 TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* obj);
 }
 
@@ -332,13 +334,13 @@ bool CheckLightLineOfSight(void* self, BSLight* light, TESObjectREFR* target, co
         CFilter filter;
         CFilter* filterPtr = Actor_GetCollisionFilter(target, &filter);
         bhkPickData pickData;
-        bhkPickData_ctor_CFilter_NiPoint3_NiPoint3(&pickData, (static_cast<uint32_t>(filterPtr->systemGroup) << 16) | 0x29u, &lightPos, targetPos);
+        bhkPickData_ctor_NiPoint3(&pickData, (static_cast<uint32_t>(filterPtr->systemGroup) << 16) | 0x29u, &lightPos, targetPos);
         SpecificItemCollector collector;
         SpecificItemCollector_ctor(&collector, target);
         pickData.collector = &collector;
         pickData.pickType = 1;
 
-        NiAVObject* hitObj = TES_Pick_bhkPickData(tes_2, &pickData);
+        NiAVObject* hitObj = TES_Pick(tes_2, &pickData);
         TESObjectREFR* hitRef = hitObj ? TESObjectREFR_FindReferenceFor3D(hitObj) : nullptr;
         if (hitRef != target && hitObj != nullptr) {
             result = false;
@@ -530,29 +532,29 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
 }   // namespace ns_DetectionManager_CanRunDetection
 
 // @f4 0x140f60a40
-namespace ns_lambda_9910d7d4_operator_call {
+namespace ns_DetectionManager_lambda_9910d7d4_operator_call {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_9910d7d4_operator_call(void** owner)
+int32_t DetectionManager_lambda_9910d7d4_operator_call(void** owner)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_9910d7d4_operator_call
+}   // namespace ns_DetectionManager_lambda_9910d7d4_operator_call
 
 // @f4 0x140f60a70
-namespace ns_lambda_2f9be478_operator_call {
+namespace ns_DetectionManager_lambda_2f9be478_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
 
-int32_t lambda_2f9be478_operator_call(void** owner)
+int32_t DetectionManager_lambda_2f9be478_operator_call(void** owner)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
     return true;
 }
-}   // namespace ns_lambda_2f9be478_operator_call
+}   // namespace ns_DetectionManager_lambda_2f9be478_operator_call
 
 // @f4 0x140f60aa0
-namespace ns_lambda_f9526f6e_operator_call {
+namespace ns_DetectionManager_lambda_f9526f6e_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -563,62 +565,62 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_f9526f6e_operator_call(HandleOwner* owner, void** handle)
+bool DetectionManager_lambda_f9526f6e_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_f9526f6e_operator_call
+}   // namespace ns_DetectionManager_lambda_f9526f6e_operator_call
 
 // @f4 0x140f60b20
-namespace ns_lambda_dcf31e28_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_DetectionManager_lambda_dcf31e28_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_dcf31e28_operator_call(unsigned int* apValue, void** appObject)
+bool DetectionManager_lambda_dcf31e28_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_dcf31e28_operator_call
+}   // namespace ns_DetectionManager_lambda_dcf31e28_operator_call
 
 // @f4 0x140f60bd0
-namespace ns_lambda_32f0e184_operator_call {
+namespace ns_DetectionManager_lambda_32f0e184_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_32f0e184_operator_call(void*, void** handle)
+bool DetectionManager_lambda_32f0e184_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_32f0e184_operator_call
+}   // namespace ns_DetectionManager_lambda_32f0e184_operator_call
 
 // @f4 0x140f60bf0
-namespace ns_lambda_32f0e184_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_32f0e184_helper_func_cdecl(void* apArg)
+bool DetectionManager_lambda_32f0e184_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_32f0e184_helper_func_cdecl
+}   // namespace ns_DetectionManager_lambda_32f0e184_helper_func_cdecl
 
 // @f4 0x140f60c40
-namespace ns_lambda_2c5fce7e_operator_call {
+namespace ns_DetectionManager_lambda_2c5fce7e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -630,27 +632,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_2c5fce7e_operator_call(void* context, Entry** item)
+bool DetectionManager_lambda_2c5fce7e_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_2c5fce7e_operator_call
+}   // namespace ns_DetectionManager_lambda_2c5fce7e_operator_call
 
 // @f4 0x140f60c90
-namespace ns_lambda_2c5fce7e_helper_func_cdecl {
+namespace ns_DetectionManager_lambda_2c5fce7e_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -658,26 +660,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_2c5fce7e_helper_func_cdecl(ManagedObject* const& object)
+bool DetectionManager_lambda_2c5fce7e_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_2c5fce7e_helper_func_cdecl
+}   // namespace ns_DetectionManager_lambda_2c5fce7e_helper_func_cdecl
 
 // @f4 0x140f60d10
-namespace ns_lambda_0ab4827b_operator_call {
+namespace ns_DetectionManager_lambda_0ab4827b_operator_call {
 // src: modding community (TESForm, formType at 0x1A)
 struct TESForm
 {
@@ -697,7 +699,7 @@ struct FormTypeFilter
     void** array;
 };
 
-uint32_t lambda_0ab4827b_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+uint32_t DetectionManager_lambda_0ab4827b_operator_call(const FormTypeFilter* filter, TESForm* const& form)
 {
     if (form->formType == *filter->formType)
     {
@@ -705,22 +707,22 @@ uint32_t lambda_0ab4827b_operator_call(const FormTypeFilter* filter, TESForm* co
     }
     return 1;
 }
-}   // namespace ns_lambda_0ab4827b_operator_call
+}   // namespace ns_DetectionManager_lambda_0ab4827b_operator_call
 
 // @f4 0x140f60d50
-namespace ns_lambda_5a83f995_operator_call {
+namespace ns_DetectionManager_lambda_5a83f995_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_5a83f995_operator_call(void* apArg1)
+int DetectionManager_lambda_5a83f995_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_5a83f995_operator_call
+}   // namespace ns_DetectionManager_lambda_5a83f995_operator_call
 
 // @f4 0x140f60d90
-namespace ns_lambda_f114b8ba_operator_call {
+namespace ns_DetectionManager_lambda_f114b8ba_operator_call {
 struct Form
 {
     uint64_t unk00;
@@ -750,11 +752,11 @@ struct Functor
     }
 };
 
-uint32_t lambda_f114b8ba_operator_call(Functor* self, Form** form)
+uint32_t DetectionManager_lambda_f114b8ba_operator_call(Functor* self, Form** form)
 {
     return (*self)(form);
 }
-}   // namespace ns_lambda_f114b8ba_operator_call
+}   // namespace ns_DetectionManager_lambda_f114b8ba_operator_call
 
 // @f4 0x140f60f50
 namespace ns_Find_DetectionManager {
@@ -773,14 +775,14 @@ int Find_DetectionManager(Arr* arr, void* key, uint32_t start)
 }   // namespace ns_Find_DetectionManager
 
 // @f4 0x140f60fa0
-namespace ns_Find_DetectionManager_2 {
+namespace ns_Find_NiPointer_ActorKnowledge_BSTArray {
 struct PointerArray {
     void** elements;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
 };
-int32_t Find_DetectionManager_2(PointerArray* array, void* const& item)
+int32_t Find_NiPointer_ActorKnowledge_BSTArray(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
@@ -790,10 +792,10 @@ int32_t Find_DetectionManager_2(PointerArray* array, void* const& item)
     }
     return index;
 }
-}   // namespace ns_Find_DetectionManager_2
+}   // namespace ns_Find_NiPointer_ActorKnowledge_BSTArray
 
 // @f4 0x140f60ff0
-namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -812,7 +814,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_u_int(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -820,10 +822,10 @@ PointerEntryArray* BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x140f61050
-namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int {
+namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint {
 // The two base constructors of the array pair are not declared in BSTArray.h yet;
 // they are called here as free functions taking the object pointer.
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -832,12 +834,12 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFun
 
 // A container that owns its block through a heap allocator (0x00) and keeps the
 // element count in the array base (0x10).
-struct BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int_Storage {
+struct BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase array;
 };
 
-BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int_Storage* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int(BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int_Storage* storage, uint32_t count)
+BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint(BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint_Storage* storage, uint32_t count)
 {
     BSTArrayHeapAllocator_ctor(&storage->allocator);
     BSTArrayBase_ctor(&storage->array);
@@ -847,24 +849,24 @@ BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int_Storage* BSTA
 
     return storage;
 }
-}   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_u_int
+}   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x140f610b0
-namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_void {
+namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManager {
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
 // Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_void(Obj* self)
+Obj* BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManager(Obj* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);
     return self;
 }
-}   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_void
+}   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_ctor_DetectionManager
 
 // @f4 0x140f610e0
-namespace ns_BSTBinaryHeap_ctor_DetectionManager {
+namespace ns_BSTBinaryHeap_ctor_NiPointer {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -883,7 +885,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTBinaryHeap_ctor_DetectionManager(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTBinaryHeap_ctor_NiPointer(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -891,7 +893,7 @@ PointerEntryArray* BSTBinaryHeap_ctor_DetectionManager(PointerEntryArray* array,
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTBinaryHeap_ctor_DetectionManager
+}   // namespace ns_BSTBinaryHeap_ctor_NiPointer
 
 // @f4 0x140f61140
 namespace ns_BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor {
@@ -924,7 +926,7 @@ PointerEntryArray* BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeC
 }   // namespace ns_BSTDefaultBinaryHeap_NiPointer_ActorKnowledge_ActorKnowledgeCompare_ctor
 
 // @f4 0x140f611a0
-namespace ns_BSTPriorityQueue_ctor_DetectionManager {
+namespace ns_BSTPriorityQueue_ctor_NiPointer {
 // One element of the pointer array: a single word.  src: reasoned name
 struct PointerEntry
 {
@@ -943,7 +945,7 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFu
                    uint32_t capacity, uint32_t elementSize);
 
 // Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTPriorityQueue_ctor_DetectionManager(PointerEntryArray* array, uint32_t capacity)
+PointerEntryArray* BSTPriorityQueue_ctor_NiPointer(PointerEntryArray* array, uint32_t capacity)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor(&array->count);
@@ -951,7 +953,7 @@ PointerEntryArray* BSTPriorityQueue_ctor_DetectionManager(PointerEntryArray* arr
     BSTArrayBase_InitialReserve(&array->count, &reserve, capacity, sizeof(PointerEntry));
     return array;
 }
-}   // namespace ns_BSTPriorityQueue_ctor_DetectionManager
+}   // namespace ns_BSTPriorityQueue_ctor_NiPointer
 
 // @f4 0x140f61200
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor {
@@ -1034,7 +1036,7 @@ void DetectionManager_dtor(Object* apThis)
 }   // namespace ns_DetectionManager_dtor
 
 // @f4 0x140f612e0
-namespace ns_NiPointer_ActorKnowledge_operator_assign_NiPointer_ActorKnowledge {
+namespace ns_NiPointer_ActorKnowledge_operator_assign_DetectionManager {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -1043,7 +1045,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ActorKnowledge_operator_assign_NiPointer_ActorKnowledge(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -1057,10 +1059,10 @@ OwnedRef** NiPointer_ActorKnowledge_operator_assign_NiPointer_ActorKnowledge(Own
     }
     return destination;
 }
-}   // namespace ns_NiPointer_ActorKnowledge_operator_assign_NiPointer_ActorKnowledge
+}   // namespace ns_NiPointer_ActorKnowledge_operator_assign_DetectionManager
 
 // @f4 0x140f61320
-namespace ns_NiPointer_DetectionState_operator_assign_NiPointer_DetectionState {
+namespace ns_NiPointer_DetectionState_operator_assign_DetectionManager {
 class OwnedRef {
 public:
     virtual ~OwnedRef();
@@ -1069,7 +1071,7 @@ public:
 };
 
 // src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_DetectionState_operator_assign_NiPointer_DetectionState(OwnedRef** destination, OwnedRef* const* source) {
+OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* source) {
     auto next = *source;
     auto previous = *destination;
     if (previous != next) {
@@ -1083,7 +1085,7 @@ OwnedRef** NiPointer_DetectionState_operator_assign_NiPointer_DetectionState(Own
     }
     return destination;
 }
-}   // namespace ns_NiPointer_DetectionState_operator_assign_NiPointer_DetectionState
+}   // namespace ns_NiPointer_DetectionState_operator_assign_DetectionManager
 
 // @f4 0x140f613b0
 namespace ns_NiPointer_DetectionState_scalar_deleting_dtor {
@@ -1284,30 +1286,30 @@ uint32_t NiPointerDetectionStateArray::AddUninitialized()
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x140f615c0
-namespace ns_BSTBinaryHeap_AdjustPriorityHelper_DetectionManager {
+namespace ns_BSTBinaryHeap_AdjustPriorityHelper_NiPointer {
 struct Container
 {
     uint8_t unknown000[0x10];
     uint32_t unknown010;
 };
 
-uint32_t BSTBinaryHeap_MoveUp_DetectionManager();
-void BSTBinaryHeap_MoveDown_DetectionManager(Container* container, uint32_t index);
+uint32_t BSTBinaryHeap_MoveUp_NiPointer();
+void BSTBinaryHeap_MoveDown_NiPointer(Container* container, uint32_t index);
 
-bool BSTBinaryHeap_AdjustPriorityHelper_DetectionManager(Container* container, uint32_t index)
+bool BSTBinaryHeap_AdjustPriorityHelper_NiPointer(Container* container, uint32_t index)
 {
     if (index < container->unknown010)
     {
-        if (BSTBinaryHeap_MoveUp_DetectionManager() == index)
-            BSTBinaryHeap_MoveDown_DetectionManager(container, index);
+        if (BSTBinaryHeap_MoveUp_NiPointer() == index)
+            BSTBinaryHeap_MoveDown_NiPointer(container, index);
         return true;
     }
     return false;
 }
-}   // namespace ns_BSTBinaryHeap_AdjustPriorityHelper_DetectionManager
+}   // namespace ns_BSTBinaryHeap_AdjustPriorityHelper_NiPointer
 
 // @f4 0x140f61610
-namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer_ActorKnowledge {
+namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer {
 // A pointer that keeps the object it holds alive.  src: RTTI
 template <class T>
 class NiPointer
@@ -1389,7 +1391,7 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
     }
     return false;
 }
-}   // namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer_ActorKnowledge
+}   // namespace ns_BSTBinaryHeap_AdjustPriorityImpl_NiPointer
 
 // @f4 0x140f61690
 namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_Clear {
@@ -1510,6 +1512,142 @@ bool HeapPointerArray::BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_I
 }
 }   // namespace ns_BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_InitialReserve
 
+// @f4 0x140f61820
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BSTBinaryHeap_MoveDown_NiPointer {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
+// and template arguments of the stand-in types; template parameter names are ours; bytes no
+// member names are gaps named by their offset)
+class Actor;
+class ActorKnowledge;
+class DetectionListener;
+class DetectionState;
+enum FIGHT_REACTION;
+
+// src: PDB 1.10.155 (the class template, from its instance BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>
+// (the parameter names are ours), base, members at their offsets, the size, 0x18)
+template <class TElement, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    TElement& operator[](unsigned int aiIndex) { return static_cast<TElement*>(QBuffer())[aiIndex]; }
+    const TElement& operator[](unsigned int aiIndex) const { return static_cast<const TElement*>(QBuffer())[aiIndex]; }
+};
+
+// src: PDB 1.10.155 (the class template, from its instance NiPointer<ActorKnowledge> (the parameter names are ours),
+// members at their offsets, the size, 0x8)
+template <class TElement>
+class NiPointer
+{
+public:
+    NiPointer(const NiPointer<TElement>& arPtr);
+    NiPointer(TElement* apObject);
+    NiPointer();
+    ~NiPointer();
+    NiPointer<TElement>& operator=(const NiPointer<TElement>& arPtr);
+
+    TElement* operator->() const { return m_pObject; }
+
+    TElement* m_pObject;
+};
+
+// src: PDB 1.10.155 (the class, operator float(), members at their offsets, the size, 0x4)
+class AITimeStamp
+{
+public:
+    operator float() const { return fTimeStamp; }
+
+    float fTimeStamp;
+};
+
+// src: PDB 1.10.155 (base, the constructors, members at their offsets, static members, the size, 0x58)
+class ActorKnowledge : public NiRefObject
+{
+public:
+    ActorKnowledge(Actor* apOwner, Actor* apTarget);
+    ActorKnowledge();
+    AITimeStamp QDetectionQueuedTimeStamp();
+
+    static BSSpinLock QueuedDetectionListenerLock;
+    static BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator> QueuedDetectionListenerArray;
+
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hOwner;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;
+    FIGHT_REACTION eFactionFightReaction;
+    AITimeStamp fShouldAttackTargetTimeStamp;
+    float fDamagePerSecond;
+    NiPointer<DetectionState> spDetectionState;
+    BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator> ListenerArray;
+    int iFlags;
+    AITimeStamp fDetectionQueuedTimeStamp;
+    BSSpinLock Lock;
+};
+
+// src: PDB 1.10.155
+inline AITimeStamp ActorKnowledge::QDetectionQueuedTimeStamp()
+{
+    return fDetectionQueuedTimeStamp;
+}
+
+// src: PDB 1.10.155 (the class, operator(), parameter names, the size, 0x1)
+class ActorKnowledgeCompare
+{
+public:
+    bool operator()(const NiPointer<ActorKnowledge>& arElement1, const NiPointer<ActorKnowledge>& arElement2)
+    {
+        return arElement1->QDetectionQueuedTimeStamp() > arElement2->QDetectionQueuedTimeStamp();
+    }
+};
+
+// src: PDB 1.10.155 (the class template, from its instance BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare,
+// BSTArrayHeapAllocator> (the parameter names are ours), base, the destructor, the constructors, the copy assignment,
+// parameter names, members at their offsets, the size, 0x18)
+// src: PC_PDB_2019 0x140f61820 (function name, parameter and locals)
+template <class TElement, class TCompare, class TAllocator>
+class BSTBinaryHeap : private TCompare
+{
+public:
+    BSTBinaryHeap(const BSTBinaryHeap<TElement, TCompare, TAllocator>&);
+    BSTBinaryHeap(unsigned int aiReserveSize);
+    ~BSTBinaryHeap();
+    const BSTBinaryHeap<TElement, TCompare, TAllocator>& operator=(const BSTBinaryHeap<TElement, TCompare, TAllocator>&);
+
+    BSTArray<TElement, TAllocator> HeapArray;
+
+protected:
+    unsigned int MoveDown(unsigned int aiIndex);
+};
+
+template <>
+unsigned int BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHeapAllocator>::MoveDown(unsigned int aiIndex)
+{
+    if (aiIndex >= (HeapArray.size >> 1))
+        return aiIndex;
+
+    char tempBuffer[sizeof(NiPointer<ActorKnowledge>)];
+    memcpy_s(tempBuffer, sizeof(tempBuffer), &HeapArray[aiIndex], sizeof(NiPointer<ActorKnowledge>));
+
+    unsigned int uiOriginalIndex = aiIndex;
+    while (aiIndex < (HeapArray.size >> 1))
+    {
+        unsigned int uiLeftChildIndex = (aiIndex << 1) + 1;
+        unsigned int uiChildIndex = uiLeftChildIndex;
+        if (uiLeftChildIndex < HeapArray.size - 1 && operator()(HeapArray[uiLeftChildIndex], HeapArray[uiLeftChildIndex + 1]))
+            uiChildIndex = uiLeftChildIndex + 1;
+        if (operator()(HeapArray[uiChildIndex], *reinterpret_cast<NiPointer<ActorKnowledge>*>(&tempBuffer)))
+            break;
+        memcpy_s(&HeapArray[aiIndex], sizeof(NiPointer<ActorKnowledge>), &HeapArray[uiChildIndex], sizeof(NiPointer<ActorKnowledge>));
+        aiIndex = uiChildIndex;
+    }
+    if (aiIndex != uiOriginalIndex)
+        memcpy_s(&HeapArray[aiIndex], sizeof(NiPointer<ActorKnowledge>), tempBuffer, sizeof(NiPointer<ActorKnowledge>));
+    return aiIndex;
+}
+}   // namespace ns_BSTBinaryHeap_MoveDown_NiPointer
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+
 // @f4 0x140f61930
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems {
 // BSTArray<char*, BSTArrayHeapAllocator>
@@ -1524,7 +1662,7 @@ void BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems(CharPtrAr
 }   // namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x140f61960
-namespace ns_BSTBinaryHeap_MoveUp_DetectionManager {
+namespace ns_BSTBinaryHeap_MoveUp_NiPointer {
 // src: PC_PDB_2019 0x140f61960
 
 // An entry's ordering key, at offset 0x4C of ActorKnowledge.  The heap orders entries by the float value.
@@ -1623,10 +1761,10 @@ unsigned int BSTBinaryHeap<T, Compare, Allocator>::MoveUp(unsigned int aiIndex)
 }
 
 template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTBinaryHeap_MoveUp_DetectionManager
+}   // namespace ns_BSTBinaryHeap_MoveUp_NiPointer
 
 // @f4 0x140f61a30
-namespace ns_BSTPriorityQueue_Peek_NiPointer_ActorKnowledge {
+namespace ns_BSTPriorityQueue_Peek_NiPointer {
 struct Object;
 struct Object2;
 struct Object3;
@@ -1663,7 +1801,7 @@ struct Object5
     int m8;
 };
 
-bool BSTPriorityQueue_Peek_NiPointer_ActorKnowledge(Object* arElement, Object2* apArg1)
+bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
 {
     if (arElement->m10 == 0)
     {
@@ -1694,10 +1832,10 @@ bool BSTPriorityQueue_Peek_NiPointer_ActorKnowledge(Object* arElement, Object2* 
     }
     return true;
 }
-}   // namespace ns_BSTPriorityQueue_Peek_NiPointer_ActorKnowledge
+}   // namespace ns_BSTPriorityQueue_Peek_NiPointer
 
 // @f4 0x140f61a80
-namespace ns_BSTBinaryHeap_PeekImpl_NiPointer_ActorKnowledge {
+namespace ns_BSTBinaryHeap_PeekImpl_NiPointer {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 struct Object;
 struct Object2;
@@ -1736,7 +1874,7 @@ struct Object5
 };
 
 // BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::PeekImpl in the 2019 PC symbols; placeholder name kept (template: BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::PeekImpl)
-bool BSTBinaryHeap_PeekImpl_NiPointer_ActorKnowledge(Object* arElement, Object2* apArg1)
+bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
 {
     if (arElement->m10 == 0)
     {
@@ -1767,10 +1905,10 @@ bool BSTBinaryHeap_PeekImpl_NiPointer_ActorKnowledge(Object* arElement, Object2*
     }
     return true;
 }
-}   // namespace ns_BSTBinaryHeap_PeekImpl_NiPointer_ActorKnowledge
+}   // namespace ns_BSTBinaryHeap_PeekImpl_NiPointer
 
 // @f4 0x140f61ae0
-namespace ns_BSTBinaryHeap_PopImpl_DetectionManager {
+namespace ns_BSTBinaryHeap_PopImpl_NiPointer {
 // What the detection manager remembers about one actor.  src: PDB 2019-10-20
 class ActorKnowledge
 {
@@ -1855,16 +1993,16 @@ bool BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHea
     MoveDown(0);
     return true;
 }
-}   // namespace ns_BSTBinaryHeap_PopImpl_DetectionManager
+}   // namespace ns_BSTBinaryHeap_PopImpl_NiPointer
 
 // @f4 0x140f61b70
-namespace ns_BSTBinaryHeap_PushImpl_NiPointer_ActorKnowledge {
+namespace ns_BSTBinaryHeap_PushImpl_NiPointer {
 // Vtables the array's growth callback carries: the heap allocator's functor and its base.  // src: PDB 1.10.155
 extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::MoveUp  // src: PDB 1.10.155
-extern void BSTBinaryHeap_MoveUp_DetectionManager(void * apHeap, uint32_t auiIndex);
+extern void BSTBinaryHeap_MoveUp_NiPointer(void * apHeap, uint32_t auiIndex);
 
 // ActorKnowledge: what the detection manager remembers about one actor.  Only its reference count is used here.
 // src: PDB 1.10.155
@@ -1946,12 +2084,12 @@ bool BSTBinaryHeap<T, TCompare, TAllocator>::PushImpl(const T & arElement)
 
     bool bPushed = uiIndex != 0xFFFFFFFFu;
     if (bPushed)
-        BSTBinaryHeap_MoveUp_DetectionManager(this, uiIndex);
+        BSTBinaryHeap_MoveUp_NiPointer(this, uiIndex);
     return bPushed;
 }
 
 template class BSTBinaryHeap<NiPointer<ActorKnowledge>, ActorKnowledgeCompare, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTBinaryHeap_PushImpl_NiPointer_ActorKnowledge
+}   // namespace ns_BSTBinaryHeap_PushImpl_NiPointer
 
 // @f4 0x140f61c50
 namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveFast {
@@ -2118,48 +2256,48 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_D
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectionManager
 
 // @f4 0x142ab2900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager
 
 // @f4 0x142ab2910
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager
 
 // @f4 0x142ab2920
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager
 
 // @f4 0x142ab2930
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager
 
 // @f4 0x142ab2940
 namespace ns_init_DEG_15_DetectionManager {
@@ -2187,11 +2325,11 @@ void init_DEG_1_DetectionManager()
 // @f4 0x142ab2980
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager {
 extern unsigned char EmptyIdentifierSC_DetectionManager[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DetectionManager, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_DetectionManager, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectionManager
 
@@ -2296,12 +2434,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -2313,37 +2451,37 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager
 
 // @f4 0x142be6e00
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DetectionManager
 
 // @f4 0x142be6e10
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DetectionManager
 
 // @f4 0x142be6e20
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_DetectionManager
 
 // @f4 0x142be6e30
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectionManager_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DetectionManager

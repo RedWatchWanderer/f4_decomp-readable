@@ -221,7 +221,7 @@ void BGSProcedurePlayIdleExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
 }   // namespace ns_BGSProcedurePlayIdleExecState_SaveGame
 
 // @f4 0x140013bf0
-namespace ns_BGSActionData_ctor_void {
+namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle {
 class BGSAction;
 class TESObjectREFR;
 class BSFixedString
@@ -273,10 +273,10 @@ protected:
 BGSActionData::BGSActionData() : ActionInput(kDefault, 0, 0, 0, Data()), uiFlags(0)
 {
 }
-}   // namespace ns_BGSActionData_ctor_void
+}   // namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle
 
 // @f4 0x140013c70
-namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle {
+namespace ns_BGSActionData_ctor_ActionInput {
 class TESObjectREFR;
 class BGSAction;
 class TESIdleForm;
@@ -338,7 +338,7 @@ BGSActionData::BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BG
     : ActionInput(aePriority, apRef, apAction, apTargetRef, aActionData), uiFlags(0)
 {
 }
-}   // namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle
+}   // namespace ns_BGSActionData_ctor_ActionInput
 
 // @f4 0x140013ed0
 namespace ns_BGSActionData_dtor {

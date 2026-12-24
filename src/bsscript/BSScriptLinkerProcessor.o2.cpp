@@ -15,40 +15,40 @@ void* std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2(void* se
 }   // namespace ns_std_Callable_base_lambda_ba854661_0_Get_BSScriptLinkerProcessor_2
 
 // @f4 0x1427ac260
-namespace ns_std_Func_impl_Get_BSScriptLinkerProcessor {
+namespace ns_std_Func_impl_Get_lambda_193429bc {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptLinkerProcessor(UnkObject* self) {
+void* std_Func_impl_Get_lambda_193429bc(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptLinkerProcessor
+}   // namespace ns_std_Func_impl_Get_lambda_193429bc
 
 // @f4 0x1427ac270
-namespace ns_std_Func_impl_Get_BSScriptLinkerProcessor_2 {
+namespace ns_std_Func_impl_Get_lambda_42508bb0 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptLinkerProcessor_2(UnkObject* self) {
+void* std_Func_impl_Get_lambda_42508bb0(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptLinkerProcessor_2
+}   // namespace ns_std_Func_impl_Get_lambda_42508bb0
 
 // @f4 0x1427ac280
-namespace ns_std_Func_impl_Get_BSScriptLinkerProcessor_3 {
+namespace ns_std_Func_impl_Get_lambda_ba854661 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptLinkerProcessor_3(UnkObject* self) {
+void* std_Func_impl_Get_lambda_ba854661(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptLinkerProcessor_3
+}   // namespace ns_std_Func_impl_Get_lambda_ba854661
 
 // @f4 0x1427ac290
 namespace ns_std_Func_class_Local_BSScriptLinkerProcessor {
@@ -68,16 +68,16 @@ bool NiPointer::std_Func_class_Local_BSScriptLinkerProcessor()
 }   // namespace ns_std_Func_class_Local_BSScriptLinkerProcessor
 
 // @f4 0x1427ac2a0
-namespace ns_std_Func_impl_Move_BSScriptLinkerProcessor {
+namespace ns_std_Func_impl_Move_lambda_193429bc {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_208;
+extern const void* const std_Func_impl_vftable_lambda_193429bc;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -87,7 +87,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -111,25 +111,25 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_193429bc_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_208;
+        copy->vtable = &std_Func_impl_vftable_lambda_193429bc;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptLinkerProcessor
+}   // namespace ns_std_Func_impl_Move_lambda_193429bc
 
 // @f4 0x1427ac320
-namespace ns_std_Func_impl_Move_BSScriptLinkerProcessor_2 {
+namespace ns_std_Func_impl_Move_lambda_42508bb0 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_210;
+extern const void* const std_Func_impl_vftable_lambda_42508bb0;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -139,7 +139,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -163,25 +163,25 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_42508bb0_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_210;
+        copy->vtable = &std_Func_impl_vftable_lambda_42508bb0;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptLinkerProcessor_2
+}   // namespace ns_std_Func_impl_Move_lambda_42508bb0
 
 // @f4 0x1427ac3a0
-namespace ns_std_Func_impl_Move_BSScriptLinkerProcessor_3 {
+namespace ns_std_Func_impl_Move_lambda_ba854661 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_209;
+extern const void* const std_Func_impl_vftable_lambda_ba854661;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -191,7 +191,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -214,48 +214,48 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_ba854661_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl1*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl1)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_209;
+        copy->vtable = &std_Func_impl_vftable_lambda_ba854661;
         copy->capture0 = impl->capture0;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptLinkerProcessor_3
+}   // namespace ns_std_Func_impl_Move_lambda_ba854661
 
 // @f4 0x1427ac430
-namespace ns_std_Func_impl_Target_type_BSScriptLinkerProcessor {
+namespace ns_std_Func_impl_Target_type_lambda_193429bc {
 // src: reasoned name
 
 extern unsigned char lambda_193429bc_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptLinkerProcessor()
+void* std_Func_impl_Target_type_lambda_193429bc()
 {
     return lambda_193429bc_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptLinkerProcessor
+}   // namespace ns_std_Func_impl_Target_type_lambda_193429bc
 
 // @f4 0x1427ac440
-namespace ns_std_Func_impl_Target_type_BSScriptLinkerProcessor_2 {
+namespace ns_std_Func_impl_Target_type_lambda_42508bb0 {
 // src: reasoned name
 
 extern unsigned char lambda_42508bb0_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptLinkerProcessor_2()
+void* std_Func_impl_Target_type_lambda_42508bb0()
 {
     return lambda_42508bb0_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptLinkerProcessor_2
+}   // namespace ns_std_Func_impl_Target_type_lambda_42508bb0
 
 // @f4 0x1427ac450
-namespace ns_std_Func_impl_Target_type_BSScriptLinkerProcessor_3 {
+namespace ns_std_Func_impl_Target_type_lambda_ba854661 {
 // src: reasoned name
 
 extern unsigned char lambda_ba854661_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptLinkerProcessor_3()
+void* std_Func_impl_Target_type_lambda_ba854661()
 {
     return lambda_ba854661_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptLinkerProcessor_3
+}   // namespace ns_std_Func_impl_Target_type_lambda_ba854661
 
 // @f4 0x1427ac460
 namespace ns_std_Func_class_Tidy_BSScriptLinkerProcessor {
@@ -291,7 +291,7 @@ void std_Func_class_Tidy_BSScriptLinkerProcessor(OwnerBlock239D* self)
 }   // namespace ns_std_Func_class_Tidy_BSScriptLinkerProcessor
 
 // @f4 0x1427ac490
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_193429bc {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -302,21 +302,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_193429bc(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_193429bc
 
 // @f4 0x1427ac4e0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor_2 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_42508bb0 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -327,21 +327,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor_2(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_42508bb0(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor_2
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_42508bb0
 
 // @f4 0x1427ac530
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor_3 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba854661 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -352,21 +352,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor_3(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_ba854661(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 24;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptLinkerProcessor_3
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_ba854661
 
 // @f4 0x1427ac600
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_193429bc {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -379,7 +379,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_193429bc(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -387,10 +387,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor(ScrapAllocato
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_193429bc
 
 // @f4 0x1427ac650
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_2 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -403,7 +403,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_2(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -411,10 +411,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_2(ScrapAlloca
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_2
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_42508bb0
 
 // @f4 0x1427ac6a0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_3 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661 {
 struct MemoryManager;
 struct Heap;
 
@@ -426,10 +426,10 @@ void ScrapHeap_Deallocate(Heap* heap, void* allocation);
 
 struct HeapAllocator
 {
-    void BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_3(void* allocation);
+    void BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661(void* allocation);
 };
 
-void HeapAllocator::BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_3(void* allocation)
+void HeapAllocator::BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661(void* allocation)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -438,7 +438,7 @@ void HeapAllocator::BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcesso
     Heap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     return ScrapHeap_Deallocate(heap, allocation);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptLinkerProcessor_3
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_ba854661
 
 // @f4 0x142b495b0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptLinkerProcessor {
@@ -474,7 +474,7 @@ void init_BSScript_sBoolTypeC_BSScriptLinkerProcessor()
 
 // @f4 0x142b49610
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptLinkerProcessor[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -482,7 +482,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptLinkerProcessor, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptLinkerProcessor, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptLinkerProcessor
@@ -600,7 +600,7 @@ void init_BSScript_sStringTypeC_BSScriptLinkerProcessor()
 
 // @f4 0x142b49790
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -608,7 +608,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProces
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor

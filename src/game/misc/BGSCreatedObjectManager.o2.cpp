@@ -1,207 +1,151 @@
 // Functions of game/misc/BGSCreatedObjectManager in the original source (src: PDB 1.10.155).
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
-#include "TESForm.h"
 #include <new>
+#include <stdint.h>
 #include <string.h>
+#include "TESForm.h"
+#include "BSTArray_inst.h"
+#include <cstdint>
 
-// @f4 0x140d150b0
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace ns_BGSCreatedObjectManager_LoadEnchantment {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-class BGSLoadGameBuffer;
-class BGSSaveLoadGame;
-extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer *, unsigned &);
-extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *, void *, unsigned, unsigned);
-extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer *);
-
-class EffectItem {
-public:
-  char data[16];
-  class EffectSetting *pEffectSetting;
-  float fRawCost;
-  void *Conditions;
-};
-extern bool BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(void *, unsigned);
-extern void EffectItem_LoadGame(EffectItem *, BGSLoadGameBuffer *);
-extern void EffectItem_dtor(EffectItem *);
-extern bool EffectItem_Compare(EffectItem const *, EffectItem const *);
-
-struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {
-  EffectArray() throw() {}
-  EffectItem *items() const { return static_cast<EffectItem *>(data); }
-  void erase(unsigned i) {
-    if (size == 1) {
-      if (data) {
-        EffectItem_dtor(items());
-        size = 0;
-      }
-    } else {
-      EffectItem_dtor(items() + i);
-      MoveItems(data, i, i + 1, size - i - 1, sizeof(EffectItem));
-      --size;
-    }
-  }
-  ~EffectArray() throw() {
-    EffectItem *item = items();
-    if (item) {
-      unsigned n = size;
-      if (n) {
-        size_t remaining = n;
-        do {
-          EffectItem_dtor(item++);
-        } while (--remaining);
-      }
-      Deallocate();
-      size = 0;
-    }
-  }
+// @f4 0x140d16230
+namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int {
+struct Entry {
+    void* field_00;
+    uint32_t field_08;
 };
 
-class EnchantmentItem : public TESForm {
-public:
-  EnchantmentItem() throw();
-  static void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
-  char magicData[0x98 - 0x20];
-  EffectItem **effects;
-  unsigned __int64 allocation;
-  unsigned effectCount;
-  char enchantmentData[0x100 - 0xac];
-  EffectItem *effect(unsigned index) const {
-    return index < effectCount ? effects[index] : 0;
-  }
+struct ArrayWrapper {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
 };
-extern TESForm *TESForm_GetFormByNumericID(unsigned);
-extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &, unsigned __int64, unsigned);
-extern void BGSSaveLoadGame_ClearForm(BGSSaveLoadGame *, TESForm *);
-extern void BGSSaveLoadGame_ClearChanges(BGSSaveLoadGame *, unsigned);
-extern void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem &, const EffectArray &, bool) throw();
-class TESDataHandler;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
-extern bool TESDataHandler_AddFormToDataHandler(TESDataHandler *, TESForm *) throw();
-extern BGSSaveLoadGame *pSaveLoadGame_2;
 
-struct SetEntry {
-  TESForm *item;
-  SetEntry *next;
-};
-struct DeleteSet {
-  void *policy;
-  unsigned flags, capacity, freeCount, freeIndex;
-  SetEntry *sentinel;
-  void *allocator;
-  SetEntry *entries;
-  __forceinline void remove(TESForm *form) {
-    unsigned hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(hash, reinterpret_cast<unsigned __int64>(form), 0);
-    if (!entries)
-      return;
-    SetEntry *entry = entries + (hash & (capacity - 1));
-    if (!entry->next)
-      return;
-    SetEntry *previous = 0;
-    do {
-      if (entry->item == form) {
-        SetEntry *next = entry->next;
-        if (next == sentinel) {
-          if (previous)
-            previous->next = sentinel;
-          entry->next = 0;
-        } else {
-          entry->next = 0;
-          memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-          next->next = 0;
+uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int(ArrayWrapper* array, void* a, uint32_t b)
+{
+    uint32_t capacity = array->allocator.capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
+    if (index != -1) {
+        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
+        if (entry != 0) {
+            entry->field_00 = a;
+            entry->field_08 = b;
         }
-        ++freeCount;
-        return;
-      }
-      previous = entry;
-      entry = entry->next;
-    } while (entry != sentinel);
-  }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int
+
+// @f4 0x140d162a0
+namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint {
+struct Entry {
+    void* field_00;
+    uint32_t field_08;
 };
+
+struct ArrayWrapper {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+uint32_t BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint(ArrayWrapper* array, void* a, uint32_t b)
+{
+    uint32_t capacity = array->allocator.capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(functor, capacity, sizeof(Entry));
+    if (index != -1) {
+        Entry* entry = &static_cast<Entry*>(array->allocator.data)[index];
+        if (entry != 0) {
+            entry->field_00 = a;
+            entry->field_08 = b;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_uint
+
+// @f4 0x140d16310
+namespace ns_MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem {
+// Adds a created magic item to the created-object list, or bumps the count of a matching item already listed.
+
+// src: RTTI
+class MagicItem {
+public:
+    virtual ~MagicItem();
+};
+
+// src: RTTI
+class EnchantmentItem : public MagicItem {
+};
+
+// src: RTTI
+class EffectItem;
+
+// src: PC_PDB_2019 (class key)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    template <class A1, class A2>
+    uint32_t Add(A1 arg1, A2 arg2)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
+        if (index != 0xFFFFFFFF) {
+            new (static_cast<T*>(this->data) + index) T(arg1, arg2);
+        }
+        return index;
+    }
+};
+
 class BGSCreatedObjectManager {
 public:
-  struct CreatedMagicItemData {
-    EnchantmentItem *item;
-    unsigned useCount;
-    CreatedMagicItemData(EnchantmentItem *e, unsigned count)
-        : item(e), useCount(count) {}
-  };
-  struct CreatedArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Append(EnchantmentItem *item, unsigned count) {
-      BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-      unsigned i =
-          AddUninitialized(allocator, capacity, sizeof(CreatedMagicItemData));
-      if (i != -1)
-        new (static_cast<CreatedMagicItemData *>(data) + i)
-            CreatedMagicItemData(item, count);
-    }
-  };
-  void *singleton;
-  CreatedArray WeaponEnchantmentsA, ArmorEnchantmentsA;
-  char potionAndPoisonMaps[96];
-  DeleteSet QueuedDeleteMagicItems;
+    // src: PC_PDB_2019
+    struct CreatedMagicItemData {
+        CreatedMagicItemData(MagicItem* item, uint32_t refCount) : item(item), refCount(refCount) {}
 
-protected:
-  void LoadEnchantment(BGSLoadGameBuffer *, bool) throw();
+        MagicItem* item;
+        uint32_t refCount;
+    };
 };
-extern unsigned BSTArray_Add_EnchantmentItem_u_int(BGSCreatedObjectManager::CreatedArray *,
-                              EnchantmentItem *, unsigned) throw();
 
-// src: PC_PDB_2019 0x140d150b0
-void BGSCreatedObjectManager::LoadEnchantment(
-    BGSLoadGameBuffer *apLoadGameBuffer, bool abWeapon) throw() {
-  unsigned iid = 0, uiusecount = 0;
-  EffectArray effectdataA;
-  BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, iid);
-  BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiusecount, sizeof(uiusecount),
-                sizeof(uiusecount));
-  unsigned count = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
-  BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(&effectdataA, count);
-  for (unsigned i = 0; i < count; ++i) {
-    EffectItem_LoadGame(effectdataA.items() + i, apLoadGameBuffer);
-    if (!effectdataA.items()[i].pEffectSetting) {
-      effectdataA.erase(i);
-      --i;
-      --count;
+uint32_t IndexForMatch_BSTArray_BGSCreatedObjectManager(const BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>& items, const BSTArray<EffectItem, BSTArrayHeapAllocator>& effects);
+
+namespace MagicItemCreationHelpers {
+
+template <class T>
+T* AddCreatedItem(BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>& items, const BSTArray<EffectItem, BSTArrayHeapAllocator>& effects, T* (*create)(const BSTArray<EffectItem, BSTArrayHeapAllocator>&, bool), bool flag)
+{
+    uint32_t index = IndexForMatch_BSTArray_BGSCreatedObjectManager(items, effects);
+    T* result;
+    if (index < items.size && (result = dynamic_cast<T*>(static_cast<BGSCreatedObjectManager::CreatedMagicItemData*>(items.data)[index].item)) != 0) {
+        ++static_cast<BGSCreatedObjectManager::CreatedMagicItemData*>(items.data)[index].refCount;
+    } else {
+        result = create(effects, flag);
+        items.Add(result, 1u);
     }
-  }
-  TESForm *form = TESForm_GetFormByNumericID(iid);
-  if (form) {
-    if (form->cFormType == 0x18) {
-      EnchantmentItem *enchantment = static_cast<EnchantmentItem *>(form);
-      if (effectdataA.size == enchantment->effectCount) {
-        bool equal = true;
-        for (unsigned i = 0; i < effectdataA.size && equal; ++i)
-          equal =
-              !EffectItem_Compare(effectdataA.items() + i, enchantment->effect(i));
-        if (equal) {
-          QueuedDeleteMagicItems.remove(enchantment);
-          if (abWeapon)
-            BSTArray_Add_EnchantmentItem_u_int(&WeaponEnchantmentsA, enchantment, uiusecount);
-          else
-            BSTArray_Add_EnchantmentItem_u_int(&ArmorEnchantmentsA, enchantment, uiusecount);
-          return;
-        }
-      }
-    }
-    BGSSaveLoadGame_ClearForm(pSaveLoadGame_2, form);
-  }
-  BGSSaveLoadGame_ClearChanges(pSaveLoadGame_2, iid);
-  EnchantmentItem *enchantment = new EnchantmentItem;
-  BGSCreatedObjectManager_InitEnchantment(*enchantment, effectdataA, abWeapon);
-  TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, enchantment);
-  enchantment->SetFormID(iid, true);
-  if (abWeapon)
-    WeaponEnchantmentsA.Append(enchantment, uiusecount);
-  else
-    ArmorEnchantmentsA.Append(enchantment, uiusecount);
+    return result;
 }
-}   // namespace ns_BGSCreatedObjectManager_LoadEnchantment
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+
+// src: PC_PDB_2019 0x140d16310
+template EnchantmentItem* AddCreatedItem<EnchantmentItem>(BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>&, const BSTArray<EffectItem, BSTArrayHeapAllocator>&, EnchantmentItem* (*)(const BSTArray<EffectItem, BSTArrayHeapAllocator>&, bool), bool);
+
+}
+}   // namespace ns_MagicItemCreationHelpers_AddCreatedItem_EnchantmentItem
+
+// @f4 0x140d17b00
+namespace ns_BSTArray_AddUninitialized_BGSCreatedObjectManager {
+struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
+
+// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>
+struct BGSCreatedObjectManager_CreatedMagicItemDataArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BGSCreatedObjectManager_CreatedMagicItemDataArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSCreatedObjectManager::CreatedMagicItemData) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_BGSCreatedObjectManager

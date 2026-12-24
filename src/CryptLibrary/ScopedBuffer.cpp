@@ -7,7 +7,7 @@
 #include <new>
 
 // @f4 0x1425fb910
-namespace ns_CryptLibrary_ScopedBuffer_ctor_void {
+namespace ns_CryptLibrary_ScopedBuffer_ctor {
 // Same code as 0x140185cb0 (matched). Original name unknown.
 
 struct TwoPointers {
@@ -21,10 +21,10 @@ TwoPointers* CryptLibrary_ScopedBuffer_ctor(TwoPointers* ptr)
     ptr->second = nullptr;
     return ptr;
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_ctor_void
+}   // namespace ns_CryptLibrary_ScopedBuffer_ctor
 
 // @f4 0x1425fb920
-namespace ns_CryptLibrary_ScopedBuffer_ctor_u_int64 {
+namespace ns_CryptLibrary_ScopedBuffer_ctor_uint64 {
 extern void* (*CryptLibrary_CryptLibrary_sAllocator)(void* source); // opens a handle on the source
 
 // src: reasoned (an opened handle and its source)
@@ -43,7 +43,7 @@ Handle::Handle(void* s) : handle(NULL), source(NULL)
     if (handle)
         source = s;
 }
-}   // namespace ns_CryptLibrary_ScopedBuffer_ctor_u_int64
+}   // namespace ns_CryptLibrary_ScopedBuffer_ctor_uint64
 
 // @f4 0x1425fb960
 namespace ns_CryptLibrary_ScopedBuffer_dtor {

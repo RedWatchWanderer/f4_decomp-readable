@@ -57,7 +57,7 @@ class hkClass;
 class hkClassMember;
 
 extern hkClass BSLookAtCapturePoseModifierClass;                 // BSLookAtCapturePoseModifier's class
-extern hkClass hkbModifierClass_2;                 // its parent class
+extern hkClass hkbModifierClass;                 // its parent class
 extern const hkClassMember BSLookAtCapturePoseModifier_Members[];   // its declared members
 extern const uint8_t BSLookAtCapturePoseModifier_Default[];         // its default values
 // hkClass constructor
@@ -69,7 +69,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: STRING "BSLookAtCapturePoseModifier" (dynamic initializer of the class's reflection data)
 void InitBSLookAtCapturePoseModifierClass()
 {
-    hkClass_ctor(&BSLookAtCapturePoseModifierClass, "BSLookAtCapturePoseModifier", &hkbModifierClass_2, 0x60, nullptr, 0, nullptr, 0,
+    hkClass_ctor(&BSLookAtCapturePoseModifierClass, "BSLookAtCapturePoseModifier", &hkbModifierClass, 0x60, nullptr, 0, nullptr, 0,
                   BSLookAtCapturePoseModifier_Members, 3, BSLookAtCapturePoseModifier_Default, nullptr, 0, 0);
 }
 }   // namespace ns_init_BSLookAtCapturePoseModifierClass

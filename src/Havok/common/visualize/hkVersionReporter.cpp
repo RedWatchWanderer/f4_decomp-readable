@@ -6,24 +6,24 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141a78640
-namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader_int_int_hkStringPtr_hkStringPtr {
+namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader {
 extern void hkIArchive_dtor(uint64_t);
-extern void hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream_int_int_hkStringPtr_hkStringPtr(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
+extern void hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkDisplaySerializeIStream_ctor(uint64_t);
 
-uint64_t hkVersionReporter_receiveVersionInformation_hkStreamReader_int_int_hkStringPtr_hkStringPtr(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6)
+uint64_t hkVersionReporter_receiveVersionInformation_hkStreamReader(uint64_t argument1,uint64_t argument2,uint64_t argument3,uint64_t argument4, uint64_t argument5,uint64_t argument6)
 {
   uint8_t buffer28 [32];
 
   hkDisplaySerializeIStream_ctor((uint64_t)(buffer28));
-  hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream_int_int_hkStringPtr_hkStringPtr((uint64_t)(argument1), (uint64_t)(buffer28), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
+  hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream((uint64_t)(argument1), (uint64_t)(buffer28), (uint64_t)(argument3), (uint64_t)(argument4), (uint64_t)(argument5), (uint64_t)(argument6));
   hkIArchive_dtor((uint64_t)(buffer28));
   return argument1;
 }
-}   // namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader_int_int_hkStringPtr_hkStringPtr
+}   // namespace ns_hkVersionReporter_receiveVersionInformation_hkStreamReader
 
 // @f4 0x141a786c0
-namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream_int_int_hkStringPtr_hkStringPtr {
+namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream {
 // src: PC_PDB_2019 0x141a786c0
 // hkVersionReporter::receiveVersionInformation
 
@@ -81,7 +81,7 @@ inline void releaseArray(HkCharArray& array) {
     }
 }
 
-extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream_int_int_hkStringPtr_hkStringPtr(
+extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream(
     void* result,
     hkDisplaySerializeIStream& chunkStream,
     int& protocolVersion,
@@ -136,7 +136,7 @@ extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySeriali
     releaseArray(buffer);
     return reinterpret_cast<intptr_t>(result);
 }
-}   // namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream_int_int_hkStringPtr_hkStringPtr
+}   // namespace ns_hkVersionReporter_receiveVersionInformation_hkDisplaySerializeIStream
 
 // @f4 0x141a788f0
 namespace ns_hkInplaceArray_char_4096_hkContainerHeapAllocator_dtor {

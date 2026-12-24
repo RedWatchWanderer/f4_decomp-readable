@@ -4,6 +4,9 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <math.h>
+#include <xmmintrin.h>
+#include "BSTArray.h"
+#include <windows.h>
 #include "TESForm.h"
 #include <functional>
 
@@ -265,24 +268,24 @@ struct FunctorPointer {
     }
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_45;
+extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern unsigned long long BSScript_Variable_QNoneValue_noneVar;
 extern unsigned long long noneVar_uiValue;
 extern unsigned int BSScript_Variable_QNoneValue_local_static_guard;
 extern void atexit_BSScript_Variable_QNoneValue_noneVar();
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
-extern char string_1235;
+extern char str_Cannot_apply_a_zero_length_force_vector;
 extern char GameScript_ApplyHavokImpulseFunctor_vftable;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 extern float real_358637bd;
 
 void BSScript_ICachedErrorMessage_ctor(ICachedErrorMessage* message) throw();
 void BSScript_ICachedErrorMessage_dtor(ICachedErrorMessage* message) throw();
-void BSFixedString_ctor_void(BSFixedString* name) throw();
+void BSFixedString_ctor(BSFixedString* name) throw();
 void BSFixedString_dtor(BSFixedString* name) throw();
-void BSScript_IVirtualMachine_PostErrorToLogger_char_50_char_50_u_int_BSScript_ErrorLogger_Severity(VirtualMachine* vm, const char* text, unsigned int stackId, int severity) throw();
+void BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(VirtualMachine* vm, const char* text, unsigned int stackId, int severity) throw();
 void MemoryManager_UpdateInitState(void* heap, void* flags) throw();
 void* MemoryManager_Allocate(void* heap, size_t size, size_t align, bool flag) throw();
 void atexit_atonexit(void (*function)()) throw();
@@ -295,8 +298,8 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
     failed = true;
     bool result = true;
     if (self->Get3D()) {
-        if (x == NiPoint3_ZERO_2.x && y == NiPoint3_ZERO_2.y && z == NiPoint3_ZERO_2.z) {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_50_char_50_u_int_BSScript_ErrorLogger_Severity(this, &string_1235, stackId, 2);
+        if (x == NiPoint3_ZERO.x && y == NiPoint3_ZERO.y && z == NiPoint3_ZERO.z) {
+            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, &str_Cannot_apply_a_zero_length_force_vector, stackId, 2);
         } else {
             float length = sqrtf(x*x + y*y + z*z);
             float nx;
@@ -335,7 +338,7 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
             } else {
                 functor = 0;
             }
-            result = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_45, FunctorPointer(functor));
+            result = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_GameVM, FunctorPointer(functor));
             failed = false;
         }
     } else {
@@ -343,7 +346,7 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
         BSScript_ICachedErrorMessage_ctor(&message);
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         message.message = "Object has no 3D";
-        BSFixedString_ctor_void(&message.name);
+        BSFixedString_ctor(&message.name);
         this->LogError(message, stackId, 2);
         BSFixedString_dtor(&message.name);
         BSScript_ICachedErrorMessage_dtor(&message);
@@ -398,6 +401,302 @@ namespace GameScript
 	}
 }
 }   // namespace ns_GameScript_mem_ObjectReference_CalculateEncounterLevel
+
+// @f4 0x141406a60
+namespace ns_GameScript_mem_ObjectReference_GetHeadingAngle {
+// BSScript::IVirtualMachine: script VM interface.  // src: PDB 1.10.155
+struct IVirtualMachine
+{
+    void** __vftable;  // +0x00
+};
+
+// BSScript::ICachedErrorMessage holding a C string.  // src: PDB 1.10.155
+struct CachedErrorMessage
+{
+    const void* vftable;         // +0x00
+    const char* message;         // +0x08
+    BSFixedString sCachedValue;  // +0x10
+};
+
+// TESObjectREFR orientation and location fields.  // src: PDB 1.10.155
+struct TESObjectREFR
+{
+    char _pad0[0xc8];
+    float angleZ;      // data.Angle.z, +0xc8
+    char _pad1[4];
+    float location[4]; // data.Location, +0xd0
+};
+
+// vftable of CachedErrorMessageImpl<char const *>.  // src: PDB 1.10.155
+extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
+extern const char str_Cannot_get_the_heading_angle_to_a_None_o[];  // "Cannot get the heading angle to a None object"
+extern const float real_43340000;   // 180.0
+extern const float real_43b40000;   // 360.0
+extern const float real_c3340000;   // -180.0
+extern float RAD_TO_DEG_BGSTESObjectREFRBindings;         // RAD_TO_DEG
+
+extern "C" {
+void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* apThis);      // ICachedErrorMessage ctor
+void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* apThis);      // ICachedErrorMessage dtor
+void BSFixedString_ctor(BSFixedString* apThis);           // BSFixedString ctor
+void BSFixedString_dtor(BSFixedString* apThis);           // BSFixedString dtor
+float NiPoint3_GetZAngleFromVector(const __m128* apVector);         // NiPoint3::GetZAngleFromVector
+float fmodf_2(float aValue, float aModulus);   // fmodf
+}
+
+// GameScript::`anonymous namespace'::mem_ObjectReference_GetHeadingAngle
+// Returns the heading angle, in degrees, from one reference toward another.
+// src: PC_PDB_2019 0x141406a60
+extern "C" float mem_ObjectReference_GetHeadingAngle(
+    IVirtualMachine* apVM,
+    unsigned int auiStackID,
+    TESObjectREFR* apSelf,
+    TESObjectREFR* arg1)
+{
+    union {
+        __m128 direction;
+        CachedErrorMessage error;
+    } local;
+
+    TESObjectREFR* self = apSelf;
+    unsigned int stackID = auiStackID;
+    IVirtualMachine* vm = apVM;
+    __m128 zeroVec = _mm_setzero_ps();
+    float zero = _mm_cvtss_f32(zeroVec);
+
+    if (arg1 != nullptr)
+    {
+        __m128 delta = _mm_sub_ps(_mm_load_ps(arg1->location), _mm_load_ps(apSelf->location));
+        float dx = delta.m128_f32[0];
+        float dy = delta.m128_f32[1];
+        local.direction.m128_f32[0] = dx;
+        local.direction.m128_f32[1] = dy;
+        local.direction.m128_f32[2] = delta.m128_f32[2];
+        if (dx == zero && dy == zero)
+            return zero;
+
+        float angle = NiPoint3_GetZAngleFromVector(&local.direction);
+        float halfTurn = real_43340000;
+        angle = angle - self->angleZ;
+        angle = angle * RAD_TO_DEG_BGSTESObjectREFRBindings;
+        if (angle > halfTurn)
+            return fmodf_2(angle - real_c3340000, real_43b40000) - halfTurn;
+        if (angle < real_c3340000)
+            return fmodf_2(angle - real_c3340000, real_43b40000) + halfTurn;
+        return angle;
+    }
+
+    BSScript_ICachedErrorMessage_ctor(&local.error);
+    local.error.vftable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+    local.error.message = str_Cannot_get_the_heading_angle_to_a_None_o;
+    BSFixedString_ctor(&local.error.sCachedValue);
+
+    // PostCachedErrorToLogger lives at vtable slot 60.  // src: PDB 1.10.155
+    ((void(__fastcall*)(IVirtualMachine*, const CachedErrorMessage*, unsigned int, int))vm->__vftable[60])(
+        vm, &local.error, stackID, 2);
+
+    BSFixedString_dtor(&local.error.sCachedValue);
+    BSScript_ICachedErrorMessage_dtor(&local.error);
+    return zero;
+}
+}   // namespace ns_GameScript_mem_ObjectReference_GetHeadingAngle
+
+// @f4 0x141407970
+namespace ns_GameScript_mem_ObjectReference_GetValuePercentage {
+// Stand-in for the script VM. Virtual slots 0-59 are not used by this function.
+struct VirtualMachine {
+    virtual void Slot00() {}
+    virtual void Slot01() {}
+    virtual void Slot02() {}
+    virtual void Slot03() {}
+    virtual void Slot04() {}
+    virtual void Slot05() {}
+    virtual void Slot06() {}
+    virtual void Slot07() {}
+    virtual void Slot08() {}
+    virtual void Slot09() {}
+    virtual void Slot10() {}
+    virtual void Slot11() {}
+    virtual void Slot12() {}
+    virtual void Slot13() {}
+    virtual void Slot14() {}
+    virtual void Slot15() {}
+    virtual void Slot16() {}
+    virtual void Slot17() {}
+    virtual void Slot18() {}
+    virtual void Slot19() {}
+    virtual void Slot20() {}
+    virtual void Slot21() {}
+    virtual void Slot22() {}
+    virtual void Slot23() {}
+    virtual void Slot24() {}
+    virtual void Slot25() {}
+    virtual void Slot26() {}
+    virtual void Slot27() {}
+    virtual void Slot28() {}
+    virtual void Slot29() {}
+    virtual void Slot30() {}
+    virtual void Slot31() {}
+    virtual void Slot32() {}
+    virtual void Slot33() {}
+    virtual void Slot34() {}
+    virtual void Slot35() {}
+    virtual void Slot36() {}
+    virtual void Slot37() {}
+    virtual void Slot38() {}
+    virtual void Slot39() {}
+    virtual void Slot40() {}
+    virtual void Slot41() {}
+    virtual void Slot42() {}
+    virtual void Slot43() {}
+    virtual void Slot44() {}
+    virtual void Slot45() {}
+    virtual void Slot46() {}
+    virtual void Slot47() {}
+    virtual void Slot48() {}
+    virtual void Slot49() {}
+    virtual void Slot50() {}
+    virtual void Slot51() {}
+    virtual void Slot52() {}
+    virtual void Slot53() {}
+    virtual void Slot54() {}
+    virtual void Slot55() {}
+    virtual void Slot56() {}
+    virtual void Slot57() {}
+    virtual void Slot58() {}
+    virtual void Slot59() {}
+    virtual void LogError(void* errorMessage, unsigned int stackId, int severity) {}
+};
+
+struct ActorValueOwner {
+    virtual void Slot00() {}
+    virtual float GetCurrentValue(void* actorValue) { return 0.0f; }
+    virtual float GetBaseValue(void* actorValue) { return 0.0f; }
+};
+
+struct ObjectReferenceStandIn {
+    unsigned char field_00[0x58];
+    ActorValueOwner valueOwner;
+};
+
+struct CachedErrorMessageBase {
+    void* vtable;
+};
+
+struct CachedErrorMessageImpl : CachedErrorMessageBase {
+    const char* message;
+    BSFixedString name;
+};
+
+void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
+void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
+void BSFixedString_ctor(BSFixedString* name);
+void BSFixedString_dtor(BSFixedString* name);
+extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern float real_3f800000;
+
+// Papyrus native: returns the current value of an actor value as a fraction of its base value.
+float GameScript_mem_ObjectReference_GetValuePercentage(VirtualMachine* vm, unsigned int stackId, ObjectReferenceStandIn* reference, void* actorValue)
+{
+    float result = 0.0f;
+    if (actorValue != 0) {
+        ActorValueOwner* owner = &reference->valueOwner;
+        float baseValue = owner->GetBaseValue(actorValue);
+        if (baseValue != 0.0f) {
+            result = owner->GetCurrentValue(actorValue) / baseValue;
+        } else {
+            result = real_3f800000;
+        }
+    } else {
+        CachedErrorMessageImpl errorMessage;
+        BSScript_ICachedErrorMessage_ctor(&errorMessage);
+        errorMessage.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        errorMessage.message = "Cannot GetValuePercentage with None ActorValue";
+        BSFixedString_ctor(&errorMessage.name);
+        vm->LogError(&errorMessage, stackId, 2);
+        BSFixedString_dtor(&errorMessage.name);
+        BSScript_ICachedErrorMessage_dtor(&errorMessage);
+    }
+    return result;
+}
+}   // namespace ns_GameScript_mem_ObjectReference_GetValuePercentage
+
+// @f4 0x141407cc0
+namespace ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call {
+class TESObjectREFR;
+class HandleManager;
+class BSScrapArrayAllocator {};
+template<class T, class M> class BSPointerHandleManagerInterface {};
+template<class I> class BSPointerHandleSmartPointer {
+public:
+    BSPointerHandleSmartPointer(TESObjectREFR* p) : m_ptr(p) {}
+    BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer& o) : m_ptr(o.m_ptr) {}
+    ~BSPointerHandleSmartPointer() { }
+    TESObjectREFR* m_ptr;
+};
+template<class T, class A> class BSTArray {
+public:
+    template<class U> unsigned int Add(U);
+};
+struct Arg {};
+class Cond { void* vptr; public:
+    float get() { return ((float(*)(Cond*))(*(void***)this)[3])(this); }
+    float check(Arg* a) { return ((float(*)(Cond*, Arg*))(*(void***)this)[1])(this, a); }
+};
+class TESObjectREFR {
+public:
+    char pad0[0x28];
+    volatile long refCount;
+    char pad1[0x2b];
+    Cond cond;   // +0x58
+};
+class State { public: void* array; char pad[8]; unsigned int mode; }; // mode +0x10
+class Holder { public: TESObjectREFR* refr; };
+class Lambda {
+public:
+    State* state;       // +0x00
+    Holder* holder;     // +0x08
+    int* counter1;      // +0x10
+    int* counter2;      // +0x18
+};
+
+struct WC { int* p; };
+
+// src: PC_PDB_2019 0x141407cc0
+int BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(Lambda* self, Arg* arInfo)
+{
+    Holder* holder = self->holder;
+    WC c1w = { self->counter1 };
+    State* st = self->state;
+    TESObjectREFR* refr = holder->refr;
+    Cond* cond = &refr->cond;
+    int result = 1;
+    float v1 = cond->get();
+    if (v1 != 0.0f) {
+        ++*c1w.p;
+        if (st->mode != 0) {
+            float v2 = cond->check(arInfo);
+            float diff = v2 - v1;
+            if (st->mode == 1) {
+                if (diff == 0.0f) goto ok;
+            } else {
+                if (diff != 0.0f) goto ok;
+            }
+        }
+    } else goto ok;
+    if (self->state->mode >= 2) { ++*self->counter2; goto ok; }
+    {
+        TESObjectREFR* r2 = self->holder->refr;
+        if (r2) _InterlockedIncrement(&r2->refCount);
+        typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > Handle;
+        Handle h(r2);
+        ((BSTArray<TESObjectREFR*, BSScrapArrayAllocator>*)self->state->array)->Add(h);
+        result = 0;
+    }
+ok:
+    return result;
+}
+}   // namespace ns_BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call
 
 // @f4 0x14140fdb0
 namespace ns_GameScript_mem_ObjectReference_SetValue {
@@ -710,10 +1009,10 @@ struct LiteralErrorMessage
 };
 
 extern const char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
-extern const char string_2[];
+extern const char str_empty[];
 extern "C" void BSScript_ICachedErrorMessage_ctor(LiteralErrorMessage* error);
 extern "C" void BSScript_ICachedErrorMessage_dtor(LiteralErrorMessage* error);
-extern "C" void BSFixedString_ctor_void(const char** text);
+extern "C" void BSFixedString_ctor(const char** text);
 extern "C" void BSFixedString_dtor(const char** text);
 
 namespace GameScript
@@ -733,7 +1032,7 @@ void mem_ObjectReference_SetValue(BSScript::IVirtualMachine* apVM, unsigned int 
             BSString strerror;
             FormatBSString(&strerror, "- attempt made to set illegal value (%.2f).", arg2);
             char* message = strerror.GetBuffer();
-            GameScript_LogOPError(arg1, message ? message : string_2, apVM, auiStackID);
+            GameScript_LogOPError(arg1, message ? message : str_empty, apVM, auiStackID);
             DynamicMemoryManagementPol::Deallocate(message);
             return;
         }
@@ -746,7 +1045,7 @@ void mem_ObjectReference_SetValue(BSScript::IVirtualMachine* apVM, unsigned int 
         BSScript_ICachedErrorMessage_ctor(&error);
         error.dispatchTable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         error.message = "Cannot SetValue with None ActorValue";
-        BSFixedString_ctor_void(&error.cachedText);
+        BSFixedString_ctor(&error.cachedText);
         apVM->PostCachedErrorToLogger(reinterpret_cast<const BSScript::ICachedErrorMessage&>(error), auiStackID,
                                      BSScript::ErrorLogger::kError);
         BSFixedString_dtor(&error.cachedText);
@@ -758,7 +1057,7 @@ void mem_ObjectReference_SetValue(BSScript::IVirtualMachine* apVM, unsigned int 
 }   // namespace ns_GameScript_mem_ObjectReference_SetValue
 
 // @f4 0x14141bc40
-namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_TESObjectREFR_ActorValueInfo_lambda_de9c7ddf {
+namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_de9c7ddf {
 class ActorValueInfo;
 
 // src: PC_PDB_2019 (ActorValueOwner)
@@ -827,10 +1126,10 @@ bool GetWorkshopResourceObjectsLinkedRefChildVisitor::CheckItem<AddResourceObjec
     return bResult;
 }
 } // namespace GameScript
-}   // namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_TESObjectREFR_ActorValueInfo_lambda_de9c7ddf
+}   // namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_de9c7ddf
 
 // @f4 0x14141bcd0
-namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_TESObjectREFR_ActorValueInfo_lambda_d3f89d16 {
+namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16 {
 class ActorValueInfo;
 
 struct ActorValueOwner
@@ -865,11 +1164,11 @@ struct ActorValueFilter
     uintptr_t unk08;
     uint32_t mode;
 
-    bool GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_TESObjectREFR_ActorValueInfo_lambda_d3f89d16(const ReferenceActorValues& ref, const ActorValueInfo& info,
+    bool GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const ReferenceActorValues& ref, const ActorValueInfo& info,
                        uint32_t* const& count) const;
 };
 
-bool ActorValueFilter::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_TESObjectREFR_ActorValueInfo_lambda_d3f89d16(const ReferenceActorValues& ref, const ActorValueInfo& info,
+bool ActorValueFilter::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16(const ReferenceActorValues& ref, const ActorValueInfo& info,
                                      uint32_t* const& count) const
 {
     const float base = ref.values.GetBaseActorValue(info);
@@ -883,4 +1182,4 @@ bool ActorValueFilter::GameScript_GetWorkshopResourceObjectsLinkedRefChildVisito
     }
     return matches;
 }
-}   // namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_TESObjectREFR_ActorValueInfo_lambda_d3f89d16
+}   // namespace ns_GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem_lambda_d3f89d16

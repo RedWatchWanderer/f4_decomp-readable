@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x1421dfba0
-namespace ns_Scaleform_ConstructAlt_Render_TreeShape {
+namespace ns_Scaleform_ConstructAlt_TreeShape_ContextImpl {
 // src: PC_PDB_2019 0x1421dfba0
 
 namespace Scaleform {
@@ -52,7 +52,7 @@ Scaleform::ConstructAlt<Scaleform::Render::TreeShape::NodeData,
     void*, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeShape::NodeData> const&);
 
 } // namespace Scaleform
-}   // namespace ns_Scaleform_ConstructAlt_Render_TreeShape
+}   // namespace ns_Scaleform_ConstructAlt_TreeShape_ContextImpl
 
 // @f4 0x1421e06b0
 namespace ns_Scaleform_Render_BundleEntry_ClearBundle {

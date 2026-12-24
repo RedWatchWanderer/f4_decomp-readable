@@ -332,7 +332,7 @@ public:
                        float afDelay) const throw();
 };
 
-extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_113;
+extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 
 class CombatAIFormulas
 {
@@ -478,7 +478,7 @@ void CombatBehaviorBowAttack::Update()
             {
                 if (pContext->ReleaseBow())
                 {
-                    BSTSingletonSDMBase_pinstanceS_113->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 25,
+                    BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(CombatBehaviorController_pCurrentThread->pController->pCombatController, 3, 25,
                                                  false, real_bf800000);
                     HoldBowTimer.fStartTime = -FLT_MAX;
                     HoldBowTimer.fTargetTime = -FLT_MAX;

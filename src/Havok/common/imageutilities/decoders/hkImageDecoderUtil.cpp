@@ -53,7 +53,7 @@ struct Global {
     DispatchTable* table;
 };
 
-extern uint8_t string_2394;
+extern uint8_t str_tga;
 extern Global hkContainerTempAllocator_s_alloc;
 
 extern "C" void hkIstream_ctor_char(Context* context, void* input);
@@ -76,7 +76,7 @@ void* hkImageDecoderUtil_loadFromFile(void* input)
     if (token->present != 0) {
         hkStringBuf_ctor_char(&context.inner, input);
         hkStringBuf_lowerCase(&context.inner);
-        if (hkStringBuf_endsWith(&context.inner, &string_2394))
+        if (hkStringBuf_endsWith(&context.inner, &str_tga))
             result = hkTgaImageDecoder_load(&context);
 
         int32_t index = context.inner.index;

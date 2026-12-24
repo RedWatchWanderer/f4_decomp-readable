@@ -672,7 +672,7 @@ void BSLight::UpdateGeometryForShadowLight_Recurse(NiAVObject* apObject)
 }   // namespace ns_BSLight_UpdateGeometryForShadowLight_Recurse
 
 // @f4 0x14285f3a0
-namespace ns_NiTPointerListBase_Remove_NiPointer_BSFadeNode {
+namespace ns_NiTPointerListBase_Remove_NiPointer {
 // src: Gamebryo (NiPointer: an intrusive reference-counting smart pointer)
 template <class T> class NiPointer
 {
@@ -856,10 +856,10 @@ template <class TheAllocator, class T> T NiTPointerListBase<TheAllocator, T>::Re
 }
 
 template class NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode> >;
-}   // namespace ns_NiTPointerListBase_Remove_NiPointer_BSFadeNode
+}   // namespace ns_NiTPointerListBase_Remove_NiPointer
 
 // @f4 0x14285f730
-namespace ns_NiTPointerListBase_RemoveHead_BSLight {
+namespace ns_NiTPointerListBase_RemoveHead_NiPointer {
 // NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::RemoveHead
 // src: PC_PDB_2019 0x14285f730
 // src: Fallout 3 twin NiTPointerListBase::RemoveHead (f3_decomp staging/blk_00b60000_o2.cpp), CC0
@@ -977,7 +977,7 @@ T NiTPointerListBase<TheAllocator, T>::RemoveHead()
 }
 
 template NiPointer<BSFadeNode> NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode> >::RemoveHead();
-}   // namespace ns_NiTPointerListBase_RemoveHead_BSLight
+}   // namespace ns_NiTPointerListBase_RemoveHead_NiPointer
 
 // @f4 0x14285f7b0
 namespace ns_FadeNodeListT_NiPointer_BSFadeNode_RemoveItem {
@@ -1191,7 +1191,7 @@ void FadeNodeListT<NiPointer<BSFadeNode> >::RemoveItem(BSFadeNode* apItem, void*
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_RemoveItem
 
 // @f4 0x14285f950
-namespace ns_NiTPointerListBase_RemoveTail_BSLight {
+namespace ns_NiTPointerListBase_RemoveTail_NiPointer {
 // NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode>>::RemoveTail
 // src: PC_PDB_2019 0x14285f950
 // src: New Vegas twin NiTPointerListBase::RemoveTail (fnv_decomp staging/blk_00c20000_od_ob1_variant.cpp), CC0
@@ -1309,4 +1309,4 @@ T NiTPointerListBase<TheAllocator, T>::RemoveTail()
 }
 
 template NiPointer<BSFadeNode> NiTPointerListBase<NiTPointerAllocator<unsigned __int64>, NiPointer<BSFadeNode> >::RemoveTail();
-}   // namespace ns_NiTPointerListBase_RemoveTail_BSLight
+}   // namespace ns_NiTPointerListBase_RemoveTail_NiPointer

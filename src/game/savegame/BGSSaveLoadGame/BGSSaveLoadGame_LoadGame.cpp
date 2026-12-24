@@ -347,7 +347,7 @@ enum MEM_CONTEXT {
 	MC_SAVE_GAME = 0x58
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
 // Q14: stand-in scope object for the thread's memory context.
@@ -355,11 +355,11 @@ class AutoMemContext {
 public:
 	AutoMemContext(MEM_CONTEXT aeMemContext, bool abOverridable)
 	{
-		iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
+		iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
 		if (abOverridable)
-			etMemContextS_2 = static_cast<uint32_t>(aeMemContext);
+			etMemContextS = static_cast<uint32_t>(aeMemContext);
 	}
-	~AutoMemContext() { etMemContextS_2 = static_cast<uint32_t>(iOldMemContext); }
+	~AutoMemContext() { etMemContextS = static_cast<uint32_t>(iOldMemContext); }
 
 	MEM_CONTEXT iOldMemContext;
 };
@@ -407,20 +407,20 @@ protected:
 };
 
 extern TES* tes_2;
-extern BGSSaveLoadManager* pSaveLoadManager_2;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern IOManager* pIOManager_2;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ShadowSceneNode* BSShaderManager_St;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern BSFixedString UnknownGameVersionC;
-extern const char string_757[];
-extern const char string_758[];
-extern const char string_759[];
-extern const char string_2[];
-extern FormTypeNameEntry formEnumString_2[];
+extern const char str_Loading_game_s_s[];
+extern const char str_Form_s_08X_was_saved_with_form_type_s_bu[];
+extern const char str_Finished_loading_game_s[];
+extern const char str_empty[];
+extern FormTypeNameEntry formEnumString[];
 extern NiPointer<PlayerCharacter> pPlayer;
-extern const char string_761[];
+extern const char str_Reference_s_08X_with_type_s_and_with_cha[];
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* apRef);
 bool TESObjectREFR_MoveToEditorLocation(TESObjectREFR* apRef, TESForm* apForm, bool abFlag);   // TESObjectREFR::MoveToEditorLocation
 const char* TESObjectREFR_GetBaseFullName(const TESObjectREFR* apRef);   // TESObjectREFR::GetBaseFullName
@@ -441,7 +441,7 @@ bool BGSSaveLoadGame::HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlag
 	TESObjectREFR* pref = arpForm->IsReference();
 	if (pref && (aUnrevertibleChanges.iFlags & 0xe))
 	{
-		if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(arpForm->iFormID) || TESObjectREFR_MoveToEditorLocation(pref, 0, false))
+		if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(arpForm->iFormID) || TESObjectREFR_MoveToEditorLocation(pref, 0, false))
 		{
 			aUnrevertibleChanges.iFlags &= ~0xeu;
 			Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
@@ -455,8 +455,8 @@ bool BGSSaveLoadGame::HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlag
 		}
 		else
 		{
-			SaveGameWarning(string_761, pref->GetFormEditorIDLength() ? pref->GetFormEditorID() : TESObjectREFR_GetBaseFullName(pref), pref->iFormID,
-				formEnumString_2[pref->data.pObjectReference->cFormType].pName, aUnrevertibleChanges.iFlags);
+			SaveGameWarning(str_Reference_s_08X_with_type_s_and_with_cha, pref->GetFormEditorIDLength() ? pref->GetFormEditorID() : TESObjectREFR_GetBaseFullName(pref), pref->iFormID,
+				formEnumString[pref->data.pObjectReference->cFormType].pName, aUnrevertibleChanges.iFlags);
 		}
 	}
 	if (!aUnrevertibleChanges.iFlags)
@@ -476,9 +476,9 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 	char pversionInfo[260];
 	History.Swap(oldHistory);
 
-	pSaveLoadManager_2->GetFullFileName(apFile->GetSaveFileName(), psaveFileName);
-	pSaveLoadManager_2->GetVersionInfo(pversionInfo, 0x104);
-	History.AddNote(string_757, psaveFileName, pversionInfo);
+	pSaveLoadManager->GetFullFileName(apFile->GetSaveFileName(), psaveFileName);
+	pSaveLoadManager->GetVersionInfo(pversionInfo, 0x104);
+	History.AddNote(str_Loading_game_s_s, psaveFileName, pversionInfo);
 
 	LoadGameDataFromFileFunction(apFile, &cCurrentMinorVersion, 1);
 	LoadGameStringFromFile(apFile, SavedGameVersion);
@@ -492,7 +492,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 	else
 	{
 		oldHistory.Clear(true);
-		pSaveLoadManager_2->StartLoadGame();
+		pSaveLoadManager->StartLoadGame();
 		pIOManager_2->Pause();
 		ReferencesMap.Clear();
 		iGlobalFlags |= 2;
@@ -524,7 +524,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		pChangesMap = pchangesMap;
 
 		BGSSaveLoadGlobalData::RevertGlobalData(false);
-		BSTSingletonSDMBase_pinstanceS_17->bDontRemoveIDs = true;
+		BSTSingletonSDMBase_pinstanceS_TESDataHandler->bDontRemoveIDs = true;
 		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiGlobalDataTable1Count);
 		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiChangeFormsOffset);
 
@@ -565,7 +565,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 				{
 					if (pform->cFormType != eFormType)
 					{
-						if (BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(uiFormID))
+						if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(uiFormID))
 						{
 							pform->iFormFlags &= ~0x200000u;
 							ClearForm(pform);
@@ -574,9 +574,9 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 						}
 						else
 						{
-							const char* pcurrentTypeName = formEnumString_2[pform->cFormType].pName;
-							const char* psavedTypeName = eFormType < 0x9f ? formEnumString_2[eFormType].pName : string_2;
-							SaveGameWarning(string_758, pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
+							const char* pcurrentTypeName = formEnumString[pform->cFormType].pName;
+							const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : str_empty;
+							SaveGameWarning(str_Form_s_08X_was_saved_with_form_type_s_bu, pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
 							bSkip = true;
 							pformData->usFlags |= 1;
 						}
@@ -611,7 +611,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		TaskQueueInterface_pInstance->ForceFlushQueues();
 		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiGlobalDataTable2Offset);
 		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiGlobalDataTable2Count);
-		BSTSingletonSDMBase_pinstanceS_17->bDontRemoveIDs = false;
+		BSTSingletonSDMBase_pinstanceS_TESDataHandler->bDontRemoveIDs = false;
 		PerformQueuedInitPackageLocations();
 
 		for (unsigned int i = 0; i < FormDataArray.size; ++i)
@@ -634,9 +634,9 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 				ENUM_FORM_ID eFormType = pformData->FormInfo.GetFormType();
 				if (pform->cFormType != eFormType)
 				{
-					const char* pcurrentTypeName = formEnumString_2[pform->cFormType].pName;
-					const char* psavedTypeName = eFormType < 0x9f ? formEnumString_2[eFormType].pName : string_2;
-					SaveGameWarning(string_758, pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
+					const char* pcurrentTypeName = formEnumString[pform->cFormType].pName;
+					const char* psavedTypeName = eFormType < 0x9f ? formEnumString[eFormType].pName : str_empty;
+					SaveGameWarning(str_Form_s_08X_was_saved_with_form_type_s_bu, pform->GetFormEditorID(), uiFormID, psavedTypeName, pcurrentTypeName);
 					pChangesMap->RemoveChanges(pformData->iFormID);
 					pformData->SkipData(apFile, 0);
 					delete pformData;
@@ -732,11 +732,11 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 
 		cCurrentMinorVersion = 0xff;
 		SavedGameVersion = UnknownGameVersionC;
-		History.AddNote(string_759, psaveFileName);
+		History.AddNote(str_Finished_loading_game_s, psaveFileName);
 		iGlobalFlags &= ~1u;
 		SetLoadingSaveData(false);
 		iGlobalFlags &= ~2u;
-		BSTSingletonSDMBase_pinstanceS_31->Update(true);
+		BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Update(true);
 	}
 
 	tes_2->SetMenuLoadThreadPrefs(false);

@@ -6,6 +6,10 @@
 #include <atomic>
 #include <emmintrin.h>
 #include <algorithm>
+#include <xmmintrin.h>
+#include <cmath>
+#include <cstdint>
+#include "NiPoint3.h"
 
 // @f4 0x1428a7790
 namespace ns_Umbra_GateStateVector_ctor {
@@ -58,3 +62,37 @@ bool Umbra_GateStateVector_getState(const Bits* bits, int32_t index)
     return (bits->words[index >> 5] & (1 << (index & 0x1F))) != 0;
 }
 }   // namespace ns_Umbra_GateStateVector_getState
+
+// @f4 0x1428b8950
+namespace ns_Umbra_GateStateVector_setState {
+namespace Umbra
+{
+class GateStateVector
+{
+ public:
+    void setState(int index, bool open);
+
+ private:
+    static void setBit(unsigned int* bits, int index)
+    {
+        bits[index >> 5] |= 1 << (index & 31);
+    }
+
+    static void clearBit(unsigned int* bits, int index)
+    {
+        bits[index >> 5] &= ~(1 << (index & 31));
+    }
+
+    unsigned int* m_bits;
+};
+
+// src: PDB 1.10.155 0x1428b8950 (Umbra::GateStateVector::setState)
+void GateStateVector::setState(int index, bool open)
+{
+    if (open)
+        setBit(m_bits, index);
+    else
+        clearBit(m_bits, index);
+}
+}
+}   // namespace ns_Umbra_GateStateVector_setState

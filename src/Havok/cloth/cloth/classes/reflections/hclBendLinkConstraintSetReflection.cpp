@@ -313,7 +313,7 @@ void Buffer::hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate(Memory
 }   // namespace ns_hkArrayBase_hclBendLinkConstraintSet_Link_clearAndDeallocate
 
 // @f4 0x141df46f0
-namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetReflection {
+namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -329,7 +329,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBendLinkConstraintSetReflection(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBendLinkConstraintSet(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -338,7 +338,7 @@ void hkArray_clearAndDeallocate_hclBendLinkConstraintSetReflection(hkArray48* se
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetReflection
+}   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSet
 
 // @f4 0x142b0abf0
 namespace ns_init_hclBendLinkConstraintSetClass {

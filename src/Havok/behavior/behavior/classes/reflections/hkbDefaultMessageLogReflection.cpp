@@ -4,11 +4,11 @@
 
 // @f4 0x141de8c50
 namespace ns_hkbDefaultMessageLog_staticClass {
-extern unsigned char hkbDefaultMessageLogClass_2[];
+extern unsigned char hkbDefaultMessageLogClass[];
 
 void* hkbDefaultMessageLog_staticClass()
 {
-    return hkbDefaultMessageLogClass_2;
+    return hkbDefaultMessageLogClass;
 }
 }   // namespace ns_hkbDefaultMessageLog_staticClass
 
@@ -60,8 +60,8 @@ struct hkClassEnum;
 struct hkClassMember;
 struct hkCustomAttributes;
 
-extern const char string_2066[]; // "hkbDefaultMessageLog"
-extern hkClass hkbDefaultMessageLogClass_2;
+extern const char str_hkbDefaultMessageLog[]; // "hkbDefaultMessageLog"
+extern hkClass hkbDefaultMessageLogClass;
 
 void hkClass_ctor(
     hkClass* thisPtr,
@@ -83,8 +83,8 @@ void hkClass_ctor(
 void init_hkbDefaultMessageLogClass(void)
 {
     hkClass_ctor(
-        &hkbDefaultMessageLogClass_2,
-        string_2066,
+        &hkbDefaultMessageLogClass,
+        str_hkbDefaultMessageLog,
         nullptr,
         1,
         nullptr,

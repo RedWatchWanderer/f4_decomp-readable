@@ -148,10 +148,10 @@ public:
   BSScrapArray<PathingMapEntry<PathingVirtualPointer> > requests;
 };
 
-extern const char BSTScatterTableKernel_deadbeef_224;
+extern const char BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase;
 struct CombatObjectTable {
   CombatObjectTable()
-      : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_224),
+      : capacity(0), freeCount(0), lastFree(0), sentinel(&BSTScatterTableKernel_deadbeef_uint64_CombatObjectBase),
         entries(0) {}
   unsigned flags, capacity, freeCount, lastFree;
   const void *sentinel;
@@ -159,9 +159,9 @@ struct CombatObjectTable {
   void *entries;
 };
 // The table destructor receives the kernel after the map policy.
-extern void BSTScatterTableBase_dtor_BGSSaveLoadManager_2(CombatObjectTable *self);
+extern void BSTScatterTableBase_dtor_uint64_CombatObjectBase(CombatObjectTable *self);
 struct CombatObjectMap {
-  ~CombatObjectMap() { BSTScatterTableBase_dtor_BGSSaveLoadManager_2(&table); }
+  ~CombatObjectMap() { BSTScatterTableBase_dtor_uint64_CombatObjectBase(&table); }
   void *state;
   CombatObjectTable table;
 };
@@ -197,7 +197,7 @@ public:
   }
 };
 // Rehash receives the actor map kernel at the start of its storage policy.
-extern void BSTScatterTableBase_Rehash_CombatManager(void *);
+extern void BSTScatterTableBase_Rehash_int64(void *);
 namespace BSCRC32 {
 void GenerateCRC(unsigned &crc, unsigned data, unsigned initial);
 }
@@ -269,7 +269,7 @@ struct ActorTargetTable {
     BSCRC32::GenerateCRC(crc, key.iBits, 0);
     unsigned h = crc;
     while (!Insert(entries, h, key, value))
-      BSTScatterTableBase_Rehash_CombatManager(this);
+      BSTScatterTableBase_Rehash_int64(this);
   }
 };
 
@@ -279,10 +279,10 @@ struct TargetMap {
 };
 class CombatThreatMap;
 class CombatPositionMap;
-extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_46;
-extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_114;
+extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
+extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 extern const float real_ff7fffff;
-extern const char string_2[];
+extern const char str_empty[];
 extern void AITimeStamp_LoadGame(AITimeStamp*, BGSLoadGameBuffer*);
 extern void AITimer_LoadGame(AITimer*, BGSLoadGameBuffer*);
 class BSMusicType { public: virtual ~BSMusicType(); };
@@ -329,8 +329,8 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
       groups->SetAt(igroupNum, group);
     } while (--left);
   }
-  CombatThreatMap_LoadGame(BSTSingletonSDMBase_pinstanceS_46, apLoadGameBuffer);
-  CombatPositionMap_LoadGame(BSTSingletonSDMBase_pinstanceS_114, apLoadGameBuffer);
+  CombatThreatMap_LoadGame(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, apLoadGameBuffer);
+  CombatPositionMap_LoadGame(BSTSingletonSDMBase_pinstanceS_CombatPositionMap, apLoadGameBuffer);
   unsigned skip = apLoadGameBuffer->LoadVariableSizedValue();
   unsigned end = apLoadGameBuffer->iBufferPosition + skip;
   if (apLoadGameBuffer->iBufferPosition < end) apLoadGameBuffer->iBufferPosition = end;
@@ -350,7 +350,7 @@ void CombatManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   if (fCombatMusicStartedTimeStamp.fTimeStamp != real_ff7fffff) {
     BGSMusicType *music = BGSAudio_QBattleMusic();
     BSMusicType *type = music;
-    BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, string_2));
+    BSMusicEvent_ProcessEvent(BSMusicEvent(type, 0, str_empty));
   }
 }
 }   // namespace ns_CombatManager_LoadGame

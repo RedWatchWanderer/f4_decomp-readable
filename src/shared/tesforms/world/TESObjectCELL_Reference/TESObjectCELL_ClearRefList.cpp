@@ -369,7 +369,7 @@ public:
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr; // TESObjectREFR::pPlayerRefr (src: PDB 1.10.155)
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17; // the data handler singleton instance (src: PDB 1.10.155); read through its placeholder
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler; // the data handler singleton instance (src: PDB 1.10.155); read through its placeholder
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator used here)
 enum MEM_CONTEXT
@@ -390,10 +390,10 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS_2);
-        etMemContextS_2 = memContext;
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
     }
-    void Leave() { etMemContextS_2 = iOldMemContext; }
+    void Leave() { etMemContextS = iOldMemContext; }
 
     MEM_CONTEXT iOldMemContext;
 };
@@ -418,7 +418,7 @@ void TESObjectCELL::ClearRefList()
                 if (pRef != TESObjectREFR_pPlayerRefr)
                 {
                     bool bClearingData = false;
-                    if (GetPersistentCell() && BSTSingletonSDMBase_pinstanceS_17 && !BSTSingletonSDMBase_pinstanceS_17->bClearingData)
+                    if (GetPersistentCell() && BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
                         bClearingData = true;
                     if (pRef->GetRefPersists() && !(sCellFlags & 1) && !bClearingData)
                     {

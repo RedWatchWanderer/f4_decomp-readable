@@ -11,15 +11,15 @@
 
 // @f4 0x142661930
 namespace ns_bnet_CallbackSequence_ctor {
-extern void* bnet_CallbackSequence_vftable[];
-extern void* bnet_CallbackSequence_vftable_2[];
+extern void* bnet_CallbackSequence_vftable_Job[];
+extern void* bnet_CallbackSequence_vftable_IJobCollection[];
 void bnet_BaseCallbackJob_ctor(void* apThis);
 
 void** bnet_CallbackSequence_ctor(void** apThis)
 {
 	bnet_BaseCallbackJob_ctor(apThis);
-	apThis[0] = bnet_CallbackSequence_vftable;
-	apThis[3] = bnet_CallbackSequence_vftable_2;
+	apThis[0] = bnet_CallbackSequence_vftable_Job;
+	apThis[3] = bnet_CallbackSequence_vftable_IJobCollection;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackSequence_ctor

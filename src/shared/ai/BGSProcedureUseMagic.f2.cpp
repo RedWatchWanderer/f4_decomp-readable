@@ -3,7 +3,7 @@
 #include <math.h>
 
 // @f4 0x14070d8a0
-namespace ns_lambda_3dd6173c_operator_call {
+namespace ns_BGSProcedureUseMagic_lambda_3dd6173c_operator_call {
 // A point (NiPoint3).
 struct D8A0Point {
     float x;   // 00
@@ -284,7 +284,7 @@ __forceinline float D8A0WrapAngle(float angle)
 // src: reasoned name (a visitor that looks for an actor in front; the real name is not known yet).
 // For a live, undeleted actor other than the searcher and the skipped one, within range: when it lies within the
 // facing angle of the searcher's heading, marks the result found (state 2) and stops the visit (returns 0, else 1).
-uint32_t lambda_3dd6173c_operator_call(D8A0Capture* capture, D8A0Ref* ref)
+uint32_t BGSProcedureUseMagic_lambda_3dd6173c_operator_call(D8A0Capture* capture, D8A0Ref* ref)
 {
     uint32_t keepGoing = 1;
     D8A0Ref* actor = D8A0AsActor(ref);
@@ -305,4 +305,4 @@ uint32_t lambda_3dd6173c_operator_call(D8A0Capture* capture, D8A0Ref* ref)
     }
     return keepGoing;
 }
-}   // namespace ns_lambda_3dd6173c_operator_call
+}   // namespace ns_BGSProcedureUseMagic_lambda_3dd6173c_operator_call

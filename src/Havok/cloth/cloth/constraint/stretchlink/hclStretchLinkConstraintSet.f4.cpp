@@ -6,7 +6,7 @@
 
 // @f4 0x141f8c410
 namespace ns_hclStretchLinkConstraintSet_apply {
-// hclStretchLinkConstraintSet_apply: when the weight is above zero, runs one solver pass over a set of links (solveStretchLinkBatch_hclStretchLinkConstraintSet) with the
+// hclStretchLinkConstraintSet_apply: when the weight is above zero, runs one solver pass over a set of links (solveStretchLinkBatch) with the
 // weight as a SIMD scalar, timed by a Havok monitor-stream timer block.
 // Written after the Havok 2014.1.0 SDK headers (hkMonitorStream.h and .inl, hkThreadLocalData.h, hkSimdFloat32.h and
 // Sse/hkSseSimdReal.inl), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes
@@ -108,7 +108,7 @@ struct SolverInput
     void* unknown18;
 };
 
-void solveStretchLinkBatch_hclStretchLinkConstraintSet(int32_t linkCount, void* positions, void* buffers, void* links, const hkSimdFloat32& weight);
+void solveStretchLinkBatch(int32_t linkCount, void* positions, void* buffers, void* links, const hkSimdFloat32& weight);
 
 struct LinkSolver
 {
@@ -131,7 +131,7 @@ void LinkSolver::hclStretchLinkConstraintSet_apply(SolverInput* input, void* unu
         hkTimerIntern(*timerStream, "TtSolve Stretch Links");
         hkTimeFunctionHelper timer(timerStream);
 
-        solveStretchLinkBatch_hclStretchLinkConstraintSet(unknown28, positions, buffers, unknown20, weight);
+        solveStretchLinkBatch(unknown28, positions, buffers, unknown20, weight);
     }
 }
 }   // namespace ns_hclStretchLinkConstraintSet_apply

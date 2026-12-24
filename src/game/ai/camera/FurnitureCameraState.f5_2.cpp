@@ -312,8 +312,8 @@ public:
     float fCollisionDistPercent;   // 0x180
 };
 
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;   // PlayerCamera::pinstanceS
-inline PlayerCamera* PlayerCamera::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_6; }
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCamera::pinstanceS
+inline PlayerCamera* PlayerCamera::GetSingleton() { return BSTSingletonSDMBase_pinstanceS_PlayerCamera; }
 
 class TESCameraState {
 public:
@@ -423,7 +423,7 @@ public:
 
 extern SettingT<INISettingCollection> bApplyCameraNodeAnimations_G;
 extern const float BSSceneGraph_fDefault1stPersonFOV_uValue_str;          // furniture camera world FOV
-extern const NiPoint3 NiPoint3_ZERO_2;       // NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO;       // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_UNIT_Z;       // NiPoint3::UNIT_Z
 extern const NiMatrix3 NiMatrix3_IDENTITY;      // NiMatrix3::IDENTITY
 extern const NiQuaternion NiQuaternion_IDENTITY;   // NiQuaternion::IDENTITY
@@ -448,7 +448,7 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
 
     NiPointer<Actor> sptarget;
     if (bApplyCameraNodeAnimations_G.uValue.b && static_cast<PlayerCamera*>(camera)->GetCameraTarget(sptarget)) {
-        Translation = NiPoint3_ZERO_2;
+        Translation = NiPoint3_ZERO;
         UpdateAnimationDelta(Translation, newRotMatrix);
         Rotation.FromRotation(newRotMatrix);
         UpdateTranslation(newRotMatrix, 0);
@@ -477,7 +477,7 @@ void FurnitureCameraState::Update(BSTSmartPointer<TESCameraState>&)
                 }
 
                 if (PlayerCamera::GetSingleton()->fCollisionDistPercent == 1.0f) {
-                    pparent->m_kLocal.m_Translate = NiPoint3_ZERO_2;
+                    pparent->m_kLocal.m_Translate = NiPoint3_ZERO;
                 } else {
                     float fPercent = PlayerCamera::GetSingleton()->fCollisionDistPercent;
                     if (fPercent > 1.0f)

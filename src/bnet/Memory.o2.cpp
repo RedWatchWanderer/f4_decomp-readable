@@ -1,10 +1,10 @@
 // Functions of bnet/Memory in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <stdint.h>
 #include <memory>
-#include <new>
+#include <stdint.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include <new>
 #include <intrin.h>
 #include <cstdint>
 #include <atomic>
@@ -26,161 +26,687 @@
 #include <cstdarg>
 #include <stddef.h>
 
-// @f4 0x142658470
-namespace ns_bnet_impl_Memory_New_227 {
-extern "C" {
-    extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
-    extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_44[];
+// @f4 0x1426519e0
+namespace ns_bnet_impl_Memory_New_LegalDocument_5 {
+extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
+struct Block {
+    void* a;
+    void* b;
+    void* c;
+    void* d;
+    char rest[0x1568];
+};
+
+// Clears the block's first four pointers.
+inline Block* InitBlock(Block* block)
+{
+    block->a = 0;
+    block->b = 0;
+    block->c = 0;
+    block->d = 0;
+    return block;
 }
 
-struct _142658470_Sub1 {
-    uint64_t m00;
-    _142658470_Sub1() : m00((uint64_t)-1) {}
+// Allocates a 0x5e8-byte block through the function at 0x1465a34b8, clearing its first four pointers.
+Block* bnet_impl_Memory_New_LegalDocument_5()
+{
+    void* memory = bnet_impl_Memory_s_allocator(0x5e8);
+    return memory ? InitBlock(static_cast<Block*>(memory)) : 0;
+}
+}   // namespace ns_bnet_impl_Memory_New_LegalDocument_5
+
+// @f4 0x142651a20
+namespace ns_bnet_impl_Memory_New_BeamAuthResult_BeamUserData {
+extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t);
+
+struct Handle
+{
+    void* a;
+    void* b;
+
+    Handle(Handle& other)
+        : a(other.a)
+        , b(other.b)
+    {
+        other.a = 0;
+        other.b = 0;
+    }
 };
 
-struct _142658470_Sub2 {
+struct HandlePair
+{
+    Handle first;
+    Handle second;
+
+    HandlePair(Handle a, Handle b);
+};
+
+// src: reasoned name 0x142651a20
+HandlePair* bnet_impl_Memory_New_BeamAuthResult_BeamUserData(Handle* a, Handle* b)
+{
+    return new (bnet_impl_Memory_s_allocator(sizeof(HandlePair))) HandlePair(*a, *b);
+}
+}   // namespace ns_bnet_impl_Memory_New_BeamAuthResult_BeamUserData
+
+// @f4 0x142651ab0
+namespace ns_bnet_impl_Memory_New_BeamQuickCreationRequest {
+extern void* (*bnet_impl_Memory_s_allocator)(size_t);
+
+class Object_bnet_BeamQuickCreationRequest_ctor
+{
+public:
+    Object_bnet_BeamQuickCreationRequest_ctor(void* a, void* b, uint32_t c, void* d);
+    static void* operator new(size_t, void* p) { return p; }
+    char data[0x22668];
+};
+
+Object_bnet_BeamQuickCreationRequest_ctor* bnet_impl_Memory_New_BeamQuickCreationRequest(void* a, void* b, const uint32_t* c, void* d)
+{
+    return new (bnet_impl_Memory_s_allocator(sizeof(Object_bnet_BeamQuickCreationRequest_ctor))) Object_bnet_BeamQuickCreationRequest_ctor(a, b, *c, d);
+}
+}   // namespace ns_bnet_impl_Memory_New_BeamQuickCreationRequest
+
+// @f4 0x142651b30
+namespace ns_bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AccountQuickCreateFlow {
+extern "C" void* (*bnet_impl_Memory_s_allocator)(unsigned long long);
+namespace bnet_ListRequiredLegalDocumentsRequest_ctor_char {
+struct Obj {
+    Obj(unsigned long long a, void* b, unsigned int c, unsigned int d, unsigned int e, void* f);
+};
+}
+// bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AccountQuickCreateFlow: allocate a 0x22668-byte object and construct it in place. src: reasoned
+void* bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AccountQuickCreateFlow(unsigned long long* a1, void* a2, unsigned int* a3, unsigned int* a4, unsigned int* a5, void* a6)
+{
+    return new (bnet_impl_Memory_s_allocator(0x22668)) bnet_ListRequiredLegalDocumentsRequest_ctor_char::Obj(*a1, a2, *a3, *a4, *a5, a6);
+}
+}   // namespace ns_bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AccountQuickCreateFlow
+
+// @f4 0x142653d80
+namespace ns_bnet_impl_Memory_Delete_AnonymousAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_AnonymousAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_AnonymousAuthenticationFlow
+
+// @f4 0x142653db0
+namespace ns_bnet_impl_Memory_Deleter_AnonymousAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_AnonymousAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_AnonymousAuthenticationFlow
+
+// @f4 0x142653e90
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult {
+extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
+
+void bnet_CallbackBind_ctor_AnonymousAuthenticationFlow(void*, void*);
+
+void bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult(void* apArg1)
+{
+    void* result = bnet_impl_Memory_s_allocator(0xe88);
+    if (result != 0)
+    {
+        bnet_CallbackBind_ctor_AnonymousAuthenticationFlow(result, apArg1);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult
+
+// @f4 0x142653ec0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_2 {
+// Copies a bnet session-auth callback binding into a new heap block (AnonymousAuthenticationFlow).
+// Reasoned: allocates sizeof(CallbackBind) through the bnet allocator and copy-constructs it.
+
+extern void* (*bnet_impl_Memory_s_allocator_address)(unsigned __int64 size);
+
+namespace bnet
+{
+	class SessionAuthResult;
+	class HttpResponseInfo;
+	class __multiple_inheritance AnonymousAuthenticationFlow;
+}
+
+void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(void* callback, const void* other);
+
+namespace bnet
+{
+	template <class R, class I>
+	class __declspec(novtable) Callback
+	{
+	public:
+		Callback(const Callback& other) { bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(this, &other); }
+		virtual ~Callback();
+
+		char m_body[0xe68];
+	};
+
+	template <class C, class L>
+	class CallbackBind : public C
+	{
+	public:
+		CallbackBind(const CallbackBind& other) : C(other), m_listener(other.m_listener), m_fct(other.m_fct) {}
+
+		L* m_listener;
+		void (L::*m_fct)();
+	};
+
+	typedef CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>, AnonymousAuthenticationFlow> SessionAuthBind;
+}
+
+bnet::SessionAuthBind* bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_2(const bnet::SessionAuthBind& other)
+{
+	return new (bnet_impl_Memory_s_allocator_address(sizeof(bnet::SessionAuthBind))) bnet::SessionAuthBind(other);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_2
+
+// @f4 0x142653f50
+namespace ns_bnet_impl_Memory_New_AnonymousAuthRequest {
+class Obj_bnet_AnonymousAuthRequest_ctor
+{
+public:
+    Obj_bnet_AnonymousAuthRequest_ctor(void* a1, void* a2, void* a3, uint32_t a4, void* a5);
+    char storage[0x22670];
+};
+
+extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
+
+Obj_bnet_AnonymousAuthRequest_ctor* bnet_impl_Memory_New_AnonymousAuthRequest(void* a1, void* const& a2, void* const& a3, const uint32_t& a4, void* a5)
+{
+    return new (bnet_impl_Memory_s_allocator_address(sizeof(Obj_bnet_AnonymousAuthRequest_ctor))) Obj_bnet_AnonymousAuthRequest_ctor(a1, a2, a3, a4, a5);
+}
+}   // namespace ns_bnet_impl_Memory_New_AnonymousAuthRequest
+
+// @f4 0x142654860
+namespace ns_bnet_impl_Memory_Delete_SessionAnonymousCreateFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_SessionAnonymousCreateFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_SessionAnonymousCreateFlow
+
+// @f4 0x142654890
+namespace ns_bnet_impl_Memory_Deleter_SessionAnonymousCreateFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_SessionAnonymousCreateFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionAnonymousCreateFlow
+
+// @f4 0x1426548c0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_3 {
+extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
+
+void bnet_CallbackBind_ctor_SessionAnonymousCreateFlow(void*, void*);
+
+void bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_3(void* apArg1)
+{
+    void* result = bnet_impl_Memory_s_allocator(0xe88);
+    if (result != 0)
+    {
+        bnet_CallbackBind_ctor_SessionAnonymousCreateFlow(result, apArg1);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_3
+
+// @f4 0x1426548f0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_4 {
+typedef void* (*AllocateFunction)(size_t size);
+extern AllocateFunction bnet_impl_Memory_s_allocator_address;   // the library's allocation hook
+
+namespace bnet {
+
+    class SessionAuthResult;
+    class HttpResponseInfo;
+    class SessionAnonymousCreateFlow;
+
+    template <class Result, class Info>
+    class Callback;
+
+    // The callback base; its copy constructor is out of line.
+    class CallbackBase_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor {
+    public:
+        CallbackBase_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(const CallbackBase_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor& other);
+        virtual ~CallbackBase_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor();
+
+        char m_pad08[0xe68];
+    };
+
+    // A callback bound to a listener's member function.
+    template <class CallbackT, class Listener>
+    class CallbackBind : public CallbackBase_bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor {
+    public:
+        Listener* m_listener;
+        void* m_fct;
+        void* m_fctAdjust;
+    };
+
+}
+
+typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::SessionAnonymousCreateFlow> SessionAnonymousCreateBind;
+
+// Clones the bound callback through the library's allocation hook.
+SessionAnonymousCreateBind* bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_4(const SessionAnonymousCreateBind* self)
+{
+    return new (bnet_impl_Memory_s_allocator_address(sizeof(SessionAnonymousCreateBind))) SessionAnonymousCreateBind(*self);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_4
+
+// @f4 0x142654980
+namespace ns_bnet_impl_Memory_New_SessionAnonymousAccountCreateRequest {
+extern void* (*bnet_impl_Memory_s_allocator_address)(unsigned __int64 size);   // bnet allocation hook
+
+namespace bnet
+{
+    // src: RTTI (??_7SessionAnonymousAccountCreateRequest@bnet@@6B@ is the vtable its constructor stores);
+    // the request posts to "/create-anonymous-account". The constructor is unnamed in the symbol map.
+    namespace bnet_SessionAnonymousAccountCreateRequest_ctor
+    {
+        class SessionAnonymousAccountCreateRequest
+        {
+        public:
+            SessionAnonymousAccountCreateRequest(void* apSession, void* apParams);
+
+            char data[0x22670];
+        };
+    }
+    using bnet_SessionAnonymousAccountCreateRequest_ctor::SessionAnonymousAccountCreateRequest;
+
+    // Allocates the request through the bnet allocation hook and constructs it. Real name unknown.
+    SessionAnonymousAccountCreateRequest* bnet_impl_Memory_New_SessionAnonymousAccountCreateRequest(void* apSession, void* apParams)
+    {
+        SessionAnonymousAccountCreateRequest* pRequest =
+            new (bnet_impl_Memory_s_allocator_address(sizeof(SessionAnonymousAccountCreateRequest))) SessionAnonymousAccountCreateRequest(apSession, apParams);
+        return pRequest;
+    }
+}
+}   // namespace ns_bnet_impl_Memory_New_SessionAnonymousAccountCreateRequest
+
+// @f4 0x142655250
+namespace ns_bnet_impl_Memory_Delete_SessionQuickCreateFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_SessionQuickCreateFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_SessionQuickCreateFlow
+
+// @f4 0x142655280
+namespace ns_bnet_impl_Memory_Deleter_SessionQuickCreateFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_SessionQuickCreateFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionQuickCreateFlow
+
+// @f4 0x1426552b0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_5 {
+extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
+
+void bnet_CallbackBind_ctor_SessionQuickCreateFlow(void*, void*);
+
+void bnet_impl_Memory_New_SessionAuthResult_SessionQuickCreateFlow(void* apArg1)
+{
+    void* result = bnet_impl_Memory_s_allocator(0xe88);
+    if (result != 0)
+    {
+        bnet_CallbackBind_ctor_SessionQuickCreateFlow(result, apArg1);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_5
+
+// @f4 0x1426552e0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_6 {
+// src: PDB 1.10.155
+
+extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
+
+struct BaseCb;
+void bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(BaseCb* self, const BaseCb* other);
+
+struct __declspec(novtable) BaseCb {
+    virtual ~BaseCb();
+    uint8_t unk08[0xe68];
+    __forceinline BaseCb(const BaseCb& o) {
+        bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(this, &o);
+    }
+};
+
+namespace bnet {
+class SessionAuthResult;
+class HttpResponseInfo;
+class SessionQuickCreateFlow;
+template <class A, class B> class Callback {};
+template <class Cb, class Flow>
+class CallbackBind : public BaseCb {
+public:
+    uint64_t f0;
+    uint64_t f1;
+    uint64_t f2;
+    __forceinline CallbackBind(const CallbackBind& o)
+        : BaseCb(o), f0(o.f0), f1(o.f1), f2(o.f2) {}
+    virtual ~CallbackBind();
+};
+}
+
+typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>, bnet::SessionQuickCreateFlow> BindT;
+
+BindT* New(const BindT& src)
+{
+    void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
+    return new (mem) BindT(src);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_6
+
+// @f4 0x142655370
+namespace ns_bnet_impl_Memory_New_SessionQuickCreateRequest {
+extern "C" void* (*bnet_impl_Memory_s_allocator_address)(unsigned long long);
+
+// bnet_SessionQuickCreateRequest_ctor: construct the allocated object in place. src: reasoned
+namespace bnet_SessionQuickCreateRequest_ctor {
+struct Obj {
+    Obj(void* p1, void* p2, unsigned int p3, void* p4);
+};
+}
+
+// bnet_impl_Memory_New_SessionQuickCreateRequest: allocate a 0x22670-byte object and construct it in place. src: reasoned
+void* bnet_impl_Memory_New_SessionQuickCreateRequest(void* p1, void* p2, unsigned int* p3, void* p4)
+{
+    return new (bnet_impl_Memory_s_allocator_address(0x22670))
+        bnet_SessionQuickCreateRequest_ctor::Obj(p1, p2, *p3, p4);
+}
+}   // namespace ns_bnet_impl_Memory_New_SessionQuickCreateRequest
+
+// @f4 0x1426564d0
+namespace ns_bnet_impl_Memory_AllocateInstance_BeamAuthResult {
+// bnet_impl_Memory_AllocateInstance_BeamAuthResult: calls the function the global bnet_impl_Memory_s_allocator_address points to with 0x470.
+// src: reasoned (name unknown)
+extern void (*bnet_impl_Memory_s_allocator_address)(uint32_t a_value);
+
+void bnet_impl_Memory_AllocateInstance_BeamAuthResult()
+{
+    bnet_impl_Memory_s_allocator_address(0x470);
+}
+}   // namespace ns_bnet_impl_Memory_AllocateInstance_BeamAuthResult
+
+// @f4 0x1426564e0
+namespace ns_bnet_impl_Memory_AllocateInstance_SessionAuthResult_UserCredentialsAuthenticationFlow {
+// bnet_impl_Memory_AllocateInstance_SessionAuthResult_UserCredentialsAuthenticationFlow: calls the function the global bnet_impl_Memory_s_allocator_address points to with 0xe88.
+// src: reasoned (name unknown)
+extern void (*bnet_impl_Memory_s_allocator_address)(uint32_t a_value);
+
+void bnet_impl_Memory_AllocateInstance_SessionAuthResult_UserCredentialsAuthenticationFlow()
+{
+    bnet_impl_Memory_s_allocator_address(0xe88);
+}
+}   // namespace ns_bnet_impl_Memory_AllocateInstance_SessionAuthResult_UserCredentialsAuthenticationFlow
+
+// @f4 0x1426564f0
+namespace ns_bnet_impl_Memory_AllocateInstance_BeamUserCredentialsAuthenticationRequest {
+// bnet_impl_Memory_AllocateInstance_BeamUserCredentialsAuthenticationRequest: calls the function the global bnet_impl_Memory_s_allocator_address points to with 0x22668.
+// src: reasoned (name unknown)
+extern void (*bnet_impl_Memory_s_allocator_address)(uint32_t a_value);
+
+void bnet_impl_Memory_AllocateInstance_BeamUserCredentialsAuthenticationRequest()
+{
+    bnet_impl_Memory_s_allocator_address(0x22668);
+}
+}   // namespace ns_bnet_impl_Memory_AllocateInstance_BeamUserCredentialsAuthenticationRequest
+
+// @f4 0x142656500
+namespace ns_bnet_impl_Memory_AllocateInstance_bnet_SessionAuthRequest {
+// bnet_impl_Memory_AllocateInstance_bnet_SessionAuthRequest: calls the function the global bnet_impl_Memory_s_allocator_address points to with 0x22670.
+// src: reasoned (name unknown)
+extern void (*bnet_impl_Memory_s_allocator_address)(uint32_t a_value);
+
+void bnet_impl_Memory_AllocateInstance_bnet_SessionAuthRequest()
+{
+    bnet_impl_Memory_s_allocator_address(0x22670);
+}
+}   // namespace ns_bnet_impl_Memory_AllocateInstance_bnet_SessionAuthRequest
+
+// @f4 0x142656760
+namespace ns_bnet_impl_Memory_Delete_UniquePtr_BeamAuthResult {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_UniquePtr_BeamAuthResult(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_BeamAuthResult
+
+// @f4 0x142656790
+namespace ns_bnet_impl_Memory_Delete_BeamAuthResult_UserCredentialsAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_BeamAuthResult_UserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_BeamAuthResult_UserCredentialsAuthenticationFlow
+
+// @f4 0x1426567c0
+namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_UserCredentialsAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_SessionAuthResult_UserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_UserCredentialsAuthenticationFlow
+
+// @f4 0x1426567f0
+namespace ns_bnet_impl_Memory_Deleter_UniquePtr_BeamAuthResult {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_UniquePtr_BeamAuthResult(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_BeamAuthResult
+
+// @f4 0x142656820
+namespace ns_bnet_impl_Memory_Deleter_BeamAuthResult_UserCredentialsAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_BeamAuthResult_UserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_BeamAuthResult_UserCredentialsAuthenticationFlow
+
+// @f4 0x142656850
+namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_UserCredentialsAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_SessionAuthResult_UserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_UserCredentialsAuthenticationFlow
+
+// @f4 0x142656930
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_13 {
+extern "C" {
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
+    extern void* bnet_Callback_vftable_BeamAuthResult[];
+    extern void* bnet_CallbackBind_vftable_BeamAuthResult_UserCredentialsAuthenticationFlow[];
+}
+
+struct Zero3 {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
+    Zero3() : q0(0), q1(0), q2(0) {}
+};
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142658470_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142658470_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    uint64_t p18;
-    _142658470_Sub1 s1;
-    uint8_t pad28[8];
-    _142658470_Sub2 s2;
-    uint8_t pad40[0x200];
-    _142658470_Sub2 s3;
-    uint8_t pad250[0x1f8];
-
-    void* operator new(size_t sz) {
-        return bnet_impl_Memory_s_allocator_address(sz);
-    }
-
-    _142658470_Base(_142658470_Base& o)
-        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
-    {
-    }
-};
-
-struct _142658470_Tail {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-};
-
-struct _142658470_CallbackBind : public _142658470_Base {
-    _142658470_Tail tail;
-
-    _142658470_CallbackBind(_142658470_CallbackBind& o)
-        : _142658470_Base(o)
-    {
-        vtbl = bnet_CallbackBind_vftable_44;
-        tail = o.tail;
-    }
-
-    // Clones callback bind object onto the allocator heap.
-    // src: reasoned name
-    _142658470_CallbackBind* Clone();
-};
-
-_142658470_CallbackBind* _142658470_CallbackBind::Clone() {
-    return new _142658470_CallbackBind(*this);
-}
-}   // namespace ns_bnet_impl_Memory_New_227
-
-// @f4 0x142658520
-namespace ns_bnet_impl_Memory_New_228 {
-extern "C" {
-    extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
-    extern void* bnet_Callback_vftable_21[];
-    extern void* bnet_CallbackBind_vftable_42[];
-}
-
-struct _142658520_Zero3 {
-    uint64_t q0;
-    uint64_t q1;
-    uint64_t q2;
-    _142658520_Zero3() : q0(0), q1(0), q2(0) {}
-};
-
-struct _142658520_Sub1 {
-    uint64_t m00;
-    _142658520_Sub1() : m00((uint64_t)-1) {}
-};
-
-struct _142658520_Sub2 {
-    uint64_t m00;
-    uint8_t m08;
-    _142658520_Sub2() : m00(0), m08(0) {}
-};
-
-struct _142658520_Base {
-    void* vtbl;
-    uint64_t m08;
-    uint8_t m10;
-    uint8_t pad11[7];
-    _142658520_Zero3 z;
-    _142658520_Sub1 s1;
+    Zero3 z;
+    Sub1 s1;
     uint8_t pad38[8];
-    _142658520_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _142658520_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator_address(sz);
     }
 
-    _142658520_Base(const _142658520_Base& o)
-        : vtbl(bnet_Callback_vftable_21), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
     {
     }
 };
 
-struct _142658520_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142658520_CallbackBind : public _142658520_Base {
-    _142658520_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _142658520_CallbackBind(const _142658520_CallbackBind& o)
-        : _142658520_Base(o)
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_42;
+        vtbl = bnet_CallbackBind_vftable_BeamAuthResult_UserCredentialsAuthenticationFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _142658520_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_142658520_CallbackBind* _142658520_CallbackBind::Clone() {
-    return new _142658520_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_228
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_13
 
-// @f4 0x1426585d0
-namespace ns_bnet_impl_Memory_New_229 {
+// @f4 0x1426569e0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_14 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
-    extern void* bnet_Callback_vftable_21[];
-    extern void* bnet_CallbackBind_vftable_42[];
+    extern void* bnet_Callback_vftable_BeamAuthResult[];
+    extern void* bnet_CallbackBind_vftable_BeamAuthResult_UserCredentialsAuthenticationFlow[];
 }
 
-struct _1426585d0_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _1426585d0_MovePair(_1426585d0_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -188,85 +714,574 @@ struct _1426585d0_MovePair {
     }
 };
 
-struct _1426585d0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426585d0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426585d0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426585d0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426585d0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426585d0_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _1426585d0_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426585d0_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426585d0_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator_address(sz);
     }
 
-    _1426585d0_Base(_1426585d0_Base& o)
-        : vtbl(bnet_Callback_vftable_21), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426585d0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426585d0_CallbackBind : public _1426585d0_Base {
-    _1426585d0_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426585d0_CallbackBind(_1426585d0_CallbackBind& o)
-        : _1426585d0_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_42;
+        vtbl = bnet_CallbackBind_vftable_BeamAuthResult_UserCredentialsAuthenticationFlow;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426585d0_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_1426585d0_CallbackBind* _1426585d0_CallbackBind::MoveClone() {
-    return new _1426585d0_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_229
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_14
 
-// @f4 0x142658690
-namespace ns_bnet_impl_Memory_New_230 {
+// @f4 0x142656aa0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_7 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_5(void*, void*);
+void bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow(void*, void*);
 
-void bnet_impl_Memory_New_208(void* apArg1)
+void bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_5(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_5(result, apArg1);
+        bnet_CallbackBind_ctor_UserCredentialsAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_230
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_7
+
+// @f4 0x142656ad0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_8 {
+// Copies a bnet session-auth callback binding into a new heap block (UserCredentialsAuthenticationFlow).
+// Reasoned: allocates sizeof(CallbackBind) through the bnet allocator and copy-constructs it.
+
+extern void* (*bnet_impl_Memory_s_allocator_address)(unsigned __int64 size);
+
+namespace bnet
+{
+	class SessionAuthResult;
+	class HttpResponseInfo;
+	class __multiple_inheritance UserCredentialsAuthenticationFlow;
+}
+
+void* bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(void* callback, const void* other);
+
+namespace bnet
+{
+	template <class R, class I>
+	class __declspec(novtable) Callback
+	{
+	public:
+		Callback(const Callback& other) { bnet_Callback_bnet_SessionAuthResult_bnet_HttpResponseInfo_ctor(this, &other); }
+		virtual ~Callback();
+
+		char m_body[0xe68];
+	};
+
+	template <class C, class L>
+	class CallbackBind : public C
+	{
+	public:
+		CallbackBind(const CallbackBind& other) : C(other), m_listener(other.m_listener), m_fct(other.m_fct) {}
+
+		L* m_listener;
+		void (L::*m_fct)();
+	};
+
+	typedef CallbackBind<Callback<SessionAuthResult, HttpResponseInfo>, UserCredentialsAuthenticationFlow> SessionAuthBind;
+}
+
+bnet::SessionAuthBind* bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_6(const bnet::SessionAuthBind& other)
+{
+	return new (bnet_impl_Memory_s_allocator_address(sizeof(bnet::SessionAuthBind))) bnet::SessionAuthBind(other);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_8
+
+// @f4 0x142656b60
+namespace ns_bnet_impl_Memory_New_BeamUserCredentialsAuthenticationRequest_UserCredentialsAuthenticationFlow {
+extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
+// Opaque request type; its constructor is known by address and the caller supplies the full allocation extent.
+class _bnet_BeamUserCredentialsAuthenticationRequest_ctor { public: _bnet_BeamUserCredentialsAuthenticationRequest_ctor(void*,void*,void*,int,void*); };
+_bnet_BeamUserCredentialsAuthenticationRequest_ctor* bnet_impl_Memory_New_BeamUserCredentialsAuthenticationRequest_UserCredentialsAuthenticationFlow(void* first,void* const& second,void* const& third,const int& fourth,void* fifth) {
+ return new(bnet_impl_Memory_s_allocator_address(0x22668)) _bnet_BeamUserCredentialsAuthenticationRequest_ctor(first,second,third,fourth,fifth);
+}
+}   // namespace ns_bnet_impl_Memory_New_BeamUserCredentialsAuthenticationRequest_UserCredentialsAuthenticationFlow
+
+// @f4 0x142656bf0
+namespace ns_bnet_impl_Memory_New_SessionAuthRequest {
+extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
+class _bnet_SessionAuthRequest_ctor { public: _bnet_SessionAuthRequest_ctor(void*,void*,void*,void*,unsigned int,void*); };
+_bnet_SessionAuthRequest_ctor* bnet_impl_Memory_New_SessionAuthRequest(void* first,void* const& second,void* const& third,void* const& fourth,const unsigned int& fifth,void* sixth) {
+ return new(bnet_impl_Memory_s_allocator_address(0x22670)) _bnet_SessionAuthRequest_ctor(first,second,third,fourth,fifth,sixth);
+}
+}   // namespace ns_bnet_impl_Memory_New_SessionAuthRequest
+
+// @f4 0x1426581a0
+namespace ns_bnet_impl_Memory_Delete_bnet_std_ExternalAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_bnet_std_ExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_bnet_std_ExternalAuthenticationFlow
+
+// @f4 0x1426581d0
+namespace ns_bnet_impl_Memory_Delete_BeamAuthResult_ExternalAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_BeamAuthResult_ExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_BeamAuthResult_ExternalAuthenticationFlow
+
+// @f4 0x142658200
+namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_ExternalAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Delete_SessionAuthResult_ExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_ExternalAuthenticationFlow
+
+// @f4 0x142658230
+namespace ns_bnet_impl_Memory_Deleter_bnet_std_ExternalAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_bnet_std_ExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_bnet_std_ExternalAuthenticationFlow
+
+// @f4 0x142658260
+namespace ns_bnet_impl_Memory_Deleter_BeamAuthResult_ExternalAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_BeamAuthResult_ExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_BeamAuthResult_ExternalAuthenticationFlow
+
+// @f4 0x142658290
+namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_ExternalAuthenticationFlow {
+class RuntimeObjectForRelease {
+public:
+    virtual void Destroy(bool releaseStorage);
+};
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
+
+// src: REASONED; Runs the virtual destructor before freeing the storage.
+void bnet_impl_Memory_Deleter_SessionAuthResult_ExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
+    if (object) {
+        object->Destroy(false);
+        bnet_impl_detail_ToValue_ctor_helper(object);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_ExternalAuthenticationFlow
+
+// @f4 0x1426583d0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_7 {
+// The SDK's allocation hook.  src: reasoned name
+extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
+
+inline void* operator new(size_t, void* where) throw()
+{
+    return where;
+}
+inline void operator delete(void*, void*) throw()
+{
+}
+
+namespace bnet_std {
+struct void_t {
+};
+}  // namespace bnet_std
+
+namespace bnet {
+
+// A request handle that starts out empty.  src: reasoned name
+struct RequestHandle {
+    RequestHandle() : pointer(0) {}
+    void* pointer;
+};
+
+// A pending request: its handle and id.  src: reasoned name
+struct PendingRequest {
+    PendingRequest() : id(-1) {}
+    RequestHandle handle;
+    int64_t id;
+};
+
+class HttpResponseInfo;
+class ExternalAuthenticationFlow;
+
+// A completion callback with its pending result.  src: RTTI bnet::Callback
+template <class Result, class Info>
+class Callback {
+public:
+    Callback(const Callback& other) : owner(other.owner), enabled(other.enabled), response(0), hasResponse(false), info(0), hasInfo(false)
+    {
+    }
+    virtual ~Callback();
+
+    void* owner;
+    bool enabled;
+    Result result;
+    PendingRequest request;
+    char unknown010[8];
+    void* response;
+    bool hasResponse;
+    char unknown021[0x207];
+    void* info;
+    bool hasInfo;
+    char unknown231[0x1ff];
+};
+
+// A callback bound to a flow's member function.  src: RTTI bnet::CallbackBind
+template <class Base, class Flow>
+class CallbackBind : public Base {
+public:
+    CallbackBind(const CallbackBind& other) : Base(other), flow(other.flow), method(other.method), adjust(other.adjust)
+    {
+    }
+
+    Flow* flow;
+    void* method;
+    void* adjust;
+};
+
+}  // namespace bnet
+
+typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, bnet::ExternalAuthenticationFlow> BoundCallback;
+
+// Makes a fresh copy of the bound callback.
+BoundCallback* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_7(const BoundCallback* callback)
+{
+    return new (bnet_impl_Memory_s_allocator_address(sizeof(BoundCallback))) BoundCallback(*callback);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_7
+
+// @f4 0x142658470
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_8 {
+extern "C" {
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
+    extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
+    extern void* bnet_CallbackBind_vftable_bnet_std_ExternalAuthenticationFlow[];
+}
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
+    uint64_t m00;
+    uint8_t m08;
+    Sub2() : m00(0), m08(0) {}
+};
+
+struct Base {
+    void* vtbl;
+    uint64_t m08;
+    uint8_t m10;
+    uint8_t pad11[7];
+    uint64_t p18;
+    Sub1 s1;
+    uint8_t pad28[8];
+    Sub2 s2;
+    uint8_t pad40[0x200];
+    Sub2 s3;
+    uint8_t pad250[0x1f8];
+
+    void* operator new(size_t sz) {
+        return bnet_impl_Memory_s_allocator_address(sz);
+    }
+
+    Base(Base& o)
+        : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
+    {
+    }
+};
+
+struct Tail {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
+};
+
+struct CallbackBind : public Base {
+    Tail tail;
+
+    CallbackBind(CallbackBind& o)
+        : Base(o)
+    {
+        vtbl = bnet_CallbackBind_vftable_bnet_std_ExternalAuthenticationFlow;
+        tail = o.tail;
+    }
+
+    // Clones callback bind object onto the allocator heap.
+    // src: reasoned name
+    CallbackBind* Clone();
+};
+
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_8
+
+// @f4 0x142658520
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_15 {
+extern "C" {
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
+    extern void* bnet_Callback_vftable_BeamAuthResult[];
+    extern void* bnet_CallbackBind_vftable_BeamAuthResult_ExternalAuthenticationFlow[];
+}
+
+struct Zero3 {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
+    Zero3() : q0(0), q1(0), q2(0) {}
+};
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
+    uint64_t m00;
+    uint8_t m08;
+    Sub2() : m00(0), m08(0) {}
+};
+
+struct Base {
+    void* vtbl;
+    uint64_t m08;
+    uint8_t m10;
+    uint8_t pad11[7];
+    Zero3 z;
+    Sub1 s1;
+    uint8_t pad38[8];
+    Sub2 s2;
+    uint8_t pad50[0x200];
+    Sub2 s3;
+    uint8_t pad260[0x1f8];
+
+    void* operator new(size_t sz) {
+        return bnet_impl_Memory_s_allocator_address(sz);
+    }
+
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    {
+    }
+};
+
+struct Tail {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
+};
+
+struct CallbackBind : public Base {
+    Tail tail;
+
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
+    {
+        vtbl = bnet_CallbackBind_vftable_BeamAuthResult_ExternalAuthenticationFlow;
+        tail = o.tail;
+    }
+
+    // Clones callback bind object onto the allocator heap.
+    // src: reasoned name
+    CallbackBind* Clone();
+};
+
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_15
+
+// @f4 0x1426585d0
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_16 {
+extern "C" {
+    extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
+    extern void* bnet_Callback_vftable_BeamAuthResult[];
+    extern void* bnet_CallbackBind_vftable_BeamAuthResult_ExternalAuthenticationFlow[];
+}
+
+struct MovePair {
+    uint64_t p18;
+    uint64_t p20;
+    MovePair(MovePair& o)
+        : p18(o.p18), p20(o.p20)
+    {
+        o.p18 = 0;
+        o.p20 = 0;
+    }
+};
+
+struct Sub1 {
+    uint64_t m00;
+    Sub1() : m00((uint64_t)-1) {}
+};
+
+struct Sub2 {
+    uint64_t m00;
+    uint8_t m08;
+    Sub2() : m00(0), m08(0) {}
+};
+
+struct Base {
+    void* vtbl;
+    uint64_t m08;
+    uint8_t m10;
+    uint8_t pad11[7];
+    MovePair mp;
+    uint64_t p28;
+    Sub1 s1;
+    uint8_t pad38[8];
+    Sub2 s2;
+    uint8_t pad50[0x200];
+    Sub2 s3;
+    uint8_t pad260[0x1f8];
+
+    void* operator new(size_t sz) {
+        return bnet_impl_Memory_s_allocator_address(sz);
+    }
+
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    {
+    }
+};
+
+struct Tail {
+    uint64_t q0;
+    uint64_t q1;
+    uint64_t q2;
+};
+
+struct CallbackBind : public Base {
+    Tail tail;
+
+    CallbackBind(CallbackBind& o)
+        : Base(o)
+    {
+        vtbl = bnet_CallbackBind_vftable_BeamAuthResult_ExternalAuthenticationFlow;
+        tail = o.tail;
+    }
+
+    // Move-clones callback bind object onto the allocator heap.
+    // src: reasoned name
+    CallbackBind* MoveClone();
+};
+
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_16
+
+// @f4 0x142658690
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_9 {
+extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
+
+void bnet_CallbackBind_ctor_ExternalAuthenticationFlow(void*, void*);
+
+void bnet_impl_Memory_New_SessionAuthResult_ExternalAuthenticationFlow(void* apArg1)
+{
+    void* result = bnet_impl_Memory_s_allocator(0xe88);
+    if (result != 0)
+    {
+        bnet_CallbackBind_ctor_ExternalAuthenticationFlow(result, apArg1);
+    }
+}
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_9
 
 // @f4 0x1426586c0
-namespace ns_bnet_impl_Memory_New_231 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_10 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -306,10 +1321,10 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_231
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_10
 
 // @f4 0x142658750
-namespace ns_bnet_impl_Memory_New_232 {
+namespace ns_bnet_impl_Memory_New_BeamExternalAuthenticationRequest {
 // src: allocation/factory thunk; callee ctor has no decorated name in the symbol map.
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(unsigned long long);
 
@@ -317,48 +1332,48 @@ namespace bnet_BeamExternalAuthenticationRequest_ctor { struct Obj {
     Obj(void* a, void* b, int c, void* d);
 }; }
 
-void* bnet_impl_Memory_New_209(void* a, void* b, int* c, void* d)
+void* bnet_impl_Memory_New_BeamExternalAuthenticationRequest(void* a, void* b, int* c, void* d)
 {
     return ::new (bnet_impl_Memory_s_allocator_address(0x22668)) bnet_BeamExternalAuthenticationRequest_ctor::Obj(a, b, *c, d);
 }
-}   // namespace ns_bnet_impl_Memory_New_232
+}   // namespace ns_bnet_impl_Memory_New_BeamExternalAuthenticationRequest
 
 // @f4 0x1426587d0
-namespace ns_bnet_impl_Memory_New_233 {
+namespace ns_bnet_impl_Memory_New_SessionExternalAuthRequest {
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(unsigned long long);
 namespace bnet_SessionExternalAuthRequest_ctor {
 struct Stack { unsigned int value; unsigned char flag; };
 struct Obj { Obj(void* b, void* c, void* d, unsigned int e, bnet_SessionExternalAuthRequest_ctor::Stack* s, void* g); };
 }
-// bnet_impl_Memory_New_210: allocate a 0x22670-byte object and construct it in place. src: reasoned
-void* bnet_impl_Memory_New_210(void* a1, void* a2, void** a3, unsigned int* a4, unsigned int* a5, void* a6)
+// bnet_impl_Memory_New_SessionExternalAuthRequest: allocate a 0x22670-byte object and construct it in place. src: reasoned
+void* bnet_impl_Memory_New_SessionExternalAuthRequest(void* a1, void* a2, void** a3, unsigned int* a4, unsigned int* a5, void* a6)
 {
     bnet_SessionExternalAuthRequest_ctor::Stack s;
     return new (bnet_impl_Memory_s_allocator_address(0x22670)) bnet_SessionExternalAuthRequest_ctor::Obj(
         a1, a2, *a3, *a4, (s.flag = 1, s.value = *a5, &s), a6);
 }
-}   // namespace ns_bnet_impl_Memory_New_233
+}   // namespace ns_bnet_impl_Memory_New_SessionExternalAuthRequest
 
 // @f4 0x142658880
-namespace ns_bnet_impl_Memory_New_234 {
+namespace ns_bnet_impl_Memory_New_3 {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
 
-class Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_2
+class Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_ExternalAuthInfo
 {
 public:
-    Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_2(void* a, void* b, uint32_t c, void* d, void* e, void* f);
+    Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_ExternalAuthInfo(void* a, void* b, uint32_t c, void* d, void* e, void* f);
     static void* operator new(size_t, void* p) { return p; }
     char data[0x22668];
 };
 
-Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_2* bnet_impl_Memory_New_211(void** a, void* b, const uint32_t* c, void* d, void** e, void* f)
+Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_ExternalAuthInfo* bnet_impl_Memory_New_SteamExternalAuthInfo(void** a, void* b, const uint32_t* c, void* d, void** e, void* f)
 {
-    return new (bnet_impl_Memory_s_allocator_address(sizeof(Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_2))) Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_2(*a, b, *c, d, *e, f);
+    return new (bnet_impl_Memory_s_allocator_address(sizeof(Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_ExternalAuthInfo))) Object_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor_ExternalAuthInfo(*a, b, *c, d, *e, f);
 }
-}   // namespace ns_bnet_impl_Memory_New_234
+}   // namespace ns_bnet_impl_Memory_New_3
 
 // @f4 0x14265a2e0
-namespace ns_bnet_impl_Memory_Delete_45 {
+namespace ns_bnet_impl_Memory_Delete_GameCodeAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -366,16 +1381,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_45(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_GameCodeAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_45
+}   // namespace ns_bnet_impl_Memory_Delete_GameCodeAuthenticationFlow
 
 // @f4 0x14265a310
-namespace ns_bnet_impl_Memory_Deleter_45 {
+namespace ns_bnet_impl_Memory_Deleter_GameCodeAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -383,32 +1398,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_45(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameCodeAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_45
+}   // namespace ns_bnet_impl_Memory_Deleter_GameCodeAuthenticationFlow
 
 // @f4 0x14265a3f0
-namespace ns_bnet_impl_Memory_New_235 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_11 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_6(void*, void*);
+void bnet_CallbackBind_ctor_GameCodeAuthenticationFlow(void*, void*);
 
-void bnet_impl_Memory_New_212(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_GameCodeAuthenticationFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_6(result, apArg1);
+        bnet_CallbackBind_ctor_GameCodeAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_235
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_11
 
 // @f4 0x14265a420
-namespace ns_bnet_impl_Memory_New_236 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_12 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -448,10 +1463,10 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_236
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_12
 
 // @f4 0x14265a4b0
-namespace ns_bnet_impl_Memory_New_237 {
+namespace ns_bnet_impl_Memory_New_GameCodeAuthRequest {
 struct GlobalInfo;
 class GameCodeAuthRequest {
 public:
@@ -464,10 +1479,10 @@ GameCodeAuthRequest* CreateGameCodeAuthRequest(GlobalInfo & first, char * const&
     void* storage = bnet_impl_Memory_s_allocator_address(140912);
     return new (storage) GameCodeAuthRequest(first, second, third, fourth);
 }
-}   // namespace ns_bnet_impl_Memory_New_237
+}   // namespace ns_bnet_impl_Memory_New_GameCodeAuthRequest
 
 // @f4 0x14265aea0
-namespace ns_bnet_impl_Memory_Delete_46 {
+namespace ns_bnet_impl_Memory_Delete_UniquePtr_UpgradeTokenResult {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -475,16 +1490,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_46(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_UniquePtr_UpgradeTokenResult(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_46
+}   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_UpgradeTokenResult
 
 // @f4 0x14265aed0
-namespace ns_bnet_impl_Memory_Delete_47 {
+namespace ns_bnet_impl_Memory_Delete_bnet_std_UnlinkAccountFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -492,16 +1507,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_47(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_bnet_std_UnlinkAccountFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_47
+}   // namespace ns_bnet_impl_Memory_Delete_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265af00
-namespace ns_bnet_impl_Memory_Delete_48 {
+namespace ns_bnet_impl_Memory_Delete_UpgradeTokenResult_UnlinkAccountFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -509,16 +1524,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_48(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_UpgradeTokenResult_UnlinkAccountFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_48
+}   // namespace ns_bnet_impl_Memory_Delete_UpgradeTokenResult_UnlinkAccountFlow
 
 // @f4 0x14265af30
-namespace ns_bnet_impl_Memory_Deleter_46 {
+namespace ns_bnet_impl_Memory_Deleter_UniquePtr_UpgradeTokenResult {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -526,16 +1541,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_46(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_UniquePtr_UpgradeTokenResult(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_46
+}   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_UpgradeTokenResult
 
 // @f4 0x14265af60
-namespace ns_bnet_impl_Memory_Deleter_47 {
+namespace ns_bnet_impl_Memory_Deleter_bnet_std_UnlinkAccountFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -543,16 +1558,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_47(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_bnet_std_UnlinkAccountFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_47
+}   // namespace ns_bnet_impl_Memory_Deleter_bnet_std_UnlinkAccountFlow
 
 // @f4 0x14265af90
-namespace ns_bnet_impl_Memory_Deleter_48 {
+namespace ns_bnet_impl_Memory_Deleter_UpgradeTokenResult_UnlinkAccountFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -560,16 +1575,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_48(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_UpgradeTokenResult_UnlinkAccountFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_48
+}   // namespace ns_bnet_impl_Memory_Deleter_UpgradeTokenResult_UnlinkAccountFlow
 
 // @f4 0x14265afc0
-namespace ns_bnet_impl_Memory_New_238 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_9 {
 // The SDK's allocation hook.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
 
@@ -644,167 +1659,167 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, bnet::UnlinkAccountFlow> BoundCallback;
 
 // Makes a fresh copy of the bound callback.
-BoundCallback* bnet_impl_Memory_New_213(const BoundCallback* callback)
+BoundCallback* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_9(const BoundCallback* callback)
 {
     return new (bnet_impl_Memory_s_allocator_address(sizeof(BoundCallback))) BoundCallback(*callback);
 }
-}   // namespace ns_bnet_impl_Memory_New_238
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_9
 
 // @f4 0x14265b060
-namespace ns_bnet_impl_Memory_New_239 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_10 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
     extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_47[];
+    extern void* bnet_CallbackBind_vftable_bnet_std_UnlinkAccountFlow[];
 }
 
-struct _14265b060_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14265b060_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14265b060_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14265b060_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14265b060_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint64_t p18;
-    _14265b060_Sub1 s1;
+    Sub1 s1;
     uint8_t pad28[8];
-    _14265b060_Sub2 s2;
+    Sub2 s2;
     uint8_t pad40[0x200];
-    _14265b060_Sub2 s3;
+    Sub2 s3;
     uint8_t pad250[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _14265b060_Base(_14265b060_Base& o)
+    Base(Base& o)
         : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
     {
     }
 };
 
-struct _14265b060_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14265b060_CallbackBind : public _14265b060_Base {
-    _14265b060_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14265b060_CallbackBind(_14265b060_CallbackBind& o)
-        : _14265b060_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_47;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_UnlinkAccountFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14265b060_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_14265b060_CallbackBind* _14265b060_CallbackBind::Clone() {
-    return new _14265b060_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_239
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_10
 
 // @f4 0x14265b110
-namespace ns_bnet_impl_Memory_New_240 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_17 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_22[];
-    extern void* bnet_CallbackBind_vftable_46[];
+    extern void* bnet_Callback_vftable_UpgradeTokenResult[];
+    extern void* bnet_CallbackBind_vftable_UpgradeTokenResult[];
 }
 
-struct _14265b110_Zero3 {
+struct Zero3 {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
-    _14265b110_Zero3() : q0(0), q1(0), q2(0) {}
+    Zero3() : q0(0), q1(0), q2(0) {}
 };
 
-struct _14265b110_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14265b110_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14265b110_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14265b110_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14265b110_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _14265b110_Zero3 z;
-    _14265b110_Sub1 s1;
+    Zero3 z;
+    Sub1 s1;
     uint8_t pad38[8];
-    _14265b110_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _14265b110_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _14265b110_Base(const _14265b110_Base& o)
-        : vtbl(bnet_Callback_vftable_22), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_UpgradeTokenResult), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
     {
     }
 };
 
-struct _14265b110_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14265b110_CallbackBind : public _14265b110_Base {
-    _14265b110_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14265b110_CallbackBind(const _14265b110_CallbackBind& o)
-        : _14265b110_Base(o)
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_46;
+        vtbl = bnet_CallbackBind_vftable_UpgradeTokenResult;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14265b110_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_14265b110_CallbackBind* _14265b110_CallbackBind::Clone() {
-    return new _14265b110_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_240
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_17
 
 // @f4 0x14265b1c0
-namespace ns_bnet_impl_Memory_New_241 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_18 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_22[];
-    extern void* bnet_CallbackBind_vftable_46[];
+    extern void* bnet_Callback_vftable_UpgradeTokenResult[];
+    extern void* bnet_CallbackBind_vftable_UpgradeTokenResult[];
 }
 
-struct _14265b1c0_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _14265b1c0_MovePair(_14265b1c0_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -812,79 +1827,79 @@ struct _14265b1c0_MovePair {
     }
 };
 
-struct _14265b1c0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14265b1c0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14265b1c0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14265b1c0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14265b1c0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _14265b1c0_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _14265b1c0_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _14265b1c0_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _14265b1c0_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _14265b1c0_Base(_14265b1c0_Base& o)
-        : vtbl(bnet_Callback_vftable_22), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_UpgradeTokenResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _14265b1c0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14265b1c0_CallbackBind : public _14265b1c0_Base {
-    _14265b1c0_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14265b1c0_CallbackBind(_14265b1c0_CallbackBind& o)
-        : _14265b1c0_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_46;
+        vtbl = bnet_CallbackBind_vftable_UpgradeTokenResult;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14265b1c0_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_14265b1c0_CallbackBind* _14265b1c0_CallbackBind::MoveClone() {
-    return new _14265b1c0_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_241
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_18
 
 // @f4 0x14265b280
-namespace ns_bnet_impl_Memory_New_242 {
+namespace ns_bnet_impl_Memory_New_AccountUnlinkingRequest {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 // Opaque request type; the caller supplies the full allocation extent.
 class _bnet_AccountUnlinkingRequest_ctor { public: _bnet_AccountUnlinkingRequest_ctor(void*,void*,int,int,void*); };
-_bnet_AccountUnlinkingRequest_ctor* bnet_impl_Memory_New_217(void* first,void* const& second,const int& third,const int& fourth,void* fifth) {
+_bnet_AccountUnlinkingRequest_ctor* bnet_impl_Memory_New_AccountUnlinkingRequest(void* first,void* const& second,const int& third,const int& fourth,void* fifth) {
  return new(bnet_impl_Memory_s_allocator(0x22668)) _bnet_AccountUnlinkingRequest_ctor(first,second,third,fourth,fifth);
 }
-}   // namespace ns_bnet_impl_Memory_New_242
+}   // namespace ns_bnet_impl_Memory_New_AccountUnlinkingRequest
 
 // @f4 0x14265b310
-namespace ns_bnet_impl_Memory_New_243 {
+namespace ns_bnet_impl_Memory_New_TokenUpgradeRequest {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 class Object_bnet_TokenUpgradeRequest_ctor
@@ -895,11 +1910,11 @@ public:
     char data[0x22670];
 };
 
-Object_bnet_TokenUpgradeRequest_ctor* bnet_impl_Memory_New_218(void* a, void* b, void* c, const uint32_t* d, void* e)
+Object_bnet_TokenUpgradeRequest_ctor* bnet_impl_Memory_New_TokenUpgradeRequest(void* a, void* b, void* c, const uint32_t* d, void* e)
 {
     return new (bnet_impl_Memory_s_allocator(sizeof(Object_bnet_TokenUpgradeRequest_ctor))) Object_bnet_TokenUpgradeRequest_ctor(a, b, c, *d, e);
 }
-}   // namespace ns_bnet_impl_Memory_New_243
+}   // namespace ns_bnet_impl_Memory_New_TokenUpgradeRequest
 
 // @f4 0x14265d7a0
 namespace ns_bnet_impl_Memory_AllocateInstance_bnet_TwitchAccountInfoResult {
@@ -951,7 +1966,7 @@ void bnet_impl_Memory_Deleter_bnet_TwitchAccountInfoResult(void* apArg1)
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_TwitchAccountInfoResult
 
 // @f4 0x14265d850
-namespace ns_bnet_impl_Memory_New_bnet_UniquePtr_bnet_TwitchAccountInfoResult {
+namespace ns_bnet_impl_Memory_New_TwitchAccountInfoResult_UniquePtr {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 struct UniqueHandle {
  void* pointer; void(*destroy)(void*);
@@ -959,8 +1974,8 @@ struct UniqueHandle {
  ~UniqueHandle(){if(destroy) destroy(pointer);}
 };
 class _bnet_TwitchAccountInfoResult_ctor { public: _bnet_TwitchAccountInfoResult_ctor(UniqueHandle); };
-_bnet_TwitchAccountInfoResult_ctor* bnet_impl_Memory_New_bnet_UniquePtr_bnet_TwitchAccountInfoResult(UniqueHandle& parameter) { return new(bnet_impl_Memory_s_allocator(0x130)) _bnet_TwitchAccountInfoResult_ctor(parameter); }
-}   // namespace ns_bnet_impl_Memory_New_bnet_UniquePtr_bnet_TwitchAccountInfoResult
+_bnet_TwitchAccountInfoResult_ctor* bnet_impl_Memory_New_TwitchAccountInfoResult_UniquePtr(UniqueHandle& parameter) { return new(bnet_impl_Memory_s_allocator(0x130)) _bnet_TwitchAccountInfoResult_ctor(parameter); }
+}   // namespace ns_bnet_impl_Memory_New_TwitchAccountInfoResult_UniquePtr
 
 // @f4 0x14265f290
 namespace ns_bnet_impl_Memory_Delete_bnet_SessionValidateResult {
@@ -1118,7 +2133,7 @@ uint64_t * bnet_impl_Memory_New_bnet_AccountInfoResult(void)
 }   // namespace ns_bnet_impl_Memory_New_bnet_AccountInfoResult
 
 // @f4 0x142661150
-namespace ns_bnet_impl_Memory_Delete_49 {
+namespace ns_bnet_impl_Memory_Delete_UniquePtr_ExternalAccountInfo {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1126,16 +2141,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_49(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_UniquePtr_ExternalAccountInfo(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_49
+}   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_ExternalAccountInfo
 
 // @f4 0x142661180
-namespace ns_bnet_impl_Memory_Delete_50 {
+namespace ns_bnet_impl_Memory_Delete_RetrieveExternalAccountJob {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1143,13 +2158,13 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_50(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_RetrieveExternalAccountJob(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_50
+}   // namespace ns_bnet_impl_Memory_Delete_RetrieveExternalAccountJob
 
 // @f4 0x1426611b0
 namespace ns_bnet_impl_Memory_Delete_bnet_RetrieveExternalAccountRequest {
@@ -1169,7 +2184,7 @@ void bnet_impl_Memory_Delete_bnet_RetrieveExternalAccountRequest(RuntimeObjectFo
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_RetrieveExternalAccountRequest
 
 // @f4 0x1426611e0
-namespace ns_bnet_impl_Memory_Deleter_49 {
+namespace ns_bnet_impl_Memory_Deleter_UniquePtr_ExternalAccountInfo {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1177,16 +2192,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_49(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_UniquePtr_ExternalAccountInfo(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_49
+}   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_ExternalAccountInfo
 
 // @f4 0x142661210
-namespace ns_bnet_impl_Memory_Deleter_50 {
+namespace ns_bnet_impl_Memory_Deleter_RetrieveExternalAccountJob {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1194,13 +2209,13 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_50(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_RetrieveExternalAccountJob(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_50
+}   // namespace ns_bnet_impl_Memory_Deleter_RetrieveExternalAccountJob
 
 // @f4 0x142661240
 namespace ns_bnet_impl_Memory_Deleter_bnet_RetrieveExternalAccountRequest {
@@ -1220,92 +2235,92 @@ void bnet_impl_Memory_Deleter_bnet_RetrieveExternalAccountRequest(RuntimeObjectF
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_RetrieveExternalAccountRequest
 
 // @f4 0x1426612f0
-namespace ns_bnet_impl_Memory_New_244 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_19 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_23[];
-    extern void* bnet_CallbackBind_vftable_48[];
+    extern void* bnet_Callback_vftable_ExternalAccountInfo[];
+    extern void* bnet_CallbackBind_vftable_ExternalAccountInfo[];
 }
 
-struct _1426612f0_Zero3 {
+struct Zero3 {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
-    _1426612f0_Zero3() : q0(0), q1(0), q2(0) {}
+    Zero3() : q0(0), q1(0), q2(0) {}
 };
 
-struct _1426612f0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426612f0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426612f0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426612f0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426612f0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426612f0_Zero3 z;
-    _1426612f0_Sub1 s1;
+    Zero3 z;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426612f0_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426612f0_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426612f0_Base(const _1426612f0_Base& o)
-        : vtbl(bnet_Callback_vftable_23), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_ExternalAccountInfo), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426612f0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426612f0_CallbackBind : public _1426612f0_Base {
-    _1426612f0_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426612f0_CallbackBind(const _1426612f0_CallbackBind& o)
-        : _1426612f0_Base(o)
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_48;
+        vtbl = bnet_CallbackBind_vftable_ExternalAccountInfo;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426612f0_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_1426612f0_CallbackBind* _1426612f0_CallbackBind::Clone() {
-    return new _1426612f0_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_244
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_19
 
 // @f4 0x1426613a0
-namespace ns_bnet_impl_Memory_New_245 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_20 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_23[];
-    extern void* bnet_CallbackBind_vftable_48[];
+    extern void* bnet_Callback_vftable_ExternalAccountInfo[];
+    extern void* bnet_CallbackBind_vftable_ExternalAccountInfo[];
 }
 
-struct _1426613a0_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _1426613a0_MovePair(_1426613a0_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -1313,69 +2328,69 @@ struct _1426613a0_MovePair {
     }
 };
 
-struct _1426613a0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426613a0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426613a0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426613a0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426613a0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426613a0_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _1426613a0_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426613a0_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426613a0_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426613a0_Base(_1426613a0_Base& o)
-        : vtbl(bnet_Callback_vftable_23), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_ExternalAccountInfo), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426613a0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426613a0_CallbackBind : public _1426613a0_Base {
-    _1426613a0_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426613a0_CallbackBind(_1426613a0_CallbackBind& o)
-        : _1426613a0_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_48;
+        vtbl = bnet_CallbackBind_vftable_ExternalAccountInfo;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426613a0_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_1426613a0_CallbackBind* _1426613a0_CallbackBind::MoveClone() {
-    return new _1426613a0_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_245
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_20
 
 // @f4 0x142661460
-namespace ns_bnet_impl_Memory_New_246 {
+namespace ns_bnet_impl_Memory_New_RetrieveExternalAccountRequest {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 
 struct Callback_bnet_RetrieveExternalAccountRequest_ctor {
@@ -1385,52 +2400,52 @@ struct Callback_bnet_RetrieveExternalAccountRequest_ctor {
     char storage[0x22668];
 };
 
-Callback_bnet_RetrieveExternalAccountRequest_ctor* bnet_impl_Memory_New_221(void* a, void* b, void* c)
+Callback_bnet_RetrieveExternalAccountRequest_ctor* bnet_impl_Memory_New_RetrieveExternalAccountRequest(void* a, void* b, void* c)
 {
     return new (bnet_impl_Memory_s_allocator(sizeof(Callback_bnet_RetrieveExternalAccountRequest_ctor))) Callback_bnet_RetrieveExternalAccountRequest_ctor(a, b, c);
 }
-}   // namespace ns_bnet_impl_Memory_New_246
+}   // namespace ns_bnet_impl_Memory_New_RetrieveExternalAccountRequest
 
 // @f4 0x142662b70
-namespace ns_bnet_impl_Memory_Delete_51 {
+namespace ns_bnet_impl_Memory_Delete_ExternalIdAccountInfo {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_FixedVector_dtor_25(void* apArg1);
+void bnet_impl_FixedVector_dtor_ExternalIdAccountInfo(void* apArg1);
 
-void bnet_impl_Memory_Delete_51(void* apArg1)
+void bnet_impl_Memory_Delete_ExternalIdAccountInfo(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_25(apArg1);
+        bnet_impl_FixedVector_dtor_ExternalIdAccountInfo(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper);
         func(apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_51
+}   // namespace ns_bnet_impl_Memory_Delete_ExternalIdAccountInfo
 
 // @f4 0x142662ba0
-namespace ns_bnet_impl_Memory_Deleter_51 {
+namespace ns_bnet_impl_Memory_Deleter_ExternalIdAccountInfo {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_FixedVector_dtor_25(void* apArg1);
+void bnet_impl_FixedVector_dtor_ExternalIdAccountInfo(void* apArg1);
 
-void bnet_impl_Memory_Deleter_51(void* apArg1)
+void bnet_impl_Memory_Deleter_ExternalIdAccountInfo(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_25(apArg1);
+        bnet_impl_FixedVector_dtor_ExternalIdAccountInfo(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper);
         func(apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_51
+}   // namespace ns_bnet_impl_Memory_Deleter_ExternalIdAccountInfo
 
 // @f4 0x142662da0
-namespace ns_bnet_impl_Memory_New_u_int64 {
+namespace ns_bnet_impl_Memory_New_ExternalIdAccountInfo_4 {
 extern "C" { extern void* (*bnet_impl_Memory_s_allocator)(unsigned int); }
-void bnet_impl_FixedVector_resize_6(void* apDst, void* apSrc);
+void bnet_impl_FixedVector_resize_ExternalIdAccountInfo(void* apDst, void* apSrc);
 
 struct Wrapper
 {
@@ -1448,18 +2463,18 @@ struct NodeStorage
 };
 struct Node : NodeStorage
 {
-    Node(void* src) : f3(0) { bnet_impl_FixedVector_resize_6(this, src); }
+    Node(void* src) : f3(0) { bnet_impl_FixedVector_resize_ExternalIdAccountInfo(this, src); }
     void* f3;
     char remainder[0x2a0];
 };
 
 // src: PC_PDB_2019 0x142662da0
-Node* bnet_impl_Memory_New_u_int64(Wrapper* apSource)
+Node* bnet_impl_Memory_New_ExternalIdAccountInfo_4(Wrapper* apSource)
 {
     void* memory = bnet_impl_Memory_s_allocator(0x2c0);
     return new (memory) Node(apSource->data);
 }
-}   // namespace ns_bnet_impl_Memory_New_u_int64
+}   // namespace ns_bnet_impl_Memory_New_ExternalIdAccountInfo_4
 
 // @f4 0x142662e10
 namespace ns_bnet_impl_Memory_PlacementDelete_bnet_ExternalIdAccountInfo {
@@ -1503,7 +2518,7 @@ void bnet_impl_Memory_PlacementDelete_bnet_ExternalIdAccountInfo(BlockOwner* own
 }   // namespace ns_bnet_impl_Memory_PlacementDelete_bnet_ExternalIdAccountInfo
 
 // @f4 0x142662ec0
-namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_ExternalIdAccountInfo {
+namespace ns_bnet_impl_Memory_PlacementNew_ExternalIdAccountInfo {
 namespace bnet_ExternalIdAccountInfo_ctor
 {
     struct Entitlement
@@ -1512,14 +2527,14 @@ namespace bnet_ExternalIdAccountInfo_ctor
     };
 }
 
-bnet_ExternalIdAccountInfo_ctor::Entitlement* bnet_impl_Memory_PlacementNew_void_bnet_ExternalIdAccountInfo(void* ptr, const bnet_ExternalIdAccountInfo_ctor::Entitlement& value)
+bnet_ExternalIdAccountInfo_ctor::Entitlement* bnet_impl_Memory_PlacementNew_ExternalIdAccountInfo(void* ptr, const bnet_ExternalIdAccountInfo_ctor::Entitlement& value)
 {
     return ::new (ptr) bnet_ExternalIdAccountInfo_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_ExternalIdAccountInfo
+}   // namespace ns_bnet_impl_Memory_PlacementNew_ExternalIdAccountInfo
 
 // @f4 0x1426687f0
-namespace ns_bnet_impl_Memory_Delete_52 {
+namespace ns_bnet_impl_Memory_Delete_GameAccountLinkFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1527,16 +2542,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_52(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_GameAccountLinkFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_52
+}   // namespace ns_bnet_impl_Memory_Delete_GameAccountLinkFlow
 
 // @f4 0x142668820
-namespace ns_bnet_impl_Memory_Deleter_52 {
+namespace ns_bnet_impl_Memory_Deleter_GameAccountLinkFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1544,32 +2559,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_52(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameAccountLinkFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_52
+}   // namespace ns_bnet_impl_Memory_Deleter_GameAccountLinkFlow
 
 // @f4 0x142668900
-namespace ns_bnet_impl_Memory_New_247 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_13 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_7(void*, void*);
+void bnet_CallbackBind_ctor_GameAccountLinkFlow(void*, void*);
 
-void bnet_impl_Memory_New_222(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_GameAccountLinkFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_7(result, apArg1);
+        bnet_CallbackBind_ctor_GameAccountLinkFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_247
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_13
 
 // @f4 0x142668930
-namespace ns_bnet_impl_Memory_New_248 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_14 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -1609,19 +2624,19 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_248
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_14
 
 // @f4 0x1426689c0
-namespace ns_bnet_impl_Memory_New_249 {
+namespace ns_bnet_impl_Memory_New_GameAccountLinkRequest {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 class _bnet_GameAccountLinkRequest_ctor { public: _bnet_GameAccountLinkRequest_ctor(void*,void*,void*,void*,void*); };
-_bnet_GameAccountLinkRequest_ctor* bnet_impl_Memory_New_223(void* first,void* second,void* third,void* const& fourth,void* fifth) {
+_bnet_GameAccountLinkRequest_ctor* bnet_impl_Memory_New_GameAccountLinkRequest(void* first,void* second,void* third,void* const& fourth,void* fifth) {
  return new(bnet_impl_Memory_s_allocator_address(0x22670)) _bnet_GameAccountLinkRequest_ctor(first,second,third,fourth,fifth);
 }
-}   // namespace ns_bnet_impl_Memory_New_249
+}   // namespace ns_bnet_impl_Memory_New_GameAccountLinkRequest
 
 // @f4 0x1426692b0
-namespace ns_bnet_impl_Memory_Delete_53 {
+namespace ns_bnet_impl_Memory_Delete_GameAccountLinkConflictResolveFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1629,16 +2644,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_53(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_GameAccountLinkConflictResolveFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_53
+}   // namespace ns_bnet_impl_Memory_Delete_GameAccountLinkConflictResolveFlow
 
 // @f4 0x1426692e0
-namespace ns_bnet_impl_Memory_Deleter_53 {
+namespace ns_bnet_impl_Memory_Deleter_GameAccountLinkConflictResolveFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1646,32 +2661,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_53(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameAccountLinkConflictResolveFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_53
+}   // namespace ns_bnet_impl_Memory_Deleter_GameAccountLinkConflictResolveFlow
 
 // @f4 0x1426693c0
-namespace ns_bnet_impl_Memory_New_250 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_15 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_8(void*, void*);
+void bnet_CallbackBind_ctor_GameAccountLinkConflictResolveFlow(void*, void*);
 
-void bnet_impl_Memory_New_224(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_GameAccountLinkConflictResolveFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_8(result, apArg1);
+        bnet_CallbackBind_ctor_GameAccountLinkConflictResolveFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_250
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_15
 
 // @f4 0x1426693f0
-namespace ns_bnet_impl_Memory_New_251 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_16 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -1711,10 +2726,10 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_251
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_16
 
 // @f4 0x142669480
-namespace ns_bnet_impl_Memory_New_252 {
+namespace ns_bnet_impl_Memory_New_GameAccountLinkConflictResolveRequest {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 
 class Object_bnet_GameAccountLinkConflictResolveRequest_ctor
@@ -1725,14 +2740,14 @@ public:
     char data[0x22670];
 };
 
-Object_bnet_GameAccountLinkConflictResolveRequest_ctor* bnet_impl_Memory_New_225(void* a, void* b, void* c, void* d)
+Object_bnet_GameAccountLinkConflictResolveRequest_ctor* bnet_impl_Memory_New_GameAccountLinkConflictResolveRequest(void* a, void* b, void* c, void* d)
 {
     return new (bnet_impl_Memory_s_allocator_address(sizeof(Object_bnet_GameAccountLinkConflictResolveRequest_ctor))) Object_bnet_GameAccountLinkConflictResolveRequest_ctor(a, b, c, d);
 }
-}   // namespace ns_bnet_impl_Memory_New_252
+}   // namespace ns_bnet_impl_Memory_New_GameAccountLinkConflictResolveRequest
 
 // @f4 0x142669d20
-namespace ns_bnet_impl_Memory_Delete_54 {
+namespace ns_bnet_impl_Memory_Delete_GameAccountExternalLinkConflictResolveFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1740,16 +2755,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_54(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_GameAccountExternalLinkConflictResolveFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_54
+}   // namespace ns_bnet_impl_Memory_Delete_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x142669d50
-namespace ns_bnet_impl_Memory_Deleter_54 {
+namespace ns_bnet_impl_Memory_Deleter_GameAccountExternalLinkConflictResolveFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1757,32 +2772,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_54(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameAccountExternalLinkConflictResolveFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_54
+}   // namespace ns_bnet_impl_Memory_Deleter_GameAccountExternalLinkConflictResolveFlow
 
 // @f4 0x142669e30
-namespace ns_bnet_impl_Memory_New_253 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_17 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_9(void*, void*);
+void bnet_CallbackBind_ctor_GameAccountExternalLinkConflictResolveFlow(void*, void*);
 
-void bnet_impl_Memory_New_226(void* apArg1)
+void bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_7(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_9(result, apArg1);
+        bnet_CallbackBind_ctor_GameAccountExternalLinkConflictResolveFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_253
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_17
 
 // @f4 0x142669e60
-namespace ns_bnet_impl_Memory_New_254 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_18 {
 // src: RTTI (vtable and class names from the image's type information)
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
@@ -1830,15 +2845,15 @@ private:
 typedef bnet::CallbackBind<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo>,
                            bnet::GameAccountExternalLinkConflictResolveFlow> ExternalLinkCallback;
 
-ExternalLinkCallback* bnet_impl_Memory_New_227(const ExternalLinkCallback& value)
+ExternalLinkCallback* bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_8(const ExternalLinkCallback& value)
 {
     ExternalLinkCallback* object = (ExternalLinkCallback*)bnet_impl_Memory_s_allocator_address(sizeof(ExternalLinkCallback));
     return new (object) ExternalLinkCallback(value);
 }
-}   // namespace ns_bnet_impl_Memory_New_254
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_18
 
 // @f4 0x142669ef0
-namespace ns_bnet_impl_Memory_New_255 {
+namespace ns_bnet_impl_Memory_New_GameAccountExternalLinkConflictResolveRequest {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 
 class Object_bnet_GameAccountExternalLinkConflictResolveRequest_ctor
@@ -1849,14 +2864,14 @@ public:
     char data[0x22670];
 };
 
-Object_bnet_GameAccountExternalLinkConflictResolveRequest_ctor* bnet_impl_Memory_New_228(void* a, void* b, void* c, void* d)
+Object_bnet_GameAccountExternalLinkConflictResolveRequest_ctor* bnet_impl_Memory_New_GameAccountExternalLinkConflictResolveRequest(void* a, void* b, void* c, void* d)
 {
     return new (bnet_impl_Memory_s_allocator_address(sizeof(Object_bnet_GameAccountExternalLinkConflictResolveRequest_ctor))) Object_bnet_GameAccountExternalLinkConflictResolveRequest_ctor(a, b, c, d);
 }
-}   // namespace ns_bnet_impl_Memory_New_255
+}   // namespace ns_bnet_impl_Memory_New_GameAccountExternalLinkConflictResolveRequest
 
 // @f4 0x14266a840
-namespace ns_bnet_impl_Memory_Delete_55 {
+namespace ns_bnet_impl_Memory_Delete_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1864,16 +2879,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_55(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_55
+}   // namespace ns_bnet_impl_Memory_Delete_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266a870
-namespace ns_bnet_impl_Memory_Delete_56 {
+namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1881,16 +2896,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_56(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_56
+}   // namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266a8a0
-namespace ns_bnet_impl_Memory_Deleter_55 {
+namespace ns_bnet_impl_Memory_Deleter_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1898,16 +2913,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_55(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_55
+}   // namespace ns_bnet_impl_Memory_Deleter_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266a8d0
-namespace ns_bnet_impl_Memory_Deleter_56 {
+namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -1915,101 +2930,101 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_56(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_56
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
 // @f4 0x14266a9b0
-namespace ns_bnet_impl_Memory_New_256 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_21 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
-    extern void* bnet_Callback_vftable_21[];
-    extern void* bnet_CallbackBind_vftable_52[];
+    extern void* bnet_Callback_vftable_BeamAuthResult[];
+    extern void* bnet_CallbackBind_vftable_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
 }
 
-struct _14266a9b0_Zero3 {
+struct Zero3 {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
-    _14266a9b0_Zero3() : q0(0), q1(0), q2(0) {}
+    Zero3() : q0(0), q1(0), q2(0) {}
 };
 
-struct _14266a9b0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266a9b0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266a9b0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266a9b0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266a9b0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _14266a9b0_Zero3 z;
-    _14266a9b0_Sub1 s1;
+    Zero3 z;
+    Sub1 s1;
     uint8_t pad38[8];
-    _14266a9b0_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _14266a9b0_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator_address(sz);
     }
 
-    _14266a9b0_Base(const _14266a9b0_Base& o)
-        : vtbl(bnet_Callback_vftable_21), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
     {
     }
 };
 
-struct _14266a9b0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266a9b0_CallbackBind : public _14266a9b0_Base {
-    _14266a9b0_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14266a9b0_CallbackBind(const _14266a9b0_CallbackBind& o)
-        : _14266a9b0_Base(o)
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_52;
+        vtbl = bnet_CallbackBind_vftable_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14266a9b0_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_14266a9b0_CallbackBind* _14266a9b0_CallbackBind::Clone() {
-    return new _14266a9b0_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_256
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_21
 
 // @f4 0x14266aa60
-namespace ns_bnet_impl_Memory_New_257 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_22 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
-    extern void* bnet_Callback_vftable_21[];
-    extern void* bnet_CallbackBind_vftable_52[];
+    extern void* bnet_Callback_vftable_BeamAuthResult[];
+    extern void* bnet_CallbackBind_vftable_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow[];
 }
 
-struct _14266aa60_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _14266aa60_MovePair(_14266aa60_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -2017,85 +3032,85 @@ struct _14266aa60_MovePair {
     }
 };
 
-struct _14266aa60_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266aa60_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266aa60_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266aa60_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266aa60_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _14266aa60_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _14266aa60_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _14266aa60_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _14266aa60_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator_address(sz);
     }
 
-    _14266aa60_Base(_14266aa60_Base& o)
-        : vtbl(bnet_Callback_vftable_21), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_BeamAuthResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _14266aa60_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266aa60_CallbackBind : public _14266aa60_Base {
-    _14266aa60_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14266aa60_CallbackBind(_14266aa60_CallbackBind& o)
-        : _14266aa60_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_52;
+        vtbl = bnet_CallbackBind_vftable_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14266aa60_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_14266aa60_CallbackBind* _14266aa60_CallbackBind::MoveClone() {
-    return new _14266aa60_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_257
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_22
 
 // @f4 0x14266ab20
-namespace ns_bnet_impl_Memory_New_258 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_19 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_11(void*, void*);
+void bnet_CallbackBind_ctor_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(void*, void*);
 
-void bnet_impl_Memory_New_231(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_11(result, apArg1);
+        bnet_CallbackBind_ctor_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_258
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_19
 
 // @f4 0x14266ab50
-namespace ns_bnet_impl_Memory_New_259 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_20 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2135,20 +3150,20 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_259
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_20
 
 // @f4 0x14266abe0
-namespace ns_bnet_impl_Memory_New_260 {
+namespace ns_bnet_impl_Memory_New_BeamUserCredentialsAuthenticationRequest {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 // Opaque request type; its constructor is known by address and the caller supplies the full allocation extent.
 class _bnet_BeamUserCredentialsAuthenticationRequest_ctor { public: _bnet_BeamUserCredentialsAuthenticationRequest_ctor(void*,void*,void*,int,void*); };
-_bnet_BeamUserCredentialsAuthenticationRequest_ctor* bnet_impl_Memory_New_232(void* first,void* const& second,void* const& third,const int& fourth,void* fifth) {
+_bnet_BeamUserCredentialsAuthenticationRequest_ctor* bnet_impl_Memory_New_BeamUserCredentialsAuthenticationRequest(void* first,void* const& second,void* const& third,const int& fourth,void* fifth) {
  return new(bnet_impl_Memory_s_allocator_address(0x22668)) _bnet_BeamUserCredentialsAuthenticationRequest_ctor(first,second,third,fourth,fifth);
 }
-}   // namespace ns_bnet_impl_Memory_New_260
+}   // namespace ns_bnet_impl_Memory_New_BeamUserCredentialsAuthenticationRequest
 
 // @f4 0x14266ac70
-namespace ns_bnet_impl_Memory_New_261 {
+namespace ns_bnet_impl_Memory_New_GameAccountAuthenticationRequest {
 class Obj_bnet_GameAccountAuthenticationRequest_ctor
 {
 public:
@@ -2158,14 +3173,14 @@ public:
 
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 
-Obj_bnet_GameAccountAuthenticationRequest_ctor* bnet_impl_Memory_New_233(void* a1, void* const& a2, void* const& a3, const uint32_t& a4, void* a5)
+Obj_bnet_GameAccountAuthenticationRequest_ctor* bnet_impl_Memory_New_GameAccountAuthenticationRequest(void* a1, void* const& a2, void* const& a3, const uint32_t& a4, void* a5)
 {
     return new (bnet_impl_Memory_s_allocator_address(sizeof(Obj_bnet_GameAccountAuthenticationRequest_ctor))) Obj_bnet_GameAccountAuthenticationRequest_ctor(a1, a2, a3, a4, a5);
 }
-}   // namespace ns_bnet_impl_Memory_New_261
+}   // namespace ns_bnet_impl_Memory_New_GameAccountAuthenticationRequest
 
 // @f4 0x14266bcb0
-namespace ns_bnet_impl_Memory_Delete_57 {
+namespace ns_bnet_impl_Memory_Delete_bnet_std_GameAccountExternalAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2173,16 +3188,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_57(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_bnet_std_GameAccountExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_57
+}   // namespace ns_bnet_impl_Memory_Delete_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266bce0
-namespace ns_bnet_impl_Memory_Delete_58 {
+namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_GameAccountExternalAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2190,16 +3205,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_58(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_SessionAuthResult_GameAccountExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_58
+}   // namespace ns_bnet_impl_Memory_Delete_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266bd10
-namespace ns_bnet_impl_Memory_Deleter_57 {
+namespace ns_bnet_impl_Memory_Deleter_bnet_std_GameAccountExternalAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2207,16 +3222,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_57(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameAccountExternalAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_57
+}   // namespace ns_bnet_impl_Memory_Deleter_bnet_std_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266bd40
-namespace ns_bnet_impl_Memory_Deleter_58 {
+namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_GameAccountExternalAuthenticationFlow {
 class HookedObject
 {
 public:
@@ -2233,10 +3248,10 @@ void DestroyHookedObject(HookedObject* object)
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_58
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
 // @f4 0x14266be80
-namespace ns_bnet_impl_Memory_New_262 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_11 {
 // The SDK's allocation hook.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t size);
 
@@ -2311,98 +3326,98 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, bnet::GameAccountExternalAuthenticationFlow> BoundCallback;
 
 // Makes a fresh copy of the bound callback.
-BoundCallback* bnet_impl_Memory_New_234(const BoundCallback* callback)
+BoundCallback* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_11(const BoundCallback* callback)
 {
     return new (bnet_impl_Memory_s_allocator_address(sizeof(BoundCallback))) BoundCallback(*callback);
 }
-}   // namespace ns_bnet_impl_Memory_New_262
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_11
 
 // @f4 0x14266bf20
-namespace ns_bnet_impl_Memory_New_263 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_12 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator_address)(size_t);
     extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_55[];
+    extern void* bnet_CallbackBind_vftable_bnet_std_GameAccountExternalAuthenticationFlow[];
 }
 
-struct _14266bf20_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266bf20_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266bf20_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266bf20_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266bf20_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint64_t p18;
-    _14266bf20_Sub1 s1;
+    Sub1 s1;
     uint8_t pad28[8];
-    _14266bf20_Sub2 s2;
+    Sub2 s2;
     uint8_t pad40[0x200];
-    _14266bf20_Sub2 s3;
+    Sub2 s3;
     uint8_t pad250[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator_address(sz);
     }
 
-    _14266bf20_Base(_14266bf20_Base& o)
+    Base(Base& o)
         : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
     {
     }
 };
 
-struct _14266bf20_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266bf20_CallbackBind : public _14266bf20_Base {
-    _14266bf20_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14266bf20_CallbackBind(_14266bf20_CallbackBind& o)
-        : _14266bf20_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_55;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_GameAccountExternalAuthenticationFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14266bf20_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_14266bf20_CallbackBind* _14266bf20_CallbackBind::Clone() {
-    return new _14266bf20_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_263
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_12
 
 // @f4 0x14266bfd0
-namespace ns_bnet_impl_Memory_New_264 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_21 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_12(void*, void*);
+void bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(void*, void*);
 
-void bnet_impl_Memory_New_236(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_GameAccountExternalAuthenticationFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_12(result, apArg1);
+        bnet_CallbackBind_ctor_GameAccountExternalAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_264
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_21
 
 // @f4 0x14266c000
-namespace ns_bnet_impl_Memory_New_265 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_22 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t);
@@ -2442,26 +3457,26 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_265
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_22
 
 // @f4 0x14266c090
-namespace ns_bnet_impl_Memory_New_266 {
+namespace ns_bnet_impl_Memory_New_GameAccountExternalAuthRequest {
 extern "C" void* (*bnet_impl_Memory_s_allocator)(unsigned long long);
 namespace bnet_GameAccountExternalAuthRequest_ctor {
 struct Stack { unsigned int value; unsigned char flag; };
 struct Obj { Obj(void* b, void* c, void* d, unsigned int e, bnet_GameAccountExternalAuthRequest_ctor::Stack* s, void* g); };
 }
-// bnet_impl_Memory_New_237: allocate a 0x22670-byte object and construct it in place. src: reasoned
-void* bnet_impl_Memory_New_237(void* a1, void* a2, void** a3, unsigned int* a4, unsigned int* a5, void* a6)
+// bnet_impl_Memory_New_GameAccountExternalAuthRequest: allocate a 0x22670-byte object and construct it in place. src: reasoned
+void* bnet_impl_Memory_New_GameAccountExternalAuthRequest(void* a1, void* a2, void** a3, unsigned int* a4, unsigned int* a5, void* a6)
 {
     bnet_GameAccountExternalAuthRequest_ctor::Stack s;
     return new (bnet_impl_Memory_s_allocator(0x22670)) bnet_GameAccountExternalAuthRequest_ctor::Obj(
         a1, a2, *a3, *a4, (s.flag = 1, s.value = *a5, &s), a6);
 }
-}   // namespace ns_bnet_impl_Memory_New_266
+}   // namespace ns_bnet_impl_Memory_New_GameAccountExternalAuthRequest
 
 // @f4 0x14266c140
-namespace ns_bnet_impl_Memory_New_267 {
+namespace ns_bnet_impl_Memory_New_4 {
 class UpdateFirstPartyEntitlementRequest {
 public:
     UpdateFirstPartyEntitlementRequest(void *, void *, unsigned int, void *, void *, void *);
@@ -2473,10 +3488,10 @@ UpdateFirstPartyEntitlementRequest* CreateUpdateFirstPartyEntitlementRequest(voi
     void* storage = bnet_impl_Memory_s_allocator(140904);
     return new (storage) UpdateFirstPartyEntitlementRequest(first, second, third, fourth, fifth, sixth);
 }
-}   // namespace ns_bnet_impl_Memory_New_267
+}   // namespace ns_bnet_impl_Memory_New_4
 
 // @f4 0x14266d100
-namespace ns_bnet_impl_Memory_Delete_59 {
+namespace ns_bnet_impl_Memory_Delete_GameAccountExternalLinkFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2484,16 +3499,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_59(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_GameAccountExternalLinkFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_59
+}   // namespace ns_bnet_impl_Memory_Delete_GameAccountExternalLinkFlow
 
 // @f4 0x14266d130
-namespace ns_bnet_impl_Memory_Deleter_59 {
+namespace ns_bnet_impl_Memory_Deleter_GameAccountExternalLinkFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2501,32 +3516,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_58(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameAccountExternalLinkFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_59
+}   // namespace ns_bnet_impl_Memory_Deleter_GameAccountExternalLinkFlow
 
 // @f4 0x14266d210
-namespace ns_bnet_impl_Memory_New_268 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_23 {
 struct Obj3720;
 extern void* (*bnet_impl_Memory_s_allocator_address)(unsigned __int64 size);
-Obj3720* bnet_CallbackBind_ctor_13(Obj3720* self, void* arg);
+Obj3720* bnet_CallbackBind_ctor_GameAccountExternalLinkFlow(Obj3720* self, void* arg);
 
-Obj3720* bnet_impl_Memory_New_238(void* arg)
+Obj3720* bnet_impl_Memory_New_SessionAuthResult_GameAccountExternalLinkFlow(void* arg)
 {
     Obj3720* mem = (Obj3720*)bnet_impl_Memory_s_allocator_address(0xe88);
     if (mem) {
-        return bnet_CallbackBind_ctor_13(mem, arg);
+        return bnet_CallbackBind_ctor_GameAccountExternalLinkFlow(mem, arg);
     }
     return 0;
 }
-}   // namespace ns_bnet_impl_Memory_New_268
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_23
 
 // @f4 0x14266d240
-namespace ns_bnet_impl_Memory_New_269 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_24 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2566,10 +3581,10 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_269
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_24
 
 // @f4 0x14266d2d0
-namespace ns_bnet_impl_Memory_New_270 {
+namespace ns_bnet_impl_Memory_New_GameAccountExternalLinkRequest {
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(unsigned long long);
 
 namespace bnet_GameAccountExternalLinkRequest_ctor {
@@ -2582,20 +3597,20 @@ struct Obj {
 };
 }
 
-// bnet_impl_Memory_New_239: allocate an object from the big-object allocator and construct
+// bnet_impl_Memory_New_GameAccountExternalLinkRequest: allocate an object from the big-object allocator and construct
 // it in place, forwarding the caller's arguments plus a small settings temp.
 // src: reasoned from the allocator call and constructor forwarding sequence.
-void* bnet_impl_Memory_New_239(void* a, void* b, void* c, unsigned int* d, unsigned int* e, void* f)
+void* bnet_impl_Memory_New_GameAccountExternalLinkRequest(void* a, void* b, void* c, unsigned int* d, unsigned int* e, void* f)
 {
     bnet_GameAccountExternalLinkRequest_ctor::Stack s;
     bnet_GameAccountExternalLinkRequest_ctor::Obj* o = new (bnet_impl_Memory_s_allocator_address(0x22670))
         bnet_GameAccountExternalLinkRequest_ctor::Obj(a, b, c, *d, (s.flag = 1, s.value = *e, &s), f);
     return o;
 }
-}   // namespace ns_bnet_impl_Memory_New_270
+}   // namespace ns_bnet_impl_Memory_New_GameAccountExternalLinkRequest
 
 // @f4 0x14266dbf0
-namespace ns_bnet_impl_Memory_Delete_60 {
+namespace ns_bnet_impl_Memory_Delete_GameAccountGameCodeAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2603,16 +3618,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_60(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_GameAccountGameCodeAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_60
+}   // namespace ns_bnet_impl_Memory_Delete_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266dc20
-namespace ns_bnet_impl_Memory_Deleter_60 {
+namespace ns_bnet_impl_Memory_Deleter_GameAccountGameCodeAuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2620,32 +3635,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_59(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_GameAccountGameCodeAuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_60
+}   // namespace ns_bnet_impl_Memory_Deleter_GameAccountGameCodeAuthenticationFlow
 
 // @f4 0x14266dd00
-namespace ns_bnet_impl_Memory_New_271 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_25 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_14(void*, void*);
+void bnet_CallbackBind_ctor_GameAccountGameCodeAuthenticationFlow(void*, void*);
 
-void bnet_impl_Memory_New_240(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_GameAccountGameCodeAuthenticationFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_14(result, apArg1);
+        bnet_CallbackBind_ctor_GameAccountGameCodeAuthenticationFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_271
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_25
 
 // @f4 0x14266dd30
-namespace ns_bnet_impl_Memory_New_272 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_26 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2685,19 +3700,19 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_272
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_26
 
 // @f4 0x14266ddc0
-namespace ns_bnet_impl_Memory_New_273 {
+namespace ns_bnet_impl_Memory_New_GameAccountGameCodeAuthRequest {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 class _bnet_Session_GameAccountGameCodeAuthRequest_ctor { public: _bnet_Session_GameAccountGameCodeAuthRequest_ctor(void*,void*,void*,void*); };
-_bnet_Session_GameAccountGameCodeAuthRequest_ctor* bnet_impl_Memory_New_241(void* first,void* const& second,void* const& third,void* fourth) {
+_bnet_Session_GameAccountGameCodeAuthRequest_ctor* bnet_impl_Memory_New_Session(void* first,void* const& second,void* const& third,void* fourth) {
  return new(bnet_impl_Memory_s_allocator_address(0x22670)) _bnet_Session_GameAccountGameCodeAuthRequest_ctor(first,second,third,fourth);
 }
-}   // namespace ns_bnet_impl_Memory_New_273
+}   // namespace ns_bnet_impl_Memory_New_GameAccountGameCodeAuthRequest
 
 // @f4 0x14266e680
-namespace ns_bnet_impl_Memory_Delete_61 {
+namespace ns_bnet_impl_Memory_Delete_SessionResumeFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2705,16 +3720,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_61(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_SessionResumeFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_61
+}   // namespace ns_bnet_impl_Memory_Delete_SessionResumeFlow
 
 // @f4 0x14266e6b0
-namespace ns_bnet_impl_Memory_Deleter_61 {
+namespace ns_bnet_impl_Memory_Deleter_SessionResumeFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2722,32 +3737,32 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_60(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_SessionResumeFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_61
+}   // namespace ns_bnet_impl_Memory_Deleter_SessionResumeFlow
 
 // @f4 0x14266e790
-namespace ns_bnet_impl_Memory_New_274 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_27 {
 extern "C" __declspec(dllimport) void* __stdcall bnet_impl_Memory_s_allocator(int);
 
-void bnet_CallbackBind_ctor_15(void*, void*);
+void bnet_CallbackBind_ctor_SessionResumeFlow(void*, void*);
 
-void bnet_impl_Memory_New_242(void* apArg1)
+void bnet_impl_Memory_New_SessionAuthResult_SessionResumeFlow(void* apArg1)
 {
     void* result = bnet_impl_Memory_s_allocator(0xe88);
     if (result != 0)
     {
-        bnet_CallbackBind_ctor_15(result, apArg1);
+        bnet_CallbackBind_ctor_SessionResumeFlow(result, apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_New_274
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_27
 
 // @f4 0x14266e7c0
-namespace ns_bnet_impl_Memory_New_275 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_28 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator_address)(size_t);
@@ -2787,20 +3802,20 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator_address(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_275
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_SessionAuthResult_28
 
 // @f4 0x14266e850
-namespace ns_bnet_impl_Memory_New_276 {
+namespace ns_bnet_impl_Memory_New_SessionResumeRequest_SessionResumeFlow {
 extern void* (*bnet_impl_Memory_s_allocator_address)(size_t);
 // Opaque request type; the caller supplies the full allocation extent.
 class _bnet_SessionResumeRequest_ctor { public: _bnet_SessionResumeRequest_ctor(void*,void*,void*); };
-_bnet_SessionResumeRequest_ctor* bnet_impl_Memory_New_243(void* const& first,void* second,void* third) {
+_bnet_SessionResumeRequest_ctor* bnet_impl_Memory_New_SessionResumeRequest(void* const& first,void* second,void* third) {
  return new(bnet_impl_Memory_s_allocator_address(0x22670)) _bnet_SessionResumeRequest_ctor(first,second,third);
 }
-}   // namespace ns_bnet_impl_Memory_New_276
+}   // namespace ns_bnet_impl_Memory_New_SessionResumeRequest_SessionResumeFlow
 
 // @f4 0x14266f0e0
-namespace ns_bnet_impl_Memory_Delete_62 {
+namespace ns_bnet_impl_Memory_Delete_NewGameSessionFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2808,16 +3823,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_62(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_NewGameSessionFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_62
+}   // namespace ns_bnet_impl_Memory_Delete_NewGameSessionFlow
 
 // @f4 0x14266f110
-namespace ns_bnet_impl_Memory_Deleter_62 {
+namespace ns_bnet_impl_Memory_Deleter_NewGameSessionFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -2825,19 +3840,19 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_61(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_NewGameSessionFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_62
+}   // namespace ns_bnet_impl_Memory_Deleter_NewGameSessionFlow
 
 // @f4 0x14266f1a0
-namespace ns_bnet_impl_Memory_New_277 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_13 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 extern const void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-extern const void* bnet_CallbackBind_vftable_59[];
+extern const void* bnet_CallbackBind_vftable_NewGameSessionFlow[];
 
 class NewGameSessionFlow;
 
@@ -2899,92 +3914,92 @@ struct SessionCallbackBind : ResponseCallback
 
     SessionCallbackBind(const SessionCallbackBind& other) : ResponseCallback(other)
     {
-        vtable = bnet_CallbackBind_vftable_59;
+        vtable = bnet_CallbackBind_vftable_NewGameSessionFlow;
         flow = other.flow;
         method = other.method;
         methodAdjust = other.methodAdjust;
     }
 
-    SessionCallbackBind* bnet_impl_Memory_New_244() const;
+    SessionCallbackBind* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_13() const;
 };
 
 // Copies the bound callback into a new heap block.
-SessionCallbackBind* SessionCallbackBind::bnet_impl_Memory_New_244() const
+SessionCallbackBind* SessionCallbackBind::bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_13() const
 {
     return new SessionCallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_277
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_13
 
 // @f4 0x14266f240
-namespace ns_bnet_impl_Memory_New_278 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_14 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
     extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_59[];
+    extern void* bnet_CallbackBind_vftable_NewGameSessionFlow[];
 }
 
-struct _14266f240_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _14266f240_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _14266f240_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _14266f240_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _14266f240_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint64_t p18;
-    _14266f240_Sub1 s1;
+    Sub1 s1;
     uint8_t pad28[8];
-    _14266f240_Sub2 s2;
+    Sub2 s2;
     uint8_t pad40[0x200];
-    _14266f240_Sub2 s3;
+    Sub2 s3;
     uint8_t pad250[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _14266f240_Base(_14266f240_Base& o)
+    Base(Base& o)
         : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
     {
     }
 };
 
-struct _14266f240_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _14266f240_CallbackBind : public _14266f240_Base {
-    _14266f240_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _14266f240_CallbackBind(_14266f240_CallbackBind& o)
-        : _14266f240_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_59;
+        vtbl = bnet_CallbackBind_vftable_NewGameSessionFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _14266f240_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_14266f240_CallbackBind* _14266f240_CallbackBind::Clone() {
-    return new _14266f240_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_278
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_14
 
 // @f4 0x14266f2f0
-namespace ns_bnet_impl_Memory_New_279 {
+namespace ns_bnet_impl_Memory_New_EventLog_LogEventRequest_GlobalInfo_2 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 
 namespace bnet { namespace EventLog {
@@ -2999,7 +4014,7 @@ struct bnet_EventLog_LogEventRequest_ctor_ {
 };
 } }
 
-bnet::EventLog::bnet_EventLog_LogEventRequest_ctor_* bnet_impl_Memory_New_246(
+bnet::EventLog::bnet_EventLog_LogEventRequest_ctor_* bnet_impl_Memory_New_LogEventRequest(
     const void* context, const uint64_t& productId, const char* const& path,
     const uint64_t& eventType, const uint64_t& reason, const bnet::EventLog::EventTime& timestamp,
     const char* const& persistentUuid, const char* const& buid, const void* callback)
@@ -3007,7 +4022,7 @@ bnet::EventLog::bnet_EventLog_LogEventRequest_ctor_* bnet_impl_Memory_New_246(
     return new (bnet_impl_Memory_s_allocator(0x23628)) bnet::EventLog::bnet_EventLog_LogEventRequest_ctor_(
         context, productId, path, eventType, reason, timestamp, persistentUuid, buid, callback);
 }
-}   // namespace ns_bnet_impl_Memory_New_279
+}   // namespace ns_bnet_impl_Memory_New_EventLog_LogEventRequest_GlobalInfo_2
 
 // @f4 0x14266fe50
 namespace ns_bnet_impl_Memory_Delete_bnet_impl_Vector_bnet_Entitlements_Item {
@@ -3086,8 +4101,8 @@ Block* bnet_impl_Memory_New_bnet_impl_Vector_bnet_Entitlements_Item()
 }   // namespace ns_bnet_impl_Memory_New_bnet_impl_Vector_bnet_Entitlements_Item
 
 // @f4 0x14266ff30
-namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_Entitlements_Item {
-namespace bnet_Entitlements_Item_ctor_bnet_Entitlements_Item
+namespace ns_bnet_impl_Memory_PlacementNew_Entitlements_Item {
+namespace bnet_Entitlements_Item_ctor
 {
     struct Entitlement
     {
@@ -3095,14 +4110,14 @@ namespace bnet_Entitlements_Item_ctor_bnet_Entitlements_Item
     };
 }
 
-bnet_Entitlements_Item_ctor_bnet_Entitlements_Item::Entitlement* bnet_impl_Memory_PlacementNew_void_bnet_Entitlements_Item(void* ptr, const bnet_Entitlements_Item_ctor_bnet_Entitlements_Item::Entitlement& value)
+bnet_Entitlements_Item_ctor::Entitlement* bnet_impl_Memory_PlacementNew_Entitlements_Item(void* ptr, const bnet_Entitlements_Item_ctor::Entitlement& value)
 {
-    return ::new (ptr) bnet_Entitlements_Item_ctor_bnet_Entitlements_Item::Entitlement(value);
+    return ::new (ptr) bnet_Entitlements_Item_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_Entitlements_Item
+}   // namespace ns_bnet_impl_Memory_PlacementNew_Entitlements_Item
 
 // @f4 0x14267d920
-namespace ns_bnet_impl_Memory_PlacementNew_18 {
+namespace ns_bnet_impl_Memory_PlacementNew_FixedString_128_1_2 {
 namespace bnet {
 namespace _impl {
 
@@ -3149,11 +4164,11 @@ private:
 
 typedef bnet::_impl::_detail::FixedString<char, 128, true, true, bnet::_impl::StdAllocator<char> > FixedStringA128;
 
-FixedStringA128* bnet_impl_Memory_PlacementNew_18(void* mem, const char** str)
+FixedStringA128* bnet_impl_Memory_PlacementNew_FixedString_128_1_2(void* mem, const char** str)
 {
     return new (mem) FixedStringA128(*str);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_18
+}   // namespace ns_bnet_impl_Memory_PlacementNew_FixedString_128_1_2
 
 // @f4 0x142684c10
 namespace ns_bnet_impl_Memory_Delete_bnet_VCCS_Wallet_Balance {
@@ -3400,7 +4415,7 @@ PurchaseResult* bnet_impl_Memory_New_bnet_VCCS_Wallet_PurchaseResult()
 }   // namespace ns_bnet_impl_Memory_New_bnet_VCCS_Wallet_PurchaseResult
 
 // @f4 0x142686ca0
-namespace ns_bnet_impl_Memory_Delete_63 {
+namespace ns_bnet_impl_Memory_Delete_bnet_std_UgcMtxPurchaseFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -3408,16 +4423,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_63(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_bnet_std_UgcMtxPurchaseFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper_address(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_63
+}   // namespace ns_bnet_impl_Memory_Delete_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x142686cd0
-namespace ns_bnet_impl_Memory_Delete_64 {
+namespace ns_bnet_impl_Memory_Delete_PurchaseResult_UgcMtxPurchaseFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -3425,16 +4440,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_64(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_PurchaseResult_UgcMtxPurchaseFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper_address(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_64
+}   // namespace ns_bnet_impl_Memory_Delete_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x142686d00
-namespace ns_bnet_impl_Memory_Deleter_63 {
+namespace ns_bnet_impl_Memory_Deleter_bnet_std_UgcMtxPurchaseFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -3442,16 +4457,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_62(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_bnet_std_UgcMtxPurchaseFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper_address(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_63
+}   // namespace ns_bnet_impl_Memory_Deleter_bnet_std_UgcMtxPurchaseFlow
 
 // @f4 0x142686d30
-namespace ns_bnet_impl_Memory_Deleter_64 {
+namespace ns_bnet_impl_Memory_Deleter_PurchaseResult_UgcMtxPurchaseFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -3459,16 +4474,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_63(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_PurchaseResult_UgcMtxPurchaseFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper_address(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_64
+}   // namespace ns_bnet_impl_Memory_Deleter_PurchaseResult_UgcMtxPurchaseFlow
 
 // @f4 0x142686d80
-namespace ns_bnet_impl_Memory_New_280 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_15 {
 // The SDK's allocation hook.  src: reasoned name
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
@@ -3543,92 +4558,92 @@ public:
 typedef bnet::CallbackBind<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo>, bnet::UgcMtxPurchaseFlow> BoundCallback;
 
 // Makes a fresh copy of the bound callback.
-BoundCallback* bnet_impl_Memory_New_247(const BoundCallback* callback)
+BoundCallback* bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_15(const BoundCallback* callback)
 {
     return new (bnet_impl_Memory_s_allocator(sizeof(BoundCallback))) BoundCallback(*callback);
 }
-}   // namespace ns_bnet_impl_Memory_New_280
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_15
 
 // @f4 0x142686e20
-namespace ns_bnet_impl_Memory_New_281 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_16 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
     extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-    extern void* bnet_CallbackBind_vftable_61[];
+    extern void* bnet_CallbackBind_vftable_bnet_std_UgcMtxPurchaseFlow[];
 }
 
-struct _142686e20_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142686e20_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142686e20_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142686e20_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142686e20_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
     uint64_t p18;
-    _142686e20_Sub1 s1;
+    Sub1 s1;
     uint8_t pad28[8];
-    _142686e20_Sub2 s2;
+    Sub2 s2;
     uint8_t pad40[0x200];
-    _142686e20_Sub2 s3;
+    Sub2 s3;
     uint8_t pad250[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _142686e20_Base(_142686e20_Base& o)
+    Base(Base& o)
         : vtbl(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable), m08(o.m08), m10(o.m10), p18(o.p18), s1(), s2(), s3()
     {
     }
 };
 
-struct _142686e20_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142686e20_CallbackBind : public _142686e20_Base {
-    _142686e20_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _142686e20_CallbackBind(_142686e20_CallbackBind& o)
-        : _142686e20_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_61;
+        vtbl = bnet_CallbackBind_vftable_bnet_std_UgcMtxPurchaseFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _142686e20_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_142686e20_CallbackBind* _142686e20_CallbackBind::Clone() {
-    return new _142686e20_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_281
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bnet_std_16
 
 // @f4 0x142686f80
-namespace ns_bnet_impl_Memory_New_283 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_24 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_13[];
-    extern void* bnet_CallbackBind_vftable_60[];
+    extern void* bnet_Callback_vftable_PurchaseResult[];
+    extern void* bnet_CallbackBind_vftable_PurchaseResult_UgcMtxPurchaseFlow[];
 }
 
-struct _142686f80_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _142686f80_MovePair(_142686f80_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -3636,69 +4651,69 @@ struct _142686f80_MovePair {
     }
 };
 
-struct _142686f80_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _142686f80_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _142686f80_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _142686f80_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _142686f80_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _142686f80_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _142686f80_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _142686f80_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _142686f80_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _142686f80_Base(_142686f80_Base& o)
-        : vtbl(bnet_Callback_vftable_13), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_PurchaseResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _142686f80_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _142686f80_CallbackBind : public _142686f80_Base {
-    _142686f80_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _142686f80_CallbackBind(_142686f80_CallbackBind& o)
-        : _142686f80_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_60;
+        vtbl = bnet_CallbackBind_vftable_PurchaseResult_UgcMtxPurchaseFlow;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _142686f80_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_142686f80_CallbackBind* _142686f80_CallbackBind::MoveClone() {
-    return new _142686f80_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_283
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_24
 
 // @f4 0x142687040
-namespace ns_bnet_impl_Memory_New_284 {
+namespace ns_bnet_impl_Memory_New_PurchaseRequest_Price_Id_UgcMtxPurchaseFlow {
 extern "C" void* (*bnet_impl_Memory_s_allocator)(unsigned long long);
 
 // The constructor has no decorated name in the symbol map; putting the
@@ -3709,17 +4724,17 @@ struct Obj {
 };
 }
 
-// bnet_impl_Memory_New_251: 116 bytes. Allocate a 0x22668-byte request and construct it.
+// bnet_impl_Memory_New_PurchaseRequest_Price_Id_UgcMtxPurchaseFlow: 116 bytes. Allocate a 0x22668-byte request and construct it.
 // src: reasoned -- twin of 0x1426110b0 (identical allocation/EH frame and
 // disassembly); the third parameter points to an int read into the ctor's arg.
-void* bnet_impl_Memory_New_251(void* a1, void* a2, int const* a3, void* a4)
+void* bnet_impl_Memory_New_PurchaseRequest_Price_Id_UgcMtxPurchaseFlow(void* a1, void* a2, int const* a3, void* a4)
 {
     return ::new (bnet_impl_Memory_s_allocator(0x22668)) bnet_VCCS_Wallet_PurchaseRequest_ctor::Obj(a1, a2, *a3, a4);
 }
-}   // namespace ns_bnet_impl_Memory_New_284
+}   // namespace ns_bnet_impl_Memory_New_PurchaseRequest_Price_Id_UgcMtxPurchaseFlow
 
 // @f4 0x1426870c0
-namespace ns_bnet_impl_Memory_New_285 {
+namespace ns_bnet_impl_Memory_New_RefreshEntitlementRequest_ArrayView_UgcMtxPurchaseFlow {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 struct Pair16
@@ -3737,15 +4752,15 @@ public:
     char data[0x22668];
 };
 
-Object_bnet_Ugc_RefreshEntitlementRequest_ctor* bnet_impl_Memory_New_252(void* p1, void* p2, const Pair16& p3, void* p4)
+Object_bnet_Ugc_RefreshEntitlementRequest_ctor* bnet_impl_Memory_New_Ugc_RefreshEntitlementRequest_ArrayView_UgcMtxPurchaseFlow(void* p1, void* p2, const Pair16& p3, void* p4)
 {
     void* memory = bnet_impl_Memory_s_allocator(sizeof(Object_bnet_Ugc_RefreshEntitlementRequest_ctor));
     return new (memory) Object_bnet_Ugc_RefreshEntitlementRequest_ctor(p1, p2, p3, p4);
 }
-}   // namespace ns_bnet_impl_Memory_New_285
+}   // namespace ns_bnet_impl_Memory_New_RefreshEntitlementRequest_ArrayView_UgcMtxPurchaseFlow
 
 // @f4 0x142687150
-namespace ns_bnet_impl_Memory_PlacementDelete_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
+namespace ns_bnet_impl_Memory_PlacementDelete_32_0 {
 struct OwnedBlock
 {
     void* data;
@@ -3755,7 +4770,7 @@ struct OwnedBlock
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-void bnet_impl_Memory_PlacementDelete_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char(OwnedBlock* block)
+void bnet_impl_Memory_PlacementDelete_32_0(OwnedBlock* block)
 {
     if (block != nullptr)
     {
@@ -3768,10 +4783,10 @@ void bnet_impl_Memory_PlacementDelete_bnet_impl_FixedString_32_1_0_bnet_impl_Std
         }
     }
 }
-}   // namespace ns_bnet_impl_Memory_PlacementDelete_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
+}   // namespace ns_bnet_impl_Memory_PlacementDelete_32_0
 
 // @f4 0x1426871a0
-namespace ns_bnet_impl_Memory_PlacementNew_19 {
+namespace ns_bnet_impl_Memory_PlacementNew_FixedString_32_1 {
 struct CharVec {
     char* first;
     char* last;
@@ -3785,7 +4800,7 @@ struct CharVec {
 template <class T, int N>
 class FixedString;
 
-void bnet_impl_detail_FixedString_Append_65(FixedString<char, 128>* self, const char* str);
+void bnet_impl_detail_FixedString_Append_char_32_0(FixedString<char, 128>* self, const char* str);
 
 template <class T, int N>
 class FixedString {
@@ -3794,7 +4809,7 @@ public:
         : vec(), length(0) {
         buffer[0] = 0;
         vec.clear();
-        bnet_impl_detail_FixedString_Append_65(this, str);
+        bnet_impl_detail_FixedString_Append_char_32_0(this, str);
     }
 
     CharVec vec;
@@ -3804,18 +4819,18 @@ public:
 
 typedef FixedString<char, 128> FixedStringA;
 
-FixedStringA* bnet_impl_Memory_PlacementNew_19(void* mem, const char** str)
+FixedStringA* bnet_impl_Memory_PlacementNew_FixedString_32_1(void* mem, const char** str)
 {
     return new (mem) FixedStringA(*str);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_19
+}   // namespace ns_bnet_impl_Memory_PlacementNew_FixedString_32_1
 
 // @f4 0x142687200
-namespace ns_bnet_impl_Memory_PlacementNew_20 {
-// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_22.
+namespace ns_bnet_impl_Memory_PlacementNew_FixedString_32_1_2 {
+// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_32_0.
 struct FixedString;
 
-FixedString* bnet_impl_detail_FixedString_ctor_22(FixedString* a_this, FixedString& a_source);
+FixedString* bnet_impl_detail_FixedString_ctor_32_0(FixedString* a_this, FixedString& a_source);
 
 struct FixedString {
     char* m_begin;
@@ -3824,15 +4839,15 @@ struct FixedString {
     uint64_t m_size;
     char m_buffer;
 
-    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_22(this, a_source); }
+    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_32_0(this, a_source); }
 };
 
 // Move-constructs a string into the memory at a_memory; returns it, or null when a_memory is null.
-FixedString* bnet_impl_Memory_PlacementNew_20(void* a_memory, FixedString&& a_source)
+FixedString* bnet_impl_Memory_PlacementNew_FixedString_32_1_2(void* a_memory, FixedString&& a_source)
 {
     return new (a_memory) FixedString(static_cast<FixedString&&>(a_source));
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_20
+}   // namespace ns_bnet_impl_Memory_PlacementNew_FixedString_32_1_2
 
 // @f4 0x14268ad30
 namespace ns_bnet_impl_Memory_Delete_bnet_VCCS_Catalog_Item {
@@ -3874,19 +4889,19 @@ void bnet_impl_Memory_Deleter_bnet_VCCS_Catalog_Item(void* apArg1)
 namespace ns_bnet_impl_Memory_New_bnet_VCCS_Catalog_Item {
 extern void* (*bnet_impl_Memory_s_allocator)(int);
 
-void bnet_VCCS_Catalog_Item_ctor_void(void*);
+void bnet_VCCS_Catalog_Item_ctor(void*);
 
 void bnet_impl_Memory_New_bnet_VCCS_Catalog_Item()
 {
     void* result = bnet_impl_Memory_s_allocator(0x4bd8);
     if (result != 0) {
-        bnet_VCCS_Catalog_Item_ctor_void(result);
+        bnet_VCCS_Catalog_Item_ctor(result);
     }
 }
 }   // namespace ns_bnet_impl_Memory_New_bnet_VCCS_Catalog_Item
 
 // @f4 0x14268adc0
-namespace ns_bnet_impl_Memory_PlacementDelete_bnet_VCCS_Catalog_LocalizationData_FieldData {
+namespace ns_bnet_impl_Memory_PlacementDelete_VCCS {
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
 struct Vec {
@@ -3910,14 +4925,14 @@ struct Obj {
     Vec b;
 };
 
-void bnet_impl_Memory_PlacementDelete_bnet_VCCS_Catalog_LocalizationData_FieldData(Obj* self)
+void bnet_impl_Memory_PlacementDelete_VCCS(Obj* self)
 {
     if (self) {
         self->b.Tidy();
         self->a.Tidy();
     }
 }
-}   // namespace ns_bnet_impl_Memory_PlacementDelete_bnet_VCCS_Catalog_LocalizationData_FieldData
+}   // namespace ns_bnet_impl_Memory_PlacementDelete_VCCS
 
 // @f4 0x14268ae20
 namespace ns_bnet_impl_Memory_PlacementDelete_bnet_VCCS_Fulfillment_Item {
@@ -4046,7 +5061,7 @@ Block* bnet_impl_Memory_New_bnet_impl_Vector_bnet_VCCS_Catalog_Item()
 }   // namespace ns_bnet_impl_Memory_New_bnet_impl_Vector_bnet_VCCS_Catalog_Item
 
 // @f4 0x14268d780
-namespace ns_bnet_impl_Memory_PlacementNew_21 {
+namespace ns_bnet_impl_Memory_PlacementNew_VCCS_AssociatedMedia {
 namespace bnet_VCCS_AssociatedMedia_ctor
 {
     struct Entitlement
@@ -4055,14 +5070,14 @@ namespace bnet_VCCS_AssociatedMedia_ctor
     };
 }
 
-bnet_VCCS_AssociatedMedia_ctor::Entitlement* bnet_impl_Memory_PlacementNew_21(void* ptr, const bnet_VCCS_AssociatedMedia_ctor::Entitlement& value)
+bnet_VCCS_AssociatedMedia_ctor::Entitlement* bnet_impl_Memory_PlacementNew_VCCS_AssociatedMedia(void* ptr, const bnet_VCCS_AssociatedMedia_ctor::Entitlement& value)
 {
     return ::new (ptr) bnet_VCCS_AssociatedMedia_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_21
+}   // namespace ns_bnet_impl_Memory_PlacementNew_VCCS_AssociatedMedia
 
 // @f4 0x14268d7b0
-namespace ns_bnet_impl_Memory_PlacementNew_22 {
+namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData {
 namespace bnet_VCCS_Catalog_LocalizationData_FieldData_ctor
 {
     struct Entitlement
@@ -4071,15 +5086,15 @@ namespace bnet_VCCS_Catalog_LocalizationData_FieldData_ctor
     };
 }
 
-bnet_VCCS_Catalog_LocalizationData_FieldData_ctor::Entitlement* bnet_impl_Memory_PlacementNew_22(void* ptr, const bnet_VCCS_Catalog_LocalizationData_FieldData_ctor::Entitlement& value)
+bnet_VCCS_Catalog_LocalizationData_FieldData_ctor::Entitlement* bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData(void* ptr, const bnet_VCCS_Catalog_LocalizationData_FieldData_ctor::Entitlement& value)
 {
     return ::new (ptr) bnet_VCCS_Catalog_LocalizationData_FieldData_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_22
+}   // namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData
 
 // @f4 0x14268d7e0
-namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_VCCS_Catalog_Item {
-namespace bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item
+namespace ns_bnet_impl_Memory_PlacementNew_Catalog_Item {
+namespace bnet_VCCS_Catalog_Item_ctor_2
 {
     struct Entitlement
     {
@@ -4087,14 +5102,14 @@ namespace bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item
     };
 }
 
-bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Entitlement* bnet_impl_Memory_PlacementNew_void_bnet_VCCS_Catalog_Item(void* ptr, const bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Entitlement& value)
+bnet_VCCS_Catalog_Item_ctor_2::Entitlement* bnet_impl_Memory_PlacementNew_Catalog_Item(void* ptr, const bnet_VCCS_Catalog_Item_ctor_2::Entitlement& value)
 {
-    return ::new (ptr) bnet_VCCS_Catalog_Item_ctor_bnet_VCCS_Catalog_Item::Entitlement(value);
+    return ::new (ptr) bnet_VCCS_Catalog_Item_ctor_2::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_VCCS_Catalog_Item
+}   // namespace ns_bnet_impl_Memory_PlacementNew_Catalog_Item
 
 // @f4 0x14268d810
-namespace ns_bnet_impl_Memory_PlacementNew_23 {
+namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Fulfillment_Item {
 namespace bnet_VCCS_Fulfillment_Item_ctor
 {
     struct Entitlement
@@ -4103,15 +5118,15 @@ namespace bnet_VCCS_Fulfillment_Item_ctor
     };
 }
 
-bnet_VCCS_Fulfillment_Item_ctor::Entitlement* bnet_impl_Memory_PlacementNew_23(void* ptr, const bnet_VCCS_Fulfillment_Item_ctor::Entitlement& value)
+bnet_VCCS_Fulfillment_Item_ctor::Entitlement* bnet_impl_Memory_PlacementNew_VCCS_Fulfillment_Item(void* ptr, const bnet_VCCS_Fulfillment_Item_ctor::Entitlement& value)
 {
     return ::new (ptr) bnet_VCCS_Fulfillment_Item_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_23
+}   // namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Fulfillment_Item
 
 // @f4 0x14268d840
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price {
-namespace bnet_VCCS_Price_ctor_bnet_VCCS_Price
+namespace bnet_VCCS_Price_ctor
 {
     struct Entitlement
     {
@@ -4119,50 +5134,50 @@ namespace bnet_VCCS_Price_ctor_bnet_VCCS_Price
     };
 }
 
-bnet_VCCS_Price_ctor_bnet_VCCS_Price::Entitlement* bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price(void* ptr, const bnet_VCCS_Price_ctor_bnet_VCCS_Price::Entitlement& value)
+bnet_VCCS_Price_ctor::Entitlement* bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price(void* ptr, const bnet_VCCS_Price_ctor::Entitlement& value)
 {
-    return ::new (ptr) bnet_VCCS_Price_ctor_bnet_VCCS_Price::Entitlement(value);
+    return ::new (ptr) bnet_VCCS_Price_ctor::Entitlement(value);
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price
 
 // @f4 0x142692a10
-namespace ns_bnet_impl_Memory_Delete_65 {
+namespace ns_bnet_impl_Memory_Delete_FixedVector_CMS {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_FixedVector_dtor_31(void* apArg1);
+void bnet_impl_FixedVector_dtor_CMS(void* apArg1);
 
-void bnet_impl_Memory_Delete_65(void* apArg1)
+void bnet_impl_Memory_Delete_FixedVector_CMS(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_31(apArg1);
+        bnet_impl_FixedVector_dtor_CMS(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper);
         func(apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_65
+}   // namespace ns_bnet_impl_Memory_Delete_FixedVector_CMS
 
 // @f4 0x142692a40
-namespace ns_bnet_impl_Memory_Deleter_65 {
+namespace ns_bnet_impl_Memory_Deleter_FixedVector_CMS {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_FixedVector_dtor_31(void* apArg1);
+void bnet_impl_FixedVector_dtor_CMS(void* apArg1);
 
-void bnet_impl_Memory_Deleter_64(void* apArg1)
+void bnet_impl_Memory_Deleter_FixedVector_CMS(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_31(apArg1);
+        bnet_impl_FixedVector_dtor_CMS(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper);
         func(apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_65
+}   // namespace ns_bnet_impl_Memory_Deleter_FixedVector_CMS
 
 // @f4 0x142692c40
-namespace ns_bnet_impl_Memory_New_286 {
+namespace ns_bnet_impl_Memory_New_CMS_Message_5 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 struct Block {
     void* a;
@@ -4183,25 +5198,25 @@ inline Block* InitBlock(Block* block)
 }
 
 // Allocates a 0x1588-byte block through the function at 0x1465a34b8, clearing its first four pointers.
-Block* bnet_impl_Memory_New_253()
+Block* bnet_impl_Memory_New_CMS_Message_5()
 {
     void* memory = bnet_impl_Memory_s_allocator(0x1588);
     return memory ? InitBlock(static_cast<Block*>(memory)) : 0;
 }
-}   // namespace ns_bnet_impl_Memory_New_286
+}   // namespace ns_bnet_impl_Memory_New_CMS_Message_5
 
 // @f4 0x142692ca0
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_CMS_Message_bnet_CMS_Message {
-class Object_bnet_CMS_Message_ctor_bnet_CMS_Message
+class Object_bnet_CMS_Message_ctor
 {
 public:
-    Object_bnet_CMS_Message_ctor_bnet_CMS_Message();
+    Object_bnet_CMS_Message_ctor();
     char data[8];
 };
 
-Object_bnet_CMS_Message_ctor_bnet_CMS_Message* bnet_impl_Memory_PlacementNew_bnet_CMS_Message_bnet_CMS_Message(void* memory, void* unused)
+Object_bnet_CMS_Message_ctor* bnet_impl_Memory_PlacementNew_bnet_CMS_Message_bnet_CMS_Message(void* memory, void* unused)
 {
-    return new (memory) Object_bnet_CMS_Message_ctor_bnet_CMS_Message;
+    return new (memory) Object_bnet_CMS_Message_ctor;
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_CMS_Message_bnet_CMS_Message
 
@@ -4209,13 +5224,13 @@ Object_bnet_CMS_Message_ctor_bnet_CMS_Message* bnet_impl_Memory_PlacementNew_bne
 namespace ns_bnet_impl_Memory_Delete_bnet_Status_ExtServerStatusResult {
 extern void* bnet_impl_detail_ToValue_ctor_helper_address;
 
-void bnet_impl_FixedVector_dtor_32(void* apArg1);
+void bnet_impl_FixedVector_dtor_Status(void* apArg1);
 
 void bnet_impl_Memory_Delete_bnet_Status_ExtServerStatusResult(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_32(apArg1);
+        bnet_impl_FixedVector_dtor_Status(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper_address);
         func(apArg1);
@@ -4228,13 +5243,13 @@ namespace ns_bnet_impl_Memory_Deleter_bnet_Status_ExtServerStatusResult {
 struct TaskResource;
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(TaskResource* resource);
-void bnet_impl_FixedVector_dtor_32(TaskResource* resource);
+void bnet_impl_FixedVector_dtor_Status(TaskResource* resource);
 
 void bnet_impl_Memory_Deleter_bnet_Status_ExtServerStatusResult(TaskResource* resource)
 {
     if (resource)
     {
-        bnet_impl_FixedVector_dtor_32(resource);
+        bnet_impl_FixedVector_dtor_Status(resource);
         bnet_impl_detail_ToValue_ctor_helper_address(resource);
     }
 }
@@ -4270,7 +5285,7 @@ Block* bnet_impl_Memory_New_bnet_Status_ExtServerStatusResult()
 }   // namespace ns_bnet_impl_Memory_New_bnet_Status_ExtServerStatusResult
 
 // @f4 0x1426950f0
-namespace ns_bnet_impl_Memory_PlacementDelete_bnet_Status_ExtServerStatusResult_StatusEntry {
+namespace ns_bnet_impl_Memory_PlacementDelete_Status {
 extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* allocation);
 
 struct BufferRange {
@@ -4295,27 +5310,27 @@ struct BufferWorkspace {
     BufferRange scratch;
 };
 
-void bnet_impl_Memory_PlacementDelete_bnet_Status_ExtServerStatusResult_StatusEntry(BufferWorkspace* workspace)
+void bnet_impl_Memory_PlacementDelete_Status(BufferWorkspace* workspace)
 {
     if (workspace) {
         workspace->scratch.Release();
         workspace->primary.Release();
     }
 }
-}   // namespace ns_bnet_impl_Memory_PlacementDelete_bnet_Status_ExtServerStatusResult_StatusEntry
+}   // namespace ns_bnet_impl_Memory_PlacementDelete_Status
 
 // @f4 0x142695150
-namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_Status_ExtServerStatusResult_StatusEntry {
+namespace ns_bnet_impl_Memory_PlacementNew_Status {
 namespace bnet { namespace Status { struct ExtServerStatusResult { class StatusEntry {
 public:
     StatusEntry(const StatusEntry&);
 }; }; } }
 typedef bnet::Status::ExtServerStatusResult::StatusEntry Entry;
-Entry* bnet_impl_Memory_PlacementNew_void_bnet_Status_ExtServerStatusResult_StatusEntry(Entry* dest, const Entry* src)
+Entry* bnet_impl_Memory_PlacementNew_Status(Entry* dest, const Entry* src)
 {
     return new (dest) Entry(*src);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_Status_ExtServerStatusResult_StatusEntry
+}   // namespace ns_bnet_impl_Memory_PlacementNew_Status
 
 // @f4 0x142699810
 namespace ns_bnet_impl_Memory_Delete_bnet_CdpFileInfoResult {
@@ -4400,16 +5415,16 @@ public: FixedString(FixedString&& other); ~FixedString(); __int64 data[0x50 / 8]
 // A string type that moves through its base's move constructor.
 template <class Base> struct Moved : Base {
   Moved(Moved&& other) : Base(static_cast<Base&&>(other)) {} };
-template <class T> inline T&& move_142699af0(T& v) { return static_cast<T&&>(v); }
+template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 struct Record {
   __int64 key;
   __int64 id;
   Moved<bnet::_impl::_detail::FixedString<char, 64, 1, 1, bnet::_impl::StdAllocator<char> > > text;
-  Record(Record&& other) : key(other.key), id(other.id), text(move_142699af0(other.text)) {}
+  Record(Record&& other) : key(other.key), id(other.id), text(LocalMove(other.text)) {}
 };
 Record* ConstructRecord(void* where, Record& value)
 {
-  return ::new (where) Record(move_142699af0(value));
+  return ::new (where) Record(LocalMove(value));
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_CdpChunk_bnet_CdpChunk
 
@@ -4491,10 +5506,10 @@ ListPair* bnet_impl_Memory_New_bnet_CdpKeyResult()
 
 // @f4 0x1426a1c90
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage {
-struct Base_bnet_impl_detail_FixedString_ctor_29
+struct Base_bnet_impl_detail_FixedString_ctor_char_70
 {
-    Base_bnet_impl_detail_FixedString_ctor_29();
-    ~Base_bnet_impl_detail_FixedString_ctor_29();
+    Base_bnet_impl_detail_FixedString_ctor_char_70();
+    ~Base_bnet_impl_detail_FixedString_ctor_char_70();
     char data[0x68];
 };
 
@@ -4507,12 +5522,12 @@ struct MemberBase
 
 struct Member : MemberBase
 {
-    Member(const Member& o) : d(0) { bnet_impl_FixedVector_operator_assign_16(o); }
-    void bnet_impl_FixedVector_operator_assign_16(const Member& o);
+    Member(const Member& o) : d(0) { bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(o); }
+    void bnet_impl_FixedVector_operator_assign_MediaImageFile_3_1_2(const Member& o);
     unsigned long long d;
 };
 
-struct Elem : Base_bnet_impl_detail_FixedString_ctor_29
+struct Elem : Base_bnet_impl_detail_FixedString_ctor_char_70
 {
     Elem(const Elem& src) : m68(src.m68) {}
     Member m68;
@@ -4559,27 +5574,27 @@ bnet_MediaImageFile_ctor::Entitlement* bnet_impl_Memory_PlacementNew_bnet_MediaI
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_MediaLink_bnet_MediaLink {
 // Move-constructs an entry in place (placement new) and returns it.
 // src: reasoned names (ConstructEntry, Entry, Moved); the string move constructors are from the shared map.
-struct FixedString_1426a9130 { __int64 data[0x68 / 8]; FixedString_1426a9130(FixedString_1426a9130&& other); ~FixedString_1426a9130(); };
-struct FixedString_1426a8e00 { __int64 text; FixedString_1426a8e00(FixedString_1426a8e00&& other); ~FixedString_1426a8e00(); };
+struct LocalFixedString { __int64 data[0x68 / 8]; LocalFixedString(LocalFixedString&& other); ~LocalFixedString(); };
+struct FixedString { __int64 text; FixedString(FixedString&& other); ~FixedString(); };
 // A string type that moves through its base's move constructor.
 template <class Base> struct Moved : Base {
   Moved(Moved&& other) : Base(static_cast<Base&&>(other)) {} };
-template <class T> inline T&& move_1426a1d60(T& v) { return static_cast<T&&>(v); }
+template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 struct Entry {
-  Moved<FixedString_1426a9130> name;
+  Moved<LocalFixedString> name;
   int value;
-  Moved<FixedString_1426a8e00> text;
-  Entry(Entry&& other) : name(move_1426a1d60(other.name)), value(other.value), text(move_1426a1d60(other.text)) {}
+  Moved<FixedString> text;
+  Entry(Entry&& other) : name(LocalMove(other.name)), value(other.value), text(LocalMove(other.text)) {}
 };
 Entry* ConstructEntry(void* where, Entry& value)
 {
-  return ::new (where) Entry(move_1426a1d60(value));
+  return ::new (where) Entry(LocalMove(value));
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_MediaLink_bnet_MediaLink
 
 // @f4 0x1426a1dc0
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price_2 {
-namespace bnet_VCCS_Price_ctor_bnet_VCCS_Price
+namespace bnet_VCCS_Price_ctor
 {
     struct Entitlement
     {
@@ -4587,18 +5602,18 @@ namespace bnet_VCCS_Price_ctor_bnet_VCCS_Price
     };
 }
 
-bnet_VCCS_Price_ctor_bnet_VCCS_Price::Entitlement* bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price_2(void* ptr, const bnet_VCCS_Price_ctor_bnet_VCCS_Price::Entitlement& value)
+bnet_VCCS_Price_ctor::Entitlement* bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price_2(void* ptr, const bnet_VCCS_Price_ctor::Entitlement& value)
 {
-    return ::new (ptr) bnet_VCCS_Price_ctor_bnet_VCCS_Price::Entitlement(value);
+    return ::new (ptr) bnet_VCCS_Price_ctor::Entitlement(value);
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Price_bnet_VCCS_Price_2
 
 // @f4 0x1426a1df0
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_UgcAuthor_bnet_UgcAuthor {
-// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_28.
+// A bnet fixed-buffer string; its move constructor is bnet_impl_detail_FixedString_ctor_char_40.
 struct FixedString;
 
-FixedString* bnet_impl_detail_FixedString_ctor_28(FixedString* a_this, FixedString& a_source);
+FixedString* bnet_impl_detail_FixedString_ctor_char_40(FixedString* a_this, FixedString& a_source);
 
 struct FixedString {
     char* m_begin;
@@ -4607,7 +5622,7 @@ struct FixedString {
     uint64_t m_size;
     char m_buffer;
 
-    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_28(this, a_source); }
+    FixedString(FixedString&& a_source) { bnet_impl_detail_FixedString_ctor_char_40(this, a_source); }
 };
 
 // Move-constructs a string into the memory at a_memory; returns it, or null when a_memory is null.
@@ -4619,7 +5634,7 @@ FixedString* bnet_impl_Memory_PlacementNew_bnet_UgcAuthor_bnet_UgcAuthor(void* a
 
 // @f4 0x1426a1e30
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_UgcComment_bnet_UgcComment {
-namespace bnet_UgcComment_ctor_bnet_UgcComment
+namespace bnet_UgcComment_ctor
 {
     struct Entitlement
     {
@@ -4627,15 +5642,15 @@ namespace bnet_UgcComment_ctor_bnet_UgcComment
     };
 }
 
-bnet_UgcComment_ctor_bnet_UgcComment::Entitlement* bnet_impl_Memory_PlacementNew_bnet_UgcComment_bnet_UgcComment(void* ptr, const bnet_UgcComment_ctor_bnet_UgcComment::Entitlement& value)
+bnet_UgcComment_ctor::Entitlement* bnet_impl_Memory_PlacementNew_bnet_UgcComment_bnet_UgcComment(void* ptr, const bnet_UgcComment_ctor::Entitlement& value)
 {
-    return ::new (ptr) bnet_UgcComment_ctor_bnet_UgcComment::Entitlement(value);
+    return ::new (ptr) bnet_UgcComment_ctor::Entitlement(value);
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_UgcComment_bnet_UgcComment
 
 // @f4 0x1426a1e60
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_UgcContent_bnet_UgcContent {
-namespace bnet_UgcContent_ctor_bnet_UgcContent
+namespace bnet_UgcContent_ctor_2
 {
     struct Entitlement
     {
@@ -4643,9 +5658,9 @@ namespace bnet_UgcContent_ctor_bnet_UgcContent
     };
 }
 
-bnet_UgcContent_ctor_bnet_UgcContent::Entitlement* bnet_impl_Memory_PlacementNew_bnet_UgcContent_bnet_UgcContent(void* ptr, const bnet_UgcContent_ctor_bnet_UgcContent::Entitlement& value)
+bnet_UgcContent_ctor_2::Entitlement* bnet_impl_Memory_PlacementNew_bnet_UgcContent_bnet_UgcContent(void* ptr, const bnet_UgcContent_ctor_2::Entitlement& value)
 {
-    return ::new (ptr) bnet_UgcContent_ctor_bnet_UgcContent::Entitlement(value);
+    return ::new (ptr) bnet_UgcContent_ctor_2::Entitlement(value);
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_UgcContent_bnet_UgcContent
 
@@ -4682,7 +5697,7 @@ bnet_UgcReleaseNote_ctor::Entitlement* bnet_impl_Memory_PlacementNew_bnet_UgcRel
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_UgcReleaseNote_bnet_UgcReleaseNote
 
 // @f4 0x1426ba6d0
-namespace ns_bnet_impl_Memory_Delete_66 {
+namespace ns_bnet_impl_Memory_Delete_FileChunk_LegalDocument {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -4690,13 +5705,13 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_66(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_FileChunk_LegalDocument(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_66
+}   // namespace ns_bnet_impl_Memory_Delete_FileChunk_LegalDocument
 
 // @f4 0x1426ba700
 namespace ns_bnet_impl_Memory_Delete_bnet_LegalDocumentContent {
@@ -4717,7 +5732,7 @@ void bnet_impl_Memory_Delete_bnet_LegalDocumentContent(void* apArg1)
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_LegalDocumentContent
 
 // @f4 0x1426ba730
-namespace ns_bnet_impl_Memory_Deleter_66 {
+namespace ns_bnet_impl_Memory_Deleter_FileChunk_LegalDocument {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -4725,13 +5740,13 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_65(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_FileChunk_LegalDocument(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_66
+}   // namespace ns_bnet_impl_Memory_Deleter_FileChunk_LegalDocument
 
 // @f4 0x1426ba760
 namespace ns_bnet_impl_Memory_Deleter_bnet_LegalDocumentContent {
@@ -4752,7 +5767,7 @@ void bnet_impl_Memory_Deleter_bnet_LegalDocumentContent(void* apArg1)
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_LegalDocumentContent
 
 // @f4 0x1426ba790
-namespace ns_bnet_impl_Memory_New_287 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_25 {
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
 namespace bnet {
@@ -4835,20 +5850,20 @@ T* Memory::New(const T& value)
 typedef bnet::CallbackBind<bnet::Callback<bnet::UniquePtr<bnet::FileChunk>, bnet::HttpResponseInfo>, bnet::LegalDocument> LegalDocumentCallback;
 
 template LegalDocumentCallback* bnet::_impl::Memory::New<LegalDocumentCallback>(const LegalDocumentCallback& value);
-}   // namespace ns_bnet_impl_Memory_New_287
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_25
 
 // @f4 0x1426ba830
-namespace ns_bnet_impl_Memory_New_288 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_26 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_4[];
-    extern void* bnet_CallbackBind_vftable_62[];
+    extern void* bnet_Callback_vftable_FileChunk[];
+    extern void* bnet_CallbackBind_vftable_FileChunk_LegalDocument[];
 }
 
-struct _1426ba830_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _1426ba830_MovePair(_1426ba830_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -4856,68 +5871,68 @@ struct _1426ba830_MovePair {
     }
 };
 
-struct _1426ba830_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426ba830_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426ba830_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426ba830_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426ba830_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426ba830_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _1426ba830_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426ba830_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426ba830_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426ba830_Base(_1426ba830_Base& o)
-        : vtbl(bnet_Callback_vftable_4), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_FileChunk), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426ba830_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
 };
 
-struct _1426ba830_CallbackWrapper : public _1426ba830_Base {
-    _1426ba830_Tail tail;
+struct CallbackWrapper : public Base {
+    Tail tail;
 
-    _1426ba830_CallbackWrapper(_1426ba830_CallbackWrapper& o)
-        : _1426ba830_Base(o)
+    CallbackWrapper(CallbackWrapper& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_62;
+        vtbl = bnet_CallbackBind_vftable_FileChunk_LegalDocument;
         tail = o.tail;
     }
 
     // Move-clones callback wrapper onto the allocator heap.
     // src: reasoned name
-    _1426ba830_CallbackWrapper* MoveClone();
+    CallbackWrapper* MoveClone();
 };
 
-_1426ba830_CallbackWrapper* _1426ba830_CallbackWrapper::MoveClone() {
-    return new _1426ba830_CallbackWrapper(*this);
+CallbackWrapper* CallbackWrapper::MoveClone() {
+    return new CallbackWrapper(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_288
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_26
 
 // @f4 0x1426ba8e0
-namespace ns_bnet_impl_Memory_New_289 {
+namespace ns_bnet_impl_Memory_New_FileDownloader_char_uchar_2 {
 typedef unsigned __int64 (*AllocateFn)(unsigned __int64 size);
 extern AllocateFn bnet_impl_Memory_s_allocator;
 
@@ -4931,12 +5946,12 @@ struct Downloader {
 };
 }
 
-__int64 bnet_impl_Memory_New_255(__int64* firstArg, __int64* secondArg, __int64* thirdArg, __int64 fourthArg, __int64 fifthArg, __int64 sixthArg)
+__int64 bnet_impl_Memory_New_FileDownloader_char_uchar_2(__int64* firstArg, __int64* secondArg, __int64* thirdArg, __int64 fourthArg, __int64 fifthArg, __int64 sixthArg)
 {
     void* memory = (void*)bnet_impl_Memory_s_allocator(0x408);
     return (__int64)new (memory) bnet_FileDownloader_ctor_2::Downloader(*firstArg, *secondArg, *thirdArg, fourthArg, fifthArg, sixthArg);
 }
-}   // namespace ns_bnet_impl_Memory_New_289
+}   // namespace ns_bnet_impl_Memory_New_FileDownloader_char_uchar_2
 
 // @f4 0x1426ba980
 namespace ns_bnet_impl_Memory_New_bnet_LegalDocumentContent {
@@ -4970,7 +5985,7 @@ Block* bnet_impl_Memory_New_bnet_LegalDocumentContent()
 }   // namespace ns_bnet_impl_Memory_New_bnet_LegalDocumentContent
 
 // @f4 0x1426bcf50
-namespace ns_bnet_impl_Memory_Delete_67 {
+namespace ns_bnet_impl_Memory_Delete_FixedString_40 {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -4978,16 +5993,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_67(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_FixedString_40(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_67
+}   // namespace ns_bnet_impl_Memory_Delete_FixedString_40
 
 // @f4 0x1426bcf80
-namespace ns_bnet_impl_Memory_Delete_68 {
+namespace ns_bnet_impl_Memory_Delete_UniquePtr_CdpAuthenticationResult {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -4995,16 +6010,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_68(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_UniquePtr_CdpAuthenticationResult(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_68
+}   // namespace ns_bnet_impl_Memory_Delete_UniquePtr_CdpAuthenticationResult
 
 // @f4 0x1426bcfb0
-namespace ns_bnet_impl_Memory_Delete_69 {
+namespace ns_bnet_impl_Memory_Delete_40_AuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5012,16 +6027,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_69(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_40_AuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_69
+}   // namespace ns_bnet_impl_Memory_Delete_40_AuthenticationFlow
 
 // @f4 0x1426bcfe0
-namespace ns_bnet_impl_Memory_Delete_70 {
+namespace ns_bnet_impl_Memory_Delete_LegalDocument_AuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5029,16 +6044,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_70(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_LegalDocument_AuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_70
+}   // namespace ns_bnet_impl_Memory_Delete_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bd010
-namespace ns_bnet_impl_Memory_Delete_71 {
+namespace ns_bnet_impl_Memory_Delete_CdpAuthenticationResult_AuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5046,16 +6061,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_71(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_CdpAuthenticationResult_AuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_71
+}   // namespace ns_bnet_impl_Memory_Delete_CdpAuthenticationResult_AuthenticationFlow
 
 // @f4 0x1426bd040
-namespace ns_bnet_impl_Memory_Delete_72 {
+namespace ns_bnet_impl_Memory_Delete_lambda_bfa368bf {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5063,13 +6078,13 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Delete_72(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Delete_lambda_bfa368bf(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_72
+}   // namespace ns_bnet_impl_Memory_Delete_lambda_bfa368bf
 
 // @f4 0x1426bd070
 namespace ns_bnet_impl_Memory_Delete_bnet_AccountResult {
@@ -5122,7 +6137,7 @@ void bnet_impl_Memory_Delete_bnet_ListRequiredLegalDocumentsRequest(RuntimeObjec
 }   // namespace ns_bnet_impl_Memory_Delete_bnet_ListRequiredLegalDocumentsRequest
 
 // @f4 0x1426bd100
-namespace ns_bnet_impl_Memory_Deleter_67 {
+namespace ns_bnet_impl_Memory_Deleter_FixedString_40 {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5130,16 +6145,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_66(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_FixedString_40(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_67
+}   // namespace ns_bnet_impl_Memory_Deleter_FixedString_40
 
 // @f4 0x1426bd130
-namespace ns_bnet_impl_Memory_Deleter_68 {
+namespace ns_bnet_impl_Memory_Deleter_UniquePtr_CdpAuthenticationResult {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5147,16 +6162,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_67(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_UniquePtr_CdpAuthenticationResult(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_68
+}   // namespace ns_bnet_impl_Memory_Deleter_UniquePtr_CdpAuthenticationResult
 
 // @f4 0x1426bd160
-namespace ns_bnet_impl_Memory_Deleter_69 {
+namespace ns_bnet_impl_Memory_Deleter_40_AuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5164,16 +6179,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_68(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_40_AuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_69
+}   // namespace ns_bnet_impl_Memory_Deleter_40_AuthenticationFlow
 
 // @f4 0x1426bd190
-namespace ns_bnet_impl_Memory_Deleter_70 {
+namespace ns_bnet_impl_Memory_Deleter_LegalDocument_AuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5181,16 +6196,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_69(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_LegalDocument_AuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_70
+}   // namespace ns_bnet_impl_Memory_Deleter_LegalDocument_AuthenticationFlow
 
 // @f4 0x1426bd1c0
-namespace ns_bnet_impl_Memory_Deleter_71 {
+namespace ns_bnet_impl_Memory_Deleter_CdpAuthenticationResult_AuthenticationFlow {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5198,16 +6213,16 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_70(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_CdpAuthenticationResult_AuthenticationFlow(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_71
+}   // namespace ns_bnet_impl_Memory_Deleter_CdpAuthenticationResult_AuthenticationFlow
 
 // @f4 0x1426bd1f0
-namespace ns_bnet_impl_Memory_Deleter_72 {
+namespace ns_bnet_impl_Memory_Deleter_lambda_bfa368bf {
 class RuntimeObjectForRelease {
 public:
     virtual void Destroy(bool releaseStorage);
@@ -5215,13 +6230,13 @@ public:
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* storage);
 
 // src: REASONED; Runs the virtual destructor before freeing the storage.
-void bnet_impl_Memory_Deleter_71(RuntimeObjectForRelease* object) {
+void bnet_impl_Memory_Deleter_lambda_bfa368bf(RuntimeObjectForRelease* object) {
     if (object) {
         object->Destroy(false);
         bnet_impl_detail_ToValue_ctor_helper(object);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_72
+}   // namespace ns_bnet_impl_Memory_Deleter_lambda_bfa368bf
 
 // @f4 0x1426bd220
 namespace ns_bnet_impl_Memory_Deleter_bnet_AccountResult {
@@ -5274,7 +6289,7 @@ void bnet_impl_Memory_Deleter_bnet_ListRequiredLegalDocumentsRequest(RuntimeObje
 }   // namespace ns_bnet_impl_Memory_Deleter_bnet_ListRequiredLegalDocumentsRequest
 
 // @f4 0x1426bd400
-namespace ns_bnet_impl_Memory_New_290 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_FixedString {
 struct Object;
 struct Object2;
 
@@ -5315,17 +6330,17 @@ struct Object2
     void* m490; // +0x490
     void* m498; // +0x498
     void* m4a0; // +0x4a0
-    Object* bnet_impl_Memory_New_256();
+    Object* bnet_impl_Memory_New_40_AuthenticationFlow();
     Object2(const Object2& rhs_) { m8 = rhs_.m8; m10 = rhs_.m10; m490 = (&rhs_.m490)[0]; m498 = rhs_.m498; m4a0 = rhs_.m4a0; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pad11, rhs_.pad11, sizeof(pad11)); }
     Object2() {}
     __forceinline Object2& operator=(const Object2& rhs_) { m8 = (&rhs_.m8)[0]; m10 = rhs_.m10; m490 = rhs_.m490; m498 = rhs_.m498; m4a0 = rhs_.m4a0; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pad11, rhs_.pad11, sizeof(pad11)); return *this; }
 };
 
-extern unsigned char bnet_Callback_vftable_24[];
-extern unsigned char bnet_CallbackBind_vftable_65[];
+extern unsigned char bnet_Callback_vftable_FixedString_40[];
+extern unsigned char bnet_CallbackBind_vftable_FixedString_40[];
 extern Object* (*bnet_impl_Memory_s_allocator)(int);
 
-Object* Object2::bnet_impl_Memory_New_256()
+Object* Object2::bnet_impl_Memory_New_40_AuthenticationFlow()
 {
 
     Object* ret_p2;
@@ -5333,7 +6348,7 @@ Object* Object2::bnet_impl_Memory_New_256()
       Object* result = (Object*)bnet_impl_Memory_s_allocator(0x4a8);
       if (0 != result)
       {
-          result->m0 = bnet_Callback_vftable_24;
+          result->m0 = bnet_Callback_vftable_FixedString_40;
           result->m8 = this->m8;
           result->m10 = this->m10;
           (&result->m18)[0] = 0;
@@ -5348,7 +6363,7 @@ Object* Object2::bnet_impl_Memory_New_256()
           result->m80 = 0;
           result->m288 = 0;
           result->m290 = 0;
-          result->m0 = bnet_CallbackBind_vftable_65;
+          result->m0 = bnet_CallbackBind_vftable_FixedString_40;
           result->m490 = this->m490;
           result->m498 = this->m498;
           result->m4a0 = (&this->m4a0)[0];
@@ -5359,22 +6374,22 @@ Object* Object2::bnet_impl_Memory_New_256()
     exit_p2:
     return ret_p2;
 }
-}   // namespace ns_bnet_impl_Memory_New_290
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_FixedString
 
 // @f4 0x1426bd4c0
-namespace ns_bnet_impl_Memory_New_291 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_FixedString_2 {
 // src: PDB 1.10.155
 
 extern "C" void* (*bnet_impl_Memory_s_allocator)(size_t);
 
 struct BaseCb;
-void bnet_Callback_ctor(BaseCb* self, const BaseCb* other);
+void bnet_Callback_ctor_FixedString_40(BaseCb* self, const BaseCb* other);
 
 struct __declspec(novtable) BaseCb {
     virtual ~BaseCb();
     uint8_t unk08[0x488];
     __forceinline BaseCb(const BaseCb& o) {
-        bnet_Callback_ctor(this, &o);
+        bnet_Callback_ctor_FixedString_40(this, &o);
     }
 };
 
@@ -5405,95 +6420,95 @@ BindT* New(const BindT& src)
     void* mem = bnet_impl_Memory_s_allocator(sizeof(BindT));
     return new (mem) BindT(src);
 }
-}   // namespace ns_bnet_impl_Memory_New_291
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_FixedString_2
 
 // @f4 0x1426bd550
-namespace ns_bnet_impl_Memory_New_292 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_27 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_11[];
-    extern void* bnet_CallbackBind_vftable_64[];
+    extern void* bnet_Callback_vftable_LegalDocument[];
+    extern void* bnet_CallbackBind_vftable_LegalDocument_AuthenticationFlow[];
 }
 
-struct _1426bd550_Zero3 {
+struct Zero3 {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
-    _1426bd550_Zero3() : q0(0), q1(0), q2(0) {}
+    Zero3() : q0(0), q1(0), q2(0) {}
 };
 
-struct _1426bd550_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426bd550_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426bd550_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426bd550_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426bd550_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426bd550_Zero3 z;
-    _1426bd550_Sub1 s1;
+    Zero3 z;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426bd550_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426bd550_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426bd550_Base(const _1426bd550_Base& o)
-        : vtbl(bnet_Callback_vftable_11), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_LegalDocument), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426bd550_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426bd550_CallbackBind : public _1426bd550_Base {
-    _1426bd550_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426bd550_CallbackBind(const _1426bd550_CallbackBind& o)
-        : _1426bd550_Base(o)
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_64;
+        vtbl = bnet_CallbackBind_vftable_LegalDocument_AuthenticationFlow;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426bd550_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_1426bd550_CallbackBind* _1426bd550_CallbackBind::Clone() {
-    return new _1426bd550_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_292
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_27
 
 // @f4 0x1426bd600
-namespace ns_bnet_impl_Memory_New_293 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_28 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_11[];
-    extern void* bnet_CallbackBind_vftable_64[];
+    extern void* bnet_Callback_vftable_LegalDocument[];
+    extern void* bnet_CallbackBind_vftable_LegalDocument_AuthenticationFlow[];
 }
 
-struct _1426bd600_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _1426bd600_MovePair(_1426bd600_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -5501,154 +6516,154 @@ struct _1426bd600_MovePair {
     }
 };
 
-struct _1426bd600_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426bd600_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426bd600_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426bd600_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426bd600_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426bd600_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _1426bd600_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426bd600_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426bd600_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426bd600_Base(_1426bd600_Base& o)
-        : vtbl(bnet_Callback_vftable_11), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_LegalDocument), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426bd600_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426bd600_CallbackBind : public _1426bd600_Base {
-    _1426bd600_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426bd600_CallbackBind(_1426bd600_CallbackBind& o)
-        : _1426bd600_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_64;
+        vtbl = bnet_CallbackBind_vftable_LegalDocument_AuthenticationFlow;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426bd600_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_1426bd600_CallbackBind* _1426bd600_CallbackBind::MoveClone() {
-    return new _1426bd600_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_293
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_28
 
 // @f4 0x1426bd6c0
-namespace ns_bnet_impl_Memory_New_294 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_29 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_25[];
-    extern void* bnet_CallbackBind_vftable_63[];
+    extern void* bnet_Callback_vftable_CdpAuthenticationResult[];
+    extern void* bnet_CallbackBind_vftable_CdpAuthenticationResult[];
 }
 
-struct _1426bd6c0_Zero3 {
+struct Zero3 {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
-    _1426bd6c0_Zero3() : q0(0), q1(0), q2(0) {}
+    Zero3() : q0(0), q1(0), q2(0) {}
 };
 
-struct _1426bd6c0_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426bd6c0_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426bd6c0_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426bd6c0_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426bd6c0_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426bd6c0_Zero3 z;
-    _1426bd6c0_Sub1 s1;
+    Zero3 z;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426bd6c0_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426bd6c0_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426bd6c0_Base(const _1426bd6c0_Base& o)
-        : vtbl(bnet_Callback_vftable_25), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
+    Base(const Base& o)
+        : vtbl(bnet_Callback_vftable_CdpAuthenticationResult), m08(o.m08), m10(o.m10), z(), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426bd6c0_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426bd6c0_CallbackBind : public _1426bd6c0_Base {
-    _1426bd6c0_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426bd6c0_CallbackBind(const _1426bd6c0_CallbackBind& o)
-        : _1426bd6c0_Base(o)
+    CallbackBind(const CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_63;
+        vtbl = bnet_CallbackBind_vftable_CdpAuthenticationResult;
         tail = o.tail;
     }
 
     // Clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426bd6c0_CallbackBind* Clone();
+    CallbackBind* Clone();
 };
 
-_1426bd6c0_CallbackBind* _1426bd6c0_CallbackBind::Clone() {
-    return new _1426bd6c0_CallbackBind(*this);
+CallbackBind* CallbackBind::Clone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_294
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_29
 
 // @f4 0x1426bd770
-namespace ns_bnet_impl_Memory_New_295 {
+namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_30 {
 extern "C" {
     extern void* (__fastcall *bnet_impl_Memory_s_allocator)(size_t);
-    extern void* bnet_Callback_vftable_25[];
-    extern void* bnet_CallbackBind_vftable_63[];
+    extern void* bnet_Callback_vftable_CdpAuthenticationResult[];
+    extern void* bnet_CallbackBind_vftable_CdpAuthenticationResult[];
 }
 
-struct _1426bd770_MovePair {
+struct MovePair {
     uint64_t p18;
     uint64_t p20;
-    _1426bd770_MovePair(_1426bd770_MovePair& o)
+    MovePair(MovePair& o)
         : p18(o.p18), p20(o.p20)
     {
         o.p18 = 0;
@@ -5656,72 +6671,72 @@ struct _1426bd770_MovePair {
     }
 };
 
-struct _1426bd770_Sub1 {
+struct Sub1 {
     uint64_t m00;
-    _1426bd770_Sub1() : m00((uint64_t)-1) {}
+    Sub1() : m00((uint64_t)-1) {}
 };
 
-struct _1426bd770_Sub2 {
+struct Sub2 {
     uint64_t m00;
     uint8_t m08;
-    _1426bd770_Sub2() : m00(0), m08(0) {}
+    Sub2() : m00(0), m08(0) {}
 };
 
-struct _1426bd770_Base {
+struct Base {
     void* vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
-    _1426bd770_MovePair mp;
+    MovePair mp;
     uint64_t p28;
-    _1426bd770_Sub1 s1;
+    Sub1 s1;
     uint8_t pad38[8];
-    _1426bd770_Sub2 s2;
+    Sub2 s2;
     uint8_t pad50[0x200];
-    _1426bd770_Sub2 s3;
+    Sub2 s3;
     uint8_t pad260[0x1f8];
 
     void* operator new(size_t sz) {
         return bnet_impl_Memory_s_allocator(sz);
     }
 
-    _1426bd770_Base(_1426bd770_Base& o)
-        : vtbl(bnet_Callback_vftable_25), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
+    Base(Base& o)
+        : vtbl(bnet_Callback_vftable_CdpAuthenticationResult), m08(o.m08), m10(o.m10), mp(o.mp), p28(o.p28), s1(), s2(), s3()
     {
     }
 };
 
-struct _1426bd770_Tail {
+struct Tail {
     uint64_t q0;
     uint64_t q1;
     uint64_t q2;
 };
 
-struct _1426bd770_CallbackBind : public _1426bd770_Base {
-    _1426bd770_Tail tail;
+struct CallbackBind : public Base {
+    Tail tail;
 
-    _1426bd770_CallbackBind(_1426bd770_CallbackBind& o)
-        : _1426bd770_Base(o)
+    CallbackBind(CallbackBind& o)
+        : Base(o)
     {
-        vtbl = bnet_CallbackBind_vftable_63;
+        vtbl = bnet_CallbackBind_vftable_CdpAuthenticationResult;
         tail = o.tail;
     }
 
     // Move-clones callback bind object onto the allocator heap.
     // src: reasoned name
-    _1426bd770_CallbackBind* MoveClone();
+    CallbackBind* MoveClone();
 };
 
-_1426bd770_CallbackBind* _1426bd770_CallbackBind::MoveClone() {
-    return new _1426bd770_CallbackBind(*this);
+CallbackBind* CallbackBind::MoveClone() {
+    return new CallbackBind(*this);
 }
-}   // namespace ns_bnet_impl_Memory_New_295
+}   // namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_UniquePtr_30
 
 // @f4 0x1426bd830
-namespace ns_bnet_impl_Memory_New_296 {
+namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_bnet_std_23 {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern const void* const bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
-extern const void* const bnet_CallbackWrapper_vftable_15[];
+extern const void* const bnet_CallbackWrapper_vftable_lambda_bfa368bf[];
 
 // src: reasoned name from the callback's inline callable storage.
 struct CallbackFunctionStorage
@@ -5777,7 +6792,7 @@ struct HttpResponseCallbackWrapper : HttpResponseCallback
     explicit HttpResponseCallbackWrapper(const HttpResponseCallback& callback)
         : HttpResponseCallback(callback)
     {
-        virtualTable = bnet_CallbackWrapper_vftable_15;
+        virtualTable = bnet_CallbackWrapper_vftable_lambda_bfa368bf;
     }
 };
 
@@ -5786,10 +6801,10 @@ HttpResponseCallbackWrapper* CreateHttpResponseWrapper_bfa368bf(const HttpRespon
 {
     return new HttpResponseCallbackWrapper(*callback);
 }
-}   // namespace ns_bnet_impl_Memory_New_296
+}   // namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_bnet_std_23
 
 // @f4 0x1426bd8a0
-namespace ns_bnet_impl_Memory_New_297 {
+namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_bnet_std_24 {
 // The bnet library's allocation hook.  src: reasoned name
 typedef void* (*BnetAllocate)(size_t size);
 extern BnetAllocate bnet_impl_Memory_s_allocator;
@@ -5797,7 +6812,7 @@ extern BnetAllocate bnet_impl_Memory_s_allocator;
 // bnet::Callback<void_t, HttpResponseInfo> vtable.  src: RTTI
 extern void* bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable[];
 // bnet::CallbackWrapper<..., lambda> vtable.  src: RTTI
-extern void* bnet_CallbackWrapper_vftable_15[];
+extern void* bnet_CallbackWrapper_vftable_lambda_bfa368bf[];
 
 // bnet::Callback<void_t, HttpResponseInfo>.  src: RTTI
 struct ResponseCallback {
@@ -5839,13 +6854,13 @@ struct ResponseCallbackWrapper : ResponseCallback {
     ResponseLambda lambda;
     ResponseResult result;
 
-    ResponseCallbackWrapper(const ResponseCallbackWrapper& other) : lambda(other.lambda) { vtable = bnet_CallbackWrapper_vftable_15; }
+    ResponseCallbackWrapper(const ResponseCallbackWrapper& other) : lambda(other.lambda) { vtable = bnet_CallbackWrapper_vftable_lambda_bfa368bf; }
 
-    ResponseCallbackWrapper* bnet_impl_Memory_New_261() const;
+    ResponseCallbackWrapper* bnet_impl_Memory_New_lambda_bfa368bf() const;
 };
 
 // Makes a heap copy of this callback.
-ResponseCallbackWrapper* ResponseCallbackWrapper::bnet_impl_Memory_New_261() const
+ResponseCallbackWrapper* ResponseCallbackWrapper::bnet_impl_Memory_New_lambda_bfa368bf() const
 {
     ResponseCallbackWrapper* copy = 0;
     void* memory = bnet_impl_Memory_s_allocator(sizeof(ResponseCallbackWrapper));
@@ -5853,7 +6868,7 @@ ResponseCallbackWrapper* ResponseCallbackWrapper::bnet_impl_Memory_New_261() con
         copy = new (memory) ResponseCallbackWrapper(*this);
     return copy;
 }
-}   // namespace ns_bnet_impl_Memory_New_297
+}   // namespace ns_bnet_impl_Memory_New_CallbackWrapper_Callback_bnet_std_24
 
 // @f4 0x1426bd920
 namespace ns_bnet_impl_Memory_New_bnet_AccountResult {
@@ -5884,7 +6899,7 @@ Block* bnet_impl_Memory_New_bnet_AccountResult()
 }   // namespace ns_bnet_impl_Memory_New_bnet_AccountResult
 
 // @f4 0x1426bd960
-namespace ns_bnet_impl_Memory_New_298 {
+namespace ns_bnet_impl_Memory_New_CdpAuthenticationRequest {
 extern "C" void* (*bnet_impl_Memory_s_allocator)(unsigned int);
 struct _bnet_CdpAuthenticationRequest_ctor
 {
@@ -5893,24 +6908,24 @@ struct _bnet_CdpAuthenticationRequest_ctor
     static void operator delete(void* p, void*) {}
     _bnet_CdpAuthenticationRequest_ctor(void*, void*, unsigned int, void*);
 };
-_bnet_CdpAuthenticationRequest_ctor* bnet_impl_Memory_New_262(void* a1, void** a2, unsigned int* a3, void* a4)
+_bnet_CdpAuthenticationRequest_ctor* bnet_impl_Memory_New_CdpAuthenticationRequest(void* a1, void** a2, unsigned int* a3, void* a4)
 {
     return new (bnet_impl_Memory_s_allocator(0x22668u)) _bnet_CdpAuthenticationRequest_ctor(a1, *a2, *a3, a4);
 }
-}   // namespace ns_bnet_impl_Memory_New_298
+}   // namespace ns_bnet_impl_Memory_New_CdpAuthenticationRequest
 
 // @f4 0x1426bd9e0
-namespace ns_bnet_impl_Memory_New_299 {
+namespace ns_bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AuthenticationFlow {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 // Opaque request type; the caller supplies the full allocation extent.
-class _bnet_ListRequiredLegalDocumentsRequest_ctor_4 { public: _bnet_ListRequiredLegalDocumentsRequest_ctor_4(void*,void*,int,int,void*); };
-_bnet_ListRequiredLegalDocumentsRequest_ctor_4* bnet_impl_Memory_New_263(void* first,void* second,const int& third,const int& fourth,void* fifth) {
- return new(bnet_impl_Memory_s_allocator(0x22668)) _bnet_ListRequiredLegalDocumentsRequest_ctor_4(first,second,third,fourth,fifth);
+class _bnet_ListRequiredLegalDocumentsRequest_ctor_User { public: _bnet_ListRequiredLegalDocumentsRequest_ctor_User(void*,void*,int,int,void*); };
+_bnet_ListRequiredLegalDocumentsRequest_ctor_User* bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AuthenticationFlow(void* first,void* second,const int& third,const int& fourth,void* fifth) {
+ return new(bnet_impl_Memory_s_allocator(0x22668)) _bnet_ListRequiredLegalDocumentsRequest_ctor_User(first,second,third,fourth,fifth);
 }
-}   // namespace ns_bnet_impl_Memory_New_299
+}   // namespace ns_bnet_impl_Memory_New_ListRequiredLegalDocumentsRequest_AuthenticationFlow
 
 // @f4 0x1426bda70
-namespace ns_bnet_impl_Memory_New_300 {
+namespace ns_bnet_impl_Memory_New_SessionResumeTokenRequest {
 namespace bnet { class SessionResumeTokenRequest {
 public:
     SessionResumeTokenRequest(void *, void *, void *);
@@ -5922,7 +6937,7 @@ bnet::SessionResumeTokenRequest* CreateSessionResumeTokenRequest(void * first, v
     void* storage = bnet_impl_Memory_s_allocator(140904);
     return new (storage) bnet::SessionResumeTokenRequest(first, second, third);
 }
-}   // namespace ns_bnet_impl_Memory_New_300
+}   // namespace ns_bnet_impl_Memory_New_SessionResumeTokenRequest
 
 // @f4 0x1426c3c30
 namespace ns_bnet_impl_Memory_Delete_bnet_UpgradeTokenResult {
@@ -6224,43 +7239,43 @@ void bnet_impl_Memory_New_bnet_ExternalAccountInfo()
 }   // namespace ns_bnet_impl_Memory_New_bnet_ExternalAccountInfo
 
 // @f4 0x1426ce540
-namespace ns_bnet_impl_Memory_Delete_73 {
+namespace ns_bnet_impl_Memory_Delete_Mapping {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_FixedVector_dtor_43(void* apArg1);
+void bnet_impl_FixedVector_dtor_Entitlements(void* apArg1);
 
-void bnet_impl_Memory_Delete_73(void* apArg1)
+void bnet_impl_Memory_Delete_Mapping(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_43(apArg1);
+        bnet_impl_FixedVector_dtor_Entitlements(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper);
         func(apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Delete_73
+}   // namespace ns_bnet_impl_Memory_Delete_Mapping
 
 // @f4 0x1426ce570
-namespace ns_bnet_impl_Memory_Deleter_73 {
+namespace ns_bnet_impl_Memory_Deleter_Mapping {
 extern void* bnet_impl_detail_ToValue_ctor_helper;
 
-void bnet_impl_FixedVector_dtor_43(void* apArg1);
+void bnet_impl_FixedVector_dtor_Entitlements(void* apArg1);
 
-void bnet_impl_Memory_Deleter_72(void* apArg1)
+void bnet_impl_Memory_Deleter_Mapping(void* apArg1)
 {
     if (apArg1 != 0)
     {
-        bnet_impl_FixedVector_dtor_43(apArg1);
+        bnet_impl_FixedVector_dtor_Entitlements(apArg1);
         typedef void (*FuncType)(void*);
         FuncType func = reinterpret_cast<FuncType>(bnet_impl_detail_ToValue_ctor_helper);
         func(apArg1);
     }
 }
-}   // namespace ns_bnet_impl_Memory_Deleter_73
+}   // namespace ns_bnet_impl_Memory_Deleter_Mapping
 
 // @f4 0x1426ce5a0
-namespace ns_bnet_impl_Memory_New_301 {
+namespace ns_bnet_impl_Memory_New_Mapping {
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 struct Block {
     void* a;
@@ -6281,21 +7296,21 @@ inline Block* InitBlock(Block* block)
 }
 
 // Allocates a 0x750-byte block through the function at 0x1465a34b8, clearing its first four pointers.
-Block* bnet_impl_Memory_New_264()
+Block* bnet_impl_Memory_New_Mapping()
 {
     void* memory = bnet_impl_Memory_s_allocator(0x750);
     return memory ? InitBlock(static_cast<Block*>(memory)) : 0;
 }
-}   // namespace ns_bnet_impl_Memory_New_301
+}   // namespace ns_bnet_impl_Memory_New_Mapping
 
 // @f4 0x1426ce5f0
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_Entitlements_Mapping {
-void bnet_EntitlementsType_BaseMapping_ctor_void(void*);
+void bnet_EntitlementsType_BaseMapping_ctor(void*);
 
 void* bnet_impl_Memory_PlacementNew_bnet_Entitlements_Mapping(void* object)
 {
     if (object != 0) {
-        bnet_EntitlementsType_BaseMapping_ctor_void(object);
+        bnet_EntitlementsType_BaseMapping_ctor(object);
         return object;
     }
     return 0;
@@ -6303,9 +7318,9 @@ void* bnet_impl_Memory_PlacementNew_bnet_Entitlements_Mapping(void* object)
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_Entitlements_Mapping
 
 // @f4 0x1426ce620
-namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_Entitlements_Mapping {
+namespace ns_bnet_impl_Memory_PlacementNew_Mapping {
 struct Obj;
-void bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(Obj* self, const Obj* src);
+void bnet_EntitlementsType_BaseMapping_ctor_2(Obj* self, const Obj* src);
 
 struct Obj
 {
@@ -6313,16 +7328,16 @@ struct Obj
     void* unk728;
     Obj(const Obj& o)
     {
-        bnet_EntitlementsType_BaseMapping_ctor_bnet_EntitlementsType_BaseMapping(this, &o);
+        bnet_EntitlementsType_BaseMapping_ctor_2(this, &o);
         unk728 = o.unk728;
     }
 };
 
-Obj* bnet_impl_Memory_PlacementNew_void_bnet_Entitlements_Mapping(Obj* dest, const Obj* src)
+Obj* bnet_impl_Memory_PlacementNew_Mapping(Obj* dest, const Obj* src)
 {
     return new (dest) Obj(*src);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_Entitlements_Mapping
+}   // namespace ns_bnet_impl_Memory_PlacementNew_Mapping
 
 // @f4 0x1426d0f20
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_AssociatedMedia {
@@ -6373,16 +7388,16 @@ ErrorStrings* bnet_impl_Memory_PlacementNew_bnet_VCCS_AssociatedMedia(ErrorStrin
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_AssociatedMedia
 
 // @f4 0x1426d0f80
-namespace ns_bnet_impl_Memory_PlacementNew_24 {
+namespace ns_bnet_impl_Memory_PlacementNew_VCCS_AssociatedMedia_2 {
 struct _bnet_VCCS_AssociatedMedia_ctor { int unk00; _bnet_VCCS_AssociatedMedia_ctor(const _bnet_VCCS_AssociatedMedia_ctor& src); };
 
-_bnet_VCCS_AssociatedMedia_ctor* bnet_impl_Memory_PlacementNew_24(_bnet_VCCS_AssociatedMedia_ctor* dest, const _bnet_VCCS_AssociatedMedia_ctor* src)
+_bnet_VCCS_AssociatedMedia_ctor* bnet_impl_Memory_PlacementNew_VCCS_AssociatedMedia_2(_bnet_VCCS_AssociatedMedia_ctor* dest, const _bnet_VCCS_AssociatedMedia_ctor* src)
 { return new (dest) _bnet_VCCS_AssociatedMedia_ctor(*src); }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_24
+}   // namespace ns_bnet_impl_Memory_PlacementNew_VCCS_AssociatedMedia_2
 
 // @f4 0x1426d0fb0
-namespace ns_bnet_impl_Memory_PlacementNew_25 {
-// bnet_impl_Memory_PlacementNew_25: copy-constructs one element of the block's element type into
+namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData_2 {
+// bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData_2: copy-constructs one element of the block's element type into
 // storage the caller provides, and hands the storage back.
 // The element type's copy constructor is out of line at 0x14268ed30, so the
 // stand-in class carries that address; only its copy constructor matters here.
@@ -6393,14 +7408,14 @@ struct _bnet_VCCS_Catalog_LocalizationData_FieldData_ctor
     _bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(const _bnet_VCCS_Catalog_LocalizationData_FieldData_ctor& src);
 };
 
-_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor* bnet_impl_Memory_PlacementNew_25(_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor* dest, const _bnet_VCCS_Catalog_LocalizationData_FieldData_ctor* src)
+_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor* bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData_2(_bnet_VCCS_Catalog_LocalizationData_FieldData_ctor* dest, const _bnet_VCCS_Catalog_LocalizationData_FieldData_ctor* src)
 {
     return new (dest) _bnet_VCCS_Catalog_LocalizationData_FieldData_ctor(*src);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_25
+}   // namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Catalog_LocalizationData_2
 
 // @f4 0x1426d1020
-namespace ns_bnet_impl_Memory_PlacementNew_26 {
+namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Fulfillment_Item_2 {
 namespace bnet_VCCS_Fulfillment_Item_ctor
 {
     struct Entitlement
@@ -6409,11 +7424,11 @@ namespace bnet_VCCS_Fulfillment_Item_ctor
     };
 }
 
-bnet_VCCS_Fulfillment_Item_ctor::Entitlement* bnet_impl_Memory_PlacementNew_26(void* ptr, const bnet_VCCS_Fulfillment_Item_ctor::Entitlement& value)
+bnet_VCCS_Fulfillment_Item_ctor::Entitlement* bnet_impl_Memory_PlacementNew_VCCS_Fulfillment_Item_2(void* ptr, const bnet_VCCS_Fulfillment_Item_ctor::Entitlement& value)
 {
     return ::new (ptr) bnet_VCCS_Fulfillment_Item_ctor::Entitlement(value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_26
+}   // namespace ns_bnet_impl_Memory_PlacementNew_VCCS_Fulfillment_Item_2
 
 // @f4 0x1426d1050
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Price {
@@ -6474,7 +7489,7 @@ Object* bnet_impl_Memory_PlacementNew_bnet_VCCS_Price(Object* apArg1)
 
 // @f4 0x1426dad40
 namespace ns_bnet_impl_Memory_PlacementNew_bnet_LegalDocument_bnet_LegalDocument {
-namespace bnet_LegalDocument_ctor_bnet_LegalDocument
+namespace bnet_LegalDocument_ctor
 {
     struct Entitlement
     {
@@ -6482,9 +7497,9 @@ namespace bnet_LegalDocument_ctor_bnet_LegalDocument
     };
 }
 
-bnet_LegalDocument_ctor_bnet_LegalDocument::Entitlement* bnet_impl_Memory_PlacementNew_bnet_LegalDocument_bnet_LegalDocument(void* ptr, const bnet_LegalDocument_ctor_bnet_LegalDocument::Entitlement& value)
+bnet_LegalDocument_ctor::Entitlement* bnet_impl_Memory_PlacementNew_bnet_LegalDocument_bnet_LegalDocument(void* ptr, const bnet_LegalDocument_ctor::Entitlement& value)
 {
-    return ::new (ptr) bnet_LegalDocument_ctor_bnet_LegalDocument::Entitlement(value);
+    return ::new (ptr) bnet_LegalDocument_ctor::Entitlement(value);
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_LegalDocument_bnet_LegalDocument
 
@@ -6730,7 +7745,7 @@ void* bnet_impl_Memory_PlacementNew_bnet_VCCS_Currency_Info(Object* apArg1)
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_VCCS_Currency_Info
 
 // @f4 0x1426e1990
-namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_VCCS_Fulfillment_DetailsType {
+namespace ns_bnet_impl_Memory_PlacementNew_DetailsType {
 // A 32-bit value.
 struct Value
 {
@@ -6740,11 +7755,11 @@ struct Value
 };
 
 // Constructs a copy of the value in place at the given storage (placement new; nothing for null storage).
-Value* bnet_impl_Memory_PlacementNew_void_bnet_VCCS_Fulfillment_DetailsType(void* a_where, const Value& a_value)
+Value* bnet_impl_Memory_PlacementNew_DetailsType(void* a_where, const Value& a_value)
 {
 	return new (a_where) Value(a_value);
 }
-}   // namespace ns_bnet_impl_Memory_PlacementNew_void_bnet_VCCS_Fulfillment_DetailsType
+}   // namespace ns_bnet_impl_Memory_PlacementNew_DetailsType
 
 // @f4 0x1426e19a0
 namespace ns_bnet_impl_Memory_PlacementNew_unsigned_int64_unsigned_int64 {

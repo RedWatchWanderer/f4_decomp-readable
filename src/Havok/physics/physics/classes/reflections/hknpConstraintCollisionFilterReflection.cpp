@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include <stddef.h>
 
 // @f4 0x141e059f0
 namespace ns_finishLoadedObjecthknpConstraintCollisionFilter {
@@ -56,3 +57,43 @@ void* getVtablehknpConstraintCollisionFilter()
     return result.value;
 }
 }   // namespace ns_getVtablehknpConstraintCollisionFilter
+
+// @f4 0x142b10360
+namespace ns_init_hknpConstraintCollisionFilterClass {
+extern unsigned char hknpConstraintCollisionFilter_Members[];
+extern unsigned char hknpPairCollisionFilterClass[];
+extern unsigned char hknpConstraintCollisionFilterClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hknpConstraintCollisionFilterClass()
+{
+    hkClass_ctor(hknpConstraintCollisionFilterClass, "hknpConstraintCollisionFilter", hknpPairCollisionFilterClass, 56, 0, 0, 0, 0, hknpConstraintCollisionFilter_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hknpConstraintCollisionFilterClass
+
+// @f4 0x142b103d0
+namespace ns_init_hknpConstraintCollisionFilterTypeInfo {
+extern const void* hknpConstraintCollisionFilterTypeInfo;
+extern const void* hknpConstraintCollisionFilterTypeInfo_m_scopedName;
+extern void (*hknpConstraintCollisionFilterTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hknpConstraintCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hknpConstraintCollisionFilterTypeInfo_m_vtable;
+extern unsigned __int64 hknpConstraintCollisionFilterTypeInfo_m_size;
+extern char str_hknpConstraintCollisionFilter[];
+extern char str_hknpConstraintCollisionFilter_2[];
+void* getVtablehknpConstraintCollisionFilter();
+void finishLoadedObjecthknpConstraintCollisionFilter();
+void cleanupLoadedObjecthknpConstraintCollisionFilter();
+
+void init_hknpConstraintCollisionFilterTypeInfo()
+{
+	void* pResult = getVtablehknpConstraintCollisionFilter();
+	hknpConstraintCollisionFilterTypeInfo = str_hknpConstraintCollisionFilter;
+	hknpConstraintCollisionFilterTypeInfo_m_scopedName = str_hknpConstraintCollisionFilter_2;
+	hknpConstraintCollisionFilterTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthknpConstraintCollisionFilter;
+	hknpConstraintCollisionFilterTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthknpConstraintCollisionFilter;
+	hknpConstraintCollisionFilterTypeInfo_m_vtable = pResult;
+	hknpConstraintCollisionFilterTypeInfo_m_size = 0x38;
+}
+}   // namespace ns_init_hknpConstraintCollisionFilterTypeInfo

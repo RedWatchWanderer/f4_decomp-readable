@@ -21,7 +21,7 @@ typedef struct prolog_state {
 enum { XML_ROLE_NONE = 0 };
 enum { XML_TOK_PROLOG_S = 15, XML_TOK_OPEN_BRACKET = 25 };
 
-int externalSubset1_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end,
+int externalSubset1(PROLOG_STATE *state, int tok, const char *ptr, const char *end,
                   const struct encoding *enc);        /* externalSubset1 */
 int xmlrole_common(PROLOG_STATE *state, int tok);      /* common */
 
@@ -33,7 +33,7 @@ int condSect1(PROLOG_STATE *state, int tok, const char *ptr, const char *end,
     case XML_TOK_PROLOG_S:
         return XML_ROLE_NONE;
     case XML_TOK_OPEN_BRACKET:
-        state->handler = externalSubset1_2;
+        state->handler = externalSubset1;
         state->includeLevel += 1;
         return XML_ROLE_NONE;
     }

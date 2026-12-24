@@ -13,7 +13,7 @@ namespace ns_NiPSysBoundUpdateModifier_CreateClone {
 // on the game heap (memory context 0x3E), copies the base modifier members, then
 // sets the update skip count through its setter.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct NiCloningProcess;
 
@@ -31,7 +31,7 @@ extern void* NiPSysBoundUpdateModifier_vftable;  // NiPSysBoundUpdateModifier vt
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifier_ctor_void(void* memory);
+void NiPSysModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t updateSkip);
 
@@ -40,8 +40,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysBoundUpdateModifier_CreateClone
 {
-	explicit ContextSave_NiPSysBoundUpdateModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysBoundUpdateModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -53,7 +53,7 @@ NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self,
 	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysBoundUpdateModifier), 0, false);
 	NiPSysBoundUpdateModifier* clone;
 	if (memory) {
-		NiPSysModifier_ctor_void(memory);
+		NiPSysModifier_ctor(memory);
 		clone = (NiPSysBoundUpdateModifier*)memory;
 		clone->vtbl = &NiPSysBoundUpdateModifier_vftable;
 		clone->updateSkip = 0;
@@ -119,7 +119,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysBoundUpdateModifier
 {
 	char pad00[0x30];
@@ -229,30 +229,30 @@ bool NiPSysBoundUpdateModifier_IsEqual(NiPSysBoundUpdateModifier* self, NiPSysBo
 namespace ns_NiPSysBoundUpdateModifier_CreateObject {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 struct ScopedMemoryContext
 {
-    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS = saved; }
 
     uint32_t saved;
 };
 
-class NiPSysModifier_ctor_void_ : public NiObject
+class NiPSysModifier_ctor_ : public NiObject
 {
 protected:
-    NiPSysModifier_ctor_void_() throw();
+    NiPSysModifier_ctor_() throw();
 public:
     char pad10[0x20];
 };
 
 class NiBound;
 
-class NiPSysBoundUpdateModifier : public NiPSysModifier_ctor_void_
+class NiPSysBoundUpdateModifier : public NiPSysModifier_ctor_
 {
 public:
     NiPSysBoundUpdateModifier() throw() : m_sUpdateSkip(0), m_usUpdateCount(0), m_pkSkipBounds(0) {}
@@ -281,7 +281,7 @@ NiObject* NiPSysBoundUpdateModifier::CreateObject()
 }   // namespace ns_NiPSysBoundUpdateModifier_CreateObject
 
 // @f4 0x141c6b870
-namespace ns_NiPSysBoundUpdateModifier_ctor_char_short {
+namespace ns_NiPSysBoundUpdateModifier_ctor_char {
 // src: symbol map (??0BSFixedString@@QEAA@PEBD@Z)
 class BSFixedString
 {
@@ -292,18 +292,18 @@ public:
 	const char* data;
 };
 
-// Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString_u_int.
-class NiPSysModifier_ctor_BSFixedString_u_int_
+// Stand-in for NiPSysModifier (src: RTTI); its constructor is NiPSysModifier_ctor_BSFixedString.
+class NiPSysModifier_ctor_BSFixedString_
 {
 public:
-	NiPSysModifier_ctor_BSFixedString_u_int_(const BSFixedString& name, uint32_t order) throw();
-	virtual ~NiPSysModifier_ctor_BSFixedString_u_int_();
+	NiPSysModifier_ctor_BSFixedString_(const BSFixedString& name, uint32_t order) throw();
+	virtual ~NiPSysModifier_ctor_BSFixedString_();
 
 	char pad08[0x30 - 0x8];
 };
 
 // src: RTTI (class name)
-class NiPSysBoundUpdateModifier : public NiPSysModifier_ctor_BSFixedString_u_int_
+class NiPSysBoundUpdateModifier : public NiPSysModifier_ctor_BSFixedString_
 {
 public:
 	NiPSysBoundUpdateModifier(const char* name, uint16_t order) throw();
@@ -318,14 +318,14 @@ public:
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t order) throw();
 
 NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* name, uint16_t order) throw()
-	: NiPSysModifier_ctor_BSFixedString_u_int_(BSFixedString(name), 0x1b58)
+	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(name), 0x1b58)
 {
 	counter = 0;
 	bound = 0;
 	updateSkip = order;
 	NiPSysBoundUpdateModifier_SetUpdateSkip(this, order);
 }
-}   // namespace ns_NiPSysBoundUpdateModifier_ctor_char_short
+}   // namespace ns_NiPSysBoundUpdateModifier_ctor_char
 
 // @f4 0x141c6b8e0
 namespace ns_NiPSysBoundUpdateModifier_dtor {
@@ -403,7 +403,7 @@ void NiPSysBoundUpdateModifier::SetSystemPointer(NiParticleSystem* system)
 }   // namespace ns_NiPSysBoundUpdateModifier_SetSystemPointer
 
 // @f4 0x141c6be20
-namespace ns_NiPSysBoundUpdateModifier_ctor_void {
+namespace ns_NiPSysBoundUpdateModifier_ctor {
 struct Object
 {
 	void** pVtable;
@@ -413,17 +413,17 @@ struct Object
 	unsigned __int64 u38;
 };
 extern void* NiPSysBoundUpdateModifier_vftable[];
-void NiPSysModifier_ctor_void(Object* apThis);
+void NiPSysModifier_ctor(Object* apThis);
 
 Object* NiPSysBoundUpdateModifier_ctor(Object* apThis)
 {
-	NiPSysModifier_ctor_void(apThis);
+	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysBoundUpdateModifier_vftable;
 	apThis->u30 = 0;
 	apThis->u38 = 0;
 	return apThis;
 }
-}   // namespace ns_NiPSysBoundUpdateModifier_ctor_void
+}   // namespace ns_NiPSysBoundUpdateModifier_ctor
 
 // @f4 0x141c6c5c0
 namespace ns_CreateNS_NiPSysBoundUpdateModifier_Create {
@@ -539,13 +539,13 @@ int WrappedRange_Next(const WrappedRange* range, int index)
 }   // namespace ns_BSStripPSysData_StripData_NextIndex
 
 // @f4 0x141c6c6f0
-namespace ns_NiMin_int_int {
+namespace ns_NiMin_int {
 // Returns the smaller of two signed values.
 int NiMin(int a, int b)
 {
     return a < b ? a : b;
 }
-}   // namespace ns_NiMin_int_int
+}   // namespace ns_NiMin_int
 
 // @f4 0x141c6c700
 namespace ns_BSStripPSysData_StripData_NormalizeIndex {
@@ -610,14 +610,14 @@ struct NiPoint3 {
         return *this;
     }
 };
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiBound {
     NiPoint3 center;
     float radius;
-    NiBound() : center(NiPoint3_ZERO_2), radius(0.0f) {}
+    NiBound() : center(NiPoint3_ZERO), radius(0.0f) {}
     void clear() {
-        center = NiPoint3_ZERO_2;
+        center = NiPoint3_ZERO;
         radius = 0.0f;
     }
     static void* operator new[](size_t size) {

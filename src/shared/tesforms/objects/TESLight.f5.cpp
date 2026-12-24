@@ -23,13 +23,13 @@ class NiRTTI;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (the thread's memory context)
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files this thread's allocations under one memory context for the scope.
 struct MemoryContextScope {
     uint32_t uiPrevious;
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
 };
 
 // src: PC_PDB_2019 NiPointer<T> (T* m_pObject)
@@ -399,7 +399,7 @@ inline bool IsEmpty(const BSSimpleList<T>* apList)
 NiLight* FindLight(NiNode* apNode);
 int FormatTextBuffer(char* apBuffer, size_t aSize, const char* apFormat, ...);
 // src: PDB 1.10.155 NiObjectNET::SetName
-void NiObjectNET_SetName_NiObjectNET_2(NiObjectNET* apObject, const BSFixedString& arName);
+void NiObjectNET_SetName_2(NiObjectNET* apObject, const BSFixedString& arName);
 
 extern TES* tes_2;                    // TES::Singleton
 extern BSFixedString FixedStrings_strTorchFire;
@@ -463,7 +463,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             char name[260];
             FormatTextBuffer(name, sizeof(name), "%s PtLight", GetFormEditorID());
             pLight = new NiPointLight;
-            NiObjectNET_SetName_NiObjectNET_2(pLight, BSFixedString(name));
+            NiObjectNET_SetName_2(pLight, BSFixedString(name));
             NiAVObject* pRoot = pAttachNode;
             while (pRoot->m_pkParent) {
                 if (pRoot->GetFlag(14) && pRoot->IsMultiBoundNode())

@@ -107,7 +107,7 @@ class NiTPrimitiveSet : public NiTSet<T> {};
 template <class T>
 class NiTObjectSet : public NiTSet<T> {};
 
-extern "C" unsigned int BSTScatterTableKernel_deadbeef_363; // src: PC_PDB_2019 deadbeef.
+extern "C" unsigned int BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject; // src: PC_PDB_2019 deadbeef.
 
 // src: PC_PDB_2019 type name. The entry and table members follow their observed uses.
 template <class Key, class Value>
@@ -219,7 +219,7 @@ bool NiControllerManager::RegisterStreamables(NiStream& kStream)
             map.capacity = roundedCapacity;
             map.freeCount = roundedCapacity;
             typedef BSTHashMap<BSFixedString, NiAVObject*>::Entry PaletteEntry;
-            map.sentinel = reinterpret_cast<PaletteEntry*>(&BSTScatterTableKernel_deadbeef_363);
+            map.sentinel = reinterpret_cast<PaletteEntry*>(&BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject);
             map.freeOffset = roundedCapacity;
 
             PaletteEntry* entries = static_cast<PaletteEntry*>(

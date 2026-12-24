@@ -6,7 +6,7 @@
 // @f4 0x1426de990
 namespace ns_bnet_ConversionUtil_ConvertSizeTypeT_operator_call {
 int bnet_ElementNode_GetSizeType(void* json, const char* key, void* value);              // 0 when found
-void bnet_impl_detail_FixedString_format_8(void* log, const char* format, ...);
+void bnet_impl_detail_FixedString_format_512_0(void* log, const char* format, ...);
 
 // Reads named values from a JSON object, logging missing required keys.
 class JsonReader
@@ -27,7 +27,7 @@ bool JsonReader::bnet_ConversionUtil_ConvertSizeTypeT_operator_call(const char* 
         return true;
     if (!optional)
     {
-        bnet_impl_detail_FixedString_format_8(log, "%s: \"%s\" not found in JSON", name, key);
+        bnet_impl_detail_FixedString_format_512_0(log, "%s: \"%s\" not found in JSON", name, key);
         *error = 0x0002000000000005ULL;
     }
     return false;

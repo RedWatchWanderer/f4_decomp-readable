@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 
 // @f4 0x142397c10
-namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Ptr_Scaleform_Render_ComplexMesh {
+namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -17,21 +17,21 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Ptr_Scaleform_Render_ComplexMesh(const ObjectPtr& other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle(const ObjectPtr& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Ptr_Scaleform_Render_ComplexMesh(const ObjectPtr& other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle(const ObjectPtr& other)
 {
     if (other.object)
         Scaleform_RefCountImpl_AddRef(other.object);
     object = other.object;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Ptr_Scaleform_Render_ComplexMesh
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle
 
 // @f4 0x142397c50
-namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Render_ComplexMesh {
+namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle_2 {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -39,21 +39,21 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Render_ComplexMesh(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle_2(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Render_ComplexMesh(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle_2(Object* other)
 {
     if (other)
         Scaleform_RefCountImpl_AddRef(other);
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Scaleform_Render_ComplexMesh
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle_2
 
 // @f4 0x142397cd0
-namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Scaleform_Render_FilterSet {
+namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Render_PrimitiveBundle {
 struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
@@ -61,18 +61,18 @@ void Scaleform_RefCountImpl_AddRef(Object* object);
 struct ObjectPtr {
     Object* object;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Scaleform_Render_FilterSet(Object* other);
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Render_PrimitiveBundle(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Scaleform_Render_FilterSet(Object* other)
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Render_PrimitiveBundle(Object* other)
 {
     if (other)
         Scaleform_RefCountImpl_AddRef(other);
     object = other;
     return this;
 }
-}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Scaleform_Render_FilterSet
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_FilterSet_ctor_Render_PrimitiveBundle
 
 // @f4 0x142397e20
 namespace ns_Scaleform_Render_BlendModeBundle_ctor {
@@ -89,8 +89,8 @@ class BundleEntry;
 // The vtables of the bundle classes (unnamed in the symbol map).
 extern const void* const Scaleform_Render_Bundle_vftable[];
 extern const void* const Scaleform_Render_BlendModeBundle_vftable[];
-extern const void* const Scaleform_Render_BlendPrimitive_vftable[];
-extern const void* const Scaleform_Render_BlendPrimitive_vftable_2[];
+extern const void* const Scaleform_Render_BlendPrimitive_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_BlendPrimitive_vftable_RenderQueueItem[];
 
 // A growable array of entry pointers.
 struct EntryArray {
@@ -163,8 +163,8 @@ class BlendPrimitive : public CacheablePrimitive {
 public:
     BlendPrimitive(BlendMode mode, bool maskPresent) : CacheablePrimitive(maskPresent), Mode(mode)
     {
-        pVTable = Scaleform_Render_BlendPrimitive_vftable;
-        pVTable2 = Scaleform_Render_BlendPrimitive_vftable_2;
+        pVTable = Scaleform_Render_BlendPrimitive_vftable_RefCountBase;
+        pVTable2 = Scaleform_Render_BlendPrimitive_vftable_RenderQueueItem;
     }
 
     BlendMode Mode;
@@ -202,16 +202,16 @@ struct Object
 	unsigned int u50;
 };
 
-extern char Scaleform_Render_BlendPrimitive_vftable[];
-extern char Scaleform_Render_BlendPrimitive_vftable_2[];
+extern char Scaleform_Render_BlendPrimitive_vftable_RefCountBase[];
+extern char Scaleform_Render_BlendPrimitive_vftable_RenderQueueItem[];
 void Scaleform_Render_CacheablePrimitive_ctor(Object*, unsigned int);
 
 Object* Scaleform_Render_BlendPrimitive_ctor(Object* apThis, unsigned int auiArg1, unsigned char auiArg2)
 {
 	Scaleform_Render_CacheablePrimitive_ctor(apThis, (unsigned char)auiArg2);
 	apThis->u50 = (unsigned int)auiArg1;
-	apThis->p0 = Scaleform_Render_BlendPrimitive_vftable;
-	apThis->p10 = Scaleform_Render_BlendPrimitive_vftable_2;
+	apThis->p0 = Scaleform_Render_BlendPrimitive_vftable_RefCountBase;
+	apThis->p10 = Scaleform_Render_BlendPrimitive_vftable_RenderQueueItem;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_BlendPrimitive_ctor
@@ -253,8 +253,8 @@ Object* Scaleform_Render_Bundle_ctor(Object* apThis)
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_ctor {
 // The vtables of these classes have no names in the symbol map, so the vtable pointers are written as data.
 extern const void* const Scaleform_Render_Bundle_vftable[];   // Scaleform::Render::Bundle
-extern const void* const Scaleform_Render_ComplexPrimitiveBundle_vftable[];   // Scaleform::Render::ComplexPrimitiveBundle
-extern const void* const Scaleform_Render_ComplexPrimitiveBundle_vftable_2[];   // ComplexPrimitiveBundle's RenderQueueItem::Interface
+extern const void* const Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle[];   // Scaleform::Render::ComplexPrimitiveBundle
+extern const void* const Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem[];   // ComplexPrimitiveBundle's RenderQueueItem::Interface
 
 namespace Scaleform
 {
@@ -329,8 +329,8 @@ namespace Scaleform
         // src: PC_PDB_2019 0x142397f50
         ComplexPrimitiveBundle::ComplexPrimitiveBundle() : Bundle(0)
         {
-            Bundle::vfptr = Scaleform_Render_ComplexPrimitiveBundle_vftable;
-            RenderQueueItemInterface::vfptr = Scaleform_Render_ComplexPrimitiveBundle_vftable_2;
+            Bundle::vfptr = Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle;
+            RenderQueueItemInterface::vfptr = Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem;
             Instances.Clear();
         }
     }
@@ -383,8 +383,8 @@ namespace ns_Scaleform_Render_FilterBundle_ctor {
 extern "C" {
 extern const unsigned char Scaleform_Render_Bundle_vftable[];
 extern const unsigned char Scaleform_Render_FilterBundle_vftable[];
-extern const unsigned char Scaleform_Render_FilterPrimitive_vftable[];
-extern const unsigned char Scaleform_Render_FilterPrimitive_vftable_2[];
+extern const unsigned char Scaleform_Render_FilterPrimitive_vftable_RefCountBase[];
+extern const unsigned char Scaleform_Render_FilterPrimitive_vftable_RenderQueueItem[];
 
 void Scaleform_RefCountImpl_AddRef(void* obj);
 void Scaleform_Render_Bundle_UpdateChain(void* bundle, void* entry);
@@ -460,8 +460,8 @@ public:
 
     FilterPrimitive(FilterSet* filters, bool maskPresent)
         : CacheablePrimitive(maskPresent) {
-        vftable = Scaleform_Render_FilterPrimitive_vftable;
-        interfaceVftable = Scaleform_Render_FilterPrimitive_vftable_2;
+        vftable = Scaleform_Render_FilterPrimitive_vftable_RefCountBase;
+        interfaceVftable = Scaleform_Render_FilterPrimitive_vftable_RenderQueueItem;
         pFilters.Init(filters);
     }
 };
@@ -496,16 +496,16 @@ struct Object
 	unsigned __int64 u50;
 };
 
-extern char Scaleform_Render_FilterPrimitive_vftable[];
-extern char Scaleform_Render_FilterPrimitive_vftable_2[];
+extern char Scaleform_Render_FilterPrimitive_vftable_RefCountBase[];
+extern char Scaleform_Render_FilterPrimitive_vftable_RenderQueueItem[];
 void Scaleform_Render_CacheablePrimitive_ctor(Object*, unsigned int);
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
 Object* Scaleform_Render_FilterPrimitive_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
 {
 	Scaleform_Render_CacheablePrimitive_ctor(apThis, (unsigned char)auiArg2);
-	apThis->p0 = Scaleform_Render_FilterPrimitive_vftable;
-	apThis->p10 = Scaleform_Render_FilterPrimitive_vftable_2;
+	apThis->p0 = Scaleform_Render_FilterPrimitive_vftable_RefCountBase;
+	apThis->p10 = Scaleform_Render_FilterPrimitive_vftable_RenderQueueItem;
 	if (auiArg1)
 	{
 	Scaleform_RefCountImpl_AddRef(auiArg1);
@@ -545,8 +545,8 @@ namespace ns_Scaleform_Render_MaskBundle_ctor {
 extern const void* const Scaleform_Render_Bundle_vftable;
 extern const void* const Scaleform_Render_MaskBundle_vftable;
 extern const void* const Scaleform_RefCountImplCore_vftable;  // Scaleform::RefCountImplCore's vtable (??_7RefCountImplCore@Scaleform@@6B@)
-extern const void* const Scaleform_Render_MaskPrimitive_vftable;
-extern const void* const Scaleform_Render_MaskPrimitive_vftable_2;
+extern const void* const Scaleform_Render_MaskPrimitive_vftable_RefCountBase;
+extern const void* const Scaleform_Render_MaskPrimitive_vftable_RenderQueueItem;
 
 // A Scaleform object with three vtables: its primary base (reference count at +8), a RefCountImpl base at +0x38 and
 // a third interface at +0x48.
@@ -588,8 +588,8 @@ ScaleformTripleBaseObject* ScaleformTripleBaseObject::Scaleform_Render_MaskBundl
 	m_vtable = &Scaleform_Render_MaskBundle_vftable;
 	m_refCountImplVtable = &Scaleform_RefCountImplCore_vftable;
 	m_refCountImplCount = 1;
-	m_refCountImplVtable = &Scaleform_Render_MaskPrimitive_vftable;
-	m_interfaceVtable = &Scaleform_Render_MaskPrimitive_vftable_2;
+	m_refCountImplVtable = &Scaleform_Render_MaskPrimitive_vftable_RefCountBase;
+	m_interfaceVtable = &Scaleform_Render_MaskPrimitive_vftable_RenderQueueItem;
 	m_unk50 = 0;
 	m_unk58 = 0;
 	m_unk60 = 0;
@@ -648,8 +648,8 @@ PrimitiveBundle::PrimitiveBundle(TreeCacheRoot *proot, const SortKey *key, Rende
 
 // @f4 0x142398490
 namespace ns_Scaleform_Render_ProjectionMatrix3DPrimitive_ctor {
-extern void* Scaleform_Render_ProjectionMatrix3DPrimitive_vftable;
-extern void* Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_2;
+extern void* Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase;
+extern void* Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RenderQueueItem;
 
 namespace Scaleform
 {
@@ -680,8 +680,8 @@ namespace Scaleform
         // src: PC_PDB_2019 0x142398490
         ProjectionMatrix3DPrimitive::ProjectionMatrix3DPrimitive()
         {
-            *reinterpret_cast<void**>(this) = &Scaleform_Render_ProjectionMatrix3DPrimitive_vftable;
-            interfaceVtbl = &Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_2;
+            *reinterpret_cast<void**>(this) = &Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase;
+            interfaceVtbl = &Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RenderQueueItem;
             memset(ProjectionMatrix, 0, sizeof(ProjectionMatrix));
             ProjectionMatrix[0][0] = 1.0f;
             ProjectionMatrix[1][1] = 1.0f;
@@ -694,7 +694,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DPrimitive_ctor
 
 // @f4 0x142398630
-namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_MeshProvider_bool {
+namespace ns_Scaleform_Render_SortKey_ctor_MeshProvider {
 namespace Scaleform {
 namespace Render {
 
@@ -739,29 +739,29 @@ Scaleform::Render::SortKey::SortKey(Scaleform::Render::MeshProvider* fill, bool 
         (*(void (**)(Scaleform::Render::SortKeyInterface*, void*))(*(uint8_t**)Scaleform_Render_SKI_ComplexPrimitive_Instance3D + 8))(pImpl, Data);
     }
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_MeshProvider_bool
+}   // namespace ns_Scaleform_Render_SortKey_ctor_MeshProvider
 
 // @f4 0x142398680
-namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_PrimitiveFill_bool {
+namespace ns_Scaleform_Render_SortKey_ctor_PrimitiveFill {
 // src: PC_PDB_2019 0x142398680 (Scaleform::Render::SortKeyInterface, only the vtable slots used)
-struct SortKeyInterface_142398680 {
+struct LocalSortKeyInterface {
     virtual void Slot0();     // src: reasoned
     virtual void Slot1(void* data);  // src: reasoned
 };
 
-struct PrimitiveFill_142398680;
+struct LocalPrimitiveFill;
 
 // src: PC_PDB_2019 0x142398680 (Scaleform::Render::SortKey)
-struct SortKey_142398680 {
-    SortKeyInterface_142398680* pImpl;
-    PrimitiveFill_142398680* Data;
+struct LocalSortKey {
+    LocalSortKeyInterface* pImpl;
+    LocalPrimitiveFill* Data;
 };
 
-extern SortKeyInterface_142398680 Scaleform_Render_SKI_Primitive_Instance;
-extern SortKeyInterface_142398680 Scaleform_Render_SKI_Primitive_Instance3D;
+extern LocalSortKeyInterface Scaleform_Render_SKI_Primitive_Instance;
+extern LocalSortKeyInterface Scaleform_Render_SKI_Primitive_Instance3D;
 
 // src: PC_PDB_2019 0x142398680 (SortKey::SortKey(PrimitiveFill* fill, bool is3D))
-SortKey_142398680* Scaleform_Render_SortKey_ctor_Scaleform_Render_PrimitiveFill_bool(SortKey_142398680* self, PrimitiveFill_142398680* fill, bool is3D) {
+LocalSortKey* Scaleform_Render_SortKey_ctor_PrimitiveFill(LocalSortKey* self, LocalPrimitiveFill* fill, bool is3D) {
     self->Data = fill;
     if (!is3D) {
         self->pImpl = &Scaleform_Render_SKI_Primitive_Instance;
@@ -772,10 +772,10 @@ SortKey_142398680* Scaleform_Render_SortKey_ctor_Scaleform_Render_PrimitiveFill_
     }
     return self;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_PrimitiveFill_bool
+}   // namespace ns_Scaleform_Render_SortKey_ctor_PrimitiveFill
 
 // @f4 0x1423986d0
-namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType {
+namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType {
 class DispatchInterface_21 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -784,7 +784,7 @@ public:
 
 extern unsigned char SortKeyMaskInterfaces[];
 
-uint64_t Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType(uint64_t arg1, uint64_t arg2)
+uint64_t Scaleform_Render_SortKey_ctor_SortKeyMaskType(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(SortKeyMaskInterfaces) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 8));
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))));
@@ -792,10 +792,10 @@ uint64_t Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType(uint64_t
     reinterpret_cast<DispatchInterface_21*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2))));
     return arg1;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyMaskType
+}   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType
 
 // @f4 0x142398700
-namespace ns_Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle {
+namespace ns_Scaleform_Render_SortKey_ctor_UserDataState {
 namespace Scaleform {
 namespace Render {
 
@@ -849,10 +849,10 @@ SortKey::SortKey(SortKeyType keyType, UserDataState::Data* data)
 
 }
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_Render_SortKey_ctor_UserDataState
 
 // @f4 0x142398760
-namespace ns_Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2 {
+namespace ns_Scaleform_Render_SortKey_ctor_Matrix3x4Ref {
 struct Target
 {
     virtual void unknown000();
@@ -868,7 +868,7 @@ struct Object
     uint64_t value;
 };
 
-Object* Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2(Object* object, int type, uint64_t value)
+Object* Scaleform_Render_SortKey_ctor_Matrix3x4Ref(Object* object, int type, uint64_t value)
 {
     if (type == 10)
     {
@@ -884,10 +884,10 @@ Object* Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2(Object* object, i
     }
     return object;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_2
+}   // namespace ns_Scaleform_Render_SortKey_ctor_Matrix3x4Ref
 
 // @f4 0x1423987c0
-namespace ns_Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3 {
+namespace ns_Scaleform_Render_SortKey_ctor_Matrix4x4Ref {
 // An error category: a singleton object with virtual functions.
 struct Category
 {
@@ -904,14 +904,14 @@ inline Category& DefaultCategory() { return Scaleform_Render_SKI_ProjectionMatri
 // A value paired with its category.
 struct CategorizedValue
 {
-    CategorizedValue* Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3(int32_t code, void* value);
+    CategorizedValue* Scaleform_Render_SortKey_ctor_Matrix4x4Ref(int32_t code, void* value);
 
     Category* category; // 0x00
     void*               value;    // 0x08
 };
 
 // Constructor: code 12 keeps the value under its own category, anything else becomes an empty default.
-CategorizedValue* CategorizedValue::Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3(int32_t code, void* value)
+CategorizedValue* CategorizedValue::Scaleform_Render_SortKey_ctor_Matrix4x4Ref(int32_t code, void* value)
 {
     if (code == 12)
     {
@@ -925,10 +925,10 @@ CategorizedValue* CategorizedValue::Scaleform_Render_SortKey_ctor_Render_Primiti
     category->Notify(NULL);
     return this;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Render_PrimitiveBundle_3
+}   // namespace ns_Scaleform_Render_SortKey_ctor_Matrix4x4Ref
 
 // @f4 0x142398820
-namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyType_Scaleform_Render_FilterSet {
+namespace ns_Scaleform_Render_SortKey_ctor_FilterSet {
 struct Target
 {
     virtual void unknown000();
@@ -944,7 +944,7 @@ struct Object
 extern Target Scaleform_Render_SKI_Filter_Start_Instance;
 extern Target Scaleform_Render_SKI_Filter_End_Instance;
 
-Object* Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyType_Scaleform_Render_FilterSet(Object* object, int mode, void* value)
+Object* Scaleform_Render_SortKey_ctor_FilterSet(Object* object, int mode, void* value)
 {
     if (mode == 8)
     {
@@ -960,10 +960,10 @@ Object* Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyType_Scaleform_Ren
     }
     return object;
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyType_Scaleform_Render_FilterSet
+}   // namespace ns_Scaleform_Render_SortKey_ctor_FilterSet
 
 // @f4 0x142398880
-namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyType_Scaleform_Render_BlendMode {
+namespace ns_Scaleform_Render_SortKey_ctor_BlendMode {
 namespace Scaleform {
 namespace Render {
 
@@ -1029,13 +1029,13 @@ SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
 
 }
 }
-}   // namespace ns_Scaleform_Render_SortKey_ctor_Scaleform_Render_SortKeyType_Scaleform_Render_BlendMode
+}   // namespace ns_Scaleform_Render_SortKey_ctor_BlendMode
 
 // @f4 0x142398a00
 namespace ns_Scaleform_Render_UserDataPrimitive_ctor {
 extern const unsigned char Scaleform_RefCountImplCore_vftable[];
-extern const unsigned char Scaleform_Render_UserDataPrimitive_vftable[];
-extern const unsigned char Scaleform_Render_UserDataPrimitive_vftable_2[];
+extern const unsigned char Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
+extern const unsigned char Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 
 void Scaleform_RefCountImpl_AddRef(void* object);
 
@@ -1056,8 +1056,8 @@ UserDataPrimitive* Scaleform_Render_UserDataPrimitive_ctor(UserDataPrimitive* se
 {
     self->vftable = Scaleform_RefCountImplCore_vftable;
     self->refCount = 1;
-    self->vftable = Scaleform_Render_UserDataPrimitive_vftable;
-    self->interfaceVftable = Scaleform_Render_UserDataPrimitive_vftable_2;
+    self->vftable = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
+    self->interfaceVftable = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
     if (data != nullptr)
     {
         Scaleform_RefCountImpl_AddRef(data);
@@ -1071,8 +1071,8 @@ UserDataPrimitive* Scaleform_Render_UserDataPrimitive_ctor(UserDataPrimitive* se
 namespace ns_Scaleform_Render_ViewMatrix3DBundle_ctor {
 extern "C" char Scaleform_Render_Bundle_vftable[];
 extern "C" char Scaleform_Render_ViewMatrix3DBundle_vftable[];
-extern "C" char Scaleform_Render_ViewMatrix3DPrimitive_vftable[];
-extern "C" char Scaleform_Render_ViewMatrix3DPrimitive_vftable_2[];
+extern "C" char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
+extern "C" char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RenderQueueItem[];
 extern "C" char Scaleform_RefCountImplCore_vftable[];
 extern "C" void Scaleform_Render_Bundle_UpdateChain(void* bundle, void* entry);
 
@@ -1122,8 +1122,8 @@ Bundle* Scaleform_Render_ViewMatrix3DBundle_ctor(Bundle* self, MatRef* pvm)
 
     self->primVt = Scaleform_RefCountImplCore_vftable;
     self->primRef = 1;
-    self->primVt = Scaleform_Render_ViewMatrix3DPrimitive_vftable;
-    self->primIvt = Scaleform_Render_ViewMatrix3DPrimitive_vftable_2;
+    self->primVt = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
+    self->primIvt = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RenderQueueItem;
     memset(&self->view, 0, sizeof(self->view));
     self->view.M[0][0] = 1.0f;
     self->view.M[1][1] = 1.0f;
@@ -1154,9 +1154,9 @@ struct ViewMatrix3DPrimitive
 // RefCountImplCore::`vftable'  // src: PDB 1.10.155
 extern const unsigned char Scaleform_RefCountImplCore_vftable[];
 // ViewMatrix3DPrimitive::`vftable' (for RefCountBase)  // src: PDB 1.10.155
-extern const unsigned char Scaleform_Render_ViewMatrix3DPrimitive_vftable[];
+extern const unsigned char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
 // RenderQueueItem::Interface::`vftable'  // src: PDB 1.10.155
-extern const unsigned char Scaleform_Render_ViewMatrix3DPrimitive_vftable_2[];
+extern const unsigned char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RenderQueueItem[];
 
 // memset  // src: PDB 1.10.155
 void memset_2(__int64, int, int);
@@ -1166,8 +1166,8 @@ ViewMatrix3DPrimitive* Scaleform_Render_ViewMatrix3DPrimitive_ctor(ViewMatrix3DP
 {
     this_->coreVftable = (const void*)Scaleform_RefCountImplCore_vftable;
     this_->RefCount = 1;
-    this_->coreVftable = (const void*)Scaleform_Render_ViewMatrix3DPrimitive_vftable;
-    this_->interfaceVftable = (const void*)Scaleform_Render_ViewMatrix3DPrimitive_vftable_2;
+    this_->coreVftable = (const void*)Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
+    this_->interfaceVftable = (const void*)Scaleform_Render_ViewMatrix3DPrimitive_vftable_RenderQueueItem;
     memset_2((__int64)this_->ViewMatrix, 0, 0x30);
     this_->ViewMatrix[0][0] = 1.0f;
     this_->ViewMatrix[1][1] = 1.0f;
@@ -1178,7 +1178,7 @@ ViewMatrix3DPrimitive* Scaleform_Render_ViewMatrix3DPrimitive_ctor(ViewMatrix3DP
 }   // namespace ns_Scaleform_Render_ViewMatrix3DPrimitive_ctor
 
 // @f4 0x142398cc0
-namespace ns_Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle {
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 extern "C" void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void* ptr);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
@@ -1194,7 +1194,7 @@ struct Elem {
     void* unk08;
 };
 
-extern "C" void Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle(Cls* self)
+extern "C" void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(Cls* self)
 {
     Elem* cur = reinterpret_cast<Elem*>(
         reinterpret_cast<uint8_t*>(self->begin) + (self->count << 4) - 0x10);
@@ -1219,7 +1219,7 @@ extern "C" void Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle(Cls* self)
     void** vtbl = *reinterpret_cast<void***>(mgr);
     reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, data);
 }
-}   // namespace ns_Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle
 
 // @f4 0x142398e70
 namespace ns_Scaleform_Render_BlendModeBundle_dtor {
@@ -1324,16 +1324,16 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
-extern unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable[];
-extern unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_2[];
+extern unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle[];
+extern unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem[];
 void Scaleform_RefCountNTSImplCore_dtor(void*);
-void Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle(void*);
+void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(void*);
 
 void Scaleform_Render_ComplexPrimitiveBundle_dtor(Object* apArg1)
 {
-    apArg1->m0 = Scaleform_Render_ComplexPrimitiveBundle_vftable;
-    apArg1->m38 = Scaleform_Render_ComplexPrimitiveBundle_vftable_2;
-    Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle(&apArg1->m40);
+    apArg1->m0 = Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle;
+    apArg1->m38 = Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem;
+    Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(&apArg1->m40);
     apArg1->m38 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
     Scaleform_Memory_pGlobalHeap->vf12((&apArg1->m10)[0]);
@@ -1492,7 +1492,7 @@ extern const unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern const unsigned char Scaleform_Render_Bundle_vftable[]; // MaskBundle vftable
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;      // pGlobalHeap
 
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_4(void* p);
+void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(void* p);
 void Scaleform_RefCountImplCore_dtor(void* p);
 void Scaleform_RefCountNTSImplCore_dtor(void* p);
 
@@ -1510,7 +1510,7 @@ struct MaskPrimitive
 
     void destroy()
     {
-        Scaleform_ArrayDataBase_dtor_Render_Primitive_4(&maskAreasData);
+        Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&maskAreasData);
         vftable1 = (void*)Scaleform_Render_RenderQueueItem_Interface_vftable;
         Scaleform_RefCountImplCore_dtor(this);
     }
@@ -1551,13 +1551,13 @@ struct Object
 	void** pVtable10;
 	Member18 k18;
 };
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_4(void* apThis);
+void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(void* apThis);
 extern void* Scaleform_Render_RenderQueueItem_Interface_vftable[];
 void Scaleform_RefCountImplCore_dtor(Object* apThis);
 
 void Scaleform_Render_MaskPrimitive_dtor(Object* apThis)
 {
-	Scaleform_ArrayDataBase_dtor_Render_Primitive_4(&apThis->k18);
+	Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&apThis->k18);
 	apThis->pVtable10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
 }
@@ -1658,7 +1658,7 @@ struct Object3
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
-extern unsigned char Scaleform_Render_ProjectionMatrix3DPrimitive_vftable[];
+extern unsigned char Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 void Scaleform_RefCountImplCore_dtor(Object2*);
 void Scaleform_RefCountNTSImplCore_dtor(void*);
@@ -1666,7 +1666,7 @@ void Scaleform_RefCountNTSImplCore_dtor(void*);
 void Scaleform_Render_ProjectionMatrix3DBundle_dtor(ProjectionMatrix3DBundle* apThis)
 {
     Object2* sub = (Object2*)&apThis->m40;
-    sub->m0 = Scaleform_Render_ProjectionMatrix3DPrimitive_vftable;
+    sub->m0 = Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase;
     sub->m10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub);
     apThis->m0 = Scaleform_Render_Bundle_vftable;
@@ -1687,16 +1687,16 @@ struct Object
 	unsigned __int64 u18;
 };
 
-extern char Scaleform_Render_UserDataPrimitive_vftable[];
-extern char Scaleform_Render_UserDataPrimitive_vftable_2[];
+extern char Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
+extern char Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_RefCountImplCore_dtor(Object*);
 
 void Scaleform_Render_UserDataPrimitive_dtor(Object* apThis)
 {
-	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable;
-	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_2;
+	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
+	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
 	unsigned __int64 v0 = apThis->u18;
 	if (v0)
 	{
@@ -1709,7 +1709,7 @@ void Scaleform_Render_UserDataPrimitive_dtor(Object* apThis)
 
 // @f4 0x142399340
 namespace ns_Scaleform_Render_ViewMatrix3DBundle_dtor {
-extern const void *const Scaleform_Render_ViewMatrix3DPrimitive_vftable[];
+extern const void *const Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
 extern const void *const Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern const void *const Scaleform_Render_Bundle_vftable[];
 extern void *Scaleform_Memory_pGlobalHeap;
@@ -1720,7 +1720,7 @@ extern void Scaleform_RefCountNTSImplCore_dtor(void *object);
 void DestroyAlternateManagedDisplayNode(void *object) {
   uint8_t *data = static_cast<uint8_t *>(object);
   uint8_t *component = data + 0x40;
-  *reinterpret_cast<const void *const **>(component) = Scaleform_Render_ViewMatrix3DPrimitive_vftable;
+  *reinterpret_cast<const void *const **>(component) = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
   *reinterpret_cast<const void *const **>(component + 0x10) = Scaleform_Render_RenderQueueItem_Interface_vftable;
   Scaleform_RefCountImplCore_dtor(component);
   *reinterpret_cast<const void *const **>(data) = Scaleform_Render_Bundle_vftable;
@@ -1831,7 +1831,7 @@ bool Scaleform_Render_operator_ne(const void* param_rdi, const void* param_rsi, 
 }   // namespace ns_Scaleform_Render_operator_ne
 
 // @f4 0x1423995e0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MaskPrimitive {
 class MemoryHeap
 {
 public:
@@ -1853,17 +1853,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_MaskPrimitive(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_MaskPrimitive
 
 // @f4 0x142399620
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_2 {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ProjectionMatrix3DPrimitive {
 class MemoryHeap
 {
 public:
@@ -1885,17 +1885,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_2(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_ProjectionMatrix3DPrimitive(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_2
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ProjectionMatrix3DPrimitive
 
 // @f4 0x142399660
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_3 {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_UserDataPrimitive {
 class MemoryHeap
 {
 public:
@@ -1917,17 +1917,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_3(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_UserDataPrimitive(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_3
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_UserDataPrimitive
 
 // @f4 0x1423996a0
-namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_4 {
+namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ViewMatrix3DPrimitive {
 class MemoryHeap
 {
 public:
@@ -1949,17 +1949,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_4(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBase_scalar_deleting_dtor_ViewMatrix3DPrimitive(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_Render_PrimitiveBundle_4
+}   // namespace ns_Scaleform_RefCountBase_scalar_deleting_dtor_ViewMatrix3DPrimitive
 
 // @f4 0x1423996e0
-namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Render_PrimitiveBundle {
+namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Bundle {
 class MemoryHeap
 {
 public:
@@ -1981,17 +1981,17 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Render_PrimitiveBundle(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Bundle(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_RefCountBaseNTS_scalar_deleting_dtor_Bundle
 
 // @f4 0x142399720
-namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_PrimitiveBundle {
+namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_67 {
 class MemoryHeap
 {
 public:
@@ -2013,14 +2013,14 @@ public:
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountNTSImplCore_dtor(void* apThis);
 
-void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_PrimitiveBundle(void* apThis, unsigned int auiFlags)
+void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_67(void* apThis, unsigned int auiFlags)
 {
 	Scaleform_RefCountNTSImplCore_dtor(apThis);
 	if (auiFlags & 1)
 		Scaleform_Memory_pGlobalHeap->Deallocate(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountNTSImpl_67
 
 // @f4 0x142399760
 namespace ns_Scaleform_Render_BlendModeBundle_scalar_deleting_dtor {
@@ -2110,12 +2110,12 @@ uint64_t * Scaleform_Render_Bundle_scalar_deleting_dtor(uint64_t *argument1,uint
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_scalar_deleting_dtor {
 extern const unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[]; // RenderQueueItem::Interface vftable
 extern const unsigned char Scaleform_Render_Bundle_vftable[]; // Bundle vftable
-extern const unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable[]; // ComplexPrimitiveBundle vftable (Bundle base)
-extern const unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_2[]; // ComplexPrimitiveBundle vftable (Interface base)
+extern const unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle[]; // ComplexPrimitiveBundle vftable (Bundle base)
+extern const unsigned char Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem[]; // ComplexPrimitiveBundle vftable (Interface base)
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;      // Scaleform::Memory::pGlobalHeap
 
 void Scaleform_RefCountNTSImplCore_dtor(void* self);      // Scaleform::RefCountNTSImplCore::~RefCountNTSImplCore  // src: PDB 1.10.155
-void Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle(void* instances); // Scaleform::ArrayDataBase<InstanceEntry>::~ArrayDataBase  // src: PDB 1.10.155
+void Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(void* instances); // Scaleform::ArrayDataBase<InstanceEntry>::~ArrayDataBase  // src: PDB 1.10.155
 
 struct GlobalHeap
 {
@@ -2144,9 +2144,9 @@ struct ComplexPrimitiveBundle
 // Scaleform::Render::ComplexPrimitiveBundle::`scalar deleting destructor'  // src: PC_PDB_2019 0x142399860
 ComplexPrimitiveBundle* ComplexPrimitiveBundle::Scaleform_Render_ComplexPrimitiveBundle_scalar_deleting_dtor(int flags)
 {
-    vftable = (void*)Scaleform_Render_ComplexPrimitiveBundle_vftable;
-    interfaceVftable = (void*)Scaleform_Render_ComplexPrimitiveBundle_vftable_2;
-    Scaleform_ArrayDataBase_dtor_Render_PrimitiveBundle(&instances);
+    vftable = (void*)Scaleform_Render_ComplexPrimitiveBundle_vftable_Bundle;
+    interfaceVftable = (void*)Scaleform_Render_ComplexPrimitiveBundle_vftable_RenderQueueItem;
+    Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(&instances);
     interfaceVftable = (void*)Scaleform_Render_RenderQueueItem_Interface_vftable;
     vftable = (void*)Scaleform_Render_Bundle_vftable;
     GlobalHeap* heap = (GlobalHeap*)Scaleform_Memory_pGlobalHeap;
@@ -2240,7 +2240,7 @@ ResourceOwner* ResourceOwner::Scaleform_Render_FilterPrimitive_scalar_deleting_d
 
 // @f4 0x142399a10
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_scalar_deleting_dtor {
-uint64_t operator_delete_void(uint64_t);
+uint64_t operator_delete_BGSAIWorldLocation(uint64_t);
 uint64_t Scaleform_Render_MatrixPoolImpl_DataHeader_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
@@ -2258,7 +2258,7 @@ uint64_t Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry_scalar_deleting_d
         Scaleform_Render_MatrixPoolImpl_DataHeader_Release(value441);
     }
     if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
-        operator_delete_void(arg1);
+        operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
 }
@@ -2311,12 +2311,12 @@ extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 void Scaleform_RefCountImplCore_dtor(Object2*);
 void Scaleform_RefCountNTSImplCore_dtor(void*);
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_4(void*);
+void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(void*);
 
 void* Scaleform_Render_MaskBundle_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     Object2* __restrict sub = (Object2*)((uint8_t*)apArg1 + 0x38);
-    Scaleform_ArrayDataBase_dtor_Render_Primitive_4((uint8_t*)apArg1 + 0x50);
+    Scaleform_ArrayDataBase_dtor_MatrixPoolImpl((uint8_t*)apArg1 + 0x50);
     apArg1->m48 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub);
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
@@ -2368,12 +2368,12 @@ public:
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ArrayDataBase_dtor_Render_Primitive_4(void*);
+void Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(void*);
 void Scaleform_RefCountImplCore_dtor(Object*);
 
 Object* Scaleform_Render_MaskPrimitive_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
-	Scaleform_ArrayDataBase_dtor_Render_Primitive_4(&apThis->k18);
+	Scaleform_ArrayDataBase_dtor_MatrixPoolImpl(&apThis->k18);
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor(apThis);
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
@@ -2472,7 +2472,7 @@ struct Object3
 
 extern Object3* Scaleform_Memory_pGlobalHeap;
 extern unsigned char Scaleform_Render_RenderQueueItem_Interface_vftable[];
-extern unsigned char Scaleform_Render_ProjectionMatrix3DPrimitive_vftable[];
+extern unsigned char Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase[];
 extern unsigned char Scaleform_Render_Bundle_vftable[];
 void Scaleform_RefCountImplCore_dtor(Object2*, int);
 void Scaleform_RefCountNTSImplCore_dtor(void*);
@@ -2480,7 +2480,7 @@ void Scaleform_RefCountNTSImplCore_dtor(void*);
 void* Scaleform_Render_ProjectionMatrix3DBundle_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     Object2* sub = (Object2*)&apArg1->m40;
-    sub->m0 = Scaleform_Render_ProjectionMatrix3DPrimitive_vftable;
+    sub->m0 = Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase;
     sub->m10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(sub, apArg2);
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
@@ -2497,7 +2497,7 @@ void* Scaleform_Render_ProjectionMatrix3DBundle_scalar_deleting_dtor(Object* apA
 // @f4 0x142399c10
 namespace ns_Scaleform_Render_ProjectionMatrix3DPrimitive_scalar_deleting_dtor {
 // Dispatch tables installed by this function on the two levels of the object.
-extern "C" void* Scaleform_Render_ProjectionMatrix3DPrimitive_vftable[];
+extern "C" void* Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase[];
 extern "C" void* Scaleform_Render_RenderQueueItem_Interface_vftable[];
 
 // The Scaleform ref-count base constructor: installs its own vtable in the object.
@@ -2525,7 +2525,7 @@ struct Object {
 
 Object* Scaleform_Render_ProjectionMatrix3DPrimitive_scalar_deleting_dtor(Object* self, uint32_t flags)
 {
-    self->vtable = Scaleform_Render_ProjectionMatrix3DPrimitive_vftable;
+    self->vtable = Scaleform_Render_ProjectionMatrix3DPrimitive_vftable_RefCountBase;
     self->innerVtable = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1)
@@ -2755,8 +2755,8 @@ public:
 	virtual void V12(Object*);
 };
 
-extern char Scaleform_Render_UserDataPrimitive_vftable[];
-extern char Scaleform_Render_UserDataPrimitive_vftable_2[];
+extern char Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
+extern char Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(unsigned __int64);
@@ -2764,8 +2764,8 @@ void Scaleform_RefCountImplCore_dtor(Object*);
 
 Object* Scaleform_Render_UserDataPrimitive_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
-	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable;
-	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_2;
+	apThis->p0 = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
+	apThis->p10 = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
 	unsigned __int64 v0 = apThis->u18;
 	if (v0)
 	{
@@ -2805,7 +2805,7 @@ namespace Scaleform
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-extern const void* Scaleform_Render_ViewMatrix3DPrimitive_vftable[];
+extern const void* Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
 extern const void* Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern const void* Scaleform_Render_Bundle_vftable[];
 
@@ -2823,7 +2823,7 @@ struct ViewMatrix3DPrimitive
     void* unk28;
     void Destroy()
     {
-        vtable = Scaleform_Render_ViewMatrix3DPrimitive_vftable;
+        vtable = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
         vtable10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
         Scaleform_RefCountImplCore_dtor(this);
     }
@@ -2897,14 +2897,14 @@ public:
 	virtual void V12(Object*);
 };
 
-extern char Scaleform_Render_ViewMatrix3DPrimitive_vftable[];
+extern char Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase[];
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable[];
 extern Type* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor();
 
 Object* Scaleform_Render_ViewMatrix3DPrimitive_scalar_deleting_dtor(Object* apThis, unsigned int auiArg1)
 {
-	apThis->p0 = Scaleform_Render_ViewMatrix3DPrimitive_vftable;
+	apThis->p0 = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
 	apThis->p10 = Scaleform_Render_RenderQueueItem_Interface_vftable;
 	Scaleform_RefCountImplCore_dtor();
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
@@ -2985,7 +2985,7 @@ void Scaleform_Render_SortKeyInterface_RefCountImpl_AddRef(void*, void* object)
 }   // namespace ns_Scaleform_Render_SortKeyInterface_RefCountImpl_AddRef
 
 // @f4 0x14239a260
-namespace ns_Scaleform_ConstructorMov_Construct_void_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry {
+namespace ns_Scaleform_ConstructorMov_Construct_ComplexPrimitiveBundle {
 struct StringData
 {
     void* storage;
@@ -3031,20 +3031,20 @@ struct ResourceBinding
     ResourceReference resource;
 };
 
-void Scaleform_ConstructorMov_Construct_void_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry(ResourceBinding* destination, const ResourceBinding& source)
+void Scaleform_ConstructorMov_Construct_ComplexPrimitiveBundle(ResourceBinding* destination, const ResourceBinding& source)
 {
     new (destination) ResourceBinding(source);
 }
-}   // namespace ns_Scaleform_ConstructorMov_Construct_void_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry
+}   // namespace ns_Scaleform_ConstructorMov_Construct_ComplexPrimitiveBundle
 
 // @f4 0x14239a300
-namespace ns_Scaleform_ConstructorMov_Destruct_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry {
+namespace ns_Scaleform_ConstructorMov_Destruct_ComplexPrimitiveBundle {
 uint64_t Scaleform_Render_MatrixPoolImpl_DataHeader_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-uint64_t Scaleform_ConstructorMov_Destruct_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry(uint64_t arg1)
+uint64_t Scaleform_ConstructorMov_Destruct_ComplexPrimitiveBundle(uint64_t arg1)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     if (value1 == 0) {
@@ -3063,10 +3063,10 @@ uint64_t Scaleform_ConstructorMov_Destruct_Scaleform_Render_ComplexPrimitiveBund
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
     return Scaleform_Render_MatrixPoolImpl_DataHeader_Release(value4);
 }
-}   // namespace ns_Scaleform_ConstructorMov_Destruct_Scaleform_Render_ComplexPrimitiveBundle_InstanceEntry
+}   // namespace ns_Scaleform_ConstructorMov_Destruct_ComplexPrimitiveBundle
 
 // @f4 0x14239a350
-namespace ns_Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle {
+namespace ns_Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle {
 // An array of 16-byte entries destroyed from the last to the first: each entry releases its object at +8 (when
 // set) and then its shared data block at +0 unless it is the global empty block.
 struct SharedData
@@ -3093,13 +3093,13 @@ struct Entry
 	}
 };
 
-void Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle(Entry* a_entries, unsigned long long a_count)
+void Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle(Entry* a_entries, unsigned long long a_count)
 {
 	a_entries += a_count - 1;
 	for (unsigned long long i = 0; i < a_count; ++i, --a_entries)
 		a_entries->~Entry();
 }
-}   // namespace ns_Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle
 
 // @f4 0x14239a3c0
 namespace ns_Scaleform_Render_BlendModeBundle_Draw {
@@ -5135,17 +5135,17 @@ uint64_t ReadSignedIndexQword(const uint64_t* values, int32_t index) {
 }   // namespace ns_Scaleform_Render_RQCacheInterface_GetCache
 
 // @f4 0x14239aa10
-namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayDataBase_GetCapacity_ComplexPrimitiveBundle {
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     void* unk10;
 };
 
-void* Scaleform_ArrayDataBase_GetCapacity_Render_PrimitiveBundle(UnkObject* self) {
+void* Scaleform_ArrayDataBase_GetCapacity_ComplexPrimitiveBundle(UnkObject* self) {
     return self->unk10;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayDataBase_GetCapacity_ComplexPrimitiveBundle
 
 // @f4 0x14239aa20
 namespace ns_Scaleform_Render_DrawableBundle_GetHAL {
@@ -5446,20 +5446,20 @@ int Scaleform_Render_SortKeyInterface_GetRangeTransition() { return 0; }
 }   // namespace ns_Scaleform_Render_SortKeyInterface_GetRangeTransition
 
 // @f4 0x14239abc0
-namespace ns_Scaleform_ArrayBase_GetSize_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayBase_GetSize_ComplexPrimitiveBundle {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_ArrayBase_GetSize_Render_PrimitiveBundle(UnkObject* self) {
+void* Scaleform_ArrayBase_GetSize_ComplexPrimitiveBundle(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_ArrayBase_GetSize_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayBase_GetSize_ComplexPrimitiveBundle
 
 // @f4 0x14239abd0
-namespace ns_Scaleform_ArrayBase_InsertAt_Render_PrimitiveBundle {
-extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(void* self, void* a, uint64_t count);
+namespace ns_Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle {
+extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(void* self, void* a, uint64_t count);
 extern "C" void memmove_2(void* dst, const void* src, uint64_t count);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* self);
 extern "C" float Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
@@ -5474,11 +5474,11 @@ struct Elem {
     void* ref;
 };
 
-extern "C" void Scaleform_ArrayBase_InsertAt_Render_PrimitiveBundle(Cls* self, uint64_t index, Elem* src)
+extern "C" void Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(Cls* self, uint64_t index, Elem* src)
 {
     uint64_t oldSize = self->size;
     uint64_t newSize = oldSize + 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(self, self, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(self, self, newSize);
 
     if (newSize > oldSize) {
         Elem* p = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(self->data) + (oldSize << 4));
@@ -5518,7 +5518,7 @@ extern "C" void Scaleform_ArrayBase_InsertAt_Render_PrimitiveBundle(Cls* self, u
         slot->ref = src->ref;
     }
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle
 
 // @f4 0x14239ad50
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_InsertEntry {
@@ -5575,7 +5575,7 @@ struct Object
 extern void* Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle;
 void Scaleform_Render_Bundle_InsertEntry(void*, void*, void*);
 void Scaleform_RefCountImpl_AddRef(void* result);
-void Scaleform_ArrayBase_InsertAt_Render_PrimitiveBundle(uint64_t* target, void* arg, Object* pair);
+void Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(uint64_t* target, void* arg, Object* pair);
 void Scaleform_RefCountImpl_Release(void* result);
 void Scaleform_Render_MatrixPoolImpl_DataHeader_Release(void*);
 
@@ -5596,7 +5596,7 @@ void Scaleform_Render_ComplexPrimitiveBundle_InsertEntry(Source* source, void* a
         Scaleform_RefCountImpl_AddRef(result);
 
     pair.result = result;
-    Scaleform_ArrayBase_InsertAt_Render_PrimitiveBundle(&source->unk40, arg, &pair);
+    Scaleform_ArrayBase_InsertAt_ComplexPrimitiveBundle(&source->unk40, arg, &pair);
 
     if (pair.result)
         Scaleform_RefCountImpl_Release(pair.result);
@@ -5799,12 +5799,12 @@ void Scaleform_Render_BlendModeBundle_RemoveEntries(Object* object, uint64_t val
 
 // @f4 0x14239b0b0
 namespace ns_Scaleform_Render_ComplexPrimitiveBundle_RemoveEntries {
-void Scaleform_ArrayBase_RemoveMultipleAt_Render_PrimitiveBundle(unsigned __int64);
+void Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle(unsigned __int64);
 void Scaleform_Render_Bundle_RemoveEntries(unsigned __int64, unsigned __int64, unsigned __int64);
 
 void Scaleform_Render_ComplexPrimitiveBundle_RemoveEntries(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
-	Scaleform_ArrayBase_RemoveMultipleAt_Render_PrimitiveBundle(auiArg0 + 0x40);
+	Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle(auiArg0 + 0x40);
 	Scaleform_Render_Bundle_RemoveEntries(auiArg0, auiArg1, auiArg2);
 }
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_RemoveEntries
@@ -5858,30 +5858,30 @@ void Scaleform_Render_PrimitiveBundle_RemoveEntries(unsigned __int64 auiArg0, un
 }   // namespace ns_Scaleform_Render_PrimitiveBundle_RemoveEntries
 
 // @f4 0x14239b1d0
-namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle {
 typedef unsigned long long uint64_t;
 typedef long long int64_t;
 typedef unsigned long long size_t;
 
-extern void Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle(uint64_t, uint64_t);
-extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(uint64_t, uint64_t, uint64_t);
+extern void Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle(uint64_t, uint64_t);
+extern void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(uint64_t, uint64_t, uint64_t);
 extern "C" void * memmove(void *, const void *, size_t);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Render_PrimitiveBundle(int64_t *argument1,int64_t argument2,int64_t argument3)
+void Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle(int64_t *argument1,int64_t argument2,int64_t argument3)
 {
   if (argument1[1] == argument3) {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(0));
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle((uint64_t)(argument1), (uint64_t)(argument1), (uint64_t)(0));
     return;
   }
-  Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle((uint64_t)(*argument1 + argument2 * 0x10), (uint64_t)(argument3));
+  Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle((uint64_t)(*argument1 + argument2 * 0x10), (uint64_t)(argument3));
   memmove((void *)(*argument1 + argument2 * 0x10), (const void *)((argument2 + argument3) * 0x10 + *argument1), (size_t)(((argument1[1] - argument2) - argument3) * 0x10));
   argument1[1] = argument1[1] - argument3;
   return;
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_ComplexPrimitiveBundle
 
 // @f4 0x14239b270
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayDataBase_Reserve_ComplexPrimitiveBundle {
 namespace Scaleform {
 	typedef unsigned __int64 UPInt;
 
@@ -5979,10 +5979,10 @@ namespace Scaleform {
 		}
 	}
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_ComplexPrimitiveBundle
 
 // @f4 0x14239b310
-namespace ns_Scaleform_ArrayData_Resize_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayData_Resize_ComplexPrimitiveBundle {
 struct Entry
 {
     void* unknown000;
@@ -5997,12 +5997,12 @@ struct Object
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(Object* object, Object* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Render_PrimitiveBundle(Object* object, uint64_t count)
+void Scaleform_ArrayData_Resize_ComplexPrimitiveBundle(Object* object, uint64_t count)
 {
     uint64_t oldCount = object->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(object, object, count);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(object, object, count);
     if (count > oldCount)
     {
         Entry* entry = object->entries + oldCount;
@@ -6019,10 +6019,10 @@ void Scaleform_ArrayData_Resize_Render_PrimitiveBundle(Object* object, uint64_t 
         }
     }
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayData_Resize_ComplexPrimitiveBundle
 
 // @f4 0x14239b380
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle {
 // A 16-byte entry.
 struct Entry
 {
@@ -6030,15 +6030,15 @@ struct Entry
     uint64_t unk08;
 };
 
-void Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle(Entry* entries, uint64_t count); // destroys entries, last to first
+void Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle(Entry* entries, uint64_t count); // destroys entries, last to first
 
 struct Allocator;
 
 // A resizable array of 16-byte entries.
 struct Array
 {
-    void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(Allocator* allocator, uint64_t newSize);
-    void Scaleform_ArrayDataBase_Reserve_Render_PrimitiveBundle(Allocator* allocator, uint64_t capacity); // reallocates the storage
+    void Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(Allocator* allocator, uint64_t newSize);
+    void Scaleform_ArrayDataBase_Reserve_ComplexPrimitiveBundle(Allocator* allocator, uint64_t capacity); // reallocates the storage
 
     Entry* data;     // 0x00
     uint64_t         size;     // 0x08
@@ -6046,23 +6046,23 @@ struct Array
 };
 
 // Resizes the array, destroying removed entries and shrinking or growing the storage as needed.
-void Array::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle(Allocator* allocator, uint64_t newSize)
+void Array::Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle(Allocator* allocator, uint64_t newSize)
 {
     if (newSize < size)
     {
-        Scaleform_ConstructorMov_DestructArray_Render_PrimitiveBundle(data + newSize, size - newSize);
+        Scaleform_ConstructorMov_DestructArray_ComplexPrimitiveBundle(data + newSize, size - newSize);
         if (newSize < capacity >> 1)
         {
-            Scaleform_ArrayDataBase_Reserve_Render_PrimitiveBundle(allocator, newSize);
+            Scaleform_ArrayDataBase_Reserve_ComplexPrimitiveBundle(allocator, newSize);
         }
     }
     else if (newSize > capacity)
     {
-        Scaleform_ArrayDataBase_Reserve_Render_PrimitiveBundle(allocator, newSize + (newSize >> 2));
+        Scaleform_ArrayDataBase_Reserve_ComplexPrimitiveBundle(allocator, newSize + (newSize >> 2));
     }
     size = newSize;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_PrimitiveBundle
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ComplexPrimitiveBundle
 
 // @f4 0x14239b420
 namespace ns_Scaleform_Render_BundleEntry_SetBundle {

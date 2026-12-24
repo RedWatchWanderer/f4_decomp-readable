@@ -144,7 +144,7 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const float real_ff7fffff;
 template <class T> class CombatFlagsT {
 public:
@@ -156,7 +156,7 @@ class BGSWorldLocation {
 public:
     NiPoint3 Point;
     TESForm *pSpace;
-    BGSWorldLocation() : Point(NiPoint3_ZERO_2), pSpace(0) {}
+    BGSWorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
 };
 class CombatSearchLocation {
 public:
@@ -245,7 +245,7 @@ extern void CombatPath_SetSearchRadius(CombatPath *, float);
 extern bool Actor_CanUseCover(const Actor *);
 extern bool CombatGroup_FindSearchLocation(const CombatGroup *, Actor *, unsigned, CombatSearchLocation &, float, float);
 extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *, bool);
-extern void CombatBehaviorThread_Ascend_void(CombatBehaviorThread *);
+extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *);
 extern float AITimer_fTimer;
 extern const float fCombatSearchTakeCoverReactionTime_uValue_str, real_7f7fffff, fCombatSearchTakeCoverSearchDistance_uValue_str;
 extern CombatRange CombatRange_INFINITE_RANGE;
@@ -308,7 +308,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
     } else {
         CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(thread, true);
-        CombatBehaviorThread_Ascend_void(thread);
+        CombatBehaviorThread_Ascend(thread);
     }
 }
 }   // namespace ns_CombatBehaviorSearchTakeCover_Enter

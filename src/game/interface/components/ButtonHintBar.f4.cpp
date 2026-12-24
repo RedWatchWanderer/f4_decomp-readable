@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x140a01430
-namespace ns_ButtonHintBar_ctor_Scaleform_GFx_Value_char {
+namespace ns_ButtonHintBar_ctor_char {
 namespace Scaleform { namespace GFx {
 class Value
 {
@@ -101,35 +101,35 @@ ButtonHintBar::ButtonHintBar(const Scaleform::GFx::Value& arFlashObject, const c
         Invoke("onAcquiredByNativeCode", 0);
     }
 }
-}   // namespace ns_ButtonHintBar_ctor_Scaleform_GFx_Value_char
+}   // namespace ns_ButtonHintBar_ctor_char
 
 // @f4 0x140a01820
-#pragma push_macro("BSFixedStringCS_140a76cb0")
-#pragma push_macro("BSGFxFunctionBase_140a76cb0")
-#pragma push_macro("BSTFunction_140a76cb0")
-#pragma push_macro("ButtonHintBar_140a76cb0")
-#pragma push_macro("FunctionHandler_140a76cb0")
-#pragma push_macro("MemoryManager_140a76cb0")
-#pragma push_macro("Params_140a76cb0")
-#pragma push_macro("UsesBSGFXFunctionHandler_140a76cb0")
-#pragma push_macro("Value_140a76cb0")
+#pragma push_macro("LocalBSFixedStringCS")
+#pragma push_macro("LocalBSGFxFunctionBase")
+#pragma push_macro("LocalBSTFunction")
+#pragma push_macro("LocalButtonHintBar")
+#pragma push_macro("LocalFunctionHandler")
+#pragma push_macro("LocalMemoryManager")
+#pragma push_macro("LocalParams")
+#pragma push_macro("LocalUsesBSGFXFunctionHandler")
+#pragma push_macro("LocalValue")
 namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintBar {
 // addr: 0x140a01820
 // src: Fallout UsesBSGFXFunctionHandler AddFunction for ButtonHintBar (PC_PDB_2019 0x140a01820)
 
-#define MemoryManager_140a76cb0 MemoryManager
-#define Value_140a76cb0 Value
-#define Params_140a76cb0 Params
-#define FunctionHandler_140a76cb0 FunctionHandler
-#define BSFixedStringCS_140a76cb0 BSFixedStringCS
-#define BSGFxFunctionBase_140a76cb0 BSGFxFunctionBase
-#define UsesBSGFXFunctionHandler_140a76cb0 UsesBSGFXFunctionHandler
-#define ButtonHintBar_140a76cb0 ButtonHintBar
-#define BSTFunction_140a76cb0 BSTFunction
+#define LocalMemoryManager MemoryManager
+#define LocalValue Value
+#define LocalParams Params
+#define LocalFunctionHandler FunctionHandler
+#define LocalBSFixedStringCS BSFixedStringCS
+#define LocalBSGFxFunctionBase BSGFxFunctionBase
+#define LocalUsesBSGFXFunctionHandler UsesBSGFXFunctionHandler
+#define LocalButtonHintBar ButtonHintBar
+#define LocalBSTFunction BSTFunction
 
-class MemoryManager_140a76cb0
+class LocalMemoryManager
 {
-    friend class BSGFxFunctionBase_140a76cb0;
+    friend class LocalBSGFxFunctionBase;
 protected:
     static void UpdateInitState(char* aManager, unsigned int* aState);
 public:
@@ -137,22 +137,22 @@ public:
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager_140a76cb0 MemoryManager_Instance_cbuffer;
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
 
 namespace Scaleform
 {
     namespace GFx
     {
-        class Value_140a76cb0
+        class LocalValue
         {
         public:
             char pad00[0x18];
         };
 
-        class FunctionHandler_140a76cb0
+        class LocalFunctionHandler
         {
         public:
-            struct Params_140a76cb0
+            struct LocalParams
             {
                 char pad00[0x8];
             };
@@ -160,25 +160,25 @@ namespace Scaleform
     }
 }
 
-class BSFixedStringCS_140a76cb0
+class LocalBSFixedStringCS
 {
 public:
     void* pData;
 };
 
-class UsesBSGFXFunctionHandler_140a76cb0;
+class LocalUsesBSGFXFunctionHandler;
 
-class BSGFxFunctionBase_140a76cb0
+class LocalBSGFxFunctionBase
 {
 public:
-    BSGFxFunctionBase_140a76cb0(UsesBSGFXFunctionHandler_140a76cb0& arHandler, const BSFixedStringCS_140a76cb0& arName, const Scaleform::GFx::Value_140a76cb0& arValue);
-    virtual ~BSGFxFunctionBase_140a76cb0();
-    virtual void Call(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0& arParams);
+    LocalBSGFxFunctionBase(LocalUsesBSGFXFunctionHandler& arHandler, const LocalBSFixedStringCS& arName, const Scaleform::GFx::LocalValue& arValue);
+    virtual ~LocalBSGFxFunctionBase();
+    virtual void Call(const Scaleform::GFx::LocalFunctionHandler::LocalParams& arParams);
 
     static void* operator new(unsigned __int64 auiSize)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_140a76cb0::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            LocalMemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
     }
 
@@ -192,20 +192,20 @@ struct UniquePtr
     T* pPtr;
 };
 
-class UsesBSGFXFunctionHandler_140a76cb0
+class LocalUsesBSGFXFunctionHandler
 {
 public:
     template <class T>
-    void UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&), const BSFixedStringCS_140a76cb0& arFuncName);
+    void UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS& arFuncName);
 
-    void PushFunction(BSGFxFunctionBase_140a76cb0* apFunction)
+    void PushFunction(LocalBSGFxFunctionBase* apFunction)
     {
         unsigned int capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        unsigned int index = base.AddUninitialized(functor, capacity, sizeof(UniquePtr<BSGFxFunctionBase_140a76cb0>));
+        unsigned int index = base.AddUninitialized(functor, capacity, sizeof(UniquePtr<LocalBSGFxFunctionBase>));
         if (index != 0xffffffff)
         {
-            UniquePtr<BSGFxFunctionBase_140a76cb0>* pSlot = (UniquePtr<BSGFxFunctionBase_140a76cb0>*)allocator.data + index;
+            UniquePtr<LocalBSGFxFunctionBase>* pSlot = (UniquePtr<LocalBSGFxFunctionBase>*)allocator.data + index;
             if (pSlot)
                 pSlot->pPtr = apFunction;
         }
@@ -220,48 +220,48 @@ class ButtonHintBarBase
 public:
     virtual ~ButtonHintBarBase();
 
-    Scaleform::GFx::Value_140a76cb0 value;
+    Scaleform::GFx::LocalValue value;
     char pad20[0x8];
 };
 
-class ButtonHintBar_140a76cb0 : public ButtonHintBarBase, public UsesBSGFXFunctionHandler_140a76cb0
+class LocalButtonHintBar : public ButtonHintBarBase, public LocalUsesBSGFXFunctionHandler
 {
 };
 
 template <class T>
-class BSTFunction_140a76cb0 : public BSGFxFunctionBase_140a76cb0
+class LocalBSTFunction : public LocalBSGFxFunctionBase
 {
 public:
-    typedef void (T::*MemberFunc)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&);
+    typedef void (T::*MemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&);
 
-    BSTFunction_140a76cb0(T* apOwner, MemberFunc apFunc, const BSFixedStringCS_140a76cb0& arName)
-        : BSGFxFunctionBase_140a76cb0(*apOwner, arName, apOwner->value)
+    LocalBSTFunction(T* apOwner, MemberFunc apFunc, const LocalBSFixedStringCS& arName)
+        : LocalBSGFxFunctionBase(*apOwner, arName, apOwner->value)
     {
         pOwner = apOwner;
         pFunc = apFunc;
     }
-    virtual ~BSTFunction_140a76cb0();
-    virtual void Call(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0& arParams);
+    virtual ~LocalBSTFunction();
+    virtual void Call(const Scaleform::GFx::LocalFunctionHandler::LocalParams& arParams);
 
     MemberFunc pFunc;
     T* pOwner;
 };
 
 template <class T>
-void UsesBSGFXFunctionHandler_140a76cb0::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&), const BSFixedStringCS_140a76cb0& arFuncName)
+void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(T& arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS& arFuncName)
 {
-    BSGFxFunctionBase_140a76cb0* pFunction = new BSTFunction_140a76cb0<T>(&arOwner, pMemberFunc, arFuncName);
+    LocalBSGFxFunctionBase* pFunction = new LocalBSTFunction<T>(&arOwner, pMemberFunc, arFuncName);
     PushFunction(pFunction);
 }
 
-template void UsesBSGFXFunctionHandler_140a76cb0::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy<ButtonHintBar_140a76cb0>(ButtonHintBar_140a76cb0&, void (ButtonHintBar_140a76cb0::*)(const Scaleform::GFx::FunctionHandler_140a76cb0::Params_140a76cb0&), const BSFixedStringCS_140a76cb0&);
+template void LocalUsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy<LocalButtonHintBar>(LocalButtonHintBar&, void (LocalButtonHintBar::*)(const Scaleform::GFx::LocalFunctionHandler::LocalParams&), const LocalBSFixedStringCS&);
 }   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_ButtonHintBar
-#pragma pop_macro("BSFixedStringCS_140a76cb0")
-#pragma pop_macro("BSGFxFunctionBase_140a76cb0")
-#pragma pop_macro("BSTFunction_140a76cb0")
-#pragma pop_macro("ButtonHintBar_140a76cb0")
-#pragma pop_macro("FunctionHandler_140a76cb0")
-#pragma pop_macro("MemoryManager_140a76cb0")
-#pragma pop_macro("Params_140a76cb0")
-#pragma pop_macro("UsesBSGFXFunctionHandler_140a76cb0")
-#pragma pop_macro("Value_140a76cb0")
+#pragma pop_macro("LocalBSFixedStringCS")
+#pragma pop_macro("LocalBSGFxFunctionBase")
+#pragma pop_macro("LocalBSTFunction")
+#pragma pop_macro("LocalButtonHintBar")
+#pragma pop_macro("LocalFunctionHandler")
+#pragma pop_macro("LocalMemoryManager")
+#pragma pop_macro("LocalParams")
+#pragma pop_macro("LocalUsesBSGFXFunctionHandler")
+#pragma pop_macro("LocalValue")

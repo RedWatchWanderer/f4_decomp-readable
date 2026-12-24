@@ -16,7 +16,7 @@ namespace ns_NiHalfSpaceBV_HalfSpaceCapsuleFindIntersect {
 // src: Gamebryo 3.2 NiHalfSpaceBV.cpp:426, Gamebryo 2.6 NiPlane.inl:62, NiCapsuleBV.inl, NiSphereBV.h, NiSphereBV.inl
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 class NiPlane {
 public:
     NiPoint3 m_kNormal;
@@ -84,7 +84,7 @@ public:
 
 class NiSphereBV : public NiBoundingVolume {
 public:
-    NiSphereBV(float fRadius = 1.0f, const NiPoint3& kCenter = NiPoint3_ZERO_2);
+    NiSphereBV(float fRadius = 1.0f, const NiPoint3& kCenter = NiPoint3_ZERO);
     void SetRadius(float fRadius) { m_kSphere.m_fRadius = fRadius; }
     void SetCenter(const NiPoint3& kCenter) { m_kSphere.m_kCenter = kCenter; }
     NiSphere m_kSphere;

@@ -179,12 +179,12 @@ struct TextureHandle {
     TextureHandle() : pEntry(0) {}
     void* pEntry;
 };
-extern const unsigned int BSTScatterTableKernel_deadbeef_184;   // the scatter table's end-of-list sentinel
+extern const unsigned int BSTScatterTableKernel_deadbeef_BGSHeadPart;   // the scatter table's end-of-list sentinel
 // BSTHashMap<BGSHeadPart::HeadPartType, unsigned int> in the PDB (0x30 bytes): only the fields its inlined constructor
 // stores are named; the table is a sub-object with its own constructor because the listing stores the entries pointer
 // before the sentinel in the first map.
 struct HeadPartTable {
-    HeadPartTable() : uiSize(0), uiFree(0), uiGood(0), pEOL(&BSTScatterTableKernel_deadbeef_184), pEntries(0) {}
+    HeadPartTable() : uiSize(0), uiFree(0), uiGood(0), pEOL(&BSTScatterTableKernel_deadbeef_BGSHeadPart), pEntries(0) {}
     unsigned int pad08;
     unsigned int uiSize;       // 0x0c
     unsigned int uiFree;       // 0x10
@@ -273,7 +273,7 @@ extern void BSDFPrePassShader_InitChargenBoneTintTextures();
 extern void CompanionListener_EndCompanionCommandState();
 extern void ControlMap_PushInputContext(ControlMap* self, int aeNewActiveContext);
 extern bool BSScaleformManager_LoadMovie(BSScaleformManager* self, IMenu& arMenu, void* aspMovie, const char* apMenuName, const char* apMenuObjPath, int aeScaleMode, float afBackgroundAlpha);
-extern void BSGFxObject_make_unique_ptr_LooksMenu(void* arPointer, void* arParam1, const void* arParam2);
+extern void BSGFxObject_make_unique_ptr_Value_46(void* arPointer, void* arParam1, const void* arParam2);
 extern const HUDModeType& HUDMode_QLooksMenu();
 extern void SendHUDMessage_PushHudMode(const HUDModeType& arHUDMode);
 // constructors the kit classes do not declare, called on the allocated block
@@ -282,7 +282,7 @@ extern TESObjectREFR* TESObjectREFR_ctor(void* apMem);
 extern void BGSChargenUtils_Initialize(BGSChargenUtils* self, TESObjectREFR* apVendor, int aMode);
 extern void BGSChargenUtils_PreLoadAllPresetTextures(BGSChargenUtils* self);
 extern int Actor_GetSex(const Actor* self);
-extern int BSTextureDB_Request_BSTextureDB(const char* apNameText, void* aResult, bool abAllowSearch, bool abIsCubeMap, unsigned int auiLoadLevel, unsigned int auiPriority, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade);
+extern int BSTextureDB_Request_char(const char* apNameText, void* aResult, bool abAllowSearch, bool abIsCubeMap, unsigned int auiLoadLevel, unsigned int auiPriority, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade);
 extern void BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(void* arPointer, void* arParam1);
 extern void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(BSGFxShaderFXTarget* self, int aeColorType, float aBrightness);
 extern bool BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* self, void* arpNewLayer, const char* asDebugName);
@@ -291,7 +291,7 @@ extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, uns
 extern BSKeyboardDevice* BSInputDeviceManager_QGamepad(BSInputDeviceManager* self);
 extern void BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink(void* self, void* pSink);
 extern void TESForm_SetTemporary(TESForm* self);
-extern bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(IAnimationGraphManagerHolder* self, const BSFixedString& arVariable, float afValue);
+extern bool IAnimationGraphManagerHolder_SetGraphVariable_float(IAnimationGraphManagerHolder* self, const BSFixedString& arVariable, float afValue);
 extern void AIProcess_SetProcedureHeadTrackTarget(AIProcess* self, Actor* apForActor, TESObjectREFR* apRef);
 extern void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const NiPoint3& arPoint);
 // Actor::GetNPC and TESActorBase::GetSex: TESNPC is reached through a view of the one field read here
@@ -304,8 +304,8 @@ extern unsigned int LooksMenu_uiPickedRegionMask;
 extern bool LooksMenuUtils_HairHighlit;
 extern Point2 LooksMenu_CursorLocation;
 extern float LooksMenuUtils_CursorRadius;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern TESObjectREFR* LooksMenuUtils_pTarget1[2];
 extern TESObjectREFR* LooksMenuUtils_pVendor;
 extern BGSChargenUtils* LooksMenuUtils_pChargenUtils[2];
@@ -314,17 +314,17 @@ extern unsigned int LooksMenuUtils_HeadTrackYaw;
 extern unsigned int LooksMenuUtils_HeadTrackPitch;
 extern const char* sFaceRegionMaskMale_uValue_str;
 extern const char* sFaceRegionMaskFemale_uValue_str;
-extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_20;
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern float fLooksMenuDirectionRepeatRateShort_uValue_str;
 extern float fLooksMenuDirectionRepeatRateLong_uValue_str;
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;
 extern unsigned int BSGraphics_gState_uiBackBufferHeight;
-extern void* pXMarker_2;
+extern void* pXMarker;
 extern const BSFixedString strLookAtGainC;
 extern float fLooksMenuLookAtHeadOnGain_uValue_str;
 extern CameraView* Main_spWorldRoot;
-extern MenuCursorView* BSTSingletonSDMBase_pinstanceS_254;
+extern MenuCursorView* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern float fGamepadCursorSpeedLooksMenu_G_uValue_str;
 extern ImageSpaceManagerData* ImageSpaceManager_pInstance;
 extern bool TextureManagerDoDetachedDegrades;
@@ -409,12 +409,12 @@ LooksMenu::LooksMenu(const UIMessage&)
     LooksMenu_uiPickedRegionMask = 0xffffffff;
     LooksMenuUtils_HairHighlit = false;
     menuFlags |= 0x8018400;
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 1);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 2);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 3);
-    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x13);
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_52, *this, &uiMovie, "LooksMenu", "root1.LooksMenu_mc", 2, 0.0f);
-    BSGFxObject_make_unique_ptr_LooksMenu(&pBracketExtents, &menuObj, "FeaturePanel_mc.Brackets_mc.BracketExtents_mc");
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+    ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x13);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "LooksMenu", "root1.LooksMenu_mc", 2, 0.0f);
+    BSGFxObject_make_unique_ptr_Value_46(&pBracketExtents, &menuObj, "FeaturePanel_mc.Brackets_mc.BracketExtents_mc");
     shaderFXObjects.Add(pBracketExtents.get());
     SendHUDMessage_PushHudMode(HUDMode_QLooksMenu());
 
@@ -437,21 +437,21 @@ LooksMenu::LooksMenu(const UIMessage&)
     const int eSex = Actor_GetSex(LooksMenuUtils_pChargenUtils[0]->GetActor());
     if (eSex == 0) {
         if (sFaceRegionMaskMale_uValue_str)
-            BSTextureDB_Request_BSTextureDB(sFaceRegionMaskMale_uValue_str, &hFacePickMask[0], true, false, 0xff, 0, false, false, true);
+            BSTextureDB_Request_char(sFaceRegionMaskMale_uValue_str, &hFacePickMask[0], true, false, 0xff, 0, false, false, true);
     }
     if (eSex != 0 || LooksMenuUtils_pChargenUtils[1]) {
         if (sFaceRegionMaskFemale_uValue_str)
-            BSTextureDB_Request_BSTextureDB(sFaceRegionMaskFemale_uValue_str, &hFacePickMask[1], true, false, 0xff, 0, false, false, true);
+            BSTextureDB_Request_char(sFaceRegionMaskFemale_uValue_str, &hFacePickMask[1], true, false, 0xff, 0, false, false, true);
     }
     InitializeControls();
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&filterHolder, &menuObj);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder.get(), 2, 1.0f);
     shaderFXObjects.Add(filterHolder.get());
     SetUpButtonBar(*filterHolder, "ButtonHintBar_mc", HUDColorTypes_0);
-    BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &spInputLayer, "Looks Menu Input Layer");
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_20, spInputLayer->uiLayerID, 0x20, false, 2);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, spInputLayer->uiLayerID, 0x20, false, 2);
-    BSKeyboardDevice* pKeyboard = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116);
+    BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Looks Menu Input Layer");
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, 2);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, 2);
+    BSKeyboardDevice* pKeyboard = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     pKeyboard->pVirtuals->Slot07(pKeyboard, fLooksMenuDirectionRepeatRateShort_uValue_str, fLooksMenuDirectionRepeatRateLong_uValue_str, true);
     BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink(LooksMenuUtils_pChargenUtils[0], static_cast<BSTEventSink<ChargenCharacterUpdateEvent>*>(this));
     if (LooksMenuUtils_pChargenUtils[1])
@@ -467,15 +467,15 @@ LooksMenu::LooksMenu(const UIMessage&)
 
     spLookTarget = NewReference();
     TESForm_SetTemporary(spLookTarget);
-    Virtuals(spLookTarget)->SlotAA(spLookTarget, pXMarker_2);
+    Virtuals(spLookTarget)->SlotAA(spLookTarget, pXMarker);
     spMirrorTarget = NewReference();
     TESForm_SetTemporary(spMirrorTarget);
-    Virtuals(spMirrorTarget)->SlotAA(spMirrorTarget, pXMarker_2);
+    Virtuals(spMirrorTarget)->SlotAA(spMirrorTarget, pXMarker);
 
     if (LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[0]->GetActor()->pCurrentProcess) {
         IAnimationGraphManagerHolder* pHolder = AnimGraphHolder(LooksMenuUtils_pChargenUtils[0]->GetActor());
         (*reinterpret_cast<const AnimGraphVirtuals* const*>(pHolder))->GetGraphVariableImplFloat(pHolder, strLookAtGainC, fLookAtOnGain);
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(AnimGraphHolder(LooksMenuUtils_pChargenUtils[0]->GetActor()), strLookAtGainC, fLooksMenuLookAtHeadOnGain_uValue_str);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(AnimGraphHolder(LooksMenuUtils_pChargenUtils[0]->GetActor()), strLookAtGainC, fLooksMenuLookAtHeadOnGain_uValue_str);
         Actor* pActor = LooksMenuUtils_pChargenUtils[0]->GetActor();
         AIProcess_SetProcedureHeadTrackTarget(pActor->pCurrentProcess, pActor, spLookTarget);
         LooksMenuUtils_pChargenUtils[0]->GetActor()->bHeadTracking = true;
@@ -502,7 +502,7 @@ LooksMenu::LooksMenu(const UIMessage&)
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x16, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), uiFirst, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), uiSecond, true);
-    BSTSingletonSDMBase_pinstanceS_254->fValue = fGamepadCursorSpeedLooksMenu_G_uValue_str;
+    BSTSingletonSDMBase_pinstanceS_MenuCursor->fValue = fGamepadCursorSpeedLooksMenu_G_uValue_str;
     DirtyA[0] = false;
     DirtyA[1] = false;
     menuObj.SetMember("isFemale", Scaleform::GFx::Value(static_cast<unsigned int>(TESActorBase_GetSex(Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())) == 1)));
@@ -641,7 +641,7 @@ inline NiPointer<TESObjectREFR> GetSmartPointer(const ObjectRefHandle &aHandle) 
 
 class BSFixedString;
 class IAnimationGraphManagerHolder;
-extern bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(IAnimationGraphManagerHolder *self, const BSFixedString &arVariable, float afValue);
+extern bool IAnimationGraphManagerHolder_SetGraphVariable_float(IAnimationGraphManagerHolder *self, const BSFixedString &arVariable, float afValue);
 class AIProcess {
 public:
     ObjectRefHandle GetOccupiedFurniture() const;
@@ -873,25 +873,25 @@ struct TextureDBSingleton {
     TextureEntryDB DB;
 };
 } // namespace BSResource
-extern BSResource::TextureDBSingleton *BSTSingletonSDMBase_pinstanceS_23;
+extern BSResource::TextureDBSingleton *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource::EntryBase *apEntry);
 struct TextureHandle {
     BSResource::EntryBase *pEntry;
     __forceinline ~TextureHandle() {
         if (pEntry) {
             BSResource::EntryBase *preleased = pEntry;
-            BSResource::TextureDBSingleton *pdb = BSTSingletonSDMBase_pinstanceS_23;
+            BSResource::TextureDBSingleton *pdb = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(preleased))
                 pdb->DB.ReleaseQueue.Release(preleased);
         }
     }
 };
 
-extern void BSTScatterTableBase_dtor_LooksMenu(void *self);
+extern void BSTScatterTableBase_dtor_HeadPartType(void *self);
 struct HeadPartChangeMap {
     unsigned __int64 pad;
     char table[0x28];
-    __forceinline ~HeadPartChangeMap() { BSTScatterTableBase_dtor_LooksMenu(table); }
+    __forceinline ~HeadPartChangeMap() { BSTScatterTableBase_dtor_HeadPartType(table); }
 };
 
 class LooksInputRepeatHandler : public BSInputEventUser {
@@ -943,15 +943,15 @@ struct ChargenArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
-extern MenuCursor *BSTSingletonSDMBase_pinstanceS_254;
-extern void *BSTSingletonSDMBase_pinstanceS_7;
+extern MenuCursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
+extern void *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCharacter *pPlayer_2;
 extern TESNPC *PlayerSpouseMale_pForm;
 extern TESNPC *PlayerSpouseFemale_pForm;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
-extern BSIdleInputWatcher *BSTSingletonSDMBase_pinstanceS_111;
-extern ControlMap *BSTSingletonSDMBase_pinstanceS_84;
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
+extern BSIdleInputWatcher *BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
+extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern ImageSpaceManagerData *ImageSpaceManager_pInstance;
 extern bool TextureManagerDoDetachedDegrades;
 extern TESObjectREFR *LooksMenuUtils_pTarget1;
@@ -997,11 +997,11 @@ public:
 
 // src: PC_PDB_2019 0x140b3ced0
 LooksMenu::~LooksMenu() {
-    if (BSTSingletonSDMBase_pinstanceS_254)
-        MenuCursor_RestoreDefaultGamepadCursorSpeed(BSTSingletonSDMBase_pinstanceS_254);
+    if (BSTSingletonSDMBase_pinstanceS_MenuCursor)
+        MenuCursor_RestoreDefaultGamepadCursorSpeed(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     if (LooksMenuUtils_pChargenUtils[0])
         Actor_ReEquipAll(LooksMenuUtils_pChargenUtils[0]->pActor);
-    if (BSTSingletonSDMBase_pinstanceS_7) {
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager) {
         if (LooksMenuUtils_pChargenUtils[0]) {
             Actor *pactor = LooksMenuUtils_pChargenUtils[0]->pActor;
             if (pactor->pCurrentProcess)
@@ -1014,7 +1014,7 @@ LooksMenu::~LooksMenu() {
         }
     }
     if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter])
-        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_float(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor->QAnimGraphHolder(), strLookAtGainC, fLookAtOnGain);
+        IAnimationGraphManagerHolder_SetGraphVariable_float(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor->QAnimGraphHolder(), strLookAtGainC, fLookAtOnGain);
     if (spLookTarget) {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(spLookTarget->GetHandle());
         spLookTarget = static_cast<TESObjectREFR *>(0);
@@ -1095,15 +1095,15 @@ LooksMenu::~LooksMenu() {
     for (unsigned i = 0; i < 2; ++i)
         LooksMenuUtils_FaceRegionPickMask[i].Clear();
     spInputLayer.Reset();
-    if (BSTSingletonSDMBase_pinstanceS_116)
-        BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_116)->Unk08(true);
-    if (BSTSingletonSDMBase_pinstanceS_111)
-        BSIdleInputWatcher_ResetInputTime(BSTSingletonSDMBase_pinstanceS_111);
-    if (BSTSingletonSDMBase_pinstanceS_84) {
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 0x13);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 3);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 2);
-        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_84, 1);
+    if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)
+        BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Unk08(true);
+    if (BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher)
+        BSIdleInputWatcher_ResetInputTime(BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher);
+    if (BSTSingletonSDMBase_pinstanceS_ControlMap) {
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 0x13);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 3);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 2);
+        ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, 1);
     }
     if (MotionBlurActive)
         ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = true;
@@ -1113,7 +1113,7 @@ LooksMenu::~LooksMenu() {
     LooksMenuUtils_eLastType = 0;
     LooksMenuUtils_eType = 0;
     BSDFPrePassShader_FreeChargenBoneTintTextures();
-    BSTSingletonSDMBase_pinstanceS_23->DB.FlushReleaseQueue();
+    BSTSingletonSDMBase_pinstanceS_BSTextureDB->DB.FlushReleaseQueue();
 }
 }   // namespace ns_LooksMenu_dtor
 
@@ -1211,7 +1211,7 @@ public:
     void ClearModelCache();
 };
 // The face generation manager.  src: PC_PDB_2019 (BSFaceGenManager* pinstanceS)
-extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_24;
+extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 // The character being edited, which of two it is, and whether the face changed.  src: reasoned
 extern TESObjectREFR* LooksMenuUtils_pTarget1;
@@ -1258,7 +1258,7 @@ UI_MESSAGE_RESULTS LooksMenu::ProcessMessage(UIMessage& arMessage)
     }
     case kMessage_Hide:
         BSFaceGenUtils::AddBoneTint(LooksMenu_uiSelectedCharacter == 0 ? LooksMenuUtils_pTarget1 : LooksMenuUtils_pTarget2, 0x7fffffff);
-        BSTSingletonSDMBase_pinstanceS_24->ClearModelCache();
+        BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->ClearModelCache();
         EyeTrackingService_bLookAtCamera = false;
         break;
     }
@@ -1463,7 +1463,7 @@ struct HeadPartChangeEntry {
     unsigned Value;
     HeadPartChangeEntry *pNext;
 };
-extern void BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int(const BGSHeadPart::HeadPartType &, const unsigned &); // BSTScatterTableKernel::NoOpFunctor
+extern void BSTScatterTableKernel_NoOpFunctor_HeadPartType(const BGSHeadPart::HeadPartType &, const unsigned &); // BSTScatterTableKernel::NoOpFunctor
 class HeadPartChangeMap {
 public:
     struct iterator {
@@ -1503,7 +1503,7 @@ public:
             while (uicount) {
                 --uicount;
                 if (pentry->pNext) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSHeadPart_HeadPartType_u_int(pentry->Key, pentry->Value);
+                    BSTScatterTableKernel_NoOpFunctor_HeadPartType(pentry->Key, pentry->Value);
                     pentry->pNext = 0;
                 }
                 ++pentry;
@@ -1514,7 +1514,7 @@ public:
         uiGood = uiCapacity;
     }
 };
-extern void BSTHashMapBase_CopyTo_LooksMenu(const HeadPartChangeMap *self, HeadPartChangeMap &arRhs); // BSTHashMapBase::CopyTo
+extern void BSTHashMapBase_CopyTo_BGSHeadPart(const HeadPartChangeMap *self, HeadPartChangeMap &arRhs); // BSTHashMapBase::CopyTo
 
 class LooksMenuEvent {
 public:
@@ -1575,7 +1575,7 @@ extern unsigned LooksMenuUtils_uiMaskHeight[2];
 extern unsigned LooksMenuUtils_eLastType;
 extern UcharArray LooksMenuUtils_FaceRegionPickMask[2];
 extern BSFixedString DoNotInterruptSC;
-extern LooksMenuEventSource *BSTSingletonSDMBase_pinstanceS_255;
+extern LooksMenuEventSource *BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
 extern PlayerCharacter *pPlayer_2;
 extern bool EyeTrackingService_bLookAtCamera;
 extern unsigned LooksMenu_uiPickedRegionMask;
@@ -1765,7 +1765,7 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
             bchanged = true;
         }
         if (QueueHeadtracking) {
-            BSTSingletonSDMBase_pinstanceS_255->Notify(LooksMenuEvent(0xc));
+            BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper->Notify(LooksMenuEvent(0xc));
             if (spLookTarget && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]) {
                 bool dontInterrupt = false;
                 pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, dontInterrupt);
@@ -1784,7 +1784,7 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
             QueuedSave.eType = BGSChargenUtils::kUndoType_None;
             QueuedSave.uiTargetRegion = 0;
             QueuedPresetIntensityChange[0] = QueuedPresetIntensityChange[1];
-            BSTHashMapBase_CopyTo_LooksMenu(&QueuedHeadPartChange[1], QueuedHeadPartChange[0]);
+            BSTHashMapBase_CopyTo_BGSHeadPart(&QueuedHeadPartChange[1], QueuedHeadPartChange[0]);
             QueuedEyeColorChange[0] = QueuedEyeColorChange[1];
             QueuedHairColorChange[0] = QueuedHairColorChange[1];
             QueuedSkinColorChange[0] = QueuedSkinColorChange[1];
@@ -1993,7 +1993,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 {
 };
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;  // pinstanceS
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;  // pinstanceS
 extern SettingT<INISettingCollection> fLooksMenuHeadTrackPitchScale;
 extern SettingT<INISettingCollection> fLooksMenuHeadTrackYawScale;
 extern float appTimer_fDelta;
@@ -2003,7 +2003,7 @@ extern BGSChargenUtils* LooksMenuUtils_pChargenUtils[];
 extern TESObjectREFR* LooksMenuUtils_pTarget1;
 extern TESObjectREFR* LooksMenuUtils_pTarget2;
 extern BSFixedString FixedStrings_strBodyMorphOffset;
-extern const float movementScale_LooksMenu;  // movementScale
+extern const float movementScale;  // movementScale
 extern float LooksMenu_CursorLocation_y;
 extern float LooksMenu_CursorLocation;
 extern SettingT<INISettingCollection> fGamepadCursorSpeedLooksMenu_G;
@@ -2013,7 +2013,7 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
 {
     using Scaleform::GFx::Value;
 
-    UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+    UI* pUI = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (pUI->GetMenuOpen(InterfaceStrings::QMessageBoxMenu()))
         return;
 
@@ -2044,8 +2044,8 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
         apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(2);
         NiPoint2 currLoc;
         BGSChargenUtils::ConvertWeightToTriangleCoord(currLoc, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetWeight());
-        currLoc.x += appTimer_fDelta * apEvent->fXValue * movementScale_LooksMenu;
-        currLoc.y -= appTimer_fDelta * apEvent->fYValue * movementScale_LooksMenu;
+        currLoc.x += appTimer_fDelta * apEvent->fXValue * movementScale;
+        currLoc.y -= appTimer_fDelta * apEvent->fYValue * movementScale;
         float fOffset = BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord(currLoc);
         // Form type 0x41 is an actor reference.
         // Q14: the actor test written in each branch (an actor cast per chargen target); selecting the target first
@@ -2667,8 +2667,8 @@ public:
 
 extern SettingT<INISettingCollection> fLooksMenuLookAtHeadOnGain;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_39;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern BSFixedString FixedStrings_strBodyMorphOffset;
 extern bool EyeTrackingService_bLookAtCamera;
 extern TESObjectREFR* LooksMenuUtils_pTarget1;
@@ -2683,9 +2683,9 @@ extern uint32_t LooksMenu_uiSelectedCharacter;
 extern uint32_t LooksMenuUtils_eType;
 extern uint32_t LooksMenuUtils_eLastType;
 extern BSFixedString DoNotInterruptSC;
-extern BSFixedString BodyCameraRotationSC_LooksMenu;
+extern BSFixedString BodyCameraRotationSC;
 extern BSFixedString strLookAtGainC;
-extern LooksMenuEventHelper* BSTSingletonSDMBase_pinstanceS_255;
+extern LooksMenuEventHelper* BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
 extern Actor* pPlayer_2;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
@@ -2707,7 +2707,7 @@ public:
     Scaleform::GFx::Value& rList;
 };
 
-__declspec(noalias) void lambda_67582782_operator_call(const AddListEntryFunctor* apSelf, const char* apText, bool aApplied);
+__declspec(noalias) void LooksMenu_lambda_67582782_operator_call(const AddListEntryFunctor* apSelf, const char* apText, bool aApplied);
 
 // src: PC_PDB_2019 0x140b3f2c0
 void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
@@ -2722,7 +2722,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         if (!faceGenLoadPending && !bdoNotInterrupt) {
             void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ExitConfirmCallback));
             LooksMenuUtils::ExitConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ExitConfirmCallback() : nullptr;
-            BSTSingletonSDMBase_pinstanceS_39->Create("", "$Confirm character", pCallback, static_cast<WARNING_TYPES>(0x1A), "$OK", "$CANCEL", nullptr, nullptr, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm character", pCallback, static_cast<WARNING_TYPES>(0x1A), "$OK", "$CANCEL", nullptr, nullptr, false);
             aParams.pRetVal->SetBoolean(true);
         } else {
             aParams.pRetVal->SetBoolean(false);
@@ -2806,7 +2806,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 if (dirty.GetBool()) {
                     void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ChangePresetConfirmCallback));
                     LooksMenuUtils::ChangePresetConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ChangePresetConfirmCallback(*this, newPreset) : nullptr;
-                    BSTSingletonSDMBase_pinstanceS_39->Create("", "$Confirm change preset", pCallback, static_cast<WARNING_TYPES>(0x1A), "$OK", "$CANCEL", nullptr, nullptr, false);
+                    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm change preset", pCallback, static_cast<WARNING_TYPES>(0x1A), "$OK", "$CANCEL", nullptr, nullptr, false);
                 } else {
                     CommitCharacterPresetChange(newPreset);
                 }
@@ -2905,7 +2905,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         break;
     }
     case 10: {
-        BSTSingletonSDMBase_pinstanceS_255->SendEvent(LooksMenuEvent::kStartBodyEdit);
+        BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper->SendEvent(LooksMenuEvent::kStartBodyEdit);
         if (LooksMenuUtils_EditMode == 0) {
             if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter] != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
                 LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess->ClearProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor(), true);
@@ -2916,7 +2916,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         LooksMenuUtils_HeadTrackYaw = 0.0f;
         LooksMenuUtils_HeadTrackPitch = 0.0f;
         UpdateLookTarget();
-        LooksMenuUtils_pTarget1->AsActor()->AnimGraphHolder.SetGraphVariable(BodyCameraRotationSC_LooksMenu, 0.5f);
+        LooksMenuUtils_pTarget1->AsActor()->AnimGraphHolder.SetGraphVariable(BodyCameraRotationSC, 0.5f);
         bool bdontInterrupt = false;
         pPlayer_2->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
         TESIdleForm* pIdle = nullptr;
@@ -2945,7 +2945,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         break;
     }
     case 11: {
-        BSTSingletonSDMBase_pinstanceS_255->SendEvent(LooksMenuEvent::kEndBodyEdit);
+        BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper->SendEvent(LooksMenuEvent::kEndBodyEdit);
         if (LooksMenuUtils_EditMode == 0) {
             QueueHeadtracking = true;
         }
@@ -3051,8 +3051,8 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         break;
     }
     case 21: {
-        if (BSTSingletonSDMBase_pinstanceS_255 != nullptr) {
-            BSTSingletonSDMBase_pinstanceS_255->SendEvent(static_cast<LooksMenuEvent::EventType>(aParams.pArgs[0].GetInt()));
+        if (BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper != nullptr) {
+            BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper->SendEvent(static_cast<LooksMenuEvent::EventType>(aParams.pArgs[0].GetInt()));
         }
         break;
     }
@@ -3190,7 +3190,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             selectedIndex = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(BGSHeadPart::kHair);
             for (uint32_t i = 0; i < count; ++i) {
                 BGSHeadPart* pPart = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPart(BGSHeadPart::kHair, i);
-                lambda_67582782_operator_call(&addListEntry, pPart->GetFullName(), i == selectedIndex);
+                LooksMenu_lambda_67582782_operator_call(&addListEntry, pPart->GetFullName(), i == selectedIndex);
             }
             break;
         }
@@ -3199,7 +3199,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             selectedIndex = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHairColorIndex();
             for (uint32_t i = 0; i < count; ++i) {
                 BGSColorForm* pColor = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHairColor(i);
-                lambda_67582782_operator_call(&addListEntry, pColor->GetFullName(), i == selectedIndex);
+                LooksMenu_lambda_67582782_operator_call(&addListEntry, pColor->GetFullName(), i == selectedIndex);
             }
             break;
         }
@@ -3209,7 +3209,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             for (uint32_t i = 0; i < count; ++i) {
                 BGSHeadPart* pPart = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPart(BGSHeadPart::kFacialHair, i);
                 const char* pName = pPart ? pPart->GetFullName() : "$None";
-                lambda_67582782_operator_call(&addListEntry, pName, i == selectedIndex);
+                LooksMenu_lambda_67582782_operator_call(&addListEntry, pName, i == selectedIndex);
             }
             break;
         }
@@ -3218,7 +3218,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             selectedIndex = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(BGSHeadPart::kEyes);
             for (uint32_t i = 0; i < count; ++i) {
                 BGSHeadPart* pPart = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPart(BGSHeadPart::kEyes, i);
-                lambda_67582782_operator_call(&addListEntry, pPart->GetFullName(), i == selectedIndex);
+                LooksMenu_lambda_67582782_operator_call(&addListEntry, pPart->GetFullName(), i == selectedIndex);
             }
             break;
         }
@@ -3227,13 +3227,13 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             if (groupIdx == 0xFFFFFFFFu) {
                 uint32_t count = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraGroupCount();
                 for (uint32_t i = 0; i < count; ++i) {
-                    lambda_67582782_operator_call(&addListEntry, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraGroupName(i), false);
+                    LooksMenu_lambda_67582782_operator_call(&addListEntry, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraGroupName(i), false);
                 }
             } else {
                 uint32_t count = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraCount(groupIdx);
                 for (uint32_t i = 0; i < count; ++i) {
                     bool applied = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraIntensity(groupIdx, i, false) > 0.0f;
-                    lambda_67582782_operator_call(&addListEntry, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraName(groupIdx, i), applied);
+                    LooksMenu_lambda_67582782_operator_call(&addListEntry, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFaceExtraName(groupIdx, i), applied);
                 }
             }
             break;
@@ -3244,7 +3244,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             for (uint32_t i = 0; i < count; ++i) {
                 BGSColorForm* pColor = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetSkinToneColor(i);
                 bool applied = (i == selectedIndex);
-                lambda_67582782_operator_call(&addListEntry, pColor->GetFullName(), applied);
+                LooksMenu_lambda_67582782_operator_call(&addListEntry, pColor->GetFullName(), applied);
             }
             break;
         }
@@ -3256,7 +3256,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacialMorphPresetValue(regionID, selectedIndex);
                     for (uint32_t i = 0; i < count; ++i) {
                         const char* pName = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacialMorphPresetName(regionID, i);
-                        lambda_67582782_operator_call(&addListEntry, pName ? pName : "$Default", i == selectedIndex);
+                        LooksMenu_lambda_67582782_operator_call(&addListEntry, pName ? pName : "$Default", i == selectedIndex);
                     }
                 } else {
                     uint32_t groupIdx = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationGroupIndexFromBoneRegion(regionID);
@@ -3270,7 +3270,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                                 }
                             }
                             bool applied = (i == selectedIndex);
-                            lambda_67582782_operator_call(&addListEntry, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationEntryName(groupIdx, i), applied);
+                            LooksMenu_lambda_67582782_operator_call(&addListEntry, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacePartCustomizationEntryName(groupIdx, i), applied);
                         }
                     }
                 }
@@ -3291,7 +3291,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         LooksMenuUtils_eLastType = 0;
         uiLastRegionID = 0xFFFFFFFFu;
         TaskQueueInterface_pInstance->QueueLooksMenuPick();
-        BSTSingletonSDMBase_pinstanceS_26->TutorialSource.Notify(TutorialEvent(BSFixedString("LooksMenuFaceModeEntered"), nullptr));
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->TutorialSource.Notify(TutorialEvent(BSFixedString("LooksMenuFaceModeEntered"), nullptr));
         break;
     }
     case 38: {

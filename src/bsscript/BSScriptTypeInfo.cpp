@@ -10,7 +10,7 @@
 #include "MemoryManager.h"
 
 // @f4 0x1426fcb40
-namespace ns_BSScript_TypeInfo_ctor_BSScriptTypeInfo {
+namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo {
 // src: PC_PDB_2019 0x1426fcb40
 // BSScript::TypeInfo::TypeInfo(const BSTSmartPointer<ObjectTypeInfo>&, bool): stores the object type
 // pointer (tagged with the array bit) or, without a type, the raw object / object-array type code.
@@ -43,12 +43,12 @@ namespace BSScript
 			uintptr_t uiRawValue;
 		};
 
-		TypeInfo* BSScript_TypeInfo_ctor_BSScriptTypeInfo(const BSTSmartPointer<ObjectTypeInfo>& arObjTypeInfo, bool abIsArray);
+		TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const BSTSmartPointer<ObjectTypeInfo>& arObjTypeInfo, bool abIsArray);
 
 		Data kData;
 	};
 
-	TypeInfo* TypeInfo::BSScript_TypeInfo_ctor_BSScriptTypeInfo(const BSTSmartPointer<ObjectTypeInfo>& arObjTypeInfo, bool abIsArray)
+	TypeInfo* TypeInfo::BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const BSTSmartPointer<ObjectTypeInfo>& arObjTypeInfo, bool abIsArray)
 	{
 		if (arObjTypeInfo.get())
 		{
@@ -66,11 +66,11 @@ namespace BSScript
 		return this;
 	}
 }
-}   // namespace ns_BSScript_TypeInfo_ctor_BSScriptTypeInfo
+}   // namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo
 
 // @f4 0x1426fcb80
-namespace ns_BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool {
-uint64_t BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo {
+uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg2 == 0)) {
         if (!(static_cast<uint8_t>(arg3) == 0)) {
@@ -83,13 +83,13 @@ uint64_t BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(uint64_t arg1, uint
     *reinterpret_cast<uint32_t*>(arg1) = (static_cast<uint8_t>(arg3) != 0) ? 11 : 1;
     return arg1;
 }
-}   // namespace ns_BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool
+}   // namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo
 
 // @f4 0x1426fcbc0
-namespace ns_BSScript_TypeInfo_ctor_BSScriptTypeInfo_2 {
+namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo {
 // Sets a tag/handle: bit 0 of an existing non-zero handle is set when asked,
 // otherwise a small default code is stored. Returns the destination.
-uint64_t* BSScript_TypeInfo_ctor_BSScriptTypeInfo_2(uint64_t* out, uint64_t* handle, bool setBit)
+uint64_t* BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo(uint64_t* out, uint64_t* handle, bool setBit)
 {
     if (*handle) {
         uint64_t value = *handle;
@@ -107,11 +107,11 @@ uint64_t* BSScript_TypeInfo_ctor_BSScriptTypeInfo_2(uint64_t* out, uint64_t* han
     }
     return out;
 }
-}   // namespace ns_BSScript_TypeInfo_ctor_BSScriptTypeInfo_2
+}   // namespace ns_BSScript_TypeInfo_ctor_BSTSmartPointer_StructTypeInfo
 
 // @f4 0x1426fcc00
-namespace ns_BSScript_TypeInfo_ctor_BSScript_StructTypeInfo_bool {
-uint64_t BSScript_TypeInfo_ctor_BSScript_StructTypeInfo_bool(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo {
+uint64_t BSScript_TypeInfo_ctor_StructTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     if (!(arg2 == 0)) {
         if (!(static_cast<uint8_t>(arg3) == 0)) {
@@ -124,7 +124,7 @@ uint64_t BSScript_TypeInfo_ctor_BSScript_StructTypeInfo_bool(uint64_t arg1, uint
     *reinterpret_cast<uint32_t*>(arg1) = (static_cast<uint8_t>(arg3) != 0) ? 0x11 : 7;
     return arg1;
 }
-}   // namespace ns_BSScript_TypeInfo_ctor_BSScript_StructTypeInfo_bool
+}   // namespace ns_BSScript_TypeInfo_ctor_StructTypeInfo
 
 // @f4 0x1426fcc40
 namespace ns_BSScript_TypeInfo_GetObjectTypeInfo {
@@ -429,7 +429,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptTypeInfo()
 
 // @f4 0x142b47930
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -437,7 +437,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptTypeInfo, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptTypeInfo
@@ -476,7 +476,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptTypeInfo()
 
 // @f4 0x142b479c0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptTypeInfo[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -484,7 +484,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo();
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptTypeInfo, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptTypeInfo, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptTypeInfo

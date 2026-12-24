@@ -365,7 +365,7 @@ public:
     bool evaluateExpression(const hkbContext& context, int expressionIndex, hkReal& result) const;
 };
 
-extern const unsigned char NUMARGS_hkbCompiledExpressionSet[44];
+extern const unsigned char NUMARGS[44];
 
 static __forceinline hkReal getWordAsReal(const hkbVariableValueSet* valueSet, int internalIdx, hkbVariableInfo::VariableType type)
 {
@@ -456,7 +456,7 @@ bool hkbCompiledExpressionSet::evaluateExpression(const hkbContext& context, int
         if (t.m_type == Token::TOKEN_TYPE_OPERATOR)
         {
             hkReal res = 0.0f;
-            if (NUMARGS_hkbCompiledExpressionSet[t.m_operator] == 5)
+            if (NUMARGS[t.m_operator] == 5)
             {
                 hkReal arg4 = stack.back(); stack.popBack();
                 hkReal arg3 = stack.back(); stack.popBack();
@@ -466,7 +466,7 @@ bool hkbCompiledExpressionSet::evaluateExpression(const hkbContext& context, int
 
 if (t.m_operator == Token::OP_CLERP) { res = doClerp(arg0, arg1, arg2, arg3, arg4); }
             }
-            else if (NUMARGS_hkbCompiledExpressionSet[t.m_operator] == 3)
+            else if (NUMARGS[t.m_operator] == 3)
             {
                 hkReal arg2 = stack.back(); stack.popBack();
                 hkReal arg1 = stack.back(); stack.popBack();
@@ -487,7 +487,7 @@ if (t.m_operator == Token::OP_CLERP) { res = doClerp(arg0, arg1, arg2, arg3, arg
                         break;
                 }
             }
-            else if (NUMARGS_hkbCompiledExpressionSet[t.m_operator] == 2)
+            else if (NUMARGS[t.m_operator] == 2)
             {
                 hkReal arg1 = stack.back(); stack.popBack();
                 hkReal arg0 = stack.back(); stack.popBack();
@@ -555,7 +555,7 @@ if (t.m_operator == Token::OP_CLERP) { res = doClerp(arg0, arg1, arg2, arg3, arg
                         break;
                 }
             }
-            else if (NUMARGS_hkbCompiledExpressionSet[t.m_operator] == 1)
+            else if (NUMARGS[t.m_operator] == 1)
             {
                 hkReal arg0 = stack.back(); stack.popBack();
 

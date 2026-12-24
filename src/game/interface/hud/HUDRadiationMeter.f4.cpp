@@ -29,7 +29,7 @@ inline GFxValue::~GFxValue() throw() {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
 }
 
-GFxValue* BSGFxObject_GetMember_char(GFxValue*, GFxValue&, const char*) throw();
+GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
 
 class __declspec(novtable) BSGFxDisplayObject {
 public:
@@ -47,28 +47,28 @@ public:
     virtual void ProcessEvent() = 0;
 };
 
-class BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_;
+class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
 
 struct DisplayChildren {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase entries;
 
-    void Add(BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_* display) {
+    void Add(BSGFxShaderFXTarget_ctor_Scaleform_Value_* display) {
         const uint32_t capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocate(&allocator);
         const uint32_t index = entries.AddUninitialized(allocate, capacity, sizeof(display));
-        BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_** data =
-            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_**>(allocator.data);
-        BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_** slot = data + index;
+        BSGFxShaderFXTarget_ctor_Scaleform_Value_** data =
+            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_Value_**>(allocator.data);
+        BSGFxShaderFXTarget_ctor_Scaleform_Value_** slot = data + index;
         if (slot)
             *slot = display;
     }
 };
 
-class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_
+class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_Value_
     : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_(const GFxValue&) throw();
+    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue&) throw();
 
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
@@ -79,7 +79,7 @@ protected:
     void* effectOwner;
 };
 
-typedef BSGFxShaderFXTarget_ctor_Scaleform_GFx_Value_ DisplayTarget;
+typedef BSGFxShaderFXTarget_ctor_Scaleform_Value_ DisplayTarget;
 
 class HUDMeterBase;
 
@@ -112,7 +112,7 @@ struct BSTValueEventSink {
 class HUDRadiationMeter;
 void HUDComponentBase_SetDisplayWarningColor(HUDRadiationMeter*, bool);
 void BSGFxDisplayObject_SetText(DisplayTarget*, const char*);
-extern const char string_27[], string_597[], string_598[], string_599[], string_600[];
+extern const char str_empty_11[], str_RadsNumber_tf[], str_RADS_tf[], str_RadsIcon_mc[], str_RADS[];
 
 class HUDRadiationMeter : public HUDMeterBase { // src: named vtables
 public:
@@ -133,16 +133,16 @@ private:
 
 HUDRadiationMeter::HUDRadiationMeter(const GFxValue& parent, void* flags)
     : HUDMeterBase(parent, flags),
-      radiationValue(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_597)),
-      radiationLabel(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_598)),
-      radiationIcon(*BSGFxObject_GetMember_char(&value, GFxValue().Storage(), string_599)),
+      radiationValue(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RadsNumber_tf)),
+      radiationLabel(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RADS_tf)),
+      radiationIcon(*BSGFxObject_GetMember(&value, GFxValue().Storage(), str_RadsIcon_mc)),
       currentValue(0), displayState(0) {
     HUDComponentBase_SetDisplayWarningColor(this, true);
     children.Add(&radiationValue);
     children.Add(&radiationLabel);
     children.Add(&radiationIcon);
-    BSGFxDisplayObject_SetText(&radiationLabel, string_600);
-    BSGFxDisplayObject_SetText(&radiationValue, string_27);
+    BSGFxDisplayObject_SetText(&radiationLabel, str_RADS);
+    BSGFxDisplayObject_SetText(&radiationValue, str_empty_11);
 }
 }   // namespace ns_HUDRadiationMeter_ctor
 
@@ -258,7 +258,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>* BSTSingletonSDMBase_pinstanceS_231;
+extern BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -300,7 +300,7 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_231 = static_cast<BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>*>(this);
+    BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = static_cast<BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>*>(this);
 }
 
 // src: RTTI (vtable)
@@ -310,7 +310,7 @@ BSTGlobalEvent::EventSource<CurrentRadsDisplayMagnitude>::EventSource(void* mana
 }   // namespace ns_BSTGlobalEvent_EventSource_CurrentRadsDisplayMagnitude_ctor
 
 // @f4 0x140aa8400
-namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRadiationMeter {
+namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude {
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(void* manager, void* source);
@@ -335,7 +335,7 @@ struct EventSourceSingleton {
     uint8_t unk08;
 };
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >* BSTSingletonSDMBase_pinstanceS_230;
+extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 
 struct EventSinkArray {
     EventSinkArray() {
@@ -377,14 +377,14 @@ namespace BSTGlobalEvent {
 }
 
 inline EventSourceSingleton::EventSourceSingleton() {
-    BSTSingletonSDMBase_pinstanceS_230 = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >*>(this);
+    BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = static_cast<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >*>(this);
 }
 
 // src: RTTI (vtable)
 BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >::EventSource(void* manager) {
     BSTEventSource_BSTGlobalEvent_KillSDMEvent_RegisterSink(manager, this);
 }
-}   // namespace ns_BSTGlobalEvent_EventSource_ctor_HUDRadiationMeter
+}   // namespace ns_BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude
 
 // @f4 0x142a80ee0
 namespace ns_init_uRadCounterFadeInDurationMS {

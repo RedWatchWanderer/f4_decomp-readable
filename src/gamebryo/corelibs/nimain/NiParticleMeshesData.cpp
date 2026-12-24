@@ -10,6 +10,7 @@
 #include <emmintrin.h>
 #include <new>
 #include <string.h>
+#include <xmmintrin.h>
 
 // @f4 0x141bd3ac0
 namespace ns_NiParticleMeshesData_LoadBinary {
@@ -694,3 +695,18 @@ const NiRTTI* NiParticleMeshesData::GetRTTI() const
     return &NiParticleMeshesData_ms_RTTI;
 }
 }   // namespace ns_NiParticleMeshesData_GetRTTI
+
+// @f4 0x142aeffe0
+namespace ns_init_NiParticleMeshesData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiParticleMeshesData_ms_RTTI;
+extern TypeInfo NiParticlesData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiParticleMeshesData type by name.  src: STRING "NiParticleMeshesData"
+void init_NiParticleMeshesData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiParticleMeshesData_ms_RTTI, "NiParticleMeshesData", &NiParticlesData_ms_RTTI);
+}
+}   // namespace ns_init_NiParticleMeshesData_ms_RTTI

@@ -32,30 +32,30 @@ uint8_t* InitializeFields0And4And20And28And30And38And48And50And58And60And70And78
 }   // namespace ns_Scaleform_Render_RectPacker_ctor
 
 // @f4 0x142451310
-namespace ns_Scaleform_ArrayPagedBase_operator_index_Render_RectPacker {
-struct Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_Item
+namespace ns_Scaleform_ArrayPagedBase_operator_index_NodeType {
+struct Scaleform_ArrayPagedBase_operator_index_NodeType_Item
 {
     uint8_t data[0x1c];
 };
 
 // Reasoned: a paged array (256 items per page, page table at 0x20); item i.
-struct Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_Array
+struct Scaleform_ArrayPagedBase_operator_index_NodeType_Array
 {
-    Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_Item* Scaleform_ArrayPagedBase_operator_index_Render_RectPacker(uint64_t index);
+    Scaleform_ArrayPagedBase_operator_index_NodeType_Item* Scaleform_ArrayPagedBase_operator_index_NodeType(uint64_t index);
 
     uint8_t               unk00[0x20];
-    Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_Item** pages; // 0x20
+    Scaleform_ArrayPagedBase_operator_index_NodeType_Item** pages; // 0x20
 };
 
-Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_Item* Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_Array::Scaleform_ArrayPagedBase_operator_index_Render_RectPacker(uint64_t index)
+Scaleform_ArrayPagedBase_operator_index_NodeType_Item* Scaleform_ArrayPagedBase_operator_index_NodeType_Array::Scaleform_ArrayPagedBase_operator_index_NodeType(uint64_t index)
 {
     return &pages[index >> 8][index & 0xff];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_operator_index_Render_RectPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_operator_index_NodeType
 
 // @f4 0x142451330
-namespace ns_Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2 {
-struct Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2_Struct
+namespace ns_Scaleform_ArrayPagedBase_operator_index_RectType {
+struct Scaleform_ArrayPagedBase_operator_index_RectType_Struct
 {
     uint8_t unk00;
     uint8_t unk01;
@@ -65,7 +65,7 @@ struct Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2_Struct
     void* unk20;
 };
 
-extern "C" void* Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2(Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2_Struct* self, uint64_t rdx)
+extern "C" void* Scaleform_ArrayPagedBase_operator_index_RectType(Scaleform_ArrayPagedBase_operator_index_RectType_Struct* self, uint64_t rdx)
 {
     void** r8_ptr = (void**)self->unk20;
     uint8_t dl = (uint8_t)(rdx & 0xFF);
@@ -75,7 +75,7 @@ extern "C" void* Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2(Sca
     void* rax = r8_ptr[r9];
     return (void*)((uint8_t*)rax + rcx * 4);
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_operator_index_Render_RectPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_operator_index_RectType
 
 // @f4 0x142451350
 namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct {
@@ -111,18 +111,18 @@ void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct(uns
 }   // namespace ns_Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct
 
 // @f4 0x142451390
-namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker {
+namespace ns_Scaleform_ArrayPagedBase_GetCapacity_uint {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftLeftQwordAt10By6(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) << 0x6;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_uint
 
 // @f4 0x1424513a0
-namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType {
 class ShiftedValueOwner {
 public:
-    uint64_t Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker() const;
+    uint64_t Scaleform_ArrayPagedBase_GetCapacity_NodeType() const;
 
     uint64_t unk00;
     uint64_t unk08;
@@ -130,25 +130,25 @@ public:
 };
 
 // Returns the stored value shifted up by one byte.
-uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker() const
+uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_NodeType() const
 {
     return value << 8;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType
 
 // @f4 0x1424513b0
-namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_3 {
+namespace ns_Scaleform_ArrayPagedBase_GetCapacity_PackType {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftLeftQwordAt10By4(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) << 0x4;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_3
+}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_PackType
 
 // @f4 0x1424513c0
-namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_4 {
+namespace ns_Scaleform_ArrayPagedBase_GetCapacity_RectType {
 class ShiftedValueOwner {
 public:
-    uint64_t Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_2() const;
+    uint64_t Scaleform_ArrayPagedBase_GetCapacity_RectType() const;
 
     uint64_t unk00;
     uint64_t unk08;
@@ -156,14 +156,14 @@ public:
 };
 
 // Returns the stored value shifted up by one byte.
-uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_2() const
+uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_RectType() const
 {
     return value << 8;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_Render_RectPacker_4
+}   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_RectType
 
 // @f4 0x1424513d0
-namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker {
+namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_uint {
 struct Obj
 {
     char pad00[0x10];
@@ -171,14 +171,14 @@ struct Obj
     uint64_t b;     // 0x18
 };
 
-uint64_t Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker(Obj* self)
+uint64_t Scaleform_ArrayPagedBase_GetNumBytes_uint(Obj* self)
 {
     return ((self->a * 32) + self->b) * 8;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_uint
 
 // @f4 0x1424513f0
-namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_NodeType {
 struct Object;
 
 struct Object
@@ -188,15 +188,15 @@ struct Object
 	unsigned __int64 u18;
 };
 
-unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_2(Object* apThis)
+unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_NodeType(Object* apThis)
 {
 
 	return ((apThis->u10 * 0x380) + apThis->u18) << 3;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_NodeType
 
 // @f4 0x142451410
-namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_3 {
+namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_PackType {
 struct Object;
 
 struct Object
@@ -206,16 +206,16 @@ struct Object
 	unsigned __int64 u18;
 };
 
-unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_3(Object* apThis)
+unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_PackType(Object* apThis)
 {
 
 	return ((apThis->u10 << 4) + apThis->u18) << 3;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_3
+}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_PackType
 
 // @f4 0x142451430
-namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4 {
-struct Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4_Context
+namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_RectType {
+struct Scaleform_ArrayPagedBase_GetNumBytes_RectType_Context
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -223,7 +223,7 @@ struct Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4_Context
     uint64_t unk18;
 };
 
-extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4(Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4_Context* self)
+extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_RectType(Scaleform_ArrayPagedBase_GetNumBytes_RectType_Context* self)
 {
     uint64_t rax = self->unk10;
     uint64_t rdx = self->unk18;
@@ -232,7 +232,7 @@ extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4(Sca
     rax = (rax << 7) + rdx;
     return (rax << 3);
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_Render_RectPacker_4
+}   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_RectType
 
 // @f4 0x142451450
 namespace ns_Scaleform_Render_RectPacker_GetNumBytes {
@@ -264,34 +264,34 @@ uint64_t Scaleform_Render_RectPacker_GetNumBytes(SizedObject* self)
 }   // namespace ns_Scaleform_Render_RectPacker_GetNumBytes
 
 // @f4 0x1424514a0
-namespace ns_Scaleform_ArrayPagedBase_GetSize_Render_RectPacker {
+namespace ns_Scaleform_ArrayPagedBase_GetSize_NodeType {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_ArrayPagedBase_GetSize_Render_RectPacker(UnkObject* self) {
+void* Scaleform_ArrayPagedBase_GetSize_NodeType(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetSize_Render_RectPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_GetSize_NodeType
 
 // @f4 0x1424514b0
-namespace ns_Scaleform_ArrayPagedBase_GetSize_Render_RectPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_GetSize_RectType {
 struct UnkObject {
     uint64_t unk00;
     void* unk08;
 };
 
-void* Scaleform_ArrayPagedBase_GetSize_Render_RectPacker_2(UnkObject* self) {
+void* Scaleform_ArrayPagedBase_GetSize_RectType(UnkObject* self) {
     return self->unk08;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_GetSize_Render_RectPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_GetSize_RectType
 
 // @f4 0x1424514c0
 namespace ns_Scaleform_Render_RectPacker_Pack {
 namespace Scaleform { namespace Render {
 
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(void* arr, size_t page);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_NodeType(void* arr, size_t page);
 template <class T, int Shift>
 struct ArrayPagedLH {
     void* Reserved;
@@ -304,8 +304,8 @@ struct ArrayPagedLH {
     void PushBack(const T& v);
     void allocatePage(size_t page);
 };
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(void* arr, size_t page);
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2(void* arr, size_t page);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_NodeType(void* arr, size_t page);
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_PackType(void* arr, size_t page);
 
 class RectPacker {
 public:
@@ -333,7 +333,7 @@ public:
     char rest[224 - 184];
 };
 
-extern "C" void Scaleform_Alg_QuickSortSliced_Render_RectPacker(void* arr, size_t b, size_t e, bool (*cmp)(const RectPacker::RectType&, const RectPacker::RectType&));
+extern "C" void Scaleform_Alg_QuickSortSliced_ArrayPagedLH_POD(void* arr, size_t b, size_t e, bool (*cmp)(const RectPacker::RectType&, const RectPacker::RectType&));
 extern "C" bool Scaleform_Render_RectPacker_cmpRects(const RectPacker::RectType&, const RectPacker::RectType&);
 
 template <class T, int Shift>
@@ -346,11 +346,11 @@ void ArrayPagedLH<T, Shift>::PushBack(const T& v)
     Size++;
 }
 
-template <> inline void ArrayPagedLH<RectPacker::NodeType, 8>::allocatePage(size_t page) { Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(this, page); }
-template <> inline void ArrayPagedLH<RectPacker::PackType, 4>::allocatePage(size_t page) { Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2(this, page); }
+template <> inline void ArrayPagedLH<RectPacker::NodeType, 8>::allocatePage(size_t page) { Scaleform_ArrayPagedBase_allocatePage_NodeType(this, page); }
+template <> inline void ArrayPagedLH<RectPacker::PackType, 4>::allocatePage(size_t page) { Scaleform_ArrayPagedBase_allocatePage_PackType(this, page); }
 
 template <class A, class F>
-__forceinline void QuickSort(A& arr, F cmp) { Scaleform_Alg_QuickSortSliced_Render_RectPacker(&arr, 0, arr.Size, cmp); }
+__forceinline void QuickSort(A& arr, F cmp) { Scaleform_Alg_QuickSortSliced_ArrayPagedLH_POD(&arr, 0, arr.Size, cmp); }
 
 // src: PC_PDB_2019 0x1424514c0
 void RectPacker::Pack()
@@ -384,7 +384,7 @@ void RectPacker::Pack()
 }   // namespace ns_Scaleform_Render_RectPacker_Pack
 
 // @f4 0x142451650
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_NodeType {
+namespace ns_Scaleform_ArrayPagedBase_PushBack_NodeType {
 struct Item {
     uint32_t unk00;
     uint32_t unk04;
@@ -403,21 +403,21 @@ struct ChunkedList {
     Item** chunks;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(ChunkedList* list, uint64_t chunk);
+void Scaleform_ArrayPagedBase_allocatePage_NodeType(ChunkedList* list, uint64_t chunk);
 
-void Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_NodeType(ChunkedList* self, const Item* value)
+void Scaleform_ArrayPagedBase_PushBack_NodeType(ChunkedList* self, const Item* value)
 {
     uint64_t chunk = self->count >> 8;
     if (chunk >= self->chunkCount)
-        Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(self, chunk);
+        Scaleform_ArrayPagedBase_allocatePage_NodeType(self, chunk);
     Item* slot = self->chunks[chunk] + (uint8_t)self->count;
     *slot = *value;
     ++self->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_NodeType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_NodeType
 
 // @f4 0x1424516d0
-namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_PackType {
+namespace ns_Scaleform_ArrayPagedBase_PushBack_PackType {
 // A segmented array of pointers: 16 items per block.
 struct BlockList {
     void* vftable;       // 00
@@ -426,27 +426,27 @@ struct BlockList {
     char pad18[8];
     void*** blocks;      // 20
 
-    void Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_PackType(void* const& item);
+    void Scaleform_ArrayPagedBase_PushBack_PackType(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2(BlockList* list, uint64_t block);
+void Scaleform_ArrayPagedBase_allocatePage_PackType(BlockList* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_PackType(void* const& item)
+void BlockList::Scaleform_ArrayPagedBase_PushBack_PackType(void* const& item)
 {
     uint64_t block = count >> 4;
     if (block >= blockCount)
     {
-        Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2(this, block);
+        Scaleform_ArrayPagedBase_allocatePage_PackType(this, block);
     }
     blocks[block][count & 0xf] = item;
     ++count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_Scaleform_Render_RectPacker_PackType
+}   // namespace ns_Scaleform_ArrayPagedBase_PushBack_PackType
 
 // @f4 0x142451730
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker {
-extern "C" void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(void* self, uint64_t index);
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_NodeType {
+extern "C" void Scaleform_ArrayPagedBase_allocatePage_NodeType(void* self, uint64_t index);
 
 struct Cls {
     uint64_t unk00;
@@ -456,24 +456,24 @@ struct Cls {
     void** unk20;
 };
 
-extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker(Cls* self)
+extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_NodeType(Cls* self)
 {
     uint64_t index = self->unk08 >> 8;
     if (index >= self->unk10) {
-        Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(self, index);
+        Scaleform_ArrayPagedBase_allocatePage_NodeType(self, index);
     }
     uint64_t stride = static_cast<uint64_t>(*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 8));
     return reinterpret_cast<uint8_t*>(self->unk20[index]) + stride * 0x1C;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_NodeType
 
 // @f4 0x142451770
-namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker_2 {
-// Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2 grows the page table and allocates the requested page.
-void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2(void* obj, uint64_t index);
+namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_PackType {
+// Scaleform_ArrayPagedBase_allocatePage_PackType grows the page table and allocates the requested page.
+void Scaleform_ArrayPagedBase_allocatePage_PackType(void* obj, uint64_t index);
 
 // A paged table: unk08 packs a page index (high bits) and a 16-byte slot (low 4 bits).
-struct Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker_2_PageTable {
+struct Scaleform_ArrayPagedBase_acquireDataPtr_PackType_PageTable {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -481,17 +481,17 @@ struct Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker_2_PageTable {
     uint64_t** unk20;
 };
 
-void* Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker_2(Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker_2_PageTable* self) {
+void* Scaleform_ArrayPagedBase_acquireDataPtr_PackType(Scaleform_ArrayPagedBase_acquireDataPtr_PackType_PageTable* self) {
     uint64_t page = self->unk08 >> 4;
     if (page >= self->unk10)
-        Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2(self, page);
+        Scaleform_ArrayPagedBase_allocatePage_PackType(self, page);
     uint32_t slot = (uint32_t)self->unk08 & 0xfu;
     return &self->unk20[page][slot];
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_Render_RectPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_PackType
 
 // @f4 0x1424517b0
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_NodeType {
 // src: reasoned
 struct AllocInfo { int flags; };
 struct Heap {
@@ -510,7 +510,7 @@ struct PagedArr {
     unsigned __int64 MaxPages;
     void** Pages;
 };
-void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(PagedArr* a, unsigned __int64 nb)
+void Scaleform_ArrayPagedBase_allocatePage_NodeType(PagedArr* a, unsigned __int64 nb)
 {
     AllocInfo info;
     if (nb >= a->MaxPages) {
@@ -528,10 +528,10 @@ void Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker(PagedArr* a, unsign
     a->Pages[nb] = Scaleform_Memory_pGlobalHeap->Alloc(a, 0x1c00, &info);
     a->NumPages++;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_NodeType
 
 // @f4 0x142451850
-namespace ns_Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2 {
+namespace ns_Scaleform_ArrayPagedBase_allocatePage_PackType {
 // src: reasoned names for the allocator interface and its observed operations.
 struct BlockAllocator {
     virtual void Operation00() = 0;
@@ -582,7 +582,7 @@ void AllocateTableBlock(BlockTable* table, size_t index)
     table->blocks[index] = Scaleform_Memory_pGlobalHeap->Allocate(table, 128, &alignment);
     ++table->count;
 }
-}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_Render_RectPacker_2
+}   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_PackType
 
 // @f4 0x1424518f0
 namespace ns_Scaleform_Render_RectPacker_cmpRects {

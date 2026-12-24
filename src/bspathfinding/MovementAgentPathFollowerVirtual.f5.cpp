@@ -50,14 +50,14 @@ public:
 class MovementMessage : public BSIntrusiveRefCountedVirtual {};
 
 // The location constructors and destructor operate on the shared location storage.
-extern BSPathingLocation *BSPathingLocation_ctor_void(BSPathingLocation *);
-extern BSPathingLocation *BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation *, const BSPathingLocation &);
+extern BSPathingLocation *BSPathingLocation_ctor(BSPathingLocation *);
+extern BSPathingLocation *BSPathingLocation_ctor_2(BSPathingLocation *, const BSPathingLocation &);
 extern void BSPathingLocation_dtor(BSPathingLocation *);
 extern bool BSPathingLocation_IsCloseTo(const BSPathingLocation *, const BSPathingLocation &, float);
 
 struct ScopedPathingLocation : BSPathingLocation {
-  ScopedPathingLocation() { BSPathingLocation_ctor_void(this); }
-  explicit ScopedPathingLocation(const BSPathingLocation &src) { BSPathingLocation_ctor_BSPathingLocation(this, src); }
+  ScopedPathingLocation() { BSPathingLocation_ctor(this); }
+  explicit ScopedPathingLocation(const BSPathingLocation &src) { BSPathingLocation_ctor_2(this, src); }
   ~ScopedPathingLocation() { BSPathingLocation_dtor(this); }
 };
 

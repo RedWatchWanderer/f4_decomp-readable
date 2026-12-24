@@ -12,11 +12,13 @@
 #include <utility>
 #include <intrin.h>
 #include <windows.h>
+#include <xmmintrin.h>
+#include "BSTArray.h"
 
 // @f4 0x141b0a550
 namespace ns_BSByteBuffer_ctor {
 extern "C" void* BSByteBuffer_vftable;
-extern "C" void BSFixedString_ctor_BSFixedString(void* self, const void* other);
+extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -35,7 +37,7 @@ struct BSByteBuffer {
 extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t size, float f, const void* str)
 {
     self->vftable = &BSByteBuffer_vftable;
-    BSFixedString_ctor_BSFixedString(&self->unk08, str);
+    BSFixedString_ctor_2(&self->unk08, str);
     self->unk10 = f;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -83,10 +85,10 @@ BSByteBuffer::~BSByteBuffer()
 }   // namespace ns_BSByteBuffer_dtor
 
 // @f4 0x141b0a730
-namespace ns_BSByteBuffer_Write_void_u_int64 {
+namespace ns_BSByteBuffer_Write {
 uint64_t BSByteBuffer_HandleExpansion(uint64_t, uint64_t);
 
-uint32_t BSByteBuffer_Write_void_u_int64(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+uint32_t BSByteBuffer_Write(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     BSByteBuffer_HandleExpansion(arg1, arg3);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
@@ -97,7 +99,7 @@ uint32_t BSByteBuffer_Write_void_u_int64(uint64_t arg1, uint64_t arg2, uint64_t 
     *reinterpret_cast<uint64_t*>(arg1 + 0x28) = (*reinterpret_cast<const uint64_t*>(arg1 + 0x28) + arg3);
     return callResult2;
 }
-}   // namespace ns_BSByteBuffer_Write_void_u_int64
+}   // namespace ns_BSByteBuffer_Write
 
 // @f4 0x141b0a790
 namespace ns_BSByteBuffer_Clear {
@@ -136,11 +138,11 @@ struct Object
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern char string_1904[];
+extern char str_ByteBuffer_s_was_expanded_consider_incre[];
 void MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 unsigned __int64 BSFixedString_QString(void*);
-void BSCoreMessage_Warning_char(void*, unsigned __int64);
+void BSCoreMessage_Warning(void*, unsigned __int64);
 
 void BSByteBuffer_ExpandBy(Object* apThis, unsigned __int64 auiArg1)
 {
@@ -160,12 +162,12 @@ void BSByteBuffer_ExpandBy(Object* apThis, unsigned __int64 auiArg1)
 	apThis->u18 = r1;
 	apThis->u20 = v0;
 	unsigned __int64 r5 = BSFixedString_QString(&apThis->k8);
-	BSCoreMessage_Warning_char(string_1904, r5);
+	BSCoreMessage_Warning(str_ByteBuffer_s_was_expanded_consider_incre, r5);
 }
 }   // namespace ns_BSByteBuffer_ExpandBy
 
 // @f4 0x141b0a970
-namespace ns_std_Func_class_dtor_BSByteBuffer {
+namespace ns_std_Func_class_dtor_uchar_uint64 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -186,7 +188,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSByteBuffer(OwnerBlock239D* self)
+void std_Func_class_dtor_uchar_uint64(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -195,7 +197,7 @@ void std_Func_class_dtor_BSByteBuffer(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_dtor_BSByteBuffer
+}   // namespace ns_std_Func_class_dtor_uchar_uint64
 
 // @f4 0x141b0a9a0
 namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor {
@@ -236,15 +238,15 @@ void ObjectStub::std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_i
 }   // namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_dtor
 
 // @f4 0x141b0a9f0
-namespace ns_std_Func_class_operator_call_u_char_u_int64_u_int64 {
+namespace ns_std_Func_class_operator_call_uchar_uint64 {
 // Invokes the stored callable with the two values.
 // src: reasoned name
-void std_Func_class_operator_call_u_char_u_int64_u_int64(std::function<void(void* const&, void* const&)>* handler,
+void std_Func_class_operator_call_uchar_uint64(std::function<void(void* const&, void* const&)>* handler,
                    void* aFirst, void* aSecond)
 {
     (*handler)(aFirst, aSecond);
 }
-}   // namespace ns_std_Func_class_operator_call_u_char_u_int64_u_int64
+}   // namespace ns_std_Func_class_operator_call_uchar_uint64
 
 // @f4 0x141b0aa30
 namespace ns_BSByteBuffer_scalar_deleting_dtor {
@@ -288,7 +290,7 @@ Object* BSByteBuffer_scalar_deleting_dtor(Object* apArg1, int apArg2)
 }   // namespace ns_BSByteBuffer_scalar_deleting_dtor
 
 // @f4 0x141b0ab00
-namespace ns_std_Func_class_Tidy_BSByteBuffer {
+namespace ns_std_Func_class_Tidy_uchar_uint64 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -309,7 +311,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSByteBuffer(OwnerBlock239D* self)
+void std_Func_class_Tidy_uchar_uint64(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -318,4 +320,30 @@ void std_Func_class_Tidy_BSByteBuffer(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_BSByteBuffer
+}   // namespace ns_std_Func_class_Tidy_uchar_uint64
+
+// @f4 0x142aec7d0
+namespace ns_init_BSByteBuffer_DEFAULT_NAME {
+class BSFixedString;
+
+extern BSFixedString BSByteBuffer_DEFAULT_NAME;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSByteBuffer_DEFAULT_NAME();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSByteBuffer_DEFAULT_NAME()
+{
+    BSFixedString_ctor_char(&BSByteBuffer_DEFAULT_NAME, "unnamed");
+    atexit_atonexit(atexit_BSByteBuffer_DEFAULT_NAME);
+}
+}   // namespace ns_init_BSByteBuffer_DEFAULT_NAME
+
+// @f4 0x142bfd150
+namespace ns_atexit_BSByteBuffer_DEFAULT_NAME {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSByteBuffer_DEFAULT_NAME;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSByteBuffer_DEFAULT_NAME() { BSFixedString_dtor(&BSByteBuffer_DEFAULT_NAME); }
+}   // namespace ns_atexit_BSByteBuffer_DEFAULT_NAME

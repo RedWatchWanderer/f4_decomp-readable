@@ -5,6 +5,9 @@
 #include <xmmintrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include <new>
+#include "BSTArray.h"
+#include <intrin.h>
 
 // @f4 0x141b8f880
 namespace ns_NiPoint3_TransformPoint {
@@ -95,7 +98,7 @@ void NiPoint3::TransformPoint(const NiTransform& aTran, NiPoint3& aTransformedPo
 }   // namespace ns_NiPoint3_TransformPoint
 
 // @f4 0x141b8f960
-namespace ns_NiPoint3_LoadBinary_NiStream {
+namespace ns_NiPoint3_LoadBinary {
 struct Stream {
     void** vtable;
     uint64_t unk08;
@@ -111,7 +114,7 @@ struct Context {
     Stream* stream;
 };
 
-extern "C" uint64_t NiPoint3_LoadBinary_NiStream(Writer* self, Context* ctx)
+extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, Context* ctx)
 {
     Stream* stream = ctx->stream;
     uint64_t n = reinterpret_cast<uint64_t(*)(Stream*, void*, uint32_t)>(stream->vtable[5])(stream, self, 4);
@@ -126,10 +129,10 @@ extern "C" uint64_t NiPoint3_LoadBinary_NiStream(Writer* self, Context* ctx)
     stream->unk08 += n;
     return n;
 }
-}   // namespace ns_NiPoint3_LoadBinary_NiStream
+}   // namespace ns_NiPoint3_LoadBinary
 
 // @f4 0x141b8f9f0
-namespace ns_NiPoint3_SaveBinary_NiStream {
+namespace ns_NiPoint3_SaveBinary {
 class DispatchInterface_2b {
 public:
     virtual void ReservedSlot0() = 0;
@@ -161,7 +164,7 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiPoint3_SaveBinary_NiStream(uint64_t arg1, uint64_t arg2)
+uint64_t NiPoint3_SaveBinary(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2 + 0x3a0);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2b*>(value1)->Invoke(arg1, 4);
@@ -174,7 +177,7 @@ uint64_t NiPoint3_SaveBinary_NiStream(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = (*reinterpret_cast<const uint64_t*>(value9 + 0x8) + callResult3);
     return callResult3;
 }
-}   // namespace ns_NiPoint3_SaveBinary_NiStream
+}   // namespace ns_NiPoint3_SaveBinary
 
 // @f4 0x141b8fd30
 namespace ns_NiBinaryStreamSave_float {
@@ -264,7 +267,7 @@ void NiBinaryStreamSave<float>(NiBinaryStream& stream, float* values, uint32_t c
 }   // namespace ns_NiBinaryStreamSave_float
 
 // @f4 0x141b8fd60
-namespace ns_NiStreamLoadBinary_float_NiStream_float {
+namespace ns_NiStreamLoadBinary_float_NiStream {
 struct SubObject
 {
     virtual void unknown000();
@@ -282,16 +285,16 @@ struct Object
     SubObject* unknown398;
 };
 
-void NiStreamLoadBinary_float_NiStream_float(Object* object, uint64_t value)
+void NiStreamLoadBinary_float_NiStream(Object* object, uint64_t value)
 {
     SubObject* subObject = object->unknown398;
     uint64_t result = subObject->unknown028(value, 4);
     subObject->total += result;
 }
-}   // namespace ns_NiStreamLoadBinary_float_NiStream_float
+}   // namespace ns_NiStreamLoadBinary_float_NiStream
 
 // @f4 0x141b8fd90
-namespace ns_NiStreamSaveBinary_float_NiStream_float {
+namespace ns_NiStreamSaveBinary_float_NiPoint3 {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -318,4 +321,39 @@ void Reader::NiStreamSaveBinary_float(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamSaveBinary_float_NiStream_float
+}   // namespace ns_NiStreamSaveBinary_float_NiPoint3
+
+// @f4 0x142aee890
+namespace ns_init_DEG_1_NiPoint3 {
+extern float DEG_TO_RAD_NiPoint3;
+extern float DEG_1_NiPoint3;
+
+void init_DEG_1_NiPoint3()
+{
+    DEG_1_NiPoint3 = DEG_TO_RAD_NiPoint3;
+}
+}   // namespace ns_init_DEG_1_NiPoint3
+
+// @f4 0x142aee8b0
+namespace ns_init_DEG_360_NiPoint3 {
+extern float DEG_1_NiPoint3;
+extern float DEG_360_NiPoint3;
+
+// Derives one global setting from another at startup.
+void init_DEG_360_NiPoint3()
+{
+    DEG_360_NiPoint3 = DEG_1_NiPoint3 * 360.0f;
+}
+}   // namespace ns_init_DEG_360_NiPoint3
+
+// @f4 0x142aee8d0
+namespace ns_init_DEG_90_NiPoint3 {
+extern float DEG_1_NiPoint3;
+extern float DEG_90_NiPoint3;
+
+// Derives one global setting from another at startup.
+void init_DEG_90_NiPoint3()
+{
+    DEG_90_NiPoint3 = DEG_1_NiPoint3 * 90.0f;
+}
+}   // namespace ns_init_DEG_90_NiPoint3

@@ -281,7 +281,7 @@ class ActorValueInfo;
 extern void *Destructible_QDestructibleObjects();
 extern void TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface *, TESObjectREFR *, float,
                           const ActorValueInfo *, bool);
-extern bool NiTMapBase_RemoveAt_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(DestructibleMap *, RefHandle);
+extern bool NiTMapBase_RemoveAt_DFALL(DestructibleMap *, RefHandle);
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern float appTimer_fDelta;
 
@@ -304,7 +304,7 @@ void BGSDestructibleObjectForm::UpdateDestructibleObjects() {
     if (ref && !ref->HasFlag(11) && !ref->HasFlag(5)) {
       TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, ref, rate * seconds, 0, true);
     } else {
-      NiTMapBase_RemoveAt_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(static_cast<DestructibleMap *>(Destructible_QDestructibleObjects()), href);
+      NiTMapBase_RemoveAt_DFALL(static_cast<DestructibleMap *>(Destructible_QDestructibleObjects()), href);
     }
   }
 }
@@ -642,11 +642,11 @@ enum MEM_CONTEXT : int32_t {
 class AutoMemContext {
 public:
     __forceinline explicit AutoMemContext(uint32_t aeContext)
-        : m_uiPrevContext(etMemContextS_2) {
-        etMemContextS_2 = aeContext;
+        : m_uiPrevContext(etMemContextS) {
+        etMemContextS = aeContext;
     }
     __forceinline ~AutoMemContext() {
-        etMemContextS_2 = m_uiPrevContext;
+        etMemContextS = m_uiPrevContext;
     }
 
     uint32_t m_uiPrevContext;

@@ -174,7 +174,7 @@ static inline ReferenceMethods &Methods(TESObjectREFR &ref) {
 class BGSKeyword : public TESForm {};
 class TESBoundObject : public TESForm {};
 class NavMeshObstacleManager;
-extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_41;
+extern NavMeshObstacleManager *BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern TESForm *WorkshopAcousticSpaceKeyword_DO_pForm;
 extern class TESObjectREFR *ExtraDataList_GetLinkedRefChild(ExtraDataList *self, class BGSKeyword *apKeyword,
                                           class TESObjectREFR *apFindAfter);
@@ -278,7 +278,7 @@ void AddMovingStackedItem(TESObjectREFR &arChild, const NiPoint3 &arParentLocati
     StoreTransform(relative, parentInverse * childTransformWS);
     AssignTransform(item.relativeTransform, LoadTransform(relative));
     if (arChild.data.pObjectReference && arChild.data.pObjectReference->cFormType == 0x20)
-        NavMeshObstacleManager_OnDoorRemove(BSTSingletonSDMBase_pinstanceS_41, &arChild);
+        NavMeshObstacleManager_OnDoorRemove(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager, &arChild);
     Workshop_MovingStackedItemsA.add(item);
 }
 }

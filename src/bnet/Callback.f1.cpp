@@ -3,14 +3,14 @@
 #include <utility>
 
 // @f4 0x1425fd700
-namespace ns_bnet_Callback_DefaultData {
+namespace ns_bnet_Callback_DefaultData_SessionAuthResult {
 void bnet_SessionAuthResult_operator_assign(void* self, void* arg);
 void bnet_SessionAuthResult_dtor(void* obj);
 
-struct _bnet_SessionAuthResult_ctor_void {
+struct _bnet_SessionAuthResult_ctor_2 {
     char data[0xa30];
-    _bnet_SessionAuthResult_ctor_void();
-    ~_bnet_SessionAuthResult_ctor_void() { bnet_SessionAuthResult_dtor(this); }
+    _bnet_SessionAuthResult_ctor_2();
+    ~_bnet_SessionAuthResult_ctor_2() { bnet_SessionAuthResult_dtor(this); }
     operator void*() { return this; }
 };
 
@@ -19,13 +19,13 @@ struct Target {
     void* field;
 };
 
-void bnet_Callback_DefaultData(Target* self) {
-    bnet_SessionAuthResult_operator_assign(&self->field, _bnet_SessionAuthResult_ctor_void());
+void bnet_Callback_DefaultData_SessionAuthResult(Target* self) {
+    bnet_SessionAuthResult_operator_assign(&self->field, _bnet_SessionAuthResult_ctor_2());
 }
-}   // namespace ns_bnet_Callback_DefaultData
+}   // namespace ns_bnet_Callback_DefaultData_SessionAuthResult
 
 // @f4 0x1426bce70
-namespace ns_bnet_Callback_DefaultData_8 {
+namespace ns_bnet_Callback_DefaultData_FixedString_40 {
 typedef void (*FreeFunc)(void*);
 extern FreeFunc bnet_impl_detail_ToValue_ctor_helper;
 
@@ -37,7 +37,7 @@ struct Pool
 		full = 0;
 		cur = begin;
 	}
-	void bnet_impl_detail_FixedString_Append_3(char* a_buffer, uint64_t a_flags);
+	void bnet_impl_detail_FixedString_Append_40_uint64(char* a_buffer, uint64_t a_flags);
 
 	char* begin;     // 00
 	char* cur;       // 08
@@ -67,16 +67,16 @@ struct Buffer
 class Object
 {
 public:
-	void bnet_Callback_DefaultData_8();
+	void bnet_Callback_DefaultData_FixedString_40();
 
 	uint8_t unk00[0x18];
 	Pool pool;  // 18
 };
 
-void Object::bnet_Callback_DefaultData_8()
+void Object::bnet_Callback_DefaultData_FixedString_40()
 {
 	Buffer temp;
 	pool.Reset();
-	pool.bnet_impl_detail_FixedString_Append_3(temp.text, 0);
+	pool.bnet_impl_detail_FixedString_Append_40_uint64(temp.text, 0);
 }
-}   // namespace ns_bnet_Callback_DefaultData_8
+}   // namespace ns_bnet_Callback_DefaultData_FixedString_40

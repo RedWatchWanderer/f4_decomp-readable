@@ -16,11 +16,11 @@ struct ExternalCredentials {
     char inlineToken[16];
 };
 extern void* bnet_ENDPOINT_13;
-extern const char string_2930[], string_2931[], string_2[];
-void bnet_BaseHttpRequest_AddPlatform_void(void*);
+extern const char str_xb1[], str_ps4[], str_empty[];
+void bnet_BaseHttpRequest_AddPlatform(void*);
 int bnet_GlobalInfo_GetLanguage(void*);
 int RemapCodes8And11(int);
-void bnet_impl_JsonBuilder_ObjectBegin_void(void*);
+void bnet_impl_JsonBuilder_ObjectBegin(void*);
 void bnet_impl_JsonBuilder_AddKeyValue_char(void*,const char*,const char*);
 void bnet_impl_JsonBuilder_ObjectBegin_char(void*,const char*);
 void bnet_impl_JsonBuilder_ObjectEnd(void*);
@@ -43,16 +43,16 @@ public:
 // src: RTTI BeamExternalAuthenticationRequest
 BeamExternalAuthenticationRequest::BeamExternalAuthenticationRequest(void* session, const ExternalCredentials& credentials, void*, void* context)
  : BeamAuthenticationRequest(session,bnet_ENDPOINT_13,context) {
-    bnet_BaseHttpRequest_AddPlatform_void(this);
+    bnet_BaseHttpRequest_AddPlatform(this);
     int language = RemapCodes8And11(bnet_GlobalInfo_GetLanguage(session));
-    bnet_impl_JsonBuilder_ObjectBegin_void(&payload);
+    bnet_impl_JsonBuilder_ObjectBegin(&payload);
     const char* scheme;
     switch(credentials.scheme) {
-    case 0: scheme = string_2930; break;
-    case 1: scheme = string_2931; break;
+    case 0: scheme = str_xb1; break;
+    case 1: scheme = str_ps4; break;
     case 2: scheme = "steam"; break;
     case 3: scheme = "google"; break;
-    default: scheme = string_2; break;
+    default: scheme = str_empty; break;
     }
     bnet_impl_JsonBuilder_AddKeyValue_char(&payload,"scheme",scheme);
     bnet_impl_JsonBuilder_ObjectBegin_char(&payload,"payload");

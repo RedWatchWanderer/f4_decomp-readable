@@ -59,7 +59,7 @@ public:
 struct hkaSkeletonX { char pad[0x18]; const short *m_parentIndices; };
 struct hkbCharacterSetupX { char pad[0x20]; hkaSkeletonX *m_skeleton; };
 
-extern void hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool(hkbBehaviorGraph *self, class hkbContext const &context, class hkbGeneratorOutput &output, bool setCharacterPose, float timeOffset, bool doUpdateActiveNodesFirst) throw();
+extern void hkbBehaviorGraph_generate_bool(hkbBehaviorGraph *self, class hkbContext const &context, class hkbGeneratorOutput &output, bool setCharacterPose, float timeOffset, bool doUpdateActiveNodesFirst) throw();
 extern void hkaSkeletonUtils_transformLocalBoneToModelBone(int boneIndex, short const *parentIndices, class hkQsTransformf const *poseLocal, class hkQsTransformf &boneModelOut) throw();
 
 class hkbPosePredictionUtils {
@@ -94,7 +94,7 @@ void hkbPosePredictionUtils::predictWorldFromModelWithBone(const hkbCharacter &c
   setup.m_numPoseLocal = numPoseLocal;
   setup.m_numTracks = numTracks;
   hkbGeneratorOutput output(setup);
-  hkbBehaviorGraph_generate_hkbContext_hkbGeneratorOutput_bool_float_bool(character.m_behaviorGraph, context, output, false, timeOffset, false);
+  hkbBehaviorGraph_generate_bool(character.m_behaviorGraph, context, output, false, timeOffset, false);
   predictedWorldFromModel = *reinterpret_cast<const hkQsTransformf *>(
       reinterpret_cast<const char *>(output.m_tracks) + output.m_tracks->m_trackHeaders[0].m_dataOffset);
   if (boneFromModel) {

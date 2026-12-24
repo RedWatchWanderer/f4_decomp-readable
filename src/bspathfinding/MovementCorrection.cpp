@@ -7,9 +7,9 @@
 #include "NiPoint3.h"
 
 // @f4 0x142536d20
-namespace ns_MovementCorrection_ctor_void {
+namespace ns_MovementCorrection_ctor {
 // Clears the first 32-bit field and the 20 bytes at +0x7C (two 64-bit values and a 32-bit value); returns the object.
-char* MovementCorrection_ctor_void(char* object)
+char* MovementCorrection_ctor(char* object)
 {
     *reinterpret_cast<uint32_t*>(object) = 0;
     *reinterpret_cast<uint64_t*>(object + 0x7C) = 0;
@@ -17,7 +17,7 @@ char* MovementCorrection_ctor_void(char* object)
     *reinterpret_cast<uint32_t*>(object + 0x8C) = 0;
     return object;
 }
-}   // namespace ns_MovementCorrection_ctor_void
+}   // namespace ns_MovementCorrection_ctor
 
 // @f4 0x142536d40
 namespace ns_MovementCorrection_dtor {
@@ -28,7 +28,7 @@ void MovementCorrection_dtor()
 }   // namespace ns_MovementCorrection_dtor
 
 // @f4 0x142536d50
-namespace ns_MovementCorrection_ctor_MovementCorrection {
+namespace ns_MovementCorrection_ctor_2 {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
 struct Cls {
@@ -41,7 +41,7 @@ struct Cls {
     uint32_t f8c;
 };
 
-extern "C" Cls* MovementCorrection_ctor_MovementCorrection(Cls* dst, Cls* src)
+extern "C" Cls* MovementCorrection_ctor_2(Cls* dst, Cls* src)
 {
     dst->f00 = src->f00;
     dst->f7c = src->f7c;
@@ -52,7 +52,7 @@ extern "C" Cls* MovementCorrection_ctor_MovementCorrection(Cls* dst, Cls* src)
     memcpy_s(&dst->f00 + 1, 0x78, &src->f00 + 1, 0x78);
     return dst;
 }
-}   // namespace ns_MovementCorrection_ctor_MovementCorrection
+}   // namespace ns_MovementCorrection_ctor_2
 
 // @f4 0x142536dc0
 namespace ns_MovementCorrection_operator_assign {

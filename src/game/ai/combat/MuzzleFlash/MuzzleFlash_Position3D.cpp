@@ -121,13 +121,13 @@ class MultiCellVisibilityData {
     void UnregisterDynamicObject(NiAVObject *ap3D);
 };
 }
-extern BSPrecomputedVisibility::MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_31;
+extern BSPrecomputedVisibility::MultiCellVisibilityData *BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern TESObjectREFR *pPlayer_2;
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
-    MemoryContext() : previous(etMemContextS_2) { etMemContextS_2 = 92; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    MemoryContext() : previous(etMemContextS) { etMemContextS = 92; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 class MuzzleFlash {
   public:
@@ -154,7 +154,7 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
                 InvertTransform(kplayerInvTransform, pairs);
                 if (root != parent) {
                     if (parent)
-                        BSTSingletonSDMBase_pinstanceS_31->UnregisterDynamicObject(spAVObject);
+                        BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->UnregisterDynamicObject(spAVObject);
                     TaskQueueInterface_pInstance->QueueNodeAttach(spAVObject, root, true, false);
                 }
             }
@@ -163,7 +163,7 @@ void MuzzleFlash::Position3D(TESObjectREFR *apParentRef, bool abUpdateWorld) {
             CopyTransform(transform, spFireNode->world);
             NiNode *node = apParentRef->pParentCell->DynamicNode();
             if (node && node != spAVObject->parent) {
-                BSTSingletonSDMBase_pinstanceS_31->RegisterDynamicObject(spAVObject);
+                BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->RegisterDynamicObject(spAVObject);
                 TaskQueueInterface_pInstance->QueueNodeAttach(spAVObject, node, true, false);
             }
         }

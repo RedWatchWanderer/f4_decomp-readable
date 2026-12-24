@@ -14,8 +14,8 @@
 
 extern unsigned BSFixedString_QLength(const BSFixedString*);
 extern const char* BSFixedString_QString(const BSFixedString*);
-extern BSFixedString* BSFixedString_ctor_void(BSFixedString*);
-extern BSFixedString& BSFixedString_operator_assign_BSFixedString_2(BSFixedString*, BSFixedString*);
+extern BSFixedString* BSFixedString_ctor(BSFixedString*);
+extern BSFixedString& BSFixedString_operator_assign_2(BSFixedString*, BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
 
 class BGSSaveLoadFile {
@@ -72,9 +72,9 @@ public:
 };
 
 typedef BSTGlobalEvent::EventSource<SaveLoadMessageTypeEvent> MessageSource;
-extern MessageSource* BSTSingletonSDMBase_pinstanceS_173;
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;
-extern std::aligned_storage<104,8>::type BSTSingletonSDMOpStaticBuffer_cBuffer_72;
+extern MessageSource* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern std::aligned_storage<104,8>::type BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent;
 
 template<class Key, class Value> struct BSTHashMapTraits {};
 template<class Key> struct BSTScatterTableDefaultHashPolicy {};
@@ -172,7 +172,7 @@ bool BGSSaveLoadManager::SaveGame(const char* apFileName, int aiDeviceID, unsign
             if (BSFixedString_QLength(&SavefileNameToDelete)) {
                 DeleteSaveFile(BSFixedString_QString(&SavefileNameToDelete), -1, false);
                 BSFixedString empty;
-                BSFixedString_operator_assign_BSFixedString_2(&SavefileNameToDelete, BSFixedString_ctor_void(&empty));
+                BSFixedString_operator_assign_2(&SavefileNameToDelete, BSFixedString_ctor(&empty));
                 BSFixedString_dtor(&empty);
             }
             if (!QDisplayPlayerID())
@@ -196,7 +196,7 @@ inline void BGSSaveLoadManager::ChangeDisplayPlayerID(uint64_t player) {
 
 inline void BGSSaveLoadManager::SendSaveLoadMessageEvent(SaveLoadMessageType message) {
     SaveLoadMessageTypeEvent event = {message, true};
-    if (!BSTSingletonSDMBase_pinstanceS_173)
-        BSTSingletonSDMBase_pinstanceS_173 = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_72) MessageSource(&BSTSingletonSDMBase_pinstanceS_8->EventSourceSDMKiller);
-    BSTSingletonSDMBase_pinstanceS_173->Notify(event);
+    if (!BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent)
+        BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent) MessageSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->EventSourceSDMKiller);
+    BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent->Notify(event);
 }

@@ -7,7 +7,7 @@
 
 // @f4 0x140f04b50
 namespace ns_ProcessLists_UpdateMiddleLowList {
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_34;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern float LowListIndex_Hour;
 extern float LowListIndex_Delta;
 extern unsigned char LowListIndex_bSleeping;
@@ -112,7 +112,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
                             } else {
                                 float delta = LowListIndex_Delta;
                                 if ((LowListIndex_Delta != 0.0f
-                                     || LowListIndex_Hour - fHourLastProcessed >= 0.15f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_34)
+                                     || LowListIndex_Hour - fHourLastProcessed >= 0.15f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar)
                                      || fHourLastProcessed > LowListIndex_Hour)
                                     && AIProcess_CheckCombatDelayTimer(m_pObject->pCurrentProcess)) {
                                     Actor_Process(m_pObject, delta);
@@ -273,7 +273,7 @@ extern void Actor_InitLastTimeProcessed(Actor *) throw();
 extern bool LowListIndex_bSleeping, LowListIndex_bTimeout;
 extern float LowListIndex_Delta, LowListIndex_Hour;
 extern __int64 LowListIndex_Timer, LowListIndex_Timer_iTargetTime;
-extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 struct HandleArray : BSTArrayHeapAllocator, BSTArrayBase {};
 struct ProcessLists {
@@ -312,7 +312,7 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
         else {
           float delta = LowListIndex_Delta;
           if ((delta != 0.0f ||
-               LowListIndex_Hour - last >= 0.05f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_34) ||
+               LowListIndex_Hour - last >= 0.05f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) ||
                last > LowListIndex_Hour) &&
               AIProcess_CheckCombatDelayTimer(actor->process))
             Actor_Process(actor, delta);
@@ -354,7 +354,7 @@ void ProcessLists_SetSystemTimeClock(uint64_t a1,float a2)
 }   // namespace ns_ProcessLists_SetSystemTimeClock
 
 // @f4 0x140f11310
-namespace ns_ProcessLists_ActorAndProcess_ctor_ProcessLists {
+namespace ns_ProcessLists_ActorAndProcess_ctor_BSPointerHandleSmartPointer {
 class BSHandleRefObject
 {
 public:
@@ -413,7 +413,7 @@ public:
     float GetUpdateMult(const TESObjectREFR* apRef) const;
 };
 
-extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;
 
 namespace ProcessLists
@@ -434,13 +434,13 @@ ActorAndProcess::ActorAndProcess(const BSPointerHandleSmartPointer<BSPointerHand
     if (afDelta == 0.0f)
     {
         fDelta = appTimer_fDelta;
-        VATS* pVATS = BSTSingletonSDMBase_pinstanceS_57;
+        VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
         if (pVATS->eMode == 1 && spActor.m_pObject == pVATS->pTarget)
             fDelta *= pVATS->GetUpdateMult(spActor.m_pObject);
     }
 }
 }
-}   // namespace ns_ProcessLists_ActorAndProcess_ctor_ProcessLists
+}   // namespace ns_ProcessLists_ActorAndProcess_ctor_BSPointerHandleSmartPointer
 
 // @f4 0x140f11650
 namespace ns_ProcessLists_DoUpdateLowList {
@@ -580,7 +580,7 @@ extern float LowListIndex_Delta;             // the time step of this pass
 extern bool LowListIndex_bTimeout;              // the pass ran out of time
 extern __int64 LowListIndex_Timer;           // start of the pass
 extern __int64 LowListIndex_Timer_iTargetTime;           // time budget of the pass
-extern Calendar* BSTSingletonSDMBase_pinstanceS_34;         // the calendar singleton
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;         // the calendar singleton
 
 class BSPrecisionTimer
 {
@@ -664,7 +664,7 @@ void ProcessLists::DoUpdateLowList(bool abCheckTime)
                                 float elapsed;
                                 if (delta != 0.0f
                                     || (hourLastProcessed = process->fHourLastProcessed,
-                                        (elapsed = LowListIndex_Hour - hourLastProcessed) >= fMinElapsed / BSTSingletonSDMBase_pinstanceS_34->GetTimeScale())
+                                        (elapsed = LowListIndex_Hour - hourLastProcessed) >= fMinElapsed / BSTSingletonSDMBase_pinstanceS_Calendar->GetTimeScale())
                                     || elapsed < 0.0f
                                     || hourLastProcessed < 0.0f) {
                                     if (process->CheckCombatDelayTimer()) {

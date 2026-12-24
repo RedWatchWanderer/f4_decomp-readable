@@ -231,9 +231,9 @@ extern bool CombatBehaviorController_GetResource(CombatBehaviorController *, con
                           NiPointer<CombatBehaviorResource> &);
 extern bool CombatController_ChooseBestMovementDirection(const CombatController *, const NiPoint3 &, const NiPoint3 &, float);
 extern float Actor_GetWidth(const Actor *);
-extern float CombatPath_CalculateSpeed_Actor_CombatPath_SPEED_CombatPath_DIRECTION(Actor *, int, int);
+extern float CombatPath_CalculateSpeed_DIRECTION(Actor *, int, int);
 extern bool CombatController_CheckStraightPath(const CombatController *, NiPoint3 &, float, float, CombatFlagsT<int>);
-extern bool CombatController_CheckLOS_ActorStance_NiPoint3(const CombatController *, const ActorStance &, const NiPoint3 &);
+extern bool CombatController_CheckLOS(const CombatController *, const ActorStance &, const NiPoint3 &);
 extern bool CombatBehaviorResource_ForceAcquireResource(CombatBehaviorResource *, CombatBehaviorThread *);
 extern float BSRandom_Float0To1();
 // The displacement occupies an aligned point temporary at the constructor call.
@@ -246,10 +246,10 @@ extern bool CombatMovementAnimation_Execute(CombatMovementAnimation *);
 extern CombatPath *CombatPathUtilities_CreateAnimatedPath(Actor *, const NiPoint3 &, CombatFlagsT<__int64>);
 extern CombatPath *CombatPathUtilities_CreateStraightPath(Actor *, const NiPoint3 &, float, CombatFlagsT<__int64>);
 // Both path factories pass their result to the folded path pointer assignment.
-extern NiPointer<CombatPath> &NiPointer_CombatPath_operator_assign_CombatPath(NiPointer<CombatPath> *, CombatPath *);
-extern bool CombatAnimation_Execute_Actor_CombatAnimation_ANIM_ActionInput_Data(Actor *, int, ActionInput::Data);
+extern NiPointer<CombatPath> &NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath> *, CombatPath *);
+extern bool CombatAnimation_Execute_Actor(Actor *, int, ActionInput::Data);
 extern void CombatBehaviorThread_SetFailed(CombatBehaviorThread *, bool);
-extern void CombatBehaviorThread_Ascend_void(CombatBehaviorThread *);
+extern void CombatBehaviorThread_Ascend(CombatBehaviorThread *);
 static inline bool roll(float probability) { return BSRandom_Float0To1() <= probability; }
 // src: PC_PDB_2019 0x140891990
 void CombatBehaviorGunReloadBehindCover::Enter() {
@@ -273,10 +273,10 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
             for (unsigned n = 0; n < 2; direction = !direction, ++n) {
                 NiPoint3 location = Translate(actor->data.Location,
                                               leftVector * width * fCombatRangedGunReloadBehindCoverWidthMultMax_uValue_str * (direction ? 1.0f : -1.0f));
-                float speed = CombatPath_CalculateSpeed_Actor_CombatPath_SPEED_CombatPath_DIRECTION(actor, 3, direction ? 2 : 3);
+                float speed = CombatPath_CalculateSpeed_DIRECTION(actor, 3, direction ? 2 : 3);
                 float minDistance = fCombatRangedGunReloadBehindCoverWidthMultMin_uValue_str * width;
                 if (CombatController_CheckStraightPath(controller, location, speed, minDistance, 5) &&
-                    !CombatController_CheckLOS_ActorStance_NiPoint3(controller, ActorStance(), location)) {
+                    !CombatController_CheckLOS(controller, ActorStance(), location)) {
                     if (CombatBehaviorResource_ForceAcquireResource(spresource, CombatBehaviorController_pCurrentThread)) {
 
                         // Q14: Form the components from highest to lowest before the aligned conversion.
@@ -291,12 +291,12 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
                                           DEG_180_CombatBehaviorRangedGun) &&
                             CombatController_CheckLocation(controller, shuffleAnim.EndLocation, CombatAnimation_GetLength(&shuffleAnim),
                                           5) &&
-                            !CombatController_CheckLOS_ActorStance_NiPoint3(controller, ActorStance(), shuffleAnim.EndLocation))
-                            NiPointer_CombatPath_operator_assign_CombatPath(&spPath, CombatMovementAnimation_Execute(&shuffleAnim)
+                            !CombatController_CheckLOS(controller, ActorStance(), shuffleAnim.EndLocation))
+                            NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatMovementAnimation_Execute(&shuffleAnim)
                                                        ? CombatPathUtilities_CreateAnimatedPath(actor, shuffleAnim.EndLocation, 0)
                                                        : 0);
-                        if (!spPath && CombatAnimation_Execute_Actor_CombatAnimation_ANIM_ActionInput_Data(actor, 26, 0)) {
-                            NiPointer_CombatPath_operator_assign_CombatPath(&spPath, CombatPathUtilities_CreateStraightPath(actor, location, CombatPath_DEFAULT_RADIUS, 3));
+                        if (!spPath && CombatAnimation_Execute_Actor(actor, 26, 0)) {
+                            NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities_CreateStraightPath(actor, location, CombatPath_DEFAULT_RADIUS, 3));
                             spPath->Start();
                         }
                         StartLocation = actor->data.Location;
@@ -309,7 +309,7 @@ void CombatBehaviorGunReloadBehindCover::Enter() {
     if (!spPath) {
         CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(thread, true);
-        CombatBehaviorThread_Ascend_void(thread);
+        CombatBehaviorThread_Ascend(thread);
     }
 }
 }   // namespace ns_CombatBehaviorGunReloadBehindCover_Enter

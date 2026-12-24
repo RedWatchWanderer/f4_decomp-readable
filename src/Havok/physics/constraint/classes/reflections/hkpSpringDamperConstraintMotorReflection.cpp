@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <intrin.h>
 #include <xmmintrin.h>
+#include <stdint.h>
 
 // @f4 0x141de2880
 namespace ns_finishLoadedObjecthkpSpringDamperConstraintMotor {
@@ -83,7 +84,7 @@ void* hkpSpringDamperConstraintMotor_dtor(Object* apArg1)
 }   // namespace ns_hkpSpringDamperConstraintMotor_dtor
 
 // @f4 0x141de28e0
-namespace ns_hkpSpringDamperConstraintMotor_operator_new_u_int64_void {
+namespace ns_hkpSpringDamperConstraintMotor_operator_new_hkpSpringDamperConstraintMotorReflection {
 class hkpSpringDamperConstraintMotor {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +94,7 @@ void * hkpSpringDamperConstraintMotor::operator new(unsigned __int64, void * arg
 {
     return arg1;
 }
-}   // namespace ns_hkpSpringDamperConstraintMotor_operator_new_u_int64_void
+}   // namespace ns_hkpSpringDamperConstraintMotor_operator_new_hkpSpringDamperConstraintMotorReflection
 
 // @f4 0x141de28f0
 namespace ns_hkpSpringDamperConstraintMotor_operator_delete {
@@ -167,3 +168,43 @@ hkObj* target(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace ns_hkpSpringDamperConstraintMotor_scalar_deleting_dtor
+
+// @f4 0x142afbc70
+namespace ns_init_hkpSpringDamperConstraintMotorClass {
+extern unsigned char hkpSpringDamperConstraintMotorClass_Members[];
+extern unsigned char hkpLimitedForceConstraintMotorClass[];
+extern unsigned char hkpSpringDamperConstraintMotorClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkpSpringDamperConstraintMotorClass()
+{
+    hkClass_ctor(hkpSpringDamperConstraintMotorClass, "hkpSpringDamperConstraintMotor", hkpLimitedForceConstraintMotorClass, 40, 0, 0, 0, 0, hkpSpringDamperConstraintMotorClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkpSpringDamperConstraintMotorClass
+
+// @f4 0x142afbce0
+namespace ns_init_hkpSpringDamperConstraintMotorTypeInfo {
+extern uint64_t hkpSpringDamperConstraintMotorTypeInfo_m_size;
+extern const char* hkpSpringDamperConstraintMotorTypeInfo;
+extern void* hkpSpringDamperConstraintMotorTypeInfo_m_vtable;
+extern const char* hkpSpringDamperConstraintMotorTypeInfo_m_scopedName;
+extern void (*hkpSpringDamperConstraintMotorTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkpSpringDamperConstraintMotorTypeInfo_m_cleanupLoadedObjectFunction)();
+
+void* getVtablehkpSpringDamperConstraintMotor();
+void finishLoadedObjecthkpSpringDamperConstraintMotor();
+void cleanupLoadedObjecthkpSpringDamperConstraintMotor();
+
+// Fills a global class descriptor record.
+void init_hkpSpringDamperConstraintMotorTypeInfo()
+{
+    void* parent = getVtablehkpSpringDamperConstraintMotor();
+    hkpSpringDamperConstraintMotorTypeInfo_m_size = 0x28;
+    hkpSpringDamperConstraintMotorTypeInfo = "hkpSpringDamperConstraintMotor";
+    hkpSpringDamperConstraintMotorTypeInfo_m_scopedName = "!hkpSpringDamperConstraintMotor";
+    hkpSpringDamperConstraintMotorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpSpringDamperConstraintMotor;
+    hkpSpringDamperConstraintMotorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpSpringDamperConstraintMotor;
+    hkpSpringDamperConstraintMotorTypeInfo_m_vtable = parent;
+}
+}   // namespace ns_init_hkpSpringDamperConstraintMotorTypeInfo

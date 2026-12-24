@@ -225,10 +225,10 @@ public:
     T* m_pObject;   // 0x0
 };
 
-extern TESObjectCELL* pLastLoadedCell_2;   // the cell being searched for an unloaded reference
-extern TESWorldSpace* pLastLoadedWorld_2;   // the worldspace being searched for an unloaded reference
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;   // TESDataHandler::pinstance
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstance
+extern TESObjectCELL* pLastLoadedCell;   // the cell being searched for an unloaded reference
+extern TESWorldSpace* pLastLoadedWorld;   // the worldspace being searched for an unloaded reference
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler::pinstance
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstance
 extern __declspec(thread) unsigned int BGSSaveLoadGame_iThreadSpecificFlags;
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
@@ -238,8 +238,8 @@ namespace {
 void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR>& arspOutRef)
 {
     arspOutRef = 0;
-    pLastLoadedCell_2 = 0;
-    pLastLoadedWorld_2 = 0;
+    pLastLoadedCell = 0;
+    pLastLoadedWorld = 0;
     TESFile* pFoundFile = 0;
     TESForm* pParentSpace = TESForm::GetFormByNumericID(arData.iParentSpaceID);
     if (pParentSpace)
@@ -263,7 +263,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
                     bFound = pFile->FindForm(pCell);
                 if (bFound && TESObjectCELL::FindReferenceInFile(pFile, arData.iRefID))
                 {
-                    pLastLoadedCell_2 = pCell;
+                    pLastLoadedCell = pCell;
                     pFoundFile = pFile;
                 }
                 break;
@@ -275,7 +275,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
                 if (pWorld->FindCellInFile(pFile, (short)(uiCellKey >> 16), (short)uiCellKey)
                     && TESObjectCELL::FindReferenceInFile(pFile, arData.iRefID))
                 {
-                    pLastLoadedWorld_2 = pWorld;
+                    pLastLoadedWorld = pWorld;
                     pFoundFile = pFile;
                 }
                 break;
@@ -285,7 +285,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
     }
     BGSSaveLoadGame_iThreadSpecificFlags |= 1;
     TESDataHandler_bSaveLoad = true;
-    if (pFoundFile && BSTSingletonSDMBase_pinstanceS_17->ConstructObject(pFoundFile, false, 0, true))
+    if (pFoundFile && BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(pFoundFile, false, 0, true))
     {
         TESForm* pForm = TESForm::GetFormByNumericID(arData.iRefID);
         arspOutRef = pForm ? pForm->IsReference() : 0;
@@ -300,7 +300,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
             const bool bDisabled = (pActor->iFormFlags & 0x800) != 0;
             if (bDisabled)
             {
-                ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_15;
+                ProcessLists* pProcessLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
                 pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
                 AIProcess* pProcess = pActor->pCurrentProcess;
                 pActor->pCurrentProcess = 0;
@@ -314,8 +314,8 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
     }
     BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
     TESDataHandler_bSaveLoad = false;
-    pLastLoadedCell_2 = 0;
-    pLastLoadedWorld_2 = 0;
+    pLastLoadedCell = 0;
+    pLastLoadedWorld = 0;
 }
 
 }

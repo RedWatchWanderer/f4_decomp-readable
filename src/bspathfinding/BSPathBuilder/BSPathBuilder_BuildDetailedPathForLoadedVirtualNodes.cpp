@@ -4,49 +4,49 @@
 struct BSTArrayBase;
 
 extern const uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern const char string_2679[];
-extern const char string_2680[];
+extern const char str_Using_navmeshes_to_build_detailed_path_b[];
+extern const char str_Using_dummy_nodes_to_build_detailed_path[];
 
-struct ScrapAllocator_1425226c0 {
+struct ScrapAllocator {
     void* unk00;
     void* data;
     uint32_t capacity;
     uint32_t unk14;
 };
 
-struct SegmentArray_1425226c0 {
-    ScrapAllocator_1425226c0 allocator;
+struct SegmentArray {
+    ScrapAllocator allocator;
     BSTArrayBase base;
 };
 
-struct Functor_1425226c0 {
+struct Functor {
     const void* unk00;
-    ScrapAllocator_1425226c0* allocator;
+    ScrapAllocator* allocator;
 };
 
-struct Tracker_1425226c0 {
+struct Tracker {
 };
 
-struct PathRequest_1425226c0 {
+struct PathRequest {
     uint8_t unk00[0xba];
     uint8_t flagBA;
     uint8_t unkBB[0x45];
 };
 
-struct Waypoint_1425226c0 {
+struct Waypoint {
     uint8_t unk00[0xa0];
     uint32_t count;
     uint8_t unkA4[8];
     uint8_t flag;
 };
 
-struct Builder_1425226c0 {
+struct Builder {
     uint8_t unk00[0x38];
-    PathRequest_1425226c0* request;
-    Waypoint_1425226c0* waypoint;
+    PathRequest* request;
+    Waypoint* waypoint;
 };
 
-struct VirtualNodeSegment_1425226c0 {
+struct VirtualNodeSegment {
     uint32_t start;
     uint32_t end;
     uint8_t flag;
@@ -54,33 +54,33 @@ struct VirtualNodeSegment_1425226c0 {
 };
 void* BSTArrayBase_ctor(BSTArrayBase*);
 void BSTArrayBase_dtor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Functor_1425226c0& functor, uint32_t count, uint32_t itemSize);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator_1425226c0* allocator);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const Functor& functor, uint32_t count, uint32_t itemSize);
+void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
 
-bool BSPathBuilder_FindVirtualNodeSegments(Builder_1425226c0* builder, SegmentArray_1425226c0* segments);
-Tracker_1425226c0* BSPathingRequest_GetPathBuilderTracker(PathRequest_1425226c0* request);
-Tracker_1425226c0* BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
-void IPathBuilderTracker_Message(Tracker_1425226c0* tracker, const char* message, uint32_t first, uint32_t second);
-void IPathBuilderTracker_Warning(Tracker_1425226c0* tracker, const char* message, uint32_t first, uint32_t second);
-bool BSPathBuilder_BuildNavMeshPathForVirtualNodes(Builder_1425226c0* builder, uint32_t first, uint32_t second);
-bool BSPathBuilder_BuildStraightPathForVirtualNodes(Builder_1425226c0* builder, uint32_t first, uint32_t second);
+bool BSPathBuilder_FindVirtualNodeSegments(Builder* builder, SegmentArray* segments);
+Tracker* BSPathingRequest_GetPathBuilderTracker(PathRequest* request);
+Tracker* BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
+void IPathBuilderTracker_Message(Tracker* tracker, const char* message, uint32_t first, uint32_t second);
+void IPathBuilderTracker_Warning(Tracker* tracker, const char* message, uint32_t first, uint32_t second);
+bool BSPathBuilder_BuildNavMeshPathForVirtualNodes(Builder* builder, uint32_t first, uint32_t second);
+bool BSPathBuilder_BuildStraightPathForVirtualNodes(Builder* builder, uint32_t first, uint32_t second);
 
-static inline Tracker_1425226c0* GetTracker_1425226c0(Builder_1425226c0* builder)
+static inline Tracker* GetTracker(Builder* builder)
 {
     return builder->request ? BSPathingRequest_GetPathBuilderTracker(builder->request) : BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
 }
 
-bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(Builder_1425226c0* builder)
+bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(Builder* builder)
 {
-    Functor_1425226c0 functor;
-    SegmentArray_1425226c0 array;
+    Functor functor;
+    SegmentArray array;
 
     array.allocator.unk00 = 0;
     array.allocator.data = 0;
     array.allocator.capacity = 0;
     BSTArrayBase_ctor(&array.base);
     functor.unk00 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    ScrapAllocator_1425226c0* allocatorSlot = &array.allocator;
+    ScrapAllocator* allocatorSlot = &array.allocator;
     array.base.size = 0;
     functor.allocator = allocatorSlot;
     BSTArrayBase_InitialReserve(&array.base, functor, 0, 12);
@@ -93,8 +93,8 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(Builder_1425226c0* bui
         bool detailed = (builder->request->flagBA >> 1) & 1;
         for (uint32_t index = 0; index < array.base.size; ++index)
         {
-            VirtualNodeSegment_1425226c0* data = static_cast<VirtualNodeSegment_1425226c0*>(array.allocator.data);
-            VirtualNodeSegment_1425226c0* segment = &data[index];
+            VirtualNodeSegment* data = static_cast<VirtualNodeSegment*>(array.allocator.data);
+            VirtualNodeSegment* segment = &data[index];
             if (segment->flag == 0)
                 goto straightPath;
             if (index == 0)
@@ -105,8 +105,8 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(Builder_1425226c0* bui
                 goto setWaypointFlag;
         navMeshPath:
             {
-                Tracker_1425226c0* tracker = GetTracker_1425226c0(builder);
-                IPathBuilderTracker_Message(tracker, string_2679, segment->start, segment->end);
+                Tracker* tracker = GetTracker(builder);
+                IPathBuilderTracker_Message(tracker, str_Using_navmeshes_to_build_detailed_path_b, segment->start, segment->end);
                 if (BSPathBuilder_BuildNavMeshPathForVirtualNodes(builder, segment->start, segment->end))
                     continue;
                 if (!detailed)
@@ -114,8 +114,8 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(Builder_1425226c0* bui
             }
         straightPath:
             {
-                Tracker_1425226c0* tracker = GetTracker_1425226c0(builder);
-                IPathBuilderTracker_Warning(tracker, string_2680, segment->start, segment->end);
+                Tracker* tracker = GetTracker(builder);
+                IPathBuilderTracker_Warning(tracker, str_Using_dummy_nodes_to_build_detailed_path, segment->start, segment->end);
                 if (!BSPathBuilder_BuildStraightPathForVirtualNodes(builder, segment->start, segment->end))
                     goto failure;
             }
@@ -126,7 +126,7 @@ bool BSPathBuilder_BuildDetailedPathForLoadedVirtualNodes(Builder_1425226c0* bui
 
 setWaypointFlag:
     {
-        Waypoint_1425226c0* waypoint = builder->waypoint;
+        Waypoint* waypoint = builder->waypoint;
         waypoint->flag = waypoint->count > 1;
     }
 

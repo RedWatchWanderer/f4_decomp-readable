@@ -452,7 +452,7 @@ void BSShadowFrustumLight::SetLight(NiLight* apLight)
 }   // namespace ns_BSShadowFrustumLight_SetLight
 
 // @f4 0x1428da500
-namespace ns_lambda_3c24d8d7_operator_call {
+namespace ns_BSShadowFrustumLight_lambda_3c24d8d7_operator_call {
 class Target {
 public:
     virtual void Unk00();
@@ -509,52 +509,52 @@ struct Item {
 };
 
 // Hands the item's value to slot 45 of the target unless bit 0 of its flags is set; answers true.
-bool lambda_3c24d8d7_operator_call(Target*** holder, Item* item)
+bool BSShadowFrustumLight_lambda_3c24d8d7_operator_call(Target*** holder, Item* item)
 {
     if (!(item->flags & 1)) {
         (**holder)->Handle(item->value);
     }
     return true;
 }
-}   // namespace ns_lambda_3c24d8d7_operator_call
+}   // namespace ns_BSShadowFrustumLight_lambda_3c24d8d7_operator_call
 
 // @f4 0x1428da540
-namespace ns_lambda_95253e34_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_95253e34_operator_call(unsigned int* apValue, void** appObject)
+bool BSShadowFrustumLight_lambda_95253e34_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_95253e34_operator_call
+}   // namespace ns_BSShadowFrustumLight_lambda_95253e34_operator_call
 
 // @f4 0x1428da5d0
-namespace ns_lambda_0b2c2920_operator_call {
+namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_0b2c2920_operator_call(void*, void** handle)
+bool BSShadowFrustumLight_lambda_0b2c2920_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_0b2c2920_operator_call
+}   // namespace ns_BSShadowFrustumLight_lambda_0b2c2920_operator_call
 
 // @f4 0x1428da5f0
-namespace ns_lambda_0b2c2920_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_0b2c2920_helper_func_cdecl(void* apArg)
+bool BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_0b2c2920_helper_func_cdecl
+}   // namespace ns_BSShadowFrustumLight_lambda_0b2c2920_helper_func_cdecl
 
 // @f4 0x1428da620
 namespace ns_BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7 {

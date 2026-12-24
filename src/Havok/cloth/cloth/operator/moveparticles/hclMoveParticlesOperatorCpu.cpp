@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x141eb1ae0
-namespace ns_hclMoveParticlesOperator_ctor_void {
+namespace ns_hclMoveParticlesOperator_ctor_hclMoveParticlesOperatorCpu {
 struct Object;
 
 struct Object
@@ -39,7 +39,7 @@ void* hclMoveParticlesOperator_ctor(Object* apArg1)
     hkStringPtr_operator_assign_char(&apArg1->m10, "Move Some Particles");
     return apArg1;
 }
-}   // namespace ns_hclMoveParticlesOperator_ctor_void
+}   // namespace ns_hclMoveParticlesOperator_ctor_hclMoveParticlesOperatorCpu
 
 // @f4 0x141eb1b50
 namespace ns_hclMoveParticlesOperator_spuElfsSupported {
@@ -68,7 +68,7 @@ struct Context {
     Buffer** buffers;
 };
 
-struct hclMoveParticlesOperator_141eb1b60 {
+struct LocalHclMoveParticlesOperator {
     char unused0[0x30];
     int bufferIndex;
     Bool hclMoveParticlesOperator_spuSupported(const Context* context) const;
@@ -76,7 +76,7 @@ struct hclMoveParticlesOperator_141eb1b60 {
 
 // src: RTTI (slot 4 of hclMoveParticlesOperator's vtable); the function's name is not known. Answers (as a one-byte
 // boolean by value) whether the operator's buffer has at most 0x400 particles.
-Bool hclMoveParticlesOperator_141eb1b60::hclMoveParticlesOperator_spuSupported(const Context* context) const
+Bool LocalHclMoveParticlesOperator::hclMoveParticlesOperator_spuSupported(const Context* context) const
 {
     if (context->buffers[bufferIndex]->count > 0x400) {
         return Bool(false);
@@ -145,8 +145,8 @@ void hclMoveParticlesOperator_executeCpu(void* first, void* second, const char* 
 namespace ns_hclMoveParticlesOperator_execute_float {
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long tlsIndex);
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern "C" const char string_92[];
-extern "C" const char string_2315[];
+extern "C" const char str_Et[];
+extern "C" const char str_TtMove_Some_Particles[];
 
 class hkMonitorStream
 {
@@ -239,7 +239,7 @@ void hclMoveParticlesOperator::_execute_float(hclSimClothInstance* simClothInsta
     hkMonitorStream::TimerEntry* cursor = monitor->uiUnknown08;
     if (cursor < monitor->uiUnknown18)
     {
-        cursor->uiUnknown00 = string_2315;
+        cursor->uiUnknown00 = str_TtMove_Some_Particles;
         cursor->uiUnknown08 = static_cast<hkUint32>(__rdtsc());
         monitor->uiUnknown08 = cursor + 1;
     }
@@ -280,7 +280,7 @@ void hclMoveParticlesOperator::_execute_float(hclSimClothInstance* simClothInsta
     cursor = monitor->uiUnknown08;
     if (cursor < monitor->uiUnknown18)
     {
-        cursor->uiUnknown00 = string_92;
+        cursor->uiUnknown00 = str_Et;
         cursor->uiUnknown08 = static_cast<hkUint32>(__rdtsc());
         monitor->uiUnknown08 = cursor + 1;
     }

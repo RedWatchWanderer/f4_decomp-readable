@@ -15,46 +15,46 @@
 #include <type_traits>
 
 // @f4 0x14269dd10
-namespace ns_bnet_HttpRequest_GetBodySize_33 {
+namespace ns_bnet_HttpRequest_GetBodySize_CdpKeyResult {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_33(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_CdpKeyResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_33
+}   // namespace ns_bnet_HttpRequest_GetBodySize_CdpKeyResult
 
 // @f4 0x14269de10
-namespace ns_bnet_HttpRequest_GetOperationId_33 {
+namespace ns_bnet_HttpRequest_GetOperationId_CdpKeyResult {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_33(Object* obj)
+void* bnet_HttpRequest_GetOperationId_CdpKeyResult(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_33
+}   // namespace ns_bnet_HttpRequest_GetOperationId_CdpKeyResult
 
 // @f4 0x14269de40
-namespace ns_bnet_HttpRequest_GetSetupError_33 {
+namespace ns_bnet_HttpRequest_GetSetupError_CdpKeyResult {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_33(Object* obj)
+void* bnet_HttpRequest_GetSetupError_CdpKeyResult(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_33
+}   // namespace ns_bnet_HttpRequest_GetSetupError_CdpKeyResult
 
 // @f4 0x14269de70
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_34 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_CdpKeyResult {
 struct Object;
 
 struct Object
@@ -65,17 +65,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_34(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_CdpKeyResult(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_34
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_CdpKeyResult
 
 // @f4 0x14269de90
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_34 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_CdpKeyResult {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_32(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_CdpKeyResult(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -84,12 +84,12 @@ void bnet_HttpRequest_SetAdditionalInfo_32(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_34
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_CdpKeyResult
 
 // @f4 0x14269ded0
-namespace ns_bnet_HttpRequest_SetError_33 {
+namespace ns_bnet_HttpRequest_SetError_CdpKeyResult {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -100,40 +100,40 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_83(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_33(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_CdpKeyResult(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_83(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpKeyResult(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_33
+}   // namespace ns_bnet_HttpRequest_SetError_CdpKeyResult
 
 // @f4 0x14269df10
-namespace ns_bnet_HttpRequest_SetOperationId_33 {
+namespace ns_bnet_HttpRequest_SetOperationId_CdpKeyResult {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_33(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_CdpKeyResult(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_33
+}   // namespace ns_bnet_HttpRequest_SetOperationId_CdpKeyResult
 
 // @f4 0x14269e070
-namespace ns_bnet_HttpRequest_SetSetupError_33 {
-void bnet_HttpRequest_SetSetupError_33(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_CdpKeyResult {
+void bnet_HttpRequest_SetSetupError_CdpKeyResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_33
+}   // namespace ns_bnet_HttpRequest_SetSetupError_CdpKeyResult
 
 // @f4 0x1426b9b40
-namespace ns_bnet_HttpRequest_dtor_33 {
+namespace ns_bnet_HttpRequest_dtor_SessionAuthResult {
 struct Member_1426b9b40 {
     ~Member_1426b9b40();   // 0x14260c2a0
 };
@@ -159,10 +159,10 @@ HttpRequest_1426b9b40::~HttpRequest_1426b9b40() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_33
+}   // namespace ns_bnet_HttpRequest_dtor_SessionAuthResult
 
 // @f4 0x1426b9d80
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_35 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_SessionAuthResult {
 struct Inner_1426916c0 {
     char pad00[0xc70];
     char member[1];  // C70
@@ -174,7 +174,7 @@ struct Object_1426916c0 {
 void* bnet_BaseHttpRequest_GetAdditionalInfo(Object_1426916c0* object);
 
 // The member at +0xc70 of the inner object, or bnet_BaseHttpRequest_GetAdditionalInfo's answer when there is none.
-void* bnet_HttpRequest_GetAdditionalInfo_35(Object_1426916c0* object)
+void* bnet_HttpRequest_GetAdditionalInfo_SessionAuthResult(Object_1426916c0* object)
 {
     Inner_1426916c0* inner = object->inner;
     if (inner) {
@@ -182,10 +182,10 @@ void* bnet_HttpRequest_GetAdditionalInfo_35(Object_1426916c0* object)
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(object);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_35
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_SessionAuthResult
 
 // @f4 0x1426b9da0
-namespace ns_bnet_HttpRequest_GetBody_34 {
+namespace ns_bnet_HttpRequest_GetBody_SessionAuthResult {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -195,7 +195,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_33(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_SessionAuthResult(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -203,49 +203,49 @@ void* bnet_HttpRequest_GetBody_33(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_34
+}   // namespace ns_bnet_HttpRequest_GetBody_SessionAuthResult
 
 // @f4 0x1426b9dc0
-namespace ns_bnet_HttpRequest_GetBodySize_34 {
+namespace ns_bnet_HttpRequest_GetBodySize_SessionAuthResult {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_34(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_SessionAuthResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_34
+}   // namespace ns_bnet_HttpRequest_GetBodySize_SessionAuthResult
 
 // @f4 0x1426b9dd0
-namespace ns_bnet_HttpRequest_GetOperationId_34 {
+namespace ns_bnet_HttpRequest_GetOperationId_SessionAuthResult {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_34(Object* obj)
+void* bnet_HttpRequest_GetOperationId_SessionAuthResult(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_34
+}   // namespace ns_bnet_HttpRequest_GetOperationId_SessionAuthResult
 
 // @f4 0x1426b9de0
-namespace ns_bnet_HttpRequest_GetSetupError_34 {
+namespace ns_bnet_HttpRequest_GetSetupError_SessionAuthResult {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_34(Object* obj)
+void* bnet_HttpRequest_GetSetupError_SessionAuthResult(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_34
+}   // namespace ns_bnet_HttpRequest_GetSetupError_SessionAuthResult
 
 // @f4 0x1426b9df0
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_35 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_SessionAuthResult {
 struct Object;
 
 struct Object
@@ -256,46 +256,46 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_35(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_SessionAuthResult(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_35
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_SessionAuthResult
 
 // @f4 0x1426b9e00
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_35 {
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult {
 extern "C" {
-    extern void bnet_impl_detail_FixedString_Append_19(void* rcx);
+    extern void bnet_impl_detail_FixedString_Append_char_512(void* rcx);
 }
 
-struct bnet_HttpRequest_SetAdditionalInfo_33_Object
+struct bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Object
 {
     uint8_t unk00[0x22648];
     void* ptr;
 };
 
-struct bnet_HttpRequest_SetAdditionalInfo_33_Inner
+struct bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Inner
 {
     uint8_t unk00[0xc68];
     uint64_t unk0c68;
 };
 
-extern "C" void bnet_HttpRequest_SetAdditionalInfo_33(bnet_HttpRequest_SetAdditionalInfo_33_Object* self)
+extern "C" void bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult(bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Object* self)
 {
-    bnet_HttpRequest_SetAdditionalInfo_33_Inner* inner = (bnet_HttpRequest_SetAdditionalInfo_33_Inner*)self->ptr;
+    bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Inner* inner = (bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Inner*)self->ptr;
     if (inner->unk0c68 == 0)
     {
-        bnet_HttpRequest_SetAdditionalInfo_33_Inner* arg_rcx = (bnet_HttpRequest_SetAdditionalInfo_33_Inner*)((uint8_t*)inner + 0xc60);
+        bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Inner* arg_rcx = (bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult_Inner*)((uint8_t*)inner + 0xc60);
         uint64_t* field_0x08 = (uint64_t*)((uint8_t*)arg_rcx + 0x8);
         *field_0x08 = 0;
         arg_rcx->unk00[0x10] = 0;
-        bnet_impl_detail_FixedString_Append_19(arg_rcx);
+        bnet_impl_detail_FixedString_Append_char_512(arg_rcx);
     }
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_35
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_SessionAuthResult
 
 // @f4 0x1426b9e40
-namespace ns_bnet_HttpRequest_SetError_34 {
+namespace ns_bnet_HttpRequest_SetError_SessionAuthResult {
 namespace bnet {
 
 class SessionAuthResult;
@@ -307,7 +307,7 @@ struct Session_1426b9e40 {
     uint64_t value;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_84(void* a, Session_1426b9e40** b, uint64_t c, uint64_t d, int e);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult(void* a, Session_1426b9e40** b, uint64_t c, uint64_t d, int e);
 
 template <class T>
 class HttpRequest {
@@ -316,55 +316,55 @@ public:
     virtual void v1() {}
     virtual void v2() {}
     virtual void v3() {}
-    virtual void* bnet_HttpRequest_SetError_34(void* a, uint64_t b, uint64_t c);
+    virtual void* bnet_HttpRequest_SetError_SessionAuthResult(void* a, uint64_t b, uint64_t c);
 
     char pad08[0x22640];
     Session_1426b9e40* session;     // 0x22648
 };
 
 template <class T>
-void* HttpRequest<T>::bnet_HttpRequest_SetError_34(void* a, uint64_t b, uint64_t c)
+void* HttpRequest<T>::bnet_HttpRequest_SetError_SessionAuthResult(void* a, uint64_t b, uint64_t c)
 {
     session->value = b;
-    bnet_impl_UniquePtrFactory_StaticCast_84(a, &session, b, c, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_SessionAuthResult(a, &session, b, c, 0);
     return a;
 }
 
 template class HttpRequest<Callback<SessionAuthResult, HttpResponseInfo> >;
 
 }
-}   // namespace ns_bnet_HttpRequest_SetError_34
+}   // namespace ns_bnet_HttpRequest_SetError_SessionAuthResult
 
 // @f4 0x1426b9e90
-namespace ns_bnet_HttpRequest_SetOperationId_34 {
+namespace ns_bnet_HttpRequest_SetOperationId_SessionAuthResult {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_34(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_SessionAuthResult(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_34
+}   // namespace ns_bnet_HttpRequest_SetOperationId_SessionAuthResult
 
 // @f4 0x1426b9ea0
-namespace ns_bnet_HttpRequest_SetSetupError_34 {
-void bnet_HttpRequest_SetSetupError_34(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_SessionAuthResult {
+void bnet_HttpRequest_SetSetupError_SessionAuthResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_34
+}   // namespace ns_bnet_HttpRequest_SetSetupError_SessionAuthResult
 
 // @f4 0x1426bb620
-namespace ns_bnet_HttpRequest_ctor_33 {
+namespace ns_bnet_HttpRequest_ctor_LegalDocument {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -381,7 +381,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -406,10 +406,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -426,7 +426,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426bbfe0 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -459,13 +459,13 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426bbfe0*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_33
+}   // namespace ns_bnet_HttpRequest_ctor_LegalDocument
 
 // @f4 0x1426bbe20
-namespace ns_bnet_HttpRequest_dtor_34 {
+namespace ns_bnet_HttpRequest_dtor_LegalDocument {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -491,18 +491,18 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_34
+}   // namespace ns_bnet_HttpRequest_dtor_LegalDocument
 
 // @f4 0x1426bc320
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_36 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_LegalDocument {
 extern void* bnet_BaseHttpRequest_GetAdditionalInfo(void* a1);
 
 class DataContainer {
 public:
-    void* bnet_HttpRequest_GetAdditionalInfo_36();
+    void* bnet_HttpRequest_GetAdditionalInfo_LegalDocument();
 };
 
-void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_36()
+void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_LegalDocument()
 {
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(this) + 0x22648);
     if (data != nullptr) {
@@ -510,10 +510,10 @@ void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_36()
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(this);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_36
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_LegalDocument
 
 // @f4 0x1426bc370
-namespace ns_bnet_HttpRequest_GetBody_35 {
+namespace ns_bnet_HttpRequest_GetBody_LegalDocument {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -523,7 +523,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_34(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_LegalDocument(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -531,49 +531,49 @@ void* bnet_HttpRequest_GetBody_34(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_35
+}   // namespace ns_bnet_HttpRequest_GetBody_LegalDocument
 
 // @f4 0x1426bc390
-namespace ns_bnet_HttpRequest_GetBodySize_35 {
+namespace ns_bnet_HttpRequest_GetBodySize_LegalDocument {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_35(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_LegalDocument(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_35
+}   // namespace ns_bnet_HttpRequest_GetBodySize_LegalDocument
 
 // @f4 0x1426bc3a0
-namespace ns_bnet_HttpRequest_GetOperationId_35 {
+namespace ns_bnet_HttpRequest_GetOperationId_LegalDocument {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_35(Object* obj)
+void* bnet_HttpRequest_GetOperationId_LegalDocument(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_35
+}   // namespace ns_bnet_HttpRequest_GetOperationId_LegalDocument
 
 // @f4 0x1426bc3b0
-namespace ns_bnet_HttpRequest_GetSetupError_35 {
+namespace ns_bnet_HttpRequest_GetSetupError_LegalDocument {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_35(Object* obj)
+void* bnet_HttpRequest_GetSetupError_LegalDocument(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_35
+}   // namespace ns_bnet_HttpRequest_GetSetupError_LegalDocument
 
 // @f4 0x1426bc3c0
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_36 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_LegalDocument {
 struct Object;
 
 struct Object
@@ -584,17 +584,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_36(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_LegalDocument(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_36
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_LegalDocument
 
 // @f4 0x1426bc3d0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_36 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_LegalDocument {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_34(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_LegalDocument(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -603,12 +603,12 @@ void bnet_HttpRequest_SetAdditionalInfo_34(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_36
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_LegalDocument
 
 // @f4 0x1426bc400
-namespace ns_bnet_HttpRequest_SetError_35 {
+namespace ns_bnet_HttpRequest_SetError_LegalDocument {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -619,46 +619,46 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_40(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_35(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_LegalDocument(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_40(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_LegalDocument_5(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_35
+}   // namespace ns_bnet_HttpRequest_SetError_LegalDocument
 
 // @f4 0x1426bc430
-namespace ns_bnet_HttpRequest_SetOperationId_35 {
+namespace ns_bnet_HttpRequest_SetOperationId_LegalDocument {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_35(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_LegalDocument(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_35
+}   // namespace ns_bnet_HttpRequest_SetOperationId_LegalDocument
 
 // @f4 0x1426bc590
-namespace ns_bnet_HttpRequest_SetSetupError_35 {
-void bnet_HttpRequest_SetSetupError_35(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_LegalDocument {
+void bnet_HttpRequest_SetSetupError_LegalDocument(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_35
+}   // namespace ns_bnet_HttpRequest_SetSetupError_LegalDocument
 
 // @f4 0x1426c1a50
-namespace ns_bnet_HttpRequest_ctor_34 {
+namespace ns_bnet_HttpRequest_ctor_BeamUserData {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -675,7 +675,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -700,10 +700,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -720,7 +720,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426c1fd0 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -753,13 +753,13 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::BeamUserData>, bnet::Http
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426c1fd0*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_34
+}   // namespace ns_bnet_HttpRequest_ctor_BeamUserData
 
 // @f4 0x1426c1df0
-namespace ns_bnet_HttpRequest_dtor_35 {
+namespace ns_bnet_HttpRequest_dtor_BeamUserData {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -785,18 +785,18 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_35
+}   // namespace ns_bnet_HttpRequest_dtor_BeamUserData
 
 // @f4 0x1426c2250
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_37 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_BeamUserData {
 extern void* bnet_BaseHttpRequest_GetAdditionalInfo(void* a1);
 
 class DataContainer {
 public:
-    void* bnet_HttpRequest_GetAdditionalInfo_37();
+    void* bnet_HttpRequest_GetAdditionalInfo_BeamUserData();
 };
 
-void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_37()
+void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_BeamUserData()
 {
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(this) + 0x22648);
     if (data != nullptr) {
@@ -804,10 +804,10 @@ void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_37()
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(this);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_37
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_BeamUserData
 
 // @f4 0x1426c22c0
-namespace ns_bnet_HttpRequest_GetBody_36 {
+namespace ns_bnet_HttpRequest_GetBody_BeamUserData {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -817,7 +817,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_35(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_BeamUserData(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -825,49 +825,49 @@ void* bnet_HttpRequest_GetBody_35(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_36
+}   // namespace ns_bnet_HttpRequest_GetBody_BeamUserData
 
 // @f4 0x1426c22e0
-namespace ns_bnet_HttpRequest_GetBodySize_36 {
+namespace ns_bnet_HttpRequest_GetBodySize_BeamUserData {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_36(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_BeamUserData(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_36
+}   // namespace ns_bnet_HttpRequest_GetBodySize_BeamUserData
 
 // @f4 0x1426c22f0
-namespace ns_bnet_HttpRequest_GetOperationId_36 {
+namespace ns_bnet_HttpRequest_GetOperationId_BeamUserData {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_36(Object* obj)
+void* bnet_HttpRequest_GetOperationId_BeamUserData(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_36
+}   // namespace ns_bnet_HttpRequest_GetOperationId_BeamUserData
 
 // @f4 0x1426c2300
-namespace ns_bnet_HttpRequest_GetSetupError_36 {
+namespace ns_bnet_HttpRequest_GetSetupError_BeamUserData {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_36(Object* obj)
+void* bnet_HttpRequest_GetSetupError_BeamUserData(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_36
+}   // namespace ns_bnet_HttpRequest_GetSetupError_BeamUserData
 
 // @f4 0x1426c2310
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_37 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_BeamUserData {
 struct Object;
 
 struct Object
@@ -878,17 +878,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_37(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_BeamUserData(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_37
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_BeamUserData
 
 // @f4 0x1426c2320
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_37 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_BeamUserData {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_35(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_BeamUserData(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -897,12 +897,12 @@ void bnet_HttpRequest_SetAdditionalInfo_35(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_37
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_BeamUserData
 
 // @f4 0x1426c2360
-namespace ns_bnet_HttpRequest_SetError_36 {
+namespace ns_bnet_HttpRequest_SetError_BeamUserData {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -913,40 +913,40 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_91(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_36(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_BeamUserData(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_91(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamUserData(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_36
+}   // namespace ns_bnet_HttpRequest_SetError_BeamUserData
 
 // @f4 0x1426c23a0
-namespace ns_bnet_HttpRequest_SetOperationId_36 {
+namespace ns_bnet_HttpRequest_SetOperationId_BeamUserData {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_36(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_BeamUserData(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_36
+}   // namespace ns_bnet_HttpRequest_SetOperationId_BeamUserData
 
 // @f4 0x1426c2500
-namespace ns_bnet_HttpRequest_SetSetupError_36 {
-void bnet_HttpRequest_SetSetupError_36(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_BeamUserData {
+void bnet_HttpRequest_SetSetupError_BeamUserData(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_36
+}   // namespace ns_bnet_HttpRequest_SetSetupError_BeamUserData
 
 // @f4 0x1426c30a0
-namespace ns_bnet_HttpRequest_dtor_36 {
+namespace ns_bnet_HttpRequest_dtor_BeamAuthResult {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -972,18 +972,18 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_36
+}   // namespace ns_bnet_HttpRequest_dtor_BeamAuthResult
 
 // @f4 0x1426c32e0
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_38 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_BeamAuthResult {
 extern void* bnet_BaseHttpRequest_GetAdditionalInfo(void* a1);
 
 class DataContainer {
 public:
-    void* bnet_HttpRequest_GetAdditionalInfo_38();
+    void* bnet_HttpRequest_GetAdditionalInfo_BeamAuthResult();
 };
 
-void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_38()
+void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_BeamAuthResult()
 {
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(this) + 0x22648);
     if (data != nullptr) {
@@ -991,10 +991,10 @@ void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_38()
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(this);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_38
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_BeamAuthResult
 
 // @f4 0x1426c3300
-namespace ns_bnet_HttpRequest_GetBody_37 {
+namespace ns_bnet_HttpRequest_GetBody_BeamAuthResult {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -1004,7 +1004,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_36(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_BeamAuthResult(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -1012,49 +1012,49 @@ void* bnet_HttpRequest_GetBody_36(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_37
+}   // namespace ns_bnet_HttpRequest_GetBody_BeamAuthResult
 
 // @f4 0x1426c3320
-namespace ns_bnet_HttpRequest_GetBodySize_37 {
+namespace ns_bnet_HttpRequest_GetBodySize_BeamAuthResult {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_37(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_BeamAuthResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_37
+}   // namespace ns_bnet_HttpRequest_GetBodySize_BeamAuthResult
 
 // @f4 0x1426c3330
-namespace ns_bnet_HttpRequest_GetOperationId_37 {
+namespace ns_bnet_HttpRequest_GetOperationId_BeamAuthResult {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_37(Object* obj)
+void* bnet_HttpRequest_GetOperationId_BeamAuthResult(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_37
+}   // namespace ns_bnet_HttpRequest_GetOperationId_BeamAuthResult
 
 // @f4 0x1426c3340
-namespace ns_bnet_HttpRequest_GetSetupError_37 {
+namespace ns_bnet_HttpRequest_GetSetupError_BeamAuthResult {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_37(Object* obj)
+void* bnet_HttpRequest_GetSetupError_BeamAuthResult(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_37
+}   // namespace ns_bnet_HttpRequest_GetSetupError_BeamAuthResult
 
 // @f4 0x1426c3350
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_38 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_BeamAuthResult {
 struct Object;
 
 struct Object
@@ -1065,17 +1065,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_38(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_BeamAuthResult(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_38
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_BeamAuthResult
 
 // @f4 0x1426c3360
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_38 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_UniquePtr_BeamAuthResult {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_36(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_UniquePtr_BeamAuthResult(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -1084,12 +1084,12 @@ void bnet_HttpRequest_SetAdditionalInfo_36(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_38
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UniquePtr_BeamAuthResult
 
 // @f4 0x1426c33a0
-namespace ns_bnet_HttpRequest_SetError_37 {
+namespace ns_bnet_HttpRequest_SetError_BeamAuthResult {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -1100,46 +1100,46 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_92(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_37(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_BeamAuthResult(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_92(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_BeamAuthResult(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_37
+}   // namespace ns_bnet_HttpRequest_SetError_BeamAuthResult
 
 // @f4 0x1426c33e0
-namespace ns_bnet_HttpRequest_SetOperationId_37 {
+namespace ns_bnet_HttpRequest_SetOperationId_BeamAuthResult {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_37(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_BeamAuthResult(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_37
+}   // namespace ns_bnet_HttpRequest_SetOperationId_BeamAuthResult
 
 // @f4 0x1426c33f0
-namespace ns_bnet_HttpRequest_SetSetupError_37 {
-void bnet_HttpRequest_SetSetupError_37(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_BeamAuthResult {
+void bnet_HttpRequest_SetSetupError_BeamAuthResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_37
+}   // namespace ns_bnet_HttpRequest_SetSetupError_BeamAuthResult
 
 // @f4 0x1426c3df0
-namespace ns_bnet_HttpRequest_ctor_35 {
+namespace ns_bnet_HttpRequest_ctor_UpgradeTokenResult {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -1156,7 +1156,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -1181,10 +1181,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -1201,7 +1201,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426c4310 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -1234,13 +1234,13 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::UpgradeTokenResult>, bnet
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426c4310*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_35
+}   // namespace ns_bnet_HttpRequest_ctor_UpgradeTokenResult
 
 // @f4 0x1426c40b0
-namespace ns_bnet_HttpRequest_dtor_37 {
+namespace ns_bnet_HttpRequest_dtor_UpgradeTokenResult {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -1266,18 +1266,18 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_37
+}   // namespace ns_bnet_HttpRequest_dtor_UpgradeTokenResult
 
 // @f4 0x1426c46e0
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_39 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_UpgradeTokenResult {
 extern void* bnet_BaseHttpRequest_GetAdditionalInfo(void* a1);
 
 class DataContainer {
 public:
-    void* bnet_HttpRequest_GetAdditionalInfo_39();
+    void* bnet_HttpRequest_GetAdditionalInfo_UpgradeTokenResult();
 };
 
-void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_39()
+void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_UpgradeTokenResult()
 {
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(this) + 0x22648);
     if (data != nullptr) {
@@ -1285,10 +1285,10 @@ void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_39()
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(this);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_39
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_UpgradeTokenResult
 
 // @f4 0x1426c4770
-namespace ns_bnet_HttpRequest_GetBody_38 {
+namespace ns_bnet_HttpRequest_GetBody_UpgradeTokenResult {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -1298,7 +1298,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_37(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_UpgradeTokenResult(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -1306,49 +1306,49 @@ void* bnet_HttpRequest_GetBody_37(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_38
+}   // namespace ns_bnet_HttpRequest_GetBody_UpgradeTokenResult
 
 // @f4 0x1426c4790
-namespace ns_bnet_HttpRequest_GetBodySize_38 {
+namespace ns_bnet_HttpRequest_GetBodySize_UpgradeTokenResult {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_38(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_UpgradeTokenResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_38
+}   // namespace ns_bnet_HttpRequest_GetBodySize_UpgradeTokenResult
 
 // @f4 0x1426c47a0
-namespace ns_bnet_HttpRequest_GetOperationId_38 {
+namespace ns_bnet_HttpRequest_GetOperationId_UpgradeTokenResult {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_38(Object* obj)
+void* bnet_HttpRequest_GetOperationId_UpgradeTokenResult(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_38
+}   // namespace ns_bnet_HttpRequest_GetOperationId_UpgradeTokenResult
 
 // @f4 0x1426c47b0
-namespace ns_bnet_HttpRequest_GetSetupError_38 {
+namespace ns_bnet_HttpRequest_GetSetupError_UpgradeTokenResult {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_38(Object* obj)
+void* bnet_HttpRequest_GetSetupError_UpgradeTokenResult(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_38
+}   // namespace ns_bnet_HttpRequest_GetSetupError_UpgradeTokenResult
 
 // @f4 0x1426c4840
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_39 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UpgradeTokenResult {
 struct Object;
 
 struct Object
@@ -1359,17 +1359,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_39(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_UpgradeTokenResult(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_39
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_UpgradeTokenResult
 
 // @f4 0x1426c4850
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_39 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_UpgradeTokenResult {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_37(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_UpgradeTokenResult(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -1378,12 +1378,12 @@ void bnet_HttpRequest_SetAdditionalInfo_37(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_39
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_UpgradeTokenResult
 
 // @f4 0x1426c4890
-namespace ns_bnet_HttpRequest_SetError_38 {
+namespace ns_bnet_HttpRequest_SetError_UpgradeTokenResult {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -1394,46 +1394,46 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_93(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_38(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_UpgradeTokenResult(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_93(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_UpgradeTokenResult(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_38
+}   // namespace ns_bnet_HttpRequest_SetError_UpgradeTokenResult
 
 // @f4 0x1426c48d0
-namespace ns_bnet_HttpRequest_SetOperationId_38 {
+namespace ns_bnet_HttpRequest_SetOperationId_UpgradeTokenResult {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_38(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_UpgradeTokenResult(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_38
+}   // namespace ns_bnet_HttpRequest_SetOperationId_UpgradeTokenResult
 
 // @f4 0x1426c4a30
-namespace ns_bnet_HttpRequest_SetSetupError_38 {
-void bnet_HttpRequest_SetSetupError_38(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_UpgradeTokenResult {
+void bnet_HttpRequest_SetSetupError_UpgradeTokenResult(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_38
+}   // namespace ns_bnet_HttpRequest_SetSetupError_UpgradeTokenResult
 
 // @f4 0x1426c69d0
-namespace ns_bnet_HttpRequest_ctor_36 {
+namespace ns_bnet_HttpRequest_ctor_ExternalAccountInfo {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -1450,7 +1450,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -1475,10 +1475,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -1495,7 +1495,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426c6ee0 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -1528,13 +1528,13 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::ExternalAccountInfo>, bne
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426c6ee0*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_36
+}   // namespace ns_bnet_HttpRequest_ctor_ExternalAccountInfo
 
 // @f4 0x1426c6c30
-namespace ns_bnet_HttpRequest_dtor_38 {
+namespace ns_bnet_HttpRequest_dtor_ExternalAccountInfo {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -1560,18 +1560,18 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_38
+}   // namespace ns_bnet_HttpRequest_dtor_ExternalAccountInfo
 
 // @f4 0x1426c7280
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_40 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_ExternalAccountInfo {
 extern void* bnet_BaseHttpRequest_GetAdditionalInfo(void* a1);
 
 class DataContainer {
 public:
-    void* bnet_HttpRequest_GetAdditionalInfo_40();
+    void* bnet_HttpRequest_GetAdditionalInfo_ExternalAccountInfo();
 };
 
-void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_40()
+void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_ExternalAccountInfo()
 {
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(this) + 0x22648);
     if (data != nullptr) {
@@ -1579,10 +1579,10 @@ void* DataContainer::bnet_HttpRequest_GetAdditionalInfo_40()
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(this);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_40
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_ExternalAccountInfo
 
 // @f4 0x1426c72a0
-namespace ns_bnet_HttpRequest_GetBody_39 {
+namespace ns_bnet_HttpRequest_GetBody_ExternalAccountInfo {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -1592,7 +1592,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_38(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_ExternalAccountInfo(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -1600,49 +1600,49 @@ void* bnet_HttpRequest_GetBody_38(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_39
+}   // namespace ns_bnet_HttpRequest_GetBody_ExternalAccountInfo
 
 // @f4 0x1426c72c0
-namespace ns_bnet_HttpRequest_GetBodySize_39 {
+namespace ns_bnet_HttpRequest_GetBodySize_ExternalAccountInfo {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_39(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_ExternalAccountInfo(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_39
+}   // namespace ns_bnet_HttpRequest_GetBodySize_ExternalAccountInfo
 
 // @f4 0x1426c72d0
-namespace ns_bnet_HttpRequest_GetOperationId_39 {
+namespace ns_bnet_HttpRequest_GetOperationId_ExternalAccountInfo {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_39(Object* obj)
+void* bnet_HttpRequest_GetOperationId_ExternalAccountInfo(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_39
+}   // namespace ns_bnet_HttpRequest_GetOperationId_ExternalAccountInfo
 
 // @f4 0x1426c72e0
-namespace ns_bnet_HttpRequest_GetSetupError_39 {
+namespace ns_bnet_HttpRequest_GetSetupError_ExternalAccountInfo {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_39(Object* obj)
+void* bnet_HttpRequest_GetSetupError_ExternalAccountInfo(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_39
+}   // namespace ns_bnet_HttpRequest_GetSetupError_ExternalAccountInfo
 
 // @f4 0x1426c72f0
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_40 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ExternalAccountInfo {
 struct Object;
 
 struct Object
@@ -1653,17 +1653,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_40(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_ExternalAccountInfo(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_40
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ExternalAccountInfo
 
 // @f4 0x1426c7310
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_40 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_ExternalAccountInfo {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_38(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_ExternalAccountInfo(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -1672,12 +1672,12 @@ void bnet_HttpRequest_SetAdditionalInfo_38(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_40
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_ExternalAccountInfo
 
 // @f4 0x1426c7340
-namespace ns_bnet_HttpRequest_SetError_39 {
+namespace ns_bnet_HttpRequest_SetError_ExternalAccountInfo {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -1688,48 +1688,48 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_94(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_ExternalAccountInfo(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_39(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_ExternalAccountInfo(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_94(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_ExternalAccountInfo(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_39
+}   // namespace ns_bnet_HttpRequest_SetError_ExternalAccountInfo
 
 // @f4 0x1426c7370
-namespace ns_bnet_HttpRequest_SetOperationId_39 {
+namespace ns_bnet_HttpRequest_SetOperationId_ExternalAccountInfo {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_39(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_ExternalAccountInfo(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_39
+}   // namespace ns_bnet_HttpRequest_SetOperationId_ExternalAccountInfo
 
 // @f4 0x1426c74d0
-namespace ns_bnet_HttpRequest_SetSetupError_39 {
+namespace ns_bnet_HttpRequest_SetSetupError_ExternalAccountInfo {
 struct Obj {
     char m_pad_0x0[0x22660];
     void* m_value;
 };
 
-void bnet_HttpRequest_SetSetupError_39(Obj* self, void* v) { self->m_value = v; }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_39
+void bnet_HttpRequest_SetSetupError_ExternalAccountInfo(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_bnet_HttpRequest_SetSetupError_ExternalAccountInfo
 
 // @f4 0x1426d9e70
-namespace ns_bnet_HttpRequest_ctor_37 {
+namespace ns_bnet_HttpRequest_ctor_SessionAuthResult {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -1746,7 +1746,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -1771,10 +1771,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -1791,7 +1791,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426da1c0 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -1824,19 +1824,19 @@ bnet::HttpRequest<bnet::Callback<bnet::SessionAuthResult, bnet::HttpResponseInfo
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426da1c0*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_37
+}   // namespace ns_bnet_HttpRequest_ctor_SessionAuthResult
 
 // @f4 0x1426dc260
-namespace ns_bnet_HttpRequest_ctor_38 {
+namespace ns_bnet_HttpRequest_ctor_CdpAuthenticationResult {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -1853,7 +1853,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -1878,10 +1878,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -1898,7 +1898,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426dc6f0 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -1931,13 +1931,13 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::CdpAuthenticationResult>,
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426dc6f0*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_38
+}   // namespace ns_bnet_HttpRequest_ctor_CdpAuthenticationResult
 
 // @f4 0x1426dc490
-namespace ns_bnet_HttpRequest_dtor_39 {
+namespace ns_bnet_HttpRequest_dtor_CdpAuthenticationResult {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -1963,10 +1963,10 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_39
+}   // namespace ns_bnet_HttpRequest_dtor_CdpAuthenticationResult
 
 // @f4 0x1426dc9c0
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_41 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_CdpAuthenticationResult {
 extern void* bnet_BaseHttpRequest_GetAdditionalInfo(void* a1);
 
 class DataContainer {
@@ -1982,10 +1982,10 @@ void* DataContainer::GetData()
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(this);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_41
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_CdpAuthenticationResult
 
 // @f4 0x1426dc9e0
-namespace ns_bnet_HttpRequest_GetBody_40 {
+namespace ns_bnet_HttpRequest_GetBody_CdpAuthenticationResult {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -1995,7 +1995,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_39(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_CdpAuthenticationResult(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -2003,49 +2003,49 @@ void* bnet_HttpRequest_GetBody_39(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_40
+}   // namespace ns_bnet_HttpRequest_GetBody_CdpAuthenticationResult
 
 // @f4 0x1426dca00
-namespace ns_bnet_HttpRequest_GetBodySize_40 {
+namespace ns_bnet_HttpRequest_GetBodySize_CdpAuthenticationResult {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_40(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_CdpAuthenticationResult(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_40
+}   // namespace ns_bnet_HttpRequest_GetBodySize_CdpAuthenticationResult
 
 // @f4 0x1426dca10
-namespace ns_bnet_HttpRequest_GetOperationId_40 {
+namespace ns_bnet_HttpRequest_GetOperationId_CdpAuthenticationResult {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_40(Object* obj)
+void* bnet_HttpRequest_GetOperationId_CdpAuthenticationResult(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_40
+}   // namespace ns_bnet_HttpRequest_GetOperationId_CdpAuthenticationResult
 
 // @f4 0x1426dca20
-namespace ns_bnet_HttpRequest_GetSetupError_40 {
+namespace ns_bnet_HttpRequest_GetSetupError_CdpAuthenticationResult {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_40(Object* obj)
+void* bnet_HttpRequest_GetSetupError_CdpAuthenticationResult(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_40
+}   // namespace ns_bnet_HttpRequest_GetSetupError_CdpAuthenticationResult
 
 // @f4 0x1426dca30
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_41 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_CdpAuthenticationResult {
 struct Object;
 
 struct Object
@@ -2056,17 +2056,17 @@ struct Object
 
 void bnet_GlobalInfo_IsSslCertificateIgnored(void*);
 
-void bnet_HttpRequest_IsSslCertificateIgnored_41(Object* apArg1)
+void bnet_HttpRequest_IsSslCertificateIgnored_CdpAuthenticationResult(Object* apArg1)
 {
     bnet_GlobalInfo_IsSslCertificateIgnored(&apArg1->m22658);
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_41
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_CdpAuthenticationResult
 
 // @f4 0x1426dca40
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_41 {
-void bnet_impl_detail_FixedString_Append_19(void* apArg1);
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_CdpAuthenticationResult {
+void bnet_impl_detail_FixedString_Append_char_512(void* apArg1);
 
-void bnet_HttpRequest_SetAdditionalInfo_39(void* apArg1)
+void bnet_HttpRequest_SetAdditionalInfo_CdpAuthenticationResult(void* apArg1)
 {
     apArg1 = *(void**)((char*)apArg1 + 0x22648);
     if (*(void**)((char*)apArg1 + 0x250) != nullptr)
@@ -2075,12 +2075,12 @@ void bnet_HttpRequest_SetAdditionalInfo_39(void* apArg1)
     apArg1 = (char*)apArg1 + 0x248;
     *(void**)((char*)apArg1 + 8) = nullptr;
     *((char*)apArg1 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_19(apArg1);
+    bnet_impl_detail_FixedString_Append_char_512(apArg1);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_41
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_CdpAuthenticationResult
 
 // @f4 0x1426dca80
-namespace ns_bnet_HttpRequest_SetError_40 {
+namespace ns_bnet_HttpRequest_SetError_CdpAuthenticationResult {
 struct Nested {
     uint8_t unknown000[0x28];
     void* unknown028;
@@ -2091,48 +2091,48 @@ struct Object {
     Nested* unknown22648;
 };
 
-void bnet_impl_UniquePtrFactory_StaticCast_95(void* target, Nested** field, void* value, void* context, int flags);
+void bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult(void* target, Nested** field, void* value, void* context, int flags);
 
-void* bnet_HttpRequest_SetError_40(Object* object, void* target, void* value, void* context)
+void* bnet_HttpRequest_SetError_CdpAuthenticationResult(Object* object, void* target, void* value, void* context)
 {
     object->unknown22648->unknown028 = value;
-    bnet_impl_UniquePtrFactory_StaticCast_95(target, &object->unknown22648, value, context, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_BaseCallback_CdpAuthenticationResult(target, &object->unknown22648, value, context, 0);
     return target;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_40
+}   // namespace ns_bnet_HttpRequest_SetError_CdpAuthenticationResult
 
 // @f4 0x1426dcac0
-namespace ns_bnet_HttpRequest_SetOperationId_40 {
+namespace ns_bnet_HttpRequest_SetOperationId_CdpAuthenticationResult {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_40(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_CdpAuthenticationResult(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_40
+}   // namespace ns_bnet_HttpRequest_SetOperationId_CdpAuthenticationResult
 
 // @f4 0x1426dcc20
-namespace ns_bnet_HttpRequest_SetSetupError_40 {
+namespace ns_bnet_HttpRequest_SetSetupError_CdpAuthenticationResult {
 struct Obj {
     char m_pad_0x0[0x22660];
     void* m_value;
 };
 
-void bnet_HttpRequest_SetSetupError_40(Obj* self, void* v) { self->m_value = v; }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_40
+void bnet_HttpRequest_SetSetupError_CdpAuthenticationResult(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_bnet_HttpRequest_SetSetupError_CdpAuthenticationResult
 
 // @f4 0x1426dd5a0
-namespace ns_bnet_HttpRequest_ctor_39 {
+namespace ns_bnet_HttpRequest_ctor_FixedString_40 {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -2149,7 +2149,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -2174,10 +2174,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -2194,7 +2194,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426dd900 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -2227,13 +2227,13 @@ bnet::HttpRequest<bnet::Callback<bnet::_impl::FixedString<40, 1, 1, bnet::_impl:
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426dd900*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_39
+}   // namespace ns_bnet_HttpRequest_ctor_FixedString_40
 
 // @f4 0x1426dd720
-namespace ns_bnet_HttpRequest_dtor_40 {
+namespace ns_bnet_HttpRequest_dtor_FixedString_40 {
 struct Member {
     ~Member();   // 0x14260c2a0
 };
@@ -2259,10 +2259,10 @@ HttpRequest::~HttpRequest() {
     }
     m_cb_ctx = 0;
 }
-}   // namespace ns_bnet_HttpRequest_dtor_40
+}   // namespace ns_bnet_HttpRequest_dtor_FixedString_40
 
 // @f4 0x1426ddb30
-namespace ns_bnet_HttpRequest_GetAdditionalInfo_42 {
+namespace ns_bnet_HttpRequest_GetAdditionalInfo_FixedString_40 {
 struct Inner {
     char pad00[0x290];
     char member[1];  // 290
@@ -2274,7 +2274,7 @@ struct Object {
 void* bnet_BaseHttpRequest_GetAdditionalInfo(Object* object);
 
 // The member at +0x290 of the inner object, or bnet_BaseHttpRequest_GetAdditionalInfo's answer when there is none.
-void* bnet_HttpRequest_GetAdditionalInfo_41(Object* object)
+void* bnet_HttpRequest_GetAdditionalInfo_FixedString_40(Object* object)
 {
     Inner* inner = object->inner;
     if (inner) {
@@ -2282,10 +2282,10 @@ void* bnet_HttpRequest_GetAdditionalInfo_41(Object* object)
     }
     return bnet_BaseHttpRequest_GetAdditionalInfo(object);
 }
-}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_42
+}   // namespace ns_bnet_HttpRequest_GetAdditionalInfo_FixedString_40
 
 // @f4 0x1426ddb50
-namespace ns_bnet_HttpRequest_GetBody_41 {
+namespace ns_bnet_HttpRequest_GetBody_FixedString_40 {
 struct StandInStruct {
     uint8_t pad0[0x215d8];
     void* field215d8;
@@ -2295,7 +2295,7 @@ struct StandInStruct {
     void* field215f8;
 };
 
-void* bnet_HttpRequest_GetBody_40(StandInStruct* obj)
+void* bnet_HttpRequest_GetBody_FixedString_40(StandInStruct* obj)
 {
     void* rax = obj->field215d8;
     if (obj->field215e8 != rax) {
@@ -2303,49 +2303,49 @@ void* bnet_HttpRequest_GetBody_40(StandInStruct* obj)
     }
     return &obj->field215f8;
 }
-}   // namespace ns_bnet_HttpRequest_GetBody_41
+}   // namespace ns_bnet_HttpRequest_GetBody_FixedString_40
 
 // @f4 0x1426ddb70
-namespace ns_bnet_HttpRequest_GetBodySize_41 {
+namespace ns_bnet_HttpRequest_GetBodySize_FixedString_40 {
 struct StandInStruct {
     uint8_t pad0[0x215f0];
     void* field;
 };
 
-void* bnet_HttpRequest_GetBodySize_41(StandInStruct* obj)
+void* bnet_HttpRequest_GetBodySize_FixedString_40(StandInStruct* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetBodySize_41
+}   // namespace ns_bnet_HttpRequest_GetBodySize_FixedString_40
 
 // @f4 0x1426ddb80
-namespace ns_bnet_HttpRequest_GetOperationId_41 {
+namespace ns_bnet_HttpRequest_GetOperationId_FixedString_40 {
 struct Object {
     uint8_t pad0[0x22648];
     void** ptrArray;
 };
 
-void* bnet_HttpRequest_GetOperationId_41(Object* obj)
+void* bnet_HttpRequest_GetOperationId_FixedString_40(Object* obj)
 {
     return obj->ptrArray[1];
 }
-}   // namespace ns_bnet_HttpRequest_GetOperationId_41
+}   // namespace ns_bnet_HttpRequest_GetOperationId_FixedString_40
 
 // @f4 0x1426ddb90
-namespace ns_bnet_HttpRequest_GetSetupError_41 {
+namespace ns_bnet_HttpRequest_GetSetupError_FixedString_40 {
 struct Object {
     uint8_t pad0[0x22660];
     void* field;
 };
 
-void* bnet_HttpRequest_GetSetupError_41(Object* obj)
+void* bnet_HttpRequest_GetSetupError_FixedString_40(Object* obj)
 {
     return obj->field;
 }
-}   // namespace ns_bnet_HttpRequest_GetSetupError_41
+}   // namespace ns_bnet_HttpRequest_GetSetupError_FixedString_40
 
 // @f4 0x1426ddba0
-namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_42 {
+namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_FixedString_40 {
 extern "C" bool bnet_GlobalInfo_IsSslCertificateIgnored(const void* self);
 
 namespace bnet
@@ -2387,65 +2387,65 @@ namespace bnet
         return bnet_GlobalInfo_IsSslCertificateIgnored(&m_subobject);
     }
 }
-}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_42
+}   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_FixedString_40
 
 // @f4 0x1426ddbb0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_42 {
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_FixedString_40 {
 struct LargeStruct {
     uint8_t unk00[0x22648];
 };
 
-extern void bnet_impl_detail_FixedString_Append_19(void* arg);
+extern void bnet_impl_detail_FixedString_Append_char_512(void* arg);
 
-void bnet_HttpRequest_SetAdditionalInfo_40(LargeStruct* large)
+void bnet_HttpRequest_SetAdditionalInfo_FixedString_40(LargeStruct* large)
 {
     void* inner = *(void**)((uint8_t*)large + 0x22648);
     if (*(uint64_t*)((uint8_t*)inner + 0x288) == 0) {
         uint8_t* block = (uint8_t*)inner + 0x280;
         *(uint64_t*)(block + 8) = 0;
         *(uint8_t*)(block + 0x10) = 0;
-        bnet_impl_detail_FixedString_Append_19(block);
+        bnet_impl_detail_FixedString_Append_char_512(block);
     }
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_42
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_FixedString_40
 
 // @f4 0x1426ddbf0
-namespace ns_bnet_HttpRequest_SetError_41 {
-uint64_t bnet_impl_UniquePtrFactory_StaticCast_96(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
+namespace ns_bnet_HttpRequest_SetError_FixedString_40 {
+uint64_t bnet_impl_UniquePtrFactory_StaticCast_FixedString_40(uint64_t, uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t bnet_HttpRequest_SetError_41(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+uint64_t bnet_HttpRequest_SetError_FixedString_40(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x22648);
     *reinterpret_cast<uint64_t*>(value1 + 0x60) = arg3;
-    bnet_impl_UniquePtrFactory_StaticCast_96(arg2, arg1 + 0x22648, arg3, arg4, 0);
+    bnet_impl_UniquePtrFactory_StaticCast_FixedString_40(arg2, arg1 + 0x22648, arg3, arg4, 0);
     return arg2;
 }
-}   // namespace ns_bnet_HttpRequest_SetError_41
+}   // namespace ns_bnet_HttpRequest_SetError_FixedString_40
 
 // @f4 0x1426ddc30
-namespace ns_bnet_HttpRequest_SetOperationId_41 {
+namespace ns_bnet_HttpRequest_SetOperationId_FixedString_40 {
 struct Object
 {
     uint8_t pad0[0x22648];
     void** vtable;
 };
 
-void bnet_HttpRequest_SetOperationId_41(Object* obj, void* value)
+void bnet_HttpRequest_SetOperationId_FixedString_40(Object* obj, void* value)
 {
     obj->vtable[1] = value;
 }
-}   // namespace ns_bnet_HttpRequest_SetOperationId_41
+}   // namespace ns_bnet_HttpRequest_SetOperationId_FixedString_40
 
 // @f4 0x1426ddd90
-namespace ns_bnet_HttpRequest_SetSetupError_41 {
-void bnet_HttpRequest_SetSetupError_41(void* rcx, void* rdx)
+namespace ns_bnet_HttpRequest_SetSetupError_FixedString_40 {
+void bnet_HttpRequest_SetSetupError_FixedString_40(void* rcx, void* rdx)
 {
     *(void**)((uintptr_t)rcx + 0x22660) = rdx;
 }
-}   // namespace ns_bnet_HttpRequest_SetSetupError_41
+}   // namespace ns_bnet_HttpRequest_SetSetupError_FixedString_40
 
 // @f4 0x1426dddc0
-namespace ns_bnet_HttpRequest_SetAdditionalInfo_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char {
+namespace ns_bnet_HttpRequest_SetAdditionalInfo_512_0 {
 class Target {
 public:
     virtual void Unk00();
@@ -2458,20 +2458,20 @@ public:
 };
 
 // Forwards the member at +0x10 of the argument to the target's slot 6.
-void bnet_HttpRequest_SetAdditionalInfo_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char(Target* target, char* argument)
+void bnet_HttpRequest_SetAdditionalInfo_512_0(Target* target, char* argument)
 {
     target->Call(argument + 0x10);
 }
-}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char
+}   // namespace ns_bnet_HttpRequest_SetAdditionalInfo_512_0
 
 // @f4 0x1426dde30
-namespace ns_bnet_HttpRequest_ctor_40 {
+namespace ns_bnet_HttpRequest_ctor_BeamAuthResult {
 // src: PDB 1.10.155
 
 extern "C" const char bnet_MediaTypes_APPLICATION_JSON[];
 
 struct SmallVec;
-void bnet_impl_FixedVector_CopyStaticToDynamic_8(SmallVec* self, size_t cap);
+void bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(SmallVec* self, size_t cap);
 void std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(SmallVec* self, const char* const* val);
 
 struct SmallVec {
@@ -2488,7 +2488,7 @@ struct SmallVec {
         } else {
             size_t next = count + 1;
             if (next > 3) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_8(this, next);
+                bnet_impl_FixedVector_CopyStaticToDynamic_wchar_t(this, next);
                 std_vector_wchar_t_bnet_impl_StdAllocator_wchar_t_push_back_2(this, &val);
                 count = static_cast<size_t>(end - begin);
             } else {
@@ -2513,10 +2513,10 @@ struct CbBase {
 };
 
 struct Member215d8;
-void bnet_impl_JsonBuilder_ctor_void(Member215d8* self);
+void bnet_impl_JsonBuilder_ctor(Member215d8* self);
 struct Member215d8 {
     uint8_t unk00[0x1070];
-    Member215d8() { bnet_impl_JsonBuilder_ctor_void(this); }
+    Member215d8() { bnet_impl_JsonBuilder_ctor(this); }
     ~Member215d8();
 };
 
@@ -2533,7 +2533,7 @@ struct __declspec(novtable) HttpRequestBase {
     }
 };
 
-struct HttpRequest_1426de020 { void AddUserAgentHeader(const void* globalInfo); };
+struct LocalHttpRequest { void AddUserAgentHeader(const void* globalInfo); };
 
 namespace bnet {
 namespace _impl {
@@ -2566,7 +2566,7 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::BeamAuthResult>, bnet::Ht
     , m_22648(cb.Clone())
 {
     m_22660 = 0;
-    reinterpret_cast<HttpRequest_1426de020*>(this)->AddUserAgentHeader(globalInfo);
+    reinterpret_cast<LocalHttpRequest*>(this)->AddUserAgentHeader(globalInfo);
     headers.PushBack(bnet_MediaTypes_APPLICATION_JSON);
 }
-}   // namespace ns_bnet_HttpRequest_ctor_40
+}   // namespace ns_bnet_HttpRequest_ctor_BeamAuthResult

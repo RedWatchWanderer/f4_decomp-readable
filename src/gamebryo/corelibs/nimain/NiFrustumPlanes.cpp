@@ -4,7 +4,7 @@
 #include <cmath>
 
 // @f4 0x141bab570
-namespace ns_NiFrustumPlanes_Set_NiFrustum_NiTransform {
+namespace ns_NiFrustumPlanes_Set_NiFrustum {
 class NiPoint3 {
 public:
     float x;
@@ -149,7 +149,7 @@ void NiFrustumPlanes::Set(const NiFrustum& frustum, const NiTransform& world)
         planes[kBottom] = NiPlane(normal, eye);
     }
 }
-}   // namespace ns_NiFrustumPlanes_Set_NiFrustum_NiTransform
+}   // namespace ns_NiFrustumPlanes_Set_NiFrustum
 
 // @f4 0x142aeeff0
 namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiFrustumPlanes {

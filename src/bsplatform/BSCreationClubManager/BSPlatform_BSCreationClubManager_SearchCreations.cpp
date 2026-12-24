@@ -76,7 +76,7 @@ namespace BSPlatform
     typedef std::_Func_base<void, BNetResult, uint64_t, const CreationArray&> ErasedCreationsHandler;
 
     // src: RTTI for the search-creations completion handler
-    extern const struct CreationsHandlerVtable std_Func_impl_vftable_179;
+    extern const struct CreationsHandlerVtable std_Func_impl_vftable_lambda_19d063ef;
 
     struct SearchCreationsCapture
     {
@@ -93,7 +93,7 @@ namespace BSPlatform
     struct SearchCreationsHandler
     {
         explicit SearchCreationsHandler(SearchCreationsCapture captured)
-            : vtable(&std_Func_impl_vftable_179), captured(captured)
+            : vtable(&std_Func_impl_vftable_lambda_19d063ef), captured(captured)
         {
         }
 

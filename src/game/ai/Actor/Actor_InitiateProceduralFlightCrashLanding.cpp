@@ -131,7 +131,7 @@ public:
     __forceinline void DecRef();
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
 struct TLSBlock {
@@ -143,11 +143,11 @@ struct TLSBlock {
 
 struct ScopedMemContext {
     uint32_t saved;
-    __forceinline ScopedMemContext(uint32_t ctx) : saved(etMemContextS_2) {
-        etMemContextS_2 = ctx;
+    __forceinline ScopedMemContext(uint32_t ctx) : saved(etMemContextS) {
+        etMemContextS = ctx;
     }
     __forceinline ~ScopedMemContext() {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 };
 
@@ -172,12 +172,12 @@ struct PlayerCharacterAccess {
 extern PlayerCharacterAccess* pPlayer_2; // ?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A
 extern TES* tes_2; // ?tes@@3PEAVTES@@EA
 extern int iFlyLandingPreferredSpeed_uValue_str;
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3; // ?pinstanceS@
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // ?pinstanceS@
 extern BSFixedString IMovementSetGoal_TypeString; // ?TypeString@IMovementSetGoal@@2VBSFixedString@@B
 extern NiPoint3 DefaultRotationSpeedMultS_Actor; // DefaultRotationSpeedMultS
 // tls via __declspec(thread)
 
-PathContext_Access* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess_Access* process);
+PathContext_Access* AIProcess_GetPackageThatIsRunning_2(AIProcess_Access* process);
 TESObjectCELL_Access* TES_GetCurrentCell(TES* tes);
 void TESObjectCELL_GetWorldXandY(TESObjectCELL_Access* cell, float& worldX, float& worldY);
 bool TES_GetLandHeight(TES* tes, const NiPoint3& point, float& height);
@@ -198,9 +198,9 @@ float Actor_GetNormalizedAcceleration(const Actor* actor);
 BSPathingRequest* BSPathingRequest_ctor(BSPathingRequest* params);
 BSPathingLocation& BSPathingLocation_operator_assign(BSPathingLocation* dst, const BSPathingLocation& src);
 void BSPathingLocation_dtor(BSPathingLocation* loc);
-BSPathingLocation* BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation* dst, const BSPathingLocation& src);
-uint32_t BSTArray_Add_QuestPathingRequest(void* array, BSPathingLocation* point);
-uint32_t BSTArray_Add_PathBuilderClosePoint(void* array, BSPathingLocation* point, NiPoint3 offset);
+BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* dst, const BSPathingLocation& src);
+uint32_t BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void* array, BSPathingLocation* point);
+uint32_t BSTArray_Add_BSPathingNode(void* array, BSPathingLocation* point, NiPoint3 offset);
 float Actor_GetFlightRadius(const Actor* actor);
 float Actor_GetHeight(const Actor* actor);
 float Actor_GetRadius(const Actor* actor);
@@ -238,7 +238,7 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
     bool result = false;
     AIProcess_Access* process = reinterpret_cast<AIProcess_Access*>(self->pCurrentProcess);
     if (process) {
-        PathContext_Access* context = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
+        PathContext_Access* context = AIProcess_GetPackageThatIsRunning_2(process);
         if (process->processLevel <= 1 && context && !TestFlagBit(context->flags, 13)) {
             result = true;
 
@@ -281,9 +281,9 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
         }
     }
 
-    etMemContextS_2 = 0x6d;
-    Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_3, &locStart, self);
-    Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_3, &locDest, dest, self->pParentCell);
+    etMemContextS = 0x6d;
+    Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &locStart, self);
+    Pathing_MakePathingLocation_NiPoint3_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_Pathing, &locDest, dest, self->pParentCell);
 
     void* mpMem = ::operator new(sizeof(MovementParameters));
     MovementParameters* mpRaw;
@@ -339,11 +339,11 @@ bool Actor_InitiateProceduralFlightCrashLanding(Actor* self)
 
     BSPathingLocation tmpLoc1, tmpLoc2, tmpLoc3, tmpLoc4;
     BSPathingSolution* pSol;
-    pSol = sppath.pPtr; BSTArray_Add_QuestPathingRequest(&pSol->virtualNodes, BSPathingLocation_ctor_BSPathingLocation(&tmpLoc1, locStart));
-    pSol = sppath.pPtr; BSTArray_Add_QuestPathingRequest(&pSol->virtualNodes, BSPathingLocation_ctor_BSPathingLocation(&tmpLoc2, locDest));
+    pSol = sppath.pPtr; BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSol->virtualNodes, BSPathingLocation_ctor_2(&tmpLoc1, locStart));
+    pSol = sppath.pPtr; BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(&pSol->virtualNodes, BSPathingLocation_ctor_2(&tmpLoc2, locDest));
     BSPathingSolution_SetLoadedVirtualNodeIndices(sppath.pPtr, 0, 1);
-    pSol = sppath.pPtr; BSTArray_Add_PathBuilderClosePoint(&pSol->nodes, BSPathingLocation_ctor_BSPathingLocation(&tmpLoc3, locStart), NiPoint3::ZERO);
-    pSol = sppath.pPtr; BSTArray_Add_PathBuilderClosePoint(&pSol->nodes, BSPathingLocation_ctor_BSPathingLocation(&tmpLoc4, locDest), NiPoint3::ZERO);
+    pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc3, locStart), NiPoint3::ZERO);
+    pSol = sppath.pPtr; BSTArray_Add_BSPathingNode(&pSol->nodes, BSPathingLocation_ctor_2(&tmpLoc4, locDest), NiPoint3::ZERO);
 
     EventSource* evSrc = reinterpret_cast<EventSource*>(self->spMovementController.pPtr);
     EventBase* ev = evSrc->GetEvent(&IMovementSetGoal_TypeString);

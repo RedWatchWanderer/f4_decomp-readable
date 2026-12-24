@@ -275,7 +275,7 @@ public:
     static void CalculateAnticipatedLocation(TESObjectREFR*, float, NiPoint3&);
 };
 
-bool CanTunnel_CombatTunnelPath(const NiPoint3&); // CanTunnel
+bool CanTunnel(const NiPoint3&); // CanTunnel
 
 class Actor : public TESObjectREFR
 {
@@ -460,7 +460,7 @@ void CombatTunnelPathController::ExitTunnel(Actor* apActor, CombatPath* apPath)
             const NiPoint3* lastLocation = spPath->QLastLocation();
             if (!(fabsf(lastLocation->x - exitLocation.Location.x) < real_41200000 &&
                   fabsf(lastLocation->y - exitLocation.Location.y) < real_41200000) &&
-                CanTunnel_CombatTunnelPath(exitLocation.Location))
+                CanTunnel(exitLocation.Location))
             {
                 apActor->SetPosition(exitLocation.Location, true);
             }

@@ -83,7 +83,7 @@ void* hkbLookAtModifierInternalState_dtor(Object* apArg1)
 }   // namespace ns_hkbLookAtModifierInternalState_dtor
 
 // @f4 0x141de5220
-namespace ns_hkbLookAtModifierInternalState_operator_new_u_int64_void {
+namespace ns_hkbLookAtModifierInternalState_operator_new_hkbLookAtModifierInternalStateReflection {
 class hkbLookAtModifierInternalState {
 public:
     static void * operator new(unsigned __int64, void *);
@@ -93,7 +93,7 @@ void * hkbLookAtModifierInternalState::operator new(unsigned __int64, void * arg
 {
     return arg1;
 }
-}   // namespace ns_hkbLookAtModifierInternalState_operator_new_u_int64_void
+}   // namespace ns_hkbLookAtModifierInternalState_operator_new_hkbLookAtModifierInternalStateReflection
 
 // @f4 0x141de5230
 namespace ns_hkbLookAtModifierInternalState_operator_delete {
@@ -185,7 +185,7 @@ void init_hkbLookAtModifierInternalStateClass()
 // @f4 0x142afd990
 namespace ns_init_hkbLookAtModifierInternalStateTypeInfo {
 // src: modding community (Havok hkTypeInfo)
-struct hkTypeInfo_142afd990
+struct LocalHkTypeInfo
 {
     const char* typeName;       // 0x00
     const char* scopedName;     // 0x08
@@ -195,7 +195,7 @@ struct hkTypeInfo_142afd990
     uint64_t    size;           // 0x28
 };
 
-extern hkTypeInfo_142afd990 hkbLookAtModifierInternalStateTypeInfo;
+extern LocalHkTypeInfo hkbLookAtModifierInternalStateTypeInfo;
 
 const void* getVtablehkbLookAtModifierInternalState(); // the class's vtable
 void        finishLoadedObjecthkbLookAtModifierInternalState(); // finishes a loaded object

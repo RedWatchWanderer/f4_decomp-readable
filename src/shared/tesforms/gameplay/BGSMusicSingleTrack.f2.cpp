@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 
 // @f4 0x1404b98f0
-namespace ns_ArrayPartitionRecursive_BGSMusicSingleTrack {
+namespace ns_ArrayPartitionRecursive_float_ArrayQuickSortFunctor {
 template <class T>
 struct ArrayQuickSortFunctor {
     bool operator()(const T& value, const T& pivot) const { return value > pivot; }
@@ -48,4 +48,4 @@ unsigned ArrayPartitionRecursive(BSTArray<float, BSTArrayHeapAllocator>& arArray
     memcpy(&end, &temp, sizeof(end));
     return last;
 }
-}   // namespace ns_ArrayPartitionRecursive_BGSMusicSingleTrack
+}   // namespace ns_ArrayPartitionRecursive_float_ArrayQuickSortFunctor

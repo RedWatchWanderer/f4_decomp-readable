@@ -41,7 +41,7 @@ struct Object
 };
 
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern int NiRefObject_ms_uiObjects;
@@ -54,16 +54,16 @@ Object* DetectionState_ctor(Object* apArg1)
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     apArg1->m0 = DetectionState_vftable;
-    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m10 = NiPoint3_ZERO;
     apArg1->m14 = NiPoint3_ZERO_y;
     apArg1->m18 = NiPoint3_ZERO_z;
-    apArg1->m1c = NiPoint3_ZERO_2;
+    apArg1->m1c = NiPoint3_ZERO;
     apArg1->m20 = NiPoint3_ZERO_y;
     apArg1->m24 = NiPoint3_ZERO_z;
-    apArg1->m28 = NiPoint3_ZERO_2;
+    apArg1->m28 = NiPoint3_ZERO;
     apArg1->m2c = NiPoint3_ZERO_y;
     apArg1->m30 = NiPoint3_ZERO_z;
-    apArg1->m34 = NiPoint3_ZERO_2;
+    apArg1->m34 = NiPoint3_ZERO;
     apArg1->m38 = NiPoint3_ZERO_y;
     (&apArg1->m3c)[0] = NiPoint3_ZERO_z;
     apArg1->m40 = 0xff7fffff;
@@ -187,7 +187,7 @@ struct Object
     int m50;
 };
 
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -204,16 +204,16 @@ void DetectionState_Clear(Object* apArg1)
     fLast360LOSTimeStamp = -3.4028234663852886e+38f;
     apArg1->m48 = *(int*)&fLast360LOSTimeStamp;
 
-    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m10 = NiPoint3_ZERO;
     apArg1->m14 = NiPoint3_ZERO_y;
     apArg1->m18 = NiPoint3_ZERO_z;
-    apArg1->m1c = NiPoint3_ZERO_2;
+    apArg1->m1c = NiPoint3_ZERO;
     apArg1->m20 = NiPoint3_ZERO_y;
     apArg1->m24 = NiPoint3_ZERO_z;
-    apArg1->m28 = NiPoint3_ZERO_2;
+    apArg1->m28 = NiPoint3_ZERO;
     apArg1->m2c = NiPoint3_ZERO_y;
     apArg1->m30 = NiPoint3_ZERO_z;
-    apArg1->m34 = NiPoint3_ZERO_2;
+    apArg1->m34 = NiPoint3_ZERO;
     apArg1->m38 = NiPoint3_ZERO_y;
     apArg1->m3c = NiPoint3_ZERO_z;
 }
@@ -273,7 +273,7 @@ namespace ns_DetectionState_SaveGame {
 struct BGSSaveGameBuffer;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t requiredSize);
 
-void BGSSaveGameBuffer_SaveData_NiMatrix3_u_int_u_int(BGSSaveGameBuffer*, const void*, uint32_t, uint32_t);
+void BGSSaveGameBuffer_SaveData_NiMatrix3(BGSSaveGameBuffer*, const void*, uint32_t, uint32_t);
 
 struct NiPoint3 {
     float x, y, z;
@@ -306,7 +306,7 @@ struct BGSSaveGameBuffer {
         case 1: Write(*static_cast<const uint8_t*>(source)); break;
         case 2: Write(*static_cast<const uint16_t*>(source)); break;
         case 4: Write(*static_cast<const uint32_t*>(source)); break;
-        default: BGSSaveGameBuffer_SaveData_NiMatrix3_u_int_u_int(this, source, length, 0);
+        default: BGSSaveGameBuffer_SaveData_NiMatrix3(this, source, length, 0);
         }
     }
 };

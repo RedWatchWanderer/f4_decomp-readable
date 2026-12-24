@@ -6,7 +6,7 @@
 #include <process.h>
 
 // @f4 0x14291bf70
-namespace ns_Umbra_ImpSemaphore_ctor_Umbra_String_int_int {
+namespace ns_Umbra_ImpSemaphore_ctor_String {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* attributes, int32_t initialCount, int32_t maximumCount, const char* name);
 
 struct SemaphoreName {
@@ -15,7 +15,7 @@ struct SemaphoreName {
     uint64_t unk10;
 };
 
-extern "C" void** Umbra_ImpSemaphore_ctor_Umbra_String_int_int(void** out, SemaphoreName* name, int32_t initialCount, int32_t maximumCount)
+extern "C" void** Umbra_ImpSemaphore_ctor_String(void** out, SemaphoreName* name, int32_t initialCount, int32_t maximumCount)
 {
     const char* namePtr = nullptr;
     if (name->unk10 != reinterpret_cast<uint64_t>(&name->unk08)) {
@@ -24,17 +24,17 @@ extern "C" void** Umbra_ImpSemaphore_ctor_Umbra_String_int_int(void** out, Semap
     *out = CreateSemaphoreA(nullptr, initialCount, maximumCount, namePtr);
     return out;
 }
-}   // namespace ns_Umbra_ImpSemaphore_ctor_Umbra_String_int_int
+}   // namespace ns_Umbra_ImpSemaphore_ctor_String
 
 // @f4 0x14291bfc0
-namespace ns_Umbra_ImpSemaphore_ctor_int_int {
+namespace ns_Umbra_ImpSemaphore_ctor {
 // Creates the semaphore with the given counts.
-HANDLE* Umbra_ImpSemaphore_ctor_int_int(HANDLE* semaphore, LONG initial, LONG maximum)
+HANDLE* Umbra_ImpSemaphore_ctor(HANDLE* semaphore, LONG initial, LONG maximum)
 {
     *semaphore = CreateSemaphoreA(0, initial, maximum, 0);
     return semaphore;
 }
-}   // namespace ns_Umbra_ImpSemaphore_ctor_int_int
+}   // namespace ns_Umbra_ImpSemaphore_ctor
 
 // @f4 0x14291c2a0
 namespace ns_Umbra_ImpSemaphore_dtor {

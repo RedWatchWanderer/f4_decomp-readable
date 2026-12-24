@@ -1,17 +1,13 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <intrin.h>
 
 class Actor;
 class BSFixedString;
 
-struct MemoryManager
-{
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-extern __declspec(thread) int32_t etMemContextS_2; // allocation context of the current thread
+extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 MemoryManager* MemoryManager_Instance();
@@ -40,10 +36,10 @@ struct AllocationContext
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
-    void Leave() { etMemContextS_2 = previous; }
+    void Leave() { etMemContextS = previous; }
 };
 
 // Reference-counted description of a script object type.
@@ -140,7 +136,7 @@ struct VirtualMachine
     virtual void SetCallableFromTasklets(const char* scriptClass, const char* name, bool callable);
 };
 
-ScriptType BSScript_TypeInfo_ctor_BSScriptTypeInfo(ObjectType*& type, bool constant);
+ScriptType BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(ObjectType*& type, bool constant);
 ScriptType BSScript_ArrayWrapper_Actor_QTypeInfo(VirtualMachine* machine);
 
 namespace BSScript
@@ -161,10 +157,10 @@ namespace BSScript
     struct NoReturnType {};
 
     // Stand-in for BSScript::NF_util::NativeFunctionBase; its constructor is the function named in the class name.
-    class BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_ : public IFunction
+    class BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_ : public IFunction
     {
     public:
-        BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_(const char* name, const char* scriptClass, bool isStatic, uint32_t parameterCount);
+        BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(const char* name, const char* scriptClass, bool isStatic, uint32_t parameterCount);
 
         uint32_t references;
         const char* name;
@@ -181,7 +177,7 @@ namespace BSScript
         uint32_t userFlags;
         const char* documentation;
     };
-    typedef BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int_ NativeFunctionBase;
+    typedef BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_ NativeFunctionBase;
 
     template <class Tag, class R> class NativeFunction0 : public NativeFunctionBase
     {
@@ -254,19 +250,19 @@ namespace BSScript
     };
 
     // Stand-in for the six-parameter native function class; its constructor is the function named in the class name.
-    class BSScript_NativeFunction6_ctor_BGSGameBindings_ : public NativeFunctionBase
+    class BSScript_NativeFunction6_ctor_StaticFunctionTag_ : public NativeFunctionBase
     {
     public:
-        BSScript_NativeFunction6_ctor_BGSGameBindings_(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine);
+        BSScript_NativeFunction6_ctor_StaticFunctionTag_(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine);
         NativeCallback callback;
     };
 
     template <class Tag, class R, class A, class B, class C, class D, class E, class F>
-    class NativeLatentFunction6 : public BSScript_NativeFunction6_ctor_BGSGameBindings_
+    class NativeLatentFunction6 : public BSScript_NativeFunction6_ctor_StaticFunctionTag_
     {
     public:
         NativeLatentFunction6(const char* name, const char* scriptClass, NativeCallback function, VirtualMachine*& machine)
-            : BSScript_NativeFunction6_ctor_BGSGameBindings_(name, scriptClass, function, machine)
+            : BSScript_NativeFunction6_ctor_StaticFunctionTag_(name, scriptClass, function, machine)
         {
             returnType = TypeOf<R>::Get(machine);
             isLatent = true;
@@ -381,32 +377,32 @@ void GameScript_st_Game_GetCharismaAV();
 void GameScript_st_Game_GetIntelligenceAV();
 void GameScript_st_Game_GetAgilityAV();
 void GameScript_st_Game_GetLuckAV();
-IFunction* BSScript_NativeFunction5_ctor_BGSGameBindings_4(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_BGSDebugBindings_2(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction5_ctor_BGSGameBindings_2(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction5_ctor_BGSGameBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction4_ctor_BGSGameBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_BGSListForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction4_ctor_StaticFunctionTag(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_TESForm_int_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSGameBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_TESForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_TESObjectREFR_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_Actor_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSGameBindings_6(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_ActorValueInfo(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_BGSDebugBindings_3(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_BGSGameBindings_5(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction1_ctor_BGSGameBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_bool_BSFixedString(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction1_ctor_int(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction1_ctor_BGSBGSMessageBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSGameBindings_5(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_Actor_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction3_ctor_BGSGameBindings_3(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSGameBindings_4(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_bool(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_BGSSoundDescriptorForm(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction3_ctor_BGSGameBindings_2(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction3_ctor_BGSGameBindings(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_TESObjectREFR_float(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_float(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction5_ctor_BGSGameBindings_3(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
-IFunction* BSScript_NativeFunction2_ctor_BGSGameBindings_7(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_TESObjectREFR(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
+IFunction* BSScript_NativeFunction2_ctor_BGSCameraShot(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_void_bool_bool_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
 IFunction* BSScript_NativeFunction0_BSScript_StaticFunctionTag_ActorValueInfo_ctor(void*, const char*, const char*, NativeCallback, VirtualMachine*&);
@@ -429,14 +425,14 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("ClearPrison", "Game", GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, void, bool>("EnablePipboyHDRMask", "Game", GameScript_BindGameToScript_st_Game_EnablePipboyHDRMask_Game_EnablePipboyHDRMask, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, void, const BSFixedString&>("Error", "Game", GameScript_st_Game_Error, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSGameBindings_4, "FadeOutGame", "Game", GameScript_st_Game_FadeOutGame, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_BGSDebugBindings_2, "FastTravel", "Game", GameScript_st_Game_FastTravel, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSGameBindings_2, "FindClosestReferenceOfType", "Game", GameScript_st_Game_FindClosestReferenceOfType, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSGameBindings, "FindClosestReferenceOfAnyTypeInList", "Game", GameScript_st_Game_FindClosestReferenceOfAnyTypeInList, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSGameBindings_2, "FindRandomReferenceOfType", "Game", GameScript_st_Game_FindRandomReferenceOfType, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSGameBindings, "FindRandomReferenceOfAnyTypeInList", "Game", GameScript_st_Game_FindRandomReferenceOfAnyTypeInList, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction4_ctor_BGSGameBindings, "FindClosestActor", "Game", GameScript_st_Game_FindClosestActor, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction4_ctor_BGSGameBindings, "FindRandomActor", "Game", GameScript_st_Game_FindRandomActor, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_StaticFunctionTag_bool, "FadeOutGame", "Game", GameScript_st_Game_FadeOutGame, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR, "FastTravel", "Game", GameScript_st_Game_FastTravel, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_StaticFunctionTag_TESForm, "FindClosestReferenceOfType", "Game", GameScript_st_Game_FindClosestReferenceOfType, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSListForm, "FindClosestReferenceOfAnyTypeInList", "Game", GameScript_st_Game_FindClosestReferenceOfAnyTypeInList, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_StaticFunctionTag_TESForm, "FindRandomReferenceOfType", "Game", GameScript_st_Game_FindRandomReferenceOfType, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction5_ctor_BGSListForm, "FindRandomReferenceOfAnyTypeInList", "Game", GameScript_st_Game_FindRandomReferenceOfAnyTypeInList, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction4_ctor_StaticFunctionTag, "FindClosestActor", "Game", GameScript_st_Game_FindClosestActor, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction4_ctor_StaticFunctionTag, "FindRandomActor", "Game", GameScript_st_Game_FindRandomActor, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction3<StaticFunctionTag, void, bool, bool, bool>("ForceDisableSSRGodraysDirLight", "Game", GameScript_BindGameToScript_st_Game_ForceDisableSSRGodraysDirLight_Game_ForceDisableSSRGodraysDirLight, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("ForceThirdPerson", "Game", GameScript_BindGameToScript_st_Game_ForceThirdPerson_Game_ForceThirdPerson, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("ForceFirstPerson", "Game", GameScript_BindGameToScript_st_Game_ForceFirstPerson_Game_ForceFirstPerson, machine));
@@ -445,7 +441,7 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, int32_t>("GetDifficulty", "Game", GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty, machine));
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_TESForm_int_ctor, "GetForm", "Game", GameScript_BindGameToScript_st_Game_GetForm_Game_GetForm, machine));
     machine->SetCallableFromTasklets("Game", "GetForm", true);
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_BGSGameBindings, "GetFormFromFile", "Game", GameScript_st_Game_GetFormFromFile, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_StaticFunctionTag_TESForm, "GetFormFromFile", "Game", GameScript_st_Game_GetFormFromFile, machine));
     machine->SetCallableFromTasklets("Game", "GetFormFromFile", true);
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, float, const BSFixedString&>("GetGameSettingFloat", "Game", GameScript_st_Game_GetGameSettingFloat, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, int32_t, const BSFixedString&>("GetGameSettingInt", "Game", GameScript_st_Game_GetGameSettingInt, machine));
@@ -459,7 +455,7 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
             AllocationContext typeContext;
             typeContext.Enter(0x12);
             playerType = 0;
-            ScriptType playerResult = machine->GetObjectType(0x41, playerType) ? BSScript_TypeInfo_ctor_BSScriptTypeInfo(playerType, false) : ScriptType(ScriptType::kObject);
+            ScriptType playerResult = machine->GetObjectType(0x41, playerType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(playerType, false) : ScriptType(ScriptType::kObject);
             ReleaseObjectType(playerType);
             player->returnType = playerResult;
             typeContext.Leave();
@@ -476,7 +472,7 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, float>("GetRealHoursPassed", "Game", GameScript_st_Game_GetRealHoursPassed, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction1<StaticFunctionTag, uint32_t, uint32_t>("GetXPForLevel", "Game", GameScript_st_Game_GetXPForLevel, machine));
     machine->SetCallableFromTasklets("Game", "GetXPForLevel", true);
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_BGSGameBindings_6, "IncrementSkill", "Game", GameScript_st_Game_IncrementSkill, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_StaticFunctionTag_ActorValueInfo, "IncrementSkill", "Game", GameScript_st_Game_IncrementSkill, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction2<StaticFunctionTag, void, const BSFixedString&, int32_t>("IncrementStat", "Game", GameScript_st_Game_IncrementStat, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("InitializeMarkerDistances", "Game", GameScript_BindGameToScript_st_Game_InitializeMarkerDistances_Game_InitializeMarkerDistances, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, bool>("IsActivateControlsEnabled", "Game", GameScript_st_Game_IsActivateControlsEnabled, machine));
@@ -493,26 +489,26 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor, "IsPlayerInRadioRange", "Game", GameScript_BindGameToScript_st_Game_IsPlayerInRadioRange_Game_IsPlayerInRadioRange, machine));
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor, "IsPlayerListening", "Game", GameScript_BindGameToScript_st_Game_IsPlayerListening_Game_IsPlayerListening, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, bool>("IsPlayerRadioOn", "Game", GameScript_BindGameToScript_st_Game_IsPlayerRadioOn_Game_IsPlayerRadioOn, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_BGSDebugBindings_3, "IsPluginInstalled", "Game", GameScript_st_Game_IsPluginInstalled, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_bool_BSFixedString, "IsPluginInstalled", "Game", GameScript_st_Game_IsPluginInstalled, machine));
     machine->SetCallableFromTasklets("Game", "IsPluginInstalled", true);
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, bool>("IsSneakingControlsEnabled", "Game", GameScript_st_Game_IsSneakingControlsEnabled, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, bool>("IsVATSControlsEnabled", "Game", GameScript_st_Game_IsVATSControlsEnabled, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, bool>("IsVATSPlaybackActive", "Game", GameScript_BindGameToScript_st_Game_IsVATSPlaybackActive_Game_IsVATSPlaybackActive, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_BGSGameBindings_5, "PassTime", "Game", GameScript_st_Game_PassTime, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2, "PassTime", "Game", GameScript_st_Game_PassTime, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeLatentFunction6<StaticFunctionTag, void, const BSFixedString&, bool, bool, bool, bool, bool>("PlayBink", "Game", GameScript_latentST_Game_PlayBink, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("PrecacheCharGen", "Game", GameScript_BindGameToScript_st_Game_PrecacheCharGen_Game_PrecacheCharGen, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("PrecacheCharGenClear", "Game", GameScript_BindGameToScript_st_Game_PrecacheCharGenClear_Game_PrecacheCharGenClear, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_BGSGameBindings, "QueryStat", "Game", GameScript_st_Game_QueryStat, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_int, "QueryStat", "Game", GameScript_st_Game_QueryStat, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("QuitToMainMenu", "Game", GameScript_st_Game_QuitToMainMenu, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("RequestAutosave", "Game", GameScript_st_Game_RequestAutosave, machine));
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_BGSBGSMessageBindings, "RequestModel", "Game", GameScript_st_Game_RequestModel, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("RequestSave", "Game", GameScript_st_Game_RequestSave, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_BGSGameBindings_5, "RewardPlayerXP", "Game", GameScript_st_Game_RewardPlayerXP, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_StaticFunctionTag_bool, "RewardPlayerXP", "Game", GameScript_st_Game_RewardPlayerXP, machine));
     machine->BindNativeMethod(new (AllocA(0x58)) NativeFunction0<StaticFunctionTag, void>("ServeTime", "Game", GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime, machine));
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_Actor_ctor, "SetCameraTarget", "Game", GameScript_BindGameToScript_st_Game_SetCameraTarget_Game_SetCameraTarget, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_BGSGameBindings_5, "SetCharGenHUDMode", "Game", GameScript_BindGameToScript_st_Game_SetCharGenHUDMode_Game_SetCharGenHUDMode, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction3_ctor_BGSGameBindings_3, "SetInChargen", "Game", GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen, machine));
-    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_BGSGameBindings_4, "ShowPerkVaultBoyOnHUD", "Game", GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaultBoyOnHUD, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2, "SetCharGenHUDMode", "Game", GameScript_BindGameToScript_st_Game_SetCharGenHUDMode_Game_SetCharGenHUDMode, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction3_ctor_StaticFunctionTag_bool, "SetInChargen", "Game", GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen, machine));
+    machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction2_ctor_BGSSoundDescriptorForm, "ShowPerkVaultBoyOnHUD", "Game", GameScript_BindGameToScript_st_Game_ShowPerkVaultBoyOnHUD_Game_ShowPerkVaultBoyOnHUD, machine));
     machine->SetCallableFromTasklets("Game", "ShowPerkVaultBoyOnHUD", true);
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor, "SetInsideMemoryHUDMode", "Game", GameScript_BindGameToScript_st_Game_SetInsideMemoryHUDMode_Game_SetInsideMemoryHUDMode, machine));
     machine->BindNativeMethod(Make(AllocA(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor, "SetPlayerAIDriven", "Game", GameScript_BindGameToScript_st_Game_SetPlayerAIDriven_Game_SetPlayerAIDriven, machine));
@@ -520,20 +516,20 @@ void GameScript_BindGameToScript(VirtualMachine*& machine)
     machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor, "SetPlayerRadioFrequency", "Game", GameScript_BindGameToScript_st_Game_SetPlayerRadioFrequency_Game_SetPlayerRadioFrequency, machine));
     machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor, "SetPlayerReportCrime", "Game", GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime, machine));
     machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_float_ctor, "SetSittingRotation", "Game", GameScript_st_Game_SetSittingRotation, machine));
-    machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction3_ctor_BGSGameBindings_2, "ShakeCamera", "Game", GameScript_st_Game_ShakeCamera, machine));
-    machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction3_ctor_BGSGameBindings, "ShakeController", "Game", GameScript_st_Game_ShakeController, machine));
+    machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction3_ctor_StaticFunctionTag_TESObjectREFR_float, "ShakeCamera", "Game", GameScript_st_Game_ShakeCamera, machine));
+    machine->BindNativeMethod(Make(AllocM(0x58), BSScript_NativeFunction3_ctor_StaticFunctionTag_float, "ShakeController", "Game", GameScript_st_Game_ShakeController, machine));
     machine->BindNativeMethod(new (AllocM(0x58)) NativeFunction0<StaticFunctionTag, void>("ShowFatigueWarningOnHUD", "Game", GameScript_BindGameToScript_st_Game_ShowFatigueWarningOnHUD_Game_ShowFatigueWarningOnHUD, machine));
     machine->BindNativeMethod(new (AllocH(0x58)) NativeFunction0<StaticFunctionTag, void>("ShowTitleSequenceMenu", "Game", GameScript_BindGameToScript_st_Game_ShowTitleSequenceMenu_Game_ShowTitleSequenceMenu, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_ctor, "HideTitleSequenceMenu", "Game", GameScript_BindGameToScript_st_Game_HideTitleSequenceMenu_Game_HideTitleSequenceMenu, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_ctor_BGSBGSMessageBindings, "StartTitleSequence", "Game", GameScript_BindGameToScript_st_Game_StartTitleSequence_Game_StartTitleSequence, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_ctor_BGSBGSMessageBindings, "ShowPipboyBootSequence", "Game", GameScript_BindGameToScript_st_Game_ShowPipboyBootSequence_Game_ShowPipboyBootSequence, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_ctor, "ShowPipboyPlugin", "Game", GameScript_BindGameToScript_st_Game_ShowPipboyPlugin_Game_ShowPipboyPlugin, machine));
-    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction5_ctor_BGSGameBindings_3, "ShowRaceMenu", "Game", GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu, machine));
+    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction5_ctor_StaticFunctionTag_TESObjectREFR, "ShowRaceMenu", "Game", GameScript_BindGameToScript_st_Game_ShowRaceMenu_Game_ShowRaceMenu, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction0_BSScript_StaticFunctionTag_void_ctor, "ShowSPECIALMenu", "Game", GameScript_BindGameToScript_st_Game_ShowSPECIALMenu_Game_ShowSPECIALMenu, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_Actor_ctor, "ShowTrainingMenu", "Game", GameScript_BindGameToScript_st_Game_ShowTrainingMenu_Game_ShowTrainingMenu, machine));
-    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_ctor_BGSGameBindings_5, "TriggerScreenBlood", "Game", GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBlood, machine));
-    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction2_ctor_BGSGameBindings_7, "PlayEventCamera", "Game", GameScript_st_Game_PlayEventCamera, machine));
-    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_ctor_BGSDebugBindings_2, "StartDialogueCameraOrCenterOnTarget", "Game", GameScript_BindGameToScript_st_Game_StartDialogueCameraOrCenterOnTarget_Game_StartDialogueCameraOrCe, machine));
+    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_ctor_StaticFunctionTag_BGSGameBindings_2, "TriggerScreenBlood", "Game", GameScript_BindGameToScript_st_Game_TriggerScreenBlood_Game_TriggerScreenBlood, machine));
+    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction2_ctor_BGSCameraShot, "PlayEventCamera", "Game", GameScript_st_Game_PlayEventCamera, machine));
+    machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_ctor_StaticFunctionTag_TESObjectREFR, "StartDialogueCameraOrCenterOnTarget", "Game", GameScript_BindGameToScript_st_Game_StartDialogueCameraOrCenterOnTarget_Game_StartDialogueCameraOrCe, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction2_BSScript_StaticFunctionTag_void_bool_bool_ctor, "StopDialogueCamera", "Game", GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction1_BSScript_StaticFunctionTag_void_bool_ctor, "TurnPlayerRadioOn", "Game", GameScript_BindGameToScript_st_Game_TurnPlayerRadioOn_Game_TurnPlayerRadioOn, machine));
     machine->BindNativeMethod(Make(AllocH(0x58), BSScript_NativeFunction0_BSScript_StaticFunctionTag_bool_ctor, "UsingGamepad", "Game", GameScript_BindGameToScript_st_Game_UsingGamepad_Game_UsingGamepad, machine));

@@ -1,164 +1,145 @@
 // Functions of bnet/Logger in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include <vector>
+#include <new>
+#include <stdint.h>
+#include <stdarg.h>
+#include <string.h>
+#include <string>
+#include <algorithm>
+#include <wchar.h>
+#include <stdio.h>
+#include <assert.h>
+#include <ctype.h>
+#include <windows.h>
+#include <intrin.h>
+#include <utility>
+#include <memory>
+#include <type_traits>
+#include <cstdint>
+#include <cstdarg>
+#include <xmmintrin.h>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <atomic>
 
-// @f4 0x1425a7380
-namespace ns_bnet_Logger_Log_bnet_LoggerSeverity_bnet_LoggerChannel_char_char_char {
-// src: reasoned (bnet log level names "None".."Critical")
-const char* bnet_ToString_bnet_LoggerSeverity(int level);
-// src: reasoned (bnet log output: level, category, prefix text, prefix length, format, arguments)
-void bnet_Logger_vLog(int level, int category, const char* prefix, unsigned __int64 prefixLength, const char* format, char* args);
+// @f4 0x14259b4e0
+namespace ns_bnet_Logger_Log_bnet_BdkAssertLogT {
+// Whether the channel's messages are written.  src: reasoned name
+extern bool bnet_BdkAssertLogT_s_isEnabled;
+// The channel's id.  src: reasoned name
+extern int32_t bnet_BdkAssertLogT_s_channel;
 
-extern void* bnet_Logger_s_logFct;    // log callback installed by the client
+// Writes one formatted message to a log channel.  src: reasoned name
+void bnet_Logger_Log(int32_t level, int32_t channel, const char* channelName, const char* format, va_list args);
 
-// src: reasoned (small printf-formatted text buffer, 100 chars)
-struct LogPrefixBuffer
+// Logs a formatted message on the "BDK Assert" channel when it is enabled.  src: STRING "BDK Assert"
+void bnet_Logger_Log_bnet_BdkAssertLogT(int32_t level, const char* format, ...)
 {
-    LogPrefixBuffer() : m_length(0) { m_text[0] = 0; }
-
-    LogPrefixBuffer& bnet_impl_detail_FixedString_format(const char* format, ...);
-
-    const char* m_overflow;          // 00 (not used here)
-    unsigned __int64 m_length;       // 08
-    char m_text[100];                // 10
-};
-
-// src: reasoned (the format string "%s Log (%s): " builds the prefix "<source> Log (<level>): ")
-void LogWithSourcePrefix(int level, int category, const char* source, const char* format, char* args)
-{
-    if (bnet_Logger_s_logFct)
-    {
-        LogPrefixBuffer prefix;
-        prefix.bnet_impl_detail_FixedString_format("%s Log (%s): ", source, bnet_ToString_bnet_LoggerSeverity(level));
-        bnet_Logger_vLog(level, category, prefix.m_text, prefix.m_length, format, args);
+    if (bnet_BdkAssertLogT_s_isEnabled) {
+        va_list args;
+        va_start(args, format);
+        bnet_Logger_Log(level, bnet_BdkAssertLogT_s_channel, "BDK Assert", format, args);
     }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_LoggerSeverity_bnet_LoggerChannel_char_char_char
+}   // namespace ns_bnet_Logger_Log_bnet_BdkAssertLogT
 
-// @f4 0x1425a7430
-namespace ns_bnet_Logger_Log_bnet_LoggerSeverity_bnet_LoggerChannel_char_wchar_t_char {
-// bnet_Logger_Log_bnet_LoggerSeverity_bnet_LoggerChannel_char_wchar_t_char: 289 bytes.
-// src: reasoned -- logger helper in the f4blk_gs.cpp unit.
+// @f4 0x1425ee650
+namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_char {
+// Whether the channel's messages are written.  src: reasoned name
+extern bool bnet_BdkNetworkLogT_s_isEnabled;
+// The channel's id.  src: reasoned name
+extern int32_t bnet_BdkNetworkLogT_s_channel;
 
-extern "C" {
-    extern void* bnet_Logger_s_logFct;
-    extern char const string_2757[];
-    size_t bnet_impl_StringUtil_CodePointLength_char(char const* text);
-    void bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(void* dst, char const* text, size_t length);
-    char* bnet_ToString_bnet_LoggerSeverity(int level);
-    void bnet_impl_detail_FixedString_format_2(void* dst, char const* format, wchar_t const* a, wchar_t const* b);
-    void bnet_Logger_vLog_2(int level, int severity, wchar_t const* text, size_t length,
-                       void* arg5, void* arg6);
-}
+// Writes one formatted message to a log channel.  src: reasoned name
+void bnet_Logger_Log(int32_t level, int32_t channel, const char* channelName, const char* format, va_list args);
 
-typedef struct {
-    void* m_ptr;
-    size_t m_length;
-    wchar_t m_buffer[40];
-} FixedString;
-
-typedef struct {
-    FixedString first;
-    FixedString second;
-    FixedString joined;
-    char reserved[128];
-} LogStrings;
-
-// src: reasoned
-void bnet_Logger_Log_bnet_LoggerSeverity_bnet_LoggerChannel_char_wchar_t_char(int level, int severity, char const* text, void* arg5, void* arg6)
+// Logs a formatted message on the "BDK Network" channel when it is enabled.  src: STRING "BDK Network"
+void bnet_Logger_Log_bnet_BdkNetworkLogT_char(int32_t level, const char* format, ...)
 {
-    LogStrings ls;
-
-    if (bnet_Logger_s_logFct == 0)
-        return;
-
-    ls.first.m_length = 0;
-    ls.first.m_buffer[0] = 0;
-    bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&ls.first, text, bnet_impl_StringUtil_CodePointLength_char(text) + 1);
-
-    char* levelName = bnet_ToString_bnet_LoggerSeverity(level);
-    ls.second.m_length = 0;
-    ls.second.m_buffer[0] = 0;
-    bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_char_u_int64(&ls.second, levelName, bnet_impl_StringUtil_CodePointLength_char(levelName) + 1);
-
-    ls.joined.m_length = 0;
-    ls.joined.m_buffer[0] = 0;
-    bnet_impl_detail_FixedString_format_2(&ls.joined, string_2757, ls.first.m_buffer, ls.second.m_buffer);
-
-    bnet_Logger_vLog_2(level, severity, ls.joined.m_buffer, ls.joined.m_length, arg5, arg6);
+    if (bnet_BdkNetworkLogT_s_isEnabled) {
+        va_list args;
+        va_start(args, format);
+        bnet_Logger_Log(level, bnet_BdkNetworkLogT_s_channel, "BDK Network", format, args);
+    }
 }
-}   // namespace ns_bnet_Logger_Log_bnet_LoggerSeverity_bnet_LoggerChannel_char_wchar_t_char
+}   // namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_char
 
-// @f4 0x1425a7ad0
-namespace ns_bnet_Logger_sLog {
-// bnet_Logger_sLog: 101 bytes.
-// src: reasoned
+// @f4 0x1426087a0
+namespace ns_bnet_Logger_Log_bnet_EventLoggingLogT {
+extern unsigned char bnet_EventLoggingLogT_s_isEnabled;
+extern int bnet_EventLoggingLogT_s_channel;
 
-extern "C" {
-    extern void (*bnet_Logger_s_logFct)(int, int, const char*);
-    size_t bnet_impl_StringUtil_WCharToChar(char* dst, size_t dst_size, const wchar_t* src, size_t max);
-}
+void bnet_Logger_Log(int, int, const char*, const char*, void*);
 
-// src: reasoned
-void bnet_Logger_sLog(int a1, int a2, const wchar_t* a3)
+void bnet_Logger_Log_bnet_EventLoggingLogT(int severity, const char* fmt, ...)
 {
-    char buffer[2048];
-    bnet_impl_StringUtil_WCharToChar(buffer, 2048, a3, 2048);
-    bnet_Logger_s_logFct(a1, a2, buffer);
+    if (bnet_EventLoggingLogT_s_isEnabled != 0)
+    {
+        va_list ap;
+        va_start(ap, fmt);
+        bnet_Logger_Log(severity, bnet_EventLoggingLogT_s_channel, "EventLogging", fmt, ap);
+        va_end(ap);
+    }
 }
-}   // namespace ns_bnet_Logger_sLog
+}   // namespace ns_bnet_Logger_Log_bnet_EventLoggingLogT
 
-// @f4 0x1425a7c70
-namespace ns_bnet_Logger_vLog {
-// src: REASONED
+// @f4 0x1426194a0
+namespace ns_bnet_Logger_Log_bnet_BdkTestLogT {
+extern bool bnet_BdkTestLogT_s_isEnabled;
+extern uint32_t bnet_BdkTestLogT_s_channel;
 
-// The two helpers below build a line of text: the first sizes/fills the leading part of the buffer, the
-// second appends the caller's part. Neither is named in the shared symbols, so they keep their address
-// names. The sink is a function pointer reached through global storage.
-void bnet_impl_StringUtil_SafeCopy_char_char_u_int64(const void* source, char* buffer, size_t size, size_t used);
-int bnet_impl_StringUtil_vsnprintf(char* buffer, size_t size, const void* first, const void* second);
-extern void (*bnet_Logger_s_logFct)(int first, int second, const char* text);
+void bnet_Logger_Log(void* context, uint32_t channel, const char* tag, const char* format, va_list args);
 
-void bnet_Logger_vLog(int first, int second, const void* source, size_t used, const void* firstArg,
-                   const void* secondArg)
+void bnet_Logger_Log_bnet_BdkTestLogT(void* context, const char* format, ...)
 {
-    char buffer[0x800];
-
-    bnet_impl_StringUtil_SafeCopy_char_char_u_int64(source, buffer, 0x800, used);
-    int appended = bnet_impl_StringUtil_vsnprintf(buffer + used, 0x800 - used, firstArg, secondArg);
-
-    size_t end = used + appended;
-    if (end > 0x7fe)
-        end = 0x7fe;
-
-    buffer[end] = '\n';
-    buffer[end + 1] = '\0';
-
-    bnet_Logger_s_logFct(first, second, buffer);
+    if (bnet_BdkTestLogT_s_isEnabled)
+    {
+        va_list args;
+        va_start(args, format);
+        bnet_Logger_Log(context, bnet_BdkTestLogT_s_channel, "BDK Test", format, args);
+    }
 }
-}   // namespace ns_bnet_Logger_vLog
+}   // namespace ns_bnet_Logger_Log_bnet_BdkTestLogT
 
-// @f4 0x1425a7d40
-namespace ns_bnet_Logger_vLog_2 {
-void bnet_impl_StringUtil_SafeCopy_wchar_t_wchar_t_u_int64(const void* source, wchar_t* dest, size_t capacity);
-int bnet_impl_StringUtil_vsnwprintf(wchar_t* dest, size_t capacity, const void* format, void* args);
-void bnet_impl_StringUtil_WCharToChar(char* dest, size_t destCapacity, const wchar_t* source, size_t sourceCapacity);
+// @f4 0x14261f040
+namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t {
+// Whether the channel's messages are written.  src: reasoned name
+extern bool bnet_BdkNetworkLogT_s_isEnabled;
+// The channel's id.  src: reasoned name
+extern int32_t bnet_BdkNetworkLogT_s_channel;
 
-typedef void (*LogCallback)(int, int, const char*);
-extern LogCallback bnet_Logger_s_logFct;
+// Writes one formatted message to a log channel.  src: reasoned name
+void bnet_Logger_Log_wchar_t(int32_t level, int32_t channel, const char* channelName, const char* format, va_list args);
 
-void bnet_Logger_vLog_2(int category, int level, const void* source, size_t prefixLength, const void* format, void* args)
+// Logs a formatted message on the "BDK Network" channel when it is enabled.  src: STRING "BDK Network"
+void bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(int32_t level, const char* format, ...)
 {
-    wchar_t wideBuffer[0x800];
-    char narrowBuffer[0x800];
-
-    bnet_impl_StringUtil_SafeCopy_wchar_t_wchar_t_u_int64(source, wideBuffer, 0x800);
-    int written = bnet_impl_StringUtil_vsnwprintf(wideBuffer + prefixLength, 0x800 - prefixLength, format, args);
-    size_t length = prefixLength + written;
-    if (length > 0x7fe)
-        length = 0x7fe;
-    wideBuffer[length] = L'\n';
-    wideBuffer[length + 1] = L'\0';
-    bnet_impl_StringUtil_WCharToChar(narrowBuffer, 0x800, wideBuffer, 0x800);
-    bnet_Logger_s_logFct(category, level, narrowBuffer);
+    if (bnet_BdkNetworkLogT_s_isEnabled) {
+        va_list args;
+        va_start(args, format);
+        bnet_Logger_Log_wchar_t(level, bnet_BdkNetworkLogT_s_channel, "BDK Network", format, args);
+    }
 }
-}   // namespace ns_bnet_Logger_vLog_2
+}   // namespace ns_bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t
+
+// @f4 0x14262b780
+namespace ns_bnet_Logger_Log_bnet_UgcLogT {
+// Whether the channel's messages are written.  src: reasoned name
+extern bool bnet_UgcLogT_s_isEnabled;
+// The channel's id.  src: reasoned name
+extern int32_t bnet_UgcLogT_s_channel;
+
+// Writes one formatted message to a log channel.  src: reasoned name
+void bnet_Logger_Log(int32_t level, int32_t channel, const char* channelName, const char* format, va_list args);
+
+// Logs a formatted message on the "UGC" channel when it is enabled.  src: STRING "UGC"
+void bnet_Logger_Log_bnet_UgcLogT(int32_t level, const char* format, ...)
+{
+    if (bnet_UgcLogT_s_isEnabled) {
+        va_list args;
+        va_start(args, format);
+        bnet_Logger_Log(level, bnet_UgcLogT_s_channel, "UGC", format, args);
+    }
+}
+}   // namespace ns_bnet_Logger_Log_bnet_UgcLogT

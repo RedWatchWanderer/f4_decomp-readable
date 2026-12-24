@@ -57,13 +57,13 @@ void MovementMessageFreezeDirection_dtor(DispatchObject* self)
 // @f4 0x1424f5f80
 namespace ns_MovementMessageFreezeDirection_GetType {
 extern int icrc_MovementMessageAnimationGraphControl;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageFreezeDirection_GetType()
 {
     if (icrc_MovementMessageAnimationGraphControl == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, 0);
     }
     return icrc_MovementMessageAnimationGraphControl;
 }
@@ -72,13 +72,13 @@ int MovementMessageFreezeDirection_GetType()
 // @f4 0x1424f5fc0
 namespace ns_MovementMessageFreezeDirection_GetClassType {
 extern int icrc_MovementMessageAnimationGraphControl;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int MovementMessageFreezeDirection_GetClassType()
 {
     if (icrc_MovementMessageAnimationGraphControl == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, 0);
     }
     return icrc_MovementMessageAnimationGraphControl;
 }
@@ -141,7 +141,7 @@ uint64_t MovementMessageFreezeDirection_Read(uint64_t arg1, uint64_t arg2)
 }   // namespace ns_MovementMessageFreezeDirection_Read
 
 // @f4 0x1424f60a0
-namespace ns_AutoRegisterCreator_ctor_MovementMessageAnimationGraphControl {
+namespace ns_AutoRegisterCreator_ctor_MovementMessageFreezeDirection {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class MovementMessage;
@@ -164,7 +164,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -174,7 +174,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -189,7 +189,7 @@ public:
     AutoRegisterFactory(uint32_t& key)
     {
         IBSTCreator<MovementMessage>* creator = this;
-        BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+        BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
     }
 };
 
@@ -208,10 +208,10 @@ AutoRegisterCreator<MovementMessageFreezeDirection, BSTSmartPointerPathingFactor
     : AutoRegisterFactory<BSTDerivedCreator<MovementMessageFreezeDirection, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >(key)
 {
 }
-}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageAnimationGraphControl
+}   // namespace ns_AutoRegisterCreator_ctor_MovementMessageFreezeDirection
 
 // @f4 0x1424f60f0
-namespace ns_AutoRegisterFactory_ctor_MovementMessageAnimationGraphControl {
+namespace ns_AutoRegisterFactory_ctor_MovementMessageFreezeDirection {
 template <class T0, uint32_t N1>
 class BSTSmartPointerPathingFactoryManager;
 class MovementMessage;
@@ -234,7 +234,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -244,7 +244,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+FactoryManager* BSTSingletonImplicit_QInstance_MovementMessage();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -258,14 +258,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<MovementMessageFreezeDirection, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<MovementMessage>* creator = this;
-    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    BSTSingletonImplicit_QInstance_MovementMessage()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_MovementMessageActorCollision_2(key, creator);
 }
-}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageAnimationGraphControl
+}   // namespace ns_AutoRegisterFactory_ctor_MovementMessageFreezeDirection
 
 // @f4 0x1424f6140
-namespace ns_AutoRegisterPathing_ctor_MovementMessageAnimationGraphControl {
-extern const uint8_t AutoRegisterFactory_vftable_564;
-extern const uint8_t AutoRegisterPathing_vftable_5;
+namespace ns_AutoRegisterPathing_ctor_MovementMessageFreezeDirection {
+extern const uint8_t AutoRegisterFactory_vftable_MovementMessageFreezeDirection;
+extern const uint8_t AutoRegisterPathing_vftable_MovementMessageFreezeDirection;
 
 struct Factory {
     const void* vtable;
@@ -281,14 +281,14 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
-bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementMessage();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_MovementMessage(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
-Factory* AutoRegisterPathing_ctor_MovementMessageAnimationGraphControl(Factory* factory, uint32_t id)
+Factory* AutoRegisterPathing_ctor_MovementMessageFreezeDirection(Factory* factory, uint32_t id)
 {
     bool inserted;
     uint32_t hash;
@@ -296,20 +296,20 @@ Factory* AutoRegisterPathing_ctor_MovementMessageAnimationGraphControl(Factory* 
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_564;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_MovementMessageFreezeDirection;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
-    factory->vtable = &AutoRegisterPathing_vftable_5;
+    factory->vtable = &AutoRegisterPathing_vftable_MovementMessageFreezeDirection;
     return factory;
 }
-}   // namespace ns_AutoRegisterPathing_ctor_MovementMessageAnimationGraphControl
+}   // namespace ns_AutoRegisterPathing_ctor_MovementMessageFreezeDirection
 
 // @f4 0x1424f6250
-namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageAnimationGraphControl {
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageFreezeDirection {
 class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
@@ -340,10 +340,10 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageFreezeDirection
     }
     return creator;
 }
-}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageAnimationGraphControl
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageFreezeDirection
 
 // @f4 0x1424f62a0
-namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageAnimationGraphControl {
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageFreezeDirection {
 // The game's heap: a lazily initialised singleton (state 2 = ready).
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -360,11 +360,11 @@ class IBSTCreator
 public:
 	virtual ~IBSTCreator() {}
 
-	void* AutoRegisterFactory_scalar_deleting_dtor_MovementMessageAnimationGraphControl(unsigned int flags);
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementMessageFreezeDirection(unsigned int flags);
 };
 
 template <>
-void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_MovementMessageAnimationGraphControl(unsigned int flags)
+void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_MovementMessageFreezeDirection(unsigned int flags)
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
@@ -374,10 +374,10 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 	}
 	return this;
 }
-}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageAnimationGraphControl
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageFreezeDirection
 
 // @f4 0x1424f62f0
-namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageAnimationGraphControl {
+namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection {
 struct MemoryManager;
 class MovementMessage;
 
@@ -405,21 +405,21 @@ struct IBSTCreator
 // The registered creator for the freeze-direction movement message.
 struct FreezeDirectionCreator : IBSTCreator<MovementMessage>
 {
-    FreezeDirectionCreator* AutoRegisterPathing_scalar_deleting_dtor_MovementMessageAnimationGraphControl(uint32_t flags);
+    FreezeDirectionCreator* AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection(uint32_t flags);
 };
 
 // Deleting destructor: tears down to the creator interface and frees the object when asked to.
-FreezeDirectionCreator* FreezeDirectionCreator::AutoRegisterPathing_scalar_deleting_dtor_MovementMessageAnimationGraphControl(uint32_t flags)
+FreezeDirectionCreator* FreezeDirectionCreator::AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection(uint32_t flags)
 {
     this->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1)
         GameHeapFree(this);
     return this;
 }
-}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageAnimationGraphControl
+}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection
 
 // @f4 0x1424f6340
-namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageAnimationGraphControl {
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageFreezeDirection {
 class MovementMessage;
 
 // Interface for factory creators producing objects of type T.
@@ -450,7 +450,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageFreezeDirection_S
     }
     return creator;
 }
-}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageAnimationGraphControl
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageFreezeDirection
 
 // @f4 0x1424f6390
 namespace ns_MovementMessageFreezeDirection_scalar_deleting_dtor {
@@ -550,3 +550,41 @@ void BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy(vo
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Destroy
 #pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
+
+// @f4 0x142b3a010
+namespace ns_init_autoRegisterMovementMessageFreezeDirection {
+struct MovementMessageRegistration;
+
+extern MovementMessageRegistration autoRegisterMovementMessageFreezeDirection;
+extern uint32_t icrc_MovementMessageAnimationGraphControl;
+
+void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* type, const char* name, uint32_t seed, bool reserved);
+void AutoRegisterPathing_ctor_MovementMessageFreezeDirection(MovementMessageRegistration* registration, uint32_t type);
+int atexit_atonexit(void (*cleanup)());
+void atexit_autoRegisterMovementMessageFreezeDirection();
+
+void init_autoRegisterMovementMessageFreezeDirection()
+{
+    uint32_t type = icrc_MovementMessageAnimationGraphControl;
+    if (!type)
+    {
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_MovementMessageAnimationGraphControl, "MovementMessageFreezeDirection", 0, false);
+        type = icrc_MovementMessageAnimationGraphControl;
+    }
+    AutoRegisterPathing_ctor_MovementMessageFreezeDirection(&autoRegisterMovementMessageFreezeDirection, type);
+    atexit_atonexit(atexit_autoRegisterMovementMessageFreezeDirection);
+}
+}   // namespace ns_init_autoRegisterMovementMessageFreezeDirection
+
+// @f4 0x142c025a0
+namespace ns_atexit_autoRegisterMovementMessageFreezeDirection {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementMessage_vftable;
+extern void* autoRegisterMovementMessageFreezeDirection;
+
+void atexit_autoRegisterMovementMessageFreezeDirection()
+{
+    autoRegisterMovementMessageFreezeDirection = &IBSTCreator_MovementMessage_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementMessageFreezeDirection

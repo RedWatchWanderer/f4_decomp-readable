@@ -5,7 +5,7 @@
 // @f4 0x1428fd4b0
 namespace ns_Umbra_MatrixFactory_subFrustum {
 void UmbraMatrix4x4SetIdentity(float* matrix);
-void Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(float* out, const float* a, const float* b);
+void Umbra_operator_mul_Matrix4x4(float* out, const float* a, const float* b);
 
 float* Umbra_MatrixFactory_subFrustum(float* out, const float* inMatrix, float offsetX, float offsetY, float scaleX, float scaleY) {
     float subMatrix[16];
@@ -14,7 +14,7 @@ float* Umbra_MatrixFactory_subFrustum(float* out, const float* inMatrix, float o
     subMatrix[5] = scaleY;
     subMatrix[3] = (scaleX - 1.0f) - (offsetX * 2.0f) * scaleX;
     subMatrix[7] = (scaleY - 1.0f) - (offsetY * 2.0f) * scaleY;
-    Umbra_operator_mul_Umbra_Matrix4x4_Umbra_Matrix4x4(out, inMatrix, subMatrix);
+    Umbra_operator_mul_Matrix4x4(out, inMatrix, subMatrix);
     return out;
 }
 }   // namespace ns_Umbra_MatrixFactory_subFrustum

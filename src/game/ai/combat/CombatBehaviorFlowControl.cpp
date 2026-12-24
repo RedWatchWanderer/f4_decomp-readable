@@ -15,20 +15,20 @@
 #include "NiRefObject.h"
 
 // @f4 0x1410c35e0
-namespace ns_lambda_3917b636_operator_call_CombatBehaviorFlowControl {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_CombatBehaviorFlowControl(unsigned int* apValue, void** appObject)
+bool CombatBehaviorFlowControl_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_CombatBehaviorFlowControl
+}   // namespace ns_CombatBehaviorFlowControl_lambda_3917b636_operator_call
 
 // @f4 0x1410c3630
-namespace ns_lambda_4b841932_operator_call_CombatBehaviorFlowControl {
+namespace ns_CombatBehaviorFlowControl_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -40,24 +40,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_CombatBehaviorFlowControl(void* context, Entry** item)
+bool CombatBehaviorFlowControl_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_CombatBehaviorFlowControl
+}   // namespace ns_CombatBehaviorFlowControl_lambda_4b841932_operator_call
 
 // @f4 0x1410c3680
 namespace ns_CombatBehaviorSequence_Enter {
@@ -74,11 +74,11 @@ struct CombatBehaviorThread;
 // Per-thread current combat behavior thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-extern void __fastcall CombatBehaviorThread_Descend_u_int(CombatBehaviorThread* thread, unsigned int childIndex);
+extern void __fastcall CombatBehaviorThread_Descend_uint(CombatBehaviorThread* thread, unsigned int childIndex);
 
 void __fastcall CombatBehaviorSequence::Enter() // src: PDB 1.10.155
 {
-    CombatBehaviorThread_Descend_u_int(CombatBehaviorController_pCurrentThread, this->uiCurrentChild);
+    CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, this->uiCurrentChild);
 }
 }   // namespace ns_CombatBehaviorSequence_Enter
 
@@ -112,7 +112,7 @@ public:
     unsigned int uiCurrentChild;
 };
 
-void CombatBehaviorThread_Descend_u_int(CombatBehaviorThread*, uint32_t);
+void CombatBehaviorThread_Descend_uint(CombatBehaviorThread*, uint32_t);
 
 // The behavior thread being updated on this thread.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -124,7 +124,7 @@ void CombatBehaviorSequence::Update()
     ++uiCurrentChild;
     CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
     if (thread->status != 1 && uiCurrentChild < node->childCount) {
-        CombatBehaviorThread_Descend_u_int(thread, uiCurrentChild);
+        CombatBehaviorThread_Descend_uint(thread, uiCurrentChild);
     } else {
         thread->Ascend();
     }
@@ -136,7 +136,7 @@ namespace ns_CombatBehaviorSequence_LoadGame {
 extern __declspec(thread) uint32_t CombatBehaviorController_pCurrentThread;
 extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(uint64_t, uint64_t);
 extern uint32_t CombatBehaviorTreeNode_FindChildIndex(uint64_t, uint64_t);
-extern void BSFixedString_ctor_void(uint64_t);
+extern void BSFixedString_ctor(uint64_t);
 extern void BSFixedString_dtor(uint64_t);
 
 void CombatBehaviorSequence_LoadGame(uint32_t *argument1,uint64_t argument2)
@@ -148,7 +148,7 @@ void CombatBehaviorSequence_LoadGame(uint32_t *argument1,uint64_t argument2)
   value1 = *(uint64_t *)
            (*(int64_t *)
              &CombatBehaviorController_pCurrentThread + 0x138);
-  BSFixedString_ctor_void((uint64_t)(buffer8));
+  BSFixedString_ctor((uint64_t)(buffer8));
   BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(argument2), (uint64_t)(buffer8));
   value2 = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
   *argument1 = value2;
@@ -1321,7 +1321,7 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 
 extern CombatBehaviorThread* __fastcall CombatBehavior_CreateChildThread(CombatBehaviorDynamicConditionalNode* self, int childType, bool immediate);
 extern void __fastcall CombatBehaviorThread_SetFailed(CombatBehaviorThread* thread, bool failed);
-extern void __fastcall CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);
+extern void __fastcall CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
 
 void __fastcall CombatBehaviorDynamicConditionalNode_Enter(CombatBehaviorDynamicConditionalNode* self) // src: PDB 1.10.155 (CombatBehaviorDynamicConditionalNode::Enter)
 {
@@ -1333,7 +1333,7 @@ void __fastcall CombatBehaviorDynamicConditionalNode_Enter(CombatBehaviorDynamic
     {
         CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(thread, true);
-        CombatBehaviorThread_Ascend_void(thread);
+        CombatBehaviorThread_Ascend(thread);
     }
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Enter
@@ -1636,7 +1636,7 @@ namespace ns_CombatBehaviorWaitForCondition_Update {
 extern "C" { extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread[]; }
 
 // The queue advance.  src: traced callee
-extern "C" void CombatBehaviorThread_Ascend_void(void* p);
+extern "C" void CombatBehaviorThread_Ascend(void* p);
 
 // The sub-object's virtual table; slot 10 is the predicate.  src: reasoned name
 struct SubVTable {
@@ -1661,7 +1661,7 @@ void CombatBehaviorWaitForCondition_Update()
     Holder* h = *(Holder**)CombatBehaviorController_pCurrentThread;
 
     if (h->m_pSub->m_pVTable->m_pMethod10(h->m_pSub))
-        CombatBehaviorThread_Ascend_void(*(Holder**)CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(*(Holder**)CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorWaitForCondition_Update
 
@@ -1724,7 +1724,7 @@ struct CombatBehaviorThread;
 extern float AITimer_fTimer;
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);
+void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
 
 struct TimerState
 {
@@ -1736,7 +1736,7 @@ void CombatBehaviorIdle_Update(TimerState* timer)
 {
     float remaining = AITimer_fTimer - timer->startTime;
     if (remaining >= timer->duration)
-        CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorIdle_Update
 
@@ -1778,68 +1778,68 @@ void CombatBehaviorPause_Enter(void)
 }   // namespace ns_CombatBehaviorPause_Enter
 
 // @f4 0x1410c5120
-namespace ns_lambda_dc8d0307_ctor {
+namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* CombatBehaviorFlowControl_lambda_dc8d0307_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_dc8d0307_ctor
+}   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_ctor
 
 // @f4 0x1410c5130
-namespace ns_lambda_dc8d0307_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_dc8d0307_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorFlowControl_lambda_dc8d0307_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_dc8d0307_operator_call
+}   // namespace ns_CombatBehaviorFlowControl_lambda_dc8d0307_operator_call
 
 // @f4 0x1410c51b0
-namespace ns_lambda_a9202580_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_CombatBehaviorFlowControl_lambda_a9202580_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_a9202580_operator_call(unsigned int* apValue, void** appObject)
+bool CombatBehaviorFlowControl_lambda_a9202580_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_a9202580_operator_call
+}   // namespace ns_CombatBehaviorFlowControl_lambda_a9202580_operator_call
 
 // @f4 0x1410c5240
-namespace ns_lambda_1833a05d_operator_call {
+namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1833a05d_operator_call(void*, void** handle)
+bool CombatBehaviorFlowControl_lambda_1833a05d_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1833a05d_operator_call
+}   // namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_operator_call
 
 // @f4 0x1410c5260
-namespace ns_lambda_1833a05d_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_1833a05d_helper_func_cdecl(void* entry)
+bool CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_1833a05d_helper_func_cdecl
+}   // namespace ns_CombatBehaviorFlowControl_lambda_1833a05d_helper_func_cdecl
 
 // @f4 0x1410c52b0
-namespace ns_lambda_502f50f1_operator_call {
+namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1847,26 +1847,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_502f50f1_operator_call(void* context, ManagedObject* const& object)
+bool CombatBehaviorFlowControl_lambda_502f50f1_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_502f50f1_operator_call
+}   // namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_operator_call
 
 // @f4 0x1410c5300
-namespace ns_lambda_502f50f1_helper_func_cdecl {
+namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1874,26 +1874,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_502f50f1_helper_func_cdecl(ManagedObject* const& object)
+bool CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_502f50f1_helper_func_cdecl
+}   // namespace ns_CombatBehaviorFlowControl_lambda_502f50f1_helper_func_cdecl
 
 // @f4 0x1410c5360
-namespace ns_BSTArray_Add_CombatBehaviorFlowControl {
+namespace ns_BSTArray_Add_BSTTuple_uint_float {
 struct Object;
 struct Elem1_8;
 
@@ -1909,7 +1909,7 @@ struct Elem1_8
 	float f4;
 };
 
-unsigned int BSTArray_Add_CombatBehaviorFlowControl(Object* apThis, unsigned int auiArg1, float afArg2)
+unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiArg1, float afArg2)
 {
 	unsigned int v0 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
@@ -1925,10 +1925,10 @@ unsigned int BSTArray_Add_CombatBehaviorFlowControl(Object* apThis, unsigned int
 	}
 	return r0;
 }
-}   // namespace ns_BSTArray_Add_CombatBehaviorFlowControl
+}   // namespace ns_BSTArray_Add_BSTTuple_uint_float
 
 // @f4 0x1410c5400
-namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_u_int {
+namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
 class BSScrapArrayAllocator {
 public:
@@ -1946,7 +1946,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
 
 // Constructs an empty scratch array and reserves room for the requested number of eight byte items.
-ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_u_int(ScrapArray* array, uint32_t capacity)
+ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl(ScrapArray* array, uint32_t capacity)
 {
     array->allocator.field_00 = 0;
     array->allocator.field_08 = 0;
@@ -1956,10 +1956,10 @@ ScrapArray* BSScrapArray_BSTTuple_unsigned_int_float_ctor_u_int(ScrapArray* arra
     BSTArrayBase_InitialReserve(&array->base, functor, capacity, 8);
     return array;
 }
-}   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_u_int
+}   // namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl
 
 // @f4 0x1410c5470
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_u_int {
+namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl {
 class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -1985,7 +1985,7 @@ BSTTupleUintFloatScrapBSTArray* BSTTupleUintFloatScrapBSTArray::BSTArray(uint32_
     BSTArrayBase_InitialReserve(this, functor, count, 8  /* sizeof(BSTTuple<uint,float>) */);
     return this;
 }
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_u_int
+}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_ctor_CombatBehaviorFlowControl
 
 // @f4 0x1410c5590
 namespace ns_BSTArray_InitialReserve_CombatBehaviorFlowControl {
@@ -2088,37 +2088,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehaviorFlowControl
 
 // @f4 0x142abbb90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl
 
 // @f4 0x142abbba0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl
 
 // @f4 0x142abbbb0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl
 
 // @f4 0x142abbbc0
 namespace ns_init_DEG_15_CombatBehaviorFlowControl {
@@ -2146,11 +2146,11 @@ void init_DEG_1_CombatBehaviorFlowControl()
 // @f4 0x142abbc00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl {
 extern unsigned char EmptyIdentifierSC_CombatBehaviorFlowControl[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatBehaviorFlowControl, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_CombatBehaviorFlowControl, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehaviorFlowControl
 
@@ -2236,7 +2236,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'  // src: PDB 1.10.155
 
 // One past the end of the 2^21-entry handle table cleared here.  // src: PDB 1.10.155
-extern unsigned char BSTSingletonSDMBase_pinstanceS_3[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // Handle table object with the reference count and the release slot.  // src: PDB 1.10.155
 struct BSHandleRefObject  // src: PDB 1.10.155
@@ -2256,7 +2256,7 @@ struct HandleEntry  // src: PDB 1.10.155
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl()
 {
     int index = 0x1FFFFF;
-    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSTSingletonSDMBase_pinstanceS_3);
+    HandleEntry* pEntry = reinterpret_cast<HandleEntry*>(BSTSingletonSDMBase_pinstanceS_Pathing);
     do
     {
         --pEntry;
@@ -2268,28 +2268,28 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorFlowControl
 
 // @f4 0x142beb430
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl
 
 // @f4 0x142beb440
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl
 
 // @f4 0x142beb450
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehaviorFlowControl_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl

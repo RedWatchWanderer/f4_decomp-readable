@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <stddef.h>
 #include "NiRefObject.h"
+#include <xmmintrin.h>
 
 // @f4 0x141bb6090
 namespace ns_BSTriShape_CopyMembers {
@@ -217,7 +218,7 @@ bool BSTriShape_IsEqual(const BSTriShape*)
 }   // namespace ns_BSTriShape_IsEqual
 
 // @f4 0x141bb65f0
-namespace ns_BSTriShape_ctor_void_u_int64_u_int_u_int {
+namespace ns_BSTriShape_ctor_uint64 {
 class BSShaderProperty;
 class NiAlphaProperty;
 class NiSkinInstance;
@@ -270,10 +271,10 @@ BSTriShape::BSTriShape(void* rendererData, uint64_t vertexDesc, unsigned int ver
 {
     geometryType = kTriShape;
 }
-}   // namespace ns_BSTriShape_ctor_void_u_int64_u_int_u_int
+}   // namespace ns_BSTriShape_ctor_uint64
 
 // @f4 0x141bb6640
-namespace ns_BSTriShape_ctor_void {
+namespace ns_BSTriShape_ctor {
 struct Object
 {
 	void** pVtable;
@@ -284,18 +285,18 @@ struct Object
 	unsigned short u164;
 };
 extern void* BSTriShape_vftable[];
-void BSGeometry_ctor_void(Object* apThis);
+void BSGeometry_ctor(Object* apThis);
 
-Object* BSTriShape_ctor_void(Object* apThis)
+Object* BSTriShape_ctor(Object* apThis)
 {
-	BSGeometry_ctor_void(apThis);
+	BSGeometry_ctor(apThis);
 	apThis->pVtable = BSTriShape_vftable;
 	apThis->u158 = 3;
 	apThis->u160 = 0;
 	apThis->u164 = 0;
 	return apThis;
 }
-}   // namespace ns_BSTriShape_ctor_void
+}   // namespace ns_BSTriShape_ctor
 
 // @f4 0x141bb6680
 namespace ns_BSTriShape_dtor {
@@ -541,3 +542,18 @@ BSTriShape* BSTriShape_IsTriShape(BSTriShape* self)
     return self;
 }
 }   // namespace ns_BSTriShape_IsTriShape
+
+// @f4 0x142aef2c0
+namespace ns_init_BSTriShape_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSTriShape_ms_RTTI;
+extern TypeInfo BSGeometry_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSTriShape type by name.  src: STRING "BSTriShape"
+void init_BSTriShape_ms_RTTI()
+{
+    NiRTTI_ctor(&BSTriShape_ms_RTTI, "BSTriShape", &BSGeometry_ms_RTTI);
+}
+}   // namespace ns_init_BSTriShape_ms_RTTI

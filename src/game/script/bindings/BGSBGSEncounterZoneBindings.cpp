@@ -8,7 +8,7 @@
 #include <new>
 
 // @f4 0x1413a6590
-namespace ns_lambda_3763db3e_ctor_BGSBGSEncounterZoneBindings {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -16,16 +16,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_BGSBGSEncounterZoneBindings(PairB220* self, void* first, void* second)
+PairB220* BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_BGSBGSEncounterZoneBindings
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_ctor
 
 // @f4 0x1413a65b0
-namespace ns_lambda_3763db3e_operator_call_BGSBGSEncounterZoneBindings {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call {
 void BSTSmartPointerPrivate_IfHelperDummy();
 
 typedef void (*BoolType)();
@@ -35,40 +35,40 @@ static inline BoolType ToBool(void* const* handle)
     return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
 }
 
-bool lambda_3763db3e_operator_call_BGSBGSEncounterZoneBindings(void*** self, void** other)
+bool BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call(void*** self, void** other)
 {
     if (ToBool(other) == ToBool(self[0])) {
         *self[1] = other;
     }
     return *self[1] == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_BGSBGSEncounterZoneBindings
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3763db3e_operator_call
 
 // @f4 0x1413a65f0
-namespace ns_lambda_3917b636_ctor_BGSBGSEncounterZoneBindings {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_BGSBGSEncounterZoneBindings(unsigned int* self, const unsigned int* source)
+unsigned int* BGSBGSEncounterZoneBindings_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_BGSBGSEncounterZoneBindings
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_ctor
 
 // @f4 0x1413a6600
-namespace ns_lambda_3917b636_operator_call_BGSBGSEncounterZoneBindings {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BGSBGSEncounterZoneBindings(unsigned int* apValue, void** appObject)
+bool BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSBGSEncounterZoneBindings
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3917b636_operator_call
 
 // @f4 0x1413a6650
-namespace ns_lambda_4b841932_operator_call_BGSBGSEncounterZoneBindings {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -80,24 +80,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_BGSBGSEncounterZoneBindings(void* context, Entry** item)
+bool BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSBGSEncounterZoneBindings
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_4b841932_operator_call
 
 // @f4 0x1413a66a0
 namespace ns_GameScript_mem_EncounterZone_Reset {
@@ -112,7 +112,7 @@ void GameScript_mem_EncounterZone_Reset(void*, uint32_t value2, void* object)
 }   // namespace ns_GameScript_mem_EncounterZone_Reset
 
 // @f4 0x1413a6880
-namespace ns_lambda_ae89de01_operator_call {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call {
 // The block of a BSTArray on the scrap heap.  src: RTTI (class key)
 class BSScrapArrayAllocator {
 public:
@@ -127,13 +127,13 @@ struct ScrapPointerArray {
 };
 
 struct ScrapPointerCollector {
-    uint32_t lambda_ae89de01_operator_call(void* item);
+    uint32_t BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(void* item);
 
     ScrapPointerArray* array;
 };
 
 // Appends item to the collected array; always continues.
-uint32_t ScrapPointerCollector::lambda_ae89de01_operator_call(void* item) {
+uint32_t ScrapPointerCollector::BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call(void* item) {
     ScrapPointerArray* items = array;
     uint32_t capacity = items->allocator.capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&items->allocator);
@@ -143,7 +143,7 @@ uint32_t ScrapPointerCollector::lambda_ae89de01_operator_call(void* item) {
     }
     return 1;
 }
-}   // namespace ns_lambda_ae89de01_operator_call
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_ae89de01_operator_call
 
 // @f4 0x1413a6900
 namespace ns_GameScript_mem_EncounterZone_CountActors {
@@ -232,7 +232,7 @@ public:
     BSTArray<ActorHandle>* AllProcessArrays[4];  // One entry per process level.
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;  // pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // pinstanceS
 
 namespace BSContainer {
     enum ForEachResult { STOP, CONTINUE };
@@ -250,7 +250,7 @@ struct lambda_8a7466084a65bc66e5a651a5a7392753 {
     CountActor& visitor;
 };
 
-extern BSContainer::ForEachResult lambda_8a746608_operator_call(
+extern BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(
     const lambda_8a7466084a65bc66e5a651a5a7392753*, ActorHandle);
 
 namespace GameScript {
@@ -264,12 +264,12 @@ int mem_EncounterZone_CountActors(BSScript::IVirtualMachine* apVM, unsigned int 
     BGSKeyword* required = arg1;
     BGSKeyword* excluded = arg2;
     lambda_8a7466084a65bc66e5a651a5a7392753 visit = { apSelf, required, excluded, visitor };
-    ProcessLists* lists = BSTSingletonSDMBase_pinstanceS_15;
+    ProcessLists* lists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     BSContainer::ForEachResult result = BSContainer::CONTINUE;
     for (unsigned int level = 0; level < 4 && result == BSContainer::CONTINUE; ++level) {
         BSTArray<ActorHandle>* actors = lists->AllProcessArrays[level];
         for (ActorHandle handle : *actors) {
-            result = lambda_8a746608_operator_call(&visit, handle);
+            result = BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(&visit, handle);
             if (result != BSContainer::CONTINUE)
                 break;
         }
@@ -306,33 +306,33 @@ void GameScript_BindBGSEncounterZoneTypeToScript(Holder* holder)
 }   // namespace ns_GameScript_BindBGSEncounterZoneTypeToScript
 
 // @f4 0x1413a6c20
-namespace ns_lambda_2a34ea8c_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_2a34ea8c_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_2a34ea8c_operator_call
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_2a34ea8c_operator_call
 
 // @f4 0x1413a6ca0
-namespace ns_lambda_5aef0fbe_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5aef0fbe_operator_call(unsigned int* apValue, void** appObject)
+bool BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5aef0fbe_operator_call
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_5aef0fbe_operator_call
 
 // @f4 0x1413a6d30
-namespace ns_lambda_3e4d24b2_operator_call {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -340,26 +340,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3e4d24b2_operator_call(void* context, ManagedObject* const& object)
+bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3e4d24b2_operator_call
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3e4d24b2_operator_call
 
 // @f4 0x1413a6d80
-namespace ns_lambda_3e4d24b2_helper_func_cdecl {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_3e4d24b2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -367,48 +367,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_3e4d24b2_helper_func_cdecl(ManagedObject* const& object)
+bool BGSBGSEncounterZoneBindings_lambda_3e4d24b2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_3e4d24b2_helper_func_cdecl
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_3e4d24b2_helper_func_cdecl
 
 // @f4 0x1413a6e00
-namespace ns_lambda_896736dc_operator_call {
+namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_896736dc_operator_call(void*, void** handle)
+bool BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_896736dc_operator_call
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_operator_call
 
 // @f4 0x1413a6e20
-namespace ns_lambda_896736dc_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
 
-bool lambda_896736dc_helper_func_cdecl(void* entry)
+bool BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl(void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_896736dc_helper_func_cdecl
+}   // namespace ns_BGSBGSEncounterZoneBindings_lambda_896736dc_helper_func_cdecl
 
 // @f4 0x1413a72b0
 namespace ns_BSScript_Internal_BindCObject_Actor_BGSBGSEncounterZoneBindings {
@@ -539,7 +539,7 @@ enum ForEachResult { kStop, kContinue };
 
 struct ActorVisitor;
 
-ForEachResult lambda_8a746608_operator_call(const ActorVisitor& aVisitor, const uint32_t& arValue);
+ForEachResult BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(const ActorVisitor& aVisitor, const uint32_t& arValue);
 
 class ActorHandleArray
 {
@@ -571,7 +571,7 @@ public:
     {
         ForEachResult result = kContinue;
         for (iterator it = begin(), last = end(); it != last; ++it) {
-            result = lambda_8a746608_operator_call(arFunctor, *it);
+            result = BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(arFunctor, *it);
             if (result != kContinue)
                 break;
         }
@@ -609,7 +609,7 @@ enum ForEachResult { kStop, kContinue };
 
 struct ActorVisitor;
 
-ForEachResult lambda_ceb76a2c_operator_call(const ActorVisitor& aVisitor, const uint32_t& arValue);
+ForEachResult BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(const ActorVisitor& aVisitor, const uint32_t& arValue);
 
 class ActorHandleArray
 {
@@ -641,7 +641,7 @@ public:
     {
         ForEachResult result = kContinue;
         for (iterator it = begin(), last = end(); it != last; ++it) {
-            result = lambda_ceb76a2c_operator_call(arFunctor, *it);
+            result = BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(arFunctor, *it);
             if (result != kContinue)
                 break;
         }
@@ -678,7 +678,7 @@ namespace ns_BSTArray_ForEach_lambda_8a746608 {
 class Visitor
 {
 public:
-    uint32_t lambda_8a746608_operator_call(uint32_t* value);
+    uint32_t BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(uint32_t* value);
 };
 
 class ValueArray
@@ -699,7 +699,7 @@ uint32_t ValueArray::BSTArray_ForEach_lambda_8a746608(Visitor* visitor)
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
-        result = visitor->lambda_8a746608_operator_call(&value);
+        result = visitor->BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(&value);
         if (result != 1)
             break;
     }
@@ -715,7 +715,7 @@ struct FormId
     uint32_t value;
 };
 
-uint32_t lambda_ceb76a2c_operator_call(FormVisitor* visitor, const FormId& id);
+uint32_t BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(FormVisitor* visitor, const FormId& id);
 
 struct FormIdArray
 {
@@ -745,7 +745,7 @@ uint32_t FormIdArray::BSTArray_ForEach_lambda_ceb76a2c(FormVisitor* visitor)
     while (begin != end)
     {
         FormId id = *begin;
-        result = lambda_ceb76a2c_operator_call(visitor, id);
+        result = BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(visitor, id);
         if (result != 1)
         {
             break;
@@ -839,7 +839,7 @@ public:
     BSTArray<BSPointerHandle<Actor> >* pAllProcesses[PROCESS_LEVEL_COUNT];
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 namespace GameScript
 {
@@ -850,8 +850,8 @@ namespace GameScript
         class lambda_8a7466084a65bc66e5a651a5a7392753
         {
         public:
-            BSContainer::ForEachResult operator()(BSPointerHandle<Actor> ahActor) const { return lambda_8a746608_operator_call(ahActor); }
-            BSContainer::ForEachResult lambda_8a746608_operator_call(BSPointerHandle<Actor> ahActor) const;   // <lambda_8a74...>::operator()
+            BSContainer::ForEachResult operator()(BSPointerHandle<Actor> ahActor) const { return BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(ahActor); }
+            BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_8a746608_operator_call(BSPointerHandle<Actor> ahActor) const;   // <lambda_8a74...>::operator()
 
             const BGSEncounterZone& rZone;
             BGSKeyword*& rpRequired;
@@ -869,7 +869,7 @@ namespace GameScript
         template <class F>
         void ForEachEncounterZoneActor(const BGSEncounterZone& arZone, BGSKeyword* apRequired, BGSKeyword* apExcluded, const F& functor)
         {
-            ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+            ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             const lambda_8a7466084a65bc66e5a651a5a7392753<F> kVisitor = { arZone, apRequired, apExcluded, functor };
             BSContainer::ForEachResult eResult = BSContainer::Continue;
             for (unsigned int i = 0; i < ProcessLists::PROCESS_LEVEL_COUNT && eResult == BSContainer::Continue; ++i)
@@ -966,7 +966,7 @@ public:
     BSTArray<BSPointerHandle<Actor> >* pAllProcesses[PROCESS_LEVEL_COUNT];
 };
 
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;   // ProcessLists::pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists::pinstanceS
 
 namespace GameScript
 {
@@ -977,8 +977,8 @@ namespace GameScript
         class lambda_ceb76a2ce2581d2dc1e5d0cd88da9f2f
         {
         public:
-            BSContainer::ForEachResult operator()(BSPointerHandle<Actor> ahActor) const { return lambda_ceb76a2c_operator_call(ahActor); }
-            BSContainer::ForEachResult lambda_ceb76a2c_operator_call(BSPointerHandle<Actor> ahActor) const;   // <lambda_ceb7...>::operator()
+            BSContainer::ForEachResult operator()(BSPointerHandle<Actor> ahActor) const { return BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(ahActor); }
+            BSContainer::ForEachResult BGSBGSEncounterZoneBindings_lambda_ceb76a2c_operator_call(BSPointerHandle<Actor> ahActor) const;   // <lambda_ceb7...>::operator()
 
             const BGSEncounterZone& rZone;
             BGSKeyword*& rpRequired;
@@ -996,7 +996,7 @@ namespace GameScript
         template <class F>
         void ForEachEncounterZoneActor(const BGSEncounterZone& arZone, BGSKeyword* apRequired, BGSKeyword* apExcluded, const F& functor)
         {
-            ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_15;
+            ProcessLists* pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             const lambda_ceb76a2ce2581d2dc1e5d0cd88da9f2f<F> kVisitor = { arZone, apRequired, apExcluded, functor };
             BSContainer::ForEachResult eResult = BSContainer::Continue;
             for (unsigned int i = 0; i < ProcessLists::PROCESS_LEVEL_COUNT && eResult == BSContainer::Continue; ++i)
@@ -1041,9 +1041,9 @@ struct NativeFunction
 };
 
 extern const void* BSScript_NativeFunction0_BGSEncounterZone_void_vftable[];
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
-void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeFunction* function, const char* name, const char* className, bool isStatic, uint32_t parameterCount);
+void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction* function, const char* name, const char* className, bool isStatic, uint32_t parameterCount);
 
 struct AllocationScope
 {
@@ -1051,19 +1051,19 @@ struct AllocationScope
 
     void Enter()
     {
-        previous = etMemContextS_2;
+        previous = etMemContextS;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
 NativeFunction* BSScript_NativeFunction0_BGSEncounterZone_void_ctor(NativeFunction* function, const char* name,
                             const char* className, EncounterZoneCallback callback)
 {
-    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(function, name, className, false, 0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(function, name, className, false, 0);
     function->callback = callback;
     function->vtable = BSScript_NativeFunction0_BGSEncounterZone_void_vftable;
 
@@ -1101,14 +1101,14 @@ void* BSScript_NativeFunction0_BGSEncounterZone_void_scalar_deleting_dtor(void* 
 }   // namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_scalar_deleting_dtor
 
 // @f4 0x1413a7b40
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_int {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_int(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1121,17 +1121,17 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings(
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_int
 
 // @f4 0x1413a7ba0
-namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings_2 {
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_ArrayWrapper {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
-void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings_2(void* apArg1, int apArg2)
+void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_ArrayWrapper(void* apArg1, int apArg2)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
@@ -1144,10 +1144,10 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings_
     }
     return apArg1;
 }
-}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSEncounterZoneBindings_2
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSEncounterZone_ArrayWrapper
 
 // @f4 0x1413a7dd0
-namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSEncounterZoneBindings {
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0 {
 struct PapyrusVariable
 {
     union
@@ -1202,7 +1202,7 @@ bool CallNativeFunction(void* stack, NativeFunction function, void* vm, uint32_t
     BSScript_Variable_Cleanup(&none);
     return succeeded;
 }
-}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSEncounterZoneBindings
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0
 
 // @f4 0x1413a7eb0
 namespace ns_BSScript_TypeTraits_BGSEncounterZone_ExtractFromVariable {
@@ -1276,7 +1276,7 @@ bool BSScript_NativeFunction0_BGSEncounterZone_void_HasStub(Attached12ed* self)
 }   // namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_HasStub
 
 // @f4 0x1413a7f80
-namespace ns_BSScript_NativeFunction2_HasStub_BGSBGSEncounterZoneBindings {
+namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_int {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -1284,14 +1284,14 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_BGSBGSEncounterZoneBindings(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_int(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSBGSEncounterZoneBindings
+}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_int
 
 // @f4 0x1413a7f90
-namespace ns_BSScript_NativeFunction2_HasStub_BGSBGSEncounterZoneBindings_2 {
+namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
@@ -1299,11 +1299,11 @@ struct Attached12ed {
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_BGSBGSEncounterZoneBindings_2(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor(Attached12ed* self)
 {
     return self->attached != NULL;
 }
-}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSBGSEncounterZoneBindings_2
+}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSEncounterZone_Actor
 
 // @f4 0x1413a7fa0
 namespace ns_BSScript_SelfTraits_BGSEncounterZone_IsValid {
@@ -1335,7 +1335,7 @@ struct ScratchBlock
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScratchAllocator* allocator, const ScratchBlock* block);
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSEncounterZoneBindings(ScriptOutput* output, ScriptCallback callback, ScriptVM* vm, uint32_t stackId, ScriptResult* result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(ScriptOutput* output, ScriptCallback callback, ScriptVM* vm, uint32_t stackId, ScriptResult* result);
 
 struct NativeScriptCall
 {
@@ -1347,12 +1347,12 @@ bool BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch(NativeSc
                     uint32_t stackId, ScriptResult* result, const ScratchBlock* block)
 {
     BSScript_Stack_GetPageForFrame(block->allocator, block);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSBGSEncounterZoneBindings(output, call->callback, vm, stackId, result);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSEncounterZone_0(output, call->callback, vm, stackId, result);
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSEncounterZone_void_MarshallAndDispatch
 
 // @f4 0x1413a8010
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSEncounterZoneBindings {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_int {
 class BGSEncounterZone;
 class BGSKeyword;
 
@@ -1393,7 +1393,7 @@ extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSEncounterZoneBindings(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 namespace BSScript {
@@ -1421,12 +1421,12 @@ bool BSScript::NativeFunction2<BGSEncounterZone, int, BGSKeyword*, BGSKeyword*>:
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     BGSKeyword* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     BGSKeyword* arg2 = 1 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSEncounterZoneBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_int(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSEncounterZoneBindings
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_int
 
 // @f4 0x1413a80f0
-namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSEncounterZoneBindings_2 {
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_ArrayWrapper {
 class Actor;
 class BGSEncounterZone;
 class BGSKeyword;
@@ -1471,7 +1471,7 @@ extern "C" {
 uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
 BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
 BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(const BSScript::Variable* var, BSScript::IVirtualMachine& vm);
-bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSEncounterZoneBindings_2(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper(BSScript::Variable& baseValue, void* callback, BGSKeyword* arg1, BGSKeyword* arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
 }
 
 namespace BSScript {
@@ -1499,9 +1499,9 @@ bool BSScript::NativeFunction2<BGSEncounterZone, BSScript::ArrayWrapper<Actor*>,
     uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
     BGSKeyword* arg1 = 0 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : nullptr;
     BGSKeyword* arg2 = 1 < frame.size ? BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page), vm) : nullptr;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSEncounterZoneBindings_2(baseValue, callback, arg1, arg2, vm, stackID, result);
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSEncounterZone_ArrayWrapper(baseValue, callback, arg1, arg2, vm, stackID, result);
 }
-}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSEncounterZoneBindings_2
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSEncounterZone_ArrayWrapper
 
 // @f4 0x1413a81d0
 namespace ns_BSScript_TypeTraits_BGSEncounterZone_TypeMatches {
@@ -1511,12 +1511,12 @@ extern "C" {
     void* __fastcall BSScript_Object_GetHandle(void* sub);
 }
 
-struct _1413a81d0_Mgr {
+struct Mgr {
     virtual void v0();
     virtual bool __fastcall Check(uint32_t id, void* val);
 };
 
-extern "C" _1413a81d0_Mgr* BSScript_Object_pHandlePolicy;
+extern "C" Mgr* BSScript_Object_pHandlePolicy;
 
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
@@ -1559,11 +1559,11 @@ void init_DEG_1_BGSBGSEncounterZoneBindings()
 // @f4 0x142ad6830
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSEncounterZoneBindings {
 extern unsigned char EmptyIdentifierSC_BGSBGSEncounterZoneBindings[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSEncounterZoneBindings()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSBGSEncounterZoneBindings, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSBGSEncounterZoneBindings, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSEncounterZoneBindings
 
@@ -1630,7 +1630,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSEncounterZoneBindings()
 
 // @f4 0x142ad68f0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSBGSEncounterZoneBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1638,7 +1638,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSEncounterZoneBindings, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSEncounterZoneBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSEncounterZoneBindings
@@ -1677,7 +1677,7 @@ void init_BSScript_Constants_sStateVarNameC_BGSBGSEncounterZoneBindings()
 
 // @f4 0x142ad6980
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1685,7 +1685,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneB
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSEncounterZoneBindings
@@ -1733,12 +1733,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

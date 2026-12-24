@@ -103,7 +103,7 @@ void* Scaleform_HeapPT_HeapRoot_dtor(Object* apArg1)
 
 // @f4 0x1422f3930
 namespace ns_Scaleform_HeapPT_SysAllocGranulator_scalar_deleting_dtor {
-void operator_delete_void(void *object);
+void operator_delete_BGSAIWorldLocation(void *object);
 
 extern void *Scaleform_SysAllocBase_vftable;
 
@@ -116,7 +116,7 @@ UnkObject *Scaleform_HeapPT_SysAllocGranulator_scalar_deleting_dtor(UnkObject *o
 {
     object->vftable = &Scaleform_SysAllocBase_vftable;
     if (flags & 1)
-        operator_delete_void(object);
+        operator_delete_BGSAIWorldLocation(object);
     return object;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_scalar_deleting_dtor
@@ -132,7 +132,7 @@ struct Object
 };
 
 extern unsigned char Scaleform_SysAllocBase_vftable[];
-void operator_delete_void(Object*, unsigned char);
+void operator_delete_BGSAIWorldLocation(Object*, unsigned char);
 
 void* Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
@@ -140,7 +140,7 @@ void* Scaleform_HeapPT_SysAllocWrapper_scalar_deleting_dtor(Object* apArg1, unsi
     apArg1->m0 = Scaleform_SysAllocBase_vftable;
     if ((apArg2 & 1) != 0)
     {
-        operator_delete_void(apArg1, apArg2);
+        operator_delete_BGSAIWorldLocation(apArg1, apArg2);
     }
     return apArg1;
 }
@@ -241,7 +241,7 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(Object* allocator, uint6
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect
 
 // @f4 0x1422f3a90
-namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_u_int64 {
+namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root {
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t argument1,int64_t argument2)
@@ -255,10 +255,10 @@ void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t argument1,int64_t a
                      ((Callback3V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x140) + 0x20)))((uint64_t)(*(int64_t **)(argument1 + 0x140)), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(argument1 + 0x158)));
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_u_int64
+}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root
 
 // @f4 0x1422f3ad0
-namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_u_int64_u_int64_u_int64_u_int64 {
+namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2 {
 // src: PC_PDB_2019 0x1422f3ad0
 
 namespace Scaleform {
@@ -295,7 +295,7 @@ void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size
     m_totalSize += size;
     return m_allocator->Alloc(size, align, param1, param2);
 }
-}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_u_int64_u_int64_u_int64_u_int64
+}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2
 
 // @f4 0x1422f4090
 namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap {
@@ -409,7 +409,7 @@ void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t argument1,uint64_
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect
 
 // @f4 0x1422f41c0
-namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_void_u_int64 {
+namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root {
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t argument1,uint64_t argument2,int64_t argument3)
@@ -423,10 +423,10 @@ void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t argument1,uint64_t a
                      ((Callback4V)(*(uint64_t *)(**(int64_t **)(argument1 + 0x140) + 0x28)))((uint64_t)(*(int64_t **)(argument1 + 0x140)), (uint64_t)(argument2), (uint64_t)(value2), (uint64_t)(*(uint64_t *)(argument1 + 0x158)));
   return;
 }
-}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_void_u_int64
+}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root
 
 // @f4 0x1422f4200
-namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_void_u_int64_u_int64 {
+namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2 {
 namespace Scaleform {
 class SysAllocPaged {
 public:
@@ -496,7 +496,7 @@ bool Scaleform::HeapPT::SysAllocWrapper::FreeSysDirect(void* ptr, size_t size, s
     SysDirectFootprint -= size;
     return pSrcAlloc->FreeSysDirect(ptr, size, alignment);
 }
-}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_void_u_int64_u_int64
+}   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2
 
 // @f4 0x1422f4220
 namespace ns_Scaleform_HeapPT_Granulator_GetBase {
@@ -1028,11 +1028,11 @@ struct Object
     void* m8; // +0x8
 };
 
-void Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int(void*);
+void Scaleform_HeapPT_Granulator_VisitSegments(void*);
 
 void Scaleform_HeapPT_SysAllocGranulator_VisitSegments(Object* apArg1)
 {
-    Scaleform_HeapPT_Granulator_VisitSegments_Scaleform_Heap_SegVisitor_u_int_u_int(apArg1->m8);
+    Scaleform_HeapPT_Granulator_VisitSegments(apArg1->m8);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitSegments
 

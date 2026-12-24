@@ -240,8 +240,8 @@ public:
 };
 
 // The class descriptions of hkbBehaviorGraph and hkbBehaviorReferenceGenerator.
-extern const hkClass hkbBehaviorGraphClass_2;
-extern const hkClass hkbBehaviorReferenceGeneratorClass_2;
+extern const hkClass hkbBehaviorGraphClass;
+extern const hkClass hkbBehaviorReferenceGeneratorClass;
 
 // src: PC_PDB_2019 (class name)
 class hkbBehaviorLoadingUtils {
@@ -260,12 +260,12 @@ hkbBehaviorGraph* hkbBehaviorLoadingUtils::loadBehavior(const char* rootDirector
 {
     if (!behaviorMap.hasKey(behaviorFilename)) {
         hkbBehaviorGraph* behavior =
-            static_cast<hkbBehaviorGraph*>(assetLoader.loadAsset(rootDirectory, behaviorFilename, hkbBehaviorGraphClass_2));
+            static_cast<hkbBehaviorGraph*>(assetLoader.loadAsset(rootDirectory, behaviorFilename, hkbBehaviorGraphClass));
         if (behavior) {
             behaviorMap.insert(behaviorFilename, behavior);
 
             hkArray<hkbNode*, hkContainerTempAllocator> nodes;
-            hkbUtils::collectNodesByClass(hkbBehaviorReferenceGeneratorClass_2, behavior->m_rootGenerator, 0, 12, nodes);
+            hkbUtils::collectNodesByClass(hkbBehaviorReferenceGeneratorClass, behavior->m_rootGenerator, 0, 12, nodes);
             for (int i = 0; i < nodes.getSize(); i++) {
                 hkbBehaviorReferenceGenerator* reference = static_cast<hkbBehaviorReferenceGenerator*>(nodes[i]);
                 const char* name = reference->m_behaviorName.cString();
@@ -299,8 +299,8 @@ namespace ns_hkbBehaviorLoadingUtils_saveBehavior {
 // then every behavior it references, recursively.
 
 // hkbBehaviorGraphClass and hkbBehaviorReferenceGeneratorClass (the reflection classes; not bound yet)
-extern const hkClass hkbBehaviorGraphClass_2;
-extern const hkClass hkbBehaviorReferenceGeneratorClass_2;
+extern const hkClass hkbBehaviorGraphClass;
+extern const hkClass hkbBehaviorReferenceGeneratorClass;
 
 struct hkStringMapOperations;
 
@@ -390,11 +390,11 @@ void hkbBehaviorLoadingUtils::saveBehavior(hkbBehaviorGraph* behavior, const cha
 {
 	if (!savedBehaviors.hasKey(behaviorFilename))
 	{
-		assetSaver.saveAsset(behavior, behaviorPath, behaviorFilename, hkbBehaviorGraphClass_2);
+		assetSaver.saveAsset(behavior, behaviorPath, behaviorFilename, hkbBehaviorGraphClass);
 		savedBehaviors.insert(behaviorFilename, behavior);
 
 		hkArray<hkbNode*, hkContainerTempAllocator> behaviorReferenceInstances;
-		hkbUtils::collectNodesByClass(hkbBehaviorReferenceGeneratorClass_2, behavior->m_rootGenerator, 0, 12, behaviorReferenceInstances);
+		hkbUtils::collectNodesByClass(hkbBehaviorReferenceGeneratorClass, behavior->m_rootGenerator, 0, 12, behaviorReferenceInstances);
 		for (int i = 0; i < behaviorReferenceInstances.getSize(); i++)
 		{
 			hkbBehaviorReferenceGenerator* reference = static_cast<hkbBehaviorReferenceGenerator*>(behaviorReferenceInstances[i]);
@@ -407,8 +407,8 @@ void hkbBehaviorLoadingUtils::saveBehavior(hkbBehaviorGraph* behavior, const cha
 // @f4 0x1418b7570
 namespace ns_hkbBehaviorLoadingUtils_loadClips {
 class hkClass;
-extern const hkClass hkaAnimationBindingClass_2;
-extern const char string_1533[];
+extern const hkClass hkaAnimationBindingClass;
+extern const char str_Animation_loaded_directly_from_clip_s_an[];
 extern int hkError_messageWarning(int id, const char *description, const char *file, int line);
 
 template <typename V, typename A>
@@ -528,7 +528,7 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
       hkbClipGenerator *clip = clipsFailingToLink[i].m_node;
       const char *animationName = clip->m_animationName.cString();
       hkaAnimationBinding *binding =
-          static_cast<hkaAnimationBinding *>(assetLoader.loadAsset(animationPath, animationName, hkaAnimationBindingClass_2));
+          static_cast<hkaAnimationBinding *>(assetLoader.loadAsset(animationPath, animationName, hkaAnimationBindingClass));
       hkaDefaultAnimationControl *control = new hkaDefaultAnimationControl(binding, true, -1);
       if (binding == 0) {
         char text[512];
@@ -539,7 +539,7 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
         char text[512];
         {
           hkErrStream stream(text, sizeof(text));
-          stream << string_1533 << animationName << "\"; it will not be automatically unloaded.";
+          stream << str_Animation_loaded_directly_from_clip_s_an << animationName << "\"; it will not be automatically unloaded.";
           hkError_messageWarning(0x16d3be86, text, "Utils\\hkbBehaviorLoadingUtils.cpp", 159);
         }
         hkaAnimation *animation = binding->m_animation;
@@ -563,7 +563,7 @@ void hkbBehaviorLoadingUtils::loadClips(const hkbCharacterStringData *stringData
 namespace ns_hkbBehaviorLoadingUtils_loadAnimations {
 class hkClass;
 extern const hkClass hkbAssetBundleClass;
-extern const hkClass hkaAnimationBindingClass_2;
+extern const hkClass hkaAnimationBindingClass;
 
 class Dummy;
 struct hkStringMapOperations {};
@@ -710,7 +710,7 @@ hkBool hkbBehaviorLoadingUtils::loadAnimations(const hkbCharacterStringData *str
                 j < stringData->m_animationBundleFilenameData[0].m_assetNames.getSize() && stringData->m_animationBundleFilenameData[0].m_assetNames[j].cString()) {
               filename = stringData->m_animationBundleFilenameData[0].m_assetNames[j].cString();
             }
-            hkaAnimationBinding *binding = static_cast<hkaAnimationBinding *>(assetLoader.loadAsset(animationPath, filename, hkaAnimationBindingClass_2));
+            hkaAnimationBinding *binding = static_cast<hkaAnimationBinding *>(assetLoader.loadAsset(animationPath, filename, hkaAnimationBindingClass));
             if (binding) {
               if (animationAssetsToLoadCountMap) {
                 animationAssetsToLoadCountMap->insert(binding, animationAssetsToLoadCountMap->getWithDefault(binding, 0) + 1);
@@ -900,8 +900,8 @@ hkBool hkbBehaviorLoadingUtils::unloadAnimations(const hkbCharacterStringData *s
 // @f4 0x1418b8480
 namespace ns_hkbBehaviorLoadingUtils_loadRetargetingSkeletonMappers {
 class hkClass;
-extern const hkClass hkRootLevelContainerClass_2;
-extern const hkClass hkaSkeletonMapperClass_2;
+extern const hkClass hkRootLevelContainerClass;
+extern const hkClass hkaSkeletonMapperClass;
 extern const char *hkClass_getName(const hkClass *self) throw();
 
 class hkRootLevelContainer {
@@ -963,17 +963,17 @@ void hkbBehaviorLoadingUtils::loadRetargetingSkeletonMappers(hkbCharacterSetup *
         const int numNames = stringData->m_retargetingSkeletonMapperNames.getSize();
         for (int i = 0; i < numNames; i++) {
           hkRootLevelContainer *container = static_cast<hkRootLevelContainer *>(assetLoader.loadAsset(
-              characterPath, stringData->m_retargetingSkeletonMapperNames[i].cString(), hkRootLevelContainerClass_2));
+              characterPath, stringData->m_retargetingSkeletonMapperNames[i].cString(), hkRootLevelContainerClass));
           if (container) {
             loadedFiles.pushBack(stringData->m_retargetingSkeletonMapperNames[i]);
             const hkaSkeletonMapper *mapper = static_cast<const hkaSkeletonMapper *>(
-                container->findObjectByType(hkClass_getName(&hkaSkeletonMapperClass_2), 0));
+                container->findObjectByType(hkClass_getName(&hkaSkeletonMapperClass), 0));
             while (mapper) {
               if (hkString::strCmp(skeleton->m_name.cString(), mapper->m_skeletonB->m_name.cString()) == 0) {
                 setup->m_retargetingSkeletonMappers.pushBack(mapper);
               }
               mapper = static_cast<const hkaSkeletonMapper *>(
-                  container->findObjectByType(hkClass_getName(&hkaSkeletonMapperClass_2), mapper));
+                  container->findObjectByType(hkClass_getName(&hkaSkeletonMapperClass), mapper));
             }
           }
         }

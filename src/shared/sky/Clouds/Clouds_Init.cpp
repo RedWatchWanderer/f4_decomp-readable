@@ -446,7 +446,7 @@ namespace BSResource
 
     // pinstanceS of this EntryDB's singleton (src: PDB 1.10.155), a global with no shared-map name, read at
     // its use through its placeholder
-    extern EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_4;
+    extern EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 }
 
 // src: PDB 1.10.155 (struct template)
@@ -460,7 +460,7 @@ template <class T, class TOp>
 class BSTSingletonSDM
 {
 public:
-    static T& QInstance() { return *BSResource::BSTSingletonSDMBase_pinstanceS_4; }
+    static T& QInstance() { return *BSResource::BSTSingletonSDMBase_pinstanceS_BSModelDB; }
     static void InitSDM();
     static void KillSDM();
 };

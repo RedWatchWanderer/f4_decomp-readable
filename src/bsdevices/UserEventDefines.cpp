@@ -16,7 +16,7 @@ extern Entry kFlagReferenceMapC_UserEventDefines[];
 extern unsigned char sUnknownFlagC_UserEventDefines[];
 extern unsigned char atexit_UserEvents_FlagToString_sUnknownFlagC[];
 void BSFixedString_ctor_char(void*, const char*);
-void BSFixedString_operator_assign_BSFixedString(void*, void*);
+void BSFixedString_operator_assign(void*, void*);
 void BSFixedString_operator_shl(void*, const char*);
 extern "C" int __cdecl atexit(void (*)());
 
@@ -30,7 +30,7 @@ bool UserEvents_FlagToString(int aeFlag, void* arsString)
         BSFixedString_ctor_char(&sUnknownFlagC_UserEventDefines, "<UNKNOWN>");
         atexit((void (*)())&atexit_UserEvents_FlagToString_sUnknownFlagC);
     }
-    BSFixedString_operator_assign_BSFixedString(arsString, &sUnknownFlagC_UserEventDefines);
+    BSFixedString_operator_assign(arsString, &sUnknownFlagC_UserEventDefines);
     bool found = false;
     uint32_t i = 0;
     do

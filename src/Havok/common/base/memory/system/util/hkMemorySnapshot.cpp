@@ -66,7 +66,7 @@ hkMemorySnapshot::hkMemorySnapshot(hkMemoryAllocator* a)
 
 // @f4 0x141a7c670
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkMemorySnapshot_ctor_hkMemorySnapshot {
+namespace ns_hkMemorySnapshot_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -162,7 +162,7 @@ hkMemorySnapshot::hkMemorySnapshot(const hkMemorySnapshot& rhs)
                                   providers[i].m_parentIndices.getSize());
     }
 }
-}   // namespace ns_hkMemorySnapshot_ctor_hkMemorySnapshot
+}   // namespace ns_hkMemorySnapshot_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x141a7c7c0
@@ -598,7 +598,7 @@ namespace ns_hkMemorySnapshot_dumpAllocation {
 // hkMemorySnapshot::dumpAllocation
 // src: PC_PDB_2019 0x141a7cf00
 
-extern const char string_35[];
+extern const char str_empty_12[];
 
 class hkStackTracer {
 public:
@@ -629,8 +629,8 @@ public:
 void hkMemorySnapshot::dumpAllocation(const Allocation& a, hkOstream& stream) const
 {
     stream << "Alloc: ";
-    stream << a.m_start << " Size: " << a.m_size << string_35;
-    stream << a.m_start << " Provider: " << a.m_sourceId << string_35;
+    stream << a.m_start << " Size: " << a.m_size << str_empty_12;
+    stream << a.m_start << " Provider: " << a.m_sourceId << str_empty_12;
     const char* status;
     if (a.m_status == STATUS_OVERHEAD) {
         status = "overhead";
@@ -639,7 +639,7 @@ void hkMemorySnapshot::dumpAllocation(const Allocation& a, hkOstream& stream) co
     } else {
         status = "unused";
     }
-    stream << a.m_start << " Status: " << status << string_35;
+    stream << a.m_start << " Status: " << status << str_empty_12;
     m_callTree.dumpTrace(a.m_traceId, stream);
 }
 }   // namespace ns_hkMemorySnapshot_dumpAllocation
@@ -809,11 +809,11 @@ public:
             hkArrayUtil::_reserve(alloc, this, req, sizeof(T));
         }
     }
-    void _append_141a7d500(hkMemoryAllocator& alloc, const T* t, int numtoinsert);
+    void append(hkMemoryAllocator& alloc, const T* t, int numtoinsert);
 };
 
 template <>
-void hkArrayBase<hkMemorySnapshot::Allocation>::_append_141a7d500(hkMemoryAllocator& alloc, const hkMemorySnapshot::Allocation* t, int numtoinsert) {
+void hkArrayBase<hkMemorySnapshot::Allocation>::append(hkMemoryAllocator& alloc, const hkMemorySnapshot::Allocation* t, int numtoinsert) {
     int newSize = m_size + numtoinsert;
     if (newSize > getCapacity()) {
         _reserve(alloc, newSize);
@@ -932,7 +932,7 @@ template class hkArrayBase<hkMemorySnapshot::Allocation>;
 
 // @f4 0x141a7d6a0
 namespace ns_hkArrayBase_hkMemorySnapshot_Provider_expandOne {
-struct EntryArray_141a7d8b0;
+struct LocalEntryArray;
 
 struct Object
 {
@@ -945,18 +945,18 @@ struct Object
     uint32_t unk2c;
 };
 
-struct EntryArray_141a7d6a0
+struct EntryArray
 {
     Object* data;
     int32_t size;
     uint32_t flags;
 };
-void hkArrayUtil_reserveMore(void*,EntryArray_141a7d8b0*,int32_t);
+void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
 
-Object* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray_141a7d6a0* array, void* lock)
+Object* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (EntryArray_141a7d8b0*)array, 0x30);
+        hkArrayUtil_reserveMore(lock, (LocalEntryArray*)array, 0x30);
 
     Object* entry = array->data + array->size;
     if (entry != 0)
@@ -1018,8 +1018,8 @@ void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* apAr
 
 // @f4 0x141a7d780
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_reserve {
-struct HashSlot_141a770d0;
-struct HashTable_141a770d0;
+struct LocalHashSlot;
+struct LocalHashTable;
 
 struct HashSlot
 {
@@ -1033,7 +1033,7 @@ struct HashTable
     int unk08;
     uint32_t count;
 };
-void hkArrayUtil_reserve(HashSlot_141a770d0*,void*,HashTable_141a770d0*,int,int);
+void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
 HashSlot* hkArrayBase_hkMemorySnapshot_Allocation_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
@@ -1043,7 +1043,7 @@ HashSlot* hkArrayBase_hkMemorySnapshot_Allocation_reserve(HashTable* table, Hash
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot_141a770d0*)slot, key, (HashTable_141a770d0*)table, capacity, 0x18);
+        hkArrayUtil_reserve((LocalHashSlot*)slot, key, (LocalHashTable*)table, capacity, 0x18);
     }
     else
     {

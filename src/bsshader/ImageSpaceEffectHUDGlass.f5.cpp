@@ -21,21 +21,21 @@ void SettingT_INISettingCollection_InitCollection();
 int atexit_atonexit(void (*destructor)());
 void DestroyINISetting_fHUDQuadsOffset_Display();
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 extern SettingCollection* SettingT_INISettingCollection_pCollection;
-extern Setting fHUDQuadsOffset_2;
+extern Setting fHUDQuadsOffset;
 
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS_2)
+    explicit MemoryContextScope(unsigned int context) : saved(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~MemoryContextScope()
     {
-        etMemContextS_2 = saved;
+        etMemContextS = saved;
     }
 
 private:
@@ -47,7 +47,7 @@ void init_fHUDQuadsOffset()
     {
         MemoryContextScope scope(0x63);
         SettingT_INISettingCollection_InitCollection();
-        SettingT_INISettingCollection_pCollection->Add(&fHUDQuadsOffset_2);
+        SettingT_INISettingCollection_pCollection->Add(&fHUDQuadsOffset);
     }
     atexit_atonexit(DestroyINISetting_fHUDQuadsOffset_Display);
 }

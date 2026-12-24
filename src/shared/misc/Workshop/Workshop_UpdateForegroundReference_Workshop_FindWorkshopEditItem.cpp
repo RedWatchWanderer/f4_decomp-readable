@@ -33,9 +33,9 @@ extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern const float fBS2HkScaleSC_Workshop;
 // The function-local statics of this function, written out as the compiler generates them (guard bits,
 // construction), because the checker binds only placeholders.
-extern float Workshop_UpdateForegroundReference_fcastLen_2;  // fcastLen (src: PDB 1.10.155)
-extern int Workshop_UpdateForegroundReference_local_static_guard_2;    // the statics' guard word (src: PDB 1.10.155)
-extern unsigned __int64 Workshop_UpdateForegroundReference_ulCastCollisionSC_2;  // ulCastCollisionSC (src: PDB 1.10.155)
+extern float Workshop_UpdateForegroundReference_fcastLen_FindWorkshopEditItem;  // fcastLen (src: PDB 1.10.155)
+extern int Workshop_UpdateForegroundReference_local_static_guard_FindWorkshopEditItem;    // the statics' guard word (src: PDB 1.10.155)
+extern unsigned __int64 Workshop_UpdateForegroundReference_ulCastCollisionSC_FindWorkshopEditItem;  // ulCastCollisionSC (src: PDB 1.10.155)
 // src: PDB 1.10.155 (hknpBSCustomCollisionFilter::QueryFilterValueSC)
 extern const unsigned int hknpBSCustomCollisionFilter_QueryFilterValueSC;
 // src: PDB 1.10.155 (hkVector4f constant HK_QUADREAL_0)
@@ -51,7 +51,7 @@ extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 // src: PDB 1.10.155 (fHk2BSScaleSC)
 extern const float fHk2BSScaleSC_Workshop;
 // src: PDB 1.10.155 (NiPoint3::ZERO)
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 class BGSKeyword;
 class BGSPrimitive;
 class ExtraDataList;
@@ -120,7 +120,7 @@ enum COL_LAYER
     MAXLAYERSIZE = 64
 };
 
-extern COL_LAYER Workshop_UpdateForegroundReference_enavCutLayer_2;  // enavCutLayer (src: PDB 1.10.155)
+extern COL_LAYER Workshop_UpdateForegroundReference_enavCutLayer_FindWorkshopEditItem;  // enavCutLayer (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (hknpWorld)
 class hknpWorld : public hkReferencedObject
@@ -656,12 +656,12 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
         return;
     }
 
-    if ((Workshop_UpdateForegroundReference_local_static_guard_2 & 1) == 0)
+    if ((Workshop_UpdateForegroundReference_local_static_guard_FindWorkshopEditItem & 1) == 0)
     {
-        Workshop_UpdateForegroundReference_fcastLen_2 = arFunctor.QCastDistance();
-        Workshop_UpdateForegroundReference_local_static_guard_2 |= 1;
+        Workshop_UpdateForegroundReference_fcastLen_FindWorkshopEditItem = arFunctor.QCastDistance();
+        Workshop_UpdateForegroundReference_local_static_guard_FindWorkshopEditItem |= 1;
     }
-    const float fcastLen = Workshop_UpdateForegroundReference_fcastLen_2;
+    const float fcastLen = Workshop_UpdateForegroundReference_fcastLen_FindWorkshopEditItem;
 
     hkVector4f hkorigin;
     hkorigin.m_quad.m128_f32[0] = arContext.LookPos.x * fBS2HkScaleSC_Workshop;
@@ -692,17 +692,17 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
     query.m_hitTolerance = 0.0f;
     query.m_ray.setEndPoints(hkorigin, hkendpoint, hkSimdFloat32(1.0f));
 
-    if (Workshop_UpdateForegroundReference_enavCutLayer_2 == 0)
+    if (Workshop_UpdateForegroundReference_enavCutLayer_FindWorkshopEditItem == 0)
     {
-        GetNavcutCollisionLayer(Workshop_UpdateForegroundReference_enavCutLayer_2);
+        GetNavcutCollisionLayer(Workshop_UpdateForegroundReference_enavCutLayer_FindWorkshopEditItem);
     }
 
-    if ((Workshop_UpdateForegroundReference_local_static_guard_2 & 2) == 0)
+    if ((Workshop_UpdateForegroundReference_local_static_guard_FindWorkshopEditItem & 2) == 0)
     {
-        Workshop_UpdateForegroundReference_local_static_guard_2 |= 2;
-        Workshop_UpdateForegroundReference_ulCastCollisionSC_2 = ~((1ULL << Workshop_UpdateForegroundReference_enavCutLayer_2) | (1ULL << L_ACTORZONE));
+        Workshop_UpdateForegroundReference_local_static_guard_FindWorkshopEditItem |= 2;
+        Workshop_UpdateForegroundReference_ulCastCollisionSC_FindWorkshopEditItem = ~((1ULL << Workshop_UpdateForegroundReference_enavCutLayer_FindWorkshopEditItem) | (1ULL << L_ACTORZONE));
     }
-    const unsigned __int64 ulCastCollisionSC = Workshop_UpdateForegroundReference_ulCastCollisionSC_2;
+    const unsigned __int64 ulCastCollisionSC = Workshop_UpdateForegroundReference_ulCastCollisionSC_FindWorkshopEditItem;
 
     hkRotationf rot = hkRotationf::getIdentity();
 
@@ -769,7 +769,7 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
 
     if (!bFound)
     {
-        arFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle_21_5_hNull), NiPoint3_ZERO_2);
+        arFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle_21_5_hNull), NiPoint3_ZERO);
     }
 }
 

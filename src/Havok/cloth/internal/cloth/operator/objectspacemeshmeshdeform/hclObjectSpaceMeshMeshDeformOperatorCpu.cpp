@@ -1,7 +1,13 @@
 // Functions of Havok/cloth/internal/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformOperatorCpu in the original source (src: PDB 1.10.155).
+#define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include <emmintrin.h>
+#include <stdint.h>
+#include <intrin.h>
+#include <new>
+#include <xmmintrin.h>
 
 // @f4 0x141f88350
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_ctor_hclOperatorType {
@@ -20,7 +26,7 @@ extern const void *const hclOperator_vftable[];
 extern const void *const hclObjectSpaceMeshMeshDeformOperator_vftable[];
 
 // String data
-extern const char string_2381[];
+extern const char str_Mesh_Mesh_Deform_Operator[];
 
 // hkArray template base (data, size, capacityAndFlags) // src: reasoned
 struct hkArrayBase
@@ -79,7 +85,7 @@ void *__fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(hclObjectSpaceMeshMes
     thisPtr->m_objectSpaceDeformer.m_twoBlendEntries.Init();
     thisPtr->m_objectSpaceDeformer.m_oneBlendEntries.Init();
     thisPtr->m_objectSpaceDeformer.m_controlBytes.Init();
-    hkStringPtr_operator_assign_char(&thisPtr->m_name, string_2381);
+    hkStringPtr_operator_assign_char(&thisPtr->m_name, str_Mesh_Mesh_Deform_Operator);
     return thisPtr;
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_ctor_hclOperatorType
@@ -238,6 +244,114 @@ void hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage(hclObjectSpaceMes
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_getTransformSetUsage
 
+// @f4 0x141f88550
+#pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_hclObjectSpaceMeshMeshDeformOperatorCpu {
+#define HK_DISABLE_MATH_CONSTRUCTORS
+
+struct hkMonitorStream;
+extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream_m_instance;
+extern const char str_Et[];
+struct hkMonitorStream {
+    struct Command {
+        const char *m_commandAndMonitor;
+    };
+    struct TimerCommand : Command {
+        unsigned m_time0, m_time1;
+        void setTime() { m_time0 = static_cast<unsigned>(__rdtsc()); }
+    };
+    hkPadSpu<char *> m_start, m_end, m_capacity, m_capacityMinus16;
+    hkBool m_isBufferAllocatedOnTheHeap;
+    void timer(const char *name) {
+        if (m_end.val() < m_capacityMinus16.val()) {
+            TimerCommand *__restrict entry = reinterpret_cast<TimerCommand *>(m_end.val());
+            entry->m_commandAndMonitor = name;
+            entry->setTime();
+            m_end = reinterpret_cast<char *>(entry + 1);
+        }
+    }
+    static hkMonitorStream &getInstance() { return *hkMonitorStream_m_instance.getData(); }
+};
+struct hclVectorBuffer {
+    void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    unsigned m_flags;
+};
+struct hclTriangleBuffer {
+    const void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    hkBool m_use16BitsIndices;
+};
+class hclBuffer : public hkReferencedObject {
+  public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals, m_tangents, m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+};
+enum hclOperatorType {};
+class hclOperator : public hkReferencedObject {
+  public:
+    hkStringPtr m_name;
+    hkEnum<hclOperatorType, unsigned> m_type;
+};
+
+class hclObjectSpaceDeformer {
+  public:
+    static void _buildCompositeMatricesCpu(const hkMatrix4f &, const hkMatrix4f *__restrict,
+                                           const hkMatrix4f *__restrict, unsigned, hkMatrix4f *__restrict);
+};
+
+struct MethodIGNORE {};
+struct MethodAPPLY {};
+struct MethodINVERT {};
+
+class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
+    enum ScaleNormalBehaviour { IGNORE, APPLY, INVERT };
+    unsigned m_inputBufferIdx, m_outputBufferIdx;
+    hkEnum<ScaleNormalBehaviour, unsigned> m_scaleNormalBehaviour;
+    hkArray<unsigned short> m_inputTrianglesSubset;
+    hkArray<hkMatrix4f> m_triangleFromMeshTransforms;
+    template <class Method> void _buildTriangleTransforms(const hclBuffer &, hkArray<hkMatrix4f> &) const;
+
+  protected:
+    void buildTriangleTransforms(const hclBuffer &, const hkMatrix4f &, hkArray<hkMatrix4f> &) const;
+};
+
+// src: PC_PDB_2019 0x141f88550
+void hclObjectSpaceMeshMeshDeformOperator::buildTriangleTransforms(
+    const hclBuffer &inputMesh, const hkMatrix4f &ouputMeshFromWorld,
+    hkArray<hkMatrix4f> &triangleTransforms) const {
+    switch (m_scaleNormalBehaviour) {
+    case IGNORE:
+        _buildTriangleTransforms<MethodIGNORE>(inputMesh, triangleTransforms);
+        break;
+    case INVERT:
+        _buildTriangleTransforms<MethodINVERT>(inputMesh, triangleTransforms);
+        break;
+    default:
+        _buildTriangleTransforms<MethodAPPLY>(inputMesh, triangleTransforms);
+        break;
+    }
+
+    hkMonitorStream &monitor = hkMonitorStream::getInstance();
+    monitor.timer("TtBuild Composite Matrices");
+    hkVector4f x, y, z, position;
+    inputMesh.m_worldFromMesh.getCols(x, y, z, position);
+    hkMatrix4f inputTransform;
+    inputTransform.setCols(x, y, z, position);
+    hkMatrix4f outputMeshFromInputMesh;
+    outputMeshFromInputMesh.setMulAffine(ouputMeshFromWorld, inputTransform);
+    hclObjectSpaceDeformer::_buildCompositeMatricesCpu(
+        outputMeshFromInputMesh, triangleTransforms.begin(), m_triangleFromMeshTransforms.begin(),
+        triangleTransforms.getSize(), triangleTransforms.begin());
+    monitor.timer(str_Et);
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_hclObjectSpaceMeshMeshDeformOperatorCpu
+#pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
+
 // @f4 0x141f88720
 namespace ns_hclObjectSpaceMeshMeshDeformOperator_calculateTriangleTransform {
 class hclObjectSpaceMeshMeshDeformOperator
@@ -391,8 +505,8 @@ namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_Method
 // src: PC_PDB_2019 0x141f88b90
 
 extern "C" unsigned long hkMonitorStream_m_instance;
-extern const char string_2316[];   // "TtBuild Triangle Transforms"
-extern const char string_92[];   // "Et"
+extern const char str_TtBuild_Triangle_Transforms[];   // "TtBuild Triangle Transforms"
+extern const char str_Et[];   // "Et"
 
 class hkMonitorStream
 {
@@ -540,7 +654,7 @@ void hclObjectSpaceMeshMeshDeformOperator::_buildTriangleTransforms(const hclBuf
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = string_2316;
+			h->m_commandAndMonitor = str_TtBuild_Triangle_Transforms;
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -583,7 +697,7 @@ void hclObjectSpaceMeshMeshDeformOperator::_buildTriangleTransforms(const hclBuf
 		if (mStream.memoryAvailable())
 		{
 			hkMonitorStream::TimerCommand* h = reinterpret_cast<hkMonitorStream::TimerCommand*>(mStream.getEnd());
-			h->m_commandAndMonitor = string_92;
+			h->m_commandAndMonitor = str_Et;
 			h->setTime();
 			mStream.setEnd(reinterpret_cast<char*>(h + 1));
 		}
@@ -595,11 +709,11 @@ template void hclObjectSpaceMeshMeshDeformOperator::_buildTriangleTransforms<Met
 
 // @f4 0x141f88e80
 #pragma push_macro("g_vectorfConstants")
-namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_hclObjectSpaceMeshMeshDeformOperatorCpu_2 {
+namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE {
 #define g_vectorfConstants g_vectorfConstants_2
 
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 struct hkMonitorStream {
     struct TimerCommand {
         const char *name;
@@ -692,7 +806,114 @@ void hclObjectSpaceMeshMeshDeformOperator::_buildTriangleTransforms<MethodIGNORE
             buildTransform(triangleTransforms[i], a, b, c);
         }
     }
-    hkMonitorStream::getInstance().timer(string_92);
+    hkMonitorStream::getInstance().timer(str_Et);
 }
-}   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_hclObjectSpaceMeshMeshDeformOperatorCpu_2
+}   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodIGNORE
+#pragma pop_macro("g_vectorfConstants")
+
+// @f4 0x141f891f0
+#pragma push_macro("g_vectorfConstants")
+namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodINVERT {
+#define g_vectorfConstants g_vectorfConstants_2
+
+extern unsigned long hkMonitorStream_m_instance;
+extern const char str_Et[];
+struct hkMonitorStream {
+    struct TimerCommand {
+        const char *name;
+        unsigned ticks;
+    };
+    char *m_start;
+    TimerCommand *m_end;
+    char *m_capacity;
+    TimerCommand *m_capacityMinus16;
+    void timer(const char *name) {
+        TimerCommand *entry = m_end;
+        if (entry < m_capacityMinus16) {
+            entry->name = name;
+            entry->ticks = static_cast<unsigned>(__rdtsc());
+            m_end = entry + 1;
+        }
+    }
+    static hkMonitorStream &getInstance() {
+        return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
+    }
+};
+struct hclVectorBuffer {
+    void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    unsigned m_flags;
+};
+struct hclTriangleBuffer {
+    const void *m_bufferStart;
+    unsigned m_numElements;
+    unsigned char m_stride;
+    hkBool m_use16BitsIndices;
+};
+class hclBuffer : public hkReferencedObject {
+  public:
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+};
+class hclOperator : public hkReferencedObject {
+  public:
+    const char *m_name;
+    unsigned m_type;
+};
+struct MethodINVERT {};
+class hclObjectSpaceMeshMeshDeformOperator : public hclOperator {
+    unsigned m_inputBufferIdx, m_outputBufferIdx, m_scaleNormalBehaviour;
+    hkArray<unsigned short> m_inputTrianglesSubset;
+    template <class Method>
+    void _buildTriangleTransforms(const hclBuffer &inputMesh, hkArray<hkMatrix4f> &triangleTransforms) const;
+};
+
+// src: PC_PDB_2019 0x141f891f0
+template <>
+void hclObjectSpaceMeshMeshDeformOperator::_buildTriangleTransforms<MethodINVERT>(
+    const hclBuffer &inputMesh, hkArray<hkMatrix4f> &triangleTransforms) const {
+    hkMonitorStream::getInstance().timer("TtBuild Triangle Transforms");
+    const unsigned short *indices = static_cast<const unsigned short *>(inputMesh.m_triangles.m_bufferStart);
+    const hkVector4f *positions = static_cast<const hkVector4f *>(inputMesh.m_positions.m_bufferStart);
+    auto buildTransform = [](hkMatrix4f &frame, const hkVector4f &a, const hkVector4f &b,
+                             const hkVector4f &c) {
+        hkVector4f center;
+        center.setAdd(a, b);
+        center.add(c);
+        center.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_3>());
+        hkVector4f first, second;
+        first.setSub(a, center);
+        second.setSub(b, center);
+        hkVector4f normal;
+        normal.setCross(first, second);
+        hkSimdFloat32 inverse;
+        inverse.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(normal.lengthSquared<3>());
+        normal.mul(inverse);
+        frame.setCols(first, second, normal, center);
+        frame.resetFourthRow();
+    };
+    const hkArray<unsigned short> &subset = m_inputTrianglesSubset;
+    const unsigned count = subset.getSize();
+    if (count) {
+        const unsigned short *triangle = indices + 3 * subset[0];
+        for (unsigned i = 0; i < count; ++i) {
+            const hkVector4f &a = positions[triangle[0]];
+            const hkVector4f &c = positions[triangle[2]];
+            buildTransform(triangleTransforms[i], a, positions[triangle[1]], c);
+            triangle = i < count - 1 ? indices + 3 * subset[i + 1] : 0;
+        }
+    } else {
+        const unsigned numTriangles = inputMesh.m_triangles.m_numElements;
+        const unsigned short *triangle = indices;
+        for (unsigned i = 0; i < numTriangles; ++i) {
+            const hkVector4f &a = positions[*triangle++];
+            const hkVector4f &b = positions[*triangle++];
+            const hkVector4f &c = positions[*triangle++];
+            buildTransform(triangleTransforms[i], a, b, c);
+        }
+    }
+    hkMonitorStream::getInstance().timer(str_Et);
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms_MethodINVERT
 #pragma pop_macro("g_vectorfConstants")

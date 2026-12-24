@@ -477,7 +477,7 @@ struct GroundInfoIntersectionCheck {
     bhkWorld** pw;
     hkTransformf* intersectQueryTransfHK;
 };
-bool lambda_e30d1162_operator_call(const GroundInfoIntersectionCheck* apCheck, const NiPoint3& arA,
+bool Workshop_lambda_e30d1162_operator_call(const GroundInfoIntersectionCheck* apCheck, const NiPoint3& arA,
                    const NiPoint3& arB, const NiPoint3& arC);
 unsigned int AddUnique_TESObjectREFR_BSTArrayHeapAllocator(BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>& arArray, TESObjectREFR* const& arItem);
 
@@ -791,8 +791,8 @@ void Workshop::GetGroundInfo(GroundInfo& arInfo, const PlacementItemData& arItem
         checkIntersection.intersectQueryTransfHK = &intersectQueryTransfHK;
         ConvertTransform(intersectQueryTransf, intersectQueryTransfHK);
         arInfo.Intersects = arItemData.IgnoreSimpleIntersection ? false :
-                            (lambda_e30d1162_operator_call(&checkIntersection, originsA[0], originsA[1], originsA[2]) ||
-                             lambda_e30d1162_operator_call(&checkIntersection, originsA[2], originsA[3], originsA[0]));
+                            (Workshop_lambda_e30d1162_operator_call(&checkIntersection, originsA[0], originsA[1], originsA[2]) ||
+                             Workshop_lambda_e30d1162_operator_call(&checkIntersection, originsA[2], originsA[3], originsA[0]));
     }
 
     bool isGround;

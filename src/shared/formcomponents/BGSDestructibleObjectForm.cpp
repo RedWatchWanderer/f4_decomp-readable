@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/BGSDestructibleObjectForm in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -6,8 +7,16 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include <new>
+#include "BaseFormComponent.h"
 #include "TESForm.h"
+#include <new>
+#include <windows.h>
+#include <string.h>
+#include <cstring>
+#include <xmmintrin.h>
+#include "BSScrapArray.h"
+#include <DirectXMath.h>
+#include <stddef.h>
 
 // @f4 0x140139240
 namespace ns_DestructibleObjectStage_dtor {
@@ -38,7 +47,7 @@ extern "C" {
     void MemoryManager_UpdateInitState(void* manager, void* state);
     void* MemoryManager_Allocate(void* manager, uint32_t size, uint32_t count, uint32_t flags);
     void* BGSModelMaterialSwap_ctor(void* block);
-    void BSFixedString_operator_assign_BSFixedString(void* dst, void* src);
+    void BSFixedString_operator_assign(void* dst, void* src);
 }
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -101,7 +110,7 @@ void DestructibleObjectStage_Copy(Record* self, Record* src)
         target->CopyFrom(src->ptr20);
     }
 
-    BSFixedString_operator_assign_BSFixedString(&self->arr28, &src->arr28);
+    BSFixedString_operator_assign(&self->arr28, &src->arr28);
 }
 }   // namespace ns_DestructibleObjectStage_Copy
 
@@ -380,7 +389,7 @@ struct DestructibleObjectData
 class BaseFormComponent
 {
 public:
-    virtual void BaseFormComponent_CopyComponent_BaseFormComponent_TESForm(BaseFormComponent* apFetch);
+    virtual void BaseFormComponent_CopyComponent_TESForm(BaseFormComponent* apFetch);
 };
 
 class BGSDestructibleObjectForm;
@@ -803,7 +812,7 @@ struct Form {
 };
 
 // src: PC_PDB_2019 0x14013a360
-void* fn_14013a360(Form* f) {
+void* LocalFn(Form* f) {
     void* res = 0;
     if (f) {
         switch (f->formType) {
@@ -998,6 +1007,121 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(Context* context, Object* object)
     return *context->value;
 }
 }   // namespace ns_BGSDestructibleObjectForm_GetMaxHealth
+
+// @f4 0x14013b870
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo {
+// Source: disassembly of 0x14013b870 + PDB function facts (name, parameters) and PDB class layouts of
+// BGSDestructibleObjectForm, DestructibleObjectData, BGSDamageType, BGSDamageType::Data,
+// BSTTuple<TESForm *,BGSTypedFormValuePair::SharedVal>, BGSTypedFormValuePair::SharedVal;
+// shared BSTArray.h; BSTArray<T, Allocator> as BSTArray_inst.h (flag-only copy, Q5 debt); BaseFormComponent.h, TESForm.h.
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+
+class TESObjectREFR;
+class ActorValueInfo;
+class MagicItem;
+class DestructibleObjectStage;
+
+// src: PC_PDB_2019 BSTArrayConstIterator<T> (pCurrent)
+template<class T> class BSTArrayConstIterator
+{
+public:
+    // src: reasoned (iterator constructor, body from the disassembly)
+    BSTArrayConstIterator(const T* apCurrent) : pCurrent(apCurrent) {}
+
+    const T* pCurrent;
+};
+
+// src: PC_PDB_2019 BSTArrayIterator<T> : BSTArrayConstIterator<T>
+template<class T> class BSTArrayIterator : public BSTArrayConstIterator<T>
+{
+public:
+    // src: reasoned (iterator members, bodies from the disassembly)
+    BSTArrayIterator(T* apCurrent) : BSTArrayConstIterator<T>(apCurrent) {}
+    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
+    T* operator->() const { return const_cast<T*>(this->pCurrent); }
+    BSTArrayIterator& operator++() { ++this->pCurrent; return *this; }
+    bool operator!=(const BSTArrayIterator& arOther) const { return this->pCurrent != arOther.pCurrent; }
+};
+
+// src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    // src: reasoned (null when empty, as the disassembly's begin/end test shows)
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer())); }
+    // src: reasoned (null when empty, as the disassembly's begin/end test shows)
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + size); }
+};
+
+// src: PC_PDB_2019 BGSTypedFormValuePair::SharedVal
+struct BGSTypedFormValuePair
+{
+    union SharedVal
+    {
+        unsigned int i;
+        float f;
+    };
+};
+
+// src: PC_PDB_2019 BSTTuple<TESForm *,BGSTypedFormValuePair::SharedVal>
+template<class T0, class T1> struct BSTTuple
+{
+    T0 First;
+    T1 Second;
+};
+
+// src: PC_PDB_2019 DestructibleObjectData (fields up to the last one used)
+class DestructibleObjectData
+{
+public:
+    unsigned int iHealth;
+    unsigned char cNumStages;
+    unsigned char cFlags;
+    DestructibleObjectStage** pStagesArray;
+    BSTArray<BSTTuple<TESForm *,BGSTypedFormValuePair::SharedVal>,BSTArrayHeapAllocator>* pDamageTypesA;
+};
+
+// src: PC_PDB_2019 BGSDamageType
+class BGSDamageType : public TESForm
+{
+public:
+    // src: PC_PDB_2019 BGSDamageType::Data
+    struct Data
+    {
+        ActorValueInfo* pResistance;
+        MagicItem* pSpell;
+    };
+    Data kData;
+};
+
+// src: PC_PDB_2019 BGSDestructibleObjectForm
+class BGSDestructibleObjectForm : public BaseFormComponent
+{
+public:
+    void DamageObject(TESObjectREFR* apRef, float afDamage, bool abSelfDamage);
+    void DamageObject(TESObjectREFR* apRef, const ActorValueInfo* apResistance, float afDamage, bool abSelfDamage);
+
+    DestructibleObjectData* pData;
+};
+
+void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, const ActorValueInfo* apResistance, float afDamage, bool abSelfDamage)
+{
+    if (pData && pData->pDamageTypesA) {
+        for (auto& kPair : *pData->pDamageTypesA) {
+            TESForm* pForm = kPair.First;
+            unsigned int uiValue = kPair.Second.i;
+            // src: reasoned (form type 12 = the damage type forms whose kData this reads)
+            if (pForm && pForm->cFormType == 12 && uiValue && static_cast<BGSDamageType*>(pForm)->kData.pResistance == apResistance) {
+                float fResist = uiValue * 0.01f;
+                afDamage *= 1.0f - (fResist > 1.0f ? 1.0f : fResist);   // Q14: clamp written inside the product, as the game's code
+            }
+        }
+    }
+    DamageObject(apRef, afDamage, abSelfDamage);
+}
+}   // namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x14013b930
 namespace ns_BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes {
@@ -1310,7 +1434,7 @@ namespace ns_BGSDestructibleObjectForm_RemoveDestructibleObject {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
 extern "C" void* Destructible_QDestructibleObjects();
-extern "C" void NiTMapBase_RemoveAt_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(void* self, void* arg);
+extern "C" void NiTMapBase_RemoveAt_DFALL(void* self, void* arg);
 
 struct Obj {
     uint8_t unk00[0x28];
@@ -1326,7 +1450,7 @@ extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(Obj* obj)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&value, obj);
     }
     void* mgr = Destructible_QDestructibleObjects();
-    NiTMapBase_RemoveAt_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5(mgr, &value);
+    NiTMapBase_RemoveAt_DFALL(mgr, &value);
 }
 }   // namespace ns_BGSDestructibleObjectForm_RemoveDestructibleObject
 
@@ -1504,7 +1628,7 @@ extern "C" void BGSDestructibleObjectForm_UnloadReplacementModels(Cls* self)
 }   // namespace ns_BGSDestructibleObjectForm_UnloadReplacementModels
 
 // @f4 0x14013ccc0
-namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_u_char_float_float_BGSExplosion {
+namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar {
 extern const float real_7f7fffff;
 extern const float real_3c23d70a;
 
@@ -1534,7 +1658,7 @@ struct Holder {
     Table* table;
 };
 
-float BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_u_char_float_float_BGSExplosion(Holder* holder, uint8_t level, float maxV, float minV, void** outItem)
+float BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar(Holder* holder, uint8_t level, float maxV, float minV, void** outItem)
 {
     Table* table = holder->table;
     float result = real_7f7fffff;
@@ -1559,7 +1683,7 @@ float BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_u_char_float_f
     }
     return result;
 }
-}   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_u_char_float_float_BGSExplosion
+}   // namespace ns_BGSDestructibleObjectForm_CalculateDangerousExplosionDamage_uchar
 
 // @f4 0x14013d530
 namespace ns_BGSDestructibleObjectForm_ClearStages {
@@ -1604,23 +1728,23 @@ void BGSDestructibleObjectForm_ClearStages(PooledObject* self)
 }   // namespace ns_BGSDestructibleObjectForm_ClearStages
 
 // @f4 0x14013d5b0
-namespace ns_lambda_3917b636_operator_call_BGSDestructibleObjectForm {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSDestructibleObjectForm_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_BGSDestructibleObjectForm(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSDestructibleObjectForm
+}   // namespace ns_BGSDestructibleObjectForm_lambda_3917b636_operator_call
 
 // @f4 0x14013d600
-namespace ns_lambda_4b841932_operator_call_BGSDestructibleObjectForm {
+namespace ns_BGSDestructibleObjectForm_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1628,23 +1752,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSDestructibleObjectForm(void* context, ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSDestructibleObjectForm
+}   // namespace ns_BGSDestructibleObjectForm_lambda_4b841932_operator_call
 
 // @f4 0x14013d650
 namespace ns_Destructible_QDestructibleObjects {
@@ -1652,7 +1776,7 @@ namespace ns_Destructible_QDestructibleObjects {
 // slot guards against re-entrant initialization; the global flag records that
 // the one-time setup has already run.  src: RTTI (NiTMap vtables)
 
-extern __declspec(thread) int etMemContextS_2;     // thread-local initialization guard
+extern __declspec(thread) int etMemContextS;     // thread-local initialization guard
 
 extern int S19_BGSDestructibleObjectForm;                        // one-time initialization flag
 extern unsigned int DestructibleObjects_m_uiHashSize;               // bucket count
@@ -1660,10 +1784,10 @@ extern void* DestructibleObjects;                      // vtable slot of the sta
 extern void* DestructibleObjects_m_ppkHashTable;                      // bucket array
 extern int DestructibleObjects_at_18;                        // map field
 
-extern char NiTMapBase_vftable_2[];                     // NiTMapBase vtable
-extern char NiTMap_vftable[];                     // NiTMap vtable
+extern char NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];                     // NiTMapBase vtable
+extern char NiTMap_vftable_uint[];                     // NiTMap vtable
 
-void* NiMalloc_u_int64(unsigned __int64 size);
+void* NiMalloc_uint64(unsigned __int64 size);
 void atexit_atonexit(void (*callback)());
 void atexit_Destructible_QDestructibleObjects_DestructibleObjects();
 
@@ -1672,27 +1796,27 @@ struct TlsSave { int value; };
 void* Destructible_QDestructibleObjects()
 {
     TlsSave saved;
-    saved.value = etMemContextS_2;
-    etMemContextS_2 = 0x56;
+    saved.value = etMemContextS;
+    etMemContextS = 0x56;
     int flags = S19_BGSDestructibleObjectForm;
     if (!(flags & 1)) {
         DestructibleObjects_m_uiHashSize = 37;
         S19_BGSDestructibleObjectForm = flags | 1;
-        DestructibleObjects = NiTMapBase_vftable_2;
+        DestructibleObjects = NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
         DestructibleObjects_at_18 = 0;
-        void* buckets = NiMalloc_u_int64(0x128);
+        void* buckets = NiMalloc_uint64(0x128);
         DestructibleObjects_m_ppkHashTable = buckets;
         memset(buckets, 0, (unsigned __int64)DestructibleObjects_m_uiHashSize * 8);
-        DestructibleObjects = NiTMap_vftable;
+        DestructibleObjects = NiTMap_vftable_uint;
         atexit_atonexit(&atexit_Destructible_QDestructibleObjects_DestructibleObjects);
     }
-    etMemContextS_2 = saved.value;
+    etMemContextS = saved.value;
     return &DestructibleObjects;
 }
 }   // namespace ns_Destructible_QDestructibleObjects
 
 // @f4 0x14013d7a0
-namespace ns_lambda_f9d1a160_operator_call {
+namespace ns_BGSDestructibleObjectForm_lambda_f9d1a160_operator_call {
 struct Local18;
 struct Result0;
 struct Object;
@@ -1780,7 +1904,7 @@ public:
 
 Result0* bhkNPCollisionObject_GetCollisionFilterInfo(Arg1*, void*);
 
-unsigned int lambda_f9d1a160_operator_call(Object* apThis, Arg1* apArg1)
+unsigned int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Object* apThis, Arg1* apArg1)
 {
 	Local18 kLocal18;
 	Result0* r0 = bhkNPCollisionObject_GetCollisionFilterInfo(apArg1, &kLocal18);
@@ -1792,58 +1916,58 @@ unsigned int lambda_f9d1a160_operator_call(Object* apThis, Arg1* apArg1)
 	}
 	return 0;
 }
-}   // namespace ns_lambda_f9d1a160_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_f9d1a160_operator_call
 
 // @f4 0x14013d810
-namespace ns_lambda_18d63374_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSDestructibleObjectForm_lambda_18d63374_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_18d63374_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_18d63374_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_18d63374_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_18d63374_operator_call
 
 // @f4 0x14013d890
-namespace ns_lambda_beba0da3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDestructibleObjectForm_lambda_beba0da3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_beba0da3_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_beba0da3_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_beba0da3_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_beba0da3_operator_call
 
 // @f4 0x14013d910
-namespace ns_lambda_995df958_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_BGSDestructibleObjectForm_lambda_995df958_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_995df958_operator_call(const uint32_t& key, void* const& item)
+bool BGSDestructibleObjectForm_lambda_995df958_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_995df958_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_995df958_operator_call
 
 // @f4 0x14013d9a0
-namespace ns_lambda_0e225c59_operator_call {
+namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1851,26 +1975,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e225c59_operator_call(void* context, ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_0e225c59_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e225c59_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_operator_call
 
 // @f4 0x14013d9f0
-namespace ns_lambda_0e225c59_helper_func_cdecl {
+namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1878,51 +2002,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e225c59_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e225c59_helper_func_cdecl
+}   // namespace ns_BGSDestructibleObjectForm_lambda_0e225c59_helper_func_cdecl
 
 // @f4 0x14013da70
-namespace ns_lambda_36de2614_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_36de2614_operator_call(void*, void* entry)
+bool BGSDestructibleObjectForm_lambda_36de2614_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_36de2614_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_36de2614_operator_call
 
 // @f4 0x14013da90
-namespace ns_lambda_36de2614_helper_func_cdecl {
+namespace ns_BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_36de2614_helper_func_cdecl(void** handle)
+bool BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_36de2614_helper_func_cdecl
+}   // namespace ns_BGSDestructibleObjectForm_lambda_36de2614_helper_func_cdecl
 
 // @f4 0x14013dac0
-namespace ns_lambda_671860a5_operator_call {
+namespace ns_BGSDestructibleObjectForm_lambda_671860a5_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1930,26 +2054,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_671860a5_operator_call(void* context, ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_671860a5_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_671860a5_operator_call
+}   // namespace ns_BGSDestructibleObjectForm_lambda_671860a5_operator_call
 
 // @f4 0x14013db10
-namespace ns_lambda_671860a5_helper_func_cdecl {
+namespace ns_BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1957,26 +2081,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_671860a5_helper_func_cdecl(ManagedObject* const& object)
+bool BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_671860a5_helper_func_cdecl
+}   // namespace ns_BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl
 
 // @f4 0x14013dbb0
-namespace ns_BSTArray_Add_BGSExplosion_float {
+namespace ns_BSTArray_Add_BGSExplosion {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {
@@ -2003,12 +2127,12 @@ struct WeightedEntry {
 struct WeightedEntryArray : BSScrapArrayAllocator {
     BSTArrayBase base;
 
-    uint32_t BSTArray_Add_BGSExplosion_float(void* a_object, float a_weight);
+    uint32_t BSTArray_Add_BGSExplosion(void* a_object, float a_weight);
 };
 
 // Appends an entry built from a_object and a_weight (the array grows through the scrap allocator's functor) and
 // returns its index; nothing is built when the array could not grow (index -1).
-uint32_t WeightedEntryArray::BSTArray_Add_BGSExplosion_float(void* a_object, float a_weight)
+uint32_t WeightedEntryArray::BSTArray_Add_BGSExplosion(void* a_object, float a_weight)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(WeightedEntry));
@@ -2016,7 +2140,7 @@ uint32_t WeightedEntryArray::BSTArray_Add_BGSExplosion_float(void* a_object, flo
         new (&static_cast<WeightedEntry*>(data)[index]) WeightedEntry(a_object, a_weight);
     return index;
 }
-}   // namespace ns_BSTArray_Add_BGSExplosion_float
+}   // namespace ns_BSTArray_Add_BGSExplosion
 
 // @f4 0x14013dc20
 namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add_BSBlastNode {
@@ -2225,7 +2349,7 @@ struct Node {
     unsigned short itemCount;
 };
 
-int lambda_f9d1a160_operator_call(Context* context, Node* node);
+int BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(Context* context, Node* node);
 
 // Visits a node's child, then recurses through the items of its owner.
 int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* node, Context* context)
@@ -2235,7 +2359,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* node, Context* c
     if (node) {
         Node* child = node->child;
         if (child && child->vtable->queryChild(child)) {
-            result = lambda_f9d1a160_operator_call(context, child);
+            result = BGSDestructibleObjectForm_lambda_f9d1a160_operator_call(context, child);
         }
         if (result == 2) {
             result = 0;
@@ -2253,6 +2377,1293 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(Node* node, Context* c
     return result;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160
+
+// @f4 0x14013e040
+namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor {
+struct Guard{CRITICAL_SECTION* section;Guard* BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION*);};Guard* Guard::BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor(CRITICAL_SECTION* value){section=value;EnterCriticalSection(section);return this;}
+}   // namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_ctor
+
+// @f4 0x14013e070
+namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_NiNode_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_ctor
+
+// @f4 0x14013e0c0
+namespace ns_NiTMap_ctor_BGSDestructibleObjectForm {
+class TESObjectREFR;
+template <uint32_t IndexBits, uint32_t AgeBits> class BSUntypedPointerHandle;
+template <class Object, class Handle> class BSPointerHandle;
+template <class Key, class Value> class NiTMapItem;
+template <class Item> class DFALL;
+
+void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* map);
+void* NiMalloc_uint64(uint32_t size);
+void NiFree_NiMemoryDefines(void* buckets);
+
+template <class Allocator, class Key, class Value>
+class NiTMapBase
+{
+public:
+    NiTMapBase(uint32_t capacity)
+    {
+        bucketCount = capacity;
+        itemCount = 0;
+        buckets = static_cast<NiTMapItem<Key, Value>**>(NiMalloc_uint64(capacity * 8));
+        memset(buckets, 0, static_cast<size_t>(bucketCount) * 8);
+    }
+
+    virtual ~NiTMapBase()
+    {
+        NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(this);
+        NiFree_NiMemoryDefines(buckets);
+    }
+
+protected:
+    uint32_t bucketCount;
+    NiTMapItem<Key, Value>** buckets;
+    uint32_t itemCount;
+};
+
+template <class Key, class Value>
+class NiTMap : public NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value>
+{
+public:
+    NiTMap(uint32_t capacity) : NiTMapBase<DFALL<NiTMapItem<Key, Value> >, Key, Value>(capacity) {}
+
+    NiTMap* NiTMap_ctor(uint32_t capacity)
+    {
+        this->NiTMap::NiTMap(capacity);
+        return this;
+    }
+};
+
+template class NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, uint32_t>;
+}   // namespace ns_NiTMap_ctor_BGSDestructibleObjectForm
+
+// @f4 0x14013e120
+namespace ns_NiTMapBase_ctor_BGSDestructibleObjectForm {
+struct HandleMapEntry;
+
+struct HandleMap
+{
+    const void* const* dispatch;
+    uint32_t bucketCount;
+    HandleMapEntry** buckets;
+    uint32_t itemCount;
+};
+
+extern const void* const NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
+void* NiMalloc_uint64(uint32_t bytes);
+
+HandleMap* NiTMapBase_ctor_BGSDestructibleObjectForm(HandleMap* map, uint32_t bucketCount)
+{
+    map->dispatch = NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
+    map->bucketCount = bucketCount;
+    map->itemCount = 0;
+    map->buckets = static_cast<HandleMapEntry**>(
+        NiMalloc_uint64(bucketCount * static_cast<uint32_t>(sizeof(*map->buckets))));
+    std::memset(map->buckets, 0, static_cast<size_t>(map->bucketCount) * sizeof(*map->buckets));
+    return map;
+}
+}   // namespace ns_NiTMapBase_ctor_BGSDestructibleObjectForm
+
+// @f4 0x14013e190
+namespace ns_BSCriticalSection_ctor {
+struct Section:CRITICAL_SECTION{Section* BSCriticalSection_ctor();};Section* Section::BSCriticalSection_ctor(){InitializeCriticalSection(this);return this;}
+}   // namespace ns_BSCriticalSection_ctor
+
+// @f4 0x14013e1b0
+namespace ns_DestructibleObjectStage_ctor {
+struct CachedStringStorage {
+  const char *entry;
+};
+extern void BSFixedString_ctor(CachedStringStorage *string);
+
+struct CachedEntryState {
+  CachedEntryState();
+  bool selected;
+  bool loaded;
+  bool enabled;
+  uint32_t flags;
+  void *first;
+  void *second;
+  uint32_t count;
+  void *owner;
+  CachedStringStorage name;
+};
+
+// src: reasoned initialization of entry state and a cached default string.
+CachedEntryState::CachedEntryState()
+    : selected(false), loaded(false), enabled(false), flags(0), first(0), second(0), count(0), owner(0) {
+  BSFixedString_ctor(&name);
+}
+}   // namespace ns_DestructibleObjectStage_ctor
+
+// @f4 0x14013e220
+namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_dtor {
+struct LockOwner
+{
+    CRITICAL_SECTION* criticalSection;
+};
+
+void BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_dtor(LockOwner* owner)
+{
+    CRITICAL_SECTION* criticalSection = owner->criticalSection;
+    if (criticalSection != NULL)
+        LeaveCriticalSection(criticalSection);
+}
+}   // namespace ns_BSAutoLock_BSCriticalSection_BSAutoLockDefaultPolicy_dtor
+
+// @f4 0x14013e240
+namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_dtor {
+// Does nothing (an empty override or callback).
+void BSAutoLockDefaultPolicy_BSCriticalSection_dtor()
+{
+}
+}   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_dtor
+
+// @f4 0x14013e250
+namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_dtor {
+struct NiNode;  // NiNode
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<NiNode*, BSTArrayHeapAllocator>
+struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_NiNode_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_dtor()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_dtor
+
+// @f4 0x14013e2a0
+namespace ns_NiTMap_dtor_uint {
+// NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> (Gamebryo hash map; hash table at +0x10).  src: RTTI
+struct NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint {
+    const void* const* vtable;
+    uint32_t m_uiHashSize;
+    void** m_ppkHashTable;
+};
+
+// vtables of NiTMap and of its NiTMapBase (src: RTTI)
+extern const void* const NiTMap_vftable_uint[];
+extern const void* const NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
+// RemoveAll of this map type
+void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint* map);
+// NiFree
+void NiFree_NiMemoryDefines(void* memory);
+
+// src: RTTI: destructor of NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> (NiTMapBase destructor inlined)
+void DestroyNiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint(NiTMap_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_unsignedint* map)
+{
+    map->vtable = NiTMap_vftable_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(map);
+    map->vtable = NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(map);
+    NiFree_NiMemoryDefines(map->m_ppkHashTable);
+}
+}   // namespace ns_NiTMap_dtor_uint
+
+// @f4 0x14013e2e0
+namespace ns_NiTMapBase_dtor_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
+extern "C" {
+    void* NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
+    void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* self);
+    void NiFree_NiMemoryDefines(void* ptr);
+}
+
+struct NiTMapBase {
+    void* vtable;
+    uint64_t unk08;
+    void* unk10;
+};
+
+extern "C" void NiTMapBase_dtor_TESObjectREFR_uint(NiTMapBase* self)
+{
+    self->vtable = NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(self);
+    NiFree_NiMemoryDefines(self->unk10);
+}
+}   // namespace ns_NiTMapBase_dtor_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+
+// @f4 0x14013e310
+namespace ns_BSCriticalSection_dtor {
+extern void (*imp_DeleteCriticalSection)(void);
+
+void BSCriticalSection_dtor(void)
+{
+    imp_DeleteCriticalSection();
+    return;
+}
+}   // namespace ns_BSCriticalSection_dtor
+
+// @f4 0x14013e320
+namespace ns_BGSObjectInstanceT_TESObjectWEAP_operator_assign {
+void BGSObjectInstance_operator_assign(void* apThis);
+
+void* BGSObjectInstanceT_TESObjectWEAP_operator_assign(void* apThis)
+{
+	BGSObjectInstance_operator_assign(apThis);
+	return apThis;
+}
+}   // namespace ns_BGSObjectInstanceT_TESObjectWEAP_operator_assign
+
+// @f4 0x14013e380
+namespace ns_NiMatrix3_operator_mul_BGSDestructibleObjectForm {
+struct NiPoint4 {
+    NiPoint4() {}
+    __m128 Packed() const { return _mm_load_ps(&x); }
+    NiPoint4& operator=(const NiPoint4& arOther)
+    {
+        x = arOther.x;
+        y = arOther.y;
+        z = arOther.z;
+        w = arOther.w;
+        return *this;
+    }
+
+    float x;   // 0x0
+    float y;   // 0x4
+    float z;   // 0x8
+    float w;   // 0xc
+};
+
+class __declspec(align(16)) NiMatrix3 {
+public:
+    NiMatrix3() {}
+    NiMatrix3(const __m128& arRow0, const __m128& arRow1, const __m128& arRow2)
+    {
+        _mm_store_ps(&m_pEntry[0].x, arRow0);
+        _mm_store_ps(&m_pEntry[1].x, arRow1);
+        _mm_store_ps(&m_pEntry[2].x, arRow2);
+    }
+
+    NiMatrix3 operator*(const NiMatrix3& mat) const;
+
+    NiPoint4 m_pEntry[3];   // 0x0
+};
+
+// src: PC_PDB_2019 0x14013e380
+NiMatrix3 NiMatrix3::operator*(const NiMatrix3& mat) const
+{
+    __m128 row0 = mat.m_pEntry[0].Packed();
+    __m128 axis0 = m_pEntry[0].Packed();
+    __m128 axis1 = m_pEntry[1].Packed();
+    __m128 axis2 = m_pEntry[2].Packed();
+    __m128 row1 = mat.m_pEntry[1].Packed();
+    __m128 out0 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x55), axis1), _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x00), axis0)), _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0xaa), axis2));
+    __m128 row2 = mat.m_pEntry[2].Packed();
+    __m128 out1 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(row1, row1, 0x55), axis1), _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0x00), axis0)), _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0xaa), axis2));
+    __m128 out2 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x55), axis1), _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x00), axis0)), _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0xaa), axis2));
+    return NiMatrix3(out0, out1, out2);
+}
+}   // namespace ns_NiMatrix3_operator_mul_BGSDestructibleObjectForm
+
+// @f4 0x14013e430
+namespace ns_NiTMap_scalar_deleting_dtor_BGSDestructibleObjectForm {
+void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* map);
+void NiFree_NiMemoryDefines(void* storage);
+extern const void* const NiTMap_vftable_uint[];
+extern const void* const NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
+void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
+
+// src: RTTI NiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedInt; REASONED destroys the object and conditionally releases its storage.
+void* DeleteNiTMapBSPointerHandleTESObjectREFRBSUntypedPointerHandle215UnsignedInt(void* object, uint32_t flags) {
+    *static_cast<const void* const**>(object) = NiTMap_vftable_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(object);
+    *static_cast<const void* const**>(object) = NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(object);
+    NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_NiTMap_scalar_deleting_dtor_BGSDestructibleObjectForm
+
+// @f4 0x14013e4b0
+namespace ns_NiTMapBase_scalar_deleting_dtor_BGSDestructibleObjectForm {
+class TESObjectREFR;
+template <uint32_t IndexBits, uint32_t AgeBits> class BSUntypedPointerHandle;
+template <class Object, class Handle> class BSPointerHandle;
+template <class Key, class Value> class NiTMapItem;
+template <class Item> class DFALL;
+
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* map);
+void NiFree_NiMemoryDefines(void* buckets);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+template <class Allocator, class Key, class Value>
+class NiTMapBase
+{
+public:
+    virtual ~NiTMapBase()
+    {
+        NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(this);
+        NiFree_NiMemoryDefines(buckets);
+    }
+
+private:
+    uint32_t bucketCount;
+    uint32_t itemCount;
+    NiTMapItem<Key, Value>** buckets;
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ReferenceHandle;
+typedef NiTMapItem<ReferenceHandle, uint32_t> ReferenceMapItem;
+typedef NiTMapBase<DFALL<ReferenceMapItem>, ReferenceHandle, uint32_t> ReferenceMap;
+
+ReferenceMap* NiTMapBase_scalar_deleting_dtor_BSPointerHandle(ReferenceMap* map, uint32_t flags)
+{
+    map->ReferenceMap::~ReferenceMap();
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, map, false);
+    }
+    return map;
+}
+}   // namespace ns_NiTMapBase_scalar_deleting_dtor_BGSDestructibleObjectForm
+
+// @f4 0x14013e520
+namespace ns_BGSDestructibleObjectForm_scalar_deleting_dtor {
+// ExtraOcclusionPlaneRefData constructor. // src: RTTI (owner in pack.json)
+
+extern "C" {
+    extern char BGSDestructibleObjectForm_vftable[];
+    extern char BaseFormComponent_vftable[];
+    extern int MemoryManager_Instance_uiinitFence;
+    extern char MemoryManager_Instance_cbuffer[];
+    void BGSDestructibleObjectForm_ClearDataComponent(void*);
+    void MemoryManager_UpdateInitState(void*, void*);
+    void MemoryManager_Deallocate(void*, void*, void*);
+}
+
+struct BGSDestructibleObjectForm_scalar_deleting_dtor {
+    void* vptr;
+
+    BGSDestructibleObjectForm_scalar_deleting_dtor(int flag);
+};
+
+BGSDestructibleObjectForm_scalar_deleting_dtor::BGSDestructibleObjectForm_scalar_deleting_dtor(int flag)
+{
+    vptr = BGSDestructibleObjectForm_vftable;
+    BGSDestructibleObjectForm_ClearDataComponent(this);
+    vptr = BaseFormComponent_vftable;
+    if (flag & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    }
+}
+}   // namespace ns_BGSDestructibleObjectForm_scalar_deleting_dtor
+
+// @f4 0x14013e590
+namespace ns_DestructibleObjectData_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void DestructibleObjectData_dtor(void* object);
+
+void* DestructibleObjectData_scalar_deleting_dtor(void* object, unsigned int flags)
+{
+    DestructibleObjectData_dtor(object);
+    if (flags & 1u) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_DestructibleObjectData_scalar_deleting_dtor
+
+// @f4 0x14013e5f0
+namespace ns_DestructibleObjectStage_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x20];
+    Object2* m20; // +0x20
+    unsigned char m28; // +0x28
+};
+
+struct Object2
+{
+    virtual void* vf0(int);
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSFixedString_dtor(void*);
+
+void* DestructibleObjectStage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m20 != 0)
+    {
+        apArg1->m20->vf0(1);
+    }
+    BSFixedString_dtor(&apArg1->m28);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_DestructibleObjectStage_scalar_deleting_dtor
+
+// @f4 0x14013e6a0
+namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add {
+struct NiNode;  // NiNode
+
+// BSTArray<NiNode*, BSTArrayHeapAllocator>
+struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& item);  // Add  // src: modding community (Buffout 4 PDB)
+};
+
+// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
+uint32_t NiNodePtrArray::BSTArray_NiNode_BSTArrayHeapAllocator_Add(NiNode* const& item)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    uint32_t index = AddUninitialized(allocator, capacity, sizeof(NiNode*));
+    if (index != (uint32_t)-1) {
+        new (&static_cast<NiNode**>(data)[index]) NiNode*(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Add
+
+// @f4 0x14013e700
+namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_AddUninitialized {
+struct NiNode;  // NiNode
+
+// BSTArray<NiNode*, BSTArrayHeapAllocator>
+struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t NiNodePtrArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiNode*));
+}
+}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_AddUninitialized
+
+// @f4 0x14013e740
+namespace ns_BSTArray_AddUninitialized_BGSExplosion {
+struct BSTTupleBGSExplosionFloat;  // BSTTuple<BGSExplosion*,float>
+class ScrapHeap;
+
+// BSTArray<BSTTuple<BGSExplosion*,float>, BSScrapArrayAllocator>
+struct BSTTupleBGSExplosionFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSTTupleBGSExplosionFloatArrayScrap::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BGSExplosion*,float>) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_BGSExplosion
+
+// @f4 0x14013e780
+namespace ns_DFALL_Allocate_uint {
+extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
+extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t alignment, uint32_t flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
+
+extern "C" void* DFALL_Allocate(void* self)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    uint32_t r9 = 0;
+    uint32_t r8 = 0;
+    uint32_t size = r9 + 0x10;
+    void* result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, r8, 0);
+
+    if (result != nullptr) {
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 8) = 0;
+        return result;
+    }
+    return nullptr;
+}
+}   // namespace ns_DFALL_Allocate_uint
+
+// @f4 0x14013e7d0
+namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear {
+struct NiNode;  // NiNode
+
+// BSTArray<NiNode*, BSTArrayHeapAllocator>
+struct NiNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void NiNodePtrArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_Clear
+
+// @f4 0x14013e800
+namespace ns_NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
+// Does nothing (an empty override or callback).
+void NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint()
+{
+}
+}   // namespace ns_NiTMapBase_ClearValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+
+// @f4 0x14013e810
+namespace ns_BGSDestructibleObjectForm_CreateData {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+
+struct Child
+{
+    Child() throw() : a(0), b(0), c(0), d(0), e(0), f(0) {}
+
+    static void* operator new(size_t size) throw()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    }
+
+    uint32_t a;         // 0x00
+    uint16_t b;         // 0x04
+    void* c;            // 0x08
+    void* d;            // 0x10
+    uint32_t e;         // 0x18
+    void* f;            // 0x20
+};
+
+class Owner
+{
+public:
+    void BGSDestructibleObjectForm_CreateData();
+
+    char pad00[8];
+    Child* child;     // 0x08
+};
+
+void Owner::BGSDestructibleObjectForm_CreateData()
+{
+    if (!child)
+        child = new Child();
+}
+}   // namespace ns_BGSDestructibleObjectForm_CreateData
+
+// @f4 0x14013e890
+namespace ns_DFALL_Deallocate_uint {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+
+void DFALL_Deallocate_uint(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_DFALL_Deallocate_uint
+
+// @f4 0x14013e8d0
+namespace ns_NiTMap_DeleteItem_uint {
+struct MemoryManager;
+struct AllocationOwner;
+
+struct AllocationBlock
+{
+    void* data;
+    uint32_t capacity;
+    uint32_t count;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+void NiTMap_DeleteItem_uint(AllocationOwner*, AllocationBlock* block)
+{
+    block->count = 0;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_NiTMap_DeleteItem_uint
+
+// @f4 0x14013e960
+namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt {
+// BSTArray_NiNode_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
+// src: reasoned (name unknown)
+struct Object {
+    uint64_t* data;  // 00
+
+    uint64_t* BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
+};
+
+uint64_t* Object::BSTArray_NiNode_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
+{
+    return &data[a_index];
+}
+}   // namespace ns_BSTArray_NiNode_BSTArrayHeapAllocator_GetAt
+
+// @f4 0x14013e970
+namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(void*);
+
+void BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence(Object* apArg1)
+{
+    BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(&apArg1->m8);
+}
+}   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence
+
+// @f4 0x14013e980
+namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2 {
+struct TableEntry {
+    uint64_t key;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint64_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2
+
+// @f4 0x14013e9e0
+namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence {
+void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
+
+// One chained entry of the map: the key, the value and the next entry.
+struct HashEntry {
+    const void *key;    // +0x00
+    uint64_t value;     // +0x08
+    HashEntry *next;    // +0x10
+};
+
+// The map: a bucket array of chained entries plus the end marker it stops at.
+struct HashTable {
+    uint32_t unk000;      // +0x00
+    uint32_t mask;        // +0x04
+    uint32_t unk008;      // +0x08
+    uint32_t unk00c;      // +0x0c
+    HashEntry *end;       // +0x10
+    uint64_t unk018;      // +0x18
+    HashEntry *buckets;   // +0x20
+};
+
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(HashTable *table, const void **key, uint64_t *out)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
+
+    HashEntry *found = 0;
+    HashEntry *buckets = table->buckets;
+    if (buckets) {
+        uint64_t index = (table->mask - 1) & (uint64_t)hash;
+        HashEntry *entry = &buckets[index];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry)
+                    break;
+            } while (entry != table->end);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        *out = found->value;
+
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence
+
+// @f4 0x14013eb60
+namespace ns_NiTMapBase_GetNext_TESObjectREFR {
+// Reference: saved FNV bscriticalsection_console.inl iterator-advance body; misleading lock names not adopted. Target hash callback takes a temporary key reference.
+struct Node {Node* next;unsigned key,value;unsigned GetKey()const{return key;}};
+struct Map {virtual void slot0();virtual unsigned Hash(const unsigned&);unsigned bucketCount,fieldc;Node** buckets;void NiTMapBase_GetNext_TESObjectREFR(Node**,unsigned*,unsigned*);};
+void Map::NiTMapBase_GetNext_TESObjectREFR(Node** entry,unsigned* key,unsigned* value){unsigned index;Node* current=*entry;*key=current->GetKey();*value=current->value;if(current->next){*entry=current->next;}else{index=Hash(current->GetKey());++index;for(;index<bucketCount;++index){current=buckets[index];if(current){*entry=current;return;}}*entry=0;}}
+}   // namespace ns_NiTMapBase_GetNext_TESObjectREFR
+
+// @f4 0x14013ec10
+namespace ns_NiControllerManager_GetSequenceByName {
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct Entry { uint64_t key; void* value; Entry* next; };
+
+struct Table {
+    uint8_t pad0[0x4];
+    uint32_t capacity;
+    uint8_t pad8[0x8];
+    Entry* sentinel;
+    uint8_t pad18[0x8];
+    Entry* entries;
+
+    __forceinline Entry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
+        Entry* result = 0;
+        if (entries) {
+            Entry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x78];
+    Table table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* table, const uint64_t& key)
+{
+    void* value = 0;
+    Entry* e = table->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_NiControllerManager_GetSequenceByName
+
+// @f4 0x14013ed10
+namespace ns_NiTMapBase_IsKeysEqual_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
+struct Self {
+    int value;
+};
+
+// src: reasoned — compare the dwords behind the two pointer arguments
+bool NiTMapBase_IsKeysEqual_TESObjectREFR(void* self, Self* a, Self* b)
+{
+    return a->value == b->value;
+}
+}   // namespace ns_NiTMapBase_IsKeysEqual_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+
+// @f4 0x14013ed20
+namespace ns_NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
+struct HashTable {
+    uint64_t unk00;
+    uint32_t capacity;
+};
+
+// NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint: maps the key behind a pointer to a bucket index.  src: reasoned name (placeholder kept)
+uint32_t NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(HashTable* table, const uint32_t* key)
+{
+    return (uint32_t)((uint64_t)*key % table->capacity);
+}
+}   // namespace ns_NiTMapBase_KeyToHashIndex_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+
+// @f4 0x14013ed30
+namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_Lock {
+extern void (*imp_EnterCriticalSection)(void);
+
+void BSAutoLockDefaultPolicy_BSCriticalSection_Lock(void)
+{
+    imp_EnterCriticalSection();
+    return;
+}
+}   // namespace ns_BSAutoLockDefaultPolicy_BSCriticalSection_Lock
+
+// @f4 0x14013ed40
+namespace ns_BSCriticalSection_Lock {
+extern void (*imp_EnterCriticalSection)(void);
+
+void BSCriticalSection_Lock(void)
+{
+    imp_EnterCriticalSection();
+    return;
+}
+}   // namespace ns_BSCriticalSection_Lock
+
+// @f4 0x14013ed50
+namespace ns_NiTMap_NewItem_uint {
+extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
+extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t alignment, uint32_t flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
+
+extern "C" void* NiTMap_NewItem(void* self)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    uint32_t r9 = 0;
+    uint32_t r8 = 0;
+    uint32_t size = r9 + 0x10;
+    void* result = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, r8, 0);
+
+    if (result != nullptr) {
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(result) + 8) = 0;
+        return result;
+    }
+    return nullptr;
+}
+}   // namespace ns_NiTMap_NewItem_uint
+
+// @f4 0x14013ee70
+namespace ns_NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
+// src: New Vegas Hash-map clear / remove all entries reference.
+struct MapEntry
+{
+    MapEntry* next;
+};
+struct PointerMap
+{
+    virtual void vf00();
+    virtual void vf04();
+    virtual void vf08();
+    virtual void vf0c();
+    virtual void vf10(MapEntry*);
+    virtual void vf14();
+    virtual void vf18(MapEntry*);
+
+    unsigned int unk04;
+    MapEntry** unk08;
+    int unk0C;
+
+    void __thiscall RemoveAll();
+};
+void __thiscall PointerMap::RemoveAll()
+{
+    unsigned int index;
+
+    for (index = 0; index < this->unk04; ++index)
+    {
+        while (this->unk08[index] != 0)
+        {
+            MapEntry* item = this->unk08[index];
+            this->unk08[index] = this->unk08[index]->next;
+            this->vf10(item);
+            this->vf18(item);
+        }
+    }
+
+    this->unk0C = 0;
+}
+}   // namespace ns_NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+
+// @f4 0x14013ef20
+namespace ns_NiTMapBase_RemoveAt_TESObjectREFR {
+struct MapKey{unsigned value;MapKey(const MapKey& k):value(k.value){}};
+struct RMapItem
+{
+    RMapItem* m_pkNext;
+    MapKey m_key;
+};
+
+class RMapBase
+{
+  public:
+    virtual void v00();
+    virtual unsigned int KeyToHashIndex(MapKey key);
+    virtual bool IsKeysEqual(MapKey key1, MapKey key2);
+    virtual void v0C();
+    virtual void ClearValue(RMapItem* pkItem);
+    virtual void v14();
+    virtual void DeleteItem(RMapItem* pkItem);
+
+    unsigned int m_uiHashSize;
+    RMapItem** m_ppkHashTable;
+    unsigned int m_uiCount;
+
+    bool NiTMapBase_RemoveAt_DFALL(const MapKey& key);
+};
+
+bool RMapBase::NiTMapBase_RemoveAt_DFALL(const MapKey& key)
+
+{
+
+    unsigned int uiIndex = KeyToHashIndex(key);
+
+    RMapItem* pkItem = m_ppkHashTable[uiIndex];
+
+    if (pkItem)
+
+    {
+
+        if (IsKeysEqual(key, pkItem->m_key))
+
+        {
+
+            m_ppkHashTable[uiIndex] = pkItem->m_pkNext;
+
+            ClearValue(pkItem);
+
+            DeleteItem(pkItem);
+
+            m_uiCount--;
+
+            return true;
+
+        }
+
+        else
+
+        {
+
+            RMapItem* pkPrev = pkItem;
+
+            RMapItem* pkCurr = pkPrev->m_pkNext;
+
+            while (pkCurr && !IsKeysEqual(key, pkCurr->m_key))
+
+            {
+
+                pkPrev = pkCurr;
+
+                pkCurr = pkCurr->m_pkNext;
+
+            }
+
+            if (pkCurr)
+
+            {
+
+                pkPrev->m_pkNext = pkCurr->m_pkNext;
+
+                ClearValue(pkCurr);
+
+                DeleteItem(pkCurr);
+
+                m_uiCount--;
+
+                return true;
+
+            }
+
+        }
+
+    }
+
+    return false;
+
+}
+}   // namespace ns_NiTMapBase_RemoveAt_TESObjectREFR
+
+// @f4 0x14013f040
+namespace ns_BGSDestructibleObjectForm_RemoveData {
+struct MemoryManager;
+struct OwnedRecord;
+
+struct RecordOwner
+{
+    const void* dispatch;
+    OwnedRecord* record;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void DestructibleObjectData_dtor(OwnedRecord* record);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+inline void FreeRecordMemory(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+}
+
+void BGSDestructibleObjectForm_RemoveData(RecordOwner* owner)
+{
+    OwnedRecord* record = owner->record;
+    if (record)
+    {
+        DestructibleObjectData_dtor(record);
+        FreeRecordMemory(record);
+    }
+    owner->record = 0;
+}
+}   // namespace ns_BGSDestructibleObjectForm_RemoveData
+
+// @f4 0x14013f0e0
+namespace ns_NiTMapBase_SetAt_TESObjectREFR {
+struct Key {
+    uint32_t id;
+    Key(const Key& other) : id(other.id) {}
+};
+
+struct Node {
+    Node* next;
+    Key key;
+    uint32_t value;
+};
+
+struct HashMapBase {
+    virtual void Vfunc0();
+    virtual uint32_t Hash(Key key);
+    virtual bool Equals(Key a, Key b);
+    virtual void ConstructNode(Node* node, Key key, uint32_t value);
+    virtual void Vfunc4();
+    virtual Node* AllocateNode();
+
+    void Insert(const Key* key, uint32_t value);
+
+    char pad[8];
+    Node** buckets;
+    uint32_t count;
+};
+
+void HashMapBase::Insert(const Key* key, uint32_t value)
+{
+    uint32_t hash = Hash(*key);
+    Node* node = buckets[hash];
+    while (node) {
+        if (Equals(*key, node->key)) {
+            node->value = value;
+            return;
+        }
+        node = node->next;
+    }
+    Node* fresh = AllocateNode();
+    ConstructNode(fresh, *key, value);
+    fresh->next = buckets[hash];
+    buckets[hash] = fresh;
+    ++count;
+}
+}   // namespace ns_NiTMapBase_SetAt_TESObjectREFR
+
+// @f4 0x14013f240
+namespace ns_NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
+// A 32-bit id (copied by its own constructor).
+struct NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id
+{
+    NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& operator=(const NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& o) { value = o.value; return *this; }
+    uint32_t value;
+};
+
+struct NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Pair
+{
+    uint64_t unk00;
+    NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id first; // 0x08
+    uint32_t second; // 0x0c
+};
+
+// Reasoned: a setter that does not use its own state.
+struct NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Writer
+{
+    void NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Pair* pair, const NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& first, uint32_t second);
+};
+
+void NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Writer::NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Pair* pair, const NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint_Id& first, uint32_t second)
+{
+    pair->first = first;
+    pair->second = second;
+}
+}   // namespace ns_NiTMapBase_SetValue_DFALL_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+
+// @f4 0x14013f250
+namespace ns_Explosion_SetWeaponSource {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x5b0];
+    unsigned char m8; // +0x8
+};
+
+void BGSObjectInstance_operator_assign(void*);
+
+void Explosion_SetWeaponSource(Object* apArg1)
+{
+    BGSObjectInstance_operator_assign(&apArg1->m8);
+}
+}   // namespace ns_Explosion_SetWeaponSource
+
+// @f4 0x14013f260
+#pragma push_macro("NDEBUG")
+namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm {
+#define NDEBUG
+
+extern const __m128 DirectX_g_XMIdentityR3; // DirectXMath identity row 3
+
+// src: PC_PDB_2019 NiPoint4
+class __declspec(align(16)) NiPoint4
+{
+public:
+    float m_pt[4];
+};
+
+// src: PC_PDB_2019 NiMatrix3
+class NiMatrix3
+{
+    NiPoint4 m_pEntry[3];
+public:
+    explicit NiMatrix3(const DirectX::XMMATRIX& input)
+    {
+        _mm_store_ps(m_pEntry[0].m_pt, input.r[0]);
+        _mm_store_ps(m_pEntry[1].m_pt, input.r[1]);
+        _mm_store_ps(m_pEntry[2].m_pt, input.r[2]);
+    }
+    NiMatrix3 Transpose() const;
+};
+
+// src: PC_PDB_2019 0x14013f260
+NiMatrix3 NiMatrix3::Transpose() const
+{
+    const __m128 first = _mm_load_ps(m_pEntry[0].m_pt);
+    const __m128 second = _mm_load_ps(m_pEntry[1].m_pt);
+    const __m128 third = _mm_load_ps(m_pEntry[2].m_pt);
+    const __m128 identity = DirectX_g_XMIdentityR3;
+    const __m128 lowXY = _mm_shuffle_ps(first, second, 0x44);
+    const __m128 highXY = _mm_shuffle_ps(first, second, 0xee);
+    const __m128 lowZW = _mm_shuffle_ps(third, identity, 0x44);
+    const __m128 highZW = _mm_shuffle_ps(third, identity, 0xee);
+    return NiMatrix3(DirectX::XMMATRIX(
+        _mm_shuffle_ps(lowXY, lowZW, 0x88),
+        _mm_shuffle_ps(lowXY, lowZW, 0xdd),
+        _mm_shuffle_ps(highXY, highZW, 0x88),
+        identity));
+}
+}   // namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm
+#pragma pop_macro("NDEBUG")
+
+// @f4 0x14013f2c0
+namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm_2 {
+extern const __m128 DirectX_g_XMIdentityR3; // DirectXMath identity row 3
+
+// src: PC_PDB_2019 NiPoint4
+class __declspec(align(16)) NiPoint4
+{
+public:
+    float m_pt[4];
+};
+
+// src: PC_PDB_2019 NiMatrix3
+class NiMatrix3
+{
+    NiPoint4 m_pEntry[3];
+public:
+    NiMatrix3& Transpose(NiMatrix3& arTrans) const;
+};
+
+// src: PC_PDB_2019 0x14013f2c0
+NiMatrix3& NiMatrix3::Transpose(NiMatrix3& arTrans) const
+{
+    const __m128 first = _mm_load_ps(m_pEntry[0].m_pt);
+    const __m128 second = _mm_load_ps(m_pEntry[1].m_pt);
+    const __m128 third = _mm_load_ps(m_pEntry[2].m_pt);
+    const __m128 identity = DirectX_g_XMIdentityR3;
+    const __m128 lowXY = _mm_shuffle_ps(first, second, 0x44);
+    const __m128 highXY = _mm_shuffle_ps(first, second, 0xee);
+    const __m128 lowZW = _mm_shuffle_ps(third, identity, 0x44);
+    const __m128 highZW = _mm_shuffle_ps(third, identity, 0xee);
+    _mm_store_ps(arTrans.m_pEntry[0].m_pt, _mm_shuffle_ps(lowXY, lowZW, 0x88));
+    _mm_store_ps(arTrans.m_pEntry[1].m_pt, _mm_shuffle_ps(lowXY, lowZW, 0xdd));
+    _mm_store_ps(arTrans.m_pEntry[2].m_pt, _mm_shuffle_ps(highXY, highZW, 0x88));
+    return arTrans;
+}
+}   // namespace ns_NiMatrix3_Transpose_BGSDestructibleObjectForm_2
 
 // @f4 0x1429aa960
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm {
@@ -2285,54 +3696,54 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9d0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4);
+void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9e0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5 {
-extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5);
+void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm
 
 // @f4 0x1429aa9f0
 namespace ns_init_DEG_15_BGSDestructibleObjectForm {
@@ -2360,11 +3771,11 @@ void init_DEG_1_BGSDestructibleObjectForm()
 // @f4 0x1429aaa30
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDestructibleObjectForm {
 extern unsigned char EmptyIdentifierSC_BGSDestructibleObjectForm[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDestructibleObjectForm()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSDestructibleObjectForm, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSDestructibleObjectForm, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSDestructibleObjectForm
 
@@ -2500,64 +3911,64 @@ void ReleaseObjectHandleTable()
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSDestructibleObjectForm
 
 // @f4 0x142b57200
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDestructibleObjectForm
 
 // @f4 0x142b57210
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDestructibleObjectForm
 
 // @f4 0x142b57220
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDestructibleObjectForm
 
 // @f4 0x142b57230
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDestructibleObjectForm
 
 // @f4 0x142b57240
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDestructibleObjectForm_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDestructibleObjectForm
 
 // @f4 0x142b57250
 namespace ns_atexit_Destructible_QDestructibleObjects_DestructibleObjects {
 // The map class's two vtables, kept as data because the template classes are
 // not re-created here.  src: RTTI (NiTMap and NiTMapBase vtables)
-extern char NiTMap_vftable[];
-extern char NiTMapBase_vftable_2[];
+extern char NiTMap_vftable_uint[];
+extern char NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint[];
 
 // Walks the bucket chains of a map and releases every entry through the
 // key and value cleanup slots, then clears the item count.
 // src: reasoned name (NiTMapBase entry clearing)
-void NiTMapBase_RemoveAll_BGSDestructibleObjectForm(void* map);
+void NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(void* map);
 
 // Returns a block to the engine heap.  src: reasoned name
-void NiFree_void(void* block);
+void NiFree_NiMemoryDefines(void* block);
 
 // The storage of one global handle map: vtable, bucket count, bucket array and
 // item count.  src: reasoned name (layout read from the code)
@@ -2575,11 +3986,11 @@ extern HandleMapStorage DestructibleObjects;  // src: reasoned name (global hand
 // frees the bucket array.
 void atexit_Destructible_QDestructibleObjects_DestructibleObjects()
 {
-    DestructibleObjects.vftable = &NiTMap_vftable;
-    NiTMapBase_RemoveAll_BGSDestructibleObjectForm(&DestructibleObjects);
-    DestructibleObjects.vftable = &NiTMapBase_vftable_2;
-    NiTMapBase_RemoveAll_BGSDestructibleObjectForm(&DestructibleObjects);
-    NiFree_void(DestructibleObjects.buckets);
+    DestructibleObjects.vftable = &NiTMap_vftable_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(&DestructibleObjects);
+    DestructibleObjects.vftable = &NiTMapBase_vftable_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint;
+    NiTMapBase_RemoveAll_DFALL_NiTMapItem_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(&DestructibleObjects);
+    NiFree_NiMemoryDefines(DestructibleObjects.buckets);
 }
 }   // namespace ns_atexit_Destructible_QDestructibleObjects_DestructibleObjects
 

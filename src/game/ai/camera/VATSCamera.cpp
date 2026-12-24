@@ -142,14 +142,14 @@ namespace ns_VATSCamera_BaseCamera_SetCurrentState {
 // src: public symbol name, PC_PDB_2019 0x14083ddf0
 
 class BaseState;
-struct NiPoint3_14083ddf0 {
+struct LocalNiPoint3 {
     float x, y, z;
-    NiPoint3_14083ddf0(const NiPoint3_14083ddf0& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    NiPoint3_14083ddf0& operator=(const NiPoint3_14083ddf0& rhs) { x = rhs.x; y = rhs.y; z = rhs.z; return *this; }
+    LocalNiPoint3(const LocalNiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
+    LocalNiPoint3& operator=(const LocalNiPoint3& rhs) { x = rhs.x; y = rhs.y; z = rhs.z; return *this; }
 };
 struct CameraVector {
     unsigned type;
-    NiPoint3_14083ddf0 value;
+    LocalNiPoint3 value;
     CameraVector& operator=(CameraVector src) { type = src.type; value = src.value; return *this; }
 };
 struct PosPoint {
@@ -203,7 +203,7 @@ struct __declspec(align(16)) CameraRotation
 };
 
 extern const CameraRotation NiMatrix3_IDENTITY;
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 class NiNode;
 
@@ -235,9 +235,9 @@ struct StateOutput
         _mm_store_ps(rotation.rows[0], _mm_load_ps(NiMatrix3_IDENTITY.rows[0]));
         _mm_store_ps(rotation.rows[1], _mm_load_ps(NiMatrix3_IDENTITY.rows[1]));
         _mm_store_ps(rotation.rows[2], _mm_load_ps(NiMatrix3_IDENTITY.rows[2]));
-        _mm_store_ss(&position.x, _mm_load_ss(&NiPoint3_ZERO_2.x));
-        _mm_store_ss(&position.y, _mm_load_ss(&NiPoint3_ZERO_2.y));
-        _mm_store_ss(&position.z, _mm_load_ss(&NiPoint3_ZERO_2.z));
+        _mm_store_ss(&position.x, _mm_load_ss(&NiPoint3_ZERO.x));
+        _mm_store_ss(&position.y, _mm_load_ss(&NiPoint3_ZERO.y));
+        _mm_store_ss(&position.z, _mm_load_ss(&NiPoint3_ZERO.z));
         flags = 0;
     }
 };
@@ -777,3 +777,59 @@ Object* Object::VATSCamera_CameraData_scalar_deleting_dtor(uint32_t flags)
     return this;
 }
 }   // namespace ns_VATSCamera_CameraData_scalar_deleting_dtor
+
+// @f4 0x142a6f680
+namespace ns_init_DEG_15_VATSCamera {
+extern float DEG_1_VATSCamera;
+extern float DEG_15_VATSCamera;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_VATSCamera()
+{
+    DEG_15_VATSCamera = DEG_1_VATSCamera * 15.0f;
+}
+}   // namespace ns_init_DEG_15_VATSCamera
+
+// @f4 0x142a6f6a0
+namespace ns_init_DEG_1_VATSCamera {
+extern float DEG_TO_RAD_VATSCamera;
+extern float DEG_1_VATSCamera;
+
+void init_DEG_1_VATSCamera()
+{
+    DEG_1_VATSCamera = DEG_TO_RAD_VATSCamera;
+}
+}   // namespace ns_init_DEG_1_VATSCamera
+
+// @f4 0x142a6f6c0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera {
+extern float DEG_15_VATSCamera;
+extern float fMaxAngleToConsiderForwardC_VATSCamera;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera()
+{
+    fMaxAngleToConsiderForwardC_VATSCamera = DEG_15_VATSCamera;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_VATSCamera
+
+// @f4 0x142a6f6e0
+namespace ns_init_Movement_Constants_fSmallAngleS_VATSCamera {
+extern float DEG_1_VATSCamera;
+extern float fSmallAngleS_VATSCamera;
+
+void init_Movement_Constants_fSmallAngleS_VATSCamera()
+{
+    fSmallAngleS_VATSCamera = DEG_1_VATSCamera;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_VATSCamera
+
+// @f4 0x142a6f700
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCamera {
+extern float DEG_1_VATSCamera;
+extern float fSmallAngleSpeedS_VATSCamera;
+
+void init_Movement_Constants_fSmallAngleSpeedS_VATSCamera()
+{
+    fSmallAngleSpeedS_VATSCamera = DEG_1_VATSCamera;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_VATSCamera

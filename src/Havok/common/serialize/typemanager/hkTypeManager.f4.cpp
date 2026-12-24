@@ -27,6 +27,127 @@ hkStringPtr hkTypeManager::Type::asString() const
 }
 }   // namespace ns_hkTypeManager_Type_asString
 
+// @f4 0x1419366d0
+namespace ns_hkTypeManager_copyType {
+// Havok 2014.1 hkTypeManager.h, only what this function uses.
+class hkTypeManager : public hkReferencedObject
+{
+	public:
+		enum SubType
+		{
+			SUB_TYPE_INVALID,
+			SUB_TYPE_VOID,
+			SUB_TYPE_BYTE,
+			SUB_TYPE_REAL,
+			SUB_TYPE_INT,
+			SUB_TYPE_CSTRING,
+			SUB_TYPE_CLASS,
+			SUB_TYPE_POINTER,
+			SUB_TYPE_ARRAY,
+			SUB_TYPE_TUPLE,
+			SUB_TYPE_COUNT_OF
+		};
+
+		struct Type
+		{
+			__forceinline hkBool isClass() const { return m_subType == SUB_TYPE_CLASS; }
+			__forceinline SubType getSubType() const { return m_subType; }
+
+			static void __cdecl getTypePath(Type* type, hkArray<Type*>& types);
+
+			protected:
+			SubType m_subType;
+			Type* m_parent;
+			union
+			{
+				const char* m_name;
+				int m_size;
+			} m_extra;
+		};
+
+		Type* addClass(const char* clsName);
+		hkBool isOwned(Type* type) const;
+		Type* copyType(Type* type);
+		Type* getSubType(SubType type) const { return m_builtInTypes[type]; }
+		Type* replaceParent(Type* typeIn, Type* parent);
+
+	public:
+		Type* m_homogenousClass;
+		Type* m_builtInTypes[SUB_TYPE_COUNT_OF];
+};
+
+// hkTypeManager::Type::getTypeName (name missing from the shared map)
+extern "C" const char* hkTypeManager_Type_getTypeName(const hkTypeManager::Type* type);
+
+// src: PC_PDB_2019 0x1419366d0
+hkTypeManager::Type* hkTypeManager::copyType(Type* type)
+{
+	if ( isOwned(type) )
+	{
+		return type;
+	}
+
+	hkInplaceArray<Type*, 16> path;
+	Type::getTypePath(type, path);
+
+	Type* last = path.back();
+	Type* newType;
+	if ( last->getSubType() == SUB_TYPE_CLASS )
+	{
+		newType = addClass(hkTypeManager_Type_getTypeName(last));
+	}
+	else
+	{
+		newType = getSubType(last->getSubType());
+	}
+
+	if ( !newType )
+	{
+		return 0;
+	}
+	for ( int i = path.getSize() - 2; i >= 0; i-- )
+	{
+		newType = replaceParent(path[i], newType);
+	}
+	return newType;
+}
+}   // namespace ns_hkTypeManager_copyType
+
+// @f4 0x141936a30
+namespace ns_hkTypeManager_replaceTerminal {
+// hkTypeManager::replaceTerminal
+// src: PC_PDB_2019 0x141936a30
+
+class hkTypeManager {
+public:
+    struct Type {
+        int m_subType;   // 00
+        Type* m_parent;  // 08
+    };
+
+    Type* replaceParent(Type* type, Type* newParent);
+    Type* replaceTerminal(Type* type, Type* newTerminal);
+};
+
+hkTypeManager::Type* hkTypeManager::replaceTerminal(Type* type, Type* newTerminal)
+{
+    hkInplaceArray<Type*, 16> path;
+    Type* cur = type;
+    do {
+        path.pushBack(cur);
+        cur = cur->m_parent;
+    } while (cur != 0);
+    if (path[path.getSize() - 1] == newTerminal) {
+        return type;
+    }
+    Type* result = newTerminal;
+    for (int i = path.getSize() - 1; i >= 0; --i) {
+        result = replaceParent(path[i], result);
+    }
+    return result;
+}
+}   // namespace ns_hkTypeManager_replaceTerminal
+
 // @f4 0x1419372e0
 namespace ns_hkTypeManager_ctor {
 // src: PC_PDB_2019 0x1419372e0
@@ -102,9 +223,9 @@ private:
 };
 
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* map, hkStringMapOperations operations);
-extern "C" void hkMultiMap_ctor_hkMultiMap(void* map);
+extern "C" void hkMultiMap_ctor_uint64_hkMultiMapOperations(void* map);
 extern "C" void hkString_memSet(void* dst, int fill, unsigned __int64 count);
-extern "C" void hkMultiMap_insert_hkMultiMap(void* map, unsigned int key, void* value);
+extern "C" void hkMultiMap_insert_uint64_hkMultiMapOperations(void* map, unsigned int key, void* value);
 extern "C" void hkFreeList_ctor(void* freeList, unsigned __int64 elementSize,
                               unsigned __int64 alignment, unsigned __int64 blockSize,
                               void* elementAllocator, void* blockAllocator);
@@ -150,7 +271,7 @@ private:
 hkTypeManager::hkTypeManager()
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&m_classMap, hkStringMapOperations());
-    hkMultiMap_ctor_hkMultiMap(&m_typeMultiMap);
+    hkMultiMap_ctor_uint64_hkMultiMapOperations(&m_typeMultiMap);
     hkFreeList_ctor(&m_typeFreeList, 0x18, 8, 0x800, 0, 0);
 
     hkString_memSet(m_builtInTypes, 0, 0x50);
@@ -167,7 +288,7 @@ hkTypeManager::hkTypeManager()
     homogenous->m_extra.m_name = 0;
 
     unsigned int hash = homogenous->calcHash();
-    hkMultiMap_insert_hkMultiMap(&m_typeMultiMap, hash, homogenous);
+    hkMultiMap_insert_uint64_hkMultiMapOperations(&m_typeMultiMap, hash, homogenous);
     m_homogenousClass = homogenous;
 }
 }   // namespace ns_hkTypeManager_ctor

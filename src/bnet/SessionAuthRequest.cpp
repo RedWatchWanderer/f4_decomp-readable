@@ -26,11 +26,11 @@ struct FixedString512 {
 };
 
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* apText);                                      // length of a C string (0 when empty)
-void bnet_impl_detail_FixedString_Append_14(FixedString512* apString, const char* apText, size_t auiLength); // appends to a FixedString
+void bnet_impl_detail_FixedString_Append_char_512_0_uint64(FixedString512* apString, const char* apText, size_t auiLength); // appends to a FixedString
 
 inline void FixedString512::Assign(const char* apText) {
     Clear();
-    bnet_impl_detail_FixedString_Append_14(this, apText, bnet_impl_StringUtil_CodePointLength_char(apText));
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(this, apText, bnet_impl_StringUtil_CodePointLength_char(apText));
 }
 
 void bnet_impl_JsonBuilder_AddKeyValue_char(JsonWriter* apWriter, const char* apKey, const char* apValue);   // writes "key": "value"
@@ -64,7 +64,7 @@ public:
 
 bool bnet_BaseHttpRequest_HasBNETKey(bnet::SessionAuthRequest* apRequest);
 void bnet_BaseHttpRequest_AddBEAMKey(bnet::SessionAuthRequest* apRequest);
-void bnet_BaseHttpRequest_AddPlatform_void(bnet::SessionAuthRequest* apRequest);
+void bnet_BaseHttpRequest_AddPlatform(bnet::SessionAuthRequest* apRequest);
 
 // src: reasoned name 0x1426c2c90: the constructor that stores SessionAuthRequest's vftable (named in the shared map),
 // shaped like its sibling SessionExternalAuthRequest's. It posts the username, password, client id and language to /login.
@@ -79,7 +79,7 @@ bnet::SessionAuthRequest::SessionAuthRequest(const void* apContext, const char* 
         return;
     }
     bnet_BaseHttpRequest_AddBEAMKey(this);
-    bnet_BaseHttpRequest_AddPlatform_void(this);
+    bnet_BaseHttpRequest_AddPlatform(this);
     JsonWriter& rJson = Json();
     rJson.BeginObject();
     bnet_impl_JsonBuilder_AddKeyValue_char(&rJson, "username", apUsername);

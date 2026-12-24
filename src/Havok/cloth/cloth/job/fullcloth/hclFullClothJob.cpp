@@ -9,9 +9,9 @@
 namespace ns_hclFullClothJobCpu {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_1970[]; // "Ot" timer object-name marker
-extern const char string_92[]; // "Et" timer end marker
-extern const char string_1971[]; // "TtExecute Operators"
+extern const char str_Ot[]; // "Ot" timer object-name marker
+extern const char str_Et[]; // "Et" timer end marker
+extern const char str_TtExecute_Operators[]; // "TtExecute Operators"
 
 enum hkJobType;
 
@@ -228,7 +228,7 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
         const hclClothInstance* cloth = job.m_executionData.m_clothInstance;
         hkMonitorStream::ObjectNameCommand* command =
             reinterpret_cast<hkMonitorStream::ObjectNameCommand*>(objectStream->m_end);
-        command->m_commandAndMonitor = string_1970;
+        command->m_commandAndMonitor = str_Ot;
         command->m_objectName = reinterpret_cast<const char*>(cloth->m_clothData->m_name & ~uintptr_t(1));
         const uint64_t ticks = __rdtsc();
         const unsigned long tlsIndex = hkMonitorStream_m_instance; // the timer macro reads the TLS slot again before the store
@@ -242,7 +242,7 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
     if (stream->m_end < stream->m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end);
-        command->m_commandAndMonitor = string_1971;
+        command->m_commandAndMonitor = str_TtExecute_Operators;
         command->m_time0 = static_cast<uint32_t>(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }
@@ -257,7 +257,7 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
     if (stream->m_end < stream->m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end);
-        command->m_commandAndMonitor = string_92;
+        command->m_commandAndMonitor = str_Et;
         command->m_time0 = static_cast<uint32_t>(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }
@@ -270,7 +270,7 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
     if (stream->m_end < stream->m_capacityMinus16)
     {
         hkMonitorStream::TimerCommand* command = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream->m_end);
-        command->m_commandAndMonitor = string_92;
+        command->m_commandAndMonitor = str_Et;
         command->m_time0 = static_cast<uint32_t>(__rdtsc());
         stream->m_end = reinterpret_cast<char*>(command + 1);
     }

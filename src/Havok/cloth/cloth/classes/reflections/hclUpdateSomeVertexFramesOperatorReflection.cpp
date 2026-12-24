@@ -66,7 +66,7 @@ hclUpdateSomeVertexFramesOperator::hclUpdateSomeVertexFramesOperator()
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hkFinishLoadedObjectFlag
 
 // @f4 0x141e04650
-namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperatorReflect {
+namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperator {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -82,7 +82,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclUpdateSomeVertexFramesOperatorReflect(hkArray48* self) {
+void hkArray_dtor_hclUpdateSomeVertexFramesOperator(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -91,7 +91,7 @@ void hkArray_dtor_hclUpdateSomeVertexFramesOperatorReflect(hkArray48* self) {
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperatorReflect
+}   // namespace ns_hkArray_dtor_hclUpdateSomeVertexFramesOperator
 
 // @f4 0x141e046c0
 namespace ns_hclUpdateSomeVertexFramesOperator_dtor {
@@ -192,7 +192,7 @@ void hclUpdateSomeVertexFramesOperator_operator_delete(void* p, hk_size_t nbytes
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_operator_delete
 
 // @f4 0x141e049e0
-namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperatorReflect {
+namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator {
 public:
@@ -237,10 +237,10 @@ void hkArrayBase<hclUpdateSomeVertexFramesOperator::Triangle>::_clearAndDealloca
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
-}   // namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperatorReflect
+}   // namespace ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
 
 // @f4 0x141e04a40
-namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperatorReflect {
+namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
 struct hkMemoryAllocator {
     virtual ~hkMemoryAllocator();
     virtual void* blockAlloc(int numBytes);
@@ -256,7 +256,7 @@ struct hkArray48 {
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperatorReflect(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator(hkArray48* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -265,7 +265,7 @@ void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperatorReflect(hkArray
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
 }
-}   // namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperatorReflect
+}   // namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
 
 // @f4 0x142b0fd80
 namespace ns_init_hclUpdateSomeVertexFramesOperatorClass {
@@ -302,8 +302,8 @@ extern void (*hclUpdateSomeVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunc
 extern void (*hclUpdateSomeVertexFramesOperatorTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* hclUpdateSomeVertexFramesOperatorTypeInfo_m_vtable;
 extern unsigned __int64 hclUpdateSomeVertexFramesOperatorTypeInfo_m_size;
-extern char string_2247[];
-extern char string_2248[];
+extern char str_hclUpdateSomeVertexFramesOperator[];
+extern char str_hclUpdateSomeVertexFramesOperator_2[];
 void* getVtablehclUpdateSomeVertexFramesOperator();
 void finishLoadedObjecthclUpdateSomeVertexFramesOperator();
 void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator();
@@ -311,8 +311,8 @@ void cleanupLoadedObjecthclUpdateSomeVertexFramesOperator();
 void init_hclUpdateSomeVertexFramesOperatorTypeInfo()
 {
 	void* pResult = getVtablehclUpdateSomeVertexFramesOperator();
-	hclUpdateSomeVertexFramesOperatorTypeInfo = string_2247;
-	hclUpdateSomeVertexFramesOperatorTypeInfo_m_scopedName = string_2248;
+	hclUpdateSomeVertexFramesOperatorTypeInfo = str_hclUpdateSomeVertexFramesOperator;
+	hclUpdateSomeVertexFramesOperatorTypeInfo_m_scopedName = str_hclUpdateSomeVertexFramesOperator_2;
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthclUpdateSomeVertexFramesOperator;
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthclUpdateSomeVertexFramesOperator;
 	hclUpdateSomeVertexFramesOperatorTypeInfo_m_vtable = pResult;

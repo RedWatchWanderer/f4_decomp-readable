@@ -41,7 +41,7 @@ namespace detail
         BSStringPool::Entry* pData;
     };
 }
-const char* GetTextAfterLocalizationId_1401b2e10(const detail::BSFixedString<char, true>& arString);
+const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& arString);
 
 template <class T1, class T2> struct BSTTuple
 {
@@ -470,7 +470,7 @@ private:
 // Q14: stand-in for the aid item's effect lambda (captures by reference: the syringer flag, the item, the HP total; this; the array)
 struct AidEffectLambda
 {
-    int lambda_5333a19a_operator_call(EffectItem* apEffect) const;
+    int PipboyInventoryData_lambda_5333a19a_operator_call(EffectItem* apEffect) const;
 
     bool& isSyringerAmmo;
     AlchemyItem*& pitem;
@@ -482,7 +482,7 @@ struct AidEffectLambda
 // Q14: stand-in for the component lambda (captures the components array by reference)
 struct ComponentLambda
 {
-    int lambda_4ce1469b_operator_call(TESForm* apComponent, unsigned int auiCount) const;
+    int PipboyInventoryData_lambda_4ce1469b_operator_call(TESForm* apComponent, unsigned int auiCount) const;
 
     PipboyArray& rarray;
 };
@@ -513,7 +513,7 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_9f7090dd(cons
 // Q14: stand-in for the per-effect lambda of an enchantment (captures the array and the enclosing lambda)
 struct EnchantmentEffectLambda
 {
-    int lambda_2be16369_operator_call(EffectItem* apEffect) const;
+    int PipboyInventoryData_lambda_2be16369_operator_call(EffectItem* apEffect) const;
 
     PipboyArray& rarray;
     const EnchantEffectLambda& effectItemLambda;
@@ -572,7 +572,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         AidEffectLambda effectLambda = { isSyringerAmmo, pitem, totalHPGain, this, itemArray };
         for (EffectItem*& peffect : pitem->listOfEffects)
         {
-            if (effectLambda.lambda_5333a19a_operator_call(peffect) != 1)
+            if (effectLambda.PipboyInventoryData_lambda_5333a19a_operator_call(peffect) != 1)
                 break;
         }
         if (totalHPGain != 0.0f)
@@ -609,13 +609,13 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
             PlayerCharacter* pplayer = pPlayer;
             if (breloadsWithAmmoRef && pplayer->pAmmoRefData)
             {
-                const char* pammoText = GetTextAfterLocalizationId_1401b2e10(pammo->sShortName);
+                const char* pammoText = GetTextAfterLocalizationId(pammo->sShortName);
                 PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(pammoText), BSFixedStringCS("-"), itemArray);
                 entry.CreateMember<unsigned int>(PipboyInventoryData_DamageTypeKeySC, 10);
             }
             else if (pammo->IsPlayable())
             {
-                const char* pammoText = GetTextAfterLocalizationId_1401b2e10(pammo->sShortName);
+                const char* pammoText = GetTextAfterLocalizationId(pammo->sShortName);
                 unsigned int uiCount = TESObjectREFR_GetInventoryObjectCount(pplayer, pammo);
                 PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(pammoText), static_cast<int>(uiCount), itemArray);
                 entry.CreateMember<unsigned int>(PipboyInventoryData_DamageTypeKeySC, 10);
@@ -661,7 +661,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         {
             for (BSTTuple<TESForm*, unsigned int>& component : *pcomponents)
             {
-                if (componentLambda.lambda_4ce1469b_operator_call(component.first, component.second) == 0)
+                if (componentLambda.PipboyInventoryData_lambda_4ce1469b_operator_call(component.first, component.second) == 0)
                     break;
             }
         }
@@ -722,7 +722,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
                 EnchantmentEffectLambda effectLambda = { effectItemLambda.rarray, effectItemLambda };
                 for (EffectItem*& peffect : penchantment->listOfEffects)
                 {
-                    if (effectLambda.lambda_2be16369_operator_call(peffect) != 1)
+                    if (effectLambda.PipboyInventoryData_lambda_2be16369_operator_call(peffect) != 1)
                         break;
                 }
             }

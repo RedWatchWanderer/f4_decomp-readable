@@ -6,30 +6,44 @@
 #include <string.h>
 #include "BSTArray.h"
 
+// @f4 0x1429d7ab0
+namespace ns_init_ActorTypeHuman_DO {
+extern unsigned char ActorTypeHuman_DO[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_ActorTypeHuman_DO();
+
+void init_ActorTypeHuman_DO()
+{
+    BGSDefaultObject_ctor(ActorTypeHuman_DO, "ActorTypeHuman_DO", 4, "Keyword - Human");
+    atexit_atonexit(atexit_ActorTypeHuman_DO);
+}
+}   // namespace ns_init_ActorTypeHuman_DO
+
 // @f4 0x1429d7af0
 namespace ns_init_ActorTypeSynth_DO {
-extern unsigned char ActorTypeSynth_DO_2[];
+extern unsigned char ActorTypeSynth_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_ActorTypeSynth_DO();
 
 void init_ActorTypeSynth_DO()
 {
-    BGSDefaultObject_ctor(ActorTypeSynth_DO_2, "ActorTypeSynth_DO", 4, "Keyword - Synth");
+    BGSDefaultObject_ctor(ActorTypeSynth_DO, "ActorTypeSynth_DO", 4, "Keyword - Synth");
     atexit_atonexit(atexit_ActorTypeSynth_DO);
 }
 }   // namespace ns_init_ActorTypeSynth_DO
 
 // @f4 0x1429d7b30
 namespace ns_init_ActorTypeTurret_DO {
-extern unsigned char ActorTypeTurret_DO_2[];
+extern unsigned char ActorTypeTurret_DO[];
 void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
 void atexit_atonexit(void (*)());
 void atexit_ActorTypeTurret_DO();
 
 void init_ActorTypeTurret_DO()
 {
-    BGSDefaultObject_ctor(ActorTypeTurret_DO_2, "ActorTypeTurret_DO", 4, "Keyword - Turret");
+    BGSDefaultObject_ctor(ActorTypeTurret_DO, "ActorTypeTurret_DO", 4, "Keyword - Turret");
     atexit_atonexit(atexit_ActorTypeTurret_DO);
 }
 }   // namespace ns_init_ActorTypeTurret_DO
@@ -74,11 +88,11 @@ void init_DEG_1_TESRace()
 // @f4 0x1429d7bf0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRace {
 extern unsigned char EmptyIdentifierSC_TESRace[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESRace()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESRace, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESRace, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESRace
 
@@ -94,22 +108,22 @@ public:
     virtual void Add(Setting* apSetting);
 };
 
-extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern __declspec(thread) unsigned int etMemContextS;   // memory context id of the running thread
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
-extern Setting bValidateStanceData_2;   // INISetting "bValidateStanceData:Animation"
+extern Setting bValidateStanceData;   // INISetting "bValidateStanceData:Animation"
 void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
 void atexit_bValidateStanceData();   // the setting's atexit destructor
 int atexit_atonexit(void (*apFunc)());   // atexit
 
 // Dynamic initializer of the INISetting "bValidateStanceData:Animation": registers it with the INISettingCollection.
-// src: STRING "bValidateStanceData:Animation" (the key of the setting at bValidateStanceData_2)
+// src: STRING "bValidateStanceData:Animation" (the key of the setting at bValidateStanceData)
 void InitINISetting_bValidateStanceData_Animation()
 {
-    unsigned int uiSaved = etMemContextS_2;
-    etMemContextS_2 = 0x63;
+    unsigned int uiSaved = etMemContextS;
+    etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    SettingT_INISettingCollection_pCollection->Add(&bValidateStanceData_2);
-    etMemContextS_2 = uiSaved;
+    SettingT_INISettingCollection_pCollection->Add(&bValidateStanceData);
+    etMemContextS = uiSaved;
     atexit_atonexit(atexit_bValidateStanceData);
 }
 }   // namespace ns_init_bValidateStanceData
@@ -211,9 +225,9 @@ namespace ns_atexit_TESRace_AllIdleChatterMinMaxMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char TESRace_AllIdleChatterMinMaxMap_at_8;
-void BSTScatterTableBase_dtor_TESRace_2(void *object);
+void BSTScatterTableBase_dtor_TESRace(void *object);
 
-void atexit_TESRace_AllIdleChatterMinMaxMap() { BSTScatterTableBase_dtor_TESRace_2(&TESRace_AllIdleChatterMinMaxMap_at_8); }
+void atexit_TESRace_AllIdleChatterMinMaxMap() { BSTScatterTableBase_dtor_TESRace(&TESRace_AllIdleChatterMinMaxMap_at_8); }
 }   // namespace ns_atexit_TESRace_AllIdleChatterMinMaxMap
 
 // @f4 0x142b6f440
@@ -252,58 +266,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRace
 
 // @f4 0x142b6f4a0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRace
 
 // @f4 0x142b6f4b0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRace
 
 // @f4 0x142b6f4c0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESRace
 
 // @f4 0x142b6f4d0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_TESRace
 
 // @f4 0x142b6f4e0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_TESRace
 
 // @f4 0x142b6f4f0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESRace_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESRace
 
 // @f4 0x142b6f500
 namespace ns_atexit_TESRace_strUnknownBipedObjectName {
@@ -319,50 +333,50 @@ void atexit_TESRace_strUnknownBipedObjectName() { BSFixedString_dtor(&TESRace_st
 namespace ns_atexit_ActorTypeCreatureDLC03_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorTypeCreatureDLC03_DO_2;
+extern char ActorTypeCreatureDLC03_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorTypeCreatureDLC03_DO() { BGSDefaultObject_dtor(&ActorTypeCreatureDLC03_DO_2); }
+void atexit_ActorTypeCreatureDLC03_DO() { BGSDefaultObject_dtor(&ActorTypeCreatureDLC03_DO); }
 }   // namespace ns_atexit_ActorTypeCreatureDLC03_DO
 
 // @f4 0x142b6f520
 namespace ns_atexit_ActorTypeCreatureNukaWorld_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorTypeCreatureNukaWorld_DO_2;
+extern char ActorTypeCreatureNukaWorld_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorTypeCreatureNukaWorld_DO() { BGSDefaultObject_dtor(&ActorTypeCreatureNukaWorld_DO_2); }
+void atexit_ActorTypeCreatureNukaWorld_DO() { BGSDefaultObject_dtor(&ActorTypeCreatureNukaWorld_DO); }
 }   // namespace ns_atexit_ActorTypeCreatureNukaWorld_DO
 
 // @f4 0x142b6f530
 namespace ns_atexit_ActorTypeHuman_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorTypeHuman_DO_2;
+extern char ActorTypeHuman_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorTypeHuman_DO() { BGSDefaultObject_dtor(&ActorTypeHuman_DO_2); }
+void atexit_ActorTypeHuman_DO() { BGSDefaultObject_dtor(&ActorTypeHuman_DO); }
 }   // namespace ns_atexit_ActorTypeHuman_DO
 
 // @f4 0x142b6f540
 namespace ns_atexit_ActorTypeSynth_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorTypeSynth_DO_2;
+extern char ActorTypeSynth_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorTypeSynth_DO() { BGSDefaultObject_dtor(&ActorTypeSynth_DO_2); }
+void atexit_ActorTypeSynth_DO() { BGSDefaultObject_dtor(&ActorTypeSynth_DO); }
 }   // namespace ns_atexit_ActorTypeSynth_DO
 
 // @f4 0x142b6f550
 namespace ns_atexit_ActorTypeTurret_DO {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char ActorTypeTurret_DO_2;
+extern char ActorTypeTurret_DO;
 void BGSDefaultObject_dtor(void *object);
 
-void atexit_ActorTypeTurret_DO() { BGSDefaultObject_dtor(&ActorTypeTurret_DO_2); }
+void atexit_ActorTypeTurret_DO() { BGSDefaultObject_dtor(&ActorTypeTurret_DO); }
 }   // namespace ns_atexit_ActorTypeTurret_DO
 
 // @f4 0x142b6f560
@@ -414,11 +428,11 @@ public:
 };
 
 // The INI setting "bValidateStanceData:Animation".
-extern SettingT<INISettingCollection> bValidateStanceData_2;
+extern SettingT<INISettingCollection> bValidateStanceData;
 
 // Exit-time destructor of the INI setting "bValidateStanceData:Animation".  src: STRING "bValidateStanceData:Animation" (the setting's key)
 void DestroyINISetting_bValidateStanceData_Animation()
 {
-    bValidateStanceData_2.~SettingT();
+    bValidateStanceData.~SettingT();
 }
 }   // namespace ns_atexit_bValidateStanceData

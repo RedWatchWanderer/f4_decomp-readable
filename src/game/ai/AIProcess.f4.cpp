@@ -1,4 +1,8 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -6,12 +10,18 @@
 #include "BSTArray.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
+#include "BSScrapArray.h"
+#include "MemoryManager.h"
 #include "NiPoint3.h"
+#include "Setting.h"
+#include "Actor.h"
+#include "AIProcess.h"
+#include <new>
 
 // @f4 0x140e28af0
 namespace ns_AIProcess_VisitProcedureTree {
 // The thread's current memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 class Actor;
 class TESQuest;
@@ -116,8 +126,8 @@ public:
 class MemoryContextScope
 {
 public:
-    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = previous; }
+    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = previous; }
 
 private:
     uint32_t previous;
@@ -176,13 +186,13 @@ bool AIProcess::VisitProcedureTree(Actor& actor, ActorPackage& package, IVisitPr
 // @f4 0x140e28d10
 namespace ns_AIProcess_InitActorAnimPose {
 // The thread's current memory context id (a field of the thread-local block).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
 {
-	MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-	~MemoryContextScope() { etMemContextS_2 = saved; }
+	MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+	~MemoryContextScope() { etMemContextS = saved; }
 
 	uint32_t saved;
 };
@@ -513,7 +523,7 @@ struct FlightSettings
 
 	unsigned int uiFlags;  // 360
 };
-extern FlightSettings* pSaveLoadGame_2;
+extern FlightSettings* pSaveLoadGame;
 extern float appTimer_fDelta;
 
 // src: PC_PDB_2019 (AIProcess)
@@ -554,7 +564,7 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 		if (pPackage && pRunning && CanProcessPackage(apActor, pPackage))
 		{
 			if (apActor->DoesFly() && IsFlyingPackageType(pPackage->cPackType) && apActor->Get3D() &&
-				!pSaveLoadGame_2->IsFlagSet(1))
+				!pSaveLoadGame->IsFlagSet(1))
 			{
 				apActor->StartFlight(FLY_STATE_CRUISING);
 			}
@@ -1260,7 +1270,7 @@ BGSObjectInstance AIProcess::GetEquippedItem(const BGSEquipSlot* slot) const
 }   // namespace ns_AIProcess_GetEquippedItem_BGSEquipSlot
 
 // @f4 0x140e2c100
-namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex_EquippedItem {
+namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex {
 // src: PC_PDB_2019 0x140e2c100
 
 class AIProcess;
@@ -1398,7 +1408,218 @@ bool AIProcess::GetEquippedItem(BGSEquipIndex aEquipIndex, EquippedItem& arItem)
     }
     return uiIndex != 0xFFFFFFFF;
 }
-}   // namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex_EquippedItem
+}   // namespace ns_AIProcess_GetEquippedItem_BGSEquipIndex
+
+// @f4 0x140e2c220
+#pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
+namespace ns_AIProcess_GetItemsInSlot {
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+// src: PC_PDB_2019 0x140e2c220 (function name)
+// src: PDB 1.10.155 (class, base, member, method, parameter and enumerator names, layouts)
+
+// Private stand-ins until include/ has the types.
+
+// The heap allocator's accessor, which BSTArray.h declares, with the body of the game's own copy (0x140011fe0); the
+// game's code inlines it.// The const accessor with the body of the game's own copy (0x1400248f0), also inlined by the game's code.// src: PDB 1.10.155 (the array over the shared BSTArray.h base types: the index operator and Add)
+template <class T, class BlockAllocator>
+class BSTArray : protected BlockAllocator, public BSTArrayBase
+{
+public:
+    const T& operator[](unsigned int aiPos) const { return static_cast<const T*>(this->QBuffer())[aiPos]; }
+
+    unsigned int Add(const T& arItem);   // 0x140011500 (the scrap array's instance)
+};
+
+// src: PDB 1.10.155 (the scrap array over the same base)
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+};
+
+// src: PDB 1.10.155 (the Find template over the array and its parameters); the body is the game's own copy of this
+// instance (0x140e326e0)
+template <class T, class Matcher, class BlockAllocator, class Wanted>
+unsigned int Find(const BSTArray<T, BlockAllocator>& arArray, const Wanted& arValue, unsigned int aiStartIndex,
+                  const Matcher& arFunctor)
+{
+    unsigned int uiFound = static_cast<unsigned int>(-1);
+    unsigned int uiSize = arArray.size;
+    for (unsigned int i = aiStartIndex; i < uiSize && uiFound == static_cast<unsigned int>(-1); ++i)
+    {
+        if (arFunctor(arArray[i], arValue))
+            uiFound = i;
+    }
+    return uiFound;
+}
+
+// src: PDB 1.10.155 (the memory context this function uses, with its literal value)
+enum MEM_CONTEXT
+{
+    MC_AI_PROCESS = 0x70
+};
+
+// etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+// src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
+// context is set for the scope and the old one put back at its end; the other arguments do not change the code (brief
+// 026's verified form, 0x141c95bc0)
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext() { Leave(); }
+
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = etMemContextS;
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
+
+private:
+    MEM_CONTEXT iOldMemContext;
+};
+
+// src: PDB 1.10.155 (members, constructor, destructor, assignment)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { Release(m_pObject); }
+
+    // takes a reference to the new object before it lets go of the old one
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* previous = m_pObject;
+            m_pObject = Acquire(apObject);
+            Release(previous);
+        }
+        return *this;
+    }
+
+    NiPointer& operator=(const NiPointer& arPtr) { return operator=(arPtr.m_pObject); }
+
+    T* Acquire(T* apObject)
+    {
+        if (apObject)
+            apObject->IncRefCount();
+        return apObject;
+    }
+
+    void Release(T* apObject)
+    {
+        if (apObject)
+            apObject->DecRefCount();
+    }
+
+    T* m_pObject;
+};
+
+class TESForm;
+
+// src: PDB 1.10.155 (members, the assignment; the size, 0x10)
+class BGSObjectInstance
+{
+public:
+    BGSObjectInstance& operator=(const BGSObjectInstance& arInstance);   // 0x1402f7c20
+
+    TESForm* pObject;
+    uint8_t unknown008[0x8];
+};
+
+// src: PDB 1.10.155 (member)
+class BGSEquipIndex
+{
+public:
+    unsigned int uiIndex;
+};
+
+// src: PDB 1.10.155 (the base chain, shortened to NiRefObject, which holds the reference count)
+class EquippedItemData : public NiRefObject
+{
+};
+
+// src: PDB 1.10.155 (CheckForSlotConflict and its parameter)
+class BGSEquipSlot
+{
+public:
+    bool CheckForSlotConflict(const BGSEquipSlot* apSlot) const;
+};
+
+// src: PDB 1.10.155 (members, QEquipSlot; the copy is the compiler's; the size, 0x28)
+class EquippedItem
+{
+public:
+    const BGSEquipSlot* QEquipSlot() const { return pEquipSlot; }
+
+    BGSObjectInstance Item;
+    const BGSEquipSlot* pEquipSlot;
+    BGSEquipIndex EquipIndex;
+    NiPointer<EquippedItemData> spData;
+};
+
+// src: PDB 1.10.155 (the file-local functor and its call operator over a slot): an equipped item whose slot conflicts
+// with the given one
+namespace
+{
+struct SearchEquippedItemsFunctor
+{
+    bool operator()(const EquippedItem& arItem, const BGSEquipSlot* apSlot) const
+    {
+        return arItem.QEquipSlot()->CheckForSlotConflict(apSlot);
+    }
+};
+}
+
+// src: PDB 1.10.155 (members; the size, 0x4c0)
+class MiddleHighProcessData
+{
+public:
+    uint8_t unknown000[0x280];
+    BSSpinLock EquippedItemsLock;
+    BSTArray<EquippedItem, BSTArrayHeapAllocator> EquippedItems;
+    uint8_t unknown2a0[0x220];
+};
+
+class MiddleLowProcessData;
+
+// src: PDB 1.10.155 (members, GetEquippedItemArrayLock, GetItemsInSlot and its parameters; the size, 0xe8)
+class AIProcess
+{
+public:
+    BSSpinLock* GetEquippedItemArrayLock() const;   // GetEquippedItemArrayLock: the game calls it out of line here
+    void GetItemsInSlot(const BGSEquipSlot* apSlot, BSScrapArray<EquippedItem>& arReturnArray) const;
+
+private:
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    uint8_t unknown010[0xd8];
+};
+
+// Adds every equipped item whose slot conflicts with the given slot to the return array, under the equipped items' lock.
+void AIProcess::GetItemsInSlot(const BGSEquipSlot* apSlot, BSScrapArray<EquippedItem>& arReturnArray) const
+{
+    if (pMiddleHigh)
+    {
+        BSAutoLock<BSSpinLock> locker(GetEquippedItemArrayLock());
+        unsigned int uiIndex = Find(pMiddleHigh->EquippedItems, apSlot, 0, SearchEquippedItemsFunctor());
+        while (uiIndex != static_cast<unsigned int>(-1))
+        {
+            AutoMemContext memContext(MC_AI_PROCESS, false, __FILE__, __LINE__);
+            arReturnArray.Add(pMiddleHigh->EquippedItems[uiIndex]);
+            uiIndex = Find(pMiddleHigh->EquippedItems, apSlot, uiIndex + 1, SearchEquippedItemsFunctor());
+        }
+    }
+}
+}   // namespace ns_AIProcess_GetItemsInSlot
+#pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x140e2c630
 namespace ns_AIProcess_ClearEquippedItem {
@@ -1795,6 +2016,165 @@ void AIProcess::ClearEquippedItems(Actor* apActor)
 }
 }   // namespace ns_AIProcess_ClearEquippedItems
 
+// @f4 0x140e2ce60
+#pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_AIProcess_GetLocationForPackage {
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class BGSKeyword;
+// GetLinkedRef takes the reference first and the keyword second.
+extern TESObjectREFR *TESObjectREFR_GetLinkedRef(const TESObjectREFR *self, BGSKeyword *apKeyword);
+enum PACK_LOC_TYPE { kReference = 0, kObject = 4, kObjectType = 5, kLinkedReference = 6 };
+enum PACKAGE_OBJECT_TYPE { kAnyObject = 0 };
+
+class PackageLocation {
+public:
+  PACK_LOC_TYPE GetLocType() const;
+  TESObjectREFR *GetLocReference() const;
+  bool IsLocationGeneric();
+  PACKAGE_OBJECT_TYPE GetLocObjectType() const;
+};
+extern TESForm *PackageLocation_GetLocObject(const PackageLocation *);
+class TESPackage : public TESForm {
+public:
+  struct PACKAGE_DATA {
+    unsigned iPackFlags;
+    char packageOptions[8];
+  } PackData;
+  void *pPackData;
+  PackageLocation *pPackLoc;
+  PackageLocation *GetPackageSecondLocation();
+  bool HasPackageFlag(unsigned bit) const { return ((PackData.iPackFlags >> bit) & 1) != 0; }
+  bool GetAcquireRadius(Actor *, float &);
+};
+
+class TESDataHandler {
+public:
+  void EnumReferencesCloseToPoint(TESObjectCELL *, const NiPoint3 &, float, const NiPoint3 &, float,
+                                  bool (*)(TESObjectREFR *, __int64), __int64);
+};
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern SettingT<GameSettingCollection> fAIAcquireObjectDistance;
+extern bool EvaluateGenericLocation(TESObjectREFR *, __int64);
+typedef BSSimpleList<TESObjectREFR *> LocationList;
+struct LocationNode : LocationList {
+  explicit LocationNode(TESObjectREFR *item) {
+    m_item = item;
+    m_pkNext = 0;
+  }
+};
+extern void BSSimpleList_TESObjectREFR_dtor(LocationList *);
+template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+  ~BSScrapArray() {
+    if (data) {
+      Deallocate();
+      size = 0;
+    }
+  }
+  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
+};
+
+struct GenericLocationResults {
+  Actor *pActor;
+  PACKAGE_OBJECT_TYPE type;
+  BSScrapArray<TESObjectREFR *> locations;
+  TESForm *pObject;
+  TESObjectREFR *pReference;
+  GenericLocationResults() : pActor(0), type(kAnyObject), pObject(0), pReference(0) {}
+};
+
+namespace PackageLocationList {
+static inline bool Empty(const LocationList &list) {
+  return !list.m_pkNext && !list.m_item;
+}
+static __forceinline void Push(LocationList &list, TESObjectREFR *const &item) {
+  TESObjectREFR *newItem = item;
+  if (list.m_item) {
+    void *memory = MemoryManager::Instance().Allocate(sizeof(LocationList), 0, false);
+    LocationList *node = new (memory) LocationNode(list.m_item);
+    node->m_pkNext = list.m_pkNext;
+    list.m_pkNext = node;
+    newItem = item;
+  }
+  list.m_item = newItem;
+}
+static __forceinline TESObjectREFR *Pop(LocationList &list) {
+  TESObjectREFR *locationRef = list.m_item;
+  LocationList *next = list.m_pkNext;
+  if (next) {
+    list.m_pkNext = next->m_pkNext;
+    list.m_item = next->m_item;
+    next->m_pkNext = 0;
+    BSSimpleList_TESObjectREFR_dtor(next);
+    MemoryManager::Instance().Deallocate(next, false);
+  } else {
+    list.m_item = 0;
+  }
+  return locationRef;
+}
+} // namespace PackageLocationList
+
+// AIProcess::GetLocationForPackage reads both process fields through the first
+// argument. Pass it explicitly because the shared class declares only data.
+// src: PC_PDB_2019 0x140e2ce60
+TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPackage *apPackage,
+                                     bool abSecondLoc) {
+  TESObjectREFR *locationRef = 0;
+  PackageLocation *location =
+      abSecondLoc ? apPackage->GetPackageSecondLocation() : apPackage->pPackLoc;
+  if (location) {
+    if (location->GetLocType() == kReference)
+      locationRef = location->GetLocReference();
+    if (location->GetLocType() == kLinkedReference) {
+      locationRef = TESObjectREFR_GetLinkedRef(apActor, 0);
+    } else if (location->IsLocationGeneric()) {
+      if (process->pMiddleHigh || apPackage->HasPackageFlag(2)) {
+        if (PackageLocationList::Empty(process->GenericLocationsList)) {
+          TESObjectCELL *cell = apActor->pParentCell;
+          const NiPoint3 &pointA = apActor->data.Location;
+          NiPoint3 pointB;
+          pointB.x = pointA.x;
+          pointB.y = pointA.y;
+          pointB.z = pointA.z;
+          GenericLocationResults results;
+          results.pActor = apActor;
+          PACK_LOC_TYPE type = location->GetLocType();
+          if (type == kObject) {
+            results.pObject = PackageLocation_GetLocObject(location);
+            results.type = kAnyObject;
+          } else if (type == kObjectType) {
+            results.type = location->GetLocObjectType();
+          }
+          float facquireDist = 0;
+          if (!apPackage || !apPackage->GetAcquireRadius(apActor, facquireDist))
+            facquireDist = fAIAcquireObjectDistance.uValue.f;
+          BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(cell, pointB, facquireDist, pointA,
+                                                    facquireDist, EvaluateGenericLocation,
+                                                    reinterpret_cast<__int64>(&results));
+          for (unsigned i = 0; i < results.locations.size; ++i) {
+            TESObjectREFR *&item = results.locations[i];
+            if (item) {
+              PackageLocationList::Push(process->GenericLocationsList, item);
+            }
+          }
+        }
+        if (!PackageLocationList::Empty(process->GenericLocationsList))
+          locationRef = PackageLocationList::Pop(process->GenericLocationsList);
+      }
+    }
+  }
+  return locationRef;
+}
+}   // namespace ns_AIProcess_GetLocationForPackage
+#pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140e2d800
 namespace ns_AIProcess_UpdateMiddleLow {
 struct Owner;
@@ -1985,7 +2365,7 @@ struct Process {
     PackageNode tasks;
 };
 extern Reference* pPlayer_2;
-extern void* BSTSingletonSDMBase_pinstanceS_34;
+extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 extern float fAIEscortWaitDistanceInterior_uValue_str, fAIEscortWaitDistanceExterior_uValue_str, appTimer_fDelta;
 extern float AIProcess_fCurrentGameHour;
@@ -2011,7 +2391,7 @@ extern float TESPackage_GetPackageRadiusActorToLocation(Package*,Actor*,int);
 extern void* TESPackage_GetLocationWorld(Package*,Actor*);
 extern void* TESPackage_GetLocationCell(Package*,Actor*);
 extern Point* TESPackage_GetLocationCoord(Package*,Point*,Actor*);
-extern void Actor_SetPathfindingGoal_Actor_2(Actor*,Point*,void*,void*,float,void*);
+extern void Actor_SetPathfindingGoal_NiPoint3(Actor*,Point*,void*,void*,float,void*);
 extern int Actor_GetProcessLevel(Actor*);
 extern void Actor_SetHeading_float(Actor*,float);
 extern void AIProcess_AddToProcedureIndexRunning(Process*,Actor*,int32_t);
@@ -2104,13 +2484,13 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
                 if (!target) target=destination;
                 if (!AtDestination(process->basePackage,actor) && !Actor_IsPathing(actor)) {
                     TESForm_GetFormByNumericID(0x3a);
-                    Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+                    Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
                     float range=TESPackage_GetPackageRadiusActorToLocation((&process->basePackage)[0],actor,0);
                     Package* current=process->basePackage;
                     if (Field<unsigned char>(current,0x24)==5) range=0;
                     void* world=TESPackage_GetLocationWorld(current,actor);
                     void* cell=TESPackage_GetLocationCell(current,actor);
-                    Actor_SetPathfindingGoal_Actor_2(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,range,0);
+                    Actor_SetPathfindingGoal_NiPoint3(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,range,0);
                 }
                 if (Actor_GetProcessLevel(actor)==2 && AtDestination(process->basePackage,actor)) {
                     if (UsesHeading(target) || HasLocationType3(process->basePackage)) {
@@ -2200,7 +2580,7 @@ void AIProcess_UpdateMiddleLow(Process* process,Actor* actor) {
             }
             if (process->basePackage && TESPackage_GetOncePerDay(process->basePackage)) {
                 Package* owned=process->basePackage;
-                Actor_SetRunOnceExtraPackage(actor,owned,Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+                Actor_SetRunOnceExtraPackage(actor,owned,Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             }
             if (process->basePackage && TESPackage_GetIsCreated(process->basePackage))
                 Actor_EndInterruptPackage(actor,0);
@@ -2684,6 +3064,345 @@ void AIProcess::ProcessFleeNonCombat_Low(Actor* actor)
 }
 }   // namespace ns_AIProcess_ProcessFleeNonCombat_Low
 
+// @f4 0x140e310d0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_AIProcess_ProcessGuardStartTravelToLocation {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+class Actor;
+class BGSKeyword;
+class BSPathingAvoidNodeArray;
+class HandleManager;
+class TESObjectCELL;
+class TESWorldSpace;
+
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle {
+    uint32_t handle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : private Handle {};
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if (((_InterlockedExchangeAdd(&refCountAndHandle, -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+private:
+    long refCountAndHandle;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
+    TESWorldSpace* GetWorldspace();
+
+    char precedingParentCell[0xb8 - 0x30];
+    TESObjectCELL* pParentCell;
+    NiPoint3 angle;
+    uint32_t referenceFlags;
+    NiPoint3 location;
+    char followingLocation[0x110 - 0xdc];
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : object(0) {}
+    ~NiPointer()
+    {
+        if (object)
+            object->DecRefCount();
+    }
+
+    T* get() const { return object; }
+
+private:
+    T* object;
+};
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+struct PathingRequestFlags {
+    unsigned char pathFlags[3];
+    unsigned char useExactGoal : 1;
+    unsigned char allowPartialPath : 1;
+};
+
+class BSPathingRequest {
+public:
+    virtual void Destroy(unsigned int flags);
+
+    void IncRef() { _InterlockedIncrement(&refCount); }
+    void DecRef()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            Destroy(1);
+    }
+
+    long refCount;
+    char precedingFlags[0x80 - 0x0c];
+    PathingRequestFlags flags;
+};
+
+class PathingRequest : public BSPathingRequest {
+public:
+    PathingRequest();
+
+    static __forceinline void* operator new(size_t size) throw()
+    {
+        return MemoryManager::Instance().Allocate(size, 0, false);
+    }
+
+    static void operator delete(void* memory)
+    {
+        MemoryManager::Instance().Deallocate(memory, false);
+    }
+
+private:
+    char followingFlags[0x140 - sizeof(BSPathingRequest)];
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(T* object) : ptr(object) { Acquire(); }
+    ~BSTSmartPointer()
+    {
+        if (ptr)
+            ptr->DecRef();
+    }
+
+    T* operator->() const { return ptr; }
+    T* get() const { return ptr; }
+
+private:
+    void Acquire()
+    {
+        if (ptr)
+            ptr->IncRef();
+    }
+
+    T* ptr;
+};
+
+typedef BSTSmartPointer<BSPathingRequest> PathRequestPtr;
+
+class Actor : public TESObjectREFR {
+public:
+    TESObjectCELL* GetEditorLocationInteriorCell();
+    TESWorldSpace* GetEditorLocationWorld();
+    bool IsImmobile() const;
+    void BuildRequest(const PathRequestPtr& request, const NiPoint3& point,
+                      TESObjectCELL* cell, TESWorldSpace* world, float radius,
+                      BSPathingAvoidNodeArray* avoid, bool useAvoid);
+    void BuildRequest(const PathRequestPtr& request, TESObjectREFR* target, float radius)
+    {
+        TESObjectCELL* cell = target->pParentCell;
+        BuildRequest(request, target->location, cell, target->GetWorldspace(), radius, 0, false);
+    }
+    bool SetPathfindingGoal(const PathRequestPtr& request);
+
+    char precedingEditorLocation[0x2d8 - 0x110];
+    NiPoint3 EditorLocCoord;
+};
+
+enum PACK_LOC_TYPE {
+    kNearSelf = 2,
+    kAtEditorLocation = 3,
+    kLinkedReference = 6
+};
+
+class PackageLocation {
+public:
+    PACK_LOC_TYPE GetLocType() const;
+    TESObjectREFR* GetLocReference() const;
+};
+
+class PackageTarget {
+public:
+    int GetTargValue() const;
+};
+
+class TESPackage {
+public:
+    unsigned int GetLocationRadius(Actor* actor);
+
+    char precedingLocation[0x38];
+    PackageLocation* pLocation;
+    PackageTarget* pTarget;
+};
+
+class IAIWorldLocation {
+public:
+    virtual ~IAIWorldLocation();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual const NiPoint3& GetPosition() const;
+    virtual TESObjectCELL* GetCell() const;
+    virtual TESWorldSpace* GetWorldSpace() const;
+    virtual void Slot10();
+    virtual float GetRadius() const;
+};
+
+class GuardActorPackageData {
+public:
+    enum GUARD_STATE {
+        kTraveling = 1
+    };
+
+    char precedingState[8];
+    GUARD_STATE eState;
+    char precedingWarnFromLoc[0x38 - 0x0c];
+    const IAIWorldLocation* pWarnFromLoc;
+};
+
+struct ActorPackage {
+    char precedingPackage[8];
+    TESPackage* pPackage;
+    char followingPackage[0x20];
+};
+
+class AIProcess {
+    void ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPackageData* apData);
+
+    char precedingCurrentPackage[0x18];
+    ActorPackage CurrentPackage;
+    char precedingTarget[0xbc - 0x48];
+    BSPointerHandle<TESObjectREFR> hTarget;
+    BSPointerHandle<TESObjectREFR> hGenericLocation;
+};
+
+extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* process);
+extern "C" const float real_41f00000;
+extern "C" const float real_3f000000;
+extern "C" const float real_41700000;
+extern __declspec(thread) uint32_t etMemContextS;
+
+class MemoryContextScope {
+public:
+    explicit MemoryContextScope(uint32_t context) : previous(etMemContextS)
+    {
+        etMemContextS = context;
+    }
+
+    ~MemoryContextScope() { etMemContextS = previous; }
+
+private:
+    uint32_t previous;
+};
+
+inline void CopyPosition(NiPoint3& destination, const NiPoint3& source)
+{
+    destination.x = source.x;
+    destination.y = source.y;
+    destination.z = source.z;
+}
+
+// src: PC_PDB_2019 0x140e310d0
+void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPackageData* apData)
+{
+    NiPoint3 location;
+    TESObjectREFR* target = 0;
+    TESObjectCELL* cell = static_cast<TESObjectCELL*>(static_cast<void*>(target));
+    TESWorldSpace* world = 0;
+    float radius;
+
+    TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
+    if (!package)
+        package = CurrentPackage.pPackage;
+
+    const IAIWorldLocation* warnFrom = apData->pWarnFromLoc;
+    if (warnFrom) {
+        CopyPosition(location, warnFrom->GetPosition());
+        cell = warnFrom->GetCell();
+        world = warnFrom->GetWorldSpace();
+        radius = warnFrom->GetRadius();
+    } else {
+        PackageLocation* packageLocation = package->pLocation;
+        PackageTarget* packageTarget = package->pTarget;
+        if (packageLocation && packageLocation->GetLocType() == kAtEditorLocation) {
+            location = NiPoint3(apActor->EditorLocCoord.x, apActor->EditorLocCoord.y, apActor->EditorLocCoord.z);
+            cell = apActor->GetEditorLocationInteriorCell();
+            world = apActor->GetEditorLocationWorld();
+        } else {
+            if (packageLocation) {
+                if (packageLocation->GetLocType() == kNearSelf) {
+                    target = apActor;
+                } else if (packageLocation->GetLocType() == kLinkedReference) {
+                    target = apActor->GetLinkedRef(0);
+                } else {
+                    NiPointer<TESObjectREFR> spgenericloc;
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hGenericLocation, spgenericloc);
+                    target = packageLocation->GetLocReference();
+                    TESObjectREFR* genericLocation = spgenericloc.get();
+                    if (!target && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
+                        target = genericLocation;
+                }
+            }
+
+            if (!target) {
+                NiPointer<TESObjectREFR> sptarget;
+                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+                target = sptarget.get();
+            }
+        }
+
+        if (packageLocation) {
+            radius = static_cast<float>(package->GetLocationRadius(apActor));
+        } else if (packageTarget) {
+            radius = static_cast<float>(packageTarget->GetTargValue());
+        } else {
+            radius = real_41f00000;
+        }
+    }
+
+    radius *= real_3f000000;
+    radius = radius > real_41700000 ? radius : real_41700000;
+    if (!apActor->IsImmobile()) {
+        if (target) {
+            MemoryContextScope context(0x4a);
+            BSTSmartPointer<PathingRequest> request(new PathingRequest);
+            apActor->BuildRequest(request.get(), target, radius);
+            PathingRequestFlags& rFlags = request->flags;
+            rFlags.useExactGoal = false;
+            rFlags.allowPartialPath = true;
+            apActor->SetPathfindingGoal(request.get());
+            apData->eState = GuardActorPackageData::kTraveling;
+        } else if (cell || world) {
+            MemoryContextScope context(0x4a);
+            BSTSmartPointer<PathingRequest> request(new PathingRequest);
+            apActor->BuildRequest(request.get(), location, cell, world, radius, 0, false);
+            PathingRequestFlags& rFlags = request->flags;
+            rFlags.useExactGoal = false;
+            rFlags.allowPartialPath = true;
+            apActor->SetPathfindingGoal(request.get());
+            apData->eState = GuardActorPackageData::kTraveling;
+        }
+    } else {
+        apData->eState = GuardActorPackageData::kTraveling;
+    }
+}
+}   // namespace ns_AIProcess_ProcessGuardStartTravelToLocation
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140e330d0
 namespace ns_TESObjectREFR_ForEachInteraction_lambda_643ddb6f {
 // TESObjectREFR_ForEachInteraction_lambda_643ddb6f: finds the holder for a key (TESObjectREFR_GetInteractionExtra) and, when there is one, hands the value to its table
@@ -2777,7 +3496,7 @@ struct Holder {
 
 void BSReadWriteLock_LockForRead(Lock* lock);
 void BSReadWriteLock_UnlockRead(Lock* lock);
-void BSTArray_ForEach_AIProcessPriv_AddIfHelper(Inner* target, void* value);
+void BSTArray_ForEach_AIProcessPriv(Inner* target, void* value);
 Manager* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_f9601594(Manager* manager, Pair* pair);
@@ -2799,7 +3518,7 @@ void TESObjectREFR_ForEachInventoryItem_AIProcessPriv_AddIfHelper(Holder* holder
     Owner* owner = holder->owner;
     if (owner) {
         LockHold hold(&owner->lock);
-        BSTArray_ForEach_AIProcessPriv_AddIfHelper(&owner->inner, value);
+        BSTArray_ForEach_AIProcessPriv(&owner->inner, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {

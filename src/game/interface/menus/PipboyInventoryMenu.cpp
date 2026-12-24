@@ -10,20 +10,20 @@
 #include <utility>
 
 // @f4 0x140b8d4f0
-namespace ns_lambda_3917b636_operator_call_PipboyInventoryMenu {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_PipboyInventoryMenu(unsigned int* apValue, void** appObject)
+bool PipboyInventoryMenu_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_PipboyInventoryMenu
+}   // namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call
 
 // @f4 0x140b8d540
-namespace ns_lambda_4b841932_operator_call_PipboyInventoryMenu {
+namespace ns_PipboyInventoryMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -35,24 +35,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_PipboyInventoryMenu(void* context, Entry** item)
+bool PipboyInventoryMenu_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_PipboyInventoryMenu
+}   // namespace ns_PipboyInventoryMenu_lambda_4b841932_operator_call
 
 // @f4 0x140b8d590
 namespace ns_PipboyInventoryMenu_ctor {
@@ -81,8 +81,8 @@ namespace ns_PipboyInventoryMenu_UpdateItem3D {
 
 struct PipboyObject;
 struct BSFixedString;
-struct BGSInventoryInterface_140b8e390;
-struct Inventory3DManager_140b8e390;
+struct LocalBGSInventoryInterface;
+struct LocalInventory3DManager;
 
 // scatter table lookup on the pipboy object
 extern "C" void* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(PipboyObject* owner, const uint64_t& key);
@@ -123,30 +123,30 @@ struct InterfaceOwner {
     uint8_t inventory3D[1];
 };
 
-struct PipboyInventoryMenu_140b8e390 {
+struct LocalPipboyInventoryMenu {
     uint8_t pad00[0x18];
     void PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex);
 };
 
 // BGSInventoryInterface::RequestInventoryItem
-extern "C" const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface_140b8e390* self, const uint32_t& handle);
+extern "C" const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(LocalBGSInventoryInterface* self, const uint32_t& handle);
 // PipboyInventoryMenu::LoadCurrentItem3D
-extern "C" void PipboyInventoryMenu_LoadCurrentItem3D(PipboyInventoryMenu_140b8e390* self, const PipboyObject* item);
+extern "C" void PipboyInventoryMenu_LoadCurrentItem3D(LocalPipboyInventoryMenu* self, const PipboyObject* item);
 // InterfaceStrings::QInventoryMenu
 extern "C" const BSFixedString& InterfaceStrings_QInventoryMenu();
 // Inventory3DManager::DisableRendering
-extern "C" void Inventory3DManager_DisableRendering(Inventory3DManager_140b8e390* self, const BSFixedString& reason);
+extern "C" void Inventory3DManager_DisableRendering(LocalInventory3DManager* self, const BSFixedString& reason);
 
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
-extern BGSInventoryInterface_140b8e390* BSTSingletonSDMBase_pinstanceS_49;
-extern InterfaceOwner* BSTSingletonSDMBase_pinstanceS_76;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern LocalBGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+extern InterfaceOwner* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern uint64_t PipboyInventoryData_HandleIDKeySC;
 
-void PipboyInventoryMenu_140b8e390::PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex)
+void LocalPipboyInventoryMenu::PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex)
 {
     PipboyObject* obj = 0;
     uint32_t index = 0;
-    PipboyDataManager* mgr = BSTSingletonSDMBase_pinstanceS_40;
+    PipboyDataManager* mgr = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
     for (Iter it(!mgr->inventoryObjects.size ? 0 : mgr->inventoryObjects.data); it != Iter(mgr->inventoryObjects.size, mgr->inventoryObjects.data); ++it) {
         if (index == aSelectedIndex) {
             obj = *it;
@@ -157,12 +157,12 @@ void PipboyInventoryMenu_140b8e390::PipboyInventoryMenu_UpdateItem3D(uint32_t aS
     const BGSInventoryItem* item = 0;
     if (obj) {
         uint32_t handle = *(uint32_t*)((uint8_t*)PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(obj, PipboyInventoryData_HandleIDKeySC) + 0x18);
-        item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, handle);
+        item = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, handle);
     }
     if (item && item->object->formType != 0x1d)
         PipboyInventoryMenu_LoadCurrentItem3D(this, obj);
     else {
-        Inventory3DManager_140b8e390* manager = (Inventory3DManager_140b8e390*)BSTSingletonSDMBase_pinstanceS_76->inventory3D;
+        LocalInventory3DManager* manager = (LocalInventory3DManager*)BSTSingletonSDMBase_pinstanceS_PipboyManager->inventory3D;
         Inventory3DManager_DisableRendering(manager, InterfaceStrings_QInventoryMenu());
     }
 }
@@ -170,7 +170,7 @@ void PipboyInventoryMenu_140b8e390::PipboyInventoryMenu_UpdateItem3D(uint32_t aS
 
 // @f4 0x140b8e470
 namespace ns_PipboyInventoryMenu_OnSelectItem {
-extern void* BSTSingletonSDMBase_pinstanceS_85;
+extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 uint32_t PipboyInventoryMenu_DoSelectItem();
 void PlayerControls_DoAction(void*, int, int);
@@ -179,7 +179,7 @@ void UIUtils_PlayPipboySound(const char*);
 void PipboyInventoryMenu_OnSelectItem()
 {
     if (PipboyInventoryMenu_DoSelectItem() != 0) {
-        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 132, 2);
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 132, 2);
         UIUtils_PlayPipboySound("UIPipBoyOKPress");
     }
 }
@@ -187,7 +187,7 @@ void PipboyInventoryMenu_OnSelectItem()
 
 // @f4 0x140b8e920
 namespace ns_PipboyInventoryMenu_OnNewTab {
-extern uint32_t CurrFilterIndex_2;
+extern uint32_t CurrFilterIndex;
 
 void PipboyInventoryMenu_UpdatePageFilter(void*);
 void PipboyInventoryMenu_UpdateStoredSelections(void*);
@@ -195,7 +195,7 @@ void PipboyInventoryMenu_SetItemSortingForTab(void*);
 
 void PipboyInventoryMenu_OnNewTab(void* object, uint32_t value)
 {
-    CurrFilterIndex_2 = value;
+    CurrFilterIndex = value;
     PipboyInventoryMenu_UpdatePageFilter(object);
     PipboyInventoryMenu_SetItemSortingForTab(object);
     PipboyInventoryMenu_UpdateStoredSelections(object);
@@ -213,7 +213,7 @@ struct EventHub
     uint8_t source[0x8];  // 0x40
 };
 
-extern EventHub* BSTSingletonSDMBase_pinstanceS_76;
+extern EventHub* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 EventSink* InterfaceStrings_QInventoryMenu();
 void Inventory3DManager_DisableRendering(void* source, EventSink* sink);
@@ -221,7 +221,7 @@ void Inventory3DManager_DisableRendering(void* source, EventSink* sink);
 // Registers the sink with the hub's event source.
 void PipboyInventoryMenu_DisableItem3D()
 {
-    EventHub* hub = BSTSingletonSDMBase_pinstanceS_76;
+    EventHub* hub = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     Inventory3DManager_DisableRendering(hub->source, InterfaceStrings_QInventoryMenu());
 }
 }   // namespace ns_PipboyInventoryMenu_DisableItem3D
@@ -230,12 +230,12 @@ void PipboyInventoryMenu_DisableItem3D()
 namespace ns_PipboyInventoryMenu_EnableItem3D {
 char* InterfaceStrings_QInventoryMenu();
 void Inventory3DManager_EnableRendering(char*, char*);
-extern char* BSTSingletonSDMBase_pinstanceS_76;
+extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PipboyInventoryMenu_EnableItem3D()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_76;
+    char* value1 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     char* result2 = InterfaceStrings_QInventoryMenu();
     Inventory3DManager_EnableRendering((value1 + 0x40), result2);
 }
@@ -261,19 +261,19 @@ int PipboyInventoryMenu_GetTabByFilter(void* self, uint32_t key)
 
 // @f4 0x140b8eb00
 namespace ns_PipboyInventoryMenu_ClearStoredSelections {
-extern uint64_t StoredSelections_3;
+extern uint64_t StoredSelections;
 extern uint64_t StoredSelections_2;
 extern uint64_t StoredSelections_4;
 extern uint32_t StoredSelections_6;
-extern uint32_t CurrFilterIndex_2;
+extern uint32_t CurrFilterIndex;
 
 void PipboyInventoryMenu_ClearStoredSelections()
 {
-    StoredSelections_3 = 0xffffffffffffffffull;
+    StoredSelections = 0xffffffffffffffffull;
     StoredSelections_2 = 0xffffffffffffffffull;
     StoredSelections_4 = 0xffffffffffffffffull;
     StoredSelections_6 = 0xffffffff;
-    CurrFilterIndex_2 = 0;
+    CurrFilterIndex = 0;
 }
 }   // namespace ns_PipboyInventoryMenu_ClearStoredSelections
 
@@ -384,13 +384,13 @@ namespace UIUtils {
 void PlayPipboySound(const char* eventName);
 }
 
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
-extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_121;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
+extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 extern const BSFixedString PipboyInventoryData_HandleIDKeySC;
 extern const BSFixedString PipboyInventoryData_StackIDKeySC;
 extern const BSFixedString PipboyInventoryData_FavoriteKeySC;
 
-void InventoryInterface_Handle_ctor_u_int(InventoryInterface::Handle* handle, const uint32_t& id);
+void InventoryInterface_Handle_ctor_uint(InventoryInterface::Handle* handle, const uint32_t& id);
 void InventoryInterface_Handle_dtor(InventoryInterface::Handle* handle);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -408,7 +408,7 @@ public:
 // src: PC_PDB_2019 0x140b8ef30
 void PipboyInventoryMenu::SetQuickkey(int aSelectedIndex, int aQuickkeyIndex)
 {
-    const auto& items = BSTSingletonSDMBase_pinstanceS_40->inventoryItems;
+    const auto& items = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->inventoryItems;
     int index = 0;
     for (auto entry = items.begin();
          entry != items.end();
@@ -450,10 +450,10 @@ void PipboyInventoryMenu::SetQuickkey(int aSelectedIndex, int aQuickkeyIndex)
             newQuickkey = quickkey->value == aQuickkeyIndex ? -2 : aQuickkeyIndex;
 
         InventoryInterface::Handle handle;
-        InventoryInterface_Handle_ctor_u_int(&handle, handleID);
-        BSTSingletonSDMBase_pinstanceS_121->SetQuickkeyItem(handle, stackArray, newQuickkey);
+        InventoryInterface_Handle_ctor_uint(&handle, handleID);
+        BSTSingletonSDMBase_pinstanceS_FavoritesManager->SetQuickkeyItem(handle, stackArray, newQuickkey);
         InventoryInterface_Handle_dtor(&handle);
-        BSTSingletonSDMBase_pinstanceS_121->QueueBufferedGeometry(aQuickkeyIndex);
+        BSTSingletonSDMBase_pinstanceS_FavoritesManager->QueueBufferedGeometry(aQuickkeyIndex);
         UIUtils::PlayPipboySound("UIPipBoyFavoriteMenuAssign");
 
         if (stackArray.data) {
@@ -472,7 +472,7 @@ namespace ns_PipboyInventoryMenu_ToggleComponentFavorite {
 char* TESForm_GetFormByNumericID();
 void FavoritesManager_ToggleComponentFavorite(char*, char*);
 void UIUtils_PlayPipboySound(const char*);
-extern char* BSTSingletonSDMBase_pinstanceS_121;
+extern char* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PipboyInventoryMenu_ToggleComponentFavorite()
@@ -481,7 +481,7 @@ void PipboyInventoryMenu_ToggleComponentFavorite()
     if (result1 != 0) {
         uint8_t value2 = *reinterpret_cast<uint8_t*>((result1 + 0x1A));
         if (value2 == 8) {
-            char* value3 = BSTSingletonSDMBase_pinstanceS_121;
+            char* value3 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
             FavoritesManager_ToggleComponentFavorite(value3, result1);
             UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuAssign");
         }
@@ -556,7 +556,7 @@ void PipboyInventoryMenu::UpdateConditionalDataEntry(const PipboyObject* apDataS
 
 // @f4 0x140b8f520
 namespace ns_PipboyInventoryMenu_SortItems {
-extern "C" char* BSTSingletonSDMBase_pinstanceS_40;
+extern "C" char* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern "C" char lambda_1472f570_operator_call_helper[];
 
 extern "C" int PipboyInventoryData_QCurrentSort(char* ctx);
@@ -564,13 +564,13 @@ extern "C" void PipboyInventoryData_SortItems(char* ctx, int index);
 
 void PipboyInventoryMenu_SortItems(uint32_t arg)
 {
-    int result = PipboyInventoryData_QCurrentSort(BSTSingletonSDMBase_pinstanceS_40 + 0x358);
+    int result = PipboyInventoryData_QCurrentSort(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     uint32_t bits = *(uint32_t*)(lambda_1472f570_operator_call_helper + (size_t)arg * 4 + 0x2d22928);
     int index = result;
     do {
         index = (index < 6) ? index + 1 : 0;
     } while ((bits & (1u << index)) == 0);
-    PipboyInventoryData_SortItems(BSTSingletonSDMBase_pinstanceS_40 + 0x358, index);
+    PipboyInventoryData_SortItems(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358, index);
     *(uint32_t*)(lambda_1472f570_operator_call_helper + (size_t)arg * 4 + 0x5a68080) = (uint32_t)index;
 }
 }   // namespace ns_PipboyInventoryMenu_SortItems
@@ -634,7 +634,7 @@ struct PipValue {
 struct PipCollection;
 struct PipObject;
 struct HashEntry { FixedString key; PipValue* value; HashEntry* next; };
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, const char*, unsigned);
+void BSCRC32_GenerateCRC_uint64(uint32_t*, const char*, unsigned);
 struct PipObject {
     PipValue base;
     uint32_t freeCount, capacity;
@@ -645,7 +645,7 @@ struct PipObject {
 
     HashEntry* Find(const FixedString& key) const {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.text, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key.text, 0);
         HashEntry* found = 0;
         if (entries) {
             HashEntry* entry = entries + (hash & (capacity - 1));
@@ -683,8 +683,8 @@ PipCollection* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipObject*, Fixe
 unsigned PipboyArray_GetSize(PipCollection*);
 void PipboySubMenu_UpdateCSStringDataEntry(PipObject*, FixedString*, FixedString*, MovieValue*);
 void PipboySubMenu_UpdateCSStringDataEntryIfPresent(PipObject*, FixedString*, FixedString*, MovieValue*);
-FixedString* BSFixedStringCS_ctor_BSFixedString(FixedString*, const FixedString*);
-FixedString* BSFixedStringCS_ctor_BSFixedString_2(FixedString*, const FixedString*);
+FixedString* BSFixedStringCS_ctor_2(FixedString*, const FixedString*);
+FixedString* BSFixedStringCS_ctor_3(FixedString*, const FixedString*);
 void BSFixedStringCS_dtor(FixedString*);
 extern FixedString PipboyInventoryMenu_ScaleformTextKeySC;
 extern FixedString PipboyInventoryMenu_ScaleformCountKeySC;
@@ -750,8 +750,8 @@ void PipboyInventoryMenu_PopulateItemcard(ItemView* view, PipObject* info, Movie
                 Scaleform_GFx_Movie_CreateObject(movie, &item, 0, 0, 0);
                 {
                     FixedString label, copy;
-                    BSFixedStringCS_ctor_BSFixedString(&label, &record->Get(PipboyInventoryData_TextKeySC)->data.string);
-                    const char* text = BSFixedStringCS_QString(BSFixedStringCS_ctor_BSFixedString_2(&copy, &label));
+                    BSFixedStringCS_ctor_2(&label, &record->Get(PipboyInventoryData_TextKeySC)->data.string);
+                    const char* text = BSFixedStringCS_QString(BSFixedStringCS_ctor_3(&copy, &label));
                     MovieValue labelValue(text);
                     item.Set(PipboyInventoryMenu_ScaleformTextKeySC, labelValue);
                     labelValue.Release();
@@ -822,20 +822,20 @@ enum MEM_CONTEXT
     MEM_CONTEXT_PIPBOY = 0x42
 };
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 // src: PC_PDB_2019 constructor and the thread memory context it preserves
 class AutoMemContext
 {
 public:
-    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS_2)
+    explicit AutoMemContext(MEM_CONTEXT context) : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
 
     ~AutoMemContext()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 
 private:
@@ -993,7 +993,7 @@ public:
     InventoryObjectArray sortedItems;
 };
 
-extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_40;
+extern PipboyDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern uint64_t PipboyInventoryData_HandleIDKeySC;
 extern uint64_t PipboyInventoryData_StackIDKeySC;
 
@@ -1001,7 +1001,7 @@ extern uint64_t PipboyInventoryData_StackIDKeySC;
 int PipboyInventoryMenu::DoSelectItem(int aiSelectedIndex)
 {
     AutoMemContext memoryContext(MEM_CONTEXT_PIPBOY);
-    const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_40->sortedItems.At(aiSelectedIndex);
+    const PipboyObject* item = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->sortedItems.At(aiSelectedIndex);
 
     unsigned int itemId = item->GetMember<PipboyPrimitiveValue<unsigned int> >(PipboyInventoryData_HandleIDKeySC)->value;
     const PipboyArray* stacks = item->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
@@ -1017,7 +1017,7 @@ namespace ns_PipboyInventoryMenu_PlayHolotape {
 struct GlobalState;
 
 extern void* pPlayer_2;
-extern GlobalState* BSTSingletonSDMBase_pinstanceS_76;
+extern GlobalState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 bool PlayerCharacter_IsHolotapePlaying(void* manager, int arg);
 void PlayerCharacter_PauseHolotape(void* manager, int arg);
@@ -1046,7 +1046,7 @@ void PipboyInventoryMenu_PlayHolotape(void* object)
             ((Manager*)pPlayer_2)->current = 0;
             return;
         }
-        PipboyManager_PlayPipboyLoadHolotapeAnim(BSTSingletonSDMBase_pinstanceS_76, object, true);
+        PipboyManager_PlayPipboyLoadHolotapeAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, object, true);
         return;
     }
 
@@ -1054,7 +1054,7 @@ void PipboyInventoryMenu_PlayHolotape(void* object)
         PlayerCharacter_PlayHoloTapeSound(manager, 0);
         PlayerCharacter_StopHolotape(pPlayer_2, 0);
     }
-    PipboyManager_PlayPipboyLoadHolotapeAnim(BSTSingletonSDMBase_pinstanceS_76, object, false);
+    PipboyManager_PlayPipboyLoadHolotapeAnim(BSTSingletonSDMBase_pinstanceS_PipboyManager, object, false);
     ((Manager*)pPlayer_2)->current = object;
 }
 }   // namespace ns_PipboyInventoryMenu_PlayHolotape
@@ -1083,7 +1083,7 @@ public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned&) const;
 };
 extern "C" BSFixedString PipboyInventoryData_HandleIDKeySC;
-extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
+extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 class PipboyInventoryMenu {
     bool ShouldLoadItem3D(const PipboyObject* item);
 };
@@ -1093,7 +1093,7 @@ bool PipboyInventoryMenu::ShouldLoadItem3D(const PipboyObject* item)
 {
     if (item) {
         const unsigned handle = item->GetPrimitiveMember<unsigned>(PipboyInventoryData_HandleIDKeySC)->GetValue();
-        const BGSInventoryItem* entry = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(handle);
+        const BGSInventoryItem* entry = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handle);
         return entry && entry->object->FormType() != 0x1d;
     }
     return false;
@@ -1235,8 +1235,8 @@ namespace InterfaceStrings {
 const BSFixedString& QInventoryMenu();
 }
 
-extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;
-extern "C" PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+extern "C" PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern "C" const BSFixedString PipboyInventoryData_HandleIDKeySC;
 extern "C" const BSFixedString PipboyInventoryData_StackIDKeySC;
 extern "C" const BSFixedString PipboyInventoryData_CountKeySC;
@@ -1250,52 +1250,52 @@ void PipboyInventoryMenu::LoadCurrentItem3D(const PipboyObject* apItemDataEntry)
     const unsigned int handleID = apItemDataEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
     const PipboyArray* stacks = apItemDataEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
     const unsigned int stackIndex = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(handleID);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handleID);
     const PipboyPrimitiveValue<unsigned int>* count = apItemDataEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_CountKeySC);
     if (item && item->GetExtraDataAt(stackIndex)) {
-        BSTSingletonSDMBase_pinstanceS_76->Inventory3D.StoreModelXRotation();
-        PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_76;
+        BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D.StoreModelXRotation();
+        PipboyManager* manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         manager->Inventory3D.EnableRendering(InterfaceStrings::QInventoryMenu());
         const unsigned int itemCount = count->Value;
         TESForm* form = item->pObject;
-        manager = BSTSingletonSDMBase_pinstanceS_76;
+        manager = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         const ExtraDataList* extra = item->GetExtraDataAt(stackIndex);
         manager->Inventory3D.LoadInventoryItem(form, extra, itemCount);
     } else {
-        Inventory3DManager& preview = BSTSingletonSDMBase_pinstanceS_76->Inventory3D;
+        Inventory3DManager& preview = BSTSingletonSDMBase_pinstanceS_PipboyManager->Inventory3D;
         preview.DisableRendering(InterfaceStrings::QInventoryMenu());
     }
 }
 }   // namespace ns_PipboyInventoryMenu_LoadCurrentItem3D
 
 // @f4 0x140b90ea0
-namespace ns_lambda_94c163ea_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_94c163ea_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_94c163ea_operator_call(Target** slot)
+int PipboyInventoryMenu_lambda_94c163ea_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_94c163ea_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_94c163ea_operator_call
 
 // @f4 0x140b90ed0
-namespace ns_lambda_566e73e7_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_566e73e7_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_566e73e7_operator_call(Target** slot)
+int PipboyInventoryMenu_lambda_566e73e7_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_566e73e7_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_566e73e7_operator_call
 
 // @f4 0x140b90f10
-namespace ns_lambda_c6399665_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_c6399665_operator_call {
 struct FixedString
 {
     const char* data;
@@ -1367,12 +1367,12 @@ struct ArgumentTable
     ArgumentEntry* FindEntry(const char* key, uint32_t hash) const;
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, bool ignoreCase);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, bool ignoreCase);
 
 inline ArgumentValue* ArgumentTable::Find(const char* const& key, uint32_t& hash) const
 {
     ArgumentValue* result=0;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash,key,false);
+    BSCRC32_GenerateCRC_uint64(&hash,key,false);
     ArgumentEntry* entry=FindEntry(key,hash);
     if(entry) result=entry->value;
     return result;
@@ -1415,7 +1415,7 @@ struct BindingRequest
     int* insertIndex;
     MovieValue* items;
 
-    uint32_t lambda_c6399665_operator_call(ArgumentTable* arguments);
+    uint32_t PipboyInventoryMenu_lambda_c6399665_operator_call(ArgumentTable* arguments);
 };
 
 extern FixedString PipboyInventoryData_FavoriteKeySC;
@@ -1435,8 +1435,8 @@ extern FixedString PipboyInventoryMenu_ScaleformAmmoCountKeySC;
 
 void Scaleform_GFx_Movie_CreateObject(Movie* movie, MovieValue* result, const char* className,
                    const MovieValue* arguments, uint32_t argumentCount);
-FixedString* BSFixedStringCS_ctor_BSFixedString(FixedString* destination, const FixedString* source);
-FixedString* BSFixedStringCS_ctor_BSFixedString_2(FixedString* destination, FixedString* source);
+FixedString* BSFixedStringCS_ctor_2(FixedString* destination, const FixedString* source);
+FixedString* BSFixedStringCS_ctor_3(FixedString* destination, FixedString* source);
 void BSFixedStringCS_dtor(FixedString* string);
 const char* BSFixedStringCS_QString(const FixedString* string);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface* objectInterface, void* object, const char* name,
@@ -1480,7 +1480,7 @@ extern FixedString PipboyInventoryMenu_ScaleformTaggedForSearchKeySC;
 extern FixedString PipboyInventoryMenu_ScaleformNodeIDKeySC;
 extern FixedString PipboyInventoryMenu_ScaleformFavoriteKeySC;
 
-uint32_t BindingRequest::lambda_c6399665_operator_call(ArgumentTable* arguments)
+uint32_t BindingRequest::PipboyInventoryMenu_lambda_c6399665_operator_call(ArgumentTable* arguments)
 {
     MovieValue value;
     MovieValue item;
@@ -1555,8 +1555,8 @@ uint32_t BindingRequest::lambda_c6399665_operator_call(ArgumentTable* arguments)
         ArgumentValue* nameArgument = arguments->Find(PipboyInventoryData_TextKeySC.data, hash);
         FixedString nameCopy;
         FixedString name;
-        BSFixedStringCS_ctor_BSFixedString(&nameCopy, &nameArgument->data.string);
-        FixedString* nameSource = BSFixedStringCS_ctor_BSFixedString_2(&name, &nameCopy);
+        BSFixedStringCS_ctor_2(&nameCopy, &nameArgument->data.string);
+        FixedString* nameSource = BSFixedStringCS_ctor_3(&name, &nameCopy);
         MovieValue nameValue;
         {
             const char* text = BSFixedStringCS_QString(nameSource);
@@ -1603,8 +1603,8 @@ uint32_t BindingRequest::lambda_c6399665_operator_call(ArgumentTable* arguments)
                 ArgumentValue* nameArgument = arguments->Find(PipboyInventoryData_TextKeySC.data, hash);
                 FixedString nameCopy;
                 FixedString name;
-                BSFixedStringCS_ctor_BSFixedString(&nameCopy, &nameArgument->data.string);
-                FixedString* nameSource = BSFixedStringCS_ctor_BSFixedString_2(&name, &nameCopy);
+                BSFixedStringCS_ctor_2(&nameCopy, &nameArgument->data.string);
+                FixedString* nameSource = BSFixedStringCS_ctor_3(&name, &nameCopy);
 
                 {
                     const char* text = BSFixedStringCS_QString(nameSource);
@@ -1725,28 +1725,28 @@ uint32_t BindingRequest::lambda_c6399665_operator_call(ArgumentTable* arguments)
     ReleaseManaged(item);
     return 1;
 }
-}   // namespace ns_lambda_c6399665_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_c6399665_operator_call
 
 // @f4 0x140b91e50
-namespace ns_lambda_c9117b68_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_c9117b68_operator_call {
 struct Target;
 void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_c9117b68_operator_call(Target** slot)
+int PipboyInventoryMenu_lambda_c9117b68_operator_call(Target** slot)
 {
     BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_c9117b68_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_c9117b68_operator_call
 
 // @f4 0x140b91e80
-namespace ns_lambda_7b706946_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_7b706946_operator_call {
 struct ResourceEntry;
 
 struct ResourceQueue
 {
-    void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(ResourceEntry* entry, uint32_t priority);
+    void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(ResourceEntry* entry, uint32_t priority);
 };
 
 struct ResourceManager
@@ -1758,26 +1758,26 @@ struct ResourceManager
     }
 };
 
-extern ResourceManager* BSTSingletonSDMBase_pinstanceS;
+extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 struct PriorityVisitor
 {
     uint32_t priority;
 
-    bool lambda_7b706946_operator_call(ResourceEntry* const& reference);
+    bool PipboyInventoryMenu_lambda_7b706946_operator_call(ResourceEntry* const& reference);
 };
 
-bool PriorityVisitor::lambda_7b706946_operator_call(ResourceEntry* const& reference)
+bool PriorityVisitor::PipboyInventoryMenu_lambda_7b706946_operator_call(ResourceEntry* const& reference)
 {
     ResourceEntry* entry = reference;
     if (entry)
-        BSTSingletonSDMBase_pinstanceS->PriorityQueue()->BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(entry, priority);
+        BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->PriorityQueue()->BSResource_Streamer_RescheduleEntry_BSAnimationDBData(entry, priority);
     return false;
 }
-}   // namespace ns_lambda_7b706946_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_7b706946_operator_call
 
 // @f4 0x140b91f00
-namespace ns_lambda_d59a570e_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_d59a570e_operator_call {
 // Object whose first word keys the handle it owns.
 struct HandleOwner
 {
@@ -1788,63 +1788,63 @@ struct HandleOwner
 struct HandleEntry;
 
 // The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* table, void* entry, uint32_t key);
 
 // Drops the handle held through the pointer to pointer when it is set.
-bool lambda_d59a570e_operator_call(HandleOwner* owner, void** handle)
+bool PipboyInventoryMenu_lambda_d59a570e_operator_call(HandleOwner* owner, void** handle)
 {
     void* entry = *handle;
     if (entry)
     {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+        BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, entry, owner->key);
     }
     return false;
 }
-}   // namespace ns_lambda_d59a570e_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_d59a570e_operator_call
 
 // @f4 0x140b91f80
-namespace ns_lambda_d30fe839_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyInventoryMenu_lambda_d30fe839_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_d30fe839_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyInventoryMenu_lambda_d30fe839_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_d30fe839_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_d30fe839_operator_call
 
 // @f4 0x140b92000
-namespace ns_lambda_ce097a8a_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
-void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyInventoryMenu_lambda_ce097a8a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ce097a8a_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyInventoryMenu_lambda_ce097a8a_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ce097a8a_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_ce097a8a_operator_call
 
 // @f4 0x140b92080
-namespace ns_lambda_6187567d_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_PipboyInventoryMenu_lambda_6187567d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_6187567d_operator_call(unsigned int* apValue, void** appObject)
+bool PipboyInventoryMenu_lambda_6187567d_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_6187567d_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_6187567d_operator_call
 
 // @f4 0x140b92110
-namespace ns_lambda_f7036093_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_f7036093_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -1856,27 +1856,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_f7036093_operator_call(void* context, Entry** item)
+bool PipboyInventoryMenu_lambda_f7036093_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_f7036093_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_f7036093_operator_call
 
 // @f4 0x140b92160
-namespace ns_lambda_f7036093_helper_func_cdecl {
+namespace ns_PipboyInventoryMenu_lambda_f7036093_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1884,26 +1884,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_f7036093_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyInventoryMenu_lambda_f7036093_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_f7036093_helper_func_cdecl
+}   // namespace ns_PipboyInventoryMenu_lambda_f7036093_helper_func_cdecl
 
 // @f4 0x140b921c0
-namespace ns_lambda_c04efd60_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_c04efd60_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1911,26 +1911,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c04efd60_operator_call(void* context, ManagedObject* const& object)
+bool PipboyInventoryMenu_lambda_c04efd60_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c04efd60_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_c04efd60_operator_call
 
 // @f4 0x140b92210
-namespace ns_lambda_c04efd60_helper_func_cdecl {
+namespace ns_PipboyInventoryMenu_lambda_c04efd60_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -1938,113 +1938,113 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_c04efd60_helper_func_cdecl(ManagedObject* const& object)
+bool PipboyInventoryMenu_lambda_c04efd60_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_c04efd60_helper_func_cdecl
+}   // namespace ns_PipboyInventoryMenu_lambda_c04efd60_helper_func_cdecl
 
 // @f4 0x140b92270
-namespace ns_lambda_11760930_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_11760930_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_11760930_operator_call(void*, void** handle)
+bool PipboyInventoryMenu_lambda_11760930_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_11760930_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_11760930_operator_call
 
 // @f4 0x140b92290
-namespace ns_lambda_11760930_helper_func_cdecl {
+namespace ns_PipboyInventoryMenu_lambda_11760930_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_11760930_helper_func_cdecl(EventSink* sink)
+bool PipboyInventoryMenu_lambda_11760930_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_11760930_helper_func_cdecl
+}   // namespace ns_PipboyInventoryMenu_lambda_11760930_helper_func_cdecl
 
 // @f4 0x140b922c0
-namespace ns_lambda_2d7a78de_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_2d7a78de_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2d7a78de_operator_call(void*, void** handle)
+bool PipboyInventoryMenu_lambda_2d7a78de_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2d7a78de_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_2d7a78de_operator_call
 
 // @f4 0x140b922e0
-namespace ns_lambda_2d7a78de_helper_func_cdecl {
+namespace ns_PipboyInventoryMenu_lambda_2d7a78de_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_2d7a78de_helper_func_cdecl(EventSink* sink)
+bool PipboyInventoryMenu_lambda_2d7a78de_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_2d7a78de_helper_func_cdecl
+}   // namespace ns_PipboyInventoryMenu_lambda_2d7a78de_helper_func_cdecl
 
 // @f4 0x140b92330
-namespace ns_lambda_6ed4ea95_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_6ed4ea95_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_6ed4ea95_operator_call(void*, void** handle)
+bool PipboyInventoryMenu_lambda_6ed4ea95_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_6ed4ea95_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_6ed4ea95_operator_call
 
 // @f4 0x140b92350
-namespace ns_lambda_6ed4ea95_helper_func_cdecl {
+namespace ns_PipboyInventoryMenu_lambda_6ed4ea95_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_6ed4ea95_helper_func_cdecl(EventSink* sink)
+bool PipboyInventoryMenu_lambda_6ed4ea95_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, sink);
     return true;
 }
-}   // namespace ns_lambda_6ed4ea95_helper_func_cdecl
+}   // namespace ns_PipboyInventoryMenu_lambda_6ed4ea95_helper_func_cdecl
 
 // @f4 0x140b923c0
-namespace ns_lambda_28d687ca_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_28d687ca_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2062,28 +2062,28 @@ struct TypeMatcher {
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_28d687ca_operator_call(TypeMatcher* matcher, Form** slot)
+int PipboyInventoryMenu_lambda_28d687ca_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_28d687ca_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_28d687ca_operator_call
 
 // @f4 0x140b92400
-namespace ns_lambda_04407c21_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_04407c21_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_04407c21_operator_call(void* apArg1)
+int PipboyInventoryMenu_lambda_04407c21_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_04407c21_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_04407c21_operator_call
 
 // @f4 0x140b92460
-namespace ns_lambda_47259300_operator_call {
+namespace ns_PipboyInventoryMenu_lambda_47259300_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -2101,13 +2101,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_47259300_operator_call(TypeMatcher* matcher, Form** slot)
+int PipboyInventoryMenu_lambda_47259300_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_47259300_operator_call
+}   // namespace ns_PipboyInventoryMenu_lambda_47259300_operator_call
 
 // @f4 0x140b92490
 namespace ns_PipboyArray_CopyPrimitivesTo_unsigned_int {
@@ -2158,7 +2158,7 @@ class Item;
 class ItemVisitor
 {
 public:
-    uint32_t lambda_c6399665_operator_call(Item* item);
+    uint32_t PipboyInventoryMenu_lambda_c6399665_operator_call(Item* item);
 };
 
 class Visitor
@@ -2185,7 +2185,7 @@ uint32_t ItemArray::BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_a
     for (Item** element = begin; element != end; ++element)
     {
         Item* item = *element;
-        result = visitor->callback->lambda_c6399665_operator_call(item);
+        result = visitor->callback->PipboyInventoryMenu_lambda_c6399665_operator_call(item);
         if (result != 1)
             break;
     }
@@ -2315,7 +2315,7 @@ class Item;
 class ItemVisitor
 {
 public:
-    uint32_t lambda_c6399665_operator_call(Item* item);
+    uint32_t PipboyInventoryMenu_lambda_c6399665_operator_call(Item* item);
 };
 
 class ItemArray
@@ -2335,7 +2335,7 @@ void ItemArray::PipboyInventoryData_ForEachItem_lambda_c6399665(ItemVisitor* vis
     Item** end = count == 0 ? 0 : items + count;
     for (Item** element = begin; element != end; ++element)
     {
-        uint32_t result = visitor->lambda_c6399665_operator_call(*element);
+        uint32_t result = visitor->PipboyInventoryMenu_lambda_c6399665_operator_call(*element);
         if (result != 1)
             break;
     }
@@ -2344,7 +2344,7 @@ void ItemArray::PipboyInventoryData_ForEachItem_lambda_c6399665(ItemVisitor* vis
 
 // @f4 0x140b926e0
 namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryMenu {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -2359,7 +2359,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -2392,7 +2392,7 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& key)
 
 // @f4 0x140b92770
 namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
 
@@ -2407,7 +2407,7 @@ struct ScatterTable {
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
         if (entries) {
             ScatterEntry* e = &entries[hash & (capacity - 1)];
@@ -2513,8 +2513,8 @@ struct MovieValue {
 };
 
 Source* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(void* context, void* key);
-void BSFixedStringCS_ctor_BSFixedString(String* destination, const String* source);
-String* BSFixedStringCS_ctor_BSFixedString_2(String* destination, const String* source);
+void BSFixedStringCS_ctor_2(String* destination, const String* source);
+String* BSFixedStringCS_ctor_3(String* destination, const String* source);
 const char* BSFixedStringCS_QString(const String* value);
 void BSFixedStringCS_dtor(String* value);
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
@@ -2525,10 +2525,10 @@ void PipboySubMenu_UpdateCSStringDataEntry(void* context, void* key, const Strin
     Source* source = PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyLogMenu(context, key);
 
     String first;
-    BSFixedStringCS_ctor_BSFixedString(&first, &source->field18);
+    BSFixedStringCS_ctor_2(&first, &source->field18);
 
     String second;
-    String* constructed = BSFixedStringCS_ctor_BSFixedString_2(&second, &first);
+    String* constructed = BSFixedStringCS_ctor_3(&second, &first);
     const char* valueString = BSFixedStringCS_QString(constructed);
 
     MovieValue value;
@@ -2724,67 +2724,67 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyInventoryMenu
 
 // @f4 0x142a87870
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu
 
 // @f4 0x142a87880
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu
 
 // @f4 0x142a87890
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu
 
 // @f4 0x142a878a0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4 {
-extern char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu {
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu;
 void atexit_atonexit(void *object);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4); }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu() { atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu); }
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu
 
 // @f4 0x142a878b0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu
 
 // @f4 0x142a878c0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu
 
 // @f4 0x142a878d0
 namespace ns_init_PipboyInventoryMenu_ScaleformAmmoCountKeySC {
@@ -3551,11 +3551,11 @@ void init_DEG_1_PipboyInventoryMenu()
 // @f4 0x142a881b0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryMenu {
 extern unsigned char EmptyIdentifierSC_PipboyInventoryMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyInventoryMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyInventoryMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyInventoryMenu
 
@@ -3679,58 +3679,58 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu
 
 // @f4 0x142bced70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyInventoryMenu
 
 // @f4 0x142bced80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyInventoryMenu
 
 // @f4 0x142bced90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyInventoryMenu
 
 // @f4 0x142bceda0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PipboyInventoryMenu
 
 // @f4 0x142bcedb0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyInventoryMenu
 
 // @f4 0x142bcedc0
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyInventoryMenu_6
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyInventoryMenu
 
 // @f4 0x142bcedd0
 namespace ns_atexit_PipboyInventoryMenu_ScaleformAmmoCountKeySC {

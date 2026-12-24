@@ -9,27 +9,27 @@
 #include "MemoryManager.h"
 
 // @f4 0x140a36c20
-namespace ns_lambda_3917b636_operator_call_HUDFloatingQuestMarkers {
+namespace ns_HUDFloatingQuestMarkers_lambda_3917b636_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_3917b636_operator_call_HUDFloatingQuestMarkers(uint32_t* key, uint64_t* value) {
+bool HUDFloatingQuestMarkers_lambda_3917b636_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_NiNode(&BSTSingletonSDMBase_pinstanceS_BSModelDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_HUDFloatingQuestMarkers
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_3917b636_operator_call
 
 // @f4 0x140a36c70
-namespace ns_lambda_4b841932_operator_call_HUDFloatingQuestMarkers {
+namespace ns_HUDFloatingQuestMarkers_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -41,24 +41,24 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_4b841932_operator_call_HUDFloatingQuestMarkers(void* context, Entry** item)
+bool HUDFloatingQuestMarkers_lambda_4b841932_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_HUDFloatingQuestMarkers
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_4b841932_operator_call
 
 // @f4 0x140a36cc0
 namespace ns_HUDFloatingQuestMarkers_ctor {
@@ -86,8 +86,8 @@ struct Object
 };
 
 extern unsigned char bShowFloatingQuestMarkers_uValue_str;
-extern void* HUDFloatingQuestMarkers_vftable[];
-extern void* HUDFloatingQuestMarkers_vftable_2[];
+extern void* HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject[];
+extern void* HUDFloatingQuestMarkers_vftable_BSTEventSink[];
 unsigned __int64 nsHUDModes_QFQMModesA();
 void HUDComponentBase_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64);
 void BSTArrayHeapAllocator_ctor(void*);
@@ -99,8 +99,8 @@ Object* HUDFloatingQuestMarkers_ctor(Object* apThis, unsigned __int64 auiArg1, u
 	unsigned __int64 r0 = nsHUDModes_QFQMModesA();
 	unsigned __int64 v0 = r0;
 	HUDComponentBase_ctor(apThis, auiArg1, auiArg2, v0);
-	apThis->pVtable = HUDFloatingQuestMarkers_vftable;
-	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_2;
+	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
+	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->kf8);
 	BSTArrayBase_ctor(&apThis->k108);
 	apThis->u110 = (unsigned char)bShowFloatingQuestMarkers_uValue_str;
@@ -353,20 +353,20 @@ struct Object
 	unsigned char uf0;
 };
 
-extern void* HUDFloatingQuestMarkers_QuestMarker_vftable[];
-extern void* HUDFloatingQuestMarkers_QuestMarker_vftable_2[];
-void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit();
+extern void* HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject[];
+extern void* HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink[];
+void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
 void HUDMarkerData_ctor(void*);
-void BSFixedStringCS_ctor_void(void*);
+void BSFixedStringCS_ctor(void*);
 void BSGFxShaderFXTarget_SetToHUDColor(Object*, unsigned int);
 
 Object* HUDFloatingQuestMarkers_QuestMarker_ctor(Object* apThis)
 {
-	BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit();
-	apThis->pVtable = HUDFloatingQuestMarkers_QuestMarker_vftable;
-	apThis->pVtable50 = HUDFloatingQuestMarkers_QuestMarker_vftable_2;
+	BSGFxShaderFXTarget_ctor_BSGFxDisplayObject();
+	apThis->pVtable = HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject;
+	apThis->pVtable50 = HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink;
 	HUDMarkerData_ctor(&apThis->kb0);
-	BSFixedStringCS_ctor_void(&apThis->ke8);
+	BSFixedStringCS_ctor(&apThis->ke8);
 	apThis->uf0 = 0;
 	BSGFxShaderFXTarget_SetToHUDColor(apThis, 0);
 	return apThis;
@@ -383,7 +383,7 @@ struct DisplayObjectView {
 void BSGFxDisplayObjectScopedUpdate_ctor(DisplayObjectView* view, void* member);  // builds the view
 void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);                // destroys it
 
-void BSGFxDisplayObjectScopedUpdate_SetAlpha_float(DisplayObjectView* view, float alpha);  // sets its alpha
+void BSGFxDisplayObjectScopedUpdate_SetAlpha(DisplayObjectView* view, float alpha);  // sets its alpha
 
 // src: reasoned name. A display object with a fade counter at +0xd4.
 struct FadedDisplay {
@@ -397,53 +397,53 @@ void HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid(FadedDispla
     display->fadeTicks = 0;
     DisplayObjectView view;
     BSGFxDisplayObjectScopedUpdate_ctor(&view, display);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha_float(&view, 0.0f);
+    BSGFxDisplayObjectScopedUpdate_SetAlpha(&view, 0.0f);
     BSGFxDisplayObjectScopedUpdate_dtor(&view);
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid
 
 // @f4 0x140a375a0
-namespace ns_lambda_cc8ffeeb_operator_call {
+namespace ns_HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_cc8ffeeb_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_cc8ffeeb_operator_call
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_cc8ffeeb_operator_call
 
 // @f4 0x140a37620
-namespace ns_lambda_b0fa6e12_operator_call {
+namespace ns_HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call {
 // Stand-in for the object the global points to: only the subobject at 0x200 is used here.
 struct OwnerStandIn {
     char field_0000[0x200];
     char field_0200;
 };
 
-extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* queue, uint64_t value, uint32_t key);
 
 // Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_b0fa6e12_operator_call(uint32_t* key, uint64_t* value) {
+bool HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call(uint32_t* key, uint64_t* value) {
     if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(&BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->field_0200, *value, *key);
     }
     return false;
 }
-}   // namespace ns_lambda_b0fa6e12_operator_call
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_b0fa6e12_operator_call
 
 // @f4 0x140a376b0
-namespace ns_lambda_fe708001_operator_call {
+namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -451,26 +451,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fe708001_operator_call(void* context, ManagedObject* const& object)
+bool HUDFloatingQuestMarkers_lambda_fe708001_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fe708001_operator_call
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_operator_call
 
 // @f4 0x140a37700
-namespace ns_lambda_fe708001_helper_func_cdecl {
+namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -478,51 +478,51 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_fe708001_helper_func_cdecl(ManagedObject* const& object)
+bool HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_fe708001_helper_func_cdecl
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_fe708001_helper_func_cdecl
 
 // @f4 0x140a37780
-namespace ns_lambda_ffe156b6_operator_call {
+namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_ffe156b6_operator_call(void*, void** handle)
+bool HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_ffe156b6_operator_call
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_operator_call
 
 // @f4 0x140a377a0
-namespace ns_lambda_ffe156b6_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
 
 // Hands the object to the global manager and reports success.
-bool lambda_ffe156b6_helper_func_cdecl(void* object) {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+bool HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, object);
     return true;
 }
-}   // namespace ns_lambda_ffe156b6_helper_func_cdecl
+}   // namespace ns_HUDFloatingQuestMarkers_lambda_ffe156b6_helper_func_cdecl
 
 // @f4 0x140a377d0
-namespace ns_BSTArray_Add_HUDFloatingQuestMarkers {
+namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker {
 // An array of pointers grown on demand: the element count lives in its base.
 class PointerArray : public BSTArrayHeapAllocator
 {
@@ -531,7 +531,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t BSTArray_Add_HUDFloatingQuestMarkers(PointerArray* array, void* value)
+uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(PointerArray* array, void* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -540,10 +540,10 @@ uint32_t BSTArray_Add_HUDFloatingQuestMarkers(PointerArray* array, void* value)
         new (static_cast<void**>(array->data) + index) void*(value);
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDFloatingQuestMarkers
+}   // namespace ns_BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker
 
 // @f4 0x140a37830
-namespace ns_BSTArray_Add_HUDFloatingQuestMarkers_2 {
+namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
 struct ArrayEntry;
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
@@ -568,10 +568,10 @@ struct EntryArray
     uint32_t allocatorFlags;
     ArrayCount count;
 
-    uint32_t BSTArray_Add_HUDFloatingQuestMarkers_2(ArrayEntry* entry);
+    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry);
 };
 
-uint32_t EntryArray::BSTArray_Add_HUDFloatingQuestMarkers_2(ArrayEntry* entry)
+uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
     uint32_t index = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
@@ -583,7 +583,7 @@ uint32_t EntryArray::BSTArray_Add_HUDFloatingQuestMarkers_2(ArrayEntry* entry)
     }
     return index;
 }
-}   // namespace ns_BSTArray_Add_HUDFloatingQuestMarkers_2
+}   // namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 
 // @f4 0x140a37890
 namespace ns_BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers {
@@ -591,15 +591,15 @@ namespace ns_BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers {
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;            // MemoryManager init fence
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];         // MemoryManager instance
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];   // allocator functor vtable
-extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable[];   // QuestMarker display-object vtable
-extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_2[];   // QuestMarker event-sink vtable
+extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject[];   // QuestMarker display-object vtable
+extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink[];   // QuestMarker event-sink vtable
 
 // Callees.  src: PDB 1.10.155
 void MemoryManager_UpdateInitState(unsigned char* instance, unsigned int* pFence);            // MemoryManager::UpdateInitState
 void* MemoryManager_Allocate(unsigned char* instance, uint32_t size, uint32_t align, bool zeroed);  // MemoryManager::Allocate
-void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit(void* object, void* parent, const void* arInit);           // BSGFxShaderFXTarget::BSGFxShaderFXTarget
+void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(void* object, void* parent, const void* arInit);           // BSGFxShaderFXTarget::BSGFxShaderFXTarget
 void HUDMarkerData_ctor(void* markerData);                                        // HUDMarkerData::HUDMarkerData
-void BSFixedStringCS_ctor_void(void* string);                                            // BSFixedStringCS::BSFixedStringCS
+void BSFixedStringCS_ctor(void* string);                                            // BSFixedStringCS::BSFixedStringCS
 void BSGFxShaderFXTarget_SetToHUDColor(void* object, bool useHUDColor);                          // BSGFxShaderFXTarget::SetToHUDColor
 
 // The marker data block embedded in a quest marker.  src: PDB 1.10.155
@@ -639,11 +639,11 @@ QuestMarker* BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers(void* parent, B
     QuestMarker* marker = (QuestMarker*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xF8, 0, false);
     if (marker != nullptr)
     {
-        BSGFxShaderFXTarget_ctor_BSGFxDisplayObject_BSGFxDisplayObject_DisplayObjectInit(marker, parent, arInit);
-        marker->pVtblDisplayObject = HUDFloatingQuestMarkers_QuestMarker_vftable;
-        marker->pVtblEventSink = HUDFloatingQuestMarkers_QuestMarker_vftable_2;
+        BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(marker, parent, arInit);
+        marker->pVtblDisplayObject = HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject;
+        marker->pVtblEventSink = HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink;
         HUDMarkerData_ctor(&marker->CompassMarkerData);
-        BSFixedStringCS_ctor_void(&marker->MajorFrameLabel);
+        BSFixedStringCS_ctor(&marker->MajorFrameLabel);
         marker->bShowHUDWarningColor = false;
         BSGFxShaderFXTarget_SetToHUDColor(marker, false);
     }
@@ -1191,7 +1191,7 @@ uint32_t BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloati
 }   // namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_AddUninitialized_HUDFloatingQuestMarkers
 
 // @f4 0x140a381c0
-namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers {
+namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator {
 // A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
 struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
 };
@@ -1204,10 +1204,10 @@ uint32_t BSTArray_AddUninitialized_HUDFloatingQuestMarkers(ScrapPointerArray* ar
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     return array->AddUninitialized(functor, capacity, sizeof(void*));
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers
+}   // namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator
 
 // @f4 0x140a38200
-namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_2 {
+namespace ns_BSTArray_AddUninitialized_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
 struct Std_unique_ptrHUDFloatingQuestMarkers_QuestMarker;  // std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker>
 
 // BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker>, BSTArrayHeapAllocator>
@@ -1222,7 +1222,7 @@ uint32_t Std_unique_ptrHUDFloatingQuestMarkers_QuestMarkerArray::AddUninitialize
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker>) */);
 }
-}   // namespace ns_BSTArray_AddUninitialized_HUDFloatingQuestMarkers_2
+}   // namespace ns_BSTArray_AddUninitialized_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 
 // @f4 0x140a38240
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Clear_HUDFloatingQuestMarkers {
@@ -1407,11 +1407,11 @@ void init_DEG_1_HUDFloatingQuestMarkers()
 // @f4 0x142a7a540
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers {
 extern unsigned char EmptyIdentifierSC_HUDFloatingQuestMarkers[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDFloatingQuestMarkers, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_HUDFloatingQuestMarkers, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDFloatingQuestMarkers
 
@@ -1503,12 +1503,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;

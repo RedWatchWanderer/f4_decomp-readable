@@ -5,7 +5,7 @@
 #include <utility>
 
 // @f4 0x141353d80
-namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent_BSTEventSource_TESSleepStartEvent {
+namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
@@ -120,7 +120,7 @@ struct SleepStartArgumentsFunctor
     void* pHandler;
 };
 
-extern const void* std_Func_impl_vftable_93;   // the _Func_impl vtable of that lambda
+extern const void* std_Func_impl_vftable_lambda_ea9bd934;   // the _Func_impl vtable of that lambda
 
 // std::_Callable_base / _Callable_obj: hold the stored functor.
 struct CallableBase
@@ -146,7 +146,7 @@ struct SleepStartArgumentsFuncImpl : FuncImplBase
 {
     SleepStartArgumentsFuncImpl(const SleepStartArgumentsFunctor& func,
         const BSTThreadScrapSTLAllocator<SleepStartArgumentsFuncImpl>& al = BSTThreadScrapSTLAllocator<SleepStartArgumentsFuncImpl>())
-        : FuncImplBase(&std_Func_impl_vftable_93), callee(func), allocator(al)
+        : FuncImplBase(&std_Func_impl_vftable_lambda_ea9bd934), callee(func), allocator(al)
     {
     }
 
@@ -224,10 +224,10 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
     EventManager.Broadcast(*spVM, sOnPlayerSleepStartEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent_BSTEventSource_TESSleepStartEvent
+}   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent
 
 // @f4 0x141353e70
-namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent_BSTEventSource_TESSleepStopEvent {
+namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent {
 // src: PC_PDB_2019 0x141353e70
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
@@ -342,7 +342,7 @@ struct SleepStopArgumentsFunctor
     void* pHandler;
 };
 
-extern const void* std_Func_impl_vftable_94;   // the _Func_impl vtable of that lambda
+extern const void* std_Func_impl_vftable_lambda_54a6f70c;   // the _Func_impl vtable of that lambda
 
 // std::_Callable_base / _Callable_obj: hold the stored functor.
 struct CallableBase
@@ -368,7 +368,7 @@ struct SleepStopArgumentsFuncImpl : FuncImplBase
 {
     SleepStopArgumentsFuncImpl(const SleepStopArgumentsFunctor& func,
         const BSTThreadScrapSTLAllocator<SleepStopArgumentsFuncImpl>& al = BSTThreadScrapSTLAllocator<SleepStopArgumentsFuncImpl>())
-        : FuncImplBase(&std_Func_impl_vftable_94), callee(func), allocator(al)
+        : FuncImplBase(&std_Func_impl_vftable_lambda_54a6f70c), callee(func), allocator(al)
     {
     }
 
@@ -444,10 +444,10 @@ BSEventNotifyControl GameScript::SleepEventHandler::ProcessEvent(const TESSleepS
     EventManager.Broadcast(*spVM, sOnPlayerSleepStopEventC, argFunctor, BSTSmartPointer<BSScript::IStackCallbackFunctor>());
     return BSEventNotifyControl_Continue;
 }
-}   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent_BSTEventSource_TESSleepStopEvent
+}   // namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent
 
 // @f4 0x141354200
-namespace ns_lambda_54a6f70c_operator_call {
+namespace ns_BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call {
 class TESObjectREFR;
 
 namespace BSScript {
@@ -532,11 +532,11 @@ struct SleepLambda {
 	const SleepEvent* pEvent;
 	const SleepHandlerData* pData;
 
-	bool lambda_54a6f70c_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
+	bool BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 };
 
 // src: PC_PDB_2019 0x141354200
-bool SleepLambda::lambda_54a6f70c_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
+bool SleepLambda::BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const
 {
 	arArgs.SetSize(2);
 	{
@@ -551,4 +551,4 @@ bool SleepLambda::lambda_54a6f70c_operator_call(BSTArray<BSScript::Variable, BSS
 	}
 	return true;
 }
-}   // namespace ns_lambda_54a6f70c_operator_call
+}   // namespace ns_BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call

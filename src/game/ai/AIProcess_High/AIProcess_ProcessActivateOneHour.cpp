@@ -148,7 +148,7 @@ static inline Actor *AsActor(TESObjectREFR *ref)
 {
     return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
 }
-extern class TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool Actor_IsPathingComplete(Actor const *self);
 extern bool AIProcess_SetTargetForPackage(AIProcess *self, class Actor *apActor);
 extern void AIProcess_AddToProcedureIndexRunning(AIProcess *self, class Actor *apActor, int ainumb);
@@ -157,7 +157,7 @@ extern class NiPoint3 const &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObje
 extern bool Actor_DidPathingFail(Actor const *self);
 extern void AIProcess_ProcessGetUpOneHour(AIProcess *self, class Actor *apActor);
 extern class TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
-extern bool Actor_SetPathfindingGoal_Actor_2(Actor *self, class NiPoint3 const &aGoalLocation, class TESObjectCELL *apCell,
+extern bool Actor_SetPathfindingGoal_NiPoint3(Actor *self, class NiPoint3 const &aGoalLocation, class TESObjectCELL *apCell,
                           class TESWorldSpace *apWorldSpace, float afTargetRadius,
                           class BSPathingAvoidNodeArray *apAvoidNodes);
 extern int Actor_GetCurrentProcessType(Actor const *self);
@@ -188,7 +188,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
 {
     if (process->pHigh)
     {
-        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
+        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(process);
         if (pPackage)
         {
             Actor_IsPathingComplete(apActor);
@@ -247,7 +247,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                     dest = TESObjectREFR_GetLinkedDoorTeleportPosition(target);
                 TESObjectCELL *cell = sptarget.m_pObject->pParentCell;
                 float radius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
-                Actor_SetPathfindingGoal_Actor_2(apActor, dest, cell, TESObjectREFR_GetWorldSpace(target), radius, 0);
+                Actor_SetPathfindingGoal_NiPoint3(apActor, dest, cell, TESObjectREFR_GetWorldSpace(target), radius, 0);
                 if (Actor_GetCurrentProcessType(apActor) != 0)
                     return false;
                 if (teleport)
@@ -331,7 +331,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
     }
     else if (process->pMiddleHigh)
     {
-        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_AIProcess_2(process);
+        TESPackage *pPackage = AIProcess_GetPackageThatIsRunning_2(process);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(process->hTarget, sptarget);
         if (!sptarget.m_pObject)

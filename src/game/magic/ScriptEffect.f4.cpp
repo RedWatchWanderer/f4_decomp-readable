@@ -10,8 +10,8 @@
 
 // @f4 0x140c7ec80
 namespace ns_ScriptEffect_Instantiate {
-extern __declspec(thread) int etMemContextS_2;
-struct Context { int previous;Context(int value):previous(etMemContextS_2){etMemContextS_2=value;}~Context(){etMemContextS_2=previous;} };
+extern __declspec(thread) int etMemContextS;
+struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
 extern void* ScriptEffect_vftable[];struct EffectItem{void* GetScript();};
@@ -354,7 +354,7 @@ FindExplosionFunctor::operator()(ExplosionHandle ahExplosion) throw() {
   }
   return result;
 }
-extern Explosion::Manager *BSTSingletonSDMBase_pinstanceS_262;
+extern Explosion::Manager *BSTSingletonSDMBase_pinstanceS_Explosion;
 class EffectSetting {
 public:
   char formData[0x70];
@@ -388,7 +388,7 @@ bool ScriptedRefEffect::CheckTarget(
         hcaster, caster);
     FindExplosionFunctor findExplosion(arArgs.pEffect->data.pExplosion,
                                        caster.m_pObject);
-    BSTSingletonSDMBase_pinstanceS_262->ForEachExplosion(findExplosion);
+    BSTSingletonSDMBase_pinstanceS_Explosion->ForEachExplosion(findExplosion);
     if (findExplosion.spFoundExplosion) {
       const ObjectHandle targetHandle =
           findExplosion.spFoundExplosion.m_pObject->hCreatedRef;
@@ -414,11 +414,11 @@ static inline void* HeapAllocate(size_t size) {
     return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
-    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
-    void Restore() { etMemContextS_2 = old; }
+    explicit ContextSave(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
+    void Restore() { etMemContextS = old; }
     uint32_t old;
 };
 

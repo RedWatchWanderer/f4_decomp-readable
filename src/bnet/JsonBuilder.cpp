@@ -76,10 +76,10 @@ struct FixedString {
         : heapBuf(), extra(0) {
         buffer[0] = 0;
         heapBuf.clear();
-        bnet_impl_detail_FixedString_Append_16(str);
+        bnet_impl_detail_FixedString_Append_char_4096(str);
     }
 
-    void bnet_impl_detail_FixedString_Append_16(const char* str);
+    void bnet_impl_detail_FixedString_Append_char_4096(const char* str);
 };
 
 struct bnet_impl_JsonBuilder_ctor_char {
@@ -102,8 +102,8 @@ bnet_impl_JsonBuilder_ctor_char::bnet_impl_JsonBuilder_ctor_char(const char* str
 }   // namespace ns_bnet_impl_JsonBuilder_ctor_char
 
 // @f4 0x142674c80
-namespace ns_bnet_impl_JsonBuilder_ctor_void {
-uint64_t * bnet_impl_JsonBuilder_ctor_void(uint64_t *argument1)
+namespace ns_bnet_impl_JsonBuilder_ctor {
+uint64_t * bnet_impl_JsonBuilder_ctor(uint64_t *argument1)
 {
   uint64_t *tail = argument1;
   *argument1 = 0;
@@ -118,54 +118,54 @@ uint64_t * bnet_impl_JsonBuilder_ctor_void(uint64_t *argument1)
   tail[0x207] = 0;
   return argument1;
 }
-}   // namespace ns_bnet_impl_JsonBuilder_ctor_void
+}   // namespace ns_bnet_impl_JsonBuilder_ctor
 
 // @f4 0x142675300
 namespace ns_bnet_impl_JsonBuilder_AddKey {
-extern const char string_1357[];
-extern const char string_2945[];
+extern const char str_empty_42[];
+extern const char str_empty_76[];
 
 void* bnet_impl_StringUtil_CodePointLength_char(const char*);
-void bnet_impl_detail_FixedString_Append_16(void*, void*);
-void bnet_impl_detail_FixedString_Append_17(void*, const char*, void*);
+void bnet_impl_detail_FixedString_Append_char_4096(void*, void*);
+void bnet_impl_detail_FixedString_Append_4096_uint64(void*, const char*, void*);
 
 void bnet_impl_JsonBuilder_AddKey(void* object, void* object2)
 {
-    bnet_impl_detail_FixedString_Append_17(object, string_1357, bnet_impl_StringUtil_CodePointLength_char(string_1357));
-    bnet_impl_detail_FixedString_Append_16(object, object2);
-    bnet_impl_detail_FixedString_Append_17(object, string_2945, bnet_impl_StringUtil_CodePointLength_char(string_2945));
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_char_4096(object, object2);
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKey
 
 // @f4 0x142675370
 namespace ns_bnet_impl_JsonBuilder_AddKeyObject {
-extern const char string_1357[];
-extern const char string_2945[];
+extern const char str_empty_42[];
+extern const char str_empty_76[];
 
 void* bnet_impl_StringUtil_CodePointLength_char(const char*);
-void bnet_impl_detail_FixedString_Append_16(void*, void*);
-void bnet_impl_detail_FixedString_Append_17(void*, const char*, void*);
+void bnet_impl_detail_FixedString_Append_char_4096(void*, void*);
+void bnet_impl_detail_FixedString_Append_4096_uint64(void*, const char*, void*);
 void bnet_impl_JsonBuilder_AddSeparator(void*);
 
 void bnet_impl_JsonBuilder_AddKeyObject(void* object, void* object2, void* object3)
 {
     bnet_impl_JsonBuilder_AddSeparator(object);
-    bnet_impl_detail_FixedString_Append_17(object, string_1357, bnet_impl_StringUtil_CodePointLength_char(string_1357));
-    bnet_impl_detail_FixedString_Append_16(object, object2);
-    bnet_impl_detail_FixedString_Append_17(object, string_2945, bnet_impl_StringUtil_CodePointLength_char(string_2945));
-    bnet_impl_detail_FixedString_Append_16(object, object3);
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_char_4096(object, object2);
+    bnet_impl_detail_FixedString_Append_4096_uint64(object, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
+    bnet_impl_detail_FixedString_Append_char_4096(object, object3);
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyObject
 
 // @f4 0x1426753f0
 namespace ns_bnet_impl_JsonBuilder_AddKeyValue {
-extern const char string_1357[];
-extern const char string_2945[];
+extern const char str_empty_42[];
+extern const char str_empty_76[];
 
 void bnet_impl_JsonBuilder_AddSeparator(void* jsonBuilder);
 size_t bnet_impl_StringUtil_CodePointLength_char(const char* str);
-void bnet_impl_detail_FixedString_Append_17(void* jsonBuilder, const char* str, size_t len);
-void bnet_impl_detail_FixedString_Append_16(void* jsonBuilder, const char* str);
+void bnet_impl_detail_FixedString_Append_4096_uint64(void* jsonBuilder, const char* str, size_t len);
+void bnet_impl_detail_FixedString_Append_char_4096(void* jsonBuilder, const char* str);
 
 struct StringView
 {
@@ -179,25 +179,25 @@ struct StringView
 void bnet_impl_JsonBuilder_AddKeyValue(void* jsonBuilder, const char* value, StringView* strView)
 {
     bnet_impl_JsonBuilder_AddSeparator(jsonBuilder);
-    size_t len1 = bnet_impl_StringUtil_CodePointLength_char(string_1357);
-    bnet_impl_detail_FixedString_Append_17(jsonBuilder, string_1357, len1);
-    bnet_impl_detail_FixedString_Append_16(jsonBuilder, value);
-    size_t len2 = bnet_impl_StringUtil_CodePointLength_char(string_2945);
-    bnet_impl_detail_FixedString_Append_17(jsonBuilder, string_2945, len2);
+    size_t len1 = bnet_impl_StringUtil_CodePointLength_char(str_empty_42);
+    bnet_impl_detail_FixedString_Append_4096_uint64(jsonBuilder, str_empty_42, len1);
+    bnet_impl_detail_FixedString_Append_char_4096(jsonBuilder, value);
+    size_t len2 = bnet_impl_StringUtil_CodePointLength_char(str_empty_76);
+    bnet_impl_detail_FixedString_Append_4096_uint64(jsonBuilder, str_empty_76, len2);
     const char* data = strView->m_data;
     if (strView->m_end == strView->m_data)
     {
         data = strView->m_smallString;
     }
-    bnet_impl_detail_FixedString_Append_16(jsonBuilder, data);
+    bnet_impl_detail_FixedString_Append_char_4096(jsonBuilder, data);
 }
 }   // namespace ns_bnet_impl_JsonBuilder_AddKeyValue
 
 // @f4 0x142675480
 namespace ns_bnet_impl_JsonBuilder_AddSeparator {
-extern const char string_361[];
+extern const char str_empty_24[];
 size_t bnet_impl_StringUtil_CodePointLength_char(const char*);
-void bnet_impl_detail_FixedString_Append_17(void*,const char*,size_t);
+void bnet_impl_detail_FixedString_Append_4096_uint64(void*,const char*,size_t);
 namespace bnet { namespace _impl {
 struct JsonContainerState {
     unsigned int kind;
@@ -223,8 +223,8 @@ public:
 // src: PDB 1.10.155, Library linked identity 0x142675480
 void JsonBuilder::AddSeparator() {
     if(containers.Back().hasValue) {
-        size_t length=bnet_impl_StringUtil_CodePointLength_char(string_361);
-        bnet_impl_detail_FixedString_Append_17(this,string_361,length);
+        size_t length=bnet_impl_StringUtil_CodePointLength_char(str_empty_24);
+        bnet_impl_detail_FixedString_Append_4096_uint64(this,str_empty_24,length);
     }
     containers.Back().hasValue=true;
 }
@@ -246,9 +246,9 @@ struct JsonFrameVector
     bool Inside(const JsonFrame* apFrame) const { return apFrame < end && begin <= apFrame; }
     uint64_t Size() const { return end - begin; }
 
-    void std_vector_Reserve_18(uint64_t aCount);   // reserve (no map name)
+    void std_vector_Reserve_JsonBuilder(uint64_t aCount);   // reserve (no map name)
 
-    void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(const JsonFrame& arFrame);   // adds a frame after a reserve (no map name)
+    void std_vector_push_back_JsonBuilder(const JsonFrame& arFrame);   // adds a frame after a reserve (no map name)
 
     void push_back(const JsonFrame& arFrame)
     {
@@ -256,14 +256,14 @@ struct JsonFrameVector
         {
             uint64_t index = &arFrame - begin;
             if (end == heapEnd)
-                std_vector_Reserve_18(1);
+                std_vector_Reserve_JsonBuilder(1);
             ::new (end) JsonFrame(begin[index]);
             ++end;
         }
         else
         {
             if (end == heapEnd)
-                std_vector_Reserve_18(1);
+                std_vector_Reserve_JsonBuilder(1);
             ::new (end) JsonFrame(arFrame);
             ++end;
         }
@@ -275,7 +275,7 @@ struct JsonFrameVector
 };
 
 // Small vector of frames with six inline slots.
-struct _142675b10_Holder
+struct Holder
 {
     void ReserveAndCopy(uint64_t n);
 
@@ -292,7 +292,7 @@ struct _142675b10_Holder
             if (newCount > 6)
             {
                 ReserveAndCopy(newCount);
-                frames.std_vector_push_back_bnet_impl_JsonBuilder_LevelData(arFrame);
+                frames.std_vector_push_back_JsonBuilder(arFrame);
                 count = frames.Size();
             }
             else
@@ -313,7 +313,7 @@ namespace bnet {
 namespace _impl {
 struct JsonBuilder {
     char buffer[0x1020];
-    _142675b10_Holder frames;
+    Holder frames;
 
     void AddSeparator();
 };
@@ -321,11 +321,11 @@ struct JsonBuilder {
 }
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const void* s);
-void* bnet_impl_detail_FixedString_Append_17(bnet::_impl::JsonBuilder* b, const void* s, uint64_t len);
-void bnet_impl_detail_FixedString_Append_16(bnet::_impl::JsonBuilder* b, const void* key);
-extern char string_1357[];
-extern char string_2945[];
-extern char string_1364[];
+void* bnet_impl_detail_FixedString_Append_4096_uint64(bnet::_impl::JsonBuilder* b, const void* s, uint64_t len);
+void bnet_impl_detail_FixedString_Append_char_4096(bnet::_impl::JsonBuilder* b, const void* key);
+extern char str_empty_42[];
+extern char str_empty_76[];
+extern char str_empty_47[];
 
 // Opens a JSON object scope and writes its first members (no map name; the builder and frame-stack names are the
 // map names of the callees it calls).
@@ -338,15 +338,15 @@ void* bnet_impl_JsonBuilder_ArrayBegin_char(bnet::_impl::JsonBuilder* self, cons
         frame.hasItems = false;
         self->frames.PushBack(frame);
     }
-    bnet_impl_detail_FixedString_Append_17(self, string_1357, bnet_impl_StringUtil_CodePointLength_char(string_1357));
-    bnet_impl_detail_FixedString_Append_16(self, key);
-    bnet_impl_detail_FixedString_Append_17(self, string_2945, bnet_impl_StringUtil_CodePointLength_char(string_2945));
-    return bnet_impl_detail_FixedString_Append_17(self, string_1364, bnet_impl_StringUtil_CodePointLength_char(string_1364));
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_char_4096(self, key);
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
+    return bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_47, bnet_impl_StringUtil_CodePointLength_char(str_empty_47));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_ArrayBegin_char
 
 // @f4 0x142675900
-namespace ns_bnet_impl_JsonBuilder_ArrayBegin_void {
+namespace ns_bnet_impl_JsonBuilder_ArrayBegin {
 struct SmallVecItem
 {
     int iValue;
@@ -378,14 +378,14 @@ struct SignalData
     uint8_t ucState;
 };
 
-extern SignalData string_1364;
+extern SignalData str_empty_47;
 
 extern "C" {
-void bnet_impl_FixedVector_CopyStaticToDynamic_18(SmallVecHolder* apHolder, uint64_t auiNewSize);
-void std_vector_Reserve_18(SmallVecHolder* apHolder, uint64_t auiExtra);
-void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(SmallVecHolder* apHolder, const SmallVecItem& arVal);
+void bnet_impl_FixedVector_CopyStaticToDynamic_JsonBuilder(SmallVecHolder* apHolder, uint64_t auiNewSize);
+void std_vector_Reserve_JsonBuilder(SmallVecHolder* apHolder, uint64_t auiExtra);
+void std_vector_push_back_JsonBuilder(SmallVecHolder* apHolder, const SmallVecItem& arVal);
 uint64_t bnet_impl_StringUtil_CodePointLength_char(SignalData* apSignal);
-void bnet_impl_detail_FixedString_Append_17(SmallVecOwner* apOwner, SignalData* apSignal, uint64_t auiVal);
+void bnet_impl_detail_FixedString_Append_4096_uint64(SmallVecOwner* apOwner, SignalData* apSignal, uint64_t auiVal);
 }
 
 inline void SmallVecHolder::PushBackVec(const SmallVecItem& arVal)
@@ -393,18 +393,18 @@ inline void SmallVecHolder::PushBackVec(const SmallVecItem& arVal)
     if (&arVal < pEnd && pBegin <= &arVal) {
         int64_t iIdx = &arVal - pBegin;
         if (pEnd == pCapEnd)
-            std_vector_Reserve_18(this, 1);
+            std_vector_Reserve_JsonBuilder(this, 1);
         ::new (static_cast<void*>(pEnd)) SmallVecItem(pBegin[iIdx]);
         ++pEnd;
     } else {
         if (pEnd == pCapEnd)
-            std_vector_Reserve_18(this, 1);
+            std_vector_Reserve_JsonBuilder(this, 1);
         ::new (static_cast<void*>(pEnd)) SmallVecItem(arVal);
         ++pEnd;
     }
 }
 
-void bnet_impl_JsonBuilder_ArrayBegin_void(SmallVecOwner* apOwner)
+void bnet_impl_JsonBuilder_ArrayBegin(SmallVecOwner* apOwner)
 {
     {
         SmallVecHolder* pHolder = &apOwner->kItems;
@@ -418,8 +418,8 @@ void bnet_impl_JsonBuilder_ArrayBegin_void(SmallVecOwner* apOwner)
         } else {
             uint64_t uiNewCount = pHolder->uiCount + 1;
             if (uiNewCount > 6) {
-                bnet_impl_FixedVector_CopyStaticToDynamic_18(pHolder, uiNewCount);
-                std_vector_push_back_bnet_impl_JsonBuilder_LevelData(pHolder, kItem);
+                bnet_impl_FixedVector_CopyStaticToDynamic_JsonBuilder(pHolder, uiNewCount);
+                std_vector_push_back_JsonBuilder(pHolder, kItem);
                 pHolder->uiCount = static_cast<uint64_t>(pHolder->pEnd - pHolder->pBegin);
             } else {
                 ::new (static_cast<void*>(&pHolder->aInline[uiNewCount])) SmallVecItem(kItem);
@@ -428,16 +428,16 @@ void bnet_impl_JsonBuilder_ArrayBegin_void(SmallVecOwner* apOwner)
         }
     }
 
-    uint64_t uiCtx = bnet_impl_StringUtil_CodePointLength_char(&string_1364);
-    bnet_impl_detail_FixedString_Append_17(apOwner, &string_1364, uiCtx);
+    uint64_t uiCtx = bnet_impl_StringUtil_CodePointLength_char(&str_empty_47);
+    bnet_impl_detail_FixedString_Append_4096_uint64(apOwner, &str_empty_47, uiCtx);
 }
-}   // namespace ns_bnet_impl_JsonBuilder_ArrayBegin_void
+}   // namespace ns_bnet_impl_JsonBuilder_ArrayBegin
 
 // @f4 0x142675a40
 namespace ns_bnet_impl_JsonBuilder_ArrayEnd {
-extern "C" void* string_2944;
+extern "C" void* str_empty_75;
 extern "C" void* bnet_impl_StringUtil_CodePointLength_char(void* str);
-extern "C" void bnet_impl_detail_FixedString_Append_17(void* self, void* str, void* arg);
+extern "C" void bnet_impl_detail_FixedString_Append_4096_uint64(void* self, void* str, void* arg);
 
 struct Cls {
     uint8_t unk00[0x1020];
@@ -449,8 +449,8 @@ struct Cls {
 
 extern "C" void bnet_impl_JsonBuilder_ArrayEnd(Cls* self)
 {
-    void* s = bnet_impl_StringUtil_CodePointLength_char(&string_2944);
-    bnet_impl_detail_FixedString_Append_17(self, &string_2944, s);
+    void* s = bnet_impl_StringUtil_CodePointLength_char(&str_empty_75);
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, &str_empty_75, s);
     if (self->count1038 != 0) {
         void* p = self->p1028;
         if (self->p1020 != p) {
@@ -531,9 +531,9 @@ struct JsonFrameVector
     bool Inside(const JsonFrame* apFrame) const { return apFrame < end && begin <= apFrame; }
     uint64_t Size() const { return end - begin; }
 
-    void std_vector_Reserve_18(uint64_t aCount);   // reserve (no map name)
+    void std_vector_Reserve_JsonBuilder(uint64_t aCount);   // reserve (no map name)
 
-    void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(const JsonFrame& arFrame);   // adds a frame after a reserve (no map name)
+    void std_vector_push_back_JsonBuilder(const JsonFrame& arFrame);   // adds a frame after a reserve (no map name)
 
     void push_back(const JsonFrame& arFrame)
     {
@@ -541,14 +541,14 @@ struct JsonFrameVector
         {
             uint64_t index = &arFrame - begin;
             if (end == heapEnd)
-                std_vector_Reserve_18(1);
+                std_vector_Reserve_JsonBuilder(1);
             ::new (end) JsonFrame(begin[index]);
             ++end;
         }
         else
         {
             if (end == heapEnd)
-                std_vector_Reserve_18(1);
+                std_vector_Reserve_JsonBuilder(1);
             ::new (end) JsonFrame(arFrame);
             ++end;
         }
@@ -560,7 +560,7 @@ struct JsonFrameVector
 };
 
 // Small vector of frames with six inline slots.
-struct _142675b10_Holder
+struct Holder
 {
     void ReserveAndCopy(uint64_t n);
 
@@ -577,7 +577,7 @@ struct _142675b10_Holder
             if (newCount > 6)
             {
                 ReserveAndCopy(newCount);
-                frames.std_vector_push_back_bnet_impl_JsonBuilder_LevelData(arFrame);
+                frames.std_vector_push_back_JsonBuilder(arFrame);
                 count = frames.Size();
             }
             else
@@ -598,7 +598,7 @@ namespace bnet {
 namespace _impl {
 struct JsonBuilder {
     char buffer[0x1020];
-    _142675b10_Holder frames;
+    Holder frames;
 
     void AddSeparator();
 };
@@ -606,11 +606,11 @@ struct JsonBuilder {
 }
 
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const void* s);
-void* bnet_impl_detail_FixedString_Append_17(bnet::_impl::JsonBuilder* b, const void* s, uint64_t len);
-void bnet_impl_detail_FixedString_Append_16(bnet::_impl::JsonBuilder* b, const void* key);
-extern char string_1357[];   // "\""
-extern char string_2945[];   // "\": "
-extern char string_2942[];   // "{ "
+void* bnet_impl_detail_FixedString_Append_4096_uint64(bnet::_impl::JsonBuilder* b, const void* s, uint64_t len);
+void bnet_impl_detail_FixedString_Append_char_4096(bnet::_impl::JsonBuilder* b, const void* key);
+extern char str_empty_42[];   // "\""
+extern char str_empty_76[];   // "\": "
+extern char str_empty_73[];   // "{ "
 
 // Writes a key and opens a JSON object as its value: pushes an object frame, then writes "key": { (no map name;
 // the builder and frame-stack names are the map names of the callees it calls). Sibling of 0x142675770 (array).
@@ -623,15 +623,15 @@ void* bnet_impl_JsonBuilder_ObjectBegin_char(bnet::_impl::JsonBuilder* self, con
         frame.hasItems = false;
         self->frames.PushBack(frame);
     }
-    bnet_impl_detail_FixedString_Append_17(self, string_1357, bnet_impl_StringUtil_CodePointLength_char(string_1357));
-    bnet_impl_detail_FixedString_Append_16(self, key);
-    bnet_impl_detail_FixedString_Append_17(self, string_2945, bnet_impl_StringUtil_CodePointLength_char(string_2945));
-    return bnet_impl_detail_FixedString_Append_17(self, string_2942, bnet_impl_StringUtil_CodePointLength_char(string_2942));
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_42, bnet_impl_StringUtil_CodePointLength_char(str_empty_42));
+    bnet_impl_detail_FixedString_Append_char_4096(self, key);
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_76, bnet_impl_StringUtil_CodePointLength_char(str_empty_76));
+    return bnet_impl_detail_FixedString_Append_4096_uint64(self, str_empty_73, bnet_impl_StringUtil_CodePointLength_char(str_empty_73));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_ObjectBegin_char
 
 // @f4 0x142675f20
-namespace ns_bnet_impl_JsonBuilder_ObjectBegin_void {
+namespace ns_bnet_impl_JsonBuilder_ObjectBegin {
 // One open JSON scope: its kind and whether a value was already written in it
 // (bnet_impl_JsonBuilder_AddSeparator writes the ", " separator when bHasValue is set, then sets it).
 struct JsonScope
@@ -644,14 +644,14 @@ struct JsonScope
     JsonScope(uint32_t aeType, bool abHasValue) : eType(aeType), bHasValue(abHasValue) {}
 };
 
-struct _142675b10_Holder;
+struct Holder;
 
-void std_vector_Reserve_18(_142675b10_Holder* apStack, uint64_t auiCount);          // grow heap storage
-void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(_142675b10_Holder* apStack, const JsonScope& arValue);   // heap push_back
+void std_vector_Reserve_JsonBuilder(Holder* apStack, uint64_t auiCount);          // grow heap storage
+void std_vector_push_back_JsonBuilder(Holder* apStack, const JsonScope& arValue);   // heap push_back
 
 // Small vector of JSON scopes: six inline entries, then heap storage
 // (bnet fixed vector layout). Class name from the shared symbol map.
-struct _142675b10_Holder
+struct Holder
 {
     JsonScope* pFirst;
     JsonScope* pLast;
@@ -661,21 +661,21 @@ struct _142675b10_Holder
 
     void ReserveAndCopy(uint64_t auiCount);
 
-    // Same body as the game's out-of-line copy std_vector_push_back_bnet_impl_JsonBuilder_LevelData.
+    // Same body as the game's out-of-line copy std_vector_push_back_JsonBuilder.
     void HeapPushBack(const JsonScope& arValue)
     {
         if (&arValue < pLast && pFirst <= &arValue)
         {
             uint64_t uiIndex = &arValue - pFirst;
             if (pLast == pEnd)
-                std_vector_Reserve_18(this, 1);
+                std_vector_Reserve_JsonBuilder(this, 1);
             ::new ((void*)pLast) JsonScope(pFirst[uiIndex]);
             ++pLast;
         }
         else
         {
             if (pLast == pEnd)
-                std_vector_Reserve_18(this, 1);
+                std_vector_Reserve_JsonBuilder(this, 1);
             ::new ((void*)pLast) JsonScope(arValue);
             ++pLast;
         }
@@ -694,7 +694,7 @@ struct _142675b10_Holder
             if (uiNewSize > 6)
             {
                 ReserveAndCopy(uiNewSize);
-                std_vector_push_back_bnet_impl_JsonBuilder_LevelData(this, arValue);
+                std_vector_push_back_JsonBuilder(this, arValue);
                 uiSize = pLast - pFirst;
             }
             else
@@ -720,12 +720,12 @@ struct JsonWriter;
 
 void bnet_impl_JsonBuilder_AddSeparator(JsonWriter* apWriter);   // writes ", " if the open scope already has a value
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* apString);   // string length
-void bnet_impl_detail_FixedString_Append_17(JsonWriter* apWriter, const char* apText, uint64_t auiLength);   // append text
+void bnet_impl_detail_FixedString_Append_4096_uint64(JsonWriter* apWriter, const char* apText, uint64_t auiLength);   // append text
 
 struct JsonWriter
 {
     JsonText kText;
-    _142675b10_Holder kScopes;
+    Holder kScopes;
 
     void BeginObject();
     void BeginObjectValue();
@@ -737,15 +737,15 @@ struct JsonWriter
 void JsonWriter::BeginObject()
 {
     kScopes.push_back(JsonScope(JsonScope::kObject, false));
-    bnet_impl_detail_FixedString_Append_17(this, "{ ", bnet_impl_StringUtil_CodePointLength_char("{ "));
+    bnet_impl_detail_FixedString_Append_4096_uint64(this, "{ ", bnet_impl_StringUtil_CodePointLength_char("{ "));
 }
-}   // namespace ns_bnet_impl_JsonBuilder_ObjectBegin_void
+}   // namespace ns_bnet_impl_JsonBuilder_ObjectBegin
 
 // @f4 0x142676060
 namespace ns_bnet_impl_JsonBuilder_ObjectEnd {
-extern "C" void* string_2943;
+extern "C" void* str_empty_74;
 extern "C" void* bnet_impl_StringUtil_CodePointLength_char(void* str);
-extern "C" void bnet_impl_detail_FixedString_Append_17(void* self, void* str, void* arg);
+extern "C" void bnet_impl_detail_FixedString_Append_4096_uint64(void* self, void* str, void* arg);
 
 struct Cls {
     uint8_t unk00[0x1020];
@@ -757,8 +757,8 @@ struct Cls {
 
 extern "C" void bnet_impl_JsonBuilder_ObjectEnd(Cls* self)
 {
-    void* s = bnet_impl_StringUtil_CodePointLength_char(&string_2943);
-    bnet_impl_detail_FixedString_Append_17(self, &string_2943, s);
+    void* s = bnet_impl_StringUtil_CodePointLength_char(&str_empty_74);
+    bnet_impl_detail_FixedString_Append_4096_uint64(self, &str_empty_74, s);
     if (self->count1038 != 0) {
         void* p = self->p1028;
         if (self->p1020 != p) {
@@ -773,7 +773,7 @@ extern "C" void bnet_impl_JsonBuilder_ObjectEnd(Cls* self)
 // @f4 0x1426760c0
 namespace ns_bnet_impl_JsonBuilder_Push {
 extern "C" void bnet_impl_JsonBuilder_AddSeparator(void* self);
-extern "C" void bnet_impl_detail_FixedString_Append_16(void* self, void* ptr);
+extern "C" void bnet_impl_detail_FixedString_Append_char_4096(void* self, void* ptr);
 
 struct bnet_impl_JsonBuilder_Push_Struct {
     void* unk00;
@@ -791,7 +791,7 @@ extern "C" void bnet_impl_JsonBuilder_Push(void* self, bnet_impl_JsonBuilder_Pus
     if (param->unk10 == ptr) {
         ptr = param->unk20;
     }
-    bnet_impl_detail_FixedString_Append_16(obj, ptr);
+    bnet_impl_detail_FixedString_Append_char_4096(obj, ptr);
 }
 }   // namespace ns_bnet_impl_JsonBuilder_Push
 
@@ -809,14 +809,14 @@ struct JsonScope
     JsonScope(uint32_t aeType, bool abHasValue) : eType(aeType), bHasValue(abHasValue) {}
 };
 
-struct _142675b10_Holder;
+struct Holder;
 
-void std_vector_Reserve_18(_142675b10_Holder* apStack, uint64_t auiCount);          // grow heap storage
-void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(_142675b10_Holder* apStack, const JsonScope& arValue);   // heap push_back
+void std_vector_Reserve_JsonBuilder(Holder* apStack, uint64_t auiCount);          // grow heap storage
+void std_vector_push_back_JsonBuilder(Holder* apStack, const JsonScope& arValue);   // heap push_back
 
 // Small vector of JSON scopes: six inline entries, then heap storage
 // (bnet fixed vector layout). Class name from the shared symbol map.
-struct _142675b10_Holder
+struct Holder
 {
     JsonScope* pFirst;
     JsonScope* pLast;
@@ -826,21 +826,21 @@ struct _142675b10_Holder
 
     void ReserveAndCopy(uint64_t auiCount);
 
-    // Same body as the game's out-of-line copy std_vector_push_back_bnet_impl_JsonBuilder_LevelData.
+    // Same body as the game's out-of-line copy std_vector_push_back_JsonBuilder.
     void HeapPushBack(const JsonScope& arValue)
     {
         if (&arValue < pLast && pFirst <= &arValue)
         {
             uint64_t uiIndex = &arValue - pFirst;
             if (pLast == pEnd)
-                std_vector_Reserve_18(this, 1);
+                std_vector_Reserve_JsonBuilder(this, 1);
             ::new ((void*)pLast) JsonScope(pFirst[uiIndex]);
             ++pLast;
         }
         else
         {
             if (pLast == pEnd)
-                std_vector_Reserve_18(this, 1);
+                std_vector_Reserve_JsonBuilder(this, 1);
             ::new ((void*)pLast) JsonScope(arValue);
             ++pLast;
         }
@@ -859,7 +859,7 @@ struct _142675b10_Holder
             if (uiNewSize > 6)
             {
                 ReserveAndCopy(uiNewSize);
-                std_vector_push_back_bnet_impl_JsonBuilder_LevelData(this, arValue);
+                std_vector_push_back_JsonBuilder(this, arValue);
                 uiSize = pLast - pFirst;
             }
             else
@@ -885,12 +885,12 @@ struct JsonWriter;
 
 void bnet_impl_JsonBuilder_AddSeparator(JsonWriter* apWriter);   // writes ", " if the open scope already has a value
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* apString);   // string length
-void bnet_impl_detail_FixedString_Append_17(JsonWriter* apWriter, const char* apText, uint64_t auiLength);   // append text
+void bnet_impl_detail_FixedString_Append_4096_uint64(JsonWriter* apWriter, const char* apText, uint64_t auiLength);   // append text
 
 struct JsonWriter
 {
     JsonText kText;
-    _142675b10_Holder kScopes;
+    Holder kScopes;
 
     void BeginObject();
     void BeginObjectValue();
@@ -902,7 +902,7 @@ void JsonWriter::BeginArray()
 {
     bnet_impl_JsonBuilder_AddSeparator(this);
     kScopes.push_back(JsonScope(JsonScope::kArray, false));
-    bnet_impl_detail_FixedString_Append_17(this, "[ ", bnet_impl_StringUtil_CodePointLength_char("[ "));
+    bnet_impl_detail_FixedString_Append_4096_uint64(this, "[ ", bnet_impl_StringUtil_CodePointLength_char("[ "));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_PushArrayBegin
 
@@ -920,14 +920,14 @@ struct JsonScope
     JsonScope(uint32_t aeType, bool abHasValue) : eType(aeType), bHasValue(abHasValue) {}
 };
 
-struct _142675b10_Holder;
+struct Holder;
 
-void std_vector_Reserve_18(_142675b10_Holder* apStack, uint64_t auiCount);          // grow heap storage
-void std_vector_push_back_bnet_impl_JsonBuilder_LevelData(_142675b10_Holder* apStack, const JsonScope& arValue);   // heap push_back
+void std_vector_Reserve_JsonBuilder(Holder* apStack, uint64_t auiCount);          // grow heap storage
+void std_vector_push_back_JsonBuilder(Holder* apStack, const JsonScope& arValue);   // heap push_back
 
 // Small vector of JSON scopes: six inline entries, then heap storage
 // (bnet fixed vector layout). Class name from the shared symbol map.
-struct _142675b10_Holder
+struct Holder
 {
     JsonScope* pFirst;
     JsonScope* pLast;
@@ -937,21 +937,21 @@ struct _142675b10_Holder
 
     void ReserveAndCopy(uint64_t auiCount);
 
-    // Same body as the game's out-of-line copy std_vector_push_back_bnet_impl_JsonBuilder_LevelData.
+    // Same body as the game's out-of-line copy std_vector_push_back_JsonBuilder.
     void HeapPushBack(const JsonScope& arValue)
     {
         if (&arValue < pLast && pFirst <= &arValue)
         {
             uint64_t uiIndex = &arValue - pFirst;
             if (pLast == pEnd)
-                std_vector_Reserve_18(this, 1);
+                std_vector_Reserve_JsonBuilder(this, 1);
             ::new ((void*)pLast) JsonScope(pFirst[uiIndex]);
             ++pLast;
         }
         else
         {
             if (pLast == pEnd)
-                std_vector_Reserve_18(this, 1);
+                std_vector_Reserve_JsonBuilder(this, 1);
             ::new ((void*)pLast) JsonScope(arValue);
             ++pLast;
         }
@@ -970,7 +970,7 @@ struct _142675b10_Holder
             if (uiNewSize > 6)
             {
                 ReserveAndCopy(uiNewSize);
-                std_vector_push_back_bnet_impl_JsonBuilder_LevelData(this, arValue);
+                std_vector_push_back_JsonBuilder(this, arValue);
                 uiSize = pLast - pFirst;
             }
             else
@@ -996,12 +996,12 @@ struct JsonWriter;
 
 void bnet_impl_JsonBuilder_AddSeparator(JsonWriter* apWriter);   // writes ", " if the open scope already has a value
 uint64_t bnet_impl_StringUtil_CodePointLength_char(const char* apString);   // string length
-void bnet_impl_detail_FixedString_Append_17(JsonWriter* apWriter, const char* apText, uint64_t auiLength);   // append text
+void bnet_impl_detail_FixedString_Append_4096_uint64(JsonWriter* apWriter, const char* apText, uint64_t auiLength);   // append text
 
 struct JsonWriter
 {
     JsonText kText;
-    _142675b10_Holder kScopes;
+    Holder kScopes;
 
     void BeginObject();
     void BeginObjectValue();
@@ -1013,6 +1013,6 @@ void JsonWriter::BeginObjectValue()
 {
     bnet_impl_JsonBuilder_AddSeparator(this);
     kScopes.push_back(JsonScope(JsonScope::kObject, false));
-    bnet_impl_detail_FixedString_Append_17(this, "{ ", bnet_impl_StringUtil_CodePointLength_char("{ "));
+    bnet_impl_detail_FixedString_Append_4096_uint64(this, "{ ", bnet_impl_StringUtil_CodePointLength_char("{ "));
 }
 }   // namespace ns_bnet_impl_JsonBuilder_PushObjectBegin

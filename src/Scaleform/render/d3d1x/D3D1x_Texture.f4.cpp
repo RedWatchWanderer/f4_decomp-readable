@@ -102,7 +102,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_DepthStencilSurface_ctor
 
 // @f4 0x142142850
-namespace ns_Scaleform_Render_D3D1x_Texture_ctor_D3D1x_Texture_2 {
+namespace ns_Scaleform_Render_D3D1x_Texture_ctor_TextureFormat {
 namespace Scaleform {
 class AllocInfo;
 class MemoryHeap {
@@ -178,7 +178,7 @@ Scaleform::Render::D3D1x::Texture::Texture(TextureManagerLocks* pmanagerLocks,
     else pTextures=&Texture0;
     memset(pTextures,0,TextureCount*sizeof(HWTextureDesc));
 }
-}   // namespace ns_Scaleform_Render_D3D1x_Texture_ctor_D3D1x_Texture_2
+}   // namespace ns_Scaleform_Render_D3D1x_Texture_ctor_TextureFormat
 
 // @f4 0x142142900
 namespace ns_Scaleform_Render_Texture_ctor {
@@ -290,7 +290,7 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Texture_ctor
 
 // @f4 0x142143800
-namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_D3D1x_Texture {
+namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_ID3D11Texture2D {
 // src: PC_PDB_2019 0x142143800
 struct ID3D11Texture2D;
 
@@ -371,7 +371,7 @@ Render::Texture* TextureManager::CreateTexture(ID3D11Texture2D* pd3dtexture, Siz
 }
 
 } } }
-}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_D3D1x_Texture
+}   // namespace ns_Scaleform_Render_D3D1x_TextureManager_CreateTexture_ID3D11Texture2D
 
 // @f4 0x142144d50
 namespace ns_Scaleform_Render_D3D1x_TextureManager_Reset {

@@ -6,9 +6,10 @@
 #include "BSTArray.h"
 #include <new>
 #include <xmmintrin.h>
+#include <intrin.h>
 
 // @f4 0x14283a430
-namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_BSDismember_Blade {
+namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_Blade {
 struct Object;
 struct Object2;
 
@@ -41,14 +42,14 @@ extern unsigned char BSDismember_BSShaderDismembermentExtraData_sTag[];
 void* BSTArrayBase_ctor(void*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void* BSTArrayHeapAllocator_ctor(void*);
-void* NiExtraData_ctor_void(void*, void*);
+void* NiExtraData_ctor(void*, void*);
 void* NiExtraData_SetName(void*, void*);
-void* BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade(Object2*, int, int, void*);
+void* BSTArray_ConstructItems_Blade(Object2*, int, int, void*);
 
-void* BSDismember_BSShaderDismembermentExtraData_ctor_BSDismember_Blade(Object* apArg1, void* apArg2)
+void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(Object* apArg1, void* apArg2)
 {
     StackObj20 tmp;
-    NiExtraData_ctor_void(apArg1, apArg2);
+    NiExtraData_ctor(apArg1, apArg2);
     apArg1->m0 = BSDismember_BSShaderDismembermentExtraData_vftable;
     BSTArrayHeapAllocator_ctor(&apArg1->m18);
     Object2* sub = (Object2*)&apArg1->m18;
@@ -61,11 +62,11 @@ void* BSDismember_BSShaderDismembermentExtraData_ctor_BSDismember_Blade(Object* 
     int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, value6, 0xe0);
     if (result5 != -1)
     {
-        BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade(sub, result5, 1, apArg2);
+        BSTArray_ConstructItems_Blade(sub, result5, 1, apArg2);
     }
     return apArg1;
 }
-}   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_BSDismember_Blade
+}   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_Blade
 
 // @f4 0x14283a4e0
 namespace ns_BSDismember_BSShaderDismembermentExtraData_dtor {
@@ -147,7 +148,7 @@ struct BladeArray
 };
 
 // BSTArray<BSDismember::Blade,BSTArrayHeapAllocator>::ConstructItems<BSDismember::Blade const &>  // src: PDB 1.10.155
-void BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade(BladeArray* array, uint32_t index, uint32_t count, const Blade* items);
+void BSTArray_ConstructItems_Blade(BladeArray* array, uint32_t index, uint32_t count, const Blade* items);
 
 // BSDismember::BSShaderDismembermentExtraData  // src: PDB 1.10.155
 struct ShaderDismembermentExtraData
@@ -164,7 +165,7 @@ void BSDismember_BSShaderDismembermentExtraData_AddHitData(ShaderDismembermentEx
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&pArray->allocator);
     uint32_t index = pArray->base.AddUninitialized(functor, capacity, 0xE0u);
     if (index != 0xFFFFFFFFu)
-        BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade(pArray, index, 1u, arHitData);
+        BSTArray_ConstructItems_Blade(pArray, index, 1u, arHitData);
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_AddHitData
 
@@ -188,55 +189,55 @@ void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(Object* object, ui
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone
 
 // @f4 0x14283a5e0
-namespace ns_lambda_add382bf_ctor {
+namespace ns_BSShaderDismembermentData_lambda_add382bf_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_add382bf_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* BSShaderDismembermentData_lambda_add382bf_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_add382bf_ctor
+}   // namespace ns_BSShaderDismembermentData_lambda_add382bf_ctor
 
 // @f4 0x14283a5f0
-namespace ns_lambda_add382bf_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BSShaderDismembermentData_lambda_add382bf_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_add382bf_operator_call(unsigned int* apValue, void** appObject)
+bool BSShaderDismembermentData_lambda_add382bf_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_add382bf_operator_call
+}   // namespace ns_BSShaderDismembermentData_lambda_add382bf_operator_call
 
 // @f4 0x14283a680
-namespace ns_lambda_b4b30a1e_operator_call {
+namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_b4b30a1e_operator_call(void*, void** handle)
+bool BSShaderDismembermentData_lambda_b4b30a1e_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_b4b30a1e_operator_call
+}   // namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_operator_call
 
 // @f4 0x14283a6a0
-namespace ns_lambda_b4b30a1e_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_b4b30a1e_helper_func_cdecl(void* apArg)
+bool BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_b4b30a1e_helper_func_cdecl
+}   // namespace ns_BSShaderDismembermentData_lambda_b4b30a1e_helper_func_cdecl
 
 // @f4 0x14283a6d0
-namespace ns_BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade {
+namespace ns_BSTArray_ConstructItems_Blade {
 struct NiPoint3 {
     float x, y, z;
     NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
@@ -285,7 +286,7 @@ void BSTArray<BSDismember::Blade, BSTArrayHeapAllocator>::ConstructItems<const B
     for (unsigned i = 0; i < aiCount; ++i, ++next)
         new (next) BSDismember::Blade(aP0);
 }
-}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade
+}   // namespace ns_BSTArray_ConstructItems_Blade
 
 // @f4 0x14283a830
 namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_ctor {
@@ -353,7 +354,7 @@ void* BSDismember_BSShaderDismembermentExtraData_scalar_deleting_dtor(void* apAr
 
 // @f4 0x14283aa50
 namespace ns_BSTArray_BSDismember_Blade_BSTArrayHeapAllocator_Add {
-extern void BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade(uint8_t*, uint32_t, uint32_t, const void*);
+extern void BSTArray_ConstructItems_Blade(uint8_t*, uint32_t, uint32_t, const void*);
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
 uint32_t InsertHeapArrayValueOfSizeE0(uint8_t* fields, const void* value) {
@@ -362,7 +363,7 @@ uint32_t InsertHeapArrayValueOfSizeE0(uint8_t* fields, const void* value) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t index = entries->AddUninitialized(callback, heap->capacity, 0xe0);
     if (index != UINT32_MAX) {
-        BSTArray_ConstructItems_u_int_u_int_BSDismember_Blade(fields, index, 1, value);
+        BSTArray_ConstructItems_Blade(fields, index, 1, value);
     }
     return index;
 }
@@ -422,3 +423,65 @@ const void* BGSProcedureRangeExecState::BSDismember_BSShaderDismembermentExtraDa
     return &BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_GetRTTI
+
+// @f4 0x142b4bdc0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData
+
+// @f4 0x142b4bdd0
+namespace ns_init_BSDismember_BSShaderDismembermentExtraData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
+extern TypeInfo NiExtraData_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSShaderDismembermentExtraData type by name.  src: STRING "BSShaderDismembermentExtraData"
+void init_BSDismember_BSShaderDismembermentExtraData_ms_RTTI()
+{
+    NiRTTI_ctor(&BSDismember_BSShaderDismembermentExtraData_ms_RTTI, "BSShaderDismembermentExtraData", &NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSDismember_BSShaderDismembermentExtraData_ms_RTTI
+
+// @f4 0x142b4bdf0
+namespace ns_init_BSDismember_BSShaderDismembermentExtraData_sTag {
+class BSFixedString;
+
+extern BSFixedString BSDismember_BSShaderDismembermentExtraData_sTag;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSDismember_BSShaderDismembermentExtraData_sTag();
+
+// src: The initializer's string literal supplies the name.
+void InitializeDISFixedString()
+{
+    BSFixedString_ctor_char(&BSDismember_BSShaderDismembermentExtraData_sTag, "DIS");
+    atexit_atonexit(atexit_BSDismember_BSShaderDismembermentExtraData_sTag);
+}
+}   // namespace ns_init_BSDismember_BSShaderDismembermentExtraData_sTag
+
+// @f4 0x142c09490
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData
+
+// @f4 0x142c094a0
+namespace ns_atexit_BSDismember_BSShaderDismembermentExtraData_sTag {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSDismember_BSShaderDismembermentExtraData_sTag;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSDismember_BSShaderDismembermentExtraData_sTag() { BSFixedString_dtor(&BSDismember_BSShaderDismembermentExtraData_sTag); }
+}   // namespace ns_atexit_BSDismember_BSShaderDismembermentExtraData_sTag

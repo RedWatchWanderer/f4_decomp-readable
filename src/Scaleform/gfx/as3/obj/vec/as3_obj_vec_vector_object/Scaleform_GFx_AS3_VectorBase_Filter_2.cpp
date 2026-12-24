@@ -290,7 +290,7 @@ public:
     Value(double v) : Flags(kNumber) { Bonus.pWeakProxy = nullptr; value.VNumber = v; }
     Value(unsigned int v) : Flags(kUInt) { Bonus.pWeakProxy = nullptr; value.VS._1.VUInt = v; }
     Value(unsigned long v) : Flags(kUInt) { Bonus.pWeakProxy = nullptr; value.VS._1.VUInt = v; }
-    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(v); }
+    Value(Object* v) { Scaleform_GFx_AS3_Value_ctor_Object(v); }
     Value(const Value& other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) {
         other.AddRef();
     }
@@ -304,7 +304,7 @@ public:
         }
     }
 
-    void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(Object* v);
+    void Scaleform_GFx_AS3_Value_ctor_Object(Object* v);
 private:
     void AddRefInternal() const;
     void AddRefWeakRef() const;

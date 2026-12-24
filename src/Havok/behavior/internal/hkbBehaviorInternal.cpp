@@ -79,8 +79,8 @@ extern "C" {
 }
 
 extern const char HK_BEHAVIOR_KEYCODE[]; // the embedded keycode string
-extern const char string_1520[]; // the invalid-key message string
-extern const char string_1521[]; // the expired-key message string
+extern const char str_Product_hkb_Key_Code_is_invalid_or_is_fo[]; // the invalid-key message string
+extern const char str_Product_hkb_Key_Code_has_expired_or_is_f[]; // the expired-key message string
 
 // ours: reads one hexadecimal digit (inlined by the compiler at its call sites, as in the game)
 static inline int hexDigit(char c) {
@@ -142,7 +142,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
     }
 
     if (!keyValid) {
-        hkErrorMessage(string_1520);
+        hkErrorMessage(str_Product_hkb_Key_Code_is_invalid_or_is_fo);
         return 1;
     }
 
@@ -150,13 +150,13 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
 
     const char* dot = findChar(keycode, '.');
     if (!dot) {
-        hkErrorMessage(string_1520);
+        hkErrorMessage(str_Product_hkb_Key_Code_is_invalid_or_is_fo);
         return 1;
     }
     ++dot;
     dot = findChar(dot, '.');
     if (!dot) {
-        hkErrorMessage(string_1520);
+        hkErrorMessage(str_Product_hkb_Key_Code_is_invalid_or_is_fo);
         return 1;
     }
 
@@ -167,11 +167,11 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
         int64_t currentTime = hkGetSystemTime() >> 8;
         int64_t timeRemaining = static_cast<int64_t>(expiryVal) - currentTime;
         if (currentTime < 0x50e0d5) {
-            hkErrorMessage(string_1521);
+            hkErrorMessage(str_Product_hkb_Key_Code_has_expired_or_is_f);
             return 2;
         }
         if (static_cast<int64_t>(expiryVal) < currentTime) {
-            hkErrorMessage(string_1521);
+            hkErrorMessage(str_Product_hkb_Key_Code_has_expired_or_is_f);
             return 2;
         }
         if (timeRemaining > 0 && timeRemaining < 3375) result = 3;
@@ -204,7 +204,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
     int64_t totalFromStr = (totalDays * 86400) >> 8;
 
     if (hkAbs64(totalFromStr - static_cast<int64_t>(expiryVal)) > 1012) {
-        hkErrorMessage(string_1521);
+        hkErrorMessage(str_Product_hkb_Key_Code_has_expired_or_is_f);
         return 2;
     }
 
@@ -219,7 +219,7 @@ extern "C" int hkbProcessFlyingColors(hkBool& flyingColors) {
         total ^= 0xeeb647bdu;
         total &= 0x7fffffffu;
         if (static_cast<uint32_t>(clientHash) != total) {
-            hkErrorMessage(string_1520);
+            hkErrorMessage(str_Product_hkb_Key_Code_is_invalid_or_is_fo);
             return 1;
         }
     }

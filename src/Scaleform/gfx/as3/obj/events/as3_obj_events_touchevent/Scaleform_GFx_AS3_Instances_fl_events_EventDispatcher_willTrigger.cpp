@@ -13,7 +13,7 @@ namespace AS3 {
 namespace Instances {
 namespace fl_events {
 class EventDispatcher;
-extern __int64 Scaleform_HashSetBase_findIndexCore_AS3_Obj_Events_All(const void *, const ASString &, size_t);
+extern __int64 Scaleform_HashSetBase_findIndexCore_fl_events(const void *, const ASString &, size_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CaptureEventFlow(EventDispatcher *, void *, void *);
 extern void Scaleform_ArrayStaticBuff_Clear(void *);
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
@@ -39,7 +39,7 @@ struct ListenerMap {
     if (!table)
       return 0;
     ptrdiff_t i =
-        Scaleform_HashSetBase_findIndexCore_AS3_Obj_Events_All(this, type, type.pNode->HashFlags & table->SizeMask);
+        Scaleform_HashSetBase_findIndexCore_fl_events(this, type, type.pNode->HashFlags & table->SizeMask);
     return i >= 0 ? &table->Entries[i].data : 0;
   }
   ListenerArray **get(const ASString &type) const {

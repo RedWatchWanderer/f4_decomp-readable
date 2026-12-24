@@ -402,7 +402,7 @@ void BGSGamebryoSequenceGeneratorHolderSingleton::RetrieveEventsFromSequence(con
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence
 
 // @f4 0x14080b430
-namespace ns_lambda_bbf62e76_operator_call {
+namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call {
 struct NiAVObject;
 struct NiControllerSequence;
 
@@ -515,10 +515,10 @@ struct Lambda
     void* pEvents;
     uint8_t* pFound;
 
-    int lambda_bbf62e76_operator_call(NiAVObject* apObj) const;
+    int BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(NiAVObject* apObj) const;
 };
 
-int Lambda::lambda_bbf62e76_operator_call(NiAVObject* apObj) const
+int Lambda::BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(NiAVObject* apObj) const
 {
     NiControllerManager* mgr = NiControllerManager_GetNiControllerManager(apObj);
     NiControllerSequence* seq = mgr ? NiControllerManager_GetSequenceByName(mgr, BSFixedString_ctor_char(&MyFixedString(), pGen->m_pSequence)) : 0;
@@ -545,4 +545,4 @@ int Lambda::lambda_bbf62e76_operator_call(NiAVObject* apObj) const
     }
     return *pFound != 0;
 }
-}   // namespace ns_lambda_bbf62e76_operator_call
+}   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call

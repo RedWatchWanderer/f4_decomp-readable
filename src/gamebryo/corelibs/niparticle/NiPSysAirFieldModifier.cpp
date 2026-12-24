@@ -14,7 +14,7 @@ namespace ns_NiPSysAirFieldModifier_CreateClone {
 // on the game heap (memory context 0x3E), copies the base field-modifier
 // members, then sets the clone's direction from the original's.
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct Point3_NiPSysAirFieldModifier_CreateClone
 {
@@ -44,8 +44,8 @@ extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysAirFieldModifier_CreateClone
 {
-	explicit ContextSave_NiPSysAirFieldModifier_CreateClone(uint32_t a_context) : old(etMemContextS_2) { etMemContextS_2 = a_context; }
-	void Restore() { etMemContextS_2 = old; }
+	explicit ContextSave_NiPSysAirFieldModifier_CreateClone(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
+	void Restore() { etMemContextS = old; }
 	uint32_t old;
 };
 
@@ -124,7 +124,7 @@ inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
-void NiPoint3_LoadBinary_NiStream(NiPoint3* point, NiStream* stream);
+void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysAirFieldModifier
 {
 	char pad00[0x60];
@@ -145,7 +145,7 @@ void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const NiP
 void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream* stream)
 {
 	NiPSysFieldModifier_LoadBinary(self, stream);
-	NiPoint3_LoadBinary_NiStream(&self->direction, stream);
+	NiPoint3_LoadBinary(&self->direction, stream);
 	NiPSysAirFieldModifier_SetDirection(self, &self->direction);
 	StreamRead(stream, &self->airFriction, 4);
 	StreamRead(stream, &self->inheritVelocity, 4);
@@ -191,7 +191,7 @@ typedef uint64_t (*StoredCallback4)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback5)(uint64_t, uint64_t, uint64_t);
 typedef uint64_t (*StoredCallback6)(uint64_t, uint64_t, uint64_t);
 void NiPSysFieldModifier_SaveBinary();
-void NiPoint3_SaveBinary_NiStream(uint64_t, uint64_t);
+void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysAirFieldModifier_SaveBinary(int64_t argument1,int64_t argument2)
 
@@ -205,7 +205,7 @@ void NiPSysAirFieldModifier_SaveBinary(int64_t argument1,int64_t argument2)
 
   NiPSysFieldModifier_SaveBinary();
 
-  NiPoint3_SaveBinary_NiStream((uint64_t)(argument1 + 0x60),(uint64_t)(argument2));
+  NiPoint3_SaveBinary((uint64_t)(argument1 + 0x60),(uint64_t)(argument2));
 
   value1 = *(int64_t **)(argument2 + 0x3a0);
 
@@ -260,7 +260,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 extern "C" void* NiPSysAirFieldModifier_ctor(void* obj);
-extern "C" __declspec(thread) uint32_t etMemContextS_2;
+extern "C" __declspec(thread) uint32_t etMemContextS;
 extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool zero);
 
 struct AutoTag {
@@ -268,13 +268,13 @@ struct AutoTag {
 
     AutoTag(uint32_t v)
     {
-        prev = etMemContextS_2;
-        etMemContextS_2 = v;
+        prev = etMemContextS;
+        etMemContextS = v;
     }
 
     ~AutoTag()
     {
-        etMemContextS_2 = prev;
+        etMemContextS = prev;
     }
 };
 
@@ -305,7 +305,7 @@ namespace ns_NiPSysAirFieldModifier_ProcessClone {
 // cloned field object when one was made, else keeps the original one.
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
@@ -318,7 +318,7 @@ struct CloneMap {
     bool Lookup(NiObject* k, NiObject*& v) const
     {
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (uint64_t)k, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
         if (entries) {
             Entry* e = &entries[hash & (capacity - 1)];

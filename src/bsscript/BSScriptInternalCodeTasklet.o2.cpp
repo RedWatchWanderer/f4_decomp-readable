@@ -22,26 +22,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_231cc2d7_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_231cc2d7_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg
 
@@ -69,29 +69,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3332;
+extern char str_empty;
+extern char str_Cannot_remove_values_from_an_array_with;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3332, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_remove_values_from_an_array_with, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMsg
 
@@ -118,8 +118,8 @@ extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 void BSFixedString_ctor_char(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, const FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(ErrorFormatter* formatter, const char* message, int32_t severity, char* buffer, uint32_t capacity);
+FixedString* BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
+void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* message, int32_t severity, char* buffer, uint32_t capacity);
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
@@ -150,11 +150,11 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
     if (message.text == EmptyMessage().text)
     {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*context)->formatter, "Cannot add values to an array with a negative or zero count", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Cannot add values to an array with a negative or zero count", 2, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
 
-    return BSFixedString_operator_assign_BSFixedString(output, &message);
+    return BSFixedString_operator_assign(output, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2a657124_GetErrorMsg
 
@@ -182,29 +182,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3335;
+extern char str_empty;
+extern char str_Cannot_create_a_struct_into_a_non_struct;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3335, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_create_a_struct_into_a_non_struct, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMsg
 
@@ -227,13 +227,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -249,15 +249,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Boolean values cannot be greater than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be greater than another", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_37c06a68_GetErrorMsg
 
@@ -275,33 +275,33 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_38168a79_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_38168a79_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_38168a79_GetErrorMsg
 
 // @f4 0x142785250
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg {
-extern const unsigned char string_2[];   // string data the shared empty name is built from
-extern const char string_3331[];            // "Array remove count must be an integer"
+extern const unsigned char str_empty[];   // string data the shared empty name is built from
+extern const char str_Array_remove_count_must_be_an_integer[];            // "Array remove count must be an integer"
 extern unsigned BSFixedString_QEmptyString_local_static_guard;                // one-time-initialization guard of the shared empty name
 
 // A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
@@ -340,8 +340,8 @@ struct CachedArrayErrorMessage
 
 void BSFixedString_ctor_char(BSFixedString* apString, const unsigned char* apSource);  // BSFixedString::BSFixedString
 void BSFixedString_operator_shl(BSFixedString* apString, const char* apText);            // BSFixedString::operator<<
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* apTarget, const BSFixedString* arSource); // BSFixedString::operator=
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(BSScriptStack* apStack, const char* apFormat, int aeSeverity,
+void BSFixedString_operator_assign(BSFixedString* apTarget, const BSFixedString* arSource); // BSFixedString::operator=
+void BSScript_FormatError_Stack(BSScriptStack* apStack, const char* apFormat, int aeSeverity,
 	char* apBuffer, unsigned int auiBufferSize);                            // BSScript::FormatError
 void atexit_atonexit(void (*apCallback)(void));                               // atexit
 void atexit_BSFixedString_QEmptyString_empty();                                                       // dynamic atexit destructor for 'empty'
@@ -353,7 +353,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg(Cached
 	if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
 	{
 		BSFixedString_QEmptyString_local_static_guard |= 1;
-		BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+		BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
 		atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
 	}
 
@@ -362,12 +362,12 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg(Cached
 
 		if (apError->sCachedValue._data == BSFixedString_QEmptyString_empty._data)
 		{
-			BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(apError->Functor->__this->pStack, string_3331, 2, apOut, 0x400);
+			BSScript_FormatError_Stack(apError->Functor->__this->pStack, str_Array_remove_count_must_be_an_integer, 2, apOut, 0x400);
 			BSFixedString_operator_shl(&apError->sCachedValue, apOut);
 		}
 	}
 
-	return BSFixedString_operator_assign_BSFixedString(arMessage, &apError->sCachedValue);
+	return BSFixedString_operator_assign(arMessage, &apError->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg
 
@@ -385,26 +385,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_3b3fc679_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_3b3fc679_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3b3fc679_GetErrorMsg
 
@@ -427,13 +427,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -449,15 +449,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Struct values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Struct values cannot be less than another", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_GetErrorMsg
 
@@ -485,29 +485,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3336;
+extern char str_empty;
+extern char str_Variable_isn_t_a_struct_and_therefore_ha;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3336, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_a_struct_and_therefore_ha, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMsg
 
@@ -515,14 +515,14 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMs
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetErrorMsg {
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern char string_2[];
+extern char str_empty[];
 extern char atexit_BSFixedString_QEmptyString_empty_address[];
 
 void BSFixedString_ctor_char(BSFixedString* object, const char* text);
 void BSFixedString_operator_shl(BSFixedString* object, const char* text);
-BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* destination, const BSFixedString* source);
+BSFixedString& BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source);
 void atexit_atonexit(void* destructor);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* formatter, const char* reason, int kind, char* buffer, int size);
+void BSScript_FormatError_Stack(void* formatter, const char* reason, int kind, char* buffer, int size);
 
 struct MessageInner {
     char pad[0x10];
@@ -544,17 +544,17 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetError
     int initialized = BSFixedString_QEmptyString_local_static_guard;
     if (!(initialized & 1)) {
         BSFixedString_QEmptyString_local_static_guard = initialized | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (self->cachedMessage.pData == BSFixedString_QEmptyString_empty.pData) {
         char buffer[0x400];
         MessageOuter* outer = self->outer;
         MessageInner* inner = outer->inner;
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(inner->formatter, "Struct variable name must be a string", 2, buffer, 0x400);
+        BSScript_FormatError_Stack(inner->formatter, "Struct variable name must be a string", 2, buffer, 0x400);
         BSFixedString_operator_shl(&self->cachedMessage, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(&out, &self->cachedMessage);
+    return BSFixedString_operator_assign(&out, &self->cachedMessage);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetErrorMsg
 
@@ -582,29 +582,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3342;
+extern char str_empty;
+extern char str_Cannot_access_a_member_variable_of_a_non;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3342, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_access_a_member_variable_of_a_non, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMsg
 
@@ -627,13 +627,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -649,15 +649,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Boolean values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5752f5e0_GetErrorMsg
 
@@ -675,26 +675,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_59e0bd90_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_59e0bd90_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_59e0bd90_GetErrorMsg
 
@@ -721,8 +721,8 @@ extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 void BSFixedString_ctor_char(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, const FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(ErrorFormatter* formatter, const char* message, int32_t severity, char* buffer, uint32_t capacity);
+FixedString* BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
+void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* message, int32_t severity, char* buffer, uint32_t capacity);
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
@@ -753,11 +753,11 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
     if (message.text == EmptyMessage().text)
     {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*context)->formatter, "Arrays cannot be greater than another", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Arrays cannot be greater than another", 2, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
 
-    return BSFixedString_operator_assign_BSFixedString(output, &message);
+    return BSFixedString_operator_assign(output, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_65e3ac93_GetErrorMsg
 
@@ -785,29 +785,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3321;
+extern char str_empty;
+extern char str_Cannot_create_an_array_into_a_non_array;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3321, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_create_an_array_into_a_non_array, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMsg
 
@@ -830,13 +830,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -852,15 +852,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Array remove position must be an integer", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Array remove position must be an integer", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_713d9943_GetErrorMsg
 
@@ -883,13 +883,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -905,15 +905,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Variable isn't an array and cannot be searched", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Variable isn't an array and cannot be searched", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_71627b81_GetErrorMsg
 
@@ -936,13 +936,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -958,22 +958,22 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Boolean values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_732bf4c6_GetErrorMsg
 
 // @f4 0x142785ae0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMsg {
-extern const unsigned char string_2[];   // string data the shared empty name is built from
-extern const char string_3318[];            // "Arrays cannot be greater than another"
+extern const unsigned char str_empty[];   // string data the shared empty name is built from
+extern const char str_Arrays_cannot_be_greater_than_another[];            // "Arrays cannot be greater than another"
 extern unsigned BSFixedString_QEmptyString_local_static_guard;                // one-time-initialization guard of the shared empty name
 
 // A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
@@ -1012,8 +1012,8 @@ struct CachedArrayErrorMessage
 
 void BSFixedString_ctor_char(BSFixedString* apString, const unsigned char* apSource);  // BSFixedString::BSFixedString
 void BSFixedString_operator_shl(BSFixedString* apString, const char* apText);            // BSFixedString::operator<<
-void BSFixedString_operator_assign_BSFixedString(BSFixedString* apTarget, const BSFixedString* arSource); // BSFixedString::operator=
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(BSScriptStack* apStack, const char* apFormat, int aeSeverity,
+void BSFixedString_operator_assign(BSFixedString* apTarget, const BSFixedString* arSource); // BSFixedString::operator=
+void BSScript_FormatError_Stack(BSScriptStack* apStack, const char* apFormat, int aeSeverity,
 	char* apBuffer, unsigned int auiBufferSize);                            // BSScript::FormatError
 void atexit_atonexit(void (*apCallback)(void));                               // atexit
 void atexit_BSFixedString_QEmptyString_empty();                                                       // dynamic atexit destructor for 'empty'
@@ -1025,7 +1025,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMsg(Cached
 	if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
 	{
 		BSFixedString_QEmptyString_local_static_guard |= 1;
-		BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+		BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
 		atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
 	}
 
@@ -1034,12 +1034,12 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMsg(Cached
 
 		if (apError->sCachedValue._data == BSFixedString_QEmptyString_empty._data)
 		{
-			BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(apError->Functor->__this->pStack, string_3318, 2, apOut, 0x400);
+			BSScript_FormatError_Stack(apError->Functor->__this->pStack, str_Arrays_cannot_be_greater_than_another, 2, apOut, 0x400);
 			BSFixedString_operator_shl(&apError->sCachedValue, apOut);
 		}
 	}
 
-	return BSFixedString_operator_assign_BSFixedString(arMessage, &apError->sCachedValue);
+	return BSFixedString_operator_assign(arMessage, &apError->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMsg
 
@@ -1062,13 +1062,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -1084,15 +1084,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7b19da4d_GetErrorMsg
 
@@ -1110,26 +1110,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_7ee7fcb4_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_7ee7fcb4_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ee7fcb4_GetErrorMsg
 
@@ -1152,13 +1152,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -1174,15 +1174,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Cannot set an object to a non-string state", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot set an object to a non-string state", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_GetErrorMsg
 
@@ -1190,15 +1190,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg {
 extern int32_t BSFixedString_QEmptyString_local_static_guard;
 extern void* BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern char atexit_BSFixedString_QEmptyString_empty_address;
-extern char string_3339;
+extern char str_Self_variable_is_read_only_cannot_assign;
 
 extern void BSFixedString_ctor_char(void*, const char*);
 extern void atexit_atonexit(void*);
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void*, const char*, int, char*, int);
+extern void BSScript_FormatError_Stack(void*, const char*, int, char*, int);
 extern void BSFixedString_operator_shl(void*, const char*);
-extern void BSFixedString_operator_assign_BSFixedString(void*, void*);
+extern void BSFixedString_operator_assign(void*, void*);
 
 struct Str {
     void* ptr;
@@ -1228,18 +1228,18 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* 
     int32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if (!(guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 
     if (self->str.ptr == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
         Node* node = self->holder->node;
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(node->data, &string_3339, 2, buffer, 0x400);
+        BSScript_FormatError_Stack(node->data, &str_Self_variable_is_read_only_cannot_assign, 2, buffer, 0x400);
         BSFixedString_operator_shl(&self->str, buffer);
     }
 
-    BSFixedString_operator_assign_BSFixedString(lambda, &self->str);
+    BSFixedString_operator_assign(lambda, &self->str);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg
 
@@ -1262,13 +1262,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -1284,15 +1284,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Arrays cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Arrays cannot be less than another", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8862c08c_GetErrorMsg
 
@@ -1312,30 +1312,30 @@ struct CachedErrorMessage
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern int32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
-extern const char string_3327[];
+extern const char str_empty[];
+extern const char str_Variable_isn_t_an_array_and_cannot_be_in[];
 void atexit_BSFixedString_QEmptyString_empty();
 void atexit_atonexit(void (*cleanup)());
 void BSFixedString_ctor_char(FixedString*, const char*);
 void BSFixedString_operator_shl(FixedString*, const char*);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString*, const FixedString*);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void*, const char*, uint32_t, char*, uint32_t);
+FixedString* BSFixedString_operator_assign(FixedString*, const FixedString*);
+void BSScript_FormatError_Stack(void*, const char*, uint32_t, char*, uint32_t);
 
 FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg(FixedString* result)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message.value == BSFixedString_QEmptyString_empty.value)
     {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(source->details->arguments, string_3327, 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack(source->details->arguments, str_Variable_isn_t_an_array_and_cannot_be_in, 2, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &message);
+    return BSFixedString_operator_assign(result, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8f75d074_GetErrorMsg
 
@@ -1358,13 +1358,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -1380,15 +1380,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Array size must be an integer", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Array size must be an integer", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_8faa52d4_GetErrorMsg
 
@@ -1413,11 +1413,11 @@ struct CachedErrorMessage
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 
 void BSFixedString_ctor_char(FixedString* string, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* output, const FixedString* source);
-void lambda_9685fa74_operator_call(ErrorContext* context, FixedString* message);
+FixedString* BSFixedString_operator_assign(FixedString* output, const FixedString* source);
+void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(ErrorContext* context, FixedString* message);
 int atexit_atonexit(void (*cleanup)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -1426,12 +1426,12 @@ FixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message.entry == BSFixedString_QEmptyString_empty.entry)
-        lambda_9685fa74_operator_call(context, &message);
-    return BSFixedString_operator_assign_BSFixedString(output, &message);
+        BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(context, &message);
+    return BSFixedString_operator_assign(output, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9685fa74_GetErrorMsg
 
@@ -1454,13 +1454,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -1476,15 +1476,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_99f4dfdd_GetErrorMsg
 
@@ -1502,26 +1502,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_aa90b4a2_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_aa90b4a2_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_aa90b4a2_GetErrorMsg
 
@@ -1544,13 +1544,13 @@ struct ErrorMessageSource {
     void* translator;
 };
 
-extern void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* translator, const char* key, int flags, char* buffer, int bufferSize);
-extern void BSFixedString_operator_assign_BSFixedString(BSFixedString* out, const BSFixedString* source);
+extern void BSScript_FormatError_Stack(void* translator, const char* key, int flags, char* buffer, int bufferSize);
+extern void BSFixedString_operator_assign(BSFixedString* out, const BSFixedString* source);
 extern "C" int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 
 // Lazily translated error message, cached in a BSFixedString.  src: reasoned name (string literal below)
 class CachedErrorMessage {
@@ -1566,15 +1566,15 @@ void CachedErrorMessage::GetMessage(BSFixedString* out)
 {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(string_2);
+        BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString(str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*source)->translator, "Array insert position must be an integer", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Array insert position must be an integer", 2, buffer, 0x400);
         message = buffer;
     }
-    BSFixedString_operator_assign_BSFixedString(out, &message);
+    BSFixedString_operator_assign(out, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b223b0b0_GetErrorMsg
 
@@ -1592,26 +1592,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_b27aa35e_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_b27aa35e_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b27aa35e_GetErrorMsg
 
@@ -1643,12 +1643,12 @@ struct CachedErrorMessage
 
 extern ScriptString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 
 void BSFixedString_ctor_char(ScriptString* string, const char* text);
 void BSFixedString_operator_shl(ScriptString* string, const char* text);
-ScriptString* BSFixedString_operator_assign_BSFixedString(ScriptString* output, const ScriptString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(ErrorFormatter* formatter, const char* format, int32_t severity,
+ScriptString* BSFixedString_operator_assign(ScriptString* output, const ScriptString* source);
+void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* format, int32_t severity,
                    char* buffer, uint32_t capacity);
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
@@ -1658,16 +1658,16 @@ ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambd
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (message.entry == BSFixedString_QEmptyString_empty.entry)
     {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*context)->formatter, "Array start index must be an integer", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Array start index must be an integer", 2, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(output, &message);
+    return BSFixedString_operator_assign(output, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b32fc1ec_GetErrorMsg
 
@@ -1685,26 +1685,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_be5583c8_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_be5583c8_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_be5583c8_GetErrorMsg
 
@@ -1736,12 +1736,12 @@ struct CachedErrorMessage
 
 extern ScriptString BSFixedString_QEmptyString_empty;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
-extern const char string_2[];
+extern const char str_empty[];
 
 void BSFixedString_ctor_char(ScriptString* string, const char* text);
 void BSFixedString_operator_shl(ScriptString* string, const char* text);
-ScriptString* BSFixedString_operator_assign_BSFixedString(ScriptString* output, const ScriptString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(ErrorFormatter* formatter, const char* format, int32_t severity,
+ScriptString* BSFixedString_operator_assign(ScriptString* output, const ScriptString* source);
+void BSScript_FormatError_Stack(ErrorFormatter* formatter, const char* format, int32_t severity,
                    char* buffer, uint32_t capacity);
 int atexit_atonexit(void (*callback)());
 void atexit_BSFixedString_QEmptyString_empty();
@@ -1757,10 +1757,10 @@ ScriptString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambd
     if (message.entry == BSFixedString_QEmptyString_empty.entry)
     {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int((*context)->formatter, "Type of element to find doesn't match array element type", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Type of element to find doesn't match array element type", 2, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(output, &message);
+    return BSFixedString_operator_assign(output, &message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c27e0645_GetErrorMsg
 
@@ -1778,26 +1778,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_c78f3e46_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_c78f3e46_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c78f3e46_GetErrorMsg
 
@@ -1825,29 +1825,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3324;
+extern char str_empty;
+extern char str_Variable_isn_t_an_array_of_structs_and_c;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3324, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_an_array_of_structs_and_c, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMsg
 
@@ -1865,26 +1865,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_dc3cd416_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_dc3cd416_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_dc3cd416_GetErrorMsg
 
@@ -1912,29 +1912,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3328;
+extern char str_empty;
+extern char str_Cannot_insert_a_value_into_an_array_with;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3328, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Cannot_insert_a_value_into_an_array_with, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMsg
 
@@ -1952,26 +1952,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_df72233b_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_df72233b_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_df72233b_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_df72233b_GetErrorMsg
 
@@ -1990,10 +1990,10 @@ struct ErrorContext {
 };
 
 // The "array element index must be an integer" text.  src: string in the executable
-extern "C" char string_2[];
+extern "C" char str_empty[];
 
 // The format text handed to the formatter.  src: string in the executable
-extern "C" char string_3323[];
+extern "C" char str_Array_element_index_must_be_an_integer[];
 
 // The interned message the whole program shares, and the flag that guards its
 // one-time construction.  src: reasoned name (function-local static)
@@ -2010,13 +2010,13 @@ extern "C" void BSFixedString_ctor_char(void* self, const char* text);
 extern "C" int atexit_atonexit(void* table);
 
 // Formats the detailed message for the offending element.  src: reasoned name
-extern "C" void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* owner, const char* format, int argument, char* buffer, uint32_t size);
+extern "C" void BSScript_FormatError_Stack(void* owner, const char* format, int argument, char* buffer, uint32_t size);
 
 // Assigns text to an interned string.  src: reasoned name
 extern "C" void BSFixedString_operator_shl(void* self, const char* text);
 
 // Assigns one interned string to another.  src: reasoned name
-extern "C" void BSFixedString_operator_assign_BSFixedString(void* dest, const void* source);
+extern "C" void BSFixedString_operator_assign(void* dest, const void* source);
 
 // Builds the "array element index must be an integer" diagnostic and hands the
 // caller the message.  src: reasoned name
@@ -2025,19 +2025,19 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg(ErrorC
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
 
     if (self->message.data == BSFixedString_QEmptyString_empty)
     {
         char buffer[0x400];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(*reinterpret_cast<void**>(static_cast<char*>(*self->provider) + 0x10),
-                      string_3323, 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack(*reinterpret_cast<void**>(static_cast<char*>(*self->provider) + 0x10),
+                      str_Array_element_index_must_be_an_integer, 2, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&self->message, buffer);
     }
 
-    BSFixedString_operator_assign_BSFixedString(out, &self->message);
+    BSFixedString_operator_assign(out, &self->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg
 
@@ -2065,29 +2065,29 @@ struct CachedErrorMessage {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3330;
+extern char str_empty;
+extern char str_Variable_isn_t_an_array_and_cannot_be_re;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds the cached error text on first use and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg(CachedErrorMessage* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3330, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_an_array_and_cannot_be_re, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMsg
 
@@ -2105,26 +2105,26 @@ struct MessageObject {
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern StringHandle BSFixedString_QEmptyString_empty;
-extern char string_2;
+extern char str_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
 
 void BSFixedString_ctor_char(StringHandle* handle, const char* text);
 void atexit_atonexit(void (*function)());
-void lambda_f096702f_operator_call(void* owner, StringHandle* name);
-void* BSFixedString_operator_assign_BSFixedString(void* destination, StringHandle* name);
+void BSScriptInternalCodeTasklet_lambda_f096702f_operator_call(void* owner, StringHandle* name);
+void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg(MessageObject* object, void* destination)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
-        lambda_f096702f_operator_call(object->owner, &object->name);
+        BSScriptInternalCodeTasklet_lambda_f096702f_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign_BSFixedString(destination, &object->name);
+    return BSFixedString_operator_assign(destination, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f096702f_GetErrorMsg
 
@@ -2152,29 +2152,29 @@ struct MessageObject {
 
 extern FixedString BSFixedString_QEmptyString_empty;
 extern unsigned int BSFixedString_QEmptyString_local_static_guard;
-extern char string_2;
-extern char string_3330;
+extern char str_empty;
+extern char str_Variable_isn_t_an_array_and_cannot_be_re;
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*function)());
 void BSFixedString_operator_shl(FixedString* destination, const char* text);
-FixedString* BSFixedString_operator_assign_BSFixedString(FixedString* destination, FixedString* source);
-void BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(void* sink, const char* format, int count, char* buffer, int size);
+FixedString* BSFixedString_operator_assign(FixedString* destination, FixedString* source);
+void BSScript_FormatError_Stack(void* sink, const char* format, int count, char* buffer, int size);
 
 // Builds a cached text on first use, formats the object's message if it is still the default, and copies it to the result.
 FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg(MessageObject* cached, FixedString* result)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &string_2);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, &str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_BSScript_Stack_char_BSScript_ErrorLogger_Severity_char_u_int(cached->holder->context->sink, &string_3330, 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->sink, &str_Variable_isn_t_an_array_and_cannot_be_re, 2, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
-    return BSFixedString_operator_assign_BSFixedString(result, &cached->message);
+    return BSFixedString_operator_assign(result, &cached->message);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMsg
 
@@ -2435,16 +2435,16 @@ void BSScript_VariableArray::SetAllocSize(uint32_t newSize)
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x142787810
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_impl_Copy_lambda_14bc8f35 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_203;
+extern const void* const std_Func_impl_vftable_lambda_14bc8f35;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -2454,7 +2454,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2480,7 +2480,7 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_14bc8f35_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_203;
+        copy->vtable = &std_Func_impl_vftable_lambda_14bc8f35;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
@@ -2488,19 +2488,19 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_14bc8f35_Copy(const ScriptArrayCal
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_impl_Copy_lambda_14bc8f35
 
 // @f4 0x1427878a0
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_impl_Copy_lambda_16114c1d {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_202;
+extern const void* const std_Func_impl_vftable_lambda_16114c1d;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -2510,7 +2510,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2535,26 +2535,26 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_16114c1d_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_202;
+        copy->vtable = &std_Func_impl_vftable_lambda_16114c1d;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_impl_Copy_lambda_16114c1d
 
 // @f4 0x142787930
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_impl_Copy_lambda_4651b87c {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_199;
+extern const void* const std_Func_impl_vftable_lambda_4651b87c;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -2564,7 +2564,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2588,27 +2588,27 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4651b87c_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_199;
+        copy->vtable = &std_Func_impl_vftable_lambda_4651b87c;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_impl_Copy_lambda_4651b87c
 
 // @f4 0x1427879b0
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_4 {
+namespace ns_std_Func_impl_Copy_lambda_76127435 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_76127435...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 0: _Copy (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_205;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_76127435;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -2619,7 +2619,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -2632,7 +2632,7 @@ struct Lambda76127435FuncImpl
 {
     template <class Other>
     Lambda76127435FuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_205), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_76127435), callee(func), allocator(al)
     {
     }
     Lambda76127435FuncImpl* _Copy(void* where);
@@ -2649,21 +2649,21 @@ Lambda76127435FuncImpl* Lambda76127435FuncImpl::_Copy(void* where)
     new (where) Lambda76127435FuncImpl(callee);
     return static_cast<Lambda76127435FuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_4
+}   // namespace ns_std_Func_impl_Copy_lambda_76127435
 
 // @f4 0x142787a20
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_5 {
+namespace ns_std_Func_impl_Copy_lambda_a448cbea {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a448cbea...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 0: _Copy (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_201;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_a448cbea;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -2674,7 +2674,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -2687,7 +2687,7 @@ struct Lambdaa448cbeaFuncImpl
 {
     template <class Other>
     Lambdaa448cbeaFuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_201), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_a448cbea), callee(func), allocator(al)
     {
     }
     Lambdaa448cbeaFuncImpl* _Copy(void* where);
@@ -2704,19 +2704,19 @@ Lambdaa448cbeaFuncImpl* Lambdaa448cbeaFuncImpl::_Copy(void* where)
     new (where) Lambdaa448cbeaFuncImpl(callee);
     return static_cast<Lambdaa448cbeaFuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_5
+}   // namespace ns_std_Func_impl_Copy_lambda_a448cbea
 
 // @f4 0x142787a90
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_6 {
+namespace ns_std_Func_impl_Copy_lambda_b39e6330 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_204;
+extern const void* const std_Func_impl_vftable_lambda_b39e6330;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -2726,7 +2726,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -2750,27 +2750,27 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_b39e6330_Copy(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_204;
+        copy->vtable = &std_Func_impl_vftable_lambda_b39e6330;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_6
+}   // namespace ns_std_Func_impl_Copy_lambda_b39e6330
 
 // @f4 0x142787b10
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_7 {
+namespace ns_std_Func_impl_Copy_lambda_c295031e {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c295031e...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 0: _Copy (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_200;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_c295031e;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -2781,7 +2781,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -2794,7 +2794,7 @@ struct Lambdac295031eFuncImpl
 {
     template <class Other>
     Lambdac295031eFuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_200), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_c295031e), callee(func), allocator(al)
     {
     }
     Lambdac295031eFuncImpl* _Copy(void* where);
@@ -2811,21 +2811,21 @@ Lambdac295031eFuncImpl* Lambdac295031eFuncImpl::_Copy(void* where)
     new (where) Lambdac295031eFuncImpl(callee);
     return static_cast<Lambdac295031eFuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_7
+}   // namespace ns_std_Func_impl_Copy_lambda_c295031e
 
 // @f4 0x142787b80
-namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_8 {
+namespace ns_std_Func_impl_Copy_lambda_d2f89bfd {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_d2f89bfd...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 0: _Copy (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_206;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_d2f89bfd;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -2836,7 +2836,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -2849,7 +2849,7 @@ struct Lambdad2f89bfdFuncImpl
 {
     template <class Other>
     Lambdad2f89bfdFuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_206), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_d2f89bfd), callee(func), allocator(al)
     {
     }
     Lambdad2f89bfdFuncImpl* _Copy(void* where);
@@ -2866,10 +2866,10 @@ Lambdad2f89bfdFuncImpl* Lambdad2f89bfdFuncImpl::_Copy(void* where)
     new (where) Lambdad2f89bfdFuncImpl(callee);
     return static_cast<Lambdad2f89bfdFuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Copy_BSScriptInternalCodeTasklet_8
+}   // namespace ns_std_Func_impl_Copy_lambda_d2f89bfd
 
 // @f4 0x142787bf0
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_impl_Delete_this_lambda_14bc8f35 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_14bc8f35...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -2916,10 +2916,10 @@ void Lambda14bc8f35FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_impl_Delete_this_lambda_14bc8f35
 
 // @f4 0x142787c50
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_impl_Delete_this_lambda_16114c1d {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_16114c1d...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -2966,10 +2966,10 @@ void Lambda16114c1dFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_impl_Delete_this_lambda_16114c1d
 
 // @f4 0x142787cb0
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_impl_Delete_this_lambda_4651b87c {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_4651b87c...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3016,10 +3016,10 @@ void Lambda4651b87cFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_impl_Delete_this_lambda_4651b87c
 
 // @f4 0x142787d10
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_4 {
+namespace ns_std_Func_impl_Delete_this_lambda_76127435 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_76127435...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3066,10 +3066,10 @@ void Lambda76127435FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_4
+}   // namespace ns_std_Func_impl_Delete_this_lambda_76127435
 
 // @f4 0x142787d70
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_5 {
+namespace ns_std_Func_impl_Delete_this_lambda_a448cbea {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a448cbea...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3116,10 +3116,10 @@ void Lambdaa448cbeaFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_5
+}   // namespace ns_std_Func_impl_Delete_this_lambda_a448cbea
 
 // @f4 0x142787dd0
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_6 {
+namespace ns_std_Func_impl_Delete_this_lambda_b39e6330 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_b39e6330...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3166,10 +3166,10 @@ void Lambdab39e6330FuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_6
+}   // namespace ns_std_Func_impl_Delete_this_lambda_b39e6330
 
 // @f4 0x142787e30
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_7 {
+namespace ns_std_Func_impl_Delete_this_lambda_c295031e {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c295031e...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3216,10 +3216,10 @@ void Lambdac295031eFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_7
+}   // namespace ns_std_Func_impl_Delete_this_lambda_c295031e
 
 // @f4 0x142787e90
-namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_8 {
+namespace ns_std_Func_impl_Delete_this_lambda_d2f89bfd {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_d2f89bfd...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then hand
 // the block back to the thread scrap heap).
@@ -3266,10 +3266,10 @@ void Lambdad2f89bfdFuncImpl::_Delete_this(bool deallocate)
     if (deallocate)
         al.deallocate(this, 1);
 }
-}   // namespace ns_std_Func_impl_Delete_this_BSScriptInternalCodeTasklet_8
+}   // namespace ns_std_Func_impl_Delete_this_lambda_d2f89bfd
 
 // @f4 0x142787ef0
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_impl_Do_call_lambda_14bc8f35 {
 struct Object;
 
 struct Object
@@ -3278,16 +3278,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_14bc8f35_operator_call(void*);
+void BSScriptInternalCodeTasklet_lambda_14bc8f35_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalCodeTasklet(Object* apArg1)
+void std_Func_impl_Do_call_lambda_14bc8f35(Object* apArg1)
 {
-    lambda_14bc8f35_operator_call(&apArg1->m8);
+    BSScriptInternalCodeTasklet_lambda_14bc8f35_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_impl_Do_call_lambda_14bc8f35
 
 // @f4 0x142787f00
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_impl_Do_call_lambda_16114c1d {
 struct Object;
 
 struct Object
@@ -3296,16 +3296,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_16114c1d_operator_call(void*);
+void BSScriptInternalCodeTasklet_lambda_16114c1d_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalCodeTasklet_2(Object* apArg1)
+void std_Func_impl_Do_call_lambda_16114c1d(Object* apArg1)
 {
-    lambda_16114c1d_operator_call(&apArg1->m8);
+    BSScriptInternalCodeTasklet_lambda_16114c1d_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_impl_Do_call_lambda_16114c1d
 
 // @f4 0x142787f10
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_impl_Do_call_lambda_4651b87c {
 // src: reasoned (the captured form)
 struct Form
 {
@@ -3319,7 +3319,7 @@ void    BSScript_Internal_CodeTasklet_GetArrayElement(void* vm, void* variable, 
 // src: reasoned (the lambda object of a std::function: captures at 0x08 and 0x10)
 struct BindLambda
 {
-    void* std_Func_impl_Do_call_BSScriptInternalCodeTasklet_3(void* variable);
+    void* std_Func_impl_Do_call_lambda_4651b87c(void* variable);
 
     void*           vtable;
     Form* form; // 0x08
@@ -3327,7 +3327,7 @@ struct BindLambda
 };
 
 // The std::function call: binds the variable to the captured form (id 0 unless the form is of kind 3).
-void* BindLambda::std_Func_impl_Do_call_BSScriptInternalCodeTasklet_3(void* variable)
+void* BindLambda::std_Func_impl_Do_call_lambda_4651b87c(void* variable)
 {
     Form* f = form;
     uint32_t formID = BSScript_TypeInfo_GetRawType(f) == 3 ? f->formID : 0;
@@ -3335,10 +3335,10 @@ void* BindLambda::std_Func_impl_Do_call_BSScriptInternalCodeTasklet_3(void* vari
     BSScript_Internal_CodeTasklet_GetArrayElement(vm, variable, formID, &result);
     return result;
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_impl_Do_call_lambda_4651b87c
 
 // @f4 0x142787f70
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_4 {
+namespace ns_std_Func_impl_Do_call_lambda_76127435 {
 struct Object;
 
 struct Object
@@ -3347,16 +3347,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_76127435_operator_call(void*);
+void BSScriptInternalCodeTasklet_lambda_76127435_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalCodeTasklet_4(Object* apArg1)
+void std_Func_impl_Do_call_lambda_76127435(Object* apArg1)
 {
-    lambda_76127435_operator_call(&apArg1->m8);
+    BSScriptInternalCodeTasklet_lambda_76127435_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_4
+}   // namespace ns_std_Func_impl_Do_call_lambda_76127435
 
 // @f4 0x142787f80
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_5 {
+namespace ns_std_Func_impl_Do_call_lambda_a448cbea {
 struct Object;
 
 struct Object
@@ -3365,16 +3365,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_a448cbea_operator_call(void*);
+void BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalCodeTasklet_5(Object* apArg1)
+void std_Func_impl_Do_call_lambda_a448cbea(Object* apArg1)
 {
-    lambda_a448cbea_operator_call(&apArg1->m8);
+    BSScriptInternalCodeTasklet_lambda_a448cbea_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_5
+}   // namespace ns_std_Func_impl_Do_call_lambda_a448cbea
 
 // @f4 0x142787f90
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_6 {
+namespace ns_std_Func_impl_Do_call_lambda_b39e6330 {
 // An interned engine string: just the pointer to its shared block.  src: RTTI
 class BSFixedString {
 public:
@@ -3385,7 +3385,7 @@ private:
 };
 
 // Builds the default (empty) string.  src: traced callee
-extern "C" void* BSFixedString_ctor_void(BSFixedString* string);
+extern "C" void* BSFixedString_ctor(BSFixedString* string);
 
 // Assigns the string stored in a tagged source record.  src: traced callee
 extern "C" void BSScript_ByteCode_Argument_GetStringLiteral(void* source, BSFixedString* string);
@@ -3401,12 +3401,12 @@ struct NameOwner {
 };
 
 // Resolves a key to the record stored under its name.  src: reasoned name
-void* std_Func_impl_Do_call_BSScriptInternalCodeTasklet_6(NameOwner* self, void* key)
+void* std_Func_impl_Do_call_lambda_b39e6330(NameOwner* self, void* key)
 {
     void* result;
     {
         BSFixedString name;
-        BSFixedString_ctor_void(&name);
+        BSFixedString_ctor(&name);
 
         BSScript_ByteCode_Argument_GetStringLiteral(self->source, &name);
 
@@ -3416,10 +3416,10 @@ void* std_Func_impl_Do_call_BSScriptInternalCodeTasklet_6(NameOwner* self, void*
 
     return result;
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_6
+}   // namespace ns_std_Func_impl_Do_call_lambda_b39e6330
 
 // @f4 0x142788000
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_7 {
+namespace ns_std_Func_impl_Do_call_lambda_c295031e {
 struct Object;
 
 struct Object
@@ -3428,16 +3428,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_c295031e_operator_call(void*);
+void BSScriptInternalCodeTasklet_lambda_c295031e_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalCodeTasklet_7(Object* apArg1)
+void std_Func_impl_Do_call_lambda_c295031e(Object* apArg1)
 {
-    lambda_c295031e_operator_call(&apArg1->m8);
+    BSScriptInternalCodeTasklet_lambda_c295031e_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_7
+}   // namespace ns_std_Func_impl_Do_call_lambda_c295031e
 
 // @f4 0x142788010
-namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_8 {
+namespace ns_std_Func_impl_Do_call_lambda_d2f89bfd {
 struct Object;
 
 struct Object
@@ -3446,16 +3446,16 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void lambda_d2f89bfd_operator_call(void*);
+void BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call(void*);
 
-void std_Func_impl_Do_call_BSScriptInternalCodeTasklet_8(Object* apArg1)
+void std_Func_impl_Do_call_lambda_d2f89bfd(Object* apArg1)
 {
-    lambda_d2f89bfd_operator_call(&apArg1->m8);
+    BSScriptInternalCodeTasklet_lambda_d2f89bfd_operator_call(&apArg1->m8);
 }
-}   // namespace ns_std_Func_impl_Do_call_BSScriptInternalCodeTasklet_8
+}   // namespace ns_std_Func_impl_Do_call_lambda_d2f89bfd
 
 // @f4 0x142788020
-namespace ns_std_Func_class_Empty_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet {
 class NiRefObject {
 public:
     bool IsNull();
@@ -3469,24 +3469,24 @@ bool NiRefObject::IsNull()
 {
     return reference == 0;
 }
-}   // namespace ns_std_Func_class_Empty_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet
 
 // @f4 0x142788030
-namespace ns_std_Func_class_Empty_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
 class NiRefObject {
 public:
-    bool std_Func_class_Empty_BSScriptInternalCodeTasklet();
+    bool std_Func_class_Empty_Variable();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* reference;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSScriptInternalCodeTasklet()
+bool NiRefObject::std_Func_class_Empty_Variable()
 {
     return reference == 0;
 }
-}   // namespace ns_std_Func_class_Empty_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788040
 namespace ns_std_Callable_base_lambda_14bc8f35_0_Get_BSScriptInternalCodeTasklet {
@@ -3621,163 +3621,163 @@ void* std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet_2(void
 }   // namespace ns_std_Callable_base_lambda_d2f89bfd_0_Get_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788140
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_impl_Get_lambda_14bc8f35 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet(UnkObject* self) {
+void* std_Func_impl_Get_lambda_14bc8f35(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_impl_Get_lambda_14bc8f35
 
 // @f4 0x142788150
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_impl_Get_lambda_16114c1d {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_2(UnkObject* self) {
+void* std_Func_impl_Get_lambda_16114c1d(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_impl_Get_lambda_16114c1d
 
 // @f4 0x142788160
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_impl_Get_lambda_4651b87c {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_3(UnkObject* self) {
+void* std_Func_impl_Get_lambda_4651b87c(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_impl_Get_lambda_4651b87c
 
 // @f4 0x142788170
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_4 {
+namespace ns_std_Func_impl_Get_lambda_76127435 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_4(UnkObject* self) {
+void* std_Func_impl_Get_lambda_76127435(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_4
+}   // namespace ns_std_Func_impl_Get_lambda_76127435
 
 // @f4 0x142788180
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_5 {
+namespace ns_std_Func_impl_Get_lambda_a448cbea {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_5(UnkObject* self) {
+void* std_Func_impl_Get_lambda_a448cbea(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_5
+}   // namespace ns_std_Func_impl_Get_lambda_a448cbea
 
 // @f4 0x142788190
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_6 {
+namespace ns_std_Func_impl_Get_lambda_b39e6330 {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_6(UnkObject* self) {
+void* std_Func_impl_Get_lambda_b39e6330(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_6
+}   // namespace ns_std_Func_impl_Get_lambda_b39e6330
 
 // @f4 0x1427881a0
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_7 {
+namespace ns_std_Func_impl_Get_lambda_c295031e {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_7(UnkObject* self) {
+void* std_Func_impl_Get_lambda_c295031e(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_7
+}   // namespace ns_std_Func_impl_Get_lambda_c295031e
 
 // @f4 0x1427881b0
-namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_8 {
+namespace ns_std_Func_impl_Get_lambda_d2f89bfd {
 struct UnkObject {
     uint64_t unk00;
     uint8_t unk08;
 };
 
-void* std_Func_impl_Get_BSScriptInternalCodeTasklet_8(UnkObject* self) {
+void* std_Func_impl_Get_lambda_d2f89bfd(UnkObject* self) {
     return &self->unk08;
 }
-}   // namespace ns_std_Func_impl_Get_BSScriptInternalCodeTasklet_8
+}   // namespace ns_std_Func_impl_Get_lambda_d2f89bfd
 
 // @f4 0x1427881c0
-namespace ns_std_Func_class_Local_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet {
 class NiPointer {
 public:
-    bool std_Func_class_Local_BSScriptInternalCodeTasklet();
+    bool std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_BSScriptInternalCodeTasklet()
+bool NiPointer::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet
 
 // @f4 0x1427881d0
-namespace ns_std_Func_class_Local_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
 class NiPointer {
 public:
-    bool std_Func_class_Local_BSScriptInternalCodeTasklet_2();
+    bool std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_BSScriptInternalCodeTasklet_2()
+bool NiPointer::std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_class_Local_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
 // @f4 0x1427881e0
-namespace ns_std_Func_class_Local_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_class_Local_bool_Variable {
 class NiPointer {
 public:
-    bool std_Func_class_Local_BSScriptInternalCodeTasklet_3();
+    bool std_Func_class_Local_bool_Variable();
 
     void* vtable;
     uint8_t pad8[0x10];
     void* pointer;
 };
 
-bool NiPointer::std_Func_class_Local_BSScriptInternalCodeTasklet_3()
+bool NiPointer::std_Func_class_Local_bool_Variable()
 {
     return pointer == this;
 }
-}   // namespace ns_std_Func_class_Local_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_class_Local_bool_Variable
 
 // @f4 0x1427881f0
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_impl_Move_lambda_14bc8f35 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_203;
+extern const void* const std_Func_impl_vftable_lambda_14bc8f35;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -3787,7 +3787,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -3813,7 +3813,7 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_14bc8f35_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl4*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl4)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_203;
+        copy->vtable = &std_Func_impl_vftable_lambda_14bc8f35;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
@@ -3821,19 +3821,19 @@ ScriptArrayCallbackImpl4* ThreadScrapFunction_14bc8f35_Move(const ScriptArrayCal
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_impl_Move_lambda_14bc8f35
 
 // @f4 0x142788280
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_impl_Move_lambda_16114c1d {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_202;
+extern const void* const std_Func_impl_vftable_lambda_16114c1d;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -3843,7 +3843,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -3868,26 +3868,26 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_16114c1d_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl3*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl3)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_202;
+        copy->vtable = &std_Func_impl_vftable_lambda_16114c1d;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
         copy->capture2 = impl->capture2;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_impl_Move_lambda_16114c1d
 
 // @f4 0x142788310
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_impl_Move_lambda_4651b87c {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_199;
+extern const void* const std_Func_impl_vftable_lambda_4651b87c;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -3897,7 +3897,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -3921,27 +3921,27 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_4651b87c_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_199;
+        copy->vtable = &std_Func_impl_vftable_lambda_4651b87c;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_impl_Move_lambda_4651b87c
 
 // @f4 0x142788390
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_4 {
+namespace ns_std_Func_impl_Move_lambda_76127435 {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_76127435...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 1: _Move (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_205;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_76127435;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -3952,7 +3952,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -3965,7 +3965,7 @@ struct Lambda76127435FuncImpl
 {
     template <class Other>
     Lambda76127435FuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_205), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_76127435), callee(func), allocator(al)
     {
     }
     Lambda76127435FuncImpl* _Move(void* where);
@@ -3982,21 +3982,21 @@ Lambda76127435FuncImpl* Lambda76127435FuncImpl::_Move(void* where)
     new (where) Lambda76127435FuncImpl(callee);
     return static_cast<Lambda76127435FuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_4
+}   // namespace ns_std_Func_impl_Move_lambda_76127435
 
 // @f4 0x142788400
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_5 {
+namespace ns_std_Func_impl_Move_lambda_a448cbea {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_a448cbea...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 1: _Move (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_201;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_a448cbea;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -4007,7 +4007,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -4020,7 +4020,7 @@ struct Lambdaa448cbeaFuncImpl
 {
     template <class Other>
     Lambdaa448cbeaFuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_201), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_a448cbea), callee(func), allocator(al)
     {
     }
     Lambdaa448cbeaFuncImpl* _Move(void* where);
@@ -4037,19 +4037,19 @@ Lambdaa448cbeaFuncImpl* Lambdaa448cbeaFuncImpl::_Move(void* where)
     new (where) Lambdaa448cbeaFuncImpl(callee);
     return static_cast<Lambdaa448cbeaFuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_5
+}   // namespace ns_std_Func_impl_Move_lambda_a448cbea
 
 // @f4 0x142788470
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_6 {
+namespace ns_std_Func_impl_Move_lambda_b39e6330 {
 // vtable of the _Func_impl for this lambda
-extern const void* const std_Func_impl_vftable_204;
+extern const void* const std_Func_impl_vftable_lambda_b39e6330;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void* MemoryManager_GetThreadScrapHeap(void* pool);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* scrapHeap, size_t size, size_t alignment);
+void* ScrapHeap_Allocate(void* scrapHeap, size_t size, size_t alignment);
 
 // The thread scrap-heap STL allocator the function object was built with.
 struct ThreadScrapSTLAllocator {
@@ -4059,7 +4059,7 @@ struct ThreadScrapSTLAllocator {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), size, 8);
     }
     volatile uint32_t unused;
 };
@@ -4083,27 +4083,27 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_b39e6330_Move(const ScriptArrayCal
         copy = static_cast<ScriptArrayCallbackImpl2*>(allocator.allocate(sizeof(ScriptArrayCallbackImpl2)));
     }
     if (copy) {
-        copy->vtable = &std_Func_impl_vftable_204;
+        copy->vtable = &std_Func_impl_vftable_lambda_b39e6330;
         copy->capture0 = impl->capture0;
         copy->capture1 = impl->capture1;
     }
     return copy;
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_6
+}   // namespace ns_std_Func_impl_Move_lambda_b39e6330
 
 // @f4 0x1427884f0
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_7 {
+namespace ns_std_Func_impl_Move_lambda_c295031e {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_c295031e...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 1: _Move (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_200;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_c295031e;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -4114,7 +4114,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -4127,7 +4127,7 @@ struct Lambdac295031eFuncImpl
 {
     template <class Other>
     Lambdac295031eFuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_200), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_c295031e), callee(func), allocator(al)
     {
     }
     Lambdac295031eFuncImpl* _Move(void* where);
@@ -4144,21 +4144,21 @@ Lambdac295031eFuncImpl* Lambdac295031eFuncImpl::_Move(void* where)
     new (where) Lambdac295031eFuncImpl(callee);
     return static_cast<Lambdac295031eFuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_7
+}   // namespace ns_std_Func_impl_Move_lambda_c295031e
 
 // @f4 0x142788560
-namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_8 {
+namespace ns_std_Func_impl_Move_lambda_d2f89bfd {
 // src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_d2f89bfd...>, BSTThreadScrapSTLAllocator<void>, ...>,
 // virtual slot 1: _Move (VS2012 <functional>: clone the empty lambda into the given storage or a fresh thread
 // scrap heap block).
 
-extern const void* std_Func_impl_vftable_206;   // the _Func_impl vtable
+extern const void* std_Func_impl_vftable_lambda_d2f89bfd;   // the _Func_impl vtable
 extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
 extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
 void MemoryManager_UpdateInitState(void* singleton, int* state);
 void* MemoryManager_GetThreadScrapHeap(void* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(void* heap, size_t size, uint32_t alignment);
+void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTThreadScrapSTLAllocator
 {
@@ -4169,7 +4169,7 @@ struct BSTThreadScrapSTLAllocator
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
+        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), count * 0x10, 8);
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -4182,7 +4182,7 @@ struct Lambdad2f89bfdFuncImpl
 {
     template <class Other>
     Lambdad2f89bfdFuncImpl(const Other& func, const BSTThreadScrapSTLAllocator& al = BSTThreadScrapSTLAllocator())
-        : vftable(&std_Func_impl_vftable_206), callee(func), allocator(al)
+        : vftable(&std_Func_impl_vftable_lambda_d2f89bfd), callee(func), allocator(al)
     {
     }
     Lambdad2f89bfdFuncImpl* _Move(void* where);
@@ -4199,106 +4199,106 @@ Lambdad2f89bfdFuncImpl* Lambdad2f89bfdFuncImpl::_Move(void* where)
     new (where) Lambdad2f89bfdFuncImpl(callee);
     return static_cast<Lambdad2f89bfdFuncImpl*>(where);
 }
-}   // namespace ns_std_Func_impl_Move_BSScriptInternalCodeTasklet_8
+}   // namespace ns_std_Func_impl_Move_lambda_d2f89bfd
 
 // @f4 0x142788620
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_impl_Target_type_lambda_14bc8f35 {
 // src: reasoned name
 
 extern unsigned char lambda_14bc8f35_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet()
+void* std_Func_impl_Target_type_lambda_14bc8f35()
 {
     return lambda_14bc8f35_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_impl_Target_type_lambda_14bc8f35
 
 // @f4 0x142788630
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_impl_Target_type_lambda_16114c1d {
 // src: reasoned name
 
 extern unsigned char lambda_16114c1d_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_2()
+void* std_Func_impl_Target_type_lambda_16114c1d()
 {
     return lambda_16114c1d_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_impl_Target_type_lambda_16114c1d
 
 // @f4 0x142788640
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_impl_Target_type_lambda_4651b87c {
 // src: reasoned name
 
 extern unsigned char lambda_4651b87c_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_3()
+void* std_Func_impl_Target_type_lambda_4651b87c()
 {
     return lambda_4651b87c_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_impl_Target_type_lambda_4651b87c
 
 // @f4 0x142788650
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_4 {
+namespace ns_std_Func_impl_Target_type_lambda_76127435 {
 // src: RTTI - virtual slot 3 of std::_Func_impl, the _Target_type() accessor:
 // it returns the type_info of the stored closure type, which is data.
 extern "C" char lambda_76127435_RTTI_Type_Descriptor;
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_4()
+void* std_Func_impl_Target_type_lambda_76127435()
 {
     return &lambda_76127435_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_4
+}   // namespace ns_std_Func_impl_Target_type_lambda_76127435
 
 // @f4 0x142788660
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_5 {
+namespace ns_std_Func_impl_Target_type_lambda_a448cbea {
 // src: reasoned name
 
 extern unsigned char lambda_a448cbea_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_5()
+void* std_Func_impl_Target_type_lambda_a448cbea()
 {
     return lambda_a448cbea_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_5
+}   // namespace ns_std_Func_impl_Target_type_lambda_a448cbea
 
 // @f4 0x142788670
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_6 {
+namespace ns_std_Func_impl_Target_type_lambda_b39e6330 {
 // src: reasoned name
 
 extern unsigned char lambda_b39e6330_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_6()
+void* std_Func_impl_Target_type_lambda_b39e6330()
 {
     return lambda_b39e6330_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_6
+}   // namespace ns_std_Func_impl_Target_type_lambda_b39e6330
 
 // @f4 0x142788680
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_7 {
+namespace ns_std_Func_impl_Target_type_lambda_c295031e {
 // src: reasoned name
 
 extern unsigned char lambda_c295031e_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_7()
+void* std_Func_impl_Target_type_lambda_c295031e()
 {
     return lambda_c295031e_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_7
+}   // namespace ns_std_Func_impl_Target_type_lambda_c295031e
 
 // @f4 0x142788690
-namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_8 {
+namespace ns_std_Func_impl_Target_type_lambda_d2f89bfd {
 // src: reasoned name
 
 extern unsigned char lambda_d2f89bfd_RTTI_Type_Descriptor[];
 
-void* std_Func_impl_Target_type_BSScriptInternalCodeTasklet_8()
+void* std_Func_impl_Target_type_lambda_d2f89bfd()
 {
     return lambda_d2f89bfd_RTTI_Type_Descriptor;
 }
-}   // namespace ns_std_Func_impl_Target_type_BSScriptInternalCodeTasklet_8
+}   // namespace ns_std_Func_impl_Target_type_lambda_d2f89bfd
 
 // @f4 0x1427886a0
-namespace ns_std_Func_class_Tidy_BSScriptInternalCodeTasklet {
+namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4319,7 +4319,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScriptInternalCodeTasklet(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4328,10 +4328,10 @@ void std_Func_class_Tidy_BSScriptInternalCodeTasklet(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_BSScriptInternalCodeTasklet
+}   // namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet
 
 // @f4 0x1427886d0
-namespace ns_std_Func_class_Tidy_BSScriptInternalCodeTasklet_2 {
+namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4352,7 +4352,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScriptInternalCodeTasklet_2(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4361,10 +4361,10 @@ void std_Func_class_Tidy_BSScriptInternalCodeTasklet_2(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_BSScriptInternalCodeTasklet_2
+}   // namespace ns_std_Func_class_Tidy_BSScript_Variable_BSScriptInternalCodeTasklet_2
 
 // @f4 0x142788700
-namespace ns_std_Func_class_Tidy_BSScriptInternalCodeTasklet_3 {
+namespace ns_std_Func_class_Tidy_bool_Variable {
 // Private stand-in (Q5 debt): block released through its vft slot 4.
 struct OwnedBlock239D {
     virtual void open();     // 0x00
@@ -4385,7 +4385,7 @@ struct OwnerBlock239D {
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSScriptInternalCodeTasklet_3(OwnerBlock239D* self)
+void std_Func_class_Tidy_bool_Variable(OwnerBlock239D* self)
 {
     OwnedBlock239D* block = self->owned;
 
@@ -4394,10 +4394,10 @@ void std_Func_class_Tidy_BSScriptInternalCodeTasklet_3(OwnerBlock239D* self)
         self->owned = NULL;
     }
 }
-}   // namespace ns_std_Func_class_Tidy_BSScriptInternalCodeTasklet_3
+}   // namespace ns_std_Func_class_Tidy_bool_Variable
 
 // @f4 0x142788730
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_14bc8f35 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4408,21 +4408,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_14bc8f35(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 48;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_14bc8f35
 
 // @f4 0x142788780
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_2 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_16114c1d {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4433,21 +4433,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_2(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_16114c1d(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 40;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_2
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_16114c1d
 
 // @f4 0x1427887d0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_3 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_4651b87c {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4458,21 +4458,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_3(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_4651b87c(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_3
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_4651b87c
 
 // @f4 0x142788820
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_4 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_76127435 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4483,21 +4483,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_4(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_76127435(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 16;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_4
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_76127435
 
 // @f4 0x142788870
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_5 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_a448cbea {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4508,21 +4508,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_5(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_a448cbea(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 16;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_5
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_a448cbea
 
 // @f4 0x1427888c0
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_6 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b39e6330 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4533,21 +4533,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_6(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_b39e6330(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 32;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_6
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b39e6330
 
 // @f4 0x142788910
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_7 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c295031e {
 struct MemoryManager;
 struct ScrapHeap;
 struct ScratchAllocator;
@@ -4561,19 +4561,19 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, size_t alignment);
+void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, size_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_7(ScratchAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_c295031e(ScratchAllocator*, size_t count)
 {
     size_t bytes = count * sizeof(Entry);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ScrapHeap_Allocate_u_int64_u_int64(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), bytes, __alignof(Entry));
+    return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), bytes, __alignof(Entry));
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_7
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_c295031e
 
 // @f4 0x142788960
-namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_8 {
+namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_d2f89bfd {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4584,21 +4584,21 @@ class ScrapHeap;
 class ScrapAllocator;
 
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
-extern void* ScrapHeap_Allocate_u_int64_u_int64(ScrapHeap* heap, size_t bytes, uint32_t alignment);
+extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
-void* BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_8(ScrapAllocator*, size_t count)
+void* BSTThreadScrapSTLAllocator_allocate_lambda_d2f89bfd(ScrapAllocator*, size_t count)
 {
     const size_t bytes = count * 16;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    return ScrapHeap_Allocate_u_int64_u_int64(heap, bytes, 8);
+    return ScrapHeap_Allocate(heap, bytes, 8);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_BSScriptInternalCodeTasklet_8
+}   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_d2f89bfd
 
 // @f4 0x1427889b0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_14bc8f35 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4611,7 +4611,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_14bc8f35(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4619,10 +4619,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet(ScrapAllo
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_14bc8f35
 
 // @f4 0x142788a00
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_2 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_16114c1d {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4635,7 +4635,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_2(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_16114c1d(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4643,10 +4643,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_2(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_2
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_16114c1d
 
 // @f4 0x142788a50
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_3 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_4651b87c {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4659,7 +4659,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_3(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_4651b87c(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4667,10 +4667,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_3(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_3
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_4651b87c
 
 // @f4 0x142788aa0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_4 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_76127435 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4683,7 +4683,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_4(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_76127435(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4691,10 +4691,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_4(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_4
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_76127435
 
 // @f4 0x142788af0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_5 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_a448cbea {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4707,7 +4707,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_5(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_a448cbea(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4715,10 +4715,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_5(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_5
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_a448cbea
 
 // @f4 0x142788b40
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_6 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_b39e6330 {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4731,7 +4731,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_6(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_b39e6330(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4739,10 +4739,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_6(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_6
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_b39e6330
 
 // @f4 0x142788b90
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_7 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c295031e {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4755,7 +4755,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_7(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_c295031e(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4763,10 +4763,10 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_7(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_7
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_c295031e
 
 // @f4 0x142788be0
-namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_8 {
+namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_d2f89bfd {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -4779,7 +4779,7 @@ class ScrapAllocator;
 extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_8(ScrapAllocator*, void* block)
+void BSTThreadScrapSTLAllocator_deallocate_lambda_d2f89bfd(ScrapAllocator*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4787,7 +4787,7 @@ void BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_8(ScrapAl
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     ScrapHeap_Deallocate(heap, block);
 }
-}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_BSScriptInternalCodeTasklet_8
+}   // namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_d2f89bfd
 
 // @f4 0x142b48ff0
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet {
@@ -4807,7 +4807,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BSScriptInternalCodeTasklet()
 
 // @f4 0x142b49020
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BSScriptInternalCodeTasklet[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4815,7 +4815,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet();
 
 void init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalCodeTasklet, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BSScriptInternalCodeTasklet, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BSScriptInternalCodeTasklet
@@ -4854,7 +4854,7 @@ void init_BSScript_Constants_sStateVarNameC_BSScriptInternalCodeTasklet()
 
 // @f4 0x142b490b0
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -4862,7 +4862,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCode
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalCodeTasklet

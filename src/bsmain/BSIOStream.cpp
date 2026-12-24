@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 // @f4 0x141cc5880
-namespace ns_BSIOStreamTraits_ctor_char_bool_BSResource_Location_bool {
+namespace ns_BSIOStreamTraits_ctor_char {
 // src: PC_PDB_2019 0x141cc5880
 
 namespace BSResource {
@@ -100,10 +100,10 @@ BSIOStreamTraits::BSIOStreamTraits(char const* apNameText, bool abWriteable,
         bValid = (pStream->lockAndQuery() == 0);
     }
 }
-}   // namespace ns_BSIOStreamTraits_ctor_char_bool_BSResource_Location_bool
+}   // namespace ns_BSIOStreamTraits_ctor_char
 
 // @f4 0x141cc5940
-namespace ns_BSIOStreamTraits_ctor_BSIOStream {
+namespace ns_BSIOStreamTraits_ctor_BSTSmartPointer {
 class BSFixedString
 {
 public:
@@ -220,7 +220,7 @@ BSIOStreamTraits::BSIOStreamTraits(const BSTSmartPointer<BSResource::Stream, BST
     if (spStream)
         spStream->GetName(FileName);
 }
-}   // namespace ns_BSIOStreamTraits_ctor_BSIOStream
+}   // namespace ns_BSIOStreamTraits_ctor_BSTSmartPointer
 
 // @f4 0x141cc5a20
 namespace ns_BSIOStreamTraits_Read {
@@ -569,7 +569,7 @@ template TOStream<BSIOStreamTraits>::TOStream(const BSIOStreamTraits& aRhs);
 }   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_ctor
 
 // @f4 0x141cc6250
-namespace ns_BSIOStreamTraits_ctor_BSIOStreamTraits {
+namespace ns_BSIOStreamTraits_ctor {
 // Stand-in for the string member at +0x10 (copied by the callee).
 struct FixedStrHandle {
     void* handle;
@@ -589,7 +589,7 @@ struct RefHandle {
     FixedStrHandle name;    // +0x10
 };
 
-FixedStrHandle* BSFixedString_ctor_BSFixedString(FixedStrHandle* dst, const FixedStrHandle* src);
+FixedStrHandle* BSFixedString_ctor_2(FixedStrHandle* dst, const FixedStrHandle* src);
 
 RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
 {
@@ -606,10 +606,10 @@ RefHandle* BSIOStreamTraits_ctor(RefHandle* dst, const RefHandle* src)
         } while (cur != exp);
     }
     dst->flag = src->flag;
-    BSFixedString_ctor_BSFixedString(&dst->name, &src->name);
+    BSFixedString_ctor_2(&dst->name, &src->name);
     return dst;
 }
-}   // namespace ns_BSIOStreamTraits_ctor_BSIOStreamTraits
+}   // namespace ns_BSIOStreamTraits_ctor
 
 // @f4 0x141cc6320
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_dtor {

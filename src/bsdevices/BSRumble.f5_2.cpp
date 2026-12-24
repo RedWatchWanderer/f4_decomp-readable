@@ -93,7 +93,7 @@ namespace
 	{
 		float afElapsedTime;	// 00
 
-		inline void lambda_88d37b3a_operator_call(float& arRumble, BSTArray<Pattern, BSTArrayHeapAllocator>& arPatterns) const
+		inline void BSRumble_lambda_88d37b3a_operator_call(float& arRumble, BSTArray<Pattern, BSTArrayHeapAllocator>& arPatterns) const
 		{
 			BSTArray<Pattern, BSTArrayHeapAllocator>::iterator it = arPatterns.begin();
 			while (it != arPatterns.end())
@@ -138,12 +138,12 @@ namespace
 	};
 }
 
-extern BSSpinLock RumbleLock_2;
+extern BSSpinLock RumbleLock;
 extern uint32_t AutoRumblePauseObjCount;
 extern BSTArray<Timed, BSTArrayHeapAllocator> BigMotorDiscreteA;
 extern BSTArray<Timed, BSTArrayHeapAllocator> SmallMotorDiscreteA;
 extern BSTArray<Continuous, BSTArrayHeapAllocator> BigMotorContinuousA;
-extern BSTArray<Continuous, BSTArrayHeapAllocator> SmallMotorContinuousA_2;
+extern BSTArray<Continuous, BSTArrayHeapAllocator> SmallMotorContinuousA;
 extern BSTArray<Pattern, BSTArrayHeapAllocator> BigMotorPatternA;
 extern BSTArray<Pattern, BSTArrayHeapAllocator> SmallMotorPatternA;
 extern float fSmallVibrationFactor_uValue_str;
@@ -151,7 +151,7 @@ extern float fBigVibrationFactor_uValue_str;
 extern bool bRumble;
 extern uint32_t uiLeftMotorMax;
 extern uint32_t uiRightMotorMax;
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 namespace Rumble
 {
@@ -159,7 +159,7 @@ namespace Rumble
 // src: PC_PDB_2019 0x141b264a0
 void Update(float afElapsedTime)
 {
-	BSAutoLock<BSSpinLock> autoLock(RumbleLock_2);
+	BSAutoLock<BSSpinLock> autoLock(RumbleLock);
 
 	if (AutoRumblePauseObjCount != 0)
 		return;
@@ -190,9 +190,9 @@ void Update(float afElapsedTime)
 			itTimed = BigMotorDiscreteA.RemoveFast(itTimed);
 	}
 
-	patternUpdater.lambda_88d37b3a_operator_call(fbigRumble, BigMotorPatternA);
+	patternUpdater.BSRumble_lambda_88d37b3a_operator_call(fbigRumble, BigMotorPatternA);
 
-	for (Continuous& rContinuous : SmallMotorContinuousA_2)
+	for (Continuous& rContinuous : SmallMotorContinuousA)
 	{
 		if (fsmallRumble <= rContinuous.fIntensity)
 			fsmallRumble = rContinuous.fIntensity;
@@ -212,7 +212,7 @@ void Update(float afElapsedTime)
 			itTimedSmall = SmallMotorDiscreteA.RemoveFast(itTimedSmall);
 	}
 
-	patternUpdater.lambda_88d37b3a_operator_call(fsmallRumble, SmallMotorPatternA);
+	patternUpdater.BSRumble_lambda_88d37b3a_operator_call(fsmallRumble, SmallMotorPatternA);
 
 	fsmallRumble *= fSmallVibrationFactor_uValue_str;
 	fbigRumble *= fBigVibrationFactor_uValue_str;
@@ -229,7 +229,7 @@ void Update(float afElapsedTime)
 	{
 		uint16_t usBigRumble = (uint16_t)((float)uiLeftMotorMax * fbigRumble);
 		uint16_t usSmallRumble = (uint16_t)((float)uiRightMotorMax * fsmallRumble);
-		BSGamepadDevice* pGamepad = BSTSingletonSDMBase_pinstanceS_116->QGamepad();
+		BSGamepadDevice* pGamepad = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QGamepad();
 		if (pGamepad)
 			pGamepad->SetVibration((float)usBigRumble, (float)usSmallRumble);
 	}

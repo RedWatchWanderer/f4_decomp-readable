@@ -18,8 +18,8 @@ protected:
 }
 
 extern const char HKS_DUMP_SIGNATURE[];
-extern uint8_t string_1739;
-extern uint8_t string_1740;
+extern uint8_t str_TNIL;
+extern uint8_t str_TUI64;
 
 inline int IsLittle(uint8_t *self)
 {
@@ -50,7 +50,7 @@ void hkbInternal::hks::BytecodeWriter::dumpHeader()
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0xd);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(5);
-    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(&string_1739), 5);
+    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(&str_TNIL), 5);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(1);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(9);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)((uint8_t *)("TBOOLEAN")), 9);
@@ -83,7 +83,7 @@ void hkbInternal::hks::BytecodeWriter::dumpHeader()
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)((uint8_t *)("TCFUNCTION")), 0xb);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0xb);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(6);
-    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(&string_1740), 6);
+    ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)(&str_TUI64), 6);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(0xc);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpInt(8);
     ((::hkbInternal::hks::BytecodeWriter *)(self))->dumpBlock((void const *)((uint8_t *)("TSTRUCT")), 8);

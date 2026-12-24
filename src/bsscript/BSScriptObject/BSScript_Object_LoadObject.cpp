@@ -18,7 +18,7 @@ class BSStorage {
     virtual int read(size_t, void*) const = 0;
 };
 
-extern int BSsprintf_char_u_int64_char(char* apBuffer, size_t auiSize, const char* apFormat, ...);
+extern int BSsprintf_char_uint64(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
 // Pages of N elements chained by a next pointer behind the elements.
 class ScrapHeap;
@@ -66,7 +66,7 @@ template <class T, class Alloc, unsigned int N> class BSTObjectArena : public Al
 };
 
 // Thread-local memory context (offset 0x9c0 of the thread block), saved and restored around the function.
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 
 template <class T> static inline bool Read(const BSStorage& storage, T& value) {
     T read;
@@ -78,15 +78,15 @@ template <class T> static inline bool Read(const BSStorage& storage, T& value) {
 
 struct MemoryContext {
     unsigned previous;
-    explicit MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    explicit MemoryContext(unsigned id) : previous(etMemContextS) { etMemContextS = id; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 
-extern const char string_3169[];
-extern const char string_3170[];
-extern const char string_3171[];
-extern const char string_3172[];
-extern const char string_3173[];
+extern const char str_Failed_to_read_basic_script_data_for_s_a[];
+extern const char str_Could_not_find_type_s_in_the_type_table[];
+extern const char str_Variable_index_u_from_variable_index_tab[];
+extern const char str_Failed_to_read_variable_data_for_variabl[];
+extern const char str_Failed_to_read_variable_count_for_script[];
 extern const unsigned int BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC;
 
 namespace BSScript {
@@ -257,7 +257,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
         BSFixedString kobjAttachedTo;
         BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
         char serrorText[0x400];
-        BSsprintf_char_u_int64_char(serrorText, sizeof(serrorText), string_3169, apObjectToLoad->pType->name.QString(),
+        BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Failed_to_read_basic_script_data_for_s_a, apObjectToLoad->pType->name.QString(),
                       kobjAttachedTo.QString());
         BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
         arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_ERROR);
@@ -279,7 +279,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
                 BSFixedString kobjAttachedTo;
                 BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
                 char serrorText[0x400];
-                BSsprintf_char_u_int64_char(serrorText, sizeof(serrorText), string_3170, apObjectToLoad->pType->name.QString());
+                BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Could_not_find_type_s_in_the_type_table, apObjectToLoad->pType->name.QString());
                 BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
                 arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_WARNING);
             }
@@ -301,7 +301,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
                                 BSScript_Variable_Assign(&apObjectToLoad->Variables()[uiIndex], kvariableRead);
                             } else {
                                 char serrorText[0x400];
-                                BSsprintf_char_u_int64_char(serrorText, sizeof(serrorText), string_3171, uiIndex,
+                                BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Variable_index_u_from_variable_index_tab, uiIndex,
                                               apObjectToLoad->pType->name.QString());
                                 BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
                                 arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_WARNING);
@@ -312,7 +312,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
                     BSFixedString kobjAttachedTo;
                     BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
                     char serrorText[0x400];
-                    BSsprintf_char_u_int64_char(serrorText, sizeof(serrorText), string_3172, i,
+                    BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Failed_to_read_variable_data_for_variabl, i,
                                   apObjectToLoad->pType->name.QString(), kobjAttachedTo.QString());
                     BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
                     arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_ERROR);
@@ -328,7 +328,7 @@ bool Object::LoadObject(Object* apObjectToLoad, const BSStorage& arkStorage,
             BSFixedString kobjAttachedTo;
             BSScript_Object_pHandlePolicy->methods->GetHandleString(BSScript_Object_pHandlePolicy, apObjectToLoad->hHandle, kobjAttachedTo);
             char serrorText[0x400];
-            BSsprintf_char_u_int64_char(serrorText, sizeof(serrorText), string_3173, apObjectToLoad->pType->name.QString(),
+            BSsprintf_char_uint64(serrorText, sizeof(serrorText), str_Failed_to_read_variable_count_for_script, apObjectToLoad->pType->name.QString(),
                           kobjAttachedTo.QString());
             BSScript::Internal::CachedErrorMessageImpl<char*> msg(serrorText);
             arkVM.PostCachedErrorToLogger(msg, ErrorLogger::ERR_ERROR);

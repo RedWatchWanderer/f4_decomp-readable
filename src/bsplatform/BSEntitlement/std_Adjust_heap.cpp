@@ -1,6 +1,6 @@
 #include <algorithm>
 
-extern int bnet_impl_StringUtil_Compare_char_char_u_int64(const char *, const char *, size_t);
+extern int bnet_impl_StringUtil_Compare_char_uint64(const char *, const char *, size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 
 struct StringBuffer {
@@ -27,7 +27,7 @@ struct InlineString {
   StringBuffer buffer;
   size_t length;
   char local[16];
-  void bnet_impl_detail_FixedString_Append_BSModsManager_2(const char *, size_t);
+  void bnet_impl_detail_FixedString_Append_10_uint64(const char *, size_t);
   const char *data() const {
     return buffer.limit != buffer.first ? buffer.first : local;
   }
@@ -42,23 +42,23 @@ struct InlineString {
       buffer.take(other.buffer);
       length = other.length;
     } else {
-      bnet_impl_detail_FixedString_Append_BSModsManager_2(other.local, other.length);
+      bnet_impl_detail_FixedString_Append_10_uint64(other.local, other.length);
     }
     other.clear();
     return *this;
   }
   bool operator<(const InlineString &right) const {
-    return bnet_impl_StringUtil_Compare_char_char_u_int64(data(), right.data(),
+    return bnet_impl_StringUtil_Compare_char_uint64(data(), right.data(),
                          (std::min)(length + 1, right.length + 1)) < 0;
   }
 };
-extern void std_Push_heap_3(InlineString *, ptrdiff_t, ptrdiff_t,
+extern void std_Push_heap_FixedString(InlineString *, ptrdiff_t, ptrdiff_t,
                           InlineString &&);
 namespace std {
 template <>
 inline void _Push_heap(InlineString *first, ptrdiff_t hole, ptrdiff_t top,
                        InlineString &&value) {
-  std_Push_heap_3(first, hole, top, std::move(value));
+  std_Push_heap_FixedString(first, hole, top, std::move(value));
 }
 } // namespace std
 // src: Child selection and upward insertion identify the heap adjustment

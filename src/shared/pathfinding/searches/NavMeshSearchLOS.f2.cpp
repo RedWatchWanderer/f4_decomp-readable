@@ -109,7 +109,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void BSPathingLocation_ctor_BSPathingLocation(BSPathingLocation *,
+extern void BSPathingLocation_ctor_2(BSPathingLocation *,
                           const BSPathingLocation &) throw();
 extern void BSPathingLocation_dtor(BSPathingLocation *) throw();
 class BSPathingLocation {
@@ -121,7 +121,7 @@ public:
   unsigned short triangle;
   unsigned char flags, client;
   BSPathingLocation(const BSPathingLocation &s) throw() {
-    BSPathingLocation_ctor_BSPathingLocation(this, s);
+    BSPathingLocation_ctor_2(this, s);
   }
   ~BSPathingLocation() throw() { BSPathingLocation_dtor(this); }
 };
@@ -179,14 +179,14 @@ public:
   bool BuildNodePath(const RequestPtr &, const BSFastNavmeshTriLocation &,
                      NodeArray &, LinkArray &);
 };
-extern void *BSTSmartPointer_operator_assign_BSPathingLOSMap(BSPathingLOSMap **, BSPathingLOSMap *);
+extern void *BSTSmartPointer_operator_assign_NavMeshSearchLOS(BSPathingLOSMap **, BSPathingLOSMap *);
 extern bool BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(BSPathingLOSGridMap *, BSPathingLOSMap **);
 extern void *AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(NavMeshSearchLOS *, unsigned __int64,
                            const BSFastNavmeshTriLocation &, float, float);
-extern bool BSPathingLocation_ResolveNavMeshInfo_void(BSPathingLocation *) throw();
-extern bool BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(const BSPathingLocation *, MeshPtr &,
+extern bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation *) throw();
+extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, MeshPtr &,
                           unsigned short &) throw();
-extern bool AStarSearch_Search_NavMeshSearchLOS(NavMeshSearchLOS *, NodeArray &, LinkArray &,
+extern bool AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(NavMeshSearchLOS *, NodeArray &, LinkArray &,
                           bool) throw();
 // src: PC_PDB_2019 0x14078a9e0
 bool NavMeshSearchLOS::BuildNodePath(
@@ -197,7 +197,7 @@ bool NavMeshSearchLOS::BuildNodePath(
   if (!aspRequest.ptr->grid)
     return false;
   BSPathingLOSMap *&map = spLOSMap;
-  BSTSmartPointer_operator_assign_BSPathingLOSMap(&map, new BSPathingLOSMap(aspRequest.ptr->grid->GetCenter(),
+  BSTSmartPointer_operator_assign_NavMeshSearchLOS(&map, new BSPathingLOSMap(aspRequest.ptr->grid->GetCenter(),
                                           aspRequest.ptr->grid->GetRadius()));
   BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(aspRequest.ptr->grid, &map);
   pFirstIgnoredGoal = 0;
@@ -218,8 +218,8 @@ bool NavMeshSearchLOS::BuildNodePath(
   unsigned short usgoalNodeTri;
   bHasGoalNode = false;
   BSPathingLocation goalLoc(spCurrentRequest.ptr->goal);
-  if (BSPathingLocation_ResolveNavMeshInfo_void(&goalLoc) &&
-      BSPathingLocation_GetNavMeshAndTriangle_BSPathingLocation(&goalLoc, spgoalNodeMesh, usgoalNodeTri)) {
+  if (BSPathingLocation_ResolveNavMeshInfo(&goalLoc) &&
+      BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&goalLoc, spgoalNodeMesh, usgoalNodeTri)) {
     bHasGoalNode = true;
     GoalNode.mesh = spgoalNodeMesh.ptr;
     GoalNode.triangle = usgoalNodeTri;
@@ -227,7 +227,7 @@ bool NavMeshSearchLOS::BuildNodePath(
   }
   int score = map->iMinScore + 1;
   cMinLOSScore = static_cast<signed char>(score < -1 ? score : -1);
-  return AStarSearch_Search_NavMeshSearchLOS(this, arReturnNodeArray, arReturnLinkArray, false) !=
+  return AStarSearch_Search_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(this, arReturnNodeArray, arReturnLinkArray, false) !=
          false;
 }
 }   // namespace ns_NavMeshSearchLOS_BuildNodePath
@@ -456,15 +456,15 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 a0, __int64 a1)
                 v1046 = (float)(v1044 - (float)*(float*)((char*)(v1029)));
                 v1047 = (float)(v1045 - (float)*(float*)((char*)(v1029) + 4));
                 Help_1(v1048, v1046, v1049, v1047, v1050);
-                if (v1050 < v1043) goto L14078b6dc;
+                if (v1050 < v1043) goto LocalL;
                 v1038 = (unsigned int)(v1038 + (unsigned int)1);
                 v1029 = (__int64)(v1029 + (__int64)12);
             } while (v1038 < v1039);
         }
         v1051 = true;
         return v1051;
-        L14078b6dc:;
-        if ((__int64)*(__int64*)((char*)(v1004) + 456) != (__int64)0) goto L14078b798;
+        LocalL:;
+        if ((__int64)*(__int64*)((char*)(v1004) + 456) != (__int64)0) goto LCopy;
         *(__int64*)((char*)(v1004) + 456) = (__int64)(v1006);
         v1055 = false;
         return v1055;
@@ -478,7 +478,7 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 a0, __int64 a1)
         v1063 = (unsigned int)(*(unsigned short*)((char*)(v1004) + 376));
         if ((unsigned short)*(unsigned short*)((char*)(v1006) + 16) == (unsigned short)(v1063)) {
             v1029 = (__int64)(*(__int64*)((char*)(v1004) + 368));
-            if ((__int64)*(__int64*)((char*)(v1006) + 8) == v1029) goto L14078b798;
+            if ((__int64)*(__int64*)((char*)(v1006) + 8) == v1029) goto LCopy;
         }
         v1064 = (__int64)(*(__int64*)((char*)(v1004) + 400));
         v1029 = (__int64)(v1064 + (__int64)96);
@@ -498,7 +498,7 @@ bool NavMeshSearchLOS_IsGoalNode(__int64 a0, __int64 a1)
             *(__int64*)((char*)(v1004) + 472) = (__int64)(v1006);
         }
     }
-    L14078b798:;
+    LCopy:;
     v1078 = false;
     return v1078;
 }

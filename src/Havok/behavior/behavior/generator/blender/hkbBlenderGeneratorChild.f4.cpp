@@ -6,7 +6,7 @@
 
 // @f4 0x1419b9a60
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbBlenderGeneratorChild_ctor_hkbBlenderGeneratorChild {
+namespace ns_hkbBlenderGeneratorChild_ctor {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -188,12 +188,12 @@ hkbBlenderGeneratorChild::hkbBlenderGeneratorChild(const hkbBlenderGeneratorChil
         }
     }
 }
-}   // namespace ns_hkbBlenderGeneratorChild_ctor_hkbBlenderGeneratorChild
+}   // namespace ns_hkbBlenderGeneratorChild_ctor
 #pragma pop_macro("HK_FORCE_INLINE")
 
 // @f4 0x1419b9d60
 #pragma push_macro("HK_FORCE_INLINE")
-namespace ns_hkbBoneWeightArray_ctor_hkbBoneWeightArray {
+namespace ns_hkbBoneWeightArray_ctor_hkbBlenderGeneratorChild {
 // Havok's forced inlining.  src: modding community (Havok headers)
 #define HK_FORCE_INLINE __forceinline
 
@@ -475,5 +475,5 @@ hkbBoneWeightArray::hkbBoneWeightArray(const hkbBoneWeightArray& other) : hkbBin
 {
     m_boneWeights = other.m_boneWeights;
 }
-}   // namespace ns_hkbBoneWeightArray_ctor_hkbBoneWeightArray
+}   // namespace ns_hkbBoneWeightArray_ctor_hkbBlenderGeneratorChild
 #pragma pop_macro("HK_FORCE_INLINE")

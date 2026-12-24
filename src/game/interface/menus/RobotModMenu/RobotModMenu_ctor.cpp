@@ -14,7 +14,7 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-extern unsigned char BSTScatterTableKernel_deadbeef_186;
+extern unsigned char BSTScatterTableKernel_deadbeef_BuildABot;
 
 struct BSTScatterTableDefaultKVStorage {
     template <class E>
@@ -190,7 +190,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(&BSTScatterTableKernel_deadbeef_186)) { this->entries = 0; }
+    BSTScatterTableBase() : Kernel(reinterpret_cast<typename Kernel::Entry*>(&BSTScatterTableKernel_deadbeef_BuildABot)) { this->entries = 0; }
     bool QEmpty() const { return this->size - this->freeCount == 0; }
 
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
@@ -848,7 +848,7 @@ public:
     void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
 };
 
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BGSKeyword* NoWorkbenchRename_DO_pForm;
 extern BGSListForm* RobotWorkBench_ModIndexPrefixLists_pForm;
 
@@ -1191,7 +1191,7 @@ protected:
 RobotModMenu::RobotModMenu(const UIMessage& arMessage)
     : ExamineMenu(arMessage), bHeadTracking(false), bBotInitialized(false), bBaseBotBuilt(false)
 {
-    BSTSingletonSDMBase_pinstanceS_84->PushInputContext(UserEvents::ICID_31);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICID_31);
     WorkbenchMenuInfo* pinfo = arMessage.QData()->pInfo;
     RefHandleManager::GetSmartPointer(pinfo->hWorkbench, spWorkbenchRef);
     BuildABot::SetBuildRobot(pinfo->pRef->GetHandle());

@@ -165,36 +165,36 @@ void target(hkbClipTrigger* self) {
 }   // namespace ns_hkLoadUtil_dtor
 
 // @f4 0x141a823a0
-namespace ns_hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator {
+namespace ns_hkLoadUtil_toArray_hkContainerTempAllocator {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkLoadUtil_toArray_hkArrayBase_char_hkMemoryAllocator(uint64_t, uint64_t, uint64_t);
+extern void hkLoadUtil_toArray_hkArrayBase(uint64_t, uint64_t, uint64_t);
 
-void hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(uint64_t argument1,uint64_t argument2)
+void hkLoadUtil_toArray_hkContainerTempAllocator(uint64_t argument1,uint64_t argument2)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkLoadUtil_toArray_hkArrayBase_char_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(value1 + 0x50)));
+  hkLoadUtil_toArray_hkArrayBase((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(value1 + 0x50)));
   return;
 }
-}   // namespace ns_hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator
+}   // namespace ns_hkLoadUtil_toArray_hkContainerTempAllocator
 
 // @f4 0x141a823e0
-namespace ns_hkLoadUtil_toArray_hkArray_char_hkContainerHeapAllocator {
+namespace ns_hkLoadUtil_toArray_hkContainerHeapAllocator {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkLoadUtil_toArray_hkArrayBase_char_hkMemoryAllocator(uint64_t, uint64_t, uint64_t);
+extern void hkLoadUtil_toArray_hkArrayBase(uint64_t, uint64_t, uint64_t);
 
-void hkLoadUtil_toArray_hkArray_char_hkContainerHeapAllocator(uint64_t argument1,uint64_t argument2)
+void hkLoadUtil_toArray_hkContainerHeapAllocator(uint64_t argument1,uint64_t argument2)
 {
   int64_t value1;
 
   value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkLoadUtil_toArray_hkArrayBase_char_hkMemoryAllocator((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
+  hkLoadUtil_toArray_hkArrayBase((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)(value1 + 0x58)));
   return;
 }
-}   // namespace ns_hkLoadUtil_toArray_hkArray_char_hkContainerHeapAllocator
+}   // namespace ns_hkLoadUtil_toArray_hkContainerHeapAllocator
 
 // @f4 0x141a827c0
 namespace ns_hkLoadUtil_toString_hkStringBuf {
@@ -212,7 +212,7 @@ struct hkCharArray {
 };
 
 hkCharArray& hkStringBuf_getArray(hkStringBuf* apBuf);
-bool hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(void* apLoader, hkCharArray* apArray);
+bool hkLoadUtil_toArray_hkContainerTempAllocator(void* apLoader, hkCharArray* apArray);
 void hkArrayUtil_reserveMore(hkMemoryAllocator& arAlloc, void* apArray, int32_t aiElemSize);
 
 inline void ConstructCharWithCopy(char* apDest, int32_t aiCount, const char& arVal) {
@@ -231,7 +231,7 @@ inline void hkCharArray::PushBack(const char& arValue) {
 
 bool hkLoadUtil_toString(void* apLoader, hkStringBuf& arBuf) {
     hkStringBuf_getArray(&arBuf).iSize--;
-    bool bOk = hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(apLoader, &hkStringBuf_getArray(&arBuf));
+    bool bOk = hkLoadUtil_toArray_hkContainerTempAllocator(apLoader, &hkStringBuf_getArray(&arBuf));
     char cNull = 0;
     hkStringBuf_getArray(&arBuf).PushBack(cNull);
     return bOk;
@@ -265,7 +265,7 @@ struct hkArrayAllocator
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 
-bool hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(void* obj, hkArrayTemp* temp);
+bool hkLoadUtil_toArray_hkContainerTempAllocator(void* obj, hkArrayTemp* temp);
 
 class hkLoadUtil_a82850
 {
@@ -283,7 +283,7 @@ bool hkLoadUtil_a82850::toString(hkStringPtr& buf)
     temp.m_size = 0;
     temp.m_capacityAndFlags = 0x80000000;
 
-    bool result = hkLoadUtil_toArray_hkArray_char_hkContainerTempAllocator(this, &temp) != false;
+    bool result = hkLoadUtil_toArray_hkContainerTempAllocator(this, &temp) != false;
     if (result)
     {
         buf.set(temp.m_data, temp.m_size);
@@ -305,7 +305,7 @@ bool hkLoadUtil_a82850::toString(hkStringPtr& buf)
 }   // namespace ns_hkLoadUtil_toString_hkStringPtr
 
 // @f4 0x141a82990
-namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkRefPtr_hkStreamReader {
+namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkLoadUtil {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141a82990)
 
 struct hkRefObj {
@@ -360,7 +360,7 @@ struct hkRefPtr {
 void call(hkRefPtr* a, const hkRefPtr& b) {
     a->hkRefPtr_hkStreamReader_operator_assign(b);
 }
-}   // namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkRefPtr_hkStreamReader
+}   // namespace ns_hkRefPtr_hkStreamReader_operator_assign_hkLoadUtil
 
 // @f4 0x141a82a30
 namespace ns_hkArrayBase_char_trySetSize {

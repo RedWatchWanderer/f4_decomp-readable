@@ -22,7 +22,7 @@ inline void* operator new(size_t aSize)
 // src: PC_PDB_2019 0x142742f40 (function name and parameters)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types)
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT: the enumerators)
 enum MEM_CONTEXT
@@ -43,11 +43,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (unsigned int)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (unsigned int)memContext;
     }
 
-    void Leave() { etMemContextS_2 = (unsigned int)iOldMemContext; }
+    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
 
     ~AutoMemContext() { Leave(); }
 

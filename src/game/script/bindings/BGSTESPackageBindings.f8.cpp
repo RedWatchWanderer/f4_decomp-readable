@@ -5,16 +5,16 @@
 
 // @f4 0x141447d70
 namespace ns_GameScript_BindTESPackageToScript {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 struct MemoryContextScope {
     unsigned int uiPrev;
     MemoryContextScope(unsigned int auiContext) {
-        uiPrev = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiPrev = etMemContextS;
+        etMemContextS = auiContext;
     }
     ~MemoryContextScope() {
-        etMemContextS_2 = uiPrev;
+        etMemContextS = uiPrev;
     }
 };
 

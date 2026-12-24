@@ -16,7 +16,7 @@ inline void operator delete[](void *mem) {
   MemoryManager::Instance().Deallocate(mem, false);
 }
 
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_UNIT_X;
 
 class NiColorA {
@@ -40,7 +40,7 @@ public:
     int iRadius;
   };
   void ComputeFromData(int quantity, const NiPoint3 *points);
-  NiBound() : center(NiPoint3_ZERO_2), iRadius(0) {}
+  NiBound() : center(NiPoint3_ZERO), iRadius(0) {}
   void SetCenterAndRadius(const NiPoint3 &c, float r) {
     center = c;
     fRadius = r;
@@ -159,7 +159,7 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   NiPoint3 *points = new NiPoint3[vertices];
   NiColorA *colors = new NiColorA[vertices];
   float step = 6.2831855f / segments;
-  points[0] = NiPoint3_ZERO_2;
+  points[0] = NiPoint3_ZERO;
   points[segments + 1] = NiPoint3_UNIT_X * afLength;
   for (unsigned short i = 1; i < segments + 1; i++) {
     float angle = i * step;

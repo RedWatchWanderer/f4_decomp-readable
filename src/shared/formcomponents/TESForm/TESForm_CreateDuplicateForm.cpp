@@ -300,7 +300,7 @@ class DynamicMemoryManagementPol
 };
 
 // the empty string
-extern const char string_2[];
+extern const char str_empty[];
 
 // A heap string.
 template <class T, int N, class Policy>
@@ -310,7 +310,7 @@ public:
     BSStringT() : pString(0), usLength(0), usMaxLength(0) {}
 
     bool Set(const T* apString, unsigned __int64 auiLength = 0);
-    const T* c_str() const { return pString ? pString : string_2; }
+    const T* c_str() const { return pString ? pString : str_empty; }
 
     T* pString;                     // 00
     unsigned short usLength;        // 08
@@ -333,12 +333,12 @@ TESForm* TESForm::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm*
     {
         {
             BSString tempstr;
-            tempstr.Set(string_2);
-            SetFormEditorID(string_2);
+            tempstr.Set(str_empty);
+            SetFormEditorID(str_empty);
             pdupform->Copy(this);
             pdupform->iFormFlags &= ~1u;
             char* pEditorID = tempstr.pString;
-            SetFormEditorID(pEditorID ? pEditorID : string_2);
+            SetFormEditorID(pEditorID ? pEditorID : str_empty);
             if (pEditorID)
                 MemoryManager::Instance().Deallocate(pEditorID, false);
         }

@@ -1,4 +1,4 @@
-// lambda_2c43fc5d_operator_call
+// TESObjectCELL_lambda_2c43fc5d_operator_call
 // Cell multibound / room attachment visitor lambda.
 
 #include "f4_common.h"
@@ -12,11 +12,11 @@ enum ForEachResult {
     kContinue = 1
 };
 
-struct SmartPtr_14000ac90 {
+struct SmartPtr {
     TESObjectREFR* m_pObject;
 };
 
-bool ResolveHandle_14000ac90(const unsigned int* apHandle, SmartPtr_14000ac90& arOut);
+bool ResolveHandle(const unsigned int* apHandle, SmartPtr& arOut);
 
 template<class T>
 class NiPointer {
@@ -34,9 +34,9 @@ public:
 
 static inline TESObjectREFR* ResolveHandleRef(const ObjectRefHandle& arHandle)
 {
-    SmartPtr_14000ac90 spTmp;
+    SmartPtr spTmp;
     spTmp.m_pObject = 0;
-    ResolveHandle_14000ac90(&arHandle.iBits, spTmp);
+    ResolveHandle(&arHandle.iBits, spTmp);
     return spTmp.m_pObject;
 }
 
@@ -104,7 +104,7 @@ public:
 extern "C" {
 bool TESObjectREFR_QBoundInsideMultibound(const TESObjectREFR* apRef, const BSMultiBound* apMultiBound);
 BSMultiBoundNode* TESObjectCELL_GetMultiBoundNode(TESObjectCELL* apCell, const ObjectRefHandle* apHandle);
-void AttachTo_TESObjectCELL_TESObjectREFR_NiNode_NiAVObject_BSPortalGraph(TESObjectCELL* const apCell, TESObjectREFR* const apRef, NiNode* const apNode, NiAVObject* const apObj, BSPortalGraph* const apGraph);
+void AttachTo(TESObjectCELL* const apCell, TESObjectREFR* const apRef, NiNode* const apNode, NiAVObject* const apObj, BSPortalGraph* const apGraph);
 void TESObjectREFR_SetMultiBoundRef(TESObjectREFR* apRef, TESObjectREFR* apMultiBoundRef);
 }
 
@@ -120,7 +120,7 @@ struct AttachVisitorClosure {
     const bool* pbFlag;                           // +0x40
 };
 
-ForEachResult lambda_2c43fc5d_operator_call(AttachVisitorClosure* apClosure, const ObjectRefHandle& arHandle, BSMultiBoundNode* const* appNode)
+ForEachResult TESObjectCELL_lambda_2c43fc5d_operator_call(AttachVisitorClosure* apClosure, const ObjectRefHandle& arHandle, BSMultiBoundNode* const* appNode)
 {
     NiPointer<TESObjectREFR> spRef(ResolveHandleRef(arHandle));
     if (spRef) {
@@ -136,7 +136,7 @@ ForEachResult lambda_2c43fc5d_operator_call(AttachVisitorClosure* apClosure, con
                         if (pMBNode) {
                             TESObjectCELL* pParentCell = (*apClosure->ppRef)->pParentCell;
                             BSPortalGraph* pGraph = apClosure->pCell->GetPortalGraph();
-                            AttachTo_TESObjectCELL_TESObjectREFR_NiNode_NiAVObject_BSPortalGraph(pParentCell, *apClosure->ppRef, reinterpret_cast<NiNode*>(pMBNode), *apClosure->ppObj, pGraph);
+                            AttachTo(pParentCell, *apClosure->ppRef, reinterpret_cast<NiNode*>(pMBNode), *apClosure->ppObj, pGraph);
                             *apClosure->pbAttached = true;
                             TESObjectREFR_SetMultiBoundRef(*apClosure->ppRef, spRef);
                         }

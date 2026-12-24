@@ -10,7 +10,7 @@ extern const char* bnet_ENDPOINT_14;
 extern const unsigned char bnet_AccountUnlinkingRequest_vftable[];
 // Releases a string's heap buffer.
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
-extern const char string_2809[];  // "application/json"
+extern const char str_application_json[];  // "application/json"
 
 struct GlobalInfo;
 
@@ -99,8 +99,8 @@ public:
 void bnet_BaseHttpRequest_AddBNETorBEAMKey(void* self);
 void bnet_BaseHttpRequest_AddContentType(void* self, const char* contentType);
 void bnet_BaseHttpRequest_AddFingerprint(void* self);
-void bnet_BaseHttpRequest_AddPlatform_void(void* self);
-void bnet_BaseHttpRequest_AddUserToken_char_bool(void* self, const char* token, bool flag);
+void bnet_BaseHttpRequest_AddPlatform(void* self);
+void bnet_BaseHttpRequest_AddUserToken_char(void* self, const char* token, bool flag);
 
 namespace bnet
 {
@@ -120,8 +120,8 @@ bnet::AccountUnlinkingRequest::AccountUnlinkingRequest(GlobalInfo& info, char* t
     m_vptr = bnet_AccountUnlinkingRequest_vftable;
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
-    bnet_BaseHttpRequest_AddContentType(this, string_2809);
-    bnet_BaseHttpRequest_AddUserToken_char_bool(this, token, true);
-    bnet_BaseHttpRequest_AddPlatform_void(this);
+    bnet_BaseHttpRequest_AddContentType(this, str_application_json);
+    bnet_BaseHttpRequest_AddUserToken_char(this, token, true);
+    bnet_BaseHttpRequest_AddPlatform(this);
 }
 }   // namespace ns_bnet_AccountUnlinkingRequest_ctor

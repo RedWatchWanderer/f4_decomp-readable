@@ -72,7 +72,7 @@ struct RadioListBuilder {
     Value* list;
 };
 
-extern char* BSTSingletonSDMBase_pinstanceS_40;
+extern char* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(void* stations, RadioListBuilder& builder);
 
 // One page of the Pip-Boy.  src: RTTI
@@ -101,18 +101,18 @@ void PipboyRadioMenu::UpdateData()
         list.ClearElements();
         void* movieRoot = dataObject->objectInterface->movieRoot;
         RadioListBuilder builder = {&movieRoot, &list};
-        PipboyRadioData_ForEachRadioStation_lambda_4e03de11(BSTSingletonSDMBase_pinstanceS_40 + 0xA28, builder);
+        PipboyRadioData_ForEachRadioStation_lambda_4e03de11(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0xA28, builder);
     }
 }
 }   // namespace ns_PipboyRadioMenu_UpdateData
 
 // @f4 0x140b9b390
-namespace ns_lambda_4e03de11_operator_call {
+namespace ns_PipboyRadioMenu_lambda_4e03de11_operator_call {
 // Builds a Scaleform object (text, frequency, active, enabled) for one Pipboy
 // entry that has a non-empty text and appends it to a Scaleform array.
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -169,7 +169,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -186,7 +186,7 @@ struct ObjectWithValue28
 };
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 uint32_t BSFixedStringCS_QLength(const FixedText* text);
 
@@ -200,14 +200,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
@@ -294,9 +294,9 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name
 PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* object, FixedText* name);
 PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, FixedText* name);
 
-int lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* object)
+int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* object)
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2 text(FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(object, PipboyRadioData_StationNameKeySC)->GetValue());
+    TextRef_BSFixedStringCS_ctor_3 text(FindMember<TextCopy_BSFixedStringCS_ctor_2>(object, PipboyRadioData_StationNameKeySC)->GetValue());
     if (BSFixedStringCS_QLength(&text) != 0) {
         GFxValue entry;
         Scaleform_GFx_Movie_CreateObject(*ctx->movie, &entry, 0, 0, 0);
@@ -308,7 +308,7 @@ int lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* object)
     }
     return 1;
 }
-}   // namespace ns_lambda_4e03de11_operator_call
+}   // namespace ns_PipboyRadioMenu_lambda_4e03de11_operator_call
 
 // @f4 0x140b9bb60
 namespace ns_PipboyRadioData_ForEachRadioStation_lambda_4e03de11 {
@@ -316,7 +316,7 @@ namespace ns_PipboyRadioData_ForEachRadioStation_lambda_4e03de11 {
 // object (text, frequency, active, enabled) and appends it to a Scaleform array.
 
 struct GFxValue;
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 struct FixedText
 {
@@ -373,7 +373,7 @@ struct PipboyObject
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, name.data, 0);
+        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
         if (entries) {
             MemberEntry* entry = FindEntry(name.data, hash);
             if (entry)
@@ -390,7 +390,7 @@ struct ObjectWithValue28
 };
 
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, const char* key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
 uint32_t BSFixedStringCS_QLength(const FixedText* text);
 
@@ -404,14 +404,14 @@ struct TextBase_BSFixedStringCS_dtor : FixedText
     ~TextBase_BSFixedStringCS_dtor();
 };
 
-struct TextCopy_BSFixedStringCS_ctor_BSFixedString : TextBase_BSFixedStringCS_dtor
+struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 {
-    TextCopy_BSFixedStringCS_ctor_BSFixedString(const TextCopy_BSFixedStringCS_ctor_BSFixedString& source);
+    TextCopy_BSFixedStringCS_ctor_2(const TextCopy_BSFixedStringCS_ctor_2& source);
 };
 
-struct TextRef_BSFixedStringCS_ctor_BSFixedString_2 : TextBase_BSFixedStringCS_dtor
+struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_BSFixedString_2(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
 void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
@@ -505,7 +505,7 @@ void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(EntryOwner* self, Entry
 {
     for (uint32_t i = 0; i < ReadValue28(self->entries); ++i) {
         PipboyObject* sub = self->entries->items[i];
-        TextRef_BSFixedStringCS_ctor_BSFixedString_2 text(FindMember<TextCopy_BSFixedStringCS_ctor_BSFixedString>(sub, PipboyRadioData_StationNameKeySC)->GetValue());
+        TextRef_BSFixedStringCS_ctor_3 text(FindMember<TextCopy_BSFixedStringCS_ctor_2>(sub, PipboyRadioData_StationNameKeySC)->GetValue());
         if (BSFixedStringCS_QLength(&text) != 0) {
             GFxValue entry;
             Scaleform_GFx_Movie_CreateObject(*ctx->movie, &entry, 0, 0, 0);

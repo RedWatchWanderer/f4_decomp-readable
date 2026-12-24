@@ -38,14 +38,14 @@ extern "C" {
 extern uint32_t S4_MovementTweenerAgentFixedDelta;
 extern BSFixedString typeString_MovementTweenerAgentFixedDelta;
 extern void* autoRegisterMovementTweenerAgentFixedDelta;
-extern const void* AutoRegisterFactory_vftable_566;
+extern const void* AutoRegisterFactory_vftable_MovementTweenerAgentFixedDelta;
 extern const void* AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_vftable;
 void atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString();
 void atexit_autoRegisterMovementTweenerAgentFixedDelta();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
-bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementAgent();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -57,8 +57,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementAgent(table);
     }
 }
 
@@ -71,9 +71,9 @@ int InitMovementTweenerAgentFixedDeltaCreator() {
             new (&typeString_MovementTweenerAgentFixedDelta) BSFixedString("Fixed Delta");
             atexit(atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString);
         }
-        autoRegisterMovementTweenerAgentFixedDelta = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_566));
+        autoRegisterMovementTweenerAgentFixedDelta = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementTweenerAgentFixedDelta));
         void* creator = &autoRegisterMovementTweenerAgentFixedDelta;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementAgent();
         InsertEntry(&mgr.table, typeString_MovementTweenerAgentFixedDelta, creator);
         autoRegisterMovementTweenerAgentFixedDelta = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_vftable));
         MovementAgent::RegisterSaveType(19, typeString_MovementTweenerAgentFixedDelta);

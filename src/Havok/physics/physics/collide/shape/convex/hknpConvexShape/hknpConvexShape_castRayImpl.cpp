@@ -13,7 +13,7 @@
 
 class hkMonitorStream;
 extern hkThreadLocalData<hkMonitorStream *> hkMonitorStream__m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 extern const float real_7f7fffee;
 
 class hkMonitorStream {
@@ -803,7 +803,7 @@ void hknpConvexShape::castRayImpl(
       if (stream.memoryAvailable()) {
         hkMonitorStream::TimerCommand *__restrict command =
             reinterpret_cast<hkMonitorStream::TimerCommand *>(stream.getEnd());
-        command->m_commandAndMonitor = string_92;
+        command->m_commandAndMonitor = str_Et;
         command->setTime();
         stream.setEnd(reinterpret_cast<char *>(command + 1));
       }

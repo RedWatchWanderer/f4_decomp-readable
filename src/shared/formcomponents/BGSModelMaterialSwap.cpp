@@ -6,7 +6,9 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include <ctype.h>
+#include "BSSpinLock.h"
 #include <intrin.h>
+#include <xmmintrin.h>
 
 // @f4 0x140052c50
 namespace ns_BGSModelMaterialSwap_ctor {
@@ -141,13 +143,13 @@ public:
 };
 
 // The file reader's per-thread current chunk marker.
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 void BGSModelMaterialSwap::LoadModelMaterialSwapChunk(BGSModelMaterialSwap* apModel, TESFile* apFile)
 {
     unsigned int savedChunk[1];
-    savedChunk[0] = etMemContextS_2;
-    etMemContextS_2 = 0x62;
+    savedChunk[0] = etMemContextS;
+    etMemContextS = 0x62;
 
     if (apFile && apModel)
     {
@@ -156,20 +158,20 @@ void BGSModelMaterialSwap::LoadModelMaterialSwapChunk(BGSModelMaterialSwap* apMo
         apModel->pSwapForm = (BGSMaterialSwap*)uiid;
     }
 
-    etMemContextS_2 = savedChunk[0];
+    etMemContextS = savedChunk[0];
 }
 }   // namespace ns_BGSModelMaterialSwap_LoadModelMaterialSwapChunk
 
 // @f4 0x140053010
 namespace ns_BGSModelMaterialSwap_HasMaterialSwap {
-extern void* TESBipedModelForm_GetWorldTESModel_TESForm_TESObjectREFR(void*);
+extern void* TESBipedModelForm_GetWorldTESModel_TESForm(void*);
 extern char TESForm_RTTI_Type_Descriptor;
 extern char BGSModelMaterialSwap_RTTI_Type_Descriptor;
 
 bool BGSModelMaterialSwap_HasMaterialSwap(void* self)
 {
     bool found = false;
-    void* p = TESBipedModelForm_GetWorldTESModel_TESForm_TESObjectREFR(self);
+    void* p = TESBipedModelForm_GetWorldTESModel_TESForm(self);
     if (!p)
         p = __RTDynamicCast(self, 0, &TESForm_RTTI_Type_Descriptor, &BGSModelMaterialSwap_RTTI_Type_Descriptor, 0);
     if (p && *(void**)((char*)p + 0x30) != nullptr)
@@ -179,7 +181,7 @@ bool BGSModelMaterialSwap_HasMaterialSwap(void* self)
 }   // namespace ns_BGSModelMaterialSwap_HasMaterialSwap
 
 // @f4 0x140053080
-namespace ns_BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap {
+namespace ns_BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap {
 extern float real_7f7fffff;
 
 class BGSMaterialSwap;
@@ -324,7 +326,7 @@ void BGSModelMaterialSwap::SwapMaterials(
         }
     }
 }
-}   // namespace ns_BGSModelMaterialSwap_SwapMaterials_BGSModelMaterialSwap
+}   // namespace ns_BGSModelMaterialSwap_SwapMaterials_BGSMaterialSwap
 
 // @f4 0x140053240
 namespace ns_BGSModelMaterialSwap_CountMaterials {
@@ -342,7 +344,7 @@ uint32_t CountVisitedObjects(void* source)
 }   // namespace ns_BGSModelMaterialSwap_CountMaterials
 
 // @f4 0x140053740
-namespace ns_lambda_56e6984b_operator_call {
+namespace ns_BGSModelMaterialSwap_lambda_56e6984b_operator_call {
 struct FloatOperationContext {
     void* target;
     float firstValue;
@@ -358,11 +360,11 @@ int ApplyObjectFloatValues(FloatOperationContext* context, const void* object)
         BGSModelMaterialSwap_Apply(context->target, object, context->firstValue, context->secondValue, context->state);
     return 1;
 }
-}   // namespace ns_lambda_56e6984b_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_56e6984b_operator_call
 
 // @f4 0x140053790
-namespace ns_lambda_1124bcae_operator_call {
-// lambda_1124bcae_operator_call: counts objects whose runtime type derives from one of two classes
+namespace ns_BGSModelMaterialSwap_lambda_1124bcae_operator_call {
+// BGSModelMaterialSwap_lambda_1124bcae_operator_call: counts objects whose runtime type derives from one of two classes
 // and that pass a check on their member at +0x10.
 
 class NiRTTI
@@ -407,10 +409,10 @@ struct KindCounter
 {
 	uint32_t* count;
 
-	int32_t lambda_1124bcae_operator_call(CountTarget* a_target);
+	int32_t BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* a_target);
 };
 
-int32_t KindCounter::lambda_1124bcae_operator_call(CountTarget* a_target)
+int32_t KindCounter::BGSModelMaterialSwap_lambda_1124bcae_operator_call(CountTarget* a_target)
 {
 	NiObject* object = a_target->object;
 	if (object && (object->IsKindOf(&BSLightingShaderProperty_ms_RTTI) || object->IsKindOf(&BSEffectShaderProperty_ms_RTTI))) {
@@ -419,67 +421,67 @@ int32_t KindCounter::lambda_1124bcae_operator_call(CountTarget* a_target)
 	}
 	return 0;
 }
-}   // namespace ns_lambda_1124bcae_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_1124bcae_operator_call
 
 // @f4 0x140053840
-namespace ns_lambda_684d543f_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSModelMaterialSwap_lambda_684d543f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_684d543f_operator_call(const uint32_t& key, void* const& item)
+bool BGSModelMaterialSwap_lambda_684d543f_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_684d543f_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_684d543f_operator_call
 
 // @f4 0x1400538c0
-namespace ns_lambda_d3f6a713_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_BGSModelMaterialSwap_lambda_d3f6a713_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_d3f6a713_operator_call(const uint32_t& key, void* const& item)
+bool BGSModelMaterialSwap_lambda_d3f6a713_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_d3f6a713_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_d3f6a713_operator_call
 
 // @f4 0x140053950
-namespace ns_lambda_464b474c_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSModelMaterialSwap_lambda_464b474c_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_464b474c_operator_call(void*, void* entry)
+bool BGSModelMaterialSwap_lambda_464b474c_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_464b474c_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_464b474c_operator_call
 
 // @f4 0x140053970
-namespace ns_lambda_464b474c_helper_func_cdecl {
+namespace ns_BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_464b474c_helper_func_cdecl(void** handle)
+bool BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_464b474c_helper_func_cdecl
+}   // namespace ns_BGSModelMaterialSwap_lambda_464b474c_helper_func_cdecl
 
 // @f4 0x1400539c0
-namespace ns_lambda_d1d776fa_operator_call {
+namespace ns_BGSModelMaterialSwap_lambda_d1d776fa_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -487,26 +489,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1d776fa_operator_call(void* context, ManagedObject* const& object)
+bool BGSModelMaterialSwap_lambda_d1d776fa_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d1d776fa_operator_call
+}   // namespace ns_BGSModelMaterialSwap_lambda_d1d776fa_operator_call
 
 // @f4 0x140053a10
-namespace ns_lambda_d1d776fa_helper_func_cdecl {
+namespace ns_BGSModelMaterialSwap_lambda_d1d776fa_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -514,23 +516,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_d1d776fa_helper_func_cdecl(ManagedObject* const& object)
+bool BGSModelMaterialSwap_lambda_d1d776fa_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_d1d776fa_helper_func_cdecl
+}   // namespace ns_BGSModelMaterialSwap_lambda_d1d776fa_helper_func_cdecl
 
 // @f4 0x140053a70
 namespace ns_BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b {
@@ -593,7 +595,7 @@ uint32_t BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator_ForEach_lambda_56e6984b(
 // @f4 0x140053b70
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma push_macro("F4_FORM_REFERENCE_BGSMaterialSwap_DEFINED")
-namespace ns_TESForm_InitItemTT_BGSMaterialSwap_u_int_TESForm {
+namespace ns_TESForm_InitItemTT_BGSMaterialSwap {
 class TESFile;
 #ifndef F4_FORM_REFERENCE_BASE_DEFINED
 #define F4_FORM_REFERENCE_BASE_DEFINED
@@ -613,7 +615,7 @@ extern TESFile* TESForm_GetFile(TESForm* owner, int index);
 extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
 extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
-bool TESForm_InitItemTT_BGSMaterialSwap_u_int_TESForm(FormReference<BGSMaterialSwap>& reference, uint32_t& id, TESForm* owner)
+bool TESForm_InitItemTT_BGSMaterialSwap(FormReference<BGSMaterialSwap>& reference, uint32_t& id, TESForm* owner)
 {
     bool resolved = true;
     id = reference.id;
@@ -625,7 +627,7 @@ bool TESForm_InitItemTT_BGSMaterialSwap_u_int_TESForm(FormReference<BGSMaterialS
     }
     return resolved;
 }
-}   // namespace ns_TESForm_InitItemTT_BGSMaterialSwap_u_int_TESForm
+}   // namespace ns_TESForm_InitItemTT_BGSMaterialSwap
 #pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
 #pragma pop_macro("F4_FORM_REFERENCE_BGSMaterialSwap_DEFINED")
 
@@ -656,7 +658,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_1124bcae_operator_call(void* visitor, Leaf* leaf);
+int BGSModelMaterialSwap_lambda_1124bcae_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(Object* object, void* visitor)
@@ -664,7 +666,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_1124bcae(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_1124bcae_operator_call(visitor, leaf);
+            result = BGSModelMaterialSwap_lambda_1124bcae_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -706,7 +708,7 @@ struct Node {
 };
 
 // Visits one leaf; 1 stops the walk.
-int lambda_c3b424f4_operator_call(void* visitor, Leaf* leaf);
+int BGSModelMaterialSwap_lambda_c3b424f4_operator_call(void* visitor, Leaf* leaf);
 
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(Object* object, void* visitor)
@@ -714,7 +716,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(Object* object, void* v
     int result = 0;
     if (object) {
         if (Leaf* leaf = object->AsLeaf()) {
-            result = lambda_c3b424f4_operator_call(visitor, leaf);
+            result = BGSModelMaterialSwap_lambda_c3b424f4_operator_call(visitor, leaf);
         } else if (Node* node = object->AsNode()) {
             uint32_t count = node->count;
             for (uint32_t i = 0; i < count; ++i) {
@@ -730,7 +732,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(Object* object, void* v
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4
 
 // @f4 0x140053dc0
-namespace ns_BSResource_RHandleType_dtor_BGSModelMaterialSwap {
+namespace ns_BSResource_RHandleType_dtor_BSShaderData {
 class BSShaderData;
 
 namespace BSMaterialDB {
@@ -812,7 +814,7 @@ public:
 } // namespace BSResource
 
 typedef BSResource::EntryDB<BSMaterialDB::DBTraits> MaterialEntryDB;
-extern MaterialEntryDB* BSTSingletonSDMBase_pinstanceS_16;
+extern MaterialEntryDB* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 
 typedef BSResource::Entry<
     BSShaderData*,
@@ -823,7 +825,7 @@ typedef BSResource::Entry<
 BSResource::RHandleType<MaterialEntry, MaterialEntryDB>::~RHandleType() {
     MaterialEntry* pEntryLocal = pEntry;
     if (pEntryLocal) {
-        MaterialEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_16;
+        MaterialEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
         if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(pEntryLocal)) {
             uint32_t idx = pDB->currentQueue + 31u;
             const uint32_t* pIdx = &idx;
@@ -831,7 +833,7 @@ BSResource::RHandleType<MaterialEntry, MaterialEntryDB>::~RHandleType() {
         }
     }
 }
-}   // namespace ns_BSResource_RHandleType_dtor_BGSModelMaterialSwap
+}   // namespace ns_BSResource_RHandleType_dtor_BSShaderData
 
 // @f4 0x140053ea0
 namespace ns_TESForm_DefaultFormIDResolver_BGSMaterialSwap_operator_call {
@@ -892,55 +894,488 @@ const char* BSstristr(const char* apString1, const char* apString2)
 }
 }   // namespace ns_BSstristr_BGSModelMaterialSwap
 
+// @f4 0x140054060
+namespace ns_BGSModelMaterialSwap_GetAsModelMaterialSwap {
+class BGSModelMaterialSwap;
+
+BGSModelMaterialSwap* BGSModelMaterialSwap_GetAsModelMaterialSwap(BGSModelMaterialSwap* self)
+{
+    return self;
+}
+}   // namespace ns_BGSModelMaterialSwap_GetAsModelMaterialSwap
+
+// @f4 0x140054070
+namespace ns_NiRTTI_GetBaseRTTI {
+struct Object
+{
+    uint8_t unk00[0x8];
+    uint64_t value; // 0x08
+};
+
+// Returns the 64-bit field at offset 0x8.
+uint64_t NiRTTI_GetBaseRTTI(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_NiRTTI_GetBaseRTTI
+
+// @f4 0x140054080
+namespace ns_BSShaderProperty_GetFlag {
+struct RuntimeBitMaskOwner;
+
+// src: reasoned name; tests the selected bit of the runtime mask.
+bool HasSelectedRuntimeMaskBit(const RuntimeBitMaskOwner* object, uint32_t index)
+{
+    const uint64_t* mask = reinterpret_cast<const uint64_t*>(
+        reinterpret_cast<const uint8_t*>(object) + 0x30);
+    return (*mask & (uint64_t(1) << index)) > 0;
+}
+}   // namespace ns_BSShaderProperty_GetFlag
+
+// @f4 0x1400540a0
+namespace ns_TESModel_GetModel_BGSModelMaterialSwap {
+struct BSFixedString
+{
+    const void* entry;
+};
+
+const char* BSFixedString_QString(const BSFixedString* string);
+
+class BGSModelMaterialSwap
+{
+public:
+    const char* TESModel_GetModel_BGSModelMaterialSwap() const;
+
+private:
+    const void* vtable;
+    BSFixedString model;
+};
+
+const char* BGSModelMaterialSwap::TESModel_GetModel_BGSModelMaterialSwap() const
+{
+    return BSFixedString_QString(&model);
+}
+}   // namespace ns_TESModel_GetModel_BGSModelMaterialSwap
+
+// @f4 0x1400540b0
+namespace ns_TESDataHandler_GetSaveLoad {
+extern __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
+
+// src: reasoned name; reads the thread-local instance flag.
+uint8_t GetThreadLocalInstanceFlag()
+{
+    return TESDataHandler_bSaveLoad;
+}
+}   // namespace ns_TESDataHandler_GetSaveLoad
+
+// @f4 0x1400540d0
+namespace ns_TESForm_GetTemporary {
+struct Record
+{
+    unsigned __int64 unk00;
+    unsigned __int64 unk08;
+    unsigned int flags;
+};
+unsigned char TESForm_GetTemporary(const Record* record)
+{
+    unsigned char bits = static_cast<unsigned char>(record->flags >> 14);
+    return static_cast<unsigned char>(bits & 0x1ULL);
+}
+}   // namespace ns_TESForm_GetTemporary
+
+// @f4 0x1400540e0
+namespace ns_BSShaderProperty_GetWritableMaterial {
+struct Object
+{
+    uint8_t unk00[0x58];
+    uint64_t value; // 0x58
+};
+
+// Returns the 64-bit field at offset 0x58.
+uint64_t BSShaderProperty_GetWritableMaterial(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_BSShaderProperty_GetWritableMaterial
+
+// @f4 0x1400540f0
+namespace ns_NiObject_IsKindOf_BGSModelMaterialSwap {
+struct Node {
+    void* f0;
+    Node* next;
+};
+
+class Iface {
+public:
+    virtual void a() {}
+    virtual void b() {}
+    virtual Node* getParent() { return 0; }
+};
+
+bool NiObject_IsKindOf_BGSModelMaterialSwap(Iface* self, Iface* target)
+{
+    Node* p = self->getParent();
+    while (p) {
+        if ((Iface*)p == target)
+            return true;
+        p = p->next;
+    }
+    return false;
+}
+}   // namespace ns_NiObject_IsKindOf_BGSModelMaterialSwap
+
+// @f4 0x140054130
+namespace ns_NiObject_IsKindOf_BGSModelMaterialSwap_2 {
+struct Node {
+    void* f0;
+    Node* next;
+};
+
+class Iface {
+public:
+    virtual void a() {}
+    virtual void b() {}
+    virtual Node* getParent() { return 0; }
+};
+
+bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* target, Iface* self)
+{
+    if (!self)
+        return false;
+    Node* p = self->getParent();
+    while (p) {
+        if ((Iface*)p == target)
+            return true;
+        p = p->next;
+    }
+    return false;
+}
+}   // namespace ns_NiObject_IsKindOf_BGSModelMaterialSwap_2
+
+// @f4 0x140054170
+namespace ns_BSShaderProperty_MakeUnique {
+class BSLightingShaderProperty;
+
+// A shader material: a count at 0x30 that must be 0 for the material to apply.  src: modding community (F4SE BSShaderMaterial)
+class BSShaderMaterial {
+public:
+    char unk00[0x30];
+    uint32_t unk30;
+};
+
+void BSShaderProperty_SetMaterial(BSLightingShaderProperty* property, BSShaderMaterial* material, bool unk);
+
+// A lighting shader property: its material at 0x58.  src: modding community (F4SE BSLightingShaderProperty)
+class BSLightingShaderProperty {
+public:
+    bool ApplyMaterial();
+
+    char unk00[0x58];
+    BSShaderMaterial* shaderMaterial;
+};
+
+// Sets the property's own material on it again when the material is free to apply.  src: modding community (F4SE 0.6.23)
+bool BSLightingShaderProperty::ApplyMaterial()
+{
+    BSShaderMaterial* material = shaderMaterial;
+    bool apply = material->unk30 == 0;
+    if (apply) {
+        BSShaderProperty_SetMaterial(this, material, true);
+    }
+    return apply;
+}
+}   // namespace ns_BSShaderProperty_MakeUnique
+
+// @f4 0x1400541c0
+namespace ns_BSResource_EntryQueue_Push_BSShaderData {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
+
+// A node in the guarded link list; the slot that links the next node sits at +0x18.
+struct LinkNode {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    LinkNode* next;         // +0x18
+};
+
+// The guarded list this function appends to (stand-in until include/ has it: Q5).
+struct LinkQueue {
+    BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
+    LinkNode* head;         // +0x08
+    LinkNode** tail;        // +0x10 slot the next node is linked into
+};
+
+void BSResource_EntryQueue_Push_BSShaderData(LinkQueue* queue, LinkNode* node)
+{
+    if (!node) return;
+
+    unsigned long count = 0;
+    while (_InterlockedCompareExchange((long*)&queue->lock.owningThread, 1, 0) != 0) {
+        if (count < 10000) {
+            ++count;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+
+    _mm_mfence();
+    *queue->tail = node;
+    queue->tail = &node->next;
+    _mm_mfence();
+
+    _InterlockedExchange((long*)&queue->lock.owningThread, 0);
+}
+}   // namespace ns_BSResource_EntryQueue_Push_BSShaderData
+
+// @f4 0x140054320
+namespace ns_BSGeometry_QShaderProperty {
+uintptr_t BSGeometry_QShaderProperty(const void* record)
+{
+    const char* data = static_cast<const char*>(record);
+    return *reinterpret_cast<const uintptr_t*>(data + 0x138);
+}
+}   // namespace ns_BSGeometry_QShaderProperty
+
+// @f4 0x140054330
+namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial {
+struct Object
+{
+    uint8_t unk00[0x58];
+    uint64_t value; // 0x58
+};
+
+// Returns the 64-bit field at offset 0x58.
+uint64_t BSLightingShaderProperty_QWritableLightingShaderMaterial(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_BSLightingShaderProperty_QWritableLightingShaderMaterial
+
+// @f4 0x140054340
+namespace ns_BSResource_EntryDBBase_QueueRelease {
+struct PendingNode;
+
+// One per-frame pending list (24 bytes).
+struct PendingQueue
+{
+    uint32_t lock;
+    uint32_t unk04;
+    PendingNode* head;
+    PendingNode** tailLink;
+};
+
+// Ring of 32 per-frame queues followed by the current frame index.
+struct PendingRing
+{
+    PendingQueue queues[32];
+    uint32_t frame;
+};
+
+void BSResource_EntryQueue_Push_BSShaderData(PendingQueue* queue, PendingNode* node);
+
+struct PendingOwner
+{
+    PendingRing& GetRing() { return *reinterpret_cast<PendingRing*>(reinterpret_cast<uint8_t*>(this) + 0x100600); }
+
+    void BSResource_EntryDBBase_QueueRelease(PendingNode* node);
+};
+
+// Queues the node on the previous frame's list.
+void PendingOwner::BSResource_EntryDBBase_QueueRelease(PendingNode* node)
+{
+    PendingRing& ring = GetRing();
+    uint32_t previous = ring.frame + 31;
+    const uint32_t* index = &previous;
+    BSResource_EntryQueue_Push_BSShaderData(&ring.queues[*index & 31], node);
+}
+}   // namespace ns_BSResource_EntryDBBase_QueueRelease
+
+// @f4 0x140054360
+namespace ns_BSResource_EntryDBBase_Release_BSMaterialDB {
+class BSShaderData;
+
+namespace BSResource {
+
+struct EntryBase {
+    uint8_t unk00[0x10];
+};
+
+template <class T, class Args>
+class Entry : public EntryBase {
+};
+
+template <class T>
+class EntryDB;
+
+template <class DBT, class DB>
+struct EntryDBTraits {
+    struct CArgs {
+        uint32_t uiFlags;
+    };
+    typedef Entry<typename DBT::ValueType, CArgs> EntryType;
+};
+
+struct EntryDBBaseUtil {
+    static bool ReleaseEntryAction(EntryBase* apEntry);
+
+    uint8_t unk00[0x10];
+};
+
+template <class T>
+class EntryQueue {
+public:
+    void Push(T* apEntry);
+
+    T* pHead;
+    T* pTail;
+    uint64_t uiCount;
+};
+
+template <class T, unsigned int N>
+class EntryBucketQueue {
+public:
+    // Queues the entry in the bucket of the previous frame.
+    void PushPrevious(T* apEntry)
+    {
+        uint32_t previous = uiCurrent + (N - 1);
+        const uint32_t* index = &previous;
+        Queues[*index & (N - 1)].Push(apEntry);
+    }
+
+    EntryQueue<T> Queues[N];
+    uint32_t uiCurrent;
+};
+
+}
+
+namespace BSMaterialDB {
+struct DBTraits {
+    typedef BSShaderData* ValueType;
+};
+}
+
+namespace BSResource {
+
+template <class Traits>
+struct EntryDBBase : public EntryDBBaseUtil {
+    typedef typename Traits::EntryType EntryType;
+
+    void Release(EntryType* apEntry);
+
+    uint8_t unk10[0x100600 - 0x10];
+    EntryBucketQueue<EntryType, 32> ReleaseQueue;      // 0x100600
+};
+
+// src: PC_PDB_2019 0x140054360
+template <>
+void EntryDBBase<EntryDBTraits<BSMaterialDB::DBTraits, EntryDB<BSMaterialDB::DBTraits> > >::Release(EntryType* apEntry)
+{
+    if (EntryDBBaseUtil::ReleaseEntryAction(apEntry))
+        ReleaseQueue.PushPrevious(apEntry);
+}
+
+}
+}   // namespace ns_BSResource_EntryDBBase_Release_BSMaterialDB
+
+// @f4 0x1400543b0
+namespace ns_BSResource_RHandleType_Release_BSShaderData {
+// src: PDB 1.10.155
+struct BSMaterialEntry;
+
+// One bucket of the release queue.
+struct BSMaterialReleaseQueue
+{
+    struct Bucket
+    {
+        BSSpinLock Lock;          // 0x00
+        unsigned int uiPad08;     // 0x08
+        unsigned int uiPad0C;     // 0x0C
+        BSMaterialEntry* pWrite;  // 0x10
+    };
+
+    Bucket Buckets[32];             // 0x000
+    volatile unsigned int uiStep;   // 0x300
+};
+
+// src: PDB 1.10.155
+struct BSMaterialDB
+{
+    unsigned char m_Pad0000[0x100700];
+    BSMaterialReleaseQueue ReleaseQueue;  // 0x100700
+};
+
+extern BSMaterialDB* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;   // material entry database singleton
+extern char BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSMaterialEntry* apEntry);                                   // release action
+extern void BSResource_EntryQueue_Push_BSShaderData(BSMaterialReleaseQueue::Bucket* apBucket, BSMaterialEntry* apEntry);
+
+// Releases a reference to a material entry: the entry is returned to the release action and, when that hands it
+// back, it is queued on the release bucket selected by the rotating step counter.
+// BSResource::RHandleType<BSResource::Entry<...> >::Release  // src: PDB 1.10.155
+void BSResource_RHandleType_Release_BSShaderData(BSMaterialEntry* apEntry)
+{
+    if (apEntry != nullptr)
+    {
+        BSMaterialDB* pDB = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry))
+        {
+            unsigned int uiIndex = pDB->ReleaseQueue.uiStep + 31;
+            uiIndex &= 0x1F;
+            BSResource_EntryQueue_Push_BSShaderData(&pDB->ReleaseQueue.Buckets[uiIndex], apEntry);
+        }
+    }
+}
+}   // namespace ns_BSResource_RHandleType_Release_BSShaderData
+
 // @f4 0x1429a28f0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap
 
 // @f4 0x1429a2900
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2 {
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2();
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2()
+int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2);
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap
 
 // @f4 0x1429a2910
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap {
 extern unsigned char EmptyIdentifierSC_BGSModelMaterialSwap[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSModelMaterialSwap, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSModelMaterialSwap, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap
 
 // @f4 0x142b52870
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap
 
 // @f4 0x142b52880
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSModelMaterialSwap_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap

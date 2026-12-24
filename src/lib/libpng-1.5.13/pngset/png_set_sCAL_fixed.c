@@ -1,4 +1,4 @@
-// src: libpng 1.5.13 pngset.c png_set_sCAL_fixed (with its companion png_set_sCAL_s_2 in the same unit)
+// src: libpng 1.5.13 pngset.c png_set_sCAL_fixed (with its companion png_set_sCAL_s in the same unit)
 typedef struct png_struct_def png_struct;
 typedef struct png_info_def png_info;
 typedef unsigned __int64 png_size_t;
@@ -18,9 +18,9 @@ void png_free(png_struct *png_ptr, void *ptr);
 int png_check_fp_string(const char *string, png_size_t size);
 png_size_t strlen(const char *s);
 void *memcpy(void *d, const void *s, png_size_t n);
-void png_ascii_from_fixed_2(png_struct *png_ptr, char *ascii, unsigned __int64 size, int fp);
+void png_ascii_from_fixed(png_struct *png_ptr, char *ascii, unsigned __int64 size, int fp);
 
-void png_set_sCAL_s_2(png_struct *png_ptr, png_info *info_ptr, int unit, const char *swidth, const char *sheight)
+void png_set_sCAL_s(png_struct *png_ptr, png_info *info_ptr, int unit, const char *swidth, const char *sheight)
 {
     png_size_t lengthw = 0, lengthh = 0;
     if (png_ptr == 0 || info_ptr == 0)
@@ -52,7 +52,7 @@ void png_set_sCAL_s_2(png_struct *png_ptr, png_info *info_ptr, int unit, const c
     info_ptr->free_me |= 0x2000;
 }
 
-void png_set_sCAL_fixed_2(png_struct *png_ptr, png_info *info_ptr, int unit, int width, int height)
+void png_set_sCAL_fixed(png_struct *png_ptr, png_info *info_ptr, int unit, int width, int height)
 {
     if (width <= 0)
         png_warning(png_ptr, "Invalid sCAL width ignored");
@@ -62,8 +62,8 @@ void png_set_sCAL_fixed_2(png_struct *png_ptr, png_info *info_ptr, int unit, int
     {
         char text[18];
         char data[18];
-        png_ascii_from_fixed_2(png_ptr, text, sizeof text, width);
-        png_ascii_from_fixed_2(png_ptr, data, sizeof data, height);
-        png_set_sCAL_s_2(png_ptr, info_ptr, unit, text, data);
+        png_ascii_from_fixed(png_ptr, text, sizeof text, width);
+        png_ascii_from_fixed(png_ptr, data, sizeof data, height);
+        png_set_sCAL_s(png_ptr, info_ptr, unit, text, data);
     }
 }

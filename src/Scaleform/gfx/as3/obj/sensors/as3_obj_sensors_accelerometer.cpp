@@ -5,7 +5,7 @@
 #include <new>
 
 // @f4 0x1424184f0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0 {
 // Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
 struct NativeBaseA
 {
@@ -21,7 +21,7 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_769)(bool& result);
+extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(bool& result);
 
 struct CallState
 {
@@ -80,10 +80,10 @@ struct CallContext
     bool result;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0_bool(void* self, CallState* state, CallArgs* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_769)(context.result);
+    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -92,7 +92,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All(void* self, CallState
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_sensors_Accelerometer_0
 
 // @f4 0x142418560
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTraits {
@@ -169,7 +169,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTra
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_MakeClassTraits
 
 // @f4 0x142418650
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Sensors_All {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors {
 struct Object {
     char pad[0xa8];
     uint8_t disabled;
@@ -188,11 +188,11 @@ struct Request {
 
 double Scaleform_GFx_NumberUtil_NaN(void* first, Object* object, Source* source);
 void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_part_193;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_545)(int64_t base, void* target, double amount);
+extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors_at_8;
+extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors)(int64_t base, void* target, double amount);
 
 // Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Sensors_All(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors(void* first, Object* object, Source* source, void* target, uint32_t count, void* context)
 {
     int64_t base = source->base;
     Request request;
@@ -204,13 +204,13 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Sensors_All(void* first, Object* 
         Scaleform_GFx_AS3_Value_Convert2Number(context, &count, &request.amount);
     }
     if (object->disabled == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_545(Scaleform_GFx_AS3_ThunkFunc1_Method_part_193 + base, request.target, request.amount);
+        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors(Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors_at_8 + base, request.target, request.amount);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_AS3_Obj_Sensors_All
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_sensors
 
 // @f4 0x1424186e0
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All_2 {
+namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer {
 // Bound native method: the target object derives from two bases, so the stored member pointer carries a this adjustment.
 struct NativeBaseA
 {
@@ -226,7 +226,7 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 {
 };
 
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_770)(bool& result);
+extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(bool& result);
 
 struct CallState
 {
@@ -285,10 +285,10 @@ struct CallContext
     bool result;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All_2(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
 {
     CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_770)(context.result);
+    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)(context.result);
     if (!context.state->failed)
     {
         ResultSlot* slot = context.out;
@@ -297,35 +297,35 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All_2(void* self, CallSta
         slot->value = ResultValue(flag);
     }
 }
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_AS3_Obj_Sensors_All_2
+}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Classes_fl_sensors_Accelerometer
 
 // @f4 0x142418750
-namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Sensors_All {
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* apThis);
+namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_sensors {
+void Scaleform_GFx_AS3_Value_Pick_Object(void* apThis);
 
-void* Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Sensors_All(void* apThis)
+void* Scaleform_GFx_AS3_Value_operator_assign_fl_sensors(void* apThis)
 {
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(apThis);
+	Scaleform_GFx_AS3_Value_Pick_Object(apThis);
 	return apThis;
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_AS3_Obj_Sensors_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_operator_assign_fl_sensors
 
 // @f4 0x142418780
-namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Sensors_All {
-// Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Sensors_All: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object. The
+namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_sensors {
+// Scaleform_GFx_AS3_Value_Pick_fl_sensors: a sort entry point: passes the range and the (empty) comparison object on to Scaleform_GFx_AS3_Value_Pick_Object. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 struct Less {
 };
 
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(void* a_first, void* a_last, Less a_pred);
+void Scaleform_GFx_AS3_Value_Pick_Object(void* a_first, void* a_last, Less a_pred);
 
-void Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Sensors_All(void* a_first, void* a_last, Less a_pred)
+void Scaleform_GFx_AS3_Value_Pick_fl_sensors(void* a_first, void* a_last, Less a_pred)
 {
-    Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(a_first, a_last, a_pred);
+    Scaleform_GFx_AS3_Value_Pick_Object(a_first, a_last, a_pred);
 }
-}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_AS3_Obj_Sensors_All
+}   // namespace ns_Scaleform_GFx_AS3_Value_Pick_fl_sensors
 
 // @f4 0x1424187a0
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_sensors_Accelerometer_ctor {
@@ -809,7 +809,7 @@ Result0* Scaleform_GFx_AS3_Traits_Alloc(unsigned __int64);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(Result0*, unsigned __int64);
 void Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(Type2_2d0*, Result0*);
 void Scaleform_GFx_MovieImpl_RegisterAccelerometer(unsigned __int64, unsigned int);
-void Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(unsigned __int64, Result0*);
+void Scaleform_GFx_AS3_Value_Pick_Object(unsigned __int64, Result0*);
 
 void Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject(void*, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
 {
@@ -830,7 +830,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject(void*,
 	{
 	v1 = 0;
 	}
-	Scaleform_GFx_AS3_Value_Pick_Scaleform_GFx_AS3_Object(auiArg1, v1);
+	Scaleform_GFx_AS3_Value_Pick_Object(auiArg1, v1);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeObject
 
@@ -1016,7 +1016,7 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_AS3_Obj_Sensors_All
 
 // @f4 0x142b37d30
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Sensors_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -1027,17 +1027,17 @@ public:
 	void Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_770)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Sensors_All()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_770 = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer = &MemberOwner::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Sensors_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_sensors_Accelerometer
 
 // @f4 0x142b37d60
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Sensors_All_2 {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0 {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -1048,17 +1048,17 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_769)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Sensors_All_2()
+void init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0()
 {
-	Scaleform_GFx_AS3_ThunkFunc0_Method_769 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet;
+	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_AS3_Obj_Sensors_All_2
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc0_Method_fl_sensors_Accelerometer_0
 
 // @f4 0x142b37d90
-namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Sensors_All {
+namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors {
 struct MemberOwnerBase0 {};
 struct MemberOwnerBase1 {};
 
@@ -1069,11 +1069,11 @@ public:
 	void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval();
 };
 
-extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_545)();
+extern void (MemberOwner::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors)();
 
 // Dynamic initialiser: stores a member function pointer into its global.
-void init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Sensors_All()
+void init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors()
 {
-	Scaleform_GFx_AS3_ThunkFunc1_Method_545 = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval;
+	Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors = &MemberOwner::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval;
 }
-}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_AS3_Obj_Sensors_All
+}   // namespace ns_init_Scaleform_GFx_AS3_ThunkFunc1_Method_fl_sensors

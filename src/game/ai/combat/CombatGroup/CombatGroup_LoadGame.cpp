@@ -49,7 +49,7 @@ public:
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
-extern const float NiPoint3_ZERO_2;
+extern const float NiPoint3_ZERO;
 extern const float NiPoint3_ZERO_y;
 extern const float NiPoint3_ZERO_z;
 
@@ -117,7 +117,7 @@ struct BGSWorldLocation {
   float x, y, z;
   unsigned pad;
   void *pCell;
-  BGSWorldLocation() throw() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z), pCell(0) {}
+  BGSWorldLocation() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z), pCell(0) {}
 };
 struct CombatSearchLocation {
   BGSWorldLocation Location;
@@ -152,7 +152,7 @@ extern void CombatTarget_LoadGame(CombatTarget *self, BGSLoadGameBuffer *apLoadG
 extern bool BSTArray_CombatMember_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
 extern void CombatMember_LoadGame(CombatMember *self, BGSLoadGameBuffer *apLoadGameBuffer, CombatGroup *apGroup);
 extern bool BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
-extern CombatObject *CombatObjectT_Load_CombatObject(BGSLoadGameBuffer *apLoadGameBuffer);
+extern CombatObject *CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer *apLoadGameBuffer);
 extern void AITimer_LoadGame(AITimer *self, BGSLoadGameBuffer *apLoadGameBuffer);
 extern void AITimeStamp_LoadGame(AITimeStamp *self, BGSLoadGameBuffer *apLoadGameBuffer);
 extern void BGSWorldLocation_LoadGame(BGSWorldLocation *self, BGSLoadGameBuffer *apLoadGameBuffer);
@@ -275,7 +275,7 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
   unsigned uiClusterCount = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_SetSize(&ClusterArray, uiClusterCount);
   for (unsigned i = 0; i < uiClusterCount; ++i)
-    ClusterArray[i] = static_cast<CombatCluster *>(CombatObjectT_Load_CombatObject(apLoadGameBuffer));
+    ClusterArray[i] = static_cast<CombatCluster *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
 
   AITimer_LoadGame(&UpdateTimer, apLoadGameBuffer);
   AITimer_LoadGame(&StealthPointUpdateTimer, apLoadGameBuffer);

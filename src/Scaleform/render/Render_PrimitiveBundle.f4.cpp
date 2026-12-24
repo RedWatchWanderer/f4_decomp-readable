@@ -289,8 +289,8 @@ namespace ns_Scaleform_Render_UserDataBundle_ctor {
 extern const void* const Scaleform_Render_Bundle_vftable[];
 extern const void* const Scaleform_Render_UserDataBundle_vftable[];
 // Render::UserDataPrimitive vftables (RefCountBase part, RenderQueueItem::Interface part)
-extern const void* const Scaleform_Render_UserDataPrimitive_vftable[];
-extern const void* const Scaleform_Render_UserDataPrimitive_vftable_2[];
+extern const void* const Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 
 namespace Scaleform
 {
@@ -432,14 +432,14 @@ namespace Scaleform
             unsigned int FrameId;
         };
 
-        // The game's UserDataPrimitive vftables (Scaleform_Render_UserDataPrimitive_vftable / Scaleform_Render_UserDataPrimitive_vftable_2) have no
+        // The game's UserDataPrimitive vftables (Scaleform_Render_UserDataPrimitive_vftable_RefCountBase / Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem) have no
         // symbol-map names, so its ctor stores them by hand.
         class SF_NOVTABLE UserDataPrimitive : public RefCountBase<UserDataPrimitive, 67>, public RenderQueueItem::Interface
         {
         public:
             UserDataPrimitive(UserDataState::Data* data)
-                : pData((*reinterpret_cast<const void* const**>(static_cast<RefCountBase<UserDataPrimitive, 67>*>(this)) = Scaleform_Render_UserDataPrimitive_vftable,
-                         *reinterpret_cast<const void* const**>(static_cast<RenderQueueItem::Interface*>(this)) = Scaleform_Render_UserDataPrimitive_vftable_2, data))
+                : pData((*reinterpret_cast<const void* const**>(static_cast<RefCountBase<UserDataPrimitive, 67>*>(this)) = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase,
+                         *reinterpret_cast<const void* const**>(static_cast<RenderQueueItem::Interface*>(this)) = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem, data))
             {
             }
 
@@ -471,8 +471,8 @@ namespace ns_Scaleform_Render_UserDataBundle_dtor {
 
 // vftables of Bundle, UserDataPrimitive (two parts) and its interface base (unnamed in the symbol map)
 extern const void* const Scaleform_Render_Bundle_vftable[];
-extern const void* const Scaleform_Render_UserDataPrimitive_vftable[];
-extern const void* const Scaleform_Render_UserDataPrimitive_vftable_2[];
+extern const void* const Scaleform_Render_UserDataPrimitive_vftable_RefCountBase[];
+extern const void* const Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem[];
 extern const void* const Scaleform_Render_RenderQueueItem_Interface_vftable[];
 
 namespace Scaleform
@@ -553,8 +553,8 @@ namespace Scaleform
         {
             ~UserDataPrimitive()
             {
-                UserDataPrimitiveCore::vfptr = Scaleform_Render_UserDataPrimitive_vftable;
-                UserDataPrimitiveNotify::vfptr = Scaleform_Render_UserDataPrimitive_vftable_2;
+                UserDataPrimitiveCore::vfptr = Scaleform_Render_UserDataPrimitive_vftable_RefCountBase;
+                UserDataPrimitiveNotify::vfptr = Scaleform_Render_UserDataPrimitive_vftable_RenderQueueItem;
             }
 
             Ptr<UserDataState> pData;

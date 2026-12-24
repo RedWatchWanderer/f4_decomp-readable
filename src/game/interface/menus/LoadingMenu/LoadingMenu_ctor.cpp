@@ -135,7 +135,7 @@ extern bool Scaleform_GFx_Value_ObjectInterface_GetMember(Value::ObjectInterface
 extern bool Scaleform_GFx_Value_ObjectInterface_SetMember(Value::ObjectInterface*, void*, const char*, const Value&, bool);
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInterface*, Value*, void*);
 // The call takes the address of the owning pointer slot and fills it in place.
-extern void BSGFxObject_make_unique_ptr_ContainerMenuBase_7(BSGFxShaderFXTarget*&, Movie&, const char (&)[22]);
+extern void BSGFxObject_make_unique_ptr_Movie_22(BSGFxShaderFXTarget*&, Movie&, const char (&)[22]);
 // The filter takes its HUD color selector in a 32-bit argument.
 extern void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(BSGFxShaderFXTarget*, int, float);
 extern const HUDModeType& HUDMode_QLoading();
@@ -147,16 +147,16 @@ extern void DrawWorld_SetDoTiledLighting(bool);
 extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(Value::ObjectInterface*, void*, Value*, const char*, const Value*, size_t, bool);
 // Each button lookup passes the input device as a 32-bit value.
 extern bool ControlMap_GetButtonNameFromUserEvent(ControlMap*, const BSFixedString&, int, unsigned, BSFixedStringCS&);
-extern const char string_633[], string_1032[];
-extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_52;
+extern const char str_root1_FilterHolder_mc_Menu_mc[], str_LoadingMenu[];
+extern BSScaleformManager* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern unsigned BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const float real_3f800000, real_3fcccccd;
 extern bool LoadingMenu_bSetToSpinnerOnly_S, ImageSpaceEffectTemporalAA_HandleSceneChangeS, Main_bGameDataLoaded;
 extern const char* sLoadScreenLUT_uValue_str;
-extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_119;
+extern BackgroundScreenModel* BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
-extern ControlMap* BSTSingletonSDMBase_pinstanceS_84;
+extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSFixedStringCS nsLoadingMenu_strForwardPCKey, nsLoadingMenu_strBackPCKey, nsLoadingMenu_strStrafeLeftPCKey, nsLoadingMenu_strStrafeRightPCKey, nsLoadingMenu_strVATSPCKey;
 
 static inline bool displayObject(const Value& value) {
@@ -290,7 +290,7 @@ LoadingMenu::LoadingMenu(const UIMessage&)
     menuFlags |= 0x8a81;
     inputContext = 3;
     depthPriority = 14;
-    if (BSTSingletonSDMBase_pinstanceS_52->LoadMovie(*this, uiMovie, string_1032, string_633, static_cast<Movie::ScaleModeType>(1), 0.0f)) {
+    if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, str_LoadingMenu, str_root1_FilterHolder_mc_Menu_mc, static_cast<Movie::ScaleModeType>(1), 0.0f)) {
         if (fabsf(real_3fcccccd - float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight)) <= 0.0001f) {
             ScopedValue rect;
             if (Scaleform_GFx_Value_ObjectInterface_GetMember(menuObj.pObjectInterface, menuObj.mValue.pData, "BlackRect_mc", &rect, displayObject(menuObj))) {
@@ -298,14 +298,14 @@ LoadingMenu::LoadingMenu(const UIMessage&)
                 rect.setNumber("y", -40.0);
             }
         }
-        BSGFxObject_make_unique_ptr_ContainerMenuBase_7(filterHolder, *uiMovie, "root1.FilterHolder_mc");
+        BSGFxObject_make_unique_ptr_Movie_22(filterHolder, *uiMovie, "root1.FilterHolder_mc");
         BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(filterHolder, 3, real_3f800000);
         addShaderTarget(shaderFXObjects, filterHolder);
     }
     SendHUDMessage_PushHudMode(HUDMode_QLoading());
     ImageSpaceEffectTemporalAA_HandleSceneChangeS = true;
     if (!LoadingMenu_bSetToSpinnerOnly_S)
-        BackgroundScreenModel_Show(BSTSingletonSDMBase_pinstanceS_119, false, true);
+        BackgroundScreenModel_Show(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel, false, true);
     LoadingMenu_InitializeSounds(this);
     if (Main_bGameDataLoaded && !LoadingMenu_bSetToSpinnerOnly_S) {
         LUT.name = BSFixedString(sLoadScreenLUT_uValue_str);
@@ -315,9 +315,9 @@ LoadingMenu::LoadingMenu(const UIMessage&)
     DrawWorld_SetDoTiledLighting(false);
     if (LoadingMenu_bSetToSpinnerOnly_S)
         Scaleform_GFx_Value_ObjectInterface_Invoke(menuObj.pObjectInterface, menuObj.mValue.pData, 0, "SpinnerOnly", 0, 0, displayObject(menuObj));
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, UserEvents::QForward(), 0, 0, nsLoadingMenu_strForwardPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, UserEvents::QBack(), 0, 0, nsLoadingMenu_strBackPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, UserEvents::QStrafeLeft(), 0, 0, nsLoadingMenu_strStrafeLeftPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, UserEvents::QStrafeRight(), 0, 0, nsLoadingMenu_strStrafeRightPCKey);
-    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_84, UserEvents::QVATS(), 0, 0, nsLoadingMenu_strVATSPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QForward(), 0, 0, nsLoadingMenu_strForwardPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QBack(), 0, 0, nsLoadingMenu_strBackPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QStrafeLeft(), 0, 0, nsLoadingMenu_strStrafeLeftPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QStrafeRight(), 0, 0, nsLoadingMenu_strStrafeRightPCKey);
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::QVATS(), 0, 0, nsLoadingMenu_strVATSPCKey);
 }

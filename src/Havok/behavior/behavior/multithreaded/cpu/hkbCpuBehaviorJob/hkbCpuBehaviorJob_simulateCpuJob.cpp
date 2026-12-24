@@ -3,7 +3,7 @@
 #include "havok_base.h"
 #include <new>
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_1374[];
+extern const char str_lt[];
 class hkMonitorStream {
   public:
     struct TimerCommand {
@@ -309,7 +309,7 @@ void hkbCpuBehaviorJob::simulateCpuJob(hkbBehaviorGraph::GenerateWorkingData& da
                 output.m_tracks != data.m_output.m_tracks)
                 hkbGeneratorOutputUtils::copyDataToRootGeneratorOutput(
                     output, data.m_context.m_character->m_setup->m_animationSkeleton, data.m_output);
-            TIMER_INTERN(string_1374);
+            TIMER_INTERN(str_lt);
         }
     }
     ++data.m_nodeIndex;

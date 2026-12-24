@@ -130,19 +130,19 @@ extern SettingT<INISettingCollection> fFadeInTime;
 extern SettingT<INISettingCollection> fFadeOutTime;
 extern SettingT<INISettingCollection> fDistanceMultiplier;
 extern IOManager* pIOManager_2;
-extern ModelLoader* BSTSingletonSDMBase_pinstanceS_14;
-extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern char BSTSingletonSDMOpStaticBuffer_ModelLoader_QBuffer_cBuffer[], BSTSingletonSDMOpStaticBuffer_TESDataHandler_QBuffer_cBuffer[];
-extern __declspec(thread) unsigned etMemContextS_2;
+extern __declspec(thread) unsigned etMemContextS;
 class MemoryContext {
 public:
     unsigned previous;
     MemoryContext(unsigned context)
-        : previous(etMemContextS_2)
+        : previous(etMemContextS)
     {
-        etMemContextS_2 = context;
+        etMemContextS = context;
     }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 };
 template <class A, class B> struct BSTTuple {
     A first;
@@ -215,7 +215,7 @@ public:
 };
 extern void BSResource_RegisterArchiveStreamOpenedEventSink(BSTEventSink<BSResource::Archive2::StreamOpenedEvent>*);
 extern unsigned NiObjectNET_ms_eCopyType;
-static unsigned preloadCells_TES;  // preloadCells
+static unsigned preloadCells;  // preloadCells
 extern void (*bhkWorld_pRecFunctionA)(bhkNPCollisionObject*, bhkWorldNS::ObjectRecData&);
 extern void (*bhkNPCollisionObjectBase_pTransChangeFunc)(bhkNPCollisionObjectBase*, unsigned);
 extern void (*BSRangeNode_pVisibilityChangedCB)(NiNode*, bool);
@@ -311,12 +311,12 @@ TES::TES(
         MemoryContext loaderContext(0xe);
         ExteriorCellLoader::Initialize();
         pIOManager_2 = new IOManager();
-        if (!BSTSingletonSDMBase_pinstanceS_14)
-            BSTSingletonSDMBase_pinstanceS_14 = new (BSTSingletonSDMOpStaticBuffer_ModelLoader_QBuffer_cBuffer) ModelLoader();
+        if (!BSTSingletonSDMBase_pinstanceS_ModelLoader)
+            BSTSingletonSDMBase_pinstanceS_ModelLoader = new (BSTSingletonSDMOpStaticBuffer_ModelLoader_QBuffer_cBuffer) ModelLoader();
     }
-    if (!BSTSingletonSDMBase_pinstanceS_17)
-        BSTSingletonSDMBase_pinstanceS_17 = new (BSTSingletonSDMOpStaticBuffer_TESDataHandler_QBuffer_cBuffer) TESDataHandler();
-    BSTSingletonSDMBase_pinstanceS_17->BuildFileList(apPathname);
+    if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler)
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler = new (BSTSingletonSDMOpStaticBuffer_TESDataHandler_QBuffer_cBuffer) TESDataHandler();
+    BSTSingletonSDMBase_pinstanceS_TESDataHandler->BuildFileList(apPathname);
     BGSSaveLoadGame::Create();
     if (iInteriorBufferSize.uValue.i < 1u)
         iInteriorBufferSize.uValue.i = 1;
@@ -349,7 +349,7 @@ TES::TES(
     bAllowUnusedPurge = true;
 
     pNavMeshInfoMap = 0;
-    preloadCells_TES = preloadCells_TES < gridCount ? gridCount : preloadCells_TES;
+    preloadCells = preloadCells < gridCount ? gridCount : preloadCells;
     BSRangeNode_pVisibilityChangedCB = &TES::RangedNodeVisibilityChangedCB;
     spLoadedAreaBound = new LoadedAreaBound();
     pTACRegionFilter = 0;

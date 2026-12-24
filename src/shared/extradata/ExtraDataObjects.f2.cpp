@@ -448,8 +448,8 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 a0)
                 if (t6 == (unsigned char)0) {
                     v1019 = (float)(*(float*)((char*)(v1001) + 416));
                     v1020 = (float)((float)0);
-                    if (v1019 <= v1020) goto L1400c1d35;
-                    if (v1019 >= (float)(*(float*)real_3f800000)) goto L1400c1d35;
+                    if (v1019 <= v1020) goto LocalL;
+                    if (v1019 >= (float)(*(float*)real_3f800000)) goto LocalL;
                 }
                 v1021 = (unsigned char)((unsigned char)1);
                 return (unsigned char)(v1021);
@@ -457,7 +457,7 @@ unsigned char ExtraAttachedArrows3D_DataItem_IsFadingOut(__int64 a0)
         }
     }
     }
-    L1400c1d35:;
+    LocalL:;
     v1022 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1022);
 }
@@ -483,7 +483,7 @@ struct NiPoint3 {
         z = other.z;
     }
 };
-extern NiPoint3 NiPoint3_ZERO_2;
+extern NiPoint3 NiPoint3_ZERO;
 
 class ExtraRefrPath {
 public:
@@ -521,10 +521,10 @@ void ExtraRefrPath::SetTranslation(const NiPoint3& from, const NiPoint3& rotatio
                                    float linearSpeed, float angularSpeed)
 {
     startPosition = from;
-    startTangent = NiPoint3_ZERO_2;
+    startTangent = NiPoint3_ZERO;
     startRotation = rotation;
     endPosition = to;
-    endTangent = NiPoint3_ZERO_2;
+    endTangent = NiPoint3_ZERO;
 
     NiPoint3 delta = {targetRotation.x - rotation.x, targetRotation.y - rotation.y,
                       targetRotation.z - rotation.z};
@@ -645,7 +645,7 @@ bool ExtraWaterCurrentZoneData_CompareImpl(const Cmp6* a, const Cmp6* b)
 // @f4 0x1400c4c50
 namespace ns_ExtraBendableSplineParams_CompareImpl {
 // Stand-in for ExtraBendableSplineParams.
-struct ExtraBendableSplineParams1400c4c50 {
+struct LocalExtraBendableSplineParams {
     void* vftable;       // 00
     void* next;          // 08
     char pad10[8];
@@ -656,11 +656,11 @@ struct ExtraBendableSplineParams1400c4c50 {
     float thickness;     // 28
     bool detached;       // 2C
 
-    bool ExtraBendableSplineParams_CompareImpl(const ExtraBendableSplineParams1400c4c50* other) const;
+    bool ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* other) const;
 };
 
 // src: RTTI - ExtraBendableSplineParams, virtual function slot 1: whether `other` holds different parameters.
-bool ExtraBendableSplineParams1400c4c50::ExtraBendableSplineParams_CompareImpl(const ExtraBendableSplineParams1400c4c50* other) const
+bool LocalExtraBendableSplineParams::ExtraBendableSplineParams_CompareImpl(const LocalExtraBendableSplineParams* other) const
 {
     return startRadius != other->startRadius || endRadius != other->endRadius || waviness != other->waviness ||
            slack != other->slack || thickness != other->thickness || detached != other->detached;
@@ -671,7 +671,7 @@ bool ExtraBendableSplineParams1400c4c50::ExtraBendableSplineParams_CompareImpl(c
 namespace ns_ExtraBendableSplineParams_IsDefault {
 extern float real_38d1b717;
 extern float real_41200000;
-extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
@@ -690,7 +690,7 @@ bool ExtraBendableSplineParams_IsDefault(Object* object)
 {
     if (fabsf(object->unknown018) <= real_38d1b717 &&
         fabsf(object->unknown01c - real_41200000) <= real_38d1b717 &&
-        NiPoint3_ZERO_2 == object->unknown020 &&
+        NiPoint3_ZERO == object->unknown020 &&
         NiPoint3_ZERO_y == object->unknown024 &&
         NiPoint3_ZERO_z == object->unknown028 &&
         object->unknown02c == 0)
@@ -801,7 +801,7 @@ bool ExtraInteriorLODWorldspace_CompareImpl(S* p, S* q)
 }   // namespace ns_ExtraInteriorLODWorldspace_CompareImpl
 
 // @f4 0x1400cbc10
-namespace ns_CompareArrays_ExtraDataObjects {
+namespace ns_CompareArrays_float {
 // src: reasoned name unknown; kept as the placeholder.
 
 // A BSTArray of floats: the heap block, then the element count.
@@ -811,7 +811,7 @@ struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {};
 struct EqualFunctor {};
 
 // True when both arrays have the same count and every element pair is equal.
-bool CompareArrays_ExtraDataObjects(const FloatArray& arArray, const FloatArray& arOtherArray,
+bool CompareArrays_float(const FloatArray& arArray, const FloatArray& arOtherArray,
                    const EqualFunctor& arFunctor)
 {
     bool bEqual;
@@ -824,16 +824,16 @@ bool CompareArrays_ExtraDataObjects(const FloatArray& arArray, const FloatArray&
     }
     return bEqual;
 }
-}   // namespace ns_CompareArrays_ExtraDataObjects
+}   // namespace ns_CompareArrays_float
 
 // @f4 0x1400d8970
-namespace ns_BSWrap_float_float_float {
-// BSWrap_float_float_float: wraps *a_value into the range [a_min, a_max] using the floating-point
+namespace ns_BSWrap_float {
+// BSWrap_float: wraps *a_value into the range [a_min, a_max] using the floating-point
 // remainder of its distance from a_min. Leaves it alone when the range is inverted.
 
 float fmodf_2(float a_x, float a_y);
 
-void BSWrap_float_float_float(float* a_value, float a_min, float a_max)
+void BSWrap_float(float* a_value, float a_min, float a_max)
 {
     if (a_min > a_max) {
         return;
@@ -845,32 +845,32 @@ void BSWrap_float_float_float(float* a_value, float a_min, float a_max)
         *a_value = fmodf_2(value - a_min, a_max - a_min) + a_max;
     }
 }
-}   // namespace ns_BSWrap_float_float_float
+}   // namespace ns_BSWrap_float
 
 // @f4 0x1400ddc30
 namespace ns_NiPoint3_UnitCross {
 // addr: 0x1400ddc30
 // src: public symbol NiPoint3 UnitCross, PC_PDB_2019 0x1400ddc30
 
-class NiPoint3_1400ddc30
+class LocalNiPoint3
 {
 public:
-    NiPoint3_1400ddc30() {}
-    NiPoint3_1400ddc30(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+    LocalNiPoint3() {}
+    LocalNiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
     float Length() const { return sqrtf(x * x + y * y + z * z); }
-    NiPoint3_1400ddc30 operator/(float s) const { float inv = 1.0f / s; return NiPoint3_1400ddc30(x * inv, y * inv, z * inv); }
-    NiPoint3_1400ddc30 NiPoint3_UnitCross(NiPoint3_1400ddc30 const& pt) const;
+    LocalNiPoint3 operator/(float s) const { float inv = 1.0f / s; return LocalNiPoint3(x * inv, y * inv, z * inv); }
+    LocalNiPoint3 NiPoint3_UnitCross(LocalNiPoint3 const& pt) const;
     float x;    // 0x00
     float y;    // 0x04
     float z;    // 0x08
 };
 
-NiPoint3_1400ddc30 NiPoint3_1400ddc30::NiPoint3_UnitCross(NiPoint3_1400ddc30 const& pt) const
+LocalNiPoint3 LocalNiPoint3::NiPoint3_UnitCross(LocalNiPoint3 const& pt) const
 {
-    NiPoint3_1400ddc30 cross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
+    LocalNiPoint3 cross(y * pt.z - z * pt.y, z * pt.x - x * pt.z, x * pt.y - y * pt.x);
     float length = cross.Length();
     if (length > 1.0e-6f)
         return cross / length;
-    return NiPoint3_1400ddc30(0.0f, 0.0f, 0.0f);
+    return LocalNiPoint3(0.0f, 0.0f, 0.0f);
 }
 }   // namespace ns_NiPoint3_UnitCross

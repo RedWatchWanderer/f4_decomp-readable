@@ -13,8 +13,8 @@ namespace ns_BSGraphics_Renderer_SetVertexBuffer {
 // src: intrusive handle reassignment in the Fallout 4 engine.  The holder at the
 // second argument keeps a ref-counted pointer at offset 8; replacing it retains
 // the incoming pointer before releasing the old one.
-void BSGraphics_Renderer_IncRef_BSGraphics_VertexBuffer(void* owner, void* ptr);
-void BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer(void* owner, void* ptr);
+void BSGraphics_Renderer_IncRef_VertexBuffer(void* owner, void* ptr);
+void BSGraphics_Renderer_DecRef_VertexBuffer(void* owner, void* ptr);
 
 struct RefCountedHolder
 {
@@ -28,11 +28,11 @@ void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* holder, 
         return;
 
     if (ptr)
-        BSGraphics_Renderer_IncRef_BSGraphics_VertexBuffer(owner, ptr);
+        BSGraphics_Renderer_IncRef_VertexBuffer(owner, ptr);
 
     void* oldPtr = holder->ptr;
     if (oldPtr)
-        BSGraphics_Renderer_DecRef_BSGraphics_VertexBuffer(owner, oldPtr);
+        BSGraphics_Renderer_DecRef_VertexBuffer(owner, oldPtr);
 
     holder->ptr = ptr;
 }
@@ -97,7 +97,7 @@ uint32_t BSGraphics_Renderer_GetTextureMaxDegradeLevel()
 }   // namespace ns_BSGraphics_Renderer_GetTextureMaxDegradeLevel
 
 // @f4 0x141d357d0
-namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float_float_float_float {
+namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float {
 namespace BSGraphics {
 
 class RenderTargetManager {
@@ -134,7 +134,7 @@ void BSGraphics::Renderer::RasterStateSetScissorRect(float aLeft, float aTop, fl
 
     RasterStateSetScissorRect(left, top, right - left, bottom - top);
 }
-}   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float_float_float_float
+}   // namespace ns_BSGraphics_Renderer_RasterStateSetScissorRect_float
 
 // @f4 0x141d358c0
 namespace ns_BSGraphics_Renderer_CreateTextureStreamData {
@@ -173,17 +173,17 @@ namespace BSGraphics {
     };
 }
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // src: PC_PDB_2019 0x141d358c0
 struct ScopedMemoryContext {
     unsigned int uiPrev;
     ScopedMemoryContext(unsigned int auiContext) {
-        uiPrev = etMemContextS_2;
-        etMemContextS_2 = auiContext;
+        uiPrev = etMemContextS;
+        etMemContextS = auiContext;
     }
     ~ScopedMemoryContext() {
-        etMemContextS_2 = uiPrev;
+        etMemContextS = uiPrev;
     }
 };
 
@@ -217,13 +217,13 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 }   // namespace ns_BSGraphics_Renderer_CreateTextureStreamData
 
 // @f4 0x141d359f0
-namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_TextureStreamData {
+namespace ns_BSGraphics_Renderer_DecRef_TextureStreamData {
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_TextureStreamData(void* self, volatile long* refcount)
+extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatile long* refcount)
 {
     if (_InterlockedDecrement(refcount) == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -232,7 +232,7 @@ extern "C" void BSGraphics_Renderer_DecRef_BSGraphics_TextureStreamData(void* se
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, const_cast<long*>(refcount), 0);
     }
 }
-}   // namespace ns_BSGraphics_Renderer_DecRef_BSGraphics_TextureStreamData
+}   // namespace ns_BSGraphics_Renderer_DecRef_TextureStreamData
 
 // @f4 0x141d35a40
 namespace ns_BSGraphics_Renderer_IsFormatSRGB {
@@ -302,8 +302,8 @@ struct IniSettingAccess : SettingT<INISettingCollection> {
 
 struct ContextScope {
     uint32_t previous;
-    ContextScope(uint32_t value) : previous(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = previous; }
+    ContextScope(uint32_t value) : previous(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = previous; }
 };
 
 struct SettingLifetime {

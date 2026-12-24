@@ -68,9 +68,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -87,7 +87,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* LITTLE2_BYTE_TYPE / LITTLE2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -249,7 +248,7 @@ unicode_byte_type_2(char hi, char lo)
 #define XmlUtf8Convert(enc, fromP, fromLim, toP, toLim) ((enc)->utf8Convert(enc, fromP, fromLim, toP, toLim))
 /* xmltok.c: toAscii, isSpace, parsePseudoAttribute (expat 2.1.0); static helpers named by game address */
 static int
-toAscii_2(const ENCODING *enc, const char *ptr, const char *end)   /* toAscii */
+toAscii(const ENCODING *enc, const char *ptr, const char *end)   /* toAscii */
 {
   char buf[1];
   char *p = buf;
@@ -261,7 +260,7 @@ toAscii_2(const ENCODING *enc, const char *ptr, const char *end)   /* toAscii */
 }
 
 static int
-IsWhitespaceCharacter_2(int c)   /* isSpace */
+IsWhitespaceCharacter(int c)   /* isSpace */
 {
   switch (c) {
   case 0x20:
@@ -274,7 +273,7 @@ IsWhitespaceCharacter_2(int c)   /* isSpace */
 }
 
 int
-parsePseudoAttribute_2(const ENCODING *enc,   /* parsePseudoAttribute */
+parsePseudoAttribute(const ENCODING *enc,   /* parsePseudoAttribute */
                      const char *ptr,
                      const char *end,
                      const char **namePtr,
@@ -288,20 +287,20 @@ parsePseudoAttribute_2(const ENCODING *enc,   /* parsePseudoAttribute */
     *namePtr = NULL;
     return 1;
   }
-  if (!IsWhitespaceCharacter_2(toAscii_2(enc, ptr, end))) {
+  if (!IsWhitespaceCharacter(toAscii(enc, ptr, end))) {
     *nextTokPtr = ptr;
     return 0;
   }
   do {
     ptr += enc->minBytesPerChar;
-  } while (IsWhitespaceCharacter_2(toAscii_2(enc, ptr, end)));
+  } while (IsWhitespaceCharacter(toAscii(enc, ptr, end)));
   if (ptr == end) {
     *namePtr = NULL;
     return 1;
   }
   *namePtr = ptr;
   for (;;) {
-    c = toAscii_2(enc, ptr, end);
+    c = toAscii(enc, ptr, end);
     if (c == -1) {
       *nextTokPtr = ptr;
       return 0;
@@ -310,11 +309,11 @@ parsePseudoAttribute_2(const ENCODING *enc,   /* parsePseudoAttribute */
       *nameEndPtr = ptr;
       break;
     }
-    if (IsWhitespaceCharacter_2(c)) {
+    if (IsWhitespaceCharacter(c)) {
       *nameEndPtr = ptr;
       do {
         ptr += enc->minBytesPerChar;
-      } while (IsWhitespaceCharacter_2(c = toAscii_2(enc, ptr, end)));
+      } while (IsWhitespaceCharacter(c = toAscii(enc, ptr, end)));
       if (c != ASCII_EQUALS) {
         *nextTokPtr = ptr;
         return 0;
@@ -328,10 +327,10 @@ parsePseudoAttribute_2(const ENCODING *enc,   /* parsePseudoAttribute */
     return 0;
   }
   ptr += enc->minBytesPerChar;
-  c = toAscii_2(enc, ptr, end);
-  while (IsWhitespaceCharacter_2(c)) {
+  c = toAscii(enc, ptr, end);
+  while (IsWhitespaceCharacter(c)) {
     ptr += enc->minBytesPerChar;
-    c = toAscii_2(enc, ptr, end);
+    c = toAscii(enc, ptr, end);
   }
   if (c != ASCII_QUOT && c != ASCII_APOS) {
     *nextTokPtr = ptr;
@@ -341,7 +340,7 @@ parsePseudoAttribute_2(const ENCODING *enc,   /* parsePseudoAttribute */
   ptr += enc->minBytesPerChar;
   *valPtr = ptr;
   for (;; ptr += enc->minBytesPerChar) {
-    c = toAscii_2(enc, ptr, end);
+    c = toAscii(enc, ptr, end);
     if (c == open)
       break;
     if (!(ASCII_a <= c && c <= ASCII_z)
@@ -362,14 +361,14 @@ parsePseudoAttribute_2(const ENCODING *enc,   /* parsePseudoAttribute */
 /* xmltok.c doParseXmlDecl (expat 2.1.0 static) */
 #define XmlNameMatchesAscii(enc, ptr1, end1, ptr2) (((enc)->nameMatchesAscii)(enc, ptr1, end1, ptr2))
 
-extern const char str_version[];  /* KW_version */
+extern const char str_version_doParseXmlDecl[];  /* KW_version */
 extern const char str_encoding[];  /* KW_encoding */
 
 extern const char str_yes[];  /* KW_yes */
 extern const char expat_KW_no[];  /* KW_no */
 
 int
-doParseXmlDecl_2(const ENCODING *(*encodingFinder)(const ENCODING *,
+doParseXmlDecl(const ENCODING *(*encodingFinder)(const ENCODING *,
                                                  const char *,
                                                  const char *),
                int isGeneralTextEntity,
@@ -388,12 +387,12 @@ doParseXmlDecl_2(const ENCODING *(*encodingFinder)(const ENCODING *,
   const char *nameEnd = NULL;
   ptr += 5 * enc->minBytesPerChar;
   end -= 2 * enc->minBytesPerChar;
-  if (!parsePseudoAttribute_2(enc, ptr, end, &name, &nameEnd, &val, &ptr)
+  if (!parsePseudoAttribute(enc, ptr, end, &name, &nameEnd, &val, &ptr)
       || !name) {
     *badPtr = ptr;
     return 0;
   }
-  if (!XmlNameMatchesAscii(enc, name, nameEnd, str_version)) {
+  if (!XmlNameMatchesAscii(enc, name, nameEnd, str_version_doParseXmlDecl)) {
     if (!isGeneralTextEntity) {
       *badPtr = name;
       return 0;
@@ -404,7 +403,7 @@ doParseXmlDecl_2(const ENCODING *(*encodingFinder)(const ENCODING *,
       *versionPtr = val;
     if (versionEndPtr)
       *versionEndPtr = ptr;
-    if (!parsePseudoAttribute_2(enc, ptr, end, &name, &nameEnd, &val, &ptr)) {
+    if (!parsePseudoAttribute(enc, ptr, end, &name, &nameEnd, &val, &ptr)) {
       *badPtr = ptr;
       return 0;
     }
@@ -417,7 +416,7 @@ doParseXmlDecl_2(const ENCODING *(*encodingFinder)(const ENCODING *,
     }
   }
   if (XmlNameMatchesAscii(enc, name, nameEnd, str_encoding)) {
-    int c = toAscii_2(enc, val, end);
+    int c = toAscii(enc, val, end);
     if (!(ASCII_a <= c && c <= ASCII_z) && !(ASCII_A <= c && c <= ASCII_Z)) {
       *badPtr = val;
       return 0;
@@ -426,7 +425,7 @@ doParseXmlDecl_2(const ENCODING *(*encodingFinder)(const ENCODING *,
       *encodingName = val;
     if (encoding)
       *encoding = encodingFinder(enc, val, ptr - enc->minBytesPerChar);
-    if (!parsePseudoAttribute_2(enc, ptr, end, &name, &nameEnd, &val, &ptr)) {
+    if (!parsePseudoAttribute(enc, ptr, end, &name, &nameEnd, &val, &ptr)) {
       *badPtr = ptr;
       return 0;
     }
@@ -450,7 +449,7 @@ doParseXmlDecl_2(const ENCODING *(*encodingFinder)(const ENCODING *,
     *badPtr = val;
     return 0;
   }
-  while (IsWhitespaceCharacter_2(toAscii_2(enc, ptr, end)))
+  while (IsWhitespaceCharacter(toAscii(enc, ptr, end)))
     ptr += enc->minBytesPerChar;
   if (ptr != end) {
     *badPtr = ptr;

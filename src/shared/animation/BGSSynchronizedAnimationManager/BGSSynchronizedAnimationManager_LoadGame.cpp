@@ -88,7 +88,7 @@ public:
     BSSpinLock InternalsLock;                                               // 0x3c
 };
 
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;   // the manager singleton
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;   // the manager singleton
 
 // Replaces the running synchronized animations with the ones in the save game.
 // src: PC_PDB_2019 0x140812110
@@ -111,7 +111,7 @@ void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuff
     SynchronizedAnimationPtr spsynchScene;
     for (unsigned int i = 0; i < uisceneSize; ++i)
     {
-        BSTSingletonSDMBase_pinstanceS_73->CreateSynchronizedAnimationInstance(spsynchScene, 2);
+        BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager->CreateSynchronizedAnimationInstance(spsynchScene, 2);
         spsynchScene->LoadGame(apLoadGameBuffer);
     }
 }

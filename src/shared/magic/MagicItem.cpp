@@ -11,23 +11,23 @@
 #include <new>
 
 // @f4 0x1400775e0
-namespace ns_lambda_3917b636_operator_call_MagicItem {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_MagicItem_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_MagicItem(const uint32_t& key, void* const& item)
+bool MagicItem_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_MagicItem
+}   // namespace ns_MagicItem_lambda_3917b636_operator_call
 
 // @f4 0x140077630
-namespace ns_lambda_4b841932_operator_call_MagicItem {
+namespace ns_MagicItem_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -35,48 +35,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_MagicItem(void* context, ManagedObject* const& object)
+bool MagicItem_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_MagicItem
+}   // namespace ns_MagicItem_lambda_4b841932_operator_call
 
 // @f4 0x140077680
 namespace ns_MagicItem_ctor {
 uint64_t TESBoundObject_ctor();
-uint64_t BGSLocalizedString_ctor_void(uint64_t);
+uint64_t BGSLocalizedString_ctor(uint64_t);
 uint64_t BGSKeywordForm_ctor(uint64_t);
 uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 
-extern unsigned char TESFullName_vftable_2[];
-extern unsigned char MagicItem_vftable[];
-extern unsigned char MagicItem_vftable_2[];
-extern unsigned char MagicItem_vftable_3[];
-extern unsigned char MagicItem_vftable_4[];
+extern unsigned char TESFullName_vftable[];
+extern unsigned char MagicItem_vftable_TESBoundObject[];
+extern unsigned char MagicItem_vftable_TESFullName[];
+extern unsigned char MagicItem_vftable_BaseFormComponent[];
+extern unsigned char MagicItem_vftable_IKeywordFormBase[];
 
 uint64_t MagicItem_ctor(uint64_t arg1)
 {
     TESBoundObject_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable_2);
-    BGSLocalizedString_ctor_void(arg1 + 0x70);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
+    BGSLocalizedString_ctor(arg1 + 0x70);
     BGSKeywordForm_ctor(arg1 + 0x78);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MagicItem_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(MagicItem_vftable_2);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(MagicItem_vftable_3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_4);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(MagicItem_vftable_TESBoundObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(MagicItem_vftable_TESFullName);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(MagicItem_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
     BSTArrayHeapAllocator_ctor(arg1 + 0x98);
     BSTArrayBase_ctor(arg1 + 0xa8);
     *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = 0;
@@ -468,18 +468,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -706,7 +706,7 @@ bool AlchemyItem::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
             file->GetChunkData(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
@@ -900,7 +900,7 @@ extern "C" {
     void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
     void TESForm_CopyAllComponents(Owner* owner, Source* source);
     void MagicItem_RemoveAllEffects(Owner* owner);
-    void* EffectItem_ctor_EffectItem(void* memory, void* element);
+    void* EffectItem_ctor(void* memory, void* element);
     void MagicItem_AddEffect(Owner* owner, void* item);
 }
 
@@ -922,7 +922,7 @@ void MagicItem_Copy(Owner* owner, Source* source)
             void* item = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
             if (item) {
                 void* element = source->elements[i];
-                item = EffectItem_ctor_EffectItem(item, element);
+                item = EffectItem_ctor(item, element);
             }
             MagicItem_AddEffect(owner, item);
             ++i;
@@ -1247,15 +1247,15 @@ Part* Owner::MagicItem_GetAVEffect()
 namespace ns_MagicItem_Preload {
 extern const unsigned char PreloadCountVisitor_vftable[];
 extern const unsigned char PreloadModelsVisitor_vftable[];
-extern const unsigned char BSAutoQueuedResourceCollection_vftable[];
+extern const unsigned char BSAutoQueuedResourceCollection_vftable_AnimationSystemUtils[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern "C" __declspec(thread) int etMemContextS_2;
+extern "C" __declspec(thread) int etMemContextS;
 
 // Saves the thread-local allocation tag for the duration of the preload.
 struct AllocationTagScope {
     int saved;
-    AllocationTagScope(int aTag) : saved(etMemContextS_2) { etMemContextS_2 = aTag; }
+    AllocationTagScope(int aTag) : saved(etMemContextS) { etMemContextS = aTag; }
 };
 
 extern "C" {
@@ -1337,7 +1337,7 @@ void MagicItem::Preload()
                 queuedFile = nullptr;
 
             queued.pCollection = queuedFile;
-            queued.vftable = BSAutoQueuedResourceCollection_vftable;
+            queued.vftable = BSAutoQueuedResourceCollection_vftable_AnimationSystemUtils;
             if (queuedFile != nullptr)
                 _InterlockedIncrement(&queuedFile->iRefCount);
 
@@ -1360,7 +1360,7 @@ void MagicItem::Preload()
             visitor.pQueued = &queued;
             MagicItem_ForAllPreloadables(this, &visitor);
 
-            queued.vftable = BSAutoQueuedResourceCollection_vftable;
+            queued.vftable = BSAutoQueuedResourceCollection_vftable_AnimationSystemUtils;
             if (queued.pCollection != nullptr)
             {
                 QueuedFile_QueueMe(queued.pCollection);
@@ -1373,7 +1373,7 @@ void MagicItem::Preload()
                 }
             }
 
-            etMemContextS_2 = scope.saved;
+            etMemContextS = scope.saved;
         }
     }
 }
@@ -1815,8 +1815,8 @@ bool Owner::MagicItem_HasEffect_EffectSetting(Obj* a2) {
 }   // namespace ns_MagicItem_HasEffect_EffectSetting
 
 // @f4 0x1400789e0
-namespace ns_MagicItem_HasEffect_EffectSetting_EffectFlag {
-bool MagicItem_HasEffect_EffectSetting_EffectFlag(void* self, uint32_t mask) {
+namespace ns_MagicItem_HasEffect_EffectFlag {
+bool MagicItem_HasEffect_EffectFlag(void* self, uint32_t mask) {
     uint32_t n = *(uint32_t*)((char*)self + 0xa8);
     for (uint32_t i = 0; i < n; i++) {
         void* e = (*(void***)((char*)self + 0x98))[i];
@@ -1829,11 +1829,11 @@ bool MagicItem_HasEffect_EffectSetting_EffectFlag(void* self, uint32_t mask) {
     }
     return false;
 }
-}   // namespace ns_MagicItem_HasEffect_EffectSetting_EffectFlag
+}   // namespace ns_MagicItem_HasEffect_EffectFlag
 
 // @f4 0x140078a30
-namespace ns_MagicItem_HasEffect_EffectArchetypes_ArchetypeID {
-bool MagicItem_HasEffect_EffectArchetypes_ArchetypeID(void* self, int id) {
+namespace ns_MagicItem_HasEffect_EffectArchetypes {
+bool MagicItem_HasEffect_EffectArchetypes(void* self, int id) {
     uint32_t n = *(uint32_t*)((char*)self + 0xa8);
     for (uint32_t i = 0; i < n; i++) {
         void* e = (*(void***)((char*)self + 0x98))[i];
@@ -1844,7 +1844,7 @@ bool MagicItem_HasEffect_EffectArchetypes_ArchetypeID(void* self, int id) {
     }
     return false;
 }
-}   // namespace ns_MagicItem_HasEffect_EffectArchetypes_ArchetypeID
+}   // namespace ns_MagicItem_HasEffect_EffectArchetypes
 
 // @f4 0x140078a80
 namespace ns_MagicItem_HasScript {
@@ -2509,11 +2509,11 @@ struct Object
     unsigned char m98; // +0x98
 };
 
-void BSTArray_ForEach_MagicItemTraversalFunctor(void*);
+void BSTArray_ForEach_EffectItem(void*);
 
 void MagicItem_Traverse(Object* apArg1)
 {
-    BSTArray_ForEach_MagicItemTraversalFunctor(&apArg1->m98);
+    BSTArray_ForEach_EffectItem(&apArg1->m98);
 }
 }   // namespace ns_MagicItem_Traverse
 
@@ -2622,90 +2622,90 @@ void MagicItem_LoadChunkDataPostProcess()
 }   // namespace ns_MagicItem_LoadChunkDataPostProcess
 
 // @f4 0x1400794f0
-namespace ns_lambda_28e68d2a_ctor {
+namespace ns_MagicItem_lambda_28e68d2a_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* MagicItem_lambda_28e68d2a_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_28e68d2a_ctor
+}   // namespace ns_MagicItem_lambda_28e68d2a_ctor
 
 // @f4 0x140079500
-namespace ns_lambda_28e68d2a_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MagicItem_lambda_28e68d2a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_28e68d2a_operator_call(const uint32_t& key, void* const& item)
+bool MagicItem_lambda_28e68d2a_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_28e68d2a_operator_call
+}   // namespace ns_MagicItem_lambda_28e68d2a_operator_call
 
 // @f4 0x140079580
-namespace ns_lambda_71238204_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_MagicItem_lambda_71238204_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_71238204_operator_call(const uint32_t& key, void* const& item)
+bool MagicItem_lambda_71238204_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_71238204_operator_call
+}   // namespace ns_MagicItem_lambda_71238204_operator_call
 
 // @f4 0x140079600
-namespace ns_lambda_2a855fac_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_MagicItem_lambda_2a855fac_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_2a855fac_operator_call(const uint32_t& key, void* const& item)
+bool MagicItem_lambda_2a855fac_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_2a855fac_operator_call
+}   // namespace ns_MagicItem_lambda_2a855fac_operator_call
 
 // @f4 0x140079690
-namespace ns_lambda_e7398107_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_MagicItem_lambda_e7398107_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_e7398107_operator_call(void*, void* entry)
+bool MagicItem_lambda_e7398107_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_e7398107_operator_call
+}   // namespace ns_MagicItem_lambda_e7398107_operator_call
 
 // @f4 0x1400796b0
-namespace ns_lambda_e7398107_helper_func_cdecl {
+namespace ns_MagicItem_lambda_e7398107_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_e7398107_helper_func_cdecl(void** handle)
+bool MagicItem_lambda_e7398107_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_e7398107_helper_func_cdecl
+}   // namespace ns_MagicItem_lambda_e7398107_helper_func_cdecl
 
 // @f4 0x1400796e0
-namespace ns_lambda_0e5282bb_operator_call {
+namespace ns_MagicItem_lambda_0e5282bb_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2713,26 +2713,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e5282bb_operator_call(void* context, ManagedObject* const& object)
+bool MagicItem_lambda_0e5282bb_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e5282bb_operator_call
+}   // namespace ns_MagicItem_lambda_0e5282bb_operator_call
 
 // @f4 0x140079730
-namespace ns_lambda_0e5282bb_helper_func_cdecl {
+namespace ns_MagicItem_lambda_0e5282bb_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2740,26 +2740,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_0e5282bb_helper_func_cdecl(ManagedObject* const& object)
+bool MagicItem_lambda_0e5282bb_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_0e5282bb_helper_func_cdecl
+}   // namespace ns_MagicItem_lambda_0e5282bb_helper_func_cdecl
 
 // @f4 0x1400797b0
-namespace ns_lambda_04c609c3_operator_call {
+namespace ns_MagicItem_lambda_04c609c3_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2767,26 +2767,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_04c609c3_operator_call(void* context, ManagedObject* const& object)
+bool MagicItem_lambda_04c609c3_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_04c609c3_operator_call
+}   // namespace ns_MagicItem_lambda_04c609c3_operator_call
 
 // @f4 0x140079800
-namespace ns_lambda_04c609c3_helper_func_cdecl {
+namespace ns_MagicItem_lambda_04c609c3_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -2794,26 +2794,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_04c609c3_helper_func_cdecl(ManagedObject* const& object)
+bool MagicItem_lambda_04c609c3_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_04c609c3_helper_func_cdecl
+}   // namespace ns_MagicItem_lambda_04c609c3_helper_func_cdecl
 
 // @f4 0x1400798e0
-namespace ns_BSTArray_ForEach_MagicItemTraversalFunctor {
+namespace ns_BSTArray_ForEach_EffectItem {
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
 
 class EffectItem;
@@ -2854,7 +2854,7 @@ BSContainer::ForEachResult BSTArray<EffectItem*, BSTArrayHeapAllocator>::ForEach
     }
     return result;
 }
-}   // namespace ns_BSTArray_ForEach_MagicItemTraversalFunctor
+}   // namespace ns_BSTArray_ForEach_EffectItem
 
 // @f4 0x1400799f0
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636 {
@@ -2862,9 +2862,9 @@ namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636 {
 // src: reasoned name
 
 extern "C" {
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void*, void*, uint32_t);
+void BSResource_Streamer_RescheduleEntry_NiNode(void*, void*, uint32_t);
 }
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 struct Element {
     void* item;
@@ -2903,7 +2903,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(Group* se
                 Element* d2 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
                 void* item2 = d2[idx].item;
                 if (item2) {
-                    BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, item2, *value);
+                    BSResource_Streamer_RescheduleEntry_NiNode((char*)BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, item2, *value);
                 }
                 std::atomic_thread_fence(std::memory_order_acquire);
                 Element* d3 = (self->flags & 0x80000000u) ? (Element*)&self->array : (Element*)self->array;
@@ -3039,8 +3039,8 @@ struct LoadArguments : CArgs {
 
 struct ModelLoadQueue;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
@@ -3051,8 +3051,8 @@ struct ModelLoadQueue {
         if (ModelResource::IsQueued(state)) {
             {
                 LoadArguments args;
-                if (BSResource_Streamer_PopMatchingEntry_BGSDeferredPathHelper(&streamer, resource, args)) {
-                    BSResource_EntryDBBase_LoadEntryFromQueue_BGSDeferredPathHelper(this, resource, args, false);
+                if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
+                    BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
             return resource->state;
@@ -3070,7 +3070,7 @@ struct ModelDatabase {
     ModelLoadQueue entryDatabase;
 };
 
-extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // src: PC_PDB_2019 0x1402e5f40
 uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
@@ -3081,7 +3081,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
             ModelResource* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
-                ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_4;
+                ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
                 database->entryDatabase.LoadIfQueued(resource);
             }
             index = BusyList = HandlesA.Entries()[index].next;
@@ -3109,19 +3109,19 @@ struct BSQueuedResourceCollection_BSModelDB {
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
-extern const void* const BSQueuedResourceCollection_vftable[];
-extern const void* const BSQueuedResourceCollection_vftable_2[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(BSQueuedResourceCollection_BSModelDB* collection);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BSQueuedResourceCollection_BSModelDB* collection);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>
 BSQueuedResourceCollection_BSModelDB* ConstructBSQueuedResourceCollection_BSModelDB(BSQueuedResourceCollection_BSModelDB* collection)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(collection);
-    collection->vtable = BSQueuedResourceCollection_vftable;
-    collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_2;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(collection);
+    collection->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
+    collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
     collection->unkc8 = -1;
@@ -3144,7 +3144,7 @@ Obj* BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_MagicItem(Obj* self)
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_ctor_MagicItem
 
 // @f4 0x140079d10
-namespace ns_BSTArray_ctor_MagicItem {
+namespace ns_BSTArray_ctor_BSModelDB_48 {
 void BSTArrayBase_ctor(uint8_t* object);
 
 struct Object
@@ -3154,39 +3154,39 @@ struct Object
     uint8_t unknown038;
 };
 
-Object* BSTArray_ctor_MagicItem(Object* object)
+Object* BSTArray_ctor_BSModelDB_48(Object* object)
 {
     object->unknown000 = 0x80000000;
     BSTArrayBase_ctor(&object->unknown038);
     return object;
 }
-}   // namespace ns_BSTArray_ctor_MagicItem
+}   // namespace ns_BSTArray_ctor_BSModelDB_48
 
 // @f4 0x140079d50
-namespace ns_BSTSmallArray_ctor_MagicItem {
+namespace ns_BSTSmallArray_ctor_BSModelDB_2 {
 extern "C" void BSTArrayBase_ctor(void* p);
 
 struct S { uint32_t f0; char pad[0x34]; };
 
-S* BSTSmallArray_ctor_MagicItem(S* self)
+S* BSTSmallArray_ctor_BSModelDB_2(S* self)
 {
     self->f0 = 0x80000000;
     BSTArrayBase_ctor((char*)self + 0x38);
     return self;
 }
-}   // namespace ns_BSTSmallArray_ctor_MagicItem
+}   // namespace ns_BSTSmallArray_ctor_BSModelDB_2
 
 // @f4 0x140079f90
 namespace ns_BSModelDB_QueuedHandles_ctor {
 // vftables (src: RTTI): BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> and
 // BSModelDB::QueuedHandles, each with its second vftable at +0x60.
-extern const void* const BSQueuedResourceCollection_vftable[];
-extern const void* const BSQueuedResourceCollection_vftable_2[];
-extern const void* const BSModelDB_QueuedHandles_vftable[];
-extern const void* const BSModelDB_QueuedHandles_vftable_2[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
+extern const void* const BSModelDB_QueuedHandles_vftable_QueuedFile[];
+extern const void* const BSModelDB_QueuedHandles_vftable_BSResource[];
 
 // Stand-in for BSModelDB::QueuedHandles.
-struct QueuedHandles140079f90 {
+struct LocalQueuedHandles {
     const void* const* vftable;        // 00
     char pad08[0x58];
     const void* const* secondVftable;  // 60
@@ -3197,24 +3197,24 @@ struct QueuedHandles140079f90 {
     char padC4[4];
     int32_t current;                   // C8
 
-    QueuedHandles140079f90* BSModelDB_QueuedHandles_ctor();
+    LocalQueuedHandles* BSModelDB_QueuedHandles_ctor();
 };
 // Base class constructor.
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(QueuedHandles140079f90* object);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(LocalQueuedHandles* object);
 // BSTArrayBase constructor.
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
 // src: RTTI - BSModelDB::QueuedHandles constructor.
-QueuedHandles140079f90* QueuedHandles140079f90::BSModelDB_QueuedHandles_ctor()
+LocalQueuedHandles* LocalQueuedHandles::BSModelDB_QueuedHandles_ctor()
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(this);
-    vftable = BSQueuedResourceCollection_vftable;
-    secondVftable = BSQueuedResourceCollection_vftable_2;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(this);
+    vftable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
+    secondVftable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     queueCapacity = 0x80000000;
     BSTArrayBase_ctor(&handles);
     current = -1;
-    vftable = BSModelDB_QueuedHandles_vftable;
-    secondVftable = BSModelDB_QueuedHandles_vftable_2;
+    vftable = BSModelDB_QueuedHandles_vftable_QueuedFile;
+    secondVftable = BSModelDB_QueuedHandles_vftable_BSResource;
     return this;
 }
 }   // namespace ns_BSModelDB_QueuedHandles_ctor
@@ -3261,28 +3261,28 @@ struct StackObj20
     unsigned char m8; // +0x8
 };
 
-extern unsigned char BSQueuedResourceCollection_vftable[];
-extern unsigned char BSQueuedResourceCollection_vftable_2[];
-extern unsigned char QueuedMagicItem_vftable[];
-extern unsigned char QueuedMagicItem_vftable_2[];
-void* TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(void*, void*, void*);
+extern unsigned char BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
+extern unsigned char BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
+extern unsigned char QueuedMagicItem_vftable_QueuedFile[];
+extern unsigned char QueuedMagicItem_vftable_BSResource[];
+void* TESModelDB_TESQueuedHandles_AddRequest(void*, void*, void*);
 void* BSTArrayBase_ctor(void*);
-void* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(void*, int, int, unsigned char);
+void* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(void*, int, int, unsigned char);
 
 void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, void* apMagicItem, EffectSetting* apAVEffect)
 {
     StackObj20 tmp;
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(apThis, 0, 0, 1);
-    apThis->m0 = BSQueuedResourceCollection_vftable;
-    apThis->m60 = BSQueuedResourceCollection_vftable_2;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apThis, 0, 0, 1);
+    apThis->m0 = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
+    apThis->m60 = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     (&apThis->m88)[0] = 0x80000000;
     BSTArrayBase_ctor(&apThis->mc0);
     apThis->mc8 = 0xffffffff;
-    apThis->m0 = QueuedMagicItem_vftable;
+    apThis->m0 = QueuedMagicItem_vftable_QueuedFile;
     apThis->me0 = apMagicItem;
     apThis->md0 = 0;
     apThis->md8 = 0;
-    apThis->m60 = QueuedMagicItem_vftable_2;
+    apThis->m60 = QueuedMagicItem_vftable_BSResource;
     void* value3;
     if (apAVEffect != 0 && apAVEffect->me0 != 0)
     {
@@ -3297,7 +3297,7 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, void* apMagicItem, EffectSet
     {
         tmp.m0 = 0;
         tmp.m8 = (tmp.m8 & 0xed) | 0x2d;
-        TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(apThis, value3, &tmp);
+        TESModelDB_TESQueuedHandles_AddRequest(apThis, value3, &tmp);
     }
     return apThis;
 }
@@ -3320,38 +3320,38 @@ struct TESModelDB_TESQueuedHandles {
 };
 
 // vtables of the collection base and of TESModelDB::TESQueuedHandles (primary, PostFlushNotify) (src: RTTI)
-extern const void* const BSQueuedResourceCollection_vftable[];
-extern const void* const BSQueuedResourceCollection_vftable_2[];
-extern const void* const TESModelDB_TESQueuedHandles_vftable[];
-extern const void* const TESModelDB_TESQueuedHandles_vftable_2[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile[];
+extern const void* const BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB[];
+extern const void* const TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
+extern const void* const TESModelDB_TESQueuedHandles_vftable_BSResource[];
 // base-class constructor
-void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(TESModelDB_TESQueuedHandles* collection, void* arg1, void* arg2, bool arg3);
+void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(TESModelDB_TESQueuedHandles* collection, void* arg1, void* arg2, bool arg3);
 // BSTArrayBase constructor
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of TESModelDB::TESQueuedHandles (BSQueuedResourceCollection constructor inlined)
 TESModelDB_TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESModelDB_TESQueuedHandles* handles, void* arg1, void* arg2)
 {
-    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY_QueuedFile_bool(handles, arg1, arg2, true);
-    handles->vtable = BSQueuedResourceCollection_vftable;
-    handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_2;
+    BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, arg1, arg2, true);
+    handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
+    handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSModelDB_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
     handles->unkc8 = -1;
-    handles->vtable = TESModelDB_TESQueuedHandles_vftable;
-    handles->postFlushNotifyVtable = TESModelDB_TESQueuedHandles_vftable_2;
+    handles->vtable = TESModelDB_TESQueuedHandles_vftable_QueuedFile;
+    handles->postFlushNotifyVtable = TESModelDB_TESQueuedHandles_vftable_BSResource;
     return handles;
 }
 }   // namespace ns_TESModelDB_TESQueuedHandles_ctor
 
 // @f4 0x14007a1d0
-namespace ns_BSAutoQueuedResourceCollection_dtor_MagicItem {
+namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
 template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
-void BSAutoQueuedResourceCollection_dtor_MagicItem(Type* self)
+void BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils(Type* self)
 {
     self->Type::BSAutoQueuedResourceCollection();
     void* p = *(void**)((char*)self + 8);
@@ -3362,7 +3362,7 @@ void BSAutoQueuedResourceCollection_dtor_MagicItem(Type* self)
         ((void(*)(void*, int))vt[0])(p, 1);
     }
 }
-}   // namespace ns_BSAutoQueuedResourceCollection_dtor_MagicItem
+}   // namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils
 
 // @f4 0x14007a220
 namespace ns_BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_dtor {
@@ -3398,7 +3398,7 @@ struct QueuedFileMember60
 	void* m_unk20;
 };
 
-// The member at +0x88 (0x38 bytes), cleared by BSTArray_Clear_MagicItem.
+// The member at +0x88 (0x38 bytes), cleared by BSTArray_Clear_BSModelDB_48.
 struct QueuedFileMember88
 {
 	void* m_unk00;
@@ -3416,7 +3416,7 @@ struct QueuedFileMemberC0
 	void* m_unk00;
 };
 
-void BSTArray_Clear_MagicItem(QueuedFileMember88* a_member, bool a_release);
+void BSTArray_Clear_BSModelDB_48(QueuedFileMember88* a_member, bool a_release);
 void BSTArrayBase_dtor(QueuedFileMemberC0* a_member);
 void BSResource_IEntryDB_PostFlushNotify_dtor(QueuedFileMember60* a_member);
 
@@ -3429,13 +3429,13 @@ struct QueuedFileParts
 
 	void Teardown()
 	{
-		BSTArray_Clear_MagicItem(&m_member88, true);
+		BSTArray_Clear_BSModelDB_48(&m_member88, true);
 		BSTArrayBase_dtor(&m_memberC0);
 		BSResource_IEntryDB_PostFlushNotify_dtor(&m_member60);
 	}
 };
 
-class QueuedFile_14007a220 : public QueuedFile
+class LocalQueuedFile : public QueuedFile
 {
 public:
 	QueuedFileParts m_parts;   // 60
@@ -3444,7 +3444,7 @@ public:
 };
 
 // Teardown: clears the member at +0x88, tears down the members at +0xc0 and +0x60, then the QueuedFile base.
-void QueuedFile_14007a220::BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_dtor()
+void LocalQueuedFile::BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_dtor()
 {
 	m_parts.Teardown();
 	QueuedFile_dtor(this);
@@ -3477,26 +3477,26 @@ void EffectItemPtrArray::BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_MagicIte
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_dtor_MagicItem
 
 // @f4 0x14007a2b0
-namespace ns_BSTArray_dtor_MagicItem {
-extern "C" void BSTArray_Clear_MagicItem(void* p, bool flag);
+namespace ns_BSTArray_dtor_BSModelDB_48 {
+extern "C" void BSTArray_Clear_BSModelDB_48(void* p, bool flag);
 extern "C" void BSTArrayBase_dtor(void* p);
-void BSTArray_dtor_MagicItem(void* self)
+void BSTArray_dtor_BSModelDB_48(void* self)
 {
-    BSTArray_Clear_MagicItem(self, true);
+    BSTArray_Clear_BSModelDB_48(self, true);
     BSTArrayBase_dtor((char*)self + 0x38);
 }
-}   // namespace ns_BSTArray_dtor_MagicItem
+}   // namespace ns_BSTArray_dtor_BSModelDB_48
 
 // @f4 0x14007a2e0
-namespace ns_BSTSmallArray_dtor_MagicItem {
-extern "C" void BSTArray_Clear_MagicItem(void* p, bool flag);
+namespace ns_BSTSmallArray_dtor_BSModelDB_2 {
+extern "C" void BSTArray_Clear_BSModelDB_48(void* p, bool flag);
 extern "C" void BSTArrayBase_dtor(void* p);
-void BSTSmallArray_dtor_MagicItem(void* self)
+void BSTSmallArray_dtor_BSModelDB_2(void* self)
 {
-    BSTArray_Clear_MagicItem(self, true);
+    BSTArray_Clear_BSModelDB_48(self, true);
     BSTArrayBase_dtor((char*)self + 0x38);
 }
-}   // namespace ns_BSTSmallArray_dtor_MagicItem
+}   // namespace ns_BSTSmallArray_dtor_BSModelDB_2
 
 // @f4 0x14007a340
 namespace ns_BSQueuedResourceCollectionBase_dtor {
@@ -3510,7 +3510,7 @@ void BSQueuedResourceCollectionBase_dtor(void* self)
 }   // namespace ns_BSQueuedResourceCollectionBase_dtor
 
 // @f4 0x14007a390
-namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_MagicItem {
+namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2 {
 class BSFixedString {
 public:
     ~BSFixedString();
@@ -3525,9 +3525,9 @@ struct ResourceEntryBucket {
 
 struct ResourceEntryDB;
 
-extern "C" ResourceEntryDB* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" ResourceEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);
-extern "C" void BSResource_EntryQueue_Push_BGSDeferredPathHelper(ResourceEntryBucket* bucket, void* entry);
+extern "C" void BSResource_EntryQueue_Push_NiNode(ResourceEntryBucket* bucket, void* entry);
 
 struct ResourceEntryDB {
     uint8_t headerData[0x88700];
@@ -3539,7 +3539,7 @@ struct ResourceEntryDB {
         if (!immediate) {
             bucketIndex += 511;
         }
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&buckets[bucketIndex & 511], entry);
+        BSResource_EntryQueue_Push_NiNode(&buckets[bucketIndex & 511], entry);
     }
 };
 
@@ -3555,13 +3555,13 @@ void ResourceEntryHandle::Destroy() {
     name.~BSFixedString();
     void* resource = entry;
     if (resource) {
-        ResourceEntryDB* db = BSTSingletonSDMBase_pinstanceS_4;
+        ResourceEntryDB* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(resource)) {
             db->QueueRelease(resource, false);
         }
     }
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2
 
 // @f4 0x14007a4b0
 namespace ns_BSTSmartPointer_operator_assign_QueuedFile {
@@ -3600,7 +3600,7 @@ CountedPointer* CountedPointer::BSTSmartPointer_operator_assign_QueuedFile(Count
 }   // namespace ns_BSTSmartPointer_operator_assign_QueuedFile
 
 // @f4 0x14007a4f0
-namespace ns_BSTSmartPointer_operator_assign_AnimationSystemUtils_TESModelAndAnimationHandles {
+namespace ns_BSTSmartPointer_operator_assign_AnimationSystemUtils {
 struct RefObject
 {
     virtual void unknown000(uint32_t decrement) = 0;
@@ -3613,7 +3613,7 @@ struct RefPointerSlot
     RefObject* pointer;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils_TESModelAndAnimationHandles(RefPointerSlot* self, RefObject* next)
+RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils(RefPointerSlot* self, RefObject* next)
 {
     RefObject* previous = self->pointer;
     if (next != previous)
@@ -3629,10 +3629,10 @@ RefPointerSlot* BSTSmartPointer_operator_assign_AnimationSystemUtils_TESModelAnd
     }
     return self;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_AnimationSystemUtils_TESModelAndAnimationHandles
+}   // namespace ns_BSTSmartPointer_operator_assign_AnimationSystemUtils
 
 // @f4 0x14007a5e0
-namespace ns_BSAutoQueuedResourceCollection_operator_arrow_MagicItem {
+namespace ns_BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils {
 template <class T>
 class NiPointer
 {
@@ -3688,11 +3688,11 @@ struct LazyObjectOwnereb500
 	void*                         m_pointer; // 10
 	unsigned int                  m_value;   // 18
 
-	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_operator_arrow_MagicItem();
+	NiPointer<RefObjectCountAt30>& BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils();
 };
 
 // Returns the object, creating it on first use from the game's memory manager (set up first if needed).
-NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_MagicItem()
+NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()
 {
 	if (!m_object.m_object) {
 		if (MemoryManager_Instance_uiinitFence != 2)
@@ -3712,7 +3712,7 @@ NiPointer<RefObjectCountAt30>& LazyObjectOwnereb500::BSAutoQueuedResourceCollect
 	}
 	return m_object;
 }
-}   // namespace ns_BSAutoQueuedResourceCollection_operator_arrow_MagicItem
+}   // namespace ns_BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils
 
 // @f4 0x14007a6e0
 namespace ns_GetCostliestEffectFunctor_operator_call {
@@ -3788,7 +3788,7 @@ int MagicItemFindFunctor_operator_call(S* self)
 }   // namespace ns_MagicItemFindFunctor_operator_call
 
 // @f4 0x14007a800
-namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_MagicItem {
+namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
 template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
@@ -3798,7 +3798,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
-void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_MagicItem(Type* self, uint32_t flags)
+void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(Type* self, uint32_t flags)
 {
     self->Type::BSAutoQueuedResourceCollection();
     void* p = *(void**)((char*)self + 8);
@@ -3815,10 +3815,10 @@ void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_MagicItem(Type* self, 
     }
     return self;
 }
-}   // namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_MagicItem
+}   // namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils
 
 // @f4 0x14007a890
-namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_MagicItem {
+namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_2 {
 // src: PC_PDB_2019 0x14007a890
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::`scalar deleting destructor'
 
@@ -3827,7 +3827,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
-void BSTArray_Clear_MagicItem(void* state, bool flag) throw();
+void BSTArray_Clear_BSModelDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
 void QueuedFile_dtor(void* object) throw();
@@ -3862,7 +3862,7 @@ struct PostFlushNotify {
 // src: PC_PDB_2019 HandlesA
 struct HandleArray {
     ~HandleArray() throw() {
-        BSTArray_Clear_MagicItem(this, true);
+        BSTArray_Clear_BSModelDB_48(this, true);
         BSTArrayBase_dtor(&count);
     }
     uint64_t slot00;
@@ -3889,13 +3889,13 @@ static inline void HeapFree(void* block) {
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
-QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_MagicItem(QueuedCollection* self, unsigned int flags) {
+QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_2(QueuedCollection* self, unsigned int flags) {
     self->~QueuedCollection();
     if (flags & 1)
         HeapFree(self);
     return self;
 }
-}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_2
 
 // @f4 0x14007a920
 namespace ns_EffectItem_scalar_deleting_dtor {
@@ -4009,16 +4009,16 @@ MagicItemTraversalFunctor* GetCostliestEffectFunctor_scalar_deleting_dtor(MagicI
 #pragma pop_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 
 // @f4 0x14007aa70
-namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_MagicItem {
+namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2 {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSQueuedResourceCollection_HandleEntry_dtor_MagicItem(void* object);
+extern void BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2(void* object);
 
-void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_MagicItem(void* object, unsigned int flags)
+void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2(void* object, unsigned int flags)
 {
-    BSQueuedResourceCollection_HandleEntry_dtor_MagicItem(object);
+    BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2(object);
     if (flags & 1u) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4027,7 +4027,7 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_MagicItem(void
     }
     return object;
 }
-}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2
 
 // @f4 0x14007aad0
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
@@ -4230,8 +4230,8 @@ namespace ns_QueuedMagicItem_scalar_deleting_dtor {
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t TESModelDB_TESQueuedHandles_vftable[];
-extern uint8_t TESModelDB_TESQueuedHandles_vftable_2[];
+extern uint8_t TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
+extern uint8_t TESModelDB_TESQueuedHandles_vftable_BSResource[];
 void BSModelDB_QueuedHandles_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
@@ -4245,8 +4245,8 @@ static inline void HeapFree(void* ptr) {
 }
 
 void* QueuedMagicItem_scalar_deleting_dtor(void** self, uint32_t flags) {
-    self[0] = TESModelDB_TESQueuedHandles_vftable;
-    self[0x60 / 8] = TESModelDB_TESQueuedHandles_vftable_2;
+    self[0] = TESModelDB_TESQueuedHandles_vftable_QueuedFile;
+    self[0x60 / 8] = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(self);
     if (flags & 1) {
         HeapFree(self);
@@ -4260,8 +4260,8 @@ namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_scalar_deleting_dt
 extern "C" void BSModelDB_QueuedHandles_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void* TESModelDB_TESQueuedHandles_vftable;
-extern "C" void* TESModelDB_TESQueuedHandles_vftable_2;
+extern "C" void* TESModelDB_TESQueuedHandles_vftable_QueuedFile;
+extern "C" void* TESModelDB_TESQueuedHandles_vftable_BSResource;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
@@ -4273,8 +4273,8 @@ struct TESQueuedHandles {
 
 extern "C" TESQueuedHandles* AnimationSystemUtils_TESModelAndAnimationHandles_scalar_deleting_dtor(TESQueuedHandles* self, uint32_t flags)
 {
-    self->vtable = &TESModelDB_TESQueuedHandles_vftable;
-    self->vtable60 = &TESModelDB_TESQueuedHandles_vftable_2;
+    self->vtable = &TESModelDB_TESQueuedHandles_vftable_QueuedFile;
+    self->vtable60 = &TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(self);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4301,16 +4301,16 @@ struct TESModelDB_TESQueuedHandles {
 };
 
 // src: RTTI vtable ??_7TESQueuedHandles@TESModelDB@@6B@
-extern const void* const TESModelDB_TESQueuedHandles_vftable[];
+extern const void* const TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
 // src: RTTI vtable ??_7TESQueuedHandles@TESModelDB@@6BPostFlushNotify@IEntryDB@BSResource@@@
-extern const void* const TESModelDB_TESQueuedHandles_vftable_2[];
+extern const void* const TESModelDB_TESQueuedHandles_vftable_BSResource[];
 void BSModelDB_QueuedHandles_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the TESModelDB_TESQueuedHandles vtable)
 TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructor(TESModelDB_TESQueuedHandles* object, uint32_t flags)
 {
-    object->vtable = TESModelDB_TESQueuedHandles_vftable;
-    object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_2;
+    object->vtable = TESModelDB_TESQueuedHandles_vftable_QueuedFile;
+    object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4384,17 +4384,17 @@ void EffectItemPtrArray::Clear(bool freeMemory)
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_Clear_MagicItem
 
 // @f4 0x14007b170
-namespace ns_BSQueuedResourceCollection_DoClearHandles_MagicItem {
-void BSTArray_Clear_MagicItem(void*, bool);
+namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_2 {
+void BSTArray_Clear_BSModelDB_48(void*, bool);
 
-void BSQueuedResourceCollection_DoClearHandles_MagicItem(void* apArg1)
+void BSQueuedResourceCollection_DoClearHandles_BSModelDB_2(void* apArg1)
 {
-    BSTArray_Clear_MagicItem((uint8_t*)apArg1 + 0x88, true);
+    BSTArray_Clear_BSModelDB_48((uint8_t*)apArg1 + 0x88, true);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_DoClearHandles_BSModelDB_2
 
 // @f4 0x14007b180
-namespace ns_BSQueuedResourceCollection_DoForceLoad_MagicItem {
+namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2 {
 struct Object
 {
     uint8_t unknown000[0x78];
@@ -4403,16 +4403,16 @@ struct Object
 
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(Object* object, void* result);
 
-void BSQueuedResourceCollection_DoForceLoad_MagicItem(Object* object)
+void BSQueuedResourceCollection_DoForceLoad_BSModelDB_2(Object* object)
 {
     uint64_t result;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(object, &result);
     object->unknown078 = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_DoForceLoad_BSModelDB_2
 
 // @f4 0x14007b1a0
-namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_MagicItem {
+namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2 {
 struct UnkTarget
 {
     unsigned int unk00;
@@ -4471,7 +4471,7 @@ struct UnkSlotList
 };
 
 // Unlinks every slot whose target is missing or not in state 1 or 2; returns the remaining count.
-int BSQueuedResourceCollection_DoGetBusyHandleCount_MagicItem(UnkSlotList* list)
+int BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2(UnkSlotList* list)
 {
     unsigned int* link = &list->head;
     for (unsigned int index = list->head; index != 0xFFFFFFFF; index = *link)
@@ -4491,47 +4491,47 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_MagicItem(UnkSlotList* list)
     }
     return list->count;
 }
-}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSModelDB_2
 
 // @f4 0x14007b240
-namespace ns_BSQueuedResourceCollection_DoOnRequeue_MagicItem {
-// BSQueuedResourceCollection_DoOnRequeue_MagicItem: 24 bytes.
+namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2 {
+// BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2: 24 bytes.
 // Read it with `python3 f4check.py --disasm 0x14007b240` (from your own executable),
 // write it below, then check with `python3 f4check.py starter.cpp --pack .`
 
 void BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(void* object, uint32_t* valuePtr);
 
-void BSQueuedResourceCollection_DoOnRequeue_MagicItem(void* object, void* value, uint32_t number)
+void BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2(void* object, void* value, uint32_t number)
 {
     uint32_t local = number;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_3917b636(object, &local);
 }
-}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_DoOnRequeue_BSModelDB_2
 
 // @f4 0x14007b260
-namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_MagicItem {
+namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2 {
 extern "C" void BSResource_IEntryDB_RegisterPostFlushNotify(void*, void*, unsigned int);
-extern "C" void* BSTSingletonSDMBase_pinstanceS_4;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSQueuedResourceCollection_DoRegisterPostFlush_MagicItem(void* self) {
+void BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2(void* self) {
     void* p = self ? (char*)self + 0x60 : nullptr;
-    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_4, p, *(uint8_t*)((char*)self + 0xf));
+    BSResource_IEntryDB_RegisterPostFlushNotify(BSTSingletonSDMBase_pinstanceS_BSModelDB, p, *(uint8_t*)((char*)self + 0xf));
 }
-}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_DoRegisterPostFlush_BSModelDB_2
 
 // @f4 0x14007b280
-namespace ns_BSQueuedResourceCollection_ForceLoad_MagicItem {
+namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2 {
 extern "C" void BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(void* a, void* b);
-void BSQueuedResourceCollection_ForceLoad_MagicItem(char* self)
+void BSQueuedResourceCollection_ForceLoad_BSModelDB_2(char* self)
 {
     uint64_t out;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_4b841932(self, &out);
     *(uint32_t*)(self + 0x78) = 0;
 }
-}   // namespace ns_BSQueuedResourceCollection_ForceLoad_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_ForceLoad_BSModelDB_2
 
 // @f4 0x14007b2a0
-namespace ns_BSQueuedResourceCollection_GenerateKey_MagicItem {
+namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_2 {
 extern volatile long IOTask_iStaticCounter;
 extern volatile long IOTask_iStaticOffset;
 
@@ -4565,7 +4565,7 @@ void ResourceEntry::BSQueuedResourceCollection_GenerateKey()
              + 0x2000000000000LL
              + (long long)(unsigned short)c1;
 }
-}   // namespace ns_BSQueuedResourceCollection_GenerateKey_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSModelDB_2
 
 // @f4 0x14007b2f0
 namespace ns_MagicItem_GetAssociatedSkill {
@@ -4692,17 +4692,17 @@ void EffectItemPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32
 }   // namespace ns_BSTArray_EffectItem_BSTArrayHeapAllocator_MoveItems_MagicItem
 
 // @f4 0x14007b4b0
-namespace ns_BSQueuedResourceCollection_OnErrorImpl_MagicItem {
+namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode {
 class QueuedModelResourceCollection
 {
 public:
-    void BSQueuedResourceCollection_OnErrorImpl_MagicItem();
+    void BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode();
 };
 
-void QueuedModelResourceCollection::BSQueuedResourceCollection_OnErrorImpl_MagicItem()
+void QueuedModelResourceCollection::BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode()
 {
 }
-}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_MagicItem
+}   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSModelDB_NiPointer_NiNode
 
 // @f4 0x14007b4c0
 namespace ns_LargestAreaFunctor_QArea {
@@ -4972,8 +4972,8 @@ struct RequestOptions
 	unsigned char m_switch7 : 1;
 };
 
-Manager** BSAutoQueuedResourceCollection_operator_arrow_MagicItem(ManagerSource* a_source);
-void TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(Manager* a_manager, HandledObject* a_object, RequestOptions* a_options);
+Manager** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(ManagerSource* a_source);
+void TESModelDB_TESQueuedHandles_AddRequest(Manager* a_manager, HandledObject* a_object, RequestOptions* a_options);
 
 // Hands an object to the manager reached through the owner's source, with fixed options.
 struct RequestOwner
@@ -4997,7 +4997,7 @@ void RequestOwner::PreloadModelsVisitor_VisitModel(HandledObject* a_object)
 		options.m_switch3 = 1;
 		options.m_switch4 = 0;
 		options.m_switch5 = 1;
-		TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(*BSAutoQueuedResourceCollection_operator_arrow_MagicItem(m_source), a_object, &options);
+		TESModelDB_TESQueuedHandles_AddRequest(*BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(m_source), a_object, &options);
 	}
 }
 }   // namespace ns_PreloadModelsVisitor_VisitModel
@@ -5040,26 +5040,26 @@ struct ModelPreloadVisitor {
   void *loader;
 };
 extern uint32_t TES_GetLODMult(void *form);
-extern void **BSAutoQueuedResourceCollection_operator_arrow_MagicItem(void *loader);
-extern uint32_t TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(void *loader, void *model,
+extern void **BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(void *loader);
+extern uint32_t TESModelDB_TESQueuedHandles_AddRequest(void *loader, void *model,
                               const PreloadModelOptions *options);
 
 // src: RTTI PreloadModelsVisitor; reasoned model preload request construction.
 uint32_t PreloadVisitedModel(ModelPreloadVisitor *visitor, void *form) {
   void *model = form ? static_cast<uint8_t *>(form) + 0x78 : 0;
   PreloadModelOptions options(TES_GetLODMult(form));
-  void **loader = BSAutoQueuedResourceCollection_operator_arrow_MagicItem(visitor->loader);
-  return TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(*loader, model, &options);
+  void **loader = BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(visitor->loader);
+  return TESModelDB_TESQueuedHandles_AddRequest(*loader, model, &options);
 }
 }   // namespace ns_PreloadModelsVisitor_VisitWeapon
 
 // @f4 0x1429a43f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicItem {
 extern unsigned char EmptyIdentifierSC_MagicItem[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_MagicItem()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MagicItem, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_MagicItem, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MagicItem

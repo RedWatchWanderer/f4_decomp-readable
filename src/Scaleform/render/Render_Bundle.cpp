@@ -16,7 +16,7 @@ bool QwordAt0Equals(const uint64_t* fields, uint64_t expected) {
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Bundle_operator_eq
 
 // @f4 0x14239bc80
-namespace ns_Scaleform_ArrayBase_Clear_Render_Bundle {
+namespace ns_Scaleform_ArrayBase_Clear_BundleEntry {
 struct Manager
 {
     virtual void unknown000();
@@ -43,7 +43,7 @@ struct Object
 
 extern Manager* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_Render_Bundle(Object* object)
+void Scaleform_ArrayBase_Clear_BundleEntry(Object* object)
 {
     if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
     {
@@ -58,22 +58,22 @@ void Scaleform_ArrayBase_Clear_Render_Bundle(Object* object)
     object->unknown010 = 0ull;
     object->unknown008 = 0ull;
 }
-}   // namespace ns_Scaleform_ArrayBase_Clear_Render_Bundle
+}   // namespace ns_Scaleform_ArrayBase_Clear_BundleEntry
 
 // @f4 0x14239bd80
-namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_BundleEntry {
+namespace ns_Scaleform_ArrayBase_InsertAt_BundleEntry {
 struct Buffer
 {
     void** items;
     uint64_t count;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_Render_Bundle(Buffer* object, uint64_t count);
+extern "C" void Scaleform_ArrayData_Resize_BundleEntry(Buffer* object, uint64_t count);
 extern "C" void memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_BundleEntry(Buffer* object, uint64_t index, void* const& source)
+void Scaleform_ArrayBase_InsertAt_BundleEntry(Buffer* object, uint64_t index, void* const& source)
 {
-    Scaleform_ArrayData_Resize_Render_Bundle(object, object->count + 1);
+    Scaleform_ArrayData_Resize_BundleEntry(object, object->count + 1);
     uint64_t count = object->count;
     if (index < count - 1)
     {
@@ -84,7 +84,7 @@ void Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_BundleEntry(Buffer* o
     if (slot != NULL)
         *slot = source;
 }
-}   // namespace ns_Scaleform_ArrayBase_InsertAt_u_int64_Scaleform_Render_BundleEntry
+}   // namespace ns_Scaleform_ArrayBase_InsertAt_BundleEntry
 
 // @f4 0x14239bdf0
 namespace ns_Scaleform_Render_Bundle_InsertEntry {
@@ -98,7 +98,7 @@ struct DisplayArray
     size_t count;
 };
 
-void Scaleform_ArrayData_Resize_Render_Bundle(DisplayArray* array, size_t count);
+void Scaleform_ArrayData_Resize_BundleEntry(DisplayArray* array, size_t count);
 
 struct DisplayList
 {
@@ -112,7 +112,7 @@ struct DisplayList
 void DisplayList::Scaleform_Render_Bundle_InsertEntry(size_t index, DisplayEntry* entry)
 {
     DisplayArray& array = children;
-    Scaleform_ArrayData_Resize_Render_Bundle(&array, array.count + 1);
+    Scaleform_ArrayData_Resize_BundleEntry(&array, array.count + 1);
     const size_t count = array.count;
     if (index < count - 1)
     {
@@ -781,7 +781,7 @@ void Container::Remove(Item* item)
 }   // namespace ns_Scaleform_Render_Bundle_RemoveEntry
 
 // @f4 0x14239c290
-namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_Bundle {
+namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry {
 struct vc0 {
     virtual void s0();
     virtual void s1();
@@ -801,7 +801,7 @@ struct vc0 {
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
 extern "C" void* memmove(void*, const void*, __int64);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_Render_Bundle(__int64 a0, __int64 a1, __int64 a2)
+void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(__int64 a0, __int64 a1, __int64 a2)
 {
     __int64 v1004;
     __int64 v1005;
@@ -860,10 +860,10 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Render_Bundle(__int64 a0, __int64 a1, 
     *(__int64*)((char*)(v1007) + 8) -= v1004;
     return;
 }
-}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Render_Bundle
+}   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry
 
 // @f4 0x14239c320
-namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Bundle {
+namespace ns_Scaleform_ArrayDataBase_Reserve_BundleEntry {
 namespace Scaleform {
 typedef unsigned __int64 UPInt;
 
@@ -965,10 +965,10 @@ void ArrayDataBase<Scaleform::Render::BundleEntry*, AllocatorLH<Scaleform::Rende
     }
 }
 }
-}   // namespace ns_Scaleform_ArrayDataBase_Reserve_Render_Bundle
+}   // namespace ns_Scaleform_ArrayDataBase_Reserve_BundleEntry
 
 // @f4 0x14239c3c0
-namespace ns_Scaleform_ArrayData_Resize_Render_Bundle {
+namespace ns_Scaleform_ArrayData_Resize_BundleEntry {
 struct UnkArray
 {
     void* data;            // 00
@@ -976,23 +976,23 @@ struct UnkArray
     unsigned __int64 capacity; // 10
 };
 
-void Scaleform_ArrayDataBase_Reserve_Render_Bundle(UnkArray* a_this, UnkArray* a_array, unsigned __int64 a_capacity);
+void Scaleform_ArrayDataBase_Reserve_BundleEntry(UnkArray* a_this, UnkArray* a_array, unsigned __int64 a_capacity);
 
-void Scaleform_ArrayData_Resize_Render_Bundle(UnkArray* a_this, unsigned __int64 a_size)
+void Scaleform_ArrayData_Resize_BundleEntry(UnkArray* a_this, unsigned __int64 a_size)
 {
     if (a_size < a_this->size) {
         if (a_size < a_this->capacity / 2) {
-            Scaleform_ArrayDataBase_Reserve_Render_Bundle(a_this, a_this, a_size);
+            Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, a_size);
         }
     } else if (a_size > a_this->capacity) {
-        Scaleform_ArrayDataBase_Reserve_Render_Bundle(a_this, a_this, a_size + a_size / 4);
+        Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, a_size + a_size / 4);
     }
     a_this->size = a_size;
 }
-}   // namespace ns_Scaleform_ArrayData_Resize_Render_Bundle
+}   // namespace ns_Scaleform_ArrayData_Resize_BundleEntry
 
 // @f4 0x14239c440
-namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Bundle {
+namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
 struct GrowBuffer
 {
@@ -1001,20 +1001,20 @@ struct GrowBuffer
     unsigned long long capacity;
 };
 
-void Scaleform_ArrayDataBase_Reserve_Render_Bundle(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
+void Scaleform_ArrayDataBase_Reserve_BundleEntry(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Bundle(GrowBuffer* buffer, void* context, unsigned long long count)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(GrowBuffer* buffer, void* context, unsigned long long count)
 {
     if (count < buffer->size) {
         if (count < (buffer->capacity >> 1)) {
-            Scaleform_ArrayDataBase_Reserve_Render_Bundle(buffer, context, count);
+            Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, context, count);
         }
     } else if (count > buffer->capacity) {
-        Scaleform_ArrayDataBase_Reserve_Render_Bundle(buffer, context, count + (count >> 2));
+        Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, context, count + (count >> 2));
     }
     buffer->size = count;
 }
-}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Render_Bundle
+}   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry
 
 // @f4 0x14239c4e0
 namespace ns_Scaleform_Render_BundleEntryRange_StripChainsByDepth {

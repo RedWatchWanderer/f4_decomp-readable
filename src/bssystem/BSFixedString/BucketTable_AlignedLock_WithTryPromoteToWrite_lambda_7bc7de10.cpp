@@ -25,7 +25,7 @@ struct BSSafeSleep
     }
 };
 
-struct Functor_141b44b50
+struct Functor
 {
     BSStringPool::Entry** ppDest;
     BSStringPool::Entry* pSrc;
@@ -34,7 +34,7 @@ struct Functor_141b44b50
 };
 
 // src: PC_PDB_2019 0x141b44b50
-bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_7bc7de10(volatile long* lock, BSSafeSleep& arSleeper, const Functor_141b44b50& arFunctor)
+bool BucketTable_AlignedLock_WithTryPromoteToWrite_lambda_7bc7de10(volatile long* lock, BSSafeSleep& arSleeper, const Functor& arFunctor)
 {
     bool promoted = _InterlockedCompareExchange(lock, 0x80000000, 1) == 1;
     if (promoted)

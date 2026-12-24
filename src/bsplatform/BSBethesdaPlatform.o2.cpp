@@ -8,29 +8,38 @@
 #include <utility>
 #include "BSTArray.h"
 #include <stddef.h>
+#include <memory>
+#include <map>
+#include "BSSpinLock.h"
+#include <Windows.h>
+#include <type_traits>
+#include <stdarg.h>
+#include <stdio.h>
+#include <emmintrin.h>
+#include <windows.h>
 
 // @f4 0x142572260
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
 // ---- globals of the unit -------------------------------------------------
 extern bool bEnableBNetPlatform_uValue_str;                 // bEnableBNetPlatform
-extern const char string_2714[];         // "FALLOUT4"
+extern const char str_FALLOUT4[];         // "FALLOUT4"
 extern const char* sLanguage_uValue_str;          // sLanguage.uValue.str
 extern const char* sBNetEnvironment_uValue_str;          // sBNetEnvironment.uValue.str
-extern const char string_2[];         // empty text used as the default value
-extern unsigned int uBdkJobThreadCount_2;         // uBdkJobThreadCount
+extern const char str_empty[];         // empty text used as the default value
+extern unsigned int uBdkJobThreadCount;         // uBdkJobThreadCount
 
 // ---- helpers of the platform --------------------------------------------
 void BSPlatform_BSBethesdaPlatform_SetCountryCode(void* platform, const char* countryCode);
 void BSPlatform_BSBethesdaPlatform_SetLanguageCode(void* platform, const char* languageCode);
 void BSPlatform_BSBNetEnvironment_SetEnvironment(void* environment, const char* name, bool a, bool b, int issuerId);
 unsigned __int64 bnet_impl_StringUtil_CodePointLength_char(const char* text);
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform(void* destination, const char* text);
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_5(void* destination, const char* text, unsigned __int64 length);
-void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_6(void* destination, const char* text);
+void bnet_impl_detail_FixedString_Append_char_256_0_1(void* destination, const char* text);
+void bnet_impl_detail_FixedString_Append_33_0_uint64(void* destination, const char* text, unsigned __int64 length);
+void bnet_impl_detail_FixedString_Append_char_129_0(void* destination, const char* text);
 void OnBDKError();
 void bnet_ServerInfo_UrlPort_dtor(void* serverInfo);
-void bnet_impl_StringUtil_SafeCopy_char_char_u_int64(const char* source, char* destination, unsigned __int64 size);
-void bnet_ServerInfo_ctor_bnet_Gateway(void* serverInfo, unsigned char target);
+void bnet_impl_StringUtil_SafeCopy_char(const char* source, char* destination, unsigned __int64 size);
+void bnet_ServerInfo_ctor_Gateway(void* serverInfo, unsigned char target);
 void bnet_BNetOption_SetSystemEnabled(void* option, int server, bool enabled);
 void bnet_BNetOption_SetJobThreadCount(void* option, unsigned int count);
 int bnet_LanguageStringToEnum(const char* language);
@@ -54,8 +63,8 @@ public:
     void* m_context;
 };
 
-struct _bnet_Allocator_ctor_void_u_int64_void_void : Allocator {
-    _bnet_Allocator_ctor_void_u_int64_void_void(void* (*allocate)(unsigned __int64), void (*release)(void*));
+struct _bnet_Allocator_ctor_uint64 : Allocator {
+    _bnet_Allocator_ctor_uint64(void* (*allocate)(unsigned __int64), void (*release)(void*));
 };
 
 enum LoggerSeverity {};
@@ -83,14 +92,14 @@ struct BNetOption {
     ~BNetOption();
 };
 
-struct _bnet_BNetOption_ctor : BNetOption {
-    _bnet_BNetOption_ctor(const Allocator& allocator, void (*logger)(LoggerSeverity, LoggerChannel, const char*), unsigned int count, bool flag);
+struct _bnet_BNetOption_ctor_Allocator : BNetOption {
+    _bnet_BNetOption_ctor_Allocator(const Allocator& allocator, void (*logger)(LoggerSeverity, LoggerChannel, const char*), unsigned int count, bool flag);
 };
 
-struct _bnet_MakeCallback_BSBethesdaPlatform {
+struct _bnet_MakeCallback_BNetErrorResult {
     unsigned char m_data[0x150];
-    _bnet_MakeCallback_BSBethesdaPlatform(void (*handler)());
-    ~_bnet_MakeCallback_BSBethesdaPlatform() { m_data[0] = 0; }
+    _bnet_MakeCallback_BNetErrorResult(void (*handler)());
+    ~_bnet_MakeCallback_BNetErrorResult() { m_data[0] = 0; }
 };
 
 class Gateway {
@@ -109,16 +118,16 @@ public:
     unsigned char m_tail[0x10];
 };
 
-struct _bnet_ServerInfo_ctor_bnet_Gateway : ServerInfo {
-    _bnet_ServerInfo_ctor_bnet_Gateway(Gateway gateway);
+struct _bnet_ServerInfo_ctor_Gateway : ServerInfo {
+    _bnet_ServerInfo_ctor_Gateway(Gateway gateway);
 };
 }
 
 unsigned char BSPlatform_ConvertBdk(int environment);
-bnet::Gateway* bnet_Gateway_ctor_bnet_Gateway_Environment(bnet::Gateway* gateway, unsigned char environment);
+bnet::Gateway* bnet_Gateway_ctor_Environment(bnet::Gateway* gateway, unsigned char environment);
 
 // ---- platform classes ---------------------------------------------------
-int bnet_BNet_Initialize(void* product, int language, void* servers, void* terminatedCallback, const bnet::_bnet_MakeCallback_BSBethesdaPlatform& callback, void* option);
+int bnet_BNet_Initialize_BNetOption(void* product, int language, void* servers, void* terminatedCallback, const bnet::_bnet_MakeCallback_BNetErrorResult& callback, void* option);
 
 namespace BSPlatform {
 class BSBethesdaPlatform;
@@ -185,7 +194,7 @@ struct BSString {
     const char* pString;
     void* pAllocationInfo;
 
-    const char* c_str() const { return pString != 0 ? pString : string_2; }
+    const char* c_str() const { return pString != 0 ? pString : str_empty; }
 };
 
 class BSBethesdaPlatform {
@@ -225,19 +234,19 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
 
         BSPlatform_BSBNetEnvironment_SetEnvironment(&this->Environment, sBNetEnvironment_uValue_str, true, this->bEditor, aiIssuerId);
 
-        const char* pString = this->Environment.sBeamKey != 0 ? this->Environment.sBeamKey : string_2;
+        const char* pString = this->Environment.sBeamKey != 0 ? this->Environment.sBeamKey : str_empty;
 
         product.m_beamKey.Clear();
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform(&product.m_beamKey, pString);
+        bnet_impl_detail_FixedString_Append_char_256_0_1(&product.m_beamKey, pString);
 
         product.m_webPurifyKey.Clear();
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_5(&product.m_webPurifyKey, string_2, bnet_impl_StringUtil_CodePointLength_char(string_2));
+        bnet_impl_detail_FixedString_Append_33_0_uint64(&product.m_webPurifyKey, str_empty, bnet_impl_StringUtil_CodePointLength_char(str_empty));
 
         product.m_oauthClientId.Clear();
         product.m_applicationId.Clear();
         product.m_notificationsProductId.Clear();
         product.m_gspApiKey.Clear();
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_5(&product.m_gspApiKey, string_2, bnet_impl_StringUtil_CodePointLength_char(string_2));
+        bnet_impl_detail_FixedString_Append_33_0_uint64(&product.m_gspApiKey, str_empty, bnet_impl_StringUtil_CodePointLength_char(str_empty));
 
         product.m_bnetKey.Clear();
         product.m_shouldUseBeamAuth = true;
@@ -246,27 +255,27 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
         product.m_BILoggingPlatform = 0;
         product.m_automatedMetricsLogging = true;
 
-        bnet_impl_StringUtil_SafeCopy_char_char_u_int64(string_2, product.m_name, 0x80);
-        bnet_impl_StringUtil_SafeCopy_char_char_u_int64(string_2, product.m_version, 0x20);
-        bnet_impl_StringUtil_SafeCopy_char_char_u_int64(string_2714, product.m_name, 0x80);
+        bnet_impl_StringUtil_SafeCopy_char(str_empty, product.m_name, 0x80);
+        bnet_impl_StringUtil_SafeCopy_char(str_empty, product.m_version, 0x20);
+        bnet_impl_StringUtil_SafeCopy_char(str_FALLOUT4, product.m_name, 0x80);
 
         product.m_shouldUseBeamAuth = true;
 
-        const char* pOAuthId = this->Environment.sOAuthId != 0 ? this->Environment.sOAuthId : string_2;
+        const char* pOAuthId = this->Environment.sOAuthId != 0 ? this->Environment.sOAuthId : str_empty;
         product.m_oauthClientId.Clear();
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform(&product.m_oauthClientId, pOAuthId);
+        bnet_impl_detail_FixedString_Append_char_256_0_1(&product.m_oauthClientId, pOAuthId);
 
-        const char* pLoggingKey = this->Environment.sLoggingKey != 0 ? this->Environment.sLoggingKey : string_2;
+        const char* pLoggingKey = this->Environment.sLoggingKey != 0 ? this->Environment.sLoggingKey : str_empty;
         product.m_loggingSecretKey.Clear();
-        bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_6(&product.m_loggingSecretKey, pLoggingKey);
+        bnet_impl_detail_FixedString_Append_char_129_0(&product.m_loggingSecretKey, pLoggingKey);
 
         product.m_loggingProductId = this->Environment.iLoggingProductId;
         product.m_automatedMetricsLogging = false;
 
         bnet::Gateway gateway;
-        bnet::_bnet_ServerInfo_ctor_bnet_Gateway servers(*bnet_Gateway_ctor_bnet_Gateway_Environment(&gateway, BSPlatform_ConvertBdk(this->Environment.eEnvironment)));
+        bnet::_bnet_ServerInfo_ctor_Gateway servers(*bnet_Gateway_ctor_Environment(&gateway, BSPlatform_ConvertBdk(this->Environment.eEnvironment)));
 
-        bnet::_bnet_BNetOption_ctor options(bnet::_bnet_Allocator_ctor_void_u_int64_void_void(malloc, free), 0, 4, false);
+        bnet::_bnet_BNetOption_ctor_Allocator options(bnet::_bnet_Allocator_ctor_uint64(malloc, free), 0, 4, false);
         bnet_BNetOption_SetSystemEnabled(&options, 5, true);
         bnet_BNetOption_SetSystemEnabled(&options, 15, true);
         bnet_BNetOption_SetSystemEnabled(&options, 4, true);
@@ -274,13 +283,13 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
         bnet_BNetOption_SetSystemEnabled(&options, 2, true);
         bnet_BNetOption_SetSystemEnabled(&options, 6, true);
         bnet_BNetOption_SetSystemEnabled(&options, 10, true);
-        bnet_BNetOption_SetJobThreadCount(&options, uBdkJobThreadCount_2);
+        bnet_BNetOption_SetJobThreadCount(&options, uBdkJobThreadCount);
 
 
-        int bnetResult = bnet_BNet_Initialize(&product,
+        int bnetResult = bnet_BNet_Initialize_BNetOption(&product,
                                        bnet_LanguageStringToEnum(this->sLanguageCode.c_str()),
                                        &servers,
-                                       this->pTerminatedCallback, bnet::_bnet_MakeCallback_BSBethesdaPlatform(OnBDKError), &options);
+                                       this->pTerminatedCallback, bnet::_bnet_MakeCallback_BNetErrorResult(OnBDKError), &options);
 
         if (bnetResult == 0)
         {
@@ -559,11 +568,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_LoginSteamAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142572ae0;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142572ae0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_LoginSteamAsync(void* apMgr, void*, uint64_t, Fn_t);
 
 namespace BSPlatform {
@@ -644,11 +653,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_LoginXboxOneAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142572d00;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142572d00 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_LoginXboxOneAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -710,7 +719,7 @@ extern "C" int32_t BSPlatform_BSBethesdaPlatform_Logout(BSPlatform_BSBethesdaPla
 
 // @f4 0x142572e00
 namespace ns_BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn {
-extern const char string_2;
+extern const char str_empty;
 extern const char* bnet_CountryEnumToString(uint32_t id);
 
 struct LocalizedForm
@@ -722,7 +731,7 @@ struct LocalizedForm
 
 static inline const char* nameOf(LocalizedForm* form)
 {
-    return form->name != 0 ? form->name : &string_2;
+    return form->name != 0 ? form->name : &str_empty;
 }
 
 bool BSPlatform_BSBethesdaPlatform_GetDefaultNewsOptIn(LocalizedForm* form)
@@ -845,11 +854,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_LinkSteamAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573150;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573150 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_LinkSteamAsync(void* apMgr, void*, uint64_t, Fn_t);
 
 namespace BSPlatform {
@@ -888,11 +897,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_LinkPS4Async {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573270;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573270 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_LinkPS4Async(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -931,11 +940,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_LinkXboxOneAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573370;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573370 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_LinkXboxOneAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -974,11 +983,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_UnlinkSteamAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573470;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573470 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -1090,11 +1099,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_VerifyLinkAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_1425737a0;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_1425737a0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_VerifyLinkAsync(void* apMgr, int32_t, Fn_t);
 
 namespace BSPlatform {
@@ -1234,11 +1243,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142573ab0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573ab0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_GetLegalDocumentsListAsync(void* apMgr, bool, Fn_t);
 
 namespace BSPlatform {
@@ -1278,11 +1287,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142573bc0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573bc0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSBNetAccountManager_GetUnacceptedLegalDocumentsListAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -1397,11 +1406,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142573ec0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142573ec0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_CreateUGCAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -1518,11 +1527,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_1425740e0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_1425740e0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_GetUGCAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -1633,11 +1642,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_UnsubscribeAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142574410;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574410 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_UnsubscribeAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -1775,11 +1784,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_RateContentAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142574740;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574740 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_RateContentAsync(void* apMgr, const char*, int32_t, Fn_t);
 
 namespace BSPlatform {
@@ -1818,11 +1827,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_FlagContentAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142574860;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574860 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_FlagContentAsync(void* apMgr, const char*, int32_t, const char*, Fn_t);
 
 namespace BSPlatform {
@@ -1862,11 +1871,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142574990;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574990 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_GetAuthoredContentListAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -1906,11 +1915,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142574a90;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574a90 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_GetSubscribedContentListAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -1950,11 +1959,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142574b90;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574b90 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_GetFollowedContentListAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -2050,11 +2059,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142574d90;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574d90 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_SearchContentAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2122,11 +2131,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142574ea0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574ea0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_GetCategoriesListAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -2166,11 +2175,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142574ff0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142574ff0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSModsManager_GetBlacklistAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -2279,11 +2288,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_PurchaseCreationAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575200;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575200 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_PurchaseCreationAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2323,11 +2332,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142575310;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575310 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_GetWalletBalanceAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -2366,11 +2375,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_RefreshBNetEntitlementsAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575410;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575410 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -2409,12 +2418,12 @@ namespace ns_BSPlatform_BSBethesdaPlatform_RefreshFirstPartyEntitlementsAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575510;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575510 Fn_t;
-extern uint64_t BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_function_void_BSPlatform_BNetResult_u_int64(void* apMgr, Fn_t);
+typedef BSPlatform::LocalFn Fn_t;
+extern uint64_t BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
 
@@ -2436,7 +2445,7 @@ struct Platform {
 uint64_t Platform::RefreshFirstPartyEntitlementsAsync(Fn_t cb) {
     uint64_t uiRet = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_function_void_BSPlatform_BNetResult_u_int64(pMgr, cb);
+        uiRet = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(pMgr, cb);
     }
     return uiRet;
 }
@@ -2452,12 +2461,12 @@ namespace ns_BSPlatform_BSBethesdaPlatform_RefreshSteamEntitlementsAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575610;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575610 Fn_t;
-extern uint64_t BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_u_char_u_int64_function_void_BSPlatform_BNetResult_u_int64(void* apMgr, void*, uint64_t, Fn_t);
+typedef BSPlatform::LocalFn Fn_t;
+extern uint64_t BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(void* apMgr, void*, uint64_t, Fn_t);
 
 namespace BSPlatform {
 
@@ -2479,7 +2488,7 @@ struct Platform {
 uint64_t Platform::RefreshSteamEntitlementsAsync(void* apData, uint64_t uSize, Fn_t cb) {
     uint64_t uiRet = (uint64_t)-1;
     if (bInitialized && pMgr) {
-        uiRet = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_u_char_u_int64_function_void_BSPlatform_BNetResult_u_int64(pMgr, apData, uSize, cb);
+        uiRet = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync_uchar(pMgr, apData, uSize, cb);
     }
     return uiRet;
 }
@@ -2543,11 +2552,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142575840;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575840 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync(void* apMgr, Fn_t);
 
 namespace BSPlatform {
@@ -2587,11 +2596,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142575940;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575940 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_SearchCreationsAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2807,11 +2816,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142575cb0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575cb0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2851,11 +2860,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142575dc0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575dc0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_GetBundleChildCreationsAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2895,11 +2904,11 @@ enum BNetResult {};
 
 namespace BSPlatform {
 
-typedef std::function<void(BNetResult, uint64_t)> Fn_142575ed0;
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575ed0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_CreateCreationAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2938,11 +2947,11 @@ namespace ns_BSPlatform_BSBethesdaPlatform_UpdateCreationAsync {
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575fe0;
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
 
 } // namespace BSPlatform
 
-typedef BSPlatform::Fn_142575fe0 Fn_t;
+typedef BSPlatform::LocalFn Fn_t;
 extern uint64_t BSPlatform_BSCreationClubManager_UpdateCreationAsync(void* apMgr, const void*, Fn_t);
 
 namespace BSPlatform {
@@ -2973,3 +2982,842 @@ uint64_t Platform::UpdateCreationAsync(const void* apArg, Fn_t cb) {
 } // namespace BSPlatform
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_UpdateCreationAsync
 #pragma pop_macro("_VARIADIC_MAX")
+
+// @f4 0x1425760f0
+#pragma push_macro("_VARIADIC_MAX")
+namespace ns_BSPlatform_BSBethesdaPlatform_DeleteCreationAsync {
+#define _VARIADIC_MAX 10
+
+namespace BSPlatform {
+
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
+
+} // namespace BSPlatform
+
+typedef BSPlatform::LocalFn Fn_t;
+extern uint64_t BSPlatform_BSCreationClubManager_DeleteCreationAsync(void* apMgr, const void*, Fn_t);
+
+namespace BSPlatform {
+
+struct SubMgr {
+    uint8_t dummy;
+};
+
+struct Platform {
+    uint8_t pad00[9];
+    bool bInitialized;
+    uint8_t pad0a[0xa6];
+    SubMgr* pMgr;
+
+    uint64_t DeleteCreationAsync(const void* apArg, Fn_t cb);
+};
+
+// Forwards DeleteCreationAsync request to the sub-manager when initialized.
+// src: PC_PDB_2019 0x1425760f0
+uint64_t Platform::DeleteCreationAsync(const void* apArg, Fn_t cb) {
+    uint64_t uiRet = (uint64_t)-1;
+    if (bInitialized && pMgr) {
+        uiRet = BSPlatform_BSCreationClubManager_DeleteCreationAsync(pMgr, apArg, cb);
+    }
+    return uiRet;
+}
+
+} // namespace BSPlatform
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteCreationAsync
+#pragma pop_macro("_VARIADIC_MAX")
+
+// @f4 0x142576200
+namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredCreationsListAsync {
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer
+{
+};
+
+template <class T, template <class> class Buffer>
+struct BSTSDMTraits
+{
+};
+
+// Two empty bases: the Visual C++ layout gives the singleton base one byte (members start at +0x09).
+template <class Traits>
+struct BSTSingletonSDMBase : public Traits, public BSTSingletonSDMOpStaticBuffer<Traits>
+{
+};
+
+template <class T, template <class> class Buffer>
+class BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Buffer> >
+{
+};
+
+template <class T, class Allocator>
+class BSTArray;
+
+namespace BSPlatform
+{
+enum BNetResult
+{
+};
+
+class BSCreation;
+
+class BSCreationClubManager
+{
+public:
+    unsigned __int64 GetAuthoredCreationsListAsync(std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> aCallback);
+};
+
+class BSBethesdaPlatform : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    virtual ~BSBethesdaPlatform();
+
+    unsigned __int64 GetAuthoredCreationsListAsync(std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> aCallback);
+
+    bool bEnablePlatform;  // +0x09
+    bool bInitialized;     // +0x0a
+    bool bEditor;          // +0x0b
+    char m_pad0c[0xb0 - 0x0c];
+    BSCreationClubManager* pCreationClubManager;  // +0xb0
+};
+
+// src: PC_PDB_2019 0x142576200
+unsigned __int64 BSBethesdaPlatform::GetAuthoredCreationsListAsync(std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreation, BSTArrayHeapAllocator>&)> aCallback)
+{
+    unsigned __int64 uiRequestID = (unsigned __int64)-1;
+    if (bEnablePlatform && pCreationClubManager)
+    {
+        uiRequestID = pCreationClubManager->GetAuthoredCreationsListAsync(aCallback);
+    }
+    return uiRequestID;
+}
+
+}  // namespace BSPlatform
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetAuthoredCreationsListAsync
+
+// @f4 0x1425762d0
+namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData {
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+
+class BSStorage
+{
+public:
+    virtual ~BSStorage();
+};
+
+namespace BSPlatform
+{
+
+enum BNetResult
+{
+};
+
+class BSModsManager
+{
+public:
+    BNetResult UploadBinaryData(char const* path, std::unique_ptr<BSStorage> storage);
+};
+
+class BSBethesdaPlatform
+{
+public:
+    uint8_t unknown000[0x9];
+    uint8_t unknown009;
+    uint8_t unknown00a[0x9e];
+    BSModsManager* modsManager;
+};
+
+}
+
+BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_UploadBinaryData(BSPlatform::BSBethesdaPlatform* object, char const* path, std::unique_ptr<BSStorage> storage)
+{
+    BSPlatform::BNetResult result;
+    if (object->unknown009 != 0)
+    {
+        if (object->modsManager != NULL)
+        {
+            result = object->modsManager->UploadBinaryData(path, std::move(storage));
+        }
+        else
+        {
+            result = (BSPlatform::BNetResult)6;
+        }
+    }
+    else
+    {
+        result = (BSPlatform::BNetResult)5;
+    }
+    return result;
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData
+
+// @f4 0x142576350
+#pragma push_macro("_VARIADIC_MAX")
+namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryDataAsync {
+#define _VARIADIC_MAX 10
+
+namespace BSPlatform {
+
+struct BinData {
+    virtual ~BinData() {}
+};
+
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
+typedef std::unique_ptr<BinData> BinPtr;
+
+} // namespace BSPlatform
+
+extern uint64_t BSPlatform_BSModsManager_UploadBinaryDataAsync(void* apMgr, const char* apName, BSPlatform::BinPtr apData, BSPlatform::LocalFn cb);
+
+namespace BSPlatform {
+
+struct Platform {
+    uint8_t pad00[9];
+    bool bInitialized;
+    uint8_t pad0a[0x9e];
+    void* pMgr;
+
+    // Forwards UploadBinaryDataAsync request to the platform sub-manager when initialized.
+    // src: PC_PDB_2019 0x142576350
+    uint64_t UploadBinaryDataAsync(const char* apName, BinPtr apData, LocalFn cb);
+};
+
+uint64_t Platform::UploadBinaryDataAsync(const char* apName, BinPtr apData, LocalFn cb) {
+    uint64_t uiRet = (uint64_t)-1;
+    if (bInitialized && pMgr) {
+        uiRet = BSPlatform_BSModsManager_UploadBinaryDataAsync(pMgr, apName, std::move(apData), cb);
+    }
+    return uiRet;
+}
+
+} // namespace BSPlatform
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryDataAsync
+#pragma pop_macro("_VARIADIC_MAX")
+
+// @f4 0x142576490
+namespace ns_BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync {
+namespace BSPlatform {
+
+enum class BNetResult : int {};
+
+class BSModsManager {
+public:
+    unsigned __int64 DownloadBinaryDataAsync(char const* contentId, int projectId, int branchId,
+                                              char const* fileName, unsigned __int64 fileSize,
+                                              std::function<void(BNetResult, unsigned __int64, char const*)> callback);
+};
+
+// Stand-in for the bethesda platform object; only the fields this function reads are laid out.
+class BSBethesdaPlatform {
+public:
+    unsigned __int64 DownloadBinaryDataAsync(char const* apContentId, int aiProjectId, int aiBranchId,
+                                              char const* apFileName, unsigned __int64 auiFileSize,
+                                              std::function<void(BNetResult, unsigned __int64, char const*)> aCallback);
+
+private:
+    char reserved0[9];
+    bool bEnablePlatform;
+    char reserved1[0xa8 - 10];
+    BSModsManager* pModsManager;
+};
+
+}  // namespace BSPlatform
+
+// src: PC_PDB_2019 0x142576490
+unsigned __int64 BSPlatform::BSBethesdaPlatform::DownloadBinaryDataAsync(
+    char const* apContentId, int aiProjectId, int aiBranchId, char const* apFileName, unsigned __int64 auiFileSize,
+    std::function<void(BNetResult, unsigned __int64, char const*)> aCallback) {
+    unsigned __int64 result = static_cast<unsigned __int64>(-1);
+    if (bEnablePlatform && pModsManager) {
+        result = pModsManager->DownloadBinaryDataAsync(apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, aCallback);
+    }
+    return result;
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync
+
+// @f4 0x1425765d0
+#pragma push_macro("_VARIADIC_MAX")
+namespace ns_BSPlatform_BSBethesdaPlatform_DownloadImageAsync {
+#define _VARIADIC_MAX 10
+
+namespace BSPlatform {
+
+typedef std::function<void(int32_t, uint64_t)> LocalFn;
+
+} // namespace BSPlatform
+
+typedef BSPlatform::LocalFn Fn_t;
+extern uint64_t BSPlatform_BSModsManager_DownloadImageAsync(void* apMgr, const char*, void*, uint64_t, Fn_t);
+
+namespace BSPlatform {
+
+struct SubMgr {
+    uint8_t dummy;
+};
+
+struct Platform {
+    uint8_t pad00[9];
+    bool bInitialized;
+    uint8_t pad0a[0x9e];
+    SubMgr* pMgr;
+
+    uint64_t DownloadImageAsync(const char* apStr, void* apBuf, uint64_t uSize, Fn_t cb);
+};
+
+// Forwards DownloadImageAsync request to the sub-manager when initialized.
+// src: PC_PDB_2019 0x1425765d0
+uint64_t Platform::DownloadImageAsync(const char* apStr, void* apBuf, uint64_t uSize, Fn_t cb) {
+    uint64_t uiRet = (uint64_t)-1;
+    if (bInitialized && pMgr) {
+        uiRet = BSPlatform_BSModsManager_DownloadImageAsync(pMgr, apStr, apBuf, uSize, cb);
+    }
+    return uiRet;
+}
+
+} // namespace BSPlatform
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_DownloadImageAsync
+#pragma pop_macro("_VARIADIC_MAX")
+
+// @f4 0x142576700
+namespace ns_BSPlatform_BSBethesdaPlatform_GetMOTDAsync {
+// src: PC_PDB_2019 0x142576700
+// unsigned __int64 BSPlatform::BSBethesdaPlatform::GetMOTDAsync(std::function<...> aCallback):
+// hands the request to the core services manager when the platform is enabled; returns the request id, or -1.
+
+namespace BSPlatform
+{
+    // src: PC_PDB_2019 (BSPlatform::BNetResult)
+    enum BNetResult
+    {
+        kSuccess = 0
+    };
+
+    typedef std::function<void(BNetResult, unsigned __int64, const char*)> MOTDCallback;
+
+    // src: PC_PDB_2019 (BSPlatform::BSCoreServicesManager)
+    class BSCoreServicesManager
+    {
+    public:
+        unsigned __int64 GetMOTDAsync(MOTDCallback aCallback);
+    };
+
+    // src: PC_PDB_2019 (BSPlatform::BSBethesdaPlatform, reduced)
+    class BSBethesdaPlatform
+    {
+    public:
+        virtual ~BSBethesdaPlatform();
+
+        unsigned __int64 GetMOTDAsync(MOTDCallback aCallback);
+
+        char unk08;                                  // 08 (BSTSingletonSDM base)
+        bool bEnablePlatform;                        // 09
+        bool bInitialized;                           // 0A
+        bool bEditor;                                // 0B
+        char unk0C[0xB8 - 0x0C];
+        BSCoreServicesManager* pCoreServicesManager; // B8
+    };
+
+    unsigned __int64 BSBethesdaPlatform::GetMOTDAsync(MOTDCallback aCallback)
+    {
+        unsigned __int64 uiRequestID = (unsigned __int64)-1;
+        if (bEnablePlatform && pCoreServicesManager)
+            uiRequestID = pCoreServicesManager->GetMOTDAsync(aCallback);
+        return uiRequestID;
+    }
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetMOTDAsync
+
+// @f4 0x142576830
+#pragma push_macro("_VARIADIC_MAX")
+namespace ns_BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync {
+enum BNetResult {};
+#define _VARIADIC_MAX 10
+
+namespace BSPlatform {
+
+typedef std::function<void(BNetResult, uint64_t)> LocalFn;
+
+} // namespace BSPlatform
+
+typedef BSPlatform::LocalFn Fn_t;
+extern uint64_t BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync(void* apMgr, Fn_t);
+
+namespace BSPlatform {
+
+struct SubMgr {
+    uint8_t dummy;
+};
+
+struct Platform {
+    uint8_t pad00[9];
+    bool bInitialized;
+    uint8_t pad0a[0xae];
+    SubMgr* pMgr;
+
+    uint64_t GetExternalServerStatusAsync(Fn_t cb);
+};
+
+// Forwards GetExternalServerStatusAsync request to the sub-manager when initialized.
+// src: PC_PDB_2019 0x142576830
+uint64_t Platform::GetExternalServerStatusAsync(Fn_t cb) {
+    uint64_t uiRet = (uint64_t)-1;
+    if (bInitialized && pMgr) {
+        uiRet = BSPlatform_BSCoreServicesManager_GetExternalServerStatusAsync(pMgr, cb);
+    }
+    return uiRet;
+}
+
+} // namespace BSPlatform
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync
+#pragma pop_macro("_VARIADIC_MAX")
+
+// @f4 0x142576a50
+namespace ns_BSPlatform_BSBethesdaPlatform_CancelRequest {
+extern "C" {
+    extern char str_User_Cancelled[];
+    __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+}
+extern void BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(uint64_t reqId, uint32_t code, const char* msg);
+extern void bnet_AsyncOperationProxy_Cancel(void* obj);
+
+struct CSLock {
+    void* cs;
+    __forceinline CSLock(void* c) : cs(c) {
+        EnterCriticalSection(cs);
+    }
+    __forceinline ~CSLock() {
+        if (cs) {
+            LeaveCriticalSection(cs);
+        }
+    }
+};
+
+struct Plat {
+    uint8_t pad00[9];
+    bool bInitialized;
+    uint8_t pad0a[0x13e];
+    std::map<uint64_t, uint8_t*> reqMap;
+    uint8_t csBuf[0x28];
+
+    // Cancels an active platform request by ID under the request map critical section.
+    // src: PC_PDB_2019 0x142576a50
+    void CancelRequest(uint64_t reqId);
+};
+
+void Plat::CancelRequest(uint64_t reqId) {
+    if (bInitialized) {
+        BSPlatform_BSBNetLogger_SubmitResponseForLogging_BNetResult(reqId, 0xf, str_User_Cancelled);
+        CSLock lock(csBuf);
+        std::map<uint64_t, uint8_t*>::iterator it = reqMap.find(reqId);
+        if (it != reqMap.end() && it->second) {
+            bnet_AsyncOperationProxy_Cancel(it->second + 8);
+        }
+    }
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_CancelRequest
+
+// @f4 0x142576b30
+namespace ns_BSPlatform_BSBethesdaPlatform_DeleteRequest {
+// src: PC_PDB_2019, platform singleton base in the class layout.
+struct BSTSingletonSDMOpStaticBuffer;
+
+template <class T, class Storage>
+class BSTSingletonSDM
+{
+};
+
+// src: PC_PDB_2019, AsyncRequestsCS in the platform class layout.
+class BSCriticalSection
+{
+public:
+    void Lock() { EnterCriticalSection(&section); }
+    void Unlock() { LeaveCriticalSection(&section); }
+
+private:
+    CRITICAL_SECTION section; // src: reasoned from the critical section API.
+};
+
+namespace BSPlatform
+{
+// src: PC_PDB_2019, AsyncRequests mapped type.
+class BSAsyncRequestBase
+{
+public:
+    virtual ~BSAsyncRequestBase();
+};
+
+// src: PC_PDB_2019, platform class layout.
+class BSBNetAccountManager;
+class BSModsManager;
+class BSCreationClubManager;
+class BSCoreServicesManager;
+class BSTerminatedCallback;
+
+class BSBethesdaPlatform
+    : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    virtual ~BSBethesdaPlatform();
+    bool DeleteRequest(unsigned __int64 auiRequestId);
+
+private:
+    bool bEnablePlatform;
+    bool bInitialized;
+    bool bEditor;
+    std::aligned_storage<112, 8>::type Environment;
+    std::aligned_storage<16, 8>::type sCountryCode;
+    std::aligned_storage<16, 8>::type sLanguageCode;
+    BSBNetAccountManager* pAccountManager;
+    BSModsManager* pModsManager;
+    BSCreationClubManager* pCreationClubManager;
+    BSCoreServicesManager* pCoreServicesManager;
+    std::aligned_storage<136, 8>::type BizIntEventManager;
+    std::map<unsigned __int64, BSAsyncRequestBase*> AsyncRequests;
+    BSCriticalSection AsyncRequestsCS;
+    BSTerminatedCallback* pTerminatedCallback;
+};
+}
+
+// src: PC_PDB_2019 0x142576b30
+bool BSPlatform::BSBethesdaPlatform::DeleteRequest(unsigned __int64 auiRequestId)
+{
+    BSAutoLock<BSCriticalSection> lock(AsyncRequestsCS);
+    bool deleted = false;
+    std::map<unsigned __int64, BSAsyncRequestBase*>::iterator request =
+        AsyncRequests.find(auiRequestId);
+    if (request != AsyncRequests.end()) {
+        delete request->second;
+        AsyncRequests.erase(request);
+        deleted = true;
+    }
+    return deleted;
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_DeleteRequest
+
+// @f4 0x142576c10
+namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn {
+extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs;
+void* BSPlatform_LogLocalOnlyMessage(void*);
+
+void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn(void) {
+    return BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleFirs);
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedIn
+
+// @f4 0x142576c30
+namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut {
+extern uint8_t str_BSPlatform_BSBethesdaPlatform_HandleFirs_2;
+void* BSPlatform_LogLocalOnlyMessage(void*);
+
+void* BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut(void) {
+    return BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleFirs_2);
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleFirstPartyUserSignedOut
+
+// @f4 0x142576c50
+namespace ns_BSPlatform_BSBethesdaPlatform_HandleAppConstrained {
+extern "C" void BSPlatform_LogLocalOnlyMessage(void* self);
+extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(void* self, uint8_t flag);
+extern "C" void* str_BSPlatform_BSBethesdaPlatform_HandleAppC;
+
+extern "C" void BSPlatform_BSBethesdaPlatform_HandleAppConstrained(void* self, uint8_t flag)
+{
+    uint8_t saved = flag;
+    BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleAppC);
+    BSPlatform_BSBizIntEventManager_HandleAppConstrained(reinterpret_cast<uint8_t*>(self) + 0xC0, saved);
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_HandleAppConstrained
+
+// @f4 0x142576c90
+namespace ns_BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xc0];
+    unsigned char mc0; // +0xc0
+};
+
+void BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(void*);
+
+void BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent(Object* apArg1)
+{
+    BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(&apArg1->mc0);
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_SubmitBizIntClientTrackingEvent
+
+// @f4 0x142576cb0
+namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet {
+namespace BSPlatform
+{
+    struct Pair50 { Pair50() throw() : v(_mm_setzero_si128()) {} __m128i v; };
+    struct BSErrorLogInfo
+    {
+        BSErrorLogInfo(uint32_t k, uint32_t m, int64_t p0, int64_t p1) throw()
+            : kind(k), module(m), a10(0), a18(0), a20(0), a28(0), a30(0), a38(0), param0(p0), param1(p1), a60(0)
+        {
+        }
+        uint32_t kind;          // 0x00
+        uint64_t module;         // 0x08
+        uint32_t a10;           // 0x10
+        uint64_t a18;
+        uint64_t a20;
+        uint64_t a28;
+        uint32_t a30;           // 0x30
+        uint64_t a38;
+        int64_t param0;         // 0x40
+        int64_t param1;         // 0x48
+        Pair50 a50;        // 0x50
+        uint64_t a60;           // 0x60
+    };
+
+    void LogErrorToBNet(const BSErrorLogInfo& info, const char* message);
+
+    namespace Logger
+    {
+        enum ClientModule { ClientModule_None };
+    }
+
+    class BSBethesdaPlatform
+    {
+    public:
+        static void LogClientErrorToBNet(Logger::ClientModule aeClientModule, __int64 aParam0, __int64 aParam1, const char* apFormat, ...);
+    };
+}
+
+// src: PC_PDB_2019 0x142576cb0
+void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule aeClientModule, __int64 aParam0, __int64 aParam1, const char* apFormat, ...)
+{
+    char szBuffer[0x400] = { 0 };
+    va_list args;
+    va_start(args, apFormat);
+    vsprintf_s(szBuffer, sizeof(szBuffer), apFormat, args);
+    va_end(args);
+
+    BSErrorLogInfo logErrorInfo(0x63, aeClientModule, aParam0, aParam1);
+    LogErrorToBNet(logErrorInfo, szBuffer);
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet
+
+// @f4 0x142576d70
+namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultString {
+void BSPlatform_GetBNetResultString();
+
+void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
+{
+    BSPlatform_GetBNetResultString();
+    return;
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultString
+
+// @f4 0x142576d80
+namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage {
+void BSPlatform_GetBNetResultUserMessage();
+
+void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
+{
+    BSPlatform_GetBNetResultUserMessage();
+    return;
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage
+
+// @f4 0x142576d90
+namespace ns_BSPlatform_BSBethesdaPlatform_SetCountryCode {
+extern "C" {
+__declspec(dllimport) long __stdcall GetUserGeoID(unsigned long GeoClass);
+__declspec(dllimport) int __stdcall GetGeoInfoW(long Location, unsigned long GeoType, wchar_t* lpGeoData, int cchData, unsigned short LangId);
+__declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, int* lpUsedDefaultChar);
+__declspec(dllimport) int __cdecl _strupr_s(char* str, size_t numberOfElements);
+}
+
+struct FixedString;
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(FixedString* target, const char* value, int mode);
+
+struct FixedString {
+    char* data;
+    uint16_t length;
+
+    void SetUppercase(const char* value)
+    {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(this, value, 2);
+        if (data != 0)
+            _strupr_s(data, length + 1);
+    }
+};
+
+struct Target {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    FixedString name;
+};
+
+extern const char str_empty[];
+
+char* bnet_CountryEnumToString(uint32_t id);
+
+void BSPlatform_BSBethesdaPlatform_SetCountryCode(Target* object, const char* suppliedName)
+{
+    FixedString* name = &object->name;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(name, str_empty, 0);
+
+    if (suppliedName != 0 && *suppliedName != 0) {
+        name->SetUppercase(suppliedName);
+    } else {
+        wchar_t wide[16] = { 0 };
+        long geoId = GetUserGeoID(16);
+        GetGeoInfoW(geoId, 4, wide, 32, 0);
+        if (wide[0] != 0) {
+            char narrow[16] = { 0 };
+            WideCharToMultiByte(65001, 0, wide, -1, narrow, 16, 0, 0);
+            name->SetUppercase(narrow);
+        }
+    }
+
+    if (object->name.length == 0) {
+        const char* fallback = bnet_CountryEnumToString(0xe2);
+        name->SetUppercase(fallback);
+    }
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_SetCountryCode
+
+// @f4 0x142576ef0
+namespace ns_BSPlatform_BSBethesdaPlatform_SetLanguageCode {
+class DynamicMemoryManagementPol;  // src: symbol registry
+
+template <class T, int32_t N, class Policy>
+class BSStringT  // src: symbol registry
+{
+public:
+	bool Set(const T* a_string, uint64_t a_length);
+
+	void MakeLower()
+	{
+		if (data)
+			_strlwr_s(data, length + 1);
+	}
+
+	T*       data;     // 00
+	uint16_t length;   // 08
+	uint16_t maxSize;  // 0A
+};
+
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+
+namespace BSPlatform
+{
+	const char* GetBDKLanguageFromBGSLanguage(const char* a_language);
+}
+
+int32_t bnet_LanguageStringToEnum(const char* a_language);  // language id
+const char* bnet_LanguageEnumToString(int32_t a_id);  // language code
+
+extern const char str_empty[];  // ""
+
+class LanguageSettings
+{
+public:
+	void BSPlatform_BSBethesdaPlatform_SetLanguageCode(const char* a_language);
+
+	uint8_t  unk00[0x90];
+	BSString language;  // 90
+};
+
+void LanguageSettings::BSPlatform_BSBethesdaPlatform_SetLanguageCode(const char* a_language)
+{
+	language.Set(str_empty, 0);
+	if (a_language && *a_language)
+		language.Set(bnet_LanguageEnumToString(bnet_LanguageStringToEnum(BSPlatform::GetBDKLanguageFromBGSLanguage(a_language))), 0);
+	if (language.length == 0)
+		language.Set(bnet_LanguageEnumToString(2), 2);
+	language.MakeLower();
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_SetLanguageCode
+
+// @f4 0x142576fb0
+namespace ns_BSPlatform_BSBethesdaPlatform_AddRequest {
+struct BSCriticalSection {
+    CRITICAL_SECTION cs;
+    void Lock() { EnterCriticalSection(&cs); }
+    void Unlock() { LeaveCriticalSection(&cs); }
+};
+
+struct BSCriticalSectionLock {
+    BSCriticalSection* pLock;
+    explicit BSCriticalSectionLock(BSCriticalSection& lock) : pLock(&lock) {
+        pLock->Lock();
+    }
+    ~BSCriticalSectionLock() {
+        if (pLock) {
+            pLock->Unlock();
+        }
+    }
+};
+
+template <class T, class Op>
+class BSTSingletonSDM {
+    uint8_t pad[1];
+};
+
+struct BSTSingletonSDMOpStaticBuffer {};
+
+namespace BSPlatform {
+
+class BSAsyncRequestBase {
+public:
+    virtual ~BSAsyncRequestBase();
+    uint8_t asyncProxy[32];
+    __int64 iCreateTime;
+    uint64_t sName;
+    unsigned int uNameCrc32;
+};
+
+class BSBethesdaPlatform : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer> {
+public:
+    virtual ~BSBethesdaPlatform();
+
+    bool bEnablePlatform;
+    bool bInitialized;
+    bool bEditor;
+    uint8_t Environment[112];
+    uint8_t sCountryCode[16];
+    uint8_t sLanguageCode[16];
+    void* pAccountManager;
+    void* pModsManager;
+    void* pCreationClubManager;
+    void* pCoreServicesManager;
+    uint8_t BizIntEventManager[136];
+    std::map<unsigned __int64, BSAsyncRequestBase*> AsyncRequests;
+    BSCriticalSection AsyncRequestsCS;
+    void* pTerminatedCallback;
+
+private:
+    bool AddRequest(unsigned __int64 auiRequestId, BSAsyncRequestBase* apRequest);
+};
+
+// src: PC_PDB_2019 0x142576fb0
+bool BSBethesdaPlatform::AddRequest(unsigned __int64 auiRequestId, BSAsyncRequestBase* apRequest) {
+    if (auiRequestId == static_cast<unsigned __int64>(-1) || !apRequest) {
+        return false;
+    }
+
+    BSCriticalSectionLock lock(AsyncRequestsCS);
+    return AsyncRequests.insert(std::make_pair(auiRequestId, apRequest)).second;
+}
+
+}
+}   // namespace ns_BSPlatform_BSBethesdaPlatform_AddRequest

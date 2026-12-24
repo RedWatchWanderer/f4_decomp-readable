@@ -3,7 +3,6 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <new>
-#include "Setting.h"
 
 // @f4 0x1424cc940
 namespace ns_BSPathSmootherPOVSearch_dtor {
@@ -142,11 +141,11 @@ struct NiPoint3 {
 };
 
 // NiPoint3::ZERO.
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // A sphere.  src: PC_PDB_2019 Sphere
 struct Sphere {
-    Sphere() : Center(NiPoint3_ZERO_2), fRadius(0.0f) {}
+    Sphere() : Center(NiPoint3_ZERO), fRadius(0.0f) {}
 
     NiPoint3 Center;
     float fRadius;
@@ -478,10 +477,3 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes()
     }
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddPOVsFromStaticAvoidNodes
-
-// @f4 0x142c021e0
-namespace ns_atexit_fPOVSmootherAvoidNodeCost {
-// src: PC_PDB_2019 0x142b392c0: fPOVSmootherAvoidNodeCost. One definition, two functions: its dynamic initializer 0x142b392c0 and its atexit
-// destructor 0x142c021e0.
-SettingT<INISettingCollection> fPOVSmootherAvoidNodeCost("fPOVSmootherAvoidNodeCost:Pathfinding", 7.0f);
-}   // namespace ns_atexit_fPOVSmootherAvoidNodeCost

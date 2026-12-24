@@ -35,7 +35,7 @@ namespace BSCRC32
     }
 }
 
-extern unsigned char BSTScatterTableKernel_deadbeef_357[];
+extern unsigned char BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator[];
 
 struct BSTScatterTableDefaultKVStorage
 {
@@ -137,7 +137,7 @@ public:
         : uiSize(RoundUp(auiSize))
         , uiFree(uiSize)
         , uiLastFree(uiSize)
-        , pTerminator(reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_357))
+        , pTerminator(reinterpret_cast<EntryType*>(BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator))
     {
     }
 

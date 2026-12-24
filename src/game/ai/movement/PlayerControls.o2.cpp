@@ -39,10 +39,10 @@ public:
 struct IMovementPlayerControls {
   virtual ~IMovementPlayerControls() {}
 };
-extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_PlayerControls;
 template <class T> struct BSTSingletonSDM {
   char cPadding;
-  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_85 = static_cast<T *>(this); }
+  BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_PlayerControls = static_cast<T *>(this); }
 };
 struct NiPoint2 {
   float x, y;
@@ -70,13 +70,13 @@ public:
   BSTEventSource<MenuOpenCloseEvent> openClose;
   BSTEventSource<MenuModeChangeEvent> menuMode;
 };
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void TESObjectREFR_Events_RegisterForFurniture(BSTEventSink<TESFurnitureEvent> *);
 class BSInputEnableManager {
 public:
   void RegisterForUserEventEnabled(BSTEventSink<UserEventEnabledEvent> *);
 };
-extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_20;
+extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 class BSTGlobalEvent {
 public:
   char state[0x10];
@@ -90,10 +90,10 @@ public:
   };
 };
 typedef BSTGlobalEvent::EventSource<QuickContainerStateEvent> QuickEventSource;
-extern BSTGlobalEvent *BSTSingletonSDMBase_pinstanceS_8;
-extern QuickEventSource *BSTSingletonSDMBase_pinstanceS_218;
+extern BSTGlobalEvent *BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern QuickEventSource *BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 extern
-    __declspec(align(8)) unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_117[sizeof(QuickEventSource)];
+    __declspec(align(8)) unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent[sizeof(QuickEventSource)];
 extern bool bAlwaysRunByDefault_G_uValue_str;
 class Actor;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -175,14 +175,14 @@ PlayerControls::PlayerControls() throw()
       pGrabRotationHandler(0), bNotifyingHandlers(0), bBlockPlayerInput(0),
       CameraAutoRotationX(0), CameraAutoRotationY(0) {
 
-  BSTSingletonSDMBase_pinstanceS_26->openClose.RegisterSink(this);
-  BSTSingletonSDMBase_pinstanceS_26->menuMode.RegisterSink(this);
+  BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->openClose.RegisterSink(this);
+  BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->menuMode.RegisterSink(this);
   TESObjectREFR_Events_RegisterForFurniture(this);
-  BSTSingletonSDMBase_pinstanceS_20->RegisterForUserEventEnabled(this);
-  if (!BSTSingletonSDMBase_pinstanceS_218)
-    BSTSingletonSDMBase_pinstanceS_218 =
-        new (BSTSingletonSDMOpStaticBuffer_cBuffer_117) QuickEventSource(&BSTSingletonSDMBase_pinstanceS_8->killSource);
-  BSTSingletonSDMBase_pinstanceS_218->source.RegisterSink(this);
+  BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->RegisterForUserEventEnabled(this);
+  if (!BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent)
+    BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent =
+        new (BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_QuickContainerStateEvent) QuickEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSource);
+  BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->source.RegisterSink(this);
   RegisterHandlers();
   LoadControlGraph(2);
   LoadControlGraph(1);

@@ -438,9 +438,9 @@ public:
 };
 
 struct EquipEntryStackVisit;
-struct Lambda_140ba6f50;
+struct Lambda;
 
-// src: PC_PDB_2019 0x1401a7c70 (GetStackAt), 0x140ba6f50 (the ForEachStack instance over Lambda_140ba6f50); src: PDB 1.10.155
+// src: PC_PDB_2019 0x1401a7c70 (GetStackAt), 0x140ba6f50 (the ForEachStack instance over Lambda); src: PDB 1.10.155
 // (members, the nested class Stack with its base and members, the member template ForEachStack)
 class BGSInventoryItem
 {
@@ -628,7 +628,7 @@ public:
 // The singleton's instance pointer, read at its use through its placeholder because the checker binds only placeholders: the
 // zero-initialised function-local static pinstanceS of the singleton base's QInstancePtr (src: PDB 1.10.155), which the game
 // reads where the code calls QInstance().
-extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_49;  // BGSInventoryInterface's pinstanceS (src: PDB 1.10.155)
+extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;  // BGSInventoryInterface's pinstanceS (src: PDB 1.10.155)
 
 namespace InventoryInterface
 {
@@ -683,7 +683,7 @@ struct EquipEntryStackVisit
 // It is the lambda of InventoryUserUIInterfaceEntry::ForEachEntryStack over the second lambda's inner lambda, named as the shared
 // map names the game's lambda type for its ForEachStack instance; its call operator is declared only: it runs only inside that
 // instance.
-struct Lambda_140ba6f50
+struct Lambda
 {
     const InventoryUserUIInterfaceEntry* pEntry;
     unsigned int& uiourStackID;
@@ -696,7 +696,7 @@ struct Lambda_140ba6f50
 // src: PDB 1.10.155 (the instance over the first lambda's closure; its game copy at 0x140ba6a10 has no shared-map name)
 inline void InventoryUserUIInterfaceEntry::ForEachEntryStack(const EquipStackVisit& arFunctor) const
 {
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hInvHandle);
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle);
     if (pitem)
     {
         unsigned int uiourStackID = 0;
@@ -709,12 +709,12 @@ inline void InventoryUserUIInterfaceEntry::ForEachEntryStack(const EquipStackVis
 // src: PDB 1.10.155 (the instance over the third lambda's closure; its game copy at 0x140ba69a0 has no shared-map name)
 inline void InventoryUserUIInterfaceEntry::ForEachEntryStack(const EquipFindStackVisit& arFunctor) const
 {
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(hInvHandle);
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle);
     if (pitem)
     {
         unsigned int uiourStackID = 0;
         unsigned int uiitemStackID = 0;
-        const Lambda_140ba6f50 stackVisit = { this, uiourStackID, uiitemStackID, arFunctor };
+        const Lambda stackVisit = { this, uiourStackID, uiitemStackID, arFunctor };
         pitem->ForEachStack(stackVisit);
     }
 }
@@ -912,7 +912,7 @@ struct EquipStackVisit
 
 // The lambda of this function, written out as the closure the compiler generates (its captures and its call operator), because the checker binds only placeholders.
 // The lambda inside the second lambda: it finds the equipped stack's new index; its call operator is declared only: it runs only
-// inside the ForEachStack instance over Lambda_140ba6f50.
+// inside the ForEachStack instance over Lambda.
 // src: PDB 1.10.155 (the captured locals' names)
 struct EquipFindStackVisit
 {
@@ -936,7 +936,7 @@ struct EquipFindEntryVisit
 
     BSContainer::ForEachResult operator()(const InventoryUserUIInterfaceEntry& arEntry) const
     {
-        if (BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(arEntry.QInvHandle()) == pitem)
+        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.QInvHandle()) == pitem)
         {
             const EquipFindStackVisit stackVisit = { spextra, newindex, curindex };
             arEntry.ForEachEntryStack(stackVisit);
@@ -950,7 +950,7 @@ void PowerArmorModMenu::EquipSelectedItem()
 {
     PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
     const InventoryUserUIInterfaceEntry& rentry = InvInterface.GetEntry(GetSelectedIndex());
-    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_49->RequestInventoryItem(rentry.QInvHandle());
+    const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(rentry.QInvHandle());
     if (pitem)
     {
         unsigned int equippableStack = 0xffffffff;

@@ -6,7 +6,7 @@
 #include <cstdint>
 
 // @f4 0x14078e5e0
-namespace ns_PathingRequestClosePoint_ctor_void {
+namespace ns_PathingRequestClosePoint_ctor {
 class IValidateGoalFunctor;
 
 template <class T>
@@ -81,12 +81,12 @@ PathingRequestClosePoint::PathingRequestClosePoint() :
     PathingRequest* request = this;
     request->bClosePoint = 1;
 }
-}   // namespace ns_PathingRequestClosePoint_ctor_void
+}   // namespace ns_PathingRequestClosePoint_ctor
 
 // @f4 0x14078e650
-namespace ns_PathingRequestClosePoint_ctor_PathingRequestClosePoint {
-extern "C" void PathingRequest_ctor_PathingRequest(void* self, void* other);
-extern "C" void BSPathingLocation_ctor_BSPathingLocation(void* dst, void* src);
+namespace ns_PathingRequestClosePoint_ctor_2 {
+extern "C" void PathingRequest_ctor_2(void* self, void* other);
+extern "C" void BSPathingLocation_ctor_2(void* dst, void* src);
 extern "C" void* PathingRequestClosePoint_vftable;
 
 struct RefCounted {
@@ -106,16 +106,16 @@ struct Cls {
     uint8_t unk183;
 };
 
-extern "C" Cls* PathingRequestClosePoint_ctor_PathingRequestClosePoint(Cls* self, Cls* other)
+extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
 {
-    PathingRequest_ctor_PathingRequest(self, other);
+    PathingRequest_ctor_2(self, other);
     *reinterpret_cast<void**>(self) = &PathingRequestClosePoint_vftable;
     self->unk140 = other->unk140;
     void* rax = other->unk140;
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_BSPathingLocation(&self->unk148, &other->unk148);
+    BSPathingLocation_ctor_2(&self->unk148, &other->unk148);
     self->unk178 = other->unk178;
     self->unk17c = other->unk17c;
     self->unk180 = other->unk180;
@@ -124,7 +124,7 @@ extern "C" Cls* PathingRequestClosePoint_ctor_PathingRequestClosePoint(Cls* self
     self->unk183 = other->unk183;
     return self;
 }
-}   // namespace ns_PathingRequestClosePoint_ctor_PathingRequestClosePoint
+}   // namespace ns_PathingRequestClosePoint_ctor_2
 
 // @f4 0x14078e700
 namespace ns_PathingRequestClosePoint_CopyTo {
@@ -237,13 +237,13 @@ bool PathingRequestClosePoint_ValidateGoal_Owner::PathingRequestClosePoint_Valid
 // @f4 0x14078e800
 namespace ns_PathingRequestClosePoint_GetType {
 extern int icrc_PathingRequestClosePoint;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestClosePoint_GetType()
 {
     if (icrc_PathingRequestClosePoint == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
     }
     return icrc_PathingRequestClosePoint;
 }
@@ -252,13 +252,13 @@ int PathingRequestClosePoint_GetType()
 // @f4 0x14078e840
 namespace ns_PathingRequestClosePoint_GetClassType {
 extern int icrc_PathingRequestClosePoint;
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 
 int PathingRequestClosePoint_GetClassType()
 {
     if (icrc_PathingRequestClosePoint == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
     }
     return icrc_PathingRequestClosePoint;
 }
@@ -475,7 +475,7 @@ struct PathingFactoryManager
 
 template<class Request, unsigned Capacity> class BSTSmartPointerPathingFactoryManager;
 
-PathingFactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+PathingFactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 template<class Creator, class Manager>
 class AutoRegisterFactory
@@ -486,11 +486,11 @@ public:
     explicit AutoRegisterFactory(const uint32_t& type)
     {
         AutoRegisterFactory* factory = this;
-        BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(&BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators, &type, &factory);
+        BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&BSTSingletonImplicit_QInstance_BSPathingRequest()->creators, &type, &factory);
     }
 
 private:
-    friend void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(CreatorTable*, const uint32_t*, AutoRegisterFactory**);
+    friend void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(CreatorTable*, const uint32_t*, AutoRegisterFactory**);
 };
 
 template<class Request, class Manager>
@@ -536,7 +536,7 @@ struct BSTDerivedCreator : IBSTCreator<Base> {
 class CreatorMap {
 public:
     // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
-    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+    bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
 };
 
 // The factory manager: its creators follow the first field.
@@ -546,7 +546,7 @@ struct FactoryManager {
 };
 
 // BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
-FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+FactoryManager* BSTSingletonImplicit_QInstance_BSPathingRequest();
 
 // A creator that registers itself with its factory manager when it is constructed.  src: RTTI
 template <class Creator, class Manager>
@@ -560,14 +560,14 @@ template <>
 AutoRegisterFactory<BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
 {
     IBSTCreator<BSPathingRequest>* creator = this;
-    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    BSTSingletonImplicit_QInstance_BSPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(key, creator);
 }
 }   // namespace ns_AutoRegisterFactory_ctor_PathingRequestClosePoint
 
 // @f4 0x14078ea80
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint {
-extern const uint8_t AutoRegisterFactory_vftable_105;
-extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_3;
+extern const uint8_t AutoRegisterFactory_vftable_PathingRequestClosePoint;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosePoint;
 
 struct Factory {
     const void* vtable;
@@ -583,11 +583,11 @@ struct FactoryInstance {
     FactoryManager manager;
 };
 
-FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+FactoryInstance* BSTSingletonImplicit_QInstance_BSPathingRequest();
+void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t id, int flags);
 bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
                    Factory** owner, bool* inserted);
-void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+void BSTScatterTableBase_Rehash_BSPathingRequest_64(FactoryManager* manager);
 
 // Registers the factory with the factory manager, retrying until the registration is accepted.
 Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Factory* factory, uint32_t id)
@@ -598,20 +598,20 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
 
     owner = factory;
     uint32_t key = id;
-    factory->vtable = &AutoRegisterFactory_vftable_105;
-    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosePoint;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
+    BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
     while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
-        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+        BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
-    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_3;
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestClosePoint;
     return factory;
 }
 }   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint
 
 // @f4 0x14078ebd0
-namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2 {
+namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual void DeleteThis(uint32_t flags);
@@ -622,11 +622,11 @@ struct RefCounted {
 struct SmartPointer {
     RefCounted* object;
 
-    SmartPointer* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(const SmartPointer& other);
+    SmartPointer* BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(const SmartPointer& other)
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const SmartPointer& other)
 {
     RefCounted* newObject = other.object;
     RefCounted* oldObject = object;
@@ -644,10 +644,10 @@ SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_PathingRequestCloseP
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2
+}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint
 
 // @f4 0x14078ec10
-namespace ns_BSTSmartPointer_operator_assign_IValidateGoalFunctor {
+namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2 {
 // A reference-counted object with a virtual destructor; the count lives at +0x8.  src: modding community (BSIntrusiveRefCounted)
 struct RefObject {
     virtual ~RefObject();
@@ -658,11 +658,11 @@ struct RefObject {
 struct RefPtr {
     RefObject* object;
 
-    RefPtr* BSTSmartPointer_operator_assign_IValidateGoalFunctor(RefObject* other);
+    RefPtr* BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_IValidateGoalFunctor(RefObject* other)
+RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefObject* other)
 {
     RefObject* old = object;
     if (other != old) {
@@ -674,7 +674,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_IValidateGoalFunctor(RefObject* 
     }
     return this;
 }
-}   // namespace ns_BSTSmartPointer_operator_assign_IValidateGoalFunctor
+}   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint_2
 
 // @f4 0x14078ec90
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint {
@@ -860,7 +860,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-extern PathingRequestClosePoint* PathingRequestClosePoint_ctor_void(void* storage);
+extern PathingRequestClosePoint* PathingRequestClosePoint_ctor(void* storage);
 
 template <class Derived, class Base>
 class BSTDerivedCreator;
@@ -883,7 +883,7 @@ PathingRequestClosePoint* BSTDerivedCreator<PathingRequestClosePoint, BSPathingR
     const size_t objectSize = 0x188;
     void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
     if (storage) {
-        return PathingRequestClosePoint_ctor_void(storage);
+        return PathingRequestClosePoint_ctor(storage);
     }
     return nullptr;
 }
@@ -943,7 +943,7 @@ namespace ns_init_autoRegisterPathingRequestClosePoint {
 extern int icrc_PathingRequestClosePoint;
 extern unsigned char autoRegisterPathingRequestClosePoint[];
 void AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(void*, int);
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void atexit_atonexit(void (*)());
 void atexit_autoRegisterPathingRequestClosePoint();
 
@@ -951,7 +951,7 @@ void init_autoRegisterPathingRequestClosePoint()
 {
     if (icrc_PathingRequestClosePoint == 0)
     {
-        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingRequestClosePoint, "PathingRequestClosePoint", 0, 0);
     }
     AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(autoRegisterPathingRequestClosePoint, icrc_PathingRequestClosePoint);
     atexit_atonexit(atexit_autoRegisterPathingRequestClosePoint);

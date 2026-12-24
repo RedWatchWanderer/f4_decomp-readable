@@ -1,17 +1,24 @@
 // Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
+#define BSTARRAY_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "NiTransform.h"
 #include <new>
+#include <xmmintrin.h>
+#include "BSSpinLock.h"
+#include "Setting.h"
 #include <stdlib.h>
 #include <string.h>
 #include "NiObject.h"
-#include "NiRefObject.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
-#include "Setting.h"
-#include "NiPoint3.h"
 
 // @f4 0x140ae57c0
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -80,14 +87,14 @@ public:
 
 // The thread's current memory context.
 enum MEM_CONTEXT { MC_INTERFACE3D = 0x42 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // The Pip-Boy screen effect texture.
 extern NiPointer<NiTexture> BSShaderManager_St_spPipboyFXTexture_m_pObject;
 
 // Switches the thread's memory context for a scope.
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(const MEM_CONTEXT& aeContext) : ePrevious(etMemContextS_2) { etMemContextS_2 = aeContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = ePrevious; }
+    explicit ScopedMemoryContext(const MEM_CONTEXT& aeContext) : ePrevious(etMemContextS) { etMemContextS = aeContext; }
+    ~ScopedMemoryContext() { etMemContextS = ePrevious; }
     MEM_CONTEXT ePrevious;
 };
 
@@ -104,14 +111,14 @@ void Interface3D::Renderer::InitSDM() {
 
 // @f4 0x140ae5ca0
 namespace ns_Interface3D_Renderer_GetByName {
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 class MemoryContext {
 public:
-    explicit MemoryContext(unsigned int context) : previous(etMemContextS_2) {
-        etMemContextS_2 = context;
+    explicit MemoryContext(unsigned int context) : previous(etMemContextS) {
+        etMemContextS = context;
     }
-    ~MemoryContext() { etMemContextS_2 = previous; }
+    ~MemoryContext() { etMemContextS = previous; }
 
 private:
     unsigned int previous;
@@ -187,6 +194,117 @@ Interface3D::Renderer* Interface3D::Renderer::GetByName(const BSFixedString& nam
 }
 }   // namespace ns_Interface3D_Renderer_GetByName
 
+// @f4 0x140ae60d0
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_Interface3D_Renderer_MainScreen_AddSpotLight {
+// Fallout 4 1.10.163, 0x140ae60d0: Interface3D::Renderer::MainScreen_AddSpotLight (Interface3DRenderer.obj).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+
+template <class T> class NiPointer {
+public:
+    T *pObject;
+    NiPointer() {}
+    NiPointer(T *apObject) {
+        if (apObject)
+            apObject->IncRefCount();
+        pObject = apObject;
+    }
+    ~NiPointer() {
+        if (pObject && !_InterlockedDecrement(reinterpret_cast<long *>(&pObject->m_uiRefCount)))
+            pObject->DeleteThis();
+    }
+    // takes a reference into an empty pointer
+    void Set(T *apObject) {
+        if (apObject) {
+            apObject->IncRefCount();
+            pObject = apObject;
+        }
+    }
+};
+
+class NiColor {
+public:
+    float r, g, b;
+    NiColor(float afR, float afG, float afB) : r(afR), g(afG), b(afB) {}
+};
+
+class NiAVObject : public NiRefObject {
+public:
+    using NiRefObject::DeleteThis;
+    static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 16, true); }
+    char pad010[0x60 - 0x10];
+    NiPoint3 m_kTranslate;
+    char pad06c[0x120 - 0x6c];
+};
+
+class NiLight : public NiAVObject {
+public:
+    NiColor m_kAmb;
+    NiColor m_kDiff;
+    NiColor m_kSpec;
+    float m_fDimmer;
+};
+
+class NiPointLight : public NiLight {
+public:
+    NiPointLight();
+    char pointData[0x190 - 0x148];
+};
+
+template <class T, class A> class BSTArray : public A, public BSTArrayBase {
+public:
+    unsigned int Add(const T &aValue);
+};
+
+namespace Interface3D {
+class Renderer {
+public:
+    struct LightParams {
+        int type;
+        float spotFOV;
+        NiPoint3 lookAtPos;
+        NiPointer<NiAVObject> lookAtObject;
+        NiPointer<NiLight> light;
+        LightParams() : lookAtObject(0) {}
+    };
+
+    char pad000[0x59];
+    bool NeedsLightSetup;
+    char pad05a[0x1c8 - 0x5a];
+    BSTArray<LightParams, BSTArrayHeapAllocator> MainLightsA;
+
+    void MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoint3 aLookAtPosition, NiAVObject *apLookAtObject, float aFOV,
+                                 NiColor aDiffuse, float aRadius, float afDimmerVal, bool abCastShadows);
+};
+}
+
+// src: PC_PDB_2019 0x140ae60d0
+void Interface3D::Renderer::MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoint3 aLookAtPosition,
+                                                    NiAVObject *apLookAtObject, float aFOV, NiColor aDiffuse,
+                                                    float aRadius, float afDimmerVal, bool abCastShadows) {
+    NiLight *pLight = new NiPointLight;
+    LightParams params;
+    NiPoint3 kTranslate(aTranslation);
+    pLight->m_kTranslate.x = kTranslate.x;
+    pLight->m_kTranslate.y = kTranslate.y;
+    params.type = abCastShadows ? 1 : 0; // Q14: placed between the .y and .z stores to give the game's store order
+    pLight->m_kTranslate.z = kTranslate.z;
+    pLight->m_kDiff = aDiffuse;
+    pLight->m_kSpec = NiColor(aRadius, 0.0f, 0.0f);
+    pLight->m_fDimmer = afDimmerVal;
+    params.light.Set(pLight);
+    params.spotFOV = aFOV;
+    params.lookAtPos = aLookAtPosition;
+    params.lookAtObject.Set(apLookAtObject);
+    MainLightsA.Add(params);
+    NeedsLightSetup = true;
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_AddSpotLight
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
+
 // @f4 0x140ae6520
 namespace ns_Interface3D_Renderer_Offscreen_AddLight {
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -212,7 +330,7 @@ public:
 };
 
 // The object queued here; 0x190 bytes, built by its constructor at 0x141ba87c0.
-class Unknown141ba87c0 : public Unknown_Object {
+class UnknownCopy : public Unknown_Object {
 public:
     uint64_t unk10;
     uint64_t unk18;
@@ -255,7 +373,7 @@ public:
     float unk144;
 };
 
-Unknown141ba87c0* NiPointLight_ctor(void* memory);
+UnknownCopy* NiPointLight_ctor(void* memory);
 
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
@@ -316,15 +434,15 @@ struct Unknown_Request {
     Unknown_Object* unk20;
 };
 
-class Unknown140aebc70 {
+class LocalUnknown {
 public:
     uint64_t unk00;
 };
 
-void BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(Unknown140aebc70* queue, Unknown_Request* request) throw();
+void BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(LocalUnknown* queue, Unknown_Request* request) throw();
 
 // The owner; the class is not identified yet.
-class Unknown140ae6520 {
+class Unknown {
 public:
     virtual void Unk00();
 
@@ -391,19 +509,19 @@ public:
     uint64_t unk1d0;
     uint64_t unk1d8;
 
-    Unknown140aebc70 unk1e0;
+    LocalUnknown unk1e0;
 
     void Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& position, const Unknown_Point& unkB, const Unknown_Point& unkC, float unkD);
 };
 
 // Builds a new item from the arguments and queues it as a kind 2 request.
-void Unknown140ae6520::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& position, const Unknown_Point& unkB, const Unknown_Point& unkC, float unkD)
+void Unknown::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& position, const Unknown_Point& unkB, const Unknown_Point& unkC, float unkD)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x190, 0x10, true);
-    Unknown141ba87c0* item = memory ? NiPointLight_ctor(memory) : nullptr;
+    UnknownCopy* item = memory ? NiPointLight_ctor(memory) : nullptr;
     Unknown_Request request(2);
     item->unk60 = Unknown_Point(position.x, position.y, position.z);
     item->unk12c = unkB;
@@ -414,6 +532,157 @@ void Unknown140ae6520::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Poi
     unk5a = true;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_AddLight
+
+// @f4 0x140ae6670
+#pragma push_macro("NIPOINT4_SPECIAL_MEMBERS")
+namespace ns_Interface3D_Renderer_Offscreen_SetDirectionalLight {
+#define NIPOINT4_SPECIAL_MEMBERS
+
+namespace DirectX {
+void XMScalarSinCos(float *pSin, float *pCos, float Value);
+}
+
+extern const __m128 DirectX_g_XMIdentityR2, DirectX_g_XMIdentityR1, DirectX_g_XMNegateX, DirectX_g_XMNegateZ;
+
+struct RotationMatrix {
+  __m128 x, y, z;
+  static RotationMatrix aroundZ(float angle) {
+    RotationMatrix matrix;
+    matrix.z = _mm_setr_ps(0, 0, 1, 0);
+    float sinAngle, cosAngle;
+    DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
+    __m128 c = _mm_set_ss(cosAngle), s = _mm_set_ss(sinAngle);
+    matrix.x = _mm_unpacklo_ps(c, s);
+    matrix.y =
+        _mm_mul_ps(_mm_shuffle_ps(matrix.x, matrix.x, 0xe1), DirectX_g_XMNegateX);
+    return matrix;
+  }
+
+  static RotationMatrix aroundY(float angle) {
+    RotationMatrix matrix;
+    float sinAngle, cosAngle;
+    DirectX::XMScalarSinCos(&sinAngle, &cosAngle, angle);
+    __m128 c = _mm_set_ss(cosAngle), s = _mm_set_ss(sinAngle);
+    matrix.y = DirectX_g_XMIdentityR1;
+    matrix.z = _mm_shuffle_ps(s, c, 0xcc);
+    matrix.x =
+        _mm_mul_ps(_mm_shuffle_ps(matrix.z, matrix.z, 0xc6), DirectX_g_XMNegateZ);
+    return matrix;
+  }
+};
+
+static inline void SetRotation(NiMatrix3 &dest, const RotationMatrix &basis) {
+  _mm_store_ps(dest.m_pEntry[0].m_pt, basis.x);
+  _mm_store_ps(dest.m_pEntry[1].m_pt, basis.y);
+  _mm_store_ps(dest.m_pEntry[2].m_pt, basis.z);
+}
+
+static inline __m128 TransformRow(const __m128 &row, const __m128 &xAxis,
+                                  const __m128 &yAxis, const __m128 &zAxis) {
+  const __m128 &x = _mm_shuffle_ps(row, row, 0);
+  const __m128 &y = _mm_shuffle_ps(row, row, 85);
+  const __m128 &z = _mm_shuffle_ps(row, row, 170);
+  const __m128 xy = _mm_add_ps(_mm_mul_ps(x, xAxis), _mm_mul_ps(y, yAxis));
+  return _mm_add_ps(xy, _mm_mul_ps(z, zAxis));
+}
+
+static inline NiMatrix3 ComposePitchAndHeading(const NiMatrix3 &pitch, const NiMatrix3 &heading) {
+  NiMatrix3 result;
+  const __m128 first = _mm_load_ps(pitch.m_pEntry[0].m_pt);
+  const __m128 second = _mm_load_ps(pitch.m_pEntry[1].m_pt);
+  const __m128 xAxis = _mm_load_ps(heading.m_pEntry[0].m_pt);
+  const __m128 yAxis = _mm_load_ps(heading.m_pEntry[1].m_pt);
+  const __m128 zAxis = _mm_load_ps(heading.m_pEntry[2].m_pt);
+  _mm_store_ps(result.m_pEntry[0].m_pt, TransformRow(first, xAxis, yAxis, zAxis));
+  _mm_store_ps(result.m_pEntry[1].m_pt, TransformRow(second, xAxis, yAxis, zAxis));
+  // Heading leaves the vertical axis fixed. Use unit Z for the light direction.
+  const __m128 third = _mm_load_ps(pitch.m_pEntry[2].m_pt);
+  _mm_store_ps(result.m_pEntry[2].m_pt, TransformRow(third, xAxis, yAxis, DirectX_g_XMIdentityR2));
+  return result;
+}
+
+extern const NiMatrix3 NiMatrix3_IDENTITY;
+
+class NiColor {
+public:
+  float r, g, b;
+  NiColor &operator=(const NiColor &other) {
+    r = other.r;
+    g = other.g;
+    b = other.b;
+    return *this;
+  }
+};
+
+class NiUpdateData {
+public:
+  float time;
+  void *camera;
+  unsigned flags, renderObjects, fadeNodeDepth;
+  NiUpdateData()
+      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+};
+
+class NiAVObject {
+public:
+  char objectState[0x30];
+  NiTransform m_kLocal;
+  NiTransform m_kWorld;
+  char boundsAndFlags[0x120 - 0xb0];
+
+  void SetRotate(const NiMatrix3 &rotation) { m_kLocal.m_Rotate = rotation; }
+  void Update(NiUpdateData &arData);
+};
+
+class NiLight : public NiAVObject {
+public:
+  NiColor m_kAmb, m_kDiff, m_kSpec;
+  float m_fDimmer;
+  char boundsAndRenderer[0x170 - 0x148];
+};
+
+class NiDirectionalLight : public NiLight {
+public:
+  NiDirectionalLight();
+  NiPoint3 m_kWorldDir;
+  NiColor kEffectColor;
+};
+
+namespace Interface3D {
+class Renderer {
+public:
+  void Offscreen_SetDirectionalLight(float fXYPlaneAngle, float fZAngle,
+                                     NiColor aDiffuse, float afDimmerVal);
+  char sceneState[0x5a];
+  bool NeedsLightSetupOffscreen;
+  char lightingState[0x230 - 0x5b];
+  NiDirectionalLight *pDirectionalLight;
+};
+
+extern const float DEG_TO_RAD_Interface3DRenderer;
+
+// src: PC_PDB_2019 0x140ae6670
+void Renderer::Offscreen_SetDirectionalLight(float fXYPlaneAngle, float fZAngle,
+                                            NiColor aDiffuse, float afDimmerVal) {
+  void *storage = MemoryManager::Instance().Allocate(sizeof(NiDirectionalLight), 16, true);
+  NiDirectionalLight *light = storage ? new (storage) NiDirectionalLight : nullptr;
+  const float angleScale = DEG_TO_RAD_Interface3DRenderer;
+  pDirectionalLight = light;
+
+  NiMatrix3 lightDir = NiMatrix3_IDENTITY, tilt;
+  SetRotation(lightDir, RotationMatrix::aroundZ(-(angleScale * fXYPlaneAngle)));
+  SetRotation(tilt, RotationMatrix::aroundY(-(angleScale * fZAngle)));
+  light->SetRotate(ComposePitchAndHeading(tilt, lightDir));
+  pDirectionalLight->m_kDiff = aDiffuse;
+  pDirectionalLight->m_fDimmer = afDimmerVal;
+
+  NiUpdateData kupdate;
+  pDirectionalLight->Update(kupdate);
+  NeedsLightSetupOffscreen = true;
+}
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_SetDirectionalLight
+#pragma pop_macro("NIPOINT4_SPECIAL_MEMBERS")
 
 // @f4 0x140ae6d60
 namespace ns_Interface3D_Renderer_Debug_HighlightFirstObjectInOffscreen3D {
@@ -556,6 +825,239 @@ void Interface3D::Renderer::Debug_HighlightFirstObjectInOffscreen3D()
     }
 }
 }   // namespace ns_Interface3D_Renderer_Debug_HighlightFirstObjectInOffscreen3D
+
+// @f4 0x140ae7120
+#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+namespace ns_Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer {
+#define BSTARRAY_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 0x140ae7120 (function name and the parameters arColorFXInfosA and arBackgroundFXInfosA)
+// src: PDB 1.10.155 (class, struct, enumeration, enumerator, member, method and parameter names and the layouts of
+// the stand-in types; template parameter names (T, TAllocator, ByteAlignment) are ours)
+
+// src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
+enum MEM_CONTEXT
+{
+    MC_UI_SYSTEM = 0x42
+};
+
+// src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters): the thread's memory
+// context is set for the scope and the old one put back at its end; the other arguments do not change the code
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
+    {
+        Enter(memContext, overridable, apFile, aiLine);
+    }
+    ~AutoMemContext() { Leave(); }
+
+    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
+    {
+        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
+        etMemContextS = memContext;
+    }
+    void Leave() { etMemContextS = iOldMemContext; }
+
+    MEM_CONTEXT iOldMemContext;
+};
+
+// src: PDB 1.10.155 (class template, members at their offsets, the size, 0x10)
+template <class T>
+class NiRect
+{
+public:
+    NiRect(T left, T right, T top, T bottom);
+
+    T m_left;
+    T m_right;
+    T m_top;
+    T m_bottom;
+};
+
+// src: PDB 1.10.155 (members, the size, 0x10)
+class NiColorA
+{
+public:
+    NiColorA(const NiColorA&, float);
+    NiColorA(const class NiColor&, float);
+    NiColorA(const class NiColor&);
+    NiColorA(float fR, float fG, float fB, float fA);
+
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+// src: PDB 1.10.155 (members, the size, 0x38)
+struct UIShaderColors
+{
+    UIShaderColors();
+
+    NiRect<float> BackgroundQuad;
+    NiColorA BackgroundColor;
+    NiColorA ColorMultipliers;
+    float ColorBrightness;
+    int EnabledStates;
+};
+
+// src: PDB 1.10.155 (members at their offsets, the size, 0x50)
+struct UIShaderFXInfo
+{
+    UIShaderFXInfo(const NiRect<float>& arRenderQuad, const UIShaderColors& arShaderFX);
+    UIShaderFXInfo();
+
+    __declspec(align(16)) NiRect<float> RenderQuad;
+    UIShaderColors ShaderFX;
+};
+
+// src: PDB 1.10.155 (class, members, the accessors with the bodies of their game copies, the size, 0x10); a private
+// stand-in of the flag-only kit class (the header declares no members for this row)
+class BSTAlignedHeapArrayAllocatorBase
+{
+public:
+    BSTAlignedHeapArrayAllocatorBase();
+
+    void* QBuffer() { return pBuffer; }
+    const void* QBuffer() const { return pBuffer; }
+    unsigned int QAllocSize() const { return iAllocSize; }
+
+    void* pBuffer;
+    unsigned int iAllocSize;
+    unsigned char unknown00C[0x4];
+};
+
+// src: PDB 1.10.155 (struct, the nested allocator and its functor, the functor's member); a private stand-in of the
+// flag-only kit class (the header renames the nested allocator and declares no functor)
+template <unsigned int ByteAlignment>
+struct BSTAlignedHeapArrayAllocator
+{
+    class Allocator;
+
+    struct AllocatorFunctor : BSTArrayBase::IAllocatorFunctor
+    {
+        AllocatorFunctor(BSTAlignedHeapArrayAllocatorBase* apAllocator) : pAllocator(apAllocator) {}
+
+        bool Allocate(unsigned int auiSize, unsigned int auiElemSize) const;
+        bool Reallocate(unsigned int auiMinNewSizeInItems, unsigned int auiFrontCopyCount, unsigned int auiShiftCount,
+                        unsigned int auiBackCopyCount, unsigned int auiElemSize) const;
+        void Deallocate() const;
+
+        BSTAlignedHeapArrayAllocatorBase* pAllocator;
+    };
+};
+
+// src: PDB 1.10.155 (the nested class Allocator: its base and the Functor typedef)
+template <unsigned int ByteAlignment>
+class BSTAlignedHeapArrayAllocator<ByteAlignment>::Allocator : public BSTAlignedHeapArrayAllocatorBase
+{
+public:
+    typedef typename BSTAlignedHeapArrayAllocator<ByteAlignment>::AllocatorFunctor Functor;
+};
+
+// src: PDB 1.10.155 (class, members, the two lock methods, the size, 0x8); a private stand-in of the flag-only kit
+// class (the header declares no methods)
+class BSReadWriteLock
+{
+public:
+    BSReadWriteLock();
+
+    void LockForWrite();
+    void UnlockWrite();
+
+    unsigned int uiWriterThread;
+    unsigned int uiLock;
+};
+
+// src: PDB 1.10.155 (the write-lock policy: its two static members)
+template <class T>
+struct BSAutoLockWriteLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForWrite(); }
+    static void Unlock(T& arLock) { arLock.UnlockWrite(); }
+};
+
+// src: PDB 1.10.155 (class template, member, the destructor, the comparison, the dereference and the increment)
+template <class T>
+class BSTArrayConstIterator
+{
+public:
+    BSTArrayConstIterator() : pCurrent(0) {}
+    BSTArrayConstIterator(const T* apItem) : pCurrent(apItem) {}
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+    const T& operator*() const { return *pCurrent; }
+    BSTArrayConstIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+
+protected:
+    const T* pCurrent;
+};
+
+// src: PDB 1.10.155 (class template over the kit's BSTArrayBase and the aligned allocator: begin, end, operator[],
+// AddUninitialized and Add); a private stand-in until include/ has the instantiation
+template <class T, class TAllocator>
+class BSTArray : protected TAllocator, public BSTArrayBase
+{
+public:
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> end() const
+    {
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+    }
+
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+
+    unsigned int AddUninitialized()
+    {
+        return BSTArrayBase::AddUninitialized(typename TAllocator::Functor(this), this->QAllocSize(), sizeof(T));
+    }
+
+    unsigned int Add(const T& aValue)
+    {
+        const unsigned int uiIndex = AddUninitialized();
+        if (uiIndex != 0xffffffff) new (&(*this)[uiIndex]) T(aValue);
+        return uiIndex;
+    }
+};
+
+namespace Interface3D
+{
+    // src: PDB 1.10.155 (class, members, the size, 0x248; the members after CachedQuadsLock are not used here)
+    class Renderer
+    {
+    public:
+        void TransferCachedShaderFXQuadsForRenderer(
+            const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>& arColorFXInfosA,
+            const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>& arBackgroundFXInfosA);
+
+        BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> ColorFXInfosA;
+        BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> BackgroundFXInfosA;
+        BSReadWriteLock CachedQuadsLock;
+        unsigned char unknown038[0x210];
+    };
+}
+
+// src: PC_PDB_2019 0x140ae7120
+void Interface3D::Renderer::TransferCachedShaderFXQuadsForRenderer(
+    const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>& arColorFXInfosA,
+    const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator>& arBackgroundFXInfosA)
+{
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(CachedQuadsLock);
+    AutoMemContext memContext(MC_UI_SYSTEM, false, __FILE__, __LINE__);
+
+    for (BSTArrayConstIterator<UIShaderFXInfo> iter = arColorFXInfosA.begin(), iterEnd = arColorFXInfosA.end(); iter != iterEnd; ++iter)
+        ColorFXInfosA.Add(*iter);
+    for (BSTArrayConstIterator<UIShaderFXInfo> iter = arBackgroundFXInfosA.begin(), iterEnd = arBackgroundFXInfosA.end(); iter != iterEnd; ++iter)
+        BackgroundFXInfosA.Add(*iter);
+}
+}   // namespace ns_Interface3D_Renderer_TransferCachedShaderFXQuadsForRenderer
+#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140ae7310
 namespace ns_Interface3D_Renderer_SetUpDisplayAndMask {
@@ -772,205 +1274,6 @@ void Interface3D::Renderer::SetUpDisplayAndMask(BSGeometry* apGeometry)
 }
 }   // namespace ns_Interface3D_Renderer_SetUpDisplayAndMask
 
-// @f4 0x140ae75a0
-namespace ns_Interface3D_Renderer_ctor {
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString &);
-    BSFixedString(const char *);
-    ~BSFixedString();
-    const char *data;
-};
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-template<class T> class NiPointer {
-public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
-    T *operator->() const { return ptr; }
-    void operator=(T *value) {
-        T *old = ptr;
-        if (old != value) {
-            if (value) _InterlockedIncrement(&value->refCount);
-            ptr = value;
-            if (old && !_InterlockedDecrement(&old->refCount)) old->DeleteThis();
-        }
-    }
-};
-struct NiColorA {
-    float r,g,b,a;
-    NiColorA(float red, float green, float blue, float alpha) : r(red),g(green),b(blue),a(alpha) {}
-};
-class NiObjectNET : public NiRefObject {
-public:
-    void SetName(BSFixedString &&amName);
-    void SetName(const char *name) { SetName(BSFixedString(name)); }
-};
-class NiAVObject : public NiObjectNET {};
-class NiCamera : public NiAVObject {};
-class NiDirectionalLight;
-enum BATCHRENDERER_CREATION_MODE { InterfaceMode = 99 };
-class BSShaderAccumulator : public NiRefObject {
-public:
-    char batching[0x590-sizeof(NiRefObject)];
-    BSShaderAccumulator(BATCHRENDERER_CREATION_MODE);
-};
-class ShadowSceneNode;
-extern void BSShaderManager_SetShadowSceneNode(int aiIndex, ShadowSceneNode *apSSN);
-class ShadowSceneNode : public NiAVObject {
-public:
-    char sceneData[0x224-sizeof(NiAVObject)];
-    unsigned char index;
-    char renderFlags[3];
-    bool interfaceNode;
-    char remainder[0x330-0x229];
-    ShadowSceneNode(unsigned, unsigned);
-    void SetIndex(unsigned char i) { index = i; BSShaderManager_SetShadowSceneNode(i, this); }
-};
-extern void BSTArrayBase_ctor(BSTArrayBase *);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
-class BSTAlignedHeapArrayAllocatorBase {
-    void *data;
-    unsigned capacity;
-public:
-    BSTAlignedHeapArrayAllocatorBase();
-};
-struct HeapArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    HeapArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-};
-struct FXArray {
-    BSTAlignedHeapArrayAllocatorBase allocator;
-    BSTArrayBase base;
-    FXArray() { BSTArrayBase_ctor(&base); }
-};
-struct BSReadWriteLock {
-    unsigned writerThread;
-    volatile unsigned state;
-    BSReadWriteLock();
-};
-struct OldScreenEffectControl {
-    float settings[28];
-    OldScreenEffectControl();
-};
-class MemoryManager {
-public:
-    void *Allocate(size_t size, unsigned alignment, bool aligned);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-static inline void *Allocate(size_t size, unsigned alignment) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, alignment != 0);
-}
-extern __declspec(thread) unsigned etMemContextS_2;
-extern unsigned BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiWidth, BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiHeight, BSGraphics_gRenderTargetManager, BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight;
-extern float fDefaultFOV_uValue_str, fUICameraFarDistance_uValue_str, fUICameraNearDistance_uValue_str, fLongRangeUICameraFarDistance_uValue_str, fLongRangeUICameraNearDistance_uValue_str;
-namespace Interface3D {
-class Renderer {
-    FXArray ColorFXInfosA;
-    FXArray BackgroundFXInfosA;
-    BSReadWriteLock CachedQuadsLock;
-    NiColorA ClearColor;
-    float OpacityAlpha;
-    bool bEnabled;
-    bool _Offscreen3DEnabled;
-    bool bHideScreenWhenDisabled;
-    bool bUsePremultAlpha;
-    bool bClearRenderTarget;
-    bool bClearDepthStencilMainScreen;
-    bool bClearDepthStencilOffscreen;
-    bool bPostAA;
-    bool bUseFullPremultAlpha;
-    bool AlwaysRenderWhenEnabled;
-    bool bDefRenderMainScreen;
-    bool EnableAO;
-    bool UseLongRangeCamera;
-    bool NeedsLightSetup;
-    bool NeedsLightSetupOffscreen;
-    int bgmode;
-    int postfx;
-    int highlightfx;
-    int omsize;
-    int screenmode;
-    int eMenuBlend;
-    int eDepth;
-    NiPointer<NiAVObject> spWorldAttachedElementRoot;
-    NiPointer<NiAVObject> spScreenAttachedElementRoot;
-    NiPointer<NiAVObject> spOffscreenElement;
-    HeapArray spDisplayGeometryA;
-    NiAVObject *pElementRequiringFullVieport;
-    NiAVObject *pHighlightedElement;
-    bool bHighlightOffscreen;
-    OldScreenEffectControl pipfx;
-    OldScreenEffectControl vatsfx;
-    NiPointer<BSShaderAccumulator> spAccum;
-    NiPointer<NiCamera> spCamera_PipboyAspect;
-    NiPointer<NiCamera> spCamera_NativeAspect;
-    NiPointer<NiCamera> spCamera_NativeAspect_LongRange;
-    int iCustomRenderTarget;
-    int iCustomSwapTarget;
-    HeapArray MainLightsA;
-    HeapArray OffscreenLightsA;
-    float fMenuDiffuseIntensity;
-    float fMenuEmitIntensity;
-    float fMenuDiffuseIntensityWA;
-    float fMenuEmitIntensityWA;
-    BSFixedString strName;
-    BSFixedString strScreenGeomName;
-    BSFixedString strScreenMaterialName;
-    BSFixedString strMaskedGeomName;
-    BSFixedString strMaskedMaterialName;
-    NiDirectionalLight *pDirectionalLight;
-    NiPointer<ShadowSceneNode> spScreenSSN;
-    NiPointer<ShadowSceneNode> spOffscreenSSN;
-
-
-    void Reset();
-    NiCamera *SetupCamera(float afFOV, float afAspect, float aNear, float aFar);
-    Renderer(const BSFixedString &astrName, float aFOV, bool aAlwaysRenderWhenEnabled);
-};
-
-// src: PC_PDB_2019 0x140ae75a0
-Renderer::Renderer(const BSFixedString &astrName, float aFOV, bool aAlwaysRenderWhenEnabled)
-    : CachedQuadsLock(BSReadWriteLock()), ClearColor(0,0,0,0), OpacityAlpha(1.0f), _Offscreen3DEnabled(true),
-      AlwaysRenderWhenEnabled(aAlwaysRenderWhenEnabled), eDepth(0), strName(astrName), pDirectionalLight(0) {
-    bEnabled = false;
-    Reset();
-    etMemContextS_2 = 66;
-    void *memory = Allocate(sizeof(BSShaderAccumulator), 0);
-    spAccum = memory ? new (memory) BSShaderAccumulator(InterfaceMode) : 0;
-    float aspect = static_cast<float>(BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiWidth) / BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiHeight;
-    float nativeAspect = static_cast<float>(BSGraphics_gRenderTargetManager) / BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight;
-    spCamera_PipboyAspect = SetupCamera(aFOV > 0.0f ? aFOV : fDefaultFOV_uValue_str, aspect, fUICameraNearDistance_uValue_str, fUICameraFarDistance_uValue_str);
-    spCamera_PipboyAspect->SetName("UI Camera (Pipboy)");
-    spCamera_NativeAspect = SetupCamera(aFOV > 0.0f ? aFOV : fDefaultFOV_uValue_str, nativeAspect, fUICameraNearDistance_uValue_str, fUICameraFarDistance_uValue_str);
-    spCamera_NativeAspect->SetName("UI Camera (Native)");
-    spCamera_NativeAspect_LongRange = SetupCamera(aFOV > 0.0f ? aFOV : fDefaultFOV_uValue_str, nativeAspect, fLongRangeUICameraNearDistance_uValue_str, fLongRangeUICameraFarDistance_uValue_str);
-    spCamera_NativeAspect_LongRange->SetName("UI Camera (Native/Far)");
-    bHighlightOffscreen = false;
-    memory = Allocate(sizeof(ShadowSceneNode), 16);
-    spScreenSSN = memory ? new (memory) ShadowSceneNode(8,8) : 0;
-    spScreenSSN->SetName("Interface3D Root");
-    spScreenSSN->SetIndex(4);
-    spScreenSSN->interfaceNode = true;
-    memory = Allocate(sizeof(ShadowSceneNode), 16);
-    spOffscreenSSN = memory ? new (memory) ShadowSceneNode(8,8) : 0;
-    spOffscreenSSN->SetName("Interface3D Root Offscreen");
-    spOffscreenSSN->SetIndex(4);
-    spOffscreenSSN->interfaceNode = true;
-}
-}
-}   // namespace ns_Interface3D_Renderer_ctor
-
 // @f4 0x140ae8110
 namespace ns_Interface3D_Renderer_RenderPrepassesAndMenus {
 class ImageSpaceEffectParam;
@@ -1055,7 +1358,7 @@ extern void VatsEffectControl_RenderMask(NiCamera *apCamera);
 extern bool UI_CustomRenderHasMenus(UI *self, const BSFixedString &arCustomRenderName);
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);
 extern void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(RenderTargetManager *self, int aDepthStencilTarget, int aMode, int aSlice, bool abUseHTILE);
-extern void ImageSpaceManager_RenderEffect_ImageSpaceManager_2(ImageSpaceManager *self, int aiEffect, int aiDestTarget, ImageSpaceEffectParam *apParam);
+extern void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2(ImageSpaceManager *self, int aiEffect, int aiDestTarget, ImageSpaceEffectParam *apParam);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *self);
 extern void ImageSpaceManager_PushEOFData(ImageSpaceManager *self);
 extern void ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager *self, const ImageSpaceBaseData *apBaseData);
@@ -1064,7 +1367,7 @@ extern void BSGraphics_Renderer_ClearDepthStencil(GraphicsRenderer *self, int ae
 extern void ImageSpaceManager_RestoreEOFData(ImageSpaceManager *self);
 extern void ImageSpaceManager_Gamma(int auiSrc, int auiDst, bool abResizeToFullResolution);
 extern bool UI_ImageSpace_RenderMenus(UI *self, const BSFixedString &arCustomRenderName, bool abRenderMenu);
-extern void ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager *self, int aiEffect, int aiSourceTarget, int aiDestTarget, ImageSpaceEffectParam *apParam);
+extern void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager *self, int aiEffect, int aiSourceTarget, int aiDestTarget, ImageSpaceEffectParam *apParam);
 extern void BSGraphics_RenderTargetManager_ReleaseRenderTarget(RenderTargetManager *self, int aRenderTarget);
 extern void BSGraphics_RenderTargetManager_ReleaseDepthStencil(RenderTargetManager *self, int aDepthTarget);
 
@@ -1073,14 +1376,14 @@ struct TraverseClosure {
 };
 extern unsigned BSVisit_TraverseScenegraphGeometries_lambda_6c82a404(NiAVObject *apRoot, TraverseClosure &arVisitor);
 
-extern UI *BSTSingletonSDMBase_pinstanceS_26;
+extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern RenderTargetManager BSGraphics_gRenderTargetManager;
 extern GraphicsRenderer BSGraphics_gRenderer;
 extern bool VatsEffectControl_bAlwaysRenderMask;
 extern int BSShaderManager_St_uiPipboyScreenTarget;
 extern ImageSpaceManager *ImageSpaceManager_pInstance;
 extern ImageSpaceBaseData ImageSpaceManager_kInitBaseData;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) RenderContext *BSGraphics_pCurContext;
 extern RenderContext *BSGraphics_pDefaultContext;
 
@@ -1089,8 +1392,8 @@ inline RenderState &CurrentRenderState() {
 }
 
 struct ScopedMemoryContext {
-    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    explicit ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1227,7 +1530,7 @@ public:
 // src: PC_PDB_2019 0x140ae8110
 void Interface3D::Renderer::RenderPrepassesAndMenus() {
     ScopedMemoryContext context(0x42);
-    UI_CopyQuadsToCustomRenderer(BSTSingletonSDMBase_pinstanceS_26, strName);
+    UI_CopyQuadsToCustomRenderer(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, strName);
     unsigned target = InitialOffscreenTarget();
     int dest = GetDestTarget();
     BSGraphics_RenderTargetManager_AcquireRenderTarget(&BSGraphics_gRenderTargetManager, target);
@@ -1261,7 +1564,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
         else
             pRoot = spScreenAttachedElementRoot;
         BSShaderManager_St_uiPipboyScreenTarget = dest;
-        if (bOffscreen || UI_CustomRenderHasMenus(BSTSingletonSDMBase_pinstanceS_26, strName)) {
+        if (bOffscreen || UI_CustomRenderHasMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, strName)) {
             TraverseClosure visitor = { this };
             BSVisit_TraverseScenegraphGeometries_lambda_6c82a404(pRoot, visitor);
         } else {
@@ -1280,7 +1583,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
             int renderTarget = bOffscreen ? menuTarget : target;
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, renderTarget, 3);
             pEffect->bDrawingMenus = true;
-            ImageSpaceManager_RenderEffect_ImageSpaceManager_2(ImageSpaceManager_pInstance, 67, renderTarget, 0);
+            ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2(ImageSpaceManager_pInstance, 67, renderTarget, 0);
             pEffect->bDrawingMenus = false;
         } else {
             SetClear(ClearColor);
@@ -1321,11 +1624,11 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
             ImageSpaceManager_Gamma(menuTarget, 37, false);
     }
 
-    bool bRendered = BSTSingletonSDMBase_pinstanceS_26 && UI_ImageSpace_RenderMenus(BSTSingletonSDMBase_pinstanceS_26, strName, true);
+    bool bRendered = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer && UI_ImageSpace_RenderMenus(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, strName, true);
     if ((bOffscreen || bRendered) && postfx != 0)
         DrawPostFX();
     if (highlightfx == 1)
-        ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager_pInstance, 12, target, dest, 0);
+        ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 12, target, dest, 0);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, target);
     if (target != dest)
         BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, dest);
@@ -1388,7 +1691,7 @@ public:
 };
 class ImageSpaceEffectParam;
 extern ImageSpaceManager *ImageSpaceManager_pInstance;
-extern void ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager *, int, int, int,
+extern void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager *, int, int, int,
                           ImageSpaceEffectParam *);
 struct RenderTargetManager;
 struct GraphicsRenderer;
@@ -1538,7 +1841,7 @@ void Renderer::DrawPostFX() {
         }
       }
     }
-    ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager_pInstance, bPipboyDisableFX.uValue.b ? 72 : 66, input,
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, bPipboyDisableFX.uValue.b ? 72 : 66, input,
                   dest, 0);
   } else if (postfx - 2u <= 1u) {
     int menuTarget = omsize == 0 ? 60 : 52;
@@ -1546,9 +1849,9 @@ void Renderer::DrawPostFX() {
     ReadGuard guard(CachedQuadsLock);
     effect->renderer = this;
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, 3, 0, false);
-    ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager_pInstance, 67, 63, postfx == 3 ? menuTarget : 62, 0);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 67, 63, postfx == 3 ? menuTarget : 62, 0);
     if (postfx == 3)
-      ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager_pInstance, 68, 37,
+      ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 68, 37,
                     iCustomRenderTarget == -1 ? 63 : iCustomRenderTarget, 0);
   } else if (postfx >= 4 && postfx <= 6) {
     ImageSpaceEffectModMenu_fTime += appTimer_fRealTimeDelta;
@@ -1590,7 +1893,7 @@ void Renderer::DrawPostFX() {
       } break;
       }
     }
-    ImageSpaceManager_RenderEffect_ImageSpaceManager(ImageSpaceManager_pInstance, 68, 26, target, 0);
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, 68, 26, target, 0);
   }
 }
 } // namespace Interface3D
@@ -2312,98 +2615,6 @@ void Renderer::SetupDisplay(BSGeometry* apDisplay)
 
 }
 }   // namespace ns_Interface3D_Renderer_SetupDisplay
-
-// @f4 0x140aeb7f0
-namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor {
-// The base of the engine's reference-counted objects.  src: PC_PDB_2019 (class name)
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
-        if (newRefCount == 0) {
-            DeleteThis();
-        }
-    }
-
-    long refCount;
-};
-
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
-
-class Interface3D
-{
-public:
-    class Renderer
-    {
-    public:
-        // An element of the array; its fields are not identified yet.
-        struct LightParams
-        {
-            uint64_t unk00;
-            uint64_t unk08;
-            uint64_t unk10;
-            NiPointer<NiRefObject> unk18;
-            NiPointer<NiRefObject> unk20;
-        };
-    };
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    ~BSTArray();
-
-    void Clear(bool freeMemory)
-    {
-        T* items = static_cast<T*>(this->data);
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-            if (freeMemory) {
-                this->Deallocate();
-            }
-            size = 0;
-        }
-    }
-};
-
-// Destroys every element, frees the block, and destroys the bases.
-// src: PC_PDB_2019 0x140aeb7f0
-template <class T, class Allocator>
-BSTArray<T, Allocator>::~BSTArray()
-{
-    Clear(true);
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-
-template BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::~BSTArray();
-}   // namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140aebf50
 namespace ns_BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Clear {

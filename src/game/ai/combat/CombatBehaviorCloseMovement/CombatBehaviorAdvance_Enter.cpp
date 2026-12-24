@@ -293,7 +293,7 @@ public:
   float fHeight;
   CombatPathDestinationActor(Actor *, float);
 };
-extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatBehaviorCloseMovement(Actor *,
+extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation(Actor *,
                                  const CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation> &,
                                  const CombatPathDestinationActor &, CombatFlagsT<__int64>);
 template <class Goal>
@@ -302,7 +302,7 @@ __forceinline CombatPath *CreateCombatPath(Actor *actor, const Goal &goal,
                                            const CombatPathingSearchPolicyStandard &search,
                                            CombatFlagsT<__int64> flags) {
   CombatPathRequestGeneric<Goal> request(goal, search);
-  return CombatPathUtilities_CreateCombatPath_CombatBehaviorCloseMovement(actor, request, dest, flags);
+  return CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation(actor, request, dest, flags);
 }
 
 class CombatAimController : public NiRefObject {

@@ -3,7 +3,7 @@ typedef uint64_t vfunc_t(...);
 
 class BSGameSound;
 class BSISoundOutputModel;
-void OverrideCacheValues_BSGameSound_BSGameSound(int64_t a1,uint8_t *a2);
+void OverrideCacheValues(int64_t a1,uint8_t *a2);
 class BSGameSound {
 public:
     void SetVolume(float);
@@ -11,11 +11,11 @@ public:
     void SetOutputModel(::BSISoundOutputModel const *);
 };
 
-bool BSTArray_CopyTo_BGSCompoundSoundDef(uint8_t *, uint8_t *);
+bool BSTArray_CopyTo_BSAudioMonitor(uint8_t *, uint8_t *);
 
 inline bool bit_7(uint32_t f) { return (f >> 7) & 1; }
 
-void OverrideCacheValues_BSGameSound_BSGameSound(int64_t a1,uint8_t *a2)
+void OverrideCacheValues(int64_t a1,uint8_t *a2)
 {
     uint32_t v1;
     float v2;
@@ -49,7 +49,7 @@ void OverrideCacheValues_BSGameSound_BSGameSound(int64_t a1,uint8_t *a2)
     }
     a2[0xbd] = *(uint8_t *)(a1 + 0xbd);
     a2[0xbe] = *(uint8_t *)(a1 + 0xbe);
-    BSTArray_CopyTo_BGSCompoundSoundDef ((uint8_t *)(a1 + 8), (uint8_t *)(a2 + 8));
+    BSTArray_CopyTo_BSAudioMonitor ((uint8_t *)(a1 + 8), (uint8_t *)(a2 + 8));
     if (((uint64_t)(uint32_t)(*(uint32_t *)(a2 + 0x50)) << 32 | (uint64_t)(uint32_t)(*(uint32_t *)(a2 + 0x48))) == ((uint64_t)(uint32_t)(*(uint32_t *)(a1 + 0x50)) << 32 | (uint64_t)(uint32_t)(*(uint32_t *)(a1 + 0x48)))) {
         *(uint32_t *)(a2 + 0x9c) = *(uint32_t *)(a1 + 0x9c);
         *(uint32_t *)(a2 + 0xa0) = *(uint32_t *)(a1 + 0xa0);

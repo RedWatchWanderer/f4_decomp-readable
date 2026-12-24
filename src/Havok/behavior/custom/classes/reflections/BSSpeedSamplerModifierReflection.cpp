@@ -66,14 +66,14 @@ void* getVtableBSSpeedSamplerModifier()
 namespace ns_init_BSSpeedSamplerModifierClass {
 extern unsigned char BSSpeedSamplerModifierClass_Members[];
 extern unsigned char BSSpeedSamplerModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char BSSpeedSamplerModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_BSSpeedSamplerModifierClass()
 {
-    hkClass_ctor(BSSpeedSamplerModifierClass, "BSSpeedSamplerModifier", hkbModifierClass_2, 104, 0, 0, 0, 0, BSSpeedSamplerModifierClass_Members, 4, BSSpeedSamplerModifier_Default, 0, 0, 1);
+    hkClass_ctor(BSSpeedSamplerModifierClass, "BSSpeedSamplerModifier", hkbModifierClass, 104, 0, 0, 0, 0, BSSpeedSamplerModifierClass_Members, 4, BSSpeedSamplerModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_BSSpeedSamplerModifierClass
 
@@ -85,17 +85,17 @@ extern void (*BSSpeedSamplerModifierTypeInfo_m_finishLoadedObjectFunction)();
 extern void (*BSSpeedSamplerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
 extern void* BSSpeedSamplerModifierTypeInfo_m_vtable;
 extern unsigned __int64 BSSpeedSamplerModifierTypeInfo_m_size;
-extern char string_2169[];
-extern char string_2170[];
-void* getVtableBSSpeedSamplerModifier_BSSpeedSamplerModifierReflection();
+extern char str_BSSpeedSamplerModifier[];
+extern char str_BSSpeedSamplerModifier_2[];
+void* getVtableBSSpeedSamplerModifier();
 void finishLoadedObjectBSSpeedSamplerModifier();
 void cleanupLoadedObjectBSSpeedSamplerModifier();
 
 void init_BSSpeedSamplerModifierTypeInfo()
 {
-	void* pResult = getVtableBSSpeedSamplerModifier_BSSpeedSamplerModifierReflection();
-	BSSpeedSamplerModifierTypeInfo = string_2169;
-	BSSpeedSamplerModifierTypeInfo_m_scopedName = string_2170;
+	void* pResult = getVtableBSSpeedSamplerModifier();
+	BSSpeedSamplerModifierTypeInfo = str_BSSpeedSamplerModifier;
+	BSSpeedSamplerModifierTypeInfo_m_scopedName = str_BSSpeedSamplerModifier_2;
 	BSSpeedSamplerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSSpeedSamplerModifier;
 	BSSpeedSamplerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSSpeedSamplerModifier;
 	BSSpeedSamplerModifierTypeInfo_m_vtable = pResult;

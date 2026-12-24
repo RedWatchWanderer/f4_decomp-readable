@@ -48,14 +48,14 @@ void* getVtablehkbDampingModifier()
 namespace ns_init_hkbDampingModifierClass {
 extern unsigned char hkbDampingModifier_Members[];
 extern const char hkbDampingModifier_Default[];
-extern unsigned char hkbModifierClass_2[];
+extern unsigned char hkbModifierClass[];
 extern unsigned char hkbDampingModifierClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, uint32_t);
 
 void init_hkbDampingModifierClass()
 {
-    hkClass_ctor(hkbDampingModifierClass, "hkbDampingModifier", hkbModifierClass_2, 192, 0, 0, 0, 0, hkbDampingModifier_Members, 13, hkbDampingModifier_Default, 0, 0, 1);
+    hkClass_ctor(hkbDampingModifierClass, "hkbDampingModifier", hkbModifierClass, 192, 0, 0, 0, 0, hkbDampingModifier_Members, 13, hkbDampingModifier_Default, 0, 0, 1);
 }
 }   // namespace ns_init_hkbDampingModifierClass
 

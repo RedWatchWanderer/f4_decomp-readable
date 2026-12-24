@@ -7,17 +7,17 @@ namespace ns_init_fDefaultPreferredFactorC {
 // InitINISetting_fDefaultPreferredFactor_Pathfinding: start-up: registers the INI setting fDefaultPreferredFactor_Pathfinding with its collection and queues its exit handler.
 // src: reasoned (its exit handler is the registry's DestroyINISetting_fDefaultPreferredFactor_Pathfinding; the registry names its siblings InitINISetting_*)
 
-struct Setting_142b40410;
+struct LocalSetting;
 
 struct SettingCollection
 {
 	virtual void Unk00();
-	virtual void AddSetting(Setting_142b40410* a_setting);  // 08
+	virtual void AddSetting(LocalSetting* a_setting);  // 08
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // per-thread memory context id
+extern __declspec(thread) uint32_t etMemContextS;  // per-thread memory context id
 extern SettingCollection* SettingT_INISettingCollection_pCollection;  // the setting collection
-extern Setting_142b40410 fDefaultPreferredFactorC;          // the setting
+extern LocalSetting fDefaultPreferredFactorC;          // the setting
 
 void SettingT_INISettingCollection_InitCollection();
 int atexit_atonexit(void (*a_func)());  // atexit
@@ -25,11 +25,11 @@ void DestroyINISetting_fDefaultPreferredFactor_Pathfinding();
 
 void InitINISetting_fDefaultPreferredFactor_Pathfinding()
 {
-	uint32_t saved = etMemContextS_2;
-	etMemContextS_2 = 0x63;
+	uint32_t saved = etMemContextS;
+	etMemContextS = 0x63;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->AddSetting(&fDefaultPreferredFactorC);
-	etMemContextS_2 = saved;
+	etMemContextS = saved;
 	atexit_atonexit(DestroyINISetting_fDefaultPreferredFactor_Pathfinding);
 }
 }   // namespace ns_init_fDefaultPreferredFactorC

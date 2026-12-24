@@ -177,17 +177,17 @@ hkFileSystem::Iterator::Iterator(hkFileSystem* fs, const char* top, const char* 
 // @f4 0x1416de830
 namespace ns_hkFileSystem_listDirectory {
 struct Item8;
-struct Object_1416df030;
+struct LocalObject;
 
 struct Object3;
-struct Object_1416de830;
+struct Object;
 struct Record;
 
 void hkFileSystem_Iterator_ctor(Object3* iterator, void* source, void* extra, int zero);
 bool hkFileSystem_Iterator_advance(Object3* iterator);
 void hkFileSystem_Iterator_dtor(Object3* iterator);
-void hkArrayUtil_reserveMore(void*,Object_1416df030*,int32_t);
-void hkStringPtr_ctor_hkStringPtr(Item8*,void*);
+void hkArrayUtil_reserveMore(void*,LocalObject*,int32_t);
+void hkStringPtr_ctor_2(Item8*,void*);
 
 struct Object3 {
     uint64_t unk00;
@@ -212,7 +212,7 @@ struct Record {
     uint32_t unk20;
 };
 
-struct Object_1416de830 {
+struct Object {
     Record* items;
     int32_t count;
     int32_t capacityAndFlags;
@@ -221,7 +221,7 @@ struct Object_1416de830 {
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra, Object_1416de830* collection)
+uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra, Object* collection)
 {
     Object3 iterator;
     hkFileSystem_Iterator_ctor(&iterator, source, extra, 0);
@@ -229,12 +229,12 @@ uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra
 
     while (hkFileSystem_Iterator_advance(&iterator)) {
         if (collection->count == (collection->capacityAndFlags & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (Object_1416df030*)collection, 0x28);
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (LocalObject*)collection, 0x28);
 
         Record* item = &collection->items[collection->count];
         if (item != 0) {
             item->unk00 = iterator.unk18;
-            hkStringPtr_ctor_hkStringPtr((Item8*)&item->unk08, &iterator.unk20);
+            hkStringPtr_ctor_2((Item8*)&item->unk08, &iterator.unk20);
             item->unk10 = iterator.unk28;
             item->unk18 = iterator.unk30;
             item->unk20 = iterator.unk38;
@@ -248,7 +248,7 @@ uint32_t* hkFileSystem_listDirectory(void* source, uint32_t* result, void* extra
 }   // namespace ns_hkFileSystem_listDirectory
 
 // @f4 0x1416de920
-namespace ns_hkFileSystem_handleFlags_hkStreamReader_hkFileSystem_OpenFlags {
+namespace ns_hkFileSystem_handleFlags_hkStreamReader {
 // src: PC_PDB_2019 (hkStreamReader)
 class hkStreamReader : public hkReferencedObject
 {
@@ -293,10 +293,10 @@ hkStreamReader* hkFileSystem::_handleFlags(hkStreamReader* sr, OpenFlags flags)
     }
     return sr;
 }
-}   // namespace ns_hkFileSystem_handleFlags_hkStreamReader_hkFileSystem_OpenFlags
+}   // namespace ns_hkFileSystem_handleFlags_hkStreamReader
 
 // @f4 0x1416de9c0
-namespace ns_hkFileSystem_handleFlags_hkStreamWriter_hkFileSystem_OpenFlags {
+namespace ns_hkFileSystem_handleFlags_hkStreamWriter {
 class hkStreamReader;
 
 // Havok 2014.1 hkBufferedStreamWriter.h
@@ -350,7 +350,7 @@ hkStreamWriter* hkFileSystem::_handleFlags(hkStreamWriter* sw, OpenFlags flags)
     }
     return sw;
 }
-}   // namespace ns_hkFileSystem_handleFlags_hkStreamWriter_hkFileSystem_OpenFlags
+}   // namespace ns_hkFileSystem_handleFlags_hkStreamWriter
 
 // @f4 0x1416dea60
 namespace ns_hkArrayUtil_constructWithCopy_hkFileSystem_Entry {

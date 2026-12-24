@@ -19,13 +19,13 @@ public:
     unsigned char pad31[0x7];
 };
 
-extern char string_1367[];
-extern char string_1368[];
-extern char string_1369[];
+extern char str_Base_ThreadSafetyCheck_hknpThreadSafetyC[];
+extern char str_Cannot_acquire_read_access_while_a_diffe[];
+extern char str_Reader_overflow_Too_many_concurrent_recu[];
 extern void* imp_EnterCriticalSection;
 unsigned int hkThread_getMyThreadId();
 void hkErrStream_ctor(void* context, void* buffer, unsigned int size);
-void hkOstream_operator_shl_hkOStream_2(void* context, const char* message);
+void hkOstream_operator_shl_char_2(void* context, const char* message);
 int hkError_messageError(unsigned int code, void* buffer, const void* tag, unsigned int line);
 void hkErrStream_dtor(void* context);
 
@@ -46,8 +46,8 @@ void hknpThreadSafetyCheck::acquireReadAccess()
     if (shifted != 0xffffff && shifted != (hkThread_getMyThreadId() & 0xffffff))
     {
         hkErrStream_ctor(context1, buffer1, 0x200);
-        hkOstream_operator_shl_hkOStream_2(context1, string_1368);
-        if (hkError_messageError(0x7dfc5de7, buffer1, string_1367, 0x2e) != 0)
+        hkOstream_operator_shl_char_2(context1, str_Cannot_acquire_read_access_while_a_diffe);
+        if (hkError_messageError(0x7dfc5de7, buffer1, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x2e) != 0)
             __debugbreak();
         hkErrStream_dtor(context1);
     }
@@ -56,8 +56,8 @@ void hknpThreadSafetyCheck::acquireReadAccess()
     if ((m_state & 0x1fu) <= (oldState.v & 0x1fu))
     {
         hkErrStream_ctor(context2, buffer2, 0x200);
-        hkOstream_operator_shl_hkOStream_2(context2, string_1369);
-        if (hkError_messageError(0x5aa5c7a4, buffer2, string_1367, 0x34) != 0)
+        hkOstream_operator_shl_char_2(context2, str_Reader_overflow_Too_many_concurrent_recu);
+        if (hkError_messageError(0x5aa5c7a4, buffer2, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x34) != 0)
             __debugbreak();
         hkErrStream_dtor(context2);
     }
@@ -105,13 +105,13 @@ private:
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-extern char string_1370[];
-extern char string_1367[];
-extern char string_1371[];
+extern char str_Cannot_acquire_write_access_while_any_th[];
+extern char str_Base_ThreadSafetyCheck_hknpThreadSafetyC[];
+extern char str_Cannot_acquire_write_access_while_a_diff[];
 
 extern "C" void hkErrStream_ctor(hkErrStream*, void*, int);
 extern "C" void hkErrStream_dtor(hkErrStream*);
-extern "C" hkErrStream& hkOstream_operator_shl_hkOStream_2(hkErrStream&, const char*);
+extern "C" hkErrStream& hkOstream_operator_shl_char_2(hkErrStream&, const char*);
 extern "C" uint64_t hkThread_getMyThreadId(void);
 extern "C" int hkError_messageError(int, const char*, const char*, int);
 
@@ -134,8 +134,8 @@ void hknpThreadSafetyCheck::acquireWriteAccess()
     {
         hkErrStream* ostr = (hkErrStream*)os3;
         hkErrStream_ctor(ostr, b1, 0x200);
-        hkOstream_operator_shl_hkOStream_2(*ostr, string_1370);
-        if (hkError_messageError(0x34bea5d5, b1, string_1367, 0x60))
+        hkOstream_operator_shl_char_2(*ostr, str_Cannot_acquire_write_access_while_any_th);
+        if (hkError_messageError(0x34bea5d5, b1, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x60))
             __debugbreak();
         hkErrStream_dtor(ostr);
     }
@@ -147,8 +147,8 @@ void hknpThreadSafetyCheck::acquireWriteAccess()
         {
             hkErrStream* ostr = (hkErrStream*)os2;
             hkErrStream_ctor(ostr, b2, 0x200);
-            hkOstream_operator_shl_hkOStream_2(*ostr, string_1371);
-            if (hkError_messageError(0x1ef3f6c, b2, string_1367, 0x64))
+            hkOstream_operator_shl_char_2(*ostr, str_Cannot_acquire_write_access_while_a_diff);
+            if (hkError_messageError(0x1ef3f6c, b2, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x64))
                 __debugbreak();
             hkErrStream_dtor(ostr);
         }
@@ -160,8 +160,8 @@ void hknpThreadSafetyCheck::acquireWriteAccess()
     {
         hkErrStream* ostr = (hkErrStream*)os1;
         hkErrStream_ctor(ostr, b3, 0x200);
-        hkOstream_operator_shl_hkOStream_2(*ostr, "Writer overflow. Too many recursive writes?");
-        if (hkError_messageError(0x189408ef, b3, string_1367, 0x6a))
+        hkOstream_operator_shl_char_2(*ostr, "Writer overflow. Too many recursive writes?");
+        if (hkError_messageError(0x189408ef, b3, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x6a))
             __debugbreak();
         hkErrStream_dtor(ostr);
     }
@@ -174,16 +174,16 @@ void hknpThreadSafetyCheck::acquireWriteAccess()
 
 // @f4 0x1414b28c0
 namespace ns_hknpThreadSafetyCheck_releaseWriteAccess {
-extern const char string_1367[];
-extern const char string_1372[];
-extern const char string_1373[];
+extern const char str_Base_ThreadSafetyCheck_hknpThreadSafetyC[];
+extern const char str_Cannot_release_write_access_from_a_diffe[];
+extern const char str_Writer_underflow_Mismatched_acquireWrite[];
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
 uint64_t hkThread_getMyThreadId();
 extern "C" void hkErrStream_ctor(void*, void*, int);
-void hkOstream_operator_shl_hkOStream_2(void*, const char*);
+void hkOstream_operator_shl_char_2(void*, const char*);
 extern "C" int hkError_messageError(int, void*, const char*, int);
 extern "C" void hkErrStream_dtor(void*);
 
@@ -230,8 +230,8 @@ void hknpThreadSafetyCheck::releaseWriteAccess()
         if (oldState.threadId != threadId)
         {
             hkErrStream_ctor(ostr, assertBuf, 0x200);
-            hkOstream_operator_shl_hkOStream_2(ostr, string_1372);
-            if (hkError_messageError(0x4d7aa6c0, assertBuf, string_1367, 0x80) != 0)
+            hkOstream_operator_shl_char_2(ostr, str_Cannot_release_write_access_from_a_diffe);
+            if (hkError_messageError(0x4d7aa6c0, assertBuf, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x80) != 0)
                 __debugbreak();
             hkErrStream_dtor(ostr);
         }
@@ -240,8 +240,8 @@ void hknpThreadSafetyCheck::releaseWriteAccess()
         if (m_state.writers >= oldState.writers)
         {
             hkErrStream_ctor(countOstr, countAssertBuf, 0x200);
-            hkOstream_operator_shl_hkOStream_2(countOstr, string_1373);
-            if (hkError_messageError(0x263a518c, countAssertBuf, string_1367, 0x86) != 0)
+            hkOstream_operator_shl_char_2(countOstr, str_Writer_underflow_Mismatched_acquireWrite);
+            if (hkError_messageError(0x263a518c, countAssertBuf, str_Base_ThreadSafetyCheck_hknpThreadSafetyC, 0x86) != 0)
                 __debugbreak();
             hkErrStream_dtor(countOstr);
         }

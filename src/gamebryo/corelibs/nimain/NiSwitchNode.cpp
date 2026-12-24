@@ -6,6 +6,10 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include <math.h>
+#include <windows.h>
+#include <new>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
 
 // @f4 0x141ba72e0
 namespace ns_NiSwitchNode_CopyMembers {
@@ -251,7 +255,7 @@ bool NiSwitchNode::NiSwitchNode_IsEqual(NiObject* object)
 
 // @f4 0x141ba7570
 namespace ns_NiSwitchNode_ctor {
-void* NiMalloc_u_int64(size_t bytes);      // NiAlloc
+void* NiMalloc_uint64(size_t bytes);      // NiAlloc
 
 // src: RTTI (vtable ??_7?$NiTMallocInterface@I@@)
 template <class T>
@@ -268,7 +272,7 @@ public:
         : maxSize(initialSize), size(0), usedSize(0), growBy(grow)
     {
         if (initialSize)
-            base = (T*)NiMalloc_u_int64(initialSize * sizeof(T));
+            base = (T*)NiMalloc_uint64(initialSize * sizeof(T));
         else
             base = 0;
     }
@@ -432,7 +436,7 @@ void AttachChild(NiSwitchNode* node, NiAVObject* child, bool firstAvailable)
 }   // namespace ns_NiSwitchNode_AttachChild
 
 // @f4 0x141ba7680
-namespace ns_NiSwitchNode_DetachChild_NiAVObject {
+namespace ns_NiSwitchNode_DetachChild {
 typedef uint64_t (*MemberCallback141ba7680_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -464,10 +468,10 @@ uint64_t NiSwitchNode_DetachChild(uint64_t arg1, uint64_t arg2)
         }
     }
 }
-}   // namespace ns_NiSwitchNode_DetachChild_NiAVObject
+}   // namespace ns_NiSwitchNode_DetachChild
 
 // @f4 0x141ba7800
-namespace ns_NiSwitchNode_DetachChildAt_u_int {
+namespace ns_NiSwitchNode_DetachChildAt {
 typedef uint64_t (*MemberCallback141ba7800_15)(uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -479,7 +483,7 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiSwitchNode_DetachChildAt_u_int(uint64_t arg1, uint64_t arg2)
+uint64_t NiSwitchNode_DetachChildAt(uint64_t arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
@@ -499,10 +503,10 @@ uint64_t NiSwitchNode_DetachChildAt_u_int(uint64_t arg1, uint64_t arg2)
         }
     }
 }
-}   // namespace ns_NiSwitchNode_DetachChildAt_u_int
+}   // namespace ns_NiSwitchNode_DetachChildAt
 
 // @f4 0x141ba7840
-namespace ns_NiSwitchNode_DetachChildAt_u_int_NiPointer_NiAVObject {
+namespace ns_NiSwitchNode_DetachChildAt_NiPointer {
 // src: PC_PDB_2019 0x141ba7840
 
 struct RefObject {
@@ -552,9 +556,9 @@ struct SwitchNode {
     unsigned short revCapacity;
 };
 
-extern "C" void NiNode_DetachChildAt_u_int_NiPointer_NiAVObject(SwitchNode* self, unsigned int i, NiPointer& spObject);
+extern "C" void NiNode_DetachChildAt_NiPointer(SwitchNode* self, unsigned int i, NiPointer& spObject);
 
-extern "C" void NiSwitchNode_DetachChildAt_u_int_NiPointer_NiAVObject(SwitchNode* self, unsigned int i, NiPointer& out)
+extern "C" void NiSwitchNode_DetachChildAt_NiPointer(SwitchNode* self, unsigned int i, NiPointer& out)
 {
     unsigned short* pCap = &self->revCapacity;
     unsigned short* pCnt = &self->revCount;
@@ -570,7 +574,7 @@ extern "C" void NiSwitchNode_DetachChildAt_u_int_NiPointer_NiAVObject(SwitchNode
     }
 
     NiPointer spObject;
-    NiNode_DetachChildAt_u_int_NiPointer_NiAVObject(self, i, spObject);
+    NiNode_DetachChildAt_NiPointer(self, i, spObject);
 
     if (self->index > -1) {
         if (self->index >= (int)self->childCount || self->children[(unsigned int)self->index] == 0)
@@ -584,10 +588,10 @@ extern "C" void NiSwitchNode_DetachChildAt_u_int_NiPointer_NiAVObject(SwitchNode
         ReleaseObj(oldOut);
     }
 }
-}   // namespace ns_NiSwitchNode_DetachChildAt_u_int_NiPointer_NiAVObject
+}   // namespace ns_NiSwitchNode_DetachChildAt_NiPointer
 
 // @f4 0x141ba7960
-namespace ns_NiSwitchNode_SetAt_u_int_NiAVObject {
+namespace ns_NiSwitchNode_SetAt {
 typedef uint64_t (*MemberCallback141ba7960_15)(uint64_t, uint64_t, uint64_t, uint64_t);
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
@@ -619,10 +623,10 @@ uint64_t NiSwitchNode_SetAt(uint64_t arg1, uint64_t arg2, uint64_t arg3)
         }
     }
 }
-}   // namespace ns_NiSwitchNode_SetAt_u_int_NiAVObject
+}   // namespace ns_NiSwitchNode_SetAt
 
 // @f4 0x141ba79a0
-namespace ns_NiSwitchNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject {
+namespace ns_NiSwitchNode_SetAt_NiPointer {
 // Per-child reference bookkeeping kept inside NiSwitchNode at offset 0x150.
 struct SwitchChildCounts {
     char reserved[8];
@@ -645,7 +649,7 @@ public:
 };
 
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void* counts, uint32_t count);
-void NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject(NiSwitchNode* node, uint32_t index, uint64_t arg3, uint64_t arg4);
+void NiNode_SetAt_NiPointer(NiSwitchNode* node, uint32_t index, uint64_t arg3, uint64_t arg4);
 
 void NiSwitchNode::clearChildCount(uint32_t index, uint64_t arg3, uint64_t arg4)
 {
@@ -658,9 +662,9 @@ void NiSwitchNode::clearChildCount(uint32_t index, uint64_t arg3, uint64_t arg4)
     else if (kids.counts[index] != 0)
         kids.total = (uint16_t)(kids.total - 1);
     kids.counts[index] = 0;
-    NiNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject(this, index, arg3, arg4);
+    NiNode_SetAt_NiPointer(this, index, arg3, arg4);
 }
-}   // namespace ns_NiSwitchNode_SetAt_u_int_NiAVObject_NiPointer_NiAVObject
+}   // namespace ns_NiSwitchNode_SetAt_NiPointer
 
 // @f4 0x141ba7a50
 namespace ns_NiSwitchNode_UpdateControllers {
@@ -1729,7 +1733,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& stream
 }   // namespace ns_NiBinaryStreamSave_NiTFlags_unsigned_short_NiSwitchNode
 
 // @f4 0x141ba80f0
-namespace ns_NiStreamLoadBinary_int_NiStream_int {
+namespace ns_NiStreamLoadBinary_int_NiStream {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -1746,16 +1750,16 @@ struct Reader {
     char unknown000[0x398];
     Stream* stream;
 
-    void NiStreamLoadBinary_int_NiStream_int(void* buffer);
+    void NiStreamLoadBinary_int_NiStream(void* buffer);
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_int_NiStream_int(void* buffer)
+void Reader::NiStreamLoadBinary_int_NiStream(void* buffer)
 {
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamLoadBinary_int_NiStream_int
+}   // namespace ns_NiStreamLoadBinary_int_NiStream
 
 // @f4 0x141ba8120
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode {
@@ -1787,7 +1791,7 @@ void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* buffe
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode
 
 // @f4 0x141ba8150
-namespace ns_NiStreamSaveBinary_int_NiStream_int {
+namespace ns_NiStreamSaveBinary_int_NiSwitchNode {
 // A byte stream.  src: reasoned name
 struct Stream {
     virtual void Unknown00();
@@ -1814,7 +1818,7 @@ void Reader::NiStreamSaveBinary_int(void* buffer)
     Stream* s = stream;
     s->position += s->Read(buffer, 4);
 }
-}   // namespace ns_NiStreamSaveBinary_int_NiStream_int
+}   // namespace ns_NiStreamSaveBinary_int_NiSwitchNode
 
 // @f4 0x141ba8180
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode {
@@ -1848,7 +1852,7 @@ void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode(void* buffe
 
 // @f4 0x141ba81c0
 namespace ns_NiSwitchNode_dtor {
-uint64_t NiFree_void(uint64_t);
+uint64_t NiFree_NiMemoryDefines(uint64_t);
 uint64_t NiNode_dtor(uint64_t);
 
 extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable[];
@@ -1857,7 +1861,7 @@ uint64_t NiSwitchNode_dtor(uint64_t arg1)
 {
     *reinterpret_cast<uint64_t*>(arg1 + 0x150) = reinterpret_cast<uintptr_t>(NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x158);
-    NiFree_void(value2);
+    NiFree_NiMemoryDefines(value2);
     return NiNode_dtor(arg1);
 }
 }   // namespace ns_NiSwitchNode_dtor
@@ -1878,13 +1882,13 @@ extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftab
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, unsigned char);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* NiFree_void(void*, int);
+void* NiFree_NiMemoryDefines(void*, int);
 void* NiNode_dtor(void*);
 
 void* NiSwitchNode_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
     apArg1->m150 = NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable;
-    NiFree_void(apArg1->m158, apArg2);
+    NiFree_NiMemoryDefines(apArg1->m158, apArg2);
     NiNode_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
@@ -2070,3 +2074,18 @@ void Flags::NiSwitchNode_UpdateOnlyActiveChild(bool on)
         bits &= ~0x1;
 }
 }   // namespace ns_NiSwitchNode_UpdateOnlyActiveChild
+
+// @f4 0x142aeedb0
+namespace ns_init_NiSwitchNode_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiSwitchNode_ms_RTTI;
+extern TypeInfo NiNode_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiSwitchNode type by name.  src: STRING "NiSwitchNode"
+void init_NiSwitchNode_ms_RTTI()
+{
+    NiRTTI_ctor(&NiSwitchNode_ms_RTTI, "NiSwitchNode", &NiNode_ms_RTTI);
+}
+}   // namespace ns_init_NiSwitchNode_ms_RTTI

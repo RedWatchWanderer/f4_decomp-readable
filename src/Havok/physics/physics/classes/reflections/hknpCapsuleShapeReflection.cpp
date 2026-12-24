@@ -96,14 +96,14 @@ struct hkTypeInfo
 };
 
 extern hkTypeInfo hknpCapsuleShapeTypeInfo;
-const void* getVtablehknpCapsuleShape_hknpCapsuleShapeReflection();
+const void* getVtablehknpCapsuleShape();
 void finishLoadedObjecthknpCapsuleShape(void* object, int finishing);
 void cleanupLoadedObjecthknpCapsuleShape(void* object);
 
 // src: string ("hknpCapsuleShape" type info registration)
 void InitTypeInfo_hknpCapsuleShape()
 {
-    const void* vtable = getVtablehknpCapsuleShape_hknpCapsuleShapeReflection();
+    const void* vtable = getVtablehknpCapsuleShape();
     hknpCapsuleShapeTypeInfo.typeName = "hknpCapsuleShape";
     hknpCapsuleShapeTypeInfo.scopedName = "!hknpCapsuleShape";
     hknpCapsuleShapeTypeInfo.finishLoadedObject = finishLoadedObjecthknpCapsuleShape;

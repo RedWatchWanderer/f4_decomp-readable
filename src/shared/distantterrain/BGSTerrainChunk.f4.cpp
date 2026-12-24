@@ -1,9 +1,12 @@
 // Functions of shared/distantterrain/BGSTerrainChunk in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "NiObject.h"
-#include "NiRefObject.h"
-#include <intrin.h>
 #include <new>
+#include <stdlib.h>
+#include "NiRefObject.h"
+#include "NiPoint3.h"
+#include "NiObject.h"
+#include <intrin.h>
 
 // @f4 0x1407b8e10
 namespace ns_BGSBtrDB_Request {
@@ -78,7 +81,7 @@ namespace BSResource {
     };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BGSBtrDB {
     typedef BSResource::Entry<BGSTerrainChunk*, BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSResource::EntryDB<BGSBtrDB::DBTraits> >::CArgs> ChunkEntry;
@@ -102,7 +105,7 @@ namespace BGSBtrDB {
             static void ReleaseHandle(TextureHandle& arHandle) {
                 TextureEntry* pEntry = arHandle.pEntry;
                 if (pEntry) {
-                    BSResource::EntryDB<BSTextureDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_23;
+                    BSResource::EntryDB<BSTextureDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
                     if (BSResource::EntryDBBaseUtil::ReleaseEntryAction((BSResource::EntryBase*)pEntry))
                     {
                         const uint32_t& ruiPrev = pDB->uiQueueIndex + 63;
@@ -162,7 +165,7 @@ namespace BSResource {
     template <> class EntryDB<BGSBtrDB::DBTraits> : public EntryDBHeader, public EntryDBBase<EntryDBTraits<BGSBtrDB::DBTraits, EntryDB<BGSBtrDB::DBTraits> > > {};
 }
 
-extern "C" BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_96;
+extern "C" BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 extern "C" void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 
 class TESWorldSpace {
@@ -252,7 +255,7 @@ namespace BGSBtrDB {
 BSResource::ErrorCode BGSBtrDB::Request(BGSBtrDB::ChunkHandle& arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY) {
     char name[0x104];
     BGSTerrainUtils::BuildMeshFileName(name, 0x104, apNode->pManager->pWorldSpace->GetEditorName(), asCellX, asCellY, aiLevel);
-    BSResource::EntryDB<BGSBtrDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_96;
+    BSResource::EntryDB<BGSBtrDB::DBTraits>* pDB = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
     BSResource::ErrorCode err;
     (err = pDB->Request(name + 5, BSResource::ID(name + 5), arResult, false, 0, BGSBtrDB::DBTraits::ArgsType(apNode, aiLevel, asCellX, asCellY))) == BSResource::ERR_PENDING ? BSResource_IEntryDB_QRequestQueuedCB_instance() : (void)0;
     if (err != BSResource::ERR_NONE && err != BSResource::ERR_PENDING)
@@ -260,6 +263,206 @@ BSResource::ErrorCode BGSBtrDB::Request(BGSBtrDB::ChunkHandle& arResult, BGSTerr
     return err;
 }
 }   // namespace ns_BGSBtrDB_Request
+
+// @f4 0x1407b90e0
+#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
+namespace ns_BGSTerrainChunk_ctor {
+#define NIPOINT3_SPECIAL_MEMBERS
+
+extern __declspec(thread) int32_t etMemContextS;
+extern uint32_t BGSTerrainChunk_iChunkCount;
+
+class BSFixedString {
+public:
+    BSFixedString(const char* apString);
+    ~BSFixedString();
+    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
+
+    void* pData;
+};
+
+extern uint32_t S19_BGSTerrainChunk;
+extern BSFixedString chunkname;
+extern BSFixedString landname;
+extern BSFixedString watername;
+void atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname();
+void atexit_BGSTerrainChunk_BGSTerrainChunk_landname();
+void atexit_BGSTerrainChunk_BGSTerrainChunk_watername();
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer& operator=(T* pObject)
+    {
+        if (m_pObject != pObject) {
+            T* pOld = m_pObject;
+            if (pObject)
+                pObject->IncRefCount();
+            m_pObject = pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiNode;
+class BSGeometry;
+class BSMultiBoundNode;
+
+class NiObject : public NiRefObject {
+public:
+    virtual const void* GetRTTI() const;
+    virtual NiNode* IsNode();
+    virtual NiNode* IsNiNode();
+    virtual NiNode* IsSwitchNode();
+    virtual NiNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+};
+
+class NiObjectNET : public NiObject {
+public:
+    const BSFixedString& GetName() const { return m_kName; }
+
+    BSFixedString m_kName;
+    void* m_spControllers;
+    void* m_pkExtra;
+};
+
+class NiTransform {
+public:
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+class NiAVObject : public NiObjectNET {
+public:
+    void SetLocalTranslate(const NiPoint3& arTranslate) { m_kLocal.m_Translate.x = arTranslate.x; m_kLocal.m_Translate.y = arTranslate.y; m_kLocal.m_Translate.z = arTranslate.z; }
+
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiTransform m_kPreviousWorld;
+    float m_kWorldBound[4];
+    void* m_spCollisionObject;
+    uint64_t m_uFlags;
+    void* unk110;
+    void* unk118;
+};
+
+class BSGeometry : public NiAVObject {
+};
+
+class NiNode : public NiAVObject {
+public:
+    uint32_t GetArrayCount() const { return m_usSize; }
+    NiAVObject* GetAt(uint32_t auiIndex) const { return m_pBase[auiIndex]; }
+
+    void* m_kChildrenVtbl;
+    NiAVObject** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize2;
+    uint16_t m_usSize;
+    uint16_t m_usGrowBy;
+    void* unk138;
+};
+
+class BSMultiBoundNode : public NiNode {
+public:
+    void SetCullingMode(uint32_t auiMode) { uiCullingMode = auiMode; }
+
+    void* spMultiBound;
+    uint32_t uiCullingMode;
+};
+
+class NiStream {
+public:
+    NiObject* GetObjectAt(uint32_t auiIndex) const { return m_kTopObjects[auiIndex]; }
+
+    virtual ~NiStream();
+    void* unk008[107];
+    NiObject** m_kTopObjects;
+};
+
+class BSStream : public NiStream {
+};
+
+class BGSTerrainNode;
+
+struct MemoryContextScope {
+    MemoryContextScope(int32_t aiContext)
+    {
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
+    }
+    ~MemoryContextScope() { etMemContextS = iPrevious; }
+
+    int32_t iPrevious;
+};
+
+class BGSTerrainChunk {
+public:
+    BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStream, int aiCellX, int aiCellY);
+
+    BGSTerrainNode* pNode;
+    NiPointer<BSGeometry> spLandMesh;
+    NiPointer<BSMultiBoundNode> spWaterNode;
+    NiPointer<BSMultiBoundNode> spNode;
+    bool bDoneLoading;
+    bool bAttached;
+    bool bWaterAttached;
+    bool bPrepared;
+};
+
+// src: PC_PDB_2019 0x1407b90e0
+BGSTerrainChunk::BGSTerrainChunk(BGSTerrainNode* apNode, BSStream& arLoadedStream, int aiCellX, int aiCellY)
+    : pNode(apNode), bDoneLoading(false), bAttached(false), bWaterAttached(false), bPrepared(false)
+{
+    ++BGSTerrainChunk_iChunkCount;
+    MemoryContextScope scope(0x52);
+    NiObject* pObject = arLoadedStream.GetObjectAt(0);
+    // Q14: the three function-local statics (chunkname, landname, watername) written out by hand, because the shared
+    // symbol map has no names for them or their guard yet
+    if (!(S19_BGSTerrainChunk & 1)) {
+        S19_BGSTerrainChunk |= 1;
+        new (&chunkname) BSFixedString("chunk");
+        atexit(atexit_BGSTerrainChunk_BGSTerrainChunk_chunkname);
+    }
+    if (!(S19_BGSTerrainChunk & 2)) {
+        S19_BGSTerrainChunk |= 2;
+        new (&landname) BSFixedString("land");
+        atexit(atexit_BGSTerrainChunk_BGSTerrainChunk_landname);
+    }
+    if (!(S19_BGSTerrainChunk & 4)) {
+        S19_BGSTerrainChunk |= 4;
+        new (&watername) BSFixedString("water");
+        atexit(atexit_BGSTerrainChunk_BGSTerrainChunk_watername);
+    }
+    if (pObject->IsNiNode()) {
+        spNode = static_cast<BSMultiBoundNode*>(arLoadedStream.GetObjectAt(0));
+        spNode->SetLocalTranslate(NiPoint3(static_cast<float>(aiCellX << 12), static_cast<float>(aiCellY << 12), 0.0f));
+        spNode->SetCullingMode(1);
+        if (spNode->GetName() == chunkname) {
+            for (uint32_t i = 0; i < spNode->GetArrayCount(); ++i) {
+                BSGeometry* pGeometry = spNode->GetAt(i)->IsGeometry();
+                BSMultiBoundNode* pMultiBound = spNode->GetAt(i)->IsMultiBoundNode();
+                const BSFixedString& name = pGeometry ? pGeometry->GetName() : pMultiBound->GetName();
+                if (name == landname)
+                    spLandMesh = pGeometry;
+                else if (name == watername)
+                    spWaterNode = pMultiBound;
+            }
+        }
+    }
+}
+}   // namespace ns_BGSTerrainChunk_ctor
+#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x1407b9e30
 namespace ns_BGSTerrainChunk_QNoiseTexture {
@@ -388,7 +591,7 @@ extern BSResource::RHandleType<
     BSResource::Entry<NiPointer<NiTexture>,
                       BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
     BSResource::EntryDB<BSTextureDB::DBTraits> >
-    NoiseTextureHandle_2;
+    NoiseTextureHandle;
 
 // src: PDB 1.10.155 (QNoiseTexture); a private stand-in until include/ has it
 class BGSTerrainChunk
@@ -401,7 +604,7 @@ public:
 // The noise texture once its resource is loaded, else none.
 NiTexture* BGSTerrainChunk::QNoiseTexture()
 {
-    return BSResource::QAvailable(NoiseTextureHandle_2) ? NoiseTextureHandle_2->QData() : NiPointer<NiTexture>();
+    return BSResource::QAvailable(NoiseTextureHandle) ? NoiseTextureHandle->QData() : NiPointer<NiTexture>();
 }
 }   // namespace ns_BGSTerrainChunk_QNoiseTexture
 
@@ -532,7 +735,7 @@ extern BSResource::RHandleType<
     BSResource::Entry<NiPointer<NiTexture>,
                       BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,
     BSResource::EntryDB<BSTextureDB::DBTraits> >
-    DetailNormalTextureHandle_2;
+    DetailNormalTextureHandle;
 
 // src: PDB 1.10.155 (QDetailNormalTexture); a private stand-in until include/ has it
 class BGSTerrainChunk
@@ -545,7 +748,7 @@ public:
 // The detail normal texture once its resource is loaded, else none.
 NiTexture* BGSTerrainChunk::QDetailNormalTexture()
 {
-    return BSResource::QAvailable(DetailNormalTextureHandle_2) ? DetailNormalTextureHandle_2->QData() : NiPointer<NiTexture>();
+    return BSResource::QAvailable(DetailNormalTextureHandle) ? DetailNormalTextureHandle->QData() : NiPointer<NiTexture>();
 }
 }   // namespace ns_BGSTerrainChunk_QDetailNormalTexture
 
@@ -598,7 +801,7 @@ namespace BSResource {
     };
 }
 
-extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_23;
+extern "C" BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 namespace BSResource {
     template <class T, class DB> class RHandleType {
@@ -607,7 +810,7 @@ namespace BSResource {
         ~RHandleType() {
             T* pEntry = this->pEntry;
             if (pEntry) {
-                DB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+                DB* pDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
                 if (EntryDBBaseUtil::ReleaseEntryAction((EntryBase*)pEntry)) {
                     // The ring slot before the current one; kept as add/and like the shipped code.
                     const uint64_t& ruiPrev = pDB->uiQueueIndex + 63;
@@ -755,7 +958,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 }   // namespace ns_BSResource_Streamer_ConsumeToSchedule_BGSTerrainChunk
 
 // @f4 0x1407be240
-namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainChunk {
+namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtrDB {
 // src: PDB 1.10.155
 
 class BSFixedString {
@@ -853,10 +1056,10 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSRes
         }
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSTerrainChunk
+}   // namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBtrDB
 
 // @f4 0x1407be420
-namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSTerrainChunk {
+namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB {
 class BSFixedString {
 public:
     void* pData;
@@ -973,10 +1176,10 @@ void BSResource::EntryDBBase<BtrTraits>::ForceLoadEntry(BtrEntry* apEntry, IEntr
         ReleaseQueue.aQueues[ruiPrev & 127].Push(apEntry);
     }
 }
-}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSTerrainChunk
+}   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BGSBtrDB
 
 // @f4 0x1407be8c0
-namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSTerrainChunk {
+namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB {
 class BSFixedString {
 public:
     BSFixedString();
@@ -1192,7 +1395,7 @@ bool BSResource::EntryDBBase<
     }
     return bLoaded;
 }
-}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSTerrainChunk
+}   // namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBtrDB
 
 // @f4 0x1407bec40
 namespace ns_BSResource_Streamer_PopBestRequest_BGSTerrainChunk {
@@ -1533,14 +1736,14 @@ public:
 };
 }
 
-extern "C" BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_96;
+extern "C" BSResource::EntryDB<BGSBtrDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 
 namespace BSResource {
 template <class EntryT, class DBT>
 __forceinline RHandleType<EntryT, DBT>::~RHandleType() {
     EntryT* p = pEntry;
     if (p) {
-        DBT* db = BSTSingletonSDMBase_pinstanceS_96;
+        DBT* db = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
         if (EntryDBBaseUtil::ReleaseEntryAction(p)) {
             db->ReleaseQueue.Push(p);
         }

@@ -5,14 +5,14 @@
 
 // @f4 0x1428a41d0
 namespace ns_Umbra_SerializedTreeData_getMapWidth {
-struct S1428a41d0 { int v00; };
-int Umbra_SerializedTreeData_getMapWidth(S1428a41d0* self) { return self->v00 & 0x1f; }
+struct LocalS { int v00; };
+int Umbra_SerializedTreeData_getMapWidth(LocalS* self) { return self->v00 & 0x1f; }
 }   // namespace ns_Umbra_SerializedTreeData_getMapWidth
 
 // @f4 0x1428a42d0
 namespace ns_Umbra_SerializedTreeData_getNodeCount {
-struct S1428a42d0 { unsigned int v00; };
-int Umbra_SerializedTreeData_getNodeCount(S1428a42d0* self) { return self->v00 >> 5; }
+struct LocalS { unsigned int v00; };
+int Umbra_SerializedTreeData_getNodeCount(LocalS* self) { return self->v00 >> 5; }
 }   // namespace ns_Umbra_SerializedTreeData_getNodeCount
 
 // @f4 0x1428ed7b0

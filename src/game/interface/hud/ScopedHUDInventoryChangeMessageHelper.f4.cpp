@@ -91,7 +91,7 @@ void ScopedHUDInventoryChangeMessageHelper::HandleRemoveFromStack(const ExtraDat
 }   // namespace ns_ScopedHUDInventoryChangeMessageHelper_HandleRemoveFromStack
 
 // @f4 0x140ae1890
-namespace ns_BSTArray_Add_HUDInventoryChangeMessageEvent {
+namespace ns_BSTArray_Add_HUDInventoryChangeMessageEvent_96 {
 // src: PDB 1.10.155
 
 extern "C" void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable[];
@@ -148,4 +148,4 @@ uint32_t BSTArray<HUDInventoryChangeMessageEvent, BSTSmallArrayHeapAllocator<96>
     }
     return idx;
 }
-}   // namespace ns_BSTArray_Add_HUDInventoryChangeMessageEvent
+}   // namespace ns_BSTArray_Add_HUDInventoryChangeMessageEvent_96

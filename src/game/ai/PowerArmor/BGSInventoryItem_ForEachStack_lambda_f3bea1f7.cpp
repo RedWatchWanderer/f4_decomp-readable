@@ -18,13 +18,13 @@ extern const float real_3c23d70a;             // 0.01f
 extern const float real_42c80000;             // 100.0f
 extern const unsigned char BGSInventoryItem_CheckStackIDFunctor_vftable[];   // BGSInventoryItem::CheckStackIDFunctor vftable
 extern const unsigned char BGSInventoryItem_SetHealthFunctor_vftable[];   // BGSInventoryItem::SetHealthFunctor vftable
-extern const char string_548[];            // "UIPowerArmorPartStatusDestroyed"
-extern const char string_549[];            // "UIPowerArmorPartStatusRed"
+extern const char str_UIPowerArmorPartStatusDestroyed[];            // "UIPowerArmorPartStatusDestroyed"
+extern const char str_UIPowerArmorPartStatusRed[];            // "UIPowerArmorPartStatusRed"
 extern float PowerArmor_fPowerArmorNPCArmorDamageMultiplier_uValue_str;                   // 2.0f: fPowerArmorNPCArmorDamageMultiplier
 extern float PowerArmor_fPowerArmorPCArmorDamageMultiplier_uValue_str;                   // 1.0f: fPowerArmorPCArmorDamageMultiplier
 extern float fPowerArmorCriticalDamagePercent_uValue_str;                   // 25.0f: fPowerArmorCriticalDamagePercent
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;          // TESObjectREFR::pPlayerRefr
-extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_71;        // ActorEquipManager::pinstanceS
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;        // ActorEquipManager::pinstanceS
 
 // Item instance data; the reference count sits behind the vftable. // src: PDB 1.10.155
 class TBO_InstanceData
@@ -178,12 +178,12 @@ extern "C"
     bool ExtraDataList_IsBroken(ExtraDataList* apExtra);                                   // ExtraDataList::IsBroken
     float ExtraDataList_GetHealth(ExtraDataList* apExtra, TESBoundObject* apObject);        // ExtraDataList::GetHealth
     unsigned int TESHealthForm_GetFormHealth(const TESBoundObject* apObject, const void* apData); // TESHealthForm::GetFormHealth
-    void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(BGSObjectInstance* apInstance, TESBoundObject* apObject, TBO_InstanceData* apData);
-    void TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(Actor* apActor, TESBoundObject* apObject, BGSInventoryItem::StackDataCompareFunctor* apCompare,
+    void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* apInstance, TESBoundObject* apObject, TBO_InstanceData* apData);
+    void TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(Actor* apActor, TESBoundObject* apObject, BGSInventoryItem::StackDataCompareFunctor* apCompare,
                        BGSInventoryItem::StackDataWriteFunctor* apWrite, bool (*apFilter)(TESBoundObject*, TESBoundObject*), bool abSplit);
     void* TESObjectREFR_GetHandle(TESObjectREFR* apRefr, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* apResult);
-    float CalculateLimbArmorDamage_Actor_HitData_TESObjectARMO_TESObjectARMO_InstanceData(Actor* apActor, HitData* apHitData, TESBoundObject* apArmor, const void* apData);
-    bool CompareObjects_TESBoundObject_TESBoundObject(TESBoundObject* apObject, TESBoundObject* apOther);        // CompareObjects
+    float CalculateLimbArmorDamage(Actor* apActor, HitData* apHitData, TESBoundObject* apArmor, const void* apData);
+    bool CompareObjects(TESBoundObject* apObject, TESBoundObject* apOther);        // CompareObjects
     bool Actor_CanMove(Actor* apActor);                                           // Actor::CanMove
     void Actor_Stagger(Actor* apActor, int aeStagger, BGSAction* apAction, HitData* apHitData);   // Actor::Stagger
     void Actor_OnCrippleLimb(Actor* apActor, BGSBodyPart* apBodyPart);                  // Actor::OnCrippleLimb
@@ -209,7 +209,7 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
         uiResult = 1;
         if ((pStack->usFlags & 7) != 0)
         {
-            float fDamage = CalculateLimbArmorDamage_Actor_HitData_TESObjectARMO_TESObjectARMO_InstanceData(arFunctor->arHitActor, arFunctor->arHitData, *arFunctor->parmorObj,
+            float fDamage = CalculateLimbArmorDamage(arFunctor->arHitActor, arFunctor->arHitData, *arFunctor->parmorObj,
                                           ExtraDataList_GetInstanceData(pStack->pExtra));
             float fMultiplier;
             if (arFunctor->arHitActor == (Actor*)TESObjectREFR_pPlayerRefr)
@@ -229,13 +229,13 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
             BGSInventoryItem::CheckStackIDFunctor arCompareFunc(*arFunctor->uistackcount);
             BGSInventoryItem::SetHealthFunctor arWriteFunc(fNewHealth);
 
-            TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESObjectREFR(arFunctor->arHitActor, *arFunctor->parmorObj, &arCompareFunc, &arWriteFunc,
-                          CompareObjects_TESBoundObject_TESBoundObject, true);
+            TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(arFunctor->arHitActor, *arFunctor->parmorObj, &arCompareFunc, &arWriteFunc,
+                          CompareObjects, true);
 
             if (ExtraDataList_IsBroken(pStack->pExtra))
             {
-                BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&arObject, *arFunctor->parmorObj, nullptr);
-                ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_71, arFunctor->arHitActor, &arObject, 1u, nullptr,
+                BGSObjectInstance_ctor_TESForm(&arObject, *arFunctor->parmorObj, nullptr);
+                ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arFunctor->arHitActor, &arObject, 1u, nullptr,
                               *arFunctor->uistackcount, false, true, false, false, nullptr);
                 TBO_InstanceData* pInstanceData = arObject.pInstanceData;
                 if (pInstanceData != nullptr && _InterlockedDecrement(&pInstanceData->refCount) == 0)
@@ -261,13 +261,13 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
                 }
 
                 if (arFunctor->arHitActor == (Actor*)TESObjectREFR_pPlayerRefr)
-                    UIUtils_PlayMenuSound_char(string_548);
+                    UIUtils_PlayMenuSound_char(str_UIPowerArmorPartStatusDestroyed);
             }
             else if (arFunctor->arHitActor == (Actor*)TESObjectREFR_pPlayerRefr
                      && fHealthPercent * fHealth > fPowerArmorCriticalDamagePercent_uValue_str * fFractionOfPercent
                      && fNewHealth < fPowerArmorCriticalDamagePercent_uValue_str * fFractionOfPercent)
             {
-                UIUtils_PlayMenuSound_char(string_549);
+                UIUtils_PlayMenuSound_char(str_UIPowerArmorPartStatusRed);
             }
 
             if (arFunctor->arExternalBodyPart->Data.pActorValue != nullptr)

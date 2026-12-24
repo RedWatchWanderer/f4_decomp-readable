@@ -1,12 +1,65 @@
 // Functions of shared/tesforms/gameplay/TESGlobal in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include <string.h>
-#include <new>
-#include <stdint.h>
-#include "MemoryManager.h"
+#include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "BSTArray.h"
+#include <stdint.h>
+#include <windows.h>
+#include <string.h>
+#include <new>
+#include "MemoryManager.h"
+
+// @f4 0x1404def70
+namespace ns_TESGlobal_ctor {
+extern uint8_t TESGlobal_vftable[];
+void TESForm_ctor();
+
+uint64_t * TESGlobal_ctor(uint64_t *argument1)
+
+{
+  TESForm_ctor();
+  *argument1 = (uint64_t)TESGlobal_vftable;
+  argument1[4] = 0;
+  *(uint32_t *)(argument1 + 5) = 0;
+  *(uint32_t *)(argument1 + 6) = 0;
+  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0xb;
+  return argument1;
+}
+}   // namespace ns_TESGlobal_ctor
+
+// @f4 0x1404defb0
+namespace ns_TESGlobal_dtor {
+extern "C" void TESForm_ClearData(void* self);
+extern "C" void TESForm_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" void* TESGlobal_vftable;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer;
+
+struct TESGlobal {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+extern "C" void TESGlobal_dtor(TESGlobal* self)
+{
+    self->vtable = &TESGlobal_vftable;
+    TESForm_ClearData(self);
+    void* ptr = self->unk20;
+    if (ptr != nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        self->unk20 = nullptr;
+    }
+    TESForm_dtor(self);
+}
+}   // namespace ns_TESGlobal_dtor
 
 // @f4 0x1404df030
 namespace ns_TESGlobal_Load {
@@ -39,7 +92,7 @@ public:
     ChunkID TESFile_GetTESChunk();                                      // type of the current chunk
     bool NextChunk();
     void TESFile_GetChunkData_char(char* buffer);                             // reads the chunk as a string
-    bool TESFile_GetChunkData_void_u_int(void* buffer, uint32_t size);             // reads the current chunk
+    bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
@@ -56,18 +109,18 @@ public:
 
 struct ScrapBuffer
 {
-    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(size_t size, size_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_ctor_uint64(size_t size, size_t alignment);       // constructor: allocates the buffer
     void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
 
     char* m_data;
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
 struct FormTypeScope
 {
-    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
-    void Restore() { etMemContextS_2 = m_saved; }
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS) { etMemContextS = type; }
+    void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
 
@@ -198,9 +251,9 @@ bool TESGlobal::Load(TESFile* file)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(file->m_chunkSize, 8);
             char* editorID = buffer.m_data;
-            file->TESFile_GetChunkData_void_u_int(editorID, file->m_chunkSize);
+            file->TESFile_GetChunkData_uint(editorID, file->m_chunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -210,7 +263,7 @@ bool TESGlobal::Load(TESFile* file)
             TESForm_LoadVMData(file);
             break;
         case CHUNK_FLTV:
-            file->TESFile_GetChunkData_void_u_int(&fValue, sizeof(fValue));
+            file->TESFile_GetChunkData_uint(&fValue, sizeof(fValue));
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
@@ -257,9 +310,9 @@ class DynamicMemoryManagementPol {
 public:
   static void Deallocate(void *apMem) { MemoryManager::GetSingleton().Deallocate(apMem, false); }
 };
-extern const char string_2[];
-extern const char string_220[];
-extern const char string_221[];
+extern const char str_empty[];
+extern const char str_2f[];
+extern const char str_i[];
 template <class CharT, int N, class Pol> class BSStringT {
 public:
   CharT *pString;
@@ -270,7 +323,7 @@ public:
     if (pString)
       Pol::Deallocate(pString);
   }
-  const CharT *c_str() const { return pString ? pString : string_2; }
+  const CharT *c_str() const { return pString ? pString : str_empty; }
   unsigned int GetLength() const { return sLen == 0xffff ? (unsigned int)strlen(pString) : sLen; }
 };
 
@@ -309,10 +362,10 @@ public:
 const char *TESGlobal::GetTextForParsedSubTag(const BSFixedString &aSubTag) const {
   const char *pText;
   if (aSubTag == ValueSubTag) {
-    BSsprintf(pThreadString, sizeof(pThreadString), string_220, fValue);
+    BSsprintf(pThreadString, sizeof(pThreadString), str_2f, fValue);
     pText = pThreadString;
   } else if (aSubTag == ValueIntSubTag) {
-    BSsprintf(pThreadString, sizeof(pThreadString), string_221, (int)fValue);
+    BSsprintf(pThreadString, sizeof(pThreadString), str_i, (int)fValue);
     pText = pThreadString;
   } else {
     pText = TESForm::GetTextForParsedSubTag(aSubTag);
@@ -564,7 +617,7 @@ template TESForm* ConcreteFormFactory<TESGlobal, 11>::Create();
 
 // @f4 0x1404df640
 namespace ns_TESGlobal_GetFormEditorID {
-extern const char string_2[];
+extern const char str_empty[];
 class TESGlobal_Stub {
 public:
     virtual void v0();
@@ -572,7 +625,7 @@ public:
     const char* name;
     unsigned long long raw;
 };
-const char* TESGlobal_GetFormEditorID(TESGlobal_Stub* self) { return (unsigned long long)self->name >= 1 ? self->name : string_2; }
+const char* TESGlobal_GetFormEditorID(TESGlobal_Stub* self) { return (unsigned long long)self->name >= 1 ? self->name : str_empty; }
 }   // namespace ns_TESGlobal_GetFormEditorID
 
 // @f4 0x1404df660

@@ -91,9 +91,9 @@ public:
     bool bFullReset;      // 0x26
     bool bGameActive;     // 0x27
 };
-extern Main* appMain_2;
+extern Main* appMain;
 extern void* spcameraPath;
-extern bool needsupdate_Main;
+extern bool needsupdate;
 
 namespace BSGraphics {
 class Renderer {
@@ -119,16 +119,16 @@ class BSInputDeviceManager;
 extern BSPCMouseDevice* BSInputDeviceManager_QMouse(BSInputDeviceManager* self);
 extern BSPCKeyboardDevice* BSInputDeviceManager_QKeyboard(BSInputDeviceManager* self);
 extern bool BSInputDeviceManager_IsGamepadConnected(const BSInputDeviceManager* self);
-extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern BSInputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
-extern int BSsprintf_char_u_int64_char(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...);
+extern int BSsprintf_char_uint64(char* apDest, unsigned __int64 auiSize, const char* apFormat, ...);
 
 extern bool RecordRawInputFlag;
 extern bool bBackgroundMouse_G_uValue_str;
 extern bool cursorShown;
 extern char BSUtilities_pPersonalPath[];
 extern const char* pAppCustomININame;
-extern RAWINPUT dataA_Main;
+extern RAWINPUT dataA;
 
 // src: PC_PDB_2019 0x140d40190
 __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int64 alParam)
@@ -151,23 +151,23 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
         switch (LOWORD(awParam)) {
         case WA_ACTIVE:
         case WA_CLICKACTIVE:
-            if (!HIWORD(awParam) && appMain_2)
-                appMain_2->SetActive(true);
+            if (!HIWORD(awParam) && appMain)
+                appMain->SetActive(true);
             BSGraphics_gRenderer.SetWindowActiveState(true);
             break;
         case WA_INACTIVE:
-            if (appMain_2 && appMain_2->bGameActive && !spcameraPath)
-                appMain_2->SetActive(false);
+            if (appMain && appMain->bGameActive && !spcameraPath)
+                appMain->SetActive(false);
             BSGraphics_gRenderer.SetWindowActiveState(false);
             break;
         }
         return 0;
     case WM_NCACTIVATE:
         if (!awParam)
-            needsupdate_Main = true;
+            needsupdate = true;
         break;
     case WM_SETCURSOR:
-        if (BSTSingletonSDMBase_pinstanceS_116) {
+        if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
             __int64 result = DefWindowProcA(ahWnd, aiMsg, awParam, alParam);
             if (!result) {
                 bool bShowCursor = false;
@@ -191,36 +191,36 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
         WINDOWPOS* pPos = reinterpret_cast<WINDOWPOS*>(alParam);
         BSGraphics_gRenderer.SetWindowPosition(0, pPos->x, pPos->y);
         BSGraphics_Renderer_ResizeWindow0(&BSGraphics_gRenderer, pPos->cx, pPos->cy);
-        if (appMain_2 && appMain_2->bGameActive && !appMain_2->bQuitGame) {
+        if (appMain && appMain->bGameActive && !appMain->bQuitGame) {
             char pmessage[MAX_PATH];
             char piniPath[MAX_PATH];
             strcpy_s(piniPath, MAX_PATH, BSUtilities_pPersonalPath);
             strcat_s(piniPath, MAX_PATH, pAppCustomININame);
-            BSsprintf_char_u_int64_char(pmessage, MAX_PATH, "%d", pPos->x);
+            BSsprintf_char_uint64(pmessage, MAX_PATH, "%d", pPos->x);
             WritePrivateProfileStringA("Display", "iLocation X", pmessage, piniPath);
-            BSsprintf_char_u_int64_char(pmessage, MAX_PATH, "%d", pPos->y);
+            BSsprintf_char_uint64(pmessage, MAX_PATH, "%d", pPos->y);
             WritePrivateProfileStringA("Display", "iLocation Y", pmessage, piniPath);
         }
         return 0;
     }
     case WM_DESTROY:
-        if (appMain_2)
-            appMain_2->bQuitGame = true;
+        if (appMain)
+            appMain->bQuitGame = true;
         break;
     case WM_INPUT:
-        if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_116) {
+        if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
             UINT dwSize = 0;
-            RAWINPUT* pInput = &dataA_Main;
+            RAWINPUT* pInput = &dataA;
             GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, 0, &dwSize, sizeof(RAWINPUTHEADER));
             if (dwSize > 0x100)
                 pInput = reinterpret_cast<RAWINPUT*>(new char[dwSize]);
             else
                 dwSize = 0x100;
-            GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, &dataA_Main, &dwSize, sizeof(RAWINPUTHEADER));
-            if (dataA_Main.header.dwType == RIM_TYPEMOUSE)
-                BSInputDeviceManager_QMouse(BSTSingletonSDMBase_pinstanceS_116)->ProcessWinPCRawInput(&dataA_Main);
-            else if (dataA_Main.header.dwType == RIM_TYPEKEYBOARD)
-                BSInputDeviceManager_QKeyboard(BSTSingletonSDMBase_pinstanceS_116)->ProcessWinPCRawInput(&dataA_Main);
+            GetRawInputData(reinterpret_cast<HRAWINPUT>(alParam), RID_INPUT, &dataA, &dwSize, sizeof(RAWINPUTHEADER));
+            if (dataA.header.dwType == RIM_TYPEMOUSE)
+                BSInputDeviceManager_QMouse(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCRawInput(&dataA);
+            else if (dataA.header.dwType == RIM_TYPEKEYBOARD)
+                BSInputDeviceManager_QKeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCRawInput(&dataA);
             if (dwSize > 0x100)
                 delete[] reinterpret_cast<char*>(pInput);
             return 0;
@@ -229,13 +229,13 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
     case WM_IME_SETCONTEXT:
         return DefWindowProcA(ahWnd, aiMsg, awParam, 0);
     case WM_MOUSEMOVE:
-        if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_116) {
-            BSInputDeviceManager_QMouse(BSTSingletonSDMBase_pinstanceS_116)->ProcessWinPCStandardInput(awParam, alParam);
+        if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
+            BSInputDeviceManager_QMouse(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCStandardInput(awParam, alParam);
             return 0;
         }
         break;
     case WM_SYSCOMMAND:
-        if (BSTSingletonSDMBase_pinstanceS_116 && BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116)) {
+        if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager && BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
             switch (LOWORD(awParam)) {
             case SC_SCREENSAVE:
             case SC_MONITORPOWER:
@@ -244,7 +244,7 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
         }
         break;
     case WM_CHAR:
-        if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_116) {
+        if (RecordRawInputFlag && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) {
             WCHAR ucs2[9];
             char klid[KL_NAMELENGTH];
             char* lastchar = &klid[KL_NAMELENGTH - 1];
@@ -257,7 +257,7 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
                 MultiByteToWideChar(iCodePage, MB_ERR_INVALID_CHARS, &ansi, 1, ucs2, 9);
                 awParam = ucs2[0];
             }
-            BSInputDeviceManager_QKeyboard(BSTSingletonSDMBase_pinstanceS_116)->ProcessWinPCCharInput(awParam, alParam);
+            BSInputDeviceManager_QKeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCCharInput(awParam, alParam);
             return 0;
         }
         break;

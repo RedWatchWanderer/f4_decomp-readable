@@ -12,15 +12,15 @@ public:
     void CopyMembers(::NiExtraData *, ::NiCloningProcess &);
 };
 
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-void BSTSetBase_CopyTo_BSClothExtraData(uint8_t *, uint8_t *);
-bool BSTArray_CopyTo_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator(uint8_t *, uint8_t *);
+void BSTSetBase_CopyTo_hkRefPtr(uint8_t *, uint8_t *);
+bool BSTArray_CopyTo_hkRefPtr(uint8_t *, uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x141da6390
@@ -31,7 +31,7 @@ void BSClothExtraData::CopyMembers(::BSClothExtraData * apDest, ::NiCloningProce
     uint8_t * a2 = (uint8_t *)&arCloning;
     MemoryContextScope ctx0(0x32);
     ((::NiExtraData *)((uint8_t *)self))->CopyMembers((::NiExtraData *)((uint8_t *)a1), *(::NiCloningProcess *)(a2));
-    BSTArray_CopyTo_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator ((uint8_t *)(self + 0x18), (uint8_t *)(a1 + 0x18));
-    BSTSetBase_CopyTo_BSClothExtraData ((uint8_t *)(self + 0x30), (uint8_t *)(a1 + 0x30));
+    BSTArray_CopyTo_hkRefPtr ((uint8_t *)(self + 0x18), (uint8_t *)(a1 + 0x18));
+    BSTSetBase_CopyTo_hkRefPtr ((uint8_t *)(self + 0x30), (uint8_t *)(a1 + 0x30));
     return;
 }

@@ -43,11 +43,11 @@ public:
 
     void Enter(MEM_CONTEXT memContext, bool, const char*, int)
     {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS_2;
-        etMemContextS_2 = (uint32_t)memContext;
+        iOldMemContext = (MEM_CONTEXT)etMemContextS;
+        etMemContextS = (uint32_t)memContext;
     }
 
-    void Leave() { etMemContextS_2 = (uint32_t)iOldMemContext; }
+    void Leave() { etMemContextS = (uint32_t)iOldMemContext; }
 
     ~AutoMemContext() { Leave(); }
 

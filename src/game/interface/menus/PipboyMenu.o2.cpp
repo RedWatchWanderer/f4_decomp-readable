@@ -8,49 +8,49 @@
 #include <new>
 
 // @f4 0x140b97010
-namespace ns_lambda_11da5daa_helper_func_cdecl {
+namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_23;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_11da5daa_helper_func_cdecl(EventSink* sink)
+bool PipboyMenu_lambda_11da5daa_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, sink);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, sink);
     return true;
 }
-}   // namespace ns_lambda_11da5daa_helper_func_cdecl
+}   // namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl
 
 // @f4 0x140b97040
-namespace ns_lambda_1f3f8807_operator_call {
+namespace ns_PipboyMenu_lambda_1f3f8807_operator_call {
 // The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_1f3f8807_operator_call(void*, void** handle)
+bool PipboyMenu_lambda_1f3f8807_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, handle);
     return true;
 }
-}   // namespace ns_lambda_1f3f8807_operator_call
+}   // namespace ns_PipboyMenu_lambda_1f3f8807_operator_call
 
 // @f4 0x140b97060
-namespace ns_lambda_1f3f8807_helper_func_cdecl {
+namespace ns_PipboyMenu_lambda_1f3f8807_helper_func_cdecl {
 struct EventSource;
 struct EventSink;
 
-extern EventSource* BSTSingletonSDMBase_pinstanceS_16;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(EventSource* source, EventSink* sink);
 
 // Hands the sink to the global source; always succeeds.
-bool lambda_1f3f8807_helper_func_cdecl(EventSink* sink)
+bool PipboyMenu_lambda_1f3f8807_helper_func_cdecl(EventSink* sink)
 {
-    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, sink);
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSMaterialDB, sink);
     return true;
 }
-}   // namespace ns_lambda_1f3f8807_helper_func_cdecl
+}   // namespace ns_PipboyMenu_lambda_1f3f8807_helper_func_cdecl
 
 // @f4 0x140b97090
 namespace ns_BSTArray_ForEach_lambda_08aa2a5f {
@@ -67,7 +67,7 @@ struct BSHandleRefObject {
 
 class MapMarkerData;
 
-struct TESObjectREFR_140b97090 {
+struct LocalTESObjectREFR {
     char pad00[0x20];
     BSHandleRefObject handleRef;
 
@@ -93,9 +93,9 @@ struct BSPointerHandle {
 };
 
 // TESObjectREFR::GetMapMarkerData
-MapMarkerData* TESObjectREFR_GetMapMarkerData(TESObjectREFR_140b97090* apRef) throw();
+MapMarkerData* TESObjectREFR_GetMapMarkerData(LocalTESObjectREFR* apRef) throw();
 // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle& arHandle, TESObjectREFR_140b97090*& arPointer) throw();
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle& arHandle, LocalTESObjectREFR*& arPointer) throw();
 // TravelMarkerStateChange::NotifyOfChange
 void TravelMarkerStateChange_NotifyOfChange(const BSPointerHandle& arHandle, const MapMarkerData* apData, unsigned int auiValue, bool abFlag) throw();
 
@@ -104,9 +104,9 @@ struct NotifyLambda {
 
     void operator()(BSPointerHandle aHandle) const throw()
     {
-        NiPointer<TESObjectREFR_140b97090> spRef;
+        NiPointer<LocalTESObjectREFR> spRef;
         {
-            TESObjectREFR_140b97090* pRaw = 0;
+            LocalTESObjectREFR* pRaw = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(aHandle, pRaw);
             spRef.m_pObject = pRaw;
         }
@@ -165,7 +165,7 @@ int HandleArray::BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& arFunctor)
 }   // namespace ns_BSTArray_ForEach_lambda_08aa2a5f
 
 // @f4 0x140b97180
-namespace ns_BSTScatterTableKernel_GetAt_PipboyMenu {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu {
 struct HashEntry16 {
     uint16_t key;
     uint16_t unk02;
@@ -182,7 +182,7 @@ struct HashTable16 {
     HashEntry16* end;
 };
 
-bool BSTScatterTableKernel_GetAt_PipboyMenu(HashTable16* table, HashEntry16* buckets, uint32_t hash, const uint16_t* key, uint64_t* out)
+bool BSTScatterTableKernel_GetAt_ushort_char(HashTable16* table, HashEntry16* buckets, uint32_t hash, const uint16_t* key, uint64_t* out)
 {
     HashEntry16* found = 0;
     if (buckets != 0) {
@@ -203,10 +203,10 @@ bool BSTScatterTableKernel_GetAt_PipboyMenu(HashTable16* table, HashEntry16* buc
         *out = found->value;
     return ok;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_PipboyMenu
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu
 
 // @f4 0x140b971f0
-namespace ns_BSTScatterTableBase_KillTable_void_u_short_char_bool {
+namespace ns_BSTScatterTableBase_KillTable_ushort_char {
 struct PoolEntry {
     char field_00[8];
     char payload[8];
@@ -230,7 +230,7 @@ extern PoolAllocator MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
 void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 
-void BSTScatterTableBase_KillTable_void_u_short_char_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+void BSTScatterTableBase_KillTable_ushort_char(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
 {
     PoolEntry* entry = owner->entries;
     if (entry != 0) {
@@ -258,10 +258,10 @@ void BSTScatterTableBase_KillTable_void_u_short_char_bool(PoolOwner* owner, void
     owner->field_08 = owner->count;
     owner->field_0C = owner->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_u_short_char_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_ushort_char
 
 // @f4 0x140b972b0
-namespace ns_BSTScatterTableKernel_SetAt_PipboyMenu {
+namespace ns_BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor {
 struct ScatterEntry {
     uint16_t key;
     uint64_t value;
@@ -275,8 +275,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PipboyMenu(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint16_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ushort_char(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint16_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -309,10 +309,10 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyMenu(this, entries);
+                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ushort_char(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
                         freeEntry->Set(*key, *value, entry->next);
@@ -332,24 +332,24 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const uint1
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyMenu
+}   // namespace ns_BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor
 
 // @f4 0x140b97420
-namespace ns_BSTScatterTableBase_SetAtImpl_PipboyMenu {
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(void* out, uint32_t value, uint32_t zero);
-extern "C" bool BSTScatterTableKernel_SetAt_PipboyMenu(void* self, void* a, uint32_t b, void* c, void* d, void* e);
-extern "C" void BSTScatterTableBase_Rehash_PipboyMenu(void* self);
+namespace ns_BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableKernel {
+extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
+extern "C" bool BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor(void* self, void* a, uint32_t b, void* c, void* d, void* e);
+extern "C" void BSTScatterTableBase_Rehash_ushort_char(void* self);
 
-extern "C" void BSTScatterTableBase_SetAtImpl_PipboyMenu(void* self, void* a, void* b, void* c)
+extern "C" void BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableKernel(void* self, void* a, void* b, void* c)
 {
     uint32_t local;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&local, *reinterpret_cast<uint16_t*>(a), 0);
+    BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(a), 0);
     uint32_t r14d = local;
-    while (!BSTScatterTableKernel_SetAt_PipboyMenu(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20), r14d, a, b, c)) {
-        BSTScatterTableBase_Rehash_PipboyMenu(self);
+    while (!BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x20), r14d, a, b, c)) {
+        BSTScatterTableBase_Rehash_ushort_char(self);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_PipboyMenu
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableKernel
 
 // @f4 0x140b975d0
 namespace ns_TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_ctor {
@@ -359,7 +359,7 @@ struct Menu;
 struct Registration;
 struct Argument;
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIPool BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 UI* UI_ctor(UIPool* pool);
 Menu* TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu(Argument* argument);
@@ -368,21 +368,21 @@ void UI_RegisterMenu(UI* ui, const char* name, Menu* (*create)(Argument*), Argum
 // Registers the PipboyMenu creator with the UI, creating the UI on first use.  src: STRING "PipboyMenu"
 Registration* TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_ctor(Registration* registration, Argument* argument)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
-    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PipboyMenu", TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu, argument);
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PipboyMenu", TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu, argument);
     return registration;
 }
 }   // namespace ns_TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_ctor
 
 // @f4 0x140b976f0
-namespace ns_BSTScatterTableBase_dtor_PipboyMenu {
+namespace ns_BSTScatterTableBase_dtor_ushort_char {
 // MemoryManager singleton state  // src: PDB 1.10.155
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // BSTScatterTableKernel<...>::NoOpFunctor  // src: PDB 1.10.155
-extern void BSTScatterTableKernel_NoOpFunctor_u_short_char(unsigned short* key, const char** value);
+extern void BSTScatterTableKernel_NoOpFunctor_ushort_char(unsigned short* key, const char** value);
 // MemoryManager::Deallocate  // src: PDB 1.10.155
 extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool zero);
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
@@ -407,7 +407,7 @@ struct ScatterTableBase {
 };
 
 // BSTScatterTableBase<...>::~BSTScatterTableBase  // src: PDB 1.10.155
-void BSTScatterTableBase_dtor_PipboyMenu(ScatterTableBase* self)
+void BSTScatterTableBase_dtor_ushort_char(ScatterTableBase* self)
 {
     ScatterEntry* pTable = self->pTable;
     if (pTable != nullptr)
@@ -418,7 +418,7 @@ void BSTScatterTableBase_dtor_PipboyMenu(ScatterTableBase* self)
             --i;
             if (pTable->pNext != nullptr)
             {
-                BSTScatterTableKernel_NoOpFunctor_u_short_char(&pTable->Key, &pTable->Value);
+                BSTScatterTableKernel_NoOpFunctor_ushort_char(&pTable->Key, &pTable->Value);
                 pTable->pNext = nullptr;
             }
             ++pTable;
@@ -439,7 +439,7 @@ void BSTScatterTableBase_dtor_PipboyMenu(ScatterTableBase* self)
         self->uiLastFree = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyMenu
+}   // namespace ns_BSTScatterTableBase_dtor_ushort_char
 
 // @f4 0x140b97854
 namespace ns_PipboyMenu_vector_deleting_dtor {
@@ -506,7 +506,7 @@ void* ScalarDeletingDestructor(BSTEventSink<IdleInputEvent>* object, unsigned in
 }   // namespace ns_BSTEventSink_IdleInputEvent_scalar_deleting_dtor
 
 // @f4 0x140b978d0
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyMenu {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_char {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -520,7 +520,7 @@ struct OwnedObject
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyMenu(OwnedObject* object, uint32_t flags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_ushort_char(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
@@ -532,7 +532,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyMenu(OwnedObject* object, 
     }
     return object;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyMenu
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ushort_char
 
 // @f4 0x140b97920
 namespace ns_PipboyMenu_scalar_deleting_dtor {
@@ -575,7 +575,7 @@ void *ObjectStub::PipboyMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_PipboyMenu_scalar_deleting_dtor
 
 // @f4 0x140b97960
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyMenu {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_char {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -585,7 +585,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_PipboyMenu(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_ushort_char(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -593,10 +593,10 @@ void* BSTScatterTableHeapAllocator_Allocate_PipboyMenu(ArrayAllocator*, uint32_t
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyMenu
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_char
 
 // @f4 0x140b97a50
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyMenu {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_char {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -605,17 +605,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyMenu(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_ushort_char(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyMenu
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_char
 
 // @f4 0x140b97af0
-namespace ns_BSTScatterTableKernel_GetAt_PipboyMenu_2 {
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu_2 {
 struct BSTScatterTableEntry
 {
     uint16_t Key;
@@ -661,11 +661,11 @@ const BSTScatterTableEntry* BSTScatterTableKernel::GetAt(const BSTScatterTableEn
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_GetAt_PipboyMenu_2
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_char_PipboyMenu_2
 
 // @f4 0x140b97b50
-namespace ns_BSTScatterTableBase_GetAtImpl_u_short_char {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t *hash, uint32_t key, uint32_t seed);
+namespace ns_BSTScatterTableBase_GetAtImpl_ushort_char {
+void BSCRC32_GenerateCRC_2(uint32_t *hash, uint32_t key, uint32_t seed);
 
 struct HashEntry {
     uint16_t key;
@@ -685,10 +685,10 @@ struct HashTable {
     HashEntry *buckets;
 };
 
-bool BSTScatterTableBase_GetAtImpl_u_short_char(HashTable *table, const uint16_t *key, uint64_t *out)
+bool BSTScatterTableBase_GetAtImpl_ushort_char(HashTable *table, const uint16_t *key, uint64_t *out)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     HashEntry *found = 0;
     HashEntry *buckets = table->buckets;
@@ -714,10 +714,10 @@ bool BSTScatterTableBase_GetAtImpl_u_short_char(HashTable *table, const uint16_t
 
     return result;
 }
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_short_char
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_ushort_char
 
 // @f4 0x140b97c00
-namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyMenu {
+namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_char {
 // BSTScatterTableEntry<ushort, char*>: one slot of the hash table.
 struct UshortCharEntry {
     uint16_t key;
@@ -752,15 +752,15 @@ UshortCharEntry* UshortCharEntryKernel::GetNewEntry(UshortCharEntry* entries)
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyMenu
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_char
 
 // @f4 0x140b97cd0
-namespace ns_BSTScatterTableKernel_NoOpFunctor_u_short_char {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_u_short_char()
+void BSTScatterTableKernel_NoOpFunctor_ushort_char()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_short_char
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_char
 
 // @f4 0x140b97ce0
 namespace ns_PipboyMenu_QInputDisabled {
@@ -780,16 +780,16 @@ void* BSTScatterTableDefaultKVStorage_unsigned_short_char_QKey(void* object)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_char_QKey
 
 // @f4 0x140b97d00
-namespace ns_BSTScatterTableEntry_QKey_PipboyMenu {
+namespace ns_BSTScatterTableEntry_QKey_ushort_char {
 // Returns the object pointer handed to it.
 // src: reasoned name from the instruction sequence (returns its first argument)
 struct UnkObject;
 
-UnkObject* BSTScatterTableEntry_QKey_PipboyMenu(UnkObject* self)
+UnkObject* BSTScatterTableEntry_QKey_ushort_char(UnkObject* self)
 {
     return self;
 }
-}   // namespace ns_BSTScatterTableEntry_QKey_PipboyMenu
+}   // namespace ns_BSTScatterTableEntry_QKey_ushort_char
 
 // @f4 0x140b97d10
 namespace ns_Interface3D_Renderer_QNativeAspectCamera {
@@ -1104,7 +1104,7 @@ void BSTEventSource_IdleInputEvent_RegisterSink(EntryQueue* queue, void* item)
 }   // namespace ns_BSTEventSource_IdleInputEvent_RegisterSink
 
 // @f4 0x140b98190
-namespace ns_BSTScatterTableBase_Rehash_PipboyMenu {
+namespace ns_BSTScatterTableBase_Rehash_ushort_char {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -1114,7 +1114,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint16_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint16_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -1141,7 +1141,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_PipboyMenu_2(
+extern "C" void BSTScatterTableKernel_SetAt_ushort_char_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -1158,10 +1158,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint16_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_PipboyMenu();
+    void BSTScatterTableBase_Rehash_ushort_char();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_PipboyMenu() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_ushort_char() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -1192,18 +1192,18 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PipboyMenu() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_PipboyMenu_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_ushort_char_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_PipboyMenu
+}   // namespace ns_BSTScatterTableBase_Rehash_ushort_char
 
 // @f4 0x140b982b0
-namespace ns_BSTScatterTableKernel_SetAt_PipboyMenu_2 {
+namespace ns_BSTScatterTableKernel_SetAt_ushort_char_BSTScatterTableHeapAllocator {
 struct ScatterEntry {
     uint16_t key;
     uint8_t valueBytes[0xe];
@@ -1211,8 +1211,8 @@ struct ScatterEntry {
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PipboyMenu(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* outHash, uint16_t key, uint32_t seed);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ushort_char(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint16_t key, uint32_t seed);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
@@ -1234,9 +1234,9 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
             bucket->next = sentinel;
             --freeCount;
         } else {
-            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_PipboyMenu(this, entries);
+            ScatterEntry* freeSlot = BSTScatterTableKernel_GetNewEntry_ushort_char(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_u_int_u_int(&existingHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_2(&existingHash, bucket->key, 0);
             ScatterEntry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
@@ -1256,13 +1256,13 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t hash, const Scatt
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyMenu_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_ushort_char_BSTScatterTableHeapAllocator
 
 // @f4 0x140b98400
-namespace ns_BSTScatterTableBase_SetAtImpl_u_short_char {
-void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* a_hash, unsigned short a_key, unsigned int a_seed);
+namespace ns_BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableHeapAllocator {
+void BSCRC32_GenerateCRC_2(unsigned int* a_hash, unsigned short a_key, unsigned int a_seed);
 
-struct HashTable_140b98400
+struct HashTable
 {
     void* unk00;    // 0x00
     void* unk08;    // 0x08
@@ -1270,28 +1270,28 @@ struct HashTable_140b98400
     void* unk18;    // 0x18
     void* entries;  // 0x20
 
-    bool BSTScatterTableKernel_SetAt_PipboyMenu(void* a_entries, unsigned int a_hash, const unsigned short* a_key, void* a_value, bool* a_existed);
-    void BSTScatterTableBase_Rehash_PipboyMenu();
+    bool BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor(void* a_entries, unsigned int a_hash, const unsigned short* a_key, void* a_value, bool* a_existed);
+    void BSTScatterTableBase_Rehash_ushort_char();
 
     static unsigned int HashKey(unsigned short a_key)
     {
         unsigned int crc;
-        BSCRC32_GenerateCRC_u_int_u_int_u_int(&crc, a_key, 0);
+        BSCRC32_GenerateCRC_2(&crc, a_key, 0);
         return crc;
     }
 
-    void BSTScatterTableBase_SetAtImpl_u_short_char(const unsigned short* a_key, void* a_value);
+    void BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableHeapAllocator(const unsigned short* a_key, void* a_value);
 };
 
-void HashTable_140b98400::BSTScatterTableBase_SetAtImpl_u_short_char(const unsigned short* a_key, void* a_value)
+void HashTable::BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableHeapAllocator(const unsigned short* a_key, void* a_value)
 {
     const unsigned int hash = HashKey(*a_key);
     bool existed;
-    while (!BSTScatterTableKernel_SetAt_PipboyMenu(entries, hash, a_key, a_value, &existed)) {
-        BSTScatterTableBase_Rehash_PipboyMenu();
+    while (!BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor(entries, hash, a_key, a_value, &existed)) {
+        BSTScatterTableBase_Rehash_ushort_char();
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_short_char
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_char_BSTScatterTableHeapAllocator
 
 // @f4 0x140b984f0
 namespace ns_BSTEventSource_IdleInputEvent_UnregisterSink {
@@ -1443,63 +1443,63 @@ void InitIdentityMatrix()
 }   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyMenu
 
 // @f4 0x142a88350
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu
 
 // @f4 0x142a88360
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2 {
-// src: reasoned â€” static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2 to atexit_atonexit.
-extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu {
+// src: reasoned â€” static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu to atexit_atonexit.
+extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu;
 void atexit_atonexit(void*);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu
 
 // @f4 0x142a88370
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3 {
-// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3 to atexit_atonexit.
-extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu {
+// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu to atexit_atonexit.
+extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu;
 void atexit_atonexit(void*);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu
 
 // @f4 0x142a88380
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4 {
-// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4 to atexit_atonexit.
-extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu {
+// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu to atexit_atonexit.
+extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu;
 void atexit_atonexit(void*);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu
 
 // @f4 0x142a88390
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5 {
-// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5 to atexit_atonexit.
-extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5;
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu {
+// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu to atexit_atonexit.
+extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu;
 void atexit_atonexit(void*);
 
-void init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu()
 {
-    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu
 
 // @f4 0x142a883a0
 namespace ns_init_DEG_15_PipboyMenu {
@@ -1527,11 +1527,11 @@ void init_DEG_1_PipboyMenu()
 // @f4 0x142a883e0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMenu {
 extern unsigned char EmptyIdentifierSC_PipboyMenu[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMenu()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyMenu, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_PipboyMenu, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyMenu
 
@@ -1594,7 +1594,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PipboyMenu()
 
 // @f4 0x142a885d0
 namespace ns_init_g_PipboyMenuFactory {
-extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
 void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
@@ -1602,12 +1602,12 @@ void TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu();
 
 uint64_t init_g_PipboyMenuFactory()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_26)
+    if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
-        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "PipboyMenu", (void*)&TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu, 0);
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "PipboyMenu", (void*)&TMenuFactory_PipboyMenu_g_pPipboyMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_PipboyMenuFactory
 
@@ -1668,12 +1668,12 @@ struct NiPtrElem {
     uint64_t unk08;
 };
 
-extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
-    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
     for (; i >= 0; --i) {
         --p;
         NiRefObj* obj = p->ptr;
@@ -1685,58 +1685,58 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMenu
 
 // @f4 0x142bcf110
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyMenu
 
 // @f4 0x142bcf120
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyMenu
 
 // @f4 0x142bcf130
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_PipboyMenu
 
 // @f4 0x142bcf140
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_4
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_PipboyMenu
 
 // @f4 0x142bcf150
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyMenu_5
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_PipboyMenu
 
 // @f4 0x142bcf160
 namespace ns_atexit_PipboyTutorialEventMap {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
 extern char PipboyTutorialEventMap_at_8;
-void BSTScatterTableBase_dtor_PipboyMenu(void *object);
+void BSTScatterTableBase_dtor_ushort_char(void *object);
 
-void atexit_PipboyTutorialEventMap() { BSTScatterTableBase_dtor_PipboyMenu(&PipboyTutorialEventMap_at_8); }
+void atexit_PipboyTutorialEventMap() { BSTScatterTableBase_dtor_ushort_char(&PipboyTutorialEventMap_at_8); }
 }   // namespace ns_atexit_PipboyTutorialEventMap
 
 // @f4 0x142bcf170
@@ -1805,17 +1805,17 @@ struct MemoryManager;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void* spInputLayer_3;
+extern void* spInputLayer_2;
 
 int BSInputEnableLayer_DecRef(void* a_block);
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 void MemoryManager_Deallocate(MemoryManager* a_manager, void* a_block, bool a_aligned);
 
-// Frees the block held by spInputLayer_3 through the memory manager (set up first if needed), unless
+// Frees the block held by spInputLayer_2 through the memory manager (set up first if needed), unless
 // BSInputEnableLayer_DecRef says it must be kept.
 void atexit_spInputLayer_PipboyMenu()
 {
-	void* block = spInputLayer_3;
+	void* block = spInputLayer_2;
 	if (block && !BSInputEnableLayer_DecRef(block)) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1828,8 +1828,8 @@ void atexit_spInputLayer_PipboyMenu()
 namespace ns_atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable {
 // Same code as 0x142a62da0 (matched). Original name unknown.
 
-extern char strExamineMenuDisable_PipboyMenu;
+extern char strExamineMenuDisable;
 void BSFixedString_dtor(void *object);
 
-void atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable() { BSFixedString_dtor(&strExamineMenuDisable_PipboyMenu); }
+void atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable() { BSFixedString_dtor(&strExamineMenuDisable); }
 }   // namespace ns_atexit_PipboyMenu_ProcessEvent_strExamineMenuDisable

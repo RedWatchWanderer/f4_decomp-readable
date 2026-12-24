@@ -20,14 +20,14 @@ public:
 extern uint8_t NiTextKeyExtraData_vftable;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
-uint8_t NiExtraData_ctor_void(uint8_t *);
+uint8_t NiExtraData_ctor(uint8_t *);
 
 class MemoryContextScope {
 public:
-    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
+    ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
 // src: PC_PDB_2019 0x141c467b0
@@ -45,7 +45,7 @@ public:
     }
     this_00 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
     if (this_00 != (uint8_t *)0x0) {
-        NiExtraData_ctor_void(this_00);
+        NiExtraData_ctor(this_00);
         *(uint32_t *)(this_00 + 0x18) = 0;
         *(uint8_t ***)this_00 = (uint8_t **)(&NiTextKeyExtraData_vftable);
         *(uint64_t *)(this_00 + 0x20) = 0;

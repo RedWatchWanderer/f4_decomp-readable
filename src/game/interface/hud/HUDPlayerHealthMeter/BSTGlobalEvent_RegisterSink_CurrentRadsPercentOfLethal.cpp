@@ -89,16 +89,16 @@ class BSTGlobalEvent::EventSource : public BSTSingletonSDM<EventSource<Event>, :
 BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal >* BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(void* storage,
                                                                     BSTGlobalEvent::KillSDMEventSource* killSDMSource);
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_8;  // the singleton
-extern BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal >* BSTSingletonSDMBase_pinstanceS_214;  // the singleton of this event's source
-extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_113[13];  // its static buffer
+extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;  // the singleton
+extern BSTGlobalEvent::EventSource<CurrentRadsPercentOfLethal >* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;  // the singleton of this event's source
+extern uint64_t BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal[13];  // its static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
 void BSTGlobalEvent::RegisterSink<CurrentRadsPercentOfLethal >(BSTEventSink<CurrentRadsPercentOfLethal >* sink)
 {
-    if (!BSTSingletonSDMBase_pinstanceS_214) {
-        BSTSingletonSDMBase_pinstanceS_214 = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_113, &BSTSingletonSDMBase_pinstanceS_8->killSDMSource);
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal) {
+        BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = BSTGlobalEvent_EventSource_CurrentRadsPercentOfLethal_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CurrentRadsPercentOfLethal, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killSDMSource);
     }
-    BSTSingletonSDMBase_pinstanceS_214->RegisterSink(sink);
+    BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal->RegisterSink(sink);
 }

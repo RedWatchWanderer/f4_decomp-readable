@@ -242,52 +242,52 @@ void ImageSpaceEffectPipboyScreen::ReturnTextures()
 }   // namespace ns_ImageSpaceEffectPipboyScreen_ReturnTextures
 
 // @f4 0x1428964c0
-namespace ns_lambda_ed3ccf7f_ctor {
+namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_ed3ccf7f_ctor(unsigned int* self, const unsigned int* source)
+unsigned int* ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_ed3ccf7f_ctor
+}   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_ctor
 
 // @f4 0x1428964d0
-namespace ns_lambda_ed3ccf7f_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
-void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_ed3ccf7f_operator_call(unsigned int* apValue, void** appObject)
+bool ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_ed3ccf7f_operator_call
+}   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_ed3ccf7f_operator_call
 
 // @f4 0x142896560
-namespace ns_lambda_bf49088c_operator_call {
+namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call {
 // The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_bf49088c_operator_call(void*, void** handle)
+bool ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, handle);
     return true;
 }
-}   // namespace ns_lambda_bf49088c_operator_call
+}   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_operator_call
 
 // @f4 0x142896580
-namespace ns_lambda_bf49088c_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_23;
+namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_bf49088c_helper_func_cdecl(void* apArg)
+bool ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_BSTextureDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_bf49088c_helper_func_cdecl
+}   // namespace ns_ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl
 
 // @f4 0x1428965b0
 namespace ns_ImageSpaceEffectPipboyScreen_scalar_deleting_dtor {
@@ -353,17 +353,17 @@ public:
 };
 
 extern INISettingCollection* SettingT_INISettingCollection_pCollection;
-extern void* fPAEffectColorR_2;
+extern void* fPAEffectColorR;
 extern unsigned char SettingT_INISettingCollection_vftable[];
 void SettingT_INISettingCollection_InitCollection();
 void Setting_dtor(void* apSetting);
 
-// src: STRING "fPAEffectColorR:Pipboy" (the key of the setting at fPAEffectColorR_2)
+// src: STRING "fPAEffectColorR:Pipboy" (the key of the setting at fPAEffectColorR)
 void DestroyINISetting_fPAEffectColorR_Pipboy()
 {
-	fPAEffectColorR_2 = SettingT_INISettingCollection_vftable;
+	fPAEffectColorR = SettingT_INISettingCollection_vftable;
 	SettingT_INISettingCollection_InitCollection();
-	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPAEffectColorR_2));
-	Setting_dtor(&fPAEffectColorR_2);
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fPAEffectColorR));
+	Setting_dtor(&fPAEffectColorR);
 }
 }   // namespace ns_atexit_fPAEffectColorR

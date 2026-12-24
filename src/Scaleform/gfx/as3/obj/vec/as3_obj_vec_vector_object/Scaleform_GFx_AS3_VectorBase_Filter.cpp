@@ -3,7 +3,7 @@
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
-extern void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(void *, void *);
+extern void Scaleform_GFx_AS3_Value_ctor_Object(void *, void *);
 extern void Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(void *, const void *, const void *, void *, unsigned,
                           void *, bool);
 extern void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack(void *, void *);
@@ -90,7 +90,7 @@ public:
   Value() : flags(0), bonus(0) {}
   Value(Scaleform::GFx::ASStringNode *node);
   Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
-  Value(Instances::fl_vec::Vector_String &obj) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this, &obj); }
+  Value(Instances::fl_vec::Vector_String &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src)
       : flags(src.flags), bonus(src.bonus), data(src.data), second(src.second) {
     if (src.kind() > 9) {

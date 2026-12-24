@@ -1004,7 +1004,7 @@ public:
     unsigned int unkcec;
 };
 
-struct GlobalFlags_145a73360
+struct GlobalFlags
 {
     uint64_t unk0x0;
     uint64_t unk008;
@@ -1121,14 +1121,14 @@ struct GlobalFlags_145a73360
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern bool bAllowHavokGrabTheLiving_uValue_str;
-extern GlobalFlags_145a73360* pSaveLoadGame_2;
+extern GlobalFlags* pSaveLoadGame;
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;  // BSUntypedPointerHandle<21, 5>::hNull
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern PickRefEventSourceStandIn* BSTSingletonSDMBase_pinstanceS_47;
-extern BSTGlobalEventStandIn* BSTSingletonSDMBase_pinstanceS_8;
-extern char BSTSingletonSDMOpStaticBuffer_cBuffer_5[];
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PickRefEventSourceStandIn* BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
+extern BSTGlobalEventStandIn* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent[];
 extern const float fHk2BSScaleSC_PlayerCharacter;  // fHk2BSScaleSC
 // Q14: the engine-to-Havok scale as a unit-local float with a dynamic initialiser: in the game it is zero on disk
 // (uninitialised data) and the same address is used by the sibling 0x140eae070 of this unit; as an extern the
@@ -1172,8 +1172,8 @@ inline AlignedPoint3A MulAligned(const NiMatrix3& m, const NiPoint3& pt)
 // Q14: the thread's memory context, set for a scope
 struct ScopedMemoryContext
 {
-    ScopedMemoryContext(uint32_t auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScopedMemoryContext() { etMemContextS_2 = uiOldContext; }
+    ScopedMemoryContext(uint32_t auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS = uiOldContext; }
 
     uint32_t uiOldContext;
 };
@@ -1286,9 +1286,9 @@ inline RefHandle MakeRefHandle(TESObjectREFR* apObject)
 // Q14: the global event source of the pick-reference state event, created on first use
 inline PickRefEventSourceStandIn* GetPickRefEventSource()
 {
-    if (!BSTSingletonSDMBase_pinstanceS_47)
-        BSTSingletonSDMBase_pinstanceS_47 = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_5, &BSTSingletonSDMBase_pinstanceS_8->unk10);
-    return BSTSingletonSDMBase_pinstanceS_47;
+    if (!BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent)
+        BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PickRefStateChangedEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
+    return BSTSingletonSDMBase_pinstanceS_EventSource_PickRefStateChangedEvent;
 }
 
 // src: PC_PDB_2019 0x140eaea50
@@ -1351,7 +1351,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
             bhkWorld* pworld = apObject->pParentCell->GetHavokWorld();
             hknpBSWorld* pworldNP = pworld->spWorldNP;
             bhkNPCollisionObject* pcollisionObject = 0;
-            if (eGrabType == GRAB_TELEKINESIS && !pSaveLoadGame_2->QFlag(1))
+            if (eGrabType == GRAB_TELEKINESIS && !pSaveLoadGame->QFlag(1))
             {
                 if (!apFuzzyAVObject)
                 {
@@ -1403,7 +1403,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
                     hkup.m_quad = DirectX::XMVectorAndInt(_mm_load_ps(&up.x), DirectX::g_XMMask3);
                     pivot.add(hkup);
                 }
-                if (!pSaveLoadGame_2->QFlag(1))
+                if (!pSaveLoadGame->QFlag(1))
                 {
                     NiPoint3 kpivot;
                     HK2NI(pivot, kpivot);
@@ -1477,7 +1477,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
             springCinfo.m_bodyTransform.getRotation() = pcollisionObject->GetBody()->m_transform.getRotation();
             {
                 NiPointer<NiNode> spcameraRoot;
-                if (BSTSingletonSDMBase_pinstanceS_6->GetCameraRoot(spcameraRoot))
+                if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraRoot(spcameraRoot))
                 {
                     const NiTransform& camWorld = spcameraRoot->m_kWorld;
                     {

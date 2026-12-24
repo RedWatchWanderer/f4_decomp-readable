@@ -8,7 +8,7 @@
 #include <windows.h>
 
 // @f4 0x141f42bb0
-namespace ns_hkbAlignBoneModifier_ctor_void {
+namespace ns_hkbAlignBoneModifier_ctor {
 extern "C" void hkbNode_ctor_hkbNodeType(void* object, int code);
 
 extern "C" void* hkbAlignBoneModifier_vftable[];
@@ -35,7 +35,7 @@ struct BoneModifier
     uint32_t fielda0;
 };
 
-BoneModifier* hkbAlignBoneModifier_ctor_void(BoneModifier* object)
+BoneModifier* hkbAlignBoneModifier_ctor(BoneModifier* object)
 {
     hkbNode_ctor_hkbNodeType(object, 0x67);
     object->flag50 = 1;
@@ -55,7 +55,7 @@ BoneModifier* hkbAlignBoneModifier_ctor_void(BoneModifier* object)
     object->data80 = g_vectorfConstants_32_m128_f32_0;
     return object;
 }
-}   // namespace ns_hkbAlignBoneModifier_ctor_void
+}   // namespace ns_hkbAlignBoneModifier_ctor
 
 // @f4 0x141f42c30
 namespace ns_hkbAlignBoneModifier_activate {

@@ -22,9 +22,9 @@ bool hkbCpuUtils_canModifyOnSpu(Object* apArg1)
 }   // namespace ns_hkbCpuUtils_canModifyOnSpu
 
 // @f4 0x142020b10
-namespace ns_hkbCpuUtils_computeSpuBytes_hkbModifier_hkbBehaviorGraph_GenerateWorkingData {
+namespace ns_hkbCpuUtils_computeSpuBytes_hkbModifier {
 extern unsigned long hkMonitorStream_m_instance;
-extern const char string_92[];
+extern const char str_Et[];
 class hkMonitorStream {
 public:
     struct TimerCommand {
@@ -170,10 +170,10 @@ int hkbCpuUtils::computeSpuBytes(hkbModifier* node, hkbBehaviorGraph::GenerateWo
         size = 256 + alignedTransferSize(2 * data.m_context.m_character->m_setup->m_animationSkeleton->m_parentIndices.getSize());
         break;
     }
-    hkMonitorStream::getInstance()->timer(string_92);
+    hkMonitorStream::getInstance()->timer(str_Et);
     return size;
 }
-}   // namespace ns_hkbCpuUtils_computeSpuBytes_hkbModifier_hkbBehaviorGraph_GenerateWorkingData
+}   // namespace ns_hkbCpuUtils_computeSpuBytes_hkbModifier
 
 // @f4 0x142020d80
 namespace ns_hkbCpuUtils_computeSpuBytesForBehavior {

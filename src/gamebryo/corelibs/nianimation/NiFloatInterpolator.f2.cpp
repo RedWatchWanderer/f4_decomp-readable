@@ -76,7 +76,7 @@ bool IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* other)
 }   // namespace ns_NiFloatInterpolator_IsEqual
 
 // @f4 0x141c1df80
-namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_float {
+namespace ns_NiFloatInterpolator_Update {
 // src: PC_PDB_2019 0x141c1df80 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 class NiObjectNET;
@@ -216,7 +216,7 @@ bool NiFloatInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, float
     m_fLastTime = fTime;
     return true;
 }
-}   // namespace ns_NiFloatInterpolator_Update_float_NiObjectNET_float
+}   // namespace ns_NiFloatInterpolator_Update
 
 // @f4 0x141c1e130
 namespace ns_NiFloatInterpolator_GetChannelPosed {

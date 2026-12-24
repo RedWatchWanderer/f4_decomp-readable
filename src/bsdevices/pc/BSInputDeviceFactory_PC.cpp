@@ -7,7 +7,7 @@
 namespace ns_BSInputDeviceFactory_CreateInputDevice {
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
@@ -29,13 +29,13 @@ struct AllocationContextScope
 
     void Enter(int32_t context)
     {
-        previous = etMemContextS_2;
-        etMemContextS_2 = context;
+        previous = etMemContextS;
+        etMemContextS = context;
     }
 
     void Leave()
     {
-        etMemContextS_2 = previous;
+        etMemContextS = previous;
     }
 };
 
@@ -163,15 +163,15 @@ BSPCMouseDevice* BSPCMouseDevice::BSPCMouseDevice_ctor()
 namespace ns_BSKeyboardDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice(void* apThis);
+void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
+void BSTScatterTableBase_dtor_BSInputDevice(void* apThis);
 
 void BSKeyboardDevice_dtor(void** apThis)
 {
 	*apThis = BSInputDevice_vftable;
 	BSInputDevice_ClearButtonMap(apThis);
-	BSTScatterTableBase_dtor_BSGamepadDevice_2(reinterpret_cast<char*>(apThis) + 0x48);
-	BSTScatterTableBase_dtor_BSGamepadDevice(reinterpret_cast<char*>(apThis) + 0x18);
+	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
+	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
 }   // namespace ns_BSKeyboardDevice_dtor
 
@@ -179,15 +179,15 @@ void BSKeyboardDevice_dtor(void** apThis)
 namespace ns_BSMouseDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice(void* apThis);
+void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
+void BSTScatterTableBase_dtor_BSInputDevice(void* apThis);
 
 void BSMouseDevice_dtor(void** apThis)
 {
 	*apThis = BSInputDevice_vftable;
 	BSInputDevice_ClearButtonMap(apThis);
-	BSTScatterTableBase_dtor_BSGamepadDevice_2(reinterpret_cast<char*>(apThis) + 0x48);
-	BSTScatterTableBase_dtor_BSGamepadDevice(reinterpret_cast<char*>(apThis) + 0x18);
+	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
+	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
 }   // namespace ns_BSMouseDevice_dtor
 
@@ -195,15 +195,15 @@ void BSMouseDevice_dtor(void** apThis)
 namespace ns_BSPCKeyboardDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice(void* apThis);
+void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
+void BSTScatterTableBase_dtor_BSInputDevice(void* apThis);
 
 void BSPCKeyboardDevice_dtor(void** apThis)
 {
 	*apThis = BSInputDevice_vftable;
 	BSInputDevice_ClearButtonMap(apThis);
-	BSTScatterTableBase_dtor_BSGamepadDevice_2(reinterpret_cast<char*>(apThis) + 0x48);
-	BSTScatterTableBase_dtor_BSGamepadDevice(reinterpret_cast<char*>(apThis) + 0x18);
+	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
+	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
 }   // namespace ns_BSPCKeyboardDevice_dtor
 
@@ -211,15 +211,15 @@ void BSPCKeyboardDevice_dtor(void** apThis)
 namespace ns_BSPCMouseDevice_dtor {
 extern void* BSInputDevice_vftable[];
 void BSInputDevice_ClearButtonMap(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* apThis);
-void BSTScatterTableBase_dtor_BSGamepadDevice(void* apThis);
+void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* apThis);
+void BSTScatterTableBase_dtor_BSInputDevice(void* apThis);
 
 void BSPCMouseDevice_dtor(void** apThis)
 {
 	*apThis = BSInputDevice_vftable;
 	BSInputDevice_ClearButtonMap(apThis);
-	BSTScatterTableBase_dtor_BSGamepadDevice_2(reinterpret_cast<char*>(apThis) + 0x48);
-	BSTScatterTableBase_dtor_BSGamepadDevice(reinterpret_cast<char*>(apThis) + 0x18);
+	BSTScatterTableBase_dtor_BSFixedStringCS_uint(reinterpret_cast<char*>(apThis) + 0x48);
+	BSTScatterTableBase_dtor_BSInputDevice(reinterpret_cast<char*>(apThis) + 0x18);
 }
 }   // namespace ns_BSPCMouseDevice_dtor
 
@@ -230,8 +230,8 @@ extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice_2(void* p);
-    void BSTScatterTableBase_dtor_BSGamepadDevice(void* p);
+    void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
+    void BSTScatterTableBase_dtor_BSInputDevice(void* p);
     void MemoryManager_UpdateInitState(void* a, void* b);
     void MemoryManager_Deallocate(void* a, void* b, int c);
 }
@@ -246,8 +246,8 @@ struct Obj {
 Obj* BSPCKeyboardDevice_scalar_deleting_dtor(Obj* self, uint32_t flags) {
     self->vptr = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(self);
-    BSTScatterTableBase_dtor_BSGamepadDevice_2(&self->m48);
-    BSTScatterTableBase_dtor_BSGamepadDevice(&self->m18);
+    BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
+    BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -289,8 +289,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSInputDevice_ClearButtonMap(BSInputDevice* device);
-void BSTScatterTableBase_dtor_BSGamepadDevice_2(InputBindingTable* table);
-void BSTScatterTableBase_dtor_BSGamepadDevice(InputBindingTable* table);
+void BSTScatterTableBase_dtor_BSFixedStringCS_uint(InputBindingTable* table);
+void BSTScatterTableBase_dtor_BSInputDevice(InputBindingTable* table);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -298,8 +298,8 @@ BSInputDevice* BSPCMouseDevice_scalar_deleting_dtor(BSInputDevice* device, uint3
 {
     device->dispatch = BSInputDevice_vftable;
     BSInputDevice_ClearButtonMap(device);
-    BSTScatterTableBase_dtor_BSGamepadDevice_2(&device->namedBindings);
-    BSTScatterTableBase_dtor_BSGamepadDevice(&device->bindings);
+    BSTScatterTableBase_dtor_BSFixedStringCS_uint(&device->namedBindings);
+    BSTScatterTableBase_dtor_BSInputDevice(&device->bindings);
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)

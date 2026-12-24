@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 
 // @f4 0x141cc1920
-namespace ns_BSPSysArrayEmitter_ctor_BSPSysArrayEmitter {
+namespace ns_BSPSysArrayEmitter_ctor_char {
 class NiColorA {
 public:
     float red;
@@ -100,7 +100,7 @@ BSPSysArrayEmitter::BSPSysArrayEmitter(const char* name, NiAVObject* emitterObje
       eType(type), aObjects(0, 1) {
     SetupArray();
 }
-}   // namespace ns_BSPSysArrayEmitter_ctor_BSPSysArrayEmitter
+}   // namespace ns_BSPSysArrayEmitter_ctor_char
 
 // @f4 0x141cc1a50
 namespace ns_BSPSysArrayEmitter_ProcessClone {
@@ -330,7 +330,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess& arCloneData) {
 }   // namespace ns_BSPSysArrayEmitter_ProcessClone
 
 // @f4 0x141cc2a50
-namespace ns_NiTArray_SetSize_BSPSysArrayEmitter {
+namespace ns_NiTArray_SetSize_NiAVObject_NiTMallocInterface {
 // The base of Gamebryo's reference-counted objects.  src: RTTI
 class NiRefObject {
 public:
@@ -466,4 +466,4 @@ void NiTArray<NiPointer<NiAVObject>, NiTMallocInterface<NiPointer<NiAVObject> > 
     }
     NiTMallocInterface<NiPointer<NiAVObject> >::Deallocate(saved);
 }
-}   // namespace ns_NiTArray_SetSize_BSPSysArrayEmitter
+}   // namespace ns_NiTArray_SetSize_NiAVObject_NiTMallocInterface

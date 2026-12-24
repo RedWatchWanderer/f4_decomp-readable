@@ -103,7 +103,7 @@ struct S_00eaea50_Sphere
     NiPoint3 m_kCenter;
 };
 
-float __cdecl NiSqrDistance_Compute_NiPoint3_NiSegment_float(const NiPoint3& kPt, const OriginDirectionPair& kSeg, float& fParam);
+float __cdecl NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& kPt, const OriginDirectionPair& kSeg, float& fParam);
 
 struct S_00eaea50
 {
@@ -138,7 +138,7 @@ float S_00eaea50::NiCapsuleSphereIntersector_Pseudodistance(const NiPoint3& kV0,
     NiPoint3 kSphereCenter(kV1);
     kSphereCenter.x*=fTime;kSphereCenter.y*=fTime;kSphereCenter.z*=fTime;
     kSphereCenter += m_pkSphere->m_kCenter;
-    float fDist = NiSqrDistance_Compute_NiPoint3_NiSegment_float(kSphereCenter, kSeg, m_fParam) * m_fValue - 1.0f;
+    float fDist = NiSqrDistance_Compute_NiPoint3_NiSegment(kSphereCenter, kSeg, m_fParam) * m_fValue - 1.0f;
     return fDist;
 }
 }   // namespace ns_NiCapsuleSphereIntersector_Pseudodistance

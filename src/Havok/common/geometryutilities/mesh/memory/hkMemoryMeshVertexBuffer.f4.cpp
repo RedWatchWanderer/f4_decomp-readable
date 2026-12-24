@@ -3,7 +3,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141f5db20
-namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat_int {
+namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat {
 class hkBaseObject
 {
 public:
@@ -72,7 +72,7 @@ hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer(const hkVertexFormat& format,
     setNumVerticesAndZero(numVertices);
     m_isBigEndian = false;
 }
-}   // namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat_int
+}   // namespace ns_hkMemoryMeshVertexBuffer_ctor_hkVertexFormat
 
 // @f4 0x141f5ddc0
 namespace ns_hkMemoryMeshVertexBuffer_clone {

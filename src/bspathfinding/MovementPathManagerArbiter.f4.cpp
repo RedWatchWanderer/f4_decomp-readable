@@ -807,7 +807,7 @@ struct LockedSlot {
 
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-void BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(void* source, void* destination);
+void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(void* source, void* destination);
 
 struct LockGuard {
     void* lock;
@@ -818,7 +818,7 @@ struct LockGuard {
 bool MovementPathManagerArbiter_GetCurrentPath(LockedSlot* table, void* source)
 {
     LockGuard guard(table->lock);
-    BSTSmartPointer_operator_assign_BGSDeferredPathHelper_2(source, &table->value);
+    BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(source, &table->value);
     return table->value != 0;
 }
 }   // namespace ns_MovementPathManagerArbiter_GetCurrentPath
@@ -1452,7 +1452,7 @@ void MovementPathManagerArbiter::ClearPath(bool abSendFailureMessage) {
 }   // namespace ns_MovementPathManagerArbiter_ClearPath
 
 // @f4 0x142502030
-namespace ns_BSTArray_ConstructDefaultItems_MovementPathManagerArbiter {
+namespace ns_BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData {
 struct ElementBody
 {
 	unsigned long long m_unk00;
@@ -1461,7 +1461,7 @@ struct ElementBody
 	unsigned long long m_unk18;
 	unsigned long long m_unk20;
 
-	void BSPathingLocation_ctor_void();
+	void BSPathingLocation_ctor();
 };
 
 // The flag byte.
@@ -1488,7 +1488,7 @@ struct ElementState
 	}
 };
 
-// A 64-byte record: an id, a body built by BSPathingLocation_ctor_void and a state block.
+// A 64-byte record: an id, a body built by BSPathingLocation_ctor and a state block.
 struct Element
 {
 	unsigned int m_id;
@@ -1500,7 +1500,7 @@ struct Element
 	Element()
 	{
 		m_id = 0;
-		m_body.BSPathingLocation_ctor_void();
+		m_body.BSPathingLocation_ctor();
 		m_state.Reset();
 	}
 };
@@ -1512,16 +1512,16 @@ struct ElementArray
 	unsigned int m_capacity;
 	unsigned int m_size;
 
-	void BSTArray_ConstructDefaultItems_MovementPathManagerArbiter(unsigned int a_index, unsigned int a_count);
+	void BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int a_index, unsigned int a_count);
 };
 
-void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerArbiter(unsigned int a_index, unsigned int a_count)
+void ElementArray::BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData(unsigned int a_index, unsigned int a_count)
 {
 	Element* element = m_data + a_index;
 	for (unsigned int i = 0; i < a_count; ++i, ++element)
 		new (element) Element();
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_MovementPathManagerArbiter
+}   // namespace ns_BSTArray_ConstructDefaultItems_MovementPathManagerAgentReturnData
 
 // @f4 0x142b3a8f0
 namespace ns_init_autoRegisterPathManagerArbiter {
@@ -1558,14 +1558,14 @@ extern "C" {
 extern uint32_t S4_MovementPathManagerArbiter;
 extern BSFixedString typeString_MovementPathManagerArbiter;
 extern void* autoRegisterPathManagerArbiter;
-extern const void* AutoRegisterFactory_vftable_567;
+extern const void* AutoRegisterFactory_vftable_MovementPathManagerArbiter;
 extern const void* AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable;
 void atexit_MovementPathManagerArbiter_QClassArbiterType_typeString();
 void atexit_autoRegisterPathManagerArbiter();
 int atexit(void (*func)(void));
-BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
-bool BSTScatterTableKernel_SetAt_MovementHandlerArbiter(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
-void BSTScatterTableBase_Rehash_MovementHandlerArbiter(BSTScatterTable* table);
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementArbiter();
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementArbiter(BSTScatterTable* table);
 }
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
@@ -1577,8 +1577,8 @@ static inline uint32_t HashFixedString(const BSFixedString& str) {
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_MovementHandlerArbiter(table, table->entries, hash, key, value, functor)) {
-        BSTScatterTableBase_Rehash_MovementHandlerArbiter(table);
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementArbiter(table);
     }
 }
 
@@ -1591,9 +1591,9 @@ int InitMovementPathManagerArbiterCreator() {
             new (&typeString_MovementPathManagerArbiter) BSFixedString("Path Manager Arbiter");
             atexit(atexit_MovementPathManagerArbiter_QClassArbiterType_typeString);
         }
-        autoRegisterPathManagerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_567));
+        autoRegisterPathManagerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_MovementPathManagerArbiter));
         void* creator = &autoRegisterPathManagerArbiter;
-        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementArbiter();
         InsertEntry(&mgr.table, typeString_MovementPathManagerArbiter, creator);
         autoRegisterPathManagerArbiter = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable));
         MovementArbiter::RegisterSaveType(1, typeString_MovementPathManagerArbiter);

@@ -4,7 +4,7 @@
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 #include "hkPlanarPrelude.h"
 // src: PC_PDB_2019 0x1420130d0
-hkQsTransformf sampleReferenceFrame_1420130d0(float sampleTime, const hkQsTransformf* t, int numT, float duration)
+hkQsTransformf sampleReferenceFrame(float sampleTime, const hkQsTransformf* t, int numT, float duration)
 {
     numT -= 1;
     hkSimdFloat32 relativeTime;

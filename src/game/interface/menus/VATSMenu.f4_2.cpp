@@ -12,7 +12,7 @@
 #include <xmmintrin.h>
 
 // @f4 0x140bd4740
-namespace ns_VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool {
+namespace ns_VATSMenuPrivate_IsValidVATSTarget_Actor {
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -377,7 +377,7 @@ namespace VATSMenuPrivate
         return bValid;
     }
 }
-}   // namespace ns_VATSMenuPrivate_IsValidVATSTarget_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_bool
+}   // namespace ns_VATSMenuPrivate_IsValidVATSTarget_Actor
 
 // @f4 0x140bd49e0
 namespace ns_VATSMenuPrivate_CollectPotentialTargets {
@@ -391,11 +391,11 @@ class AutoMemContext
 {
 public:
     AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
-        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS))
     {
-        etMemContextS_2 = eContext;
+        etMemContextS = eContext;
     }
-    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+    ~AutoMemContext() { etMemContextS = eOldContext; }
 
     MEM_CONTEXT eOldContext;
 };
@@ -588,9 +588,9 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_08706dcb(BSTArray<BSPointerHa
 BSContainer::ForEachResult BSTArray_ForEach_lambda_2022b34b(BSTArray<ProjectileSmartPointer>* apArray, void* apFunctor);
 
 extern BSTArray<VATSMenuPrivate::PotentialVATSTarget> VATSMenuPrivate_PotentialTargets;   // the potential targets
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;          // the player camera singleton
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;          // the process lists singleton
-extern Projectile::Manager* BSTSingletonSDMBase_pinstanceS_42;   // the projectile manager singleton
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;          // the player camera singleton
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;          // the process lists singleton
+extern Projectile::Manager* BSTSingletonSDMBase_pinstanceS_Projectile;   // the projectile manager singleton
 extern const float fBS2HkScaleSC_VATSMenu;            // game units to Havok units
 
 // src: PC_PDB_2019 0x140bd49e0
@@ -598,10 +598,10 @@ void VATSMenuPrivate::CollectPotentialTargets(bool abOnlyAccumulated)
 {
     AutoMemContext memContext(static_cast<MEM_CONTEXT>(0x42), false, 0, 0);
     VATSMenuPrivate_PotentialTargets.Clear(false);
-    VATSMenuPrivate_PotentialTargets.SetAllocSize(BSTSingletonSDMBase_pinstanceS_15->highActorHandles.size);
+    VATSMenuPrivate_PotentialTargets.SetAllocSize(BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles.size);
 
     NiPoint3 camPos;
-    BSTSingletonSDMBase_pinstanceS_6->GetCameraPosition(camPos, true);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraPosition(camPos, true);
     float fmaxDist = 5000.0f;
     hkVector4f raycastOriginHK;
     raycastOriginHK(0) = camPos.x * fBS2HkScaleSC_VATSMenu;
@@ -624,9 +624,9 @@ void VATSMenuPrivate::CollectPotentialTargets(bool abOnlyAccumulated)
         }
         return BSContainer::kContinue;
     };
-    BSTArray_ForEach_lambda_08706dcb(&BSTSingletonSDMBase_pinstanceS_15->highActorHandles, &addActor);
+    BSTArray_ForEach_lambda_08706dcb(&BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles, &addActor);
 
-    Projectile::Manager* pManager = BSTSingletonSDMBase_pinstanceS_42;
+    Projectile::Manager* pManager = BSTSingletonSDMBase_pinstanceS_Projectile;
     auto addProjectile = [&abOnlyAccumulated, &addPotentialTarget](const ProjectileSmartPointer& apProjectile) -> BSContainer::ForEachResult {
         if (Projectile::Manager::IsProjectileCellAttached(apProjectile))
         {
@@ -649,7 +649,7 @@ void VATSMenuPrivate::CollectPotentialTargets(bool abOnlyAccumulated)
 #pragma push_macro("INFV")
 #pragma push_macro("g_vectorfConstants")
 #pragma push_macro("hkSse_floatTwo")
-namespace ns_lambda_4aff7326_operator_call {
+namespace ns_VATSMenu_lambda_4aff7326_operator_call {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 
@@ -1227,7 +1227,7 @@ struct VATSTargetLambda {
 };
 
 // src: PC_PDB_2019 0x140bd4c30
-void lambda_4aff7326_operator_call(VATSTargetLambda* self, TESObjectREFR* arTarget) {
+void VATSMenu_lambda_4aff7326_operator_call(VATSTargetLambda* self, TESObjectREFR* arTarget) {
     hkVector4f origin;
     origin(0) = self->origin.x;
     origin(1) = self->origin.y;
@@ -1271,7 +1271,7 @@ void lambda_4aff7326_operator_call(VATSTargetLambda* self, TESObjectREFR* arTarg
         targets[index].raycastResult = bhkCollisionQuery::RequestQuery(req);
     }
 }
-}   // namespace ns_lambda_4aff7326_operator_call
+}   // namespace ns_VATSMenu_lambda_4aff7326_operator_call
 #pragma pop_macro("INFV")
 #pragma pop_macro("g_vectorfConstants")
 #pragma pop_macro("hkSse_floatTwo")

@@ -152,8 +152,8 @@ struct ID3D11DeviceContext : public ID3D11DeviceChild
 // MappedTexture::Map's function-local statics (constant-initialised, no guard in the game):
 // Q14: written as file-scope placeholders; the PDB names them checkHandleCopyResource, canHandleCopyResource
 //      and SF_DEBUG_WARNONCE's warned.
-extern bool checkHandleCopyResource_D3D1x_Texture;  // checkHandleCopyResource = false
-extern bool canHandleCopyResource_D3D1x_Texture;  // canHandleCopyResource = true
+extern bool checkHandleCopyResource;  // checkHandleCopyResource = false
+extern bool canHandleCopyResource;  // canHandleCopyResource = true
 extern bool warned_D3D1x_Texture;  // warned = false
 
 namespace Scaleform {
@@ -438,17 +438,17 @@ bool MappedTexture::Map(Render::Texture* ptexture, unsigned mipLevel, unsigned l
         // when the device's feature level supports it.
         if ((ptexture->Use & (ImageUse_MapRenderThread|ImageUse_RenderTarget)) == (ImageUse_MapRenderThread|ImageUse_RenderTarget))
         {
-            if (!checkHandleCopyResource_D3D1x_Texture)
+            if (!checkHandleCopyResource)
             {
-                canHandleCopyResource_D3D1x_Texture = pdevice->GetFeatureLevel() >= D3D_FEATURE_LEVEL_10_0;
-                checkHandleCopyResource_D3D1x_Texture = true;
+                canHandleCopyResource = pdevice->GetFeatureLevel() >= D3D_FEATURE_LEVEL_10_0;
+                checkHandleCopyResource = true;
             }
 
             // SF_DEBUG_WARNONCE(!canHandleCopyResource, ...): the shipping build keeps only the flag.
             if (!warned_D3D1x_Texture)
-                warned_D3D1x_Texture = !canHandleCopyResource_D3D1x_Texture;
+                warned_D3D1x_Texture = !canHandleCopyResource;
 
-            if (canHandleCopyResource_D3D1x_Texture)
+            if (canHandleCopyResource)
                 pdeviceContext->CopyResource(tdesc.pStagingTexture, tdesc.pTexture);
         }
 

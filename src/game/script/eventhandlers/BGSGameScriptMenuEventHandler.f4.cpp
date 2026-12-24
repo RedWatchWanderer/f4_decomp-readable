@@ -12,18 +12,18 @@
 
 // @f4 0x141336910
 namespace ns_GameScript_MenuEventHandler_DropAllRunningData {
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
-extern unsigned char BSTScatterTableKernel_NoOpFunctor_BGSGameScriptMenuEventHandler[];
+extern unsigned char BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList[];
 
 void BSSpinLock_Lock(__int64, int);
-void BSTScatterTableBase_KillTable_BGSGameScriptMenuEventHandler(void*, void*, uint8_t);
-void BSTArray_Clear_BGSGameScriptBroadcastEventMgr(void*, uint8_t);
+void BSTScatterTableBase_KillTable_EventRegistrationObjectList(void*, void*, uint8_t);
+void BSTArray_Clear_BSScript_Object(void*, uint8_t);
 
 struct ContextGuard {
     int saved;
-    ContextGuard(int value) { saved = etMemContextS_2; etMemContextS_2 = value; }
-    ~ContextGuard() { etMemContextS_2 = saved; }
+    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
+    ~ContextGuard() { etMemContextS = saved; }
 };
 
 struct AutoLock {
@@ -48,11 +48,11 @@ void MenuEventHandler::DropAllRunningData()
 {
     ContextGuard guard(0x12);
     AutoLock lock1(&MenuOpenCloseLock);
-    BSTScatterTableBase_KillTable_BGSGameScriptMenuEventHandler((uint8_t*)this + 0x38, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptMenuEventHandler, 0);
+    BSTScatterTableBase_KillTable_EventRegistrationObjectList((uint8_t*)this + 0x38, BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList, 0);
     AutoLock lock2(&LooksMenuEventLock);
-    BSTArray_Clear_BGSGameScriptBroadcastEventMgr((uint8_t*)this + 0x68, 1);
+    BSTArray_Clear_BSScript_Object((uint8_t*)this + 0x68, 1);
     AutoLock lock3(&TutorialEventLock);
-    BSTScatterTableBase_KillTable_BGSGameScriptMenuEventHandler((uint8_t*)this + 0x90, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptMenuEventHandler, 0);
+    BSTScatterTableBase_KillTable_EventRegistrationObjectList((uint8_t*)this + 0x90, BSTScatterTableKernel_NoOpFunctor_EventRegistrationObjectList, 0);
 }
 }   // namespace ns_GameScript_MenuEventHandler_DropAllRunningData
 
@@ -65,16 +65,16 @@ namespace ns_GameScript_MenuEventHandler_SaveGame {
 // value saver, bResult, listener saver, key saver (the order fixes the entry store order).
 
 enum MEM_CONTEXT { kScriptContext = 0x12 };
-extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PC_PDB_2019 (AutoMemContext)
 class AutoMemContext {
     MEM_CONTEXT previous;
 public:
     AutoMemContext(MEM_CONTEXT value) {
-        previous = etMemContextS_2;
-        etMemContextS_2 = value;
+        previous = etMemContextS;
+        etMemContextS = value;
     }
-    ~AutoMemContext() { etMemContextS_2 = previous; }
+    ~AutoMemContext() { etMemContextS = previous; }
 };
 
 namespace BSContainer {
@@ -255,9 +255,9 @@ struct ListenerSaver {
     bool& rbResult;
     BSStorage& rStorage;
     const BSScript::IVMSaveLoadInterface& rSaveLoadInterface;
-    BSContainer::ForEachResult lambda_dab78333_operator_call(BSTSmartPointer<BSScript::Object> aspObject) const;
+    BSContainer::ForEachResult BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(BSTSmartPointer<BSScript::Object> aspObject) const;
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::Object>& aspObject) const {
-        return lambda_dab78333_operator_call(aspObject);
+        return BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(aspObject);
     }
 };
 }
@@ -361,7 +361,7 @@ struct Unknown_RefArray
     BSTArrayBase base;
 };
 
-void BSTArray_Clear_BGSGameScriptBroadcastEventMgr(Unknown_RefArray* array, bool release);
+void BSTArray_Clear_BSScript_Object(Unknown_RefArray* array, bool release);
 
 class Unknown_HandleSource;
 class Unknown_Argument;
@@ -387,7 +387,7 @@ struct Unknown_Table
     void* entries;
 };
 
-bool GameScript_LoadMap_BGSGameScriptMenuEventHandler(Unknown_Table* table, Unknown_KeyReader* reader, Unknown_HandleSource* handles,
+bool GameScript_LoadMap_EventRegistrationObjectList(Unknown_Table* table, Unknown_KeyReader* reader, Unknown_HandleSource* handles,
                    Unknown_Argument* argument, Unknown_Storage* storage, Unknown_Extra* extra);
 bool GameScript_LoadGameHelper_LoadListeners(Unknown_HandleSource* handles, Unknown_Storage* storage, Unknown_RefArray* array,
                    Unknown_Extra* extra);
@@ -409,8 +409,8 @@ struct Unknown_Locker
 // Files the thread's allocations under another memory context while it lives.
 struct Unknown_ContextScope
 {
-    Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -441,17 +441,17 @@ bool Unknown_Owner::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* h
     bool success;
     {
         Unknown_Locker lock(&firstLock);
-        success = GameScript_LoadMap_BGSGameScriptMenuEventHandler(&firstTable, &reader, handles, argument, storage, extra);
+        success = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, handles, argument, storage, extra);
     }
     Unknown_Locker lock(&listLock);
-    BSTArray_Clear_BGSGameScriptBroadcastEventMgr(&list, true);
+    BSTArray_Clear_BSScript_Object(&list, true);
     if (version >= 6) {
         success = success && GameScript_LoadGameHelper_LoadListeners(handles, storage, &list, extra);
     }
     if (version >= 8) {
         if (version >= 10) {
             Unknown_Locker secondTableLock(&secondLock);
-            success = GameScript_LoadMap_BGSGameScriptMenuEventHandler(&secondTable, &reader, handles, argument, storage, extra);
+            success = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, handles, argument, storage, extra);
         } else {
             Unknown_RefArray discarded;
             success = success && GameScript_LoadGameHelper_LoadListeners(handles, storage, &discarded, extra);
@@ -463,11 +463,11 @@ bool Unknown_Owner::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource* h
 
 // @f4 0x141337010
 namespace ns_GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -478,7 +478,7 @@ template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
 struct Table {
-    void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_4(const BSFixedString& a_name, void* const& a_object);
+    void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(const BSFixedString& a_name, void* const& a_object);
 };
 
 namespace GameScript {
@@ -500,7 +500,7 @@ void GameScript::MenuEventHandler::UnregisterForMenuOpenCloseEvent(const ObjectP
         MemoryContextScope context(0x12);
         BSAutoLock<BSSpinLock> guard(menuLock);
         void* object = const_cast<ObjectPtr*>(&apObject);
-        menuOpenCloseRegs.GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_4(arMenuName, object);
+        menuOpenCloseRegs.GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(arMenuName, object);
     }
 }
 }   // namespace ns_GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent
@@ -512,7 +512,7 @@ namespace ns_GameScript_MenuEventHandler_RegisterForLooksMenuEvent {
 // lock, with the thread's temporary heap selected for the allocation.
 
 // The thread's current temporary-heap id (a thread-local word).
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 namespace BSScript
 {
@@ -581,11 +581,11 @@ private:
 // previous heap id is put back when the scope ends.
 struct ScrapHeapScope
 {
-    explicit ScrapHeapScope(uint32_t aHeapID) : m_savedHeapID(etMemContextS_2)
+    explicit ScrapHeapScope(uint32_t aHeapID) : m_savedHeapID(etMemContextS)
     {
-        etMemContextS_2 = aHeapID;
+        etMemContextS = aHeapID;
     }
-    ~ScrapHeapScope() { etMemContextS_2 = m_savedHeapID; }
+    ~ScrapHeapScope() { etMemContextS = m_savedHeapID; }
 
     uint32_t m_savedHeapID;
 };
@@ -603,11 +603,11 @@ void GameScript::MenuEventHandler::RegisterForLooksMenuEvent(const BSTSmartPoint
 
 // @f4 0x141337420
 namespace ns_GameScript_MenuEventHandler_UnregisterForTutorialEvent {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 struct MemoryContextScope {
-    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS) { etMemContextS = a_context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -618,7 +618,7 @@ template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
 struct Table {
-    void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler(const BSFixedString& a_name, void* const& a_object);
+    void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(const BSFixedString& a_name, void* const& a_object);
 };
 
 namespace GameScript {
@@ -640,20 +640,20 @@ void GameScript::MenuEventHandler::UnregisterForTutorialEvent(const ObjectPtr& a
         MemoryContextScope context(0x12);
         BSAutoLock<BSSpinLock> guard(tutorialLock);
         void* object = const_cast<ObjectPtr*>(&apObject);
-        tutorialRegs.GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler(arEventName, object);
+        tutorialRegs.GameScript_GetFromMapCallAndClear_lambda_12aeae8b(arEventName, object);
     }
 }
 }   // namespace ns_GameScript_MenuEventHandler_UnregisterForTutorialEvent
 
 // @f4 0x141337600
-namespace ns_GameScript_MenuEventHandler_ProcessEvent_MenuOpenCloseEvent_BSTEventSource_MenuOpenCloseEvent {
+namespace ns_GameScript_MenuEventHandler_ProcessEvent_MenuOpenCloseEvent {
 // The thread's memory context.
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 
 // Files the allocations of its scope under one memory context.
 struct Unknown_ContextScope {
-    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~Unknown_ContextScope() { etMemContextS_2 = saved; }
+    explicit Unknown_ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~Unknown_ContextScope() { etMemContextS = saved; }
 
     uint32_t saved;
 };
@@ -768,10 +768,10 @@ BSEventNotifyControl MenuEventHandler::ProcessEvent(const MenuOpenCloseEvent& ar
 }
 
 }
-}   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_MenuOpenCloseEvent_BSTEventSource_MenuOpenCloseEvent
+}   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_MenuOpenCloseEvent
 
 // @f4 0x1413376c0
-namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent_BSTEventSource_LooksMenuEvent {
+namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent {
 // Visits every registered object under the owner's lock until the visitor asks to stop.
 
 class Unknown_Object;
@@ -865,7 +865,7 @@ class Unknown_Owner;
 // The visitor applied to each object.
 struct Unknown_Visitor
 {
-    int lambda_fa07bce2_operator_call(Unknown_Ref object);
+    int BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(Unknown_Ref object);
 
     Unknown_Owner* owner;
     Unknown_Arg* argument;
@@ -876,7 +876,7 @@ inline void VisitObjects(Unknown_Iterator first, Unknown_RefArray& objects, Unkn
 {
     Unknown_Ref* last = objects.end();
     for (; first != Unknown_Iterator(last); ++first) {
-        if (visitor.lambda_fa07bce2_operator_call(*first) != 1) {
+        if (visitor.BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(*first) != 1) {
             break;
         }
     }
@@ -891,13 +891,13 @@ public:
 class Unknown_Base1
 {
 public:
-    virtual int GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent_BSTEventSource_LooksMenuEvent(Unknown_Arg* argument) = 0;
+    virtual int GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument) = 0;
 };
 
 class Unknown_Owner : public Unknown_Base0, public Unknown_Base1
 {
 public:
-    int GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent_BSTEventSource_LooksMenuEvent(Unknown_Arg* argument);
+    int GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument);
 
     uint64_t unk10;
     uint64_t unk18;
@@ -913,14 +913,14 @@ public:
     Unknown_RefArray objects;
 };
 
-int Unknown_Owner::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent_BSTEventSource_LooksMenuEvent(Unknown_Arg* argument)
+int Unknown_Owner::GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent(Unknown_Arg* argument)
 {
     BSAutoLock guard(lock);
     Unknown_Visitor visitor = { this, argument };
     VisitObjects(Unknown_Iterator(objects.begin()), objects, visitor);
     return 0;
 }
-}   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent_BSTEventSource_LooksMenuEvent
+}   // namespace ns_GameScript_MenuEventHandler_ProcessEvent_LooksMenuEvent
 
 // @f4 0x141337860
 namespace ns_GameScript_MenuEventHandler_DumpEventInformationToLog {
@@ -1157,7 +1157,7 @@ void GameScript::MenuEventHandler::DumpEventInformationToLog(const char* apLineP
 }   // namespace ns_GameScript_MenuEventHandler_DumpEventInformationToLog
 
 // @f4 0x141337c20
-namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BSScript_IVirtualMachine_BSFixedString_BGSMessage {
+namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMessage {
 // Visits every entry of a hash table with a callback, then empties the table.
 
 // A reference-counted object; the class is not identified yet.
@@ -1172,8 +1172,8 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Files the thread's allocations under another memory context while it lives.
 struct ContextScope {
-    ContextScope(uint32_t value) : saved(etMemContextS_2) { etMemContextS_2 = value; }
-    ~ContextScope() { etMemContextS_2 = saved; }
+    ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
+    ~ContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -1183,7 +1183,7 @@ struct Entry {
     Entry* next;
 };
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(Entry* entry, Entry* key);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(Entry* entry, Entry* key);
 
 // Walks the used slots of the table.
 struct Iterator {
@@ -1227,7 +1227,7 @@ struct Visitor {
 };
 
 // Returns 1 to keep walking.
-int lambda_74e9058b_operator_call(Visitor* visitor, Entry* entry);
+int BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(Visitor* visitor, Entry* entry);
 
 class Unknown_Table {
 public:
@@ -1256,7 +1256,7 @@ void GameScript_Internal_EventRegistrationObjectList_HandleEvent(Unknown_Table* 
     Entry* last = table->end();
     int result = 1;
     for (; it.current != last && result == 1; ++it) {
-        result = lambda_74e9058b_operator_call(&visitor, it.current);
+        result = BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(&visitor, it.current);
     }
     Entry* entry = table->entries;
     if (entry) {
@@ -1264,7 +1264,7 @@ void GameScript_Internal_EventRegistrationObjectList_HandleEvent(Unknown_Table* 
         while (i) {
             --i;
             if (entry->next) {
-                BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(entry, entry);
+                BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(entry, entry);
                 Unknown_Object* held = entry->value;
                 entry->next = 0;
                 if (held && !BSScript_Object_DecRef(held)) {
@@ -1283,10 +1283,10 @@ void GameScript_Internal_EventRegistrationObjectList_HandleEvent(Unknown_Table* 
     table->free = table->capacity;
     table->lastFree = table->capacity;
 }
-}   // namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BSScript_IVirtualMachine_BSFixedString_BGSMessage
+}   // namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMessage
 
 // @f4 0x1413389f0
-namespace ns_lambda_dab78333_operator_call {
+namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call {
 // Writes the handle of each visited object to a storage stream while every earlier write succeeded.
 
 class Unknown_Object;
@@ -1383,22 +1383,22 @@ public:
 // The visitor: saves one object's handle and records whether the write succeeded.
 struct Unknown_Visitor
 {
-    int lambda_dab78333_operator_call(Unknown_Ref object);
+    int BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref object);
 
     bool* success;
     Unknown_Storage* storage;
     Unknown_HandleSource* handles;
 };
 
-int Unknown_Visitor::lambda_dab78333_operator_call(Unknown_Ref object)
+int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref object)
 {
     *success = *success && storage->WriteValue(handles->GetHandle(object.object)) == 0;
     return *success ? 1 : 0;
 }
-}   // namespace ns_lambda_dab78333_operator_call
+}   // namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call
 
 // @f4 0x14133a210
-namespace ns_GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler {
+namespace ns_GameScript_AddToMapAndCall_lambda_c69930f6 {
 namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -1411,7 +1411,7 @@ namespace BSCRC32
 }
 
 // The scatter tables' end-of-chain marker (pack data_names: deadbeef).
-extern char BSTScatterTableKernel_deadbeef_279;
+extern char BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: one volatile 32-bit count)
 class BSIntrusiveRefCounted
@@ -1550,7 +1550,7 @@ public:
 		void operator()(const Value&) {}
 	};
 
-	BSTScatterTableKernel() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((const Entry*)&BSTScatterTableKernel_deadbeef_279) {}
+	BSTScatterTableKernel() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((const Entry*)&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy) {}
 
 	template <class Functor>
 	bool SetAt(Entry* apEntries, unsigned int auiHash, const Key& akKey, const Value& akValue, Functor& arFunctor)
@@ -1686,7 +1686,7 @@ public:
 // BSTSet<BSTSmartPointer<BSScript::Object>> (BSTSetKeyValuePolicy): only SetAtImpl and KillTable are called
 struct ObjectSetTable
 {
-	ObjectSetTable() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_279), pEntries(0) {}
+	ObjectSetTable() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy), pEntries(0) {}
 
 	unsigned int uiPad08;
 	unsigned int uiCapacity;
@@ -1698,10 +1698,10 @@ struct ObjectSetTable
 };
 
 // BSTScatterTableBase<Object set>::SetAtImpl(const K&, const V&)
-bool BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_7(ObjectSetTable* apTable, const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(ObjectSetTable* apTable, const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
 // BSTScatterTableBase<Object set>::KillTable<void (const K&, const V&)> and its no-op callback
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(ObjectSetTable* apTable, void (*apfnDestroy)(const BSTSmartPointer<BSScript::Object>&, const BSTSmartPointer<BSScript::Object>&), bool abFree);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(ObjectSetTable* apTable, void (*apfnDestroy)(const BSTSmartPointer<BSScript::Object>&, const BSTSmartPointer<BSScript::Object>&), bool abFree);
 
 namespace GameScript
 {
@@ -1711,11 +1711,11 @@ namespace GameScript
 		{
 		public:
 			EventRegistrationObjectList() {}
-			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); }
+			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
 			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
-			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_7(&Registrations.kTable, apObject, apObject); }
+			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
 
 			struct
 			{
@@ -1739,7 +1739,7 @@ struct Lambda
 };
 
 // src: PC_PDB_2019 0x14133a210
-void GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler(EventMap_t& arMap, const BSFixedString& arKeyToAdd, const Lambda& aFunctor)
+void GameScript_AddToMapAndCall_lambda_c69930f6(EventMap_t& arMap, const BSFixedString& arKeyToAdd, const Lambda& aFunctor)
 {
 	BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList> pvalue;
 	if (!arMap.kTable.GetAt(arKeyToAdd, pvalue) || !pvalue)
@@ -1749,10 +1749,10 @@ void GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler(EventMap_t& arMap,
 	}
 	aFunctor(pvalue);
 }
-}   // namespace ns_GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler
+}   // namespace ns_GameScript_AddToMapAndCall_lambda_c69930f6
 
 // @f4 0x14133a400
-namespace ns_GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler_2 {
+namespace ns_GameScript_AddToMapAndCall_lambda_e1d84dfa {
 namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -1765,7 +1765,7 @@ namespace BSCRC32
 }
 
 // The scatter tables' end-of-chain marker (pack data_names: deadbeef).
-extern char BSTScatterTableKernel_deadbeef_279;
+extern char BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted: one volatile 32-bit count)
 class BSIntrusiveRefCounted
@@ -1904,7 +1904,7 @@ public:
 		void operator()(const Value&) {}
 	};
 
-	BSTScatterTableKernel() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((const Entry*)&BSTScatterTableKernel_deadbeef_279) {}
+	BSTScatterTableKernel() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel((const Entry*)&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy) {}
 
 	template <class Functor>
 	bool SetAt(Entry* apEntries, unsigned int auiHash, const Key& akKey, const Value& akValue, Functor& arFunctor)
@@ -2040,7 +2040,7 @@ public:
 // BSTSet<BSTSmartPointer<BSScript::Object>> (BSTSetKeyValuePolicy): only SetAtImpl and KillTable are called
 struct ObjectSetTable
 {
-	ObjectSetTable() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_279), pEntries(0) {}
+	ObjectSetTable() : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy), pEntries(0) {}
 
 	unsigned int uiPad08;
 	unsigned int uiCapacity;
@@ -2052,10 +2052,10 @@ struct ObjectSetTable
 };
 
 // BSTScatterTableBase<Object set>::SetAtImpl(const K&, const V&)
-bool BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_7(ObjectSetTable* apTable, const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(ObjectSetTable* apTable, const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
 // BSTScatterTableBase<Object set>::KillTable<void (const K&, const V&)> and its no-op callback
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(ObjectSetTable* apTable, void (*apfnDestroy)(const BSTSmartPointer<BSScript::Object>&, const BSTSmartPointer<BSScript::Object>&), bool abFree);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const BSTSmartPointer<BSScript::Object>& akKey, const BSTSmartPointer<BSScript::Object>& akValue);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(ObjectSetTable* apTable, void (*apfnDestroy)(const BSTSmartPointer<BSScript::Object>&, const BSTSmartPointer<BSScript::Object>&), bool abFree);
 
 namespace GameScript
 {
@@ -2065,11 +2065,11 @@ namespace GameScript
 		{
 		public:
 			EventRegistrationObjectList() {}
-			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); }
+			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
 			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
-			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BGSGameScriptCombatEventHandler_7(&Registrations.kTable, apObject, apObject); }
+			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
 
 			struct
 			{
@@ -2093,7 +2093,7 @@ struct Lambda
 };
 
 // src: PC_PDB_2019 0x14133a400
-void GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler_2(EventMap_t& arMap, const BSFixedString& arKeyToAdd, const Lambda& aFunctor)
+void GameScript_AddToMapAndCall_lambda_e1d84dfa(EventMap_t& arMap, const BSFixedString& arKeyToAdd, const Lambda& aFunctor)
 {
 	BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList> pvalue;
 	if (!arMap.kTable.GetAt(arKeyToAdd, pvalue) || !pvalue)
@@ -2103,10 +2103,10 @@ void GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler_2(EventMap_t& arMa
 	}
 	aFunctor(pvalue);
 }
-}   // namespace ns_GameScript_AddToMapAndCall_BGSGameScriptMenuEventHandler_2
+}   // namespace ns_GameScript_AddToMapAndCall_lambda_e1d84dfa
 
 // @f4 0x14133a700
-namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_d8beac9d {
+namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_EventRegistrationObjectList {
 // Game/Script/EventHandlers/BGSGameScriptMenuEventHandler.cpp
 
 namespace BSContainer
@@ -2462,10 +2462,10 @@ typedef BSTScatterTableTraits<BSFixedString, EventRegistrationObjectListPtr, BST
 // src: PC_PDB_2019 0x14133a700
 template void BSTScatterTableBase<RegistrationTableTraits>::ConditionalRemoveImpl<lambda_d8beac9d3c655f78b182d2a53c786ef5>(
     const lambda_d8beac9d3c655f78b182d2a53c786ef5& aFunctor);
-}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_lambda_d8beac9d
+}   // namespace ns_BSTScatterTableBase_ConditionalRemoveImpl_EventRegistrationObjectList
 
 // @f4 0x14133b490
-namespace ns_GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler {
+namespace ns_GameScript_GetFromMapCallAndClear_lambda_12aeae8b {
 struct RegistrationSet {
     uint32_t setState;
     uint32_t setCapacity;
@@ -2516,17 +2516,17 @@ struct Lambda {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& hash, uint64_t key, uint32_t seed);
 }
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(void* set, void* entries, uint32_t hash, const uint64_t* key, AlwaysMatchFunctor& match);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptMenuEventHandler(void* map, void* entries, uint32_t hash, const uint64_t* key, const AlwaysMatchFunctor& match);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* set, void (*handler)(), bool flag);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler();
+bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(void* set, void* entries, uint32_t hash, const uint64_t* key, AlwaysMatchFunctor& match);
+bool BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList(void* map, void* entries, uint32_t hash, const uint64_t* key, const AlwaysMatchFunctor& match);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* set, void (*handler)(), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
 
 struct ListRef {
     RegList* ptr;
     ListRef() : ptr(0) {}
     static void Release(RegList* ptr) {
         if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&ptr->objects, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&ptr->objects, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
@@ -2568,12 +2568,12 @@ static inline void RemoveObject(RegistrationSet& objects, const uint64_t& key, u
 {
     BSCRC32::GenerateCRC(hash, key, 0);
     AlwaysMatchFunctor match;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(&objects, objects.setEntries, hash, &key, match);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(&objects, objects.setEntries, hash, &key, match);
 }
 
 // GameScript::GetFromMapCallAndClear, specialized for the menu event handler lambda.
 // src: PC_PDB_2019 0x14133b490
-void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
+void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
 {
     RegMap* map = &owner->map;
     ListRef list;
@@ -2587,14 +2587,14 @@ void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler(Owner* owne
         if (empty) {
             BSCRC32::GenerateCRC(h[2], *arKeyToFind, 0);
             AlwaysMatchFunctor match;
-            BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptMenuEventHandler(map, map->entries, h[2], arKeyToFind, match);
+            BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList(map, map->entries, h[2], arKeyToFind, match);
         }
     }
 }
-}   // namespace ns_GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler
+}   // namespace ns_GameScript_GetFromMapCallAndClear_lambda_12aeae8b
 
 // @f4 0x14133b8a0
-namespace ns_GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_4 {
+namespace ns_GameScript_GetFromMapCallAndClear_lambda_d1eaaa89 {
 // twin propagate: copied from matched 0x14133b490 (byte-identical normalised body), references renamed positionally
 
 struct RegistrationSet {
@@ -2647,17 +2647,17 @@ struct Lambda {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& hash, uint64_t key, uint32_t seed);
 }
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(void* set, void* entries, uint32_t hash, const uint64_t* key, AlwaysMatchFunctor& match);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptMenuEventHandler(void* map, void* entries, uint32_t hash, const uint64_t* key, const AlwaysMatchFunctor& match);
-void BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(void* set, void (*handler)(), bool flag);
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler();
+bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(void* set, void* entries, uint32_t hash, const uint64_t* key, AlwaysMatchFunctor& match);
+bool BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList(void* map, void* entries, uint32_t hash, const uint64_t* key, const AlwaysMatchFunctor& match);
+void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* set, void (*handler)(), bool flag);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
 
 struct ListRef {
     RegList* ptr;
     ListRef() : ptr(0) {}
     static void Release(RegList* ptr) {
         if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->refCount)) == 0) {
-            BSTScatterTableBase_KillTable_BGSGameScriptCombatEventHandler(&ptr->objects, BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true);
+            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&ptr->objects, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
@@ -2699,12 +2699,12 @@ static inline void RemoveObject(RegistrationSet& objects, const uint64_t& key, u
 {
     BSCRC32::GenerateCRC(hash, key, 0);
     AlwaysMatchFunctor match;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptCombatEventHandler(&objects, objects.setEntries, hash, &key, match);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(&objects, objects.setEntries, hash, &key, match);
 }
 
 // GameScript::GetFromMapCallAndClear, specialized for the menu event handler lambda.
 // src: PC_PDB_2019 0x14133b490
-void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_4(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
+void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(Owner* owner, const uint64_t* arKeyToFind, const Lambda* aFunctor)
 {
     RegMap* map = &owner->map;
     ListRef list;
@@ -2718,14 +2718,14 @@ void GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_4(Owner* ow
         if (empty) {
             BSCRC32::GenerateCRC(h[2], *arKeyToFind, 0);
             AlwaysMatchFunctor match;
-            BSTScatterTableKernel_ConditionalRemoveAt_BGSGameScriptMenuEventHandler(map, map->entries, h[2], arKeyToFind, match);
+            BSTScatterTableKernel_ConditionalRemoveAt_EventRegistrationObjectList(map, map->entries, h[2], arKeyToFind, match);
         }
     }
 }
-}   // namespace ns_GameScript_GetFromMapCallAndClear_BGSGameScriptMenuEventHandler_4
+}   // namespace ns_GameScript_GetFromMapCallAndClear_lambda_d1eaaa89
 
 // @f4 0x14133bb40
-namespace ns_GameScript_LoadMap_BGSGameScriptMenuEventHandler {
+namespace ns_GameScript_LoadMap_EventRegistrationObjectList {
 void** AssignStringHandle(void** appHandle, const char* apString);
 
 class BSFixedStringCS {
@@ -2756,7 +2756,7 @@ public:
 };
 
 // the empty string literal "" the static below is built from (the terminator of another literal in the image)
-extern const char string_2[];
+extern const char str_empty[];
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 void atexit_BSFixedStringCS_QEmptyString_empty();
@@ -2767,7 +2767,7 @@ inline const BSFixedStringCS& EmptyStringCS()
 {
     if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {
         BSFixedStringCS_QEmptyString_local_static_guard |= 1;
-        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(string_2);
+        new (&BSFixedStringCS_QEmptyString_empty) BSFixedStringCS(str_empty);
         atexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
     return BSFixedStringCS_QEmptyString_empty;
@@ -2777,15 +2777,15 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
 
-extern __declspec(thread) int32_t etMemContextS_2;
+extern __declspec(thread) int32_t etMemContextS;
 
 struct MemoryContextScope {
     MemoryContextScope(int32_t aiContext)
     {
-        iPrevious = etMemContextS_2;
-        etMemContextS_2 = aiContext;
+        iPrevious = etMemContextS;
+        etMemContextS = aiContext;
     }
-    ~MemoryContextScope() { etMemContextS_2 = iPrevious; }
+    ~MemoryContextScope() { etMemContextS = iPrevious; }
 
     int32_t iPrevious;
 };
@@ -2915,7 +2915,7 @@ struct BSTScatterTableTraits {
     typedef BSTScatterTableEntry<K, V, Storage> entry_type;
 };
 
-extern const uint32_t BSTScatterTableKernel_deadbeef_279;
+extern const uint32_t BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy;
 
 template <class Traits>
 class BSTScatterTableKernel {
@@ -2925,7 +2925,7 @@ public:
     };
     typedef typename Traits::entry_type entry_type;
 
-    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_279)) {}
+    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy)) {}
 
     template <class Functor>
     bool SetAt(entry_type* apEntries, uint32_t auiHash, const typename Traits::key_type& arKey,
@@ -3040,12 +3040,12 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<ObjectPtr, ObjectPtr, BSTSetKe
     BSTScatterTableHeapAllocator<BSTScatterTableEntry<ObjectPtr, ObjectPtr, BSTSetKeyValuePolicy> >, 8> >
     ObjectSetTable;
 
-void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const ObjectPtr& arLeft, const ObjectPtr& arRight);
+void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const ObjectPtr& arLeft, const ObjectPtr& arRight);
 
 // Q14: stand-in for BSTSet<BSTSmartPointer<BSScript::Object>>
 class ObjectSet {
 public:
-    ~ObjectSet() { kTable.Clear(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler); }
+    ~ObjectSet() { kTable.Clear(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy); }
     bool QEmpty() const { return kTable.QEmpty(); }
 
     void* unk00;
@@ -3063,7 +3063,7 @@ struct LoadObjectFunctor {
     const BSScript::IVMSaveLoadInterface& rSaveLoadInterface;
 };
 
-bool GameScript_LoadSet_BGSGameScriptMenuEventHandler(ObjectSet& arSet, const LoadObjectFunctor& arLoadFunctor, const BSStorage& arStorage, bool& arDataValid);
+bool GameScript_LoadSet_lambda_fe3797e5(ObjectSet& arSet, const LoadObjectFunctor& arLoadFunctor, const BSStorage& arStorage, bool& arDataValid);
 
 namespace GameScript {
 namespace Internal {
@@ -3078,7 +3078,7 @@ public:
         const BSStorage& arStorage, bool& arDataValid)
     {
         MemoryContextScope context(0x12);
-        return GameScript_LoadSet_BGSGameScriptMenuEventHandler(kObjects, LoadObjectFunctor(arStorage, arSaveLoadInterface), arStorage, arDataValid);
+        return GameScript_LoadSet_lambda_fe3797e5(kObjects, LoadObjectFunctor(arStorage, arSaveLoadInterface), arStorage, arDataValid);
     }
 
     uint32_t uiRefCount;
@@ -3115,7 +3115,7 @@ struct LoadKeyFunctor {
 };
 
 // src: PC_PDB_2019 0x14133bb40
-bool GameScript_LoadMap_BGSGameScriptMenuEventHandler(ListMap& aMapToLoad, const LoadKeyFunctor& aLoadKeyFunctor, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
+bool GameScript_LoadMap_EventRegistrationObjectList(ListMap& aMapToLoad, const LoadKeyFunctor& aLoadKeyFunctor, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface,
     const BSScript::IHandleReaderWriter& aHandleReaderWriter, const BSStorage& aStorage, bool& arDataValid)
 {
     uint32_t uiCount = 0;
@@ -3136,10 +3136,10 @@ bool GameScript_LoadMap_BGSGameScriptMenuEventHandler(ListMap& aMapToLoad, const
     }
     return bResult;
 }
-}   // namespace ns_GameScript_LoadMap_BGSGameScriptMenuEventHandler
+}   // namespace ns_GameScript_LoadMap_EventRegistrationObjectList
 
 // @f4 0x14133c7c0
-namespace ns_GameScript_UnregisterForAllEvents_BGSGameScriptMenuEventHandler {
+namespace ns_GameScript_UnregisterForAllEvents_EventRegistrationObjectList {
 // src: PC_PDB_2019 (BSFixedString: the pooled string entry)
 class BSFixedString
 {
@@ -3240,13 +3240,13 @@ public:
     typedef typename Traits::ValueType Value;
     typedef typename Traits::EntryType Entry;
 
-    ~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler, true); }
+    ~BSTScatterTableBase() { KillTable(BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
 
     unsigned int QSize() const { return uiCapacity - uiFree; }
     void ConditionalRemoveImpl(lambda_d8beac9d3c655f78b182d2a53c786ef5& arFunctor);     // ConditionalRemoveImpl<lambda> (no map name)
 
 private:
-    static void BSTScatterTableKernel_NoOpFunctor_BGSGameScriptCombatEventHandler(const Key& akKey, const Value& akValue);     // destroys one entry (no map name)
+    static void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy(const Key& akKey, const Value& akValue);     // destroys one entry (no map name)
     template <class F>
     void KillTable(F& afnDestroy, bool abFree);
 
@@ -3394,4 +3394,4 @@ void UnregisterForAllEvents(const ObjectPtr& apObject, const BSFixedString& arMe
 template void UnregisterForAllEvents<Internal::EventRegistrationObjectList>(const ObjectPtr&, const BSFixedString&,
     BSTHashMap<BSFixedString, ListPtr, BSTDefaultScatterTable>&);
 }
-}   // namespace ns_GameScript_UnregisterForAllEvents_BGSGameScriptMenuEventHandler
+}   // namespace ns_GameScript_UnregisterForAllEvents_EventRegistrationObjectList

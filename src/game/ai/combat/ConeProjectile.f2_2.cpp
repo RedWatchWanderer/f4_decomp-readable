@@ -305,15 +305,15 @@ extern void hknpBSWorld_applyBodyAngularImpulse(hknpBSWorld *self, hknpBodyId bo
 extern float BSRandom_Float(float aMin, float aMax);
 extern void Projectile_CastSpell(Projectile *self, TESObjectREFR *apTargetRef, const NiPoint3 &arHitLocation, float afEffectiveness, float afAreaOverride);
 extern void *Projectile_GetImpactData_TESObjectREFR(Projectile *self, TESObjectREFR *apRef);
-extern BGSMaterialType *Projectile_GetMaterialAtImpact_Projectile(Projectile *self, TESObjectREFR *apTargetRef, const NiPoint3 &arHitLocation, const hknpCollisionResult &arResult, NiNode *apClosestBone, int aeDamagedLimb);
+extern BGSMaterialType *Projectile_GetMaterialAtImpact_hknpCollisionResult(Projectile *self, TESObjectREFR *apTargetRef, const NiPoint3 &arHitLocation, const hknpCollisionResult &arResult, NiNode *apClosestBone, int aeDamagedLimb);
 extern bool Projectile_HandleSpellCollision(Projectile *self, TESObjectREFR *apTargetRef, const NiPoint3 &arHitLocation, const NiPoint3 &arHitNormal, int aeCollisionLayer, unsigned int auiMaterial);
 extern void Projectile_ImpactCreation_ctor(Projectile::ImpactCreation *self, TESObjectREFR *apCollidee, const hknpCollisionResult &arResult, bool abRaycast);
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
-extern SettingT<GameSettingCollection> fConeProjectileForceBase_2;
-extern SettingT<GameSettingCollection> fConeProjectileForceMult_2;
-extern SettingT<GameSettingCollection> fConeProjectileForceMultLinear_2;
-extern SettingT<GameSettingCollection> fConeProjectileForceMultAngular_2;
+extern SettingT<GameSettingCollection> fConeProjectileForceBase;
+extern SettingT<GameSettingCollection> fConeProjectileForceMult;
+extern SettingT<GameSettingCollection> fConeProjectileForceMultLinear;
+extern SettingT<GameSettingCollection> fConeProjectileForceMultAngular;
 
 struct WorldLock {
     enum Mode { Read, Write, None };
@@ -392,16 +392,16 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
                     float fAngle = acosf(hitDirection.Dot(direction)) * DEG_TO_RAD_ConeProjectile;
                     if (fAngle < 90.0f)
                         fAngle = 90.0f;
-                    float fForce = ((90.0f - fAngle) * fConeProjectileForceMult_2.uValue.f + fConeProjectileForceBase_2.uValue.f) * Projectile_GetProjectileBase(this)->fForce;
+                    float fForce = ((90.0f - fAngle) * fConeProjectileForceMult.uValue.f + fConeProjectileForceBase.uValue.f) * Projectile_GetProjectileBase(this)->fForce;
                     const hknpMotion &motion = pWorld->spWorldNP->getMotion(body.m_motionId);
                     CFilter filter;
                     filter.value = hit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
                     float fMass = motion.getMass().getReal();
                     float fImpulse = TESHavokUtilities_ScaleGameplayImpulseForce(fForce, filter, fMass, true);
                     hkVector4f impulseHk;
-                    WorldToHavok(impulseHk, direction * fImpulse * fConeProjectileForceMultLinear_2.uValue.f);
+                    WorldToHavok(impulseHk, direction * fImpulse * fConeProjectileForceMultLinear.uValue.f);
                     hknpBSWorld_applyBodyLinearImpulse(pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId, impulseHk);
-                    WorldToHavok(impulseHk, NiPoint3(BSRandom_Float(-1.0f, 1.0f), BSRandom_Float(-1.0f, 1.0f), BSRandom_Float(-1.0f, 1.0f)) * fImpulse * fConeProjectileForceMultAngular_2.uValue.f);
+                    WorldToHavok(impulseHk, NiPoint3(BSRandom_Float(-1.0f, 1.0f), BSRandom_Float(-1.0f, 1.0f), BSRandom_Float(-1.0f, 1.0f)) * fImpulse * fConeProjectileForceMultAngular.uValue.f);
                     hknpBSWorld_applyBodyAngularImpulse(pWorld->spWorldNP, hit.m_hitBodyInfo.m_bodyId, impulseHk);
                 }
             }
@@ -416,7 +416,7 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
             Actor *pActor = pActorRef->AsActor();
             if (uiImpact != 0xffffffff && pActor && ConeProjectile_CheckLOS(this, pActorRef, pWorld, hitPos)) {
                 Impacts[uiImpact].bSpellCast = true;
-                BGSMaterialType *pMaterial = Projectile_GetMaterialAtImpact_Projectile(this, pActor, hitPos, arCollector.getHits()[i], 0, -1);
+                BGSMaterialType *pMaterial = Projectile_GetMaterialAtImpact_hknpCollisionResult(this, pActor, hitPos, arCollector.getHits()[i], 0, -1);
                 Projectile_HandleSpellCollision(this, pActor, hitPos, normal, eLayer, pMaterial ? pMaterial->materialID : 0);
             }
         }

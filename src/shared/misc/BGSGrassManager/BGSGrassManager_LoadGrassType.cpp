@@ -17,14 +17,14 @@
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 // the thread's memory context id
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 
 // Q14: stand-in for the scoped memory context the grass loader runs in
 class ScrapMemoryContext
 {
 public:
-    explicit ScrapMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
-    ~ScrapMemoryContext() throw() { etMemContextS_2 = uiOldContext; }
+    explicit ScrapMemoryContext(unsigned int auiContext) : uiOldContext(etMemContextS) { etMemContextS = auiContext; }
+    ~ScrapMemoryContext() throw() { etMemContextS = uiOldContext; }
 
     unsigned int uiOldContext;
 };
@@ -196,7 +196,7 @@ public:
     void* pExtra;              // 0x20
 };
 
-void NiObjectNET_SetName_NiObjectNET(NiObjectNET* apObject, const BSFixedString& arName);
+void NiObjectNET_SetName(NiObjectNET* apObject, const BSFixedString& arName);
 
 class NiAVObject : public NiObjectNET
 {
@@ -418,21 +418,21 @@ struct BSTScatterTableBaseData
     void* pTable;              // 0x20
 };
 
-extern const unsigned int BSTScatterTableKernel_deadbeef_38;
-extern const unsigned int BSTScatterTableKernel_deadbeef_39;
-void BSTScatterTableBase_dtor_BGSGrassManager(BSTScatterTableBaseData* apTable) throw();
-void BSTScatterTableBase_dtor_BGSGrassManager_2(BSTScatterTableBaseData* apTable) throw();
+extern const unsigned int BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+extern const unsigned int BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTableBaseData* apTable) throw();
+void BSTScatterTableBase_dtor_NiObject_bool_256(BSTScatterTableBaseData* apTable) throw();
 
 struct NiCloneMapTable : public BSTScatterTableBaseData
 {
-    NiCloneMapTable() : BSTScatterTableBaseData(&BSTScatterTableKernel_deadbeef_38) {}
-    ~NiCloneMapTable() throw() { BSTScatterTableBase_dtor_BGSGrassManager(this); }
+    NiCloneMapTable() : BSTScatterTableBaseData(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256) {}
+    ~NiCloneMapTable() throw() { BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(this); }
 };
 
 struct NiProcessMapTable : public BSTScatterTableBaseData
 {
-    NiProcessMapTable() : BSTScatterTableBaseData(&BSTScatterTableKernel_deadbeef_39) {}
-    ~NiProcessMapTable() throw() { BSTScatterTableBase_dtor_BGSGrassManager_2(this); }
+    NiProcessMapTable() : BSTScatterTableBaseData(&BSTScatterTableKernel_deadbeef_NiObject_bool_256) {}
+    ~NiProcessMapTable() throw() { BSTScatterTableBase_dtor_NiObject_bool_256(this); }
 };
 
 template <class TTable>
@@ -484,15 +484,15 @@ namespace BSResource
     };
 }
 
-void BSResource_EntryQueue_Push_BGSDeferredPathHelper(BSResource::ModelEntryQueue* apQueue, BSResource::ModelEntry* apEntry) throw();
-extern BSResource::ModelEntryDB* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_EntryQueue_Push_NiNode(BSResource::ModelEntryQueue* apQueue, BSResource::ModelEntry* apEntry) throw();
+extern BSResource::ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 inline void BSResource::ModelEntryDB::Release(ModelEntry*& arpEntry) throw()
 {
     if (EntryDBBaseUtil::ReleaseEntryAction(arpEntry))
     {
         unsigned int uiSum = uiReleaseQueue + 511U;
-        BSResource_EntryQueue_Push_BGSDeferredPathHelper(&kReleaseQueues[static_cast<size_t>(uiSum) & 511U], arpEntry);
+        BSResource_EntryQueue_Push_NiNode(&kReleaseQueues[static_cast<size_t>(uiSum) & 511U], arpEntry);
     }
 }
 
@@ -503,7 +503,7 @@ public:
     ~ModelHandle() throw()
     {
         if (pEntry)
-            BSTSingletonSDMBase_pinstanceS_4->Release(pEntry);
+            BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(pEntry);
     }
     void Move(ModelHandle& arHandle) throw()
     {
@@ -513,7 +513,7 @@ public:
             pEntry = arHandle.pEntry;
             arHandle.pEntry = 0;
             if (pOld)
-                BSTSingletonSDMBase_pinstanceS_4->Release(pOld);
+                BSTSingletonSDMBase_pinstanceS_BSModelDB->Release(pOld);
         }
     }
     static bool IsLoaded(BSResource::ModelEntry* apEntry)
@@ -535,7 +535,7 @@ public:
 
 BSResource::ErrorCode BGSGrassManagerDemandGrassModel(const BSResource::ID& arID, ModelHandle& arHandle);
 extern unsigned int CellGrassDir_uiDir;
-extern "C" const char string_52[];
+extern "C" const char str_meshes[];
 
 struct GrassType
 {
@@ -560,8 +560,8 @@ struct NoOpPreviousValueFunctor
 
 struct GrassTypeTable;
 struct NoOpPreviousValueFunctor;
-bool BSTScatterTableKernel_SetAt_BGSGrassManager(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey, GrassType* const& arValue, NoOpPreviousValueFunctor& arFunctor);
-void BSTScatterTableBase_Rehash_BGSGrassManager(GrassTypeTable* apTable);
+bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey, GrassType* const& arValue, NoOpPreviousValueFunctor& arFunctor);
+void BSTScatterTableBase_Rehash_GrassType(GrassTypeTable* apTable);
 
 struct GrassTypeTable
 {
@@ -609,16 +609,16 @@ struct GrassTypeTable
     {
         unsigned int uiHash = CalculateHash(auiKey);
         NoOpPreviousValueFunctor kFunctor;
-        while (!BSTScatterTableKernel_SetAt_BGSGrassManager(this, pTable, uiHash, auiKey, arValue, kFunctor))
-            BSTScatterTableBase_Rehash_BGSGrassManager(this);
+        while (!BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(this, pTable, uiHash, auiKey, arValue, kFunctor))
+            BSTScatterTableBase_Rehash_GrassType(this);
     }
 };
 
-GrassTypeEntry* BSTScatterTableKernel_GetNewEntry_BGSGrassManager(GrassTypeTable* apTable, GrassTypeEntry* apEntries);
+GrassTypeEntry* BSTScatterTableKernel_GetNewEntry_GrassType(GrassTypeTable* apTable, GrassTypeEntry* apEntries);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* apDest, size_t auiDestSize, const void* apSrc, size_t auiCount);
 
 // @f4-second-body 0x140194400
-bool BSTScatterTableKernel_SetAt_BGSGrassManager(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey, GrassType* const& arValue, NoOpPreviousValueFunctor& arFunctor)
+bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(GrassTypeTable* apTable, GrassTypeEntry* apEntries, unsigned int auiHash, const unsigned __int64& arKey, GrassType* const& arValue, NoOpPreviousValueFunctor& arFunctor)
 {
     if (apEntries)
     {
@@ -644,7 +644,7 @@ bool BSTScatterTableKernel_SetAt_BGSGrassManager(GrassTypeTable* apTable, GrassT
             pIter = pIter->pNext;
         } while (pIter != apTable->pSentinel);
 
-        GrassTypeEntry* pFree = BSTScatterTableKernel_GetNewEntry_BGSGrassManager(apTable, apEntries);
+        GrassTypeEntry* pFree = BSTScatterTableKernel_GetNewEntry_GrassType(apTable, apEntries);
         if (!pFree)
             return false;
 
@@ -739,7 +739,7 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
     auiKey = cellGrassID;
 
     struct NameCtx { char acBuffer[260]; const char* pName; } nameCtx;
-    nameCtx.pName = BSResource::PrepareName(nameCtx.acBuffer, 260, apParam->pcGeomFilename, string_52);
+    nameCtx.pName = BSResource::PrepareName(nameCtx.acBuffer, 260, apParam->pcGeomFilename, str_meshes);
     BSFixedString grassName(nameCtx.pName);
     aGrassName = grassName;
 
@@ -789,7 +789,7 @@ BSInstanceTriShape* BGSGrassManager::LoadGrassType(GrassParam* apParam, int aiGr
                     spShape = pInstance;
                     static_cast<BSMultiStreamInstanceTriShape*>(static_cast<BSTriShape*>(spShape))->fGrassRadius = fGrassRadius;
                     BSGrassShaderProperty* pShader = new BSGrassShaderProperty;
-                    NiObjectNET_SetName_NiObjectNET(pShader, pSourceShader->m_kName);
+                    NiObjectNET_SetName(pShader, pSourceShader->m_kName);
                     pShader->pMaterial->SetTexture(pSourceShader->pMaterial->spTexture);
                     pShader->SetClampMode(pSourceShader->pMaterial->uiClampMode);
                     pShader->SetMaterial(pSourceShader->pMaterial, false);

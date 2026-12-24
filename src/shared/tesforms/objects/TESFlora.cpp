@@ -6,7 +6,7 @@
 #include <new>
 
 // @f4 0x1403134f0
-namespace ns_lambda_3763db3e_ctor_TESFlora {
+namespace ns_TESFlora_lambda_3763db3e_ctor {
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
     void* first;
@@ -14,16 +14,16 @@ struct PairB220 {
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* lambda_3763db3e_ctor_TESFlora(PairB220* self, void* first, void* second)
+PairB220* TESFlora_lambda_3763db3e_ctor(PairB220* self, void* first, void* second)
 {
     self->first = first;
     self->second = second;
     return self;
 }
-}   // namespace ns_lambda_3763db3e_ctor_TESFlora
+}   // namespace ns_TESFlora_lambda_3763db3e_ctor
 
 // @f4 0x140313510
-namespace ns_lambda_3763db3e_operator_call_TESFlora {
+namespace ns_TESFlora_lambda_3763db3e_operator_call {
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct HolderStub
@@ -33,10 +33,10 @@ struct HolderStub
 
     // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
     // entry into the slot when the two picks agree.
-    bool lambda_3763db3e_operator_call_TESFlora(void **item);
+    bool TESFlora_lambda_3763db3e_operator_call(void **item);
 };
 
-bool HolderStub::lambda_3763db3e_operator_call_TESFlora(void **item)
+bool HolderStub::TESFlora_lambda_3763db3e_operator_call(void **item)
 {
     void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
     void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
@@ -46,36 +46,36 @@ bool HolderStub::lambda_3763db3e_operator_call_TESFlora(void **item)
 
     return *this->slot == 0;
 }
-}   // namespace ns_lambda_3763db3e_operator_call_TESFlora
+}   // namespace ns_TESFlora_lambda_3763db3e_operator_call
 
 // @f4 0x140313550
-namespace ns_lambda_3917b636_ctor_TESFlora {
+namespace ns_TESFlora_lambda_3917b636_ctor {
 // Copies the tracked counter into this cell and returns the cell.
-unsigned int* lambda_3917b636_ctor_TESFlora(unsigned int* self, const unsigned int* source)
+unsigned int* TESFlora_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
 {
     *self = *source;
     return self;
 }
-}   // namespace ns_lambda_3917b636_ctor_TESFlora
+}   // namespace ns_TESFlora_lambda_3917b636_ctor
 
 // @f4 0x140313560
-namespace ns_lambda_3917b636_operator_call_TESFlora {
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+namespace ns_TESFlora_lambda_3917b636_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_3917b636_operator_call_TESFlora(const uint32_t& key, void* const& item)
+bool TESFlora_lambda_3917b636_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_NiNode(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_TESFlora
+}   // namespace ns_TESFlora_lambda_3917b636_operator_call
 
 // @f4 0x1403135b0
-namespace ns_lambda_4b841932_operator_call_TESFlora {
+namespace ns_TESFlora_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -83,23 +83,23 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_TESFlora(void* context, ManagedObject* const& object)
+bool TESFlora_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_TESFlora
+}   // namespace ns_TESFlora_lambda_4b841932_operator_call
 
 // @f4 0x140313600
 namespace ns_TESFlora_ctor {
@@ -108,34 +108,34 @@ uint64_t TESProduceForm_ctor(uint64_t);
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESObjectACTI_InitializeData(uint64_t);
 
+extern unsigned char TESFlora_vftable_TESBoundAnimObject[];
+extern unsigned char TESFlora_vftable_TESFullName[];
+extern unsigned char TESFlora_vftable_BGSModelMaterialSwap[];
+extern unsigned char TESFlora_vftable_BGSDestructibleObjectForm[];
+extern unsigned char TESFlora_vftable_BGSOpenCloseForm[];
+extern unsigned char TESFlora_vftable_BaseFormComponent[];
+extern unsigned char TESFlora_vftable_IKeywordFormBase[];
+extern unsigned char TESFlora_vftable_BGSPropertySheet[];
+extern unsigned char TESFlora_vftable_BGSForcedLocRefType[];
+extern unsigned char TESFlora_vftable_BGSNativeTerminalForm[];
 extern unsigned char TESFlora_vftable[];
-extern unsigned char TESFlora_vftable_2[];
-extern unsigned char TESFlora_vftable_3[];
-extern unsigned char TESFlora_vftable_4[];
-extern unsigned char TESFlora_vftable_5[];
-extern unsigned char TESFlora_vftable_6[];
-extern unsigned char TESFlora_vftable_7[];
-extern unsigned char TESFlora_vftable_8[];
-extern unsigned char TESFlora_vftable_9[];
-extern unsigned char TESFlora_vftable_10[];
-extern unsigned char TESFlora_vftable_11[];
 
 uint64_t TESFlora_ctor(uint64_t arg1)
 {
     TESObjectACTI_ctor();
     TESProduceForm_ctor(arg1 + 0x148);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESFlora_vftable);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFlora_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESBoundAnimObject);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESFlora_vftable_TESFullName);
     *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x29;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESFlora_vftable_3);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_4);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_5);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_6);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_7);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x100) = reinterpret_cast<uintptr_t>(TESFlora_vftable_9);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(TESFlora_vftable_10);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(TESFlora_vftable_11);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSModelMaterialSwap);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSDestructibleObjectForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSOpenCloseForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BaseFormComponent);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(TESFlora_vftable_IKeywordFormBase);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSPropertySheet);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x100) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSForcedLocRefType);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(TESFlora_vftable_BGSNativeTerminalForm);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(TESFlora_vftable);
     TESForm_SetInitialized(arg1, 1);
     TESObjectACTI_InitializeData(arg1);
     return arg1;
@@ -146,17 +146,17 @@ uint64_t TESFlora_ctor(uint64_t arg1)
 namespace ns_TESFlora_dtor {
 // Reference: FNV teskey.cpp lifecycle ordering; own target RTTI, vtables and disassembly determine this layout.
 // TESFlora is an explicit ABI storage view, not a complete polymorphic header. Vtable addresses are named external data bindings.
+extern const unsigned char TESFlora_vftable_TESBoundAnimObject[];
+extern const unsigned char TESFlora_vftable_TESFullName[];
+extern const unsigned char TESFlora_vftable_BGSModelMaterialSwap[];
+extern const unsigned char TESFlora_vftable_BGSDestructibleObjectForm[];
+extern const unsigned char TESFlora_vftable_BGSOpenCloseForm[];
+extern const unsigned char TESFlora_vftable_BaseFormComponent[];
+extern const unsigned char TESFlora_vftable_IKeywordFormBase[];
+extern const unsigned char TESFlora_vftable_BGSPropertySheet[];
+extern const unsigned char TESFlora_vftable_BGSForcedLocRefType[];
+extern const unsigned char TESFlora_vftable_BGSNativeTerminalForm[];
 extern const unsigned char TESFlora_vftable[];
-extern const unsigned char TESFlora_vftable_2[];
-extern const unsigned char TESFlora_vftable_3[];
-extern const unsigned char TESFlora_vftable_4[];
-extern const unsigned char TESFlora_vftable_5[];
-extern const unsigned char TESFlora_vftable_6[];
-extern const unsigned char TESFlora_vftable_7[];
-extern const unsigned char TESFlora_vftable_8[];
-extern const unsigned char TESFlora_vftable_9[];
-extern const unsigned char TESFlora_vftable_10[];
-extern const unsigned char TESFlora_vftable_11[];
 extern const unsigned char BaseFormComponent_vftable[];
 struct TESFlora;void TESObjectACTI_dtor(TESFlora*);
 struct TESFlora {
@@ -204,17 +204,17 @@ unsigned __int64 field140;
 const void* vtable148;
 void TESObjectACTI_ClearData();~TESFlora();};
 TESFlora::~TESFlora(){
-vtable0=TESFlora_vftable;
-vtable68=TESFlora_vftable_2;
-vtable78=TESFlora_vftable_3;
-vtableb8=TESFlora_vftable_4;
-vtablec8=TESFlora_vftable_5;
-vtabled0=TESFlora_vftable_6;
-vtabled8=TESFlora_vftable_7;
-vtablef0=TESFlora_vftable_8;
-vtable100=TESFlora_vftable_9;
-vtable110=TESFlora_vftable_10;
-vtable148=TESFlora_vftable_11;
+vtable0=TESFlora_vftable_TESBoundAnimObject;
+vtable68=TESFlora_vftable_TESFullName;
+vtable78=TESFlora_vftable_BGSModelMaterialSwap;
+vtableb8=TESFlora_vftable_BGSDestructibleObjectForm;
+vtablec8=TESFlora_vftable_BGSOpenCloseForm;
+vtabled0=TESFlora_vftable_BaseFormComponent;
+vtabled8=TESFlora_vftable_IKeywordFormBase;
+vtablef0=TESFlora_vftable_BGSPropertySheet;
+vtable100=TESFlora_vftable_BGSForcedLocRefType;
+vtable110=TESFlora_vftable_BGSNativeTerminalForm;
+vtable148=TESFlora_vftable;
 TESObjectACTI_ClearData();vtable148=BaseFormComponent_vftable;TESObjectACTI_dtor(this);}
 }   // namespace ns_TESFlora_dtor
 
@@ -277,7 +277,7 @@ void TESForm_LoadForm(TESFlora* flora, PluginFile* file);
 void TESForm_SetInitialized(TESFlora* flora, bool enabled);
 uint32_t TESFile_GetTESChunk(PluginFile* file);
 bool TESFile_NextChunk(PluginFile* file);
-void TESFile_GetChunkData_void_u_int(PluginFile* file, void* data, uint32_t size);
+void TESFile_GetChunkData_uint(PluginFile* file, void* data, uint32_t size);
 void TESObjectACTI_LoadActivatorData(TESFlora* flora, PluginFile* file);
 
 enum FloraChunk
@@ -290,7 +290,7 @@ enum FloraChunk
 inline uintptr_t ReadFormId(PluginFile* file)
 {
     uint32_t formId = 0;
-    TESFile_GetChunkData_void_u_int(file, &formId, sizeof(formId));
+    TESFile_GetChunkData_uint(file, &formId, sizeof(formId));
     return formId;
 }
 
@@ -314,7 +314,7 @@ bool TESFlora::Load(PluginFile* file)
             break;
         case HarvestChances:
             uint32_t chances;
-            TESFile_GetChunkData_void_u_int(file, &chances, sizeof(chances));
+            TESFile_GetChunkData_uint(file, &chances, sizeof(chances));
             harvestChances = chances;
             break;
         }
@@ -400,7 +400,7 @@ struct TESFlora
 
 extern const char* sHarvest_uValue_str;
 extern const char* sSteal_uValue_str;
-extern const char string_145[];
+extern const char str_s_s_2[];
 
 bool TESObjectREFR_IsCrimeToActivate(ObjectReference* reference);
 const char* TESObjectREFR_GetDisplayFullName(ObjectReference* reference);
@@ -413,13 +413,13 @@ bool TESFlora::GetActivateText(ObjectReference* reference, BSString& text)
     {
         if (TESObjectREFR_IsCrimeToActivate(reference))
         {
-            FormatBSString(&text, string_145, TESObjectREFR_GetDisplayFullName(reference), sSteal_uValue_str);
+            FormatBSString(&text, str_s_s_2, TESObjectREFR_GetDisplayFullName(reference), sSteal_uValue_str);
             return true;
         }
         if (TESObjectACTI_GetActivateText(this, reference, text) && text.length != 0)
             return true;
         const char* verb = TESObjectREFR_IsCrimeToActivate(reference) ? sSteal_uValue_str : sHarvest_uValue_str;
-        FormatBSString(&text, string_145, TESObjectREFR_GetDisplayFullName(reference), verb);
+        FormatBSString(&text, str_s_s_2, TESObjectREFR_GetDisplayFullName(reference), verb);
         return true;
     }
     return false;
@@ -437,7 +437,7 @@ struct Source
 extern float real_40000000;
 extern void* pPlayer_2;
 
-void AIProcess_ProcessGreet_AIProcess_High(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
+void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
 uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled, uint32_t mode, float value)
 {
@@ -445,7 +445,7 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
     {
         if (value > real_40000000)
         {
-            AIProcess_ProcessGreet_AIProcess_High(source->unknown300, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->unknown300, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
             return 3;
         }
     }
@@ -454,30 +454,30 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
 }   // namespace ns_TESFlora_CalculateDoFavor
 
 // @f4 0x140313a60
-namespace ns_lambda_69724dd4_operator_call {
+namespace ns_TESFlora_lambda_69724dd4_operator_call {
 struct Target;
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_69724dd4_operator_call(Target** slot)
+int TESFlora_lambda_69724dd4_operator_call(Target** slot)
 {
     BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_69724dd4_operator_call
+}   // namespace ns_TESFlora_lambda_69724dd4_operator_call
 
 // @f4 0x140313a90
-namespace ns_lambda_e5be1ad4_operator_call {
+namespace ns_TESFlora_lambda_e5be1ad4_operator_call {
 struct Target;
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
 
 // Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_e5be1ad4_operator_call(Target** slot)
+int TESFlora_lambda_e5be1ad4_operator_call(Target** slot)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
     return 1;
 }
-}   // namespace ns_lambda_e5be1ad4_operator_call
+}   // namespace ns_TESFlora_lambda_e5be1ad4_operator_call
 
 // @f4 0x140313ab0
 namespace ns_GetComponentsFLOR {
@@ -508,64 +508,64 @@ void* GetComponentsFLOR(Object* apArg1, int apArg2)
 }   // namespace ns_GetComponentsFLOR
 
 // @f4 0x140313af0
-namespace ns_lambda_7e22c62b_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESFlora_lambda_7e22c62b_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_7e22c62b_operator_call(const uint32_t& key, void* const& item)
+bool TESFlora_lambda_7e22c62b_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_7e22c62b_operator_call
+}   // namespace ns_TESFlora_lambda_7e22c62b_operator_call
 
 // @f4 0x140313b70
-namespace ns_lambda_f90c4816_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS;
+namespace ns_TESFlora_lambda_f90c4816_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* list, void* item, uint32_t key);
 
 // Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_f90c4816_operator_call(const uint32_t& key, void* const& item)
+bool TESFlora_lambda_f90c4816_operator_call(const uint32_t& key, void* const& item)
 {
     if (item) {
-        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+        BSResource_Streamer_RescheduleEntry_BSAnimationDBData(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x200, item, key);
     }
     return false;
 }
-}   // namespace ns_lambda_f90c4816_operator_call
+}   // namespace ns_TESFlora_lambda_f90c4816_operator_call
 
 // @f4 0x140313c00
-namespace ns_lambda_2c39b7c3_operator_call {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_TESFlora_lambda_2c39b7c3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
 
-bool lambda_2c39b7c3_operator_call(void*, void* entry)
+bool TESFlora_lambda_2c39b7c3_operator_call(void*, void* entry)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, entry);
     return true;
 }
-}   // namespace ns_lambda_2c39b7c3_operator_call
+}   // namespace ns_TESFlora_lambda_2c39b7c3_operator_call
 
 // @f4 0x140313c20
-namespace ns_lambda_2c39b7c3_helper_func_cdecl {
+namespace ns_TESFlora_lambda_2c39b7c3_helper_func_cdecl {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_2c39b7c3_helper_func_cdecl(void** handle)
+bool TESFlora_lambda_2c39b7c3_helper_func_cdecl(void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_2c39b7c3_helper_func_cdecl
+}   // namespace ns_TESFlora_lambda_2c39b7c3_helper_func_cdecl
 
 // @f4 0x140313c70
-namespace ns_lambda_1f134bb2_operator_call {
+namespace ns_TESFlora_lambda_1f134bb2_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -573,26 +573,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1f134bb2_operator_call(void* context, ManagedObject* const& object)
+bool TESFlora_lambda_1f134bb2_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1f134bb2_operator_call
+}   // namespace ns_TESFlora_lambda_1f134bb2_operator_call
 
 // @f4 0x140313cc0
-namespace ns_lambda_1f134bb2_helper_func_cdecl {
+namespace ns_TESFlora_lambda_1f134bb2_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -600,26 +600,26 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_1f134bb2_helper_func_cdecl(ManagedObject* const& object)
+bool TESFlora_lambda_1f134bb2_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_1f134bb2_helper_func_cdecl
+}   // namespace ns_TESFlora_lambda_1f134bb2_helper_func_cdecl
 
 // @f4 0x140313d60
-namespace ns_lambda_209c9c3b_operator_call {
+namespace ns_TESFlora_lambda_209c9c3b_operator_call {
 class TESForm;
 class FormEntryArray;
 
@@ -644,22 +644,22 @@ int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry
     }
     return 1;
 }
-}   // namespace ns_lambda_209c9c3b_operator_call
+}   // namespace ns_TESFlora_lambda_209c9c3b_operator_call
 
 // @f4 0x140313da0
-namespace ns_lambda_2f03bcbb_operator_call {
+namespace ns_TESFlora_lambda_2f03bcbb_operator_call {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
 
-int lambda_2f03bcbb_operator_call(void* apArg1)
+int TESFlora_lambda_2f03bcbb_operator_call(void* apArg1)
 {
     apArg1 = *(void**)*(void**)(apArg1);
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
     return 1;
 }
-}   // namespace ns_lambda_2f03bcbb_operator_call
+}   // namespace ns_TESFlora_lambda_2f03bcbb_operator_call
 
 // @f4 0x140313de0
-namespace ns_lambda_8bacbaaf_operator_call {
+namespace ns_TESFlora_lambda_8bacbaaf_operator_call {
 // The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
 struct Form {
     char unknown000[0x1a];
@@ -677,13 +677,13 @@ struct TypeMatcher {
 void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
 
 // Passes the form to the target when it has the wanted type; always continues.
-int lambda_8bacbaaf_operator_call(TypeMatcher* matcher, Form** slot)
+int TESFlora_lambda_8bacbaaf_operator_call(TypeMatcher* matcher, Form** slot)
 {
     if ((*slot)->formType == *matcher->type)
         BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
     return 1;
 }
-}   // namespace ns_lambda_8bacbaaf_operator_call
+}   // namespace ns_TESFlora_lambda_8bacbaaf_operator_call
 
 // @f4 0x140313e10
 namespace ns_ConcreteFormFactory_TESFlora_41_ctor {
@@ -1011,11 +1011,11 @@ void init_DEG_1_TESFlora()
 // @f4 0x1429c34f0
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora {
 extern unsigned char EmptyIdentifierSC_TESFlora[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESFlora, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_TESFlora, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESFlora
 

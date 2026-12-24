@@ -7,10 +7,10 @@ class BSInputDevice { public: virtual void Poll(float) = 0; };
 class BSGamepadDevice : public BSInputDevice {};
 class ThumbstickDirectionHandler { char state[28]; };
 class BSInputEventQueue;
-extern void BSInputDevice_CreateButtonEvent_int_float_bool_bool(BSInputDevice *self, int aiButtonID, float afDelta, bool abPrevPressed, bool abCurrPressed);
+extern void BSInputDevice_CreateButtonEvent_bool(BSInputDevice *self, int aiButtonID, float afDelta, bool abPrevPressed, bool abCurrPressed);
 extern float BSGamepadDevice_NormalizeTriggerValue(BSGamepadDevice const *self, int aiValue, float afDeadZoneThreshold);
 extern void BSGamepadDevice_ProcessThumbstickValue(BSGamepadDevice *self, int aiXHardware, int aiYHardware, float afMinDeadzone, float afMaxDeadzone, float & arfXOut, float & arfYOut);
-extern void BSInputDevice_CreateButtonEvent_int_float_float_float(BSInputDevice *self, int aiButtonID, float afDelta, float afPrevValue, float afCurrValue);
+extern void BSInputDevice_CreateButtonEvent(BSInputDevice *self, int aiButtonID, float afDelta, float afPrevValue, float afCurrValue);
 extern void ThumbstickDirectionHandler_HandleThumbstickEvent(ThumbstickDirectionHandler *self, float afPollDelta, float afX, float afY, void * arPrevDir, void * arCurrDir);
 extern void BSInputEventQueue_AddThumbstickEvent(BSInputEventQueue *self, int aDeviceID, int aeID, float afXValue, float afYValue, int aePrevDir, int aeCurrDir);
 struct PadState {
@@ -21,12 +21,12 @@ struct PadState {
     char deviceData[43];
     float leftTrigger, rightTrigger, leftX, leftY, rightX, rightY;
 };
-extern int scePadReadState_2(int, PadState*);
+extern int scePadReadState(int, PadState*);
 extern void scePadClose(int);
 extern bool bGamepadEnable_G_uValue_str;
 extern int buttonMapA[14];
 extern float fTriggerDeadzone_G_uValue_str, fLThumbDeadzone_G_uValue_str, fLThumbDeadzoneMax_G_uValue_str, fRThumbDeadzone_G_uValue_str, fRThumbDeadzoneMax_G_uValue_str;
-extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_120;
+extern BSInputEventQueue *BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 struct Delegate;
 struct DelegateMethods {
     void (*deviceFunctions[14])();
@@ -49,11 +49,11 @@ public:
 // src: PC_PDB_2019 0x141b33890
 void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
     memcpy_s(&PrevState, sizeof(PrevState), &CurrState, sizeof(CurrState));
-    if (id <= 0 || !bGamepadEnable_G_uValue_str || scePadReadState_2(id, &CurrState)) return;
+    if (id <= 0 || !bGamepadEnable_G_uValue_str || scePadReadState(id, &CurrState)) return;
     connected = CurrState.connected;
     if (connected) {
         for (unsigned i = 0; i < 14; ++i)
-            BSInputDevice_CreateButtonEvent_int_float_bool_bool(this, buttonMapA[i], afPollDelta, (PrevState.buttons & buttonMapA[i]) != 0, (CurrState.buttons & buttonMapA[i]) != 0);
+            BSInputDevice_CreateButtonEvent_bool(this, buttonMapA[i], afPollDelta, (PrevState.buttons & buttonMapA[i]) != 0, (CurrState.buttons & buttonMapA[i]) != 0);
         int leftTrigger = CurrState.l2, rightTrigger = CurrState.r2;
         CurrState.leftTrigger = BSGamepadDevice_NormalizeTriggerValue(this, leftTrigger, fTriggerDeadzone_G_uValue_str);
         CurrState.rightTrigger = BSGamepadDevice_NormalizeTriggerValue(this, rightTrigger, fTriggerDeadzone_G_uValue_str);
@@ -69,17 +69,17 @@ void BSPCOrbisGamepadDevice::Poll(float afPollDelta) {
             if (x > 110 && x < 146) x = 128;
             BSGamepadDevice_ProcessThumbstickValue(this, x, y, fRThumbDeadzone_G_uValue_str, fRThumbDeadzoneMax_G_uValue_str, CurrState.rightX, CurrState.rightY);
         }
-        BSInputDevice_CreateButtonEvent_int_float_float_float(this, 9, afPollDelta, PrevState.leftTrigger, CurrState.leftTrigger);
-        BSInputDevice_CreateButtonEvent_int_float_float_float(this, 10, afPollDelta, PrevState.rightTrigger, CurrState.rightTrigger);
+        BSInputDevice_CreateButtonEvent(this, 9, afPollDelta, PrevState.leftTrigger, CurrState.leftTrigger);
+        BSInputDevice_CreateButtonEvent(this, 10, afPollDelta, PrevState.rightTrigger, CurrState.rightTrigger);
         if (PrevState.leftX != 0 || PrevState.leftY != 0 || CurrState.leftX != 0 || CurrState.leftY != 0) {
             int eprevDir = 0, ecurrDir = 0;
             ThumbstickDirectionHandler_HandleThumbstickEvent(&leftHandler, afPollDelta, CurrState.leftX, CurrState.leftY, &eprevDir, &ecurrDir);
-            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_120, id, 11, CurrState.leftX, CurrState.leftY, eprevDir, ecurrDir);
+            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, id, 11, CurrState.leftX, CurrState.leftY, eprevDir, ecurrDir);
         }
         if (PrevState.rightX != 0 || PrevState.rightY != 0 || CurrState.rightX != 0 || CurrState.rightY != 0) {
             int eprevDir = 0, ecurrDir = 0;
             ThumbstickDirectionHandler_HandleThumbstickEvent(&rightHandler, afPollDelta, CurrState.rightX, CurrState.rightY, &eprevDir, &ecurrDir);
-            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_120, id, 12, CurrState.rightX, CurrState.rightY, eprevDir, ecurrDir);
+            BSInputEventQueue_AddThumbstickEvent(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, id, 12, CurrState.rightX, CurrState.rightY, eprevDir, ecurrDir);
         }
     } else {
         memset(&CurrState, 0, sizeof(CurrState));

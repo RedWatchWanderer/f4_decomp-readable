@@ -10,7 +10,7 @@
 // @f4 0x140874260
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatBehaviorChargingMovement {
+namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyCharge {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -396,7 +396,7 @@ class Pathing : public BSPathing
 {
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;   // Pathing::pinstanceS (BSTSingletonSDM<Pathing>)
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing::pinstanceS (BSTSingletonSDM<Pathing>)
 extern float real_7f7fffff;      // the tunnel cost limit
 extern float fCombatPathingTunnelHavokSearchDistance_uValue_str;      // the tunnel search radius
 
@@ -436,7 +436,7 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
         if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
         {
             NavmeshArena navmeshArray;
-            BSTSingletonSDMBase_pinstanceS_3->GetAllLoadedNavmeshes(navmeshArray);
+            BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
             for (NavmeshArena::Iterator it = navmeshArray.begin(), itEnd = navmeshArray.end(); it != itEnd; ++it)
             {
                 for (unsigned short i = 0; i < (*it)->Triangles.size; ++i)
@@ -483,14 +483,14 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
 // src: PC_PDB_2019 0x140874260
 template bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>::GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray);
 
-}   // namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatBehaviorChargingMovement
+}   // namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyCharge
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x140874740
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
-namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatBehaviorChargingMovement_2 {
+namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyWithdraw {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -869,7 +869,7 @@ class Pathing : public BSPathing
 {
 };
 
-extern Pathing* BSTSingletonSDMBase_pinstanceS_3;   // Pathing::pinstanceS (BSTSingletonSDM<Pathing>)
+extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;   // Pathing::pinstanceS (BSTSingletonSDM<Pathing>)
 extern float real_7f7fffff;      // the tunnel cost limit
 extern float fCombatPathingTunnelHavokSearchDistance_uValue_str;      // the tunnel search radius
 
@@ -909,7 +909,7 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
         if (!(pRequest->IsGoalRadiusLimited() && (pRequest->ucGoalLocationFlags & 2) > 0))
         {
             NavmeshArena navmeshArray;
-            BSTSingletonSDMBase_pinstanceS_3->GetAllLoadedNavmeshes(navmeshArray);
+            BSTSingletonSDMBase_pinstanceS_Pathing->GetAllLoadedNavmeshes(navmeshArray);
             struct IdxBox { unsigned short v; };
             for (NavmeshArena::Iterator it = navmeshArray.begin(), itEnd = navmeshArray.end(); it != itEnd; ++it)
             {
@@ -954,6 +954,6 @@ bool CombatPathingSearchPolicyTunnel<P>::GetNodeConnections(const AStarNode<Comb
 
 // src: PC_PDB_2019 0x140874740
 template bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw>::GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>* apNode, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> >& arConnectionArray);
-}   // namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatBehaviorChargingMovement_2
+}   // namespace ns_CombatPathingSearchPolicyTunnel_GetNodeConnections_CombatPathingSearchPolicyWithdraw
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")

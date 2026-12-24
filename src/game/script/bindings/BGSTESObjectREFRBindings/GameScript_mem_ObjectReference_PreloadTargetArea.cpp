@@ -156,7 +156,7 @@ void LogFormError(const TESForm* form, const char* message, BSScript::IVirtualMa
 }
 
 extern TES* tes_2;
-extern const char string_1270[];
+extern const char str_PreloadTargetArea_called_for_exterior_wh[];
 
 static int CellCoord(float value)
 {
@@ -203,7 +203,7 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* vm, unsign
             GameScript::LogFormError((const TESForm*)self, "Could not find a valid worldspace to preload.", vm, stackId, BSScript::ErrorLogger::kError);
         }
     } else {
-        BSScript::Internal::CachedErrorMessageImpl<const char*> error(string_1270);
+        BSScript::Internal::CachedErrorMessageImpl<const char*> error(str_PreloadTargetArea_called_for_exterior_wh);
         vm->ReportError(error, stackId, BSScript::ErrorLogger::kError);
     }
 }

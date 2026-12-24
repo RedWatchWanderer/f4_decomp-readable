@@ -56,11 +56,11 @@ public:
 
 extern int UserEvents_QZoomOut_local_static_guard;
 extern BSFixedString UserEvents_QZoomOut_ZoomOutStr;
-extern char string_650[];
+extern char str_ZoomOut[];
 extern void atexit_UserEvents_QZoomOut_ZoomOutStr();
 extern int UserEvents_QTogglePOV_local_static_guard;
 extern BSFixedString UserEvents_QTogglePOV_TogglePOVStr;
-extern char string_511[];
+extern char str_TogglePOV[];
 extern void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 
 class TutorialEvent
@@ -109,18 +109,18 @@ namespace InterfaceStrings {
     BSFixedString const& QScopeMenu();
 }
 
-extern UI* BSTSingletonSDMBase_pinstanceS_26;
-extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_6;
-extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
-extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
-extern char string_997[];
+extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern char str_ThirdPersonEntered[];
 extern float fTogglePOVDelay_uValue_str;
 extern float f1st3rdSwitchDelay_G_uValue_str;
 
 __forceinline static void NotifyThirdPerson(BSFixedString const& name)
 {
     TutorialEvent event(name);
-    BSTSingletonSDMBase_pinstanceS_26->tutorialSource.Notify(event);
+    BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource.Notify(event);
 }
 
 // src: PC_PDB_2019 0x141243ea0
@@ -131,14 +131,14 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
         if (!(UserEvents_QZoomOut_local_static_guard & 1))
         {
             UserEvents_QZoomOut_local_static_guard |= 1;
-            new (&UserEvents_QZoomOut_ZoomOutStr) BSFixedString(string_650);
+            new (&UserEvents_QZoomOut_ZoomOutStr) BSFixedString(str_ZoomOut);
             atexit(&atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
         if (event->getName()->unk00 == UserEvents_QZoomOut_ZoomOutStr.unk00)
         {
             camera->Force3rdPerson();
             Set3rdPersonSittingValues();
-            NotifyThirdPerson(BSFixedString(string_997));
+            NotifyThirdPerson(BSFixedString(str_ThirdPersonEntered));
             goto done;
         }
     }
@@ -146,13 +146,13 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     if (!(UserEvents_QTogglePOV_local_static_guard & 1))
     {
         UserEvents_QTogglePOV_local_static_guard |= 1;
-        new (&UserEvents_QTogglePOV_TogglePOVStr) BSFixedString(string_511);
+        new (&UserEvents_QTogglePOV_TogglePOVStr) BSFixedString(str_TogglePOV);
         atexit(&atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
     if (event->getName()->unk00 != UserEvents_QTogglePOV_TogglePOVStr.unk00)
         goto done;
 
-    if (!BSTSingletonSDMBase_pinstanceS_85->unk8b)
+    if (!BSTSingletonSDMBase_pinstanceS_PlayerControls->unk8b)
         goto done;
 
     if ((0.0f != event->fValue && 0.0f == event->fHeldDownSecs) || !povFlag)
@@ -160,16 +160,16 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     if (!povFlag)
         goto checkFlag;
 
-    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (ui->GetMenuOpen(InterfaceStrings::QScopeMenu()))
         goto checkFlag;
 
-    if (BSTSingletonSDMBase_pinstanceS_76->unk1c6 || BSTSingletonSDMBase_pinstanceS_76->unk1c7 || BSTSingletonSDMBase_pinstanceS_76->unk1a8 != 0)
+    if (BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1c6 || BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1c7 || BSTSingletonSDMBase_pinstanceS_PipboyManager->unk1a8 != 0)
         goto checkFlag;
 
     if (0.0f == event->fValue && fTogglePOVDelay_uValue_str <= event->fHeldDownSecs)
     {
-        BSTSingletonSDMBase_pinstanceS_6->SetDialogueCameraAllow1stP(true);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetDialogueCameraAllow1stP(true);
         camera->Set3rdPerson();
     }
     else if (0.0f != event->fValue && f1st3rdSwitchDelay_G_uValue_str <= event->fHeldDownSecs)
@@ -182,7 +182,7 @@ void FirstPersonState::HandleEvent(ButtonEvent const* event) throw()
     }
 
     Set3rdPersonSittingValues();
-    NotifyThirdPerson(BSFixedString(string_997));
+    NotifyThirdPerson(BSFixedString(str_ThirdPersonEntered));
 
 checkFlag:
     if (0.0f == event->fValue && 0.0f <= event->fHeldDownSecs)

@@ -563,9 +563,9 @@ namespace PowerArmor
 
 // Globals whose shared-map names are placeholders, read through their addresses (src: PDB 1.10.155).
 extern NiPointer<PlayerCharacter> pPlayer_2;       // pPlayer
-extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;                    // ProcessLists' QInstancePtr pinstanceS
-extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_73;
-inline BGSSynchronizedAnimationManager* GetSyncMgr() { return BSTSingletonSDMBase_pinstanceS_73; } // BGSSynchronizedAnimationManager's QInstancePtr pinstanceS
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;                    // ProcessLists' QInstancePtr pinstanceS
+extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+inline BGSSynchronizedAnimationManager* GetSyncMgr() { return BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager; } // BGSSynchronizedAnimationManager's QInstancePtr pinstanceS
 extern BGSKeyword* CantWaitKeyword_DO_pForm;                      // CantWaitKeyword_DO's keyword at +0x20
 extern const BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull; // BSUntypedPointerHandle<21, 5>::hNull
 
@@ -660,13 +660,13 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepInAir_uValue_str : sNoWaitInAir_uValue_str, "UIMenuCancel", true, true);
     }
 
-    else if (BSTSingletonSDMBase_pinstanceS_15->IsActorTargetingREFinPackage(pPlayer_2, PTYPE_ALARM, false))
+    else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->IsActorTargetingREFinPackage(pPlayer_2, PTYPE_ALARM, false))
     {
         if (abShowFailureMessage)
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepWhileAlarm_uValue_str : sNoWaitWhileAlarm_uValue_str, "UIMenuCancel", true, true);
     }
 
-    else if (BSTSingletonSDMBase_pinstanceS_15->AreHostileActorsNear(0) &&
+    else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->AreHostileActorsNear(0) &&
         !(apBedRef && static_cast<IKeywordFormBase*>(apBedRef)->HasKeyword(PowerArmor::GetFurnitureKeyword(), 0)))
     {
         if (abShowFailureMessage)
@@ -715,13 +715,13 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
                 BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle_21_5_hNull);
             if (pOwner->cFormType == 0xe)
             {
-                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(static_cast<TESFaction*>(pOwner), false, false));
+                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESFaction*>(pOwner), false, false));
                 if (!spact)
                     bCanPassTime = true;
             }
             else
             {
-                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_15->GetActorRefInHigh(static_cast<TESNPC*>(pOwner), false));
+                spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESNPC*>(pOwner), false));
                 if (spact && spact->IsDead(true))
                     bCanPassTime = true;
             }

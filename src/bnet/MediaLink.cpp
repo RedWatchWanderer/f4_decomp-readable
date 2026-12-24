@@ -46,20 +46,20 @@ void bnet_MediaLink_dtor(BufferedRecord* record)
 namespace ns_bnet_MediaLink_ctor {
 // An entry's move constructor: two strings moved through their base move constructors, the value copied.
 // src: reasoned names (Entry, Moved); the string move constructors are from the shared map.
-struct FixedString_1426a9130 { __int64 data[0x68 / 8]; FixedString_1426a9130(FixedString_1426a9130&& other); ~FixedString_1426a9130(); };
-struct FixedString_1426a8e00 { __int64 text; FixedString_1426a8e00(FixedString_1426a8e00&& other); ~FixedString_1426a8e00(); };
+struct LocalFixedString { __int64 data[0x68 / 8]; LocalFixedString(LocalFixedString&& other); ~LocalFixedString(); };
+struct FixedString { __int64 text; FixedString(FixedString&& other); ~FixedString(); };
 // A string type that moves through its base's move constructor.
 template <class Base> struct Moved : Base {
   Moved(Moved&& other) : Base(static_cast<Base&&>(other)) {} };
-template <class T> inline T&& move_1426a9960(T& v) { return static_cast<T&&>(v); }
+template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 struct Entry {
-  Moved<FixedString_1426a9130> name;
+  Moved<LocalFixedString> name;
   int value;
-  Moved<FixedString_1426a8e00> text;
+  Moved<FixedString> text;
   Entry(Entry&& other);
 };
 Entry::Entry(Entry&& other)
-  : name(move_1426a9960(other.name)), value(other.value), text(move_1426a9960(other.text))
+  : name(LocalMove(other.name)), value(other.value), text(LocalMove(other.text))
 {
 }
 }   // namespace ns_bnet_MediaLink_ctor
@@ -91,11 +91,11 @@ namespace std
 	};
 }
 
-// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_77)
-class DynFixedString_1426aca30
+// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_70_uint64)
+class LocalDynFixedString
 {
 public:
-	DynFixedString_1426aca30& operator=(DynFixedString_1426aca30&& arOther)
+	LocalDynFixedString& operator=(LocalDynFixedString&& arOther)
 	{
 		m_uiLength = 0;
 		m_acBuffer[0] = 0;
@@ -107,7 +107,7 @@ public:
 		}
 		else
 		{
-			bnet_impl_detail_FixedString_Append_77(arOther.m_acBuffer, arOther.m_uiLength);
+			bnet_impl_detail_FixedString_Append_70_uint64(arOther.m_acBuffer, arOther.m_uiLength);
 		}
 		arOther.m_uiLength = 0;
 		arOther.m_acBuffer[0] = 0;
@@ -115,18 +115,18 @@ public:
 		return *this;
 	}
 
-	void bnet_impl_detail_FixedString_Append_77(const char* apText, size_t auiLength);   // Append
+	void bnet_impl_detail_FixedString_Append_70_uint64(const char* apText, size_t auiLength);   // Append
 
 	std::vector<char, bnet::_impl::StdAllocator<char> > m_kHeap;   // 00
 	uint64_t m_uiLength;                                           // 18
 	char m_acBuffer[0x48];                                         // 20
 };
 
-// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_67)
-class DynFixedString_142690f50
+// src: reasoned (bnet fixed string whose Append is bnet_impl_detail_FixedString_Append_300_uint64)
+class DynFixedString
 {
 public:
-	DynFixedString_142690f50& operator=(DynFixedString_142690f50&& arOther)
+	DynFixedString& operator=(DynFixedString&& arOther)
 	{
 		m_uiLength = 0;
 		m_acBuffer[0] = 0;
@@ -138,7 +138,7 @@ public:
 		}
 		else
 		{
-			bnet_impl_detail_FixedString_Append_67(arOther.m_acBuffer, arOther.m_uiLength);
+			bnet_impl_detail_FixedString_Append_300_uint64(arOther.m_acBuffer, arOther.m_uiLength);
 		}
 		arOther.m_uiLength = 0;
 		arOther.m_acBuffer[0] = 0;
@@ -146,7 +146,7 @@ public:
 		return *this;
 	}
 
-	void bnet_impl_detail_FixedString_Append_67(const char* apText, size_t auiLength);   // Append
+	void bnet_impl_detail_FixedString_Append_300_uint64(const char* apText, size_t auiLength);   // Append
 
 	std::vector<char, bnet::_impl::StdAllocator<char> > m_kHeap;   // 00
 	uint64_t m_uiLength;                                           // 18
@@ -158,16 +158,16 @@ struct Record
 {
 	Record& operator=(Record&& arOther);
 
-	DynFixedString_1426aca30 kFirst;    // 00
+	LocalDynFixedString kFirst;    // 00
 	unsigned int uiValue;               // 68
-	DynFixedString_142690f50 kSecond;   // 70
+	DynFixedString kSecond;   // 70
 };
 
 Record& Record::operator=(Record&& arOther)
 {
-	kFirst = static_cast<DynFixedString_1426aca30&&>(arOther.kFirst);
+	kFirst = static_cast<LocalDynFixedString&&>(arOther.kFirst);
 	uiValue = arOther.uiValue;
-	kSecond = static_cast<DynFixedString_142690f50&&>(arOther.kSecond);
+	kSecond = static_cast<DynFixedString&&>(arOther.kSecond);
 	return *this;
 }
 }   // namespace ns_bnet_MediaLink_operator_assign

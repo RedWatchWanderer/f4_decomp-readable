@@ -25,7 +25,7 @@ public:
     }
 };
 
-extern NiPoint3 NiPoint3_ZERO_2;  // NiPoint3::ZERO
+extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // src: modding community
 struct NiBound {
@@ -221,7 +221,7 @@ void NiParticleSystem::Do_UpdateSystem(float fTime)
 
     NiTListItem<NiPSysModifier*>* pkPos = m_kModifierList.m_pkHead;
     bool bContinue = true;
-    m_kWorldBound.m_kCenter = NiPoint3_ZERO_2;
+    m_kWorldBound.m_kCenter = NiPoint3_ZERO;
     m_kWorldBound.m_iRadiusAsInt = 0;
 
     void* pkVertex = pkData->m_pkVertex;

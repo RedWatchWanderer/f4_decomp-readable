@@ -31,7 +31,7 @@ float BSShaderProperty_SetAlpha(uint64_t arg1, float arg2)
 }   // namespace ns_BSShaderProperty_SetAlpha
 
 // @f4 0x1427bc8e0
-namespace ns_BSShaderProperty_ProcessFadingLODFeature_float_float_float_float {
+namespace ns_BSShaderProperty_ProcessFadingLODFeature {
 template<class T> inline T Smaller(const T& a, const T& b) { return a < b ? a : b; }
 template<class T> inline T Larger(const T& a, const T& b) { return a > b ? a : b; }
 
@@ -60,4 +60,4 @@ bool BSShaderProperty::ProcessFadingLODFeature(float afCurrentLod, float afFadeS
     }
     return true;
 }
-}   // namespace ns_BSShaderProperty_ProcessFadingLODFeature_float_float_float_float
+}   // namespace ns_BSShaderProperty_ProcessFadingLODFeature

@@ -6,20 +6,20 @@
 #include "BSFixedString.h"
 
 // @f4 0x1412c57a0
-namespace ns_lambda_3917b636_operator_call_BGSGameScriptArgumentHelpers {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
-void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_3917b636_operator_call_BGSGameScriptArgumentHelpers(unsigned int* apValue, void** appObject)
+bool BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_3917b636_operator_call_BGSGameScriptArgumentHelpers
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call
 
 // @f4 0x1412c57f0
-namespace ns_lambda_4b841932_operator_call_BGSGameScriptArgumentHelpers {
+namespace ns_BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -27,28 +27,28 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS_4;
+extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_4b841932_operator_call_BGSGameScriptArgumentHelpers(void* context, ManagedObject* const& object)
+bool BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call(void* context, ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_4b841932_operator_call_BGSGameScriptArgumentHelpers
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_4b841932_operator_call
 
 // @f4 0x1412c5840
-namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine {
+namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(char* arg0, char* arg1, char* arg2)
+char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(char* arg0, char* arg1, char* arg2)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
     *reinterpret_cast<char**>(arg0) = value1;
@@ -60,10 +60,10 @@ char* GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSS
     *reinterpret_cast<char**>((arg0 + 0x8)) = arg2;
     return arg0;
 }
-}   // namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine
+}   // namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer
 
 // @f4 0x1412c5870
-namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_GameScript_SingleObjectRefrHandleArgument {
+namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers {
 struct RefObj {
     char pad[0x28];
     volatile long ref;
@@ -72,10 +72,10 @@ struct RefObj {
 struct Handle {
     RefObj* object;
     uint64_t extra;
-    Handle* GameScript_SingleObjectRefrHandleArgument_ctor_GameScript_SingleObjectRefrHandleArgument(const Handle* src);
+    Handle* GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers(const Handle* src);
 };
 
-Handle* Handle::GameScript_SingleObjectRefrHandleArgument_ctor_GameScript_SingleObjectRefrHandleArgument(const Handle* src)
+Handle* Handle::GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers(const Handle* src)
 {
     object = src->object;
     RefObj* o = src->object;
@@ -85,13 +85,13 @@ Handle* Handle::GameScript_SingleObjectRefrHandleArgument_ctor_GameScript_Single
     extra = src->extra;
     return this;
 }
-}   // namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_GameScript_SingleObjectRefrHandleArgument
+}   // namespace ns_GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers
 
 // @f4 0x1412c58a0
 namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call {
 // Thread-local allocation tag (.tls + 0x9c0).  // src: PDB 1.10.155
 extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
-extern __declspec(thread) int etMemContextS_2;
+extern __declspec(thread) int etMemContextS;
 
 class TESObjectREFR;
 class ScrapHeap;
@@ -100,7 +100,7 @@ class ScrapHeap;
 struct AllocationTagScope
 {
 	int saved;
-	AllocationTagScope(int tag) : saved(etMemContextS_2) { etMemContextS_2 = tag; }
+	AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
 template <class T>
@@ -193,15 +193,15 @@ bool GameScript_SingleObjectRefrHandleArgument_operator_call(GameScript::SingleO
 	varValue.Swap(dest);
 	BSScript_Variable_Cleanup(&varValue);
 
-	etMemContextS_2 = scope.saved;
+	etMemContextS = scope.saved;
 	return true;
 }
 }   // namespace ns_GameScript_SingleObjectRefrHandleArgument_operator_call
 
 // @f4 0x1412c5950
-namespace ns_GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine {
+namespace ns_GameScript_SingleActorArgument_ctor_NiPointer {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine(char* arg0, char* arg1, char* arg2)
+char* GameScript_SingleActorArgument_ctor_NiPointer(char* arg0, char* arg1, char* arg2)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
     *reinterpret_cast<char**>(arg0) = value1;
@@ -213,12 +213,12 @@ char* GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirt
     *reinterpret_cast<char**>((arg0 + 0x8)) = arg2;
     return arg0;
 }
-}   // namespace ns_GameScript_SingleActorArgument_ctor_NiPointer_TESObjectREFR_BSScript_IVirtualMachine
+}   // namespace ns_GameScript_SingleActorArgument_ctor_NiPointer
 
 // @f4 0x1412c5980
-namespace ns_GameScript_SingleActorArgument_ctor_GameScript_SingleActorArgument {
+namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* GameScript_SingleActorArgument_ctor_GameScript_SingleActorArgument(char* arg0, char* arg1)
+char* GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(char* arg0, char* arg1)
 {
     char* value1 = *reinterpret_cast<char**>(arg1);
     *reinterpret_cast<char**>(arg0) = value1;
@@ -231,7 +231,7 @@ char* GameScript_SingleActorArgument_ctor_GameScript_SingleActorArgument(char* a
     *reinterpret_cast<char**>((arg0 + 0x8)) = value4;
     return arg0;
 }
-}   // namespace ns_GameScript_SingleActorArgument_ctor_GameScript_SingleActorArgument
+}   // namespace ns_GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers
 
 // @f4 0x1412c59b0
 namespace ns_GameScript_SingleActorArgument_operator_call {
@@ -239,7 +239,7 @@ namespace ns_GameScript_SingleActorArgument_operator_call {
 
 extern "C" uint32_t _tls_index;
 extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern __declspec(thread) uint32_t etMemContextS;
 }
 
 struct RefObject
@@ -294,8 +294,8 @@ extern "C" {
 
 struct AutoAllocContext {
     unsigned int prev;
-    AutoAllocContext() { prev = etMemContextS_2; etMemContextS_2 = 0x12; }
-    ~AutoAllocContext() { etMemContextS_2 = prev; }
+    AutoAllocContext() { prev = etMemContextS; etMemContextS = 0x12; }
+    ~AutoAllocContext() { etMemContextS = prev; }
 };
 
 static inline void swap64(uint64_t& a, uint64_t& b)
@@ -348,30 +348,30 @@ bool GameScript_SingleActorArgument_operator_call(Source* source, Target* target
 }   // namespace ns_GameScript_SingleActorArgument_operator_call
 
 // @f4 0x1412c5ad0
-namespace ns_lambda_5e5e42c5_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+void BSResource_Streamer_RescheduleEntry_BSAnimationDBData(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_5e5e42c5_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSAnimationDBData(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_5e5e42c5_operator_call
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_5e5e42c5_operator_call
 
 // @f4 0x1412c5b50
-namespace ns_lambda_38fc3407_operator_call {
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
-void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+namespace ns_BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* apList, void* apObject, unsigned int auiValue);
 
-bool lambda_38fc3407_operator_call(unsigned int* apValue, void** appObject)
+bool BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call(unsigned int* apValue, void** appObject)
 {
 	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+		BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, *appObject, *apValue);
 	return false;
 }
-}   // namespace ns_lambda_38fc3407_operator_call
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_38fc3407_operator_call
 
 // @f4 0x1412c5bc0
 namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers {
@@ -429,8 +429,8 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSScriptTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
-TypeInfo* BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
 
@@ -574,7 +574,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumen
             TypeInfo fallback;
             const TypeInfo* source;
             if (vm->GetScriptObjectType(0x40, typeInfo))
-                source = BSScript_TypeInfo_ctor_BSScriptTypeInfo(&found, &typeInfo, false);
+                source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&found, &typeInfo, false);
             else
             {
                 fallback.data = 0;
@@ -599,7 +599,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumen
         if (object.pointer)
         {
             TypeInfo objectType;
-            const TypeInfo* newType = BSScript_TypeInfo_ctor_BSScript_ObjectTypeInfo_bool(&objectType, typeInfo, false);
+            const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
             TypeInfo oldType = result.type;
             result.type = *newType;
@@ -616,7 +616,7 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumen
 }   // namespace ns_BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers
 
 // @f4 0x1412c6040
-namespace ns_lambda_11def1fa_operator_call {
+namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
@@ -628,27 +628,27 @@ struct EntryManager {
     char pending[1];  // 100
 };
 
-extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
-bool lambda_11def1fa_operator_call(void* context, Entry** item)
+bool BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call(void* context, Entry** item)
 {
-    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *item;
     uint32_t state = entry->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
         entry->flags;
     }
     return true;
 }
-}   // namespace ns_lambda_11def1fa_operator_call
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call
 
 // @f4 0x1412c6090
-namespace ns_lambda_11def1fa_helper_func_cdecl {
+namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl {
 // An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
 struct ManagedObject {
     uint64_t unk00;
@@ -656,48 +656,48 @@ struct ManagedObject {
     volatile uint32_t flags;
 };
 
-extern void* BSTSingletonSDMBase_pinstanceS;
+extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
-bool lambda_11def1fa_helper_func_cdecl(ManagedObject* const& object)
+bool BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl(ManagedObject* const& object)
 {
-    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     ManagedObject* item = object;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
 }
-}   // namespace ns_lambda_11def1fa_helper_func_cdecl
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_helper_func_cdecl
 
 // @f4 0x1412c6110
-namespace ns_lambda_f92d2823_operator_call {
+namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call {
 // The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
 
-bool lambda_f92d2823_operator_call(void*, void** handle)
+bool BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call(void*, void** handle)
 {
-    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, handle);
     return true;
 }
-}   // namespace ns_lambda_f92d2823_operator_call
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_operator_call
 
 // @f4 0x1412c6130
-namespace ns_lambda_f92d2823_helper_func_cdecl {
-extern void* BSTSingletonSDMBase_pinstanceS_2;
+namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
 
-bool lambda_f92d2823_helper_func_cdecl(void* apArg)
+bool BGSGameScriptArgumentHelpers_lambda_f92d2823_helper_func_cdecl(void* apArg)
 {
-	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, apArg);
 	return true;
 }
-}   // namespace ns_lambda_f92d2823_helper_func_cdecl
+}   // namespace ns_BGSGameScriptArgumentHelpers_lambda_f92d2823_helper_func_cdecl
 
 // @f4 0x1412c6160
 namespace ns_BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers {
@@ -993,37 +993,37 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1a90
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1aa0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1ab0
-namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3 {
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers {
 void atexit_atonexit(void (*)());
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3();
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers();
 
-void init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers()
 {
-    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers);
 }
-}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers
 
 // @f4 0x142ad1ac0
 namespace ns_init_DEG_15_BGSGameScriptArgumentHelpers {
@@ -1051,11 +1051,11 @@ void init_DEG_1_BGSGameScriptArgumentHelpers()
 // @f4 0x142ad1b00
 namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptArgumentHelpers {
 extern unsigned char EmptyIdentifierSC_BGSGameScriptArgumentHelpers[];
-void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+void SubgraphIdentifier_ctor_uint64(void* apData, int aiValue);
 
 void init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptArgumentHelpers()
 {
-	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSGameScriptArgumentHelpers, 0);
+	SubgraphIdentifier_ctor_uint64(EmptyIdentifierSC_BGSGameScriptArgumentHelpers, 0);
 }
 }   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSGameScriptArgumentHelpers
 
@@ -1122,7 +1122,7 @@ int init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers()
 
 // @f4 0x142ad1bc0
 namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sEmptyStateNameC_BGSGameScriptArgumentHelpers[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1130,7 +1130,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers();
 
 void init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers()
 {
-    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptArgumentHelpers, string_2);
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSGameScriptArgumentHelpers, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers);
 }
 }   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers
@@ -1169,7 +1169,7 @@ int init_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers()
 
 // @f4 0x142ad1c50
 namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers {
-extern unsigned char string_2[];
+extern unsigned char str_empty[];
 extern unsigned char sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers[];
 void BSFixedString_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
@@ -1177,7 +1177,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumen
 
 void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers()
 {
-    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers, string_2);
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers, str_empty);
     atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers
@@ -1244,31 +1244,31 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6b70
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6b80
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_2
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6b90
-namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3 {
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers {
 // Same code as 0x140043a30 (matched). Original name unknown.
 
-void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3()
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers()
 {
 }
-}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGameScriptArgumentHelpers_3
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6ba0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers {

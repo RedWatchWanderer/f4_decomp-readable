@@ -2,7 +2,7 @@
 #include "f4_common.h"
 
 // @f4 0x141a766e0
-namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyController {
+namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility_ControlData {
 struct hkArrayBase {
     __forceinline hkArrayBase() : data(0), size(0), capacityAndFlags(0x80000000) {}
 
@@ -18,7 +18,7 @@ class hknpRagdollController;
 void hknpRagdollController_ctor(hknpRagdollController* controller, hknpWorld* world, bool active);
 class hknpRagdollKeyFrameHierarchyController;
 void hknpRagdollKeyFrameHierarchyController_init(hknpRagdollKeyFrameHierarchyController* controller, hknpWorld* world, hknpRagdoll* ragdoll, bool reset);
-void hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyUtility_ControlData(hknpRagdollKeyFrameHierarchyController* controller, ControllerSetup* setup);
+void hknpRagdollKeyFrameHierarchyController_updateControlData(hknpRagdollKeyFrameHierarchyController* controller, ControllerSetup* setup);
 
 class __declspec(novtable) hknpRagdollController {
 public:
@@ -35,7 +35,7 @@ public:
     __forceinline hknpRagdollKeyFrameHierarchyController(hknpWorld* world, hknpRagdoll* ragdoll, ControllerSetup* setup)
         : hknpRagdollController(world), unk68(0), unk70(0) {
         hknpRagdollKeyFrameHierarchyController_init(this, world, ragdoll, true);
-        hknpRagdollKeyFrameHierarchyController_updateControlData_hknpRagdollKeyFrameHierarchyUtility_ControlData(this, setup);
+        hknpRagdollKeyFrameHierarchyController_updateControlData(this, setup);
     }
     virtual ~hknpRagdollKeyFrameHierarchyController();
 
@@ -51,7 +51,7 @@ public:
 };
 
 // src: RTTI (hknpRagdollKeyFrameHierarchyController ctor)
-hknpRagdollKeyFrameHierarchyController hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyController(hknpWorld* world, hknpRagdoll* ragdoll, ControllerSetup* setup) {
+hknpRagdollKeyFrameHierarchyController hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility(hknpWorld* world, hknpRagdoll* ragdoll, ControllerSetup* setup) {
     return hknpRagdollKeyFrameHierarchyController(world, ragdoll, setup);
 }
-}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyController
+}   // namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hknpRagdollKeyFrameHierarchyUtility_ControlData

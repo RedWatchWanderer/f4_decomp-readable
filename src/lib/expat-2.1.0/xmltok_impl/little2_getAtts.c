@@ -3,9 +3,9 @@
 #include <stddef.h>
 
 /* xmltok.c nametab.h tables: namingBitmap, nmstrtPages, namePages (static const in the game image) */
-extern const unsigned namingBitmap_2[];
-extern const unsigned char nmstrtPages_2[];
-extern const unsigned char namePages_2[];
+extern const unsigned namingBitmap[];
+extern const unsigned char nmstrtPages[];
+extern const unsigned char namePages[];
 #define PTRCALL
 #define PTRFASTCALL
 
@@ -71,9 +71,9 @@ enum {
   BT_COMMA, BT_VERBAR
 };
 
-/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type_2 here so it binds to its game address) */
+/* xmltok.c: unicode_byte_type (expat 2.1.0 static; named unicode_byte_type here so it binds to its game address) */
 static int PTRFASTCALL
-unicode_byte_type_2(char hi, char lo)
+unicode_byte_type(char hi, char lo)
 {
   switch ((unsigned char)hi) {
   case 0xD8: case 0xD9: case 0xDA: case 0xDB:
@@ -90,7 +90,6 @@ unicode_byte_type_2(char hi, char lo)
   }
   return BT_NONASCII;
 }
-#define unicode_byte_type unicode_byte_type_2
 
 
 /* LITTLE2_BYTE_TYPE / LITTLE2_CHAR_MATCHES (xmltok.c), MINBPC 2 */
@@ -98,9 +97,9 @@ unicode_byte_type_2(char hi, char lo)
 #define CHAR_MATCHES(enc, p, c) ((p)[1] == 0 && (p)[0] == c)
 #define BYTE_TO_ASCII(enc, p) ((p)[1] == 0 ? (p)[0] : -1)
 #define XML_NS 1
-#define UCS2_GET_NAMING(pages, hi, lo) (namingBitmap_2[(pages[hi] << 3) + ((lo) >> 5)] & (1 << ((lo) & 0x1F)))
-#define IS_NAME_CHAR_MINBPC(enc, p) UCS2_GET_NAMING(namePages_2, (unsigned char)p[1], (unsigned char)p[0])
-#define IS_NMSTRT_CHAR_MINBPC(enc, p) UCS2_GET_NAMING(nmstrtPages_2, (unsigned char)p[1], (unsigned char)p[0])
+#define UCS2_GET_NAMING(pages, hi, lo) (namingBitmap[(pages[hi] << 3) + ((lo) >> 5)] & (1 << ((lo) & 0x1F)))
+#define IS_NAME_CHAR_MINBPC(enc, p) UCS2_GET_NAMING(namePages, (unsigned char)p[1], (unsigned char)p[0])
+#define IS_NMSTRT_CHAR_MINBPC(enc, p) UCS2_GET_NAMING(nmstrtPages, (unsigned char)p[1], (unsigned char)p[0])
 #define MINBPC(enc) 2
 #define IS_NAME_CHAR(enc, p, n) 0
 #define IS_NMSTRT_CHAR(enc, p, n) (0)
@@ -250,9 +249,9 @@ unicode_byte_type_2(char hi, char lo)
 #define CHECK_NMSTRT_CASES(enc, ptr, end, nextTokPtr)  case BT_NONASCII:  if (!IS_NMSTRT_CHAR_MINBPC(enc, ptr)) {  *nextTokPtr = ptr;  return XML_TOK_INVALID;  }  case BT_NMSTRT:  case BT_HEX:  ptr += MINBPC(enc);  break;  CHECK_NMSTRT_CASE(2, enc, ptr, end, nextTokPtr)  CHECK_NMSTRT_CASE(3, enc, ptr, end, nextTokPtr)  CHECK_NMSTRT_CASE(4, enc, ptr, end, nextTokPtr)
 
 
-/* little-endian instance of expat 2.1.0 xmltok_impl.c little2_getAtts_2; game address 0x1424472d0 */
+/* little-endian instance of expat 2.1.0 xmltok_impl.c little2_getAtts; game address 0x1424472d0 */
 int PTRCALL
-little2_getAtts_2(const ENCODING *enc, const char *ptr,
+little2_getAtts(const ENCODING *enc, const char *ptr,
                 int attsMax, ATTRIBUTE *atts)
 {
   enum { other, inName, inValue } state = inName;

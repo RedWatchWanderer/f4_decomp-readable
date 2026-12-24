@@ -1,6 +1,97 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchClosePoint in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiPoint3.h"
 #include <math.h>
+
+// @f4 0x140781020
+#pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
+namespace ns_NavMeshSearchClosePoint_SetNodeData {
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (BSFastNavmeshTriLocation: the navmesh, the triangle and the point on it)
+struct BSFastNavmeshTriLocation
+{
+    void* pNavmesh;            // 0x00
+    unsigned short usTriangle; // 0x08
+    char cData0A[6];
+    NiPoint3 kLocation;        // 0x10
+};
+
+// src: PC_PDB_2019 (BSFastNavmeshEdgeHandle)
+struct BSFastNavmeshEdgeHandle
+{
+};
+
+// src: PC_PDB_2019 (BSNavmeshTriangle: the flags byte at 0x14; bit 1 is reasoned as the "preferred" mark)
+struct BSNavmeshTriangle
+{
+    char cData00[0x14];
+    unsigned char ucFlags;     // 0x14
+};
+
+// src: PC_PDB_2019 (AStarNode<Location, Edge>: the node's score at 0x04 and its location at 0x08)
+template <class Location, class Edge>
+class AStarNode
+{
+public:
+    unsigned int uiIndex;      // 0x00
+    float fCost;               // 0x04
+    Location kLocation;        // 0x08
+};
+
+// The path search settings this search reads (the two flags are reasoned).
+struct NavMeshSearchSettings
+{
+    char cData000[0x180];
+    bool bPreferMarked;        // 0x180
+    bool bPreferUnmarked;      // 0x181
+};
+
+// The score scale for a preferred triangle (in writable data; its name is not in the symbol map).
+extern float fPreferredTriangleMultiplierSC_uValue_str;
+
+// src: PC_PDB_2019 (NavMeshSearchClosePoint: the target point at 0x1AC and the search radius at 0x1B8)
+class NavMeshSearchClosePoint
+{
+public:
+    void SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arLocation, const BSNavmeshTriangle* apTriangle) const;
+
+    char cData000[0x168];
+    NavMeshSearchSettings* pSettings;   // 0x168
+    char cData170[0x3C];
+    NiPoint3 kTarget;                   // 0x1AC
+    float fRadius;                      // 0x1B8
+};
+
+// The node's score: how far inside the search radius its point lies, scaled down on a preferred triangle and kept
+// between 0 and the radius.
+// src: PC_PDB_2019 0x140781020
+void NavMeshSearchClosePoint::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* apNode, const BSFastNavmeshTriLocation& arLocation, const BSNavmeshTriangle* apTriangle) const
+{
+    apNode->kLocation.pNavmesh = arLocation.pNavmesh;
+    apNode->kLocation.usTriangle = arLocation.usTriangle;
+    apNode->kLocation.kLocation = arLocation.kLocation;
+    const bool bMarked = ((apTriangle->ucFlags >> 1) & 1) != 0;
+    const bool bPreferHere = pSettings->bPreferMarked && bMarked;
+    const bool bPreferOther = pSettings->bPreferUnmarked && !bMarked;
+    const float fScale = (bPreferHere || bPreferOther) ? fPreferredTriangleMultiplierSC_uValue_str : 1.0f;
+    NiPoint3 kOffset = arLocation.kLocation;
+    kOffset -= kTarget;
+    const float fDistance = kOffset.Length();
+    const float fCost = (fRadius - fDistance) * fScale;
+    apNode->fCost = fCost > fRadius ? fRadius : (fCost < 0.0f ? 0.0f : fCost);
+}
+}   // namespace ns_NavMeshSearchClosePoint_SetNodeData
+#pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
+#pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x140781560
 namespace ns_NavMeshSearchClosePoint_IsGoalNode {
@@ -205,12 +296,12 @@ bool NavMeshSearchClosePoint::IsGoalNode(const Node *apNode) {
 }   // namespace ns_NavMeshSearchClosePoint_IsGoalNode
 
 // @f4 0x140782000
-namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2 {
-unsigned char BSTBTreePolicy_GetAtImpl_NavMeshSearchClosePoint(__int64, __int64, __int64);
-__int64 BSTObjectArena_Reserve_NavMeshSearchClosePoint(__int64);
-void BSTBTreePolicy_SetAtImpl_NavMeshSearchClosePoint_2(__int64, __int64, __int64);
+namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper {
+unsigned char BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64, __int64, __int64);
+__int64 BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(__int64);
+void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(__int64, __int64, __int64);
 
-int AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2(__int64 value, __int64 value2, float x, __int64 obj, __int64 obj2)
+int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper(__int64 value, __int64 value2, float x, __int64 obj, __int64 obj2)
 {
     __int64 value3;
     __int64 ptr;
@@ -221,7 +312,7 @@ int AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2(__int64 value, __
     __int64 ptr5;
     __int64 value4;
     value3 = value + 80;
-    if (BSTBTreePolicy_GetAtImpl_NavMeshSearchClosePoint(value3, (__int64)&value2, obj2) != 0) {
+    if (BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(value3, (__int64)&value2, obj2) != 0) {
         ptr = *(__int64*)obj2;
         if (!(x < *(float*)ptr)) {
             result = 2;
@@ -241,7 +332,7 @@ int AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2(__int64 value, __
         result = (unsigned int)0 + 1;
         goto done;
     }
-    ptr4 = BSTObjectArena_Reserve_NavMeshSearchClosePoint(*(__int64*)obj);
+    ptr4 = BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(*(__int64*)obj);
     if (ptr4 != 0) {
         *(__int64*)ptr4 = 0;
         *(__int64*)((char*)ptr4 + 0x40) = 0;
@@ -256,34 +347,34 @@ int AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2(__int64 value, __
     ptr5 = *(__int64*)obj2;
     value4 = value3;
     *(float*)ptr5 = x;
-    BSTBTreePolicy_SetAtImpl_NavMeshSearchClosePoint_2(value4, (__int64)&value2, obj2);
+    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(value4, (__int64)&value2, obj2);
     result = 0;
     done:
     return result;
 }
-}   // namespace ns_AStarSearch_GetOrCreateAStarNode_NavMeshSearchClosePoint_2
+}   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_DefaultConstructNodeHelper
 
 // @f4 0x140784410
-namespace ns_AStarSearch_BuildPathStep_NavMeshSearchClosePoint {
-struct _140784410_Node {
+namespace ns_AStarSearch_BuildPathStep_BSFastNavmeshTriLocation {
+struct Node {
     float f00;
     float f04;
     uint8_t pad08[0x40];
-    _140784410_Node* parent;
-    _140784410_Node** prev;
-    _140784410_Node* next;
+    Node* parent;
+    Node** prev;
+    Node* next;
 };
 
-struct _140784410_SmallArray {
+struct SmallArray {
     uint32_t capacityFlags;
     uint32_t pad04;
     union {
-        _140784410_Node** heapData;
-        _140784410_Node* inlineData[3];
+        Node** heapData;
+        Node* inlineData[3];
     };
     uint32_t size;
 
-    _140784410_Node** Data() {
+    Node** Data() {
         return (capacityFlags & 0x80000000u) ? inlineData : heapData;
     }
     void Clear() {
@@ -293,27 +384,27 @@ struct _140784410_SmallArray {
     }
 };
 
-struct _140784410_SearchCtx {
+struct SearchCtx {
     virtual void V0() = 0;
-    virtual void GetNeighbors(_140784410_Node* n, _140784410_SmallArray* out) = 0;
-    virtual bool IsGoal(_140784410_Node* n) = 0;
+    virtual void GetNeighbors(Node* n, SmallArray* out) = 0;
+    virtual bool IsGoal(Node* n) = 0;
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    _140784410_Node* buckets[20];
-    _140784410_Node* bestNode;
-    _140784410_Node* curNode;
+    Node* buckets[20];
+    Node* bestNode;
+    Node* curNode;
     uint8_t pad120[0x18];
-    _140784410_SmallArray arr;
+    SmallArray arr;
 
     bool AdvanceSearch();
 };
 
-extern "C" void AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode(void* ctx, _140784410_Node* n);
+extern "C" void AStarQueue_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_AddNode(void* ctx, Node* n);
 
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
-bool _140784410_SearchCtx::AdvanceSearch() {
+bool SearchCtx::AdvanceSearch() {
     if (IsGoal(curNode)) {
         bestNode = curNode;
         curNode = 0;
@@ -322,7 +413,7 @@ bool _140784410_SearchCtx::AdvanceSearch() {
     arr.Clear();
     GetNeighbors(curNode, &arr);
     for (uint32_t i = 0; i < arr.size; ++i) {
-        _140784410_Node* n = arr.Data()[i];
+        Node* n = arr.Data()[i];
         float f0 = n->f00;
         float f1 = n->f04;
         if (n->prev) {
@@ -333,7 +424,7 @@ bool _140784410_SearchCtx::AdvanceSearch() {
         }
         n->prev = 0;
         n->next = 0;
-        _140784410_Node* cur = curNode;
+        Node* cur = curNode;
         if (cur->f00 > f0) {
             n->f00 = cur->f00;
         }
@@ -348,9 +439,9 @@ bool _140784410_SearchCtx::AdvanceSearch() {
             bestNode = n;
         }
     }
-    _140784410_Node* next = 0;
+    Node* next = 0;
     uint32_t i = 0;
-    _140784410_Node** b = buckets;
+    Node** b = buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;
@@ -368,4 +459,4 @@ bool _140784410_SearchCtx::AdvanceSearch() {
     curNode = next;
     return false;
 }
-}   // namespace ns_AStarSearch_BuildPathStep_NavMeshSearchClosePoint
+}   // namespace ns_AStarSearch_BuildPathStep_BSFastNavmeshTriLocation

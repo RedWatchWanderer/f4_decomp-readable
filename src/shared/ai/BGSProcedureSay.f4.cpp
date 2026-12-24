@@ -21,7 +21,7 @@ class TESTopicInfo;
 extern class TESTopic *ExtraDataList_GetExtraSayToTopic(ExtraDataList *self);
 extern class DialogueItem *ExtraDataList_GetExtraSayToTopicDialogueItem(ExtraDataList *self);
 extern class IPackageData *
-BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(void *self, unsigned int aiIndex,
+BGSProcedureBase_ParameterArray_GetParam_2(void *self, unsigned int aiIndex,
               class BGSPackageDataList &aPackageDataList);
 extern TESTopicInfo *BGSPackageDataTopic_GetTopicInfo(BGSPackageDataTopic *self,
                                    TESObjectREFR *speaker,
@@ -36,7 +36,7 @@ extern void AIProcess_SetActionHeadTrackTarget(AIProcess *self, class Actor *apF
 extern bool PlayerCharacter_IsSleepingorResting(PlayerCharacter *self);
 extern int Actor_GetProcessLevel(Actor const *self);
 extern bool Actor_GetEssential(Actor const *self, bool abIncludeProtected);
-extern bool AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(AIProcess *self, class Actor *apActor,
+extern bool AIProcess_ProcessGreet_TESTopic(AIProcess *self, class Actor *apActor,
                           class TESTopic *apGreetTopic,
                           class TESTopicInfo *apGreetTopicInfo, bool abForceSub,
                           bool abStop, bool abQue, bool abSayCallBack);
@@ -181,7 +181,7 @@ public:
   unsigned uiFlags;
   void *pFlagOverrides;
   IPackageData *Param(BGSProcessContext &context, unsigned index) const {
-    return BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const_cast<char *>(Parameters), index,
+    return BGSProcedureBase_ParameterArray_GetParam_2(const_cast<char *>(Parameters), index,
                          context.GetPackageData());
   }
   bool BoolParam(BGSProcessContext &context, unsigned index,
@@ -214,7 +214,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
     BGSPackageDataList &packageData = arContext.GetPackageData();
     TESObjectREFR *resolved = 0;
     IAITarget *targetData = static_cast<TargetData *>(
-        BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(const_cast<char *>(Parameters), 1, packageData));
+        BGSProcedureBase_ParameterArray_GetParam_2(const_cast<char *>(Parameters), 1, packageData));
     TargetContext targContext(actor, arContext.rParams.package);
     Actor *targetActor;
     if (targetData) {
@@ -257,7 +257,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
             (actor->movementFlags & 0x1e0000) == 0xe0000)) {
         if (targetActor)
           actor->SetDialogueItemTarget(targetActor->GetActorHandle());
-        AIProcess_ProcessGreet_Actor_TESTopic_TESTopicInfo_bool_bool_bool_bool(process, actor, topic, info, forceSub, false, true, true);
+        AIProcess_ProcessGreet_TESTopic(process, actor, topic, info, forceSub, false, true, true);
       } else {
         DialogueItem voice;
         if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.ptr, info, 0, 0)) {

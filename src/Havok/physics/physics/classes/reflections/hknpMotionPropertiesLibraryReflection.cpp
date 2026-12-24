@@ -44,7 +44,7 @@ struct hkFinishLoadedObjectFlag
     int m_finishing;
 };
 
-struct hkMemoryResourceContainer_141de9030
+struct LocalHkMemoryResourceContainer
 {
     void* vtable;
     long long m_field0;
@@ -56,13 +56,13 @@ struct hkMemoryResourceContainer_141de9030
 };
 
 extern "C" {
-void hknpMotionPropertiesLibrary_ctor(hkMemoryResourceContainer_141de9030* self, hkFinishLoadedObjectFlag flag);
+void hknpMotionPropertiesLibrary_ctor(LocalHkMemoryResourceContainer* self, hkFinishLoadedObjectFlag flag);
 }
 
 void* getVtablehknpMotionPropertiesLibrary()
 {
     hkFinishLoadedObjectFlag flag = {0};
-    hkMemoryResourceContainer_141de9030 obj;
+    LocalHkMemoryResourceContainer obj;
     hknpMotionPropertiesLibrary_ctor(&obj, flag);
     return obj.vtable;
 }

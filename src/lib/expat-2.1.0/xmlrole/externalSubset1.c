@@ -51,9 +51,9 @@ enum {
     XML_TOK_PROLOG_S = 15
 };
 
-int condSect0_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* condSect0 */
+int condSect0(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* condSect0 */
 int xmlrole_common(PROLOG_STATE *state, int tok);  /* common */
-int internalSubset_2(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* internalSubset */
+int internalSubset(PROLOG_STATE *state, int tok, const char *ptr, const char *end, const struct encoding *enc);  /* internalSubset */
 
 /* src: Expat 2.1.0 xmlrole.c */
 int externalSubset1(PROLOG_STATE *state,
@@ -64,7 +64,7 @@ int externalSubset1(PROLOG_STATE *state,
 {
   switch (tok) {
   case XML_TOK_COND_SECT_OPEN:
-    state->handler = condSect0_2;
+    state->handler = condSect0;
     return XML_ROLE_NONE;
   case XML_TOK_COND_SECT_CLOSE:
     if (state->includeLevel == 0)
@@ -80,7 +80,7 @@ int externalSubset1(PROLOG_STATE *state,
       break;
     return XML_ROLE_NONE;
   default:
-    return internalSubset_2(state, tok, ptr, end, enc);
+    return internalSubset(state, tok, ptr, end, enc);
   }
   return xmlrole_common(state, tok);
 }

@@ -148,7 +148,7 @@ struct COORD_DATA {
 class BGSDefaultObject;
 extern BGSDefaultObject Workshop_MaterialTypeTerrain;
 extern TES *tes_2;
-extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern Actor *pPlayer_2;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -205,14 +205,14 @@ extern class TESObjectCELL *TESDataHandler_GetCellFromWorldCoord(TESDataHandler 
 extern float Actor_IsPointDeepUnderWater(Actor const *self, class NiPoint3 const &arPoint, class TESObjectCELL *apCell,
                            ObjectRefHandle *aphOutWaterHandle);
 extern unsigned int Workshop_GetDefaultWaterMaterialID();
-extern class NiAVObject *TES_Pick_bhkPickData(TES *self, class bhkPickData &arResult);
+extern class NiAVObject *TES_Pick(TES *self, class bhkPickData &arResult);
 extern bool bhkPickData_HasHit(bhkPickData const *self);
 extern class hknpBody const *bhkPickData_GetBody(bhkPickData const *self);
 extern unsigned int bhkUtilFunctions_GetMaterialForShape(class hknpShape const *apShape, unsigned int aKey);
 extern class TESObjectLAND *TESObjectCELL_GetLand(TESObjectCELL *self);
 extern bool TESObjectLAND_GetCoordData(TESObjectLAND const *self, struct COORD_DATA *cdata, class NiPoint3 const &coord,
                           unsigned int auiFlags);
-extern class TESLandTexture *TESObjectLAND_GetMainTexture_u_char_u_short(TESObjectLAND *self, unsigned char acBlock,
+extern class TESLandTexture *TESObjectLAND_GetMainTexture_uchar(TESObjectLAND *self, unsigned char acBlock,
                                            unsigned short asVertIndex);
 extern unsigned int TESLandTexture_GetHavokMaterialType(TESLandTexture const *self);
 extern bool Workshop_IsMatchingMaterial(unsigned int aeMaterial, class BGSDefaultObject const &arMaterialObject);
@@ -245,7 +245,7 @@ static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
   TESObjectCELL *ground = tes_2->interiorCell;
   bool interior = ground != 0;
   if (!interior) {
-    TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_17;
+    TESDataHandler *handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     ground = TESDataHandler_GetCellFromWorldCoord(handler, pos.x, pos.y, TES_GetWorldSpace(tes_2), false);
   }
 
@@ -265,7 +265,7 @@ static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
       CFilter filter(0x60000);
       bhkPickData pd(filter, kfrom, kto);
       pd.CustomCollideLayers = 0x2220e;
-      if (TES_Pick_bhkPickData(tes_2, pd) && bhkPickData_HasHit(&pd)) {
+      if (TES_Pick(tes_2, pd) && bhkPickData_HasHit(&pd)) {
         material = bhkUtilFunctions_GetMaterialForShape(bhkPickData_GetBody(&pd)->m_shape, pd.hitShapeKey);
         hitWithoutMaterial = !material;
       }
@@ -276,7 +276,7 @@ static __forceinline unsigned GetPlacementMaterial(const NiPoint3 &pos) {
   if (!material && !interior && TESObjectCELL_GetLand(ground)) {
     COORD_DATA cdata;
     TESObjectLAND_GetCoordData(TESObjectCELL_GetLand(ground), &cdata, pos, 1);
-    TESLandTexture *texture = TESObjectLAND_GetMainTexture_u_char_u_short(TESObjectCELL_GetLand(ground), cdata.block, cdata.vertexIndex);
+    TESLandTexture *texture = TESObjectLAND_GetMainTexture_uchar(TESObjectCELL_GetLand(ground), cdata.block, cdata.vertexIndex);
     if (texture)
       material = TESLandTexture_GetHavokMaterialType(texture);
   }

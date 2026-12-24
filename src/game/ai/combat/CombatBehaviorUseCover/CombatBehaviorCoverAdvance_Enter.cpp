@@ -647,7 +647,7 @@ public:
 };
 
 // CombatController::CheckMovement.
-bool CombatController_CheckMovement_NiPoint3_float(CombatController* apController, const NiPoint3& arLocation, float afRange);
+bool CombatController_CheckMovement_NiPoint3(CombatController* apController, const NiPoint3& arLocation, float afRange);
 
 // CombatPath::SetSearchRadius and CombatPath::SetSearchDistance under the placeholder names the
 // resolved by symbol address.
@@ -663,7 +663,7 @@ extern const float TWOPI_CombatBehaviorUseCover;       // two pi
 extern const float DEG_1_CombatBehaviorUseCover;       // DEG_1
 extern const float DEG_90_CombatBehaviorUseCover;       // DEG_90
 extern const float DEG_180_CombatBehaviorUseCover;       // DEG_180
-extern const NiPoint3 NiPoint3_ZERO_2;
+extern const NiPoint3 NiPoint3_ZERO;
 
 // Where the actor advances to: the range it interpolates out of its own optimal ranges, how much
 // of the distance left it keeps, and the offsets the cover search's radius, distance and centre
@@ -699,7 +699,7 @@ inline CombatMathUtilities::HalfSpace BuildSearchHalfSpace(float afSearchHeading
                                                                   const NiPoint3& arPoint)
 {
     CombatMathUtilities::HalfSpace kHalfSpace;
-    kHalfSpace.m_Plane.Normal = NiPoint3_ZERO_2;
+    kHalfSpace.m_Plane.Normal = NiPoint3_ZERO;
     kHalfSpace.m_Plane.Normal.x = sinf(afSearchHeading);
     kHalfSpace.m_Plane.Normal.y = cosf(afSearchHeading);
     kHalfSpace.m_Plane.fPosition = kHalfSpace.m_Plane.Normal.Dot(arPoint);
@@ -804,7 +804,7 @@ void CombatBehaviorCoverAdvance::Enter()
             maximumCoverRange.fMinRange = coverRange.fMinRange;
             maximumCoverRange.fMaxRange = fMaximumRange;
 
-            if (CombatController_CheckMovement_NiPoint3_float(GetCombatController(), targetLocation, fMaximumRange))
+            if (CombatController_CheckMovement_NiPoint3(GetCombatController(), targetLocation, fMaximumRange))
             {
                 void* const pSearchStorage =
                     MemoryManager::Instance().Allocate(sizeof(CombatCoverSearch), 0, false);

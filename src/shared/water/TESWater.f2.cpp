@@ -275,13 +275,13 @@ void TESWaterSystem_ToggleWaterRipples(__int64 a0, unsigned char a1, float a2)
     if ((unsigned char)(a1) != (unsigned char)0) {
         if (!(v1012 <= v1014)) {
             *(unsigned char*)((char*)((__int64)(a0)) + 191) = (unsigned char)((unsigned char)1);
-            goto L1407e0a6e;
+            goto LocalL;
         }
     }
-    if ((unsigned char)*(unsigned char*)((char*)((__int64)(a0)) + 191) == (unsigned char)(v1011)) goto L1407e0b50;
+    if ((unsigned char)*(unsigned char*)((char*)((__int64)(a0)) + 191) == (unsigned char)(v1011)) goto LCopy;
     *(unsigned char*)((char*)((__int64)(a0)) + 191) = (unsigned char)((unsigned char)(v1011));
     v1012 = (float)(v1014);
-    L1407e0a6e:;
+    LocalL:;
     v1015 = (unsigned int)((unsigned int)(v1009));
     if ((unsigned int)*(int*)((char*)((__int64)(a0)) + 40) > v1011) {
         do {
@@ -344,7 +344,7 @@ void TESWaterSystem_ToggleWaterRipples(__int64 a0, unsigned char a1, float a2)
             v1015 = (unsigned int)(v1015 + (unsigned int)1);
         } while (v1015 < (unsigned int)*(int*)((char*)(v1013) + 40));
     }
-    L1407e0b50:;
+    LCopy:;
     return;
 }
 }   // namespace ns_TESWaterSystem_ToggleWaterRipples

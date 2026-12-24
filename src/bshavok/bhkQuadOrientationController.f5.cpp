@@ -137,7 +137,7 @@ struct lambda_39e3075390aa3a95e547f87d3239eff7 {
 };
 
 // The lambda's operator(), compiled as its own function.
-BSContainer::ForEachResult lambda_39e30753_operator_call(const lambda_39e3075390aa3a95e547f87d3239eff7& arClosure, const BSTSmartPointer<BSConnectPoint::Parent>& arParent);
+BSContainer::ForEachResult bhkQuadOrientationController_lambda_39e30753_operator_call(const lambda_39e3075390aa3a95e547f87d3239eff7& arClosure, const BSTSmartPointer<BSConnectPoint::Parent>& arParent);
 
 // src: PC_PDB_2019 0x141e165c0
 bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterController& arCC, const NiAVObject* ap3D)
@@ -154,7 +154,7 @@ bhkQuadOrientationController::bhkQuadOrientationController(const bhkCharacterCon
             bhkQuadOrientationControllerUnit::BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent> > current = pParents->ParentA.begin();
             bhkQuadOrientationControllerUnit::BSTArrayIterator<BSTSmartPointer<BSConnectPoint::Parent> > last = pParents->ParentA.end();
             while (current != last) {
-                if (lambda_39e30753_operator_call(visit, *current) != BSContainer::kContinue)
+                if (bhkQuadOrientationController_lambda_39e30753_operator_call(visit, *current) != BSContainer::kContinue)
                     break;
                 ++current;
             }

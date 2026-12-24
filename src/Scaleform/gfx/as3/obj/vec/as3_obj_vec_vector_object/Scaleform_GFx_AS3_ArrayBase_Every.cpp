@@ -1,7 +1,7 @@
 #include "f4_common.h"
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void *);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
-extern void Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(void *, void *);
+extern void Scaleform_GFx_AS3_Value_ctor_Object(void *, void *);
 extern void Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(void *, const void *, const void *, void *, unsigned,
                           void *, bool);
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(void *);
@@ -57,7 +57,7 @@ public:
   Value() : flags(0), bonus(0) {}
   Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
   static const Value &GetUndefined();
-  Value(Object &obj) { Scaleform_GFx_AS3_Value_ctor_Scaleform_GFx_AS3_Object(this, &obj); }
+  Value(Object &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src) : flags(src.flags), bonus(src.bonus), data(src.data) {
     if (src.kind() > 9) {
       if (flag(src.flags, 9))

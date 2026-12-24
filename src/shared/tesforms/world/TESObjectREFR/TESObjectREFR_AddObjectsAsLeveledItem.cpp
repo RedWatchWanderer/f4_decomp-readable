@@ -28,8 +28,8 @@ class TESBoundObject : public TESForm
 {
 };
 
-BaseFormComponent* TESForm_GetFormComponent_TESForm_2(const TESForm* apForm, uint32_t auiType);   // TESForm::GetFormComponent
-void NotifyRegisteredManager_140152980(void* apForm, uint32_t auiChangeFlags);   // TESForm::ForceChange
+BaseFormComponent* TESForm_GetFormComponent_2(const TESForm* apForm, uint32_t auiType);   // TESForm::GetFormComponent
+void NotifyRegisteredManager(void* apForm, uint32_t auiChangeFlags);   // TESForm::ForceChange
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -326,8 +326,8 @@ public:
     unsigned int iGlobalFlags;   // 360
 };
 
-extern Main* appMain_2;              // the game's main object
-extern BGSSaveLoadGame* pSaveLoadGame_2;   // the save/load manager
+extern Main* appMain;              // the game's main object
+extern BGSSaveLoadGame* pSaveLoadGame;   // the save/load manager
 
 class TESObjectREFR : public TESForm
 {
@@ -344,7 +344,7 @@ public:
         }
         else if (data.pObjectReference)
         {
-            TESContainer* pContainer = static_cast<TESContainer*>(TESForm_GetFormComponent_TESForm_2(data.pObjectReference, 'TNCC'));
+            TESContainer* pContainer = static_cast<TESContainer*>(TESForm_GetFormComponent_2(data.pObjectReference, 'TNCC'));
             if (pContainer)
             {
                 BGSInventoryItem& rScratch = BGSInventoryItem::GetScratchItem();
@@ -400,6 +400,6 @@ void TESObjectREFR::AddObjectsAsLeveledItem(const BSScrapArray<CALCED_OBJECT>& a
         }
     }
 
-    if (appMain_2->bOnIdle && (!pSaveLoadGame_2->IsLoading() || pSaveLoadGame_2->IsSaving()))
-        NotifyRegisteredManager_140152980(this, 0x8000000);
+    if (appMain->bOnIdle && (!pSaveLoadGame->IsLoading() || pSaveLoadGame->IsSaving()))
+        NotifyRegisteredManager(this, 0x8000000);
 }

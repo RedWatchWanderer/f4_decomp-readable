@@ -1,4 +1,5 @@
 // Functions of game/interface/PipboyObject in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <vector>
@@ -7,12 +8,13 @@
 #include <string.h>
 #include <intrin.h>
 #include <new>
+#include "BSTArray_inst.h"
 #include <stdint.h>
 
 // @f4 0x140c312d0
 namespace ns_PipboyObject_ctor {
-extern "C" uint32_t BSTScatterTableKernel_deadbeef_197;
-extern "C" uint32_t BSTScatterTableKernel_deadbeef_12;
+extern "C" uint32_t BSTScatterTableKernel_deadbeef_PipboyValue;
+extern "C" uint32_t BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy;
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* apBase);
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
 
@@ -60,8 +62,8 @@ class PipboyObject : public PipboyValue {
 public:
     PipboyObject(PipboyValue* apParent);
 
-    ScatterTableStandin<&BSTScatterTableKernel_deadbeef_197> MemberMap;
-    ScatterTableStandin<&BSTScatterTableKernel_deadbeef_12> AddedMemberIds;
+    ScatterTableStandin<&BSTScatterTableKernel_deadbeef_PipboyValue> MemberMap;
+    ScatterTableStandin<&BSTScatterTableKernel_deadbeef_uint_BSTSetKeyValuePolicy> AddedMemberIds;
     HeapArrayStandin RemovedMemberIds;
     bool bNewlyCreated;
 };
@@ -75,7 +77,7 @@ PipboyObject::PipboyObject(PipboyValue* apParent)
 // @f4 0x140c31350
 namespace ns_PipboyObject_dtor {
 // src: RTTI (PipboyObject : PipboyValue). Destructor: clears its entries (Clear), destroys its array
-// (+0x78) and its members at +0x50 (BSTScatterTableBase_dtor_ExtraDataList) and +0x20 (BSTScatterTableBase_dtor_PipboyObject), then the PipboyValue part
+// (+0x78) and its members at +0x50 (BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy) and +0x20 (BSTScatterTableBase_dtor_PipboyValue), then the PipboyValue part
 // (PipboyValue_dtor).
 
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();                     // ~BSTArrayBase
@@ -95,16 +97,16 @@ public:
 
 struct NameMap
 {
-    ~NameMap() throw() { BSTScatterTableBase_dtor_PipboyObject(); }
-    void BSTScatterTableBase_dtor_PipboyObject() throw();
+    ~NameMap() throw() { BSTScatterTableBase_dtor_PipboyValue(); }
+    void BSTScatterTableBase_dtor_PipboyValue() throw();
 
     char unk00[0x30];
 };
 
 struct Member
 {
-    ~Member() throw() { BSTScatterTableBase_dtor_ExtraDataList(); }
-    void BSTScatterTableBase_dtor_ExtraDataList() throw();
+    ~Member() throw() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(); }
+    void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy() throw();
 
     char unk00[0x28];
 };
@@ -1089,15 +1091,15 @@ public:
 };
 extern void PipboyValue_SerializeChanges(PipboyValue *, BSBinarySerializer &, bool);
 extern unsigned PipboyValue_GetId(const PipboyValue *);
-extern void BSByteBuffer_Write_void_u_int64(BSByteBuffer *, const void *, unsigned __int64);
-extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned &, unsigned, unsigned);
+extern void BSByteBuffer_Write(BSByteBuffer *, const void *, unsigned __int64);
+extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 extern unsigned BSFixedString_QLength(const BSFixedString *);
 extern const char *BSFixedString_QString(const BSFixedString *);
 extern unsigned __int64 BSBinarySerializer_Serialize(BSBinarySerializer *, const char *,
                                       unsigned __int64);
-extern void BSTScatterTableKernel_NoOpFunctor_u_int_u_int_ExtraDataList(const unsigned &, const unsigned &);
+extern void BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(const unsigned &, const unsigned &);
 inline void writeCount(BSBinarySerializer &out, unsigned short n) {
-  BSByteBuffer_Write_void_u_int64(out.buffer, &n, sizeof(n));
+  BSByteBuffer_Write(out.buffer, &n, sizeof(n));
 }
 struct Member {
   BSFixedString name;
@@ -1178,7 +1180,7 @@ struct AddedIds {
   Table<Id> table;
   bool contains(const unsigned &key) const {
     unsigned crc;
-    BSCRC32_GenerateCRC_u_int_u_int_u_int(crc, key, 0);
+    BSCRC32_GenerateCRC_2(crc, key, 0);
     if (table.entries) {
       Id *entry = table.entries + (crc & (table.capacity - 1));
       if (entry && entry->next) {
@@ -1196,7 +1198,7 @@ struct AddedIds {
     if (entry) {
       for (unsigned i = table.capacity; i--; ++entry) {
         if (entry->next) {
-          BSTScatterTableKernel_NoOpFunctor_u_int_u_int_ExtraDataList(entry->key, entry->key);
+          BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(entry->key, entry->key);
           entry->next = 0;
         }
       }
@@ -1235,7 +1237,7 @@ void PipboyObject::SerializeChanges(BSBinarySerializer &arSerializer,
     for (auto &entry : MemberMap) {
       unsigned id = PipboyValue_GetId(entry.value);
       if (abFullSerialize || AddedMemberIds.contains(id)) {
-        BSByteBuffer_Write_void_u_int64(arSerializer.buffer, &id, sizeof(id));
+        BSByteBuffer_Write(arSerializer.buffer, &id, sizeof(id));
         const BSFixedString &name = entry.name;
         const unsigned length = BSFixedString_QLength(&name);
         BSBinarySerializer_Serialize(&arSerializer, BSFixedString_QString(&name), length);
@@ -1246,12 +1248,334 @@ void PipboyObject::SerializeChanges(BSBinarySerializer &arSerializer,
   writeCount(arSerializer, static_cast<unsigned short>(deleted));
   if (removed && !abFullSerialize)
     for (auto &value : RemovedMemberIds)
-      BSByteBuffer_Write_void_u_int64(arSerializer.buffer, &value, sizeof(value));
+      BSByteBuffer_Write(arSerializer.buffer, &value, sizeof(value));
   AddedMemberIds.clear();
   RemovedMemberIds.clear();
   bNewlyCreated = false;
 }
 }   // namespace ns_PipboyObject_SerializeChanges
+
+// @f4 0x140c31a60
+#pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
+namespace ns_PipboyObject_AddMember {
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+
+// src: PC_PDB_2019 (BSIntToType and BSCRC32::CRC)
+template <int N>
+struct BSIntToType {};
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
+    void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
+
+    template <class T>
+    inline unsigned int CRC(const T& arData, unsigned int auiSeed, BSIntToType<4>)
+    {
+        unsigned int hash;
+        GenerateCRC(hash, reinterpret_cast<const unsigned int&>(arData), auiSeed);
+        return hash;
+    }
+
+    template <class T>
+    inline unsigned int CRC(const T& arData, unsigned int auiSeed, BSIntToType<8>)
+    {
+        unsigned int hash;
+        GenerateCRC(hash, reinterpret_cast<const unsigned __int64&>(arData), auiSeed);
+        return hash;
+    }
+
+    template <class T>
+    inline unsigned int CRC(const T& arData, unsigned int auiSeed = 0)
+    {
+        return CRC(arData, auiSeed, BSIntToType<sizeof(T)>());
+    }
+}
+
+// src: PC_PDB_2019 (scatter table types). Field names follow their use.
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+    inline unsigned int operator()(const Key& key) const
+    {
+        return BSCRC32::CRC(key);
+    }
+};
+
+struct BSTScatterTableDefaultKVStorage {};
+struct BSTSetKeyValuePolicy {};
+
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    BSTScatterTableEntry(BSTScatterTableEntry* aNext, const Key& aKey, const Value& aValue)
+        : key(aKey), value(aValue), next(aNext)
+    {}
+
+    Key key;
+    Value value;
+    BSTScatterTableEntry* next;
+};
+
+template <class Key>
+struct BSTScatterTableEntry<Key, Key, BSTSetKeyValuePolicy>
+{
+    BSTScatterTableEntry(BSTScatterTableEntry* aNext, const Key& aKey, const Key&)
+        : key(aKey), next(aNext)
+    {}
+
+    Key key;
+    BSTScatterTableEntry* next;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+    size_t reserved;
+    Entry* entries;
+};
+
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int MinimumCapacity>
+struct BSTScatterTableTraits
+{
+    typedef Key key_type;
+    typedef Value value_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef HashPolicy hash_policy;
+    typedef Allocator allocator_type;
+};
+
+template <class Traits> class BSTScatterTableKernel;
+
+template <class Traits>
+class BSTScatterTableBase
+{
+    friend class BSTScatterTableKernel<Traits>;
+
+    void Rehash();
+
+protected:
+    typedef typename Traits::entry_type entry_type;
+
+    unsigned int reserved;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeCursor;
+    entry_type* sentinel;
+    typename Traits::allocator_type allocator;
+};
+
+template <class Traits>
+class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
+{
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::value_type value_type;
+    typedef typename Traits::entry_type entry_type;
+
+public:
+    struct NoOpPreviousValueFunctor
+    {
+        void operator()(const value_type&) {}
+    };
+
+    static void ConstructEntry(entry_type* entry, entry_type* next, const key_type& key, const value_type& value)
+    {
+        new (entry) entry_type(next, key, value);
+    }
+
+    // src: PC_PDB_2019 (the corresponding map kernel method)
+    entry_type* GetNewEntry(entry_type* entries)
+    {
+        entry_type* freeEntry = nullptr;
+        if (this->freeCount)
+        {
+            do
+            {
+                this->freeCursor = (this->freeCursor - 1) & (this->capacity - 1);
+                entry_type* candidate = &entries[this->freeCursor];
+                if (!candidate->next)
+                    freeEntry = candidate;
+            } while (!freeEntry);
+            --this->freeCount;
+        }
+        return freeEntry;
+    }
+
+    template <class PreviousValueFunctor>
+    bool SetAt(entry_type* entries, unsigned int hash, const key_type& key, const value_type& value,
+        PreviousValueFunctor& previousValue)
+    {
+        if (!entries)
+            return false;
+
+        entry_type* bucket = &entries[hash & (this->capacity - 1)];
+        if (!bucket->next)
+        {
+            ConstructEntry(bucket, this->sentinel, key, value);
+            --this->freeCount;
+            return true;
+        }
+
+        entry_type* entry = bucket;
+        do
+        {
+            if (entry->key.pData == key.pData)
+            {
+                previousValue(entry->value);
+                entry->value = value;
+                return true;
+            }
+            entry = entry->next;
+        } while (entry != this->sentinel);
+
+        entry_type* freeEntry = GetNewEntry(entries);
+        if (!freeEntry)
+            return false;
+
+        const unsigned int homeHash = typename Traits::hash_policy()(bucket->key);
+        entry_type* home = &entries[homeHash & (this->capacity - 1)];
+        if (bucket == home)
+        {
+            ConstructEntry(freeEntry, bucket->next, key, value);
+            bucket->next = freeEntry;
+        }
+        else
+        {
+            entry_type* previous = home;
+            while (previous->next != bucket)
+                previous = previous->next;
+            memcpy_s(freeEntry, sizeof(entry_type), bucket, sizeof(entry_type));
+            previous->next = freeEntry;
+            ConstructEntry(bucket, this->sentinel, key, value);
+        }
+        return true;
+    }
+
+    __forceinline void Insert(const key_type& key, const value_type& value)
+    {
+        unsigned int hash = typename Traits::hash_policy()(key);
+        NoOpPreviousValueFunctor previousValue;
+        while (!SetAt(this->allocator.entries, hash, key, value, previousValue))
+            this->Rehash();
+    }
+
+    __forceinline bool InsertKeyAt(entry_type* entries, unsigned int hash, const key_type& key)
+    {
+        if (!entries)
+            return false;
+
+        entry_type* bucket = &entries[hash & (this->capacity - 1)];
+        if (!bucket->next)
+        {
+            bucket->next = this->sentinel;
+            bucket->key = key;
+            --this->freeCount;
+            return true;
+        }
+
+        entry_type* entry = bucket;
+        do
+        {
+            if (entry->key == key)
+                return true;
+            entry = entry->next;
+        } while (entry != this->sentinel);
+
+        entry_type* freeEntry = GetNewEntry(entries);
+        if (!freeEntry)
+            return false;
+
+        const unsigned int homeHash = typename Traits::hash_policy()(bucket->key);
+        entry_type* home = &entries[homeHash & (this->capacity - 1)];
+        if (bucket == home)
+        {
+            freeEntry->next = bucket->next;
+            freeEntry->key = key;
+            bucket->next = freeEntry;
+        }
+        else
+        {
+            entry_type* previous = home;
+            while (previous->next != bucket)
+                previous = previous->next;
+            memcpy_s(freeEntry, sizeof(entry_type), bucket, sizeof(entry_type));
+            previous->next = freeEntry;
+            bucket->next = this->sentinel;
+            bucket->key = key;
+        }
+        return true;
+    }
+
+    __forceinline void Insert(const key_type& key)
+    {
+        unsigned int hash = typename Traits::hash_policy()(key);
+        while (!InsertKeyAt(this->allocator.entries, hash, key))
+            this->Rehash();
+    }
+};
+
+template <class Key, class Value>
+struct BSTDefaultScatterTable : BSTScatterTableDefaultHashPolicy<Key>, BSTScatterTableDefaultKVStorage,
+    BSTScatterTableKernel<BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage,
+        BSTScatterTableDefaultHashPolicy<Key>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> >
+{};
+
+template <class Key, class Value, template <class, class> class Table>
+class BSTHashMap : public Table<Key, Value>
+{};
+
+template <class Key, template <class> class HashPolicy>
+class BSTSet : public HashPolicy<Key>, public BSTSetKeyValuePolicy,
+    public BSTScatterTableKernel<BSTScatterTableTraits<Key, Key, BSTSetKeyValuePolicy, HashPolicy<Key>,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<Key, Key, BSTSetKeyValuePolicy> >, 8> >
+{};
+
+// src: PC_PDB_2019 (class layout and members)
+class PipboyValue
+{
+public:
+    virtual ~PipboyValue();
+    unsigned int GetId() const;
+
+protected:
+    void SetDirty();
+
+private:
+    unsigned int uiId;
+    bool IsDirtyToGame;
+    bool IsDirtyToCompanion;
+    PipboyValue* pParentValue;
+};
+
+// src: PC_PDB_2019 (class layout and members)
+class PipboyObject : public PipboyValue
+{
+public:
+    void RemoveMember(const BSFixedString& arName);
+
+private:
+    void AddMember(const BSFixedString& arName, PipboyValue* apMember);
+
+    BSTHashMap<BSFixedString, PipboyValue*, BSTDefaultScatterTable> MemberMap;
+    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> AddedMemberIds;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> RemovedMemberIds;
+    bool bNewlyCreated;
+};
+
+static_assert(sizeof(PipboyValue) == 24, "PipboyValue layout");
+static_assert(sizeof(PipboyObject) == 152, "PipboyObject layout");
+
+// src: PC_PDB_2019 0x140c31a60
+void PipboyObject::AddMember(const BSFixedString& arName, PipboyValue* apMember)
+{
+    RemoveMember(arName);
+    MemberMap.Insert(arName, apMember);
+    AddedMemberIds.Insert(apMember->GetId());
+    SetDirty();
+}
+}   // namespace ns_PipboyObject_AddMember
+#pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x140c31c50
 namespace ns_PipboyObject_RecordRemovedMember {
@@ -1400,9 +1724,9 @@ void PipboyObject::RecordRemovedMember(unsigned id)
 }   // namespace ns_PipboyObject_RecordRemovedMember
 
 // @f4 0x140c31da0
-namespace ns_lambda_80efccc5_operator_call {
+namespace ns_PipboyObject_lambda_80efccc5_operator_call {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_80efccc5_operator_call(char* arg0, char* arg1, char* arg2)
+uint32_t PipboyObject_lambda_80efccc5_operator_call(char* arg0, char* arg1, char* arg2)
 {
     uint8_t value1 = *reinterpret_cast<uint8_t*>((arg2 + 0xC));
     if (value1 != 0) {
@@ -1411,12 +1735,12 @@ uint32_t lambda_80efccc5_operator_call(char* arg0, char* arg1, char* arg2)
     }
     return 1;
 }
-}   // namespace ns_lambda_80efccc5_operator_call
+}   // namespace ns_PipboyObject_lambda_80efccc5_operator_call
 
 // @f4 0x140c31dd0
-namespace ns_lambda_80efccc5_helper_func_cdecl {
+namespace ns_PipboyObject_lambda_80efccc5_helper_func_cdecl {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t lambda_80efccc5_helper_func_cdecl(char* arg0, char* arg1)
+uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* arg0, char* arg1)
 {
     uint8_t value1 = *reinterpret_cast<uint8_t*>((arg1 + 0xC));
     if (value1 != 0) {
@@ -1425,10 +1749,10 @@ uint32_t lambda_80efccc5_helper_func_cdecl(char* arg0, char* arg1)
     }
     return 1;
 }
-}   // namespace ns_lambda_80efccc5_helper_func_cdecl
+}   // namespace ns_PipboyObject_lambda_80efccc5_helper_func_cdecl
 
 // @f4 0x140c31e30
-namespace ns_lambda_63c61677_operator_call {
+namespace ns_PipboyObject_lambda_63c61677_operator_call {
 struct FlagHolder
 {
     uint8_t value;
@@ -1451,7 +1775,7 @@ struct TargetInterface
     uint8_t unknown00d;
 };
 
-int lambda_63c61677_operator_call(SourceObject* object, void* owner, TargetInterface* target)
+int PipboyObject_lambda_63c61677_operator_call(SourceObject* object, void* owner, TargetInterface* target)
 {
     uint8_t flag = object->unknown000->value;
     if (flag != 0 || target->unknown00d != 0)
@@ -1460,10 +1784,10 @@ int lambda_63c61677_operator_call(SourceObject* object, void* owner, TargetInter
     }
     return 1;
 }
-}   // namespace ns_lambda_63c61677_operator_call
+}   // namespace ns_PipboyObject_lambda_63c61677_operator_call
 
 // @f4 0x140c31e90
-namespace ns_lambda_0001852e_operator_call {
+namespace ns_PipboyObject_lambda_0001852e_operator_call {
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
@@ -1536,11 +1860,11 @@ struct SerializeMembersClosure
     const PipboyObjectData* object;    // 08
     BSBinarySerializer* serializer;    // 10
 
-    BSContainer::ForEachResult lambda_0001852e_operator_call(const BSFixedString& arKey, PipboyValue* apMember) const;
+    BSContainer::ForEachResult PipboyObject_lambda_0001852e_operator_call(const BSFixedString& arKey, PipboyValue* apMember) const;
 };
 
 // Writes the member id and name when every member is sent or the id is in the object set.
-BSContainer::ForEachResult SerializeMembersClosure::lambda_0001852e_operator_call(const BSFixedString& arKey, PipboyValue* apMember) const
+BSContainer::ForEachResult SerializeMembersClosure::PipboyObject_lambda_0001852e_operator_call(const BSFixedString& arKey, PipboyValue* apMember) const
 {
     unsigned int uimemberId = apMember->GetId();
     bool send = *full;
@@ -1573,24 +1897,24 @@ BSContainer::ForEachResult SerializeMembersClosure::lambda_0001852e_operator_cal
     }
     return BSContainer::Continue;
 }
-}   // namespace ns_lambda_0001852e_operator_call
+}   // namespace ns_PipboyObject_lambda_0001852e_operator_call
 
 // @f4 0x140c31f70
-namespace ns_lambda_7c121ccf_operator_call {
+namespace ns_PipboyObject_lambda_7c121ccf_operator_call {
 struct Owner;
 struct Item;
-void BSByteBuffer_Write_void_u_int64(Owner* owner, Item* item, uint32_t kind);
+void BSByteBuffer_Write(Owner* owner, Item* item, uint32_t kind);
 
 // Hands each item to the captured owner as kind 4; always continues.
-int lambda_7c121ccf_operator_call(Owner*** capture, Item* item)
+int PipboyObject_lambda_7c121ccf_operator_call(Owner*** capture, Item* item)
 {
-    BSByteBuffer_Write_void_u_int64(**capture, item, 4);
+    BSByteBuffer_Write(**capture, item, 4);
     return 1;
 }
-}   // namespace ns_lambda_7c121ccf_operator_call
+}   // namespace ns_PipboyObject_lambda_7c121ccf_operator_call
 
 // @f4 0x140c31f90
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject {
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue {
 // BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
 class BSFixedString {
 public:
@@ -1650,7 +1974,7 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32
     }
     return removed;
 }
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue
 
 // @f4 0x140c320c0
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_7c121ccf {
@@ -1670,14 +1994,14 @@ struct Writer {
     Archive* archive;
 };
 
-void BSByteBuffer_Write_void_u_int64(void* stream, const void* data, uint32_t length);
+void BSByteBuffer_Write(void* stream, const void* data, uint32_t length);
 
 uint32_t BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_7c121ccf(const UIntArray* array, Writer* writer)
 {
     const uint32_t* begin = array->begin();
     const uint32_t* end = array->end();
     for (const uint32_t* item = begin; item != end; ++item) {
-        BSByteBuffer_Write_void_u_int64(writer->archive->stream, item, sizeof(*item));
+        BSByteBuffer_Write(writer->archive->stream, item, sizeof(*item));
     }
     return 1;
 }
@@ -1729,7 +2053,7 @@ struct Table {
     }
 };
 
-extern int lambda_0001852e_operator_call(void* visitor, Entry* entry, void* value);
+extern int PipboyObject_lambda_0001852e_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
 void BSTScatterTableBase_ForEachImpl_lambda_0001852e(Table* table, void* visitor)
@@ -1738,7 +2062,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0001852e(Table* table, void* visitor
     Entry* end = table->end();
     int result = 1;
     while (it.current != end && result == 1) {
-        result = lambda_0001852e_operator_call(visitor, it.current, it.current->value);
+        result = PipboyObject_lambda_0001852e_operator_call(visitor, it.current, it.current->value);
         do {
             it.current++;
         } while (it.current < it.limit && !it.current->next);
@@ -1826,25 +2150,25 @@ void Traverse(Table* table, Visitor* vis) {
 
 // @f4 0x140c32290
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_80efccc5 {
-struct _140c32290_Obj {
+struct Obj {
     void (**vtbl)(...);
     uint32_t pad08;
     uint8_t bFlag;
     void Call8() {
-        reinterpret_cast<void (*)(_140c32290_Obj*)>(vtbl[1])(this);
+        reinterpret_cast<void (*)(Obj*)>(vtbl[1])(this);
     }
 };
-struct _140c32290_Entry {
+struct Entry {
     uint64_t key;
-    _140c32290_Obj* val;
-    _140c32290_Entry* next;
+    Obj* val;
+    Entry* next;
 };
 
-struct _140c32290_Iter {
-    _140c32290_Entry* cur;
-    _140c32290_Entry* end;
+struct Iter {
+    Entry* cur;
+    Entry* end;
 
-    _140c32290_Iter(_140c32290_Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
@@ -1866,26 +2190,26 @@ struct _140c32290_Iter {
     }
 };
 
-struct _140c32290_Table {
+struct Table {
     uint32_t pad0;
     uint32_t cap;
     uint8_t pad1[0x18];
-    _140c32290_Entry* entries;
+    Entry* entries;
 
-    _140c32290_Iter Begin() const {
-        return _140c32290_Iter(entries, cap);
+    Iter Begin() const {
+        return Iter(entries, cap);
     }
 
-    _140c32290_Entry* End() const {
+    Entry* End() const {
         return entries ? entries + cap : 0;
     }
 };
 
 // Iterates occupied hash-table entries and invokes the entry visitor.
 // src: PC_PDB_2019 0x140c32290
-void _140c32290_TraverseEntries(_140c32290_Table* table) {
-    _140c32290_Iter it = table->Begin();
-    _140c32290_Entry* end = table->End();
+void TraverseEntries(Table* table) {
+    Iter it = table->Begin();
+    Entry* end = table->End();
     while (it.cur != end) {
         if (it.cur->val->bFlag) {
             it.cur->val->Call8();
@@ -1896,7 +2220,7 @@ void _140c32290_TraverseEntries(_140c32290_Table* table) {
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_80efccc5
 
 // @f4 0x140c32320
-namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_PipboyValue_bool {
+namespace ns_BSTScatterTableBase_KillTable_PipboyValue {
 struct Slot {
     void* field_00;
     void* field_08;
@@ -1920,7 +2244,7 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_void_BSFixedString_PipboyValue_bool(Container* container, void (*callback)(Slot*, void**), bool release)
+void BSTScatterTableBase_KillTable_PipboyValue(Container* container, void (*callback)(Slot*, void**), bool release)
 {
     Slot* slot = container->data;
     if (slot) {
@@ -1950,10 +2274,10 @@ void BSTScatterTableBase_KillTable_void_BSFixedString_PipboyValue_bool(Container
     container->field_08 = container->count;
     container->field_0c = container->count;
 }
-}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_PipboyValue_bool
+}   // namespace ns_BSTScatterTableBase_KillTable_PipboyValue
 
 // @f4 0x140c323e0
-namespace ns_BSTScatterTableKernel_SetAt_PipboyObject {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor {
 // BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
 class BSFixedString
 {
@@ -1978,10 +2302,10 @@ struct ScatterEntry
 };
 
 // CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
+void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_PipboyObject(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_PipboyValue(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -1991,7 +2315,7 @@ struct ScatterTable
 	uint32_t m_lastFree;           // 0C
 	ScatterEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_PipboyObject(ScatterEntry* a_entries);
+	ScatterEntry* BSTScatterTableKernel_GetNewEntry_PipboyValue(ScatterEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
 	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
@@ -2005,11 +2329,11 @@ struct ScatterTable
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_PipboyObject(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_PipboyObject(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value)
 {
 	bool inserted = false;
 	if (a_entries) {
@@ -2024,13 +2348,13 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_PipboyObject(ScatterEntry* a_entr
 				found->m_value = a_value;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyObject(a_entries);
+				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyValue(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, (unsigned long long)entry->m_key.m_data, 0);
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
 					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_PipboyObject(freeEntry, entry->m_next, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_PipboyValue(freeEntry, entry->m_next, a_key, a_value);
 						entry->m_next = freeEntry;
 					} else {
 						ScatterEntry* prev = home;
@@ -2039,7 +2363,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_PipboyObject(ScatterEntry* a_entr
 						}
 						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
 						prev->m_next = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_PipboyObject(entry, m_eolPtr, a_key, a_value);
+						BSTScatterTableKernel_ConstructEntry_PipboyValue(entry, m_eolPtr, a_key, a_value);
 					}
 					inserted = true;
 				}
@@ -2048,10 +2372,10 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_PipboyObject(ScatterEntry* a_entr
 	}
 	return inserted;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor
 
 // @f4 0x140c32550
-namespace ns_BSTScatterTableBase_SetAtImpl_PipboyObject {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKernel {
 struct ScatterTable {
     uint64_t state;
     uint64_t count;
@@ -2060,38 +2384,38 @@ struct ScatterTable {
     void* entries;
 };
 
-void BSTScatterTableBase_Rehash_PipboyObject(ScatterTable* table);
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_PipboyObject(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
+void BSTScatterTableBase_Rehash_PipboyValue(ScatterTable* table);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
+bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
 
 // Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_PipboyObject(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_PipboyObject(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_PipboyObject(table);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
+        BSTScatterTableBase_Rehash_PipboyValue(table);
     }
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_PipboyObject
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableKernel
 
 // @f4 0x140c32680
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor {
-void BSFixedString_ctor_BSFixedString(void*, void*, void*);
+void BSFixedString_ctor_2(void*, void*, void*);
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor(void* apArg1, void* apArg2, void* apArg3)
 {
-    BSFixedString_ctor_BSFixedString(apArg1, apArg2, apArg3);
+    BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     *(void**)((uint8_t*)apArg1 + 8) = *(void**)(apArg3);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyValue_ctor
 
 // @f4 0x140c326b0
-namespace ns_BSTScatterTableEntry_ctor_PipboyObject {
+namespace ns_BSTScatterTableEntry_ctor_PipboyValue {
 extern "C" {
-void BSFixedString_ctor_BSFixedString(void* dst, const void* src);
+void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
 struct PairItem {
@@ -2099,19 +2423,19 @@ struct PairItem {
     uint64_t val;
     uint64_t unk10;
 
-    PairItem* BSTScatterTableEntry_ctor_PipboyObject(uint64_t a, const void* s, const uint64_t& v);
+    PairItem* BSTScatterTableEntry_ctor_PipboyValue(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyObject(uint64_t a, const void* s, const uint64_t& v) {
-    BSFixedString_ctor_BSFixedString(&name, s);
+PairItem* PairItem::BSTScatterTableEntry_ctor_PipboyValue(uint64_t a, const void* s, const uint64_t& v) {
+    BSFixedString_ctor_2(&name, s);
     val = v;
     unk10 = a;
     return this;
 }
-}   // namespace ns_BSTScatterTableEntry_ctor_PipboyObject
+}   // namespace ns_BSTScatterTableEntry_ctor_PipboyValue
 
 // @f4 0x140c32790
-namespace ns_BSTScatterTableBase_dtor_PipboyObject {
+namespace ns_BSTScatterTableBase_dtor_PipboyValue {
 struct TableEntry
 {
     void* key;
@@ -2131,7 +2455,7 @@ struct EntryTable
 
 struct MemoryPool;
 
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyValue(TableEntry* entry, void** value);
+void BSTScatterTableKernel_NoOpFunctor_PipboyValue(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
 void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
 void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
@@ -2147,7 +2471,7 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_PipboyObject(EntryTable* table)
+void BSTScatterTableBase_dtor_PipboyValue(EntryTable* table)
 {
     TableEntry* entry = table->entries;
     if (entry != NULL)
@@ -2157,7 +2481,7 @@ void BSTScatterTableBase_dtor_PipboyObject(EntryTable* table)
         {
             if (entry->next != NULL)
             {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyValue(entry, &entry->value);
+                BSTScatterTableKernel_NoOpFunctor_PipboyValue(entry, &entry->value);
                 entry->next = NULL;
                 BSFixedString_dtor(entry);
             }
@@ -2177,17 +2501,17 @@ void BSTScatterTableBase_dtor_PipboyObject(EntryTable* table)
         table->lastFree = 0;
     }
 }
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyObject
+}   // namespace ns_BSTScatterTableBase_dtor_PipboyValue
 
 // @f4 0x140c32930
-namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject {
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue {
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject(void* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue(void* apArg1, int apArg2)
 {
     *(void**)((char*)apArg1 + 0x10) = 0;
     BSFixedString_dtor(apArg1, apArg2);
@@ -2201,7 +2525,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject(void* apArg1, int a
     }
     return apArg1;
 }
-}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue
 
 // @f4 0x140c32990
 namespace ns_PipboyObject_scalar_deleting_dtor {
@@ -2230,7 +2554,7 @@ void* ScalarDeletingDestructor(PipboyObject* object, unsigned int flags)
 }   // namespace ns_PipboyObject_scalar_deleting_dtor
 
 // @f4 0x140c329f0
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyObject {
+namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyValue {
 class MemoryManager;
 class ArrayAllocator;
 
@@ -2240,7 +2564,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
-void* BSTScatterTableHeapAllocator_Allocate_PipboyObject(ArrayAllocator*, uint32_t count)
+void* BSTScatterTableHeapAllocator_Allocate_PipboyValue(ArrayAllocator*, uint32_t count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2248,10 +2572,10 @@ void* BSTScatterTableHeapAllocator_Allocate_PipboyObject(ArrayAllocator*, uint32
     const size_t elementSize = 24;
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyObject
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyValue
 
 // @f4 0x140c32b70
-namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyObject {
+namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyValue {
 // Stand-in for the object being set up: a link and a payload pointer after the two leading
 // dwords.
 struct ChainTarget
@@ -2262,21 +2586,21 @@ struct ChainTarget
     void* unk10;
 };
 
-void BSFixedString_ctor_BSFixedString(ChainTarget* target, void* key);
+void BSFixedString_ctor_2(ChainTarget* target, void* key);
 
 // Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_PipboyObject(ChainTarget* target, void* payload, void* key, void** link)
+void BSTScatterTableKernel_ConstructEntry_PipboyValue(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
         return;
-    BSFixedString_ctor_BSFixedString(target, key);
+    BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
     target->unk10 = payload;
 }
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_ConstructEntry_PipboyValue
 
 // @f4 0x140c32bc0
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyObject {
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyValue {
 class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2285,17 +2609,17 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void BSTScatterTableHeapAllocator_Deallocate_PipboyObject(void*, void* block)
+void BSTScatterTableHeapAllocator_Deallocate_PipboyValue(void*, void* block)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyObject
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyValue
 
 // @f4 0x140c32d10
-namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyObject {
+namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyValue {
 // BSTScatterTableEntry<BSFixedString, PipboyValue*>: one slot of the hash table.
 struct BSFixedStringPipboyValueEntry {
     void* key;
@@ -2330,7 +2654,7 @@ BSFixedStringPipboyValueEntry* BSFixedStringPipboyValueEntryKernel::GetNewEntry(
     }
     return entry;
 }
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyValue
 
 // @f4 0x140c32d90
 namespace ns_PipboyObject_GetType {
@@ -2341,13 +2665,13 @@ unsigned char PipboyObject_GetType(void* self)
 }   // namespace ns_PipboyObject_GetType
 
 // @f4 0x140c32da0
-namespace ns_BSTHashMapBase_GetValue_PipboyObject {
+namespace ns_BSTHashMapBase_GetValue_PipboyValue {
 struct StandInStruct {
     uint64_t field0;
     uint64_t field8;
 };
 
-void BSTHashMapBase_GetValue_PipboyObject(uint64_t* a, StandInStruct* b, uint64_t* c)
+void BSTHashMapBase_GetValue_PipboyValue(uint64_t* a, StandInStruct* b, uint64_t* c)
 {
     uint64_t* ptr = (uint64_t*)b->field0;
     if (ptr != 0)
@@ -2355,16 +2679,16 @@ void BSTHashMapBase_GetValue_PipboyObject(uint64_t* a, StandInStruct* b, uint64_
         *c = ptr[1];
     }
 }
-}   // namespace ns_BSTHashMapBase_GetValue_PipboyObject
+}   // namespace ns_BSTHashMapBase_GetValue_PipboyValue
 
 // @f4 0x140c32dc0
-namespace ns_BSTScatterTableBase_GetValueImpl_PipboyObject {
+namespace ns_BSTScatterTableBase_GetValueImpl_PipboyValue {
 struct StandInStruct {
     uint64_t field0;
     uint64_t field8;
 };
 
-void BSTScatterTableBase_GetValueImpl_PipboyObject(uint64_t* a, StandInStruct* b, uint64_t* c)
+void BSTScatterTableBase_GetValueImpl_PipboyValue(uint64_t* a, StandInStruct* b, uint64_t* c)
 {
     uint64_t* ptr = (uint64_t*)b->field0;
     if (ptr != 0)
@@ -2372,11 +2696,11 @@ void BSTScatterTableBase_GetValueImpl_PipboyObject(uint64_t* a, StandInStruct* b
         *c = ptr[1];
     }
 }
-}   // namespace ns_BSTScatterTableBase_GetValueImpl_PipboyObject
+}   // namespace ns_BSTScatterTableBase_GetValueImpl_PipboyValue
 
 // @f4 0x140c32de0
-namespace ns_BSTScatterTableKernel_HashToEntry_PipboyObject {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyObject(void* rcx, uint64_t rdx, uint32_t r8) {
+namespace ns_BSTScatterTableKernel_HashToEntry_PipboyValue {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyValue(void* rcx, uint64_t rdx, uint32_t r8) {
     uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
 
     uint64_t mask = static_cast<uint64_t>(r8);
@@ -2386,17 +2710,17 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_PipboyObject(void* rcx, ui
 
     return rdx + (offset * 8);
 }
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_PipboyValue
 
 // @f4 0x140c32e00
-namespace ns_BSTScatterTableKernel_InitializeTable_PipboyObject {
+namespace ns_BSTScatterTableKernel_InitializeTable_PipboyValue {
 struct ArrayObject
 {
     int32_t unk0;
     int32_t count;
 };
 
-void BSTScatterTableKernel_InitializeTable_PipboyObject(ArrayObject* obj, void** data)
+void BSTScatterTableKernel_InitializeTable_PipboyValue(ArrayObject* obj, void** data)
 {
     if (!data)
         return;
@@ -2411,57 +2735,57 @@ void BSTScatterTableKernel_InitializeTable_PipboyObject(ArrayObject* obj, void**
         p = (void**)((uint8_t*)p + 0x18);
     }
 }
-}   // namespace ns_BSTScatterTableKernel_InitializeTable_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_InitializeTable_PipboyValue
 
 // @f4 0x140c32e20
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyValue {
+namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyValue {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyValue()
+void BSTScatterTableKernel_NoOpFunctor_PipboyValue()
 {
 }
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyValue
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyValue
 
 // @f4 0x140c32e30
-namespace ns_BSTHashMapBase_QSize_PipboyObject {
+namespace ns_BSTHashMapBase_QSize_PipboyValue {
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_PipboyObject(const int* bounds)
+int BSTHashMapBase_QSize_PipboyValue(const int* bounds)
 {
     return bounds[3] - bounds[4];
 }
-}   // namespace ns_BSTHashMapBase_QSize_PipboyObject
+}   // namespace ns_BSTHashMapBase_QSize_PipboyValue
 
 // @f4 0x140c32e40
-namespace ns_BSTScatterTableBase_QSizeImpl_PipboyObject {
+namespace ns_BSTScatterTableBase_QSizeImpl_PipboyValue {
 struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_PipboyObject(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_PipboyValue(const Record* record)
 {
     return record->unk04 - record->unk08;
 }
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_PipboyObject
+}   // namespace ns_BSTScatterTableBase_QSizeImpl_PipboyValue
 
 // @f4 0x140c32e50
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyObject {
-extern char BSTScatterTableKernel_deadbeef_197;
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyValue {
+extern char BSTScatterTableKernel_deadbeef_PipboyValue;
 
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_PipboyObject() const;
+    const void* BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PipboyObject() const
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PipboyValue() const
 {
-    return &BSTScatterTableKernel_deadbeef_197;
+    return &BSTScatterTableKernel_deadbeef_PipboyValue;
 }
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyValue
 
 // @f4 0x140c32e60
-namespace ns_BSTScatterTableBase_Rehash_PipboyObject {
+namespace ns_BSTScatterTableBase_Rehash_PipboyValue {
 // src: modding community
 struct MemoryManager;
 // src: reasoned
@@ -2471,7 +2795,7 @@ extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uin
 // src: reasoned
 extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
-extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -2498,7 +2822,7 @@ struct ScatterEntry {
 // src: modding community
 struct BSTScatterTable;
 // src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_PipboyObject_2(
+extern "C" void BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator(
     BSTScatterTable* table,
     ScatterEntry* entries,
     uint32_t hash,
@@ -2515,10 +2839,10 @@ struct BSTScatterTable {
     ScatterEntry* entries;
 
     // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_PipboyObject();
+    void BSTScatterTableBase_Rehash_PipboyValue();
 };
 
-void BSTScatterTable::BSTScatterTableBase_Rehash_PipboyObject() {
+void BSTScatterTable::BSTScatterTableBase_Rehash_PipboyValue() {
     uint32_t oldCapacity = capacity;
     ScatterEntry* oldEntries = entries;
     uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
@@ -2549,22 +2873,22 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_PipboyObject() {
             --remaining;
             if (entry->next != nullptr) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_PipboyObject_2(this, entries, hash, entry);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator(this, entries, hash, entry);
             }
             ++entry;
         }
         MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
     }
 }
-}   // namespace ns_BSTScatterTableBase_Rehash_PipboyObject
+}   // namespace ns_BSTScatterTableBase_Rehash_PipboyValue
 
 // @f4 0x140c32f70
-namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_PipboyValue {
-// BSTHashMapBase_RemoveAt_BSFixedString_PipboyValue: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
+namespace ns_BSTHashMapBase_RemoveAt_PipboyValue {
+// BSTHashMapBase_RemoveAt_PipboyValue: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -2574,7 +2898,7 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
 };
 
 struct Owner
@@ -2582,20 +2906,20 @@ struct Owner
 	void*           vtbl;   // 00
 	Table table;  // 08
 
-	void BSTHashMapBase_RemoveAt_BSFixedString_PipboyValue(void* const& a_key, void* a_value);
+	void BSTHashMapBase_RemoveAt_PipboyValue(void* const& a_key, void* a_value);
 };
-void Owner::BSTHashMapBase_RemoveAt_BSFixedString_PipboyValue(void* const& a_key, void* a_value)
+void Owner::BSTHashMapBase_RemoveAt_PipboyValue(void* const& a_key, void* a_value)
 {
 	Table* t = &table;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_PipboyValue
+}   // namespace ns_BSTHashMapBase_RemoveAt_PipboyValue
 
 // @f4 0x140c32fd0
-namespace ns_BSTScatterTableKernel_RemoveAt_PipboyObject {
+namespace ns_BSTScatterTableKernel_RemoveAt_PipboyValue {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
@@ -2603,23 +2927,23 @@ struct Value {
     void* data;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_PipboyObject(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
+void BSTScatterTableKernel_RemoveAt_PipboyValue(Arg* a, Arg* b, Arg* c, Arg* d, void* data)
 {
     Value value;
     value.data = data;
-    BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject(a, b, c, d, &value);
+    BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(a, b, c, d, &value);
 }
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_PipboyObject
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_PipboyValue
 
 // @f4 0x140c33000
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_PipboyValue {
-// BSTScatterTableBase_RemoveAtImpl_BSFixedString_PipboyValue: hashes a pointer key and inserts (key, value) into this hash table.
+namespace ns_BSTScatterTableBase_RemoveAtImpl_PipboyValue {
+// BSTScatterTableBase_RemoveAtImpl_PipboyValue: hashes a pointer key and inserts (key, value) into this hash table.
 // src: reasoned (shape of a BSTHashMap insert; name unknown)
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
+void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
 
 struct Table
 {
@@ -2629,22 +2953,22 @@ struct Table
 	uint64_t unk18;
 	void*    entries;  // 20
 
-	void BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_BSFixedString_PipboyValue(void* const& a_key, void* a_value);
+	void BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_PipboyValue(void* const& a_key, void* a_value);
 };
 
-void Table::BSTScatterTableBase_RemoveAtImpl_BSFixedString_PipboyValue(void* const& a_key, void* a_value)
+void Table::BSTScatterTableBase_RemoveAtImpl_PipboyValue(void* const& a_key, void* a_value)
 {
 	Table* t = this;
 	uint32_t hash;
-	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, a_key, 0);
+	BSCRC32_GenerateCRC_uint64(&hash, a_key, 0);
 	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_PipboyObject(t->entries, hash, a_key, value);
+	t->BSTScatterTableKernel_ConditionalRemoveAt_PipboyValue(t->entries, hash, a_key, value);
 }
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_PipboyValue
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_PipboyValue
 
 // @f4 0x140c33070
-namespace ns_BSTScatterTableKernel_SetAt_PipboyObject_2 {
+namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator {
 // BSTScatterTable<uint64_t, uint64_t>  // src: modding community
 class BSTScatterTable {
 public:
@@ -2662,17 +2986,17 @@ public:
     Entry* sentinel;
 
     // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_PipboyObject_2(Entry* entries, uint32_t hash, const Entry* entry);
+    bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
 };
 
 extern "C" {
 // src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_PipboyObject(BSTScatterTable* table, BSTScatterTable::Entry* entries);
+BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_PipboyValue(BSTScatterTable* table, BSTScatterTable::Entry* entries);
 // src: reasoned
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 }
 
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_PipboyObject_2(Entry* entries, uint32_t hash, const Entry* entry) {
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry) {
     bool result = false;
     if (entries) {
         Entry* bucket = &entries[hash & (capacity - 1)];
@@ -2681,9 +3005,9 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_PipboyObject_2(Entry* entries,
             bucket->next = sentinel;
             --freeCount;
         } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_PipboyObject(this, entries);
+            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_PipboyValue(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, bucket->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, bucket->key, 0);
             Entry* home = &entries[existingHash & (capacity - 1)];
             if (bucket == home) {
                 memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
@@ -2703,10 +3027,10 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_PipboyObject_2(Entry* entries,
     }
     return result;
 }
-}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyObject_2
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator
 
 // @f4 0x140c331c0
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue {
+namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator {
 struct HashMap
 {
     uint64_t unk00;
@@ -2716,17 +3040,17 @@ struct HashMap
     void* entries;  // 20
 };
 
-void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_PipboyObject(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_PipboyObject(HashMap* map);
+void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_PipboyValue(HashMap* map);
 
-void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue(HashMap* map, void** key, void** value)
+void BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
 {
     bool result;
     uint32_t hash;
-    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_PipboyObject(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_PipboyObject(map);
+    while (!BSTScatterTableKernel_SetAt_BSFixedString_PipboyValue_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_PipboyValue(map);
 }
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PipboyValue_BSTScatterTableHeapAllocator

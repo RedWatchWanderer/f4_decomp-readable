@@ -2825,7 +2825,7 @@ public:
     }
 };
 
-GFxLineCursor Scaleform_Render_Text_GFxLineCursor_ctor_void();
+GFxLineCursor Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView();
 
 class ParagraphFormatter
 {
@@ -2982,14 +2982,14 @@ bool ParagraphFormatter::HandleCustomWordWrap()
         }
         if (pwidths != widths)
             pDocView->GetAllocator()->FreeRaw(pwidths);
-        StartPoint = HalfPoint = Scaleform_Render_Text_GFxLineCursor_ctor_void();
+        StartPoint = HalfPoint = Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView();
 
         if (handlerSucceeded && Pass == 2)
             return true;
     }
     else if (Pass == 2)
     {
-        WordWrapPoint = Scaleform_Render_Text_GFxLineCursor_ctor_void();
+        WordWrapPoint = Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView();
         Pass = 1;
     }
 

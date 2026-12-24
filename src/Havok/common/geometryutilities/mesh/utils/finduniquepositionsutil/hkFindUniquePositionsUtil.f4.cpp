@@ -8,16 +8,16 @@ namespace ns_hkFindUniquePositionsUtil_setBuffer {
 // hkFindUniquePositionsUtil::setBuffer
 // src: PDB 1.10.155 0x141ffc8a0
 
-void hkMapBase_ctor_hkMap(void* self, void* buffer, int sizeInBytes);
+void hkMapBase_ctor_uint64(void* self, void* buffer, int sizeInBytes);
 
-// Binds the map constructor at hkMapBase_ctor_hkMap by address: the real
+// Binds the map constructor at hkMapBase_ctor_uint64 by address: the real
 // hkMapBase constructor has no bound name in the shared symbol map.
 class hkMapInit
 {
 public:
     hkMapInit(void* buffer, int sizeInBytes)
     {
-        hkMapBase_ctor_hkMap(this, buffer, sizeInBytes);
+        hkMapBase_ctor_uint64(this, buffer, sizeInBytes);
     }
 };
 

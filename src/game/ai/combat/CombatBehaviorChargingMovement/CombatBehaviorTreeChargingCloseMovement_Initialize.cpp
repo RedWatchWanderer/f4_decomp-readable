@@ -22,7 +22,7 @@ public:
 };
 
 // "Fallback", by address: as a literal its text is the same, but the alignment padding after it differs in this object.
-extern "C" const char string_519[];
+extern "C" const char str_Fallback[];
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
@@ -375,7 +375,7 @@ void CombatBehaviorTreeChargingCloseMovement::Initialize()
             [
                 AddNode("Fallback/Circle Selector", CreateObject<RandomSelectorNode>())
                 [
-                    AddValueNode<float>(string_519, ActorChanceExpression(ActorChanceFunc(CombatAIFormulas::CalcFallbackChance, CombatBehaviorAttacker())), CreateObject<FallbackNode>()),
+                    AddValueNode<float>(str_Fallback, ActorChanceExpression(ActorChanceFunc(CombatAIFormulas::CalcFallbackChance, CombatBehaviorAttacker())), CreateObject<FallbackNode>()),
                     AddValueNode<float>("Circle", ActorChanceExpression(ActorChanceFunc(CombatAIFormulas::CalcCircleChance, CombatBehaviorAttacker())), CreateObject<CircleNode>())
                 ],
                 AddRandomNode("Backoff", CombatBehaviorExpression<BackoffChanceFunc>(BackoffChanceFunc(RandomBoolChance, BackoffChanceExpression(CombatBehaviorFunc<float (*)()>(CombatAIFormulas_CalcBackoffChance)))), true, CreateObject<BackoffNode>()),

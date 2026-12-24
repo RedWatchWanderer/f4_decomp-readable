@@ -1,5 +1,6 @@
 // Functions of bsshader/BSEffectShaderPropertyFloatController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 #include <new>
 #include <intrin.h>
 #include <math.h>
@@ -7,7 +8,7 @@
 
 // @f4 0x1428c5b20
 namespace ns_BSEffectShaderPropertyFloatController_CreateClone {
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
@@ -17,8 +18,8 @@ extern const void* const BSEffectShaderPropertyFloatController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
 struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~ScopedMemoryContext() { etMemContextS_2 = saved; }
+    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~ScopedMemoryContext() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -167,15 +168,15 @@ namespace ns_BSEffectShaderPropertyFloatController_LinkObject {
 struct BSEffectShaderPropertyFloatController;
 struct NiStream;
 
-extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream* stream) throw();
 
 void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream* stream) {
     const unsigned int kShaderControllerContext = 0x1C;
-    const unsigned int previousContext = etMemContextS_2;
-    etMemContextS_2 = kShaderControllerContext;
+    const unsigned int previousContext = etMemContextS;
+    etMemContextS = kShaderControllerContext;
     NiFloatInterpController_LinkObject(controller, stream);
-    etMemContextS_2 = previousContext;
+    etMemContextS = previousContext;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LinkObject
 
@@ -601,7 +602,7 @@ class NiRTTI;
 class BSEffectShaderPropertyFloatController;
 extern const NiRTTI BSEffectShaderPropertyFloatController_ms_RTTI;
 
-// src: RTTI identifies the receiver of BSEffectShaderPropertyFloatController_GetRTTI_void. The modding community identifies slot 2 as GetRTTI.
+// src: RTTI identifies the receiver of BSEffectShaderPropertyFloatController_GetRTTI_2. The modding community identifies slot 2 as GetRTTI.
 const NiRTTI* BSEffectShaderPropertyFloatController_GetRTTI(const BSEffectShaderPropertyFloatController*)
 {
     return &BSEffectShaderPropertyFloatController_ms_RTTI;

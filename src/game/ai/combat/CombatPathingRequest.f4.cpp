@@ -313,7 +313,7 @@ bool CombatPathingRequest::UpdateRequest()
 }   // namespace ns_CombatPathingRequest_UpdateRequest
 
 // @f4 0x1411edfd0
-namespace ns_CombatPathingRequest_AddSearchArea_CombatPathingSearchArea_u_short {
+namespace ns_CombatPathingRequest_AddSearchArea_CombatPathingSearchArea {
 template <unsigned int LOCAL_SIZE>
 class BSTSmallArrayHeapAllocator
 {
@@ -457,7 +457,7 @@ void CombatPathingRequest::AddSearchArea(const CombatPathingSearchArea* apSearch
         apSearchArea->kShapes.AppendTo(pShapes->kShapes);
     }
 }
-}   // namespace ns_CombatPathingRequest_AddSearchArea_CombatPathingSearchArea_u_short
+}   // namespace ns_CombatPathingRequest_AddSearchArea_CombatPathingSearchArea
 
 // @f4 0x1411ee140
 namespace ns_CombatPathingRequest_AddPreferredSearchArea {
@@ -714,7 +714,7 @@ CombatPathingDebugData::CombatPathingDebugData(const BSFixedString& arName) : pU
 }   // namespace ns_CombatPathingDebugData_ctor
 
 // @f4 0x1411f0730
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest {
+namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -748,14 +748,14 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal(Actor* actor, void* data)
 {
     return new CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
 }
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest
+}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal
 
 // @f4 0x1411f0820
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest_2 {
+namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -789,14 +789,14 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest_2(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal(Actor* actor, void* data)
 {
     return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
 }
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest_2
+}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal
 
 // @f4 0x1411f0920
-namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest_3 {
+namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
@@ -830,11 +830,11 @@ public:
     virtual ~CombatPathBuilderT();
 };
 // src: reasoned name (creates a CombatPathBuilderT for an actor)
-CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest_3(Actor* actor, void* data)
+CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>* CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard(Actor* actor, void* data)
 {
     return new CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyStandard>(NiPointer<Actor>(actor), data);
 }
-}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequest_3
+}   // namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard
 
 // @f4 0x1411f1020
 namespace ns_StaticAvoidNodeManager_ForEachAvoidNode_lambda_e9f2ec19 {
@@ -955,10 +955,10 @@ CombatPathingRequestMultiGoal::CombatPathingRequestMultiGoal() : uiChosenGoal(0x
 }   // namespace ns_CombatPathingRequestMultiGoal_ctor
 
 // @f4 0x1411f4300
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequest {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal {
 // Memory manager and path request type identifiers.
 
-extern const char string_980[];      // "CombatPathingRequestMultiGoal"  // src: STRING
+extern const char str_CombatPathingRequestMultiGoal[];      // "CombatPathingRequestMultiGoal"  // src: STRING
 extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestMultiGoal_GetClassType_uiclassType;      // CombatPathingRequestMultiGoal class type
@@ -967,7 +967,7 @@ extern unsigned int CombatPathingRequestMultiGoal_GetClassType_local_static_guar
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void MemoryManager_UpdateInitState(void* pBuffer, unsigned int* puiInitFence);
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
 // MemoryManager::Deallocate  // src: PDB 1.10.155
 void MemoryManager_Deallocate(void* pBuffer, void* pMemory, bool bAligned);
 
@@ -1086,7 +1086,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestMultiGoal_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&auiClassType, string_980, 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestMultiGoal, 0, 0);
             CombatPathingRequestMultiGoal_GetClassType_uiclassType = auiClassType;
         }
 
@@ -1142,14 +1142,14 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathing
 
     return bResult;
 }
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequest
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal
 
 // @f4 0x1411f4440
-namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequest_2 {
+namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard {
 
 // Memory manager and path request type identifiers.
 
-extern const char string_979[];      // "CombatPathingRequestStandard"  // src: STRING
+extern const char str_CombatPathingRequestStandard[];      // "CombatPathingRequestStandard"  // src: STRING
 extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestStandard_GetClassType_uiclassType;      // CombatPathingRequestStandard class type
@@ -1158,7 +1158,7 @@ extern unsigned int CombatPathingRequestStandard_GetClassType_local_static_guard
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void MemoryManager_UpdateInitState(void* pBuffer, unsigned int* puiInitFence);
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
-void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
 // MemoryManager::Deallocate  // src: PDB 1.10.155
 void MemoryManager_Deallocate(void* pBuffer, void* pMemory, bool bAligned);
 
@@ -1277,7 +1277,7 @@ public:
         {
             unsigned int auiClassType = 0;
             CombatPathingRequestStandard_GetClassType_local_static_guard |= 1u;
-            BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&auiClassType, string_979, 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&auiClassType, str_CombatPathingRequestStandard, 0, 0);
             CombatPathingRequestStandard_GetClassType_uiclassType = auiClassType;
         }
 
@@ -1334,18 +1334,18 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestStandard, CombatPathingR
     return bResult;
 }
 
-}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequest_2
+}   // namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard
 
 // @f4 0x1411f47a0
-namespace ns_BSTArray_ConstructDefaultItems_CombatPathingRequest {
-struct Base_BSPathingLocation_ctor_void
+namespace ns_BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal {
+struct Base_BSPathingLocation_ctor
 {
-    Base_BSPathingLocation_ctor_void();
+    Base_BSPathingLocation_ctor();
     char data[0x30];
 };
 
 // A 64-byte record: the base part and two counters that start at zero.
-struct Record : public Base_BSPathingLocation_ctor_void
+struct Record : public Base_BSPathingLocation_ctor
 {
     Record() : first(0), second(0) {}
 
@@ -1357,19 +1357,19 @@ struct Record : public Base_BSPathingLocation_ctor_void
 
 struct RecordStorage
 {
-    void BSTArray_ConstructDefaultItems_CombatPathingRequest(uint32_t start, uint32_t count);
+    void BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count);
 
     Record* records;
 };
 
 // Default-constructs count records in place, starting at index start.
-void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingRequest(uint32_t start, uint32_t count)
+void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal(uint32_t start, uint32_t count)
 {
     Record* record = records + start;
     for (uint32_t i = 0; i < count; ++i, ++record)
         new (record) Record();
 }
-}   // namespace ns_BSTArray_ConstructDefaultItems_CombatPathingRequest
+}   // namespace ns_BSTArray_ConstructDefaultItems_CombatPathingLocationWeightedGoal
 
 // @f4 0x1411f47f0
 namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create {
@@ -1383,7 +1383,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern long NiRefObject_ms_uiObjects;
 extern BSFixedString BSFixedString_QEmptyString_empty;
-extern const char string_2[];
+extern const char str_empty[];
 extern void atexit_BSFixedString_QEmptyString_empty();
 class MemoryManager {
 protected:
@@ -1398,7 +1398,7 @@ public:
 inline const BSFixedString& EmptyName() {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
-        new(&BSFixedString_QEmptyString_empty) BSFixedString(string_2);
+        new(&BSFixedString_QEmptyString_empty) BSFixedString(str_empty);
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
     return BSFixedString_QEmptyString_empty;

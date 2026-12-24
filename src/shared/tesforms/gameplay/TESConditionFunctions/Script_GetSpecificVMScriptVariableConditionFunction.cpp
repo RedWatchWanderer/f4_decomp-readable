@@ -261,13 +261,13 @@ public:
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;    // +0xb0
 };
 
-extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 // The condition's arguments; only passed through here.  // src: PDB 1.10.155
 struct ConditionCheckParams;
 
 // The callable's vftable.
-extern const void* const std_Func_impl_vftable_14[];
+extern const void* const std_Func_impl_vftable_lambda_f95be250[];
 
 struct ScriptVariableLambdaImpl;
 
@@ -291,7 +291,7 @@ struct ScriptVariableLambda
 struct __declspec(novtable) ScriptVariableLambdaImpl : public ScrapFunctionImplBase<BSContainer::ForEachResult, BSScript::Object*>
 {
     ScriptVariableLambdaImpl(const ScriptVariableLambda& arLambda, const BSTThreadScrapSTLAllocator<ScriptVariableLambdaImpl>& arAllocator = BSTThreadScrapSTLAllocator<ScriptVariableLambdaImpl>())
-        : ScrapFunctionImplBase<BSContainer::ForEachResult, BSScript::Object*>(std_Func_impl_vftable_14), kLambda(arLambda), kAllocator(arAllocator)
+        : ScrapFunctionImplBase<BSContainer::ForEachResult, BSScript::Object*>(std_Func_impl_vftable_lambda_f95be250), kLambda(arLambda), kAllocator(arAllocator)
     {
     }
 
@@ -323,7 +323,7 @@ bool Script::GetSpecificVMScriptVariableConditionFunction(ConditionCheckParams& 
     {
         BSScript::IVirtualMachine* pVM = nullptr;
         BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;   // the VM reference this walk keeps
-        BSScript::IVirtualMachine* pPtr = BSTSingletonSDMBase_pinstanceS_45->spVM.pObject;
+        BSScript::IVirtualMachine* pPtr = BSTSingletonSDMBase_pinstanceS_GameVM->spVM.pObject;
         if (pPtr != nullptr)
         {
             pVM = pPtr;

@@ -5,14 +5,14 @@
 #include <string.h>
 
 // @f4 0x1407ec560
-namespace ns_BGSStoryEvent_ctor_u_int_void {
+namespace ns_BGSStoryEvent_ctor_uint {
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
-extern __declspec(thread) uint32_t etMemContextS_2;
+extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
 class MemoryContextScope {
 public:
-    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
-    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
+    ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
 
@@ -83,4 +83,4 @@ BGSStoryEvent::BGSStoryEvent(unsigned int auiIndex, const void* apEventData) : u
         }
     }
 }
-}   // namespace ns_BGSStoryEvent_ctor_u_int_void
+}   // namespace ns_BGSStoryEvent_ctor_uint
